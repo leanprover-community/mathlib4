@@ -304,11 +304,6 @@ theorem mem_range (x : L₂) : x ∈ f.range ↔ ∃ y : L, f y = x :=
 theorem mem_range' (x : L₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
-@[simp]
-theorem range_id : (LieHom.id (R := R) (L₁ := L)).range = ⟨⊤, by simp⟩ := by
-  ext
-  simp
-
 theorem mem_range_self (x : L) : f x ∈ f.range :=
   LinearMap.mem_range_self (f : L →ₗ[R] L₂) x
 

@@ -249,8 +249,8 @@ theorem range_eq_map (f : R →+* S) : f.range = Subring.map f ⊤ := by
   simp
 
 @[simp]
-theorem range_id : (RingHom.id R).range = ⊤ := by
-  simp [range_eq_map]
+theorem range_id : (RingHom.id R).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem mem_range_self (f : R →+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩
