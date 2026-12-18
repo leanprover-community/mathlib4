@@ -22,11 +22,11 @@ open Set Filter
 
 universe u v w
 
-variable {α : Type u} {β : Type v} {X : Type*}
+variable {Y : Type u} {β : Type v} {X : Type*}
 
 open scoped Uniformity Topology NNReal ENNReal Pointwise
 
-variable [TopologicalSpace α] [WeakPseudoEMetricSpace α]
+variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
 
 open EMetric
 
@@ -51,11 +51,11 @@ theorem edist_pi_le_iff [∀ b, EDist (X b)] {f g : ∀ b, X b} {d : ℝ≥0∞}
     edist f g ≤ d ↔ ∀ b, edist (f b) (g b) ≤ d :=
   Finset.sup_le_iff.trans <| by simp only [Finset.mem_univ, forall_const]
 
-theorem edist_pi_const_le (a b : α) : (edist (fun _ : β => a) fun _ => b) ≤ edist a b :=
+theorem edist_pi_const_le (a b : Y) : (edist (fun _ : β => a) fun _ => b) ≤ edist a b :=
   edist_pi_le_iff.2 fun _ => le_rfl
 
 @[simp]
-theorem edist_pi_const [Nonempty β] (a b : α) : (edist (fun _ : β => a) fun _ => b) = edist a b :=
+theorem edist_pi_const [Nonempty β] (a b : Y) : (edist (fun _ : β => a) fun _ => b) = edist a b :=
   Finset.sup_const univ_nonempty (edist a b)
 
 /-- The product of a finite number of pseudoemetric spaces, with the max distance, is still

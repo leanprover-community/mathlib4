@@ -9,12 +9,15 @@ public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat`
 public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ring` tactic
 
 A tactic for solving equations in commutative (semi)rings,
 where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+Based on {url}`http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf` .
 
 More precisely, expressions of the following form are supported:
 

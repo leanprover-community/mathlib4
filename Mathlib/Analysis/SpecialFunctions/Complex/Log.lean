@@ -267,7 +267,7 @@ open Complex Filter
 
 open scoped Topology
 
-variable {α : Type*}
+variable {X : Type*}
 
 theorem continuousAt_clog {x : ℂ} (h : x ∈ slitPlane) : ContinuousAt log x := by
   refine ContinuousAt.add ?_ ?_
@@ -278,30 +278,30 @@ theorem continuousAt_clog {x : ℂ} (h : x ∈ slitPlane) : ContinuousAt log x :
     refine h_cont_mul.continuousAt.comp (continuous_ofReal.continuousAt.comp ?_)
     exact continuousAt_arg h
 
-theorem _root_.Filter.Tendsto.clog {l : Filter α} {f : α → ℂ} {x : ℂ} (h : Tendsto f l (𝓝 x))
+theorem _root_.Filter.Tendsto.clog {l : Filter X} {f : X → ℂ} {x : ℂ} (h : Tendsto f l (𝓝 x))
     (hx : x ∈ slitPlane) : Tendsto (fun t => log (f t)) l (𝓝 <| log x) :=
   (continuousAt_clog hx).tendsto.comp h
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 nonrec
-theorem _root_.ContinuousAt.clog {f : α → ℂ} {x : α} (h₁ : ContinuousAt f x)
+theorem _root_.ContinuousAt.clog {f : X → ℂ} {x : X} (h₁ : ContinuousAt f x)
     (h₂ : f x ∈ slitPlane) : ContinuousAt (fun t => log (f t)) x :=
   h₁.clog h₂
 
 nonrec
-theorem _root_.ContinuousWithinAt.clog {f : α → ℂ} {s : Set α} {x : α}
+theorem _root_.ContinuousWithinAt.clog {f : X → ℂ} {s : Set X} {x : X}
     (h₁ : ContinuousWithinAt f s x) (h₂ : f x ∈ slitPlane) :
     ContinuousWithinAt (fun t => log (f t)) s x :=
   h₁.clog h₂
 
 nonrec
-theorem _root_.ContinuousOn.clog {f : α → ℂ} {s : Set α} (h₁ : ContinuousOn f s)
+theorem _root_.ContinuousOn.clog {f : X → ℂ} {s : Set X} (h₁ : ContinuousOn f s)
     (h₂ : ∀ x ∈ s, f x ∈ slitPlane) : ContinuousOn (fun t => log (f t)) s := fun x hx =>
   (h₁ x hx).clog (h₂ x hx)
 
 nonrec
-theorem _root_.Continuous.clog {f : α → ℂ} (h₁ : Continuous f)
+theorem _root_.Continuous.clog {f : X → ℂ} (h₁ : Continuous f)
     (h₂ : ∀ x, f x ∈ slitPlane) : Continuous fun t => log (f t) :=
   continuous_iff_continuousAt.2 fun x => h₁.continuousAt.clog (h₂ x)
 

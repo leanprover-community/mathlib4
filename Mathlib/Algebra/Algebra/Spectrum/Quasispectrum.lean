@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Algebra.Unitization
 
 import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasiregularity and quasispectrum
 
@@ -213,6 +216,32 @@ lemma IsQuasiregular.map {F R S : Type*} [NonUnitalSemiring R] [NonUnitalSemirin
   obtain ⟨y, hy₁, hy₂⟩ := hx
   exact ⟨f y, by simpa using And.intro congr(f $hy₁) congr(f $hy₂)⟩
 
+section IsQuasiregular
+
+variable {R : Type*} [NonUnitalSemiring R]
+
+theorem Commute.isQuasiregular_add_add_mul_iff {x y : R} (h : Commute x y) :
+    IsQuasiregular (x + y + x * y) ↔ IsQuasiregular x ∧ IsQuasiregular y := by
+  have hc : Commute (PreQuasiregular.equiv x) (PreQuasiregular.equiv y) :=
+    congr(PreQuasiregular.mk $(show y + x + x * y = x + y + y * x by rw [add_comm y x, h.eq]))
+  rw [add_comm x y]
+  simp_rw [isQuasiregular_iff']
+  exact hc.isUnit_mul_iff
+
+@[simp]
+theorem MulOpposite.isQuasiregular_op_iff {x : R} :
+    IsQuasiregular (MulOpposite.op x) ↔ IsQuasiregular x := by
+  simp only [isQuasiregular_iff, MulOpposite.exists, ← op_add, ← op_mul, op_eq_zero_iff]
+  congr! 2 with y
+  simp [and_comm, add_comm]
+
+@[simp]
+theorem MulOpposite.isQuasiregular_unop_iff {x : Rᵐᵒᵖ} :
+    IsQuasiregular x.unop ↔ IsQuasiregular x := by
+  rw [← isQuasiregular_op_iff, op_unop]
+
+end IsQuasiregular
+
 lemma IsQuasiregular.isUnit_one_add {R : Type*} [Semiring R] {x : R} (hx : IsQuasiregular x) :
     IsUnit (1 + x) := by
   obtain ⟨y, hy₁, hy₂⟩ := isQuasiregular_iff.mp hx
@@ -331,7 +360,7 @@ theorem NonUnitalAlgHom.apply_mem_quasispectrum {F : Type*} [FunLike F A R]
     have : 1 = 0
 
 /-- A version of `NonUnitalAlgHom.quasispectrum_apply_subset` which allows for `quasispectrum R`,
-where `R` is a *semi*ring, but `φ` must still function over a scalar ring `S`. In this case, we
+where `R` is a _semi_ring, but `φ` must still function over a scalar ring `S`. In this case, we
 need `S` to be explicit. The primary use case is, for instance, `R := ℝ≥0` and `S := ℝ` or
 `S := ℂ`. -/
 lemma NonUnitalAlgHom.quasispectrum_apply_subset' {F R : Type*} (S : Type*) {A B : Type*}
