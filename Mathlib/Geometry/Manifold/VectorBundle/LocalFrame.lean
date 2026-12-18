@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local frames in a vector bundle
 
