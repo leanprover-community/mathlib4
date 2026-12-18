@@ -109,18 +109,23 @@ theorem mul_star_self [Mul R] [StarMul R] (x : R) : IsSelfAdjoint (x * star x) :
   simpa only [star_star] using star_mul_self (star x)
 
 /-- Self-adjoint elements commute if and only if their product is self-adjoint. -/
-lemma commute_iff {R : Type*} [Mul R] [StarMul R] {x y : R}
-    (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) : Commute x y ↔ IsSelfAdjoint (x * y) := by
+lemma isSelfAdjoint_mul_iff_commute {R : Type*} [Mul R] [StarMul R] {x y : R}
+    (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) : IsSelfAdjoint (x * y) ↔ Commute x y := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [isSelfAdjoint_iff, star_mul, hx.star_eq, hy.star_eq, h.eq]
   · simpa only [star_mul, hx.star_eq, hy.star_eq] using! h.symm
+  · rw [isSelfAdjoint_iff, star_mul, hx.star_eq, hy.star_eq, h.eq]
 
-alias ⟨of_commute, _⟩ := commute_iff
+@[deprecated isSelfAdjoint_mul_iff_commute +typeChanged (since := "2026-12-18")]
+lemma commute_iff {R : Type*} [Mul R] [StarMul R] {x y : R}
+    (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) : Commute x y ↔ IsSelfAdjoint (x * y) :=
+  (hx.isSelfAdjoint_mul_iff_commute hy).symm
+
+alias ⟨_, of_commute⟩ := isSelfAdjoint_mul_iff_commute
 
 lemma commute_of_mul_eq_isSelfAdjoint {R : Type*} [Mul R] [StarMul R] (x y z : R)
     (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) (hz : IsSelfAdjoint z) (hxyz : x * y = z) :
     Commute x y := by
-  grind [commute_iff hx hy]
+  grind [isSelfAdjoint_mul_iff_commute hx hy]
 
 /-- Functions in a `StarHomClass` preserve self-adjoint elements. -/
 @[aesop 10% apply]

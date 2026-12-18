@@ -121,13 +121,13 @@ protected theorem add [NonUnitalNonAssocSemiring R] [StarRing R]
 protected theorem mul [NonUnitalSemiring R] [StarRing R]
     (hp : IsStarProjection p) (hq : IsStarProjection q)
     (hpq : Commute p q) : IsStarProjection (p * q) where
-  isSelfAdjoint := (IsSelfAdjoint.commute_iff hp.isSelfAdjoint hq.isSelfAdjoint).mp hpq
+  isSelfAdjoint := (hp.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hq.isSelfAdjoint).mpr hpq
   isIdempotentElem := hp.isIdempotentElem.mul_of_commute hpq hq.isIdempotentElem
 
 lemma isStarProjection_mul_iff_commute [NonUnitalSemiring R] [StarRing R] (hp : IsStarProjection p)
     (hq : IsStarProjection q) : IsStarProjection (p * q) ↔ Commute p q := by
   refine ⟨fun h ↦ ?_, fun h ↦ hp.mul hq h⟩
-  rw [hp.isSelfAdjoint.commute_iff hq.isSelfAdjoint]
+  rw [← hp.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hq.isSelfAdjoint]
   exact h.isSelfAdjoint
 
 /-- `q - p` is a star projection when `p * q = p`. -/
@@ -169,6 +169,6 @@ theorem add_sub_mul_of_commute [NonUnitalRing R] [StarRing R]
     IsStarProjection (p + q - p * q) where
   isIdempotentElem := hp.isIdempotentElem.add_sub_mul_of_commute hpq hq.isIdempotentElem
   isSelfAdjoint := .sub (hp.isSelfAdjoint.add hq.isSelfAdjoint)
-    ((IsSelfAdjoint.commute_iff hp.isSelfAdjoint hq.isSelfAdjoint).mp hpq)
+    ((hp.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hq.isSelfAdjoint).mpr hpq)
 
 end IsStarProjection
