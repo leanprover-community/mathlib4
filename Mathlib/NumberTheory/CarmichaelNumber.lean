@@ -162,7 +162,7 @@ theorem IsCarmichael.three_le_card_primeFactors (h : IsCarmichael n) :
 @[deprecated isCarmichael_iff_korselt
   "Use `isCarmichael_iff_korselt` to reason about Korselt's criterion,
   or `norm_num` or `decide` to decide whether a fixed natural number is Carmichael."
-  +typeChanged (since := "2026-11-06")]
+  +typeChanged (since := "2026-12-18")]
 theorem isCarmichael_iff_korselt_primeFactorsList :
     n.IsCarmichael ↔
       2 < n ∧ ¬n.Prime ∧ n.primeFactorsList.Nodup ∧ ∀ p ∈ n.primeFactorsList, p - 1 ∣ n - 1 := by
