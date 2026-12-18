@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgraphs of a simple graph
 
@@ -306,7 +309,7 @@ abbrev vert (G' : Subgraph G) (v : V) (h : v ∈ G'.verts) : G'.verts := ⟨v, h
 
 /--
 Create an equal copy of a subgraph (see `copy_eq`) with possibly different definitional equalities.
-See Note [range copy pattern].
+See {library_note}`range copy pattern`.
 -/
 def copy (G' : Subgraph G) (V'' : Set V) (hV : V'' = G'.verts)
     (adj' : V → V → Prop) (hadj : adj' = G'.Adj) : Subgraph G where

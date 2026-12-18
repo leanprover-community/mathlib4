@@ -9,6 +9,9 @@ public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on uniform spaces
 
@@ -29,8 +32,8 @@ and `○` for composition of relations, seen as terms with type `Set (X × X)`.
 
 The formalization uses the books:
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
-* [I. M. James, _Topologies and Uniformities_][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -482,7 +485,7 @@ instance [Subsingleton X] : Unique (UniformSpace X) where
 
 /-- Given `f : X → Y` and a uniformity `u` on `Y`, the inverse image of `u` under `f`
   is the inverse image in the filter sense of the induced function `X × X → Y × Y`.
-  See note [reducible non-instances]. -/
+  See {library_note}`reducible non-instances`. -/
 abbrev UniformSpace.comap (f : X → Y) (u : UniformSpace Y) : UniformSpace X where
   uniformity := 𝓤[u].comap fun p : X × X => (f p.1, f p.2)
   symm := by

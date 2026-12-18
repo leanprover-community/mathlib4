@@ -270,7 +270,7 @@ protected theorem uncurry {f : X → Y → Z} {Kα Kβ : ℝ≥0} (hα : ∀ b, 
 /-- Iterates of a Lipschitz function are Lipschitz. -/
 protected theorem iterate {f : X → X} (hf : LipschitzWith K f) : ∀ n, LipschitzWith (K ^ n) f^[n]
   | 0 => by simpa only [pow_zero] using! LipschitzWith.id
-  | n + 1 => by rw [pow_succ]; exact (LipschitzWith.iterate hf n).comp hf
+  | n + 1 => by rw [pow_succ']; exact hf.comp (LipschitzWith.iterate hf n)
 
 theorem edist_iterate_succ_le_geometric {f : X → X} (hf : LipschitzWith K f) (x n) :
     edist (f^[n] x) (f^[n + 1] x) ≤ edist x (f x) * (K : ℝ≥0∞) ^ n := by

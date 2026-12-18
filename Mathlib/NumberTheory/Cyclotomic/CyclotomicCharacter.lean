@@ -349,7 +349,7 @@ lemma cyclotomicCharacter.continuous (p : ℕ) [Fact p.Prime]
     obtain ⟨k, hk⟩ := PadicInt.exists_pow_neg_lt p hε
     exact ⟨k + 1, by simp, lt_of_le_of_lt (by gcongr <;> simp [‹Fact p.Prime›.out.one_le]) hk⟩
   refine ⟨_, ⟨_, ⟨(K⟮ζ k⟯), adjoin.finiteDimensional ?_, rfl⟩, rfl⟩, ?_⟩
-  · exact ((hζ k).isIntegral (Nat.pos_of_neZero _)).tower_top
+  · exact (hζ k).isIntegral (Nat.pos_of_neZero _)
   · intro σ hσ
     refine lt_of_le_of_lt ?_ hk
     dsimp
