@@ -696,6 +696,7 @@ theorem mem_range (v : V₂) : v ∈ f.range ↔ ∃ w, f w = v := Iff.rfl
 theorem mem_range_self (v : V₁) : f v ∈ f.range :=
   ⟨v, rfl⟩
 
+@[simp]
 theorem range_id : (id V).range = ⊤ :=
   SetLike.coe_injective Set.range_id
 
