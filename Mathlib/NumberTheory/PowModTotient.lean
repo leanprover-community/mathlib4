@@ -21,8 +21,8 @@ function when the base is coprime to the modulus.
 
 ## TODO
 
-- Extend to results in cases where the base is not coprime to the modulus.
-- Write a tactic or simproc that can automatically reduce exponents
+* Extend to results in cases where the base is not coprime to the modulus.
+* Write a tactic or simproc that can automatically reduce exponents
   or towers of exponents using these results.
 -/
 
