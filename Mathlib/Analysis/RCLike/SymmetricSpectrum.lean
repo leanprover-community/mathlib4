@@ -23,7 +23,7 @@ real (quasi)spectrum.
 
 public section
 
-namespace IsSymmetricStarRing
+namespace IsSelfAdjoint
 
 open Complex Polynomial
 open scoped TensorProduct
@@ -85,16 +85,23 @@ theorem quasispectrumRestricts_map [NonUnitalRing B] [Module ℂ B] [IsScalarTow
 end map
 
 /-- The `ℂ`-quasispectrum of a selfadjoint element `a` of a non-unital symmetric star `ℂ`-algebra
-`A` is real. -/
-theorem quasispectrumRestricts {A : Type*} [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A]
+`A` is real.
+
+This version assumes the algebra is a symmetric star ring, as opposed to
+`IsSelfAdjoint.quasispectrumRestricts` which assumes it possesses a continuous functional
+calculus. -/
+theorem quasispectrumRestricts' {A : Type*} [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A]
     [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℝ A] {a : A}
     (ha : IsSelfAdjoint a) : QuasispectrumRestricts a re :=
   quasispectrumRestricts_map (NonUnitalAlgHom.id ℝ A) ha
 
-/-- The `ℂ`-spectrum of a selfadjoint element `a` of a symmetric star `ℂ`-algebra `A` is real. -/
-theorem spectrumRestricts {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRing A] [Algebra ℂ A]
+/-- The `ℂ`-spectrum of a selfadjoint element `a` of a symmetric star `ℂ`-algebra `A` is real.
+
+This version assumes the algebra is a symmetric star ring, as opposed to
+`IsSelfAdjoint.spectrumRestricts` which assumes it possesses a continuous functional calculus. -/
+theorem spectrumRestricts' {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRing A] [Algebra ℂ A]
     [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) : SpectrumRestricts a re :=
-  quasispectrumRestricts ha
+  quasispectrumRestricts' ha
 
 /- `quasispectrumRestricts_one_tmul` and `spectrumRestricts_one_tmul` could be generalized to
 `(1 : ℂ) ⊗ₜ[𝕜] a` if we were to make `RCLike 𝕜` extend `Algebra 𝕜 ℂ`. -/
@@ -118,4 +125,4 @@ theorem spectrumRestricts_one_tmul {A : Type*} [Ring A] [StarRing A] [IsSymmetri
     SpectrumRestricts ((1 : ℂ) ⊗ₜ[ℝ] a) re :=
   spectrumRestricts_map (Algebra.TensorProduct.includeRight : A →ₐ[ℝ] ℂ ⊗[ℝ] A) ha
 
-end IsSymmetricStarRing
+end IsSelfAdjoint
