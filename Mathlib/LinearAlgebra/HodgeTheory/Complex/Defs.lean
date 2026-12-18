@@ -40,7 +40,7 @@ mixed Hodge triple. -/
 class IsComplexMixedHodge (K V VC : Type*) [Field K] [Algebra K ℂ]
     [AddCommGroup V] [Module K V]
     [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    [ComplexModel K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+    [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
     (F'' : ℤ → Submodule ℂ VC) : Prop where
   /-- The triple `(weightC, F, F'')` satisfies the mixed Hodge structure axioms. -/
   triple : IsMixedHodgeTriple (ComplexModel.weightC K V) (HodgeFiltration.F VC) F''
@@ -51,9 +51,9 @@ section
 
 variable (K V VC V' VC' : Type*) [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ComplexModel K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ComplexModel K V' VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
   (F'' : ℤ → Submodule ℂ VC) (G'' : ℤ → Submodule ℂ VC')
 
 /-- A **morphism of complex mixed Hodge structures**: a morphism of the underlying weight and
@@ -68,11 +68,11 @@ namespace ComplexMixedHodgeHom
 
 variable {K V VC V' VC' V'' VC'' : Type*} [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ComplexModel K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ComplexModel K V' VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
   [AddCommGroup V''] [Module K V''] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
-  [IsScalarTower K ℂ VC''] [ComplexModel K V'' VC''] [WeightFiltration K V'']
+  [IsScalarTower K ℂ VC''] [ScalarExtension K V'' ℂ VC''] [WeightFiltration K V'']
   [HodgeFiltration VC'']
   {F'' : ℤ → Submodule ℂ VC} {G'' : ℤ → Submodule ℂ VC'} {H'' : ℤ → Submodule ℂ VC''}
 
@@ -161,7 +161,7 @@ theorem comp_id (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : f.comp (id K 
   rfl
 
 theorem comp_assoc {V''' VC''' : Type*} [AddCommGroup V'''] [Module K V'''] [AddCommGroup VC''']
-    [Module K VC'''] [Module ℂ VC'''] [IsScalarTower K ℂ VC'''] [ComplexModel K V''' VC''']
+    [Module K VC'''] [Module ℂ VC'''] [IsScalarTower K ℂ VC'''] [ScalarExtension K V''' ℂ VC''']
     [WeightFiltration K V'''] [HodgeFiltration VC'''] {I'' : ℤ → Submodule ℂ VC'''}
     (h : ComplexMixedHodgeHom K V'' VC'' V''' VC''' H'' I'')
     (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')

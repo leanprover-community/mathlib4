@@ -14,99 +14,66 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.RingTheory.ScalarExtension
 
 /-!
-# Complex models and complexifications
+# Complex models and complex conjugation
 
 A *complex model* of a vector space `V` over a field `K` (with `K → ℂ`) is a complex vector space
-`VC` together with a `K`-linear map `V → VC` exhibiting `VC` as the base change `ℂ ⊗[K] V`.
-If `K → ℂ` factors through `ℝ`, a *complexification* is a complex model together with the
-complex conjugation of `VC` fixing the image of `V`.
+`VC` together with a `K`-linear map `V → VC` exhibiting `VC` as the base change `ℂ ⊗[K] V`. This
+is the typeclass `ScalarExtension K V ℂ VC`; this file provides the API of complex models on top
+of it. Everything here is derived from the structure map: there is no further data.
 
-Both are typeclasses on the pair `(V, VC)`, so that one space `V` can have several models and a
-model can be chosen with good definitional properties (e.g. `ℂ` as a model of `K`).
+If `K → ℂ` factors through `ℝ`, the complex conjugation `ComplexModel.conj K V : VC ≃ₛₗ VC` is the
+unique conjugate-linear map fixing the image of `V`.
 
 ## Main definitions
 
-* `ComplexModel K V VC` : `VC` is a complex model of `V`, with structure map
-  `ComplexModel.ι K : V →ₗ[K] VC` and extension of subspaces
-  `ComplexModel.extend : Submodule K V →o Submodule ℂ VC` (the `ℂ`-span).
+* `ComplexModel.ι K : V →ₗ[K] VC` : the structure map.
+* `ComplexModel.extend : Submodule K V →o Submodule ℂ VC` : the `ℂ`-span of the image.
 * `ComplexModel.mapC f` : the `ℂ`-linear extension `VC →ₗ[ℂ] VC'` of `f : V →ₗ[K] V'`.
-* `Complexification K V VC` : a complex model together with the complex conjugation
-  `conjEquiv : VC ≃ₛₗ[starRingEnd ℂ] VC` fixing the image of `V`.
+* `ComplexModel.conj K V : VC ≃ₛₗ[starRingEnd ℂ] VC` : complex conjugation fixing `V`.
 
 ## Main statements
 
-* `ComplexModel.ext_of_toExt`, `Complexification.ext_of_toExt` : the stored data is determined
-  by the structure map.
-* `Complexification.conj_unique` : the conjugation is the unique semilinear map fixing `V`.
-* `Complexification.map_conjEquiv` : the complexification of a `K`-linear map commutes with
-  conjugation.
+* `ComplexModel.conj_unique` : the conjugation is the unique semilinear map fixing `V`.
+* `ComplexModel.conj_conj` : the conjugation is an involution.
+* `ComplexModel.map_conj` : the complexification of a `K`-linear map commutes with conjugation.
+* `ComplexModel.conj_prod` : conjugation on a product is componentwise.
 
 ## Implementation notes
 
-The extension `extend` and the conjugation `conjEquiv` are determined by `toExt`, but are stored
-as data so that concrete models can provide definitionally convenient versions (for instance
-`⊥ ↦ ⊥`, `U ↦ ⊤` for the one-dimensional model `ℂ` of `K`). Use `ComplexModel.copy` to replace
-them by propositionally equal terms.
+The conjugation is obtained from the universal property of base change, applied to the
+`K`-linear map `V → VC` with target `VC` with `ℂ` acting through conjugation (the auxiliary type
+synonym `ComplexModel.ConjModule VC`). Concrete descriptions (e.g. `star` on the model `ℂ` of
+`K`) are lemmas, proved with `conj_unique`.
 -/
 
 public section
 
-/-! ### Complex models -/
-
-/-- `VC` is a **complex model** of the `K`-vector space `V`: the base change `ℂ ⊗[K] V ≅ VC`,
-witnessed by a `K`-linear map `toExt : V →ₗ[K] VC`, together with the extension of subspaces
-`extend U = Submodule.span ℂ (toExt '' U)`, stored as data. -/
-class ComplexModel (K V VC : Type*)
-    [Field K] [Algebra K ℂ]
-    [AddCommGroup V] [Module K V]
-    [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    extends ScalarExtension K V ℂ VC where
-  /-- The extension of a `K`-subspace to a `ℂ`-subspace. -/
-  extend : Submodule K V →o Submodule ℂ VC
-  /-- The extended subspace equals the `ℂ`-span of the image. -/
-  extend_eq (U : Submodule K V) : (extend U : Submodule ℂ VC) = Submodule.span ℂ (toExt '' ↑U)
-
 namespace ComplexModel
 
-section
+section Model
 
 variable {K V VC : Type*} [Field K] [Algebra K ℂ] [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
+  [ScalarExtension K V ℂ VC]
 
+variable (K) in
 /-- The structure map `ι K : V →ₗ[K] VC` of a complex model. -/
-abbrev ι (K : Type*) {V VC : Type*} [Field K] [Algebra K ℂ] [AddCommGroup V] [Module K V]
-    [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    [ComplexModel K V VC] : V →ₗ[K] VC :=
+abbrev ι : V →ₗ[K] VC :=
   ScalarExtension.toExt (B := ℂ)
 
-/-- A complex model from a map exhibiting `VC` as a base change, with `extend` the `ℂ`-span. -/
-abbrev ofIsBaseChange (f : V →ₗ[K] VC) (hf : IsBaseChange ℂ f) : ComplexModel K V VC where
-  toExt := f
-  isBaseChange := hf
-  extend := ⟨fun U ↦ Submodule.span ℂ (f '' U), fun _ _ h ↦ Submodule.span_mono (Set.image_mono h)⟩
-  extend_eq _ := rfl
+variable (K V) in
+/-- The structure map exhibits `VC` as the base change of `V`. -/
+theorem isBaseChange : IsBaseChange ℂ (ι K (V := V) (VC := VC)) :=
+  ScalarExtension.isBaseChange
 
-/-- Replace `extend` by a propositionally equal map. -/
-abbrev copy (c : ComplexModel K V VC) (extend' : Submodule K V →o Submodule ℂ VC)
-    (h : extend' = c.extend) : ComplexModel K V VC where
-  toScalarExtension := c.toScalarExtension
-  extend := extend'
-  extend_eq := h ▸ c.extend_eq
+/-- The extension of a `K`-subspace of `V` to a `ℂ`-subspace of `VC`: the `ℂ`-span of its
+image. -/
+def extend : Submodule K V →o Submodule ℂ VC where
+  toFun U := Submodule.span ℂ (ι K '' (U : Set V))
+  monotone' _ _ h := Submodule.span_mono (Set.image_mono (SetLike.coe_subset_coe.2 h))
 
-/-- A complex model is determined by its structure map. -/
-theorem ext_of_toExt {c₁ c₂ : ComplexModel K V VC}
-    (h : c₁.toScalarExtension.toExt = c₂.toScalarExtension.toExt) : c₁ = c₂ := by
-  rcases c₁ with @⟨s₁, e₁, he₁⟩
-  rcases c₂ with @⟨s₂, e₂, he₂⟩
-  obtain rfl : s₁ = s₂ := ScalarExtension.ext h
-  obtain rfl : e₁ = e₂ := OrderHom.ext _ _ (funext fun U ↦ (he₁ U).trans (he₂ U).symm)
-  rfl
-
-theorem copy_eq (c : ComplexModel K V VC) (extend' : Submodule K V →o Submodule ℂ VC)
-    (h : extend' = c.extend) : c.copy extend' h = c :=
-  ext_of_toExt rfl
-
-variable [ComplexModel K V VC]
+theorem extend_eq (U : Submodule K V) :
+    extend (VC := VC) U = Submodule.span ℂ (ι K '' (U : Set V)) := (rfl)
 
 theorem toExt_mem_extend {U : Submodule K V} {v : V} (hv : v ∈ U) :
     ι K v ∈ extend (VC := VC) U := by
@@ -121,15 +88,14 @@ theorem extend_bot : extend (K := K) (V := V) (VC := VC) ⊥ = ⊥ := by
 
 /-! ### Maps -/
 
-variable {V' V'' VC' VC'' Q : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup V'']
+variable {V' V'' VC' VC'' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup V'']
   [Module K V''] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC']
-  [ComplexModel K V' VC'] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
-  [IsScalarTower K ℂ VC''] [ComplexModel K V'' VC''] [AddCommGroup Q] [Module ℂ Q]
+  [ScalarExtension K V' ℂ VC'] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
+  [IsScalarTower K ℂ VC''] [ScalarExtension K V'' ℂ VC'']
 
-/-- The `ℂ`-linear extension of a `K`-linear map, from the universal property of `toExt`. -/
+/-- The `ℂ`-linear extension of a `K`-linear map, from the universal property of `ι`. -/
 noncomputable def mapC (f : V →ₗ[K] V') : VC →ₗ[ℂ] VC' :=
-  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).lift
-    ((ι K (VC := VC')).comp f)
+  (isBaseChange K V).lift ((ι K (VC := VC')).comp f)
 
 @[simp]
 theorem mapC_toExt (f : V →ₗ[K] V') (v : V) :
@@ -138,15 +104,13 @@ theorem mapC_toExt (f : V →ₗ[K] V') (v : V) :
 
 @[simp]
 theorem mapC_id : mapC (VC := VC) (VC' := VC) (LinearMap.id : V →ₗ[K] V) = LinearMap.id :=
-  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).algHom_ext _ _
-    fun v ↦ by simp
+  (isBaseChange K V (VC := VC)).algHom_ext _ _ fun v ↦ by simp
 
 theorem mapC_comp (g : V' →ₗ[K] V'') (f : V →ₗ[K] V') :
     mapC (VC := VC) (VC' := VC'') (g ∘ₗ f) = mapC (VC := VC') g ∘ₗ mapC f :=
-  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).algHom_ext _ _
-    fun v ↦ by simp
+  (isBaseChange K V (VC := VC)).algHom_ext _ _ fun v ↦ by simp
 
-/-- A `ℂ`-linear map compatible with `toExt` along `f` sends `extend U` into `extend U'`
+/-- A `ℂ`-linear map compatible with `ι` along `f` sends `extend U` into `extend U'`
 whenever `f` sends `U` into `U'`. -/
 theorem map_extend_le {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K v) = ι K (f v))
@@ -157,156 +121,163 @@ theorem map_extend_le {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
   rw [hg]
   exact toExt_mem_extend (hU ⟨v, hv, rfl⟩)
 
-end
-
 /-! ### Products -/
 
-section Prod
-
-variable {K V VC V' VC' : Type*} [Field K] [Algebra K ℂ]
-  [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ComplexModel K V VC]
-  [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ComplexModel K V' VC']
-
-instance prod : ComplexModel K (V × V') (VC × VC') where
-  toScalarExtension := inferInstance
-  extend := ⟨fun U : Submodule K (V × V') ↦
-      Submodule.span ℂ (ScalarExtension.toExt (A := K) (B := ℂ) '' (U : Set (V × V'))),
-    fun _ _ h ↦ Submodule.span_mono (Set.image_mono h)⟩
-  extend_eq _ := rfl
-
 @[simp]
-theorem toExt_prod (x : V × V') :
+theorem ι_prod (x : V × V') :
     ι K (VC := VC × VC') x = (ι K (VC := VC) x.1, ι K (VC := VC') x.2) := rfl
+
+theorem ι_prod_eq_prodMap :
+    ι K (V := V × V') (VC := VC × VC') = (ι K (VC := VC)).prodMap (ι K (VC := VC')) := rfl
 
 theorem extend_prod (U : Submodule K V) (U' : Submodule K V') :
     extend (VC := VC × VC') (U.prod U') = (extend (VC := VC) U).prod (extend (VC := VC') U') := by
-  rw [extend_eq, extend_eq, extend_eq, Submodule.prod_coe, ScalarExtension.toExt_prod_eq_prodMap,
+  rw [extend_eq, extend_eq, extend_eq, Submodule.prod_coe, ι_prod_eq_prodMap,
     LinearMap.coe_prodMap, Set.prodMap_image_prod]
   apply Submodule.span_prod_eq <;> exact ⟨0, zero_mem _, map_zero _⟩
 
-end Prod
+end Model
 
-end ComplexModel
+/-! ### Complex conjugation -/
 
-/-! ### Complexifications -/
+theorem starRingEnd_algebraMap {K : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K ℂ]
+    [IsScalarTower K ℝ ℂ] (k : K) : starRingEnd ℂ (algebraMap K ℂ k) = algebraMap K ℂ k := by
+  rw [IsScalarTower.algebraMap_apply K ℝ ℂ k, Complex.coe_algebraMap, Complex.conj_ofReal]
 
-/-- `VC` is a **complexification** of the `K`-vector space `V` (where `K → ℂ` factors through
-`ℝ`): a `ComplexModel` together with a complex conjugation `conjEquiv : VC ≃ₛₗ[starRingEnd ℂ] VC`
-that fixes the image of `V`. The conjugation is determined by these properties
-(`Complexification.conj_unique`) and is an involution (`Complexification.conj_conj`). -/
-class Complexification (K V VC : Type*)
-    [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
-    [AddCommGroup V] [Module K V]
-    [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    extends ComplexModel K V VC where
-  /-- Complex conjugation on `VC`, semilinear over `starRingEnd ℂ`. -/
-  conjEquiv : VC ≃ₛₗ[starRingEnd ℂ] VC
-  /-- Conjugation fixes the image of `V`. -/
-  conj_toExt (v : V) : conjEquiv (toExt v) = toExt v
+/-- `VC` with `ℂ` acting through complex conjugation. This is an auxiliary type used to construct
+`ComplexModel.conj`; its module structures are only local instances. -/
+@[expose] def ConjModule (VC : Type*) : Type _ := VC
 
-namespace Complexification
+namespace ConjModule
 
-open ComplexModel (ι)
+variable (K : Type*) {VC : Type*} [CommSemiring K] [Algebra K ℂ] [AddCommGroup VC] [Module ℂ VC]
 
-variable {K V VC : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
-  [AddCommGroup V] [Module K V]
-  [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
+instance : AddCommGroup (ConjModule VC) := inferInstanceAs (AddCommGroup VC)
 
-section
+/-- The identification of `VC` with `ConjModule VC`. -/
+def equiv : VC ≃+ ConjModule VC := AddEquiv.refl _
 
-variable [inst : Complexification K V VC]
+/-- The conjugate `ℂ`-action on `ConjModule VC`. -/
+abbrev module : Module ℂ (ConjModule VC) := Module.compHom VC (starRingEnd ℂ)
+
+attribute [local instance] module
+
+/-- The `K`-action on `ConjModule VC`, restricted from the conjugate `ℂ`-action. -/
+abbrev moduleOf : Module K (ConjModule VC) := Module.compHom (ConjModule VC) (algebraMap K ℂ)
+
+attribute [local instance] moduleOf
+
+theorem isScalarTower : IsScalarTower K ℂ (ConjModule VC) where
+  smul_assoc k z x := by
+    rw [Algebra.smul_def]
+    exact mul_smul (algebraMap K ℂ k) z x
+
+end ConjModule
+
+section Conj
+
+variable (K V : Type*) {VC : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
+  [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC]
+
+attribute [local instance] ConjModule.module ConjModule.moduleOf ConjModule.isScalarTower
+
+/-- The structure map into `ConjModule VC`; it is `K`-linear since `K → ℂ` factors through `ℝ`. -/
+noncomputable def ιConj : V →ₗ[K] ConjModule VC where
+  toFun v := ConjModule.equiv (ι K v : VC)
+  map_add' _ _ := by simp
+  map_smul' k v := by
+    change (ι K (k • v) : VC) = starRingEnd ℂ (algebraMap K ℂ k) • (ι K v : VC)
+    rw [starRingEnd_algebraMap, algebraMap_smul, map_smul]
+
+/-- Complex conjugation on `VC` as a semilinear map. Use `ComplexModel.conj` instead. -/
+noncomputable def conjAux : VC →ₛₗ[starRingEnd ℂ] VC where
+  toFun x := ConjModule.equiv.symm ((isBaseChange K V (VC := VC)).lift (ιConj K V) x)
+  map_add' _ _ := by simp
+  map_smul' z x := by
+    rw [LinearMap.map_smul]
+    rfl
+
+variable {K V}
 
 @[simp]
-theorem conjEquiv_ι (v : V) : inst.conjEquiv (ι K v) = ι K v :=
-  inst.conj_toExt v
+theorem conjAux_ι (v : V) : conjAux K V (ι K v : VC) = ι K v := by
+  simp only [conjAux, LinearMap.coe_mk, AddHom.coe_mk]
+  rw [IsBaseChange.lift_eq]
+  rfl
 
-/-- Conjugation is the unique semilinear map fixing the image of `V`. -/
-theorem conj_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K v) = ι K v) :
-    σ = inst.conjEquiv.toLinearMap := by
+theorem conjAux_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K v) = ι K v) :
+    σ = conjAux K V := by
   ext x
-  refine (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).inductionOn x
-    (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
-  · simpa using hσ v
-  · simpa [map_smulₛₗ] using congrArg (starRingEnd ℂ s • ·) ih
-  · simp_all
+  refine (isBaseChange K V).inductionOn x (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
+  · simp [hσ]
+  · rw [map_smulₛₗ, map_smulₛₗ, ih]
+  · rw [map_add, map_add, hx, hy]
 
-@[simp]
-theorem conj_conj (x : VC) : inst.conjEquiv (inst.conjEquiv x) = x := by
-  refine (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).inductionOn x
-    (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
+theorem conjAux_conjAux (x : VC) : conjAux K V (conjAux K V x) = x := by
+  refine (isBaseChange K V).inductionOn x (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
   · simp
   · simp [map_smulₛₗ, ih]
   · simp [hx, hy]
 
-@[simp]
-theorem conjEquiv_symm_apply (x : VC) : inst.conjEquiv.symm x = inst.conjEquiv x := by
-  rw [LinearEquiv.symm_apply_eq, conj_conj]
+variable (K V) in
+/-- Complex conjugation on a complex model `VC` of `V`: the unique conjugate-linear map fixing
+the image of `V` (`ComplexModel.conj_unique`). It is an involution (`ComplexModel.conj_conj`). -/
+noncomputable def conj : VC ≃ₛₗ[starRingEnd ℂ] VC :=
+  .ofInvolutive (conjAux K V) conjAux_conjAux
 
-/-- Two complexifications with the same structure map are equal. -/
-theorem ext_of_toExt {c : Complexification K V VC}
-    (h : inst.toScalarExtension.toExt = c.toScalarExtension.toExt) : inst = c := by
-  rcases inst with @⟨m₁, σ₁, h₁⟩
-  rcases c with @⟨m₂, σ₂, h₂⟩
-  obtain rfl : m₁ = m₂ := ComplexModel.ext_of_toExt h
-  obtain rfl : σ₁ = σ₂ := LinearEquiv.toLinearMap_injective
-    (conj_unique (inst := { toComplexModel := m₁, conjEquiv := σ₂, conj_toExt := h₂ })
-      σ₁.toLinearMap h₁)
+@[simp]
+theorem conj_ι (v : V) : conj K V (ι K v : VC) = ι K v :=
+  conjAux_ι v
+
+/-- Conjugation is the unique semilinear map fixing the image of `V`. -/
+theorem conj_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K v) = ι K v) :
+    σ = (conj K V).toLinearMap :=
+  conjAux_unique σ hσ
+
+/-- Conjugation agrees with any semilinear map fixing the image of `V`. -/
+theorem conj_apply_eq (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K v) = ι K v)
+    (x : VC) : conj K V x = σ x := by
+  rw [conj_unique σ hσ]
   rfl
 
-end
+@[simp]
+theorem conj_conj (x : VC) : conj K V (conj K V x) = x :=
+  conjAux_conjAux x
+
+@[simp]
+theorem conj_symm_apply (x : VC) : (conj K V).symm x = conj K V x := by
+  rw [LinearEquiv.symm_apply_eq, conj_conj]
 
 /-! ### Maps -/
 
-section Maps
-
 variable {V' VC' : Type*} [AddCommGroup V'] [Module K V']
   [AddCommGroup VC'] [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC']
-  [inst : Complexification K V VC] [inst' : Complexification K V' VC']
+  [ScalarExtension K V' ℂ VC']
 
-/-- A `ℂ`-linear map compatible with `toExt` commutes with complex conjugation. -/
-theorem map_conjEquiv {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
+/-- A `ℂ`-linear map compatible with `ι` commutes with complex conjugation. -/
+theorem map_conj {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K v) = ι K (f v)) (x : VC) :
-    g (inst.conjEquiv x) = inst'.conjEquiv (g x) := by
-  refine (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).inductionOn x
-    (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
+    g (conj K V x) = conj K V' (g x) := by
+  refine (isBaseChange K V).inductionOn x (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
   · simp [hg]
   · simp [map_smulₛₗ, ih]
   · simp [hx, hy]
 
-end Maps
-
 /-! ### Products -/
 
-section Prod
-
-variable {V' VC' : Type*} [AddCommGroup V'] [Module K V']
-  [AddCommGroup VC'] [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC']
-  [inst : Complexification K V VC] [inst' : Complexification K V' VC']
-
-/-- Componentwise complex conjugation on `VC × VC'`. -/
-def conjProd : (VC × VC') ≃ₛₗ[starRingEnd ℂ] (VC × VC') :=
-  { inst.conjEquiv.toAddEquiv.prodCongr inst'.conjEquiv.toAddEquiv with
-    map_smul' := fun c _ ↦ Prod.ext (inst.conjEquiv.map_smulₛₗ c _)
-      (inst'.conjEquiv.map_smulₛₗ c _) }
-
-theorem conjProd_apply (x : VC × VC') :
-    conjProd (K := K) (V := V) (V' := V') x = (inst.conjEquiv x.1, inst'.conjEquiv x.2) := (rfl)
-
-instance prod : Complexification K (V × V') (VC × VC') where
-  conjEquiv := conjProd (K := K) (V := V) (V' := V')
-  conj_toExt v := by
-    rw [conjProd_apply]
-    exact Prod.ext (inst.conj_toExt v.1) (inst'.conj_toExt v.2)
-
+/-- Conjugation on a product is componentwise. -/
 @[simp]
-theorem conjEquiv_prod (x : VC × VC') :
-    (prod (K := K) (V := V) (V' := V')).conjEquiv x =
-      (inst.conjEquiv x.1, inst'.conjEquiv x.2) := conjProd_apply (K := K) (V := V) (V' := V') x
+theorem conj_prod (x : VC × VC') :
+    conj K (V × V') x = (conj K V x.1, conj K V' x.2) := by
+  refine (isBaseChange K (V × V')).inductionOn x (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
+  · rw [conj_ι]
+    simp only [ι_prod, conj_ι]
+  · simp [map_smulₛₗ, ih]
+  · simp [hx, hy]
 
-end Prod
+end Conj
 
-end Complexification
+end ComplexModel
 
 end

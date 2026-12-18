@@ -45,34 +45,34 @@ triple `(weightC, F, conjF)` is a mixed Hodge triple, where `conjF` is the compl
 class IsMixedHodge (K V VC : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
     [AddCommGroup V] [Module K V]
     [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    [Complexification K V VC] [WeightFiltration K V] [HodgeFiltration VC] : Prop where
+    [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC] : Prop where
   /-- The triple `(weightC, F, conjF)` satisfies the mixed Hodge structure axioms. -/
   triple : IsMixedHodgeTriple (ComplexModel.weightC K V) (HodgeFiltration.F VC)
-    (Complexification.conjF K V)
+    (ComplexModel.conjF K V)
 
 variable {K V VC V' VC' : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [Complexification K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [Complexification K V' VC'] [WeightFiltration K V']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V']
   [HodgeFiltration VC']
 
 theorem isMixedHodge_iff_isComplexMixedHodge :
-    IsMixedHodge K V VC ↔ IsComplexMixedHodge K V VC (Complexification.conjF K V) :=
+    IsMixedHodge K V VC ↔ IsComplexMixedHodge K V VC (ComplexModel.conjF K V) :=
   ⟨fun h ↦ ⟨h.triple⟩, fun h ↦ ⟨h.triple⟩⟩
 
 namespace MixedHodgeHom
 
 /-- A morphism of mixed Hodge structures respects the conjugate Hodge filtrations. -/
 theorem map_conjF_le (f : MixedHodgeHom K V VC V' VC') (p : ℤ) :
-    (Complexification.conjF K V p).map f.toComplex ≤ Complexification.conjF K V' p :=
-  Complexification.map_conjF_le f.toComplex_ι (f.map_F_le p)
+    (ComplexModel.conjF K V p).map f.toComplex ≤ ComplexModel.conjF K V' p :=
+  ComplexModel.map_conjF_le f.toComplex_ι (f.map_F_le p)
 
 /-- A morphism of mixed Hodge structures, as a morphism of complex mixed Hodge structures with
 the conjugate filtrations as opposite filtrations. -/
 @[expose] def toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
-    ComplexMixedHodgeHom K V VC V' VC' (Complexification.conjF K V)
-      (Complexification.conjF K V') :=
+    ComplexMixedHodgeHom K V VC V' VC' (ComplexModel.conjF K V)
+      (ComplexModel.conjF K V') :=
   ⟨f, f.map_conjF_le⟩
 
 @[simp]
@@ -82,8 +82,8 @@ theorem coe_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
 /-- The complexification of a morphism of mixed Hodge structures is a morphism of the underlying
 triples. -/
 theorem toIsTripleHom (f : MixedHodgeHom K V VC V' VC') :
-    IsTripleHom (ComplexModel.weightC K V) (HodgeFiltration.F VC) (Complexification.conjF K V)
-      (ComplexModel.weightC K V') (HodgeFiltration.F VC') (Complexification.conjF K V')
+    IsTripleHom (ComplexModel.weightC K V) (HodgeFiltration.F VC) (ComplexModel.conjF K V)
+      (ComplexModel.weightC K V') (HodgeFiltration.F VC') (ComplexModel.conjF K V')
       f.toComplex :=
   f.toComplexMixedHodgeHom.toIsTripleHom
 

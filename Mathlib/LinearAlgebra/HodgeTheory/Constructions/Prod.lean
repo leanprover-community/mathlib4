@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 # Products of mixed Hodge structures
 
 The product `V × V'` of two mixed Hodge structures, with complex model `VC × VC'`
-(`ComplexModel.prod`, `Complexification.prod`) and componentwise filtrations.
+(`ScalarExtension.prod`) and componentwise filtrations.
 
 ## Main definitions
 
@@ -67,7 +67,8 @@ theorem HodgeFiltration.F_prod [HodgeFiltration VC] [HodgeFiltration VC'] (p : �
 section Complex
 
 variable [Algebra K ℂ] [IsScalarTower K ℂ VC] [IsScalarTower K ℂ VC']
-  [ComplexModel K V VC] [ComplexModel K V' VC'] [WeightFiltration K V] [WeightFiltration K V']
+  [ScalarExtension K V ℂ VC] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V]
+  [WeightFiltration K V']
 
 @[simp]
 theorem ComplexModel.weightC_prod (k : ℤ) :
@@ -93,11 +94,11 @@ end Complex
 section Real
 
 variable [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
-  [IsScalarTower K ℂ VC'] [Complexification K V VC] [Complexification K V' VC']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V ℂ VC] [ScalarExtension K V' ℂ VC']
   [HodgeFiltration VC] [HodgeFiltration VC']
 
 @[simp]
-theorem Complexification.conjF_prod (p : ℤ) :
+theorem ComplexModel.conjF_prod (p : ℤ) :
     conjF K (V × V') (VC := VC × VC') p =
       (conjF K V (VC := VC) p).prod (conjF K V' (VC := VC') p) := by
   ext; simp
@@ -110,8 +111,8 @@ instance IsMixedHodge.prod [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'
     rw [show ComplexModel.weightC K (V × V') (VC := VC × VC') = _
         from funext ComplexModel.weightC_prod,
       show HodgeFiltration.F (VC × VC') = _ from funext HodgeFiltration.F_prod,
-      show Complexification.conjF K (V × V') (VC := VC × VC') = _
-        from funext Complexification.conjF_prod]
+      show ComplexModel.conjF K (V × V') (VC := VC × VC') = _
+        from funext ComplexModel.conjF_prod]
     exact h.triple.prod h'.triple
 
 end Real

@@ -39,9 +39,9 @@ section
 
 variable (K V VC V' VC' : Type*) [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ComplexModel K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ComplexModel K V' VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
 
 /-- A **morphism of mixed Hodge structures**: a `K`-linear map respecting the weight
 filtrations, together with its complexification, which respects the Hodge filtrations. -/
@@ -65,14 +65,14 @@ attribute [simp] toComplex_ι
 
 variable {K V VC V' VC' V'' VC'' V''' VC''' : Type*} [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ComplexModel K V VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ComplexModel K V' VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
   [AddCommGroup V''] [Module K V''] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
-  [IsScalarTower K ℂ VC''] [ComplexModel K V'' VC''] [WeightFiltration K V'']
+  [IsScalarTower K ℂ VC''] [ScalarExtension K V'' ℂ VC''] [WeightFiltration K V'']
   [HodgeFiltration VC'']
   [AddCommGroup V'''] [Module K V'''] [AddCommGroup VC'''] [Module K VC'''] [Module ℂ VC''']
-  [IsScalarTower K ℂ VC'''] [ComplexModel K V''' VC'''] [WeightFiltration K V''']
+  [IsScalarTower K ℂ VC'''] [ScalarExtension K V''' ℂ VC'''] [WeightFiltration K V''']
   [HodgeFiltration VC''']
 
 /-- The complexified map is the `ℂ`-linear extension of the underlying map. -/

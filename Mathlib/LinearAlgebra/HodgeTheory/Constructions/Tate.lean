@@ -14,7 +14,8 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 
 The Tate object `K(m)` is the one-dimensional mixed Hodge structure of weight `-2m` and Hodge
 type `(-m, -m)`. Its underlying `K`-vector space is `MixedHodge.Tate K m := K`, with complex
-model `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ` and, for `K → ℝ`, conjugation `star`.
+model `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → ℝ`, its conjugation is `star`
+(`MixedHodge.Tate.conj_eq`).
 
 ## Main definitions
 
@@ -25,9 +26,9 @@ model `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ` and, for `K → ℝ`, c
 
 ## Implementation notes
 
-`Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map `Tate.toExt` and the
-conjugation `Tate.conj` are `algebraMap K ℂ` and `star` through these identifications. The proofs
-of `conj_toExt`, `extend_top` and `conjF_eq` below compute with `K` and `ℂ` directly.
+`Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map `Tate.toExt` and
+`Tate.conj` are `algebraMap K ℂ` and `star` through these identifications. The proofs of
+`conj_eq` and `extend_top` below compute with `K` and `ℂ` directly.
 
 ## References
 
@@ -66,8 +67,9 @@ instance [Algebra K ℂ] : IsScalarTower K ℂ (TateC m) := inferInstanceAs (IsS
 /-- The map `K → ℂ` exhibiting `TateC m` as the complex model of `Tate K m`. -/
 @[expose] def toExt [Algebra K ℂ] : Tate K m →ₗ[K] TateC m := Algebra.linearMap K ℂ
 
-instance [Algebra K ℂ] : ComplexModel K (Tate K m) (TateC m) :=
-  .ofIsBaseChange (toExt K m) (IsBaseChange.linearMap K ℂ)
+instance [Algebra K ℂ] : ScalarExtension K (Tate K m) ℂ (TateC m) where
+  toExt := toExt K m
+  isBaseChange := IsBaseChange.linearMap K ℂ
 
 @[simp]
 theorem ι_eq [Algebra K ℂ] : ι K (V := Tate K m) (VC := TateC m) = toExt K m := (rfl)
@@ -75,13 +77,12 @@ theorem ι_eq [Algebra K ℂ] : ι K (V := Tate K m) (VC := TateC m) = toExt K m
 /-- Complex conjugation on `TateC m`. -/
 @[expose] def conj : TateC m ≃ₗ⋆[ℂ] TateC m := starLinearEquiv ℂ (A := ℂ)
 
-instance [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] :
-    Complexification K (Tate K m) (TateC m) where
-  conjEquiv := conj m
-  conj_toExt v := by
-    -- `conj m` is `star` and `toExt K m` is `algebraMap K ℂ`, as `TateC m = ℂ`.
-    change star (algebraMap K ℂ v) = algebraMap K ℂ v
-    simp [IsScalarTower.algebraMap_apply K ℝ ℂ v, Complex.conj_ofReal]
+/-- The complex conjugation of the complex model `TateC m` of `Tate K m` is `star`. -/
+theorem conj_eq [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] :
+    ComplexModel.conj K (Tate K m) (VC := TateC m) = conj m := by
+  refine LinearEquiv.toLinearMap_injective (ComplexModel.conj_unique _ fun v ↦ ?_).symm
+  -- `conj m` is `star` and `toExt K m` is `algebraMap K ℂ`, as `TateC m = ℂ`.
+  exact ComplexModel.starRingEnd_algebraMap (K := K) v
 
 instance : WeightFiltration K (Tate K m) :=
   .ofMonotone (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (IsMixedHodgeTriple.monotone_ite_le _)
@@ -126,8 +127,8 @@ namespace Tate
 variable (K : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] (m : ℤ)
 
 theorem conjF_eq (p : ℤ) :
-    Complexification.conjF K (Tate K m) (VC := TateC m) p = if p ≤ -m then ⊤ else ⊥ := by
-  rw [Complexification.conjF_def, F_eq]
+    ComplexModel.conjF K (Tate K m) (VC := TateC m) p = if p ≤ -m then ⊤ else ⊥ := by
+  rw [ComplexModel.conjF_def, F_eq]
   split_ifs
   · rw [Submodule.map_top, LinearEquiv.range]
   · rw [Submodule.map_bot]
@@ -136,7 +137,7 @@ instance : IsMixedHodge K (Tate K m) (TateC m) where
   triple := by
     rw [show ComplexModel.weightC K (Tate K m) = _ from funext (weightC_eq K m),
       show HodgeFiltration.F (TateC m) = _ from funext (F_eq m),
-      show Complexification.conjF K (Tate K m) = _ from funext (conjF_eq K m)]
+      show ComplexModel.conjF K (Tate K m) = _ from funext (conjF_eq K m)]
     exact IsMixedHodgeTriple.tate m
 
 end Tate

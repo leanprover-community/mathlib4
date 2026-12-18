@@ -12,19 +12,19 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
 # Complexified weight filtration and conjugate Hodge filtration
 
 Given a complex model `VC` of a `K`-vector space `V` with a weight filtration `W`, the weight
-filtration extends to `VC` by taking `ℂ`-spans. Given a complexification with a Hodge filtration
-`F` on `VC`, the conjugate filtration is the image of `F` under complex conjugation. These are
-the filtrations entering the axioms of mixed Hodge structures with a `K`-form.
+filtration extends to `VC` by taking `ℂ`-spans. If `K → ℂ` factors through `ℝ` and `VC` carries
+a Hodge filtration `F`, the conjugate filtration is the image of `F` under complex conjugation.
+These are the filtrations entering the axioms of mixed Hodge structures with a `K`-form.
 
 ## Main definitions
 
 * `ComplexModel.weightC K V k` : the complexified weight filtration, the `ℂ`-span of `W_k`.
-* `Complexification.conjF K V p` : the conjugate Hodge filtration `conj (F^p)`.
+* `ComplexModel.conjF K V p` : the conjugate Hodge filtration `conj (F^p)`.
 
 ## Main statements
 
-* `Complexification.mem_conjF` : `x ∈ conjF K V p ↔ conj x ∈ F^p`.
-* `ComplexModel.map_weightC_le`, `Complexification.map_conjF_le` : complexifications of maps
+* `ComplexModel.mem_conjF` : `x ∈ conjF K V p ↔ conj x ∈ F^p`.
+* `ComplexModel.map_weightC_le`, `ComplexModel.map_conjF_le` : complexifications of maps
   respecting the filtrations respect the complexified filtrations.
 -/
 
@@ -34,9 +34,11 @@ open ComplexModel (ι)
 
 namespace ComplexModel
 
+section Weight
+
 variable {K V VC : Type*} [Field K] [Algebra K ℂ] [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-  [ComplexModel K V VC] [WeightFiltration K V]
+  [ScalarExtension K V ℂ VC] [WeightFiltration K V]
 
 variable (K V) in
 /-- The complexified weight filtration: the extension of `W_k` to `VC`. -/
@@ -65,34 +67,34 @@ theorem weightC_mono {k l : ℤ} (h : k ≤ l) : weightC K V (VC := VC) k ≤ we
 /-- A `ℂ`-linear map compatible with `ι` along a map respecting the weight filtrations respects
 the complexified weight filtrations. -/
 theorem map_weightC_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
-    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ComplexModel K V' VC']
+    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC']
     [WeightFiltration K V'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K v) = ι K (f v)) {k : ℤ}
     (hf : (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k) :
     (weightC K V (VC := VC) k).map g ≤ weightC K V' k :=
   by simpa only [weightC_def] using map_extend_le hg hf
 
-end ComplexModel
+end Weight
 
-namespace Complexification
+section Conj
 
 variable {K V VC : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
   [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-  [Complexification K V VC] [HodgeFiltration VC]
+  [ScalarExtension K V ℂ VC] [HodgeFiltration VC]
 
 variable (K V) in
 /-- The conjugate Hodge filtration: the image of `F^p` under complex conjugation. -/
-def conjF (p : ℤ) : Submodule ℂ VC :=
-  (HodgeFiltration.F VC p).map (conjEquiv (K := K) (V := V) (VC := VC)).toLinearMap
+noncomputable def conjF (p : ℤ) : Submodule ℂ VC :=
+  (HodgeFiltration.F VC p).map (conj K V (VC := VC)).toLinearMap
 
 theorem conjF_def (p : ℤ) :
-    conjF K V p = (HodgeFiltration.F VC p).map (conjEquiv (K := K) (V := V)).toLinearMap := (rfl)
+    conjF K V p = (HodgeFiltration.F VC p).map (conj K V).toLinearMap := (rfl)
 
 @[simp]
 theorem mem_conjF {p : ℤ} {x : VC} :
-    x ∈ conjF K V p ↔ conjEquiv (K := K) (V := V) x ∈ HodgeFiltration.F VC p := by
-  rw [conjF_def, Submodule.mem_map_equiv, conjEquiv_symm_apply]
+    x ∈ conjF K V p ↔ conj K V x ∈ HodgeFiltration.F VC p := by
+  rw [conjF_def, Submodule.mem_map_equiv, conj_symm_apply]
 
 variable (K V VC) in
 theorem antitone_conjF : Antitone (conjF K V (VC := VC)) :=
@@ -105,7 +107,7 @@ theorem conjF_anti {p q : ℤ} (h : p ≤ q) : conjF K V (VC := VC) q ≤ conjF 
 /-- A `ℂ`-linear map compatible with `ι` respects the conjugate Hodge filtrations, provided it
 respects the Hodge filtrations. -/
 theorem map_conjF_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
-    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [Complexification K V' VC']
+    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC']
     [HodgeFiltration VC'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K v) = ι K (f v)) {p : ℤ}
     (hF : (HodgeFiltration.F VC p).map g ≤ HodgeFiltration.F VC' p) :
@@ -113,9 +115,11 @@ theorem map_conjF_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGr
   intro y hy
   obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.1 hy
   rw [mem_conjF] at hx ⊢
-  rw [← map_conjEquiv hg]
+  rw [← map_conj hg]
   exact hF ⟨_, hx, rfl⟩
 
-end Complexification
+end Conj
+
+end ComplexModel
 
 end
