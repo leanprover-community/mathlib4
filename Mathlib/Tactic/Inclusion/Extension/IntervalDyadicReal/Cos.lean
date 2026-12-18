@@ -14,7 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!
-# Cosine enclosures for interval_dyadic_real
+# Cosine enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.cos` of an interval.

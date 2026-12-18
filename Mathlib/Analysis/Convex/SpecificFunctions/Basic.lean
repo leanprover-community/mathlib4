@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Slope
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Collection of convex functions
 

@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Cast.Defs
 
 import Mathlib.Algebra.Divisibility.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining a zero to a group
 

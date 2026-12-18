@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Real.rpow` extension for tactic `dyadic_interval`
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on subgroups
 

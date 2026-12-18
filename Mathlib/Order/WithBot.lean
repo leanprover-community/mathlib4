@@ -12,9 +12,6 @@ public import Mathlib.Order.TypeTags
 
 import Mathlib.Data.Option.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `WithBot`, `WithTop`
 
