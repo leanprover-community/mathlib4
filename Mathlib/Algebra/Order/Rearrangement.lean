@@ -15,9 +15,6 @@ import Mathlib.Algebra.Order.Monoid.OrderDual
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Prod.Lex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rearrangement inequality
 

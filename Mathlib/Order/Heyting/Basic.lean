@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.GaloisConnection.Defs
 public import Mathlib.Order.PropInstances
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Heyting algebras
 

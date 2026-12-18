@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of conditionally complete lattices
 

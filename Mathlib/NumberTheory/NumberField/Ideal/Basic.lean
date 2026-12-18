@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import Mathlib.RingTheory.RootsOfUnity.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on integral ideals of a number field
 

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Int
 public import Mathlib.Analysis.Normed.Group.Subgroup
 public import Mathlib.Analysis.Normed.Group.Uniform
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed groups homomorphisms
 
