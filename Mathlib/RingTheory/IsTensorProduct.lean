@@ -17,6 +17,10 @@ public import Mathlib.RingTheory.TensorProduct.Maps
   bijective.
 * `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
   `S`-module, expressing that `f` realizes `N` as the base change of `M` along `R → S`.
+* `Module.BaseChange A M B M'`: A typeclass choosing a map `Module.BaseChange.ι A B : M →ₗ[A] M'`
+  that realizes `M'` as the base change of `M` along `A → B`, so that it can be found by instance
+  search. Unlike `B ⊗[A] M`, `M'` can be chosen with good definitional properties (for instance
+  `ℂ` as the base change of `ℚ`), and one `M'` can be a base change of several `A`-forms `M`.
 * `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
   ```
     R  →  S
@@ -858,3 +862,61 @@ lemma IsPushout.cancelBaseChange_symm_comp_lTensor :
 end Algebra
 
 end IsBaseChange
+
+/-! ### Chosen base changes -/
+
+namespace Module
+
+/-- `M'` is a chosen model of the base change `B ⊗[A] M`: an `A`-linear map `M →ₗ[A] M'`
+exhibiting `M'` as the base change of `M` along `A → B`. The class only chooses the map, so that
+it can be found by instance search; constructions from it are `IsBaseChange` API, applied to
+`Module.BaseChange.isBaseChange A M B M'`. -/
+class BaseChange (A M B M' : Type*)
+    [CommSemiring A] [CommSemiring B] [Algebra A B]
+    [AddCommMonoid M] [Module A M]
+    [AddCommMonoid M'] [Module A M'] [Module B M'] [IsScalarTower A B M'] where
+  /-- The structure map. Use `Module.BaseChange.ι` instead. -/
+  toLinearMap : M →ₗ[A] M'
+  /-- The structure map exhibits `M'` as the base change of `M`. Use
+  `Module.BaseChange.isBaseChange` instead. -/
+  isBaseChange' : IsBaseChange B toLinearMap
+
+namespace BaseChange
+
+variable {A M B M' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
+  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
+  [IsScalarTower A B M']
+
+variable (A B) in
+/-- The structure map `ι A B : M →ₗ[A] M'` of a base change. This is the public name of the
+field `BaseChange.toLinearMap`, with `A` and `B` explicit (`B` cannot be inferred from the type);
+all lemmas are stated in terms of `ι`. -/
+def ι [c : BaseChange A M B M'] : M →ₗ[A] M' :=
+  c.toLinearMap
+
+/-- Two base change structures with the same structure map are equal. -/
+@[ext]
+theorem ext {s₁ s₂ : BaseChange A M B M'}
+    (h : ι A B (c := s₁) = ι A B (c := s₂)) : s₁ = s₂ := by
+  obtain ⟨f, hf⟩ := s₁
+  obtain ⟨g, hg⟩ := s₂
+  obtain rfl : f = g := h
+  rfl
+
+variable (A M B M') in
+/-- The structure map exhibits `M'` as the base change of `M`. -/
+theorem isBaseChange [BaseChange A M B M'] : IsBaseChange B (ι A B : M →ₗ[A] M') :=
+  isBaseChange'
+
+variable (A M B) in
+/-- The base change `B ⊗[A] M`, with structure map `m ↦ 1 ⊗ₜ m`. -/
+instance tensorProduct : BaseChange A M B (B ⊗[A] M) where
+  toLinearMap := TensorProduct.mk A B M 1
+  isBaseChange' := TensorProduct.isBaseChange A M B
+
+/-- Not a `simp` lemma: `ι` is the `simp` normal form, so that lemmas about `ι` apply. -/
+theorem ι_tensorProduct (m : M) : ι A B (M' := B ⊗[A] M) m = 1 ⊗ₜ m := rfl
+
+end BaseChange
+
+end Module

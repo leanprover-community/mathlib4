@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.Complex.Module
-public import Mathlib.RingTheory.BaseChange
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 
 /-!

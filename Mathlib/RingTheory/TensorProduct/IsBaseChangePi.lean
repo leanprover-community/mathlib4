@@ -20,6 +20,8 @@ This file proves that several constructions in linear algebra
 commute with base change, as expressed by `IsBaseChange`.
 
 * `IsBaseChange.prodMap`, `IsBaseChange.pi`: binary and finite products.
+* `Module.BaseChange.prod`: the chosen base change of a product is the product of the chosen base
+  changes.
 
 In particular, localization of modules commutes with binary and finite products.
 
@@ -151,3 +153,23 @@ theorem finsuppPow (ibc : IsBaseChange S ε) :
 end DirectSum
 
 end IsBaseChange
+
+namespace Module.BaseChange
+
+variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
+  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
+  [IsScalarTower A B M'] [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
+  [Module B N'] [IsScalarTower A B N'] [BaseChange A M B M'] [BaseChange A N B N']
+
+instance prod : BaseChange A (M × N) B (M' × N') where
+  toLinearMap := (ι A B : M →ₗ[A] M').prodMap (ι A B : N →ₗ[A] N')
+  isBaseChange' := .prodMap _ _ (isBaseChange A M B M') (isBaseChange A N B N')
+
+@[simp]
+theorem ι_prod (x : M × N) :
+    ι A B (M' := M' × N') x = (ι A B (M' := M') x.1, ι A B (M' := N') x.2) := rfl
+
+theorem ι_prod_eq_prodMap :
+    ι A B (M := M × N) (M' := M' × N') = (ι A B (M' := M')).prodMap (ι A B (M' := N')) := rfl
+
+end Module.BaseChange
