@@ -18,22 +18,22 @@ In this file, we transfer a distance and (pseudo-)metric space structure across 
 
 public section
 
-variable {α β : Type*}
+variable {α X : Type*}
 
 namespace Equiv
 
-variable (e : α ≃ β)
+variable (e : α ≃ X)
 
 -- See note [instance transfer via equivalence]
 /-- Transfer a `Dist` across an `Equiv` -/
-protected abbrev dist (e : α ≃ β) [Dist β] : Dist α := ⟨fun x y ↦ dist (e.toFun x) (e.toFun y)⟩
+protected abbrev dist (e : α ≃ X) [Dist X] : Dist α := ⟨fun x y ↦ dist (e.toFun x) (e.toFun y)⟩
 
 /-- Transfer a `PseudoMetricSpace` across an `Equiv` -/
-protected abbrev pseudometricSpace [PseudoMetricSpace β] (e : α ≃ β) : PseudoMetricSpace α :=
+protected abbrev pseudometricSpace [PseudoMetricSpace X] (e : α ≃ X) : PseudoMetricSpace α :=
   .induced e.toFun ‹_›
 
 /-- Transfer a `MetricSpace` across an `Equiv` -/
-protected abbrev metricSpace [MetricSpace β] (e : α ≃ β) : MetricSpace α :=
+protected abbrev metricSpace [MetricSpace X] (e : α ≃ X) : MetricSpace α :=
   .induced e.toFun e.injective ‹_›
 
 end Equiv

@@ -11,6 +11,9 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Topology.Clopen
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Small inductive dimension
 
@@ -36,7 +39,7 @@ Formalize the large inductive dimension as well.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Inductive_dimension
+* {url}`https://en.wikipedia.org/wiki/Inductive_dimension`
 -/
 
 public section
@@ -102,6 +105,7 @@ speaking, it is (-1)-dimensional.
 
 An equivalent characterization is that a zero-dimensional space is one with a basis of clopen
 sets. -/
+@[pibase topology P000050]
 abbrev ZeroDimensionalSpace :=
   HasSmallInductiveDimensionLT X 1
 
@@ -172,7 +176,7 @@ theorem ZeroDimensionalSpace.of_hasBasis
 
 instance [DiscreteTopology X] : ZeroDimensionalSpace X := by
   rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
-  simpa using isTopologicalBasis_opens (α := X)
+  simpa using isTopologicalBasis_opens (X := X)
 
 instance [IndiscreteTopology X] : ZeroDimensionalSpace X := by
   refine ZeroDimensionalSpace.of_hasBasis fun x ↦ ?_

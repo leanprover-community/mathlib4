@@ -19,21 +19,21 @@ make the equivalence a homeomorphism between the original space and the transpor
 
 @[expose] public section
 
-variable {α β : Type*}
+variable {α X : Type*}
 
 namespace Equiv
 
 -- See note [instance transfer via equivalence]
 /-- Transfer a `TopologicalSpace` across an `Equiv` -/
-protected abbrev topologicalSpace [TopologicalSpace β] (e : α ≃ β) :
+protected abbrev topologicalSpace [TopologicalSpace X] (e : α ≃ X) :
     TopologicalSpace α :=
   .induced e.toFun ‹_›
 
-/-- An equivalence `e : α ≃ β` gives a homeomorphism `α ≃ₜ β` where the topological space structure
-on `α` is the one obtained by transporting the topological space structure on `β` back along `e`. -/
-def homeomorph [TopologicalSpace β] (e : α ≃ β) :
+/-- An equivalence `e : α ≃ X` gives a homeomorphism `α ≃ₜ X` where the topological space structure
+on `α` is the one obtained by transporting the topological space structure on `X` back along `e`. -/
+def homeomorph [TopologicalSpace X] (e : α ≃ X) :
     letI := e.topologicalSpace
-    α ≃ₜ β :=
+    α ≃ₜ X :=
   letI := e.topologicalSpace
   { e with
     continuous_toFun := continuous_induced_dom

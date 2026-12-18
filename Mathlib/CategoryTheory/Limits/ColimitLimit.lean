@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.CategoryTheory.ConcreteCategory.Elementwise
 import Mathlib.CategoryTheory.Limits.Types.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The morphism comparing a colimit of limits with the corresponding limit of colimits.
 
@@ -17,7 +20,7 @@ In this file, we introduce morphisms which allow to study the commutation of lim
 with colimits.
 
 In the case of an uncurried functor `F : J × K ⥤ C` there is always a
-morphism $\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)$ (see `colimitLimitToLimitColimit`).
+morphism $`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)` (see `colimitLimitToLimitColimit`).
 While it is not usually an isomorphism, with additional hypotheses on `J` and `K` it may be,
 in which case we say that "colimits commute with limits".
 
@@ -33,7 +36,7 @@ is that when `C = Type`, filtered colimits commute with finite limits.
 
 ## References
 
-* [F. Borceux, _Handbook of Categorical Algebra 1_][borceux-vol1], Section 2.13
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.13
 * [Stacks: Filtered colimits](https://stacks.math.columbia.edu/tag/002W)
 -/
 
@@ -66,7 +69,7 @@ variable [HasLimitsOfShape J C]
 variable [HasColimitsOfShape K C]
 
 /-- The universal morphism
-$\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)$.
+$`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)`.
 -/
 noncomputable def colimitLimitToLimitColimit :
     colimit (curry.obj (Prod.swap K J ⋙ F) ⋙ lim) ⟶ limit (curry.obj F ⋙ colim) :=

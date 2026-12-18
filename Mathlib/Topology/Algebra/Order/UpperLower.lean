@@ -33,11 +33,11 @@ open scoped Pointwise
 /-- Ad hoc class stating that the closure of an upper set is an upper set. This is used to state
 lemmas that do not mention algebraic operations for both the additive and multiplicative versions
 simultaneously. If you find a satisfying replacement for this typeclass, please remove it! -/
-class HasUpperLowerClosure (α : Type*) [TopologicalSpace α] [Preorder α] : Prop where
-  isUpperSet_closure : ∀ s : Set α, IsUpperSet s → IsUpperSet (closure s)
-  isLowerSet_closure : ∀ s : Set α, IsLowerSet s → IsLowerSet (closure s)
-  isOpen_upperClosure : ∀ s : Set α, IsOpen s → IsOpen (upperClosure s : Set α)
-  isOpen_lowerClosure : ∀ s : Set α, IsOpen s → IsOpen (lowerClosure s : Set α)
+class HasUpperLowerClosure (X : Type*) [TopologicalSpace X] [Preorder X] : Prop where
+  isUpperSet_closure : ∀ s : Set X, IsUpperSet s → IsUpperSet (closure s)
+  isLowerSet_closure : ∀ s : Set X, IsLowerSet s → IsLowerSet (closure s)
+  isOpen_upperClosure : ∀ s : Set X, IsOpen s → IsOpen (upperClosure s : Set X)
+  isOpen_lowerClosure : ∀ s : Set X, IsOpen s → IsOpen (lowerClosure s : Set X)
 
 variable {α : Type*} [TopologicalSpace α]
 

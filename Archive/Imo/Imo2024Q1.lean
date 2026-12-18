@@ -12,14 +12,15 @@ public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import Mathlib.Tactic.Peel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2024 Q1
 
-Determine all real numbers $\alpha$ such that, for every positive integer $n$, the integer
-\[
-\lfloor \alpha \rfloor + \lfloor 2\alpha \rfloor + \cdots + \lfloor n\alpha \rfloor
-\]
-is a multiple of~$n$.
+Determine all real numbers $`\alpha` such that, for every positive integer `n`, the integer
+$$`\lfloor \alpha \rfloor + \lfloor 2\alpha \rfloor + \cdots + \lfloor n\alpha \rfloor`
+is a multiple of~`n`.
 
 We follow Solution 3 from the
 [official solutions](https://www.imo2024.uk/s/IMO-2024-Paper-1-Solutions.pdf).

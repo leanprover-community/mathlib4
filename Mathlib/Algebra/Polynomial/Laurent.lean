@@ -11,13 +11,16 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Polynomial.Inductions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Laurent polynomials
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the
 form
-$$
+$$`
 \sum_{i \in \mathbb{Z}} a_i T ^ i
-$$
+`
 where the sum extends over a finite subset of `ℤ`.  Thus, negative exponents are allowed.  The
 coefficients come from the semiring `R` and the variable `T` commutes with everything.
 
@@ -158,7 +161,7 @@ For these reasons, the definition of `T` is as a sequence.
 -/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
-@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
+@[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if m = n then 1 else 0 :=
   Finsupp.single_apply
 
 @[simp]
