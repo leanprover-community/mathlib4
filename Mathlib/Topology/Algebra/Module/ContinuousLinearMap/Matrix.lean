@@ -31,6 +31,7 @@ namespace Matrix
 variable {m n R M : Type*}
     [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
 
+set_option fun_prop.reducibleApply false in
 variable (n R M) in
 /-- {name}`Matrix.diag` as a continuous linear map. -/
 def diagContinuousLinearMap :
