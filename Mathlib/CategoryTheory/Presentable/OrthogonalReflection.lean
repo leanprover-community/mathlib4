@@ -62,7 +62,8 @@ errata to this book, the implication (ii) → (i) is wrong when `κ = ℵ₀`).
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -193,7 +194,7 @@ variable [HasPushouts C]
 
 /-- The intermediate object in the definition of the morphism `toSucc W Z : Z ⟶ succ W Z`.
 It is the pushout of the following square:
-```lean
+```
 ∐ D₁.obj₁ ⟶ ∐ D₁.obj₂
    |           |
    v           v
