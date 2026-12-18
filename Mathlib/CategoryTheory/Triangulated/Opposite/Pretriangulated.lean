@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Triangle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pretriangulated structure on the opposite category
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
 
 /-!
-# Sine enclosures for interval_dyadic_real
+# Sine enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.sin` using `Real.cos` and `Real.pi`.
