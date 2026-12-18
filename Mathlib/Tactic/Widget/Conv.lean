@@ -152,7 +152,7 @@ where
     | _ =>
       if let some n := n then do -- found the argument (it is `acc[n]`)
         let bis : Array BinderInfo :=
-          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).map (·.bInfo)
+          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).2.map (·.bInfo)
         if bis[n]? == some .default then -- explicit argument
           -- find the number of explicit arguments between the head and this arg (inclusive)
           arg ((bis.take n).count .default + 1)

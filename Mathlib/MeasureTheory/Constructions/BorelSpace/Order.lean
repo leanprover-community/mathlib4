@@ -49,18 +49,18 @@ open scoped Topology NNReal ENNReal MeasureTheory
 
 universe u v w x y
 
-variable {α β γ δ : Type*} {ι : Sort y} {s t u : Set α}
+variable {X Y Z δ : Type*} {ι : Sort y} {s t u : Set X}
 
 section OrderTopology
 
-variable (α)
-variable [TopologicalSpace α] [SecondCountableTopology α] [LinearOrder α] [OrderTopology α]
+variable (X)
+variable [TopologicalSpace X] [SecondCountableTopology X] [LinearOrder X] [OrderTopology X]
 
-theorem borel_eq_generateFrom_Iio : borel α = .generateFrom (range Iio) := by
+theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
   refine le_antisymm ?_ (generateFrom_le ?_)
-  · rw [borel_eq_generateFrom_of_subbasis (@OrderTopology.topology_eq_generate_intervals α _ _ _)]
-    let : MeasurableSpace α := MeasurableSpace.generateFrom (range Iio)
-    have H : ∀ a : α, MeasurableSet (Iio a) := fun a => GenerateMeasurable.basic _ ⟨_, rfl⟩
+  · rw [borel_eq_generateFrom_of_subbasis (@OrderTopology.topology_eq_generate_intervals X _ _ _)]
+    let : MeasurableSpace X := MeasurableSpace.generateFrom (range Iio)
+    have H : ∀ a : X, MeasurableSet (Iio a) := fun a => GenerateMeasurable.basic _ ⟨_, rfl⟩
     refine generateFrom_le ?_
     rintro _ ⟨a, rfl | rfl⟩
     · rcases em (∃ b, a ⋖ b) with ⟨b, hb⟩ | hcovBy
@@ -78,11 +78,11 @@ theorem borel_eq_generateFrom_Iio : borel α = .generateFrom (range Iio) := by
     intro a
     exact GenerateMeasurable.basic _ isOpen_Iio
 
-theorem borel_eq_generateFrom_Ioi : borel α = .generateFrom (range Ioi) :=
-  @borel_eq_generateFrom_Iio αᵒᵈ _ (by infer_instance : SecondCountableTopology α) _ _
+theorem borel_eq_generateFrom_Ioi : borel X = .generateFrom (range Ioi) :=
+  @borel_eq_generateFrom_Iio Xᵒᵈ _ (by infer_instance : SecondCountableTopology X) _ _
 
 theorem borel_eq_generateFrom_Iic :
-    borel α = MeasurableSpace.generateFrom (range Iic) := by
+    borel X = MeasurableSpace.generateFrom (range Iic) := by
   rw [borel_eq_generateFrom_Ioi]
   refine le_antisymm ?_ ?_
   · refine MeasurableSpace.generateFrom_le fun t ht => ?_
@@ -94,65 +94,65 @@ theorem borel_eq_generateFrom_Iic :
     rw [← compl_Ioi]
     exact (MeasurableSpace.measurableSet_generateFrom (mem_range.mpr ⟨u, rfl⟩)).compl
 
-theorem borel_eq_generateFrom_Ici : borel α = MeasurableSpace.generateFrom (range Ici) :=
-  @borel_eq_generateFrom_Iic αᵒᵈ _ _ _ _
+theorem borel_eq_generateFrom_Ici : borel X = MeasurableSpace.generateFrom (range Ici) :=
+  @borel_eq_generateFrom_Iic Xᵒᵈ _ _ _ _
 
 end OrderTopology
 
 section Orders
 
-variable [TopologicalSpace α] {mα : MeasurableSpace α} [OpensMeasurableSpace α]
+variable [TopologicalSpace X] {mα : MeasurableSpace X} [OpensMeasurableSpace X]
 variable {mδ : MeasurableSpace δ}
 
 section Preorder
 
-variable [Preorder α] {a b x : α} {μ : Measure α}
+variable [Preorder X] {a b x : X} {μ : Measure X}
 
 @[simp, measurability]
-theorem measurableSet_Ici [ClosedIciTopology α] : MeasurableSet (Ici a) :=
+theorem measurableSet_Ici [ClosedIciTopology X] : MeasurableSet (Ici a) :=
   isClosed_Ici.measurableSet
 
-theorem nullMeasurableSet_Ici [ClosedIciTopology α] : NullMeasurableSet (Ici a) μ :=
+theorem nullMeasurableSet_Ici [ClosedIciTopology X] : NullMeasurableSet (Ici a) μ :=
   measurableSet_Ici.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Iic [ClosedIicTopology α] : MeasurableSet (Iic a) :=
+theorem measurableSet_Iic [ClosedIicTopology X] : MeasurableSet (Iic a) :=
   isClosed_Iic.measurableSet
 
-theorem nullMeasurableSet_Iic [ClosedIicTopology α] : NullMeasurableSet (Iic a) μ :=
+theorem nullMeasurableSet_Iic [ClosedIicTopology X] : NullMeasurableSet (Iic a) μ :=
   measurableSet_Iic.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Icc [OrderClosedTopology α] : MeasurableSet (Icc a b) :=
+theorem measurableSet_Icc [OrderClosedTopology X] : MeasurableSet (Icc a b) :=
   isClosed_Icc.measurableSet
 
-theorem nullMeasurableSet_Icc [OrderClosedTopology α] : NullMeasurableSet (Icc a b) μ :=
+theorem nullMeasurableSet_Icc [OrderClosedTopology X] : NullMeasurableSet (Icc a b) μ :=
   measurableSet_Icc.nullMeasurableSet
 
-instance nhdsWithin_Ici_isMeasurablyGenerated [ClosedIciTopology α] :
+instance nhdsWithin_Ici_isMeasurablyGenerated [ClosedIciTopology X] :
     (𝓝[Ici b] a).IsMeasurablyGenerated :=
   measurableSet_Ici.nhdsWithin_isMeasurablyGenerated _
 
-instance nhdsWithin_Iic_isMeasurablyGenerated [ClosedIicTopology α] :
+instance nhdsWithin_Iic_isMeasurablyGenerated [ClosedIicTopology X] :
     (𝓝[Iic b] a).IsMeasurablyGenerated :=
   measurableSet_Iic.nhdsWithin_isMeasurablyGenerated _
 
-instance nhdsWithin_Icc_isMeasurablyGenerated [OrderClosedTopology α] :
+instance nhdsWithin_Icc_isMeasurablyGenerated [OrderClosedTopology X] :
     IsMeasurablyGenerated (𝓝[Icc a b] x) := by
   rw [← Ici_inter_Iic, nhdsWithin_inter]
   infer_instance
 
-instance atTop_isMeasurablyGenerated [ClosedIciTopology α] :
-    (Filter.atTop : Filter α).IsMeasurablyGenerated :=
+instance atTop_isMeasurablyGenerated [ClosedIciTopology X] :
+    (Filter.atTop : Filter X).IsMeasurablyGenerated :=
   @Filter.iInf_isMeasurablyGenerated _ _ _ _ fun a =>
     (measurableSet_Ici : MeasurableSet (Ici a)).principal_isMeasurablyGenerated
 
-instance atBot_isMeasurablyGenerated [ClosedIicTopology α] :
-    (Filter.atBot : Filter α).IsMeasurablyGenerated :=
+instance atBot_isMeasurablyGenerated [ClosedIicTopology X] :
+    (Filter.atBot : Filter X).IsMeasurablyGenerated :=
   @Filter.iInf_isMeasurablyGenerated _ _ _ _ fun a =>
     (measurableSet_Iic : MeasurableSet (Iic a)).principal_isMeasurablyGenerated
 
-instance [R1Space α] : IsMeasurablyGenerated (cocompact α) where
+instance [R1Space X] : IsMeasurablyGenerated (cocompact X) where
   exists_measurable_subset := by
     intro _ hs
     obtain ⟨t, ht, hts⟩ := mem_cocompact.mp hs
@@ -163,20 +163,20 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder α] [OrderClosedTopology α] [SecondCountableTopology α] {a : α}
+variable [PartialOrder X] [OrderClosedTopology X] [SecondCountableTopology X] {a : X}
 
-theorem measurableSet_le' : MeasurableSet { p : α × α | p.1 ≤ p.2 } :=
+theorem measurableSet_le' : MeasurableSet { p : X × X | p.1 ≤ p.2 } :=
   OrderClosedTopology.isClosed_le'.measurableSet
 
 @[fun_prop]
-theorem measurable_le : Measurable fun p : α × α => p.1 ≤ p.2 :=
+theorem measurable_le : Measurable fun p : X × X => p.1 ≤ p.2 :=
   measurableSet_setOfPred.mp measurableSet_le'
 
-theorem measurableSet_le {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem measurableSet_le {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     MeasurableSet { a | f a ≤ g a } :=
   hf.prodMk hg measurableSet_le'
 
-theorem Measurable.le' {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.le' {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun a => f a ≤ g a := by
   fun_prop
 
@@ -184,113 +184,113 @@ end PartialOrder
 
 section LinearOrder
 
-variable [LinearOrder α] {a b x : α} {μ : Measure α}
+variable [LinearOrder X] {a b x : X} {μ : Measure X}
 
 -- we open this scope only here to avoid issues with list being treated as intervals above
 open scoped Interval
 
 @[simp, measurability]
-theorem measurableSet_Iio [ClosedIciTopology α] : MeasurableSet (Iio a) :=
+theorem measurableSet_Iio [ClosedIciTopology X] : MeasurableSet (Iio a) :=
   isOpen_Iio.measurableSet
 
-theorem nullMeasurableSet_Iio [ClosedIciTopology α] : NullMeasurableSet (Iio a) μ :=
+theorem nullMeasurableSet_Iio [ClosedIciTopology X] : NullMeasurableSet (Iio a) μ :=
   measurableSet_Iio.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Ioi [ClosedIicTopology α] : MeasurableSet (Ioi a) :=
+theorem measurableSet_Ioi [ClosedIicTopology X] : MeasurableSet (Ioi a) :=
   isOpen_Ioi.measurableSet
 
-theorem nullMeasurableSet_Ioi [ClosedIicTopology α] : NullMeasurableSet (Ioi a) μ :=
+theorem nullMeasurableSet_Ioi [ClosedIicTopology X] : NullMeasurableSet (Ioi a) μ :=
   measurableSet_Ioi.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Ioo [OrderClosedTopology α] : MeasurableSet (Ioo a b) :=
+theorem measurableSet_Ioo [OrderClosedTopology X] : MeasurableSet (Ioo a b) :=
   isOpen_Ioo.measurableSet
 
-theorem nullMeasurableSet_Ioo [OrderClosedTopology α] : NullMeasurableSet (Ioo a b) μ :=
+theorem nullMeasurableSet_Ioo [OrderClosedTopology X] : NullMeasurableSet (Ioo a b) μ :=
   measurableSet_Ioo.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Ioc [ClosedIicTopology α] : MeasurableSet (Ioc a b) :=
+theorem measurableSet_Ioc [ClosedIicTopology X] : MeasurableSet (Ioc a b) :=
   measurableSet_Ioi.inter measurableSet_Iic
 
-theorem nullMeasurableSet_Ioc [ClosedIicTopology α] : NullMeasurableSet (Ioc a b) μ :=
+theorem nullMeasurableSet_Ioc [ClosedIicTopology X] : NullMeasurableSet (Ioc a b) μ :=
   measurableSet_Ioc.nullMeasurableSet
 
 @[simp, measurability]
-theorem measurableSet_Ico [ClosedIciTopology α] : MeasurableSet (Ico a b) :=
+theorem measurableSet_Ico [ClosedIciTopology X] : MeasurableSet (Ico a b) :=
   measurableSet_Ici.inter measurableSet_Iio
 
-theorem nullMeasurableSet_Ico [ClosedIciTopology α] : NullMeasurableSet (Ico a b) μ :=
+theorem nullMeasurableSet_Ico [ClosedIciTopology X] : NullMeasurableSet (Ico a b) μ :=
   measurableSet_Ico.nullMeasurableSet
 
-instance nhdsWithin_Ioi_isMeasurablyGenerated [ClosedIicTopology α] :
+instance nhdsWithin_Ioi_isMeasurablyGenerated [ClosedIicTopology X] :
     (𝓝[Ioi b] a).IsMeasurablyGenerated :=
   measurableSet_Ioi.nhdsWithin_isMeasurablyGenerated _
 
-instance nhdsWithin_Iio_isMeasurablyGenerated [ClosedIciTopology α] :
+instance nhdsWithin_Iio_isMeasurablyGenerated [ClosedIciTopology X] :
     (𝓝[Iio b] a).IsMeasurablyGenerated :=
   measurableSet_Iio.nhdsWithin_isMeasurablyGenerated _
 
-instance nhdsWithin_uIcc_isMeasurablyGenerated [OrderClosedTopology α] :
+instance nhdsWithin_uIcc_isMeasurablyGenerated [OrderClosedTopology X] :
     IsMeasurablyGenerated (𝓝[[[a, b]]] x) :=
   nhdsWithin_Icc_isMeasurablyGenerated
 
 section SecondCountableTopology
 
-variable [SecondCountableTopology α]
+variable [SecondCountableTopology X]
 
 section OrderClosedTopology
 
-variable [OrderClosedTopology α]
+variable [OrderClosedTopology X]
 
-theorem measurableSet_lt' : MeasurableSet { p : α × α | p.1 < p.2 } :=
+theorem measurableSet_lt' : MeasurableSet { p : X × X | p.1 < p.2 } :=
   (isOpen_lt continuous_fst continuous_snd).measurableSet
 
 @[fun_prop]
-theorem measurable_lt : Measurable fun p : α × α => p.1 < p.2 :=
+theorem measurable_lt : Measurable fun p : X × X => p.1 < p.2 :=
   measurableSet_setOfPred.mp measurableSet_lt'
 
-theorem measurableSet_lt {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem measurableSet_lt {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     MeasurableSet { a | f a < g a } :=
   hf.prodMk hg measurableSet_lt'
 
-theorem Measurable.lt {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.lt {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun a => f a < g a := by
   fun_prop
 
 theorem nullMeasurableSet_lt {μ : Measure δ}
-    {f g : δ → α} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
+    {f g : δ → X} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     NullMeasurableSet { a | f a < g a } μ :=
   (hf.prodMk hg).nullMeasurable measurableSet_lt'
 
-theorem nullMeasurableSet_lt' {μ : Measure (α × α)} :
-    NullMeasurableSet { p : α × α | p.1 < p.2 } μ :=
+theorem nullMeasurableSet_lt' {μ : Measure (X × X)} :
+    NullMeasurableSet { p : X × X | p.1 < p.2 } μ :=
   measurableSet_lt'.nullMeasurableSet
 
 theorem nullMeasurableSet_le {μ : Measure δ}
-    {f g : δ → α} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
+    {f g : δ → X} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     NullMeasurableSet { a | f a ≤ g a } μ :=
   (hf.prodMk hg).nullMeasurable measurableSet_le'
 
 @[fun_prop]
-theorem Measurable.max {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.max {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun a => max (f a) (g a) := by
   simpa only [max_def'] using! hf.piecewise (measurableSet_le hg hf) hg
 
 @[fun_prop]
-nonrec theorem AEMeasurable.max {f g : δ → α} {μ : Measure δ} (hf : AEMeasurable f μ)
+nonrec theorem AEMeasurable.max {f g : δ → X} {μ : Measure δ} (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) : AEMeasurable (fun a => max (f a) (g a)) μ :=
   ⟨fun a => max (hf.mk f a) (hg.mk g a), hf.measurable_mk.max hg.measurable_mk,
     EventuallyEq.comp₂ hf.ae_eq_mk _ hg.ae_eq_mk⟩
 
 @[fun_prop]
-theorem Measurable.min {f g : δ → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.min {f g : δ → X} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun a => min (f a) (g a) := by
   simpa only [min_def] using! hf.piecewise (measurableSet_le hf hg) hg
 
 @[fun_prop]
-nonrec theorem AEMeasurable.min {f g : δ → α} {μ : Measure δ} (hf : AEMeasurable f μ)
+nonrec theorem AEMeasurable.min {f g : δ → X} {μ : Measure δ} (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) : AEMeasurable (fun a => min (f a) (g a)) μ :=
   ⟨fun a => min (hf.mk f a) (hg.mk g a), hf.measurable_mk.min hg.measurable_mk,
     EventuallyEq.comp₂ hf.ae_eq_mk _ hg.ae_eq_mk⟩
@@ -299,10 +299,10 @@ end OrderClosedTopology
 
 section OrderTopology
 
-variable [OrderTopology α]
+variable [OrderTopology X]
 
 @[to_dual]
-private theorem MeasurableSet.of_mem_nhdsGT_aux {s : Set α} (h : ∀ x ∈ s, s ∈ 𝓝[>] x)
+private theorem MeasurableSet.of_mem_nhdsGT_aux {s : Set X} (h : ∀ x ∈ s, s ∈ 𝓝[>] x)
     (h' : ∀ x ∈ s, ∃ y, x < y) : MeasurableSet s := by
   choose! M hM using h'
   suffices H : (s \ interior s).Countable by
@@ -327,7 +327,7 @@ private theorem MeasurableSet.of_mem_nhdsGT_aux {s : Set α} (h : ∀ x ∈ s, s
 
 /-- If a set is a right-neighborhood of all of its points, then it is measurable. -/
 @[to_dual /-- If a set is a left-neighborhood of all of its points, then it is measurable. -/]
-theorem MeasurableSet.of_mem_nhdsGT {s : Set α} (h : ∀ x ∈ s, s ∈ 𝓝[>] x) : MeasurableSet s := by
+theorem MeasurableSet.of_mem_nhdsGT {s : Set X} (h : ∀ x ∈ s, s ∈ 𝓝[>] x) : MeasurableSet s := by
   by_cases H : ∃ x ∈ s, IsTop x
   · rcases H with ⟨x₀, x₀s, h₀⟩
     have : s = { x₀ } ∪ s \ { x₀ } := by rw [union_sdiff_cancel (singleton_subset_iff.2 x₀s)]
@@ -335,7 +335,7 @@ theorem MeasurableSet.of_mem_nhdsGT {s : Set α} (h : ∀ x ∈ s, s ∈ 𝓝[>]
     refine (measurableSet_singleton _).union ?_
     have A : ∀ x ∈ s \ { x₀ }, x < x₀ := fun x hx => lt_of_le_of_ne (h₀ _) (by simpa using hx.2)
     refine .of_mem_nhdsGT_aux (fun x hx => ?_) fun x hx => ⟨x₀, A x hx⟩
-    obtain ⟨u, hu, us⟩ : ∃ (u : α), u ∈ Ioi x ∧ Ioo x u ⊆ s :=
+    obtain ⟨u, hu, us⟩ : ∃ (u : X), u ∈ Ioi x ∧ Ioo x u ⊆ s :=
       (mem_nhdsGT_iff_exists_Ioo_subset' (A x hx)).1 (h x hx.1)
     refine (mem_nhdsGT_iff_exists_Ioo_subset' (A x hx)).2 ⟨u, hu, fun y hy => ⟨us hy, ?_⟩⟩
     exact ne_of_lt (hy.2.trans_le (h₀ _))
@@ -346,15 +346,15 @@ theorem MeasurableSet.of_mem_nhdsGT {s : Set α} (h : ∀ x ∈ s, s ∈ 𝓝[>]
 
 /-- A right-continuous function on a second-countable linear order is measurable. -/
 @[to_dual /-- A left-continuous function on a second-countable linear order is measurable. -/]
-theorem IsRightContinuous.measurable [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β]
-    {f : α → β} (hf : IsRightContinuous f) : Measurable f :=
+theorem IsRightContinuous.measurable [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+    {f : X → Y} (hf : IsRightContinuous f) : Measurable f :=
   measurable_of_isOpen fun _ hu ↦ .of_mem_nhdsGT fun x hx ↦ hf x (hu.mem_nhds hx)
 
 end OrderTopology
 
 end SecondCountableTopology
 
-theorem Set.OrdConnected.measurableSet [OrderClosedTopology α] (h : OrdConnected s) :
+theorem Set.OrdConnected.measurableSet [OrderClosedTopology X] (h : OrdConnected s) :
     MeasurableSet s := by
   let u := ⋃ (x ∈ s) (y ∈ s), Ioo x y
   have huopen : IsOpen u := isOpen_biUnion fun _ _ => isOpen_biUnion fun _ _ => isOpen_Ioo
@@ -365,26 +365,26 @@ theorem Set.OrdConnected.measurableSet [OrderClosedTopology α] (h : OrdConnecte
   rw [← union_sdiff_cancel this]
   exact humeas.union hfinite.measurableSet
 
-theorem IsPreconnected.measurableSet [OrderClosedTopology α] (h : IsPreconnected s) :
+theorem IsPreconnected.measurableSet [OrderClosedTopology X] (h : IsPreconnected s) :
     MeasurableSet s :=
   h.ordConnected.measurableSet
 
-theorem generateFrom_Icc_mem_le_borel {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderClosedTopology α] (s t : Set α) :
+theorem generateFrom_Icc_mem_le_borel {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderClosedTopology X] (s t : Set X) :
     MeasurableSpace.generateFrom { S | ∃ l ∈ s, ∃ u ∈ t, l ≤ u ∧ Icc l u = S }
-      ≤ borel α := by
+      ≤ borel X := by
   apply generateFrom_le
-  borelize α
+  borelize X
   rintro _ ⟨a, -, b, -, -, rfl⟩
   exact measurableSet_Icc
 
-theorem Dense.borel_eq_generateFrom_Icc_mem_aux {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] {s : Set α} (hd : Dense s)
-    (hbot : ∀ x, IsBot x → x ∈ s) (hIoo : ∀ x y : α, x < y → Ioo x y = ∅ → x ∈ s) :
-    borel α = .generateFrom {S : Set α | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S} := by
-  set S : Set (Set α) := { S | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S }
+theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] {s : Set X} (hd : Dense s)
+    (hbot : ∀ x, IsBot x → x ∈ s) (hIoo : ∀ x y : X, x < y → Ioo x y = ∅ → x ∈ s) :
+    borel X = .generateFrom {S : Set X | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S} := by
+  set S : Set (Set X) := { S | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S }
   refine le_antisymm ?_ (generateFrom_Icc_mem_le_borel _ _)
-  let : MeasurableSpace α := generateFrom S
+  let : MeasurableSpace X := generateFrom S
   rw [borel_eq_generateFrom_Iio]
   refine generateFrom_le (forall_mem_range.2 fun a => ?_)
   rcases hd.exists_countable_dense_subset_bot_top with ⟨t, hts, hc, htd, htb, -⟩
@@ -416,36 +416,36 @@ theorem Dense.borel_eq_generateFrom_Icc_mem_aux {α : Type*} [TopologicalSpace �
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
       exact .basic _ ⟨x, hts hx, b, hbs, hlt, mem_singleton _⟩
 
-theorem Dense.borel_eq_generateFrom_Icc_mem {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] [DenselyOrdered α] [NoMinOrder α] {s : Set α}
+theorem Dense.borel_eq_generateFrom_Icc_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}
     (hd : Dense s) :
-    borel α = .generateFrom { S : Set α | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S } :=
+    borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l ≤ u ∧ Icc l u = S } :=
   hd.borel_eq_generateFrom_Icc_mem_aux (by simp) fun _ _ hxy H =>
     ((nonempty_Ioo.2 hxy).ne_empty H).elim
 
-theorem borel_eq_generateFrom_Icc (α : Type*) [TopologicalSpace α] [SecondCountableTopology α]
-    [LinearOrder α] [OrderTopology α] :
-    borel α = .generateFrom { S : Set α | ∃ (l u : α), l ≤ u ∧ Icc l u = S } := by
+theorem borel_eq_generateFrom_Icc (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
+    [LinearOrder X] [OrderTopology X] :
+    borel X = .generateFrom { S : Set X | ∃ (l u : X), l ≤ u ∧ Icc l u = S } := by
   simpa only [exists_prop, mem_univ, true_and] using
-    (@dense_univ α _).borel_eq_generateFrom_Icc_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
+    (@dense_univ X _).borel_eq_generateFrom_Icc_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
       mem_univ _
 
-theorem generateFrom_Ico_mem_le_borel {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderClosedTopology α] (s t : Set α) :
+theorem generateFrom_Ico_mem_le_borel {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderClosedTopology X] (s t : Set X) :
     MeasurableSpace.generateFrom { S | ∃ l ∈ s, ∃ u ∈ t, l < u ∧ Ico l u = S }
-      ≤ borel α := by
+      ≤ borel X := by
   apply generateFrom_le
-  borelize α
+  borelize X
   rintro _ ⟨a, -, b, -, -, rfl⟩
   exact measurableSet_Ico
 
-theorem Dense.borel_eq_generateFrom_Ico_mem_aux {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] {s : Set α} (hd : Dense s)
-    (hbot : ∀ x, IsBot x → x ∈ s) (hIoo : ∀ x y : α, x < y → Ioo x y = ∅ → y ∈ s) :
-    borel α = .generateFrom { S : Set α | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S } := by
-  set S : Set (Set α) := { S | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S }
+theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] {s : Set X} (hd : Dense s)
+    (hbot : ∀ x, IsBot x → x ∈ s) (hIoo : ∀ x y : X, x < y → Ioo x y = ∅ → y ∈ s) :
+    borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S } := by
+  set S : Set (Set X) := { S | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S }
   refine le_antisymm ?_ (generateFrom_Ico_mem_le_borel _ _)
-  let : MeasurableSpace α := generateFrom S
+  let : MeasurableSpace X := generateFrom S
   rw [borel_eq_generateFrom_Iio]
   refine generateFrom_le (forall_mem_range.2 fun a => ?_)
   rcases hd.exists_countable_dense_subset_bot_top with ⟨t, hts, hc, htd, htb, -⟩
@@ -474,24 +474,24 @@ theorem Dense.borel_eq_generateFrom_Ico_mem_aux {α : Type*} [TopologicalSpace �
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
       exact .basic _ ⟨x, hts hx, a, ha, hlt, mem_singleton _⟩
 
-theorem Dense.borel_eq_generateFrom_Ico_mem {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] [DenselyOrdered α] [NoMinOrder α] {s : Set α}
+theorem Dense.borel_eq_generateFrom_Ico_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}
     (hd : Dense s) :
-    borel α = .generateFrom { S : Set α | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S } :=
+    borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ico l u = S } :=
   hd.borel_eq_generateFrom_Ico_mem_aux (by simp) fun _ _ hxy H =>
     ((nonempty_Ioo.2 hxy).ne_empty H).elim
 
-theorem borel_eq_generateFrom_Ico (α : Type*) [TopologicalSpace α] [SecondCountableTopology α]
-    [LinearOrder α] [OrderTopology α] :
-    borel α = .generateFrom { S : Set α | ∃ (l u : α), l < u ∧ Ico l u = S } := by
+theorem borel_eq_generateFrom_Ico (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
+    [LinearOrder X] [OrderTopology X] :
+    borel X = .generateFrom { S : Set X | ∃ (l u : X), l < u ∧ Ico l u = S } := by
   simpa only [exists_prop, mem_univ, true_and] using
-    (@dense_univ α _).borel_eq_generateFrom_Ico_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
+    (@dense_univ X _).borel_eq_generateFrom_Ico_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
       mem_univ _
 
-theorem Dense.borel_eq_generateFrom_Ioc_mem_aux {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] {s : Set α} (hd : Dense s)
-    (hbot : ∀ x, IsTop x → x ∈ s) (hIoo : ∀ x y : α, x < y → Ioo x y = ∅ → x ∈ s) :
-    borel α = .generateFrom { S : Set α | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ioc l u = S } := by
+theorem Dense.borel_eq_generateFrom_Ioc_mem_aux {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] {s : Set X} (hd : Dense s)
+    (hbot : ∀ x, IsTop x → x ∈ s) (hIoo : ∀ x y : X, x < y → Ioo x y = ∅ → x ∈ s) :
+    borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ioc l u = S } := by
   convert!
     hd.orderDual.borel_eq_generateFrom_Ico_mem_aux hbot fun x y hlt he => hIoo y x hlt _ using 2
   · ext s
@@ -500,73 +500,73 @@ theorem Dense.borel_eq_generateFrom_Ioc_mem_aux {α : Type*} [TopologicalSpace �
   · erw [Ioo_toDual]
     exact he
 
-theorem Dense.borel_eq_generateFrom_Ioc_mem {α : Type*} [TopologicalSpace α] [LinearOrder α]
-    [OrderTopology α] [SecondCountableTopology α] [DenselyOrdered α] [NoMaxOrder α] {s : Set α}
+theorem Dense.borel_eq_generateFrom_Ioc_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
+    [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMaxOrder X] {s : Set X}
     (hd : Dense s) :
-    borel α = .generateFrom { S : Set α | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ioc l u = S } :=
+    borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ioc l u = S } :=
   hd.borel_eq_generateFrom_Ioc_mem_aux (by simp) fun _ _ hxy H =>
     ((nonempty_Ioo.2 hxy).ne_empty H).elim
 
-theorem borel_eq_generateFrom_Ioc (α : Type*) [TopologicalSpace α] [SecondCountableTopology α]
-    [LinearOrder α] [OrderTopology α] :
-    borel α = .generateFrom { S : Set α | ∃ l u, l < u ∧ Ioc l u = S } := by
+theorem borel_eq_generateFrom_Ioc (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
+    [LinearOrder X] [OrderTopology X] :
+    borel X = .generateFrom { S : Set X | ∃ l u, l < u ∧ Ioc l u = S } := by
   simpa only [exists_prop, mem_univ, true_and] using
-    (@dense_univ α _).borel_eq_generateFrom_Ioc_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
+    (@dense_univ X _).borel_eq_generateFrom_Ioc_mem_aux (fun _ _ => mem_univ _) fun _ _ _ _ =>
       mem_univ _
 
-theorem borel_eq_generateFrom_Ioc_le (α : Type*) [TopologicalSpace α] [SecondCountableTopology α]
-    [LinearOrder α] [OrderTopology α] :
-    borel α = .generateFrom { S : Set α | ∃ l u, l ≤ u ∧ Ioc l u = S } := by
+theorem borel_eq_generateFrom_Ioc_le (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
+    [LinearOrder X] [OrderTopology X] :
+    borel X = .generateFrom { S : Set X | ∃ l u, l ≤ u ∧ Ioc l u = S } := by
   apply le_antisymm
   · rw [borel_eq_generateFrom_Ioc]
     apply generateFrom_mono (by grind)
   · apply generateFrom_le
     rintro - ⟨u, v, -, rfl⟩
-    borelize α
+    borelize X
     exact measurableSet_Ioc
 
 namespace MeasureTheory.Measure
 
 /-- Two finite measures on a Borel space are equal if they agree on all closed-open intervals.  If
-`α` is a conditionally complete linear order with no top element,
+`X` is a conditionally complete linear order with no top element,
 `MeasureTheory.Measure.ext_of_Ico` is an extensionality lemma with weaker assumptions on `μ` and
 `ν`. -/
-theorem ext_of_Ico_finite {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] (μ ν : Measure α)
+theorem ext_of_Ico_finite {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (hμν : μ univ = ν univ) (h : ∀ ⦃a b⦄, a < b → μ (Ico a b) = ν (Ico a b)) :
     μ = ν := by
   refine
-    ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ico α))
-      (isPiSystem_Ico (id : α → α) id) ?_ hμν
+    ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ico X))
+      (isPiSystem_Ico (id : X → X) id) ?_ hμν
   rintro - ⟨a, b, hlt, rfl⟩
   exact h hlt
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Two finite measures on a Borel space are equal if they agree on all open-closed intervals.  If
-`α` is a conditionally complete linear order with no top element,
+`X` is a conditionally complete linear order with no top element,
 `MeasureTheory.Measure.ext_of_Ioc` is an extensionality lemma with weaker assumptions on `μ` and
 `ν`. -/
-theorem ext_of_Ioc_finite {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] (μ ν : Measure α)
+theorem ext_of_Ioc_finite {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (hμν : μ univ = ν univ) (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) :
     μ = ν := by
-  refine @ext_of_Ico_finite αᵒᵈ _ _ _ _ _ ‹_› μ ν _ hμν fun a b hab => ?_
-  erw [Ico_toDual (α := α)]
+  refine @ext_of_Ico_finite Xᵒᵈ _ _ _ _ _ ‹_› μ ν _ hμν fun a b hab => ?_
+  erw [Ico_toDual (α := X)]
   exact h hab
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
 closed-open intervals. -/
-theorem ext_of_Ico' {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] [NoMaxOrder α]
-    (μ ν : Measure α) (hμ : ∀ ⦃a b⦄, a < b → μ (Ico a b) ≠ ∞)
+theorem ext_of_Ico' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] [NoMaxOrder X]
+    (μ ν : Measure X) (hμ : ∀ ⦃a b⦄, a < b → μ (Ico a b) ≠ ∞)
     (h : ∀ ⦃a b⦄, a < b → μ (Ico a b) = ν (Ico a b)) : μ = ν := by
-  rcases exists_countable_dense_bot_top α with ⟨s, hsc, hsd, hsb, _⟩
-  have : (⋃ (l ∈ s) (u ∈ s) (_ : l < u), {Ico l u} : Set (Set α)).Countable :=
+  rcases exists_countable_dense_bot_top X with ⟨s, hsc, hsd, hsb, _⟩
+  have : (⋃ (l ∈ s) (u ∈ s) (_ : l < u), {Ico l u} : Set (Set X)).Countable :=
     hsc.biUnion fun l _ => hsc.biUnion fun u _ => countable_iUnion fun _ => countable_singleton _
   simp only [← ofPred_eq_eq_singleton, ← ofPred_exists] at this
   refine
     Measure.ext_of_generateFrom_of_cover_subset
-      (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ico α)) (isPiSystem_Ico id id) ?_ this
+      (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ico X)) (isPiSystem_Ico id id) ?_ this
       ?_ ?_ ?_
   · rintro _ ⟨l, -, u, -, h, rfl⟩
     exact ⟨l, u, h, rfl⟩
@@ -581,36 +581,36 @@ theorem ext_of_Ico' {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
 open-closed intervals. -/
-theorem ext_of_Ioc' {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] [NoMinOrder α]
-    (μ ν : Measure α) (hμ : ∀ ⦃a b⦄, a < b → μ (Ioc a b) ≠ ∞)
+theorem ext_of_Ioc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] [NoMinOrder X]
+    (μ ν : Measure X) (hμ : ∀ ⦃a b⦄, a < b → μ (Ioc a b) ≠ ∞)
     (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) : μ = ν := by
-  refine @ext_of_Ico' αᵒᵈ _ _ _ _ _ ‹_› _ μ ν ?_ ?_ <;> intro a b hab <;> erw [Ico_toDual (α := α)]
+  refine @ext_of_Ico' Xᵒᵈ _ _ _ _ _ ‹_› _ μ ν ?_ ?_ <;> intro a b hab <;> erw [Ico_toDual (α := X)]
   exacts [hμ hab, h hab]
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
 closed-open intervals. -/
-theorem ext_of_Ico {α : Type*} [TopologicalSpace α] {_m : MeasurableSpace α}
-    [SecondCountableTopology α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
-    [BorelSpace α] [NoMaxOrder α] (μ ν : Measure α) [IsLocallyFiniteMeasure μ]
+theorem ext_of_Ico {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
+    [SecondCountableTopology X] [ConditionallyCompleteLinearOrder X] [OrderTopology X]
+    [BorelSpace X] [NoMaxOrder X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a < b → μ (Ico a b) = ν (Ico a b)) : μ = ν :=
   μ.ext_of_Ico' ν (fun _ _ _ => measure_Ico_lt_top.ne) h
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
 open-closed intervals. -/
-theorem ext_of_Ioc {α : Type*} [TopologicalSpace α] {_m : MeasurableSpace α}
-    [SecondCountableTopology α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
-    [BorelSpace α] [NoMinOrder α] (μ ν : Measure α) [IsLocallyFiniteMeasure μ]
+theorem ext_of_Ioc {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
+    [SecondCountableTopology X] [ConditionallyCompleteLinearOrder X] [OrderTopology X]
+    [BorelSpace X] [NoMinOrder X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) : μ = ν :=
   μ.ext_of_Ioc' ν (fun _ _ _ => measure_Ioc_lt_top.ne) h
 
 /-- Two finite measures on a Borel space are equal if they agree on all left-infinite right-closed
 intervals. -/
-theorem ext_of_Iic {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] (μ ν : Measure α)
+theorem ext_of_Iic {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (h : ∀ a, μ (Iic a) = ν (Iic a)) : μ = ν := by
   refine ext_of_Ioc_finite μ ν ?_ fun a b hlt => ?_
-  · rcases exists_countable_dense_bot_top α with ⟨s, hsc, hsd, -, hst⟩
+  · rcases exists_countable_dense_bot_top X with ⟨s, hsc, hsd, -, hst⟩
     have : DirectedOn (· ≤ ·) s := directedOn_iff_directed.2 (Subtype.val_monotone _).directed_le
     simp only [← biSup_measure_Iic hsc (hsd.exists_ge' hst) this, h]
   rw [← Iic_sdiff_Iic, measure_sdiff (Iic_subset_Iic.2 hlt.le) nullMeasurableSet_Iic,
@@ -622,24 +622,24 @@ theorem ext_of_Iic {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
 set_option backward.isDefEq.respectTransparency false in
 /-- Two finite measures on a Borel space are equal if they agree on all left-closed right-infinite
 intervals. -/
-theorem ext_of_Ici {α : Type*} [TopologicalSpace α] {_ : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α] (μ ν : Measure α)
+theorem ext_of_Ici {X : Type*} [TopologicalSpace X] {_ : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (h : ∀ a, μ (Ici a) = ν (Ici a)) : μ = ν :=
-  @ext_of_Iic αᵒᵈ _ _ _ _ _ ‹_› _ _ _ h
+  @ext_of_Iic Xᵒᵈ _ _ _ _ _ ‹_› _ _ _ h
 
 /-- Two measures which are finite on closed intervals are equal if they agree on all
 closed intervals. -/
-theorem ext_of_Icc' {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [BorelSpace α]
-    (μ ν : Measure α) (hμ : ∀ ⦃a b⦄, a ≤ b → μ (Icc a b) ≠ ∞)
+theorem ext_of_Icc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X]
+    (μ ν : Measure X) (hμ : ∀ ⦃a b⦄, a ≤ b → μ (Icc a b) ≠ ∞)
     (h : ∀ ⦃a b⦄, a ≤ b → μ (Icc a b) = ν (Icc a b)) : μ = ν := by
-  rcases exists_countable_dense_bot_top α with ⟨s, hsc, hsd, hsb, hst⟩
-  have : (⋃ (l ∈ s) (u ∈ s) (_ : l ≤ u), {Icc l u} : Set (Set α)).Countable :=
+  rcases exists_countable_dense_bot_top X with ⟨s, hsc, hsd, hsb, hst⟩
+  have : (⋃ (l ∈ s) (u ∈ s) (_ : l ≤ u), {Icc l u} : Set (Set X)).Countable :=
     hsc.biUnion fun l _ => hsc.biUnion fun u _ => countable_iUnion fun _ => countable_singleton _
   simp only [← ofPred_eq_eq_singleton, ← ofPred_exists] at this
   refine
     Measure.ext_of_generateFrom_of_cover_subset
-      (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Icc α)) (isPiSystem_Icc id id) ?_ this
+      (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Icc X)) (isPiSystem_Icc id id) ?_ this
       ?_ ?_ ?_
   · rintro _ ⟨l, -, u, -, h, rfl⟩
     exact ⟨l, u, h, rfl⟩
@@ -654,40 +654,40 @@ theorem ext_of_Icc' {α : Type*} [TopologicalSpace α] {m : MeasurableSpace α}
 
 /-- Two measures which are finite on closed intervals are equal if they agree on all
 closed intervals. -/
-theorem ext_of_Icc {α : Type*} [TopologicalSpace α] {_m : MeasurableSpace α}
-    [SecondCountableTopology α] [LinearOrder α] [OrderTopology α] [CompactIccSpace α]
-    [BorelSpace α] (μ ν : Measure α) [IsLocallyFiniteMeasure μ]
+theorem ext_of_Icc {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
+    [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [CompactIccSpace X]
+    [BorelSpace X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a ≤ b → μ (Icc a b) = ν (Icc a b)) : μ = ν :=
   μ.ext_of_Icc' ν (fun _ _ _ => measure_Icc_lt_top.ne) h
 
 end MeasureTheory.Measure
 
 @[measurability]
-theorem measurableSet_uIcc [OrderClosedTopology α] : MeasurableSet (uIcc a b) :=
+theorem measurableSet_uIcc [OrderClosedTopology X] : MeasurableSet (uIcc a b) :=
   measurableSet_Icc
 
 @[measurability]
-theorem measurableSet_uIoc [ClosedIicTopology α] : MeasurableSet (uIoc a b) :=
+theorem measurableSet_uIoc [ClosedIicTopology X] : MeasurableSet (uIoc a b) :=
   measurableSet_Ioc
 
 end LinearOrder
 
 section Lattice
 
-variable [TopologicalSpace γ] {mγ : MeasurableSpace γ} [BorelSpace γ]
+variable [TopologicalSpace Z] {mγ : MeasurableSpace Z} [BorelSpace Z]
 
-instance (priority := 100) ContinuousSup.measurableSup [Max γ] [ContinuousSup γ] :
-    MeasurableSup γ where
+instance (priority := 100) ContinuousSup.measurableSup [Max Z] [ContinuousSup Z] :
+    MeasurableSup Z where
 
-instance (priority := 100) ContinuousSup.measurableSup₂ [SecondCountableTopology γ] [Max γ]
-    [ContinuousSup γ] : MeasurableSup₂ γ :=
+instance (priority := 100) ContinuousSup.measurableSup₂ [SecondCountableTopology Z] [Max Z]
+    [ContinuousSup Z] : MeasurableSup₂ Z :=
   ⟨continuous_sup.measurable⟩
 
-instance (priority := 100) ContinuousInf.measurableInf [Min γ] [ContinuousInf γ] :
-    MeasurableInf γ where
+instance (priority := 100) ContinuousInf.measurableInf [Min Z] [ContinuousInf Z] :
+    MeasurableInf Z where
 
-instance (priority := 100) ContinuousInf.measurableInf₂ [SecondCountableTopology γ] [Min γ]
-    [ContinuousInf γ] : MeasurableInf₂ γ :=
+instance (priority := 100) ContinuousInf.measurableInf₂ [SecondCountableTopology Z] [Min Z]
+    [ContinuousInf Z] : MeasurableInf₂ Z :=
   ⟨continuous_inf.measurable⟩
 
 end Lattice
@@ -696,42 +696,42 @@ end Orders
 
 section BorelSpace
 
-variable [TopologicalSpace α] {mα : MeasurableSpace α} [BorelSpace α]
+variable [TopologicalSpace X] {mα : MeasurableSpace X} [BorelSpace X]
 variable {mδ : MeasurableSpace δ}
 
 section LinearOrder
 
-variable [LinearOrder α] [OrderTopology α] [SecondCountableTopology α]
+variable [LinearOrder X] [OrderTopology X] [SecondCountableTopology X]
 
-theorem measurable_of_Iio {f : δ → α} (hf : ∀ x, MeasurableSet (f ⁻¹' Iio x)) : Measurable f := by
+theorem measurable_of_Iio {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Iio x)) : Measurable f := by
   convert measurable_generateFrom (α := δ) _
   · exact BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Iio _)
   · rintro _ ⟨x, rfl⟩; exact hf x
 
-theorem nullMeasurable_of_Iio {μ : Measure δ} {f : δ → α}
+theorem nullMeasurable_of_Iio {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Iio x) μ) : NullMeasurable f μ :=
   measurable_of_Iio hf
 
-theorem UpperSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → α}
+theorem UpperSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → X}
     (hf : UpperSemicontinuous f) : Measurable f :=
   measurable_of_Iio fun y => (hf.isOpen_preimage y).measurableSet
 
-theorem measurable_of_Ioi {f : δ → α} (hf : ∀ x, MeasurableSet (f ⁻¹' Ioi x)) : Measurable f := by
+theorem measurable_of_Ioi {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Ioi x)) : Measurable f := by
   convert measurable_generateFrom (α := δ) _
   · exact BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioi _)
   · rintro _ ⟨x, rfl⟩; exact hf x
 
-theorem nullMeasurable_of_Ioi {μ : Measure δ} {f : δ → α}
+theorem nullMeasurable_of_Ioi {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Ioi x) μ) : NullMeasurable f μ :=
   measurable_of_Ioi hf
 
 section CompleteLinearOrder
 
-variable [TopologicalSpace β] {mβ : MeasurableSpace β} [BorelSpace β] [CompleteLinearOrder β]
-  [OrderTopology β] [SecondCountableTopology β]
+variable [TopologicalSpace Y] {mβ : MeasurableSpace Y} [BorelSpace Y] [CompleteLinearOrder Y]
+  [OrderTopology Y] [SecondCountableTopology Y]
 
 lemma measurable_iSup_of_lowerSemicontinuous {ι : Type*} [TopologicalSpace ι] [SeparableSpace ι]
-    {f : ι → δ → β} (mf : ∀ t, Measurable (f t))
+    {f : ι → δ → Y} (mf : ∀ t, Measurable (f t))
     (cf : ∀ x, LowerSemicontinuous (f · x)) :
     Measurable (⨆ i, f i) := by
   refine measurable_of_Ioi fun c ↦ ?_
@@ -749,41 +749,41 @@ lemma measurable_iSup_of_lowerSemicontinuous {ι : Type*} [TopologicalSpace ι] 
     hv' _ (mem_of_mem_inter_right hj.some_mem)⟩
 
 lemma measurable_iInf_of_upperSemicontinuous {ι : Type*} [TopologicalSpace ι] [SeparableSpace ι]
-    {f : ι → δ → β} (mf : ∀ t, Measurable (f t))
+    {f : ι → δ → Y} (mf : ∀ t, Measurable (f t))
     (cf : ∀ x, UpperSemicontinuous (f · x)) :
     Measurable (⨅ i, f i) :=
-   measurable_iSup_of_lowerSemicontinuous (β := βᵒᵈ) mf cf
+   measurable_iSup_of_lowerSemicontinuous (Y := Yᵒᵈ) mf cf
 
 end CompleteLinearOrder
 
-theorem LowerSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → α}
+theorem LowerSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → X}
     (hf : LowerSemicontinuous f) : Measurable f :=
   measurable_of_Ioi fun y => (hf.isOpen_preimage y).measurableSet
 
-theorem measurable_of_Iic {f : δ → α} (hf : ∀ x, MeasurableSet (f ⁻¹' Iic x)) : Measurable f := by
+theorem measurable_of_Iic {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Iic x)) : Measurable f := by
   apply measurable_of_Ioi
   simp_rw [← compl_Iic, preimage_compl, MeasurableSet.compl_iff]
   assumption
 
-theorem nullMeasurable_of_Iic {μ : Measure δ} {f : δ → α}
+theorem nullMeasurable_of_Iic {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Iic x) μ) : NullMeasurable f μ :=
   measurable_of_Iic hf
 
-theorem measurable_of_Ici {f : δ → α} (hf : ∀ x, MeasurableSet (f ⁻¹' Ici x)) : Measurable f := by
+theorem measurable_of_Ici {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Ici x)) : Measurable f := by
   apply measurable_of_Iio
   simp_rw [← compl_Ici, preimage_compl, MeasurableSet.compl_iff]
   assumption
 
-theorem nullMeasurable_of_Ici {μ : Measure δ} {f : δ → α}
+theorem nullMeasurable_of_Ici {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Ici x) μ) : NullMeasurable f μ :=
   measurable_of_Ici hf
 
 /-- If a function is the least upper bound of countably many measurable functions,
 then it is measurable. -/
-theorem Measurable.isLUB {ι} [Countable ι] {f : ι → δ → α} {g : δ → α} (hf : ∀ i, Measurable (f i))
+theorem Measurable.isLUB {ι} [Countable ι] {f : ι → δ → X} {g : δ → X} (hf : ∀ i, Measurable (f i))
     (hg : ∀ b, IsLUB { a | ∃ i, f i b = a } (g b)) : Measurable g := by
   change ∀ b, IsLUB (range fun i => f i b) (g b) at hg
-  rw [‹BorelSpace α›.measurable_eq, borel_eq_generateFrom_Ioi α]
+  rw [‹BorelSpace X›.measurable_eq, borel_eq_generateFrom_Ioi X]
   apply measurable_generateFrom
   rintro _ ⟨a, rfl⟩
   simp_rw [Set.preimage, mem_Ioi, lt_isLUB_iff (hg _), exists_range_iff, ofPred_exists]
@@ -791,7 +791,7 @@ theorem Measurable.isLUB {ι} [Countable ι] {f : ι → δ → α} {g : δ → 
 
 /-- If a function is the least upper bound of countably many measurable functions on a measurable
 set `s`, and coincides with a measurable function outside of `s`, then it is measurable. -/
-theorem Measurable.isLUB_of_mem {ι} [Countable ι] {f : ι → δ → α} {g g' : δ → α}
+theorem Measurable.isLUB_of_mem {ι} [Countable ι] {f : ι → δ → X} {g g' : δ → X}
     (hf : ∀ i, Measurable (f i))
     {s : Set δ} (hs : MeasurableSet s) (hg : ∀ b ∈ s, IsLUB { a | ∃ i, f i b = a } (g b))
     (hg' : EqOn g g' sᶜ) (g'_meas : Measurable g') : Measurable g := by
@@ -812,7 +812,7 @@ theorem Measurable.isLUB_of_mem {ι} [Countable ι] {f : ι → δ → α} {g g'
       rw [this]
       exact Measurable.piecewise hs measurable_const g'_meas
   · have : Nonempty ι := ⟨i⟩
-    let f' : ι → δ → α := fun i ↦ s.piecewise (f i) g'
+    let f' : ι → δ → X := fun i ↦ s.piecewise (f i) g'
     suffices ∀ b, IsLUB { a | ∃ i, f' i b = a } (g b) from
       Measurable.isLUB (fun i ↦ Measurable.piecewise hs (hf i) g'_meas) this
     intro b
@@ -822,23 +822,23 @@ theorem Measurable.isLUB_of_mem {ι} [Countable ι] {f : ι → δ → α} {g g'
     · have A : ∀ i, f' i b = g' b := fun i ↦ by simp [f', hb]
       simp [A, hg' hb, isLUB_singleton]
 
-theorem AEMeasurable.isLUB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → α} {g : δ → α}
+theorem AEMeasurable.isLUB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → X} {g : δ → X}
     (hf : ∀ i, AEMeasurable (f i) μ) (hg : ∀ᵐ b ∂μ, IsLUB { a | ∃ i, f i b = a } (g b)) :
     AEMeasurable g μ := by
   classical
-  nontriviality α
-  have hα : Nonempty α := inferInstance
+  nontriviality X
+  have hα : Nonempty X := inferInstance
   rcases isEmpty_or_nonempty ι with hι | hι
   · simp only [IsEmpty.exists_iff, ofPred_false, isLUB_empty_iff] at hg
     exact aemeasurable_const' (hg.mono fun a ha => hg.mono fun b hb => (ha _).antisymm (hb _))
-  let p : δ → (ι → α) → Prop := fun x f' => IsLUB { a | ∃ i, f' i = a } (g x)
+  let p : δ → (ι → X) → Prop := fun x f' => IsLUB { a | ∃ i, f' i = a } (g x)
   let g_seq := (aeSeqSet hf p).piecewise g fun _ => hα.some
   have hg_seq : ∀ b, IsLUB { a | ∃ i, aeSeq hf p i b = a } (g_seq b) := by
     intro b
     simp only [g_seq, aeSeq, Set.piecewise]
     split_ifs with h
-    · have h_set_eq : { a : α | ∃ i : ι, (hf i).mk (f i) b = a } =
-        { a : α | ∃ i : ι, f i b = a } := by
+    · have h_set_eq : { a : X | ∃ i : ι, (hf i).mk (f i) b = a } =
+        { a : X | ∃ i : ι, f i b = a } := by
         ext x
         simp_rw [Set.mem_ofPred_eq, aeSeq.mk_eq_fun_of_mem_aeSeqSet hf h]
       rw [h_set_eq]
@@ -851,63 +851,63 @@ theorem AEMeasurable.isLUB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ 
 
 /-- If a function is the greatest lower bound of countably many measurable functions,
 then it is measurable. -/
-theorem Measurable.isGLB {ι} [Countable ι] {f : ι → δ → α} {g : δ → α} (hf : ∀ i, Measurable (f i))
+theorem Measurable.isGLB {ι} [Countable ι] {f : ι → δ → X} {g : δ → X} (hf : ∀ i, Measurable (f i))
     (hg : ∀ b, IsGLB { a | ∃ i, f i b = a } (g b)) : Measurable g :=
-  Measurable.isLUB (α := αᵒᵈ) hf hg
+  Measurable.isLUB (X := Xᵒᵈ) hf hg
 
 /-- If a function is the greatest lower bound of countably many measurable functions on a measurable
 set `s`, and coincides with a measurable function outside of `s`, then it is measurable. -/
-theorem Measurable.isGLB_of_mem {ι} [Countable ι] {f : ι → δ → α} {g g' : δ → α}
+theorem Measurable.isGLB_of_mem {ι} [Countable ι] {f : ι → δ → X} {g g' : δ → X}
     (hf : ∀ i, Measurable (f i))
     {s : Set δ} (hs : MeasurableSet s) (hg : ∀ b ∈ s, IsGLB { a | ∃ i, f i b = a } (g b))
     (hg' : EqOn g g' sᶜ) (g'_meas : Measurable g') : Measurable g :=
-  Measurable.isLUB_of_mem (α := αᵒᵈ) hf hs hg hg' g'_meas
+  Measurable.isLUB_of_mem (X := Xᵒᵈ) hf hs hg hg' g'_meas
 
-theorem AEMeasurable.isGLB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → α} {g : δ → α}
+theorem AEMeasurable.isGLB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → X} {g : δ → X}
     (hf : ∀ i, AEMeasurable (f i) μ) (hg : ∀ᵐ b ∂μ, IsGLB { a | ∃ i, f i b = a } (g b)) :
     AEMeasurable g μ :=
-  AEMeasurable.isLUB (α := αᵒᵈ) hf hg
+  AEMeasurable.isLUB (X := Xᵒᵈ) hf hg
 
 section Monotone
 
-variable [TopologicalSpace β] {mβ : MeasurableSpace β} [OpensMeasurableSpace β] [LinearOrder β]
-  [OrderClosedTopology β]
+variable [TopologicalSpace Y] {mβ : MeasurableSpace Y} [OpensMeasurableSpace Y] [LinearOrder Y]
+  [OrderClosedTopology Y]
 
-protected theorem Monotone.measurable {f : β → α}
+protected theorem Monotone.measurable {f : Y → X}
     (hf : Monotone f) : Measurable f :=
   suffices h : ∀ x, OrdConnected (f ⁻¹' Ioi x) from measurable_of_Ioi fun x => (h x).measurableSet
   fun _ => ordConnected_def.mpr fun _a ha _ _ _c hc => lt_of_lt_of_le ha (hf hc.1)
 
-theorem aemeasurable_restrict_of_monotoneOn {μ : Measure β}
-    {s : Set β} (hs : MeasurableSet s) {f : β → α} (hf : MonotoneOn f s) :
+theorem aemeasurable_restrict_of_monotoneOn {μ : Measure Y}
+    {s : Set Y} (hs : MeasurableSet s) {f : Y → X} (hf : MonotoneOn f s) :
     AEMeasurable f (μ.restrict s) :=
-  have : Monotone (f ∘ (↑) : s → α) := fun ⟨x, hx⟩ ⟨y, hy⟩ => fun (hxy : x ≤ y) => hf hx hy hxy
+  have : Monotone (f ∘ (↑) : s → X) := fun ⟨x, hx⟩ ⟨y, hy⟩ => fun (hxy : x ≤ y) => hf hx hy hxy
   aemeasurable_restrict_of_measurable_subtype hs this.measurable
 
-protected theorem Antitone.measurable {f : β → α}
+protected theorem Antitone.measurable {f : Y → X}
     (hf : Antitone f) : Measurable f :=
-  Monotone.measurable (α := αᵒᵈ) hf
+  Monotone.measurable (X := Xᵒᵈ) hf
 
-theorem aemeasurable_restrict_of_antitoneOn {μ : Measure β}
-    {s : Set β} (hs : MeasurableSet s) {f : β → α} (hf : AntitoneOn f s) :
+theorem aemeasurable_restrict_of_antitoneOn {μ : Measure Y}
+    {s : Set Y} (hs : MeasurableSet s) {f : Y → X} (hf : AntitoneOn f s) :
     AEMeasurable f (μ.restrict s) :=
-  aemeasurable_restrict_of_monotoneOn (α := αᵒᵈ) hs hf
+  aemeasurable_restrict_of_monotoneOn (X := Xᵒᵈ) hs hf
 
 end Monotone
 
-lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} := by
-  rcases isEmpty_or_nonempty α with hα | hα
+  rcases isEmpty_or_nonempty X with hα | hα
   · have : ∀ b, range (fun i ↦ f i b) = ∅ := fun b ↦ eq_empty_of_isEmpty _
     simp [this]
-  have A : ∀ (i : ι) (c : α), MeasurableSet {x | f i x ≤ c} := by
+  have A : ∀ (i : ι) (c : X), MeasurableSet {x | f i x ≤ c} := by
     intro i c
     exact measurableSet_le (hf i) measurable_const
-  have B : ∀ (c : α), MeasurableSet {x | ∀ i, f i x ≤ c} := by
+  have B : ∀ (c : X), MeasurableSet {x | ∀ i, f i x ≤ c} := by
     intro c
     rw [ofPred_forall]
     exact MeasurableSet.iInter (fun i ↦ A i c)
-  obtain ⟨u, hu⟩ : ∃ (u : ℕ → α), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter α)
+  obtain ⟨u, hu⟩ : ∃ (u : ℕ → X), Tendsto u atTop atTop := exists_seq_tendsto (atTop : Filter X)
   have : {b | BddAbove (range (fun i ↦ f i b))} = {x | ∃ n, ∀ i, f i x ≤ u n} := by
     apply Subset.antisymm
     · rintro x ⟨c, hc⟩
@@ -920,17 +920,17 @@ lemma measurableSet_bddAbove_range {ι} [Countable ι] {f : ι → δ → α} (h
   rw [this, ofPred_exists]
   exact MeasurableSet.iUnion (fun n ↦ B (u n))
 
-lemma measurableSet_bddBelow_range {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+lemma measurableSet_bddBelow_range {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddBelow (range (fun i ↦ f i b))} :=
-  measurableSet_bddAbove_range (α := αᵒᵈ) hf
+  measurableSet_bddAbove_range (X := Xᵒᵈ) hf
 
 end LinearOrder
 
 section ConditionallyCompleteLattice
 
 @[fun_prop]
-theorem Measurable.iSup_Prop {α} {mα : MeasurableSpace α} [ConditionallyCompleteLattice α]
-    (p : Prop) {f : δ → α} (hf : Measurable f) : Measurable fun b => ⨆ _ : p, f b := by
+theorem Measurable.iSup_Prop {X} {mα : MeasurableSpace X} [ConditionallyCompleteLattice X]
+    (p : Prop) {f : δ → X} (hf : Measurable f) : Measurable fun b => ⨆ _ : p, f b := by
   classical
   simp_rw [ciSup_eq_ite]
   split_ifs with h
@@ -938,8 +938,8 @@ theorem Measurable.iSup_Prop {α} {mα : MeasurableSpace α} [ConditionallyCompl
   · exact measurable_const
 
 @[fun_prop]
-theorem Measurable.iInf_Prop {α} {mα : MeasurableSpace α} [ConditionallyCompleteLattice α]
-    (p : Prop) {f : δ → α} (hf : Measurable f) : Measurable fun b => ⨅ _ : p, f b := by
+theorem Measurable.iInf_Prop {X} {mα : MeasurableSpace X} [ConditionallyCompleteLattice X]
+    (p : Prop) {f : δ → X} (hf : Measurable f) : Measurable fun b => ⨅ _ : p, f b := by
   classical
   simp_rw [ciInf_eq_ite]
   split_ifs with h
@@ -950,16 +950,16 @@ end ConditionallyCompleteLattice
 
 section ConditionallyCompleteLinearOrder
 
-variable [ConditionallyCompleteLinearOrder α] [OrderTopology α] [SecondCountableTopology α]
+variable [ConditionallyCompleteLinearOrder X] [OrderTopology X] [SecondCountableTopology X]
 
 @[fun_prop]
-protected theorem Measurable.iSup {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+protected theorem Measurable.iSup {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     Measurable (fun b ↦ ⨆ i, f i b) := by
   rcases isEmpty_or_nonempty ι with hι | hι
   · simp
   have A : MeasurableSet {b | BddAbove (range (fun i ↦ f i b))} :=
     measurableSet_bddAbove_range hf
-  have : Measurable (fun (_b : δ) ↦ sSup (∅ : Set α)) := measurable_const
+  have : Measurable (fun (_b : δ) ↦ sSup (∅ : Set X)) := measurable_const
   apply Measurable.isLUB_of_mem hf A _ _ this
   · intro b hb
     apply isLUB_ciSup
@@ -971,41 +971,41 @@ protected theorem Measurable.iSup {ι} [Countable ι] {f : ι → δ → α} (hf
 -- TODO: Why does this error?
 -- /-- Compositional version of `Measurable.iSup` for use by `fun_prop`. -/
 -- @[fun_prop]
--- protected lemma Measurable.iSup'' {_ : MeasurableSpace γ} {ι : Sort*} [Countable ι]
---     {f : ι → γ → δ → α} {h : γ → δ} (hf : ∀ i, Measurable ↿(f i)) (hh : Measurable h) :
+-- protected lemma Measurable.iSup'' {_ : MeasurableSpace Z} {ι : Sort*} [Countable ι]
+--     {f : ι → Z → δ → X} {h : Z → δ} (hf : ∀ i, Measurable ↿(f i)) (hh : Measurable h) :
 --     Measurable fun a ↦ (⨆ i, f i a) (h a) := by
 --   simp_rw [iSup_apply]
 --   exact .iSup fun i ↦ by fun_prop
 
 @[fun_prop]
-protected theorem AEMeasurable.iSup {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → α}
+protected theorem AEMeasurable.iSup {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → X}
     (hf : ∀ i, AEMeasurable (f i) μ) : AEMeasurable (fun b => ⨆ i, f i b) μ := by
   refine ⟨fun b ↦ ⨆ i, (hf i).mk (f i) b, .iSup (fun i ↦ (hf i).measurable_mk), ?_⟩
   filter_upwards [ae_all_iff.2 (fun i ↦ (hf i).ae_eq_mk)] with b hb using by simp [hb]
 
 @[fun_prop]
-protected theorem Measurable.iInf {ι} [Countable ι] {f : ι → δ → α} (hf : ∀ i, Measurable (f i)) :
+protected theorem Measurable.iInf {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
     Measurable fun b => ⨅ i, f i b :=
-  .iSup (α := αᵒᵈ) hf
+  .iSup (X := Xᵒᵈ) hf
 
 @[fun_prop]
-protected theorem AEMeasurable.iInf {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → α}
+protected theorem AEMeasurable.iInf {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → X}
     (hf : ∀ i, AEMeasurable (f i) μ) : AEMeasurable (fun b => ⨅ i, f i b) μ :=
-  .iSup (α := αᵒᵈ) hf
+  .iSup (X := Xᵒᵈ) hf
 
-protected theorem Measurable.sSup {ι} {f : ι → δ → α} {s : Set ι} (hs : s.Countable)
+protected theorem Measurable.sSup {ι} {f : ι → δ → X} {s : Set ι} (hs : s.Countable)
     (hf : ∀ i ∈ s, Measurable (f i)) :
     Measurable fun x => sSup ((fun i => f i x) '' s) := by
   simp_rw [image_eq_range]
   have : Countable s := hs.to_subtype
   exact .iSup fun i ↦ hf i i.property
 
-protected theorem Measurable.sInf {ι} {f : ι → δ → α} {s : Set ι} (hs : s.Countable)
+protected theorem Measurable.sInf {ι} {f : ι → δ → X} {s : Set ι} (hs : s.Countable)
     (hf : ∀ i ∈ s, Measurable (f i)) :
     Measurable fun x => sInf ((fun i => f i x) '' s) :=
-  .sSup (α := αᵒᵈ) hs hf
+  .sSup (X := Xᵒᵈ) hs hf
 
-theorem Measurable.biSup {ι} (s : Set ι) {f : ι → δ → α} (hs : s.Countable)
+theorem Measurable.biSup {ι} (s : Set ι) {f : ι → δ → X} (hs : s.Countable)
     (hf : ∀ i ∈ s, Measurable (f i)) : Measurable fun b => ⨆ i ∈ s, f i b := by
   have : Encodable s := hs.toEncodable
   by_cases H : ∀ i, i ∈ s
@@ -1019,10 +1019,10 @@ theorem Measurable.biSup {ι} (s : Set ι) {f : ι → δ → α} (hs : s.Counta
     apply Measurable.sup _ measurable_const
     exact .iSup (fun (i : s) ↦ hf i i.property)
 
-theorem AEMeasurable.biSup {ι} {μ : Measure δ} (s : Set ι) {f : ι → δ → α} (hs : s.Countable)
+theorem AEMeasurable.biSup {ι} {μ : Measure δ} (s : Set ι) {f : ι → δ → X} (hs : s.Countable)
     (hf : ∀ i ∈ s, AEMeasurable (f i) μ) : AEMeasurable (fun b => ⨆ i ∈ s, f i b) μ := by
   classical
-  let g : ι → δ → α := fun i ↦ if hi : i ∈ s then (hf i hi).mk (f i) else fun _b ↦ sSup ∅
+  let g : ι → δ → X := fun i ↦ if hi : i ∈ s then (hf i hi).mk (f i) else fun _b ↦ sSup ∅
   have : ∀ i ∈ s, Measurable (g i) := by
     intro i hi
     simpa [g, hi] using! (hf i hi).measurable_mk
@@ -1032,17 +1032,17 @@ theorem AEMeasurable.biSup {ι} {μ : Measure δ} (s : Set ι) {f : ι → δ �
   filter_upwards [(ae_ball_iff hs).2 this] with b hb
   exact iSup_congr fun i => iSup_congr (hb i)
 
-theorem Measurable.biInf {ι} (s : Set ι) {f : ι → δ → α} (hs : s.Countable)
+theorem Measurable.biInf {ι} (s : Set ι) {f : ι → δ → X} (hs : s.Countable)
     (hf : ∀ i ∈ s, Measurable (f i)) : Measurable fun b => ⨅ i ∈ s, f i b :=
-  .biSup (α := αᵒᵈ) s hs hf
+  .biSup (X := Xᵒᵈ) s hs hf
 
-theorem AEMeasurable.biInf {ι} {μ : Measure δ} (s : Set ι) {f : ι → δ → α} (hs : s.Countable)
+theorem AEMeasurable.biInf {ι} {μ : Measure δ} (s : Set ι) {f : ι → δ → X} (hs : s.Countable)
     (hf : ∀ i ∈ s, AEMeasurable (f i) μ) : AEMeasurable (fun b => ⨅ i ∈ s, f i b) μ :=
-  .biSup (α := αᵒᵈ) s hs hf
+  .biSup (X := Xᵒᵈ) s hs hf
 
 /-- `liminf` over a general filter is measurable. See `Measurable.liminf` for the version over `ℕ`.
 -/
-theorem Measurable.liminf' {ι ι'} {f : ι → δ → α} {v : Filter ι} (hf : ∀ i, Measurable (f i))
+theorem Measurable.liminf' {ι ι'} {f : ι → δ → X} {v : Filter ι} (hf : ∀ i, Measurable (f i))
     {p : ι' → Prop} {s : ι' → Set ι} (hv : v.HasCountableBasis p s) (hs : ∀ j, (s j).Countable) :
     Measurable fun x => liminf (f · x) v := by
   classical
@@ -1067,9 +1067,9 @@ theorem Measurable.liminf' {ι ι'} {f : ι → δ → α} {v : Filter ι} (hf :
     exact MeasurableSet.iInter (fun j ↦ (m_meas j).compl)
   refine measurable_const.piecewise mc_meas <| .iSup fun j ↦ ?_
   let reparam : δ → Subtype p → Subtype p := fun x ↦ liminfReparam (fun i ↦ f i x) s p
-  let F0 : Subtype p → δ → α := fun j x ↦ ⨅ (i : s j), f i x
+  let F0 : Subtype p → δ → X := fun j x ↦ ⨅ (i : s j), f i x
   have F0_meas : ∀ j, Measurable (F0 j) := fun j ↦ .iInf (fun (i : s j) ↦ hf i)
-  set F1 : δ → α := fun x ↦ F0 (reparam x j) x with hF1
+  set F1 : δ → X := fun x ↦ F0 (reparam x j) x with hF1
   change Measurable F1
   let g : ℕ → Subtype p := Classical.choose (exists_surjective_nat (Subtype p))
   have Z : ∀ x, ∃ n, x ∈ m (g n) ∨ ∀ k, x ∉ m k := by
@@ -1094,21 +1094,21 @@ theorem Measurable.liminf' {ι ι'} {f : ι → δ → α} {v : Filter ι} (hf :
 
 /-- `limsup` over a general filter is measurable. See `Measurable.limsup` for the version over `ℕ`.
 -/
-theorem Measurable.limsup' {ι ι'} {f : ι → δ → α} {u : Filter ι} (hf : ∀ i, Measurable (f i))
+theorem Measurable.limsup' {ι ι'} {f : ι → δ → X} {u : Filter ι} (hf : ∀ i, Measurable (f i))
     {p : ι' → Prop} {s : ι' → Set ι} (hu : u.HasCountableBasis p s) (hs : ∀ i, (s i).Countable) :
     Measurable fun x => limsup (fun i => f i x) u :=
-  .liminf' (α := αᵒᵈ) hf hu hs
+  .liminf' (X := Xᵒᵈ) hf hu hs
 
 /-- `liminf` over `ℕ` is measurable. See `Measurable.liminf'` for a version with a general filter.
 -/
 @[fun_prop]
-theorem Measurable.liminf {f : ℕ → δ → α} (hf : ∀ i, Measurable (f i)) :
+theorem Measurable.liminf {f : ℕ → δ → X} (hf : ∀ i, Measurable (f i)) :
     Measurable fun x => liminf (fun i => f i x) atTop :=
   .liminf' hf atTop_countable_basis fun _ => to_countable _
 
 /-- The `liminf` over `ℕ` of a sequence of ae measurable functions is ae measurable. -/
 @[fun_prop]
-protected theorem AEMeasurable.liminf {f : ℕ → δ → α} {μ : Measure δ}
+protected theorem AEMeasurable.liminf {f : ℕ → δ → X} {μ : Measure δ}
     (hf : ∀ i, AEMeasurable (f i) μ) :
     AEMeasurable (fun x ↦ liminf (fun i ↦ f i x) atTop) μ := by
   refine ⟨fun x => liminf (fun i => (hf i).mk _ x) atTop, ?_, ?_⟩
@@ -1118,13 +1118,13 @@ protected theorem AEMeasurable.liminf {f : ℕ → δ → α} {μ : Measure δ}
 /-- `limsup` over `ℕ` is measurable. See `Measurable.limsup'` for a version with a general filter.
 -/
 @[fun_prop]
-theorem Measurable.limsup {f : ℕ → δ → α} (hf : ∀ i, Measurable (f i)) :
+theorem Measurable.limsup {f : ℕ → δ → X} (hf : ∀ i, Measurable (f i)) :
     Measurable fun x => limsup (fun i => f i x) atTop :=
   .limsup' hf atTop_countable_basis fun _ => to_countable _
 
 /-- The `limsup` over `ℕ` of a sequence of ae measurable functions is ae measurable. -/
 @[fun_prop]
-protected theorem AEMeasurable.limsup {f : ℕ → δ → α} {μ : Measure δ}
+protected theorem AEMeasurable.limsup {f : ℕ → δ → X} {μ : Measure δ}
     (hf : ∀ i, AEMeasurable (f i) μ) :
     AEMeasurable (fun x ↦ limsup (fun i ↦ f i x) atTop) μ := by
   refine ⟨fun x => limsup (fun i => (hf i).mk _ x) atTop, ?_, ?_⟩

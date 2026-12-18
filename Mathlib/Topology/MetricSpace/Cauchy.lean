@@ -33,8 +33,8 @@ open scoped Uniformity Topology
 
 universe u v w
 
-variable {α : Type u} {β : Type v}
-variable [PseudoMetricSpace α]
+variable {X : Type u} {β : Type v}
+variable [PseudoMetricSpace X]
 
 /-- A very useful criterion to show that a space is complete is to show that all sequences
 which satisfy a bound of the form `dist (u n) (u m) < B N` for all `n m ≥ N` are
@@ -42,15 +42,15 @@ converging. This is often applied for `B N = 2^{-N}`, i.e., with a very fast con
 `0`, which makes it possible to use arguments of converging series, while this is impossible
 to do in general for arbitrary Cauchy sequences. -/
 theorem Metric.complete_of_convergent_controlled_sequences (B : ℕ → Real) (hB : ∀ n, 0 < B n)
-    (H : ∀ u : ℕ → α, (∀ N n m : ℕ, N ≤ n → N ≤ m → dist (u n) (u m) < B N) →
+    (H : ∀ u : ℕ → X, (∀ N n m : ℕ, N ≤ n → N ≤ m → dist (u n) (u m) < B N) →
       ∃ x, Tendsto u atTop (𝓝 x)) :
-    CompleteSpace α :=
+    CompleteSpace X :=
   UniformSpace.complete_of_convergent_controlled_sequences
-    (fun n => { p : α × α | dist p.1 p.2 < B n }) (fun n => dist_mem_uniformity <| hB n) H
+    (fun n => { p : X × X | dist p.1 p.2 < B n }) (fun n => dist_mem_uniformity <| hB n) H
 
 /-- A pseudo-metric space is complete iff every Cauchy sequence converges. -/
 theorem Metric.complete_of_cauchySeq_tendsto :
-    (∀ u : ℕ → α, CauchySeq u → ∃ a, Tendsto u atTop (𝓝 a)) → CompleteSpace α :=
+    (∀ u : ℕ → X, CauchySeq u → ∃ a, Tendsto u atTop (𝓝 a)) → CompleteSpace X :=
   EMetric.complete_of_cauchySeq_tendsto
 
 section CauchySeq
@@ -59,24 +59,24 @@ variable [Nonempty β] [SemilatticeSup β]
 
 /-- In a pseudometric space, Cauchy sequences are characterized by the fact that, eventually,
 the distance between its elements is arbitrarily small -/
-theorem Metric.cauchySeq_iff {u : β → α} :
+theorem Metric.cauchySeq_iff {u : β → X} :
     CauchySeq u ↔ ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, dist (u m) (u n) < ε :=
   uniformity_basis_dist.cauchySeq_iff
 
 /-- A variation around the pseudometric characterization of Cauchy sequences -/
-theorem Metric.cauchySeq_iff' {u : β → α} :
+theorem Metric.cauchySeq_iff' {u : β → X} :
     CauchySeq u ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) (u N) < ε :=
   uniformity_basis_dist.cauchySeq_iff'
 
 /-- In a pseudometric space, uniform Cauchy sequences are characterized by the fact that,
 eventually, the distance between all its elements is uniformly, arbitrarily small. -/
-theorem Metric.uniformCauchySeqOn_iff {γ : Type*} {F : β → γ → α} {s : Set γ} :
+theorem Metric.uniformCauchySeqOn_iff {γ : Type*} {F : β → γ → X} {s : Set γ} :
     UniformCauchySeqOn F atTop s ↔ ∀ ε > (0 : ℝ),
       ∃ N : β, ∀ m ≥ N, ∀ n ≥ N, ∀ x ∈ s, dist (F m x) (F n x) < ε := by
   constructor
   · intro h ε hε
-    let u := { a : α × α | dist a.fst a.snd < ε }
-    have hu : u ∈ 𝓤 α := Metric.mem_uniformity_dist.mpr ⟨ε, hε, by simp [u]⟩
+    let u := { a : X × X | dist a.fst a.snd < ε }
+    have hu : u ∈ 𝓤 X := Metric.mem_uniformity_dist.mpr ⟨ε, hε, by simp [u]⟩
     rw [← Filter.eventually_atTop_prod_self' (p := fun m =>
       ∀ x ∈ s, dist (F m.fst x) (F m.snd x) < ε)]
     specialize h u hu
@@ -93,7 +93,7 @@ theorem Metric.uniformCauchySeqOn_iff {γ : Type*} {F : β → γ → α} {s : S
 
 /-- If the distance between `s n` and `s m`, `n ≤ m` is bounded above by `b n`
 and `b` converges to zero, then `s` is a Cauchy sequence. -/
-theorem cauchySeq_of_le_tendsto_0' {s : β → α} (b : β → ℝ)
+theorem cauchySeq_of_le_tendsto_0' {s : β → X} (b : β → ℝ)
     (h : ∀ n m : β, n ≤ m → dist (s n) (s m) ≤ b n) (h₀ : Tendsto b atTop (𝓝 0)) : CauchySeq s :=
   Metric.cauchySeq_iff'.2 fun ε ε0 => (h₀.eventually (gt_mem_nhds ε0)).exists.imp fun N hN n hn =>
     calc dist (s n) (s N) = dist (s N) (s n) := dist_comm _ _
@@ -102,13 +102,13 @@ theorem cauchySeq_of_le_tendsto_0' {s : β → α} (b : β → ℝ)
 
 /-- If the distance between `s n` and `s m`, `n, m ≥ N` is bounded above by `b N`
 and `b` converges to zero, then `s` is a Cauchy sequence. -/
-theorem cauchySeq_of_le_tendsto_0 {s : β → α} (b : β → ℝ)
+theorem cauchySeq_of_le_tendsto_0 {s : β → X} (b : β → ℝ)
     (h : ∀ n m N : β, N ≤ n → N ≤ m → dist (s n) (s m) ≤ b N) (h₀ : Tendsto b atTop (𝓝 0)) :
     CauchySeq s :=
   cauchySeq_of_le_tendsto_0' b (fun _n _m hnm => h _ _ _ le_rfl hnm) h₀
 
 /-- A Cauchy sequence on the natural numbers is bounded. -/
-theorem cauchySeq_bdd {u : ℕ → α} (hu : CauchySeq u) : ∃ R > 0, ∀ m n, dist (u m) (u n) < R := by
+theorem cauchySeq_bdd {u : ℕ → X} (hu : CauchySeq u) : ∃ R > 0, ∀ m n, dist (u m) (u n) < R := by
   rcases Metric.cauchySeq_iff'.1 hu 1 zero_lt_one with ⟨N, hN⟩
   rsuffices ⟨R, R0, H⟩ : ∃ R > 0, ∀ n, dist (u n) (u N) < R
   · exact ⟨_, add_pos R0 R0, fun m n =>
@@ -122,7 +122,7 @@ theorem cauchySeq_bdd {u : ℕ → α} (hu : CauchySeq u) : ∃ R > 0, ∀ m n, 
 
 /-- Yet another metric characterization of Cauchy sequences on integers. This one is often the
 most efficient. -/
-theorem cauchySeq_iff_le_tendsto_0 {s : ℕ → α} :
+theorem cauchySeq_iff_le_tendsto_0 {s : ℕ → X} :
     CauchySeq s ↔
       ∃ b : ℕ → ℝ,
         (∀ n, 0 ≤ b n) ∧
@@ -152,7 +152,7 @@ theorem cauchySeq_iff_le_tendsto_0 {s : ℕ → α} :
     exact le_of_lt (hN _ (le_trans hn hm') _ (le_trans hn hn')),
    fun ⟨b, _, b_bound, b_lim⟩ => cauchySeq_of_le_tendsto_0 b b_bound b_lim⟩
 
-lemma Metric.exists_subseq_bounded_of_cauchySeq (u : ℕ → α) (hu : CauchySeq u) (b : ℕ → ℝ)
+lemma Metric.exists_subseq_bounded_of_cauchySeq (u : ℕ → X) (hu : CauchySeq u) (b : ℕ → ℝ)
     (hb : ∀ n, 0 < b n) :
     ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ n, ∀ m ≥ f n, dist (u m) (u (f n)) < b n := by
   rw [cauchySeq_iff] at hu
