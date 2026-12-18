@@ -29,7 +29,7 @@ open Complex Polynomial
 open scoped TensorProduct
 
 /- This may seem overly general, but the advantage is that we can choose `f` to be the identity to
-get the result over `ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] A : A → ℂ ⊗[𝕜] A`
+get the result over `ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] a : A → ℂ ⊗[𝕜] A`
 to get the result over `ℝ`. -/
 theorem spectrumRestricts_map {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower ℝ 𝕜 ℂ]
     [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A] [StarModule 𝕜 A]
