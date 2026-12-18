@@ -12,8 +12,10 @@ public import Mathlib.CategoryTheory.Filtration.Basic
 public import Mathlib.Order.SuccPred.Basic
 
 /-!
-# ...
+# Graded parts of a filtration
 
+If `G : Filtration X J` and `j : J`, we define `G.gr j` as the cokernel of the
+morphism `G.obj (Order.pred j) ⟶ G.obj j`.
 
 -/
 
@@ -349,6 +351,9 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 
 namespace Hom
 
+/-- The natural transformation between `F.filtration.cokernelDiagramMapFunctor i`
+and `G.filtration.cokernelDiagramMapFunctor i` that is induced by a morphism
+of filtered objects. -/
 @[expose, simps]
 noncomputable def mapCokernelDiagramMapFunctor (φ : F ⟶ G) (i : I) :
     F.filtration.cokernelDiagramMapFunctor i ⟶
@@ -358,6 +363,8 @@ noncomputable def mapCokernelDiagramMapFunctor (φ : F ⟶ G) (i : I) :
 
 end Hom
 
+/-- Given a morphism `f : i ⟶ j`, this is the functor `FilteredObject C I ⥤ C`
+which sends `F` to the cokernel of `F.filtration.obj i ⟶ F.filtration.obj j`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def quotientFunctor {i j : I} (f : i ⟶ j) : FilteredObject C I ⥤ C where
   obj F := cokernel (F.filtration.diagram.map f)
@@ -371,6 +378,8 @@ lemma isZero_quotientFunctor_obj (F : FilteredObject C I) {i j : I} (f : i ⟶ j
     IsZero ((quotientFunctor f).obj F) :=
   isZero_cokernel_of_epi _
 
+/-- The natural transformation `quotientFunctor f ⟶ quotientFunctor f'` induced
+by a morphism of arrows `f ⟶ f'`. -/
 @[expose, simps]
 noncomputable def quotientNatTrans {i i' j j' : I} (f : i ⟶ j) (f' : i' ⟶ j')
     (τ : Arrow.mk f ⟶ Arrow.mk f') :
@@ -379,6 +388,9 @@ noncomputable def quotientNatTrans {i i' j j' : I} (f : i ⟶ j) (f' : i' ⟶ j'
   naturality F G φ := by
     simp [← cancel_epi (cokernel.π _), dsimp% φ.natTrans.naturality_assoc τ.right]
 
+/-- Given morphisms `f : i ⟶ j`, `g : j ⟶ k` and `fg : i ⟶ k` such that `f ≫ g = fg`,
+this is the functor `FilteredObject C I ⥤ ShortComplex C` which sends `F`
+to `F.filtration.shortComplex f g fg`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def quotientShortComplexFunctor
     {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k) (hfg : f ≫ g = fg := by cat_disch) :
@@ -395,11 +407,15 @@ section
 
 variable [LinearOrder J] [PredOrder J] (j : J)
 
+/-- Given `j : J`, this is the functor `FilteredObject C J ⥤ C` which sends `F`
+to the cokernel `F.gr j` which is the cokernel of
+`F.filtration.obj (Order.pred j) ⟶ F.filtration.obj j`. -/
 noncomputable abbrev grFunctor : FilteredObject C J ⥤ C :=
   quotientFunctor (homOfLE (Order.pred_le j))
 
-@[expose, implicit_reducible]
-noncomputable def gr (F : FilteredObject C J) (j : J) : C :=
+/-- If `F : FilteredObject C J` and `j : J`, this is the cokernel
+of `F.filtration.obj (Order.pred j) ⟶ F.filtration.obj j`. -/
+noncomputable abbrev gr (F : FilteredObject C J) (j : J) : C :=
   F.filtration.gr j
 
 lemma isZero_gr_of_isMin (F : FilteredObject C J) (j : J) (hj : IsMin j) :
@@ -408,6 +424,7 @@ lemma isZero_gr_of_isMin (F : FilteredObject C J) (j : J) (hj : IsMin j) :
     ⟨homOfLE (Order.le_pred_iff_isMin.mpr hj), by simp⟩
   exact isZero_quotientFunctor_obj ..
 
+/-- The morphism `F.gr j ⟶ G.gr j` induced by a morphism of filtered objects. -/
 @[expose]
 noncomputable def Hom.mapGr
     {F G : FilteredObject C J} (f : F ⟶ G) (j : J) :
@@ -425,12 +442,12 @@ lemma Hom.mapGr_comp
     (f ≫ g).mapGr j = f.mapGr j ≫ g.mapGr j :=
   (grFunctor j).map_comp f g
 
-
 lemma Hom.isIso_mapGr_of_isMin
     {F G : FilteredObject C J} (f : F ⟶ G) (j : J) (hj : IsMin j) :
     IsIso (f.mapGr j) :=
   IsZero.isIso (F.isZero_gr_of_isMin j hj) (G.isZero_gr_of_isMin j hj) _
 
+/-- The epimorphism `F.filtration.obj j ⟶ F.gr j`. -/
 @[expose]
 noncomputable def πGr (F : FilteredObject C J) (j : J) : F.filtration.obj j ⟶ F.gr j :=
   cokernel.π _
@@ -441,6 +458,13 @@ lemma map_πGr_eq_zero (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pre
     dsimp% F.filtration.diagram.map (homOfLE (hij.trans (Order.pred_le j))) ≫ F.πGr j = 0 :=
   F.filtration.map_πGr_eq_zero i j
 
+@[reassoc (attr := simp)]
+lemma map_πGr_eq_zero' (F : FilteredObject C J) (j : J) :
+    dsimp% F.filtration.diagram.map (homOfLE (Order.pred_le j)) ≫ F.πGr j = 0 :=
+  F.map_πGr_eq_zero ..
+
+/-- The short complex `F.filtration i ⟶ F.filtration j ⟶ F.gr j`
+when `i ≤ Order.pred j`. It is short exact when `Order.pred j = i`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def shortComplexGr
     (F : FilteredObject C J) (i j : J) (hij : i ≤ Order.pred j := by grind) :

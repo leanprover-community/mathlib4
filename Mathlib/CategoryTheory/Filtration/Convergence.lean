@@ -64,6 +64,7 @@ end Abelian
 namespace Limits.KernelFork
 
 -- to be moved
+/-- Limits commute with kernels. -/
 def isLimitConeOfIsLimit {J C : Type*} [Category* J] [Category* C] [HasZeroMorphisms C]
     {F₁ F₂ : J ⥤ C} {φ : F₁ ⟶ F₂} (kf : KernelFork φ)
     (c₁ : Cone F₁) (c₂ : Cone F₂) (c : Cone kf.pt)
@@ -185,6 +186,8 @@ lemma IsStronglyConvergent.of_isZero {F : Filtration X I} (hX : IsZero X) :
     uniq _ _ _ := hX.eq_of_tgt ..
   }⟩
 
+/-- If a filtration `F : Filtration X I` is strongly convergent,
+then `X` is the limit over all `i : I` of the cokernel of `F.obj i ⟶ X`. -/
 noncomputable def isLimitConeCokernelιAppFunctor [F.IsStronglyConvergent] :
     IsLimit F.coneCokernelιAppFunctor :=
   IsStronglyConvergent.nonempty_isLimit.some
@@ -205,14 +208,18 @@ section
 variable [Abelian C] (F : Filtration X I)
 
 attribute [local instance] IsCofiltered.isConnected in
+/-- If `F : Filtration X I` is strongly convergent and `i : I`,
+then `F.obj i` is the limit of the objects `cokernel (F.obj j ⟶ F.obj i)`
+for `j ⟶ i` in `Over i`. -/
 noncomputable def isLimitConeCokernelDiagramMapFunctor
     [IsCofiltered I] [F.IsStronglyConvergent] (i : I) :
-    IsLimit (F.coneCokernelDiagramMapFunctor i) := by
-  have hc₁ := (Functor.Initial.isLimitWhiskerEquiv (Over.forget i) _).symm
-      F.isLimitConeCokernelιAppFunctor
-  exact KernelFork.isLimitConeOfIsLimit
-    (F.kernelForkCokernelιAppFunctorToConstObjCokernel i)
-    _ _ (F.coneCokernelDiagramMapFunctor i) hc₁ (isLimitConstCone _ _)
+    IsLimit (F.coneCokernelDiagramMapFunctor i) :=
+  KernelFork.isLimitConeOfIsLimit
+    (F.kernelForkCokernelιAppFunctorToConstObjCokernel i) _ _
+    (F.coneCokernelDiagramMapFunctor i)
+    ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) _).symm
+      F.isLimitConeCokernelιAppFunctor)
+    (isLimitConstCone _ _)
     F.isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj
     (F.ι.app i) (cokernel.π _) (by simp)
     (Abelian.isLimitKernelForkOfιCokernelCondition (F.ι.app i))
@@ -479,6 +486,9 @@ section
 variable [HasZeroMorphisms C] [HasCokernels C] [PredOrder J]
   (F : Filtration X J) (i j : J) [F.CollapsesAsSESAt i j]
 
+/-- If `F : Filtration X J` which satisfies `F.CollapsesAsSESAt i j`, this is the short
+exact short complex `0 ⟶ F.gr i ⟶ X ⟶ F.gr j ⟶ 0`,
+see `Filtration.shortExact_shortComplexOfCollapsesAsSESAt`. -/
 @[expose, simps X₁ X₂ X₃, simps -isSimp f g, implicit_reducible]
 noncomputable def shortComplexOfCollapsesAsSESAt : ShortComplex C where
   X₁ := F.gr i
