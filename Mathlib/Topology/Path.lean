@@ -9,6 +9,9 @@ public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.UnitInterval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Paths in topological spaces
 
@@ -102,8 +105,8 @@ protected theorem source : γ 0 = x :=
 protected theorem target : γ 1 = y :=
   γ.target'
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+in this case, because it is a composition of multiple projections. -/
 def simps.apply : I → X :=
   γ
 
@@ -159,6 +162,9 @@ def symm (γ : Path x y) : Path y x where
   source' := by simp
   target' := by simp
 
+/-- The reversed path is obtained by composing the original path with unit-interval symmetry. -/
+theorem coe_symm (γ : Path x y) : γ.symm = γ ∘ σ := rfl
+
 @[simp]
 theorem symm_symm (γ : Path x y) : γ.symm.symm = γ := by grind
 
@@ -194,7 +200,7 @@ theorem continuous_uncurry_iff {Y} [TopologicalSpace Y] {g : Y → Path x y} :
 def extend : C(ℝ, X) where
   toFun := IccExtend zero_le_one γ
 
-/-- See Note [continuity lemma statement]. -/
+/-- See {library_note}`continuity lemma statement`. -/
 @[continuity, fun_prop]
 theorem _root_.Continuous.pathExtend {γ : Y → Path x y} {f : Y → ℝ} (hγ : Continuous ↿γ)
     (hf : Continuous f) : Continuous fun t => (γ t).extend (f t) :=
@@ -226,6 +232,10 @@ theorem extend_one : γ.extend 1 = y := by simp
 
 theorem extend_extends' {a b : X} (γ : Path a b) (t : (Icc 0 1 : Set ℝ)) : γ.extend t = γ t :=
   IccExtend_val _ γ t
+
+/-- Restricting `Path.extend` to the unit interval recovers the original path. -/
+theorem extend_comp_subtype_val {a b : X} (γ : Path a b) :
+    γ.extend ∘ ((↑) : I → ℝ) = γ := funext γ.extend_extends'
 
 @[simp]
 theorem extend_range {a b : X} (γ : Path a b) :

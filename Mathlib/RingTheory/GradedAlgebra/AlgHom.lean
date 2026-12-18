@@ -55,7 +55,7 @@ variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [AlgHomClass F R A B]` into an actual `GradedAlgHom`.
 
 In future mathlib this will be deprioritised in favour of using structural projections. -/
-def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
+protected def ofClass (f : F) : 𝒜 →ₐᵍ[R] ℬ :=
   { (AlgHom.ofClass f), (.ofClass f : 𝒜 →+*ᵍ ℬ) with }
 
 end ofClass
@@ -83,11 +83,11 @@ attribute [coe] GradedAlgHom.toAlgHom
 instance : CoeOut (𝒜 →ₐᵍ[R] ℬ) (A →ₐ[R] B) := ⟨toAlgHom⟩
 
 @[simp] lemma toAlgHom_ofClass {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ]
-    [AlgHomClass F R A B] (f : F) : (ofClass f : A →ₐ[R] B) = AlgHom.ofClass f := rfl
+    [AlgHomClass F R A B] (f : F) : (GradedAlgHom.ofClass f : A →ₐ[R] B) = AlgHom.ofClass f := rfl
 
 @[simp] lemma toGradedRingHom_ofClass {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ]
     [AlgHomClass F R A B] (f : F) :
-    ((ofClass f).toGradedRingHom : 𝒜 →+*ᵍ ℬ) = GradedRingHom.ofClass f := rfl
+    ((GradedAlgHom.ofClass f).toGradedRingHom : 𝒜 →+*ᵍ ℬ) = GradedRingHom.ofClass f := rfl
 
 initialize_simps_projections GradedAlgHom (toFun → apply)
 

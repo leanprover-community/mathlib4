@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Separation.GDelta
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completely metrizable subspaces of a T6 space are 'Gδ'.
 

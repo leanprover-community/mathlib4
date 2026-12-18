@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous functions vanishing at infinity
 
@@ -34,13 +37,15 @@ open scoped Topology
 
 open Filter Metric
 
-/-- `C₀(α, β)` is the type of continuous functions `α → β` which vanish at infinity from a
+/--
+`C₀(α, β)` is the type of continuous functions `α → β` which vanish at infinity from a
 topological space to a metric space with a zero element.
 
 When possible, instead of parametrizing results over `(f : C₀(α, β))`,
 you should parametrize over `(F : Type*) [ZeroAtInftyContinuousMapClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `ZeroAtInftyContinuousMapClass`. -/
+When you extend this structure, make sure to extend `ZeroAtInftyContinuousMapClass`.
+-/
 structure ZeroAtInftyContinuousMap (α : Type u) (β : Type v) [TopologicalSpace α] [Zero β]
     [TopologicalSpace β] : Type max u v extends ContinuousMap α β where
   /-- The function tends to zero along the `cocompact` filter. -/
@@ -56,10 +61,12 @@ open scoped ZeroAtInfty
 
 section
 
-/-- `ZeroAtInftyContinuousMapClass F α β` states that `F` is a type of continuous maps which
+/--
+`ZeroAtInftyContinuousMapClass F α β` states that `F` is a type of continuous maps which
 vanish at infinity.
 
-You should also extend this typeclass when you extend `ZeroAtInftyContinuousMap`. -/
+You should also extend this typeclass when you extend `ZeroAtInftyContinuousMap`.
+-/
 class ZeroAtInftyContinuousMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
     [Zero β] [TopologicalSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   /-- Each member of the class tends to zero along the `cocompact` filter. -/
@@ -71,7 +78,7 @@ export ZeroAtInftyContinuousMapClass (zero_at_infty)
 
 /-- Turn a bundled morphism with a `ZeroAtInftyContinuousMapClass` instance into a
 `ZeroAtInftyContinuousMap`. -/
-def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+protected def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
     [ZeroAtInftyContinuousMapClass F α β] (f : F) : α →C₀ β :=
   { ContinuousMap.ofClass f with
     zero_at_infty' := zero_at_infty f }
@@ -95,7 +102,7 @@ instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(
   zero_at_infty f := f.zero_at_infty'
 
 @[simp]
-protected theorem coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass (f : F) : ⇑(ZeroAtInftyContinuousMap.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : C₀(α, β)) : (f.toContinuousMap : α → β) = f :=

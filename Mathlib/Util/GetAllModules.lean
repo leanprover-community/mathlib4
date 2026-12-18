@@ -9,6 +9,9 @@ public import Lean.Util.Path
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Utility functions for finding all `.lean` files or modules in a project.
 
@@ -27,6 +30,7 @@ open Lean System.FilePath
 of all their file names. These are not sorted in general.
 
 The input `git` is a `Bool`ean flag:
+
 * `true` means that the command uses `git ls-files` to find the relevant files;
 * `false` means that the command recursively scans all dirs searching for `.lean` files.
 -/
@@ -44,7 +48,7 @@ def getAllFiles (git : Bool) (dir : System.FilePath) : IO (Array System.FilePath
   -- This check is helpful in case the `git` option is on and a local file has been removed.
   allModules.filterM fun modPath => modPath.pathExists
 
-/-- Like `getAllFiles`, but return an array of *module* names instead,
+/-- Like `getAllFiles`, but return an array of _module_ names instead,
 i.e. names of the form `Mathlib.Algebra.Algebra.Basic`. The resulting array is sorted
 alphabetically.
 

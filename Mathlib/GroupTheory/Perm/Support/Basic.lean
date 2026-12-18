@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.End
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Support of a permutation: basic results
 
