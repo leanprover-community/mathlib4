@@ -825,6 +825,9 @@ theorem mul_eq_one_iff_of_one_le_left (ha : 1 ≤ a) (hb : 1 ≤ b) :
   refine ⟨fun hab ↦ ?_, by simp +contextual⟩
   simpa [eq_one_of_mul_le_one_left ha hb hab.le] using hab
 
+@[to_additive (attr := deprecated  (since := "2026-12-18"))]
+alias mul_eq_one_iff_of_one_le := mul_eq_one_iff_of_one_le_left
+
 -- See note [lower instance priority]
 @[to_additive]
 instance (priority := 100) [IsBotOneClass α] : IsDedekindFiniteMonoid α where
