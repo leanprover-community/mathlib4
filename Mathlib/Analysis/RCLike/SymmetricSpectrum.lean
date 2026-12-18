@@ -37,9 +37,12 @@ variable {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower �
 non-unital `𝕜`-algebra homomorphism into a unital `ℂ`-algebra `B`, then the `ℂ`-spectrum of `f a`
 is real.
 
-This may seem overly general, but the advantage is that we can choose `f` to be the identity to
-get the result over `ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] a : A → ℂ ⊗[𝕜] A`
-to get the result over `ℝ`. -/
+The incorporation of the algebra homomorphism `f` may seem like fruitless generalization, but this
+is far from true. The advantage is that we can choose `f` to be the identity to get the result over
+`ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] a : A → ℂ ⊗[𝕜] A` to get the result over
+`ℝ`. This is crucial because, even though `1 ⊗ₜ[𝕜] a` is selfadjoint when `a` itself is,
+`ℂ ⊗[𝕜] A` need not necessarily be a symmetric star ring when `A` is, unless `A` is a real
+C⋆-algebra. -/
 theorem spectrumRestricts_map [Ring B] [Algebra ℂ B] [Module 𝕜 B] [IsScalarTower 𝕜 ℂ B]
     [FunLike F A B] [NonUnitalAlgHomClass F 𝕜 A B] (f : F) {a : A} (ha : IsSelfAdjoint a) :
     SpectrumRestricts (f a) re := by
