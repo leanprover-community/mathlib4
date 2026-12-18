@@ -791,19 +791,18 @@ theorem comp_symm (e : R ≃+* S) : e.toRingHom.comp e.symm.toRingHom = RingHom.
 theorem symm_comp (e : R ≃+* S) : e.symm.toRingHom.comp e.toRingHom = RingHom.id R :=
   RingHom.ext e.symm_apply_apply
 
-theorem toRingHom_inj {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
-    (f g : R ≃+* S) : f.toRingHom = g.toRingHom ↔ f = g :=
+@[simp]
+theorem toRingHom_inj (f g : R ≃+* S) : f.toRingHom = g.toRingHom ↔ f = g :=
   ⟨fun h => ext <| RingHom.ext_iff.mp h, fun h => by rw [h]⟩
 
 @[deprecated toRingHom_inj +typeChanged (since := "2026-12-16")]
-theorem toRingHom_inj_iff {R S : Type*} [NonAssocSemiring R] [NonAssocSemiring S]
-    (f g : R ≃+* S) : f = g ↔ f.toRingHom = g.toRingHom :=
+theorem toRingHom_inj_iff (f g : R ≃+* S) : f = g ↔ f.toRingHom = g.toRingHom :=
   ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
 
-/-- The two paths coercion can take to a `NonUnitalRingEquiv` are equivalent. -/
+/-- The two paths coercion can take to a `NonUnitalRingHom` are equivalent. -/
 @[simp, norm_cast]
 theorem toNonUnitalRingHom_toRingHom (f : R ≃+* S) :
-    (f.toRingHom : R →ₙ+* S) = (f : R →ₙ+* S) :=
+    (f.toRingHom : R →ₙ+* S) = (f : R →ₙ+* S) :=by
   rfl
 
 @[deprecated toNonUnitalRingHom_toRingHom +typeChanged (since := "2026-12-09")]

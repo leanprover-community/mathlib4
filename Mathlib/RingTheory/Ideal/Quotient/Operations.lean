@@ -727,11 +727,13 @@ def quotientMapₐ (f : A →ₐ[R₁] B) (hIJ : I ≤ J.comap f.toRingHom) :
     A ⧸ I →ₐ[R₁] B ⧸ J :=
   { quotientMap J f.toRingHom hIJ with commutes' := fun r => by simp }
 
+-- TODO: rename `quotientMap_mkₐ`
 @[simp]
 theorem quotient_map_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f.toRingHom) {x : A} :
     quotientMapₐ J f H (Quotient.mk I x) = Quotient.mkₐ R₁ J (f x) :=
   rfl
 
+-- TODO: rename `quotientMap_comp_mkₐ`
 theorem quotient_map_comp_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f.toRingHom) :
     (quotientMapₐ J f H).comp (Quotient.mkₐ R₁ I) = (Quotient.mkₐ R₁ J).comp f :=
   AlgHom.ext fun x => by simp only [quotient_map_mkₐ, Quotient.mkₐ_eq_mk, AlgHom.comp_apply]
@@ -853,7 +855,7 @@ variable {R S : Type*}
 variable (R) in
 /-- The quotient of a ring by he zero ideal is isomorphic to the ring itself. -/
 def RingEquiv.quotientBot [Ring R] : R ⧸ (⊥ : Ideal R) ≃+* R :=
-  (Ideal.quotEquivOfEq (RingHom.ker_toRingHom_equiv <| .refl _).symm).trans <|
+  (Ideal.quotEquivOfEq (RingEquiv.ker_toRingHom <| .refl _).symm).trans <|
     RingHom.quotientKerEquivOfRightInverse (f := .id R) (g := _root_.id) fun _ ↦ rfl
 
 @[simp]
@@ -989,8 +991,7 @@ theorem quotQuotEquivQuotOfLE_comp_quotQuotMk (h : I ≤ J) :
   rfl
 
 theorem quotQuotEquivQuotOfLE_symm_comp_mk (h : I ≤ J) :
-    RingHom.comp (quotQuotEquivQuotOfLE h).symm.toRingHom (Ideal.Quotient.mk J) =
-      quotQuotMk I J := by
+    .comp (quotQuotEquivQuotOfLE h).symm.toRingHom (Ideal.Quotient.mk J) = quotQuotMk I J := by
   ext
   rfl
 

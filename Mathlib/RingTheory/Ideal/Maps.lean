@@ -792,23 +792,23 @@ theorem ker_rangeSRestrict (f : R →+* S) : ker f.rangeSRestrict = ker f :=
   Ideal.ext fun _ ↦ Subtype.ext_iff
 
 @[simp]
-theorem ker_toRingHom_equiv (f : R ≃+* S) : ker f.toRingHom = ⊥ := by
+theorem _root_.RingEquiv.ker_toRingHom (f : R ≃+* S) : ker f.toRingHom = ⊥ := by
   ext; simp
 
-@[deprecated ker_toRingHom_equiv +typeChanged (since := "2026-12-09")]
+@[deprecated RingEquiv.ker_toRingHom +typeChanged (since := "2026-12-09")]
 theorem ker_coe_equiv (f : R ≃+* S) : ker (.ofClass f) = ⊥ := by
   ext; simp
 
 @[deprecated "syntactic tautology" (since := "2026-11-23")]
 theorem ker_coe_toRingHom : ker (f : R →+* S) = ker f := rfl
 
-@[deprecated ker_toRingHom_equiv +typeChanged (since := "2026-11-23")]
+@[deprecated RingEquiv.ker_toRingHom +typeChanged (since := "2026-11-23")]
 theorem ker_equiv (f : R ≃+* S) :
     ker (.ofClass f) = ⊥ := ker_coe_equiv f
 
 lemma ker_equiv_comp (f : R →+* S) (e : S ≃+* T) :
     ker (e.toRingHom.comp f) = RingHom.ker f := by
-  rw [← RingHom.comap_ker, RingHom.ker_toRingHom_equiv, RingHom.ker]
+  rw [← RingHom.comap_ker, RingEquiv.ker_toRingHom, RingHom.ker]
 
 end Semiring
 
@@ -827,7 +827,7 @@ lemma ker_comp_of_injective [Semiring T] (g : T →+* R) {f : R →+* S} (hf : F
     ker (f.comp g) = RingHom.ker g := by
   rw [← RingHom.comap_ker, (injective_iff_ker_eq_bot f).mp hf, RingHom.ker]
 
-@[deprecated RingHom.ker_toRingHom_equiv +typeChanged (since := "2026-12-09")]
+@[deprecated RingEquiv.ker_toRingHom +typeChanged (since := "2026-12-09")]
 theorem _root_.AlgHom.ker_coe_equiv {R A B : Type*} [CommSemiring R] [Semiring A]
     [Semiring B] [Algebra R A] [Algebra R B] (e : A ≃ₐ[R] B) :
     RingHom.ker (.ofClass e) = ⊥ :=

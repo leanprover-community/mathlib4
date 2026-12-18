@@ -200,17 +200,14 @@ theorem coe_toEquiv : ((e : A₁ ≃ A₂) : A₁ → A₂) = e :=
   rfl
 
 @[simp]
-lemma toRingHom_toRingEquiv {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
-    [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
+lemma ringHomOfClass_ringEquivOfClass {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁]
+    [NonAssocSemiring A₂] [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
     RingHom.ofClass (RingEquiv.ofClass e) = .ofClass e :=
   rfl
 
-@[deprecated (since := "2026-12-14")] alias toRingEquiv_toRingHom := toRingHom_toRingEquiv
+@[deprecated (since := "2026-12-14")] alias toRingEquiv_toRingHom := ringHomOfClass_ringEquivOfClass
 
 theorem coe_toRingEquiv : ((e : A₁ ≃+* A₂) : A₁ → A₂) = e := rfl
-
-theorem coe_toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
-    [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) : ⇑e.toRingEquiv.toRingHom = e := rfl
 
 theorem toRingEquiv_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A₂) → A₁ ≃+* A₂) :=
   fun _ _ h => ext <| RingEquiv.congr_fun h
@@ -664,7 +661,7 @@ theorem toLinearMap_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁)
 /-- Promotes a bijective algebra homomorphism to an algebra equivalence. -/
 @[simps! toEquiv]
 noncomputable def ofBijective (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective f) : A₁ ≃ₐ[R] A₂ :=
-  { RingEquiv.ofBijective (RingHom.ofClass f) hf, f with
+  { RingEquiv.ofBijective f.toRingHom hf, f with
     map_smul' := by simp [RingEquiv.ofBijective] }
 
 @[simp]

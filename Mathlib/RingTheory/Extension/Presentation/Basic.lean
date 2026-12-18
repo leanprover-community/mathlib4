@@ -233,9 +233,6 @@ lemma _root_.Algebra.Generators.ker_localizationAway :
       AlgEquiv.coe_toAlgHom, Ideal.Quotient.mkₐ_eq_mk, Function.comp_apply]
     rw [IsLocalization.Away.mvPolynomialQuotientEquiv_apply, aeval_X]
   rw [Generators.ker_eq_ker_aeval_val, this, AlgHom.toRingHom_comp, ← RingHom.comap_ker]
-  simp only [AlgEquiv.toRingHom_toAlgHom]
-  change Ideal.comap _ (mvPolynomialQuotientEquiv S r).toRingHom.ker =
-    Ideal.span {C r * X () - 1}
   simp [← RingHom.ker_eq_comap_bot]
 
 variable (S) in

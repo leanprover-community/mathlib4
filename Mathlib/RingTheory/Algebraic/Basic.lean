@@ -295,10 +295,8 @@ variable (f : R ≃+* S) (g : A ≃+* B)
 theorem Algebra.isAlgebraic_ringHom_iff_of_comp_eq
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
     Algebra.IsAlgebraic S B ↔ Algebra.IsAlgebraic R A :=
-  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g.toRingHom
-      (EquivLike.surjective f) (EquivLike.injective g) h,
-    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g.toRingHom
-      (EquivLike.injective f) (EquivLike.surjective g) h⟩
+  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g.toRingHom f.surjective g.injective h,
+    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g.toRingHom f.injective g.surjective h⟩
 
 theorem Algebra.transcendental_ringHom_iff_of_comp_eq
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
