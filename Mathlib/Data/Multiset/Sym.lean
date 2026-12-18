@@ -82,7 +82,7 @@ protected theorem Nodup.sym2 {m : Multiset α} (h : m.Nodup) : m.sym2.Nodup :=
 Each occurrence of `x` can be paired with itself. -/
 theorem count_mk_self_sym2 [DecidableEq α] (m : Multiset α) (x : α) :
     count s(x, x) m.sym2 = Nat.choose (count x m + 1) 2 :=
-  m.inductionOn fun xs ↦ by simp [List.count_mk_self_sym2]
+  m.inductionOn (by simp [List.count_mk_self_sym2])
 
 open scoped List in
 @[simp, mono]
