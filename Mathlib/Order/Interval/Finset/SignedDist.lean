@@ -14,7 +14,7 @@ import Mathlib.Tactic.Linarith
 # Signed distance in a locally finite linear order
 
 `Order.signedDist a b` is the signed number of steps from `a` to `b` in a locally finite linear
-order. This sign is negative when `b < a`.
+order. This distance is negative when `b < a`.
 
 ## Main definitions
 
@@ -25,7 +25,7 @@ order. This sign is negative when `b < a`.
 * `Order.signedDist_add_signedDist`: signed distances add.
 -/
 
-@[expose] public section
+public section
 
 section SignedDist
 
@@ -65,7 +65,7 @@ theorem signedDist_nonneg_iff : 0 ≤ signedDist a b ↔ a ≤ b :=
 theorem signedDist_nonpos_iff : signedDist a b ≤ 0 ↔ b ≤ a := by
   rw [← neg_nonneg, ← signedDist_swap, signedDist_nonneg_iff]
 
-theorem signedDist_cycle_of_le (hab : a ≤ b) (hbc : b ≤ c) :
+private theorem signedDist_cycle_of_le (hab : a ≤ b) (hbc : b ≤ c) :
     signedDist a b + signedDist b c + signedDist c a = 0 := by
   rw [signedDist_of_le hab, signedDist_of_le hbc, signedDist_of_ge (hab.trans hbc),
     ← Ico_union_Ico_eq_Ico hab hbc, card_union_of_disjoint (Ico_disjoint_Ico_consecutive a b c),
@@ -86,12 +86,10 @@ theorem signedDist_add_signedDist (a b c : α) :
   · linarith [signedDist_cycle_of_le hca hab]
 
 @[simp]
-theorem signedDist_toDual (a b : α) :
-    signedDist (toDual a) (toDual b) = signedDist b a := by
+theorem signedDist_toDual (a b : α) : signedDist (toDual a) (toDual b) = signedDist b a := by
   simp only [signedDist, card_Ico_eq_card_Icc_sub_one, Icc_toDual, card_map]
 
-theorem signedDist_lt_iff_card_Icc_le (n : ℕ) :
-    signedDist a b < n ↔ (Icc a b).card ≤ n := by
+theorem signedDist_lt_iff_card_Icc_le (n : ℕ) : signedDist a b < n ↔ (Icc a b).card ≤ n := by
   by_cases h : a ≤ b
   · rw [signedDist_of_le h, Icc_eq_cons_Ico h, card_cons]
     omega
