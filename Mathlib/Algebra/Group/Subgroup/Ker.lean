@@ -362,6 +362,14 @@ theorem ker_prod {M N : Type*} [MulOneClass M] [MulOneClass N] (f : G →* M) (g
     (f.prod g).ker = f.ker ⊓ g.ker :=
   SetLike.ext fun _ => Prod.mk_eq_one
 
+@[to_additive (attr := simp)]
+theorem ker_inl : (inl G M).ker = ⊥ := by
+  ext; simp
+
+@[to_additive (attr := simp)]
+theorem ker_inr : (inr M G).ker = ⊥ := by
+  ext; simp
+
 @[to_additive]
 theorem range_le_ker_iff (f : G →* G') (g : G' →* M) : f.range ≤ g.ker ↔ g.comp f = 1 :=
   ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h _ ⟨y, rfl⟩; congrm $h y⟩
