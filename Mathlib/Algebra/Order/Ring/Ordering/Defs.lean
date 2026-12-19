@@ -135,7 +135,7 @@ instance : PartialOrder (RingPreordering R) := .ofSetLike (RingPreordering R)
 initialize_simps_projections RingPreordering (carrier → coe, as_prefix coe)
 
 @[deprecated "no replacement" (since := "2026-10-28")]
-instance : SubsemiringClass (RingPreordering R) R where
+instance : SubsemiringClass (RingPreordering R) where
   zero_mem _ := Subsemiring.zero_mem _
   one_mem _ := Subsemiring.one_mem _
   add_mem := Subsemiring.add_mem _
