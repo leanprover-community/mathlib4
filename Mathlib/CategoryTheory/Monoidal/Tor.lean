@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tor, the left-derived functor of tensor product
 
@@ -26,7 +23,6 @@ Possibly it's best to axiomatize delta functors, and obtain a unique characteris
 -/
 
 @[expose] public section
-
 
 assert_not_exists ModuleCat.abelian
 

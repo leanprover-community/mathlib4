@@ -26,7 +26,8 @@ This file collects some results of extreme points of (strictly convex) sets.
 Corollaries of the above is that, in a nontrivial normed space, the extreme points of the
 closed ball is contained in the sphere (see `extremePoints_closedBall_subset_sphere`).
 And in a nontrivial strictly convex space, the extreme points of the closed ball is exactly the
-sphere (see `StrictConvexSpace.extremePoints_closedBall_eq_sphere`). -/
+sphere (see `StrictConvexSpace.extremePoints_closedBall_eq_sphere`).
+-/
 
 public section
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.Faces
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of projections for the Dold-Kan correspondence
 
@@ -30,7 +27,6 @@ in order to define `PInfty : K[X] ⟶ K[X]`.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
   CategoryTheory.SimplicialObject Opposite CategoryTheory.Idempotents

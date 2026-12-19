@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of biproducts
 
@@ -24,7 +21,6 @@ classes `PreservesBiproduct` and `PreservesBinaryBiproduct`. We then
 -/
 
 @[expose] public section
-
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

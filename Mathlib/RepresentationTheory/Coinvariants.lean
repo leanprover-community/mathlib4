@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RepresentationTheory.Rep.Res
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coinvariants of a group representation
 
@@ -195,7 +192,6 @@ noncomputable abbrev quotientToCoinvariants :
   ofQuotient (toCoinvariants ρ S) S
 
 end
-
 
 section Finsupp
 
@@ -450,7 +446,6 @@ noncomputable def quotientToCoinvariantsFunctor (S : Subgroup G) [S.Normal] :
   map_comp f g := by ext; simp
 
 section Finsupp
-
 
 open MonoidalCategory Finsupp
 
