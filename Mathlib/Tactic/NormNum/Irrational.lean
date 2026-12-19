@@ -96,13 +96,7 @@ private lemma eq_of_mul_eq_mul_of_coprime {a b x y : ℕ} (hab : a.Coprime b) (h
 private theorem not_power_rat_of_num_aux {a b d : ℕ}
     (h_coprime : a.Coprime b) (ha : ∀ x, a ≠ x ^ d) {q : ℚ} (hq : 0 ≤ q) :
     (a / b : ℚ) ≠ q ^ d := by
-  by_cases hb_zero : b = 0
-  · subst hb_zero
-    contrapose! ha
-    simp only [Nat.coprime_zero_right] at h_coprime
-    subst h_coprime
-    use 1
-    simp
+  have hb_zero : b ≠ 0 := h_coprime.ne_zero_of_ne_one (by simpa using ha 1)
   by_contra h
   rw [← Rat.num_div_den q] at h
   set x' := q.num

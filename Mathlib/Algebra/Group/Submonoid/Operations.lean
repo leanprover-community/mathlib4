@@ -969,11 +969,11 @@ theorem mrange_fst : mrange (fst M N) = ⊤ :=
 theorem mrange_snd : mrange (snd M N) = ⊤ :=
   mrange_eq_top_of_surjective (snd M N) <| @Prod.snd_surjective _ _ ⟨1⟩
 
-@[to_additive prod_eq_bot_iff]
+@[to_additive (attr := simp) prod_eq_bot_iff]
 theorem prod_eq_bot_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊥ ↔ s = ⊥ ∧ t = ⊥ := by
   simp only [eq_bot_iff, prod_le_iff, (gc_map_comap _).le_iff_le, comap_bot', mker_inl, mker_inr]
 
-@[to_additive prod_eq_top_iff]
+@[to_additive (attr := simp) prod_eq_top_iff]
 theorem prod_eq_top_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊤ ↔ s = ⊤ ∧ t = ⊤ := by
   simp only [eq_top_iff, le_prod_iff, ← mrange_eq_map, mrange_fst, mrange_snd]
 
