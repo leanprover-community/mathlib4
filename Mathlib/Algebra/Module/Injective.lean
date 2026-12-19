@@ -6,14 +6,17 @@ Authors: Jujian Zhang
 
 module
 
+public import Mathlib.GroupTheory.Divisible
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Logic.Small.Basic
 public import Mathlib.RingTheory.Ideal.Defs
+public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Module.Shrink
 import Mathlib.LinearAlgebra.Pi
+import Mathlib.RingTheory.Ideal.Basis
 
 /-!
 # Injective modules
@@ -37,6 +40,7 @@ import Mathlib.LinearAlgebra.Pi
 ## Main statements
 
 * `Module.Baer.injective`: an `R`-module is injective if it is Baer.
+* `Module.injective_iff_isDivisibleBy`: a module is injective if and only if it is divisible.
 -/
 
 @[expose] public section
@@ -417,7 +421,45 @@ protected theorem of_injective [Small.{v} R] (inj : Module.Injective R Q) : Modu
 protected theorem iff_injective [Small.{v} R] : Module.Baer R Q ↔ Module.Injective R Q :=
   ⟨Module.Baer.injective, Module.Baer.of_injective⟩
 
-end Module.Baer
+-- TODO: This is true even when R is a `IsDedekindDomain`.
+protected theorem of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] : Module.Baer R M :=
+    fun I g ↦ by
+  rcases IsPrincipalIdealRing.principal I with ⟨m, rfl⟩
+  obtain rfl | h0 := eq_or_ne m 0
+  · refine ⟨0, fun n hn ↦ ?_⟩
+    rw [Submodule.span_zero_singleton] at hn
+    subst hn
+    exact (map_zero g).symm
+  obtain ⟨d, hd⟩ := IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton _)⟩) h0
+  refine ⟨LinearMap.toSpanSingleton R M d, fun n hn ↦ ?_⟩
+  rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
+  rw [map_smul, LinearMap.toSpanSingleton_apply, hd, ← map_smul g, SetLike.mk_smul_mk]
+
+variable {R : Type*} [CommRing R] [NoZeroDivisors R] [Module R M]
+
+protected theorem isDivisibleBy (h : Module.Baer R M) : IsDivisibleBy M R where
+  exists_div m r hr := by
+    have : Nontrivial R := ⟨r, 0, hr⟩
+    have hd : IsDomain R := NoZeroDivisors.to_isDomain R
+    let b := Ideal.basisSpanSingleton (.singleton Unit R) hr
+    obtain ⟨g, hg⟩ := h (Ideal.span {r}) <| b.constr R (fun _ ↦ m)
+    specialize hg _ (b ()).property
+    use g 1
+    rwa [b.constr_basis, Ideal.basisSpanSingleton_apply, Basis.singleton_apply, ← smul_eq_mul,
+      map_smul] at hg
+
+protected theorem iff_isDivisibleBy [IsPrincipalIdealRing R] :
+    Module.Baer R M ↔ IsDivisibleBy M R :=
+  ⟨Baer.isDivisibleBy, fun _ ↦ Baer.of_isDivisibleBy⟩
+
+end Baer
+
+theorem injective_iff_isDivisibleBy {R : Type u} {M : Type v} [CommRing R] [NoZeroDivisors R]
+    [AddCommGroup M] [Module R M] [IsPrincipalIdealRing R] [Small.{v} R] :
+    Injective R M ↔ IsDivisibleBy M R := by
+  rw [← Module.Baer.iff_injective, Module.Baer.iff_isDivisibleBy]
+
+end Module
 
 section ULift
 
