@@ -570,15 +570,11 @@ lemma sdiff_singleton_injOn_mem (a : α) : {s : Set α | a ∈ s}.InjOn (· \ {a
 @[simp]
 lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := by simp [sdiff_eq_empty]
 
-@[simp]
-lemma singleton_sdiff_of_mem (h : a ∈ s) : {a} \ s = ∅ :=
-  singleton_sdiff_iff_mem.2 h
+@[simp] alias ⟨_, singleton_sdiff_of_mem⟩ := singleton_sdiff_iff_mem
 
 lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := by simp
 
-@[simp]
-lemma singleton_sdiff_of_not_mem (h : a ∉ s) : {a} \ s = {a} :=
-  singleton_sdiff_iff_not_mem.2 h
+@[simp] alias ⟨_, singleton_sdiff_of_not_mem⟩ := singleton_sdiff_iff_not_mem
 
 @[simp]
 lemma sdiff_singleton_eq_self (h : a ∉ s) : s \ {a} = s :=
