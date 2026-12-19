@@ -224,7 +224,7 @@ with `mid` priority in order to ensure that they are not tried first.
 
 We do not use `low`, to allow bundled morphisms to unfold themselves with `low` priority such that
 the generic morphism lemmas are applied first. For instance, we might have
-```lean
+```code lean
 def fooMonoidHom : M →* N where
   toFun := foo; map_one' := sorry; map_mul' := sorry
 
@@ -236,7 +236,7 @@ is the behavior we desire.
 
 variable [FunLike F M N]
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =)]
 theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 :=
   OneHomClass.map_one f
@@ -330,7 +330,7 @@ instance MulHom.mulHomClass : MulHomClass (M →ₙ* N) M N where
 
 variable [FunLike F M N]
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =)]
 theorem map_mul [MulHomClass F M N] (f : F) (x y : M) : f (x * y) = f x * f y :=
   MulHomClass.map_mul f x y
@@ -452,7 +452,7 @@ lemma map_comp_div' [DivInvMonoid G] [DivInvMonoid H] [MulHomClass F G H] (f : F
 
 /-- Group homomorphisms preserve inverse.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) /-- Additive group homomorphisms preserve negation. -/]
 theorem map_inv [Group G] [DivisionMonoid H] [MonoidHomClass F G H]
     (f : F) (a : G) : f a⁻¹ = (f a)⁻¹ :=
@@ -473,7 +473,7 @@ lemma map_comp_mul_inv [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : 
 
 /-- Group homomorphisms preserve division.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) /-- Additive group homomorphisms preserve subtraction. -/]
 theorem map_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) :
     ∀ a b, f (a / b) = f a / f b := map_div' _ <| map_inv f
@@ -482,7 +482,7 @@ theorem map_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) :
 lemma map_comp_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) (g h : ι → G) :
     f ∘ (g / h) = f ∘ g / f ∘ h := by ext; simp
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) (reorder := a n)]
 theorem map_pow [Monoid G] [Monoid H] [MonoidHomClass F G H] (f : F) (a : G) :
     ∀ n : ℕ, f (a ^ n) = f a ^ n
@@ -506,7 +506,7 @@ lemma map_comp_zpow' [DivInvMonoid G] [DivInvMonoid H] [MonoidHomClass F G H] (f
 
 /-- Group homomorphisms preserve integer power.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) (reorder := g n)
 /-- Additive group homomorphisms preserve integer scaling. -/]
 theorem map_zpow [Group G] [DivisionMonoid H] [MonoidHomClass F G H]
@@ -691,6 +691,17 @@ theorem MonoidHom.coe_copy {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M 
 theorem MonoidHom.copy_eq {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M → N)
     (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
+
+/-- A function `f : M → N` as a `OneHom` by setting its value at `1` to `1`. -/
+@[to_additive /-- A function `f : M → N` as a `ZeroHom` by setting its value at `0` to `0`. -/]
+def OneHom.ofFun [One M] [One N] [DecidableEq M] (f : M → N) : OneHom M N where
+  toFun := Function.update f 1 1
+  map_one' := Function.update_self ..
+
+@[to_additive (attr := simp)]
+theorem OneHom.coe_ofFun [One M] [One N] [DecidableEq M] (f : M → N) :
+    ⇑(OneHom.ofFun f) = Function.update f 1 1 :=
+  rfl
 
 @[to_additive]
 protected theorem OneHom.map_one [One M] [One N] (f : OneHom M N) : f 1 = 1 :=
@@ -905,7 +916,7 @@ theorem MulHom.comp_id [Mul M] [Mul N] (f : M →ₙ* N) : f.comp (MulHom.id M) 
 
 @[to_additive (attr := simp)]
 theorem MonoidHom.comp_id [MulOne M] [MulOne N] (f : M →* N) :
-    f.comp (MonoidHom.id M) = f := MonoidHom.ext fun _ => rfl
+    f.comp (MonoidHom.id M) = f := rfl
 
 @[to_additive (attr := simp)]
 theorem OneHom.id_comp [One M] [One N] (f : OneHom M N) : (OneHom.id N).comp f = f :=
@@ -1037,6 +1048,16 @@ instance [One M] [One N] : One (OneHom M N) := ⟨⟨fun _ => 1, rfl⟩⟩
 @[to_additive]
 instance [One M] [One N] : IsOneApply (OneHom M N) where
 
+@[to_additive (attr := simp)]
+theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
+  DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
+
+@[deprecated zero_apply +typeChanged (since := "2026-11-10")]
+protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M N) x = 0 := rfl
+
+@[to_additive existing, deprecated one_apply +typeChanged (since := "2026-11-10")]
+protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
+
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
@@ -1047,14 +1068,11 @@ instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
 instance [MulOne M] [MulOneClass N] : One (M →* N) :=
   ⟨⟨⟨fun _ => 1, rfl⟩, fun _ _ => (one_mul 1).symm⟩⟩
 
-@[deprecated zero_apply +typeChanged (since := "2026-11-10")]
-protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M N) x = 0 := rfl
+@[to_additive]
+instance [MulOne M] [MulOneClass N] : IsOneApply (M →* N) where
 
-@[to_additive existing, deprecated one_apply +typeChanged (since := "2026-11-10")]
-protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
-
-@[to_additive (attr := simp)]
-theorem MonoidHom.one_apply [MulOne M] [MulOneClass N] (x : M) : (1 : M →* N) x = 1 := rfl
+@[to_additive (attr := deprecated one_apply +typeChanged (since := "2026-12-02"))]
+protected theorem MonoidHom.one_apply [MulOne M] [MulOneClass N] (x : M) : (1 : M →* N) x = 1 := rfl
 
 @[to_additive (attr := simp)]
 theorem OneHom.one_comp [One M] [One N] [One P] (f : OneHom M N) :
@@ -1107,6 +1125,16 @@ protected theorem map_mul_inv [Group α] [DivisionMonoid β] (f : α →* β) (g
     f (g * h⁻¹) = f g * (f h)⁻¹ := by simp
 
 end MonoidHom
+
+@[to_additive]
+theorem map_mul_left_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((a * ·)^[n] b) = (f a * ·)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f a) n b
+
+@[to_additive]
+theorem map_mul_right_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((· * a)^[n] b) = (· * f a)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f · a) n b
 
 @[to_additive (attr := simp)]
 lemma iterate_map_mul {M F : Type*} [Mul M] [FunLike F M M] [MulHomClass F M M]

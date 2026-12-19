@@ -41,3 +41,13 @@ example : True := by
 theorem countHeartbeatsCountsAsyncTheoremBody : True := by
   sleep_heartbeats 5000
   trivial
+
+-- Under `maxHeartbeats 0` (no limit) there is no maximum to compare against or suggest raising;
+-- this used to loop forever trying to double `0` up to the elapsed count.
+set_option maxHeartbeats 0 in
+/-- info: Used approximately 1000 heartbeats; there is no maximum since `maxHeartbeats` is 0. -/
+#guard_msgs in
+#count_heartbeats approximately in
+theorem countHeartbeatsUnlimited : True := by
+  sleep_heartbeats 1000
+  trivial

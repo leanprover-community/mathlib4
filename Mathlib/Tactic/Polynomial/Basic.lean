@@ -26,9 +26,9 @@ To add support for a new polynomial-like type, one needs to do three things:
     | Polynomial R _ => pure R
     | _ => failure
   ```
-* Tag any preprocessing lemmas with @[polynomial_pre]. This would include a lemma saying that
+* Tag any preprocessing lemmas with `@[polynomial_pre]`. This would include a lemma saying that
   `C = algebraMap _ _` so that `algebra` knows how to normalize it.
-* Tag any postprocessing lemmas with @[polynomial_post], so that `polynomial_nf` produces a pretty
+* Tag any postprocessing lemmas with `@[polynomial_post]`, so that `polynomial_nf` produces a pretty
   expression.
 -/
 
