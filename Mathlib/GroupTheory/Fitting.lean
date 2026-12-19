@@ -28,7 +28,7 @@ subgroups of a group is again nilpotent.
 
 ## References
 
-* [H. Fitting, *Beiträge zur Theorie der Gruppen endlicher Ordnung*][fitting1938]
+* {cite "fitting1938"}[H. Fitting, _Beiträge zur Theorie der Gruppen endlicher Ordnung_]
 -/
 
 public section
