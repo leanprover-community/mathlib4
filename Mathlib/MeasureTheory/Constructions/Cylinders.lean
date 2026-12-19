@@ -418,7 +418,7 @@ lemma cylinderEvents_le_pi : cylinderEvents (X := X) Δ ≤ MeasurableSpace.pi :
   simpa using cylinderEvents_mono (subset_univ _)
 
 lemma measurable_cylinderEvents_iff {g : α → ∀ i, X i} :
-    @Measurable _ _ _ (cylinderEvents Δ) g ↔ ∀ ⦃i⦄, i ∈ Δ → Measurable fun a ↦ g a i := by
+    Measurable[mα, cylinderEvents Δ] g ↔ ∀ ⦃i⦄, i ∈ Δ → Measurable fun a ↦ g a i := by
   simp_rw [measurable_iff_comap_le, cylinderEvents, MeasurableSpace.comap_iSup,
     MeasurableSpace.comap_comp, Function.comp_def, iSup_le_iff]
 
@@ -428,7 +428,7 @@ lemma measurable_cylinderEvent_apply (hi : i ∈ Δ) :
   measurable_cylinderEvents_iff.1 measurable_id hi
 
 lemma Measurable.eval_cylinderEvents {g : α → ∀ i, X i} (hi : i ∈ Δ)
-    (hg : @Measurable _ _ _ (cylinderEvents Δ) g) : Measurable fun a ↦ g a i :=
+    (hg : Measurable[mα, cylinderEvents Δ] g) : Measurable fun a ↦ g a i :=
   (measurable_cylinderEvent_apply hi).comp hg
 
 @[fun_prop]
@@ -438,7 +438,7 @@ lemma measurable_cylinderEvents_lambda (f : α → ∀ i, X i) (hf : ∀ i, Meas
 
 /-- The function `(f, x) ↦ update f a x : (Π a, X a) × X a → Π a, X a` is measurable. -/
 lemma measurable_update_cylinderEvents' [DecidableEq ι] :
-    @Measurable _ _ (.prod (cylinderEvents Δ) (m i)) (cylinderEvents Δ)
+    Measurable[(cylinderEvents Δ).prod (m i), cylinderEvents Δ]
       (fun p : (∀ i, X i) × X i ↦ update p.1 i p.2) := by
   rw [measurable_cylinderEvents_iff]
   intro j hj
@@ -458,11 +458,11 @@ This doesn't require `f` to be measurable.
 This should not be confused with the statement that `update f a x` is measurable. -/
 @[fun_prop]
 lemma measurable_update_cylinderEvents (f : ∀ a : ι, X a) {a : ι} [DecidableEq ι] :
-    @Measurable _ _ _ (cylinderEvents Δ) (update f a) :=
+    Measurable[m a, cylinderEvents Δ] (update f a) :=
   measurable_update_cylinderEvents'.comp measurable_prodMk_left
 
 lemma measurable_update_cylinderEvents_left {a : ι} [DecidableEq ι] {x : X a} :
-    @Measurable _ _ (cylinderEvents Δ) (cylinderEvents Δ) (update · a x) :=
+    Measurable[cylinderEvents Δ, cylinderEvents Δ] (update · a x) :=
   measurable_update_cylinderEvents'.comp measurable_prodMk_right
 
 lemma measurable_restrict_cylinderEvents (Δ : Set ι) :
