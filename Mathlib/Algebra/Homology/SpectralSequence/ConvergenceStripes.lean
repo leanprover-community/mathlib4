@@ -54,6 +54,8 @@ def cohomologicalStripes :
   stripe pq := pq.1 + pq.2
   position n i _ := ⟨n + 1 - i, i - 1⟩
 
+/-- The convergence stripes for cohomogical spectral sequences when the objects of
+pages are indexed by `ℤ × Fin l`. -/
 @[simps, implicit_reducible]
 def cohomomologicalStripesFin (l : ℕ) :
     ConvergenceStripes (ℤ × Fin l) (fun (_ : ℤ) ↦ Fin (l + 1)) where
@@ -86,6 +88,9 @@ variable {E E' E'' s} {n : σ} {F F' F'' : FilteredObject C (α n)}
     (h' : E'.VeryWeaklyConvergesToInDegree s n F')
     (h'' : E''.VeryWeaklyConvergesToInDegree s n F'')
 
+/-- When a spectral sequence converges (very weakly), this is the epimorphism
+`F.filtration.obj i ⟶ E.pageInfinity pq` when `i : α n` is not a minimal element
+and `pq` is such that `s.position n i _ = pq`. -/
 noncomputable def π (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     F.filtration.obj i ⟶ E.pageInfinity pq :=
   F.πGr i ≫ (h.grIso i pq hi hpq).hom

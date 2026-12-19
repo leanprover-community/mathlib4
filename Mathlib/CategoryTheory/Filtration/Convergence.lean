@@ -332,20 +332,20 @@ lemma not_isMin_of_collapsesAt [PredOrder J] (F : Filtration X J) (j : J) [F.Col
 lemma isZero_obj_of_collapsesAt
     [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j : J)
     [F.CollapsesAt j]
-    (hij : i < j := by lia) :
+    (hij : i < j := by grind) :
     IsZero (F.diagram.obj i) :=
   F.isZero_obj_of_hom (homOfLE (Order.le_pred_of_lt hij)) (CollapsesAt.isZero_obj_pred F j)
 
 lemma isIso_ι_app_of_collapsesAt
     [PredOrder J] (F : Filtration X J) (i j : J)
-    [F.CollapsesAt i] (hij : i ≤ j := by lia) :
+    [F.CollapsesAt i] (hij : i ≤ j := by grind) :
     IsIso (F.ι.app j) :=
   have := CollapsesAt.isIso_ι_app F i
   F.isIso_ι_app_of_hom  (homOfLE hij)
 
 lemma isZero_gr_of_collapsesAt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j : J)
-    (hij : i ≠ j := by lia)
+    (hij : i ≠ j := by grind)
     [F.CollapsesAt j] :
     IsZero (F.gr i) := by
   obtain hij | rfl | hij := lt_trichotomy i j
@@ -405,7 +405,7 @@ lemma lt_of_collapsesAsSESAt
 
 lemma isZero_obj_of_collapsesAsSESAt
     [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt j k] (hij : i < j := by lia) :
+    [F.CollapsesAsSESAt j k] (hij : i < j := by grind) :
     IsZero (F.diagram.obj i) :=
   F.isZero_obj_of_hom (homOfLE (Order.le_pred_of_lt hij)) (CollapsesAsSESAt.isZero_obj_pred F j k)
 
@@ -418,14 +418,14 @@ lemma isIso_ι_app_of_collapsesAsSESAt
 
 lemma isZero_gr_of_collapsesAsSESAt_of_lt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt j k] (hij : i < j := by lia) :
+    [F.CollapsesAsSESAt j k] (hij : i < j := by grind) :
     IsZero (F.gr i) :=
   (F.isZero_obj_of_collapsesAsSESAt i j k).of_epi (F.πGr i)
 
 lemma isIso_map_collapsesAsSESAt_of_le_of_lt
     [PredOrder J] (F : Filtration X J) (i j k l : J)
     [F.CollapsesAsSESAt i l]
-    (hij : i ≤ j := by lia) (hjk : j ≤ k := by lia) (hkl : k < l := by lia) :
+    (hij : i ≤ j := by grind) (hjk : j ≤ k := by grind) (hkl : k < l := by grind) :
     IsIso (F.diagram.map (homOfLE hjk)) := by
   replace hkl : k ≤ Order.pred l := Order.le_pred_of_lt hkl
   exact F.isIso_map_of_fac_right (homOfLE hjk) (homOfLE hkl) _
@@ -434,7 +434,7 @@ lemma isIso_map_collapsesAsSESAt_of_le_of_lt
 
 lemma isZero_gr_of_collapsesAsSESAt_of_lt_of_lt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt i k] (hij : i < j := by lia) (hjk : j < k := by lia) :
+    [F.CollapsesAsSESAt i k] (hij : i < j := by grind) (hjk : j < k := by grind) :
     IsZero (F.gr j) := by
   have := F.isIso_map_of_fac_right (homOfLE (Order.pred_le j))
     (homOfLE (Order.le_pred_of_lt hjk)) _
@@ -445,7 +445,7 @@ lemma isZero_gr_of_collapsesAsSESAt_of_lt_of_lt
 
 lemma isZero_gr_of_collapsesAsSESAt_of_gt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt i j] (hjk : j < k := by lia) :
+    [F.CollapsesAsSESAt i j] (hjk : j < k := by grind) :
     IsZero (F.gr k) := by
   have := F.isIso_ι_app_of_collapsesAsSESAt i j (Order.pred k) (Order.le_pred_of_lt hjk)
   have := F.isIso_map_of_hom (𝟙 _) (homOfLE (Order.pred_le k))
@@ -453,7 +453,7 @@ lemma isZero_gr_of_collapsesAsSESAt_of_gt
 
 lemma isZero_gr_of_collapsesAsSESAt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i j k : J)
-    [F.CollapsesAsSESAt i j] (hik : k ≠ i := by lia) (hjk : k ≠ j := by lia) :
+    [F.CollapsesAsSESAt i j] (hik : k ≠ i := by grind) (hjk : k ≠ j := by grind) :
     IsZero (F.gr k) := by
   obtain hk | rfl | hk := lt_trichotomy k i
   · exact F.isZero_gr_of_collapsesAsSESAt_of_lt k i j

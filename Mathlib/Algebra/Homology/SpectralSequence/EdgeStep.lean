@@ -122,7 +122,8 @@ lemma exact_edgeMonoStepShortComplex (pq pq' : ι) (r r' : ℤ) [E.HasEdgeMonoAt
   exact (Fork.ext (((E.page r (E.le₀_of_hasEdgeMonoAt pq r)).isoHomologyπ _ pq rfl (by simp)) ≪≫
     E.iso r r' pq hr' (E.le₀_of_hasEdgeMonoAt pq r)) (by simp; rfl))
 
-/-- This means that the differential from an object E_r^{p,q} is zero (both r and (p,q) fixed) -/
+/-- This means that the differential from an object `E_r^{p,q}`
+is zero (both `r` and `(p,q)` fixed) -/
 class HasEdgeEpiAt (pq : ι) (r : ℤ) : Prop where
   le : r₀ ≤ r := by lia
   zero (pq' : ι) : (E.page r).d pq pq' = 0

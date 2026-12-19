@@ -41,12 +41,12 @@ lemma isIso_abutmentFiltrationι_of_isZero (n : ℤ) (i : ι)
   X.isIso_fromOpcycles _ _ _ _ _ h
 
 @[no_expose]
-noncomputable def abutmentFiltrationMap (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by lia) :
+noncomputable def abutmentFiltrationMap (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by grind) :
     X.abutmentFiltrationObj n j₁ ⟶ X.abutmentFiltrationObj n j₂ :=
   X.opcyclesMap _ _ _ _ (by exact ComposableArrows.homMk₂ (𝟙 _) (homOfLE h) (𝟙 _)) _
 
 @[reassoc (attr := simp)]
-lemma abutmentFiltrationMap_ι (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by lia) :
+lemma abutmentFiltrationMap_ι (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂ := by grind) :
     X.abutmentFiltrationMap n j₁ j₂ h ≫ X.abutmentFiltrationι n j₂ =
     X.abutmentFiltrationι n j₁ := by
   dsimp [abutmentFiltrationMap, abutmentFiltrationι]
@@ -77,7 +77,7 @@ section
 variable (n₀ n₁ n₂ : ℤ) (i j : ι)
 
 @[no_expose]
-noncomputable def toPageInfinity (hij : i ≤ j := by lia)
+noncomputable def toPageInfinity (hij : i ≤ j := by grind)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     (X.abutmentFiltration n₁).obj j ⟶ X.pageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂ :=
   X.opcyclesToE _ _ _ _ (by simp) ..
@@ -88,7 +88,7 @@ instance (hij : i ≤ j) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
   infer_instance
 
 @[reassoc (attr := simp)]
-lemma abutmentFiltrationMap_toPageInfinity (hij : i ≤ j := by lia)
+lemma abutmentFiltrationMap_toPageInfinity (hij : i ≤ j := by grind)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     X.abutmentFiltrationMap n₁ i j hij ≫
       X.toPageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂ = 0 :=
@@ -96,7 +96,7 @@ lemma abutmentFiltrationMap_toPageInfinity (hij : i ≤ j := by lia)
 
 @[simps!, implicit_reducible]
 noncomputable
-def abutmentFiltrationShortComplex (hij : i ≤ j := by lia)
+def abutmentFiltrationShortComplex (hij : i ≤ j := by grind)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     ShortComplex C :=
   ShortComplex.mk _ _ (X.abutmentFiltrationMap_toPageInfinity n₀ n₁ n₂ i j hij hn₁ hn₂)
@@ -111,7 +111,7 @@ instance (hij : i ≤ j) (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂) :
   dsimp [toPageInfinity]
   infer_instance
 
-lemma abutmentFiltrationShortComplex_shortExact (hij : i ≤ j := by lia)
+lemma abutmentFiltrationShortComplex_shortExact (hij : i ≤ j := by grind)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     (X.abutmentFiltrationShortComplex n₀ n₁ n₂ i j hij hn₁ hn₂).ShortExact :=
   X.shortComplexOpcyclesThreeδ₂Toδ₁_shortExact _ _ _ _ _ _ rfl ..
