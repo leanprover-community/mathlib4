@@ -9,9 +9,6 @@ public import Mathlib.Topology.MetricSpace.Gluing
 
 import Mathlib.Topology.Metrizable.Uniformity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completely (pseudo)metrizable spaces
 
@@ -158,6 +155,7 @@ end IsCompletelyPseudoMetrizableSpace
 compatible with the topology which makes the space complete.
 To endow such a space with a compatible distance, use
 `letI := upgradeIsCompletelyMetrizable X`. -/
+@[pibase topology P000055]
 class IsCompletelyMetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop where
   complete : ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
     @CompleteSpace X m.toUniformSpace
@@ -278,7 +276,7 @@ instance (priority := 50) discrete [TopologicalSpace X] [DiscreteTopology X] :
         by_cases x = y <;> by_cases x = z <;> by_cases y = z <;> simp_all
       eq_of_dist_eq_zero := by simp }
   refine ⟨m, ?_, ?_⟩
-  · rw [DiscreteTopology.eq_bot (α := X)]
+  · rw [DiscreteTopology.eq_bot (X := X)]
     refine eq_bot_of_singletons_open fun x ↦ ?_
     convert @Metric.isOpen_ball _ _ x 1
     refine subset_antisymm (singleton_subset_iff.2 (Metric.mem_ball_self (by simp)))

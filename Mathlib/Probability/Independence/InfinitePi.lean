@@ -153,12 +153,14 @@ section dependent
 
 variable {κ : ι → Type*} {𝓧 : (i : ι) → κ i → Type*} {m𝓧 : ∀ i j, MeasurableSpace (𝓧 i j)}
 
-/-- Consider `((Xᵢⱼ)ⱼ)ᵢ` a family of families of random variables.
+/--
+Consider `((Xᵢⱼ)ⱼ)ᵢ` a family of families of random variables.
 Assume that for any `i`, the random variables `(Xᵢⱼ)ⱼ` are independent.
 Assume furthermore that the random variables `((Xᵢⱼ)ⱼ)ᵢ` are independent.
 Then the random variables `(Xᵢⱼ)` indexed by pairs `(i, j)` are independent.
 
-This is a dependent version of `iIndepFun_uncurry'`. -/
+This is a dependent version of `iIndepFun_uncurry'`.
+-/
 lemma iIndepFun_uncurry {X : (i : ι) → (j : κ i) → Ω → 𝓧 i j} (mX : ∀ i j, Measurable (X i j))
     (h1 : iIndepFun (fun i ω ↦ (X i · ω)) P) (h2 : ∀ i, iIndepFun (X i) P) :
     iIndepFun (fun (p : (i : ι) × (κ i)) ω ↦ X p.1 p.2 ω) P := by
@@ -207,12 +209,14 @@ section nondependent
 
 variable {κ : Type*} {𝓧 : ι → κ → Type*} {m𝓧 : ∀ i j, MeasurableSpace (𝓧 i j)}
 
-/-- Consider `((Xᵢⱼ)ⱼ)ᵢ` a family of families of random variables.
+/--
+Consider `((Xᵢⱼ)ⱼ)ᵢ` a family of families of random variables.
 Assume that for any `i`, the random variables `(Xᵢⱼ)ⱼ` are independent.
 Assume furthermore that the random variables `((Xᵢⱼ)ⱼ)ᵢ` are independent.
 Then the random variables `(Xᵢⱼ)` indexed by pairs `(i, j)` are independent.
 
-This is a non-dependent version of `iIndepFun_uncurry`. -/
+This is a non-dependent version of `iIndepFun_uncurry`.
+-/
 lemma iIndepFun_uncurry' {X : (i : ι) → (j : κ) → Ω → 𝓧 i j} (mX : ∀ i j, Measurable (X i j))
     (h1 : iIndepFun (fun i ω ↦ (X i · ω)) P) (h2 : ∀ i, iIndepFun (X i) P) :
     iIndepFun (fun (p : ι × κ) ω ↦ X p.1 p.2 ω) P :=

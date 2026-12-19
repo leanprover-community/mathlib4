@@ -53,9 +53,9 @@ which are not globally defined by a cubic equation valid over the entire base.
 
 ## References
 
-* [N Katz and B Mazur, *Arithmetic Moduli of Elliptic Curves*][katz_mazur]
-* [P Deligne, *Courbes Elliptiques: Formulaire (d'après J. Tate)*][deligne_formulaire]
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "katz_mazur"}[N Katz and B Mazur, _Arithmetic Moduli of Elliptic Curves_]
+* {cite "deligne_formulaire"}[P Deligne, _Courbes Elliptiques: Formulaire (d'après J. Tate)_]
+* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

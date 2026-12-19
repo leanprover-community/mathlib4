@@ -28,7 +28,7 @@ have homology data.
 Note: This definition arose by the end of the Liquid Tensor Experiment which
 contained a structure `has_homology` which is quite similar to `S.HomologyData`.
 After the category `ShortComplex C` was introduced by J. Riou, A. Topaz suggested
-such a structure could be used as a basis for the *definition* of homology.
+such a structure could be used as a basis for the _definition_ of homology.
 -/
 
 @[expose] public section
@@ -942,7 +942,7 @@ lemma homologyι_naturality (φ : S₁ ⟶ S₂) [S₁.HasHomology] [S₂.HasHom
 
 variable (C) in
 /-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+as a natural transformation. -/
 @[simps]
 noncomputable def homologyπNatTrans [CategoryWithHomology C] :
     cyclesFunctor C ⟶ homologyFunctor C where
@@ -950,7 +950,7 @@ noncomputable def homologyπNatTrans [CategoryWithHomology C] :
 
 variable (C) in
 /-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+as a natural transformation. -/
 @[simps]
 noncomputable def homologyιNatTrans [CategoryWithHomology C] :
     homologyFunctor C ⟶ opcyclesFunctor C where

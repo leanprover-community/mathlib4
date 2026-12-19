@@ -71,7 +71,7 @@ when defining `μ` in the example above, the measurable space used is the last o
 
 ## References
 
-* [D. Williams, *Probability with martingales*][williams1991], Part A, Chapter 4.
+* {cite "williams1991"}[D. Williams, _Probability with martingales_], Part A, Chapter 4.
 -/
 
 @[expose] public section
