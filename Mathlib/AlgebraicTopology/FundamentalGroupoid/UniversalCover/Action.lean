@@ -78,7 +78,7 @@ instance : FaithfulSMul (FundamentalGroup X x₀) (UniversalCover x₀) where
     have h' := h (mk x₀ (Path.Homotopic.Quotient.refl x₀))
     rw [smul_mk, smul_mk, Path.Homotopic.Quotient.trans_refl,
       Path.Homotopic.Quotient.trans_refl, mk_inj] at h'
-    exact inv_injective h'
+    exact inv_injective (CategoryTheory.End.ext h')
 
 instance : ContinuousConstSMul (FundamentalGroup X x₀) (UniversalCover x₀) where
   continuous_const_smul g := by
@@ -108,7 +108,7 @@ instance : IsCancelSMul (FundamentalGroup X x₀) (UniversalCover x₀) where
     have h' := congrArg (fun r ↦ r.trans q.symm) h
     simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
       Path.Homotopic.Quotient.trans_refl] at h'
-    exact inv_injective h'
+    exact inv_injective (CategoryTheory.End.ext h')
 
 /-- The action is transitive on fibers. -/
 theorem proj_eq_iff_mem_orbit {p₁ p₂ : UniversalCover x₀} :
@@ -119,8 +119,10 @@ theorem proj_eq_iff_mem_orbit {p₁ p₂ : UniversalCover x₀} :
     have hx : x₁ = x₂ := h
     subst hx
     refine ⟨(FundamentalGroup.fromPath (q₁.trans q₂.symm))⁻¹, ?_⟩
-    simp only [smul_mk, inv_inv, Path.Homotopic.Quotient.trans_assoc,
-      Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.trans_refl]
+    simp only [smul_mk, inv_inv]
+    change mk x₁ ((q₁.trans q₂.symm).trans q₂) = mk x₁ q₁
+    simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+      Path.Homotopic.Quotient.trans_refl]
   · rintro ⟨g, hg⟩
     rw [← hg, proj_smul]
 
