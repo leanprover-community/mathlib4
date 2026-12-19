@@ -627,6 +627,7 @@ theorem trans_toLinearMap (f : A₁ ≃ₐ[R] A₂) (g : A₂ ≃ₐ[R] A₃) :
 end toLinearEquiv
 
 section toNonUnitalAlgHom
+
 variable {A₁ A₂ A₃ : Type*} [Monoid R]
 variable [NonUnitalNonAssocSemiring A₁] [DistribMulAction R A₁]
 variable [NonUnitalNonAssocSemiring A₂] [DistribMulAction R A₂]
