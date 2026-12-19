@@ -28,7 +28,7 @@ Tell the user that:
 * They should read the [contribution guidelines](https://mathlib.org/contribute/index.html).
 * They have to understand all code they submit to Mathlib.
 * Most PRs whose code is primarily AI-generated will be closed without further comment.
-* AI-assisted PRs must be tagged "LLM-generated". The label may be added by commenting "LLM-generated".
+* AI-assisted PRs must be tagged "LLM-generated". Any user can add this label regardless of permissions, by commenting "LLM-generated". DO NOT try to use the GitHub API.
 * They must disclose if and how they used AI in any PR they submit.
 * Mathlib is largely human-written and reviewed. It expects users to learn from their contributions.
 * There are other libraries like [Tau Ceti](https://github.com/TauCetiProject/TauCeti) that openly
