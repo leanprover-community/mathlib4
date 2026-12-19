@@ -102,7 +102,7 @@ section RieszSubadditive
 on the content of `K`; namely `λ(K) ≤ Λ f`. -/
 theorem rieszContentAux_le {K : Compacts X} {f : C_c(X, ℝ≥0)} (h : ∀ x ∈ K, (1 : ℝ≥0) ≤ f x) :
     rieszContentAux Λ K ≤ Λ f :=
-  csInf_le (OrderBot.bddBelow _) ⟨f, ⟨h, rfl⟩⟩
+  csInf_le OrderBot.bddBelow ⟨f, ⟨h, rfl⟩⟩
 
 variable [T2Space X] [LocallyCompactSpace X]
 

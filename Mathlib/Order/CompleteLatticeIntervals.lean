@@ -211,7 +211,7 @@ noncomputable instance Set.Icc.completeLattice [ConditionallyCompleteLattice α]
     split_ifs with hS
     · subst hS; simp only [isLUB_empty_iff, isBot_iff_eq_bot]; rfl
     · exact .of_image Subtype.coe_le_coe <| isLUB_csSup ((Set.ne_empty_iff_nonempty.mp hS).image _)
-        ((Subtype.val_monotone _).map_bddAbove (OrderTop.bddAbove S))
+        ((Subtype.val_monotone _).map_bddAbove OrderTop.bddAbove)
   sInf S := if hS : S = ∅ then ⟨b, Fact.out, le_rfl⟩ else ⟨sInf ((↑) '' S), by
     rw [← Set.not_nonempty_iff_eq_empty, not_not] at hS
     refine ⟨le_csInf (hS.image Subtype.val) (fun _ ⟨c, _, hc⟩ ↦ hc ▸ c.property.1), ?_⟩
@@ -221,7 +221,7 @@ noncomputable instance Set.Icc.completeLattice [ConditionallyCompleteLattice α]
     split_ifs with hS
     · subst hS; simp only [isGLB_empty_iff, isTop_iff_eq_top]; rfl
     · exact .of_image Subtype.coe_le_coe <| isGLB_csInf ((Set.ne_empty_iff_nonempty.mp hS).image _)
-        ((Subtype.val_monotone _).map_bddBelow (OrderBot.bddBelow S))
+        ((Subtype.val_monotone _).map_bddBelow OrderBot.bddBelow)
 
 /-- Complete linear order structure on `Set.Icc` -/
 noncomputable instance [ConditionallyCompleteLinearOrder α] {a b : α} [Fact (a ≤ b)] :
