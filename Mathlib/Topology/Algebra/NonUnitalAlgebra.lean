@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalSubalgebra
 public import Mathlib.Topology.Algebra.Module.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-unital topological (sub)algebras
 

@@ -12,9 +12,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 import Mathlib.Topology.UniformSpace.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact convergence (uniform convergence on compact sets)
 
@@ -251,8 +248,7 @@ theorem tendsto_of_tendstoLocallyUniformly (h : TendstoLocallyUniformly (fun i a
     Tendsto F p (𝓝 f) := by
   rw [tendsto_iff_forall_isCompact_tendstoUniformlyOn]
   intro K hK
-  rw [← tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK]
-  exact h.tendstoLocallyUniformlyOn
+  exact h.tendstoUniformlyOn hK
 
 /--
 In a weakly locally compact space,

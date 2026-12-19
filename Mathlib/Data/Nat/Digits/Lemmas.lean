@@ -14,9 +14,6 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.Data.List.Indexes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Digits of a natural number
 

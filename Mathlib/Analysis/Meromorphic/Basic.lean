@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Meromorphic functions
 

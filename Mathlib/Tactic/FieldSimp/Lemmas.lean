@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Field.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Ring.Int.Parity -- shake: keep (Qq dependency)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Lemmas for the `field_simp` tactic
 -/
 

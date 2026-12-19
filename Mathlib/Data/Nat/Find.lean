@@ -9,9 +9,6 @@ public import Mathlib.Data.Nat.Basic
 
 import Mathlib.Tactic.Push
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Nat.find` and `Nat.findGreatest`
 -/

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partially defined linear operators on Hilbert spaces
 
