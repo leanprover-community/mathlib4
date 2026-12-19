@@ -303,7 +303,7 @@ lemma star_left_conjugate_eq_zero_iff [IsProperStar R] {a c : R} (ha : 0 ≤ a) 
     rw [mul_assoc, star_mul_self_eq_zero.mp this, mul_zero]
   | zero => simp
   | add x y hx hy ihx ihy =>
-    rw [mul_add, add_mul, add_eq_zero_iff_of_nonneg (star_left_conjugate_nonneg hx c)
+    rw [mul_add, add_mul, add_eq_zero_iff_of_nonneg_left (star_left_conjugate_nonneg hx c)
       (star_left_conjugate_nonneg hy c)] at h
     rw [add_mul, ihx h.1, ihy h.2, add_zero]
 
