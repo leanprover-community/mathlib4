@@ -10,9 +10,6 @@ public import Mathlib.Data.DFinsupp.Defs
 
 import Mathlib.Algebra.Module.LinearMap.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group actions on `DFinsupp`
 

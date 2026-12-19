@@ -30,11 +30,13 @@ universe u₁ u₂ u₃ u₄
 
 open scoped NNReal
 
-/-- The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
+/--
+The perfection of a monoid `α`, defined to be the projective limit of `α` using the `p`-th
 power maps `α → α` indexed by the natural numbers, implemented as
 `{ f : ℕ → M | ∀ n, f (n + 1) ^ p = f n }`.
 
-If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring. -/
+If `α` is a ring with characteristic `p` and `p` is prime, `Perfection α p` is also a ring.
+-/
 def Perfection (α : Type u₁) [Pow α ℕ] (p : ℕ) : Type u₁ :=
   { f : ℕ → α // ∀ n, f (n + 1) ^ p = f n }
 
@@ -206,9 +208,11 @@ def coeff (n : ℕ) : Perfection R p →+* R where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-/-- The `p`-th root of an element of the perfection.
+/--
+The `p`-th root of an element of the perfection.
 
-The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`. -/
+The preferred way to use this is `(frobeniusEquiv (Perfection R p) p).symm`.
+-/
 def pthRoot : Perfection R p →+* Perfection R p where
   __ := pthRootMonoidHom R p
   map_zero' := rfl
@@ -765,8 +769,8 @@ theorem valAux_add (f g : PreTilt O p) :
   rcases le_max_iff.1
       (ModP.preVal_add hv (coeff (max (max m n) k) f)
       (coeff (max (max m n) k) g)) with h | h
-  · exact le_max_of_le_left (pow_le_pow_left' h _)
-  · exact le_max_of_le_right (pow_le_pow_left' h _)
+  · exact le_max_of_le_left (by gcongr)
+  · exact le_max_of_le_right (by gcongr)
 
 variable (K v O p)
 
@@ -806,9 +810,10 @@ theorem isDomain : IsDomain (PreTilt O p) := by
 
 end PreTilt
 
-/-- The tilt of a field, as defined in Perfectoid Spaces by Peter Scholze, as in
-[scholze2011perfectoid]. Given a field `K` with valuation `K → ℝ≥0` and ring of integers `O`,
-this is implemented as the fraction field of the perfection of `O/(p)`. -/
+/-- The tilt of a field, as defined in
+{cite "scholze2011perfectoid"}[_Perfectoid spaces_] by Peter Scholze. Given a field `K` with
+valuation `K → ℝ≥0` and ring of integers `O`, this is implemented as the fraction field of the
+perfection of `O/(p)`. -/
 def Tilt [Fact p.Prime] [hvp : Fact (v p ≠ 1)] :=
   have _ := Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.out
   FractionRing (PreTilt O p)

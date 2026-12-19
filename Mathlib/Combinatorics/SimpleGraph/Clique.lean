@@ -158,7 +158,7 @@ theorem isClique_map_iff {f : α ↪ β} {t : Set β} :
 
 @[simp] theorem isClique_map_image_iff {f : α ↪ β} :
     (G.map f).IsClique (f '' s) ↔ G.IsClique s := by
-  rw [isClique_map_iff, f.injective.subsingleton_image_iff]
+  rw [isClique_map_iff, f.injective.injOn.subsingleton_image_iff]
   obtain (hs | hs) := s.subsingleton_or_nontrivial
   · simp [hs, IsClique.of_subsingleton]
   simp [or_iff_right hs.not_subsingleton, Set.image_eq_image f.injective]
@@ -923,7 +923,7 @@ theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s 
 /-- An independent set in the complement graph is a clique and vice versa. -/
 @[simp] theorem isIndepSet_compl : Gᶜ.IsIndepSet s ↔ G.IsClique s := by
   rw [isIndepSet_iff, isClique_iff]; repeat rw [Set.Pairwise]
-  simp_all [compl_adj]
+  simp [compl_adj]
 
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsIndepSet s) :=
   decidable_of_iff' _ G.isIndepSet_iff

@@ -15,13 +15,14 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 
 In `IsDiscreteValuationRing.TFAE`, we show that the following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
-- `R` is a discrete valuation ring
-- `R` is a valuation ring
-- `R` is a Dedekind domain
-- `R` is integrally closed with a unique prime ideal
-- `m` is principal
-- `dimₖ m/m² = 1`
-- Every nonzero ideal is a power of `m`.
+
+* `R` is a discrete valuation ring
+* `R` is a valuation ring
+* `R` is a Dedekind domain
+* `R` is integrally closed with a unique prime ideal
+* `m` is principal
+* `dimₖ m/m² = 1`
+* Every nonzero ideal is a power of `m`.
 
 Also see `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain` for a version without `¬ IsField R`.
 -/
@@ -152,13 +153,14 @@ theorem maximalIdeal_isPrincipal_of_isDedekindDomain [IsLocalRing R] [IsDedekind
 /--
 Let `(R, m, k)` be a Noetherian local domain (possibly a field).
 The following are equivalent:
-0. `R` is a PID
-1. `R` is a valuation ring
-2. `R` is a Dedekind domain
-3. `R` is integrally closed with at most one non-zero prime ideal
-4. `m` is principal
-5. `dimₖ m/m² ≤ 1`
-6. Every nonzero ideal is a power of `m`.
+
+* (0) `R` is a PID
+* (1) `R` is a valuation ring
+* (2) `R` is a Dedekind domain
+* (3) `R` is integrally closed with at most one non-zero prime ideal
+* (4) `m` is principal
+* (5) `dimₖ m/m² ≤ 1`
+* (6) Every nonzero ideal is a power of `m`.
 
 Also see `IsDiscreteValuationRing.TFAE` for a version assuming `¬ IsField R`.
 -/
@@ -194,13 +196,14 @@ theorem tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
 /--
 The following are equivalent for a
 Noetherian local domain that is not a field `(R, m, k)`:
-0. `R` is a discrete valuation ring
-1. `R` is a valuation ring
-2. `R` is a Dedekind domain
-3. `R` is integrally closed with a unique non-zero prime ideal
-4. `m` is principal
-5. `dimₖ m/m² = 1`
-6. Every nonzero ideal is a power of `m`.
+
+* (0) `R` is a discrete valuation ring
+* (1) `R` is a valuation ring
+* (2) `R` is a Dedekind domain
+* (3) `R` is integrally closed with a unique non-zero prime ideal
+* (4) `m` is principal
+* (5) `dimₖ m/m² = 1`
+* (6) Every nonzero ideal is a power of `m`.
 
 Also see `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain` for a version without `¬ IsField R`.
 -/

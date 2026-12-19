@@ -475,7 +475,7 @@ section Lattice
 
 variable [Lattice α] [BoundedOrder α]
 
-/-- An element is *complemented* if it has a complement. -/
+/-- An element is _complemented_ if it has a complement. -/
 def IsComplemented (a : α) : Prop :=
   ∃ b, IsCompl a b
 
