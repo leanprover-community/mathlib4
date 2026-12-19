@@ -47,11 +47,16 @@ lemma mem_invtSubmodule {p : Submodule R M} :
 theorem mem_invtSubmodule_iff_map_le {p : Submodule R M} :
     p ∈ f.invtSubmodule ↔ p.map f ≤ p := Submodule.map_le_iff_le_comap.symm
 
+variable {f} in
 /-- `p` is `f` invariant if and only if `Set.MapsTo f p p`. -/
 theorem mem_invtSubmodule_iff_mapsTo {p : Submodule R M} :
     p ∈ f.invtSubmodule ↔ Set.MapsTo f p p := Iff.rfl
 
-alias ⟨_, _root_.Set.Mapsto.mem_invtSubmodule⟩ := mem_invtSubmodule_iff_mapsTo
+alias ⟨_root_.Set.MapsTo.of_mem_invtSubmodule, _root_.Set.MapsTo.mem_invtSubmodule⟩ :=
+  mem_invtSubmodule_iff_mapsTo
+
+@[deprecated (since := "2026-12-14")]
+alias _root_.Set.Mapsto.mem_invtSubmodule := _root_.Set.MapsTo.mem_invtSubmodule
 
 theorem mem_invtSubmodule_iff_forall_mem_of_mem {p : Submodule R M} :
     p ∈ f.invtSubmodule ↔ ∀ x ∈ p, f x ∈ p :=
@@ -176,7 +181,7 @@ protected lemma isCompl_iff {p q : f.invtSubmodule} :
   simp
 
 lemma map_subtype_mem_of_mem_invtSubmodule {p : Submodule R M} (hp : p ∈ f.invtSubmodule)
-    {q : Submodule R p} (hq : q ∈ invtSubmodule (LinearMap.restrict f hp)) :
+    {q : Submodule R p} (hq : q ∈ invtSubmodule (LinearMap.restrict f (.of_mem_invtSubmodule hp))) :
     Submodule.map p.subtype q ∈ f.invtSubmodule := by
   rintro - ⟨⟨x, hx⟩, hx', rfl⟩
   exact ⟨_, hq hx', rfl⟩

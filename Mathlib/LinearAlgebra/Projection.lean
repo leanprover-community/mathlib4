@@ -738,10 +738,12 @@ variable {R : Type*} [CommRing R] {E : Type*} [AddCommGroup E] [Module R E] {p q
 theorem conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict
     (h : IsCompl p q) {f : Module.End R E}
     (hp : p ∈ f.invtSubmodule) (hq : q ∈ f.invtSubmodule) :
-    (prodEquivOfIsCompl p q h).symm.conj f = (f.restrict hp).prodMap (f.restrict hq) := by
+    (prodEquivOfIsCompl p q h).symm.conj f =
+      (f.restrict (.of_mem_invtSubmodule hp)).prodMap
+        (f.restrict (.of_mem_invtSubmodule hq)) := by
   refine LinearMap.prod_ext (LinearMap.ext fun x ↦ ?_) (LinearMap.ext fun y ↦ ?_)
-  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hp]
-  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hq]
+  · simpa [Subtype.ext_iff] using hp x.prop
+  · simpa [Subtype.ext_iff] using hq y.prop
 
 end Submodule
 
