@@ -16,13 +16,16 @@ This file defines Hermitian matrices and some basic results about them.
 
 See also `IsSelfAdjoint`, which generalizes this definition to other star rings.
 
+Skew-Hermitian matrices have no separate predicate: a matrix `A` is skew-Hermitian when
+`A ∈ skewAdjoint (Matrix n n α)`, and this file gives some basic results about them.
+
 ## Main definition
 
 * `Matrix.IsHermitian` : a matrix `A : Matrix n n α` is Hermitian if `Aᴴ = A`.
 
 ## Tags
 
-self-adjoint matrix, hermitian matrix
+self-adjoint matrix, hermitian matrix, skew-adjoint matrix, skew-hermitian matrix
 -/
 
 @[expose] public section
@@ -251,6 +254,56 @@ theorem IsHermitian.sub {A B : Matrix n n α} (hA : A.IsHermitian) (hB : B.IsHer
   IsSelfAdjoint.sub hA hB
 
 end AddGroup
+
+/-! ### Skew-Hermitian matrices
+
+A matrix `A` is skew-Hermitian when `A ∈ skewAdjoint (Matrix n n α)`, that is, when `Aᴴ = -A`.
+Closure under addition, negation and subtraction comes from the `AddSubgroup` structure of
+`skewAdjoint` (`add_mem`, `neg_mem`, `sub_mem`). -/
+
+section AddCommGroup
+
+variable [AddCommGroup α] [StarAddMonoid α]
+
+theorem mem_skewAdjoint_iff : A ∈ skewAdjoint (Matrix n n α) ↔ Aᴴ = -A :=
+  skewAdjoint.mem_iff
+
+theorem mem_skewAdjoint_iff_forall :
+    A ∈ skewAdjoint (Matrix n n α) ↔ ∀ i j, star (A j i) = -A i j :=
+  mem_skewAdjoint_iff.trans ext_iff.symm
+
+theorem transpose_mem_skewAdjoint (h : A ∈ skewAdjoint (Matrix n n α)) :
+    Aᵀ ∈ skewAdjoint (Matrix n n α) := by
+  rw [mem_skewAdjoint_iff, conjTranspose_transpose_eq_transpose_conjTranspose,
+    mem_skewAdjoint_iff.mp h, transpose_neg]
+
+@[simp]
+theorem transpose_mem_skewAdjoint_iff :
+    Aᵀ ∈ skewAdjoint (Matrix n n α) ↔ A ∈ skewAdjoint (Matrix n n α) :=
+  ⟨transpose_mem_skewAdjoint, transpose_mem_skewAdjoint⟩
+
+theorem conjTranspose_mem_skewAdjoint (h : A ∈ skewAdjoint (Matrix n n α)) :
+    Aᴴ ∈ skewAdjoint (Matrix n n α) := by
+  rw [mem_skewAdjoint_iff, conjTranspose_conjTranspose, mem_skewAdjoint_iff.mp h, neg_neg]
+
+@[simp]
+theorem conjTranspose_mem_skewAdjoint_iff :
+    Aᴴ ∈ skewAdjoint (Matrix n n α) ↔ A ∈ skewAdjoint (Matrix n n α) :=
+  ⟨fun h => by simpa using conjTranspose_mem_skewAdjoint h, conjTranspose_mem_skewAdjoint⟩
+
+/-- A diagonal matrix is skew-Hermitian if and only if each diagonal entry is skew-adjoint. -/
+@[simp]
+theorem diagonal_mem_skewAdjoint_iff [DecidableEq n] {d : n → α} :
+    diagonal d ∈ skewAdjoint (Matrix n n α) ↔ ∀ i, d i ∈ skewAdjoint α := by
+  rw [mem_skewAdjoint_iff]
+  simp [skewAdjoint.mem_iff]
+
+/-- Each diagonal entry of a skew-Hermitian matrix is skew-adjoint. -/
+theorem diag_apply_mem_skewAdjoint (h : A ∈ skewAdjoint (Matrix n n α)) (i : n) :
+    diag A i ∈ skewAdjoint α :=
+  skewAdjoint.mem_iff.mpr <| mem_skewAdjoint_iff_forall.mp h i i
+
+end AddCommGroup
 
 section StarModule
 
