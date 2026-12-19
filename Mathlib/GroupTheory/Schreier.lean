@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Transfer
 
 import Mathlib.GroupTheory.Abelianization.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schreier's Lemma
 

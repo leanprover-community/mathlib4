@@ -13,9 +13,6 @@ public import Mathlib.Algebra.GroupWithZero.FunLike
 import Mathlib.Algebra.Group.Action.FunLike
 import Mathlib.Tactic.FastInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Zero-related `•` instances on group-like morphisms -/
 
 public section

@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaEven
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaOdd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Hurwitz zeta function
 

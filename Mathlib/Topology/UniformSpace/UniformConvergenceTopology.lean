@@ -9,9 +9,6 @@ public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.UniformSpace.Equiv
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology and uniform structure of uniform convergence
 

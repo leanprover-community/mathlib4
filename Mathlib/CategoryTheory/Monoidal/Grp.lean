@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of groups in a Cartesian monoidal category
 

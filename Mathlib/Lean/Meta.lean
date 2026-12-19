@@ -12,9 +12,6 @@ import Lean.Elab.Term
 import Lean.Meta.Tactic.Assert
 import Lean.Meta.Tactic.Clear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Additional utilities in `Lean.MVarId` -/
 
 public section
