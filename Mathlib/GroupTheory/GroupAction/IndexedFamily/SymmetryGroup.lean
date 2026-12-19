@@ -34,46 +34,40 @@ open scoped Pointwise
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-variable {ι ι' E : Type*}
-variable [EquivLike E ι' ι]
+variable {ι ι' : Type*}
 
 /-- The action of both a group element and a permutation of the index type on an indexed family,
 used in defining the symmetry group. -/
-scoped instance : MulAction (G × Equiv.Perm ι) (ι → X) where
+scoped instance : MulAction (G × Perm ι) (ι → X) where
   smul g t := (g.fst • t) ∘ g.snd.symm
   one_smul _ := funext <| fun _ ↦ one_smul _ _
   mul_smul g h t := funext <| fun i ↦ by
     change (g.1 * h.1) • t ((g.2 * h.2)⁻¹ i) = g.1 • h.1 • t (h.2⁻¹ (g.2⁻¹ i))
     simp [mul_smul]
 
-lemma prodMk_smul_def (g : G) (f : Equiv.Perm ι) (t : ι → X) :
-    (g, f) • t = (g • t) ∘ f.symm :=
+lemma prodMk_smul_def (g : G) (f : Perm ι) (t : ι → X) : (g, f) • t = (g • t) ∘ f.symm :=
   rfl
 
-lemma prodMk_smul_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
+lemma prodMk_smul_apply (g : G) (f : Perm ι) (t : ι → X) (i : ι) :
     ((g, f) • t) i = g • t (f.symm i) :=
   rfl
 
-@[simp] lemma prodMk_one_smul (g : G) (t : ι → X) : (g, (1 : Equiv.Perm ι)) • t = g • t :=
+@[simp] lemma prodMk_one_smul (g : G) (t : ι → X) : (g, (1 : Perm ι)) • t = g • t :=
   rfl
 
-@[simp] lemma prodMk_refl_smul (g : G) (t : ι → X) :
-    (g, (Equiv.refl ι : Equiv.Perm ι)) • t = g • t :=
+@[simp] lemma prodMk_refl_smul (g : G) (t : ι → X) : (g, (Equiv.refl ι : Perm ι)) • t = g • t :=
   rfl
 
 variable (G) in
 /-- The symmetry group of an indexed family is the subgroup of `G` that preserves the members of the
 family up to permutation of the indices. -/
 def symmetryGroup (t : ι → X) : Subgroup G :=
-  (MulAction.stabilizer (G × Equiv.Perm ι) t).map (MonoidHom.fst _ _)
-
--- `simps` on `symmEquiv` goes too far by default
-attribute [simps apply symm_apply] Equiv.symmEquiv
+  (MulAction.stabilizer (G × Perm ι) t).map (MonoidHom.fst _ _)
 
 lemma mem_symmetryGroup_iff_exists {t : ι → X} {g : G} :
-    g ∈ symmetryGroup G t ↔ ∃ f : Equiv.Perm ι, (g • t) ∘ f = t := by
-  rw [(Equiv.symmEquiv _ _).exists_congr_left]
-  simp [symmetryGroup, prodMk_smul_def]
+    g ∈ symmetryGroup G t ↔ ∃ f : Perm ι, (g • t) ∘ f = t := by
+  rw [(symmEquiv _ _).exists_congr_left]
+  simp [symmetryGroup, prodMk_smul_def, symmEquiv]
 
 lemma exists_smul_eq_of_mem_symmetryGroup {t : ι → X} {g : G} (i : ι)
     (hg : g ∈ symmetryGroup G t) : ∃ j, g • t i = t j := by
@@ -84,7 +78,7 @@ lemma exists_smul_eq_of_mem_symmetryGroup {t : ι → X} {g : G} (i : ι)
   simp
 
 lemma exists_smul_eq_of_mem_symmetryGroup' {t : ι → X} {g : G} (i : ι)
-    (hg : g ∈ symmetryGroup G t) : ∃ j, g • (t j) = t i := by
+    (hg : g ∈ symmetryGroup G t) : ∃ j, g • t j = t i := by
   rcases exists_smul_eq_of_mem_symmetryGroup i (inv_mem hg) with ⟨j, hj⟩
   refine ⟨j, ?_⟩
   simp [← hj]
@@ -110,14 +104,13 @@ variable (G) in
   exact ⟨Equiv.refl _, Subsingleton.elim _ _⟩
 
 variable (G) in
-variable (G) in
 @[simp] lemma symmetryGroup_comp_of_bijective (t : ι → X) {f : ι' → ι} (h : Bijective f) :
     symmetryGroup G (t.comp f) = symmetryGroup G t := by
   lift f to ι' ≃ ι using h
   ext g
   simp_rw [mem_symmetryGroup_iff_exists]
   refine (f.equivCongr f).exists_congr ?_
-  simp [Equiv.equivCongr, ← Function.comp_assoc, Equiv.comp_symm_eq, ← Pi.smul_comp]
+  simp [equivCongr, ← Function.comp_assoc, comp_symm_eq, ← Pi.smul_comp]
 
 lemma symmetryGroup_smul (t : ι → X) (g : G) :
     symmetryGroup G (g • t) = (ConjAct.toConjAct g) • symmetryGroup G t := by
@@ -155,6 +148,6 @@ lemma symmetryGroup_eq_stabilizer_range_of_injective (t : ι → X) (h : Injecti
   simp_rw [IsMemLE.le_iff_mem_imp_mem, mem_symmetryGroup_iff_exists, MulAction.mem_stabilizer_iff]
   intro g hg
   rw [Set.smul_set_range] at hg
-  exact ⟨Equiv.ofInjectiveRange t (g • t) h ((MulAction.injective _).comp h) hg.symm, by simp⟩
+  exact ⟨ofInjectiveRange t (g • t) h ((MulAction.injective _).comp h) hg.symm, by simp⟩
 
 end IndexedFamily
