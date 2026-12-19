@@ -10,9 +10,6 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `L^p` distance on finite products of metric spaces
 

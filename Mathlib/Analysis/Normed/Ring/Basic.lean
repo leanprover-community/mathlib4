@@ -13,9 +13,6 @@ public import Mathlib.Analysis.Normed.Group.Submodule
 
 import Mathlib.Data.Fintype.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed rings
 
@@ -374,24 +371,24 @@ theorem List.nnNorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ �
 
 @[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le := List.nnNorm_prod_le
 
-theorem Finset.norm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+theorem Finset.norm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
   rcases s with ⟨⟨l⟩, hl⟩
   have : l.map f ≠ [] := by simpa using! hs
   simpa using! List.norm_prod_le' this
 
-theorem Finset.nnNorm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+theorem Finset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le' hs f).trans_eq <| by simp [NNReal.coe_prod]
 
 @[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le' := Finset.nnNorm_prod_le'
 
-theorem Finset.norm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
+theorem Finset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
   rcases s with ⟨⟨l⟩, hl⟩
   simpa using! (l.map f).norm_prod_le
 
-theorem Finset.nnNorm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
+theorem Finset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le f).trans_eq <| by simp [NNReal.coe_prod]
 

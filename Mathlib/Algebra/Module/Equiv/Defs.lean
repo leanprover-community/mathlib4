@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 
 import Mathlib.Algebra.Group.IsApply
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Semi)linear equivalences
 

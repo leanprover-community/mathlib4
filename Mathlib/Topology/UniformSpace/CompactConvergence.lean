@@ -12,9 +12,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 import Mathlib.Topology.UniformSpace.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact convergence (uniform convergence on compact sets)
 

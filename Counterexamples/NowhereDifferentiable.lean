@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass function: a function that is continuous everywhere but differentiable nowhere
 

@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Formal group laws over commutative ring
 
 Let `R` be a commutative ring, a one dimensional formal group law is a formal power series

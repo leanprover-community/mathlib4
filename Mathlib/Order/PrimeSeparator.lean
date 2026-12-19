@@ -10,9 +10,6 @@ public import Mathlib.Order.PrimeIdeal
 import Mathlib.Data.Set.Lattice.Disjoint
 import Mathlib.Order.Zorn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separating prime filters and ideals
 

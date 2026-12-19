@@ -12,9 +12,6 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.NAry
 public import Mathlib.Data.Finset.Preimage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations of finsets
 

@@ -9,9 +9,6 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Foundational algebra and order theory library note
 
 This file contains a library note explaining how the basic algebraic and order-theoretic theory of

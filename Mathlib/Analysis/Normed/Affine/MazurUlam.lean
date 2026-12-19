@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Topology.Instances.RealVectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mazur-Ulam Theorem
 

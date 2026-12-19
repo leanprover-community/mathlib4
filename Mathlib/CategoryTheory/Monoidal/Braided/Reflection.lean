@@ -12,9 +12,6 @@ public import Mathlib.Tactic.TFAE
 
 import Mathlib.CategoryTheory.Monad.Adjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Day's reflection theorem
 

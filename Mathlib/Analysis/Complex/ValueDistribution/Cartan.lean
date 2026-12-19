@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
 
 import Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cartan's Formula
 

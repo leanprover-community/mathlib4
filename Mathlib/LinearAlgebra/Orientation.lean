@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.Ray
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orientations of modules
 

@@ -11,9 +11,6 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Basic.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inner product spaces
 

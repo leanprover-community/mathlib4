@@ -12,9 +12,6 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topologies of uniform convergence on the space of continuous linear maps
 

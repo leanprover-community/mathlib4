@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Set.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dependent functions with finite support
 

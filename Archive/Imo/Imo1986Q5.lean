@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Basic.NNReal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1986 Q5
 

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Group.Int.Sum
 public import Mathlib.Algebra.Order.Ring.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2015 Q6
 
