@@ -31,14 +31,12 @@ topological spaces.
   `C(X, Y × Z) ≃ₜ C(X, Y) × C(X, Z)`, `f ↦ (fst ∘ f, snd ∘ f)`. It exists if `Y` and `Z` are
   R₁ spaces, or if `X` is an R₁ space.
 
-
 ## Tags
 
 compact-open, curry, function space
 -/
 
 @[expose] public section
-
 
 open Set Filter TopologicalSpace Topology
 
@@ -181,8 +179,8 @@ def compRightContinuousMap (f : C(X, Y)) :
 `C(X, Y) ≃ₜ C(Z, T)`. -/
 protected def _root_.Homeomorph.arrowCongr (φ : X ≃ₜ Z) (ψ : Y ≃ₜ T) :
     C(X, Y) ≃ₜ C(Z, T) where
-  toFun f := .comp ψ <| f.comp φ.symm
-  invFun f := .comp ψ.symm <| f.comp φ
+  toFun f := .comp ψ.toContinuousMap <| f.comp φ.symm.toContinuousMap
+  invFun f := .comp ψ.symm.toContinuousMap <| f.comp φ.toContinuousMap
   left_inv f := ext fun _ ↦ ψ.left_inv (f _) |>.trans <| congrArg f <| φ.left_inv _
   right_inv f := ext fun _ ↦ ψ.right_inv (f _) |>.trans <| congrArg f <| φ.right_inv _
   continuous_toFun := continuous_postcomp _ |>.comp <| continuous_precomp _
@@ -254,7 +252,7 @@ variable [LocallyCompactPair Y Z]
 
 /-- Composition is a continuous map from `C(X, Y) × C(Y, Z)` to `C(X, Z)`,
 provided that `Y` is locally compact.
-This is Prop. 9 of Chap. X, §3, №. 4 of Bourbaki's *Topologie Générale*. -/
+This is Prop. 9 of Chap. X, §3, №. 4 of Bourbaki's _Topologie Générale_. -/
 theorem continuous_comp' : Continuous fun x : C(X, Y) × C(Y, Z) => x.2.comp x.1 := by
   simp_rw [continuous_iff_continuousAt, ContinuousAt, tendsto_nhds_compactOpen]
   intro ⟨f, g⟩ K hK U hU (hKU : MapsTo (g ∘ f) K U)

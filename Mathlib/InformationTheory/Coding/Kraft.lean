@@ -30,7 +30,7 @@ codewords follows by bounding every finite partial sum.
 
 ## References
 
-* Cover and Thomas, *Elements of Information Theory*, Chapter 5.
+* {cite "coverthomas2006"}[T. M. Cover, J. A. Thomas, _Elements of information theory_], Chapter 5.
 -/
 
 public section

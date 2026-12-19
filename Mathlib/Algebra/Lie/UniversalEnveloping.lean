@@ -36,7 +36,6 @@ lie algebra, universal enveloping algebra, tensor algebra
 
 @[expose] public section
 
-
 universe u₁ u₂ u₃
 
 variable (R : Type u₁) (L : Type u₂)
@@ -140,7 +139,7 @@ theorem lift_unique (g : UniversalEnvelopingAlgebra R L →ₐ[R] A) : g ∘ ι 
   refine Iff.trans ?_ (lift R).symm_apply_eq
   constructor <;> intro h <;> ext <;> simp [← h]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : UniversalEnvelopingAlgebra R L →ₐ[R] A}
     (h :

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.MeasureTheory.Function.Jacobian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Change of variable formulas for integrals in dimension 1
 
@@ -28,7 +25,6 @@ the interval integral and with stronger requirements on the integrand.
 -/
 
 public section
-
 
 open MeasureTheory MeasureTheory.Measure Filter Set Module
   TopologicalSpace ContinuousLinearMap

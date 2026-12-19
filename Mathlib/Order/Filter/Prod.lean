@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso.module false
+
 /-!
 # Product and coproduct filters
 

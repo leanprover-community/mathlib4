@@ -32,16 +32,16 @@ This definition does not depend on the choice of basis, see `Matrix.rank_eq_finr
 ## Main results
 
 * `Matrix.rank_eq_finrank_range_toLin`: the rank equals the dimension of the range of the
-corresponding linear map, and is therefore independent of the choice of bases.
+  corresponding linear map, and is therefore independent of the choice of bases.
 * `Matrix.finrank_span_range_col`, `Matrix.finrank_span_range_row`: the rank equals the
-dimension of the space spanned by the columns (resp. rows).
+  dimension of the space spanned by the columns (resp. rows).
 * `Matrix.rank_transpose`: transposing a matrix does not change its rank.
 * `Matrix.rank_mul_le`: the rank of `A * B` is at most the rank of `A` and at most the rank of `B`.
 * `Matrix.rank_mul_eq_left_of_isUnit_det`, `Matrix.rank_mul_eq_right_of_isUnit_det`: multiplying by
-an invertible matrix does not change the rank.
+  an invertible matrix does not change the rank.
 * `Matrix.exists_rank_normal_form`: every square matrix over a field can be brought, by left and
-right multiplication by invertible matrices, into the block form `fromBlocks 1 0 0 0`, where the
-identity block has size equal to the rank of the matrix.
+  right multiplication by invertible matrices, into the block form `fromBlocks 1 0 0 0`, where the
+  identity block has size equal to the rank of the matrix.
 -/
 
 @[expose] public section
@@ -112,7 +112,7 @@ lemma eRank_toNat_eq_finrank (A : Matrix m n R) :
 
 lemma eRank_submatrix_le (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) :
     (A.submatrix r c).eRank ≤ A.eRank := by
-  simpa using! OrderHom.mono (β := ℕ∞) Cardinal.toENat <| lift_cRank_submatrix_le A r c
+  simpa using! OrderHom.mono (β := ℕ∞) Cardinal.toENat.toOrderHom <| lift_cRank_submatrix_le A r c
 
 lemma eRank_le_card_width [StrongRankCondition R] (A : Matrix m n R) : A.eRank ≤ ENat.card n := by
   wlog hfin : Finite n
@@ -315,27 +315,20 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
   have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
   rank_mul_eq_right_of_det_ne_zero A B hdet
 
-/-- Taking a subset of the rows and columns reduces the rank. -/
-theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [Finite n₀]
-    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank := by
-  have := Module.Finite.span_of_finite R (Set.finite_range (A.submatrix r id).col)
-  have := Fintype.ofFinite n
-  calc
-    _ = (((A.submatrix r id)ᵀᵀ.submatrix id c)ᵀᵀ).rank := by simp
-    _ ≤ finrank R (span R (range (A.submatrix r id).col)) := by
-      have := Fintype.ofFinite n₀
-      rw [← finrank_range_mulVecLin, Matrix.mulVecLin_transpose, Matrix.transpose_submatrix,
-        transpose_transpose, range_vecMulLinear, ← Matrix.transpose_submatrix, row_transpose]
-      exact Submodule.finrank_mono (Submodule.span_mono (fun v ⟨j, hj⟩ => ⟨c j, hj⟩))
-    _ = (A.submatrix r id)ᵀᵀ.rank := by
-      rw [← finrank_range_mulVecLin, Matrix.mulVecLin_transpose, range_vecMulLinear]
-      rfl
-    _ = (A.submatrix r (Equiv.refl n)).rank := by simp
-  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_submatrix,
-    LinearMap.range_comp, LinearMap.range_comp,
-    show LinearMap.funLeft R R (Equiv.refl n).symm = LinearEquiv.funCongrLeft R R
-      (Equiv.refl n).symm from rfl, LinearEquiv.range, Submodule.map_top]
-  exact Submodule.finrank_map_le _ _
+theorem rank_submatrix_le [Semiring R]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) (h : A.eRank ≠ ⊤) :
+    (A.submatrix r c).rank ≤ A.rank := by
+  simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) h
+
+theorem rank_submatrix_le_of_finite_width [Semiring R] [StrongRankCondition R] [Finite n]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width
+
+theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] [Finite m]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)

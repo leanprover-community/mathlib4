@@ -13,9 +13,6 @@ import Mathlib.Algebra.Homology.SingleHomology
 import Mathlib.CategoryTheory.Category.Factorisation
 import Mathlib.CategoryTheory.Functor.OfSequence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factorization lemma
 
@@ -50,7 +47,6 @@ Degreewise, this projective system is essentially constant, which allows
 to take its limit, which shall be the intermediate object in the
 lemma `cm5a_cof`.
 -/
-
 
 open CategoryTheory Limits Opposite Abelian HomologicalComplex Pretriangulated
 

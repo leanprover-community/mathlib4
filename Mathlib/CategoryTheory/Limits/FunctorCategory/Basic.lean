@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits in functor categories.
 
@@ -26,7 +23,6 @@ We also show that `F : D ⥤ K ⥤ C` preserves (co)limits if it does so for eac
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Functor
 

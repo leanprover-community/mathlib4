@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition in terms of an equalizer of products
 
@@ -24,7 +21,6 @@ condition.
 -/
 
 @[expose] public section
-
 
 universe v' v u
 
@@ -67,11 +63,11 @@ def rightRes : piOpens F U ⟶ piInters.{v'} F U :=
 are given by the restriction maps from `U j` to `U i ⊓ U j`.
 -/
 def res : F.obj (op (iSup U)) ⟶ piOpens.{v'} F U :=
-  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leSupr U i).op
+  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leISup U i).op
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, elementwise]
-theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leSupr U i).op := by
+theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leISup U i).op := by
   rw [res, limit.lift_π, Fan.mk_π_app]
 
 /-- Copy of `limit.hom_ext`, specialized to `piOpens` for use by the `ext` tactic. -/
@@ -113,7 +109,6 @@ theorem fork_pt : (fork F U).pt = F.obj (op (iSup U)) :=
 theorem fork_ι : (fork F U).ι = res F U :=
   rfl
 
-@[simp]
 theorem fork_π_app_walkingParallelPair_zero : (fork F U).π.app WalkingParallelPair.zero = res F U :=
   rfl
 
@@ -181,7 +176,6 @@ def IsSheafEqualizerProducts (F : Presheaf.{v', v, u} C X) : Prop :=
 The remainder of this file shows that the "equalizer products" sheaf condition is equivalent
 to the "pairwise intersections" sheaf condition.
 -/
-
 
 namespace SheafConditionPairwiseIntersections
 

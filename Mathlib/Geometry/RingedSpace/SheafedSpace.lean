@@ -9,9 +9,6 @@ public import Mathlib.Geometry.RingedSpace.PresheafedSpace.HasColimits
 public import Mathlib.Geometry.RingedSpace.Stalks
 public import Mathlib.Topology.Sheaves.Functors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheafed spaces
 
@@ -30,7 +27,6 @@ open CategoryTheory TopCat TopologicalSpace Opposite CategoryTheory.Limits Categ
 universe u v w' w
 
 variable (C : Type u) [Category.{v} C]
-
 
 -- We could enable the following line:
 -- attribute [local aesop safe cases (rule_sets := [CategoryTheory])] Opposite
@@ -127,7 +123,6 @@ attribute [local simp] id comp
 theorem id_hom (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom = 𝟙 X.toPresheafedSpace :=
   rfl
 
-@[simp]
 theorem id_hom_base (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom.base = 𝟙 (X : TopCat) :=
   rfl
 

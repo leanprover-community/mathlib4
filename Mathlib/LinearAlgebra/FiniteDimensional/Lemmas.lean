@@ -24,7 +24,6 @@ and results that require fewer imports are in `Mathlib/LinearAlgebra/FiniteDimen
 
 assert_not_exists Monoid.exponent Module.IsTorsion
 
-
 universe u v v'
 
 open Cardinal Submodule Module Function
@@ -39,10 +38,12 @@ section DivisionRing
 
 variable [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- The dimension of a strict submodule is strictly bounded by the dimension of the ambient
+/--
+The dimension of a strict submodule is strictly bounded by the dimension of the ambient
 space.
 
-See also `Submodule.length_lt`. -/
+See also `Submodule.length_lt`.
+-/
 theorem finrank_lt [FiniteDimensional K V] {s : Submodule K V} (h : s ≠ ⊤) :
     finrank K s < finrank K V := by
   rw [← s.finrank_quotient_add_finrank, add_comm]

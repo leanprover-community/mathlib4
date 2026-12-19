@@ -29,7 +29,6 @@ This file proves properties of the central binomial coefficients (that is, `Nat.
 
 @[expose] public section
 
-
 namespace Nat
 
 /-- The central binomial coefficient, `Nat.choose (2 * n) n`.
@@ -90,10 +89,10 @@ theorem succ_mul_centralBinom_succ (n : ℕ) :
 
 /-- An exponential lower bound on the central binomial coefficient.
 This bound is of interest because it appears in
-[Tochiori's refinement of Erdős's proof of Bertrand's postulate][tochiori_bertrand].
+{cite "tochiori_bertrand"}[Tochiori's refinement of Erdős's proof of Bertrand's postulate].
 -/
 theorem four_pow_lt_mul_centralBinom (n : ℕ) (n_big : 4 ≤ n) : 4 ^ n < n * centralBinom n := by
-  induction n using Nat.strong_induction_on with | _ n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rcases lt_trichotomy n 4 with (hn | rfl | hn)
   · clear IH; exact False.elim ((not_lt.2 n_big) hn)
   · simp [centralBinom, choose]
