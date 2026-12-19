@@ -15,7 +15,6 @@ import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 
 public section
 
-
 open CategoryTheory
 
 universe u

@@ -5,8 +5,9 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.EReal.Inv
+
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Big operators on extended real numbers
