@@ -177,7 +177,7 @@ variable [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] [OrderC
 theorem ae_nonneg_of_forall_setIntegral_nonneg {f : α → E} (hf : Integrable f μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f :=
   ae_mem_of_forall_setIntegral_mem
-    { PointedCone.positive ℝ E with isClosed' := isClosed_Ici } hf hf_zero
+    { PointedCone.nonneg ℝ E with isClosed' := isClosed_Ici } hf hf_zero
 
 theorem ae_le_of_forall_setIntegral_le {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ)
     (hf_le : ∀ s, MeasurableSet s → μ s < ∞ → (∫ x in s, f x ∂μ) ≤ ∫ x in s, g x ∂μ) :
