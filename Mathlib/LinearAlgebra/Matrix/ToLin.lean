@@ -1017,6 +1017,20 @@ lemma LinearMap.toMatrix_prodMap (φ₁ : M₁ →ₗ[R] M₁') (φ₂ : M₂ �
       fromBlocks (toMatrix v₁ v₁' φ₁) 0 0 (toMatrix v₂ v₂' φ₂) := by
   simp [toMatrix_prod_eq_fromBlocks, LinearMap.ext_iff]
 
+section IsCompl
+
+variable {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M] {p q : Submodule S M}
+
+lemma LinearMap.toMatrix_ofIsCompl (h : IsCompl p q) (bp : Basis n S p) (bq : Basis m S q)
+    {f : M →ₗ[S] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
+    toMatrix (.ofIsCompl bp bq h) (.ofIsCompl bp bq h) f =
+      fromBlocks (LinearMap.toMatrix bp bp (f.restrict hp)) 0 0
+        (LinearMap.toMatrix bq bq (f.restrict hq)) := by
+  rw [← toMatrix_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq]
+  exact mulVecLin_inj.mp rfl
+
+end IsCompl
+
 end ToMatrix
 
 namespace Algebra
