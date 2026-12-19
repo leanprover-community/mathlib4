@@ -50,12 +50,9 @@ scoped instance [IsTriangulated C] : IsTriangulated Cᵒᵖ where
         NatIso.cancel_natIso_inv_right (opShiftFunctorEquivalence C _).unitIso, ← op_comp,
         ← Functor.map_comp] at eq₂
       exact congr($(Functor.map_injective _ congr($(eq₂).unop)).op).symm
-    · have := op_distinguished _ o.mem
-      dsimp at this
-      convert this using 2
-      rw [Category.assoc, Functor.map_comp, Functor.map_comp,
-        ← opShiftFunctorEquivalence_counitIso_hom_app_shift,
-        ← opShiftFunctorEquivalence_counitIso_inv_naturality_assoc, Iso.inv_hom_id_app_assoc]
+    · exact isomorphic_distinguished _ (op_distinguished _ o.mem) _
+        (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _) (by cat_disch)
+        (by cat_disch) (by simp [← opShiftFunctorEquivalence_counitIso_hom_app_shift]))
 
 end Opposite
 
