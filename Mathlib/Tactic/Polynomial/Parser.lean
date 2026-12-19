@@ -39,7 +39,7 @@ where
     | Neg.neg _ _ p => return coeffAddSmul (-1) (← go p) []
     | HMul.hMul _ _ _ _ p q => return coeffMul (← go p) (← go q)
     | HPow.hPow _ _ _ _ p k =>
-      return (List.replicate (← ratOf k).num.toNat (← go p)).foldl coeffMul [1]
+      return (List.replicate (← intOf k).toNat (← go p)).foldl coeffMul [1]
     | Polynomial.X _ _ => return [0, 1]
     | DFunLike.coe _ _ _ _ f c =>
       match_expr f with

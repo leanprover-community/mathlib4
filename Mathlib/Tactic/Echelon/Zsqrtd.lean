@@ -28,11 +28,10 @@ namespace Mathlib.Tactic.Echelon
 /-- Evaluate a `ℤ√d` entry to its value. The entry is a `⟨re, im⟩` literal, `√d` itself, or
 an entry without `√d` content, which `norm_num` evaluates. -/
 def evalZsqrtdEntry (d : ℤ) (e : Expr) : MetaM (ℤ√d) := do
-  -- `norm_num` evaluates a term of `ℤ` or of `ℤ√d` to an integer.
   match_expr e with
-  | Zsqrtd.mk _ re im => return ⟨(← ratOf re).num, (← ratOf im).num⟩
+  | Zsqrtd.mk _ re im => return ⟨← intOf re, ← intOf im⟩
   | Zsqrtd.sqrtd _ => return .sqrtd
-  | _ => return ⟨(← ratOf e).num, 0⟩
+  | _ => return ⟨← intOf e, 0⟩
 
 /-- The arithmetic of `ℤ√d`, with exact division by conjugation. -/
 def zsqrtdOps (d : ℤ) : RingOps (ℤ√d) where
