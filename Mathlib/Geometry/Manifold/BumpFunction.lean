@@ -65,7 +65,8 @@ variable (I) in
 The structure contains data required to construct a function with these properties. The function is
 available as `⇑f` or `f x`. Formal statements of the properties listed above involve some
 (pre)images under `extChartAt I f.c` and are given as lemmas in the `SmoothBumpFunction`
-namespace. -/
+namespace.
+-/
 structure SmoothBumpFunction (c : M) extends ContDiffBump (extChartAt I c c) where
   closedBall_subset : closedBall (extChartAt I c c) rOut ∩ range I ⊆ (extChartAt I c).target
 

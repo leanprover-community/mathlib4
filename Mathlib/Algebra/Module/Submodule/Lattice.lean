@@ -65,6 +65,15 @@ theorem bot_toAddSubmonoid : (⊥ : Submodule R M).toAddSubmonoid = ⊥ :=
 lemma bot_toAddSubgroup {R M} [Ring R] [AddCommGroup M] [Module R M] :
     (⊥ : Submodule R M).toAddSubgroup = ⊥ := rfl
 
+@[simp]
+lemma toAddSubmonoid_eq_bot {p : Submodule R M} : p.toAddSubmonoid = ⊥ ↔ p = ⊥ :=
+  toAddSubmonoid_injective.eq_iff' bot_toAddSubmonoid
+
+@[simp]
+lemma toAddSubgroup_eq_bot {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    {p : Submodule R M} : p.toAddSubgroup = ⊥ ↔ p = ⊥ :=
+  toAddSubgroup_injective.eq_iff' bot_toAddSubgroup
+
 variable (R) in
 @[simp]
 theorem mem_bot {x : M} : x ∈ (⊥ : Submodule R M) ↔ x = 0 :=
@@ -147,6 +156,10 @@ lemma top_toAddSubgroup {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] :
     (⊤ : Submodule R M).toAddSubgroup = ⊤ := rfl
 
 @[simp]
+lemma toAddSubmonoid_eq_top {p : Submodule R M} : p.toAddSubmonoid = ⊤ ↔ p = ⊤ :=
+  toAddSubmonoid_injective.eq_iff' top_toAddSubmonoid
+
+@[simp]
 lemma toAddSubgroup_eq_top {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {p : Submodule R M} : p.toAddSubgroup = ⊤ ↔ p = ⊤ := by simp [← toAddSubgroup_inj]
 
@@ -159,9 +172,11 @@ instance : OrderTop (Submodule R M) where
 theorem eq_top_iff' {p : Submodule R M} : p = ⊤ ↔ ∀ x, x ∈ p :=
   eq_top_iff.trans ⟨fun h _ ↦ h trivial, fun h x _ ↦ h x⟩
 
-/-- The top submodule is linearly equivalent to the module.
+/--
+The top submodule is linearly equivalent to the module.
 
-This is the module version of `AddSubmonoid.topEquiv`. -/
+This is the module version of `AddSubmonoid.topEquiv`.
+-/
 @[simps]
 def topEquiv : (⊤ : Submodule R M) ≃ₗ[R] M where
   toFun x := x

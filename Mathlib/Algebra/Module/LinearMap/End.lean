@@ -273,9 +273,11 @@ section Module
 variable (R M) [Semiring R] [AddCommMonoid M] [Module R M]
 variable [Semiring S] [Module S M] [SMulCommClass S R M]
 
-/-- Each element of the semiring defines a module endomorphism.
+/--
+Each element of the semiring defines a module endomorphism.
 
-This is a stronger version of `DistribMulAction.toModuleEnd`. -/
+This is a stronger version of `DistribMulAction.toModuleEnd`.
+-/
 @[simps]
 def Module.toModuleEnd : S →+* Module.End R M :=
   { DistribMulAction.toModuleEnd R M with
@@ -357,9 +359,11 @@ variable [Module R M] [Module R M₁] [Module R M₂] [Module S M₁] [Module S 
 variable [SMulCommClass R S M₁] [SMulCommClass R S M₂]
 variable (S)
 
-/-- Applying a linear map at `v : M`, seen as `S`-linear map from `M →ₗ[R] M₂` to `M₂`.
+/--
+Applying a linear map at `v : M`, seen as `S`-linear map from `M →ₗ[R] M₂` to `M₂`.
 
-See `LinearMap.applyₗ` for a version where `S = R`. -/
+See `LinearMap.applyₗ` for a version where `S = R`.
+-/
 @[simps]
 def applyₗ' : M →+ (M →ₗ[R] M₂) →ₗ[S] M₂ where
   toFun v :=
@@ -390,10 +394,12 @@ variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid 
 variable [Module R M] [Module R M₂] [Module R M₃]
 variable (f : M →ₗ[R] M₂)
 
-/-- Applying a linear map at `v : M`, seen as a linear map from `M →ₗ[R] M₂` to `M₂`.
+/--
+Applying a linear map at `v : M`, seen as a linear map from `M →ₗ[R] M₂` to `M₂`.
 See also `LinearMap.applyₗ'` for a version that works with two different semirings.
 
-This is the `LinearMap` version of `toAddMonoidHom.eval`. -/
+This is the `LinearMap` version of `toAddMonoidHom.eval`.
+-/
 @[simps]
 def applyₗ : M →ₗ[R] (M →ₗ[R] M₂) →ₗ[R] M₂ :=
   { applyₗ' R with
@@ -405,7 +411,8 @@ The family of linear maps `M₂ → M` parameterised by `f ∈ M₂ → R`, `x �
 
 This is also known as a rank-one operator.
 See `ContinuousLinearMap.smulRightL` for the continuous version of this, and see
-`InnerProductSpace.rankOne` for the rank-one operator on Hilbert spaces. -/
+`InnerProductSpace.rankOne` for the rank-one operator on Hilbert spaces.
+-/
 def smulRightₗ : (M₂ →ₗ[R] R) →ₗ[R] M →ₗ[R] M₂ →ₗ[R] M where
   toFun f :=
     { toFun := LinearMap.smulRight f

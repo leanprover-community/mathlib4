@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
 import Mathlib.Topology.Algebra.Group.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The cyclotomic character
 

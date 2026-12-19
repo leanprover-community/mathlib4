@@ -32,18 +32,18 @@ We provide an instance of `UniformSpace Gal(L/K)`, which induces the Krull topol
 
 ## Main Results
 
-- We show the Krull topology is a left-uniform group.
+* We show the Krull topology is a left-uniform group.
 
-- We show the Krull topology is zero-dimensional (that is, it has a basis of clopen sets).
+* We show the Krull topology is zero-dimensional (that is, it has a basis of clopen sets).
 
-- We show the Krull topology is a `T1Space`, which implies it is Hausdorff.
+* We show the Krull topology is a `T1Space`, which implies it is Hausdorff.
 
-- `AlgEquiv.isOpen_mulActionStabilizer`: For a field extension `L/K`, the stabilizer
+* `AlgEquiv.isOpen_mulActionStabilizer`: For a field extension `L/K`, the stabilizer
   in `Gal(L/K)` of any element in `L` is open for the Krull topology.
 
 ## Notation
 
-- In docstrings, we will write `Gal(L/E)` to denote the fixing subgroup of an intermediate field
+* In docstrings, we will write `Gal(L/E)` to denote the fixing subgroup of an intermediate field
   `E`. That is, `Gal(L/E)` is the subgroup of `Gal(L/K)` consisting of automorphisms that fix
   every element of `E`. In particular, we distinguish between `Gal(L/E)` and `Gal(L/E)`, since the
   former is defined to be a subgroup of `Gal(L/K)`, while the latter is a group in its own right.

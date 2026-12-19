@@ -22,10 +22,10 @@ It also shows that exponentials defined via the continuous functional calculus a
 
 ## Main declarations
 
-+ `CFC.log`: the real log function based on the CFC, i.e. `cfc Real.log`
-+ `CFC.exp_eq_normedSpace_exp`: exponentials based on the CFC are equal to exponentials based
+* `CFC.log`: the real log function based on the CFC, i.e. `cfc Real.log`
+* `CFC.exp_eq_normedSpace_exp`: exponentials based on the CFC are equal to exponentials based
   on power series.
-+ `CFC.log_exp` and `CFC.exp_log`: `CFC.log` and `NormedSpace.exp ℝ` are inverses of each other.
+* `CFC.log_exp` and `CFC.exp_log`: `CFC.log` and `NormedSpace.exp ℝ` are inverses of each other.
 
 ## Implementation notes
 
@@ -36,9 +36,9 @@ definitions for them.
 
 ## TODO
 
-+ Show that `log (a * b) = log a + log b` whenever `a` and `b` commute (and the same for indexed
+* Show that `log (a * b) = log a + log b` whenever `a` and `b` commute (and the same for indexed
   products).
-+ Relate `CFC.log` to `rpow`, `zpow`, `sqrt`, `inv`.
+* Relate `CFC.log` to `rpow`, `zpow`, `sqrt`, `inv`.
 -/
 
 @[expose] public section
@@ -46,14 +46,14 @@ definitions for them.
 open NormedSpace
 
 section general_exponential
-variable {𝕜 : Type*} {α : Type*} [RCLike 𝕜] [TopologicalSpace α] [CompactSpace α]
+variable {𝕜 : Type*} {E : Type*} [RCLike 𝕜] [TopologicalSpace E] [CompactSpace E]
 
-lemma NormedSpace.exp_continuousMap_eq (f : C(α, 𝕜)) :
-    exp f = (⟨exp ∘ f, exp_continuous.comp f.continuous⟩ : C(α, 𝕜)) := by
+lemma NormedSpace.exp_continuousMap_eq (f : C(E, 𝕜)) :
+    exp f = (⟨exp ∘ f, exp_continuous.comp f.continuous⟩ : C(E, 𝕜)) := by
   ext a
-  simp_rw [NormedSpace.exp_eq_expSeries_sum (𝔸 := C(α, 𝕜)) 𝕜, FormalMultilinearSeries.sum]
+  simp_rw [NormedSpace.exp_eq_expSeries_sum (𝔸 := C(E, 𝕜)) 𝕜, FormalMultilinearSeries.sum]
   have h_sum := NormedSpace.expSeries_summable (𝕂 := 𝕜) f
-  simp_rw [← ContinuousMap.tsum_apply h_sum a, NormedSpace.expSeries_apply_eq]
+  simp_rw [tsum_apply h_sum a, NormedSpace.expSeries_apply_eq]
   simp [NormedSpace.exp_eq_tsum 𝕜]
 
 end general_exponential

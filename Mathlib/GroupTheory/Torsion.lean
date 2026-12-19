@@ -221,7 +221,8 @@ variable (G) [CommMonoid G] [CommMonoid H]
 
 namespace CommMonoid
 
-/-- The torsion submonoid of a commutative monoid.
+/--
+The torsion submonoid of a commutative monoid.
 
 (Note that by `IsMulTorsion.group` torsion monoids are truthfully groups.)
 -/
@@ -233,6 +234,11 @@ def torsion : Submonoid G where
 
 @[to_additive]
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
+
+variable {G} in
+@[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
 
 @[to_additive]
 lemma torsion_prod : torsion (G × H) = (torsion G).prod (torsion H) := by
@@ -387,6 +393,10 @@ variable {G}
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 
 @[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
+
+@[to_additive]
 lemma torsion_eq_top_iff : torsion G = ⊤ ↔ IsMulTorsion G :=
   (torsion G).eq_top_iff'
 
@@ -475,19 +485,19 @@ variable (G H)
 /-- The free rank of a finitely generated abelian group is the rank of its free part. -/
 @[to_additive
 /-- The free rank of a finitely generated abelian group is the rank of its free part. -/]
-noncomputable def freeRank [Group.FG G] : ℕ := Group.rank (G ⧸ torsion G)
+noncomputable def freeRank [IsMulFG G] : ℕ := Group.rank (G ⧸ torsion G)
 
 @[to_additive]
-theorem freeRank_def [Group.FG G] : freeRank G = Group.rank (G ⧸ torsion G) := rfl
+theorem freeRank_def [IsMulFG G] : freeRank G = Group.rank (G ⧸ torsion G) := rfl
 
 variable {G H}
 
 @[to_additive]
-theorem freeRank_eq_zero_iff [Group.FG G] : freeRank G = 0 ↔ IsMulTorsion G := by
+theorem freeRank_eq_zero_iff [IsMulFG G] : freeRank G = 0 ↔ IsMulTorsion G := by
   rw [freeRank, Group.rank_eq_zero_iff, QuotientGroup.subsingleton_iff, torsion_eq_top_iff]
 
 @[to_additive]
-theorem freeRank_eq_zero (hG : IsMulTorsion G) [Group.FG G] : freeRank G = 0 :=
+theorem freeRank_eq_zero (hG : IsMulTorsion G) [IsMulFG G] : freeRank G = 0 :=
   freeRank_eq_zero_iff.mpr hG
 
 @[to_additive]
@@ -495,13 +505,13 @@ theorem freeRank_eq_zero_of_finite [Finite G] : freeRank G = 0 :=
   freeRank_eq_zero isMulTorsion_of_finite
 
 @[to_additive]
-theorem freeRank_congr [Group.FG G] [Group.FG H] (e : G ≃* H) : freeRank G = freeRank H :=
+theorem freeRank_congr [IsMulFG G] [IsMulFG H] (e : G ≃* H) : freeRank G = freeRank H :=
   Group.rank_congr (QuotientGroup.congr (torsion G) (torsion H) e e.map_torsion)
 
 -- TODO: Prove monotonicity of `freeRank` along injective homomorphisms. This would require proving
 -- monotonicity of `rank` along injective homomorphism of abelian groups.
 @[to_additive]
-theorem freeRank_ge_of_surjective [Group.FG G] [Group.FG H] (e : G →* H)
+theorem freeRank_ge_of_surjective [IsMulFG G] [IsMulFG H] (e : G →* H)
     (he : Function.Surjective e) : freeRank H ≤ freeRank G :=
   Group.rank_le_of_surjective _ <| QuotientGroup.map_surjective_of_surjective
     (torsion G) (torsion H) e (QuotientGroup.mk_surjective.comp he) (le_comap_torsion e)
@@ -512,7 +522,7 @@ open CommGroup (torsion)
 
 /-- Quotienting a group by its torsion subgroup yields a group with unique roots. In particular,
 it is torsion-free. -/
-@[to_additive _root_.QuotientAddGroup.instHasUniqueDiv
+@[to_additive
 /-- Quotienting an additive group by its torsion additive subgroup yields an additive group with
 unique divisibility. In particular, it is torsion-free. -/]
 instance _root_.QuotientGroup.instHasUniqueRoots : HasUniqueRoots <| G ⧸ torsion G := by

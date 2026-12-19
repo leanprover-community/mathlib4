@@ -90,6 +90,12 @@ theorem IsLeast.dual (h : IsLeast s a) : IsGreatest (ofDual ⁻¹' s) (toDual a)
 theorem IsLUB.dual (h : IsLUB s a) : IsGLB (ofDual ⁻¹' s) (toDual a) :=
   h
 
+@[to_dual]
+theorem isLUB_ulift {s : Set (ULift α)} {a : ULift α} :
+    IsLUB s a ↔ IsLUB (ULift.up ⁻¹' s) a.down :=
+  ⟨fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩,
+    fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩⟩
+
 /-- If `a` is the least element of a set `s`, then subtype `s` is an order with bottom element. -/
 @[to_dual
 /-- If `a` is the greatest element of a set `s`, then subtype `s` is an order with top element. -/]
@@ -125,6 +131,7 @@ protected lemma IsCofinalFor.mono_left (hst : s ⊆ t) (htu : IsCofinalFor t u) 
 protected lemma IsCofinalFor.mono_right (htu : t ⊆ u) (hst : IsCofinalFor s t) :
     IsCofinalFor s u := hst.trans htu.isCofinalFor
 
+@[to_dual]
 lemma DirectedOn.isCofinalFor_fst_image_prod_snd_image {β : Type*} [Preorder β] {s : Set (α × β)}
     (hs : DirectedOn (· ≤ ·) s) : IsCofinalFor ((Prod.fst '' s) ×ˢ (Prod.snd '' s)) s := by
   rintro ⟨_, _⟩ ⟨⟨x, hx, rfl⟩, y, hy, rfl⟩
@@ -195,7 +202,7 @@ theorem directedOn_or_directedOn_of_union'
     · exact .inr ⟨h, ht⟩
 
 /-!
-### Monotonicity
+## Monotonicity
 -/
 
 @[to_dual]
@@ -260,7 +267,7 @@ theorem Set.Nonempty.bddAbove_lowerBounds (hs : s.Nonempty) : BddAbove (lowerBou
   hs.mono (subset_upperBounds_lowerBounds s)
 
 /-!
-### Conversions
+## Conversions
 -/
 
 @[to_dual]
@@ -315,7 +322,7 @@ theorem IsLeast.nonempty (h : IsLeast s a) : s.Nonempty :=
   ⟨a, h.1⟩
 
 /-!
-### Union and intersection
+## Union and intersection
 -/
 
 @[to_dual (attr := simp)]
@@ -429,9 +436,9 @@ theorem BddAbove.exists_ge [SemilatticeSup γ] {s : Set γ} (hs : BddAbove s) (x
   (bddAbove_iff_exists_ge x₀).mp hs
 
 /-!
-### Specific sets
+## Specific sets
 
-#### Unbounded intervals
+### Unbounded intervals
 -/
 
 @[to_dual]
@@ -491,7 +498,7 @@ theorem upperBounds_Iio {a : γ} : upperBounds (Iio a) = Ici a :=
 end
 
 /-!
-#### Singleton
+### Singleton
 -/
 
 @[to_dual (attr := simp)]
@@ -510,7 +517,7 @@ theorem upperBounds_singleton : upperBounds {a} = Ici a :=
   isLUB_singleton.upperBounds_eq
 
 /-!
-#### Bounded intervals
+### Bounded intervals
 -/
 
 @[to_dual (attr := simp)]
@@ -584,7 +591,7 @@ theorem bddBelow_bddAbove_iff_subset_Icc : BddBelow s ∧ BddAbove s ↔ ∃ a b
     exists_and_right]
 
 /-!
-#### Univ
+### Univ
 -/
 
 @[to_dual (attr := simp)]
@@ -619,7 +626,7 @@ theorem NoTopOrder.upperBounds_univ [NoTopOrder α] : upperBounds (univ : Set α
 theorem not_bddAbove_univ [NoTopOrder α] : ¬BddAbove (univ : Set α) := by simp [BddAbove]
 
 /-!
-#### Empty set
+### Empty set
 -/
 
 @[to_dual (attr := simp)]
@@ -647,7 +654,7 @@ theorem nonempty_of_not_bddAbove [ha : Nonempty α] (h : ¬BddAbove s) : s.Nonem
   (Nonempty.elim ha) fun x => (not_bddAbove_iff'.1 h x).imp fun _ ha => ha.1
 
 /-!
-#### insert
+### insert
 -/
 
 /-- Adding a point to a set preserves its boundedness above. -/
@@ -693,7 +700,7 @@ macro "bddDefault" : tactic =>
     | apply OrderBot.bddBelow)
 
 /-!
-#### Pair
+### Pair
 -/
 
 @[to_dual]
@@ -705,7 +712,7 @@ theorem isGreatest_pair [LinearOrder γ] {a b : γ} : IsGreatest {a, b} (max a b
   isGreatest_singleton.insert _
 
 /-!
-#### Lower/upper bounds
+### Lower/upper bounds
 -/
 
 @[to_dual (attr := simp)]
@@ -727,6 +734,11 @@ protected theorem IsLUB.isLUB_sSup [OrderSupSet α] {s : Set α} {a : α} :
 theorem exists_isLUB_iff_isLUB_sSup [OrderSupSet α] {s : Set α} :
     (∃ a, IsLUB s a) ↔ IsLUB s (sSup s) :=
   ⟨fun ⟨_, h⟩ ↦ h.isLUB_sSup, fun h ↦ ⟨_, h⟩⟩
+
+@[to_dual]
+theorem exists_isBot_iff_isBot_sSup_empty [OrderSupSet α] :
+    (∃ a : α, IsBot a) ↔ IsBot (sSup (∅ : Set α)) := by
+  simpa only [isLUB_empty_iff] using exists_isLUB_iff_isLUB_sSup (s := ∅)
 
 /-- Constructs an `OrderInfSet` from an `OrderSupSet` by defining the infimum of a set as the
 supremum of its lower bounds. -/
@@ -802,7 +814,7 @@ theorem minimal_iff_isLeast [LinearOrder α] {s : Set α} {a : α} :
   (Std.Total.directedOn s).minimal_iff_isLeast
 
 /-!
-### (In)equalities with the least upper bound and the greatest lower bound
+## (In)equalities with the least upper bound and the greatest lower bound
 -/
 
 section Preorder
@@ -890,6 +902,11 @@ theorem IsLUB.sSup_eq {s : Set α} {a : α} (h : IsLUB s a) :
 theorem IsLUB.iSup_eq {f : ι → α} {a : α} (h : IsLUB (.range f) a) :
     iSup f = a :=
   h.sSup_eq
+
+@[to_dual]
+theorem IsLUB.iSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) :
+    ⨆ i : s, f i = a :=
+  (image_eq_range f s ▸ H).sSup_eq
 
 @[to_dual (attr := simp)]
 theorem sSup_singleton {a : α} : sSup {a} = a :=
