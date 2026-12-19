@@ -37,7 +37,7 @@ end Module
 
 section RestrictScalarsAsLinearMap
 
-variable (R R₁ S M N : Type*) [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid N]
+variable (R S M N R₁ : Type*) [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid N]
   [Module R M] [Module R N] [Module S M] [Module S N] [CompatibleSMul M N R S]
   [Semiring R₁] [Module R₁ N] [SMulCommClass S R₁ N] [SMulCommClass R R₁ N]
 
