@@ -6,7 +6,7 @@ Authors: Kexing Ying, Rémy Degenne
 module
 
 public import Mathlib.Dynamics.HittingTime
-public import Mathlib.Probability.Process.Stopping
+public import Mathlib.Probability.Process.StoppedValue
 
 /-!
 # Hitting times of stochastic processes
@@ -30,11 +30,11 @@ open Function
 
 namespace MeasureTheory
 
-variable {Ω β ι : Type*} {m : MeasurableSpace Ω}
+variable {Ω β ι : Type*} {mΩ : MeasurableSpace Ω}
 
 /-- A discrete hitting time is a stopping time. -/
 theorem Adapted.isStoppingTime_hittingBtwn [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
-    [Countable ι] {_ : MeasurableSpace β} {f : Filtration ι m} {u : ι → Ω → β} {s : Set β}
+    [Countable ι] {_ : MeasurableSpace β} {f : Filtration ι mΩ} {u : ι → Ω → β} {s : Set β}
     {n n' : ι} (hu : Adapted f u) (hs : MeasurableSet s) :
     IsStoppingTime f (fun ω ↦ (hittingBtwn (u · ω) s n n' : ι)) := by
   intro i
@@ -48,7 +48,7 @@ theorem Adapted.isStoppingTime_hittingBtwn [ConditionallyCompleteLinearOrder ι]
       MeasurableSet.iUnion fun hj => f.mono hj.2 _ ((hu j) hs)
 
 theorem Adapted.isStoppingTime_hittingAfter [ConditionallyCompleteLinearOrder ι]
-    [WellFoundedLT ι] [Countable ι] {_ : MeasurableSpace β} {f : Filtration ι m} {u : ι → Ω → β}
+    [WellFoundedLT ι] [Countable ι] {_ : MeasurableSpace β} {f : Filtration ι mΩ} {u : ι → Ω → β}
     {s : Set β} {n : ι} (hu : Adapted f u) (hs : MeasurableSet s) :
     IsStoppingTime f (fun ω ↦ hittingAfter (u · ω) s n) := by
   intro i
@@ -58,15 +58,16 @@ theorem Adapted.isStoppingTime_hittingAfter [ConditionallyCompleteLinearOrder ι
     MeasurableSet.iUnion fun hj => f.mono hj.2 _ ((hu j) hs)
 
 theorem stoppedValue_hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    [Zero β] [TopologicalSpace β] (𝓕 : Filtration ι mΩ) (P : Measure Ω)
     {u : ι → Ω → β} {s : Set β} {n m : ι} {ω : Ω} (h : ∃ j ∈ Set.Icc n m, u j ω ∈ s) :
-    stoppedValue u (fun ω ↦ (hittingBtwn (u · ω) s n m : ι)) ω ∈ s :=
-  hittingBtwn_mem h
+    𝓕.stoppedValue u (fun ω ↦ (hittingBtwn (u · ω) s n m : ι)) P ω ∈ s := by
+  simpa using hittingBtwn_mem h
 
 /-- The hitting time of a discrete process with the starting time indexed by a stopping time
 is a stopping time. -/
 theorem Adapted.isStoppingTime_hittingBtwn_isStoppingTime [ConditionallyCompleteLinearOrder ι]
     [WellFoundedLT ι] [Countable ι] [TopologicalSpace ι] [OrderTopology ι]
-    [MeasurableSpace β] {f : Filtration ι m} {u : ι → Ω → β}
+    [MeasurableSpace β] {f : Filtration ι mΩ} {u : ι → Ω → β}
     {τ : Ω → WithTop ι} (hτ : IsStoppingTime f τ)
     {N : ι} (hτbdd : ∀ x, τ x ≤ N) {s : Set β} (hs : MeasurableSet s) (hf : Adapted f u) :
     IsStoppingTime f fun x ↦ (hittingBtwn (u · x) s (τ x).untopA N : ι) := by
