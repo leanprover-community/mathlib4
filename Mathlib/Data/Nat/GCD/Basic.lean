@@ -313,5 +313,3 @@ theorem sub_ne_self_of_coprime {V r : ℕ} (hV : 3 ≤ V) (hr : r < V)
   exact Nat.not_le_of_gt (by omega : 1 < r) (Nat.le_of_dvd Nat.zero_lt_one hdvd)
 
 end Nat
-
-
