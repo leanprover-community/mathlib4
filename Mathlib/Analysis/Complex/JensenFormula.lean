@@ -541,9 +541,7 @@ theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (
     (f_bound : ∀ z ∈ sphere c |R|, ‖f z‖ ≤ M) :
     ∑ᶠ u, divisor f (closedBall c |r|) u ≤ Real.log (M / ‖f c‖) / Real.log (R / r) := by
   -- Push the coercion inside the sum
-  trans ∑ᶠ u, (divisor f (closedBall c |r|) u : ℝ)
-  · exact map_finsum (Int.castRingHom ℝ)
-      ((divisor _ _).finiteSupport <| isCompact_closedBall ..) |>.le
+  rw [Int.cast_finsum']
   -- Rearrange: move `log R/r` to the LHS and inside the sum.
   have hrR : 1 < |R / r| := by simpa [abs_div, one_lt_div r_pos]
   suffices ∑ᶠ u, divisor f (closedBall c |r|) u * Real.log (R / r) ≤ Real.log (M / ‖f c‖) by
