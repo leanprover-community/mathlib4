@@ -32,9 +32,9 @@ theorem jacobson_polynomial_le_sInf_map_maximal :
   suffices t : Ring.jacobson (Polynomial (R ⧸ j)) = ⊥ by
     rw [← hj.2, jacobson_eq_iff_jacobson_quotient_eq_bot]
     rw [← Ideal.jacobson_bot] at t ⊢
-    replace t := congr(Ideal.map (polynomialQuotientEquivQuotientPolynomial j).toRingHom $t)
+    replace t := congr(Ideal.map (quotientEquivQuotientPolynomial j).toRingHom $t)
     rwa [map_jacobson_of_bijective _, Ideal.map_bot] at t
-    exact RingEquiv.bijective (polynomialQuotientEquivQuotientPolynomial j)
+    exact RingEquiv.bijective (quotientEquivQuotientPolynomial j)
   refine eq_bot_iff.2 fun f hf => ?_
   have r1 : (X : (R ⧸ j)[X]) ≠ 0 := ne_of_apply_ne (coeff · 1) <| by simp
   simpa [r1] using
@@ -47,7 +47,7 @@ theorem jacobson_polynomial_eq_bot_of_jacobson_eq_bot (h : Ring.jacobson R = ⊥
   ext n
   suffices f.coeff n ∈ Ring.jacobson R by simpa [h] using this
   rw [Ring.jacobson_eq_sInf_isMaximal]
-  exact mem_sInf.2 fun j hj => (mem_map_C_iff.1 ((mem_sInf.1 hf) ⟨j, ⟨hj, rfl⟩⟩)) n
+  exact mem_sInf.2 fun j hj => (Polynomial.mem_map_C_iff.1 ((mem_sInf.1 hf) ⟨j, ⟨hj, rfl⟩⟩)) n
 
 end Polynomial
 

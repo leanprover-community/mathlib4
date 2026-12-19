@@ -650,14 +650,15 @@ theorem Subalgebra.inv_mem_of_root_of_coeff_zero_ne_zero {x : A} {p : K[X]}
   suffices (x⁻¹ : L) = (-p.coeff 0)⁻¹ • aeval x (divX p) by
     rw [this]
     exact A.smul_mem (aeval x _).property _
-  have : aeval (x : L) p = 0 := by rw [Subalgebra.aeval_coe, aeval_eq, Subalgebra.coe_zero]
+  have : aeval (x : L) p = 0 := by
+    rw [Subalgebra.polynomial_aeval_coe, aeval_eq, Subalgebra.coe_zero]
   rw [inv_eq_of_root_of_coeff_zero_ne_zero this coeff_zero_ne, div_eq_inv_mul, Algebra.smul_def,
-    aeval_coe, map_inv₀, map_neg, inv_neg, neg_mul]
+    polynomial_aeval_coe, map_inv₀, map_neg, inv_neg, neg_mul]
 
 theorem Subalgebra.inv_mem_of_algebraic {x : A} (hx : IsAlgebraic K (x : L)) :
     (x⁻¹ : L) ∈ A := by
   obtain ⟨p, ne_zero, aeval_eq⟩ := hx
-  rw [Subalgebra.aeval_coe, Subalgebra.coe_eq_zero] at aeval_eq
+  rw [Subalgebra.polynomial_aeval_coe, Subalgebra.coe_eq_zero] at aeval_eq
   revert ne_zero aeval_eq
   refine p.recOnHorner ?_ ?_ ?_
   · intro h

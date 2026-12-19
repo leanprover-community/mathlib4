@@ -81,40 +81,46 @@ open Polynomial
 
 variable {R : Type*} [CommRing R]
 
-theorem quotient_map_C_eq_zero {I : Ideal R} :
-    ∀ a ∈ I, ((Quotient.mk (map (C : R →+* R[X]) I : Ideal R[X])).comp C) a = 0 := by
+theorem _root_.Polynomial.quotient_map_C_eq_zero {I : Ideal R} :
+    ∀ a ∈ I, ((Ideal.Quotient.mk (I.map (C : R →+* R[X]) : Ideal R[X])).comp C) a = 0 := by
   intro a ha
-  rw [RingHom.comp_apply, Quotient.eq_zero_iff_mem]
-  exact mem_map_of_mem _ ha
+  rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
+  exact Ideal.mem_map_of_mem _ ha
 
-theorem eval₂_C_mk_eq_zero {I : Ideal R} :
-    ∀ f ∈ (map (C : R →+* R[X]) I : Ideal R[X]), eval₂RingHom (C.comp (Quotient.mk I)) X f = 0 := by
+@[deprecated (since := "2026-12-17")]
+alias quotient_map_C_eq_zero := Polynomial.quotient_map_C_eq_zero
+
+theorem _root_.Polynomial.eval₂_C_mk_eq_zero {I : Ideal R} :
+    ∀ f ∈ I.map (C : R →+* R[X]), eval₂RingHom (C.comp (Ideal.Quotient.mk I)) X f = 0 := by
   intro a ha
   rw [← sum_monomial_eq a]
   dsimp
   rw [eval₂_sum]
   refine Finset.sum_eq_zero fun n _ => ?_
   dsimp
-  rw [eval₂_monomial (C.comp (Quotient.mk I)) X]
+  rw [eval₂_monomial (C.comp (Ideal.Quotient.mk I)) X]
   refine mul_eq_zero_of_left ?_ (X ^ n)
   ext m
   rw [RingHom.comp_apply, coeff_C]
   by_cases h : m = 0
-  · simpa [h] using Quotient.eq_zero_iff_mem.2 ((mem_map_C_iff.1 ha) n)
+  · simpa [h] using Ideal.Quotient.eq_zero_iff_mem.2 ((Polynomial.mem_map_C_iff.1 ha) n)
   · simp [h]
+
+@[deprecated (since := "2026-12-17")] alias eval₂_C_mk_eq_zero := Polynomial.eval₂_C_mk_eq_zero
 
 /-- If `I` is an ideal of `R`, then the ring polynomials over the quotient ring `I.quotient` is
 isomorphic to the quotient of `R[X]` by the ideal `map C I`,
 where `map C I` contains exactly the polynomials whose coefficients all lie in `I`. -/
-def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
+def _root_.Polynomial.quotientEquivQuotientPolynomial (I : Ideal R) :
     (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) where
   toFun :=
     eval₂RingHom
-      (Quotient.lift I ((Quotient.mk (map C I : Ideal R[X])).comp C) quotient_map_C_eq_zero)
+      (Quotient.lift I ((Quotient.mk (map C I : Ideal R[X])).comp C)
+        Polynomial.quotient_map_C_eq_zero)
       (Quotient.mk (map C I : Ideal R[X]) X)
   invFun :=
     Quotient.lift (map C I : Ideal R[X]) (eval₂RingHom (C.comp (Quotient.mk I)) X)
-      eval₂_C_mk_eq_zero
+      Polynomial.eval₂_C_mk_eq_zero
   map_mul' f g := by simp only [coe_eval₂RingHom, eval₂_mul]
   map_add' f g := by simp only [eval₂_add, coe_eval₂RingHom]
   left_inv := by
@@ -140,25 +146,39 @@ def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
         coe_eval₂RingHom, map_pow, eval₂_C, RingHom.coe_comp, map_mul, eval₂_X,
         Function.comp_apply]
 
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial := Polynomial.quotientEquivQuotientPolynomial
+
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial.symm (Quotient.mk _ f) = f.map (Quotient.mk I) := by
-  simp only [polynomialQuotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
+theorem _root_.Polynomial.quotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
+    (quotientEquivQuotientPolynomial I).symm (Quotient.mk _ f) = f.map (Quotient.mk I) := by
+  simp only [quotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
     RingEquiv.coe_mk, Equiv.coe_fn_symm_mk, Quotient.lift_mk]
   rw [eval₂_eq_eval_map, ← Polynomial.map_map, ← eval₂_eq_eval_map, Polynomial.eval₂_C_X]
 
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_symm_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_symm_mk
+
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial (f.map <| Quotient.mk I) =
+theorem _root_.Polynomial.quotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
+    quotientEquivQuotientPolynomial I (f.map <| Quotient.mk I) =
     Quotient.mk (map C I : Ideal R[X]) f := by
-  apply (polynomialQuotientEquivQuotientPolynomial I).symm.injective
-  rw [RingEquiv.symm_apply_apply, polynomialQuotientEquivQuotientPolynomial_symm_mk]
+  apply (quotientEquivQuotientPolynomial I).symm.injective
+  rw [RingEquiv.symm_apply_apply, quotientEquivQuotientPolynomial_symm_mk]
+
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_map_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_map_mk
 
 /-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
-theorem isDomain_map_C_quotient {P : Ideal R} (_ : IsPrime P) :
-    IsDomain (R[X] ⧸ (map (C : R →+* R[X]) P : Ideal R[X])) :=
-  MulEquiv.isDomain (Polynomial (R ⧸ P)) (polynomialQuotientEquivQuotientPolynomial P).symm
+theorem _root_.Polynomial.isDomain_map_C_quotient {P : Ideal R} (_ : P.IsPrime) :
+    IsDomain (R[X] ⧸ (P.map (C : R →+* R[X]) : Ideal R[X])) :=
+  MulEquiv.isDomain (Polynomial (R ⧸ P)) (quotientEquivQuotientPolynomial P).symm
+
+@[deprecated (since := "2026-12-17")]
+alias isDomain_map_C_quotient := Polynomial.isDomain_map_C_quotient
 
 /-- Given any ring `R` and an ideal `I` of `R[X]`, we get a map `R → R[x] → R[x]/I`.
   If we let `R` be the image of `R` in `R[x]/I` then we also have a map `R[x] → R'[x]`.
@@ -168,7 +188,7 @@ theorem eq_zero_of_polynomial_mem_map_range (I : Ideal R[X]) (x : ((Quotient.mk 
     (hx : C x ∈ I.map (Polynomial.mapRingHom ((Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
   let i := ((Quotient.mk I).comp C).rangeRestrict
   have hi' : RingHom.ker (Polynomial.mapRingHom i) ≤ I := by
-    refine fun f hf => polynomial_mem_ideal_of_coeff_mem_ideal I f fun n => ?_
+    refine fun f hf => Polynomial.mem_ideal_of_coeff_mem_ideal I f fun n => ?_
     rw [mem_comap, ← Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
     rw [RingHom.mem_ker, coe_mapRingHom] at hf
     replace hf := congr($(hf).coeff n)

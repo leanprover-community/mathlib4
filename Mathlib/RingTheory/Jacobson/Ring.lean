@@ -417,7 +417,7 @@ theorem isJacobsonRing_polynomial_of_isJacobsonRing (hR : IsJacobsonRing R) :
   have hi : Function.Surjective ↑i := ((Ideal.Quotient.mk I).comp C).rangeRestrict_surjective
   have hi' : RingHom.ker (mapRingHom i) ≤ I := by
     intro f hf
-    apply polynomial_mem_ideal_of_coeff_mem_ideal I f
+    apply mem_ideal_of_coeff_mem_ideal I f
     intro n
     replace hf := congrArg (fun g : Polynomial ((Ideal.Quotient.mk I).comp C).range => g.coeff n) hf
     change (Polynomial.map ((Ideal.Quotient.mk I).comp C).rangeRestrict f).coeff n = 0 at hf
@@ -545,8 +545,7 @@ theorem quotient_mk_comp_C_isIntegral_of_isJacobsonRing :
   have hPJ : P = (P.map f).comap f := by
     rw [comap_map_of_surjective _ hf]
     refine le_antisymm (le_sup_of_le_left le_rfl) (sup_le le_rfl ?_)
-    refine fun p hp =>
-      polynomial_mem_ideal_of_coeff_mem_ideal P p fun n => Quotient.eq_zero_iff_mem.mp ?_
+    refine fun p hp => mem_ideal_of_coeff_mem_ideal P p fun n => Quotient.eq_zero_iff_mem.mp ?_
     simpa [f] using congr($(hp).coeff n)
   refine RingHom.IsIntegral.tower_bot
     (T := (R ⧸ comap C P)[X] ⧸ _) _ _ (injective_quotient_le_comap_map P) ?_

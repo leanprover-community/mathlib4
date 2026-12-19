@@ -1006,10 +1006,10 @@ def Polynomial.quotQuotEquivComm :
     (R ⧸ I)[X] ⧸ span ({f.map (Ideal.Quotient.mk I)} : Set (Polynomial (R ⧸ I))) ≃+*
       (R[X] ⧸ (I.map C)) ⧸ span ({(Ideal.Quotient.mk (I.map C)) f} : Set (R[X] ⧸ (I.map C))) :=
   quotientEquiv (span ({f.map (Ideal.Quotient.mk I)} : Set (Polynomial (R ⧸ I))))
-    (span {Ideal.Quotient.mk (I.map Polynomial.C) f}) (polynomialQuotientEquivQuotientPolynomial I)
+    (span {Ideal.Quotient.mk (I.map Polynomial.C) f}) (quotientEquivQuotientPolynomial I)
     (by
       rw [map_span, Set.image_singleton, RingHom.coe_coe,
-        polynomialQuotientEquivQuotientPolynomial_map_mk I f])
+        quotientEquivQuotientPolynomial_map_mk I f])
 
 @[simp]
 theorem Polynomial.quotQuotEquivComm_mk (p : R[X]) :
@@ -1017,7 +1017,7 @@ theorem Polynomial.quotQuotEquivComm_mk (p : R[X]) :
       Ideal.Quotient.mk (span ({(Ideal.Quotient.mk (I.map C)) f} : Set (R[X] ⧸ (I.map C))))
       (Ideal.Quotient.mk (I.map C) p) := by
   simp only [Polynomial.quotQuotEquivComm, quotientEquiv_mk,
-    polynomialQuotientEquivQuotientPolynomial_map_mk]
+    quotientEquivQuotientPolynomial_map_mk]
 
 @[simp]
 theorem Polynomial.quotQuotEquivComm_symm_mk_mk (p : R[X]) :
@@ -1025,7 +1025,7 @@ theorem Polynomial.quotQuotEquivComm_symm_mk_mk (p : R[X]) :
     ({(Ideal.Quotient.mk (I.map C)) f} : Set (R[X] ⧸ (I.map C)))) (Ideal.Quotient.mk (I.map C) p)) =
       Ideal.Quotient.mk (span {f.map (Ideal.Quotient.mk I)}) (p.map (Ideal.Quotient.mk I)) := by
   simp only [Polynomial.quotQuotEquivComm, quotientEquiv_symm_mk,
-    polynomialQuotientEquivQuotientPolynomial_symm_mk]
+    quotientEquivQuotientPolynomial_symm_mk]
 
 /-- The natural isomorphism `R[α]/I[α] ≅ (R/I)[X]/(f mod I)` for `α` a root of `f : R[X]`
   and `I : Ideal R`. -/
