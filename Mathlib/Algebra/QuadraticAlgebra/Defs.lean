@@ -18,7 +18,7 @@ and define some algebraic structures on it.
 ## Main definitions
 
 * `QuadraticAlgebra R a b`:
-  [Bourbaki, *Algebra I*][bourbaki1989] with coefficients `a`, `b` in `R`.
+  {cite "bourbaki1989"}[Bourbaki, _Algebra I_] with coefficients `a`, `b` in `R`.
 
 ## Implementation notes
 
@@ -69,9 +69,11 @@ instance [Nontrivial R] : Nontrivial (QuadraticAlgebra R a b) := (equivProd a b)
 section Zero
 variable [Zero R]
 
-/-- The natural function `R → QuadraticAlgebra R a b`.
+/--
+The natural function `R → QuadraticAlgebra R a b`.
 
-Note that, if `R` is a ring, you should use `algebraMap` instead of `C`. -/
+Note that, if `R` is a ring, you should use `algebraMap` instead of `C`.
+-/
 protected def C (x : R) : QuadraticAlgebra R a b := ⟨x, 0⟩
 
 @[simp]

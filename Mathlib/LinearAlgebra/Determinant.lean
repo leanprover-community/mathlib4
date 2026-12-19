@@ -88,9 +88,11 @@ theorem det_comm' [DecidableEq m] [DecidableEq n] {M : Matrix n m A} {N : Matrix
   rw [← det_submatrix_equiv_self e, ← submatrix_mul_equiv _ _ _ (Equiv.refl n) _, det_comm,
     submatrix_mul_equiv, Equiv.coe_refl, submatrix_id_id]
 
-/-- If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
+/--
+If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
 
-See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa. -/
+See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa.
+-/
 theorem det_conj_of_mul_eq_one [DecidableEq m] [DecidableEq n] {M : Matrix m n A}
     {M' : Matrix n m A} {N : Matrix n n A} (hMM' : M * M' = 1) (hM'M : M' * M = 1) :
     det (M * N * M') = det N := by
@@ -128,7 +130,8 @@ or avoid mentioning a basis at all using `LinearMap.det`.
     (fun b : Basis ι A M => detMonoidHom.comp (toMatrixAlgEquiv b : (M →ₗ[A] M) →* Matrix ι ι A))
     fun b c => MonoidHom.ext <| det_toMatrix_eq_det_toMatrix b c
 
-/-- Unfold lemma for `detAux`.
+/--
+Unfold lemma for `detAux`.
 
 See also `detAux_def''` which allows you to vary the basis.
 -/
@@ -154,7 +157,8 @@ section
 
 open scoped Classical in
 -- Stop the elaborator from unfolding `det` and producing a huge term by marking it `no_expose`.
-/-- The determinant of an endomorphism independent of basis.
+/--
+The determinant of an endomorphism independent of basis.
 
 If there is no finite basis on `M`, the result is `1` instead.
 -/
@@ -271,7 +275,7 @@ theorem det_zero [Module.Free A M] :
   simp only [← zero_smul A (1 : M →ₗ[A] M), det_smul, mul_one, map_one]
 
 theorem det_eq_one_of_not_module_finite (h : ¬Module.Finite R M) (f : M →ₗ[R] M) : f.det = 1 := by
-  rw [LinearMap.det, dite_eq_right, MonoidHom.one_apply]
+  rw [LinearMap.det, dite_eq_right, one_apply]
   exact fun ⟨_, ⟨b⟩⟩ ↦ h (Module.Finite.of_basis b)
 
 @[nontriviality]
@@ -309,7 +313,7 @@ theorem det_conj {N : Type*} [AddCommGroup N] [Module A N] (f : M →ₗ[A] M) (
         contrapose H
         rcases H with ⟨s, ⟨b⟩⟩
         exact ⟨_, ⟨(b.map e.symm).reindexFinsetRange⟩⟩
-      simp only [coe_det, H, H', MonoidHom.one_apply, dite_eq_right, not_false_eq_true]
+      simp [coe_det, H, H']
 
 /-- If a linear map is invertible, so is its determinant. -/
 theorem isUnit_det {A : Type*} [CommRing A] [Module A M] (f : M →ₗ[A] M) (hf : IsUnit f) :
@@ -406,7 +410,7 @@ theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) 
       LinearMap.toMatrix_apply', LinearMap.coe_proj, Function.eval, Pi.single_apply]
     split_ifs with h
     · rw [h]
-    · simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    · simp
   rw [this, Matrix.det_blockDiagonal]
 
 end LinearMap
@@ -598,8 +602,7 @@ multilinear map. -/
 nonrec def det : M [⋀^ι]→ₗ[R] R where
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ det (e.toMatrix v))
-      (fun v i x y ↦ by
-        simp only [e.toMatrix_update, map_add, Finsupp.coe_add, det_updateCol_add])
+      (fun v i x y ↦ by simp [e.toMatrix_update, det_updateCol_add])
       (fun u i c x ↦ by
         simp only [e.toMatrix_update, smul_eq_mul, map_smul]
         apply det_updateCol_smul)
