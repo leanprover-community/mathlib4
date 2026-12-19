@@ -143,42 +143,23 @@ variable {N} in
 the `gammaSet N r a` over `r` coprime to `N`. -/
 def gammaSetCoprimeSigmaEquiv : {v : Fin 2 → ℤ | (↑) ∘ v = a ∧ (finGcdMap v).gcd N = 1} ≃
     Σ r : {r : ℕ // r.Coprime N}, gammaSet N r a where
-  toFun v := ⟨⟨finGcdMap v.1, v.2.2⟩, v.1, v.2.1, rfl⟩
-  invFun p := ⟨p.2.1, p.2.2.1, by simp [p.2.2.2, p.1.2]⟩
-  left_inv v := rfl
-  right_inv p := Sigma.subtype_ext (Subtype.ext p.2.2.2) rfl
+  toFun v := ⟨⟨finGcdMap v, v.property.2⟩, v, v.property.1, rfl⟩
+  invFun p := ⟨p.2, p.2.property.1, by simp [p.2.property.2, p.1.property]⟩
+  left_inv _ := rfl
+  right_inv p := Sigma.subtype_ext (Subtype.ext p.2.property.2) rfl
 
-/-- For `r ≠ 0` coprime to `N`, dividing by `r` maps `gammaSet N r a` bijectively onto the set
-of coprime vectors congruent to `r⁻¹ • a` mod `N`. -/
-lemma bijOn_divIntMap_gammaSet [NeZero r] (a) (h : r.Coprime N) :
-    Set.BijOn (divIntMap r) (gammaSet N r a)
-      (gammaSet N 1 ((ZMod.unitOfCoprime r h)⁻¹ • a)) := by
-  refine ⟨fun v hv ↦ ⟨?_, Int.isCoprime_iff_gcd_eq_one.mp (finGcdMap_div v hv.2)⟩, ?_, ?_⟩
-  · funext i
-    have h1 : (r : ZMod N) * ((divIntMap r v) i : ℤ) = a i := by
-      have h2 : (((r • divIntMap r v) i : ℤ) : ZMod N) = a i := by
-        rw [← gammaSet_eq_gcd_mul_divIntMap ((gammaSet_one_mem_iff r v).mpr hv.2)]
-        exact congr_fun hv.1 i
-      rw [← h2, Pi.smul_apply, nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
-    simp only [Function.comp_apply, Pi.smul_apply, Units.smul_def, smul_eq_mul]
-    rw [Units.eq_inv_mul_iff_mul_eq, ZMod.coe_unitOfCoprime]
-    exact h1
-  · intro x hx y hy hxy
-    ext i
-    exact (Int.ediv_left_inj (gammaSet_div_gcd ((gammaSet_one_mem_iff r x).mpr hx.2) i)
-      (gammaSet_div_gcd ((gammaSet_one_mem_iff r y).mpr hy.2) i)).mp (congr_fun hxy i)
-  · intro w hw
-    use r • w
-    constructor
-    · constructor
-      · funext i
-        have := congr_fun hw.1 i
-        simp only [Function.comp_apply, Pi.smul_apply, Units.smul_def, smul_eq_mul] at this ⊢
-        rw [Int.nsmul_eq_mul, Int.cast_mul,Int.cast_natCast, this, ← ZMod.coe_unitOfCoprime r h,
-          ← mul_assoc, Units.mul_inv, one_mul]
-      · simpa [finGcdMap] using finGcdMap_smul r hw.2
-    · ext i
-      simpa using Int.mul_ediv_cancel_left _ (mod_cast NeZero.ne r)
+variable {N r} in
+lemma bijOn_divIntMap_gammaSet [NeZero r] (h : r.Coprime N) :
+    Set.BijOn (divIntMap r) (gammaSet N r a) (gammaSet N 1 ((ZMod.unitOfCoprime r h)⁻¹ • a)) := by
+  have key (w : Fin 2 → ℤ) :
+      ((↑) ∘ (r • w) : Fin 2 → ZMod N) = ZMod.unitOfCoprime r h • ((↑) ∘ w) := by
+    ext; simp [Units.smul_def]
+  have hr {v} (hv : v ∈ gammaSet N r a) : r • divIntMap r v = v :=
+    (gammaSet_eq_gcd_mul_divIntMap ((gammaSet_one_mem_iff r v).mpr hv.2)).symm
+  refine InvOn.bijOn (f' := (r • ·)) ⟨fun _ ↦ hr, fun w _ ↦ by ext; simp [NeZero.ne r]⟩
+    (fun v hv ↦ ⟨?_, Int.isCoprime_iff_gcd_eq_one.mp (finGcdMap_div v hv.2)⟩)
+    fun w hw ↦ ⟨by rw [key, hw.1, smul_inv_smul], by simpa [finGcdMap] using finGcdMap_smul r hw.2⟩
+  rw [eq_inv_smul_iff, ← key, hr hv, hv.1]
 
 end gammaSet_def
 
@@ -225,7 +206,6 @@ section eisSummand
 /-- The function on `(Fin 2 → ℤ)` whose sum defines an Eisenstein series. -/
 def eisSummand (k : ℤ) (v : Fin 2 → ℤ) (z : ℍ) : ℂ := (v 0 * z + v 1) ^ (-k)
 
-/-- How the `eisSummand` function changes under scalar multiplication of the vector. -/
 lemma eisSummand_smul (k c : ℤ) (v : Fin 2 → ℤ) (z : ℍ) :
     eisSummand k (c • v) z = (c : ℂ) ^ (-k) * eisSummand k v z := by
   simp only [eisSummand, Pi.smul_apply, smul_eq_mul, Int.cast_mul, ← mul_zpow]
