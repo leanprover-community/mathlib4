@@ -13,7 +13,6 @@ public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.RingTheory.SimpleModule.Basic
 
@@ -497,20 +496,88 @@ end Field
 /-! ### Lemmas about transpose and conjugate transpose
 
 This section contains lemmas about the rank of `Matrix.transpose` and `Matrix.conjTranspose`.
-
-Unfortunately the proofs are essentially duplicated between the two; `ℚ` is a linearly-ordered ring
-but can't be a star-ordered ring, while `ℂ` is star-ordered (with `open ComplexOrder`) but
-not linearly ordered. For now we don't prove the transpose case for `ℂ`.
-
-TODO: the lemmas `Matrix.rank_transpose` and `Matrix.rank_conjTranspose` current follow a short
-proof that is a simple consequence of `Matrix.rank_transpose_mul_self` and
-`Matrix.rank_conjTranspose_mul_self`. This proof pulls in unnecessary assumptions on `R`, and should
-be replaced with a proof that uses Gaussian reduction or argues via linear combinations.
 -/
+
+private lemma eRank_transpose_map_le {S F : Type*} [DivisionRing R] [Semiring S]
+    [StrongRankCondition S] [FunLike F R S] [AddMonoidHomClass F R S]
+    (A : Matrix m n R) (e : F) (he : ∀ x y, e (x * y) = e y * e x) :
+    (Aᵀ.map e).eRank ≤ A.eRank := by
+  obtain h | h := le_or_gt ℵ₀ A.cRank
+  · exact le_top.trans_eq (toENat_eq_top.mpr h).symm
+  let V : Submodule R (m → R) := span R (range A.col)
+  let : Module.Finite R V := Module.rank_lt_aleph0_iff.mp h
+  let b : Basis (Fin (finrank R V)) R V := Module.finBasis R V
+  let v (j : n) : V := ⟨A.col j, subset_span (mem_range_self j)⟩
+  let w (k : Fin (finrank R V)) (j : n) := e (b.repr (v j) k)
+  have hle : span S (range (Aᵀ.map e).col) ≤ span S (range w) := by
+    apply span_le.mpr
+    apply range_subset_iff.mpr
+    intro i
+    rw [transpose_map, col_transpose, row_map]
+    apply (mem_span_range_iff_exists_fun S).mpr
+    use fun k ↦ e ((b k).val i)
+    ext j
+    rw [Finset.sum_apply, Function.comp_apply, row_apply, ←col_apply A]
+    conv =>
+      lhs; arg 2; intro c
+      rw [Pi.smul_apply, smul_eq_mul, ← he, ← smul_eq_mul, ← Pi.smul_apply, ← Submodule.coe_smul]
+    rw [← map_sum]
+    congr 1
+    rw [← Finset.sum_apply, ← Submodule.coe_sum, b.sum_repr (v j)]
+  calc
+    (Aᵀ.map e).eRank ≤ (Module.rank S (span S (range w))).toENat :=
+      toENat.monotone' (Submodule.rank_mono hle)
+    _ ≤ (#(range w)).toENat := toENat.monotone' (rank_span_le _)
+    _ ≤ (#(Fin (finrank R V))).toENat := by
+      simpa only [toENat_lift] using
+        (show Monotone toENat from toENat.monotone') (Cardinal.mk_range_le_lift (f := w))
+    _ = (Module.rank R V).toENat := by simp only [mk_fin, ← Module.finrank_eq_rank, toENat_nat]
+    _ = A.eRank := rfl
+
+@[simp]
+theorem eRank_transpose_map_op [DivisionRing R] (A : Matrix m n R) :
+    (Aᵀ.map MulOpposite.op).eRank = A.eRank :=
+  le_antisymm (eRank_transpose_map_le A MulOpposite.opAddEquiv (fun _ _ ↦ rfl))
+    (eRank_transpose_map_le (Aᵀ.map MulOpposite.op) MulOpposite.opAddEquiv.symm
+      (fun _ _ ↦ rfl))
+
+@[simp]
+theorem rank_transpose_map_op [DivisionRing R] (A : Matrix m n R) :
+    (Aᵀ.map MulOpposite.op).rank = A.rank := by
+  rw [← eRank_toNat_eq_rank, eRank_transpose_map_op]; rfl
+
+@[simp]
+theorem eRank_transpose [Field R] (A : Matrix m n R) : Aᵀ.eRank = A.eRank :=
+  le_antisymm (eRank_transpose_map_le A (AddMonoidHom.id R) mul_comm)
+    (eRank_transpose_map_le Aᵀ (AddMonoidHom.id R) mul_comm)
+
+@[simp]
+theorem rank_transpose [Field R] (A : Matrix m n R) : Aᵀ.rank = A.rank := by
+  rw [← eRank_toNat_eq_rank, eRank_transpose]; rfl
 
 section StarOrderedField
 
-variable [Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+@[simp]
+theorem eRank_map_star [CommSemiring R] [StarRing R] (A : Matrix m n R) :
+    (A.map star).eRank = A.eRank := by
+  let e := (starLinearEquiv R).submoduleMap (span R (range A.col))
+  have h := rank_eq_of_equiv_equiv (starRingEnd R) e.toAddEquiv
+    star_involutive.bijective e.map_smulₛₗ
+  rw [map_span, ← Set.range_comp] at h
+  exact congrArg Cardinal.toENat h.symm
+
+variable [Field R] [StarRing R]
+
+@[simp]
+theorem eRank_conjTranspose (A : Matrix m n R) : Aᴴ.eRank = A.eRank := by
+  unfold Matrix.conjTranspose
+  rw [eRank_map_star, eRank_transpose]
+
+@[simp]
+theorem rank_conjTranspose (A : Matrix m n R) : Aᴴ.rank = A.rank := by
+  rw [← eRank_toNat_eq_rank, ← eRank_toNat_eq_rank, eRank_conjTranspose]
+
+variable [PartialOrder R] [StarOrderedRing R]
 
 theorem ker_mulVecLin_conjTranspose_mul_self [Fintype n] [Fintype m] (A : Matrix m n R) :
     LinearMap.ker (Aᴴ * A).mulVecLin = LinearMap.ker (mulVecLin A) := by
@@ -526,17 +593,6 @@ theorem rank_conjTranspose_mul_self [Fintype m] [Finite n] (A : Matrix m n R) :
     finrank R { x // x ∈ LinearMap.ker (mulVecLin (Aᴴ * A)) }
   · rw [ker_mulVecLin_conjTranspose_mul_self]
   · simp only [LinearMap.finrank_range_add_finrank_ker]
-
--- this follows the proof here https://math.stackexchange.com/a/81903/1896
-/-- TODO: prove this in greater generality. -/
-@[simp]
-theorem rank_conjTranspose [Finite m] [Finite n] (A : Matrix m n R) : Aᴴ.rank = A.rank :=
-  have := Fintype.ofFinite m
-  have := Fintype.ofFinite n
-  le_antisymm
-    (((rank_conjTranspose_mul_self _).symm.trans_le <| rank_mul_le_left _ _).trans_eq <|
-      congr_arg _ <| conjTranspose_conjTranspose _)
-    ((rank_conjTranspose_mul_self _).symm.trans_le <| rank_mul_le_left _ _)
 
 @[simp]
 theorem rank_self_mul_conjTranspose [Finite m] [Fintype n] (A : Matrix m n R) :
@@ -572,21 +628,12 @@ theorem rank_transpose_mul_self [Finite n] (A : Matrix m n R) : (Aᵀ * A).rank 
 end LinearOrderedField
 
 @[simp]
-theorem rank_transpose [Field R] [Finite m] [Finite n] (A : Matrix m n R) : Aᵀ.rank = A.rank := by
-  have := Fintype.ofFinite m
-  have := Fintype.ofFinite n
-  classical
-  rw [Aᵀ.rank_eq_finrank_range_toLin (Pi.basisFun R n).dualBasis (Pi.basisFun R m).dualBasis,
-    toLin_transpose, ← LinearMap.dualMap_def, LinearMap.finrank_range_dualMap_eq_finrank_range,
-    toLin_eq_toLin', toLin'_apply', ← finrank_range_mulVecLin]
-
-@[simp]
 theorem rank_self_mul_transpose [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Finite m]
     [Fintype n] (A : Matrix m n R) : (A * Aᵀ).rank = A.rank := by
   simpa only [rank_transpose, transpose_transpose] using rank_transpose_mul_self Aᵀ
 
 /-- The rank of a matrix is the rank of the space spanned by its rows. -/
-theorem finrank_span_range_row [Field R] [Finite m] [Finite n] (A : Matrix m n R) :
+theorem finrank_span_range_row [Field R] [Finite m] (A : Matrix m n R) :
     finrank R (Submodule.span R (Set.range A.row)) = A.rank := by
   cases nonempty_fintype m
   rw [← rank_transpose, ← finrank_span_range_col, col_transpose]
@@ -596,7 +643,7 @@ theorem rank_eq_finrank_span_row [Field R] [Finite m] [Finite n] (A : Matrix m n
     A.rank = finrank R (Submodule.span R (Set.range A.row)) :=
   A.finrank_span_range_row.symm
 
-theorem _root_.LinearIndependent.rank_matrix [Field R] [Fintype m] [Finite n]
+theorem _root_.LinearIndependent.rank_matrix [Field R] [Fintype m]
     {M : Matrix m n R} (h : LinearIndependent R M.row) : M.rank = Fintype.card m := by
   rw [← finrank_span_range_row, linearIndependent_iff_card_eq_finrank_span.mp h, Set.finrank]
 
