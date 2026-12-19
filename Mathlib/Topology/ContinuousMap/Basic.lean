@@ -24,7 +24,7 @@ open Function Topology
 section ContinuousMapClass
 
 variable {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [FunLike F X Y]
-variable [ContinuousMapClass F X Y]
+variable [ContinuousMapClass F]
 
 theorem map_continuousAt (f : F) (a : X) : ContinuousAt f a :=
   (map_continuous f).continuousAt
@@ -519,7 +519,7 @@ namespace Homeomorph
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 variable (f : X ≃ₜ Y) (g : Y ≃ₜ Z)
 
-instance instContinuousMapClass : ContinuousMapClass (X ≃ₜ Y) X Y where
+instance instContinuousMapClass : ContinuousMapClass (X ≃ₜ Y) where
   map_continuous f := f.continuous_toFun
 
 @[simp]
