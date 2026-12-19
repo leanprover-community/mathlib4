@@ -3,39 +3,43 @@ Copyright (c) 2025 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Sign.Defs
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Basic.Sign.Defs
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Tactic.Linarith
 
 /-!
 # IMO 1997 Q3
 
-Let $x_1, x_2, \dots, x_n$ be real numbers satisfying the conditions
-$|x_1 + x_2 + \cdots + x_n| = 1$ and $|x_i| ≤ \frac{n+1}2$ for $i = 1, 2, \dots, n$.
-Show that there exists a permutation $y_1, y_2, \dots, y_n$ of $x_1, x_2, \dots, x_n$ such that
-$|y_1 + 2y_2 + \cdots + ny_n| ≤ \frac{n+1}2$.
+Let $`x_1, x_2, \dots, x_n` be real numbers satisfying the conditions
+$`|x_1 + x_2 + \cdots + x_n| = 1` and $`|x_i| ≤ \frac{n+1}2` for $`i = 1, 2, \dots, n`.
+Show that there exists a permutation $`y_1, y_2, \dots, y_n` of $`x_1, x_2, \dots, x_n` such that
+$`|y_1 + 2y_2 + \cdots + ny_n| ≤ \frac{n+1}2`.
 
 ## Solution
 
-For a permutation $π$ let $S(π) = \sum_{i=1}^n i x_{π(i)}$. We wish to show that there exists $π$
-with $|S(π)| ≤ \frac{n+1}2$.
+For a permutation `π` let $`S(π) = \sum_{i=1}^n i x_{π(i)}`. We wish to show that there exists `π`
+with $`|S(π)| ≤ \frac{n+1}2`.
 
-Suppose the contrary, that all permutations satisfy $\frac{n+1}2 < |S(π)|$. Then we note that for
-two permutations $π, π'$ differing by a swap of adjacent elements, say $x_k$ and $x_{k+1}$,
-$|S(π) - S(π')| = |x_k - x_{k+1}| ≤ n + 1$. This being the size of the interval
-$[-\frac{n+1}/2, \frac{n+1}/2]$ forbidden to the $|S(π)|$, $S(π)$ and $S(π')$ must be on the
+Suppose the contrary, that all permutations satisfy $`\frac{n+1}2 < |S(π)|`. Then we note that for
+two permutations `π, π'` differing by a swap of adjacent elements, say $`x_k` and $`x_{k+1}`,
+$`|S(π) - S(π')| = |x_k - x_{k+1}| ≤ n + 1`. This being the size of the interval
+$`[-\frac{n+1}/2, \frac{n+1}/2]` forbidden to the `|S(π)|`, `S(π)` and `S(π')` must be on the
 same side of said interval, i.e. they have the same sign.
-By induction all the $S(\pi)$ have the same sign.
+By induction all the $`S(\pi)` have the same sign.
 
-But now consider the identity permutation $1$ and the reverse permutation $R$. We have
-$|S(1) + S(R)| = |(1 + n)x_1 + \cdots + (n + 1)x_n| = (n + 1)|x_1 + \cdots + x_n| = n + 1$.
-Since $S(1)$ and $S(R)$ have the same sign yet are strictly larger than $\frac{n+1}2$ in
-absolute value, $|S(1) + S(R)| > n + 1$, which yields a contradiction. Therefore the initial
-assumption that all permutations satisfy $\frac{n+1}2 < |S(π)|$ must be false; the result follows.
+But now consider the identity permutation `1` and the reverse permutation `R`. We have
+$`|S(1) + S(R)| = |(1 + n)x_1 + \cdots + (n + 1)x_n| = (n + 1)|x_1 + \cdots + x_n| = n + 1`.
+Since `S(1)` and `S(R)` have the same sign yet are strictly larger than $`\frac{n+1}2` in
+absolute value, `|S(1) + S(R)| > n + 1`, which yields a contradiction. Therefore the initial
+assumption that all permutations satisfy $`\frac{n+1}2 < |S(π)|` must be false; the result follows.
 -/
+
+@[expose] public section
 
 namespace Imo1997Q3
 
@@ -43,25 +47,19 @@ open Equiv Fin Finset SignType
 
 variable {n : ℕ}
 
-/-- The sum $x_1 + 2x_2 + \cdots + nx_n$ mentioned in the problem. -/
+/-- The sum $`x_1 + 2x_2 + \cdots + nx_n` mentioned in the problem. -/
 def S (x : Fin n → ℝ) (p : Perm (Fin n)) : ℝ :=
   ∑ i, (i + 1) * x (p i)
 
 lemma sign_eq_of_abs_sub_le {a b c : ℝ} (ha : c / 2 < |a|) (hb : c / 2 < |b|) (hc : 0 < c)
     (hs : |a - b| ≤ c) : sign a = sign b := by
-  rcases lt_trichotomy 0 a with ha' | rfl | ha' <;>
-  rcases lt_trichotomy 0 b with hb' | rfl | hb' <;>
-  simp_all [abs_of_pos, abs_of_neg, abs_le] <;> linarith
+  obtain ha' | rfl | ha' := lt_trichotomy 0 a <;> obtain hb' | rfl | hb' := lt_trichotomy 0 b <;>
+  simp_all <;> grind
 
-set_option linter.flexible false in
 lemma lt_abs_add_of_sign_eq {a b c : ℝ} (ha : c / 2 < |a|) (hb : c / 2 < |b|) (hc : 0 < c)
     (hs : sign a = sign b) : c < |a + b| := by
-  rcases lt_trichotomy 0 a with ha' | rfl | ha' <;>
-  rcases lt_trichotomy 0 b with hb' | rfl | hb' <;>
-  simp_all [abs_of_pos, abs_of_neg, lt_abs]
-  · left; linarith
-  · linarith
-  · right; linarith
+  obtain ha' | rfl | ha' := lt_trichotomy 0 a <;> obtain hb' | rfl | hb' := lt_trichotomy 0 b <;>
+  simp_all <;> grind
 
 /-- For fixed nonempty `x`, assuming the opposite of what is to be proven,
 the signs of `S x p` are all the same. -/

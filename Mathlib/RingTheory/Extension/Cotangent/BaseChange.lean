@@ -5,10 +5,11 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.CotangentBaseChange
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
-public import Mathlib.Algebra.FiveLemma
-public import Mathlib.RingTheory.Kaehler.TensorProduct
+public import Mathlib.RingTheory.Ideal.CotangentBaseChange
+
+import Mathlib.Algebra.FiveLemma
+import Mathlib.RingTheory.Kaehler.TensorProduct
 
 /-!
 # Base change for the naive cotangent complex
@@ -18,14 +19,13 @@ commute with base change.
 
 ## Main results
 
-- `Algebra.Extension.tensorCotangentSpace`: If `T` is an `R`-algebra, there is a `T`-linear
+* `Algebra.Extension.tensorCotangentSpace`: If `T` is an `R`-algebra, there is a `T`-linear
   isomorphism `T ⊗[R] P.CotangentSpace ≃ₗ[T] (P.baseChange).CotangentSpace`.
-- `Algebra.Extension.tensorCotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
+* `Algebra.Extension.tensorCotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
   isomorphism `T ⊗[R] P.Cotangent ≃ₗ[T] (P.baseChange).Cotangent`.
-- `Algebra.Extension.tensorH1CotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
+* `Algebra.Extension.tensorH1CotangentOfFlat`: If `T` is flat over `R`, there is a `T`-linear
   isomorphism `T ⊗[R] P.H1Cotangent ≃ₗ[T] (P.baseChange).H1Cotangent`.
-- `Algebra.tensorH1CotangentOfFlat`: Flat base change commutes with `H1Cotangent`.
-
+* `Algebra.tensorH1CotangentOfFlat`: Flat base change commutes with `H1Cotangent`.
 -/
 
 public section
@@ -96,7 +96,6 @@ lemma tensorCotangentSpace_tmul (t : T) (x : P.CotangentSpace) :
     P.tensorCotangentSpace T (t ⊗ₜ x) = t • CotangentSpace.map (P.toBaseChange T) x := by
   dsimp only [CotangentSpace] at x
   induction x with
-  | zero => rw [tmul_zero, LinearEquiv.map_zero, LinearMap.map_zero, smul_zero]
   | add x y hx hy => rw [tmul_add, LinearEquiv.map_add, LinearMap.map_add, smul_add, hx, hy]
   | tmul s y =>
   simp [tensorCotangentSpace_tmul_tmul, CotangentSpace.map_tmul_eq_tmul_map,
@@ -205,7 +204,6 @@ noncomputable def tensorH1CotangentOfFlat (T : Type*) [CommRing T] [Algebra R T]
       ((Generators.self R S).baseChangeToBaseChange T)).restrictScalars T ≪≫ₗ
     ((Generators.self R S).baseChange (T := T)).equivH1Cotangent.restrictScalars T
 
-set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] TensorProduct.rightAlgebra in
 lemma tensorH1CotangentOfFlat_tmul (T : Type*) [CommRing T] [Algebra R T] [Module.Flat R T]
     (t : T) (x : H1Cotangent R S) :

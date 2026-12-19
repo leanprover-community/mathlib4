@@ -6,7 +6,8 @@ Authors: Etienne Marion
 module
 
 public import Mathlib.Topology.MetricSpace.Gluing
-public import Mathlib.Topology.Metrizable.Uniformity
+
+import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
 # Completely (pseudo)metrizable spaces
@@ -25,13 +26,12 @@ hypothesis is not needed and the right assumption is then `IsCompletelyMetrizabl
   there exists a pseudometric space structure compatible with the topology which makes the space
   complete. To endow such a space with a compatible distance, use
   `letI := upgradeIsCompletelyPseudoMetrizable X`.
-
 * `IsCompletelyMetrizableSpace X`: A topological space is completely metrizable if
   there exists a metric space structure compatible with the topology which makes the space
   complete. To endow such a space with a compatible distance, use
   `letI := upgradeIsCompletelyMetrizable X`.
 
-## Implementation note
+## Implementation notes
 
 Given a `IsCompletely(Pseudo)MetrizableSpace X` instance, one may want to endow `X` with a complete
 (pseudo)metric. This can be done by writing `letI := upgradeIsCompletely(Pseudo)Metrizable X`,
@@ -41,7 +41,7 @@ is a convenience class and no instance should be registered for it.
 
 @[expose] public section
 
-open Filter Function Set Topology
+open Filter Set Topology
 
 variable {X Y : Type*}
 
@@ -55,9 +55,13 @@ class IsCompletelyPseudoMetrizableSpace (X : Type*) [t : TopologicalSpace X] : P
   complete : ∃ m : PseudoMetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
     @CompleteSpace X m.toUniformSpace
 
-instance (priority := 100) _root_.PseudoMetricSpace.toIsCompletelPseudoMetrizableSpace
+instance (priority := 100) _root_.PseudoMetricSpace.toIsCompletelyPseudoMetrizableSpace
     [PseudoMetricSpace X] [CompleteSpace X] : IsCompletelyPseudoMetrizableSpace X :=
   ⟨⟨‹_›, rfl, ‹_›⟩⟩
+
+@[deprecated (since := "2026-09-17")]
+alias _root_.PseudoMetricSpace.toIsCompletelPseudoMetrizableSpace :=
+  _root_.PseudoMetricSpace.toIsCompletelyPseudoMetrizableSpace
 
 /-- A convenience class, for a completely pseudometrizable space endowed with a complete
 pseudometric. No instance of this class should be registered: It should be used as
@@ -82,7 +86,7 @@ noncomputable def completelyPseudoMetrizableMetric (X : Type*) [TopologicalSpace
 theorem complete_completelyPseudoMetrizableMetric (X : Type*) [ht : TopologicalSpace X]
     [h : IsCompletelyPseudoMetrizableSpace X] :
     @CompleteSpace X (completelyPseudoMetrizableMetric X).toUniformSpace := by
-  convert! h.complete.choose_spec.2
+  convert h.complete.choose_spec.2
   exact PseudoMetricSpace.replaceTopology_eq _ _
 
 /-- This definition endows a completely pseudometrizable space with a complete pseudometric.
@@ -100,7 +104,7 @@ namespace IsCompletelyPseudoMetrizableSpace
 /-- Note: the priority is set to 90 to ensure that this instance is only applied after
 `PseudoEMetricSpace.pseudoMetrizableSpace`. This prevents unnecessary attempts to infer
 completeness. -/
-instance (priority := 90) PseudoMetrizableSpace [TopologicalSpace X]
+instance (priority := 90) [TopologicalSpace X]
     [IsCompletelyPseudoMetrizableSpace X] : PseudoMetrizableSpace X := by
   let := upgradeIsCompletelyPseudoMetrizable X
   infer_instance
@@ -151,6 +155,7 @@ end IsCompletelyPseudoMetrizableSpace
 compatible with the topology which makes the space complete.
 To endow such a space with a compatible distance, use
 `letI := upgradeIsCompletelyMetrizable X`. -/
+@[pibase topology P000055]
 class IsCompletelyMetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop where
   complete : ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
     @CompleteSpace X m.toUniformSpace
@@ -195,7 +200,7 @@ noncomputable def completelyMetrizableMetric (X : Type*) [TopologicalSpace X]
 theorem complete_completelyMetrizableMetric (X : Type*) [ht : TopologicalSpace X]
     [h : IsCompletelyMetrizableSpace X] :
     @CompleteSpace X (completelyMetrizableMetric X).toUniformSpace := by
-  convert! h.complete.choose_spec.2
+  convert h.complete.choose_spec.2
   exact MetricSpace.replaceTopology_eq _ _
 
 /-- This definition endows a completely metrizable space with a complete metric. Use it as:
@@ -211,7 +216,7 @@ namespace IsCompletelyMetrizableSpace
 
 /-- Note: the priority is set to 90 to ensure that this instance is only applied after
 `EMetricSpace.metrizableSpace`. This prevents unnecessary attempts to infer completeness. -/
-instance (priority := 90) MetrizableSpace [TopologicalSpace X] [IsCompletelyMetrizableSpace X] :
+instance (priority := 90) [TopologicalSpace X] [IsCompletelyMetrizableSpace X] :
     MetrizableSpace X := by
   let := upgradeIsCompletelyMetrizable X
   infer_instance
@@ -271,9 +276,9 @@ instance (priority := 50) discrete [TopologicalSpace X] [DiscreteTopology X] :
         by_cases x = y <;> by_cases x = z <;> by_cases y = z <;> simp_all
       eq_of_dist_eq_zero := by simp }
   refine ⟨m, ?_, ?_⟩
-  · rw [DiscreteTopology.eq_bot (α := X)]
+  · rw [DiscreteTopology.eq_bot (X := X)]
     refine eq_bot_of_singletons_open fun x ↦ ?_
-    convert! @Metric.isOpen_ball _ _ x 1
+    convert @Metric.isOpen_ball _ _ x 1
     refine subset_antisymm (singleton_subset_iff.2 (Metric.mem_ball_self (by simp)))
       fun y hy ↦ ?_
     simp only [Metric.mem_ball, mem_singleton_iff] at *

@@ -7,9 +7,9 @@ module
 
 public meta import Mathlib.Tactic.Determinant.Bird.Meta
 public meta import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Determinant.Bird.Meta
 
 /-!
-
 # Certificate-chain evaluator for `BirdDet.birdDet`
 
 This file contains an evaluator that computes the ring tactic normal form of
@@ -63,17 +63,17 @@ improve performance.
 
 ## Main definitions
 
-- `certEntry` certifies `BirdDet.get`.
-- `certSumFromStop` and `certSumFromStep` certify `BirdDet.sumFrom_stop` and
+* `certEntry` certifies `BirdDet.get`.
+* `certSumFromStop` and `certSumFromStep` certify `BirdDet.sumFrom_stop` and
   `BirdDet.sumFrom_step`.
-- `certIterStepEntry` certifies entries of
+* `certIterStepEntry` certifies entries of
   `(BirdDet.stepEntry n A)^[t] (BirdDet.get n A)`.
-- `certBirdDet` certifies `BirdDet.birdDet_zero` and `BirdDet.birdDet_eq`.
+* `certBirdDet` certifies `BirdDet.birdDet_zero` and `BirdDet.birdDet_eq`.
 -/
 
 public meta section
 
-open Lean Meta Qq
+open Lean Qq
 open Mathlib.Tactic.Ring
 
 variable {u : Level} {α : Q(Type u)} {rα : Q(CommRing $α)}
@@ -133,7 +133,8 @@ def val (c : Cert rα) : CertVal rα c.norm :=
 def proof (c : Cert rα) : Q($c.subject = $c.norm) :=
   c.result.proof
 
-/-- Prepend an equality to an existing normalized certificate.
+/--
+Prepend an equality to an existing normalized certificate.
 
 Given `c.proof : s.subject = c.norm` and `h : lhs = s.subject` return a
 certificate with `proof : lhs = c.norm`.
@@ -235,13 +236,16 @@ def certEntry (i j : ℕ) : CertM rα (Cert rα) := do
   let idx := dim * i + j
   let entry := arrayEntries.getD idx q(0)
   let ce ← certEval entry
-  have : $lhs =Q $entry := ⟨⟩
-  let h : Q($lhs = $entry) := q(rfl)
-  let cert := ce.chainProof h
+  let getD : Q($α) := q(Array.getD $A ($dimLit * $i + $j) 0)
+  let hGet : Q($lhs = $getD) := q(BirdDet.get_eq $dimLit $A $i $j)
+  have : $getD =Q $entry := ⟨⟩
+  let hGetD : Q($getD = $entry) := q(rfl)
+  let cert := ce.chainProof q(Eq.trans $hGet $hGetD)
   modify fun s => {s with entryCache := s.entryCache.insert (i, j) cert}
   return cert
 
-/-- Certify the stop branch of `BirdDet.sumFrom`.
+/--
+Certify the stop branch of `BirdDet.sumFrom`.
 
 This corresponds to the `else 0` branch of:
 
@@ -259,7 +263,8 @@ def certSumFromStop (lo : ℕ) (f : Q(ℕ → $α)) : CertM rα (Cert rα) := do
   let hNot : Q(¬ $lo < $dimLit) ← mkDecideProofQ q(¬ $lo < $dimLit)
   return zeroCertOfProof q(BirdDet.sumFrom_stop $dimLit $lo $f $hNot)
 
-/-- Certify the step branch of `BirdDet.sumFrom`.
+/--
+Certify the step branch of `BirdDet.sumFrom`.
 
 This corresponds to the `lo < n` branch of:
 
@@ -316,14 +321,15 @@ partial def certIterStepEntry (t i j : ℕ) : CertM rα (Cert rα) := do
       --   sumFrom n (i + 1) fun k => F_t i k * get n A k j
       let tailSumCert ← certTail t' i j (i + 1)
       let rhsCert ← certAdd diagProdCert tailSumCert
+      let hStep := q(BirdDet.stepEntry_eq $dimLit $A $(ctx.iterStepEntry t') $i $j)
+      let stepCert := rhsCert.chainProof hStep
       let hIter := q(Function.iterate_succ_apply'
         (BirdDet.stepEntry $dimLit $A) $t' (BirdDet.get $dimLit $A))
       let h := q(congrArg (fun F : ℕ → ℕ → $α ↦ F $i $j) $hIter)
-      pure (rhsCert.chainProof h)
+      pure (stepCert.chainProof h)
   modify fun s =>
     {s with iterStepEntryCache := s.iterStepEntryCache.insert (t, i, j) cert}
   return cert
-
 
 /-- Certify the diagonal tail sum in one `BirdDet.stepEntry` application:
 
@@ -351,7 +357,8 @@ partial def certDiag (t lo : ℕ) : CertM rα (Cert rα) := do
   modify fun s => {s with diagCache := s.diagCache.insert (t, lo) cert}
   return cert
 
-/-- Certify the upper-tail sum in one `BirdDet.stepEntry` application:
+/--
+Certify the upper-tail sum in one `BirdDet.stepEntry` application:
 
 ```
 sumFrom n (i + 1) fun k => (stepEntry n A)^[t] F i k * get n A k j

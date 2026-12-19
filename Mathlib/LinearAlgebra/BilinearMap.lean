@@ -6,7 +6,6 @@ Authors: Kenny Lau, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
-public import Mathlib.Algebra.Module.Torsion.Free
 
 /-!
 # Basics on bilinear maps
@@ -99,7 +98,7 @@ theorem ext₂ {f g : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P} (H : ∀ m 
   LinearMap.ext fun m => LinearMap.ext fun n => H m n
 
 theorem congr_fun₂ {f g : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P} (h : f = g) (x y) : f x y = g x y :=
-  LinearMap.congr_fun (LinearMap.congr_fun h x) y
+  congr($h x y)
 
 theorem ext_iff₂ {f g : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P} : f = g ↔ ∀ m n, f m n = g m n :=
   ⟨congr_fun₂, ext₂⟩
@@ -113,10 +112,10 @@ attribute [local instance] SMulCommClass.symm
 def flip (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) : N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P :=
   mk₂'ₛₗ σ₁₂ ρ₁₂ (fun n m => f m n) (fun _ _ m => (f m).map_add _ _)
     (fun _ _ m => (f m).map_smulₛₗ _ _)
-    (fun n m₁ m₂ => by simp only [map_add, add_apply])
+    (fun n m₁ m₂ => by simp only [map_add, LinearMap.add_apply])
     -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 changed `map_smulₛₗ` into `map_smulₛₗ _`.
     -- It looks like we now run out of assignable metavariables.
-    (fun c n m => by simp only [map_smulₛₗ _, smul_apply])
+    (fun c n m => by simp)
 
 @[simp]
 theorem flip_apply (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (m : M) (n : N) : flip f n m = f m n := rfl
@@ -147,7 +146,6 @@ variable {P σ₂₃ R₅}
 @[simp]
 theorem lcompₛₗ_apply (f : M →ₛₗ[σ₁₂] N) (g : N →ₛₗ[σ₂₃] P) (x : M) :
     lcompₛₗ R₅ P σ₂₃ f g x = g (f x) := rfl
-
 
 /-- Composing a linear map `Q → N` and a bilinear map `M → N → P` to
 form a bilinear map `M → Q → P`. -/
@@ -231,9 +229,10 @@ theorem map_sum₂ {ι : Type*} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂]
 /-- Restricting a bilinear map in the second entry -/
 def domRestrict₂ (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (q : Submodule S N) : M →ₛₗ[ρ₁₂] q →ₛₗ[σ₁₂] P where
   toFun m := (f m).domRestrict q
-  map_add' m₁ m₂ := LinearMap.ext fun _ => by simp only [map_add, domRestrict_apply, add_apply]
+  map_add' m₁ m₂ := LinearMap.ext fun _ => by simp only [map_add, domRestrict_apply,
+    LinearMap.add_apply]
   map_smul' c m :=
-    LinearMap.ext fun _ => by simp only [f.map_smulₛₗ, domRestrict_apply, smul_apply]
+    LinearMap.ext fun _ => by simp
 
 theorem domRestrict₂_apply (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (q : Submodule S N) (x : M) (y : q) :
     f.domRestrict₂ q x y = f x y := rfl
@@ -311,9 +310,11 @@ variable {Tₗ Tₗ' : Type*} [AddCommMonoid Tₗ] [AddCommMonoid Tₗ'] [Module
 
 variable (R)
 
-/-- Create a bilinear map from a function that is linear in each component.
+/--
+Create a bilinear map from a function that is linear in each component.
 
-This is a shorthand for `mk₂'` for the common case when `R = S`. -/
+This is a shorthand for `mk₂'` for the common case when `R = S`.
+-/
 def mk₂ (f : M → Nₗ → Pₗ) (H1 : ∀ m₁ m₂ n, f (m₁ + m₂) n = f m₁ n + f m₂ n)
     (H2 : ∀ (c : R) (m n), f (c • m) n = c • f m n)
     (H3 : ∀ m n₁ n₂, f m (n₁ + n₂) = f m n₁ + f m n₂)
@@ -364,16 +365,18 @@ theorem compl₁₂_inj [SMulCommClass R₂ R₁ Pₗ]
     ext x y
     obtain ⟨x', rfl⟩ := hₗ x
     obtain ⟨y', rfl⟩ := hᵣ y
-    convert! LinearMap.congr_fun₂ h x' y' using 0
+    convert! congr($h x' y') using 0
   · -- B₁ = B₂ → B₁.comp l r = B₂.comp l r
     subst h; rfl
 
 omit [Module R M] in
-/-- Composing a linear map `P → Q` and a bilinear map `M → N → P` to
+/--
+Composing a linear map `P → Q` and a bilinear map `M → N → P` to
 form a bilinear map `M → N → Q`.
 
 See `LinearMap.compr₂ₛₗ` for a version of this which does not support towers of scalars but which
-does support semi-linear maps. -/
+does support semi-linear maps.
+-/
 def compr₂ [Module R A] [Module A M] [Module A Qₗ]
     [SMulCommClass R A Qₗ] [IsScalarTower R A Qₗ] [IsScalarTower R A Pₗ]
     (f : M →ₗ[A] Nₗ →ₗ[R] Pₗ) (g : Pₗ →ₗ[A] Qₗ) : M →ₗ[A] Nₗ →ₗ[R] Qₗ where
@@ -428,8 +431,8 @@ variable [CommSemiring R₂] [CommSemiring R₃] [CommSemiring R₄]
 variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q]
 variable [Module R M] [Module R₂ N] [Module R₃ P] [Module R₄ Q]
 variable {σ₁₂ : R →+* R₂} {σ₁₃ : R →+* R₃} {σ₁₄ : R →+* R₄} {σ₂₃ : R₂ →+* R₃}
-variable {σ₂₄ : R₂ →+* R₄} {σ₃₄ : R₃ →+* R₄} {σ₄₂ : R₄ →+* R₂} {σ₄₃ : R₄ →+* R₃}
-variable [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomCompTriple σ₄₂ σ₂₃ σ₄₃]
+variable {σ₂₄ : R₂ →+* R₄} {σ₃₄ : R₃ →+* R₄} {σ₄₃ : R₄ →+* R₃}
+variable [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
 variable [RingHomCompTriple σ₂₃ σ₃₄ σ₂₄] [RingHomCompTriple σ₁₃ σ₃₄ σ₁₄]
 variable [RingHomCompTriple σ₂₄ σ₄₃ σ₂₃]
 
@@ -453,11 +456,13 @@ theorem llcomp_apply (f : N →ₛₗ[σ₂₃] P) (g : M →ₛₗ[σ₁₂] N)
 theorem llcomp_apply' (f : N →ₛₗ[σ₂₃] P) (g : M →ₛₗ[σ₁₂] N) : llcomp _ M N P f g = f ∘ₛₗ g := rfl
 
 omit [Module R M] in
-/-- Composing a linear map `P →ₛₗ[σ₃₄] Q` and a bilinear map `M →ₛₗ[σ₁₃] N →ₛₗ[σ₂₃] P` to
+/--
+Composing a linear map `P →ₛₗ[σ₃₄] Q` and a bilinear map `M →ₛₗ[σ₁₃] N →ₛₗ[σ₂₃] P` to
 form a bilinear map `M →ₛₗ[σ₁₄] N →ₛₗ[σ₂₄] Q`.
 
 See `LinearMap.compr₂` for a version of this definition, which does not support semi-linear maps but
-which does support towers of scalars. -/
+which does support towers of scalars.
+-/
 def compr₂ₛₗ (f : M →ₛₗ[σ₁₃] N →ₛₗ[σ₂₃] P) (g : P →ₛₗ[σ₃₄] Q) : M →ₛₗ[σ₁₄] N →ₛₗ[σ₂₄] Q :=
   llcomp _ N P Q g ∘ₛₗ f
 
@@ -498,6 +503,15 @@ theorem bijective_compr₂ₛₗ_of_equiv [RingHomInvPair σ₃₄ σ₄₃] [Ri
   ⟨injective_compr₂ₛₗ_of_injective f g.toLinearMap hf.1 g.bijective.1,
   surjective_compr₂ₛₗ_of_equiv f g hf.2⟩
 
+/-- An auxiliary lemma for proving associativity, turning an equality in terms of bilinear maps into
+an equality of linear maps so that we can use `ext`. -/
+lemma assoc_iff (f : M →ₗ[R] M →ₗ[R] M) :
+    (∀ x y z, f (f x y) z = f x (f y z)) ↔
+      LinearMap.llcomp R M M (M →ₗ[R] M) f ∘ₗ f =
+        (LinearMap.llcomp R M (M →ₗ[R] M →ₗ[R] M) (M →ₗ[R] M →ₗ[R] M) LinearMap.lflip.toLinearMap <|
+          LinearMap.llcomp R M M (M →ₗ[R] M) f.flip ∘ₗ f).flip :=
+  ⟨fun h => by ext x y z; exact h x y z, fun h x y z => congr($h x y z)⟩
+
 end CommSemiringSemilinear
 
 variable (R M)
@@ -509,11 +523,11 @@ def lsmul : R →ₗ[R] M →ₗ[R] M :=
 
 variable {R}
 
-lemma lsmul_eq_distribSMultoLinearMap (r : R) :
+lemma lsmul_eq_distribSMulToLinearMap (r : R) :
     lsmul R M r = DistribSMul.toLinearMap R M r := rfl
 
-@[deprecated (since := "2026-01-07")]
-alias lsmul_eq_DistribMulAction_toLinearMap := lsmul_eq_distribSMultoLinearMap
+@[deprecated (since := "2026-09-17")]
+alias lsmul_eq_distribSMultoLinearMap := lsmul_eq_distribSMulToLinearMap
 
 variable {M}
 
@@ -526,6 +540,7 @@ protected abbrev BilinMap : Type _ := M →ₗ[R] M →ₗ[R] Nₗ
 
 variable (R M) in
 /-- For convenience, a shorthand for the type of bilinear forms from `M` to `R`. -/
+@[wikidata Q837924]
 protected abbrev BilinForm : Type _ := LinearMap.BilinMap R M R
 
 end CommSemiring
@@ -637,11 +652,13 @@ variable
   {G : Type*} [AddCommMonoid G] [Module R G]
 
 -- TODO Also make a semi-linear version.
-/-- Bundled statement of bilinearity for a function.
+/--
+Bundled statement of bilinearity for a function.
 
 The bundled type `E →ₗ[R] F →ₗ[R] G` should be preferred in cases where that can be used.
 `IsBilinearMap` can be useful to have `IsBilinearMap (myFunction ..)` as a hypothesis to a
-declaration. -/
+declaration.
+-/
 structure IsBilinearMap (f : E → F → G) : Prop where
   add_left : ∀ (x₁ x₂ : E) (y : F), f (x₁ + x₂) y = f x₁ y + f x₂ y
   smul_left : ∀ (c : R) (x : E) (y : F), f (c • x) y = c • f x y

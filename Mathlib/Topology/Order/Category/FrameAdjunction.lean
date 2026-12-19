@@ -15,9 +15,8 @@ and proves that it is right adjoint to the forgetful functor from topological sp
 
 ## Main declarations
 
-* `Locale.pt`: the *points* functor from the category of locales to the category of topological
+* `Locale.pt`: the _points_ functor from the category of locales to the category of topological
   spaces.
-
 * `Locale.adjunctionTopToLocalePT`: the adjunction between the functors `topToLocale` and `pt`.
 
 ## Motivation
@@ -26,13 +25,13 @@ This adjunction provides a framework in which several Stone-type dualities fit.
 
 ## Implementation notes
 
-* In naming the various functions below, we follow common terminology and reserve the word *point*
-  for an inhabitant of a type `X` which is a topological space, while we use the word *element* for
+* In naming the various functions below, we follow common terminology and reserve the word _point_
+  for an inhabitant of a type `X` which is a topological space, while we use the word _element_ for
   an inhabitant of a type `L` which is a locale.
 
 ## References
 
-* [J. Picado and A. Pultr, Frames and Locales: topology without points][picado2011frames]
+* {cite "picado2011frames"}[J. Picado and A. Pultr, Frames and Locales: topology without points]
 
 ## Tags
 
@@ -41,7 +40,7 @@ topological space, frame, locale, Stone duality, adjunction, points
 
 @[expose] public section
 
-open CategoryTheory Order Set Topology TopologicalSpace
+open CategoryTheory Order Set TopologicalSpace
 
 namespace Locale
 
@@ -50,7 +49,7 @@ section pt_definition
 
 variable (L : Type*) [CompleteLattice L]
 
-/-- The type of points of a complete lattice `L`, where a *point* of a complete lattice is,
+/-- The type of points of a complete lattice `L`, where a _point_ of a complete lattice is,
 by definition, a frame homomorphism from `L` to `Prop`. -/
 abbrev PT := FrameHom L Prop
 
@@ -61,7 +60,7 @@ def openOfElementHom : FrameHom L (Set (PT L)) where
   toFun u := {x | x u}
   map_inf' a b := by simp [Set.ofPred_and]
   map_top' := by simp
-  map_sSup' S := by ext; simp [Prop.exists_iff]
+  map_sSup' S := by ext; simp [Prop.exists]
 
 namespace PT
 
@@ -85,7 +84,7 @@ topological spaces, which sends a locale `L` to the topological space `PT L` of 
 from `L` to `Prop` and a locale homomorphism `f` to a continuous function between the spaces
 of points. -/
 def pt : Locale ⥤ TopCat where
-  obj L := .of (PT L.unop)
+  obj L := ↧(PT L.unop)
   map f := TopCat.ofHom ⟨fun p ↦ p.comp f.unop.hom,
     continuous_def.2 <| by rintro s ⟨u, rfl⟩; use f.unop u; rfl⟩
 
@@ -102,7 +101,7 @@ def localePointOfSpacePoint (x : X) : PT (Opens X) where
   toFun := (x ∈ ·)
   map_inf' _ _ := rfl
   map_top' := rfl
-  map_sSup' S := by simp [Prop.exists_iff]
+  map_sSup' S := by simp [Prop.exists]
 
 /-- The counit is a frame homomorphism. -/
 def counitAppCont : FrameHom L (Opens <| PT L) where
@@ -114,7 +113,7 @@ def counitAppCont : FrameHom L (Opens <| PT L) where
 /-- The forgetful functor `topToLocale` is left adjoint to the functor `pt`. -/
 def adjunctionTopToLocalePT : topToLocale ⊣ pt where
   unit := { app := fun X ↦ TopCat.ofHom ⟨localePointOfSpacePoint X, continuous_def.2 <|
-        by rintro _ ⟨u, rfl⟩; simpa using! u.2⟩ }
+        by rintro _ ⟨u, rfl⟩; simpa using! u.is_open'⟩ }
   counit := { app := fun L ↦ ⟨Frm.ofHom (counitAppCont L)⟩ }
 
 end locale_top_adjunction

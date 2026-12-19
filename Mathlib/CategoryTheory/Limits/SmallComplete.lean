@@ -6,7 +6,8 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
-public import Mathlib.SetTheory.Cardinal.Basic
+
+import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
 # Any small complete category is a preorder
@@ -19,7 +20,7 @@ we instead show that the homsets are subsingleton.
 
 ## References
 
-* https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic
+* {url}`https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic`
 
 ## Tags
 
@@ -27,7 +28,6 @@ small complete, preorder, Freyd
 -/
 
 public section
-
 
 namespace CategoryTheory
 
@@ -39,8 +39,8 @@ universe u
 
 variable {C : Type u} [SmallCategory C] [HasProducts.{u} C]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- A small category with products is a thin category.
+/--
+A small category with products is a thin category.
 
 in Lean, a preorder category is one where the morphisms are in Prop, which is weaker than the usual
 notion of a preorder/thin category which says that each homset is subsingleton; we show the latter
