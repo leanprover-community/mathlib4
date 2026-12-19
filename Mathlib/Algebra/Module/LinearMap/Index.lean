@@ -5,10 +5,9 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Exact.Sequence
-public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+import Mathlib.Algebra.Exact.Sequence
 
 /-!
 # The index of a linear map
@@ -19,7 +18,6 @@ In this file we define the index of a linear map and provide some basic API.
 
 * `LinearMap.index`: the index of a linear map, with sign convention `index = dim ker - dim coker`.
 * `LinearMap.index_comp`: the index is additive under composition.
-
 -/
 
 noncomputable section
@@ -34,9 +32,11 @@ section Ring
 
 variable {R : Type*} [Ring R] [Module R M] [Module R N] (f : M →ₗ[R] N)
 
-/-- The index of a linear map with sign convention `index = dim ker - dim coker`.
+/--
+The index of a linear map with sign convention `index = dim ker - dim coker`.
 
-In the case that either the kernel or cokernel has infinite rank, the value is junk. -/
+In the case that either the kernel or cokernel has infinite rank, the value is junk.
+-/
 public def index : ℤ := finrank R f.ker - finrank R (N ⧸ f.range)
 
 variable {f}
