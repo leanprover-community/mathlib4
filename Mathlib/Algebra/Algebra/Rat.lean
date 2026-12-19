@@ -47,7 +47,7 @@ theorem cast_mul_eq_nnqsmul (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = n •
 theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = m • (n : R) :=
   mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
 
-instance _root_.RingHomClass.toLinearMapClassNNRat [FunLike F R S] [RingHomClass F R S] :
+lemma _root_.RingHomClass.toLinearMapClassNNRat [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ≥0 R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 
@@ -75,12 +75,7 @@ theorem cast_mul_eq_qsmul (n m : ℚ) : (↑(n * m : ℚ) : R) = n • (m : R) :
 theorem cast_mul_eq_qsmul' (n m : ℚ) : (↑(n * m : ℚ) : R) = m • (n : R) :=
   mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
 
--- The ring and both scalars of `LinearMapClass` are `outParam`s, so this instance and
--- `RingHomClass.toLinearMapClassNNRat` compete: only the first one tried is ever found.
--- `ℚ≥0`-linearity is what `map_expect`/`map_balance` need, so this one has lower priority.
--- Do not instead raise the priority of `RingHomClass.toLinearMapClassNNRat`: it would then be
--- tried before `LinearMap.semilinearMapClass` on every `LinearMapClass` goal, and fail.
-instance (priority := 900) _root_.RingHomClass.toLinearMapClassRat [FunLike F R S]
+lemma _root_.RingHomClass.toLinearMapClassRat [FunLike F R S]
     [RingHomClass F R S] :
     LinearMapClass F ℚ R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
