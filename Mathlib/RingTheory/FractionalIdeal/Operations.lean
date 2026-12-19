@@ -507,7 +507,7 @@ variable [Algebra R₁ K] [IsFractionRing R₁ K] [Algebra K L] [IsFractionRing 
 theorem eq_zero_or_one (I : FractionalIdeal K⁰ L) : I = 0 ∨ I = 1 := by
   rw [or_iff_not_imp_left]
   intro hI
-  simp_rw [@SetLike.ext_iff _ _ _ I 1, mem_one_iff]
+  simp_rw [mem_ext_iff, mem_one_iff]
   intro x
   constructor
   · intro x_mem
