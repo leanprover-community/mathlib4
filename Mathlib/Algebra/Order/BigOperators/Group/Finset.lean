@@ -72,7 +72,11 @@ theorem le_prod_nonempty_of_submultiplicative [IsOrderedMonoid N] (f : M → N)
 such that `f 1 = 1` and `f` is submultiplicative on `{x | p x}`, i.e.,
 `p x → p y → f (x * y) ≤ f x * f y`. Let `g i`, `i ∈ s`, be a finite family of elements of `M` such
 that `∀ i ∈ s, p (g i)`. Then `f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i)`. -/
-@[to_additive le_sum_of_subadditive_on_pred]
+@[to_additive le_sum_of_subadditive_on_pred
+/-- Let `{x | p x}` be a subsemigroup of a commutative additive monoid `M`. Let `f : M → N` be a map
+such that `f 0 = 0` and `f` is subadditive on `{x | p x}`, i.e. `p x → p y → f (x + y) ≤ f x + f y`.
+Let `g i`, `i ∈ s`, be a finite family of elements of `M` such that `∀ i ∈ s, p (g i)`. Then
+`f (∑ x ∈ s, g x) ≤ ∑ x ∈ s, f (g x)`. -/]
 theorem le_prod_of_submultiplicative_on_pred [IsOrderedMonoid N] (f : M → N) (p : M → Prop)
     (h_one : f 1 ≤ 1) (h_mul : ∀ x y, p x → p y → f (x * y) ≤ f x * f y)
     (hp_mul : ∀ x y, p x → p y → p (x * y)) (g : ι → M) {s : Finset ι} (hs : ∀ i ∈ s, p (g i)) :
@@ -81,23 +85,15 @@ theorem le_prod_of_submultiplicative_on_pred [IsOrderedMonoid N] (f : M → N) (
   · simp [h_one]
   · exact le_prod_nonempty_of_submultiplicative_on_pred f p h_mul hp_mul g s hs_nonempty hs
 
-/-- Let `{x | p x}` be a subsemigroup of a commutative additive monoid `M`. Let `f : M → N` be a map
-such that `f 0 = 0` and `f` is subadditive on `{x | p x}`, i.e. `p x → p y → f (x + y) ≤ f x + f y`.
-Let `g i`, `i ∈ s`, be a finite family of elements of `M` such that `∀ i ∈ s, p (g i)`. Then
-`f (∑ x ∈ s, g x) ≤ ∑ x ∈ s, f (g x)`. -/
-add_decl_doc le_sum_of_subadditive_on_pred
-
 /-- If `f : M → N` is a submultiplicative function, `f (x * y) ≤ f x * f y`, `f 1 = 1`, and `g i`,
 `i ∈ s`, is a finite family of elements of `M`, then `f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i)`. -/
-@[to_additive le_sum_of_subadditive]
+@[to_additive le_sum_of_subadditive
+/-- If `f : M → N` is a subadditive function, `f (x + y) ≤ f x + f y`, `f 0 = 0`, and `g i`,
+`i ∈ s`, is a finite family of elements of `M`, then `f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i)`. -/]
 theorem le_prod_of_submultiplicative [IsOrderedMonoid N] (f : M → N) (h_one : f 1 ≤ 1)
     (h_mul : ∀ x y, f (x * y) ≤ f x * f y) (s : Finset ι) (g : ι → M) :
     f (∏ i ∈ s, g i) ≤ ∏ i ∈ s, f (g i) :=
   le_trans (Multiset.le_prod_of_submultiplicative f h_one h_mul _) (by simp)
-
-/-- If `f : M → N` is a subadditive function, `f (x + y) ≤ f x + f y`, `f 0 = 0`, and `g i`,
-`i ∈ s`, is a finite family of elements of `M`, then `f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f (g i)`. -/
-add_decl_doc le_sum_of_subadditive
 
 @[to_additive]
 theorem map_prod_le_prod [IsOrderedMonoid N] {F : Type*} [FunLike F M N] [OneHomClass F M N]
@@ -110,18 +106,15 @@ variable {f g : ι → N} {s t : Finset ι}
 /-- In an ordered commutative monoid, if each factor `f i` of one finite product is less than or
 equal to the corresponding factor `g i` of another finite product, then
 `∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`. -/
-@[to_additive (attr := gcongr, to_dual self)]
+@[to_additive (attr := gcongr, to_dual self) /-- In an ordered additive commutative monoid,
+if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i`
+of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`. -/]
 theorem prod_le_prod [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
   Multiset.prod_map_le_prod_map f g h
 
 @[deprecated (since := "2026-09-01")] alias prod_le_prod' := prod_le_prod
 
 attribute [bound] sum_le_sum
-
-/-- In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than
-or equal to the corresponding summand `g i` of another finite sum, then
-`∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`. -/
-add_decl_doc sum_le_sum
 
 /-- A finite product of monotone functions is monotone. -/
 @[to_additive finsetSum /-- A finite sum of monotone functions is monotone. -/]
@@ -238,7 +231,8 @@ theorem prod_eq_one_iff_of_one_le {ι : Type u_1} {N : Type u_5} [CommMonoid N] 
       (fun _ ↦ ⟨fun _ _ h ↦ False.elim (Finset.notMem_empty _ h), fun _ ↦ rfl⟩) ?_
     intro a s ha ih H
     have : ∀ i ∈ s, 1 ≤ f i := fun _ ↦ H _ ∘ mem_insert_of_mem
-    rw [prod_insert ha, mul_eq_one_iff_of_one_le (H _ <| mem_insert_self _ _) (one_le_prod this),
+    rw [prod_insert ha,
+      mul_eq_one_iff_of_one_le_left (H _ <| mem_insert_self _ _) (one_le_prod this),
       forall_mem_insert, ih this]
 
 @[deprecated (since := "2026-09-01")] alias prod_eq_one_iff_of_one_le' := prod_eq_one_iff_of_one_le
@@ -578,18 +572,15 @@ theorem prod_lt_prod [MulLeftStrictMono M] (hle : ∀ i ∈ s, f i ≤ g i) (hlt
 /-- In an ordered commutative monoid, if each factor `f i` of one nontrivial finite product is
 strictly less than the corresponding factor `g i` of another nontrivial finite product, then
 `s.prod f < s.prod g`. -/
-@[to_additive (attr := gcongr)]
+@[to_additive (attr := gcongr) /-- In an ordered additive commutative monoid, if each summand
+`f i` of one nontrivial finite sum is strictly less than the corresponding summand `g i` of another
+nontrivial finite sum, then `s.sum f < s.sum g`. -/]
 theorem prod_lt_prod_of_nonempty [MulLeftStrictMono M] (hs : s.Nonempty)
   (hlt : ∀ i ∈ s, f i < g i) :
     ∏ i ∈ s, f i < ∏ i ∈ s, g i :=
   Multiset.prod_lt_prod_of_nonempty (by aesop) hlt
 
 @[deprecated (since := "2026-09-01")] alias prod_lt_prod_of_nonempty' := prod_lt_prod_of_nonempty
-
-/-- In an ordered additive commutative monoid, if each summand `f i` of one nontrivial finite sum is
-strictly less than the corresponding summand `g i` of another nontrivial finite sum, then
-`s.sum f < s.sum g`. -/
-add_decl_doc sum_lt_sum_of_nonempty
 
 @[to_additive]
 theorem prod_lt_prod_of_subset [MulLeftStrictMono M] (h : s ⊆ t) {i : ι} (ht : i ∈ t)
