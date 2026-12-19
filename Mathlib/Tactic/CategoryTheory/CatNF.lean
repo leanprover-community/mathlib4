@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.Simps
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `cat_nf` simp set
 
@@ -79,14 +76,9 @@ syntax (name := catNfS) "cat_nfs" "!"? "?"? simpsArgsRest : attr
 
 @[inherit_doc catNfS]
 macro_rules
-  | `(attr| cat_nfs $[$r]*) => do
-    `(attr| simps $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ? $[$r]*) => do
-    `(attr| simps ? $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ! $[$r]*) => do
-    `(attr| simps ! $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ! ? $[$r]*) => do
-    `(attr| simps ! ? $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
+  | `(attr| cat_nfs $[!%$bang]? $[?%$qm]? $[$c:simpsConfigItem]* $[$ids:ident]*) => do
+    `(attr| simps $[!%$bang]? $[?%$qm]?
+        $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ c):simpsConfigItem* $ids:ident*)
 
 @[inherit_doc catNfS] macro "cat_nfs!" r:simpsArgsRest : attr => `(attr| cat_nfs ! $r)
 @[inherit_doc catNfS] macro "cat_nfs?" r:simpsArgsRest : attr => `(attr| cat_nfs ? $r)

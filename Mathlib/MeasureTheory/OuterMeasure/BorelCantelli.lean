@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Borel-Cantelli lemma, part 1
 

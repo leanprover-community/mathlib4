@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Order.Setoid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sets invariant to a `MulAction`
 

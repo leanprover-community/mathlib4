@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Lemma of B. H. Neumann on coverings of a group by cosets.
 
 Let the group `G` be the union of finitely many, let us say `n`, left cosets
