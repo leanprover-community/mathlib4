@@ -29,7 +29,7 @@ by units of `K` is continuous on `V`.
   and `Projectivization.map` are continuous.
 -/
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped LinearAlgebra.Projectivization

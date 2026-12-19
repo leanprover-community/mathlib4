@@ -13,7 +13,7 @@ public import Mathlib.Tactic.FastInstance
 # Group-with-zero instances on spaces of zero-preserving morphisms
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists Ring
 

@@ -15,7 +15,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 This file contains elementary lemmas about finite sums in `EReal`.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators
 

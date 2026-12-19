@@ -14,7 +14,7 @@ public import Mathlib.Tactic.FastInstance
 # Ring instances on spaces of zero-preserving morphisms
 -/
 
-@[expose] public section
+public section
 
 namespace ZeroHom
 

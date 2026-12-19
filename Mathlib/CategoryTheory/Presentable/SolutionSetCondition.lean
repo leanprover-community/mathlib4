@@ -21,7 +21,7 @@ the book by Adámek and Rosický).
   _Locally presentable and accessible categories_]
 -/
 
-@[expose] public section
+public section
 
 universe w
 

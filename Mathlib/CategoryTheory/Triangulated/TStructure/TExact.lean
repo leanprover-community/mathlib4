@@ -20,7 +20,7 @@ correspond to the notion of left t-exact, right t-exact and t-exact functors.
 * {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_, 1.2]
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory.Functor
 
