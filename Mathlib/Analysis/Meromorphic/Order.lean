@@ -144,7 +144,7 @@ theorem meromorphicOrderAt_ne_top_iff_eventually_ne_zero {f : 𝕜 → E} (hf : 
     obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff hf).1 h
     filter_upwards [h₃g, self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
       ((h₁g.continuousAt.ne_iff_eventually_ne continuousAt_const).mp h₂g)]
-    simp_all [zpow_ne_zero, sub_ne_zero]
+    simp_all [sub_ne_zero]
   · simp_all [meromorphicOrderAt_eq_top_iff, Eventually.frequently]
 
 /-- The order of a meromorphic function `f` at `z₀` is finite iff `f` has multiplicative inverse
@@ -422,6 +422,7 @@ We establish additivity of the order under multiplication and taking powers.
 -/
 
 /-- The order of a function `f` equals the order of `-f`. -/
+@[to_fun meromorphicOrderAt_fun_neg]
 theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
     meromorphicOrderAt f x = meromorphicOrderAt (-f) x := by
   by_cases h₁ : ¬MeromorphicAt f x
@@ -435,10 +436,6 @@ theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
   obtain ⟨g, hg⟩ := hn
   use -g
   simp_all
-
-/-- The order of a function `f` equals the order of `-f`. -/
-theorem meromorphicOrderAt_fun_neg {f : 𝕜 → E} :
-    meromorphicOrderAt f x = meromorphicOrderAt (fun z ↦ -f z) x := meromorphicOrderAt_neg
 
 /-- The order is additive when multiplying scalar-valued and vector-valued meromorphic functions. -/
 @[to_fun] theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
@@ -468,9 +465,8 @@ theorem meromorphicOrderAt_fun_neg {f : 𝕜 → E} :
     meromorphicOrderAt (f * g) x = meromorphicOrderAt f x + meromorphicOrderAt g x :=
   meromorphicOrderAt_smul hf hg
 
-/--
-The order is additive in products of meromorphic functions.
--/
+/-- The order is additive in products of meromorphic functions. -/
+@[to_fun meromorphicOrderAt_fun_prod]
 theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
     (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
     meromorphicOrderAt (∏ i ∈ s, f i) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
@@ -486,15 +482,6 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
       (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))]
     congr
     rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
-
-/--
-The order is additive in products of meromorphic functions.
--/
-theorem meromorphicOrderAt_fun_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
-    (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
-    meromorphicOrderAt (fun a ↦ ∏ i ∈ s, f i a) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
-  convert! meromorphicOrderAt_prod hf
-  exact (Finset.prod_apply _ s f).symm
 
 /--
 A finprod of functions that do not vanish locally does not vanish locally.
@@ -547,7 +534,7 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
     meromorphicOrderAt_eq_int_iff (hf.zpow n)]
   use g ^ n, h₁g.zpow h₂g
   constructor
-  · simp_all [zpow_eq_zero_iff hn]
+  · simp_all
   · filter_upwards [h₃g]
     intro y hy
     rw [Pi.pow_apply, hy, Algebra.smul_def, Algebra.smul_def, mul_zpow, ← map_zpow₀]

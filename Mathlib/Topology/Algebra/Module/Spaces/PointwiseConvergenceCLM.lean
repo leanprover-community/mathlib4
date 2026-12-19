@@ -27,7 +27,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
 * `PointwiseConvergenceCLM.tendsto_iff_forall_tendsto`: In the topology of pointwise convergence,
   `a` converges to `a₀` iff for every `x : E` the map `a · x` converges to `a₀ x`.
-* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : α → E →SLₚₜ[σ] F` is
+* `PointwiseConvergenceCLM.continuous_of_continuous_eval`: A map to `g : X → E →SLₚₜ[σ] F` is
   continuous if for every `x : E` the evaluation `g · x` is continuous.
 
 ## Notation
@@ -39,7 +39,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
 /-! ### Topology of pointwise convergence -/
 
-variable {α ι : Type*} [TopologicalSpace α]
+variable {X ι : Type*} [TopologicalSpace X]
 variable {𝕜 𝕜₁ 𝕜₂ 𝕜₃ : Type*} [NormedField 𝕜] [NormedField 𝕜₁] [NormedField 𝕜₂] [NormedField 𝕜₃]
 variable {σ : 𝕜₁ →+* 𝕜₂} {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ]
 variable {E F Fᵤ G : Type*} [AddCommGroup E] [TopologicalSpace E]
@@ -126,7 +126,7 @@ def evalCLM [ContinuousConstSMul 𝕜₂ F] (a : E) : (E →SLₚₜ[σ] F) →L
 
 /-- A map to `E →SLₚₜ[σ] F` is continuous if for every `x : E` the evaluation `g · x` is
 continuous. -/
-theorem continuous_of_continuous_eval {g : α → E →SLₚₜ[σ] F}
+theorem continuous_of_continuous_eval {g : X → E →SLₚₜ[σ] F}
     (h : ∀ x, Continuous (g · x)) : Continuous g := by
   simp [(PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous_iff, continuous_pi_iff, h]
 

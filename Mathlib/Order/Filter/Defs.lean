@@ -60,7 +60,7 @@ at the cost of including the assumption `[NeBot f]` in a number of lemmas and de
 
 ## References
 
-*  [N. Bourbaki, _General Topology_][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section
@@ -108,7 +108,6 @@ protected theorem mem_sets : s ∈ f.sets ↔ s ∈ f :=
 theorem univ_mem : univ ∈ f :=
   f.univ_sets
 
-@[gcongr]
 theorem mem_of_superset {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f :=
   f.sets_of_superset hx hxy
 
@@ -188,6 +187,10 @@ instance : PartialOrder (Filter α) where
 
 theorem le_def : f ≤ g ↔ ∀ x ∈ g, x ∈ f :=
   Iff.rfl
+
+@[gcongr]
+theorem mem_of_superset_of_le (h : s ∈ f) (hf : g ≤ f) (hs : s ⊆ t) : t ∈ g :=
+  hf <| mem_of_superset h hs
 
 instance instSupSet : SupSet (Filter α) where
   sSup S := join (𝓟 S)

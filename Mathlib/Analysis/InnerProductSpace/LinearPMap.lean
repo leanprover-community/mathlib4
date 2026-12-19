@@ -44,7 +44,7 @@ We use the junk value pattern to define the adjoint for all `LinearPMap`s. In th
 
 ## References
 
-* [J. Weidmann, _Linear Operators in Hilbert Spaces_][weidmann_linear]
+* {cite "weidmann_linear"}[J. Weidmann, _Linear Operators in Hilbert Spaces_]
 
 ## Tags
 
@@ -233,7 +233,6 @@ namespace ContinuousLinearMap
 variable [CompleteSpace E] [CompleteSpace F]
 variable (A : E →L[𝕜] F) {p : Submodule 𝕜 E}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restricting `A` to a dense submodule and taking the `LinearPMap.adjoint` is the same
 as taking the `ContinuousLinearMap.adjoint` interpreted as a `LinearPMap`. -/
 theorem toPMap_adjoint_eq_adjoint_toPMap_of_dense (hp : Dense (p : Set E)) :

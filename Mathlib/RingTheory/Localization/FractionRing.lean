@@ -229,7 +229,7 @@ protected theorem mul_inv_cancel (x : K) (hx : x ≠ 0) : x * IsFractionRing.inv
   exact (mk'_sec _ x).symm
 
 /-- A `CommRing` `K` which is the localization of an integral domain `R` at `R - {0}` is a field.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[stacks 09FJ]
 noncomputable abbrev toField : Field K where
   __ := IsFractionRing.isDomain A
@@ -780,7 +780,7 @@ variable [Field K] [Algebra R K] [FaithfulSMul R K]
 
 /-- This is not an instance because it creates a diamond when `K = FractionRing R`.
 Should usually be introduced locally along with `isScalarTower_liftAlgebra`
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev liftAlgebra : Algebra (FractionRing R) K :=
   have := IsDomain.of_faithfulSMul R K
   RingHom.toAlgebra (IsFractionRing.lift (FaithfulSMul.algebraMap_injective R K))

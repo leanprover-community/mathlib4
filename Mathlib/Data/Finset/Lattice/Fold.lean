@@ -30,7 +30,7 @@ variable {F α β γ ι : Type*}
 
 namespace Finset
 
-/-! ### sup and inf -/
+/-! ## sup and inf -/
 
 section Sup
 
