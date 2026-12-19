@@ -22,12 +22,16 @@ This file contains a definition of the Hodge star on exterior powers.
    positive orientation.
  * `exteriorPower.discr_mul_exteriorPower_hodgeStar_hodgeStar`: the Hodge star preserves the
    bilinear form on exterior powers up to multiplication by `B.discr vol`.
-
-## TODO
-
-* For symmetric `B`, prove
-  `B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x`.
-* Develop further theory in the common case `B.discr vol = 1`.
+ * `exteriorPower.discr_smul_hodgeStar_flip_hodgeStar`: general double Hodge star identity
+   `B.discr vol • hodgeStar B.flip _ vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x`
+   without symmetry assumptions.
+ * `exteriorPower.discr_smul_hodgeStar_hodgeStar`: symmetric double Hodge star involution
+   `B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x`
+   when `B.IsSymm`.
+ * Unit-discriminant specializations (`B.discr vol = 1`):
+   `exteriorPower_hodgeStar_hodgeStar_of_discr_eq_one`,
+   `hodgeStar_flip_hodgeStar_of_discr_eq_one`, `hodgeStar_hodgeStar_of_discr_eq_one`, and
+   `hodgeStar_symm_eq_of_discr_eq_one`.
 -/
 
 noncomputable section
@@ -97,6 +101,91 @@ public lemma hodgeStar_basis_exteriorPower [Nontrivial R] {ι : Type*} [LinearOr
   · subst hIJ
     simp [← mul_smul_comm, smul_smul, B.discr_mul_vol_topVector_mul_vol_topVector vol b c hc]
   · simp
+
+private lemma hodgeStar_congr {B₁ B₂ : LinearMap.BilinForm R M} (h : B₁ = B₂)
+    (hB₁ : Bijective B₁) (hB₂ : Bijective B₂) (y : ⋀[R]^k M) :
+    hodgeStar B₁ hB₁ vol hkl y = hodgeStar B₂ hB₂ vol hkl y := by
+  subst h
+  rfl
+
+/-- General double Hodge star involution without assuming `B.IsSymm` (using `B.flip` for the
+outer Hodge star). -/
+public lemma discr_smul_hodgeStar_flip_hodgeStar (hlk : l + k = finrank R M) (x : ⋀[R]^k M) :
+    B.discr vol • hodgeStar B.flip (B.bijective_flip hB) vol hlk (hodgeStar B hB vol hkl x) =
+      (-1 : R) ^ (k * l) • x := by
+  apply (LinearMap.BilinForm.bijective_exteriorPower B.flip k (B.bijective_flip hB)).injective
+  refine LinearMap.ext fun z ↦ ?_
+  calc
+    LinearMap.BilinForm.exteriorPower B.flip k
+        (B.discr vol •
+          hodgeStar B.flip (B.bijective_flip hB) vol hlk (hodgeStar B hB vol hkl x)) z
+        = B.discr vol *
+            LinearMap.BilinForm.exteriorPower B.flip k
+              (hodgeStar B.flip (B.bijective_flip hB) vol hlk (hodgeStar B hB vol hkl x)) z := by
+          simp
+    _ = B.discr vol * wedgePairing vol hlk (hodgeStar B hB vol hkl x) z := by
+          rw [exteriorPower_hodgeStar_eq_wedgePairing]
+    _ = (-1 : R) ^ (k * l) *
+          (B.discr vol * wedgePairing vol hkl z (hodgeStar B hB vol hkl x)) := by
+          rw [wedgePairing_comm vol hkl hlk z (hodgeStar B hB vol hkl x)]
+          ring
+    _ = (-1 : R) ^ (k * l) *
+          (B.discr vol *
+            B.exteriorPower l (hodgeStar B hB vol hkl z) (hodgeStar B hB vol hkl x)) := by
+          rw [exteriorPower_hodgeStar_eq_wedgePairing]
+    _ = (-1 : R) ^ (k * l) * B.exteriorPower k z x := by
+          rw [discr_mul_exteriorPower_hodgeStar_hodgeStar]
+    _ = (-1 : R) ^ (k * l) * LinearMap.BilinForm.exteriorPower B.flip k x z := by
+          rw [B.flip_exteriorPower]
+    _ = LinearMap.BilinForm.exteriorPower B.flip k ((-1 : R) ^ (k * l) • x) z := by
+          simp
+
+/-- Symmetric double Hodge star involution identity. -/
+public lemma discr_smul_hodgeStar_hodgeStar (hB_symm : B.IsSymm) (hlk : l + k = finrank R M)
+    (x : ⋀[R]^k M) :
+    B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x := by
+  have hflip : B.flip = B := LinearMap.ext fun u ↦ LinearMap.ext fun v ↦ hB_symm.eq v u
+  rw [← hodgeStar_congr vol hlk hflip (B.bijective_flip hB) hB]
+  exact discr_smul_hodgeStar_flip_hodgeStar B hB vol hkl hlk x
+
+section UnitDiscriminant
+
+/-- In the unit-discriminant case `B.discr vol = 1`, `hodgeStar` preserves the exterior-power
+bilinear form. -/
+public lemma exteriorPower_hodgeStar_hodgeStar_of_discr_eq_one (hΔ : B.discr vol = 1)
+    (x y : ⋀[R]^k M) :
+    B.exteriorPower l (hodgeStar B hB vol hkl x) (hodgeStar B hB vol hkl y) =
+      B.exteriorPower k x y := by
+  have h := discr_mul_exteriorPower_hodgeStar_hodgeStar B hB vol hkl x y
+  rwa [hΔ, one_mul] at h
+
+/-- General involution in the unit-discriminant case `B.discr vol = 1`. -/
+public lemma hodgeStar_flip_hodgeStar_of_discr_eq_one (hΔ : B.discr vol = 1)
+    (hlk : l + k = finrank R M) (x : ⋀[R]^k M) :
+    hodgeStar B.flip (B.bijective_flip hB) vol hlk (hodgeStar B hB vol hkl x) =
+      (-1 : R) ^ (k * l) • x := by
+  have h := discr_smul_hodgeStar_flip_hodgeStar B hB vol hkl hlk x
+  rwa [hΔ, one_smul] at h
+
+/-- Symmetric involution in the unit-discriminant case `B.discr vol = 1`. -/
+public lemma hodgeStar_hodgeStar_of_discr_eq_one (hΔ : B.discr vol = 1) (hB_symm : B.IsSymm)
+    (hlk : l + k = finrank R M) (x : ⋀[R]^k M) :
+    hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x := by
+  have h := discr_smul_hodgeStar_hodgeStar B hB vol hkl hB_symm hlk x
+  rwa [hΔ, one_smul] at h
+
+/-- Explicit formula for the inverse of `hodgeStar` when `B.IsSymm` and `B.discr vol = 1`. -/
+public lemma hodgeStar_symm_eq_of_discr_eq_one (hΔ : B.discr vol = 1) (hB_symm : B.IsSymm)
+    (hlk : l + k = finrank R M) (x : ⋀[R]^l M) :
+    (hodgeStar B hB vol hkl).symm x = (-1 : R) ^ (k * l) • hodgeStar B hB vol hlk x := by
+  apply (hodgeStar B hB vol hkl).injective
+  rw [(hodgeStar B hB vol hkl).apply_symm_apply, map_smul,
+    hodgeStar_hodgeStar_of_discr_eq_one B hB vol hlk hΔ hB_symm hkl x, smul_smul]
+  have hsq : (-1 : R) ^ (k * l) * (-1 : R) ^ (l * k) = 1 := by
+    rw [Nat.mul_comm l k, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
+  rw [hsq, one_smul]
+
+end UnitDiscriminant
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [Module.Oriented R M (Fin (finrank R M))]
 
