@@ -169,7 +169,7 @@ lemma eventually_norm_symmL_trivializationAt_self_comp_lt (x : B) {r : ℝ} (hr 
     inCoordinates F E (F →L[ℝ] ℝ) (fun x ↦ E x →L[ℝ] ℝ) x y x y (g y)
   have hg' : ContinuousAt g' x := by
     have W := g_cont.continuousAt (x := x)
-    simp only [continuousAt_hom_bundle] at W
+    simp only [continuousAt_hom_bundle_iff] at W
     exact W.2
   have : ∀ᶠ y in 𝓝 x, dist (g' y) (g' x) < δ := by
     rw [Metric.continuousAt_iff'] at hg'
@@ -273,7 +273,7 @@ lemma eventually_norm_symmL_trivializationAt_comp_self_lt (x : B) {r : ℝ} (hr 
     inCoordinates F E (F →L[ℝ] ℝ) (fun x ↦ E x →L[ℝ] ℝ) x y x y (g y)
   have hg' : ContinuousAt g' x := by
     have W := g_cont.continuousAt (x := x)
-    simp only [continuousAt_hom_bundle] at W
+    simp only [continuousAt_hom_bundle_iff] at W
     exact W.2
   have : ∀ᶠ y in 𝓝 x, dist (g' y) (g' x) < δ := by
     rw [Metric.continuousAt_iff'] at hg'
