@@ -21,7 +21,6 @@ so we only add API needed for this lemma.
 
 @[expose] public section
 
-
 open Function OrderDual
 
 open scoped Interval
@@ -94,7 +93,7 @@ instance : OrdConnected (ordConnectedComponent s x) :=
 /-- Projection from `s : Set α` to `α` sending each order connected component of `s` to a single
 point of this component. -/
 noncomputable def ordConnectedProj (s : Set α) : s → α := fun x : s =>
-  (nonempty_ordConnectedComponent.2 x.2).some
+  (nonempty_ordConnectedComponent.2 x.property).some
 
 theorem ordConnectedProj_mem_ordConnectedComponent (s : Set α) (x : s) :
     ordConnectedProj s x ∈ ordConnectedComponent s x :=
@@ -115,7 +114,7 @@ theorem ordConnectedProj_eq {x y : s} :
   constructor <;> intro h
   · rw [← mem_ordConnectedComponent, ← ordConnectedComponent_ordConnectedProj, h,
       ordConnectedComponent_ordConnectedProj, self_mem_ordConnectedComponent]
-    exact y.2
+    exact y.property
   · simp only [ordConnectedProj, ordConnectedComponent_eq h]
 
 /-- A set that intersects each order connected component of a set by a single point. Defined as the
@@ -149,7 +148,7 @@ theorem eq_of_mem_ordConnectedSection_of_uIcc_subset (hx : x ∈ ordConnectedSec
 /-- Given two sets `s t : Set α`, the set `Set.orderSeparatingSet s t` is the set of points that
 belong both to some `Set.ordConnectedComponent tᶜ x`, `x ∈ s`, and to some
 `Set.ordConnectedComponent sᶜ x`, `x ∈ t`. In the case of two disjoint closed sets, this is the
-union of all open intervals $(a, b)$ such that their endpoints belong to different sets. -/
+union of all open intervals `(a, b)` such that their endpoints belong to different sets. -/
 def ordSeparatingSet (s t : Set α) : Set α :=
   (⋃ x ∈ s, ordConnectedComponent tᶜ x) ∩ ⋃ x ∈ t, ordConnectedComponent sᶜ x
 

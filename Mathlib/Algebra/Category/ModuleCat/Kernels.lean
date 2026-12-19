@@ -15,7 +15,6 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 
 @[expose] public section
 
-
 open CategoryTheory CategoryTheory.Limits
 
 universe u v
