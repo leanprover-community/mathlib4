@@ -161,7 +161,7 @@ protected lemma int.divByNat_self (n : ℕ) :
     int.divByNat n n = 0 := by
   obtain rfl | h0 := eq_or_ne n 0
   · apply map_zero
-  exact (mk_eq_zero_iff _).mpr
+  exact (AddCircle.coe_eq_zero_iff _).mpr
     ⟨1, by simp [mul_inv_cancel₀ (Nat.cast_ne_zero (R := ℚ).mpr h0)]⟩
 
 variable {A}
@@ -205,7 +205,7 @@ lemma eq_zero_of_ofSpanSingleton_apply_self (a : A)
   erw [ofSpanSingleton, LinearMap.toAddMonoidHom_coe, LinearMap.comp_apply,
      intSpanEquivQuotAddOrderOf_apply_self, Submodule.liftQSpanSingleton_apply,
     AddMonoidHom.coe_toIntLinearMap, int.divByNat, LinearMap.toSpanSingleton_apply_one,
-    mk_eq_zero_iff] at h
+    AddCircle.coe_eq_zero_iff] at h
   rcases h with ⟨n, hn⟩
   apply_fun Rat.den at hn
   rw [zsmul_one, Rat.den_intCast, Rat.inv_natCast_den_of_pos] at hn
