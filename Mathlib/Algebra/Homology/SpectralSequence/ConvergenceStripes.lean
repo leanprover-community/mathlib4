@@ -88,6 +88,8 @@ converges to `F` on the `n`th stripe, see `Filtration.IsWeaklyConvergent`,
 `Filtration.IsBounded`. -/
 structure VeryWeaklyConvergesToOnStripe (n : σ) (F : FilteredObject C (α n)) where
   hasPageInfinityAt (pq : ι) (_ : s.stripe pq = n) : E.HasPageInfinityAt pq
+  /-- the isomorphism between the graded pieces of the filtered object and
+  the infinity page of the spectral sequence -/
   grIso (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     F.gr i ≅ E.pageInfinity pq
 
@@ -117,12 +119,19 @@ lemma map_π_eq_zero (i j : α n) (pq : ι) (hij : i < j)
       h.π j pq (not_isMin_of_lt hij) hpq = 0 := by
   simp [π, F.map_πGr_eq_zero_assoc i j (Order.le_pred_of_lt hij)]
 
+/-- When a spectral sequence `E` very weakly converges to a filtered object `F`,
+this short complex `F.filtration.obj i ⟶ F.filtration.obj j ⟶ E.pageInfinity pq`
+when `i < j` and `s.position n j _ = pq`. -/
 @[simps, implicit_reducible]
 noncomputable def shortComplex (i j : α n) (pq : ι) (hij : i < j)
     (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
     ShortComplex C :=
   ShortComplex.mk _ _ (h.map_π_eq_zero i j pq hij hpq)
 
+/-- When a spectral sequence `E` very weakly converges to a filtered object `F`,
+`i < j` and `s.position n j _ = pq`. this is the isomorphism between the
+short complex `F.filtration.obj i ⟶ F.filtration.obj j ⟶ E.pageInfinity pq`
+and `F.filtration.obj i ⟶ F.filtration.obj j ⟶ F.gr j`. -/
 noncomputable def shortComplexIso (i j : α n) (pq : ι) (hij : i < j)
     (hpq : s.position n j (not_isMin_of_lt hij) = pq) :
     h.shortComplex i j pq hij hpq ≅ F.shortComplexGr i j (Order.le_pred_of_lt hij) :=
@@ -158,6 +167,10 @@ lemma isZero_of_isZero_pageInfinity [IsPredArchimedean (α n)] [F.IsStronglyConv
 
 section
 
+/-- When two spectral sequences `E` and `E'` very weakly converges to filtered
+objects `F` and `F'`, this is the property which expresses a compatibility
+between a morphism of spectral sequences `E ⟶ E'` and a morphism of
+filtered objects `F ⟶ F'`. -/
 structure IsHom (f : E ⟶ E') (g : F ⟶ F') : Prop where
   comm_grIso_hom (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     g.mapGr i ≫ (h'.grIso i pq hi hpq).hom =
@@ -181,6 +194,10 @@ section
 variable {h h'} {f : E ⟶ E'} {g : F ⟶ F'} (φ : IsHom h h' f g)
   [IsPredArchimedean (α n)] [F.IsStronglyConvergent] [F'.IsStronglyConvergent]
 
+/-- When a morphism `f` between two very weakly convergent spectral sequences is
+compatible with a morphism `g` of filtered objects, this is the induces morphism
+of arrows between the morphism induces by `g` on the graded pieces and the morphism
+induces by `f` on the infinity page. -/
 @[simps!, implicit_reducible]
 noncomputable def mapGrArrowIso
     (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
