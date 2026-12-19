@@ -5,27 +5,24 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
 # Quadratic characters of finite fields
 
 Further facts relying on Gauss sums.
-
 -/
 
 public section
 
-
 /-!
-### Basic properties of the quadratic character
+## Basic properties of the quadratic character
 
 We prove some properties of the quadratic character.
 We work with a finite field `F` here.
 The interesting case is when the characteristic of `F` is odd.
 -/
-
 
 section SpecialValues
 

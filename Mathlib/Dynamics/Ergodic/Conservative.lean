@@ -5,14 +5,15 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
-public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+
+import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Conservative systems
 
-In this file we define `f : α → α` to be a *conservative* system w.r.t. a measure `μ` if `f` is
+In this file we define `f : α → α` to be a _conservative_ system w.r.t. a measure `μ` if `f` is
 non-singular (`MeasureTheory.QuasiMeasurePreserving`) and for every measurable set `s` of
 positive measure at least one point `x ∈ s` returns back to `s` after some number of iterations of
 `f`. There are several properties that look like they are stronger than this one but actually follow
@@ -21,7 +22,6 @@ from it:
 * `MeasureTheory.Conservative.frequently_measure_inter_ne_zero`,
   `MeasureTheory.Conservative.exists_gt_measure_inter_ne_zero`: if `μ s ≠ 0`, then for infinitely
   many `n`, the measure of `s ∩ f^[n] ⁻¹' s` is positive.
-
 * `MeasureTheory.Conservative.measure_mem_forall_ge_image_notMem_eq_zero`,
   `MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem`: a.e. every point of `s` visits `s`
   infinitely many times (Poincaré recurrence theorem).
@@ -39,9 +39,6 @@ conservative dynamical system, Poincare recurrence theorem
 
 public section
 
-
-noncomputable section
-
 namespace MeasureTheory
 
 open Set Filter Finset Function TopologicalSpace
@@ -53,7 +50,7 @@ variable {α : Type*} [MeasurableSpace α] {f : α → α} {s : Set α} {μ : Me
 open Measure
 
 /-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is
-*conservative* if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
+_conservative_ if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
 returns back to `s` under some iteration of `f`. -/
 structure Conservative (f : α → α) (μ : Measure α) : Prop extends QuasiMeasurePreserving f μ μ where
   /-- If `f` is a conservative self-map and `s` is a measurable set of nonzero measure,
@@ -148,7 +145,7 @@ theorem measure_mem_forall_ge_image_notMem_eq_zero (hf : Conservative f μ)
   by_contra H
   have : NullMeasurableSet (s ∩ { x | ∀ m ≥ n, f^[m] x ∉ s }) μ := by
     simp only [ofPred_forall, ← compl_ofPred]
-    exact hs.inter <| .biInter (to_countable _) fun m _ ↦
+    exact hs.inter <| .biInter (to_countable <| .Ici n) fun m _ ↦
       (hs.preimage <| hf.toQuasiMeasurePreserving.iterate m).compl
   rcases (hf.exists_gt_measure_inter_ne_zero this H) n with ⟨m, hmn, hm⟩
   rcases nonempty_of_measure_ne_zero hm with ⟨x, ⟨_, hxn⟩, hxm, -⟩
@@ -208,7 +205,7 @@ protected theorem iterate (hf : Conservative f μ) (n : ℕ) : Conservative f^[n
   -- Discharge the trivial case `n = 0`
   rcases n with - | n
   · exact Conservative.id μ
-  refine ⟨hf.1.iterate _, fun s hs hs0 => ?_⟩
+  refine ⟨hf.toQuasiMeasurePreserving.iterate _, fun s hs hs0 => ?_⟩
   rcases (hf.frequently_ae_mem_and_frequently_image_mem hs.nullMeasurableSet hs0).exists
     with ⟨x, _, hx⟩
   /- We take a point `x ∈ s` such that `f^[k] x ∈ s` for infinitely many values of `k`,
