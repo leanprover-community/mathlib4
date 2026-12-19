@@ -5,6 +5,7 @@ Authors: Giulio Caflisch, David Loeffler, Yu Shao, Weijie Jiang, BeiBei Xiong
 -/
 module
 
+public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 import Mathlib.Tactic.Abel
@@ -129,7 +130,7 @@ open fwdDiff_aux
   simpa only [coe_fwdDiffₗ_pow] using map_sum (fwdDiffₗ M G h ^ n) f s
 
 section newton_formulae
-
+set_option trace.Tactic.norm_cast true in
 /--
 Express the `n`-th forward difference of `f` at `y` in terms of the values `f (y + k)`, for
 `0 ≤ k ≤ n`.
@@ -143,10 +144,10 @@ theorem fwdDiff_iter_eq_sum_shift (f : M → G) (n : ℕ) (y : M) :
   have : Commute (shiftₗ M G h) (-1) := (Commute.one_right _).neg_right
   convert congr($(this.add_pow n) f y)
   · simp only [sub_eq_add_neg]
-  · rw [LinearMap.sum_apply, Finset.sum_apply]
+  · rw [sum_apply, Finset.sum_apply]
     congr 1 with k
     have : ((-1) ^ (n - k) * n.choose k : Module.End ℤ (M → G))
-              = ↑((-1) ^ (n - k) * n.choose k : ℤ) := by norm_cast
+              = ↑((-1) ^ (n - k) * n.choose k : ℤ) := by simp
     rw [mul_assoc, mul_apply_eq_comp, this, intCast_apply_eq_smul, map_smul, Pi.smul_apply,
       shiftₗ_pow_apply]
 
