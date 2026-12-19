@@ -40,7 +40,10 @@ assume that for each `n : σ`, we have `position` which maps a non-minimal eleme
 in `α n` to an element in `ι` which belongs to the `n`th stripe.
 See `SpectralSequence.cohomologicalStripes` for an example. -/
 structure ConvergenceStripes where
+  /-- the index of the stripe where objects in a page of a spectral sequence belong -/
   stripe : ι → σ
+  /-- the position on the page of the `i`th term on the `n`th stripe, when
+  `i` is non-minimal element of `α n` -/
   position (n : σ) (i : α n) (hi : ¬ IsMin i) : ι
   stripe_position (n : σ) (i : α n) (hi : ¬ IsMin i) : stripe (position n i hi) = n := by grind
 
@@ -75,18 +78,25 @@ section
 variable (E E' E'' : SpectralSequence C c r₀) (s : ConvergenceStripes ι α)
   [∀ n, PredOrder (α n)]
 
--- how strongly it converges is a property of the filtered object `F`
-structure VeryWeaklyConvergesToInDegree (n : σ) (F : FilteredObject C (α n)) where
+/-- If `E` is a spectral sequence, `n` is a stripe and `F` is a filtered
+object indexed by `α n`, this structure contains que assumption that the
+infinity page of `E` is defined on the `n`th stripe and that it identifies
+to the graded pieces of the filtered object `F`. An additional assumption
+must be put on the filtered object `F` in order to express that `E`
+converges to `F` on the `n`th stripe, see `Filtration.IsWeaklyConvergent`,
+`Filtration.IsConvergent`, `Filtration.IsStronglyConvergent` or
+`Filtration.IsBounded`. -/
+structure VeryWeaklyConvergesToOnStripe (n : σ) (F : FilteredObject C (α n)) where
   hasPageInfinityAt (pq : ι) (_ : s.stripe pq = n) : E.HasPageInfinityAt pq
   grIso (i : α n) (pq : ι) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq) :
     F.gr i ≅ E.pageInfinity pq
 
-namespace VeryWeaklyConvergesToInDegree
+namespace VeryWeaklyConvergesToOnStripe
 
 variable {E E' E'' s} {n : σ} {F F' F'' : FilteredObject C (α n)}
-    (h : E.VeryWeaklyConvergesToInDegree s n F)
-    (h' : E'.VeryWeaklyConvergesToInDegree s n F')
-    (h'' : E''.VeryWeaklyConvergesToInDegree s n F'')
+    (h : E.VeryWeaklyConvergesToOnStripe s n F)
+    (h' : E'.VeryWeaklyConvergesToOnStripe s n F')
+    (h'' : E''.VeryWeaklyConvergesToOnStripe s n F'')
 
 /-- When a spectral sequence converges (very weakly), this is the epimorphism
 `F.filtration.obj i ⟶ E.pageInfinity pq` when `i : α n` is not a minimal element
@@ -197,7 +207,7 @@ end IsHom
 
 end
 
-end VeryWeaklyConvergesToInDegree
+end VeryWeaklyConvergesToOnStripe
 
 end
 
