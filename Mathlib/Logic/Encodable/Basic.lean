@@ -400,7 +400,7 @@ end Encodable
 theorem nonempty_encodable (α : Type*) [Countable α] : Nonempty (Encodable α) :=
   ⟨Encodable.ofCountable _⟩
 
-instance : Countable ℕ+ := by delta PNat; infer_instance
+instance : Countable ℕ+ := PNat.coe_injective.countable
 
 -- short-circuit instance search
 section ULower

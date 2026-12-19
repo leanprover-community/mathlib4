@@ -268,7 +268,7 @@ theorem card' : ∃ (p : ℕ), CharP K p ∧ ∃ (n : ℕ+), Nat.Prime p ∧ Fin
 
 lemma isPrimePow_card : IsPrimePow (Fintype.card K) := by
   obtain ⟨p, _, n, hp, hn⟩ := card' K
-  exact ⟨p, n, Nat.prime_iff.mp hp, n.prop, hn.symm⟩
+  exact ⟨p, n, Nat.prime_iff.mp hp, n.pos, hn.symm⟩
 
 @[deprecated Nat.cast_card_eq_zero +typeChanged (since := "2026-12-02")]
 theorem cast_card_eq_zero : (q : K) = 0 := by
