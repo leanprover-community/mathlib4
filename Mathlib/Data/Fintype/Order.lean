@@ -367,6 +367,20 @@ theorem ciSup_lt_iff {a : α} {f : ι → α} : ⨆ i, f i < a ↔ ∀ x, f x < 
 
 end CCLO
 
+section CCLOB
+
+variable {α ι : Type*} [ConditionallyCompleteLinearOrder α] [OrderBot α] [Finite ι]
+
+@[to_dual ciInf_le_iff_of_lt_top]
+theorem le_ciSup_iff_of_bot_lt {a : α} {f : ι → α} (ha : ⊥ < a) : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
+  obtain _ | _ := isEmpty_or_nonempty ι <;> simp [ha.ne', le_ciSup_iff]
+
+@[to_dual lt_ciInf_iff_of_lt_top]
+theorem ciSup_lt_iff_of_bot_lt {a : α} {f : ι → α} (ha : ⊥ < a) : ⨆ i, f i < a ↔ ∀ x, f x < a := by
+  obtain _ | _ := isEmpty_or_nonempty ι <;> simp [ha, ciSup_lt_iff]
+
+end CCLOB
+
 end Finite
 
 end ciSup
