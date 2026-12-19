@@ -568,10 +568,15 @@ lemma sdiff_singleton_injOn_mem (a : α) : {s : Set α | a ∈ s}.InjOn (· \ {a
   exact superset_injOn_sdiff {a} (singleton_subset_iff.2 hs) (singleton_subset_iff.2 ht) h
 
 @[simp]
-lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := ⟨by simp [sdiff_eq_empty], by grind⟩
+lemma singleton_sdiff_of_mem (h : a ∈ s) : {a} \ s = ∅ := by grind
 
 @[simp]
-lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := ⟨by simp, by grind⟩
+lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := by simp [sdiff_eq_empty]
+
+@[simp]
+lemma singleton_sdiff_of_not_mem (h : a ∉ s) : {a} \ s = {a} := by grind
+
+lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := by simp
 
 @[simp]
 lemma sdiff_singleton_eq_self (h : a ∉ s) : s \ {a} = s :=
