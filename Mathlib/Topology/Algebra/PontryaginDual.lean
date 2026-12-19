@@ -61,6 +61,7 @@ namespace PontryaginDual
 instance : TopologicalSpace (PontryaginDual A) :=
   inferInstanceAs (TopologicalSpace (A →ₜ* Circle))
 
+/-- A discrete monoid has compact Pontryagin dual. -/
 instance [LocallyCompactSpace H] : LocallyCompactSpace (PontryaginDual H) := by
   let Vn : ℕ → Set Circle := fun n ↦ Circle.centeredArc (π / 2 ^ (n + 1))
   have hVn : ∀ n x, x ∈ Vn n ↔ |Complex.arg x| < π / 2 ^ (n + 1) :=
