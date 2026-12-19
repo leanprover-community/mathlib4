@@ -708,13 +708,13 @@ variable {G G'}
 
 /-- Two homomorphisms between graphs induce a bijection between their induced subgraphs if they are
   inverses of each other in the corresponding sets. -/
-noncomputable def Hom.induceIso (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
+def induceCongr (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
     (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
     G.induce s ≃g G'.induce t where
   toFun := hf.restrict
   invFun := hg.restrict
-  left_inv v := hf.restrict_restrict_app_of_InvOn hg hfg v
-  right_inv w := hg.restrict_restrict_app_of_InvOn hf hfg.symm w
+  left_inv v := hf.restrict_restrict_of_invOn hg hfg v
+  right_inv w := hg.restrict_restrict_of_invOn hf hfg.symm w
   map_rel_iff' {u v} := by
     simp only [Equiv.coe_fn_mk, comap_adj, Embedding.subtype_apply, Set.MapsTo.val_restrict_apply]
     constructor
@@ -723,9 +723,9 @@ noncomputable def Hom.induceIso (s : Set V) (t : Set W) (f : G →g G') (g : G' 
     · exact f.map_adj
 
 @[simp]
-theorem Hom.induceIso_symm (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
+theorem induceCongr_symm (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
     (hf : Set.MapsTo f s t) (hg : Set.MapsTo g t s) (hfg : Set.InvOn g f s t) :
-    (induceIso t s g f hg hf hfg.symm).symm = induceIso s t f g hf hg hfg := rfl
+    (induceCongr t s g f hg hf hfg.symm).symm = induceCongr s t f g hf hg hfg := rfl
 
 /-- A graph embedding maps an induced subgraph of the domain to an isomorphic induced subgraph of
 the codomain. -/

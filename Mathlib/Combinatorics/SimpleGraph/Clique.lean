@@ -601,7 +601,7 @@ lemma exists_of_maximal_cliqueFree_not_adj [DecidableEq α]
       insert_erase <| mem_erase_of_ne_of_mem hne h1]
   exact ⟨(edge_comm .. ▸ hc).erase_of_sup_edge_of_mem h2, hc.erase_of_sup_edge_of_mem h1⟩
 
-theorem Iso.cliqueFree_iff {G' : SimpleGraph β} {f : G ≃g G'} {n : ℕ} :
+theorem cliqueFree_congr {G' : SimpleGraph β} {f : G ≃g G'} {n : ℕ} :
     G.CliqueFree n ↔ G'.CliqueFree n := by
   contrapose
   simp_rw [not_cliqueFree_iff_top_isContained, isContained_congr_right f]
@@ -677,7 +677,7 @@ variable {G} in
 theorem Embedding.cliqueFreeOn_image {G' : SimpleGraph β} {f : G ↪g G'} {s : Set α} {n : ℕ} :
     G'.CliqueFreeOn (f '' s) n ↔ G.CliqueFreeOn s n := by
   have hf : s.BijOn f (f '' s) := f.injective.bijOn_image
-  simp_rw [← cliqueFree_induce_iff, (f.induceIso _ _ hf).cliqueFree_iff]
+  simp_rw [← cliqueFree_induce_iff, cliqueFree_congr (f := f.induceIso _ _ hf)]
 
 variable {G} in
 theorem CliqueFreeOn.of_image {G' : SimpleGraph β} (F) [FunLike F α β] [HomClass F G G']
