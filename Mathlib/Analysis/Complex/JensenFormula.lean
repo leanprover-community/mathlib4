@@ -12,9 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
 import Mathlib.Analysis.Complex.AbsMax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jensen's Formula of Complex Analysis
 

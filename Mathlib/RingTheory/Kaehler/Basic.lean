@@ -12,9 +12,6 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.RingTheory.IsTensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The module of Kähler differentials
 
@@ -852,7 +849,7 @@ theorem KaehlerDifferential.range_kerCotangentToTensor
     simp only [map_sum, Finsupp.linearCombination_single]
     have : ∑ i ∈ x.support with algebraMap A B i = c, x i ∈ RingHom.ker (algebraMap A B) := by
       simpa [Finsupp.mapDomain, Finsupp.sum, sum_apply, RingHom.mem_ker, Finsupp.single_apply,
-        ← Finset.sum_filter] using congr($hx c)
+        ← Finset.sum_filter, eq_comm] using congr($hx c)
     obtain ⟨a, ha⟩ := h c
     use ∑ i ∈ {i ∈ x.support | algebraMap A B i = c}.attach, x i • Ideal.toCotangent _ ⟨i - a, ?_⟩
     · simp only [map_sum, LinearMapClass.map_smul, kerCotangentToTensor_toCotangent, map_sub]

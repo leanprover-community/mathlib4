@@ -12,9 +12,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring.Basic
 import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about `Nat.nthRoot`
 
