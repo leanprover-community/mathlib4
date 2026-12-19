@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Log
 
 import Mathlib.Algebra.Ring.Rat
 
+-- TODO: we should likely expose `Nat.IsPowerOfTwo`
+import all Init.Data.Nat.Power2.Basic
+
 /-!
 # Dyadic rationals form an ordered ring
 
@@ -252,9 +255,7 @@ theorem mem_range_toRat_iff {x : Rat} : x ∈ Set.range toRat ↔ x.den ∈ Set.
       x.num_div_den]
 
 instance : DecidablePred (· ∈ Set.range toRat) :=
-  fun x ↦ decidable_of_iff (1 <<< Nat.log2 x.den = x.den) <| by
-    dsimp
-    rw [mem_range_toRat_iff, Nat.log2_eq_log_two, Nat.shiftLeft_eq, Nat.one_mul,
-      Nat.pow_log_eq_self_iff two_ne_zero]
+  fun x ↦ decidable_of_iff x.den.IsPowerOfTwo <| by
+    simp_rw [Nat.IsPowerOfTwo, mem_range_toRat_iff, Set.mem_range, eq_comm]
 
 end Dyadic
