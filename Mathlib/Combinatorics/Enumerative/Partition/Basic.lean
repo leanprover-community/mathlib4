@@ -228,11 +228,11 @@ theorem countRestricted_two (n : ℕ) : countRestricted n 2 = distincts n := by
 def oddDistincts (n : ℕ) : Finset n.Partition :=
   odds n ∩ distincts n
 
-/-- The finset of those partitions in which there are an odd number of distinct parts. -/
+/-- The finset of partitions into distinct parts with an odd number of parts. -/
 def oddCountDistincts (n : ℕ) : Finset n.Partition :=
   (distincts n).filter fun x ↦ Odd x.parts.card
 
-/-- The finset of those partitions in which there are an even number of distinct parts. -/
+/-- The finset of partitions into distinct parts with an even number of parts. -/
 def evenCountDistincts (n : ℕ) : Finset n.Partition :=
   (distincts n).filter fun x ↦ Even x.parts.card
 

@@ -5,8 +5,8 @@ Authors: Weiyi Wang
 -/
 module
 
-public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 public import Mathlib.Combinatorics.Enumerative.Partition.GenFun
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 
 /-!
 # Connection between pentagonal numbers and partitions
@@ -18,7 +18,7 @@ namespace Nat.Partition
 open PowerSeries PowerSeries.WithPiTopology Finset
 
 /-- The generating function for `#(evenCountDistincts n) - #(oddCountDistincts n)` is
-$\prod_{n=1}^{\infty} (1 - x^n)$. -/
+$`\prod_{n=1}^{\infty} (1 - x^n)`. -/
 theorem hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts
     [TopologicalSpace R] :
     HasProd (fun i ↦ 1 - X ^ (i + 1))
@@ -35,7 +35,7 @@ theorem hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts
   · simp [hodd, not_even_iff_odd.mpr hodd]
 
 /-- The difference between `#(evenCountDistincts n)` and `#(oddCountDistincts n)` equals the `n`-th
-  coefficent of `pentagonalSeries R`, which is `(-1)^k` for the `k`-th pentagonal number, and `0`
+  coefficient of `pentagonalSeries R`, which is `(-1)^k` for the `k`-th pentagonal number, and `0`
   for non-pentagonal numbers. (See also `PowerSeries.coeff_pentagonalSeries_eq_zero` and
   `PowerSeries.coeff_pentagonalSeries_pentagonal`) -/
 public theorem card_evenCountDistincts_sub_card_oddCountDistincts (n : ℕ) :
@@ -44,9 +44,7 @@ public theorem card_evenCountDistincts_sub_card_oddCountDistincts (n : ℕ) :
   have : DiscreteTopology R := ⟨rfl⟩
   have h := (hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts R).unique
      (hasProd_one_sub_X_pow R)
-  have hcoeff := congr(coeff n $h)
-  rw [coeff_mk] at hcoeff
-  exact hcoeff
+  simpa using congr(coeff n $h)
 
 /-- `#(evenCountDistincts n)` and `#(oddCountDistincts n)` are equal iff `n` is not a pentagonal
 number. -/
