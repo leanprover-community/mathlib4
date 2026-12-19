@@ -413,29 +413,24 @@ protected theorem _root_.Filter.EventuallyEq.lieBracket_vectorField
 /-- The Lie bracket of vector fields in vector spaces satisfies the Leibniz identity
 `[U, [V, W]] = [[U, V], W] + [V, [U, W]]`. -/
 lemma leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt
-    {U V W : E → E} {s : Set E} {x : E} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s)
-    (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x)
-    (hW : ContDiffWithinAt 𝕜 2 W s x)
+    {U V W : E → E} {s : Set E} {x : E} (hs : UniqueDiffWithinAt 𝕜 s x)
+    (hU : DifferentiableWithinAt 𝕜 U s x) (hV : DifferentiableWithinAt 𝕜 V s x)
+    (hW : DifferentiableWithinAt 𝕜 W s x)
+    (hU' : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 U s) s x)
+    (hV' : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 V s) s x)
+    (hW' : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 W s) s x)
     (h'U : IsSymmSndFDerivWithinAt 𝕜 U s x) (h'V : IsSymmSndFDerivWithinAt 𝕜 V s x)
     (h'W : IsSymmSndFDerivWithinAt 𝕜 W s x) :
     lieBracketWithin 𝕜 U (lieBracketWithin 𝕜 V W s) s x =
       lieBracketWithin 𝕜 (lieBracketWithin 𝕜 U V s) W s x
       + lieBracketWithin 𝕜 V (lieBracketWithin 𝕜 U W s) s x := by
   simp only [lieBracketWithin_eq, map_sub]
-  have aux₁ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
-      DifferentiableWithinAt 𝕜 (fun x ↦ (fderivWithin 𝕜 V s x) (U x)) s x :=
-    have := hV.fderivWithin_right_apply (hU.of_le one_le_two) hs le_rfl hx
-    this.differentiableWithinAt one_ne_zero
-  have aux₂ {U V : E → E} (hU : ContDiffWithinAt 𝕜 2 U s x) (hV : ContDiffWithinAt 𝕜 2 V s x) :
-      fderivWithin 𝕜 (fun y ↦ (fderivWithin 𝕜 U s y) (V y)) s x =
-        (fderivWithin 𝕜 U s x).comp (fderivWithin 𝕜 V s x) +
-        (fderivWithin 𝕜 (fderivWithin 𝕜 U s) s x).flip (V x) := by
-    refine fderivWithin_clm_apply (hs x hx) ?_ (hV.differentiableWithinAt two_ne_zero)
-    exact (hU.fderivWithin_right hs le_rfl hx).differentiableWithinAt one_ne_zero
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hV hW) (aux₁ hW hV)]
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hV) (aux₁ hV hU)]
-  rw [fderivWithin_fun_sub (hs x hx) (aux₁ hU hW) (aux₁ hW hU)]
-  rw [aux₂ hW hV, aux₂ hV hW, aux₂ hV hU, aux₂ hU hV, aux₂ hW hU, aux₂ hU hW]
+  rw [fderivWithin_fun_sub hs (hW'.clm_apply hV) (hV'.clm_apply hW)]
+  rw [fderivWithin_fun_sub hs (hV'.clm_apply hU) (hU'.clm_apply hV)]
+  rw [fderivWithin_fun_sub hs (hW'.clm_apply hU) (hU'.clm_apply hW)]
+  rw [fderivWithin_clm_apply hs hW' hV, fderivWithin_clm_apply hs hV' hW,
+    fderivWithin_clm_apply hs hV' hU, fderivWithin_clm_apply hs hU' hV,
+    fderivWithin_clm_apply hs hW' hU, fderivWithin_clm_apply hs hU' hW]
   simp only [FunLike.coe_sub, Pi.sub_apply, add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply, h'V.eq, h'U.eq, h'W.eq]
   abel
@@ -450,9 +445,14 @@ lemma leibniz_identity_lieBracketWithin (hn : minSmoothness 𝕜 2 ≤ n)
     lieBracketWithin 𝕜 U (lieBracketWithin 𝕜 V W s) s x =
       lieBracketWithin 𝕜 (lieBracketWithin 𝕜 U V s) W s x
       + lieBracketWithin 𝕜 V (lieBracketWithin 𝕜 U W s) s x := by
-  apply leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt hs hx
-    (hU.of_le (le_minSmoothness.trans hn)) (hV.of_le (le_minSmoothness.trans hn))
-    (hW.of_le (le_minSmoothness.trans hn))
+  have h2 {X : E → E} (hX : ContDiffWithinAt 𝕜 n X s x) : ContDiffWithinAt 𝕜 2 X s x :=
+    hX.of_le (le_minSmoothness.trans hn)
+  have h2' {X : E → E} (hX : ContDiffWithinAt 𝕜 n X s x) :
+      DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 X s) s x :=
+    ((h2 hX).fderivWithin_right hs le_rfl hx).differentiableWithinAt one_ne_zero
+  apply leibniz_identity_lieBracketWithin_of_isSymmSndFDerivWithinAt (hs x hx)
+    ((h2 hU).differentiableWithinAt two_ne_zero) ((h2 hV).differentiableWithinAt two_ne_zero)
+    ((h2 hW).differentiableWithinAt two_ne_zero) (h2' hU) (h2' hV) (h2' hW)
   · exact hU.isSymmSndFDerivWithinAt hn hs h'x hx
   · exact hV.isSymmSndFDerivWithinAt hn hs h'x hx
   · exact hW.isSymmSndFDerivWithinAt hn hs h'x hx
