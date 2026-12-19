@@ -29,7 +29,7 @@ public section
 
 namespace IndexedFamily
 
-open Function
+open Equiv Function
 open scoped Pointwise
 
 variable {G X : Type*} [Group G] [MulAction G X]
@@ -67,17 +67,16 @@ family up to permutation of the indices. -/
 def symmetryGroup (t : ι → X) : Subgroup G :=
   (MulAction.stabilizer (G × Equiv.Perm ι) t).map (MonoidHom.fst _ _)
 
+-- `simps` on `symmEquiv` goes too far by default
+attribute [simps apply symm_apply] Equiv.symmEquiv
+
 lemma mem_symmetryGroup_iff_exists {t : ι → X} {g : G} :
     g ∈ symmetryGroup G t ↔ ∃ f : Equiv.Perm ι, (g • t) ∘ f = t := by
-  simp_rw [symmetryGroup, Subgroup.mem_map, MulAction.mem_stabilizer_iff]
-  change (∃ x : G × Equiv.Perm ι, _ ∧ x.1 = g) ↔ _
-  refine ⟨fun ⟨⟨g', f⟩, ⟨h, hg⟩⟩ ↦ ⟨f.symm, ?_⟩, fun ⟨f, h⟩ ↦ ⟨(g, f.symm), h, rfl⟩⟩
-  dsimp only at hg
-  subst hg
-  exact h
+  rw [(Equiv.symmEquiv _ _).exists_congr_left]
+  simp [symmetryGroup, prodMk_smul_def]
 
 lemma exists_smul_eq_of_mem_symmetryGroup {t : ι → X} {g : G} (i : ι)
-    (hg : g ∈ symmetryGroup G t) : ∃ j, g • (t i) = t j := by
+    (hg : g ∈ symmetryGroup G t) : ∃ j, g • t i = t j := by
   rw [mem_symmetryGroup_iff_exists] at hg
   rcases hg with ⟨f, h⟩
   refine ⟨f.symm i, ?_⟩
@@ -111,22 +110,14 @@ variable (G) in
   exact ⟨Equiv.refl _, Subsingleton.elim _ _⟩
 
 variable (G) in
-@[simp] lemma symmetryGroup_comp_equiv (t : ι → X) (e : E) :
-    symmetryGroup G (t ∘ e) = symmetryGroup G t := by
-  ext g
-  simp_rw [mem_symmetryGroup_iff_exists]
-  refine ⟨fun ⟨e', he'⟩ ↦ ?_, fun ⟨e', he'⟩ ↦ ?_⟩
-  · refine ⟨((EquivLike.toEquiv e).symm.trans e').trans (EquivLike.toEquiv e), ?_⟩
-    ext i
-    simpa using congr($he' ((EquivLike.toEquiv e).symm i))
-  · refine ⟨((EquivLike.toEquiv e).trans e').trans (EquivLike.toEquiv e).symm, ?_⟩
-    ext i
-    simpa using congr(($he' ∘ e) i)
-
 variable (G) in
 @[simp] lemma symmetryGroup_comp_of_bijective (t : ι → X) {f : ι' → ι} (h : Bijective f) :
-    symmetryGroup G (t.comp f) = symmetryGroup G t :=
-  symmetryGroup_comp_equiv G t <| Equiv.ofBijective f h
+    symmetryGroup G (t.comp f) = symmetryGroup G t := by
+  lift f to ι' ≃ ι using h
+  ext g
+  simp_rw [mem_symmetryGroup_iff_exists]
+  refine (f.equivCongr f).exists_congr ?_
+  simp [Equiv.equivCongr, ← Function.comp_assoc, Equiv.comp_symm_eq, ← Pi.smul_comp]
 
 lemma symmetryGroup_smul (t : ι → X) (g : G) :
     symmetryGroup G (g • t) = (ConjAct.toConjAct g) • symmetryGroup G t := by
