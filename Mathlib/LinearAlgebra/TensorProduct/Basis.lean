@@ -5,10 +5,8 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
 /-!
@@ -19,7 +17,6 @@ and shows that the tensor product of free modules is again free.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

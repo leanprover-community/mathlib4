@@ -5,11 +5,10 @@ Authors: Paul van Wamelen
 -/
 module
 
-public import Mathlib.Data.Nat.Factors
 public import Mathlib.NumberTheory.FLT.Basic
 public import Mathlib.NumberTheory.PythagoreanTriples
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.Tactic.LinearCombination
+
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fermat's Last Theorem for the case n = 4
@@ -261,7 +260,7 @@ theorem not_fermat_42 {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 
   apply Fermat42.not_minimal hf h2 hp
 
 /--
-Fermat's Last Theorem for $n=4$: if `a b c : ℕ` are all non-zero
+Fermat's Last Theorem for `n = 4`: if `a b c : ℕ` are all non-zero
 then `a ^ 4 + b ^ 4 ≠ c ^ 4`.
 -/
 theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by

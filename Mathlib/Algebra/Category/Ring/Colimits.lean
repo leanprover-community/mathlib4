@@ -19,11 +19,9 @@ by a tactic that analyses the shape of `CommRing` and `RingHom`.
 
 @[expose] public section
 
-
 universe u v
 
 open CategoryTheory Limits
-
 
 namespace RingCat.Colimits
 
@@ -33,7 +31,6 @@ free ring on the disjoint union of all the rings in the diagram,
 then taking the quotient by the ring laws within each ring,
 and the identifications given by the morphisms in the diagram.
 -/
-
 
 variable {J : Type v} [SmallCategory J] (F : J ⥤ RingCat.{v})
 
@@ -204,7 +201,6 @@ theorem cocone_naturality_components (j j' : J) (f : j ⟶ j') (x : F.obj j) :
     (coconeMorphism F j') (F.map f x) = (coconeMorphism F j) x := by
   rw [← cocone_naturality F f, comp_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The cocone over the proposed colimit ring. -/
 def colimitCocone : Cocone F where
   pt := colimit F
@@ -221,7 +217,6 @@ def descFunLift (s : Cocone F) : Prequotient F → s.pt
   | add x y => descFunLift s x + descFunLift s y
   | mul x y => descFunLift s x * descFunLift s y
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The function from the colimit ring to the cone point of any other cocone. -/
 def descFun (s : Cocone F) : ColimitType F → s.pt := by
   fapply Quot.lift
@@ -231,7 +226,7 @@ def descFun (s : Cocone F) : ColimitType F → s.pt := by
     | refl => rfl
     | symm x y _ ih => exact ih.symm
     | trans x y z _ _ ih1 ih2 => exact ih1.trans ih2
-    | map j j' f x => exact RingHom.congr_fun (congrArg Hom.hom <| s.ι.naturality f) x
+    | map j j' f x => congrm $(s.ι.naturality f).hom x
     | zero j => simp +instances
     | one j => simp +instances
     | neg j x => simp +instances
@@ -280,7 +275,7 @@ def colimitIsColimit : IsColimit (colimitCocone F) where
     | one => simp
     | neg x ih => simp [ih]
     | of j x =>
-      exact congr_fun (congr_arg (fun f : F.obj j ⟶ s.pt => (f : F.obj j → s.pt)) (w j)) x
+      congrm $(w j) x
     | add x y ih_x ih_y => simp [ih_x, ih_y]
     | mul x y ih_x ih_y => simp [ih_x, ih_y]
 
@@ -329,7 +324,6 @@ free commutative ring on the disjoint union of all the commutative rings in the 
 then taking the quotient by the commutative ring laws within each commutative ring,
 and the identifications given by the morphisms in the diagram.
 -/
-
 
 variable {J : Type v} [SmallCategory J] (F : J ⥤ CommRingCat.{v})
 
@@ -504,7 +498,6 @@ theorem cocone_naturality_components (j j' : J) (f : j ⟶ j') (x : F.obj j) :
     (coconeMorphism F j') (F.map f x) = (coconeMorphism F j) x := by
   rw [← cocone_naturality F f, comp_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The cocone over the proposed colimit commutative ring. -/
 def colimitCocone : Cocone F where
   pt := colimit F
@@ -521,7 +514,6 @@ def descFunLift (s : Cocone F) : Prequotient F → s.pt
   | add x y => descFunLift s x + descFunLift s y
   | mul x y => descFunLift s x * descFunLift s y
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The function from the colimit commutative ring to the cone point of any other cocone. -/
 def descFun (s : Cocone F) : ColimitType F → s.pt := by
   fapply Quot.lift
@@ -531,7 +523,7 @@ def descFun (s : Cocone F) : ColimitType F → s.pt := by
     | refl => rfl
     | symm x y _ ih => exact ih.symm
     | trans x y z _ _ ih1 ih2 => exact ih1.trans ih2
-    | map j j' f x => exact RingHom.congr_fun (congrArg Hom.hom <| s.ι.naturality f) x
+    | map j j' f x => congrm $(s.ι.naturality f).hom x
     | zero j => simp +instances
     | one j => simp +instances
     | neg j x => simp +instances
@@ -581,7 +573,7 @@ def colimitIsColimit : IsColimit (colimitCocone F) where
     | one => simp
     | neg x ih => simp [ih]
     | of j x =>
-      exact congr_fun (congr_arg (fun f : F.obj j ⟶ s.pt => (f : F.obj j → s.pt)) (w j)) x
+      congrm $(w j) x
     | add x y ih_x ih_y => simp [ih_x, ih_y]
     | mul x y ih_x ih_y => simp [ih_x, ih_y]
 

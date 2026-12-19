@@ -6,6 +6,7 @@ Authors: Arthur Paulino, Gabriel Ebner, Moritz Doll
 module
 
 public import Mathlib.Init
+
 /-!
 # The `existsi` tactic
 
@@ -25,7 +26,7 @@ See also `exists`: `exists e₁, e₂, ⋯` is equivalent to `existsi e₁, e₂
 
 Examples:
 
-```lean
+```code lean
 example : ∃ x : Nat, x = x := by
   existsi 42
   rfl

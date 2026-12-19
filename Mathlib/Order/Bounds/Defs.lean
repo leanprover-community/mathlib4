@@ -6,12 +6,12 @@ Authors: Johannes Hölzl, Yury Kudryashov, Yuyang Zhao
 module
 
 public import Mathlib.Data.Set.Defs
-public import Mathlib.Tactic.ToDual
 
 /-!
 # Definitions about upper/lower bounds
 
 In this file we define:
+
 * `upperBounds`, `lowerBounds` : the set of upper bounds (resp., lower bounds) of a set;
 * `BddAbove s`, `BddBelow s` : the set `s` is bounded above (resp., below), i.e., the set of upper
   (resp., lower) bounds of `s` is nonempty;
