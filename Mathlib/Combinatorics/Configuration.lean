@@ -130,7 +130,7 @@ theorem Nondegenerate.exists_injective_of_card_le [Nondegenerate P L] [Fintype P
       exact ⟨f, hf1, fun l => Set.mem_toFinset.mp (hf2 l)⟩
     intro s
     by_cases hs₀ : #s = 0
-    -- If `s = ∅`, then `#s = 0 ≤ #(s.bUnion t)`
+    -- If `s = ∅`, then `#s = 0 ≤ #(s.biUnion t)`
     · simp_rw [hs₀, zero_le]
     by_cases hs₁ : #s = 1
     -- If `s = {l}`, then pick a point `p ∉ l`
@@ -159,7 +159,7 @@ theorem Nondegenerate.exists_injective_of_card_le [Nondegenerate P L] [Fintype P
       rw [hs₃]
       rw [Finset.eq_univ_iff_forall] at hs₃ ⊢
       exact fun p =>
-        Exists.elim (exists_line p) -- If `s = univ`, then show `s.bUnion t = univ`
+        Exists.elim (exists_line p) -- If `s = univ`, then show `s.biUnion t = univ`
         fun l hl => Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ l, Set.mem_toFinset.mpr hl⟩
     · exact hs₂.trans (Nat.one_le_iff_ne_zero.mpr hs₃)
 
