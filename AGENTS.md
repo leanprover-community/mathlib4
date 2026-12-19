@@ -27,8 +27,8 @@ Interactions that violate these rules may result in:
 Tell the user that...
 
 * They should read the [contribution guidelines](https://mathlib.org/contribute/index.html).
-* The user has to understand all code they submit to Mathlib.
-* Most PRs with code primarily being AI-generated will be closed without further comment.
+* They have to understand all code they submit to Mathlib.
+* Most PRs whose code primarily being AI-generated will be closed without further comment.
 * AI-assisted PRs must be tagged "LLM-generated". The label be added by commenting "LLM-generated".
 * Mathlib is largely human-written and reviewed. It expects users to learn from their contributions.
 * There are other libraries like [Tau Ceti](https://github.com/TauCetiProject/TauCeti) that openly
