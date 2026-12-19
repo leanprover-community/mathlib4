@@ -828,6 +828,7 @@ lemma AnalyticWithinAt.restrictScalars (hf : AnalyticWithinAt 𝕜' f s x) :
   rcases hf with ⟨p, hp⟩
   exact ⟨p.restrictScalars 𝕜, hp.restrictScalars⟩
 
+@[fun_prop]
 lemma AnalyticAt.restrictScalars (hf : AnalyticAt 𝕜' f x) :
     AnalyticAt 𝕜 f x := by
   rcases hf with ⟨p, hp⟩
@@ -837,6 +838,7 @@ lemma AnalyticOn.restrictScalars (hf : AnalyticOn 𝕜' f s) :
     AnalyticOn 𝕜 f s :=
   fun x hx ↦ (hf x hx).restrictScalars
 
+@[fun_prop]
 lemma AnalyticOnNhd.restrictScalars (hf : AnalyticOnNhd 𝕜' f s) :
     AnalyticOnNhd 𝕜 f s :=
   fun x hx ↦ (hf x hx).restrictScalars
