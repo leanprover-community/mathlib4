@@ -107,12 +107,19 @@ protected theorem map_eq (f : α → β) (a : P.A) (g : P.B a → α) :
 protected theorem id_map (x : P α) : P.map id x = x := rfl
 
 @[simp]
+protected theorem id_map' (x : P α) : P.map (fun x => x) x = x := rfl
+
+@[simp]
 protected theorem map_map (f : α → β) (g : β → γ) (x : P α) :
     P.map g (P.map f x) = P.map (g ∘ f) x := rfl
 
 variable (α) in
 @[simp]
 theorem map_id : P.map (@id α) = id := rfl
+
+variable (α) in
+@[simp]
+theorem map_id' : P.map (fun x : α => x) = fun x => x := rfl
 
 theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
 
