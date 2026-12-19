@@ -16,7 +16,7 @@ with cofinal range. We can generalize this notion to arbitrary ordinals by setti
 
 ## Main results
 
-- `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
+* `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
 -/
 
 public section

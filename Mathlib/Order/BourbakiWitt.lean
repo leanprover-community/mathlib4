@@ -5,70 +5,35 @@ Authors: Finn Mortimore
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Bounded
-public import Mathlib.Order.OmegaCompletePartialOrder
+public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompletePartialOrder
+
+import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # Bourbaki-Witt Theorem
 
 This file proves the Bourbaki-Witt Theorem.
 
-## Main definitions
-
-- class `ChainCompletePartialOrder` : A nonempty partial order is a chain complete partial order
-  such that every nonempty chain has a supremum
-
 ## Main statements
 
-- `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
-  partial order and $f : X → X$ is inflationary (i.e. ∀ x, x ≤ f x), then $f$ has a fixed point
+* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If `X` is a chain complete
+  partial order and `f : X → X` is inflationary (i.e. ∀ x, x ≤ f x), then `f` has a fixed point
 
 ## References
 
-The proof used can be found in [serge_lang_algebra]
+The proof used can be found in {cite "lang2002"}[Lang 2002]
+
+* {cite "lang2002"}[S. Lang, _Algebra_]
 -/
 
 public section
 
 variable {α β : Type*} {ι : Sort*}
 
-/-- The type of nonempty chains of an order -/
-@[ext]
-structure NonemptyChain (α : Type*) [LE α] where
-  /-- The underlying set of a nonempty chain -/
-  carrier : Set α
-  Nonempty' : carrier.Nonempty
-  isChain' : IsChain (· ≤ ·) carrier
-
-instance {α : Type*} [LE α] : SetLike (NonemptyChain α) α where
-  coe := NonemptyChain.carrier
-  coe_injective _ _ := NonemptyChain.ext
-
-instance {α : Type*} [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
-
-/-- A chain complete partial order (CCPO) is a nonempty partial order such that every
-nonempty chain has a supremum (which we call `cSup`) -/
-class ChainCompletePartialOrder (α : Type*) extends PartialOrder α where
-  /-- The supremum of a nonempty chain -/
-  cSup : NonemptyChain α → α
-  /-- `cSup` is an upper bound of the nonempty chain -/
-  le_cSup (c : NonemptyChain α) (x : α) : x ∈ c.carrier → x ≤ cSup c
-  /-- `cSup` is a lower bound of the set of upper bounds of the nonempty chain -/
-  cSup_le (c : NonemptyChain α) (x : α) : (∀ y ∈ c.carrier, y ≤ x) → cSup c ≤ x
-
 open ChainCompletePartialOrder Set OmegaCompletePartialOrder.Chain
 
 namespace ChainCompletePartialOrder
-
-instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
-  ωSup c := cSup (NonemptyChain.mk (range c) (range_nonempty c) (isChain_range c))
-  le_ωSup _ i := le_cSup _ _ (mem_range_self i)
-  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
-
-instance [CompleteLattice α] : ChainCompletePartialOrder α where
-  cSup c := sSup c
-  le_cSup _ _ hx := le_sSup hx
-  cSup_le _ _ h := sSup_le h
 
 variable [ChainCompletePartialOrder α] {x : α} {f : α → α}
 
@@ -117,7 +82,7 @@ lemma map_mem_bot {y : α} (le_map : ∀ x, x ≤ f x) (h : y ∈ bot x f) : f y
 
 /-- `y` is an extreme point for `x : α` and `f : α → α` if it is in the bottom admissible set and
 `y` is larger than `f z` for any `z < y` in the bottom admissible set.
-This definition comes from [serge_lang_algebra] -/
+This definition comes from {cite "lang2002"}[Lang 2002] -/
 structure IsExtremePt (x : α) (f : α → α) (y : α) : Prop where
   mem_bot : y ∈ bot x f
   map_le_of_mem_of_lt {z : α} (h : z ∈ bot x f) (h' : z < y) : f z ≤ y
@@ -218,7 +183,7 @@ end IsExtremePt
 
 open Function IsExtremePt
 
-/-- **The Bourbaki-Witt Theorem**: If `α` is a chain complete partial order and `f : α → α` is
+/-- *The Bourbaki-Witt Theorem*: If `α` is a chain complete partial order and `f : α → α` is
 inflationary, then `f` has a fixed point -/
 theorem nonempty_fixedPoints_of_inflationary [Nonempty α] (le_map : ∀ x, x ≤ f x) :
     (fixedPoints f).Nonempty := by

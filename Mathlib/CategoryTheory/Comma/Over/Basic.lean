@@ -550,7 +550,8 @@ def _root_.CategoryTheory.Functor.FullyFaithful.over (h : F.FullyFaithful) :
     (post (X := X) F).FullyFaithful where
   preimage {A B} f := Over.homMk (h.preimage f.left) <| h.map_injective (by simpa using Over.w f)
 
-/-- If `G` is a right adjoint, then so is `post G : Over Y ⥤ Over (G Y)`.
+/--
+If `G` is a right adjoint, then so is `post G : Over Y ⥤ Over (G Y)`.
 
 If the left adjoint of `G` is `F`, then the left adjoint of `post G` is given by
 `(X ⟶ G Y) ↦ (F X ⟶ F G Y ⟶ Y)`. -/
