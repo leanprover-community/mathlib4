@@ -107,16 +107,16 @@ theorem continuous_of_tendsto_nhds_one {M hom : Type*} [MulOneClass M] [Topologi
     simpa only [ContinuousAt, ← map_mul_left_nhds_one x, tendsto_map'_iff, Function.comp_def,
       smul_eq_mul, map_mul, mul_one] using hf.const_smul (f x)
 
-/-- A monoid homomorphism (a bundled morphism of a type that implements `MonoidHomClass`) from a
-topological group to a topological monoid is continuous provided that it is continuous at one. See
-also `uniformContinuous_of_continuousAt_one`. -/
+/-- A monoid homomorphism (a bundled morphism of a type that implements `MonoidHomClass`)
+from a topological group to a monoid with continuous left translations is continuous
+provided that it is continuous at one. See also `uniformContinuous_of_continuousAt_one`. -/
 @[to_additive
   /-- An additive monoid homomorphism (a bundled morphism of a type that implements
-  `AddMonoidHomClass`) from an additive topological group to an additive topological monoid is
-  continuous provided that it is continuous at zero. See also
+  `AddMonoidHomClass`) from an additive topological group to an additive monoid with continuous
+  left translations is continuous provided that it is continuous at zero. See also
   `uniformContinuous_of_continuousAt_zero`. -/]
 theorem continuous_of_continuousAt_one {M hom : Type*} [MulOneClass M] [TopologicalSpace M]
-    [ContinuousMul M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
+    [ContinuousConstSMul M M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
     (hf : ContinuousAt f 1) :
     Continuous f :=
   continuous_of_tendsto_nhds_one f <| by simpa using hf.tendsto
