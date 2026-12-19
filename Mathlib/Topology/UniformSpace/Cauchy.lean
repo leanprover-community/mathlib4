@@ -453,7 +453,7 @@ theorem IsClosed.isComplete [CompleteSpace α] {s : Set α} (h : IsClosed s) : I
 theorem IsComplete.of_isClosed_subset {s t : Set α} (hs : IsComplete s) (ht : IsClosed t)
     (hts : t ⊆ s) : IsComplete t :=
   fun _ cf ft ↦
-  let ⟨x, _, hx⟩ := hs _ cf (ft.trans (principal_mono.2 hts))
+  let ⟨x, _, hx⟩ := hs _ cf (ft.trans (principal_mono.mpr hts))
   ⟨x, isClosed_iff_clusterPt.mp ht x (cf.left.mono (le_inf hx ft)), hx⟩
 
 namespace DiscreteUniformity
