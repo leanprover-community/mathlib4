@@ -32,10 +32,10 @@ We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following
 2. `Algebra.ZariskisMainProperty.of_algHom_polynomial`:
    The case where `S` is finite over `R⟨x⟩` for some `x : S`.
    The following key results are first established:
-   - `isStronglyTranscendental_mk_radical_conductor`:
+   * `isStronglyTranscendental_mk_radical_conductor`:
      Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
      `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
-   - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
+   * `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
      If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
      One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
      A going down theorem is now available, which could be applied to

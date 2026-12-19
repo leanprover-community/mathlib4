@@ -21,10 +21,10 @@ The following conditions are equivalent for a ring `R`:
 Any ring satisfying any of these equivalent conditions is said to be Jacobson.
 Some particular examples of Jacobson rings are also proven.
 
-- `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
-- `isJacobsonRing_localization` says the localization of a Jacobson ring
+* `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
+* `isJacobsonRing_localization` says the localization of a Jacobson ring
   to a single element is Jacobson.
-- `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
+* `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
   form a Jacobson ring.
 
 ## Main definitions

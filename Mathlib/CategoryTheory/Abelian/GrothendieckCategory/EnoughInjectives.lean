@@ -61,7 +61,7 @@ Here, we split the argument into two separate facts:
 
 ## References
 
-- {cite "grothendieck-1957"}[Alexander Grothendieck, _Sur quelques points d'algèbre homologique_]
+* {cite "grothendieck-1957"}[Alexander Grothendieck, _Sur quelques points d'algèbre homologique_]
 -/
 
 @[expose] public section
