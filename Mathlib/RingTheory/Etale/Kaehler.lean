@@ -14,9 +14,9 @@ public import Mathlib.RingTheory.Kaehler.JacobiZariski
 
 ## Main results
 
-- `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`:
+* `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`:
   The canonical isomorphism `T ⊗[S] Ω[S⁄R] ≃ₗ[T] Ω[T⁄R]` for `T` a formally étale `S`-algebra.
-- `Algebra.tensorH1CotangentOfIsLocalization`:
+* `Algebra.tensorH1CotangentOfIsLocalization`:
   The canonical isomorphism `T ⊗[S] H¹(L_{S⁄R}) ≃ₗ[T] H¹(L_{T⁄R})` for `T` a localization of `S`.
 -/
 
@@ -82,6 +82,7 @@ variable {R S T}
 
 /-!
 Suppose we have a morphism of extensions of `R`-algebras
+
 ```
 0 → J → Q → T → 0
     ↑   ↑   ↑

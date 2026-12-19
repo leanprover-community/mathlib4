@@ -20,7 +20,7 @@ public section
 
 variable {R : Type*}
 
-/-! ### Order dual -/
+/-! ## Order dual -/
 
 namespace OrderDual
 
@@ -37,7 +37,7 @@ theorem ringChar_eq [NonAssocSemiring R] : ringChar Rᵒᵈ = ringChar R :=
 
 end OrderDual
 
-/-! ### Lexicographical order -/
+/-! ## Lexicographical order -/
 
 namespace Lex
 

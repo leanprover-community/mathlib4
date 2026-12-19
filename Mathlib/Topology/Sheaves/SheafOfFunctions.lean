@@ -44,7 +44,8 @@ open TopCat
 
 namespace TopCat.Presheaf
 
-/-- We show that the presheaf of functions to a type `T`
+/--
+We show that the presheaf of functions to a type `T`
 (no continuity assumptions, just plain functions)
 form a sheaf.
 
