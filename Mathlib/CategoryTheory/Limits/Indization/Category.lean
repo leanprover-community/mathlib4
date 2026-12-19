@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.Limits.Indization.LocallySmall
 import Mathlib.CategoryTheory.Limits.Indization.Products
 import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Ind-objects
 

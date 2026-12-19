@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Extensive
 public import Mathlib.CategoryTheory.Sites.Coverage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Coherent, Regular and Extensive Grothendieck Topologies
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Module.AEval
 public import Mathlib.FieldTheory.Minpoly.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Annihilating Ideal
 

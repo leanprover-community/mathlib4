@@ -11,9 +11,6 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Separation.Hausdorff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular, normal, T₃, T₄ and T₅ spaces
 
@@ -880,7 +877,7 @@ instance ConnectedComponents.t2 [T2Space X] [CompactSpace X] : T2Space (Connecte
   obtain ⟨U, V, hU, ha, hb, rfl⟩ : ∃ (U : Set X) (V : Set (ConnectedComponents X)),
       IsClopen U ∧ connectedComponent a ∩ U = ∅ ∧ connectedComponent b ⊆ U ∧ (↑) ⁻¹' V = U := by
     obtain ⟨fin_a, ha⟩ :=
-      (isClosed_connectedComponent (α := X)).isCompact.elim_finite_subfamily_closed
+      (isClosed_connectedComponent (X := X)).isCompact.elim_finite_subfamily_closed
         _ (fun s : { s : Set X // IsClopen s ∧ b ∈ s } => s.property.1.1) h
     -- This clopen and its complement will separate the connected components of `a` and `b`
     set U : Set X := ⋂ (i : { s // IsClopen s ∧ b ∈ s }) (_ : i ∈ fin_a), i

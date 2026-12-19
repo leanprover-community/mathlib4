@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Noetherian.Orzech
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Invariant basis number property
 

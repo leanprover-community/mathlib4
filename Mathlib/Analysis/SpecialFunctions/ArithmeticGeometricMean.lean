@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Real.Sqrt
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 
 /-!
 # The arithmetic-geometric mean

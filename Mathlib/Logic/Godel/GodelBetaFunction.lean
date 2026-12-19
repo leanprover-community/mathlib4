@@ -14,9 +14,6 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Fin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gödel's Beta Function Lemma
 

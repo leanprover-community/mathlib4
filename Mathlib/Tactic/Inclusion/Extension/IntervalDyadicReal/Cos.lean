@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cosine enclosures for `interval_dyadic_real`
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orzech property of rings
 

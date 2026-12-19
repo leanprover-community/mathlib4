@@ -12,9 +12,6 @@ import Mathlib.Algebra.CharP.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.SuccPred.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pair Reduction
 
