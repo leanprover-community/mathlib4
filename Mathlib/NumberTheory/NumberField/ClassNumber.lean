@@ -122,14 +122,6 @@ theorem exists_ideal_in_class_of_norm_le (C : ClassGroup (𝓞 K)) :
 
 namespace RingOfIntegers
 
-theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le
-    (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, absNorm (I : Ideal (𝓞 K)) ≤ M K →
-      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) := by
-  rw [← classNumber_eq_one_iff, classNumber, Fintype.card_eq_one_iff]
-  refine ⟨1, fun C ↦ ?_⟩
-  obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
-  simpa [← ClassGroup.mk0_eq_one_iff] using h hI
-
 theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
     (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, (I : Ideal (𝓞 K)).IsPrime →
       absNorm (I : Ideal (𝓞 K)) ≤ M K → Submodule.IsPrincipal (I : Ideal (𝓞 K))) :
@@ -139,6 +131,16 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
   intro I I' hI hd h
   exact (cast_le.mpr (le_of_dvd (pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hI))
     (map_dvd absNorm hd))).trans h
+
+@[deprecated isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime +typeChanged
+  (since := "2026-12-19")]
+theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le
+    (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, absNorm (I : Ideal (𝓞 K)) ≤ M K →
+      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) := by
+  rw [← classNumber_eq_one_iff, classNumber, Fintype.card_eq_one_iff]
+  refine ⟨1, fun C ↦ ?_⟩
+  obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
+  simpa [← ClassGroup.mk0_eq_one_iff] using h hI
 
 /-- Let `K` be a number field and let `M K` be the Minkowski bound of `K`.
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
@@ -213,7 +215,7 @@ theorem isPrincipalIdealRing_of_abs_discr_lt
   have : 0 < finrank ℚ K := finrank_pos -- Lean needs to know this for `positivity` to succeed
   rw [← Real.sqrt_lt (by positivity) (by positivity), mul_assoc, ← inv_mul_lt_iff₀' (by positivity),
     mul_inv, ← inv_pow, inv_div, inv_div, mul_assoc, Int.cast_abs] at h
-  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le (fun I hI ↦ ?_)
+  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime (fun I _ hI ↦ ?_)
   rw [absNorm_eq_one_iff.mp <| le_antisymm (Nat.lt_succ_iff.mp (cast_lt.mp
     (lt_of_le_of_lt hI h))) <| one_le_iff_ne_zero.mpr (absNorm_ne_zero_of_nonZeroDivisors I)]
   exact top_isPrincipal
@@ -232,7 +234,8 @@ theorem classNumber_eq : NumberField.classNumber ℚ = 1 :=
 
 end Rat
 
-@[deprecated (since := "2026-11-08")]
+@[deprecated NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  +typeChanged (since := "2026-11-08")]
 alias RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le :=
   NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le
 @[deprecated (since := "2026-11-08")]
