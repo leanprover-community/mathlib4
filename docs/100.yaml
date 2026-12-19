@@ -197,6 +197,8 @@
   authors: mathlib
 53:
   title  : Pi is Transcendental
+  decl   : Real.transcendental_pi
+  authors: Yuyang Zhao
 54:
   title  : Königsberg Bridges Problem
   decl   : Konigsberg.not_isEulerian
@@ -207,9 +209,11 @@
   authors: Manuel Candales
 56:
   title  : The Hermite-Lindemann Transcendence Theorem
+  decl   : Complex.linearIndependent_exp
+  authors: Yuyang Zhao
 57:
   title  : Heron’s Formula
-  decl   : Theorems100.heron
+  decl   : Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub
   authors: Matt Kempster
 58:
   title  : Formula for the Number of Combinations
@@ -253,6 +257,9 @@
   authors: Sander R. Dahmen (finite) and Johannes Hölzl (infinite)
 67:
   title  : e is Transcendental
+  decls  :
+    - Complex.transcendental_e
+  authors: Yuyang Zhao
 68:
   title  : Sum of an arithmetic series
   decl   : Finset.sum_range_id
@@ -296,8 +303,8 @@
 76:
   title  : Fourier Series
   decls  :
-    - fourierCoeff
-    - hasSum_fourier_series_L2
+    - AddCircle.fourierCoeff
+    - AddCircle.hasSum_fourier_series_L2
   authors: Heather Macbeth
 77:
   title  : Sum of kth powers

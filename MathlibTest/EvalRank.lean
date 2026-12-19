@@ -12,6 +12,9 @@ import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.NormNum.NatFib
 import Mathlib.Tactic.NormNum.NatSqrt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `eval_rank` tactic -/
 
 /-! ## Basic evaluation over `ℤ` and `ℚ` -/
@@ -191,7 +194,6 @@ example : Matrix.rank (R := Zsqrtd 5)
   eval_rank
 
 end Binet
-
 
 /-! ## Mixed element types -/
 

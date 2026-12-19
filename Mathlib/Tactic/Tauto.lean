@@ -14,7 +14,7 @@ public import Mathlib.Tactic.CasesM
 public import Mathlib.Tactic.Core
 
 /-!
-The `tauto` tactic.
+# The `tauto` tactic
 -/
 
 public meta section

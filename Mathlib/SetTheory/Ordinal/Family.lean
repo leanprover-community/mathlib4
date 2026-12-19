@@ -27,7 +27,7 @@ namespace Ordinal
 
 variable {α β : Type*}
 
-/-! ### Supremum of a family of ordinals -/
+/-! ## Supremum of a family of ordinals -/
 
 theorem bddAbove_of_small {s : Set Ordinal.{u}} [Small.{u} s] : BddAbove s := by
   obtain ⟨a, ha⟩ := Cardinal.bddAbove_of_small (s := (succ ∘ card) '' s)
@@ -83,33 +83,21 @@ theorem lt_iSup_add_one_iff {ι} {f : ι → Ordinal.{u}} {a} [Small.{u} ι] :
     a < ⨆ i, f i + 1 ↔ ∃ i, a ≤ f i := by
   simp
 
--- TODO: state in terms of `IsSuccLimit`.
+@[deprecated exists_eq_ciSup_of_not_isSuccPrelimit +typeChanged (since := "2026-11-22")]
 theorem succ_lt_iSup_of_ne_iSup {ι} {f : ι → Ordinal.{u}} [Small.{u} ι]
     (hf : ∀ i, f i ≠ iSup f) {a} (hao : a < iSup f) : succ a < iSup f := by
-  by_contra! hoa
-  exact hao.not_ge (Ordinal.iSup_le fun i ↦ le_of_lt_succ <|
-    ((Ordinal.le_iSup _ _).lt_of_ne (hf i)).trans_le hoa)
+  contrapose! hf
+  apply exists_eq_ciSup_of_not_isSuccPrelimit
+  rw [← hao.succ_le.antisymm hf]
+  exact not_isSuccPrelimit_succ a
 
--- TODO: generalize to conditionally complete lattices.
-theorem iSup_eq_zero_iff {ι} {f : ι → Ordinal.{u}} [Small.{u} ι] :
-    iSup f = 0 ↔ ∀ i, f i = 0 := by
-  refine
-    ⟨fun h i => ?_, fun h =>
-      le_antisymm (Ordinal.iSup_le fun i => nonpos_iff_eq_zero.2 (h i)) zero_le⟩
-  rw [← nonpos_iff_eq_zero, ← h]
-  exact Ordinal.le_iSup f i
+theorem iSup_eq_zero_iff {ι} {f : ι → Ordinal.{u}} [Small.{u} ι] : ⨆ i, f i = 0 ↔ ∀ i, f i = 0 :=
+  ciSup_eq_bot bddAbove_of_small
 
--- TODO: generalize to conditionally complete lattices
 theorem iSup_sum {α β} (f : α ⊕ β → Ordinal.{u}) [Small.{u} α] [Small.{u} β] :
     iSup f = max (⨆ a, f (Sum.inl a)) (⨆ b, f (Sum.inr b)) := by
-  apply (Ordinal.iSup_le _).antisymm (max_le _ _)
-  · rintro (i | i)
-    · exact le_max_of_le_left (Ordinal.le_iSup (fun x ↦ f (Sum.inl x)) i)
-    · exact le_max_of_le_right (Ordinal.le_iSup (fun x ↦ f (Sum.inr x)) i)
-  all_goals
-    apply csSup_le_csSup' bddAbove_of_small
-    rintro i ⟨a, rfl⟩
-    apply mem_range_self
+  rw [iSup, Sum.range_eq]
+  exact csSup_union' bddAbove_of_small bddAbove_of_small
 
 theorem unbounded_range_of_le_iSup {α β : Type u} (r : α → α → Prop) [IsWellOrder α r] (f : β → α)
     (h : type r ≤ ⨆ i, typein r (f i)) : Unbounded r (range f) :=
@@ -122,7 +110,7 @@ theorem sSup_ord (s : Set Cardinal) : (sSup s).ord = sSup (ord '' s) := by
   obtain rfl | hn := s.eq_empty_or_nonempty
   · simp
   · by_cases hs : BddAbove s
-    · exact isNormal_ord.map_sSup hn hs
+    · exact isNormal_ord.leftOrdContinuous.map_csSup hn hs
     · rw [csSup_of_not_bddAbove hs, csSup_of_not_bddAbove (bddAbove_ord_image_iff.not.2 hs)]
       simp
 
@@ -131,7 +119,7 @@ theorem iSup_ord {ι} (f : ι → Cardinal) : (⨆ i, f i).ord = ⨆ i, (f i).or
 
 theorem lift_card_sInf_compl_le (s : Set Ordinal.{u}) :
     Cardinal.lift.{u + 1} (sInf sᶜ).card ≤ #s := by
-  rw [← Cardinal.mk_Iio_ordinal]
+  rw [← cardinalMk_Iio]
   refine mk_le_mk_of_subset fun x (hx : x < _) ↦ ?_
   rw [← not_notMem]
   exact notMem_of_lt_csInf' hx
@@ -197,14 +185,9 @@ theorem iSup_Iio_add_one {a : Ordinal.{u}} {f : Iio a → Ordinal.{u}}
   have := ha.noMaxOrder_Iio
   exact iSup_add_one hf
 
-section bsup
-
-end bsup
-
 end Ordinal
 
-/-! ### Results about injectivity and surjectivity -/
-
+/-! ## Results about injectivity and surjectivity -/
 
 theorem not_surjective_of_ordinal {α : Type*} [Small.{u} α] (f : α → Ordinal.{u}) :
     ¬ Surjective f := by
@@ -235,7 +218,7 @@ theorem Ordinal.not_bddAbove_compl_of_small (s : Set Ordinal.{u}) [hs : Small.{u
 
 namespace Ordinal
 
-/-! ### Casting naturals into ordinals, compatibility with operations -/
+/-! ## Casting naturals into ordinals, compatibility with operations -/
 
 @[simp]
 theorem iSup_natCast : iSup Nat.cast = ω :=
@@ -243,17 +226,17 @@ theorem iSup_natCast : iSup Nat.cast = ω :=
 
 theorem apply_omega0_of_isNormal {f : Ordinal.{u} → Ordinal.{v}} (hf : IsNormal f) :
     ⨆ n : ℕ, f n = f ω := by
-  rw [← iSup_natCast, hf.map_iSup bddAbove_of_small]
+  rw [← iSup_natCast, hf.leftOrdContinuous.map_ciSup bddAbove_of_small]
 
 @[simp]
 theorem add_iSup (o : Ordinal.{u}) {ι} [Small.{u} ι] [Nonempty ι] (f : ι → Ordinal) :
     o + ⨆ i, f i = ⨆ i, o + f i :=
-  (isNormal_add_right o).map_iSup bddAbove_of_small
+  (isNormal_add_right o).leftOrdContinuous.map_ciSup bddAbove_of_small
 
 @[simp]
 theorem add_sSup (o : Ordinal.{u}) {s : Set Ordinal} [Small.{u} s] (hs : s.Nonempty) :
     o + sSup s = sSup ((o + ·) '' s) :=
-  (isNormal_add_right o).map_sSup hs bddAbove_of_small
+  (isNormal_add_right o).leftOrdContinuous.map_csSup hs bddAbove_of_small
 
 @[simp]
 lemma mul_sSup (o : Ordinal) (s : Set Ordinal) : o * sSup s = sSup ((o * ·) '' s) := by
@@ -262,8 +245,8 @@ lemma mul_sSup (o : Ordinal) (s : Set Ordinal) : o * sSup s = sSup ((o * ·) '' 
   rcases eq_zero_or_pos o with (rfl | ho)
   · simp [hs.image_const]
   by_cases bdd : BddAbove s
-  · exact (isNormal_mul_right ho).map_sSup hs bdd
-  · rw [csSup_of_not_bddAbove bdd, csSup_empty, csSup_of_not_bddAbove]
+  · exact (isNormal_mul_right ho).leftOrdContinuous.map_csSup hs bdd
+  · rw [csSup_of_not_bddAbove bdd, sSup_empty, csSup_of_not_bddAbove]
     · simp
     exact fun ⟨u, hu⟩ ↦ bdd ⟨u, fun x hx ↦ (x.le_mul_right ho).trans (hu ⟨x, hx, rfl⟩)⟩
 

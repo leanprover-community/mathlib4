@@ -1,4 +1,10 @@
-import Mathlib.Tactic.Linter.ValidatePRTitle
+module
+
+public meta import Lean.Elab.Command
+public meta import Mathlib.Tactic.Linter.ValidatePRTitle
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 -- Tests for the PR title validation logic.
 open Lean in
