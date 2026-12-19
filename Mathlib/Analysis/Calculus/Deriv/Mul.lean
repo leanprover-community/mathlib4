@@ -113,22 +113,15 @@ theorem HasStrictDerivAt.smul (hc : HasStrictDerivAt c c' x) (hf : HasStrictDeri
     HasStrictDerivAt (c • f) (c x • f' + c' • f x) x := by
   simpa using (HasStrictFDerivAt.smul hc hf).hasStrictDerivAt
 
-theorem derivWithin_fun_smul (hc : DifferentiableWithinAt 𝕜 c s x)
+@[to_fun derivWithin_fun_smul]
+theorem derivWithin_smul (hc : DifferentiableWithinAt 𝕜 c s x)
     (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (fun y => c y • f y) s x = c x • derivWithin f s x + derivWithin c s x • f x := by
+    derivWithin (c • f) s x = c x • derivWithin f s x + derivWithin c s x • f x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.smul hf.hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_smul (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (c • f) s x = c x • derivWithin f s x + derivWithin c s x • f x :=
-  derivWithin_fun_smul hc hf
-
-theorem deriv_fun_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
-    deriv (fun y => c y • f y) x = c x • deriv f x + deriv c x • f x :=
-  (hc.hasDerivAt.smul hf.hasDerivAt).deriv
-
+@[to_fun deriv_fun_smul]
 theorem deriv_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
     deriv (c • f) x = c x • deriv f x + deriv c x • f x :=
   (hc.hasDerivAt.smul hf.hasDerivAt).deriv
@@ -190,46 +183,30 @@ theorem HasDerivAt.const_smul (c : R) (hf : HasDerivAt f f' x) :
     HasDerivAt (c • f) (c • f') x :=
   HasDerivAtFilter.const_smul c hf
 
-theorem derivWithin_fun_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (fun y => c • f y) s x = c • derivWithin f s x := by
+@[to_fun derivWithin_fun_const_smul]
+theorem derivWithin_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
+    derivWithin (c • f) s x = c • derivWithin f s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hf.hasDerivWithinAt.const_smul c).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (c • f) s x = c • derivWithin f s x :=
-  derivWithin_fun_const_smul c hf
-
-/-- A variant of `derivWithin_fun_const_smul` without differentiability assumption when the scalar
-multiplication is by division ring elements. -/
-lemma derivWithin_fun_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    derivWithin (fun y ↦ c • f y) s x = c • derivWithin f s x := by
-  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
-  · simp [← fderivWithin_derivWithin, ← Pi.smul_def, fderivWithin_const_smul_field c hsx]
-  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
-
 /-- A variant of `derivWithin_const_smul` without differentiability assumption when the scalar
 multiplication is by division ring elements. -/
+@[to_fun derivWithin_fun_const_smul_field]
 lemma derivWithin_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    derivWithin (c • f) s x = c • derivWithin f s x :=
-  derivWithin_fun_const_smul_field c f
+    derivWithin (c • f) s x = c • derivWithin f s x := by
+  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
+  · simp [← fderivWithin_derivWithin, fderivWithin_const_smul_field c hsx]
+  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem deriv_fun_const_smul (c : R) (hf : DifferentiableAt 𝕜 f x) :
-    deriv (fun y => c • f y) x = c • deriv f x :=
-  (hf.hasDerivAt.const_smul c).deriv
-
+@[to_fun deriv_fun_const_smul]
 theorem deriv_const_smul (c : R) (hf : DifferentiableAt 𝕜 f x) :
     deriv (c • f) x = c • deriv f x :=
   (hf.hasDerivAt.const_smul c).deriv
 
-/-- A variant of `deriv_fun_const_smul` without differentiability assumption when the scalar
-multiplication is by division ring elements. -/
-lemma deriv_fun_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    deriv (fun y ↦ c • f y) x = c • deriv f x := by
-  simp only [← derivWithin_univ, derivWithin_fun_const_smul_field]
-
 /-- A variant of `deriv_const_smul` without differentiability assumption when the scalar
 multiplication is by division ring elements. -/
+@[to_fun deriv_fun_const_smul_field]
 lemma deriv_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
     deriv (c • f) x = c • deriv f x := by
   simp only [← derivWithin_univ, derivWithin_const_smul_field]
@@ -259,24 +236,15 @@ theorem HasStrictDerivAt.mul (hc : HasStrictDerivAt c c' x) (hd : HasStrictDeriv
     HasStrictDerivAt (c * d) (c' * d x + c x * d') x := by
   simpa [add_comm] using (HasStrictFDerivAt.mul' hc hd).hasStrictDerivAt
 
-theorem derivWithin_fun_mul (hc : DifferentiableWithinAt 𝕜 c s x)
+@[to_fun derivWithin_fun_mul]
+theorem derivWithin_mul (hc : DifferentiableWithinAt 𝕜 c s x)
     (hd : DifferentiableWithinAt 𝕜 d s x) :
-    derivWithin (fun y => c y * d y) s x = derivWithin c s x * d x + c x * derivWithin d s x := by
+    derivWithin (c * d) s x = derivWithin c s x * d x + c x * derivWithin d s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.mul hd.hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_mul (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hd : DifferentiableWithinAt 𝕜 d s x) :
-    derivWithin (c * d) s x = derivWithin c s x * d x + c x * derivWithin d s x :=
-  derivWithin_fun_mul hc hd
-
-@[simp]
-theorem deriv_fun_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
-    deriv (fun y => c y * d y) x = deriv c x * d x + c x * deriv d x :=
-  (hc.hasDerivAt.mul hd.hasDerivAt).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_mul]
 theorem deriv_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
     deriv (c * d) x = deriv c x * d x + c x * deriv d x :=
   (hc.hasDerivAt.mul hd.hasDerivAt).deriv
@@ -376,6 +344,7 @@ theorem deriv_const_mul_field (u : 𝕜') : deriv (fun y => u * v y) x = u * der
 theorem deriv_const_mul_field' (u : 𝕜') : (deriv fun x => u * v x) = fun x => u * deriv v x :=
   funext fun _ => deriv_const_mul_field u
 
+-- TODO: this lemma should be renamed, to include `_fun` in its name
 theorem deriv_const_mul_id (c : 𝕜) : deriv (fun y => c * y) x = c := by
   simp only [deriv_const_mul c differentiableAt_fun_id, deriv_id'', mul_one]
 
@@ -416,25 +385,18 @@ theorem HasStrictDerivAt.finsetProd (hf : ∀ i ∈ u, HasStrictDerivAt (f i) (f
     HasStrictDerivAt (∏ i ∈ u, f i) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) x := by
   convert! HasStrictDerivAt.fun_finsetProd hf; simp
 
-theorem deriv_fun_finsetProd (hf : ∀ i ∈ u, DifferentiableAt 𝕜 (f i) x) :
-    deriv (∏ i ∈ u, f i ·) x = ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • deriv (f i) x :=
-  (HasDerivAt.fun_finsetProd fun i hi ↦ (hf i hi).hasDerivAt).deriv
-
+@[to_fun deriv_fun_finsetProd]
 theorem deriv_finsetProd (hf : ∀ i ∈ u, DifferentiableAt 𝕜 (f i) x) :
     deriv (∏ i ∈ u, f i) x = ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • deriv (f i) x :=
   (HasDerivAt.finsetProd fun i hi ↦ (hf i hi).hasDerivAt).deriv
 
-theorem derivWithin_fun_finsetProd (hf : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
-    derivWithin (∏ i ∈ u, f i ·) s x =
-      ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • derivWithin (f i) s x := by
-  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
-  · exact (HasDerivWithinAt.fun_finsetProd fun i hi ↦ (hf i hi).hasDerivWithinAt).derivWithin hsx
-  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
-
+@[to_fun derivWithin_fun_finsetProd]
 theorem derivWithin_finsetProd (hf : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
     derivWithin (∏ i ∈ u, f i) s x =
       ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • derivWithin (f i) s x := by
-  convert! derivWithin_fun_finsetProd hf; simp
+  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
+  · exact (HasDerivWithinAt.finsetProd fun i hi ↦ (hf i hi).hasDerivWithinAt).derivWithin hsx
+  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
 end HasDeriv
 

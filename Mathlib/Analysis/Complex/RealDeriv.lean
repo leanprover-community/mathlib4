@@ -23,7 +23,7 @@ assert_not_exists IsConformalMap Conformal
 
 section RealDerivOfComplex
 
-/-! ### Differentiability of the restriction to `ℝ` of complex functions -/
+/-! ## Differentiability of the restriction to `ℝ` of complex functions -/
 
 open Complex
 
