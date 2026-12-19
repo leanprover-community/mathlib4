@@ -299,7 +299,7 @@ lemma exists_primesOver_under_adjoin_eq_singleton_and_residueField_bijective
     rw [← AlgHom.range_eq_top, ← top_le_iff, ← ht]
     refine adjoin_singleton_le ?_
     use algebraMap (R[t]) _ ⟨t, self_mem_adjoin_singleton _ _⟩
-    rw [AlgHom.toRingHom_eq_coe, IsScalarTower.coe_toAlgHom, ← IsScalarTower.algebraMap_apply]
+    rw [IsScalarTower.toRingHom_toAlgHom, ← IsScalarTower.algebraMap_apply]
     rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -314,7 +314,7 @@ private lemma exists_hasStandardEtaleSurjectionOn_of_finite
   let := Localization.AtPrime.algebraOfLiesOver Q' Q
   have : Module.Finite S' S := .of_restrictScalars_finite R _ _
   have : IsUnramifiedAt S' Q := .of_restrictScalars R _
-  have hφ : Function.Bijective (Localization.localRingHom Q' Q S'.val rfl) :=
+  have hφ : Function.Bijective (Localization.localRingHom Q' Q S'.val.toRingHom rfl) :=
     ⟨Localization.localRingHom_injective_of_primesOver_eq_singleton hQ',
       Localization.localRingHom_surjective_of_primesOver_eq_singleton hQ' hQ'Q.2⟩
   obtain ⟨r, hrQ', H⟩ := Localization.exists_awayMap_bijective_of_residueField_surjective hQ' hQ'Q.2

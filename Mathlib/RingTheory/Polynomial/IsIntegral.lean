@@ -206,7 +206,7 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
       exact this (f := g) (RingHom.IsIntegralElem.of_map
         (g := (rename ((↑) : f.vars → σ)).toRingHom) (rename_injective _ Subtype.val_injective)
         (.of_comp (f := (killCompl (f := ((↑) : f.vars → σ)) Subtype.val_injective).toRingHom) <| by
-        simp only [AlgHom.toRingHom_eq_coe, algebraMap_def, RingHom.coe_coe, hg]
+        simp only [algebraMap_def, AlgHom.coe_toRingHom, hg]
         convert
           H.map
             ((rename Subtype.val).comp
@@ -223,9 +223,9 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
         (by convert H <;> aesop)) (n.embDomain e.symm)
     simpa [Finsupp.embDomain_eq_mapDomain, coeff_rename_mapDomain _ e.symm.injective] using! this
   · intro f H n
-    refine .of_map (g := (isEmptyAlgEquiv _ PEmpty).symm.toRingHom)
-      (isEmptyAlgEquiv _ PEmpty).symm.injective
+    refine .of_map (g := (isEmptyAlgEquiv _ PEmpty).symm.toRingHom) ?_
       (.of_comp (f := (isEmptyAlgEquiv _ PEmpty).toRingHom) ?_)
+    · exact (isEmptyAlgEquiv _ PEmpty).symm.injective
     convert H
     · ext r m <;> simp [Subsingleton.elim m 0, C, X, monomial, map]
     · obtain rfl := Subsingleton.elim n 0
