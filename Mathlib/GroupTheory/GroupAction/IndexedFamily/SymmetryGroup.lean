@@ -50,14 +50,14 @@ lemma prodMk_smul_def (g : G) (f : Equiv.Perm ι) (t : ι → X) :
     (g, f) • t = (g • t) ∘ f.symm :=
   rfl
 
-lemma smul_prod_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
+lemma smul_prodMk_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
     ((g, f) • t) i = g • t (f.symm i) :=
   rfl
 
-@[simp] lemma smul_prod_one (g : G) (t : ι → X) : (g, (1 : Equiv.Perm ι)) • t = g • t :=
+@[simp] lemma smul_prodMk_one (g : G) (t : ι → X) : (g, (1 : Equiv.Perm ι)) • t = g • t :=
   rfl
 
-@[simp] lemma smul_prod_refl (g : G) (t : ι → X) :
+@[simp] lemma smul_prodMk_refl (g : G) (t : ι → X) :
     (g, (Equiv.refl ι : Equiv.Perm ι)) • t = g • t :=
   rfl
 
@@ -115,22 +115,22 @@ variable (G) in
     symmetryGroup G (t ∘ e) = symmetryGroup G t := by
   ext g
   simp_rw [mem_symmetryGroup_iff_exists]
-  refine ⟨fun ⟨e, he⟩ ↦ ?_, fun ⟨e, he⟩ ↦ ?_⟩
-  · refine ⟨((EquivLike.toEquiv f).symm.trans e).trans (EquivLike.toEquiv f), ?_⟩
+  refine ⟨fun ⟨e', he'⟩ ↦ ?_, fun ⟨e', he'⟩ ↦ ?_⟩
+  · refine ⟨((EquivLike.toEquiv e).symm.trans e').trans (EquivLike.toEquiv e), ?_⟩
     ext i
-    simpa using congr($he ((EquivLike.toEquiv f).symm i))
-  · refine ⟨((EquivLike.toEquiv f).trans e).trans (EquivLike.toEquiv f).symm, ?_⟩
+    simpa using congr($he' ((EquivLike.toEquiv e).symm i))
+  · refine ⟨((EquivLike.toEquiv e).trans e').trans (EquivLike.toEquiv e).symm, ?_⟩
     ext i
-    simpa using congr(($he ∘ f) i)
+    simpa using congr(($he' ∘ e) i)
 
 variable (G) in
 @[simp] lemma symmetryGroup_comp_of_bijective (t : ι → X) {f : ι' → ι} (h : Bijective f) :
     symmetryGroup G (t.comp f) = symmetryGroup G t :=
-  symmetryGroup_comp G t <| Equiv.ofBijective f h
+  symmetryGroup_comp_equiv G t <| Equiv.ofBijective f h
 
 lemma symmetryGroup_smul (t : ι → X) (g : G) :
     symmetryGroup G (g • t) = (ConjAct.toConjAct g) • symmetryGroup G t := by
-  simp_rw [← smul_prod_one, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
+  simp_rw [← smul_prodMk_one, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   ext h
   simp only [Subgroup.mem_map, MulAction.mem_stabilizer_iff, MulEquiv.coe_toMonoidHom,
     MulAut.conj_apply, Prod.inv_mk, inv_one, Prod.exists, Prod.mk_mul_mk, one_mul, mul_one,
