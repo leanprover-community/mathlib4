@@ -782,6 +782,6 @@ instance IsSymmetricOrder.toClosedIciTopology [TopologicalSpace X] [T1Space X] :
 
 instance IsSymmetricOrder.toOrderClosedTopology [TopologicalSpace X] [T2Space X] :
     OrderClosedTopology X where
-  isClosed_le' := by simp_rw [le_iff_eq]; exact t2_iff_isClosed_diagonal.mp ‹T2Space α›
+  isClosed_le' := by simp_rw [le_iff_eq]; exact t2_iff_isClosed_diagonal.mp ‹T2Space X›
 
 end IsSymmetricOrder
