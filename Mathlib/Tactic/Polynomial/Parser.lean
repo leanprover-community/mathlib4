@@ -7,7 +7,6 @@ module
 
 public meta import Mathlib.Algebra.Ring.Rat
 public meta import Mathlib.Tactic.Polynomial.CoeffList
-public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Tactic.NormNum.Core
@@ -21,16 +20,9 @@ public import Mathlib.Tactic.Polynomial.Core
 
 public meta section
 
-open Lean Meta Qq
+open Lean Meta Mathlib.Meta.NormNum
 
 namespace Mathlib.Tactic.Polynomial
-
-/-- The rational value of `e`, by `norm_num`. -/
-def ratOf (e : Expr) : MetaM ℚ := do
-  let ⟨u, α, e⟩ ← inferTypeQ' e
-  let some q := (← observing? (Mathlib.Meta.NormNum.derive (u := u) (α := α) e)).bind (·.toRat)
-    | throwError "cannot read{indentExpr e}\nas a rational number"
-  return q
 
 /-- The coefficients of a polynomial expression, constant term first and without trailing zeros. -/
 partial def coeffsOf (e : Expr) : MetaM (List ℚ) :=
@@ -44,7 +36,7 @@ where
     | Neg.neg _ _ p => return coeffAddSmul (-1) (← go p) []
     | HMul.hMul _ _ _ _ p q => return coeffMul (← go p) (← go q)
     | HPow.hPow _ _ _ _ p k =>
-      return (List.replicate (← ratOf k).num.toNat (← go p)).foldl coeffMul [1]
+      return (List.replicate (← intOf k).toNat (← go p)).foldl coeffMul [1]
     | Polynomial.X _ _ => return [0, 1]
     | DFunLike.coe _ _ _ _ f c =>
       match_expr f with
