@@ -14,7 +14,6 @@ public import Mathlib.Topology.Path
 This file introduces a structure `TopCat.Path` for paths between
 two points of an object `X : TopCat`. The data is defined using
 a morphism `I ⟶ X` in the category `TopCat`.
-
 -/
 
 @[expose] public section
@@ -42,11 +41,11 @@ variable {X} in
 @[simps!]
 def pathEquiv {x y : X} : X.Path x y ≃ _root_.Path x y where
   toFun p :=
-    { toContinuousMap := p.hom.hom.comp TopCat.I.homeomorph.symm
+    { toContinuousMap := p.hom.hom.comp TopCat.I.homeomorph.symm.toContinuousMap
       source' := p.hom₀
       target' := p.hom₁ }
   invFun p :=
-    { hom := ofHom (p.toContinuousMap.comp (toContinuousMap TopCat.I.homeomorph))
+    { hom := ofHom (p.toContinuousMap.comp (ContinuousMap.ofClass TopCat.I.homeomorph))
       hom₀ := p.source'
       hom₁ := p.target' }
 

@@ -5,15 +5,14 @@ Authors: Eric Wieser
 -/
 module
 
-public import Batteries.Logic
-public import Mathlib.Init
+import Batteries.Logic
+import Mathlib.Init
 
 /-!
 # Extra facts about `PProd`
 -/
 
 @[expose] public section
-
 
 open Function
 

@@ -18,8 +18,9 @@ topological space.
 
 public section
 
+open Filter Set OrderDual
 
-open Filter Set OrderDual Topology
+open scoped Topology
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X] {a : X} {s t : Set X}
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 /-!
-
 # The exponent of purely inseparable extensions
 
 This file defines the exponent of a purely inseparable extension (if one exists) and
@@ -20,22 +19,21 @@ it gives cleaner API. To use the results in a context with `[ExpChar K p]`, cons
 
 ## Main definitions
 
-- `IsPurelyInseparable.HasExponent`: typeclass to assert a purely inseparable field extension
+* `IsPurelyInseparable.HasExponent`: typeclass to assert a purely inseparable field extension
   `L / K` has an exponent, that is a smallest natural number `e` such that
   `a ^ ringExpChar K ^ e ∈ K` for all `a ∈ L`.
-- `IsPurelyInseparable.exponent`: the exponent of a purely inseparable field extension.
-- `IsPurelyInseparable.elemExponent`: the exponent of an element of a purely inseparable
+* `IsPurelyInseparable.exponent`: the exponent of a purely inseparable field extension.
+* `IsPurelyInseparable.elemExponent`: the exponent of an element of a purely inseparable
   field extension, that is the smallest natural number `e` such that `a ^ ringExpChar K ^ e ∈ K`.
-- `IsPurelyInseparable.iterateFrobenius`: the iterated Frobenius map (ring homomorphism) `L →+* K`
+* `IsPurelyInseparable.iterateFrobenius`: the iterated Frobenius map (ring homomorphism) `L →+* K`
   for purely inseparable field extension `L / K` with exponent; for `n ≥ exponent K L`, it acts like
   `x ↦ x ^ p ^ n` but the codomain is the base field `K`.
-- `IsPurelyInseparable.iterateFrobeniusₛₗ`: version of `iterateFrobenius` as a semilinear map over
+* `IsPurelyInseparable.iterateFrobeniusₛₗ`: version of `iterateFrobenius` as a semilinear map over
   a subfield `F` of `K`, w.r.t. the iterated Frobenius homomorphism on `F`.
 
 ## Tags
 
 purely inseparable
-
 -/
 
 @[expose] public section
@@ -60,7 +58,7 @@ theorem hasExponent_iff' (p : ℕ) [ExpChar K p] :
   ringExpChar.eq K p ▸ hasExponent_iff K L
 
 open scoped Classical in
-/-- The *exponent* of a purely inseparable extension is the smallest
+/-- The _exponent_ of a purely inseparable extension is the smallest
 natural number `e` such that `a ^ ringExpChar K ^ e ∈ K` for all `a ∈ L`. -/
 noncomputable def exponent [HasExponent K L] : ℕ :=
   Nat.find ‹HasExponent K L›.has_exponent
@@ -167,7 +165,7 @@ theorem algebraMap_elemReduct_eq' (p : ℕ) [ExpChar K p] (a : L) :
 
 theorem elemExponent_def (a : L) :
     a ^ ringExpChar K ^ elemExponent K a ∈ (algebraMap K L).range :=
-  RingHom.mem_range.mpr <| ⟨_, algebraMap_elemReduct_eq K a⟩
+  RingHom.mem_range.mpr ⟨_, algebraMap_elemReduct_eq K a⟩
 
 /-- Version of `elemExponent_def` using `ExpChar`. -/
 theorem elemExponent_def' (p : ℕ) [ExpChar K p] (a : L) :
@@ -180,7 +178,7 @@ theorem elemExponent_le_of_pow_mem {a : L} {n : ℕ}
   let ⟨p, _⟩ := ExpChar.exists K
   rcases ‹ExpChar K p› with _ | ⟨hp⟩
   · exact elemExponent_eq_zero_of_charZero K a ▸ Nat.zero_le _
-  · obtain ⟨y, hy⟩ := RingHom.mem_range.mp <| h
+  · obtain ⟨y, hy⟩ := RingHom.mem_range.mp h
     let f := X ^ ringExpChar K ^ n - C y
     have hf₁ : f.aeval a = 0 := by rwa [map_sub, aeval_C, aeval_X_pow, sub_eq_zero, eq_comm]
     have hf₂ : f.Monic := monic_X_pow_sub_C y <| Nat.pos_iff_ne_zero.mp <| expChar_pow_pos K _ _

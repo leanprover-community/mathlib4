@@ -7,7 +7,8 @@ Authors: Matteo Cipollina, Stefan Kebekus
 module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
-public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
 /-!
 # Integral Presentation of the Proximity Function
@@ -17,8 +18,11 @@ If `f : ℂ → ℂ` is meromorphic, this file establishes a presentation of the
 and logarithmic counting functions, and is one of the key ingredients in the proof of Cartan's
 classic formula for the characteristic function.
 
-See Section VI.2 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
-discussion.
+See Section VI.2 of {cite "lang1987"}[Lang 1987] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section
@@ -32,7 +36,7 @@ variable {f : ℂ → ℂ} {R : ℝ}
 namespace Cartan
 
 /-!
-### Integrability of the Cartan Kernel
+## Integrability of the Cartan Kernel
 
 The proof of the integral presentation of the proximity function relies on an extended computation,
 applying Fubini's theorem to the Cartan kernel of integration. This section defines the kernel and
@@ -53,7 +57,8 @@ integrable as a function in `α`.
 lemma integrableOn_cartanKernel_left (f : ℂ → ℂ) (R : ℝ) (β : ℝ) :
     IntegrableOn (cartanKernel f R · β) (Ioc 0 (2 * π)) := by
   apply (intervalIntegrable_iff_integrableOn_Ioc_of_le two_pi_pos.le).1
-  simpa [cartanKernel, norm_sub_rev, CircleIntegrable] using circleIntegrable_log_norm_sub_const 1
+  have : CircleIntegrable (log ‖f (circleMap 0 R β) - ·‖) 0 1 := by fun_prop
+  simpa [cartanKernel, CircleIntegrable] using this
 
 /--
 If `f : ℂ → ℂ` is measurable, then the Cartan kernel of integration is measurable as a function in
@@ -192,7 +197,8 @@ integrability of the integrand.
 theorem circleIntegrable_circleAverage_log_norm_sub (h : Meromorphic f) :
     CircleIntegrable (fun a ↦ circleAverage (log ‖f · - a‖) 0 R) 0 1 := by
   by_cases hR : R = 0
-  · simp [hR, circleAverage_zero, norm_sub_rev, circleIntegrable_log_norm_sub_const]
+  · simp only [hR, circleAverage_zero]
+    fun_prop
   rw [CircleIntegrable, intervalIntegrable_iff_integrableOn_Ioc_of_le two_pi_pos.le]
   apply IntegrableOn.congr_fun
     ((Cartan.integrableOn_intervalIntegral_cartanKernel_right (R := R) h).const_mul (2 * π)⁻¹)

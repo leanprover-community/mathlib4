@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+
 /-!
 # Partial homeomorphisms: Images of sets
 
@@ -31,7 +32,9 @@ then it should use `e.source ∩ s` or `e.target ∩ t`, not `s ∩ e.source` or
 
 @[expose] public section
 
-open Set Filter Topology
+open Set Filter
+
+open scoped Topology
 
 variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -56,7 +59,8 @@ In this section we transfer API about `PartialEquiv.IsImage` to open partial hom
 add a few `OpenPartialHomeomorph`-specific lemmas like `OpenPartialHomeomorph.IsImage.closure`.
 -/
 
-/-- We say that `t : Set Y` is an image of `s : Set X` under an open partial homeomorphism `e`
+/--
+We say that `t : Set Y` is an image of `s : Set X` under an open partial homeomorphism `e`
 if any of the following equivalent conditions hold:
 
 * `e '' (e.source ∩ s) = e.target ∩ t`;
@@ -202,7 +206,6 @@ theorem preimage_frontier (s : Set Y) :
 
 end IsImage
 
-
 section restrOpen
 /-!
 ## Restriction
@@ -262,7 +265,7 @@ theorem restr_univ {e : OpenPartialHomeomorph X Y} : e.restr univ = e :=
 @[simp, grind =]
 theorem restr_source_inter (s : Set X) : e.restr (e.source ∩ s) = e.restr s := by
   refine OpenPartialHomeomorph.ext _ _ (fun x => rfl) (fun x => rfl) ?_
-  simp [e.open_source.interior_eq, ← inter_assoc]
+  simp [e.open_source.interior_eq]
 
 end restrOpen
 
@@ -297,7 +300,6 @@ theorem ofSet_univ_eq_refl : ofSet univ isOpen_univ = OpenPartialHomeomorph.refl
   ext <;> simp
 
 end ofSet
-
 
 /-! `EqOnSource`: equivalence on their source -/
 section EqOnSource
