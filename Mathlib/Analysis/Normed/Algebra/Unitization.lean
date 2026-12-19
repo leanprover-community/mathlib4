@@ -258,6 +258,9 @@ lemma nnNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖₊ = ‖a‖₊ :=
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_inr := nnNorm_inr
 
+lemma eNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ₑ = ‖a‖ₑ := by
+  simp [eNorm_eq_nnNorm, nnNorm_inr]
+
 lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm (inrNonUnitalAlgHom 𝕜 A) norm_inr
 
@@ -268,6 +271,9 @@ lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization �
   isometry_inr.nnDist_eq a b
 
 @[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
+
+lemma eDist_inr (a b : A) : edist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = edist a b :=
+  isometry_inr a b
 
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/
