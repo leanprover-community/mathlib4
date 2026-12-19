@@ -5,8 +5,8 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.FieldTheory.Separable
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Finiteness.Quotient
 
@@ -61,9 +61,6 @@ section prime
 
 variable [p.IsPrime] [q.IsPrime] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
   [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
-
-instance : Algebra.IsAlgebraic (A ⧸ p) p.ResidueField :=
-  IsLocalization.isAlgebraic _ (nonZeroDivisors (A ⧸ p))
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.IsIntegral A B] :

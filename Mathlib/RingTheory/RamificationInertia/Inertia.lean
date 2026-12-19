@@ -5,9 +5,10 @@ Authors: Thomas Browning
 -/
 module
 
-import Mathlib.RingTheory.Finiteness.Quotient
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.QuasiFinite.Basic
+
+import Mathlib.RingTheory.Finiteness.Quotient
 
 /-!
 # Inertia degree
@@ -35,12 +36,14 @@ section
 variable {S : Type*} [CommRing S] (q : Ideal S) (R : Type*) [CommRing R] [Algebra R S]
 
 open scoped Classical in
-/-- Given a prime ideal `q` of an `R`-algebra `S`, the inertia degree of `q` over `R` is defined
+/--
+Given a prime ideal `q` of an `R`-algebra `S`, the inertia degree of `q` over `R` is defined
 to be the degree of the residue field of `q` over the residue field of its preimage `p` in `R`.
 
 When `q` is not prime, we use a junk value of `0`.
 
-This will eventually replace the existing definition of `Ideal.inertiaDeg'`. -/
+This will eventually replace the existing definition of `Ideal.inertiaDeg'`.
+-/
 noncomputable def inertiaDeg : ℕ :=
   if _ : q.IsPrime then
     letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
@@ -200,7 +203,7 @@ theorem absNorm_pow_inertiaDeg [Module.Finite R S] [q.IsPrime] [q.LiesOver p]
   have := isPrime_of_liesOver q p
   have := isMaximal_of_isPrime_of_ne_bot p hp
   have := IsMaximal.of_liesOver_isMaximal q p
-  exact cardQuot_pow_inertiaDeg p q
+  rw [absNorm_apply, absNorm_apply, cardQuot_pow_inertiaDeg p q]
 
 @[deprecated (since := "2026-07-03")] alias absNorm_pow_inertiaDeg' := absNorm_pow_inertiaDeg
 

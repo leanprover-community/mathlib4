@@ -5,8 +5,9 @@ Authors: Jeremy Avigad, Robert Y. Lewis
 -/
 module
 
-import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
+
+import Mathlib.Algebra.Order.Group.Unbundled.Basic
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
 /-!
@@ -104,7 +105,7 @@ theorem not_isCyclic_of_denselyOrdered [DenselyOrdered α] [Nontrivial α] : ¬I
   · rcases exists_between hlt with ⟨b, hab, hb⟩
     rcases ha b with ⟨k, rfl⟩
     suffices 0 < k ∧ k < 1 by lia
-    rw [← one_lt_inv'] at hlt
+    rw [← one_lt_inv] at hlt
     simp_rw [← zpow_lt_zpow_iff_right hlt]
     simp_all
   · rcases exists_ne (1 : α) with ⟨b, hb⟩

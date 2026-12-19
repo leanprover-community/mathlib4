@@ -5,11 +5,11 @@ Authors: Anne Baanen
 -/
 module
 
-public meta import Lean.Util.Heartbeats
-public meta import Lean.Elab.InfoTree.Util
-public meta import Mathlib.Lean.Elab.Tactic.Meta
 public meta import Lean.Compiler.IR.CompilerM
-public import Lean.Elab.Command
+public meta import Lean.Elab.Command
+public meta import Lean.Elab.InfoTree.Util
+public meta import Lean.Util.Heartbeats
+public meta import Mathlib.Lean.Elab.Tactic.Meta
 public import Mathlib.Lean.ContextInfo
 
 /-! # Tactic analysis framework
@@ -64,25 +64,28 @@ structure TacticNode where
   ctxI : ContextInfo
   /-- `TacticInfo` at the infotree node. -/
   tacI : TacticInfo
-  /-- This tactic is allowed to fail because it is in a `try`/`anyGoals`/etc block. -/
-  mayFail : Bool
 
-/-- Run tactic code, given by a piece of syntax, in the context of a tactic info node.
+/--
+Run tactic code, given by a piece of syntax, in the context of a tactic info node.
 
-Convenience abbreviation for `ContextInfo.runTacticCode`. -/
+Convenience abbreviation for `ContextInfo.runTacticCode`.
+-/
 abbrev TacticNode.runTacticCode (i : TacticNode) :
     MVarId → Syntax → CommandElabM (List MVarId) :=
   i.ctxI.runTacticCode i.tacI
 
-/-- Run tactic code, capturing InfoTrees for extracting "Try this:" suggestions.
+/--
+Run tactic code, capturing InfoTrees for extracting "Try this:" suggestions.
 
 Returns both the resulting goals and the InfoTrees produced during tactic execution.
-Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions. -/
+Use `collectTryThisSuggestions` from `Mathlib.Lean.Elab.InfoTree` to extract suggestions.
+-/
 abbrev TacticNode.runTacticCodeCapturingInfoTree (i : TacticNode) :
     MVarId → Syntax → CommandElabM (List MVarId × PersistentArray InfoTree) :=
   i.ctxI.runTacticCodeCapturingInfoTree i.tacI
 
-/-- Stores the configuration for a tactic analysis pass.
+/--
+Stores the configuration for a tactic analysis pass.
 
 This provides the low-level interface into the tactic analysis framework.
 -/
@@ -97,7 +100,8 @@ structure Config where
 extending `Config` with some declaration meta-information.
 -/
 structure Pass extends Config where
-  /-- The option corresponding to this pass, used to enable it.
+  /--
+  The option corresponding to this pass, used to enable it.
 
   Example: `linter.tacticAnalysis.grindReplacement`.
   -/
@@ -163,7 +167,7 @@ initialize registerBuiltinAttribute {
     | _ => throwUnsupportedSyntax
 }
 
-/-- Parse an infotree to find all the sequences of tactics contained within `stx`.
+/-- Parse an infotree to find all the sequences of tactics contained in the original syntax.
 
 We consider a sequence here to be a maximal interval of tactics joined by `;` or newlines.
 This function returns an array of sequences. For example, a proof of the form:
@@ -174,6 +178,7 @@ by
   · tac4; tac5
 ```
 would result in three sequences:
+
 * `#[tac1, (· tac2; tac3), (· tac4; tac5)]`
 * `#[tac2, tac3]`
 * `#[tac4, tac5]`
@@ -181,57 +186,34 @@ would result in three sequences:
 Similarly, a declaration with multiple `by` blocks results in each of the blocks getting its
 own sequence.
 -/
-def findTacticSeqs (tree : InfoTree) : CommandElabM (Array (Array TacticNode)) := do
-  -- Turn the CommandElabM into a surrounding context for traversing the tree.
-  let ctx ← read
-  let state ← get
-  let ctxInfo := { env := state.env, fileMap := ctx.fileMap, ngen := state.ngen }
-  let out ← tree.visitM (m := CommandElabM) (ctx? := some ctxInfo)
-    (fun _ _ _ => pure true) -- Assumption: a tactic can occur as a child of any piece of syntax.
-    (fun ctx i _c cs => do
-      let relevantChildren := (cs.filterMap id).toArray
-      let childTactics := relevantChildren.filterMap Prod.fst
-      let childSequences := (relevantChildren.map Prod.snd).flatten
-      let stx := i.stx
-      -- Tactic sequencing operators: collect all the child tactics into a new sequence.
-      -- This must happen regardless of source info, as `have h := by ...` creates tacticSeq
-      -- nodes with synthetic source info.
-      if stx.getKind ∈ [``Lean.Parser.Tactic.tacticSeq, ``Lean.Parser.Tactic.tacticSeq1Indented,
-          ``Lean.Parser.Term.byTactic] then
-        return (none, if childTactics.isEmpty then
-            childSequences
-          else
-            childSequences.push childTactics)
-      if let some (.original _ _ _ _) := stx.getHeadInfo? then
-        -- Punctuation: skip this.
-        if stx.getKind ∈ [`«;», `Lean.cdotTk, `«]», nullKind, `«by»] then
-          return (none, childSequences)
-        -- Tactic modifiers: return the children unmodified.
-        if stx.getKind ∈ [``Lean.Parser.Tactic.withAnnotateState] then
-          return (childTactics[0]?, childSequences)
+def findTacticSeqs (tree : InfoTree) : Array (Array TacticNode) :=
+  tree.foldInfoTree (init := #[]) fun ctx tree seqs ↦ Id.run do
+    let .node (.ofTacticInfo i) trees := tree | return seqs
+    unless i.elaborator == `Lean.Elab.Tactic.evalTacticSeq1Indented do
+      return seqs
+    -- Note: `have h := by ...` creates tacticSeq nodes with synthetic source info,
+    -- so we cannot filter out synthetic tactic sequences.
+    let tacs := trees.foldl (init := #[]) fun
+      | tacs, .node (.ofTacticInfo i) _ =>
+        -- Exclude atomic tactics like `;`.
+        -- Exclude tactics with synthetic source info, as they aren't user-written.
+        if !i.stx.isAtom && i.stx.getHeadInfo? matches some (.original ..) then
+          tacs.push ⟨ctx, i⟩
+        else
+          tacs
+      | tacs, _ => tacs
+    if tacs.isEmpty then
+      return seqs
+    return seqs.push tacs
 
-        -- Remaining options: plain pieces of syntax.
-        -- We discard `childTactics` here, because those are either already picked up by a
-        -- sequencing operator, or come from macros.
-        if let .ofTacticInfo i := i then
-          let childSequences :=
-            -- This tactic accepts the failure of its children.
-            if stx.getKind ∈ [``Lean.Parser.Tactic.tacticTry_, ``Lean.Parser.Tactic.anyGoals] then
-              childSequences.map (·.map fun i => { i with mayFail := true })
-            else
-              childSequences
-          return (some ⟨ctx, i, false⟩, childSequences)
-        return (none, childSequences)
-      else
-        return (none, childSequences))
-  return (out.map Prod.snd).getD #[]
-
-/-- Tag `msg` as a finding of the pass enabled by `opt`, copying the shape of
+/--
+Tag `msg` as a finding of the pass enabled by `opt`, copying the shape of
 `Lean.Linter.logLint` (core has no `MessageData`-level helper for this, so keep the two in sync):
 the kind becomes `opt.name`, `Lean.Linter.linterMessageTag` sits directly inside it, and a note
 on how to disable the pass is appended.
 
-Errors, and messages that are already linter messages, are returned unchanged. -/
+Errors, and messages that are already linter messages, are returned unchanged.
+-/
 def tagLintMessage (opt : Lean.Option Bool) (msg : Message) : Message :=
   if msg.severity == .error || msg.data.isLinterMessage then
     msg
@@ -263,11 +245,12 @@ def runPasses (configs : Array Pass) (trees : PersistentArray InfoTree) : Comman
   if enabledConfigs.isEmpty then
     return
   for i in trees do
-    for seq in (← findTacticSeqs i) do
+    for seq in findTacticSeqs i do
       for (opt, config) in enabledConfigs do
         withLintTagging opt <| config.run seq
 
-/-- A tactic analysis framework.
+/--
+A tactic analysis framework.
 It is aimed at allowing developers to specify refactoring patterns,
 which will be tested against a whole project,
 to report proposed changes.
@@ -356,9 +339,12 @@ def testTacticSeq (config : ComplexConfig) (tacticSeq : Array (TSyntax `tactic))
       let (oldGoals, oldHeartbeats) ← withHeartbeats <|
         try
           i.runTacticCode goal stx
-        catch e =>
-          if !i.mayFail then
-            logWarning m!"original tactic '{stx}' failed: {e.toMessageData}"
+        catch _ =>
+          -- We can encounter an error in two cases:
+          -- 1. The original tactic is run in a context where it is allowed to fail (e.g. `try`/`any_goals`).
+          -- 2. There is an internal bug in tacticAnalysis.
+          -- Since excluding case 1 is too expensive, we silently let the error pass also in case 2.
+          -- See also https://github.com/leanprover-community/mathlib4/pull/44445
           return [goal]
       let (new, newHeartbeats) ← withHeartbeats <| config.test i.ctxI i.tacI ctx goal
       if let some msg ← config.tell stx oldGoals oldHeartbeats new newHeartbeats  then

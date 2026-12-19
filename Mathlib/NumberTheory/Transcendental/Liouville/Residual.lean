@@ -6,6 +6,7 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
+
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.Instances.Irrational
 
@@ -17,7 +18,6 @@ similar statement about irrational numbers.
 -/
 
 public section
-
 
 open scoped Filter
 

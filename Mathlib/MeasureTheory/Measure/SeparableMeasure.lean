@@ -58,7 +58,7 @@ written `≠ ∞` rather than `< ∞`. See `Ne.lt_top` and `ne_of_lt` to switch 
 
 ## References
 
-* [D. L. Cohn, *Measure Theory*][cohn2013measure]
+* {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_]
 
 ## Tags
 
@@ -86,7 +86,8 @@ sets with finite measure.
 
 The term "measure-dense" is justified by the fact that the approximating condition translates
 to the usual notion of density in the metric space made by constant indicators of measurable sets
-equipped with the `Lᵖ` norm. -/
+equipped with the `Lᵖ` norm.
+-/
 structure Measure.MeasureDense (μ : Measure X) (𝒜 : Set (Set X)) : Prop where
   /-- Each set has to be measurable. -/
   measurable : ∀ s ∈ 𝒜, MeasurableSet s
@@ -118,8 +119,7 @@ theorem Measure.MeasureDense.completion (h𝒜 : μ.MeasureDense 𝒜) : μ.comp
     refine ⟨t, ht, ?_⟩
     convert hμst using 1
     rw [completion_apply]
-    exact measure_congr <| ae_eq_set_symmDiff (NullMeasurableSet.toMeasurable_ae_eq hs).symm
-      Filter.EventuallyEq.rfl
+    exact measure_congr <| ae_eq_set_symmDiff (NullMeasurableSet.toMeasurable_ae_eq hs).symm .rfl
 
 /-- If a family of sets `𝒜` is measure-dense in `X`, then any measurable set with finite measure
 can be approximated by sets in `𝒜` with finite measure. -/
@@ -235,7 +235,7 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite [IsFiniteMeasur
                     toReal_sub_of_le (ha := measure_ne_top _ _)]
                   · apply lt_of_le_of_lt (sub_le_dist ..)
                     simp only [Finset.mem_range, Nat.lt_add_one_iff]
-                    exact (dist_comm (α := ℝ) .. ▸ hN N (le_refl N))
+                    exact (dist_comm (X := ℝ) .. ▸ hN N (le_refl N))
                   · exact measure_mono <| iUnion_subset <|
                       fun i ↦ iUnion_subset fun _ ↦ subset_iUnion f i
                   · exact iUnion_subset <| fun i ↦ iUnion_subset (fun _ ↦ subset_iUnion f i)
@@ -282,7 +282,8 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite (h𝒜 : I
     -- We use the fact that we already know this is true for finite measures. As `⋃ n, T n = X`,
     -- we have that `μ ((T n) ∩ s) ⟶ μ s`.
     have mono : Monotone (fun n ↦ (T n) ∩ s) := fun m n hmn ↦ inter_subset_inter_left s
-        (biUnion_subset_biUnion_left fun k hkm ↦ Nat.le_trans hkm hmn)
+        (biUnion_subset_biUnion_left (s := {k | k ≤ m}) (s' := {k | k ≤ n})
+          fun k hkm ↦ Nat.le_trans hkm hmn)
     have := tendsto_measure_iUnion_atTop (μ := μ) mono
     rw [← tendsto_toReal_iff] at this
     · -- We can therefore choose `N` such that `μ s - μ ((S N) ∩ s) < ε/2`.
@@ -298,7 +299,7 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite (h𝒜 : I
       -- We can then use `t ∩ (S N)`, because `S N ∈ 𝒜` by hypothesis.
       -- `μ (s ∆ (t ∩ S N))`
       --   `≤ μ (s ∆ (s ∩ S N)) + μ ((s ∩ S N) ∆ (t ∩ S N))`
-      --   `= μ s - μ (s ∩ S N) + μ (s ∆ t) ∩ S N) < ε`.
+      --   `= μ s - μ (s ∩ S N) + μ ((s ∆ t) ∩ S N) < ε`.
       refine ⟨t ∩ T N, h𝒜.inter_mem t_mem (T_mem N), ?_⟩
       calc
         μ (s ∆ (t ∩ T N))
@@ -393,13 +394,11 @@ instance [CountablyGenerated X] [SFinite μ] : IsSeparable μ where
         rcases h𝒜.approx s ms this ε ε_pos with ⟨t, t_mem, ht⟩
         refine ⟨t ∩ μ.sigmaFiniteSet, ⟨t, t_mem, rfl⟩, ?_⟩
         have : μ (s ∆ (t ∩ μ.sigmaFiniteSet) \ μ.sigmaFiniteSet) = 0 := by
-          rw [sdiff_eq_compl_inter, inter_symmDiff_distrib_left, ← ENNReal.bot_eq_zero, eq_bot_iff]
+          rw [sdiff_eq_compl_inter, inter_symmDiff_distrib_left, ← nonpos_iff_eq_zero]
           calc
             μ ((μ.sigmaFiniteSetᶜ ∩ s) ∆ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)))
-              ≤ μ ((μ.sigmaFiniteSetᶜ ∩ s) ∪ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet))) :=
-                measure_mono symmDiff_subset_union
-            _ ≤ μ (μ.sigmaFiniteSetᶜ ∩ s) + μ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)) :=
-                measure_union_le _ _
+              ≤ μ (μ.sigmaFiniteSetᶜ ∩ s) + μ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)) := by
+                grw [symmDiff_subset_union, measure_union_le]
             _ = 0 := by
                 rw [inter_comm, ← μ.restrict_apply ms, hs, ← inter_assoc, inter_comm,
                   ← inter_assoc, inter_compl_self, empty_inter, measure_empty, zero_add]
@@ -418,7 +417,7 @@ end IsSeparable
 
 section SecondCountableLp
 
-/-! ### A sufficient condition for $L^p$ spaces to be second-countable -/
+/-! ### A sufficient condition for $`L^p` spaces to be second-countable -/
 
 /-- If the measure `μ` is separable (in particular if `X` is countably generated and `μ` is
 `s`-finite), if `E` is a second-countable `NormedAddCommGroup`, and if `1 ≤ p < +∞`,
@@ -442,7 +441,7 @@ instance Lp.SecondCountableTopology [IsSeparable μ] [TopologicalSpace.Separable
   -- we define the function `key` which given an integer `n` and two families of `n` elements
   -- in `u` and `𝒜₀` associates the corresponding sum.
   let key (n : ℕ) (d : Fin n → u) (s : Fin n → 𝒜₀) : (Lp E p μ) :=
-    ∑ i, indicatorConstLp p (h𝒜₀.measurable (s i) (Subtype.mem (s i))) (s i).2.2 (d i : E)
+    ∑ i, indicatorConstLp p (h𝒜₀.measurable (s i) (Subtype.mem (s i))) (s i).property.2 (d i : E)
   let D := {s : Lp E p μ | ∃ n d t, s = key n d t}
   refine ⟨D, ?_, ?_⟩
   · -- Countability directly follows from countability of `u` and `𝒜₀`. The function `f` below

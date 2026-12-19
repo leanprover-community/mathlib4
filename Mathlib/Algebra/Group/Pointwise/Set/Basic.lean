@@ -5,10 +5,12 @@ Authors: Johan Commelin, Floris van Doorn, Yaël Dillies
 -/
 module
 
-import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Group.Pointwise.NatActionLibraryNote
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Data.Set.NAry
+
+import Mathlib.Algebra.Group.Equiv.Basic
 
 /-!
 # Pointwise operations of sets
@@ -18,6 +20,7 @@ This file defines pointwise algebraic operations on sets.
 ## Main declarations
 
 For sets `s` and `t` and scalar `a`:
+
 * `s * t`: Multiplication, set of all `x * y` where `x ∈ s` and `y ∈ t`.
 * `s + t`: Addition, set of all `x + y` where `x ∈ s` and `y ∈ t`.
 * `s⁻¹`: Inversion, set of all `x⁻¹` where `x ∈ s`.
@@ -28,7 +31,7 @@ For sets `s` and `t` and scalar `a`:
 For `α` a semigroup/monoid, `Set α` is a semigroup/monoid.
 As an unfortunate side effect, this means that `n • s`, where `n : ℕ`, is ambiguous between
 pointwise scaling and repeated pointwise addition; the former has `(2 : ℕ) • {1, 2} = {2, 4}`, while
-the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See note [pointwise nat action].
+the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See {library_note}`pointwise nat action`.
 
 Appropriate definitions and results are also transported to the additive theory via `to_additive`.
 
@@ -39,7 +42,8 @@ Appropriate definitions and results are also transported to the additive theory 
   `(fun h ↦ g⁻¹ * h) ⁻¹' s`, `s * t`, `s⁻¹`, `(1 : Set _)` (and similarly for additive variants).
   Expressions equal to one of these will be simplified.
 * We put all instances in the scope `Pointwise`, so that these instances are not available by
-  default. Note that we do not mark them as reducible (as argued by note [reducible non-instances])
+  default. Note that we do not mark them as reducible
+  (as argued by {library_note}`reducible non-instances`)
   since we expect the scope to be open whenever the instances are actually used (and making the
   instances reducible changes the behavior of `simp`).
 
@@ -52,18 +56,6 @@ pointwise subtraction
 @[expose] public section
 
 assert_not_exists Set.iUnion MulAction MonoidWithZero IsOrderedMonoid
-
-library_note «pointwise nat action» /--
-Pointwise monoids (`Set`, `Finset`, `Filter`) have derived pointwise actions of the form
-`SMul α β → SMul α (Set β)`. When `α` is `ℕ` or `ℤ`, this action conflicts with the
-nat or int action coming from `Set β` being a `Monoid` or `DivInvMonoid`. For example,
-`2 • {a, b}` can both be `{2 • a, 2 • b}` (pointwise action, pointwise repeated addition,
-`Set.smulSet`) and `{a + a, a + b, b + a, b + b}` (nat or int action, repeated pointwise
-addition, `Set.NSMul`).
-
-Because the pointwise action can easily be spelled out in such cases, we give higher priority to the
-nat and int actions.
--/
 
 open Function MulOpposite
 
@@ -138,7 +130,6 @@ lemma one_prod_one [One β] : (1 ×ˢ 1 : Set (α × β)) = 1 := by ext; simp [P
 end One
 
 /-! ### Set negation/inversion -/
-
 
 section Inv
 
@@ -221,9 +212,13 @@ theorem image_inv_eq_inv : (·⁻¹) '' s = s⁻¹ :=
 theorem inv_eq_empty : s⁻¹ = ∅ ↔ s = ∅ := by
   rw [← image_inv_eq_inv, image_eq_empty]
 
-@[to_additive (attr := simp)]
-instance involutiveInv : InvolutiveInv (Set α) where
+/-- Pointwise inversion of sets is involutive in scope `Pointwise`. -/
+@[to_additive (attr := simp, instance_reducible)
+  /-- Pointwise negation of sets is involutive in scope `Pointwise`. -/]
+def involutiveInv : InvolutiveInv (Set α) where
   inv_inv s := by simp only [← inv_preimage, preimage_preimage, inv_inv, preimage_id']
+
+scoped [Pointwise] attribute [instance] Set.involutiveInv Set.involutiveNeg
 
 @[to_additive (attr := simp)]
 theorem inv_subset_inv : s⁻¹ ⊆ t⁻¹ ↔ s ⊆ t :=
@@ -285,7 +280,6 @@ end Inv
 open scoped Pointwise
 
 /-! ### Set addition/multiplication -/
-
 
 section Mul
 
@@ -428,7 +422,6 @@ end Mul
 
 /-! ### Set subtraction/division -/
 
-
 section Div
 
 variable [Div α] {s s₁ s₂ t t₁ t₂ u : Set α} {a b : α}
@@ -547,18 +540,18 @@ end Div
 
 -- TODO: rename `NPow` to `npow` and `ZPow` to `zpow`.
 /-- Repeated pointwise multiplication (not the same as pointwise repeated multiplication!) of a
-`Set`. See note [pointwise nat action]. -/
+`Set`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition (not the same as pointwise repeated addition!) of a `Set`. See
-note [pointwise nat action]. -/]
+{library_note}`pointwise nat action`. -/]
 protected def NPow [One α] [Mul α] : Pow (Set α) ℕ :=
   ⟨fun s n => npowRec n s⟩
 
 /-- Repeated pointwise multiplication/division (not the same as pointwise repeated
-multiplication/division!) of a `Set`. See note [pointwise nat action]. -/
+multiplication/division!) of a `Set`. See {library_note}`pointwise nat action`. -/
 @[to_additive (attr := instance_reducible)
 /-- Repeated pointwise addition/subtraction (not the same as pointwise repeated
-addition/subtraction!) of a `Set`. See note [pointwise nat action]. -/]
+addition/subtraction!) of a `Set`. See {library_note}`pointwise nat action`. -/]
 protected def ZPow [One α] [Mul α] [Inv α] : Pow (Set α) ℤ :=
   ⟨fun s n => zpowRec npowRec n s⟩
 
@@ -871,7 +864,6 @@ variable [Group α] {s t : Set α} {a b : α}
 
 /-! Note that `Set` is not a `Group` because `s / s ≠ 1` in general. -/
 
-
 @[to_additive (attr := simp)]
 theorem one_mem_div_iff : (1 : α) ∈ s / t ↔ ¬Disjoint s t := by
   simp [not_disjoint_iff_nonempty_inter, mem_div, div_eq_one, Set.Nonempty]
@@ -1072,7 +1064,6 @@ lemma MapsTo.mul [Mul β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → 
 lemma MapsTo.inv [InvolutiveInv β] {A : Set α} {B : Set β} {f : α → β} (h : MapsTo f A B) :
     MapsTo (f⁻¹) A (B⁻¹) :=
   fun _ ha => inv_mem_inv.2 (h ha)
-
 
 @[to_additive]
 lemma MapsTo.div [Div β] {A : Set α} {B₁ B₂ : Set β} {f₁ f₂ : α → β}
