@@ -4,13 +4,9 @@ public import Mathlib.Topology.Order
 
 open TopologicalSpace
 
--- TODO If and when `(try)SynthInstance` in `#check` is fixed,
--- replace `ℕ` and `Prop` with variables
-
-variable {α β : Type*} [TopologicalSpace α]
-  {τ₁ τ₂ : TopologicalSpace ℕ} {σ₁ σ₂ : TopologicalSpace Prop}
-  (f : ℕ → α) (g : β → α) (h : α → β) (p : ℕ → Prop)
-  (s : Set ℕ) (t : Set β)
+-- `X` and `Y` have `TopologicalSpace` instances, `Z` does not.
+variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : Z → X) (g : X → Y) (h : Y → Z) (s : Set X) (u : Set Z)
 
 section
 
@@ -18,30 +14,29 @@ section
 
 section applied
 
-/-- info: [IsOpen s, IsClosed s, Continuous p, Continuous p] : List Prop -/
+/-- info: [IsOpen s, IsClosed s, Continuous g, Continuous g] : List Prop -/
 #guard_msgs(info) in
-#check [@IsOpen _ (induced f inferInstance) s, @IsClosed _ (induced f inferInstance) s,
-  @Continuous _ _ (induced p inferInstance) _ p, @Continuous _ _ _ (coinduced p inferInstance) p]
+#check [@IsOpen _ ⊥ s, @IsClosed _ ⊥ s, @Continuous _ _ ⊥ _ g, @Continuous _ _ _ ⊤ g]
 
-/-- info: closure s : Set ℕ -/
+/-- info: closure s : Set X -/
 #guard_msgs(info) in
-#check @closure _ (induced f inferInstance) s
+#check @closure _ ⊥ s
 
 end applied
 
 section unapplied
 
-/-- info: [IsOpen, IsClosed] : List (Set ℕ → Prop) -/
+/-- info: [IsOpen, IsClosed] : List (Set X → Prop) -/
 #guard_msgs(info) in
-#check [@IsOpen _ (induced f inferInstance), @IsClosed _ (induced f inferInstance)]
+#check [@IsOpen X ⊥, @IsClosed X ⊥]
 
-/-- info: closure : Set ℕ → Set ℕ -/
+/-- info: closure : Set X → Set X -/
 #guard_msgs(info) in
-#check @closure _ (induced f inferInstance)
+#check @closure X ⊥
 
-/-- info: [Continuous, Continuous] : List ((ℕ → Prop) → Prop) -/
+/-- info: [Continuous, Continuous] : List ((X → Y) → Prop) -/
 #guard_msgs(info) in
-#check [@Continuous _ _ (induced p inferInstance) _, @Continuous _ _ _ (coinduced p inferInstance)]
+#check [@Continuous X Y ⊥ _, @Continuous X Y _ ⊤]
 
 end unapplied
 end
@@ -51,31 +46,25 @@ section unary
 
 section applied
 
--- For unary ops, we check that
--- `τ₁`, `τ₂`, (multiple noncanonical `TopologicalSpace ℕ` instances)
--- and `induced g inferInstance` (`β` has no `TopologicalSpace` instance) trigger the delab and
--- `instTopologicalSpaceNat` does not.
--- (Note that, if there are extra instances of `TopologicalSpace _` lying around, `inferInstance`
--- prioritizes the local variable over the canonical instance.)
+-- For unary ops, we check that `⊥`, `⊤`, and `induced f inferInstance` (`Z` has no
+-- `TopologicalSpace` instance) trigger the delab and the instance from the local context does not.
 
-/-- info: [IsOpen[τ₁] s, IsOpen[τ₂] s, IsOpen[induced g inferInstance] t, IsOpen s] : List Prop -/
+/-- info: [IsOpen[⊥] s, IsOpen[⊤] s, IsOpen[induced f inferInstance] u, IsOpen s] : List Prop -/
 #guard_msgs(info) in
-#check [IsOpen[τ₁] s, IsOpen[τ₂] s, IsOpen[induced g inferInstance] t,
-IsOpen[instTopologicalSpaceNat] s]
+#check [IsOpen[⊥] s, IsOpen[⊤] s, IsOpen[induced f inferInstance] u, IsOpen s]
 
 /-- info:
-[IsClosed[τ₁] s, IsClosed[τ₂] s, IsClosed[induced g inferInstance] t, IsClosed s] : List Prop -/
+[IsClosed[⊥] s, IsClosed[⊤] s, IsClosed[induced f inferInstance] u, IsClosed s] : List Prop -/
 #guard_msgs(info) in
-#check [IsClosed[τ₁] s, IsClosed[τ₂] s, IsClosed[induced g inferInstance] t,
-IsClosed[instTopologicalSpaceNat] s]
+#check [IsClosed[⊥] s, IsClosed[⊤] s, IsClosed[induced f inferInstance] u, IsClosed s]
 
-/-- info: [closure[τ₁] s, closure[τ₂] s, closure s] : List (Set ℕ) -/
+/-- info: [closure[⊥] s, closure[⊤] s, closure s] : List (Set X) -/
 #guard_msgs(info) in
-#check [closure[τ₁] s, closure[τ₂] s, closure[instTopologicalSpaceNat] s]
+#check [closure[⊥] s, closure[⊤] s, closure s]
 
-/-- info: closure[induced g inferInstance] t : Set β -/
+/-- info: closure[induced f inferInstance] u : Set Z -/
 #guard_msgs(info) in
-#check closure[induced g inferInstance] t
+#check closure[induced f inferInstance] u
 
 end applied
 
@@ -83,30 +72,29 @@ section unapplied
 
 -- Same as above, except with unapplied operators.
 
-/-- info: [IsOpen[τ₁], IsOpen[τ₂], IsOpen] : List (Set ℕ → Prop) -/
+/-- info: [IsOpen[⊥], IsOpen[⊤], IsOpen] : List (Set X → Prop) -/
 #guard_msgs(info) in
-#check [IsOpen[τ₁], IsOpen[τ₂], IsOpen[instTopologicalSpaceNat]]
+#check [IsOpen[⊥], IsOpen[⊤], (IsOpen : Set X → Prop)]
 
-/-- info: IsOpen[induced g inferInstance] : Set β → Prop -/
+/-- info: IsOpen[induced f inferInstance] : Set Z → Prop -/
 #guard_msgs(info) in
-#check IsOpen[induced g inferInstance]
+#check IsOpen[induced f inferInstance]
 
-/-- info: [IsClosed[τ₁], IsClosed[τ₂], IsClosed]
-: List (Set ℕ → Prop) -/
+/-- info: [IsClosed[⊥], IsClosed[⊤], IsClosed] : List (Set X → Prop) -/
 #guard_msgs(info) in
-#check [IsClosed[τ₁], IsClosed[τ₂], IsClosed[instTopologicalSpaceNat]]
+#check [IsClosed[⊥], IsClosed[⊤], (IsClosed : Set X → Prop)]
 
-/-- info: IsClosed[induced g inferInstance] : Set β → Prop -/
+/-- info: IsClosed[induced f inferInstance] : Set Z → Prop -/
 #guard_msgs(info) in
-#check IsClosed[induced g inferInstance]
+#check IsClosed[induced f inferInstance]
 
-/-- info: [closure[τ₁], closure[τ₂], closure] : List (Set ℕ → Set ℕ) -/
+/-- info: [closure[⊥], closure[⊤], closure] : List (Set X → Set X) -/
 #guard_msgs(info) in
-#check [closure[τ₁], closure[τ₂], closure[instTopologicalSpaceNat]]
+#check [closure[⊥], closure[⊤], (closure : Set X → Set X)]
 
-/-- info: closure[induced g inferInstance] : Set β → Set β -/
+/-- info: closure[induced f inferInstance] : Set Z → Set Z -/
 #guard_msgs(info) in
-#check closure[induced g inferInstance]
+#check closure[induced f inferInstance]
 
 end unapplied
 end unary
@@ -116,36 +104,28 @@ section binary
 section applied
 
 -- For binary ops, we check each argument separately: that is,
--- `τ₁, τ₂`, `σ₁, σ₂` (multiple canonical instances on `ℕ`/`Prop`) and
--- `induced g inferInstance` and `coinduced h inferInstance` (no instance on `β`)
--- in either or both slots do trigger the delab and that
--- `instTopologicalSpaceNat`, `sierpinskiSpace` does not.
+-- `⊥`, `⊤`, `induced f inferInstance` and `coinduced h inferInstance` (no instance on `Z`)
+-- in either or both slots do trigger the delab and the instances from the local context do not.
 
-/-- info: [Continuous[τ₁, _] p, Continuous[τ₂, _] p] : List Prop -/
+/-- info: [Continuous[⊥, _] g, Continuous[⊤, _] g] : List Prop -/
 #guard_msgs(info) in
-#check [Continuous[τ₁, sierpinskiSpace] p, Continuous[τ₂, sierpinskiSpace] p]
+#check [Continuous[⊥, inferInstance] g, Continuous[⊤, inferInstance] g]
 
--- TODO should be `Continuous[induced g inferInstance, _]`
--- Once `(try)SynthInstance` in `#check` is fixed, the delab should no longer trigger on the right.
-/--info: Continuous[induced g inferInstance, inferInstance] g : Prop -/
+/-- info: Continuous[induced f inferInstance, _] (g ∘ f) : Prop -/
 #guard_msgs(info) in
-#check Continuous[induced g inferInstance, inferInstance] g
+#check Continuous[induced f inferInstance, inferInstance] (g ∘ f)
 
-/-- info: [Continuous[_, σ₁] p, Continuous[_, σ₂] p] : List Prop -/
+/-- info: [Continuous[_, ⊥] g, Continuous[_, ⊤] g] : List Prop -/
 #guard_msgs(info) in
-#check [Continuous[instTopologicalSpaceNat, σ₁] p, Continuous[instTopologicalSpaceNat, σ₂] p]
+#check [Continuous[inferInstance, ⊥] g, Continuous[inferInstance, ⊤] g]
 
--- TODO should be `Continuous[_, coinduced h inferInstance]`
--- Once `(try)SynthInstance` in `#check` is fixed, the delab should no longer trigger on the left.
-/-- info: Continuous[inferInstance, coinduced h inferInstance] h : Prop -/
+/-- info: Continuous[_, coinduced h inferInstance] h : Prop -/
 #guard_msgs(info) in
 #check Continuous[inferInstance, coinduced h inferInstance] h
 
-/-- info: [Continuous[induced p inferInstance, coinduced p inferInstance] p, Continuous p]
-: List Prop -/
+/-- info: [Continuous[⊥, ⊤] g, Continuous g] : List Prop -/
 #guard_msgs(info) in
-#check [Continuous[induced p inferInstance, coinduced p inferInstance] p,
-  Continuous[instTopologicalSpaceNat, sierpinskiSpace] p]
+#check [Continuous[⊥, ⊤] g, Continuous g]
 
 end applied
 
@@ -153,35 +133,70 @@ section unapplied
 
 -- Same as above, except for unapplied operators.
 
-/-- info: [Continuous[τ₁, _], Continuous[τ₂, _]]
-: List ((ℕ → Prop) → Prop) -/
+/-- info: [Continuous[⊥, _], Continuous[⊤, _]] : List ((X → Y) → Prop) -/
 #guard_msgs(info) in
-#check [Continuous[τ₁, sierpinskiSpace], Continuous[τ₂, sierpinskiSpace]]
+#check [Continuous[(⊥ : TopologicalSpace X), (inferInstance : TopologicalSpace Y)],
+  Continuous[(⊤ : TopologicalSpace X), (inferInstance : TopologicalSpace Y)]]
 
--- TODO: should be `Continuous[induced g inferInstance, _]
--- When `(try)SynthInstance` in `#check` is fixed, the delab should no longer trigger on the right.
-/-- info:
-Continuous[induced g inferInstance, inferInstance] : (β → α) → Prop -/
+/-- info: Continuous[induced f inferInstance, _] : (Z → X) → Prop -/
 #guard_msgs(info) in
-#check Continuous[induced g inferInstance, (inferInstance : TopologicalSpace α)]
+#check Continuous[induced f inferInstance, (inferInstance : TopologicalSpace X)]
 
-/-- info: [Continuous[_, σ₁], Continuous[_, σ₂]]
-: List ((ℕ → Prop) → Prop) -/
+/-- info: [Continuous[_, ⊥], Continuous[_, ⊤]] : List ((X → Y) → Prop) -/
 #guard_msgs(info) in
-#check [Continuous[instTopologicalSpaceNat, σ₁], Continuous[instTopologicalSpaceNat, σ₂]]
+#check [Continuous[(inferInstance : TopologicalSpace X), (⊥ : TopologicalSpace Y)],
+  Continuous[(inferInstance : TopologicalSpace X), (⊤ : TopologicalSpace Y)]]
 
--- TODO should be `Continuous[_, coinduced h inferInstance]`.
--- When `(try)SynthInstance` in `#check` is fixed, the delab should no longer trigger on the left.
-/-- info:
-Continuous[inferInstance, coinduced h inferInstance] : (α → β) → Prop -/
+/-- info: Continuous[_, coinduced h inferInstance] : (Y → Z) → Prop -/
 #guard_msgs(info) in
-#check Continuous[(inferInstance : TopologicalSpace α), coinduced h inferInstance]
+#check Continuous[(inferInstance : TopologicalSpace Y), coinduced h inferInstance]
 
-/-- info: [Continuous[induced p inferInstance, coinduced p inferInstance], Continuous]
-: List ((ℕ → Prop) → Prop) -/
+/-- info: [Continuous[⊥, ⊤], Continuous] : List ((X → Y) → Prop) -/
 #guard_msgs(info) in
-#check [Continuous[induced p inferInstance, coinduced p inferInstance],
-  Continuous[instTopologicalSpaceNat, sierpinskiSpace]]
+#check [Continuous[⊥, ⊤], (Continuous : (X → Y) → Prop)]
 
 end unapplied
 end binary
+
+section goals
+
+-- Messages and plain-text goals are pretty-printed without the local instances of the goal;
+-- the delaborators should recover them from the local context.
+
+set_option linter.unusedVariables false
+
+/--
+error: Hypothesis `hs` has type
+  IsOpen s
+but was expected to have type
+  IsClosed s
+-/
+#guard_msgs in
+example (hs : IsOpen s) : True := by
+  guard_hyp hs : IsClosed s
+
+/--
+trace: X : Type u_1
+Y : Type u_2
+Z : Type u_3
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+f : Z → X
+g : X → Y
+h : Y → Z
+s : Set X
+u : Set Z
+hs : IsOpen s
+hs' : IsClosed[⊥] s
+hc : closure s = s
+hg : Continuous g
+hg' : Continuous[_, ⊤] g
+⊢ True
+-/
+#guard_msgs in
+example (hs : IsOpen s) (hs' : IsClosed[⊥] s) (hc : closure s = s) (hg : Continuous g)
+    (hg' : Continuous[inferInstance, ⊤] g) : True := by
+  trace_state
+  trivial
+
+end goals
