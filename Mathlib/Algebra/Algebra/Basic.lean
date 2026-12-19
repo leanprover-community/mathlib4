@@ -433,6 +433,14 @@ instance (priority := 120) IsScalarTower.to_smulCommClass : SMulCommClass R A M 
 instance (priority := 110) IsScalarTower.to_smulCommClass' : SMulCommClass A R M :=
   SMulCommClass.symm _ _ _
 
+-- Keep this before `Algebra.to_smulCommClass`: at equal priority the later instance is tried
+-- first, and that one should stay first (e.g. on `SMulCommClass A A A`).
+/-- The mirror of `Algebra.to_smulCommClass`, with high priority for the same reason. Without it,
+a search for `SMulCommClass (ι → A) R (ι → A)` tries the `Pi` instances first, which fail slowly. -/
+instance (priority := high) Algebra.to_smulCommClass' {R A} [CommSemiring R] [Semiring A]
+    [Algebra R A] : SMulCommClass A R A :=
+  IsScalarTower.to_smulCommClass'
+
 /-- This has high priority because it is almost always the right instance when it applies. -/
 instance (priority := high) Algebra.to_smulCommClass {R A} [CommSemiring R] [Semiring A]
     [Algebra R A] : SMulCommClass R A A :=
