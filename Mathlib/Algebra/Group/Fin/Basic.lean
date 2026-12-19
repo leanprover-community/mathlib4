@@ -10,9 +10,6 @@ public import Mathlib.Algebra.NeZero
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.Data.Nat.Cast.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fin is a group
 
