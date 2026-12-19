@@ -506,10 +506,7 @@ section MapAddMonoidHom
 variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T] (f : R →+ S) (g : S →+ T)
 
 /-- The additive map between multivariate formal power series obtained by applying an additive
-map `f : R →+ S` to each coefficient.
-
-See `MvPowerSeries.map` for the version where `f` is a ring homomorphism.
-See `MvPowerSeries.lmap` for the version where `f` is a `R`-linear map. -/
+map `f : R →+ S` to each coefficient. -/
 def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
   toFun φ n := f <| coeff n φ
   map_zero' := ext fun _n => f.map_zero
@@ -545,38 +542,31 @@ theorem mapAddMonoidHom_C (a : R) : mapAddMonoidHom (σ := σ) f (C a) = C (f a)
   mapAddMonoidHom_monomial _ _ _
 
 @[simp]
-theorem mapAddMonoidHom_X (s : σ) : mapAddMonoidHom f (X s) = f 1 • X s := by
-  classical
-  ext d
-  simp [X, smul_eq_C_mul, coeff_C_mul, coeff_monomial]
-
-@[simp]
 theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
-    mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p := by
-  ext n
-  simp
+    mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
+  rfl
 
 end MapAddMonoidHom
 
 section LMap
 
-variable {S T U : Type*} [Semiring R] [Semiring S] [Semiring T] [Semiring U] [Module R S]
-  [Module R T] [Module R U] (f : S →ₗ[R] T) (g : T →ₗ[R] U)
+variable {R₂ R₃ S T U : Type*} [Semiring R] [Semiring R₂] [Semiring R₃]
+  [Semiring S] [Semiring T] [Semiring U] [Module R S] [Module R₂ T] [Module R₃ U]
+  {τ₁₂ : R →+* R₂} {τ₂₃ : R₂ →+* R₃} {τ₁₃ : R →+* R₃} [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
+  (f : S →ₛₗ[τ₁₂] T) (g : T →ₛₗ[τ₂₃] U)
 
-/-- The `R`-linear map between multivariate formal power series obtained by applying an `R`-linear
-map `f : S →ₗ[R] T` to each coefficient.
-
-See `MvPowerSeries.mapAddMonoidHom` for the version where `f` is an additive map. -/
-def lmap : MvPowerSeries σ S →ₗ[R] MvPowerSeries σ T where
+/-- The semilinear map between multivariate formal power series obtained by applying a semilinear
+map `f : S →ₛₗ[τ] T` to each coefficient. -/
+def lmap : MvPowerSeries σ S →ₛₗ[τ₁₂] MvPowerSeries σ T where
   toFun φ n := f <| coeff n φ
   map_add' _ _ := ext fun _ => map_add f _ _
-  map_smul' r φ := ext fun n => f.map_smul r (coeff n φ)
+  map_smul' r φ := ext fun n => f.map_smulₛₗ r (coeff n φ)
 
 @[simp]
-theorem lmap_id : lmap (σ := σ) (LinearMap.id (R := R) (M := S)) = LinearMap.id :=
+theorem lmap_id : lmap (σ := σ) (LinearMap.id : S →ₗ[R] S) = LinearMap.id :=
   rfl
 
-theorem lmap_comp : lmap (σ := σ) (g ∘ₗ f) = lmap g ∘ₗ lmap f :=
+theorem lmap_comp : lmap (σ := σ) (g.comp f) = (lmap g).comp (lmap f) :=
   rfl
 
 @[simp]
@@ -589,32 +579,19 @@ theorem constantCoeff_lmap (φ : MvPowerSeries σ S) :
   rfl
 
 @[simp]
-theorem lmap_monomial (n : σ →₀ ℕ) (a : S) : lmap f (monomial n a) = monomial n (f a) := by
-  classical
-  ext m
-  simp [coeff_monomial, apply_ite f]
+theorem lmap_monomial (n : σ →₀ ℕ) (a : S) : lmap f (monomial n a) = monomial n (f a) :=
+  mapAddMonoidHom_monomial f.toAddMonoidHom n a
 
 @[simp]
 theorem lmap_C (a : S) : lmap (σ := σ) f (C a) = C (f a) :=
   lmap_monomial _ _ _
 
 @[simp]
-theorem lmap_X (s : σ) : lmap f (X s) = f 1 • X s := by
-  classical
-  ext d
-  simp [X, smul_eq_C_mul, coeff_C_mul, coeff_monomial]
-
-@[simp]
-theorem lmap_lmap (p : MvPowerSeries σ S) : lmap g (lmap f p) = lmap (g ∘ₗ f) p := by
-  ext n
-  simp
+theorem lmap_lmap (p : MvPowerSeries σ S) : lmap g (lmap f p) = lmap (g.comp f) p :=
+  rfl
 
 theorem toAddMonoidHom_lmap :
     (lmap (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
-  rfl
-
-theorem lmap_eq_mapAddMonoidHom (p : MvPowerSeries σ S) :
-    lmap f p = mapAddMonoidHom f.toAddMonoidHom p :=
   rfl
 
 end LMap
@@ -682,10 +659,7 @@ theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p :=
   simp
 
 theorem toAddMonoidHom_map :
-    (map (σ := σ) f : MvPowerSeries σ R →+ MvPowerSeries σ S) = mapAddMonoidHom (f : R →+ S) :=
-  rfl
-
-theorem map_eq_mapAddMonoidHom (p : MvPowerSeries σ R) : map f p = mapAddMonoidHom f p :=
+    (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
   rfl
 
 end Map
