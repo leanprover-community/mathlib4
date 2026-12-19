@@ -301,25 +301,17 @@ lemma div_lcm_eq_div_gcd (hkm : m ∣ k) (hkn : n ∣ k) : (k / m).lcm (k / n) =
   rw [Nat.div_dvd_iff_dvd_mul hkn hn] at hnc
   simpa [Nat.div_dvd_iff_dvd_mul (Nat.dvd_trans (Nat.gcd_dvd_left m n) hkm)
     (gcd_pos_of_pos_left n hm), Nat.gcd_mul_right m c n] using (Nat.dvd_gcd hmc hnc)
-/-- Reflection symmetry of `gcd`: for `r ≤ V`, `gcd V (V - r) = gcd V r`. -/
-theorem gcd_sub_self_right {V r : ℕ} (hrV : r ≤ V) :
-    Nat.gcd V (V - r) = Nat.gcd V r := by
-  rw [Nat.gcd_comm V (V - r), Nat.gcd_sub_self_left hrV, Nat.gcd_comm]
-
-/-- Reflection invariance of coprimality: for `r ≤ V`, `V` is coprime to `V - r`
-if and only if `V` is coprime to `r`. -/
-theorem coprime_sub_self_right {V r : ℕ} (hrV : r ≤ V) :
-    Nat.Coprime V (V - r) ↔ Nat.Coprime V r := by
-  simp only [Nat.Coprime, gcd_sub_self_right hrV]
 
 /-- For `V ≥ 3` and `r < V` coprime to `V`, the reflected residue `V - r` is
 strictly distinct from `r`. -/
 theorem sub_ne_self_of_coprime {V r : ℕ} (hV : 3 ≤ V) (hr : r < V)
     (hcop : Nat.Coprime V r) : V - r ≠ r := by
   intro hfix
-  have h2r : V = 2 * r := by omega
+  have h2r : V = r * 2 := by omega
   have hdvd : r ∣ Nat.gcd V r := Nat.dvd_gcd ⟨2, h2r⟩ (Nat.dvd_refl r)
   rw [hcop.gcd_eq_one] at hdvd
   exact Nat.not_le_of_gt (by omega : 1 < r) (Nat.le_of_dvd Nat.zero_lt_one hdvd)
 
 end Nat
+
+
