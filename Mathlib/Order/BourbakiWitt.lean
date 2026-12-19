@@ -33,16 +33,6 @@ open ChainCompletePartialOrder Set OmegaCompletePartialOrder.Chain
 
 namespace ChainCompletePartialOrder
 
-instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
-  ωSup c := cSup (NonemptyChain.mk (range c) (range_nonempty c) (isLEChain_range c))
-  le_ωSup _ i := le_cSup _ _ (mem_range_self i)
-  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
-
-instance [CompleteLattice α] : ChainCompletePartialOrder α where
-  cSup c := sSup c
-  le_cSup _ _ hx := le_sSup hx
-  cSup_le _ _ h := sSup_le h
-
 variable [ChainCompletePartialOrder α] {x : α} {f : α → α}
 
 /-- An admissible set for given `x : α` and `f : α → α` has `x`, the base point, as a least element
