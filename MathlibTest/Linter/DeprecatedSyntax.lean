@@ -1,71 +1,11 @@
 module
 
-public import Mathlib.Tactic.Cases
 public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 
-set_option linter.style.refine true
-/--
-warning:
-The `refine'` tactic is discouraged: please strongly consider using `refine` or `apply` instead.
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
-Note: This linter can be disabled with `set_option linter.style.refine false`
----
-warning:
-The `refine'` tactic is discouraged: please strongly consider using `refine` or `apply` instead.
-
-Note: This linter can be disabled with `set_option linter.style.refine false`
--/
-#guard_msgs in
-example : True := by
-  refine' (by refine' .intro)
-
-set_option linter.style.refine false
--- This is quiet because `linter.style.refine` is now false
-example : True := by
-  refine' (by refine' .intro)
-
-set_option linter.style.refine false in
--- This is quiet because `linter.style.refine` is now false, even using `in`.
-example : True := by
-  refine' (by refine' .intro)
-
-set_option linter.style.cases true
-/--
-warning: The `cases'` tactic is discouraged: please strongly consider using `obtain`, `rcases` or `cases` instead.
-
-Note: This linter can be disabled with `set_option linter.style.cases false`
----
-warning: The `cases'` tactic is discouraged: please strongly consider using `obtain`, `rcases` or `cases` instead.
-
-Note: This linter can be disabled with `set_option linter.style.cases false`
--/
-#guard_msgs in
-example (a : (True ∨ True) ∨ (True ∨ True)): True := by
-  cases' a with b b <;> cases' b <;> trivial
-
-set_option linter.style.cases false
--- This is quiet because `linter.style.cases` is now false
-example (a : (True ∨ True) ∨ (True ∨ True)): True := by
-  cases' a with b b <;> cases' b <;> trivial
-
-set_option linter.style.induction true
-/--
-warning: The `induction'` tactic is discouraged: please strongly consider using `induction` instead.
-
-Note: This linter can be disabled with `set_option linter.style.induction false`
--/
-#guard_msgs in
-example {n : Nat} : n < 2 ^ n := by
-  induction' n with n ih
-  · simp
-  · grind
-
-set_option linter.style.induction false
--- This is quiet because `linter.style.induction` is now false
-example {n : Nat} : n < 2 ^ n := by
-  induction' n with n ih
-  · simp
-  · grind
+set_option trustEvalAsAxioms true
 
 set_option linter.style.admit true
 /--
@@ -177,6 +117,23 @@ Note: This linter can be disabled with `set_option linter.style.native false`
 example : 1 + 1 = 2 := by decide (config := { native := true, kernel := false })
 
 set_option linter.style.native false
+
+set_option linter.style.includeStr true
+/--
+warning: Using `include_str` is not allowed in mathlib.
+
+This is because the cache and Lake only track the Lean imports of any given module. If the module reads a file via `include_str` and that file is changed, `cache get` gives stale outputs for the module, and `lake build` fails to detect that the module should be rebuilt.
+
+Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
+
+Note: This linter can be disabled with `set_option linter.style.includeStr false`
+-/
+#guard_msgs in
+example : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.includeStr false in
+-- This is quiet because `linter.style.includeStr` is false.
+example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
 /--

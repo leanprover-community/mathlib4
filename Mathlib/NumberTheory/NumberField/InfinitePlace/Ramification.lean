@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ramification of infinite places of a number field
 
@@ -153,6 +150,16 @@ lemma exists_smul_eq_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
     use σ
     rw [← mk_embedding w, ← mk_embedding w', smul_mk, mk_eq_iff]
     exact Or.inr hσ
+
+lemma isReal_iff_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
+    (h : w.comap (algebraMap k K) = w'.comap (algebraMap k K)) : w.IsReal ↔ w'.IsReal := by
+  obtain ⟨σ, rfl⟩ := exists_smul_eq_of_comap_eq h
+  exact isReal_smul_iff.symm
+
+lemma isComplex_iff_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
+    (h : w.comap (algebraMap k K) = w'.comap (algebraMap k K)) : w.IsComplex ↔ w'.IsComplex := by
+  obtain ⟨σ, rfl⟩ := exists_smul_eq_of_comap_eq h
+  exact isComplex_smul_iff.symm
 
 lemma mem_orbit_iff [IsGalois k K] {w w' : InfinitePlace K} :
     w' ∈ MulAction.orbit Gal(K/k) w ↔ w.comap (algebraMap k K) = w'.comap (algebraMap k K) := by

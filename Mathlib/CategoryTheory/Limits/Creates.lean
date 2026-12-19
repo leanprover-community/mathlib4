@@ -13,6 +13,10 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 We say that `F` creates limits of `K` if, given any limit cone `c` for `K ⋙ F`
 (i.e. below), we can lift it to a cone "above", and further that `F` reflects
 limits for `K`.
+
+## References
+
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_]
 -/
 
 @[expose] public section
@@ -32,7 +36,8 @@ section Creates
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : Type w} [Category.{w'} J] {K : J ⥤ C}
 
-/-- Define the lift of a cone: For a cone `c` for `K ⋙ F`, give a cone for `K`
+/--
+Define the lift of a cone: For a cone `c` for `K ⋙ F`, give a cone for `K`
 which is a lift of `c`, i.e. the image of it under `F` is (iso) to `c`.
 
 We will then use this as part of the definition of creation of limits:
@@ -46,7 +51,8 @@ structure LiftableCone (K : J ⥤ C) (F : C ⥤ D) (c : Cone (K ⋙ F)) where
   /-- the isomorphism expressing that `liftedCone` lifts the given cone -/
   validLift : F.mapCone liftedCone ≅ c
 
-/-- Define the lift of a cocone: For a cocone `c` for `K ⋙ F`, give a cocone for
+/--
+Define the lift of a cocone: For a cocone `c` for `K ⋙ F`, give a cocone for
 `K` which is a lift of `c`, i.e. the image of it under `F` is (iso) to `c`.
 
 We will then use this as part of the definition of creation of colimits:
@@ -60,7 +66,7 @@ structure LiftableCocone (K : J ⥤ C) (F : C ⥤ D) (c : Cocone (K ⋙ F)) wher
   /-- the isomorphism expressing that `liftedCocone` lifts the given cocone -/
   validLift : F.mapCocone liftedCocone ≅ c
 
-/-- Definition 3.3.1 of [Riehl].
+/-- Definition 3.3.1 of {cite "riehl2017"}[Riehl 2017].
 We say that `F` creates limits of `K` if, given any limit cone `c` for `K ⋙ F`
 (i.e. below) we can lift it to a cone "above", and further that `F` reflects
 limits for `K`.
@@ -94,7 +100,7 @@ class CreatesLimitsOfSize (F : C ⥤ D) where
 abbrev CreatesLimits (F : C ⥤ D) :=
   CreatesLimitsOfSize.{v₂, v₂} F
 
-/-- Dual of definition 3.3.1 of [Riehl].
+/-- Dual of definition 3.3.1 of {cite "riehl2017"}[Riehl 2017].
 We say that `F` creates colimits of `K` if, given any limit cocone `c` for
 `K ⋙ F` (i.e. below) we can lift it to a cocone "above", and further that `F`
 reflects limits for `K`.
@@ -529,7 +535,6 @@ def createsLimitsOfNatIso {F G : C ⥤ D} (h : F ≅ G) [CreatesLimitsOfSize.{w,
     CreatesLimitsOfSize.{w, w'} G where
   CreatesLimitsOfShape := createsLimitsOfShapeOfNatIso h
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `F` creates limits of shape `J` and `J ≌ J'`, then `F` creates limits of shape `J'`. -/
 @[instance_reducible]
 def createsLimitsOfShapeOfEquiv {J' : Type w₁} [Category.{w'₁} J'] (e : J ≌ J') (F : C ⥤ D)
@@ -583,7 +588,6 @@ def createsColimitsOfNatIso {F G : C ⥤ D} (h : F ≅ G) [CreatesColimitsOfSize
     CreatesColimitsOfSize.{w, w'} G where
   CreatesColimitsOfShape := createsColimitsOfShapeOfNatIso h
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `F` creates colimits of shape `J` and `J ≌ J'`, then `F` creates colimits of shape `J'`. -/
 @[instance_reducible]
 def createsColimitsOfShapeOfEquiv {J' : Type w₁} [Category.{w'₁} J'] (e : J ≌ J') (F : C ⥤ D)
