@@ -133,8 +133,8 @@ theorem compl_empty_iff {s : Set α} : sᶜ = ∅ ↔ s = univ :=
 theorem compl_univ_iff {s : Set α} : sᶜ = univ ↔ s = ∅ :=
   compl_eq_top
 
-theorem compl_ne_univ : sᶜ ≠ univ ↔ s.Nonempty :=
-  compl_univ_iff.not.trans nonempty_iff_ne_empty.symm
+theorem compl_ne_univ : sᶜ ≠ univ ↔ s.Nonempty := by
+  simp
 
 lemma inl_compl_union_inr_compl {s : Set α} {t : Set β} :
     Sum.inl '' sᶜ ∪ Sum.inr '' tᶜ = (Sum.inl '' s ∪ Sum.inr '' t)ᶜ := by
@@ -465,9 +465,7 @@ lemma disjoint_sdiff_left : Disjoint (t \ s) s := disjoint_sdiff_self_left
 
 lemma disjoint_sdiff_right : Disjoint s (t \ s) := disjoint_sdiff_self_right
 
--- TODO: prove this in terms of a Boolean algebra lemma
-lemma disjoint_sdiff_inter : Disjoint (s \ t) (s ∩ t) :=
-  disjoint_of_subset_right inter_subset_right disjoint_sdiff_left
+lemma disjoint_sdiff_inter : Disjoint (s \ t) (s ∩ t) := disjoint_inf_sdiff.symm
 
 lemma subset_sdiff : s ⊆ t \ u ↔ s ⊆ t ∧ Disjoint s u := le_sdiff
 
@@ -602,8 +600,7 @@ lemma mem_sdiff_singleton : a ∈ s \ {b} ↔ a ∈ s ∧ a ≠ b := .rfl
 
 @[deprecated (since := "2026-06-03")] alias mem_diff_singleton := mem_sdiff_singleton
 
-lemma mem_sdiff_singleton_empty {t : Set (Set α)} : s ∈ t \ {∅} ↔ s ∈ t ∧ s.Nonempty :=
-  mem_sdiff_singleton.trans <| and_congr_right' nonempty_iff_ne_empty.symm
+lemma mem_sdiff_singleton_empty {t : Set (Set α)} : s ∈ t \ {∅} ↔ s ∈ t ∧ s.Nonempty := by simp
 
 @[deprecated (since := "2026-06-03")] alias mem_diff_singleton_empty := mem_sdiff_singleton_empty
 
