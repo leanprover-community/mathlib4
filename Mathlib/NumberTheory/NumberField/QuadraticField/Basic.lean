@@ -117,13 +117,21 @@ noncomputable def ringOfIntegersEquivQuadraticAlgebra :
 /-- A generator of `𝓞 K` over `ℤ`, see `adjoin_integralGen_eq_top`. -/
 noncomputable def integralGen : 𝓞 K := (ringOfIntegersEquivQuadraticAlgebra K).symm ω
 
-/-- The minimal polynomial of `integralGen K` is `X ^ 2 - (discr K % 4) * X - (discr K / 4)`. -/
+@[simp]
+theorem ringOfIntegersEquivQuadraticAlgebra_integralGen :
+    ringOfIntegersEquivQuadraticAlgebra K (integralGen K) = ω := by
+  simp [integralGen]
+
+@[simp]
+theorem ringOfIntegersEquivQuadraticAlgebra_symm_omega :
+    (ringOfIntegersEquivQuadraticAlgebra K).symm ω = integralGen K := by
+  rw [integralGen]
+
 theorem minpoly_integralGen :
     minpoly ℤ (integralGen K) =
       X ^ 2 - C (discr K % 4) * X - C (discr K / 4) := by
   rw [integralGen, minpoly.algEquiv_eq, QuadraticAlgebra.minpoly_omega]
 
-/-- The minimal polynomial of `integralGen K` has degree `2`. -/
 @[simp]
 theorem natDegree_minpoly_integralGen : (minpoly ℤ (integralGen K)).natDegree = 2 := by
   rw [minpoly_integralGen]
@@ -140,7 +148,6 @@ theorem adjoin_integralGen_eq_top : Algebra.adjoin ℤ {integralGen K} = ⊤ := 
 noncomputable def integralPowerBasis : PowerBasis ℤ (𝓞 K) :=
   PowerBasis.ofAdjoinEqTop' (RingOfIntegers.isIntegral _) (adjoin_integralGen_eq_top K)
 
-/-- The discriminant of the minimal polynomial of `integralGen K` is the discriminant of `K`. -/
 theorem discr_minpoly_integralGen : (minpoly ℤ (integralGen K)).discr = discr K := by
   rw [minpoly_integralGen, QuadraticAlgebra.polynomial_discr_eq_discr,
     QuadraticAlgebra.discr_ediv_emod (isFundamentalDiscr_discr K).emod_four_eq_zero_or_one]
