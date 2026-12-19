@@ -380,7 +380,7 @@ theorem IsAdjointPair.sub (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' 
 
 end AddCommGroup
 
-section
+section Module
 
 variable {R T : Type*} [Semiring R] [Semiring T]
 variable [Module R M] [Module R M']
@@ -395,7 +395,7 @@ theorem IsAdjointPair.smul {f : M → M'} {g : N' → N} (c : R)
   rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
     map_smulₛₗ (B x), h x y]
 
-end
+end Module
 
 end AddCommMonoid
 
