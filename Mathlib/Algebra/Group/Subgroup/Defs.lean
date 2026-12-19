@@ -626,11 +626,19 @@ instance (priority := 100) normal_of_isMulCommutative [IsMulCommutative G] (H : 
 
 namespace Normal
 
+@[to_additive (attr := simp)]
+theorem conj_mem_iff [hH : H.Normal] (n g : G) : g * n * g⁻¹ ∈ H ↔ n ∈ H :=
+  ⟨(by simpa [mul_assoc] using conj_mem _ · g⁻¹), (conj_mem _ · _)⟩
+
+@[to_additive (attr := simp)]
+theorem conj_inv_mem_iff [hH : H.Normal] (n g : G) : g⁻¹ * n * g ∈ H ↔ n ∈ H :=
+    Iff.trans (by simp) (hH.conj_mem_iff _ g⁻¹)
+
 @[to_additive]
-theorem conj_mem' (nH : H.Normal) (n : G) (hn : n ∈ H) (g : G) :
-    g⁻¹ * n * g ∈ H := by
-  convert nH.conj_mem n hn g⁻¹
-  rw [inv_inv]
+theorem conj_inv_mem [nH : H.Normal] (n : G) (hn : n ∈ H) (g : G) :
+    g⁻¹ * n * g ∈ H := (conj_inv_mem_iff _ _).mpr hn
+
+@[to_additive, deprecated (since := "2026-11-12")] alias conj_mem' := conj_inv_mem
 
 @[to_additive]
 theorem mem_comm (nH : H.Normal) {a b : G} (h : a * b ∈ H) : b * a ∈ H := by

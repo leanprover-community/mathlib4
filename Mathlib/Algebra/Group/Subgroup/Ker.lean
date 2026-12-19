@@ -156,6 +156,11 @@ theorem range_eq_top_of_surjective {N} [Group N] (f : G →* N) (hf : Function.S
     f.range = (⊤ : Subgroup N) :=
   range_eq_top.2 hf
 
+@[to_additive]
+theorem range_comp_of_surjective (g : N →* P) (f : G →* N) (hf : Function.Surjective f) :
+    range (g.comp f) = range g :=
+  SetLike.coe_injective <| hf.range_comp g
+
 @[to_additive (attr := simp)]
 theorem range_one : (1 : G →* N).range = ⊥ :=
   SetLike.ext fun x => by simp
@@ -641,6 +646,11 @@ namespace MulEquiv
 lemma range_eq_top (e : G ≃* G') : (e : G →* G').range = ⊤ :=
   MonoidHom.range_eq_top.mpr e.surjective
 
+@[to_additive (attr := simp)]
+theorem range_comp {G''} [Group G''] (e : G ≃* G') (f : G' →* G'') :
+    (f.comp (e : G →* G')).range = f.range :=
+  SetLike.coe_injective <| EquivLike.range_comp f e
+
 variable {M N : Type*} [CommGroup M] [CommGroup N]
 
 open MonoidHom in
@@ -648,6 +658,6 @@ open MonoidHom in
 lemma map_range_powMonoidHom (e : M ≃* N) (n : ℕ) :
     (powMonoidHom (α := M) n).range.map e = (powMonoidHom (α := N) n).range := by
   have H : (e : M →* N).comp (powMonoidHom n) = (powMonoidHom n).comp e := by ext : 1; simp
-  rw [map_range, H, range_comp, e.range_eq_top, Subgroup.map_top]
+  rw [map_range, H, range_comp]
 
 end MulEquiv
