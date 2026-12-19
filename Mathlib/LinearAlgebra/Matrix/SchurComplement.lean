@@ -442,4 +442,70 @@ end Det
 
 end CommRing
 
+section PushThrough
+
+variable {m n α : Type*}
+
+section Ring
+
+variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [Ring α]
+
+/-- Associative intertwining between `1 - A * B` and `1 - B * A`. -/
+theorem one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α) :
+    (1 - A * B) * A = A * (1 - B * A) := by
+  simp [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc]
+
+/-- Push-through identity for `Invertible` rectangular loop matrices over any ring. -/
+theorem invOf_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
+    [Invertible (1 - A * B)] [Invertible (1 - B * A)] :
+    ⅟(1 - A * B) * A = A * ⅟(1 - B * A) := by
+  calc
+    ⅟(1 - A * B) * A = (⅟(1 - A * B) * A) * ((1 - B * A) * ⅟(1 - B * A)) := by
+      rw [mul_invOf_self, Matrix.mul_one]
+    _ = ⅟(1 - A * B) * (A * (1 - B * A)) * ⅟(1 - B * A) := by
+      simp only [Matrix.mul_assoc]
+    _ = ⅟(1 - A * B) * ((1 - A * B) * A) * ⅟(1 - B * A) := by
+      rw [one_sub_mul_mul]
+    _ = A * ⅟(1 - B * A) := by
+      rw [← Matrix.mul_assoc, invOf_mul_self, Matrix.one_mul]
+
+/-- Proof-indexed push-through identity using explicit `IsUnit` witnesses over any ring. -/
+theorem unit_inv_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
+    (hAB : IsUnit (1 - A * B)) (hBA : IsUnit (1 - B * A)) :
+    (↑hAB.unit⁻¹ : Matrix m m α) * A = A * (↑hBA.unit⁻¹ : Matrix n n α) := by
+  calc
+    (↑hAB.unit⁻¹ : Matrix m m α) * A
+        = ((↑hAB.unit⁻¹ : Matrix m m α) * A) * ((1 - B * A) * (↑hBA.unit⁻¹ : Matrix n n α)) := by
+          rw [hBA.mul_val_inv, Matrix.mul_one]
+    _ = (↑hAB.unit⁻¹ : Matrix m m α) * (A * (1 - B * A)) * (↑hBA.unit⁻¹ : Matrix n n α) := by
+          simp only [Matrix.mul_assoc]
+    _ = (↑hAB.unit⁻¹ : Matrix m m α) * ((1 - A * B) * A) * (↑hBA.unit⁻¹ : Matrix n n α) := by
+          rw [one_sub_mul_mul]
+    _ = A * (↑hBA.unit⁻¹ : Matrix n n α) := by
+          rw [← Matrix.mul_assoc, hAB.val_inv_mul, Matrix.one_mul]
+
+end Ring
+
+section CommRing
+
+variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [CommRing α]
+
+/-- Rectangular `1 - A * B` and `1 - B * A` are units simultaneously. -/
+theorem isUnit_one_sub_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
+    IsUnit (1 - A * B) ↔ IsUnit (1 - B * A) := by
+  rw [isUnit_iff_isUnit_det, isUnit_iff_isUnit_det, det_one_sub_mul_comm]
+
+/-- Push-through identity for `(1 - A * B)⁻¹` under a unit hypothesis. -/
+theorem inv_one_sub_mul_mul (A : Matrix m n α) (B : Matrix n m α)
+    (hAB : IsUnit (1 - A * B)) :
+    (1 - A * B)⁻¹ * A = A * (1 - B * A)⁻¹ := by
+  have hBA : IsUnit (1 - B * A) := (isUnit_one_sub_mul_comm A B).mp hAB
+  cases hAB.nonempty_invertible
+  cases hBA.nonempty_invertible
+  simpa [invOf_eq_nonsing_inv] using invOf_one_sub_mul_mul A B
+
+end CommRing
+
+end PushThrough
+
 end Matrix
