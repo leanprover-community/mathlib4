@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 /-!
 # Scaling Haar measure by a continuous isomorphism
 
-If `G` is a locally compact topological group and `μ` is a regular Haar measure
+If `G` is a weakly locally compact topological group and `μ` is a regular Haar measure
 on `G`, then an isomorphism `φ : G ≃ₜ* G` scales this measure by some positive
 real constant which we call `mulEquivHaarChar φ`.
 
@@ -30,7 +30,7 @@ open scoped NNReal Pointwise ENNReal
 namespace MeasureTheory
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
-    [BorelSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
+    [BorelSpace G] [IsTopologicalGroup G] [WeaklyLocallyCompactSpace G]
 
 /-- If `φ : G ≃ₜ* G` then `mulEquivHaarChar φ` is the positive real factor by which
 `φ` scales Haar measures on `G`. -/
