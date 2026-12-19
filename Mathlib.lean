@@ -6276,6 +6276,7 @@ public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.NumberTheory.SelbergSieve
 public import Mathlib.NumberTheory.SiegelsLemma
+public import Mathlib.NumberTheory.SingularSeries
 public import Mathlib.NumberTheory.SmoothNumbers
 public import Mathlib.NumberTheory.SumFourSquares
 public import Mathlib.NumberTheory.SumPrimeReciprocals
