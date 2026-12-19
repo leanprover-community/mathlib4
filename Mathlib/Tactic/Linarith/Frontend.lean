@@ -288,12 +288,19 @@ In each branch, the hypotheses are partitioned by type and `linarith` is run on 
 turn; one of these must succeed in order for `linarith` to succeed on the branch. If `prefType`
 is provided, the corresponding class is tried first.
 
+The preprocessors in `extras` (for `nlinarith?`, `nlinarithExtras`) are held back: they are run on
+a branch only if `linarith` fails on it without them. Since the oracle has no preference for
+certificates that avoid the facts they add, this is how `nlinarith?` learns whether the plain
+`linarith` preprocessing would have sufficed.
+
 On success, the metavariable `g` is assigned and the function returns the origins of the facts
-the certificates used, unioned over all branches. See `TaggedProof`.
+the certificates used, unioned over all branches (see `TaggedProof`), and whether `extras` were
+needed in any branch.
 -/
 -- If it succeeds, the passed metavariable should have been assigned.
 def runLinarith (cfg : LinarithConfig) (prefType : Option Expr) (g : MVarId)
-    (hyps : List TaggedProof) : MetaM Origin := do
+    (hyps : List TaggedProof) (extras : List GlobalBranchingPreprocessor := []) :
+    MetaM (Origin × Bool) := do
   let singleProcess (g : MVarId) (facts : List TaggedProof) : MetaM (Expr × Origin) :=
     g.withContext do
       linarithTraceProofs
@@ -319,13 +326,24 @@ def runLinarith (cfg : LinarithConfig) (prefType : Option Expr) (g : MVarId)
     preprocessors := Linarith.splitConjunctions.globalize.branching :: preprocessors
   let branches ← preprocess preprocessors g hyps
   let mut used : Origin := []
+  let mut neededExtras := false
   for (g, facts) in branches do
-    let (r, o) ← singleProcess g facts
-    g.assign r
-    used := used ∪ o
+    let mut subBranches : List Branch := [(g, facts)]
+    unless extras.isEmpty do
+      if let some (r, o) ← observing? (singleProcess g facts) then
+        g.assign r
+        used := used ∪ o
+        continue
+      trace[linarith] "failed without the held-back preprocessors; running them"
+      neededExtras := true
+      subBranches ← preprocess extras g facts
+    for (g, facts) in subBranches do
+      let (r, o) ← singleProcess g facts
+      g.assign r
+      used := used ∪ o
   -- Verify that we closed the goal. Failure here should only result from a bad `Preprocessor`.
   (Expr.mvar g).ensureHasNoMVars
-  return used
+  return (used, neededExtras)
 
 -- /--
 -- `filterHyps restr_type hyps` takes a list of proofs of comparisons `hyps`, and filters it
@@ -339,9 +357,10 @@ def runLinarith (cfg : LinarithConfig) (prefType : Option Expr) (g : MVarId)
 --     | none => return false)
 
 /--
-`linarithUsedHyps only_on hyps cfg g` runs `linarith` with the supplied hypotheses. It fails if
-the goal cannot be closed. When successful, it returns the sublist of the hypotheses it considered
-that the certificate was derived from, in the order they were supplied.
+`linarithUsedHypsWithExtras only_on hyps extras cfg g` runs `linarith` with the supplied
+hypotheses. It fails if the goal cannot be closed. When successful, it returns the sublist of the
+hypotheses it considered that the certificate was derived from, in the order they were supplied,
+and whether the held-back preprocessors `extras` were needed (see `runLinarith`).
 
 * `hyps` is a list of proofs of comparisons to include in the search.
 * If `only_on` is true, the search will be restricted to `hyps`. Otherwise it will use all
@@ -349,8 +368,9 @@ that the certificate was derived from, in the order they were supplied.
 * If `cfg.transparency := semireducible`,
   it will unfold semireducible definitions when trying to match atomic expressions.
 -/
-partial def linarithUsedHyps (only_on : Bool) (hyps : List Expr)
-    (cfg : LinarithConfig := {}) (g : MVarId) : MetaM (List Expr) := g.withContext do
+partial def linarithUsedHypsWithExtras (only_on : Bool) (hyps : List Expr)
+    (extras : List GlobalBranchingPreprocessor) (cfg : LinarithConfig := {}) (g : MVarId) :
+    MetaM (List Expr × Bool) := g.withContext do
   -- set up the list of hypotheses, considering the `only_on` and `restrict_type` options
   let ctx ← if only_on then pure [] else pure (← getLocalHyps).toList
 
@@ -360,18 +380,19 @@ partial def linarithUsedHyps (only_on : Bool) (hyps : List Expr)
   -- and it can be avoided just by using `linarith only`.
 
   let all := ctx ++ hyps
-  let used ← go ctx hyps g
-  return (used.mergeSort (· ≤ ·)).filterMap (all[·]?)
+  let (used, neededExtras) ← go ctx hyps g
+  return ((used.mergeSort (· ≤ ·)).filterMap (all[·]?), neededExtras)
 where
-  /-- Runs `linarith` on `g` with hypotheses `ctx ++ hyps`; returns the indices of those used. -/
-  go (ctx hyps : List Expr) (g : MVarId) : MetaM Origin := g.withContext do
+  /-- Runs `linarith` on `g` with hypotheses `ctx ++ hyps`; returns the indices of those used, and
+  whether `extras` were needed. -/
+  go (ctx hyps : List Expr) (g : MVarId) : MetaM (Origin × Bool) := g.withContext do
     -- if the target is an equality, we run `linarith` twice, to prove ≤ and ≥.
     if (← whnfR (← instantiateMVars (← g.getType))).isEq then
       trace[linarith] "target is an equality: splitting"
       if let some [g₁, g₂] ← try? (g.apply (← mkConst' ``eq_of_not_lt_of_not_gt)) then
-        let o₁ ← withTraceNode `linarith (fun _ => return m!" proving ≥") <| go ctx hyps g₁
-        let o₂ ← withTraceNode `linarith (fun _ => return m!" proving ≤") <| go ctx hyps g₂
-        return o₁ ∪ o₂
+        let (o₁, e₁) ← withTraceNode `linarith (fun _ => return m!" proving ≥") <| go ctx hyps g₁
+        let (o₂, e₂) ← withTraceNode `linarith (fun _ => return m!" proving ≤") <| go ctx hyps g₂
+        return (o₁ ∪ o₂, e₁ || e₂)
 
     /- If we are proving a comparison goal (and not just `False`), we consider the type of the
       elements in the comparison to be the "preferred" type. That is, if we find comparison
@@ -397,7 +418,22 @@ where
       -- It has no origin, since `linarith only` regenerates it.
       let facts := tag ctx 0 ++ new_var.toList.map (⟨·, []⟩) ++ tag hyps ctx.length
       linarithTraceProofs "linarith is running on the following hypotheses:" (facts.map (·.proof))
-      runLinarith cfg target_type g facts
+      runLinarith cfg target_type g facts extras
+
+/--
+`linarithUsedHyps only_on hyps cfg g` runs `linarith` with the supplied hypotheses. It fails if
+the goal cannot be closed. When successful, it returns the sublist of the hypotheses it considered
+that the certificate was derived from, in the order they were supplied.
+
+* `hyps` is a list of proofs of comparisons to include in the search.
+* If `only_on` is true, the search will be restricted to `hyps`. Otherwise it will use all
+  comparisons in the local context.
+* If `cfg.transparency := semireducible`,
+  it will unfold semireducible definitions when trying to match atomic expressions.
+-/
+def linarithUsedHyps (only_on : Bool) (hyps : List Expr)
+    (cfg : LinarithConfig := {}) (g : MVarId) : MetaM (List Expr) :=
+  Prod.fst <$> linarithUsedHypsWithExtras only_on hyps [] cfg g
 
 /--
 Run the core `linarith` procedure on the goal `g` using the hypotheses `hyps`.
@@ -514,6 +550,19 @@ syntax (name := nlinarith) "nlinarith" "!"? linarithArgsRest : tactic
 @[tactic_alt nlinarith] macro "nlinarith!" rest:linarithArgsRest : tactic =>
   `(tactic| nlinarith ! $rest:linarithArgsRest)
 
+/--
+`nlinarith?` behaves like `nlinarith` but, on success, it prints a suggestion of the form
+`nlinarith only [...]` listing a minimized set of hypotheses used in the final proof. Products
+and squares that `nlinarith` synthesizes are attributed back to the hypotheses they were built
+from. If the goal can be closed without the nonlinear preprocessing, the cheaper
+`linarith only [...]` is suggested instead; this is decided within a single run, by trying each
+branch without the products and squares before adding them. See `linarith?` for the `minimize`
+option and for term arguments.
+-/
+syntax (name := nlinarith?) "nlinarith?" "!"? linarithArgsRest : tactic
+@[tactic_alt nlinarith?] macro "nlinarith?!" rest:linarithArgsRest : tactic =>
+  `(tactic| nlinarith? ! $rest:linarithArgsRest)
+
 section
 open scoped Lean.Elab.ConfigEval
 -- Enable using Meta.evalExpr' for `(config := ...)`
@@ -570,39 +619,67 @@ private meta partial def minimize (cfg : Linarith.LinarithConfig) (st : Tactic.S
   else
     return hs
 
+/--
+Build a `linarith`/`nlinarith` suggestion carrying the user's `!` and configuration (other than
+`minimize`, which only affects `linarith?` itself).
+-/
+def mkLinarithSuggestion (nonlinear bang : Bool) (cfg : TSyntax ``Lean.Parser.Tactic.optConfig)
+    (hs : Array Term) : TacticM (TSyntax `tactic) := do
+  let cfg ← filterMinimizeFromLinarithConfig cfg
+  match nonlinear, bang with
+  | false, false => `(tactic| linarith $cfg:optConfig only [$hs,*])
+  | false, true => `(tactic| linarith! $cfg:optConfig only [$hs,*])
+  | true, false => `(tactic| nlinarith $cfg:optConfig only [$hs,*])
+  | true, true => `(tactic| nlinarith! $cfg:optConfig only [$hs,*])
+
+/--
+Shared implementation of `linarith?` and `nlinarith?`: run `linarith` with the given
+configuration, work out which hypotheses the certificate depended on, optionally minimize that set,
+and suggest `linarith only [...]`.
+
+The preprocessors in `extras` (`nlinarithExtras`, for `nlinarith?`) are only run where `linarith`
+fails without them (see `Linarith.runLinarith`); if they were needed, `nlinarith only [...]` is
+suggested instead.
+
+The suggestion can only name hypotheses, so if a term argument is needed an error is reported
+instead, naming the tactic `tacticName`.
+-/
+def suggestLinarith (tk : Syntax) (tacticName : String) (bang : Bool)
+    (cfgStx : TSyntax ``Lean.Parser.Tactic.optConfig) (cfg : Linarith.LinarithConfig)
+    (only_on : Bool) (args : Array Term)
+    (extras : List Linarith.GlobalBranchingPreprocessor := []) : TacticM Unit :=
+    withMainContext do
+  let args ← args.mapM (elabTermWithoutNewMVars `linarith)
+  let g ← getMainGoal
+  let st ← saveState
+  try
+    let (used₀, nonlinear) ← Linarith.linarithUsedHypsWithExtras only_on args.toList extras cfg g
+    let cfg := if nonlinear then { cfg with preprocessors := cfg.preprocessors ++ extras } else cfg
+    let used ←
+      if cfg.minimize then
+        minimize cfg st g used₀ 0
+      else
+        pure used₀
+    if let some t := used.find? (·.fvarId?.isNone) then
+      throwError
+        "{tacticName} cannot suggest the term argument {t}; only named hypotheses are supported"
+    st.restore
+    Linarith.linarith true used cfg g
+    replaceMainGoal []
+    -- TODO: we should check for, and deal with, shadowed names here.
+    let idsList ← used.mapM fun e => do
+      pure (Lean.mkIdent (← e.fvarId!.getUserName))
+    let sugg ← mkLinarithSuggestion nonlinear bang cfgStx idsList.toArray
+    Lean.Meta.Tactic.TryThis.addSuggestion tk sugg (origSpan? := ← getRef)
+  catch e =>
+    st.restore
+    throw e
+
 elab_rules : tactic
-  | `(tactic| linarith?%$tk $[!%$bang]? $cfg:optConfig $[only%$o]? $[[$args,*]]?) =>
-      withMainContext do
-        let args ←
-          ((args.map (TSepArray.getElems)).getD {}).mapM (elabTermWithoutNewMVars `linarith)
-        let config := (← elabLinarithConfig cfg).updateReducibility bang.isSome
-        let g ← getMainGoal
-        let st ← saveState
-        try
-          let used₀ ← Linarith.linarithUsedHyps o.isSome args.toList config g
-          let used ←
-            if config.minimize then
-              minimize config st g used₀ 0
-            else
-              pure used₀
-          if let some t := used.find? (·.fvarId?.isNone) then
-            throwError
-              "linarith? cannot suggest the term argument {t}; only named hypotheses are supported"
-          st.restore
-          Linarith.linarith true used config g
-          replaceMainGoal []
-          let filteredCfg ← filterMinimizeFromLinarithConfig cfg
-          -- TODO: we should check for, and deal with, shadowed names here.
-          let idsList ← used.mapM fun e => do
-            pure (Lean.mkIdent (← e.fvarId!.getUserName))
-          let sugg ← if bang.isSome then
-            `(tactic| linarith! $filteredCfg:optConfig only [$(idsList.toArray),*])
-          else
-            `(tactic| linarith $filteredCfg:optConfig only [$(idsList.toArray),*])
-          Lean.Meta.Tactic.TryThis.addSuggestion tk sugg (origSpan? := ← getRef)
-        catch e =>
-          st.restore
-          throw e
+  | `(tactic| linarith?%$tk $[!%$bang]? $cfgStx:optConfig $[only%$o]? $[[$args,*]]?) => do
+    let cfg := (← elabLinarithConfig cfgStx).updateReducibility bang.isSome
+    suggestLinarith tk "linarith?" bang.isSome cfgStx cfg o.isSome
+      ((args.map (TSepArray.getElems)).getD {})
 
 -- TODO restore this when `add_tactic_doc` is ported
 -- add_tactic_doc
@@ -620,6 +697,12 @@ elab_rules : tactic
     let cfg := { cfg with
       preprocessors := cfg.preprocessors.concat nlinarithExtras }
     commitIfNoEx do liftMetaFinishingTactic <| Linarith.linarith o.isSome args.toList cfg
+
+elab_rules : tactic
+  | `(tactic| nlinarith?%$tk $[!%$bang]? $cfgStx:optConfig $[only%$o]? $[[$args,*]]?) => do
+    let cfg := (← elabLinarithConfig cfgStx).updateReducibility bang.isSome
+    suggestLinarith tk "nlinarith?" bang.isSome cfgStx cfg o.isSome
+      ((args.map (TSepArray.getElems)).getD {}) (extras := [nlinarithExtras])
 
 -- TODO restore this when `add_tactic_doc` is ported
 -- add_tactic_doc
