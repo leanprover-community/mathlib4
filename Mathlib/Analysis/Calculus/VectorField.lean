@@ -217,29 +217,26 @@ lemma lieBracket_add_right (hW : DifferentiableAt 𝕜 W x) (hW₁ : Differentia
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
-    (hf : ContDiffWithinAt 𝕜 2 f s x) (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x)
-    (hs : UniqueDiffOn 𝕜 s) (hxs : x ∈ s)
+    (hf : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x)
+    (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x) (hs : UniqueDiffWithinAt 𝕜 s x)
     (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
-  have H₀ : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
-    (hf.fderivWithin_right hs (by decide) hxs).differentiableWithinAt one_ne_zero
-  have H₁ : UniqueDiffWithinAt 𝕜 s x := hs x hxs
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply] <;> try assumption
   simp [lieBracketWithin, hsymm (V _) (W _)]
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderiv_apply_lieBracket_of_isSymmSndFDerivAt {f : E → F}
-    (hf : ContDiffAt 𝕜 2 f x) (hsymm : IsSymmSndFDerivAt 𝕜 f x)
+    (hf : DifferentiableAt 𝕜 (fderiv 𝕜 f) x) (hsymm : IsSymmSndFDerivAt 𝕜 f x)
     (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← contDiffWithinAt_univ,
-    ← isSymmSndFDerivWithinAt_univ, ← differentiableWithinAt_univ] at *
-  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) (by simp) hV hW
+  simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← isSymmSndFDerivWithinAt_univ,
+    ← differentiableWithinAt_univ] at *
+  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) hV hW
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
@@ -250,8 +247,10 @@ lemma fderivWithin_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
-  apply fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt <;> try assumption
-  exacts [hf.of_le <| le_minSmoothness.trans hn, hf.isSymmSndFDerivWithinAt hn hs hxs' hxs]
+  refine fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt ?_
+    (hf.isSymmSndFDerivWithinAt hn hs hxs' hxs) (hs x hxs) hV hW
+  refine ContDiffWithinAt.differentiableWithinAt ?_ one_ne_zero
+  exact (hf.of_le <| le_minSmoothness.trans hn).fderivWithin_right hs (by decide) hxs
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
@@ -261,8 +260,9 @@ lemma fderiv_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  apply fderiv_apply_lieBracket_of_isSymmSndFDerivAt <;> try assumption
-  exacts [hf.of_le <| le_minSmoothness.trans hn, hf.isSymmSndFDerivAt hn]
+  refine fderiv_apply_lieBracket_of_isSymmSndFDerivAt ?_ (hf.isSymmSndFDerivAt hn) hV hW
+  refine ContDiffAt.differentiableAt ?_ one_ne_zero
+  exact (hf.of_le <| le_minSmoothness.trans hn).fderiv_right (by decide)
 
 lemma _root_.ContDiffWithinAt.lieBracketWithin_vectorField
     {m n : ℕ∞ω} (hV : ContDiffWithinAt 𝕜 n V s x)
