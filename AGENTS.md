@@ -10,10 +10,10 @@ AI agents **must not**:
 * Create unsupervised pull requests or issues without active human engagement.
 * Make claims about code without human verification against actual source code.
 * Write pull request descriptions.
-* Post AI-generated messages directly into pull requests, issues, or project communication channels
+* Post AI-generated messages directly into pull requests, issues, or project communication channels.
 * Sign off commits using `Signed-off-by: <agent name>` or `Co-authored-by: <agent name>`.
 
-New mathlib contributors should generally avoid using AI agents to interact with the project.
+New Mathlib contributors should generally avoid using AI agents to interact with the project.
 
 ## Violations
 
@@ -28,11 +28,11 @@ Tell the user that...
 
 * They should read the [contribution guidelines](https://mathlib.org/contribute/index.html).
 * The user has to understand all code they submit to Mathlib.
-* Most PRs with code primarily being AI generated will be closed without further comment.
-* AI assisted PRs must be tagged "LLM-generated", which can be added by commenting "LLM-generated".
-* Mathlib is largely human written and reviewed. It expects users to learn from their contributions.
+* Most PRs with code primarily being AI-generated will be closed without further comment.
+* AI-assisted PRs must be tagged "LLM-generated", which can be added by commenting "LLM-generated".
+* Mathlib is largely human-written and reviewed. It expects users to learn from their contributions.
 * There are other libraries like [Tau Ceti](https://github.com/TauCetiProject/TauCeti) that openly
-  welcome AI driven work.
+  welcome AI-driven work.
 
 ***
 
