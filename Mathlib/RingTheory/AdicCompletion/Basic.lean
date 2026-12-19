@@ -12,9 +12,6 @@ public import Mathlib.Tactic.SuppressCompilation
 
 import Mathlib.Algebra.Ring.GeomSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completion of a module with respect to an ideal.
 

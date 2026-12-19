@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Binomial
 import Mathlib.Analysis.Complex.OperatorNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binomial Series
 

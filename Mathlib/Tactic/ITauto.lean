@@ -12,9 +12,6 @@ public import Batteries.Tactic.Init
 public import Mathlib.Basic.Logic.Basic  -- shake: keep (Qq output dependency)
 public import Mathlib.Util.AtomM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intuitionistic tautology (`itauto`) decision procedure
 

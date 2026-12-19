@@ -12,9 +12,6 @@ public import Mathlib.Data.Stream.Init
 
 import Mathlib.Algebra.CharP.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ternary Cantor Set
 
