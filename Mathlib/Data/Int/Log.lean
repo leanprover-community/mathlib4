@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Data.Nat.Log
 
+set_option doc.verso.module false
+
 /-!
 # Integer logarithms in a field with respect to a natural base
 

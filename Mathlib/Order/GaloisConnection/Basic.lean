@@ -8,16 +8,13 @@ module
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Order.WithBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois connections, insertions and coinsertions
 
 This file contains basic results on Galois connections, insertions and coinsertions in various
 order structures, and provides constructions that lift order structures from one type to another.
 
-## Implementation details
+## Implementation notes
 
 Galois insertions can be used to lift order structures from one type to another.
 For example, if `α` is a complete lattice, and `l : α → β` and `u : β → α` form a Galois insertion,
@@ -41,7 +38,6 @@ intersection.
 -/
 
 @[expose] public section
-
 
 open Function OrderDual Set
 

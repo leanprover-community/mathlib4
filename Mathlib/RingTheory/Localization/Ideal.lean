@@ -17,15 +17,16 @@ import Mathlib.RingTheory.Localization.Defs
 # Ideals in localizations of commutative rings
 
 ## Implementation notes
+
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 namespace IsLocalization
 

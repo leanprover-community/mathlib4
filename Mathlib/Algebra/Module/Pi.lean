@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.Pi
 
 import Mathlib.Algebra.Regular.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pi instances for modules
 
@@ -24,7 +21,6 @@ codomain, respectively.
 -/
 
 public section
-
 
 universe u v w
 
