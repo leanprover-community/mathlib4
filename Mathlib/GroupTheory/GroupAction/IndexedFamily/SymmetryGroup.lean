@@ -46,7 +46,7 @@ scoped instance : MulAction (G × Equiv.Perm ι) (ι → X) where
     change (g.1 * h.1) • t ((g.2 * h.2)⁻¹ i) = g.1 • h.1 • t (h.2⁻¹ (g.2⁻¹ i))
     simp [mul_smul]
 
-lemma smul_prod_eq_reindex (g : G) (f : Equiv.Perm ι) (t : ι → X) :
+lemma prodMk_smul_def (g : G) (f : Equiv.Perm ι) (t : ι → X) :
     (g, f) • t = (g • t) ∘ f.symm :=
   rfl
 
@@ -111,8 +111,8 @@ variable (G) in
   exact ⟨Equiv.refl _, Subsingleton.elim _ _⟩
 
 variable (G) in
-@[simp] lemma symmetryGroup_comp (t : ι → X) (f : E) :
-    symmetryGroup G (t ∘ f) = symmetryGroup G t := by
+@[simp] lemma symmetryGroup_comp_equiv (t : ι → X) (e : E) :
+    symmetryGroup G (t ∘ e) = symmetryGroup G t := by
   ext g
   simp_rw [mem_symmetryGroup_iff_exists]
   refine ⟨fun ⟨e, he⟩ ↦ ?_, fun ⟨e, he⟩ ↦ ?_⟩
