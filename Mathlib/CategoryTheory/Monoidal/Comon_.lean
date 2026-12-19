@@ -35,7 +35,8 @@ open CategoryTheory MonoidalCategory
 namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory.{v₁} C]
 
-/-- A comonoid object internal to a monoidal category.
+/--
+A comonoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called a "coalgebra object".
 -/
@@ -91,7 +92,8 @@ instance (f : M ≅ N) [IsComonHom f.hom] : IsComonHom f.inv where
 instance (f : M ⟶ N) [IsComonHom f] [IsIso f] : IsComonHom (inv f) where
 
 variable (C) in
-/-- A comonoid object internal to a monoidal category.
+/--
+A comonoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called a "coalgebra object".
 -/
@@ -432,7 +434,8 @@ instance map.instIsComonHom
     dsimp
     rw [Category.assoc, δ_natural, ← F.map_comp_assoc, ← F.map_comp_assoc, hom_comul]
 
-/-- An oplax monoidal functor takes comonoid objects to comonoid objects.
+/--
+An oplax monoidal functor takes comonoid objects to comonoid objects.
 
 That is, an oplax monoidal functor `F : C ⥤ D` induces a functor `Comon C ⥤ Comon D`.
 -/

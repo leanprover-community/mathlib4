@@ -13,6 +13,9 @@ import Mathlib.Data.Finset.Max
 import Mathlib.SetTheory.ZFC.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 This file tests some basic features of `#click_suggestions`
 -/
