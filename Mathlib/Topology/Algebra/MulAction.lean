@@ -191,7 +191,7 @@ lemma Topology.IsInducing.continuousSMul {N : Type*} [SMul N Y] [TopologicalSpac
       using (hf.comp continuous_fst).fun_smul <| hg.continuous.comp continuous_snd
 
 @[to_additive]
-instance SMulMemClass.continuousSMul {S : Type*} [SetLike S X] [SMulMemClass S M X] (s : S) :
+instance SMulMemClass.continuousSMul {S : Type*} [SetLike S X] [SMulMemClass S M] (s : S) :
     ContinuousSMul M s :=
   IsInducing.subtypeVal.continuousSMul continuous_id rfl
 
