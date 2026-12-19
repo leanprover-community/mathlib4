@@ -67,7 +67,7 @@ def symmetryGroup (t : ι → X) : Subgroup G :=
 lemma mem_symmetryGroup_iff_exists {t : ι → X} {g : G} :
     g ∈ symmetryGroup G t ↔ ∃ f : Perm ι, (g • t) ∘ f = t := by
   rw [(symmEquiv _ _).exists_congr_left]
-  simp [symmetryGroup, prodMk_smul_def, symmEquiv]
+  simp [symmetryGroup, prodMk_smul_def]
 
 lemma exists_smul_eq_of_mem_symmetryGroup {t : ι → X} {g : G} (i : ι)
     (hg : g ∈ symmetryGroup G t) : ∃ j, g • t i = t j := by
