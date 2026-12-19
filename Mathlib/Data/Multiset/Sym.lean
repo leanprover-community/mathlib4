@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.List.Sym
 
-set_option doc.verso.module false
-
 /-! # Unordered tuples of elements of a multiset
 
 Defines `Multiset.sym` and the specialized `Multiset.sym2` for computing multisets of all
@@ -22,7 +20,7 @@ unordered n-tuples from a given multiset. These are multiset versions of `Nat.mu
 ## TODO
 
 * Once `List.Perm.sym` is defined, define
-  ```lean
+  ```code lean
   protected def sym (n : Nat) (m : Multiset α) : Multiset (Sym α n) :=
     m.liftOn (fun xs => xs.sym n) (List.perm.sym n)
   ```
