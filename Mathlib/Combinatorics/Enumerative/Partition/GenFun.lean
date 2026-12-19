@@ -237,10 +237,7 @@ theorem hasProd_genFunDistincts (f : ℕ → R) :
   ext n
   by_cases hn : n = i + 1
   · simp [hn]
-  suffices n ≠ 0 → i + 1 ∣ n → n / (i + 1) = 1 → 0 = f (i + 1) by
-    simpa [hn, genFunTerm, Pi.single_apply]
-  rintro - ⟨j, rfl⟩ h
-  simp_all
+  simp_all [genFunTerm, Pi.single_apply, dvd_def]
 
 variable [T2Space R]
 
