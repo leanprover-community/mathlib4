@@ -95,6 +95,7 @@ structure SimpleGraph (V : Type u) where
 initialize_simps_projections SimpleGraph (Adj → adj)
 
 attribute [grind ext] SimpleGraph.ext
+attribute [instance] SimpleGraph.symm SimpleGraph.loopless
 
 /-- Constructor for simple graphs using a symmetric irreflexive Boolean function. -/
 @[simps]
@@ -1029,6 +1030,9 @@ theorem isCompleteBetween_comm : G.IsCompleteBetween s t ↔ G.IsCompleteBetween
   mpr h _ h₁ _ h₂ := (h h₂ h₁).symm
 
 alias ⟨IsCompleteBetween.symm, _⟩ := isCompleteBetween_comm
+
+instance : Std.Symm G.IsCompleteBetween where
+  symm _ _ := .symm G
 
 theorem IsCompleteBetween.completeBipartiteGraph (V W : Type*) :
     (completeBipartiteGraph V W).IsCompleteBetween (.range .inl) (.range .inr) := by
