@@ -35,7 +35,7 @@ neighborhood `U`: an open, path-connected, path-homotopy-trivial set.
 
 ## Implementation notes
 
-Textbook treatments (e.g. [hatcher02], Section 1.3) topologize the universal cover directly, by
+Textbook treatments (e.g. {cite "hatcher02"}[Hatcher], Section 1.3) topologize the universal cover directly, by
 declaring a basic open set for each pair `(q, U)` of a homotopy class `q` and a good
 neighborhood `U`. We instead take the quotient topology from the compact-open topology on
 `BasedPath x₀`. This makes the comparison with the path-space topology automatic, at the cost
@@ -43,7 +43,7 @@ of having to prove openness of sheets (`BasedPath.isOpen_pathComponent_preimage`
 
 ## References
 
-* [Allen Hatcher, *Algebraic Topology*][hatcher02], Section 1.3.
+* {cite "hatcher02"}[Allen Hatcher, _Algebraic Topology_], Section 1.3.
 -/
 
 public section
@@ -146,7 +146,7 @@ theorem surjective_proj [PathConnectedSpace X] :
     Function.Surjective (proj : UniversalCover x₀ → X) := fun x ↦
   ⟨mk x (Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x₀ x)), rfl⟩
 
-/-! ### Sheets over a good neighborhood
+/-! # Sheets over a good neighborhood
 
 For `x ∈ U`, the sheets of `proj ⁻¹' U` are indexed by the homotopy classes
 `q : Path.Homotopic.Quotient x₀ x`: the sheet of `q = ⟦p⟧` is the image of the path component of
