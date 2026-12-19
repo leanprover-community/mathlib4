@@ -550,7 +550,7 @@ instance instSub : Sub (E →ₛₗ.[σ] F) :=
 
 theorem sub_domain (f g : E →ₛₗ.[σ] F) : (f - g).domain = f.domain ⊓ g.domain := rfl
 
-theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
+protected theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
     (f - g) x = f ⟨x, x.prop.1⟩ - g ⟨x, x.prop.2⟩ := rfl
 
 instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) where
@@ -558,7 +558,7 @@ instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) 
   sub_eq_add_neg f g := by
     ext x _ h
     · rfl
-    simp [sub_apply, LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
+    simp [LinearPMap.sub_apply, LinearPMap.add_apply, LinearPMap.neg_apply, ← sub_eq_add_neg]
   neg_neg := neg_neg
   neg_add_rev f g := by
     ext x _ h
@@ -1208,7 +1208,8 @@ theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective
       f.inverseLM hf.2 ∘ₗ ((g - f).compLinearMap (g.inverseLM hg.2)) := by
   ext x
   simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply]
-  rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg), sub_apply]
+  rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg),
+    LinearPMap.sub_apply]
   grind
 
 end bijective
