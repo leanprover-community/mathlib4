@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Group.TypeTags.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `map` and `comap` for subgroups
 

@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Trace
 
 import Mathlib.LinearAlgebra.FreeModule.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear maps between direct sums
 

@@ -12,9 +12,6 @@ import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separation Hahn-Banach theorem
 

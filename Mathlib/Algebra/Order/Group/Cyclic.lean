@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Algebra.Order.Group.Basic
 import Mathlib.Algebra.Order.Group.Subgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cyclic linearly ordered groups
 

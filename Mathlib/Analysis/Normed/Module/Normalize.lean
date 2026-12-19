@@ -10,9 +10,6 @@ public import Mathlib.Basic.Sign.Defs
 
 import Mathlib.Analysis.Normed.Module.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normalized vector
 

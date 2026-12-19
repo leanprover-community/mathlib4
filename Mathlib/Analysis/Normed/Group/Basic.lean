@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.Basic
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Semi)normed groups: basic theory
 
@@ -27,7 +24,7 @@ normed group
 
 @[expose] public section
 
-variable {𝓕 α ι E F G : Type*}
+variable {𝓕 α ι E F G X : Type*}
 
 open Filter Function Metric Bornology
 open ENNReal Filter NNReal Pointwise
@@ -368,7 +365,7 @@ theorem NormedGroup.nhds_one_basis_norm_lt :
 @[to_additive]
 theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
-  convert Metric.uniformity_basis_dist (α := E)
+  convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
 
 open Finset
@@ -1255,7 +1252,7 @@ end NormedGroup
 
 section NormedAddGroup
 
-variable [NormedAddGroup E] [TopologicalSpace α] {f : α → E}
+variable [NormedAddGroup E] [TopologicalSpace X] {f : X → E}
 
 /-! Some relations with `HasCompactSupport` -/
 
