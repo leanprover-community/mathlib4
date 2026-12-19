@@ -10,11 +10,9 @@ public import Mathlib.Topology.Order.T5
 /-!
 # Generalized ordered spaces and hereditary separability
 
-A generalized ordered space (GO-space) has a closed order relation and a topological basis of
-open order connected sets. In a linear order, the order relation is closed if and only if the
-rays `Set.Iio a` and `Set.Ioi a` are open for every `a`. Under this condition, the interior of an
-order connected set is order connected, so the basis condition can also be stated using
-order connected neighbourhoods.
+A generalized ordered space (GO-space) is a linearly ordered set with a topology in which the
+order relation is closed and the open order connected sets form a topological basis. In
+particular, the rays `Set.Iio a` and `Set.Ioi a` are open, and a GO-space is Hausdorff.
 
 ## Main definitions
 
