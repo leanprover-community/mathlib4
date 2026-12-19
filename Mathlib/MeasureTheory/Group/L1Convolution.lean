@@ -69,7 +69,7 @@ meta def delabToConv : Delab := delabApp
 
 variable [NormedAddCommGroup 𝕜]
 
-theorem ofConv_toConv (f : Lp 𝕜 1 μ) : ofConv (toConv f) = f := rfl
+@[simp] theorem ofConv_toConv (f : Lp 𝕜 1 μ) : ofConv (toConv f) = f := rfl
 @[simp] theorem toConv_ofConv (f : L1Conv 𝕜 μ) : toConv (ofConv f) = f := rfl
 
 theorem ofConv_injective : Function.Injective (ofConv : L1Conv 𝕜 μ → Lp 𝕜 1 μ) :=
