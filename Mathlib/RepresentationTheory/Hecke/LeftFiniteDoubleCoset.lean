@@ -44,7 +44,7 @@ instance (x : Quotient (H₁ : Set G) (H₂ : Set G)) : Nonempty x.leftDecomposi
 instance (x : DoubleCoset.Quotient (H₁ : Set G) (H₂ : Set G)) :
     MulAction H₁ x.leftDecomposition where
   smul h q := ⟨h • (q : G ⧸ H₂), by
-    rw [← QuotientGroup.out_eq' q.1, MulAction.subgroup_smul_def, MulAction.Quotient.smul_mk,
+    rw [← QuotientGroup.out_eq' q.val, MulAction.subgroup_smul_def, MulAction.Quotient.smul_mk,
       mem_leftDecomposition_mk, smul_eq_mul, mk_mem_mul]
     simp [← mem_leftDecomposition_mk]⟩
   one_smul q := Subtype.ext <| one_smul H₁ (q : G ⧸ H₂)
