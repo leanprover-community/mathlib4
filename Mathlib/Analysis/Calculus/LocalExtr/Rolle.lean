@@ -20,7 +20,7 @@ In this file we prove Rolle's Theorem. The theorem says that for a function `f :
 
 there exists a point `c∈(a, b)` such that `f'(c)=0`.
 
-We prove four versions of this theorem.
+We prove the following versions of Rolle's theorem.
 
 * `exists_hasDerivAt_eq_zero` is closest to the statement given above. It assumes that at every
   point `x ∈ (a, b)` function `f` has derivative `f'(x)`, then concludes that `f'(c)=0` for some
@@ -33,6 +33,9 @@ We prove four versions of this theorem.
   tends to `a` from the right and as `x` tends to `b` from the left.
 * `exists_deriv_eq_zero'` relates to `exists_deriv_eq_zero` as `exists_hasDerivAt_eq_zero'`
   relates to `exists_hasDerivAt_eq_zero`.
+* `exists_hasDerivAt_eq_zero_of_tendsto_atBot_atTop` and
+  `exists_deriv_eq_zero_of_tendsto_atBot_atTop` treat
+  equal finite limits at negative and positive infinity.
 
 ## References
 
@@ -84,3 +87,24 @@ theorem exists_deriv_eq_zero' (hab : a < b) (hfa : Tendsto f (𝓝[>] a) (𝓝 l
   · exact exists_hasDerivAt_eq_zero' hab hfa hfb fun x hx => (h x hx).hasDerivAt
   · obtain ⟨c, hc, hcdiff⟩ : ∃ x ∈ Ioo a b, ¬DifferentiableAt ℝ f x := h
     exact ⟨c, hc, deriv_zero_of_not_differentiableAt hcdiff⟩
+
+/-- **Rolle's Theorem**. If a differentiable real function has the same finite limit at
+both ends of the real line, its derivative vanishes somewhere. -/
+theorem exists_hasDerivAt_eq_zero_of_tendsto_atBot_atTop
+    (hfa : Tendsto f atBot (𝓝 l)) (hfb : Tendsto f atTop (𝓝 l))
+    (hff' : ∀ x, HasDerivAt f (f' x) x) :
+    ∃ c, f' c = 0 := by
+  obtain ⟨c, hc⟩ := exists_isLocalExtr_of_tendsto_atBot_atTop
+    (continuous_iff_continuousAt.mpr fun x ↦ (hff' x).continuousAt) hfa hfb
+  exact ⟨c, hc.hasDerivAt_eq_zero (hff' c)⟩
+
+/-- **Rolle's Theorem**. If `f` has the same finite limit at both ends of the real line,
+then `deriv f c = 0` for some `c`. This holds even if `f` is not differentiable everywhere,
+since `deriv f` is zero at any point where `f` is not differentiable. -/
+theorem exists_deriv_eq_zero_of_tendsto_atBot_atTop
+    (hfa : Tendsto f atBot (𝓝 l)) (hfb : Tendsto f atTop (𝓝 l)) :
+    ∃ c, deriv f c = 0 := by
+  by_cases! h : ∀ x, DifferentiableAt ℝ f x
+  · exact exists_hasDerivAt_eq_zero_of_tendsto_atBot_atTop hfa hfb fun x ↦ (h x).hasDerivAt
+  obtain ⟨c, hc⟩ := h
+  exact ⟨c, deriv_zero_of_not_differentiableAt hc⟩

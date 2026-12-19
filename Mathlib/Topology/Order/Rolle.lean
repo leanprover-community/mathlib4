@@ -16,7 +16,7 @@ import Mathlib.Topology.Order.T5
 In this file we prove the purely topological part of Rolle's Theorem:
 a function that is continuous on an interval `[a, b]`, `a < b`,
 has a local extremum at a point `x ∈ (a, b)` provided that `f(a)=f(b)`.
-We also prove several variations of this statement.
+We also treat the case of equal limits at `atBot` and `atTop`.
 
 In `Mathlib/Analysis/Calculus/LocalExtr/Rolle` we use these lemmas
 to prove several versions of Rolle's Theorem from calculus.
@@ -119,3 +119,39 @@ lemma exists_isLocalExtr_uIoo_of_tendsto (hab : a ≠ b) (hfc : ContinuousOn f (
     ∃ c ∈ uIoo a b, IsLocalExtr f c :=
   let ⟨c, cmem, hc⟩ := exists_isExtrOn_uIoo_of_tendsto hab hfc ha hb
   ⟨c, cmem, hc.isLocalExtr <| Ioo_mem_nhds cmem.1 cmem.2⟩
+
+omit [DenselyOrdered X] in
+private lemma exists_isLocalMax_of_lt_of_tendsto [NoMinOrder X] [NoMaxOrder X] {x : X}
+    (hc : Continuous f)
+    (ha : Tendsto f atBot (𝓝 l)) (hb : Tendsto f atTop (𝓝 l)) (hx : l < f x) :
+    ∃ c, IsLocalMax f c := by
+  obtain ⟨a, hax, ha'⟩ := ((eventually_lt_atBot x).and (ha.eventually (Iio_mem_nhds hx))).exists
+  obtain ⟨b, hxb, hb'⟩ := ((eventually_gt_atTop x).and (hb.eventually (Iio_mem_nhds hx))).exists
+  have h : ∀ y ∈ Icc a b \ Ioo a b, f y < f x := by
+    rintro y ⟨hy, hnot⟩
+    rcases hy.1.eq_or_lt with rfl | h
+    · exact ha'
+    rcases hy.2.eq_or_lt with rfl | h'
+    · exact hb'
+    exact (hnot ⟨h, h'⟩).elim
+  obtain ⟨c, _, hm⟩ := isCompact_Icc.exists_isLocalMax_mem_open Ioo_subset_Icc_self
+    hc.continuousOn (mem_Icc.mpr ⟨hax.le, hxb.le⟩) h isOpen_Ioo
+  exact ⟨c, hm⟩
+
+omit [DenselyOrdered X] in
+/-- A continuous function has a local extremum if it has the same limit at
+`atBot` and `atTop`. -/
+theorem exists_isLocalExtr_of_tendsto_atBot_atTop
+    [Nonempty X] [NoMinOrder X] [NoMaxOrder X]
+    (hc : Continuous f) (ha : Tendsto f atBot (𝓝 l)) (hb : Tendsto f atTop (𝓝 l)) :
+    ∃ c, IsLocalExtr f c := by
+  by_cases h : ∀ x, f x = l
+  · obtain ⟨c⟩ := ‹Nonempty X›
+    exact ⟨c, Or.inr (Eventually.of_forall fun x ↦ ((h x).trans (h c).symm).le)⟩
+  obtain ⟨x, hx⟩ := not_forall.mp h
+  rcases lt_or_gt_of_ne hx with hlt | hgt
+  · obtain ⟨c, hm⟩ := exists_isLocalMax_of_lt_of_tendsto (Y := Yᵒᵈ) (f := f)
+      (l := l) (x := x) hc ha hb hlt
+    exact ⟨c, Or.inl hm⟩
+  obtain ⟨c, hm⟩ := exists_isLocalMax_of_lt_of_tendsto (x := x) hc ha hb hgt
+  exact ⟨c, Or.inr hm⟩
