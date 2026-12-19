@@ -20,22 +20,34 @@ import Mathlib.Tactic.Finiteness.Attr
 /-!
 # Permutations of a list
 
-In this file we prove properties about `List.Permutations`, a list of all permutations of a list. It
-is defined in `Data.List.Defs`.
+This file proves properties of `List.permutations` and `List.permutations'`, defined in
+`Mathlib.Data.List.Defs`.
 
 ## Order of the permutations
 
-Designed for performance, the order in which the permutations appear in `List.Permutations` is
-rather intricate and not very amenable to induction. That's why we also provide `List.Permutations'`
-as a less efficient but more straightforward way of listing permutations.
+`List.permutations` is designed for performance. `List.permutations'` uses simpler recursive
+equations but is less efficient. For order-independent reasoning, `List.mem_permutations` and
+`List.mem_permutations'` characterize membership. `List.permutations_perm_permutations'` shows that
+the two outer lists differ only by reordering, including multiplicities. In particular,
+`List.nodup_permutations` says that `List.permutations` has no duplicates when its input has none.
 
-### `List.Permutations`
+### `List.permutations`
 
-TODO. In the meantime, you can try decrypting the docstrings.
+The implementation lists the input first. For each prefix length from 2 up to the length of the
+input, it adds reorderings of that prefix and leaves the remaining suffix unchanged. Within that
+step, it generates `permutations` of the reversed preceding prefix, then inserts the new element
+before each entry of each such ordering, from left to right. It skips insertion at the end: the
+reorderings that leave the new element in place have already been listed. This describes the
+current implementation, not an ordering guarantee.
 
-### `List.Permutations'`
+For example, `[1, 2, 3].permutations` is
+`[[1, 2, 3], [2, 1, 3], [3, 2, 1], [2, 3, 1], [3, 1, 2], [1, 3, 2]]`, whereas
+`[1, 2, 3].permutations'` is
+`[[1, 2, 3], [2, 1, 3], [2, 3, 1], [1, 3, 2], [3, 1, 2], [3, 2, 1]]`.
 
-The list of partitions is built by recursion. The permutations of `[]` are `[[]]`. Then, the
+### `List.permutations'`
+
+The list of permutations is built by recursion. The permutations of `[]` are `[[]]`. Then, the
 permutations of `a :: l` are obtained by taking all permutations of `l` in order and adding `a` in
 all positions. Hence, to build `[0, 1, 2, 3].permutations'`, it does
 
