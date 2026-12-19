@@ -160,12 +160,16 @@ namespace CompatibleWithConvergenceStripes
 
 variable {data s} (hdata : data.CompatibleWithConvergenceStripes s) (n : σ)
 
+/-- Given `hdata : data.CompatibleWithConvergenceStripes s` where
+`data : SpectralSequenceDataCore ι c r₀` and `s : SpectralSequence.ConvergenceStripes κ α`,
+this is the functor `α n ⥤ ι` given by `hdata.i₂ n` for all `n`. -/
 abbrev functor : α n ⥤ ι := (hdata.monotone_i₂ n).functor
 
 end CompatibleWithConvergenceStripes
 
 end SpectralSequenceDataCore
 
+/-- The compatibility between `SpectralObject.coreE₂Cohomological` and cohomological stripes. -/
 @[simps, implicit_reducible]
 def coreE₂CohomologicalCompatibility :
     coreE₂Cohomological.CompatibleWithConvergenceStripes
@@ -180,6 +184,8 @@ lemma coreE₂CohomologicalCompatibility.i₂_pred (n i : ℤ) (pq : ℤ × ℤ)
   subst hpq
   simp
 
+/-- The compatibility between `SpectralObject.coreE₂CohomologicalNat` and
+cohomological stripes. -/
 @[simps, implicit_reducible]
 def coreE₂CohomologicalNatCompatibility :
     coreE₂CohomologicalNat.CompatibleWithConvergenceStripes
