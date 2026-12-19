@@ -510,6 +510,7 @@ lemma subset_insert_sdiff_singleton (x : α) (s : Set α) : s ⊆ insert x (s \ 
 @[deprecated (since := "2026-06-03")]
 alias subset_insert_diff_singleton := subset_insert_sdiff_singleton
 
+@[simp]
 lemma sdiff_insert_of_notMem (h : a ∉ s) : s \ insert a t = s \ t := by
   grind
 
@@ -565,6 +566,15 @@ lemma insert_injOn_notMem (a : α) : {s : Set α | a ∉ s}.InjOn (insert a) := 
 lemma sdiff_singleton_injOn_mem (a : α) : {s : Set α | a ∈ s}.InjOn (· \ {a}) := by
   intro s hs t ht h
   exact superset_injOn_sdiff {a} (singleton_subset_iff.2 hs) (singleton_subset_iff.2 ht) h
+
+@[simp]
+lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := by simp [sdiff_eq_empty]
+
+@[simp] alias ⟨_, singleton_sdiff_of_mem⟩ := singleton_sdiff_iff_mem
+
+lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := by simp
+
+@[simp] alias ⟨_, singleton_sdiff_of_not_mem⟩ := singleton_sdiff_iff_not_mem
 
 @[simp]
 lemma sdiff_singleton_eq_self (h : a ∉ s) : s \ {a} = s :=
