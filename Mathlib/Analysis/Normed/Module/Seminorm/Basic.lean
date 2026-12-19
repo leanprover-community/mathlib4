@@ -29,7 +29,7 @@ For a module over a normed ring:
 
 ## References
 
-* [H. H. Schaefer, _Topological Vector Spaces_][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -1190,7 +1190,7 @@ theorem continuous_of_le [TopologicalSpace E] [IsTopologicalAddGroup E]
 theorem continuous_finsetSum [TopologicalSpace E]
     {p : ι → Seminorm 𝕝 E} {s : Finset ι} (hp : ∀ i ∈ s, Continuous (p i)) :
     Continuous ((∑ i ∈ s, p i : Seminorm 𝕝 E) : E → ℝ) := by
-  change Continuous (fun x ↦ FunLike.coeAddMonoidHom _ _ _ (∑ i ∈ s, p i) x)
+  change Continuous (fun x ↦ FunLike.coeAddMonoidHom _ (∑ i ∈ s, p i) x)
   simp_rw [map_sum, Finset.sum_apply]
   exact _root_.continuous_finsetSum s hp
 

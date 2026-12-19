@@ -33,7 +33,7 @@ certain `Ext` groups and the length of a maximal regular sequence in a certain i
 
 ## References
 
-* [Commutative Algebra, Theorem 28][matsumuraCommAlg]
+* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
 -/
 
 public section

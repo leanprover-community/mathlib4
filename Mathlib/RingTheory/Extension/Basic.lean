@@ -479,7 +479,7 @@ def Cotangent.map (f : Hom P P') : P.Cotangent →ₗ[S] P'.Cotangent where
 @[simp]
 lemma Cotangent.map_mk (f : Hom P P') (x) :
     Cotangent.map f (.mk x) =
-      .mk ⟨f.toAlgHom x, by simpa [-map_aeval] using congr(algebraMap S S' $(x.property))⟩ :=
+      .mk ⟨f.toAlgHom x, by simpa using congr(algebraMap S S' $(x.property))⟩ :=
   rfl
 
 @[simp]

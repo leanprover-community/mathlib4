@@ -54,8 +54,8 @@ instance should be obtained at the beginning of the proof, using the term
 
 ## References
 
-* [Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_][verdier1996]
-* [Mark Hovey, _Model category structures on chain complexes of sheaves_][hovey-2001]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "hovey-2001"}[Mark Hovey, _Model category structures on chain complexes of sheaves_]
 -/
 
 @[expose] public noncomputable section

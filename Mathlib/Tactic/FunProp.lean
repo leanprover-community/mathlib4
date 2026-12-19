@@ -26,7 +26,7 @@ public import Mathlib.Tactic.FunProp.Types
 
 **Basic use:**
 Using the `fun_prop` tactic should be as simple as:
-```lean
+```code lean
 example : Continuous (fun x : ℝ ↦ x * sin x) := by fun_prop
 ```
 Mathlib sets up `fun_prop` for many different properties like `Continuous`, `Measurable`,
@@ -36,7 +36,7 @@ checks if every single elementary function is, e.g., `Continuous`.
 
 For `ContinuousAt/On/Within` variants, one may have to specify a tactic to solve potential side
 goals with `disch := <tactic>`. For example:
-```lean
+```code lean
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x => x * (Real.log x) ^ 2 - Real.exp x / x) y := by
   fun_prop (disch := aesop)
 ```
@@ -44,12 +44,12 @@ Note that `fun_prop` discharges hypotheses from the local context automatically.
 
 **Basic debugging:**
 The most common issue is that a function is missing the appropriate theorem. For example:
-```lean
+```code lean
 import Mathlib.Analysis.Complex.Trigonometric
 example : Continuous (fun x : ℝ ↦ x * Real.sin x) := by fun_prop
 ```
 Fails with the error:
-```lean
+```
 `fun_prop` was unable to prove `Continuous fun x ↦ x * x.sin`
 
 Issues:
@@ -69,18 +69,18 @@ This will display the trace of how `fun_prop` steps through the whole expression
 To set up `fun_prop` for a new function property, you have to:
 
 1. Mark the function property with the `fun_prop` attribute when defining it:
-   ```lean
+   ```code lean
    @[fun_prop]
    def Continuous (f : X → Y) := ...
    ```
    or later on with:
-   ```lean
+   ```code lean
    attribute [fun_prop] Continuous
    ```
 
 2. Mark basic lambda calculus theorems. The bare minimum is the identity, constant, and composition
    theorems:
-   ```lean
+   ```code lean
    @[fun_prop]
    theorem continuous_id : Continuous (fun x ↦ x) := ...
 
@@ -95,7 +95,7 @@ To set up `fun_prop` for a new function property, you have to:
    does not hold, but we almost certainly want to mark it if it is available.
 
 You should also provide theorems for `Prod.mk`, `Prod.fst`, and `Prod.snd`:
-```lean
+```code lean
 @[fun_prop]
 theorem continuous_fst (f : X → Y × Z) (hf : Continuous f) : Continuous (fun x ↦ (f x).fst) := ...
 @[fun_prop]
@@ -106,7 +106,7 @@ theorem continuous_prod_mk (f : X → Y) (g : X → Z) (hf : Continuous f) (hg :
 ```
 
 3. Mark function theorems. They can be stated simply as:
-   ```lean
+   ```code lean
    @[fun_prop]
    theorem continuous_neg : Continuous (fun x ↦ - x) := ...
 
@@ -115,7 +115,7 @@ theorem continuous_prod_mk (f : X → Y) (g : X → Z) (hf : Continuous f) (hg :
    ```
    where functions of multiple arguments have to be appropriately uncurried. Alternatively, they can
    be stated in compositional form as:
-   ```lean
+   ```code lean
    @[fun_prop]
    theorem continuous_neg (f : X → Y) (hf : Continuous f) : Continuous (fun x ↦ - f x) := ...
 
@@ -130,14 +130,14 @@ With such a basic setup, you should be able to prove the continuity of basic alg
 When marking theorems, it is a good idea to check that a theorem has been registered correctly.
 You can do this by turning on the `Meta.Tactic.fun_prop.attr` option. For example:
 (note that the notation `f x + g x` is just syntactic sugar for `@HAdd.hAdd X Y Y _ (f x) (g x)`)
-```lean
+```code lean
 set_option trace.Meta.Tactic.fun_prop.attr true
 @[fun_prop]
 theorem continuous_add (f g : X → Y) (hf : Continuous f) (hg : Continuous g) :
   Continuous (fun x ↦ @HAdd.hAdd X Y Y _ (f x) (g x)) := ...
 ```
 displays:
-```lean
+```code lean
 [Meta.Tactic.fun_prop.attr] function theorem: continuous_add
     function property: Continuous
     function name: HAdd.hAdd
@@ -148,9 +148,9 @@ displays:
 This indicates that the theorem `continuous_add` states the continuity of `HAdd.hAdd` in the 4th and
 5th arguments and the theorem is in compositional form.
 
-### Advanced
+## Advanced
 
-### Type of Theorems
+## Type of Theorems
 
 There are four types of theorems that are used a bit differently.
 
@@ -163,19 +163,19 @@ There are four types of theorems that are used a bit differently.
     There are five of them, and they should be formulated in the following way:
 
     - Identity Theorem
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_id : Continuous (fun (x : X) ↦ x) := ..
     ```
 
     - Constant Theorem
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_const (y : Y) : Continuous (fun (x : X) ↦ y) := ..
     ```
 
     - Composition Theorem
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_comp (f : Y → Z) (g : X → Y) (hf : Continuous f) (hg : Continuous g) :
       Continuous (fun (x : X) ↦ f (g x)) := ..
@@ -183,18 +183,18 @@ There are four types of theorems that are used a bit differently.
 
     - Apply Theorem
       It can be either non-dependent version
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_apply (a : α) : Continuous (fun f : (α → X) ↦ f a) := ..
     ```
       or dependent version
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_apply (a : α) : Continuous (fun f : ((a' : α) → E a') ↦ f a) := ..
     ```
 
     - Pi Theorem
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_pi (f : X → α → Y) (hf : ∀ a, Continuous (f x a)) :
        Continuous (fun x a ↦ f x a) := ..
@@ -204,10 +204,10 @@ There are four types of theorems that are used a bit differently.
     theorems should be.
 
     You should also add theorems for `Prod.mk`, `Prod.fst`, and `Prod.snd`. Technically speaking,
-    they fall under the *function theorems* category, but without them, `fun_prop` can't function
-    properly. We are mentioning them as they are used together with *lambda theorems* to break
+    they fall under the _function theorems_ category, but without them, `fun_prop` can't function
+    properly. We are mentioning them as they are used together with _lambda theorems_ to break
     complicated expressions into a composition of simpler functions.
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_fst (f : X → Y × Z) (hf : Continuous f) :
         Continuous (fun x ↦ (f x).fst) := ...
@@ -220,40 +220,40 @@ There are four types of theorems that are used a bit differently.
     ```
 
 - Function Theorems:
-    When `fun_prop` breaks complicated expression apart using *lambda theorems* it then uses
-    *function theorems* to prove that each piece is, for example, continuous.
+    When `fun_prop` breaks complicated expression apart using _lambda theorems_ it then uses
+    _function theorems_ to prove that each piece is, for example, continuous.
 
     The function theorem for `Neg.neg` and `Continuous` can be stated as:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_neg : Continuous (fun x ↦ - x) := ...
     ```
     or as:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_neg (f : X → Y) (hf : Continuous f) : Continuous (fun x ↦ - f x) := ...
     ```
-    The first form is called *uncurried form* and the second form is called *compositional form*.
+    The first form is called _uncurried form_ and the second form is called _compositional form_.
     You can provide either form; it is mainly a matter of convenience. You can check if the form of
     a theorem has been correctly detected by turning on the option:
-    ```lean
+    ```code lean
     set_option Meta.Tactic.fun_prop.attr true
     ```
     If you really care that the resulting proof term is as short as possible, it is a good idea to
     provide both versions.
 
     One exception to this rule is the theorem for `Prod.mk`, which has to be stated in compositional
-    form. This because this theorem together with *lambda theorems* is used to break expression to
+    form. This because this theorem together with _lambda theorems_ is used to break expression to
     smaller pieces and `fun_prop`  assumes it is written in compositional form.
 
-    The reason the first form is called *uncurried* is because if we have a function of multiple
+    The reason the first form is called _uncurried_ is because if we have a function of multiple
     arguments, we have to uncurry the function:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_add : Continuous (fun (x : X × X) ↦ x.1 + x.2) := ...
     ```
-    and the *compositional form* of this theorem is:
-    ```lean
+    and the _compositional form_ of this theorem is:
+    ```code lean
     @[fun_prop]
     theorem continuous_add (f g : X → Y) (hf : Continuous f) (hg : Continuous g) :
         Continuous (fun x ↦ f x + g x) := ...
@@ -267,7 +267,7 @@ There are four types of theorems that are used a bit differently.
 - Morphism Theorems:
     The `fun_prop` tactic can also deal with bundled morphisms. For example, we can state that every
     continuous linear function is indeed continuous:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_clm_eval (f : X →L[𝕜] Y) : Continuous 𝕜 (fun x ↦ f x) := ...
     ```
@@ -276,7 +276,7 @@ There are four types of theorems that are used a bit differently.
 
     `DFunLike.coe` has two arguments: the morphism `f` and the argument `x`. One difference is that
     theorems talking about the argument `f` have to be stated in the compositional form:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_clm_apply (f : X → Y →L[𝕜] Z) (hf : Continuous f) (y : Y) :
        Continuous 𝕜 (fun x ↦ f x y) := ...
@@ -302,7 +302,7 @@ There are four types of theorems that are used a bit differently.
 - Transition Theorems:
     Transition theorems allow `fun_prop` to infer one function property from another.
     For example, a theorem like:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem differentiable_continuous (f : X → Y) (hf : Differentiable 𝕜 f) :
         Continuous f := ...
@@ -315,14 +315,14 @@ There are four types of theorems that are used a bit differently.
     applies transition theorems to functions that can't be written as a non-trivial composition of
     two functions (`f = f ∘ id`, `f = id ∘ f` is considered to be a trivial composition).
 
-    For this reason, it is recommended to state *function theorems* for every property. For example,
+    For this reason, it is recommended to state _function theorems_ for every property. For example,
     if you have a theorem:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem differentiable_neg : Differentiable ℝ (fun x ↦ -x) := ...
     ```
     you should also state the continuous theorem:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem continuous_neg : Continuous ℝ (fun x ↦ -x) := ...
     ```
@@ -338,13 +338,13 @@ There are four types of theorems that are used a bit differently.
 
     Transition theorems do not have to be between two completely different properties. They can be
     between the same property differing by a parameter. Consider this example:
-    ```lean
+    ```code lean
     example (f : X → Y) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ 2 (fun x ↦ f x + f x) := by
       fun_prop (disch := aesop)
     ```
     which is first reduced to `ContDiff ℝ 2 f` using lambda theorems and then the transition
     theorem:
-    ```lean
+    ```code lean
     @[fun_prop]
     theorem contdiff_le (f : ContDiff 𝕜 n f) (h : m ≤ n) : ContDiff 𝕜 m f := ...
     ```

@@ -27,7 +27,7 @@ The rationale is that we are not carrying any additional data, just requiring a 
 
 ## References
 
-* [Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, _Tensor categories_][egno15]
+* {cite "egno15"}[Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, _Tensor categories_]
 -/
 
 @[expose] public section
