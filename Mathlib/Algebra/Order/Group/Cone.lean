@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 /-!
 # Construct ordered groups from groups with a specified positive cone.
 
-We demonstrate the equivalence between order structures on a group `G` and *positive cones*:
+We demonstrate the equivalence between order structures on a group `G` and _positive cones_:
 submonoids `M` of `G` such that `M ∩ -M = 0`.
 -/
 

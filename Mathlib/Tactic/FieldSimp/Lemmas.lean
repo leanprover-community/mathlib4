@@ -58,10 +58,8 @@ lemma zero_zpow' (n : ℤ) : zpow' (0 : α) n = 0 := by
   exact zero_zpow n hn
 
 lemma zpow'_eq_zero_iff (a : α) (n : ℤ) : zpow' a n = 0 ↔ a = 0 := by
-  obtain rfl | hn := eq_or_ne n 0
-  · simp [zpow']
-  · simp [zpow', zpow_eq_zero_iff hn]
-    tauto
+  simp [zpow']
+  tauto
 
 @[simp]
 lemma one_zpow' (n : ℤ) : zpow' (1 : α) n = 1 := by
@@ -90,7 +88,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
   · simp [ha]
   by_cases hn : n = 0
   · rw [hn]
-    simp [zpow', ha, zpow_ne_zero]
+    simp [zpow', ha]
   by_cases hm : m = 0
   · rw [hm]
     simp [zpow', ha]

@@ -12,8 +12,6 @@ meta import Aesop.BuiltinRules
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Encodable.Basic
 
-set_option doc.verso.module false
-
 /-!
 # `Encodable` deriving handler
 
@@ -29,11 +27,11 @@ namespace Mathlib.Deriving.Encodable
 open Lean Parser.Term Elab Deriving Meta
 
 /-!
-### Theory
+## Theory
 
 The idea is that every encodable inductive type can be represented as a tree of natural numbers.
 Inspiration for this is s-expressions used in Lisp/Scheme.
-```lean
+```code lean
 inductive S : Type where
   | nat (n : ℕ)
   | cons (a b : S)
@@ -43,13 +41,13 @@ We start by constructing an equivalence `S ≃ ℕ` using the `Nat.pair` functio
 Here is an example of how this module constructs an encoding.
 
 Suppose we are given the following type:
-```lean
+```code lean
 inductive T (α : Type) where
   | a (x : α) (y : Bool) (z : T α)
   | b
 ```
 The deriving handler constructs the following declarations:
-```lean
+```code lean
 def encodableT_toS {α} [Encodable α] (x : T α) : S :=
   match x with
   | T.a a a_1 a_2 =>
@@ -137,7 +135,7 @@ private instance : Encodable S := Encodable.ofEquiv ℕ S_equiv
 public meta section
 
 /-!
-### Implementation
+## Implementation
 -/
 
 /-!
