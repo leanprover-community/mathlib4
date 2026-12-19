@@ -6,7 +6,7 @@ Authors: Mario Carneiro, Johan Commelin
 module
 
 public import Mathlib.Algebra.Divisibility.Hom
-public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Group.TypeTags.Hom
 public import Mathlib.Algebra.Group.WithOne.Defs
 public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.GroupWithZero.Equiv
@@ -447,6 +447,11 @@ def log (x : Mᵐ⁰) : M := x.recZeroCoe 0 Multiplicative.toAdd
 @[simp] lemma log_one : log 1 = (0 : M) := rfl
 
 @[simp] lemma exp_add (a b : M) : exp (a + b) = exp a * exp b := rfl
+
+@[simp]
+lemma map'_exp {N : Type*} [AddMonoid N] (f : M →+ N) (a : M) :
+    map' f.toMultiplicative (exp a) = exp (f a) :=
+  rfl
 
 @[simp]
 lemma log_mul {x y : Mᵐ⁰} (hx : x ≠ 0) (hy : y ≠ 0) : log (x * y) = log x + log y := by
