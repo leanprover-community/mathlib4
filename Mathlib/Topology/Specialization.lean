@@ -102,4 +102,4 @@ def homeoWithUpperSetTopologyorderIso (X : Type*) [TopologicalSpace X] [Alexandr
 @[simps]
 def topToPreord : TopCat ⥤ Preord where
   obj X := .of <| Specialization X
-  map f := Preord.ofHom <| Specialization.map f.hom
+  map f := ⇓(Specialization.map f.hom)

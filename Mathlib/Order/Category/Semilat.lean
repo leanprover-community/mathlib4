@@ -75,7 +75,7 @@ instance : ConcreteCategory SemilatSupCat (SupBotHom · ·) where
 
 instance hasForgetToPartOrd : HasForget₂ SemilatSupCat PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom ⟨f.toSupHom, OrderHomClass.mono f.toSupHom⟩
+  forget₂.map f := ⇓⟨f.toSupHom, OrderHomClass.mono f.toSupHom⟩
 
 @[simp]
 theorem coe_forget_to_partOrd (X : SemilatSupCat) :
@@ -116,7 +116,7 @@ instance : ConcreteCategory SemilatInfCat (InfTopHom · ·) where
 
 instance hasForgetToPartOrd : HasForget₂ SemilatInfCat PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom ⟨f.toInfHom, OrderHomClass.mono f.toInfHom⟩
+  forget₂.map f := ⇓⟨f.toInfHom, OrderHomClass.mono f.toInfHom⟩
 
 @[simp]
 theorem coe_forget_to_partOrd (X : SemilatInfCat) :

@@ -57,8 +57,8 @@ instance (X : CompHaus.{u}) [Projective X] : ExtremallyDisconnected X := by
   intro A B _ _ _ _ _ _ f g hf hg hsurj
   let A' : CompHaus := ↧A
   let B' : CompHaus := ↧B
-  let f' : X ⟶ B' := CompHausLike.ofHom _ ⟨f, hf⟩
-  let g' : A' ⟶ B' := CompHausLike.ofHom _ ⟨g,hg⟩
+  let f' : X ⟶ B' := ⇓⟨f, hf⟩
+  let g' : A' ⟶ B' := ⇓⟨g,hg⟩
   have : Epi g' := by rwa [CompHaus.epi_iff_surjective]
   obtain ⟨h, hh⟩ := Projective.factors f' g'
   refine ⟨h, by fun_prop, ?_⟩

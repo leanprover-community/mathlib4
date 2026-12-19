@@ -211,8 +211,7 @@ cocone of `F`.
 -/
 noncomputable def isColimit_of_bijective_desc [DecidableEq J]
      (h : Function.Bijective (Quot.desc F c)) : IsColimit c where
-  desc s := AddCommGrpCat.ofHom ((Quot.desc F s).comp (AddEquiv.ofBijective
-    (Quot.desc F c) h).symm.toAddMonoidHom)
+  desc s := ⇓((Quot.desc F s).comp (AddEquiv.ofBijective (Quot.desc F c) h).symm.toAddMonoidHom)
   fac s j := by
     ext x
     dsimp
@@ -236,7 +235,7 @@ noncomputable def colimitCocone [DecidableEq J] [Small.{w} (Quot.{w} F)] : Cocon
   pt := ↧(Shrink (Quot F))
   ι :=
     { app j :=
-        AddCommGrpCat.ofHom (Shrink.addEquiv.symm.toAddMonoidHom.comp (Quot.ι F j))
+        ⇓(Shrink.addEquiv.symm.toAddMonoidHom.comp (Quot.ι F j))
       naturality _ _ _ := by ext; simp }
 
 @[simp]

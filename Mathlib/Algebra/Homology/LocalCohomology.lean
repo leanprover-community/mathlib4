@@ -67,7 +67,7 @@ determined by the functor `I` -/
 @[implicit_reducible, simps]
 def ringModIdeals (I : D ⥤ Ideal R) : D ⥤ ModuleCat.{u} R where
   obj t := ModuleCat.of R <| R ⧸ I.obj t
-  map w := ModuleCat.ofHom <| Submodule.mapQ _ _ LinearMap.id (leOfHom (I.map w))
+  map w := ⇓(Submodule.mapQ _ _ LinearMap.id (leOfHom (I.map w)))
 
 /-- The diagram we will take the colimit of to define local cohomology, corresponding to the
 directed system determined by the functor `I` -/

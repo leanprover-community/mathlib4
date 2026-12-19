@@ -80,6 +80,11 @@ abbrev ofHom {X Y : Type u} [Lattice X] [BoundedOrder X] [Lattice Y] [BoundedOrd
     (f : BoundedLatticeHom X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := BddLat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BddLat.ofHom f` as `⇓f`. -/
+@[app_delab BddLat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : BddLat.{u}) (f : Hom X Y) :=
@@ -110,11 +115,11 @@ lemma hom_ext {X Y : BddLat} {f g : X ⟶ Y} (hf : f.hom = g.hom) : f = g :=
 
 instance hasForgetToBddOrd : HasForget₂ BddLat BddOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := BddOrd.ofHom f.hom.toBoundedOrderHom
+  forget₂.map f := ⇓f.hom.toBoundedOrderHom
 
 instance hasForgetToLat : HasForget₂ BddLat Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
+  forget₂.map f := ⇓f.hom.toLatticeHom
 
 instance hasForgetToSemilatSup : HasForget₂ BddLat SemilatSupCat where
   forget₂.obj X := ↧X
@@ -204,18 +209,18 @@ theorem bddLat_dual_comp_forget_to_semilatInfCat :
 /-- The functor that adds a bottom and a top element to a lattice. This is the free functor. -/
 def latToBddLat : Lat.{u} ⥤ BddLat where
   obj X := ↧(WithTop <| WithBot X)
-  map f := BddLat.ofHom <| LatticeHom.withTopWithBot f.hom
+  map f := ⇓(LatticeHom.withTopWithBot f.hom)
 
 /-- `latToBddLat` is left adjoint to the forgetful functor, meaning it is the free
 functor from `Lat` to `BddLat`. -/
 def latToBddLatForgetAdjunction : latToBddLat.{u} ⊣ forget₂ BddLat Lat :=
   Adjunction.mkOfHomEquiv
     { homEquiv X _ :=
-        { toFun f := Lat.ofHom
-            { toFun := f ∘ some ∘ some
-              map_sup' := fun a b => congr(f $(by rfl)).trans (f.hom.map_sup' _ _)
-              map_inf' := fun a b => congr(f $(by rfl)).trans (f.hom.map_inf' _ _) }
-          invFun f := BddLat.ofHom <| LatticeHom.withTopWithBot' f.hom
+        { toFun f :=
+            ⇓{ toFun := f ∘ some ∘ some
+               map_sup' := fun a b => congr(f $(by rfl)).trans (f.hom.map_sup' _ _)
+               map_inf' := fun a b => congr(f $(by rfl)).trans (f.hom.map_inf' _ _) }
+          invFun f := ⇓(LatticeHom.withTopWithBot' f.hom)
           left_inv := fun f =>
             BddLat.ext fun a =>
               match a with

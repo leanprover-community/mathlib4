@@ -38,7 +38,7 @@ lemma isOpenImmersion_SpecMap_iff_of_surjective {R S : CommRingCat}
       ⟨PrimeSpectrum.isClosed_range_comap_of_surjective _ _ hf,
         (Spec.map f).isOpenEmbedding.isOpen_range⟩
     refine ⟨e, he, ?_⟩
-    let φ : R ⟶ _ := (CommRingCat.ofHom (Ideal.Quotient.mk (.span {e})))
+    let φ : R ⟶ _ := ⇓(Ideal.Quotient.mk (.span {e}))
     have : IsOpenImmersion (Spec.map φ) :=
       have : IsLocalization.Away (1 - e) (↑R ⧸ Ideal.span {e}) :=
         IsLocalization.away_of_isIdempotentElem he.one_sub (by simp) Ideal.Quotient.mk_surjective

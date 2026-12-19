@@ -124,6 +124,16 @@ abbrev ProfiniteGrp.ofHom {X Y : Type u} [Group X] [TopologicalSpace X] [IsTopol
     (f : X →ₜ* Y) : ProfiniteGrp.of X ⟶ ProfiniteGrp.of Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `ProfiniteAddGrp.ofHom f` as `⇓f`. -/
+@[app_delab ProfiniteAddGrp.ofHom]
+meta def ProfiniteAddGrp.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `ProfiniteGrp.ofHom f` as `⇓f`. -/
+@[app_delab ProfiniteGrp.ofHom]
+meta def ProfiniteGrp.delabOfHom : Delab := CategoryTheory.delabOfHom
+
 namespace ProfiniteGrp
 
 @[to_additive]
@@ -233,7 +243,7 @@ instance : HasForget₂ FiniteGrp ProfiniteGrp where
 @[to_additive]
 instance : HasForget₂ ProfiniteGrp GrpCat where
   forget₂.obj P := ↧P
-  forget₂.map f := GrpCat.ofHom f.hom.toMonoidHom
+  forget₂.map f := ⇓f.hom.toMonoidHom
 
 /-- A closed subgroup of a profinite group is profinite. -/
 @[to_additive /-- A closed additive subgroup of a profinite additive group is profinite. -/]
@@ -264,7 +274,7 @@ space. -/]
 instance : HasForget₂ ProfiniteGrp Profinite where
   forget₂ := {
     obj G := G.toProfinite
-    map f := CompHausLike.ofHom _ ⟨f, by fun_prop⟩}
+    map f := ⇓⟨f, by fun_prop⟩}
 
 @[to_additive]
 instance : (forget₂ ProfiniteGrp Profinite).Faithful := {

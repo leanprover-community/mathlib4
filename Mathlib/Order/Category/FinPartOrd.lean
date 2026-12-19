@@ -71,6 +71,11 @@ abbrev ofHom {X Y : Type u} [PartialOrder X] [Fintype X] [PartialOrder Y] [Finty
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := FinPartOrd) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FinPartOrd.ofHom f` as `⇓f`. -/
+@[app_delab FinPartOrd.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp]
 lemma hom_hom_id {X : FinPartOrd} : (𝟙 X : X ⟶ X).hom.hom = OrderHom.id := rfl
 

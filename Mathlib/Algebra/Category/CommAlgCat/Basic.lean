@@ -82,6 +82,11 @@ abbrev Hom.hom (f : Hom A B) := ConcreteCategory.hom (C := CommAlgCat R) f
 /-- Typecheck an `AlgHom` as a morphism in `CommAlgCat`. -/
 abbrev ofHom (f : X →ₐ[R] Y) : of R X ⟶ of R Y := ConcreteCategory.ofHom (C := CommAlgCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommAlgCat.ofHom f` as `⇓f`. -/
+@[app_delab CommAlgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : CommAlgCat.{v} R) (f : Hom A B) := f.hom
 
@@ -126,23 +131,23 @@ instance : Algebra R ((forget (CommAlgCat R)).obj A) := inferInstanceAs <| Algeb
 
 instance hasForgetToCommRingCat : HasForget₂ (CommAlgCat.{v} R) CommRingCat.{v} where
   forget₂.obj A := ↧A
-  forget₂.map f := CommRingCat.ofHom f.hom.toRingHom
+  forget₂.map f := ⇓f.hom.toRingHom
 
 instance hasForgetToAlgCat : HasForget₂ (CommAlgCat.{v} R) (AlgCat.{v} R) where
   forget₂.obj A := ↧A
-  forget₂.map f := AlgCat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 @[simp] lemma forget₂_commRingCat_obj (A : CommAlgCat.{v} R) :
     (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).obj A = ↧A := rfl
 
 @[simp] lemma forget₂_commRingCat_map (f : A ⟶ B) :
-    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = CommRingCat.ofHom f.hom := rfl
+    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = ⇓f.hom := rfl
 
 @[simp] lemma forget₂_algCat_obj (A : CommAlgCat.{v} R) :
     (forget₂ (CommAlgCat.{v} R) (AlgCat.{v} R)).obj A = ↧A := rfl
 
 @[simp] lemma forget₂_algCat_map (f : A ⟶ B) :
-    (forget₂ (CommAlgCat.{v} R) (AlgCat.{v} R)).map f = AlgCat.ofHom f.hom := rfl
+    (forget₂ (CommAlgCat.{v} R) (AlgCat.{v} R)).map f = ⇓f.hom := rfl
 
 variable (A B) in
 /-- The bijection between the set of morphisms `A ⟶ B` in `CommAlgCat` and the set of morphisms
@@ -150,8 +155,8 @@ variable (A B) in
 @[simps]
 def homEquivCommRingCat :
     (A ⟶ B) ≃ {f : CommRingCat.of A ⟶ ↧B // f.hom.comp (algebraMap R A) = algebraMap R B} where
-  toFun f := ⟨CommRingCat.ofHom f.hom, congr($f.hom.comp_algebraMap)⟩
-  invFun f := CommAlgCat.ofHom { f.val.hom with commutes' r := congr($f.prop r) }
+  toFun f := ⟨⇓f.hom, congr($f.hom.comp_algebraMap)⟩
+  invFun f := ⇓{ f.val.hom with commutes' r := congr($f.prop r) }
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -189,13 +194,11 @@ variable (R)
 /-- Universe lift functor for commutative algebras. -/
 def uliftFunctor : CommAlgCat.{v} R ⥤ CommAlgCat.{max v w} R where
   obj A := .of R <| ULift A
-  map {A B} f := CommAlgCat.ofHom <|
-    ULift.algEquiv.symm.toAlgHom.comp <| f.hom.comp ULift.algEquiv.toAlgHom
+  map {A B} f := ⇓(ULift.algEquiv.symm.toAlgHom.comp <| f.hom.comp ULift.algEquiv.toAlgHom)
 
 /-- The universe lift functor for commutative algebras is fully faithful. -/
 def fullyFaithfulUliftFunctor : (uliftFunctor R).FullyFaithful where
-  preimage {A B} f :=
-    CommAlgCat.ofHom <| ULift.algEquiv.toAlgHom.comp <| f.hom.comp ULift.algEquiv.symm.toAlgHom
+  preimage {A B} f := ⇓(ULift.algEquiv.toAlgHom.comp <| f.hom.comp ULift.algEquiv.symm.toAlgHom)
 
 instance : (uliftFunctor R).Full :=
   (fullyFaithfulUliftFunctor R).full
@@ -212,7 +215,7 @@ def commAlgCatEquivUnder (R : CommRingCat) : CommAlgCat R ≌ Under R where
   functor.obj A := R.mkUnder A
   functor.map {A B} f := f.hom.toUnder
   inverse.obj A := ↧A
-  inverse.map {A B} f := CommAlgCat.ofHom <| CommRingCat.toAlgHom f
+  inverse.map {A B} f := ⇓(CommRingCat.toAlgHom f)
   unitIso := NatIso.ofComponents fun A ↦
     CommAlgCat.isoMk (.ofCommutes (.refl A) fun _ ↦ rfl)
   counitIso := .refl _

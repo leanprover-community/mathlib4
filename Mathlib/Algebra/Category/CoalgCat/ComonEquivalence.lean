@@ -45,8 +45,8 @@ variable {R : Type u} [CommRing R]
 
 @[simps counit comul]
 noncomputable instance (X : CoalgCat R) : ComonObj (ModuleCat.of R X) where
-  counit := ModuleCat.ofHom Coalgebra.counit
-  comul := ModuleCat.ofHom Coalgebra.comul
+  counit := ⇓Coalgebra.counit
+  comul := ⇓Coalgebra.comul
   counit_comul := ModuleCat.hom_ext <| by simpa using! Coalgebra.rTensor_counit_comp_comul
   comul_counit := ModuleCat.hom_ext <| by simpa using! Coalgebra.lTensor_counit_comp_comul
   comul_assoc := ModuleCat.hom_ext <| by simp_rw [ModuleCat.of_coe]; exact Coalgebra.coassoc.symm
@@ -61,7 +61,7 @@ variable (R) in
 def toComon : CoalgCat R ⥤ Comon (ModuleCat R) where
   obj X := toComonObj X
   map f :=
-    { hom := ModuleCat.ofHom f.toCoalgHom'
+    { hom := ⇓f.toCoalgHom'
       isComonHom_hom :=
         { hom_counit := ModuleCat.hom_ext f.toCoalgHom'.counit_comp
           hom_comul := ModuleCat.hom_ext f.toCoalgHom'.map_comp_comul.symm } }

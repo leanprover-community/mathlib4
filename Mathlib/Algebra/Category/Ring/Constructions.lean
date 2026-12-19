@@ -278,8 +278,7 @@ variable (A B : CommRingCat.{u})
 
 /-- The product in `CommRingCat` is the Cartesian product. This is the binary fan. -/
 @[simps! pt]
-def prodFan : BinaryFan A B :=
-  BinaryFan.mk (CommRingCat.ofHom <| RingHom.fst A B) (CommRingCat.ofHom <| RingHom.snd A B)
+def prodFan : BinaryFan A B := BinaryFan.mk ⇓(.fst A B) ⇓(.snd A B)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The product in `CommRingCat` is the Cartesian product. -/
@@ -386,10 +385,9 @@ section Equalizer
 variable {A B : CommRingCat.{u}} (f g : A ⟶ B)
 
 /-- The equalizer in `CommRingCat` is the equalizer as sets. This is the equalizer fork. -/
-def equalizerFork : Fork f g :=
-  Fork.ofι (CommRingCat.ofHom (RingHom.eqLocus f.hom g.hom).subtype) <| by
-      ext ⟨x, e⟩
-      simpa using e
+def equalizerFork : Fork f g := Fork.ofι ⇓(f.hom.eqLocus g.hom).subtype <| by
+  ext ⟨x, e⟩
+  simpa using e
 
 /-- The equalizer in `CommRingCat` is the equalizer as sets. -/
 def equalizerForkIsLimit : IsLimit (equalizerFork f g) := by
@@ -442,11 +440,9 @@ of the two maps `A × B ⟶ C`. This is the constructed pullback cone.
 -/
 def pullbackCone (f : A ⟶ C) (g : B ⟶ C) : PullbackCone f g :=
   PullbackCone.mk
-    (CommRingCat.ofHom <|
-      (RingHom.fst A B).comp
+    ⇓((RingHom.fst A B).comp
         (RingHom.eqLocus (f.hom.comp (RingHom.fst A B)) (g.hom.comp (RingHom.snd A B))).subtype)
-    (CommRingCat.ofHom <|
-      (RingHom.snd A B).comp
+    ⇓((RingHom.snd A B).comp
         (RingHom.eqLocus (f.hom.comp (RingHom.fst A B)) (g.hom.comp (RingHom.snd A B))).subtype)
     (by
       ext ⟨x, e⟩

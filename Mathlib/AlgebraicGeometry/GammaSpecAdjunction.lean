@@ -93,9 +93,8 @@ theorem toΓSpec_continuous : Continuous X.toΓSpecFun := by
 /-- The canonical (bundled) continuous map from the underlying topological
 space of `X` to the prime spectrum of its global sections. -/
 def toΓSpecBase : X.toTopCat ⟶ Spec.topObj (Γ.obj (op X)) :=
-  TopCat.ofHom
-  { toFun := X.toΓSpecFun
-    continuous_toFun := X.toΓSpec_continuous }
+  ⇓{ toFun := X.toΓSpecFun
+     continuous_toFun := X.toΓSpec_continuous }
 
 variable (r : Γ.obj (op X))
 
@@ -127,12 +126,11 @@ def toΓSpecCApp :
       X.presheaf.obj (op <| X.toΓSpecMapBasicOpen r) :=
   -- note: the explicit type annotations were not needed before
   -- https://github.com/leanprover-community/mathlib4/pull/19757
-  CommRingCat.ofHom <|
-    IsLocalization.Away.lift
+  ⇓(IsLocalization.Away.lift
       (R := Γ.obj (op X))
       (S := (structureSheaf ↑(Γ.obj (op X))).obj.obj (op (basicOpen r)))
       r
-      (isUnit_res_toΓSpecMapBasicOpen _ r)
+      (isUnit_res_toΓSpecMapBasicOpen _ r))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Characterization of the sheaf hom on basic opens,
@@ -141,8 +139,7 @@ theorem toΓSpecCApp_iff
     (f :
       (structureSheaf <| Γ.obj <| op X).obj.obj (op <| basicOpen r) ⟶
         X.presheaf.obj (op <| X.toΓSpecMapBasicOpen r)) :
-    CommRingCat.ofHom (algebraMap (Γ.obj (op X)) _) ≫ f = X.toToΓSpecMapBasicOpen r ↔
-      f = X.toΓSpecCApp r := by
+    ⇓(algebraMap (Γ.obj (op X)) _) ≫ f = X.toToΓSpecMapBasicOpen r ↔ f = X.toΓSpecCApp r := by
   have loc_inst := IsLocalization.to_basicOpen (Γ.obj (op X)) r
   refine ConcreteCategory.ext_iff.trans ?_
   rw [← @IsLocalization.Away.lift_comp _ _ _ _ _ _ _ r loc_inst _
@@ -154,7 +151,7 @@ theorem toΓSpecCApp_iff
   apply congr_arg
 
 theorem toΓSpecCApp_spec :
-    CommRingCat.ofHom (algebraMap (Γ.obj (op X)) _) ≫ X.toΓSpecCApp r = X.toToΓSpecMapBasicOpen r :=
+    ⇓(algebraMap (Γ.obj (op X)) _) ≫ X.toΓSpecCApp r = X.toToΓSpecMapBasicOpen r :=
   (X.toΓSpecCApp_iff r _).2 rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -189,8 +186,7 @@ theorem toΓSpecSheafedSpace_app_eq :
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc] theorem toΓSpecSheafedSpace_app_spec (r : Γ.obj (op X)) :
-    CommRingCat.ofHom (algebraMap (Γ.obj (op X)) _) ≫
-        X.toΓSpecSheafedSpace.hom.c.app (op (basicOpen r)) =
+    ⇓(algebraMap (Γ.obj (op X)) _) ≫ X.toΓSpecSheafedSpace.hom.c.app (op (basicOpen r)) =
       X.toToΓSpecMapBasicOpen r :=
   (X.toΓSpecSheafedSpace_app_eq r).symm ▸ X.toΓSpecCApp_spec r
 
@@ -256,7 +252,7 @@ theorem comp_ring_hom_ext {X : LocallyRingedSpace.{u}} {R : CommRingCat.{u}} {f 
     (h :
       ∀ r : R,
         f ≫ X.presheaf.map (homOfLE le_top : (Opens.map β.base).obj (basicOpen r) ⟶ _).op =
-          CommRingCat.ofHom (algebraMap _ _) ≫ β.c.app (op (basicOpen r))) :
+          ⇓(algebraMap _ _) ≫ β.c.app (op (basicOpen r))) :
     X.toΓSpec ≫ Spec.locallyRingedSpaceMap f = β := by
   refine LocallyRingedSpace.forgetToSheafedSpace.map_injective
     (Spec.basicOpen_hom_ext w ?_)
@@ -337,13 +333,12 @@ def locallyRingedSpaceAdjunction : Γ.rightOp ⊣ Spec.toLocallyRingedSpace.{u} 
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma toSpecΓ_unop (R : CommRingCatᵒᵖ) :
-    AlgebraicGeometry.toSpecΓ (Opposite.unop R) = CommRingCat.ofHom (algebraMap _ _) := rfl
+    AlgebraicGeometry.toSpecΓ (Opposite.unop R) = ⇓(algebraMap _ _) := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `@[simp]`-normal form of `locallyRingedSpaceAdjunction_counit_app'`. -/
 @[simp]
-lemma toSpecΓ_of (R : Type u) [CommRing R] :
-    AlgebraicGeometry.toSpecΓ ↧R = CommRingCat.ofHom (algebraMap _ _) := rfl
+lemma toSpecΓ_of (R : Type u) [CommRing R] : AlgebraicGeometry.toSpecΓ ↧R = ⇓(algebraMap _ _) := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma locallyRingedSpaceAdjunction_counit_app (R : CommRingCatᵒᵖ) :
@@ -357,8 +352,7 @@ lemma locallyRingedSpaceAdjunction_counit_app' (R : Type u) [CommRing R] :
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma unop_locallyRingedSpaceAdjunction_counit_app' (R : Type u) [CommRing R] :
-    (locallyRingedSpaceAdjunction.counit.app (op ↧R)).unop =
-      (CommRingCat.ofHom (algebraMap _ _)) := rfl
+    (locallyRingedSpaceAdjunction.counit.app (op ↧R)).unop = ⇓(algebraMap _ _) := rfl
 
 lemma locallyRingedSpaceAdjunction_homEquiv_apply
     {X : LocallyRingedSpace} {R : CommRingCatᵒᵖ}
@@ -376,8 +370,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma toOpen_comp_locallyRingedSpaceAdjunction_homEquiv_app
     {X : LocallyRingedSpace} {R : Type u} [CommRing R]
     (f : Γ.rightOp.obj X ⟶ op ↧R) (U) :
-    CommRingCat.ofHom (algebraMap R _) ≫
-      (locallyRingedSpaceAdjunction.homEquiv X (op ↧R) f).c.app U =
+    ⇓(algebraMap R _) ≫ (locallyRingedSpaceAdjunction.homEquiv X (op ↧R) f).c.app U =
     f.unop ≫ X.presheaf.map (homOfLE le_top).op := by
   dsimp
   rw [← StructureSheaf.algebraMap_self_map _ U _ (homOfLE le_top).op, Category.assoc,

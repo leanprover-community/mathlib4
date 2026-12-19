@@ -88,7 +88,7 @@ instance preservesColimitsOfSize_algΓ : PreservesColimitsOfSize.{w, v} (algΓ R
   unfold algΓ; infer_instance
 
 @[simp] lemma algSpec_obj_hom (X : (CommAlgCat R)ᵒᵖ) :
-    ((algSpec R).obj X).hom = Spec.map (CommRingCat.ofHom (algebraMap R X.unop)) := rfl
+    ((algSpec R).obj X).hom = Spec.map ⇓(algebraMap R X.unop) := rfl
 
 @[simp] lemma algSpec_map_left {X Y : (CommAlgCat R)ᵒᵖ} (f : X ⟶ Y) :
     ((algSpec R).map f).left = Spec.map ((commAlgCatEquivUnder R).functor.map f.unop).right := rfl
@@ -200,7 +200,7 @@ variable {R A : CommRingCat.{u}}
 -- being determined by the first two arguments being broken.
 @[simps -isSimp]
 instance specOverSpec [Algebra R A] : (Spec A).Over (Spec R) where
-  hom := Spec.map <| CommRingCat.ofHom <| algebraMap ..
+  hom := Spec.map ⇓(algebraMap ..)
 
 instance locallyOfFiniteType_specOverSpec [Algebra R A] [Algebra.FiniteType R A] :
     LocallyOfFiniteType (Spec A ↘ Spec R) := by
@@ -215,18 +215,16 @@ instance instMonObjSpecAsOverSpec [Bialgebra R A] : MonObj ((Spec A).asOver (Spe
 set_option backward.isDefEq.respectTransparency false in
 lemma one_spec_asOver_spec [Bialgebra R A] :
     η[(Spec A).asOver (Spec R)] = LaxMonoidal.ε (algSpec R) ≫
-      Over.homMk (V := (Spec A).asOver (Spec R))
-        (Spec.map <| CommRingCat.ofHom <| Bialgebra.counitAlgHom R A)
-          (by simp [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-            CommRingCat.of_carrier]) := rfl
+      Over.homMk (V := (Spec A).asOver (Spec R)) (Spec.map ⇓(Bialgebra.counitAlgHom R A))
+        (by simp [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+          CommRingCat.of_carrier]) := rfl
 
 lemma one_spec_asOver_spec_left [Bialgebra R A] :
-    η[(Spec A).asOver (Spec R)].left =
-      (Spec.map <| CommRingCat.ofHom <| Bialgebra.counitAlgHom R A) := rfl
+    η[(Spec A).asOver (Spec R)].left = (Spec.map ⇓(Bialgebra.counitAlgHom R A)) := rfl
 
 lemma mul_spec_asOver_spec_left [Bialgebra R A] :
     μ[(Spec A).asOver (Spec R)].left =
-      (pullbackSpecIso R A A).hom ≫ Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom R A)) := rfl
+      (pullbackSpecIso R A A).hom ≫ Spec.map ⇓(Bialgebra.comulAlgHom R A) := rfl
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -234,8 +232,8 @@ instance isCommMonObj_spec_asOver_spec [Bialgebra R A] [IsCocomm R A] :
     IsCommMonObj ((Spec A).asOver (Spec R)) where
   mul_comm := by
     ext
-    have := congr((pullbackSpecIso R A A).hom ≫ ((bialgSpec R).map <| .op <| CommBialgCat.ofHom <|
-      $(Bialgebra.comm_comp_comulBialgHom (R := R) (A := A))).hom.left)
+    have := congr((pullbackSpecIso R A A).hom ≫ ((bialgSpec R).map <| .op <|
+      ⇓($(Bialgebra.comm_comp_comulBialgHom (R := R) (A := A)))).hom.left)
     dsimp [commBialgCatEquivComonCommAlgCat] at this ⊢
     have h₁ : (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A) =
       (RingHomClass.toRingHom (Bialgebra.TensorProduct.comm R A A)).comp
@@ -262,7 +260,7 @@ instance instCommGrpObjSpecAsOverSpec [HopfAlgebra R A] [IsCocomm R A] :
     CommGrpObj ((Spec A).asOver (Spec R)) where
 
 instance {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
-    (f : S →ₐ[R] T) : (Spec.map (CommRingCat.ofHom f.toRingHom)).IsOver (Spec ↧R) where
+    (f : S →ₐ[R] T) : (Spec.map ⇓f.toRingHom).IsOver (Spec ↧R) where
   comp_over := by simp [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 set_option backward.defeqAttrib.useBackward true in
@@ -272,11 +270,11 @@ def Spec.mapMulEquiv {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Bi
     [Algebra R T] :
     WithConv (S →ₐ[R] T) ≃*
       ((Spec ↧T).asOver (Spec ↧R) ⟶ (Spec ↧S).asOver (Spec ↧R)) where
-  toFun f := (Spec.map (CommRingCat.ofHom f.ofConv.toRingHom)).asOver _
+  toFun f := (Spec.map ⇓f.ofConv.toRingHom).asOver _
   invFun f := ⟨{ (Spec.preimage f.left).hom with
     commutes' := by
-      suffices CommRingCat.ofHom (algebraMap R S) ≫ Spec.preimage f.left =
-        CommRingCat.ofHom (algebraMap R T) from fun r ↦ congr($this r)
+      suffices ⇓(algebraMap R S) ≫ Spec.preimage f.left =
+        ⇓(algebraMap R T) from fun r ↦ congr($this r)
       apply Spec.map_injective
       simpa [-comp_over] using! f.w }⟩
   left_inv f := by
@@ -364,7 +362,7 @@ set_option backward.defeqAttrib.useBackward true in
 lemma pullbackSpecIso'_symmetry [Algebra R T] :
     (pullbackSymmetry .. ≪≫ pullbackSpecIso' R S T).hom =
       (pullbackSpecIso' ..).hom ≫
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.comm R S T)) := by
+      Spec.map ⇓(Algebra.TensorProduct.comm R S T) := by
   simp_rw [Iso.trans_hom, ← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq]
   ext
   · have : (RingHomClass.toRingHom (Algebra.TensorProduct.comm R S T)).comp
@@ -392,18 +390,18 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 variable (R S T) in
 lemma μ_pullback_left_fst [Algebra R T] :
-    (LaxMonoidal.μ (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R S))))
-      (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R T))))
-      (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R T))))).left ≫
+    (LaxMonoidal.μ (Over.pullback (Spec.map ⇓(algebraMap R S)))
+      (Over.mk (Spec.map ⇓(algebraMap R T)))
+      (Over.mk (Spec.map ⇓(algebraMap R T)))).left ≫
         pullback.fst _ _ =
     (((pullbackSymmetry .. ≪≫ pullbackSpecIso' R S T).hom.asOver (Spec ↧S) ⊗ₘ
         ((pullbackSymmetry .. ≪≫ pullbackSpecIso' R S T).hom.asOver (Spec ↧S))).left) ≫
           (pullbackSpecIso S (S ⊗[R] T) (S ⊗[R] T)).hom ≫
-            Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.mapRingHom (algebraMap _ _)
+            Spec.map ⇓(Algebra.TensorProduct.mapRingHom (algebraMap _ _)
               Algebra.TensorProduct.includeRight.toRingHom
               Algebra.TensorProduct.includeRight.toRingHom
               (by simp [← IsScalarTower.algebraMap_eq])
-              (by simp [← IsScalarTower.algebraMap_eq]))) ≫ (pullbackSpecIso R T T).inv := by
+              (by simp [← IsScalarTower.algebraMap_eq])) ≫ (pullbackSpecIso R T T).inv := by
   simp only [Over.tensorObj_left, Over.pullback_obj_left, Over.mk_left, Over.mk_hom,
     Over.pullback_obj_hom, Over.tensorObj_hom, OverClass.asOver_left, OverClass.asOver_hom,
     canonicallyOverPullback_over, Iso.trans_hom, AlgHom.toRingHom_eq_coe]
@@ -450,7 +448,7 @@ instance [Bialgebra R T] :
         OverClass.asOverHom, pullback.condition]
       rfl
     · convert! congr($(μ_pullback_left_fst R S T) ≫ (pullbackSpecIso R T T).hom ≫
-        Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom R T).toRingHom)) using 1
+        Spec.map ⇓(Bialgebra.comulAlgHom R T).toRingHom) using 1
       · simp [Scheme.monObjAsOverPullback_mul, pullbackSpecIso', specOverSpec_over,
           OverClass.asOver, Hom.asOver, OverClass.asOverHom, mul_spec_asOver_spec_left]
       · simp [pullbackSpecIso', specOverSpec_over, OverClass.asOver, Hom.asOver, ← Spec.map_comp,

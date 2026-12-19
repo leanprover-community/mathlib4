@@ -89,6 +89,11 @@ abbrev Hom.hom {R S : SemiRingCat.{u}} (f : Hom R S) :=
 abbrev ofHom {R S : Type u} [Semiring R] [Semiring S] (f : R →+* S) : of R ⟶ of S :=
   ConcreteCategory.ofHom (C := SemiRingCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `SemiRingCat.ofHom f` as `⇓f`. -/
+@[app_delab SemiRingCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (R S : SemiRingCat) (f : Hom R S) :=
   f.hom
@@ -157,12 +162,12 @@ instance {R : SemiRingCat} : Semiring ((forget SemiRingCat).obj R) :=
 instance hasForgetToMonCat : HasForget₂ SemiRingCat MonCat where
   forget₂ :=
     { obj := fun R ↦ ↧R
-      map := fun f ↦ MonCat.ofHom f.hom.toMonoidHom }
+      map := fun f ↦ ⇓f.hom.toMonoidHom }
 
 instance hasForgetToAddCommMonCat : HasForget₂ SemiRingCat AddCommMonCat where
   forget₂ :=
     { obj := fun R ↦ ↧R
-      map := fun f ↦ AddCommMonCat.ofHom f.hom.toAddMonoidHom }
+      map := fun f ↦ ⇓f.hom.toAddMonoidHom }
 
 @[simp] lemma forget₂_monCat_map {R S : SemiRingCat} (f : R ⟶ S) (x) :
     (forget₂ SemiRingCat MonCat).map f x = f x := rfl
@@ -247,6 +252,11 @@ abbrev Hom.hom {R S : RingCat.{u}} (f : Hom R S) :=
 abbrev ofHom {R S : Type u} [Ring R] [Ring S] (f : R →+* S) : of R ⟶ of S :=
   ConcreteCategory.ofHom (C := RingCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `RingCat.ofHom f` as `⇓f`. -/
+@[app_delab RingCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (R S : RingCat) (f : Hom R S) :=
   f.hom
@@ -318,9 +328,8 @@ instance {R : RingCat} : Ring ((forget RingCat).obj R) :=
   inferInstanceAs <| Ring R.carrier
 
 instance hasForgetToSemiRingCat : HasForget₂ RingCat SemiRingCat where
-  forget₂ :=
-    { obj := fun R ↦ ↧R
-      map := fun f ↦ SemiRingCat.ofHom f.hom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom
 
 @[simp] lemma forget₂_map {R S : RingCat} (f : R ⟶ S) (x) :
     (forget₂ RingCat SemiRingCat).map f x = f x := rfl
@@ -334,9 +343,8 @@ instance : (forget₂ RingCat SemiRingCat).Full :=
   fullyFaithfulForget₂ToSemiRingCat.full
 
 instance hasForgetToAddCommGrp : HasForget₂ RingCat AddCommGrpCat where
-  forget₂ :=
-    { obj := fun R ↦ ↧R
-      map := fun f ↦ AddCommGrpCat.ofHom f.hom.toAddMonoidHom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom.toAddMonoidHom
 
 /-- Ring equivalences are isomorphisms in category of rings -/
 @[simps]
@@ -414,6 +422,11 @@ abbrev Hom.hom {R S : CommSemiRingCat.{u}} (f : Hom R S) :=
 /-- Typecheck a `RingHom` as a morphism in `CommSemiRingCat`. -/
 abbrev ofHom {R S : Type u} [CommSemiring R] [CommSemiring S] (f : R →+* S) : of R ⟶ of S :=
   ConcreteCategory.ofHom (C := CommSemiRingCat) f
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommSemiRingCat.ofHom f` as `⇓f`. -/
+@[app_delab CommSemiRingCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
 
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (R S : CommSemiRingCat) (f : Hom R S) :=
@@ -496,9 +509,8 @@ instance : (forget₂ CommSemiRingCat SemiRingCat).Full :=
 
 /-- The forgetful functor from commutative rings to (multiplicative) commutative monoids. -/
 instance hasForgetToCommMonCat : HasForget₂ CommSemiRingCat CommMonCat where
-  forget₂ :=
-    { obj := fun R ↦ ↧R
-      map := fun f ↦ CommMonCat.ofHom f.hom.toMonoidHom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom.toMonoidHom
 
 /-- Ring equivalences are isomorphisms in category of commutative semirings -/
 @[simps]
@@ -578,6 +590,11 @@ abbrev Hom.hom {R S : CommRingCat.{u}} (f : Hom R S) :=
 abbrev ofHom {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : of R ⟶ of S :=
   ConcreteCategory.ofHom (C := CommRingCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommRingCat.ofHom f` as `⇓f`. -/
+@[app_delab CommRingCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (R S : CommRingCat) (f : Hom R S) :=
   f.hom
@@ -648,9 +665,8 @@ instance {R : CommRingCat} : CommRing ((forget CommRingCat).obj R) :=
   inferInstanceAs <| CommRing R.carrier
 
 instance hasForgetToRingCat : HasForget₂ CommRingCat RingCat where
-  forget₂ :=
-    { obj := fun R ↦ ↧R
-      map := fun f ↦ RingCat.ofHom f.hom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom
 
 /-- The forgetful functor from `CommRingCat` to `RingCat` is fully faithful. -/
 def fullyFaithfulForget₂ToRingCat :
@@ -669,13 +685,12 @@ instance : (forget₂ CommRingCat RingCat).Full :=
   rfl
 
 instance hasForgetToAddCommMonCat : HasForget₂ CommRingCat CommSemiRingCat where
-  forget₂ :=
-    { obj := fun R ↦ ↧R
-      map := fun f ↦ CommSemiRingCat.ofHom f.hom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom
 
 @[simps (nameStem := "commMon")]
 instance : HasForget₂ CommRingCat CommMonCat where
-  forget₂ := { obj M := ↧M, map f := CommMonCat.ofHom f.hom }
+  forget₂ := { obj M := ↧M, map f := ⇓f.hom }
   forget_comp := rfl
 
 /-- Ring equivalences are isomorphisms in category of commutative rings -/

@@ -75,6 +75,11 @@ abbrev Hom.hom {X Y : BoolRing} (f : Hom X Y) :=
 abbrev ofHom {R S : Type u} [BooleanRing R] [BooleanRing S] (f : R →+* S) : of R ⟶ of S :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BoolRing.ofHom f` as `⇓f`. -/
+@[app_delab BoolRing.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[ext]
 lemma hom_ext {R S : BoolRing} {f g : R ⟶ S} (hf : f.hom = g.hom) : f = g :=
   Hom.ext hf
@@ -82,7 +87,7 @@ lemma hom_ext {R S : BoolRing} {f g : R ⟶ S} (hf : f.hom = g.hom) : f = g :=
 instance hasForgetToCommRing : HasForget₂ BoolRing CommRingCat where
   forget₂ :=
     { obj := fun R ↦ ↧R
-      map := fun f ↦ CommRingCat.ofHom f.hom }
+      map := fun f ↦ ⇓f.hom }
 
 /-- Constructs an isomorphism of Boolean rings from a ring isomorphism between them. -/
 @[simps]
@@ -109,12 +114,12 @@ instance {R : Type u} [BooleanRing R] :
 @[simps]
 instance BoolRing.hasForgetToBoolAlg : HasForget₂ BoolRing BoolAlg where
   forget₂.obj X := ↧(AsBoolAlg X)
-  forget₂.map f := BoolAlg.ofHom f.hom.asBoolAlg
+  forget₂.map f := ⇓f.hom.asBoolAlg
 
 @[simps]
 instance BoolAlg.hasForgetToBoolRing : HasForget₂ BoolAlg BoolRing where
   forget₂.obj X := ↧(AsBoolRing X)
-  forget₂.map f := BoolRing.ofHom <| BoundedLatticeHom.asBoolRing f.hom
+  forget₂.map f := ⇓f.hom.asBoolRing
 
 /-- The equivalence between Boolean rings and Boolean algebras. This is actually an isomorphism. -/
 @[simps functor inverse]

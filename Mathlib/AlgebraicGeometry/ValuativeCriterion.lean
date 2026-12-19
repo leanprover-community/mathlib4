@@ -68,7 +68,7 @@ structure ValuativeCommSq {X Y : Scheme.{u}} (f : X ⟶ Y) where
   (i₁ : Spec ↧K ⟶ X)
   /-- The bottom map in a valuative commutative map. -/
   (i₂ : Spec ↧R ⟶ Y)
-  (commSq : CommSq i₁ (Spec.map (CommRingCat.ofHom (algebraMap R K))) f i₂)
+  (commSq : CommSq i₁ (Spec.map ⇓(algebraMap R K)) f i₂)
 
 namespace ValuativeCommSq
 
@@ -121,11 +121,9 @@ lemma specializingMap (H : ValuativeCriterion.Existence f) :
   let stalk_y_to_residue_x' : Y.presheaf.stalk y ⟶ X.residueField x' :=
     Y.presheaf.stalkSpecializes h ≫ f.stalkMap x' ≫ X.residue x'
   obtain ⟨A, hA, hA_local⟩ := exists_factor_valuationRing stalk_y_to_residue_x'.hom
-  let stalk_y_to_A : Y.presheaf.stalk y ⟶ ↧A :=
-    CommRingCat.ofHom (stalk_y_to_residue_x'.hom.codRestrict _ hA)
-  have w : X.fromSpecResidueField x' ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap A (X.residueField x'))) ≫
-        Spec.map stalk_y_to_A ≫ Y.fromSpecStalk y := by
+  let stalk_y_to_A : Y.presheaf.stalk y ⟶ ↧A := ⇓(stalk_y_to_residue_x'.hom.codRestrict _ hA)
+  have w : X.fromSpecResidueField x' ≫ f = Spec.map ⇓(algebraMap A (X.residueField x')) ≫
+      Spec.map stalk_y_to_A ≫ Y.fromSpecStalk y := by
     rw [Scheme.fromSpecResidueField, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
       ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk h]
     simp_rw [← Spec.map_comp_assoc]
@@ -152,7 +150,7 @@ lemma of_specializingMap (H : (topologically @SpecializingMap).universally f) :
   have : ValuationRing (CommRingCat.of R) := ‹_›
   let : Field (CommRingCat.of K) := ‹_›
   replace H := H (pullback.snd i₂ f) i₂ (pullback.fst i₂ f) (.of_hasPullback i₂ f)
-  let lft := pullback.lift (Spec.map (CommRingCat.ofHom (algebraMap R K))) i₁ w.symm
+  let lft := pullback.lift (Spec.map ⇓(algebraMap R K)) i₁ w.symm
   obtain ⟨x, h₁, h₂⟩ := @H (lft (closedPoint _)) _ (specializes_closedPoint (R := R) _)
   let e : ↧R ≅ (Spec ↧R).presheaf.stalk (pullback.fst i₂ f x) :=
     (stalkClosedPointIso ↧R).symm ≪≫
@@ -162,7 +160,7 @@ lemma of_specializingMap (H : (topologically @SpecializingMap).universally f) :
   have : IsLocalHom α.hom := inferInstanceAs
     (IsLocalHom (((pullback.fst i₂ f).stalkMap x).hom.comp e.hom.hom))
   let β := (pullback i₂ f).presheaf.stalkSpecializes h₁ ≫ Scheme.stalkClosedPointTo lft
-  have hαβ : α ≫ β = CommRingCat.ofHom (algebraMap R K) := by
+  have hαβ : α ≫ β = ⇓(algebraMap R K) := by
     simp only [CommRingCat.coe_of, Iso.trans_hom, Iso.symm_hom, TopCat.Presheaf.stalkCongr_hom,
       Category.assoc, α, e, β, stalkClosedPointIso_inv, StructureSheaf.toStalk]
     change (Scheme.ΓSpecIso ↧R).inv ≫ (Spec ↧R).presheaf.germ _ _ _ ≫ _ = _
@@ -176,12 +174,12 @@ lemma of_specializingMap (H : (topologically @SpecializingMap).universally f) :
     simp
   have hbij := (bijective_rangeRestrict_comp_of_valuationRing (R := R) (K := K) α.hom β.hom
     (CommRingCat.hom_ext_iff.mp hαβ))
-  let φ : (pullback i₂ f).presheaf.stalk x ⟶ ↧R := CommRingCat.ofHom <|
-    (RingEquiv.ofBijective _ hbij).symm.toRingHom.comp β.hom.rangeRestrict
+  let φ : (pullback i₂ f).presheaf.stalk x ⟶ ↧R :=
+    ⇓((RingEquiv.ofBijective _ hbij).symm.toRingHom.comp β.hom.rangeRestrict)
   have hαφ : α ≫ φ = 𝟙 _ := by ext x; exact (RingEquiv.ofBijective _ hbij).symm_apply_apply x
   have hαφ' : (pullback.fst i₂ f).stalkMap x ≫ φ = e.inv := by
     rw [← cancel_epi e.hom, ← Category.assoc, hαφ, e.hom_inv_id]
-  have hφβ : φ ≫ CommRingCat.ofHom (algebraMap R K) = β :=
+  have hφβ : φ ≫ ⇓(algebraMap R K) = β :=
     hαβ ▸ CommRingCat.hom_ext (RingHom.ext fun x ↦ congr_arg Subtype.val
       ((RingEquiv.ofBijective _ hbij).apply_symm_apply (β.hom.rangeRestrict x)))
   refine ⟨⟨⟨Spec.map ((pullback.snd i₂ f).stalkMap x ≫ φ) ≫ X.fromSpecStalk _, ?_, ?_⟩⟩⟩
@@ -253,7 +251,7 @@ lemma IsSeparated.of_valuativeCriterion [QuasiSeparated f]
       have := UniversallyClosed.of_valuativeCriterion (pullback.diagonal f) h
       exact .of_isPreimmersion _ (pullback.diagonal f).isClosedMap.isClosed_range
     intro S
-    have hc : CommSq S.i₁ (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))
+    have hc : CommSq S.i₁ (Spec.map ⇓(algebraMap S.R S.K))
         f (S.i₂ ≫ pullback.fst f f ≫ f) := ⟨by simp [← S.commSq.w_assoc]⟩
     let S' : ValuativeCommSq f := ⟨S.R, S.K, S.i₁, S.i₂ ≫ pullback.fst f f ≫ f, hc⟩
     have : Subsingleton S'.commSq.LiftStruct := hf S'
@@ -296,16 +294,15 @@ lemma IsSeparated.valuativeCriterion [IsSeparated f] : ValuativeCriterion.Unique
     refine (HasAffineProperty.iff_of_isAffine (P := MorphismProperty.isomorphisms Scheme)).mpr ?_
     exact ⟨hZ, (ConcreteCategory.isIso_iff_bijective _).mpr h⟩
   constructor
-  · let l : Spec ↧S.K ⟶ Z :=
-      pullback.lift S.i₁ (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) (by
-        apply IsPullback.hom_ext (IsPullback.of_hasPullback _ _)
-        · simpa using hl₁.symm
-        · simpa using hl₂.symm)
-    have hg : l ≫ g = Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)) :=
+  · let l : Spec ↧S.K ⟶ Z := pullback.lift S.i₁ (Spec.map ⇓(algebraMap S.R S.K)) (by
+      apply IsPullback.hom_ext (IsPullback.of_hasPullback _ _)
+      · simpa using hl₁.symm
+      · simpa using hl₂.symm)
+    have hg : l ≫ g = Spec.map ⇓(algebraMap S.R S.K) :=
       pullback.lift_snd _ _ _
     have : Function.Injective ((l ≫ g).appTop) := by
       rw [hg]
-      let e := arrowIsoΓSpecOfIsAffine (CommRingCat.ofHom <| algebraMap S.R S.K)
+      let e := arrowIsoΓSpecOfIsAffine ⇓(algebraMap S.R S.K)
       let P : MorphismProperty CommRingCat :=
         RingHom.toMorphismProperty <| fun f ↦ Function.Injective f
       have : (RingHom.toMorphismProperty <| fun f ↦ Function.Injective f).RespectsIso :=

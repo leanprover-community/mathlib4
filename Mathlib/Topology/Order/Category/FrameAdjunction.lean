@@ -85,8 +85,7 @@ from `L` to `Prop` and a locale homomorphism `f` to a continuous function betwee
 of points. -/
 def pt : Locale ⥤ TopCat where
   obj L := ↧(PT L.unop)
-  map f := TopCat.ofHom ⟨fun p ↦ p.comp f.unop.hom,
-    continuous_def.2 <| by rintro s ⟨u, rfl⟩; use f.unop u; rfl⟩
+  map f := ⇓⟨fun p ↦ p.comp f.unop.hom, continuous_def.2 <| by rintro s ⟨u, rfl⟩; use f.unop u; rfl⟩
 
 end pt_definition
 
@@ -112,9 +111,9 @@ def counitAppCont : FrameHom L (Opens <| PT L) where
 
 /-- The forgetful functor `topToLocale` is left adjoint to the functor `pt`. -/
 def adjunctionTopToLocalePT : topToLocale ⊣ pt where
-  unit := { app := fun X ↦ TopCat.ofHom ⟨localePointOfSpacePoint X, continuous_def.2 <|
+  unit := { app := fun X ↦ ⇓⟨localePointOfSpacePoint X, continuous_def.2 <|
         by rintro _ ⟨u, rfl⟩; simpa using! u.is_open'⟩ }
-  counit := { app := fun L ↦ ⟨Frm.ofHom (counitAppCont L)⟩ }
+  counit := { app := fun L ↦ ⟨⇓(counitAppCont L)⟩ }
 
 end locale_top_adjunction
 

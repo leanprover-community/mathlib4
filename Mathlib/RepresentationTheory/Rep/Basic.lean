@@ -91,6 +91,11 @@ variable {A B} in
 abbrev ofHom (f : ρ.IntertwiningMap σ) : of ρ ⟶ of σ :=
   ConcreteCategory.ofHom (C := Rep.{w} k G) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Rep.ofHom f` as `⇓f`. -/
+@[app_delab Rep.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (f : Hom A B) := f.hom
 
@@ -301,7 +306,7 @@ variable (A : Rep k G)
 
 /-- Given a representation `A` of a commutative monoid `G`, the map `ρ_A(g)` is a representation
 morphism `A ⟶ A` for any `g : G`. -/
-def applyAsHom (g : G) : A ⟶ A := Rep.ofHom ⟨A.ρ g, by simp [← ρ_mul, mul_comm]⟩
+def applyAsHom (g : G) : A ⟶ A := ⇓⟨A.ρ g, by simp [← ρ_mul, mul_comm]⟩
 
 @[simp]
 lemma applyAsHom_apply {A : Rep k G} (g : G) (x : A) : (A.applyAsHom g).hom x = A.ρ g x := rfl
@@ -394,7 +399,7 @@ variable {k G}
 /-- Given an element `x : A`, there is a natural morphism of representations `k[G] ⟶ A` sending
 `g ↦ A.ρ(g)(x).` -/
 abbrev leftRegularHom (A : Rep k G) (x : A) : leftRegular k G ⟶ A :=
-  Rep.ofHom ⟨Finsupp.lift A k G (fun g ↦ A.ρ g x) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).toLinearMap,
+  ⇓⟨Finsupp.lift A k G (fun g ↦ A.ρ g x) ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).toLinearMap,
     fun g ↦ by ext; simp⟩
 
 theorem leftRegularHom_hom_single {A : Rep k G} (g : G) (x : A) (r : k) :
@@ -411,7 +416,7 @@ abbrev subrepresentation (W : Submodule k A) (le_comap : ∀ g, W ≤ W.comap (A
 /-- The natural inclusion of a subrepresentation into the ambient representation. -/
 @[simps!]
 def subtype (W : Submodule k A) (le_comap : ∀ g, W ≤ W.comap (A.ρ g)) :
-    subrepresentation A W le_comap ⟶ A := Rep.ofHom ⟨W.subtype, fun _ ↦ rfl⟩
+    subrepresentation A W le_comap ⟶ A := ⇓⟨W.subtype, fun _ ↦ rfl⟩
 
 /-- Given a `k`-linear `G`-representation `(V, ρ)` and a `G`-invariant `k`-submodule `W ≤ V`, this
 is the representation induced on `V ⧸ W` by `ρ`. -/
@@ -421,7 +426,7 @@ abbrev quotient (W : Submodule k A) (le_comap : ∀ g, W ≤ W.comap (A.ρ g)) :
 /-- The natural projection from a representation to its quotient by a subrepresentation. -/
 @[simps!]
 def mkQ (W : Submodule k A) (le_comap : ∀ g, W ≤ W.comap (A.ρ g)) :
-    A ⟶ quotient A W le_comap := Rep.ofHom ⟨W.mkQ, fun _ ↦ rfl⟩
+    A ⟶ quotient A W le_comap := ⇓⟨W.mkQ, fun _ ↦ rfl⟩
 
 end setup
 
@@ -453,18 +458,18 @@ variable {A B C : Rep.{w} k G}
 instance hasForgetToModuleCat :
     HasForget₂ (Rep.{w} k G) (ModuleCat.{w} k) where
   forget₂.obj A := .of k A
-  forget₂.map f := ModuleCat.ofHom f.hom.toLinearMap
+  forget₂.map f := ⇓f.hom.toLinearMap
 
 /-- A morphism in `Rep k G` has an underlying linear map attached to it hence induce a morphism in
   `ModuleCat k`. -/
 abbrev Hom.toModuleCatHom (f : A ⟶ B) : ModuleCat.of k A.V ⟶ ModuleCat.of k B.V :=
-  ModuleCat.ofHom f.hom.toLinearMap
+  ⇓f.hom.toLinearMap
 
 @[simp] lemma forget₂_moduleCat_obj (A : Rep.{w} k G) :
     (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).obj A = .of k A := rfl
 
 @[simp] lemma forget₂_moduleCat_map (f : A ⟶ B) :
-    (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).map f = ModuleCat.ofHom f.hom.toLinearMap := rfl
+    (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).map f = ⇓f.hom.toLinearMap := rfl
 
 instance : (forget₂ (Rep.{w} k G) (ModuleCat.{w} k)).Faithful := inferInstance
 
@@ -535,8 +540,8 @@ variable {k G}
 @[implicit_reducible]
 def binaryBicone (A B : Rep.{w} k G) :
     Limits.BinaryBicone A B :=
-  ⟨Rep.of (X := A.V × B.V) (A.ρ.prod B.ρ), Rep.ofHom (.fst k A.ρ B.ρ), Rep.ofHom (.snd k A.ρ B.ρ),
-    Rep.ofHom (.inl k A.ρ B.ρ), Rep.ofHom (.inr k A.ρ B.ρ), by ext1; simp, by ext1; simp [zero_hom],
+  ⟨Rep.of (X := A.V × B.V) (A.ρ.prod B.ρ), ⇓(.fst k A.ρ B.ρ), ⇓(.snd k A.ρ B.ρ),
+    ⇓(.inl k A.ρ B.ρ), ⇓(.inr k A.ρ B.ρ), by ext1; simp, by ext1; simp [zero_hom],
     by ext1; simp [zero_hom], by ext1; simp⟩
 
 /-- The concrete binary bicone in `Rep` is a bilimit. -/
@@ -768,7 +773,7 @@ variable {G : Type v} [Group G] (A B C : Rep.{w} k G)
 @[simps]
 protected noncomputable def ihom : Rep k G ⥤ Rep k G where
   obj B := Rep.of (Representation.linHom A.ρ B.ρ)
-  map {X} {Y} f := Rep.ofHom ⟨LinearMap.llcomp k _ _ _ f.hom.toLinearMap, fun g ↦ by
+  map {X} {Y} f := ⇓⟨LinearMap.llcomp k _ _ _ f.hom.toLinearMap, fun g ↦ by
     ext; simp [Representation.IntertwiningMap.toLinearMap_apply, ← hom_comm_apply]⟩
   map_id := fun _ => by ext; rfl
   map_comp := fun _ _ => by ext; rfl
@@ -786,14 +791,14 @@ set_option backward.isDefEq.respectTransparency false in
 `k`-linear map underlying `f`, giving a map `A →ₗ[k] B →ₗ[k] C`, then flipping the arguments. -/
 @[simps]
 def tensorHomEquiv (A B C : Rep.{u} k G) : (A ⊗ B ⟶ C) ≃ (B ⟶ (Rep.ihom A).obj C) where
-  toFun f := Rep.ofHom ⟨(TensorProduct.curry f.hom.toLinearMap).flip, fun g ↦ by
+  toFun f := ⇓⟨(TensorProduct.curry f.hom.toLinearMap).flip, fun g ↦ by
     ext x y
     simp only [tensor_V, tensor_ρ, LinearMap.coe_comp, Function.comp_apply, LinearMap.flip_apply,
       TensorProduct.curry_apply, Representation.IntertwiningMap.toLinearMap_apply,
       Representation.linHom_apply]
     have := by simpa using (hom_comm_apply f g (A.ρ g⁻¹ y ⊗ₜ[k] x)).symm
     simp [this]⟩
-  invFun f := Rep.ofHom ⟨TensorProduct.uncurry (.id k) _ _ _
+  invFun f := ⇓⟨TensorProduct.uncurry (.id k) _ _ _
     f.hom.toLinearMap.flip, fun g ↦ TensorProduct.ext' fun x y => by
     simpa using LinearMap.ext_iff.1 (hom_comm_apply f g y) (A.ρ g x)⟩
   left_inv _ := Rep.Hom.ext <| Representation.IntertwiningMap.ext <|
@@ -920,7 +925,7 @@ variable {α}
 /-- Given `f : α → A`, the natural representation morphism `(α →₀ k[G]) ⟶ A` sending
 `single a (single g r) ↦ r • A.ρ g (f a)`. -/
 abbrev freeLift (f : α → A) :
-    free k G α ⟶ A := Rep.ofHom (Representation.freeLift A.ρ f)
+    free k G α ⟶ A := ⇓(Representation.freeLift A.ρ f)
 
 variable (α) in
 /-- The natural linear equivalence between functions `α → A` and representation morphisms
@@ -968,7 +973,7 @@ end Finsupp
 @[simps map]
 abbrev linearization : Action (Type w) G ⥤ Rep.{max w u} k G where
   obj X := .of <| .linearize k G X
-  map f := Rep.ofHom <| Representation.linearizeMap f
+  map f := ⇓(Representation.linearizeMap f)
 
 open MonoidalCategory Representation.LinearizeMonoidal in
 instance : (linearization k G).LaxMonoidal where

@@ -227,14 +227,13 @@ set_option backward.isDefEq.respectTransparency false in
 to the corresponding basic open set in `Spec A⁰_f`. -/
 @[simps! -isSimp hom_apply_asIdeal]
 def toSpec (f : A) : (Proj.T| pbo f) ⟶ Spec.T A⁰_ f :=
-  TopCat.ofHom
-  { toFun := ToSpec.toFun f
-    continuous_toFun := by
-      rw [PrimeSpectrum.isTopologicalBasis_basic_opens.continuous_iff]
-      rintro _ ⟨x, rfl⟩
-      obtain ⟨x, rfl⟩ := Quotient.mk''_surjective x
-      rw [ToSpec.preimage_basicOpen]
-      exact (pbo (x.num : A)).is_open'.preimage continuous_subtypeVal }
+  ⇓{ toFun := ToSpec.toFun f
+     continuous_toFun := by
+       rw [PrimeSpectrum.isTopologicalBasis_basic_opens.continuous_iff]
+       rintro _ ⟨x, rfl⟩
+       obtain ⟨x, rfl⟩ := Quotient.mk''_surjective x
+       rw [ToSpec.preimage_basicOpen]
+       exact (pbo (x.num : A)).is_open'.preimage continuous_subtypeVal }
 
 variable {𝒜} in
 lemma toSpec_preimage_basicOpen {f} (z : HomogeneousLocalization.NumDenSameDeg 𝒜 (.powers f)) :
@@ -558,21 +557,20 @@ variable {𝒜} in
 `m` is the degree of `f` -/
 def fromSpec {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) :
     (Spec.T (A⁰_ f)) ⟶ (Proj.T| (pbo f)) :=
-  TopCat.ofHom
-  { toFun := FromSpec.toFun f_deg hm
-    continuous_toFun := by
-      rw [isTopologicalBasis_subtype (ProjectiveSpectrum.isTopologicalBasis_basic_opens 𝒜)
-        (· ∈ pbo f) |>.continuous_iff]
-      rintro s ⟨_, ⟨a, rfl⟩, rfl⟩
-      have h₁ : Subtype.val (p := (· ∈ pbo f)) ⁻¹' (pbo a) =
-          ⋃ i : ℕ, Subtype.val (p := (· ∈ pbo f)) ⁻¹' (pbo (decompose 𝒜 a i)) := by
-        simp [ProjectiveSpectrum.basicOpen_eq_union_of_projection 𝒜 a]
-      let e : _ ≃ _ :=
-        ⟨FromSpec.toFun f_deg hm, ToSpec.toFun f, toSpec_fromSpec _ _ _, fromSpec_toSpec _ _ _⟩
-      change IsOpen <| e ⁻¹' _
-      rw [← Equiv.image_symm_eq_preimage, h₁, Set.image_iUnion]
-      exact isOpen_iUnion fun i ↦ toSpec.image_basicOpen_eq_basicOpen f_deg hm a i ▸
-        PrimeSpectrum.isOpen_basicOpen }
+  ⇓{ toFun := FromSpec.toFun f_deg hm
+     continuous_toFun := by
+       rw [isTopologicalBasis_subtype (ProjectiveSpectrum.isTopologicalBasis_basic_opens 𝒜)
+         (· ∈ pbo f) |>.continuous_iff]
+       rintro s ⟨_, ⟨a, rfl⟩, rfl⟩
+       have h₁ : Subtype.val (p := (· ∈ pbo f)) ⁻¹' (pbo a) =
+           ⋃ i : ℕ, Subtype.val (p := (· ∈ pbo f)) ⁻¹' (pbo (decompose 𝒜 a i)) := by
+         simp [ProjectiveSpectrum.basicOpen_eq_union_of_projection 𝒜 a]
+       let e : _ ≃ _ :=
+         ⟨FromSpec.toFun f_deg hm, ToSpec.toFun f, toSpec_fromSpec _ _ _, fromSpec_toSpec _ _ _⟩
+       change IsOpen <| e ⁻¹' _
+       rw [← Equiv.image_symm_eq_preimage, h₁, Set.image_iUnion]
+       exact isOpen_iUnion fun i ↦ toSpec.image_basicOpen_eq_basicOpen f_deg hm a i ▸
+         PrimeSpectrum.isOpen_basicOpen }
 
 end ProjIsoSpecTopComponent
 
@@ -618,7 +616,7 @@ def awayToSection (f) : ↧(A⁰_ f) ⟶ (structureSheaf 𝒜).obj.obj (op (pbo 
 
 lemma awayToSection_germ (f x hx) :
     awayToSection 𝒜 f ≫ (structureSheaf 𝒜).presheaf.germ _ x hx =
-      CommRingCat.ofHom (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hx)) ≫
+      ⇓(HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hx)) ≫
         (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv := by
   ext z
   apply (Proj.stalkIso' 𝒜 x).eq_symm_apply.mpr
@@ -649,7 +647,7 @@ def awayToΓ (f) : ↧(A⁰_ f) ⟶ LocallyRingedSpace.Γ.obj (op <| Proj| pbo f
 set_option backward.isDefEq.respectTransparency false in
 lemma awayToΓ_ΓToStalk (f) (x) :
     awayToΓ 𝒜 f ≫ (Proj| pbo f).presheaf.Γgerm x =
-      CommRingCat.ofHom (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr x.property)) ≫
+      ⇓(HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr x.property)) ≫
       (Proj.stalkIso' 𝒜 x.val).toCommRingCatIso.inv ≫
       ((Proj.toLocallyRingedSpace 𝒜).restrictStalkIso (Opens.isOpenEmbedding _) x).inv := by
   rw [awayToΓ, Category.assoc, ← Category.assoc _ (Iso.inv _),
@@ -817,7 +815,7 @@ def specStalkEquiv (f) (x : pbo f) {m} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma toStalk_specStalkEquiv (f) (x : pbo f) {m} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) :
     StructureSheaf.toStalk (A⁰_ f) ((toSpec 𝒜 f).base x) ≫ (specStalkEquiv 𝒜 f x f_deg hm).hom =
-      CommRingCat.ofHom (mapId _ <| Submonoid.powers_le.mpr x.property) :=
+      ⇓(mapId _ <| Submonoid.powers_le.mpr x.property) :=
   letI : Algebra (Away 𝒜 f) (AtPrime 𝒜 x.val.asHomogeneousIdeal.toIdeal) :=
     (mapId 𝒜 (Submonoid.powers_le.mpr x.property)).toAlgebra
   letI := isLocalization_atPrime 𝒜 f x f_deg hm

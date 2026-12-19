@@ -70,6 +70,11 @@ abbrev ofHom {X Y : Type u} [HeytingAlgebra X] [HeytingAlgebra Y] (f : HeytingHo
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := HeytAlg) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `HeytAlg.ofHom f` as `⇓f`. -/
+@[app_delab HeytAlg.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : HeytAlg.{u}) (f : Hom X Y) :=
@@ -148,7 +153,7 @@ instance : Inhabited HeytAlg :=
 @[simps]
 instance hasForgetToLat : HasForget₂ HeytAlg BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom.toBoundedLatticeHom
+  forget₂.map f := ⇓f.hom.toBoundedLatticeHom
 
 /-- Constructs an isomorphism of Heyting algebras from an order isomorphism between them. -/
 @[simps]

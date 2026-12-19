@@ -118,6 +118,11 @@ abbrev ofHom {X Y : Type v} [AddCommGroup X] [Module R X] [AddCommGroup Y] [Modu
     (f : X →ₗ[R] Y) : of R X ⟶ of R Y :=
   ConcreteCategory.ofHom (C := ModuleCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `ModuleCat.ofHom f` as `⇓f`. -/
+@[app_delab ModuleCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : ModuleCat.{v} R) (f : Hom A B) :=
   f.hom
@@ -201,7 +206,7 @@ diamonds when applied to semi-modules that already have an existing additive gro
 def equivalenceSemimoduleCat : ModuleCat.{v} R ≌ SemimoduleCat.{v} R where
   functor :=
   { obj M := ↧M
-    map f := SemimoduleCat.ofHom f.hom' }
+    map f := ⇓f.hom' }
   inverse := letI := Module.addCommMonoidToAddCommGroup
   { obj M := of R M
     map {M N} f := ofHom f.hom }
@@ -217,7 +222,7 @@ lemma forget_obj {M : ModuleCat.{v} R} : (forget (ModuleCat.{v} R)).obj M = M :=
 instance hasForgetToAddCommGroup : HasForget₂ (ModuleCat R) AddCommGrpCat where
   forget₂ :=
     { obj := fun M => ↧M
-      map := fun f => AddCommGrpCat.ofHom f.hom.toAddMonoidHom }
+      map := fun f => ⇓f.hom.toAddMonoidHom }
 
 @[simp]
 theorem forget₂_obj (X : ModuleCat R) :
@@ -230,7 +235,7 @@ theorem forget₂_obj_moduleCat_of (X : Type v) [AddCommGroup X] [Module R X] :
 
 @[simp]
 theorem forget₂_map (X Y : ModuleCat R) (f : X ⟶ Y) :
-    (forget₂ (ModuleCat R) AddCommGrpCat).map f = AddCommGrpCat.ofHom f.hom :=
+    (forget₂ (ModuleCat R) AddCommGrpCat).map f = ⇓f.hom :=
   rfl
 
 instance : Inhabited (ModuleCat R) :=
@@ -442,8 +447,7 @@ variable {S : Type u} [CommRing S]
 
 instance : Linear S (ModuleCat.{v} S) := ModuleCat.Algebra.instLinear
 
-lemma lsmul_eq_smul_id (M : ModuleCat.{v} S) (s : S) :
-    ModuleCat.ofHom (LinearMap.lsmul S M s) = s • 𝟙 M := rfl
+lemma lsmul_eq_smul_id (M : ModuleCat.{v} S) (s : S) : ⇓(.lsmul S M s) = s • 𝟙 M := rfl
 
 variable {X Y X' Y' : ModuleCat.{v} S}
 
@@ -464,17 +468,17 @@ variable (M N : ModuleCat.{v} R)
 /-- `ModuleCat.Hom.hom` as an isomorphism of rings. -/
 @[simps!] def endRingEquiv : End M ≃+* (M →ₗ[R] M) where
   toFun f := ModuleCat.Hom.hom f.asHom
-  invFun f := .of (ModuleCat.ofHom f)
+  invFun f := .of ⇓f
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
 /-- The scalar multiplication on an object of `ModuleCat R` considered as
 a morphism of rings from `R` to the endomorphisms of the underlying abelian group. -/
 def smul : R →+* End ((forget₂ (ModuleCat R) AddCommGrpCat).obj M) where
-  toFun r := .of (AddCommGrpCat.ofHom
-    { toFun := fun (m : M) => r • m
-      map_zero' := by rw [smul_zero]
-      map_add' := fun x y => by rw [smul_add] })
+  toFun r := .of
+    ⇓{ toFun := fun (m : M) => r • m
+       map_zero' := by rw [smul_zero]
+       map_add' := fun x y => by rw [smul_add] }
   map_one' := by cat_disch
   map_zero' := by cat_disch
   map_mul' r s := by ext; simp [smul_smul]

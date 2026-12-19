@@ -42,9 +42,9 @@ lemma exists_fac_of_etale_of_isSepClosed {X S : Scheme.{u}} (f : X ⟶ S) [Etale
   algebraize [m, a.hom]
   let b : X.residueField x →ₐ[S.residueField (f x)] Ω :=
     IsSepClosed.lift
-  have : f.residueFieldMap x ≫ CommRingCat.ofHom b.toRingHom = a := by
+  have : f.residueFieldMap x ≫ ⇓b.toRingHom = a := by
     ext1; exact b.comp_algebraMap
-  refine ⟨Spec.map (CommRingCat.ofHom b.toRingHom) ≫ X.fromSpecResidueField x, ?_, ?_⟩
+  refine ⟨Spec.map ⇓b.toRingHom ≫ X.fromSpecResidueField x, ?_, ?_⟩
   · simp [SpecToEquivOfField, ← this]
     rfl
   · dsimp
@@ -144,8 +144,7 @@ lemma isConservative_pointSmallEtale
 lemma isConservativeFamilyOfPoints_pointSmallEtale' (S : Scheme.{u}) :
     (ObjectProperty.ofObj (fun (s : S) ↦ pointSmallEtale
       ((SpecToEquivOfField (SeparableClosure (S.residueField s)) _).invFun
-        ⟨s, CommRingCat.ofHom
-          (algebraMap (S.residueField s) _)⟩))).IsConservativeFamilyOfPoints :=
+        ⟨s, ⇓(algebraMap (S.residueField s) _)⟩))).IsConservativeFamilyOfPoints :=
   isConservative_pointSmallEtale _ (by
     ext s
     simp only [Equiv.invFun_as_coe, Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]

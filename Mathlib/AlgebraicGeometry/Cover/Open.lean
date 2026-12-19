@@ -207,7 +207,7 @@ def affineOpenCoverOfSpanRangeEqTop {R : CommRingCat} {ι : Type*} (s : ι → R
     (hs : Ideal.span (Set.range s) = ⊤) : (Spec R).AffineOpenCover where
   I₀ := ι
   X i := ↧(Localization.Away (s i))
-  f i := Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (s i))))
+  f i := Spec.map ⇓(algebraMap R (Localization.Away (s i)))
   idx x := by
     have : ∃ i, s i ∉ x.asIdeal := by
       by_contra! h; apply x.isPrime.ne_top; rwa [← top_le_iff, ← hs, Ideal.span_le,
@@ -269,7 +269,7 @@ section deprecated
 def affineBasisCoverOfAffine (R : CommRingCat.{u}) : OpenCover (Spec R) where
   I₀ := R
   X r := Spec <| .of <| Localization.Away r
-  f r := Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r)))
+  f r := Spec.map ⇓(algebraMap R (Localization.Away r))
   mem₀ := by
     rw [presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ⟨1, ?_⟩, AlgebraicGeometry.Scheme.isOpenImmersion_SpecMap_localizationAway⟩

@@ -69,7 +69,7 @@ instance hasForgetToBoolAlg : HasForget₂ FinBoolAlg BoolAlg :=
 
 instance hasForgetToFinBddDistLat : HasForget₂ FinBoolAlg FinBddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := FinBddDistLat.ofHom f.hom.hom
+  forget₂.map f := ⇓f.hom.hom
 
 instance forgetToBoolAlg_full : (forget₂ FinBoolAlg BoolAlg).Full :=
   InducedCategory.full _
@@ -80,7 +80,7 @@ instance forgetToBoolAlgFaithful : (forget₂ FinBoolAlg BoolAlg).Faithful :=
 @[simps]
 instance hasForgetToFinPartOrd : HasForget₂ FinBoolAlg FinPartOrd where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := InducedCategory.homMk (PartOrd.ofHom f.hom.hom.toOrderHom)
+  forget₂.map {X Y} f := InducedCategory.homMk ⇓f.hom.hom.toOrderHom
 
 instance forgetToFinPartOrdFaithful : (forget₂ FinBoolAlg FinPartOrd).Faithful where
   map_injective h := by
@@ -91,8 +91,8 @@ instance forgetToFinPartOrdFaithful : (forget₂ FinBoolAlg FinPartOrd).Faithful
 them. -/
 @[simps]
 def Iso.mk {α β : FinBoolAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := InducedCategory.homMk (BoolAlg.ofHom e.toBoundedLatticeHom)
-  inv := InducedCategory.homMk (BoolAlg.ofHom e.symm.toBoundedLatticeHom)
+  hom := InducedCategory.homMk ⇓e.toBoundedLatticeHom
+  inv := InducedCategory.homMk ⇓e.symm.toBoundedLatticeHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
@@ -100,7 +100,7 @@ def Iso.mk {α β : FinBoolAlg.{u}} (e : α ≃o β) : α ≅ β where
 @[simps map]
 def dual : FinBoolAlg ⥤ FinBoolAlg where
   obj X := of Xᵒᵈ
-  map f := InducedCategory.homMk (BoolAlg.ofHom f.hom.hom.dual)
+  map f := InducedCategory.homMk ⇓f.hom.hom.dual
 
 /-- The equivalence between `FinBoolAlg` and itself induced by `OrderDual` both ways. -/
 @[simps functor inverse]
@@ -124,4 +124,4 @@ noncomputable def fintypeToFinBoolAlgOp : FintypeCat ⥤ FinBoolAlgᵒᵖ where
   obj X := op ↧(Set X)
   map {X Y} f :=
     Quiver.Hom.op <| InducedCategory.homMk <|
-      BoolAlg.ofHom <| (CompleteLatticeHom.setPreimage f).toBoundedLatticeHom
+      ⇓(CompleteLatticeHom.setPreimage f).toBoundedLatticeHom

@@ -93,6 +93,11 @@ abbrev ofHom {X Y : Type v} [Ring X] [Ring Y]
     of R X ⟶ of R Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BialgCat.ofHom f` as `⇓f`. -/
+@[app_delab BialgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 lemma Hom.toBialgHom_injective (V W : BialgCat.{v} R) :
     Function.Injective (Hom.toBialgHom : Hom V W → _) :=
   fun ⟨f⟩ ⟨g⟩ _ => by congr
@@ -114,7 +119,7 @@ lemma hom_ext {X Y : BialgCat.{v} R} (f g : X ⟶ Y) (h : f.toBialgHom = g.toBia
 instance hasForgetToAlgebra : HasForget₂ (BialgCat R) (AlgCat R) where
   forget₂ :=
     { obj := fun X => ↧X
-      map := fun {X Y} f => AlgCat.ofHom f.toBialgHom }
+      map := fun {X Y} f => ⇓f.toBialgHom }
 
 @[simp]
 theorem forget₂_algebra_obj (X : BialgCat R) :
@@ -123,13 +128,13 @@ theorem forget₂_algebra_obj (X : BialgCat R) :
 
 @[simp]
 theorem forget₂_algebra_map (X Y : BialgCat R) (f : X ⟶ Y) :
-    (forget₂ (BialgCat R) (AlgCat R)).map f = AlgCat.ofHom f.toBialgHom :=
+    (forget₂ (BialgCat R) (AlgCat R)).map f = ⇓f.toBialgHom :=
   rfl
 
 instance hasForgetToCoalgebra : HasForget₂ (BialgCat R) (CoalgCat R) where
   forget₂ :=
     { obj := fun X => ↧X
-      map := fun {_ _} f => CoalgCat.ofHom f.toBialgHom.toCoalgHom }
+      map := fun {_ _} f => ⇓f.toBialgHom.toCoalgHom }
 
 @[simp]
 theorem forget₂_coalgebra_obj (X : BialgCat R) :
@@ -138,7 +143,7 @@ theorem forget₂_coalgebra_obj (X : BialgCat R) :
 
 @[simp]
 theorem forget₂_coalgebra_map (X Y : BialgCat R) (f : X ⟶ Y) :
-    (forget₂ (BialgCat R) (CoalgCat R)).map f = CoalgCat.ofHom f.toBialgHom.toCoalgHom :=
+    (forget₂ (BialgCat R) (CoalgCat R)).map f = ⇓f.toBialgHom.toCoalgHom :=
   rfl
 
 end BialgCat
@@ -155,8 +160,8 @@ variable [Bialgebra R X] [Bialgebra R Y] [Bialgebra R Z]
 `BialgEquiv`. -/
 @[simps]
 def toBialgIso (e : X ≃ₐc[R] Y) : BialgCat.of R X ≅ BialgCat.of R Y where
-  hom := BialgCat.ofHom e.toBialgHom
-  inv := BialgCat.ofHom e.symm.toBialgHom
+  hom := ⇓e.toBialgHom
+  inv := ⇓e.symm.toBialgHom
   hom_inv_id := Hom.ext <| DFunLike.ext _ _ e.left_inv
   inv_hom_id := Hom.ext <| DFunLike.ext _ _ e.right_inv
 

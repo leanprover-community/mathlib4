@@ -145,7 +145,7 @@ include hfg
 /-- If `f(p(t) = g(q(t))` for two paths `p` and `q`, then the induced path homotopy classes
 `f(p)` and `g(p)` are the same as well, despite having a priori different types -/
 theorem heq_path_of_eq_image :
-    (πₘ (TopCat.ofHom f)).map ⟦p⟧ ≍ (πₘ (TopCat.ofHom g)).map ⟦q⟧ := by
+    (πₘ ⇓f).map ⟦p⟧ ≍ (πₘ ⇓g).map ⟦q⟧ := by
   apply Path.Homotopic.hpath_hext
   exact hfg
 
@@ -159,10 +159,9 @@ set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 theorem eq_path_of_eq_image :
-    (πₘ (TopCat.ofHom f)).map ⟦p⟧ =
-        hcast (start_path hfg) ≫ (πₘ (TopCat.ofHom g)).map ⟦q⟧ ≫ hcast (end_path hfg).symm := by
+    (πₘ ⇓f).map ⟦p⟧ = hcast (start_path hfg) ≫ (πₘ ⇓g).map ⟦q⟧ ≫ hcast (end_path hfg).symm := by
   rw [conj_eqToHom_iff_heq
-    ((πₘ (TopCat.ofHom f)).map ⟦p⟧) ((πₘ (TopCat.ofHom g)).map ⟦q⟧)
+    ((πₘ ⇓f).map ⟦p⟧) ((πₘ ⇓g).map ⟦q⟧)
     (FundamentalGroupoid.ext <| start_path hfg)
     (FundamentalGroupoid.ext <| end_path hfg)]
   exact heq_path_of_eq_image hfg
@@ -213,16 +212,15 @@ abbrev prodToProdTopI {a₁ a₂ : TopCat.of (ULift I)} {b₁ b₂ : X} (p₁ : 
 
 /-- The diagonal path `d` of a homotopy `H` on a path `p` -/
 def diagonalPath : fromTop (H (0, x₀)) ⟶ fromTop (H (1, x₁)) :=
-  (πₘ (TopCat.ofHom H.uliftMap)).map (prodToProdTopI uhpath01 p)
+  (πₘ ⇓H.uliftMap).map (prodToProdTopI uhpath01 p)
 
 /-- The diagonal path, but starting from `f x₀` and going to `g x₁` -/
 def diagonalPath' : fromTop (f x₀) ⟶ fromTop (g x₁) :=
   hcast (H.apply_zero x₀).symm ≫ H.diagonalPath p ≫ hcast (H.apply_one x₁)
 
 /-- Proof that `f(p) = H(0 ⟶ 0, p)`, with the appropriate casts -/
-theorem apply_zero_path : (πₘ (TopCat.ofHom f)).map p = hcast (H.apply_zero x₀).symm ≫
-    (πₘ (TopCat.ofHom H.uliftMap)).map
-      (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 0))) p) ≫
+theorem apply_zero_path : (πₘ ⇓f).map p = hcast (H.apply_zero x₀).symm ≫ (πₘ ⇓H.uliftMap).map
+    (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 0))) p) ≫
     hcast (H.apply_zero x₁) :=
   Quotient.inductionOn p fun p' => by
     apply @eq_path_of_eq_image _ _ _ _ H.uliftMap _ _ _ _ _ ((Path.refl (ULift.up _)).prod p')
@@ -231,9 +229,8 @@ theorem apply_zero_path : (πₘ (TopCat.ofHom f)).map p = hcast (H.apply_zero x
     simp
 
 /-- Proof that `g(p) = H(1 ⟶ 1, p)`, with the appropriate casts -/
-theorem apply_one_path : (πₘ (TopCat.ofHom g)).map p = hcast (H.apply_one x₀).symm ≫
-    (πₘ (TopCat.ofHom H.uliftMap)).map
-      (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 1))) p) ≫
+theorem apply_one_path : (πₘ ⇓g).map p = hcast (H.apply_one x₀).symm ≫ (πₘ ⇓H.uliftMap).map
+    (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 1))) p) ≫
     hcast (H.apply_one x₁) :=
   Quotient.inductionOn p fun p' => by
     apply @eq_path_of_eq_image _ _ _ _ H.uliftMap _ _ _ _ _ ((Path.refl (ULift.up _)).prod p')
@@ -244,7 +241,7 @@ theorem apply_one_path : (πₘ (TopCat.ofHom g)).map p = hcast (H.apply_one x�
 set_option backward.isDefEq.respectTransparency false in
 /-- Proof that `H.evalAt x = H(0 ⟶ 1, x ⟶ x)`, with the appropriate casts -/
 theorem evalAt_eq (x : X) : ⟦H.evalAt x⟧ = hcast (H.apply_zero x).symm ≫
-    (πₘ (TopCat.ofHom H.uliftMap)).map (prodToProdTopI uhpath01 (𝟙 (fromTop x))) ≫
+    (πₘ ⇓H.uliftMap).map (prodToProdTopI uhpath01 (𝟙 (fromTop x))) ≫
       hcast (H.apply_one x).symm.symm := by
   dsimp only [prodToProdTopI, uhpath01, hcast]
   refine (@conj_eqToHom_iff_heq (πₓ Y) _ _ _ _ _ _ _ _
@@ -254,8 +251,8 @@ theorem evalAt_eq (x : X) : ⟦H.evalAt x⟧ = hcast (H.apply_zero x).symm ≫
 
 set_option backward.isDefEq.respectTransparency false in
 -- Finally, we show `d = f(p) ≫ H₁ = H₀ ≫ g(p)`
-theorem eq_diag_path : (πₘ (TopCat.ofHom f)).map p ≫ ⟦H.evalAt x₁⟧ = H.diagonalPath' p ∧
-    (⟦H.evalAt x₀⟧ ≫ (πₘ (TopCat.ofHom g)).map p :
+theorem eq_diag_path : (πₘ ⇓f).map p ≫ ⟦H.evalAt x₁⟧ = H.diagonalPath' p ∧
+    (⟦H.evalAt x₀⟧ ≫ (πₘ ⇓g).map p :
     fromTop (f x₀) ⟶ fromTop (g x₁)) = H.diagonalPath' p := by
   rw [H.apply_zero_path, H.apply_one_path, H.evalAt_eq]
   erw [H.evalAt_eq]

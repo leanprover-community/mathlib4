@@ -94,10 +94,9 @@ section Differentials
 `k`-linear map `A → Fun(G, A)`. It sends `(a, g) ↦ ρ_A(g)(a) - a.` -/
 @[simps!]
 def d₀₁ : ModuleCat.of k A.V ⟶ ModuleCat.of k (G → A) :=
-  ModuleCat.ofHom
-  { toFun m g := A.ρ g m - m
-    map_add' x y := funext fun g => by simp only [map_add, add_sub_add_comm]; rfl
-    map_smul' r x := funext fun g => by dsimp; rw [map_smul, smul_sub] }
+  ⇓{ toFun m g := A.ρ g m - m
+     map_add' x y := funext fun g => by simp only [map_add, add_sub_add_comm]; rfl
+     map_smul' r x := funext fun g => by dsimp; rw [map_smul, smul_sub] }
 
 theorem d₀₁_ker_eq_invariants : LinearMap.ker (d₀₁ A).hom = invariants A.ρ := by
   ext x
@@ -110,7 +109,7 @@ theorem d₀₁_ker_eq_invariants : LinearMap.ker (d₀₁ A).hom = invariants A
   rfl
 
 @[reassoc (attr := simp), elementwise (attr := simp)]
-lemma subtype_comp_d₀₁ : ModuleCat.ofHom (A.ρ.invariants.subtype) ≫ d₀₁ A = 0 := by
+lemma subtype_comp_d₀₁ : ⇓(A.ρ.invariants.subtype) ≫ d₀₁ A = 0 := by
   ext ⟨x, hx⟩ g
   replace hx := hx g
   rw [← sub_eq_zero] at hx
@@ -121,25 +120,23 @@ lemma subtype_comp_d₀₁ : ModuleCat.ofHom (A.ρ.invariants.subtype) ≫ d₀�
 `(f, (g₁, g₂)) ↦ ρ_A(g₁)(f(g₂)) - f(g₁g₂) + f(g₁).` -/
 @[simps!]
 def d₁₂ : ModuleCat.of k (G → A) ⟶ ModuleCat.of k (G × G → A) :=
-  ModuleCat.ofHom
-  { toFun f g := A.ρ g.1 (f g.2) - f (g.1 * g.2) + f g.1
-    map_add' x y := funext fun g => by dsimp; rw [map_add, add_add_add_comm, add_sub_add_comm]
-    map_smul' r x := funext fun g => by dsimp; rw [map_smul, smul_add, smul_sub] }
+  ⇓{ toFun f g := A.ρ g.1 (f g.2) - f (g.1 * g.2) + f g.1
+     map_add' x y := funext fun g => by dsimp; rw [map_add, add_add_add_comm, add_sub_add_comm]
+     map_smul' r x := funext fun g => by dsimp; rw [map_smul, smul_add, smul_sub] }
 
 /-- The 2nd differential in the complex of inhomogeneous cochains of `A : Rep k G`, as a
 `k`-linear map `Fun(G × G, A) → Fun(G × G × G, A)`. It sends
 `(f, (g₁, g₂, g₃)) ↦ ρ_A(g₁)(f(g₂, g₃)) - f(g₁g₂, g₃) + f(g₁, g₂g₃) - f(g₁, g₂).` -/
 @[simps!]
 def d₂₃ : ModuleCat.of k (G × G → A) ⟶ ModuleCat.of k (G × G × G → A) :=
-  ModuleCat.ofHom
-  { toFun f g :=
-      A.ρ g.1 (f (g.2.1, g.2.2)) - f (g.1 * g.2.1, g.2.2) + f (g.1, g.2.1 * g.2.2) - f (g.1, g.2.1)
-    map_add' x y :=
-      funext fun g => by
-        dsimp
-        rw [map_add, add_sub_add_comm (A.ρ _ _), add_sub_assoc, add_sub_add_comm, add_add_add_comm,
-          add_sub_assoc, add_sub_assoc]
-    map_smul' r x := funext fun g => by dsimp; simp only [map_smul, smul_add, smul_sub] }
+  ⇓{ toFun f g :=
+       A.ρ g.1 (f (g.2.1, g.2.2)) - f (g.1 * g.2.1, g.2.2) + f (g.1, g.2.1 * g.2.2) - f (g.1, g.2.1)
+     map_add' x y :=
+       funext fun g => by
+         dsimp
+         rw [map_add, add_sub_add_comm (A.ρ _ _), add_sub_assoc, add_sub_add_comm, add_add_add_comm,
+           add_sub_assoc, add_sub_assoc]
+     map_smul' r x := funext fun g => by dsimp; simp only [map_smul, smul_add, smul_sub] }
 
 /-- Let `C(G, A)` denote the complex of inhomogeneous cochains of `A : Rep k G`. This lemma
 says `d₀₁` gives a simpler expression for the 0th differential: that is, the following

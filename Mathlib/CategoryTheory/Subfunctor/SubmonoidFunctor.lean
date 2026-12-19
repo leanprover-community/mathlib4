@@ -56,8 +56,7 @@ lemma map_le {U V : C} (f : U ⟶ V) : (S.obj U).map (M.map f).hom ≤ S.obj V :
 @[simps obj map]
 def toFunctor : C ⥤ MonCat.{w} where
   obj _ := ↧(S.obj _)
-  map i :=
-    MonCat.ofHom <| ((M.map i).hom.submonoidComap (S.obj _)).comp <| Submonoid.inclusion (S.map i)
+  map i := ⇓(((M.map i).hom.submonoidComap (S.obj _)).comp <| Submonoid.inclusion (S.map i))
 
 /-- The subfunctor associated to a functor of submonoids. -/
 @[simps obj]
@@ -107,7 +106,7 @@ instance : CompleteLattice (SubmonoidFunctor M) where
 /-- The inclusion of a submonoid functor `S` to the original functor of monoids `M`. -/
 @[simps]
 def ι : S.toFunctor ⟶ M where
-  app _ := MonCat.ofHom (Submonoid.subtype _)
+  app _ := ⇓(Submonoid.subtype _)
 
 instance : Mono S.ι := by
   suffices ∀ (X : C), Mono (S.ι.app X) from NatTrans.mono_of_mono_app _
@@ -172,7 +171,7 @@ set_option backward.defeqAttrib.useBackward true in
 then the morphism factors through it. -/
 @[simps! app]
 def lift : M ⟶ S'.toFunctor where
-  app U := MonCat.ofHom <| MonoidHom.codRestrict (p.app U).hom _ fun x ↦ hp _ (by simp)
+  app U := ⇓(.codRestrict (p.app U).hom _ fun x ↦ hp _ (by simp))
 
 @[reassoc (attr := simp)]
 theorem lift_ι : lift p S' hp ≫ S'.ι = p := rfl

@@ -47,7 +47,7 @@ def adjoinOne : Semigrp.{u} ⥤ MonCat.{u} where
 instance hasForgetToSemigroup : HasForget₂ MonCat Semigrp where
   forget₂ :=
     { obj := fun M => ↧M
-      map f := Semigrp.ofHom f.hom.toMulHom }
+      map f := ⇓f.hom.toMulHom }
 
 /-- The `adjoinOne`-forgetful adjunction from `Semigrp` to `MonCat`. -/
 @[to_additive /-- The `adjoinZero`-forgetful adjunction from `AddSemigrp` to `AddMonCat` -/]

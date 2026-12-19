@@ -60,7 +60,7 @@ set_option backward.isDefEq.respectTransparency false in
 open PrimeSpectrum in
 /-- The forgetful functor from `𝒪_{Spec R}` modules to sheaves of `R`-modules is fully faithful. -/
 def SpecModulesToSheafFullyFaithful : (modulesSpecToSheaf (R := R)).FullyFaithful where
-  preimage {M N} f := ⟨fun U ↦ ModuleCat.ofHom ⟨(f.hom.app U).hom.toAddHom, by
+  preimage {M N} f := ⟨fun U ↦ ⇓⟨(f.hom.app U).hom.toAddHom, by
     intro t m
     apply TopCat.Presheaf.IsSheaf.section_ext (modulesSpecToSheaf.obj N).property
     intro x hxU
@@ -175,7 +175,7 @@ def modulesSpecToSheafIso :
 
 /-- The map from `M` to `Γ(M, U)`. This is a localization map when `U = D(f)`. -/
 def toOpen (U : (Spec R).Opens) : M ⟶ (modulesSpecToSheaf.obj (tilde M)).presheaf.obj (.op U) :=
-  ModuleCat.ofHom (StructureSheaf.toOpenₗ R M U) ≫ ((modulesSpecToSheafIso M).app _).inv
+  ⇓(StructureSheaf.toOpenₗ R M U) ≫ ((modulesSpecToSheafIso M).app _).inv
 
 @[reassoc (attr := simp)]
 theorem toOpen_res (U V : Opens (PrimeSpectrum.Top R)) (i : V ⟶ U) :
@@ -196,7 +196,7 @@ If `x` is a point of `Spec R`, this is the morphism of `R`-modules from `M` to t
 -/
 noncomputable def toStalk (x : PrimeSpectrum.Top R) :
     ModuleCat.of R M ⟶ ModuleCat.of R ((tilde M).presheaf.stalk x) :=
-  ModuleCat.ofHom (StructureSheaf.toStalkₗ ..)
+  ⇓(StructureSheaf.toStalkₗ ..)
 
 instance (x : PrimeSpectrum.Top R) :
     IsLocalizedModule x.asIdeal.primeCompl (toStalk M x).hom :=
@@ -206,7 +206,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The tilde construction is functorial. -/
 protected noncomputable def map {M N : ModuleCat R} (f : M ⟶ N) : tilde M ⟶ tilde N :=
   SpecModulesToSheafFullyFaithful.preimage ⟨(modulesSpecToSheafIso M).hom ≫
-    { app U := ModuleCat.ofHom (StructureSheaf.comapₗ f.hom _ _ .rfl) } ≫
+    { app U := ⇓(StructureSheaf.comapₗ f.hom _ _ .rfl) } ≫
     (modulesSpecToSheafIso N).inv⟩
 
 @[simp, reassoc]
@@ -441,9 +441,9 @@ def presentationTilde (s : Set M) (hs : Submodule.span R s = ⊤)
       (ModuleCat.ofHom (Finsupp.linearCombination (α := s) (M := M) R (↑))) :=
     (LinearMap.exact_iff.mpr (by simp [Finsupp.range_linearCombination, ht]))
   refine SheafOfModules.presentationOfIsCokernelFree.{u}
-      ((tildeFinsupp t).inv ≫ tilde.map (ModuleCat.ofHom (Finsupp.linearCombination R (↑))) ≫
+      ((tildeFinsupp t).inv ≫ tilde.map ⇓(Finsupp.linearCombination R (↑)) ≫
         (tildeFinsupp s).hom) ((tildeFinsupp s).inv ≫
-          tilde.map (ModuleCat.ofHom (Finsupp.linearCombination R (↑)))) (by
+          tilde.map ⇓(Finsupp.linearCombination R (↑))) (by
     simp only [Category.assoc, Iso.hom_inv_id_assoc, Preadditive.IsIso.comp_left_eq_zero]
     rw [← tilde.map_comp, ← ModuleCat.ofHom_comp]
     convert tilde.map_zero
@@ -795,11 +795,10 @@ private lemma isLocalizing_iff_aux (M : (Spec R).Modules) :
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private lemma aux_basicOpen_of_aux_restrict (M : (Spec R).Modules) (g : R)
-    (h : Aux (M.restrict <|
-        Spec.map <| CommRingCat.ofHom <| algebraMap R <| Localization.Away g) ⊤) :
+    (h : Aux (M.restrict <| Spec.map ⇓(algebraMap R <| Localization.Away g)) ⊤) :
       Aux M (basicOpen g) := by
   let a : R ⟶ ↧(Localization.Away g) :=
-    CommRingCat.ofHom <| algebraMap R _
+    ⇓(algebraMap R _)
   set ψ : Spec ↧(Localization.Away g) ⟶ Spec ↧R := Spec.map a
   set M' : (Spec ↧(Localization.Away g)).Modules := M.restrict ψ
   have heq (f : R) (hf : basicOpen f ≤ basicOpen g) :
@@ -852,7 +851,7 @@ instance Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (M : (Spec R).Modul
     let t := (Spec R).homOfLE (U := PrimeSpectrum.basicOpen (a _ i.2)) (V := U i.1)
       (by rw [ha]; exact le_iSup_of_le _ le_rfl)
     let iso : restrictFunctor (U i.1).ι ⋙ restrictFunctor ((basicOpenIsoSpecAway _).inv ≫ t) ≅
-        restrictFunctor (Spec.map (CommRingCat.ofHom <| algebraMap _ _)) :=
+        restrictFunctor (Spec.map ⇓(algebraMap _ _)) :=
       (restrictFunctorComp _ _).symm ≪≫
         restrictFunctorCongr (by simp [t, basicOpenIsoSpecAway])
     let pres := SheafOfModules.Presentation.ofIsIso.{u, u, u} (iso.app M).hom <|

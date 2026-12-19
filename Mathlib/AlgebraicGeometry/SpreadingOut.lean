@@ -296,7 +296,7 @@ lemma exists_lift_of_germInjective {x : X} [X.IsGermInjectiveAt x] {U : X.Opens}
     rw [← X.presheaf.germ_res iV'V.hom _ hxV']
     exact Set.range_comp_subset_range (X.presheaf.map iV'V.hom.op) f
   let e := RingEquiv.ofLeftInverse H.hasLeftInverse.choose_spec
-  refine ⟨V', hxV', CommRingCat.ofHom (e.symm.toRingHom.comp
+  refine ⟨V', hxV', ⇓(e.symm.toRingHom.comp
     (φ.hom.codRestrict _ (fun x ↦ hf' (hV ⟨x, rfl⟩)))), iV'V.trans iVU, hV', ?_, ?_⟩
   · ext a
     change φ a = (e (e.symm _)).val

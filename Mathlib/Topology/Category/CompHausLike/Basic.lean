@@ -143,6 +143,11 @@ variable {Z : Type u} [TopologicalSpace Z] [CompactSpace Z] [T2Space Z] [HasProp
 /-- Typecheck a continuous map as a morphism in the category `CompHausLike P`. -/
 abbrev ofHom (f : C(X, Y)) : of P X ⟶ of P Y := ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CompHausLike.ofHom f` as `⇓f`. -/
+@[app_delab CompHausLike.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp] lemma hom_ofHom (f : C(X, Y)) : ConcreteCategory.hom (ofHom P f) = f := rfl
 
 @[simp] lemma ofHom_id : ofHom P (ContinuousMap.id X) = 𝟙 (of _ X) := rfl

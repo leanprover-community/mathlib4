@@ -125,8 +125,7 @@ noncomputable def colimit : GrpCat.{max v u} :=
 @[to_additive /-- The cocone over the proposed colimit additive group. -/]
 noncomputable def colimitCocone : Cocone F where
   pt := colimit.{v, u} F
-  ι.app J := GrpCat.ofHom ((MonCat.FilteredColimits.colimitCocone
-    (F ⋙ forget₂ GrpCat MonCat)).ι.app J).hom
+  ι.app J := ⇓((MonCat.FilteredColimits.colimitCocone (F ⋙ forget₂ GrpCat MonCat)).ι.app J).hom
   ι.naturality _ _ f := (forget₂ _ MonCat).map_injective
     ((MonCat.FilteredColimits.colimitCocone (F ⋙ forget₂ GrpCat MonCat)).ι.naturality f)
 
@@ -186,8 +185,7 @@ noncomputable def colimit : CommGrpCat :=
 @[to_additive /-- The cocone over the proposed colimit additive commutative group. -/]
 noncomputable def colimitCocone : Cocone F where
   pt := colimit.{v, u} F
-  ι.app J := CommGrpCat.ofHom
-    ((GrpCat.FilteredColimits.colimitCocone (F ⋙ forget₂ CommGrpCat GrpCat)).ι.app J).hom
+  ι.app J := ⇓((GrpCat.FilteredColimits.colimitCocone (F ⋙ forget₂ CommGrpCat GrpCat)).ι.app J).hom
   ι.naturality _ _ f := (forget₂ _ GrpCat).map_injective
     ((GrpCat.FilteredColimits.colimitCocone (F ⋙ forget₂ CommGrpCat GrpCat)).ι.naturality f)
 
