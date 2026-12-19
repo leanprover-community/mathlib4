@@ -50,7 +50,7 @@ lemma prodMk_smul_def (g : G) (f : Equiv.Perm ι) (t : ι → X) :
     (g, f) • t = (g • t) ∘ f.symm :=
   rfl
 
-lemma smul_prodMk_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
+lemma prodMk_smul_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
     ((g, f) • t) i = g • t (f.symm i) :=
   rfl
 
