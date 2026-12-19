@@ -125,7 +125,7 @@ theorem right_inv' (e : α ≃ β) : Function.RightInverse e.symm e := e.right_i
 
 /-- `Equiv.symm` defines an equivalence between `α ≃ β` and `β ≃ α`. -/
 -- `simps` on `symmEquiv` goes too far by default
-@[simps apply symm_apply (attr := grind =)]
+@[simps (attr := grind =) apply symm_apply]
 def symmEquiv (α β : Sort*) : (α ≃ β) ≃ (β ≃ α) where
   toFun := .symm
   invFun := .symm
