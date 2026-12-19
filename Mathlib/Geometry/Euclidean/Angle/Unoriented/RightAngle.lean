@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Right-angled triangles
 
@@ -154,7 +151,8 @@ theorem cos_angle_add_mul_norm_of_inner_eq_zero {x y : V} (h : ⟪x, y⟫ = 0) :
   by_cases hxy : ‖x + y‖ = 0
   · have h' := norm_add_sq_eq_norm_sq_add_norm_sq_real h
     rw [hxy, zero_mul, eq_comm,
-      add_eq_zero_iff_of_nonneg (mul_self_nonneg ‖x‖) (mul_self_nonneg ‖y‖), mul_self_eq_zero] at h'
+      add_eq_zero_iff_of_nonneg_left (mul_self_nonneg ‖x‖) (mul_self_nonneg ‖y‖),
+      mul_self_eq_zero] at h'
     simp [h'.1]
   · exact div_mul_cancel₀ _ hxy
 

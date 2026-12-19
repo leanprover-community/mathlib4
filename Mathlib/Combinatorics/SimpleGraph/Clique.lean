@@ -14,9 +14,6 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.SetTheory.Cardinal.NatCard
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graph cliques
 
