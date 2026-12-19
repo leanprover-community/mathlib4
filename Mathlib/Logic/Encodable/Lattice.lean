@@ -12,7 +12,7 @@ public import Mathlib.Logic.Encodable.Basic
 
 Lemmas about lattice and set operations on encodable types
 
-## Implementation Notes
+## Implementation notes
 
 This is a separate file, to avoid unnecessary imports in basic files.
 

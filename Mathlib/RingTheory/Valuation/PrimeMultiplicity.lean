@@ -5,8 +5,9 @@ Authors: Robert Y. Lewis, Chris Hughes
 -/
 module
 
-public import Mathlib.RingTheory.Multiplicity
 public import Mathlib.RingTheory.Valuation.Basic
+
+import Mathlib.RingTheory.Multiplicity
 
 /-!
 # `multiplicity` of a prime in an integral domain as an additive valuation
