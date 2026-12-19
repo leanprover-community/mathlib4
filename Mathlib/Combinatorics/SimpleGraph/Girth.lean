@@ -101,7 +101,7 @@ lemma Walk.IsCycle.of_length_le_egirth {a} {w : G.Walk a a} (hw : w.IsCircuit)
   rw [w.cycleBypass_eq_self_iff_length_le.mpr]
   simpa using hwg.trans hw.isCycle_cycleBypass.egirth_le_length
 
-lemma Walk.IsTrail.isCycle_of_length_eq_egirth {a} {w : G.Walk a a} (hw : w.IsTrail)
+lemma Walk.IsCycle.of_length_eq_egirth {a} {w : G.Walk a a} (hw : w.IsTrail)
     (hwg : w.length = G.egirth) : w.IsCycle :=
   have : 3 ≤ w.length := by simpa [← hwg] using G.three_le_egirth
   IsCycle.of_length_le_egirth ⟨hw, by grind⟩ hwg.le
@@ -209,7 +209,7 @@ lemma Walk.IsCircuit.isCycle_of_length_le_girth {a} {w : G.Walk a a} (hw : w.IsC
 
 lemma Walk.IsTrail.isCycle_of_length_eq_girth {a} {w : G.Walk a a} (hw : w.IsTrail)
     (hg : ¬ G.IsAcyclic) (hwg : w.length = G.girth) : w.IsCycle := by
-  apply hw.isCycle_of_length_eq_egirth
+  apply IsCycle.of_length_eq_egirth hw
   rw [hwg]
   exact ENat.natCast_toNat <| egirth_eq_top.not.mpr hg
 
