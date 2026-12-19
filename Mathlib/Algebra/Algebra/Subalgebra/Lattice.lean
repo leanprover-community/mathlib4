@@ -256,10 +256,7 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
   Algebra.eq_top_iff
 
 @[simp]
-theorem _root_.AlgHom.range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
-
-@[deprecated (since := "2026-12-18")]
-alias range_ofId := _root_.AlgHom.range_ofId
+theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
 theorem _root_AlgHom.range_id : (AlgHom.id R A).range = ⊤ :=
