@@ -71,4 +71,29 @@ theorem smul_apply_mulAction [Group G] [MulAction G P] [Semiring R] [AddCommMono
   rw [smul_eq, Finset.sum_of_injOn Prod.fst h₁ h₂ h₃]
   aesop
 
+@[to_additive (dont_translate := R) smul_coeff_eq_coeff_mul]
+theorem smul_coeff_eq_coeff_mul [Semiring R] [Mul G] [IsLeftCancelMul G] (a b : MonoidAlgebra R G) :
+    a • (b.coeff : G → R) = (a * b).coeff := by
+  ext g
+  classical
+  rw [MonoidAlgebra.smul_eq, MonoidAlgebra.coeff_mul]
+  simp_rw [Finsupp.sum]
+  rw [Finset.sum_sigma', Finset.sum_of_injOn]
+  · exact fun (x, y) ↦ ⟨x, y⟩
+  · simp
+  · intro gh h
+    rw [Finset.mem_coe, Finset.mem_smulAntidiagonal] at h
+    have : b.coeff gh.2 ≠ 0 := h.2.1
+    simp [h.1, this]
+  · intro gh _ h
+    simp only [ite_eq_right_iff]
+    contrapose! h
+    simp only [Finsupp.fun_support_eq, Set.mem_image, SetLike.mem_coe, Finset.mem_smulAntidiagonal,
+      Finsupp.mem_support_iff, smul_eq_mul, Prod.exists]
+    use gh.fst, gh.snd
+    exact ⟨⟨(by simp [left_ne_zero_of_mul h.2]), right_ne_zero_of_mul h.2, h.1⟩, rfl⟩
+  · intro _ h
+    rw [Finset.mem_smulAntidiagonal, smul_eq_mul] at h
+    simp [h.2.2]
+
 end MonoidAlgebra
