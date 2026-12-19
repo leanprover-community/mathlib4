@@ -14,9 +14,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.LSeries.SumCoeff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotics of `ζ s` as `s → 1` or `s → 0`
 
