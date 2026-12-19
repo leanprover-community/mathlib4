@@ -281,6 +281,25 @@ theorem mellinConvergent_of_isBigO_rpow [NormedSpace ℂ E] {a b : ℝ} {f : ℝ
     mellin_convergent_iff_norm Subset.rfl measurableSet_Ioi hfc.aestronglyMeasurable]
   exact mellin_convergent_of_isBigO_scalar hfc.norm hf_top.norm_left hs_top hf_bot.norm_left hs_bot
 
+/-- A function supported in a closed interval bounded away from zero has a convergent
+Mellin transform at every complex parameter, provided it is locally integrable on $(0, ∞)$. -/
+theorem mellinConvergent_of_support_subset_Icc [NormedSpace ℂ E]
+    {f : ℝ → E} {s : ℂ} {a b : ℝ} (hf : LocallyIntegrableOn f (Ioi 0))
+    (ha : 0 < a) (hsupp : Function.support f ⊆ Icc a b) :
+    MellinConvergent f s := by
+  have htop : f =ᶠ[atTop] 0 := by
+    filter_upwards [eventually_gt_atTop b] with x hx
+    by_contra h
+    exact (not_le_of_gt hx) (hsupp (Function.mem_support.mpr h)).2
+  have hzero : f =ᶠ[𝓝[>] (0 : ℝ)] 0 := by
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ha)] with x hx
+    by_contra h
+    exact (not_le_of_gt hx) (hsupp (Function.mem_support.mpr h)).1
+  refine mellinConvergent_of_isBigO_rpow (a := s.re + 1) (b := s.re - 1)
+    hf ?_ (by linarith) ?_ (by linarith)
+  · exact (isBigO_zero _ _).congr' htop.symm EventuallyEq.rfl
+  · exact (isBigO_zero _ _).congr' hzero.symm EventuallyEq.rfl
+
 end MellinConvergent
 
 section MellinDiff
