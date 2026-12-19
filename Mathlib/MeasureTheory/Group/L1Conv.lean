@@ -21,16 +21,15 @@ set_option doc.verso.suggestions false
 /-!
 # The convolution algebra `L¹(G)`
 
-For a Haar measure `μ` on a locally compact additive group `G`, `MeasureTheory.L1Conv 𝕜 μ` is a
-type synonym of `Lp 𝕜 1 μ` whose multiplication is the convolution
-`(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`.
+This file defines `MeasureTheory.L1Conv 𝕜 μ`, a type synonym of `Lp 𝕜 1 μ`, and makes it the
+convolution algebra `L¹(G)`: for a Haar measure `μ` on a locally compact additive group `G`, the
+multiplication is the convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`.
 
-## Main results
+## Main definitions
 
-* `MeasureTheory.L1Conv.instNonUnitalNormedRing`: `L¹(G)` is a non-unital normed ring.
-* `MeasureTheory.L1Conv.instNonUnitalNormedCommRing`: it is commutative if `G` is.
-* `MeasureTheory.L1Conv.coeFn_mul`: if `G` is second countable, the product agrees a.e. with
-  `MeasureTheory.convolution`.
+* `MeasureTheory.L1Conv 𝕜 μ`: a type synonym of `Lp 𝕜 1 μ`, with the same normed space structure.
+* `MeasureTheory.L1Conv.linearIsometryEquiv`: the identification `L1Conv 𝕜 μ ≃ₗᵢ[R] Lp 𝕜 1 μ`,
+  given by `MeasureTheory.L1Conv.ofConv` and `MeasureTheory.L1Conv.toConv`.
 
 ## Implementation notes
 
