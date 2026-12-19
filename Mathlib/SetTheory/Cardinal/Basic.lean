@@ -257,8 +257,7 @@ theorem lift_iSup_le_sum {ι : Type u} [Small.{v} ι] (f : ι → Cardinal.{v}) 
   rw [lift_iSup bddAbove_of_small]
   exact ciSup_le' fun i => lift_le_sum f i
 
-theorem iSup_Iio_lift {α : Type*} [SupSet α]
-    (a : Cardinal.{u}) (f : Cardinal.{max u v} → α) :
+theorem iSup_Iio_lift {α : Type*} [SupSet α] (a : Cardinal.{u}) (f : Cardinal.{max u v} → α) :
     (⨆ i : Iio (lift.{v} a), f i) = ⨆ i : Iio a, f (lift.{v} i) := by
   rw [← liftInitialSeg_toFun, ← liftInitialSeg.image_Iio, image_eq_range, iSup_range']
   simp
@@ -1073,9 +1072,9 @@ theorem lift_powerlt (a b : Cardinal.{u}) : lift.{v} (a ^< b) = lift.{v} a ^< li
   simp [powerlt, lift_iSup, iSup_Iio_lift, bddAbove_of_small]
 
 theorem le_powerlt {a b : Cardinal.{u}} (ha : 1 < a) : b ≤ a ^< b := by
-  rcases Order.mem_range_succ_or_isSuccPrelimit b with hb | hb
+  rcases mem_range_succ_or_isSuccPrelimit b with hb | hb
   · rcases mem_range.1 hb with ⟨b, rfl⟩
-    rw [Order.succ_le_iff, powerlt_succ ha.ne_bot]
+    rw [succ_le_iff, powerlt_succ ha.ne_zero]
     exact cantor' _ ha
   · rw [hb.le_iff_forall_le]
     intro c hc
