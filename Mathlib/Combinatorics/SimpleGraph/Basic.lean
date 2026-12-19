@@ -111,7 +111,8 @@ def SimpleGraph.mk' {V : Type u} :
 
 /-- We can enumerate simple graphs by enumerating all functions `V → V → Bool`
 and filtering on whether they are symmetric and irreflexive. -/
-instance SimpleGraph.instFintypeOfDecidableEq {V : Type u} [Fintype V] [DecidableEq V] :
+@[instance_reducible]
+def SimpleGraph.fintypeOfDecidableEq {V : Type u} [Fintype V] [DecidableEq V] :
     Fintype (SimpleGraph V) where
   elems := Finset.univ.map SimpleGraph.mk'
   complete := by
