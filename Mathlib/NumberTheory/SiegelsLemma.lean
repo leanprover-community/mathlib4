@@ -30,7 +30,7 @@ coefficients.
 
 ## References
 
-See [M. Hindry and J. Silverman, Diophantine Geometry: an Introduction][hindrysilverman00].
+See {cite "hindrysilverman00"}[M. Hindry and J. Silverman, Diophantine Geometry: an Introduction].
 -/
 
 public section

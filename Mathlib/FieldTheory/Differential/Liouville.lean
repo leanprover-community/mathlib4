@@ -16,7 +16,7 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 # Liouville's theorem
 
 A proof of Liouville's theorem. Follows
-[Rosenlicht, M. Integration in finite terms][Rosenlicht_1972].
+{cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite terms].
 
 ## Liouville field extension
 

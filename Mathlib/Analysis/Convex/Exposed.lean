@@ -34,7 +34,7 @@ on mathlib!).
 
 ## References
 
-See chapter 8 of [Barry Simon, _Convexity_][simon2011]
+See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 
 ## TODO
 

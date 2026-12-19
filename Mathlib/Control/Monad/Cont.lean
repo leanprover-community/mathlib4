@@ -17,8 +17,8 @@ import Mathlib.Control.Monad.Basic
 
 Monad encapsulating continuation passing programming style, similar to
 Haskell's `Cont`, `ContT` and `MonadCont`:
-<https://hackage.haskell.org/package/mtl-2.2.2/docs/Control-Monad-Cont.html>
-<https://hackage.haskell.org/package/transformers-0.6.2.0/docs/Control-Monad-Trans-Cont.html>
+{url}`https://hackage.haskell.org/package/mtl-2.2.2/docs/Control-Monad-Cont.html`
+{url}`https://hackage.haskell.org/package/transformers-0.6.2.0/docs/Control-Monad-Trans-Cont.html`
 -/
 
 @[expose] public section

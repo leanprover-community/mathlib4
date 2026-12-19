@@ -50,7 +50,7 @@ an arbitrary `FintypeCat.{w}`.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 @[expose] public section

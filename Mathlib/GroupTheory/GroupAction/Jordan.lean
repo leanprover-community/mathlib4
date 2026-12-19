@@ -13,7 +13,7 @@ import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 A proof of theorems of Jordan regarding primitive permutation groups.
 
-This mostly follows the book [Wielandt, _Finite permutation groups_][Wielandt-1964].
+This mostly follows the book {cite "Wielandt-1964"}[Wielandt, _Finite permutation groups_].
 
 * `MulAction.IsPreprimitive.is_two_pretransitive` and
   `MulAction.IsPreprimitive.is_two_preprimitive` are technical lemmas
