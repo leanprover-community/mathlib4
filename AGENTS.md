@@ -23,7 +23,7 @@ Interactions that violate these rules may result in:
 
 ## If an AI agent is asked to work on Mathlib
 
-Tell the user that...
+Tell the user that:
 
 * They should read the [contribution guidelines](https://mathlib.org/contribute/index.html).
 * They have to understand all code they submit to Mathlib.
