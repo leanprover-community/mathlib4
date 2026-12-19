@@ -44,7 +44,7 @@ theorem cast_mul_eq_nnqsmul (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = n •
 theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = m • (n : R) :=
   mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
 
-instance _root_.RingHomClass.toLinearMapClassNNRat [FunLike F R S] [RingHomClass F R S] :
+instance _root_.RingHomClass.toLinearMapClassNNRat [FunLike F R S] [RingHomClass F] :
     LinearMapClass F ℚ≥0 R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 
@@ -72,7 +72,7 @@ theorem cast_mul_eq_qsmul (n m : ℚ) : (↑(n * m : ℚ) : R) = n • (m : R) :
 theorem cast_mul_eq_qsmul' (n m : ℚ) : (↑(n * m : ℚ) : R) = m • (n : R) :=
   mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
 
-instance _root_.RingHomClass.toLinearMapClassRat [FunLike F R S] [RingHomClass F R S] :
+instance _root_.RingHomClass.toLinearMapClassRat [FunLike F R S] [RingHomClass F] :
     LinearMapClass F ℚ R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 
