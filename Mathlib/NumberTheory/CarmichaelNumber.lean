@@ -121,7 +121,7 @@ theorem IsCarmichael.prime_sub_one_dvd {p : ℕ} (h : n.IsCarmichael) (hp : p.Pr
   rw [← carmichael_of_prime hp]
   exact carmichael_dvd (by simpa using hpn)
 
-/-- **Korselt's criterion** for Carmichael numbers:
+/-- *Korselt's criterion* for Carmichael numbers:
 `n` is a Carmichael number if and only if it is greater than two, composite, squarefree, and for
 each prime divisor `p` of `n`, we have `p - 1 ∣ n - 1`. -/
 theorem isCarmichael_iff_korselt :
@@ -155,7 +155,7 @@ theorem IsCarmichael.three_le_card_primeFactors (h : IsCarmichael n) :
   rw [eq, hn]
   exact h q hq (Dvd.intro_left p hn)
 
-/-- **Korselt's criterion** stated in a form suitable for concrete calculations. -/
+/-- *Korselt's criterion* stated in a form suitable for concrete calculations. -/
 @[deprecated isCarmichael_iff_korselt
   "Use `isCarmichael_iff_korselt` to reason about Korselt's criterion,
   or `norm_num` or `decide` to decide whether a fixed natural number is Carmichael."

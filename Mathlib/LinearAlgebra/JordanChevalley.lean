@@ -69,7 +69,7 @@ theorem exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow {P : K[X]} {k : 
 
 variable [FiniteDimensional K V]
 
-/-- **Jordan-Chevalley-Dunford decomposition**: an endomorphism of a finite-dimensional vector space
+/-- *Jordan-Chevalley-Dunford decomposition*: an endomorphism of a finite-dimensional vector space
 over a perfect field may be written as a sum of nilpotent and semisimple endomorphisms. Moreover
 these nilpotent and semisimple components are polynomial expressions in the original endomorphism.
 -/
@@ -79,7 +79,7 @@ theorem exists_isNilpotent_isSemisimple [PerfectField K] :
   rw [← PerfectField.separable_iff_squarefree] at sep
   exact exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow sep nil
 
-/-- **Uniqueness of Jordan-Chevalley-Dunford decomposition**: if `n₁ + s₁ = n₂ + s₂` with `nᵢ`
+/-- *Uniqueness of Jordan-Chevalley-Dunford decomposition*: if `n₁ + s₁ = n₂ + s₂` with `nᵢ`
 nilpotent, `sᵢ` semisimple, and `nᵢ`, `sᵢ` commuting, then `n₁ = n₂` and `s₁ = s₂`. -/
 theorem isNilpotent_isSemisimple_unique [PerfectField K]
     {n₁ s₁ n₂ s₂ : End K V}

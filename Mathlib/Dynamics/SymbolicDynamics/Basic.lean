@@ -11,10 +11,10 @@ public import Mathlib.Topology.Separation.Basic
 # Symbolic dynamics on cancellative monoids
 
 This file develops a minimal API for symbolic dynamics over a
-**left-cancellative monoid** `G`—formally, a structure carrying `[Monoid G]`
+*left-cancellative monoid* `G`—formally, a structure carrying `[Monoid G]`
 and `[IsLeftCancelMul G]` (which becomes `[AddMonoid G]` and
 `[IsLeftCancelAdd G]` in the additive form). Throughout the documentation we use the
-**additive** notations, which are the most common in symbolic dynamics, although
+*additive* notations, which are the most common in symbolic dynamics, although
 all the notions introduced are defined in the multiplicative notations and adapted
 to the additive notation.
 
@@ -36,7 +36,7 @@ specialization.
 
 Some constructions, such as translating a finite pattern to occur at a point `v`,
 require solving equations of the form `w + v = h`. For this to have a unique
-solution `w` given `h` and `v`, we assume **left-cancellation**:
+solution `w` given `h` and `v`, we assume *left-cancellation*:
 if `v + a = v + b` then `a = b`. This allows us to define
 `Pattern.shift` (which shifts a pattern) without using inverses,
 so that the theory works not only for groups but also for cancellative monoids.
@@ -44,7 +44,7 @@ so that the theory works not only for groups but also for cancellative monoids.
 ## Main definitions
 
 * `shift g x` — left translation: in additive notation `(shift v x) u = x (v + u)` (using the
-  **left** action of `G` on configurations).
+  *left* action of `G` on configurations).
 * `cylinder U x` — configurations agreeing with `x` on a finite set `U ⊆ G`.
 * `Pattern A G` — a configuration which takes
   default value outside of a finite support, together with this support.
@@ -58,11 +58,11 @@ so that the theory works not only for groups but also for cancellative monoids.
 
 ## Design choice: ambient vs. inner (subshift-relative) viewpoint
 
-All core notions (shift, cylinder, occurrence, language, …) are defined **in the
-ambient full shift** `G → A`. A subshift is then a closed, invariant subset,
+All core notions (shift, cylinder, occurrence, language, …) are defined *in the
+ambient full shift* `G → A`. A subshift is then a closed, invariant subset,
 bundled as `Subshift A G`. Working inside a subshift is done by restriction.
 
-**Motivation.**
+*Motivation.*
 
 If cylinders and shifts were defined only _inside_ a subshift, local ergonomics
 would improve but global operations would become awkward. For instance, to prove
@@ -75,7 +75,7 @@ arise for intersections, factors, and products. By contrast, with ambient
 definitions these set-theoretic identities are tautological.
 Thus the file develops the theory ambiently, and subshifts reuse it by restriction.
 
-**Working inside a subshift.**
+*Working inside a subshift.*
 
 For `Y : Subshift A G`, cylinders and occurrence sets _inside `Y`_ are simply
 preimages of the ambient ones under the inclusion `Y → (G → A)`. For example:
@@ -84,7 +84,7 @@ preimages of the ambient ones under the inclusion `Y → (G → A)`. For example
 
 Shift invariance guarantees that the ambient shift restricts to `Y`.
 
-**Ergonomics.**
+*Ergonomics.*
 
 Thin wrappers (e.g. `Subshift.shift`, `Subshift.cylinder`, `Subshift.languageOn`)
 may be added for convenience. They introduce no new theory and unfold to the
@@ -119,7 +119,7 @@ section ShiftDefinition
 
 variable {A G : Type*} [Monoid G]
 
-/-- The **left-translation shift** on configurations.
+/-- The *left-translation shift* on configurations.
 
 We call _configuration_ an element of `G → A`.
 
@@ -133,7 +133,7 @@ at position `h` in the shifted configuration is the value that was at position
 For example, if `G = ℤ` (with addition) and `A = {0, 1}`, then
 `mulShift 1 x` is the sequence obtained from `x` by shifting every symbol one
 step to the left. -/
-@[to_additive /-- The **left-translation shift** on configurations, in additive notation.
+@[to_additive /-- The *left-translation shift* on configurations, in additive notation.
 
 We call _configuration_ an element of `G → A`.
 
@@ -263,11 +263,11 @@ structure MulSubshift where
 
 end MulSubshiftDef
 
-/-- Example: the **full shift** on alphabet `A` over the multiplicative monoid `G`.
+/-- Example: the *full shift* on alphabet `A` over the multiplicative monoid `G`.
 It is the subshift whose underlying set is the set of all configurations
 `G → A`. -/
 @[to_additive fullShift
-/-- Example: the **full shift** on alphabet `A` over the additive monoid `G`.
+/-- Example: the *full shift* on alphabet `A` over the additive monoid `G`.
 
 It is the subshift whose underlying set is the set of all configurations
 `G → A`.

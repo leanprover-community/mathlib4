@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 A diffeological space is a concrete sheaf on the site of cartesian spaces ℝⁿ and smooth maps
 between them, or equivalently a type `X` with a well-behaved notion of smoothness for functions from
-the spaces ℝⁿ to X - see https://ncatlab.org/nlab/show/diffeological+space. In this file we focus on
+the spaces ℝⁿ to X - see {url}`https://ncatlab.org/nlab/show/diffeological+space`. In this file we focus on
 the latter viewpoint and define some of the basic notions of diffeology, like diffeological spaces
 and smooth maps between them.
 
@@ -125,7 +125,7 @@ possible to extend this to all normed spaces though in the future.
 ## TODO
 
 Much of the basic theory of diffeological spaces has already been formalised at
-https://github.com/peabrainiac/lean-orbifolds and just needs to be upstreamed. However, some TODOs
+{url}`https://github.com/peabrainiac/lean-orbifolds` and just needs to be upstreamed. However, some TODOs
 that haven't been formalised at all yet and only depend on the material here are:
 
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this

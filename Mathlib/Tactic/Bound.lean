@@ -99,7 +99,7 @@ namespace Mathlib.Tactic.Bound
 
 Once Aesop can do general terms directly, we can remove these:
 
-  https://github.com/leanprover-community/aesop/issues/107
+  {url}`https://github.com/leanprover-community/aesop/issues/107`
 -/
 
 lemma Nat.cast_pos_of_pos {R : Type} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Nontrivial R]

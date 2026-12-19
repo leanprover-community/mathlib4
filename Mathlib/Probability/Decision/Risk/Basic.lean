@@ -234,7 +234,7 @@ end Subsingleton
 
 section Compositions
 
-/-- **Data processing inequality** for the Bayes risk with respect to a prior: composition of the
+/-- *Data processing inequality* for the Bayes risk with respect to a prior: composition of the
 data generating kernel by a Markov kernel increases the risk. -/
 lemma bayesRisk_le_bayesRisk_comp (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧)
     (π : Measure Θ) (η : Kernel 𝓧 𝓧') [IsMarkovKernel η] :
@@ -244,7 +244,7 @@ lemma bayesRisk_le_bayesRisk_comp (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel
   rw [← κ.comp_assoc η]
   exact iInf_le_of_le (κ ∘ₖ η) (iInf_le_of_le inferInstance le_rfl)
 
-/-- **Data processing inequality** for the Bayes risk with respect to a prior: taking the map of
+/-- *Data processing inequality* for the Bayes risk with respect to a prior: taking the map of
 the data generating kernel by a function increases the risk. -/
 lemma bayesRisk_le_bayesRisk_map (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧)
     (π : Measure Θ) {f : 𝓧 → 𝓧'} (hf : Measurable f) :
@@ -260,7 +260,7 @@ lemma bayesRisk_compProd_le_bayesRisk (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Ke
   nth_rw 2 [this]
   exact bayesRisk_le_bayesRisk_comp _ _ _ _
 
-/-- **Data processing inequality** for the minimax risk: composition of the data generating
+/-- *Data processing inequality* for the minimax risk: composition of the data generating
 kernel by a Markov kernel increases the risk. -/
 lemma minimaxRisk_le_minimaxRisk_comp (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧)
     (η : Kernel 𝓧 𝓧') [IsMarkovKernel η] :
@@ -270,7 +270,7 @@ lemma minimaxRisk_le_minimaxRisk_comp (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Ke
   rw [← κ.comp_assoc η]
   exact iInf_le_of_le (κ ∘ₖ η) (iInf_le_of_le inferInstance le_rfl)
 
-/-- **Data processing inequality** for the minimax risk: taking the map of the data generating
+/-- *Data processing inequality* for the minimax risk: taking the map of the data generating
 kernel by a function increases the risk. -/
 lemma minimaxRisk_le_minimaxRisk_map (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧)
     {f : 𝓧 → 𝓧'} (hf : Measurable f) :

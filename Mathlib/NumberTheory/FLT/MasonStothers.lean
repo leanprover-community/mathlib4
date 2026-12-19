@@ -14,7 +14,7 @@ This file states and proves the Mason-Stothers theorem, which is a polynomial ve
 ABC conjecture. For (pairwise) coprime polynomials `a, b, c` (over a field) with `a + b + c = 0`,
 we have `max {deg(a), deg(b), deg(c)} + 1 ≤ deg(rad(abc))` or `a' = b' = c' = 0`.
 
-Proof is based on this online note by Franz Lemmermeyer http://www.fen.bilkent.edu.tr/~franz/ag05/ag-02.pdf,
+Proof is based on this online note by Franz Lemmermeyer {url}`http://www.fen.bilkent.edu.tr/~franz/ag05/ag-02.pdf`,
 which is essentially based on Noah Snyder's paper "An Alternative Proof of Mason's Theorem",
 but slightly different.
 -/
@@ -50,7 +50,7 @@ private theorem abc_subcall {a b c w : k[X]} {hw : w ≠ 0} (wab : w = wronskian
     _ < a.natDegree + b.natDegree + abc_r.natDegree :=
       Nat.add_lt_add_right abc_dr_ndeg_lt _
 
-/-- **Polynomial ABC theorem.** -/
+/-- *Polynomial ABC theorem.* -/
 protected theorem Polynomial.abc
     {a b c : k[X]} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
     (hab : IsCoprime a b) (hsum : a + b + c = 0) :

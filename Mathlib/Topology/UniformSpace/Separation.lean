@@ -77,7 +77,7 @@ These definitions were equal (but not definitionally equal)
 to `{x : X × X | Inseparable x.1 x.2}` and `SeparationQuotient X`, respectively,
 and were added to the library before their generalizations to topological spaces.
 
-In https://github.com/leanprover-community/mathlib4/pull/10644, we migrated from these definitions
+In {url}`https://github.com/leanprover-community/mathlib4/pull/10644`, we migrated from these definitions
 to more general `Inseparable` and `SeparationQuotient`.
 
 ## TODO
@@ -87,7 +87,7 @@ rely on `UniformSpace` structures in the domain and in the codomain.
 We should generalize them to topological spaces.
 This generalization will drop `UniformContinuous` assumptions in some lemmas,
 and add these assumptions in other lemmas,
-so it was not done in https://github.com/leanprover-community/mathlib4/pull/10644 to keep it reasonably sized.
+so it was not done in {url}`https://github.com/leanprover-community/mathlib4/pull/10644` to keep it reasonably sized.
 
 ## Tags
 

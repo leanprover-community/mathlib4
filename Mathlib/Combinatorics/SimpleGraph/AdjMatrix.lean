@@ -166,7 +166,7 @@ theorem compl_apply_diag [Zero α] [One α] (i : V) : A.compl i i = 0 := by simp
 
 @[simp]
 theorem compl_apply [Zero α] [One α] (i j : V) : A.compl i j = 0 ∨ A.compl i j = 1 := by
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
   as we are relying on seeing through the definition of `Matrix`, and `of`. -/
@@ -185,7 +185,7 @@ theorem isAdjMatrix_compl [Zero α] [One α] (h : A.IsSymm) : IsAdjMatrix A.comp
 theorem IsAdjMatrix.compl_inj [Zero α] [One α] {A B : Matrix V V α}
     (hA : A.IsAdjMatrix) (hB : B.IsAdjMatrix) : A.compl = B.compl ↔ A = B :=
   ⟨fun h ↦ ext fun i j ↦ by
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
     as we are relying on seeing through the definition of `Matrix`, and `of`.
@@ -195,7 +195,7 @@ theorem IsAdjMatrix.compl_inj [Zero α] [One α] {A B : Matrix V V α}
 @[simp] theorem IsAdjMatrix.compl_compl [Zero α] [One α] {A : Matrix V V α} (hA : A.IsAdjMatrix) :
     A.compl.compl = A := by
   ext
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
   without the `simp`. This is probably a problem at Mathlib's end rather than `grind`'s,
   as we are relying on seeing through the definition of `Matrix`, and `of`. The original proof was:

@@ -36,7 +36,7 @@ in the file `Mathlib/RingTheory/LaurentSeries.lean`.
 
 ## References
 
-- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

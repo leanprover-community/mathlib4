@@ -39,7 +39,7 @@ namespace InformationTheory
 
 variable {α : Type*} [Fintype α] [Nonempty α]
 
-/-- **Kraft's inequality.** The Kraft sum of a finite prefix-free code is at most one. -/
+/-- *Kraft's inequality.* The Kraft sum of a finite prefix-free code is at most one. -/
 theorem IsPrefixFree.finsetSum_one_div_card_pow_length_le_one
     {S : Finset (List α)} (hS : IsPrefixFree (S : Set (List α))) :
     ∑ w ∈ S, (1 / (Fintype.card α : ℝ)) ^ w.length ≤ 1 := by
@@ -66,7 +66,7 @@ theorem IsPrefixFree.summable_one_div_card_pow_length
     Summable (fun w : S ↦ (1 / (Fintype.card α : ℝ)) ^ (w : List α).length) :=
   summable_of_sum_le (fun _ ↦ by positivity) hS.finsetSum_one_div_card_pow_length_of_subtype
 
-/-- **Kraft's inequality for arbitrary codes.** The Kraft sum of an arbitrary prefix-free code is
+/-- *Kraft's inequality for arbitrary codes.* The Kraft sum of an arbitrary prefix-free code is
 at most one. -/
 theorem IsPrefixFree.tsum_one_div_card_pow_length_le_one
     {S : Set (List α)} (hS : IsPrefixFree S) :

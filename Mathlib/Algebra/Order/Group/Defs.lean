@@ -50,13 +50,13 @@ instance (priority := 100) IsOrderedMonoid.toIsOrderedCancelMonoid
 also `IsOrderedCancelMonoid`.
 
 TODO: make it an `instance`. To avoid slowdown, it was not an instance when it was submitted. See
-https://github.com/leanprover-community/mathlib4/pull/32828. -/
+{url}`https://github.com/leanprover-community/mathlib4/pull/32828`. -/
 @[to_additive IsOrderedAddMonoid.toIsOrderedCancelAddMonoid'
   /-- Assuming `α` equipped with `LinearOrder` is `AddCancelCommMonoid` and `IsAddOrderedMonoid`, it
   is also `IsAddOrderedCancelMonoid`.
 
   TODO: make it an `instance`. To avoid slowdown, it was not an instance when it was submitted. See
-  https://github.com/leanprover-community/mathlib4/pull/32828. -/]
+  {url}`https://github.com/leanprover-community/mathlib4/pull/32828`. -/]
 theorem IsOrderedMonoid.toIsOrderedCancelMonoid'
     [CancelCommMonoid α] [LinearOrder α] [IsOrderedMonoid α] : IsOrderedCancelMonoid α where
   le_of_mul_le_mul_left _ _ _ h := le_of_mul_le_mul_left' h

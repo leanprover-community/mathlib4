@@ -13,7 +13,7 @@ import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
 /-!
 # Torsion Theory
 
-A **torsion theory** on an abelian category `C` is a pair of classes `T` and `F` of objects from `C`
+A *torsion theory* on an abelian category `C` is a pair of classes `T` and `F` of objects from `C`
 such that `T` is the left orthogonal of `F` and `F` is the right orthogonal of `T`. We call `T`
 the _torsion class_ and its objects _torsion objects_.  We call `F` the _torsion-free class_
 and its objects _torsion-free objects_.

@@ -84,7 +84,7 @@ theorem small_lift (α : Type u) [hα : Small.{v} α] : Small.{max v w} α :=
   let ⟨⟨_, ⟨f⟩⟩⟩ := hα
   Small.mk' <| f.trans (Equiv.ulift.{w}).symm
 
-/-- Due to https://github.com/leanprover/lean4/issues/2297, this is useless as an instance.
+/-- Due to {url}`https://github.com/leanprover/lean4/issues/2297`, this is useless as an instance.
 
 See however `Logic.UnivLE`, whose API is able to indirectly provide this instance. -/
 lemma small_max (α : Type v) : Small.{max w v} α :=

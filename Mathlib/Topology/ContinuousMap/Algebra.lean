@@ -15,7 +15,7 @@ public import Mathlib.Topology.UniformSpace.CompactConvergence
 # Algebraic structures over continuous functions
 
 In this file we define instances of algebraic structures over the type `ContinuousMap X β`
-(denoted `C(X, β)`) of **bundled** continuous maps from `X` to `β`. For example, `C(X, β)`
+(denoted `C(X, β)`) of *bundled* continuous maps from `X` to `β`. For example, `C(X, β)`
 is a group when `β` is a group, a ring when `β` is a ring, etc.
 
 For each type of algebraic structure, we also define an appropriate subobject of `X → β`

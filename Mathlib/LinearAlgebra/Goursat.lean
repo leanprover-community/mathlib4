@@ -67,7 +67,7 @@ lemma goursatFst_prod_goursatSnd_le : L.goursatFst.prod L.goursatSnd ≤ L := by
 
 set_option backward.isDefEq.respectTransparency false in
 include hL₁ hL₂ in
-/-- **Goursat's lemma** for a submodule of a product with surjective projections.
+/-- *Goursat's lemma* for a submodule of a product with surjective projections.
 
 If `L` is a submodule of `M × N` which projects fully on both factors, then there exist submodules
 `M' ≤ M` and `N' ≤ N` such that `M' × N' ≤ L` and the image of `L` in `(M ⧸ M') × (N ⧸ N')` is the
@@ -97,7 +97,7 @@ lemma goursat_surjective : ∃ e : (M ⧸ L.goursatFst) ≃ₗ[R] N ⧸ L.goursa
   rw [mem_toAddSubgroup, mem_graph_iff, Eq.comm]
   rfl
 
-/-- **Goursat's lemma** for an arbitrary submodule of a product.
+/-- *Goursat's lemma* for an arbitrary submodule of a product.
 
 If `L` is a submodule of `M × N`, then there exist submodules `M'' ≤ M' ≤ M` and `N'' ≤ N' ≤ N` such
 that `L ≤ M' × N'`, and `L` is (the image in `M × N` of) the preimage of the graph of an `R`-linear

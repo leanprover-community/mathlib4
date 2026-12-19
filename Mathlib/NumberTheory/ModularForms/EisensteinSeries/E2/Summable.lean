@@ -20,10 +20,10 @@ prove how it transforms under the slash action.
 The key results concern the difference between two different orders of summation for the
 telescoping series `∑_{m,n} (1/(mz + n) - 1/(mz + n + 1))`:
 
-1. **`tsum_symmetricIco_tsum_sub_eq`**: Summing first over `n` (in symmetric intervals), then `m`:
+1. *`tsum_symmetricIco_tsum_sub_eq`*: Summing first over `n` (in symmetric intervals), then `m`:
    `∑'[symmetricIco] n : ℤ, ∑' m : ℤ, (1/(mz+n) - 1/(mz+n+1)) = -2πi/z`
 
-2. **`tsum_tsum_symmetricIco_sub_eq`**: Summing first over `m`, then `n` (in symmetric intervals):
+2. *`tsum_tsum_symmetricIco_sub_eq`*: Summing first over `m`, then `n` (in symmetric intervals):
    `∑' m : ℤ, ∑'[symmetricIco] n : ℤ, (1/(mz+n) - 1/(mz+n+1)) = 0`
 
 The difference `-2πi/z` between these two orderings is precisely the correction term

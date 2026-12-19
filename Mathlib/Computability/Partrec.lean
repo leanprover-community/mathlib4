@@ -735,7 +735,7 @@ theorem fix_aux {α σ} (f : α →. σ ⊕ α) (a : α) (b : σ) :
         rcases am with ⟨a₂, am₂, fa₂⟩
         exact IH _ am₂ (PFun.mem_fix_iff.2 (Or.inr ⟨_, fa₂, ba⟩))
     cases n <;> simp [F] at h₂
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
     (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal
     without the `obtain`/`specialize`. It is not yet clear whether this is due to defeq abuse
     in Mathlib or a problem in the new canonicalizer; a minimization would help. The original
@@ -760,7 +760,7 @@ theorem fix_aux {α σ} (f : α →. σ ⊕ α) (a : α) (b : σ) :
       · simpa [F] using Or.inr ⟨_, hk, h₂⟩
       · rwa [le_antisymm (Nat.le_of_lt_succ mk) km]
     · rcases IH _ am₃ k.succ (by simpa [F] using ⟨_, hk, am₃⟩) with ⟨n, hn₁, hn₂⟩
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer),
       the `clear_value F` was not required here. -/
       clear_value F

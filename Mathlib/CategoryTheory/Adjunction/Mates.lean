@@ -36,9 +36,9 @@ have left adjoints (for instance if the relevant categories are Cartesian closed
 natural transformation is the exponential comparison morphism: `H (A ^ -) ⟶ H A ^ H-`.
 Furthermore if `H` has a left adjoint `L`, this morphism is an isomorphism iff its mate
 `L (H A ⨯ -) ⟶ A ⨯ L-` is an isomorphism, see
-https://ncatlab.org/nlab/show/Frobenius+reciprocity#InCategoryTheory.
+{url}`https://ncatlab.org/nlab/show/Frobenius+reciprocity#InCategoryTheory`.
 This also relates to Grothendieck's yoga of six operations, though this is not spelled out in
-mathlib: https://ncatlab.org/nlab/show/six+operations.
+mathlib: {url}`https://ncatlab.org/nlab/show/six+operations`.
 -/
 
 @[expose] public section

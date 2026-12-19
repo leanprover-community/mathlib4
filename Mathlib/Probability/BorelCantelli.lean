@@ -22,7 +22,7 @@ filtration.
 
 * `ProbabilityTheory.measure_limsup_eq_one`: the second Borel-Cantelli lemma.
 
-**Note**: for the _first Borel-Cantelli lemma_, which holds in general measure spaces (not only
+*Note*: for the _first Borel-Cantelli lemma_, which holds in general measure spaces (not only
 in probability spaces), see `MeasureTheory.measure_limsup_atTop_eq_zero`.
 -/
 
@@ -64,7 +64,7 @@ theorem iIndepSet.condExp_indicator_filtrationOfSet_ae_eq (hsm : ∀ n, Measurab
 
 open Filter
 
-/-- **The second Borel-Cantelli lemma**: Given a sequence of independent sets `(sₙ)` such that
+/-- *The second Borel-Cantelli lemma*: Given a sequence of independent sets `(sₙ)` such that
 `∑ n, μ sₙ = ∞`, `limsup sₙ` has measure 1. -/
 theorem measure_limsup_eq_one {s : ℕ → Set Ω} (hsm : ∀ n, MeasurableSet (s n)) (hs : iIndepSet s μ)
     (hs' : (∑' n, μ (s n)) = ∞) : μ (limsup s atTop) = 1 := by

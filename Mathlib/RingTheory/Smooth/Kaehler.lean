@@ -28,8 +28,8 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
 ## References
 
-- https://stacks.math.columbia.edu/tag/00TH
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* {url}`https://stacks.math.columbia.edu/tag/00TH`
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section

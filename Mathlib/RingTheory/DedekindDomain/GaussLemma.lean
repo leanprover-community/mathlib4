@@ -51,7 +51,7 @@ theorem gaussNorm_lt_one_iff_contentIdeal_le :
     rw [mem_support_iff] at hn
     exact h _ <| p.coeff_mem_coeffs hn
 
-/-- **Gauss's Lemma:** given a polynomial `p` in `R[X]`, the content ideal of `p` is the whole ring
+/-- *Gauss's Lemma:* given a polynomial `p` in `R[X]`, the content ideal of `p` is the whole ring
 if and only if the `v`-adic Gauss norms of `p` are equal to 1 for all `v`. -/
 theorem contentIdeal_eq_top_iff_forall_gaussNorm_eq_one (hR : ¬IsField R) :
     p.contentIdeal = ⊤ ↔ ∀ v : HeightOneSpectrum R, p.gaussNorm (v.intAdicAbv hb) 1 = 1 := by

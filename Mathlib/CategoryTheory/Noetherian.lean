@@ -22,7 +22,7 @@ it is shown that any nonzero Artinian object has a simple subobject.
 
 ## TODO
 
-The Jordan-Hölder theorem, following https://stacks.math.columbia.edu/tag/0FCK.
+The Jordan-Hölder theorem, following {url}`https://stacks.math.columbia.edu/tag/0FCK`.
 -/
 
 public section

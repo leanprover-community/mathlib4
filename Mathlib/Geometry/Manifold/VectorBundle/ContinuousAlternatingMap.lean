@@ -21,7 +21,7 @@ a smooth result, in several versions.
 
 Note that, in positive characteristic, the result is true in finite dimension, but not in
 general for `n = ω`.
-See https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041`
 For now, we only implement the characteristic zero case as it is the most important.
 -/
 

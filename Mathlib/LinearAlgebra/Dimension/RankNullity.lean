@@ -78,7 +78,7 @@ theorem LinearMap.lift_rank_range_add_rank_ker (f : M →ₗ[R] M') :
   have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.lift_rank_eq, ← lift_add, rank_quotient_add_rank]
 
-/-- The **rank-nullity theorem** -/
+/-- The *rank-nullity theorem* -/
 theorem LinearMap.rank_range_add_rank_ker (f : M →ₗ[R] M₁) :
     Module.rank R (LinearMap.range f) + Module.rank R (LinearMap.ker f) = Module.rank R M := by
   have := fun p : Submodule R M => Classical.decEq (M ⧸ p)

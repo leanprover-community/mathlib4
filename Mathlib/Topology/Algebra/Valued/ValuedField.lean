@@ -328,7 +328,7 @@ lemma exists_coe_eq_v (x : hat K) : ∃ r : K, extensionValuation x = v r := by
   have h (a b : hv.v.ValueGroup₀) : ValueGroup₀.embedding a = ValueGroup₀.embedding b ↔ a = b := by
     rw [embedding_strictMono.injective.eq_iff]
   simp_rw [← hr, ← Valuation.restrict_def, h]
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
   goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
   the new canonicalizer; a minimization would help. The original proof was:

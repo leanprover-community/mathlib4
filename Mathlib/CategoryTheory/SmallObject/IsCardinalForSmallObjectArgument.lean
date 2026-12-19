@@ -53,7 +53,7 @@ pushouts of coproducts of morphisms in `I`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/small+object+argument
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section
@@ -156,7 +156,7 @@ def propArrow : MorphismProperty (Arrow C) := fun _ _ f ↦
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:

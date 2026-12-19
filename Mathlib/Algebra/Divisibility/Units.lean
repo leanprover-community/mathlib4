@@ -236,7 +236,7 @@ theorem IsRelPrime.mul_dvd_of_left_isPrimal (H : IsRelPrime x y) (H1 : x ∣ z) 
 
 /-! `IsRelPrime` enjoys desirable properties in a decomposition monoid.
 See Lemma 6.3 in _On properties of square-free elements in commutative cancellative monoids_,
-https://doi.org/10.1007/s00233-019-10022-3. -/
+{url}`https://doi.org/10.1007/s00233-019-10022-3`. -/
 
 variable [DecompositionMonoid α]
 

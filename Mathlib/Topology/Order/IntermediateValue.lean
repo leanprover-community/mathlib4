@@ -121,7 +121,7 @@ theorem IsPreconnected.intermediate_value₂_eventually₂ {s : Set X} (hs : IsP
       (he₁.comap _) (he₂.comap _)
   exact ⟨b, b.prop, h⟩
 
-/-- **Intermediate Value Theorem** for continuous functions on connected sets. -/
+/-- *Intermediate Value Theorem* for continuous functions on connected sets. -/
 theorem IsPreconnected.intermediate_value {s : Set X} (hs : IsPreconnected s) {a b : X} (ha : a ∈ s)
     (hb : b ∈ s) {f : X → Y} (hf : ContinuousOn f s) : Icc (f a) (f b) ⊆ f '' s := fun _x hx =>
   hs.intermediate_value₂ ha hb hf continuousOn_const hx.1 hx.2
@@ -173,11 +173,11 @@ theorem IsPreconnected.intermediate_value_Iii {s : Set X} (hs : IsPreconnected s
   hs.intermediate_value₂_eventually₂ hl₁ hl₂ hf continuousOn_const (ht₁.eventually_le_atBot y)
     (ht₂.eventually_ge_atTop y)
 
-/-- **Intermediate Value Theorem** for continuous functions on connected spaces. -/
+/-- *Intermediate Value Theorem* for continuous functions on connected spaces. -/
 theorem intermediate_value_univ [PreconnectedSpace X] (a b : X) {f : X → Y} (hf : Continuous f) :
     Icc (f a) (f b) ⊆ range f := fun _ hx => intermediate_value_univ₂ hf continuous_const hx.1 hx.2
 
-/-- **Intermediate Value Theorem** for continuous functions on connected spaces. -/
+/-- *Intermediate Value Theorem* for continuous functions on connected spaces. -/
 theorem mem_range_of_exists_le_of_exists_ge [PreconnectedSpace X] {c : Y} {f : X → Y}
     (hf : Continuous f) (h₁ : ∃ a, f a ≤ c) (h₂ : ∃ b, c ≤ f b) : c ∈ range f :=
   let ⟨a, ha⟩ := h₁; let ⟨b, hb⟩ := h₂; intermediate_value_univ a b hf ⟨ha, hb⟩
@@ -576,20 +576,20 @@ continuous on an interval.
 
 variable {Y : Type*} [LinearOrder Y] [TopologicalSpace Y] [OrderClosedTopology Y]
 
-/-- **Intermediate Value Theorem** for continuous functions on closed intervals, case
+/-- *Intermediate Value Theorem* for continuous functions on closed intervals, case
 `f a ≤ t ≤ f b`. -/
 @[wikidata Q245098]
 theorem intermediate_value_Icc {a b : X} (hab : a ≤ b) {f : X → Y} (hf : ContinuousOn f (Icc a b)) :
     Icc (f a) (f b) ⊆ f '' Icc a b :=
   isPreconnected_Icc.intermediate_value (left_mem_Icc.2 hab) (right_mem_Icc.2 hab) hf
 
-/-- **Intermediate Value Theorem** for continuous functions on closed intervals, case
+/-- *Intermediate Value Theorem* for continuous functions on closed intervals, case
 `f a ≥ t ≥ f b`. -/
 theorem intermediate_value_Icc' {a b : X} (hab : a ≤ b) {f : X → Y}
     (hf : ContinuousOn f (Icc a b)) : Icc (f b) (f a) ⊆ f '' Icc a b :=
   isPreconnected_Icc.intermediate_value (right_mem_Icc.2 hab) (left_mem_Icc.2 hab) hf
 
-/-- **Intermediate Value Theorem** for continuous functions on closed intervals, unordered case. -/
+/-- *Intermediate Value Theorem* for continuous functions on closed intervals, unordered case. -/
 theorem intermediate_value_uIcc {a b : X} {f : X → Y} (hf : ContinuousOn f [[a, b]]) :
     [[f a, f b]] ⊆ f '' uIcc a b := by
   cases le_total (f a) (f b) <;> simp [*, isPreconnected_uIcc.intermediate_value]
@@ -727,13 +727,13 @@ theorem intermediate_value_Iio' {a : X} {f : X → Y} (hf : ContinuousOn f (Iic 
   have := intermediate_value_Iic' hf hbot (mem_Ici_of_Ioi hy)
   grind
 
-/-- **Intermediate value theorem**: if `f` is continuous on an order-connected set `s` and `a`,
+/-- *Intermediate value theorem*: if `f` is continuous on an order-connected set `s` and `a`,
 `b` are two points of this set, then `f` sends `s` to a superset of `Icc (f a) (f b)`. -/
 theorem ContinuousOn.surjOn_Icc {s : Set X} [hs : OrdConnected s] {f : X → Y}
     (hf : ContinuousOn f s) {a b : X} (ha : a ∈ s) (hb : b ∈ s) : SurjOn f s (Icc (f a) (f b)) :=
   hs.isPreconnected.intermediate_value ha hb hf
 
-/-- **Intermediate value theorem**: if `f` is continuous on an order-connected set `s` and `a`,
+/-- *Intermediate value theorem*: if `f` is continuous on an order-connected set `s` and `a`,
 `b` are two points of this set, then `f` sends `s` to a superset of `[f a, f b]`. -/
 theorem ContinuousOn.surjOn_uIcc {s : Set X} [hs : OrdConnected s] {f : X → Y}
     (hf : ContinuousOn f s) {a b : X} (ha : a ∈ s) (hb : b ∈ s) :

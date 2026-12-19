@@ -33,7 +33,7 @@ separated morphisms and unramified morphisms, respectively.
 
 ## References
 
-https://stacks.math.columbia.edu/tag/0CY0
+{url}`https://stacks.math.columbia.edu/tag/0CY0`
 -/
 
 @[expose] public section

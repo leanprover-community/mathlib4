@@ -68,7 +68,7 @@ lemma sum_ne_zero_of_pairwise_sameRay (hp : (s : Set ι).Pairwise (SameRay ℝ o
   rw [← norm_pos_iff, norm_sum_eq_of_pairwise_sameRay hp]
   exact (norm_pos_iff.2 hvi).trans_le (single_le_sum (fun j _ ↦ norm_nonneg (v j)) hi)
 
-/-- **Triangle equality** for a finite sum: the norm of the sum equals the sum of the norms
+/-- *Triangle equality* for a finite sum: the norm of the sum equals the sum of the norms
 exactly when the summands pairwise lie on a common closed ray. -/
 theorem norm_sum_eq_iff_pairwise_sameRay :
     ‖∑ i ∈ s, v i‖ = ∑ i ∈ s, ‖v i‖ ↔ (s : Set ι).Pairwise (SameRay ℝ on v) := by
@@ -86,7 +86,7 @@ lemma normalize_eq_of_pairwise_sameRay (hp : (s : Set ι).Pairwise (SameRay ℝ 
     NormedSpace.normalize (v i) = NormedSpace.normalize (∑ j ∈ s, v j) :=
   (sameRay_sum_right_of_pairwise hp hi).normalize_eq hvi (sum_ne_zero_of_pairwise_sameRay hp hi hvi)
 
-/-- **Triangle equality**: the norm of a finite sum equals the sum of the norms exactly when every
+/-- *Triangle equality*: the norm of a finite sum equals the sum of the norms exactly when every
 summand is a nonnegative real multiple of a single vector. -/
 theorem norm_sum_eq_iff_exists_smul :
     ‖∑ i ∈ s, v i‖ = ∑ i ∈ s, ‖v i‖ ↔ ∃ c : E, ∀ i ∈ s, v i = ‖v i‖ • c := by

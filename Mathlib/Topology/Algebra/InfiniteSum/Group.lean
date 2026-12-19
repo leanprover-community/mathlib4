@@ -197,9 +197,9 @@ section IsUniformGroup
 
 variable [UniformSpace α]
 
-/-- The **Cauchy criterion** for infinite products, also known as the **Cauchy convergence test** -/
-@[to_additive /-- The **Cauchy criterion** for infinite sums, also known as the
-**Cauchy convergence test** -/]
+/-- The *Cauchy criterion* for infinite products, also known as the *Cauchy convergence test* -/
+@[to_additive /-- The *Cauchy criterion* for infinite sums, also known as the
+*Cauchy convergence test* -/]
 theorem multipliable_iff_cauchySeq_finset [CommMonoid α] [CompleteSpace α] {f : β → α} :
     Multipliable f ↔ CauchySeq fun s : Finset β ↦ ∏ b ∈ s, f b :=
   cauchy_map_iff_exists_tendsto.symm

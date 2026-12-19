@@ -607,7 +607,7 @@ section Woodbury
 variable [Fintype m] [DecidableEq m]
 variable (A : Matrix n n α) (U : Matrix n m α) (C : Matrix m m α) (V : Matrix m n α)
 
-/-- The **Woodbury Identity** (`⁻¹` version).
+/-- The *Woodbury Identity* (`⁻¹` version).
 
 See `add_mul_mul_inv_eq_sub'` for the binomial inverse theorem. -/
 theorem add_mul_mul_inv_eq_sub (hA : IsUnit A) (hC : IsUnit C) (hAC : IsUnit (C⁻¹ + V * A⁻¹ * U)) :
@@ -620,7 +620,7 @@ theorem add_mul_mul_inv_eq_sub (hA : IsUnit A) (hC : IsUnit C) (hAC : IsUnit (C�
   simp only [← invOf_eq_nonsing_inv]
   apply invOf_add_mul_mul
 
-/-- The **binomial inverse theorem** (variant of the Woodbury identity). -/
+/-- The *binomial inverse theorem* (variant of the Woodbury identity). -/
 theorem add_mul_mul_inv_eq_sub' (hA : IsUnit A) (h : IsUnit (C + C * V * A⁻¹ * U * C)) :
     (A + U * C * V)⁻¹ = A⁻¹ - A⁻¹ * U * C * (C + C * V * A⁻¹ * U * C)⁻¹ * C * V * A⁻¹ := by
   obtain ⟨_⟩ := hA.nonempty_invertible
@@ -660,14 +660,14 @@ theorem list_prod_inv_reverse : ∀ l : List (Matrix n n α), l.prod⁻¹ = (l.r
     rw [List.reverse_cons', List.map_concat, List.prod_concat, List.prod_cons,
       mul_inv_rev, list_prod_inv_reverse Xs]
 
-/-- One form of **Cramer's rule**. See `Matrix.mulVec_cramer` for a stronger form. -/
+/-- One form of *Cramer's rule*. See `Matrix.mulVec_cramer` for a stronger form. -/
 @[simp]
 theorem det_smul_inv_mulVec_eq_cramer (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
     A.det • A⁻¹ *ᵥ b = cramer A b := by
   rw [cramer_eq_adjugate_mulVec, A.nonsing_inv_apply h, ← smul_mulVec, smul_smul,
     h.mul_val_inv, one_smul]
 
-/-- One form of **Cramer's rule**. See `Matrix.mulVec_cramer` for a stronger form. -/
+/-- One form of *Cramer's rule*. See `Matrix.mulVec_cramer` for a stronger form. -/
 @[simp]
 theorem det_smul_inv_vecMul_eq_cramer_transpose (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
     A.det • b ᵥ* A⁻¹ = cramer Aᵀ b := by

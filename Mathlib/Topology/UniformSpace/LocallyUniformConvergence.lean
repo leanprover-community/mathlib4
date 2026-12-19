@@ -15,7 +15,7 @@ with respect to a filter `p`, spelled `TendstoLocallyUniformly F f p`, if for an
 entourage of the diagonal `u`, there is a neighbourhood `v` of `x` such that `p`-eventually we have
 `(f y, Fₙ y) ∈ u` for all `y ∈ v`.
 
-It is important to note that this definition is somewhat non-standard; it is **not** in general
+It is important to note that this definition is somewhat non-standard; it is *not* in general
 equivalent to "every point has a neighborhood on which the convergence is uniform", which is the
 definition more commonly encountered in the literature. The reason is that in our definition the
 neighborhood `v` of `x` can depend on the entourage `u`; so our condition is _a priori_ weaker than
@@ -252,7 +252,7 @@ theorem TendstoLocallyUniformly.piProd [UniformSpace Z] {G : ι → X → Z} {g 
 /-- If every `x ∈ s` has a neighbourhood within `s` on which `F i` tends uniformly to `f`, then
 `F i` tends locally uniformly on `s` to `f`.
 
-Note this is **not** a tautology, since our definition of `TendstoLocallyUniformlyOn` is slightly
+Note this is *not* a tautology, since our definition of `TendstoLocallyUniformlyOn` is slightly
 more general (although the conditions are equivalent if `Y` is locally compact and `s` is open,
 see `tendstoLocallyUniformlyOn_tfae`). -/
 lemma tendstoLocallyUniformlyOn_of_forall_exists_nhds

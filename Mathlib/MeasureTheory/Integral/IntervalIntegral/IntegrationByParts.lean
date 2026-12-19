@@ -91,7 +91,7 @@ theorem integral_deriv_mul_eq_sub
   integral_deriv_mul_eq_sub_of_hasDerivWithinAt
     (fun x hx ↦ hu x hx |>.hasDerivWithinAt) (fun x hx ↦ hv x hx |>.hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts**. For improper integrals, see
+/-- *Integration by parts*. For improper integrals, see
 `MeasureTheory.integral_mul_deriv_eq_deriv_mul`,
 `MeasureTheory.integral_Ioi_mul_deriv_eq_deriv_mul`,
 and `MeasureTheory.integral_Iic_mul_deriv_eq_deriv_mul`. -/
@@ -106,7 +106,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right
   · exact (hu'.mul_continuousOn hv).add (hv'.continuousOn_mul hu)
   · exact hu'.mul_continuousOn hv
 
-/-- **Integration by parts**. Special case of `integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
+/-- *Integration by parts*. Special case of `integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a two-sided derivative in the interior of the interval. -/
 theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
     (hu : ContinuousOn u [[a, b]]) (hv : ContinuousOn v [[a, b]])
@@ -117,7 +117,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
   integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right hu hv
         (fun x hx ↦ (huu' x hx).hasDerivWithinAt) (fun x hx ↦ (hvv' x hx).hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts**. Special case of
+/-- *Integration by parts*. Special case of
 `intervalIntegrable.integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a one-sided derivative at the endpoints. -/
 theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt
@@ -132,7 +132,7 @@ theorem integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt
     (fun x hx ↦ hv x (mem_Icc_of_Ioo hx) |>.hasDerivAt (Icc_mem_nhds hx.1 hx.2))
     hu' hv'
 
-/-- **Integration by parts**. Special case of
+/-- *Integration by parts*. Special case of
 `intervalIntegrable.integral_mul_deriv_eq_deriv_mul_of_hasDeriv_right`
 where the functions have a derivative also at the endpoints.
 For improper integrals, see
@@ -168,7 +168,7 @@ theorem integral_deriv_smul_eq_sub_of_hasDeriv_right (hu : ContinuousOn u [[a, b
   apply integral_eq_sub_of_hasDeriv_right (hu.smul hv) fun x hx ↦ (huu' x hx).smul (hvv' x hx)
   exact (hv'.continuousOn_smul hu).add (hu'.smul_continuousOn hv)
 
-/-- **Integration by parts** (vector-valued). -/
+/-- *Integration by parts* (vector-valued). -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right
     (hu : ContinuousOn u [[a, b]]) (hv : ContinuousOn v [[a, b]])
     (huu' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivWithinAt u (u' x) (Ioi x) x)
@@ -180,7 +180,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right
   · exact (hu'.smul_continuousOn hv).add (hv'.continuousOn_smul hu)
   · exact hu'.smul_continuousOn hv
 
-/-- **Integration by parts** (vector-valued).
+/-- *Integration by parts* (vector-valued).
 Special case of `integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a two-sided derivative in the interior of the interval. -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivAt
@@ -192,7 +192,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivAt
   integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right hu hv
         (fun x hx ↦ (huu' x hx).hasDerivWithinAt) (fun x hx ↦ (hvv' x hx).hasDerivWithinAt) hu' hv'
 
-/-- **Integration by parts** (vector-valued). Special case of
+/-- *Integration by parts* (vector-valued). Special case of
 `intervalIntegrable.integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a one-sided derivative at the endpoints. -/
 theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivWithinAt
@@ -207,7 +207,7 @@ theorem integral_smul_deriv_eq_deriv_smul_of_hasDerivWithinAt
     (fun x hx ↦ hv x (mem_Icc_of_Ioo hx) |>.hasDerivAt (Icc_mem_nhds hx.1 hx.2))
     hu' hv'
 
-/-- **Integration by parts** (vector-valued). Special case of
+/-- *Integration by parts* (vector-valued). Special case of
 `intervalIntegrable.integral_smul_deriv_eq_deriv_smul_of_hasDeriv_right`
 where the functions have a derivative also at the endpoints. -/
 theorem integral_smul_deriv_eq_deriv_smul

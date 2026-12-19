@@ -79,7 +79,7 @@ theorem integrableOn_rpow_mul_exp_neg_mul_rpow {p s b : ℝ} (hs : -1 < s) (hp :
     refine this.congr_fun (fun _ hx => ?_) measurableSet_Ioi
     #adaptation_note /-- 2026-05-17(kmill) added `dsimp only` because a slightly different
     instantiation order leads to a term with a beta redex.
-    https://github.com/leanprover/lean4/pull/13762
+    {url}`https://github.com/leanprover/lean4/pull/13762`
     This will be removed once app elaboration itself does beta reduction. -/
     dsimp only
     rw [← mul_assoc, mul_rpow, mul_rpow, ← rpow_mul (z := p), neg_mul, neg_mul, inv_mul_cancel₀,

@@ -643,7 +643,7 @@ end FundamentalDomainMeasure
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
-delicate question which was recently addressed by Misha Kapovich: https://arxiv.org/abs/2301.05325
+delicate question which was recently addressed by Misha Kapovich: {url}`https://arxiv.org/abs/2301.05325`
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
 -/

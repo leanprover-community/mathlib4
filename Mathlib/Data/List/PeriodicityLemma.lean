@@ -33,9 +33,10 @@ namespace List
 /--
 `HasPeriod w p`, means that the list `w` has the period `p`,
 which can be seen in two equivalent ways:
-· The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
+* The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
   with offset `p`.
-· The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+* The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+
 The definition is given in terms of the self-overlap.
 -/
 def HasPeriod (w : List α) (p : ℕ) : Prop := w <+: take p w ++ w
@@ -176,7 +177,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
   grind
 
-/-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
+/-- The *Periodicity Lemma*, also known as the *Fine and Wilf theorem*, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
 then it has a period `gcd p q`.
 The proof is similar to the Euclidean algorithm for computing `gcd`.
