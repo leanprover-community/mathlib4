@@ -5,7 +5,7 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public import Batteries.Tactic.PermuteGoals
+public meta import Batteries.Tactic.PermuteGoals
 public import Mathlib.Tactic.Push
 
 /-!

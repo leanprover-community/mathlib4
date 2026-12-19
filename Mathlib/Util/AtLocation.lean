@@ -8,7 +8,6 @@ module
 public meta import Lean.Elab.Tactic.Location
 public meta import Lean.Meta.Tactic.Simp.Main
 
-import Lean.Elab.Tactic.Location
 import Mathlib.Init
 
 /-!
