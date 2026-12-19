@@ -16,9 +16,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schwartz space
 

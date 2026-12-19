@@ -13,9 +13,6 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # More operations on fractional ideals
 

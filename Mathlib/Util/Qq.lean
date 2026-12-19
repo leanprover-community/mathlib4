@@ -11,9 +11,6 @@ public import Qq
 import Mathlib.Init
 import Qq.Typ
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extra `Qq` helpers
 

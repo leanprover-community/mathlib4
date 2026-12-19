@@ -11,9 +11,6 @@ public meta import Mathlib.Lean.Expr.Rat
 public meta import Mathlib.Util.Qq
 public import Mathlib.Tactic.NormNum.Result
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` core functionality
 
