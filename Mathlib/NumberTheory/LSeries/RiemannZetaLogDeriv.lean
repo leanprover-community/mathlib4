@@ -25,7 +25,7 @@ relating `ζ'/ζ (s)` and `ζ'/ζ (1 - s)`, involving the digamma function `ψ` 
 open scoped Real
 open Complex Filter Topology
 
-/-- **The functional equation for the Riemann zeta function, in logarithmic-derivative form.**
+/-- *The functional equation for the Riemann zeta function, in logarithmic-derivative form.*
 For `s` not an integer with `riemannZeta s ≠ 0`,
 `ζ'/ζ (s) = -ζ'/ζ (1 - s) + log (2 π) - ψ s + (π / 2) * tan (π s / 2)`, where `ψ` is the digamma
 function. -/

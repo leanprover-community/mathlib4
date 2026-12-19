@@ -20,7 +20,7 @@ This file defines the lattice-like structures on graphs.
 
 Intersections are defined here as the maximal mutual subgraph of the given graphs.
 This has the effect of, when taking the intersection of non-compatible graphs,
-**any non-compatible edges are removed**.
+*any non-compatible edges are removed*.
 
 ## TODO
 

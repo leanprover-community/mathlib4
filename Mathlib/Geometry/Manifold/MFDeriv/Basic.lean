@@ -1152,7 +1152,7 @@ theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
   apply A.congr_of_eventuallyEq (writtenInExtChartAt_comp hf.1)
   simp only [mfld_simps]
 
-/-- The **chain rule for manifolds**. -/
+/-- The *chain rule for manifolds*. -/
 theorem HasMFDerivAt.comp (hg : HasMFDerivAt% g (f x) g') (hf : HasMFDerivAt% f x f') :
     HasMFDerivAt% (g ∘ f) x (g'.comp f') := by
   rw [← hasMFDerivWithinAt_univ] at *

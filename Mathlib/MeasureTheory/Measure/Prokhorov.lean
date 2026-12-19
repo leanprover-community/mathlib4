@@ -353,7 +353,7 @@ lemma MeasureTheory.FiniteMeasure.apply_le_of_tendsto_of_isOpen [NormalSpace E]
   _ = ρ a s := by simp [integral_indicator hs.measurableSet]
   _ ≤ c := mod_cast ha
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending
 to zero, the finite measures of mass at most `C` giving mass at most `uₙ` to the complement of `Kₙ`
 form a compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
@@ -504,7 +504,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 alias isCompact_setOf_finiteMeasure_mass_le_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_le_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the finite measures of mass `C` giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -522,7 +522,7 @@ lemma isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le {u : ℕ → 
 alias isCompact_setOf_finiteMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_finiteMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
+/-- *Prokhorov theorem*: Given a sequence of compact sets `Kₙ` and a sequence `uₙ` tending to
 zero, the probability measures giving mass at most `uₙ` to the complement of `Kₙ` form a
 compact set. -/
 lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ → ℝ≥0}
@@ -548,7 +548,7 @@ lemma isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le {u : ℕ
 alias isCompact_setOf_probabilityMeasure_mass_eq_compl_isCompact_le :=
   isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
 
-/-- **Prokhorov theorem**: the closure of a tight set of probability measures is compact.
+/-- *Prokhorov theorem*: the closure of a tight set of probability measures is compact.
 We only require the space to be T2. -/
 lemma isCompact_closure_of_isTightMeasureSet {S : Set (ProbabilityMeasure E)}
     (hS : IsTightMeasureSet {((μ : ProbabilityMeasure E) : Measure E) | μ ∈ S}) :

@@ -11,10 +11,10 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 # Proper maps between topological spaces
 
 This file develops the basic theory of proper maps between topological spaces. A map `f : X → Y`
-between two topological spaces is said to be **proper** if it is continuous and satisfies
+between two topological spaces is said to be *proper* if it is continuous and satisfies
 the following equivalent conditions:
 1. `f` is closed and has compact fibers.
-2. `f` is **universally closed**, in the sense that for any topological space `Z`, the map
+2. `f` is *universally closed*, in the sense that for any topological space `Z`, the map
   `Prod.map f id : X × Z → Y × Z` is closed.
 3. For any `ℱ : Filter X`, all cluster points of `map f ℱ` are images by `f` of some cluster point
   of `ℱ`.
@@ -35,7 +35,7 @@ other variations.
 In algebraic geometry, it is common to also ask that proper maps are _separated_, in the sense of
 [Stacks: definition OCY1](https://stacks.math.columbia.edu/tag/0CY1). We don't follow this
 convention because it is unclear whether it would give the right notion in all cases, and in
-particular for the theory of proper group actions. That means that our terminology does **NOT**
+particular for the theory of proper group actions. That means that our terminology does *NOT*
 align with that of [Stacks: Characterizing proper maps](https://stacks.math.columbia.edu/tag/005M),
 instead our definition of `IsProperMap` coincides with what they call "Bourbaki-proper".
 
@@ -45,7 +45,7 @@ as usual. In particular, their arguments rely heavily on restriction of closed m
 In contrast, the filter-based proofs work really well thanks to the existing API.
 
 In fact, the filter proofs work so well that I thought this would be a great pedagogical resource
-about how we use filters. For that reason, **all interesting proofs in this file are commented**,
+about how we use filters. For that reason, *all interesting proofs in this file are commented*,
 so don't hesitate to have a look!
 
 ## TODO
@@ -70,7 +70,7 @@ open Prod (fst snd)
 variable {X Y Z W ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TopologicalSpace W] {f : X → Y} {g : Y → Z}
 
-/-- A map `f : X → Y` between two topological spaces is said to be **proper** if it is continuous
+/-- A map `f : X → Y` between two topological spaces is said to be *proper* if it is continuous
 and, for all `ℱ : Filter X`, any cluster point of `map f ℱ` is the image by `f` of a cluster point
 of `ℱ`. -/
 @[mk_iff isProperMap_iff_clusterPt, fun_prop]
@@ -338,7 +338,7 @@ theorem isClosedMap_snd_of_compactSpace [CompactSpace X] :
     IsClosedMap (Prod.snd : X × Y → Y) :=
   isProperMap_snd_of_compactSpace.isClosedMap
 
-/-- A proper map `f : X → Y` is **universally closed**: for any topological space `Z`, the map
+/-- A proper map `f : X → Y` is *universally closed*: for any topological space `Z`, the map
 `Prod.map f id : X × Z → Y × Z` is closed. We will prove in `isProperMap_iff_universally_closed`
 that proper maps are exactly continuous maps which have this property, but this result should be
 easier to use because it allows `Z` to live in any universe. -/

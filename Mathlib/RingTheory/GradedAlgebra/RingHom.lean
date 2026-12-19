@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 This file defines bundled homomorphisms of graded (semi)rings. We use the same structure
 `GradedRingHom 𝒜 ℬ`, a.k.a. `𝒜 →+*ᵍ ℬ`, for both types of homomorphisms.
 
-We do **not** define a separate class of graded ring homomorphisms; instead, we use
+We do *not* define a separate class of graded ring homomorphisms; instead, we use
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]`.
 
 ## Main definitions

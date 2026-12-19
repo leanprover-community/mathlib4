@@ -35,10 +35,10 @@ properties.
 * `mahlerMeasure_eq_leadingCoeff_mul_prod_roots`: the Mahler measure of a polynomial is the absolute
   value of its leading coefficient times the product of the absolute values of its roots lying
   outside the unit disk.
-* `mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: **Landau's inequality** — the Mahler measure is
+* `mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: *Landau's inequality* — the Mahler measure is
   at most the ℓ² norm of the coefficient vector.
-* `norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure`: **Mignotte's coefficient
-  bound** — if `f = g * h` with `M(h) ≥ 1`, then `‖g.coeff n‖ ≤ C(deg g, n) · M(f)`.
+* `norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure`: *Mignotte's coefficient
+  bound* — if `f = g * h` with `M(h) ≥ 1`, then `‖g.coeff n‖ ≤ C(deg g, n) · M(f)`.
 -/
 
 @[expose] public section
@@ -293,7 +293,7 @@ theorem mahlerMeasure_le_sum_norm_coeff (p : ℂ[X]) : p.mahlerMeasure ≤ p.sum
     simp
 
 open MeasureTheory Set in
-/-- **Landau's inequality**: the Mahler measure of a polynomial is at most the ℓ² norm
+/-- *Landau's inequality*: the Mahler measure of a polynomial is at most the ℓ² norm
 of its coefficient vector, `√(∑ ‖coeff i‖²)`.
 
 This is the classical inequality due to Landau (1905). Combined with the multiplicativity of the
@@ -423,7 +423,7 @@ theorem supNorm_le_choose_natDegree_div_two_mul_mahlerMeasure (p : Polynomial �
 ### The Mignotte bound
 -/
 
-/-- **Mignotte's coefficient bound**: if `f = g * h` and `h` has Mahler measure at least 1
+/-- *Mignotte's coefficient bound*: if `f = g * h` and `h` has Mahler measure at least 1
 (which holds in particular when `h` has integer coefficients with nonzero leading coefficient),
 then the coefficients of `g` are bounded by a binomial coefficient times the Mahler measure
 of `g * h`.

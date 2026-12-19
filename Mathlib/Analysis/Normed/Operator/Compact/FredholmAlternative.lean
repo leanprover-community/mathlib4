@@ -158,7 +158,7 @@ private theorem exists_seq {S : End 𝕜 X} (hS_not_surj : ¬ (S : X → X).Surj
 variable [CompleteSpace X]
 
 /--
-The **Fredholm alternative** for compact operators: if `T` is a compact operator and `μ ≠ 0`,
+The *Fredholm alternative* for compact operators: if `T` is a compact operator and `μ ≠ 0`,
 then either `μ` is an eigenvalue of `T`, or `μ` is in the resolvent set of `T`.
 See also `hasEigenvalue_iff_mem_spectrum`, which says that the nonzero eigenvalues of a compact
 operator are exactly the nonzero points in the spectrum of the operator.

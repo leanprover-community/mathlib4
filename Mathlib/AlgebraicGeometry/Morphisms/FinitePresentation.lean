@@ -108,7 +108,7 @@ instance {X Y : Scheme.{u}} (f : X ⟶ Y) [hf : LocallyOfFinitePresentation f] :
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- **Chevalley's Theorem**: The image of a locally constructible set under a
+/-- *Chevalley's Theorem*: The image of a locally constructible set under a
 morphism of finite presentation is locally constructible. -/
 @[stacks 054K]
 -- `nonrec` is needed for `wlog`
@@ -153,7 +153,7 @@ nonrec lemma Scheme.Hom.isLocallyConstructible_image (f : X ⟶ Y)
   rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)] at hf
   exact (PrimeSpectrum.isConstructible_comap_image hf hs.isConstructible).isLocallyConstructible
 
-/-- **Chevalley's Theorem**: The image of a constructible set under a
+/-- *Chevalley's Theorem*: The image of a constructible set under a
 morphism of finite presentation into a qcqs scheme is constructible. -/
 @[stacks 054J]
 lemma Scheme.Hom.isConstructible_image (f : X ⟶ Y)

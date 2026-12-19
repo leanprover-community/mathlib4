@@ -10,7 +10,7 @@ public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Def
 /-!
 # Gaussian processes
 
-In this file we define a **Gaussian process** as a stochastic process whose finite dimensional
+In this file we define a *Gaussian process* as a stochastic process whose finite dimensional
 distributions are Gaussian.
 
 ## Main definition

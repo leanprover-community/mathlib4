@@ -96,7 +96,7 @@ theorem measure_biUnion_eq_iSup {t : Set ι} (ht : t.Countable)
   have := ht.to_subtype
   rw [biUnion_eq_iUnion, hd.directed_val.measure_iUnion, ← iSup_subtype'']
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a directed downwards countable family of measurable sets
 is the infimum of the measures. -/
 theorem _root_.Directed.measure_iInter [Countable ι]
@@ -116,7 +116,7 @@ theorem _root_.Directed.measure_iInter [Countable ι]
     gcongr
   · exact hd.mono_comp _ fun _ _ => sdiff_subset_sdiff_right
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a monotone family of measurable sets
 indexed by a type with countably generated `atBot` filter
 is equal to the infimum of the measures. -/
@@ -159,7 +159,7 @@ theorem measure_iInter_of_ae_monotone [Preorder ι] [IsCodirectedOrder ι]
   nth_rw 1 [← iInter_inter, ← inter_univ (⋂ i, s i)]
   exact ae_eq_set_inter (by rfl) (ae_eq_univ.2 hs).symm
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of an antitone family of measurable sets
 indexed by a type with countably generated `atTop` filter
 is equal to the infimum of the measures. -/

@@ -74,7 +74,7 @@ theorem gramSchmidt_bot {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [O
 @[simp]
 theorem gramSchmidt_zero (n : ι) : gramSchmidt 𝕜 (0 : ι → E) n = 0 := by rw [gramSchmidt_def]; simp
 
-/-- **Gram-Schmidt Orthogonalisation**:
+/-- *Gram-Schmidt Orthogonalisation*:
 `gramSchmidt` produces an orthogonal system of vectors. -/
 theorem gramSchmidt_orthogonal (f : ι → E) {a b : ι} (h₀ : a ≠ b) :
     ⟪gramSchmidt 𝕜 f a, gramSchmidt 𝕜 f b⟫ = 0 := by
@@ -252,7 +252,7 @@ theorem gramSchmidtNormed_unit_length' {f : ι → E} {n : ι} (hn : gramSchmidt
   rw [norm_smul_inv_norm]
   simpa using hn
 
-/-- **Gram-Schmidt Orthonormalization**:
+/-- *Gram-Schmidt Orthonormalization*:
 `gramSchmidtNormed` applied to a linearly independent set of vectors produces an orthonormal
 system of vectors. -/
 theorem gramSchmidtNormed_orthonormal {f : ι → E} (h₀ : LinearIndependent 𝕜 f) :
@@ -266,7 +266,7 @@ theorem gramSchmidtNormed_orthonormal {f : ι → E} (h₀ : LinearIndependent �
     repeat' right
     exact gramSchmidt_orthogonal 𝕜 f hij
 
-/-- **Gram-Schmidt Orthonormalization**:
+/-- *Gram-Schmidt Orthonormalization*:
 `gramSchmidtNormed` produces an orthonormal system of vectors after removing the vectors which
 become zero in the process. -/
 theorem gramSchmidtNormed_orthonormal' (f : ι → E) :

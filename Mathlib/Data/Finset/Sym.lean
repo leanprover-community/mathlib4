@@ -122,7 +122,7 @@ protected alias ⟨_, Nonempty.sym2⟩ := sym2_nonempty
 @[simp]
 theorem sym2_singleton (a : α) : ({a} : Finset α).sym2 = {Sym2.diag a} := rfl
 
-/-- Finset **stars and bars** for the case `n = 2`. -/
+/-- Finset *stars and bars* for the case `n = 2`. -/
 theorem card_sym2 (s : Finset α) : s.sym2.card = Nat.choose (s.card + 1) 2 := by
   rw [card_def, sym2_val, Multiset.card_sym2, ← card_def]
 

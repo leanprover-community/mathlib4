@@ -16,7 +16,7 @@ For two simple graphs `G` and `H`, a _copy_ of `G` in `H` is a (not necessarily 
 `H` isomorphic to `G`.
 
 If there exists a copy of `G` in `H`, we say that `H` _contains_ `G`. This is equivalent to saying
-that there is an injective graph homomorphism `G → H` between them (this is **not** the same as a
+that there is an injective graph homomorphism `G → H` between them (this is *not* the same as a
 graph embedding, as we do not require the subgraph to be induced).
 
 If there exists an induced copy of `G` in `H`, we say that `H` _inducingly contains_ `G`. This is

@@ -356,7 +356,7 @@ lemma UpperHemicontinuous.isClosed_domain (hf : UpperHemicontinuous f) :
 
 /-! ## Sequential characterizations -/
 
-/-- **Sequential characterization of upper hemicontinuity**:
+/-- *Sequential characterization of upper hemicontinuity*:
 A set-valued function `f : X → Set Y` is upper hemicontinuous at `x₀ : X` if for every pair
 of sequences `x : ℕ → X` and `y : ℕ → Y` such that `x` tends to `x₀` and `y n ∈ f (x n)` and
 `y` tends to `y₀ : Y`, then `y₀ ∈ f x₀`. This requires that there is some (sequentially) compact
@@ -378,7 +378,7 @@ lemma UpperHemicontinuousAt.of_sequences {x₀ : X} [(𝓝 x₀).IsCountablyGene
   specialize h (x ∘ φ) (hx.comp hφ.tendsto_atTop) (y ∘ φ) (fun n ↦ (hy _).1) _ hyφ
   exact ⟨y₀, h, ht.closure_eq ▸ mem_closure_of_tendsto hyφ <| .of_forall fun n ↦ (hy _).2⟩
 
-/-- **Sequential characterization of upper hemicontinuity**:
+/-- *Sequential characterization of upper hemicontinuity*:
 If `Y` is a regular space and `f : X → Set Y` is upper hemicontinuous at `x₀` and `f x₀` is
 closed, then for any sequences `x` and `y` (in `X` and `Y`, respectively) tending to `x₀` and `y₀`,
 respectively, if `y n ∈ f (x n)` frequently, then `y₀ ∈ f x₀`.
@@ -400,7 +400,7 @@ lemma UpperHemicontinuousAt.mem_of_tendsto {ι : Type*} [RegularSpace Y] {x₀ :
   simp only [← subset_interior_iff_mem_nhdsSet, preimage_ofPred_eq, mem_ofPred_eq] at hn
   exact interior_subset <| hn hyn
 
-/-- **Sequential characterization of lower hemicontinuity**:
+/-- *Sequential characterization of lower hemicontinuity*:
 A set-valued function `f : X → Set Y` is lower hemicontinuous at `x₀ : X` if for every sequence
 `x : ℕ → X` tending to `x₀` and every `y₀ ∈ f x₀`, there exists a sequence `y : ℕ → Y` with
 `y n ∈ f (x n)` for all `n` that tends to `y₀`. -/
@@ -417,7 +417,7 @@ lemma LowerHemicontinuousAt.of_sequences {x₀ : X} [(𝓝 x₀).IsCountablyGene
   obtain ⟨n, hn⟩ := (hy_lim.eventually (hU.mem_nhds hy₀U)).exists
   exact hxU n ⟨y n, hy_mem n, hn⟩
 
-/-- **Sequential characterization of lower hemicontinuity**:
+/-- *Sequential characterization of lower hemicontinuity*:
 If `f : X → Set Y` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated, and
 `x : ℕ → X` tends to `x₀`, then there is a companion sequence `y : ℕ → Y` that tends to `y₀` with
 `y n ∈ f (x n)` for all sufficiently large `n`.
@@ -446,7 +446,7 @@ lemma LowerHemicontinuousAt.exists_seq_tendsto {x₀ : X} (hf : LowerHemicontinu
   filter_upwards [hev k, eventually_ge_atTop k] with n hk hkn
   exact hUbasis.antitone (Nat.le_findGreatest hkn hk) (hy n (key n k hkn hk)).2
 
-/-- **Lower hemicontinuity along a countably generated filter** (subsequence form):
+/-- *Lower hemicontinuity along a countably generated filter* (subsequence form):
 if `f : X → Set Y` is lower hemicontinuous at `x₀`, `y₀ ∈ f x₀`, `𝓝 y₀` is countably generated and
 `x : ι → X` tends to `x₀` along a nontrivial countably generated filter `l`, then some sequence
 `u : ℕ → ι` converging to `l` admits a companion `y : ℕ → Y` tending to `y₀` with

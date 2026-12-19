@@ -96,22 +96,22 @@ theorem dist_mulIndicator (s t : Set α) (f : α → E) (x : α) :
   simp only [Set.mulIndicator, mul_ite, mul_one]
   split_ifs <;> simp
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add_le /-- *Triangle inequality* for the norm. -/]
 theorem norm_mul_le' (a b : E) : ‖a * b‖ ≤ ‖a‖ + ‖b‖ := by
   simpa [dist_eq_norm_inv_mul] using dist_triangle a⁻¹ 1 b
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add_le_of_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add_le_of_le /-- *Triangle inequality* for the norm. -/]
 theorem norm_mul_le_of_le' (h₁ : ‖a₁‖ ≤ r₁) (h₂ : ‖a₂‖ ≤ r₂) : ‖a₁ * a₂‖ ≤ r₁ + r₂ :=
   (norm_mul_le' a₁ a₂).trans <| add_le_add h₁ h₂
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add₃_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add₃_le /-- *Triangle inequality* for the norm. -/]
 lemma norm_mul₃_le' : ‖a * b * c‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ := norm_mul_le_of_le' (norm_mul_le' _ _) le_rfl
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add₄_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add₄_le /-- *Triangle inequality* for the norm. -/]
 lemma norm_mul₄_le' : ‖a * b * c * d‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ + ‖d‖ :=
   norm_mul_le_of_le' norm_mul₃_le' le_rfl
 

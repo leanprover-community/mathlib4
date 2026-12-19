@@ -64,7 +64,7 @@ namespace Order
 section definitions
 
 /--
-The **Krull dimension** of a preorder `α` is the supremum of the rightmost index of all relation
+The *Krull dimension* of a preorder `α` is the supremum of the rightmost index of all relation
 series of `α` ordered by `<`. If there is no series `a₀ < a₁ < ... < aₙ` in `α`, then its Krull
 dimension is defined to be negative infinity; if the length of all series `a₀ < a₁ < ... < aₙ` is
 unbounded, its Krull dimension is defined to be positive infinity.
@@ -73,7 +73,7 @@ noncomputable def krullDim (α : Type*) [Preorder α] : WithBot ℕ∞ :=
   ⨆ (p : LTSeries α), p.length
 
 /--
-The **height** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *height* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and ending below or at `a`. In other words, it is
 the largest `n` such that there's a series `a₀ < a₁ < ... < aₙ = a` (or `∞` if there is
 no largest `n`).
@@ -82,7 +82,7 @@ noncomputable def height {α : Type*} [Preorder α] (a : α) : ℕ∞ :=
   ⨆ (p : LTSeries α) (_ : p.last ≤ a), p.length
 
 /--
-The **coheight** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *coheight* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and beginning with `a`. In other words, it is
 the largest `n` such that there's a series `a = a₀ < a₁ < ... < aₙ` (or `∞` if there is
 no largest `n`).
@@ -112,7 +112,7 @@ variable [Preorder α] [Preorder β]
 @[simp] lemma coheight_ofDual (x : αᵒᵈ) : coheight (OrderDual.ofDual x) = height x := rfl
 
 /--
-The **coheight** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *coheight* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and beginning with `a`.
 
 This is not the definition of `coheight`. The definition of `coheight` is via the `height` in the

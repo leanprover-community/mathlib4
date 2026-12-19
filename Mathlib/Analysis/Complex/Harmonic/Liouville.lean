@@ -43,7 +43,7 @@ private theorem InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant_
   grind
 
 /--
-**Liouville's theorem for harmonic functions on the complex plane** A bounded harmonic function on
+*Liouville's theorem for harmonic functions on the complex plane* A bounded harmonic function on
 the complex plane is constant.
 -/
 theorem InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant (f : ℂ → E)

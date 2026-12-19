@@ -498,7 +498,7 @@ theorem surjective_of_ne_zero [IsSimpleModule R N] {f : M →ₗ[R] N} (h : f �
     Function.Surjective f :=
   f.surjective_or_eq_zero.resolve_right h
 
-/-- **Schur's Lemma** for linear maps between (possibly distinct) simple modules -/
+/-- *Schur's Lemma* for linear maps between (possibly distinct) simple modules -/
 theorem bijective_or_eq_zero [IsSimpleModule R M] [IsSimpleModule R N] (f : M →ₗ[R] N) :
     Function.Bijective f ∨ f = 0 :=
   or_iff_not_imp_right.mpr fun h ↦ ⟨injective_of_ne_zero h, surjective_of_ne_zero h⟩

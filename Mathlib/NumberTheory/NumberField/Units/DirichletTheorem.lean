@@ -28,7 +28,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-* `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
+* `NumberField.Units.exist_unique_eq_mul_prod`: *Dirichlet Unit Theorem*. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
 
@@ -244,9 +244,9 @@ theorem seq_next {x : 𝓞 K} (hx : x ≠ 0) :
   exact ⟨hx', by simp⟩
 
 /-- An infinite sequence of nonzero algebraic integers of `K` satisfying the following properties:
-• `seq n` is nonzero;
-• for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
-• `∣norm (seq n)∣ ≤ B`. -/
+* `seq n` is nonzero;
+* for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
+* `∣norm (seq n)∣ ≤ B`. -/
 def seq : ℕ → { x : 𝓞 K // x ≠ 0 }
   | 0 => ⟨1, by simp⟩
   | n + 1 =>
@@ -484,7 +484,7 @@ theorem fun_eq_repr {x ζ : (𝓞 K)ˣ} {f : Fin (rank K) → ℤ} (hζ : ζ ∈
     _ = ∑ i, (f i) • (basisModTorsion K i) := by
           simp_rw [fundSystem, QuotientGroup.out_eq', ofMul_toMul]
 
-/-- **Dirichlet Unit Theorem**. Any unit `x` of `𝓞 K` can be written uniquely as the product of
+/-- *Dirichlet Unit Theorem*. Any unit `x` of `𝓞 K` can be written uniquely as the product of
 a root of unity and powers of the units of the fundamental system `fundSystem`. -/
 theorem exist_unique_eq_mul_prod (x : (𝓞 K)ˣ) : ∃! ζe : torsion K × (Fin (rank K) → ℤ),
     x = ζe.1 * ∏ i, (fundSystem K i) ^ (ζe.2 i) := by

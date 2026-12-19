@@ -242,13 +242,13 @@ noncomputable instance : Monoid (Kernel α α) where
 
 /-! ### Chapman-Kolmogorov Equations -/
 
-/-- The **Chapman-Kolmogorov equation**, kernel composition version.
+/-- The *Chapman-Kolmogorov equation*, kernel composition version.
 The `n+m`-step transition kernel is the composition of the `n`-step and `m`-step kernels.
 Ref. _Meyn-Tweedie_ Theorem 3.4.2, page 68 -/
 theorem pow_add (κ : Kernel α α) (m n : ℕ) :
     κ ^ (m + n) = (κ ^ m) ∘ₖ (κ ^ n) := _root_.pow_add κ m n
 
-/-- The **Chapman-Kolmogorov equation**, integral version. -/
+/-- The *Chapman-Kolmogorov equation*, integral version. -/
 theorem pow_add_apply_eq_lintegral (κ : Kernel α α) (m n : ℕ) (a : α) {s : Set α}
     (hs : MeasurableSet s) :
     (κ ^ (m + n)) a s = ∫⁻ b, (κ ^ n) b s ∂((κ ^ m) a) := by

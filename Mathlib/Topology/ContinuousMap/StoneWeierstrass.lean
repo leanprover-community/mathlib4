@@ -256,7 +256,7 @@ theorem sublattice_closure_eq_top (L : Set C(X, ℝ)) (nA : L.Nonempty)
     rintro x -
     apply lt_h
 
-/-- The **Stone-Weierstrass Approximation Theorem**,
+/-- The *Stone-Weierstrass Approximation Theorem*,
 that a subalgebra `A` of `C(X, ℝ)`, where `X` is a compact topological space,
 is dense if it separates points.
 -/

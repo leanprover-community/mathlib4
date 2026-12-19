@@ -13,8 +13,8 @@ public import Mathlib.NumberTheory.RamificationInertia.Ramification
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **ramification index** `Ideal.ramificationIdx f p P` is the multiplicity of `P` in `map f p`,
-and the **inertia degree** `Ideal.inertiaDeg f p P` is the degree of the field extension
+the *ramification index* `Ideal.ramificationIdx f p P` is the multiplicity of `P` in `map f p`,
+and the *inertia degree* `Ideal.inertiaDeg f p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Main results
@@ -563,7 +563,7 @@ instance Factors.finiteDimensional_quotient_pow [Module.Finite R S] [p.IsMaximal
 
 universe w
 
-/-- **Chinese remainder theorem** for a ring of integers: if the prime ideal `p : Ideal R`
+/-- *Chinese remainder theorem* for a ring of integers: if the prime ideal `p : Ideal R`
 factors in `S` as `∏ i, P i ^ e i`, then `S ⧸ I` factors as `Π i, R ⧸ (P i ^ e i)`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
 noncomputable def Factors.piQuotientEquiv (p : Ideal R) (hp : map (algebraMap R S) p ≠ ⊥) :
@@ -590,7 +590,7 @@ theorem Factors.piQuotientEquiv_map (p : Ideal R) (hp : map (algebraMap R S) p �
 
 variable (S)
 
-/-- **Chinese remainder theorem** for a ring of integers: if the prime ideal `p : Ideal R`
+/-- *Chinese remainder theorem* for a ring of integers: if the prime ideal `p : Ideal R`
 factors in `S` as `∏ i, P i ^ e i`,
 then `S ⧸ I` factors `R ⧸ I`-linearly as `Π i, R ⧸ (P i ^ e i)`. -/
 @[deprecated "Use results of RingTheory.RamificationInertia.Basic" (since := "2026-07-01")]
@@ -610,7 +610,7 @@ variable (K L : Type*) [Field K] [Field L] [IsDedekindDomain R] [Algebra R K] [I
   [Algebra S L] [IsFractionRing S L] [Algebra K L] [Algebra R L] [IsScalarTower R S L]
   [IsScalarTower R K L] [Module.Finite R S]
 
-/-- The **fundamental identity** of ramification index `e` and inertia degree `f`:
+/-- The *fundamental identity* of ramification index `e` and inertia degree `f`:
 for `P` ranging over the primes lying over `p`, `∑ P, e P * f P = [Frac(S) : Frac(R)]`;
 here `S` is a finite `R`-module (and thus `Frac(S) : Frac(R)` is a finite extension) and `p`
 is maximal. -/

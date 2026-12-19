@@ -299,7 +299,7 @@ instance : KleeneAlgebra (Language α) where
     | zero => simp
     | succ n ih => grw [pow_succ, ← mul_assoc m (l ^ n) l, ih, h]
 
-/-- **Arden's lemma** -/
+/-- *Arden's lemma* -/
 theorem self_eq_mul_add_iff {l m n : Language α} (hm : [] ∉ m) : l = m * l + n ↔ l = m∗ * n where
   mp h := by
     apply le_antisymm

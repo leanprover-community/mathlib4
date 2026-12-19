@@ -24,7 +24,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
 namespace Algebra
 
 /--
-The **Jacobian criterion** for smoothness of local algebras.
+The *Jacobian criterion* for smoothness of local algebras.
 Suppose `S` is a local `R`-algebra, and `0 → I → P → S → 0` is a presentation such that
 `P` is formally-smooth over `R`, `Ω[P⁄R]` is finite free over `P`,
 (typically satisfied when `P` is the localization of a polynomial ring of finite type)
@@ -61,7 +61,7 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField
     P'.cotangentEquiv.baseChange (A := _)).injective_comp _).symm
 
 /--
-The **Jacobian criterion** for smoothness of local algebras.
+The *Jacobian criterion* for smoothness of local algebras.
 Suppose `S` is a local `R`-algebra, and `0 → I → P → S → 0` is a presentation such that
 `P` is formally-smooth over `R`, `Ω[P⁄R]` is finite free over `P`,
 (typically satisfied when `P` is the localization of a polynomial ring of finite type)

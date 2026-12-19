@@ -327,7 +327,7 @@ lemma equiv_of_fromSpecStalkOfMem_eq [IrreducibleSpace X]
       restrict_hom, Category.assoc, IsIso.eq_inv_comp, IsIso.hom_inv_id_assoc] using H
 
 /-- Two partial maps from reduced schemes to separated schemes are equivalent if and only if
-they are equal on **any** open dense subset. -/
+they are equal on *any* open dense subset. -/
 lemma equiv_iff_of_isSeparated_of_le (sX : X ⟶ S) (sY : Y ⟶ S) [IsReduced X]
     [IsSeparated sY] {f g : X.PartialMap Y} [f.IsOver sX sY] [g.IsOver sX sY]
     {W : X.Opens} (hW : Dense (X := X) W) (hWl : W ≤ f.domain) (hWr : W ≤ g.domain) : f.equiv g ↔

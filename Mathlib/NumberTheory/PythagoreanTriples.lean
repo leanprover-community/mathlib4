@@ -602,7 +602,7 @@ theorem coprime_classification' {x y z : ℤ} (h : PythagoreanTriple x y z)
     rw [mul_assoc, Int.mul_emod_right] at h_parity
     exact zero_ne_one h_parity
 
-/-- **Formula for Pythagorean Triples** -/
+/-- *Formula for Pythagorean Triples* -/
 theorem classification :
     PythagoreanTriple x y z ↔
       ∃ k m n,

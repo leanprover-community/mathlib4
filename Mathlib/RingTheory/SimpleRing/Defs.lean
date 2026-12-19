@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 
 /-! # Simple rings
 
-A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
+A ring `R` is *simple* if it has only two two-sided ideals, namely `⊥` and `⊤`.
 
 ## Main definitions
 
@@ -20,7 +20,7 @@ A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `
 public section
 
 /--
-A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
+A ring `R` is *simple* if it has only two two-sided ideals, namely `⊥` and `⊤`.
 -/
 @[mk_iff] class IsSimpleRing (R : Type*) [NonUnitalNonAssocRing R] : Prop where
   simple : IsSimpleOrder (TwoSidedIdeal R)

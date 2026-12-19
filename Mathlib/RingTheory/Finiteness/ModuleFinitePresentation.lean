@@ -23,7 +23,7 @@ finitely presented as a module.
 
 ## References
 
-- {cite "ega-iv-1"}[Grothendieck, EGA IV₁ 1.4.7]
+* {cite "ega-iv-1"}[Grothendieck, EGA IV₁ 1.4.7]
 -/
 
 public section
