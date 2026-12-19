@@ -128,6 +128,11 @@ section Rec
 
 variable {C : Multiset α → Sort*}
 
+/-- Auxiliary definition for `Multiset.rec`: recursion on the underlying list. -/
+protected def recAux (C_0 : C 0) (C_cons : ∀ a m, C m → C (a ::ₘ m)) : (l : List α) → C ⟦l⟧
+  | [] => C_0
+  | a :: l => C_cons a ⟦l⟧ (Multiset.recAux C_0 C_cons l)
+
 /-- Dependent recursor on multisets.
 TODO: should be `@[recursor 6]`, but then the definition of `Multiset.pi` fails with a stack
 overflow in `whnf`.
@@ -137,10 +142,12 @@ def rec (C_0 : C 0) (C_cons : ∀ a m, C m → C (a ::ₘ m))
     (C_cons_heq :
       ∀ a a' m b, C_cons a (a' ::ₘ m) (C_cons a' m b) ≍ C_cons a' (a ::ₘ m) (C_cons a m b))
     (m : Multiset α) : C m :=
-  Quotient.hrecOn m (@List.rec α (fun l => C ⟦l⟧) C_0 fun a l b => C_cons a ⟦l⟧ b) fun _ _ h =>
-    h.rec_heq
-      (fun hl _ ↦ by congr 1; exact Quot.sound hl)
-      (C_cons_heq _ _ ⟦_⟧ _)
+  Quotient.hrecOn m (Multiset.recAux C_0 C_cons) fun _ _ h => by
+    induction h with
+    | nil => rfl
+    | cons a h ih => simp only [Multiset.recAux]; congr 1; exact Quot.sound h
+    | swap a a' l => simp only [Multiset.recAux]; exact C_cons_heq _ _ ⟦_⟧ _
+    | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 /-- Companion to `Multiset.rec` with more convenient argument order. -/
 @[elab_as_elim]
