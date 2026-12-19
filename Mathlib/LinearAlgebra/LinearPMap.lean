@@ -397,7 +397,7 @@ instance instZero : Zero (E →ₛₗ.[σ] F) := ⟨⊤, 0⟩
 theorem zero_domain : (0 : E →ₛₗ.[σ] F).domain = ⊤ := rfl
 
 @[simp, grind .]
-theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
+protected theorem zero_apply (x : (⊤ : Submodule R E)) : (0 : E →ₛₗ.[σ] F) x = 0 := rfl
 
 @[simp, grind .]
 theorem ker_zero : (0 : E →ₛₗ.[σ] F).ker = ⊤ := by
@@ -525,7 +525,7 @@ instance instVAdd : VAdd (E →ₛₗ[σ] F) (E →ₛₗ.[σ] F) :=
 theorem vadd_domain (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) : (f +ᵥ g).domain = g.domain :=
   rfl
 
-theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
+protected theorem vadd_apply (f : E →ₛₗ[σ] F) (g : E →ₛₗ.[σ] F) (x : (f +ᵥ g).domain) :
     (f +ᵥ g) x = f x + g x :=
   rfl
 
@@ -573,7 +573,7 @@ instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) 
     rw [ext_iff] at h'
     rcases h' with ⟨hdom, h'⟩
     rw [zero_domain] at hdom
-    simp only [hdom, zero_domain, mem_top, zero_apply, forall_true_left] at h'
+    simp only [hdom, zero_domain, mem_top, forall_true_left] at h'
     apply h'
   zsmul := zsmulRec
 
