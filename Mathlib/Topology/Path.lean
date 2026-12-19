@@ -401,7 +401,7 @@ theorem codRestrict_coe {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : �
     (γ.codRestrict hmem t : X) = γ t := rfl
 
 theorem map_codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
-    (γ.codRestrict hmem).map continuous_subtype_val = γ := rfl
+    (γ.codRestrict hmem).map continuous_subtypeVal = γ := rfl
 
 /-- Casting a path from `x` to `y` to a path from `x'` to `y'` when `x' = x` and `y' = y` -/
 def cast (γ : Path x y) {x' y'} (hx : x' = x) (hy : y' = y) : Path x' y' where
@@ -662,27 +662,28 @@ theorem truncate_zero_one {a b : X} (γ : Path a b) :
 path space. -/
 noncomputable def initialSegmentFamily {a b : X} (γ : Path a b) (t : I) :
     Path a (γ t) :=
-  (γ.truncate 0 t).cast (by rw [min_eq_left t.2.1, γ.extend_zero]) (γ.extend_apply t.2).symm
+  (γ.truncate 0 t).cast (by rw [min_eq_left t.property.1, γ.extend_zero])
+    (γ.extend_apply t.property).symm
 
 theorem continuous_initialSegmentFamily_uncurry {a b : X} (γ : Path a b) :
     Continuous ↿(initialSegmentFamily γ) := by
   change Continuous (fun ts : I × I ↦ γ.truncate 0 ts.1 ts.2)
   exact γ.truncate_continuous_family.comp (continuous_const.prodMk
-    (continuous_subtype_val.fst'.prodMk continuous_snd))
+    (continuous_subtypeVal.fst'.prodMk continuous_snd))
 
 @[simp] theorem initialSegmentFamily_apply {a b : X} (γ : Path a b) (t s : I) :
     initialSegmentFamily γ t s = γ.extend (min (s : ℝ) t) := by
-  simp [initialSegmentFamily, Path.truncate, max_eq_left s.2.1]
+  simp [initialSegmentFamily, Path.truncate, max_eq_left s.property.1]
 
 @[simp] theorem initialSegmentFamily_zero {a b : X} (γ : Path a b) :
     initialSegmentFamily γ 0 = (Path.refl a).cast rfl (by simp) := by
   ext s
-  simp [initialSegmentFamily_apply, γ.extend_zero, Path.refl_apply, min_eq_right s.2.1]
+  simp [initialSegmentFamily_apply, γ.extend_zero, Path.refl_apply, min_eq_right s.property.1]
 
 @[simp] theorem initialSegmentFamily_one {a b : X} (γ : Path a b) :
     initialSegmentFamily γ 1 = γ.cast rfl (by simp) := by
   ext s
-  simp [initialSegmentFamily_apply, min_eq_left s.2.2, γ.extend_apply s.2]
+  simp [initialSegmentFamily_apply, min_eq_left s.property.2, γ.extend_apply s.property]
 
 /-! #### Reparametrising a path -/
 

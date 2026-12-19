@@ -35,9 +35,9 @@ neighborhood `U`: an open, path-connected, path-homotopy-trivial set.
 
 ## Implementation notes
 
-Textbook treatments (e.g. {cite "hatcher02"}[Hatcher], Section 1.3) topologize the universal cover directly, by
-declaring a basic open set for each pair `(q, U)` of a homotopy class `q` and a good
-neighborhood `U`. We instead take the quotient topology from the compact-open topology on
+Textbook treatments (e.g. {cite "hatcher02"}[Hatcher], Section 1.3) topologize the universal
+cover directly, by declaring a basic open set for each pair `(q, U)` of a homotopy class `q` and
+a good neighborhood `U`. We instead take the quotient topology from the compact-open topology on
 `BasedPath x₀`. This makes the comparison with the path-space topology automatic, at the cost
 of having to prove openness of sheets (`BasedPath.isOpen_pathComponent_preimage`).
 
