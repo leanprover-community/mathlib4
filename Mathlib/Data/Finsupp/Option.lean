@@ -26,6 +26,8 @@ We prove a variety of API lemmas, see `Mathlib/Data/Finsupp/Fin.lean` for compar
   function on `α`.
 * `Finsupp.optionElim`: extend a finitely supported function on `α`
   to a finitely supported function on `Option α`, provided a default value for `none`.
+* `Finsupp.withTopSome`/`Finsupp.withBotSome`: `Finsupp.some` stated for `WithTop`/`WithBot` rather
+  than for `Option`, so that the two are duals of each other under `@[to_dual]`.
 
 ## Implementation notes
 
@@ -213,5 +215,38 @@ lemma optionElim_add [AddZeroClass M] (a b : α →₀ M) (i j : M) :
   ext x; cases x <;> simp
 
 end Option
+
+section WithTop
+variable [Zero M]
+
+/-- Restrict a finitely supported function on `WithTop α` to a finitely supported function on `α`.
+
+This is the analogue of `Finsupp.some` for `WithTop`. -/
+@[to_dual
+/-- Restrict a finitely supported function on `WithBot α` to a finitely supported function on `α`.
+
+This is the analogue of `Finsupp.some` for `WithBot`. -/]
+def withTopSome (f : WithTop α →₀ M) : α →₀ M := f.comapDomain (↑) WithTop.coe_injective.injOn
+
+@[to_dual (attr := simp)]
+lemma withTopSome_apply (f : WithTop α →₀ M) (a : α) : f.withTopSome a = f a := rfl
+
+@[to_dual (attr := simp)]
+lemma withTopSome_update_top (f : WithTop α →₀ M) (m : M) :
+    (f.update ⊤ m).withTopSome = f.withTopSome := by
+  ext; simp [Finsupp.update]
+
+@[to_additive (attr := to_dual)]
+lemma prod_withTopSome_mul [CommMonoid N] {g : WithTop α → M → N} (hg : g ⊤ 0 = 1)
+    (f : WithTop α →₀ M) : f.withTopSome.prod (fun a ↦ g a) * g ⊤ (f ⊤) = f.prod g := by
+  classical
+  rw [← withTopSome_update_top f 0, ← erase_eq_update_zero, withTopSome,
+    ← Function.comp_def (g := WithTop.some), prod_comapDomain, mul_comm, mul_prod_erase' f ⊤ g hg]
+  refine ⟨fun _ h ↦ h, WithTop.coe_injective.injOn, fun x hx ↦ ?_⟩
+  cases x with
+  | top => simp at hx
+  | coe a => exact ⟨a, hx, rfl⟩
+
+end WithTop
 
 end Finsupp
