@@ -371,11 +371,11 @@ Defines a size for a multiset by referring to the size of the underlying list.
 This has to be defined before the definition of `Finset`, otherwise its automatically generated
 `SizeOf` instance will be wrong.
 -/
-protected
+protected noncomputable
 def sizeOf [SizeOf α] (s : Multiset α) : ℕ :=
   (Quot.liftOn s SizeOf.sizeOf) fun _ _ => Perm.sizeOf_eq_sizeOf
 
-instance [SizeOf α] : SizeOf (Multiset α) :=
+noncomputable instance [SizeOf α] : SizeOf (Multiset α) :=
   ⟨Multiset.sizeOf⟩
 
 end SizeOf
