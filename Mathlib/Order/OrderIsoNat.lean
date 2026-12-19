@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.Denumerable
 public import Mathlib.Order.Lattice.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation embeddings from the naturals
 

@@ -12,9 +12,6 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Three
 import Mathlib.Algebra.Ring.Divisibility.Lemmas
 import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fermat Last Theorem in the case `n = 3`
 

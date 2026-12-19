@@ -14,9 +14,6 @@ import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.RowCol
 import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonsingular inverses over semirings
 

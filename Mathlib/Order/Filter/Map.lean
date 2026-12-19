@@ -9,9 +9,6 @@ public import Mathlib.Control.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Filter.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theorems about map and comap on filters.
 -/

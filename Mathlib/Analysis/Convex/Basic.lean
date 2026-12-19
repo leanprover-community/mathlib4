@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Field
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import Mathlib.Tactic.NoncommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex sets
 
@@ -541,7 +538,7 @@ theorem Convex.exists_mem_add_smul_eq (h : Convex 𝕜 s) {x y : E} {p q : 𝕜}
   · use x, hx
     simp
   · replace hpq : 0 < p + q :=
-      (add_nonneg hp hq).lt_of_ne' (mt (add_eq_zero_iff_of_nonneg hp hq).1 hpq)
+      (add_nonneg hp hq).lt_of_ne' (mt (add_eq_zero_iff_of_nonneg_left hp hq).1 hpq)
     refine ⟨_, convex_iff_div.1 h hx hy hp hq hpq, ?_⟩
     match_scalars <;> field
 

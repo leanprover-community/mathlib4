@@ -17,12 +17,14 @@ This file proves the Bourbaki-Witt Theorem.
 
 ## Main statements
 
-* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
-  partial order and $f : X → X$ is inflationary (i.e. ∀ x, x ≤ f x), then $f$ has a fixed point
+* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If `X` is a chain complete
+  partial order and `f : X → X` is inflationary (i.e. ∀ x, x ≤ f x), then `f` has a fixed point
 
 ## References
 
-The proof used can be found in [serge_lang_algebra]
+The proof used can be found in {cite "lang2002"}[Lang 2002]
+
+* {cite "lang2002"}[S. Lang, _Algebra_]
 -/
 
 public section
@@ -80,7 +82,7 @@ lemma map_mem_bot {y : α} (le_map : ∀ x, x ≤ f x) (h : y ∈ bot x f) : f y
 
 /-- `y` is an extreme point for `x : α` and `f : α → α` if it is in the bottom admissible set and
 `y` is larger than `f z` for any `z < y` in the bottom admissible set.
-This definition comes from [serge_lang_algebra] -/
+This definition comes from {cite "lang2002"}[Lang 2002] -/
 structure IsExtremePt (x : α) (f : α → α) (y : α) : Prop where
   mem_bot : y ∈ bot x f
   map_le_of_mem_of_lt {z : α} (h : z ∈ bot x f) (h' : z < y) : f z ≤ y
@@ -183,7 +185,7 @@ end IsExtremePt
 
 open Function IsExtremePt
 
-/-- **The Bourbaki-Witt Theorem**: If `α` is a chain complete partial order and `f : α → α` is
+/-- *The Bourbaki-Witt Theorem*: If `α` is a chain complete partial order and `f : α → α` is
 inflationary, then `f` has a fixed point -/
 theorem nonempty_fixedPoints_of_inflationary [Nonempty α] (le_map : ∀ x, x ≤ f x) :
     (fixedPoints f).Nonempty := by

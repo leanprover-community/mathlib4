@@ -8,6 +8,7 @@ import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
 open Inclusion
 
 set_option linter.style.native true
+set_option trustEvalAsAxioms true
 
 /--
 warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not
