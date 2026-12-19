@@ -97,8 +97,8 @@ basepoint to a nullhomotopic loop. -/
 theorem map_range_eq_bot_iff (f : C(X, Y)) (x : X) :
     (map f x).range = ⊥ ↔ ∀ γ : Path x x, (γ.map f.continuous).Homotopic (.refl (f x)) := by
   rw [MonoidHom.range_eq_bot_iff]
-  refine ⟨fun h γ ↦ Quotient.exact congr($h (fromPath ⟦γ⟧)), fun h ↦ ?_⟩
-  ext p
+  refine ⟨fun h γ ↦ Quotient.exact congr(toPath ($h (fromPath ⟦γ⟧))), fun h ↦ ?_⟩
+  ext ⟨p⟩
   induction p using Quotient.ind
   exact Quotient.sound (h _)
 
