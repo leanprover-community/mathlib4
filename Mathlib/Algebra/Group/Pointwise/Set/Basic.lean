@@ -240,7 +240,7 @@ theorem inv_insert (a : α) (s : Set α) : (insert a s)⁻¹ = insert a⁻¹ s�
   rw [insert_eq, union_inv, inv_singleton, insert_eq]
 
 @[to_additive (attr := simp)]
-theorem inv_preimage {ι : Type*} (f : ι → α) : (f⁻¹) ⁻¹' s = f ⁻¹' (s⁻¹) := rfl
+theorem inv_preimage' {ι : Type*} (f : ι → α) : (f⁻¹) ⁻¹' s = f ⁻¹' (s⁻¹) := rfl
 
 @[to_additive]
 theorem inv_range {ι : Sort*} {f : ι → α} : (range f)⁻¹ = range fun i => (f i)⁻¹ := by
