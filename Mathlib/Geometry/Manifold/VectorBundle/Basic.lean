@@ -599,35 +599,6 @@ end Bundle.Trivialization
 
 end
 
-/-! ### Core construction for `C^n` vector bundles -/
-
-namespace VectorBundleCore
-
-variable {F}
-variable {ι : Type*} (Z : VectorBundleCore 𝕜 B F ι)
-
-/-- Mixin for a `VectorBundleCore` stating that transition functions are `C^n`. -/
-class IsContMDiff (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) : Prop where
-  contMDiffOn_coordChange :
-    ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j)
-
-theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsContMDiff IB n] (i j : ι) :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j) :=
-  h.contMDiffOn_coordChange i j
-
-variable [Z.IsContMDiff IB n]
-
-/-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
-is a `C^n` vector bundle. -/
-instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB where
-  contMDiffOn_coordChangeL := by
-    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.contMDiffOn_coordChange IB i i').congr fun b hb ↦ ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
-
-end VectorBundleCore
-
 /-! ### The trivial `C^n` vector bundle -/
 
 /-- A trivial vector bundle over a manifold is a `C^n` vector bundle. -/
@@ -733,3 +704,35 @@ theorem contMDiffVectorBundle : @ContMDiffVectorBundle n
       exacts [rfl, hb] }
 
 end VectorPrebundle
+
+/-! ### Core construction for `C^n` vector bundles -/
+
+namespace VectorBundleCore
+
+variable {ι : Type*} (Z : VectorBundleCore 𝕜 B F ι)
+
+/-- Mixin for a `VectorBundleCore` stating that transition functions are `C^n`. -/
+class IsContMDiff (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) : Prop where
+  contMDiffOn_coordChange :
+    ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j)
+
+theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsContMDiff IB n] (i j : ι) :
+    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j) :=
+  h.contMDiffOn_coordChange i j
+
+variable [Z.IsContMDiff IB n]
+
+/-- If a `VectorBundleCore` has `C^n` coordinate changes, then so does the corresponding
+`VectorPrebundle`. -/
+instance isContMDiff_toVectorPrebundle : Z.toVectorPrebundle.IsContMDiff IB n where
+  exists_contMDiffCoordChange := by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    exact ⟨Z.coordChange i j, Z.contMDiffOn_coordChange IB i j,
+      fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
+
+/-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
+is a `C^n` vector bundle. -/
+instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB :=
+  Z.toVectorPrebundle.contMDiffVectorBundle IB
+
+end VectorBundleCore
