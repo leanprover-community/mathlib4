@@ -288,7 +288,7 @@ lemma Closeds.coe_eq_singleton_of_isAtom [T0Space X] {s : Closeds X} (hs : IsAto
 /-- in a `T1Space`, atoms of `TopologicalSpace.Closeds X` are precisely the singletons. -/
 theorem Closeds.isAtom_iff [T1Space X] {s : Closeds X} :
     IsAtom s ↔ ∃ x, s = {x} := by
-  simp [← Closeds.isAtom_coe, Set.isAtom_iff, SetLike.ext_iff, Set.ext_iff]
+  simp [← Closeds.isAtom_coe, Set.isAtom_iff, mem_ext_iff]
 
 /-- in a `T1Space`, coatoms of `TopologicalSpace.Opens X` are precisely complements of singletons:
 `({x} : Closeds X).compl`. -/
