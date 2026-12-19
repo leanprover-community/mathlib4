@@ -834,6 +834,15 @@ instance EMetricSpace.toWeakEMetricSpace (X : Type u) [EMetricSpace X] :
     WeakEMetricSpace X where
   eq_of_edist_eq_zero := eq_of_edist_eq_zero
 
+/-- `WeakEMetricSpace` can be induced backwards. -/
+abbrev Topology.IsInducing.weakEMetricSpace {X Y : Type*} [e : TopologicalSpace X]
+    [n : TopologicalSpace Y] {f : X → Y} (hf1 : IsInducing f) (hf2 : Function.Injective f)
+    (m : WeakEMetricSpace Y) :
+    WeakEMetricSpace X :=
+  { WeakPseudoEMetricSpace.IsInducing hf1 m.toWeakPseudoEMetricSpace with
+    eq_of_edist_eq_zero := fun h => hf2 (m.eq_of_edist_eq_zero h) }
+
+
 variable {Z : Type w} [TopologicalSpace Z] [WeakEMetricSpace Z]
 
 export WeakEMetricSpace (eq_of_edist_eq_zero)

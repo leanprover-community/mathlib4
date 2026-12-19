@@ -31,8 +31,8 @@ Both `I.lb` and `I.ub` are inspected so that both small `x` in `(0, 1)` and half
 intervals are accounted for. -/
 @[expose]
 def absLog2Bound (I : Interval Dyadic) : ℕ :=
-  max (match I.lb with | some (.ofOdd n p _) => (n.natAbs.log2 - p).natAbs + 1 | _ => 0)
-      (match I.ub with | some (.ofOdd n p _) => (n.natAbs.log2 - p).natAbs + 1 | _ => 0)
+  max (match I.lb with | .some (.ofOdd n p _) => (n.natAbs.log2 - p).natAbs + 1 | _ => 0)
+      (match I.ub with | .some (.ofOdd n p _) => (n.natAbs.log2 - p).natAbs + 1 | _ => 0)
 
 /-- A natural-number upper bound on `|x|` over the finite endpoints of `I`, using `|⌊I.lb⌋|` and
 `|⌈I.ub⌉|`.
@@ -41,8 +41,8 @@ Inspecting both endpoints ensures that half-unbounded intervals still contribute
 -/
 @[expose]
 def natAbsBound (I : Interval Dyadic) : ℕ :=
-  max (match I.lb with | some lb => lb.toRat.floor.natAbs | _ => 0)
-      (match I.ub with | some ub => ub.toRat.ceil.natAbs | _ => 0)
+  max (match I.lb with | .some lb => lb.toRat.floor.natAbs | _ => 0)
+      (match I.ub with | .some ub => ub.toRat.ceil.natAbs | _ => 0)
 
 /-- Computes an enclosure of `(0 : ℝ) ^ y` for `y ∈ J`. -/
 @[expose]
