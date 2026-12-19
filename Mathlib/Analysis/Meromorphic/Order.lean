@@ -560,7 +560,7 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
     rw [mul_comm, zpow_mul]
 
 /-- The order of the inverse is the negative of the order. -/
-@[to_fun] theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
+@[to_fun (attr := simp) meromorphicOrderAt_fun_inv] theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
     meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
   by_cases hf : MeromorphicAt f x; swap
   · have : ¬ MeromorphicAt (f⁻¹) x := by

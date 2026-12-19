@@ -44,21 +44,50 @@ lemma AnalyticAt.meromorphicAt {f : 𝕜 → E} {x : 𝕜} (hf : AnalyticAt 𝕜
     MeromorphicAt f x :=
   ⟨0, by simpa only [pow_zero, one_smul]⟩
 
+/-- Characterization of `MeromorphicAt` that uses the germ of the function
+at the punctured neighborhood only.
+
+This lemma also proves existence of `meromorphicOrderAt`. -/
+lemma meromorphicAt_iff_eventuallyEq_zero_or_exists_order {f : 𝕜 → E} {x : 𝕜} :
+    MeromorphicAt f x ↔
+      (f =ᶠ[𝓝[≠] x] 0 ∨ ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧
+        f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) := by
+  constructor
+  · rintro ⟨n, hn⟩
+    simp only [EventuallyEq, eventually_nhdsWithin_iff]
+    refine or_iff_not_imp_left.mpr hn.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr
+      |>.imp (·.mono ?zero) ?order
+    case zero =>
+      simp +contextual [or_imp, sub_eq_zero]
+    case order =>
+      rintro ⟨m, g, hga, hg₀, hfg⟩
+      use m - n, g, hga, hg₀, hfg.mono fun y hy hyx ↦ ?_
+      rw [mem_compl_singleton_iff, ← sub_ne_zero] at hyx
+      simp [zpow_sub₀, div_eq_inv_mul, mul_smul, ← hy, hyx]
+  · rintro (h | ⟨n, g, hga, -, hfg⟩)
+    · rw [EventuallyEq, eventually_nhdsWithin_iff] at h
+      refine ⟨1, analyticAt_zero.congr <| .symm <| h.mono fun y hy ↦ ?_⟩
+      by_cases! hyx : y = x <;> simp_all
+    · refine ⟨n.natAbs + 1, ?_⟩
+      rw [EventuallyEq, eventually_nhdsWithin_iff] at hfg
+      refine analyticAt_id.sub (analyticAt_const (v := x)) |>.pow (|n| + 1 + n).toNat
+        |>.smul hga |>.congr <| hfg.mono fun y hy ↦ ?_
+      have : 0 < |n| + 1 + n := by grind
+      by_cases! hyx : y = x <;>
+        simp_all [sub_eq_zero, smul_smul, ← zpow_add₀, ← zpow_natCast, this.le, zero_zpow_eq,
+          this.ne', show |n| + 1 ≠ 0 by grind]
+
 /-- Analogue of the principle of isolated zeros for an analytic function: if a function is
 meromorphic at `z₀`, then either it is identically zero in a punctured neighborhood of `z₀`, or it
 does not vanish there at all. -/
 theorem MeromorphicAt.eventually_eq_zero_or_eventually_ne_zero {f : 𝕜 → E} {z₀ : 𝕜}
     (hf : MeromorphicAt f z₀) :
     (∀ᶠ z in 𝓝[≠] z₀, f z = 0) ∨ (∀ᶠ z in 𝓝[≠] z₀, f z ≠ 0) := by
-  obtain ⟨n, h⟩ := hf
-  rcases h.eventually_eq_zero_or_eventually_ne_zero with h₁ | h₂
-  · left
-    filter_upwards [nhdsWithin_le_nhds h₁, self_mem_nhdsWithin] with y h₁y h₂y
-    rw [Set.mem_compl_iff, Set.mem_singleton_iff, ← sub_eq_zero] at h₂y
-    exact smul_eq_zero_iff_right (pow_ne_zero n h₂y) |>.mp h₁y
-  · right
-    filter_upwards [h₂, self_mem_nhdsWithin] with y h₁y h₂y
-    exact (smul_ne_zero_iff.1 h₁y).2
+  refine meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mp hf |>.imp_right ?_
+  rintro ⟨n, g, hga, hg₀, hfg⟩
+  filter_upwards [hfg, hga.continuousAt.continuousWithinAt.eventually_ne hg₀,
+    eventually_mem_nhdsWithin] with y hfy hgy hne
+  simp_all [sub_eq_zero]
 
 namespace MeromorphicAt
 
