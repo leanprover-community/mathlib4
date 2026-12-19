@@ -135,7 +135,7 @@ variable [CStarAlgebra A]
 theorem IsStarNormal.instContinuousFunctionalCalculus :
     ContinuousFunctionalCalculus ℂ A IsStarNormal where
   predicate_zero := .zero
-  spectrum_nonempty a _ := spectrum.nonempty a
+  spectrum_nonempty a _ := Complex.nonempty_spectrum a
   exists_cfc_of_predicate a ha := by
     have : Isometry ((StarAlgebra.elemental ℂ a).subtype.comp
         (continuousFunctionalCalculus a).toStarAlgHom) :=
