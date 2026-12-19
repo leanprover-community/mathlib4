@@ -648,6 +648,19 @@ theorem IsNormableSpace.toPseudoMetrizableSpace : PseudoMetrizableSpace E := by
   let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
   infer_instance
 
+variable {E} in
+theorem hasBasis_nhds_isOpen_isVonNBounded (x : E) :
+    (𝓝 x).HasBasis (fun s ↦ x ∈ s ∧ IsOpen s ∧ IsVonNBounded 𝕜 s) id :=
+  let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
+  let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E
+  (Metric.hasBasis_nhds_isOpen_isBounded x).to_hasBasis'
+    (fun s ⟨h₁, h₂, h₃⟩ ↦ ⟨s, ⟨h₁, h₂, NormedSpace.isVonNBounded_of_isBounded 𝕜 h₃⟩, subset_rfl⟩)
+    (fun _ ⟨h₁, h₂, _⟩ ↦ h₂.mem_nhds h₁)
+
+variable {E} in
+theorem exists_mem_isOpen_isVonNBounded (x : E) : ∃ s, x ∈ s ∧ IsOpen s ∧ IsVonNBounded 𝕜 s :=
+  (hasBasis_nhds_isOpen_isVonNBounded 𝕜 x).ex_mem
+
 end NormedSpace
 
 section NontriviallyNormedField
