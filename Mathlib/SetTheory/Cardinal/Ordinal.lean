@@ -217,7 +217,7 @@ theorem card_opow_omega0 {a : Ordinal} (h : 1 < a) : card (a ^ ω) = max ℵ₀ 
 
 /-! ## Initial ordinals are principal -/
 
-protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipalAdd c.ord := by
+protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsAddPrincipal c.ord := by
   intro a b ha hb
   rw [lt_ord, card_add] at *
   exact add_lt_of_lt hc ha hb
@@ -225,14 +225,14 @@ protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrin
 @[deprecated (since := "2026-12-09")] alias isPrincipal_add_ord := IsAddPrincipal.ord
 
 protected theorem IsInitial.isAddPrincipal {o : Ordinal} (h : IsInitial o) (ho : ω ≤ o) :
-    IsPrincipalAdd o := by
+    IsAddPrincipal o := by
   rw [← h.ord_card]
   apply IsAddPrincipal.ord
   rwa [aleph0_le_card]
 
 @[deprecated (since := "2026-12-09")] alias IsInitial.isPrincipal_add := IsInitial.isAddPrincipal
 
-protected theorem IsAddPrincipal.omega (o : Ordinal) : IsPrincipalAdd (ω_ o) :=
+protected theorem IsAddPrincipal.omega (o : Ordinal) : IsAddPrincipal (ω_ o) :=
   (isInitial_omega o).isAddPrincipal (omega0_le_omega o)
 
 @[deprecated (since := "2026-12-09")] alias isPrincipal_add_omega := IsAddPrincipal.omega
