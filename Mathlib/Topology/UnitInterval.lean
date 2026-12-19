@@ -10,9 +10,6 @@ public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Algebra.Ring.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The unit interval, as a topological space
 

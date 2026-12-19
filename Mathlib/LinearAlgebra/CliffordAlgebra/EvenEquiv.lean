@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Isomorphisms with the even subalgebra of a Clifford algebra
 

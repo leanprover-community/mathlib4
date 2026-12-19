@@ -14,9 +14,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Interval.Set.ProjIcc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions of bounded variation
 

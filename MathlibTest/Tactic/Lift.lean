@@ -11,6 +11,9 @@ public import Mathlib.Order.WithBot
 public import Mathlib.Tactic.Coe
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Some tests of the `lift` tactic. -/
 
 example (n : ℤ) (hn : 0 ≤ n) : 0 ≤ n + 1 := by

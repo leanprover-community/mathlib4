@@ -10,9 +10,6 @@ public import Mathlib.Data.Nat.Log
 
 import Mathlib.Algebra.Ring.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dyadic rationals form an ordered ring
 
