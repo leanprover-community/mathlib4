@@ -133,6 +133,23 @@ theorem inner_apply_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x y 
 
 end IsPartialIsometry
 
+/-- A symmetric operator `T` is a partial isometry if and only if `T ∘L T ∘L T = T`. -/
+theorem _root_.LinearMap.IsSymmetric.isPartialIsometry_iff_self_comp_self_comp_self
+    {T : E →L[𝕜] E} (hS : (T : E →ₗ[𝕜] E).IsSymmetric) :
+    T.IsPartialIsometry ↔ T ∘L T ∘L T = T := by
+  refine ⟨fun hT ↦ ext fun x ↦ ?_, fun h x hx ↦ ?_⟩
+  · -- `T³x - Tx ∈ (ker T)ᗮ` is orthogonal to `(ker T)ᗮ`, hence zero
+    rw [comp_apply, comp_apply, ← sub_eq_zero, ← inner_self_eq_zero (𝕜 := 𝕜), inner_sub_left,
+      hS.apply_clm, hT.inner_apply_apply_of_mem_orthogonal_ker, sub_self]
+    exacts [hS.apply_mem_orthogonal_ker _,
+      sub_mem (hS.apply_mem_orthogonal_ker _) (hS.apply_mem_orthogonal_ker _)]
+  · -- `T²x - x ∈ ker T` is orthogonal to `x`, so `‖Tx‖² = ⟪x, T²x⟫ = ‖x‖²`
+    simp_rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), norm_sq_eq_re_inner (𝕜 := 𝕜),
+      hS.apply_clm]
+    congr 1
+    rw [← sub_eq_zero, ← inner_sub_right]
+    exact Submodule.inner_left_of_mem_orthogonal (by simpa [sub_eq_zero] using congr($h x)) hx
+
 /-! ### Partial isometries between Hilbert spaces -/
 
 section Complete
@@ -251,12 +268,6 @@ theorem isPartialIsometry_iff_self_comp_adjoint_comp_self :
     T.IsPartialIsometry ↔ T ∘L T† ∘L T = T :=
   ⟨IsPartialIsometry.self_comp_adjoint_comp_self, IsPartialIsometry.of_self_comp_adjoint_comp_self⟩
 
-/-- Between Hilbert spaces, a symmetric operator `T` is a partial isometry if and only if
-`T ∘L T ∘L T = T`. -/
-theorem _root_.LinearMap.IsSymmetric.isPartialIsometry_iff_self_comp_self_comp_self
-    {T : E →L[𝕜] E} (hS : (T : E →ₗ[𝕜] E).IsSymmetric) :
-    T.IsPartialIsometry ↔ T ∘L T ∘L T = T := by
-  rw [isPartialIsometry_iff_self_comp_adjoint_comp_self, hS.isSelfAdjoint.adjoint_eq]
 
 @[simp]
 theorem isPartialIsometry_adjoint_iff : T†.IsPartialIsometry ↔ T.IsPartialIsometry :=
