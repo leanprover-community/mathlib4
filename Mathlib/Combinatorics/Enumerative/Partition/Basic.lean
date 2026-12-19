@@ -219,6 +219,10 @@ def odds (n : ℕ) : Finset n.Partition := restricted n (¬ Even ·)
 def distincts (n : ℕ) : Finset n.Partition :=
   Finset.univ.filter fun c => c.parts.Nodup
 
+@[simp]
+theorem mem_distincts {n : ℕ} {p : n.Partition} : p ∈ distincts n ↔ p.parts.Nodup := by
+  simp [distincts]
+
 theorem countRestricted_two (n : ℕ) : countRestricted n 2 = distincts n := by
   congrm Finset.univ.filter fun x ↦ ?_
   rw [Multiset.nodup_iff_count_le_one]
@@ -235,6 +239,16 @@ def oddCountDistincts (n : ℕ) : Finset n.Partition :=
 /-- The finset of partitions into distinct parts with an even number of parts. -/
 def evenCountDistincts (n : ℕ) : Finset n.Partition :=
   (distincts n).filter fun x ↦ Even x.parts.card
+
+@[simp]
+theorem mem_oddCountDistincts {n : ℕ} {p : n.Partition} :
+    p ∈ oddCountDistincts n ↔ p.parts.Nodup ∧ Odd p.parts.card := by
+  simp [oddCountDistincts]
+
+@[simp]
+theorem mem_evenCountDistincts {n : ℕ} {p : n.Partition} :
+    p ∈ evenCountDistincts n ↔ p.parts.Nodup ∧ Even p.parts.card := by
+  simp [evenCountDistincts]
 
 /-- If `1 ≤ a` and `a ≤ n`, partitions of `n` containing `a` as a part are equivalent to
 partitions of `n - a`. The forward map removes one occurrence of `a`, and the inverse adds `a` as

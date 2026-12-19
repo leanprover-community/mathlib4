@@ -29,7 +29,7 @@ $$`
 G_f(X) = \sum_{n = 0}^{\infty} \left(\sum_{p \in P_n'} \prod_{i \in p} f(i)\right) X^n
 = \prod_{i = 1}^{\infty}\left(1 + f(i) X^{i}\right)
 `
-where $`P_n'` is all partitions of $n$ with distinct parts. We give the definition using the first
+where $`P_n'` is all partitions of $`n` with distinct parts. We give the definition using the first
 equation, and prove the second equation in `Nat.Partition.hasProd_genFunDistincts`.
 
 This generating function can be specialized to
@@ -72,7 +72,7 @@ def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
 equivalent to `Nat.Partition.genFun` with a character `f(i, c)` where only `f(i, 1)` are non-zero
 and are equal to `f(i)`. (See `Nat.Partition.genFunDistincts_eq_genFun`) -/
 def genFunDistincts (f : ℕ → R) : R⟦X⟧ :=
-  PowerSeries.mk fun n ↦ ∑ p ∈ Nat.Partition.distincts n, (p.parts.map f).prod
+  PowerSeries.mk fun n ↦ ∑ p ∈ distincts n, (p.parts.map f).prod
 
 @[simp]
 lemma coeff_genFun (f : ℕ → ℕ → R) (n : ℕ) :
@@ -81,7 +81,7 @@ lemma coeff_genFun (f : ℕ → ℕ → R) (n : ℕ) :
 
 @[simp]
 lemma coeff_genFunDistincts (f : ℕ → R) (n : ℕ) :
-    (genFunDistincts f).coeff n = ∑ p ∈ Nat.Partition.distincts n, (p.parts.map f).prod :=
+    (genFunDistincts f).coeff n = ∑ p ∈ distincts n, (p.parts.map f).prod :=
   PowerSeries.coeff_mk _ _
 
 theorem genFunDistincts_eq_genFun (f : ℕ → R) :
@@ -90,12 +90,10 @@ theorem genFunDistincts_eq_genFun (f : ℕ → R) :
   rw [coeff_genFunDistincts, coeff_genFun]
   refine sum_of_injOn id (Set.injOn_id _) (by simp) (fun p _ hp ↦ ?_) (fun p hp ↦ ?_)
   · obtain ⟨i, hi⟩ : ∃ i, 1 < p.parts.count i := by
-      simpa [distincts, Multiset.nodup_iff_count_le_one] using hp
-    have : i ∈ p.parts.toFinsupp.support := by
-      simpa [Multiset.mem_toFinset] using Multiset.one_le_count_iff_mem.mp hi.le
-    apply prod_eq_zero this
-    simp [hi.ne.symm]
-  · have hp : p.parts.Nodup := by simpa [distincts] using hp
+      simpa [Multiset.nodup_iff_count_le_one] using hp
+    refine prod_eq_zero (i := i) ?_ (by simp [hi.ne'])
+    simpa using Multiset.one_le_count_iff_mem.mp hi.le
+  · rw [mem_distincts] at hp
     simp +contextual [Finsupp.prod, prod_eq_multiset_prod, Multiset.dedup_eq_self.mpr hp,
       Multiset.count_eq_one_of_mem hp]
 
@@ -230,6 +228,8 @@ theorem multipliable_one_add_genFunTerm (f : ℕ → ℕ → R) :
     Multipliable fun i ↦ 1 + genFunTerm f (i + 1) :=
   (hasProd_genFun f).multipliable
 
+@[deprecated (since := "2026-08-30")] alias multipliable_genFun := multipliable_one_add_genFunTerm
+
 theorem hasProd_genFunDistincts (f : ℕ → R) :
     HasProd (fun i ↦ 1 + f (i + 1) • X ^ (i + 1)) (genFunDistincts f) := by
   rw [genFunDistincts_eq_genFun]
@@ -239,11 +239,8 @@ theorem hasProd_genFunDistincts (f : ℕ → R) :
   · simp [hn]
   suffices n ≠ 0 → i + 1 ∣ n → n / (i + 1) = 1 → 0 = f (i + 1) by
     simpa [hn, genFunTerm, Pi.single_apply]
-  intro h0 h1 h2
-  obtain ⟨j, rfl⟩ := h1
+  rintro - ⟨j, rfl⟩ h
   simp_all
-
-@[deprecated (since := "2026-08-30")] alias multipliable_genFun := multipliable_one_add_genFunTerm
 
 variable [T2Space R]
 
@@ -261,5 +258,9 @@ theorem hasProd_genFun' (f : ℕ → ℕ → R) :
 theorem genFun_eq_tprod (f : ℕ → ℕ → R) :
     genFun f = ∏' i, (1 + genFunTerm f (i + 1)) :=
   (hasProd_genFun f).tprod_eq.symm
+
+theorem genFunDistincts_eq_tprod (f : ℕ → R) :
+    genFunDistincts f = ∏' i, (1 + f (i + 1) • X ^ (i + 1)) :=
+  (hasProd_genFunDistincts f).tprod_eq.symm
 
 end Nat.Partition
