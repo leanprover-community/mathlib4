@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Associated primes of a module
 

@@ -22,7 +22,8 @@ import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
 ## References
 
-* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005], section 1.2
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], section
+  1.2
 -/
 
 @[expose] public section

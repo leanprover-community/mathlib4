@@ -333,7 +333,7 @@ end ContinuousLinearEquiv
 
 end Normed
 
-/-- A bounded bilinear form `B` in a real normed space is *coercive*
+/-- A bounded bilinear form `B` in a real normed space is _coercive_
 if there is some positive constant C such that `C * ‖u‖ * ‖u‖ ≤ B u u`.
 -/
 def IsCoercive [SeminormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) : Prop :=

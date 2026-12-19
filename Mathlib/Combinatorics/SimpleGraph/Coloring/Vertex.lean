@@ -12,9 +12,6 @@ public import Mathlib.Order.Setoid.Partition
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graph Coloring
 
