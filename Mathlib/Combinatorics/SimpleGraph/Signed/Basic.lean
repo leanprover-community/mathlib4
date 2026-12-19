@@ -36,9 +36,9 @@ equal labels and negative edges join different labels.
 
 ## References
 
-* [Harary1953] F. Harary, *On the notion of balance of a signed graph*.
-* [CartwrightHarary1956] D. Cartwright and F. Harary, *Structural balance:
-  a generalization of Heider's theory*.
+* [Harary1953] F. Harary, "On the notion of balance of a signed graph".
+* [CartwrightHarary1956] D. Cartwright and F. Harary, "Structural balance:
+  a generalization of Heider's theory".
 -/
 
 namespace SimpleGraph
@@ -193,3 +193,4 @@ theorem balanced_iff_hasBalancedPartition :
 end Signed
 
 end SimpleGraph
+
