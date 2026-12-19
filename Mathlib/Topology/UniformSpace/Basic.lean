@@ -1168,6 +1168,14 @@ theorem tendsto_nhds_left {f : Filter Y} {u : Y → X} {a : X} :
     Tendsto u f (𝓝 a) ↔ Tendsto (fun x => (u x, a)) f (𝓤 X) := by
   rw [nhds_eq_comap_uniformity', tendsto_comap_iff]; rfl
 
+/-- The exceptional set of `x` on the right-hand side may depend on the entourage `s i`. -/
+theorem _root_.Filter.HasBasis.eventually_tendsto_nhds_iff {l : Filter Z} [CountableInterFilter l]
+    {la : Z → Filter Y} [(𝓤 X).IsCountablyGenerated] {p : ι → Prop} {s : ι → SetRel X X}
+    (h : (𝓤 X).HasBasis p s) {u : Z → Y → X} {a : Z → X} :
+    (∀ᶠ x in l, Tendsto (u x) (la x) (𝓝 (a x))) ↔
+      ∀ i, p i → ∀ᶠ x in l, ∀ᶠ n in la x, (u x n, a x) ∈ s i := by
+  simp_rw [tendsto_nhds_left, h.eventually_tendsto_right_iff]
+
 theorem continuousAt_iff'_right [TopologicalSpace Y] {f : Y → X} {b : Y} :
     ContinuousAt f b ↔ Tendsto (fun x => (f b, f x)) (𝓝 b) (𝓤 X) := by
   rw [ContinuousAt, tendsto_nhds_right]
