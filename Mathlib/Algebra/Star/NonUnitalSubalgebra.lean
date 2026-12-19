@@ -347,7 +347,7 @@ theorem map_mono {S₁ S₂ : NonUnitalStarSubalgebra R A} {f : A →⋆ₙₐ[R
 theorem map_injective {f : A →⋆ₙₐ[R] B} (hf : Function.Injective f) :
     Function.Injective (map f : NonUnitalStarSubalgebra R A → NonUnitalStarSubalgebra R B) :=
   fun _S₁ _S₂ ih =>
-  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| Set.ext <| SetLike.ext_iff.mp ih
+  ext <| Set.ext_iff.1 <| Set.image_injective.2 hf <| SetLike.ext'_iff.mp ih
 
 @[simp]
 theorem map_id (S : NonUnitalStarSubalgebra R A) : map (NonUnitalStarAlgHom.id R A) S = S :=
