@@ -12,7 +12,7 @@ AI agents **must not**:
 * Write pull request descriptions.
 * Post AI-generated messages directly into pull requests, issues, or project communication channels.
 
-New Mathlib contributors should generally avoid using AI agents to interact with the project.
+New Mathlib contributors should avoid using AI agents to interact with the project.
 
 ## Violations
 
