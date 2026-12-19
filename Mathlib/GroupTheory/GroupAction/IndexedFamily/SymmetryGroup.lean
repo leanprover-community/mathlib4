@@ -113,7 +113,7 @@ variable (G) in
   simp [equivCongr, ← Function.comp_assoc, comp_symm_eq, ← Pi.smul_comp]
 
 lemma symmetryGroup_smul (t : ι → X) (g : G) :
-    symmetryGroup G (g • t) = (ConjAct.toConjAct g) • symmetryGroup G t := by
+    symmetryGroup G (g • t) = ConjAct.toConjAct g • symmetryGroup G t := by
   simp_rw [← prodMk_one_smul, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   ext h
   simp only [Subgroup.mem_map, MulAction.mem_stabilizer_iff, MulEquiv.coe_toMonoidHom,
