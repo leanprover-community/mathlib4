@@ -193,4 +193,3 @@ theorem balanced_iff_hasBalancedPartition :
 end Signed
 
 end SimpleGraph
-
