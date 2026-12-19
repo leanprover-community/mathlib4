@@ -6,7 +6,7 @@ Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Anne 
 -/
 module
 
-public import Mathlib.Algebra.Module.Torsion.Pi
+public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 import Mathlib.Algebra.Module.LinearMap.Defs
@@ -27,6 +27,29 @@ variable {R R' S M M' : Type*}
 
 namespace LinearMap
 
+section Module
+variable [Semiring R] [Semiring R'] [AddCommMonoid M] [AddCommMonoid M'] [Module R M] [Module R' M']
+  {σ : R →+* R'} [Semiring S] [Module S M'] [SMulCommClass R' S M']
+
+instance module : Module S (M →ₛₗ[σ] M') := FunLike.module
+
+end Module
+
+section RestrictScalarsAsLinearMap
+
+variable (R R₁ S M N : Type*) [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid N]
+  [Module R M] [Module R N] [Module S M] [Module S N] [CompatibleSMul M N R S]
+  [Semiring R₁] [Module R₁ N] [SMulCommClass S R₁ N] [SMulCommClass R R₁ N]
+
+/-- `LinearMap.restrictScalars` as a `LinearMap`. -/
+@[simps apply]
+def restrictScalarsₗ : (M →ₗ[S] N) →ₗ[R₁] M →ₗ[R] N where
+  toFun := restrictScalars R
+  map_add' := restrictScalars_add
+  map_smul' := restrictScalars_smul
+
+end RestrictScalarsAsLinearMap
+
 section toFunAsLinearMap
 
 variable {R M N A : Type*} [Semiring R] [Semiring A]
@@ -35,12 +58,14 @@ variable {R M N A : Type*} [Semiring R] [Semiring A]
 variable (R M N A) in
 /-- `A`-linearly coerce an `R`-linear map from `M` to `N` to a function, when `N` has
 commuting `R`-module and `A`-module structures. -/
+@[deprecated FunLike.coeLinearMap +typeChanged (since := "2026-12-18")]
 def ltoFun : (M →ₗ[R] N) →ₗ[A] (M → N) where
   toFun f := f.toFun
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-@[simp] lemma ltoFun_apply {f : M →ₗ[R] N} : ltoFun R M N A f = f := rfl
+@[deprecated FunLike.coeLinearMap_apply +typeChanged (since := "2026-12-18")]
+lemma ltoFun_apply {f : M →ₗ[R] N} : ltoFun R M N A f = f := rfl
 
 end toFunAsLinearMap
 
@@ -102,12 +127,12 @@ section Module
 variable [Semiring S] [Module S M] [Module S M'] [SMulCommClass R' S M']
 
 instance [Module.IsTorsionFree S M'] : Module.IsTorsionFree S (M →ₛₗ[σ₁₂] M') :=
-  coe_injective.moduleIsTorsionFree _ coe_smul
+  FunLike.moduleIsTorsionFree
 
 set_option backward.isDefEq.respectTransparency false in
 instance [SMulCommClass R S M] : Module Sᵈᵐᵃ (M →ₛₗ[σ₁₂] M') where
   add_smul _ _ _ := ext fun _ ↦ by
-    simp_rw [LinearMap.add_apply, DomMulAct.smul_linearMap_apply, ← map_add, ← add_smul]; rfl
+    simp_rw [add_apply, DomMulAct.smul_linearMap_apply, ← map_add, ← add_smul]; rfl
   zero_smul _ := ext fun _ ↦ by
     simp [DomMulAct.smul_linearMap_apply, DomMulAct.mk, MulOpposite.opEquiv]
 
