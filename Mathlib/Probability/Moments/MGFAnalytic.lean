@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Probability.Moments.ComplexMGF
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-!
 # The moment-generating function is analytic
@@ -21,14 +21,11 @@ is analytic on the interior of `integrableExpSet X μ`, the interval on which it
 * `analyticOn_mgf`: the moment-generating function is analytic on the interior of the interval
   on which it is defined.
 * `iteratedDeriv_mgf`: the n-th derivative of the mgf at `t` is `μ[X ^ n * exp (t * X)]`.
-
 * `analyticOn_cgf`: the cumulant-generating function is analytic on the interior of the interval
   `integrableExpSet X μ`.
-
 -/
 
 public section
-
 
 open MeasureTheory Filter Real
 

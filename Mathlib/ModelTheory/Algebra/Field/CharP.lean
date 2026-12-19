@@ -5,8 +5,8 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.ModelTheory.Algebra.Ring.FreeCommRing
 public import Mathlib.ModelTheory.Algebra.Field.Basic
+public import Mathlib.ModelTheory.Algebra.Ring.FreeCommRing
 
 import Mathlib.Algebra.CharP.Basic
 
@@ -18,7 +18,7 @@ language of rings
 
 ## Main definitions
 
-- `FirstOrder.Language.Theory.fieldOfChar` : the first-order theory of fields of characteristic `p`
+* `FirstOrder.Language.Theory.fieldOfChar` : the first-order theory of fields of characteristic `p`
   as a theory over the language of rings
 -/
 

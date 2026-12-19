@@ -5,8 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.Algebra.MonoidAlgebra.Defs
+public import Mathlib.RingTheory.Ideal.Span
 
 import Mathlib.RingTheory.Ideal.BigOperators
 
@@ -15,7 +15,6 @@ import Mathlib.RingTheory.Ideal.BigOperators
 -/
 
 public section
-
 
 variable {k A G : Type*}
 

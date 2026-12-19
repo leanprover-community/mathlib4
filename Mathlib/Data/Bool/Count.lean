@@ -5,8 +5,8 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.List.Chain
 public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Data.List.Chain
 
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Order.Monoid.NatCast
@@ -22,7 +22,6 @@ the number of `false`s by at most one. We provide several versions of these stat
 -/
 
 public section
-
 
 namespace List
 

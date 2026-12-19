@@ -344,9 +344,9 @@ lemma deriv2_qaryEntropy :
       rw [deriv_fun_sub ?_ (differentiableAt_log xne0)]
       · rw [deriv.log differentiableAt_fun_id xne0]
         simp only [deriv_id'', one_div]
-        · have {q : ℝ} (p : ℝ) : DifferentiableAt ℝ (fun p => q - p) p := by fun_prop
-          simp [field, sub_ne_zero_of_ne xne1.symm, this]
-          ring
+        have {q : ℝ} (p : ℝ) : DifferentiableAt ℝ (fun p => q - p) p := by fun_prop
+        simp [field, sub_ne_zero_of_ne xne1.symm, this]
+        ring
       · apply DifferentiableAt.add
         · simp only [differentiableAt_const]
         exact DifferentiableAt.log (by fun_prop) (sub_ne_zero.mpr xne1.symm)
@@ -368,7 +368,7 @@ lemma deriv2_binEntropy : deriv^[2] binEntropy p = -1 / (p * (1 - p)) :=
 
 /-! ### Strict monotonicity of entropy -/
 
-/-- Qary entropy is strictly increasing in the interval [0, 1 - q⁻¹]. -/
+/-- Qary entropy is strictly increasing in the interval `[0, 1 - q⁻¹]`. -/
 lemma qaryEntropy_strictMonoOn (qLe2 : 2 ≤ q) :
     StrictMonoOn (qaryEntropy q) (Icc 0 (1 - 1 / q)) := by
   intro p1 hp1 p2 hp2 p1le2
@@ -396,7 +396,7 @@ lemma qaryEntropy_strictMonoOn (qLe2 : 2 ≤ q) :
         linarith
     exact (ne_of_gt (lt_add_neg_iff_lt.mp this : p < 1)).symm
 
-/-- Qary entropy is strictly decreasing in the interval [1 - q⁻¹, 1]. -/
+/-- Qary entropy is strictly decreasing in the interval `[1 - q⁻¹, 1]`. -/
 lemma qaryEntropy_strictAntiOn (qLe2 : 2 ≤ q) :
     StrictAntiOn (qaryEntropy q) (Icc (1 - 1 / q) 1) := by
   intro p1 hp1 p2 hp2 p1le2
@@ -411,7 +411,7 @@ lemma qaryEntropy_strictAntiOn (qLe2 : 2 ≤ q) :
     · simp only [sub_neg, gt_iff_lt]
       rw [← log_mul (by linarith) (by linarith)]
       apply Real.strictMonoOn_log (mem_Ioi.mpr (show 0 < (↑q - 1) * (1 - p) by nlinarith))
-      · simp_all only [mem_Ioi]
+      · simp only [mem_Ioi]
         linarith
       · have qpos : 0 < (q : ℝ) := by positivity
         ring_nf
@@ -424,12 +424,12 @@ lemma qaryEntropy_strictAntiOn (qLe2 : 2 ≤ q) :
         nlinarith
     exact (ne_of_gt (lt_add_neg_iff_lt.mp zero_lt_1_sub_p : p < 1)).symm
 
-/-- Binary entropy is strictly increasing in interval [0, 1/2]. -/
+/-- Binary entropy is strictly increasing in interval `[0, 1/2]`. -/
 lemma binEntropy_strictMonoOn : StrictMonoOn binEntropy (Icc 0 2⁻¹) := by
   rw [show Icc (0 : ℝ) 2⁻¹ = Icc 0 (1 - 1 / 2) by norm_num, ← qaryEntropy_two]
   exact qaryEntropy_strictMonoOn (by rfl)
 
-/-- Binary entropy is strictly decreasing in interval [1/2, 1]. -/
+/-- Binary entropy is strictly decreasing in interval `[1/2, 1]`. -/
 lemma binEntropy_strictAntiOn : StrictAntiOn binEntropy (Icc 2⁻¹ 1) := by
   rw [show (Icc (2⁻¹ : ℝ) 1) = Icc (1 / 2) 1 by simp, ← qaryEntropy_two]
   convert qaryEntropy_strictAntiOn (by rfl) using 1
@@ -441,10 +441,10 @@ lemma strictConcaveOn_qaryEntropy : StrictConcaveOn ℝ (Icc 0 1) (qaryEntropy q
   apply strictConcaveOn_of_deriv2_neg (convex_Icc 0 1) qaryEntropy_continuous.continuousOn
   intro p hp
   rw [deriv2_qaryEntropy]
-  · simp_all only [interior_Icc, mem_Ioo]
-    apply div_neg_of_neg_of_pos
-    · norm_num [show 0 < log 2 by positivity]
-    · simp_all only [mul_pos_iff_of_pos_left, sub_pos]
+  simp_all only [interior_Icc, mem_Ioo]
+  apply div_neg_of_neg_of_pos
+  · norm_num [show 0 < log 2 by positivity]
+  · simp_all only [mul_pos_iff_of_pos_left, sub_pos]
 
 lemma strictConcave_binEntropy : StrictConcaveOn ℝ (Icc 0 1) binEntropy :=
   qaryEntropy_two ▸ strictConcaveOn_qaryEntropy
