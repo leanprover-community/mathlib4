@@ -5,6 +5,7 @@ Authors: Rémy Degenne
 -/
 module
 
+public import Mathlib.Analysis.Convex.Cone.Basic
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Order.Filter.Ring
@@ -147,7 +148,7 @@ private theorem ae_nonneg_of_forall_setIntegral_nonneg_real {f : α → ℝ} (hf
       rw [← μ.restrict_toMeasurable mus.ne]
       exact hf_zero _ (measurableSet_toMeasurable ..) (by rwa [measure_toMeasurable])
 
-private theorem ae_mem_of_forall_setIntegral_mem (C : ProperCone ℝ E) {f : α → E}
+theorem ae_mem_of_forall_setIntegral_mem (C : ProperCone ℝ E) {f : α → E}
     (hf : Integrable f μ) (hC : ∀ s, MeasurableSet s → μ s < ∞ → ∫ x in s, f x ∂μ ∈ C) :
     ∀ᵐ x ∂μ, f x ∈ C := by
   obtain ⟨ae_range, ae_range_separable, mem_ae_range⟩ :=
