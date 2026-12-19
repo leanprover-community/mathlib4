@@ -127,6 +127,7 @@ variable {α E : Type*} {m m0 : MeasurableSpace α} {μ : Measure α}
 
 section AeEqOfForallSetIntegralEq
 
+-- Special case of `ae_nonneg_of_forall_setIntegral_nonneg` which we need in its proof
 private theorem ae_nonneg_of_forall_setIntegral_nonneg_real {f : α → ℝ} (hf : Integrable f μ)
     (hf_zero : ∀ s, MeasurableSet s → μ s < ∞ → 0 ≤ ∫ x in s, f x ∂μ) : 0 ≤ᵐ[μ] f := by
   simp_rw [EventuallyLE, Pi.zero_apply]
