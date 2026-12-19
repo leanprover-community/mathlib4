@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Euclidean.Altitude
 public import Mathlib.Geometry.Euclidean.Circumcenter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monge point and orthocenter
 
@@ -34,8 +37,8 @@ generalization, the Monge point of a simplex.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Monge_point>
-* <https://en.wikipedia.org/wiki/Orthocentric_system>
+* {url}`https://en.wikipedia.org/wiki/Monge_point`
+* {url}`https://en.wikipedia.org/wiki/Orthocentric_system`
 * Małgorzata Buba-Brzozowa, [The Monge Point and the 3(n+1) Point
   Sphere of an
   n-Simplex](https://pdfs.semanticscholar.org/6f8b/0f623459c76dac2e49255737f8f0f4725d16.pdf)

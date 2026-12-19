@@ -11,6 +11,9 @@ import Mathlib.Topology.Algebra.UniformField
 import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 import Mathlib.Topology.Algebra.WithZeroTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valued fields and their completions
 
@@ -29,6 +32,10 @@ a completion `hat K` which is a topological field. We also prove that `K` is aut
 separated, so the map from `K` to `hat K` is injective.
 
 Then we extend the valuation given on `K` to a valuation on `hat K`.
+
+## References
+
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_]
 -/
 
 @[expose] public section
@@ -50,7 +57,7 @@ section Valued
 open Valued
 
 /-- The topology coming from a valuation on a division ring makes it a topological division ring
-[BouAC, VI.5.1 middle of Proposition 1] -/
+{cite "bourbaki1989b"}[Bourbaki 1989], VI.5.1 middle of Proposition 1 -/
 instance (priority := 100) Valued.isTopologicalDivisionRing [Valued K Γ₀] :
     IsTopologicalDivisionRing K :=
   { (by infer_instance : IsTopologicalRing K) with
