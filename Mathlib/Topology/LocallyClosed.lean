@@ -74,7 +74,7 @@ lemma coborder_eq_union_frontier_compl :
 
 lemma coborder_eq_univ_iff :
     coborder s = univ ↔ IsClosed s := by
-  simp [coborder, closure_subset_iff_isClosed]
+  simp [coborder, sdiff_eq_empty, closure_subset_iff_isClosed]
 
 alias ⟨_, IsClosed.coborder_eq⟩ := coborder_eq_univ_iff
 
