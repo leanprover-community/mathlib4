@@ -130,7 +130,7 @@ lemma conj_mem_symmetryGroup_smul_iff {t : ι → X} (g : G) {g' : G} :
 
 lemma mem_symmetryGroup_smul_iff {t : ι → X} {g g' : G} :
     g' ∈ symmetryGroup G (g • t) ↔ g⁻¹ * g' * g ∈ symmetryGroup G t := by
-  convert mem_symmetryGroup_smul_iff g
+  convert conj_mem_symmetryGroup_smul_iff g
   simp [mul_assoc]
 
 variable (G) in
