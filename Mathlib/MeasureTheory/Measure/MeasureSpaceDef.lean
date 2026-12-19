@@ -379,7 +379,7 @@ section MeasureSpace
 
 This is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`.
 -/
-notation3 "∀ᵐ "(...)", "r:(scoped P =>
+notation! "∀ᵐ "(...)", "r:(scoped P =>
   Filter.Eventually P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
 /--
@@ -388,7 +388,7 @@ w.r.t. the volume measure.
 
 This is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`.
 -/
-notation3 "∃ᵐ "(...)", "r:(scoped P =>
+notation! "∃ᵐ "(...)", "r:(scoped P =>
   Filter.Frequently P <| MeasureTheory.ae MeasureTheory.MeasureSpace.volume) => r
 
 /-- The tactic `exact volume`, to be used in optional (`autoParam`) arguments. -/
