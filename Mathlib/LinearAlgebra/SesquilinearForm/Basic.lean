@@ -382,18 +382,30 @@ end AddCommGroup
 
 section Module
 
-variable {R T : Type*} [Semiring R] [Semiring T]
-variable [Module R M] [Module R M']
-variable [Module R N] [Module R N']
-variable [Module T P] [SMulCommClass T T P] {ρ : R →+* T}
+variable {T : Type*} [Semiring T] [Module T P] [SMulCommClass T T P]
 
+section RingHom
+
+variable {σ₁ : R₁ →+* T} {σ₂ : S₁ →+* T} {ρ₁ : R₂ →+* T} {ρ₂ : S₂ →+* T}
+variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
+
+theorem IsAdjointPair.smul_ringHom {κ : R₂ →+* S₁} [RingHomCompTriple κ σ₂ ρ₁]
+    {f : M → M'} {g : N' → N} (c : R₂) (h : IsAdjointPair B B' f g) :
+    IsAdjointPair B B' (c • f) (κ c • g) := fun x y ↦ by
+  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
+    map_smulₛₗ (B x), h x y, RingHomCompTriple.comp_apply]
+
+end RingHom
+
+variable {R : Type*} [Semiring R]
+variable [Module R M] [Module R M'] [Module R N] [Module R N']
+variable {ρ : R →+* T}
 variable {B : M →ₛₗ[ρ] N →ₛₗ[ρ] P} {B' : M' →ₛₗ[ρ] N' →ₛₗ[ρ] P}
 
 theorem IsAdjointPair.smul {f : M → M'} {g : N' → N} (c : R)
     (h : IsAdjointPair B B' f g) :
-    IsAdjointPair B B' (c • f) (c • g) := fun x y ↦ by
-  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
-    map_smulₛₗ (B x), h x y]
+    IsAdjointPair B B' (c • f) (c • g) :=
+  h.smul_ringHom (κ := RingHom.id R) c
 
 end Module
 
