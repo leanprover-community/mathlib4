@@ -1498,3 +1498,5 @@ theorem _root_.MeasureTheory.Integrable.hasSum_intervalIntegral_comp_add_int (hf
 end HasSum
 
 end intervalIntegral
+
+set_option linter.style.longFile 1700
