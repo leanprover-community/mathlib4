@@ -31,8 +31,11 @@ variable (α) in
 structure NonemptyChain [LE α] where
   /-- The underlying set of a nonempty chain -/
   carrier : Set α
-  nonempty' : carrier.Nonempty
+  nonempty : carrier.Nonempty
   isLEChain : IsLEChain carrier
+
+@[deprecated (since := "2026-12-18")] alias NonemptyChain.nonempty' := NonemptyChain.nonempty
+@[deprecated (since := "2026-12-18")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain
 
 instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier
