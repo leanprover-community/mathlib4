@@ -418,7 +418,7 @@ variable [OrderBot ι] [OrderTop ι]
 integers, and `i ≤ j`, this is the object `E^n₁(⊥ ≤ i ≤ j ≤ ⊤)`. -/
 @[implicit_reducible]
 noncomputable def pageInfinity (n₀ n₁ n₂ : ℤ)
-    (i j : ι) (hij : i ≤ j := by lia)
+    (i j : ι) (hij : i ≤ j := by grind)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) : C :=
   X.E (homOfLE bot_le) (homOfLE hij) (homOfLE le_top) n₀ n₁ n₂ hn₁ hn₂
 
