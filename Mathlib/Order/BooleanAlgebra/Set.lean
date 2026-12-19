@@ -572,9 +572,9 @@ lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := by simp [sdiff_eq_e
 
 @[simp] alias ⟨_, singleton_sdiff_of_mem⟩ := singleton_sdiff_iff_mem
 
-lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := by simp
+lemma singleton_sdiff_iff_notMem : {a} \ s = {a} ↔ a ∉ s := by simp
 
-@[simp] alias ⟨_, singleton_sdiff_of_not_mem⟩ := singleton_sdiff_iff_not_mem
+@[simp] alias ⟨_, singleton_sdiff_of_notMem⟩ := singleton_sdiff_iff_notMem
 
 @[simp]
 lemma sdiff_singleton_eq_self (h : a ∉ s) : s \ {a} = s :=
