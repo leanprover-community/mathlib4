@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michael Stoll, David Loeffler, Terence Tao
+Authors: Michael Stoll, David Loeffler, Terence Tao, Haruto Chan
 -/
 module
 
@@ -24,7 +24,9 @@ These results are prerequisites for the **Prime Number Theorem** and
 
 Using the functional equation, these results are extended to the left half-plane in
 `LFunction_eq_zero_iff_of_re_nonpos` and `riemannZeta_eq_zero_iff_of_re_nonpos`, excluding negative
-integers and negative even integers respectively.
+integers and negative even integers respectively. Using the Euler–Maclaurin representation
+`riemannZeta_eq_inv_sub_add_one_sub_mul_integral`, we also show that `riemannZeta x < 0` on
+`(0, 1)`, yielding the complete characterization of real zeros `riemannZeta_ofReal_eq_zero_iff`.
 
 As a byproduct of the above analysis, non-vanishing theorems for the root number or Gauss sum
 associated to a Dirichlet L-function are also provided.
@@ -491,3 +493,73 @@ theorem _root_.riemannZeta_eq_zero_iff_of_re_nonpos {s : ℂ} (hs : s.re ≤ 0) 
 end nonvanishing
 
 end DirichletCharacter
+
+section real_axis
+
+open MeasureTheory
+
+/-- On `(0, 1)`, the real part of the Riemann zeta function satisfies
+`(riemannZeta x).re ≤ x / (x - 1)`. -/
+theorem riemannZeta_re_le_div_of_pos_of_lt_one {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) :
+    (riemannZeta x).re ≤ x / (x - 1) := by
+  have hx1' : x - 1 ≠ 0 := sub_ne_zero.mpr hx₁.ne
+  have hI : ∫ t : ℝ in Set.Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-((x : ℂ) + 1)) =
+      ↑(∫ t : ℝ in Set.Ioi 1, Int.fract t * t ^ (-(x + 1))) := by
+    rw [← integral_complex_ofReal]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t (ht : 1 < t) ↦ ?_
+    rw [show -((x : ℂ) + 1) = (-(x + 1) : ℝ) by push_cast; rfl,
+      ← ofReal_cpow (by linarith), ofReal_mul]
+  have hnonneg : 0 ≤ x * ∫ t : ℝ in Set.Ioi 1, Int.fract t * t ^ (-(x + 1)) :=
+    mul_nonneg hx₀.le <| setIntegral_nonneg measurableSet_Ioi fun t (ht : 1 < t) ↦
+      mul_nonneg (Int.fract_nonneg t) (Real.rpow_nonneg (by linarith) _)
+  calc
+    (riemannZeta x).re =
+        (((x : ℂ) - 1)⁻¹ + 1 -
+          (x : ℂ) * ∫ t : ℝ in Set.Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-((x : ℂ) + 1))).re :=
+      congrArg Complex.re <|
+        riemannZeta_eq_inv_sub_add_one_sub_mul_integral (by simpa) (by exact_mod_cast hx₁.ne)
+    _ = ((x - 1)⁻¹ + 1 - x * ∫ t : ℝ in Set.Ioi 1, Int.fract t * t ^ (-(x + 1))) := by
+      rw [hI]
+      norm_cast
+    _ = x / (x - 1) - x * ∫ t : ℝ in Set.Ioi 1, Int.fract t * t ^ (-(x + 1)) := by field
+    _ ≤ x / (x - 1) := sub_le_self _ hnonneg
+
+/-- The real part of the Riemann zeta function is negative on `(0, 1)`. -/
+theorem riemannZeta_re_neg_of_pos_of_lt_one {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) :
+    (riemannZeta x).re < 0 :=
+  (riemannZeta_re_le_div_of_pos_of_lt_one hx₀ hx₁).trans_lt <|
+    div_neg_of_pos_of_neg hx₀ (sub_neg.mpr hx₁)
+
+/-- The Riemann zeta function is negative in `ComplexOrder` on `(0, 1)`.
+This means it is a negative real number: both `(riemannZeta x).re < 0` and `(riemannZeta x).im = 0`.
+-/
+theorem riemannZeta_neg_of_pos_of_lt_one {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) :
+    riemannZeta x < 0 :=
+  Complex.lt_def.mpr ⟨by simpa using riemannZeta_re_neg_of_pos_of_lt_one hx₀ hx₁, by simp⟩
+
+/-- The Riemann zeta function does not vanish on `(0, 1)`. -/
+theorem riemannZeta_ne_zero_of_pos_of_lt_one {x : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) :
+    riemannZeta x ≠ 0 :=
+  (riemannZeta_neg_of_pos_of_lt_one hx₀ hx₁).ne
+
+/-- **The real zeros of `ζ` are exactly the negative even integers `-2 * (n + 1)`**. -/
+theorem riemannZeta_ofReal_eq_zero_iff {x : ℝ} :
+    riemannZeta x = 0 ↔ ∃ n : ℕ, x = -2 * (n + 1) := by
+  constructor
+  · intro hz
+    rcases le_or_gt x 0 with hx | hx
+    · obtain ⟨n, hn⟩ := (riemannZeta_eq_zero_iff_of_re_nonpos (by simpa)).mp hz
+      exact ⟨n, by exact_mod_cast hn⟩
+    · rcases lt_or_ge x 1 with hx₁ | hx₁
+      · exact (riemannZeta_ne_zero_of_pos_of_lt_one hx hx₁ hz).elim
+      · exact (riemannZeta_ne_zero_of_one_le_re (by simpa) hz).elim
+  · rintro ⟨n, rfl⟩
+    simpa [show ((-2 * (n + 1) : ℝ) : ℂ) = -2 * ((n : ℂ) + 1) by push_cast; ring] using
+      riemannZeta_neg_two_mul_nat_add_one n
+
+/-- The Riemann zeta function does not vanish at any real number outside `-2 * (n + 1)`. -/
+theorem riemannZeta_ofReal_ne_zero {x : ℝ} (hx : ∀ n : ℕ, x ≠ -2 * (n + 1)) :
+    riemannZeta x ≠ 0 := by
+  simpa [riemannZeta_ofReal_eq_zero_iff] using hx
+
+end real_axis
