@@ -699,7 +699,6 @@ def induceEmb {s : Set V} {t : Set W} (f : G ↪g G') (hfst : s.MapsTo f t) :
     simp [Set.MapsTo.restrict, Subtype.map]
   map_rel_iff' {u v} := by simp [Set.MapsTo.restrict, Subtype.map]
 
-
 end Embedding
 
 section induceIso
