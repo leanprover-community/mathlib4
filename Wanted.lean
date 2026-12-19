@@ -1,4 +1,4 @@
-module  -- shake: keep-all --deprecated_module: ignore
+module -- shake: keep-all -- deprecated_module: ignore
 
 public import Wanted.AlgebraicGeometry.Group.Jacobian
 public import Wanted.Analysis.Convex.Cone.Basic
@@ -10,6 +10,7 @@ public import Wanted.Geometry.Euclidean.Volume.Measure
 public import Wanted.Geometry.Manifold.PoincareConjecture
 public import Wanted.Geometry.Manifold.SmoothEmbedding
 public import Wanted.GroupTheory.GroupAction.Jordan
+public import Wanted.LinearAlgebra.Matrix.Cartan.Basic
 public import Wanted.Order.KrullDimension
 public import Wanted.Probability.Combinatorics.BinomialRandomGraph.Defs
 public import Wanted.Probability.Distributions.Binomial

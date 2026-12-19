@@ -6,8 +6,10 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.Polynomial.Basic
-public import Mathlib.Logic.Function.Const
+
+import Mathlib.Analysis.Calculus.DSlope
+import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.Logic.Function.Const
 
 /-!
 # Liouville's theorem
