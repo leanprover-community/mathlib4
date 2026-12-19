@@ -30,26 +30,32 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 ## Main results
 
-- An invertible module is finite and projective (provided as instances).
+* An invertible module is finite and projective (provided as instances).
 
-- `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
+* `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
   the ring, i.e. its class is trivial in the Picard group.
 
-- `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
+* `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
   `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at the last two spots.
-  See Theorem 2.4 in [RobertsSingh1993] or Exercise I.3.7(iv) and Proposition I.3.5 in [Weibel2013].
+  See Theorem 2.4 in {cite "RobertsSingh1993"}[Roberts–Singh 1993] or Exercise I.3.7(iv) and
+  Proposition I.3.5 in {cite "Weibel2013"}[Weibel 2013].
 
 ## References
 
-- https://qchu.wordpress.com/2014/10/19/the-picard-groups/
-- https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring
-- https://mathoverflow.net/questions/375725/picard-group-vs-class-group
-- [Weibel2013], https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf
-- [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
+* {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
+* {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
+  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+* {cite "BorgerJun2024"}[J. Borger, J. Jun, _Facets of module theory over semirings_]
 
 ## TODO
 
 Show:
+
 - Invertible modules over a commutative ring have the same cardinality as the ring.
 
 - Establish other characterizations of invertible modules, e.g. they are modules that
@@ -175,10 +181,10 @@ private theorem finite_projective : Module.Finite R M ∧ Projective R M := by
   let N := Dual R M
   let e : M ⊗[R] N ≃ₗ[R] R := TensorProduct.comm .. ≪≫ₗ linearEquiv R M
   have ⟨S, hS⟩ := TensorProduct.exists_finset (e.symm 1)
-  let f : (S →₀ N) →ₗ[R] R := Finsupp.lsum R fun i ↦ e.toLinearMap ∘ₗ TensorProduct.mk R M N i.1.1
+  let f : (S →₀ N) →ₗ[R] R := Finsupp.lsum R fun i ↦ e.toLinearMap ∘ₗ TensorProduct.mk R M N i.val.1
   have : Function.Surjective f := by
     rw [← LinearMap.range_eq_top, Ideal.eq_top_iff_one]
-    use Finsupp.equivFunOnFinite.symm fun i ↦ i.1.2
+    use Finsupp.equivFunOnFinite.symm fun i ↦ i.val.2
     simp_rw [f, Finsupp.coe_lsum]
     rw [Finsupp.sum_fintype _ _ fun _ ↦ map_zero _]
     rwa [e.symm_apply_eq, map_sum, ← Finset.sum_coe_sort, eq_comm] at hS
@@ -368,7 +374,7 @@ instance (L) [AddCommMonoid L] [Module R L] [Module A L] [IsScalarTower R A L]
   .congr (AlgebraTensorModule.cancelBaseChange R A A L M)
 
 /-- An invertible module over a commutative semiring is Zariski-locally free of rank 1.
-Theorem 10.7 in [BorgerJun2024].
+Theorem 10.7 in {cite "BorgerJun2024"}[Borger–Jun 2024].
 
 More precisely, there is a finite set of elements of `R` that generate the unit ideal,
 and localizing `M` at any one of them yields a free module.
@@ -667,7 +673,7 @@ private theorem projective_units_and_mul'_comp_lTensor_bijective (I : (Submodule
   rw [← Set.image2_mul, ← Finset.coe_image₂, mem_span_finset] at one_mem
   set S := T.image₂ (· * ·) T'
   obtain ⟨r, hr⟩ := one_mem
-  choose a ha b hb eq using fun i : S ↦ Finset.mem_image₂.mp i.2
+  choose a ha b hb eq using fun i : S ↦ Finset.mem_image₂.mp i.property
   let f : I →ₗ[R] S → R := .pi fun i ↦ (LinearEquiv.ofInjective
       (Algebra.linearMap R A) (FaithfulSMul.algebraMap_injective R A)).symm.comp <|
     restrict (mulRight R (r i • a i)) fun x hx ↦ by
@@ -724,7 +730,7 @@ open CommRing Pic
 
 variable (R A) in
 /-- The group homomorphism from the invertible submodules in a faithful algebra over `R` to
-the Picard group of `R`. See Lemma 2.2 in [RobertsSingh1993]. -/
+the Picard group of `R`. See Lemma 2.2 in {cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 @[simps] noncomputable def unitsToPic : (Submodule R A)ˣ →* Pic R where
   toFun I := Pic.mk R I
   map_one' := mk_eq_one_iff.mpr
@@ -745,10 +751,10 @@ theorem ker_unitsToPic :
     have h := eq_span_singleton_of_surjective e.surjective
     have h' := eq_span_singleton_of_surjective e'.surjective
     refine ⟨(isUnit_iff_exists_and_exists.mpr ⟨?_, ?_⟩).unit, Units.ext h.symm⟩
-    · have : span R {(e 1).1 * e' 1} = 1 := by simpa [span_mul_span] using congr($h * $h').symm
+    · have : span R {(e 1).val * e' 1} = 1 := by simpa [span_mul_span] using congr($h * $h').symm
       have ⟨r, hr⟩ := span_singleton_eq_one_iff.mp this
       exact ⟨e' 1 * algebraMap R A r.inv, by simp [← mul_assoc, hr, ← map_mul]⟩
-    · have : span R {(e' 1).1 * e 1} = 1 := by simpa [span_mul_span] using congr($h' * $h).symm
+    · have : span R {(e' 1).val * e 1} = 1 := by simpa [span_mul_span] using congr($h' * $h).symm
       have ⟨r, hr⟩ := span_singleton_eq_one_iff.mp this
       exact ⟨algebraMap R A r.inv * e' 1, by simp [mul_assoc, hr, ← map_mul]⟩
   · obtain ⟨x, rfl⟩ := h
@@ -908,7 +914,7 @@ example [IsDomain R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 
 /-- Every invertible module over a Noetherian ring is isomorphic to an ideal.
-See https://mathoverflow.net/a/499611. -/
+See {url}`https://mathoverflow.net/a/499611`. -/
 example [IsNoetherianRing R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 
@@ -927,6 +933,6 @@ theorem Ideal.eq_top_of_mk_tensor_eq_one [IsFractionRing R R] (I J : Ideal R)
     convert! Subtype.val_injective.comp e.injective using 2
     rw [← smul_eq_mul, ← Submodule.coe_smul, ← map_smul, smul_eq_mul, mul_one, Function.comp_apply]
   constructor <;> refine eq_top_of_isUnit_mem _ ?_ this
-  exacts [mul_le_left (e 1).2, mul_le_right (e 1).2]
+  exacts [mul_le_left (e 1).property, mul_le_right (e 1).property]
 
 end Ideal

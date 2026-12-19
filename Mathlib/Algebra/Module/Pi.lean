@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Algebra.Ring.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Regular.SMul
 
 /-!
 # Pi instances for modules
@@ -23,7 +21,6 @@ codomain, respectively.
 -/
 
 public section
-
 
 universe u v w
 

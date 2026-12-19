@@ -45,7 +45,7 @@ primitive roots of unity, for all nonzero `n ∈ S`.
 * `IsCyclotomicExtension.splitting_field_cyclotomic` : if `IsCyclotomicExtension {n} K L`,
   then `L` is the splitting field of `cyclotomic n K`.
 
-## Implementation details
+## Implementation notes
 
 Our definition of `IsCyclotomicExtension` is very general, to allow rings of any characteristic
 and infinite extensions, but it will mainly be used in the case `S = {n}` and for integral domains.
@@ -58,7 +58,6 @@ included in the `Cyclotomic` locale.
 -/
 
 @[expose] public section
-
 
 open Polynomial Algebra Module Set
 
@@ -320,7 +319,7 @@ theorem _root_.Algebra.isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot
   exists_isPrimitiveRoot {n} hn1 hn2 := by
     obtain ⟨r, hr1, hr2⟩ := h n hn1 hn2
     exact ⟨⟨r, subset_adjoin ⟨n, hn1, hn2, hr1⟩⟩, Subtype.val_injective hr1,
-      fun l hl ↦ hr2 l congr($hl.1)⟩
+      fun l hl ↦ hr2 l congr(($hl).val)⟩
   adjoin_roots := by
     rintro ⟨x, hx⟩
     induction hx using adjoin_induction with
@@ -491,7 +490,7 @@ theorem _root_.IsPrimitiveRoot.intermediateField_adjoin_isCyclotomicExtension
     IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}) := by
   change IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}).toSubalgebra
   rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos n)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos n)).isAlgebraic]
   exact hζ.adjoin_isCyclotomicExtension K
 
 end
@@ -666,7 +665,6 @@ instance algebra : Algebra K (CyclotomicField n K) := inferInstance
 /-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906 -/
 example : Ring.toIntAlgebra (CyclotomicField n ℚ) = CyclotomicField.instAlgebra _ _ _ := rfl
 
-
 instance [CharZero K] : CharZero (CyclotomicField n K) :=
   charZero_of_injective_algebraMap (algebraMap K _).injective
 
@@ -810,19 +808,20 @@ instance [IsFractionRing A K] [IsDomain A] [NeZero (n : A)] :
       replace := this.surj
       obtain ⟨⟨z, w⟩, hw⟩ := this k
       refine ⟨⟨algebraMap A (CyclotomicRing n A K) z, algebraMap A (CyclotomicRing n A K) w,
-        map_mem_nonZeroDivisors _ (algebraBase_injective n A K) w.2⟩, ?_⟩
+        map_mem_nonZeroDivisors _ (algebraBase_injective n A K) w.property⟩, ?_⟩
       let : IsScalarTower A K (CyclotomicField n K) :=
         IsScalarTower.of_algebraMap_eq (congr_fun rfl)
       rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
         @IsScalarTower.algebraMap_apply A K _ _ _ _ _ (_root_.CyclotomicField.algebra n K) _ _ w,
         ← map_mul, hw, ← IsScalarTower.algebraMap_apply]
     · rintro y z - - ⟨a, ha⟩ ⟨b, hb⟩
-      refine ⟨⟨a.1 * b.2 + b.1 * a.2, a.2 * b.2, mul_mem_nonZeroDivisors.2 ⟨a.2.2, b.2.2⟩⟩, ?_⟩
+      refine ⟨⟨a.1 * b.2 + b.1 * a.2, a.2 * b.2,
+        mul_mem_nonZeroDivisors.2 ⟨a.2.property, b.2.property⟩⟩, ?_⟩
       rw [map_mul, add_mul, ← mul_assoc, ha,
         mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), ← mul_assoc, hb]
       simp only [map_add, map_mul]
     · rintro y z - - ⟨a, ha⟩ ⟨b, hb⟩
-      refine ⟨⟨a.1 * b.1, a.2 * b.2, mul_mem_nonZeroDivisors.2 ⟨a.2.2, b.2.2⟩⟩, ?_⟩
+      refine ⟨⟨a.1 * b.1, a.2 * b.2, mul_mem_nonZeroDivisors.2 ⟨a.2.property, b.2.property⟩⟩, ?_⟩
       rw [map_mul, mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), mul_assoc, ←
         mul_assoc z, hb, ← mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), ← mul_assoc, ha]
       simp only [map_mul]
@@ -942,7 +941,7 @@ theorem IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin (F : Int
     {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
     IsCyclotomicExtension {n} K F ↔ F = IntermediateField.adjoin K {ζ} := by
   rw [← toSubalgebra_inj, adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos _)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos _)).isAlgebraic]
   exact _root_.isCyclotomicExtension_singleton_iff_eq_adjoin n F.toSubalgebra hζ
 
 theorem IntermediateField.isCyclotomicExtension_eq (F₁ F₂ : IntermediateField K L)

@@ -193,7 +193,7 @@ variable {μ : Measure α} {f : α → α} {s : Set α}
 protected theorem iterate (hf : MeasurePreserving f μ μ) :
     ∀ n, MeasurePreserving f^[n] μ μ
   | 0 => .id μ
-  | n + 1 => (MeasurePreserving.iterate hf n).comp hf
+  | n + 1 => hf.comp (MeasurePreserving.iterate hf n)
 
 open scoped symmDiff in
 lemma measure_symmDiff_preimage_iterate_le
@@ -237,10 +237,13 @@ theorem exists_mem_iterate_mem [IsFiniteMeasure μ] (hf : MeasurePreserving f μ
 
 end MeasurePreserving
 
-lemma measurePreserving_subtype_coe {s : Set α} (hs : MeasurableSet s) :
+lemma measurePreserving_subtypeVal {s : Set α} (hs : MeasurableSet s) :
     MeasurePreserving (Subtype.val : s → α) (μa.comap Subtype.val) (μa.restrict s) where
-  measurable := measurable_subtype_coe
-  map_eq := map_comap_subtype_coe hs _
+  measurable := measurable_subtypeVal
+  map_eq := map_comap_subtypeVal hs _
+
+@[deprecated (since := "2026-11-10")]
+alias measurePreserving_subtype_coe := measurePreserving_subtypeVal
 
 namespace MeasurableEquiv
 
