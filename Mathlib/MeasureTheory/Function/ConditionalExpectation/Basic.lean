@@ -63,7 +63,7 @@ For a measure `μ` defined on a measurable space structure `m₀`, another measu
 
 ## TODO
 
-See https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product`
 for how to prove that we can pull `m`-measurable continuous linear maps out of the `m`-conditional
 expectation. This would generalise `MeasureTheory.condExp_mul_of_stronglyMeasurable_left`.
 
@@ -95,9 +95,9 @@ variable (m) in
 
 It is defined as 0 if any one of the following conditions is true:
 
-- `m` is not a sub-σ-algebra of `m₀`,
-- `μ` is not σ-finite with respect to `m`,
-- `f` is not integrable. -/
+* `m` is not a sub-σ-algebra of `m₀`,
+* `μ` is not σ-finite with respect to `m`,
+* `f` is not integrable. -/
 @[wikidata Q772232]
 noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then

@@ -28,7 +28,7 @@ variable {F α β γ : Type*}
 
 namespace Finset
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 section Instances
 

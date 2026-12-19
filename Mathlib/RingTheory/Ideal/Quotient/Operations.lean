@@ -15,12 +15,12 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 ## Main results
 
-- `RingHom.quotientKerEquivRange` : the **first isomorphism theorem** for commutative rings.
-- `RingHom.quotientKerEquivRangeS` : the **first isomorphism theorem**
+* `RingHom.quotientKerEquivRange` : the **first isomorphism theorem** for commutative rings.
+* `RingHom.quotientKerEquivRangeS` : the **first isomorphism theorem**
   for a morphism from a commutative ring to a semiring.
-- `AlgHom.quotientKerEquivRange` : the **first isomorphism theorem**
+* `AlgHom.quotientKerEquivRange` : the **first isomorphism theorem**
   for a morphism of algebras (over a commutative semiring)
-- `Ideal.quotientInfRingEquivPiQuotient`: the **Chinese Remainder Theorem**, version for coprime
+* `Ideal.quotientInfRingEquivPiQuotient`: the **Chinese Remainder Theorem**, version for coprime
   ideals (see also `ZMod.prodEquivPi` in `Data.ZMod.Quotient` for elementary versions about
   `ZMod`).
 -/
@@ -33,7 +33,8 @@ namespace RingHom
 
 variable {R : Type u} {S : Type v} [Ring R] [Semiring S] (f : R →+* S)
 
-/-- The induced map from the quotient by the kernel to the codomain.
+/--
+The induced map from the quotient by the kernel to the codomain.
 
 This is an isomorphism if `f` has a right inverse (`quotientKerEquivOfRightInverse`) /
 is surjective (`quotientKerEquivOfSurjective`).
@@ -190,6 +191,15 @@ theorem mem_quotient_iff_mem_sup {I J : Ideal R} [I.IsTwoSided] {x : R} :
 theorem mem_quotient_iff_mem {I J : Ideal R} [I.IsTwoSided] (hIJ : I ≤ J) {x : R} :
     Quotient.mk I x ∈ J.map (Quotient.mk I) ↔ x ∈ J := by
   rw [mem_quotient_iff_mem_sup, sup_eq_left.mpr hIJ]
+
+theorem map_mk_eq_top_iff {I J : Ideal R} [I.IsTwoSided] :
+    J.map (Quotient.mk I) = ⊤ ↔ J ⊔ I = ⊤ := by
+  rw [eq_top_iff_one, eq_top_iff_one, ← map_one (Quotient.mk I), mem_quotient_iff_mem_sup]
+
+theorem Quotient.isUnit_mk_span_singleton_iff {R : Type*} [CommRing R] {a b : R} :
+    IsUnit (mk (R ∙ a) b) ↔ IsCoprime a b := by
+  rw [← span_singleton_eq_top, ← Set.image_singleton, ← map_span, map_mk_eq_top_iff,
+    ← isCoprime_iff_sup_eq, isCoprime_span_singleton_iff, isCoprime_comm]
 
 section ChineseRemainder
 open Function Ideal.Quotient Finset
@@ -523,7 +533,8 @@ theorem KerLift.map_smul (f : A →ₐ[R₁] B) (r : R₁) (x : A ⧸ (RingHom.k
   obtain ⟨a, rfl⟩ := Quotient.mkₐ_surjective R₁ _ x
   exact _root_.map_smul f _ _
 
-/-- The induced algebras morphism from the quotient by the kernel to the codomain.
+/--
+The induced algebras morphism from the quotient by the kernel to the codomain.
 
 This is an isomorphism if `f` has a right inverse (`quotientKerAlgEquivOfRightInverse`) /
 is surjective (`quotientKerAlgEquivOfSurjective`).
@@ -708,7 +719,6 @@ section
 
 variable [Ring B] [Algebra R₁ B] {I : Ideal A} (J : Ideal B) [I.IsTwoSided] [J.IsTwoSided]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The algebra hom `A/I →+* B/J` induced by an algebra hom `f : A →ₐ[R₁] B` with `I ≤ f⁻¹(J)`. -/
 def quotientMapₐ (f : A →ₐ[R₁] B) (hIJ : I ≤ J.comap f) :
     A ⧸ I →ₐ[R₁] B ⧸ J :=

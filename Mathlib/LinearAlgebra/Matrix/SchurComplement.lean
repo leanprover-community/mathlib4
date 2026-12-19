@@ -67,7 +67,7 @@ theorem fromBlocks_eq_of_invertible₂₂ (A : Matrix l m α) (B : Matrix l n α
 
 section Triangular
 
-/-! #### Block triangular matrices -/
+/-! ## Block triangular matrices -/
 
 /-- An upper-block-triangular matrix is invertible if its diagonal is. -/
 @[instance_reducible]
@@ -161,18 +161,22 @@ def fromBlocksZero₁₂InvertibleEquiv (A : Matrix m m α) (C : Matrix n m α) 
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subsingleton.elim _ _
 
-/-- An upper block-triangular matrix is invertible iff both elements of its diagonal are.
+/--
+An upper block-triangular matrix is invertible iff both elements of its diagonal are.
 
-This is a propositional form of `Matrix.fromBlocksZero₂₁InvertibleEquiv`. -/
+This is a propositional form of `Matrix.fromBlocksZero₂₁InvertibleEquiv`.
+-/
 @[simp]
 theorem isUnit_fromBlocks_zero₂₁ {A : Matrix m m α} {B : Matrix m n α} {D : Matrix n n α} :
     IsUnit (fromBlocks A B 0 D) ↔ IsUnit A ∧ IsUnit D := by
   simp only [← nonempty_invertible_iff_isUnit, ← nonempty_prod,
     (fromBlocksZero₂₁InvertibleEquiv _ _ _).nonempty_congr]
 
-/-- A lower block-triangular matrix is invertible iff both elements of its diagonal are.
+/--
+A lower block-triangular matrix is invertible iff both elements of its diagonal are.
 
-This is a propositional form of `Matrix.fromBlocksZero₁₂InvertibleEquiv` forms an `iff`. -/
+This is a propositional form of `Matrix.fromBlocksZero₁₂InvertibleEquiv` forms an `iff`.
+-/
 @[simp]
 theorem isUnit_fromBlocks_zero₁₂ {A : Matrix m m α} {C : Matrix n m α} {D : Matrix n n α} :
     IsUnit (fromBlocks A 0 C D) ↔ IsUnit A ∧ IsUnit D := by
@@ -215,11 +219,11 @@ theorem inv_fromBlocks_zero₁₂_of_isUnit_iff (A : Matrix m m α) (C : Matrix 
 
 end Triangular
 
-/-! ### 2×2 block matrices -/
+/-! ## 2×2 block matrices -/
 
 section Block
 
-/-! #### General 2×2 block matrices -/
+/-! ### General 2×2 block matrices -/
 
 /-- A block matrix is invertible if the bottom right corner and the corresponding Schur complement
 is. -/
@@ -354,7 +358,7 @@ theorem isUnit_fromBlocks_iff_of_invertible₁₁ {A : Matrix m m α} {B : Matri
 
 end Block
 
-/-! ### Lemmas about `Matrix.det` -/
+/-! ## Lemmas about `Matrix.det` -/
 
 section Det
 

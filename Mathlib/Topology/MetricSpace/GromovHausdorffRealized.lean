@@ -86,7 +86,8 @@ minimum of the Hausdorff distances between `X` and `Y` in a coupling. -/
       ∀ x y, f (x, y) ≤ maxVar X Y }
 
 set_option backward.privateInPublic true in
-/-- Version of the set of candidates in bounded_continuous_functions, to apply Arzela-Ascoli. -/
+/-- Version of the set of candidates in {name}`BoundedContinuousFunction`, to apply
+Arzela-Ascoli. -/
 private def candidatesB : Set (Cb X Y) :=
   { f : Cb X Y | (f : _ → ℝ) ∈ candidates X Y }
 
