@@ -54,10 +54,10 @@ lemma prodMk_smul_apply (g : G) (f : Equiv.Perm ι) (t : ι → X) (i : ι) :
     ((g, f) • t) i = g • t (f.symm i) :=
   rfl
 
-@[simp] lemma smul_prodMk_one (g : G) (t : ι → X) : (g, (1 : Equiv.Perm ι)) • t = g • t :=
+@[simp] lemma prodMk_one_smul (g : G) (t : ι → X) : (g, (1 : Equiv.Perm ι)) • t = g • t :=
   rfl
 
-@[simp] lemma smul_prodMk_refl (g : G) (t : ι → X) :
+@[simp] lemma prodMk_refl_smul (g : G) (t : ι → X) :
     (g, (Equiv.refl ι : Equiv.Perm ι)) • t = g • t :=
   rfl
 
@@ -130,7 +130,7 @@ variable (G) in
 
 lemma symmetryGroup_smul (t : ι → X) (g : G) :
     symmetryGroup G (g • t) = (ConjAct.toConjAct g) • symmetryGroup G t := by
-  simp_rw [← smul_prodMk_one, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
+  simp_rw [← prodMk_one_smul, symmetryGroup, MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   ext h
   simp only [Subgroup.mem_map, MulAction.mem_stabilizer_iff, MulEquiv.coe_toMonoidHom,
     MulAut.conj_apply, Prod.inv_mk, inv_one, Prod.exists, Prod.mk_mul_mk, one_mul, mul_one,
