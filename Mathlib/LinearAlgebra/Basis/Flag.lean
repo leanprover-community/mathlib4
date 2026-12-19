@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 In this file we define `Basis.flag b k`, where `b : Basis (Fin n) R M`, `k : Fin (n + 1)`,
 to be the subspace spanned by the first `k` vectors of the basis `b`.
 
-We also prove some lemmas about this definition, including `flag_map`, `Basis.mkFinCons`, and
+We also prove some lemmas about this definition, including `flag_map`, `Module.Basis.mkFinCons`, and
 `mem_flag_iff_repr_eq_zero`.
 -/
 
