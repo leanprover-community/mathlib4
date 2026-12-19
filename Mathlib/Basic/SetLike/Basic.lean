@@ -10,6 +10,8 @@ public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Monotonicity.Attr
 public import Mathlib.Tactic.SetLike
 
+import Mathlib.Tactic.TermCongr
+
 /-!
 # Typeclass for types with a set-like extensionality property
 
@@ -284,6 +286,12 @@ instance {A B : Type*} [SetLike A B] : IsMemExt A where
 /-- Note: implementers of `SetLike` must copy this lemma in order to tag it with `@[ext]`. -/
 alias SetLike.ext := mem_ext
 alias SetLike.ext_iff := mem_ext_iff
+
+/-- Construct a `SetLike` instance from an existing `Membership` instance. -/
+@[instance_reducible]
+def SetLike.ofMembership {A B : Type*} [Membership B A] [IsMemExt A] : SetLike A B where
+  coe s := {x | x ∈ s}
+  coe_injective := by exact fun _ _ h => mem_ext fun x => congr(x ∈ $h).to_iff
 
 section default
 
