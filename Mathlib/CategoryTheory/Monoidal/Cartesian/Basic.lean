@@ -8,6 +8,7 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
 /-!
 # Categories with chosen finite products
@@ -797,18 +798,25 @@ open Limits
 
 variable {P : ObjectProperty C}
 
+instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})] : P.ContainsUnit where
+  prop_unit := by
+    apply P.prop_of_isLimit (isTerminalTensorUnit)
+    simp
+
+instance [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.TensorLE P P where
+  prop_tensor X Y _ _ := by
+    apply P.prop_of_isLimit (tensorProductIsBinaryProduct X Y)
+    rintro ⟨⟨j⟩⟩ <;> simp_all
+
+instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})]
+    [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.IsMonoidal where
+
 -- TODO: Introduce `ClosedUnderFiniteProducts`?
 /-- The restriction of a Cartesian-monoidal category along an object property that's closed under
 finite products is Cartesian-monoidal. -/
 @[simps!]
-instance fullSubcategory
-    [P.IsClosedUnderLimitsOfShape (Discrete PEmpty)]
-    [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] :
+instance fullSubcategory [P.IsMonoidal] :
     CartesianMonoidalCategory P.FullSubcategory where
-  __ := MonoidalCategory.fullSubcategory P
-      (P.prop_of_isLimit isTerminalTensorUnit (by simp))
-      (fun X Y hX hY ↦ P.prop_of_isLimit (tensorProductIsBinaryProduct X Y)
-        (by rintro (_ | _) <;> assumption))
   isTerminalTensorUnit := .ofUniqueHom (fun X ↦ ObjectProperty.homMk (toUnit X.obj))
     fun _ _ ↦ by ext; apply toUnit_unique
   fst X Y := ObjectProperty.homMk (fst X.obj Y.obj)
