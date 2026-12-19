@@ -241,14 +241,12 @@ class IsSymmetricOrder (α : Type*) [Preorder α] where
 
 section IsSymmetricOrder
 
-export IsSymmetricOrder (symm)
-
 attribute [to_dual self] IsSymmetricOrder.symm
 
 @[to_dual eq_of_ge]
 theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmetricOrder α]
     {a b : α} (hab : a ≤ b) : a = b :=
-  ‹PartialOrder α›.le_antisymm a b hab (symm hab)
+  ‹PartialOrder α›.le_antisymm a b hab (‹IsSymmetricOrder α›.symm hab)
 
 @[to_dual ge_iff_eq]
 theorem le_iff_eq {α : Type*} [PartialOrder α] [IsSymmetricOrder α] {a b : α} : a ≤ b ↔ a = b :=
