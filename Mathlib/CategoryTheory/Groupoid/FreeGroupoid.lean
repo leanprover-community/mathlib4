@@ -186,7 +186,7 @@ theorem lift_unique (φ : V ⥤q V') (Φ : Quiver.FreeGroupoid V ⥤ V')
     (hΦ : of V ⋙q Φ.toPrefunctor = φ) : Φ = lift φ := by
   apply Quotient.lift_unique
   apply Paths.lift_unique
-  fapply @Quiver.Symmetrify.lift_unique _ _ _ _ _ _ _ _ _
+  fapply @Quiver.Symmetrify.lift_unique ..
   · rw [← Functor.toPrefunctor_comp]
     exact hΦ
   · rintro X Y f
