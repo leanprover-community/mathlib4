@@ -684,8 +684,10 @@ lemma _root_.Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap (hv : 
       {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ)} :=
   IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap hv
 
-@[deprecated (since := "2026-07-09")]
-alias maximalIdeal_eq_setOf_le_v_algebraMap := maximalIdeal_eq_setOfPred_le_v_algebraMap
+@[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_eq_setOf_le_v_algebraMap :=
+  Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap
 
 lemma maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :
     letI : IsDomain O := hv.hom_inj.isDomain
@@ -709,9 +711,10 @@ lemma _root_.Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_po
       {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ) ^ n} :=
   IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hv
 
-@[deprecated (since := "2026-07-09")]
-alias maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :=
-  maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+@[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :=
+  Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
 
 end Valuation.IsIntegers
 

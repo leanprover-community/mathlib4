@@ -107,6 +107,9 @@ instance isIntegrallyClosed_integers (v : Valuation K Γ₀) :
     IsIntegrallyClosed v.integer :=
   (Valuation.integer.isIntegers v).isIntegrallyClosed
 
+@[deprecated (since := "2026-12-17")]
+alias _root_.Valuation.Integers.isIntegrallyClosed_integers := isIntegrallyClosed_integers
+
 end FractionField
 
 end IsIntegers

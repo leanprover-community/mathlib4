@@ -318,8 +318,10 @@ lemma _root_.Valuation.Integers.coe_span_singleton_eq_setOfPred_le_v_algebraMap
     (Ideal.span {x} : Set O) = {y : O | v (algebraMap O F y) ≤ v (algebraMap O F x)} :=
   IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap hv x
 
-@[deprecated (since := "2026-07-09")]
-alias coe_span_singleton_eq_setOf_le_v_algebraMap := coe_span_singleton_eq_setOfPred_le_v_algebraMap
+@[deprecated IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.coe_span_singleton_eq_setOf_le_v_algebraMap :=
+  Integers.coe_span_singleton_eq_setOfPred_le_v_algebraMap
 
 lemma bijective_algebraMap_of_subsingleton_units_mrange (hv : IsIntegers v O)
     [Subsingleton (MonoidHom.mrange v)ˣ] :
@@ -382,9 +384,10 @@ lemma _root_.Valuation.Integers.isPrincipal_iff_exists_eq_setOfPred_valuation_le
     I.IsPrincipal ↔ ∃ x, (I : Set O) = {y | v (algebraMap O F y) ≤ v (algebraMap O F x)} :=
   IsIntegers.isPrincipal_iff_exists_eq_setOfPred_valuation_le hv
 
-@[deprecated (since := "2026-07-09")]
-alias isPrincipal_iff_exists_eq_setOf_valuation_le :=
-  isPrincipal_iff_exists_eq_setOfPred_valuation_le
+@[deprecated IsIntegers.isPrincipal_iff_exists_eq_setOfPred_valuation_le +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.isPrincipal_iff_exists_eq_setOf_valuation_le :=
+  Integers.isPrincipal_iff_exists_eq_setOfPred_valuation_le
 
 lemma not_denselyOrdered_of_isPrincipalIdealRing [IsPrincipalIdealRing O] (hv : IsIntegers v O) :
     ¬ DenselyOrdered (range v) := by
