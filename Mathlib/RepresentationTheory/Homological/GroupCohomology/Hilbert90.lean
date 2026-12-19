@@ -8,9 +8,6 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
 public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hilbert's Theorem 90
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 import Mathlib.CategoryTheory.Limits.Types.Equalizers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Type-valued flat functors
 

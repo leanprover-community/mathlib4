@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trigonometric functions
 

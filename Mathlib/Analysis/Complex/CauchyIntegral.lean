@@ -17,9 +17,6 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cauchy integral formula
 
@@ -742,6 +739,10 @@ protected theorem _root_.DifferentiableOn.contDiffOn {s : Set ℂ} {f : ℂ → 
 theorem _root_.DifferentiableOn.deriv {s : Set ℂ} {f : ℂ → E} (hd : DifferentiableOn ℂ f s)
     (hs : IsOpen s) : DifferentiableOn ℂ (deriv f) s :=
   (hd.analyticOnNhd hs).deriv.differentiableOn
+
+theorem _root_.DifferentiableOn.logDeriv {s : Set ℂ} {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f s)
+    (hs : IsOpen s) (hf₀ : ∀ x ∈ s, f x ≠ 0) : DifferentiableOn ℂ (logDeriv f) s :=
+  hd.deriv hs |>.div hd hf₀
 
 /-- A complex differentiable function `f : ℂ → E` is analytic at every point. -/
 protected theorem _root_.Differentiable.analyticAt {f : ℂ → E} (hf : Differentiable ℂ f) (z : ℂ) :

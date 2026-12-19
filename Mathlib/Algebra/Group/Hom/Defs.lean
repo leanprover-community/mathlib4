@@ -13,9 +13,6 @@ import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Basic.FunLike.Basic
 import Mathlib.Logic.Function.Iterate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid and group homomorphisms
 
@@ -1055,6 +1052,12 @@ instance [One M] [One N] : IsOneApply (OneHom M N) where
 theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
   DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
 
+@[deprecated zero_apply +typeChanged (since := "2026-11-10")]
+protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M N) x = 0 := rfl
+
+@[to_additive existing, deprecated one_apply +typeChanged (since := "2026-11-10")]
+protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
+
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
@@ -1065,14 +1068,11 @@ instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
 instance [MulOne M] [MulOneClass N] : One (M →* N) :=
   ⟨⟨⟨fun _ => 1, rfl⟩, fun _ _ => (one_mul 1).symm⟩⟩
 
-@[deprecated zero_apply +typeChanged (since := "2026-11-10")]
-protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M N) x = 0 := rfl
+@[to_additive]
+instance [MulOne M] [MulOneClass N] : IsOneApply (M →* N) where
 
-@[to_additive existing, deprecated one_apply +typeChanged (since := "2026-11-10")]
-protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
-
-@[to_additive (attr := simp)]
-theorem MonoidHom.one_apply [MulOne M] [MulOneClass N] (x : M) : (1 : M →* N) x = 1 := rfl
+@[to_additive (attr := deprecated one_apply +typeChanged (since := "2026-12-02"))]
+protected theorem MonoidHom.one_apply [MulOne M] [MulOneClass N] (x : M) : (1 : M →* N) x = 1 := rfl
 
 @[to_additive (attr := simp)]
 theorem OneHom.one_comp [One M] [One N] [One P] (f : OneHom M N) :
@@ -1125,6 +1125,16 @@ protected theorem map_mul_inv [Group α] [DivisionMonoid β] (f : α →* β) (g
     f (g * h⁻¹) = f g * (f h)⁻¹ := by simp
 
 end MonoidHom
+
+@[to_additive]
+theorem map_mul_left_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((a * ·)^[n] b) = (f a * ·)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f a) n b
+
+@[to_additive]
+theorem map_mul_right_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((· * a)^[n] b) = (· * f a)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f · a) n b
 
 @[to_additive (attr := simp)]
 lemma iterate_map_mul {M F : Type*} [Mul M] [FunLike F M M] [MulHomClass F M M]

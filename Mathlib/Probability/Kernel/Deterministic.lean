@@ -11,9 +11,6 @@ public import Mathlib.Probability.Kernel.Composition.Prod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Class `IsDeterministic` of deterministic kernels
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Polynomial.Factorization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A (new?) proof of the Gelfand-Mazur Theorem
 
