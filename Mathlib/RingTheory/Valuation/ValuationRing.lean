@@ -477,9 +477,9 @@ lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Inte
 instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
   (Valuation.integer.isIntegers v).isFractionRing
 
-/-- If `𝒪` satisfies `v.integers 𝒪` where `v` is a valuation on a field, then `𝒪`
+/-- If `𝒪` satisfies `v.IsIntegers 𝒪` where `v` is a valuation on a field, then `𝒪`
 is a valuation ring. -/
-theorem of_integers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
+theorem of_isIntegers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
     haveI := hh.hom_inj.isDomain
     ValuationRing 𝒪 := by
   have := hh.hom_inj.isDomain
@@ -492,8 +492,11 @@ theorem of_integers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
   · obtain ⟨c, hc⟩ := Valuation.IsIntegers.dvd_of_le hh h
     use c; exact Or.inl hc.symm
 
+@[deprecated (since := "2026-12-17")]
+alias of_integers := of_isIntegers
+
 instance instValuationRingInteger (v : Valuation K Γ) : ValuationRing v.integer :=
-  of_integers (v := v) (Valuation.integer.isIntegers v)
+  of_isIntegers (v := v) (Valuation.integer.isIntegers v)
 
 theorem isFractionRing_iff [IsDomain 𝒪] [ValuationRing 𝒪] :
     IsFractionRing 𝒪 K ↔
