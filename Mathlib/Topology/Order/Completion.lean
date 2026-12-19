@@ -5,13 +5,13 @@ Authors: Violeta Hernández Palacios, Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Algebra.Order.Ring.Rat
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Completion
+public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Order.SuccPred.Limit
 public import Mathlib.Topology.Order.Basic
-public import Mathlib.Order.Completion
 
+import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
@@ -120,11 +120,11 @@ universe u
 
 /-- Every linear order embeds continuously in a dense complete linear order. -/
 theorem exists_dense_continuous_completion
-    (α : Type u) [LinearOrder α] [TopologicalSpace α] [OrderTopology α] :
-    ∃ (β : Type u) (_ : CompleteLinearOrder β) (_ : DenselyOrdered β) (_ : TopologicalSpace β)
-      (_ : OrderTopology β) (ι : α ↪o β), Continuous ι :=
-  let : TopologicalSpace (DedekindCut (Fill α)) := Preorder.topology _
-  have : OrderTopology (DedekindCut (Fill α)) := ⟨rfl⟩
+    (X : Type u) [LinearOrder X] [TopologicalSpace X] [OrderTopology X] :
+    ∃ (Y : Type u) (_ : CompleteLinearOrder Y) (_ : DenselyOrdered Y) (_ : TopologicalSpace Y)
+      (_ : OrderTopology Y) (ι : X ↪o Y), Continuous ι :=
+  let : TopologicalSpace (DedekindCut (Fill X)) := Preorder.topology _
+  have : OrderTopology (DedekindCut (Fill X)) := ⟨rfl⟩
   ⟨_, inferInstance, inferInstance, inferInstance, inferInstance,
     Fill.some.trans DedekindCut.principalEmbedding,
     DedekindCut.continuous_principal.comp Fill.continuous_some⟩

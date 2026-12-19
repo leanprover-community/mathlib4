@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Data.Part
 public import Mathlib.Order.Hom.Basic
-public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.Common
 
 /-!
 # Monotonicity of monadic operations on `Part`
@@ -65,6 +65,6 @@ namespace OrderHom
 @[simps]
 def partBind (f : α →o Part β) (g : α →o β → Part γ) : α →o Part γ where
   toFun x := (f x).bind (g x)
-  monotone' := f.2.partBind g.2
+  monotone' := f.monotone'.partBind g.monotone'
 
 end OrderHom

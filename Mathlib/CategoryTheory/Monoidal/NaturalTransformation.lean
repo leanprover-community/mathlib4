@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Monoidal.Functor
 Natural transformations between (lax) monoidal functors must satisfy
 an additional compatibility relation with the tensorators:
 `F.μ X Y ≫ app (X ⊗ Y) = (app X ⊗ app Y) ≫ G.μ X Y`.
-
 -/
 
 @[expose] public section
@@ -56,7 +55,6 @@ instance id : IsMonoidal (𝟙 F₁) where
 instance comp (τ' : F₂ ⟶ F₃) [IsMonoidal τ] [IsMonoidal τ'] :
     IsMonoidal (τ ≫ τ') where
 
-set_option backward.defeqAttrib.useBackward true in
 instance hcomp {G₁ G₂ : D ⥤ E} [G₁.LaxMonoidal] [G₂.LaxMonoidal] (τ' : G₁ ⟶ G₂)
     [IsMonoidal τ] [IsMonoidal τ'] : IsMonoidal (τ ◫ τ') where
   unit := by
@@ -77,13 +75,10 @@ instance whiskerLeft {G₁ G₂ : D ⥤ E} [G₁.LaxMonoidal] [G₂.LaxMonoidal]
   rw [← Functor.id_hcomp]
   infer_instance
 
-set_option backward.defeqAttrib.useBackward true in
 instance (F : C ⥤ D) [F.LaxMonoidal] : NatTrans.IsMonoidal F.leftUnitor.hom where
 
-set_option backward.defeqAttrib.useBackward true in
 instance (F : C ⥤ D) [F.LaxMonoidal] : NatTrans.IsMonoidal F.rightUnitor.hom where
 
-set_option backward.defeqAttrib.useBackward true in
 instance (F : C ⥤ D) (G : D ⥤ E) (H : E ⥤ E') [F.LaxMonoidal] [G.LaxMonoidal] [H.LaxMonoidal] :
     NatTrans.IsMonoidal (Functor.associator F G H).hom where
   unit := by
@@ -101,13 +96,13 @@ instance {F G : C ⥤ D} {H K : C ⥤ E} (α : F ⟶ G) (β : H ⟶ K)
     IsMonoidal (NatTrans.prod' α β) where
   unit := by
     ext
-    · rw [prod_comp_fst, prod'_ε_fst, prod'_ε_fst, prod'_app_fst, IsMonoidal.unit]
-    · rw [prod_comp_snd, prod'_ε_snd, prod'_ε_snd, prod'_app_snd, IsMonoidal.unit]
+    · rw [prod_comp, prod'_ε_fst, prod'_ε_fst, prod'_app_fst, IsMonoidal.unit]
+    · rw [prod_comp, prod'_ε_snd, prod'_ε_snd, prod'_app_snd, IsMonoidal.unit]
   tensor X Y := by
     ext
-    · simp only [prod_comp_fst, prod'_μ_fst, prod'_app_fst,
+    · simp only [prod_comp, prod'_μ_fst, prod'_app_fst,
         prodMonoidal_tensorHom, IsMonoidal.tensor]
-    · simp only [prod_comp_snd, prod'_μ_snd, prod'_app_snd,
+    · simp only [prod_comp, prod'_μ_snd, prod'_app_snd,
         prodMonoidal_tensorHom, IsMonoidal.tensor]
 
 end NatTrans
@@ -135,7 +130,6 @@ namespace IsMonoidal
 
 variable [F.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal]
 
-set_option backward.defeqAttrib.useBackward true in
 instance : NatTrans.IsMonoidal adj.unit where
   unit := by
     dsimp
@@ -182,7 +176,7 @@ attribute [instance] Hom.isMonoidal
 
 instance : Category (LaxMonoidalFunctor C D) where
   Hom := Hom
-  comp α β := ⟨α.1 ≫ β.1, by have := α.2; have := β.2; infer_instance⟩
+  comp α β := ⟨α.hom ≫ β.hom, by have := α.isMonoidal; have := β.isMonoidal; infer_instance⟩
   id _ := ⟨𝟙 _, inferInstance⟩
 
 @[simp]

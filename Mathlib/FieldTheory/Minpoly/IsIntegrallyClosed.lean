@@ -16,14 +16,11 @@ This file specializes the theory of minpoly to the case of an algebra over a GCD
 
 * `minpoly.isIntegrallyClosed_eq_field_fractions`: For integrally closed domains, the minimal
   polynomial over the ring is the same as the minimal polynomial over the fraction field.
-
 * `minpoly.isIntegrallyClosed_dvd`: For integrally closed domains, the minimal polynomial divides
   any primitive polynomial that has the integral element as root.
-
 * `IsIntegrallyClosed.Minpoly.unique`: The minimal polynomial of an element `x` is uniquely
   characterized by its defining property: if there is another monic polynomial of minimal degree
   that has `x` as a root, then this polynomial is equal to the minimal polynomial of `x`.
-
 -/
 
 @[expose] public section
@@ -148,10 +145,10 @@ theorem IsIntegrallyClosed.isIntegral_iff_leadingCoeff_dvd {s : S} {p : R[X]} (h
     have ⟨q, hMul⟩ := isIntegrallyClosed_dvd hInt hp
     suffices q.degree ≤ 0 by simp [degree_le_zero_iff.mp this ▸ hMul, minpoly.monic hInt, mul_comm]
     apply WithBot.le_of_add_le_add_left <| Polynomial.degree_ne_bot.mpr <| minpoly.ne_zero hInt
-    convert! pmin _ (minpoly.monic hInt) (minpoly.aeval ..)
+    convert pmin _ (minpoly.monic hInt) (minpoly.aeval ..)
     · rw [hMul, degree_mul]
     · rw [add_zero]
-  · convert! right_ne_zero_of_mul <| hMul ▸ h₀
+  · convert right_ne_zero_of_mul <| hMul ▸ h₀
     refine IsIntegrallyClosed.minpoly.unique ?_ ?_ ?_ |>.symm
     · have := hMul ▸ leadingCoeff_mul .. |>.symm
       simp only [leadingCoeff_C, ne_eq, leadingCoeff_eq_zero, h₀, not_false_eq_true, mul_eq_left₀]

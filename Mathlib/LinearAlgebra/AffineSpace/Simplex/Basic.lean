@@ -18,15 +18,12 @@ This file defines n-dimensional simplices in affine space.
 
 * `Simplex` is a bundled type with collection of `n + 1` points in affine space that are affinely
   independent, where `n` is the dimension of the simplex.
-
 * `Triangle` is a simplex with three points, defined as an abbreviation for simplex with `n = 2`.
-
 * `face` is a simplex with a subset of the points of the original simplex.
 
 ## References
 
 * https://en.wikipedia.org/wiki/Simplex
-
 -/
 
 @[expose] public section
@@ -330,7 +327,7 @@ theorem restrict_map_restrict
     (hS₁ : affineSpan k (Set.range s.points) ≤ S₁) (hfS : AffineSubspace.map f S₁ ≤ S₂) :
     letI := Nonempty.map (AffineSubspace.inclusion hS₁) inferInstance
     letI := Nonempty.map (AffineSubspace.inclusion hfS) inferInstance
-    (s.restrict S₁ hS₁).map (f.restrict hfS) (AffineMap.restrict.injective hf _) =
+    (s.restrict S₁ hS₁).map (f.restrict hfS) (AffineMap.restrict_injective hf _) =
       (s.map f hf).restrict S₂ (Eq.trans_le
           (by simp [AffineSubspace.map_span, Set.range_comp])
           (AffineSubspace.map_mono f hS₁) |>.trans hfS) := by
@@ -559,10 +556,10 @@ lemma affineCombination_mem_setInterior_face_iff_mem (I : Set k) {n : ℕ} (s : 
         (fun i hi ↦ hi0 _ (by simpa using hi)) (fun _ ↦ rfl), hw]
     have hw'01 (i) : w' i ∈ I := hii (fs.orderEmbOfFin h i) (by simp)
     rw [← (s.face h).affineCombination_mem_setInterior_iff hw'] at hw'01
-    convert! hw'01
+    convert hw'01
     convert! Finset.univ.affineCombination_map (fs.orderEmbOfFin h).toEmbedding w s.points using 1
     simp only [map_orderEmbOfFin_univ, Finset.affineCombination_indicator_subset _ _ fs.subset_univ]
-    grind [Set.indicator_eq_self, mem_support]
+    grind [Set.indicator_eq_self]
 
 lemma affineCombination_mem_interior_face_iff_mem_Ioo {n : ℕ} (s : Simplex k P n)
     {fs : Finset (Fin (n + 1))} {m : ℕ} (h : #fs = m + 1) {w : Fin (n + 1) → k}

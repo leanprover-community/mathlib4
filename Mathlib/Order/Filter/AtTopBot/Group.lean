@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Order.Group.MinMax
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Order.Filter.AtTopBot.Map
 public import Mathlib.Order.Filter.AtTopBot.Monoid
+
+import Mathlib.Order.Filter.AtTopBot.Map
 
 /-!
 # Convergence to ±infinity in ordered commutative groups
@@ -135,13 +136,13 @@ section LinearOrderedCommGroup
 
 variable [CommGroup G] [LinearOrder G]
 
-/-- $\lim_{x\to+\infty}|x|_m=+\infty$ -/
-@[to_additive /-- $\lim_{x\to+\infty}|x|=+\infty$ -/]
+/-- $`\lim_{x\to+\infty}|x|_m=+\infty` -/
+@[to_additive /-- $`\lim_{x\to+\infty}|x|=+\infty` -/]
 theorem tendsto_mabs_atTop_atTop : Tendsto (mabs : G → G) atTop atTop :=
   tendsto_atTop_mono le_mabs_self tendsto_id
 
-/-- $\lim_{x\to\infty^{-1}|x|_m=+\infty$ -/
-@[to_additive /-- $\lim_{x\to-\infty}|x|=+\infty$ -/]
+/-- $`\lim_{x\to\infty^{-1}|x|_m=+\infty` -/
+@[to_additive /-- $`\lim_{x\to-\infty}|x|=+\infty` -/]
 theorem tendsto_mabs_atBot_atTop [IsOrderedMonoid G] : Tendsto (mabs : G → G) atBot atTop :=
   tendsto_atTop_mono inv_le_mabs tendsto_inv_atBot_atTop
 
@@ -152,7 +153,7 @@ theorem comap_mabs_atTop [IsOrderedMonoid G] : comap (mabs : G → G) atTop = at
       (sup_le tendsto_mabs_atBot_atTop.le_comap tendsto_mabs_atTop_atTop.le_comap)
   rintro ⟨a, b⟩ -
   refine ⟨max (a⁻¹) b, trivial, fun x hx => ?_⟩
-  rw [mem_preimage, mem_Ici, le_mabs', max_le_iff, ← min_inv_inv', le_min_iff, inv_inv] at hx
+  rw [mem_preimage, mem_Ici, le_mabs', max_le_iff, ← min_inv_inv, le_min_iff, inv_inv] at hx
   exact hx.imp And.left And.right
 
 end LinearOrderedCommGroup
