@@ -29,7 +29,7 @@ namespace DoubleCoset
 /-- Given a double coset `x`, the set of left cosets `{gH₂ | H₁gH₂ = x}`. -/
 def Quotient.leftDecomposition (x : Quotient (H₁ : Set G) (H₂ : Set G)) :
     Set (G ⧸ H₂) :=
-  (Quotient.lift (fun g : G => mk H₁ H₂ g) (fun a b hab => by
+  (Quotient.lift (mk H₁ H₂) (fun a b hab => by
     rw [DoubleCoset.eq]
     exact ⟨1, H₁.one_mem, _, QuotientGroup.leftRel_apply.mp hab, by simp⟩)) ⁻¹' {x}
 
