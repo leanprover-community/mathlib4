@@ -85,19 +85,23 @@ theorem some_eball (a : X) (r : ENNReal) :
   | (y : X) =>
     exact ⟨y, h, rfl⟩
 
-lemma edist_self' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+protected lemma edist_self {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
     ∀ x : Option X, edist x x = 0
   | (_ : X) => by simp
   | none => rfl
 
-lemma edist_comm' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+@[deprecated (since := "2026-11-23")] alias edist_self' := Option.edist_self
+
+protected lemma edist_comm {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
     ∀ x y : Option X, edist x y = edist y x
   | (_ : X), (_ : X) => by simp [m.edist_comm]
   | (_ : X), none => by simp
   | none, (_ : X) => by simp
   | none, none => by simp
 
-lemma edist_triangle' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
+@[deprecated (since := "2026-11-23")] alias edist_comm' := Option.edist_comm
+
+protected lemma edist_triangle {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSpace X) :
     ∀ x y z : Option X, edist x z ≤ edist x y + edist y z
   | (_ : X), (_ : X), (_ : X) => by simp [m.edist_triangle]
   | none, (_ : X), (_ : X) => by simp
@@ -107,6 +111,8 @@ lemma edist_triangle' {X : Type u} [TopologicalSpace X] (m : WeakPseudoEMetricSp
   | none, (_ : X), none => by simp
   | (_ : X), none, none => by simp
   | none, none, none => by simp
+
+@[deprecated (since := "2026-11-23")] alias edist_triangle' := Option.edist_triangle
 
 theorem ball_infty_of_pos {r : ENNReal} (hr : 0 < r) :
     Metric.eball (none : Option X) r = {none} := by
@@ -123,12 +129,13 @@ abbrev WeakPseudoEMetricSpace.OfIsOpenEmbedding {X : Type u} [t : TopologicalSpa
     (h_edist : inst = Option.toEDist) (h : IsOpenEmbedding (some (α := X))) :
     WeakPseudoEMetricSpace (Option X) where
   edist := edist
-  edist_self := h_edist ▸ edist_self' m
-  edist_comm := h_edist ▸ edist_comm' m
-  edist_triangle := h_edist ▸ edist_triangle' m
+  edist_self := h_edist ▸ Option.edist_self m
+  edist_comm := h_edist ▸ Option.edist_comm m
+  edist_triangle := h_edist ▸ Option.edist_triangle m
   topology_le s so := by
     apply (@EMetric.isOpen_iff (Option X) _ (PseudoEMetricSpace.ofEDist edist
-      (h_edist ▸ edist_self' m) (h_edist ▸ edist_comm' m) (h_edist ▸ edist_triangle' m))).mpr
+      (h_edist ▸ Option.edist_self m) (h_edist ▸ Option.edist_comm m)
+      (h_edist ▸ Option.edist_triangle m))).mpr
     intro x xs
     suffices ∃ ε > 0, @Metric.eball (Option X) Option.toEDist x ε ⊆ s by rwa [← h_edist] at this
     match x with
