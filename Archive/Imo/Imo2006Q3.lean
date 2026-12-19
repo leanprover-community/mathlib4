@@ -10,19 +10,19 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # IMO 2006 Q3
 
-Determine the least real number $M$ such that
-$$
+Determine the least real number `M` such that
+$$`
 \left| ab(a^2 - b^2) + bc(b^2 - c^2) + ca(c^2 - a^2) \right|
 ≤ M (a^2 + b^2 + c^2)^2
-$$
-for all real numbers $a$, $b$, $c$.
+`
+for all real numbers `a`, `b`, `c`.
 
 ## Solution
 
-The answer is $M = \frac{9 \sqrt 2}{32}$.
+The answer is $`M = \frac{9 \sqrt 2}{32}`.
 
 This is essentially a translation of the solution in
-https://web.evanchen.cc/exams/IMO-2006-notes.pdf.
+{url}`https://web.evanchen.cc/exams/IMO-2006-notes.pdf`.
 
 It involves making the substitution
 `x = a - b`, `y = b - c`, `z = c - a`, `s = a + b + c`.

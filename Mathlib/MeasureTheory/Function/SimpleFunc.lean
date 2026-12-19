@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simple functions
 
