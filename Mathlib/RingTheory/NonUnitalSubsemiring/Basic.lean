@@ -200,18 +200,22 @@ theorem sInf_toAddSubmonoid (s : Set (NonUnitalSubsemiring R)) :
     (sInf s).toAddSubmonoid = ⨅ t ∈ s, NonUnitalSubsemiring.toAddSubmonoid t :=
   mk'_toAddSubmonoid _ _
 
+instance : OrderBot (NonUnitalSubsemiring R) where
+  bot_le := fun s _ hx => (mem_bot.mp hx).symm ▸ zero_mem s
+
+instance : OrderTop (NonUnitalSubsemiring R) where
+  le_top := fun _ _ _ => trivial
+
+instance : SemilatticeInf (NonUnitalSubsemiring R) where
+  inf := min
+  inf_le_left := fun _ _ _ => And.left
+  inf_le_right := fun _ _ _ => And.right
+  le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩
+
 /-- Non-unital subsemirings of a non-unital semiring form a complete lattice. -/
 instance : CompleteLattice (NonUnitalSubsemiring R) :=
-  { completeLatticeOfInf (NonUnitalSubsemiring R)
-      fun _ => IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf with
-    bot := ⊥
-    bot_le := fun s _ hx => (mem_bot.mp hx).symm ▸ zero_mem s
-    top := ⊤
-    le_top := fun _ _ _ => trivial
-    inf := (· ⊓ ·)
-    inf_le_left := fun _ _ _ => And.left
-    inf_le_right := fun _ _ _ => And.right
-    le_inf := fun _ _ _ h₁ h₂ _ hx => ⟨h₁ hx, h₂ hx⟩ }
+  completeLatticeOfInf (NonUnitalSubsemiring R)
+    fun _ => IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
 
 theorem eq_top_iff' (A : NonUnitalSubsemiring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
   eq_top_iff.trans ⟨fun h m => h <| mem_top m, fun h m _ => h m⟩

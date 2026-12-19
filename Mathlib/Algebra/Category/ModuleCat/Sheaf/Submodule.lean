@@ -87,23 +87,22 @@ instance : InfSet M.Submodule where
         refine N'.isSheaf x (J.superset_covering (fun V f hf ↦ ?_) hx)
         exact (sInf_le (Set.mem_image_of_mem (·.toSubmodule) hN')) (op V) hf }
 
-instance : Min M.Submodule where
-  min N₁ N₂ :=
+instance : SemilatticeInf M.Submodule where
+  inf N₁ N₂ :=
     { toSubmodule := N₁.toSubmodule ⊓ N₂.toSubmodule
       isSheaf := by
         rw [← sInf_pair, ← Set.image_pair (·.toSubmodule) N₁ N₂]
         exact (sInf {N₁, N₂}).isSheaf }
+  inf_le_left := fun _ _ ↦ le_iff.mpr inf_le_left
+  inf_le_right := fun _ _ ↦ le_iff.mpr inf_le_right
+  le_inf := fun _ _ _ h₁ h₂ ↦ le_iff.mpr (le_inf (le_iff.mp h₁) (le_iff.mp h₂))
 
-noncomputable instance : CompleteLattice M.Submodule where
-  __ := completeLatticeOfInf M.Submodule fun s ↦
+noncomputable instance : CompleteLattice M.Submodule :=
+  completeLatticeOfInf M.Submodule fun s ↦
     ⟨fun _ hN ↦ le_iff.mpr (sInf_le (Set.mem_image_of_mem _ hN)),
       fun _ hb ↦ le_iff.mpr <| le_sInf <| by
         rintro _ ⟨N', hN', rfl⟩
         exact le_iff.mp (hb hN')⟩
-  inf := (· ⊓ ·)
-  inf_le_left := fun _ _ ↦ le_iff.mpr inf_le_left
-  inf_le_right := fun _ _ ↦ le_iff.mpr inf_le_right
-  le_inf := fun _ _ _ h₁ h₂ ↦ le_iff.mpr (le_inf (le_iff.mp h₁) (le_iff.mp h₂))
 
 @[simp]
 lemma toSubmodule_sInf (s : Set M.Submodule) :

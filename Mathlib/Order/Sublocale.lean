@@ -105,10 +105,8 @@ instance carrier.instInfSet : InfSet S where
 @[simp, norm_cast] lemma coe_iInf (f : ι → S) : (⨅ i, f i).val = ⨅ i, (f i).val := by
   simp [iInf, ← range_comp, Function.comp_def]
 
-instance carrier.instCompleteLattice : CompleteLattice S where
-  __ := instSemilatticeInf
-  __ := instOrderTop
-  __ := completeLatticeOfInf S <| by simp [isGLB_iff_le_iff, lowerBounds, ← Subtype.coe_le_coe]
+instance carrier.instCompleteLattice : CompleteLattice S :=
+  completeLatticeOfInf S <| by simp [isGLB_iff_le_iff, lowerBounds, ← Subtype.coe_le_coe]
 
 @[simp, norm_cast] lemma coe_himp (a b : S) : (a ⇨ b).val = a.val ⇨ b.val := rfl
 

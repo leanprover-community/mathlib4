@@ -476,25 +476,24 @@ theorem sInf_glb (S : Set (LieSubalgebra R L)) : IsGLB S (sInf S) := by
   simp only [coe_sInf]
   exact isGLB_biInf
 
-/--
-The set of Lie subalgebras of a Lie algebra form a complete lattice.
+instance : OrderBot (LieSubalgebra R L) where
+  bot_le := fun N _ h ↦ by
+    rw [mem_bot] at h
+    rw [h]
+    exact N.zero_mem'
 
-We provide explicit values for the fields `bot`, `top`, `inf` to get more convenient definitions
-than we would otherwise obtain from `completeLatticeOfInf`.
--/
+instance : OrderTop (LieSubalgebra R L) where
+  le_top := fun _ _ _ ↦ trivial
+
+instance : SemilatticeInf (LieSubalgebra R L) where
+  inf := min
+  le_inf := fun _ _ _ h₁₂ h₁₃ _ hm ↦ ⟨h₁₂ hm, h₁₃ hm⟩
+  inf_le_left := fun _ _ _ ↦ And.left
+  inf_le_right := fun _ _ _ ↦ And.right
+
+/-- The set of Lie subalgebras of a Lie algebra form a complete lattice. -/
 instance completeLattice : CompleteLattice (LieSubalgebra R L) :=
-  { completeLatticeOfInf _ sInf_glb with
-    bot := ⊥
-    bot_le := fun N _ h ↦ by
-      rw [mem_bot] at h
-      rw [h]
-      exact N.zero_mem'
-    top := ⊤
-    le_top := fun _ _ _ ↦ trivial
-    inf := (· ⊓ ·)
-    le_inf := fun _ _ _ h₁₂ h₁₃ _ hm ↦ ⟨h₁₂ hm, h₁₃ hm⟩
-    inf_le_left := fun _ _ _ ↦ And.left
-    inf_le_right := fun _ _ _ ↦ And.right }
+  completeLatticeOfInf _ sInf_glb
 
 instance : Add (LieSubalgebra R L) where add := max
 

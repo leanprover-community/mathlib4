@@ -159,9 +159,8 @@ instance instSupSet : SupSet (OuterMeasure α) :=
              }⟩
 
 instance instCompleteLattice : CompleteLattice (OuterMeasure α) :=
-  { OuterMeasure.orderBot,
-    completeLatticeOfSup (OuterMeasure α) fun ms =>
-      ⟨fun m hm s => by apply le_iSup₂ m hm, fun _ hm s => iSup₂_le fun _ hm' => hm hm' s⟩ with }
+  completeLatticeOfSup (OuterMeasure α) fun ms =>
+    ⟨fun m hm s => by apply le_iSup₂ m hm, fun _ hm s => iSup₂_le fun _ hm' => hm hm' s⟩
 
 @[simp]
 theorem sSup_apply (ms : Set (OuterMeasure α)) (s : Set α) :
