@@ -124,11 +124,11 @@ lemma symmetryGroup_smul (t : ι → X) (g : G) :
   convert Iff.rfl
   rw [exists_and_right]
 
-lemma mem_symmetryGroup_smul_iff {t : ι → X} (g : G) {g' : G} :
+lemma conj_mem_symmetryGroup_smul_iff {t : ι → X} (g : G) {g' : G} :
     g * g' * g⁻¹ ∈ symmetryGroup G (g • t) ↔ g' ∈ symmetryGroup G t := by
   simp [symmetryGroup_smul, Subgroup.mem_smul_pointwise_iff_exists, ConjAct.smul_def]
 
-lemma mem_symmetryGroup_smul_iff' {t : ι → X} {g g' : G} :
+lemma mem_symmetryGroup_smul_iff {t : ι → X} {g g' : G} :
     g' ∈ symmetryGroup G (g • t) ↔ g⁻¹ * g' * g ∈ symmetryGroup G t := by
   convert mem_symmetryGroup_smul_iff g
   simp [mul_assoc]
