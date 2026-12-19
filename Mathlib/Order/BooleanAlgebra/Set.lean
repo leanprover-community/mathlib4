@@ -334,7 +334,6 @@ theorem empty_sdiff (s : Set α) : (∅ \ s : Set α) = ∅ :=
 
 @[deprecated (since := "2026-06-03")] alias empty_diff := empty_sdiff
 
-@[simp]
 theorem sdiff_eq_empty {s t : Set α} : s \ t = ∅ ↔ s ⊆ t :=
   sdiff_eq_bot_iff
 
@@ -569,7 +568,7 @@ lemma sdiff_singleton_injOn_mem (a : α) : {s : Set α | a ∈ s}.InjOn (· \ {a
   exact superset_injOn_sdiff {a} (singleton_subset_iff.2 hs) (singleton_subset_iff.2 ht) h
 
 @[simp]
-lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := ⟨by simp, by grind⟩
+lemma singleton_sdiff_iff_mem : {a} \ s = ∅ ↔ a ∈ s := ⟨by simp [sdiff_eq_empty], by grind⟩
 
 @[simp]
 lemma singleton_sdiff_iff_not_mem : {a} \ s = {a} ↔ a ∉ s := ⟨by simp, by grind⟩
