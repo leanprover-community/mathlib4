@@ -230,7 +230,7 @@ protected theorem add_zero (hx : HasSubst x) (i : σ) :
   have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
     funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
   rw [← subst_X (R := R) hx i, ← congrFun F.leftX_eq_X i,
-    subst_pair_subst _ (x := X) (y := 0) .X .zero hx, funext (subst_X hx), h0]
+    subst_pair_subst _ (y := 0) .X .zero hx, funext (subst_X hx), h0]
 
 @[simp]
 protected theorem zero_add (hx : HasSubst x) (i : σ) :
@@ -238,7 +238,7 @@ protected theorem zero_add (hx : HasSubst x) (i : σ) :
   have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
     funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
   rw [← subst_X (R := R) hx i, ← congrFun F.rightX_eq_X i,
-    subst_pair_subst _ (x := 0) (y := X) .zero .X hx, funext (subst_X hx), h0]
+    subst_pair_subst _ (x := 0) .zero .X hx, funext (subst_X hx), h0]
 
 end Basic
 
