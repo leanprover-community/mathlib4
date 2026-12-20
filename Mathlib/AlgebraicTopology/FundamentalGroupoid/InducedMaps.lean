@@ -5,20 +5,19 @@ Authors: Praneeth Kolichala, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Equiv
-public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
+public import Mathlib.Topology.Homotopy.Equiv
 
 /-!
 # Homotopic maps induce naturally isomorphic functors
 
 ## Main definitions
 
-- `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
+* `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
   between the induced functors `f : π(X) ⥤ π(Y)` and `g : π(X) ⥤ π(Y)`, given a homotopy
   `H : f ∼ g`
 
-- `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
+* `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
   `π(X)` and `π(Y)` given a homotopy equivalence `hequiv : X ≃ₕ Y` between them.
 -/
 
@@ -31,12 +30,14 @@ universe u v
 open FundamentalGroupoid CategoryTheory FundamentalGroupoidFunctor
 open scoped FundamentalGroupoid unitInterval
 
-/-- Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
+/--
+Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
 Given a path `p : Path x₁ x₂` in the domain, consider the following two paths in the codomain.
 One path goes along the image of `p` under `f`, then along the trajectory of `x₂` under `F`.
 The other path goes along the trajectory of `x₁` under `F`, then along the image of `p` under `g`.
 
-These two paths are homotopic. -/
+These two paths are homotopic.
+-/
 theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f g : C(X, Y)} (F : f.Homotopy g) {x₁ x₂ : X} (p : Path x₁ x₂) :
     ((p.map (map_continuous f)).trans (F.evalAt x₂)).Homotopic
@@ -44,7 +45,7 @@ theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [Topo
   /- Let `G` be the continuous map on the unit square sending `(t, s)` to `F(t, p(s))`.
   Then our homotopy is the image under `G` of a homotopy
   between the two paths from `(0, 0)` to `(1, 1)` along the sides of the square. -/
-  set G : C(I × I, Y) := F.toContinuousMap.comp (.prodMap (.id _) p)
+  set G : C(I × I, Y) := F.toContinuousMap.comp (.prodMap (.id _) p.toContinuousMap)
   set p₁ : Path ((0, 0) : I × I) (1, 1) := .prod (.trans (.refl _) .id) (.trans .id (.refl _))
   set p₂ : Path ((0, 0) : I × I) (1, 1) := .prod (.trans .id (.refl _)) (.trans (.refl _) .id)
   set Fsq : p₁.Homotopy p₂ :=
@@ -82,7 +83,7 @@ open scoped ContinuousMap
 
 /-- Homotopy equivalent topological spaces have equivalent fundamental groupoids. -/
 def equivOfHomotopyEquiv {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (hequiv : X ≃ₕ Y) :
-    πₓ (.of X) ≌ πₓ (.of Y) := by
+    πₓ ↧X ≌ πₓ ↧Y := by
   apply CategoryTheory.Equivalence.mk (map hequiv.toFun) (map hequiv.invFun)
   · simpa only [FundamentalGroupoid.map_id, FundamentalGroupoid.map_comp]
       using (asIso (homotopicMapsNatIso hequiv.left_inv.some)).symm
@@ -99,8 +100,8 @@ in a slightly different manner.
 
 The proof was rewritten in 2025 for two reasons:
 
-- the new proof is much more straightforward;
-- the new proof is fully universe polymorphic.
+* the new proof is much more straightforward;
+* the new proof is fully universe polymorphic.
 
 TODO: review which of these definitions and theorems are useful for other reasons,
 then deprecate the rest of them.
@@ -108,11 +109,7 @@ then deprecate the rest of them.
 
 namespace unitInterval
 
-/-- The path 0 ⟶ 1 in `I` -/
-def path01 : Path (0 : I) 1 where
-  toFun := id
-  source' := rfl
-  target' := rfl
+@[deprecated (since := "2026-10-07")] alias path01 := Path.id
 
 /-- The path 0 ⟶ 1 in `ULift I` -/
 def upath01 : Path (ULift.up 0 : ULift.{u} I) (ULift.up 1) where
@@ -121,7 +118,7 @@ def upath01 : Path (ULift.up 0 : ULift.{u} I) (ULift.up 1) where
   target' := rfl
 
 /-- The homotopy path class of 0 → 1 in `ULift I` -/
-def uhpath01 : @fromTop (TopCat.of <| ULift.{u} I) (ULift.up (0 : I)) ⟶ fromTop (ULift.up 1) :=
+def uhpath01 : @fromTop ↧(ULift.{u} I) (ULift.up (0 : I)) ⟶ fromTop (ULift.up 1) :=
   ⟦upath01⟧
 
 end unitInterval
@@ -153,10 +150,10 @@ theorem heq_path_of_eq_image :
   exact hfg
 
 set_option backward.privateInPublic true in
-private theorem start_path : f x₀ = g x₂ := by convert! hfg 0 <;> simp only [Path.source]
+private theorem start_path : f x₀ = g x₂ := by convert hfg 0 <;> simp only [Path.source]
 
 set_option backward.privateInPublic true in
-private theorem end_path : f x₁ = g x₃ := by convert! hfg 1 <;> simp only [Path.target]
+private theorem end_path : f x₁ = g x₃ := by convert hfg 1 <;> simp only [Path.target]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
@@ -200,7 +197,6 @@ It is clear that the diagram commutes (`H₀ ≫ g(p) = d = f(p) ≫ H₁`), but
 many of the paths do not have defeq starting/ending points, so we end up needing some casting.
 -/
 
-
 /-- Interpret a homotopy `H : C(I × X, Y)` as a map `C(ULift I × X, Y)` -/
 def uliftMap : C(TopCat.of (ULift.{u} I × X), Y) :=
   ⟨fun x => H (x.1.down, x.2),
@@ -213,7 +209,7 @@ theorem ulift_apply (i : ULift.{u} I) (x : X) : H.uliftMap (i, x) = H (i.down, x
 typechecker. In particular, the first path should be on the ulifted unit interval. -/
 abbrev prodToProdTopI {a₁ a₂ : TopCat.of (ULift I)} {b₁ b₂ : X} (p₁ : fromTop a₁ ⟶ fromTop a₂)
     (p₂ : fromTop b₁ ⟶ fromTop b₂) :=
-  (prodToProdTop (TopCat.of <| ULift I) X).map (X := (⟨a₁⟩, ⟨b₁⟩)) (Y := (⟨a₂⟩, ⟨b₂⟩)) (p₁, p₂)
+  (prodToProdTop ↧(ULift I) X).map (X := (⟨a₁⟩, ⟨b₁⟩)) (Y := (⟨a₂⟩, ⟨b₂⟩)) (p₁, p₂)
 
 /-- The diagonal path `d` of a homotopy `H` on a path `p` -/
 def diagonalPath : fromTop (H (0, x₀)) ⟶ fromTop (H (1, x₁)) :=
@@ -226,7 +222,7 @@ def diagonalPath' : fromTop (f x₀) ⟶ fromTop (g x₁) :=
 /-- Proof that `f(p) = H(0 ⟶ 0, p)`, with the appropriate casts -/
 theorem apply_zero_path : (πₘ (TopCat.ofHom f)).map p = hcast (H.apply_zero x₀).symm ≫
     (πₘ (TopCat.ofHom H.uliftMap)).map
-      (prodToProdTopI (𝟙 (@fromTop (TopCat.of _) (ULift.up 0))) p) ≫
+      (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 0))) p) ≫
     hcast (H.apply_zero x₁) :=
   Quotient.inductionOn p fun p' => by
     apply @eq_path_of_eq_image _ _ _ _ H.uliftMap _ _ _ _ _ ((Path.refl (ULift.up _)).prod p')
@@ -237,7 +233,7 @@ theorem apply_zero_path : (πₘ (TopCat.ofHom f)).map p = hcast (H.apply_zero x
 /-- Proof that `g(p) = H(1 ⟶ 1, p)`, with the appropriate casts -/
 theorem apply_one_path : (πₘ (TopCat.ofHom g)).map p = hcast (H.apply_one x₀).symm ≫
     (πₘ (TopCat.ofHom H.uliftMap)).map
-      (prodToProdTopI (𝟙 (@fromTop (TopCat.of _) (ULift.up 1))) p) ≫
+      (prodToProdTopI (𝟙 (@fromTop ↧_ (ULift.up 1))) p) ≫
     hcast (H.apply_one x₁) :=
   Quotient.inductionOn p fun p' => by
     apply @eq_path_of_eq_image _ _ _ _ H.uliftMap _ _ _ _ _ ((Path.refl (ULift.up _)).prod p')

@@ -3,9 +3,11 @@ Copyright (c) 2020 Xi Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xi Wang
 -/
-import Mathlib.Data.Nat.Basic
-import Mathlib.Order.Basic
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Order.Basic
+public import Mathlib.Tactic.Common
 
 /-!
 # A compiler for arithmetic expressions
@@ -35,20 +37,20 @@ described by McCarthy and Painter, which is considered the first proof of compil
 * John McCarthy and James Painter. Correctness of a compiler for arithmetic expressions.
   In Mathematical Aspects of Computer Science, volume 19 of Proceedings of Symposia in
   Applied Mathematics. American Mathematical Society, 1967.
-  <http://jmc.stanford.edu/articles/mcpain/mcpain.pdf>
+  {url}`http://jmc.stanford.edu/articles/mcpain/mcpain.pdf`
 
 ## Tags
 
 compiler
 -/
 
+@[expose] public section
 
 namespace Arithcc
 
 section Types
 
 /-! ### Types -/
-
 
 /-- Value type shared by both source and target languages. -/
 abbrev Word :=
@@ -74,7 +76,6 @@ section Source
 
 /-! ### Source language -/
 
-
 /-- An expression in the source language is formed by constants, variables, and sums. -/
 inductive Expr
   | const (v : Word) : Expr
@@ -94,7 +95,6 @@ end Source
 section Target
 
 /-! ### Target language -/
-
 
 /-- Instructions of the target machine language (3.1--3.7). -/
 inductive Instruction
@@ -156,7 +156,6 @@ open Instruction
 
 /-! ### Compiler -/
 
-
 /-- Map a variable in the source expression to a machine register. -/
 @[simp]
 def loc (ν : Identifier) (map : Identifier → Register) : Register :=
@@ -178,8 +177,7 @@ section Correctness
 
 /-! ### Correctness -/
 
-
-/-- Machine states ζ₁ and ζ₂ are equal except for the accumulator and registers {x | x ≥ t}. -/
+/-- Machine states ζ₁ and ζ₂ are equal except for the accumulator and registers `{x | x ≥ t}`. -/
 def StateEqRs (t : Register) (ζ₁ ζ₂ : State) : Prop :=
   ∀ r : Register, r < t → ζ₁.rs r = ζ₂.rs r
 
@@ -198,7 +196,7 @@ protected theorem StateEqRs.trans {t : Register} (ζ₁ ζ₂ ζ₃ : State) :
     ζ₁ ≃[t]/ac ζ₂ → ζ₂ ≃[t]/ac ζ₃ → ζ₁ ≃[t]/ac ζ₃ := by
   simp_all [StateEqRs]
 
-/-- Machine states ζ₁ and ζ₂ are equal except for registers {x | x ≥ t}. -/
+/-- Machine states ζ₁ and ζ₂ are equal except for registers `{x | x ≥ t}`. -/
 def StateEq (t : Register) (ζ₁ ζ₂ : State) : Prop :=
   ζ₁.ac = ζ₂.ac ∧ StateEqRs t ζ₁ ζ₂
 
@@ -264,7 +262,7 @@ theorem write_eq_implies_stateEq {t : Register} {v : Word} {ζ₁ ζ₂ : State}
   specialize h r (lt_trans hr (Register.lt_succ_self _))
   rwa [ite_eq_right (ne_of_lt hr)] at h
 
-/-- The main **compiler correctness theorem**.
+/-- The main *compiler correctness theorem*.
 Unlike Theorem 1 in the paper, both `map` and the assumption on `t` are explicit. -/
 theorem compiler_correctness
     (map : Identifier → Register) (e : Expr) (ξ : Identifier → Word) (η : State) (t : Register)
@@ -324,7 +322,7 @@ theorem compiler_correctness
       _ = { ζ₃ with ac := ν } := by simp_all
       _ ≃[t + 1] { { write t ν₁ η with ac := ν₂ } with ac := ν } := by
         simp only [StateEq, true_and]; exact hζ₃.2
-      _ ≃[t + 1] { write t ν₁ η with ac := ν } := by simp_all; rfl
+      _ ≃[t + 1] { write t ν₁ η with ac := ν } := by simp; rfl
     apply write_eq_implies_stateEq <;> assumption
 
 end Correctness

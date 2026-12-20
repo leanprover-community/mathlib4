@@ -28,6 +28,8 @@ and `t`.
 * `card_mul_le_card_mul`, `card_mul_le_card_mul'`: Double counting the edges of a bipartite graph
   from below and from above.
 * `card_mul_eq_card_mul`: Equality combination of the previous.
+* `card_le_card_of_le_card_bipartiteAbove`, `card_le_card_of_le_card_bipartiteAbove'`: When the
+  lower and upper bounds on the number of edges agree, compare the sizes of `s` and `t` directly.
 
 ## Implementation notes
 
@@ -44,7 +46,6 @@ open Finset Function Relator
 variable {R α β : Type*}
 
 /-! ### Bipartite graph -/
-
 
 namespace Finset
 
@@ -91,7 +92,7 @@ theorem sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow [∀ a b, Decidable (
 section OrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R] {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -104,7 +105,7 @@ theorem card_nsmul_le_card_nsmul [∀ a b, Decidable (r a b)]
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -119,7 +120,7 @@ section StrictOrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (r : α → β → Prop)
   {s : Finset α} {t : Finset β} (a b) {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -133,7 +134,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le [∀ a b, Decidable (r a b)] (hs : 
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -147,7 +148,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt [∀ a b, Decidable (r a b)] (ht : 
     _ < ∑ _b ∈ t, n := sum_lt_sum_of_nonempty ht hn
     _ = _ := sum_const _
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -156,7 +157,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le' [∀ a b, Decidable (r a b)] (ht :
     (hm : ∀ a ∈ s, #(t.bipartiteAbove r a) ≤ m) : #t • n < #s • m :=
   card_nsmul_lt_card_nsmul_of_lt_of_le (swap r) ht hn hm
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -167,7 +168,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt' [∀ a b, Decidable (r a b)] (hs :
 
 end StrictOrderedSemiring
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -187,6 +188,20 @@ theorem card_mul_eq_card_mul [∀ a b, Decidable (r a b)]
   (card_mul_le_card_mul _ (fun a ha ↦ (hm a ha).ge) fun b hb ↦ (hn b hb).le).antisymm <|
     card_mul_le_card_mul' _ (fun a ha ↦ (hn a ha).ge) fun b hb ↦ (hm b hb).le
 
+/-- *Double counting* argument, cardinality version.
+
+Considering `r` as a bipartite graph, if every `a ∈ s` has at least `n > 0` edges to `t` and every
+`b ∈ t` has at most `n` edges to `s`, then `s` is at most as big as `t`. -/
+theorem card_le_card_of_le_card_bipartiteAbove [∀ a b, Decidable (r a b)] (hn : 0 < n)
+    (hs : ∀ a ∈ s, n ≤ #(t.bipartiteAbove r a)) (ht : ∀ b ∈ t, #(s.bipartiteBelow r b) ≤ n) :
+    #s ≤ #t :=
+  Nat.le_of_mul_le_mul_right (card_mul_le_card_mul r hs ht) hn
+
+theorem card_le_card_of_le_card_bipartiteAbove' [∀ a b, Decidable (r a b)] (hn : 0 < n)
+    (ht : ∀ b ∈ t, n ≤ #(s.bipartiteBelow r b)) (hs : ∀ a ∈ s, #(t.bipartiteAbove r a) ≤ n) :
+    #t ≤ #s :=
+  card_le_card_of_le_card_bipartiteAbove (swap r) hn ht hs
+
 theorem card_le_card_of_forall_subsingleton (hs : ∀ a ∈ s, ∃ b, b ∈ t ∧ r a b)
     (ht : ∀ b ∈ t, ({ a ∈ s | r a b } : Set α).Subsingleton) : #s ≤ #t := by
   classical
@@ -203,53 +218,15 @@ theorem card_le_card_of_forall_subsingleton' (ht : ∀ b ∈ t, ∃ a, a ∈ s �
     (hs : ∀ a ∈ s, ({ b ∈ t | r a b } : Set β).Subsingleton) : #t ≤ #s :=
   card_le_card_of_forall_subsingleton (swap r) ht hs
 
-/-- Given a finite collection of finite subsets $B_1, \ldots, B_k$
-and, for every $x \in \bigcup_i B_i$, let $C_x$ be the set of indices
-of the $B_i$'s that contain $x$.  Then, $\sum_i |B_i| = \sum_x |C_x|$. -/
+/-- Given a finite collection of finite subsets $`B_1, \ldots, B_k`
+and, for every $`x \in \bigcup_i B_i`, let $`C_x` be the set of indices
+of the $`B_i`'s that contain `x`.  Then, $`\sum_i |B_i| = \sum_x |C_x|`. -/
 lemma sum_card_eq_sum_biUnion_card [Fintype α] [DecidableEq α] [DecidableEq β]
     (B : α → Finset β) (s : Finset α) :
     ∑ j ∈ s, #(B j) = ∑ x ∈ s.biUnion B, #{j | j ∈ s ∧ x ∈ B j} := by
   convert sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (fun j x => x ∈ B j)
   · grind [bipartiteAbove]
   · grind [bipartiteBelow]
-
-/-- Given a finite collection of finite subsets $B_1, \ldots, B_k$ such that
-each $B_i$ has at least $n$ elements. For every $x \in \bigcup_i B_i$, let $C_x$
-be the set of indices of the $B_i$’s that contain $x$. Then, if every $C_x$ contains
-at most $n$ elements, then $\bigcup_i B_i$ has at least $k$ elements. -/
-lemma card_le_card_biUnion_of_card_le_card [DecidableEq β]
-    (B : α → Finset β) (s : Finset α) (hn : 0 < n) (h_card : ∀ j ∈ s, n ≤ #(B j))
-    (h_ub : ∀ x ∈ s.biUnion B, #{j ∈ s | x ∈ B j} ≤ n) :
-    #s ≤ #(s.biUnion B) := by
-  refine Nat.le_of_mul_le_mul_right ?_ hn
-  calc
-    #s * n = ∑ j ∈ s, n := by simp
-    _ ≤ ∑ j ∈ s, #(B j) := Finset.sum_le_sum h_card
-    _ = ∑ j ∈ s, #((s.biUnion B).bipartiteAbove (fun j x ↦ x ∈ B j) j) := by
-      apply Finset.sum_congr rfl
-      intro j hj
-      rw [Finset.bipartiteAbove]
-      congr 1
-      grind
-    _ = ∑ x ∈ s.biUnion B, #(s.bipartiteBelow (fun j x ↦ x ∈ B j) x) :=
-      Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow _
-    _ ≤ ∑ x ∈ s.biUnion B, n := Finset.sum_le_sum h_ub
-    _ = #(s.biUnion B) * n := by simp
-
-/-- For a family of finsets `B` indexed by `n`, if every set `B j` is
-nonempty with size `k` and every element `x` belongs
-to at most `k` sets within any index subset `t`, then
-the cardinality of any set of indices `s` is bounded by the
-cardinality of its bipartite union `s.biUnion B`.
-
-This effectively verifies the Hall marriage condition for the family
-`B` using a double-counting argument.
--/
-lemma card_le_card_biUnion_of_card_eq_of_card_filter_le [DecidableEq β]
-    {B : α → Finset β} (hn : 0 < n) (h₁ : ∀ j, #(B j) = n)
-    (h₂ : ∀ x, ∀ (t : Finset α), #{j ∈ t | x ∈ B j} ≤ n) (s : Finset α) : #s ≤ #(s.biUnion B) :=
-  Finset.card_le_card_biUnion_of_card_le_card B s (by grind) (fun j _ ↦ (h₁ j).ge)
-    (fun x _ ↦ h₂ x s)
 
 end Bipartite
 

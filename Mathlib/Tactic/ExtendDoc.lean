@@ -5,8 +5,10 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.DocString
+public import Mathlib.Init
+
+set_option doc.verso.module false
 
 /-!
 # `extend_doc` command
