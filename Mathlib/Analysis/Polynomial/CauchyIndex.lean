@@ -9,7 +9,6 @@ public import Mathlib.Analysis.Polynomial.SignRight
 public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.Analysis.Polynomial.Order
-import Mathlib.Basic.Sign.Basic
 
 /-!
 # The Cauchy index of a rational function
@@ -44,9 +43,10 @@ The jump is defined algebraically, through the reduced representation `f = f.num
 `rootMultiplicity x f.denom` is odd, and only poles of odd order make `f` change sign. At such a
 pole the direction of the jump is the sign of `f.num * f.denom` (which is equal to the sign of `f`)
 immediately to the right of `x`, that is `signRight x (f.num * f.denom)`. For an arbitrary
-representation `f = q / p`, `RatFunc.jump_div` recovers the formula of [li2014]: the jump is
-`signRight x (p * q)` when `rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated
-subtraction), and `0` otherwise.
+representation `f = q / p`, `RatFunc.jump_div` recovers the formula of
+{cite "li2014"}[Li 2014]: the jump is `signRight x (p * q)` when
+`rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated subtraction), and `0`
+otherwise.
 
 Most results hold over any linearly ordered field. Those computing a Cauchy index from the signs
 of a polynomial at the endpoints of the interval rely on the intermediate value theorem for
@@ -57,8 +57,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][basu2006]
-* [W. Li, *The Sturm–Tarski Theorem*, Archive of Formal Proofs][li2014]
+* {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
 open Polynomial Set SignType
@@ -90,11 +90,13 @@ theorem jump_toRatFunc (p : K[X]) : jump p.toRatFunc = 0 :=
 theorem jump_zero : jump (0 : K⟮X⟯) = 0 := by
   simpa using jump_toRatFunc (0 : K[X])
 
-/-- The jump of `q / p` at `x`, computed from any representation of the rational function as a
+/--
+The jump of `q / p` at `x`, computed from any representation of the rational function as a
 quotient of polynomials.
 
 Note that the statement uses truncated `ℕ` subtraction since if `x` is a root of both `p` and `q`
-but with greater multiplicity in the numerator `q`, then there is no jump. -/
+but with greater multiplicity in the numerator `q`, then there is no jump.
+-/
 theorem jump_div [IsStrictOrderedRing K] (p q : K[X]) (x : K) :
     jump (q.toRatFunc / p.toRatFunc) x =
       if Odd (rootMultiplicity x p - rootMultiplicity x q) then (signRight x (p * q) : ℤ)
@@ -393,6 +395,17 @@ theorem cauchyIndex_add_cauchyIndex_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
     cauchyIndex f + cauchyIndex f⁻¹ = cauchyIndex (f.num * f.denom).toRatFunc⁻¹ := by
   have := cauchyIndex_div_add_cauchyIndex_div f.denom f.num
   rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
+
+/-- The Tarski query of `q` at the roots of `p` in `(a, b)` is the Cauchy index of `p' * q / p`. -/
+theorem sum_sign_eval_eq_cauchyIndex [IsStrictOrderedRing K] (p q : K[X]) (a b : K) :
+    ∑ x ∈ p.roots.toFinset with x ∈ Ioo a b, (sign (q.eval x) : ℤ) =
+      cauchyIndex ((derivative p * q).toRatFunc / p.toRatFunc) a b := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp
+  rw [cauchyIndex_div _ _ _ _]
+  refine Finset.sum_congr rfl fun x hx => ?_
+  rw [Finset.mem_filter, Multiset.mem_toFinset, mem_roots hp] at hx
+  rw [jump_derivative_mul_div hp hx.1]
 
 /-! ### Computing the Cauchy index from signs at the endpoints -/
 

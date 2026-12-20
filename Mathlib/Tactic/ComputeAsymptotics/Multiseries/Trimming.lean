@@ -10,7 +10,7 @@ public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
 /-!
 # Trimming of multiseries
 
-A multiseries is *trimmed* when its leading coefficient (the head of its expansion) is itself
+A multiseries is _trimmed_ when its leading coefficient (the head of its expansion) is itself
 trimmed and non-zero. For a trimmed multiseries, the leading monomial captures the main
 asymptotic behavior of the approximated function.
 

@@ -10,9 +10,6 @@ public import Mathlib.Order.ZornAtoms
 
 import Mathlib.Order.Filter.Curry
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ultrafilters
 
