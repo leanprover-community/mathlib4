@@ -11,10 +11,10 @@ public import Mathlib.Combinatorics.Matroid.IndepAxioms
 /-!
 # Transversal matroids
 
-Let `A : ι → Set α` be a family of sets and `I : Set ι` a set of indices. A *partial transversal*
+Let `A : ι → Set α` be a family of sets and `I : Set ι` a set of indices. A _partial transversal_
 of `(A i)_{i ∈ I}` is a set `P` together with an injection `f : P → I` such that `p ∈ A (f p)` for
-all `p ∈ P`; it is a *transversal* if `f` is a bijection. If `α` and `ι` are finite, the partial
-transversals are the independent sets of a matroid, the *transversal matroid* of the family.
+all `p ∈ P`; it is a _transversal_ if `f` is a bijection. If `α` and `ι` are finite, the partial
+transversals are the independent sets of a matroid, the _transversal matroid_ of the family.
 
 We construct it as an instance of a more general construction: if `f : Set α → ℕ` is monotone
 and submodular, then the sets `X` with `Y.ncard ≤ f Y` for all `Y ⊆ X` are the independent sets of
@@ -39,9 +39,9 @@ a matroid. By Hall's theorem, the partial transversals are exactly the independe
 
 ## References
 
-* [D. J. A. Welsh, *Matroid Theory*][welsh1976]
-* [I. Albrecht, *Contributions to the Problems of Recognizing and Coloring Gammoids*,
-  Theorem 1.2.25 and Section 1.4][albrecht2018]
+* {cite "welsh1976"}[D. J. A. Welsh, _Matroid Theory_]
+* {cite "albrecht2018"}[I. Albrecht, _Contributions to the Problems of Recognizing and Coloring
+  Gammoids_], Theorem 1.2.25 and Section 1.4
 -/
 
 @[expose] public section
@@ -52,12 +52,12 @@ variable {α ι : Type*}
 
 namespace Set
 
-/-- `P` is a *partial transversal* of the family `(A i)_{i ∈ I}` if there is an injection
+/-- `P` is a _partial transversal_ of the family `(A i)_{i ∈ I}` if there is an injection
 `f : P → I` with `p ∈ A (f p)` for all `p ∈ P`. -/
 def IsPartialTransversal (P : Set α) (A : ι → Set α) (I : Set ι) : Prop :=
   ∃ f : P → ι, Injective f ∧ ∀ p, f p ∈ I ∧ (p : α) ∈ A (f p)
 
-/-- `P` is a *transversal* of the family `(A i)_{i ∈ I}` if there is a bijection `f : P → I`
+/-- `P` is a _transversal_ of the family `(A i)_{i ∈ I}` if there is a bijection `f : P → I`
 with `p ∈ A (f p)` for all `p ∈ P`. -/
 def IsTransversal (P : Set α) (A : ι → Set α) (I : Set ι) : Prop :=
   ∃ f : P → ι, Injective f ∧ (∀ p, f p ∈ I ∧ (p : α) ∈ A (f p)) ∧ ∀ i ∈ I, ∃ p, f p = i
@@ -98,15 +98,15 @@ theorem IsTransversal.exists_subset (h : P.IsTransversal A I) (hJI : J ⊆ I) :
     ∃ P' ⊆ P, P'.IsTransversal A J := by
   obtain ⟨f, hinj, hmem, hsurj⟩ := h
   refine ⟨{p | ∃ hp : p ∈ P, f ⟨p, hp⟩ ∈ J}, fun p hp ↦ hp.1,
-    fun q ↦ f ⟨q, q.2.1⟩, fun q q' hqq' ↦ Subtype.ext (congrArg Subtype.val (hinj hqq') :),
-    fun q ↦ ⟨q.2.2, (hmem _).2⟩, fun j hj ↦ ?_⟩
+    fun q ↦ f ⟨q, q.property.1⟩, fun q q' hqq' ↦ Subtype.ext (congrArg Subtype.val (hinj hqq') :),
+    fun q ↦ ⟨q.property.2, (hmem _).2⟩, fun j hj ↦ ?_⟩
   obtain ⟨p, rfl⟩ := hsurj j (hJI hj)
-  exact ⟨⟨p, p.2, hj⟩, rfl⟩
+  exact ⟨⟨p, p.property, hj⟩, rfl⟩
 
 theorem IsTransversal.of_bijOn {f : α → ι} (hf : BijOn f P I) (hmem : ∀ p ∈ P, p ∈ A (f p)) :
     P.IsTransversal A I := by
-  refine ⟨fun p ↦ f p, fun p q hpq ↦ Subtype.ext (hf.injOn p.2 q.2 hpq),
-    fun p ↦ ⟨hf.mapsTo p.2, hmem p p.2⟩, fun i hi ↦ ?_⟩
+  refine ⟨fun p ↦ f p, fun p q hpq ↦ Subtype.ext (hf.injOn p.property q.property hpq),
+    fun p ↦ ⟨hf.mapsTo p.property, hmem p p.property⟩, fun i hi ↦ ?_⟩
   obtain ⟨p, hp, rfl⟩ := hf.surjOn hi
   exact ⟨⟨p, hp⟩, rfl⟩
 
@@ -123,7 +123,7 @@ theorem IsTransversal.exists_bijOn (h : P.IsTransversal A I) (g : α → ι) :
   · rw [hF p hp, hF q hq] at hpq
     exact congrArg Subtype.val (hinj hpq)
   · obtain ⟨p, rfl⟩ := hsurj i hi
-    exact ⟨p, p.2, hF p p.2⟩
+    exact ⟨p, p.property, hF p p.property⟩
 
 /-- **Hall's theorem** for partial transversals: `P` is a partial transversal of `(A i)_{i ∈ I}`
 if and only if every `X ⊆ P` meets at least `X.ncard` of the sets `A i`, `i ∈ I`. -/
@@ -134,7 +134,7 @@ theorem isPartialTransversal_iff_forall_ncard_le [Finite ι] :
   constructor
   · rintro ⟨f, hinj, hmem⟩ X hXP
     exact Nat.card_le_card_of_injective
-      (fun x : X ↦ (⟨f ⟨x, hXP x.2⟩, (hmem _).1, x, x.2, (hmem _).2⟩ :
+      (fun x : X ↦ (⟨f ⟨x, hXP x.property⟩, (hmem _).1, x, x.property, (hmem _).2⟩ :
         {i ∈ I | ∃ x ∈ X, x ∈ A i}))
       fun x y hxy ↦ Subtype.ext (congrArg Subtype.val (hinj (congrArg Subtype.val hxy)) :)
   · intro hall
@@ -291,7 +291,7 @@ namespace Matroid
 
 variable [Finite α] [Finite ι]
 
-/-- The *transversal matroid* of the family `(A i)_{i ∈ I}`: its independent sets are the
+/-- The _transversal matroid_ of the family `(A i)_{i ∈ I}`: its independent sets are the
 partial transversals of the family (see `Matroid.transversal_indep_iff`). -/
 noncomputable def transversal (A : ι → Set α) (I : Set ι) : Matroid α :=
   (IndepMatroid.ofSubmodular (fun X ↦ {i ∈ I | ∃ x ∈ X, x ∈ A i}.ncard)

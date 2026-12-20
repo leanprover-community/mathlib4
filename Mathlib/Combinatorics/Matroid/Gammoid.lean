@@ -12,11 +12,11 @@ public import Mathlib.Combinatorics.Matroid.Minor.Restrict
 /-!
 # Gammoids
 
-Let `D` be a digraph on a finite vertex type `V` and `T : Set V` a set of *targets*. The sets
+Let `D` be a digraph on a finite vertex type `V` and `T : Set V` a set of _targets_. The sets
 `X : Set V` from which there is a routing to `T` in `D` (pairwise vertex-disjoint paths, one
 starting at each `x ∈ X`, all ending in `T`) are the independent sets of a matroid, the
-*strict gammoid* `Matroid.strictGammoid D T`. Its restrictions `Matroid.gammoid D T E` are the
-*gammoids*. With dot notation on digraphs they are also available as `D.strictGammoid T` and
+_strict gammoid_ `Matroid.strictGammoid D T`. Its restrictions `Matroid.gammoid D T E` are the
+_gammoids_. With dot notation on digraphs they are also available as `D.strictGammoid T` and
 `D.gammoid T E`.
 
 The augmentation property is the main step: if `X` and `Y` route to `T` and `X.ncard < Y.ncard`,
@@ -37,10 +37,10 @@ independent in the dual of a transversal matroid, where augmentation is availabl
 
 ## References
 
-* [J. H. Mason, *On a class of matroids arising from paths in graphs*][mason1972]
-* [D. J. A. Welsh, *Matroid Theory*][welsh1976]
-* [I. Albrecht, *Contributions to the Problems of Recognizing and Coloring Gammoids*,
-  Theorem 1.5.30 and Section 2.1][albrecht2018]
+* {cite "mason1972"}[J. H. Mason, _On a class of matroids arising from paths in graphs_]
+* {cite "welsh1976"}[D. J. A. Welsh, _Matroid Theory_]
+* {cite "albrecht2018"}[I. Albrecht, _Contributions to the Problems of Recognizing and Coloring
+  Gammoids_], Theorem 1.5.30 and Section 2.1
 -/
 
 @[expose] public section
@@ -95,7 +95,7 @@ end Digraph
 namespace Matroid
 
 variable (D) in
-/-- The *strict gammoid* of `D` with targets `T`: the matroid on `V` whose independent sets are
+/-- The _strict gammoid_ of `D` with targets `T`: the matroid on `V` whose independent sets are
 the sets `X` with a routing from `X` to `T` in `D`. -/
 def strictGammoid (T : Set V) : Matroid V :=
   (IndepMatroid.ofFinite finite_univ (D.Routable · T) (Digraph.routable_empty T)
@@ -115,7 +115,7 @@ theorem strictGammoid_indep_of_subset (h : X ⊆ T) : (strictGammoid D T).Indep 
   Digraph.routable_of_subset h
 
 variable (D) in
-/-- The *gammoid* of `D` with targets `T` on the ground set `E`: the restriction of the strict
+/-- The _gammoid_ of `D` with targets `T` on the ground set `E`: the restriction of the strict
 gammoid `Matroid.strictGammoid D T` to `E`. -/
 def gammoid (T E : Set V) : Matroid V :=
   (strictGammoid D T).restrict E

@@ -11,11 +11,11 @@ public import Mathlib.Combinatorics.Matroid.Transversal
 /-!
 # Routings and linkings in digraphs
 
-A *routing* from `X` to `Y` in a digraph `D` is a family of pairwise vertex-disjoint paths, one
-starting at each `x ∈ X`, all ending in `Y`. It is a *linking* onto `Y` if every `y ∈ Y` is the
+A _routing_ from `X` to `Y` in a digraph `D` is a family of pairwise vertex-disjoint paths, one
+starting at each `x ∈ X`, all ending in `Y`. It is a _linking_ onto `Y` if every `y ∈ Y` is the
 end of one of the paths.
 
-The main result is the *Linkage Lemma* of Ingleton and Piff: on a finite vertex type, there is a
+The main result is the _Linkage Lemma_ of Ingleton and Piff: on a finite vertex type, there is a
 linking from `S` onto `T` if and only if `Sᶜ` is a transversal of the family `(A v)_{v ∈ Tᶜ}`,
 where `A v = {v} ∪ {w | D.Adj v w}`.
 
@@ -40,9 +40,9 @@ Since `X : Set V`, the condition `X ⊆ V` is part of the type.
 
 ## References
 
-* [A. W. Ingleton and M. J. Piff, *Gammoids and transversal matroids*][ingletonpiff1973]
-* [I. Albrecht, *Contributions to the Problems of Recognizing and Coloring Gammoids*,
-  Lemma 1.5.22][albrecht2018]
+* {cite "ingletonpiff1973"}[A. W. Ingleton, M. J. Piff, _Gammoids and transversal matroids_]
+* {cite "albrecht2018"}[I. Albrecht, _Contributions to the Problems of Recognizing and Coloring
+  Gammoids_], Lemma 1.5.22
 -/
 
 @[expose] public section
@@ -53,7 +53,7 @@ namespace Digraph
 
 variable {V : Type*} (D : Digraph V)
 
-/-- `P` is a *routing* from `X` to `Y` in `D`: for each `x ∈ X`, `P x` is a path in `D` from `x`
+/-- `P` is a _routing_ from `X` to `Y` in `D`: for each `x ∈ X`, `P x` is a path in `D` from `x`
 to a vertex of `Y`, and these paths are pairwise vertex-disjoint. -/
 structure IsRouting (X Y : Set V) (P : X → List V) : Prop where
   /-- Heads match the index: the path `P x` starts at `x`. -/
@@ -71,7 +71,7 @@ structure IsRouting (X Y : Set V) (P : X → List V) : Prop where
 def Routable (X Y : Set V) : Prop :=
   ∃ P : X → List V, D.IsRouting X Y P
 
-/-- `P` is a *linking* from `X` onto `Y` in `D`: a routing from `X` to `Y` in which every vertex
+/-- `P` is a _linking_ from `X` onto `Y` in `D`: a routing from `X` to `Y` in which every vertex
 of `Y` is the end of a path. -/
 structure IsLinking (X Y : Set V) (P : X → List V) : Prop extends D.IsRouting X Y P where
   /-- Paths onto `Y`: every `y ∈ Y` is the end of a path. -/
@@ -81,7 +81,7 @@ structure IsLinking (X Y : Set V) (P : X → List V) : Prop extends D.IsRouting 
 def Linkable (X Y : Set V) : Prop :=
   ∃ P : X → List V, D.IsLinking X Y P
 
-/-- The *linkage family* of `D`: `v ↦ {v} ∪ {w | D.Adj v w}`. A linking from `S` onto `T` exists
+/-- The _linkage family_ of `D`: `v ↦ {v} ∪ {w | D.Adj v w}`. A linking from `S` onto `T` exists
 iff `Sᶜ` is a transversal of the subfamily indexed by `Tᶜ`
 (`Digraph.linkable_iff_isTransversal`). -/
 def linkageFamily (v : V) : Set V :=
@@ -113,14 +113,14 @@ theorem Linkable.routable (h : D.Linkable X Y) : D.Routable X Y :=
 
 @[simp]
 theorem routable_empty (Y : Set V) : D.Routable ∅ Y :=
-  ⟨fun _ ↦ [], fun x ↦ (notMem_empty _ x.2).elim, fun x ↦ (notMem_empty _ x.2).elim,
-    fun x ↦ (notMem_empty _ x.2).elim, fun x ↦ (notMem_empty _ x.2).elim,
-    fun x ↦ (notMem_empty _ x.2).elim⟩
+  ⟨fun _ ↦ [], fun x ↦ (notMem_empty _ x.property).elim, fun x ↦ (notMem_empty _ x.property).elim,
+    fun x ↦ (notMem_empty _ x.property).elim, fun x ↦ (notMem_empty _ x.property).elim,
+    fun x ↦ (notMem_empty _ x.property).elim⟩
 
 /-- Every set routes to every superset of itself, using the one-vertex paths `[x]`. -/
 theorem routable_of_subset (h : X ⊆ Y) : D.Routable X Y :=
   ⟨fun x ↦ [↑x], fun _ ↦ rfl, fun _ ↦ List.nodup_singleton _, fun _ ↦ List.isChain_singleton _,
-    fun x ↦ ⟨x, h x.2, rfl⟩, fun x x' hxx' ↦ by
+    fun x ↦ ⟨x, h x.property, rfl⟩, fun x x' hxx' ↦ by
       simpa [List.disjoint_singleton, Subtype.ext_iff, eq_comm] using hxx'⟩
 
 /-- A routing is a linking onto the set of its end vertices. -/
@@ -296,7 +296,7 @@ theorem IsLinking.isTransversal [Finite V] {P : S → List V} (h : D.IsLinking S
     obtain ⟨u, hu⟩ := exists_pred hvs (by
       rw [h.head?_eq s]
       intro h'
-      exact hv (Option.some_inj.mp h' ▸ s.2))
+      exact hv (Option.some_inj.mp h' ▸ s.property))
     exact ⟨u, s, hu⟩
   have hmem : ∀ v, v ∈ D.linkageFamily (σ v) := by
     intro v
@@ -345,7 +345,7 @@ theorem IsLinking.isTransversal [Finite V] {P : S → List V} (h : D.IsLinking S
       refine hdisj s s' (e s) (mem_of_getLast? (hlast s)) ?_
       rw [hss']
       exact mem_of_getLast? (hlast s')
-    · obtain ⟨s, hs⟩ := h.exists_getLast?_eq_of_mem t t.2
+    · obtain ⟨s, hs⟩ := h.exists_getLast?_eq_of_mem t t.property
       exact ⟨s, Subtype.ext (Option.some_inj.mp ((hlast s).symm.trans hs))⟩
   have hcard : Sᶜ.ncard = Tᶜ.ncard := by rw [ncard_compl, ncard_compl, hST]
   exact .of_bijOn (bijOn_of_ncard_eq hinj hmaps hcard) fun p _ ↦ hmem p
@@ -379,17 +379,17 @@ theorem linkable_of_isTransversal [Finite V] (h : Sᶜ.IsTransversal D.linkageFa
   /- each orbit of `τ` starting in `S` reaches `T` -/
   have hex : ∀ s ∈ S, ∃ n, τ^[n] s ∉ Tᶜ := fun s hs ↦
     exists_iterate_notMem hτinj hτmaps (by simpa using hs)
-  let P : S → List V := fun s ↦ orbitPath τ s (Nat.find (hex s s.2))
-  have hk : ∀ s : S, ∀ m < Nat.find (hex s s.2), τ^[m] s ∈ Tᶜ :=
-    fun s m hm ↦ not_not.mp (Nat.find_min (hex s s.2) hm)
+  let P : S → List V := fun s ↦ orbitPath τ s (Nat.find (hex s s.property))
+  have hk : ∀ s : S, ∀ m < Nat.find (hex s s.property), τ^[m] s ∈ Tᶜ :=
+    fun s m hm ↦ not_not.mp (Nat.find_min (hex s s.property) hm)
   have hspec : ∀ s : S, (P s).head? = some ↑s ∧ (P s).Nodup ∧ (P s).IsChain D.Adj :=
     fun s ↦ orbitPath_spec hτinj hτmaps hτadj (by simp) (hk s)
   refine ⟨P,
     { head?_eq := fun s ↦ (hspec s).1
       nodup := fun s ↦ (hspec s).2.1
       isChain := fun s ↦ (hspec s).2.2
-      exists_getLast?_eq := fun s ↦ ⟨τ^[Nat.find (hex s s.2)] s,
-        by simpa using Nat.find_spec (hex s s.2), orbitPath_getLast? _ _ _⟩
+      exists_getLast?_eq := fun s ↦ ⟨τ^[Nat.find (hex s s.property)] s,
+        by simpa using Nat.find_spec (hex s s.property), orbitPath_getLast? _ _ _⟩
       pairwise_disjoint := ?_
       exists_getLast?_eq_of_mem := ?_ }⟩
   · intro s s' hne v hv hv'
