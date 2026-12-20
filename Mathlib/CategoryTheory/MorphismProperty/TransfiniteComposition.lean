@@ -400,6 +400,14 @@ instance (W : MorphismProperty D)
     intro X Y f ⟨hf⟩
     exact W.transfiniteCompositionsOfShape_le _ _ hf.map.mem
 
+instance (W : MorphismProperty D)
+    [IsStableUnderTransfiniteComposition.{w} W]
+    (F : C ⥤ D) [PreservesColimitsOfSize.{w, w} F] :
+    IsStableUnderTransfiniteComposition.{w} (W.inverseImage F) where
+  isStableUnderTransfiniteCompositionOfShape J _ _ _ _ := by
+    have : PreservesWellOrderContinuousOfShape J F := { }
+    infer_instance
+
 namespace TransfiniteCompositionOfShape
 
 variable {W} {J : Type w} [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
