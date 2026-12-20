@@ -387,7 +387,7 @@ lemma exists_desc
     (hα : ∀ (i : Fin p),
       stdSimplex.δ i.succ.castSucc ≫ α i.castSucc =
         stdSimplex.δ i.succ.castSucc ≫ α i.succ) :
-    ∃ (φ : Δ[p] ⊗ Δ[1] ⟶ X),
+    ∃ φ : Δ[p] ⊗ Δ[1] ⟶ X,
       ∀ (i : Fin (p + 1)), ι i ≫ φ = α i := by
   obtain ⟨ψ, hψ⟩ := filtration.exists_desc (fun i hi ↦ α i) (fun i _ ↦ hα i)
   exact ⟨(Subcomplex.topIso _).inv ≫ (Subcomplex.eqToIso (filtration_last p)).inv ≫ ψ,
