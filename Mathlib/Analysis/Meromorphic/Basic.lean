@@ -299,27 +299,6 @@ theorem eventually_analyticAt [CompleteSpace E] {f : 𝕜 → E}
     intro z hz
     simp [smul_smul, hz, sub_eq_zero]
 
-/-- If `f` coincides near `x` (outside `x`) with `(z - x) ^ n • g z`, where `g` is analytic at `x`,
-`g x ≠ 0` and `n < 0`, then `f` tends to infinity along `𝓝[≠] x`. -/
-theorem _root_.AnalyticAt.tendsto_cobounded_of_eventuallyEq_zpow_smul {f g : 𝕜 → E} {x : 𝕜} {n : ℤ}
-    (hg : AnalyticAt 𝕜 g x) (hgx : g x ≠ 0) (hn : n < 0)
-    (hfg : f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) :
-    Tendsto f (𝓝[≠] x) (Bornology.cobounded E) := by
-  simp only [← tendsto_norm_atTop_iff_cobounded]
-  have A : Tendsto (fun z ↦ ‖(z - x) ^ n • g z‖) (𝓝[≠] x) atTop := by
-    simp only [norm_smul]
-    apply Filter.Tendsto.atTop_mul_pos (C := ‖g x‖) (by simp [hgx]) _
-      hg.continuousAt.continuousWithinAt.tendsto.norm
-    have : Tendsto (fun z ↦ z - x) (𝓝[≠] x) (𝓝[≠] 0) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have : ContinuousWithinAt (fun z ↦ z - x) {x}ᶜ x := by fun_prop
-        simpa using this.tendsto
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        simpa [sub_eq_zero] using hy
-    exact (tendsto_norm_cobounded_atTop.comp (tendsto_zpow_nhdsNE_zero_cobounded hn)).comp this
-  apply A.congr'
-  filter_upwards [hfg] with z hz using by simp [hz]
-
 /-- If a function is both meromorphic and continuous at a point, then it is analytic there. -/
 protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x) (h' : ContinuousAt f x) :
     AnalyticAt 𝕜 f x := by
@@ -337,8 +316,14 @@ protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x)
       norm_cast at hfg
       rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hfg
       exact .congr (by fun_prop) hfg.symm
-    · have := hga.tendsto_cobounded_of_eventuallyEq_zpow_smul hg₀ hn hfg
-      exact (h'.continuousWithinAt.tendsto.not_tendsto (disjoint_nhds_cobounded _) this).elim
+    · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
+        h'.continuousWithinAt.congr' hfg
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
+        ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop)
+          (by simp +contextual [MapsTo, sub_eq_zero])
+      refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp (by rwa [sub_self] at H₂)
+        |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
 
 theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
     AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
@@ -733,7 +718,7 @@ theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) 
   filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
   exact (h y h'y.1).analyticAt hy
 
-theorem eventually_codiscreteWithin_analyticAt (f : 𝕜 → E) (h : MeromorphicOn f U) :
+theorem eventually_codiscreteWithin_analyticAt {f : 𝕜 → E} (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
   rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
   exact fun _ ↦ h.eventually_analyticAt
