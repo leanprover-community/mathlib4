@@ -745,7 +745,8 @@ theorem codisjoint_prod_right (hpq : Codisjoint (p.map (.fst R M N)) q)
 
 theorem isCompl_prod_right (hpq : IsCompl (p.map (.fst R M N)) q)
     (hpr : IsCompl (p.comap (.inr R M N)) r) : IsCompl p (q.prod r) :=
-  ⟨disjoint_prod_right hpq.disjoint hpr.disjoint, codisjoint_prod_right hpq.codisjoint hpr.codisjoint⟩
+  ⟨disjoint_prod_right hpq.disjoint hpr.disjoint,
+    codisjoint_prod_right hpq.codisjoint hpr.codisjoint⟩
 
 end AddCommGroup
 
