@@ -50,4 +50,8 @@ instance Under.locallySmall (X : T) [LocallySmall.{w} T] :
     LocallySmall.{w} (Under X) :=
   StructuredArrow.locallySmall _ _
 
+instance Arrow.locallySmall [LocallySmall.{w} T] :
+    LocallySmall.{w} (Arrow T) :=
+  Comma.locallySmall ..
+
 end CategoryTheory
