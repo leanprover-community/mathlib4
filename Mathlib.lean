@@ -3952,6 +3952,7 @@ public import Mathlib.Combinatorics.Young.YoungDiagram
 public import Mathlib.Computability.Ackermann
 public import Mathlib.Computability.AkraBazzi.AkraBazzi
 public import Mathlib.Computability.AkraBazzi.GrowsPolynomially
+public import Mathlib.Computability.AkraBazzi.Integral
 public import Mathlib.Computability.AkraBazzi.SumTransform
 public import Mathlib.Computability.ContextFreeGrammar
 public import Mathlib.Computability.DFA
