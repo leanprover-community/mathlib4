@@ -16,7 +16,7 @@ import Mathlib.Data.Multiset.Defs
 /-!
 # Sign type
 
-This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic instances.
+This file defines the type of signs $`\{-1, 0, 1\}` and its basic arithmetic instances.
 -/
 
 @[expose] public section
