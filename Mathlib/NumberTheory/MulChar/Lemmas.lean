@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further Results on multiplicative characters
 -/

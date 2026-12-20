@@ -8,11 +8,7 @@ module
 
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 
-import Mathlib.CategoryTheory.Sites.EpiMono
 import Mathlib.Topology.Sheaves.LocallySurjective
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Flasque Sheaves

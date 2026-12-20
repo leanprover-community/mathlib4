@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.RamificationInertia.Galois
 
 import Mathlib.LinearAlgebra.Dimension.Domain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Decomposition and inertia rings
 
