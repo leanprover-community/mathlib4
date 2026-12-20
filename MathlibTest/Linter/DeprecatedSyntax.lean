@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+public import Mathlib.Tactic.Linter.Style
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
