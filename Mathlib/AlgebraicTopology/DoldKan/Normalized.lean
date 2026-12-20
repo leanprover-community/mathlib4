@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison with the normalized Moore complex functor
 
@@ -29,7 +26,6 @@ with a functor (definitionally) equal to `normalizedMooreComplex A`.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
   CategoryTheory.Subobject CategoryTheory.Idempotents

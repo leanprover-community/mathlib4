@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 
 import Mathlib.CategoryTheory.Preadditive.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Yoneda embedding for preadditive categories
 
@@ -29,7 +26,6 @@ embedding in the expected way and deduce that the preadditive Yoneda embedding i
 -/
 
 @[expose] public section
-
 
 universe v u u₁
 

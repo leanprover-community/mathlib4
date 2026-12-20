@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.FreeGroup.Reduce
 
 import Mathlib.Tactic.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cyclically reduced words in free groups
 
@@ -65,7 +62,6 @@ protected theorem nil : IsCyclicallyReduced ([] : List (α × Bool)) := by
 @[to_additive (attr := simp)]
 protected theorem singleton {x : (α × Bool)} : IsCyclicallyReduced [x] := by
   simp [IsCyclicallyReduced]
-
 
 @[to_additive]
 theorem isReduced (h : IsCyclicallyReduced L) : IsReduced L := h.1
@@ -130,7 +126,6 @@ protected theorem cons_append {a b : α × Bool} (L : List (α × Bool)) :
     reduceCyclically (a :: (L ++ [b])) =
     if b.1 = a.1 ∧ (!b.2) = a.2 then reduceCyclically L else a :: L ++ [b] := by
   simp [reduceCyclically]
-
 
 @[to_additive]
 theorem isCyclicallyReduced (h : IsReduced L) : IsCyclicallyReduced (reduceCyclically L) := by

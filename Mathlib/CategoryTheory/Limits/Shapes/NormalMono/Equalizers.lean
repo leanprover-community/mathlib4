@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normal mono categories with finite products and kernels have all equalizers.
 
@@ -20,7 +17,6 @@ This, and the dual result, are used in the development of abelian categories.
 -/
 
 public section
-
 
 noncomputable section
 

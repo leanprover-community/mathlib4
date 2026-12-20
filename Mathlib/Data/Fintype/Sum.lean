@@ -10,9 +10,6 @@ public import Mathlib.Data.Fintype.EquivFin
 
 import Mathlib.Logic.Embedding.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fintypes and sum types
 
@@ -20,7 +17,6 @@ We provide the `Fintype` instance for the sum of two fintypes.
 -/
 
 @[expose] public section
-
 
 universe u v
 

@@ -28,6 +28,7 @@ public import Mathlib.Algebra.Ring.Action.Basic
   `M` acting on the ring `R` and `N` acting on the ring `S`.
 
 The above types have corresponding classes:
+
 * `MulActionHomClass F φ X Y` states that `F` is a type of bundled `X → Y` homs
   which are `φ`-equivariant;
   `AddActionHomClass F φ X Y` is its additive version.
@@ -39,12 +40,13 @@ The above types have corresponding classes:
 ## Notation
 
 We introduce the following notation to code equivariant maps
-(the subscript index `ₑ` is for *equivariant*) :
+(the subscript index `ₑ` is for _equivariant_) :
 * `X →ₑ[φ] Y` is `MulActionHom φ X Y` and `AddActionHom φ X Y`
 * `A →ₑ+[φ] B` is `DistribMulActionHom φ A B`.
 * `R →ₑ+*[φ] S` is `MulSemiringActionHom φ R S`.
 
 When `M = N` and `φ = MonoidHom.id M`, we provide the backward compatible notation :
+
 * `X →[M] Y` is `MulActionHom (@id M) X Y` and `AddActionHom (@id M) X Y`
 * `A →+[M] B` is `DistribMulActionHom (MonoidHom.id M) A B`
 * `R →+*[M] S` is `MulSemiringActionHom (MonoidHom.id M) R S`
@@ -295,7 +297,6 @@ def inverse (f : X →[M] Y₁) (g : Y₁ → X)
       g (m • x) = g (m • f (g x)) := by rw [h₂]
       _ = g (f (m • g x)) := by simp only [map_smul]
       _ = m • g x := by rw [h₁]
-
 
 /-- The inverse of a bijective equivariant map is equivariant. -/
 @[to_additive (attr := simps) /-- The inverse of a bijective equivariant map is equivariant. -/]
@@ -869,7 +870,6 @@ theorem DistribMulActionHom.ext_ring {f g : R →ₑ+[σ] N'} (h : f 1 = g 1) : 
 
 end Semiring
 
-
 variable (R : Type*) [Semiring R] [MulSemiringAction M R]
 variable (R' : Type*) [Ring R'] [MulSemiringAction M R']
 variable (S : Type*) [Semiring S] [MulSemiringAction N S]
@@ -893,10 +893,12 @@ notation:25 (name := «MulSemiringActionHomLocal≺»)
 notation:25 (name := «MulSemiringActionHomIdLocal≺»)
   R " →+*[" M:25 "] " S:0 => MulSemiringActionHom (MonoidHom.id M) R S
 
-/-- `MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
+/--
+`MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
 the ring structure and equivariant with respect to `φ`.
 
-You should extend this class when you extend `MulSemiringActionHom`. -/
+You should extend this class when you extend `MulSemiringActionHom`.
+-/
 class MulSemiringActionSemiHomClass (F : Type*)
     {M N : outParam Type*} [Monoid M] [Monoid N]
     (φ : outParam (M → N))
@@ -999,7 +1001,6 @@ protected def id : R →+*[M] R :=
 @[simp]
 theorem id_apply (x : R) : MulSemiringActionHom.id M x = x :=
   rfl
-
 
 end MulSemiringActionHom
 
