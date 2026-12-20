@@ -13,9 +13,6 @@ public import Mathlib.Data.NNRat.Defs
 
 import Mathlib.Data.Rat.Cast.CharZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The rational numbers form a linear ordered field
 

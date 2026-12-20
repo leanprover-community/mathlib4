@@ -30,7 +30,7 @@ syntax swapRule := ident " ↔"? ppSpace ident
 A `swap_rule` is of the form `x y` or `x ↔ y`, and "applying it" means swapping the variable name
 `x` by `y` and vice-versa on all hypotheses and the goal.
 
-```lean
+```code lean
 example {P Q : Prop} (q : P) (p : Q) : P ∧ Q := by
   swap_var p ↔ q
   exact ⟨p, q⟩

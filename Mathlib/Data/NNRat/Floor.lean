@@ -13,9 +13,6 @@ import Mathlib.Algebra.Order.Nonneg.Ring
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.NNRat.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Floor Function for Non-negative Rational Numbers
 
