@@ -31,7 +31,7 @@ variable [Semiring R] (L : (ι →₀ R) →ₗ[R] (τ →₀ R)) {v : ι → Mv
 
 /-- The family of components of a power series with coefficients in `ι →₀ R`. -/
 def toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) : MvPowerSeries σ R :=
-  lmap (FunLike.evalLinearMap R (ι →₀ R) i) F
+  fun d ↦ F d i
 
 @[simp]
 theorem coeff_toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) (d : σ →₀ ℕ) :
