@@ -246,8 +246,8 @@ lemma Finset.prod_fin_Icc_eq_prod_nat_Icc [CommMonoid α] {n : ℕ} (a b : Fin n
   rw [← prod_ite_mem_eq, prod_fin_eq_prod_range]
   apply prod_congr_of_eq_on_inter <;> grind
 
-/-- Telescopic product over `Fin`. -/
-@[to_additive /-- Telescopic sum over `Fin`. -/]
+/-- Telescopic product over an `Iic` of `Fin`. -/
+@[to_additive /-- Telescopic sum over an `Iic` of `Fin`. -/]
 lemma Fin.prod_Iic_div [CommGroup M] {n : ℕ} (a : Fin n) (f : Fin (n + 1) → M) :
     ∏ i ∈ Iic a, (f i.succ / f i.castSucc) = f a.succ / f 0 := by
   rw [← prod_ite_mem_eq, prod_fin_eq_prod_range]
@@ -255,8 +255,8 @@ lemma Fin.prod_Iic_div [CommGroup M] {n : ℕ} (a : Fin n) (f : Fin (n + 1) → 
   · exact prod_congr_of_eq_on_inter (by grind) (by grind) (by simp_all; grind)
   · grind
 
-/-- Telescopic product over `Fin`. -/
-@[to_additive /-- Telescopic sum over `Fin`. -/]
+/-- Telescopic product over an `Icc` of `Fin`. -/
+@[to_additive /-- Telescopic sum over an `Icc` of `Fin`. -/]
 lemma Fin.prod_Icc_div [CommGroup M] {n : ℕ} {a b : Fin n} (hab : a ≤ b)
     (f : Fin (n + 1) → M) :
     ∏ i ∈ Icc a b, (f i.succ / f i.castSucc) = f b.succ / f a.castSucc := by
