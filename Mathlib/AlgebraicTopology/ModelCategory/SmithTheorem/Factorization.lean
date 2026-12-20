@@ -189,10 +189,9 @@ lemma pushouts_coproducts_ιSuccObj :
 
 variable (hJ₂ : J ≤ I.rlp.llp ⊓ W)
 
-variable [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
-  [MorphismProperty.IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W)] in
 include hJ₂ in
-lemma ιSuccObj_mem :
+lemma ιSuccObj_mem [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
+    [MorphismProperty.IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W)] :
     (I.rlp.llp ⊓ W) (ιSuccObj g hJ₁) :=
   have : (I.rlp.llp ⊓ W).IsStableUnderCoproductsOfShape (Index I W g) :=
     .of_equivalence (Discrete.equivalence (equivShrink.{w} (Index I W g)).symm)
@@ -200,22 +199,18 @@ lemma ιSuccObj_mem :
     (IsPushout.of_hasPushout _ _) (MorphismProperty.colimMap _
       (fun ⟨i⟩ ↦ hJ₂ _ ((i.factorization hJ₁).hm))))
 
-noncomputable abbrev succ : Over Y := Over.mk (πSuccObj g hJ₁)
-
-noncomputable def toSucc : g ⟶ succ g hJ₁ := Over.homMk (ιSuccObj g hJ₁)
-
-include hJ₂ in
-lemma prop_succ_hom [W.HasTwoOutOfThreeProperty]
-    [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
-    [MorphismProperty.IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W)] (hg : W g.hom) :
-    W (succ g hJ₁).hom :=
-  W.of_precomp _ _ ((ιSuccObj_mem g hJ₁ hJ₂).2) (by simpa)
-
 @[simps, implicit_reducible]
 noncomputable def succStruct : SuccStruct (Over Y) where
   X₀ := Over.mk f
-  succ g := succ g hJ₁
-  toSucc g := toSucc g hJ₁
+  succ g := Over.mk (πSuccObj g hJ₁)
+  toSucc g := Over.homMk (ιSuccObj g hJ₁)
+
+include hJ₂ in
+lemma prop_succStruct_succ_hom [W.HasTwoOutOfThreeProperty]
+    [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
+    [MorphismProperty.IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W)] (hg : W g.hom) :
+    W ((succStruct f hJ₁).succ g).hom :=
+  W.of_precomp _ _ ((ιSuccObj_mem g hJ₁ hJ₂).2) (by simpa)
 
 noncomputable def attachCellsOfProp {Z₀ Z₁ : Over Y} (φ : Z₀ ⟶ Z₁)
     (hφ : (succStruct f hJ₁).prop φ) :
@@ -244,16 +239,10 @@ lemma exists_lift {Z₀ Z₁ : Over Y} (φ : Z₀ ⟶ Z₁) (hφ : (succStruct f
     ∃ (l : B ⟶ Z₁.left), i ≫ l = t ≫ φ.left ∧ l ≫ Z₁.hom = b := by
   obtain rfl := hφ.succ_eq
   obtain rfl : φ = (succStruct f hJ₁).toSucc Z₀ := by simpa using hφ.fac
-  let y : Index I W Z₀ :=
-    { l := i
-      hl := hi
-      γ := Arrow.homMk t b
-      prop := h₀ }
+  let y : Index I W Z₀ := { l := i, hl := hi, γ := Arrow.homMk t b, prop := h₀ }
   refine ⟨(by exact (y.factorization hJ₁).α.right) ≫ Sigma.ι _ y ≫ inr Z₀ hJ₁,
     ?_, by cat_disch⟩
-  have h₁ : _ = i ≫ _:= Arrow.w (y.factorization hJ₁).α
-  dsimp at h₁ ⊢
-  rw [← reassoc_of% h₁]
+  rw [← dsimp% Arrow.w_assoc (y.factorization hJ₁).α]
   cat_disch
 
 end ExistsFactorization
@@ -307,8 +296,7 @@ public lemma exists_factorization' [OrderBot κ.ord.ToType] {X Y : C} (f : X ⟶
   obtain ⟨x, t, rfl⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ
     (isColimitOfPreserves (Over.forget _)
       (σ.isColimitIterationCocone κ.ord.ToType)) t
-  have := (σ.transfiniteCompositionOfShapeιIteration κ.ord.ToType).map_mem
-    x (not_isMax x)
+  have := (σ.transfiniteCompositionOfShapeιIteration κ.ord.ToType).map_mem x (not_isMax x)
   obtain ⟨l, fac₁, fac₂⟩ := exists_lift f hJ₁ _
     ((σ.transfiniteCompositionOfShapeιIteration κ.ord.ToType).map_mem x (not_isMax x))
       (W.of_precomp _ _ (hι x).2 (by simpa)) i hi t b (by simpa using sq.w)
