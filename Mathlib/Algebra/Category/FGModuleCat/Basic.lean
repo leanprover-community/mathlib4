@@ -234,8 +234,8 @@ theorem FGModuleCatEvaluation_apply (f : FGModuleCatDual K V) (x : V) :
 -/
 @[simp]
 theorem FGModuleCatEvaluation_apply' (f : FGModuleCatDual K V) (x : V) :
-    (FGModuleCatEvaluation K V).hom.hom (A := ↧(Dual K V) ⊗ V.obj) (B := 𝟙_ (ModuleCat.{u} K)) (f ⊗ₜ x)
-      = f.toFun x :=
+    (FGModuleCatEvaluation K V).hom.hom (A := ↧(Dual K V) ⊗ V.obj) (B := 𝟙_ (ModuleCat.{u} K))
+      (f ⊗ₜ x) = f.toFun x :=
   contractLeft_apply f x
 
 private theorem coevaluation_evaluation :
