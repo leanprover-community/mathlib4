@@ -11,9 +11,6 @@ public import Mathlib.Order.Filter.CountablyGenerated
 
 import Mathlib.Order.Filter.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convergence to infinity and countably generated filters
 

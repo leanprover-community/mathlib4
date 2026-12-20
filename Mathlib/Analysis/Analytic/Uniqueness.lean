@@ -12,9 +12,6 @@ import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Normed.Module.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniqueness principle for analytic functions
 

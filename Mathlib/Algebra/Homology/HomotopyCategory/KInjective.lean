@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexInduction
 public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # K-injective cochain complexes
 
