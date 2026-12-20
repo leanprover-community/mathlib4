@@ -214,16 +214,14 @@ private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubs
 theorem leftX_eq_X : F.leftX = X := by
   refine eq_X_of_idempotent F.leftX (F.hasSubst_subst_pair .X .zero)
     F.constantCoeff_leftX (fun j ↦ ?_) F.leftX_subst_leftX
-  have h := F.two_le_order_subst_sub (x := X) (y := 0) (S := R) .X .zero constantCoeff_X
-    (by simp) j
+  have h := F.two_le_order_subst_sub (y := 0) (S := R) .X .zero constantCoeff_X (by simp) j
   rwa [Pi.zero_apply, add_zero] at h
 
 @[simp]
 theorem rightX_eq_X : F.rightX = X := by
   refine eq_X_of_idempotent F.rightX (F.hasSubst_subst_pair .zero .X)
     F.constantCoeff_rightX (fun j ↦ ?_) F.rightX_subst_rightX
-  have h := F.two_le_order_subst_sub (x := 0) (y := X) (S := R) .zero .X
-    (by simp) constantCoeff_X j
+  have h := F.two_le_order_subst_sub (x := 0) (S := R) .zero .X (by simp) constantCoeff_X j
   rwa [Pi.zero_apply, zero_add] at h
 
 @[simp]
