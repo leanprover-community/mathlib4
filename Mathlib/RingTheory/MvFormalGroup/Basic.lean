@@ -71,7 +71,7 @@ section Basic
 variable (F : MvFormalGroup σ R) {S : Type*} [CommRing S] [Algebra R S]
   {x y z : σ → MvPowerSeries τ S}
 
-attribute [simp] constantCoeff_eq_zero coeff_single_zero coeff_single_one
+attribute [simp] constantCoeff_eq_zero
 
 @[simp]
 lemma coeff_single_zero_eq_ite {i j : σ} :
