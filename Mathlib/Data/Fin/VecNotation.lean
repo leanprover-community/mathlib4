@@ -134,8 +134,7 @@ theorem cons_val_zero' (h : 0 < m.succ) (x : α) (u : Fin m → α) : vecCons x 
   rfl
 
 @[simp]
-theorem cons_val_succ (x : α) (u : Fin m → α) (i : Fin m) : vecCons x u i.succ = u i := by
-  simp [vecCons]
+theorem cons_val_succ (x : α) (u : Fin m → α) (i : Fin m) : vecCons x u i.succ = u i := by rfl
 
 @[simp]
 theorem cons_val_succ' {i : ℕ} (h : i.succ < m.succ) (x : α) (u : Fin m → α) :
@@ -232,8 +231,7 @@ theorem head_cons (x : α) (u : Fin m → α) : vecHead (vecCons x u) = x :=
 
 @[simp]
 theorem tail_cons (x : α) (u : Fin m → α) : vecTail (vecCons x u) = u := by
-  ext
-  simp [vecTail]
+  simp +unfoldPartialApp only [vecTail]; rfl
 
 @[simp]
 theorem _root_.Fin.tail_vecCons (x : α) (t : Fin n → α) : Fin.tail (Matrix.vecCons x t) = t :=
