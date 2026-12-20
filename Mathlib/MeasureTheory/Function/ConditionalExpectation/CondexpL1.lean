@@ -73,12 +73,12 @@ section CondexpIndL1Fin
 
 /-- Conditional expectation of the indicator of a measurable set with finite measure,
 as a function in L1. -/
-def condExpIndL1Fin (hm : m ≤ m0) [SigmaFinite (μ.trim hm)] (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
-    (x : G) : α →₁[μ] G :=
+def condExpIndL1Fin (hm : m ≤ m0) [SigmaFinite (μ.trim hm)] (hs : NullMeasurableSet s μ)
+    (hμs : μ s ≠ ∞) (x : G) : α →₁[μ] G :=
   (integrable_condExpIndSMul hm hs hμs x).toL1 _
 
 theorem condExpIndL1Fin_ae_eq_condExpIndSMul (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
-    (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : G) :
+    (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (x : G) :
     condExpIndL1Fin hm hs hμs x =ᵐ[μ] condExpIndSMul hm hs hμs x :=
   (integrable_condExpIndSMul hm hs hμs x).coeFn_toL1
 
@@ -86,11 +86,11 @@ variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
 
 -- Porting note: this lemma fills the hole in `refine' (MemLp.coeFn_toLp _) ...`
 -- which is not automatically filled in Lean 4
-private theorem q {hs : MeasurableSet s} {hμs : μ s ≠ ∞} {x : G} :
+private theorem q {hs : NullMeasurableSet s μ} {hμs : μ s ≠ ∞} {x : G} :
     MemLp (condExpIndSMul hm hs hμs x) 1 μ := by
   rw [memLp_one_iff_integrable]; apply integrable_condExpIndSMul
 
-theorem condExpIndL1Fin_add (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x y : G) :
+theorem condExpIndL1Fin_add (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (x y : G) :
     condExpIndL1Fin hm hs hμs (x + y) =
     condExpIndL1Fin hm hs hμs x + condExpIndL1Fin hm hs hμs y := by
   ext1
@@ -98,20 +98,20 @@ theorem condExpIndL1Fin_add (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x y : 
   grw [Lp.coeFn_add, MemLp.coeFn_toLp, MemLp.coeFn_toLp, MemLp.coeFn_toLp, condExpIndSMul_add,
     Lp.coeFn_add]
 
-theorem condExpIndL1Fin_smul (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : ℝ) (x : G) :
+theorem condExpIndL1Fin_smul (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (c : ℝ) (x : G) :
     condExpIndL1Fin hm hs hμs (c • x) = c • condExpIndL1Fin hm hs hμs x := by
   ext1
   grw [Lp.coeFn_smul, condExpIndL1Fin_ae_eq_condExpIndSMul, condExpIndL1Fin_ae_eq_condExpIndSMul,
     condExpIndSMul_smul, Lp.coeFn_smul]
 
-theorem condExpIndL1Fin_smul' [NormedSpace ℝ F] (hs : MeasurableSet s)
+theorem condExpIndL1Fin_smul' [NormedSpace ℝ F] (hs : NullMeasurableSet s μ)
     (hμs : μ s ≠ ∞) (c : 𝕜) (x : F) :
     condExpIndL1Fin hm hs hμs (c • x) = c • condExpIndL1Fin hm hs hμs x := by
   ext1
   grw [Lp.coeFn_smul, condExpIndL1Fin_ae_eq_condExpIndSMul, condExpIndL1Fin_ae_eq_condExpIndSMul,
     condExpIndSMul_smul, Lp.coeFn_smul]
 
-theorem norm_condExpIndL1Fin_le (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : G) :
+theorem norm_condExpIndL1Fin_le (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (x : G) :
     ‖condExpIndL1Fin hm hs hμs x‖ ≤ μ.real s * ‖x‖ := by
   rw [L1.norm_eq_integral_norm, ← ENNReal.toReal_ofReal (norm_nonneg x), measureReal_def,
     ← ENNReal.toReal_mul,
@@ -126,8 +126,8 @@ theorem norm_condExpIndL1Fin_le (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x 
   rw [h_eq, ofReal_norm]
   exact lintegral_nnNorm_condExpIndSMul_le hm hs hμs x
 
-theorem condExpIndL1Fin_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSet t) (hμs : μ s ≠ ∞)
-    (hμt : μ t ≠ ∞) (hst : Disjoint s t) (x : G) :
+theorem condExpIndL1Fin_disjoint_union (hs : NullMeasurableSet s μ) (ht : NullMeasurableSet t μ)
+    (hμs : μ s ≠ ∞) (hμt : μ t ≠ ∞) (hst : Disjoint s t) (x : G) :
     condExpIndL1Fin hm (hs.union ht) ((measure_union_le s t).trans_lt
       (lt_top_iff_ne_top.mpr (ENNReal.add_ne_top.mpr ⟨hμs, hμt⟩))).ne x =
     condExpIndL1Fin hm hs hμs x + condExpIndL1Fin hm ht hμt x := by
@@ -135,7 +135,7 @@ theorem condExpIndL1Fin_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSe
   grw [Lp.coeFn_add, condExpIndL1Fin_ae_eq_condExpIndSMul, condExpIndL1Fin_ae_eq_condExpIndSMul,
     condExpIndL1Fin_ae_eq_condExpIndSMul]
   rw [condExpIndSMul]
-  rw [indicatorConstLp_disjoint_union hs.nullMeasurableSet ht.nullMeasurableSet hμs hμt hst (1 : ℝ)]
+  rw [indicatorConstLp_disjoint_union hs ht hμs hμt hst (1 : ℝ)]
   rw [map_add]
   push_cast
   rw [map_add]
@@ -151,12 +151,12 @@ open scoped Classical in
 which are not both measurable and of finite measure is not used: we set it to 0. -/
 def condExpIndL1 {m m0 : MeasurableSpace α} (hm : m ≤ m0) (μ : Measure α) (s : Set α)
     [SigmaFinite (μ.trim hm)] (x : G) : α →₁[μ] G :=
-  if hs : MeasurableSet s ∧ μ s ≠ ∞ then condExpIndL1Fin hm hs.1 hs.2 x else 0
+  if hs : MeasurableSet s ∧ μ s ≠ ∞ then condExpIndL1Fin hm hs.1.nullMeasurableSet hs.2 x else 0
 
 variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
 
 theorem condExpIndL1_of_measurableSet_of_measure_ne_top (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
-    (x : G) : condExpIndL1 hm μ s x = condExpIndL1Fin hm hs hμs x := by
+    (x : G) : condExpIndL1 hm μ s x = condExpIndL1Fin hm hs.nullMeasurableSet hμs x := by
   simp only [condExpIndL1, And.intro hs hμs, dite_eq_left, Ne, not_false_iff, and_self_iff]
 
 theorem condExpIndL1_of_measure_eq_top (hμs : μ s = ∞) (x : G) : condExpIndL1 hm μ s x = 0 := by
@@ -174,7 +174,7 @@ theorem condExpIndL1_add (x y : G) :
   by_cases hμs : μ s = ∞
   · simp_rw [condExpIndL1_of_measure_eq_top hμs]; rw [zero_add]
   · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
-    exact condExpIndL1Fin_add hs hμs x y
+    exact condExpIndL1Fin_add hs.nullMeasurableSet hμs x y
 
 theorem condExpIndL1_smul (c : ℝ) (x : G) :
     condExpIndL1 hm μ s (c • x) = c • condExpIndL1 hm μ s x := by
@@ -183,7 +183,7 @@ theorem condExpIndL1_smul (c : ℝ) (x : G) :
   by_cases hμs : μ s = ∞
   · simp_rw [condExpIndL1_of_measure_eq_top hμs]; rw [smul_zero]
   · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
-    exact condExpIndL1Fin_smul hs hμs c x
+    exact condExpIndL1Fin_smul hs.nullMeasurableSet hμs c x
 
 theorem condExpIndL1_smul' [NormedSpace ℝ F] (c : 𝕜) (x : F) :
     condExpIndL1 hm μ s (c • x) = c • condExpIndL1 hm μ s x := by
@@ -192,7 +192,7 @@ theorem condExpIndL1_smul' [NormedSpace ℝ F] (c : 𝕜) (x : F) :
   by_cases hμs : μ s = ∞
   · simp_rw [condExpIndL1_of_measure_eq_top hμs]; rw [smul_zero]
   · simp_rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs]
-    exact condExpIndL1Fin_smul' hs hμs c x
+    exact condExpIndL1Fin_smul' hs.nullMeasurableSet hμs c x
 
 theorem norm_condExpIndL1_le (x : G) : ‖condExpIndL1 hm μ s x‖ ≤ μ.real s * ‖x‖ := by
   by_cases hs : MeasurableSet s
@@ -203,7 +203,7 @@ theorem norm_condExpIndL1_le (x : G) : ‖condExpIndL1 hm μ s x‖ ≤ μ.real 
   · rw [condExpIndL1_of_measure_eq_top hμs x, Lp.norm_zero]
     exact mul_nonneg ENNReal.toReal_nonneg (norm_nonneg _)
   · rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs x]
-    exact norm_condExpIndL1Fin_le hs hμs x
+    exact norm_condExpIndL1Fin_le hs.nullMeasurableSet hμs x
 
 theorem continuous_condExpIndL1 : Continuous fun x : G => condExpIndL1 hm μ s x :=
   continuous_of_linear_of_bound condExpIndL1_add condExpIndL1_smul norm_condExpIndL1_le
@@ -216,7 +216,7 @@ theorem condExpIndL1_disjoint_union (hs : MeasurableSet s) (ht : MeasurableSet t
   rw [condExpIndL1_of_measurableSet_of_measure_ne_top hs hμs x,
     condExpIndL1_of_measurableSet_of_measure_ne_top ht hμt x,
     condExpIndL1_of_measurableSet_of_measure_ne_top (hs.union ht) hμst x]
-  exact condExpIndL1Fin_disjoint_union hs ht hμs hμt hst x
+  exact condExpIndL1Fin_disjoint_union hs.nullMeasurableSet ht.nullMeasurableSet hμs hμt hst x
 
 end CondexpIndL1
 
@@ -234,7 +234,7 @@ variable {G}
 
 theorem condExpInd_ae_eq_condExpIndSMul (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : G) :
-    condExpInd G hm μ s x =ᵐ[μ] condExpIndSMul hm hs hμs x := by
+    condExpInd G hm μ s x =ᵐ[μ] condExpIndSMul hm hs.nullMeasurableSet hμs x := by
   grw [← condExpIndL1Fin_ae_eq_condExpIndSMul]
   simp [condExpInd, condExpIndL1, hs, hμs]
 
@@ -242,7 +242,7 @@ variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
 
 theorem aestronglyMeasurable_condExpInd (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (x : G) :
     AEStronglyMeasurable[m] (condExpInd G hm μ s x) μ :=
-  (aestronglyMeasurable_condExpIndSMul hm hs hμs x).congr
+  (aestronglyMeasurable_condExpIndSMul hm hs.nullMeasurableSet hμs x).congr
     (condExpInd_ae_eq_condExpIndSMul hm hs hμs x).symm
 
 @[simp]
@@ -283,10 +283,11 @@ variable {G}
 theorem setIntegral_condExpInd (hs : MeasurableSet[m] s) (ht : MeasurableSet t) (hμs : μ s ≠ ∞)
     (hμt : μ t ≠ ∞) (x : G') : ∫ a in s, condExpInd G' hm μ t x a ∂μ = μ.real (t ∩ s) • x :=
   calc
-    ∫ a in s, condExpInd G' hm μ t x a ∂μ = ∫ a in s, condExpIndSMul hm ht hμt x a ∂μ :=
+    ∫ a in s, condExpInd G' hm μ t x a ∂μ =
+        ∫ a in s, condExpIndSMul hm ht.nullMeasurableSet hμt x a ∂μ :=
       setIntegral_congr_ae (hm s hs)
         ((condExpInd_ae_eq_condExpIndSMul hm ht hμt x).mono fun _ hx _ => hx)
-    _ = μ.real (t ∩ s) • x := setIntegral_condExpIndSMul hs ht hμs hμt x
+    _ = μ.real (t ∩ s) • x := setIntegral_condExpIndSMul hs ht.nullMeasurableSet hμs hμt x
 
 theorem condExpInd_of_measurable (hs : MeasurableSet[m] s) (hμs : μ s ≠ ∞) (c : G) :
     condExpInd G hm μ s c = indicatorConstLp 1 (hm s hs).nullMeasurableSet hμs c := by
@@ -304,7 +305,7 @@ theorem condExpInd_nonneg {E} [NormedAddCommGroup E] [PartialOrder E] [NormedSpa
     0 ≤ condExpInd E hm μ s x := by
   rw [← coeFn_le]
   refine EventuallyLE.trans_eq ?_ (condExpInd_ae_eq_condExpIndSMul hm hs hμs x).symm
-  exact (coeFn_zero E 1 μ).trans_le (condExpIndSMul_nonneg hs hμs x hx)
+  exact (coeFn_zero E 1 μ).trans_le (condExpIndSMul_nonneg hs.nullMeasurableSet hμs x hx)
 
 end CondexpInd
 
