@@ -5,17 +5,17 @@ Authors: Anne Baanen, Alex J. Best
 -/
 module
 
-public import Mathlib.Algebra.CharP.Quotient
-public import Mathlib.Data.SetLike.Fintype
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.LinearAlgebra.FreeModule.Determinant
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Mathlib.RingTheory.Ideal.Basis
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
+import Mathlib.Algebra.CharP.Quotient
+import Mathlib.Data.SetLike.Fintype
+import Mathlib.LinearAlgebra.FreeModule.Determinant
+import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
 /-!
 # Ideal norms
@@ -44,6 +44,10 @@ the quotient `R ⧸ I`, with the junk value `0` at `I = ⊥`.
   norm of its generator
 * `Ring.HasFiniteQuotients.finite_cardQuot_le`: a ring with finite quotients has only finitely
   many ideals whose quotient has bounded cardinality
+
+## References
+
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -105,7 +109,7 @@ theorem cardQuot_mul_of_coprime
 
 /-- If the `d` from `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`,
 then so are the `c`s, up to `P ^ (i + 1)`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_inj (P : Ideal S) {i : ℕ} (a d d' e e' : S) (a_mem : a ∈ P ^ i)
     (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1)) (h : d - d' ∈ P) :
     a * d + e - (a * d' + e') ∈ P ^ (i + 1) := by
@@ -121,7 +125,7 @@ variable {P : Ideal S} [P_prime : P.IsPrime]
 
 /-- If `a ∈ P^i \ P^(i+1)` and `c ∈ P^i`, then `a * d + e = c` for `e ∈ P^(i+1)`.
 `Ideal.mul_add_mem_pow_succ_unique` shows the choice of `d` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.exists_mul_add_mem_pow_succ [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a c : S) (a_mem : a ∈ P ^ i)
     (a_notMem : a ∉ P ^ (i + 1)) (c_mem : c ∈ P ^ i) :
@@ -145,7 +149,7 @@ theorem Ideal.mem_prime_of_mul_mem_pow [IsDedekindDomain S] {P : Ideal S} [P_pri
   exact (prime_pow_succ_dvd_mul (Ideal.prime_of_isPrime hP P_prime) ab_mem).resolve_left a_notMem
 
 /-- The choice of `d` in `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_unique [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a d d' e e' : S)
     (a_notMem : a ∉ P ^ (i + 1)) (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1))
@@ -166,7 +170,7 @@ theorem cardQuot_pow_of_prime [IsDedekindDomain S] (hP : P ≠ ⊥) {i : ℕ} :
     rw [pow_succ' (cardQuot P), ← ih, cardQuot_apply (P ^ i.succ), ←
       card_quotient_mul_card_quotient (P ^ i) (P ^ i.succ) this.le, cardQuot_apply (P ^ i),
       cardQuot_apply P, Nat.card_congr hquot]
-  choose a a_mem a_notMem using IsConcreteLE.exists_of_lt this
+  choose a a_mem a_notMem using exists_mem_notMem_of_lt this
   choose f g hg hf using fun c (hc : c ∈ P ^ i) =>
     Ideal.exists_mul_add_mem_pow_succ hP a c a_mem a_notMem hc
   choose k hk_mem hk_eq using fun c' (hc' : c' ∈ map (mkQ (P ^ i.succ)) (P ^ i)) =>
@@ -337,6 +341,16 @@ theorem absNorm_eq_one_iff {I : Ideal S} : absNorm I = 1 ↔ I = ⊤ := by
 theorem absNorm_dvd_absNorm_of_le {I J : Ideal S} (h : J ≤ I) : Ideal.absNorm I ∣ Ideal.absNorm J :=
   map_dvd absNorm (dvd_iff_le.mpr h)
 
+/-- If the ideal `P` lies over the ideal `p` of `A`, then the absolute norm of `p` divides the
+absolute norm of `P`. -/
+theorem absNorm_dvd_absNorm_of_liesOver {A : Type*} [CommRing A] [IsDedekindDomain A]
+    [Infinite A] [Algebra A S] (p : Ideal A) (P : Ideal S) [P.LiesOver p] :
+    absNorm p ∣ absNorm P := by
+  obtain rfl | hP := eq_or_ne P ⊥
+  · simp
+  rw [P.over_def p, absNorm_of_ne_bot hP, absNorm_apply, cardQuot_apply, cardQuot_apply]
+  exact AddSubgroup.card_dvd_of_injective _ quotientMap_injective
+
 theorem irreducible_of_irreducible_absNorm {I : Ideal S} (hI : Irreducible (Ideal.absNorm I)) :
     Irreducible I :=
   irreducible_iff.mpr
@@ -423,6 +437,10 @@ theorem absNorm_ne_zero_of_nonZeroDivisors (I : (Ideal S)⁰) : absNorm (I : Ide
 
 @[deprecated (since := "2026-10-23")]
 alias absNorm_ne_zero_of_nonZeroDivisors' := absNorm_ne_zero_of_nonZeroDivisors
+
+/-- The norm of a nonzero proper ideal is `> 1`. -/
+theorem one_lt_absNorm {I : Ideal S} (h₀ : I ≠ ⊥) (h₁ : I ≠ ⊤) : 1 < absNorm I := by
+  simp [Nat.one_lt_iff_ne_zero_and_ne_one, h₀, h₁]
 
 theorem absNorm_pos_of_nonZeroDivisors (I : (Ideal S)⁰) : 0 < absNorm (I : Ideal S) :=
   absNorm_pos_iff_mem_nonZeroDivisors.mpr (SetLike.coe_mem I)

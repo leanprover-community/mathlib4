@@ -25,7 +25,6 @@ is the same as being a splitting field (`Normal.of_isSplittingField` and
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial IsScalarTower
@@ -96,7 +95,7 @@ namespace IntermediateField
 instance normal_iSup {ι : Type*} (t : ι → IntermediateField F K) [h : ∀ i, Normal F (t i)] :
     Normal F (⨆ i, t i : IntermediateField F K) := by
   refine { toIsAlgebraic := isAlgebraic_iSup fun i => (h i).toIsAlgebraic, splits' := fun x => ?_ }
-  obtain ⟨s, hx⟩ := exists_finset_of_mem_supr'' (fun i => (h i).toIsAlgebraic) x.property
+  obtain ⟨s, hx⟩ := exists_finset_of_mem_iSup'' (fun i => (h i).toIsAlgebraic) x.property
   let E : IntermediateField F K := ⨆ i ∈ s, adjoin F ((minpoly F (i.2 :)).rootSet K)
   have hF : Normal F E := by
     have : IsSplittingField F E (∏ i ∈ s, minpoly F i.snd) := by
@@ -201,7 +200,7 @@ noncomputable def AlgHom.liftNormal [h : Normal F E] : E →ₐ[F] E :=
 theorem AlgHom.liftNormal_commutes [Normal F E] (x : K₁) :
     ϕ.liftNormal E (algebraMap K₁ E x) = algebraMap K₂ E (ϕ x) :=
   -- We have to specify one `Algebra` instance by unification, not synthesis.
-  @AlgHom.commutes K₁ E E _ _ _ _ (_) _ _
+  @AlgHom.commutes K₁ E E ..
 
 @[simp]
 theorem AlgHom.restrict_liftNormal (ϕ : K₁ →ₐ[F] K₁) [Normal F K₁] [Normal F E] :
@@ -252,7 +251,7 @@ theorem isSolvable_of_isScalarTower [Normal F K₁] [h1 : Group.IsSolvable (K₁
       map_mul' := fun _ _ => AlgEquiv.ext fun _ => rfl }
   refine
     Group.isSolvable_of_ker_le_range f (AlgEquiv.restrictNormalHom K₁) fun ϕ hϕ =>
-      ⟨{ ϕ with commutes' := fun x => ?_ }, AlgEquiv.ext fun _ => rfl⟩
+      ⟨.ofCommutes ϕ fun x => ?_, AlgEquiv.ext fun _ => rfl⟩
   exact Eq.trans (ϕ.restrictNormal_commutes K₁ x).symm (congr_arg _ (AlgEquiv.ext_iff.mp hϕ x))
 
 end lift
@@ -265,8 +264,9 @@ open AlgEquiv IntermediateField
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ x = y`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ x = y := by
+  have hy : IsAlgebraic K y :=  Algebra.IsAlgebraic.isAlgebraic y
   have hx : IsAlgebraic K x := ⟨minpoly K y, ne_zero hy.isIntegral, h_ev⟩
   set f : K⟮x⟯ ≃ₐ[K] K⟮y⟯ := algEquiv hx (eq_of_root hy h_ev)
   have hxy : (liftNormal f L) ((algebraMap (↥K⟮x⟯) L) (AdjoinSimple.gen K x)) = y := by
@@ -275,9 +275,9 @@ theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ y = x`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root' [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root' [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ y = x := by
-  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root hy h_ev
+  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root h_ev
   use σ.symm
   rw [← hσ, symm_apply_apply]
 

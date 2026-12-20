@@ -5,8 +5,9 @@ Authors: Thomas Browning, Junyan Xu
 -/
 module
 
-public import Mathlib.Data.Fintype.Order
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+import Mathlib.Data.Fintype.Order
 
 /-!
 # Extension of field embeddings
@@ -18,8 +19,7 @@ extends to an embedding of E/F into K/F.
 
 ## References
 
-[Isaacs1980] *Roots of Polynomials in Algebraic Extensions of Fields*,
-The American Mathematical Monthly
+* {cite "isaacs1980"}[I. M. Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_]
 -/
 
 @[expose] public section
@@ -94,12 +94,13 @@ theorem le_of_carrier_le_iSup {ι} {ρ : ι → Lifts F E K} {σ τ : Lifts F E 
     have ⟨i, hx⟩ := Set.mem_iUnion.mp hx
     ((hτ i).2 ⟨x, hx⟩).trans ((hσ i).2 ⟨x, hx⟩).symm⟩
 
-/-- `σ : L →ₐ[F] K` is an extendible lift ("extendible pair" in [Isaacs1980]) if for every
-intermediate field `M` that is finite-dimensional over `L`, `σ` extends to some `M →ₐ[F] K`.
-In our definition we only require `M` to be finitely generated over `L`, which is equivalent
-if the ambient field `E` is algebraic over `F` (which is the case in our main application).
-We also allow the domain of the extension to be an intermediate field that properly contains `M`,
-since one can always restrict the domain to `M`. -/
+/-- `σ : L →ₐ[F] K` is an extendible lift ("extendible pair" in
+{cite "isaacs1980"}[Isaacs 1980]) if for every intermediate field `M` that is
+finite-dimensional over `L`, `σ` extends to some `M →ₐ[F] K`. In our definition we only require
+`M` to be finitely generated over `L`, which is equivalent if the ambient
+field `E` is algebraic over `F` (which is the case in our main application). We also allow the
+domain of the extension to be an intermediate field that properly contains `M`, since one can always
+restrict the domain to `M`. -/
 def IsExtendible (σ : Lifts F E K) : Prop :=
   ∀ S : Finset E, ∃ τ ≥ σ, (S : Set E) ⊆ τ.carrier
 
@@ -185,7 +186,7 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
       fun _ ↦ ⟨_, union_isExtendible c hc hext, le_union c hc⟩
   suffices ϕ.carrier = ⊤ from ⟨ϕ.emb.comp ((equivOfEq this).trans topEquiv).symm⟩
   by_contra!
-  obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt this.lt_top
+  obtain ⟨α, -, hα⟩ := exists_mem_notMem_of_lt this.lt_top
   let _ : Algebra ϕ.carrier K := ϕ.emb.toAlgebra
   let Λ := ϕ.carrier⟮α⟯ →ₐ[ϕ.carrier] K
   have := finiteDimensional_adjoin (S := {α}) fun _ _ ↦
@@ -203,7 +204,8 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
     Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.iUnion_subset_iff] at hθ
   have : ϕ.carrier⟮α⟯.restrictScalars F ≤ θ.carrier := by
     rw [restrictScalars_adjoin_eq_sup, sup_le_iff, adjoin_simple_le_iff]; exact ⟨hθϕ.1, hθ.1⟩
-  exact hS ⟨(θ.emb.comp <| inclusion this).toRingHom, hθϕ.2⟩ θ ⟨this, fun _ ↦ rfl⟩ (hθ.2 _)
+  exact hS { (θ.emb.comp <| inclusion this).toRingHom with commutes' := hθϕ.2 } θ
+    ⟨this, fun _ ↦ rfl⟩ (hθ.2 _)
 
 /-- Given a lift `x` and an integral element `s : E` over `x.carrier` whose conjugates over
 `x.carrier` are all in `K`, we can extend the lift to a lift whose carrier contains `s`. -/
@@ -332,7 +334,6 @@ include hS in
 theorem exists_algHom_of_adjoin_splits_of_aeval : ∃ φ : E →ₐ[F] K, φ x = y :=
   have ⟨φ, hφ⟩ := exists_algHom_adjoin_of_splits_of_aeval hK (hS ▸ mem_top) hy
   ⟨φ.comp ((equivOfEq hS).trans topEquiv).symm.toAlgHom, hφ⟩
-
 
 include hK'
 

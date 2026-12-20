@@ -11,7 +11,6 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 public section
 
-
 open Set Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
 
 section regionBetween
@@ -68,13 +67,12 @@ theorem Real.integrable_of_summable_norm_Icc {E : Type*} [NormedAddCommGroup E] 
 end SummableNormIcc
 
 /-!
-### Substituting `-x` for `x`
+## Substituting `-x` for `x`
 
 These lemmas are stated in terms of either `Iic` or `Ioi` (neglecting `Iio` and `Ici`) to match
 mathlib's conventions for integrals over finite intervals (see `intervalIntegral`). For the case
 of finite integrals, see `intervalIntegral.integral_comp_neg`.
 -/
-
 
 @[simp]
 theorem integral_comp_neg_Iic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

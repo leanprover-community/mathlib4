@@ -38,7 +38,6 @@ variable {α β : Type*} (G H : SimpleGraph α)
 
 /-! ### Cliques -/
 
-
 section Clique
 
 variable {s t : Set α}
@@ -159,7 +158,7 @@ theorem isClique_map_iff {f : α ↪ β} {t : Set β} :
 
 @[simp] theorem isClique_map_image_iff {f : α ↪ β} :
     (G.map f).IsClique (f '' s) ↔ G.IsClique s := by
-  rw [isClique_map_iff, f.injective.subsingleton_image_iff]
+  rw [isClique_map_iff, f.injective.injOn.subsingleton_image_iff]
   obtain (hs | hs) := s.subsingleton_or_nontrivial
   · simp [hs, IsClique.of_subsingleton]
   simp [or_iff_right hs.not_subsingleton, Set.image_eq_image f.injective]
@@ -233,7 +232,6 @@ theorem isClique_range_copy_top (f : Copy (⊤ : SimpleGraph β) G) :
 end Clique
 
 /-! ### `n`-cliques -/
-
 
 section NClique
 
@@ -365,7 +363,6 @@ theorem isNClique_induce_iff (s : Set α) (t : Finset s) (n : ℕ) :
 end NClique
 
 /-! ### Graphs without cliques -/
-
 
 section CliqueFree
 
@@ -655,7 +652,6 @@ end CliqueFreeOn
 
 /-! ### Set of cliques -/
 
-
 section CliqueSet
 
 variable {n : ℕ} {s : Finset α}
@@ -724,7 +720,6 @@ theorem cliqueSet_map_of_equiv (G : SimpleGraph α) (e : α ≃ β) (n : ℕ) :
 end CliqueSet
 
 /-! ### Clique number -/
-
 
 section CliqueNumber
 
@@ -852,7 +847,6 @@ end CliqueNumber
 
 /-! ### Finset of cliques -/
 
-
 section CliqueFinset
 
 variable [Fintype α] [DecidableEq α] [DecidableRel G.Adj] {n : ℕ} {s : Finset α}
@@ -928,7 +922,7 @@ theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s 
 /-- An independent set in the complement graph is a clique and vice versa. -/
 @[simp] theorem isIndepSet_compl : Gᶜ.IsIndepSet s ↔ G.IsClique s := by
   rw [isIndepSet_iff, isClique_iff]; repeat rw [Set.Pairwise]
-  simp_all [compl_adj]
+  simp [compl_adj]
 
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsIndepSet s) :=
   decidable_of_iff' _ G.isIndepSet_iff
@@ -962,7 +956,6 @@ theorem isIndepSet_induce {F : Set α} {s : Set F} :
 end IndepSet
 
 /-! ### N-Independent sets -/
-
 
 section NIndepSet
 
@@ -999,7 +992,6 @@ end NIndepSet
 
 /-! ### Graphs without independent sets -/
 
-
 section IndepSetFree
 
 variable {n : ℕ}
@@ -1024,7 +1016,6 @@ end IndepSetFree
 
 /-! ### Set of independent sets -/
 
-
 section IndepSetSet
 
 variable {n : ℕ} {s : Finset α}
@@ -1042,7 +1033,6 @@ theorem mem_indepSetSet_iff : s ∈ G.indepSetSet n ↔ G.IsNIndepSet n s :=
 end IndepSetSet
 
 /-! ### Independence Number -/
-
 
 section IndepNumber
 
@@ -1113,7 +1103,6 @@ lemma maximumIndepSet_exists [Finite α] : ∃ (s : Finset α), G.IsMaximumIndep
 end IndepNumber
 
 /-! ### Finset of independent sets -/
-
 
 section IndepSetFinset
 

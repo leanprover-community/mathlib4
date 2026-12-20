@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Tactic.Check
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 
@@ -49,7 +52,6 @@ x : Nat
 #guard_msgs in
 example (x : Nat) : True := by
   have := x + _
-
 
 /-!
 `#check` cannot be used to accidentally assign metavariables, since it saves the state.
@@ -99,7 +101,6 @@ example (x : Nat) : True := by
   let y : Nat := ?a
   have := (by refine rfl : ?a = x)
   trace_state
-
 
 /-! The same tests for check' -/
 

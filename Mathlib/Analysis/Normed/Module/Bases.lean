@@ -23,7 +23,7 @@ sequential notion with modern generalized bases.
 
 ## Overview
 
-A **basis** in a normed space allows every vector to be expanded as a (potentially infinite) linear
+A *basis* in a normed space allows every vector to be expanded as a (potentially infinite) linear
 combination of basis vectors. Historically, this was defined strictly for sequences with convergence
 of partial sums (the "classical Schauder basis").
 
@@ -32,9 +32,10 @@ However, modern functional analysis requires bases indexed by arbitrary sets
 is defined via nets over finite subsets (unconditional convergence).
 
 This file provides a unified structure `GeneralSchauderBasis` that captures both:
-* **Classical Schauder Bases:** Indexed by `ℕ`, using `SummationFilter.conditional`
+
+* *Classical Schauder Bases:* Indexed by `ℕ`, using `SummationFilter.conditional`
   to enforce sequential convergence of partial sums.
-* **Unconditional/Extended Bases:** Indexed by an arbitrary type `β`, using
+* *Unconditional/Extended Bases:* Indexed by an arbitrary type `β`, using
   `SummationFilter.unconditional` to enforce convergence of the net of all finite subsets.
 
 ## Main Definitions
@@ -71,9 +72,9 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* [Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space Theory][Albiac_Kalton_2016].
-* [Singer, Ivan, Bases in Banach spaces][Singer_1970].
-* [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969].
+* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_].
+* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_].
+* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_].
 -/
 
 @[expose] public section
@@ -92,6 +93,7 @@ open scoped Classical in
 A generalized Schauder basis indexed by `β` with summation along filter `L`.
 
 The key fields are:
+
 * `basis`: The basis vectors `e i` for `i : β`
 * `coord`: The coordinate functionals `f i` for `i : β` in the dual space
 * `ortho`: Biorthogonality condition `f i (e j) = if i = j then 1 else 0`
@@ -125,10 +127,11 @@ abbrev SchauderBasis (𝕜 : Type*) (X : Type*) [NontriviallyNormedField 𝕜]
 An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
-* An **Extended Basis** [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969]:
-Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** [Singer, Ivan., Bases in Banach spaces][Singer_1970]: On an arbitrary
-set, convergence is necessarily unconditional.
+
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti 1969]:
+  Defined via convergence of the net of finite partial sums.
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer 1970]:
+  On an arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential
 convergence with summability over the directed set of finite subsets.
@@ -452,6 +455,7 @@ variable (𝕜 X) in
 /-- Data for constructing a Schauder basis from a sequence of finite-rank projections.
 
 Given a sequence of continuous linear maps `P n : X →L[𝕜] X` satisfying:
+
 * `P 0 = 0` and `finrank(range(P n)) = n`,
 * `P n ∘ P m = P (min n m)` (the projections are nested and commute),
 * `P n x → x` for every `x` (pointwise convergence to the identity),
@@ -460,7 +464,8 @@ the differences `succSub P n = P (n+1) - P n` are rank-one operators
 (see `finrank_range_succSub_eq_one`). Choosing a nonzero vector `e n` in the range of each
 `succSub P n` yields a Schauder basis for `X`.
 
-Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data. -/
+Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data.
+-/
 structure RankOneDecomposition where
   /-- The sequence of finite-rank projections. -/
   P : ℕ → X →L[𝕜] X

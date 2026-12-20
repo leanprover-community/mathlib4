@@ -40,7 +40,7 @@ the roots of the minimal polynomial of `s` over `R`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_trace
+* {url}`https://en.wikipedia.org/wiki/Field_trace`
 -/
 
 @[expose] public section
@@ -199,7 +199,7 @@ lemma Algebra.trace_eq_of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*} [CommRing A�
     (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁)) (x) :
     Algebra.trace A₁ B₁ x = e₁.symm (Algebra.trace A₂ B₂ (e₂ x)) := by
   let := (RingHom.comp (e₂ : B₁ →+* B₂) (algebraMap A₁ B₁)).toAlgebra
-  let e' : B₁ ≃ₐ[A₁] B₂ := { e₂ with commutes' := fun _ ↦ rfl }
+  let e' : B₁ ≃ₐ[A₁] B₂ := .ofCommutes e₂ fun _ ↦ rfl
   rw [← Algebra.trace_eq_of_ringEquiv e₁ he, ← Algebra.trace_eq_of_algEquiv e',
     RingEquiv.symm_apply_apply]
   rfl
@@ -419,6 +419,11 @@ theorem embeddingsMatrix_apply (b : κ → B) (i) (σ : B →ₐ[A] C) :
 def embeddingsMatrixReindex (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) :=
   reindex (Equiv.refl κ) e.symm (embeddingsMatrix A C b)
 
+@[simp]
+theorem embeddingsMatrixReindex_apply (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) (i j : κ) :
+    embeddingsMatrixReindex A C b e i j = e j (b i) :=
+  rfl
+
 variable {A}
 
 theorem embeddingsMatrixReindex_eq_vandermonde (pb : PowerBasis A B)
@@ -492,7 +497,7 @@ theorem det_traceForm_ne_zero [Algebra.IsSeparable K L] [Fintype ι] [DecidableE
 
 variable (K L)
 
-/-- Let $L/K$ be a finite extension of fields. If $L/K$ is separable,
+/-- Let `L/K` be a finite extension of fields. If `L/K` is separable,
 then `traceForm` is nondegenerate. -/
 @[stacks 0BIL "(1) => (3)"]
 theorem traceForm_nondegenerate [FiniteDimensional K L] [Algebra.IsSeparable K L] :
