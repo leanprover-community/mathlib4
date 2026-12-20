@@ -35,7 +35,6 @@ The category `Profinite` is defined using the structure `CompHausLike`. See the 
 ## Tags
 
 profinite
-
 -/
 
 @[expose] public section
@@ -201,7 +200,7 @@ def limitConeIsLimit {J : Type v} [SmallCategory J] (F : J ⥤ Profinite.{max u 
           simp [← h]
           rfl))
 
-/-- The adjunction between CompHaus.to_Profinite and Profinite.to_CompHaus -/
+/-- The adjunction between {name}`CompHaus.toProfinite` and {name}`profiniteToCompHaus` -/
 def toProfiniteAdjToCompHaus : CompHaus.toProfinite ⊣ profiniteToCompHaus :=
   Adjunction.adjunctionOfEquivLeft _ _
 

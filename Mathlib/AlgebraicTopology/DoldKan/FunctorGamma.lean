@@ -11,7 +11,6 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.Split
 /-!
 # Construction of the inverse functor of the Dold-Kan equivalence
 
-
 In this file, we construct the functor `Γ₀ : ChainComplex C ℕ ⥤ SimplicialObject C`
 which shall be the inverse functor of the Dold-Kan equivalence in the case of abelian categories,
 and more generally pseudoabelian categories.
@@ -26,11 +25,9 @@ We also construct `Γ₂ : Karoubi (ChainComplex C ℕ) ⥤ Karoubi (SimplicialO
 which shall be an equivalence for any additive category `C`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

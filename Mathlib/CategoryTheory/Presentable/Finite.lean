@@ -14,11 +14,9 @@ public import Mathlib.CategoryTheory.Presentable.Basic
 
 We define finitely presentable objects as a synonym for `ℵ₀`-presentable objects,
 and link this definition with the preservation of filtered colimits.
-
 -/
 
 @[expose] public section
-
 
 universe w v' v u' u
 
@@ -27,8 +25,6 @@ namespace CategoryTheory
 open Limits Opposite Cardinal
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
-
-attribute [local instance] fact_isRegular_aleph0
 
 /-- A functor `F : C ⥤ D` is finitely accessible if it is `ℵ₀`-accessible.
 Equivalently, it preserves all filtered colimits.

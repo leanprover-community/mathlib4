@@ -24,7 +24,6 @@ classes of integrable functions, already defined as a special case of `L^p` spac
 ## Tags
 
 function space, l1
-
 -/
 
 @[expose] public section
@@ -162,7 +161,6 @@ theorem ofReal_norm_sub_eq_lintegral (f g : α →₁[μ] β) :
 end L1
 
 namespace Integrable
-
 
 /-- Construct the equivalence class `[f]` of an integrable function `f`, as a member of the
 space `Lp β 1 μ`. -/
