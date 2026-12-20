@@ -864,17 +864,12 @@ reachable or old paths join them across the new edge in either direction. -/
 theorem reachable_sup_edge_iff (G : SimpleGraph V) {s t u v : V} :
     (G ⊔ edge s t).Reachable u v ↔ G.Reachable u v ∨
       G.Reachable u s ∧ G.Reachable t v ∨ G.Reachable u t ∧ G.Reachable s v := by
-  constructor
-  · intro h
-    -- If the old components differ, the inserted edge must leave each of them.
-    have from_u := h.exists_adj_of_not_reachable (H := G)
+  refine ⟨fun h ↦ ?_, ?_⟩
+  -- If the old components differ, the inserted edge must leave each of them.
+  · have from_u := h.exists_adj_of_not_reachable (H := G)
     have from_v := h.symm.exists_adj_of_not_reachable (H := G)
-    simp only [← ConnectedComponent.eq] at from_u from_v ⊢
-    grind only [sup_adj, edge_adj, → ConnectedComponent.connectedComponentMk_eq_of_adj]
-  · rintro (h | ⟨hus, htv⟩ | ⟨hut, hsv⟩)
-    · exact h.mono le_sup_left
-    · exact hus.sup_edge htv
-    · exact (hsv.symm.sup_edge hut.symm).symm
+    grind only [sup_adj, edge_adj, =_ ConnectedComponent.eq, → Adj.reachable]
+  · grind only [← Reachable.sup_edge, → Reachable.mono, → Reachable.symm, le_sup_left]
 
 /-! ### Bridge edges -/
 
