@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.UniformConvergence
 
 import Mathlib.Topology.Algebra.FilterBasis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic facts about the topology of uniform convergence
 

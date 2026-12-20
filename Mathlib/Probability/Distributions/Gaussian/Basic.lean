@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gaussian distributions in Banach spaces
 

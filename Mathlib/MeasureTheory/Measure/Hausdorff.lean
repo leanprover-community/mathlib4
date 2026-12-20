@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.MetricSeparated
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hausdorff measure and metric (outer) measures
 
@@ -230,7 +227,7 @@ theorem borel_le_caratheodory (hm : IsMetric μ) : borel X ≤ μ.caratheodory :
 
 theorem le_caratheodory [MeasurableSpace X] [BorelSpace X] (hm : IsMetric μ) :
     ‹MeasurableSpace X› ≤ μ.caratheodory := by
-  rw [BorelSpace.measurable_eq (α := X)]
+  rw [BorelSpace.measurable_eq (X := X)]
   exact hm.borel_le_caratheodory
 
 end IsMetric
