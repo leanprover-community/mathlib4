@@ -9,6 +9,7 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Polynomials over finite fields

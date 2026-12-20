@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Notation.Pi.Defs
 public import Mathlib.Basic.FunLike.Basic
 public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
-public import Mathlib.Logic.Function.Iterate
 
 set_option doc.verso.libraryNote.warnOnMissing false
 

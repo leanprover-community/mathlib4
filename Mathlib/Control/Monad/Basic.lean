@@ -6,7 +6,8 @@ Authors: Simon Hudon
 module
 
 public import Batteries.Data.Except
-public import Mathlib.Logic.Equiv.Defs
+public import Batteries.Logic.Equiv
+public import Mathlib.Tactic.Attr.Register
 
 /-!
 # Monad

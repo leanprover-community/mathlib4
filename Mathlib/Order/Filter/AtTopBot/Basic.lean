@@ -10,6 +10,7 @@ public import Mathlib.Order.Filter.Bases.Basic
 public import Mathlib.Order.Nat
 
 import Mathlib.Tactic.Subsingleton
+public import Batteries.Data.Nat.Lemmas
 
 /-!
 # Basic results on `Filter.atTop` and `Filter.atBot` filters

@@ -9,7 +9,7 @@ module
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-import Mathlib.Util.VersoRoles
+public meta import Lean.Linter.Basic
 
 /-!
 # The `whitespace` linter

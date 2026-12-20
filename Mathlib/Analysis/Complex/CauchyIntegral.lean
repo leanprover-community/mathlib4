@@ -16,6 +16,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Analysis.Analytic.Within
 
 /-!
 # Cauchy integral formula

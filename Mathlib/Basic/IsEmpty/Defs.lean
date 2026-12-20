@@ -8,6 +8,7 @@ module
 public import Mathlib.Init
 
 import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Tactic.Lemma
 
 /-!
 # Types that are empty

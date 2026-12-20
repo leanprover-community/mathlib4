@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Presentable.Basic
+public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 
 /-!
 # Finitely Presentable Objects

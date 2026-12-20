@@ -6,6 +6,7 @@ Authors: Wojciech Nawrocki
 module
 
 import Mathlib.Init
+public import Mathlib.Init
 
 /-!
 # Penrose programs for commutative diagrams

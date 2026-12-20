@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.LinearAlgebra.SpecialLinearGroup
 
 import Mathlib.LinearAlgebra.Center
+public import Mathlib.LinearAlgebra.Transvection.Basic
 
 /-!
 # Group actions on projectivization

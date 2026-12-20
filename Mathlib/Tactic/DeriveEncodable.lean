@@ -10,6 +10,7 @@ public meta import Lean.Meta.Transform
 
 meta import Aesop.BuiltinRules
 import Mathlib.Logic.Encodable.Basic
+public import Mathlib.Init
 
 /-!
 # `Encodable` deriving handler

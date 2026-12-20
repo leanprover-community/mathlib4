@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Multiset.MapFold
 public import Mathlib.Order.Hom.Basic
 
-import Mathlib.Data.Set.Function
 
 /-!
 # Filtering multisets by a predicate

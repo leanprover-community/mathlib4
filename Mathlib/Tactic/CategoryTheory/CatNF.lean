@@ -6,9 +6,9 @@ Authors: Robin Carlier
 module
 
 public meta import Lean.Elab.Tactic.Conv
-public meta import Mathlib.Tactic.Simps
 
 import Mathlib.Init
+public import Mathlib.Tactic.Simps
 
 /-!
 # The `cat_nf` simp set

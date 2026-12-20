@@ -8,8 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
-public import Mathlib.CategoryTheory.Abelian.Ext
 public import Mathlib.RepresentationTheory.Rep.Iso
+public import Mathlib.Algebra.Homology.LinearYonedaObj
 
 /-!
 # The standard and bar resolutions of `k` as a trivial `k`-linear `G`-representation

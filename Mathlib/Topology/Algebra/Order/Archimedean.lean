@@ -6,7 +6,7 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.GroupTheory.Archimedean
-public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Order.Basic
 
 /-!
 # Topology on archimedean groups and fields

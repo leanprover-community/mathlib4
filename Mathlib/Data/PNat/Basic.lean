@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Data.PNat.Equiv
 
 import Mathlib.Tactic.Basify.Attr
+public import Batteries.Tactic.SeqFocus
 
 /-!
 # The positive natural numbers

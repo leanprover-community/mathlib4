@@ -13,6 +13,8 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Interval.Set.ProjIcc
 
 /-!
 # Functions of bounded variation

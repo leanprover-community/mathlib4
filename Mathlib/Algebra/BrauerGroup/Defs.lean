@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Central.Defs
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Data.Matrix.Mul
 
 /-!
 # Definition of Brauer group of a field K

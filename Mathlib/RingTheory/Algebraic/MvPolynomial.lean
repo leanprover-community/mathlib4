@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Supported
 public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
 # Transcendental elements in `MvPolynomial`

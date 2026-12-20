@@ -10,6 +10,7 @@ public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.Ring.Equiv
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
+public import Batteries.Tactic.SeqFocus
 
 /-!
 # Lemmas about Euclidean domains

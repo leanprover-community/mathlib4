@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Algebra.HierarchyDesign
 public import Mathlib.Tactic.Push.Attr
 
 import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Nontrivial types

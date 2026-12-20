@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Order.Star.Basic
 
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # Star ordered ring structures on `ℚ` and `ℚ≥0`

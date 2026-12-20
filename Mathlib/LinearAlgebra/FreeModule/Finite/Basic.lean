@@ -5,8 +5,8 @@ Authors: Riccardo Brasca
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.StdBasis
 public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.LinearAlgebra.Matrix.Defs
 
 /-!
 # Finite and free modules
