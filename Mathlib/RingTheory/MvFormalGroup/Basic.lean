@@ -20,17 +20,14 @@ occurs in only finitely many coordinate series (`finite_ne_zero`).
 
 * `MvFormalGroup σ R`: a formal group law over `R` with coordinate index `σ`.
 * `MvFormalGroup.IsComm`: the commutativity condition `F(X, Y) = F(Y, X)`.
-* `MvFormalGroup.additive`: the additive formal group law `F(X, Y) = X + Y`.
 * `MvFormalGroup.assoc_subst`: associativity after substituting three admissible families.
-* `MvFormalGroup.Xzero_eq_X`, `MvFormalGroup.zeroX_eq_X`: `F(X, 0) = X` and `F(0, X) = X`.
+* `MvFormalGroup.leftX_eq_X`, `MvFormalGroup.rightX_eq_X`: `F(X, 0) = X` and `F(0, X) = X`.
 * `MvFormalGroup.add_zero`, `MvFormalGroup.zero_add`: `F(x, 0) = x` and `F(0, x) = x` for any
   admissible substitution `x`.
 
-## Implementation notes
+## References
 
-The identity equations are deduced using order estimates valid for arbitrary variables.
-Commutativity is a separate property `MvFormalGroup.IsComm`. Finite-index convenience lemmas and
-the `truncTotal` API retain their `[Finite σ]` hypotheses.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_]
 -/
 
 @[expose] public section
@@ -63,7 +60,7 @@ structure MvFormalGroup (σ : Type*) (R : Type*) [CommRing R] [DecidableEq σ] w
 
 namespace MvFormalGroup
 
-variable {R : Type*} [CommRing R] {σ τ υ : Type*} [DecidableEq σ]
+variable {R : Type*} [CommRing R] {σ τ : Type*} [DecidableEq σ]
 
 /-- Commutativity condition: `F(X, Y) = F(Y, X)`. -/
 class IsComm (F : MvFormalGroup σ R) : Prop where
@@ -73,6 +70,8 @@ section Basic
 
 variable (F : MvFormalGroup σ R) {S : Type*} [CommRing S] [Algebra R S]
   {x y z : σ → MvPowerSeries τ S}
+
+attribute [simp] constantCoeff_eq_zero coeff_single_zero coeff_single_one
 
 @[simp]
 lemma coeff_single_zero_eq_ite {i j : σ} :
@@ -84,7 +83,6 @@ lemma coeff_single_one_eq_ite {i j : σ} :
     (F.toPowerSeries i).coeff (single (1, j) 1) = if j = i then 1 else 0 := by
   rw [coeff_single_one, Matrix.one_apply]
 
-/-- `F(i)(X, Y) ≡ Xᵢ + Yᵢ` modulo terms of total degree at least two. -/
 theorem coeff_eq_of_degree_lt_two (i : σ) {d : Fin 2 × σ →₀ ℕ} (hd : d.degree < 2) :
     coeff d (F.toPowerSeries i) = coeff d (X (0, i) + X (1, i)) := by
   obtain h0 | h1 : d.degree = 0 ∨ d.degree = 1 := by lia
@@ -94,7 +92,6 @@ theorem coeff_eq_of_degree_lt_two (i : σ) {d : Fin 2 × σ →₀ ℕ} (hd : d.
     fin_cases b <;> simp [F.coeff_single_zero, F.coeff_single_one, coeff_X,
       Finsupp.single_left_inj, eq_comm, Matrix.one_apply]
 
-/-- The coefficient axioms give exactly the prescribed truncation modulo degree two. -/
 theorem truncTotal_two [Finite σ] (i : σ) :
     (F.toPowerSeries i).truncTotal 2 = MvPolynomial.X (0, i) + MvPolynomial.X (1, i) := by
   ext d
@@ -108,24 +105,10 @@ theorem hasSubst : HasSubst F.toPowerSeries where
   const_coeff i := by simp [F.constantCoeff_eq_zero]
   coeff_zero := F.finite_ne_zero
 
-omit [DecidableEq σ] in
-/-- Substituting `a` into `f(x, y)` is the same as substituting `(x(a), y(a))` into `f`. -/
-theorem subst_pair_subst {T : Type*} [CommRing T]
-    [Algebra R T] [Algebra S T] [IsScalarTower R S T] (f : MvPowerSeries (Fin 2 × σ) R)
-    {a : τ → MvPowerSeries υ T}
-    (hx : HasSubst x) (hy : HasSubst y) (ha : HasSubst a) :
-    (f.subst (uncurry ![x, y])).subst a =
-      f.subst (uncurry ![fun i ↦ (x i).subst a, fun i ↦ (y i).subst a]) := by
-  rw [subst_comp_subst_apply (HasSubst.uncurry (by simp [hx, hy])) ha f]
-  congr! 2 with ⟨b, i⟩
-  fin_cases b <;> rfl
-
-/-- `F(x, y)` is substitutable whenever `x` and `y` are. -/
 theorem hasSubst_subst_pair (hx : HasSubst x) (hy : HasSubst y) :
     HasSubst fun j ↦ (F.toPowerSeries j).subst (uncurry ![x, y]) := by
   simpa using F.hasSubst.comp (hx.pair hy)
 
-/-- Associativity after substituting three substitutable families. -/
 theorem assoc_subst (hx : HasSubst x) (hy : HasSubst y) (hz : HasSubst z) (i : σ) :
     (F.toPowerSeries i).subst (uncurry ![fun j ↦ (F.toPowerSeries j).subst (uncurry ![x, y]), z]) =
       (F.toPowerSeries i).subst
@@ -135,18 +118,14 @@ theorem assoc_subst (hx : HasSubst x) (hy : HasSubst y) (hz : HasSubst z) (i : �
       HasSubst fun j ↦ (F.toPowerSeries j).subst (uncurry ![curry (X (R := R)) b, curry X c]) := by
     simpa using F.hasSubst.comp (.uncurry fun d ↦ by fin_cases d <;> exact HasSubst.X.curry _)
   simpa [subst_pair_subst, HasSubst.X.curry, hF, ha, subst_X] using
-    congrArg (subst (uncurry ![x, y, z])) (F.assoc i)
-
-/-! ### The identity -/
+    congr((subst (uncurry ![x, y, z])) $(F.assoc i))
 
 omit [DecidableEq σ] in
-/-- Substituting `(x, y)` into `Xᵢ + Yᵢ` gives `xᵢ + yᵢ`. -/
 private theorem subst_X_add_X (hx : HasSubst x) (hy : HasSubst y) (i : σ) :
     (X (0, i) + X (1, i) : MvPowerSeries (Fin 2 × σ) R).subst (uncurry ![x, y]) = x i + y i := by
   simp [subst_add (hx.pair hy), subst_X (hx.pair hy)]
 
-/-- `F(x, y) ≡ x + y` modulo terms of total degree at least two. -/
-theorem two_le_order_subst_sub
+private theorem two_le_order_subst_sub
     (hx : HasSubst x) (hy : HasSubst y) (hx0 : ∀ i, constantCoeff (x i) = 0)
     (hy0 : ∀ i, constantCoeff (y i) = 0) (i : σ) :
     2 ≤ ((F.toPowerSeries i).subst (uncurry ![x, y]) - (x i + y i)).order := by
@@ -154,51 +133,55 @@ theorem two_le_order_subst_sub
     simp [Prod.forall, Fin.forall_fin_two, hx0, hy0]
   rw [← subst_X_add_X (R := R) hx hy, ← subst_sub (hx.pair hy), ← one_mul 2]
   refine .trans (mul_le_mul ?_ ?_ zero_le zero_le) (le_order_subst (hx.pair hy) _)
-  · exact le_iInf <| by simp [one_le_order_iff_constCoeff_eq_zero, hx0, hy0]
+  · simp [one_le_order_iff_constCoeff_eq_zero, hx0, hy0]
   · refine le_order fun d hd => ?_
     rw [map_sub, coeff_eq_of_degree_lt_two _ _ (mod_cast hd), ← map_sub]
     simp
 
 /-- The family of series `F(X, 0)`. -/
-abbrev Xzero : σ → MvPowerSeries σ R := fun i ↦ (F.toPowerSeries i).subst (uncurry ![X, 0])
+abbrev leftX : σ → MvPowerSeries σ R := fun i ↦ (F.toPowerSeries i).subst (uncurry ![X, 0])
 
 /-- The family of series `F(0, X)`. -/
-abbrev zeroX : σ → MvPowerSeries σ R := fun i ↦ (F.toPowerSeries i).subst (uncurry ![0, X])
+abbrev rightX : σ → MvPowerSeries σ R := fun i ↦ (F.toPowerSeries i).subst (uncurry ![0, X])
 
 @[simp]
-theorem constantCoeff_Xzero (i : σ) : constantCoeff (F.Xzero i) = 0 :=
+theorem constantCoeff_leftX (i : σ) : constantCoeff (F.leftX i) = 0 :=
   constantCoeff_subst_eq_zero (.uncurry <| Fin.forall_fin_two.mpr ⟨.X, .zero⟩)
-    (by simp [Fin.forall_fin_two]) (F.constantCoeff_eq_zero i)
+    (by simp) (F.constantCoeff_eq_zero i)
 
 @[simp]
-theorem constantCoeff_zeroX (i : σ) : constantCoeff (F.zeroX i) = 0 :=
+theorem constantCoeff_rightX (i : σ) : constantCoeff (F.rightX i) = 0 :=
   constantCoeff_subst_eq_zero (.uncurry <| Fin.forall_fin_two.mpr ⟨.zero, .X⟩)
-    (by simp [Fin.forall_fin_two]) (F.constantCoeff_eq_zero i)
+    (by simp) (F.constantCoeff_eq_zero i)
 
-theorem Xzero_subst_Xzero (i : σ) : (F.Xzero i).subst F.Xzero = F.Xzero i := by
-  have hs : HasSubst F.Xzero := F.hasSubst_subst_pair .X .zero
-  rw [Xzero, subst_pair_subst _ (x := X) (y := 0) .X .zero hs]
-  have h00 : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 := by
-    funext ⟨b, j⟩; fin_cases b <;> rfl
-  simpa only [h00, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero _),
-    Pi.zero_apply, ← substAlgHom_apply hs, map_zero, substAlgHom_X,
-    Xzero, ← Pi.zero_def] using F.assoc_subst .X .zero .zero i (S := R)
+theorem leftX_subst_leftX (i : σ) : (F.leftX i).subst F.leftX = F.leftX i := by
+  have hs : HasSubst F.leftX := F.hasSubst_subst_pair .X .zero
+  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst F.leftX) = 0 :=
+    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hs, map_zero]
+  have : (fun k ↦ (F.toPowerSeries k).subst (uncurry ![(0 : σ → MvPowerSeries σ R), 0])) = 0 := by
+    have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
+      funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
+    funext k
+    rw [this, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero k), Pi.zero_apply]
+  rw [subst_pair_subst _ (y := 0) .X .zero hs, funext (subst_X hs), h0,
+    F.assoc_subst (y := 0) (z := 0) .X .zero .zero i, this]
 
-theorem zeroX_subst_zeroX (i : σ) : (F.zeroX i).subst F.zeroX = F.zeroX i := by
-  have hs : HasSubst F.zeroX := F.hasSubst_subst_pair .zero .X
-  rw [zeroX, subst_pair_subst _ (x := 0) (y := X) .zero .X hs]
-  have h00 : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 := by
-    funext ⟨b, j⟩; fin_cases b <;> rfl
-  simpa only [h00, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero _),
-    Pi.zero_apply, ← substAlgHom_apply hs, map_zero, substAlgHom_X,
-    zeroX, ← Pi.zero_def] using (F.assoc_subst .zero .zero .X i (S := R)).symm
+theorem rightX_subst_rightX (i : σ) : (F.rightX i).subst F.rightX = F.rightX i := by
+  have hs : HasSubst F.rightX := F.hasSubst_subst_pair .zero .X
+  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst F.rightX) = 0 :=
+    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hs, map_zero]
+  have : (fun k ↦ (F.toPowerSeries k).subst (uncurry ![(0 : σ → MvPowerSeries σ R), 0])) = 0 := by
+    have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
+      funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
+    funext k
+    rw [this, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero k), Pi.zero_apply]
+  rw [subst_pair_subst _ (x := 0) .zero .X hs, funext (subst_X hs), h0,
+    ← F.assoc_subst (x := 0) (y := 0) .zero .zero .X i, this]
 
 omit [DecidableEq σ] in
-/-- An idempotent family congruent to `X` modulo degree two is `X`. -/
 private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubst g)
     (hg0 : ∀ i, constantCoeff (g i) = 0) (hlin : ∀ i, 2 ≤ (g i - X i).order)
     (hgg : ∀ i, (g i).subst g = g i) : g = X := by
-  -- one factor `c x.1` for each of the `d s` occurrences of the variable `s`
   have hprod (c : σ → MvPowerSeries σ R) (d : σ →₀ ℕ) :
       d.prod (fun s k ↦ c s ^ k) = ∏ x ∈ d.support.sigma fun s ↦ Finset.range (d s), c x.1 := by
     simp [Finsupp.prod, Finset.prod_sigma]
@@ -208,7 +191,6 @@ private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubs
   induction n generalizing i with
   | zero => simp
   | succ n ih =>
-    -- by idempotency, `g i - X i` is the difference of its substitutions of `X` and `g`
     have hsub : g i - X i = -((g i - X i).subst g - (g i - X i).subst X) := by
       rw [subst_sub hg, hgg, subst_X hg, sub_self, subst_self, id_eq, zero_sub, neg_neg]
     rw [hsub, order_neg]
@@ -216,8 +198,7 @@ private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubs
     rw [map_sub, sub_eq_zero, coeff_subst hg, coeff_subst HasSubst.X]
     refine finsum_congr fun d ↦ ?_
     obtain hd | hd : d.degree < 2 ∨ 2 ≤ d.degree := by lia
-    · -- `g i - X i` has no terms of degree less than two
-      simp [coeff_of_lt_order (.trans_le (mod_cast hd) (hlin i))]
+    · simp [coeff_of_lt_order (.trans_le (mod_cast hd) (hlin i))]
     congr 1
     have hd : 2 ≤ (d.support.sigma fun s ↦ Finset.range (d s)).card := by
       simpa [Finset.card_sigma, Finsupp.degree_apply] using hd
@@ -229,39 +210,37 @@ private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubs
     norm_cast
     lia
 
-/-- `0 : σ → MvPowerSeries σ R` is a right identity: `F(X, 0) = X`. -/
 @[simp]
-theorem Xzero_eq_X : F.Xzero = X := by
-  refine eq_X_of_idempotent F.Xzero (F.hasSubst_subst_pair .X .zero)
-    F.constantCoeff_Xzero (fun j ↦ ?_) F.Xzero_subst_Xzero
-  simpa using F.two_le_order_subst_sub (x := X) (y := 0) .X .zero (S := R)
-    constantCoeff_X (by simp) j
+theorem leftX_eq_X : F.leftX = X := by
+  refine eq_X_of_idempotent F.leftX (F.hasSubst_subst_pair .X .zero)
+    F.constantCoeff_leftX (fun j ↦ ?_) F.leftX_subst_leftX
+  have h := F.two_le_order_subst_sub (x := X) (y := 0) (S := R) .X .zero constantCoeff_X
+    (by simp) j
+  rwa [Pi.zero_apply, add_zero] at h
 
-/-- `0 : σ → MvPowerSeries σ R` is a left identity: `F(0, X) = X`. -/
 @[simp]
-theorem zeroX_eq_X : F.zeroX = X := by
-  refine eq_X_of_idempotent F.zeroX (F.hasSubst_subst_pair .zero .X)
-    F.constantCoeff_zeroX (fun j ↦ ?_) F.zeroX_subst_zeroX
-  simpa using F.two_le_order_subst_sub (x := 0) (y := X) .zero .X (S := R)
+theorem rightX_eq_X : F.rightX = X := by
+  refine eq_X_of_idempotent F.rightX (F.hasSubst_subst_pair .zero .X)
+    F.constantCoeff_rightX (fun j ↦ ?_) F.rightX_subst_rightX
+  have h := F.two_le_order_subst_sub (x := 0) (y := X) (S := R) .zero .X
     (by simp) constantCoeff_X j
+  rwa [Pi.zero_apply, zero_add] at h
 
-/-- `0 : σ → MvPowerSeries τ S` is a right identity after any admissible substitution. -/
 @[simp]
 protected theorem add_zero (hx : HasSubst x) (i : σ) :
     (F.toPowerSeries i).subst (uncurry ![x, 0]) = x i := by
-  have h := congrArg (subst x) (congrFun F.Xzero_eq_X i)
-  rw [Xzero, subst_pair_subst _ (x := X) (y := 0) .X .zero hx] at h
-  simpa only [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, substAlgHom_X,
-    ← Pi.zero_def] using h
+  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
+    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
+  rw [← subst_X (R := R) hx i, ← congrFun F.leftX_eq_X i,
+    subst_pair_subst _ (x := X) (y := 0) .X .zero hx, funext (subst_X hx), h0]
 
-/-- `0 : σ → MvPowerSeries τ S` is a left identity after any admissible substitution. -/
 @[simp]
 protected theorem zero_add (hx : HasSubst x) (i : σ) :
     (F.toPowerSeries i).subst (uncurry ![0, x]) = x i := by
-  have h := congrArg (subst x) (congrFun F.zeroX_eq_X i)
-  rw [zeroX, subst_pair_subst _ (x := 0) (y := X) .zero .X hx] at h
-  simpa only [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, substAlgHom_X,
-    ← Pi.zero_def] using h
+  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
+    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
+  rw [← subst_X (R := R) hx i, ← congrFun F.rightX_eq_X i,
+    subst_pair_subst _ (x := 0) (y := X) .zero .X hx, funext (subst_X hx), h0]
 
 end Basic
 

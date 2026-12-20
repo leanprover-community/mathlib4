@@ -510,6 +510,14 @@ theorem subst_comp_subst_apply (ha : HasSubst a) (hb : HasSubst b) (f : MvPowerS
     subst b (subst a f) = subst (fun s ↦ subst b (a s)) f :=
   congr($(subst_comp_subst (R := R) ha hb) f)
 
+theorem subst_pair_subst (f : MvPowerSeries (Fin 2 × σ) R) {x y : σ → MvPowerSeries τ S}
+    (hx : HasSubst x) (hy : HasSubst y) (hb : HasSubst b) :
+    (f.subst (Function.uncurry ![x, y])).subst b =
+      f.subst (Function.uncurry ![fun i ↦ (x i).subst b, fun i ↦ (y i).subst b]) := by
+  rw [subst_comp_subst_apply (hx.pair hy) hb f]
+  congr! 2 with ⟨i, s⟩
+  fin_cases i <;> rfl
+
 section
 
 variable (w : τ → ℕ)
