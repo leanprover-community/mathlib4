@@ -13,9 +13,6 @@ import Mathlib.Algebra.Category.Grp.Preadditive
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Module.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The cochain complex of homomorphisms between cochain complexes
 
 If `F` and `G` are cochain complexes (indexed by `ℤ`) in a preadditive category,

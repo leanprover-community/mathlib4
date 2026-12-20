@@ -13,9 +13,6 @@ public import Mathlib.Order.Bounds.OrderIso
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about (linear) ordered (semi)fields
 -/
