@@ -37,19 +37,19 @@ can be factored as a composition `a ≫ b = f` with `a` in `J.rlp.llp` and `b` i
 
 -/
 
-universe w v u
+universe w
 
 namespace HomotopicalAlgebra.SmithTheorem
 
 open CategoryTheory Limits SmallObject
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type*} [Category* C]
 
 section
 
 variable {J I W : MorphismProperty C}
 
-namespace exists_factorization
+namespace ExistsFactorization
 
 variable {X Y : C} (f : X ⟶ Y) (g : Over Y)
 
@@ -71,7 +71,7 @@ structure Factorization (J : MorphismProperty C) where
   hm : J m
   α : Arrow.mk i.l ⟶ Arrow.mk m
   β : Arrow.mk m ⟶ Arrow.mk g.hom
-  fac : α ≫ β = i.γ
+  fac : α ≫ β = i.γ := by cat_disch
 
 namespace Factorization
 
@@ -96,12 +96,7 @@ include hJ in
 lemma nonempty_factorization :
     Nonempty (i.Factorization J) := by
   obtain ⟨j, hj, a, b, fac⟩ := hJ i.γ i.hl i.prop
-  exact ⟨
-    { m := j.hom
-      hm := hj
-      α := a
-      β := b
-      fac := fac }⟩
+  exact ⟨{ m := j.hom, hm := hj, α := a, β := b }⟩
 
 noncomputable def factorization : i.Factorization J :=
   Nonempty.some (i.nonempty_factorization hJ)
@@ -115,7 +110,7 @@ lemma isEmpty_index (hg : ¬ W g.hom) : IsEmpty (Index I W g) where
 variable [MorphismProperty.IsSmall.{w} I] [LocallySmall.{w} C]
 
 variable (I W) in
-lemma small_index : Small.{w} (Index I W g) := by
+instance : Small.{w} (Index I W g) := by
   by_cases hg : W g.hom
   · let φ (x : Σ (l : I.toSet), Arrow.mk l.val.hom ⟶ Arrow.mk g.hom) : Index I W g :=
       { l := x.1.val.hom
@@ -130,26 +125,19 @@ variable (hJ₁ : ∀ {i w : Arrow C} (sq : i ⟶ w) (_ : I i.hom) (_ : W w.hom)
   ∃ (j : Arrow C) (_ : J j.hom) (a : i ⟶ j) (b : j ⟶ w), a ≫ b = sq)
   [HasCoproducts.{w} C]
 
-open MorphismProperty in
-variable (I W) in
-lemma hasCoproductsOfShape_index : HasCoproductsOfShape (Index I W g) C :=
-  have := small_index.{w} I W g
+instance : HasCoproductsOfShape (Index I W g) C :=
   hasCoproductsOfShape_of_small.{w} C (Index I W g)
 
 noncomputable abbrev sigmaSrc : C :=
-  haveI := hasCoproductsOfShape_index I W g
   ∐ fun (i : Index I W g) ↦ (i.factorization hJ₁).A'
 
 noncomputable abbrev sigmaTgt : C :=
-  haveI := hasCoproductsOfShape_index I W g
   ∐ fun (i : Index I W g) ↦ (i.factorization hJ₁).B'
 
 noncomputable abbrev sigmaMap : sigmaSrc g hJ₁ ⟶ sigmaTgt g hJ₁ :=
-  haveI := hasCoproductsOfShape_index I W g
   Limits.Sigma.map (fun i ↦ (i.factorization hJ₁).m)
 
 noncomputable abbrev sigmaDesc : sigmaSrc g hJ₁ ⟶ g.left :=
-  haveI := hasCoproductsOfShape_index I W g
   Sigma.desc (fun i ↦ (i.factorization hJ₁).β.left)
 
 variable [HasPushouts C]
@@ -164,16 +152,13 @@ noncomputable abbrev ιSuccObj : g.left ⟶ succObj g hJ₁ :=
   pushout.inl _ _
 
 noncomputable abbrev πSuccObj : succObj g hJ₁ ⟶ Y :=
-  haveI := hasCoproductsOfShape_index I W g
   pushout.desc g.hom (Sigma.desc (fun i ↦ (i.factorization hJ₁).β.right))
 
 @[reassoc (attr := simp)]
 lemma factorizationM_ι_inr (i : Index I W g) :
-    haveI := hasCoproductsOfShape_index I W g
     (i.factorization hJ₁).m ≫
       Sigma.ι (fun i ↦ (i.factorization hJ₁).B') i ≫ inr g hJ₁ =
         (i.factorization hJ₁).β.left ≫ ιSuccObj g hJ₁ := by
-  have := hasCoproductsOfShape_index I W g
   simpa using (Sigma.ι (fun i ↦ (i.factorization hJ₁).A') i ≫=
     pushout.condition (f := sigmaDesc g hJ₁) (g := sigmaMap g hJ₁)).symm
 
@@ -183,20 +168,19 @@ noncomputable def attachCells' : AttachCells J.homFamily (ιSuccObj g hJ₁) whe
   π i := ⟨Arrow.mk (i.factorization hJ₁).m, (i.factorization hJ₁).hm⟩
   cofan₁ := _
   cofan₂ := _
-  isColimit₁ :=
-    have := hasCoproductsOfShape_index I W g
-    coproductIsCoproduct _
-  isColimit₂ :=
-    have := hasCoproductsOfShape_index I W g
-    coproductIsCoproduct _
+  isColimit₁ := coproductIsCoproduct _
+  isColimit₂ := coproductIsCoproduct _
   m := sigmaMap g hJ₁
   g₁ := sigmaDesc g hJ₁
   g₂ := inr g hJ₁
   isPushout := IsPushout.of_hasPushout (sigmaDesc g hJ₁) (sigmaMap g hJ₁)
 
+instance : Small.{w} (attachCells' g hJ₁).ι := by
+  dsimp
+  infer_instance
+
 @[simps!, implicit_reducible]
 noncomputable def attachCells : AttachCells.{w} J.homFamily (ιSuccObj g hJ₁) :=
-  haveI : Small.{w} (attachCells' g hJ₁).ι := small_index I W g
   (attachCells' g hJ₁).reindex (equivShrink.{w} _).symm
 
 lemma pushouts_coproducts_ιSuccObj :
@@ -210,8 +194,6 @@ variable [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
 include hJ₂ in
 lemma ιSuccObj_mem :
     (I.rlp.llp ⊓ W) (ιSuccObj g hJ₁) :=
-  have := small_index I W g
-  have := hasCoproductsOfShape_index I W g
   have : (I.rlp.llp ⊓ W).IsStableUnderCoproductsOfShape (Index I W g) :=
     .of_equivalence (Discrete.equivalence (equivShrink.{w} (Index I W g)).symm)
   ((I.rlp.llp ⊓ W).of_isPushout
@@ -262,12 +244,8 @@ lemma exists_lift {Z₀ Z₁ : Over Y} (φ : Z₀ ⟶ Z₁) (hφ : (succStruct f
     ∃ (l : B ⟶ Z₁.left), i ≫ l = t ≫ φ.left ∧ l ≫ Z₁.hom = b := by
   obtain rfl := hφ.succ_eq
   obtain rfl : φ = (succStruct f hJ₁).toSucc Z₀ := by simpa using hφ.fac
-  have := small_index.{w} I W Z₀
-  have := hasCoproductsOfShape_index I W Z₀
   let y : Index I W Z₀ :=
-    { A := _
-      B := _
-      l := i
+    { l := i
       hl := hi
       γ := Arrow.homMk t b
       prop := h₀ }
@@ -278,23 +256,17 @@ lemma exists_lift {Z₀ Z₁ : Over Y} (φ : Z₀ ⟶ Z₁) (hφ : (succStruct f
   rw [← reassoc_of% h₁]
   cat_disch
 
-end exists_factorization
+end ExistsFactorization
 
-section
+open ExistsFactorization
 
-open exists_factorization
-
-variable
-  [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange]
-  [W.HasTwoOutOfThreeProperty]
+variable [(I.rlp.llp ⊓ W).IsStableUnderCobaseChange] [W.HasTwoOutOfThreeProperty]
   [MorphismProperty.IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ W)]
   [MorphismProperty.IsStableUnderCoproducts.{w} (I.rlp.llp ⊓ W)]
   (hJ₁ : ∀ {i w : Arrow C} (sq : i ⟶ w) (_ : I i.hom) (_ : W w.hom),
     ∃ (j : Arrow C) (_ : J j.hom) (a : i ⟶ j) (b : j ⟶ w), a ≫ b = sq)
   (hJ₂ : J ≤ I.rlp.llp ⊓ W)
-  [HasColimitsOfSize.{w, w} C]
-  [MorphismProperty.IsSmall.{w} I]
-  [LocallySmall.{w} C]
+  [HasColimitsOfSize.{w, w} C] [MorphismProperty.IsSmall.{w} I] [LocallySmall.{w} C]
   (κ : Cardinal.{w}) [Fact κ.IsRegular]
   (hκ : ∀ {A B : C} (i : A ⟶ B), I i → IsCardinalPresentable A κ)
 
@@ -322,8 +294,8 @@ public lemma exists_factorization' [OrderBot κ.ord.ToType] {X Y : C} (f : X ⟶
             κ.ord.ToType).map_mem j hj) }, ?_, by simp [σ]⟩
   have hι (j : κ.ord.ToType) :
       (I.rlp.llp ⊓ W) ((σ.ιIterationFunctor κ.ord.ToType).app j).left := by
-    have := (((σ.transfiniteCompositionOfShapeιIteration κ.ord.ToType).iic
-      j).ofLE (succStruct_prop_le_inverseImage_rlp_llp_inter f hJ₁ hJ₂)).mem_map
+    have := (((σ.transfiniteCompositionOfShapeιIteration κ.ord.ToType).iic j).ofLE
+      (succStruct_prop_le_inverseImage_rlp_llp_inter f hJ₁ hJ₂)).mem_map
       (j := ⟨j, by simp⟩) (homOfLE bot_le)
     refine (MorphismProperty.arrow_mk_iso_iff _ ?_).2 this
     exact Arrow.isoMk ((Over.forget _).mapIso
@@ -346,14 +318,12 @@ public lemma exists_factorization' [OrderBot κ.ord.ToType] {X Y : C} (f : X ⟶
       simpa [reassoc_of% fac₁] using
         dsimp% t ≫= (Over.forget _).congr_map ((σ.iterationCocone κ.ord.ToType).w
           (homOfLE (Order.le_succ x)))
-    fac_right := by cat_disch
   }⟩⟩
 
 include hJ₁ hJ₂ hκ in
 open MorphismProperty in
 public lemma exists_factorization {X Y : C} (f : X ⟶ Y) (hf : W f) :
-    ∃ (Z : C) (a : X ⟶ Z) (b : Z ⟶ Y)
-      (_ : J.rlp.llp a) (_ : I.rlp b), a ≫ b = f := by
+    ∃ (Z : C) (a : X ⟶ Z) (b : Z ⟶ Y), J.rlp.llp a ∧ I.rlp b ∧ a ≫ b = f := by
   have : Nonempty κ.ord.ToType := by
     simpa using Cardinal.IsRegular.ne_zero Fact.out
   let : OrderBot κ.ord.ToType := WellFoundedLT.toOrderBot _
@@ -361,8 +331,6 @@ public lemma exists_factorization {X Y : C} (f : X ⟶ Y) (hf : W f) :
   refine ⟨Z, a, b,
     transfiniteCompositionsOfShape_pushouts_coproducts_le_llp_rlp J κ.ord.ToType _ ?_, hb, fac⟩
   simpa using ha.transfiniteCompositionOfShape.mem
-
-end
 
 end
 
