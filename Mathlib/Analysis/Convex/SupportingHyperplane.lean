@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.LocallyConvex.Separation
 
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Supporting Hyperplane Theorem
@@ -48,29 +49,28 @@ public section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {s : Set E} {x : E}
 
-/-- Given a convex set `s` in `E` with an empty interior and a point `x ∈ closure s`, there exists
-a continuous nonzero linear functional `f` such that `f x = f y` for all `y ∈ s`. -/
+/--
+Given a convex set `s` in `E` with an empty interior and a point `x ∈ closure s`, there exists
+a continuous nonzero linear functional `f` such that `f x = f y` for all `y ∈ s`.
+-/
 theorem Convex.exists_hyperplane_containing_of_interior_eq_empty
     [Nontrivial E] (hs : Convex ℝ s) (hi : interior s = ∅) (hx : x ∈ closure s) :
     ∃ f : StrongDual ℝ E, f ≠ 0 ∧ ∀ y ∈ s, f x = f y := by
-  obtain ⟨f, hf, hs⟩ := hs.exists_vectorSpan_le_ker_of_interior_eq_empty hi
-  let g := f.toContinuousLinearMap
-  have hg := LinearMap.toContinuousLinearMap.map_ne_zero_iff.mpr hf
-  refine ⟨g, hg, fun y hy ↦ ?_⟩
-  have hsub : s ⊆ {z : E | g z = g y} := by
-    intro z hz
-    have := hs (vsub_mem_vectorSpan ℝ hz hy)
-    rwa [LinearMap.mem_ker, vsub_eq_sub, map_sub, sub_eq_zero] at this
-  have hclosed : IsClosed {z : E | g z = g y} :=
-    isClosed_eq g.continuous continuous_const
-  exact hclosed.closure_subset_iff.mpr hsub hx
+  obtain ⟨f, hf, hs⟩ :=
+    Submodule.exists_le_ker_of_ne_top _ (hs.interior_eq_empty_iff_vectorSpan_ne_top.1 hi)
+  refine ⟨_, LinearMap.toContinuousLinearMap.map_ne_zero_iff.mpr hf, fun y hy ↦ ?_⟩
+  apply (isClosed_eq f.continuous_of_finiteDimensional continuous_const).closure_subset_iff.mpr _ hx
+  intro z hz
+  simpa [sub_eq_zero] using hs (vsub_mem_vectorSpan ℝ hz hy)
 
-/-- **Supporting hyperplane theorem**: Given a convex set `s` and a point `x ∈ frontier s`,
-there exists a continuous nonzero linear functional `f` such that `f y ≤ f x` for all `y ∈ s`. -/
+/--
+**Supporting hyperplane theorem**: Given a convex set `s` and a point `x ∈ frontier s`,
+there exists a continuous nonzero linear functional `f` such that `f y ≤ f x` for all `y ∈ s`.
+-/
 theorem Convex.exists_supporting_hyperplane (hs : Convex ℝ s) (hx : x ∈ frontier s) :
     ∃ f : StrongDual ℝ E, f ≠ 0 ∧ ∀ y ∈ s, f y ≤ f x := by
   obtain he | hne := (interior s).eq_empty_or_nonempty
-  · obtain _ | _ := subsingleton_or_nontrivial E
+  · cases subsingleton_or_nontrivial E
     · simp at hx
     · obtain ⟨f, hf, hxy⟩ := hs.exists_hyperplane_containing_of_interior_eq_empty he hx.1
       exact ⟨f, hf, fun y hy ↦ (hxy y hy).ge⟩
