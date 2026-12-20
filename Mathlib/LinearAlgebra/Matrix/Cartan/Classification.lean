@@ -362,17 +362,13 @@ lemma IsGeneralizedCartan.dynkinGraph_adj {i j : ι} :
 connected. -/
 lemma IsGeneralizedCartan.isIndecomposable_iff_connected [Finite ι] [Nonempty ι] :
     M.IsIndecomposable ↔ M.dynkinGraph.Connected := by
-  rw [isIndecomposable_iff_reflTransGen, SimpleGraph.connected_iff, and_iff_left ‹_›]
-  refine ⟨fun h i j ↦ ?_, fun h i j ↦ ?_⟩
-  · rw [SimpleGraph.reachable_iff_reflTransGen]
-    induction h i j with
-    | refl => rfl
-    | @tail b c _ hbc ih =>
-      by_cases hb : b = c
-      · exact hb ▸ ih
-      · exact ih.tail (hM.dynkinGraph_adj.mpr ⟨hb, hbc⟩)
-  · exact Relation.ReflTransGen.mono (fun _ _ h ↦ (hM.dynkinGraph_adj.mp h).2) _ _
-      ((SimpleGraph.reachable_iff_reflTransGen i j).mp (h i j))
+  have : Relation.ReflGen M.dynkinGraph.Adj = Relation.ReflGen (M · · ≠ 0) := by
+    ext i j
+    simp only [Relation.reflGen_iff, hM.dynkinGraph_adj]
+    grind
+  simp [isIndecomposable_iff_reflTransGen, SimpleGraph.connected_iff, SimpleGraph.Preconnected,
+    SimpleGraph.reachable_iff_reflTransGen, ‹Nonempty ι›,
+    ← Relation.reflTransGen_reflGen (r := M.dynkinGraph.Adj), this]
 
 end DynkinGraph
 
@@ -382,79 +378,51 @@ section Induction
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
 
-/-- Suppose that `v` is joined only to `u`, that removing `v` from `M` gives a relabelling of `K`,
-and that every finite Cartan matrix `addLeaf K u' a b` with `a ≠ 0` has Dynkin type. Then `M` has
-Dynkin type. -/
-lemma IsFiniteCartan.hasDynkinType_of_leaf (hM : M.IsFiniteCartan) {u v : ι} (huv : u ≠ v)
-    (hu : M u v ≠ 0) (honly : ∀ w ≠ v, w ≠ u → M w v = 0) {k : ℕ}
-    {K : Matrix (Fin k) (Fin k) ℤ} (e : ({v}ᶜ : Set ι) ≃ Fin k)
-    (he : M.submatrix ((↑) : ({v}ᶜ : Set ι) → ι) (↑) = K.submatrix e e)
+/-- If `v` is joined only to `u`, and removing `v` from `M` leaves a relabelling of `K`, then `M` is
+a relabelling of `addLeaf K (e u) (M u v) (M v u)`. So `M` has Dynkin type if every finite Cartan
+matrix obtained by attaching a leaf to `K` does. -/
+lemma IsFiniteCartan.hasDynkinType_of_leaf (hM : M.IsFiniteCartan) {u v : ι} (hvu : v ≠ u)
+    (hvu' : M v u ≠ 0) (hleaf : ∀ w ≠ v, M v w ≠ 0 → w = u) {k : ℕ}
+    {K : Matrix (Fin k) (Fin k) ℤ} (e : {i // i ≠ v} ≃ Fin k)
+    (he : M.submatrix (↑) (↑) = K.submatrix e e)
     (hK : ∀ u' a b, a ≠ 0 → (addLeaf K u' a b).IsFiniteCartan →
       (addLeaf K u' a b).HasDynkinType) :
     M.HasDynkinType := by
-  have hne (j : Fin k) : (e.symm j : ι) ≠ v := (e.symm j).property
-  let E : ι ≃ Fin (k + 1) :=
-    { toFun i := if h : i = v then Fin.last k else (e ⟨i, h⟩).castSucc
-      invFun := Fin.lastCases v fun j ↦ e.symm j
-      left_inv i := by by_cases h : i = v <;> simp [h]
-      right_inv j := by induction j using Fin.lastCases <;> simp [hne] }
-  have hE (j : Fin k) : E.symm j.castSucc = e.symm j := by simp [E]
-  have hEv : E.symm (Fin.last k) = v := by simp [E]
-  have hKe (i j : Fin k) : K i j = M (e.symm i) (e.symm j) := by
-    simpa using (congr_fun₂ he (e.symm i) (e.symm j)).symm
-  have hiff (j : Fin k) : (e.symm j : ι) = u ↔ j = e ⟨u, huv⟩ := by
-    rw [← e.symm_apply_eq, Subtype.ext_iff]
-  have hME : M.reindex E E = addLeaf K (e ⟨u, huv⟩) (M u v) (M v u) := by
+  obtain rfl : K = (M.submatrix (↑) (↑)).submatrix e.symm e.symm := by simp [he]
+  let E := finSuccEquivLast.trans (e.symm.optionCongr.trans (Equiv.optionSubtypeNe v))
+  have hE : M.submatrix E E = addLeaf ((M.submatrix (↑) (↑)).submatrix e.symm e.symm)
+      (e ⟨u, hvu.symm⟩) (M u v) (M v u) := by
     ext i j
-    induction i using Fin.lastCases <;> induction j using Fin.lastCases
-    · simp [hEv, hM.diag]
-    · rename_i j
-      simp only [reindex_apply, submatrix_apply, hEv, hE, addLeaf_last_castSucc]
-      split_ifs with h
-      · rw [(hiff j).mpr h]
-      · rw [hM.zero_comm, honly _ (hne j) (mt (hiff j).mp h)]
-    · rename_i i
-      simp only [reindex_apply, submatrix_apply, hEv, hE, addLeaf_castSucc_last]
-      split_ifs with h
-      · rw [(hiff i).mpr h]
-      · rw [honly _ (hne i) (mt (hiff i).mp h)]
-    · simp [hE, hKe]
-  have := hK _ _ _ hu (hME ▸ hM.reindex E)
-  rw [← hME] at this
-  exact (HasDynkinType.submatrix_iff E.symm).mp this
+    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+      simp [E, hM.diag, -Equiv.optionCongr_symm] <;> grind [hM.zero_comm, Equiv.symm_apply_eq]
+  rw [← HasDynkinType.submatrix_iff E, hE]
+  exact hK _ _ _ (by rwa [Ne, ← hM.zero_comm]) (hE ▸ hM.submatrix E.injective)
 
 /-- **Classification of finite Cartan matrices.** A nonempty indecomposable finite Cartan matrix
 is, after relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`. -/
 theorem IsFiniteCartan.hasDynkinType [Nonempty ι] (hM : M.IsFiniteCartan)
     (hM' : M.IsIndecomposable) : M.HasDynkinType := by
   induction hcard : Fintype.card ι using Nat.strong_induction_on generalizing ι with | ind n ih
+  obtain hι | hι := subsingleton_or_nontrivial ι
   -- a single index is `A₁`
-  by_cases hι : Subsingleton ι
-  · obtain ⟨x⟩ := ‹Nonempty ι›
-    have : Unique ι := uniqueOfSubsingleton x
+  · have : Unique ι := uniqueOfSubsingleton (Classical.arbitrary ι)
     refine ⟨.A 1, Equiv.ofUnique ι (Fin 1), funext₂ fun i j ↦ ?_⟩
     simp [DynkinType.cartanMatrix, DynkinType.rank, A, Subsingleton.elim i j, hM.diag]
-  -- otherwise remove an index `v` joined only to `u`
-  have : Nontrivial ι := not_subsingleton_iff_nontrivial.mp hι
+  -- removing an index `v` joined only to `u` leaves the Dynkin diagram connected
   obtain ⟨v, u, hvu, hvu', hleaf⟩ := hM.exists_ne_and_apply_ne_zero_and hM'
-  have hu : M u v ≠ 0 := by rwa [Ne, ← hM.zero_comm]
-  have honly (w : ι) (hwv : w ≠ v) (hwu : w ≠ u) : M w v = 0 := by
-    rw [← hM.zero_comm]
-    exact not_not.mp fun h ↦ hwu (hleaf w hwv h)
-  -- the rest is still indecomposable, so has Dynkin type by induction
   classical
-  have hG := hM.isIndecomposable_iff_connected.mp hM'
-  have hv := hG.induce_compl_singleton_of_degree_eq_one (v := v) <| by
-    rw [SimpleGraph.degree_eq_one_iff_existsUnique_adj]
-    refine ⟨u, hM.dynkinGraph_adj.mpr ⟨hvu, hvu'⟩, fun w hw ↦ ?_⟩
-    exact hleaf w (hM.dynkinGraph_adj.mp hw).1.symm (hM.dynkinGraph_adj.mp hw).2
-  have := hv.nonempty
-  have hM'' := hM.submatrix (Subtype.val_injective (p := (· ∈ ({v}ᶜ : Set ι))))
-  obtain ⟨t, e, he⟩ := ih _ (hcard ▸ Fintype.card_subtype_lt (p := (· ∈ ({v}ᶜ : Set ι)))
-    (x := v) (by simp)) hM'' (hM''.isIndecomposable_iff_connected.mpr <| by
+  have hv := (hM.isIndecomposable_iff_connected.mp hM').induce_compl_singleton_of_degree_eq_one
+    (v := v) <| by
+      simp only [SimpleGraph.degree_eq_one_iff_existsUnique_adj, hM.dynkinGraph_adj]
+      exact ⟨u, ⟨hvu, hvu'⟩, fun w hw ↦ hleaf w hw.1.symm hw.2⟩
+  -- so by induction what is left has Dynkin type
+  have : Nonempty {i // i ≠ v} := ⟨⟨u, hvu.symm⟩⟩
+  have hM'' := hM.submatrix (Subtype.val_injective (p := (· ≠ v)))
+  obtain ⟨t, e, he⟩ := ih _ (hcard ▸ Fintype.card_subtype_lt (x := v) (by simp)) hM''
+    (hM''.isIndecomposable_iff_connected.mpr <| by
       rwa [dynkinGraph_submatrix Subtype.val_injective]) rfl
-  -- so `M` is obtained by attaching `v` to the Cartan matrix of `t`
-  refine hM.hasDynkinType_of_leaf hvu.symm hu honly e he fun _ _ _ ha h ↦ ?_
+  -- and `M` is obtained by attaching a leaf to the Cartan matrix of `t`
+  refine hM.hasDynkinType_of_leaf hvu hvu' hleaf e he fun _ _ _ ha h ↦ ?_
   cases t with
   | A => exact h.hasDynkinType_addLeaf_A ha
   | B _ hn => exact h.hasDynkinType_addLeaf_B ha hn
