@@ -83,7 +83,7 @@ lemma AnalyticAt.meromorphicTrailingCoeffAt_of_eq_nhdsNE (h₁g : AnalyticAt �
     filter_upwards [h, h'₃, self_mem_nhdsWithin] with y h₁y h₂y h₃y
     rw [← sub_eq_zero]
     rwa [h₂y, ← sub_eq_zero, ← smul_sub, smul_eq_zero_iff_right] at h₁y
-    simp_all [zpow_ne_zero, sub_ne_zero]
+    simp_all [sub_ne_zero]
 
 /--
 Variant of `meromorphicTrailingCoeffAt_of_order_eq_finite`: Definition of the trailing coefficient
@@ -402,7 +402,7 @@ lemma MeromorphicAt.meromorphicTrailingCoeffAt_zpow {n : ℤ} {f : 𝕜 → 𝕜
         (n := (meromorphicOrderAt f x).untop₀) h₂g h₃g,
       (h₁g.zpow h₂g (n := n)).meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE
         (n := (meromorphicOrderAt (f ^ n) x).untop₀)
-        (by simp_all [zpow_ne_zero])]
+        (by simp_all)]
     · simp only [Pi.pow_apply]
     · filter_upwards [h₃g] with a ha
       simp_all [mul_zpow, ← zpow_mul, meromorphicOrderAt_zpow h₁, mul_comm]

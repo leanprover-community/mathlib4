@@ -14,18 +14,6 @@ public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 /-!
 # Linter against deprecated syntax
 
-`refine'`, `cases'` and `induction'` provide backward-compatible implementations of their
-unprimed equivalents in Lean 3 –`refine`, `cases` and `induction` respectively.
-They have been superseded by Lean 4 tactics:
-
-* `refine` and `apply` replace `refine'`. While they are similar, they handle metavariables
-  slightly differently; this means that they are not completely interchangeable, nor can one
-  completely replace another. However, `refine` and `apply` are more readable and (heuristically)
-  tend to be more efficient on average.
-* `obtain`, `rcases` and `cases` replace `cases'`. Unlike the replacement tactics, `cases'`
-  does not require the variables it introduces to be separated by case, which hinders readability.
-* `induction` replaces `induction'` for similar reasons to `cases` and `cases'`.
-
 The `admit` tactic is a synonym for the much more common `sorry`, so the latter should be preferred.
 
 The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Lean compiler
@@ -45,38 +33,28 @@ open Lean Elab Linter
 
 namespace Mathlib.Linter.Style
 
-/--
-The option `linter.style.refine` of the deprecated syntax linter flags usages of
-the `refine'` tactic.
-
-The tactics `refine`, `apply` and `refine'` are similar, but they handle metavariables slightly
-differently. This means that they are not completely interchangeable, nor can one completely
-replace another. However, `refine` and `apply` are more readable and (heuristically) tend to be
-more efficient on average.
--/
+/-- Deprecated in favor of `linter.deprecated.syntax`. -/
+@[deprecated "this option has no effect. Use `linter.deprecated.syntax` to control warnings for \
+  all deprecated syntax" (since := "2026-12-18")]
 public register_option linter.style.refine : Bool := {
   defValue := false
-  descr := "enable the refine linter"
+  descr := "deprecated: use the `linter.deprecated.syntax` option instead"
 }
 
-/-- The option `linter.style.cases` of the deprecated syntax linter flags usages of
-the `cases'` tactic, which is a backward-compatible version of Lean 3's `cases` tactic.
-Unlike `obtain`, `rcases` and Lean 4's `cases`, variables introduced by `cases'` are not
-required to be separated by case, which hinders readability.
--/
+/-- Deprecated in favor of `linter.deprecated.syntax`. -/
+@[deprecated "this option has no effect. Use `linter.deprecated.syntax` to control warnings for \
+  all deprecated syntax" (since := "2026-12-18")]
 public register_option linter.style.cases : Bool := {
   defValue := false
-  descr := "enable the cases linter"
+  descr := "deprecated: use the `linter.deprecated.syntax` option instead"
 }
 
-/-- The option `linter.style.induction` of the deprecated syntax linter flags usages of
-the `induction'` tactic, which is a backward-compatible version of Lean 3's `induction` tactic.
-Unlike Lean 4's `induction`, variables introduced by `induction'` are not
-required to be separated by case, which hinders readability.
--/
+/-- Deprecated in favor of `linter.deprecated.syntax`. -/
+@[deprecated "this option has no effect. Use `linter.deprecated.syntax` to control warnings for \
+  all deprecated syntax" (since := "2026-12-18")]
 public register_option linter.style.induction : Bool := {
   defValue := false
-  descr := "enable the induction linter"
+  descr := "deprecated: use the `linter.deprecated.syntax` option instead"
 }
 
 /-- The option `linter.style.admit` of the deprecated syntax linter flags usages of
@@ -166,18 +144,6 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
   | stx@(.node _ kind args) =>
     let rargs := args.flatMap getDeprecatedSyntax
     match kind with
-    | ``Lean.Parser.Tactic.refine' =>
-      rargs.push (kind, stx,
-        "The `refine'` tactic is discouraged: \
-         please strongly consider using `refine` or `apply` instead.")
-    | `Mathlib.Tactic.cases' =>
-      rargs.push (kind, stx,
-        "The `cases'` tactic is discouraged: \
-         please strongly consider using `obtain`, `rcases` or `cases` instead.")
-    | `Mathlib.Tactic.induction' =>
-      rargs.push (kind, stx,
-        "The `induction'` tactic is discouraged: \
-         please strongly consider using `induction` instead.")
     | ``Lean.Parser.Tactic.tacticAdmit =>
       rargs.push (kind, stx,
         "The `admit` tactic is discouraged: \
@@ -224,9 +190,6 @@ set_option linter.deprecated false in
 The deprecated syntax linter flags usages of deprecated syntax and suggests
 replacement syntax. For each individual case, linting can be turned on or off separately.
 
-* `refine'`, superseded by `refine` and `apply` (controlled by `linter.style.refine`)
-* `cases'`, superseded by `obtain`, `rcases` and `cases` (controlled by `linter.style.cases`)
-* `induction'`, superseded by `induction` (controlled by `linter.style.induction`)
 * `admit`, superseded by `sorry` (controlled by `linter.style.admit`)
 * `native_decide` and any config setting `+native`, which trust the Lean compiler
   (controlled by `linter.style.native`)
@@ -236,10 +199,7 @@ replacement syntax. For each individual case, linting can be turned on or off se
   (controlled by `linter.style.maxHeartbeats`)
 -/
 def deprecatedSyntaxLinter : Linter where run stx := do
-  unless getLinterValue linter.style.refine (← getLinterOptions) ||
-      getLinterValue linter.style.cases (← getLinterOptions) ||
-      getLinterValue linter.style.induction (← getLinterOptions) ||
-      getLinterValue linter.style.admit (← getLinterOptions) ||
+  unless getLinterValue linter.style.admit (← getLinterOptions) ||
       getLinterValue linter.style.includeStr (← getLinterOptions) ||
       getLinterValue linter.style.maxHeartbeats (← getLinterOptions) ||
       getLinterValue linter.style.native (← getLinterOptions) ||
@@ -257,9 +217,6 @@ def deprecatedSyntaxLinter : Linter where run stx := do
   (withSetOptionIn fun _ ↦ do
     for (kind, stx', msg) in deprecations do
       match kind with
-      | ``Lean.Parser.Tactic.refine' => Linter.logLintIf linter.style.refine stx' msg
-      | `Mathlib.Tactic.cases' => Linter.logLintIf linter.style.cases stx' msg
-      | `Mathlib.Tactic.induction' => Linter.logLintIf linter.style.induction stx' msg
       | ``Lean.Parser.Tactic.tacticAdmit => Linter.logLintIf linter.style.admit stx' msg
       | ``Lean.Parser.Tactic.nativeDecide
       | ``Parser.Term.configItem | ``Parser.Tactic.configItem => do
