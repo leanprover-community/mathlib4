@@ -7,12 +7,8 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Valuation -- import originally for deprecation, TODO: shake
 
-import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Topology.Algebra.Valued.ValuedField
 
 /-!
 # Function fields
@@ -35,10 +31,10 @@ adding them back in lemmas when they are needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
-* [M. Rosen, *Number Theory in Function Fields*][rosen2002]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "rosen2002"}[M. Rosen, _Number Theory in Function Fields_]
 
 ## Tags
 

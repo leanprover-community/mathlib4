@@ -12,10 +12,6 @@ public import Mathlib.Analysis.Normed.Ring.WithAbs
 public import Mathlib.FieldTheory.Separable
 
 import Mathlib.Analysis.Normed.Field.Instances
-import Mathlib.Analysis.Normed.Field.Lemmas
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.UniformField
-import Mathlib.Topology.MetricSpace.Completion
 
 /-!
 # WithAbs for fields
@@ -98,7 +94,7 @@ theorem isometry_map : Isometry (WithAbs.map v w (algebraMap K L)) := by
 end WithAbs
 
 /-!
-### The completion of a field at an absolute value.
+## The completion of a field at an absolute value.
 -/
 
 namespace AbsoluteValue

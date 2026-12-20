@@ -15,7 +15,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 This file defines Bourbaki strict maps (`Topology.IsStrictMap`) and proves some of their
 basic properties.
 
-A map `f : X → Y` between topological spaces is called *strict* in the sense of Bourbaki
+A map `f : X → Y` between topological spaces is called _strict_ in the sense of Bourbaki
 if the natural corestriction to its image (i.e., `Set.rangeFactorization f`) is a quotient map.
 Equivalently, these are precisely the maps for which the first isomorphism
 theorem yields a homeomorphism: the canonical bijection `X ⧸ ker f ≃ range f`

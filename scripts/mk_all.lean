@@ -11,6 +11,9 @@ import Lake.Load.Workspace
 import Lean.Elab.ParseImportsFast
 import Mathlib.Util.GetAllModules
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Script to create a file importing all files from a folder
 
@@ -20,6 +23,9 @@ import all Lean files from an adjacent directory of the same name. E.g., it can 
 
 By default, aggregator files are generated for each `lean_lib`'s root which has an adjacent
 folder of the same name, but extra aggregator files may be requested via the `--lib` flag.
+
+If you modify this file, please also ensure the logic of the `post_splice_run` script in
+`.github/workflows/splice_bot_wf_run.yaml` remains correct.
 -/
 
 open Lean System.FilePath
