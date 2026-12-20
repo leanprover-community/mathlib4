@@ -441,7 +441,7 @@ variable (p E) in
 /-- Coercion to function as an `AddMonoidHom`. -/
 @[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-11-27")]
 def coeFnAddMonoidHom : lp E p →+ (Π i, E i) :=
-  FunLike.coeAddMonoidHom (lp E p) α E
+  FunLike.coeAddMonoidHom (lp E p)
 
 @[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-11-27")]
 theorem coeFnAddMonoidHom_apply (x : lp E p) : coeFnAddMonoidHom E p x = ⇑x := rfl
@@ -452,13 +452,13 @@ theorem coeFn_sum {ι : Type*} (f : ι → lp E p) (s : Finset ι) :
   FunLike.coe_sum s f
 
 protected theorem range_coeAddMonoidHom_mono {p q : ℝ≥0∞} (hpq : q ≤ p) :
-    (FunLike.coeAddMonoidHom (lp E q) α E).range ≤ (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    (FunLike.coeAddMonoidHom (lp E q)).range ≤ (FunLike.coeAddMonoidHom (lp E p)).range :=
   fun _ hf ↦ lp.range_coe_mono hpq hf
 
 @[deprecated (since := "2026-11-27")] alias monotone := lp.range_coeAddMonoidHom_mono
 
 protected theorem monotone_range_coeAddMonoidHom :
-    Monotone fun p ↦ (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    Monotone fun p ↦ (FunLike.coeAddMonoidHom (lp E p)).range :=
   fun _ _ ↦ lp.range_coeAddMonoidHom_mono
 
 section Inclusion
@@ -788,7 +788,7 @@ def _root_.lpSubmodule : Submodule 𝕜 (Π i, E i) :=
 @[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p))`"
   (since := "2026-11-27")]
 theorem coe_lpSubmodule :
-    (lpSubmodule 𝕜 E p).toAddSubgroup = (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    (lpSubmodule 𝕜 E p).toAddSubgroup = (FunLike.coeAddMonoidHom (lp E p)).range :=
   rfl
 
 theorem norm_const_smul_le (hp : p ≠ 0) (c : 𝕜) (f : lp E p) : ‖c • f‖ ≤ ‖c‖ * ‖f‖ := by
