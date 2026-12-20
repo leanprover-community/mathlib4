@@ -345,7 +345,7 @@ theorem _root_.tendsto_riemannZeta_sub_one_div :
     · filter_upwards [self_mem_nhdsWithin] with a ha
       rw [mem_compl_singleton_iff, ← Complex.ofReal_one, Ne, Complex.ofReal_inj]
       exact ne_of_gt ha
-  refine ⟨_, Complex.tendsto_limUnder_of_differentiable_on_nhdsNE_of_isLittleO ?_ ?_⟩
+  refine ⟨_, Complex.tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isLittleO ?_ ?_⟩
   · filter_upwards [self_mem_nhdsWithin] with s hs
     refine (differentiableAt_riemannZeta hs).sub ((differentiableAt_const _).div ?_ ?_)
     · fun_prop

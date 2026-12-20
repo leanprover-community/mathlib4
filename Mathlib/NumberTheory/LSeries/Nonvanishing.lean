@@ -173,7 +173,7 @@ private lemma F_differentiable (B : BadChar N) : Differentiable ℂ B.F := by
   rcases ne_or_eq s 1 with hs | rfl
   · exact B.F_differentiableAt_of_ne hs
   -- now need to deal with `s = 1`
-  refine (analyticAt_of_differentiable_on_nhdsNE_of_continuousAt ?_ ?_).differentiableAt
+  refine (analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt ?_ ?_).differentiableAt
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact B.F_differentiableAt_of_ne ht
   -- now reduced to showing *continuity* at s = 1
