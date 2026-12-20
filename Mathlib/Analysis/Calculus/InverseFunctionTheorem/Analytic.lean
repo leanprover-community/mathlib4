@@ -35,7 +35,7 @@ end AnalyticAt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {g : 𝕜 → E}
 
-lemma analyticAt_comp_iff_of_deriv_ne_zero (hf : AnalyticAt 𝕜 f x) (hf' : deriv f x ≠ 0) :
+lemma analyticAt_comp_iff_left_of_deriv_ne_zero (hf : AnalyticAt 𝕜 f x) (hf' : deriv f x ≠ 0) :
     AnalyticAt 𝕜 (g ∘ f) x ↔ AnalyticAt 𝕜 g (f x) := by
   refine ⟨fun hg ↦ ?_, (AnalyticAt.comp · hf)⟩
   let r := hf.hasStrictDerivAt.localInverse _ _ _ hf'
@@ -43,6 +43,9 @@ lemma analyticAt_comp_iff_of_deriv_ne_zero (hf : AnalyticAt 𝕜 f x) (hf' : der
   have : r (f x) = x := HasStrictFDerivAt.localInverse_apply_image ..
   rw [← this] at hg
   exact (hg.comp hra).congr <| .fun_comp (HasStrictDerivAt.eventually_right_inverse ..) g
+
+@[deprecated (since := "2026-12-20")]
+alias analyticAt_comp_iff_of_deriv_ne_zero := analyticAt_comp_iff_left_of_deriv_ne_zero
 
 lemma analyticAt_comp_iff_right_of_deriv_ne_zero {f : E → 𝕜} {g : 𝕜 → 𝕜} {x : E}
     (hg : AnalyticAt 𝕜 g (f x)) (hg' : deriv g (f x) ≠ 0) (hf : ContinuousAt f x) :

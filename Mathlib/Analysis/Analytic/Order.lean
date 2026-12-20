@@ -657,7 +657,7 @@ lemma analyticOrderAt_comp_of_deriv_ne_zero (hg : AnalyticAt 𝕜 g z₀) (hg' :
   by_cases hf : AnalyticAt 𝕜 f (g z₀)
   · simp [hf.analyticOrderAt_comp hg, hg.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hg']
   · rw [analyticOrderAt_of_not_analyticAt hf, analyticOrderAt_of_not_analyticAt]
-    rwa [analyticAt_comp_iff_of_deriv_ne_zero hg hg']
+    rwa [analyticAt_comp_iff_left_of_deriv_ne_zero hg hg']
 
 end comp
 
