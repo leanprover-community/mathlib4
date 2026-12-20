@@ -63,8 +63,8 @@ private theorem hasDerivAt_cexp_quadratic (x z : ℂ) :
 derivative at `z` is `Hₙ(x - z)` times the function value, proved by induction on `n` from the
 defining recursion `hermite (n + 1) = X * hermite n - derivative (hermite n)`. -/
 private theorem iteratedDeriv_cexp_quadratic (x : ℂ) (n : ℕ) (z : ℂ) :
-    iteratedDeriv n (fun w : ℂ => Complex.exp (x * w - w ^ 2 / 2)) z
-      = aeval (x - z) (hermite n) * Complex.exp (x * z - z ^ 2 / 2) := by
+    iteratedDeriv n (fun w : ℂ => Complex.exp (x * w - w ^ 2 / 2)) z =
+      aeval (x - z) (hermite n) * Complex.exp (x * z - z ^ 2 / 2) := by
   induction n generalizing z with
   | zero => simp [iteratedDeriv_zero, hermite_zero]
   | succ n ih =>
@@ -94,31 +94,10 @@ This form carries the summability that a `tsum` equality discards, and it holds 
 theorem hasSum_hermite_generating_function (x t : ℂ) :
     HasSum (fun n : ℕ => aeval x (hermite n) * t ^ n / (n ! : ℂ))
       (Complex.exp (x * t - t ^ 2 / 2)) := by
-  -- The entire function `f z = exp (x * z - z ^ 2 / 2)` on the complex plane.
-  set f : ℂ → ℂ := fun z => Complex.exp (x * z - z ^ 2 / 2) with hf_def
-  have hf_diff : Differentiable ℂ f := by
-    rw [hf_def]
-    exact fun z => (hasDerivAt_cexp_quadratic x z).differentiableAt
-  -- Evaluating the iterated-derivative closed form at `z = 0` gives
-  -- `iteratedDeriv n f 0 = Hₙ(x)`.
-  have hval : ∀ n : ℕ, iteratedDeriv n f 0 = aeval x (hermite n) := by
-    intro n
-    rw [hf_def, iteratedDeriv_cexp_quadratic]
-    simp
-  -- `f` equals its Taylor series about `0`; specialize at `t`.
-  have htaylor := hasSum_taylorSeries_of_entire hf_diff 0 t
-  -- Rewrite the Taylor terms into the generating-function terms.
-  have hfun_eq :
-      (fun n : ℕ => (n ! : ℂ)⁻¹ • (t - 0) ^ n • iteratedDeriv n f 0)
-        = fun n : ℕ => aeval x (hermite n) * t ^ n / (n ! : ℂ) := by
-    funext n
-    rw [hval n]
-    simp only [sub_zero, smul_eq_mul]
-    ring
-  -- The value of `f` at `t` is the exponential on the right-hand side.
-  have hft : f t = Complex.exp (x * t - t ^ 2 / 2) := by rw [hf_def]
-  rw [hfun_eq, hft] at htaylor
-  exact htaylor
+  have h := hasSum_taylorSeries_of_entire
+    (fun z => (hasDerivAt_cexp_quadratic x z).differentiableAt) 0 t
+  simp only [iteratedDeriv_cexp_quadratic] at h
+  simpa [div_eq_inv_mul, mul_comm, mul_left_comm] using h
 
 /-- **Exponential generating function of the probabilists' Hermite polynomials**, real summable
 form: for all real `x` and `t`, the family `Hₙ(x) * tⁿ / n !` is summable with sum
@@ -157,7 +136,7 @@ where `Hₙ = Polynomial.hermite n`. This is the real specialization of
 `Polynomial.hasSum_hermite_generating_function`. -/
 theorem hermite_generating_function (x t : ℝ) :
     ∑' n : ℕ, aeval x (hermite n) * t ^ n / (n ! : ℝ)
-      = Real.exp (x * t - t ^ 2 / 2) := by
-  exact (hasSum_hermite_generating_function_real x t).tsum_eq
+      = Real.exp (x * t - t ^ 2 / 2) :=
+  (hasSum_hermite_generating_function_real x t).tsum_eq
 
 end Polynomial

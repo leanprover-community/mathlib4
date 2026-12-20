@@ -74,19 +74,16 @@ theorem hermite_add_two (n : ℕ) :
 
 /-- The parity identity for the Hermite polynomials, as a polynomial identity. -/
 theorem hermite_comp_neg_X (n : ℕ) : (hermite n).comp (-X) = (-1) ^ n * hermite n := by
-  induction n with
+  induction n using Nat.twoStepInduction with
   | zero => simp
-  | succ n ih =>
-    have h := congrArg derivative ih
-    rw [derivative_comp, derivative_neg, derivative_X, derivative_mul, derivative_pow] at h
-    simp only [derivative_neg, derivative_one, neg_mul, one_mul, zero_mul,
-      mul_zero, zero_add, neg_zero] at h
-    rw [hermite_succ, sub_comp, mul_comp, X_comp, ih, neg_eq_iff_eq_neg.mp h]
+  | one => simp
+  | more n ih₁ ih₂ =>
+    rw [hermite_add_two, sub_comp, mul_comp, X_comp, ih₂, nsmul_eq_mul, mul_comp, natCast_comp, ih₁]
     ring
 
-/-- **Parity of the Hermite polynomials**: `Hₙ(-x) = (-1)ⁿ * Hₙ(x)` in any commutative ring. -/
+/-- **Parity of the Hermite polynomials**: `Hₙ(-x) = (-1)ⁿ * Hₙ(x)` in any ring. -/
 @[simp]
-theorem hermite_aeval_neg {R : Type*} [CommRing R] (n : ℕ) (x : R) :
+theorem hermite_aeval_neg {R : Type*} [Ring R] (n : ℕ) (x : R) :
     aeval (-x) (hermite n) = (-1) ^ n * aeval x (hermite n) := by
   rw [show (-x) = aeval x (-X : ℤ[X]) by simp, ← aeval_comp, hermite_comp_neg_X]
   simp
