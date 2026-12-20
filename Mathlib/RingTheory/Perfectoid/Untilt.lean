@@ -28,7 +28,7 @@ is not the untilt _functor_.
 
 ## References
 
-* {cite "MR4446467"}[Berkeley Lectures on \( p \)-adic Geometry]
+* {cite "MR4446467"}[Berkeley Lectures on `p`-adic Geometry]
 
 ## Tags
 

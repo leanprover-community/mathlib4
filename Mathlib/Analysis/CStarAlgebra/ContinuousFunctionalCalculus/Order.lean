@@ -187,7 +187,7 @@ lemma norm_or_neg_norm_mem_spectrum [Nontrivial A] (a : A)
     (ha : IsSelfAdjoint a := by cfc_tac) : ‖a‖ ∈ spectrum ℝ a ∨ -‖a‖ ∈ spectrum ℝ a := by
   have ha' : SpectrumRestricts a Complex.reCLM := ha.spectrumRestricts
   rw [← ha.toReal_spectralRadius_eq_norm]
-  exact Real.spectralRadius_mem_spectrum_or (ha'.image ▸ (spectrum.nonempty a).image _)
+  exact Real.spectralRadius_mem_spectrum_or (ha'.image ▸ (Complex.nonempty_spectrum a).image _)
 
 variable [PartialOrder A] [StarOrderedRing A]
 
@@ -196,7 +196,7 @@ lemma nnNorm_mem_spectrum_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by c
   have : IsSelfAdjoint a := .of_nonneg ha
   convert NNReal.spectralRadius_mem_spectrum (a := a) ?_ (.nnreal_of_nonneg ha)
   · simp [this.spectrumRestricts.spectralRadius_eq, this.spectralRadius_eq_nnNorm]
-  · exact this.spectrumRestricts.image ▸ (spectrum.nonempty a).image _
+  · exact this.spectrumRestricts.image ▸ (Complex.nonempty_spectrum a).image _
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_mem_spectrum_of_nonneg := nnNorm_mem_spectrum_of_nonneg
