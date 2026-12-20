@@ -339,10 +339,12 @@ open Submodule
 
 section
 
-/-- Projection to the image of an injection along a complement.
+/--
+Projection to the image of an injection along a complement.
 
 This has an advantage over `Submodule.projectionOnto` in that it allows the user better
-definitional control over the type. -/
+definitional control over the type.
+-/
 def linearProjOfIsCompl {F : Type*} [AddCommGroup F] [Module R F]
     (i : F →ₗ[R] E) (hi : Function.Injective i)
     (h : IsCompl (LinearMap.range i) q) : E →ₗ[R] F :=

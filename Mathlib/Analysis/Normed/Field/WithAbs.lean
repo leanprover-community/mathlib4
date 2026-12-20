@@ -98,7 +98,7 @@ theorem isometry_map : Isometry (WithAbs.map v w (algebraMap K L)) := by
 end WithAbs
 
 /-!
-### The completion of a field at an absolute value.
+## The completion of a field at an absolute value.
 -/
 
 namespace AbsoluteValue

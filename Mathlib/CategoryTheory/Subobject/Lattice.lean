@@ -126,7 +126,8 @@ section Inf
 
 variable [HasPullbacks C]
 
-/-- When `[HasPullbacks C]`, `MonoOver A` has "intersections", functorial in both arguments.
+/--
+When `[HasPullbacks C]`, `MonoOver A` has "intersections", functorial in both arguments.
 
 As `MonoOver A` is only a preorder, this doesn't satisfy the axioms of `SemilatticeInf`,
 but we reuse all the names from `SemilatticeInf` because they will be used to construct

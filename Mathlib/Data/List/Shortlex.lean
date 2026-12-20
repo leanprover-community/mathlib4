@@ -53,12 +53,12 @@ theorem Shortlex.of_length_lt {s t : List α} (h : s.length < t.length) : Shortl
 over a relation `r`  when `s` is smaller than `t` under the lexicographic order over `r` -/
 theorem Shortlex.of_lex {s t : List α} (len_eq : s.length = t.length) (h_lex : List.Lex r s t) :
     Shortlex r s t := by
-  apply Prod.lex_def.mpr
+  apply Prod.lex_iff.mpr
   right
   exact ⟨len_eq, h_lex⟩
 
 theorem shortlex_def {s t : List α} :
-    Shortlex r s t ↔ s.length < t.length ∨ s.length = t.length ∧ Lex r s t := Prod.lex_def
+    Shortlex r s t ↔ s.length < t.length ∨ s.length = t.length ∧ Lex r s t := Prod.lex_iff
 
 /-- If two lists `s` and `t` have the same length, `s` is smaller than `t` under the shortlex order
 over a relation `r` exactly when `s` is smaller than `t` under the lexicographic order over `r`. -/
