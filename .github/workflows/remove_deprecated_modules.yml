@@ -2,7 +2,7 @@ name: Remove outdated deprecated modules
 
 on:
   schedule:
-  - cron: "0 12 25 * *" # At 12:00, on the 25th of every month
+  - cron: "0 0 25 * *"
   workflow_dispatch:
     inputs:
       raw_from_date:
