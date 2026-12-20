@@ -34,40 +34,40 @@ file `Mathlib/MeasureTheory/Integral/SetToL1.lean`).
 1. Basic properties of the Bochner integral on functions of type `α → E`, where `α` is a measure
    space and `E` is a real normed space.
 
-  * `integral_zero`                  : `∫ 0 ∂μ = 0`
-  * `integral_add`                   : `∫ x, f x + g x ∂μ = ∫ x, f ∂μ + ∫ x, g x ∂μ`
-  * `integral_neg`                   : `∫ x, - f x ∂μ = - ∫ x, f x ∂μ`
-  * `integral_sub`                   : `∫ x, f x - g x ∂μ = ∫ x, f x ∂μ - ∫ x, g x ∂μ`
-  * `integral_smul`                  : `∫ x, r • f x ∂μ = r • ∫ x, f x ∂μ`
-  * `integral_congr_ae`              : `f =ᵐ[μ] g → ∫ x, f x ∂μ = ∫ x, g x ∂μ`
-  * `norm_integral_le_integral_norm` : `‖∫ x, f x ∂μ‖ ≤ ∫ x, ‖f x‖ ∂μ`
+   * `integral_zero`                  : `∫ 0 ∂μ = 0`
+   * `integral_add`                   : `∫ x, f x + g x ∂μ = ∫ x, f ∂μ + ∫ x, g x ∂μ`
+   * `integral_neg`                   : `∫ x, - f x ∂μ = - ∫ x, f x ∂μ`
+   * `integral_sub`                   : `∫ x, f x - g x ∂μ = ∫ x, f x ∂μ - ∫ x, g x ∂μ`
+   * `integral_smul`                  : `∫ x, r • f x ∂μ = r • ∫ x, f x ∂μ`
+   * `integral_congr_ae`              : `f =ᵐ[μ] g → ∫ x, f x ∂μ = ∫ x, g x ∂μ`
+   * `norm_integral_le_integral_norm` : `‖∫ x, f x ∂μ‖ ≤ ∫ x, ‖f x‖ ∂μ`
 
 2. Basic order properties of the Bochner integral on functions of type `α → E`, where `α` is a
    measure space and `E` is a real ordered Banach space.
 
-  * `integral_nonneg_of_ae` : `0 ≤ᵐ[μ] f → 0 ≤ ∫ x, f x ∂μ`
-  * `integral_nonpos_of_ae` : `f ≤ᵐ[μ] 0 → ∫ x, f x ∂μ ≤ 0`
-  * `integral_mono_ae`      : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
-  * `integral_nonneg`       : `0 ≤ f → 0 ≤ ∫ x, f x ∂μ`
-  * `integral_nonpos`       : `f ≤ 0 → ∫ x, f x ∂μ ≤ 0`
-  * `integral_mono`         : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
+   * `integral_nonneg_of_ae` : `0 ≤ᵐ[μ] f → 0 ≤ ∫ x, f x ∂μ`
+   * `integral_nonpos_of_ae` : `f ≤ᵐ[μ] 0 → ∫ x, f x ∂μ ≤ 0`
+   * `integral_mono_ae`      : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
+   * `integral_nonneg`       : `0 ≤ f → 0 ≤ ∫ x, f x ∂μ`
+   * `integral_nonpos`       : `f ≤ 0 → ∫ x, f x ∂μ ≤ 0`
+   * `integral_mono`         : `f ≤ᵐ[μ] g → ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ`
 
 3. Propositions connecting the Bochner integral with the integral on `ℝ≥0∞`-valued functions,
    which is called `lintegral` and has the notation `∫⁻`.
 
-  * `integral_eq_lintegral_pos_part_sub_lintegral_neg_part` :
-    `∫ x, f x ∂μ = ∫⁻ x, f⁺ x ∂μ - ∫⁻ x, f⁻ x ∂μ`,
-    where `f⁺` is the positive part of `f` and `f⁻` is the negative part of `f`.
-  * `integral_eq_lintegral_of_nonneg_ae`          : `0 ≤ᵐ[μ] f → ∫ x, f x ∂μ = ∫⁻ x, f x ∂μ`
+   * `integral_eq_lintegral_pos_part_sub_lintegral_neg_part` :
+     `∫ x, f x ∂μ = ∫⁻ x, f⁺ x ∂μ - ∫⁻ x, f⁻ x ∂μ`,
+     where `f⁺` is the positive part of `f` and `f⁻` is the negative part of `f`.
+   * `integral_eq_lintegral_of_nonneg_ae`          : `0 ≤ᵐ[μ] f → ∫ x, f x ∂μ = ∫⁻ x, f x ∂μ`
 
 4. (In the file `Mathlib/MeasureTheory/Integral/DominatedConvergence.lean`)
-  `tendsto_integral_of_dominated_convergence` : the Lebesgue dominated convergence theorem
+   `tendsto_integral_of_dominated_convergence` : the Lebesgue dominated convergence theorem
 
 5. (In `Mathlib/MeasureTheory/Integral/Bochner/Set.lean`) integration commutes with continuous
-  linear maps.
+   linear maps.
 
-  * `ContinuousLinearMap.integral_comp_comm`
-  * `LinearIsometry.integral_comp_comm`
+   * `ContinuousLinearMap.integral_comp_comm`
+   * `LinearIsometry.integral_comp_comm`
 
 ## Notes
 
@@ -769,7 +769,7 @@ theorem integral_coe_le_of_lintegral_coe_le {f : α → ℝ≥0} {b : ℝ≥0} (
     ∫ a, (f a : ℝ) ∂μ ≤ b := by
   by_cases hf : Integrable (fun a => (f a : ℝ)) μ
   · exact (lintegral_coe_le_coe_iff_integral_le hf).1 h
-  · rw [integral_undef hf]; exact b.property
+  · rw [integral_undef hf]; exact b.val_nonneg
 
 theorem integral_eq_zero_iff_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) :
     ∫ x, f x ∂μ = 0 ↔ f =ᵐ[μ] 0 := by

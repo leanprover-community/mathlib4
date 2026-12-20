@@ -3,11 +3,14 @@ module
 import Mathlib.Tactic.Basify
 import Mathlib.Tactic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open scoped NNReal ENNReal
 
 set_option linter.unnecessarySeqFocus false
 
-/-! ## Operations of `ℝ≥0∞` and `ℝ≥0` -/
+/-! # Operations of `ℝ≥0∞` and `ℝ≥0` -/
 
 example (a : ℝ≥0∞) (h : a ≠ ⊤) : (0 : ℝ≥0∞) ≤ a := by
   basify
@@ -61,7 +64,7 @@ example (a b : ℝ≥0∞) (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a + b ≤ 2 * max
 example (a b : ℝ≥0∞) (ha : a ≠ ⊤) (hb : b ≠ ⊤) : (a + b).toReal = a.toReal + b.toReal := by
   basify
 
-/-! ## Real powers -/
+/-! # Real powers -/
 
 example (a : ℝ≥0∞) (y : ℝ) (hy : 0 ≤ y) (h : a ≠ ⊤) : a ^ y ≤ a ^ y + 1 := by
   basify
@@ -75,7 +78,7 @@ example (a b : ℝ≥0∞) (y : ℝ) (hy : 0 ≤ y) (ha : a ≠ ⊤) (hb : b ≠
 example (a : ℝ≥0) (y : ℝ) (hy : 0 ≤ y) : ((a : ℝ≥0∞) ^ y).toReal = (a : ℝ) ^ y := by
   basify
 
-/-! ## Norms and distances -/
+/-! # Norms and distances -/
 
 section Norm
 variable {E : Type*} [NormedAddCommGroup E]
@@ -97,7 +100,7 @@ example (a b c : E) : nnDist a c ≤ nnDist a b + nnDist b c := by
 
 end Norm
 
-/-! ## Operations of `ℕ∞` -/
+/-! # Operations of `ℕ∞` -/
 
 example (a : ℕ∞) : a + 0 = a := by
   basify
@@ -132,7 +135,7 @@ example (a : ℕ∞) : (a + 1) + 1 ≤ a + 3 := by
   basify
   lia
 
-/-! ## Operations on `WithTop ℕ∞` -/
+/-! # Operations on `WithTop ℕ∞` -/
 
 section
 
@@ -212,7 +215,7 @@ example (k : ℕ∞) : k + (∞ : ℕ∞ω) = (∞ : ℕ∞ω) := by
 
 end
 
-/-! ## Operations of `ℕ+` -/
+/-! # Operations of `ℕ+` -/
 
 example (a : ℕ+) : 1 ≤ a := by
   basify
@@ -233,7 +236,7 @@ example (a b : ℕ+) (h : b < a) : a - b < a := by
   basify
   lia
 
-/-! ## Atoms -/
+/-! # Atoms -/
 
 /-- An atom that is not a variable is generalized before it can be split. -/
 example (f : ℕ → ℝ≥0∞) (h1 : f 1 ≠ ⊤) (h : f 0 + f 1 = f 2 + f 1) : f 0 = f 2 := by
@@ -277,7 +280,7 @@ example : ‖(2 : ℝ)‖ₑ = ofNat(2) := by
   guard_target = ‖(2 : ℝ)‖ = 2
   norm_num
 
-/-- Metadata in an argument's type. An argument (a : no_index ℝ≥0∞) gets stripped of its metadata
+/-- Metadata in an argument's type. An argument `(a : no_index ℝ≥0∞)` gets stripped of its metadata
 before `basify` gets to it, so we hide it in a function type instead. -/
 example (f : ℕ → no_index ℝ≥0∞) : f 0 ≤ f 0 + 1 := by
   basify
@@ -295,7 +298,7 @@ example : ∀ a : optParam ℝ≥0∞ 1, a ≤ a + 1 := by
   basify
   linarith
 
-/-! ### Numerals -/
+/-! ## Numerals -/
 
 section Numerals
 
@@ -316,7 +319,7 @@ example (a : ℕ) (h : 2 * a = 6) : a = 3 := by
 
 end Numerals
 
-/-! ### Complex examples -/
+/-! ## Complex examples -/
 
 /-- The `ℝ≥0∞` arithmetic at the heart of `Wiedijk100Theorems.first_vote_neg`. The original proof
 spelled out `ENNReal.eq_sub_of_add_eq`, `ENNReal.eq_div_iff`, `ENNReal.mul_sub`,

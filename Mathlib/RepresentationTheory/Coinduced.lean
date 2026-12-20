@@ -12,14 +12,14 @@ public import Mathlib.RepresentationTheory.Rep.Res
 # Coinduced representations
 
 Given a commutative ring `k`, a monoid homomorphism `φ : G →* H`, and a `k`-linear
-`G`-representation `A`, this file introduces the coinduced representation $Coind_G^H(A)$ of `A` as
+`G`-representation `A`, this file introduces the coinduced representation $`Coind_G^H(A)` of `A` as
 an `H`-representation.
 
 By `coind φ A` we mean the submodule of functions `H → A` such that for all `g : G`, `h : H`,
 `f (φ g * h) = ρ g (f h)`. We define a representation of `H` on this submodule by sending `h : H`
 and `f : coind φ A` to the function `H → A` sending `h₁` to `f (h₁ * h)`.
 
-Alternatively, we could define $Coind_G^H(A)$ as the morphisms $Hom(k[H], A)$ in the category
+Alternatively, we could define $`Coind_G^H(A)` as the morphisms `Hom(k[H], A)` in the category
 `Rep k G`, which we equip with the `H`-representation sending `h : H` and `f : k[H] ⟶ A` to the
 representation morphism sending `r · h₁` to `r • f (h₁ * h)`. We include this definition as
 `coind' φ A` and prove the two representations are isomorphic.
@@ -261,12 +261,12 @@ lemma resCoindToHom_hom_apply_coe (B : Rep k H) (A : Rep k G) (f : res φ B ⟶ 
     (Hom.hom f) ((B.ρ i) c) := rfl
 
 -- this `no_index` is to prevent simp discrimination tree from acting weird, i.e before
--- adding it the discrimination tree looks like: _.1 (@DFunLike.coe
--- (@Representation.IntertwiningMap _ _ _.1 (@Rep.mk✝ ..).1 ..)) which is bad because `Rep.mk` is
--- private and should never be used.
+-- adding it the discrimination tree looks like: (@DFunLike.coe
+-- (@Representation.IntertwiningMap _ _ _.1 (@Rep.mk✝ ..).1 ..)).1 _ which is bad because
+-- `Rep.mk` is private and should never be used.
 
 /--
-info: _.1 (@DFunLike.coe _ _.1 _ _ (@ConcreteCategory.hom (Rep _ _ _ _) _ _ _ _ _ _ _ (@resCoindToHom _ _ _ _ _ _ _ _ _ _)) _)
+info: (@DFunLike.coe _ _.1 _ _ (@ConcreteCategory.hom (Rep _ _ _ _) _ _ _ _ _ _ _ (@resCoindToHom _ _ _ _ _ _ _ _ _ _)) _).1 _
 -/
 #guard_msgs in
 #discr_tree_simp_key resCoindToHom_hom_apply_coe

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Galois.Action
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fiber functors are (faithfully) full
 

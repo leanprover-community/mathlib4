@@ -487,7 +487,8 @@ Geometry:
   Convex geometry:
     convex cone: 'ConvexCone'
     salient cone: 'ConvexCone.Salient'
-    positive cone: 'ConvexCone.positive'
+    positive cone: 'ConvexCone.nonneg'
+    strictly positive cone: 'ConvexCone.positive'
     pointed cone: 'PointedCone'
     dual cone: 'PointedCone.dual'
     minimal tensor product: 'PointedCone.minTensorProduct'
