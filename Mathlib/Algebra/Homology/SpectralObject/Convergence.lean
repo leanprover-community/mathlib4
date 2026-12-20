@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Homology.SpectralObject.Stationary
 public import Mathlib.Algebra.Homology.SpectralSequence.ConvergenceStripes
 
 /-!
-# Convergence
+# Convergence of spectral sequences attached to spectral objects
 
 -/
 
