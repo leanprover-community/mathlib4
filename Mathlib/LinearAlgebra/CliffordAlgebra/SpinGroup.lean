@@ -6,11 +6,11 @@ Authors: Jiale Miao, Utensil Song, Eric Wieser
 module
 
 public import Mathlib.Algebra.Ring.Action.ConjAct
-public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.Algebra.Star.Unitary
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+
+import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 
 /-!
 # The Pin group and the Spin group
@@ -23,13 +23,13 @@ In this file we define `lipschitzGroup`, `pinGroup` and `spinGroup` and show the
 * `pinGroup`: the Pin group defined as the infimum of `lipschitzGroup` and `unitary`.
 * `spinGroup`: the Spin group defined as the infimum of `pinGroup` and `CliffordAlgebra.even`.
 
-## Implementation Notes
+## Implementation notes
 
 The definition of the Lipschitz group
-$\{ x \in \mathop{\mathcal{C}\ell} | x \text{ is invertible and } x v x^{-1} ∈ V \}$ is given by:
+$`\{ x \in \mathop{\mathcal{C}\ell} | x \text{ is invertible and } x v x^{-1} ∈ V \}` is given by:
 
-* [fulton2004], Chapter 20
-* https://en.wikipedia.org/wiki/Clifford_algebra#Lipschitz_group
+* {cite "fulton2004"}[W. Fulton, J. Harris, _Representation Theory_], Chapter 20
+* {url}`https://en.wikipedia.org/wiki/Clifford_algebra#Lipschitz_group`
 
 But they presumably form a group only in finite dimensions. So we define `lipschitzGroup` with
 closure of all the invertible elements in the form of `ι Q m`, and we show this definition is
@@ -38,7 +38,7 @@ at least as large as the other definition (See `lipschitzGroup.conjAct_smul_rang
 The reverse statement presumably is true only in finite dimensions.
 
 Here are some discussions about the latent ambiguity of definition :
-https://mathoverflow.net/q/427881/172242 and https://mathoverflow.net/q/251288/172242
+{url}`https://mathoverflow.net/q/427881/172242` and {url}`https://mathoverflow.net/q/251288/172242`
 
 ## TODO
 
@@ -226,7 +226,7 @@ See `star_mem` for only one direction. -/
 theorem star_mem_iff {x : CliffordAlgebra Q} : star x ∈ pinGroup Q ↔ x ∈ pinGroup Q := by
   refine ⟨?_, star_mem⟩
   intro hx
-  convert! star_mem hx
+  convert star_mem hx
   exact (star_star x).symm
 
 instance : Star (pinGroup Q) where
@@ -357,7 +357,7 @@ See `star_mem` for only one direction.
 theorem star_mem_iff {x : CliffordAlgebra Q} : star x ∈ spinGroup Q ↔ x ∈ spinGroup Q := by
   refine ⟨?_, star_mem⟩
   intro hx
-  convert! star_mem hx
+  convert star_mem hx
   exact (star_star x).symm
 
 instance : Star (spinGroup Q) where

@@ -5,7 +5,7 @@ Authors: David Renshaw
 -/
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 
 /-!
@@ -13,13 +13,13 @@ public import Mathlib.Tactic.Linarith
 
 Let f : ℝ → ℝ be a function that satisfies
 
-   f(x + y) ≤ y * f(x) + f(f(x))
+   `f(x + y) ≤ y * f(x) + f(f(x))`
 
 for all x and y. Prove that f(x) = 0 for all x ≤ 0.
 
 ## Solution
 
-Direct translation of the solution found in https://www.imo-official.org/problems/IMO2011SL.pdf
+Direct translation of the solution found in {url}`https://www.imo-official.org/problems/IMO2011SL.pdf`
 -/
 
 public section

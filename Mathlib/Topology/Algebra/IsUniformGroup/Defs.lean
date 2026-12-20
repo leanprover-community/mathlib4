@@ -36,7 +36,7 @@ coincides with **both** the left and right uniform structures.
 
 See `Mathlib/Topology/Algebra/IsUniformGroup/Basic.lean` for further results.
 
-## Implementation Notes
+## Implementation notes
 
 Since the most frequent use case is `G` being a commutative additive groups, `Mathlib` originally
 did essentially all the theory under the assumption `IsUniformGroup G`.
@@ -149,6 +149,24 @@ theorem uniformity_eq_comap_nhds_one_swapped :
   rw [← comap_swap_uniformity, uniformity_eq_comap_nhds_one, comap_comap, Function.comp_def]
   simp
 
+namespace MulOpposite
+
+@[to_additive]
+instance : IsLeftUniformGroup Gᵣᵐᵒᵖ where
+  uniformity_eq := by
+    rw [uniformity_mulOpposite, MulOpposite.opHomeomorph.symm.nhds_eq_comap,
+      IsRightUniformGroup.uniformity_eq, comap_comap, comap_comap]
+    simp [Function.comp_def]
+
+@[to_additive]
+instance : IsRightUniformGroup Gₗᵐᵒᵖ where
+  uniformity_eq := by
+    rw [uniformity_mulOpposite, MulOpposite.opHomeomorph.symm.nhds_eq_comap,
+      IsLeftUniformGroup.uniformity_eq, comap_comap, comap_comap]
+    simp [Function.comp_def]
+
+end MulOpposite
+
 end LeftRight
 
 section IsUniformGroup
@@ -223,8 +241,8 @@ theorem UniformContinuous.mul [UniformSpace β] {f : β → α} {g : β → α} 
   simp_all
 
 @[to_additive]
-theorem Finset.uniformContinuous_prod {α β ι : Type*} [UniformSpace α] [CommGroup α]
-    [IsUniformGroup α] [UniformSpace β] {f : ι → β → α} (s : Finset ι)
+theorem Finset.uniformContinuous_prod {α X ι : Type*} [UniformSpace α] [CommGroup α]
+    [IsUniformGroup α] [UniformSpace X] {f : ι → X → α} (s : Finset ι)
     (h : ∀ i ∈ s, UniformContinuous (f i)) :
     UniformContinuous (∏ i ∈ s, f i ·) := by
   induction s using Finset.cons_induction with
@@ -627,7 +645,6 @@ theorem uniformity_eq_comap_nhds_one' : 𝓤 G = comap (fun p : G × G => p.2 * 
   rfl
 
 end IsTopologicalGroup
-
 
 section IsTopologicalGroup
 
