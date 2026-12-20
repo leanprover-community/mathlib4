@@ -14,9 +14,6 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Nakayama
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Krull's Height Theorem
 

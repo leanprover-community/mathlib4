@@ -19,9 +19,6 @@ public import Mathlib.Topology.Spectral.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Localization.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Zariski topology on the prime spectrum of a commutative (semi)ring
 

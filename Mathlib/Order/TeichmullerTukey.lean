@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 import Mathlib.Order.Zorn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Teichmuller-Tukey
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.PFunctor.Multivariate.Basic
 public import Mathlib.Data.PFunctor.Univariate.M
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The M construction as a multivariate polynomial functor.
 

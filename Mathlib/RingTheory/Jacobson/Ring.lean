@@ -15,9 +15,6 @@ public import Mathlib.RingTheory.Localization.Ideal
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Localization.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jacobson Rings
 

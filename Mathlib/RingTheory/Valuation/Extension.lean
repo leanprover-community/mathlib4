@@ -43,8 +43,8 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* [N. Bourbaki, _Commutative Algebra_][bourbaki1989b] Chapter VI §3, Valuations.
-* <https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations>
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
 
@@ -201,8 +201,9 @@ instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
 lemma coe_algebraMap_valuationSubring_eq (x : K₀) :
     (algebraMap K₀ L₀ x : L) = algebraMap K L (x : K) := rfl
 
-instance instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
-  inferInstanceAs (IsScalarTower vK.integer K L)
+@[deprecated "use infer_instance instead" (since := "2026-11-29")]
+theorem instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
+  inferInstance
 
 instance instIsScalarTower_valuationSubring' : IsScalarTower K₀ L₀ L :=
   instIsScalarTowerInteger

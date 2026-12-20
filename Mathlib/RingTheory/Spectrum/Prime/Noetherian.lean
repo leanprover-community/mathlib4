@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime spectra of Noetherian and Artinian rings
 

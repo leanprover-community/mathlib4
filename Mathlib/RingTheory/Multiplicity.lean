@@ -6,15 +6,11 @@ Authors: Robert Y. Lewis, Chris Hughes, Daniel Weber
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.SuccPred.ENat
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Algebra.Ring.Int.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Multiplicity of a divisor

@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bessel function
 

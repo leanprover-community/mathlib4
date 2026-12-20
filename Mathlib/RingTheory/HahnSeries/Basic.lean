@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Order.WellFoundedSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hahn Series
 

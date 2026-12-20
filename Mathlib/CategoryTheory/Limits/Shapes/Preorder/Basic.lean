@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preorder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits and colimits indexed by preorders
 
