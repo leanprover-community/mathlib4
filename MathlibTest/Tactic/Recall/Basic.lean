@@ -1,7 +1,9 @@
-import Mathlib.Tactic.Recall
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 set_option linter.style.setOption false
 -- Remark: When the test is run by make/CI, this option is not set, so we set it here.
@@ -27,7 +29,7 @@ error: value mismatch
 has value
   id
 but is expected to have value
-  Complex.wrapped✝.1
+  fun z ↦ (Complex.exp' z).lim
 -/
 #guard_msgs in recall Complex.exp : ℂ → ℂ := id
 
@@ -109,7 +111,6 @@ universe u v
 class RecallUnivTest (R : Type u) : Prop where
   test : True
 
-set_option linter.unusedVariables false in
 recall RecallUnivTest (R : Type v) : Prop
 
 -- Test that `recall` works with `Type*`.

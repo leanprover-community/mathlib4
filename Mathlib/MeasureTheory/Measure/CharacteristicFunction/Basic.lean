@@ -46,7 +46,6 @@ and `L`.
   `μ` and `ν` on a complete second-countable inner product space coincide, then `μ = ν`.
 * `Measure.ext_of_charFunDual`: If the characteristic functions `charFunDual` of two finite measures
   `μ` and `ν` on a Banach space coincide, then `μ = ν`.
-
 -/
 
 @[expose] public section
@@ -172,7 +171,7 @@ lemma charFun_eq_fourierIntegral' (t : E) :
 
 lemma norm_charFun_le (t : E) : ‖charFun μ t‖ ≤ μ.real Set.univ := by
   rw [charFun_eq_fourierIntegral]
-  exact (VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _).trans_eq (by simp)
+  exact (VectorFourier.norm_fourierIntegral_le_integral_norm ..).trans_eq (by simp)
 
 lemma norm_charFun_le_one [IsProbabilityMeasure μ] (t : E) : ‖charFun μ t‖ ≤ 1 :=
   (norm_charFun_le _).trans_eq (by simp)
@@ -197,6 +196,13 @@ lemma intervalIntegrable_charFun {μ : Measure ℝ} [IsFiniteMeasure μ] {a b : 
     IntervalIntegrable (charFun μ) volume a b :=
   IntervalIntegrable.mono_fun' (g := fun _ ↦ μ.real Set.univ) (by simp)
     stronglyMeasurable_charFun.aestronglyMeasurable (ae_of_all _ norm_charFun_le)
+
+lemma charFun_map_eq_charFun_map_inner_one {α : Type*} {mα : MeasurableSpace α} [BorelSpace E]
+  {μ : Measure α} {Y : α → E} (hY : AEMeasurable Y μ) (t : E) :
+  charFun (μ.map Y) t = charFun (μ.map (⟪Y ·, t⟫)) (1 : ℝ) := by
+  rw [charFun_apply, charFun_apply_real, integral_map, integral_map]
+  · simp
+  all_goals fun_prop
 
 lemma charFun_map_smul [BorelSpace E] (r : ℝ) (t : E) :
     charFun (μ.map (r • ·)) t = charFun μ (r • t) := by

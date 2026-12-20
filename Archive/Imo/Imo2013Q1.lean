@@ -3,11 +3,13 @@ Copyright (c) 2021 David Renshaw. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Renshaw
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity.Basic
+public import Mathlib.Tactic.Ring
 
 /-!
 # IMO 2013 Q1
@@ -15,15 +17,16 @@ import Mathlib.Tactic.Ring
 Prove that for any pair of positive integers k and n, there exist k positive integers
 m₁, m₂, ..., mₖ (not necessarily different) such that
 
-  1 + (2ᵏ - 1)/ n = (1 + 1/m₁) * (1 + 1/m₂) * ... * (1 + 1/mₖ).
+  `1 + (2ᵏ - 1) / n = (1 + 1/m₁) * (1 + 1/m₂) * ... * (1 + 1/mₖ)`.
 
 ## Solution
 
-Adaptation of the solution found in https://www.imo-official.org/problems/IMO2013SL.pdf
+Adaptation of the solution found in {url}`https://www.imo-official.org/problems/IMO2013SL.pdf`
 
 We prove a slightly more general version where k does not need to be strictly positive.
 -/
 
+public section
 
 namespace Imo2013Q1
 
