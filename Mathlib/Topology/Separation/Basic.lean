@@ -70,7 +70,7 @@ section Separation
 /-- A T₀ space, also known as a Kolmogorov space, is a topological space such that for every pair
 `x ≠ y`, there is an open set containing one but not the other. We formulate the definition in terms
 of the `Inseparable` relation. -/
-@[stacks 004X "(2)"]
+@[stacks 004X "(2)", pibase topology P000001]
 class T0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- Two inseparable points in a T₀ space are equal. -/
   t0 : ∀ ⦃x y : X⦄, Inseparable x y → x = y
@@ -277,7 +277,7 @@ A topological space is called an R₀ space, if `Specializes` relation is symmet
 In other words, given two points `x y : X`,
 if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
 -/
-@[mk_iff]
+@[mk_iff, pibase topology P000135]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
   specializes_symm : Std.Symm (Specializes : X → X → Prop)
@@ -362,6 +362,7 @@ end R0Space
 /-- A T₁ space, also known as a Fréchet space, is a topological space
   where every singleton set is closed. Equivalently, for every pair
   `x ≠ y`, there is an open set containing `x` and not `y`. -/
+@[pibase topology P000002]
 class T1Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- A singleton in a T₁ space is a closed set. -/
   t1 : ∀ x, IsClosed ({x} : Set X)
@@ -952,7 +953,7 @@ section R1Space
 
 /-- A topological space is called a _preregular_ (a.k.a. R₁) space,
 if any two topologically distinguishable points have disjoint neighbourhoods. -/
-@[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
+@[mk_iff r1Space_iff_specializes_or_disjoint_nhds, pibase topology P000134]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where
   specializes_or_disjoint_nhds (x y : X) : Specializes x y ∨ Disjoint (𝓝 x) (𝓝 y)
 

@@ -61,6 +61,14 @@ to a filter `p` if, for any entourage of the diagonal `u`, for any `x`, one has 
 def TendstoLocallyUniformly (F : ι → α → β) (f : α → β) (p : Filter ι) :=
   ∀ u ∈ 𝓤 β, ∀ x : α, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u
 
+@[simp]
+protected theorem TendstoLocallyUniformlyOn.bot : TendstoLocallyUniformlyOn F f ⊥ s :=
+  fun _ _ _ _ ↦ ⟨univ, by simp⟩
+
+@[simp]
+protected theorem TendstoLocallyUniformly.bot : TendstoLocallyUniformly F f ⊥ :=
+  fun _ _ _ ↦ ⟨univ, by simp⟩
+
 theorem tendstoLocallyUniformlyOn_univ :
     TendstoLocallyUniformlyOn F f p univ ↔ TendstoLocallyUniformly F f p := by
   simp [TendstoLocallyUniformlyOn, TendstoLocallyUniformly, nhdsWithin_univ]
@@ -95,11 +103,19 @@ protected theorem TendstoUniformlyOn.tendstoLocallyUniformlyOn (h : TendstoUnifo
 protected theorem TendstoUniformly.tendstoLocallyUniformly (h : TendstoUniformly F f p) :
     TendstoLocallyUniformly F f p := fun u hu _ => ⟨univ, univ_mem, by simpa using h u hu⟩
 
+@[gcongr]
+theorem TendstoLocallyUniformlyOn.mono' {p'} (h : TendstoLocallyUniformlyOn F f p s)
+    (hp : p' ≤ p) (hs : s' ⊆ s) :
+    TendstoLocallyUniformlyOn F f p' s' := fun x ↦ by
+  gconvert h x
+
 theorem TendstoLocallyUniformlyOn.mono (h : TendstoLocallyUniformlyOn F f p s) (h' : s' ⊆ s) :
     TendstoLocallyUniformlyOn F f p s' := by
-  intro u hu x hx
-  rcases h u hu x (h' hx) with ⟨t, ht, H⟩
-  exact ⟨t, nhdsWithin_mono x h' ht, H.mono fun n => id⟩
+  gconvert h
+
+@[gcongr]
+theorem TendstoLocallyUniformly.mono {p'} (h : TendstoLocallyUniformly F f p) (hp : p' ≤ p) :
+    TendstoLocallyUniformly F f p' := fun x ↦ by gconvert h x
 
 theorem tendstoLocallyUniformlyOn_iUnion {ι' : Sort*} {S : ι' → Set α} (hS : ∀ i, IsOpen (S i))
     (h : ∀ i, TendstoLocallyUniformlyOn F f p (S i)) :
@@ -151,6 +167,15 @@ theorem tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact (hs : IsComp
   rwa [tendstoLocallyUniformlyOn_iff_tendstoLocallyUniformly_comp_coe,
     tendstoLocallyUniformly_iff_tendstoUniformly_of_compactSpace, ←
     tendstoUniformlyOn_iff_tendstoUniformly_comp_coe] at h
+
+theorem TendstoLocallyUniformlyOn.tendstoUniformlyOn {K : Set α}
+    (h : TendstoLocallyUniformlyOn F f p K) (hK : IsCompact K) :
+    TendstoUniformlyOn F f p K :=
+  tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK |>.mp h
+
+theorem TendstoLocallyUniformly.tendstoUniformlyOn {K : Set α} (h : TendstoLocallyUniformly F f p)
+    (hK : IsCompact K) : TendstoUniformlyOn F f p K :=
+  h.tendstoLocallyUniformlyOn.tendstoUniformlyOn hK
 
 /-!
 ### Composition
@@ -258,7 +283,7 @@ theorem tendstoLocallyUniformlyOn_tfae [LocallyCompactSpace α] (G : ι → α �
       ∀ x ∈ s, ∃ v ∈ 𝓝[s] x, TendstoUniformlyOn G g p v] := by
   tfae_have 1 → 2
   | h, K, hK1, hK2 =>
-    (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK2).mp (h.mono hK1)
+    h.mono hK1 |>.tendstoUniformlyOn hK2
   tfae_have 2 → 3
   | h, x, hx => by
     obtain ⟨K, ⟨hK1, hK2⟩, hK3⟩ := (compact_basis_nhds x).mem_iff.mp (hs.mem_nhds hx)

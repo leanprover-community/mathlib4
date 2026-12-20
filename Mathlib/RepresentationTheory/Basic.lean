@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Contraction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid representations
 
@@ -682,11 +685,11 @@ def dual : Representation k G (Module.Dual k V) where
 theorem dual_apply (g : G) : (dual ρV) g = Module.Dual.transpose (R := k) (ρV g⁻¹) :=
   rfl
 
-/-- Given $k$-modules $V, W$, there is a homomorphism $φ : V^* ⊗ W → Hom_k(V, W)$
+/-- Given `k`-modules `V, W`, there is a homomorphism $`φ : V^* ⊗ W → Hom_k(V, W)`
 (implemented by `dualTensorHom` in `Mathlib/LinearAlgebra/Contraction.lean`).
-Given representations of $G$ on $V$ and $W$,there are representations of $G$ on $V^* ⊗ W$ and on
-$Hom_k(V, W)$.
-This lemma says that $φ$ is $G$-linear.
+Given representations of `G` on `V` and `W`,there are representations of `G` on $`V^* ⊗ W` and on
+$`Hom_k(V, W)`.
+This lemma says that `φ` is `G`-linear.
 -/
 theorem dualTensorHom_comm (g : G) :
     dualTensorHom k V W ∘ₗ TensorProduct.map (ρV.dual g) (ρW g) =

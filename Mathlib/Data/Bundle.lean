@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bundle
 
@@ -38,7 +41,7 @@ general, the constructions of fiber bundles we will make will be of this form.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Bundle_(mathematics)
+* {url}`https://en.wikipedia.org/wiki/Bundle_(mathematics)`
 -/
 
 @[expose] public section

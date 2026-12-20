@@ -10,6 +10,9 @@ public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Geometry.Convex.Cone.Dual
 public import Mathlib.Topology.Algebra.Module.PerfectPairing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topological dual of a cone and Farkas' lemma
 
@@ -36,8 +39,8 @@ We prove the following theorems:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Hyperplane_separation_theorem
-* https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation
+* {url}`https://en.wikipedia.org/wiki/Hyperplane_separation_theorem`
+* {url}`https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation`
 -/
 
 @[expose] public section
@@ -85,10 +88,10 @@ def dual (s : Set M) : ProperCone R N where
 
 @[gcongr] lemma dual_le_dual (h : t ⊆ s) : dual p s ≤ dual p t := fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `p x`. -/
 lemma dual_singleton [IsTopologicalRing R] [OrderClosedTopology R] (x : M) :
-    dual p {x} = (positive R R).comap (p.toContPerfPair x) := by ext; simp
+    dual p {x} = (nonneg R R).comap (p.toContPerfPair x) := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
