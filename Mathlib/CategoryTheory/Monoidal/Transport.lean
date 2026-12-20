@@ -124,9 +124,10 @@ def fromInducedCoreMonoidal [MonoidalCategoryStruct D] (F : D ⥤ C) [F.Faithful
 
 /-- A faithful functor equipped with a `InducingFunctorData` structure is monoidal.
 
-This is not a global instance: its conclusion unifies with any goal of the form `F.Monoidal`
-(the monoidal structure `induced F fData` on the source is determined by proofs only),
-so as an instance it would trigger a search for `F.Faithful` on every such goal. -/
+This is not a global instance. `induced F fData` takes all of its data from the existing
+`MonoidalCategoryStruct D` and uses `fData` only in proof fields, so the conclusion unifies with
+any goal of the form `F.Monoidal` without determining `fData`; as an instance it would start a
+search for `F.Faithful` on every such goal. -/
 @[instance_reducible]
 def fromInducedMonoidal [MonoidalCategoryStruct D] (F : D ⥤ C) [F.Faithful]
     (fData : InducingFunctorData F) :
