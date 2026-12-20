@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Noetherian and Locally Noetherian Schemes
 
