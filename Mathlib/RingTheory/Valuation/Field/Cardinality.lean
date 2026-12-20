@@ -27,10 +27,8 @@ def trunc (γ : v.ValueGroup₀) (x : k) : k :=
   (QuotientAddGroup.mk' (v.restrict.leAddSubgroup γ) x).out
 
 theorem trunc_spec (γ : v.ValueGroup₀) (x : k) : v.restrict (x - trunc v γ x) ≤ γ := by
-  unfold trunc
   obtain ⟨c, hc⟩ := QuotientAddGroup.mk_out_eq_add (v.restrict.leAddSubgroup γ) x
-  rw [← v.restrict.mem_leAddSubgroup_iff, QuotientAddGroup.mk'_apply, hc, sub_add_cancel_left]
-  exact neg_mem c.prop
+  simp [← Valuation.mem_leAddSubgroup_iff, hc, trunc]
 
 theorem trunc_eq_of_le (γ : v.ValueGroup₀) {x y : k} (hxy : v.restrict (x - y) ≤ γ) :
     trunc v γ x = trunc v γ y := by
