@@ -89,11 +89,6 @@ lemma egirth_le_two_mul_ediam_add_one (h : ¬ G.IsAcyclic) : G.egirth ≤ 2 * G.
   have h2 : (w.length : ℕ∞) ≤ 2 * (w.length / 2 :) + 1 := by norm_cast; lia
   grw [hwl, h2, half_g_le_edist, natCast_dist_le_edist, edist_le_ediam]
 
-lemma Walk.not_nil_of_length_eq_egirth {a} {w : G.Walk a a} (hwg : w.length = G.egirth) :
-    ¬ w.Nil := by
-  have : 3 ≤ w.length := by simpa [← hwg] using G.three_le_egirth
-  grind
-
 lemma Walk.IsCycle.of_length_le_egirth {a} {w : G.Walk a a} (hw : w.IsCircuit)
     (hwg : w.length ≤ G.egirth) : w.IsCycle := by
   classical
@@ -104,7 +99,7 @@ lemma Walk.IsCycle.of_length_le_egirth {a} {w : G.Walk a a} (hw : w.IsCircuit)
 lemma Walk.IsCycle.of_length_eq_egirth {a} {w : G.Walk a a} (hw : w.IsTrail)
     (hwg : w.length = G.egirth) : w.IsCycle :=
   have : 3 ≤ w.length := by simpa [← hwg] using G.three_le_egirth
-  IsCycle.of_length_le_egirth ⟨hw, by grind⟩ hwg.le
+  .of_length_le_egirth ⟨hw, by grind⟩ hwg.le
 
 @[gcongr only]
 lemma IsContained.egirth_le (h : G ⊑ G') : G'.egirth ≤ G.egirth := by
@@ -205,7 +200,7 @@ theorem girth_top (h : 3 ≤ ENat.card α) : girth (⊤ : SimpleGraph α) = 3 :=
 
 lemma Walk.IsCircuit.isCycle_of_length_le_girth {a} {w : G.Walk a a} (hw : w.IsCircuit)
     (hwg : w.length ≤ G.girth) : w.IsCycle :=
-  IsCycle.of_length_le_egirth hw <| by grw [hwg, natCast_girth_le_egirth]
+  .of_length_le_egirth hw <| by grw [hwg, natCast_girth_le_egirth]
 
 lemma Walk.IsTrail.isCycle_of_length_eq_girth {a} {w : G.Walk a a} (hw : w.IsTrail)
     (hg : ¬ G.IsAcyclic) (hwg : w.length = G.girth) : w.IsCycle := by
