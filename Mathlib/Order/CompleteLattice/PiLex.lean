@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.PiLex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complete linear order instance on lexicographically ordered pi types
 
