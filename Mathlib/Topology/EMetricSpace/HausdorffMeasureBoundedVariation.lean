@@ -16,10 +16,14 @@ one-dimensional Hausdorff measure of the image `f '' s`.
 
 ## Main results
 
-* `MeasureTheory.Measure.hausdorffMeasure_le_eVariationOn`: for any map `f` and any set `s`,
+* `MeasureTheory.Measure.hausdorffMeasure_image_le_eVariationOn`: for any map `f` and any set `s`,
   `μH[1] (f '' s)` is at most the variation of `f` on `s`.
-* `MeasureTheory.Measure.hausdorffMeasure_eq_eVariationOn`: if `f` is continuous and injective on an
-  interval `s`, then `μH[1] (f '' s)` equals the variation of `f` on `s`.
+* `MeasureTheory.Measure.hausdorffMeasure_image_eq_eVariationOn`: if `f` is continuous and (almost
+  everywhere) injective on an interval `s`, then `μH[1] (f '' s)` equals the variation of `f`
+  on `s`. By "almost everywhere", we mean that the curve is allowed to cross itself at a
+  null-measure set, and is `f` allowed to stay at a point within an interval. We also provide the
+  strictly injective version `MeasureTheory.Measure.hausdorffMeasure_image_eq_eVariationOn_of_injOn`
+  for convenience.
 -/
 
 open ENNReal Set Filter Topology Metric
@@ -29,19 +33,13 @@ public section
 namespace MeasureTheory.Measure
 variable {α E : Type*} [LinearOrder α] [EMetricSpace E] (f : α → E) (s : Set α) {ε : ℝ}
 
-private lemma toReal_eVariationOn_Iic_mono (htop : eVariationOn f s ≠ ∞) {x y : α} (hxy : x ≤ y) :
-    (eVariationOn f (s ∩ Iic x)).toReal ≤ (eVariationOn f (s ∩ Iic y)).toReal :=
-  ENNReal.toReal_mono (ne_top_of_le_ne_top htop (eVariationOn.mono f inter_subset_left))
-    (eVariationOn.mono f (inter_subset_inter_right _ (Iic_subset_Iic.mpr hxy)))
-
-private lemma eVariationOn_inter_Icc_eq (htop : eVariationOn f s ≠ ∞) {x y : α} (hx : x ∈ s)
+private lemma eVariationOn_inter_Icc_eq (htop : BoundedVariationOn f s) {x y : α} (hx : x ∈ s)
     (hxy : x ≤ y) :
     eVariationOn f (s ∩ Icc x y) = ENNReal.ofReal
       ((eVariationOn f (s ∩ Iic y)).toReal - (eVariationOn f (s ∩ Iic x)).toReal) := by
-  have h {t : Set α} (ht : t ⊆ s) : eVariationOn f t ≠ ∞ :=
-    ne_top_of_le_ne_top htop (eVariationOn.mono f ht)
-  rw [← eVariationOn.Iic_add_Icc f hxy hx, ENNReal.toReal_add (h inter_subset_left)
-    (h inter_subset_left), add_sub_cancel_left, ENNReal.ofReal_toReal (h inter_subset_left)]
+  rw [← eVariationOn.Iic_add_Icc f hxy hx, ENNReal.toReal_add (htop.mono inter_subset_left)
+    (htop.mono inter_subset_left), add_sub_cancel_left,
+    ENNReal.ofReal_toReal (htop.mono inter_subset_left)]
 
 /-- The set of elements `x` where `eVariationOn f (s ∩ Iic x)` sits between `[k * ε, (k + 1) * ε)`.
 This provides coverings of `s` where each piece has variation at most `ε`. -/
@@ -51,12 +49,11 @@ private def slice (ε : ℝ) (k : ℕ) : Set α :=
 
 private lemma subset_iUnion_slice (hε : 0 < ε) : s ⊆ ⋃ k, slice f s ε k := by
   intro x hx
-  have h0 : 0 ≤ (eVariationOn f (s ∩ Iic x)).toReal / ε := by positivity
   refine mem_iUnion.mpr ⟨⌊(eVariationOn f (s ∩ Iic x)).toReal / ε⌋₊, hx, ?_, ?_⟩
-  · exact (le_div_iff₀ hε).mp (Nat.floor_le h0)
+  · exact (le_div_iff₀ hε).mp (Nat.floor_le (by positivity))
   · exact (div_lt_iff₀ hε).mp (Nat.lt_floor_add_one _)
 
-private lemma ediam_image_slice_le (htop : eVariationOn f s ≠ ∞) (k : ℕ) :
+private lemma ediam_image_slice_le (htop : BoundedVariationOn f s) (k : ℕ) :
     ediam (f '' slice f s ε k) ≤ ENNReal.ofReal ε := by
   refine ediam_image_le_iff.mpr fun x hx y hy ↦ ?_
   wlog! hxy : x ≤ y
@@ -65,23 +62,26 @@ private lemma ediam_image_slice_le (htop : eVariationOn f s ≠ ∞) (k : ℕ) :
   rw [eVariationOn_inter_Icc_eq f s htop hx.1 hxy]
   exact ENNReal.ofReal_le_ofReal (by linarith [hx.2.1, hy.2.2])
 
-private lemma sum_eVariationOn_slice_le (htop : eVariationOn f s ≠ ∞) (hε : 0 ≤ ε) (m : ℕ) :
+private lemma sum_eVariationOn_slice_le (htop : BoundedVariationOn f s) (hε : 0 ≤ ε) (m : ℕ) :
     ∑ k ∈ Finset.range m, eVariationOn f (slice f s ε k) ≤ eVariationOn f s := by
-  suffices ∑ k ∈ Finset.range m, eVariationOn f (slice f s ε k) ≤
-      eVariationOn f {x ∈ s | (eVariationOn f (s ∩ Iic x)).toReal < m * ε} from
-    this.trans (eVariationOn.mono f fun x hx ↦ hx.1)
+  trans eVariationOn f {x ∈ s | (eVariationOn f (s ∩ Iic x)).toReal < m * ε}
+  swap
+  · exact (eVariationOn.mono f fun x hx ↦ hx.1)
   induction m with
   | zero => simp
   | succ m ih =>
     grw [Finset.sum_range_succ, ih]
     refine (eVariationOn.add_le_union f fun x hx y hy ↦ ?_).trans (eVariationOn.mono f ?_)
     · by_contra! h
-      linarith [hx.2, hy.2.1, toReal_eVariationOn_Iic_mono f s htop h.le]
+      have : eVariationOn f (s ∩ Iic x) ≠ ∞ := htop.mono inter_subset_left
+      have : (eVariationOn f (s ∩ Iic y)).toReal ≤ (eVariationOn f (s ∩ Iic x)).toReal := by gcongr
+      linarith [hx.2, hy.2.1]
     · exact Set.union_subset (fun x hx ↦ ⟨hx.1, by grind⟩) (fun x hx ↦ ⟨hx.1, mod_cast hx.2.2⟩)
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-theorem hausdorffMeasure_le_eVariationOn : μH[1] (f '' s) ≤ eVariationOn f s := by
+/-- For any map `f` and any set `s`, `μH[1] (f '' s)` is at most the variation of `f` on `s`. -/
+theorem hausdorffMeasure_image_le_eVariationOn : μH[1] (f '' s) ≤ eVariationOn f s := by
   by_cases htop : eVariationOn f s = ∞
   · simp [htop]
   set ε : ℕ → ℝ := fun n ↦ 1 / (n + 1)
@@ -93,18 +93,22 @@ theorem hausdorffMeasure_le_eVariationOn : μH[1] (f '' s) ≤ eVariationOn f s 
     (.of_forall fun n ↦ (image_mono (subset_iUnion_slice f s (hε n))).trans image_iUnion.le)
     |>.trans <| liminf_le_of_frequently_le' (.of_forall fun n ↦ ?_)
   refine ENNReal.tsum_le_of_sum_range_le fun m ↦ ?_
-  calc ∑ k ∈ Finset.range m, ediam (f '' slice f s (ε n) k) ^ (1 : ℝ)
+  calc
     _ ≤ ∑ k ∈ Finset.range m, eVariationOn f (slice f s (ε n) k) := by
-      gcongr with k
-      rw [ENNReal.rpow_one]
-      exact ediam_image_le_iff.mpr fun x hx y hy ↦ eVariationOn.edist_le f hx hy
+      gcongr
+      simp +contextual [ediam_image_le_iff, eVariationOn.edist_le]
     _ ≤ eVariationOn f s := sum_eVariationOn_slice_le f s htop (hε n).le m
 
-theorem hausdorffMeasure_eq_eVariationOn {α : Type*} [ConditionallyCompleteLinearOrder α]
-    [DenselyOrdered α] [TopologicalSpace α] [OrderTopology α] {f : α → E} {s : Set α}
-    (hs : s.OrdConnected) (hinj : InjOn f s) (hcont : ContinuousOn f s) :
+variable {α : Type*} [ConditionallyCompleteLinearOrder α] [DenselyOrdered α] [TopologicalSpace α]
+  [OrderTopology α] {f : α → E} {s : Set α}
+
+/-- For a continuous map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the variation of `f`
+on `s` as long as the curve does not "trace itself". This means the curve is allowed to cross itself
+at a null-measurable set, and `f` is allowed to stay at a point within an interval. -/
+theorem hausdorffMeasure_image_eq_eVariationOn (hs : s.OrdConnected) (hcont : ContinuousOn f s)
+    (hf : ∀ᵐ y ∂μH[1], (s ∩ f ⁻¹' {y}).OrdConnected) :
     μH[1] (f '' s) = eVariationOn f s := by
-  refine le_antisymm (hausdorffMeasure_le_eVariationOn f s) <| iSup_le fun ⟨n, u, hu, us⟩ ↦ ?_
+  refine le_antisymm (hausdorffMeasure_image_le_eVariationOn f s) <| iSup_le fun ⟨n, u, hu, us⟩ ↦ ?_
   have hIcc (i : ℕ) : Icc (u i) (u (i + 1)) ⊆ s := hs.out (us i) (us (i + 1))
   calc ∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i))
     _ ≤ ∑ i ∈ Finset.range n, μH[1] (f '' Icc (u i) (u (i + 1))) := by
@@ -117,11 +121,28 @@ theorem hausdorffMeasure_eq_eVariationOn {α : Type*} [ConditionallyCompleteLine
       refine (measure_biUnion_finset₀ (fun i hi j hj hij ↦ ?_) fun i _ ↦ ?_).symm
       · wlog h : i < j generalizing i j
         · exact (this j hj i hi hij.symm (hij.lt_or_gt.resolve_left h)).symm
-        rw [Function.onFun, AEDisjoint, ← hinj.image_inter (hIcc i) (hIcc j)]
-        refine (Subsingleton.image (fun p hp q hq ↦ ?_) f).measure_zero _
-        rw [le_antisymm (hp.1.2.trans (hu h)) hp.2.1, le_antisymm (hq.1.2.trans (hu h)) hq.2.1]
+        rw [Function.onFun, AEDisjoint]
+        refine measure_mono_null (t := {y | ¬(s ∩ f ⁻¹' {y}).OrdConnected} ∪ {f (u (i + 1))})
+          ?_ (measure_union_null (ae_iff.mp hf) (measure_singleton _))
+        rintro y ⟨⟨a, ha, rfl⟩, ⟨b, hb, hab⟩⟩
+        refine or_iff_not_imp_left.mpr fun hy ↦ ?_
+        exact ((not_not.mp hy).out ⟨hIcc i ha, rfl⟩ ⟨hIcc j hb, hab⟩
+          ⟨ha.2, (hu (Nat.succ_le_of_lt h)).trans hb.1⟩).2.symm
       · exact (isCompact_Icc.image_of_continuousOn (hcont.mono (hIcc i)))
           |>.isClosed.measurableSet.nullMeasurableSet
     _ ≤ μH[1] (f '' s) := measure_mono (iUnion₂_subset fun i _ ↦ image_mono (hIcc i))
+
+/-- For a continuous and injective map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the
+variation of `f`. -/
+theorem hausdorffMeasure_image_eq_eVariationOn_of_injOn (hs : s.OrdConnected)
+    (hcont : ContinuousOn f s) (hf : Set.InjOn f s) :
+    μH[1] (f '' s) = eVariationOn f s := by
+  refine hausdorffMeasure_image_eq_eVariationOn hs hcont <| .of_forall fun y ↦ ?_
+  by_cases h : ∃ x ∈ s, f x = y
+  · obtain ⟨x, hx, rfl⟩ := h
+    rw [← image_singleton, inter_comm, hf.preimage_image_inter (by simp [hx])]
+    exact ordConnected_singleton
+  · convert ordConnected_empty
+    grind
 
 end MeasureTheory.Measure

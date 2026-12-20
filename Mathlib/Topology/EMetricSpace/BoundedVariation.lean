@@ -155,6 +155,7 @@ theorem eVariationOn_eq_strictMonoOn (f : α → E) (s : Set α) :
     rintro ⟨n, u, u_mono, u_mem⟩
     apply sum_le_of_monotoneOn_Iic (by grind [MonotoneOn, StrictMonoOn]) (by grind)
 
+@[gcongr]
 theorem mono (f : α → E) {s t : Set α} (hst : t ⊆ s) : eVariationOn f t ≤ eVariationOn f s := by
   apply iSup_le _
   rintro ⟨n, ⟨u, hu, ut⟩⟩
@@ -419,6 +420,11 @@ theorem Icc_add_Ici (f : α → E) {s : Set α} {a b : α} (hab : a ≤ b) (hb :
   rw [← eVariationOn.union f (s := s ∩ Icc a b) (t := s ∩ Ici b)
     ⟨⟨hb, hab, le_rfl⟩, fun _ h ↦ h.2.2⟩ ⟨⟨hb, le_rfl⟩, fun _ h ↦ h.2⟩,
     ← inter_union_distrib_left, Icc_union_Ici_eq_Ici hab]
+
+theorem Iic_add_Ici (f : α → E) {s : Set α} {a : α} (ha : a ∈ s) :
+    eVariationOn f (s ∩ Iic a) + eVariationOn f (s ∩ Ici a) = eVariationOn f s := by
+  rw [← eVariationOn.union f (s := s ∩ Iic a) (t := s ∩ Ici a) ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩
+    ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩, ← inter_union_distrib_left, Iic_union_Ici, inter_univ]
 
 section SuccOrder
 
