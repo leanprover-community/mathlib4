@@ -550,24 +550,33 @@ end MapAddMonoidHom
 
 section LMap
 
-variable {R₂ R₃ S T U : Type*} [Semiring R] [Semiring R₂] [Semiring R₃]
-  [Semiring S] [Semiring T] [Semiring U] [Module R S] [Module R₂ T] [Module R₃ U]
+variable {R₂ R₃ M N P : Type*} [Semiring R] [Semiring R₂] [Semiring R₃]
+  [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module R₂ N] [Module R₃ P]
   {τ₁₂ : R →+* R₂} {τ₂₃ : R₂ →+* R₃} {τ₁₃ : R →+* R₃} [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
-  (f : S →ₛₗ[τ₁₂] T) (g : T →ₛₗ[τ₂₃] U)
+  (f : M →ₛₗ[τ₁₂] N) (g : N →ₛₗ[τ₂₃] P)
 
 /-- The semilinear map between multivariate formal power series obtained by applying a semilinear
-map `f : S →ₛₗ[τ] T` to each coefficient. -/
-def lmap : MvPowerSeries σ S →ₛₗ[τ₁₂] MvPowerSeries σ T where
-  toFun φ n := f <| coeff n φ
-  map_add' _ _ := ext fun _ => map_add f _ _
-  map_smul' r φ := ext fun n => f.map_smulₛₗ r (coeff n φ)
+map `f : M →ₛₗ[τ] N` to each coefficient. -/
+def lmap : MvPowerSeries σ M →ₛₗ[τ₁₂] MvPowerSeries σ N where
+  toFun φ n := f (φ n)
+  map_add' _ _ := funext fun _ => map_add f _ _
+  map_smul' r φ := funext fun n => f.map_smulₛₗ r (φ n)
+
+theorem lmap_apply (φ : MvPowerSeries σ M) (n : σ →₀ ℕ) : lmap f φ n = f (φ n) :=
+  rfl
 
 @[simp]
-theorem lmap_id : lmap (σ := σ) (LinearMap.id : S →ₗ[R] S) = LinearMap.id :=
+theorem lmap_id : lmap (σ := σ) (LinearMap.id : M →ₗ[R] M) = LinearMap.id :=
   rfl
 
 theorem lmap_comp : lmap (σ := σ) (g.comp f) = (lmap g).comp (lmap f) :=
   rfl
+
+@[simp]
+theorem lmap_lmap (p : MvPowerSeries σ M) : lmap g (lmap f p) = lmap (g.comp f) p :=
+  rfl
+
+variable {S T : Type*} [Semiring S] [Semiring T] [Module R S] [Module R₂ T] (f : S →ₛₗ[τ₁₂] T)
 
 @[simp]
 theorem coeff_lmap (n : σ →₀ ℕ) (φ : MvPowerSeries σ S) : coeff n (lmap f φ) = f (coeff n φ) :=
@@ -585,10 +594,6 @@ theorem lmap_monomial (n : σ →₀ ℕ) (a : S) : lmap f (monomial n a) = mono
 @[simp]
 theorem lmap_C (a : S) : lmap (σ := σ) f (C a) = C (f a) :=
   lmap_monomial _ _ _
-
-@[simp]
-theorem lmap_lmap (p : MvPowerSeries σ S) : lmap g (lmap f p) = lmap (g.comp f) p :=
-  rfl
 
 theorem toAddMonoidHom_lmap :
     (lmap (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=

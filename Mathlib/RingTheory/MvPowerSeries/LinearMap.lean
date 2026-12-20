@@ -10,14 +10,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Substitution
 /-!
 # Linear maps acting on families of multivariate power series
 
-For a family of power series whose coefficient vectors have finite support, a linear map
-between finitely supported functions acts coefficientwise on the family.
-
-## Main declarations
-
-* `MvPowerSeries.vecCoeff`: the finitely supported coefficient vector of a family.
-* `MvPowerSeries.mapVecCoeff`: the coefficientwise action of a linear map on a family.
-* `MvPowerSeries.subst_mapVecCoeff`: substitution commutes with this action.
+A family `v : ι → MvPowerSeries σ R` in which every monomial occurs in only finitely many `v i`
+is identified with `ofFamily v : MvPowerSeries σ (ι →₀ R)`, on which a linear map
+`L : (ι →₀ R) →ₗ[R] (τ →₀ R)` acts by `lmap L`.
 -/
 
 @[expose] public section
@@ -33,60 +28,83 @@ variable {ι τ σ υ R : Type*}
 section Semiring
 
 variable [Semiring R] (L : (ι →₀ R) →ₗ[R] (τ →₀ R)) {v : ι → MvPowerSeries σ R}
-  (hv : ∀ d, {i | coeff d (v i) ≠ 0}.Finite)
 
-variable (v) in
-/-- The finitely supported coefficient vector of `d` in the family `v`. -/
-def vecCoeff (d : σ →₀ ℕ) : ι →₀ R :=
-  Finsupp.ofSupportFinite (fun i ↦ coeff d (v i)) (hv d)
+/-- The family of components of a power series with coefficients in `ι →₀ R`. -/
+def toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) : MvPowerSeries σ R :=
+  lmap (FunLike.evalLinearMap R (ι →₀ R) i) F
 
 @[simp]
-theorem vecCoeff_apply (d : σ →₀ ℕ) (i : ι) : vecCoeff v hv d i = coeff d (v i) := rfl
+theorem coeff_toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) (d : σ →₀ ℕ) :
+    coeff d (F.toFamily i) = F d i := rfl
 
-variable (v) in
-/-- The family obtained by applying `L` to the coefficient vectors of `v`. -/
-def mapVecCoeff : τ → MvPowerSeries σ R := fun j d ↦ L (vecCoeff v hv d) j
+@[simp]
+theorem constantCoeff_toFamily (F : MvPowerSeries σ (ι →₀ R)) (i : ι) :
+    constantCoeff (F.toFamily i) = F 0 i := rfl
 
-theorem coeff_mapVecCoeff (j : τ) (d : σ →₀ ℕ) :
-    coeff d (mapVecCoeff L v hv j) = L (vecCoeff v hv d) j := rfl
+theorem finite_coeff_toFamily (F : MvPowerSeries σ (ι →₀ R)) (d : σ →₀ ℕ) :
+    {i | coeff d (F.toFamily i) ≠ 0}.Finite :=
+  (F d).hasFiniteSupport
 
-theorem constantCoeff_mapVecCoeff (hv0 : ∀ i, constantCoeff (v i) = 0) (j : τ) :
-    constantCoeff (mapVecCoeff L v hv j) = 0 := by
-  have h : vecCoeff v hv 0 = 0 := by
-    ext i
-    simpa using hv0 i
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_mapVecCoeff, h, map_zero, zero_apply]
+open Classical in
+/-- A family of power series as a power series with coefficients in `ι →₀ R` (junk value `0`
+where the coefficients are not finitely supported). -/
+def ofFamily (v : ι → MvPowerSeries σ R) : MvPowerSeries σ (ι →₀ R) :=
+  fun d ↦ if h : {i | coeff d (v i) ≠ 0}.Finite then Finsupp.ofSupportFinite
+    (fun i ↦ coeff d (v i)) h else 0
 
-theorem mapVecCoeff_eq_zero (h : ∀ i, v i = 0) (j : τ) : mapVecCoeff L v hv j = 0 := by
+theorem ofFamily_apply (hv : ∀ d, {i | coeff d (v i) ≠ 0}.Finite) (d : σ →₀ ℕ) (i : ι) :
+    ofFamily v d i = coeff d (v i) := by
+  simp only [ofFamily, dite_eq_left (hv d)]
+  rfl
+
+@[simp]
+theorem ofFamily_toFamily (F : MvPowerSeries σ (ι →₀ R)) : ofFamily F.toFamily = F :=
+  funext fun d ↦ Finsupp.ext fun i ↦ by simp [ofFamily_apply (finite_coeff_toFamily F)]
+
+theorem toFamily_ofFamily (hv : ∀ d, {i | coeff d (v i) ≠ 0}.Finite) :
+    (ofFamily v).toFamily = v := by
+  funext i
   ext d
-  have hd : vecCoeff v hv d = 0 := by
-    ext i
-    simp [h i]
-  rw [coeff_mapVecCoeff, hd, map_zero, zero_apply, coeff_zero]
+  simp [ofFamily_apply hv]
+
+theorem ofFamily_apply_eq_zero {d : σ →₀ ℕ} (h : ∀ i, coeff d (v i) = 0) : ofFamily v d = 0 := by
+  ext i
+  simp [ofFamily, h, Finsupp.ofSupportFinite_coe]
+
+@[simp]
+theorem ofFamily_zero : ofFamily (0 : ι → MvPowerSeries σ R) = 0 :=
+  funext fun _ ↦ ofFamily_apply_eq_zero fun _ ↦ by simp
+
+theorem constantCoeff_toFamily_lmap_ofFamily (hv0 : ∀ i, constantCoeff (v i) = 0) (j : τ) :
+    constantCoeff ((lmap L (ofFamily v)).toFamily j) = 0 := by
+  simp [lmap_apply, ofFamily_apply_eq_zero (d := 0) (by simpa using hv0)]
 
 variable {L} in
-theorem eq_zero_of_mapVecCoeff_eq_zero (hL : Injective L) (h : mapVecCoeff L v hv = 0) :
-    v = 0 := by
+theorem eq_zero_of_lmap_ofFamily_eq_zero (hv : ∀ d, {i | coeff d (v i) ≠ 0}.Finite)
+    (hL : Injective L) (h : lmap L (ofFamily v) = 0) : v = 0 := by
   ext i d
-  have hd : L (vecCoeff v hv d) = 0 := Finsupp.ext fun j ↦ congrArg (coeff d) (congrFun h j)
-  exact congr($((map_eq_zero_iff L hL).mp hd) i)
+  have hd : L (ofFamily v d) = 0 := congrFun h d
+  simpa [ofFamily_apply hv] using congr($((map_eq_zero_iff L hL).mp hd) i)
 
 end Semiring
 
 section CommRing
 
 variable [CommRing R] (L : (ι →₀ R) →ₗ[R] (τ →₀ R)) {v : ι → MvPowerSeries σ R}
-  (hv : ∀ d, {i | coeff d (v i) ≠ 0}.Finite)
 
-theorem HasSubst.mapVecCoeff (hv0 : ∀ i, constantCoeff (v i) = 0) :
-    HasSubst (mapVecCoeff L v hv) where
-  const_coeff j := by simp [constantCoeff_mapVecCoeff L hv hv0 j]
-  coeff_zero d := (L (vecCoeff v hv d)).hasFiniteSupport
+theorem HasSubst.toFamily {F : MvPowerSeries σ (ι →₀ R)} (hF : ∀ i, IsNilpotent (F 0 i)) :
+    HasSubst F.toFamily where
+  const_coeff := hF
+  coeff_zero := finite_coeff_toFamily F
 
-/-- Substitution commutes with the coefficientwise action of a linear map. -/
-theorem subst_mapVecCoeff (hv' : HasSubst v) {a : σ → MvPowerSeries υ R} (ha : HasSubst a) (j : τ) :
-    (mapVecCoeff L v hv'.coeff_zero j).subst a =
-      mapVecCoeff L (fun i ↦ (v i).subst a) (hv'.subst ha).coeff_zero j := by
+theorem HasSubst.toFamily_lmap_ofFamily (hv0 : ∀ i, constantCoeff (v i) = 0) :
+    HasSubst (lmap L (ofFamily v)).toFamily :=
+  .toFamily fun j ↦ by simp [lmap_apply, ofFamily_apply_eq_zero (d := 0) (by simpa using hv0)]
+
+theorem subst_toFamily_lmap_ofFamily (hv : HasSubst v) {a : σ → MvPowerSeries υ R}
+    (ha : HasSubst a) (j : τ) :
+    ((lmap L (ofFamily v)).toFamily j).subst a =
+      (lmap L (ofFamily fun i ↦ (v i).subst a)).toFamily j := by
   classical
   ext e
   let c : (σ →₀ ℕ) → R := fun d ↦ coeff e (d.prod fun s n ↦ a s ^ n)
@@ -99,12 +117,11 @@ theorem subst_mapVecCoeff (hv' : HasSubst v) {a : σ → MvPowerSeries υ R} (ha
     rw [coeff_subst ha]
     exact (finsum_eq_sum_of_support_subset _ <| Function.support_subset_iff'.mpr <| by
       simp +contextual [c]).trans (Finset.sum_congr rfl fun d _ ↦ mul_comm _ _)
-  have hW : vecCoeff (fun i ↦ (v i).subst a) (hv'.subst ha).coeff_zero e =
-      ∑ d ∈ hD.toFinset, c d • vecCoeff v hv'.coeff_zero d := by
+  have hW : ofFamily (fun i ↦ (v i).subst a) e = ∑ d ∈ hD.toFinset, c d • ofFamily v d := by
     ext i
-    simp [hsub]
-  rw [coeff_mapVecCoeff, hW, hsub]
-  simp [coeff_mapVecCoeff]
+    simp [ofFamily_apply hv.coeff_zero, ofFamily_apply (hv.subst ha).coeff_zero, hsub]
+  rw [coeff_toFamily, lmap_apply, hW, hsub]
+  simp [lmap_apply]
 
 end CommRing
 
