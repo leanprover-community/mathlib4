@@ -116,7 +116,7 @@ lemma Unitary.spectrum_subset_slitPlane_iff_norm_lt_two {u : A} (hu : u ∈ unit
     norm_sub_one_lt_two_iff hu]
 
 @[aesop safe apply (rule_sets := [CStarAlgebra])]
-lemma IsSelfAdjoint.cfc_arg (u : A) : IsSelfAdjoint (cfc (ofReal ∘ arg : ℂ → ℂ) u) := by
+lemma IsSelfAdjoint.cfc_arg (u : A) : IsSelfAdjoint (cfc (Complex.ofReal ∘ arg : ℂ → ℂ) u) := by
   simp [isSelfAdjoint_iff, ← cfc_star]
 
 /-- The selfadjoint element obtained by taking the argument (using the principal branch and the
