@@ -716,6 +716,9 @@ theorem isCoprime_of_isMaximal [I.IsMaximal] [J.IsMaximal] (ne : I ≠ J) : IsCo
   rw [isCoprime_iff_codisjoint, isMaximal_def] at *
   exact IsCoatom.codisjoint_of_ne ‹_› ‹_› ne
 
+theorem IsMaximal.isCoprime_iff_not_le (hI : I.IsMaximal) : IsCoprime I J ↔ ¬J ≤ I :=
+  isCoprime_iff_codisjoint.trans (isMaximal_def.mp hI).not_le_iff_codisjoint.symm
+
 theorem isCoprime_iff_add : IsCoprime I J ↔ I + J = 1 := by
   rw [isCoprime_iff_codisjoint, codisjoint_iff, add_eq_sup, one_eq_top]
 
