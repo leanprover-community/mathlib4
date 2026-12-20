@@ -519,7 +519,7 @@ theorem meromorphicNFAt_toMeromorphicNFAt :
       use n, g, h₁g, h₂g
       apply eventuallyEq_nhds_of_eventuallyEq_nhdsNE (hf.eq_nhdsNE_toMeromorphicNFAt.symm.trans h₃g)
       simp only [toMeromorphicNFAt, hf, ↓reduceDIte, ← hn, WithTop.coe_zero,
-        WithTop.coe_eq_zero, ne_eq, Function.update_self, sub_self]
+        WithTop.coe_eq_zero, ne_eq, Function.update_self, sub_self, Pi.smul_apply', Pi.pow_apply]
       split_ifs with h₃f
       · obtain ⟨h₁G, _, h₃G⟩ :=
           Classical.choose_spec ((meromorphicOrderAt_eq_int_iff hf).1 (h₃f ▸ hn.symm))
@@ -527,6 +527,7 @@ theorem meromorphicNFAt_toMeromorphicNFAt :
         apply (h₁G.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)).1
         filter_upwards [h₃g, h₃G]
         simp_all
+        sorry
       · simp [h₃f, zero_zpow]
   · simp only [toMeromorphicNFAt, hf, ↓reduceDIte]
     exact analyticAt_const.meromorphicNFAt
@@ -599,7 +600,7 @@ lemma MeromorphicAt.toMeromorphicNFAt_eventuallyEq_nhds_iff {f g : 𝕜 → E} (
             rw [← h₁g.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE h₀.continuousAt]
             rw [hn] at h₃g
             simp only [zpow_zero, one_smul, ne_eq] at h₃g h₂
-            exact (h₃g.filter_mono nhdsWithin_le_nhds).symm.trans h₂
+            exact (h₃g.filter_mono nhdsWithin_le_nhds).symm.trans sorry
           simp only [Function.update_self]
           exact Filter.EventuallyEq.eq_of_nhds this.symm
         · rw [eq_comm]

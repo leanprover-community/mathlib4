@@ -136,6 +136,15 @@ alias nhdsWithin_eq_iff_eventuallyEq := nhdsWithin_eq_iff_eventuallyEqSet
 theorem nhdsWithin_le_iff {s t : Set X} {x : X} : 𝓝[s] x ≤ 𝓝[t] x ↔ t ∈ 𝓝[s] x :=
   eventuallySubset_iff_inf_principal_le.symm.trans eventuallySubset_iff_mem_inf_principal
 
+theorem isOpen_setOfPred_eventually_nhdsWithin_apply {Y : Type*} [TopologicalSpace Y]
+    {f : X → Y} {p : Y → Prop} {s : Y → Set Y} (hfc : Continuous f)
+    (hs : ∀ y₁ y₂, 𝓝[s y₁] y₁ ≤ 𝓝[s y₂] y₁) :
+    IsOpen {x | ∀ᶠ y in 𝓝[s (f x)] (f x), p y} := by
+  refine isOpen_iff_mem_nhds.mpr fun x hx ↦ ?_
+  rw [mem_ofPred, ← eventually_nhds_nhdsWithin] at hx
+  filter_upwards [hfc.continuousAt.eventually hx] with z hz
+  exact hz.filter_mono <| hs _ _
+
 theorem preimage_nhdsWithin_coinduced' {g : X → β} {s : Set β} {t : Set X} {a : X} (h : a ∈ t)
     (hs : s ∈ @nhds β (.coinduced (fun x : t => g x) inferInstance) (g a)) :
     g ⁻¹' s ∈ 𝓝[t] a := by
@@ -301,6 +310,12 @@ theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
 
 @[simp]
 theorem pure_sup_nhdsNE (a : X) : pure a ⊔ 𝓝[≠] a = 𝓝 a := by rw [← sup_comm, nhdsNE_sup_pure]
+
+lemma eventuallyEqSet_insert_iff {s t : Set X} {x : X} :
+    insert x s =ᶠ[𝓝 x] insert x t ↔ s =ᶠ[𝓝[≠] x] t := by
+  simp only [eventuallyEqSet_iff, ← pure_sup_nhdsNE, eventually_sup, eventually_pure]
+  rw [and_iff_right (by simp)]
+  exact eventually_congr <| by simp +contextual [eventually_nhdsWithin_iff]
 
 lemma continuousAt_iff_punctured_nhds [TopologicalSpace β] {f : X → β} {a : X} :
     ContinuousAt f a ↔ Tendsto f (𝓝[≠] a) (𝓝 (f a)) := by

@@ -242,7 +242,7 @@ lemma inv {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) : MeromorphicAt f⁻¹ x
   gconvert hf using 1 with h ⟨n, g, hga, hg₀, hfg⟩
   · simp [h.fun_inv.congr_left, Pi.inv_def, Pi.zero_def]
   · refine ⟨-n, g⁻¹, hga.inv hg₀, by simpa, hfg.fun_inv.trans ?_⟩
-    simp [EventuallyEq, Algebra.smul_def, mul_comm]
+    simp [EventuallyEq, smul_inv₀]
 
 @[simp]
 lemma inv_iff {f : 𝕜 → 𝕜'} :
@@ -299,6 +299,34 @@ theorem eventually_analyticAt [CompleteSpace E] {f : 𝕜 → E}
     intro z hz
     simp [smul_smul, hz, sub_eq_zero]
 
+/-- If a function is both meromorphic and continuous at a point, then it is analytic there. -/
+protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x) (h' : ContinuousAt f x) :
+    AnalyticAt 𝕜 f x := by
+  rcases meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mp h with (hf₀ | ⟨n, g, hga, hg₀, hfg⟩)
+  · /- If the order is infinite, then `f` vanishes on a pointed neighborhood of `x`.
+    By continuity, it also vanishes at `x`.-/
+    rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hf₀
+    simp [analyticAt_congr hf₀, Pi.zero_def, analyticAt_const]
+  · /- If the order is finite, then the order has to be nonnegative, as otherwise the norm of `f`
+    would tend to infinity at `x`. Then the local expression of `f` coming from its meromorphicity
+    shows that it coincides with an analytic function close to `x`, except maybe at `x`. By
+    continuity of `f`, the two functions also coincide at `x`. -/
+    by_cases! hn : 0 ≤ n
+    · lift n to ℕ using hn
+      norm_cast at hfg
+      rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hfg
+      exact .congr (by fun_prop) hfg.symm
+    · have H₁ : Tendsto (fun y ↦ ‖y - x‖ ^ n * ‖g y‖) (𝓝[≠] x) (𝓝 (‖f x‖)) := by
+        simpa [norm_smul] using (h'.continuousWithinAt.tendsto.congr' hfg).norm
+      have H₂ : Tendsto (fun y ↦ ‖y - x‖ ^ n * ‖g y‖) (𝓝[≠] x) atTop :=
+        tendsto_zpow_nhdsGT_zero_atTop hn |>.comp (tendsto_norm_sub_self_nhdsNE x)
+          |>.atTop_mul_pos (by simpa) hga.continuousAt.continuousWithinAt.norm.tendsto
+      exact (H₁.not_tendsto (disjoint_nhds_atTop _) H₂).elim
+
+theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
+    AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
+  ⟨(·.continuousAt), hf.analyticAt⟩
+
 lemma iff_eventuallyEq_zpow_smul_analyticAt {f : 𝕜 → E} : MeromorphicAt f x ↔
     ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ ∀ᶠ z in 𝓝[≠] x, f z = (z - x) ^ n • g z := by
   refine ⟨fun ⟨n, hn⟩ ↦ ⟨-n, _, ⟨hn, eventually_nhdsWithin_iff.mpr ?_⟩⟩, ?_⟩
@@ -332,13 +360,11 @@ Iterated derivatives of meromorphic functions are meromorphic.
 -/
 @[fun_prop] theorem iterated_deriv [CompleteSpace E] {n : ℕ} {f : 𝕜 → E} {x : 𝕜}
     (h : MeromorphicAt f x) :
-    MeromorphicAt (_root_.deriv^[n] f) x := by
-  induction n with
-  | zero => exact h
-  | succ n IH => simpa only [Function.iterate_succ', Function.comp_apply] using IH.deriv
+    MeromorphicAt (deriv^[n] f) x :=
+  Function.Iterate.rec _ h (fun _ ↦ .deriv) _
 
 /-- If `f` is meromorphic at a point, then so is its logarithmic derivative. -/
-@[fun_prop] theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
+@[fun_prop] protected theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
     MeromorphicAt (logDeriv f) x := hf.deriv.div hf
 
 end MeromorphicAt
@@ -674,21 +700,29 @@ lemma congr (h_eq : Set.EqOn f g U) (hu : IsOpen U) : MeromorphicOn g U := by
   refine fun x hx ↦ (hf x hx).congr (EventuallyEq.filter_mono ?_ nhdsWithin_le_nhds)
   exact eventually_of_mem (hu.mem_nhds hx) h_eq
 
-theorem eventually_codiscreteWithin_analyticAt
-    [CompleteSpace E] (f : 𝕜 → E) (h : MeromorphicOn f U) :
+/-- If a function is meromorphic on a set `U`, then for each point in `U`, it is analytic at nearby
+points in `U`. When the target space is complete, this can be strengthened to analyticity at all
+nearby points, see `MeromorphicAt.eventually_analyticAt`. -/
+theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) :
+    ∀ᶠ y in 𝓝[U \ {x}] x, AnalyticAt 𝕜 f y := by
+  /- At neighboring points in `U`, the function `f` is both meromorphic (by meromorphicity on `U`)
+  and continuous (thanks to the formula for a meromorphic function around the point `x`), so it is
+  analytic. -/
+  have : ∀ᶠ y in 𝓝[U \ {x}] x, ContinuousAt f y := by
+    gconvert (h x hx).eventually_continuousAt
+    simp
+  filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
+  exact (h y h'y.1).analyticAt hy
+
+theorem eventually_codiscreteWithin_analyticAt (f : 𝕜 → E) (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
-  rw [eventually_iff, mem_codiscreteWithin]
-  intro x hx
-  rw [disjoint_principal_right]
-  apply Filter.mem_of_superset ((h x hx).eventually_analyticAt)
-  intro x hx
-  simp [hx]
+  rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
+  exact fun _ ↦ h.eventually_analyticAt
 
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : MeromorphicOn f U) :
+theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] (h : MeromorphicOn f U) :
     ({z | AnalyticAt 𝕜 f z}ᶜ ∩ U).Countable := by
   apply (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
     (isDiscrete_of_codiscreteWithin _)
@@ -828,8 +862,7 @@ theorem _root_.meromorphic_congr_codiscrete (h₁ : f =ᶠ[codiscrete 𝕜] g) :
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : Meromorphic f) :
+theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] (h : Meromorphic f) :
     {z | AnalyticAt 𝕜 f z}ᶜ.Countable := by
   simpa using (h.meromorphicOn (s := univ)).countable_compl_analyticAt_inter
 

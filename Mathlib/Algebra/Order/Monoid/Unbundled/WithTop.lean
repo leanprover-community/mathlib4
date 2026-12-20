@@ -270,6 +270,12 @@ instance addMonoid : AddMonoid (WithTop α) where
 
 @[simp, norm_cast] lemma coe_nsmul (a : α) (n : ℕ) : ↑(n • a) = n • (a : WithTop α) := rfl
 
+@[simp]
+lemma nsmul_top {n : ℕ} (hn : n ≠ 0) : n • (⊤ : WithTop α) = ⊤ := by
+  cases n with
+  | zero => contradiction
+  | succ n => rfl
+
 /-- Coercion from `α` to `WithTop α` as an `AddMonoidHom`. -/
 def addHom : α →+ WithTop α where
   toFun := WithTop.some

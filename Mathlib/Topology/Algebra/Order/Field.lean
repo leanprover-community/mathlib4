@@ -66,6 +66,11 @@ theorem tendsto_inv_nhdsGT_zero : Tendsto (fun x : 𝕜 => x⁻¹) (𝓝[>] (0 :
 theorem tendsto_inv_atTop_nhdsGT_zero : Tendsto (fun r : 𝕜 => r⁻¹) atTop (𝓝[>] (0 : 𝕜)) :=
   inv_atTop₀.le
 
+theorem tendsto_zpow_nhdsGT_zero_atTop {n : ℤ} (hn : n < 0) :
+    Tendsto (· ^ n) (𝓝[>] (0 : 𝕜)) atTop := by
+  simpa [comp_def] using (tendsto_zpow_atTop_atTop (α := 𝕜) (n := -n) (by simpa)).comp
+    tendsto_inv_nhdsGT_zero
+
 theorem tendsto_nhdsGT_zero_of_comp_inv_tendsto_atTop {f : 𝕜 → α}
     (h : Tendsto (fun x ↦ f x⁻¹) atTop l) :
     Tendsto f (𝓝[>] 0) l := by
