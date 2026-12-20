@@ -117,15 +117,15 @@ instance (n : σ) (i : α n) : Subsingleton (s.segment' n i ⊥) where
     rfl
 
 noncomputable instance (n : σ) (i : α n) (j : WithBot (α n)) :
-    Fintype (s.segment' n i j) := by
+    Finite (s.segment' n i j) := by
   obtain _ | j := j
   · let φ : s.segment' n i ⊥ → Fin 1 := fun _ => 0
-    apply Fintype.ofInjective φ
+    apply Finite.of_injective φ
     intro x₁ x₂ _
     apply Subsingleton.elim
   · let φ : s.segment n i j → s.segment' n i (WithBot.some j) := fun x =>
       ⟨WithBot.some x.1, by simpa using x.2.1, by simpa using x.2.2⟩
-    apply Fintype.ofSurjective φ
+    apply Finite.of_surjective φ
     rintro ⟨x, hx, hx'⟩
     obtain _ | x := x
     · change WithBot.some i ≤ ⊥ at hx
