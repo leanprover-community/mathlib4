@@ -207,6 +207,21 @@ instance IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus :
   QuasispectrumRestricts.isometric_cfc Complex.reCLM.toContinuousMap Complex.isometry_ofReal
     (.zero _) fun _ ↦ isSelfAdjoint_iff_isStarNormal_and_quasispectrumRestricts
 
+open NonUnitalIsometricContinuousFunctionalCalculus in
+theorem NonUnitalStarAlgHom.norm_apply_le_of_completeSpace {F E : Type*} [NonUnitalNormedRing E]
+    [StarRing E] [NormedStarGroup E] [NormedSpace ℂ E] [CompleteSpace E] [FunLike F E A]
+    [NonUnitalAlgHomClass F ℂ E A] [StarHomClass F E A] (φ : F) (a : E) : ‖φ a‖ ≤ ‖a‖ := by
+  -- The norm of `φ (star a * a)` is attained on its quasispectrum, which is contained in the
+  -- quasispectrum of `star a * a`.
+  have hc : IsStarNormal (φ (star a * a)) := ((IsSelfAdjoint.star_mul_self a).map φ).isStarNormal
+  obtain ⟨x, hx, hx'⟩ := (isGreatest_norm_quasispectrum (𝕜 := ℂ) _ hc).1
+  refine (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).mpr ?_
+  calc
+    _ ≤ ‖star a * a‖ := by
+      rw [← CStarRing.norm_star_mul_self, ← map_star, ← map_mul, ← hx']
+      exact quasispectrum.norm_le_norm_of_mem (NonUnitalAlgHom.quasispectrum_apply_subset φ _ hx)
+    _ ≤ ‖a‖ * ‖a‖ := by simpa using norm_mul_le (star a) a
+
 end NonUnital
 
 end Normal

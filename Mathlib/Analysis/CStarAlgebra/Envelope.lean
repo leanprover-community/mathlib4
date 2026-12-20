@@ -5,10 +5,10 @@ Authors: Wenrong Zou
 -/
 module
 
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Normed.Module.Completion
-public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 
 /-!
 # The enveloping C⋆-algebra of a Banach ⋆-algebra
@@ -41,27 +41,6 @@ that the universal property holds for C⋆-algebras in any universe.
 -/
 
 @[expose] public section
-
-namespace NonUnitalStarAlgHom
-
-variable {F A B : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedStarGroup A]
-  [NormedSpace ℂ A] [CompleteSpace A] [NonUnitalCStarAlgebra B] [FunLike F A B]
-  [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
-
-open NonUnitalIsometricContinuousFunctionalCalculus in
-theorem norm_apply_le_of_completeSpace (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
-  -- The norm of `φ (star a * a)` is attained on its quasispectrum, which is contained in the
-  -- quasispectrum of `star a * a`.
-  have hc : IsStarNormal (φ (star a * a)) := ((IsSelfAdjoint.star_mul_self a).map φ).isStarNormal
-  obtain ⟨x, hx, hx'⟩ := (isGreatest_norm_quasispectrum (𝕜 := ℂ) _ hc).1
-  refine (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).2 ?_
-  calc ‖φ a‖ * ‖φ a‖ = ‖φ (star a * a)‖ := by rw [map_mul, map_star, CStarRing.norm_star_mul_self]
-    _ = ‖x‖ := hx'.symm
-    _ ≤ ‖star a * a‖ :=
-      quasispectrum.norm_le_norm_of_mem (NonUnitalAlgHom.quasispectrum_apply_subset φ _ hx)
-    _ ≤ ‖a‖ * ‖a‖ := by simpa using norm_mul_le (star a) a
-
-end NonUnitalStarAlgHom
 
 /-! ### Algebraic structure on completions -/
 
@@ -117,7 +96,7 @@ theorem instContinuousMul : ContinuousMul (Completion α) where
     let m := (AddMonoidHom.mul : α →+ α →+ α).compr₂ toCompl
     have : Continuous fun p : α × α ↦ m p.1 p.2 := (continuous_coe α).comp continuous_mul
     have di : IsDenseInducing (toCompl : α → Completion α) := isDenseInducing_coe
-    exact (di.extend_Z_bilin di this :)
+    exact (di.extend_Z_bilin di this)
 
 attribute [local instance] instContinuousMul
 
@@ -337,10 +316,10 @@ theorem le_norm (p : CStarSeminorm A) (a : A) : p a ≤ ‖a‖ :=
 
 theorem bddAbove_range_toSeminorm :
     BddAbove (Set.range fun p : CStarSeminorm A ↦ p.toSeminorm) :=
-  ⟨normSeminorm ℂ A, Set.forall_mem_range.2 fun p ↦ Seminorm.le_def.2 p.le_norm⟩
+  ⟨normSeminorm ℂ A, Set.forall_mem_range.mpr fun p ↦ Seminorm.le_def.mpr p.le_norm⟩
 
 theorem le_iSup_apply (p : CStarSeminorm A) (a : A) : p a ≤ ⨆ q : CStarSeminorm A, q a :=
-  le_ciSup ⟨‖a‖, Set.forall_mem_range.2 fun q ↦ q.le_norm a⟩ p
+  le_ciSup ⟨‖a‖, Set.forall_mem_range.mpr fun q ↦ q.le_norm a⟩ p
 
 variable (A) in
 /-- The largest C⋆-seminorm on a Banach ⋆-algebra `A`. -/
@@ -372,7 +351,7 @@ theorem universal_apply (a : A) : universal A a = ⨆ p : CStarSeminorm A, p a :
   Seminorm.iSup_apply bddAbove_range_toSeminorm
 
 theorem le_universal (p : CStarSeminorm A) : p ≤ universal A :=
-  le_def.2 fun a ↦ (universal_apply a).symm ▸ le_iSup_apply p a
+  le_def.mpr fun a ↦ (universal_apply a).symm ▸ le_iSup_apply p a
 
 theorem universal_le_norm (a : A) : universal A a ≤ ‖a‖ :=
   (universal A).le_norm a
@@ -425,7 +404,7 @@ noncomputable def _root_.NonUnitalStarAlgHom.cstarSeminorm (φ : A →⋆ₙₐ[
   map_star_mul_self' a := by rw [map_mul, map_star, CStarRing.norm_star_mul_self]
 
 theorem norm_apply_le (φ : A →⋆ₙₐ[ℂ] B) (a : A) : ‖φ a‖ ≤ CStarSeminorm.universal A a :=
-  CStarSeminorm.le_def.1 (CStarSeminorm.le_universal φ.cstarSeminorm) a
+  CStarSeminorm.le_def.mp (CStarSeminorm.le_universal φ.cstarSeminorm) a
 
 theorem uniformContinuous_lift (φ : A →⋆ₙₐ[ℂ] B) :
     UniformContinuous fun x : CStarSeminorm.WithSeminorm (CStarSeminorm.universal A) ↦
