@@ -117,22 +117,6 @@ private theorem integral_Ioi_mul_exp_neg_mul (c : ℝ) {a t : ℝ} (ht : 0 ≤ t
   rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.2 ht) a]
   field_simp
 
-/-- For `0 < a` and every real `b`, `∫ u in Ioi a, b / (u² + b²) = arctan (b / a)`. -/
-private theorem integral_Ioi_div_sq_add_sq {a : ℝ} (ha : 0 < a) (b : ℝ) :
-    ∫ u in Ioi a, b / (u ^ 2 + b ^ 2) = arctan (b / a) := by
-  wlog hb : 0 ≤ b generalizing b
-  · simpa [neg_div, integral_neg] using this (-b) (by linarith)
-  have hderiv : ∀ u ∈ Ici a, HasDerivAt (fun u ↦ -arctan (b / u)) (b / (u ^ 2 + b ^ 2)) u := by
-    intro u (hu : a ≤ u)
-    have hu0 : u ≠ 0 := (ha.trans_le hu).ne'
-    refine (((hasDerivAt_inv hu0).const_mul b).arctan.neg).congr_deriv ?_
-    field_simp
-  have hlim : Tendsto (fun u ↦ -arctan (b / u)) atTop (𝓝 0) := by
-    simpa using ((continuous_arctan.tendsto 0).comp
-      (tendsto_const_nhds.div_atTop tendsto_id)).neg
-  rw [integral_Ioi_of_hasDerivAt_of_nonneg' hderiv (fun u _ ↦ by positivity) hlim]
-  ring
-
 /-- **The Laplace transform of `sin (b t) / t`.** For `0 ≤ a` and every real `b`,
 `∫ t in Ioi 0, sin (b t) / t · e^{-a t} = arctan (b / a)`. At `a = 0` both sides vanish, since
 `sin (b t) / t` is not integrable on `(0, ∞)` unless `b = 0`. -/
