@@ -13,9 +13,11 @@ public import Mathlib.CategoryTheory.Functor.Category
 For the most part, natural isomorphisms are just another sort of isomorphism.
 
 We provide some special support for extracting components:
+
 * if `α : F ≅ G`, then `α.app X : F.obj X ≅ G.obj X`,
 
 and building natural isomorphisms from components:
+
 * ```
   NatIso.ofComponents
     (app : ∀ X : C, F.obj X ≅ G.obj X)
@@ -111,7 +113,6 @@ In the future, we should consider a redesign that changes this simp normal form,
 but for now it breaks too many proofs.
 -/
 
-
 variable (α : F ≅ G)
 
 @[to_dual (attr := simp) cancel_natIso_inv_right]
@@ -194,6 +195,7 @@ theorem ofComponents.app (app' : ∀ X : C, F.obj X ≅ G.obj X) (naturality) (X
 -- Making this an instance would cause a typeclass inference loop with `isIso_app_of_isIso`.
 /-- A natural transformation is an isomorphism if all its components are isomorphisms.
 -/
+@[to_dual self]
 theorem isIso_of_isIso_app (α : F ⟶ G) [∀ X : C, IsIso (α.app X)] : IsIso α :=
   (ofComponents (fun X => asIso (α.app X)) (by simp)).isIso_hom
 

@@ -6,6 +6,7 @@ Authors: Reid Barton
 module
 
 public import Mathlib.Data.Set.Finite.Basic
+
 import Mathlib.Order.Interval.Set.Basic
 
 /-!
@@ -17,7 +18,6 @@ preorder is an infinite type.
 -/
 
 public section
-
 
 variable {α : Type*} [Preorder α]
 

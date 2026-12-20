@@ -56,6 +56,8 @@ elab "noncomm_ring_nf" : tactic => liftMetaTactic1 fun g => SymM.run do
   return ← g.replaceTargetEq r.expr proof
 
 open Lean.Parser.Tactic
+-- TODO: the example in the following docstring fails with only this file imported: it needs
+-- `Mathlib.GroupTheory.GroupAction.Ring` (for `IsScalarTower ℕ R R`). This should be looked at.
 /-- `noncomm_ring` simplifies expressions in not-necessarily-commutative rings in the main goal
 then tries closing it by "cheap" (reducible) `rfl`.
 This tactic supports the operators `+`, `*`, `-`, `^` and `•` (for scalar multiplication by
@@ -79,7 +81,7 @@ maximum recursion depth.
   used by `noncomm_ring` do not require a discharger.
 
 Example:
-```lean
+```code lean
 example {R : Type*} [Ring R] (a b c : R) : a * (b + c + c - b) = 2 * a * c := by
   noncomm_ring
 ```

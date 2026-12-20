@@ -47,6 +47,15 @@ theorem Subgroup.topologicalClosure_coe {s : Subgroup G} :
     (s.topologicalClosure : Set G) = _root_.closure s :=
   rfl
 
+/-- A subgroup of a topological group is dense if and only if its topological closure is the
+entire group. -/
+@[to_additive /-- An additive subgroup of a topological group is dense if and only if its
+topological closure is the entire group. -/]
+theorem Subgroup.dense_iff_topologicalClosure_eq_top {s : Subgroup G} :
+    Dense (s : Set G) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 @[to_additive]
 theorem Subgroup.le_topologicalClosure (s : Subgroup G) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -80,7 +89,7 @@ theorem Subgroup.is_normal_topologicalClosure {G : Type*} [TopologicalSpace G] [
     (Subgroup.topologicalClosure N).Normal where
   conj_mem n hn g := by
     apply map_mem_closure (IsTopologicalGroup.continuous_conj g) hn
-    exact fun m hm => Subgroup.Normal.conj_mem inferInstance m hm g
+    exact fun m hm => Subgroup.Normal.conj_mem m hm g
 
 @[to_additive]
 theorem mul_mem_connectedComponent_one {G : Type*} [TopologicalSpace G] [MulOneClass G]
@@ -122,13 +131,13 @@ instance Subgroup.isMulCommutative_topologicalClosure [T2Space G] (s : Subgroup 
 open scoped IsMulCommutative in
 /-- If a subgroup of a topological group is commutative, then so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive (attr := deprecated Subgroup.isMulCommutative_topologicalClosure
   +typeChanged (since := "2026-07-29"))
   /-- If a subgroup of an additive topological group is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/]
+See {library_note}`reducible non-instances`. -/]
 abbrev Subgroup.commGroupTopologicalClosure [T2Space G] (s : Subgroup G)
     (hs : ∀ x y : s, x * y = y * x) : CommGroup s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -159,8 +168,7 @@ theorem Subgroup.properlyDiscontinuousSMul_of_tendsto_cofinite (S : Subgroup G)
       have H : Set.Finite _ := hS ((hL.prod hK).image continuous_div').compl_mem_cocompact
       rw [preimage_compl, compl_compl] at H
       convert H
-      ext x
-      simp only [image_smul, mem_ofPred_eq, coe_subtype, mem_preimage, mem_image, Prod.exists]
+      simp only [image_smul, mem_eq_mem, coe_subtype, mem_preimage, mem_image, Prod.exists]
       exact Set.smul_inter_nonempty_iff' }
 
 /-- A subgroup `S` of a topological group `G` acts on `G` properly discontinuously on the right, if
@@ -187,7 +195,7 @@ theorem Subgroup.properlyDiscontinuousSMul_opposite_of_tendsto_cofinite (S : Sub
       apply Finite.of_preimage _ (equivOp S).surjective
       convert H using 1
       ext x
-      simp only [image_smul, mem_ofPred_eq, mem_preimage, mem_image, Prod.exists]
+      simp only [image_smul, mem_preimage, mem_image, Prod.exists]
       exact Set.op_smul_inter_nonempty_iff }
 
 end

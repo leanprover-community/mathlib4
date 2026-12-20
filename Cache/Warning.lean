@@ -7,15 +7,18 @@ module
 
 public import Cache.Query
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Read-time advisories
 
 Two stderr-only notices around a `cache get` read:
 
 * before reading: a security warning when the read is taken off the repo's
-  default trust boundary (a scope, a widened `--cache-from`, or a `--repo`
+  default trust boundary (a scope, a change to the trust order, or a `--repo`
   that diverges from the git remote), and
-* after reading: guidance for files no container served, keyed on the actual
+* after reading: guidance for files no location served, keyed on the actual
   misses — a naive fork read is pointed at `cache query` and the SHA-scoped
   workflow, every other read gets the generic divergence warning.
 -/
@@ -25,17 +28,17 @@ public section
 namespace Cache.Requests
 
 /--
-`true` iff the resolved scope (see `getRepoScope`) equals the checked-out HEAD.
+`true` iff the resolved scope (see `getRepoScope`) equals the Mathlib checkout's HEAD.
 
 A HEAD scope only serves artifacts built from the commit already checked out,
 and it is what an unscoped `cache get` reads anyway — the forks round defaults
-to the HEAD namespace (see `expandDownloadRounds`). So an explicit HEAD scope
+to the HEAD namespace (see `readLocationsFrom`). So an explicit HEAD scope
 (e.g. CI's `MATHLIB_CACHE_REPO_SCOPE`, set to the build SHA on every fork
 build) just pins the default behavior and warrants no warning.
 
 `false` when no scope is set or HEAD cannot be determined.
 -/
-def scopeIsHead : IO Bool := do
+def scopeIsHead : IO.CacheM Bool := do
   let some scope ← getRepoScope | return false
   let head ← try getGitCommitHash catch _ => return false
   return head == scope
@@ -44,12 +47,13 @@ def scopeIsHead : IO Bool := do
 Condition to determine if a non-default scope warning should be printed.
 
 Returns `true` if any of these hold:
-0. `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
+
+* (0) `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
    fork commits and trusts whoever built each of them
-1. `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
+* (1) `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
    and differs from the checked-out HEAD (see `scopeIsHead`)
-2. `--cache-from` was passed and widens the lookup chain beyond `defaultContainersForRepo` for the resolved repo
-3. `--repo` was passed and does not match the git remote (`detectedRepo?`)
+* (2) `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
+* (3) `--repo` was passed and does not match the git remote (`detectedRepo?`)
 
 `detectedRepo?` is the repo reported by the git remote (from `resolveRepo`,
 probed once per command); it is `none` if it could not be determined.
@@ -59,7 +63,7 @@ Otherwise returns `false` (default lookup chain, no warning needed).
 def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
     (cliCacheFromOverride? : Option (List Container)) (resolvedRepo : String)
     (unsafeWindow? : Option Nat := none) :
-    IO Bool := do
+    IO.CacheM Bool := do
   -- Condition 0: `--unsafe` (with its SHA window) — the most permissive read.
   if unsafeWindow?.isSome then return true
 
@@ -68,11 +72,11 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
   if (← getRepoScope).isSome then
     unless (← scopeIsHead) do return true
 
-  -- Condition 2: --cache-from CLI override widens the lookup chain
+  -- Condition 2: A prefix can drop fallbacks without skipping a higher-priority container.
   match cliCacheFromOverride? with
   | some cliOverride =>
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    unless cliOverride == defaultContainers do
+    unless cliOverride.isPrefixOf defaultContainers do
       return true
   | none => pure ()
 
@@ -92,9 +96,10 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
 Print a prominent security warning to stderr when reading at a non-default scope.
 
 The warning includes:
-- A clear statement that the user is trusting artifacts at a non-default scope
-- The scope details (container, repo, SHA as applicable)
-- Why the warning is being issued (which condition triggered it)
+
+* A clear statement that the user is trusting artifacts at a non-default scope
+* The scope details (container, repo, SHA as applicable)
+* Why the warning is being issued (which condition triggered it)
 -/
 def printNonDefaultScopeWarning (repo : String) (triggerReason : String) : IO Unit := do
   let lines : List String := [
@@ -120,7 +125,7 @@ Returns a human-readable string describing which condition triggered the warning
 def getNonDefaultScopeReason (repoExplicit? detectedRepo? : Option String)
     (cliCacheFromOverride? : Option (List Container)) (resolvedRepo : String)
     (unsafeWindow? : Option Nat := none) :
-    IO String := do
+    IO.CacheM String := do
   -- Check conditions in order; return the first that matches.
 
   -- Condition 0: `--unsafe` walks up to `window` fork commits, trusting each.
@@ -140,7 +145,7 @@ def getNonDefaultScopeReason (repoExplicit? detectedRepo? : Option String)
   -- Condition 2: --cache-from override
   if let some cliOverride := cliCacheFromOverride? then
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    if cliOverride != defaultContainers then
+    if !cliOverride.isPrefixOf defaultContainers then
       let overrideStr := ", ".intercalate (cliOverride.map Container.name)
       return s!"--cache-from={overrideStr} (explicit container override)"
 
@@ -162,7 +167,7 @@ never prompts, so it stays safe to run in CI.
 def warnIfNonDefaultScope (repoExplicit? detectedRepo? : Option String)
     (cliCacheFromOverride? : Option (List Container)) (resolvedRepo : String)
     (unsafeWindow? : Option Nat := none) :
-    IO Unit := do
+    IO.CacheM Unit := do
   if (← shouldWarnNonDefaultScope repoExplicit? detectedRepo? cliCacheFromOverride? resolvedRepo
         unsafeWindow?)
     then
@@ -176,7 +181,8 @@ published fork cache: a previous CI build of this fork may hold the missing
 files, so the message points at `cache query` and the SHA-scoped workflow.
 Selected by `forkHintSHA?`.
 -/
-def missingFilesForkLines (repo sha : String) (missing : Nat) : List String := [
+def missingFilesForkLines (repo sha : String) (missing : Nat)
+    (repoExplicit? : Option String := none) : List String := [
   "",
   s!"NOTE: {missing} file(s) were not found in any cache for fork {repo}.",
   s!"CI has not published a fork cache for HEAD ({sha}) — most likely it",
@@ -184,10 +190,10 @@ def missingFilesForkLines (repo sha : String) (missing : Nat) : List String := [
   "by `lake build`.",
   "",
   "To reuse a previous CI build from this fork instead, find a cached commit:",
-  "    lake exe cache query",
+  s!"    lake exe cache query{repoFlag repoExplicit?}",
   "",
   "then re-run with:",
-  "    lake exe cache get --scope=<that-sha>",
+  s!"    lake exe cache get{repoFlag repoExplicit?} --scope=<that-sha>",
   "",
   "Important: using another commit's scope means trusting the artifacts",
   "produced at that commit. `cache get` will print a security notice",
@@ -217,17 +223,18 @@ generic divergence warning applies.
 
 The fork hint fires only for a naive `cache get` on a fork checkout whose
 HEAD has no published fork cache:
-- not in `--unsafe` mode (that read already walked fork scopes and reported
+
+* not in `--unsafe` mode (that read already walked fork scopes and reported
   what they served)
-- no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
+* no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
   a scope and the non-default-scope warning did the talking)
-- no `--cache-from` override (the user has taken explicit responsibility for
+* no `--cache-from` override (the user has taken explicit responsibility for
   the lookup chain)
-- the repo is a fork, not a first-party repo: the canonical repos don't build
+* the repo is a fork, not the canonical repo: the canonical repo doesn't build
   into the per-commit `forks` namespace this hint points at
-- HEAD is not an ancestor of `master`: misses there are master-container lag
+* HEAD is not an ancestor of `master`: misses there are master-container lag
   (CI still building master), which no fork scope can serve
-- the fork marker for HEAD is absent; when it is present the HEAD scope was
+* the fork marker for HEAD is absent; when it is present the HEAD scope was
   already read and came up short anyway, so pointing back at it would not help
 
 Guards are ordered cheapest first; the marker probe (one HTTPS round-trip)
@@ -235,7 +242,7 @@ runs only when every local check passes.
 
 `repo` is the already-resolved repo (see `resolveRepo`).
 -/
-def forkHintSHA? (repo : String) (unsafeMode : Bool) : IO (Option String) := do
+def forkHintSHA? (repo : String) (unsafeMode : Bool) : IO.CacheM (Option String) := do
   if unsafeMode then return none
   if (← getRepoScope).isSome then return none
   if (← cacheFromOverride.get).isSome then return none
@@ -255,11 +262,11 @@ even though no fork cache exists for its commits — its absence has no
 consequence. When files are missing, reads that `forkHintSHA?` accepts get
 the fork-workflow hint; every other read gets the generic divergence warning.
 -/
-def warnIfMissingFiles (repo : String) (missing : Nat) (unsafeMode : Bool := false) :
-    IO Unit := do
+def warnIfMissingFiles (repo : String) (missing : Nat) (unsafeMode : Bool := false)
+    (repoExplicit? : Option String := none) : IO.CacheM Unit := do
   if missing == 0 then return
   let lines ← match ← forkHintSHA? repo unsafeMode with
-    | some sha => pure (missingFilesForkLines repo sha missing)
+    | some sha => pure (missingFilesForkLines repo sha missing repoExplicit?)
     | none => pure (missingFilesGenericLines missing)
   for line in lines do
     IO.eprintln line

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.End
+
 import Mathlib.Data.Set.Function
 
 /-!
@@ -24,7 +25,6 @@ the algebra and non-algebra parts).
 -/
 
 public section
-
 
 universe u v
 

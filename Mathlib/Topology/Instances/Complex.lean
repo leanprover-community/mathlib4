@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.FieldTheory.IntermediateField.Basic
+
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Topology.Algebra.UniformRing
@@ -16,7 +17,6 @@ import Mathlib.Topology.Algebra.UniformRing
 -/
 
 public section
-
 
 section ComplexSubfield
 

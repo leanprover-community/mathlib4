@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Ring.Int.Defs
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.Data.Nat.PSub
 public import Mathlib.Data.Nat.Size
 public import Mathlib.Data.Num.Bitwise
+
+import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Nat.Cast.Order.Basic
+
 import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `bitwise`
 
 /-!
@@ -323,7 +325,7 @@ lemma toNat_injective : Function.Injective (castNum : Num → ℕ) :=
 theorem to_nat_inj {m n : Num} : (m : ℕ) = n ↔ m = n := toNat_injective.eq_iff
 
 /-- This tactic tries to turn an (in)equality about `Num`s to one about `Nat`s by rewriting.
-```lean
+```code lean
 example (n : Num) (m : Num) : n ≤ n + m := by
   transfer_rw
   exact Nat.le_add_right _ _
@@ -336,7 +338,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `Num`s by transferring them to the `Nat` world and
 then trying to call `grind`.
-```lean
+```code lean
 example (n : Num) (m : Num) : n ≤ n + m := by transfer
 ```
 -/
@@ -500,7 +502,7 @@ theorem natSize_to_nat (n) : natSize n = Nat.size n := by rw [← size_eq_natSiz
 theorem natSize_pos (n) : 0 < natSize n := by cases n <;> apply Nat.succ_pos
 
 /-- This tactic tries to turn an (in)equality about `PosNum`s to one about `Nat`s by rewriting.
-```lean
+```code lean
 example (n : PosNum) (m : PosNum) : n ≤ n + m := by
   transfer_rw
   exact Nat.le_add_right _ _
@@ -513,7 +515,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `PosNum`s by transferring them to the `Nat` world
 and then trying to call `grind`.
-```lean
+```code lean
 example (n : PosNum) (m : PosNum) : n ≤ n + m := by transfer
 ```
 -/
@@ -763,13 +765,13 @@ theorem castNum_eq_bitwise {f : Num → Num → Num} {g : Bool → Bool → Bool
       cases b <;> simp
     induction m generalizing n with | one => ?_ | bit1 m IH => ?_ | bit0 m IH => ?_ <;>
     obtain - | n | n := n
-    any_goals simp only [show one = 1 from rfl, show pos 1 = 1 from rfl,
+    all_goals simp only [show one = 1 from rfl, show pos 1 = 1 from rfl,
       show PosNum.bit0 = PosNum.bit false from rfl, show PosNum.bit1 = PosNum.bit true from rfl,
       show ((1 : Num) : ℕ) = Nat.bit true 0 from rfl]
     all_goals
       repeat rw [this']
       rw [Nat.bitwise_bit gff]
-    any_goals rw [Nat.bitwise_zero, p11]; cases g true true <;> rfl
+    · rw [Nat.bitwise_zero, p11]; cases g true true <;> rfl
     any_goals rw [Nat.bitwise_zero_left, ← Bool.cond_eq_ite, this, ← bit_to_nat, p1b]
     any_goals rw [Nat.bitwise_zero_right, ← Bool.cond_eq_ite, this, ← bit_to_nat, pb1]
     all_goals

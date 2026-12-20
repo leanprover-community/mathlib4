@@ -5,9 +5,10 @@ Authors: Pierre-Alexandre Bazin
 -/
 module
 
-import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.Ideal.Operations
+
+import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # An additional lemma about coprime ideals
@@ -17,7 +18,6 @@ It is on a separate file due to import requirements.
 -/
 
 public section
-
 
 namespace Ideal
 
