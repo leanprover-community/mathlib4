@@ -207,7 +207,7 @@ lemma top_mem_range (A₀ : Subobject X) {J : Type w} [LinearOrder J] [WellFound
 lemma exists_ordinal (A₀ : Subobject X) :
     ∃ (o : Ordinal.{w}) (j : o.ToType), supTransfiniteIterate (largerSubobject hG) j A₀ = ⊤ := by
   let κ := Order.succ (Cardinal.mk (Shrink.{w} (Subobject X)))
-  exact ⟨κ.ord, top_mem_range hG A₀ (lt_of_lt_of_le (Order.lt_succ _) (by simp [κ]))⟩
+  exact ⟨κ.ord, top_mem_range hG A₀ ((Order.lt_succ _).trans_eq (by simp [κ]))⟩
 
 section
 
