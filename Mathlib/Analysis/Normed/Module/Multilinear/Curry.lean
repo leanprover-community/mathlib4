@@ -51,7 +51,7 @@ We use the following type variables in this file:
 * `G`, `G'` : seminormed vector spaces over `𝕜`.
 -/
 
-universe u v v' wE wE₁ wE' wEi wG wG'
+universe u v v' wE wEi wG wG'
 
 variable {𝕜 : Type u} {ι : Type v} {ι' : Type v'} {n : ℕ} {E : ι → Type wE}
   {Ei : Fin n.succ → Type wEi} {G : Type wG} {G' : Type wG'} [Fintype ι]
