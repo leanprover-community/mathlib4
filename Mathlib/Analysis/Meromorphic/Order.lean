@@ -422,9 +422,10 @@ We establish additivity of the order under multiplication and taking powers.
 -/
 
 /-- The order of a function `f` equals the order of `-f`. -/
-@[to_fun meromorphicOrderAt_fun_neg]
+@[to_fun (attr := simp) meromorphicOrderAt_fun_neg, simp]
 theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
-    meromorphicOrderAt f x = meromorphicOrderAt (-f) x := by
+    meromorphicOrderAt (-f) x = meromorphicOrderAt f x := by
+  symm
   by_cases h₁ : ¬MeromorphicAt f x
   · aesop
   rw [not_not] at h₁
