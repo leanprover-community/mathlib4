@@ -42,9 +42,6 @@ is the normal closure of a finite set. -/]
 def Subgroup.IsFinitelyNormallyGenerated (N : Subgroup G) : Prop :=
   ∃ S : Set G, S.Finite ∧ Subgroup.normalClosure S = N
 
-@[deprecated (since := "2026-06-25")]
-alias Subgroup.IsNormalClosureFG := Subgroup.IsFinitelyNormallyGenerated
-
 namespace Subgroup.IsFinitelyNormallyGenerated
 
 /-- Being the normal closure of a finite set is invariant under surjective homomorphism. -/

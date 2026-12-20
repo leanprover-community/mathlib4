@@ -49,8 +49,6 @@ instance instZero : Zero (OuterMeasure α) :=
 
 instance : IsZeroApply (OuterMeasure α) where
 
-@[deprecated (since := "2026-06-23")] alias coe_zero := FunLike.coe_zero
-
 instance instInhabited : Inhabited (OuterMeasure α) :=
   ⟨0⟩
 
@@ -66,10 +64,6 @@ instance instAdd : Add (OuterMeasure α) :=
           _ = _ := tsum_add.symm }⟩
 
 instance : IsAddApply (OuterMeasure α) where
-
-@[deprecated (since := "2026-06-23")] alias coe_add := FunLike.coe_add
-
-@[deprecated (since := "2026-06-23")] protected alias add_apply := add_apply
 
 section SMul
 
@@ -89,10 +83,6 @@ instance instSMul : SMul R (OuterMeasure α) :=
 
 instance : IsSMulApply R (OuterMeasure α) where
 
-@[deprecated (since := "2026-06-23")] alias coe_smul := FunLike.coe_smul
-
-@[deprecated (since := "2026-06-23")] protected alias smul_apply := smul_apply
-
 instance instSMulCommClass [SMulCommClass R R' ℝ≥0∞] : SMulCommClass R R' (OuterMeasure α) :=
   FunLike.smulCommClass
 
@@ -108,10 +98,6 @@ instance instMulAction {R : Type*} [Monoid R] [MulAction R ℝ≥0∞] [IsScalar
     MulAction R (OuterMeasure α) := fast_instance% FunLike.mulAction
 
 instance addCommMonoid : AddCommMonoid (OuterMeasure α) := fast_instance% FunLike.addCommMonoid
-
-@[deprecated (since := "2026-06-23")] alias coeFnAddMonoidHom := FunLike.coeAddMonoidHom
-
-@[deprecated (since := "2026-06-23")] alias coeFnAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
 
 instance instDistribMulAction {R : Type*} [Monoid R] [DistribMulAction R ℝ≥0∞]
     [IsScalarTower R ℝ≥0∞ ℝ≥0∞] :

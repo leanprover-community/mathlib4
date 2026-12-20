@@ -148,10 +148,6 @@ instance instZero : Zero (Seminorm 𝕜 E) :=
 
 instance : IsZeroApply (Seminorm 𝕜 E) where
 
-@[deprecated (since := "2026-06-22")] alias coe_zero := FunLike.coe_zero
-
-@[deprecated (since := "2026-06-22")] protected alias zero_apply := zero_apply
-
 instance : Inhabited (Seminorm 𝕜 E) :=
   ⟨0⟩
 
@@ -172,10 +168,6 @@ instance [SMul R ℝ] [SMul R ℝ≥0] [IsScalarTower R ℝ≥0 ℝ] [SMul R' �
     [IsScalarTower R' ℝ≥0 ℝ] [SMul R R'] [IsScalarTower R R' ℝ] :
     IsScalarTower R R' (Seminorm 𝕜 E) := FunLike.isScalarTower
 
-@[deprecated (since := "2026-06-22")] alias coe_smul := FunLike.coe_smul
-
-@[deprecated (since := "2026-06-22")] protected alias smul_apply := smul_apply
-
 instance instAdd : Add (Seminorm 𝕜 E) where
   add p q :=
     { p.toAddGroupSeminorm + q.toAddGroupSeminorm with
@@ -183,10 +175,6 @@ instance instAdd : Add (Seminorm 𝕜 E) where
       smul' := fun a x => by simp only [map_smul_eq_mul, map_smul_eq_mul, mul_add] }
 
 instance : IsAddApply (Seminorm 𝕜 E) where
-
-@[deprecated (since := "2026-06-22")] alias coe_add := FunLike.coe_add
-
-@[deprecated (since := "2026-06-22")] protected alias add_apply := add_apply
 
 instance instAddMonoid : AddMonoid (Seminorm 𝕜 E) := fast_instance% FunLike.addMonoid
 
@@ -200,17 +188,6 @@ instance instIsOrderedCancelAddMonoid : IsOrderedCancelAddMonoid (Seminorm 𝕜 
 
 instance instMulAction [Monoid R] [MulAction R ℝ] [SMul R ℝ≥0] [IsScalarTower R ℝ≥0 ℝ] :
     MulAction R (Seminorm 𝕜 E) := fast_instance% FunLike.mulAction
-
-variable (𝕜 E)
-
-@[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom := FunLike.coeAddMonoidHom
-
-@[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
-
-@[deprecated (since := "2026-06-22")] alias coeFnAddMonoidHom_injective :=
-  FunLike.coeAddMonoidHom_injective
-
-variable {𝕜 E}
 
 instance instDistribMulAction [Monoid R] [DistribMulAction R ℝ] [SMul R ℝ≥0]
     [IsScalarTower R ℝ≥0 ℝ] : DistribMulAction R (Seminorm 𝕜 E) := fast_instance%

@@ -195,17 +195,11 @@ theorem stdIsLinearOrder_iff {α : Type*} [LE α] :
 
 section
 
-/-- `Std.Symm` as a definition, suitable for use in proofs. -/
-@[deprecated Std.Symm (since := "2026-06-10")]
-def Symmetric := ∀ ⦃x y⦄, x ≺ y → y ≺ x
-
 theorem Equivalence.stdRefl (h : Equivalence r) : Std.Refl r where
   refl := h.refl
 
 theorem Equivalence.stdSymm (h : Equivalence r) : Std.Symm r where
   symm _ _ := h.symm
-
-@[deprecated (since := "2026-06-10")] alias Equivalence.symmetric := Equivalence.stdSymm
 
 theorem Equivalence.isTrans (h : Equivalence r) : IsTrans α r :=
   ⟨fun _ _ _ ↦ h.trans⟩

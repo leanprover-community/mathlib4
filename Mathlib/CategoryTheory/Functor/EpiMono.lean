@@ -118,27 +118,6 @@ theorem ReflectsMonomorphisms.iso_iff {F G : C ⥤ D} (α : F ≅ G) :
     ReflectsMonomorphisms F ↔ ReflectsMonomorphisms G :=
   ⟨fun _ => of_iso α, fun _ => of_iso α.symm⟩
 
-@[deprecated (since := "2026-06-25")]
-alias preservesMonomorphisms.of_natTrans := PreservesMonomorphisms.of_natTrans
-@[deprecated (since := "2026-06-25")]
-alias preservesMonomorphisms.of_iso := PreservesMonomorphisms.of_iso
-@[deprecated (since := "2026-06-25")]
-alias preservesMonomorphisms.iso_iff := PreservesMonomorphisms.iso_iff
-@[deprecated (since := "2026-06-25")]
-alias reflectsMonomorphisms.of_iso := ReflectsMonomorphisms.of_iso
-@[deprecated (since := "2026-06-25")]
-alias reflectsMonomorphisms.iso_iff := ReflectsMonomorphisms.iso_iff
-@[deprecated (since := "2026-06-25")]
-alias preservesEpimorphisms.of_natTrans := PreservesEpimorphisms.of_natTrans
-@[deprecated (since := "2026-06-25")]
-alias preservesEpimorphisms.of_iso := PreservesEpimorphisms.of_iso
-@[deprecated (since := "2026-06-25")]
-alias preservesEpimorphisms.iso_iff := PreservesEpimorphisms.iso_iff
-@[deprecated (since := "2026-06-25")]
-alias reflectsEpimorphisms.of_iso := ReflectsEpimorphisms.of_iso
-@[deprecated (since := "2026-06-25")]
-alias reflectsEpimorphisms.iso_iff := ReflectsEpimorphisms.iso_iff
-
 @[to_dual]
 theorem preservesEpimorphisms_of_adjunction {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) :
     PreservesEpimorphisms F where
@@ -168,11 +147,6 @@ instance {F G : C ⥤ D} (f : F ⟶ G) [IsSplitEpi f] (X : C) : IsSplitEpi (f.ap
 lemma PreservesEpimorphisms.ofRetract {F G : C ⥤ D} (r : Retract G F) [F.PreservesEpimorphisms] :
     G.PreservesEpimorphisms where
   preserves := (PreservesEpimorphisms.of_natTrans r.r).preserves
-
-@[deprecated (since := "2026-06-25")]
-alias preservesEpimorphisms.ofRetract := PreservesEpimorphisms.ofRetract
-@[deprecated (since := "2026-06-25")]
-alias preservesMonomorphisms.ofRetract := PreservesMonomorphisms.ofRetract
 
 section
 

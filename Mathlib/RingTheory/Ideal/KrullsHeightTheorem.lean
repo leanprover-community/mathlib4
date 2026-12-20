@@ -252,10 +252,6 @@ lemma Ideal.height_le_ncard_of_mem_minimalPrimes_span {p : Ideal R} {s : Set R}
   rw [s.ncard_eq_toFinset_card hs]
   exact Ideal.height_le_card_of_mem_minimalPrimes_span_finset (by simpa)
 
-@[deprecated (since := "2026-06-29")]
-alias Ideal.height_le_card_of_mem_minimalPrimes_span :=
-  Ideal.height_le_ncard_of_mem_minimalPrimes_span
-
 lemma Ideal.height_span_le_ncard_of_span_ne_top {s : Set R} (hs : s.Finite)
     (ht : Ideal.span s ≠ ⊤) : (Ideal.span s).height ≤ s.ncard := by
   obtain ⟨p, hp⟩ := Ideal.nonempty_minimalPrimes ht

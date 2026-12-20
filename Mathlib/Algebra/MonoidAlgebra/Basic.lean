@@ -278,9 +278,6 @@ theorem lift_mapRingHom_algebraMap [CommSemiring S] [Algebra S A]
   | zero => simp
   | single_add a b f _ _ ih => simp [ih]
 
-@[deprecated (since := "2026-06-18")]
-alias lift_mapRangeRingHom_algebraMap := lift_mapRingHom_algebraMap
-
 variable (R A) in
 /-- If `f : M → N` is a monoid homomorphism, then `MonoidAlgebra.mapDomain f` is an algebra
 homomorphism between their monoid algebras. -/
@@ -311,8 +308,6 @@ def domCongr (e : M ≃* N) : A[M] ≃ₐ[R] A[N] :=
 @[to_additive (attr := simp)]
 lemma coeff_domCongr (e : M ≃* N) (f : A[M]) (n : N) :
     (domCongr R A e f).coeff n = f.coeff (e.symm n) := by simp [domCongr]
-
-@[deprecated (since := "2026-06-18")] alias domCongr_apply := coeff_domCongr
 
 @[to_additive]
 theorem domCongr_toAlgHom (e : M ≃* N) : (domCongr R A e).toAlgHom = mapDomainAlgHom R A e := rfl
@@ -387,9 +382,6 @@ lemma mapDomainRingHom_comp_algebraMap (f : M →* N) :
 lemma mapRingHom_comp_algebraMap (f : R →+* S) :
     (mapRingHom (M := M) f).comp (algebraMap _ _) = (algebraMap _ _).comp f := by ext; simp
 
-@[deprecated (since := "2026-06-18")]
-alias mapRangeRingHom_comp_algebraMap := mapRingHom_comp_algebraMap
-
 variable (M) in
 /-- The algebra homomorphism of monoid algebras induced by a homomorphism of the base algebras. -/
 @[to_additive (dont_translate := R)
@@ -399,21 +391,14 @@ noncomputable def mapAlgHom (f : A →ₐ[R] B) : A[M] →ₐ[R] B[M] where
   __ := mapRingHom M f
   commutes' := by simp
 
-@[deprecated (since := "2026-06-18")] alias mapRangeAlgHom := mapAlgHom
-
 variable (M) in
 @[to_additive (attr := simp)]
 lemma toRingHom_mapAlgHom (f : A →ₐ[R] B) :
     mapAlgHom M f = mapRingHom M f.toRingHom := rfl
 
-@[deprecated (since := "2026-06-18")] alias toRingHom_mapRangeAlgHom := toRingHom_mapAlgHom
-
 @[to_additive (attr := simp)]
 lemma coeff_mapAlgHom (f : A →ₐ[R] B) (x : A[M]) (m : M) :
     (mapAlgHom M f x).coeff m = f (x.coeff m) := by simp [mapAlgHom]
-
-@[deprecated (since := "2026-06-18")] alias mapAlgHom_apply := coeff_mapAlgHom
-@[deprecated (since := "2026-06-18")] alias mapRangeAlgHom_apply := coeff_mapAlgHom
 
 @[to_additive (attr := simp)]
 lemma mapAlgHom_single (f : A →ₐ[R] B) (m : M) (a : A) :
@@ -427,8 +412,6 @@ lemma mapAlgHom_id : mapAlgHom M (.id R A) = .id R A[M] := by ext <;> simp
 lemma mapRangeAlgHom_comp (f : A →ₐ[R] B) (g : B →ₐ[R] C) :
     mapAlgHom M (g.comp f) = (mapAlgHom M g).comp (mapAlgHom M f) := by ext <;> simp
 
-@[deprecated (since := "2026-06-18")] alias mapRangeAlgHom_single := mapAlgHom_single
-
 variable (R M) in
 /-- The algebra isomorphism of monoid algebras induced by an isomorphism of the base algebras. -/
 @[to_additive (dont_translate := R) (attr := simps apply)
@@ -440,12 +423,8 @@ noncomputable def mapAlgEquiv (e : A ≃ₐ[R] B) : A[M] ≃ₐ[R] B[M] where
   left_inv _ := by aesop
   right_inv _ := by aesop
 
-@[deprecated (since := "2026-06-18")] alias mapRangeAlgEquiv := mapAlgEquiv
-
 @[to_additive (attr := simp)]
 lemma symm_mapAlgEquiv (e : A ≃ₐ[R] B) : (mapAlgEquiv R M e).symm = mapAlgEquiv R M e.symm := rfl
-
-@[deprecated (since := "2026-06-18")] alias symm_mapRangeAlgEquiv := symm_mapAlgEquiv
 
 @[to_additive (attr := simp)]
 lemma mapAlgEquiv_trans (e₁ : A ≃ₐ[R] B) (e₂ : B ≃ₐ[R] C) :
@@ -649,9 +628,6 @@ lemma lift_mapRingHom_algebraMap [CommSemiring S] [Algebra S A] [Algebra R S] [I
   induction x using induction with
   | zero => simp
   | single_add a b f _ _ ih => simp [ih]
-
-@[deprecated (since := "2026-06-18")]
-alias lift_mapRangeRingHom_algebraMap := lift_mapRingHom_algebraMap
 
 variable (R A) in
 /-- `AddMonoidAlgebra.domCongr` as an `AddMonoidHom` from `AddAut`. -/

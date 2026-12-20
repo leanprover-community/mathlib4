@@ -104,9 +104,6 @@ theorem IsMulTorsion.of_surjective {f : G →* H} (hf : Function.Surjective f) (
   obtain ⟨g, rfl⟩ := hf h
   exact f.isOfFinOrder (tG g)
 
-@[deprecated (since := "2026-06-30")] alias IsTorsion.of_surjective := IsMulTorsion.of_surjective
-@[deprecated (since := "2026-06-30")] alias AddIsTorsion.of_surjective := IsAddTorsion.of_surjective
-
 /-- Torsion groups are closed under extensions. -/
 @[to_additive
 /-- Torsion additive groups are closed under extensions. -/]
@@ -119,11 +116,6 @@ theorem IsMulTorsion.extension_closed {f : G →* H} (hN : N = f.ker) (tH : IsMu
   exact isOfFinOrder_iff_pow_eq_one.mpr ⟨ngn * nn, mul_pos ngnpos nnpos, by
     rw [pow_mul, ← h, ← Subgroup.coe_pow, hnn, Subgroup.coe_one]⟩
 
-@[deprecated (since := "2026-06-30")] alias IsTorsion.extension_closed :=
-  IsMulTorsion.extension_closed
-@[deprecated (since := "2026-06-30")] alias AddIsTorsion.extension_closed :=
-  IsAddTorsion.extension_closed
-
 /-- The image of a quotient is torsion iff the group is torsion. -/
 @[to_additive
 /-- The image of a quotient is torsion iff the additive group is torsion. -/]
@@ -131,19 +123,12 @@ theorem IsMulTorsion.quotient_iff {f : G →* H} (hf : Function.Surjective f) (h
     (tN : IsMulTorsion N) : IsMulTorsion H ↔ IsMulTorsion G :=
   ⟨fun tH ↦ IsMulTorsion.extension_closed hN tH tN, fun tG ↦ IsMulTorsion.of_surjective hf tG⟩
 
-@[deprecated (since := "2026-06-30")] alias IsTorsion.quotient_iff := IsMulTorsion.quotient_iff
-@[deprecated (since := "2026-06-30")] alias AddIsTorsion.quotient_iff := IsAddTorsion.quotient_iff
-
 /-- If a group exponent exists, the group is torsion. -/
 @[to_additive
 /-- If a group exponent exists, the additive group is torsion. -/]
 theorem ExponentExists.isMulTorsion (h : ExponentExists G) : IsMulTorsion G := fun g ↦ by
   obtain ⟨n, npos, hn⟩ := h
   exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n, npos, hn g⟩
-
-@[deprecated (since := "2026-06-30")] alias ExponentExists.isTorsion := ExponentExists.isMulTorsion
-@[deprecated (since := "2026-06-30")] alias ExponentExists.is_add_torsion :=
-  ExponentExists.isAddTorsion
 
 /-- The group exponent exists for any bounded torsion group. -/
 @[to_additive
@@ -159,9 +144,6 @@ theorem IsMulTorsion.exponentExists (tG : IsMulTorsion G)
 @[to_additive /-- Finite additive groups are torsion additive groups. -/]
 theorem isMulTorsion_of_finite [Finite G] : IsMulTorsion G :=
   ExponentExists.isMulTorsion .of_finite
-
-@[deprecated (since := "2026-06-30")] alias isTorsion_of_finite := isMulTorsion_of_finite
-@[deprecated (since := "2026-06-30")] alias is_add_torsion_of_finite := isAddTorsion_of_finite
 
 end Group
 

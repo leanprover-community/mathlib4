@@ -573,10 +573,6 @@ theorem IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn [T2Space E]
   obtain ⟨φ, hφ, rfl⟩ := h e (by aesop)
   aesop
 
-@[deprecated (since := "2026-06-25")]
-alias IsClosedMap.isCoveringMapOn_of_openPartialHomeomorph :=
-  IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn
-
 /-- If `f : E → X` is a continuous map between Hausdorff spaces with `E` compact,
 and `f` restricts to a homeomorphism on a neighborhood of every point of a fiber `f ⁻¹' {x}`,
 then `x` admits an evenly covered neighborhood. -/
@@ -604,9 +600,6 @@ theorem IsCoveringMapOn.of_isLocalHomeomorphOn
   refine .of_openPartialHomeomorph hf fun e he ↦ ?_
   obtain ⟨φ, hφ, rfl⟩ := h e (by aesop)
   aesop
-
-@[deprecated (since := "2026-06-25")]
-alias IsCoveringMapOn.of_openPartialHomeomorph := IsCoveringMapOn.of_isLocalHomeomorphOn
 
 @[simp]
 lemma isLocalHomeomorph_iff_isCoveringMap [T2Space E] [T2Space X] [CompactSpace E] :

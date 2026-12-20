@@ -327,8 +327,6 @@ lemma ofCoeff_smul (a : A) (x : M →₀ R) : ofCoeff (a • x) = a • ofCoeff 
 @[to_additive (dont_translate := A) coeff_smul_apply]
 lemma coeff_smul_apply (a : A) (x : R[M]) (m : M) : coeff (a • x) m = a • coeff x m := rfl
 
-@[deprecated (since := "2026-06-18")] alias smul_apply := coeff_smul_apply
-
 @[to_additive (attr := simp) (dont_translate := A) smul_single]
 lemma smul_single (a : A) (m : M) (r : R) : a • single m r = single m (a • r) := by ext; simp
 
@@ -359,9 +357,6 @@ lemma single_zero (m : M) : (single m 0 : R[M]) = 0 := by simp [single]
 @[to_additive (attr := simp)]
 lemma single_add (m : M) (r₁ r₂ : R) : single m (r₁ + r₂) = single m r₁ + single m r₂ := by
   ext; simp
-
-@[to_additive (attr := deprecated coeff_add +typeChanged (since := "2026-06-18"))]
-lemma coe_add (f g : R[M]) : ⇑(f + g).coeff = f.coeff + g.coeff := rfl
 
 @[to_additive (attr := simp)]
 lemma single_add_erase (m : M) (x : R[M]) : single m (x.coeff m) + x.erase m = x := by
@@ -414,24 +409,8 @@ lemma addHom_ext' {N : Type*} [AddZeroClass N] ⦃f g : R[M] →+ N⦄
     (hfg : ∀ m, f.comp (singleAddHom m) = g.comp (singleAddHom m)) : f = g :=
   addMonoidHom_ext <| by simpa [DFunLike.ext_iff] using hfg
 
-@[to_additive (attr := deprecated Finsupp.sum_single_index +typeChanged (since := "2026-06-18"))]
-lemma sum_single_index [AddCommMonoid N] {m : M} {r : R} {h : M → R → N} (h_zero : h m 0 = 0) :
-    (single m r).coeff.sum h = h m r := by
-  simp [h_zero]
-
 @[to_additive (attr := simp)]
 lemma sum_coeff_single (f : R[M]) : f.coeff.sum single = f := by ext; simp
-
-@[to_additive (attr := deprecated sum_coeff_single (since := "2026-06-18"))]
-alias sum_single := sum_coeff_single
-
-@[to_additive (attr := deprecated Finsupp.single_apply +typeChanged (since := "2026-06-18"))]
-theorem coeff_single_apply {a a' : M} {b : R} [Decidable (a = a')] :
-    (single a b).coeff a' = if a = a' then b else 0 := by
-  classical exact Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
-
-set_option linter.deprecated.deprecatedTarget false in
-@[deprecated (since := "2026-06-18")] protected alias single_apply := coeff_single_apply
 
 @[to_additive (attr := simp)]
 lemma single_eq_zero : single m r = 0 ↔ r = 0 := by simp [← coeff_inj]
@@ -518,10 +497,6 @@ lemma coeff_mul [DecidableEq M] (x y : R[M]) (m : M) :
       x.coeff.sum fun m₁ r₁ ↦ y.coeff.sum fun m₂ r₂ ↦ if m₁ * m₂ = m then r₁ * r₂ else 0 := by
   simp [mul_def, Finsupp.single_apply, eq_comm]
 
-@[to_additive (attr := deprecated coeff_mul (since := "2026-06-18")) (dont_translate := R)
-  mul_apply]
-alias mul_apply := coeff_mul
-
 open Finset in
 @[to_additive (dont_translate := R) coeff_mul_antidiag]
 lemma coeff_mul_antidiag (x y : R[M]) (m : M) (s : Finset (M × M))
@@ -540,10 +515,6 @@ lemma coeff_mul_antidiag (x y : R[M]) (m : M) (s : Finset (M × M))
         by_cases h1 : x.coeff p.1 = 0
         · rw [h1, zero_mul]
         · rw [hp hps h1, mul_zero]
-
-@[to_additive (attr := deprecated coeff_mul_antidiag (since := "2026-06-18")) (dont_translate := R)
-  mul_apply_antidiagonal]
-alias mul_apply_antidiagonal := coeff_mul_antidiag
 
 @[to_additive (attr := simp) (dont_translate := R) single_mul_single]
 lemma single_mul_single (m₁ m₂ : M) (r₁ r₂ : R) :
@@ -570,8 +541,6 @@ lemma coeff_mul_single_eq_coeff_mul (m₂ : M) (H : ∀ m' ∈ x.coeff.support, 
     _ = x.coeff.sum fun m' r' ↦ if m' = m₂ then r' * r else 0 := by gcongr; simp [*]
     _ = x.coeff m₂ * r := by simp [Finsupp.sum_eq_single m₂]
 
-@[deprecated (since := "2026-06-18")] alias mul_single_apply_aux := coeff_mul_single_eq_coeff_mul
-
 @[to_additive (dont_translate := R) coeff_single_mul_eq_mul_coeff]
 lemma coeff_single_mul_eq_mul_coeff (m₂ : M) (H : ∀ m' ∈ x.coeff.support, m * m' = m₁ ↔ m' = m₂) :
     (single m r * x).coeff m₁ = r * x.coeff m₂ := by
@@ -582,8 +551,6 @@ lemma coeff_single_mul_eq_mul_coeff (m₂ : M) (H : ∀ m' ∈ x.coeff.support, 
     _ = x.coeff.sum fun m' r' ↦ if m' = m₂ then r * r' else 0 := by gcongr; simp [*]
     _ = r * x.coeff m₂ := by simp [Finsupp.sum_eq_single m₂]
 
-@[deprecated (since := "2026-06-18")] alias single_mul_apply_aux := coeff_single_mul_eq_mul_coeff
-
 @[to_additive (attr := simp) (dont_translate := R) coeff_mul_single_of_forall_add_ne]
 lemma coeff_mul_single_of_forall_mul_ne (r : R) (x : R[M]) (h : ∀ d, d * m ≠ m') :
     (x * single m r).coeff m' = 0 := by classical simp [coeff_mul, h]
@@ -591,18 +558,6 @@ lemma coeff_mul_single_of_forall_mul_ne (r : R) (x : R[M]) (h : ∀ d, d * m ≠
 @[to_additive (attr := simp) (dont_translate := R) coeff_single_mul_of_forall_add_ne]
 lemma coeff_single_mul_of_forall_mul_ne (r : R) (x : R[M]) (h : ∀ d, m * d ≠ m') :
     (single m r * x).coeff m' = 0 := by classical simp [coeff_mul, h]
-
-@[to_additive (attr := deprecated coeff_mul_single_of_forall_mul_ne +typeChanged
-  (since := "2026-06-18")) (dont_translate := R)]
-lemma mul_single_apply_of_not_exists_mul (r : R) {g g' : M} (x : R[M])
-    (h : ¬∃ d, g' = d * g) : (x * single g r).coeff g' = 0 :=
-  coeff_mul_single_of_forall_mul_ne _ _ <| by simpa [eq_comm] using h
-
-@[to_additive (attr := deprecated coeff_single_mul_of_forall_mul_ne +typeChanged
-  (since := "2026-06-18")) (dont_translate := R)]
-lemma single_mul_apply_of_not_exists_mul (r : R) {g g' : M} (x : R[M])
-    (h : ¬∃ d, g' = g * d) : (single g r * x).coeff g' = 0 :=
-  coeff_single_mul_of_forall_mul_ne _ _ <| by simpa [eq_comm] using h
 
 variable (R M : Type*) [Semiring R] [Mul M] in
 /-- The embedding of a magma into its magma algebra. -/
@@ -650,14 +605,10 @@ lemma coeff_mul_single_one (x : R[M]) (r : R) (m : M) :
     (x * single 1 r).coeff m = x.coeff m * r :=
   coeff_mul_single_eq_coeff_mul _ (by simp)
 
-@[deprecated (since := "2026-06-18")] alias mul_single_one_apply := coeff_mul_single_one
-
 @[to_additive (dont_translate := R) coeff_single_zero_mul]
 lemma coeff_single_one_mul (x : R[M]) (r : R) (m : M) :
     (single 1 r * x).coeff m = r * x.coeff m :=
   x.coeff_single_mul_eq_mul_coeff _ (by simp)
-
-@[deprecated (since := "2026-06-18")] alias single_one_mul_apply := coeff_single_one_mul
 
 @[to_additive (dont_translate := R) coeff_mul_natCast]
 lemma coeff_mul_natCast (x : R[M]) (n : ℕ) (m : M) :
@@ -782,9 +733,6 @@ lemma uniqueRingEquiv_symm_apply [Subsingleton M] (r : R) :
 lemma coeff_uniqueRingEquiv_symm [Subsingleton M] (r : R) (m : M) :
     ((uniqueRingEquiv M).symm r).coeff m = r := by simp [Subsingleton.elim m 1]
 
-@[deprecated (since := "2026-06-18")]
-alias uniqueRingEquiv_symm_apply_apply := coeff_uniqueRingEquiv_symm
-
 /-- A product monoid algebra is a nested monoid algebra. -/
 @[to_additive (dont_translate := R)
 /-- An additive product monoid algebra is a nested additive monoid algebra. -/]
@@ -840,28 +788,20 @@ lemma coeff_mul_single_apply (x : R[G]) (r : R) (g h : G) :
     (x * single g r).coeff h = x.coeff (h * g⁻¹) * r :=
   coeff_mul_single_eq_coeff_mul _ <| by simp [eq_mul_inv_iff_mul_eq]
 
-@[deprecated (since := "2026-06-18")] alias mul_single_apply := coeff_mul_single_apply
-
 @[to_additive (attr := simp) (dont_translate := R) coeff_single_mul_apply]
 lemma coeff_single_mul_apply (x : R[G]) (r : R) (g h : G) :
     (single g r * x).coeff h = r * x.coeff (g⁻¹ * h) :=
   coeff_single_mul_eq_mul_coeff _ <| by simp [eq_inv_mul_iff_mul_eq]
-
-@[deprecated (since := "2026-06-18")] alias single_mul_apply := coeff_single_mul_apply
 
 @[to_additive (dont_translate := R) coeff_mul_apply_left]
 lemma coeff_mul_apply_left (x y : R[G]) (g : G) :
     (x * y).coeff g = x.coeff.sum fun h r ↦ r * y.coeff (h⁻¹ * g) := by
   classical rw [coeff_mul]; gcongr; simp +contextual [← eq_inv_mul_iff_mul_eq]
 
-@[deprecated (since := "2026-06-18")] alias mul_apply_left := coeff_mul_apply_left
-
 @[to_additive (dont_translate := R) coeff_mul_apply_right]
 lemma coeff_mul_apply_right (x y : R[G]) (g : G) :
     (x * y).coeff g = y.coeff.sum fun h r ↦ x.coeff (g * h⁻¹) * r := by
   classical rw [coeff_mul, Finsupp.sum_comm]; gcongr; simp +contextual [← eq_mul_inv_iff_mul_eq]
-
-@[deprecated (since := "2026-06-18")] alias mul_apply_right := coeff_mul_apply_right
 
 end Group
 end Semiring
@@ -943,9 +883,6 @@ lemma intCast_def [MulOneClass M] (z : ℤ) : (z : R[M]) = single 1 (z : R) := r
 
 @[to_additive (dont_translate := R)]
 instance ring [Monoid M] : Ring R[M] where
-
-@[deprecated coeff_neg +typeChanged (since := "2026-06-18")]
-lemma neg_apply (m : M) (x : R[M]) : (-x).coeff m = -x.coeff m := rfl
 
 end Ring
 

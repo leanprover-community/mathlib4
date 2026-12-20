@@ -80,9 +80,6 @@ lemma coe_evalAlgHom (i : ι) : evalAlgHom R A i = evalRingHom A i := rfl
 theorem _root_.AlgHom.pi_evalAlgHom : AlgHom.pi (evalAlgHom R A) = AlgHom.id R (Π i, A i) :=
   rfl
 
-@[deprecated (since := "2026-06-03")]
-alias algHom_evalAlgHom := _root_.AlgHom.pi_evalAlgHom
-
 variable (S : ι → Type*) [∀ i, CommSemiring (S i)]
 
 instance [∀ i, Algebra (S i) (A i)] : Algebra (Π i, S i) (Π i, A i) where

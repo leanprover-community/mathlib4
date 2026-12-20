@@ -268,8 +268,6 @@ theorem den_eq_one_iff (r : ℚ) : r.den = 1 ↔ ↑r.num = r :=
 instance canLift : CanLift ℚ ℤ (↑) fun q => q.den = 1 :=
   ⟨fun q hq => ⟨q.num, intCast_num_of_den_eq_one hq⟩⟩
 
-@[deprecated (since := "2026-06-06")] alias coe_int_inj := intCast_inj
-
 end Casts
 
 /--

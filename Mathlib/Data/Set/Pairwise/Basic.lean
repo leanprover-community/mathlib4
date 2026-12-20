@@ -49,8 +49,6 @@ theorem Std.Symm.pairwise_on [LinearOrder ι] [Std.Symm r] (f : ι → α) :
   mp h _m _n hmn := h hmn.ne
   mpr h _m _n hmn := hmn.lt_or_gt.elim (@h _ _) fun h' ↦ symm_of r <| h h'
 
-@[deprecated (since := "2026-06-10")] alias Symmetric.pairwise_on := Std.Symm.pairwise_on
-
 theorem pairwise_disjoint_on [PartialOrder α] [OrderBot α] [LinearOrder ι] (f : ι → α) :
     Pairwise (Disjoint on f) ↔ ∀ ⦃m n⦄, m < n → Disjoint (f m) (f n) :=
   Std.Symm.pairwise_on f
@@ -149,8 +147,6 @@ theorem pairwise_union_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
   congr! with a
   grind [refl (r := r) a]
 
-@[deprecated (since := "2026-06-10")] alias pairwise_union_of_symmetric := pairwise_union_of_symm
-
 theorem pairwise_insert :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, a ≠ b → r a b ∧ r b a := by
   simp only [insert_eq, pairwise_union, pairwise_singleton, true_and, mem_singleton_iff, forall_eq]
@@ -178,14 +174,9 @@ theorem pairwise_insert_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
   simp only [pairwise_insert, Std.Symm.iff a, and_self_iff]
   grind [refl a]
 
-@[deprecated (since := "2026-06-10")] alias pairwise_insert_of_symmetric := pairwise_insert_of_symm
-
 theorem pairwise_insert_of_symm_of_notMem [Std.Symm r] (ha : a ∉ s) :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, r a b := by
   simp only [pairwise_insert_of_notMem ha, Std.Symm.iff a, and_self_iff]
-
-@[deprecated (since := "2026-06-10")]
-alias pairwise_insert_of_symmetric_of_notMem := pairwise_insert_of_symm_of_notMem
 
 theorem Pairwise.insert_of_symm [Std.Symm r] (hs : s.Pairwise r)
     (h : ∀ b ∈ s, a ≠ b → r a b) : (insert a s).Pairwise r :=
@@ -195,8 +186,6 @@ theorem Pairwise.insert_of_symm_of_refl [Std.Symm r] [Std.Refl r] (hs : s.Pairwi
     (h : ∀ b ∈ s, r a b) : (insert a s).Pairwise r :=
   pairwise_insert_of_symm_of_refl.mpr ⟨hs, h⟩
 
-@[deprecated (since := "2026-06-10")] alias Pairwise.insert_of_symmetric := Pairwise.insert_of_symm
-
 theorem pairwise_pair : Set.Pairwise {a, b} r ↔ a ≠ b → r a b ∧ r b a := by simp [pairwise_insert]
 
 theorem pairwise_pair_of_symm [Std.Symm r] : Set.Pairwise {a, b} r ↔ a ≠ b → r a b := by
@@ -205,8 +194,6 @@ theorem pairwise_pair_of_symm [Std.Symm r] : Set.Pairwise {a, b} r ↔ a ≠ b �
 theorem pairwise_pair_of_symm_of_refl [Std.Symm r] [Std.Refl r] :
     Set.Pairwise {a, b} r ↔ r a b := by
   simp [pairwise_insert_of_symm_of_refl]
-
-@[deprecated (since := "2026-06-10")] alias pairwise_pair_of_symmetric := pairwise_pair_of_symm
 
 theorem pairwise_univ : (univ : Set α).Pairwise r ↔ Pairwise r := by
   simp only [Set.Pairwise, Pairwise, mem_univ, forall_const]

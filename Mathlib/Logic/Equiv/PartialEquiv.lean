@@ -183,8 +183,6 @@ theorem map_source {x : α} (h : x ∈ e.source) : e x ∈ e.target :=
 lemma image_source_subset : e '' e.source ⊆ e.target :=
   fun _ ⟨_, hx, hex⟩ ↦ mem_of_eq_of_mem (id hex.symm) (e.map_source' hx)
 
-@[deprecated (since := "2026-06-17")] alias map_source'' := image_source_subset
-
 @[simp, mfld_simps]
 theorem map_target {x : β} (h : x ∈ e.target) : e.symm x ∈ e.source :=
   e.map_target' h

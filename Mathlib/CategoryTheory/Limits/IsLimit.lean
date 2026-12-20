@@ -282,10 +282,6 @@ theorem ofConeEquiv_symm_apply_lift {D : Type u₄} [Category.{v₄} D] {G : K �
       (h.counitIso.inv.app s).hom ≫ (h.functor.map (P.liftConeMorphism (h.inverse.obj s))).hom :=
   rfl
 
-@[deprecated (since := "2026-06-21")] alias ofConeEquiv_apply_desc := ofConeEquiv_apply_lift
-@[deprecated (since := "2026-06-21")]
-alias ofConeEquiv_symm_apply_desc := ofConeEquiv_symm_apply_lift
-
 /-- A cone postcomposed with a natural isomorphism is a limit cone
 if and only if the original cone is.
 -/

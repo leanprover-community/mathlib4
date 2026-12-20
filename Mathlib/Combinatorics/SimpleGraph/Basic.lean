@@ -1103,9 +1103,6 @@ theorem Adj.not_isIsolated_right (h : G.Adj u v) : ¬G.IsIsolated v :=
 protected theorem IsIsolated.bot : IsIsolated ⊥ v :=
   neighborSet_eq_empty _ |>.mp neighborSet_bot
 
-@[deprecated (since := "2026-06-19")]
-alias isIsolated_bot := IsIsolated.bot
-
 theorem eq_bot_iff_isIsolated : G = ⊥ ↔ ∀ v, G.IsIsolated v := by
   simp [eq_bot_iff_forall_not_adj, ← neighborSet_eq_empty, Set.eq_empty_iff_forall_notMem]
 

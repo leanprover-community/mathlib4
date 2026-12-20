@@ -165,8 +165,6 @@ def pullback.lift' {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] (
     { l : W ⟶ pullback f g // l ≫ pullback.fst f g = h ∧ l ≫ pullback.snd f g = k } :=
   ⟨pullback.lift h k w, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
 
-@[deprecated (since := "2026-06-25")] alias pullback.desc' := pushout.desc'
-
 @[to_dual (attr := reassoc)]
 theorem pullback.condition {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] :
     pullback.fst f g ≫ f = pullback.snd f g ≫ g :=

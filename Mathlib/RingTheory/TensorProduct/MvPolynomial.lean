@@ -62,8 +62,6 @@ variable [CommSemiring N] [Algebra R N]
 noncomputable def rTensorAlgEquiv : S ⊗[R] MvPolynomial σ N ≃ₐ[S] MvPolynomial σ (S ⊗[R] N) :=
   AddMonoidAlgebra.rTensorEquivAlgEquiv R ..
 
-@[deprecated (since := "2026-06-18")] alias rTensorAlgHom := rTensorAlgEquiv
-
 @[simp]
 lemma coeff_rTensorAlgEquiv_tmul (s : S) (p : MvPolynomial σ N) (d : σ →₀ ℕ) :
     (rTensorAlgEquiv (s ⊗ₜ[R] p)).coeff d = s ⊗ₜ[R] p.coeff d := by
@@ -73,10 +71,6 @@ lemma coeff_rTensorAlgEquiv_monomial_tmul [DecidableEq σ] (e : σ →₀ ℕ) (
     (d : σ →₀ ℕ) :
     (rTensorAlgEquiv (s ⊗ₜ[R] monomial e n)).coeff d = if d = e then s ⊗ₜ[R] n else 0 := by
   simp [tmul_ite]
-
-@[deprecated "Now a syntactic tautology" (since := "2026-06-18")]
-lemma rTensorAlgEquiv_apply (x : N ⊗[R] MvPolynomial σ S) :
-    rTensorAlgEquiv x = rTensorAlgHom x := rfl
 
 /-- The tensor product of the polynomial algebra by an algebra
   is algebraically equivalent to a polynomial algebra with

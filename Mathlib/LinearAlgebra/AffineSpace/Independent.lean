@@ -694,9 +694,6 @@ theorem AffineIndependent.notMem_affineSpan_sdiff [Nontrivial k] {p : ι → P}
     (ha : AffineIndependent k p) (i : ι) (s : Set ι) : p i ∉ affineSpan k (p '' (s \ {i})) := by
   simp [ha]
 
-@[deprecated (since := "2026-06-03")]
-alias AffineIndependent.notMem_affineSpan_diff := AffineIndependent.notMem_affineSpan_sdiff
-
 /-- If a set is affinely independent, a point in the set is not
 in the affine span of the other points, if the underlying ring is nontrivial. -/
 theorem AffineIndepOn.notMem_affineSpan_sdiff [Nontrivial k] {p : ι → P} {s : Set ι} {i : ι}

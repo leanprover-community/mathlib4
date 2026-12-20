@@ -67,9 +67,6 @@ abbrev HasSmallInductiveDimensionLE (n : ℕ) :=
 theorem hasSmallInductiveDimensionLT_zero_iff : HasSmallInductiveDimensionLT X 0 ↔ IsEmpty X :=
   ⟨fun h ↦ by cases h; assumption, fun _ ↦ .zero⟩
 
-@[deprecated (since := "2026-06-21")]
-alias HasSmallInductiveDimensionLT_zero_iff := hasSmallInductiveDimensionLT_zero_iff
-
 theorem HasSmallInductiveDimensionLT.mono {m n : ℕ} (hmn : m ≤ n)
     (H : HasSmallInductiveDimensionLT X m) : HasSmallInductiveDimensionLT X n := by
   induction n generalizing m X with
@@ -124,9 +121,6 @@ lemma zeroDimensionalSpace_iff_isTopologicalBasis_isClopen :
 
 @[deprecated (since := "2026-10-08")]
 alias hasSmallInductiveDimensionLT_one_iff := zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
-
-@[deprecated (since := "2026-06-21")]
-alias HasSmallInductiveDimensionLT_one_iff := zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
 
 theorem isTopologicalBasis_isClopen [ZeroDimensionalSpace X] :
     IsTopologicalBasis { s : Set X | IsClopen s } :=

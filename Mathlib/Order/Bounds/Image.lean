@@ -423,9 +423,3 @@ lemma BddAbove.range_comp_left {γ : Type*} [Preorder β] [Preorder γ] {f : α 
     (hf : BddAbove (range f)) (hg : Monotone g) : BddAbove (range (fun x => g (f x))) := by
   change BddAbove (range (g ∘ f))
   simpa only [Set.range_comp] using hg.map_bddAbove hf
-
-@[deprecated BddAbove.range_comp_left (since := "2026-06-07")]
-alias BddAbove.range_comp := BddAbove.range_comp_left
-
-@[deprecated BddBelow.range_comp_left (since := "2026-06-07")]
-alias BddBelow.range_comp := BddBelow.range_comp_left

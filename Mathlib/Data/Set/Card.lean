@@ -204,15 +204,10 @@ theorem encard_mono {α : Type*} : Monotone (encard : Set α → ℕ∞) :=
 theorem encard_sdiff_add_encard_of_subset (h : s ⊆ t) : (t \ s).encard + s.encard = t.encard := by
   rw [← encard_union_eq disjoint_sdiff_left, sdiff_union_of_subset h]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_diff_add_encard_of_subset := encard_sdiff_add_encard_of_subset
-
 theorem encard_sdiff (h : s ⊆ t) (hs : s.Finite) :
     (t \ s).encard = t.encard - s.encard := by
   rw [← @Set.encard_sdiff_add_encard_of_subset _ s t h]
   exact (ENat.addLECancellable_of_ne_top <| encard_ne_top_iff.mpr hs).eq_tsub_of_add_eq rfl
-
-@[deprecated (since := "2026-06-03")] alias encard_diff := encard_sdiff
 
 @[simp] theorem one_le_encard_iff_nonempty : 1 ≤ s.encard ↔ s.Nonempty := by
   simp [Order.one_le_iff_ne_zero]
@@ -228,9 +223,6 @@ theorem encard_sdiff_add_encard_inter (s t : Set α) :
 theorem encard_sdiff' (h : (t ∩ s).Finite) : (t \ s).encard = t.encard - (t ∩ s).encard := by
   simp [← t.encard_sdiff_add_encard_inter s, h.encard_lt_top.ne]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_diff_add_encard_inter := encard_sdiff_add_encard_inter
-
 theorem encard_union_add_encard_inter (s t : Set α) :
     (s ∪ t).encard + (s ∩ t).encard = s.encard + t.encard := by
   rw [← sdiff_union_self, encard_union_eq disjoint_sdiff_left, add_right_comm,
@@ -241,27 +233,15 @@ theorem encard_eq_encard_iff_encard_sdiff_eq_encard_sdiff (h : (s ∩ t).Finite)
   rw [← encard_sdiff_add_encard_inter s t, ← encard_sdiff_add_encard_inter t s, inter_comm t s,
     (ENat.addLECancellable_of_lt_top h.encard_lt_top).inj_left]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_eq_encard_iff_encard_diff_eq_encard_diff :=
-  encard_eq_encard_iff_encard_sdiff_eq_encard_sdiff
-
 theorem encard_le_encard_iff_encard_sdiff_le_encard_sdiff (h : (s ∩ t).Finite) :
     s.encard ≤ t.encard ↔ (s \ t).encard ≤ (t \ s).encard := by
   rw [← encard_sdiff_add_encard_inter s t, ← encard_sdiff_add_encard_inter t s, inter_comm t s,
     ENat.add_le_add_iff_right h.encard_lt_top.ne]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_le_encard_iff_encard_diff_le_encard_diff :=
-  encard_le_encard_iff_encard_sdiff_le_encard_sdiff
-
 theorem encard_lt_encard_iff_encard_sdiff_lt_encard_sdiff (h : (s ∩ t).Finite) :
     s.encard < t.encard ↔ (s \ t).encard < (t \ s).encard := by
   rw [← encard_sdiff_add_encard_inter s t, ← encard_sdiff_add_encard_inter t s, inter_comm t s,
     ENat.add_lt_add_iff_right h.encard_lt_top.ne]
-
-@[deprecated (since := "2026-06-03")]
-alias encard_lt_encard_iff_encard_diff_lt_encard_diff :=
-  encard_lt_encard_iff_encard_sdiff_lt_encard_sdiff
 
 theorem encard_union_le (s t : Set α) : (s ∪ t).encard ≤ s.encard + t.encard := by
   rw [← encard_union_add_encard_inter]; exact le_self_add
@@ -303,19 +283,11 @@ theorem Finite.encard_lt_card (hfin : s.Finite) (hne : s ≠ univ) : s.encard < 
 theorem encard_sdiff_add_encard (s t : Set α) : (s \ t).encard + t.encard = (s ∪ t).encard := by
   rw [← encard_union_eq disjoint_sdiff_left, sdiff_union_self]
 
-@[deprecated (since := "2026-06-03")] alias encard_diff_add_encard := encard_sdiff_add_encard
-
 theorem encard_le_encard_sdiff_add_encard (s t : Set α) : s.encard ≤ (s \ t).encard + t.encard :=
   (encard_mono subset_union_left).trans_eq (encard_sdiff_add_encard _ _).symm
 
-@[deprecated (since := "2026-06-03")]
-alias encard_le_encard_diff_add_encard := encard_le_encard_sdiff_add_encard
-
 theorem tsub_encard_le_encard_sdiff (s t : Set α) : s.encard - t.encard ≤ (s \ t).encard := by
   rw [tsub_le_iff_left, add_comm]; apply encard_le_encard_sdiff_add_encard
-
-@[deprecated (since := "2026-06-03")]
-alias tsub_encard_le_encard_diff := tsub_encard_le_encard_sdiff
 
 theorem encard_add_encard_compl (s : Set α) : s.encard + sᶜ.encard = ENat.card α := by
   simp [← encard_union_eq disjoint_compl_right]
@@ -343,23 +315,14 @@ theorem encard_sdiff_singleton_add_one (h : a ∈ s) :
     (s \ {a}).encard + 1 = s.encard := by
   rw [← encard_insert_of_notMem (a := a) (by simp), insert_sdiff_singleton, insert_eq_of_mem h]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_diff_singleton_add_one := encard_sdiff_singleton_add_one
-
 theorem encard_sdiff_singleton_of_mem (h : a ∈ s) :
     (s \ {a}).encard = s.encard - 1 := by
   rw [← encard_sdiff_singleton_add_one h,
     (ENat.addLECancellable_of_ne_top ENat.one_ne_top).add_tsub_cancel_right]
 
-@[deprecated (since := "2026-06-03")]
-alias encard_diff_singleton_of_mem := encard_sdiff_singleton_of_mem
-
 theorem encard_tsub_one_le_encard_sdiff_singleton (s : Set α) (x : α) :
     s.encard - 1 ≤ (s \ {x}).encard := by
   rw [← encard_singleton x]; apply tsub_encard_le_encard_sdiff
-
-@[deprecated (since := "2026-06-03")]
-alias encard_tsub_one_le_encard_diff_singleton := encard_tsub_one_le_encard_sdiff_singleton
 
 theorem encard_exchange (ha : a ∉ s) (hb : b ∈ s) : (insert a (s \ {b})).encard = s.encard := by
   rw [encard_insert_of_notMem, encard_sdiff_singleton_add_one hb]
@@ -386,10 +349,6 @@ theorem eq_empty_or_encard_eq_top_or_encard_sdiff_singleton_lt (s : Set α) :
     (s.finite_or_infinite.elim (fun hfin ↦ Or.inr ⟨a, ha, ?_⟩) (Or.inl ∘ Infinite.encard_eq)))
   rw [← encard_sdiff_singleton_add_one ha]; nth_rw 1 [← add_zero (encard _)]
   exact ENat.add_lt_add_of_le_of_lt hfin.sdiff.encard_lt_top.ne le_rfl zero_lt_one
-
-@[deprecated (since := "2026-06-03")]
-alias eq_empty_or_encard_eq_top_or_encard_diff_singleton_lt :=
-  eq_empty_or_encard_eq_top_or_encard_sdiff_singleton_lt
 
 end InsertErase
 
@@ -795,23 +754,15 @@ theorem ncard_sdiff_singleton_add_one {a : α} (h : a ∈ s)
   to_encard_tac
   rw [hs.cast_ncard_eq, hs.sdiff.cast_ncard_eq, encard_sdiff_singleton_add_one h]
 
-@[deprecated (since := "2026-06-03")]
-alias ncard_diff_singleton_add_one := ncard_sdiff_singleton_add_one
-
 theorem ncard_sdiff_singleton_lt_of_mem {a : α} (h : a ∈ s) (hs : s.Finite := by toFinite_tac) :
     (s \ {a}).ncard < s.ncard := by
   rw [← ncard_sdiff_singleton_add_one h hs]; apply lt_add_one
-
-@[deprecated (since := "2026-06-03")]
-alias ncard_diff_singleton_lt_of_mem := ncard_sdiff_singleton_lt_of_mem
 
 theorem ncard_sdiff_singleton_le (s : Set α) (a : α) : (s \ {a}).ncard ≤ s.ncard := by
   obtain hs | hs := s.finite_or_infinite
   · apply ncard_le_ncard sdiff_subset hs
   convert Nat.zero_le _
   exact (hs.sdiff (by simp)).ncard
-
-@[deprecated (since := "2026-06-03")] alias ncard_diff_singleton_le := ncard_sdiff_singleton_le
 
 theorem ncard_exchange {a b : α} (ha : a ∉ s) (hb : b ∈ s) : (insert a (s \ {b})).ncard = s.ncard :=
   congr($(encard_exchange ha hb).toNat)
@@ -1081,15 +1032,10 @@ theorem ncard_sdiff_add_ncard_of_subset (h : s ⊆ t) (ht : t.Finite := by toFin
   rw [ht.cast_ncard_eq, (ht.subset h).cast_ncard_eq, ht.sdiff.cast_ncard_eq,
     encard_sdiff_add_encard_of_subset h]
 
-@[deprecated (since := "2026-06-03")]
-alias ncard_diff_add_ncard_of_subset := ncard_sdiff_add_ncard_of_subset
-
 /-- This is the same as `ncard_sdiff` but we require `t` to be finite instead. -/
 theorem ncard_sdiff' (hst : s ⊆ t) (ht : t.Finite := by toFinite_tac) :
     (t \ s).ncard = t.ncard - s.ncard := by
   rw [← ncard_sdiff_add_ncard_of_subset hst ht, add_tsub_cancel_right]
-
-@[deprecated (since := "2026-06-03")] alias ncard_diff' := ncard_sdiff'
 
 /-- This is the same as `ncard_sdiff'` but we require `s` to be finite instead. -/
 theorem ncard_sdiff (hst : s ⊆ t) (hs : s.Finite := by toFinite_tac) :
@@ -1097,8 +1043,6 @@ theorem ncard_sdiff (hst : s ⊆ t) (hs : s.Finite := by toFinite_tac) :
   obtain ht | ht := t.finite_or_infinite
   · exact ncard_sdiff' hst ht
   · rw [ht.ncard, Nat.zero_sub, (ht.sdiff hs).ncard]
-
-@[deprecated (since := "2026-06-03")] alias ncard_diff := ncard_sdiff
 
 lemma cast_ncard_sdiff {R : Type*} [AddGroupWithOne R] (hst : s ⊆ t) (ht : t.Finite) :
     ((t \ s).ncard : R) = t.ncard - s.ncard := by
@@ -1113,28 +1057,18 @@ theorem ncard_le_ncard_sdiff_add_ncard (s t : Set α) (ht : t.Finite := by toFin
   convert Nat.zero_le _
   rw [hs.ncard]
 
-@[deprecated (since := "2026-06-03")]
-alias ncard_le_ncard_diff_add_ncard := ncard_le_ncard_sdiff_add_ncard
-
 theorem le_ncard_sdiff (s t : Set α) (hs : s.Finite := by toFinite_tac) :
     t.ncard - s.ncard ≤ (t \ s).ncard :=
   tsub_le_iff_left.mpr (by rw [add_comm]; apply ncard_le_ncard_sdiff_add_ncard _ _ hs)
-
-@[deprecated (since := "2026-06-03")] alias le_ncard_diff := le_ncard_sdiff
 
 theorem ncard_sdiff_add_ncard (s t : Set α) (hs : s.Finite := by toFinite_tac)
     (ht : t.Finite := by toFinite_tac) :
     (s \ t).ncard + t.ncard = (s ∪ t).ncard := by
   rw [← ncard_union_eq disjoint_sdiff_left hs.sdiff ht, sdiff_union_self]
 
-@[deprecated (since := "2026-06-03")] alias ncard_diff_add_ncard := ncard_sdiff_add_ncard
-
 theorem sdiff_nonempty_of_ncard_lt_ncard (h : s.ncard < t.ncard)
     (hs : s.Finite := by toFinite_tac) : (t \ s).Nonempty :=
   sdiff_nonempty.2 fun h' ↦ h.not_ge (ncard_le_ncard h' hs)
-
-@[deprecated (since := "2026-06-03")]
-alias diff_nonempty_of_ncard_lt_ncard := sdiff_nonempty_of_ncard_lt_ncard
 
 theorem exists_mem_notMem_of_ncard_lt_ncard (h : s.ncard < t.ncard)
     (hs : s.Finite := by toFinite_tac) : ∃ e, e ∈ t ∧ e ∉ s :=
@@ -1144,9 +1078,6 @@ theorem exists_mem_notMem_of_ncard_lt_ncard (h : s.ncard < t.ncard)
     (hs : s.Finite := by toFinite_tac) : (s ∩ t).ncard + (s \ t).ncard = s.ncard := by
   rw [← ncard_union_eq (disjoint_of_subset_left inter_subset_right disjoint_sdiff_right)
     (hs.inter_of_left _) hs.sdiff, union_comm, sdiff_union_inter]
-
-@[deprecated (since := "2026-06-03")]
-alias ncard_inter_add_ncard_diff_eq_ncard := ncard_inter_add_ncard_sdiff_eq_ncard
 
 /-- `ncard` of a difference with no subset assumption -/
 @[simp]
@@ -1160,9 +1091,6 @@ theorem ncard_sdiff'' (h : (t ∩ s).Finite := by toFinite_tac) :
 theorem ncard_sdiff_singleton_of_mem {a : α} (h : a ∈ s) : (s \ {a}).ncard = s.ncard - 1 := by
   simp [h]
 
-@[deprecated (since := "2026-06-03")]
-alias ncard_diff_singleton_of_mem := ncard_sdiff_singleton_of_mem
-
 theorem pred_ncard_le_ncard_sdiff_singleton (s : Set α) (a : α) :
     s.ncard - 1 ≤ (s \ {a}).ncard := by
   by_cases h : a ∈ s
@@ -1170,32 +1098,20 @@ theorem pred_ncard_le_ncard_sdiff_singleton (s : Set α) (a : α) :
   rw [sdiff_singleton_eq_self h]
   apply Nat.pred_le
 
-@[deprecated (since := "2026-06-03")]
-alias pred_ncard_le_ncard_diff_singleton := pred_ncard_le_ncard_sdiff_singleton
-
 theorem ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff (hs : s.Finite := by toFinite_tac)
     (ht : t.Finite := by toFinite_tac) : s.ncard = t.ncard ↔ (s \ t).ncard = (t \ s).ncard := by
   rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
     inter_comm, add_right_inj]
-
-@[deprecated (since := "2026-06-03")]
-alias ncard_eq_ncard_iff_ncard_diff_eq_ncard_diff := ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff
 
 theorem ncard_le_ncard_iff_ncard_sdiff_le_ncard_sdiff (hs : s.Finite := by toFinite_tac)
     (ht : t.Finite := by toFinite_tac) : s.ncard ≤ t.ncard ↔ (s \ t).ncard ≤ (t \ s).ncard := by
   rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
     inter_comm, add_le_add_iff_left]
 
-@[deprecated (since := "2026-06-03")]
-alias ncard_le_ncard_iff_ncard_diff_le_ncard_diff := ncard_le_ncard_iff_ncard_sdiff_le_ncard_sdiff
-
 theorem ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff (hs : s.Finite := by toFinite_tac)
     (ht : t.Finite := by toFinite_tac) : s.ncard < t.ncard ↔ (s \ t).ncard < (t \ s).ncard := by
   rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
     inter_comm, add_lt_add_iff_left]
-
-@[deprecated (since := "2026-06-03")]
-alias ncard_lt_ncard_iff_ncard_diff_lt_ncard_diff := ncard_lt_ncard_iff_ncard_sdiff_lt_ncard_sdiff
 
 theorem ncard_add_ncard_compl (s : Set α) (hs : s.Finite := by toFinite_tac)
     (hsc : sᶜ.Finite := by toFinite_tac) : s.ncard + sᶜ.ncard = Nat.card α := by

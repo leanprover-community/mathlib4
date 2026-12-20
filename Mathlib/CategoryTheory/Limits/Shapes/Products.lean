@@ -583,9 +583,6 @@ lemma productUniqueIso_inv_π [Unique β] (f : β → C) (b : β) :
   obtain rfl := Subsingleton.allEq b default
   simp [Iso.inv_comp_eq]
 
-@[deprecated (since := "2026-06-30")] alias productUniqueIso_inv := productUniqueIso_inv_π
-@[deprecated (since := "2026-06-30")] alias coproductUniqueIso_hom := ι_coproductUniqueIso_hom
-
 /-- Any isomorphism is the projection from a single object product. -/
 @[to_dual /-- Any isomorphism is the projection from a single object product. -/]
 def Fan.isLimitMkOfUnique {X Y : C} (e : X ≅ Y) (J : Type*) [Unique J] :

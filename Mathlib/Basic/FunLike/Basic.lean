@@ -169,17 +169,12 @@ namespace DFunLike
 
 variable {F α β} [i : DFunLike F α β]
 
-@[deprecated (since := "2026-06-04")] alias coe_injective' := coe_injective
-
 instance (priority := 100) toCoeFun : CoeFun F (fun _ ↦ ∀ a : α, β a) where
   coe := @DFunLike.coe _ _ β _ -- need to make explicit to beta reduce for non-dependent functions
 
 run_cmd Lean.Elab.Command.liftTermElabM do
   Lean.Meta.registerCoercion ``DFunLike.coe
     (some { numArgs := 5, coercee := 4, type := .coeFun })
-
-@[deprecated "Now a syntactic tautology" (since := "2026-06-04")]
-theorem coe_eq_coe_fn : (DFunLike.coe (F := F)) = (fun f => ↑f) := rfl
 
 @[simp]
 theorem coe_fn_eq {f g : F} : (f : ∀ a : α, β a) = (g : ∀ a : α, β a) ↔ f = g :=

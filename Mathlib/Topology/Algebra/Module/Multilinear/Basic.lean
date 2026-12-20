@@ -141,8 +141,6 @@ instance : Inhabited (ContinuousMultilinearMap R M₁ M₂) :=
 
 instance : IsZeroApply (ContinuousMultilinearMap R M₁ M₂) where
 
-@[deprecated (since := "2026-06-10")] protected alias zero_apply := zero_apply
-
 @[simp]
 theorem toMultilinearMap_zero : (0 : ContinuousMultilinearMap R M₁ M₂).toMultilinearMap = 0 :=
   rfl
@@ -157,8 +155,6 @@ instance : SMul R' (ContinuousMultilinearMap A M₁ M₂) :=
   ⟨fun c f => { c • f.toMultilinearMap with cont := f.cont.const_smul c }⟩
 
 instance : IsSMulApply R' (ContinuousMultilinearMap A M₁ M₂) where
-
-@[deprecated (since := "2026-06-10")] protected alias smul_apply := smul_apply
 
 @[simp]
 theorem toMultilinearMap_smul (c : R') (f : ContinuousMultilinearMap A M₁ M₂) :
@@ -195,8 +191,6 @@ instance : Add (ContinuousMultilinearMap R M₁ M₂) :=
 
 instance : IsAddApply (ContinuousMultilinearMap R M₁ M₂) where
 
-@[deprecated (since := "2026-06-10")] protected alias add_apply := add_apply
-
 @[simp]
 theorem toMultilinearMap_add (f g : ContinuousMultilinearMap R M₁ M₂) :
     (f + g).toMultilinearMap = f.toMultilinearMap + g.toMultilinearMap :=
@@ -214,8 +208,6 @@ def applyAddHom (m : ∀ i, M₁ i) : ContinuousMultilinearMap R M₁ M₂ →+ 
   toFun f := f m
   map_zero' := rfl
   map_add' _ _ := rfl
-
-@[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
 end ContinuousAdd
 
@@ -521,14 +513,10 @@ instance : Neg (ContinuousMultilinearMap R M₁ M₂) :=
 
 instance : IsNegApply (ContinuousMultilinearMap R M₁ M₂) where
 
-@[deprecated (since := "2026-06-10")] protected alias neg_apply := neg_apply
-
 instance : Sub (ContinuousMultilinearMap R M₁ M₂) :=
   ⟨fun f g => { f.toMultilinearMap - g.toMultilinearMap with cont := f.cont.sub g.cont }⟩
 
 instance : IsSubApply (ContinuousMultilinearMap R M₁ M₂) where
-
-@[deprecated (since := "2026-06-10")] protected alias sub_apply := sub_apply
 
 instance : AddCommGroup (ContinuousMultilinearMap R M₁ M₂) := fast_instance%
   toMultilinearMap_injective.addCommGroup _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)

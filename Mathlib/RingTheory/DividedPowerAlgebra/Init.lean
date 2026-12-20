@@ -105,16 +105,6 @@ lemma coe_C (a : R) :
     ↑(C (σ := ℕ × M) a) = algebraMap R (DividedPowerAlgebra R M) a := by
   rw [← MvPolynomial.algebraMap_eq, RingCon.coe_algebraMap]
 
-@[deprecated coe_C +typeChanged (since := "2026-06-19")]
-lemma mkAlgHom_C (a : R) :
-    RingCon.mkₐ R (ringCon R M) (C a) = algebraMap R (DividedPowerAlgebra R M) a := by
-  rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes]
-
-@[deprecated coe_C +typeChanged (since := "2026-06-19")]
-lemma mkRingHom_C (a : R) :
-    RingCon.mk' (ringCon R M) (C a) = algebraMap R (DividedPowerAlgebra R M) a :=
-  mkAlgHom_C _
-
 variable (R) in
 /-- `dp R n m` is the equivalence class of `X (⟨n, m⟩)` in `DividedPowerAlgebra R M`. -/
 def dp (n : ℕ) (m : M) : DividedPowerAlgebra R M := ↑(X (n, m) : MvPolynomial (ℕ × M) R)

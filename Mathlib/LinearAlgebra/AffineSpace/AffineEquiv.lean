@@ -537,9 +537,6 @@ def pointReflection (x : P₁) : P₁ ≃ᵃ[k] P₁ :=
 lemma coe_pointReflection (x y : P₁) : pointReflection k x y = Equiv.pointReflection x y :=
   rfl
 
-@[deprecated (since := "2026-06-22")]
-alias pointReflection_apply_eq_equivPointReflection_apply := coe_pointReflection
-
 theorem pointReflection_apply (x y : P₁) : pointReflection k x y = (x -ᵥ y) +ᵥ x :=
   rfl
 

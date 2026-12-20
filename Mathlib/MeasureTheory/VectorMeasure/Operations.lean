@@ -442,8 +442,6 @@ theorem restrict_inter_add_sdiff (hs : MeasurableSet s) (ht : MeasurableSet t) :
   congr
   grind
 
-@[deprecated (since := "2026-06-03")] alias restrict_inter_add_diff := restrict_inter_add_sdiff
-
 theorem restrict_union_add_inter (hs : MeasurableSet s) (ht : MeasurableSet t) :
     v.restrict (s ∪ t) + v.restrict (s ∩ t) = v.restrict s + v.restrict t := by
   rw [← v.restrict_inter_add_sdiff (hs.union ht) ht, union_inter_cancel_right, union_sdiff_right,

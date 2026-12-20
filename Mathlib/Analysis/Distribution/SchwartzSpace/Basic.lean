@@ -247,8 +247,6 @@ instance instSMul : SMul 𝕜 𝓢(E, F) :=
 
 instance : IsSMulApply 𝕜 𝓢(E, F) where
 
-@[deprecated (since := "2026-06-10")] protected alias smul_apply := smul_apply
-
 instance instIsScalarTower [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' F] : IsScalarTower 𝕜 𝕜' 𝓢(E, F) :=
   FunLike.isScalarTower
 
@@ -293,12 +291,6 @@ instance instInhabited : Inhabited 𝓢(E, F) :=
 
 instance : IsZeroApply 𝓢(E, F) where
 
-@[deprecated (since := "2026-06-10")] alias coe_zero := FunLike.coe_zero
-
-@[deprecated (since := "2026-06-10")] alias coeFn_zero := FunLike.coe_zero
-
-@[deprecated (since := "2026-06-10")] protected alias zero_apply := zero_apply
-
 private theorem seminormAux_zero (k n : ℕ) : (0 : 𝓢(E, F)).seminormAux k n = 0 :=
   le_antisymm (seminormAux_le_bound k n _ rfl.le fun _ => by simp [FunLike.coe_zero])
     (seminormAux_nonneg _ _ _)
@@ -316,8 +308,6 @@ instance instNeg : Neg 𝓢(E, F) :=
 
 instance : IsNegApply 𝓢(E, F) where
 
-@[deprecated (since := "2026-06-10")] protected alias neg_apply := neg_apply
-
 end Neg
 
 section Add
@@ -330,8 +320,6 @@ instance instAdd : Add 𝓢(E, F) :=
       grw [decay_add_le_aux k n f g x, f.le_seminormAux k n x, g.le_seminormAux k n x]⟩⟩
 
 instance : IsAddApply 𝓢(E, F) where
-
-@[deprecated (since := "2026-06-10")] protected alias add_apply := add_apply
 
 private theorem seminormAux_add_le (k n : ℕ) (f g : 𝓢(E, F)) :
     (f + g).seminormAux k n ≤ f.seminormAux k n + g.seminormAux k n :=
@@ -356,25 +344,11 @@ instance instSub : Sub 𝓢(E, F) :=
 
 instance : IsSubApply 𝓢(E, F) where
 
-@[deprecated (since := "2026-06-10")] protected alias sub_apply := sub_apply
-
 end Sub
 
 section AddCommGroup
 
 instance instAddCommGroup : AddCommGroup 𝓢(E, F) := fast_instance% FunLike.addCommGroup
-
-@[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
-
-variable (E F)
-
-@[deprecated (since := "2026-06-10")] alias coeHom := FunLike.coeAddMonoidHom
-
-variable {E F}
-
-@[deprecated (since := "2026-06-10")] alias coe_coeHom := FunLike.coe_coeAddMonoidHom
-
-@[deprecated (since := "2026-06-10")] alias coeHom_injective := FunLike.coeAddMonoidHom_injective
 
 end AddCommGroup
 

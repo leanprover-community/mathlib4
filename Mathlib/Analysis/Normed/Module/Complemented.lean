@@ -93,45 +93,6 @@ theorem isTopCompl_iff_isCompl_isClosed :
     IsTopCompl p q ↔ IsCompl p q ∧ IsClosed (p : Set E) ∧ IsClosed (q : Set E) :=
   ⟨fun h ↦ ⟨h.isCompl, h.isClosed, h.isClosed'⟩, fun h ↦ h.1.isTopCompl_of_isClosed h.2.1 h.2.2⟩
 
-variable (p q)
-
-/-- If `q` is a closed complement of a closed subspace `p`, then `p × q` is continuously
-isomorphic to `E`. -/
-@[deprecated prodEquivOfIsTopCompl +typeChanged (since := "2026-06-07")]
-def prodEquivOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) : (p × q) ≃L[𝕜] E := by
-  haveI := hp.completeSpace_coe; haveI := hq.completeSpace_coe
-  refine (p.prodEquivOfIsCompl q h).toContinuousLinearEquivOfContinuous ?_
-  exact (p.subtypeL.coprod q.subtypeL).continuous
-
-/-- Projection to a closed submodule along a closed complement. -/
-@[deprecated projectionOntoL +typeChanged (since := "2026-06-07")]
-def linearProjOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) : E →L[𝕜] p :=
-  ContinuousLinearMap.fst 𝕜 p q ∘L ↑(prodEquivOfClosedCompl p q h hp hq).symm
-
-variable {p q}
-
-@[deprecated "Use `coe_prodEquivOfIsTopCompl` instead" (since := "2026-06-07")]
-theorem coe_prodEquivOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) :
-    ⇑(p.prodEquivOfClosedCompl q h hp hq) = p.prodEquivOfIsCompl q h := rfl
-
-@[deprecated "Use `coe_symm_prodEquivOfIsTopCompl` instead" (since := "2026-06-07")]
-theorem coe_prodEquivOfClosedCompl_symm (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) :
-    ⇑(p.prodEquivOfClosedCompl q h hp hq).symm = (p.prodEquivOfIsCompl q h).symm := rfl
-
-@[deprecated "Use `toLinearMap_projectionOntoL` instead" (since := "2026-06-07")]
-theorem coe_continuous_linearProjOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) :
-    (p.linearProjOfClosedCompl q h hp hq : E →ₗ[𝕜] p) = p.projectionOnto q h := rfl
-
-@[deprecated "Use `coe_projectionOntoL` instead" (since := "2026-06-07")]
-theorem coe_continuous_linearProjOfClosedCompl' (h : IsCompl p q) (hp : IsClosed (p : Set E))
-    (hq : IsClosed (q : Set E)) : ⇑(p.linearProjOfClosedCompl q h hp hq) = p.projectionOnto q h :=
-  rfl
-
 theorem ClosedComplemented.of_isCompl_isClosed (h : IsCompl p q) (hp : IsClosed (p : Set E))
     (hq : IsClosed (q : Set E)) : p.ClosedComplemented :=
   (IsCompl.isTopCompl_of_isClosed h hp hq).closedComplemented
