@@ -14,9 +14,6 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Laplacian Matrix
 

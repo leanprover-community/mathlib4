@@ -195,6 +195,10 @@ jobs:
           path: workflow-actions
           persist-credentials: false # no later step needs git credentials
 
+      - name: Get mathlib-ci
+        if: github.repository == 'leanprover-community/mathlib4'
+        uses: ./workflow-actions/.github/actions/get-mathlib-ci
+
       # Validate lake-manifest.json before setup downloads dependencies.
       # Check that dependencies use allowed repositories and references, with full commit hashes.
       # Check pins against their branch or tag, and detect accidental dependency downgrades.
@@ -205,7 +209,7 @@ jobs:
       # and deletes the variable after the revert merges.
       - name: Validate lake-manifest.json
         if: github.repository == 'leanprover-community/mathlib4'
-        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@1b2277874bd45b950868384c67540277561c5f5b
+        uses: ./ci-tools/.github/actions/validate-lake-manifest
         with:
           ref: ${{ inputs.pr_branch_ref }}
           strict: ${{ github.ref_name == 'staging' || github.ref_name == 'trying' }}

@@ -18,9 +18,6 @@ public import Mathlib.Tactic.Abel
 
 import Mathlib.Algebra.Group.FunLike
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine maps
 

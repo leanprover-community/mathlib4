@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective objects and categories with enough projectives
 

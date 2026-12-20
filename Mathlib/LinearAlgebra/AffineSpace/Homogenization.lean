@@ -14,9 +14,6 @@ import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.Tactic.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogenization of an affine space
 

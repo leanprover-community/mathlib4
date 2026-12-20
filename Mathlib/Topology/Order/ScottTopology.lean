@@ -9,9 +9,6 @@ public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.ScottContinuity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scott topology
 

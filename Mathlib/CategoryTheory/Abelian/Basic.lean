@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Abelian categories
 

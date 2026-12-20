@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.Analysis.Convex.Approximation
 import Mathlib.Analysis.Convex.Continuous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditional Jensen's Inequality
 

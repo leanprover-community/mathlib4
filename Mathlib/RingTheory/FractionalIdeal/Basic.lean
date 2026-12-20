@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Localization.Submodule
 
 import Mathlib.RingTheory.Localization.Integer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fractional ideals
 

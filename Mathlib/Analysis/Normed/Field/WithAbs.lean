@@ -17,9 +17,6 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.UniformField
 import Mathlib.Topology.MetricSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # WithAbs for fields
 

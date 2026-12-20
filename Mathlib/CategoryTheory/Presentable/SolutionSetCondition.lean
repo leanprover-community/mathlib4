@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
 public import Mathlib.CategoryTheory.Presentable.Comma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Accessible functors satisfy the solution set condition
 

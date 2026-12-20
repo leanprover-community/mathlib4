@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.RestrictedYoneda
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise left Kan extension along the Yoneda embedding
 

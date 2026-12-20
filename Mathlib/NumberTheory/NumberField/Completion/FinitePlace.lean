@@ -15,9 +15,6 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Order.Archimedean.Submonoid
 import Mathlib.RingTheory.Valuation.Archimedean
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite places of number fields
 

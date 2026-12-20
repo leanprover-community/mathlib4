@@ -17,9 +17,6 @@ import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideal norms
 

@@ -13,9 +13,6 @@ import Mathlib.Tactic.Abel
 import Mathlib.Topology.UniformSpace.Compact
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform structure on topological groups
 
