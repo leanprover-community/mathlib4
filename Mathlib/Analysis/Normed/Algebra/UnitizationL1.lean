@@ -8,17 +8,17 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 
-/-! # Unitization equipped with the $L^1$ norm
+/-! # Unitization equipped with the $`L^1` norm
 
 In another file, the `Unitization 𝕜 A` of a non-unital normed `𝕜`-algebra `A` is equipped with the
 norm inherited as the pullback via a map (closely related to) the left-regular representation of the
 algebra on itself (see `Unitization.instNormedRing`).
 
 However, this construction is only valid (and an isometry) when `A` is a `RegularNormedAlgebra`.
-Sometimes it is useful to consider the unitization of a non-unital algebra with the $L^1$ norm
+Sometimes it is useful to consider the unitization of a non-unital algebra with the $`L^1` norm
 instead. This file provides that norm on the type synonym `WithLp 1 (Unitization 𝕜 A)`, along
 with the algebra isomorphism between `Unitization 𝕜 A` and `WithLp 1 (Unitization 𝕜 A)`.
-Note that `TrivSqZeroExt` is also equipped with the $L^1$ norm in the analogous way, but it is
+Note that `TrivSqZeroExt` is also equipped with the $`L^1` norm in the analogous way, but it is
 registered as an instance without the type synonym.
 
 One application of this is a straightforward proof that the quasispectrum of an element in a
