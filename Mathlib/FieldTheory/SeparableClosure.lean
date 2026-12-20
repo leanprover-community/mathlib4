@@ -377,7 +377,7 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
     · convert! hs.isAlgebraic_field <;> simp [s]
   have : Module.Finite ((separableClosure (adjoin F (s : Set E)) E).restrictScalars F) E :=
     inferInstanceAs <| Module.Finite (separableClosure (adjoin F (s : Set E)) E) E
-  apply Function.not_lt_argminOn (f := d) Hexists.hasArgminOn ht
+  apply Function.not_lt_apply_argminOn (f := d) Hexists.hasArgminOn ht
   apply finrank_lt_of_gt H
 
 @[simp]

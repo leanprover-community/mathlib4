@@ -179,7 +179,7 @@ theorem minCardFinsetOfMemConvexHull_nonempty : (minCardFinsetOfMemConvexHull hx
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_card_le_card {t : Finset E} (ht₁ : ↑t ⊆ s)
     (ht₂ : x ∈ convexHull 𝕜 (t : Set E)) : #(minCardFinsetOfMemConvexHull hx) ≤ #t :=
-  Function.argminOn_le (hasArgminOn_card hx) (by exact ⟨ht₁, ht₂⟩)
+  Function.apply_argminOn_le (hasArgminOn_card hx) (by exact ⟨ht₁, ht₂⟩)
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem affineIndependent_minCardFinsetOfMemConvexHull :

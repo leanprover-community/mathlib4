@@ -487,7 +487,7 @@ theorem Function.isMinOn_argminOn (h : Function.HasArgminOn f s) :
     haveI := h.nonempty.to_type
     IsMinOn f s (Function.argminOn f s) :=
   haveI := h.nonempty.to_type
-  fun _ hb ↦ Function.argminOn_le h hb
+  fun _ hb ↦ Function.apply_argminOn_le h hb
 
 /-! ### Extrema from monotonicity and antitonicity -/
 

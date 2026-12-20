@@ -326,6 +326,7 @@ theorem StrictMono.not_bddAbove_range_of_wellFoundedLT {f : β → β} [WellFoun
   obtain ⟨b, hb⟩ := exists_gt a
   exact ((hf.le_apply.trans_lt (hf hb)).trans_le <| ha (Set.mem_range_self _)).false
 
+
 end LinearOrder
 
 namespace Function
@@ -432,13 +433,13 @@ theorem argminOn_mem (hs : s.Nonempty) : argminOn f s ∈ s := by
 theorem argminOn_mem_iff : argminOn f s ∈ s ↔ s.Nonempty :=
   ⟨(⟨_, ·⟩), argminOn_mem⟩
 
-@[to_dual not_argmaxOn_lt]
-theorem not_lt_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
+@[to_dual not_apply_argmaxOn_lt]
+theorem not_lt_apply_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
   h.argminOn_spec.2 b hb
 
-@[to_dual not_argmax_lt]
-theorem not_lt_argmin (h : HasArgminOn f .univ) (a : α) : ¬f a < f (argmin f) :=
-  not_lt_argminOn h (Set.mem_univ a)
+@[to_dual not_apply_argmax_lt]
+theorem not_lt_apply_argmin (h : HasArgminOn f .univ) (a : α) : ¬f a < f (argmin f) :=
+  not_lt_apply_argminOn h (Set.mem_univ a)
 
 end LT
 
@@ -462,7 +463,8 @@ variable [Nonempty α]
 
 @[to_dual]
 theorem minimalFor_argminOn (h : HasArgminOn f s) : MinimalFor (· ∈ s) f (argminOn f s) :=
-  ⟨argminOn_mem h.nonempty, fun _b hb hle ↦ not_lt_iff_le_imp_ge.mp (not_lt_argminOn h hb) hle⟩
+  ⟨argminOn_mem h.nonempty,
+    fun _b hb hle ↦ not_lt_iff_le_imp_ge.mp (not_lt_apply_argminOn h hb) hle⟩
 
 @[to_dual]
 theorem minimalFor_argmin (h : HasArgminOn f .univ) : MinimalFor (fun _ ↦ True) f (argmin f) :=
@@ -483,18 +485,27 @@ theorem hasArgminOn_iff_exists_forall_le : HasArgminOn f s ↔ ∃ a ∈ s, ∀ 
 
 variable [Nonempty α]
 
-@[to_dual le_argmaxOn]
-theorem argminOn_le (h : HasArgminOn f s) (hb : b ∈ s) : f (argminOn f s) ≤ f b :=
-  not_lt.mp <| not_lt_argminOn h hb
+@[to_dual le_apply_argmaxOn]
+theorem apply_argminOn_le (h : HasArgminOn f s) (hb : b ∈ s) : f (argminOn f s) ≤ f b :=
+  not_lt.mp <| not_lt_apply_argminOn h hb
 
-@[to_dual le_argmax]
-theorem argmin_le (h : HasArgminOn f .univ) (a : α) : f (argmin f) ≤ f a :=
-  not_lt.mp <| not_lt_argmin h a
+@[to_dual le_apply_argmax]
+theorem apply_argmin_le (h : HasArgminOn f .univ) (a : α) : f (argmin f) ≤ f a :=
+  not_lt.mp <| not_lt_apply_argmin h a
 
 @[to_dual]
 theorem isLeast_argminOn (h : HasArgminOn f s) : IsLeast (f '' s) (f (argminOn f s)) :=
   ⟨Set.mem_image_of_mem f (argminOn_mem h.nonempty),
-    Set.forall_mem_image.2 fun _ hb ↦ argminOn_le h hb⟩
+    Set.forall_mem_image.2 fun _ hb ↦ apply_argminOn_le h hb⟩
+
+@[deprecated (since := "2026-12-19")] alias not_lt_argminOn := not_lt_apply_argminOn
+@[deprecated (since := "2026-12-19")] alias not_argmaxOn_lt := not_apply_argmaxOn_lt
+@[deprecated (since := "2026-12-19")] alias not_lt_argmin := not_lt_apply_argmin
+@[deprecated (since := "2026-12-19")] alias not_argmax_lt := not_apply_argmax_lt
+@[deprecated (since := "2026-12-19")] alias argminOn_le := apply_argminOn_le
+@[deprecated (since := "2026-12-19")] alias le_argmaxOn := le_apply_argmaxOn
+@[deprecated (since := "2026-12-19")] alias argmin_le := apply_argmin_le
+@[deprecated (since := "2026-12-19")] alias le_argmax := le_apply_argmax
 
 end LinearOrder
 
