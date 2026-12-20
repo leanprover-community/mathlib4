@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.RingHom.FinitePresentation
 import Mathlib.RingTheory.RingHom.Finite
 import Mathlib.RingTheory.RingHom.FiniteType
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Descent of finiteness conditions under faithfully flat maps
 

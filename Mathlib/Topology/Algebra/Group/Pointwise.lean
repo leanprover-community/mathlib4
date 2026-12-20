@@ -10,9 +10,6 @@ public import Mathlib.Topology.Maps.Proper.Basic
 
 import Mathlib.Topology.Algebra.Group.Subgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations on sets in topological groups
 -/

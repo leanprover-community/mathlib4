@@ -16,14 +16,14 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 This file defines the two-variable Jacobi theta function
 
-$$\theta(z, \tau) = \sum_{n \in \mathbb{Z}} \exp (2 i \pi n z + i \pi n ^ 2 \tau),$$
+$$`\theta(z, \tau) = \sum_{n \in \mathbb{Z}} \exp (2 i \pi n z + i \pi n ^ 2 \tau),`
 
 and proves the functional equation relating the values at `(z, τ)` and `(z / τ, -1 / τ)`,
 using Poisson's summation formula. We also show holomorphy (jointly in both variables).
 
 Additionally, we show some analogous results about the derivative (in the `z`-variable)
 
-$$\theta'(z, τ) = \sum_{n \in \mathbb{Z}} 2 \pi i n \exp (2 i \pi n z + i \pi n ^ 2 \tau).$$
+$$`\theta'(z, τ) = \sum_{n \in \mathbb{Z}} 2 \pi i n \exp (2 i \pi n z + i \pi n ^ 2 \tau).`
 
 (Note that the Mellin transform of `θ` will give us functional equations for `L`-functions
 of even Dirichlet characters, and that of `θ'` will do the same for odd Dirichlet characters.)
