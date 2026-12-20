@@ -40,7 +40,7 @@ abbreviations as well.
 
 ## TODO
 
-- Add `SimpleGraph.EmbeddingClass` analogous to `SimpleGraph.HomClass`.
+* Add `SimpleGraph.EmbeddingClass` analogous to `SimpleGraph.HomClass`.
 
 -/
 
