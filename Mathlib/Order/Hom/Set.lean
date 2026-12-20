@@ -16,7 +16,6 @@ public import Mathlib.Order.WellFounded
 
 @[expose] public section
 
-
 open OrderDual Set
 
 variable {α β γ : Type*}

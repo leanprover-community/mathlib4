@@ -5,14 +5,14 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Group.MinMax
 public import Mathlib.Algebra.Ring.FunLike
-public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Order.Setoid.Basic
+
+import Mathlib.Tactic.Positivity.Basic
 
 /-!
 # Cauchy sequences
@@ -863,7 +863,6 @@ protected theorem le_inf {a b c : CauSeq α abs} (hb : a ≤ b) (hc : a ≤ c) :
     exact Setoid.symm (CauSeq.inf_eq_left hc)
 
 /-! Note that `DistribLattice (CauSeq α abs)` is not true because there is no `PartialOrder`. -/
-
 
 protected theorem sup_inf_distrib_left (a b c : CauSeq α abs) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   ext fun _ ↦ max_min_distrib_left _ _ _

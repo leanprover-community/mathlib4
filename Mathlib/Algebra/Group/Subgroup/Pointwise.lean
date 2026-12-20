@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Pointwise.Set.Lattice
 public import Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas
-public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 
@@ -420,7 +419,6 @@ theorem smul_opposite_image_mul_preimage {H : Subgroup G} (g : G) (h : H.op) (s 
   smul_opposite_image_mul_preimage' g h s
 
 /-! ### Pointwise action -/
-
 
 section Monoid
 

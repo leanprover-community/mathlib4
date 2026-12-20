@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.IntegralDomain
 
 -- TODO: remove Mathlib.Algebra.CharP.Reduced and move the last two lemmas to Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Roots of unity
 
@@ -28,7 +25,7 @@ as a subgroup of the group of units.
 
 * `rootsOfUnity.isCyclic`: the roots of unity in an integral domain form a cyclic group.
 
-## Implementation details
+## Implementation notes
 
 It is desirable that `rootsOfUnity` is a subgroup,
 and it will mainly be applied to rings (e.g. the ring of integers in a number field) and fields.
@@ -324,9 +321,7 @@ def monoidHomMulEquivRootsOfUnityOfGenerator {G : Type*} [CommGroup G] {g : G}
     simp only [IsUnit.unit_spec, monoidHomOfForallMemZpowers_apply_gen]
   right_inv φ := Subtype.ext <| by
     simp only [monoidHomOfForallMemZpowers_apply_gen, IsUnit.unit_of_val_units]
-  map_mul' x y := by
-    simp only [MonoidHom.mul_apply, MulMemClass.mk_mul_mk, Subtype.mk.injEq, Units.ext_iff,
-      IsUnit.unit_spec, Units.val_mul]
+  map_mul' x y := by simp [Units.ext_iff]
 
 /-- The group of group homomorphisms from a finite cyclic group `G` of order `n` into another
 group `G'` is (noncanonically) isomorphic to the group of `n`th roots of unity in `G'`. -/

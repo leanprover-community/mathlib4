@@ -15,7 +15,6 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 public section
 
-
 open MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α]

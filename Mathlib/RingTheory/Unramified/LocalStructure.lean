@@ -22,15 +22,16 @@ Geometrically, this says that unramified morphisms locally are closed subsets of
 As a corollary, we also obtain results about the local structure of etale and smooth algebras.
 
 ## Main definition and results
-- `HasStandardEtaleSurjectionOn`: The predicate
+
+* `HasStandardEtaleSurjectionOn`: The predicate
   "there exists a standard etale algebra `A` over `R` that surjects onto `S[1/f]`".
-- `Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`:
+* `Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`:
   If `S` is a finite type `R`-algebra that is unramified at a prime `p`, then
   there exists a standard etale algebra over `R` that surjects onto `S[1/f]` for some `f ∉ p`.
-- `Algebra.IsEtaleAt.exists_isStandardEtale`:
+* `Algebra.IsEtaleAt.exists_isStandardEtale`:
   If `S` is a finitely presented `R`-algebra that is etale at a prime `p`, then
   `S[1/f]` is standard etale for some `f ∉ p`.
-- `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`:
+* `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`:
   If `S` is a finitely presented `R`-algebra that is smooth at a prime `p`, then
   there exists some `f ∉ p` such that `S[1/f]` is `R`-isomorphic to a standard etale algebra
   over `R[x₁,...,xₙ]`.
@@ -92,7 +93,8 @@ private theorem exists_hasStandardEtaleSurjectionOn_of_exists_adjoin_singleton_e
   convert Ideal.mk_ker.symm
   ext a
   · dsimp [-TensorProduct.algebraMap_apply]
-    rw [aeval_C, AlgEquiv.commutes]
+    -- This should be `rw` once the coercion of `RingHom.ofClass` is removed
+    erw [aeval_C, AlgEquiv.commutes]
     simp [← Ideal.Quotient.mk_algebraMap, I]
   · simpa [e] using! Polynomial.fiberEquivQuotient_tmul _ hx' P 1 X
 
@@ -420,7 +422,7 @@ theorem IsSmoothAt.exists_isStandardEtale_mvPolynomial
     simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq]
     exact (e.toAlgHom.comp_algebraMap_of_tower (R := R)).symm
   let e' : Localization.Away g₀ ≃ₐ[MvPolynomial (Fin n) R] Localization.Away (f * g) :=
-    { __ := e, commutes' r := rfl }
+    .ofCommutes e fun r ↦ rfl
   exact ⟨f * g, ‹p.IsPrime›.mul_notMem ‹_› ‹_›, n, ‹_›, ‹_›, .of_equiv e'⟩
 
 end Algebra

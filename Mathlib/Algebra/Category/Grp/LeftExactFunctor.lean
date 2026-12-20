@@ -32,7 +32,6 @@ can be shown that this construction gives a quasi-inverse to the whiskering oper
 
 open CategoryTheory MonoidalCategory Limits
 
-
 universe v v' u u'
 
 namespace AddCommGrpCat
@@ -100,7 +99,7 @@ noncomputable def unitIsoAux (F : C ⥤ AddCommGrpCat.{v}) [PreservesFiniteLimit
   -- `simp [types_tensorObj_def]` says
   simp only [types_tensorObj_def, TypeCat.Fun.toFun_apply, CategoryTheory.comp_apply,
     Equiv.toIso_hom_hom_apply, Functor.comp_obj, hom_add, tensor_apply, TypeCat.hom_ofHom,
-    TypeCat.Fun.coe_mk, AddMonoidHom.add_apply]
+    TypeCat.Fun.coe_mk, add_apply]
   rw [dsimp% [types_tensorObj_def, types_tensorUnit_def] μ_forget_apply]
   rfl
 
