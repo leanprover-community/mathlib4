@@ -147,6 +147,61 @@ example : wrap 21 = 21 := by
 
 end
 
+/-- Whether the default simproc set registers `n` in the `pre` and in the `post` phase. -/
+meta def phases (n : Name) : CoreM (Bool × Bool) := do
+  let s ← Meta.Simp.getSimprocs
+  let has (t : Meta.Simp.SimprocTree) := t.values.any (·.declName == n)
+  return (has s.pre, has s.post)
+
+-- By default an extension runs in both phases, and so does its simproc.
+norm_num_simproc evalWrapBoth (wrap _) where
+  eval := evalWrap.normNumExt.eval
+
+run_meta do
+  unless (← phases ``evalWrapBoth) == (true, true) do
+    throwError "the default extension should be registered as a `pre` and a `post` simproc"
+
+attribute [-simp] evalWrapBoth
+attribute [-norm_num] evalWrapBoth.normNumExt
+
+-- `pre := false` registers only a `post` simproc.
+norm_num_simproc evalWrapPost (wrap _) where
+  eval := evalWrap.normNumExt.eval
+  pre := false
+
+run_meta do
+  unless (← phases ``evalWrapPost) == (false, true) do
+    throwError "`pre := false` should register only a `post` simproc"
+
+example : wrap 21 = 21 := by simp
+
+attribute [-simp] evalWrapPost
+attribute [-norm_num] evalWrapPost.normNumExt
+
+-- `post := false` registers only a `pre` simproc, rather than a `post` one that never fires.
+norm_num_simproc evalWrapPre (wrap _) where
+  eval := evalWrap.normNumExt.eval
+  post := false
+
+run_meta do
+  unless (← phases ``evalWrapPre) == (true, false) do
+    throwError "`post := false` should register only a `pre` simproc"
+
+example : wrap 21 = 21 := by simp
+
+attribute [-simp] evalWrapPre
+attribute [-norm_num] evalWrapPre.normNumExt
+
+-- An extension that runs in neither phase would give a simproc that never fires.
+/--
+error: `norm_num_simproc` needs an extension with `pre := true` or `post := true`, since otherwise the simproc would never run.
+-/
+#guard_msgs in
+norm_num_simproc evalWrapNeither (wrap _) where
+  eval := evalWrap.normNumExt.eval
+  pre := false
+  post := false
+
 -- The bracketed names must name simproc sets, not arbitrary attributes.
 /-- error: Unknown attribute `[inline_proc]` -/
 #guard_msgs in

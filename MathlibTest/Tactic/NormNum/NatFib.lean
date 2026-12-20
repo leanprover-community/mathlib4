@@ -25,8 +25,8 @@ example : Nat.fib 12 + 6 = 150 := by norm_num
 section phases
 open Qq Mathlib.Meta.NormNum
 
-/-- An extension may opt out of `simp`'s post phase; the companion simproc then never fires,
-while `norm_num` still runs the extension in its own pre phase. -/
+/-- An extension may opt out of `simp`'s post phase; the companion simproc is then registered
+only in `simp`'s pre phase. -/
 local norm_num_simproc [simp] evalFibNoPost (Nat.fib _) where
   post := false
   eval {_ _} e := do
@@ -37,20 +37,14 @@ local norm_num_simproc [simp] evalFibNoPost (Nat.fib _) where
     let pf' : Q(IsNat (Nat.fib $x) $ey) := q(isNat_fib $p $pf)
     return .isNat sℕ ey pf'
 
-example : Nat.fib 12 = 144 := by
-  fail_if_success simp only [evalFibNoPost]
-  norm_num
+example : Nat.fib 12 = 144 := by simp [-evalNatFib]
 
--- `pre` cannot be honoured by a `post` simproc, so it is rejected rather than ignored.
-/-- error: `norm_num_simproc` generates a `post` simproc, so the `pre` field has no effect on it. Declare the extension with `@[norm_num]` and write the simproc separately if you need one in `simp`'s pre phase. -/
+-- The anonymous-constructor form is read the same way.
+/--
+error: `norm_num_simproc` needs an extension with `pre := true` or `post := true`, since otherwise the simproc would never run.
+-/
 #guard_msgs in
-norm_num_simproc [simp] fibBadPre (Nat.fib _) where
-  pre := false
-  eval {_ _} e := failure
-
--- The same applies to the anonymous-constructor form.
-/-- error: `norm_num_simproc` generates a `post` simproc, so the `pre` field has no effect on it. Declare the extension with `@[norm_num]` and write the simproc separately if you need one in `simp`'s pre phase. -/
-#guard_msgs in
-norm_num_simproc [simp] fibBadPre' (Nat.fib _) := { pre := false, eval := fun _ => failure }
+norm_num_simproc [simp] fibNeither (Nat.fib _) :=
+  { pre := false, post := false, eval := fun _ => failure }
 
 end phases
