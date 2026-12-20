@@ -377,9 +377,8 @@ lemma Multiset.norm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset 
   simpa using List.norm_prod_le' (by simpa using hm)
 
 lemma Multiset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
-    ‖m.prod‖₊ ≤ (m.map nnNorm).prod := by
-  rcases m with ⟨l⟩
-  simpa using List.nnNorm_prod_le' (by simpa using hm)
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  (m.norm_prod_le' hm).trans_eq <| by simp [NNReal.coe_multiset_prod]
 
 lemma Multiset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
     ‖m.prod‖ ≤ (m.map norm).prod := by
@@ -387,9 +386,8 @@ lemma Multiset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass �
   simpa using List.norm_prod_le l
 
 lemma Multiset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
-    ‖m.prod‖₊ ≤ (m.map nnNorm).prod := by
-  rcases m with ⟨l⟩
-  simpa using List.nnNorm_prod_le l
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  m.norm_prod_le.trans_eq <| by simp [NNReal.coe_multiset_prod]
 
 theorem Finset.norm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
