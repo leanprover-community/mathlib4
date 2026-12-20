@@ -73,8 +73,10 @@ lemma hasPeriod_zero (w : List α) : HasPeriod w 0 := by
   simp [HasPeriod]
 
 @[simp]
-lemma hasPeriod_of_length_le (w : List α) (p : ℕ) (large : w.length ≤ p) : HasPeriod w p := by
+lemma HasPeriod.of_length_le (w : List α) (p : ℕ) (large : w.length ≤ p) : HasPeriod w p := by
   rw [HasPeriod]; simp_all [(take_eq_self_iff w).mpr large]
+
+@[deprecated (since := "2026-12-19")] alias hasPeriod_of_length_le := HasPeriod.of_length_le
 
 lemma hasPeriod_empty (p : ℕ) : HasPeriod ([] : List α) p := by
   simp
@@ -239,25 +241,34 @@ repetition `(replicate n l).flatten` has period `l.length`, and conversely a lis
 period `p` and length exactly `r * p` is the `r`-fold repetition of its length-`p` prefix.
 -/
 
-/-- The `n`-fold repetition of a list has `l.length` as a period. -/
-lemma hasPeriod_flatten_replicate (n : ℕ) (l : List α) :
-    (replicate n l).flatten.HasPeriod l.length := by
+/-- If `w` has period `p` and `p` divides `w.length`, then the `n`-fold repetition of `w`
+has period `p`. -/
+lemma HasPeriod.flatten_replicate {p : ℕ} {w : List α} (hw : w.HasPeriod p)
+    (hp : p ∣ w.length) (n : ℕ) : (replicate n w).flatten.HasPeriod p := by
   match n with
-  | 0 | 1 => simp
+  | 0 => simp
+  | 1 => simpa using hw
   | n + 2 =>
-    have ih := hasPeriod_flatten_replicate (n + 1) l
-    have htake : (replicate (n + 1) l).flatten.take l.length = l := by
+    have ih := hw.flatten_replicate hp (n + 1)
+    have htake : (replicate (n + 1) w).flatten.take w.length = w := by
       rw [replicate_succ, flatten_cons, take_append_of_le_length le_rfl, take_length]
-    have hlen : l.length ≤ (replicate (n + 1) l).flatten.length := by
-      simpa using Nat.le_mul_of_pos_left l.length (Nat.succ_pos n)
-    have h := ih.take_append l.length l.length (replicate (n + 1) l).flatten
-      (dvd_refl l.length) hlen
+    have hlen : w.length ≤ (replicate (n + 1) w).flatten.length := by
+      simpa using Nat.le_mul_of_pos_left w.length (Nat.succ_pos n)
+    have h := ih.take_append p w.length (replicate (n + 1) w).flatten hp hlen
     rw [htake] at h
     rwa [replicate_succ, flatten_cons]
 
+lemma hasPeriod_flatten_replicate_iff {p n : ℕ} {w : List α} (hp : p ∣ w.length)
+    (hn : n ≠ 0) :
+    (replicate n w).flatten.HasPeriod p ↔ w.HasPeriod p := by
+  refine ⟨fun h ↦ h.infix ?_, fun hw ↦ hw.flatten_replicate hp n⟩
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  rw [replicate_succ]
+  exact (prefix_append _ _).isInfix
+
 /-- A list with period `p` and length `r * p` is the `r`-fold repetition of its
-length-`p` prefix. This is the converse of `hasPeriod_flatten_replicate`. -/
-lemma eq_flatten_replicate_of_hasPeriod {w : List α} {p r : ℕ} (per : w.HasPeriod p)
+length-`p` prefix. -/
+lemma HasPeriod.eq_flatten_replicate {w : List α} {p r : ℕ} (hper : w.HasPeriod p)
     (hlen : w.length = r * p) : w = (replicate r (w.take p)).flatten := by
   induction r generalizing w with
   | zero =>
@@ -269,13 +280,13 @@ lemma eq_flatten_replicate_of_hasPeriod {w : List α} {p r : ℕ} (per : w.HasPe
       have hw : w.length ≤ p := by simpa using Nat.le_of_eq hlen
       rw [take_of_length_le hw]
       simp
-    · have hdrop_per : (w.drop p).HasPeriod p := per.infix (drop_suffix p w).isInfix
+    · have hdrop_per : (w.drop p).HasPeriod p := hper.infix (drop_suffix p w).isInfix
       have hdrop_len : (w.drop p).length = r * p := by
         rw [length_drop, hlen, Nat.succ_mul, Nat.add_sub_cancel]
       have hp_le : p ≤ (w.drop p).length := by
         rw [hdrop_len]; exact Nat.le_mul_of_pos_left p hr
       have hroot : (w.drop p).take p = w.take p := by
-        rw [prefix_iff_eq_take.mp (per.drop_prefix p), take_take, min_eq_left hp_le]
+        rw [prefix_iff_eq_take.mp (hper.drop_prefix p), take_take, min_eq_left hp_le]
       calc w = w.take p ++ w.drop p := (take_append_drop p w).symm
         _ = w.take p ++ (replicate r ((w.drop p).take p)).flatten := by
           rw [← ih hdrop_per hdrop_len]
