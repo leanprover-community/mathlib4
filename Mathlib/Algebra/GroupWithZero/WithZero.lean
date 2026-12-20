@@ -5,6 +5,8 @@ Authors: Mario Carneiro, Johan Commelin
 -/
 module
 
+public import Mathlib.Algebra.Divisibility.Hom
+public import Mathlib.Algebra.Group.WithOne.Defs
 public import Mathlib.Algebra.Group.WithOne.Map
 public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Data.Nat.Cast.Defs

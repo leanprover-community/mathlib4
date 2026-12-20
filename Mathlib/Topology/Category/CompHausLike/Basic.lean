@@ -9,8 +9,6 @@ public import Mathlib.Topology.Category.TopCat.Basic
 
 import Mathlib.CategoryTheory.Functor.EpiMono
 
-set_option doc.verso.module false
-
 /-!
 # Categories of Compact Hausdorff Spaces
 
@@ -23,8 +21,9 @@ spaces. It consists of the data of a topological space, satisfying the additiona
 being compact and Hausdorff, and satisfying `P`. We give a category structure to `CompHausLike P`
 induced by the forgetful functor to topological spaces.
 
-It used to be the case (before https://github.com/leanprover-community/mathlib4/pull/12930 was merged) that several different categories of compact
-Hausdorff spaces, possibly satisfying some extra property, were defined from scratch in this way.
+It used to be the case (before {url}`https://github.com/leanprover-community/mathlib4/pull/12930`
+was merged) that several different categories of compact Hausdorff spaces, possibly satisfying
+some extra property, were defined from scratch in this way.
 For example, one would define a structure `CompHaus` as follows:
 
 ```lean
@@ -37,7 +36,7 @@ structure CompHaus where
 and give it the category structure induced from topological spaces. Then the category of profinite
 spaces was defined as follows:
 
-```lean
+```code lean
 structure Profinite where
   toCompHaus : CompHaus
   [isTotallyDisconnected : TotallyDisconnectedSpace toCompHaus]
