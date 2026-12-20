@@ -320,7 +320,7 @@ lemma filtration.isPushout (j : Fin p) :
   · simp
   · cat_disch
 
-lemma filtration.exists_desc
+private lemma filtration.exists_desc
     {X : SSet.{u}} {j : Fin (p + 1)}
     (α : ∀ (i : Fin (p + 1)) (_ : i ≤ j), Δ[p + 1] ⟶ X)
     (hα : ∀ (i : Fin p) (hi : i.succ ≤ j),
