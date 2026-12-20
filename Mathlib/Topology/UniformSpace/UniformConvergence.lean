@@ -652,7 +652,7 @@ there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly on `p'`.
 
 Note that `p` does not have to be countably generated. -/
-theorem TendstoUniformlyOnFilter.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+theorem TendstoUniformlyOnFilter.exists_seq [p.NeBot] [(𝓤 Y).IsCountablyGenerated]
     (h : TendstoUniformlyOnFilter F f p p') {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
     ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformlyOnFilter (fun n ↦ F (u n)) f atTop p' :=
   (tendstoUniformlyOnFilter_iff_tendsto.1 h).exists_seq_tendsto_prod hP
@@ -664,7 +664,7 @@ there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly on `s`.
 
 Note that `p` does not have to be countably generated. -/
-theorem TendstoUniformlyOn.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+theorem TendstoUniformlyOn.exists_seq [p.NeBot] [(𝓤 Y).IsCountablyGenerated]
     (h : TendstoUniformlyOn F f p s) {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
     ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformlyOn (fun n ↦ F (u n)) f atTop s := by
   simpa only [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter] using
@@ -677,7 +677,7 @@ there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly.
 
 Note that `p` does not have to be countably generated. -/
-theorem TendstoUniformly.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+theorem TendstoUniformly.exists_seq [p.NeBot] [(𝓤 Y).IsCountablyGenerated]
     (h : TendstoUniformly F f p) {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
     ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformly (fun n ↦ F (u n)) f atTop := by
   simpa only [tendstoUniformly_iff_tendstoUniformlyOnFilter] using
