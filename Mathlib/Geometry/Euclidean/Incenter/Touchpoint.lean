@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 
 import Mathlib.Topology.Instances.Sign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Touchpoints and tangency for inspheres and exspheres.
 

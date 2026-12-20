@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.FieldTheory.Minpoly.IsConjRoot
 public import Mathlib.FieldTheory.SeparableDegree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Krasner's Lemma
 

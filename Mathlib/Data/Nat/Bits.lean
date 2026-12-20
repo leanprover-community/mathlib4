@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Defs
 public import Mathlib.Data.Nat.BinaryRec
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional properties of binary recursion on `Nat`
 

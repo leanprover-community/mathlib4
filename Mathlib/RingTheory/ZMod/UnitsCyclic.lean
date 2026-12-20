@@ -13,9 +13,6 @@ public import Mathlib.GroupTheory.Complement
 
 import Mathlib.Data.Nat.Choose.Dvd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Cyclicity of the units of `ZMod n`
 
 `ZMod.isCyclic_units_iff` : `(ZMod n)ˣ` is cyclic iff

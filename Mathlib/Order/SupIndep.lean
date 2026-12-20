@@ -14,9 +14,6 @@ public import Mathlib.Tactic.FinCases
 
 import Mathlib.Data.Finset.Lattice.Union
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Supremum independence
 

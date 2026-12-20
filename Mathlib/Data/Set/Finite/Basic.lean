@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic.Nontriviality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sets
 

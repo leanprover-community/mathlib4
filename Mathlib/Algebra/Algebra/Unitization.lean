@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Star.StarProjection
 
 import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unitization of a non-unital algebra
 

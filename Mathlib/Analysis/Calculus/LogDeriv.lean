@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.ZPow
 public import Mathlib.Analysis.Calculus.MeanValue
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Logarithmic Derivatives
 
@@ -116,6 +113,7 @@ theorem logDeriv_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'} {
     · exact hd.1
     · exact .finsetProd hd.2
 
+-- TODO: this lemma is misnamed; the name suggests an eta-expanded version of logDeriv_zpow
 lemma logDeriv_fun_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 𝕜 f x) (n : ℤ) :
     logDeriv (f · ^ n) x = n * logDeriv f x := by
   rcases eq_or_ne n 0 with rfl | hn; · simp
@@ -125,6 +123,7 @@ lemma logDeriv_fun_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 
       deriv_zpow, logDeriv_apply]
     simp [field, zpow_sub_one₀ hf]
 
+-- TODO: this lemma is misnamed; the name suggests an eta-expanded version of logDeriv_pow
 lemma logDeriv_fun_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hdf : DifferentiableAt 𝕜 f x) (n : ℕ) :
     logDeriv (f · ^ n) x = n * logDeriv f x :=
   mod_cast logDeriv_fun_zpow hdf n

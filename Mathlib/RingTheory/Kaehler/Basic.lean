@@ -10,11 +10,6 @@ public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.Tactic.SuppressCompilation
 
-import Mathlib.RingTheory.IsTensorProduct
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The module of Kähler differentials
 

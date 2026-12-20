@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.ExteriorPower.Pairing
 
 import Mathlib.RingTheory.Finiteness.Subalgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructs a basis for exterior powers
 -/

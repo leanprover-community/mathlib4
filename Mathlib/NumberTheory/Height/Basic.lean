@@ -12,9 +12,6 @@ import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 import Mathlib.RingTheory.Nilpotent.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic theory of heights
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard subspaces of a Hilbert space
 

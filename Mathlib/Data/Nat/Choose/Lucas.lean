@@ -10,9 +10,6 @@ public import Mathlib.Data.ZMod.Basic
 
 import Mathlib.RingTheory.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lucas's theorem
 

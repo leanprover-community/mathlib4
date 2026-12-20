@@ -15,9 +15,7 @@ Given two metric spaces, one can put the max distance on their product, but ther
 a whole family of natural distances, indexed by a parameter `p : ℝ≥0∞`, that also induce
 the product topology. We define them in this file. For `0 < p < ∞`, the distance on `α × β`
 is given by
-$$
-d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.
-$$
+$$`  d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.  `
 For `p = ∞` the distance is the supremum of the distances and `p = 0` the distance is the
 cardinality of the elements that are not equal.
 
@@ -313,7 +311,7 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note [forgetful inheritance]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
@@ -377,7 +375,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
@@ -998,13 +996,12 @@ lemma idemFst_apply (x : WithLp p (α × β)) : idemFst x = toLp p (x.fst, 0) :=
 
 lemma idemSnd_apply (x : WithLp p (α × β)) : idemSnd x = toLp p (0, x.snd) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma idemFst_add_idemSnd :
-    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoidHom.ext
+    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoid.End.ext
   fun x => by
-    rw [AddMonoidHom.add_apply, idemFst_apply, idemSnd_apply, AddMonoid.End.coe_one, id_eq,
-      ← toLp_add, Prod.mk_add_mk, zero_add, add_zero]
+    rw [add_apply, idemFst_apply, idemSnd_apply, one_apply_eq_self, ← toLp_add,
+      Prod.mk_add_mk, zero_add, add_zero]
     rfl
 
 lemma idemFst_compl : (1 : AddMonoid.End (WithLp p (α × β))) - idemFst = idemSnd := by

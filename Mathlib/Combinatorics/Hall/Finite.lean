@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Powerset
 
 import Mathlib.Data.Set.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hall's Marriage Theorem for finite index types
 

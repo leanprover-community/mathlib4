@@ -8,13 +8,9 @@ module
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.GroupTheory.GroupAction.Blocks
 
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Order.Setoid.Partition.Card
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Primitive actions

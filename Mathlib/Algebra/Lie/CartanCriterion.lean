@@ -8,14 +8,10 @@ module
 public import Mathlib.Algebra.Lie.Killing
 public import Mathlib.LinearAlgebra.Lagrange
 
-import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cartan's criteria

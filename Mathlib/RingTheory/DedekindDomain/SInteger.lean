@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `S`-integers and `S`-units of fraction fields of Dedekind domains
 

@@ -14,9 +14,6 @@ public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
 
 import Mathlib.Analysis.Convex.PathConnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard simplex
 

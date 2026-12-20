@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fernique's theorem for rotation-invariant measures
 

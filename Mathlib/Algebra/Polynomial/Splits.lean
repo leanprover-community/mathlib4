@@ -335,7 +335,7 @@ theorem Splits.eval_derivative [DecidableEq R] (hf : f.Splits) (x : R) :
   simp [derivative_prod, eval_multisetSum, eval_multiset_prod]
 
 /-- Let `f` be a monic polynomial over that splits. Let `x` be a root of `f`.
-Then $f'(r) = \prod_{a}(x-a)$, where the product in the RHS is taken over all roots of `f`,
+Then $`f'(r) = \prod_{a}(x-a)`, where the product in the RHS is taken over all roots of `f`,
 with the multiplicity of `x` reduced by one. -/
 theorem Splits.eval_root_derivative [DecidableEq R] (hf : f.Splits) (hm : f.Monic) {x : R}
     (hx : x ∈ f.roots) : eval x f.derivative = ((f.roots.erase x).map (x - ·)).prod := by

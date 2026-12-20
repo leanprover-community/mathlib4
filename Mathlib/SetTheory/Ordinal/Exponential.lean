@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Log
 public import Mathlib.SetTheory.Ordinal.Family
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinal exponential
 

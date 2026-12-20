@@ -373,7 +373,7 @@ instance instDFunLike : DFunLike (lp E p) α E where
   coe := toFun
   coe_injective | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe {α : Type*} (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0∞)
     (f : lp E p) : Π i, E i :=
   f
@@ -441,7 +441,7 @@ variable (p E) in
 /-- Coercion to function as an `AddMonoidHom`. -/
 @[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-11-27")]
 def coeFnAddMonoidHom : lp E p →+ (Π i, E i) :=
-  FunLike.coeAddMonoidHom (lp E p) α E
+  FunLike.coeAddMonoidHom (lp E p)
 
 @[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-11-27")]
 theorem coeFnAddMonoidHom_apply (x : lp E p) : coeFnAddMonoidHom E p x = ⇑x := rfl
@@ -452,13 +452,13 @@ theorem coeFn_sum {ι : Type*} (f : ι → lp E p) (s : Finset ι) :
   FunLike.coe_sum s f
 
 protected theorem range_coeAddMonoidHom_mono {p q : ℝ≥0∞} (hpq : q ≤ p) :
-    (FunLike.coeAddMonoidHom (lp E q) α E).range ≤ (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    (FunLike.coeAddMonoidHom (lp E q)).range ≤ (FunLike.coeAddMonoidHom (lp E p)).range :=
   fun _ hf ↦ lp.range_coe_mono hpq hf
 
 @[deprecated (since := "2026-11-27")] alias monotone := lp.range_coeAddMonoidHom_mono
 
 protected theorem monotone_range_coeAddMonoidHom :
-    Monotone fun p ↦ (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    Monotone fun p ↦ (FunLike.coeAddMonoidHom (lp E p)).range :=
   fun _ _ ↦ lp.range_coeAddMonoidHom_mono
 
 section Inclusion
@@ -788,7 +788,7 @@ def _root_.lpSubmodule : Submodule 𝕜 (Π i, E i) :=
 @[deprecated "use `LinearMap.range (FunLike.coeLinearMap 𝕜 (lp E p))`"
   (since := "2026-11-27")]
 theorem coe_lpSubmodule :
-    (lpSubmodule 𝕜 E p).toAddSubgroup = (FunLike.coeAddMonoidHom (lp E p) α E).range :=
+    (lpSubmodule 𝕜 E p).toAddSubgroup = (FunLike.coeAddMonoidHom (lp E p)).range :=
   rfl
 
 theorem norm_const_smul_le (hp : p ≠ 0) (c : 𝕜) (f : lp E p) : ‖c • f‖ ≤ ‖c‖ * ‖f‖ := by
@@ -1279,7 +1279,7 @@ protected theorem hasSum_single [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : lp E p) :
 
 /-- Two continuous additive maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousAddMonoidHom
     {F : Type*} [AddCommMonoid F] [TopologicalSpace F] [T2Space F]
@@ -1295,7 +1295,7 @@ theorem ext_continuousAddMonoidHom
 
 /-- Two continuous linear maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousLinearMap
     {F : Type*} [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] [T2Space F]
@@ -1379,7 +1379,7 @@ open scoped Topology uniformity
 
 /-- The coercion from `lp E p` to `Π i, E i` is uniformly continuous. -/
 theorem uniformContinuous_coe [_i : Fact (1 ≤ p)] :
-    UniformContinuous (α := lp E p) ((↑) : lp E p → Π i, E i) :=
+    UniformContinuous (X := lp E p) ((↑) : lp E p → Π i, E i) :=
   uniformContinuous_pi.2 fun i ↦ (lipschitzWith_one_eval p i).uniformContinuous
 
 variable {ι : Type*} {l : Filter ι} [Filter.NeBot l]

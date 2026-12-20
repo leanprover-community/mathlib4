@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The Fourier transform of the convolution
 
 In this file we calculate the Fourier transform of a convolution.
