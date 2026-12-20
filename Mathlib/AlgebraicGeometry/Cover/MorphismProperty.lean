@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covers of schemes
 
@@ -27,7 +24,6 @@ immersions can be used to deduce these assumptions in the general case.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

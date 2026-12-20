@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Determinants in free (finite) modules
 
@@ -23,7 +20,6 @@ free (finite) modules over any commutative ring.
 -/
 
 public section
-
 
 @[simp high]
 theorem LinearMap.det_zero'' {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
