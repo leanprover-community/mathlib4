@@ -339,7 +339,7 @@ theorem normal_iInf : (⨅ P : Sylow p G, (P : Subgroup G)).Normal where
 /-- The intersection of all Sylow `p`-subgroups of `G` is a `p`-group, being contained in one of
 them. -/
 theorem isPGroup_iInf : IsPGroup p ↥(⨅ P : Sylow p G, (P : Subgroup G)) :=
-  (Classical.arbitrary (Sylow p G)).2.to_le (iInf_le _ _)
+  (Classical.arbitrary (Sylow p G)).isPGroup.to_le (iInf_le _ _)
 
 end Sylow
 

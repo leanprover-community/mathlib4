@@ -28,8 +28,14 @@ Because `pCore p H` is a `Subgroup G` that is only normal **in `H`** (not in
 `G` in general), its normality and characteristicity are stated for the
 relative subgroup `(pCore p H).subgroupOf H`, not for `pCore p H` itself.
 
+There are two versions. `Group.pCore p G` is the `p`-core of the group `G` itself, as a
+`Subgroup G`, and is normal and characteristic in `G`. `Subgroup.pCore p H` is the `p`-core of a
+subgroup `H`, defined as the image of `Group.pCore p H` in `G`; `Subgroup.subgroupOf_pCore_eq` and
+`Subgroup.pCore_top` relate the two.
+
 ## Main definitions
 
+* `Group.pCore p G` : the `p`-core `O_p(G)` of the group `G`.
 * `Subgroup.pCore p H` : the `p`-core of `H`, classically denoted `O_p(H)`,
   as a `Subgroup G` contained in `H`.
 
@@ -57,6 +63,95 @@ relative subgroup `(pCore p H).subgroupOf H`, not for `pCore p H` itself.
 
 public section
 
+namespace Group
+
+variable (p : ℕ) (G : Type*) [Group G]
+
+/-- The **`p`-core** `O_p(G)` of a group `G`: the intersection of its Sylow `p`-subgroups,
+which is its largest normal `p`-subgroup (`Group.le_pCore`). See `Subgroup.pCore` for the
+`p`-core of a subgroup. -/
+@[expose] def pCore : Subgroup G :=
+  ⨅ P : Sylow p G, (P : Subgroup G)
+
+variable {p G}
+
+theorem pCore_eq_iInf_sylow : pCore p G = ⨅ P : Sylow p G, (P : Subgroup G) :=
+  rfl
+
+theorem mem_pCore_iff_forall_sylow {x : G} : x ∈ pCore p G ↔ ∀ P : Sylow p G, x ∈ P :=
+  Subgroup.mem_iInf
+
+theorem pCore_le_sylow (P : Sylow p G) : pCore p G ≤ P :=
+  iInf_le _ P
+
+/-- The `p`-core is a `p`-group. -/
+theorem isPGroup_pCore : IsPGroup p (pCore p G) :=
+  Sylow.isPGroup_iInf
+
+instance normal_pCore : (pCore p G).Normal :=
+  Sylow.normal_iInf
+
+/-- The universal property: a normal `p`-subgroup is contained in the `p`-core. -/
+theorem le_pCore {N : Subgroup G} [N.Normal] (h : IsPGroup p N) : N ≤ pCore p G :=
+  le_iInf fun P => h.le_sylow_of_normal P
+
+theorem le_pCore_iff {N : Subgroup G} [N.Normal] : N ≤ pCore p G ↔ IsPGroup p N :=
+  ⟨fun h => isPGroup_pCore.to_le h, le_pCore⟩
+
+/-- The `p`-core is the supremum of the normal `p`-subgroups. -/
+theorem pCore_eq_iSup :
+    pCore p G = ⨆ N : {N : Subgroup G // N.Normal ∧ IsPGroup p N}, (N : Subgroup G) :=
+  le_antisymm
+    (le_iSup (fun N : {N : Subgroup G // N.Normal ∧ IsPGroup p N} => (N : Subgroup G))
+      ⟨pCore p G, normal_pCore, isPGroup_pCore⟩)
+    (iSup_le fun N => have := N.property.1; le_pCore N.property.2)
+
+theorem mem_pCore_iff {x : G} :
+    x ∈ pCore p G ↔ ∃ N : Subgroup G, N.Normal ∧ IsPGroup p N ∧ x ∈ N :=
+  ⟨fun hx => ⟨pCore p G, normal_pCore, isPGroup_pCore, hx⟩,
+    fun ⟨_, _, hP, hxN⟩ => le_pCore hP hxN⟩
+
+instance characteristic_pCore : (pCore p G).Characteristic :=
+  Subgroup.characteristic_iff_comap_le.mpr fun ϕ =>
+    le_pCore (isPGroup_pCore.comap_of_injective ϕ.toMonoidHom ϕ.injective)
+
+/-- The `p`-core is trivial iff there is no non-trivial normal `p`-subgroup. -/
+theorem pCore_eq_bot_iff :
+    pCore p G = ⊥ ↔ ∀ N : Subgroup G, N.Normal → IsPGroup p N → N = ⊥ :=
+  ⟨fun h _ _ hP => le_bot_iff.mp (h ▸ le_pCore hP),
+    fun h => h _ normal_pCore isPGroup_pCore⟩
+
+/-- The `p`-core is everything iff `G` is a `p`-group. -/
+theorem pCore_eq_top_iff : pCore p G = ⊤ ↔ IsPGroup p G :=
+  ⟨fun h => (h ▸ isPGroup_pCore).of_equiv Subgroup.topEquiv,
+    fun h => top_le_iff.mp (le_pCore (h.of_equiv Subgroup.topEquiv.symm))⟩
+
+/-- A Sylow `p`-subgroup equals the `p`-core iff it is normal. -/
+theorem pCore_eq_sylow_iff_normal (P : Sylow p G) :
+    pCore p G = P ↔ (P : Subgroup G).Normal :=
+  ⟨fun h => h ▸ normal_pCore, fun _ => le_antisymm (pCore_le_sylow P) (le_pCore P.isPGroup)⟩
+
+section Hom
+
+variable {G' : Type*} [Group G']
+
+theorem map_pCore_le_of_surjective (f : G →* G') (hf : Function.Surjective f) :
+    (pCore p G).map f ≤ pCore p G' :=
+  have : ((pCore p G).map f).Normal := normal_pCore.map f hf
+  le_pCore (isPGroup_pCore.map f)
+
+/-- A group isomorphism carries the `p`-core onto the `p`-core. -/
+theorem map_pCore_of_mulEquiv (e : G ≃* G') : (pCore p G).map (e : G →* G') = pCore p G' := by
+  refine le_antisymm (map_pCore_le_of_surjective _ e.surjective) ?_
+  calc pCore p G' = ((pCore p G').map (e.symm : G' →* G)).map (e : G →* G') := by
+        rw [Subgroup.map_map]; simp
+    _ ≤ (pCore p G).map (e : G →* G') :=
+        Subgroup.map_mono (map_pCore_le_of_surjective _ e.symm.surjective)
+
+end Hom
+
+end Group
+
 namespace Subgroup
 
 open scoped Pointwise
@@ -74,8 +169,12 @@ not of this form: `IsPGroup 0` holds vacuously, so the only Sylow `0`-subgroup o
 `pCore 0 H = H` (`pCore_zero`), rather than the `⊥` that `Nat.primeFactors 0 = ∅` would
 suggest. -/
 -- Intersect before mapping, so that `pCore_le` does not need `Sylow p H` to be nonempty.
-def pCore (p : ℕ) (H : Subgroup G) : Subgroup G :=
-  (⨅ P : Sylow p H, (P : Subgroup H)).map H.subtype
+@[expose] def pCore (p : ℕ) (H : Subgroup G) : Subgroup G :=
+  (Group.pCore p H).map H.subtype
+
+/-- The `p`-core of `H` is the image in `G` of the `p`-core of the group `H`. -/
+theorem pCore_eq_map_pCore : pCore p H = (Group.pCore p H).map H.subtype :=
+  rfl
 
 /-- The `p`-core equals the intersection of all Sylow `p`-subgroups of `H`,
 embedded into `G`. -/
@@ -91,6 +190,16 @@ theorem pCore_le : pCore p H ≤ H := by
 theorem subgroupOf_pCore_eq_iInf_sylow :
     (pCore p H).subgroupOf H = ⨅ P : Sylow p H, (P : Subgroup H) := by
   simp [pCore_eq_iInf_sylow]
+
+/-- Computed inside `H`, the `p`-core of `H` is the `p`-core of the group `H`. -/
+@[simp]
+theorem subgroupOf_pCore_eq : (pCore p H).subgroupOf H = Group.pCore p H :=
+  subgroupOf_pCore_eq_iInf_sylow
+
+/-- The `p`-core of `⊤` is the `p`-core of `G`. -/
+@[simp]
+theorem pCore_top : pCore p (⊤ : Subgroup G) = Group.pCore p G := by
+  exact Group.map_pCore_of_mulEquiv topEquiv
 
 /-- The `p`-core, computed inside `H`, is a `p`-group. -/
 theorem isPGroup_subgroupOf_pCore : IsPGroup p ((pCore p H).subgroupOf H) := by
@@ -138,7 +247,7 @@ theorem subgroupOf_pCore :
   le_antisymm
     (le_iSup (fun N : {N : Subgroup H // N.Normal ∧ IsPGroup p N} => (N : Subgroup H))
       ⟨(pCore p H).subgroupOf H, normal_subgroupOf_pCore, isPGroup_subgroupOf_pCore⟩)
-    (iSup_le fun N => have := N.2.1; le_subgroupOf_pCore N.2.2)
+    (iSup_le fun N => have := N.property.1; le_subgroupOf_pCore N.property.2)
 
 /-- The `p`-core as a supremum of the normal `p`-subgroups of `H`, embedded into `G`. -/
 theorem pCore_eq_iSup :
@@ -231,7 +340,7 @@ theorem pCore_one : pCore 1 H = ⊥ := by
 /-- The `p`-core of `H`, computed inside `H`, coincides with a normal Sylow `p`-subgroup. -/
 theorem subgroupOf_pCore_eq_sylow_of_normal (P : Sylow p H) [(P : Subgroup H).Normal] :
     (pCore p H).subgroupOf H = (P : Subgroup H) :=
-  le_antisymm (subgroupOf_pCore_le_sylow P) (le_subgroupOf_pCore P.2)
+  le_antisymm (subgroupOf_pCore_le_sylow P) (le_subgroupOf_pCore P.isPGroup)
 
 /-- A Sylow `p`-subgroup of `H` equals the `p`-core (inside `H`) iff it is normal. -/
 theorem subgroupOf_pCore_eq_sylow_iff_normal (P : Sylow p H) :
@@ -259,9 +368,9 @@ theorem pCore_eq_biSup :
   have hcomap : ((N : Subgroup H).map H.subtype).subgroupOf H = (N : Subgroup H) :=
     comap_map_eq_self_of_injective H.subtype_injective _
   have hnorm : (((N : Subgroup H).map H.subtype).subgroupOf H).Normal := by
-    rw [hcomap]; exact N.2.1
+    rw [hcomap]; exact N.property.1
   refine le_iSup_of_le ((N : Subgroup H).map H.subtype) (le_iSup_of_le (map_subtype_le _) ?_)
-  exact le_iSup_of_le hnorm (le_iSup_of_le (N.2.2.map _) le_rfl)
+  exact le_iSup_of_le hnorm (le_iSup_of_le (N.property.2.map _) le_rfl)
 
 section Hom
 
@@ -274,8 +383,8 @@ theorem map_pCore_le_pCore (f : G →* G') : (pCore p H).map f ≤ pCore p (H.ma
   rw [Subgroup.map_map,
     show f.comp H.subtype = (H.map f).subtype.comp (f.subgroupMap H) from rfl,
     ← Subgroup.map_map]
-  have := N.2.1.map _ (f.subgroupMap_surjective H)
-  exact le_pCore (N.2.2.map _)
+  have := N.property.1.map _ (f.subgroupMap_surjective H)
+  exact le_pCore (N.property.2.map _)
 
 /-- Adjoint form of `map_pCore_le_pCore`. -/
 theorem pCore_le_comap_pCore (f : G →* G') :
