@@ -55,6 +55,7 @@ theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_val_Ioc
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
+
 theorem Icc_eq_finset_preimage : Icc a b = (Icc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
   ext; simp
 
