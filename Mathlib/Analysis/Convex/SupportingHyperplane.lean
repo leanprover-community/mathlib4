@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.LocallyConvex.Separation
 
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Supporting Hyperplane Theorem
@@ -56,12 +55,12 @@ a continuous nonzero linear functional `f` such that `f x = f y` for all `y ∈ 
 theorem Convex.exists_hyperplane_containing_of_interior_eq_empty
     [Nontrivial E] (hs : Convex ℝ s) (hi : interior s = ∅) (hx : x ∈ closure s) :
     ∃ f : StrongDual ℝ E, f ≠ 0 ∧ ∀ y ∈ s, f x = f y := by
-  obtain ⟨f, hf, hs⟩ :=
+  obtain ⟨f, hf, hsf⟩ :=
     Submodule.exists_le_ker_of_ne_top _ (hs.interior_eq_empty_iff_vectorSpan_ne_top.1 hi)
   refine ⟨_, LinearMap.toContinuousLinearMap.map_ne_zero_iff.mpr hf, fun y hy ↦ ?_⟩
   apply (isClosed_eq f.continuous_of_finiteDimensional continuous_const).closure_subset_iff.mpr _ hx
   intro z hz
-  simpa [sub_eq_zero] using hs (vsub_mem_vectorSpan ℝ hz hy)
+  simpa [sub_eq_zero] using hsf (vsub_mem_vectorSpan ℝ hz hy)
 
 /--
 **Supporting hyperplane theorem**: Given a convex set `s` and a point `x ∈ frontier s`,
