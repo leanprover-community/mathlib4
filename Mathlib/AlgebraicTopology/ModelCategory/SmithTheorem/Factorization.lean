@@ -35,8 +35,26 @@ The proof proceeds as follows. The given morphism `f : X ⟶ Y` can be thought
 as an object in the category `Over Y`. We do a construction by transfinite induction
 that is similar to the construction in the small object argument in the file
 `Mathlib/CategoryTheory/SmallObject/IsCardinalForSmallObjectArgument.lean`.
-Given an object `g : Over Y`, we introduce a type `Index I W g`...
+Given an object `g : Over Y`, we introduce a type `Index I W g` which is empty
+if `g.hom` does not belong to `W` and otherwise consists in the data of
+an arrow `l : Arrow C` in `I` with a morphism `l ⟶ Arrow.mk g.hom`.
+Given such an `i : Index I W g`, we choose an arrow `m : Arrow C` in `J`
+through which the morphism of arrows `l ⟶ Arrow.mk g.hom` factors (the type of
+all such factorizations is denoted `i.Factorization J`.).
+This allows to consider the coproduct (indexed by `i : Index I W g`) of all
+these morphisms `m` (this is the left map in the diagram below),
+to form an object `succObj g _` which is over `Y`.
 
+```
+∐ m.left  ------->   g.left _
+|                     |    \
+|                     |     \
+v                     v      >
+∐ m.right -----> succObj g _ -> Y
+```
+
+The transfinite iteration of this construction over `κ.ord.ToType` gives
+the expected factorization.
 
 ## References
 
@@ -60,7 +78,7 @@ variable (I W) in
 structure Index where
   l : Arrow C
   hl : I l.hom
-  γ : Arrow.mk l.hom ⟶ Arrow.mk g.hom
+  γ : l ⟶ Arrow.mk g.hom
   prop : W g.hom
 
 namespace Index
@@ -70,8 +88,8 @@ variable {g} (i : Index I W g)
 structure Factorization (J : MorphismProperty C) where
   m : Arrow C
   hm : J m.hom
-  α : Arrow.mk i.l.hom ⟶ m
-  β : Arrow.mk m.hom ⟶ Arrow.mk g.hom
+  α : i.l ⟶ m
+  β : m ⟶ Arrow.mk g.hom
   fac : α ≫ β = i.γ := by cat_disch
 
 namespace Factorization
