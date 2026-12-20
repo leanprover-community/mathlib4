@@ -263,9 +263,10 @@ lemma isIso_mapFourδ₂Toδ₁'_of_gt_of_veryWeaklyConvergesOnStripe
   VeryWeaklyConvergesOnStripe.isIso_mapFourδ₂Toδ₁'_of_gt X hdata
     n i pq hi hpq i₁ i₁' i₂ hi₁ hi₁' hi₂ h₁₁' n₀ n₁ n₂ hn₁'
 
-noncomputable abbrev reindexFilteredObject : FilteredObject C (α n) :=
-  (X.filteredObject (hdata.deg n)).reindex (hdata.functor n)
-
+/-- Given a spectral object `X`, a `SpectralSequenceDataCore.CompatibleWithConvergenceStripes`
+structure `hdata`, a stripe `n : σ` and `i : α n`, this is the isomorphism between
+a graded piece of the reindexation of the filtered object attached to `X` and
+an object in the infinity page of the spectral object. -/
 @[no_expose]
 noncomputable def grIso (n : σ) (i : α n)
     (i₁ i₂ : ι)
@@ -281,11 +282,18 @@ noncomputable def grIso (n : σ) (i : α n)
       (by simpa only [← hi₁, ← hi₂] using hdata.monotone_i₂ n (Order.pred_le i)))
         (Arrow.isoMk (eqToIso (by subst hi₁; rfl)) (eqToIso (by subst hi₂; rfl)))
 
+/-- Given a spectral object `X`, a `SpectralSequenceDataCore.CompatibleWithConvergenceStripes`
+structure `hdata` and a stripe `n`, this is the reindexation of the filtered object attached
+to `X` in degree `hdata.deg n`, as a filtered object indexed by the type `α n` attached
+to the `n`th stripe. -/
+noncomputable abbrev reindexFilteredObject : FilteredObject C (α n) :=
+  (X.filteredObject (hdata.deg n)).reindex (hdata.functor n)
+
 section
 
 variable [X.VeryWeaklyConvergesOnStripe hdata n]
 
-noncomputable def pageInfinityIsoOfVeryWeaklyConvergesOnStripe'
+noncomputable def pageInfinityIsoOfVeryWeaklyConvergesOnStripe
     (i : α n) (pq : κ) (hi : ¬ IsMin i) (hpq : s.position n i hi = pq)
     (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = hdata.deg n)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
@@ -311,7 +319,7 @@ noncomputable def veryWeaklyConvergesToOnStripe :
     X.grIso hdata n i (hdata.i₂ n (Order.pred i)) (data.i₂ pq) rfl
       (by rw [← hpq, hdata.hi₂])
       (hdata.deg n - 1) (hdata.deg n) (hdata.deg n + 1) (by simp) (by simp) ≪≫
-      (X.pageInfinityIsoOfVeryWeaklyConvergesOnStripe' hdata n i pq hi hpq _ _ _ rfl) ≪≫
+      (X.pageInfinityIsoOfVeryWeaklyConvergesOnStripe hdata n i pq hi hpq _ _ _ rfl) ≪≫
       (X.spectralSequencePageInfinityIso data pq
         (hdata.deg n - 1) (hdata.deg n) (hdata.deg n + 1)
         (by rw [← hdata.deg_stripe pq, ← hpq, s.stripe_position])
