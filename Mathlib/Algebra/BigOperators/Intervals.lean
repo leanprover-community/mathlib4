@@ -270,7 +270,7 @@ lemma Fin.prod_Icc_div [CommGroup M] {n : ℕ} {a b : Fin n} (hab : a ≤ b)
 
 /-- Telescopic product over `Fin`. -/
 @[to_additive /-- Telescopic sum over `Fin`. -/]
-lemma Fin.prod_div [CommGroup M] {n : ℕ} (f : Fin (n + 1) → M) :
+lemma Fin.prod_univ_div [CommGroup M] {n : ℕ} (f : Fin (n + 1) → M) :
     ∏ (i : Fin n), (f i.succ / f i.castSucc) = f (Fin.last n) / f 0 := by
   rw [prod_fin_eq_prod_range]
   convert prod_range_div (fun i ↦ if hi : i < n + 1 then f ⟨i, hi⟩ else 1) n using 1
