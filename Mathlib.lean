@@ -1626,10 +1626,10 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
 public import Mathlib.AlgebraicTopology.ModelCategory.Over
 public import Mathlib.AlgebraicTopology.ModelCategory.PathObject
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.Basic
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.Lemma18
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.Lemma19
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.SolutionSetCondition
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Basic
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Lemma19
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.SolutionSetCondition
 public import Mathlib.AlgebraicTopology.ModelCategory.Transport
 public import Mathlib.AlgebraicTopology.MooreComplex
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic

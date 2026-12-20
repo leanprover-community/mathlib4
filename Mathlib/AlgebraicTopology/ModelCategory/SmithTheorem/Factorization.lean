@@ -291,6 +291,8 @@ variable
   (κ : Cardinal.{w}) [Fact κ.IsRegular]
   (hκ : ∀ {A B : C} (i : A ⟶ B), I i → IsCardinalPresentable A κ)
 
+section
+
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 include hJ₁ hJ₂ hκ in
@@ -358,6 +360,8 @@ lemma lemma_1_8' {X Y : C} (f : X ⟶ Y) (hf : W f) :
   apply MorphismProperty.transfiniteCompositionsOfShape_pushouts_coproducts_le_llp_rlp
     J κ.ord.ToType
   simpa using ha.transfiniteCompositionOfShape.mem
+
+end
 
 end
 

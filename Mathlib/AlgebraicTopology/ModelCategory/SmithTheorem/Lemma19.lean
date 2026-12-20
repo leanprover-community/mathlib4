@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.Lemma18
-public import Mathlib.AlgebraicTopology.ModelCategory.Smith.SolutionSetCondition
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.SolutionSetCondition
 public import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 public import Mathlib.CategoryTheory.SmallObject.Basic
