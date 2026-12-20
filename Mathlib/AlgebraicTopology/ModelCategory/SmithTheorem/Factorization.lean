@@ -19,7 +19,7 @@ import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
 /-!
 # A factorization lemma
 
-In this file, we obtain Lemma~1.8 from {cite "beke-2000"}[the paper by Tibor Beke]
+In this file, we obtain Lemma 1.8 from {cite "beke-2000"}[the paper by Tibor Beke]
 which is an important step towards the proof of a theorem by Jeffrey Smith which allows
 to construct model category structures. Let `C` be a locally small category with colimits.
 Let `J`, `I` and `W` be classes of morphisms in `C`. We assume that `I` is a small family
