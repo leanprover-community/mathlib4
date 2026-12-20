@@ -6,6 +6,8 @@ Authors: Alex Meiburg
 module
 
 public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Tactic.Polynomial.Core
 
 import Mathlib.Algebra.Polynomial.EraseLead
 
@@ -171,7 +173,8 @@ theorem coeffList_eraseLead (h : P ≠ 0) :
     · simp
       lia
 
-/-- Construct a polynomial from a little-endian (i.e. constant term first) coefficient list.
+/--
+Construct a polynomial from a little-endian (i.e. constant term first) coefficient list.
 
 `ofCoeffList [c₀, c₁, ...] = C c₀ + C c₁ * X + ...`
 
@@ -184,10 +187,11 @@ noncomputable def ofCoeffList : List R → R[X]
   | [] => 0
   | c :: p => C c + X * ofCoeffList p
 
-@[simp]
+@[simp, polynomial_pre]
 theorem ofCoeffList_nil : ofCoeffList ([] : List R) = 0 := by
   simp [ofCoeffList]
 
+@[polynomial_pre]
 theorem ofCoeffList_cons (c : R) (p : List R) :
     ofCoeffList (c :: p) = C c + X * ofCoeffList p := by
   simp [ofCoeffList]
@@ -200,6 +204,25 @@ theorem coeff_ofCoeffList (l : List R) (i : ℕ) : (ofCoeffList l).coeff i = l.g
     cases i with
     | zero => simp [ofCoeffList_cons]
     | succ i => simp [ofCoeffList_cons, coeff_X_mul, ih]
+
+theorem natDegree_ofCoeffList_le (l : List R) : (ofCoeffList l).natDegree ≤ l.length - 1 := by
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro i hi
+  rw [coeff_ofCoeffList, List.getD_eq_getElem?_getD, List.getElem?_eq_none (by lia),
+    Option.getD_none]
+
+theorem coeff_ofCoeffList_length_sub_one (l : List R) :
+    (ofCoeffList l).coeff (l.length - 1) = l.getLastD 0 := by
+  cases l using List.reverseRecOn <;> simp
+
+theorem natDegree_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
+    (ofCoeffList l).natDegree = l.length - 1 :=
+  natDegree_eq_of_le_of_coeff_ne_zero (natDegree_ofCoeffList_le l)
+    (by rwa [coeff_ofCoeffList_length_sub_one])
+
+theorem leadingCoeff_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
+    (ofCoeffList l).leadingCoeff = l.getLastD 0 := by
+  rw [leadingCoeff, natDegree_ofCoeffList h, coeff_ofCoeffList_length_sub_one]
 
 @[simp]
 theorem ofCoeffList_reverse_coeffList (P : R[X]) : ofCoeffList P.coeffList.reverse = P := by
@@ -296,4 +319,33 @@ theorem coeffList_C_mul {x : R} (hx : x ≠ 0) : (C x * P).coeffList = P.coeffLi
   · simp [coeffList, Polynomial.degree_C hx]
 
 end NoZeroDivisors
+
+/-! ### Polynomials over `ℕ` from their values
+
+The coefficients of a polynomial over `ℕ` are the digits in base `b` of its value at `b` when they
+are below `b`, which holds when its value at `1` is below `b`. -/
+
+theorem eval_ofCoeffList_eq_ofDigits (l : List ℕ) (b : ℕ) :
+    (ofCoeffList l).eval b = Nat.ofDigits b l := by
+  induction l <;> simp_all [ofCoeffList_cons, Nat.ofDigits_cons]
+
+theorem digits_eval {b : ℕ} {P : ℕ[X]} (hP : ∀ i, P.coeff i < b) :
+    Nat.digits b (P.eval b) = P.coeffList.reverse := by
+  rcases eq_or_ne P 0 with rfl | h0; · simp
+  have hb : 1 < b := (Nat.one_le_iff_ne_zero.mpr (leadingCoeff_ne_zero.mpr h0)).trans_lt (hP _)
+  conv_lhs => rw [← ofCoeffList_reverse_coeffList P, eval_ofCoeffList_eq_ofDigits]
+  exact Nat.digits_ofDigits b hb _ (by simp [coeffList, hP]) (by simp)
+
+theorem coeff_le_eval_one [Semiring R] [Preorder R] [CanonicallyOrderedAdd R] (P : R[X]) (i : ℕ) :
+    P.coeff i ≤ P.eval 1 := by
+  by_cases hi : i ∈ P.support
+  · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
+  · simp [notMem_support_iff.mp hi]
+
+theorem eq_of_eval_eq_of_eval_one_lt {b : ℕ} {P Q : ℕ[X]} (h : P.eval b = Q.eval b)
+    (hP : P.eval 1 < b) (hQ : Q.eval 1 < b) : P = Q := by
+  rw [← ofCoeffList_reverse_coeffList P, ← ofCoeffList_reverse_coeffList Q,
+    ← digits_eval fun i ↦ (coeff_le_eval_one P i).trans_lt hP,
+    ← digits_eval fun i ↦ (coeff_le_eval_one Q i).trans_lt hQ, h]
+
 end Polynomial

@@ -26,12 +26,12 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 section CommSemiring
 

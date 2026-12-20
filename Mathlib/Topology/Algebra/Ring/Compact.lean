@@ -19,16 +19,18 @@ import Mathlib.Topology.Algebra.Ring.Ideal
 # Compact Hausdorff Rings
 
 ## Main results
-- `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
+
+* `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
   Compact Hausdorff Artinian rings are finite (and thus discrete).
-- `Ideal.isOpen_of_isMaximal`:
+* `Ideal.isOpen_of_isMaximal`:
   Maximal ideals are open in compact Hausdorff Noetherian rings.
-- `IsLocalRing.isOpen_iff_finite_quotient`:
+* `IsLocalRing.isOpen_iff_finite_quotient`:
   An ideal in a compact Hausdorff Noetherian local ring is open iff it has finite index.
-- `IsDedekindDomain.isOpen_iff`:
+* `IsDedekindDomain.isOpen_iff`:
   An ideal in a compact Hausdorff Dedekind domain (that is not a field) is open iff it is non-zero.
 
-## Future projects
+## TODO
+
 Show that compact Hausdorff rings are totally disconnected and linearly topologized.
 See https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite
 -/
@@ -118,7 +120,7 @@ lemma IsDedekindDomain.isOpen_of_ne_bot
     IsOpen (X := R) I := by
   rw [← Ideal.finprod_heightOneSpectrum_factorization hI,
     finprod_eq_finsetProd_of_mulSupport_subset _
-      (s := (Ideal.hasFiniteMulSupport hI).toFinset) (by simp)]
+      (s := (Ideal.hasFiniteMulSupport I).toFinset) (by simp)]
   refine @AddSubgroup.isOpen_of_isClosed_of_finiteIndex _ _ _ _ (Submodule.toAddSubgroup _)
     ?_ (IsNoetherianRing.isClosed_ideal _)
   refine @AddSubgroup.finiteIndex_of_finite_quotient _ _ _ ?_

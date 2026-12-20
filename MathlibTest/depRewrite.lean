@@ -4,6 +4,9 @@ module
 public meta import Mathlib.Tactic.TypeStar
 public import Mathlib.Tactic.DepRewrite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `rewrite!` and `rw!` tactics
 -/
@@ -322,7 +325,6 @@ example (f : Nat → Nat → Nat) : P (f (id n) (id n)) := by
   rewrite! (occs := .neg [1]) [eq]
   guard_target =ₐ P (f (id n) (id m))
   exact test_sorry
-
 
 /-! ## Tests for `rw!` -/
 

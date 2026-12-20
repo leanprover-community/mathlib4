@@ -17,7 +17,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 
-
 namespace MvPolynomial
 
 variable {σ : Type*}
