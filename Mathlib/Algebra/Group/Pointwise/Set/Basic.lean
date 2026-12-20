@@ -211,14 +211,14 @@ theorem inv_eq_empty : s⁻¹ = ∅ ↔ s = ∅ := by
   rw [← image_inv_eq_inv, image_eq_empty]
 
 @[to_additive (attr := simp)]
-theorem subsingleton_inv : s⁻¹.Subsingleton ↔ s.Subsingleton := by
-  rw [← image_inv_eq_inv, InjOn.subsingleton_image_iff (by simp [InjOn])]
+theorem subsingleton_inv : s⁻¹.Subsingleton ↔ s.Subsingleton :=
+  inv_bijective.subsingleton_preimage_iff
 
 @[to_additive] alias ⟨_, Subsingleton.inv⟩ := subsingleton_inv
 
 @[to_additive (attr := simp)]
-theorem nontrivial_inv : s⁻¹.Nontrivial ↔ s.Nontrivial := by
-  rw [← not_subsingleton_iff, subsingleton_inv, not_subsingleton_iff]
+theorem nontrivial_inv : s⁻¹.Nontrivial ↔ s.Nontrivial :=
+  inv_bijective.nontrivial_preimage_iff
 
 @[to_additive] alias ⟨_, Nontrivial.inv⟩ := nontrivial_inv
 
