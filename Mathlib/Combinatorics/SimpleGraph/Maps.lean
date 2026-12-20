@@ -733,7 +733,7 @@ noncomputable def Embedding.induceIso (s : Set V) (t : Set W) (f : G ↪g G') (h
   __ := Set.BijOn.equiv f hfst
   map_rel_iff' := by
     intro u v
-    simp only [induce_adj, Set.BijOn.val_equiv_apply]
+    simp only [induce_adj]
     exact f.map_adj_iff
 
 end induceIso
