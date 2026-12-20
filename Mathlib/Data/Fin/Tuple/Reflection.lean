@@ -61,7 +61,7 @@ def map (f : α → β) {m} : (Fin m → α) → Fin m → β :=
 /-- This can be used to prove
 ```lean
 example {f : α → β} (a₁ a₂ : α) : f ∘ ![a₁, a₂] = ![f a₁, f a₂] :=
-  (map_eq _ _).symm
+  (FinVec.map_eq _ _).symm
 ```
 -/
 @[simp]
@@ -78,7 +78,7 @@ def etaExpand {m} (v : Fin m → α) : Fin m → α :=
 /-- This can be used to prove
 ```lean
 example (a : Fin 2 → α) : a = ![a 0, a 1] :=
-  (etaExpand_eq _).symm
+  (FinVec.etaExpand_eq _).symm
 ```
 -/
 @[simp]
@@ -96,7 +96,7 @@ def Forall : ∀ {m} (_ : (Fin m → α) → Prop), Prop
 /-- This can be used to prove
 ```lean
 example (P : (Fin 2 → α) → Prop) : (∀ f, P f) ↔ ∀ a₀ a₁, P ![a₀, a₁] :=
-  (forall_iff _).symm
+  (FinVec.forall_iff _).symm
 ```
 -/
 @[simp]
@@ -117,7 +117,7 @@ def Exists : ∀ {m} (_ : (Fin m → α) → Prop), Prop
 /-- This can be used to prove
 ```lean
 example (P : (Fin 2 → α) → Prop) : (∃ f, P f) ↔ ∃ a₀ a₁, P ![a₀, a₁] :=
-  (exists_iff _).symm
+  (FinVec.exists_iff _).symm
 ```
 -/
 theorem exists_iff : ∀ {m} (P : (Fin m → α) → Prop), Exists P ↔ ∃ x, P x
@@ -147,14 +147,14 @@ def prod [Mul α] [One α] : ∀ {m} (_ : Fin m → α), α
 /-- This can be used to prove
 ```lean
 example [CommMonoid α] (a : Fin 3 → α) : ∏ i, a i = a 0 * a 1 * a 2 :=
-  (prod_eq _).symm
+  (FinVec.prod_eq _).symm
 ```
 -/
 @[to_additive (attr := simp)
 /-- This can be used to prove
 ```lean
 example [AddCommMonoid α] (a : Fin 3 → α) : ∑ i, a i = a 0 + a 1 + a 2 :=
-  (sum_eq _).symm
+  (FinVec.sum_eq _).symm
 ``` -/]
 theorem prod_eq [CommMonoid α] : ∀ {m} (a : Fin m → α), prod a = ∏ i, a i
   | 0, _ => rfl
