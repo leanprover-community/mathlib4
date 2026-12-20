@@ -6,8 +6,8 @@ Authors: Christopher J. R. Lloyd, George H. Seelinger
 module
 
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
-public import Mathlib.Combinatorics.Pigeonhole
 public import Mathlib.Combinatorics.Hall.Basic
+public import Mathlib.Combinatorics.Pigeonhole
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
@@ -21,7 +21,7 @@ symbols such that each symbol occurs exactly once in each row and
 occurs at most once in each column.  When `m = n`, the column
 condition forces each symbol to occur exactly once in each column.
 This special case is called a Latin Square and their discovery is
-attributed to Leohnard Euler in 1782 [euler1782].
+attributed to Leohnard Euler in 1782 {cite "euler1782"}[Euler 1782].
 
 Basic examples include the multiplication table of any finite group or
 any completely solved Sudoku puzzle. Additionally, Latin squares are a
@@ -58,8 +58,8 @@ Latin rectangle can be extended to a Latin square; this theorem is formalized as
 
 ## References
 
-* [Euler, *Recherches sur une nouvelle espèce de quarrés magiques*][euler1782]
-* [van Lint, Wilson, *A Course in Combinatorics* (Chapter 17)][vanlint_wilson2001]
+* {cite "euler1782"}[Euler, _Recherches sur une nouvelle espèce de quarrés magiques_]
+* {cite "vanlint_wilson2001"}[van Lint, Wilson, _A Course in Combinatorics_ (Chapter 17)]
 -/
 
 variable {m m' : Type*} [Fintype m] [Fintype m']
@@ -372,7 +372,8 @@ theorem LatinRectangle.exists_isSubrect_of_card_eq_card_add_one {k n : Type*} [F
     grind
   have _ : NeZero (Fintype.card n - Fintype.card k)  := ⟨by lia⟩
   let halls := hallMatchingsOn.nonempty (B)
-    (Finset.card_le_card_biUnion_of_card_eq_of_card_filter_le (by lia) Bj_size pre_property_H)
+    (fun s ↦ Finset.card_le_card_of_le_card_bipartiteAbove (t := s.biUnion B) (fun j x ↦ x ∈ B j)
+      (by lia) (by simp +contextual [Finset.bipartiteAbove, Bj_size]) fun x _ ↦ pre_property_H x s)
     (Finset.univ)
   set f := Classical.choice halls with hx
   simp only [hallMatchingsOn] at f
@@ -444,7 +445,7 @@ theorem LatinRectangle.exists_LatinSquare_of_LatinRectangle {k n : Type*} [Finty
     ∃ (A' : LatinRectangle n n α), IsSubrect A A' := by
   induction h_gap : (Fintype.card n - Fintype.card k) using
     Nat.strong_induction_on generalizing k A with
-  | h a ih =>
+  | ind a ih =>
     by_cases h_full : Fintype.card k = Fintype.card n
     · let f : k ≃ n := Fintype.equivOfCardEq h_full
       set A' := LatinRectangle.relabel A f (Equiv.refl n) (Equiv.refl α) with hA'
