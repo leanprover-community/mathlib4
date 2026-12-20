@@ -60,7 +60,7 @@ def cohomologicalStripes :
 /-- The convergence stripes for cohomogical spectral sequences when the objects of
 pages are indexed by `ℤ × Fin l`. -/
 @[simps, implicit_reducible]
-def cohomomologicalStripesFin (l : ℕ) :
+def cohomologicalStripesFin (l : ℕ) :
     ConvergenceStripes (ℤ × Fin l) (fun (_ : ℤ) ↦ Fin (l + 1)) where
   stripe pq := pq.1 + pq.2.val
   position n i hi := ⟨n + 1 - i.val, i.pred (by simpa using! hi)⟩

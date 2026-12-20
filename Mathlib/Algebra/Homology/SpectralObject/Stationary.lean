@@ -190,6 +190,22 @@ instance (X : SpectralObject C EInt) [X.IsThirdQuadrant] (pq : ℕ × ℕ) :
 instance (X : SpectralObject C EInt) [X.IsThirdQuadrant] :
     X.Stationary coreE₂HomologicalNat where
 
+instance {l : ℕ} (X : SpectralObject C (Fin (l + 1))) (pq : ℤ × Fin l) :
+    X.StationaryAt (coreE₂CohomologicalFin l) pq where
+  exists_isZero₀ := by
+    refine ⟨l, fun i j hij hj ↦ ?_⟩
+    obtain rfl : j = 0 := by simp at hj; grind
+    obtain rfl : i = 0 := by grind
+    exact X.isZero_H_map_mk₁_of_isIso _ (𝟙 0)
+  exists_isZero₃ := by
+    refine ⟨l, fun i j hij hi ↦ ?_⟩
+    obtain rfl : i = Fin.last _ := by simp at hi; grind
+    obtain rfl : j = Fin.last _ := by grind
+    exact X.isZero_H_map_mk₁_of_isIso _ (𝟙 _)
+
+instance {l : ℕ} (X : SpectralObject C (Fin (l + 1))) :
+    X.Stationary (coreE₂CohomologicalFin l) where
+
 end SpectralObject
 
 end Abelian
