@@ -68,9 +68,7 @@ theorem integral_sin_mul_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) (b : ℝ) :
 theorem not_integrableOn_sin_mul_div_Ioi {b : ℝ} (hb : b ≠ 0) :
     ¬ IntegrableOn (fun t ↦ sin (b * t) / t) (Ioi 0) := by
   wlog hb' : 0 < b generalizing b
-  · intro h
-    refine this (neg_ne_zero.2 hb) (neg_pos.2 ((not_lt.1 hb').lt_of_ne hb)) ?_
-    simpa [neg_mul, sin_neg, neg_div] using h.neg
+  · exact fun h ↦ this (neg_ne_zero.2 hb) (by grind) (by simpa [neg_div] using h.neg)
   intro h
   -- Shifting by a quarter period `d` turns `sin (b t)` into `-cos (b t)`, and
   -- `|sin| + |cos| ≥ 1` then dominates `t⁻¹`, which is not integrable on `(d, ∞)`.
@@ -102,15 +100,11 @@ theorem not_integrableOn_sin_mul_div_Ioi {b : ℝ} (hb : b ≠ 0) :
 `(0, ∞)`. -/
 theorem integrableOn_sin_mul_div_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) (b : ℝ) :
     IntegrableOn (fun t ↦ sin (b * t) / t * exp (-(a * t))) (Ioi 0) := by
-  have hexp : IntegrableOn (fun t : ℝ ↦ |b| * exp (-(a * t))) (Ioi 0) := by
-    have h := exp_neg_integrableOn_Ioi 0 ha
-    simp only [neg_mul] at h
-    exact h.const_mul |b|
-  refine hexp.mono' (by fun_prop) ?_
+  refine ((exp_neg_integrableOn_Ioi 0 ha).const_mul |b|).mono' (by fun_prop) ?_
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : 0 < t)
   have hsin : |sin (b * t)| ≤ |b| * t := by
     simpa [abs_mul, abs_of_pos ht] using abs_sin_le_abs (x := b * t)
-  rw [norm_eq_abs, abs_mul, abs_div, abs_exp, abs_of_pos ht]
+  rw [norm_eq_abs, abs_mul, abs_div, abs_exp, abs_of_pos ht, neg_mul]
   gcongr
   rwa [div_le_iff₀ ht]
 
@@ -119,18 +113,15 @@ private theorem integral_Ioi_mul_exp_neg_mul (c : ℝ) {a t : ℝ} (ht : 0 ≤ t
     ∫ u in Ioi a, c * exp (-(u * t)) = c / t * exp (-(a * t)) := by
   rcases ht.eq_or_lt with rfl | ht
   · simp [Measure.real]
-  have h := integral_exp_mul_Ioi (neg_lt_zero.2 ht) a
   simp_rw [show ∀ u, -(u * t) = -t * u from fun u ↦ by ring]
-  rw [integral_const_mul, h]
+  rw [integral_const_mul, integral_exp_mul_Ioi (neg_lt_zero.2 ht) a]
   field_simp
 
 /-- For `0 < a` and every real `b`, `∫ u in Ioi a, b / (u² + b²) = arctan (b / a)`. -/
 private theorem integral_Ioi_div_sq_add_sq {a : ℝ} (ha : 0 < a) (b : ℝ) :
     ∫ u in Ioi a, b / (u ^ 2 + b ^ 2) = arctan (b / a) := by
   wlog hb : 0 ≤ b generalizing b
-  · have := this (-b) (by linarith)
-    simp only [neg_div, neg_sq, integral_neg, arctan_neg, neg_inj] at this
-    exact this
+  · simpa [neg_div, integral_neg] using this (-b) (by linarith)
   have hderiv : ∀ u ∈ Ici a, HasDerivAt (fun u ↦ -arctan (b / u)) (b / (u ^ 2 + b ^ 2)) u := by
     intro u (hu : a ≤ u)
     have hu0 : u ≠ 0 := (ha.trans_le hu).ne'
