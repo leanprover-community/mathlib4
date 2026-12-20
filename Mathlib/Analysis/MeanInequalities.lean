@@ -37,11 +37,10 @@ a version for real-valued non-negative functions is in the `Real` namespace, a v
 `NNReal`-valued functions is in the `NNReal` namespace, and a version for `ENNReal`-valued functions
 is in the `ENNReal` namespace.
 
-- `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
-- `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
-- `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
-- `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
-
+* `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
+* `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
+* `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
+* `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
 
 ### HM-GM inequality:
 
@@ -103,14 +102,13 @@ less than or equal to the sum of the maximum values of the summands.
 
 ## TODO
 
-- each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
+* each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
   is to define `StrictConvexOn` functions.
-- generalized mean inequality with any `p ≤ q`, including negative numbers;
-- prove that the power mean tends to the geometric mean as the exponent tends to zero.
+* generalized mean inequality with any `p ≤ q`, including negative numbers;
+* prove that the power mean tends to the geometric mean as the exponent tends to zero.
 -/
 
 public section
-
 
 universe u v
 
@@ -122,7 +120,6 @@ variable {ι : Type u} (s : Finset ι)
 section GeomMeanLEArithMean
 
 /-! ### AM-GM inequality -/
-
 
 namespace Real
 
@@ -197,7 +194,7 @@ theorem geom_mean_eq_arith_mean_weighted_of_constant (w z : ι → ℝ) (x : ℝ
   rw [geom_mean_weighted_of_constant, arith_mean_weighted_of_constant] <;> assumption
 
 /-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
-*positive* weighted version of the AM-GM inequality for real-valued nonnegative functions.
+_positive_ weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` are equal to their center of mass `∑ i ∈ s, w i * z i`;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos` for a version that compares the elements to each
@@ -312,7 +309,7 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
 /-- **AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
-condition for the *positive* weighted version of the AM-GM inequality for real-valued nonnegative
+condition for the _positive_ weighted version of the AM-GM inequality for real-valued nonnegative
 functions.
 
 The condition is that not all elements of `z` are equal to each other;
@@ -510,7 +507,6 @@ theorem harm_mean_le_geom_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0 
   · exact fun i hi ↦ by positivity [hz i hi]
   · rw [Real.inv_rpow]; apply fun i hi ↦ le_of_lt (hz i hi); assumption
 
-
 /-- **HM-GM inequality**: The harmonic mean is less than or equal to the geometric mean. -/
 theorem harm_mean_le_geom_mean {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (z : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i) (hw' : 0 < ∑ i ∈ s, w i) (hz : ∀ i ∈ s, 0 < z i) :
@@ -531,11 +527,9 @@ end Real
 
 end HarmMeanLEGeomMean
 
-
 section Young
 
 /-! ### Young's inequality -/
-
 
 namespace Real
 
@@ -625,7 +619,6 @@ end Young
 section HoelderMinkowski
 
 /-! ### Hölder's and Minkowski's inequalities -/
-
 
 namespace NNReal
 
@@ -1099,7 +1092,7 @@ theorem inner_le_Lp_mul_Lq_hasSum_of_nonneg (hpq : p.HolderConjugate q) {A B : �
   beta_reduce at *
   norm_cast at hf_sum hg_sum
   obtain ⟨C, hC, H⟩ := NNReal.inner_le_Lp_mul_Lq_hasSum hpq hf_sum hg_sum
-  refine ⟨C, C.prop, hC, ?_⟩
+  refine ⟨C, C.val_nonneg, hC, ?_⟩
   norm_cast
 
 /-- For `1 ≤ p`, the `p`-th power of the sum of `f i` is bounded above by a constant times the
@@ -1195,8 +1188,9 @@ theorem inner_le_Lp_mul_Lq (hpq : p.HolderConjugate q) :
   simp_rw [coe_mul, one_div, coe_rpow_of_nonneg _ (inv_nonneg.mpr hpq.pos.le),
     coe_rpow_of_nonneg _ (inv_nonneg.mpr hpq.symm.pos.le), ofNNReal_finsetSum,
     coe_rpow_of_nonneg _ hpq.pos.le, coe_rpow_of_nonneg _ hpq.symm.pos.le] at this
-  convert this using 1 <;> [skip; congr 2] <;> [skip; skip; simp; skip; simp] <;>
-  · refine Finset.sum_congr rfl fun i hi ↦ ?_
+  convert this using 1 <;> [skip; congr 2] <;> [skip; skip; simp; skip; simp]
+  all_goals
+    refine Finset.sum_congr rfl fun i hi ↦ ?_
     simp [H'.1 i hi, H'.2 i hi, -WithZero.coe_mul]
 
 /-- **Weighted Hölder inequality**. -/

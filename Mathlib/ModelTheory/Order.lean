@@ -20,40 +20,39 @@ This file defines ordered first-order languages and structures, as well as their
 
 ## Main Definitions
 
-- `FirstOrder.Language.order` is the language consisting of a single relation representing `≤`.
-- `FirstOrder.Language.IsOrdered` points out a specific symbol in a language as representing `≤`.
-- `FirstOrder.Language.OrderedStructure` indicates that the `≤` symbol in an ordered language
+* `FirstOrder.Language.order` is the language consisting of a single relation representing `≤`.
+* `FirstOrder.Language.IsOrdered` points out a specific symbol in a language as representing `≤`.
+* `FirstOrder.Language.OrderedStructure` indicates that the `≤` symbol in an ordered language
   is interpreted as the actual relation `≤` in a particular structure.
-- `FirstOrder.Language.linearOrderTheory` and similar define the theories of preorders,
+* `FirstOrder.Language.linearOrderTheory` and similar define the theories of preorders,
   partial orders, and linear orders.
-- `FirstOrder.Language.dlo` defines the theory of dense linear orders without endpoints, a
+* `FirstOrder.Language.dlo` defines the theory of dense linear orders without endpoints, a
   particularly useful example in model theory.
-- `FirstOrder.Language.orderStructure` is the structure on an ordered type, assigning the symbol
+* `FirstOrder.Language.orderStructure` is the structure on an ordered type, assigning the symbol
   representing `≤` to the actual relation `≤`.
-- Conversely, `FirstOrder.Language.LEOfStructure`, `FirstOrder.Language.preorderOfModels`,
+* Conversely, `FirstOrder.Language.LEOfStructure`, `FirstOrder.Language.preorderOfModels`,
   `FirstOrder.Language.partialOrderOfModels`, and `FirstOrder.Language.linearOrderOfModels`
   are the orders induced by first-order structures modelling the relevant theory.
 
 ## Main Results
 
-- `PartialOrder`s model the theory of partial orders, `LinearOrder`s model the theory of
+* `PartialOrder`s model the theory of partial orders, `LinearOrder`s model the theory of
   linear orders, and dense linear orders without endpoints model `Language.dlo`.
-- Under `L.orderedStructure` assumptions, elements of any `L.HomClass M N` are monotone, and
+* Under `L.orderedStructure` assumptions, elements of any `L.HomClass M N` are monotone, and
   strictly monotone if injective.
-- Under `Language.order.orderedStructure` assumptions, any `OrderHomClass` has an instance of
+* Under `Language.order.orderedStructure` assumptions, any `OrderHomClass` has an instance of
   `L.HomClass M N`, while `M ↪o N` and any `OrderIsoClass` have an instance of
   `L.StrongHomClass M N`.
-- `FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo` shows that any countable nonempty
+* `FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo` shows that any countable nonempty
   model of the theory of linear orders is a Fraïssé limit of the class of finite models of the
   theory of linear orders.
-- `FirstOrder.Language.isFraisse_finite_linear_order` shows that the class of finite models of the
+* `FirstOrder.Language.isFraisse_finite_linear_order` shows that the class of finite models of the
   theory of linear orders is Fraïssé.
-- `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
+* `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
   `ℵ₀`-categorical, and thus complete.
 -/
 
 @[expose] public section
-
 
 universe u v w w'
 
@@ -572,7 +571,7 @@ example (α β : Type w') [LinearOrder α] [LinearOrder β]
   let := orderStructure α
   let := orderStructure β
   let := StrongHomClass.toOrderIsoClass Language.order α β (α ≃[Language.order] β)
-  exact ⟨(IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
+  exact ⟨.ofClass (IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
     (isFraisseLimit_of_countable_nonempty_dlo β)).some⟩
 
 end Order

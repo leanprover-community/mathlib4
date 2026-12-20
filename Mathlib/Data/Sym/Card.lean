@@ -46,14 +46,12 @@ multisets of size `k` over `α`. Thus the statement that these are counted by `m
 while the "stars and bars" technique gives
 `Sym.card_sym_eq_choose : card (Sym α k) = choose (card α + k - 1) k`
 
-
 ## Tags
 
 stars and bars, multichoose
 -/
 
 @[expose] public section
-
 
 open Finset Fintype Function Sum Nat
 
@@ -107,7 +105,7 @@ theorem card_sym_eq_multichoose (α : Type*) (k : ℕ) [Fintype α] [Fintype (Sy
   rw [← card_sym_fin_eq_multichoose]
   exact card_congr (equivCongr (equivFin α))
 
-/-- The *stars and bars* lemma: the cardinality of `Sym α k` is equal to
+/-- The _stars and bars_ lemma: the cardinality of `Sym α k` is equal to
 `Nat.choose (card α + k - 1) k`. -/
 theorem card_sym_eq_choose {α : Type*} [Fintype α] (k : ℕ) [Fintype (Sym α k)] :
     card (Sym α k) = (card α + k - 1).choose k := by

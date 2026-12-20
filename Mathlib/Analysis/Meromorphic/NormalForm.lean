@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Divisor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normal form of meromorphic functions and continuous extension
 

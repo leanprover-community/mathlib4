@@ -66,9 +66,11 @@ theorem toRingHom_injective [MulSemiringAction M R] [FaithfulSMul M R] :
     Function.Injective (MulSemiringAction.toRingHom M R) := fun _ _ h =>
   eq_of_smul_eq_smul fun r => RingHom.ext_iff.1 h r
 
-/-- The tautological action by `R →+* R` on `R`.
+/--
+The tautological action by `R →+* R` on `R`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance RingHom.applyMulSemiringAction : MulSemiringAction (R →+* R) R where
   smul := (· ·)
   smul_one := map_one

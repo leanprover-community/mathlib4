@@ -19,7 +19,6 @@ Any partially defined Lipschitz map into `ℓ^∞` can be extended to the whole 
 
 noncomputable section
 
-
 open Set Metric TopologicalSpace NNReal ENNReal lp Function
 
 universe u
@@ -28,8 +27,7 @@ variable {α : Type u}
 
 namespace KuratowskiEmbedding
 
-/-! ### Any separable metric space can be embedded isometrically in ℓ^∞(ℕ, ℝ) -/
-
+/-! ## Any separable metric space can be embedded isometrically in ℓ^∞(ℕ, ℝ) -/
 
 variable {n : ℕ} [MetricSpace α] (x : ℕ → α) (a : α)
 
@@ -51,7 +49,7 @@ theorem embeddingOfSubset_dist_le (a b : α) :
     dist (embeddingOfSubset x a) (embeddingOfSubset x b) ≤ dist a b := by
   rw [dist_eq_norm]
   refine lp.norm_le_of_forall_le dist_nonneg fun n => ?_
-  simp only [lp.coeFn_sub, Pi.sub_apply, embeddingOfSubset_coe]
+  simp only [FunLike.coe_sub, Pi.sub_apply, embeddingOfSubset_coe]
   convert! abs_dist_sub_le a b (x n) using 2
   ring
 
@@ -105,7 +103,7 @@ def kuratowskiEmbedding (α : Type u) [MetricSpace α] [SeparableSpace α] : α 
 
 /--
 The Kuratowski embedding is an isometry.
-Theorem 2.1 of [Assaf Naor, *Metric Embeddings and Lipschitz Extensions*][Naor-2015]. -/
+Theorem 2.1 of [Assaf Naor, _Metric Embeddings and Lipschitz Extensions_][Naor-2015]. -/
 protected theorem kuratowskiEmbedding.isometry (α : Type u) [MetricSpace α] [SeparableSpace α] :
     Isometry (kuratowskiEmbedding α) :=
   Classical.choose_spec (exists_isometric_embedding α)
@@ -121,7 +119,7 @@ nonrec def NonemptyCompacts.kuratowskiEmbedding (α : Type u) [MetricSpace α] [
 A function `f : α → ℓ^∞(ι, ℝ)` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz
 extension to the whole space.
 
-Theorem 2.2 of [Assaf Naor, *Metric Embeddings and Lipschitz Extensions*][Naor-2015]
+Theorem 2.2 of [Assaf Naor, _Metric Embeddings and Lipschitz Extensions_][Naor-2015]
 
 The same result for the case of a finite type `ι` is implemented in
 `LipschitzOnWith.extend_pi`.

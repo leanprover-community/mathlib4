@@ -85,7 +85,7 @@ theorem zero_divisors_of_torsion {R A} [Nontrivial R] [Ring R] [AddMonoid A] (a 
       ?_⟩
   · apply_fun fun x : R[A] => x.coeff 0
     refine ne_of_eq_of_ne (?_ : (_ : R) = 1) one_ne_zero
-    simp only [single_pow, one_pow, coeff_sum, coeff_single, Finset.sum_apply']
+    simp only [single_pow, one_pow, coeff_sum, coeff_single, sum_apply]
     refine (Finset.sum_eq_single 0 ?_ ?_).trans ?_
     · intro b hb b0
       rw [Finsupp.single_eq_of_ne']
@@ -240,7 +240,7 @@ end F
 example : ¬UniqueProds ℕ := by
   rintro ⟨h⟩
   refine not_not.mpr (h (Finset.singleton_nonempty 0) (Finset.insert_nonempty 0 {1})) ?_
-  simp [UniqueMul, not_or]
+  simp [UniqueMul]
 
 /-- Some Types that do not have `UniqueSums`. -/
 example (n : ℕ) (n2 : 2 ≤ n) : ¬UniqueSums (ZMod n) := by

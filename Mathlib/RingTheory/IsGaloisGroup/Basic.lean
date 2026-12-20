@@ -49,9 +49,6 @@ theorem IsGaloisGroup.smul_mem_of_normal (N : Subgroup G) [hN : N.Normal]
   rw [← inv_smul_eq_iff, Subgroup.smul_def, ← mul_smul, ← mul_smul]
   exact Subgroup.smul_algebraMap B (hN.conj_mem' n n.prop g) x
 
-@[deprecated (since := "2026-05-28")] alias smul_eq_self := Subgroup.smul_algebraMap
-@[deprecated (since := "2026-05-28")] alias smul_mem_of_normal := IsGaloisGroup.smul_mem_of_normal
-
 end CommRing
 
 section Field
@@ -143,7 +140,7 @@ attribute [local instance] FractionRing.liftAlgebra in
     have : FaithfulSMul G B := IsGaloisGroup.faithful A
     refine ⟨fun _ _ ↦ eq_of_smul_eq_smul ∘ DFunLike.ext_iff.mp, fun φ ↦ ?_⟩
     obtain ⟨g, hg⟩ := Ideal.Quotient.stabilizerHom_surjective G ⊥ ⊥
-      (Ideal.Quotient.algEquivOfEqMap (⊥ : Ideal A) φ Ideal.map_bot.symm)
+      (Ideal.Quotient.algEquivOfEqMap (⊥ : Ideal A) φ (by rw [Ideal.map_bot]))
     use g
     rw [AlgEquiv.ext_iff] at hg ⊢
     exact fun x ↦ (AlgEquiv.quotientBot A B).symm.injective (hg x))

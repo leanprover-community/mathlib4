@@ -10,15 +10,18 @@ public import Mathlib.RingTheory.Localization.Defs
 
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of algebras
 
 ## Main definitions
 
-- `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
+* `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
   surjection `P →ₐ[R] R`.
 
-- `Algebra.Extension.Hom`: Given a commuting square
+* `Algebra.Extension.Hom`: Given a commuting square
   ```
   R --→ P -→ S
   |          |
@@ -27,7 +30,7 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
   ```
   A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 
-- `Algebra.Extension.Cotangent`:
+* `Algebra.Extension.Cotangent`:
   The cotangent space w.r.t. an extension `P → S` by `I`, i.e. the space `I/I²`.
 -/
 
@@ -145,7 +148,7 @@ def localization (P : Extension.{w} R S) : Extension R S' where
   σ s := Localization.mk (P.σ (IsLocalization.sec M s).1) ⟨P.σ (IsLocalization.sec M s).2, by simp⟩
   algebraMap_σ s := by
     simp [RingHom.algebraMap_toAlgebra, Localization.mk_eq_mk', IsLocalization.lift_mk',
-      Units.mul_inv_eq_iff_eq_mul, IsUnit.coe_liftRight, IsLocalization.sec_spec]
+      algebraMap_σ, Units.mul_inv_eq_iff_eq_mul, IsUnit.coe_liftRight, IsLocalization.sec_spec]
 
 end Localization
 

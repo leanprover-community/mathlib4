@@ -67,7 +67,7 @@ theorem dist_birkhoffAverage_birkhoffAverage (f : α → α) (g : α → E) (n :
 theorem dist_birkhoffAverage_birkhoffAverage_le (f : α → α) (g : α → E) (n : ℕ) (x y : α) :
     dist (birkhoffAverage 𝕜 f g n x) (birkhoffAverage 𝕜 f g n y) ≤
       (∑ k ∈ Finset.range n, dist (g (f^[k] x)) (g (f^[k] y))) / n :=
-  (dist_birkhoffAverage_birkhoffAverage _ _ _ _ _ _).trans_le <| by
+  (dist_birkhoffAverage_birkhoffAverage ..).trans_le <| by
     gcongr; apply dist_birkhoffSum_birkhoffSum_le
 
 theorem dist_birkhoffAverage_apply_birkhoffAverage (f : α → α) (g : α → E) (n : ℕ) (x : α) :

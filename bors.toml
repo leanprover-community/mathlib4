@@ -39,7 +39,6 @@ restrict_to_paths = [
   "Mathlib/**",
   "MathlibTest/**",
   "Wanted/**",
-  "widget/**",
   "Archive.lean",
   "Counterexamples.lean",
   "docs.lean",

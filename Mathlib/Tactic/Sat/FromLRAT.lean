@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Tactic.Push
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `lrat_proof` command
 
@@ -26,12 +29,15 @@ as a standard propositional theorem.
 The input to the `lrat_proof` command is the name of the theorem to define,
 and the statement (written in CNF format) and the proof (in LRAT format).
 For example:
+
 ```
 lrat_proof foo
   "p cnf 2 4  1 2 0  -1 2 0  1 -2 0  -1 -2 0"
   "5 -2 0 4 3 0  5 d 3 4 0  6 1 0 5 1 0  6 d 1 0  7 0 5 2 6 0"
 ```
+
 produces a theorem:
+
 ```
 foo : ∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a ∧ a_1
 ```
@@ -131,7 +137,8 @@ theorem Fmla.proof_of_subsumes {f : Fmla} {c : Clause}
     (H : Fmla.subsumes f (Fmla.one c)) : f.proof c :=
   fun _ h ↦ h.prop _ <| H.prop _ <| List.Mem.head ..
 
-/-- The core unit-propagation step.
+/--
+The core unit-propagation step.
 
 We have a local context of assumptions `¬l'` (sometimes called an assignment)
 and we wish to add `¬l` to the context, that is, we want to prove `l` is also falsified.
@@ -139,7 +146,8 @@ This is because there is a clause `a ∨ b ∨ ¬l` in the global context
 such that all literals in the clause are falsified except for `¬l`;
 so in the context `h₁` where we suppose that `¬l` is falsified,
 the clause itself is falsified so we can prove `False`.
-We continue the proof in `h₂`, with the assumption that `l` is falsified. -/
+We continue the proof in `h₂`, with the assumption that `l` is falsified.
+-/
 theorem Valuation.by_cases {v : Valuation} {l}
     (h₁ : v.neg l.negate → False) (h₂ : v.neg l → False) : False :=
 match l with
@@ -416,7 +424,8 @@ partial def buildProof (arr : Array (Array Int)) (ctx ctx' : Expr)
       | Except.error msg => throwError msg
   throwError "failed to prove empty clause"
 
-/-- Build the type and value of the reified theorem. This rewrites all the SAT definitions
+/--
+Build the type and value of the reified theorem. This rewrites all the SAT definitions
 into standard operators on `Prop`, for example if the formula is `[[1, 2], [-1, 2], [-2]]` then
 this produces a proof of `⊢ ∀ a b : Prop, (a ∧ b) ∨ (¬a ∧ b) ∨ ¬b`. We use the input `nvars` to
 decide how many quantifiers to use.
@@ -582,19 +591,20 @@ def fromLRATAux (cnf lrat : String) (name : Name) : MetaM (Nat × Expr × Expr �
   }
   return (nvars, ctx, ctx', mkConst declName)
 
-/-- Main entry point. Given strings `cnf` and `lrat` with unparsed file data, and a name `name`,
+/--
+Main entry point. Given strings `cnf` and `lrat` with unparsed file data, and a name `name`,
 adds `theorem name : type := proof` where `type` is a propositional theorem like
 `∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a ∧ a_1`.
 
 Also creates auxiliaries named `name.ctx_1` (for the CNF formula)
-and `name.proof_1` (for the LRAT proof), with `name` itself containing the reification proof. -/
+and `name.proof_1` (for the LRAT proof), with `name` itself containing the reification proof.
+-/
 def fromLRAT (cnf lrat : String) (name : Name) : MetaM Unit := do
   let (nvars, ctx, ctx', proof) ← fromLRATAux cnf lrat name
   let (type, value) := buildReify ctx ctx' proof nvars
   addDecl <| Declaration.thmDecl { name, levelParams := [], type, value }
 
 open Elab Term
-
 
 /--
 A macro for producing SAT proofs from CNF / LRAT files.
@@ -603,12 +613,15 @@ These files are commonly used in the SAT community for writing proofs.
 The input to the `lrat_proof` command is the name of the theorem to define,
 and the statement (written in CNF format) and the proof (in LRAT format).
 For example:
+
 ```
 lrat_proof foo
   "p cnf 2 4  1 2 0  -1 2 0  1 -2 0  -1 -2 0"
   "5 -2 0 4 3 0  5 d 3 4 0  6 1 0 5 1 0  6 d 1 0  7 0 5 2 6 0"
 ```
+
 produces a theorem:
+
 ```
 foo : ∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a ∧ a_1
 ```
@@ -654,12 +667,15 @@ These files are commonly used in the SAT community for writing proofs.
 The input to the `from_lrat` term syntax is two string expressions with
 the statement (written in CNF format) and the proof (in LRAT format).
 For example:
+
 ```
 def foo := from_lrat
   "p cnf 2 4  1 2 0  -1 2 0  1 -2 0  -1 -2 0"
   "5 -2 0 4 3 0  5 d 3 4 0  6 1 0 5 1 0  6 d 1 0  7 0 5 2 6 0"
 ```
+
 produces a theorem:
+
 ```
 foo : ∀ (a a_1 : Prop), (¬a ∧ ¬a_1 ∨ a ∧ ¬a_1) ∨ ¬a ∧ a_1 ∨ a ∧ a_1
 ```

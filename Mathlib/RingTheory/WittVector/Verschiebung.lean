@@ -7,18 +7,19 @@ module
 
 public import Mathlib.RingTheory.WittVector.IsPoly
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Verschiebung operator
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
-
 
 namespace WittVector
 
@@ -30,7 +31,8 @@ local notation "𝕎" => WittVector p -- type as `\bbW`
 
 noncomputable section
 
-/-- `verschiebungFun x` shifts the coefficients of `x` up by one,
+/--
+`verschiebungFun x` shifts the coefficients of `x` up by one,
 by inserting 0 as the 0th coefficient.
 `x.coeff i` then becomes `(verschiebungFun x).coeff (i + 1)`.
 
@@ -188,7 +190,6 @@ theorem bind₁_verschiebungPoly_wittPolynomial (n : ℕ) :
     bind₁ verschiebungPoly (wittPolynomial p ℤ n) =
       if n = 0 then 0 else p * wittPolynomial p ℤ (n - 1) :=
   aeval_verschiebungPoly_wittPolynomial n
-
 
 end
 

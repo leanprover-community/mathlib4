@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinalities of finite types
 
@@ -402,8 +405,9 @@ theorem Fintype.card_subtype_compl [Fintype α] (p : α → Prop) [Fintype { x /
     Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x } := by
   classical
     rw [Fintype.card_of_subtype (Set.toFinset { x | p x }ᶜ), Set.toFinset_compl,
-      Finset.card_compl, Fintype.card_of_subtype] <;>
-    · intro
+      Finset.card_compl, Fintype.card_of_subtype]
+    all_goals
+      intro
       simp only [Set.mem_toFinset, Set.mem_compl_iff, Set.mem_ofPred]
 
 theorem Fintype.card_subtype_mono (p q : α → Prop) (h : p ≤ q) [Fintype { x // p x }]
@@ -468,7 +472,8 @@ def truncOfCardPos {α} [Fintype α] (h : 0 < Fintype.card α) : Trunc α :=
 
 end Trunc
 
-/-- A custom induction principle for fintypes. The base case is a subsingleton type,
+/--
+A custom induction principle for fintypes. The base case is a subsingleton type,
 and the induction step is for non-trivial types, and one can assume the hypothesis for
 smaller types (via `Fintype.card`).
 

@@ -867,10 +867,12 @@ theorem IsScalarTower.continuousConstSMul (R S M : Type*) [Monoid S] [MulAction 
     simp +singlePass only [← smul_one_smul S]
     fun_prop
 
-/-- If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
+/--
+If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
 multiplication by constants.
 
-Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available. -/
+Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available.
+-/
 @[to_additive /-- If `R` acts on `A` via `A`, then continuous addition implies
 continuous affine addition by constants. -/]
 instance (priority := 100) IsScalarTower.continuousConstSMul' {R A : Type*} [Monoid A] [SMul R A]

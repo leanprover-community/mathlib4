@@ -47,7 +47,6 @@ is a periodic point of `f` of period `n` if and only if `minimalPeriod f x | n`.
 
 assert_not_exists MonoidWithZero
 
-
 open Set
 
 namespace Function
@@ -394,10 +393,12 @@ theorem minimalPeriod_iterate_eq_div_gcd' (h : x ∈ periodicPts f) :
   minimalPeriod_iterate_eq_div_gcd_aux <|
     gcd_pos_of_pos_left n (minimalPeriod_pos_iff_mem_periodicPts.mpr h)
 
-/-- The orbit of a periodic point `x` of `f` is the cycle `[x, f x, f (f x), ...]`. Its length is
+/--
+The orbit of a periodic point `x` of `f` is the cycle `[x, f x, f (f x), ...]`. Its length is
 the minimal period of `x`.
 
-If `x` is not a periodic point, then this is the empty (aka nil) cycle. -/
+If `x` is not a periodic point, then this is the empty (aka nil) cycle.
+-/
 def periodicOrbit (f : α → α) (x : α) : Cycle α :=
   (List.range (minimalPeriod f x)).map fun n => f^[n] x
 

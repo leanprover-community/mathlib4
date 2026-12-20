@@ -17,10 +17,8 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 * `Finsupp.linearCombination R (v : ι → M)`: sends `l : ι →₀ R` to the linear combination of
   `v i` with coefficients `l i`;
 * `Finsupp.linearCombinationOn`: a restricted version of `Finsupp.linearCombination` with domain
-
 * `Fintype.linearCombination R (v : ι → M)`: sends `l : ι → R` to the linear combination of
   `v i` with coefficients `l i` (for a finite type `ι`)
-
 * `Finsupp.bilinearCombination R S`, `Fintype.bilinearCombination R S`:
   a bilinear version of `Finsupp.linearCombination` and `Fintype.linearCombination`.
   It requires that `M` is both an `R`-module and an `S`-module, with `SMulCommClass R S M`;
@@ -177,6 +175,11 @@ theorem mem_span_iff_linearCombination (s : Set M) (x : M) :
   (SetLike.ext_iff.1 <| span_eq_range_linearCombination _ _) x
 
 variable {R} in
+lemma mem_span_setOfPred_iff_exists_linearCombination {p : M → Prop} {x : M} :
+    x ∈ span R {a | p a} ↔ ∃ l : {a // p a} →₀ R, linearCombination R (↑) l = x :=
+  mem_span_iff_linearCombination ..
+
+variable {R} in
 theorem mem_span_range_iff_exists_finsupp {v : α → M} {x : M} :
     x ∈ span R (range v) ↔ ∃ c : α →₀ R, (c.sum fun i a => a • v i) = x := by
   simp only [← Finsupp.range_linearCombination, LinearMap.mem_range, linearCombination_apply]
@@ -232,7 +235,8 @@ theorem linearCombination_fin_zero (f : Fin 0 → M) : linearCombination R f = 0
 
 variable (α) (M) (v)
 
-/-- `Finsupp.linearCombinationOn M v s` interprets `p : α →₀ R` as a linear combination of a
+/--
+`Finsupp.linearCombinationOn M v s` interprets `p : α →₀ R` as a linear combination of a
 subset of the vectors in `v`, mapping it to the span of those vectors.
 
 The subset is indicated by a set `s : Set α` of indices.

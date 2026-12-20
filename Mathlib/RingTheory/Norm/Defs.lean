@@ -35,7 +35,6 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 @[expose] public section
 
-
 universe u v w
 
 variable {R S : Type*} [CommRing R] [Ring S]
@@ -91,7 +90,8 @@ theorem norm_algebraMap_of_basis [Fintype ι] (b : Basis ι R S) (x : R) :
 
 variable [Free R S]
 
-/-- If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
+/--
+If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
 
 (If `S` is not finitely generated over `R`, then `norm = 1 = x ^ 0 = x ^ (finrank R S)`.)
 -/
