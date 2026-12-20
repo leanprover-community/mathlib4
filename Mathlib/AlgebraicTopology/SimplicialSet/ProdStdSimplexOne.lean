@@ -330,7 +330,7 @@ lemma filtration.exists_desc
       stdSimplex.δ i.succ.castSucc ≫
         α i.castSucc (i.castSucc_le_succ.trans hi) =
       stdSimplex.δ i.succ.castSucc ≫ α i.succ hi) :
-    ∃ (φ : (filtration j : SSet.{u}) ⟶ X),
+    ∃ φ : (filtration j : SSet.{u}) ⟶ X,
       ∀ (i : Fin (p + 1)) (hi : i ≤ j), ι hi ≫ φ = α i hi := by
   induction j using Fin.induction with
   | zero =>
