@@ -368,7 +368,7 @@ instance (i : Fin (p + 1)) : Mono (ι.{u} i) := Nonsingular.mono _
 
 @[ext]
 lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
-    (h : ∀ (i : Fin (p + 1)), ι i ≫ f = ι i ≫ g) :
+    (h : ∀ i : Fin (p + 1), ι i ≫ f = ι i ≫ g) :
     f = g := by
   ext ⟨⟨m⟩⟩ x
   have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by tauto
