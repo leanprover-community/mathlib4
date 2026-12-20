@@ -73,7 +73,8 @@ def ElimApp.evalNames (elimInfo : ElimInfo) (alts : Array ElimApp.Alt) (withArg 
     subgoals := subgoals.push g
   pure subgoals
 
-/-- `induction' x` applies induction on the variable `x` of the inductive type `t` to the main goal,
+/--
+`induction' x` applies induction on the variable `x` of the inductive type `t` to the main goal,
 producing one goal for each constructor of `t`, in which `x` is replaced by that constructor
 applied to newly introduced variables. `induction'` adds an inductive hypothesis for
 each recursive argument to the constructor. This is a backwards-compatible variant of the
@@ -95,6 +96,7 @@ Prefer `induction` when possible, because it promotes structured proofs.
   inductive hypothesis.
 
 Example:
+
 ```
 open Nat
 
@@ -149,7 +151,10 @@ elab (name := induction') "induction' " tgts:(Parser.Tactic.elimTarget,+)
           (generalized := fvarIds) (toClear := targetFVarIds) (toTag := toTag)
         setGoals <| (subgoals ++ result.others).toList ++ gs
 
-/-- `cases' x`, where the variable `x` has inductive type `t`, splits the main goal,
+deprecated_syntax induction' "use `induction` instead" (since := "2026-12-18")
+
+/--
+`cases' x`, where the variable `x` has inductive type `t`, splits the main goal,
 producing one goal for each constructor of `t`, in which `x` is replaced by that constructor
 applied to newly introduced variables. This is a backwards-compatible variant of the
 `cases` tactic in Lean 4 core.
@@ -169,6 +174,7 @@ structured proofs.
   bound variables.
 
 Example:
+
 ```
 example (h : p ∨ q) : q ∨ p := by
   cases' h with hp hq
@@ -206,5 +212,7 @@ elab (name := cases') "cases' " tgts:(Parser.Tactic.elimTarget,+) usingArg:((" u
       let subgoals ← ElimApp.evalNames elimInfo result.alts withArg
          (numEqs := targets.size) (toClear := targetsNew) (toTag := toTag)
       setGoals <| subgoals.toList ++ gs
+
+deprecated_syntax cases' "use `obtain`, `rcases` or `cases` instead" (since := "2026-12-18")
 
 end Mathlib.Tactic

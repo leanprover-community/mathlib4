@@ -12,8 +12,7 @@ public import Mathlib.Algebra.Ring.FunLike
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Order.Setoid.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Tactic.Positivity.Basic
 
 /-!
 # Cauchy sequences

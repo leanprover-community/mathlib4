@@ -8,9 +8,6 @@ module
 public import Lean.Meta.LazyDiscrTree
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Encoding an `Expr` as a sequence of `Key`s
 

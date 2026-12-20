@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of objects that are closed under subobjects and quotients
 

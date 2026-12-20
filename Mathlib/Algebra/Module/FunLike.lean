@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Module.Torsion.Pi
 In this file we define various instances related to modules for `FunLike` types.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
-typeclass searches. See note [IsApply classes].
+typeclass searches. See {library_note}`IsApply classes`.
 -/
 
 public section
@@ -41,7 +41,7 @@ theorem coe_coeLinearMap : (coeLinearMap R F : F → (a : α) → β a) = DFunLi
 
 @[simp, norm_cast]
 theorem toAddMonoidHom_coeLinearMap [IsZeroApply F] :
-    (coeLinearMap R F : F →+ (a : α) → β a) = coeAddMonoidHom F α β :=
+    (coeLinearMap R F : F →+ (a : α) → β a) = coeAddMonoidHom F :=
   rfl
 
 @[simp, norm_cast]
@@ -68,7 +68,7 @@ variable [Semiring M] [∀ a, AddCommMonoid (β a)] [∀ a, Module M (β a)] [Ad
 /-- A `FunLike` type is a `Module` if `β` is a `Module`. -/
 protected abbrev module [IsZeroApply F] [IsAddApply F] [SMul M F] [IsSMulApply M F] :
     Module M F :=
-  coeAddHom_injective.module M (coeAddMonoidHom F α β) coe_smul
+  coeAddHom_injective.module M (coeAddMonoidHom F) coe_smul
 
 protected theorem moduleIsTorsionFree [Module M F] [IsSMulApply M F]
     [∀ a, Module.IsTorsionFree M (β a)] : Module.IsTorsionFree M F :=

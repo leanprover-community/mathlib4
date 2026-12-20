@@ -13,9 +13,6 @@ import Mathlib.Algebra.Order.Group.Basic
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Order.Int.LeastGreatest
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Archimedean groups and fields
 

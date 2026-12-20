@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.Yoneda
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Yoneda embedding for preadditive categories
 

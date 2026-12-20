@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Long exact sequence in group homology
 

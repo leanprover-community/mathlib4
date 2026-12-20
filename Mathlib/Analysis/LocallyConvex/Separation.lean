@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Analysis.Convex.Gauge
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separation Hahn-Banach theorem
 

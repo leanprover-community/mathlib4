@@ -10,9 +10,6 @@ public import Mathlib.Dynamics.Ergodic.Function
 
 import Mathlib.Dynamics.Ergodic.RadonNikodym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ergodic measures as extreme points
 

@@ -13,10 +13,10 @@ public import Mathlib.RingTheory.Localization.Defs
 
 ## Main definitions
 
-- `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
+* `Algebra.Extension`: An extension of an `R`-algebra `S` is an `R` algebra `P` together with a
   surjection `P →ₐ[R] R`.
 
-- `Algebra.Extension.Hom`: Given a commuting square
+* `Algebra.Extension.Hom`: Given a commuting square
   ```
   R --→ P -→ S
   |          |
@@ -25,7 +25,7 @@ public import Mathlib.RingTheory.Localization.Defs
   ```
   A hom between `P` and `P'` is a ring homomorphism that makes the two squares commute.
 
-- `Algebra.Extension.Cotangent`:
+* `Algebra.Extension.Cotangent`:
   The cotangent space w.r.t. an extension `P → S` by `I`, i.e. the space `I/I²`.
 -/
 
@@ -477,7 +477,7 @@ def Cotangent.map (f : Hom P P') : P.Cotangent →ₗ[S] P'.Cotangent where
 @[simp]
 lemma Cotangent.map_mk (f : Hom P P') (x) :
     Cotangent.map f (.mk x) =
-      .mk ⟨f.toAlgHom x, by simpa [-map_aeval] using congr(algebraMap S S' $(x.property))⟩ :=
+      .mk ⟨f.toAlgHom x, by simpa using congr(algebraMap S S' $(x.property))⟩ :=
   rfl
 
 @[simp]

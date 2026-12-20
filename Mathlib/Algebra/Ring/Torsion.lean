@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Ring.Commute
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsion-free rings
 

@@ -11,9 +11,6 @@ public meta import Plausible.Sampleable
 public import Mathlib.Data.Int.Order.Basic
 public import Plausible.Sampleable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Plausible`: `Shrinkable` and `SampleableExt` instances
 

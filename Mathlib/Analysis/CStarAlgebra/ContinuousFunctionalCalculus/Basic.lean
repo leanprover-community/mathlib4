@@ -134,7 +134,7 @@ variable [CStarAlgebra A]
 theorem IsStarNormal.instContinuousFunctionalCalculus :
     ContinuousFunctionalCalculus ℂ A IsStarNormal where
   predicate_zero := .zero
-  spectrum_nonempty a _ := spectrum.nonempty a
+  spectrum_nonempty a _ := Complex.nonempty_spectrum a
   exists_cfc_of_predicate a ha := by
     have : Isometry ((StarAlgebra.elemental ℂ a).subtype.comp
         (continuousFunctionalCalculus a).toStarAlgHom) :=
@@ -345,11 +345,13 @@ variable [NonUnitalCStarAlgebra A]
 open scoped CStarAlgebra
 
 variable (A) in
-/-- The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
+/--
+The partial order on a C⋆-algebra defined by `x ≤ y` if and only if `y - x` is
 selfadjoint and has nonnegative spectrum.
 
 This is not declared as an instance because one may already have a partial order with better
-definitional properties. However, it can be useful to invoke this as an instance in proofs. -/
+definitional properties. However, it can be useful to invoke this as an instance in proofs.
+-/
 @[reducible]
 def CStarAlgebra.spectralOrder : PartialOrder A where
   le x y := IsSelfAdjoint (y - x) ∧ QuasispectrumRestricts (y - x) ContinuousMap.realToNNReal

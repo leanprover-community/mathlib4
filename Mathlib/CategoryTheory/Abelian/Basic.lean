@@ -77,8 +77,8 @@ convention:
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
-* [P. Aluffi, *Algebra: Chapter 0*][aluffi2016]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
+* {cite "aluffi2016"}[P. Aluffi, _Algebra: Chapter 0_]
 -/
 
 @[expose] public section
@@ -98,7 +98,8 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 variable (C)
 
-/-- A (preadditive) category `C` is called abelian if it has all finite products,
+/--
+A (preadditive) category `C` is called abelian if it has all finite products,
 all kernels and cokernels, and if every monomorphism is the kernel of some morphism
 and every epimorphism is the cokernel of some morphism.
 
@@ -639,7 +640,8 @@ section EpiPullback
 variable {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 
 /-- In an abelian category, the pullback of an epimorphism is an epimorphism.
-    Proof from [aluffi2016, IX.2.3], cf. [borceux-vol2, 1.7.6] -/
+    Proof from {cite "aluffi2016"}[Aluffi 2016], IX.2.3, cf.
+    {cite "borceux-vol2"}[Borceux 1994], 1.7.6 -/
 instance epi_pullback_of_epi_f [Epi f] : Epi (pullback.snd f g) :=
   -- It will suffice to consider some morphism e : Y ⟶ R such that
     -- pullback.snd f g ≫ e = 0 and show that e = 0.

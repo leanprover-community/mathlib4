@@ -250,12 +250,14 @@ section PartialOrderBot
 
 variable [PartialOrder α] [OrderBot α] {s t : Set ι} {f g : ι → α}
 
-/-- A set is `PairwiseDisjoint` under `f`, if the images of any distinct two elements under `f`
+/--
+A set is `PairwiseDisjoint` under `f`, if the images of any distinct two elements under `f`
 are disjoint.
 
 `s.Pairwise Disjoint` is (definitionally) the same as `s.PairwiseDisjoint id`. We prefer the latter
 in order to allow dot notation on `Set.PairwiseDisjoint`, even though the former unfolds more
-nicely. -/
+nicely.
+-/
 def PairwiseDisjoint (s : Set ι) (f : ι → α) : Prop :=
   s.Pairwise (Disjoint on f)
 

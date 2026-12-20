@@ -23,7 +23,7 @@ the circumcenter.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Circumscribed_circle
+* {url}`https://en.wikipedia.org/wiki/Circumscribed_circle`
 -/
 
 @[expose] public section

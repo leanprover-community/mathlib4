@@ -460,7 +460,7 @@ lemma zero_hom (G H : Grp C) : (0 : G ⟶ H).hom = 0 := rfl
 @[to_additive]
 noncomputable instance : HasZeroMorphisms (Grp C) where
 
-/-! ### `Grp C` is cartesian-monoidal -/
+/-! ## `Grp C` is cartesian-monoidal -/
 
 variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
 

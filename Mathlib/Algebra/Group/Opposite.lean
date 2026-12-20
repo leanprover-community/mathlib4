@@ -24,7 +24,7 @@ variable {α : Type*}
 namespace MulOpposite
 
 /-!
-### Additive structures on `αᵐᵒᵖ`
+## Additive structures on `αᵐᵒᵖ`
 -/
 
 instance instAddSemigroup [AddSemigroup α] : AddSemigroup αᵐᵒᵖ :=
@@ -116,7 +116,7 @@ instance [Add α] [IsAddCommutative α] : IsAddCommutative αᵐᵒᵖ :=
   isAddCommutative_op_iff.mpr ‹_›
 
 /-!
-### Multiplicative structures on `αᵐᵒᵖ`
+## Multiplicative structures on `αᵐᵒᵖ`
 
 We also generate additive structures on `αᵃᵒᵖ` using `to_additive`
 -/
@@ -328,7 +328,7 @@ instance [Mul α] [IsMulCommutative α] : IsMulCommutative αᵐᵒᵖ :=
 end MulOpposite
 
 /-!
-### Multiplicative structures on `αᵃᵒᵖ`
+## Multiplicative structures on `αᵃᵒᵖ`
 -/
 
 namespace AddOpposite

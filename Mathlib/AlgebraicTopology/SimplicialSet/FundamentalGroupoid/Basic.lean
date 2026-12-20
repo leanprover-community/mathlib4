@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The fundamental groupoid of a simplicial set
 

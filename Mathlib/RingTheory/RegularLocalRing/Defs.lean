@@ -32,7 +32,6 @@ are regular local rings.
 
 * `IsRegularLocalRing.iff_finrank_cotangentSpace` : the equivalence of `IsRegularLocalRing` and
   `Module.finrank (ResidueField R) (CotangentSpace R) = ringKrullDim R`
-
 * `IsRegularRing` : A noetherian ring is regular if its localization at any prime
   `IsRegularLocalRing`.
 

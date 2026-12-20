@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of limits, as a property of objects in the functor category
 
