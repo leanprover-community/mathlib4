@@ -38,6 +38,7 @@ because the more bundled version usually does not work with dot notation.
 * `OrderHom.comp`: composition of two bundled monotone maps;
 * `OrderHom.compₘ`: composition of bundled monotone maps as a bundled monotone map;
 * `OrderHom.const`: constant function as a bundled monotone map;
+* `OrderHom.flip`: flip `α →o β →o γ` into `β →o α →o γ`;
 * `OrderHom.prod`: combine `α →o β` and `α →o γ` into `α →o β × γ`;
 * `OrderHom.prodₘ`: a more bundled version of `OrderHom.prod`;
 * `OrderHom.prodIso`: order isomorphism between `α →o β × γ` and `(α →o β) × (α →o γ)`;
@@ -374,6 +375,14 @@ theorem const_comp (f : α →o β) (c : γ) : (const β c).comp f = const α c 
 theorem comp_const (γ : Type*) [Preorder γ] (f : α →o β) (c : α) :
     f.comp (const γ c) = const γ (f c) :=
   rfl
+
+/-- Flip the arguments of an `OrderHom`. -/
+@[simps]
+def flip (f : α →o β →o γ) : β →o α →o γ :=
+  ⟨fun y => ⟨fun x => f x y, fun _ _ h => f.mono h y⟩, fun _ _ h x => (f x).mono h⟩
+
+@[simp]
+theorem flip_apply (f : α →o β →o γ) (x : α) (y : β) : flip f y x = f x y := rfl
 
 /-- Given two bundled monotone maps `f`, `g`, `f.prod g` is the map `x ↦ (f x, g x)` bundled as a
 `OrderHom`. -/
