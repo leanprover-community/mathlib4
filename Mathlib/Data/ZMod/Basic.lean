@@ -842,7 +842,6 @@ theorem prime_natCast_not_isUnit_pow {p d : ℕ} (hp : p.Prime) (hd : 0 < d) :
   simp [isUnit_prime_iff_not_dvd hp]
   lia
 
-@[simp]
 theorem inv_coe_unit {n : ℕ} (u : (ZMod n)ˣ) : (u : ZMod n)⁻¹ = (u⁻¹ : (ZMod n)ˣ) := by
   have := congr(($(val_coe_unit_coprime u) : ZMod n))
   rw [← mul_inv_eq_gcd, Nat.cast_one] at this
