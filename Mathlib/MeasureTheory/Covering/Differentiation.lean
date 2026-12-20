@@ -93,6 +93,26 @@ variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measur
   (v : VitaliFamily μ)
   {E : Type*} [NormedAddCommGroup E]
 
+/-- Let `g < c ≤ f` on a measurable set `s` of finite measure.
+If `f` and `g` have the same integral over `s`, then `s` is a null set.
+
+We don't assume that `f` is measurable. -/
+theorem MeasureTheory.measure_eq_zero_of_setLIntegral_eq_of_lt_of_le {α : Type*}
+    [MeasurableSpace α] {ν : Measure α} {s : Set α} {f g : α → ℝ≥0∞} {c : ℝ≥0∞}
+    (hs : MeasurableSet s) (hνs : ν s ≠ ∞) (hc : c ≠ ∞) (hgc : ∀ x ∈ s, g x < c)
+    (hcf : ∀ x ∈ s, c ≤ f x) (h : ∫⁻ x in s, f x ∂ν = ∫⁻ x in s, g x ∂ν) : ν s = 0 := by
+  by_contra h₀
+  have h₁ : c * ν s ≤ ∫⁻ x in s, g x ∂ν := by
+    rw [← h, ← setLIntegral_const]
+    exact setLIntegral_mono' hs hcf
+  have h₃ : ∫⁻ x in s, g x ∂ν ≤ c * ν s := by
+    rw [← setLIntegral_const]
+    exact setLIntegral_mono measurable_const fun x hx ↦ (hgc x hx).le
+  have h₂ := setLIntegral_strict_mono hs h₀ measurable_const
+    (ne_top_of_le_ne_top (ENNReal.mul_ne_top hc hνs) h₃) (ae_of_all _ hgc)
+  rw [setLIntegral_const] at h₂
+  exact h₂.not_ge h₁
+
 namespace VitaliFamily
 
 /-- The lower limit of the ratio `ρ a / μ a` as `a` shrinks to `x` along a Vitali family.
@@ -170,10 +190,10 @@ private theorem measure_le_of_measure_sdiff_eq_zero (hρ : ∀ ⦃t⦄, μ t = 0
 
 /-- Auxiliary statement for `outerMeasure_le_of_frequently_le` and
 `outerMeasure_toMeasurable_le_of_frequently_le`. The assumption on `t` means that `t` is included,
-up to a `μ`-null set, in every measurable superset of `s`. -/
+up to a `ρ`-null set, in every measurable superset of `s`. -/
 private theorem outerMeasure_le_of_frequently_le_aux [SecondCountableTopology X]
-    (ν : Measure X) [OuterRegular ν] (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) {s t : Set X}
-    (ht : ∀ u, MeasurableSet u → s ⊆ u → μ (t \ u) = 0)
+    (ν : Measure X) [OuterRegular ν] {s t : Set X} (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0)
+    (ht : ∀ u, MeasurableSet u → s ⊆ u → ρ (t \ u) = 0)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ t ≤ ν s := by
   -- this follows from a covering argument using the sets satisfying `ρ a ≤ ν a`.
   apply ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ ?_
@@ -198,11 +218,10 @@ private theorem outerMeasure_le_of_frequently_le_aux [SecondCountableTopology X]
     have hN : μ N = 0 := by rw [measure_toMeasurable, h.measure_sdiff_biUnion]
     calc
       ρ t ≤ ρ (W ∪ N) := by
-        refine measure_le_of_measure_sdiff_eq_zero hρ (ht _ (hWm.union ?_) fun x hx ↦ ?_)
-        · exact measurableSet_toMeasurable _ _
-        · by_cases hxW : x ∈ W
-          · exact .inl hxW
-          · exact .inr <| subset_toMeasurable _ _ ⟨hx, hxW⟩
+        grw [measure_le_inter_add_sdiff ρ t (W ∪ N), ht, add_zero, inter_subset_right]
+        · measurability
+        · simp only [N]
+          grw [← subset_toMeasurable, union_sdiff_self, ← subset_union_right]
       _ ≤ ρ W + ρ N := measure_union_le _ _
       _ = ρ W := by rw [hρ hN, add_zero]
   calc
@@ -220,134 +239,98 @@ satisfying `ρ a ≤ ν a`, then `ρ s ≤ ν s`. -/
 theorem outerMeasure_le_of_frequently_le [SecondCountableTopology X]
     (ν : Measure X) [OuterRegular ν] (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s :=
-  v.outerMeasure_le_of_frequently_le_aux ν hρ (fun _ _ hsu ↦ by simp [sdiff_eq_bot_iff.2 hsu]) hs
+  v.outerMeasure_le_of_frequently_le_aux ν hρ (fun u _ hsu ↦ by simp [sdiff_eq_bot_iff.2 hsu]) hs
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets and let `ν` be an outer regular
 measure. If, at every point of a set `s`, there are arbitrarily small sets `a` in a Vitali family
 satisfying `ρ a ≤ ν a`, then `ρ (toMeasurable μ s) ≤ ν s`.
+Note that `ρ (toMeasurable μ s)` can be larger than `ρ s`.
 
-Note that `ρ (toMeasurable μ s)` can be larger than `ρ s`, since `ρ` is not assumed to be a
-measure. -/
+Compared to `outerMeasure_le_of_frequently_le`, we also assume `μ` to be an s-finite measure. -/
 theorem outerMeasure_toMeasurable_le_of_frequently_le [SecondCountableTopology X]
     [SFinite μ] (ν : Measure X) [OuterRegular ν] (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ (toMeasurable μ s) ≤ ν s := by
   refine v.outerMeasure_le_of_frequently_le_aux ν hρ (fun u hu hsu ↦ ?_) hs
+  apply hρ
   rw [sdiff_eq, measure_toMeasurable_inter_of_sfinite hu.compl, ← sdiff_eq, sdiff_eq_empty.2 hsu,
     measure_empty]
 
 end OuterMeasure
 
-/-- If two measures `ρ` and `ν` have, at every point of a set `s`, arbitrarily small sets in a
-Vitali family satisfying `ρ a ≤ ν a`, then `ρ s ≤ ν s` if `ρ ≪ μ`. -/
+/-- If two measures `ρ ≪ μ` and `ν` have, at every point of a set `s`,
+arbitrarily small sets in a Vitali family satisfying `ρ a ≤ ν a`,
+then `ρ s ≤ ν s`. -/
 theorem measure_le_of_frequently_le [SecondCountableTopology X] {ρ : Measure X}
     (ν : Measure X) [OuterRegular ν] (hρ : ρ ≪ μ) (s : Set X)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s :=
   v.outerMeasure_le_of_frequently_le ν hρ s hs
 
 theorem eventually_filterAt_integrableOn (x : X) {f : X → E} (hf : LocallyIntegrable f μ) :
-    ∀ᶠ a in v.filterAt x, IntegrableOn f a μ := by
-  rcases hf x with ⟨w, w_nhds, hw⟩
-  filter_upwards [v.eventually_filterAt_subset_of_nhds w_nhds] with a ha
-  exact hw.mono_set ha
+    ∀ᶠ a in v.filterAt x, IntegrableOn f a μ :=
+  (hf x).eventually.filter_mono inf_le_left
 
 section OuterMeasure
 
 variable [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ]
   {F : Type*} [FunLike F (Set X) ℝ≥0∞] [OuterMeasureClass F X] {ρ : F}
 
-/-- Let `ρ` be an outer measure that vanishes on `μ`-null sets. Then `ρ s` is bounded by the
-lower Lebesgue integral of `v.liminfRatio ρ` over `s`.
+omit [PseudoMetricSpace X] [SecondCountableTopology X] [OuterRegular μ] in
+/-- To prove `ρ s ≤ ∫⁻ x in s, f x ∂μ` for all sets `s`, it suffices to do so for
+measurable sets of finite measure. -/
+private theorem le_lintegral_of_measurable_of_measure_ne_top (f : X → ℝ≥0∞)
+    (h : ∀ s, MeasurableSet s → μ s ≠ ∞ → ρ s ≤ ∫⁻ x in s, f x ∂μ) (s : Set X) :
+    ρ s ≤ ∫⁻ x in s, f x ∂μ := by
+  -- WLOG, `s` is a measurable set
+  wlog hs : MeasurableSet s generalizing s
+  · grw [← restrict_toMeasurable_of_sfinite, ← this _ (by measurability), ← subset_toMeasurable]
+  -- By σ-finiteness and countable subadditivity, we may assume that `μ s` is finite.
+  set D := disjointed (spanningSets μ)
+  have hDm n : MeasurableSet (D n) := .disjointed (measurableSet_spanningSets μ) n
+  have hsD : s = ⋃ n, s ∩ D n := by
+    rw [← inter_iUnion, iUnion_disjointed, iUnion_spanningSets, inter_univ]
+  have hsDm n : MeasurableSet (s ∩ D n) := hs.inter (hDm n)
+  calc
+    ρ s = ρ (⋃ n, s ∩ D n) := by rw [← hsD]
+    _ ≤ ∑' n, ρ (s ∩ D n) := measure_iUnion_le _
+    _ ≤ ∑' n, ∫⁻ x in s ∩ D n, f x ∂μ :=
+      tsum_le_tsum fun n ↦ h _ (hsDm n) <|
+        measure_ne_top_of_subset (inter_subset_right.trans (disjointed_subset _ _))
+          (measure_spanningSets_lt_top _ _).ne
+    _ = ∫⁻ x in ⋃ n, s ∩ D n, f x ∂μ :=
+      (lintegral_iUnion hsDm (disjoint_disjointed _ |>.mono fun _ _ h ↦ h.mono
+        inter_subset_right inter_subset_right) _).symm
+    _ = ∫⁻ x in s, f x ∂μ := by rw [← hsD]
 
-Note that `v.liminfRatio ρ` need not be measurable, and `MeasureTheory.lintegral`
-is the *lower* Lebesgue integral. The proof constructs a measurable function `g ≤ v.liminfRatio ρ`
-whose sublevel sets are measurable hulls of the sublevel sets of `v.liminfRatio ρ`. Then it uses
-`outerMeasure_toMeasurable_le_of_frequently_le` on these hulls. -/
-theorem outerMeasure_le_lintegral_liminfRatio (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X) :
-    ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ := by
-  classical
-  set f := v.liminfRatio ρ
-  set T := toMeasurable μ s
-  -- `L c` is the set of points of `T` where `f < c`, `U c` is a measurable hull of `L c`.
-  set L : ℝ≥0∞ → Set X := fun c ↦ T ∩ {x | f x < c}
-  set U : ℝ≥0∞ → Set X := fun c ↦ toMeasurable μ (L c)
-  obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense ℝ≥0∞
-  have := hDc.to_subtype
-  -- `g` is a measurable function such that `g ≤ f` on `T` and `{g < c} ⊆ ⋃ q < c, U q`.
-  set g : X → ℝ≥0∞ := fun x ↦ ⨅ q : D, if x ∈ U q then (q : ℝ≥0∞) else ∞
-  have hgm : Measurable g := .iInf fun q ↦
-    Measurable.ite (measurableSet_toMeasurable _ _) measurable_const measurable_const
-  have hgf : ∀ x ∈ T, g x ≤ f x := by
-    intro x hx
-    refine le_of_forall_gt fun c hc ↦ ?_
-    obtain ⟨q, hqD, hfq, hqc⟩ := hDd.exists_between hc
-    refine (iInf_le _ (⟨q, hqD⟩ : D)).trans_lt ?_
-    have hxU : x ∈ U q := subset_toMeasurable _ _ (show x ∈ L q from ⟨hx, hfq⟩)
-    simpa [hxU] using hqc
-  have hfg : ∫⁻ x in s, g x ∂μ ≤ ∫⁻ x in s, f x ∂μ := by
-    refine lintegral_mono_ae <| (ae_iff).2 ?_
-    refine measure_mono_null (fun x hx ↦ ?_) (show μ.restrict s Tᶜ = 0 from ?_)
-    · exact fun hxT ↦ hx (hgf x hxT)
-    · rw [Measure.restrict_apply (measurableSet_toMeasurable _ _).compl]
-      exact measure_mono_null (fun x hx ↦ hx.1 (subset_toMeasurable _ _ hx.2)) measure_empty
-  -- The key estimate.
-  have key : ∀ c ≠ ∞, ∀ A, MeasurableSet A → ρ (s ∩ g ⁻¹' Iio c ∩ A) ≤ c * μ (s ∩ A) := by
-    intro c hc A hA
-    have : OuterRegular (c • μ) := .smul μ hc
-    set B := toMeasurable μ (L c ∩ A)
-    have hB : MeasurableSet (A \ B) := hA.diff (measurableSet_toMeasurable _ _)
-    calc
-      ρ (s ∩ g ⁻¹' Iio c ∩ A) ≤ ρ B := by
-        refine measure_le_of_measure_sdiff_eq_zero hρ <| measure_mono_null
-          (t := ⋃ (q : D) (_ : (q : ℝ≥0∞) < c), U q ∩ (A \ B)) ?_ ?_
-        · rintro x ⟨⟨⟨-, hxg⟩, hxA⟩, hxB⟩
-          obtain ⟨q, hq⟩ := iInf_lt_iff.1 (show g x < c from hxg)
-          split_ifs at hq with hxq
-          · exact mem_iUnion₂.2 ⟨q, hq, hxq, hxA, hxB⟩
-          · exact absurd hq not_top_lt
-        · refine measure_iUnion_null fun q ↦ measure_iUnion_null fun hq ↦ ?_
-          rw [measure_toMeasurable_inter_of_sfinite hB, ← nonpos_iff_eq_zero]
-          calc
-            μ (L q ∩ (A \ B)) ≤ μ ((L c ∩ A) \ B) := by
-              refine measure_mono fun x ⟨⟨hxT, hxq⟩, hxA, hxB⟩ ↦ ⟨⟨⟨hxT, ?_⟩, hxA⟩, hxB⟩
-              exact (show f x < q from hxq).trans hq
-            _ = 0 := by rw [sdiff_eq_empty.2 (subset_toMeasurable _ _), measure_empty]
-      _ ≤ (c • μ) (L c ∩ A) := by
-        refine v.outerMeasure_toMeasurable_le_of_frequently_le _ hρ _ fun x hx ↦ ?_
-        exact v.frequently_le_mul_of_liminfRatio_lt hc hx.1.2
-      _ ≤ c * μ (s ∩ A) := by
-        rw [smul_apply, smul_eq_mul]
-        grw [show L c ⊆ T from inter_subset_left, measure_toMeasurable_inter_of_sfinite hA]
-  refine le_trans ?_ hfg
-  -- If `g = ∞` on a subset of `s` of positive measure, then the integral is infinite.
-  by_cases hinf : μ (s ∩ g ⁻¹' {∞}) = 0
-  swap
-  · rw [lintegral_eq_top_of_measure_eq_top_ne_zero hgm.aemeasurable]
-    · exact le_top
-    · rwa [show {x | g x = ∞} = g ⁻¹' {∞} from rfl,
-        Measure.restrict_apply (hgm (measurableSet_singleton ∞)), inter_comm]
+omit [PseudoMetricSpace X] [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ] in
+/-- Let `ρ` be an outer measure that vanishes on `μ`-null sets, let `s` be a measurable set
+of finite measure, and let `g` be a measurable function with finite integral over `s`.
+Suppose that `ρ (s ∩ {g < c} ∩ A) ≤ c * μ (s ∩ A)` for all finite `c` and all measurable `A`.
+Then `ρ s ≤ ∫⁻ x in s, g x ∂μ`. -/
+private theorem outerMeasure_le_lintegral_of_forall_le_mul {g : X → ℝ≥0∞} (hgm : Measurable g)
+    (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) {s : Set X} (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
+    (hgfin : ∫⁻ x in s, g x ∂μ ≠ ∞)
+    (key : ∀ c ≠ ∞, ∀ A, MeasurableSet A → ρ (s ∩ g ⁻¹' Iio c ∩ A) ≤ c * μ (s ∩ A)) :
+    ρ s ≤ ∫⁻ x in s, g x ∂μ := by
+  -- Since the integral is finite, `g < ∞` almost everywhere on `s`.
+  have hinf : μ (s ∩ g ⁻¹' {∞}) = 0 := by
+    have h := ae_lt_top hgm hgfin
+    rw [ae_restrict_iff' hs, ae_iff] at h
+    convert h using 2
+    ext x
+    simp [lt_top_iff_ne_top]
   -- The part of `s` where `g = 0` is `ρ`-null.
   have h₀ : ρ (s ∩ g ⁻¹' {0}) = 0 := by
-    refine measure_mono_null (t := ⋃ k, s ∩ (g ⁻¹' {0} ∩ spanningSets μ k)) ?_
-      (measure_iUnion_null fun k ↦ ?_)
-    · rintro x ⟨hxs, hx0⟩
-      obtain ⟨k, hk⟩ := mem_iUnion.1 ((iUnion_spanningSets μ).symm ▸ mem_univ x)
-      exact mem_iUnion.2 ⟨k, hxs, hx0, hk⟩
-    · set B := g ⁻¹' {0} ∩ spanningSets μ k
-      have hBm : MeasurableSet B :=
-        (hgm (measurableSet_singleton 0)).inter (measurableSet_spanningSets μ k)
-      have hBfin : μ (s ∩ B) ≠ ∞ :=
-        measure_ne_top_of_subset (inter_subset_right.trans inter_subset_right)
-          (measure_spanningSets_lt_top μ k).ne
-      have hlim : Tendsto (fun c ↦ c * μ (s ∩ B)) (𝓝[>] 0) (𝓝 (0 * μ (s ∩ B))) :=
-        (ENNReal.Tendsto.mul_const tendsto_id (.inr hBfin)).mono_left nhdsWithin_le_nhds
-      rw [zero_mul] at hlim
-      refine nonpos_iff_eq_zero.1 (ge_of_tendsto hlim ?_)
-      filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with c hc
-      calc
-        ρ (s ∩ B) ≤ ρ (s ∩ g ⁻¹' Iio c ∩ B) := by
-          refine measure_mono fun x ⟨hxs, hx0, hk⟩ ↦ ⟨⟨hxs, ?_⟩, hx0, hk⟩
-          simpa [show g x = 0 from hx0] using hc.1
-        _ ≤ c * μ (s ∩ B) := key c (hc.2.trans ENNReal.one_lt_top).ne B hBm
+    have hlim : Tendsto (fun c ↦ c * μ s) (𝓝[>] 0) (𝓝 (0 * μ s)) :=
+      (ENNReal.Tendsto.mul_const tendsto_id (.inr hμs)).mono_left nhdsWithin_le_nhds
+    rw [zero_mul] at hlim
+    refine nonpos_iff_eq_zero.1 (ge_of_tendsto hlim ?_)
+    filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with c hc
+    calc
+      ρ (s ∩ g ⁻¹' {0}) ≤ ρ (s ∩ g ⁻¹' Iio c ∩ univ) := by
+        refine measure_mono fun x ⟨hxs, hx0⟩ ↦ ⟨⟨hxs, ?_⟩, trivial⟩
+        simpa [show g x = 0 from hx0] using hc.1
+      _ ≤ c * μ (s ∩ univ) := key c (hc.2.trans ENNReal.one_lt_top).ne univ MeasurableSet.univ
+      _ = c * μ s := by rw [inter_univ]
   -- It suffices to prove `ρ s ≤ t * ∫⁻ x in s, g x ∂μ` for `1 < t < ∞`.
   have := left_nhdsWithin_Ioo_neBot ENNReal.one_lt_top
   have hlim : Tendsto (fun t ↦ t * ∫⁻ x in s, g x ∂μ) (𝓝[Ioo 1 ∞] 1)
@@ -404,6 +387,58 @@ theorem outerMeasure_le_lintegral_liminfRatio (hρ : ∀ ⦃t⦄, μ t = 0 → �
     _ = t * ∫⁻ x in ⋃ n, A n, g x ∂μ.restrict s := by
       rw [zero_add, zero_add, ENNReal.tsum_mul_left, lintegral_iUnion hAm hAd]
     _ ≤ t * ∫⁻ x in s, g x ∂μ := by grw [setLIntegral_le_lintegral (⋃ n, A n)]
+
+/-- Let `ρ` be an outer measure that vanishes on `μ`-null sets. Then `ρ s` is bounded by the
+lower Lebesgue integral of `v.liminfRatio ρ` over `s`.
+
+Note that `v.liminfRatio ρ` need not be measurable, and `MeasureTheory.lintegral`
+is the *lower* Lebesgue integral. The proof constructs a measurable function `g ≤ v.liminfRatio ρ`
+whose sublevel sets are measurable hulls of the sublevel sets of `v.liminfRatio ρ`. Then it uses
+`outerMeasure_toMeasurable_le_of_frequently_le` on these hulls. -/
+theorem outerMeasure_le_lintegral_liminfRatio (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X) :
+    ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ := by
+  refine le_lintegral_of_measurable_of_measure_ne_top _ (fun s hs hμs ↦ ?_) s
+  classical
+  set f := v.liminfRatio ρ
+  -- If the right hand side is infinite, then there is nothing to prove.
+  by_cases hfin : ∫⁻ x in s, f x ∂μ = ∞
+  · rw [hfin]; exact le_top
+  -- `g` is a measurable function such that `∫⁻ x in A, g x ∂μ = ∫⁻ x in A, f x ∂μ` for any set `A`.
+  obtain ⟨g, hgm, -, hgint⟩ := exists_measurable_le_forall_setLIntegral_eq μ f
+  rw [hgint]
+  -- The key estimate.
+  have key : ∀ c ≠ ∞, ∀ A, MeasurableSet A → ρ (s ∩ g ⁻¹' Iio c ∩ A) ≤ c * μ (s ∩ A) := by
+    intro c hc A hA
+    have : OuterRegular (c • μ) := .smul μ hc
+    -- `L` is the set of points of `s ∩ A` where `f < c`, `B` is its measurable hull.
+    set L := s ∩ {x | f x < c} ∩ A
+    set B := toMeasurable μ L
+    have hB : MeasurableSet (A \ B) := hA.diff (measurableSet_toMeasurable _ _)
+    calc
+      ρ (s ∩ g ⁻¹' Iio c ∩ A) ≤ ρ B := by
+        -- The set `C = s ∩ {g < c} ∩ (A \ B)` is null: `f ≥ c` on `C`, so
+        -- `c * μ C ≤ ∫⁻ x in C, g x`, while `g < c` on `C`.
+        set C := s ∩ g ⁻¹' Iio c ∩ (A \ B)
+        suffices μ C = 0 from
+          measure_le_of_measure_sdiff_eq_zero hρ <|
+            measure_mono_null (t := C) (fun x hx ↦ ⟨⟨hx.1.1.1, hx.1.1.2⟩, hx.1.2, hx.2⟩) this
+        have hCm : MeasurableSet C := (hs.inter (hgm measurableSet_Iio)).inter hB
+        refine measure_eq_zero_of_setLIntegral_eq_of_lt_of_le hCm ?_ hc ?_ ?_ (hgint C)
+        · gconvert hμs
+          simp only [C]
+          grw [inter_subset_left, inter_subset_left]
+        · exact fun x hx ↦ hx.1.2
+        · rintro x ⟨⟨hxs, -⟩, hxA, hx⟩
+          contrapose! hx
+          exact subset_toMeasurable _ _ ⟨⟨hxs, hx⟩, hxA⟩
+      _ ≤ (c • μ) L := by
+        refine v.outerMeasure_toMeasurable_le_of_frequently_le _ hρ _ fun x hx ↦ ?_
+        exact v.frequently_le_mul_of_liminfRatio_lt hc hx.1.2
+      _ ≤ c * μ (s ∩ A) := by
+        rw [smul_apply, smul_eq_mul]
+        grw [show L ⊆ s ∩ A from fun x hx ↦ ⟨hx.1.1, hx.2⟩]
+  refine outerMeasure_le_lintegral_of_forall_le_mul hgm hρ hs hμs ?_ key
+  rwa [← hgint]
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets.
 If `g` is an a.e.-measurable function such that `v.liminfRatio ρ x ≤ g x` for all `x ∈ s`,
@@ -715,6 +750,12 @@ theorem ae_tendsto_limRatioMeas :
   intro x hx h'x
   rwa [h'x] at hx
 
+/-- If `ρ ≪ μ`, then `ρ s` is bounded by the integral of `v.limRatioMeas hρ` over `s`. -/
+theorem measure_le_lintegral_limRatioMeas (s : Set X) :
+    ρ s ≤ ∫⁻ x in s, v.limRatioMeas hρ x ∂μ := by
+  grw [v.outerMeasure_le_lintegral_liminfRatio hρ s]
+  exact (lintegral_congr_ae <| ae_restrict_of_ae (v.aemeasurable_liminfRatio hρ).ae_eq_mk).le
+
 /-- If, for all `x` in a set `s`, one has frequently `ρ a / μ a < p`, then `ρ s ≤ p * μ s`, as
 proved in `measure_le_of_frequently_le`. Since `ρ a / μ a` tends almost everywhere to
 `v.limRatioMeas hρ x`, the same property holds for sets `s` on which `v.limRatioMeas hρ < p`. -/
@@ -776,23 +817,14 @@ theorem measure_limRatioMeas_top : μ {x | v.limRatioMeas hρ x = ∞} = 0 := by
 
 /-- The points with `v.limRatioMeas hρ x = 0` have measure `0` for `ρ`. -/
 theorem measure_limRatioMeas_zero : ρ (v.limRatioMeas hρ ⁻¹' {0}) = 0 := by
-  refine measure_null_of_locally_null _ fun x _ => ?_
-  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set X, x ∈ o ∧ IsOpen o ∧ μ o < ∞ :=
-    Measure.exists_isOpen_measure_lt_top μ x
-  let s := {x : X | v.limRatioMeas hρ x = 0} ∩ o
-  refine ⟨s, inter_mem_nhdsWithin _ (o_open.mem_nhds xo), le_antisymm ?_ bot_le⟩
-  have μs : μ s ≠ ∞ := measure_ne_top_of_subset inter_subset_right μo.ne
-  have A : Tendsto (fun q ↦ q * μ s) (𝓝[Ioi 0] 0) (𝓝 (0 * μ s)) :=
-    (ENNReal.Tendsto.mul_const tendsto_id (.inr μs)).mono_left nhdsWithin_le_nhds
-  rw [zero_mul] at A
-  apply ge_of_tendsto A
-  filter_upwards [self_mem_nhdsWithin] with x hx
-  apply v.measure_le_mul_of_subset_limRatioMeas_lt hρ (inter_subset_left.trans ?_)
-  grind
+  grw [v.measure_le_lintegral_limRatioMeas hρ, setLIntegral_eq_zero]
+/-  nonpos_iff_eq_zero.1 <| (v.measure_le_lintegral_limRatioMeas hρ _).trans_eq <|
+    setLIntegral_eq_zero (v.limRatioMeas_measurable hρ (measurableSet_singleton 0)) fun _ hx ↦ hx
+-/
 
 /-- As an intermediate step to show that `μ.withDensity (v.limRatioMeas hρ) = ρ`, we show here
 that `μ.withDensity (v.limRatioMeas hρ) ≤ t^2 ρ` for any `t > 1`. -/
-theorem withDensity_le_mul {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
+private theorem withDensity_le_mul_aux {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
     (ht' : t ≠ ∞) :
     μ.withDensity (v.limRatioMeas hρ) s ≤ t ^ 2 * ρ s := by
   /- We cut `s` into the sets where `v.limRatioMeas hρ = 0`, where `v.limRatioMeas hρ = ∞`, and
@@ -857,77 +889,32 @@ theorem withDensity_le_mul {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (
     _ = (t ^ 2 • ρ) s :=
       (measure_eq_measure_preimage_add_measure_tsum_Ico_zpow (t ^ 2 • ρ) f_meas hs ht ht').symm
 
-/-- As an intermediate step to show that `μ.withDensity (v.limRatioMeas hρ) = ρ`, we show here
-that `ρ ≤ t μ.withDensity (v.limRatioMeas hρ)` for any `t > 1`. -/
-theorem le_mul_withDensity {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
+@[deprecated "implementation detail; use `withDensity_limRatioMeas_eq`" (since := "2026-12-20")]
+theorem withDensity_le_mul {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
     (ht' : t ≠ ∞) :
+    μ.withDensity (v.limRatioMeas hρ) s ≤ t ^ 2 * ρ s :=
+  v.withDensity_le_mul_aux hρ hs ht ht'
+
+@[deprecated "use `measure_le_lintegral_limRatioMeas`" (since := "2026-12-20")]
+theorem le_mul_withDensity {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
+    (_ht' : t ≠ ∞) :
     ρ s ≤ t * μ.withDensity (v.limRatioMeas hρ) s := by
-  /- We cut `s` into the sets where `v.limRatioMeas hρ = 0`, where `v.limRatioMeas hρ = ∞`, and
-    where `v.limRatioMeas hρ ∈ [t^n, t^(n+1))` for `n : ℤ`. The first and second have measure `0`.
-    For the latter, since `v.limRatioMeas hρ` fluctuates by at most `t` on this slice, we can use
-    `measure_le_mul_of_subset_limRatioMeas_lt` and `mul_measure_le_of_subset_lt_limRatioMeas` to
-    show that the two measures are comparable up to `t`. -/
-  have t_ne_zero : t ≠ 0 := (zero_lt_one.trans ht).ne'
-  let ν := μ.withDensity (v.limRatioMeas hρ)
-  let f := v.limRatioMeas hρ
-  have f_meas : Measurable f := v.limRatioMeas_measurable hρ
-  have A : ρ (s ∩ f ⁻¹' {0}) ≤ (t • ν) (s ∩ f ⁻¹' {0}) := by
-    grw [measure_mono inter_subset_right, v.measure_limRatioMeas_zero hρ]
-    exact zero_le
-  have B : ρ (s ∩ f ⁻¹' {∞}) ≤ (t • ν) (s ∩ f ⁻¹' {∞}) := by
-    apply (hρ _).le.trans zero_le
-    rw [← nonpos_iff_eq_zero]
-    exact (measure_mono inter_subset_right).trans (v.measure_limRatioMeas_top hρ).le
-  have C :
-    ∀ n : ℤ,
-      ρ (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) ≤
-        (t • ν) (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) := by
-    intro n
-    let I := Ico (t ^ n) (t ^ (n + 1))
-    have M : MeasurableSet (s ∩ f ⁻¹' I) := hs.inter (f_meas measurableSet_Ico)
-    simp only [smul_apply, M, withDensity_apply, smul_eq_mul, ge_iff_le, ν, I]
-    calc
-      ρ (s ∩ f ⁻¹' I) ≤ t ^ (n + 1) * μ (s ∩ f ⁻¹' I) := by
-        apply v.measure_le_mul_of_subset_limRatioMeas_lt hρ
-        intro x hx
-        apply hx.2.2.trans_le (le_of_eq _)
-        norm_cast
-      _ = ∫⁻ _ in s ∩ f ⁻¹' I, t ^ (n + 1) ∂μ := by
-        simp only [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, univ_inter]
-      _ ≤ ∫⁻ x in s ∩ f ⁻¹' I, t * f x ∂μ := by
-        apply lintegral_mono_ae ((ae_restrict_iff' M).2 (Eventually.of_forall fun x hx => ?_))
-        grw [add_comm, ENNReal.zpow_add t_ne_zero ht', zpow_one, hx.2.1]
-      _ = t * ∫⁻ x in s ∩ f ⁻¹' I, f x ∂μ := lintegral_const_mul _ f_meas
-  calc
-    ρ s =
-      ρ (s ∩ f ⁻¹' {0}) + ρ (s ∩ f ⁻¹' {∞}) +
-        ∑' n : ℤ, ρ (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) :=
-      measure_eq_measure_preimage_add_measure_tsum_Ico_zpow ρ f_meas hs ht ht'
-    _ ≤
-        (t • ν) (s ∩ f ⁻¹' {0}) + (t • ν) (s ∩ f ⁻¹' {∞}) +
-          ∑' n : ℤ, (t • ν) (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) :=
-      (add_le_add (add_le_add A B) (tsum_le_tsum C))
-    _ = (t • ν) s :=
-      (measure_eq_measure_preimage_add_measure_tsum_Ico_zpow (t • ν) f_meas hs ht ht').symm
+  grw [v.measure_le_lintegral_limRatioMeas hρ s, ← withDensity_apply _ hs]
+  exact le_mul_of_one_le_left zero_le ht.le
 
 theorem withDensity_limRatioMeas_eq : μ.withDensity (v.limRatioMeas hρ) = ρ := by
   ext1 s hs
-  have := left_nhdsWithin_Ioo_neBot ENNReal.one_lt_top
   refine le_antisymm ?_ ?_
-  · have : Tendsto (fun t ↦ (t ^ 2 * ρ s)) (𝓝[Ioo 1 ∞] 1) (𝓝 (1 ^ 2 * ρ s)) := by
-      refine ENNReal.Tendsto.mul ?_ (by simp) tendsto_const_nhds (by simp)
-      exact (ENNReal.Tendsto.pow tendsto_id).mono_left nhdsWithin_le_nhds
-    rw [one_pow, one_mul] at this
-    refine ge_of_tendsto this ?_
-    filter_upwards [self_mem_nhdsWithin] with x hx
-    exact v.withDensity_le_mul hρ hs hx.1 hx.2.ne
-  · have : Tendsto (fun t ↦ t * μ.withDensity (v.limRatioMeas hρ) s) (𝓝[Ioo 1 ∞] 1)
-      (𝓝 (1 * μ.withDensity (v.limRatioMeas hρ) s)) :=
-        (ENNReal.Tendsto.mul_const tendsto_id (.inl zero_ne_one.symm)).mono_left nhdsWithin_le_nhds
-    rw [one_mul] at this
-    refine ge_of_tendsto this ?_
-    filter_upwards [self_mem_nhdsWithin] with x hx
-    exact v.le_mul_withDensity hρ hs hx.1 hx.2.ne
+  swap
+  · simpa [withDensity_apply _ hs] using v.measure_le_lintegral_limRatioMeas hρ s
+  have := left_nhdsWithin_Ioo_neBot ENNReal.one_lt_top
+  have : Tendsto (fun t ↦ (t ^ 2 * ρ s)) (𝓝[Ioo 1 ∞] 1) (𝓝 (1 ^ 2 * ρ s)) := by
+    refine ENNReal.Tendsto.mul ?_ (by simp) tendsto_const_nhds (by simp)
+    exact (ENNReal.Tendsto.pow tendsto_id).mono_left nhdsWithin_le_nhds
+  rw [one_pow, one_mul] at this
+  refine ge_of_tendsto this ?_
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  exact v.withDensity_le_mul_aux hρ hs hx.1 hx.2.ne
 
 /--
 Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
