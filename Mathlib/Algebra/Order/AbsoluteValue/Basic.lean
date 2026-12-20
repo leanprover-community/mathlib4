@@ -129,6 +129,11 @@ theorem map_one_of_isLeftRegular (h : IsLeftRegular (abv 1)) : abv 1 = 1 :=
 protected theorem map_zero : abv 0 = 0 :=
   abv.eq_zero.2 rfl
 
+theorem le_of_dvd [IsOrderedRing S] {x y : R} (h : ∀ x : R, x ≠ 0 → 1 ≤ abv x)
+    (hy : y ≠ 0) (hxy : x ∣ y) : abv x ≤ abv y := by
+  obtain ⟨z, rfl⟩ := hxy
+  simpa using le_mul_of_one_le_right (abv.nonneg x) (by grind)
+
 end Semiring
 
 section Ring
