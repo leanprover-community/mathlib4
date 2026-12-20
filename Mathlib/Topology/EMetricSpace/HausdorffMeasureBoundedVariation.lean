@@ -125,9 +125,10 @@ theorem hausdorffMeasure_image_eq_eVariationOn (hs : s.OrdConnected) (hcont : Co
         refine measure_mono_null (t := {y | ¬(s ∩ f ⁻¹' {y}).OrdConnected} ∪ {f (u (i + 1))})
           ?_ (measure_union_null (ae_iff.mp hf) (measure_singleton _))
         rintro y ⟨⟨a, ha, rfl⟩, ⟨b, hb, hab⟩⟩
-        refine or_iff_not_imp_left.mpr fun hy ↦ ?_
-        exact ((not_not.mp hy).out ⟨hIcc i ha, rfl⟩ ⟨hIcc j hb, hab⟩
-          ⟨ha.2, (hu (Nat.succ_le_of_lt h)).trans hb.1⟩).2.symm
+        refine or_iff_not_imp_left.mpr fun hy ↦ mem_singleton_of_eq ?_
+        rw [mem_ofPred_eq, not_not] at hy
+        simpa using hy.out ⟨hIcc i ha, rfl⟩ ⟨hIcc j hb, hab⟩
+          ⟨ha.2, (hu (Nat.add_one_le_of_lt h)).trans hb.1⟩ |>.2.symm
       · exact (isCompact_Icc.image_of_continuousOn (hcont.mono (hIcc i)))
           |>.isClosed.measurableSet.nullMeasurableSet
     _ ≤ μH[1] (f '' s) := measure_mono (iUnion₂_subset fun i _ ↦ image_mono (hIcc i))
