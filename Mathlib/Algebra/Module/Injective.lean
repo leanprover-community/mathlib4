@@ -18,9 +18,6 @@ import Mathlib.Algebra.Module.Shrink
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.Ideal.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective modules
 

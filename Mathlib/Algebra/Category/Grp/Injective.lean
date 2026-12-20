@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.Divisible
 
 import Mathlib.Algebra.EuclideanDomain.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective objects in the category of abelian groups
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Geometrically Integral Schemes
 

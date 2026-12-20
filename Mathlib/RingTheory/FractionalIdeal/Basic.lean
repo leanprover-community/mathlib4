@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.Localization.Submodule
 
-import Mathlib.RingTheory.Localization.Integer
-
 /-!
 # Fractional ideals
 
@@ -51,7 +49,7 @@ making the localization a field.
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Fractional_ideal
+  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 
@@ -272,7 +270,7 @@ def coeIdeal (I : Ideal R) : FractionalIdeal S P :=
   ⟨coeSubmodule P I,
    isFractional_of_le_one _ <| by simpa using coeSubmodule_mono P (le_top : I ≤ ⊤)⟩
 
--- Is a `CoeTC` rather than `Coe` to speed up failing inference, see library note [use has_coe_t]
+-- Is a `CoeTC` rather than `Coe` to speed up failing inference
 /--
 Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
 
