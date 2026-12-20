@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Order.Interval.Set.Instances
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological (sub)algebras
 
@@ -597,6 +594,13 @@ instance [IsSemitopologicalSemiring A] (s : Subalgebra R A) : IsSemitopologicalS
   s.toSubsemiring.semitopologicalSemiring
 
 variable [IsSemitopologicalSemiring A]
+
+/-- A subalgebra of a topological algebra is dense if and only if its topological closure is the
+entire algebra. -/
+theorem Subalgebra.dense_iff_topologicalClosure_eq_top {s : Subalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 theorem Subalgebra.le_topologicalClosure (s : Subalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure

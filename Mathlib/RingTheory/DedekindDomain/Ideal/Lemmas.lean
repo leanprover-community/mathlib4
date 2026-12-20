@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import Mathlib.RingTheory.ChainOfDivisors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind domains and ideals
 

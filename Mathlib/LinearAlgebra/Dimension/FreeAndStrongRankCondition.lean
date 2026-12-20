@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some results on free modules over rings satisfying strong rank condition
 

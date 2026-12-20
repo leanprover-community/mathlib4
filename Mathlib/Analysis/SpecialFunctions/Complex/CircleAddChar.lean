@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive characters valued in the unit circle
 

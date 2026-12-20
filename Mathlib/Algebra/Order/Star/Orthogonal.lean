@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Star.Orthogonal
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star-orthogonality in star-ordered rings
 

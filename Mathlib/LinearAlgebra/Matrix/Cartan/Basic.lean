@@ -43,8 +43,8 @@ and shows that two distinct indices of such a matrix are joined by at most a tri
 
 ## References
 
-* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] plates I -- IX
-* [J. Humphreys, _Introduction to Lie Algebras and Representation Theory_][humphreys1972]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
   Chapter 11
 
 ## Tags
@@ -70,7 +70,8 @@ def E (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       (2 ≤ i.val ∧ i.val + 1 = j.val) ∨ (2 ≤ j.val ∧ j.val + 1 = i.val)
     then -1 else 0
 
-/-- `E 6` is the Cartan matrix of type E₆. See [bourbaki1968] plate V, page 277. -/
+/-- `E 6` is the Cartan matrix of type E₆. See {cite "bourbaki1968"}[Bourbaki 2002], plate V,
+page 277. -/
 lemma E_six_eq :
     E 6 = !![ 2,  0, -1,  0,  0,  0;
               0,  2,  0, -1,  0,  0;
@@ -83,7 +84,8 @@ lemma E_six_eq :
 @[deprecated "Use `E 6` instead" (since := "2026-07-29")]
 abbrev E₆ : Matrix (Fin 6) (Fin 6) ℤ := E 6
 
-/-- `E 7` is the Cartan matrix of type E₇. See [bourbaki1968] plate VI, page 281. -/
+/-- `E 7` is the Cartan matrix of type E₇. See {cite "bourbaki1968"}[Bourbaki 2002], plate VI,
+page 281. -/
 lemma E_seven_eq :
     E 7 = !![ 2,  0, -1,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0;
@@ -97,7 +99,8 @@ lemma E_seven_eq :
 @[deprecated "Use `E 7` instead" (since := "2026-07-29")]
 abbrev E₇ : Matrix (Fin 7) (Fin 7) ℤ := E 7
 
-/-- `E 8` is the Cartan matrix of type E₈. See [bourbaki1968] plate VII, page 285. -/
+/-- `E 8` is the Cartan matrix of type E₈. See {cite "bourbaki1968"}[Bourbaki 2002], plate VII,
+page 285. -/
 lemma E_eight_eq :
     E 8 = !![ 2,  0, -1,  0,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0,  0;
@@ -123,15 +126,15 @@ lemma E_nine_eq :
               0,  0,  0,  0,  0,  0, -1,  2, -1;
               0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
 
-/-- The Cartan matrix of type F₄. See [bourbaki1968] plate VIII, page 288. -/
+/-- The Cartan matrix of type F₄. See {cite "bourbaki1968"}[Bourbaki 2002], plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
   !![ 2, -1,  0,  0;
      -1,  2, -2,  0;
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/-- The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
-We use the transpose of Bourbaki's matrix for consistency with F₄. -/
+/-- The Cartan matrix of type G₂. See {cite "bourbaki1968"}[Bourbaki 2002], plate IX, page 290. We
+use the transpose of Bourbaki's matrix for consistency with F₄. -/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]
