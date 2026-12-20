@@ -36,10 +36,12 @@ equal labels and negative edges join different labels.
 
 ## References
 
-* [Harary1953] F. Harary, "On the notion of balance of a signed graph".
-* [CartwrightHarary1956] D. Cartwright and F. Harary, "Structural balance:
-  a generalization of Heider's theory".
+* {cite "Harary1953"}[F. Harary, _On the notion of balance of a signed graph_]
+* {cite "CartwrightHarary1956"}[D. Cartwright and F. Harary,
+  _Structural balance: a generalization of Heider's theory_]
 -/
+
+@[expose] public section
 
 namespace SimpleGraph
 
