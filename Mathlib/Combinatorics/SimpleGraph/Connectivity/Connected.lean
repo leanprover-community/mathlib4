@@ -779,13 +779,10 @@ theorem maximal_connected_induce_iff (s : Set V) :
 end ConnectedComponent
 
 variable (G) in
-/-- The graphs induced on the connected components of `G`, viewed on the original
-vertex set, have supremum `G`. -/
 theorem iSup_connectedComponent_spanningCoe :
     (⨆ c : G.ConnectedComponent, c.toSimpleGraph.spanningCoe) = G := by
-  ext x y
-  simp only [iSup_adj, ConnectedComponent.adj_spanningCoe_toSimpleGraph,
-    ConnectedComponent.mem_supp_iff, exists_eq_left']
+  ext
+  simp [↓ConnectedComponent.adj_spanningCoe_toSimpleGraph]
 
 variable (G) in
 /-- Joining distinct reachable vertices gives the union of the complete graphs on the
