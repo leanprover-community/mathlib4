@@ -360,7 +360,7 @@ lemma AnalyticAt.of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
     (h : 0 < meromorphicOrderAt f x) (hf : f x = 0) :
     AnalyticAt 𝕜 f x := by
   refine (meromorphicAt_of_meromorphicOrderAt_ne_zero h.ne').analyticAt ?_
-  rw [continuousAt_iff_punctured_nhds, hf]
+  rw [continuousAt_iff_nhdsNE, hf]
   exact tendsto_zero_of_meromorphicOrderAt_pos h
 
 /--
