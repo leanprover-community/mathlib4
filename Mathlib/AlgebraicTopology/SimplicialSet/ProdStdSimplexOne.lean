@@ -371,7 +371,7 @@ lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
     (h : ∀ (i : Fin (p + 1)), ι i ≫ f = ι i ≫ g) :
     f = g := by
   ext ⟨⟨m⟩⟩ x
-  have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by simp
+  have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by tauto
   simp only [← filtration_last.{u} p, filtration, Subfunctor.iSup_obj,
     Set.mem_iUnion, Subtype.exists, exists_prop,
     Subcomplex.mem_ofSimplex_obj_iff] at hx
