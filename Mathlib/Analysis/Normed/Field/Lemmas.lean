@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.DilationEquiv
 
 import Mathlib.Analysis.Normed.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed fields
 

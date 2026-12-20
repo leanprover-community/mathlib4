@@ -12,9 +12,6 @@ public import Mathlib.Data.Set.NAry
 
 import Mathlib.Algebra.Group.Equiv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointwise operations of sets
 

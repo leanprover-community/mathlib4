@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Tactic.Polynomial.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reading the coefficients of an explicit polynomial
 
