@@ -192,7 +192,7 @@ theorem card_mul_eq_card_mul [∀ a b, Decidable (r a b)]
 
 Considering `r` as a bipartite graph, if every `a ∈ s` has at least `n > 0` edges to `t` and every
 `b ∈ t` has at most `n` edges to `s`, then `s` is at most as big as `t`. -/
-theorem card_le_card_of_le_card_bipartiteAbove [∀ a b, Decidable (r a b)] (hn : 0 < n)
+theorem double_counting_card_le_card [∀ a b, Decidable (r a b)] (hn : 0 < n)
     (hs : ∀ a ∈ s, n ≤ #(t.bipartiteAbove r a)) (ht : ∀ b ∈ t, #(s.bipartiteBelow r b) ≤ n) :
     #s ≤ #t :=
   Nat.le_of_mul_le_mul_right (card_mul_le_card_mul r hs ht) hn
