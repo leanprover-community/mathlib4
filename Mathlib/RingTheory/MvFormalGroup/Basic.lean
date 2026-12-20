@@ -162,7 +162,7 @@ theorem leftX_subst_leftX (i : σ) : (F.leftX i).subst F.leftX = F.leftX i := by
     have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
       funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
     funext k
-    rw [this, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero k), Pi.zero_apply]
+    simp [this]
   rw [subst_pair_subst _ (y := 0) .X .zero hs, funext (subst_X hs), h0,
     F.assoc_subst (y := 0) (z := 0) .X .zero .zero i, this]
 
@@ -174,7 +174,7 @@ theorem rightX_subst_rightX (i : σ) : (F.rightX i).subst F.rightX = F.rightX i 
     have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
       funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
     funext k
-    rw [this, subst_zero_of_constantCoeff_zero (F.constantCoeff_eq_zero k), Pi.zero_apply]
+    simp [this]
   rw [subst_pair_subst _ (x := 0) .zero .X hs, funext (subst_X hs), h0,
     ← F.assoc_subst (x := 0) (y := 0) .zero .zero .X i, this]
 
