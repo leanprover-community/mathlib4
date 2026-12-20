@@ -6,7 +6,6 @@ Authors: Jacob Reinhold
 module
 
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
 /-!
 # Markov Categories
@@ -32,9 +31,11 @@ morphism, a distinguishing feature of Markov categories in categorical probabili
 
 ## References
 
-* [Cho and Jacobs, *Disintegration and Bayesian inversion via string diagrams*][cho_jacobs_2019]
-* [Fritz, *A synthetic approach to Markov kernels, conditional independence
-  and theorems on sufficient statistics*][fritz2020]
+* {cite "cho_jacobs_2019"}[K. Cho, B. Jacobs,
+  _Disintegration and Bayesian inversion via string diagrams_]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_]
 
 ## Tags
 

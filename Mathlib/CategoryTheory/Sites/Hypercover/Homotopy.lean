@@ -5,9 +5,9 @@ Authors: Christian Merten
 -/
 module
 
+public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.CategoryTheory.Sites.Hypercover.One
-public import Mathlib.CategoryTheory.Filtered.Basic
 
 /-!
 # The category of `1`-hypercovers up to homotopy
@@ -17,14 +17,14 @@ In this file we define the category of `1`-hypercovers up to homotopy. This is t
 
 ## Main definitions
 
-- `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
+* `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
   morphisms `Xᵢ ⟶ Yₐ` where `Yₐ` is a component of the cover of `X_{f(i)} ×[S] X_{g(i)}`.
-- `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
+* `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
   with respect to a Grothendieck topology and morphisms up to homotopy.
 
 ## Main results
 
-- `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
+* `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
   category of `1`-hypercovers up to homotopy is cofiltered if `C` has pullbacks.
 -/
 
@@ -303,15 +303,14 @@ variable {S : C}
 
 instance : Nonempty (J.HOneHypercover S) := ⟨⟨Nonempty.some inferInstance⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `C` has pullbacks, the category of `1`-hypercovers up to homotopy is cofiltered. -/
 instance isCofiltered_of_hasPullbacks [HasPullbacks C] : IsCofiltered (J.HOneHypercover S) where
   cone_objs {E F} :=
-    ⟨⟨E.1.inter F.1⟩, Quot.mk _ (PreOneHypercover.interFst _ _),
+    ⟨⟨E.as.inter F.as⟩, Quot.mk _ (PreOneHypercover.interFst _ _),
       Quot.mk _ (PreOneHypercover.interSnd _ _), ⟨⟩⟩
   cone_maps {X Y} f g := by
-    obtain ⟨(f : X.1 ⟶ Y.1), rfl⟩ := (toHOneHypercover J S).map_surjective f
-    obtain ⟨(g : X.1 ⟶ Y.1), rfl⟩ := (toHOneHypercover J S).map_surjective g
+    obtain ⟨(f : X.as ⟶ Y.as), rfl⟩ := (toHOneHypercover J S).map_surjective f
+    obtain ⟨(g : X.as ⟶ Y.as), rfl⟩ := (toHOneHypercover J S).map_surjective g
     obtain ⟨W, h, ⟨H⟩⟩ := OneHypercover.exists_nonempty_homotopy f g
     use (toHOneHypercover J S).obj W, (toHOneHypercover J S).map h
     rw [← Functor.map_comp, ← Functor.map_comp]

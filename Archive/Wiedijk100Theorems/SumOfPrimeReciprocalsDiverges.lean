@@ -3,9 +3,11 @@ Copyright (c) 2021 Manuel Candales. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Manuel Candales
 -/
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Data.Nat.Cast.Order.Field
-import Mathlib.Data.Nat.Squarefree
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Data.Nat.Cast.Order.Field
+public import Mathlib.Data.Nat.Squarefree
 
 /-!
 # Divergence of the Prime Reciprocal Series
@@ -36,8 +38,10 @@ The formalization follows Erdős's proof by upper and lower estimates.
 
 ## References
 
-https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes
+* {url}`https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes`
 -/
+
+@[expose] public section
 
 open Filter Finset
 
@@ -89,8 +93,8 @@ theorem sum_lt_half_of_not_tendsto
   exact ((mem_range.mp (hk hb)).trans ha.2).ne'
 
 /--
-Removing from {0, ..., x - 1} those elements `e` for which `e + 1` is a product of powers of primes
-smaller than or equal to `k` leaves those `e` for which there is a prime `p > k` that divides
+Removing from `{0, ..., x - 1}` those elements `e` for which `e + 1` is a product of powers of
+primes smaller than or equal to `k` leaves those `e` for which there is a prime `p > k` that divides
 `e + 1`, or the union over those primes `p > k` of the sets of `e`s for which `e + 1` is a multiple
 of `p`.
 -/

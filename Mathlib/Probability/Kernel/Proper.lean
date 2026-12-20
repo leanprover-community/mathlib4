@@ -29,21 +29,23 @@ Prove the `integral` versions of the `lintegral` lemmas below
 
 public section
 
-open MeasureTheory ENNReal NNReal Set
+open MeasureTheory ENNReal Set
 open scoped ProbabilityTheory
 
 namespace ProbabilityTheory.Kernel
 variable {X : Type*} {𝓑 𝓧 : MeasurableSpace X} {π : Kernel[𝓑, 𝓧] X X} {A B : Set X}
   {f g : X → ℝ≥0∞} {x₀ : X}
 
-/-- For two σ-algebras `𝓑 ≤ 𝓧` on a space `X`, a `𝓑, 𝓧`-kernel `π : X → Measure X` is proper if
+/--
+For two σ-algebras `𝓑 ≤ 𝓧` on a space `X`, a `𝓑, 𝓧`-kernel `π : X → Measure X` is proper if
 `∫ x, g x * f x ∂(π x₀) = g x₀ * ∫ x, f x ∂(π x₀)` for all `x₀ : X`, `𝓧`-measurable function `f`
 and `𝓑`-measurable function `g`.
 
 By the standard machine, this is equivalent to having that, for all `B ∈ 𝓑`, `π` restricted to `B`
 is the same as `π` times the indicator of `B`.
 
-To avoid assuming `𝓑 ≤ 𝓧` in the definition, we replace `𝓑` by `𝓑 ⊓ 𝓧` in the restriction. -/
+To avoid assuming `𝓑 ≤ 𝓧` in the definition, we replace `𝓑` by `𝓑 ⊓ 𝓧` in the restriction.
+-/
 structure IsProper (π : Kernel[𝓑, 𝓧] X X) : Prop where
   restrict_eq_indicator_smul' :
     ∀ ⦃B : Set X⦄ (hB : MeasurableSet[𝓑 ⊓ 𝓧] B) (x : X),
@@ -128,11 +130,11 @@ lemma IsProper.lintegral_mul (hπ : IsProper π) (h𝓑𝓧 : 𝓑 ≤ 𝓧) (hf
   · rintro c A hA
     simp_rw [← smul_indicator_one_apply, smul_mul_assoc, smul_eq_mul]
     rw [lintegral_const_mul, hπ.lintegral_indicator_mul h𝓑𝓧 hf hA]
-    · measurability
+    measurability
   · rintro g₁ g₂ - _ hg₂_meas hg₁ hg₂
     simp only [Pi.add_apply, add_mul]
     rw [lintegral_add_right, hg₁, hg₂]
-    · exact (hg₂_meas.mono h𝓑𝓧 le_rfl).mul hf
+    exact (hg₂_meas.mono h𝓑𝓧 le_rfl).mul hf
   · rintro g' hg'_meas hg'_mono hg'
     simp_rw [ENNReal.iSup_mul]
     rw [lintegral_iSup (fun n ↦ ((hg'_meas _).mono h𝓑𝓧 le_rfl).fun_mul hf)

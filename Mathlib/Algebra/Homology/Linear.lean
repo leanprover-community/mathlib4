@@ -16,9 +16,8 @@ category `C` is `R`-linear.
 
 ## TODO
 
-- show lemmas like `HomologicalComplex.homologyMap_smul` (after doing the same
+* show lemmas like `HomologicalComplex.homologyMap_smul` (after doing the same
   for short complexes in `Mathlib/Algebra/Homology/ShortComplex/Linear.lean`)
-
 -/
 
 public section
