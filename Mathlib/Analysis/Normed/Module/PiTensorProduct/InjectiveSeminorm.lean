@@ -32,14 +32,9 @@ https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/injective
 
 @[expose] public section
 
--- These explicit universe variables are required by `injectiveSeminorm`, which
--- has been marked as deprecated on 2026-06-10. TBD: delete the variables after the
--- deprecated material has been removed or re-implemented.
-universe uι u𝕜 uE
-
-variable {ι : Type uι} [Fintype ι]
-variable {𝕜 : Type u𝕜} [NontriviallyNormedField 𝕜]
-variable {E : ι → Type uE} [∀ i, SeminormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
+variable {ι : Type*} [Fintype ι]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+variable {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
 variable {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 open scoped TensorProduct

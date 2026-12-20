@@ -284,8 +284,6 @@ class R0Space (X : Type u) [TopologicalSpace X] : Prop where
 
 export R0Space (specializes_symm)
 
-export R0Space (specializes_symmetric)
-
 section R0Space
 
 variable [R0Space X] {x y : X}
