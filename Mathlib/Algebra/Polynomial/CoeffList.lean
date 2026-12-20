@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Tactic.Polynomial.Core
 
-import Mathlib.Algebra.Polynomial.EraseLead
-
 /-!
 # A list of coefficients of a polynomial
 

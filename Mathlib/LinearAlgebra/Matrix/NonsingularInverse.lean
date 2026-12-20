@@ -294,7 +294,7 @@ lemma IsSymm.inv {A : Matrix n n α} (hA : A.IsSymm) : A⁻¹.IsSymm :=
 end Inv
 
 section InjectiveMul
-variable [Fintype n] [Fintype m] [DecidableEq m] [CommRing α]
+variable [Fintype n] [Fintype m] [DecidableEq m] [Semiring α]
 
 lemma mul_left_injective_of_inv (A : Matrix m n α) (B : Matrix n m α) (h : A * B = 1) :
     Function.Injective (fun x : Matrix l m α => x * A) := fun _ _ g => by

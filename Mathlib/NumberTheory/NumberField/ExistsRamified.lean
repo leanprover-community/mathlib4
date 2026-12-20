@@ -7,7 +7,6 @@ module
 
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import Mathlib.RingTheory.Unramified.Dedekind
 

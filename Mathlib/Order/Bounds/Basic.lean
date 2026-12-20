@@ -108,7 +108,7 @@ abbrev IsLeast.orderBot (h : IsLeast s a) :
 theorem isLUB_congr (h : upperBounds s = upperBounds t) : IsLUB s a ↔ IsLUB t a := by
   rw [IsLUB, IsLUB, h]
 
-/-! ### Cofinality -/
+/-! ## Cofinality -/
 
 @[to_dual (attr := simp)]
 lemma IsCofinalFor.of_subset (hst : s ⊆ t) : IsCofinalFor s t :=
