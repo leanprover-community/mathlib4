@@ -29,7 +29,6 @@ See also `RingTheory.Coprime.Lemmas` for further development of coprime elements
 
 @[expose] public section
 
-
 universe u v
 
 section CommSemiring
@@ -249,7 +248,7 @@ end CommSemiring
 
 section ScalarTower
 
-variable {R G : Type*} [CommSemiring R] [Group G] [MulAction G R] [SMulCommClass G R R]
+variable {R G : Type*} [CommSemiring R] [Group G] [MulAction G R]
   [IsScalarTower G R R] (x : G) (y z : R)
 
 theorem isCoprime_group_smul_left : IsCoprime (x • y) z ↔ IsCoprime y z :=
@@ -464,7 +463,7 @@ theorem sq_add_sq_ne_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrde
     {a b : R} (h : IsCoprime a b) :
     a ^ 2 + b ^ 2 ≠ 0 := by
   intro h'
-  obtain ⟨ha, hb⟩ := (add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)).mp h'
+  obtain ⟨ha, hb⟩ := (add_eq_zero_iff_of_nonneg_left (sq_nonneg _) (sq_nonneg _)).mp h'
   obtain rfl := eq_zero_of_pow_eq_zero ha
   obtain rfl := eq_zero_of_pow_eq_zero hb
   exact not_isCoprime_zero_zero h

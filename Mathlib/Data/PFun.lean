@@ -37,6 +37,7 @@ This file defines partial functions. Partial functions are like functions, excep
 ### Partial functions as relations
 
 Partial functions can be considered as relations, so we specialize some `Rel` definitions to `PFun`:
+
 * `PFun.image`: Image of a set under a partial function.
 * `PFun.ran`: Range of a partial function.
 * `PFun.preimage`: Preimage of a set under a partial function.
@@ -47,6 +48,7 @@ Partial functions can be considered as relations, so we specialize some `Rel` de
 ### `PFun α` as a monad
 
 Monad operations:
+
 * `PFun.pure`: The monad `pure` function, the constant `x` function.
 * `PFun.bind`: The monad `bind` function, pointwise `Part.bind`
 * `PFun.map`: The monad `map` function, pointwise `Part.map`.
@@ -108,7 +110,7 @@ theorem ext {f g : α →. β} (H : ∀ a b, b ∈ f a ↔ b ∈ g a) : f = g :=
 
 /-- Turns a partial function into a function out of its domain. -/
 def asSubtype (f : α →. β) (s : f.Dom) : β :=
-  f.fn s s.2
+  f.fn s s.property
 
 /-- The type of partial functions `α →. β` is equivalent to
 the type of pairs `(p : α → Prop, f : Subtype p → β)`. -/
@@ -324,7 +326,7 @@ def fixInduction {C : α → Sort*} {f : α →. β ⊕ α} {b : β} {a : α} (h
   have h₂ := (Part.mem_assert_iff.1 h).snd
   generalize_proofs at h₂
   clear h
-  induction ‹Acc (Sum.inr · ∈ f ·) a› with | intro a ha IH => _
+  induction ‹Acc (Sum.inr · ∈ f ·) a› using Acc.rec' with | intro a ha IH => _
   have h : b ∈ f.fix a := Part.mem_assert_iff.2 ⟨⟨a, ha⟩, h₂⟩
   exact H a h fun a' fa' => IH a' fa' (Part.mem_assert_iff.1 (fix_fwd h fa')).snd
 
@@ -334,7 +336,8 @@ theorem fixInduction_spec {C : α → Sort*} {f : α →. β ⊕ α} {b : β} {a
   unfold fixInduction
   generalize_proofs
   induction ‹Acc _ _›
-  rfl
+  dsimp only
+  rw [Acc.rec'_eq]
 
 /-- Another induction lemma for `b ∈ f.fix a` which allows one to prove a predicate `P` holds for
 `a` given that `f a` inherits `P` from `a` and `P` holds for preimages of `b`.
@@ -400,7 +403,6 @@ theorem image_union (s t : Set α) : f.image (s ∪ t) = f.image s ∪ f.image t
   SetRel.image_union _ s t
 
 lemma image_subset_ran {S : Set α} : f.image S ⊆ f.ran := by
-  intro a
   grind [mem_image, ran]
 
 @[simp]
@@ -410,7 +412,6 @@ lemma ran_restrict {S : Set α} (hS : S ⊆ f.Dom) : (f.restrict hS).ran = f.ima
 
 @[simp]
 lemma image_map (g : β → γ) (f : α →. β) (S : Set α) : (f.map g).image S = g '' f.image S := by
-  ext a
   grind [mem_image, mem_map]
 
 /-- Preimage of a set under a partial function. -/

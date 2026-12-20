@@ -18,6 +18,7 @@ function `μ[f | m]` which is integrable and verifies `∫ x in s, μ[f | m] x �
 for all `m`-measurable sets `s`. It is unique as an element of `L¹`.
 
 The construction is done in four steps:
+
 * Define the conditional expectation of an `L²` function, as an element of `L²`. This is the
   orthogonal projection on the subspace of almost everywhere `m`-measurable functions.
 * Show that the conditional expectation of the indicator of a measurable set with finite measure
@@ -62,17 +63,16 @@ For a measure `μ` defined on a measurable space structure `m₀`, another measu
 
 ## TODO
 
-See https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product`
 for how to prove that we can pull `m`-measurable continuous linear maps out of the `m`-conditional
 expectation. This would generalise `MeasureTheory.condExp_mul_of_stronglyMeasurable_left`.
 
 ## Tags
 
 conditional expectation, conditional expected value
-
 -/
 
-@[expose] public section
+public section
 
 open TopologicalSpace MeasureTheory.Lp Filter
 open scoped ENNReal Topology MeasureTheory
@@ -94,11 +94,12 @@ variable (m) in
 /-- Conditional expectation of a function, with notation `μ[f | m]`.
 
 It is defined as 0 if any one of the following conditions is true:
-- `m` is not a sub-σ-algebra of `m₀`,
-- `μ` is not σ-finite with respect to `m`,
-- `f` is not integrable. -/
+
+* `m` is not a sub-σ-algebra of `m₀`,
+* `μ` is not σ-finite with respect to `m`,
+* `f` is not integrable. -/
 @[wikidata Q772232]
-noncomputable irreducible_def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
+noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then
     if h : SigmaFinite (μ.trim hm) ∧ Integrable f μ then
       if StronglyMeasurable[m] f then f
@@ -444,7 +445,7 @@ theorem condExp_tsum [CompleteSpace E]
   have B : ∑' (n : ι), ‖condExpL1 hm μ (f n)‖ₑ ≠ ∞ := by
     apply (lt_of_le_of_lt ?_ hf'.lt_top).ne
     gcongr with i
-    exact (enorm_setToFun_le _ (by simp)).trans_eq (by simp)
+    exact (eNorm_setToFun_le _ (by simp)).trans_eq (by simp)
   have C := coeFn_tsum (f := fun i ↦ condExpL1 hm μ (f i)) B
   filter_upwards [A, C] with a ha h'a
   simp_all [condExpL1, setToFun_tsum]
