@@ -13,8 +13,6 @@ public import Mathlib.Analysis.Normed.Operator.Asymptotics
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.Calculus.TangentCone.DimOne
 
-set_option doc.verso.module false
-
 /-!
 # The Fréchet derivative: basic properties
 
@@ -76,7 +74,7 @@ something the simplifier can easily do). This means that one can write
 `example (x : ℝ) : Differentiable ℝ (fun x ↦ sin (exp (3 + x^2)) - 5 * cos x) := by simp`.
 If there are divisions, one needs to supply to the simplifier proofs that the denominators do
 not vanish, as in
-```lean
+```code lean
 example (x : ℝ) (h : 1 + sin x ≠ 0) : DifferentiableAt ℝ (fun x ↦ exp x / (1 + sin x)) x := by
   simp [h]
 ```

@@ -94,9 +94,6 @@ register_linter_set linter.mathlibStandardSet :=
   linter.longDeclaration
   linter.oldObtain
   linter.privateModule
-  linter.style.cases
-  linter.style.induction
-  linter.style.refine
   linter.style.cdot
   linter.style.docString
   linter.style.dollarSyntax
