@@ -23,7 +23,8 @@ if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section

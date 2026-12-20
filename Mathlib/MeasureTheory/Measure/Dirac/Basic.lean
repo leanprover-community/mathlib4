@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of the Dirac measure
 

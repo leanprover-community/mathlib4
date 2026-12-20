@@ -8,11 +8,7 @@ module
 public import Mathlib.CategoryTheory.Limits.FinallySmall
 
 import Mathlib.CategoryTheory.Filtered.Small
-import Mathlib.CategoryTheory.Limits.ConeCategory
 import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ind-objects

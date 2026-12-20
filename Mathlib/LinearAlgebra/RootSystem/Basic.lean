@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Root data and root systems
 

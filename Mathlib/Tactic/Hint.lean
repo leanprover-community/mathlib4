@@ -9,9 +9,6 @@ public meta import Batteries.Control.Nondet.Basic
 public import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `hint` tactic.
 

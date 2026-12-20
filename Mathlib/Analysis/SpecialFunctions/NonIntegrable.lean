@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-integrable functions
 

@@ -10,9 +10,6 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Take` and `Drop` lemmas for lists
 

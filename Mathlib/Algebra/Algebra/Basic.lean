@@ -16,9 +16,6 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.Data.Int.CharZero
 import Mathlib.Data.Nat.Cast.Order.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further basic results about `Algebra`.
 

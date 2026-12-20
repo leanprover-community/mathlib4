@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Abelian.Images
 public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Every NonPreadditiveAbelian category is preadditive
 

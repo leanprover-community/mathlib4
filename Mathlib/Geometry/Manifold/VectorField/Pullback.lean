@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vector fields in manifolds
 

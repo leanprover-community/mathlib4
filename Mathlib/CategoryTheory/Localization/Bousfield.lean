@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Localization.Adjunction
 public import Mathlib.CategoryTheory.ObjectProperty.Local
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bousfield localization
 

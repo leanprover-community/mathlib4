@@ -12,7 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Hilbert C⋆-modules
@@ -59,15 +58,15 @@ then an `InnerProductSpace` over `ℂ`.
 
 ## References
 
-+ [E. Wittlich, *Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
-  Assistant*][wittlich2022]
+* {cite "wittlich2022"}[E. Wittlich, _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
+  Assistant_]
 -/
 
 @[expose] public section
 
 open scoped ComplexOrder RightActions
 
-/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
+/-- A _Hilbert C⋆-module_ is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
 class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]

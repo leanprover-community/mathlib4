@@ -64,7 +64,7 @@ namespace Monoid
 variable {m : Type u → Type u} [Monad m]
 variable {α β : Type u}
 
-/-- For a list, foldl f x [y₀,y₁] reduces as follows:
+/-- For a list, `foldl f x [y₀,y₁]` reduces as follows:
 
 ```
 calc  foldl f x [y₀,y₁]

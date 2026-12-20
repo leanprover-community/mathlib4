@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar multiplication on ℒp space
 -/

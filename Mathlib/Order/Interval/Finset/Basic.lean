@@ -31,7 +31,7 @@ generalize these lemmas properly and many lemmas about `Icc`, `Ioc`, `Ioo` are m
 what's to do is taking the lemmas in `Data.X.Intervals` and abstract away the concrete structure.
 
 Complete the API. See
-https://github.com/leanprover-community/mathlib/pull/14448#discussion_r906109235
+{url}`https://github.com/leanprover-community/mathlib/pull/14448#discussion_r906109235`
 for some ideas.
 -/
 

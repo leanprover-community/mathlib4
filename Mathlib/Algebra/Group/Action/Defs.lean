@@ -175,13 +175,11 @@ An example of where this is used is `LinearMap.prod_equiv`.
 
 /-- Commutativity of actions is a symmetric relation. This lemma can't be an instance because this
 would cause a loop in the instance search graph. -/
-@[to_additive]
+@[to_additive
+/-- Commutativity of additive actions is a symmetric relation. This lemma can't be an instance
+because this would cause a loop in the instance search graph. -/]
 lemma SMulCommClass.symm (M N α : Type*) [SMul M α] [SMul N α] [SMulCommClass M N α] :
     SMulCommClass N M α where smul_comm a' a b := (smul_comm a a' b).symm
-
-/-- Commutativity of additive actions is a symmetric relation. This lemma can't be an instance
-because this would cause a loop in the instance search graph. -/
-add_decl_doc VAddCommClass.symm
 
 @[to_additive]
 lemma Function.Injective.smulCommClass [SMul M α] [SMul N α] [SMul M β] [SMul N β]
@@ -442,7 +440,7 @@ lemma smul_iterate_apply (a : M) (n : ℕ) (x : α) : (a • ·)^[n] x = a ^ n �
   rw [smul_iterate]
 
 /-- Pullback a multiplicative action along an injective map respecting `•`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
     /-- Pullback an additive action along an injective map respecting `+ᵥ`. -/]
 protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : Injective f)
@@ -451,7 +449,7 @@ protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : 
   mul_smul c₁ c₂ x := hf <| by simp [smul, mul_smul]
 
 /-- Pushforward a multiplicative action along a surjective map respecting `•`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
     /-- Pushforward an additive action along a surjective map respecting `+ᵥ`. -/]
 protected abbrev Function.Surjective.mulAction [SMul M β] (f : α → β) (hf : Surjective f)
@@ -625,7 +623,7 @@ The key axiom here is `smul_mul : g • (x * y) = (g • x) * (g • y)`.
 If `G` is a multiplicative group with automorphism group `Γ`, then there is a natural instance of
 `MulDistribMulAction Γ G`.
 
-The axiom is also satisfied by a Galois group $Gal(L/K)$ acting on the field `L`,
+The axiom is also satisfied by a Galois group $`Gal(L/K)` acting on the field `L`,
 but here you can use the even stronger class `MulSemiringAction`, which captures
 how the action plays with both multiplication and addition. -/
 @[ext]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vector fields in vector spaces
 

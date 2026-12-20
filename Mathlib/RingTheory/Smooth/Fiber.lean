@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Kaehler.TensorProduct
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Smooth.Local
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Flat and smooth fibers imply smooth
 

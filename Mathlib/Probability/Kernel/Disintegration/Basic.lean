@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disintegration of measures and kernels
 

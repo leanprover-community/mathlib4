@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Algebra.Ring.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimal Axioms for a Ring
 

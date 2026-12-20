@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of bounded linear maps
 

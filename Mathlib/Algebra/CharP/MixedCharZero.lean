@@ -58,7 +58,7 @@ equivalent conditions.
 
 ## TODO
 
-* Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section

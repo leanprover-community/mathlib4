@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Baire.CompleteMetrizable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Banach open mapping theorem
 

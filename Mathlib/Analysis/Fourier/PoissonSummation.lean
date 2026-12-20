@@ -10,9 +10,6 @@ public import Mathlib.Topology.ContinuousMap.Periodic
 
 import Mathlib.Analysis.PSeries
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Poisson's summation formula
 

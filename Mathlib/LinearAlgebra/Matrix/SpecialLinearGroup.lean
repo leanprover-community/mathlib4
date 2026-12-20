@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
 /-!
-# The Special Linear group $SL(n, R)$
+# The Special Linear group `SL(n, R)`
 
 This file defines the elements of the Special Linear group `SpecialLinearGroup n R`, consisting
 of all square `R`-matrices with determinant `1` on the fintype `n` by `n`.  In addition, we define
@@ -46,7 +46,7 @@ of a regular `↑` coercion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Special_linear_group
+* {url}`https://en.wikipedia.org/wiki/Special_linear_group`
 
 ## Tags
 

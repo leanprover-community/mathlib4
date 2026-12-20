@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modular exponentiation with the totient function
 

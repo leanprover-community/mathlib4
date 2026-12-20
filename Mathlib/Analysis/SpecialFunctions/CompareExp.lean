@@ -16,7 +16,7 @@ grows at a subexponential rate compared to `Complex.re z`. Then
 * `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
   `Complex.re` along `l`;
 
-* `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
+* `Complex.isLittleO_cpow_mul_exp`: $`z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)`
   along `l` for any complex `a₁`, `a₂` and real `b₁ < b₂`.
 
 We use these assumptions on `l` for two reasons. First, these are the assumptions that naturally
@@ -107,7 +107,7 @@ theorem abs_im_pow_eventuallyLE_exp_re (hl : IsExpCmpFilter l) (n : ℕ) :
     (fun z : ℂ => |z.im| ^ n) ≤ᶠ[l] fun z => Real.exp z.re := by
   simpa using! (hl.isLittleO_im_pow_exp_re n).bound zero_lt_one
 
-/-- If `l : Filter ℂ` is an "exponential comparison filter", then $\log |z| =o(ℜ z)$ along `l`.
+/-- If `l : Filter ℂ` is an "exponential comparison filter", then $`\log |z| =o(ℜ z)` along `l`.
 This is the main lemma in the proof of `Complex.IsExpCmpFilter.isLittleO_cpow_exp` below.
 -/
 theorem isLittleO_log_norm_re (hl : IsExpCmpFilter l) : (fun z => Real.log ‖z‖) =o[l] re :=

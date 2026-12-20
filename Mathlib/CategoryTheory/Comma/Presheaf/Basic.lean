@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.HomCongr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Computation of `Over A` for a presheaf `A`
 

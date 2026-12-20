@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Doubling
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The product measure
 
@@ -339,8 +336,8 @@ instance {α β : Type*} [MeasureSpace α] [MeasureSpace β]
     IsProbabilityMeasure (volume : Measure (α × β)) :=
   prod.instIsProbabilityMeasure _ _
 
-instance prod.instIsFiniteMeasureOnCompacts {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    {mα : MeasurableSpace α} {mβ : MeasurableSpace β} (μ : Measure α) (ν : Measure β)
+instance prod.instIsFiniteMeasureOnCompacts {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {mα : MeasurableSpace X} {mβ : MeasurableSpace Y} (μ : Measure X) (ν : Measure Y)
     [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] :
     IsFiniteMeasureOnCompacts (μ.prod ν) where
   lt_top_of_isCompact K hK := calc

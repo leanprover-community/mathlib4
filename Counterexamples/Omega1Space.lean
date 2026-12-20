@@ -17,11 +17,11 @@ public import Mathlib.Topology.Instances.Shrink
 # The space `ω₁`
 
 The space `ω₁` with the order topology, a source of many counterexamples in general topology.
-We follow [Munkres2000], where this space is denoted `S_Ω`.
+We follow {cite "Munkres2000"}[Munkres 2000], where this space is denoted `S_Ω`.
 
 ## References
 
-* [J. Munkres, *Topology*][Munkres2000]
+* {cite "Munkres2000"}[J. Munkres, _Topology_]
 -/
 
 @[expose] public section
@@ -86,7 +86,7 @@ theorem not_normalSpace_Iio_prod_Iic_omega_one :
 
 /-!
 With this result, the counterexamples below can be proven for topological spaces X and Y in
-Type (u+1). We use Shrink to build versions of Iio.{1} ω₁ and Iic.{1} ω₁ in every universe
+Type (u+1). We use Shrink to build versions of `Iio.{1} ω₁` and `Iic.{1} ω₁` in every universe
 and make the results more general.
 -/
 
