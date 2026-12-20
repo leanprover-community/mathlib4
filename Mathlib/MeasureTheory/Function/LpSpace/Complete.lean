@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Lp` is a complete space
 

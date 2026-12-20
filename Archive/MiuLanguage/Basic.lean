@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # An MIU Decision Procedure in Lean
 

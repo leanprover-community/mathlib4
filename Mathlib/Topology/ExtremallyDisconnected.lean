@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extremally disconnected spaces
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.UniformSpace.DiscreteUniformity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of Cauchy filters in uniform spaces. Complete uniform spaces. Totally bounded subsets.
 -/

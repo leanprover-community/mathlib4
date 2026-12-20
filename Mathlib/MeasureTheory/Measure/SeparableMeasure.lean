@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import Mathlib.MeasureTheory.SetAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separable measure
 
@@ -420,7 +417,7 @@ end IsSeparable
 
 section SecondCountableLp
 
-/-! ### A sufficient condition for $L^p$ spaces to be second-countable -/
+/-! ### A sufficient condition for $`L^p` spaces to be second-countable -/
 
 /-- If the measure `μ` is separable (in particular if `X` is countably generated and `μ` is
 `s`-finite), if `E` is a second-countable `NormedAddCommGroup`, and if `1 ≤ p < +∞`,

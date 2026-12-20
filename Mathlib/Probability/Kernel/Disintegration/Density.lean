@@ -9,9 +9,6 @@ public import Mathlib.Probability.Kernel.Composition.MapComap
 public import Mathlib.Probability.Martingale.Convergence
 public import Mathlib.Probability.Process.PartitionFiltration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernel density
 

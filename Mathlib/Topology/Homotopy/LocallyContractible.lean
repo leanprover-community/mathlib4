@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Homotopy.Contractible
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strongly locally contractible spaces
 

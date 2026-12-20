@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 import Mathlib.Data.Matrix.Reflection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Unitary Group
 

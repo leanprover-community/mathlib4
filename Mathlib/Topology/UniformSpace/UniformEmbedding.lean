@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.UniformSpace.Separation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform embeddings of uniform spaces.
 
