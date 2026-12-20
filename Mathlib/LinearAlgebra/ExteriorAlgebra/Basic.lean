@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Alternating.Curry
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.Order.Hom.PowersetCard
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exterior Algebras
 
@@ -390,6 +387,7 @@ lemma ιMulti_family_mul_of_disjoint {m n : ℕ} {I : Type*} [LinearOrder I] (v 
   congr
   ext i
   let e := powersetCard.orderIsoOfFin (powersetCard.disjUnion h)
+  simp only [Function.comp_apply, Equiv.trans_apply]
   change _ = v (e (e.symm _))
   by_cases! hi : i < m
   · rw [← Fin.castAdd_castLT n i hi, Fin.append_left, OrderIso.apply_symm_apply,

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Simplices
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simplices that are uniquely codimensional one faces
 

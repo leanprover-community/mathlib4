@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Tactic.SuppressCompilation
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operator norm on the space of continuous linear maps
 
@@ -396,6 +393,17 @@ theorem nnNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖�
   NNReal.eq norm_id
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_id := nnNorm_id
+
+theorem nnNorm_id_le : ‖ContinuousLinearMap.id 𝕜 E‖₊ ≤ 1 :=
+  mod_cast norm_id_le
+
+/-- If a normed space is (topologically) non-trivial, then the norm of the identity equals `1`. -/
+@[simp]
+theorem eNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖ₑ = 1 := by
+  simp [← ofReal_norm]
+
+theorem eNorm_id_le : ‖ContinuousLinearMap.id 𝕜 E‖ₑ ≤ 1 := by
+  simp [eNorm_eq_nnNorm, nnNorm_id_le]
 
 instance toNormedSpace {𝕜' : Type*} [NormedField 𝕜'] [NormedSpace 𝕜' F] [SMulCommClass 𝕜₂ 𝕜' F] :
     NormedSpace 𝕜' (E →SL[σ₁₂] F) :=
