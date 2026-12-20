@@ -371,24 +371,43 @@ theorem List.nnNorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ �
 
 @[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le := List.nnNorm_prod_le
 
-theorem Finset.norm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
-    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  have : l.map f ≠ [] := by simpa using! hs
-  simpa using! List.norm_prod_le' this
+lemma Multiset.norm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le' (by simpa using hm)
 
-theorem Finset.nnNorm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+lemma Multiset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.nnNorm_prod_le' (by simpa using hm)
+
+lemma Multiset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le l
+
+lemma Multiset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.nnNorm_prod_le l
+
+theorem Finset.norm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le' (by simpa using hs)
+
+theorem Finset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le' hs f).trans_eq <| by simp [NNReal.coe_prod]
 
 @[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le' := Finset.nnNorm_prod_le'
 
-theorem Finset.norm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
+theorem Finset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  simpa using! (l.map f).norm_prod_le
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le
 
-theorem Finset.nnNorm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
+theorem Finset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le f).trans_eq <| by simp [NNReal.coe_prod]
 
