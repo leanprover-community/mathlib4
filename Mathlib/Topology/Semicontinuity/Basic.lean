@@ -110,7 +110,7 @@ so `Function.argminOn f s` is a minimum point of `f` on `s`. -/
 @[to_dual
 /-- An upper semicontinuous function attains its maximum on a nonempty compact set,
 so `Function.argmaxOn f s` is a maximum point of `f` on `s`. -/]
-theorem LowerSemicontinuousOn.hasArgminOn {s : Set α} (ne_s : s.Nonempty)
+theorem LowerSemicontinuousOn.hasArgminOn {s : Set X} (ne_s : s.Nonempty)
     (hs : IsCompact s) (hf : LowerSemicontinuousOn f s) : HasArgminOn f s :=
   hasArgminOn_iff_exists_isMinOn.2 <| hf.exists_isMinOn ne_s hs
 
