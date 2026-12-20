@@ -13,9 +13,6 @@ public import Mathlib.Data.DFinsupp.Defs
 import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Group.ULift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unique products and related notions
 

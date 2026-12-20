@@ -9,9 +9,6 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order homomorphisms
 
@@ -1498,5 +1495,3 @@ universe v u in
 def ULift.orderIso {α : Type u} [Preorder α] :
     ULift.{v} α ≃o α :=
   Equiv.ulift.toOrderIso (fun _ _ ↦ id) (fun _ _ ↦ id)
-
-set_option linter.style.longFile 1700

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.ContinuedFractions.Determinant
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euler continued fraction
 

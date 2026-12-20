@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.Submodule.Basic
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Module.Submodule.LinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `map` and `comap` for `Submodule`s
 

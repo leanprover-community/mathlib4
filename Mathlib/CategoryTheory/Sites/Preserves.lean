@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves preserve products
 

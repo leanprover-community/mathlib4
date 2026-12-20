@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Sym
 
 import Mathlib.Data.Fintype.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stars and bars
 

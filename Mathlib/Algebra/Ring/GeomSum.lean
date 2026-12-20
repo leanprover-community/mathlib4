@@ -11,9 +11,6 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.GrindInstances
 import Mathlib.Algebra.Ring.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partial sums of geometric series in a ring
 

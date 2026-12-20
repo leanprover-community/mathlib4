@@ -11,9 +11,6 @@ import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
 import Mathlib.RingTheory.Localization.Away.Lemmas
 import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # UFD criteria via height `1` prime ideals and localization
 
