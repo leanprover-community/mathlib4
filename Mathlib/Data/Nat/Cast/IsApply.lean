@@ -16,7 +16,6 @@ In this file we provide the corresponding `simp` lemmas for numeric literals `of
 
 This is separated from `Mathlib/Algebra/Group/IsApply.lean`
 because `Nat.AtLeastTwo` is not available there.
-See note [IsApply classes].
 -/
 
 public section
