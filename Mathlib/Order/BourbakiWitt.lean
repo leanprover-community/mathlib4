@@ -171,7 +171,7 @@ lemma mem_bot_iff_isExtremePt {y : α} (le_map : ∀ x, x ≤ f x) :
     y ∈ bot x f ↔ IsExtremePt x f y := by
   rw [← setOfPred_isExtremePt_eq_bot le_map, mem_ofPred]
 
-lemma IsLEChain.bot (le_map : ∀ x, x ≤ f x) : IsLEChain (bot x f) := by
+protected lemma IsLEChain.bot (le_map : ∀ x, x ≤ f x) : IsLEChain (bot x f) := by
   intro y hy z hz _
   rw [mem_bot_iff_isExtremePt le_map] at hy
   rw [← bot_eq_of_le_or_map_le le_map hy] at hz
