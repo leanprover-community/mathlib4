@@ -12,7 +12,6 @@ public import Mathlib.RingTheory.Jacobson.Polynomial
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.Ideal
 
-import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Localization.Integral
 
 /-!
