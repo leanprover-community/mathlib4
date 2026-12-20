@@ -261,8 +261,8 @@ theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set X} (hs : IsComp
 
 /-- A continuous function attains its minimum on a nonempty compact set,
 so `Function.argminOn f s` is a minimum point of `f` on `s`. -/
-theorem IsCompact.hasArgminOn [ClosedIicTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : HasArgminOn f s :=
+theorem IsCompact.hasArgminOn [ClosedIicTopology α] {s : Set X} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : HasArgminOn f s :=
   hasArgminOn_iff_exists_isMinOn.2 <| hs.exists_isMinOn ne_s hf
 
 /-- If a continuous function lies strictly above `a` on a compact set,
@@ -283,8 +283,8 @@ theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set X} (hs : IsComp
 
 /-- A continuous function attains its maximum on a nonempty compact set,
 so `Function.argmaxOn f s` is a maximum point of `f` on `s`. -/
-theorem IsCompact.hasArgmaxOn [ClosedIciTopology α] {s : Set β} (hs : IsCompact s)
-    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : HasArgmaxOn f s :=
+theorem IsCompact.hasArgmaxOn [ClosedIciTopology α] {s : Set X} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : HasArgmaxOn f s :=
   hasArgmaxOn_iff_exists_isMaxOn.2 <| hs.exists_isMaxOn ne_s hf
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
