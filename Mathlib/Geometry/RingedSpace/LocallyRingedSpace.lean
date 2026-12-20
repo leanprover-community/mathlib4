@@ -181,7 +181,6 @@ theorem comp_toShHom {X Y Z : LocallyRingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
     (f ≫ g).toShHom = f.toShHom ≫ g.toShHom :=
   rfl
 
-/-- A variant of `id_toShHom` that works with `𝟙 X` instead of `id X`. -/
 @[simp] theorem id_toShHom (X : LocallyRingedSpace.{u}) :
     Hom.toShHom (𝟙 X) = 𝟙 X.toSheafedSpace :=
   rfl

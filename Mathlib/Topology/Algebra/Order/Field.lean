@@ -20,8 +20,8 @@ set_option doc.verso.suggestions false
 
 In this file we prove that a linear ordered field with order topology has continuous multiplication
 and division (apart from zero in the denominator). We also prove theorems like
-`Filter.Tendsto.mul_atTop`: if `f` tends to a positive number and `g` tends to positive infinity,
-then `f * g` tends to positive infinity.
+`Filter.Tendsto.pos_mul_atTop`: if `f` tends to a positive number
+and `g` tends to positive infinity, then `f * g` tends to positive infinity.
 -/
 
 public section

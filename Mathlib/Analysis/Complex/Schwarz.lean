@@ -329,9 +329,6 @@ if there exists a point `z₀` in the ball such that `‖dslope f c z₀‖ = R�
 then the map `f` is affine with the absolute value of the slope equal to `R₂ / R₁`.
 
 This is an existence version of `affine_of_mapsTo_ball_of_norm_dslope_eq_div` above.
-
-TODO: once the deprecated alias `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div` is gone,
-rename this theorem to `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div`.
 -/
 theorem affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div
     [StrictConvexSpace ℝ E] (hd : DifferentiableOn ℂ f (ball c R₁))
