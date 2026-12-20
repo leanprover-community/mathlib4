@@ -19,7 +19,7 @@ public section
 universe u v
 open Cardinal Ordinal Set
 
-/-! ### Cardinal operations with ordinal indices -/
+/-! ## Cardinal operations with ordinal indices -/
 
 namespace Cardinal
 
@@ -43,7 +43,7 @@ lemma mk_biUnion_le_of_le {β : Type*} {o : Ordinal} {c : Cardinal}
 
 end Cardinal
 
-/-! ### Cardinality of ordinals -/
+/-! ## Cardinality of ordinals -/
 
 namespace Ordinal
 
@@ -120,7 +120,7 @@ theorem card_nfpFamily_le {ι : Type v} {f : ι → Ordinal → Ordinal}
     (hf : ∀ i x, (f i x).card ≤ max c x.card) (o : Ordinal) :
     (nfpFamily f o).card ≤ max c o.card := by
   have : Small.{u} ι := small_of_lift_mk_le_lift hι
-  replace hι : #(Shrink.{u} ι) ≤ c := by rwa [← Cardinal.lift_le.{v}, Cardinal.lift_mk_shrink' ι]
+  replace hι : #(Shrink.{u} ι) ≤ c := by rwa [← Cardinal.lift_le.{v}, Cardinal.mk_shrink_liftEq ι]
   set σ := equivShrink (List ι) |>.symm
   rw [nfpFamily, ← Equiv.iSup_comp σ]
   apply card_iSup_le_sum_card (List.foldr f o <| σ ·) |>.trans <|
@@ -233,7 +233,7 @@ theorem isPrincipal_opow_ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipal (�
   apply (isInitial_ord c).isPrincipal_opow
   rwa [omega0_le_ord]
 
-/-! ### Initial ordinals are principal -/
+/-! ## Initial ordinals are principal -/
 
 theorem isPrincipal_add_ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipal (· + ·) c.ord := by
   intro a b ha hb

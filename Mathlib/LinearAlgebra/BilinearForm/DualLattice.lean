@@ -12,8 +12,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 ## Main definitions and results
 
-- `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
-- `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
+* `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
+* `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
 
 ## TODO
 

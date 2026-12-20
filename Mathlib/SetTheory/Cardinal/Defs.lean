@@ -44,7 +44,7 @@ We define cardinal numbers as a quotient of types under the equivalence relation
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Cardinal_number>
+* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
 
 ## Tags
 
@@ -155,15 +155,19 @@ def lift (c : Cardinal.{v}) : Cardinal.{max v u} :=
 theorem mk_uLift (α) : #(ULift.{v, u} α) = lift.{v} #α :=
   rfl
 
-/-- `lift.{max u v, u}` equals `lift.{v, u}`.
+/--
+`lift.{max u v, u}` equals `lift.{v, u}`.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_umax : lift.{max u v, u} = lift.{v, u} :=
   funext fun a => inductionOn a fun _ => (Equiv.ulift.trans Equiv.ulift.symm).cardinal_eq
 
-/-- A cardinal lifted to a lower or equal universe equals itself.
+/--
+A cardinal lifted to a lower or equal universe equals itself.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_id' (a : Cardinal.{max u v}) : lift.{u} a = a :=
   inductionOn a fun _ => mk_congr Equiv.ulift
 
@@ -247,8 +251,8 @@ theorem mk_liftEq {α : Type u} {β : Type v} : #α =ₗ #β ↔ Nonempty (α �
     ⟨fun ⟨f⟩ => ⟨Equiv.ulift.symm.trans <| f.trans Equiv.ulift⟩, fun ⟨f⟩ =>
       ⟨Equiv.ulift.trans <| f.trans Equiv.ulift.symm⟩⟩
 
-@[deprecated (since := "2026-07-24")] alias lift_mk_eq := mk_liftEq
-@[deprecated (since := "2026-07-24")] alias lift_mk_eq' := mk_liftEq
+@[deprecated (since := "1970-01-01")] alias lift_mk_eq := mk_liftEq
+@[deprecated (since := "1970-01-01")] alias lift_mk_eq' := mk_liftEq
 
 theorem mk_congr_lift {α : Type u} {β : Type v} (e : α ≃ β) : #α =ₗ #β :=
   mk_liftEq.2 ⟨e⟩

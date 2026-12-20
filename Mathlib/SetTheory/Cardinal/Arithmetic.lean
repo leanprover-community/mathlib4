@@ -105,7 +105,7 @@ theorem aleph_mul_aleph0 (o : Ordinal) : ℵ_ o * ℵ₀ = ℵ_ o := by
 
 theorem mul_le_of_le {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a ≤ c) (hb : b ≤ c) : a * b ≤ c := by
   rw [← Cardinal.mul_eq_self hc]
-  exact mul_le_mul' ha hb
+  gcongr
 
 theorem mul_lt_of_lt {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a < c) (hb : b < c) : a * b < c := by
   apply (mul_le_mul' (le_max_left a b) (le_max_right a b)).trans_lt
@@ -637,10 +637,10 @@ variable {α β : Type u} {β' : Type v}
 theorem mk_equiv_eq_zero_iff_not_liftEq : #(α ≃ β') = 0 ↔ ¬ #α =ₗ #β' := by
   rw [mk_eq_zero_iff, ← not_nonempty_iff, ← mk_liftEq]
 
-@[deprecated (since := "2026-07-24")]
+@[deprecated (since := "1970-01-01")]
 alias mk_equiv_eq_zero_iff_lift_ne := mk_equiv_eq_zero_iff_not_liftEq
 
-@[deprecated mk_equiv_eq_zero_iff_not_liftEq (since := "2026-07-24")]
+@[deprecated mk_equiv_eq_zero_iff_not_liftEq +typeChanged (since := "1970-01-01")]
 theorem mk_equiv_eq_zero_iff_ne : #(α ≃ β) = 0 ↔ #α ≠ #β := by
   simp
 
@@ -885,7 +885,8 @@ theorem mk_compl_eq_mk_compl_finite_lift {α : Type u} {β : Type v} [Finite α]
     (h2 : lift.{v, u} #s = lift.{u, v} #t) :
     lift.{v} #(sᶜ : Set α) = lift.{u} #(tᶜ : Set β) := by
   cases nonempty_fintype α
-  rcases mk_liftEq.1 h1 with ⟨e⟩; letI : Fintype β := Fintype.ofEquiv α e
+  rcases mk_liftEq.1 h1 with ⟨e⟩
+  let : Fintype β := Fintype.ofEquiv α e
   replace h1 : Fintype.card α = Fintype.card β := (Fintype.ofEquiv_card _).symm
   classical
     lift s to Finset α using s.toFinite

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogeneous subsemirings of a graded semiring
 
@@ -47,6 +44,11 @@ namespace HomogeneousSubsemiring
 theorem toSubsemiring_injective :
     (toSubsemiring : HomogeneousSubsemiring 𝒜 → Subsemiring A).Injective :=
   fun ⟨x, hx⟩ ⟨y, hy⟩ => fun (h : x = y) => by simp [h]
+
+@[simp]
+theorem toSubsemiring_inj {S T : HomogeneousSubsemiring 𝒜} :
+    S.toSubsemiring = T.toSubsemiring ↔ S = T :=
+  toSubsemiring_injective.eq_iff
 
 instance setLike : SetLike (HomogeneousSubsemiring 𝒜) A where
   coe x := x.carrier

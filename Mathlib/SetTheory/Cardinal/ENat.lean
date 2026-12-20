@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Order.SuccPred.ENat
 public import Mathlib.SetTheory.Cardinal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conversion between `Cardinal` and `ℕ∞`
 
@@ -141,7 +138,7 @@ theorem liftEq_ofENat_iff {x : Cardinal.{v}} {m : ℕ∞} : x =ₗ m ↔ x = m :
   unfold LiftEq
   simpa using lift_inj (b := m)
 
-@[deprecated liftEq_ofENat_iff (since := "2026-07-24")]
+@[deprecated liftEq_ofENat_iff +typeChanged (since := "1970-01-01")]
 lemma lift_eq_ofENat {x : Cardinal.{v}} {m : ℕ∞} : lift.{u} x = m ↔ x = m := by
   simp
 
@@ -156,7 +153,7 @@ theorem ofENat_liftEq_iff {x : Cardinal.{v}} {m : ℕ∞} : m =ₗ x ↔ m = x :
   unfold LiftEq
   simpa using lift_inj (a := m)
 
-@[deprecated ofENat_liftEq_iff (since := "2026-07-24")]
+@[deprecated ofENat_liftEq_iff +typeChanged (since := "1970-01-01")]
 lemma ofENat_eq_lift {x : Cardinal.{v}} {m : ℕ∞} : m = lift.{u} x ↔ m = x := by
   simp
 
@@ -300,9 +297,6 @@ lemma toENat_eq_iff_of_le_aleph0 (hc : c ≤ ℵ₀) (hc' : c' ≤ ℵ₀) : toE
 @[simp] lemma toENat_eq_one : toENat c = 1 ↔ c = 1 := toENat_eq_natCast
 @[simp] lemma toENat_eq_ofNat [n.AtLeastTwo] : toENat c = ofNat(n) ↔ c = ofNat(n) :=
   toENat_eq_natCast
-
-@[deprecated toENat_eq_zero +typeChanged (since := "2026-05-25")]
-lemma toENat_lt_one : toENat c < 1 ↔ c < 1 := by simp
 
 @[simp] lemma natCast_eq_toENat : n = toENat c ↔ n = c := by simp [eq_comm (a := Nat.cast _)]
 @[simp] lemma ofNat_eq_toENat [n.AtLeastTwo] : ofNat(n) = toENat c ↔ ofNat(n) = c :=
