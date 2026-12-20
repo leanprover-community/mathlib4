@@ -150,7 +150,6 @@ theorem Convex.interior_eq_empty_iff_affineSpan_ne_top [FiniteDimensional ℝ V]
   simpa [Set.not_nonempty_iff_eq_empty] using hs.interior_nonempty_iff_affineSpan_eq_top.not
 
 theorem Convex.interior_eq_empty_iff_vectorSpan_ne_top [FiniteDimensional ℝ V] [Nontrivial V]
-    {s : Set V}
-    (hs : Convex ℝ s) : interior s = ∅ ↔ vectorSpan ℝ s ≠ ⊤ := by
+    {s : Set V} (hs : Convex ℝ s) : interior s = ∅ ↔ vectorSpan ℝ s ≠ ⊤ := by
   simpa [(AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nontrivial ..).ne]
     using hs.interior_eq_empty_iff_affineSpan_ne_top
