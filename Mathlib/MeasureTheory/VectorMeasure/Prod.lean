@@ -115,7 +115,7 @@ theorem integrable_vectorMeasure_prodMk_left [IsFiniteMeasure μ.variation]
 
 /-- The product of two vector measures when the first one has finite variation, obtained by
 integrating the measure of the fibers, as in the definition of the product of positive measures.
-*Do not use*: This is only used to instantiate the typeclass `HasProd`. Instead, use `μ.prod ν B`,
+_Do not use_: This is only used to instantiate the typeclass `HasProd`. Instead, use `μ.prod ν B`,
 which uses the typeclass instance. -/
 private noncomputable def prodOfIsFiniteMeasureLeft
     (μ : VectorMeasure X E) (ν : VectorMeasure Y F) (B : E →L[ℝ] F →L[ℝ] G)

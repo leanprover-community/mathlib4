@@ -36,7 +36,6 @@ of `1` in `L`.
 * `modularCyclotomicCharacter L n hn : (L ≃+* L) →* (ZMod n)ˣ` sends `g` to the unique `j` such
   that `g(ζ)=ζ^j` for all `ζ : rootsOfUnity n L`. Here `hn` is a proof that there
   are `n` `n`th roots of unity in `L`.
-
 * `cyclotomicCharacter L p : (L ≃+* L) →* ℤ_[p]ˣ` sends `g` to the unique `j` such
   that `g(ζ) = ζ ^ (j mod pⁱ)` for all `pⁱ`-th roots of unity `ζ`.
 
@@ -341,13 +340,13 @@ lemma cyclotomicCharacter.continuous (p : ℕ) [Fact p.Prime]
   refine Continuous.of_coeHom_comp ?_
   apply continuous_of_continuousAt_one
   rw [ContinuousAt, map_one, (galGroupBasis K L).nhds_one_hasBasis.tendsto_iff
-    (Metric.nhds_basis_ball (α := ℤ_[p]) (x := 1))]
+    (Metric.nhds_basis_ball (X := ℤ_[p]) (x := 1))]
   intro ε hε
   obtain ⟨k, hk', hk⟩ : ∃ k : ℕ, k ≠ 0 ∧ p ^ (-k : ℤ) < ε := by
     obtain ⟨k, hk⟩ := PadicInt.exists_pow_neg_lt p hε
     exact ⟨k + 1, by simp, lt_of_le_of_lt (by gcongr <;> simp [‹Fact p.Prime›.out.one_le]) hk⟩
   refine ⟨_, ⟨_, ⟨(K⟮ζ k⟯), adjoin.finiteDimensional ?_, rfl⟩, rfl⟩, ?_⟩
-  · exact ((hζ k).isIntegral (Nat.pos_of_neZero _)).tower_top
+  · exact (hζ k).isIntegral (Nat.pos_of_neZero _)
   · intro σ hσ
     refine lt_of_le_of_lt ?_ hk
     dsimp

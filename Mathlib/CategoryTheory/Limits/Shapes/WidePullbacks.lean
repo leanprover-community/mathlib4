@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Wide pullbacks
 
@@ -232,7 +229,6 @@ variable [HasWidePullback B objs arrows]
 @[to_dual ι /-- The `j`-th inclusion to the pushout. -/]
 noncomputable abbrev π (j : J) : widePullback _ _ arrows ⟶ objs j :=
   limit.π (WidePullbackShape.wideCospan _ _ _) (Option.some j)
-
 
 /-- The unique map to the base from the pullback. -/
 @[to_dual head /-- The unique map from the head to the pushout. -/]
