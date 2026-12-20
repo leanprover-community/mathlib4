@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import Mathlib.Algebra.Order.Ring.Canonical
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Structures involving `*` and `0` on `WithTop` and `WithBot`
 The main results of this section are `WithTop.instOrderedCommSemiring` and
 `WithBot.instOrderedCommSemiring`.
@@ -274,7 +271,7 @@ instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrder
 
 /-- A version of `WithTop.map` for `RingHom`s. -/
 @[to_dual (attr := simps -fullyApplied)
-/-- A version of `WithTop.map` for `RingHom`s. -/]
+/-- A version of `WithBot.map` for `RingHom`s. -/]
 protected def _root_.RingHom.withTopMap {R S : Type*}
     [NonAssocSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
     [DecidableEq R] [Nontrivial R]

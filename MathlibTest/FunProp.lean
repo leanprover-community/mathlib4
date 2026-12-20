@@ -11,7 +11,10 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
-/-! # Main test file for fun_prop
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Main test file for `fun_prop`
 
 Use this file for `fun_prop` tests that depend on mathlib
 `fun_prop_dev` is for unit and synthetic tests avoiding mathlib.
@@ -88,7 +91,7 @@ example (z : ℂ) : MeromorphicAt (fun t ↦ Complex.cosh t) z := by
 example (z : ℂ) : MeromorphicAt (fun t ↦ Complex.cosh (2 * t)) z := by
   fun_prop
 
-/-! ### `MeromorphicOn` -/
+/-! ## `MeromorphicOn` -/
 
 section MeromorphicOn
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Degree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Valuations on F(t)
 
