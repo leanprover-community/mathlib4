@@ -240,6 +240,11 @@ to the `n`th stripe. -/
 noncomputable abbrev reindexFilteredObject : FilteredObject C (α n) :=
   (X.filteredObject (hdata.deg n)).reindex (hdata.functor n)
 
+/-- Given a spectral object `X`, a `SpectralSequenceDataCore.CompatibleWithConvergenceStripes`
+structure `hdata` and a stripe `n`, this condition allows to show that the spectral sequence
+attached to `X` strongly converges on the `n`th stripe to a bounded filtered object.
+This condition includes suitable `StationaryAt` assumptions, as well as two additional
+conditions. -/
 class StationaryOnStripe
     (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ) : Prop where
   stationaryAt (X hdata n) (pq : κ) (hpq : s.stripe pq = n) : X.StationaryAt data pq :=
@@ -263,6 +268,19 @@ lemma hasPageInfinityAt_of_veryWeaklyConvergesOnStripe
   have := X.stationaryAt_of_stationaryOnStripe hdata n pq hpq
   infer_instance
 
+instance [X.StationaryOnStripe hdata n] : (X.reindexFilteredObject hdata n).IsBounded where
+  exists_isZero_obj := by
+    obtain ⟨i, hi, h⟩ := X.exists_isZero_obj_bot_le_of_stationaryOnStripe hdata n
+    exact ⟨Order.pred i, X.isZero_opcycles _ _ _
+      (h.of_iso ((X.H _).mapIso
+        (ComposableArrows.isoMk₁ (Iso.refl _) (eqToIso (hdata.hi₁ n i hi)))))⟩
+  exists_isIso_ι_app := by
+    obtain ⟨i, hi⟩ := X.exists_isZero_obj_le_top_of_stationaryOnStripe hdata n
+    exact ⟨i, X.isIso_abutmentFiltrationι_of_isZero _ _ hi⟩
+
+/-- When a spectral object satisfies both `HasSpectralSequence` and `StationaryOnStripe`
+assumption, the associated spectral sequence strongly converges on the stripe to a bounded
+filtered object. -/
 noncomputable def veryWeaklyConvergesToOnStripe
     [X.HasSpectralSequence data] [X.StationaryOnStripe hdata n] :
     (X.spectralSequence data).VeryWeaklyConvergesToOnStripe s n
@@ -276,16 +294,6 @@ noncomputable def veryWeaklyConvergesToOnStripe
       (X.spectralSequencePageInfinityIso data pq
         (hdata.deg n - 1) (hdata.deg n) (hdata.deg n + 1)
         (by rw [← hdata.deg_stripe pq, ← hpq, s.stripe_position]) _ _ rfl rfl _ _).symm
-
-instance [X.StationaryOnStripe hdata n] : (X.reindexFilteredObject hdata n).IsBounded where
-  exists_isZero_obj := by
-    obtain ⟨i, hi, h⟩ := X.exists_isZero_obj_bot_le_of_stationaryOnStripe hdata n
-    exact ⟨Order.pred i, X.isZero_opcycles _ _ _
-      (h.of_iso ((X.H _).mapIso
-        (ComposableArrows.isoMk₁ (Iso.refl _) (eqToIso (hdata.hi₁ n i hi)))))⟩
-  exists_isIso_ι_app := by
-    obtain ⟨i, hi⟩ := X.exists_isZero_obj_le_top_of_stationaryOnStripe hdata n
-    exact ⟨i, X.isIso_abutmentFiltrationι_of_isZero _ _ hi⟩
 
 example [X.StationaryOnStripe hdata n] [Nonempty (α n)] :
     (X.reindexFilteredObject hdata n).IsStronglyConvergent := by
