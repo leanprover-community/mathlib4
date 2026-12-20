@@ -16,7 +16,6 @@ In this file we define `ContinuousAlternatingMap.curryLeft`
 which interprets a continuous alternating map in `n + 1` variables
 as a continuous linear map in the 0th variable
 taking values in the continuous alternating maps in `n` variables.
-The domain and codomain may be seminormed spaces.
 -/
 
 @[expose] public section

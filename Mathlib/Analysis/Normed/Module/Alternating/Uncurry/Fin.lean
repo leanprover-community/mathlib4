@@ -15,7 +15,6 @@ Given a continuous function `f` which is linear in the first argument
 and is alternating form in the other `n` arguments,
 this file defines a continuous alternating form `ContinuousAlternatingMap.alternatizeUncurryFin f`
 in `n + 1` arguments.
-The domain and codomain may be seminormed spaces.
 
 This function is given by
 ```

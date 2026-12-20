@@ -46,8 +46,7 @@ We use the following type variables in this file:
 
 * `𝕜` : a `NontriviallyNormedField`;
 * `ι`, `ι'` : finite index types with decidable equality;
-* `E`, `E₁` : families of seminormed vector spaces over `𝕜` indexed by `i : ι`;
-* `E'` : a family of seminormed vector spaces over `𝕜` indexed by `i' : ι'`;
+* `E` : a family of seminormed vector spaces over `𝕜` indexed by `i : ι`;
 * `Ei` : a family of seminormed vector spaces over `𝕜` indexed by `i : Fin (Nat.succ n)`;
 * `G`, `G'` : seminormed vector spaces over `𝕜`.
 -/
