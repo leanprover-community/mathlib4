@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie algebras of matrices
 

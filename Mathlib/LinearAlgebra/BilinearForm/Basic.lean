@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.BilinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bilinear form
 

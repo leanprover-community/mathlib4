@@ -9,9 +9,6 @@ public meta import Mathlib.Lean.Expr.Basic
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `apply_fun` tactic.
 

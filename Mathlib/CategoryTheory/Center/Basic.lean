@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Endomorphism
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The center of a category
 

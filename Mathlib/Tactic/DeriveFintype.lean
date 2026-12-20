@@ -11,9 +11,6 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Fintype.OfMap  -- shake: keep (metaprogram output dependency)
 public import Mathlib.Tactic.ProxyType
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `Fintype` derive handler
 
