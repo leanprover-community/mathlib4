@@ -26,7 +26,8 @@ open Lean.Parser.Tactic
 
 namespace Inclusion
 
-/-- `dyadic_interval` proves real number equalities, inequalities and interval memberships by
+/--
+`dyadic_interval` proves real number equalities, inequalities and interval memberships by
 approximating as an interval of dyadic rational numbers.
 
 This tactic is implemented as a family for the `inclusion` tactic: `dyadic_interval` is the same as

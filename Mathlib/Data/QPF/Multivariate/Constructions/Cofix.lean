@@ -31,12 +31,12 @@ For `F` a QPF, we define `Cofix F α` in terms of the M-type of the polynomial f
 We define the relation `Mcongr` and take its quotient as the definition of `Cofix F α`.
 
 `Mcongr` is taken as the weakest bisimulation on M-type. See
-[avigad-carneiro-hudon2019] for more details.
+{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019] for more details.
 
 ## References
 
-* Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
@@ -77,7 +77,7 @@ def Mcongr {α : TypeVec n} (x y : q.P.M α) : Prop :=
 /-- Greatest fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, fix F is a binary functor such that
 
-```lean
+```code lean
 Cofix F a b = F a b (Cofix F a b)
 ```
 -/

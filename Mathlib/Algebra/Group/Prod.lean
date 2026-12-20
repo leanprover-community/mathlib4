@@ -323,7 +323,7 @@ namespace MonoidHom
 variable (M N) [MulOneClass M] [MulOneClass N]
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `M`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `A` -/]
 def fst : M × N →* M :=
@@ -332,7 +332,7 @@ def fst : M × N →* M :=
     map_mul' := fun _ _ => rfl }
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `N`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `B` -/]
 def snd : M × N →* N :=
@@ -416,7 +416,7 @@ theorem coe_prod (f : M →* N) (g : M →* P) : ⇑(f.prod g) = Function.prod f
   rfl
 
 @[to_additive (attr := simp) prod_apply]
-theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
+protected theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
   rfl
 
 @[to_additive (attr := simp) fst_comp_prod]
