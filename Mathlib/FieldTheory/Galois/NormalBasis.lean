@@ -19,15 +19,18 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 We prove the normal basis theorem `IsGalois.normalBasis`:
 every finite Galois extension has a basis that is an orbit under the Galois group action.
 
-The proof follows [ConradLinearChar] Keith Conrad, *Linear Independence of Characters*.
+The proof follows {cite "conrad2013"}[Conrad 2013].
 
+## References
+
+* {cite "conrad2013"}[K. Conrad, _Linear Independence of Characters_]
 -/
 
 variable (K L : Type*) [Field K] [Field L] [Algebra K L]
 
 set_option backward.isDefEq.respectTransparency false in
 open Polynomial FiniteField Module Submodule LinearMap in
--- [ConradLinearChar] Theorem 3.7.
+-- [conrad2013] Theorem 3.7.
 theorem exists_linearIndependent_algEquiv_apply_of_finite [Finite L] :
     ∃ x : L, LinearIndependent K fun σ : Gal(L/K) ↦ σ x := by
   have := Finite.of_injective _ (algebraMap K L).injective
@@ -51,14 +54,14 @@ theorem exists_linearIndependent_algEquiv_apply_of_finite [Finite L] :
   ext i
   simp_rw [Equiv.coe_trans, Function.comp_apply, finCongr_apply, Equiv.ofBijective_apply,
     AlgEquiv.coe_pow, AdjoinRoot.powerBasis, AdjoinRoot.powerBasisAux, Basis.coe_mk,
-    coe_comp, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars]
+    coe_comp, LinearEquiv.coe_toLinearMap, LinearMap.coe_restrictScalars]
   refine (LinearEquiv.eq_symm_apply _).mpr (.symm <| (liftQ_apply ..).trans ?_)
   rw [toSpanSingleton_apply, AEval'.X_pow_smul_of, End.smul_def, FunLike.coe_pow_eq_iterate]
   rfl
 
 variable [FiniteDimensional K L]
 
--- [ConradLinearChar] Theorem 3.6.
+-- [conrad2013] Theorem 3.6.
 theorem exists_linearIndependent_algEquiv_apply_of_infinite [Infinite K] :
     ∃ x : L, LinearIndependent K fun σ : Gal(L/K) ↦ σ x := by
   classical
@@ -67,7 +70,7 @@ theorem exists_linearIndependent_algEquiv_apply_of_infinite [Infinite K] :
   have e := Module.Free.chooseBasis K L
   let M : Matrix Gal(L/K) Gal(L/K) (MvPolynomial _ L) :=
     .of fun i j ↦ ∑ k, i.symm (j (e k)) • .X k
-  /- By [ConradLinearChar] Lemma 3.4, there exists `{xₖ} ⊆ L` such that `∑ₖ j(eₖ)xₖ = 1`
+  /- By [conrad2013] Lemma 3.4, there exists `{xₖ} ⊆ L` such that `∑ₖ j(eₖ)xₖ = 1`
     if `j = 1` and `∑ₖ j(eₖ)xₖ = 0` otherwise. -/
   have hq : Submodule.span L (Set.range fun k (j : Gal(L/K)) ↦ j (e k)) = ⊤ := by
     apply span_flip_eq_top_iff_linearIndependent.mpr <|

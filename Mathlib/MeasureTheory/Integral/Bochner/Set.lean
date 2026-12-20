@@ -5,11 +5,12 @@ Authors: Zhouhang Zhou, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.MetricSpace.ThickenedIndicator
+
+import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 
 /-!
 # Set integral
@@ -32,6 +33,7 @@ some set `s ∈ l`.
 ## Notation
 
 We provide the following notations for expressing the integral of a function on a set :
+
 * `∫ x in s, f x ∂μ` is `MeasureTheory.integral (μ.restrict s) f`
 * `∫ x in s, f x` is `∫ x in s, f x ∂volume`
 
@@ -277,7 +279,7 @@ theorem tendsto_setIntegral_of_monotone₀
   filter_upwards [this] with i hi
   rw [mem_closedBall_iff_norm', ← setIntegral_sdiff₀ (hsm i) hfi hsub, ← coe_nnNorm,
     NNReal.coe_le_coe, ← ENNReal.coe_le_coe]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   have hsm' : NullMeasurableSet (s i) ν := (hsm i).mono_ac (withDensity_absolutelyContinuous ..)
   rw [← withDensity_apply₀ _ (hSm.diff (hsm _)), ← hν, measure_sdiff hsub hsm']
   exacts [tsub_le_iff_tsub_le.mp hi.1,
@@ -531,21 +533,16 @@ theorem integral_indicator_one ⦃s : Set X⦄ (hs : MeasurableSet s) :
   (integral_indicator_const 1 hs).trans ((smul_eq_mul ..).trans (mul_one _))
 
 theorem setIntegral_indicatorConstLp [CompleteSpace E]
-    {p : ℝ≥0∞} (hs : MeasurableSet s) (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (e : E) :
-    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = μ.real (t ∩ s) • e :=
-  calc
-    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = ∫ x in s, t.indicator (fun _ => e) x ∂μ := by
-      rw [setIntegral_congr_ae hs (indicatorConstLp_coeFn.mono fun x hx _ => hx)]
-    _ = (μ.real (t ∩ s)) • e := by rw [integral_indicator_const _ ht, measureReal_restrict_apply ht]
+    {p : ℝ≥0∞} (ht : NullMeasurableSet t μ) (hμt : μ t ≠ ∞) (e : E) :
+    ∫ x in s, indicatorConstLp p ht hμt e x ∂μ = μ.real (t ∩ s) • e := by
+  have ht' : NullMeasurableSet t (μ.restrict s) := ht.mono Measure.restrict_le_self
+  rw [integral_congr_ae (ae_restrict_of_ae indicatorConstLp_coeFn), integral_indicator₀ ht',
+    setIntegral_const, measureReal_restrict_apply₀ ht']
 
 theorem integral_indicatorConstLp [CompleteSpace E]
-    {p : ℝ≥0∞} (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (e : E) :
-    ∫ x, indicatorConstLp p ht hμt e x ∂μ = μ.real t • e :=
-  calc
-    ∫ x, indicatorConstLp p ht hμt e x ∂μ = ∫ x in univ, indicatorConstLp p ht hμt e x ∂μ := by
-      rw [setIntegral_univ]
-    _ = μ.real (t ∩ univ) • e := setIntegral_indicatorConstLp MeasurableSet.univ ht hμt e
-    _ = μ.real t • e := by rw [inter_univ]
+    {p : ℝ≥0∞} (ht : NullMeasurableSet t μ) (hμt : μ t ≠ ∞) (e : E) :
+    ∫ x, indicatorConstLp p ht hμt e x ∂μ = μ.real t • e := by
+  rw [← setIntegral_univ, setIntegral_indicatorConstLp, inter_univ]
 
 theorem setIntegral_map {Y} [MeasurableSpace Y] {g : X → Y} {f : Y → E} {s : Set Y}
     (hs : MeasurableSet s) (hf : AEStronglyMeasurable f (Measure.map g μ)) (hg : AEMeasurable g μ) :
@@ -637,7 +634,7 @@ theorem setIntegral_gt_gt {R : ℝ} {f : X → ℝ} (hR : 0 ≤ R)
     μ.real {x | ↑R < f x} * R < ∫ x in {x | ↑R < f x}, f x ∂μ := by
   have : IntegrableOn (fun _ => R) {x | ↑R < f x} μ := by
     refine ⟨aestronglyMeasurable_const, lt_of_le_of_lt ?_ hfint.2⟩
-    refine setLIntegral_mono_ae hfint.1.enorm <| ae_of_all _ fun x hx => ?_
+    refine setLIntegral_mono_ae hfint.1.eNorm <| ae_of_all _ fun x hx => ?_
     simp only [ENNReal.coe_le_coe, Real.nnNorm_of_nonneg hR, eNorm_eq_nnNorm,
       Real.nnNorm_of_nonneg (hR.trans <| le_of_lt hx)]
     exact le_of_lt hx

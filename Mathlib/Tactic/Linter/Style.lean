@@ -5,8 +5,7 @@ Authors: Michael Rothgang
 -/
 module
 
-public meta import Batteries.Tactic.Lint.Basic
-public meta import Batteries.Util.ExtendedBinder
+public meta import Batteries.Linter.Basic
 public meta import Lean.Elab.Command
 public meta import Lean.Parser.Module
 -- Import this linter explicitly to ensure that
@@ -17,23 +16,25 @@ public import Mathlib.Tactic.DeclarationNames
 meta import Lean.Parser.Command
 
 /-!
-## Style linters
+# Style linters
 
 This file contain linters about stylistic aspects: these are only about coding style,
 but do not affect correctness nor global coherence of mathlib.
 
 This file defines the following linters:
-- the `setOption` linter checks for the presence of `set_option` commands activating
+
+* the `setOption` linter checks for the presence of `set_option` commands activating
   options disallowed in mathlib: these are meant to be temporary, and not for polished code.
   It also checks for `maxHeartbeats` options being present which are not scoped to single commands.
-- the `missingEnd` linter checks for sections or namespaces which are not closed by the end
+* the `missingEnd` linter checks for sections or namespaces which are not closed by the end
   of the file: enforcing this invariant makes minimising files or moving code between files easier
-- the `longFile` linter checks for files which have more than 1500 lines
-- the `longLine` linter checks for lines which have more than 100 characters
-- the `openClassical` linter checks for `open (scoped) Classical` statements which are not
+* the `inSection` linter checks for commands scoped with `... in section`
+* the `longFile` linter checks for files which have more than 1500 lines
+* the `longLine` linter checks for lines which have more than 100 characters
+* the `openClassical` linter checks for `open (scoped) Classical` statements which are not
   scoped to a single declaration
-- the `show` linter checks for `show`s that change the goal and should be replaced by `change`
-- the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
+* the `show` linter checks for `show`s that change the goal and should be replaced by `change`
+* the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
   by containing a double underscore. The `defsWithUnderscore` environment linter checks for
   definitions whose name contains an underscore: that is also very likely to be a violation of
   mathlib's naming convention.
@@ -121,8 +122,41 @@ initialize addLinter setOptionLinter
 
 end Style.setOption
 
+/-- The `inSection` linter warns on any command followed by `in section`.
+Put the `section` command first, followed by the command that should apply inside it.
+The `... in section` form closes the new section immediately and leaves the generated outer
+scope open instead; it also fails when the section has a name. -/
+public register_option linter.style.inSection : Bool := {
+  defValue := false
+  descr := "enable the linter against commands scoped with `in section`"
+}
+
+private partial def lintInSection (stx : Syntax) (first? : Option Syntax := none) :
+    CommandElabM Unit := do
+  if stx.isOfKind ``Parser.Command.in then
+    let head := stx[0]
+    let first? := first? <|> some head
+    if head.isOfKind ``Parser.Command.set_option then
+      withSetOptionIn (fun body ↦ lintInSection body first?) stx
+    else
+      lintInSection stx[2] first?
+  else if stx.isOfKind ``Parser.Command.section &&
+      getLinterValue linter.style.inSection (← getLinterOptions) then
+    if let some head := first? then
+      Linter.logLint linter.style.inSection head
+        "Please put `section` before the command, rather than using `... in section`."
+
+/-- Warn on commands applied to a section header using `in`, including nested command wrappers.
+Only command prefixes are traversed, so quotations and declaration bodies are ignored. -/
+def inSectionLinter : Linter where run stx := do
+  if (← MonadState.get).messages.hasErrors then
+    return
+  lintInSection stx
+
+initialize addLinter inSectionLinter
+
 /-!
-# The "missing end" linter
+## The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -168,9 +202,8 @@ initialize addModuleLinter missingEndLinter
 
 end Style.missingEnd
 
-
 /-!
-### The "longFile" linter
+## The "longFile" linter
 
 The "longFile" linter emits a warning on files which are longer than a certain number of lines
 (1500 by default).
@@ -255,7 +288,7 @@ initialize addLinter longFileLinter
 
 end Style.longFile
 
-/-! ### The "longLine linter" -/
+/-! ## The "longLine linter" -/
 
 /-- The "longLine" linter emits a warning on lines longer than
 `linter.style.longLine.maxLineLength` (which defaults to 100) characters.
@@ -359,6 +392,7 @@ initialize addLinter doubleUnderscore
 
 /-- Check `name` is a `Name` containing an underscore that should be linted against
 by the `defsWithUnderscore` linter. Namely, we do not lint
+
 * names ending in an underscore, or in a namespace ending with an underscore,
 * names containing guillemets `«»` (these tend to be `term<something>` declarations,
   i.e. internal names for notation, not user-facing commands),
@@ -367,7 +401,9 @@ by the `defsWithUnderscore` linter. Namely, we do not lint
   (these are probably custom simps projections, i.e. affect how `simps` names its auto-generated
   lemmas: we usually prefer a generated name `coe_support` over `coeSupport`, which requires a
   projection named `coe_support`)
-* names that end in `_<number>` or in `_mathlib` (these tend to be autogenerated instance names),
+* names that end in `_<number>`, and names with any component ending in `_mathlib`
+  (an instance name generated by `mkInstanceNameOfType` carries the `_mathlib` project
+  suffix, and so do the auxiliary definitions below it),
 * library notes.
 -/
 public def isBadNameWithUnderscore (name : Name) : Bool := Id.run do
@@ -379,16 +415,17 @@ public def isBadNameWithUnderscore (name : Name) : Bool := Id.run do
       (`LibraryNote).isPrefixOf declName ||
       (`Mathlib.Tactic).isPrefixOf declName || (`Parser).isPrefixOf declName ||
       declName.components.any (· == `Simps) ||
-      last.endsWith "_1" || last.endsWith "_2" || last.endsWith "_mathlib" ||
+      last.endsWith "_1" || last.endsWith "_2" ||
+      declName.components.any (·.toString.endsWith "_mathlib") ||
       declName.components.any (·.toString.endsWith '_') then
     return false
   if declName.toString.contains "_" then return true
   else return false
 
-open Batteries.Tactic.Lint in
+open Batteries.Linter in
 /-- Linter that checks for definitions whose name contains an underscore:
 such names violate the naming convention. -/
-@[env_linter] public def defsWithUnderscore : Batteries.Tactic.Lint.Linter where
+@[env_linter] public def defsWithUnderscore : Batteries.Linter where
   noErrorsFound := "no definitions with an underscore in their name found."
   errorsFound := "FOUND definitions with an underscore in their name."
   test declName := do
@@ -407,7 +444,7 @@ such names violate the naming convention. -/
 
 end Style.nameCheck
 
-/-! ### The "openClassical" linter -/
+/-! ## The "openClassical" linter -/
 
 /-- The "openClassical" linter emits a warning on `open Classical` statements which are not
 scoped to a single declaration. A non-scoped `open Classical` can hide that some theorem statements
@@ -420,7 +457,8 @@ public register_option linter.style.openClassical : Bool := {
 
 namespace Style.openClassical
 
-/-- If `stx` is syntax describing an `open` command, `extractOpenNames stx`
+/--
+If `stx` is syntax describing an `open` command, `extractOpenNames stx`
 returns an array of the syntax corresponding to the opened names,
 omitting any renamed or hidden items.
 
@@ -457,7 +495,7 @@ initialize addLinter openClassicalLinter
 
 end Style.openClassical
 
-/-! ### The "show" linter -/
+/-! ## The "show" linter -/
 
 /--
 The "show" linter emits a warning if the `show` tactic changed the goal. `show` should only be used
@@ -494,65 +532,5 @@ def elabShow (newType : Term) : TacticM Unit := do
 elab (name := «show») (priority := high) "show " newType:term : tactic => elabShow newType
 
 end Style
-
-/-!
-### The extended binder linter
-
-In mathlib we prefer writing the basic `∀`/`∃` binders over `∀ᵉ`/`∃ᵉ`. This is because the latter
-was used quite infrequently, so the cost of needing to learn this notation was greater
-than the benefit.
--/
-
-/--
-The `extendedBinder` linter flags uses of the `∀ᵉ`/`∃ᵉ` notation for combining universal and
-existential binders. Mathlib prefers basic `∀`/`∃` notation.
--/
-public register_option linter.style.extendedBinder : Bool := {
-  defValue := false
-  descr := "enable the `extendedBinder` linter"
-}
-
-namespace Style.extendedBinder
-open Batteries ExtendedBinder
-
-/--
-`lintExtendedBinder` runs the `extendedBinder` linter on the given syntax. -/
-partial def lintExtendedBinder (stx : Syntax) : CommandElabM Unit := do
-  if let .node _ kind args := stx then
-    args.forM lintExtendedBinder
-    match kind with
-    | ``Batteries.ExtendedBinder.«term∃ᵉ_,_» => go "∃"
-    | ``Batteries.ExtendedBinder.«term∀ᵉ_,_» => go "∀"
-    | _ => pure ()
-where
-  go (symbol : String) : CommandElabM Unit := do
-    if stx[1].isAntiquot then return -- `∃ᵉ` can be used to define other notation, like `{_ | _}`.
-    let binders := match stx[1] with
-      | `(extBinders| $[($binders)]*) => binders.toList
-      | `(extBinder| $b) => [b]
-    let source := (← getFileMap).source
-    let suggestion := String.intercalate ", " <| binders.map fun b ↦
-      match b.raw.getRange? with
-      | none => s!"{symbol} {b.raw.reprint}"
-      | some { start, stop } => s!"{symbol} {start.extract source stop}"
-    if let some start := stx[0].getPos? then
-      if let some stop := stx[2].getPos? then
-        let ref := .ofRange { start, stop }
-        let sugg ← Command.liftCoreM <| Hint.mkSuggestionsMessage
-          #[{ toTryThisSuggestion := suggestion, diffGranularity := .char }] ref none false
-        logWarningAt ref m!"Try this:{sugg}\n\n\
-          The basic `{symbol}` syntax is preferred over `{symbol}ᵉ`."
-
-@[inherit_doc linter.style.extendedBinder]
-def extendedBinderLinter : Linter where run := withSetOptionIn fun stx ↦ do
-  unless getLinterValue linter.style.extendedBinder (← getLinterOptions) do
-    return
-  if (← MonadState.get).messages.hasErrors then
-    return
-  lintExtendedBinder stx
-
-initialize addLinter extendedBinderLinter
-
-end Style.extendedBinder
 
 end Mathlib.Linter

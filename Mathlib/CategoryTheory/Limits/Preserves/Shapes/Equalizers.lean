@@ -6,7 +6,6 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.SplitCoequalizer
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 
 /-!
@@ -20,7 +19,6 @@ the limit of the parallel pair `f,g`, as well as the dual result.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

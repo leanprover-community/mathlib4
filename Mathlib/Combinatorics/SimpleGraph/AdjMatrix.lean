@@ -24,23 +24,17 @@ properties to computational properties of the matrix.
   (1) every entry of `A` is `0` or `1`,
   (2) `A` is symmetric,
   (3) every diagonal entry of `A` is `0`.
-
 * `Matrix.IsAdjMatrix.toGraph`: for `A : Matrix V V α` and `h : A.IsAdjMatrix`,
   `h.toGraph` is the simple graph induced by `A`.
-
 * `Matrix.compl`: for `A : Matrix V V α`, `A.compl` is supposed to be
   the adjacency matrix of the complement graph of the graph induced by `A`.
-
 * `SimpleGraph.adjMatrix`: the adjacency matrix of a `SimpleGraph`.
-
 * `SimpleGraph.adjMatrix_pow_apply_eq_card_walk`: each entry of the `n`th power of
   a graph's adjacency matrix counts the number of length-`n` walks between the corresponding
   pair of vertices.
-
 -/
 
 @[expose] public section
-
 
 open Matrix
 
@@ -366,12 +360,12 @@ theorem adjMatrix_vecMul_apply [NonAssocSemiring α] (v : V) (vec : V → α) :
   rw [← transpose_apply (adjMatrix α G) x v, transpose_adjMatrix]
 
 @[simp]
-theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V W α) (v : V) (w : W) :
     (G.adjMatrix α * M) v w = ∑ u ∈ G.neighborFinset v, M u w := by
   simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter]
 
 @[simp]
-theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix W V α) (v : W) (w : V) :
     (M * G.adjMatrix α) v w = ∑ u ∈ G.neighborFinset w, M v u := by
   simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter, adj_comm]
 

@@ -5,9 +5,7 @@ Authors: Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Directed
-public import Mathlib.Order.GaloisConnection.Defs
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.SetNotation
@@ -24,7 +22,7 @@ For the cofinality of a set as a cardinal, see `Mathlib/SetTheory/Cardinal/Cofin
 
 ## TODO
 
-- Deprecate `Order.Cofinal` in favor of this predicate.
+* Deprecate `Order.Cofinal` in favor of this predicate.
 -/
 
 public section
@@ -81,7 +79,7 @@ theorem IsCofinal.image {f : α → β} {s : Set α} (hs : IsCofinal s)
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 theorem IsCofinal.trans {s : Set α} {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image (Subtype.mono_coe _) (by simpa)
+  ht.image (Subtype.val_monotone _) (by simpa)
 
 theorem GaloisConnection.isCofinal_range {f : β → α} {g : α → β} (h : GaloisConnection f g) :
     IsCofinal (range g) :=
@@ -196,7 +194,7 @@ alias ⟨_, IsCofinal.not_bddAbove⟩ := not_bddAbove_iff_isCofinal
 
 theorem IsCofinal.noMaxOrder [NoMaxOrder α] {s : Set α} (hs : IsCofinal s) : NoMaxOrder s where
   exists_gt x := by
-    obtain ⟨y, hxy⟩ := exists_gt x.1
+    obtain ⟨y, hxy⟩ := exists_gt x.val
     obtain ⟨z, hz, hyz⟩ := hs y
     exact ⟨⟨z, hz⟩, hxy.trans_le hyz⟩
 
