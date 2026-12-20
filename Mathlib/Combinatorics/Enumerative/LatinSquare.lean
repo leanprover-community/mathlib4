@@ -372,7 +372,7 @@ theorem LatinRectangle.exists_isSubrect_of_card_eq_card_add_one {k n : Type*} [F
     grind
   have _ : NeZero (Fintype.card n - Fintype.card k)  := ⟨by lia⟩
   let halls := hallMatchingsOn.nonempty (B)
-    (fun s ↦ Finset.card_le_card_of_le_card_bipartiteAbove (t := s.biUnion B) (fun j x ↦ x ∈ B j)
+    (fun s ↦ Finset.double_counting_card_le_card (t := s.biUnion B) (fun j x ↦ x ∈ B j)
       (by lia) (by simp +contextual [Finset.bipartiteAbove, Bj_size]) fun x _ ↦ pre_property_H x s)
     (Finset.univ)
   set f := Classical.choice halls with hx
