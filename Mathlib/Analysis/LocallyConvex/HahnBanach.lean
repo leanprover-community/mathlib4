@@ -20,6 +20,7 @@ it to the entire space. Note that we cannot use `LocallyConvexSpace` because an
 `IsRCLikeNormedField` has no order structure.
 
 We prove
+
 * `Module.Dual.exists_continuous_extension_of_le_seminorm`: Hahn-Banach theorem for linear
   functionals dominated by a continuous seminorm on polynormable spaces over a field satisfying
   `IsRCLikeNormedField`.

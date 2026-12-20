@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in full subcategories
 
@@ -19,7 +16,6 @@ More precisely, the inclusion creates such limits.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

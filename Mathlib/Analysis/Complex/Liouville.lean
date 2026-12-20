@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 
+import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Logic.Function.Const
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Liouville's theorem

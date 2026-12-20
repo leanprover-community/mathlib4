@@ -14,7 +14,7 @@ import Mathlib.Topology.Maps.OpenQuotient
 /-!
 # Baire spaces
 
-A topological space is called a *Baire space*
+A topological space is called a _Baire space_
 if a countable intersection of dense open subsets is dense.
 Baire theorems say that all completely metrizable spaces
 and all locally compact regular spaces are Baire spaces.
@@ -33,7 +33,6 @@ We also prove that in Baire spaces, the `residual` sets are exactly those contai
 -/
 
 public section
-
 
 open scoped Topology
 open Filter Set TopologicalSpace

@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The boundary of the standard simplex
 
@@ -108,7 +105,7 @@ lemma op_boundary (n : ℕ) :
     stdSimplex.opObjEquiv_opObjEquiv_symm_apply, not_exists]
   constructor
   all_goals
-  · rintro ⟨k, hk⟩
+    rintro ⟨k, hk⟩
     exact ⟨k.rev, fun l _ ↦ hk l.rev (by aesop)⟩
 
 namespace stdSimplex
