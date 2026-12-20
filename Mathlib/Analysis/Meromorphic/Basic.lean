@@ -730,7 +730,7 @@ theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] (h : Mer
     ({z | AnalyticAt 𝕜 f z}ᶜ ∩ U).Countable := by
   apply (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
     (isDiscrete_of_codiscreteWithin _)
-  simpa using! eventually_codiscreteWithin_analyticAt f h
+  simpa using! eventually_codiscreteWithin_analyticAt h
 
 end MeromorphicOn
 
