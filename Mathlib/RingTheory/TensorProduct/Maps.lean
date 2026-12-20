@@ -348,15 +348,16 @@ def equivOfCompatibleSMul [CompatibleSMul S R A B] : A ⊗[S] B ≃ₐ[T] A ⊗[
   __ := _root_.TensorProduct.equivOfCompatibleSMul R S T A B
 
 variable [Algebra R S] [CompatibleSMul R S S A] [CompatibleSMul S R S A]
-omit [SMulCommClass R S A]
-
+omit [SMulCommClass R S A] in
 /-- If the R- and S- action on S and A satisfy `CompatibleSMul` both ways,
 then `S ⊗[R] A` is canonically isomorphic to `A`. -/
 def lidOfCompatibleSMul : S ⊗[R] A ≃ₐ[S] A :=
   (equivOfCompatibleSMul R S S S A).symm.trans (TensorProduct.lid _ _)
 
+omit [SMulCommClass R S A] in
 theorem lidOfCompatibleSMul_tmul (s a) : lidOfCompatibleSMul R S A (s ⊗ₜ[R] a) = s • a := rfl
 
+omit [SMulCommClass R S A] in
 instance {R M N : Type*} [CommSemiring R] [AddCommGroup M] [AddCommGroup N]
     [Module R M] [Module R N] [Module ℚ M] [Module ℚ N] : CompatibleSMul R ℚ M N where
   smul_tmul q m n := by
@@ -409,15 +410,12 @@ lemma comm_comp_includeRight :
 theorem adjoin_tmul_eq_top : adjoin R { t : A ⊗[R] B | ∃ a b, a ⊗ₜ[R] b = t } = ⊤ :=
   top_le_iff.mp <| (top_le_iff.mpr <| span_tmul_eq_top R A B).trans (span_le_adjoin R _)
 
-section
-
-omit [Algebra S A] [IsScalarTower R S A]
-
 #adaptation_note
 /-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/
+omit [Algebra S A] [IsScalarTower R S A] in
 attribute [-instance] leftHasSMul in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- `S`-linear version of `Algebra.TensorProduct.comm` when `A ⊗[R] S`
@@ -426,6 +424,7 @@ def commRight : S ⊗[R] A ≃ₐ[S] A ⊗[R] S :=
   AlgEquiv.ofCommutes (R := S) (A₁ := S ⊗[R] A) (A₂ := A ⊗[R] S)
     (Algebra.TensorProduct.comm R S A).toRingEquiv fun _ ↦ rfl
 
+omit [Algebra S A] [IsScalarTower R S A] in
 variable {S A} in
 @[simp]
 lemma commRight_tmul (s : S) (a : A) : commRight R S A (s ⊗ₜ a) = a ⊗ₜ s := rfl
@@ -436,13 +435,12 @@ variable {S A} in
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/
+omit [Algebra S A] [IsScalarTower R S A] in
 attribute [-instance] leftHasSMul in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 @[simp]
 lemma commRight_symm_tmul (s : S) (a : A) :
     (commRight R S A).symm (a ⊗ₜ[R] s) = s ⊗ₜ a := rfl
-
-end
 
 end
 

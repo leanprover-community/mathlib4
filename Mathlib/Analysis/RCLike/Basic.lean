@@ -1118,6 +1118,8 @@ open Filter in
 theorem _root_.Filter.Tendsto.re (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ re (f x)) l (𝓝 (re a)) := (continuous_re.tendsto _).comp hf
 
+section
+
 variable [TopologicalSpace X]
 
 theorem _root_.Continuous.re (hf : Continuous f) :
@@ -1132,7 +1134,8 @@ theorem _root_.ContinuousAt.re (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.re (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ re (f x)) s := fun x hx ↦ (hf x hx).re
 
-omit [TopologicalSpace X]
+end
+
 variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_re : LipschitzWith 1 (re (K := K)) := by
@@ -1180,6 +1183,8 @@ open Filter in
 theorem _root_.Filter.Tendsto.im (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ im (f x)) l (𝓝 (im a)) := (continuous_im.tendsto _).comp hf
 
+section
+
 variable [TopologicalSpace X]
 
 theorem _root_.Continuous.im (hf : Continuous f) :
@@ -1194,7 +1199,8 @@ theorem _root_.ContinuousAt.im (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.im (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ im (f x)) s := fun x hx ↦ (hf x hx).im
 
-omit [TopologicalSpace X]
+end
+
 variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_im : LipschitzWith 1 (im (K := K)) := by
@@ -1255,6 +1261,8 @@ open Filter in
 theorem _root_.Filter.Tendsto.conj (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ conj (f x)) l (𝓝 (conj a)) := (continuous_conj.tendsto _).comp hf
 
+section
+
 variable [TopologicalSpace X]
 
 theorem _root_.Continuous.conj (hf : Continuous f) :
@@ -1269,7 +1277,8 @@ theorem _root_.ContinuousAt.conj (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.conj (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ conj (f x)) s := fun x hx ↦ (hf x hx).conj
 
-omit [TopologicalSpace X]
+end
+
 variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_conj : LipschitzWith 1 (conj : K → K) := by
@@ -1331,6 +1340,8 @@ open Filter in
 theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : X → ℝ} (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ ((f x) : K)) l (𝓝 ((a : K))) := (continuous_ofReal.tendsto _).comp hf
 
+section
+
 variable [TopologicalSpace X] {f : X → ℝ}
 
 theorem _root_.Continuous.ofReal (hf : Continuous f) :
@@ -1345,8 +1356,9 @@ theorem _root_.ContinuousAt.ofReal (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.ofReal (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ (f x : K)) s := fun x hx ↦ (hf x hx).ofReal
 
-omit [TopologicalSpace X]
-variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
+end
+
+variable {f : X → ℝ} [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_ofReal : LipschitzWith 1 (ofReal : ℝ → K) :=
   ofRealLI.lipschitzWith

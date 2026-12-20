@@ -396,16 +396,14 @@ lemma shift_distinguished (n : ℤ) :
     | zero => exact H_neg_one
     | succ n hn => exact H_add hn H_neg_one rfl
 
-section
-
-omit hT
-
+omit hT in
 lemma shift_distinguished_iff (n : ℤ) :
     (CategoryTheory.shiftFunctor (Triangle C) n).obj T ∈ (distTriang C) ↔ T ∈ distTriang C :=
   ⟨fun hT ↦ isomorphic_distinguished _ (shift_distinguished _ hT (-n)) _
       ((shiftEquiv (Triangle C) n).unitIso.app T),
     fun hT ↦ shift_distinguished T hT n⟩
 
+omit hT in
 lemma distinguished_iff_of_isZero₃ (T : Triangle C) (h : IsZero T.obj₃) :
     T ∈ distTriang _ ↔ IsIso T.mor₁ :=
   ⟨fun hT ↦ by rwa [← isZero₃_iff_isIso₁ _ hT],
@@ -413,18 +411,18 @@ lemma distinguished_iff_of_isZero₃ (T : Triangle C) (h : IsZero T.obj₃) :
       (isoMk _ _ (Iso.refl _) (asIso T.mor₁).symm h.isoZero (by simp)
         ((isZero_zero C).eq_of_tgt _ _) (h.eq_of_src _ _))⟩
 
+omit hT in
 lemma distinguished_iff_of_isZero₁ (T : Triangle C) (h : IsZero T.obj₁) :
     T ∈ distTriang _ ↔ IsIso T.mor₂ := by
   rw [rotate_distinguished_triangle,
     distinguished_iff_of_isZero₃ _ (Functor.map_isZero (CategoryTheory.shiftFunctor C 1) h)]
   simp
 
+omit hT in
 lemma distinguished_iff_of_isZero₂ (T : Triangle C) (h : IsZero T.obj₂) :
     T ∈ distTriang _ ↔ IsIso T.mor₃ := by
   rw [rotate_distinguished_triangle, distinguished_iff_of_isZero₁ _ h]
   simp
-
-end
 
 end Triangle
 
