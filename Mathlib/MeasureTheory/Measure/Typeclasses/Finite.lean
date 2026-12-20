@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for finite measures
 
@@ -24,7 +21,7 @@ We introduce the following typeclasses for measures:
 open scoped NNReal Topology
 open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
 
-variable {α β δ ι : Type*}
+variable {α β X ι : Type*}
 
 namespace MeasureTheory
 
@@ -414,7 +411,7 @@ theorem exists_pos_measure_of_cover [Countable ι] {U : ι → Set α} (hU : ⋃
   rw [← measure_univ_eq_zero, ← hU]
   exact measure_iUnion_null fun i => nonpos_iff_eq_zero.1 (H i)
 
-theorem exists_pos_preimage_ball [PseudoMetricSpace δ] (f : α → δ) (x : δ) (hμ : μ ≠ 0) :
+theorem exists_pos_preimage_ball [PseudoMetricSpace X] (f : α → X) (x : X) (hμ : μ ≠ 0) :
     ∃ n : ℕ, 0 < μ (f ⁻¹' Metric.ball x n) :=
   exists_pos_measure_of_cover (by rw [← preimage_iUnion, Metric.iUnion_ball_nat, preimage_univ]) hμ
 
@@ -632,16 +629,35 @@ section MeasureIxx
 variable [Preorder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
   {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Icc_lt_top : μ (Icc a b) < ∞ :=
   isCompact_Icc.measure_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ico_lt_top : μ (Ico a b) < ∞ :=
   (measure_mono Ico_subset_Icc_self).trans_lt measure_Icc_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ioc_lt_top : μ (Ioc a b) < ∞ :=
   (measure_mono Ioc_subset_Icc_self).trans_lt measure_Icc_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ioo_lt_top : μ (Ioo a b) < ∞ :=
   (measure_mono Ioo_subset_Icc_self).trans_lt measure_Icc_lt_top
 
 end MeasureIxx
+
+section MeasureUIxx
+
+open scoped Interval
+
+variable [LinearOrder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
+  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+
+@[aesop (rule_sets := [finiteness]) safe apply]
+theorem measure_uIcc_lt_top : μ [[a, b]] < ∞ := measure_Icc_lt_top
+
+@[aesop (rule_sets := [finiteness]) safe apply]
+theorem measure_uIoc_lt_top : μ (Ι a b) < ∞ := measure_Ioc_lt_top
+
+end MeasureUIxx

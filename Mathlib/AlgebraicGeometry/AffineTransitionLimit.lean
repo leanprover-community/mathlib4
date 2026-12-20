@@ -17,7 +17,7 @@ import Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered
 # Inverse limits of schemes with affine transition maps
 
 In this file, we develop API for inverse limits of schemes with affine transition maps,
-following EGA IV 8 and https://stacks.math.columbia.edu/tag/01YT.
+following EGA IV 8 and {url}`https://stacks.math.columbia.edu/tag/01YT`.
 -/
 
 @[expose] public section
@@ -389,7 +389,7 @@ and check locally on `X`, reducing to the affine case.
 For the actual implementation, we wrap `i`, `a`, `b`, the limit cone `lim Dᵢ`, and open covers
 of `X` and `S` into a structure `ExistsHomHomCompEqCompAux` for convenience.
 
-See the injective part of (1) => (3) of https://stacks.math.columbia.edu/tag/01ZC.
+See the injective part of (1) => (3) of {url}`https://stacks.math.columbia.edu/tag/01ZC`.
 -/
 
 section LocallyOfFiniteType
@@ -963,7 +963,7 @@ section IsAffine
 include hc in
 /-- Suppose `{ Xᵢ }` is an inverse system of qcqs schemes with affine transition maps.
 If `lim Xᵢ` is quasi-affine, then some `Xᵢ` is quasi-affine. -/
-@[stacks 01Z5 "Use IsQuasiAffine.of_isAffineHom to get `D.obj j` quasi-affine for `j ≥ i` "]
+@[stacks 01Z5 "Use {name}`IsQuasiAffine.of_isAffineHom` to get `D.obj j` quasi-affine for `j ≥ i` "]
 lemma Scheme.exists_isQuasiAffine_of_isLimit [IsCofiltered I]
     [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ (i : I), CompactSpace (D.obj i)]

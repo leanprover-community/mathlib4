@@ -11,8 +11,6 @@ public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.SetNotation
 
 import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Order.Bounds.Defs
-import Mathlib.Order.GaloisConnection.Defs
 
 /-!
 # Cofinal sets
@@ -24,7 +22,7 @@ For the cofinality of a set as a cardinal, see `Mathlib/SetTheory/Cardinal/Cofin
 
 ## TODO
 
-- Deprecate `Order.Cofinal` in favor of this predicate.
+* Deprecate `Order.Cofinal` in favor of this predicate.
 -/
 
 public section

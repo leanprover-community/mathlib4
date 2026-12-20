@@ -22,6 +22,8 @@ and provide a few new definitions: `WellFounded.min`, `Function.argmin`, and an 
 
 @[expose] public section
 
+attribute [mk_iff] WellFounded
+
 theorem acc_def {α} {r : α → α → Prop} {a : α} : Acc r a ↔ ∀ b, r b a → Acc r b where
   mp h := h.rec fun _ h _ ↦ h
   mpr := .intro a
@@ -45,13 +47,31 @@ theorem acc_iff_isEmpty_descending_chain {α} {r : α → α → Prop} {x : α} 
   rw [nonempty_subtype]
   exact not_acc_iff_exists_descending_chain
 
-/-- A relation is well-founded iff it doesn't have any infinite descending chain.
+theorem Subtype.acc_iff {α} {p : α → Prop} {r : Subtype p → Subtype p → Prop} {a : Subtype p} :
+    Acc r a ↔ Acc (fun a b ↦ ∃ ha : p a, ∃ hb : p b, r ⟨a, ha⟩ ⟨b, hb⟩) a.val where
+  mp h := by induction h with | intro => exact Acc.intro _ <| by grind
+  mpr h := by
+    obtain ⟨a', ha'⟩ := a
+    simp only at h
+    induction h with | intro => exact Acc.intro _ <| by grind
 
-See `RelEmbedding.wellFounded_iff_isEmpty` for a version in terms of relation embeddings. -/
+theorem acc_iff_onFun_subtype {α} {p : α → Prop} {r : α → α → Prop} {a : α} :
+    Acc (fun a b ↦ r a b ∧ p a ∧ p b) a ↔ ∀ h : p a, Acc (Function.onFun r Subtype.val) ⟨a, h⟩ where
+  mp h ha := by induction h with | intro => exact Acc.intro _ <| by grind
+  mpr h := by
+    by_cases! ha : ¬ p a
+    · exact acc_def.mpr <| by grind
+    convert Subtype.acc_iff (p := p) (r := r.onFun Subtype.val) (a := ⟨a, ha⟩) |>.mp (h ha)
+    grind
+
+/--
+A relation is well-founded iff it doesn't have any infinite descending chain.
+
+See `RelEmbedding.wellFounded_iff_isEmpty` for a version in terms of relation embeddings.
+-/
 theorem wellFounded_iff_isEmpty_descending_chain {α} {r : α → α → Prop} :
-    WellFounded r ↔ IsEmpty { f : ℕ → α // ∀ n, r (f (n + 1)) (f n) } where
-  mp := fun ⟨h⟩ ↦ ⟨fun ⟨f, hf⟩ ↦ (acc_iff_isEmpty_descending_chain.mp (h (f 0))).false ⟨f, rfl, hf⟩⟩
-  mpr h := ⟨fun _ ↦ acc_iff_isEmpty_descending_chain.mpr ⟨fun ⟨f, hf⟩ ↦ h.false ⟨f, hf.2⟩⟩⟩
+    WellFounded r ↔ IsEmpty { f : ℕ → α // ∀ n, r (f (n + 1)) (f n) } := by
+  simp [wellFounded_iff, acc_iff_isEmpty_descending_chain, isEmpty_iff]
 
 variable {α β γ : Type*}
 
@@ -76,6 +96,15 @@ theorem onFun {α β : Sort*} {r : β → β → Prop} {f : α → β} :
 
 instance (r : β → β → Prop) (f : α → β) [H : WellFounded r] : WellFounded (r.onFun f) :=
   WellFounded.onFun H
+
+theorem subtype_iff {p : α → Prop} :
+    WellFounded (α := Subtype p) (Function.onFun r Subtype.val) ↔
+      WellFounded (fun a b ↦ r a b ∧ p a ∧ p b) := by
+  simp [wellFounded_iff, acc_iff_onFun_subtype]
+
+theorem subtype_iff' {p : α → Prop} {r : Subtype p → Subtype p → Prop} :
+    WellFounded r ↔ WellFounded (fun a b ↦ ∃ ha : p a, ∃ hb : p b, r ⟨a, ha⟩ ⟨b, hb⟩) := by
+  convert subtype_iff (p := p) (r := Relation.Map r Subtype.val Subtype.val) <;> grind
 
 theorem _root_.Function.Injective.isWellOrder (r : β → β → Prop) {f : α → β} (hf : f.Injective)
     [IsWellOrder β r] : IsWellOrder α (r.onFun f) where
@@ -114,11 +143,13 @@ theorem not_leftTotal (wf : WellFounded (Function.swap r)) [Nonempty α] :
   specialize ha b (Set.mem_univ b)
   contradiction
 
-/-- A minimal element of a nonempty set in a well-founded order.
+/--
+A minimal element of a nonempty set in a well-founded order.
 
 If you're working with a nonempty linear order, consider defining a
 `ConditionallyCompleteLinearOrderBot` instance via
-`WellFoundedLT.conditionallyCompleteLinearOrderBot` and using `Inf` instead. -/
+`WellFoundedLT.conditionallyCompleteLinearOrderBot` and using `Inf` instead.
+-/
 noncomputable def min {r : α → α → Prop} (H : WellFounded r) (s : Set α) (h : s.Nonempty) : α :=
   Classical.choose (H.has_min s h)
 
@@ -321,15 +352,18 @@ noncomputable def argmin [Nonempty α] : α :=
 theorem not_lt_argmin [Nonempty α] (a : α) : ¬f a < f (argmin f) :=
   WellFounded.not_lt_min (InvImage.wf f wellFounded_lt) _ (Set.mem_univ a)
 
-/-- Given a function `f : α → β` where `β` carries a well-founded `<`, and a non-empty subset `s`
+/--
+Given a function `f : α → β` where `β` carries a well-founded `<`, and a non-empty subset `s`
 of `α`, this is an element of `s` whose image under `f` is minimal in the sense of
 `Function.not_lt_argminOn`.
 
 See also `Set.Finite.exists_minimalFor` and related lemmas for the case when `α` or `s` is finite.
 
-TODO Consider removing this definition in favour of `exists_minimalFor_of_wellFoundedLT`. -/
+TODO Consider removing this definition in favour of `exists_minimalFor_of_wellFoundedLT`.
+-/
 @[to_dual
-/-- Given a function `f : α → β` where `β` carries a well-founded `>`, and a non-empty subset `s`
+/--
+Given a function `f : α → β` where `β` carries a well-founded `>`, and a non-empty subset `s`
 of `α`, this is an element of `s` whose image under `f` is maximal in the sense of
 `Function.not_argmaxOn_lt`.
 
@@ -381,6 +415,7 @@ section Induction
 
 /-- Let `r` be a relation on `α`, let `f : α → β` be a function, let `C : β → Prop`, and
 let `bot : α`. This induction principle shows that `C (f bot)` holds, given that
+
 * some `a` that is accessible by `r` satisfies `C (f a)`, and
 * for each `b` such that `f b ≠ f bot` and `C (f b)` holds, there is `c`
   satisfying `r c b` and `C (f c)`. -/
@@ -393,6 +428,7 @@ theorem Acc.induction_bot' {α β} {r : α → α → Prop} {a bot : α} (ha : A
 
 /-- Let `r` be a relation on `α`, let `C : α → Prop` and let `bot : α`.
 This induction principle shows that `C bot` holds, given that
+
 * some `a` that is accessible by `r` satisfies `C a`, and
 * for each `b ≠ bot` such that `C b` holds, there is `c` satisfying `r c b` and `C c`. -/
 theorem Acc.induction_bot {α} {r : α → α → Prop} {a bot : α} (ha : Acc r a) {C : α → Prop}
@@ -402,6 +438,7 @@ theorem Acc.induction_bot {α} {r : α → α → Prop} {a bot : α} (ha : Acc r
 /-- Let `r` be a well-founded relation on `α`, let `f : α → β` be a function,
 let `C : β → Prop`, and let `bot : α`.
 This induction principle shows that `C (f bot)` holds, given that
+
 * some `a` satisfies `C (f a)`, and
 * for each `b` such that `f b ≠ f bot` and `C (f b)` holds, there is `c`
   satisfying `r c b` and `C (f c)`. -/
@@ -412,6 +449,7 @@ theorem WellFounded.induction_bot' {α β} {r : α → α → Prop} (hwf : WellF
 
 /-- Let `r` be a well-founded relation on `α`, let `C : α → Prop`, and let `bot : α`.
 This induction principle shows that `C bot` holds, given that
+
 * some `a` satisfies `C a`, and
 * for each `b` that satisfies `C b`, there is `c` satisfying `r c b` and `C c`.
 
