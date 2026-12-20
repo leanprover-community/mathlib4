@@ -10,16 +10,13 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The enveloping C⋆-algebra of a Banach ⋆-algebra
 
 A _C⋆-seminorm_ on a ⋆-algebra `A` is a submultiplicative seminorm `p` with
-`p (star a * a) = p a * p a`, and the completion of `A` for `p` is a C⋆-algebra. On a Banach
-⋆-algebra every C⋆-seminorm is bounded by the norm, so there is a largest one; the associated
-C⋆-algebra is the enveloping C⋆-algebra `CStarEnvelope A`.
+`p (star a * a) = p a * p a`. On a Banach ⋆-algebra every C⋆-seminorm is bounded by the norm, so
+there is a largest one, and the completion of `A` for it is the enveloping C⋆-algebra
+`CStarEnvelope A`.
 
 ## Main definitions and results
 
@@ -45,32 +42,24 @@ that the universal property holds for C⋆-algebras in any universe.
 
 @[expose] public section
 
-open scoped NNReal
-open UniformSpace
-
-/-! ### ⋆-homomorphisms from Banach ⋆-algebras into C⋆-algebras are contractive -/
-
 namespace NonUnitalStarAlgHom
 
 variable {F A B : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedStarGroup A]
   [NormedSpace ℂ A] [CompleteSpace A] [NonUnitalCStarAlgebra B] [FunLike F A B]
   [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- A ⋆-homomorphism from a Banach ⋆-algebra into a C⋆-algebra is norm contractive. -/
+open NonUnitalIsometricContinuousFunctionalCalculus in
 theorem norm_apply_le_of_completeSpace (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
-  -- The norm of the selfadjoint element `φ (star a * a)` is attained on its quasispectrum, which
-  -- is contained in the quasispectrum of `star a * a`.
-  have key : ‖φ (star a * a)‖ ≤ ‖star a * a‖ := by
-    have hc : IsStarNormal (φ (star a * a)) :=
-      ((IsSelfAdjoint.star_mul_self a).map φ).isStarNormal
-    obtain ⟨x, hx, hx'⟩ :=
-      (NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_nnNorm_quasispectrum
-        (𝕜 := ℂ) (φ (star a * a)) hc).1
-    rw [← coe_nnNorm, ← hx', coe_nnNorm]
-    exact quasispectrum.norm_le_norm_of_mem (NonUnitalAlgHom.quasispectrum_apply_subset φ _ hx)
+  -- The norm of `φ (star a * a)` is attained on its quasispectrum, which is contained in the
+  -- quasispectrum of `star a * a`.
+  have hc : IsStarNormal (φ (star a * a)) := ((IsSelfAdjoint.star_mul_self a).map φ).isStarNormal
+  obtain ⟨x, hx, hx'⟩ := (isGreatest_norm_quasispectrum (𝕜 := ℂ) _ hc).1
   refine (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).2 ?_
-  rw [← CStarRing.norm_star_mul_self, ← map_star, ← map_mul]
-  exact key.trans ((norm_mul_le _ _).trans_eq (by rw [norm_star]))
+  calc ‖φ a‖ * ‖φ a‖ = ‖φ (star a * a)‖ := by rw [map_mul, map_star, CStarRing.norm_star_mul_self]
+    _ = ‖x‖ := hx'.symm
+    _ ≤ ‖star a * a‖ :=
+      quasispectrum.norm_le_norm_of_mem (NonUnitalAlgHom.quasispectrum_apply_subset φ _ hx)
+    _ ≤ ‖a‖ * ‖a‖ := by simpa using norm_mul_le (star a) a
 
 end NonUnitalStarAlgHom
 
@@ -123,13 +112,12 @@ theorem coe_mul (a b : α) : ((a * b : α) : Completion α) = a * b :=
   ((isDenseInducing_coe.prodMap isDenseInducing_coe).extend_eq
     ((continuous_coe α).comp continuous_mul) (a, b)).symm
 
-theorem continuous_mul' : Continuous fun p : Completion α × Completion α ↦ p.1 * p.2 := by
-  let m := (AddMonoidHom.mul : α →+ α →+ α).compr₂ toCompl
-  have : Continuous fun p : α × α ↦ m p.1 p.2 := (continuous_coe α).comp continuous_mul
-  have di : IsDenseInducing (toCompl : α → Completion α) := isDenseInducing_coe
-  exact (di.extend_Z_bilin di this :)
-
-theorem instContinuousMul : ContinuousMul (Completion α) := ⟨continuous_mul'⟩
+theorem instContinuousMul : ContinuousMul (Completion α) where
+  continuous_mul := by
+    let m := (AddMonoidHom.mul : α →+ α →+ α).compr₂ toCompl
+    have : Continuous fun p : α × α ↦ m p.1 p.2 := (continuous_coe α).comp continuous_mul
+    have di : IsDenseInducing (toCompl : α → Completion α) := isDenseInducing_coe
+    exact (di.extend_Z_bilin di this :)
 
 attribute [local instance] instContinuousMul
 
@@ -187,10 +175,8 @@ end NonUnital
 
 end UniformSpace.Completion
 
-/-! ### C⋆-seminorms -/
-
-/-- A C⋆-seminorm on a ⋆-algebra `A`: a submultiplicative seminorm satisfying the C⋆-identity
-`p (star a * a) = p a * p a`. -/
+/-- A C⋆-seminorm on a ⋆-algebra `A` is a submultiplicative seminorm `p` satisfying the
+C⋆-identity `p (star a * a) = p a * p a`. -/
 structure CStarSeminorm (A : Type*) [NonUnitalRing A] [StarRing A] [Module ℂ A]
     extends Seminorm ℂ A where
   map_mul_le' (a b : A) : toFun (a * b) ≤ toFun a * toFun b
@@ -243,8 +229,8 @@ theorem map_star (p : CStarSeminorm A) (a : A) : p (star a) = p a :=
 noncomputable instance : Zero (CStarSeminorm A) where
   zero :=
     { (0 : Seminorm ℂ A) with
-      map_mul_le' _ _ := by change (0 : ℝ) ≤ 0 * 0; simp
-      map_star_mul_self' _ := by change (0 : ℝ) = 0 * 0; simp }
+      map_mul_le' _ _ := (mul_zero 0).ge
+      map_star_mul_self' _ := (mul_zero 0).symm }
 
 @[simp]
 theorem zero_apply (a : A) : (0 : CStarSeminorm A) a = 0 :=
@@ -259,8 +245,6 @@ theorem le_def {p q : CStarSeminorm A} : p ≤ q ↔ ∀ a, p a ≤ q a :=
   Pi.le_def
 
 end Basic
-
-/-! ### The C⋆-algebra associated with a C⋆-seminorm -/
 
 section Completion
 
@@ -299,7 +283,6 @@ noncomputable instance : NonUnitalSeminormedRing (WithSeminorm p) where
   norm_mul_le := p.map_mul_le
 
 noncomputable instance : NormedSpace ℂ (WithSeminorm p) where
-  __ : Module ℂ (WithSeminorm p) := inferInstance
   norm_smul_le c x := (map_smul_eq_mul p c x).le
 
 instance : NormedStarGroup (WithSeminorm p) where
@@ -310,11 +293,9 @@ theorem norm_star_mul_self (x : WithSeminorm p) : ‖star x * x‖ = ‖x‖ * �
 
 end WithSeminorm
 
-/-- The C⋆-algebra associated with a C⋆-seminorm `p`, i.e. the completion of `A` for `p`. -/
+/-- The C⋆-algebra associated with a C⋆-seminorm `p`: the completion of `A` for `p`. -/
 def Completion (p : CStarSeminorm A) : Type _ :=
   UniformSpace.Completion (WithSeminorm p)
-
-namespace Completion
 
 open UniformSpace.Completion
 
@@ -324,66 +305,42 @@ attribute [local instance] NonUnital.instMul NonUnital.instContinuousMul
 
 variable [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A] (p : CStarSeminorm A)
 
-noncomputable instance : NonUnitalCStarAlgebra p.Completion where
-  __ : NonUnitalNormedRing (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : StarRing (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : CompleteSpace (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : CStarRing (UniformSpace.Completion (WithSeminorm p)) :=
-    NonUnital.cstarRing (WithSeminorm.norm_star_mul_self p)
-  __ : NormedSpace ℂ (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : IsScalarTower ℂ (UniformSpace.Completion (WithSeminorm p))
-    (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : SMulCommClass ℂ (UniformSpace.Completion (WithSeminorm p))
-    (UniformSpace.Completion (WithSeminorm p)) := inferInstance
-  __ : StarModule ℂ (UniformSpace.Completion (WithSeminorm p)) := inferInstance
+noncomputable instance : NonUnitalCStarAlgebra p.Completion :=
+  ({ NonUnital.cstarRing (WithSeminorm.norm_star_mul_self p) with } :
+    NonUnitalCStarAlgebra (UniformSpace.Completion (WithSeminorm p)))
 
-end Completion
-
-/-- The canonical ⋆-homomorphism from `A` into the C⋆-algebra associated with `p`. -/
-noncomputable def ι [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
-    (p : CStarSeminorm A) : A →⋆ₙₐ[ℂ] p.Completion where
+/-- The canonical ⋆-homomorphism from `A` into `p.Completion`. -/
+noncomputable def ι : A →⋆ₙₐ[ℂ] p.Completion where
   toFun a := (WithSeminorm.toWith p a : UniformSpace.Completion (WithSeminorm p))
-  map_smul' c a := UniformSpace.Completion.coe_smul c (WithSeminorm.toWith p a)
-  map_zero' := UniformSpace.Completion.coe_zero
-  map_add' a b :=
-    UniformSpace.Completion.coe_add (WithSeminorm.toWith p a) (WithSeminorm.toWith p b)
-  map_mul' a b :=
-    UniformSpace.Completion.NonUnital.coe_mul (WithSeminorm.toWith p a) (WithSeminorm.toWith p b)
-  map_star' a := UniformSpace.Completion.coe_star (WithSeminorm.toWith p a)
-
-variable [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A] (p : CStarSeminorm A)
+  map_smul' c a := coe_smul c (WithSeminorm.toWith p a)
+  map_zero' := coe_zero
+  map_add' a b := coe_add (WithSeminorm.toWith p a) (WithSeminorm.toWith p b)
+  map_mul' a b := NonUnital.coe_mul (WithSeminorm.toWith p a) (WithSeminorm.toWith p b)
+  map_star' a := coe_star (WithSeminorm.toWith p a)
 
 @[simp]
 theorem norm_ι (a : A) : ‖p.ι a‖ = p a :=
-  UniformSpace.Completion.norm_coe (WithSeminorm.toWith p a)
+  norm_coe (WithSeminorm.toWith p a)
 
 theorem denseRange_ι : DenseRange p.ι :=
-  (UniformSpace.Completion.denseRange_coe (α := WithSeminorm p)).comp
-    (WithSeminorm.toWith p).surjective.denseRange (UniformSpace.Completion.continuous_coe _)
+  denseRange_coe.comp (WithSeminorm.toWith p).surjective.denseRange (continuous_coe _)
 
 end Completion
-
-/-! ### C⋆-seminorms on Banach ⋆-algebras -/
 
 section Banach
 
 variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedStarGroup A] [NormedSpace ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A] [CompleteSpace A]
 
-/-- On a Banach ⋆-algebra, every C⋆-seminorm is bounded by the norm. -/
-theorem le_norm (p : CStarSeminorm A) (a : A) : p a ≤ ‖a‖ := by
-  rw [← p.norm_ι]
-  exact NonUnitalStarAlgHom.norm_apply_le_of_completeSpace p.ι a
+theorem le_norm (p : CStarSeminorm A) (a : A) : p a ≤ ‖a‖ :=
+  p.norm_ι a ▸ NonUnitalStarAlgHom.norm_apply_le_of_completeSpace p.ι a
 
 theorem bddAbove_range_toSeminorm :
     BddAbove (Set.range fun p : CStarSeminorm A ↦ p.toSeminorm) :=
-  ⟨normSeminorm ℂ A, Set.forall_mem_range.2 fun p ↦ Seminorm.le_def.2 fun a ↦ p.le_norm a⟩
-
-theorem iSup_apply_le (a : A) : ⨆ p : CStarSeminorm A, p a ≤ ‖a‖ :=
-  ciSup_le fun p ↦ p.le_norm a
+  ⟨normSeminorm ℂ A, Set.forall_mem_range.2 fun p ↦ Seminorm.le_def.2 p.le_norm⟩
 
 theorem le_iSup_apply (p : CStarSeminorm A) (a : A) : p a ≤ ⨆ q : CStarSeminorm A, q a :=
-  le_ciSup (f := fun q : CStarSeminorm A ↦ q a) ⟨‖a‖, Set.forall_mem_range.2 fun q ↦ q.le_norm a⟩ p
+  le_ciSup ⟨‖a‖, Set.forall_mem_range.2 fun q ↦ q.le_norm a⟩ p
 
 variable (A) in
 /-- The largest C⋆-seminorm on a Banach ⋆-algebra `A`. -/
@@ -401,22 +358,18 @@ noncomputable def universal : CStarSeminorm A where
       (⨆ p : CStarSeminorm A, p.toSeminorm) a * (⨆ p : CStarSeminorm A, p.toSeminorm) a
     simp only [Seminorm.iSup_apply bddAbove_range_toSeminorm, coe_toSeminorm]
     set U := fun x : A ↦ ⨆ q : CStarSeminorm A, q x
-    have hU (x : A) : 0 ≤ U x := (apply_nonneg (0 : CStarSeminorm A) x).trans (le_iSup_apply 0 x)
-    refine le_antisymm ?_ ?_
-    · refine ciSup_le fun p ↦ (p.map_star_mul_self a).trans_le ?_
-      exact mul_le_mul (le_iSup_apply p a) (le_iSup_apply p a) (apply_nonneg _ _) (hU a)
+    have hU (x : A) : 0 ≤ U x := Real.iSup_nonneg fun q ↦ apply_nonneg q x
+    refine le_antisymm (ciSup_le fun p ↦ ?_) ?_
+    · rw [p.map_star_mul_self]
+      exact mul_self_le_mul_self (apply_nonneg p a) (le_iSup_apply p a)
     · -- `p a = √(p (star a * a)) ≤ √(U (star a * a))` for every `p`.
-      have : U a ≤ √(U (star a * a)) := by
-        refine ciSup_le fun p ↦ ?_
-        rw [← Real.sqrt_mul_self (apply_nonneg p a), ← p.map_star_mul_self]
-        exact Real.sqrt_le_sqrt (le_iSup_apply p _)
-      calc U a * U a ≤ √(U (star a * a)) * √(U (star a * a)) :=
-            mul_le_mul this this (hU a) (Real.sqrt_nonneg _)
-        _ = U (star a * a) := Real.mul_self_sqrt (hU _)
+      rw [← sq, ← Real.le_sqrt (hU a) (hU _)]
+      refine ciSup_le fun p ↦ ?_
+      rw [← Real.sqrt_mul_self (apply_nonneg p a), ← p.map_star_mul_self]
+      exact Real.sqrt_le_sqrt (le_iSup_apply p _)
 
-theorem universal_apply (a : A) : universal A a = ⨆ p : CStarSeminorm A, p a := by
-  change (⨆ p : CStarSeminorm A, p.toSeminorm) a = _
-  simp [Seminorm.iSup_apply bddAbove_range_toSeminorm]
+theorem universal_apply (a : A) : universal A a = ⨆ p : CStarSeminorm A, p a :=
+  Seminorm.iSup_apply bddAbove_range_toSeminorm
 
 theorem le_universal (p : CStarSeminorm A) : p ≤ universal A :=
   le_def.2 fun a ↦ (universal_apply a).symm ▸ le_iSup_apply p a
@@ -433,8 +386,8 @@ end CStarSeminorm
 variable (A : Type*) [NonUnitalNormedRing A] [StarRing A] [NormedStarGroup A] [NormedSpace ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A] [CompleteSpace A]
 
-/-- The enveloping C⋆-algebra of a Banach ⋆-algebra `A`, i.e. the completion of `A` for its
-largest C⋆-seminorm. -/
+/-- The enveloping C⋆-algebra of a Banach ⋆-algebra `A`: the completion of `A` for its largest
+C⋆-seminorm. -/
 def CStarEnvelope : Type _ :=
   (CStarSeminorm.universal A).Completion
 
@@ -469,55 +422,41 @@ noncomputable def _root_.NonUnitalStarAlgHom.cstarSeminorm (φ : A →⋆ₙₐ[
   neg' a := by simp
   smul' c a := by simp [norm_smul]
   map_mul_le' a b := by simpa using norm_mul_le (φ a) (φ b)
-  map_star_mul_self' a := by
-    rw [map_mul, map_star, CStarRing.norm_star_mul_self]
+  map_star_mul_self' a := by rw [map_mul, map_star, CStarRing.norm_star_mul_self]
 
 theorem norm_apply_le (φ : A →⋆ₙₐ[ℂ] B) (a : A) : ‖φ a‖ ≤ CStarSeminorm.universal A a :=
   CStarSeminorm.le_def.1 (CStarSeminorm.le_universal φ.cstarSeminorm) a
 
-open UniformSpace.Completion in
 theorem uniformContinuous_lift (φ : A →⋆ₙₐ[ℂ] B) :
     UniformContinuous fun x : CStarSeminorm.WithSeminorm (CStarSeminorm.universal A) ↦
       φ ((CStarSeminorm.WithSeminorm.toWith _).symm x) := by
-  refine LipschitzWith.uniformContinuous (K := 1) <| LipschitzWith.of_dist_le_mul fun x y ↦ ?_
-  rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← map_sub, NNReal.coe_one, one_mul]
+  refine (LipschitzWith.mk_one fun x y ↦ ?_).uniformContinuous
+  rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← map_sub]
   exact norm_apply_le φ _
 
 /-- Auxiliary definition for `CStarEnvelope.lift`. -/
 noncomputable def liftFun (φ : A →⋆ₙₐ[ℂ] B) : CStarEnvelope A → B :=
   UniformSpace.Completion.extension fun x ↦ φ ((CStarSeminorm.WithSeminorm.toWith _).symm x)
 
+@[fun_prop]
 theorem continuous_liftFun (φ : A →⋆ₙₐ[ℂ] B) : Continuous (liftFun φ) :=
   UniformSpace.Completion.continuous_extension
 
 theorem liftFun_ι (φ : A →⋆ₙₐ[ℂ] B) (a : A) : liftFun φ (ι a) = φ a :=
-  (UniformSpace.Completion.extension_coe (uniformContinuous_lift φ) _).trans
-    (congrArg φ ((CStarSeminorm.WithSeminorm.toWith _).symm_apply_apply a))
+  UniformSpace.Completion.extension_coe (uniformContinuous_lift φ) _
 
 /-- The extension of a ⋆-homomorphism into a C⋆-algebra to the enveloping C⋆-algebra. -/
 noncomputable def lift (φ : A →⋆ₙₐ[ℂ] B) : CStarEnvelope A →⋆ₙₐ[ℂ] B where
   toFun := liftFun φ
-  map_smul' c x := denseRange_ι.induction_on x
-      (isClosed_eq ((continuous_liftFun φ).comp (continuous_const_smul c))
-        ((continuous_liftFun φ).const_smul c)) fun a ↦ by
-    rw [← map_smul, liftFun_ι, liftFun_ι, map_smul]
-    rfl
-  map_zero' := by
-    rw [← map_zero (ι : A →⋆ₙₐ[ℂ] CStarEnvelope A), liftFun_ι, map_zero]
-  map_add' x y := denseRange_ι.induction_on₂
-      (isClosed_eq ((continuous_liftFun φ).comp continuous_add)
-        (((continuous_liftFun φ).comp continuous_fst).add
-          ((continuous_liftFun φ).comp continuous_snd)))
-      (fun a b ↦ by rw [← map_add, liftFun_ι, liftFun_ι, liftFun_ι, map_add]) x y
-  map_mul' x y := denseRange_ι.induction_on₂
-      (isClosed_eq ((continuous_liftFun φ).comp continuous_mul)
-        (((continuous_liftFun φ).comp continuous_fst).mul
-          ((continuous_liftFun φ).comp continuous_snd)))
-      (fun a b ↦ by rw [← map_mul, liftFun_ι, liftFun_ι, liftFun_ι, map_mul]) x y
-  map_star' x := denseRange_ι.induction_on x
-      (isClosed_eq ((continuous_liftFun φ).comp continuous_star)
-        (continuous_liftFun φ).star) fun a ↦ by
-    rw [← map_star, liftFun_ι, liftFun_ι, map_star]
+  map_smul' c x := denseRange_ι.induction_on x (isClosed_eq (by fun_prop) (by fun_prop))
+    fun a ↦ by rw [← map_smul, liftFun_ι, liftFun_ι, map_smul, MonoidHom.id_apply]
+  map_zero' := by simpa using liftFun_ι φ 0
+  map_add' x y := denseRange_ι.induction_on₂ (isClosed_eq (by fun_prop) (by fun_prop))
+    (fun a b ↦ by rw [← map_add, liftFun_ι, liftFun_ι, liftFun_ι, map_add]) x y
+  map_mul' x y := denseRange_ι.induction_on₂ (isClosed_eq (by fun_prop) (by fun_prop))
+    (fun a b ↦ by rw [← map_mul, liftFun_ι, liftFun_ι, liftFun_ι, map_mul]) x y
+  map_star' x := denseRange_ι.induction_on x (isClosed_eq (by fun_prop) (by fun_prop))
+    fun a ↦ by rw [← map_star, liftFun_ι, liftFun_ι, map_star]
 
 @[simp]
 theorem lift_ι (φ : A →⋆ₙₐ[ℂ] B) (a : A) : lift φ (ι a) = φ a :=
