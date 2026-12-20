@@ -155,6 +155,28 @@ theorem MapsTo.iterate {f : α → α} {s : Set α} (h : MapsTo f s s) : ∀ n, 
   | 0 => fun _ => id
   | n + 1 => h.comp (MapsTo.iterate h n)
 
+@[simp]
+theorem MapsTo.restrict_comp_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) :
+    hg.restrict g t p ∘ hf.restrict f s t = (hg.comp hf).restrict (g ∘ f) s p := rfl
+
+@[simp]
+theorem MapsTo.restrict_comp_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) : hg.restrict g t s ∘ hf.restrict f s t = id := by
+  ext v
+  simp [hfg.left v.property]
+
+theorem MapsTo.restrict_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) (v : s) :
+    hg.restrict g t p (hf.restrict f s t v) = (hg.comp hf).restrict (g ∘ f) s p v := by
+  rw [← (hg.restrict g t p).comp_apply]
+  rfl
+
+@[simp]
+theorem MapsTo.restrict_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) (v : s) :
+    hg.restrict g t s (hf.restrict f s t v) = v := by
+  rw [← (hg.restrict g t s).comp_apply, hf.restrict_comp_restrict_of_invOn hg hfg]
+  rfl
+
 theorem MapsTo.iterate_restrict {f : α → α} {s : Set α} (h : MapsTo f s s) (n : ℕ) :
     (h.restrict f s s)^[n] = (h.iterate n).restrict _ _ _ := by
   ext
