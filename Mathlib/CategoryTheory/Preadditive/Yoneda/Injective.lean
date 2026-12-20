@@ -5,8 +5,9 @@ Authors: Markus Himmel, Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
+
 import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
@@ -17,7 +18,6 @@ An object is injective iff the preadditive yoneda functor on it preserves epimor
 -/
 
 public section
-
 
 universe v u
 

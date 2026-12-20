@@ -5,8 +5,9 @@ Authors: Mario Carneiro, Yaël Dillies, Patrick Stevens
 -/
 module
 
-public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Data.Nat.Cast.Basic
+
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
@@ -20,7 +21,6 @@ This file concerns the canonical homomorphism `ℕ → F`, where `F` is a field.
 -/
 
 public section
-
 
 namespace Nat
 

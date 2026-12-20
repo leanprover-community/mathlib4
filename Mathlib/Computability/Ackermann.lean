@@ -6,8 +6,9 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.Computability.PartrecCode
-import Mathlib.Tactic.Ring
+
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Ackermann function
@@ -17,10 +18,10 @@ definition, we show that this isn't a primitive recursive function.
 
 ## Main results
 
-- `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
+* `exists_lt_ack_of_nat_primrec`: any primitive recursive function is pointwise bounded above by
   `ack m` for some `m`.
-- `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
-- `computable₂_ack`: the two-argument Ackermann function is computable.
+* `not_primrec₂_ack`: the two-argument Ackermann function is not primitive recursive.
+* `computable₂_ack`: the two-argument Ackermann function is computable.
 
 ## Proof approach
 
@@ -34,14 +35,14 @@ differs from their approach of using multivariate functions.
 The important bounds we show during the main inductive proof (`exists_lt_ack_of_nat_primrec`)
 are the following. Assuming `∀ n, f n < ack a n` and `∀ n, g n < ack b n`, we have:
 
-- `∀ n, pair (f n) (g n) < ack (max a b + 3) n`.
-- `∀ n, g (f n) < ack (max a b + 2) n`.
-- `∀ n, Nat.rec (f n.unpair.1) (fun (y IH : ℕ) => g (pair n.unpair.1 (pair y IH)))
+* `∀ n, pair (f n) (g n) < ack (max a b + 3) n`.
+* `∀ n, g (f n) < ack (max a b + 2) n`.
+* `∀ n, Nat.rec (f n.unpair.1) (fun (y IH : ℕ) => g (pair n.unpair.1 (pair y IH)))
   n.unpair.2 < ack (max a b + 9) n`.
 
 The last one is evidently the hardest. Using `unpair_add_le`, we reduce it to the more manageable
 
-- `∀ m n, rec (f m) (fun (y IH : ℕ) => g (pair m (pair y IH))) n <
+* `∀ m n, rec (f m) (fun (y IH : ℕ) => g (pair m (pair y IH))) n <
   ack (max a b + 9) (m + n)`.
 
 We then prove this by induction on `n`. Our proof crucially depends on `ack_pair_lt`, which is
@@ -51,14 +52,13 @@ which bump up our constant to `9`.
 
 @[expose] public section
 
-
 open Nat
 
 /-- The two-argument Ackermann function, defined so that
 
-- `ack 0 n = n + 1`
-- `ack (m + 1) 0 = ack m 1`
-- `ack (m + 1) (n + 1) = ack m (ack (m + 1) n)`.
+* `ack 0 n = n + 1`
+* `ack (m + 1) 0 = ack m 1`
+* `ack (m + 1) (n + 1) = ack m (ack (m + 1) n)`.
 
 This is of interest as both a fast-growing function, and as an example of a recursive function that
 isn't primitive recursive. -/
@@ -227,13 +227,13 @@ theorem ack_succ_right_le_ack_succ_left (m n : ℕ) : ack m (n + 1) ≤ ack (m +
     lia
 
 -- All the inequalities from this point onwards are specific to the main proof.
-private theorem sq_le_two_pow_add_one_minus_three (n : ℕ) : n ^ 2 ≤ 2 ^ (n + 1) - 3 := by
+private theorem sq_le_two_pow_add_one_sub_three (n : ℕ) : n ^ 2 ≤ 2 ^ (n + 1) - 3 := by
   induction n with
   | zero => simp
   | succ k => cases k <;> lia
 
 theorem ack_add_one_sq_lt_ack_add_three : ∀ m n, (ack m n + 1) ^ 2 ≤ ack (m + 3) n
-  | 0, n => by simpa using sq_le_two_pow_add_one_minus_three (n + 2)
+  | 0, n => by simpa using sq_le_two_pow_add_one_sub_three (n + 2)
   | m + 1, 0 => by
     rw [ack_succ_zero, ack_succ_zero]
     apply ack_add_one_sq_lt_ack_add_three
@@ -310,7 +310,7 @@ theorem exists_lt_ack_of_nat_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
         -- If m is the maximum, we get a very weak inequality.
         rcases lt_or_ge _ m with h₁ | h₁
         · rw [max_eq_left h₁.le]
-          gcongr <;> omega
+          gcongr <;> lia
         rw [max_eq_right h₁]
         -- We get rid of the second `pair`.
         apply (ack_pair_lt _ _ _).le.trans

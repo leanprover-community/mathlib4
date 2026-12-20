@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.SmallShiftedHom
 public import Mathlib.Algebra.Homology.HomotopyCategory.KProjective
+
 import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
 
 /-!
@@ -21,7 +22,6 @@ We obtain that a morphism between `K`-projective cochain complexes is a quasi-is
 iff it is a homotopy equivalence. In particular, a morphism between chain complexes
 indexed by `ℕ` which consist of projective objects is a quasi-isomorphism iff
 it is a homotopy equivalence.
-
 -/
 
 @[expose] public section

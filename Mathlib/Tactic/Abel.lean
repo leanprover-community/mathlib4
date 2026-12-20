@@ -22,7 +22,6 @@ public meta import Lean.Meta.Sym.Arith.Module
 # The `abel` tactic
 
 Evaluate expressions in the language of additive, commutative monoids and groups.
-
 -/
 
 public section
@@ -36,8 +35,22 @@ meta section
 
 open Lean Elab Meta Tactic
 
+/-- Set this to `false` to disable warnings about the planned deprecation of the transparency
+controls for `abel`. -/
+register_option warn.abelTransparency : Bool := {
+  defValue := true
+  descr := "warn when transparency controls for 'abel' are used"
+}
+
+private def warnTransparency : TacticM Unit := do
+  if warn.abelTransparency.get (← getOptions) then
+    logWarning "The `!` variants of `abel` and the `red` configuration option for `abel_nf` will \
+be deprecated soon. If you have a genuine use case for either feature, please write in the Zulip \
+discussion: https://leanprover.zulipchat.com/#narrow/with/629213120.\n\
+To disable this warning, use `set_option warn.abelTransparency false`."
+
 /--
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -51,7 +64,13 @@ open Lean Elab Meta Tactic
 * `abel!`, `abel1!`, `abel_nf!` use default transparency to identify atoms
   and unfold local `let` variables.
 
+The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
+use case for either feature, please write in the
+[Zulip discussion](https://leanprover.zulipchat.com/#narrow/with/629213120). The warning can be
+disabled with `set_option warn.abelTransparency false`.
+
 Examples:
+
 ```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
@@ -118,6 +137,7 @@ private def normalize (cfg : AbelNF.Config) (s : IO.Ref AtomM.State) (e : Expr) 
 
 @[tactic_alt abel]
 elab (name := abel1) "abel1" tk:"!"? : tactic => withMainContext do
+  if tk.isSome then warnTransparency
   let type ← instantiateMVars (← getMainTarget)
   let target ← whnfR type
   unless target.isAppOfArity ``Eq 3 do
@@ -135,9 +155,16 @@ macro (name := abel1!) "abel1!" : tactic => `(tactic| abel1 !)
 
 open Parser.Tactic
 
+private def configSetsRed (cfg : Syntax) : Bool :=
+  (getConfigItems cfg).any fun item ↦
+    match item with
+    | `(configItem| ($option:ident := $_)) => option.getId.eraseMacroScopes == `red
+    | _ => false
+
 @[tactic_alt abel]
-elab (name := abelNF) "abel_nf" tk:"!"? cfg:optConfig loc:(location)? : tactic => do
-  let mut cfg ← elabAbelNFConfig cfg
+elab (name := abelNF) "abel_nf" tk:"!"? cfgStx:optConfig loc:(location)? : tactic => do
+  let mut cfg ← elabAbelNFConfig cfgStx
+  if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
   if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
   let loc := (loc.map expandLocation).getD (.targets #[] true)
   let s ← IO.mkRef {}
@@ -153,8 +180,9 @@ syntax (name := abelNFConv) "abel_nf" "!"? optConfig : conv
 /-- Elaborator for the `abel_nf` tactic. -/
 @[tactic abelNFConv]
 def elabAbelNFConv : Tactic := fun stx ↦ match stx with
-  | `(conv| abel_nf $[!%$tk]? $cfg:optConfig) => withMainContext do
-    let mut cfg ← elabAbelNFConfig cfg
+  | `(conv| abel_nf $[!%$tk]? $cfgStx:optConfig) => withMainContext do
+    let mut cfg ← elabAbelNFConfig cfgStx
+    if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
     if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
     Conv.applySimpResult (← normalize cfg (← IO.mkRef {}) (← instantiateMVars (← Conv.getLhs)))
   | _ => Elab.throwUnsupportedSyntax

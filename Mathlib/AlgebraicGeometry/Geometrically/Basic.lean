@@ -6,8 +6,8 @@ Authors: Timo Kraenzle, Judith Ludwig, Bryan Wang, Christian Merten,
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Properties
 
 /-!
 # Geometrically-`P` schemes over a field
@@ -22,8 +22,8 @@ morphism `Spec K ⟶ Y`, the base change `X ×[Y] Spec K` satisfies `P`.
 
 ## Main definitions and results
 
-- `AlgebraicGeometry.geometrically`: The morphism property of geometrically-`P` morphisms
-- `AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField`: `f : X ⟶ Y` is
+* `AlgebraicGeometry.geometrically`: The morphism property of geometrically-`P` morphisms
+* `AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField`: `f : X ⟶ Y` is
   geometrically-`P` if and only if for every `y : Y`, the fiber `f ⁻¹ {y}` is geometrically-`P`
   over `Spec κ(y)`.
 

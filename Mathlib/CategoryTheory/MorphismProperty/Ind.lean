@@ -5,11 +5,12 @@ Authors: Christian Merten
 -/
 module
 
-import Mathlib.CategoryTheory.Comma.LocallySmall
-import Mathlib.CategoryTheory.Limits.Preserves.Over
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
+
+import Mathlib.CategoryTheory.Comma.LocallySmall
+import Mathlib.CategoryTheory.Limits.Preserves.Over
 
 /-!
 # Ind and pro-properties
@@ -21,18 +22,18 @@ We show that `ind P` inherits stability properties from `P`.
 
 ## Main definitions
 
-- `CategoryTheory.MorphismProperty.ind`: `f` satisfies `ind P` if `f` is a filtered colimit of
+* `CategoryTheory.MorphismProperty.ind`: `f` satisfies `ind P` if `f` is a filtered colimit of
   morphisms in `P`.
 
-## Main results:
+## Main results
 
-- `CategoryTheory.MorphismProperty.ind_ind`: If `P` implies finitely presentable, then
+* `CategoryTheory.MorphismProperty.ind_ind`: If `P` implies finitely presentable, then
   `P.ind.ind = P.ind`.
 
-## TODOs:
+## TODO
 
-- Dualise to obtain `pro P`.
-- Show `ind P` is stable under composition if `P` spreads out (Christian).
+* Dualise to obtain `pro P`.
+* Show `ind P` is stable under composition if `P` spreads out (Christian).
 -/
 
 @[expose] public section
@@ -49,10 +50,11 @@ variable {C : Type u} [Category.{v} C] (P : MorphismProperty C)
 Let `P` be a property of morphisms. `P.ind` is satisfied for `f : X ⟶ Y`
 if there exists a family of natural maps `tᵢ : X ⟶ Yᵢ` and `sᵢ : Yᵢ ⟶ Y` indexed by `J`
 such that
-- `J` is filtered
-- `Y ≅ colim Yᵢ` via `{sᵢ}ᵢ`
-- `tᵢ` satisfies `P` for all `i`
-- `f = tᵢ ≫ sᵢ` for all `i`.
+
+* `J` is filtered
+* `Y ≅ colim Yᵢ` via `{sᵢ}ᵢ`
+* `tᵢ` satisfies `P` for all `i`
+* `f = tᵢ ≫ sᵢ` for all `i`.
 
 See `CategoryTheory.MorphismProperty.ind_iff_ind_under_mk` for an equivalent characterization
 in terms of `Y` as an object of `Under X`.
@@ -68,7 +70,6 @@ lemma exists_hom_of_isFinitelyPresentable {J : Type w} [SmallCategory J] [IsFilt
     ∃ (j : J) (q : A ⟶ D.obj j), p ≫ q = s.app j ∧ q ≫ c.ι.app j = f :=
   hp.exists_hom_of_isColimit_under hc _ s _ h
 
-set_option backward.defeqAttrib.useBackward true in
 lemma le_ind : P ≤ ind.{w} P := by
   intro X Y f hf
   refine ⟨PUnit, inferInstance, inferInstance, (Functor.const PUnit).obj Y, ?_, 𝟙 _, ?_, ?_⟩
@@ -78,8 +79,6 @@ lemma le_ind : P ≤ ind.{w} P := by
 
 variable {P}
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma ind_iff_ind_underMk {X Y : C} (f : X ⟶ Y) :
     ind.{w} P f ↔ ObjectProperty.ind.{w} P.underObj (CategoryTheory.Under.mk f) := by
   refine ⟨fun ⟨J, _, _, D, t, s, hs, hst⟩ ↦ ?_, fun ⟨J, _, _, pres, hpres⟩ ↦ ?_⟩
@@ -160,7 +159,7 @@ A property of morphisms `P` is said to pre-ind-spread if `P`-morphisms out of fi
 descend to a finite level. More precisely, let `Dᵢ` be a filtered family of objects.
 Then:
 
-- If `f : colim Dᵢ ⟶ T` satisfies `P`, there exists an index `j` and a pushout square
+* If `f : colim Dᵢ ⟶ T` satisfies `P`, there exists an index `j` and a pushout square
   ```
     Dⱼ ----f'---> T'
     |             |
@@ -168,6 +167,7 @@ Then:
     v             v
   colim Dᵢ --f--> T
   ```
+
   such that `f'` satisfies `P`.
 -/
 class PreIndSpreads (P : MorphismProperty C) : Prop where
@@ -179,7 +179,6 @@ class PreIndSpreads (P : MorphismProperty C) : Prop where
 
 alias exists_isPushout_of_isFiltered := PreIndSpreads.exists_isPushout
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If `P` ind-spreads and all under categories are finitely accessible, `ind P`
 is stable under composition if `P` is. -/

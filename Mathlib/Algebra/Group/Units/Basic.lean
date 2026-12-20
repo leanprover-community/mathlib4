@@ -8,10 +8,9 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Basic.Unique
+public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Subsingleton
-public import Mathlib.Tactic.Attr.Core
-
 
 /-!
 # Units (i.e., invertible elements) of a monoid
@@ -214,7 +213,6 @@ end CommMonoid
 /-!
 ### `IsUnit` predicate
 -/
-
 
 section IsUnit
 

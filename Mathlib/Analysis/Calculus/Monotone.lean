@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.MeasureTheory.Covering.OneDim
+
 import Mathlib.Order.Monotone.Extension
 
 /-!
@@ -32,7 +33,6 @@ behavior of `μ [x, y]`.
 -/
 
 public section
-
 
 open Set Filter Function Metric MeasureTheory MeasureTheory.Measure IsUnifLocDoublingMeasure
 

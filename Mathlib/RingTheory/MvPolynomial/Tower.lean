@@ -5,8 +5,9 @@ Authors: Yuyang Zhao
 -/
 module
 
-import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.MvPolynomial.Eval
+
+import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
 /-!
 # Algebra towers for multivariate polynomial
@@ -21,7 +22,6 @@ When you update this file, you can also try to make a corresponding update in
 -/
 
 public section
-
 
 variable (R A B : Type*) {σ : Type*}
 

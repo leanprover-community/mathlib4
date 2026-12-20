@@ -3,8 +3,13 @@ Copyright (c) 2024 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Eugster, Damiano Testa
 -/
-import Lean.Elab.Command
+module
+
+meta import Lean.Elab.Command
 import Cli.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Automatic labelling of PRs
@@ -28,6 +33,9 @@ needs to be updated here if necessary:
 files have been modified and then finds all labels which should be added based on these changes.
 These are printed for testing purposes.
 
+`lake exe autolabel --title="feat(Algebra): yada yada"` will extract the comma-separated
+list of paths from the provided PR title, and use these to filter the modified files.
+
 See `lake exe autolabel --help` for all arguments available.
 
 The script can add up to `MAX_LABELS` labels (defined below).
@@ -44,15 +52,15 @@ Currently it is set to run only one time when a PR is created.
 
 Additionally, the script does a few consistency checks:
 
-- it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
-- It makes sure all subfolders of `Mathlib/` belong to at least one label.
+* it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
+* It makes sure all subfolders of `Mathlib/` belong to at least one label.
   There is `AutoLabel.mathlibUnlabelled` to add exceptions for this test.
-
 -/
 
 open Lean System
 
 namespace AutoLabel
+open AutoLabel
 
 /-- Maximal number of labels which can be added. If more are applicable, nothing will be added. -/
 def MAX_LABELS := 1
@@ -150,6 +158,7 @@ run_cmd
 
 /--
 A `LabelData` consists of the
+
 * The `dirs` field is the array of all "root paths" such that a modification in a file contained
   in one of these paths should be labelled with `label`.
 * The `exclusions` field is the array of all "root paths" that are excluded, among the
@@ -277,7 +286,7 @@ def mathlibUnlabelled : Array FilePath := #[
     "Mathlib" / "Std" ]
 
 /-- Checks if the folder `path` lies inside the folder `dir`. -/
-def _root_.System.FilePath.isPrefixOf (dir path : FilePath) : Bool :=
+def System.FilePath.isPrefixOf (dir path : FilePath) : Bool :=
   -- use `dir / ""` to prevent partial matching of folder names
   (dir / "").normalize.toString.isPrefixOf (path / "").normalize.toString
 
@@ -387,6 +396,36 @@ inductive GithubInteraction where
 /-- use `curl` with an access token -/
 | curl (pr : Nat) (token : String)
 
+/-- returns `true` if every component of `p₁` appears in order in `p₂`. This
+function is case-insensitive and strips file extensions -/
+def System.FilePath.orderedContainedIn (p₁ p₂ : FilePath) : Bool :=
+  go (p₁.withExtension "").components (p₂.withExtension "").components
+where go : List String → List String → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | p₁@(head₁ :: tail₁), head₂ :: tail₂ =>
+    if head₁.toLower == head₂.toLower then go tail₁ tail₂ else go p₁ tail₂
+
+#guard ("C.lean" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+#guard ("B" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+#guard ("A" / "C.lean" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+#guard ("A" / "B" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+#guard ! ("B" / "A" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+
+-- most importantly, we want to ignore `.lean` extensions
+#guard ("A" / "C" : FilePath).orderedContainedIn ("A" / "B" / "C.lean")
+#guard ("C.lean" : FilePath).orderedContainedIn "C.txt"
+
+def extractFilePathsFromTitle (title : String) : Array FilePath := title.splitOn ":"
+  |>.getD 0 ""
+  |>.splitOn "(" |>.getD 1 ""
+  |>.splitOn ")" |>.getD 0 ""
+  |>.splitOn "," |>.toArray.map (⟨·.trimAscii.toString⟩)
+
+#guard extractFilePathsFromTitle "feat(Basic/Real): test PR" == #[("Basic"/"Real" : FilePath) ]
+#guard extractFilePathsFromTitle "feat(Basic/Real, Algebra/Affine): test PR"
+  == #[("Basic" / "Real" : FilePath), "Algebra" / "Affine" ]
+
 open IO in
 def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
   let mut exitCode : UInt32 := 0
@@ -403,14 +442,14 @@ def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
     let data := mathlibLabelData label
     for dir in data.dirs do
       unless ← FilePath.pathExists dir do
-        println <| AutoLabel.githubAnnotation "warning" "scripts/autolabel.lean"
+        println <| githubAnnotation "warning" "scripts/autolabel.lean"
           s!"Misformatted `{ ``AutoLabel.mathlibLabelData }`"
           s!"directory '{dir}' does not exist but is included by label '{label}'. \
           Please update `{ ``AutoLabel.mathlibLabelData }`!"
         exitCode := 2
     for dir in data.exclusions do
       unless ← FilePath.pathExists dir do
-        println <| AutoLabel.githubAnnotation "warning" "scripts/autolabel.lean"
+        println <| githubAnnotation "warning" "scripts/autolabel.lean"
           s!"Misformatted `{ ``AutoLabel.mathlibLabelData }`"
           s!"directory '{dir}' does not exist but is excluded by label '{label}'. \
           Please update `{ ``AutoLabel.mathlibLabelData }`!"
@@ -421,7 +460,7 @@ def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
   if notMatchedPaths.size > 0 then
     -- note: only emitting a warning because the workflow is only triggered on the first commit
     -- of a PR and could therefore lead to unexpected behaviour if a folder was created later.
-    println <| AutoLabel.githubAnnotation "warning" "scripts/autolabel.lean"
+    println <| githubAnnotation "warning" "scripts/autolabel.lean"
       s!"Incomplete `{ ``AutoLabel.mathlibLabelData }`"
       s!"the following paths inside `Mathlib/` are not covered \
       by any label: {notMatchedPaths} Please modify `AutoLabel.mathlibLabels` accordingly!"
@@ -431,18 +470,26 @@ def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
   let gitDiff ← IO.Process.run {
     cmd := "git",
     args := #["diff", "--name-only", "origin/master...HEAD"] }
-  let modifiedFiles : Array FilePath := (gitDiff.splitOn "\n").toArray.map (⟨·⟩)
+  let mut modifiedFiles : Array FilePath := (gitDiff.splitOn "\n").toArray
+    |>.filter (!·.isEmpty)
+    |>.map (⟨·⟩)
+  if let some title := (args.flag? "title").map (·.as! String) then
+    let paths : Array FilePath := extractFilePathsFromTitle title
+    let filtered := modifiedFiles.filter fun f => paths.any (·.orderedContainedIn f)
+    if ! filtered.isEmpty then
+      modifiedFiles := filtered
+      println <| githubAnnotation "notice" "" "" "used title to filter modified files"
 
   -- find labels covering the modified files
   let newLabels := dropDependentLabels <| getMatchingLabels modifiedFiles
-  println s!"::notice::Applicable labels: {newLabels}"
+  println <| githubAnnotation "notice" "" "" s!"Applicable labels: {newLabels}"
 
   match newLabels with
   | #[] =>
-    println s!"::warning::no labels to add"
+    println <| githubAnnotation "warning" "" "" "no labels to add"
   | newLabels =>
     if newLabels.size > MAX_LABELS then
-      println s!"::notice::not adding more than {MAX_LABELS} labels: {newLabels}"
+      println <| githubAnnotation "notice" "" "" s!"not adding more than {MAX_LABELS} labels: {newLabels}"
       return 0
     match tool with
     | .gh prNr =>
@@ -456,10 +503,10 @@ def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
         let _ ← IO.Process.run {
           cmd := "gh",
           args := #["pr", "edit", s!"{prNr}", "--add-label", ",".intercalate <| newLabels.toList.map (·.toString)] }
-        println s!"::notice::added label: {newLabels}"
+        println <| githubAnnotation "notice" "" "" s!"added label: {newLabels}"
       | t_labels_already_present  =>
-        println s!"::notice::did not add labels '{newLabels}', since {t_labels_already_present} \
-                  were already present"
+        println <| githubAnnotation "notice" "" ""
+          s!"did not add labels '{newLabels}', since {t_labels_already_present} were already present"
     | .curl prNr token =>
       -- TODO: take existing labels on the PR into account
       let _ ← IO.Process.run {
@@ -472,9 +519,9 @@ def autoLabelCli (args : Cli.Parsed) : IO UInt32 := do
           "--url", s!"https://api.github.com/repos/leanprover-community/mathlib4/issues/{prNr}/labels",
           "--data", "{\"labels\":[\"" ++ s!"{"\",\"".intercalate <| newLabels.toList.map (·.toString)}" ++ "\"]}"
           ]}
-      println s!"::notice::added label: {newLabels}"
+      println <| githubAnnotation "notice" "" "" s!"added label: {newLabels}"
     | .none =>
-      println s!"::notice::github interaction disabled, not adding labels."
+      println <| githubAnnotation "notice" "" "" "github interaction disabled, not adding labels."
   return exitCode
 
 end AutoLabel
@@ -493,16 +540,19 @@ def autolabel : Cli.Cmd := `[Cli|
     "curl" : String; "apply label(s) using `curl`. \
                       Usage: `lake exe autolabel --pr 20156 --curl <ACCESS_TOKEN>`. \
                       (currently, this implies `--force`)"
+    "title" : String; "use the provided PR title, following the mathlib convention, \
+                      to filter the modified files. Usage: \
+                      `lake exe autolabel --title \"xxx(Folder/Or/File,Another/One): yada yada\"`"
     "force";         "apply labels even if there are already labels on the PR."
 ]
 
 /-- lake exe autolabel
 
-## Exit codes:
+# Exit codes
 
-- `0`: success
-- `2`: invalid labels defined
-- `3`: labels do not cover all of `Mathlib/`
+* `0`: success
+* `2`: invalid labels defined
+* `3`: labels do not cover all of `Mathlib/`
 -/
 public def main (args : List String) : IO UInt32 :=
   autolabel.validate args

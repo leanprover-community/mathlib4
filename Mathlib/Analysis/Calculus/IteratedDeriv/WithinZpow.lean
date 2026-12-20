@@ -6,6 +6,7 @@ Authors: Chris Birkbeck
 module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 
 /-!
@@ -13,7 +14,7 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 
 In this file we prove theorems about iterated derivatives of `x ^ m`, `m : ℤ` within an open set.
 
-## Keywords
+## Tags
 
 iterated, derivative, power, open set
 -/
