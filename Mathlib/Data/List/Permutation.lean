@@ -8,11 +8,9 @@ module
 public import Mathlib.Data.List.Duplicate
 public import Mathlib.Data.Nat.Factorial.Basic
 
-import Batteries.Data.List.Perm
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.List.Count
 import Mathlib.Data.List.Induction
-import Mathlib.Data.List.InsertIdx
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Finiteness.Attr
@@ -116,7 +114,7 @@ theorem map_permutationsAux2 (t : α) (ts : List α) (ys : List α) (f : List α
 
 `(permutationsAux2 t [] [] ys id).2`, which appears on the RHS, is a list whose elements are
 produced by inserting `t` into every non-terminal position of `ys` in order. As an example:
-```lean
+```code lean
 #eval permutationsAux2 1 [] [] [2, 3, 4] id
 -- [[1, 2, 3, 4], [2, 1, 3, 4], [2, 3, 1, 4]]
 ```

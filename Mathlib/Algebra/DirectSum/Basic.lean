@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.DFinsupp.Sigma
 public import Mathlib.Data.DFinsupp.Submonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct sum
 

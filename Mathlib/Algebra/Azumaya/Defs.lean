@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Azumaya Algebras
 

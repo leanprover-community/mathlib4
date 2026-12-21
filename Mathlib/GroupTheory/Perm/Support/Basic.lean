@@ -10,8 +10,6 @@ public import Mathlib.Data.Set.Subsingleton
 
 import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-
 /-!
 # Support of a permutation: basic definitions
 
