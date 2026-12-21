@@ -785,12 +785,25 @@ theorem iSup_connectedComponent_spanningCoe :
   simp [↓ConnectedComponent.adj_spanningCoe_toSimpleGraph]
 
 variable (G) in
+theorem fromRel_reachable_adj (x y : V) :
+    (fromRel G.Reachable).Adj x y ↔
+      x ≠ y ∧ G.connectedComponentMk x = G.connectedComponentMk y := by
+  simp [reachable_comm]
+
+variable (G) in
 /-- Joining distinct reachable vertices gives the union of the complete graphs on the
 connected components of `G`. -/
 theorem fromRel_reachable_eq_iSup_connectedComponent_top :
     fromRel G.Reachable = ⨆ c : G.ConnectedComponent, (⊤ : SimpleGraph c).spanningCoe := by
   ext
-  simp [SetLike.coe, map_adj', reachable_comm]
+  simp [↓fromRel_reachable_adj, SetLike.coe, map_adj']
+
+variable (G) in
+theorem fromRel_reachable_eq_iSup_connectedComponentMk_top :
+    fromRel G.Reachable =
+      ⨆ v : V, (⊤ : SimpleGraph (G.connectedComponentMk v)).spanningCoe := by
+  have h : Surjective G.connectedComponentMk := Quot.mk_surjective
+  rw [G.fromRel_reachable_eq_iSup_connectedComponent_top, ← h.iSup_comp]
 
 variable (G) in
 /-- The vertices of a graph are partitioned among its connected components. -/
