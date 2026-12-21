@@ -343,7 +343,7 @@ theorem contDiffAt_comp_add_const_iff {k : E} :
     ContDiffAt 𝕜 n (fun y ↦ f (y + k)) x ↔ ContDiffAt 𝕜 n f (x + k) := by
   simp [← contDiffWithinAt_univ, contDiffWithinAt_comp_add_const_iff,
     univ_add (singleton_nonempty k)]
-    
+
 alias ⟨ContDiffAt.of_comp_add_const, ContDiffAt.comp_add_const⟩ := contDiffAt_comp_add_const_iff
 
 /-- Left addition by a constant preserves `C^n` regularity at a point. -/
