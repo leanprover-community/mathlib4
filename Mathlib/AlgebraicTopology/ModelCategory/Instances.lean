@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
 public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Consequences of model category axioms
 
@@ -19,7 +16,6 @@ and weak equivalences from the axioms of model categories.
 -/
 
 public section
-
 
 universe w v u
 
@@ -175,7 +171,6 @@ instance : (cofibrations C).IsMultiplicative := by
 instance : (trivialFibrations C).IsMultiplicative := by
   rw [← cofibrations_rlp]
   infer_instance
-
 
 variable (J : Type w)
 

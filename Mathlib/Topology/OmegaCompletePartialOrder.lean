@@ -8,16 +8,13 @@ module
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Topology.Order.ScottTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scott Topological Spaces
 
 A type of topological spaces whose notion
 of continuity is equivalent to continuity in ωCPOs.
 
-## Reference
+## References
 
 * https://ncatlab.org/nlab/show/Scott+topology
 -/
@@ -29,11 +26,11 @@ open Set OmegaCompletePartialOrder Topology
 universe u
 
 open Topology.IsScott in
-@[simp] lemma Topology.IsScott.ωScottContinuous_iff_continuous {α : Type*}
-    [OmegaCompletePartialOrder α] [TopologicalSpace α]
-    [Topology.IsScott α (Set.range fun c : Chain α => Set.range c)] {f : α → Prop} :
+@[simp] lemma Topology.IsScott.ωScottContinuous_iff_continuous {X : Type*}
+    [OmegaCompletePartialOrder X] [TopologicalSpace X]
+    [Topology.IsScott X (Set.range fun c : Chain X => Set.range c)] {f : X → Prop} :
     ωScottContinuous f ↔ Continuous f := by
-  rw [ωScottContinuous, scottContinuousOn_iff_continuous (fun a b hab => by
+  rw [ωScottContinuous, upperScottContinuousOn_iff_continuous (fun a b hab => by
     use Chain.pair a b hab; exact OmegaCompletePartialOrder.Chain.range_pair a b hab)]
 
 namespace Scott

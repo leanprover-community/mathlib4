@@ -23,7 +23,9 @@ there.
 * `Σₗ' i, α i`: Sigma type equipped with the lexicographic order. A type synonym of `Σ' i, α i`.
 
 ## See also
+
 Related files are:
+
 * `Data.Finset.Colex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Data.Pi.Lex`: Lexicographic order on `Πₗ i, α i`.
@@ -38,7 +40,6 @@ are.
 -/
 
 public section
-
 
 variable {ι : Type*} {α : ι → Type*}
 

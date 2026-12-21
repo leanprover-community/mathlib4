@@ -8,11 +8,6 @@ module
 public import Mathlib.Algebra.Order.Star.Pi
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
-import Mathlib.Algebra.Order.Star.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dot product of two vectors
 
@@ -32,7 +27,6 @@ matrix
 -/
 
 public section
-
 
 variable {m n p R : Type*}
 

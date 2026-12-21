@@ -16,18 +16,18 @@ by `x` is an isomorphism.
 
 For other declarations expressing a functor is representable, see also:
 
-- `CategoryTheory.Functor.RepresentableBy`:
+* `CategoryTheory.Functor.RepresentableBy`:
   Structure bundling an explicit natural isomorphism `yoneda.obj X ⟶ F`.
-- `CategoryTheory.Functor.IsRepresentable`:
+* `CategoryTheory.Functor.IsRepresentable`:
   Predicate asserting the existence of a representing object.
 
 The relations to these other notions are given as
 `CategoryTheory.Functor.IsRepresentable.iff_exists_isRepresentedBy` and
 `CategoryTheory.Functor.IsRepresentedBy.iff_exists_representableBy`.
 
-## TODOs
+## TODO
 
-- Dualize to `IsCorepresentedBy`.
+* Dualize to `IsCorepresentedBy`.
 -/
 
 @[expose] public section
