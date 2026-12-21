@@ -106,8 +106,6 @@ include h₂ in
 lemma cm4a {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y)
     [hi₁ : Cofibration i] [hi₂ : WeakEquivalence i] [hp : Fibration p] :
     HasLiftingProperty i p := by
-  --rw [cofibration_iff, h₁] at hi₁
-  --rw [weakEquivalence_iff] at hi₂
   rw [fibration_iff, h₂] at hp
   exact hp _ (mem_trivialCofibrations i)
 
