@@ -13,10 +13,10 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 /-!
 # Distributions
 
-Let `E` be a real **finite-dimensional normed space**, `Ω` an open subset of `E`,
-and `F` a real **locally convex topological vector space**.
+Let `E` be a real *finite-dimensional normed space*, `Ω` an open subset of `E`,
+and `F` a real *locally convex topological vector space*.
 
-An **`F`-valued distribution on `Ω`** is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
+An *`F`-valued distribution on `Ω`* is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
 defined on the space `𝓓(Ω, ℝ)` of real-valued test functions, and taking values in `F`.
 In particular, if `𝕜` is an `RCLike` field, `𝓓'(Ω, 𝕜)` is the usual notion of real or complex
 distribution on `Ω`.
@@ -38,6 +38,8 @@ The theory will be expanded in future PRs.
 * `Distribution.mapCLM`: any continuous linear map `A : F →L[ℝ] G` induces a continuous linear
   map `𝓓'(Ω, F) →L[ℝ] 𝓓'(Ω, G)`. On locally integrable functions, this corresponds to applying `A`
   pointwise.
+* `Distribution.smulLeftCLM`: multiplication by a `C^n` function as a continuous linear map on
+  `𝓓'^{n}(Ω, F)`. On locally integrable functions, this corresponds to pointwise multiplication.
 * `Distribution.ofFun Ω f μ n`: the distribution induced by a function `f : E → F`,
   sending a test function `φ` to `∫ x, φ x • f x ∂μ`. This is the zero map if
   `f` is not locally integrable on `Ω`.
@@ -45,6 +47,7 @@ The theory will be expanded in future PRs.
 ## Notation
 
 In the `Distributions` scope, we introduce the following notations:
+
 * `𝓓'^{n}(Ω, F)`: the space of `F`-valued distributions on the open set `Ω` with order at most
   `n : ℕ∞`.
 * `𝓓'(Ω, F)`: the space of `F`-valued distributions on the open set `Ω`, i.e `𝓓'^{⊤}(Ω, F)`.
@@ -70,10 +73,11 @@ do not hesitate to refactor to a `def` instead.
 
 The theory of vector-valued distributions is not as well-known as its scalar-valued analog. The
 definition we choose is studied in
-[L. Schwartz, *Théorie des distributions à valeurs vectorielles*][schwartz1957].
+{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_].
 
 Let us give two examples of how we plan to use this level of generality:
-* In the short term, this will allow us to define the *Fréchet derivative* of a distribution,
+
+* In the short term, this will allow us to define the _Fréchet derivative_ of a distribution,
   as a continuous linear map `𝓓'(Ω, F) →L[ℝ] 𝓓'(Ω, E →L[ℝ] F)`. Note that, even if `F = ℝ`,
   the derivative is naturally vector-valued.
 * On a longer timescale, we should aim to prove the
@@ -85,7 +89,7 @@ Let us give two examples of how we plan to use this level of generality:
 
 In the literature, it is common to define complex-valued distributions as continuous `ℂ`-linear
 forms `T : 𝓓(Ω, ℂ) →L[ℂ] ℂ`. We use `𝓓(Ω, ℝ) →L[ℝ] ℂ` instead, that is, we only ever test
-against *real-valued* test functions.
+against _real-valued_ test functions.
 
 This makes no difference mathematically, since `𝓓(Ω, ℂ)` is the complexification of `𝓓(Ω, ℝ)`,
 hence there is a topological isomorphism between `𝓓(Ω, ℝ) →L[ℝ] F` and `𝓓(Ω, ℂ) →L[ℂ] F`
@@ -106,12 +110,13 @@ This is not incompatible with the predicate approach: in fact, we think that suc
 should eventually become the primary interface for the order of a distribution. However, we believe
 that being able to talk about the space `𝓓'^{n}(Ω, F)` is also quite important, for the following
 reasons:
+
 * if `T : 𝓓'(Ω,F)` is a distribution whose order is at most `n`, it is natural to test it against
   a `C^n` test function (especially if `n = 0`). This means that we naturally want to consider its
   extension `T'` as an element of `𝓓'^{n}(Ω, F)`.
-* it is often quite easy to keep track of the regularities while *defining* an operation on
+* it is often quite easy to keep track of the regularities while _defining_ an operation on
   distributions (e. g. differentiation). On the other hand, once you have defined an operation on
-  `𝓓'^(Ω, F)`, it can be quite painful to study its relation to order *a posteriori*.
+  `𝓓'^(Ω, F)`, it can be quite painful to study its relation to order _a posteriori_.
 
 Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace topology coming from
 `𝓓'(Ω, F)`.
@@ -119,30 +124,30 @@ Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace to
 ### Choice of topology
 
 Our choice of the compact convergence topology on `𝓓'^{n}(Ω, F)` follows
-[L. Schwartz, *Théorie des distributions à valeurs vectorielles*, §2, p. 49][schwartz1957].
+{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_], §2, p. 49.
 
 Note that, since `𝓓(Ω, ℝ)` is a Montel space, the topology on `𝓓'(Ω, F)` is also that of
 bounded convergence. Hence, our definition also agrees with
-[L. Schwartz, *Théorie des distributions*, Chapitre III, §3][schwartz1950].
+{cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3.
 
 When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space
-(see [L. Schwartz, *Théorie des distributions*, Chapitre III, §2, p. 71][schwartz1950]), hence
-these two topologies have no reason to be the same. Schwartz uses compact convergence as a default
-(see [L. Schwartz, *Théorie des distributions à valeurs vectorielles*, §2, p. 50][schwartz1957]),
-which we follow here.
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §2, p. 71),
+hence these two topologies have no reason to be the same. Schwartz uses compact convergence as a
+default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_],
+§2, p. 50), which we follow here.
 
-Finally, note that a **sequence** of distributions converges in `𝓓'(Ω, F)` if and only if it
+Finally, note that a *sequence* of distributions converges in `𝓓'(Ω, F)` if and only if it
 converges pointwise
-(see [L. Schwartz, *Théorie des distributions*, Chapitre III, §3, Théorème XIII][schwartz1950]).
-Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While this
-gives the same converging sequences as the topology of bounded/compact convergence, this is no
+(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3, Théorème
+XIII). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While
+this gives the same converging sequences as the topology of bounded/compact convergence, this is no
 longer true for general filters.
 
 ## References
 
-* [L. Schwartz, *Théorie des distributions*][schwartz1950]
-* [L. Schwartz, *Théorie des distributions à valeurs vectorielles*][schwartz1957]
-* [L. Hörmander, *The Analysis of Linear Partial Differential Operators I*][hormander2003]
+* {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_]
+* {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_]
+* {cite "hormander2003"}[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_]
 -/
 
 @[expose] public section
@@ -158,10 +163,12 @@ variable
 
 -- TODO: def or abbrev?
 variable (Ω F n) in
-/-- `𝓓'^{n}(Ω, F) = Distribution Ω F n` is the space of `F`-valued distributions on `Ω` with
+/--
+`𝓓'^{n}(Ω, F) = Distribution Ω F n` is the space of `F`-valued distributions on `Ω` with
 order at most `n`.
 
-In most cases you want to use the space `𝓓'(Ω, F) = Distribution Ω F ⊤`. -/
+In most cases you want to use the space `𝓓'(Ω, F) = Distribution Ω F ⊤`.
+-/
 abbrev Distribution := 𝓓^{n}(Ω, ℝ) →L_c[ℝ] F
 
 /-- We denote `𝓓'^{n}(Ω, F)` the space of `F`-valued distributions on `Ω` with order at most
@@ -223,14 +230,16 @@ section LineDerivCLM
 -- TODO: generalize this section to `𝕜` linearity
 -- by generalizing `ContinuousLinearMap.precompCompactConvergenceCLM`
 
-/-- `lineDerivCLM 𝕜 v` is the continuous `𝕜`-linear-map sending a distribution
+/--
+`lineDerivCLM 𝕜 v` is the continuous `𝕜`-linear-map sending a distribution
 `T : 𝓓'^{k}_{K}(E, F)` to its derivative along the vector `v`, which is a
 distribution in `𝓓^{n}_{K}(E, F)`. Because differentiating increases the order, this only makes
 sense if `k + 1 ≤ n`, otherwise we define it as the zero map.
 
 The parameters `n` and `k` are implicit as they can often be inferred from context, or
 specified by a type ascription. For `n = k = ⊤`, we also provide instances of the `LineDeriv`
-notation typeclass. -/
+notation typeclass.
+-/
 noncomputable def lineDerivCLM (v : E) :
     𝓓'^{k}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
   - (TestFunction.lineDerivCLM ℝ v).precompCompactConvergenceCLM _
@@ -287,6 +296,50 @@ lemma lineDerivOpCLM_eq_lineDerivCLM {v : E} :
   rfl
 
 end LineDerivCLM
+
+section Multiplication
+
+variable (Ω F) in
+/-- Multiplication by a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`.
+Takes junk value 0 if `g` is not C^n. -/
+noncomputable def smulLeftCLM (n : ℕ∞) (g : E → ℝ) :
+    𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
+  (TestFunction.smulLeftCLM Ω ℝ n g).precompCompactConvergenceCLM _
+
+@[simp]
+theorem smulLeftCLM_apply_apply (g : E → ℝ) (T : 𝓓'^{n}(Ω, F)) (f : 𝓓^{n}(Ω, ℝ)) :
+    smulLeftCLM Ω F n g T f = T (TestFunction.smulLeftCLM Ω ℝ n g f) :=
+  rfl
+
+@[simp]
+theorem smulLeftCLM_smulLeftCLM_apply {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁)
+    (hg₂ : ContDiff ℝ n g₂) (T : 𝓓'^{n}(Ω, F)) :
+    smulLeftCLM Ω F n g₂ (smulLeftCLM Ω F n g₁ T) = smulLeftCLM Ω F n (g₁ * g₂) T := by
+  ext f
+  simp [TestFunction.smulLeftCLM_smulLeftCLM_apply hg₁ hg₂]
+
+theorem smulLeftCLM_compL_smulLeftCLM {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁)
+    (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n g₂ ∘L smulLeftCLM Ω F n g₁ = smulLeftCLM Ω F n (g₁ * g₂) := by
+  ext1 T
+  exact smulLeftCLM_smulLeftCLM_apply hg₁ hg₂ T
+
+theorem smulLeftCLM_add {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n (g₁ + g₂) = smulLeftCLM Ω F n g₁ + smulLeftCLM Ω F n g₂ := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_add hg₁ hg₂]
+
+theorem smulLeftCLM_sub {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n (g₁ - g₂) = smulLeftCLM Ω F n g₁ - smulLeftCLM Ω F n g₂ := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_sub hg₁ hg₂]
+
+theorem smulLeftCLM_neg {g : E → ℝ} (hg : ContDiff ℝ n g) :
+    smulLeftCLM Ω F n (-g) = -smulLeftCLM Ω F n g := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_neg hg]
+
+end Multiplication
 
 section ofFun
 
@@ -362,6 +415,16 @@ theorem ofFun_smul {f : E → F} {μ : Measure E} (c : ℝ) :
     refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
     simp [smul_comm c]
   · grind [zero_smul, locallyIntegrableOn_smul_iff, smul_zero]
+
+theorem smulLeftCLM_ofFun [LocallyCompactSpace E] {g : E → ℝ} (hg : ContDiff ℝ n g)
+    {f : E → F} {μ : Measure E} (hf : LocallyIntegrableOn f Ω μ) :
+    smulLeftCLM Ω F n g (ofFun Ω f μ n) = ofFun Ω (fun x ↦ g x • f x) μ n := by
+  have hgf : LocallyIntegrableOn (fun x ↦ g x • f x) Ω μ :=
+    hf.continuousOn_smul Ω.isOpen.isLocallyClosed hg.continuous.continuousOn
+  ext φ
+  rw [smulLeftCLM_apply_apply, ofFun_apply hf, ofFun_apply hgf]
+  congr with x
+  simp (disch := fun_prop) [smul_smul, mul_comm]
 
 @[simp] theorem ofFun_dirac_eq_delta (x : E) :
     ofFun Ω (1 : E → ℝ) (Measure.dirac x) n = delta x := by
