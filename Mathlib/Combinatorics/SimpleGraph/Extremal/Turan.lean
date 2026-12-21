@@ -39,7 +39,7 @@ the property through `turanGraph n r` using the isomorphism provided by the forw
 
 ## References
 
-* https://en.wikipedia.org/wiki/Turán%27s_theorem
+* {url}`https://en.wikipedia.org/wiki/Turán%27s_theorem`
 -/
 
 @[expose] public section
