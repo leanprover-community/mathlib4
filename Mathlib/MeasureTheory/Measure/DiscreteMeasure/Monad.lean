@@ -194,7 +194,7 @@ instance Measure.IsDiscrete.isProbabilityMeasure_bind [IsProbabilityMeasure μ]
 
 end Laws
 
-/-! ### Products -/
+/-! ### Products and convolutions -/
 
 namespace Measure
 
