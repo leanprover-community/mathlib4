@@ -56,7 +56,7 @@ that trivializes `X`. -/
 class _root_.CategoryTheory.AddModObj.IsAddTorsor (J : GrothendieckTopology C) (M : C) [AddMonObj M]
     (X : C) [AddModObj M X] where
   isHomogeneous : AddModObj.IsHomogeneous M X := by infer_instance
-  exists_coversTop : ∃ (I : Type max u v) (U : I → C),
+  exists_coversTop : ∃ (I : Type u) (U : I → C),
     J.CoversTop U ∧ ∀ (i : I), AddModObj.IsTrivialOver M X (U i)
 
 /-- A module object `X` over a monoid object `M` is a torsor for the Grothendieck topology `J`,
