@@ -49,6 +49,9 @@ three possible intervals with the same endpoints for two reasons:
 integral
 -/
 
+-- TODO: Consider splitting `IntervalIntegrable` and `intervalIntegral` into separate files
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
