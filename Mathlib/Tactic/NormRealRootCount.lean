@@ -7,6 +7,7 @@ module
 
 public meta import Mathlib.Tactic.NormNum.Core
 public meta import Mathlib.Tactic.Polynomial.Basic
+public meta import Mathlib.Tactic.Polynomial.Parser
 public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.Algebra.Rat
@@ -40,32 +41,11 @@ meta section
 
 namespace Mathlib.Tactic.RealRootCount
 
-open Lean Meta Elab Qq
+open Lean Meta Elab Qq Mathlib.Tactic.Polynomial
 
 -- `toExpr` is used to translate the computed certificate into the term that the kernel evaluates
 deriving instance ToExpr for SturmStep
 deriving instance ToExpr for SturmCertificate
-
-/-- The value of a closed rational numeral `e`, by `norm_num`. -/
-def ratOf (e : Expr) : MetaM ℚ := do
-  let ⟨u, α, e⟩ ← inferTypeQ' e
-  let some q := (← observing? (Mathlib.Meta.NormNum.derive (u := u) (α := α) e)).bind (·.toRat)
-    | throwError "cannot read{indentExpr e}\nas a rational number"
-  return q
-
-/-- Parse the coefficients of a polynomial expression constant term first. -/
-partial def coeffsOf (e : Expr) : MetaM (List ℚ) := do
-  match_expr e with
-  | HAdd.hAdd _ _ _ _ p q => return coeffAddSmul 1 (← coeffsOf p) (← coeffsOf q)
-  | HSub.hSub _ _ _ _ p q =>
-    return coeffAddSmul 1 (← coeffsOf p) (coeffAddSmul (-1) (← coeffsOf q) [])
-  | Neg.neg _ _ p => return coeffAddSmul (-1) (← coeffsOf p) []
-  | HMul.hMul _ _ _ _ p q => return coeffMul (← coeffsOf p) (← coeffsOf q)
-  | HPow.hPow _ _ _ _ p k =>
-    return (List.replicate (← ratOf k).num.toNat (← coeffsOf p)).foldl coeffMul [1]
-  | Polynomial.X _ _ => return [0, 1]
-  | DFunLike.coe _ _ _ _ f c => return [← ratOf (if f.isAppOf ``Polynomial.C then c else e)]
-  | _ => return [← ratOf e]
 
 /-- Prove the goal `k * f = (ofCoeffList s).map (Int.castRingHom R)` for an explicit polynomial `f`
 over `R` and the coefficient list `s` of `k * f`. -/
@@ -210,7 +190,7 @@ interval from `a` to `b`, when `a < b` are rational numerals that are not roots 
 
 Examples:
 
-```lean
+```code lean
 example : Fintype.card ((X ^ 5 - 4 * X + 2 : ℚ[X]).rootSet ℝ) = 3 := by
   eval_real_root_count
 

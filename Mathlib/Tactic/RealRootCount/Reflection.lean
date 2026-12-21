@@ -30,7 +30,7 @@ those roots in the given open interval.
   from `an / ad` to `bn / bd`.
 -/
 
-open Polynomial SignType
+open Polynomial SignType Mathlib.Tactic.Polynomial
 
 namespace Mathlib.Tactic.RealRootCount
 
@@ -38,26 +38,10 @@ section ofCoeffList
 
 variable {R : Type*} [Semiring R] {l : List R}
 
-theorem coeff_ofCoeffList_length_sub_one (l : List R) :
-    (ofCoeffList l).coeff (l.length - 1) = l.getLastD 0 := by
-  simp only [coeff_ofCoeffList, List.getD_eq_getElem?_getD, List.getLastD_eq_getLast?,
-    List.getLast?_eq_getElem?]
-
 theorem ofCoeffList_ne_zero (h : l.getLastD 0 ≠ 0) : ofCoeffList l ≠ 0 := by
   intro h1
   rw [← coeff_ofCoeffList_length_sub_one, h1] at h
   contradiction
-
-theorem natDegree_ofCoeffList (h : l.getLastD 0 ≠ 0) :
-    (ofCoeffList l).natDegree = l.length - 1 := by
-  apply natDegree_eq_of_le_of_coeff_ne_zero
-  · refine natDegree_le_iff_coeff_eq_zero.mpr fun m hm => ?_
-    rw [coeff_ofCoeffList, List.getD_eq_default _ _ (by lia)]
-  · rwa [coeff_ofCoeffList_length_sub_one]
-
-theorem leadingCoeff_ofCoeffList (h : l.getLastD 0 ≠ 0) :
-    (ofCoeffList l).leadingCoeff = l.getLastD 0 := by
-  rw [leadingCoeff, natDegree_ofCoeffList h, coeff_ofCoeffList_length_sub_one]
 
 theorem ofCoeffList_coeffDerivative (p : List R) :
     ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p) := by
@@ -251,7 +235,7 @@ theorem signAtBot_toReal (h : coeffLead p ≠ 0) :
   | cons c p =>
     simp only [signAtBot_def, signAtTop_toReal h, natDegree_toReal h, List.length_cons,
       Nat.even_iff, apply_ite sign, Left.sign_neg]
-    split_ifs <;> lia
+    split_ifs <;> grind
 
 theorem signVariationsLine_map_toReal (hentries : ∀ e ∈ entries, coeffLead e ≠ 0) :
     signVariationsLine (entries.map toReal) =
@@ -355,9 +339,9 @@ theorem sturm_Ioo_of_isScaledSturmSeq {f : ℝ[X]} {L : List ℝ[X]} {a b : ℝ}
     ((f.rootsIoo ℝ a b).card : ℤ) =
       (L.map (sign ∘ eval a)).signVariations - (L.map (sign ∘ eval b)).signVariations := by
   have key := sturm_tarski f 1 hab ha hb
-  simp only [sturmSignVariations_def, mul_one, eval_one, zero_lt_one, Set.ofPred_true,
-    Set.inter_univ, rootsIn_Ioo, not_lt_of_gt zero_lt_one, Set.ofPred_false, Set.inter_empty,
-    rootsIn_empty, Finset.card_empty, Nat.cast_zero, sub_zero] at key
+  simp only [mul_one, eval_one, zero_lt_one, Set.ofPred_true, Set.inter_univ, rootsIn_Ioo,
+    not_lt_of_gt zero_lt_one, Set.ofPred_false, Set.inter_empty, rootsIn_empty, Finset.card_empty,
+    Nat.cast_zero, sub_zero] at key
   rw [← key]
   congrm (List.signVariations ?_ - List.signVariations ?_ : ℤ) <;>
   · rw [← List.forall₂_eq_eq_eq]

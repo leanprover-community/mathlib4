@@ -92,21 +92,13 @@ end Sign
 -- but unfortunately our theory of real closed fields is too thin to make this practical for now.
 variable (p q : ℝ[X])
 
-/-- The number of sign variations at `a` of the Sturm sequence of `p` and `p' * q`. -/
-public def sturmSignVariations (a : ℝ) : ℕ :=
-  signVariations <| (sturmSeq p (p.derivative * q)).map (sign ∘ eval a)
-
-public theorem sturmSignVariations_def (a : ℝ) :
-    sturmSignVariations p q a =
-      signVariations ((sturmSeq p (p.derivative * q)).map (sign ∘ eval a)) := by
-  rw [sturmSignVariations]
-
 /-- The Sturm–Tarski theorem on an open interval.
 
 See:
 [`sturm_tarski_interval`](https://github.com/ufmg-smite/lean-smt/blob/8ce8a0d7e49bb999c9ad483c69999c791ba0c87b/Smt/Reconstruct/Real/CAD/Sturm/Theorem.lean#L9-L12). -/
 public theorem sturm_tarski {a b : ℝ} (h : a < b) (ha : p.eval a ≠ 0) (hb : p.eval b ≠ 0) :
-    (sturmSignVariations p q a : ℤ) - sturmSignVariations p q b =
+    sturmSignVariations p (p.derivative * q) (sign ∘ eval a) -
+        sturmSignVariations p (p.derivative * q) (sign ∘ eval b) =
       (p.rootsIn (Ioo a b ∩ {x | 0 < q.eval x})).card -
         (p.rootsIn (Ioo a b ∩ {x | q.eval x < 0})).card := by
   sorry
