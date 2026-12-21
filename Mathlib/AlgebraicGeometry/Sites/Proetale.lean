@@ -28,7 +28,7 @@ over `S` and equip it with the induced topology.
 
 ## References
 
-- [Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes][proetale2015]
+- {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
 -/
 
 @[expose] public section
@@ -43,7 +43,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /--
 Big pro-étale site: the pro-étale precoverage on the category of schemes given
 by fpqc covers of weakly étale morphisms.
-[Definition 4.1.1][proetale2015]
+{cite "proetale2015"}[Definition 4.1.1]
 -/
 def proetalePrecoverage : Precoverage Scheme.{u} :=
   propQCPrecoverage @WeaklyEtale
@@ -90,7 +90,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 The (small) pro-étale site of a scheme `S`: Its objects are the schemes weakly étale over `S`.
 We prefer to work with weakly étale morphisms instead of pro-étale morphisms, since the property
 of being pro-étale is not well-behaved: it is not local on the target.
-[Definition 4.1.1][proetale2015]
+{cite "proetale2015"}[Definition 4.1.1]
 -/
 @[stacks 098K]
 protected def ProEt (S : Scheme.{u}) : Type _ :=

@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 # Additive characters valued in the unit circle
 
 This file defines additive characters, valued in the unit circle, from either
+
 * the ring `ZMod N` for any non-zero natural `N`,
 * the additive circle `ℝ / T ⬝ ℤ`, for any real `T`.
 
@@ -38,7 +39,7 @@ open AddCircle
 namespace ZMod
 
 /-!
-### Additive characters valued in the complex circle
+## Additive characters valued in the complex circle
 -/
 
 open scoped Real
