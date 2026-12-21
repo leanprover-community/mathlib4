@@ -74,10 +74,23 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
-
 open ComplexOrder
 open scoped ComplexConjugate ENNReal InnerProductSpace
+
+/-- The sum of the squared norms of the images of a Hilbert basis under `S` equals the corresponding
+sum for the adjoint of `S`, for any choice of Hilbert bases. In particular, neither sum depends on
+the choice of basis. -/
+theorem tsum_eNorm_sq_adjoint {𝕜 E F ι ι' : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
+    [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
+    (S : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis ι' 𝕜 F) :
+    ∑' j, ‖S.adjoint (c j)‖ₑ ^ 2 = ∑' i, ‖S (b i)‖ₑ ^ 2 := by
+  simp_rw [← c.tsum_eNorm_inner_sq, ← b.tsum_eNorm_inner_sq]
+  rw [tsum_comm]
+  refine tsum_congr fun i ↦ tsum_congr fun j ↦ ?_
+  rw [adjoint_inner_right, ← inner_conj_symm, RCLike.eNorm_conj]
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 /-- The trace of an operator on `E` for a given basis `b`. -/
 @[expose]
@@ -101,19 +114,9 @@ theorem traceOfBasis_eq_tsum_enorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {�
 theorem traceOfBasis_eq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι ι' : Type*}
     (b : HilbertBasis ι ℂ E) (b' : HilbertBasis ι' ℂ E) :
     traceOfBasis A b = traceOfBasis A b' := by
-  simp_rw [traceOfBasis_eq_tsum_enorm_sq hA]
-  congr 2
-  set S := CFC.sqrt A
-  calc
-    ∑' i, ‖S (b i)‖ₑ ^ 2 = ∑' i, ∑' j, ‖⟪b' j, S (b i)⟫_ℂ‖ₑ ^ 2 := by
-      simp [b'.tsum_eNorm_inner_sq]
-    _ = ∑' j, ∑' i, ‖⟪b i, S (b' j)⟫_ℂ‖ₑ ^ 2 := by
-      rw [tsum_comm]
-      refine tsum_congr fun j ↦ tsum_congr fun i ↦ ?_
-      rw [← (CFC.sqrt_nonneg A).isSelfAdjoint.isSymmetric.apply_clm,
-        ← inner_conj_symm, RCLike.eNorm_conj]
-    _ = ∑' j, ‖S (b' j)‖ₑ ^ 2 := by
-      simp [b.tsum_eNorm_inner_sq]
+  have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
+  rw [traceOfBasis_eq_tsum_enorm_sq hA, traceOfBasis_eq_tsum_enorm_sq hA,
+    ← tsum_eNorm_sq_adjoint _ b b', h]
 
 omit [CompleteSpace E] in
 theorem traceOfBasis_eq_toReal_tsum {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
