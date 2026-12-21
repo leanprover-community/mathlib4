@@ -48,10 +48,10 @@ jobs:
   # Experiment -- predict if this is a large or a small change
   predict:
     name: Predict PR runner
-    if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event_name == 'push' && github.ref_type == 'branch' &&
-       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
+    if: &is_pr_build >-
+      ${{ github.event_name == 'pull_request_target' ||
+          (github.event_name == 'push' && github.ref_type == 'branch' &&
+           github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
@@ -263,6 +263,7 @@ jobs:
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
+          skip_snapshot: *is_pr_build
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
@@ -598,6 +599,7 @@ jobs:
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
+          skip_snapshot: *is_pr_build
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
