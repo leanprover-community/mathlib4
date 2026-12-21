@@ -135,28 +135,45 @@ lemma discrete_eq_discrete_id (p : ι → ℝ≥0∞) (x : ι → α) :
 protected class IsDiscrete (μ : Measure α) : Prop where
   exists_eq_discrete : ∃ p : α → ℝ≥0∞, μ = discrete p id
 
+lemma exists_eq_discrete (μ : Measure α) [μ.IsDiscrete] :
+    ∃ p : α → ℝ≥0∞, μ = discrete p id :=
+  IsDiscrete.exists_eq_discrete
+
 section Instances
+
+/-! ### Examples -/
 
 instance isDiscrete_discrete (p : ι → ℝ≥0∞) (x : ι → α) :
     (discrete p x).IsDiscrete :=
   ⟨⟨_, discrete_eq_discrete_id p x⟩⟩
 
-lemma exists_eq_discrete (μ : Measure α) [μ.IsDiscrete] :
-    ∃ p : α → ℝ≥0∞, μ = discrete p id :=
-  IsDiscrete.exists_eq_discrete
+instance isDiscrete_zero : (0 : Measure α).IsDiscrete := by
+  rw [← discrete_zero (id : α → α)]
+  infer_instance
 
 instance isDiscrete_dirac (a : α) : (dirac a).IsDiscrete := by
   rw [dirac_eq_discrete]
   infer_instance
 
-instance isDiscrete_zero : (0 : Measure α).IsDiscrete := by
-  rw [← discrete_zero (id : α → α)]
-  infer_instance
+instance isDiscrete_count : (count : Measure α).IsDiscrete :=
+  ⟨⟨1, by simp [count, discrete_def]⟩⟩
+
+instance isDiscrete_of_countable [Countable α] (μ : Measure α) : μ.IsDiscrete := by
+  obtain ⟨s, hs⟩ := μ.exists_sum_smul_dirac
+  exact ⟨⟨_, hs.trans (discrete_eq_discrete_id _ _)⟩⟩
+
+/-! ### Closure properties -/
 
 instance isDiscrete_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     (μ : Measure α) [μ.IsDiscrete] (c : R) : (c • μ).IsDiscrete := by
   obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
   rw [← discrete_smul]
+  infer_instance
+
+instance isDiscrete_add (μ ν : Measure α) [μ.IsDiscrete] [ν.IsDiscrete] : (μ + ν).IsDiscrete := by
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
+  obtain ⟨q, rfl⟩ := ν.exists_eq_discrete
+  rw [← discrete_add]
   infer_instance
 
 /-- A sum of discrete measures, over any index type, is discrete. -/
@@ -170,20 +187,6 @@ instance isDiscrete_finsetSum (s : Finset ι) (μ : ι → Measure α) [∀ i, (
     (∑ i ∈ s, μ i).IsDiscrete := by
   rw [← sum_coe_finset]
   infer_instance
-
-instance isDiscrete_count : (count : Measure α).IsDiscrete := by
-  rw [count]
-  infer_instance
-
-instance isDiscrete_add (μ ν : Measure α) [μ.IsDiscrete] [ν.IsDiscrete] : (μ + ν).IsDiscrete := by
-  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
-  obtain ⟨q, rfl⟩ := ν.exists_eq_discrete
-  rw [← discrete_add]
-  infer_instance
-
-instance isDiscrete_of_countable [Countable α] (μ : Measure α) : μ.IsDiscrete := by
-  obtain ⟨s, hs⟩ := μ.exists_sum_smul_dirac
-  exact ⟨⟨_, hs.trans (discrete_eq_discrete_id _ _)⟩⟩
 
 end Instances
 
