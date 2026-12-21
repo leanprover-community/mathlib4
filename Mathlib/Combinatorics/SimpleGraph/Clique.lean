@@ -258,7 +258,7 @@ variable {G H} {a b c : α}
 
 @[simp] lemma IsNClique.empty_iff : G.IsNClique n ∅ ↔ n = 0 := by simp [isNClique_iff, eq_comm]
 
-lemma IsNClique.empty : G.IsNClique 0 ∅ := by simp
+protected lemma IsNClique.empty : G.IsNClique 0 ∅ := by simp
 
 @[simp]
 lemma IsNClique.singleton_iff : G.IsNClique n {a} ↔ n = 1 := by simp [isNClique_iff, eq_comm]
