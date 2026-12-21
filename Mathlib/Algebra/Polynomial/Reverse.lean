@@ -206,8 +206,7 @@ theorem eval₂_reflect_eq_zero_iff (i : R →+* S) (x : S) [Invertible x] (N : 
   · intro h
     rw [h, zero_mul]
   · intro h
-    rw [← mul_one (eval₂ i (⅟x) _), ← mul_invOf_self (x ^ N), invOf_pow, ← mul_assoc, h,
-      zero_mul]
+    rw [← mul_one (eval₂ i (⅟x) _), ← mul_invOf_self (x ^ N), invOf_pow, ← mul_assoc, h, zero_mul]
 
 end Eval₂
 
