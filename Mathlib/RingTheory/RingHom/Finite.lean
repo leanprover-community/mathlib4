@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Localization.Finiteness
 
 import Mathlib.RingTheory.TensorProduct.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The meta properties of finite ring homomorphisms.
 
@@ -27,7 +24,6 @@ Let `R` be a commutative ring, `S` is an `R`-algebra, `M` be a submonoid of `R`.
 -/
 
 public section
-
 
 namespace RingHom
 

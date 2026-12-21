@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Cat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category functor is monoidal
 
@@ -240,7 +237,6 @@ def iso :
   hom_inv_id := by ext; exact functor_comp_inverse X Y
   inv_hom_id := by ext; exact inverse_comp_functor X Y
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable {X} in
 /-- The naturality of `HomotopyCategory.BinaryProduct.inverse`
 with respect to the first variable. -/
@@ -254,7 +250,6 @@ def mapHomotopyCategoryProdIdCompInverseIso (f : X ⟶ X') :
       simp
       rfl))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable {Y} in
 /-- The naturality of `HomotopyCategory.BinaryProduct.inverse`
 with respect to the second variable. -/

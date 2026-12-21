@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.MapComap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about compositions and maps of kernels
 
@@ -23,7 +20,6 @@ a deterministic kernel. See `deterministic_comp_eq_map` and `comp_deterministic_
 
 public section
 
-
 open MeasureTheory
 
 open scoped ENNReal
@@ -33,7 +29,6 @@ namespace ProbabilityTheory
 namespace Kernel
 
 variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
-
 
 variable {γ δ : Type*} {mγ : MeasurableSpace γ} {mδ : MeasurableSpace δ} {f : β → γ} {g : γ → α}
 

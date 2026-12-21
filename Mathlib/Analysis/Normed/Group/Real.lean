@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norms on `ℝ` and `ℝ≥0`
 
@@ -21,7 +18,6 @@ normed group
 -/
 
 public section
-
 
 variable {E : Type*}
 

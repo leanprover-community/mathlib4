@@ -25,26 +25,26 @@ whole algebra. For Banach algebras more generally, and even for Banach ⋆-algeb
 A consequence of spectral permanence is that one may always enlarge the C⋆-algebra (via a unital
 embedding) while preserving the spectrum of any element. In addition, it allows us to make sense of
 the spectrum of elements in non-unital C⋆-algebras by considering them as elements in the
-`Unitization` of the C⋆-algebra, or indeed *any* unital C⋆-algebra. Of course, one may do this
+`Unitization` of the C⋆-algebra, or indeed _any_ unital C⋆-algebra. Of course, one may do this
 (that is, consider the spectrum of an element in a non-unital by embedding it in a unital algebra)
 for any Banach algebra, but the downside in that setting is that embedding in different unital
 algebras results in varying spectra.
 
-In Mathlib, we don't *define* the spectrum of an element in a non-unital C⋆-algebra, and instead
+In Mathlib, we don't _define_ the spectrum of an element in a non-unital C⋆-algebra, and instead
 simply consider the `quasispectrum` so as to avoid depending on a choice of unital algebra. However,
 we can still establish a form of spectral permanence.
 
 ## Main statements
 
-+ `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
+* `Unitary.spectrum_subset_circle`: The spectrum of a unitary element is contained in the unit
   sphere in `ℂ`.
-+ `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
+* `IsSelfAdjoint.spectralRadius_eq_nnNorm`: The spectral radius of a selfadjoint element is equal
   to its norm.
-+ `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
+* `IsStarNormal.spectralRadius_eq_nnNorm`: The spectral radius of a normal element is equal to
   its norm.
-+ `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
+* `spectralRadius_toReal_star_self_mul_self_eq_normSq`: The spectral radius of `a⋆ * a` is equal to
   the square of the norm of `a`.
-+ `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
+* `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
 * `StarSubalgebra.spectrum_eq`: **spectral permanence** for `x : S`, where `S` is a C⋆-Subalgebra
@@ -52,12 +52,11 @@ we can still establish a form of spectral permanence.
 
 ## TODO
 
-+ prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
-+ prove a variation of spectral permanence for `quasispectrum`.
+* prove a variation of spectral permanence using `StarAlgHom` instead of `StarSubalgebra`.
+* prove a variation of spectral permanence for `quasispectrum`.
 -/
 
 public section
-
 
 local notation "σ" => spectrum
 local postfix:max "⋆" => star
@@ -119,9 +118,10 @@ local notation "↑ₐ" => algebraMap ℂ A
 theorem IsSelfAdjoint.spectralRadius_eq_nnNorm {a : A} (ha : IsSelfAdjoint a) :
     spectralRadius ℂ a = ‖a‖₊ := by
   have hconst : Tendsto (fun _n : ℕ => (‖a‖₊ : ℝ≥0∞)) atTop _ := tendsto_const_nhds
-  refine tendsto_nhds_unique_of_forall ((pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius a).comp
+  refine tendsto_nhds_unique_of_forall ((pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a).comp
       (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)) hconst fun n ↦ ?_
-  rw [Function.comp_apply, ha.nnNorm_pow_two_pow, ENNReal.coe_pow, ← rpow_natCast, ← rpow_mul]
+  rw [Function.comp_apply, eNorm_eq_nnNorm, ha.nnNorm_pow_two_pow, ENNReal.coe_pow, ← rpow_natCast,
+    ← rpow_mul]
   simp
 
 @[deprecated (since := "2026-10-31")]
@@ -138,16 +138,17 @@ theorem IsStarNormal.spectralRadius_eq_nnNorm (a : A) [IsStarNormal a] :
     spectralRadius ℂ a = ‖a‖₊ := by
   refine (ENNReal.pow_right_strictMono two_ne_zero).injective ?_
   have heq :
-    (fun n : ℕ => (‖(a⋆ * a) ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) =
-      (fun x => x ^ 2) ∘ fun n : ℕ => (‖a ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ) := by
+    (fun n : ℕ => ‖(a⋆ * a) ^ n‖ₑ ^ (1 / n : ℝ)) =
+      (fun x => x ^ 2) ∘ fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ) := by
     funext n
-    rw [Function.comp_apply, ← rpow_natCast, ← rpow_mul, mul_comm, rpow_mul, rpow_natCast, ←
-      coe_pow, sq, ← nnNorm_star_mul_self, Commute.mul_pow (star_comm_self' a), star_pow]
+    rw [Function.comp_apply, ← rpow_natCast, ← rpow_mul, mul_comm, rpow_mul, rpow_natCast,
+      eNorm_eq_nnNorm, eNorm_eq_nnNorm, ← coe_pow, sq, ← nnNorm_star_mul_self,
+      Commute.mul_pow (star_comm_self' a), star_pow]
   have h₂ :=
     ((ENNReal.continuous_pow 2).tendsto (spectralRadius ℂ a)).comp
-      (spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius a)
+      (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a)
   rw [← heq] at h₂
-  convert tendsto_nhds_unique h₂ (pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (a⋆ * a))
+  convert tendsto_nhds_unique h₂ (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a⋆ * a))
   rw [(IsSelfAdjoint.star_mul_self a).spectralRadius_eq_nnNorm, sq, nnNorm_star_mul_self, coe_mul]
 
 @[deprecated (since := "2026-10-31")]
@@ -269,19 +270,12 @@ open Unitization
 
 /-- A non-unital star algebra homomorphism of complex C⋆-algebras is norm contractive. -/
 lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
-  have h (ψ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B) (x : Unitization ℂ A) :
-      ‖ψ x‖₊ ≤ ‖x‖₊ := by
-    suffices ∀ {s}, IsSelfAdjoint s → ‖ψ s‖₊ ≤ ‖s‖₊ by
-      refine nonneg_le_nonneg_of_sq_le_sq zero_le ?_
-      simp_rw [← nnNorm_star_mul_self, ← map_star, ← map_mul]
-      exact this <| .star_mul_self x
-    intro s hs
-    suffices this : spectralRadius ℂ (ψ s) ≤ spectralRadius ℂ s by
-      rwa [(hs.map ψ).spectralRadius_eq_nnNorm, hs.spectralRadius_eq_nnNorm, coe_le_coe]
-        at this
-    exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
-  simpa [nnNorm_inr] using
-    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (ofClass φ : A →⋆ₙₐ[ℂ] B))) a
+  let ψ := starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))
+  suffices ∀ x, ‖ψ x‖₊ ≤ ‖x‖₊ by simpa [ψ, nnNorm_inr] using this a
+  refine nnNorm_apply_le_of_isSelfAdjoint ψ fun s hs ↦ ?_
+  suffices this : spectralRadius ℂ (ψ s) ≤ spectralRadius ℂ s by
+    rwa [(hs.map ψ).spectralRadius_eq_nnNorm, hs.spectralRadius_eq_nnNorm, coe_le_coe] at this
+  exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_apply_le := nnNorm_apply_le
 
@@ -290,7 +284,7 @@ lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
   exact mod_cast nnNorm_apply_le φ a
 
 /-- Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 lemma instContinuousLinearMapClassComplex : ContinuousLinearMapClass F ℂ A B :=
   { NonUnitalAlgHomClass.instLinearMapClass with
     map_continuous := fun φ =>
@@ -308,7 +302,7 @@ variable [AlgEquivClass F ℂ A B] [StarHomClass F A B]
 lemma nnNorm_map (φ : F) (a : A) : ‖φ a‖₊ = ‖a‖₊ :=
   le_antisymm (NonUnitalStarAlgHom.nnNorm_apply_le φ a) <| by
     simpa using! NonUnitalStarAlgHom.nnNorm_apply_le
-      (symm (ofClass φ : A ≃⋆ₐ[ℂ] B)) ((ofClass φ : A ≃⋆ₐ[ℂ] B) a)
+      (symm (.ofClass φ : A ≃⋆ₐ[ℂ] B)) ((.ofClass φ : A ≃⋆ₐ[ℂ] B) a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
 
@@ -331,7 +325,7 @@ open scoped ComplexStarModule
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 
 /-- This instance is provided instead of `StarHomClass` to avoid type class inference loops.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass F A ℂ where
   map_star φ a := by
     suffices hsa : ∀ s : selfAdjoint A, (φ s)⋆ = φ s by

@@ -33,14 +33,14 @@ submodule, multiplicative action
 
 @[expose] public section
 
-
 open Function
 
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
 
-/-- `SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 scalar action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
@@ -51,11 +51,13 @@ class SMulMemClass (S : Type*) (R : outParam Type*) (M : Type*) [SMul R M] [SetL
   /-- Multiplication by a scalar on an element of the set remains in the set. -/
   smul_mem : ∀ {s : S} (r : R) {m : M}, m ∈ s → r • m ∈ s
 
-/-- `VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 additive action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
-class instead. -/
+class instead.
+-/
 class VAddMemClass (S : Type*) (R : outParam Type*) (M : Type*) [VAdd R M] [SetLike S M] :
     Prop where
   /-- Addition by a scalar with an element of the set remains in the set. -/
@@ -223,9 +225,9 @@ theorem mem_carrier {p : SubMulAction R M} {x : M} : x ∈ p.carrier ↔ x ∈ (
 theorem ext {p q : SubMulAction R M} (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
   SetLike.ext h
 
-/-- Copy of a sub_mul_action with a new `carrier` equal to the old one. Useful to fix definitional
-equalities. -/
-@[to_additive /-- Copy of a sub_mul_action with a new `carrier` equal to the old one.
+/-- Copy of a {name}`SubMulAction` with a new `carrier` equal to the old one. Useful to fix
+definitional equalities. -/
+@[to_additive /-- Copy of a {name}`SubAddAction` with a new `carrier` equal to the old one.
   Useful to fix definitional equalities. -/]
 protected def copy (p : SubMulAction R M) (s : Set M) (hs : s = ↑p) : SubMulAction R M where
   carrier := s
@@ -302,7 +304,7 @@ theorem smul_mem (r : R) (h : x ∈ p) : r • x ∈ p :=
 instance : SMul R p where smul c x := ⟨c • x.val, smul_mem _ c x.property⟩
 
 variable {p} in
-@[to_additive (attr := norm_cast, simp)]
+@[to_additive]
 theorem val_smul (r : R) (x : p) : (↑(r • x) : M) = r • (x : M) :=
   rfl
 
@@ -384,7 +386,7 @@ instance isScalarTower' {S' : Type*} [SMul S' R] [SMul S' S] [SMul S' M] [IsScal
     [IsScalarTower S' S M] : IsScalarTower S' S p where
   smul_assoc s r x := Subtype.ext <| smul_assoc s r (x : M)
 
-@[to_additive (attr := norm_cast, simp)]
+@[to_additive]
 theorem val_smul_of_tower (s : S) (x : p) : ((s • x : p) : M) = s • (x : M) :=
   rfl
 
@@ -531,7 +533,6 @@ namespace SubMulAction
 
 /- The inclusion of a `SubMulAction`, as an equivariant map -/
 variable {M α : Type*} [Monoid M] [MulAction M α]
-
 
 /-- The inclusion of a SubMulAction into the ambient set, as an equivariant map -/
 @[to_additive /-- The inclusion of a SubAddAction into the ambient set, as an equivariant map. -/]

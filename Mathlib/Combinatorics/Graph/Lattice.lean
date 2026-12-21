@@ -14,7 +14,7 @@ This file defines the lattice-like structures on graphs.
 
 ## Main results
 
-- `SemilatticeInf (Graph α β)`
+* `SemilatticeInf (Graph α β)`
 
 ## Implementation notes
 
@@ -24,7 +24,7 @@ This has the effect of, when taking the intersection of non-compatible graphs,
 
 ## TODO
 
-+ Add `ConditionallyCompleteCompleteLatticeInf (Graph α β)` after splitting
+* Add `ConditionallyCompleteCompleteLatticeInf (Graph α β)` after splitting
   `ConditionallyCompleteCompleteLattice`.
 -/
 
