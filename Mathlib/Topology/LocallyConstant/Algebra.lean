@@ -11,6 +11,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.GroupWithZero.Indicator
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic structure on locally constant functions
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.AddContent
 public import Mathlib.MeasureTheory.Measure.Trim
 
+set_option doc.verso.suggestions false
+
 /-!
 # Carathéodory's extension theorem
 

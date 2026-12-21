@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
+set_option doc.verso.suggestions false
+
 /-!
 # Principal ordinals
 

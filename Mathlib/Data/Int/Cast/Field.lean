@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.Int.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of integers into fields
 

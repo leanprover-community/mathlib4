@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
+set_option doc.verso.suggestions false
+
 /-!
 # Logarithm Tonality
 

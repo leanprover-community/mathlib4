@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise set operations on `MeasurableSet`s
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Order.Nonneg
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous nonnegative scalar multiplication
 -/

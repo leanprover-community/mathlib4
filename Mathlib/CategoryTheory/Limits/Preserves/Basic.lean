@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
+set_option doc.verso.suggestions false
+
 /-!
 # Preservation and reflection of (co)limits.
 

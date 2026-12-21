@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Probability mass functions
 

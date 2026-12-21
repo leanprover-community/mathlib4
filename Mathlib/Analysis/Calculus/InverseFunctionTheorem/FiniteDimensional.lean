@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso.suggestions false
+
 /-!
 # A lemma about `ApproximatesLinearOn` that needs `FiniteDimensional`
 

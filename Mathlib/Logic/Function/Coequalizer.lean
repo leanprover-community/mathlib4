@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Coequalizer of a pair of functions
 

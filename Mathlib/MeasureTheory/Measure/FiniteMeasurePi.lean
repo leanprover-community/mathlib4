@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
+set_option doc.verso.suggestions false
+
 /-!
 # Products of finite measures and probability measures
 

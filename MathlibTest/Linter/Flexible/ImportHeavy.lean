@@ -25,6 +25,8 @@ set_option doc.verso.suggestions false
 set_option linter.flexible true
 set_option linter.unusedVariables false
 
+set_option doc.verso.suggestions false
+
 /-! # Advanced tests for the flexible linter
 
 This file contains tests for the flexible linter which require heavier imports, such as the

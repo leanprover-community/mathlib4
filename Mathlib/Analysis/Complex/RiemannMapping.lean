@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Complex.BranchLogRoot
 
+set_option doc.verso.suggestions false
+
 /-!
 # Riemann mapping theorem
 

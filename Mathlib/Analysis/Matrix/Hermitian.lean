@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hermitian matrices over ℝ and ℂ
 

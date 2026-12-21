@@ -10,6 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.InjSurj
 
 import Mathlib.Tactic.FastInstance
 
+set_option doc.verso.suggestions false
+
 /-!
 # `ULift` instances for groups and monoids with zero
 

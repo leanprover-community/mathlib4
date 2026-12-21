@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso.suggestions false
+
 /-!
 # Open covers
 

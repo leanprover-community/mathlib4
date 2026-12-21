@@ -9,6 +9,8 @@ public import Mathlib.Logic.Function.Basic
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subtypes
 

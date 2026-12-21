@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Basic.ENNReal.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Maps between real and extended non-negative real numbers
 

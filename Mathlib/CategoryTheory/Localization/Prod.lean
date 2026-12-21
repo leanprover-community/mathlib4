@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+set_option doc.verso.suggestions false
+
 /-!
 # Localization of product categories
 

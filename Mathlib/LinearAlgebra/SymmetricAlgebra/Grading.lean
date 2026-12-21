@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Grading of the symmetric algebra
 

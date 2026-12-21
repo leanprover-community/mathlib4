@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.Semicontinuity.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lower and Upper Semicontinuity
 

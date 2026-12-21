@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Star.Conjneg
 
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Order properties of conjugation-negation
 -/

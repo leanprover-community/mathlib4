@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.UniformField
 
 import Mathlib.Analysis.Normed.Ring.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # A normed field is a completable topological field
 -/

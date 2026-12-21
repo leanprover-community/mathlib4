@@ -15,6 +15,8 @@ import Mathlib.Tactic.NormNum.NatSqrt
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `eval_rank` tactic -/
 
 /-! ## Basic evaluation over `ℤ` and `ℚ` -/

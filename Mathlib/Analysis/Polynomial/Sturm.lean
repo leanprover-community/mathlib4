@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Polynomial.CauchyIndex
 
 import Mathlib.Analysis.Polynomial.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sturm's theorem and the Sturm–Tarski theorem
 

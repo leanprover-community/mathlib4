@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Topology.Perfect
 
+set_option doc.verso.suggestions false
+
 /-! # Vector spaces over nontrivially normed fields are perfect spaces -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Cochain
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extensions of Lie algebras
 

@@ -11,6 +11,8 @@ import Mathlib.CategoryTheory.Limits.ConeCategory
 import Mathlib.CategoryTheory.Limits.Constructions.WeaklyInitial
 import Mathlib.CategoryTheory.Subobject.Comma
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint functor theorem
 

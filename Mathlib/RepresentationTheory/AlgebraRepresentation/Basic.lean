@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic facts about algebra representations
 

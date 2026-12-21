@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal primes over a colon ideal
 

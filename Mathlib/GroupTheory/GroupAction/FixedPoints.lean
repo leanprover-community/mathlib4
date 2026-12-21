@@ -10,6 +10,8 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `fixedPoints` and `fixedBy`
 

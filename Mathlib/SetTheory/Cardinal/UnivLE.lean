@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Univ
 
+set_option doc.verso.suggestions false
+
 /-!
 # UnivLE and cardinals
 -/

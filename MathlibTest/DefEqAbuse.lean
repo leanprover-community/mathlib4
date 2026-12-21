@@ -24,6 +24,8 @@ example (n : Nat) : n = n + 1 := by
   #defeq_abuse in rfl
 
 section SetAliasAbuse
+set_option doc.verso.suggestions false
+
 /-! # Type alias with lattice instance diamond
 
 In Mathlib, `Set α` is a type alias (`def Set (α) := α → Prop`) whose lattice instances

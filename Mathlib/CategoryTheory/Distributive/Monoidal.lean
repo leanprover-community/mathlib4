@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # Distributive monoidal categories
 

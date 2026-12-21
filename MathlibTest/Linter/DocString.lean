@@ -3,6 +3,8 @@ module
 public import Mathlib.Tactic.AdaptationNote
 public import Mathlib.Tactic.Linter.DocString
 
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `docstring` linter -/
 
 set_option linter.style.docString true

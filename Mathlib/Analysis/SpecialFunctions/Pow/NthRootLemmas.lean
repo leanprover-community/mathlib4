@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.NthRoot.Defs
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `Nat.nthRoot`
 

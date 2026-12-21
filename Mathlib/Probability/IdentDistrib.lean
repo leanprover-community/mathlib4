@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso.suggestions false
+
 /-!
 # Identically distributed random variables
 

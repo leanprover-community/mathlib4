@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Filtered.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of eventually constant functors
 

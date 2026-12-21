@@ -10,6 +10,8 @@ public import Mathlib.Order.Bounds.Basic
 
 import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Infinitude of the primes
 

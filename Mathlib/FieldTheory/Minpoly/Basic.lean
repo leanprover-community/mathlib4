@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal polynomials
 

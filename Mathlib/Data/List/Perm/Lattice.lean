@@ -10,6 +10,8 @@ public import Mathlib.Data.List.Lattice
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.List.TakeDrop
 
+set_option doc.verso.suggestions false
+
 /-!
 # List Permutations and list lattice operations.
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions about upper/lower bounds
 

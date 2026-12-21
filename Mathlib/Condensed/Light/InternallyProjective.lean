@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Internal
 public import Mathlib.Condensed.Light.Epi
 public import Mathlib.Condensed.Light.Monoidal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Characterization of internal projectivity in light condensed modules
 

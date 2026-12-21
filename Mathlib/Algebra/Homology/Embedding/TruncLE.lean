@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.TruncGE
 
+set_option doc.verso.suggestions false
+
 /-!
 # The canonical truncation
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Block
 
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetric matrices
 

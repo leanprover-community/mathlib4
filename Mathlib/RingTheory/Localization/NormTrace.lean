@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Discriminant
 public import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Field/algebra norm / trace and localization
 

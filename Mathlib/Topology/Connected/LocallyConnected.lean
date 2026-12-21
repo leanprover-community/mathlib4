@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 
+set_option doc.verso.suggestions false
+
 /-!
 # Locally connected topological spaces
 

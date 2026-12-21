@@ -75,6 +75,8 @@ Note: This linter can be disabled with `set_option linter.style.numericProjectio
 #guard_msgs in
 example (g : Fn) := g.1 3
 
+set_option doc.verso.suggestions false
+
 /-! We only look at the structure the projection acts on and effectively see through type definitions (since Lean did so when elaborating). -/
 
 def MyFn := Fn

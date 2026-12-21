@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Euclidean.Altitude
 public import Mathlib.Geometry.Euclidean.Circumcenter
 
+set_option doc.verso.suggestions false
+
 /-!
 # Monge point and orthocenter
 

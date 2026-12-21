@@ -8,6 +8,8 @@ module
 public import Mathlib.Control.Bifunctor
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functor and bifunctors can be applied to `Equiv`s.
 

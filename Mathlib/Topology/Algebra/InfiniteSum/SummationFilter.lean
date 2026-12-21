@@ -10,6 +10,8 @@ public import Mathlib.Order.LiminfLimsup
 
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
+set_option doc.verso.suggestions false
+
 /-!
 # Summation filters
 

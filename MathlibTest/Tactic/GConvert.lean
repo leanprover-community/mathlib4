@@ -6,6 +6,8 @@ import Mathlib.Order.Filter.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # General usage -/
 
 example (p q : Nat → Prop) (h₁ : ∀ x, p x) (h₂ : ∀ x, p x → q x) : ∀ y, q y := by

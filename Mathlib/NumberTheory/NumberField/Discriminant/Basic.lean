@@ -16,6 +16,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.LinearAlgebra.Matrix.Permanent
 
+set_option doc.verso.suggestions false
+
 /-!
 # Number field discriminant
 

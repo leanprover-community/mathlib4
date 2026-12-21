@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.SetToL1.Function
 
+set_option doc.verso.suggestions false
+
 /-!
 # Change of measure for set-to-function extensions
 

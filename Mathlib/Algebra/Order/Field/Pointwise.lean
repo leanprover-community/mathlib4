@@ -13,6 +13,8 @@ public import Mathlib.Order.Interval.Set.OrderIso
 
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise operations on ordered algebraic objects
 

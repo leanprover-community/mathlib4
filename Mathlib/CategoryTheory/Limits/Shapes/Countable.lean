@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Countable
 public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
+set_option doc.verso.suggestions false
+
 /-!
 # Countable limits and colimits
 

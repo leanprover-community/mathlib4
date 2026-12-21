@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Guitart exact squares and quotient categories
 

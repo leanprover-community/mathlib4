@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Localization.Submodule
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fractional ideals
 

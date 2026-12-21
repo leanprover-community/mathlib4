@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Sigma
 
+set_option doc.verso.suggestions false
+
 /-!
 # Association Lists
 

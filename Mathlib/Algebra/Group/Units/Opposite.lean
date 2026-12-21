@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Group.Opposite
 public import Mathlib.Algebra.Group.Units.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Units in multiplicative and additive opposites
 -/

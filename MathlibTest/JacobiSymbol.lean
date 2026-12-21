@@ -11,6 +11,8 @@ set_option eval.pp false
 
 section Csimp
 
+set_option doc.verso.suggestions false
+
 /-!
 We test that `@[csimp]` replaces `jacobiSym` (i.e. `J(· | ·)`) and `legendreSym` with
 `jacobiSym.fastJacobiSym` at runtime.

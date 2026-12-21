@@ -10,6 +10,8 @@ import Mathlib.Init
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! Tests for the `oldObtain` linter. -/
 
 set_option linter.oldObtain true

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finsupp.Single
 
+set_option doc.verso.suggestions false
+
 /-!
 # Building finitely supported functions off finsets
 

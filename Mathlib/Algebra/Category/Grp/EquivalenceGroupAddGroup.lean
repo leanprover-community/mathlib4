@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence between `Group` and `AddGroup`
 

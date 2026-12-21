@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
 public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adic valuations on Dedekind domains
 

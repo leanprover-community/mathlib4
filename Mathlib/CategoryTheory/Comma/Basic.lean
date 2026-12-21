@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Products.Unitor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Comma categories
 

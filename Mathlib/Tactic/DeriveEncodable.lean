@@ -11,6 +11,8 @@ public meta import Lean.Meta.Transform
 meta import Aesop.BuiltinRules
 import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # `Encodable` deriving handler
 

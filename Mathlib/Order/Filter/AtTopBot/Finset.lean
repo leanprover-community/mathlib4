@@ -11,6 +11,8 @@ public import Mathlib.Order.Interval.Finset.Defs
 
 import Mathlib.Data.Finset.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # `Filter.atTop` and `Filter.atBot` filters and finite sets.
 -/

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.Topology.Algebra.MulAction
 
+set_option doc.verso.suggestions false
+
 /-!
 # The quotient topology on projective space
 

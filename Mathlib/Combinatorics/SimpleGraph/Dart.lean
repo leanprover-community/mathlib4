@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Darts in graphs
 

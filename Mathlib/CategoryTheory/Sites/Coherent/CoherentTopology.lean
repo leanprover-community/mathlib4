@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Coherent.CoherentSheaves
 
+set_option doc.verso.suggestions false
+
 /-!
 # Description of the covering sieves of the coherent topology
 

@@ -136,6 +136,8 @@ lemma foo₆ [FooBarBaz Nat] [FooBarBaz' Nat] [FooBarBaq Nat] : True := trivial
 
 namespace Foo
 
+set_option doc.verso.suggestions false
+
 /-! Test unresolving name (`foo`, not `Foo.foo` or `_private...foo`) -/
 
 /--

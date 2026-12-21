@@ -11,6 +11,8 @@ public meta import Mathlib.Lean.Name
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Commands `#long_names` and `#long_instances`
 

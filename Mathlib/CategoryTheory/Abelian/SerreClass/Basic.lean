@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Serre classes
 

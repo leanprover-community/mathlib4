@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Morphism properties that are inverted by a functor
 

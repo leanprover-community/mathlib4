@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
+set_option doc.verso.suggestions false
+
 /-!
 # Partial homeomorphisms: composition
 

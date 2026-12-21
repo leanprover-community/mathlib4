@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Group and ring filter bases
 

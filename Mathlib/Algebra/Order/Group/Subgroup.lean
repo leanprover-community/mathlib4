@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Order.Hom.Monoid
 
+set_option doc.verso.suggestions false
+
 /-!
 # Linearly ordered subgroups
 

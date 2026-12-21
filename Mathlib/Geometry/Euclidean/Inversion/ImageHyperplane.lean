@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Geometry.Euclidean.PerpBisector
 
+set_option doc.verso.suggestions false
+
 /-!
 # Image of a hyperplane under inversion
 

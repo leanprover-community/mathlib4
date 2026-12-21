@@ -10,6 +10,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Diam
 
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
+set_option doc.verso.suggestions false
+
 /-!
 # Strongly regular graphs
 

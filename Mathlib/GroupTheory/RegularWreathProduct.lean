@@ -10,6 +10,8 @@ public import Mathlib.Data.Finite.Perm
 public import Mathlib.Data.Nat.Multiplicity
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso.suggestions false
+
 /-!
 # Regular wreath product
 

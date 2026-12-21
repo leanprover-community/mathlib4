@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.GuitartExact.VerticalComposition
 
+set_option doc.verso.suggestions false
+
 /-!
 # The opposite of a Guitart exact square
 

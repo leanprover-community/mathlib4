@@ -10,6 +10,8 @@ public import Mathlib.Order.Hom.CompleteLattice
 
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multicoequalizer diagrams in complete lattices
 

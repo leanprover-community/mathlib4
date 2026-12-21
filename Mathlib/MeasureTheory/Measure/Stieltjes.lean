@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso.suggestions false
+
 /-!
 # Stieltjes measures on the real line
 

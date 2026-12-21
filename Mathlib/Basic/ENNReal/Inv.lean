@@ -9,6 +9,8 @@ public import Mathlib.Basic.ENNReal.Operations
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso.suggestions false
+
 /-!
 # Results about division in extended non-negative reals
 

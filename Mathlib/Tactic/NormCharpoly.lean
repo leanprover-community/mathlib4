@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Matrix.Parsing
 
 meta import Mathlib.Tactic.Hessenberg.CoeffList
 
+set_option doc.verso.suggestions false
+
 /-!
 # `eval_charpoly`: characteristic polynomials of matrix literals
 

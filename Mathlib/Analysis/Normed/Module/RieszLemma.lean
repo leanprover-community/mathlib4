@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Applications of the Hausdorff distance in normed spaces
 

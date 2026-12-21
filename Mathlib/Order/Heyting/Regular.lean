@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Heyting regular elements
 

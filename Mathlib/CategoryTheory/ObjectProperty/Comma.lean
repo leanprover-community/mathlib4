@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of objects in comma categories
 -/

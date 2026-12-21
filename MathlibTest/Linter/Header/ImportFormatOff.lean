@@ -18,4 +18,6 @@ set_option linter.style.header.imports false
 
 #guard_msgs in
 set_option linter.style.header true in
+set_option doc.verso.suggestions false
+
 /-! -/

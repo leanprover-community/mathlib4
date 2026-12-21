@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Filter
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Sum
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pullback of a measure
 

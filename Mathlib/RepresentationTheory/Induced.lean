@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RepresentationTheory.Coinvariants
 
+set_option doc.verso.suggestions false
+
 /-!
 # Induced representations
 

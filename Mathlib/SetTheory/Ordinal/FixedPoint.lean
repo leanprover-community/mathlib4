@@ -9,6 +9,8 @@ public import Mathlib.Logic.Small.List
 public import Mathlib.SetTheory.Ordinal.Enum
 public import Mathlib.SetTheory.Ordinal.Exponential
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fixed points of normal functions
 

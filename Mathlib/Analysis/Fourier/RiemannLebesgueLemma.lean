@@ -12,6 +12,8 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Riemann-Lebesgue Lemma
 

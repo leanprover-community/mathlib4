@@ -7,6 +7,8 @@ public import Mathlib.Tactic.DeriveCountable
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests of the `Countable` deriving handler
 -/

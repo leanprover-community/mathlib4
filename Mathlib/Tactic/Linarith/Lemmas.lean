@@ -11,6 +11,8 @@ public import Mathlib.Data.Ineq
 public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Tactic.Ineq
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas for `linarith`.
 

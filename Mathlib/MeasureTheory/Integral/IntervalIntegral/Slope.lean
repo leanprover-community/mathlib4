@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Slope
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Some properties of the interval integral of `fun x ↦ slope f x (x + c)`, given a constant `c : ℝ`
 

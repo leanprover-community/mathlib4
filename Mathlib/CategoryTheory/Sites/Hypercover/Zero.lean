@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Precoverage
 
+set_option doc.verso.suggestions false
+
 /-!
 # 0-hypercovers
 

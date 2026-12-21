@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Constructions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Homeomorphisms between quotient spaces
 -/

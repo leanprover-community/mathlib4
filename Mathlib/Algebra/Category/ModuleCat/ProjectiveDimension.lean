@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 
 import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
 
+set_option doc.verso.suggestions false
+
 /-!
 # Projective Dimension in ModuleCat
 

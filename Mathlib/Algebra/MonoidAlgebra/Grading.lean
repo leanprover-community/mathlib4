@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 
 import Mathlib.Algebra.MonoidAlgebra.Support
 
+set_option doc.verso.suggestions false
+
 /-!
 # Internal grading of an `AddMonoidAlgebra`
 

@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Rat.Floor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Floor Function for Non-negative Rational Numbers
 

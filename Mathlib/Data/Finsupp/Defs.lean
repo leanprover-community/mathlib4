@@ -10,6 +10,8 @@ public import Mathlib.Algebra.FiniteSupport.Defs
 public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Data.Multiset.Find
 
+set_option doc.verso.suggestions false
+
 /-!
 # Type of functions with finite support
 

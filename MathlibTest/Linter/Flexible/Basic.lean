@@ -14,6 +14,8 @@ set_option linter.flexible true
 set_option linter.unusedVariables false
 set_option linter.unusedTactic false
 
+set_option doc.verso.suggestions false
+
 /-! # Basic tests for the flexible linter
 
 This file contains basic tests for the flexible linter, which do not require any advanced imports.

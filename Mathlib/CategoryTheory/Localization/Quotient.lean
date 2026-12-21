@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
+set_option doc.verso.suggestions false
+
 /-!
 # Localization of quotient categories
 

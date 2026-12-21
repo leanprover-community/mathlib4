@@ -9,6 +9,8 @@ public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Logic.Function.Defs
 public import Mathlib.Tactic.Ext
 
+set_option doc.verso.suggestions false
+
 /-!
 # The type of nonnegative elements
 

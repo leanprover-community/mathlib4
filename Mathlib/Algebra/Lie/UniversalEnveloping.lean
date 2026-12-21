@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Universal enveloping algebra
 

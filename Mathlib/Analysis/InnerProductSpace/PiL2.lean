@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Util.Superscript
 
+set_option doc.verso.suggestions false
+
 /-!
 # `L²` inner product space structure on finite products of inner product spaces
 

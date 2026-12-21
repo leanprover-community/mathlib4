@@ -5,6 +5,8 @@ set_option doc.verso.suggestions false
 
 open Lake DSL
 
+set_option doc.verso.suggestions false
+
 /-!
 # Mathlib dependencies on upstream projects
 -/

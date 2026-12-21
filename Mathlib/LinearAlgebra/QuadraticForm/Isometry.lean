@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Isometric linear maps
 

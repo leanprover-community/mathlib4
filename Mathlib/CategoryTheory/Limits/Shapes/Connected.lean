@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 
+set_option doc.verso.suggestions false
+
 /-!
 # Connected shapes
 

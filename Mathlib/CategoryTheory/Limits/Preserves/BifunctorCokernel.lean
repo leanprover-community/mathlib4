@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso.suggestions false
+
 /-!
 # Action of bifunctors on cokernels
 

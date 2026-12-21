@@ -10,6 +10,8 @@ public import Mathlib.Order.Bounds.Image
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.Hom.Set
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of complete lattices
 

@@ -6,6 +6,8 @@ import Batteries.Logic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 `congr(...)` tests needing no additional imports
 -/

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+set_option doc.verso.suggestions false
+
 /-!
 # Locally directed covers
 

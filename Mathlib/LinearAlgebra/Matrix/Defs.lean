@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices
 

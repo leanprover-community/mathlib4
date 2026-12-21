@@ -170,6 +170,8 @@ example : True := by
   success_if_fail_with_msg "internal exception #5" done
   exact .intro
 
+set_option doc.verso.suggestions false
+
 /-!
 Testing that it does not flag tactics that do nothing.
 This used to trigger the multigoal linter.

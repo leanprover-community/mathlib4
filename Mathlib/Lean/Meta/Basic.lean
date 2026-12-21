@@ -9,6 +9,8 @@ public import Mathlib.Init
 
 import Lean.Meta.Coe
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additions to `Lean.Meta.Basic`
 

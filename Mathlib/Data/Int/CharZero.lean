@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Data.Int.Cast.Field
 public import Mathlib.Data.Int.Cast.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Injectivity of `Int.Cast` into characteristic zero rings and fields.
 -/

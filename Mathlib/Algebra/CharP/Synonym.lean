@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Order.Ring.Synonym
 
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic of the order type synonyms
 

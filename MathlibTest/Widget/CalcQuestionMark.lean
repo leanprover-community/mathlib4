@@ -4,6 +4,8 @@ import Mathlib.Tactic.Widget.Calc
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 Note that while the suggestions look incorrectly indented here,
 this is an artifact of the rendering to a string for `guard_msgs` ({url}`https://github.com/leanprover/lean4/issues/7191`).

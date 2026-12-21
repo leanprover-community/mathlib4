@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 
 import Mathlib.RingTheory.Congruence.BigOperators
 
+set_option doc.verso.suggestions false
+
 /-!
 # The universal divided power algebra
 

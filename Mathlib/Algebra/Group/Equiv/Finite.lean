@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finite types with addition/multiplications
 

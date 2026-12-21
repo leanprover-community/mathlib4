@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GradedFunLike
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Homomorphisms of graded (semi)rings
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bifibrant objects
 

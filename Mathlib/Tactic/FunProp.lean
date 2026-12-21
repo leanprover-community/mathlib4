@@ -15,6 +15,8 @@ public import Mathlib.Tactic.FunProp.Attr
 public import Mathlib.Tactic.FunProp.Elab
 public import Mathlib.Tactic.FunProp.FunctionData
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tactic `fun_prop` for proving function properties like `Continuous f`, `Differentiable ℝ f`, ...
 

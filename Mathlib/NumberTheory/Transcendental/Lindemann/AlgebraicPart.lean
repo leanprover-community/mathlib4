@@ -14,6 +14,8 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Lindemann-Weierstrass theorem
 

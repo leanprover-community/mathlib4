@@ -11,6 +11,8 @@ public meta import Lean.Meta.Tactic.Generalize
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Backwards compatibility shim for `generalize`.
 

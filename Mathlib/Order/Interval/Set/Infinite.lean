@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Finite.Basic
 
 import Mathlib.Order.Interval.Set.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Infinitude of intervals
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Algebraic.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials and adjoining transcendental elements
 

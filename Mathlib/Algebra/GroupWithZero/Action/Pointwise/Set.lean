@@ -11,6 +11,8 @@ public import Mathlib.Algebra.GroupWithZero.Action.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Units
 import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise operations of sets in a group with zero
 

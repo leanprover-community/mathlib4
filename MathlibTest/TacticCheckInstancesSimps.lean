@@ -9,6 +9,8 @@ set_option doc.verso.suggestions false
 
 set_option linter.tacticCheckInstances true
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `tacticCheckInstances` linter on `@[simps]` projections
 -/

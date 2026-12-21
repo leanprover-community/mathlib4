@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Push.Attr
 
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option doc.verso.suggestions false
+
 /-!
 # Nontrivial types
 

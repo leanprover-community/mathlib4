@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudo-metric spaces
 

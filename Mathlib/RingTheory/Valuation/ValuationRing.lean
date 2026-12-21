@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.Valuation.Integers
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso.suggestions false
+
 /-!
 # Valuation Rings
 

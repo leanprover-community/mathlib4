@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Circular order hierarchy
 

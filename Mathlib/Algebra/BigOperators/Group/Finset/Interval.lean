@@ -10,6 +10,8 @@ public import Mathlib.Data.Int.Interval
 
 import Mathlib.Algebra.CharP.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sums/products over integer intervals
 

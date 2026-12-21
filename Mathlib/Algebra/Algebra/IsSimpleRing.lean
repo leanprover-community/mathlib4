@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.SimpleRing.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Facts about algebras when the coefficient ring is a simple ring
 -/

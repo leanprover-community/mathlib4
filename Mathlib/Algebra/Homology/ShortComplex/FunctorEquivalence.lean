@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Short complexes in functor categories
 

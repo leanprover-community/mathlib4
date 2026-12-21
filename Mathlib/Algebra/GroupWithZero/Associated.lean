@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Prime.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Associated elements.
 

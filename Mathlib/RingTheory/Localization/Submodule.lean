@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Localization.Ideal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Submodules in localizations of commutative rings
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetry of the second derivative
 

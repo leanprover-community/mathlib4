@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Tilted
 
+set_option doc.verso.suggestions false
+
 /-!
 # Log-likelihood Ratio
 

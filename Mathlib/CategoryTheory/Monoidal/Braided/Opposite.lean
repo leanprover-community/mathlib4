@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Braided category structures on opposite categories
 

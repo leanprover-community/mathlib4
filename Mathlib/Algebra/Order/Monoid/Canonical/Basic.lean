@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extra lemmas about canonically ordered monoids
 -/

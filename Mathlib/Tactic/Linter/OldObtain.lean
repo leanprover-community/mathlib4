@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # The `oldObtain` linter, against stream-of-consciousness `obtain`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Face.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The face lattice of a pointed cone
 

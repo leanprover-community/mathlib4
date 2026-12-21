@@ -10,6 +10,8 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.DenseEmbedding
 
+set_option doc.verso.suggestions false
+
 /-!
 # Further properties of homeomorphisms
 

@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.Ind
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Limits.Preserves.Over
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ind and pro-properties
 

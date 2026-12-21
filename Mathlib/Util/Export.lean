@@ -9,6 +9,8 @@ public meta import Lean.CoreM
 public meta import Lean.Util.FoldConsts
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # A rudimentary export format
 

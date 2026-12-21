@@ -14,6 +14,8 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
 import Mathlib.Topology.UniformSpace.Compact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extended metric spaces
 

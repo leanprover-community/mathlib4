@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finsupp.Single
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additive monoid structure on `ι →₀ M`
 -/

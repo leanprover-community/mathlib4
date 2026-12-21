@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Ring.Divisibility.Basic
 
 import Mathlib.Algebra.GroupWithZero.Commute
 
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators on a list in rings
 

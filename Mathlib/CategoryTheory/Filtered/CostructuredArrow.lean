@@ -12,6 +12,8 @@ import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 import Mathlib.CategoryTheory.Limits.Preserves.Grothendieck
 
+set_option doc.verso.suggestions false
+
 /-!
 # Inferring Filteredness from Filteredness of Costructured Arrow Categories
 

@@ -11,6 +11,8 @@ public import Mathlib.Control.Monad.Writer
 import Mathlib.Control.Lawful
 import Mathlib.Control.Monad.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuation Monad
 

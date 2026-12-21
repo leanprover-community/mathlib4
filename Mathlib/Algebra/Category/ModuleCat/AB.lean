@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 
+set_option doc.verso.suggestions false
+
 /-!
 # AB axioms in module categories
 

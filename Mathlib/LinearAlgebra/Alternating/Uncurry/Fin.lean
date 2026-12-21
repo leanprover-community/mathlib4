@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Alternating.Curry
 
 import Mathlib.Data.Fin.Parity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Uncurrying alternating maps
 

@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)limits of functors out of `SingleObj M`
 

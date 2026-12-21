@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
 
+set_option doc.verso.suggestions false
+
 /-!
 # Convex polytopes
 

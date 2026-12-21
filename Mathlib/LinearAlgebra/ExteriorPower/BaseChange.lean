@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 
+set_option doc.verso.suggestions false
+
 /-!
 # Base change of exterior powers
 

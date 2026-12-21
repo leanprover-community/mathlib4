@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dual vector spaces
 

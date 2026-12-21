@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.FiniteSupport.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of support
 -/

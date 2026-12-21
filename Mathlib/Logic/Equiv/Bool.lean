@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Equiv.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalences involving `Bool`
 

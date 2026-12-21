@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Homology
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-isomorphisms of short complexes
 

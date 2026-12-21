@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic  -- shake: keep (tactic dependency)
 
+set_option doc.verso.suggestions false
+
 /-!
 # The `name_poly_vars` command
 

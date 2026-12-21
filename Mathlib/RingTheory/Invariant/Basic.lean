@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Invariant.Defs
 
 import Mathlib.RingTheory.Ideal.GoingUp
 
+set_option doc.verso.suggestions false
+
 /-!
 # Invariant Extensions of Rings
 

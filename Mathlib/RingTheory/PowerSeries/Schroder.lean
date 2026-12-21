@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Enumerative.Schroder
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Schröder Numbers Power Series
 

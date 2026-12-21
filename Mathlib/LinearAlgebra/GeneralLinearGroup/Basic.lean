@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Equiv.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The general linear group of linear maps
 

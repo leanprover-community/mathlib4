@@ -12,6 +12,8 @@ import Mathlib.Algebra.DirectSum.AddChar
 import Mathlib.Algebra.Field.ModEq
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pontryagin duality for finite abelian groups
 

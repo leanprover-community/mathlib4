@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Sites.Continuous
 
 import Mathlib.CategoryTheory.Sites.LeftExact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pullback of sheaves
 

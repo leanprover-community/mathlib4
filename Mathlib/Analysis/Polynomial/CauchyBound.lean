@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Field.Basic
 
 import Mathlib.Algebra.Order.Field.GeomSum
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cauchy's bound on polynomial roots.
 

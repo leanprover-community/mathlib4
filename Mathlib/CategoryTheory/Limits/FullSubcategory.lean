@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits in full subcategories
 

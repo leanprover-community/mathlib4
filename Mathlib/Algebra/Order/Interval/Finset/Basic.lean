@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Algebra.Order.Interval.Set.Monoid
 public import Mathlib.Order.Interval.Finset.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic properties of finset intervals
 

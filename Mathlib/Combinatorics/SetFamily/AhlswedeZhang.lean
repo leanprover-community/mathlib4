@@ -13,6 +13,8 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Ahlswede-Zhang identity
 

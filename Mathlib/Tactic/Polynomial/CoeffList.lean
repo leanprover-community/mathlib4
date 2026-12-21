@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.List.DropRight
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial arithmetic on lists of coefficients
 

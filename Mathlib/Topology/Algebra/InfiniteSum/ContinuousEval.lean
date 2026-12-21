@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Hom.ContinuousEvalConst
 
+set_option doc.verso.suggestions false
+
 /-! # Applying an infinite sum of functions
 
 This file provides lemmas for `(∏'[L] n, f n) x` and `(∑'[L] n, f n) x` where `f` is a family of

@@ -4,6 +4,8 @@ import Mathlib.Data.Finset.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 Tests that `List.choose` and friends all reduce appropriately.
 

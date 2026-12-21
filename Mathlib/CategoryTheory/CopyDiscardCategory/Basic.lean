@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Comon_
 
+set_option doc.verso.suggestions false
+
 /-!
 # Copy-Discard Categories
 

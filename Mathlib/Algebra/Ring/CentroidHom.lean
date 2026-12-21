@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.Hom
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso.suggestions false
+
 /-!
 # Centroid homomorphisms
 

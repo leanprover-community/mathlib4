@@ -10,6 +10,8 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.NumberTheory.Zsqrtd.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Gaussian integers
 

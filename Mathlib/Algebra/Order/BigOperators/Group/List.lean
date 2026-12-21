@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
 
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators on a list in ordered groups
 

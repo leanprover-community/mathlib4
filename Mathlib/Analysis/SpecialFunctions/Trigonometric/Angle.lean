@@ -12,6 +12,8 @@ public import Mathlib.Topology.Instances.Sign
 import Mathlib.Algebra.CharZero.Quotient
 import Mathlib.Algebra.Order.Ring.Interval
 
+set_option doc.verso.suggestions false
+
 /-!
 # The type of angles
 

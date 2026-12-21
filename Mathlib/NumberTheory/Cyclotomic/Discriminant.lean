@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Discriminant of cyclotomic fields
 

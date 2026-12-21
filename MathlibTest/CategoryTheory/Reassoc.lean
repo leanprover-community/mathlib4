@@ -50,6 +50,8 @@ info: Tests.Reassoc.foo_iso_assoc.{v₁, u₁} {C : Type u₁} [Category.{v₁, 
 #guard_msgs in
 #check foo_iso_assoc
 
+set_option doc.verso.suggestions false
+
 /-!
 Test that `reassoc_of% foo` works even though the category is not yet known.
 -/

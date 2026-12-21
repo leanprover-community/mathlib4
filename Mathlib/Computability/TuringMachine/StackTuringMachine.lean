@@ -10,6 +10,8 @@ public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Turing machines
 

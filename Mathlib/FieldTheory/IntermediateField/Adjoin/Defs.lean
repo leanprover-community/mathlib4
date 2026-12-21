@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoining Elements to Fields
 

@@ -9,6 +9,8 @@ public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso.suggestions false
+
 /-!
 # Semicontinuous maps
 

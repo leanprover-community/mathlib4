@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunctions in bicategories
 

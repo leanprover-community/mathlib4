@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.Pointwise
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the quotient group
 

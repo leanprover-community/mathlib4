@@ -156,6 +156,8 @@ variable (p : Set Nat → Prop) in
 variable (p : List Nat → Prop) in
 #check ∀ s, ∃ t ⊆ s, p t
 
+set_option doc.verso.suggestions false
+
 /-!
 These tests show something that used to be possible, but does not work anymore:
 If you write `_ ⊆ _`, the type cannot be inferred, and hence, elaboration of this term

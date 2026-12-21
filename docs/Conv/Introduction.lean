@@ -8,6 +8,8 @@ module
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # Introduction to the conversion mode tactic
 
 Inside a tactic block, one can use the `conv` tactic to enter conversion

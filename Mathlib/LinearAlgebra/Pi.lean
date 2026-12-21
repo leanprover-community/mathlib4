@@ -12,6 +12,8 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 import Mathlib.Data.Fintype.Option
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pi types of modules
 

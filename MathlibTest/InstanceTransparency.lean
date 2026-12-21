@@ -4,6 +4,8 @@ import Mathlib.Basic.Real.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # Test transparency level of `Div` field in `DivInvMonoid`
 
 It is desirable that particular `DivInvMonoid`s have their `Div` instance not unfold at `.instance`

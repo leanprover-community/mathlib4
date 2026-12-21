@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.SingleHomology
 
+set_option doc.verso.suggestions false
+
 /-!
 # Injective resolutions
 

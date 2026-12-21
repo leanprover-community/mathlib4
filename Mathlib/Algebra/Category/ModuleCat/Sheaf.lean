@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.AlgCat.TensorAlgebra
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves of modules over a sheaf of rings
 

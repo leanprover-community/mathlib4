@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
 
+set_option doc.verso.suggestions false
+
 /-!
 # Doubling and difference constants
 

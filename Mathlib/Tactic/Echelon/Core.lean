@@ -8,6 +8,8 @@ module
 public meta import Qq
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Parameterized computation core for the Bareiss elimination
 

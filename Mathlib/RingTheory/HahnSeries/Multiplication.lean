@@ -12,6 +12,8 @@ public import Mathlib.Data.Finset.SMulAntidiagonal
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.RingTheory.HahnSeries.Addition
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative properties of Hahn series
 

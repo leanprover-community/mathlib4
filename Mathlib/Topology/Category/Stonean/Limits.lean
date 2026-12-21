@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Category.CompHausLike.Limits
 public import Mathlib.Topology.Category.Stonean.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Explicit limits and colimits
 

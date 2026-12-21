@@ -7,6 +7,8 @@ import all Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for mathlib's text-based linters
 -/

@@ -15,6 +15,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C]
 
+set_option doc.verso.suggestions false
+
 /-! reassoc on a clean lemma, no warning expected. -/
 
 #guard_msgs in

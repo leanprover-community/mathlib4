@@ -6,6 +6,8 @@ public import Mathlib.Tactic.Positivity
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `positivity` cache
 
 `trace.Tactic.positivity.cache` prints one line for every lookup that is answered from the cache.

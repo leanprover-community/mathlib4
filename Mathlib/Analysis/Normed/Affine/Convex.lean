@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Simplices in normed affine spaces
 

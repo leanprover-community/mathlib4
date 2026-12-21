@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GroupWithZero.Basic
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 
+set_option doc.verso.suggestions false
+
 /-!
 # Conjugation action of a group with zero on itself
 -/

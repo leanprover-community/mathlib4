@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.CharacterModule
 
 import Mathlib.Algebra.Category.Grp.EpiMono
 
+set_option doc.verso.suggestions false
+
 /-!
 # Category of abelian groups has enough injectives
 

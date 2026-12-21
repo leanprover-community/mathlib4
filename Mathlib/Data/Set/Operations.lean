@@ -11,6 +11,8 @@ public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Data.Subtype
 public import Mathlib.Tactic.CrossRefAttribute
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions about sets
 

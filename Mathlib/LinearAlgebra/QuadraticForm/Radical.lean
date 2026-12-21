@@ -9,6 +9,8 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 
+set_option doc.verso.suggestions false
+
 /-!
 # The radical of a quadratic form
 

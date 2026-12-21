@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 
 import Mathlib.CategoryTheory.Limits.FullSubcategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # Full subcategories of Galois categories
 

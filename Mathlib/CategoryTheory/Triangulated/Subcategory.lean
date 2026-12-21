@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Localization.Triangulated
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
+set_option doc.verso.suggestions false
+
 /-! # Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,

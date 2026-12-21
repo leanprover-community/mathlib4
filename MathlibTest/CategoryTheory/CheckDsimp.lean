@@ -6,6 +6,8 @@ import Mathlib.CategoryTheory.Products.Associator
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Testing the `@[defeq]` attribute on some important equalities in category theory
 

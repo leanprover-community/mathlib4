@@ -8,6 +8,8 @@ module
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Order.RelClasses
 
+set_option doc.verso.suggestions false
+
 /-!
 # Relation homomorphisms, embeddings, isomorphisms
 

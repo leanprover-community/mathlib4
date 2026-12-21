@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.RootSystem.Irreducible
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso.suggestions false
+
 /-!
 # Structural lemmas about finite crystallographic root pairings
 

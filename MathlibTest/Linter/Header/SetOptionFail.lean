@@ -27,6 +27,8 @@ even if we have a lot of `set_option`s above, and that it ignores & warns about 
 /--
 warning: The module doc-string for a file should be the first command after the imports
 and any necessary `set_option` commands, and should not be preceded by `in`.
+set_option doc.verso.suggestions false
+
 Please, add a module doc-string (`/-! ... -/`) before `set_option linter.style.header false in
 def foo :=
   37`.

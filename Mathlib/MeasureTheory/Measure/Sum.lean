@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.CompleteLattice
 
 import Mathlib.MeasureTheory.Measure.Filter
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sums of measures
 

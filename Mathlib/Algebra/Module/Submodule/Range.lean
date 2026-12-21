@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso.suggestions false
+
 /-!
 # Range of linear maps
 

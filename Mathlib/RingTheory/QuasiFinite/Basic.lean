@@ -16,6 +16,8 @@ import Mathlib.RingTheory.Localization.Submodule
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 import Mathlib.RingTheory.TensorProduct.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-finite algebras
 

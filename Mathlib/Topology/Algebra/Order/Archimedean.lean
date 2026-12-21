@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Archimedean
 public import Mathlib.Topology.Algebra.Order.Group
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on archimedean groups and fields
 

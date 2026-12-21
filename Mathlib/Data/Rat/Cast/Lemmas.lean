@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Data.Rat.Cast.Defs
 public import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Some exiled lemmas about casting
 

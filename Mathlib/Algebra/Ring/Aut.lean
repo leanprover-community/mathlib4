@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Ring.Equiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ring automorphisms
 

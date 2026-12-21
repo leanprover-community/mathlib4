@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Diagonal matrices
 

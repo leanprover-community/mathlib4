@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
+set_option doc.verso.suggestions false
+
 /-!
 # Group-with-zero instances on spaces of zero-preserving morphisms
 -/

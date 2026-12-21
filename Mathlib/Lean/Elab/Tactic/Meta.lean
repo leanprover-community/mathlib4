@@ -11,6 +11,8 @@ public meta import Lean.Elab.SyntheticMVars
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additions to `Lean.Elab.Tactic.Meta`
 -/

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PairingCore
 public import Mathlib.Order.OrderIsoNat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Rank functions for pairings
 

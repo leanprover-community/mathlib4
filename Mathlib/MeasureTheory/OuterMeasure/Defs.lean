@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Order.Real
 
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions of an outer measure and the corresponding `FunLike` class
 

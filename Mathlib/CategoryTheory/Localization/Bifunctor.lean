@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting of bifunctors
 

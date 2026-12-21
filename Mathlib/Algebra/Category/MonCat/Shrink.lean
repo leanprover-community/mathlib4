@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.MonCat.Basic
 public import Mathlib.Algebra.Group.Shrink
 public import Mathlib.CategoryTheory.ShrinkYoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # Shrinking a functor to `MonCat`
 

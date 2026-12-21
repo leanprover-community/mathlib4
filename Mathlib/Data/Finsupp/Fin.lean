@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finsupp.Single
 
+set_option doc.verso.suggestions false
+
 /-!
 # `cons` and `tail` for maps `Fin n →₀ M`
 

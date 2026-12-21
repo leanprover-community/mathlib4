@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Action.TypeTags
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pretransitive group actions
 

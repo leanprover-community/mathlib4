@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete Valuations
 

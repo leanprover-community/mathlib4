@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Initial and terminal objects in the category of functors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pushforward of presheaves of modules
 

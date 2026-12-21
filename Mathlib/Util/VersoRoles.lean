@@ -11,6 +11,8 @@ public meta import Mathlib.Tactic.Linter.Style -- To silence `defsWithUnderscore
 
 import Mathlib.Tactic.Linter.Header -- Since this file is imported by `Mathlib.Init`.
 
+set_option doc.verso.suggestions false
+
 /-!
 # Verso docstring roles
 

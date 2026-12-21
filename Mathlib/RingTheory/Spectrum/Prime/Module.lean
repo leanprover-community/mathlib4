@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Support
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subsets of prime spectra related to modules
 

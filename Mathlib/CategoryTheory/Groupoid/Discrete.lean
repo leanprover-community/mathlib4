@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete categories are groupoids
 -/

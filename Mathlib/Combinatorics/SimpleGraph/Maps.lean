@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 
 import Mathlib.Data.FunLike.Fintype
 
+set_option doc.verso.suggestions false
+
 /-!
 # Maps between graphs
 

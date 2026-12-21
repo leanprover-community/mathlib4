@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Star Graphs
 

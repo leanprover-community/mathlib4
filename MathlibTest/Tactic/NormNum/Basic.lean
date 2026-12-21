@@ -10,6 +10,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for `norm_num` extensions
 -/

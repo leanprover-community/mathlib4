@@ -288,6 +288,8 @@ example {i : Nat} {l : List Nat} (h) : l[i] = l[i] := by
 
 section withoutProofIrrelevance
 
+set_option doc.verso.suggestions false
+
 /-! Demonstrate that disabling proof irrelevance can be useful for `setm` --/
 
 /- This test fails due to the current interaction of metavariable assigment and proof irrelevance,

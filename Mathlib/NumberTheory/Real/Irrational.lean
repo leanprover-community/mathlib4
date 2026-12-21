@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Algebraic.Basic
 
 import Mathlib.Data.Nat.Prime.Int
 
+set_option doc.verso.suggestions false
+
 /-!
 # Irrational real numbers
 

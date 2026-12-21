@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Order.Interval.Finset.SignedDist
 
+set_option doc.verso.suggestions false
+
 /-!
 # Block triangular matrices with vanishing diagonals
 

@@ -11,6 +11,8 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.ZMultiples
 
+set_option doc.verso.suggestions false
+
 /-!
 # The action of the modular group SL(2, ℤ) on the upper half-plane
 

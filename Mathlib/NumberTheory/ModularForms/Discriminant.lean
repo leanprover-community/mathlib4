@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 
 import Mathlib.Analysis.Normed.Ring.InfiniteProd
 
+set_option doc.verso.suggestions false
+
 /-!
 # The modular discriminant Δ
 

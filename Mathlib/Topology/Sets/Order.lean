@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sets.Closeds
 
+set_option doc.verso.suggestions false
+
 /-!
 # Clopen upper sets
 

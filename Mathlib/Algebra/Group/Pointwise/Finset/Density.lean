@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import Mathlib.Data.Finset.Density
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theorems about the density of pointwise operations on finsets.
 -/

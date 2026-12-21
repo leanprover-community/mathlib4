@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of objects on preadditive categories equipped with shift
 

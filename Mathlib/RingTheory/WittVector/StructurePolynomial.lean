@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.WittVector.WittPolynomial
 
 import Mathlib.FieldTheory.Finite.Polynomial
 
+set_option doc.verso.suggestions false
+
 /-!
 # Witt structure polynomials
 

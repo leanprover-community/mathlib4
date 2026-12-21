@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions involving sets of sets.
 

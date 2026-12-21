@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
+set_option doc.verso.suggestions false
+
 /-!
 # Almost prime numbers
 

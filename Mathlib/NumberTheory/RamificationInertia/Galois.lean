@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Invariant.Galois
 public import Mathlib.RingTheory.RamificationInertia.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification theory in Galois extensions of Dedekind domains
 

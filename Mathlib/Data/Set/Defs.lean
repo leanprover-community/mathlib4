@@ -8,6 +8,8 @@ module
 public import Batteries.Util.ExtendedBinder
 public import Mathlib.Tactic.SetNotationForOrder
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sets
 

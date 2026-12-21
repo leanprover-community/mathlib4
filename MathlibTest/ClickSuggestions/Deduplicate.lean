@@ -5,6 +5,8 @@ public import Mathlib.Tactic.ClickSuggestions.Util
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 This file tests `isExplicitEq`, the function used to decide when two expressions are the same
 and should be deduplicated.

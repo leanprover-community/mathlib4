@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuity of power functions
 

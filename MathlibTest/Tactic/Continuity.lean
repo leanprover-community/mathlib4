@@ -76,6 +76,8 @@ example (f : C(X × Y, Z)) (a : X) : Continuous (Function.curry f a) := --by con
 
 end basic
 
+set_option doc.verso.suggestions false
+
 /-! Some tests of the `comp_of_eq` lemmas -/
 
 example {α β : Type _} [TopologicalSpace α] [TopologicalSpace β] {x₀ : α} (f : α → α → β)

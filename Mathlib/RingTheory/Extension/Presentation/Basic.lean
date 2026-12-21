@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.MvPolynomial.Localization
 
 import Mathlib.Algebra.MvPolynomial.CommRing
 
+set_option doc.verso.suggestions false
+
 /-!
 # Presentations of algebras
 

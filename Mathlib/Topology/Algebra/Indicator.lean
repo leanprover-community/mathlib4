@@ -10,6 +10,8 @@ public import Mathlib.Topology.Clopen
 
 import Mathlib.Topology.Piecewise
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuity of indicator functions
 -/

@@ -14,6 +14,8 @@ public import Mathlib.Topology.ContinuousMap.CocompactMap
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.GroupTheory.Complement
 
+set_option doc.verso.suggestions false
+
 /-!
 # Measures on Groups
 

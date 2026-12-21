@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso.suggestions false
+
 /-!
 # Some basic lemmas for manipulating `Ext` over `ModuleCat`
 -/

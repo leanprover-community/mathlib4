@@ -15,6 +15,8 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso.suggestions false
+
 /-!
 # Affine maps
 

@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Bialgebra.Basic
 
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
+set_option doc.verso.suggestions false
+
 /-!
 # Frobenius equations
 

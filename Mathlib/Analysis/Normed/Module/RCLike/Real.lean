@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic facts about real (semi)normed spaces
 

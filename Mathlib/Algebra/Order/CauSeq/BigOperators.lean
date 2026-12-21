@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Order.CauSeq.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Rat.Floor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cauchy sequences and big operators
 

@@ -11,6 +11,8 @@ section
 variable {ι M : Type*} [CommMonoid M] [AddCommMonoid M] [Fintype ι] {s : Finset ι} {p : ι → Prop}
   [DecidablePred p] {f : ι → M}
 
+set_option doc.verso.suggestions false
+
 /-! # Big operators over a finset -/
 
 /-- info: ∑ i ∈ s, f i : M -/

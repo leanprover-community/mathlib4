@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.Ordered
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous maps as a lattice ordered group
 -/

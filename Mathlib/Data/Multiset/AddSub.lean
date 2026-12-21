@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.Multiset.Count
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sum and difference of multisets
 

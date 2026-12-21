@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fermat Pseudoprimes
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Simps.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Simps attribute
 

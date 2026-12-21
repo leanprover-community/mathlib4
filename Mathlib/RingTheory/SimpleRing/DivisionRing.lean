@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Simple
 
+set_option doc.verso.suggestions false
+
 /-!
 # Simple modules over division rings
 

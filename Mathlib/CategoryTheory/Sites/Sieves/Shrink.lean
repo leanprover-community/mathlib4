@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.ShrinkYoneda
 public import Mathlib.CategoryTheory.Sites.Sieves.Presheaf
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Shrinking sieve functors
 

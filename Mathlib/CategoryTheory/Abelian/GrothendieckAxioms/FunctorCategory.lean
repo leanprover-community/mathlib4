@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # AB axioms in functor categories
 

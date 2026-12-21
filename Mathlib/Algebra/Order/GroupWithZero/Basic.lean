@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Monotonicity.Attr
 import Mathlib.Data.Set.Function
 import Mathlib.Order.MinMax
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas on the monotone multiplication typeclasses
 

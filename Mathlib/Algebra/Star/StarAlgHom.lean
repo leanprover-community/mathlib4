@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star algebras
 

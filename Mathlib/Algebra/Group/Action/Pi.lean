@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Set.Piecewise
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pi instances for multiplicative actions
 

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.Yoneda
 
 import Mathlib.CategoryTheory.Generator.Abelian
 
+set_option doc.verso.suggestions false
+
 /-!
 # Embedding opposites of Grothendieck categories
 

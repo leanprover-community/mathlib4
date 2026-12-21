@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.RingTheory.Coalgebra.Primitive
 
+set_option doc.verso.suggestions false
+
 /-!
 # Primitive elements in a bialgebra
 

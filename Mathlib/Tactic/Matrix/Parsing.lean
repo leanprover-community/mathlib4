@@ -13,6 +13,8 @@ import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.SetLike
 
+set_option doc.verso.suggestions false
+
 /-!
 # Parsing matrix literals
 

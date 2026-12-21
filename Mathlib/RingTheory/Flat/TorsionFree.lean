@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Flat.Tensor
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Ideal.IsPrincipal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Relationships between flatness and torsionfreeness.
 

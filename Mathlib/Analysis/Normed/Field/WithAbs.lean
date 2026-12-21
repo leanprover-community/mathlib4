@@ -13,6 +13,8 @@ public import Mathlib.FieldTheory.Separable
 
 import Mathlib.Analysis.Normed.Field.Instances
 
+set_option doc.verso.suggestions false
+
 /-!
 # WithAbs for fields
 

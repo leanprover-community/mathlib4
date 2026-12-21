@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso.suggestions false
+
 /-!
 # Classification of finite Cartan matrices
 

@@ -16,6 +16,8 @@ import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
+set_option doc.verso.suggestions false
+
 /-!
 # Rank of matrices
 

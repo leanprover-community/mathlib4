@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Collapsing covers
 

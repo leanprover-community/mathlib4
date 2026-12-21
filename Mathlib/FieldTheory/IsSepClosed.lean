@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Separably Closed Field
 

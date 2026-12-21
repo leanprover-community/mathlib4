@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Algebraic.Integral
 
+set_option doc.verso.suggestions false
+
 /-!
 # Denominators of elements of an algebra
 

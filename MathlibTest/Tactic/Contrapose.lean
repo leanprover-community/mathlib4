@@ -117,6 +117,8 @@ q : p → Prop
 example (p : Prop) (q : p → Prop) : (h : p) → q h := by
   contrapose
 
+set_option doc.verso.suggestions false
+
 /-! test contraposing `↔` -/
 
 example (p q : Prop) (h : p ↔ q) : ¬p ↔ ¬q := by

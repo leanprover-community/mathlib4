@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Teichmuller
 
+set_option doc.verso.suggestions false
+
 /-!
 # Untilt Function
 

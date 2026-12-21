@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.CategoryTheory.Yoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # The forgetful functor is corepresentable
 

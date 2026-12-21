@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Util.AtomM
 
+set_option doc.verso.suggestions false
+
 /-!
 # Running `AtomM` metaprograms recursively
 

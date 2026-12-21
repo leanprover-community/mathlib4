@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
+set_option doc.verso.suggestions false
+
 /-!
 # Connected sets and Hausdorff measure
 

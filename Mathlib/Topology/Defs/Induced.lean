@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Topology.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Induced and coinduced topologies
 

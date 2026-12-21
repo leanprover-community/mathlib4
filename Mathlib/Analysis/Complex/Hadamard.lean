@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hadamard three-lines Theorem
 

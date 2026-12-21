@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Functor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Left derived functors are triangulated
 

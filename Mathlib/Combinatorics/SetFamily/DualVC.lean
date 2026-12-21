@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SetFamily.Shatter
 
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso.suggestions false
+
 /-!
 # Assouad's dual VC bound
 

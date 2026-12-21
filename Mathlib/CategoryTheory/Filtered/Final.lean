@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 import Mathlib.CategoryTheory.Limits.Final.Connected
 
+set_option doc.verso.suggestions false
+
 /-!
 # Final functors with filtered (co)domain
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.Opposite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ring involutions
 

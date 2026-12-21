@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Products.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Categories of indexed families of objects.
 

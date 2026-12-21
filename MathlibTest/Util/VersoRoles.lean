@@ -8,6 +8,8 @@ import Mathlib.Util.VersoRoles
 import Lean.Elab.GuardMsgs
 import Mathlib.Tactic.Simps
 
+set_option doc.verso.suggestions false
+
 /-! # Tests for Mathlib's custom Verso docstring roles. -/
 
 library_note «migration role test» /-- A note used to test the `library_note` role. -/

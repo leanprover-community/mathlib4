@@ -11,6 +11,8 @@ public import Mathlib.Topology.UniformSpace.Matrix
 
 import Mathlib.Analysis.Matrix.Normed
 
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices with entries in a C⋆-algebra
 

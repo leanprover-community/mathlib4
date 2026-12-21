@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 
 import Mathlib.Algebra.QuadraticDiscriminant
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fixed points of isometries of the upper half-plane
 

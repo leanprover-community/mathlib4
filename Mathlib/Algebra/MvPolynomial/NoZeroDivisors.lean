@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.Algebra.MvPolynomial.Division
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate polynomials over integral domains
 

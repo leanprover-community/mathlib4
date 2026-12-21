@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.Algebra.Lie.Extension
 public import Mathlib.Algebra.Lie.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Semi-direct products
 

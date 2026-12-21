@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Ring.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # `PUnit` is a commutative ring
 

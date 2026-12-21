@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of functors to the idempotent completion
 

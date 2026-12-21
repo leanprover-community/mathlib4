@@ -13,6 +13,8 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 
+set_option doc.verso.suggestions false
+
 /-!
 # Index of a Subgroup
 

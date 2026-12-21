@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
+set_option doc.verso.suggestions false
+
 /-!
 # Construction of cochains by induction
 

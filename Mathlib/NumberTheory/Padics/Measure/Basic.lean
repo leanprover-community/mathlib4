@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.ProdApproximation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Abstract measures on topological spaces
 

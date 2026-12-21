@@ -11,6 +11,8 @@ public import Mathlib.Analysis.RCLike.Basic
 
 import Mathlib.Analysis.Normed.Module.Dual
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bipolar Theorem
 

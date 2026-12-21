@@ -11,6 +11,8 @@ import Mathlib.Algebra.CharP.Invertible
 import Mathlib.Data.Rat.Squarefree
 import Mathlib.RingTheory.Localization.NumDen
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic algebras over `ℚ`
 

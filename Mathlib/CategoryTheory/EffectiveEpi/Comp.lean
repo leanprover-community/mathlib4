@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of effective epimorphisms
 

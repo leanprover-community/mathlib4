@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Bivariate
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 
+set_option doc.verso.suggestions false
+
 /-!
 # Weierstrass equations and the nonsingular condition in affine coordinates
 

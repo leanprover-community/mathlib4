@@ -12,6 +12,8 @@ public import Mathlib.Order.Basic
 
 import Mathlib.Data.List.TakeDrop
 
+set_option doc.verso.suggestions false
+
 /-!
 # Prefixes, suffixes, infixes
 

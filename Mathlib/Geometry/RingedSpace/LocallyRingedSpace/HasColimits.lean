@@ -10,6 +10,8 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
 import Mathlib.CategoryTheory.Limits.Types.Coequalizers
 
+set_option doc.verso.suggestions false
+
 /-!
 # Colimits of LocallyRingedSpace
 

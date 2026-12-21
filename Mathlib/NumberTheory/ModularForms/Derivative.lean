@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentia
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of modular forms
 

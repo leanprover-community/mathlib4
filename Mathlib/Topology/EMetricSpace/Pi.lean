@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Indexed product of extended metric spaces
 -/

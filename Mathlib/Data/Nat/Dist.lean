@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Ring.Canonical
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Distance function on ℕ
 

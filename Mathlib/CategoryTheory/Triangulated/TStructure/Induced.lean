@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
 
+set_option doc.verso.suggestions false
+
 /-!
 # Induced t-structures
 

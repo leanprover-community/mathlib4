@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Data.Finsupp.SMul
 public import Mathlib.RingTheory.HahnSeries.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additive properties of Hahn series
 

@@ -9,6 +9,8 @@ open scoped NNReal ENNReal
 
 set_option linter.unnecessarySeqFocus false
 
+set_option doc.verso.suggestions false
+
 /-! # Operations of `ℝ≥0∞` and `ℝ≥0` -/
 
 example (a : ℝ≥0∞) (h : a ≠ ⊤) : (0 : ℝ≥0∞) ≤ a := by

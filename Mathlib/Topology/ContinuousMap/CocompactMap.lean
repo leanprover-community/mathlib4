@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cocompact continuous maps
 

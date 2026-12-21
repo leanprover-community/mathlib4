@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 import Mathlib.Algebra.Module.BigOperators
 
+set_option doc.verso.suggestions false
+
 /-!
 # Inclusion-exclusion principle
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso.suggestions false
+
 /-!
 # Jordan rings
 

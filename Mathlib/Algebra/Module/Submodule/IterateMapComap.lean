@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Ker
 
+set_option doc.verso.suggestions false
+
 /-!
 # Iterate maps and comaps of submodules
 

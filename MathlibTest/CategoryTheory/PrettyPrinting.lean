@@ -9,6 +9,8 @@ import Mathlib.CategoryTheory.Functor.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests that terms used in category theory pretty-print as expected
 -/

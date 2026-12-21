@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
+set_option doc.verso.suggestions false
+
 /-!
 # Whiskering sheaves by a functor
 

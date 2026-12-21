@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Set.Final
 public import Mathlib.Order.LatticeIntervals
 public import Mathlib.Order.SuccPred.Fin
 
+set_option doc.verso.suggestions false
+
 /-!
 # A structure to describe transfinite compositions
 

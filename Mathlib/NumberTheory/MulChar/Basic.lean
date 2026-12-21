@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.OrderOfElement
 
 import Mathlib.Algebra.CharP.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative characters of finite rings and fields
 

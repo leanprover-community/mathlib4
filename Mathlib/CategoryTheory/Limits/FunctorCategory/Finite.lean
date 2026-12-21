@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functor categories have finite limits when the target category does
 

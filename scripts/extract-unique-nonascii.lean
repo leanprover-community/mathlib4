@@ -11,6 +11,8 @@ public meta import Mathlib.Data.String.Defs
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 This script extracts all unique non-ascii characters from what is given via stdin
 (and deliberately excludes a few).

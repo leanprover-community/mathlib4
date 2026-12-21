@@ -14,6 +14,8 @@ public import Mathlib.Order.Setoid.Basic
 
 import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cauchy sequences
 

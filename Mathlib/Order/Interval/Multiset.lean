@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Interval.Finset.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals as multisets
 

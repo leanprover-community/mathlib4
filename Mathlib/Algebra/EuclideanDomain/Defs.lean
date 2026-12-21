@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Order.RelClasses
 
+set_option doc.verso.suggestions false
+
 /-!
 # Euclidean domains
 

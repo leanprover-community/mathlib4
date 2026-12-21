@@ -11,6 +11,8 @@ public import Mathlib.Condensed.Module
 
 import Mathlib.CategoryTheory.Sites.Coherent.LocallySurjective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Epimorphisms of condensed objects
 

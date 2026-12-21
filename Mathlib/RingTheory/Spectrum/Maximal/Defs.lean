@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Maximal spectrum of a commutative (semi)ring
 

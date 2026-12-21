@@ -10,6 +10,8 @@ public meta import Lean.PrettyPrinter
 public meta import Mathlib.Tactic.Explode.Datatypes
 public import Mathlib.Tactic.Explode.Pretty
 
+set_option doc.verso.suggestions false
+
 /-!
 # Explode command
 

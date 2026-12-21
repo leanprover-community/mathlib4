@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled exact functors
 

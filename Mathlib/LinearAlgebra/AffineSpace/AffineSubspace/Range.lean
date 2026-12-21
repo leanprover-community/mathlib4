@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Range of affine maps
 

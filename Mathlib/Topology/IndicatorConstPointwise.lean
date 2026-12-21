@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise convergence of indicator functions
 

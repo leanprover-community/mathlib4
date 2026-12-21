@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Lean.Meta.Basic
 public meta import Mathlib.Tactic.Inclusion.Core.Inclusion
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic API for `inclusion` extensions
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Order.WithBot
 
+set_option doc.verso.suggestions false
+
 /-!
 # Galois connections, insertions and coinsertions
 

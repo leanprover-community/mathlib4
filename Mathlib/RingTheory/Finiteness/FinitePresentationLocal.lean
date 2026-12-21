@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 
 import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 
+set_option doc.verso.suggestions false
+
 /-!
 # `Algebra.FinitePresentation` is local
 

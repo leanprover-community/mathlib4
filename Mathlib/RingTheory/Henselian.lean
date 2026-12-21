@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 import Mathlib.Algebra.Polynomial.Inductions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Henselian rings
 

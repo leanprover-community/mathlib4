@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Pointwise
 public import Mathlib.LinearAlgebra.Basis.SMul
 
+set_option doc.verso.suggestions false
+
 /-!
 # Affine bases and barycentric coordinates
 

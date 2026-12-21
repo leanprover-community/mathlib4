@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Hom.Defs
 
 import Mathlib.Algebra.Group.Commute.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative homomorphisms respect semiconjugation and commutation.
 -/

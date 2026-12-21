@@ -5,6 +5,8 @@ import Mathlib.Tactic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! Checks that some utilities are available already when importing `Mathlib.Tactic`. -/
 
 #guard_msgs (substring := true) in

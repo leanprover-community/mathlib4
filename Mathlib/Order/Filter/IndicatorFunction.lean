@@ -12,6 +12,8 @@ public import Mathlib.Order.Filter.AtTopBot.Defs
 
 import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso.suggestions false
+
 /-!
 # Indicator function and filters
 

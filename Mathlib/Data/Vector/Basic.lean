@@ -14,6 +14,8 @@ import Batteries.Data.Fin.Lemmas
 import Mathlib.Control.Applicative
 import Mathlib.Data.List.Nodup
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additional theorems and definitions about the `Vector` type
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Generators
 
+set_option doc.verso.suggestions false
+
 /-!
 # Evaluation of words
 

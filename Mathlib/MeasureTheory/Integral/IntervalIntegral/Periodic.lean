@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 import Mathlib.Topology.Algebra.Order.Floor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals of periodic functions
 

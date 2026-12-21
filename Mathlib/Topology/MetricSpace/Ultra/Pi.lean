@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ultrametric distances on pi types
 

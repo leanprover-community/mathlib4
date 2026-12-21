@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Localization.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of algebras
 

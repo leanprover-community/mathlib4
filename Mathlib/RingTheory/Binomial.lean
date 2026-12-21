@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Module
 
 import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial rings
 

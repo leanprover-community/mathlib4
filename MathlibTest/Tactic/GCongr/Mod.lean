@@ -10,6 +10,8 @@ public import Mathlib.Data.Int.ModEq
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-! # Modular arithmetic tests for the `gcongr` tactic -/
 
 variable {a b n x : ℤ}

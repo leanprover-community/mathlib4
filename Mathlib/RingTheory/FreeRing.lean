@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Free rings
 

@@ -8,6 +8,8 @@ public meta import Mathlib.Data.Finsupp.Notation
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Testing computability (and runtime) of antidiagonal
 -/

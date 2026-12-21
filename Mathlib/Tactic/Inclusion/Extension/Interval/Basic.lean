@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Tactic.Inclusion.Core.ToSet
 
+set_option doc.verso.suggestions false
+
 /-!
 # (possibly unbounded) intervals
 

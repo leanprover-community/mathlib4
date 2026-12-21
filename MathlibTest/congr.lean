@@ -322,6 +322,8 @@ example {α} [AddCommMonoid α] [PartialOrder α] {a b c d e f g : α} :
   ac_change a + d + e + f + c + g + b ≤ a + d + e + f + c + g + b
   rfl
 
+set_option doc.verso.suggestions false
+
 /-!
 Lawful BEq instances are "subsingletons".
 -/

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Artinian
 public import Mathlib.AlgebraicGeometry.Geometrically.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso.suggestions false
+
 /-!
 # Geometrically Reduced Schemes
 

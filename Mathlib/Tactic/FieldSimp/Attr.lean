@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-! # Attribute grouping the `field_simp` simprocs -/
 
 public meta section

@@ -14,6 +14,8 @@ public import Mathlib.NumberTheory.Padics.PadicNorm
 import Mathlib.Analysis.Normed.Field.Ultra
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski’s Theorem
 

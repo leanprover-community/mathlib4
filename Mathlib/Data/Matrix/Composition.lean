@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Matrix.Basis
 
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of matrices
 

@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.Inclusion.Extension.Interval.BinarySplit
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Binary splitting of dyadic real intervals
 

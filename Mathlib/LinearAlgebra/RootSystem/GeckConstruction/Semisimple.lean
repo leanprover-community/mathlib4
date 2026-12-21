@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 import Mathlib.Algebra.Lie.Weights.Linear
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
+set_option doc.verso.suggestions false
+
 /-!
 # Geck's construction of a Lie algebra associated to a root system yields semisimple algebras
 

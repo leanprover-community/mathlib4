@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Group.Opposite
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Opposite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered ring instances for `MulOpposite`/`AddOpposite`
 

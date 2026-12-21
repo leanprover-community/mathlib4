@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Tactic.Peel
 
+set_option doc.verso.suggestions false
+
 /-!
 # Eigenvectors and eigenvalues
 

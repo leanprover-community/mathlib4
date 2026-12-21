@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import Mathlib.Topology.Category.CompHausLike.Limits
 
+set_option doc.verso.suggestions false
+
 /-!
 # The sigma-comparison map
 

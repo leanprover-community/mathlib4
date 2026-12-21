@@ -15,6 +15,8 @@ import Mathlib.Analysis.Polynomial.CauchyBound
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.SInteger
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski's Theorem for number fields
 

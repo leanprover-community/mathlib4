@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso.suggestions false
+
 /-!
 # Presentations of modules
 

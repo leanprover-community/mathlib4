@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Maps
 
 import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely generated ideals
 

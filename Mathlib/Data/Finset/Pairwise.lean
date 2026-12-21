@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Lattice.Fold
 
 import Mathlib.Data.Set.Pairwise.List
 
+set_option doc.verso.suggestions false
+
 /-!
 # Relations holding pairwise on finite sets
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)limits of the skeleton of a category
 

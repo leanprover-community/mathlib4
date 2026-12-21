@@ -38,6 +38,8 @@ example : Nat := by
 
 section
 
+set_option doc.verso.suggestions false
+
 /-! Making sure we have useful error reporting. -/
 
 def MyProp (n : Nat) : Prop := n = n

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Nat.Cast.WithTop
 public import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Degree of univariate polynomials
 

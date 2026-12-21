@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Spec
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of schemes
 

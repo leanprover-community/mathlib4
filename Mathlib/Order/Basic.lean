@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions about `≤` and `<`
 

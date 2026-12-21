@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions of new uniform groups from old ones
 -/

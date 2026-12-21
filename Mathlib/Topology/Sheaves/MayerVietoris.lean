@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import Mathlib.CategoryTheory.Sites.Spaces
 
+set_option doc.verso.suggestions false
+
 /-!
 # Mayer-Vietoris squares
 

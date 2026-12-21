@@ -9,6 +9,8 @@ public import Mathlib.Util.TermReduce
 
 import Mathlib.Tactic.Eqns
 
+set_option doc.verso.suggestions false
+
 /-!
 # Irreducible definitions
 

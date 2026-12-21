@@ -60,6 +60,8 @@ def_wanted Jacobian (C : Over (Spec (.of k))) [IsProper C.hom]
 
 namespace Jacobian
 
+set_option doc.verso.suggestions false
+
 /-! # The Jacobian of `C` is an abelian variety. -/
 
 /-- The group scheme structure on the Jacobian of the curve `C`. -/

@@ -15,6 +15,8 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the differential geometry elaborators which require stronger imports
 -/

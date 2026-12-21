@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits involving zero objects
 

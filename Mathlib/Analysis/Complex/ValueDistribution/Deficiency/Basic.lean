@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem
 
+set_option doc.verso.suggestions false
+
 /-!
 # Deficiencies of Meromorphic Functions
 

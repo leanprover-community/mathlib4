@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.Algebra.GroupWithZero.Units.Equiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fintype instances relating to units
 -/

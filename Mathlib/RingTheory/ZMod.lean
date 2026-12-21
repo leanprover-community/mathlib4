@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.RingTheory.PrincipalIdealDomain
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ring-theoretic facts about `ZMod n`
 

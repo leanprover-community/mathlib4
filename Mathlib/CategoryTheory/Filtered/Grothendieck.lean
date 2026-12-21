@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Grothendieck
 
+set_option doc.verso.suggestions false
+
 /-!
 # Filteredness of Grothendieck construction
 

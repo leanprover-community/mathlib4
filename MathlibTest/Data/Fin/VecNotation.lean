@@ -20,6 +20,8 @@ set_option pp.unicode.fun false
 #guard_msgs in
 #check by_elab return PiFin.mkLiteralQ ![q(1 : ℤ), q(1 + 1), q(1 + 1 + 1)]
 
+set_option doc.verso.suggestions false
+
 /-! These tests are testing `PiFin.toExpr` and fail with
 `local attribute [-instance] PiFin.toExpr` -/
 

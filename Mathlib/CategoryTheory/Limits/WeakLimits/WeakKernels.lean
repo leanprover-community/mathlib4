@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Weak kernels
 

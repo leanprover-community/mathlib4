@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finset.Sort
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sorting a finite type
 

@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Geometry.Convex.Set
 
+set_option doc.verso.suggestions false
+
 /-!
 # Segments in convex spaces
 

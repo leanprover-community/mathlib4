@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 
+set_option doc.verso.suggestions false
+
 /-!
 # Operator norm: bilinear maps
 

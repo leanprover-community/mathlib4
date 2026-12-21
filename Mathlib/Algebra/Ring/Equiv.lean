@@ -14,6 +14,8 @@ public import Mathlib.Logic.Equiv.Set
 import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Tactic.DSimpPercent
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi)ring equivs
 

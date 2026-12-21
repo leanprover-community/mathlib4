@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Rify
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Zarankiewicz function
 

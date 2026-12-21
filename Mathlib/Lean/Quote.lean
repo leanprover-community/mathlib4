@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # `Quote` instances for `Int` and `Rat`
 

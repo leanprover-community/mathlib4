@@ -10,6 +10,8 @@ public import Mathlib
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 Mathlib used to have a tactic (`polyrith`) that communicated with a remote Sage server
 to do Grobner basis calculations.

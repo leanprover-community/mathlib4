@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.SuccPred.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # `SuccOrder` and `PredOrder` of `Fin n`
 

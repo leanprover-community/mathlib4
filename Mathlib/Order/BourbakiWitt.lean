@@ -10,6 +10,8 @@ public import Mathlib.Order.CompletePartialOrder
 
 import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bourbaki-Witt Theorem
 

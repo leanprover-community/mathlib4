@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.W.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial Functors
 

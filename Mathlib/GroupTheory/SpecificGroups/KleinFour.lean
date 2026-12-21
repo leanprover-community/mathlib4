@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Klein Four Group
 

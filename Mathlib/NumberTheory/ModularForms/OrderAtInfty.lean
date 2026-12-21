@@ -8,6 +8,8 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 
+set_option doc.verso.suggestions false
+
 /-!
 # Order at infinity
 

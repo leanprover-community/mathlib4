@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Path
 
+set_option doc.verso.suggestions false
+
 /-!
 # Rewriting arrows and paths along vertex equalities
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Division polynomials of Weierstrass curves
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.Interval.Set.WithBotTop
 
+set_option doc.verso.suggestions false
+
 /-!
 # The covering relation
 

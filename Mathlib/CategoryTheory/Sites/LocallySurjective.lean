@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Locally surjective morphisms
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sheaves.Presheaf
 
+set_option doc.verso.suggestions false
+
 /-!
 # Presheaves of functions
 

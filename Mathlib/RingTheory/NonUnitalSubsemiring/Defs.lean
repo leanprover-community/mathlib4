@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled non-unital subsemirings
 

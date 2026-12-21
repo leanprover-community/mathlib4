@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Idempotent complete categories
 

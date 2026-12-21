@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.Matrix.Order
 
+set_option doc.verso.suggestions false
+
 /-! # Gram Matrices
 
 This file defines Gram matrices and proves their positive semidefiniteness.

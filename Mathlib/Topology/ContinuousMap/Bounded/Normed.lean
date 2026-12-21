@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Inheritance of normed algebraic structures by bounded continuous functions
 

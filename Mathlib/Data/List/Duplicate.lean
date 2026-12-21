@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Nodup
 
+set_option doc.verso.suggestions false
+
 /-!
 # List duplicates
 

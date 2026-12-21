@@ -9,6 +9,8 @@ public import Mathlib.Topology.GDelta.Basic
 
 import Mathlib.Topology.Constructions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Baire spaces
 

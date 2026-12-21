@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
 import Mathlib.Topology.Order.CountableSeparating
 
+set_option doc.verso.suggestions false
+
 /-!
 # Radon-Nikodym derivative of invariant measures
 

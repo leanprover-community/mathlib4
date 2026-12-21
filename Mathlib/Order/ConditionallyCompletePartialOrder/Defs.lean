@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Directed
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso.suggestions false
+
 /-! # Conditionally complete partial orders
 
 This file defines _conditionally complete partial orders_ with suprema, infima or both. These are

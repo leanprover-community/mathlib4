@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Data.List.GetD
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lists as finsupp
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Order.Interval.Set.OrderEmbedding
 
+set_option doc.verso.suggestions false
+
 /-!
 # Order-connected sets
 

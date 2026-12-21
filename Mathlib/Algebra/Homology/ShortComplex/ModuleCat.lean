@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # Homology and exactness of short complexes of modules
 

@@ -11,6 +11,8 @@ public import Mathlib.Control.Functor
 
 import Mathlib.Tactic.Attr.Register
 
+set_option doc.verso.suggestions false
+
 /-!
 # `applicative` instances
 

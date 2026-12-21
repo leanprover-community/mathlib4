@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Logic.Small.Set
 
+set_option doc.verso.suggestions false
+
 /-!
 # Small instances for pointwise operations
 -/

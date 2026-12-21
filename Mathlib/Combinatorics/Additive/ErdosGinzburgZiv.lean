@@ -9,6 +9,8 @@ public import Mathlib.FieldTheory.ChevalleyWarning
 
 import Mathlib.Data.Multiset.Fintype
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Erdős–Ginzburg–Ziv theorem
 

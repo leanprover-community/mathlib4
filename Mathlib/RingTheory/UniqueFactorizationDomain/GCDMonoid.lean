@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.GCDMonoid.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 
+set_option doc.verso.suggestions false
+
 /-!
 # Building GCD out of unique factorization
 

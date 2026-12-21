@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Locally bijective morphisms of presheaves
 

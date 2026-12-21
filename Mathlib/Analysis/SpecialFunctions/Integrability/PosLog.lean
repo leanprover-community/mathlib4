@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integrability of Functions Prominently Involving `log⁺`
 

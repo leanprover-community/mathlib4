@@ -10,6 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
+set_option doc.verso.suggestions false
+
 /-!
 # The exponential and logarithm based on the continuous functional calculus
 

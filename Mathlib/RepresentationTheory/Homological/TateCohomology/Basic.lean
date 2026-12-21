@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.Embedding.Connect
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tate Cohomology
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Diagonalizable Hopf algebras
 

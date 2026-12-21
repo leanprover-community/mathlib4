@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Normed.Module.Extr
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Order.ExtrClosure
 
+set_option doc.verso.suggestions false
+
 /-!
 # Maximum modulus principle
 

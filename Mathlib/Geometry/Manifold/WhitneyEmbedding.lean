@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 import Mathlib.FieldTheory.Finiteness
 
+set_option doc.verso.suggestions false
+
 /-!
 # Whitney embedding theorem
 

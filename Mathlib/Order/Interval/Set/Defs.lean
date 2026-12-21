@@ -10,6 +10,8 @@ public import Mathlib.Order.Defs.PartialOrder
 
 import Mathlib.Tactic.Push.Attr
 
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals
 

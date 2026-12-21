@@ -11,6 +11,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
+set_option doc.verso.suggestions false
+
 /-!
 This is a test file for the tactic `mfld_set_tac`. Because this tactic applies a simp-set which
 mostly contains lemmas in advanced parts of mathlib, it is currently impossible to truly test it

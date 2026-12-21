@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Distributions.Fernique
 public import Mathlib.Probability.Distributions.Gaussian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fernique's theorem for Gaussian measures
 

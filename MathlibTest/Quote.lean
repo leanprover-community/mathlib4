@@ -7,6 +7,8 @@ set_option doc.verso.suggestions false
 
 open Lean Elab Term
 
+set_option doc.verso.suggestions false
+
 /-! # The syntax produced by `quote` -/
 
 /--

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.GuitartExact.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # External products of Guitart exact squares
 

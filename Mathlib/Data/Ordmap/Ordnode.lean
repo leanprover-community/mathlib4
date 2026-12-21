@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.PSub
 public import Mathlib.Data.Tree.Basic
 public import Mathlib.Order.Compare
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered sets
 

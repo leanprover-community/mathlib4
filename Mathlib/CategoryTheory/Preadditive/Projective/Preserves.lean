@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Preservation of projective objects
 

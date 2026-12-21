@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Prod
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoining elements to form subalgebras
 

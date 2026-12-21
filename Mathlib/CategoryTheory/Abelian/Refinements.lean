@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Refinements
 

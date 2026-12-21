@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.Normed.Lp.WithLp
 
+set_option doc.verso.suggestions false
+
 /-!
 # `L^p` distance on products of two metric spaces
 

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 import Mathlib.Algebra.Order.Group.Defs
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about densely linearly ordered groups.
 -/

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The meta properties of surjective ring homomorphisms.
 

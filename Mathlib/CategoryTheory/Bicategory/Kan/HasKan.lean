@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Kan.IsKan
 
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of Kan extensions and Kan lifts in bicategories
 

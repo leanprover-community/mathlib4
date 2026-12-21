@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BooleanAlgebra.Defs
 public import Mathlib.Tactic.GRewrite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of Boolean algebras
 

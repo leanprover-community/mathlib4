@@ -12,6 +12,8 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Order.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Casts for Rational Numbers
 

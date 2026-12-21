@@ -10,6 +10,8 @@ public import Mathlib.Algebra.GroupWithZero.Associated
 
 import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Unique factorization
 

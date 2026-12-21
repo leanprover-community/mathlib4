@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of factorials
 

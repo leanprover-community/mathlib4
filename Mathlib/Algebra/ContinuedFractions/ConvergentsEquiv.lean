@@ -10,6 +10,8 @@ public import Mathlib.Algebra.ContinuedFractions.TerminatedStable
 import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 import Mathlib.Algebra.Field.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence of Recursive and Direct Computations of Convergents of Generalized Continued Fractions
 

@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
+set_option doc.verso.suggestions false
+
 /-!
 # ℒp seminorms and indicator functions
 -/

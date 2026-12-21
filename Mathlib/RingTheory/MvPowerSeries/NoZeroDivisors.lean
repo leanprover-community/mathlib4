@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
+set_option doc.verso.suggestions false
+
 /-! # ZeroDivisors in a MvPowerSeries ring
 
 * `mem_nonZeroDivisors_of_constantCoeff` proves that

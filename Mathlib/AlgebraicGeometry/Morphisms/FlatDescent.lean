@@ -12,6 +12,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of morphisms satisfying fpqc descent
 

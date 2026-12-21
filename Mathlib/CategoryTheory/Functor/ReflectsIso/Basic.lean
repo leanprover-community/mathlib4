@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Whiskering
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functors which reflect isomorphisms
 

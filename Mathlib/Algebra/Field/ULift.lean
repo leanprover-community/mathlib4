@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.ULift
 
+set_option doc.verso.suggestions false
+
 /-!
 # Field instances for `ULift`
 

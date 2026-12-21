@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.PInfty
 
+set_option doc.verso.suggestions false
+
 /-!
 # Decomposition of the Q endomorphisms
 

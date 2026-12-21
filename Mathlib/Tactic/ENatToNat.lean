@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Data.ENat.Monoid
 
+set_option doc.verso.suggestions false
+
 /-!
 # `enat_to_nat`
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.List.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely enumerable types
 

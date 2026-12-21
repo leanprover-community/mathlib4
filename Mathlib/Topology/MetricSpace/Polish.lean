@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polish spaces
 

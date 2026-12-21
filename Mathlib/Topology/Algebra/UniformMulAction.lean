@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Completion
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative action on the completion of a uniform space
 

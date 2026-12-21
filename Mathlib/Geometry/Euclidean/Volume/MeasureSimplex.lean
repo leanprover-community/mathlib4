@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Connect the algebraic definition and measure theory for the volume of a simplex
 

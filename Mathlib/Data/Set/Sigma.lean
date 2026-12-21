@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.BooleanAlgebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sets in sigma types
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pullbacks and monomorphisms
 

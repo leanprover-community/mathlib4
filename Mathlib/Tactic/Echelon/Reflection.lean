@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
 public import Mathlib.Tactic.Matrix.OfLists
 
+set_option doc.verso.suggestions false
+
 /-!
 # Reflection certificates for the echelon decomposition
 

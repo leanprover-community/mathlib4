@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.ToAdditive
 
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclasses for algebraic operations
 

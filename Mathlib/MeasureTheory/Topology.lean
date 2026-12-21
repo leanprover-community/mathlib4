@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theorems combining measure theory and topology
 

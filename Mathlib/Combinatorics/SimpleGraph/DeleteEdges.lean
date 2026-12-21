@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Edge deletion
 

@@ -12,6 +12,8 @@ public import Mathlib.NumberTheory.MulChar.Duality
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Galois theory for cyclotomic fields
 

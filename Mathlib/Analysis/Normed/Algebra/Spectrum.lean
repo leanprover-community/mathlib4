@@ -15,6 +15,8 @@ public import Mathlib.Topology.Algebra.Module.Spaces.CharacterSpace
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
+set_option doc.verso.suggestions false
+
 /-!
 # The spectrum of elements in a complete normed algebra
 

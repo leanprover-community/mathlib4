@@ -9,6 +9,8 @@ public import Archive.MiuLanguage.Basic
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.Nat.ModEq
 
+set_option doc.verso.suggestions false
+
 /-!
 # Decision procedure: necessary condition
 

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
 
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
+set_option doc.verso.suggestions false
+
 /-!
 # Distributions
 

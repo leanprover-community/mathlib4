@@ -39,6 +39,8 @@ example : ¬ IsCarmichael (3 * 11 * 17 * 241) := by norm_num1
 
 example (n : ℕ) (hn : n < 561) : ¬ IsCarmichael n := by interval_cases n <;> norm_num1
 
+set_option doc.verso.suggestions false
+
 /-! ### Decidability instance -/
 
 #guard (List.range 20000).filter IsCarmichael =

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integer Complement
 

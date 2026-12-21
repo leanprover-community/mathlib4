@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Measure.EverywherePos
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.Metrizable.Urysohn
 
+set_option doc.verso.suggestions false
+
 /-!
 # Uniqueness of Haar measure in locally compact groups
 

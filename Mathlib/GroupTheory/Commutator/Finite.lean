@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Rank
 
+set_option doc.verso.suggestions false
+
 /-!
 # Commutators of finite direct products
 

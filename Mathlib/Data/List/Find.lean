@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Subsingleton
 
 import Batteries.Data.List.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `List.find?`
 -/

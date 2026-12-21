@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import Mathlib.Data.Finset.Sym
 
+set_option doc.verso.suggestions false
+
 /-!
 # Antidiagonal of functions as finsets
 

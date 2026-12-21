@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topological entropy of the image of a set under a semiconjugacy
 

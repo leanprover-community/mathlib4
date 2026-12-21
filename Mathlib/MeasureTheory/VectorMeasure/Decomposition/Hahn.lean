@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.VectorMeasure.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hahn decomposition
 

@@ -9,6 +9,8 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso.suggestions false
+
 /-!
 # Invariant measure on the upper half-plane
 

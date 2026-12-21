@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Creates
 
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunctions and limits
 

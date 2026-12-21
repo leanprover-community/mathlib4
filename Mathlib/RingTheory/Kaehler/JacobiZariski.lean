@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.SnakeLemma
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Jacobi-Zariski exact sequence
 

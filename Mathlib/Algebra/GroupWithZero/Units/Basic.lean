@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.Nontriviality
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about units in a `MonoidWithZero` or a `GroupWithZero`.
 

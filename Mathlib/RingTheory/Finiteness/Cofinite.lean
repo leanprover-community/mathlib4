@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Co-finitely generated submodules
 

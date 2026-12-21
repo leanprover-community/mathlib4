@@ -8,6 +8,8 @@ module
 public import Lean.Expr
 public import Mathlib.Data.Set.CoeSort
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additional Expr recognizers needing theory imports
 -/

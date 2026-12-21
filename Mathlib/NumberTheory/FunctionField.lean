@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.RatFunc.Valuation -- import originally for dep
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
 
+set_option doc.verso.suggestions false
+
 /-!
 # Function fields
 

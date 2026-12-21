@@ -286,6 +286,8 @@ public theorem test_axioms {R : Type} [CommRing R] (a b : R) :
     (a + b) ^ 2 + (a * b) ^ 3 = a ^ 2 + (2 : R) * a * b + b ^ 2 + a ^ 3 * b ^ 3 := by
   ring
 
+set_option doc.verso.suggestions false
+
 /-!
 Test that `ring` does not depend on the axiom of choice.
 -/

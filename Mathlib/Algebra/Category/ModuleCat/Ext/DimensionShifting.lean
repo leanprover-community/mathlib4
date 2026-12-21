@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Continuity
 
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dimension Shifting
 -/

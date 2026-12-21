@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instanc
 
 import Mathlib.Algebra.Order.Monoid.Submonoid
 
+set_option doc.verso.suggestions false
+
 /-! # Range of the continuous functional calculus
 
 This file contains results about the range of the continuous functional calculus, and

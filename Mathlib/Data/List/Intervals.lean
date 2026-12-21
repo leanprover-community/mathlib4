@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Lattice
 
 import Mathlib.Order.Lattice
 
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals in ℕ
 

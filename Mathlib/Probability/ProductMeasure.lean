@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
 
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite product of probability measures
 

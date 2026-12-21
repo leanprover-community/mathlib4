@@ -9,6 +9,8 @@ public import Mathlib.Algebra.GroupWithZero.FunLike
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Pi
 
+set_option doc.verso.suggestions false
+
 /-! # Ring instances for `FunLike` types
 In this file we define various instances related to ring for `FunLike` types.
 There are two different variants: either the multiplication is given by composition or it is

@@ -21,6 +21,8 @@ set_option doc.verso true
 
 set_option doc.verso.suggestions true
 
+set_option doc.verso.suggestions false
+
 /-!
 # Test that Verso docstrings are recognized as module docs.
 -/

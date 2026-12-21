@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
 import Mathlib.LinearAlgebra.Matrix.Dual
 
+set_option doc.verso.suggestions false
+
 /-!
 # Realisations of Cartan Matrices
 

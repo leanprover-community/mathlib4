@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The factorization axiom
 

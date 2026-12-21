@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Variables
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials supported by a set of variables
 

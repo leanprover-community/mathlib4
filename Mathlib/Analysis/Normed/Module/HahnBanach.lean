@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hahn-Banach extension theorem
 

@@ -22,6 +22,8 @@ set_option doc.verso.suggestions false
 
 open CategoryTheory
 
+set_option doc.verso.suggestions false
+
 /-! # Categories whose `of` is the structure constructor -/
 
 example : CommRingCat := ↧ℤ

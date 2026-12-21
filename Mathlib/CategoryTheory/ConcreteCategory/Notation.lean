@@ -8,6 +8,8 @@ module
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Notation for bundling types and maps into a concrete category
 

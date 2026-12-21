@@ -15,6 +15,8 @@ set_option autoImplicit false
 -- For debugging:
 --set_option trace.Elab.fast_instance true
 
+set_option doc.verso.suggestions false
+
 /-!
 Testing a diamond: CommSemigroup
 -/

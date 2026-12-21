@@ -11,6 +11,8 @@ public import Mathlib.Order.SuccPred.Limit
 
 import Mathlib.CategoryTheory.Limits.Comma
 
+set_option doc.verso.suggestions false
+
 /-!
 # An assumption for constructions by transfinite induction
 

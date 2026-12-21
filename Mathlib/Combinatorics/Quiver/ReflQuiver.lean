@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Reflexive Quivers
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
+set_option doc.verso.suggestions false
+
 /-!
 # Scalar multiplication on `Finsupp`
 

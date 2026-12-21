@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.InitialSeg
 
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals as initial segments
 

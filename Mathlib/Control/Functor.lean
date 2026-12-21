@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Defs
 
 import Mathlib.Tactic.Attr.Register
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Nontriviality.Core
 
+set_option doc.verso.suggestions false
+
 /-! # The `nontriviality` tactic. -/
 
 public meta section

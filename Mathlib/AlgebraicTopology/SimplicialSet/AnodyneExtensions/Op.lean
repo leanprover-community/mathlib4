@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Pairing
 
+set_option doc.verso.suggestions false
+
 /-!
 # The opposite of a pairing
 

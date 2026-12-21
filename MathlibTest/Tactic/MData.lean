@@ -4,6 +4,8 @@ import Mathlib.Tactic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tactics should not be confused by `Expr.mdata` or `autoParam`
 

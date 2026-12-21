@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Group.PowIterate
 
 import Mathlib.Tactic.FastInstance
 
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid and group homomorphisms
 

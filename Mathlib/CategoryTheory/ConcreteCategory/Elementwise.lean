@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso.suggestions false
+
 /-!
 # Elementwise lemmas for concrete categories
 

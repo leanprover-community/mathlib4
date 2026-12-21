@@ -10,6 +10,8 @@ import Mathlib.Algebra.FiniteSupport.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for `fun_prop` with `HasFinite{Mul}Support`
 -/

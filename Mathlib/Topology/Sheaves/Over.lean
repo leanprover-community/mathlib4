@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
+set_option doc.verso.suggestions false
+
 /-!
 # Opens and Over categories
 

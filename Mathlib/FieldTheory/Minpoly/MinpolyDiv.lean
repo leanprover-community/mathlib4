@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.PrimitiveElement
 
 import Mathlib.FieldTheory.Minpoly.Finite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Results about `minpoly R x / (X - C x)`
 

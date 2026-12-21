@@ -9,6 +9,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
+set_option doc.verso.suggestions false
+
 /-! # Test `nontriviality` with inequality hypotheses -/
 
 set_option autoImplicit true

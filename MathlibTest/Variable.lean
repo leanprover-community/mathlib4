@@ -278,6 +278,8 @@ variable? [UniqueFactorizationDomain R] =>
 end
 
 section
+set_option doc.verso.suggestions false
+
 /-!
 Test that unused variables are not reported for the variable list either before or after `=>`.
 -/

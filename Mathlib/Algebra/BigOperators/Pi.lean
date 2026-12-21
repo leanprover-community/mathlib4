@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Ring.Pi
 
 import Mathlib.Data.Fintype.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators for Pi Types
 
