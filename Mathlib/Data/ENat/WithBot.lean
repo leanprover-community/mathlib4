@@ -26,9 +26,6 @@ lemma eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (ne1 : x ≠ ⊥) (ne2
 @[elab_as_elim]
 def recBotTopCoe {C : WithBot ℕ∞ → Sort*} (bot : C ⊥) (top : C ⊤) (coe : ∀ n : ℕ, C n) : ∀ x, C x
   | ⊥ => bot
-  | (m : ℕ∞) => by
-    induction m with
-    | top => exact top
-    | coe n => exact coe n
+  | (m : ℕ∞) => ENat.recTopCoe top coe m
 
 end ENat.WithBot
