@@ -80,6 +80,11 @@ lemma eq_coe_of_ne_bot_of_ne_top {x : WithBotTop ι} (hbot : x ≠ ⊥) (htop : 
     ∃ n : ι, x = n := by
   induction x using WithBotTop.rec <;> simp_all
 
+lemma eq_coe_iff_ne_bot_and_ne_top {x : WithBotTop ι} : (∃ n : ι, x = n) ↔
+    x ≠ ⊥ ∧ x ≠ ⊤ :=
+  ⟨fun ⟨n, hn⟩ ↦ ⟨hn.trans_ne (coe_ne_bot n),
+    hn.trans_ne (coe_ne_top n)⟩, fun ⟨h1, h2⟩ ↦ eq_coe_of_ne_bot_of_ne_top h1 h2⟩
+
 end WithBotTop
 
 /-- The type of extended integers `[-∞, ∞]`, constructed as `WithBot (WithTop ℤ)`. -/
