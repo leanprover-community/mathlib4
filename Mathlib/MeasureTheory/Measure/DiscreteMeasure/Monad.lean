@@ -27,7 +27,8 @@ The monad laws hold for arbitrary functions and kernels.
 * `Measure.IsDiscrete.bind_bind`, `Measure.IsDiscrete.bind_dirac_eq_map`,
   `Measure.IsDiscrete.dirac_bind`: the monad laws for arbitrary (not necessarily measurable) `f` and
   `g`, provided the measures involved are discrete, s-finite and have null measurable points.
-* `Measure.isDiscrete_prod`, `Measure.isDiscrete_pi`: products of discrete measures are discrete.
+* `Measure.isDiscrete_prod`, `Measure.isDiscrete_pi`, `Measure.isDiscrete_mconv`: products and
+  convolutions of discrete measures are discrete.
 -/
 
 @[expose] public section
@@ -219,6 +220,12 @@ instance isDiscrete_pi {ι : Type*} [Fintype ι] {X : ι → Type*} [∀ i, Meas
     (Measure.pi μ).IsDiscrete := by
   have := isDiscrete_pi_fin _ fun i ↦ μ ((Fintype.equivFin ι).symm i)
   rw [← (measurePreserving_piCongrLeft μ (Fintype.equivFin ι).symm).map_eq]
+  infer_instance
+
+@[to_additive]
+instance isDiscrete_mconv {M : Type*} [Monoid M] [MeasurableSpace M] (μ ν : Measure M)
+    [μ.IsDiscrete] [ν.IsDiscrete] [SFinite ν] : (μ ∗ₘ ν).IsDiscrete := by
+  rw [mconv]
   infer_instance
 
 end Measure
