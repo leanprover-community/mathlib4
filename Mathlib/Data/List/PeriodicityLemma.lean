@@ -72,7 +72,7 @@ lemma hasPeriod_zero (w : List α) : HasPeriod w 0 := by
   simp [HasPeriod]
 
 @[simp]
-lemma HasPeriod.of_length_le (w : List α) (p : ℕ) (large : w.length ≤ p) : HasPeriod w p := by
+lemma HasPeriod.of_length_le {w : List α} {p : ℕ} (large : w.length ≤ p) : HasPeriod w p := by
   rw [HasPeriod]; simp [(take_eq_self_iff w).mpr large]
 
 @[deprecated (since := "2026-12-19")] alias hasPeriod_of_length_le := HasPeriod.of_length_le
@@ -268,15 +268,11 @@ length-`p` prefix. -/
 lemma HasPeriod.eq_flatten_replicate {w : List α} {p r : ℕ} (hper : w.HasPeriod p)
     (hlen : w.length = r * p) : w = (replicate r (w.take p)).flatten := by
   induction r generalizing w with
-  | zero =>
-    rw [Nat.zero_mul, length_eq_zero_iff] at hlen
-    simp [hlen]
+  | zero => simp_all
   | succ r ih =>
-    rcases Nat.eq_zero_or_pos r with hr | hr
-    · subst hr
-      have hw : w.length ≤ p := by simpa using Nat.le_of_eq hlen
-      rw [take_of_length_le hw]
-      simp
+    obtain rfl | hr := r.eq_zero_or_pos
+    · simp
+      lia
     · have hdrop_per : (w.drop p).HasPeriod p := hper.infix (drop_suffix p w).isInfix
       have hdrop_len : (w.drop p).length = r * p := by
         rw [length_drop, hlen, Nat.succ_mul, Nat.add_sub_cancel]
