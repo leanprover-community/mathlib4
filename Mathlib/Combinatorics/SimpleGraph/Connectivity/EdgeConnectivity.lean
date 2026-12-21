@@ -238,6 +238,16 @@ theorem edgeReachability_self : G.edgeReachability v v = ⊤ := by
 theorem edgeReachability_comm : G.edgeReachability u v = G.edgeReachability v u := by
   simp [isEdgeReachable_comm, edgeReachability]
 
+@[simp] theorem edgeReachability_eq_top : G.edgeReachability u v = ⊤ ↔ G.IsEdgeReachable ⊤ u v := by
+  simp only [edgeReachability, iSup_eq_top]
+  refine ⟨fun h ↦ ?_, fun h b h' ↦ ⟨⊤, by simpa [h]⟩⟩
+  · rw [isEdgeReachable_top_iff_forall_nat]
+    intro n
+    have := h n (by simp)
+    simp only [lt_iSup_iff, exists_prop] at this
+    obtain ⟨p,this⟩ := this
+    exact IsEdgeReachable.anti (le_of_lt this.2) this.1
+
 @[simp]
 theorem edgeReachability_eq_top_of_subsingleton [Subsingleton V] : G.edgeReachability u v = ⊤ := by
   simp [Subsingleton.elim u v]
