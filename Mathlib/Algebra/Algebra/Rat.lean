@@ -44,12 +44,18 @@ theorem cast_mul_eq_nnqsmul (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = n •
 theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = m • (n : R) :=
   mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
 
+/-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
 lemma _root_.LinearMapClass.nnRat_of_ringHomClass [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ≥0 R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
 
 @[deprecated (since := "2026-12-19")]
 alias _root_.RingHomClass.toLinearMapClassNNRat := LinearMapClass.nnRat_of_ringHomClass
+
+/-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
+lemma _root_.LinearEquivClass.nnRat_of_ringEquivClass [EquivLike F R S] [RingEquivClass F R S] :
+    LinearEquivClass F ℚ≥0 R S where
+  map_smulₛₗ f c x := by simp [Algebra.smul_def]
 
 variable [SMul R S]
 
@@ -75,6 +81,7 @@ theorem cast_mul_eq_qsmul (n m : ℚ) : (↑(n * m : ℚ) : R) = n • (m : R) :
 theorem cast_mul_eq_qsmul' (n m : ℚ) : (↑(n * m : ℚ) : R) = m • (n : R) :=
   mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
 
+/-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
 lemma _root_.LinearMapClass.rat_of_ringHomClass [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
@@ -82,6 +89,7 @@ lemma _root_.LinearMapClass.rat_of_ringHomClass [FunLike F R S] [RingHomClass F 
 @[deprecated (since := "2026-12-19")]
 alias _root_.RingHomClass.toLinearMapClassRat := LinearMapClass.rat_of_ringHomClass
 
+/-- This cannot be an instance because the scalar ring is an out-param of `LinearMapClass`. -/
 lemma _root_.LinearEquivClass.rat_of_ringEquivClass [EquivLike F R S] [RingEquivClass F R S] :
     LinearEquivClass F ℚ R S where
   map_smulₛₗ f c x := by simp [Algebra.smul_def]
