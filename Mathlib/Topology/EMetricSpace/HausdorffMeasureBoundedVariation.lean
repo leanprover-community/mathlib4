@@ -140,12 +140,9 @@ theorem hausdorffMeasure_image_eq_eVariationOn_of_injOn (hs : s.OrdConnected)
     (hcont : ContinuousOn f s) (hf : Set.InjOn f s) :
     μH[1] (f '' s) = eVariationOn f s := by
   refine hausdorffMeasure_image_eq_eVariationOn hs hcont <| .of_forall fun y ↦ ?_
-  by_cases h : ∃ x ∈ s, f x = y
-  · obtain ⟨x, hx, rfl⟩ := h
-    rw [← image_singleton, inter_comm, hf.preimage_image_inter (by simp [hx])]
-    exact ordConnected_singleton
-  · convert ordConnected_empty
-    grind
+  refine (subsingleton_of_image (hf.mono inter_subset_left) ?_).ordConnected
+  rw [image_inter_preimage]
+  exact subsingleton_singleton.anti inter_subset_right
 
 /-- For a continuous and monotone map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the
 variation of `f`. -/
