@@ -13,10 +13,6 @@ inputs:
   cache_bin:
     description: Path to the trusted `cache` binary, relative to `working_directory`.
     required: true
-  skip_snapshot:
-    description: Skip the master snapshot and fetch missing files from the remote cache.
-    required: false
-    default: 'false'
 runs:
   using: composite
   steps:
@@ -26,7 +22,7 @@ runs:
     #    merge-base older than retention, or any failure, lands here). Canonical repo only.
     - name: Resolve cache snapshot
       id: resolve
-      if: ${{ github.repository == 'leanprover-community/mathlib4' && inputs.skip_snapshot != 'true' }}
+      if: ${{ github.repository == 'leanprover-community/mathlib4' && env.MATHLIB_CACHE_SNAPSHOT == 'true' }}
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}

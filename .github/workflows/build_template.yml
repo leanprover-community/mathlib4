@@ -28,7 +28,7 @@ on:
         type: string
         required: true
       publish_cache:
-        # On a successful build, publish this run's `.ltar` set as `cache-snapshot`.
+        # Allow this run to publish `cache-snapshot` when MATHLIB_CACHE_SNAPSHOT is true.
         # Set by callers ONLY for the master-`push` build — the single producer.
         type: boolean
         required: false
@@ -43,15 +43,16 @@ env:
   LAKE_NO_CACHE: true
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+  MATHLIB_CACHE_SNAPSHOT: ${{ vars.MATHLIB_CACHE_SNAPSHOT }}
 
 jobs:
   # Experiment -- predict if this is a large or a small change
   predict:
     name: Predict PR runner
-    if: &is_pr_build >-
-      ${{ github.event_name == 'pull_request_target' ||
-          (github.event_name == 'push' && github.ref_type == 'branch' &&
-           github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying') }}
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
@@ -263,7 +264,6 @@ jobs:
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
-          skip_snapshot: *is_pr_build
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
@@ -484,7 +484,8 @@ jobs:
       # current cache. The local directory can also hold other `.ltar` files, such as
       # the snapshot this run warmed from or files that the runner image provides.
       - name: prune local cache to this commit's set
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: &publish_snapshot >-
+          ${{ env.MATHLIB_CACHE_SNAPSHOT == 'true' && inputs.publish_cache && steps.build.outcome == 'success' }}
         continue-on-error: true # best-effort; never fail the build
         shell: bash # only master pushes publish the cache, so the checkout is trusted
         run: |
@@ -497,7 +498,7 @@ jobs:
       # from. The files are already zstd-compressed, so the upload skips compression.
       # The retention covers how far back a PR's merge-base can be matched.
       - name: upload cache snapshot warming artifact
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: *publish_snapshot
         continue-on-error: true # best-effort; never fail the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -599,7 +600,6 @@ jobs:
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
-          skip_snapshot: *is_pr_build
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
 
