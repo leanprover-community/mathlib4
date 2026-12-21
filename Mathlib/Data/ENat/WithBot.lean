@@ -30,8 +30,8 @@ def recBotTopCoe : ∀ x, C x
   | ⊥ => bot
   | (m : ℕ∞) => ENat.recTopCoe top coe m
 
-@[simp] lemma rec_bot : recBotTopCoe (C := C) bot top coe ⊥ = bot := rfl
-@[simp] lemma rec_coe (a : ℕ) : recBotTopCoe (C := C) bot top coe a = coe a := rfl
-@[simp] lemma rec_top : recBotTopCoe (C := C) bot top coe ⊤ = top := rfl
+@[simp] lemma recBotTopCoe_bot : recBotTopCoe (C := C) bot top coe ⊥ = bot := rfl
+@[simp] lemma recBotTopCoe_coe (a : ℕ) : recBotTopCoe (C := C) bot top coe a = coe a := rfl
+@[simp] lemma recBotTopCoe_top : recBotTopCoe (C := C) bot top coe ⊤ = top := rfl
 
 end ENat.WithBot
