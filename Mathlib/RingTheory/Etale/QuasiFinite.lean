@@ -272,7 +272,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
   · have : (P'.val.comap φ.toRingHom).LiesOver P :=
       inferInstanceAs ((P'.val.comap φ.toRingHom).LiesOver P)
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
-    simp only [Ideal.comap_comap,  ← @AlgHom.toRingHom_restrictScalars R R',
+    simp only [Ideal.comap_comap, ← @AlgHom.toRingHom_restrictScalars R R',
       ← AlgHom.toRingHom_comp, Algebra.TensorProduct.map_restrictScalars_comp_includeRight]
     simp_rw [AlgHom.toRingHom_comp, ← Ideal.comap_comap, hP'q]
     contrapose! H
