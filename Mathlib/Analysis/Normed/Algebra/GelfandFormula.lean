@@ -75,8 +75,6 @@ theorem spectrum.subset_closedBall_gelfandRadius (a : A) :
 
 end
 
-namespace spectrum
-
 section NonTriviallyNormedField
 
 variable [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
