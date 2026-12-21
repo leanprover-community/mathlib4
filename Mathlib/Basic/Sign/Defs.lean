@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Multiset.Defs
-
 /-!
 # Sign type
 
