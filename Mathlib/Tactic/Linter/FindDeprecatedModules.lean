@@ -44,10 +44,9 @@ def deprecatedArray (oldDate newDate : String) : CommandElabM (Array String) := 
     if let some entry := env.getDeprecatedModuleByIdx? idx then
       if let some since := entry.since? then
         let modName := env.header.moduleNames[idx]
-        unless repos.contains modName.getRoot do continue
-        if !(oldDate ≤ since && since ≤ newDate) then continue
+        unless repos.contains modName.getRoot && oldDate ≤ since && since ≤ newDate do continue
         let lean := (modName.components.foldl (init := "")
-          fun a b => (a.push System.FilePath.pathSeparator) ++ b.toString) ++ ".lean" |>.drop 1
+          fun a b ↦ (a.push System.FilePath.pathSeparator) ++ b.toString) ++ ".lean" |>.drop 1
             |>.copy
         fin := fin.push lean
   return fin
@@ -68,7 +67,6 @@ elab "#clear_deprecated_modules "
   let newDate := newDate.getString
   for fname in (← deprecatedArray oldDate newDate) do
     logInfo m!"Removing the file {fname}"
-    if really?.isSome then
-      IO.FS.removeFile fname
+    if really?.isSome then IO.FS.removeFile fname
 
 end Mathlib.Tactic
