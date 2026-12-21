@@ -308,3 +308,5 @@ def nhdsMulHom : G →ₙ* Filter G where
   map_mul' _ _ := nhds_mul _ _
 
 end IsTopologicalGroup
+
+end Group
