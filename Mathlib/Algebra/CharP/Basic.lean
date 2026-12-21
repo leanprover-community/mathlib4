@@ -11,10 +11,14 @@ public import Mathlib.Algebra.Ring.GrindInstances
 public import Mathlib.Algebra.Ring.Opposite
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.Data.Nat.Cast.Prod
 public import Mathlib.Order.Interval.Set.Defs
 
 import Mathlib.Data.ULift
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Characteristic of semirings
@@ -71,7 +75,7 @@ lemma intCast_eq_intCast : (a : R) = b ↔ a ≡ b [ZMOD p] := by
 lemma intCast_eq_intCast_mod : (a : R) = a % (p : ℤ) :=
   (CharP.intCast_eq_intCast R p).mpr (Int.mod_modEq a p).symm
 
-lemma intCast_injOn_Ico [IsRightCancelAdd R] : InjOn (Int.cast : ℤ → R) (Ico 0 p) := by
+lemma intCast_injOn_Ico : InjOn (Int.cast : ℤ → R) (Ico 0 p) := by
   rintro a ⟨ha₀, ha⟩ b ⟨hb₀, hb⟩ hab
   lift a to ℕ using ha₀
   lift b to ℕ using hb₀
@@ -206,6 +210,11 @@ instance (S : Type*) [Semiring S] (p) [ExpChar R p] [ExpChar S p] : ExpChar (R �
   obtain _ | _ := ‹ExpChar S p›
   · exact (Nat.not_prime_one hp).elim
   · have := Prod.charP R S p; exact .prime hp
+
+theorem ExpChar.nontrivial (p : ℕ) [ExpChar R p] : Nontrivial R := by
+  rcases ‹ExpChar R p› with _ | h
+  · infer_instance
+  · exact CharP.nontrivial_of_char_ne_one h.ne_one
 
 end AddMonoidWithOne
 

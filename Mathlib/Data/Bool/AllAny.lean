@@ -7,6 +7,9 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Boolean quantifiers
 
@@ -15,7 +18,6 @@ existential quantifiers. Their definitions are in core Lean.
 -/
 
 public section
-
 
 variable {α : Type*} {p : α → Prop} [DecidablePred p] {l : List α} {a : α}
 

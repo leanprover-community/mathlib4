@@ -9,9 +9,9 @@ public import Mathlib.Algebra.Group.Commute.Units
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Invertible.Defs
 public import Mathlib.Logic.Equiv.Defs
+
 /-!
 # Theorems about invertible elements
-
 -/
 
 @[expose] public section
@@ -128,7 +128,6 @@ def invertibleOfPowEqOne (x : α) (n : ℕ) (hx : x ^ n = 1) (hn : n ≠ 0) : In
   inferInstanceAs <| Invertible (Units.ofPowEqOne x n hx hn : α)
 
 end Monoid
-
 
 /-- Monoid homs preserve invertibility. -/
 @[instance_reducible]

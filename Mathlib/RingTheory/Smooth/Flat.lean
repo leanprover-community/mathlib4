@@ -5,11 +5,12 @@ Authors: Judith Ludwig, Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.Smooth
-public import Mathlib.RingTheory.Smooth.AdicCompletion
 public import Mathlib.RingTheory.Smooth.NoetherianDescent
+
+import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+import Mathlib.RingTheory.Smooth.AdicCompletion
 
 /-!
 # Smooth algebras are flat
@@ -24,7 +25,6 @@ The proof proceeds in two steps:
   of a flat `R`-module and hence flat.
 2. In the general case, we choose a model of `A` over a finitely generated
   `ℤ`-subalgebra of `R` and apply 1.
-
 
 ## References
 

@@ -38,7 +38,6 @@ A vector-valued inequality variant of the second mean value theorem
   `∃ ξ ∈ Icc a b, ‖∫ x in a..b, f x • g x‖ ≤ f a * ‖∫ x in a..ξ, g x‖`
 * `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_monotoneOn` (nondecreasing variant)
 
-
 ## References
 
 * [V. A. Zorich, *Mathematical Analysis I*][zorich2015],
@@ -170,7 +169,7 @@ theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn
         exact hy.2.trans (hf_mon hxIcc hy.1 hxy.le)
     simpa only [show H r = G (sSup S) from
       (intervalIntegral.integral_congr_ae_restrict <|
-        indicator_ae_eq_of_ae_eq_set (hc_eq.mono fun _ ↦ propext)).trans
+        indicator_ae_eq_of_ae_eq_set (hc_eq.mono (by grind))).trans
         (intervalIntegral.integral_indicator hc)] using ⟨hmin hc, hmax hc⟩
   -- Finally, integrate over `r`, divide by `f a` and apply the intermediate value theorem
   have hy_mem : (∫ x in a..b, f x * g x) / f a ∈ Icc (G ξmin) (G ξmax) := by

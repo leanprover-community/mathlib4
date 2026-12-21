@@ -49,7 +49,6 @@ intermediate value theorem, connected space, connected set
 
 public section
 
-
 open Filter OrderDual TopologicalSpace Function Set
 open scoped Topology Filter Interval
 
@@ -100,7 +99,7 @@ theorem IsPreconnected.intermediate_value₂ {s : Set X} (hs : IsPreconnected s)
     @intermediate_value_univ₂ s α _ _ _ _ (Subtype.preconnectedSpace hs) ⟨a, ha⟩ ⟨b, hb⟩ _ _
       (continuousOn_iff_continuous_domRestrict.1 hf)
       (continuousOn_iff_continuous_domRestrict.1 hg) ha' hb'
-  ⟨x, x.2, hx⟩
+  ⟨x, x.property, hx⟩
 
 theorem IsPreconnected.intermediate_value₂_eventually₁ {s : Set X} (hs : IsPreconnected s) {a : X}
     {l : Filter X} (ha : a ∈ s) [NeBot l] (hl : l ≤ 𝓟 s) {f g : X → α} (hf : ContinuousOn f s)
@@ -195,9 +194,7 @@ In this section we prove the following results:
   is one of the intervals `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`, `Set.Ici`, `Set.Iic`,
   `Set.Ioi`, `Set.Iio`; note that this is false for non-complete orders: e.g., in `ℝ \ {0}`, the set
   of positive numbers cannot be represented as `Set.Ioi _`.
-
 -/
-
 
 /-- If a preconnected set contains endpoints of an interval, then it includes the whole interval. -/
 theorem IsPreconnected.Icc_subset {s : Set α} (hs : IsPreconnected s) {a b : α} (ha : a ∈ s)
@@ -569,7 +566,7 @@ lemma isTotallyDisconnected_iff_lt {s : Set α} :
   · simp_rw [← not_ordConnected_inter_Icc_iff hx hy]
     exact fun hs ↦ h _ inter_subset_left hs _ ⟨hx, le_rfl, hxy.le⟩ _ ⟨hy, hxy.le, le_rfl⟩ hxy
   · obtain ⟨z, h1z, h2z⟩ := h x (hts hx) y (hts hy) hxy
-    exact h1z <| hts <| ht.1 hx hy ⟨h2z.1.le, h2z.2.le⟩
+    exact h1z <| hts <| ht.out' hx hy ⟨h2z.1.le, h2z.2.le⟩
 
 /-!
 ### Intermediate Value Theorem on an interval
@@ -577,7 +574,6 @@ lemma isTotallyDisconnected_iff_lt {s : Set α} :
 In this section we prove several versions of the Intermediate Value Theorem for a function
 continuous on an interval.
 -/
-
 
 variable {δ : Type*} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ]
 
@@ -872,11 +868,9 @@ theorem Continuous.strictMono_of_inj {f : α → δ}
     (hf_c.continuousOn.strictMonoOn_of_injOn_Icc' hcd.le hf_i.injOn).imp
       (hf_c.strictMonoOn_of_inj_rigidity hf_i hcd)
       (hf_c.strictMonoOn_of_inj_rigidity (δ := δᵒᵈ) hf_i hcd)
-  cases subsingleton_or_nontrivial α with
-  | inl h => exact Or.inl <| Subsingleton.strictMono f
-  | inr h =>
-    obtain ⟨a, b, hab⟩ := exists_pair_lt α
-    exact H hab
+  nontriviality α
+  obtain ⟨a, b, hab⟩ := exists_pair_lt α
+  exact H hab
 
 /-- Every continuous injective `f : (a, b) → δ` is strictly monotone
 or antitone (increasing or decreasing). -/

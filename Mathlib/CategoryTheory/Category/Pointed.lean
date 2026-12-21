@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of pointed types
 
@@ -20,7 +23,6 @@ This defines `Pointed`, the category of pointed types.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -91,8 +93,8 @@ instance (X Y : Pointed) : FunLike { f : X → Y // f X.point = Y.point } X Y wh
   coe_injective _ _ := Subtype.ext
 
 instance hasForget : ConcreteCategory Pointed fun X Y => { f : X → Y // f X.point = Y.point } where
-  hom f := ⟨f.1, f.2⟩
-  ofHom f := ⟨f.1, f.2⟩
+  hom f := ⟨f.toFun, f.map_point⟩
+  ofHom f := ⟨f.val, f.property⟩
 
 /-- Constructs an isomorphism between pointed types from an equivalence that preserves the point
 between them. -/

@@ -25,7 +25,6 @@ the disjoint union so as to make the operations (addition etc.) "computable".
 ## Main definition
 
 * `Ring.DirectLimit G f`
-
 -/
 
 @[expose] public section
@@ -320,7 +319,6 @@ theorem exists_inv {p : Ring.DirectLimit G f} : p ≠ 0 → ∃ y, p * y = 1 :=
         (Ring.DirectLimit.of _ _ _).map_one]⟩
 
 section
-
 
 open scoped Classical in
 /-- Noncomputable multiplicative inverse in a direct limit of fields. -/

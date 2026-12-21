@@ -7,7 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Mathlib.Topology.Order.LeftRightLim
+
+import Mathlib.Topology.Order.LeftRightLim
 
 /-!
 # Stieltjes measures on the real line
@@ -121,15 +122,14 @@ namespace StieltjesFunction
 
 variable {R}
 
-attribute [coe] toFun
-
-instance instCoeFun : CoeFun (StieltjesFunction R) fun _ => R → ℝ :=
-  ⟨toFun⟩
+instance : FunLike (StieltjesFunction R) R ℝ where
+  coe := toFun
+  coe_injective f g h := by cases f; cases g; congr
 
 initialize_simps_projections StieltjesFunction (toFun → apply)
 
-@[ext] lemma ext {f g : StieltjesFunction R} (h : ∀ x, f x = g x) : f = g := by
-  exact (StieltjesFunction.mk.injEq ..).mpr (funext h)
+@[ext] lemma ext {f g : StieltjesFunction R} (h : ∀ x, f x = g x) : f = g :=
+  (StieltjesFunction.mk.injEq ..).mpr (funext h)
 
 variable (f : StieltjesFunction R)
 
@@ -182,38 +182,54 @@ instance instInhabited : Inhabited (StieltjesFunction R) :=
 @[simp] lemma const_apply (c : ℝ) (x : R) : (StieltjesFunction.const R c) x = c := rfl
 
 /-- The sum of two Stieltjes functions is a Stieltjes function. -/
-protected def add (f g : StieltjesFunction R) : StieltjesFunction R where
-  toFun := fun x => f x + g x
-  mono' := f.mono.add g.mono
-  right_continuous' := fun x => (f.right_continuous x).add (g.right_continuous x)
+instance : Add (StieltjesFunction R) where
+  add f g :=
+  { toFun := fun x => f x + g x
+    mono' := f.mono.add g.mono
+    right_continuous' := fun x => (f.right_continuous x).add (g.right_continuous x) }
 
-instance : AddZeroClass (StieltjesFunction R) where
-  add := StieltjesFunction.add
+instance : IsAddApply (StieltjesFunction R) where
+
+instance : Zero (StieltjesFunction R) where
   zero := StieltjesFunction.const R 0
-  zero_add _ := ext fun _ ↦ zero_add _
-  add_zero _ := ext fun _ ↦ add_zero _
 
-instance : AddCommMonoid (StieltjesFunction R) where
-  nsmul n f := nsmulRec n f
-  add_assoc _ _ _ := ext fun _ ↦ add_assoc _ _ _
-  add_comm _ _ := ext fun _ ↦ add_comm _ _
-  __ := StieltjesFunction.instAddZeroClass
+instance : IsZeroApply (StieltjesFunction R) where
 
-instance : Module ℝ≥0 (StieltjesFunction R) where
+@[deprecated (since := "2026-11-30")] protected alias add := Add.add
+
+instance : AddZeroClass (StieltjesFunction R) := fast_instance% FunLike.addZeroClass
+
+section SMul
+
+variable {S : Type*} [SMul S ℝ] [Preorder S] [Zero S] [PosSMulMono S ℝ] [IsBotZeroClass S]
+  [ContinuousConstSMul S ℝ]
+
+instance : SMul S (StieltjesFunction R) where
   smul c f := {
-    toFun := fun x ↦ c * f x
-    mono' := f.mono.const_mul c.2
-    right_continuous' := fun x ↦ (f.right_continuous x).const_smul c.1 }
-  one_smul _ := ext fun _ ↦ one_mul _
-  mul_smul _ _ _ := ext fun _ ↦ mul_assoc _ _ _
-  smul_zero _ := ext fun _ ↦ mul_zero _
-  smul_add _ _ _ := ext fun _ ↦ mul_add _ _ _
-  add_smul _ _ _ := ext fun _ ↦ add_mul _ _ _
-  zero_smul _ := ext fun _ ↦ zero_mul _
+    toFun := fun x ↦ c • f x
+    mono' := f.mono.const_smul zero_le
+    right_continuous' := fun x ↦ (f.right_continuous x).const_smul c }
 
-@[simp] lemma zero_apply (x : R) : (0 : StieltjesFunction R) x = 0 := rfl
+instance : IsSMulApply S (StieltjesFunction R) where
 
-@[simp] lemma add_apply (f g : StieltjesFunction R) (x : R) : (f + g) x = f x + g x := rfl
+end SMul
+
+instance : AddCommMonoid (StieltjesFunction R) := fast_instance% FunLike.addCommMonoid
+
+section Module
+
+variable {S : Type*} [Semiring S] [Module S ℝ] [Preorder S] [PosSMulMono S ℝ] [IsBotZeroClass S]
+  [ContinuousConstSMul S ℝ]
+
+instance : Module S (StieltjesFunction R) := fast_instance% FunLike.module
+
+end Module
+
+@[deprecated zero_apply +typeChanged (since := "2026-11-30")]
+protected lemma zero_apply (x : R) : (0 : StieltjesFunction R) x = 0 := rfl
+
+@[deprecated add_apply +typeChanged (since := "2026-11-30")]
+protected lemma add_apply (f g : StieltjesFunction R) (x : R) : (f + g) x = f x + g x := rfl
 
 /-- If a function `f : R → ℝ` is monotone, then the function mapping `x` to the right limit of `f`
 at `x` is a Stieltjes function, i.e., it is monotone and right-continuous. -/
@@ -260,7 +276,6 @@ theorem countable_leftLim_ne [OrderTopology R] (f : StieltjesFunction R) :
   exact (Monotone.continuousWithinAt_Iio_iff_leftLim_eq f.mono).1 h'x.continuousWithinAt
 
 /-! ### The outer measure associated to a Stieltjes function -/
-
 
 open scoped Classical in
 /-- Length of an interval. This is the largest monotone function which correctly measures all
@@ -344,7 +359,7 @@ theorem length_subadditive_Icc_Ioo {a b : R} {c d : ℕ → R} (ss : Icc a b ⊆
     have e : ⋃ i ∈ (hf.toFinset : Set ℕ), Iotop (c i) (d i) = ⋃ i ∈ s, Iotop (c i) (d i) := by
       simp only [Finset.set_biUnion_coe,
         Finite.mem_toFinset]
-    rw [ENNReal.tsum_eq_iSup_sum]
+    rw [tsum_eq_iSup_sum]
     refine le_trans ?_ (le_iSup _ hf.toFinset)
     exact this hf.toFinset _ (by simpa only [e])
   clear ss b
@@ -403,7 +418,7 @@ theorem outer_Ioc [DenselyOrdered R] (a b : R) : f.outer (Ioc a b) = ofReal (f b
       (ofReal (f p.2 - f p.1) : ℝ≥0∞) < f.length (s i) + ε' i := by
     intro i
     have hl :=
-      ENNReal.lt_add_right ((ENNReal.le_tsum i).trans_lt h).ne (ENNReal.coe_ne_zero.2 (ε'0 i).ne')
+      ENNReal.lt_add_right ((le_tsum _ i).trans_lt h).ne (ENNReal.coe_ne_zero.2 (ε'0 i).ne')
     conv at hl =>
       lhs
       rw [length_eq]
@@ -439,9 +454,9 @@ theorem outer_Ioc [DenselyOrdered R] (a b : R) : f.outer (Ioc a b) = ofReal (f b
     _ ≤ ∑' i, ofReal (f (g i).2 - f (g i).1) + ofReal δ :=
       (add_le_add (f.length_subadditive_Icc_Ioo I_subset) (ENNReal.ofReal_le_ofReal ha'.le))
     _ ≤ ∑' i, (f.length (s i) + ε' i) + δ :=
-      (add_le_add (ENNReal.tsum_le_tsum fun i => (hg i).2.le)
+      (add_le_add (tsum_le_tsum fun i => (hg i).2.le)
         (by simp only [ENNReal.ofReal_coe_nnreal, le_rfl]))
-    _ = ∑' i, f.length (s i) + ∑' i, (ε' i : ℝ≥0∞) + δ := by rw [ENNReal.tsum_add]
+    _ = ∑' i, f.length (s i) + ∑' i, (ε' i : ℝ≥0∞) + δ := by rw [tsum_add]
     _ ≤ ∑' i, f.length (s i) + δ + δ := add_le_add (add_le_add le_rfl hε.le) le_rfl
     _ = ∑' i : ℕ, f.length (s i) + ε := by simp [δ, add_assoc, ENNReal.add_halves]
 
@@ -474,14 +489,14 @@ theorem outer_trim [MeasurableSpace R] [BorelSpace R] [DenselyOrdered R] :
   refine le_iInf fun t => le_iInf fun ht => ENNReal.le_of_forall_pos_le_add fun ε ε0 h => ?_
   rcases ENNReal.exists_pos_sum_of_countable (ENNReal.coe_pos.2 ε0).ne' ℕ with ⟨ε', ε'0, hε⟩
   grw [← hε]
-  rw [← ENNReal.tsum_add]
+  rw [← tsum_add]
   choose g hg using
     show ∀ i, ∃ s, t i ⊆ s ∧ MeasurableSet s ∧ f.outer s ≤ f.length (t i) + ofReal (ε' i) by
       intro i
       rcases isEmpty_or_nonempty R with hR | hR
       · exact ⟨∅, by simp, MeasurableSet.empty, by simp⟩
       have hl :=
-        ENNReal.lt_add_right ((ENNReal.le_tsum i).trans_lt h).ne (ENNReal.coe_pos.2 (ε'0 i)).ne'
+        ENNReal.lt_add_right ((le_tsum _ i).trans_lt h).ne (ENNReal.coe_pos.2 (ε'0 i)).ne'
       conv at hl =>
         lhs
         rw [length_eq]
@@ -502,7 +517,7 @@ theorem outer_trim [MeasurableSpace R] [BorelSpace R] [DenselyOrdered R] :
   apply iInf_le_of_le (iUnion g) _
   apply iInf_le_of_le (ht.trans <| iUnion_mono fun i => (hg i).1) _
   apply iInf_le_of_le (MeasurableSet.iUnion fun i => (hg i).2.1) _
-  exact le_trans (measure_iUnion_le _) (ENNReal.tsum_le_tsum fun i => (hg i).2.2)
+  exact le_trans (measure_iUnion_le _) (tsum_le_tsum fun i => (hg i).2.2)
 
 omit [CompactIccSpace R] in
 theorem borel_le_measurable [SecondCountableTopology R] :
@@ -517,7 +532,7 @@ variable [MeasurableSpace R] [BorelSpace R] [SecondCountableTopology R] [Densely
 
 /-- The measure associated to a Stieltjes function, giving mass `f b - f a` to the
 interval `(a, b]`. If there is a bot element, it gives zero mass to it. -/
-protected irreducible_def measure : Measure R where
+@[no_expose] protected def measure : Measure R where
   toOuterMeasure := f.outer
   m_iUnion _s hs := f.outer.iUnion_eq_of_caratheodory fun i => f.borel_le_measurable _ <| by
     borelize R
@@ -626,7 +641,7 @@ lemma measure_Iio {l : ℝ} (hf : Tendsto f atBot (𝓝 l)) (x : R) :
     f.measure (Iio x) = ofReal (leftLim f x - l) := by
   have : Nonempty R := ⟨x⟩
   rw [← Iic_sdiff_right, measure_sdiff _ (nullMeasurableSet_singleton x), measure_singleton,
-    f.measure_Iic hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono' le_rfl)]
+    f.measure_Iic hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono le_rfl)]
     <;> simp
 
 theorem measure_Ici {l : ℝ} (hf : Tendsto f atTop (𝓝 l)) (x : R) :
@@ -643,7 +658,7 @@ theorem measure_Ici {l : ℝ} (hf : Tendsto f atTop (𝓝 l)) (x : R) :
 lemma measure_Ioi {l : ℝ} (hf : Tendsto f atTop (𝓝 l)) (x : R) :
     f.measure (Ioi x) = ofReal (l - f x) := by
   rw [← Ici_sdiff_left, measure_sdiff _ (nullMeasurableSet_singleton x), measure_singleton,
-    f.measure_Ici hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono' le_rfl)]
+    f.measure_Ici hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono le_rfl)]
     <;> simp
 
 lemma measure_Ioi_of_tendsto_atTop_atTop (hf : Tendsto f atTop atTop) (x : R) :
@@ -680,8 +695,8 @@ lemma measure_Iio_of_tendsto_atBot_atBot (hf : Tendsto f atBot atBot) (x : R) :
 
 theorem measure_univ [Nonempty R]
     {l u : ℝ} (hfl : Tendsto f atBot (𝓝 l)) (hfu : Tendsto f atTop (𝓝 u)) :
-    f.measure univ = ofReal (u - l) := by
-  exact tendsto_nhds_unique_of_forall (tendsto_measure_Iic_atTop _)
+    f.measure univ = ofReal (u - l) :=
+  tendsto_nhds_unique_of_forall (tendsto_measure_Iic_atTop _)
     (ENNReal.tendsto_ofReal (Tendsto.sub_const hfu _)) (by simp [measure_Iic f hfl])
 
 lemma measure_univ_of_tendsto_atTop_atTop [Nonempty R] (hf : Tendsto f atTop atTop) :
@@ -767,8 +782,8 @@ lemma eq_of_measure_of_eq (g : StieltjesFunction R) {y : R}
 @[simp]
 lemma measure_const (c : ℝ) : (StieltjesFunction.const R c).measure = 0 := by
   apply Measure.ext_of_Icc _ _ (fun a b hab ↦ ?_)
-  simp only [measure_Icc, const_apply, Measure.coe_zero, Pi.ofNat_apply, ofReal_eq_zero,
-    tsub_le_iff_right, zero_add]
+  simp only [measure_Icc, const_apply, zero_apply, ofReal_eq_zero, tsub_le_iff_right,
+    zero_add]
   rw [ContinuousWithinAt.leftLim_eq]
   · simp
   · exact continuousWithinAt_const
@@ -784,7 +799,7 @@ lemma measure_add (f g : StieltjesFunction R) : (f + g).measure = f.measure + g.
     · simp [leftLim_eq_of_eq_bot _ ha]
     · exact tendsto_nhds_unique ((f + g).mono.tendsto_leftLim a)
         ((f.mono.tendsto_leftLim a).add (g.mono.tendsto_leftLim a))
-  simp only [measure_Icc, add_apply, Measure.coe_add, Pi.add_apply, this]
+  simp only [measure_Icc, add_apply, this, add_apply]
   rw [← ENNReal.ofReal_add (sub_nonneg_of_le (f.mono.leftLim_le h))
     (sub_nonneg_of_le (g.mono.leftLim_le h))]
   ring_nf
@@ -792,7 +807,7 @@ lemma measure_add (f g : StieltjesFunction R) : (f + g).measure = f.measure + g.
 @[simp]
 lemma measure_smul (c : ℝ≥0) (f : StieltjesFunction R) : (c • f).measure = c • f.measure := by
   refine Measure.ext_of_Icc _ _ (fun a b h ↦ ?_)
-  simp only [measure_Icc, Measure.smul_apply]
+  simp only [measure_Icc, smul_apply]
   change ofReal (c * f b - leftLim (c • f) a) = c • ofReal (f b - leftLim f a)
   have : leftLim (c • f) a = c * leftLim f a := by
     rcases Filter.eq_or_neBot (𝓝[<] a) with ha | ha

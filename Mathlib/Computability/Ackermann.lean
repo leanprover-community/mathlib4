@@ -52,7 +52,6 @@ which bump up our constant to `9`.
 
 @[expose] public section
 
-
 open Nat
 
 /-- The two-argument Ackermann function, defined so that
@@ -311,7 +310,7 @@ theorem exists_lt_ack_of_nat_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) :
         -- If m is the maximum, we get a very weak inequality.
         rcases lt_or_ge _ m with h₁ | h₁
         · rw [max_eq_left h₁.le]
-          gcongr <;> omega
+          gcongr <;> lia
         rw [max_eq_right h₁]
         -- We get rid of the second `pair`.
         apply (ack_pair_lt _ _ _).le.trans

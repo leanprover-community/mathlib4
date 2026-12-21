@@ -38,7 +38,8 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 * [Bryan Gillespie, *Behrend’s Construction*]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* Behrend, F. A., "On sets of integers which contain no three terms in arithmetical progression"
+* [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
+  progression*][behrend1946]
 * [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
@@ -92,7 +93,6 @@ integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphe
 `Fin n → ℕ` into a set in `ℕ` using `Behrend.map`, which preserves `ThreeAPFree` because it is
 an additive monoid homomorphism.
 -/
-
 
 /-- The box `{0, ..., d - 1}^n` as a `Finset`. -/
 def box (n d : ℕ) : Finset (Fin n → ℕ) :=
@@ -233,7 +233,6 @@ sphere containing many integer points by the pigeonhole principle. This gives us
 that we then optimize by tweaking the parameters. The (almost) optimal parameters are
 `Behrend.nValue` and `Behrend.dValue`.
 -/
-
 
 theorem exists_large_sphere_aux (n d : ℕ) : ∃ k ∈ range (n * (d - 1) ^ 2 + 1),
     (↑(d ^ n) / ((n * (d - 1) ^ 2 :) + 1) : ℝ) ≤ #(sphere n d k) := by

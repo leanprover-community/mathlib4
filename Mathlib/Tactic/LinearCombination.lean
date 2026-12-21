@@ -21,7 +21,7 @@ normalization tactic.
 Over ordered algebraic objects (such as `LinearOrderedCommRing`), taking linear combinations of
 inequalities is also supported.
 
-## Implementation Notes
+## Implementation notes
 
 This tactic works by creating a weighted sum of the given equations with the
 given coefficients.  Then, it subtracts the right side of the weighted sum
@@ -33,7 +33,6 @@ Lastly, calls a normalization tactic on this target.
 ## References
 
 * <https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196>
-
 -/
 
 public meta section
@@ -69,11 +68,11 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
   | le => do
     let i := mkIdent <| lems .le
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let hc₂ ← Meta.Positivity.proveNonneg e₂
+    let hc₂ ← (Meta.Positivity.proveNonneg e₂).run' {}
     .proof le <$> ``($i $p $(← hc₂.toSyntax))
   | lt => do
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let (strict, hc₂) ← Meta.Positivity.bestResult e₂
+    let (strict, hc₂) ← (Meta.Positivity.bestResult e₂).run' {}
     let i := mkIdent <| lems (.lt strict)
     let p' : Term ← ``($i $p $(← hc₂.toSyntax))
     if strict then pure (.proof lt p') else pure (.proof le p')

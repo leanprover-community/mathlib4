@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.ZPow
 public import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Logarithmic Derivatives
 
 We define the logarithmic derivative of a function `f` as `deriv f / f`. We then prove some basic
 facts about this, including how it changes under multiplication and composition.
-
 -/
 
 @[expose] public section
@@ -177,7 +179,6 @@ lemma logDeriv_eqOn_iff [IsRCLikeNormedField 𝕜] {f g : 𝕜 → 𝕜'} {s : S
     · rintro ⟨z, hz0, hz⟩ x hx
       simp [logDeriv_apply, hz.deriv hs2 hx, hz hx, deriv_const_smul _
         (hg.differentiableAt (hs2.mem_nhds hx)), mul_div_mul_left (deriv g x) (g x) hz0]
-
 
 /-- At a simple zero of an analytic function, the logarithmic residue
 `(w - x) * logDeriv f w` tends to 1. -/

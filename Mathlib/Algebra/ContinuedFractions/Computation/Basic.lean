@@ -35,7 +35,7 @@ For an example, refer to `IntFractPair.stream`.
 - `GenContFract.of`: computes the generalised continued fraction of a value `v`.
   In fact, it computes a regular continued fraction that terminates if and only if `v` is rational.
 
-## Implementation Notes
+## Implementation notes
 
 There is an intermediate definition `GenContFract.IntFractPair.seq1` between
 `GenContFract.IntFractPair.stream` and `GenContFract.of` to wire up things. Users should not
@@ -80,7 +80,6 @@ variable {K}
 
 /-! Interlude: define some expected coercions and instances. -/
 
-
 namespace IntFractPair
 
 /-- Make an `IntFractPair` printable. -/
@@ -98,7 +97,6 @@ def mapFr {β : Type*} (f : K → β) (gp : IntFractPair K) : IntFractPair β :=
 section coe
 
 /-! Interlude: define some expected coercions. -/
-
 
 -- Fix another type `β` which we will convert to.
 variable {β : Type*} [Coe K β]

@@ -16,12 +16,10 @@ public import Mathlib.Tactic.Positivity.Core
 # Interval arithmetic
 
 This file defines arithmetic operations on intervals and prove their correctness. Note that this is
-full precision operations. The essentials of float operations can be found
-in `Data.FP.Basic`. We have not yet integrated these with the rest of the library.
+full precision operations.
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -32,7 +30,6 @@ universe u
 variable {ι α : Type*}
 
 /-! ### One/zero -/
-
 
 section One
 
@@ -123,7 +120,6 @@ end One
 
 Note that this multiplication does not apply to `ℚ` or `ℝ`.
 -/
-
 
 section Mul
 
@@ -312,7 +308,6 @@ is not a thing and probably should not become one).
 However, this means that we can't use `to_additive` in this section.
 -/
 
-
 section Sub
 
 variable [Preorder α] [AddCommSemigroup α] [Sub α] [OrderedSub α] [AddLeftMono α]
@@ -370,7 +365,6 @@ end Sub
 Note that this division does not apply to `ℚ` or `ℝ`.
 -/
 
-
 section Div
 
 variable [Preorder α] [CommGroup α] [MulLeftMono α]
@@ -423,7 +417,6 @@ end Interval
 end Div
 
 /-! ### Negation/inversion -/
-
 
 section Inv
 

@@ -21,7 +21,6 @@ and `MonoidAlgebra`.
 
 public section
 
-
 noncomputable section
 
 open Finset
@@ -33,7 +32,6 @@ variable {α : Type u₁} {β : Type u₂} {γ : Type u₃}
 namespace Finsupp
 
 /-! ### Declarations about the pointwise product on `Finsupp`s -/
-
 
 section
 
@@ -98,7 +96,7 @@ instance [NonUnitalCommRing β] : NonUnitalCommRing (α →₀ β) :=
 
 lemma pointwise_smul_support_finite [Zero γ] [SMulZeroClass β γ] (f : α → β)
     (g : α →₀ γ) : (fun x ↦ f x • g x).support.Finite :=
-  Set.Finite.subset g.hasFiniteSupport (by simp; grind [smul_zero])
+  Set.Finite.subset g.hasFiniteSupport (by grind [smul_zero])
 
 -- TODO(Paul-Lez): add a `DFinsupp` version of this.
 -- Note: this creates an instance diamond with `SMul (α → β) (α →₀ (α → β))`, so this is an

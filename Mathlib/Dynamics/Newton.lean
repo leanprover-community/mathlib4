@@ -26,7 +26,6 @@ as Hensel's lemma and the Jordan-Chevalley decomposition.
   sense that `P(x)` is nilpotent (and `P'(x)` is a unit) then we may write `x` as a sum
   `x = n + r` where `n` is nilpotent and `r` is a root of `P`. This can be used to prove the
   Jordan-Chevalley decomposition of linear endomorphisms.
-
 -/
 
 @[expose] public section
@@ -84,7 +83,7 @@ theorem aeval_pow_two_pow_dvd_aeval_iterate_newtonMap
   induction n with
   | zero => simp
   | succ n ih =>
-    have ⟨d, hd⟩ := binomExpansion (P.map (algebraMap R S)) (P.newtonMap^[n] x)
+    have ⟨d, hd⟩ := binom_expansion (P.map (algebraMap R S)) (P.newtonMap^[n] x)
       (-Ring.inverse (aeval (P.newtonMap^[n] x) <| derivative P) * aeval (P.newtonMap^[n] x) P)
     rw [eval_map_algebraMap, eval_map_algebraMap] at hd
     rw [iterate_succ', comp_apply, newtonMap_apply, sub_eq_add_neg, neg_mul_eq_neg_mul, hd]
@@ -114,7 +113,7 @@ theorem existsUnique_nilpotent_sub_and_aeval_eq_zero
     rw [← zero_dvd_iff, ← pow_eq_zero_of_le (n.lt_two_pow_self).le hn]
     exact aeval_pow_two_pow_dvd_aeval_iterate_newtonMap h h' n
   · -- Uniqueness
-    have ⟨u, hu⟩ := binomExpansion (P.map (algebraMap R S)) r₁ (r₂ - r₁)
+    have ⟨u, hu⟩ := binom_expansion (P.map (algebraMap R S)) r₁ (r₂ - r₁)
     suffices IsUnit (aeval r₁ (derivative P) + u * (r₂ - r₁)) by
       rwa [derivative_map, eval_map_algebraMap, eval_map_algebraMap, eval_map_algebraMap,
         add_sub_cancel, hr₂', hr₁', zero_add, pow_two, ← mul_assoc, ← add_mul, eq_comm,

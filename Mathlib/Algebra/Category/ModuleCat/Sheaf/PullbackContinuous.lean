@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pullback of sheaves of modules
 
@@ -25,7 +28,6 @@ modules commutes with the sheafification.
 
 From the compatibility of `pushforward` with respect to composition, we deduce
 similar pseudofunctor-like properties of the `pullback` functors.
-
 -/
 
 @[expose] public section
@@ -72,7 +74,6 @@ variable [(PresheafOfModules.pushforward.{v} φ.hom).IsRightAdjoint]
 
 namespace PullbackConstruction
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Construction of a left adjoint to the functor `pushforward.{v} φ` by using the
 pullback of presheaves of modules and the sheafification. -/
@@ -128,7 +129,6 @@ noncomputable def sheafificationCompPullback :
 end
 
 end
-
 
 instance : (pushforward.{v} (F := 𝟭 C) (𝟙 S)).IsRightAdjoint :=
   Functor.isRightAdjoint_of_iso (pushforwardId S).symm

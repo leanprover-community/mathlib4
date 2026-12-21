@@ -20,7 +20,6 @@ This file defines `Frm`, the category of frames.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory Order
@@ -84,13 +83,10 @@ initialize_simps_projections Hom (hom' → hom)
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
 -/
 
-@[simp]
 lemma coe_id {X : Frm} : (𝟙 X : X → X) = id := rfl
 
-@[simp]
 lemma coe_comp {X Y Z : Frm} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : Frm} (f : X ⟶ Y) :
     (forget Frm).map f = (f : _ → _) := rfl
 
@@ -155,7 +151,7 @@ instance hasForgetToLat : HasForget₂ Frm Lat where
 /-- Constructs an isomorphism of frames from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Frm.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toFrameHom
+  inv := ofHom e.symm.toFrameHom
 
 end Frm

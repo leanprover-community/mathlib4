@@ -352,6 +352,19 @@ lemma hasDerivAt_jacobiTheta₂_fst (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
     (((hasFDerivAt_jacobiTheta₂ z hτ).comp z (hasFDerivAt_prodMk_left z τ)).hasDerivAt :)
   rwa [← step1.tsum_eq] at step3
 
+/-- The derivative of `Θ z τ` in `τ`, for fixed `z`, as a sum over `n` of the `τ`-derivatives
+of the summands. Compare `hasDerivAt_jacobiTheta₂_fst` for the derivative in `z`. -/
+lemma summable_and_hasDerivAt_jacobiTheta₂_apply (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
+    letI F (n : ℤ) : ℂ := π * I * n ^ 2 * jacobiTheta₂_term n z τ
+    Summable F ∧ HasDerivAt (jacobiTheta₂ z) (∑' n, F n) τ := by
+  let F (n : ℤ) : ℂ := π * I * n ^ 2 * jacobiTheta₂_term n z τ
+  have hF : HasSum F (jacobiTheta₂_fderiv z τ (0, 1)) := by
+    simpa [F, jacobiTheta₂_term_fderiv, jacobiTheta₂_term, mul_comm] using
+      (hasSum_jacobiTheta₂_term_fderiv z hτ).mapL (.apply ℂ ℂ (0, 1))
+  refine ⟨hF.summable, ?_⟩
+  rw [hF.tsum_eq]
+  exact ((hasFDerivAt_jacobiTheta₂ z hτ).comp τ (hasFDerivAt_prodMk_right z τ)).hasDerivAt
+
 lemma continuousAt_jacobiTheta₂' (z : ℂ) {τ : ℂ} (hτ : 0 < im τ) :
     ContinuousAt (fun p : ℂ × ℂ ↦ jacobiTheta₂' p.1 p.2) (z, τ) := by
   obtain ⟨T, hT, hτ'⟩ := exists_between hτ
@@ -378,8 +391,8 @@ lemma jacobiTheta₂_add_right (z τ : ℂ) : jacobiTheta₂ z (τ + 2) = jacobi
   refine tsum_congr (fun n ↦ ?_)
   simp_rw [jacobiTheta₂_term, Complex.exp_add]
   suffices cexp (π * I * n ^ 2 * 2 : ℂ) = 1 by rw [mul_add, Complex.exp_add, this, mul_one]
-  rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)), exp_int_mul,
-    exp_two_pi_mul_I, one_zpow]
+  rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)),
+    Complex.exp_intCast_mul, exp_two_pi_mul_I, one_zpow]
 
 /-- The two-variable Jacobi theta function is periodic in `z` with period 1. -/
 lemma jacobiTheta₂_add_left (z τ : ℂ) : jacobiTheta₂ (z + 1) τ = jacobiTheta₂ z τ := by
@@ -413,8 +426,8 @@ lemma jacobiTheta₂'_add_right (z τ : ℂ) : jacobiTheta₂' z (τ + 2) = jaco
   refine tsum_congr (fun n ↦ ?_)
   simp_rw [jacobiTheta₂'_term, jacobiTheta₂_term, Complex.exp_add]
   suffices cexp (π * I * n ^ 2 * 2 : ℂ) = 1 by rw [mul_add, Complex.exp_add, this, mul_one]
-  rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)), exp_int_mul,
-    exp_two_pi_mul_I, one_zpow]
+  rw [(by push_cast; ring : (π * I * n ^ 2 * 2 : ℂ) = (n ^ 2 :) * (2 * π * I)),
+    Complex.exp_intCast_mul, exp_two_pi_mul_I, one_zpow]
 
 lemma jacobiTheta₂'_add_left (z τ : ℂ) : jacobiTheta₂' (z + 1) τ = jacobiTheta₂' z τ := by
   unfold jacobiTheta₂' jacobiTheta₂'_term jacobiTheta₂_term

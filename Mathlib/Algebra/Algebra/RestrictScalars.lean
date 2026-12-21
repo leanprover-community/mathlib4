@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 
 /-!
-
 # The `RestrictScalars` type alias
 
 See the documentation attached to the `RestrictScalars` definition for advice on how and when to
@@ -43,7 +42,6 @@ refer to restricting the scalar type in a bundled type, such as from `A →ₗ[R
 -/
 
 @[expose] public section
-
 
 variable (R S M A : Type*)
 

@@ -38,7 +38,6 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 @[expose] public section
 
-
 open Finpartition Finset Fintype Rel Nat
 open scoped SzemerediRegularity.Positivity
 
@@ -56,7 +55,6 @@ local notation3 "m" => (card α / stepBound #P.parts : ℕ)
 We define `chunk`, the partition of a part, and `star`, the sets of parts of `chunk` that are
 contained in the corresponding witness of non-uniformity.
 -/
-
 
 /-- The portion of `SzemerediRegularity.increment` which partitions `U`. -/
 noncomputable def chunk : Finpartition U :=
@@ -76,7 +74,6 @@ noncomputable def star (V : Finset α) : Finset (Finset α) :=
 
 We estimate the density between parts of `chunk`.
 -/
-
 
 theorem biUnion_star_subset_nonuniformWitness :
     (star hP G ε hU V).biUnion id ⊆ G.nonuniformWitness ε U V :=
@@ -168,7 +165,6 @@ private theorem one_sub_eps_mul_card_nonuniformWitness_le_card_star (hV : V ∈ 
       exact mod_cast card_nonuniformWitness_sdiff_biUnion_star hV hUV hunif
 
 /-! ### `chunk` -/
-
 
 theorem card_chunk (hm : m ≠ 0) : #(chunk hP G ε hU).parts = 4 ^ #P.parts := by
   unfold chunk
@@ -269,7 +265,7 @@ private theorem density_sub_eps_le_sum_density_div_card [Nonempty α]
     rw [div_mul_eq_mul_div, ← mul_assoc, mul_assoc]
     refine div_le_one_of_le₀ ?_ (by positivity)
     refine (mul_le_mul_of_nonneg_right (one_sub_le_m_div_m_add_one_sq hPα hPε) ?_).trans ?_
-    · exact_mod_cast _root_.zero_le
+    · exact mod_cast _root_.zero_le
     rw [sq, mul_mul_mul_comm, mul_comm ((m : ℝ) / _), mul_comm ((m : ℝ) / _)]
     gcongr
     · apply le_sum_card_subset_chunk_parts hA hx
@@ -308,7 +304,7 @@ private theorem sum_density_div_card_le_density_add_eps [Nonempty α]
         gcongr
         exacts [sum_card_subset_chunk_parts_le (by sz_positivity) hA hx,
           sum_card_subset_chunk_parts_le (by sz_positivity) hB hy]
-      · exact_mod_cast _root_.zero_le
+      · exact mod_cast _root_.zero_le
     rw [← cast_mul, cast_pos]
     apply mul_pos <;> rw [Finset.card_pos, sup_eq_biUnion, biUnion_nonempty]
     · exact ⟨_, hx, nonempty_of_mem_parts _ (hA hx)⟩
@@ -413,7 +409,6 @@ private theorem eps_le_card_star_div [Nonempty α] (hPα : #P.parts * 16 ^ #P.pa
 
 Those inequalities are the end result of all this hard work.
 -/
-
 
 /-- Lower bound on the edge densities between non-uniform parts of `SzemerediRegularity.star`. -/
 private theorem edgeDensity_star_not_uniform [Nonempty α]

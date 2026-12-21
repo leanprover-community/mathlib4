@@ -198,7 +198,6 @@ theorem directedOn_or_directedOn_of_union'
 ### Monotonicity
 -/
 
-
 @[to_dual]
 theorem upperBounds_mono_set ⦃s t : Set α⦄ (hst : s ⊆ t) : upperBounds t ⊆ upperBounds s :=
   fun _ hb _ h => hb <| hst h
@@ -263,7 +262,6 @@ theorem Set.Nonempty.bddAbove_lowerBounds (hs : s.Nonempty) : BddAbove (lowerBou
 /-!
 ### Conversions
 -/
-
 
 @[to_dual]
 theorem IsLeast.isGLB (h : IsLeast s a) : IsGLB s a :=
@@ -436,7 +434,6 @@ theorem BddAbove.exists_ge [SemilatticeSup γ] {s : Set γ} (hs : BddAbove s) (x
 #### Unbounded intervals
 -/
 
-
 @[to_dual]
 theorem isLeast_Ici : IsLeast (Ici a) a :=
   ⟨self_mem_Ici, fun _ => id⟩
@@ -497,7 +494,6 @@ end
 #### Singleton
 -/
 
-
 @[to_dual (attr := simp)]
 theorem isGreatest_singleton : IsGreatest {a} a :=
   ⟨mem_singleton a, fun _ hx => le_of_eq <| eq_of_mem_singleton hx⟩
@@ -516,7 +512,6 @@ theorem upperBounds_singleton : upperBounds {a} = Ici a :=
 /-!
 #### Bounded intervals
 -/
-
 
 @[to_dual (attr := simp)]
 lemma bddAbove_Icc : BddAbove (Icc a b) := ⟨b, fun _ => And.right⟩
@@ -585,8 +580,8 @@ theorem bddBelow_iff_subset_Ici : BddBelow s ↔ ∃ a, s ⊆ Ici a :=
 
 @[to_dual none]
 theorem bddBelow_bddAbove_iff_subset_Icc : BddBelow s ∧ BddAbove s ↔ ∃ a b, s ⊆ Icc a b := by
-  simp [Ici_inter_Iic.symm, subset_inter_iff, bddBelow_iff_subset_Ici,
-    bddAbove_iff_subset_Iic, exists_and_left, exists_and_right]
+  simp [Ici_inter_Iic.symm, bddBelow_iff_subset_Ici, bddAbove_iff_subset_Iic, exists_and_left,
+    exists_and_right]
 
 /-!
 #### Univ
@@ -627,7 +622,6 @@ theorem not_bddAbove_univ [NoTopOrder α] : ¬BddAbove (univ : Set α) := by sim
 #### Empty set
 -/
 
-
 @[to_dual (attr := simp)]
 theorem upperBounds_empty : upperBounds (∅ : Set α) = univ := by
   simp only [upperBounds, eq_univ_iff_forall, mem_ofPred_eq, forall_mem_empty, forall_true_iff]
@@ -645,7 +639,7 @@ theorem isGLB_empty [OrderTop α] : IsGLB ∅ (⊤ : α) :=
 
 @[to_dual]
 theorem IsLUB.nonempty [NoBotOrder α] (hs : IsLUB s a) : s.Nonempty :=
-  nonempty_iff_ne_empty.2 fun h =>
+  ne_empty_iff_nonempty.1 fun h =>
     not_isBot a fun _ => hs.right <| by rw [h, upperBounds_empty]; exact mem_univ _
 
 @[to_dual]
@@ -655,7 +649,6 @@ theorem nonempty_of_not_bddAbove [ha : Nonempty α] (h : ¬BddAbove s) : s.Nonem
 /-!
 #### insert
 -/
-
 
 /-- Adding a point to a set preserves its boundedness above. -/
 @[to_dual (attr := simp) /-- Adding a point to a set preserves its boundedness below. -/]
@@ -703,7 +696,6 @@ macro "bddDefault" : tactic =>
 #### Pair
 -/
 
-
 @[to_dual]
 theorem isLUB_pair [SemilatticeSup γ] {a b : γ} : IsLUB {a, b} (a ⊔ b) :=
   isLUB_singleton.insert _
@@ -715,7 +707,6 @@ theorem isGreatest_pair [LinearOrder γ] {a b : γ} : IsGreatest {a, b} (max a b
 /-!
 #### Lower/upper bounds
 -/
-
 
 @[to_dual (attr := simp)]
 theorem isLUB_lowerBounds : IsLUB (lowerBounds s) a ↔ IsGLB s a :=
@@ -748,15 +739,43 @@ abbrev OrderInfSet.ofOrderSupSet [OrderSupSet α] :
   isGLB_sInf_of_isGLB _ _ h := isLUB_lowerBounds.mp h.isLUB.isLUB_sSup
 
 open Classical in
-/-- Noncomputably constructs an `OrderSupSet` using the axiom of choice,
-where `sSup s` returns `d` if a least upper bound does not exist. -/
-@[to_dual
-/-- Noncomputably constructs an `OrderInfSet` using the axiom of choice,
-where `sInf s` returns `d` if a greatest lower bound does not exist. -/]
-noncomputable abbrev OrderSupSet.choose (d : α) :
+/-- Noncomputably constructs a "supremum" for an arbitrary set using the axiom of choice
+such that it is the actual supremum of the set if one exists, and the default value `d`
+otherwise. -/
+@[to_dual (attr := instance_reducible, simps -isSimp)
+/-- Noncomputably constructs an "infimum" for an arbitrary set using the axiom of choice
+such that it is the actual infimum of the set if one exists, and the default value `d`
+otherwise. -/]
+noncomputable def OrderSupSet.choose (d : α) :
     OrderSupSet α where
   sSup s := if h : ∃ x, IsLUB s x then h.choose else d
   isLUB_sSup_of_isLUB _ _ h := dite_eq_left (Exists.intro _ h) ▸ choose_spec _
+
+/-- Noncomputably constructs a "supremum" for an arbitrary set using the axiom of choice
+such that it is the actual supremum of the set if one exists, the bottom element if the supremum
+doesn't exist but a bottom element does, and the default value `d` if neither exists.
+
+The junk value satisfies `sSup s = sSup ∅` for any set `s` without a supremum, which is the same
+as the convention of `ConditionallyCompleteLinearOrder`. -/
+@[to_dual (attr := instance_reducible)
+/-- Noncomputably constructs an "infimum" for an arbitrary set using the axiom of choice
+such that it is the actual infimum of the set if one exists, the top element if the infimum
+doesn't exist but a top element does, and the default value `d` if neither exists.
+
+The junk value satisfies `sInf s = sInf ∅` for any set `s` without an infimum, which is the same
+as the convention of `ConditionallyCompleteLinearOrder`. -/]
+noncomputable def OrderSupSet.chooseBot (d : α) : OrderSupSet α :=
+  .choose ((OrderSupSet.choose d).sSup ∅)
+
+@[to_dual]
+theorem OrderSupSet.chooseBot_sSup_of_not_exists {d : α} {s : Set α} (h : ¬∃ x, IsLUB s x) :
+    (chooseBot d).sSup s = (chooseBot d).sSup ∅ := by
+  simp only [choose_sSup]; split_ifs <;> rfl
+
+@[to_dual]
+theorem OrderSupSet.chooseBot_sSup_empty_of_noBotOrder [NoBotOrder α] {d : α} :
+    (chooseBot d).sSup ∅ = d := by
+  simp [choose_sSup]
 
 end OrderSupSet
 
@@ -785,7 +804,6 @@ theorem minimal_iff_isLeast [LinearOrder α] {s : Set α} {a : α} :
 /-!
 ### (In)equalities with the least upper bound and the greatest lower bound
 -/
-
 
 section Preorder
 

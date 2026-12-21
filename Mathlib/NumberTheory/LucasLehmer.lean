@@ -18,7 +18,6 @@ prove `lucasLehmerResidue p = 0 ↔ Prime (mersenne p)`.
 We construct a `norm_num` extension to calculate this residue to certify primality of Mersenne
 primes using `lucas_lehmer_sufficiency`.
 
-
 ## TODO
 
 - Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
@@ -36,6 +35,7 @@ extension and made to use kernel reductions by Kyle Miller.
 @[expose] public section
 
 /-- The Mersenne numbers, 2^p - 1. -/
+@[oeis A000225]
 def mersenne (p : ℕ) : ℕ :=
   2 ^ p - 1
 
@@ -58,7 +58,11 @@ theorem mersenne_le_mersenne {p q : ℕ} : mersenne p ≤ mersenne q ↔ p ≤ q
     simpa using! Nat.Even.sub_odd (one_le_pow₀ one_le_two)
       (even_two.pow_of_ne_zero p.succ_ne_zero) odd_one
 
-@[simp] theorem mersenne_pos {p : ℕ} : 0 < mersenne p ↔ 0 < p := mersenne_lt_mersenne (p := 0)
+@[simp] lemma mersenne_pos {p : ℕ} : 0 < mersenne p ↔ 0 < p := mersenne_lt_mersenne (p := 0)
+@[simp] lemma mersenne_eq_zero {p : ℕ} : mersenne p = 0 ↔ p = 0 := by
+  simp [← not_iff_not, ← pos_iff_ne_zero]
+
+lemma mersenne_ne_zero {p : ℕ} : mersenne p ≠ 0 ↔ p ≠ 0 := mersenne_eq_zero.ne
 
 lemma mersenne_succ (n : ℕ) : mersenne (n + 1) = 2 * mersenne n + 1 := by
   dsimp [mersenne]
@@ -75,19 +79,18 @@ namespace Mathlib.Meta.Positivity
 
 open Lean Meta Qq Function
 
-alias ⟨_, mersenne_pos_of_pos⟩ := mersenne_pos
+alias ⟨_, mersenne_ne_zero_of_ne_zero⟩ := mersenne_ne_zero
 
 /-- Extension for the `positivity` tactic: `mersenne`. -/
 @[positivity mersenne _]
-meta def evalMersenne : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalMersenne : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(mersenne $a) =>
     assertInstancesCommute
     let ra ← core q(inferInstance) (some q(inferInstance)) a
-    match ra with
-    | .positive pa => pure (.positive q(mersenne_pos_of_pos $pa))
-    | _ => pure (.nonnegative q(Nat.zero_le (mersenne $a)))
+    match ra.toNonzero (q(inferInstance) : Q(Zero ℕ)) with
+    | some pa => pure (.nonzero q(mersenne_ne_zero_of_ne_zero $pa))
+    | none => pure .none
   | _, _, _ => throwError "not mersenne"
 
 end Mathlib.Meta.Positivity
@@ -152,6 +155,7 @@ so we take a moment setting up the lemmas relating them.
 -/
 
 /-- The recurrence `s (i+1) = (s i)^2 - 2` in `ℤ`. -/
+@[oeis A003010]
 def s : ℕ → ℤ
   | 0 => 4
   | i + 1 => s i ^ 2 - 2
@@ -191,7 +195,7 @@ theorem sZMod_eq_s (p' : ℕ) (i : ℕ) : sZMod (p' + 2) i = (s i : ZMod (2 ^ (p
   | succ i ih => push_cast [s, sZMod, ih]; rfl
 
 theorem sZMod_eq_sMod (p : ℕ) (i : ℕ) : sZMod p i = (sMod p i : ZMod (2 ^ p - 1)) := by
-  induction i <;> push_cast [← Int.coe_nat_two_pow_pred p, sMod, sZMod, *] <;> rfl
+  induction i <;> push_cast [← Int.natCast_two_pow_pred p, sMod, sZMod, *] <;> rfl
 
 /-- The Lucas-Lehmer residue is `s p (p-2)` in `ZMod (2^p - 1)`. -/
 def lucasLehmerResidue (p : ℕ) : ZMod (2 ^ p - 1) :=
@@ -633,11 +637,7 @@ def sModNat (q : ℕ) : ℕ → ℕ
   | i + 1 => (sModNat q i ^ 2 + (q - 2)) % q
 
 theorem sModNat_eq_sMod (p k : ℕ) (hp : 2 ≤ p) : (sModNat (2 ^ p - 1) k : ℤ) = sMod p k := by
-  induction k with
-  | zero => grind [sModNat, sMod]
-  | succ =>
-    have : 2 ^ 2 ≤ 2 ^ p := Nat.pow_le_pow_right (by lia) hp
-    grind [sModNat, sMod, Int.emod_eq_add_self_emod]
+  induction k <;> grind [sModNat, sMod, Int.emod_eq_add_self_emod]
 
 /-- Tail-recursive version of `sModNat`. -/
 @[expose] meta def sModNatTR (q k : ℕ) : ℕ :=

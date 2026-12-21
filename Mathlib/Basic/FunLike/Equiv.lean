@@ -124,11 +124,9 @@ lemma do_something {F : Type*} [EquivLike F A B] [MyIsoClass F A B] (f : F) : so
 This means anything set up for `MyIso`s will automatically work for `CoolerIsoClass`es,
 and defining `CoolerIsoClass` only takes a constant amount of effort,
 instead of linearly increasing the work per `MyIso`-related declaration.
-
 -/
 
 public section
-
 
 /-- The class `EquivLike E α β` expresses that terms of type `E` have an
 injective coercion to bijections between `α` and `β`.

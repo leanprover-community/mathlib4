@@ -9,6 +9,9 @@ public import Mathlib.Algebra.QuadraticAlgebra.AlgHom
 
 import Mathlib.Data.Nat.Prime.Int
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discriminant of a quadratic algebra
 
@@ -53,10 +56,24 @@ def discr [CommSemiring R] (a b : R) : R := b ^ 2 + 4 * a
 
 theorem discr_def [CommSemiring R] (a b : R) : discr a b = b ^ 2 + 4 * a := by rfl
 
+/-- The discriminant `discr a b` of integers is congruent to `0` or `1` modulo `4`. -/
+theorem discr_emod_four_eq_zero_or_one (a b : ℤ) : discr a b % 4 = 0 ∨ discr a b % 4 = 1 := by
+  grind [discr_def, Int.sq_emod_four]
+
 /-- `z.im ^ 2` times the discriminant of the algebra equals `trace z ^ 2 - 4 * norm z`. -/
 theorem im_sq_mul_discr [CommRing R] {a b : R} (z : QuadraticAlgebra R a b) :
     z.im ^ 2 * discr a b = trace z ^ 2 - 4 * norm z := by
   rw [trace_def, norm_def, discr_def]; ring
+
+/-- Four times the norm of `z` is `trace z ^ 2 - discr a b * z.im ^ 2`. -/
+theorem four_mul_norm_eq [CommRing R] {a b : R} (z : QuadraticAlgebra R a b) :
+    4 * norm z = trace z ^ 2 - discr a b * z.im ^ 2 := by
+  rw [trace_def, norm_def, discr_def]; ring
+
+/-- Four times the norm of `t • 1 + ω` is `(2 * t + b) ^ 2 - discr a b`. -/
+theorem four_mul_norm_smul_one_add_omega [CommRing R] {a b : R} (t : R) :
+    4 * norm (t • 1 + ω : QuadraticAlgebra R a b) = (2 * t + b) ^ 2 - discr a b := by
+  simp [four_mul_norm_eq, trace_def]
 
 /-- The discriminant commutes with a base change `R → S`. -/
 @[simp]
@@ -173,10 +190,7 @@ theorem nonempty_algEquiv_int_iff {a b a' b' : ℤ} :
       discr a b = discr a' b' := by
   rw [nonempty_algEquiv_iff (IsRegular.of_ne_zero two_ne_zero)]
   refine ⟨fun ⟨u, hu, _⟩ ↦ by rwa [Int.isUnit_sq u.isUnit, one_mul] at hu, fun h ↦ ?_⟩
-  obtain _ | _ : 2 ∣ (b + b') ∨ 2 ∣ (b - b') := by
-    rw [← Prime.dvd_mul Int.prime_two, ← sq_sub_sq]
-    refine ⟨2 * a' - 2 * a, ?_⟩
-    grind [discr]
+  obtain _ | _ : 2 ∣ (b + b') ∨ 2 ∣ (b - b') := Int.prime_two.dvd_mul.mp <| by grind [discr]
   · exact ⟨-1, by simpa, by simpa⟩
   · exact ⟨1, by simpa, by simpa⟩
 
@@ -261,5 +275,49 @@ theorem isField_iff_not_isSquare_discr [NeZero (2 : K)] {a b : K} :
 example {a b : ℚ} [Fact (¬ IsSquare (discr a b))] : Field (QuadraticAlgebra ℚ a b) := inferInstance
 
 end field
+
+section degenerate
+
+variable {K : Type*} [Field K] [NeZero (2 : K)] {a b s : K}
+
+/-- If the discriminant is zero, `QuadraticAlgebra K a b` is the algebra of dual numbers
+`K[ε] = K[X] / (X ^ 2)`, in which `ε` is nilpotent of order two. -/
+@[expose, simps! apply]
+def algEquivDualNumberOfDiscrZero (h : discr a b = 0) :
+    QuadraticAlgebra K a b ≃ₐ[K] DualNumber K :=
+  letI := invertibleOfNonzero (two_ne_zero (α := K))
+  (algEquivDiscrZero a b).trans <|
+    (changeGeneratorEquiv _ 0 1 0 (by simp [h]) (by simp)).symm.trans (algEquivDualNumber K)
+
+@[simp]
+theorem algEquivDualNumberOfDiscrZero_symm_apply (h : discr a b = 0) (d : DualNumber K) :
+    (algEquivDualNumberOfDiscrZero h).symm d = ⟨d.fst - b * d.snd, 2 * d.snd⟩ := by
+  ext <;> simp [algEquivDualNumberOfDiscrZero]
+
+/-- If the discriminant is a nonzero square `s ^ 2`, `QuadraticAlgebra K a b` splits as `K × K`,
+via the two distinct roots `(b ± s) / 2` of `X ^ 2 - b * X - a`. -/
+def algEquivProdOfDiscrSq (hd : discr a b = s ^ 2) (hs : s ≠ 0) :
+    QuadraticAlgebra K a b ≃ₐ[K] K × K :=
+  letI := invertibleOfNonzero (two_ne_zero (α := K))
+  (algEquivDiscrZero a b).trans <|
+    (changeGeneratorEquiv _ 0 1 0 (by simp [hd]) (by simp)).symm.trans
+    { (lift ⟨(s, -s), by ext <;> simp <;> ring⟩ : QuadraticAlgebra K (s ^ 2) 0 →ₐ[K] K × K) with
+      invFun p := ⟨2⁻¹ * (p.1 + p.2), 2⁻¹ * (p.1 - p.2) / s⟩
+      left_inv _ := by ext <;> simp [lift_apply_apply] <;> field_simp <;> ring
+      right_inv _ := by ext <;> simp [lift_apply_apply] <;> field_simp <;> ring }
+
+@[simp]
+theorem algEquivProdOfDiscrSq_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0)
+    (z : QuadraticAlgebra K a b) :
+    algEquivProdOfDiscrSq hd hs z = (z.re + (b + s) / 2 * z.im, z.re + (b - s) / 2 * z.im) := by
+  ext <;> simp [algEquivProdOfDiscrSq, lift_apply_apply] <;> ring
+
+@[simp]
+theorem algEquivProdOfDiscrSq_symm_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0) (p : K × K) :
+    (algEquivProdOfDiscrSq hd hs).symm p =
+      ⟨(p.1 + p.2) / 2 - b * (p.1 - p.2) / (2 * s), (p.1 - p.2) / s⟩ := by
+  ext <;> simp [algEquivProdOfDiscrSq] <;> field_simp
+
+end degenerate
 
 end QuadraticAlgebra

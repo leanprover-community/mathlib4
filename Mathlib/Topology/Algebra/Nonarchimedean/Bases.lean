@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Neighborhood bases for non-archimedean rings and modules
 
@@ -336,7 +339,6 @@ The non-Archimedean subgroup basis lemmas cannot be instances because some insta
 (such as `MeasureTheory.AEEqFun.instAddMonoid` or `IsTopologicalAddGroup.toContinuousAdd`)
 cause the search for `@IsTopologicalAddGroup β ?m1 ?m2`, i.e. a search for a topological group where
 the topology/group structure are unknown. -/
-
 
 end SubmodulesBasis
 

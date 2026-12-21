@@ -10,6 +10,9 @@ public import Mathlib.Data.Int.Interval
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sharp bounds for sums of bounded finsets of integers
 
@@ -20,7 +23,6 @@ This file provides these sharp bounds, both in the upper-bounded and analogous l
 -/
 
 public section
-
 
 namespace Finset
 

@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Bryan Gin-ge Chen
 -/
 module
 
-public import Aesop
+public meta import Aesop
 public import Mathlib.Order.Heyting.Basic
 
 /-!
@@ -85,7 +85,6 @@ class GeneralizedBooleanAlgebra (α : Type u) extends DistribLattice α, SDiff �
 /-!
 ### Boolean algebras
 -/
-
 
 /-- A Boolean algebra is a bounded distributive lattice with a complement operator `ᶜ` such that
 `x ⊓ xᶜ = ⊥` and `x ⊔ xᶜ = ⊤`. For convenience, it must also provide a set difference operation `\`

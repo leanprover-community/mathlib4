@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
@@ -76,7 +77,6 @@ end AddLECancellable
 
 /-! #### Lemmas where addition is order-reflecting. -/
 
-
 section Contra
 
 variable [AddLeftReflectLE α]
@@ -104,7 +104,6 @@ end Contra
 end CanonicallyOrderedAddCommMonoid
 
 /-! ### Lemmas in a linearly canonically ordered monoid. -/
-
 
 section CanonicallyLinearOrderedAddCommMonoid
 
@@ -174,7 +173,6 @@ lemma tsub_tsub_eq_min (a b : α) : a - (a - b) = min a b := by
 end Contra
 
 /-! ### Lemmas about `max` and `min`. -/
-
 
 theorem tsub_add_eq_max : a - b + b = max a b := by
   rcases le_total a b with h | h

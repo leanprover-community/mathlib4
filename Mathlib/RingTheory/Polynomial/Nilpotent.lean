@@ -16,13 +16,15 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 
 This file is a place for results related to nilpotency in (single-variable) polynomial rings.
 
-## Main results:
+## Main results
+
 * `Polynomial.isNilpotent_iff`
 * `Polynomial.isUnit_iff_coeff_isUnit_isNilpotent`
-
 -/
 
 public section
+
+open AddMonoidAlgebra
 
 namespace Polynomial
 
@@ -137,7 +139,7 @@ theorem coeff_isUnit_isNilpotent_of_isUnit (hunit : IsUnit P) :
   constructor
   · refine .of_mul_eq_one (Q.coeff 0) ?_
     have h := (mul_coeff_zero P Q).symm
-    rwa [hQ, coeff_one_zero] at h
+    rwa [hQ, AddMonoidAlgebra.coeff_one_zero] at h
   · intro n hn
     rw [nilpotent_iff_mem_prime]
     intro I hI
@@ -190,9 +192,6 @@ theorem not_isUnit_of_degree_pos_of_isReduced [IsReduced R] (p : R[X])
 instance : IsLocalHom (C : _ →+* Polynomial R) where
   map_nonunit := by simp +contextual [isUnit_iff_coeff_isUnit_isNilpotent, coeff_C]
 
-instance : IsLocalHom (algebraMap R (Polynomial R)) :=
-  inferInstanceAs (IsLocalHom C)
-
 end CommRing
 
 section CommAlgebra
@@ -202,7 +201,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (P : R[X]) {a b :
 lemma isNilpotent_aeval_sub_of_isNilpotent_sub (h : IsNilpotent (a - b)) :
     IsNilpotent (aeval a P - aeval b P) := by
   simp only [← eval_map_algebraMap]
-  have ⟨c, hc⟩ := evalSubFactor (map (algebraMap R S) P) a b
+  have ⟨c, hc⟩ := eval_sub_factor (map (algebraMap R S) P) a b
   exact hc ▸ (Commute.all _ _).isNilpotent_mul_left h
 
 variable {P}

@@ -319,7 +319,6 @@ end PartialOrder
 
 /-! ### Strong antichains -/
 
-
 /-- A strong (upward) antichain is a set such that no two distinct elements are related to a common
 element. -/
 def IsStrongAntichain (r : α → α → Prop) (s : Set α) : Prop :=
@@ -403,7 +402,7 @@ protected theorem isEmpty_iff (h : IsMaxAntichain r s) : IsEmpty α ↔ s = ∅ 
   constructor
   intro x
   simp only [IsMaxAntichain, h', IsAntichain.empty, empty_subset, forall_const, true_and] at h
-  exact singleton_ne_empty x (h IsAntichain.singleton).symm
+  exact (singleton_nonempty x).ne_empty (h IsAntichain.singleton).symm
 
 protected theorem nonempty_iff (h : IsMaxAntichain r s) : Nonempty α ↔ s.Nonempty :=
   not_iff_not.mp <| by simpa [Set.not_nonempty_iff_eq_empty] using h.isEmpty_iff
@@ -423,12 +422,10 @@ end General
 
 /-! ### Weak antichains -/
 
-
 section Pi
 
 variable {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] {s t : Set (∀ i, α i)}
   {a b : ∀ i, α i}
-
 
 @[inherit_doc]
 local infixl:50 " ≺ " => StrongLT

@@ -7,6 +7,10 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Filter
 public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.MeasureTheory.Measure.Sum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Pullback of a measure
@@ -112,14 +116,14 @@ theorem measure_image_eq_zero_of_comap_eq_zero (f : α → β) (μ : Measure β)
 theorem ae_eq_image_of_ae_eq_comap (f : α → β) (μ : Measure β) (hfi : Injective f)
     (hf : ∀ s, MeasurableSet s → NullMeasurableSet (f '' s) μ)
     {s t : Set α} (hst : s =ᵐ[comap f μ] t) : f '' s =ᵐ[μ] f '' t := by
-  rw [EventuallyEqSet, EventuallyEq, ae_iff] at hst ⊢
-  have h_eq_α : { a : α | ¬(a ∈ s) = (a ∈ t) } = s \ t ∪ t \ s := by
+  rw [eventuallyEqSet_iff, ae_iff] at hst ⊢
+  have h_eq_α : { a : α | ¬(a ∈ s ↔ a ∈ t) } = s \ t ∪ t \ s := by
     ext1 x
-    simp only [eq_iff_iff, mem_ofPred_eq, mem_union, Set.mem_sdiff]
+    simp only [mem_ofPred_eq, mem_union, Set.mem_sdiff]
     tauto
-  have h_eq_β : { a : β | ¬(a ∈ f '' s) = (a ∈ f '' t) } = f '' s \ f '' t ∪ f '' t \ f '' s := by
+  have h_eq_β : { a : β | ¬(a ∈ f '' s ↔ a ∈ f '' t) } = f '' s \ f '' t ∪ f '' t \ f '' s := by
     ext1 x
-    simp only [eq_iff_iff, mem_ofPred_eq, mem_union, Set.mem_sdiff]
+    simp only [mem_ofPred_eq, mem_union, Set.mem_sdiff]
     tauto
   rw [← Set.image_sdiff hfi, ← Set.image_sdiff hfi, ← Set.image_union] at h_eq_β
   rw [h_eq_β]
@@ -130,7 +134,7 @@ theorem NullMeasurableSet.image (f : α → β) (μ : Measure β) (hfi : Injecti
     (hf : ∀ s, MeasurableSet s → NullMeasurableSet (f '' s) μ)
     (hs : NullMeasurableSet s (μ.comap f)) : NullMeasurableSet (f '' s) μ := by
   refine ⟨toMeasurable μ (f '' toMeasurable (μ.comap f) s), measurableSet_toMeasurable _ _, ?_⟩
-  refine EventuallyEq.trans ?_ (NullMeasurableSet.toMeasurable_ae_eq ?_).symm
+  refine EventuallyEqSet.trans ?_ (NullMeasurableSet.toMeasurable_ae_eq ?_).symm
   swap
   · exact hf _ (measurableSet_toMeasurable _ _)
   have h : toMeasurable (comap f μ) s =ᵐ[comap f μ] s :=
@@ -162,6 +166,20 @@ lemma comap_comap (hf' : ∀ s, MeasurableSet s → MeasurableSet (f '' s)) (hg 
     rw [comap_apply _ hf hf' _ hs, comap_apply _ hg hg' _ (hf' _ hs),
       comap_apply _ (hg.comp hf) (fun t ht ↦ image_comp g f _ ▸ hg' _ <| hf' _ ht) _ hs, image_comp]
   · rw [comap, dite_eq_right <| mt And.left hf, comap, dite_eq_right fun h ↦ hf h.1.of_comp]
+
+theorem comap_sum' {ι : Type*} {μ : ι → Measure β}
+    (hf : ∀ s, MeasurableSet s → NullMeasurableSet (f '' s) (sum μ)) :
+    comap f (sum μ) = sum fun i ↦ comap f (μ i) := by
+  have hμ i s hs := (hf s hs).mono (le_sum μ i)
+  by_cases hfi : Injective f
+  · ext1 s hs
+    simp +contextual [sum_apply₀, comap_apply₀, hs, hfi, hf, hμ]
+  · simp [comap_undef, hfi]
+
+theorem comap_sum {ι : Type*} [Countable ι] {μ : ι → Measure β}
+    (hf : ∀ i s, MeasurableSet s → NullMeasurableSet (f '' s) (μ i)) :
+    comap f (sum μ) = sum fun i ↦ comap f (μ i) :=
+  comap_sum' fun s hs ↦ nullMeasurableSet_sum.mpr fun i ↦ hf i s hs
 
 lemma comap_smul {μ : Measure β} (c : ℝ≥0∞) : comap f (c • μ) = c • comap f μ := by
   obtain rfl | hc := eq_or_ne c 0

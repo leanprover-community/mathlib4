@@ -37,7 +37,6 @@ especially when defining iterated derivatives.
 
 @[expose] public section
 
-
 open Function Fin
 
 universe u v w w₁ w₁' w₂ w₃ w₄
@@ -51,7 +50,7 @@ conditions between the algebraic and the topological structures, but this is not
 definition. -/
 structure ContinuousMultilinearMap (R : Type u) {ι : Type v} (M₁ : ι → Type w₁) (M₂ : Type w₂)
   [Semiring R] [∀ i, AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [∀ i, Module R (M₁ i)] [Module R M₂]
-  [∀ i, TopologicalSpace (M₁ i)] [TopologicalSpace M₂] extends MultilinearMap R M₁ M₂ where
+  [∀ i, TopologicalSpace (M₁ i)] [TopologicalSpace M₂] extends (Π i, M₁ i) →ₘₗ[R] M₂ where
   cont : Continuous toFun
 
 attribute [inherit_doc ContinuousMultilinearMap] ContinuousMultilinearMap.cont
@@ -73,7 +72,7 @@ variable [Semiring R] [∀ i, AddCommMonoid (M i)] [∀ i, AddCommMonoid (M₁ i
 theorem toMultilinearMap_injective :
     Function.Injective
       (ContinuousMultilinearMap.toMultilinearMap :
-        ContinuousMultilinearMap R M₁ M₂ → MultilinearMap R M₁ M₂)
+        ContinuousMultilinearMap R M₁ M₂ → (Π i, M₁ i) →ₘₗ[R] M₂)
   | ⟨f, hf⟩, ⟨g, hg⟩, h => by subst h; rfl
 
 @[macro_inline]
@@ -123,7 +122,7 @@ theorem map_zero [Nonempty ι] : f 0 = 0 :=
   f.toMultilinearMap.map_zero
 
 instance : Zero (ContinuousMultilinearMap R M₁ M₂) :=
-  ⟨{ (0 : MultilinearMap R M₁ M₂) with cont := continuous_const }⟩
+  ⟨{ (0 : (Π i, M₁ i) →ₘₗ[R] M₂) with cont := continuous_const }⟩
 
 instance : Inhabited (ContinuousMultilinearMap R M₁ M₂) :=
   ⟨0⟩
@@ -248,7 +247,7 @@ theorem pi_apply {ι' : Type*} {M' : ι' → Type*} [∀ i, AddCommMonoid (M' i)
 @[simps! toMultilinearMap apply_coe]
 def codRestrict (f : ContinuousMultilinearMap R M₁ M₂) (p : Submodule R M₂) (h : ∀ v, f v ∈ p) :
     ContinuousMultilinearMap R M₁ p :=
-  ⟨f.1.codRestrict p h, f.cont.subtype_mk _⟩
+  ⟨f.toMultilinearMap.codRestrict p h, f.cont.subtype_mk _⟩
 
 section
 
@@ -259,19 +258,19 @@ and continuous 1-multilinear maps from `M₂` to `M₃`. -/
 @[simps! apply_toMultilinearMap apply_apply symm_apply_apply]
 def ofSubsingleton [Subsingleton ι] (i : ι) :
     (M₂ →L[R] M₃) ≃ ContinuousMultilinearMap R (fun _ : ι => M₂) M₃ where
-  toFun f := ⟨MultilinearMap.ofSubsingleton R M₂ M₃ i f,
+  toFun f := ⟨MultilinearMap.ofSubsingleton _ M₂ M₃ i f,
     (map_continuous f).comp (continuous_apply i)⟩
-  invFun f := ⟨(MultilinearMap.ofSubsingleton R M₂ M₃ i).symm f.toMultilinearMap,
+  invFun f := ⟨(MultilinearMap.ofSubsingleton _ M₂ M₃ i).symm f.toMultilinearMap,
     (map_continuous f).comp <| continuous_pi fun _ ↦ continuous_id⟩
   right_inv f := toMultilinearMap_injective <|
-    (MultilinearMap.ofSubsingleton R M₂ M₃ i).apply_symm_apply f.toMultilinearMap
+    (MultilinearMap.ofSubsingleton _ M₂ M₃ i).apply_symm_apply f.toMultilinearMap
 
 variable (M₁) {M₂}
 
 /-- The constant map is multilinear when `ι` is empty. -/
 @[simps! toMultilinearMap apply]
 def constOfIsEmpty [IsEmpty ι] (m : M₂) : ContinuousMultilinearMap R M₁ M₂ where
-  toMultilinearMap := MultilinearMap.constOfIsEmpty R _ m
+  toMultilinearMap := MultilinearMap.constOfIsEmpty _ _ m
   cont := continuous_const
 
 end
@@ -600,7 +599,7 @@ instance : Module R' (ContinuousMultilinearMap A M₁ M₂) := fast_instance%
 /-- Linear map version of the map `toMultilinearMap` associating to a continuous multilinear map
 the corresponding multilinear map. -/
 @[simps]
-def toMultilinearMapLinear : ContinuousMultilinearMap A M₁ M₂ →ₗ[R'] MultilinearMap A M₁ M₂ where
+def toMultilinearMapLinear : ContinuousMultilinearMap A M₁ M₂ →ₗ[R'] (Π i, M₁ i) →ₘₗ[A] M₂ where
   toFun := toMultilinearMap
   map_add' := toMultilinearMap_add
   map_smul' := toMultilinearMap_smul
@@ -616,7 +615,6 @@ def piLinearEquiv {ι' : Type*} {M' : ι' → Type*} [∀ i, AddCommMonoid (M' i
     map_smul' := fun _ _ => rfl }
 
 end Module
-
 
 section Algebra
 
@@ -693,7 +691,6 @@ variable (R ι) in
 `m i` (multiplied by a fixed reference element `z` in the target module) -/
 protected def mkPiRing (z : M) : ContinuousMultilinearMap R (fun _ : ι => R) M :=
   (ContinuousMultilinearMap.mkPiAlgebra R ι R).smulRight z
-
 
 @[simp]
 theorem mkPiRing_apply (z : M) (m : ι → R) :

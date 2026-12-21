@@ -29,7 +29,6 @@ This file constructs the direct limit of a directed system of first-order embedd
 
 @[expose] public section
 
-
 universe v w w' u₁ u₂
 
 open FirstOrder
@@ -279,8 +278,6 @@ noncomputable def of (i : ι) : G i ↪[L] DirectLimit G f where
     change RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) ↔ _
     simp only [relMap_quotient_mk'_sigma_mk']
 
-
-
 variable {L ι G f}
 
 @[simp]
@@ -317,7 +314,7 @@ substructure in some component of the directed system. -/
 theorem exists_fg_substructure_in_Sigma (S : L.Substructure (DirectLimit G f)) (S_fg : S.FG) :
     ∃ i, ∃ T : L.Substructure (G i), T.map (of L ι G f i).toHom = S := by
   let ⟨A, A_closure⟩ := S_fg
-  let ⟨i, y, eq_y⟩ := exists_quotient_mk'_sigma_mk'_eq G _ (fun a : A ↦ a.1)
+  let ⟨i, y, eq_y⟩ := exists_quotient_mk'_sigma_mk'_eq G _ (fun a : A ↦ a.val)
   use i
   use Substructure.closure L (range y)
   rw [Substructure.map_closure]

@@ -21,11 +21,9 @@ The formulas for the dimensions are given elsewhere by `Module.finrank_mul_finra
 ## Tags
 
 tower law
-
 -/
 
 public section
-
 
 universe u v w u₁ v₁ w₁
 
