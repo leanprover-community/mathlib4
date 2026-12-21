@@ -180,8 +180,7 @@ theorem HarmonicOnNhd.const_smul (h : HarmonicOnNhd f s) :
 /-- Right addition by a constant preserves harmonicity at a point. -/
 theorem harmonicAt_comp_add_const_iff {k : E} :
     HarmonicAt (fun y ↦ f (y + k)) x ↔ HarmonicAt f (x + k) := by
-  refine ⟨fun ⟨h₁, h₂⟩ ↦ ⟨contDiffAt_comp_add_const_iff.mp h₁, ?_⟩,
-    fun ⟨h₁, h₂⟩ ↦ ⟨contDiffAt_comp_add_const_iff.mpr h₁, ?_⟩⟩
+  refine ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁.of_comp_add_const, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁.comp_add_const, ?_⟩⟩
   · have h : (fun y ↦ Δ (fun z ↦ f (z + k)) y) =ᶠ[𝓝 x] (fun y ↦ Δ f (y + k)) :=
       Filter.univ_mem' (fun _ ↦ laplacian_comp_add_const)
     rw [← map_add_right_nhds k x, Filter.eventuallyEq_map, Pi.zero_comp]
@@ -189,10 +188,14 @@ theorem harmonicAt_comp_add_const_iff {k : E} :
   · have h : Δ (fun y ↦ f (y + k)) = fun y ↦ Δ f (y + k) := funext fun _ ↦ laplacian_comp_add_const
     exact h ▸ h₂.comp_tendsto (Continuous.tendsto (by fun_prop) x)
 
+alias ⟨HarmonicAt.of_comp_add_const, HarmonicAt.comp_add_const⟩ := harmonicAt_comp_add_const_iff
+
 /-- Left addition by a constant preserves harmonicity at a point. -/
 theorem harmonicAt_comp_const_add_iff {k : E} :
     HarmonicAt (fun y ↦ f (k + y)) x ↔ HarmonicAt f (k + x) := by
   simpa [add_comm] using harmonicAt_comp_add_const_iff (f := f) (x := x) (k := k)
+
+alias ⟨HarmonicAt.of_comp_const_add, HarmonicAt.comp_const_add⟩ := harmonicAt_comp_const_add_iff
 
 open scoped Pointwise in
 /-- Right addition by a constant preserves harmonicity on a set. -/

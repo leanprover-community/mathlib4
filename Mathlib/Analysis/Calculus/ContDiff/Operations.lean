@@ -332,11 +332,17 @@ theorem contDiffWithinAt_comp_add_const_iff {k : E} :
   rw [show f = (fun y ↦ f (y + k)) ∘ fun z ↦ (z - k) by simp [Function.comp_def]]
   exact .comp (x + k) (by simpa) (by fun_prop) <| fun _ h ↦ by simpa [sub_eq_add_neg] using h
 
+alias ⟨ContDiffWithinAt.of_comp_add_const, ContDiffWithinAt.comp_add_const⟩ :=
+  contDiffWithinAt_comp_add_const_iff
+
 /-- Left addition by a constant preserves `C^n` regularity within a set at a point. -/
 theorem contDiffWithinAt_comp_const_add_iff {k : E} :
     ContDiffWithinAt 𝕜 n (fun y ↦ f (k + y)) s x ↔
       ContDiffWithinAt 𝕜 n f ({k} + s) (k + x) := by
   simpa [add_comm] using contDiffWithinAt_comp_add_const_iff (f := f) (x := x) (k := k)
+
+alias ⟨ContDiffWithinAt.of_comp_const_add, ContDiffWithinAt.comp_const_add⟩ :=
+  contDiffWithinAt_comp_const_add_iff
 
 /-- Right addition by a constant preserves `C^n` regularity at a point. -/
 theorem contDiffAt_comp_add_const_iff {k : E} :
@@ -351,6 +357,8 @@ theorem contDiffAt_comp_const_add_iff {k : E} :
     ContDiffAt 𝕜 n (fun y ↦ f (k + y)) x ↔ ContDiffAt 𝕜 n f (k + x) := by
   simpa [add_comm] using contDiffAt_comp_add_const_iff (f := f) (x := x) (k := k)
 
+alias ⟨ContDiffAt.of_comp_const_add, ContDiffAt.comp_const_add⟩ := contDiffAt_comp_const_add_iff
+
 /-- Right addition by a constant preserves `C^n` regularity on a domain. -/
 theorem contDiffOn_comp_add_const_iff {k : E} :
     ContDiffOn 𝕜 n (fun y ↦ f (y + k)) s ↔ ContDiffOn 𝕜 n f (s + {k}) := by
@@ -358,20 +366,28 @@ theorem contDiffOn_comp_add_const_iff {k : E} :
   · simpa [contDiffWithinAt_comp_add_const_iff] using h (x - k) (by simpa [sub_eq_add_neg] using hx)
   · simpa [contDiffWithinAt_comp_add_const_iff] using h (x + k) (by simpa)
 
+alias ⟨ContDiffOn.of_comp_add_const, ContDiffOn.comp_add_const⟩ := contDiffOn_comp_add_const_iff
+
 /-- Left addition by a constant preserves `C^n` regularity on a domain. -/
 theorem contDiffOn_comp_const_add_iff {k : E} :
     ContDiffOn 𝕜 n (fun y ↦ f (k + y)) s ↔ ContDiffOn 𝕜 n f ({k} + s) := by
   simpa [add_comm] using contDiffOn_comp_add_const_iff (f := f) (k := k)
+
+alias ⟨ContDiffOn.of_comp_const_add, ContDiffOn.comp_const_add⟩ := contDiffOn_comp_const_add_iff
 
 /-- Right addition by a constant preserves `C^n` regularity. -/
 theorem contDiff_comp_add_const_iff {k : E} :
     ContDiff 𝕜 n (fun y ↦ f (y + k)) ↔ ContDiff 𝕜 n f := by
   simp [← contDiffOn_univ, contDiffOn_comp_add_const_iff, univ_add (singleton_nonempty k)]
 
+alias ⟨ContDiff.of_comp_add_const, ContDiff.comp_add_const⟩ := contDiff_comp_add_const_iff
+
 /-- Left addition by a constant preserves `C^n` regularity. -/
 theorem contDiff_comp_const_add_iff {k : E} :
     ContDiff 𝕜 n (fun y ↦ f (k + y)) ↔ ContDiff 𝕜 n f := by
   simpa [add_comm] using contDiff_comp_add_const_iff (f := f) (k := k)
+
+alias ⟨ContDiff.of_comp_const_add, ContDiff.comp_const_add⟩ := contDiff_comp_const_add_iff
 
 variable {i : ℕ}
 
