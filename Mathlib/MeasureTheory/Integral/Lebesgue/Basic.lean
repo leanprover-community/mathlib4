@@ -306,12 +306,11 @@ theorem setLIntegral_congr_fun {f g : α → ℝ≥0∞} {s : Set α} (hs : Meas
 
 lemma setLIntegral_eq_zero {f : α → ℝ≥0∞} {s : Set α} (h's : EqOn f 0 s) :
     ∫⁻ x in s, f x ∂μ = 0 := by
-  grw [setLIntegral_le_iSup_mul]
+  grw [setLIntegral_le_mul, zero_mul]
+  exact fun x hx ↦ (h's hx).le
 
-lemma setLIntegral_eq_zero₀ {f : α → ℝ≥0∞} {s : Set α} (hs : NullMeasurableSet s μ)
-    (h's : EqOn f 0 s) :
-    ∫⁻ x in s, f x ∂μ = 0 := by
-  simp [setLIntegral_congr_fun₀ hs h's]
+@[deprecated (since := "2026-12-20")]
+alias setLIntegral_eq_zero₀ := setLIntegral_eq_zero
 
 section
 

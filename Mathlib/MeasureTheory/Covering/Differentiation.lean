@@ -125,25 +125,25 @@ see `VitaliFamily.liminfRatio_ae_eq_rnDeriv`.
 If `ρ` is an outer measure that vanishes on `μ`-null sets, then
 `ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for all sets `s`,
 see `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`. -/
-noncomputable def liminfRatio {F : Type*} [FunLike F (Set X) ℝ≥0∞] (ρ : F) (x : X) : ℝ≥0∞ :=
+noncomputable def liminfRatio (ρ : OuterMeasure X) (x : X) : ℝ≥0∞ :=
   liminf (fun a ↦ ρ a / μ a) (v.filterAt x)
 
 @[deprecated liminfRatio (since := "2026-11-18")] alias limRatio := liminfRatio
 
-theorem liminfRatio_eq_of_tendsto {F : Type*} [FunLike F (Set X) ℝ≥0∞] {ρ : F} {x : X}
+theorem liminfRatio_eq_of_tendsto {ρ : OuterMeasure X} {x : X}
     {c : ℝ≥0∞} (h : Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) :
     v.liminfRatio ρ x = c :=
   h.liminf_eq
 
-theorem tendsto_liminfRatio {F : Type*} [FunLike F (Set X) ℝ≥0∞] {ρ : F} {x : X}
+theorem tendsto_liminfRatio {ρ : OuterMeasure X} {x : X}
     (h : ∃ c, Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) :
     Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 (v.liminfRatio ρ x)) := by
   obtain ⟨c, hc⟩ := h
   rwa [v.liminfRatio_eq_of_tendsto hc]
 
 /-- If `v.liminfRatio ρ x < c`, then frequently `ρ a ≤ c * μ a` as `a` shrinks to `x`. -/
-theorem frequently_le_mul_of_liminfRatio_lt {F : Type*} [FunLike F (Set X) ℝ≥0∞] {ρ : F}
-    {x : X} {c : ℝ≥0∞} (hc : c ≠ ∞) (h : v.liminfRatio ρ x < c) :
+theorem frequently_le_mul_of_liminfRatio_lt {ρ : OuterMeasure X} {x : X} {c : ℝ≥0∞}
+    (hc : c ≠ ∞) (h : v.liminfRatio ρ x < c) :
     ∃ᶠ a in v.filterAt x, ρ a ≤ c * μ a :=
   (frequently_lt_of_liminf_lt (by isBoundedDefault) h).mono fun _a ha ↦
     (ENNReal.div_le_iff_le_mul (.inr hc) (.inr ha.ne_bot)).1 ha.le
@@ -152,17 +152,12 @@ theorem frequently_le_mul_of_liminfRatio_lt {F : Type*} [FunLike F (Set X) ℝ�
 measure. (This is a nontrivial result, following from the covering property of Vitali families). -/
 theorem ae_eventually_measure_pos [SecondCountableTopology X] :
     ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, 0 < μ a := by
-  set s := {x | ¬∀ᶠ a in v.filterAt x, 0 < μ a} with hs
-  simp -zeta only [not_lt, not_eventually, nonpos_iff_eq_zero] at hs
-  change μ s = 0
+  set s := {x | ∃ᶠ a in v.filterAt x, μ a = 0} with hs
+  suffices μ s ≤ 0 by simpa [ae_iff]
   let f : X → Set (Set X) := fun _ => {a | μ a = 0}
   have h : v.FineSubfamilyOn f s := by
-    intro x hx ε εpos
-    rw [hs] at hx
-    simp only [frequently_filterAt_iff, gt_iff_lt, mem_ofPred_eq] at hx
-    rcases hx ε εpos with ⟨a, a_sets, ax, μa⟩
-    exact ⟨a, ⟨a_sets, μa⟩, ax⟩
-  refine le_antisymm ?_ bot_le
+    rw [fineSubfamilyOn_iff_frequently]
+    exact fun _ ↦ id
   calc
     μ s ≤ ∑' x : h.index, μ (h.covering x) := h.measure_le_tsum
     _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.property
@@ -176,7 +171,7 @@ theorem eventually_measure_lt_top [IsLocallyFiniteMeasure μ] (x : X) :
 
 section OuterMeasure
 
-variable {F : Type*} [FunLike F (Set X) ℝ≥0∞] [OuterMeasureClass F X] {ρ : F}
+variable {ρ : OuterMeasure X}
 
 omit [PseudoMetricSpace X] in
 /-- If an outer measure `ρ` vanishes on `μ`-null sets, then `ρ t ≤ ρ u` whenever `t ⊆ u` up to a
@@ -271,8 +266,7 @@ theorem eventually_filterAt_integrableOn (x : X) {f : X → E} (hf : LocallyInte
 
 section OuterMeasure
 
-variable [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ]
-  {F : Type*} [FunLike F (Set X) ℝ≥0∞] [OuterMeasureClass F X] {ρ : F}
+variable [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ] {ρ : OuterMeasure X}
 
 omit [PseudoMetricSpace X] [SecondCountableTopology X] [OuterRegular μ] in
 /-- To prove `ρ s ≤ ∫⁻ x in s, f x ∂μ` for all sets `s`, it suffices to do so for
@@ -447,22 +441,8 @@ theorem outerMeasure_le_lintegral_of_liminfRatio_le (hρ : ∀ ⦃t⦄, μ t = 0
     {s : Set X} {g : X → ℝ≥0∞} (hg : AEMeasurable g (μ.restrict s))
     (h : ∀ x ∈ s, v.liminfRatio ρ x ≤ g x) :
     ρ s ≤ ∫⁻ x in s, g x ∂μ := by
-  /- We can't apply `lintegral_mono_ae` directly, because `h` is not an a.e. inequality
-  with respect to `μ.restrict s` unless `s` is measurable. Instead, we replace `v.liminfRatio ρ`
-  with a measurable function `φ ≤ v.liminfRatio ρ` that has the same integral over `s`,
-  and `g` with its measurable modification `hg.mk g`. -/
-  obtain ⟨φ, hφm, hφf, hφeq⟩ := exists_measurable_le_lintegral_eq (μ.restrict s) (v.liminfRatio ρ)
-  refine (v.outerMeasure_le_lintegral_liminfRatio hρ s).trans (hφeq.trans_le ?_)
-  rw [lintegral_congr_ae hg.ae_eq_mk]
-  refine lintegral_mono_ae <| (ae_iff).2 ?_
-  simp only [not_le]
-  rw [Measure.restrict_apply (measurableSet_lt hg.measurable_mk hφm)]
-  -- On `s`, `φ > hg.mk g` is only possible where `g ≠ hg.mk g`.
-  refine measure_mono_null (t := {x | ¬g x = hg.mk g x} ∩ s) ?_
-    (nonpos_iff_eq_zero.1 <| (le_restrict_apply _ _).trans_eq (ae_iff.1 hg.ae_eq_mk))
-  rintro x ⟨hx, hxs⟩
-  refine ⟨fun hgx ↦ ?_, hxs⟩
-  exact (lt_irrefl _ (hx.trans_le ((hφf x).trans ((h x hxs).trans_eq hgx))))
+  grw [v.outerMeasure_le_lintegral_liminfRatio hρ]
+  exact setLIntegral_mono_ae hg <| .of_forall h
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets.
 If `v.liminfRatio ρ x ≤ c` for all `x ∈ s`, then `ρ s ≤ c * μ s`. -/
@@ -480,55 +460,46 @@ end OuterMeasure
 
 section
 
-variable [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure μ] {ρ : Measure X}
-  [IsLocallyFiniteMeasure ρ]
+variable [SecondCountableTopology X] [BorelSpace X] {ρ : Measure X} [IsLocallyFiniteMeasure ρ]
 
 /-- If a measure `ρ` is singular with respect to `μ`, then for `μ` almost every `x`, the ratio
 `ρ a / μ a` tends to zero when `a` shrinks to `x` along the Vitali family. This makes sense
 as `μ a` is eventually positive by `ae_eventually_measure_pos`. -/
 theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 0) := by
-  have A {ε : ℝ≥0∞} (hε : ε > 0) : ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, ρ a < ε * μ a := by
-    rcases eq_top_or_lt_top ε with rfl | hε'
-    · filter_upwards [v.ae_eventually_measure_pos] with x hx
-      filter_upwards [hx, (ρ.finiteAt_nhds x).eventually.filter_mono inf_le_left] with s hs _
-      rwa [ENNReal.top_mul hs.ne']
-    set s := {x | ¬∀ᶠ a in v.filterAt x, ρ a < ε * μ a} with hs
-    change μ s = 0
-    obtain ⟨o, _, ρo, μo⟩ : ∃ o : Set X, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
-    apply le_antisymm _ bot_le
+  have A {ε : ℝ≥0∞} (hε₀ : ε > 0) (hε_top : ε < ∞) :
+      ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, ρ a / μ a < ε := by
+    set s := {x | ∃ᶠ s in v.filterAt x, ε ≤ ρ s / μ s}
+    suffices μ s ≤ 0 by simpa [s, ae_iff]
+    obtain ⟨o, -, ρo, μo⟩ : ∃ o : Set X, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
     calc
-      μ s ≤ μ (s ∩ o ∪ oᶜ) := by
-        conv_lhs => rw [← inter_union_compl s o]
-        gcongr
-        apply inter_subset_right
-      _ ≤ μ (s ∩ o) + μ oᶜ := measure_union_le _ _
-      _ = μ (s ∩ o) := by rw [μo, add_zero]
+      μ s ≤ μ (s ∩ o) := by
+        grw [measure_le_inter_add_sdiff μ s o, sdiff_subset_compl, μo, add_zero]
       _ = ε⁻¹ * (ε • μ) (s ∩ o) := by
-        rw [smul_apply, smul_eq_mul, ← mul_assoc, ENNReal.inv_mul_cancel hε.ne' hε'.ne, one_mul]
+        rw [smul_apply, smul_eq_mul, ← mul_assoc, ENNReal.inv_mul_cancel hε₀.ne' hε_top.ne, one_mul]
       _ ≤ ε⁻¹ * ρ (s ∩ o) := by
         gcongr _ * ?_
         refine v.measure_le_of_frequently_le ρ smul_absolutelyContinuous _ ?_
         intro x hx
-        rw [hs] at hx
-        simp only [mem_inter_iff, not_lt, not_eventually, mem_ofPred_eq] at hx
-        exact hx.1
+        simp only [s, mem_inter_iff, mem_ofPred_eq, smul_apply, smul_eq_mul] at hx ⊢
+        exact hx.1.mono fun _ ↦ ENNReal.mul_le_of_le_div
       _ ≤ ε⁻¹ * ρ o := by gcongr; apply inter_subset_right
       _ = 0 := by rw [ρo, mul_zero]
   obtain ⟨u, -, hu, u_lim⟩ :
     ∃ u : ℕ → ℝ≥0∞, StrictAnti u ∧ (∀ n, u n ∈ Ioo 0 ∞ ∩ univ) ∧ Tendsto u atTop (𝓝 0) :=
     dense_univ.exists_seq_strictAnti_tendsto_of_lt ENNReal.zero_lt_top
   simp only [inter_univ, mem_Ioo] at hu
-  have B : ∀ᵐ x ∂μ, ∀ n, ∀ᶠ a in v.filterAt x, ρ a < (u n) * μ a := ae_all_iff.2 fun n ↦ A (hu n).1
-  filter_upwards [B, v.ae_eventually_measure_pos]
-  intro x hx h'x
+  have B : ∀ᵐ x ∂μ, ∀ n, ∀ᶠ a in v.filterAt x, ρ a / μ a < u n := ae_all_iff.2 fun n ↦
+    A (hu n).1 (hu n).2
+  filter_upwards [B]
+  intro x hx
   refine ENNReal.nhds_zero_basis_Iic.tendsto_right_iff.2 fun ε hε ↦ ?_
   simp only [mem_Iic]
-  obtain ⟨w, w_pos, w_lt⟩ : ∃ w, 0 < w ∧ w < ε := exists_between hε
-  obtain ⟨n, hn⟩ : ∃ n, u n < w := ((tendsto_order.1 u_lim).2 w w_pos).exists
-  filter_upwards [hx n, h'x, v.eventually_measure_lt_top x] with a ha μa_pos μa_lt_top
-  rw [ENNReal.div_le_iff μa_pos.ne' μa_lt_top.ne]
-  exact ha.le.trans (mul_le_mul_left (hn.trans w_lt).le _)
+  obtain ⟨n, hn⟩ : ∃ n, u n < ε := ((tendsto_order.1 u_lim).2 ε hε).exists
+  filter_upwards [hx n] with a ha
+  grw [ha, hn]
+
+variable [IsLocallyFiniteMeasure μ]
 
 section AbsolutelyContinuous
 
@@ -753,7 +724,7 @@ theorem ae_tendsto_limRatioMeas :
 /-- If `ρ ≪ μ`, then `ρ s` is bounded by the integral of `v.limRatioMeas hρ` over `s`. -/
 theorem measure_le_lintegral_limRatioMeas (s : Set X) :
     ρ s ≤ ∫⁻ x in s, v.limRatioMeas hρ x ∂μ := by
-  grw [v.outerMeasure_le_lintegral_liminfRatio hρ s]
+  grw [← coe_toOuterMeasure, v.outerMeasure_le_lintegral_liminfRatio hρ s]
   exact (lintegral_congr_ae <| ae_restrict_of_ae (v.aemeasurable_liminfRatio hρ).ae_eq_mk).le
 
 /-- If, for all `x` in a set `s`, one has frequently `ρ a / μ a < p`, then `ρ s ≤ p * μ s`, as
@@ -761,23 +732,8 @@ proved in `measure_le_of_frequently_le`. Since `ρ a / μ a` tends almost everyw
 `v.limRatioMeas hρ x`, the same property holds for sets `s` on which `v.limRatioMeas hρ < p`. -/
 theorem measure_le_mul_of_subset_limRatioMeas_lt {p : ℝ≥0∞} {s : Set X}
     (h : s ⊆ {x | v.limRatioMeas hρ x < p}) : ρ s ≤ p * μ s := by
-  rcases eq_top_or_lt_top p with rfl | hp
-  · rcases eq_zero_or_pos (μ s) with hs | hs
-    · rw [hρ hs]; exact bot_le
-    · rw [ENNReal.top_mul hs.ne']; exact le_top
-  let t := {x : X | Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatioMeas hρ x))}
-  have A : μ tᶜ = 0 := v.ae_tendsto_limRatioMeas hρ
-  suffices H : ρ (s ∩ t) ≤ (p • μ) (s ∩ t) by calc
-    ρ s = ρ (s ∩ t ∪ s ∩ tᶜ) := by rw [inter_union_compl]
-    _ ≤ ρ (s ∩ t) + ρ (s ∩ tᶜ) := measure_union_le _ _
-    _ ≤ (p • μ) (s ∩ t) + ρ tᶜ := by gcongr; apply inter_subset_right
-    _ ≤ p * μ (s ∩ t) := by simp [(hρ A)]
-    _ ≤ p * μ s := by gcongr; apply inter_subset_left
-  have := μ.isLocallyFiniteMeasure_smul hp.ne
-  refine v.measure_le_of_frequently_le (p • μ) hρ _ fun x hx => ?_
-  have I : ∀ᶠ b : Set X in v.filterAt x, ρ b / μ b < p := (tendsto_order.1 hx.2).2 _ (h hx.1)
-  apply I.frequently.mono fun a ha ↦ ?_
-  exact (ENNReal.div_le_iff_le_mul (.inr hp.ne) (.inr ha.bot_lt.ne')).1 ha.le
+  grw [v.measure_le_lintegral_limRatioMeas hρ]
+  exact setLIntegral_le_mul fun x hx ↦ (h hx).le
 
 /-- If, for all `x` in a set `s`, one has frequently `q < ρ a / μ a`, then `q * μ s ≤ ρ s`, as
 proved in `measure_le_of_frequently_le`. Since `ρ a / μ a` tends almost everywhere to
@@ -818,9 +774,7 @@ theorem measure_limRatioMeas_top : μ {x | v.limRatioMeas hρ x = ∞} = 0 := by
 /-- The points with `v.limRatioMeas hρ x = 0` have measure `0` for `ρ`. -/
 theorem measure_limRatioMeas_zero : ρ (v.limRatioMeas hρ ⁻¹' {0}) = 0 := by
   grw [v.measure_le_lintegral_limRatioMeas hρ, setLIntegral_eq_zero]
-/-  nonpos_iff_eq_zero.1 <| (v.measure_le_lintegral_limRatioMeas hρ _).trans_eq <|
-    setLIntegral_eq_zero (v.limRatioMeas_measurable hρ (measurableSet_singleton 0)) fun _ hx ↦ hx
--/
+  exact fun _ ↦ id
 
 /-- As an intermediate step to show that `μ.withDensity (v.limRatioMeas hρ) = ρ`, we show here
 that `μ.withDensity (v.limRatioMeas hρ) ≤ t^2 ρ` for any `t > 1`. -/
