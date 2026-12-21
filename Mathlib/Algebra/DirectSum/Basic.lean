@@ -5,6 +5,7 @@ Authors: Kenny Lau
 -/
 module
 
+public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Data.DFinsupp.Sigma
 public import Mathlib.Data.DFinsupp.Submonoid
 
@@ -36,12 +37,14 @@ variable (ι : Type v) (β : ι → Type w)
 
 Note: `open DirectSum` will enable the notation `⨁ i, β i` for `DirectSum ι β`.
 -/
-@[implicit_reducible]
-def DirectSum [∀ i, AddCommMonoid (β i)] : Type _ :=
-  Π₀ i, β i
+structure DirectSum [∀ i, AddCommMonoid (β i)] where
+  /-- Construct an element of the direct sum `⨁ i, β i`
+  from its coefficients `Π₀ i, β i`. -/
+  ofCoeff ::
+  /-- The coefficients `Π₀ i, β i` of an element of the direct sum `⨁ i, β i`. -/
+  coeff : Π₀ i, β i
 
-set_option backward.inferInstanceAs.wrap.data false in
-deriving instance CoeFun for DirectSum
+initialize_simps_projections DirectSum (as_prefix coeff)
 
 /-- `⨁ i, f i` is notation for `DirectSum _ f` and equals the direct sum of `fun i ↦ f i`.
 Taking the direct sum over multiple arguments is possible, e.g. `⨁ (i) (j), f i j`. -/
@@ -60,59 +63,144 @@ scoped[DirectSum] notation3 "⨁ "(...)", "r:(scoped f => DirectSum _ f) => r
 
 namespace DirectSum
 
-variable {ι β}
+section Delab
+
+open Lean.PrettyPrinter Delaborator
+
+/-- This prevents `ofCoeff x` being printed as `{ coeff := x }` by `delabStructureInstance`. -/
+@[app_delab ofCoeff] meta def delabOfCoeff : Delab := delabApp
+
+end Delab
+
+variable {ι β} [∀ i, AddCommMonoid (β i)] {x y : ⨁ i, β i}
+
+@[simp] lemma coeff_ofCoeff (x : Π₀ i, β i) : (ofCoeff x).coeff = x := rfl
+@[simp] lemma ofCoeff_coeff (x : ⨁ i, β i) : ofCoeff x.coeff = x := rfl
+
+
+/-- `DirectSum.coeff` as an equiv. -/
+@[simps apply symm_apply]
+def coeffEquiv : (⨁ i, β i) ≃ Π₀ i, β i where
+  toFun := coeff
+  invFun := ofCoeff
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+lemma «forall» {P : (⨁ i, β i) → Prop} : (∀ p, P p) ↔ ∀ q, P (ofCoeff q) :=
+  coeffEquiv.forall_congr_left
+
+lemma «exists» {P : (⨁ i, β i) → Prop} : (∃ p, P p) ↔ ∃ q, P (ofCoeff q) :=
+  coeffEquiv.exists_congr_left
+
+lemma coeff_injective : (coeff : (⨁ i, β i) → Π₀ i, β i).Injective := coeffEquiv.injective
+
+lemma ofCoeff_injective : (ofCoeff : (Π₀ i, β i) → ⨁ i, β i).Injective :=
+  coeffEquiv.symm.injective
+
+@[simp]
+lemma coeff_inj : x.coeff = y.coeff ↔ x = y := coeff_injective.eq_iff
+
+lemma ofCoeff_inj {x y : Π₀ i, β i} : ofCoeff x = ofCoeff y ↔ x = y := ofCoeff_injective.eq_iff
+
+instance instInhabited : Inhabited (⨁ i, β i) := fast_instance% coeffEquiv.inhabited
+
+instance unique [∀ i, Subsingleton (β i)] : Unique (⨁ i, β i) := fast_instance%
+  coeffEquiv.unique
+
+/-- A direct sum over an empty type is trivial. -/
+instance uniqueOfIsEmpty [IsEmpty ι] : Unique (⨁ i, β i) := fast_instance%
+  coeffEquiv.unique
+
+instance instDecidableEq [DecidableEq ι] [∀ i, DecidableEq (β i)] : DecidableEq (⨁ i, β i) :=
+  coeffEquiv.decidableEq
+
+instance : DFunLike (⨁ i, β i) ι β where
+  coe f := f.coeff
+  coe_injective := DFunLike.coe_injective.comp coeff_injective
+
+@[ext]
+lemma ext {x y : ⨁ i, β i} (h : ∀ i, x i = y i) : x = y := by
+  rw [← coeff_inj]
+  ext
+  exact h _
 
 -- This instance exists to avoid nsmul and zsmul diamonds.
-instance {R : Type u} [Semiring R] [∀ i, AddCommMonoid (β i)] [∀ i, Module R (β i)] :
-    SMul R (⨁ i, β i) := inferInstanceAs <| SMul R (Π₀ (i : ι), β i)
+instance {R : Type u} [Semiring R] [∀ i, Module R (β i)] :
+    SMul R (⨁ i, β i) := coeffEquiv.smul R
 
-deriving instance AddCommMonoid, Inhabited, DFunLike for DirectSum
+instance {R : Type u} [Semiring R] [∀ i, Module R (β i)] : IsSMulApply R (⨁ i, β i) where
 
-instance [DecidableEq ι] [∀ i, AddCommMonoid (β i)] [∀ i, DecidableEq (β i)] :
-    DecidableEq (DirectSum ι β) :=
-  inferInstanceAs <| DecidableEq (Π₀ i, β i)
+instance instAddCommMonoid : AddCommMonoid (⨁ i, β i) := fast_instance% coeffEquiv.addCommMonoid
+
+instance : IsZeroApply (⨁ i, β i) where
+
+instance : IsAddApply (⨁ i, β i) where
+
+/-- `DirectSum.coeff` as an `AddEquiv`. -/
+@[simps! apply symm_apply]
+def coeffAddEquiv : (⨁ i, β i) ≃+ Π₀ i, β i := coeffEquiv.addEquiv
+
+@[simp] lemma coeff_zero : coeff (0 : ⨁ i, β i) = 0 := rfl
+@[simp] lemma ofCoeff_zero : (ofCoeff 0 : ⨁ i, β i) = 0 := rfl
+@[simp] lemma coeff_eq_zero : coeff x = 0 ↔ x = 0 := coeff_inj
+@[simp] lemma ofCoeff_eq_zero {x : Π₀ i, β i} : ofCoeff x = 0 ↔ x = 0 :=
+  ofCoeff_inj
+
+@[simp]
+lemma coeff_add (x y : ⨁ i, β i) : coeff (x + y) = coeff x + coeff y := rfl
+
+@[simp]
+lemma ofCoeff_add (x y : Π₀ i, β i) : ofCoeff (x + y) = ofCoeff x + ofCoeff y := rfl
+
+@[simp]
+lemma coeff_sum (s : Finset ι) (f : ι → ⨁ i, β i) :
+    coeff (∑ i ∈ s, f i) = ∑ i ∈ s, coeff (f i) := map_sum coeffAddEquiv ..
+
+@[simp]
+lemma ofCoeff_sum (s : Finset ι) (f : ι → Π₀ i, β i) :
+    ofCoeff (∑ i ∈ s, f i) = ∑ i ∈ s, ofCoeff (f i) := map_sum coeffAddEquiv.symm ..
+
+@[simp]
+lemma coeff_apply (x : ⨁ i, β i) (i : ι) : x.coeff i = x i := rfl
 
 variable (β) in
 /-- Coercion from a `DirectSum` to a pi type is an `AddMonoidHom`. -/
-def coeFnAddMonoidHom [∀ i, AddCommMonoid (β i)] : (⨁ i, β i) →+ (Π i, β i) where
-  toFun x := x
-  __ := DFinsupp.coeFnAddMonoidHom
+def coeFnAddMonoidHom : (⨁ i, β i) →+ (Π i, β i) where
+  toFun x := x.coeff
+  __ := DFinsupp.coeFnAddMonoidHom.comp (coeffAddEquiv (β := β)).toAddMonoidHom
 
 @[simp]
-lemma coeFnAddMonoidHom_apply [∀ i, AddCommMonoid (β i)] (v : ⨁ i, β i) :
+lemma coeFnAddMonoidHom_apply (v : ⨁ i, β i) :
     coeFnAddMonoidHom β v = v :=
   rfl
 
 section AddCommGroup
 
-variable [∀ i, AddCommGroup (β i)]
+variable {ι : Type*} {β : ι → Type*} [∀ i, AddCommGroup (β i)]
 
-instance : AddCommGroup (DirectSum ι β) :=
-  inferInstanceAs (AddCommGroup (Π₀ i, β i))
+instance : AddCommGroup (DirectSum ι β) := fast_instance% coeffEquiv.addCommGroup
 
-@[simp]
-theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
+instance : IsSubApply (⨁ i, β i) where
+
+instance : IsNegApply (⨁ i, β i) where
+
+@[deprecated sub_apply +typeChanged (since := "2026-12-20")]
+protected theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
   rfl
 
 end AddCommGroup
 
-variable [∀ i, AddCommMonoid (β i)]
-
-@[ext] theorem ext {x y : DirectSum ι β} (w : ∀ i, x i = y i) : x = y :=
-  DFunLike.ext _ _ w
-
-@[simp]
-theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
+@[deprecated zero_apply +typeChanged (since := "2026-12-20")]
+protected theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
   rfl
 
-@[simp]
-theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
+@[deprecated add_apply +typeChanged (since := "2026-12-20")]
+protected theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
   rfl
 
-@[simp]
-theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
-    (∑ a ∈ s, g a) i = ∑ a ∈ s, g a i :=
-  DFinsupp.finsetSum_apply s g i
+@[deprecated sum_apply +typeChanged (since := "2026-12-20")]
+protected theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
+    (∑ a ∈ s, g a) i = ∑ a ∈ s, g a i := sum_apply _ _ _
 
 section DecidableEq
 
@@ -123,13 +211,13 @@ variable (β)
 /-- `mk β s x` is the element of `⨁ i, β i` that is zero outside `s`
 and has coefficient `x i` for `i` in `s`. -/
 def mk (s : Finset ι) : (∀ i : (↑s : Set ι), β i.val) →+ ⨁ i, β i where
-  toFun := DFinsupp.mk s
-  map_add' _ _ := DFinsupp.mk_add
-  map_zero' := DFinsupp.mk_zero
+  toFun := ofCoeff ∘ (DFinsupp.mk s)
+  map_add' _ _ := by simp [-SetLike.coe_sort_coe]
+  map_zero' := by simp
 
 /-- `of i` is the natural inclusion map from `β i` to `⨁ i, β i`. -/
 def of (i : ι) : β i →+ ⨁ i, β i :=
-  DFinsupp.singleAddHom β i
+  coeffAddEquiv.symm.toAddMonoidHom.comp (DFinsupp.singleAddHom β i)
 
 variable {β}
 
@@ -151,21 +239,23 @@ theorem mk_apply_of_notMem {s : Finset ι} {f : ∀ i : (↑s : Set ι), β i.va
     mk β s f n = 0 :=
   DFinsupp.mk_of_notMem hn
 
-theorem support_zero [∀ (i : ι) (x : β i), Decidable (x ≠ 0)] : (0 : ⨁ i, β i).support = ∅ := by
+theorem support_zero [∀ (i : ι) (x : β i), Decidable (x ≠ 0)] :
+    (0 : ⨁ i, β i).coeff.support = ∅ := by
   simp
 
 @[simp]
 theorem support_of [∀ (i : ι) (x : β i), Decidable (x ≠ 0)] (i : ι) (x : β i) (h : x ≠ 0) :
-    (of _ i x).support = {i} :=
+    (of _ i x).coeff.support = {i} :=
   DFinsupp.support_single h
 
 theorem support_of_subset [∀ (i : ι) (x : β i), Decidable (x ≠ 0)] {i : ι} {b : β i} :
-    (of _ i b).support ⊆ {i} :=
+    (of _ i b).coeff.support ⊆ {i} :=
   DFinsupp.support_single_subset
 
 theorem sum_support_of [∀ (i : ι) (x : β i), Decidable (x ≠ 0)] (x : ⨁ i, β i) :
-    (∑ i ∈ x.support, of β i (x i)) = x :=
-  DFinsupp.sum_single
+    (∑ i ∈ x.coeff.support, of β i (x i)) = x := by
+  rw [← coeff_inj, coeff_sum]
+  exact DFinsupp.sum_single
 
 theorem sum_univ_of [Fintype ι] (x : ⨁ i, β i) :
     ∑ i ∈ Finset.univ, of β i (x i) = x := by
@@ -173,16 +263,16 @@ theorem sum_univ_of [Fintype ι] (x : ⨁ i, β i) :
   simp [of_apply]
 
 theorem mk_injective (s : Finset ι) : Function.Injective (mk β s) :=
-  DFinsupp.mk_injective s
+  ofCoeff_injective.comp (DFinsupp.mk_injective s)
 
 theorem of_injective (i : ι) : Function.Injective (of β i) :=
-  DFinsupp.single_injective
+  ofCoeff_injective.comp DFinsupp.single_injective
 
 @[elab_as_elim]
 protected theorem induction_on {motive : (⨁ i, β i) → Prop} (x : ⨁ i, β i) (zero : motive 0)
     (of : ∀ (i : ι) (x : β i), motive (of β i x))
     (add : ∀ x y, motive x → motive y → motive (x + y)) : motive x := by
-  apply DFinsupp.induction x zero
+  apply DFinsupp.induction (p := fun x ↦ motive (ofCoeff x)) x.coeff zero
   intro i b f h1 h2 ih
   solve_by_elim
 
@@ -190,14 +280,17 @@ protected theorem induction_on {motive : (⨁ i, β i) → Prop} (x : ⨁ i, β 
 @[elab_as_elim]
 protected theorem induction_on' {motive : (⨁ i, β i) → Prop} (f : ⨁ i, β i) (h0 : motive 0)
     (hadd : ∀ (i b) (f : ⨁ i, β i), f i = 0 → b ≠ 0 → motive f → motive (of β i b + f)) :
-    motive f :=
-  DFinsupp.induction f h0 hadd
+    motive f := by
+  apply DFinsupp.induction (p := fun x ↦ motive (ofCoeff x)) f.coeff h0
+  intro i b f h1 h2 ih
+  solve_by_elim
 
 /-- If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
 then they are equal. -/
 theorem addHom_ext {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ⦄
-    (H : ∀ (i : ι) (y : β i), f (of _ i y) = g (of _ i y)) : f = g :=
-  DFinsupp.addHom_ext H
+    (H : ∀ (i : ι) (y : β i), f (of _ i y) = g (of _ i y)) : f = g := by
+  apply coeffAddEquiv.symm.comp_left_injective
+  exact DFinsupp.addHom_ext H
 
 /-- If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
 then they are equal.
@@ -220,7 +313,7 @@ variable (φ : ∀ i, β i →+ γ) (ψ : (⨁ i, β i) →+ γ)
 /-- `toAddMonoid φ` is the natural homomorphism from `⨁ i, β i` to `γ`
 induced by a family `φ` of homomorphisms `β i → γ`. -/
 def toAddMonoid : (⨁ i, β i) →+ γ :=
-  DFinsupp.liftAddHom (β := β) φ
+  (DFinsupp.liftAddHom (β := β) φ).comp coeffAddEquiv.toAddMonoidHom
 
 @[simp]
 theorem toAddMonoid_of (i) (x : β i) : toAddMonoid φ (of β i x) = φ i x :=
@@ -228,14 +321,13 @@ theorem toAddMonoid_of (i) (x : β i) : toAddMonoid φ (of β i x) = φ i x :=
 
 theorem toAddMonoid.unique (f : ⨁ i, β i) : ψ f = toAddMonoid (fun i => ψ.comp (of β i)) f := by
   congr
-  -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11041): `ext` applies addHom_ext' here, which isn't what we want.
-  apply DFinsupp.addHom_ext'
-  intro
-  simp [toAddMonoid]
-  rfl
+  ext
+  simp [toAddMonoid, of]
 
-lemma toAddMonoid_injective : Injective (toAddMonoid : (∀ i, β i →+ γ) → (⨁ i, β i) →+ γ) :=
-  DFinsupp.liftAddHom.injective
+lemma toAddMonoid_injective : Injective (toAddMonoid : (∀ i, β i →+ γ) → (⨁ i, β i) →+ γ) := by
+  convert coeffAddEquiv.comp_left_injective.comp (DFinsupp.liftAddHom (β := β)).injective
+  ext
+  simp [toAddMonoid, of]
 
 @[simp] lemma toAddMonoid_inj {f g : ∀ i, β i →+ γ} : toAddMonoid f = toAddMonoid g ↔ f = g :=
   toAddMonoid_injective.eq_iff
@@ -274,13 +366,6 @@ def setToSet (S T : Set ι) (H : S ⊆ T) : (⨁ i : S, β i) →+ ⨁ i : T, β
 
 end DecidableEq
 
-instance unique [∀ i, Subsingleton (β i)] : Unique (⨁ i, β i) :=
-  DFinsupp.unique
-
-/-- A direct sum over an empty type is trivial. -/
-instance uniqueOfIsEmpty [IsEmpty ι] : Unique (⨁ i, β i) :=
-  DFinsupp.uniqueOfIsEmpty
-
 /-- The natural equivalence between `⨁ _ : ι, M` and `M` when `Unique ι`. -/
 protected def id (M : Type v) (ι : Type* := PUnit) [AddCommMonoid M] [Unique ι] :
     (⨁ _ : ι, M) ≃+ M :=
@@ -310,7 +395,7 @@ variable {κ : Type*}
 /-- Reindexing terms of a direct sum: change indexing type from `ι` to `κ` along an equivalence
 `h : ι ≃ κ`. -/
 def equivCongrLeft (h : ι ≃ κ) : (⨁ i, β i) ≃+ ⨁ k, β (h.symm k) :=
-  { DFinsupp.equivCongrLeft h with map_add' := DFinsupp.comapDomain'_add _ h.right_inv }
+  { coeffEquiv.trans ((DFinsupp.equivCongrLeft h).trans coeffEquiv.symm) with map_add' := by simp }
 
 @[simp]
 theorem equivCongrLeft_apply (h : ι ≃ κ) (f : ⨁ i, β i) (k : κ) :
@@ -319,8 +404,8 @@ theorem equivCongrLeft_apply (h : ι ≃ κ) (f : ⨁ i, β i) (k : κ) :
 
 @[simp]
 theorem equivCongrLeft_of [DecidableEq ι] [DecidableEq κ] (h : ι ≃ κ) (k : κ) (x : β (h.symm k)) :
-    equivCongrLeft h (of β (h.symm k) x) = of (fun k ↦ β (h.symm k)) k x :=
-  DFinsupp.comapDomain'_single h.symm h.right_inv _ _
+    equivCongrLeft h (of β (h.symm k) x) = of (fun k ↦ β (h.symm k)) k x := by
+  simp [equivCongrLeft, of]
 
 end CongrLeft
 
@@ -331,7 +416,9 @@ variable {α : Option ι → Type w} [∀ i, AddCommMonoid (α i)]
 /-- Isomorphism obtained by separating the term of index `none` of a direct sum over `Option ι`. -/
 @[simps!]
 noncomputable def addEquivProdDirectSum : (⨁ i, α i) ≃+ α none × ⨁ i, α (some i) :=
-  { DFinsupp.equivProdDFinsupp with map_add' := DFinsupp.equivProdDFinsupp_add }
+  { coeffEquiv.trans
+    (DFinsupp.equivProdDFinsupp.trans ((Equiv.refl (α none)).prodCongr coeffEquiv.symm)) with
+    map_add' := by simp }
 
 end Option
 
@@ -341,9 +428,10 @@ variable [DecidableEq ι] {α : ι → Type u} {δ : ∀ i, α i → Type w} [�
 
 /-- The natural map between `⨁ (i : Σ i, α i), δ i.1 i.2` and `⨁ i (j : α i), δ i j`. -/
 def sigmaCurry : (⨁ i : Σ _i, _, δ i.1 i.2) →+ ⨁ (i) (j), δ i j where
-  toFun := DFinsupp.sigmaCurry (δ := δ)
-  map_zero' := DFinsupp.sigmaCurry_zero
-  map_add' f g := DFinsupp.sigmaCurry_add f g
+  toFun := ofCoeff ∘ (DFinsupp.mapRange.addEquiv (fun _ ↦ coeffAddEquiv.symm)) ∘
+    (DFinsupp.sigmaCurry (δ := δ)) ∘ coeff
+  map_zero' := by simp
+  map_add' f g := by simp [-DFinsupp.mapRange.addEquiv_apply]
 
 @[simp]
 theorem sigmaCurry_apply (f : ⨁ i : Σ _i, _, δ i.1 i.2) (i : ι) (j : α i) :
@@ -353,24 +441,26 @@ theorem sigmaCurry_apply (f : ⨁ i : Σ _i, _, δ i.1 i.2) (i : ι) (j : α i) 
 @[simp]
 theorem sigmaCurry_of [∀ i : ι, DecidableEq (α i)] (k : (i : ι) × α i) (x : δ k.1 k.2) :
     sigmaCurry (of (fun k ↦ δ k.1 k.2) k x) =
-      of (fun i' ↦ ⨁ (j' : α i'), δ i' j') k.1 (of (fun j' ↦ δ k.1 j') k.2 x) :=
-  DFinsupp.sigmaCurry_single k x
+      of (fun i' ↦ ⨁ (j' : α i'), δ i' j') k.1 (of (fun j' ↦ δ k.1 j') k.2 x) := by
+  simp [sigmaCurry, of]
 
 /-- The natural map between `⨁ i (j : α i), δ i j` and `Π₀ (i : Σ i, α i), δ i.1 i.2`, inverse of
 `curry`. -/
 def sigmaUncurry : (⨁ (i) (j), δ i j) →+ ⨁ i : Σ _i, _, δ i.1 i.2 where
-  toFun := DFinsupp.sigmaUncurry
-  map_zero' := DFinsupp.sigmaUncurry_zero
-  map_add' := DFinsupp.sigmaUncurry_add
+  toFun := ofCoeff ∘ DFinsupp.sigmaUncurry ∘ (DFinsupp.mapRange.addEquiv (fun _ ↦ coeffAddEquiv)) ∘
+    coeff
+  map_zero' := by simp
+  map_add' := by simp [-DFinsupp.mapRange.addEquiv_apply]
 
 @[simp]
 theorem sigmaUncurry_apply (f : ⨁ (i) (j), δ i j) (i : ι) (j : α i) :
-    sigmaUncurry f ⟨i, j⟩ = f i j :=
-  DFinsupp.sigmaUncurry_apply f i j
+    sigmaUncurry f ⟨i, j⟩ = f i j := rfl
 
 /-- The natural map between `⨁ (i : Σ i, α i), δ i.1 i.2` and `⨁ i (j : α i), δ i j`. -/
-def sigmaCurryEquiv : (⨁ i : Σ _i, _, δ i.1 i.2) ≃+ ⨁ (i) (j), δ i j :=
-  { sigmaCurry, DFinsupp.sigmaCurryEquiv with }
+def sigmaCurryEquiv : (⨁ i : Σ _i, _, δ i.1 i.2) ≃+ ⨁ (i) (j), δ i j where
+  toFun := sigmaCurry
+  invFun := sigmaUncurry
+  map_add' := by simp
 
 end Sigma
 
@@ -418,9 +508,9 @@ protected def coeAddMonoidHom {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [
 theorem coeAddMonoidHom_eq_dfinsuppSum [DecidableEq ι]
     {M S : Type*} [DecidableEq M] [AddCommMonoid M]
     [SetLike S M] [AddSubmonoidClass S M] (A : ι → S) (x : DirectSum ι fun i => A i) :
-    DirectSum.coeAddMonoidHom A x = DFinsupp.sum x fun i => (fun x : A i => ↑x) := by
+    DirectSum.coeAddMonoidHom A x = DFinsupp.sum x.coeff fun i => (fun x : A i => ↑x) := by
   simp only [DirectSum.coeAddMonoidHom, toAddMonoid, DFinsupp.liftAddHom, AddEquiv.coe_mk]
-  exact DFinsupp.sumAddHom_apply _ x
+  exact DFinsupp.sumAddHom_apply _ x.coeff
 
 @[simp]
 theorem coeAddMonoidHom_of {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S M]
@@ -449,20 +539,19 @@ def IsInternal {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S M]
 theorem IsInternal.addSubmonoid_iSup_eq_top {M : Type*} [DecidableEq ι] [AddCommMonoid M]
     (A : ι → AddSubmonoid M) (h : IsInternal A) : iSup A = ⊤ := by
   rw [AddSubmonoid.iSup_eq_mrange_dfinsuppSumAddHom, AddMonoidHom.mrange_eq_top]
-  exact Function.Bijective.surjective h
+  exact (Function.Bijective.surjective h).comp coeffEquiv.symm.surjective
 
 variable {M S : Type*} [AddCommMonoid M] [SetLike S M] [AddSubmonoidClass S M]
 
 theorem support_subset [DecidableEq ι] [DecidableEq M] (A : ι → S) (x : DirectSum ι fun i => A i) :
-    (Function.support fun i => (x i : M)) ⊆ ↑(DFinsupp.support x) := by
+    (Function.support fun i => (x i : M)) ⊆ ↑(DFinsupp.support x.coeff) := by
   intro m
-  simp only [Function.mem_support, Finset.mem_coe, DFinsupp.mem_support_toFun, not_imp_not,
-    ZeroMemClass.coe_eq_zero, imp_self]
+  simp
 
 theorem hasFiniteSupport (A : ι → S) (x : DirectSum ι fun i => A i) :
     (fun i => (x i : M)).HasFiniteSupport := by
   classical
-  exact (DFinsupp.support x).finite_toSet.subset (DirectSum.support_subset _ x)
+  exact (DFinsupp.support x.coeff).finite_toSet.subset (DirectSum.support_subset _ x)
 
 section map
 
@@ -470,28 +559,30 @@ variable {ι : Type*} {α : ι → Type*} {β : ι → Type*} [∀ i, AddCommMon
 variable [∀ i, AddCommMonoid (β i)] (f : ∀ (i : ι), α i →+ β i)
 
 /-- create a homomorphism from `⨁ i, α i` to `⨁ i, β i` by giving the component-wise map `f`. -/
-def map : (⨁ i, α i) →+ ⨁ i, β i := DFinsupp.mapRange.addMonoidHom f
+def map : (⨁ i, α i) →+ ⨁ i, β i :=
+  coeffAddEquiv.symm.toAddMonoidHom.comp <|
+    (DFinsupp.mapRange.addMonoidHom f).comp coeffAddEquiv.toAddMonoidHom
 
-@[simp] lemma map_of [DecidableEq ι] (i : ι) (x : α i) : map f (of α i x) = of β i (f i x) :=
-  DFinsupp.mapRange_single (hf := fun _ => map_zero _)
+@[simp] lemma map_of [DecidableEq ι] (i : ι) (x : α i) : map f (of α i x) = of β i (f i x) := by
+  simp [map, of]
 
 @[simp] lemma map_apply (i : ι) (x : ⨁ i, α i) : map f x i = f i (x i) :=
   DFinsupp.mapRange_apply (hf := fun _ => map_zero _) _ _ _
 
 @[simp] lemma map_id :
-    (map (fun i ↦ AddMonoidHom.id (α i))) = AddMonoidHom.id (⨁ i, α i) :=
-  DFinsupp.mapRange.addMonoidHom_id
+    (map (fun i ↦ AddMonoidHom.id (α i))) = AddMonoidHom.id (⨁ i, α i) := by simp [map]
 
 @[simp] lemma map_comp {γ : ι → Type*} [∀ i, AddCommMonoid (γ i)]
     (g : ∀ (i : ι), β i →+ γ i) :
-    (map (fun i ↦ (g i).comp (f i))) = (map g).comp (map f) :=
-  DFinsupp.mapRange.addMonoidHom_comp _ _
+    (map (fun i ↦ (g i).comp (f i))) = (map g).comp (map f) := by ext; simp
 
-lemma map_injective : Function.Injective (map f) ↔ ∀ i, Function.Injective (f i) :=
-  DFinsupp.mapRange_injective (hf := fun _ ↦ map_zero _)
+lemma map_injective : Function.Injective (map f) ↔ ∀ i, Function.Injective (f i) := by
+  simpa [map, DFinsupp.mapRange.coe_addMonoidHom] using
+    DFinsupp.mapRange_injective (hf := fun _ ↦ map_zero _)
 
-lemma map_surjective : Function.Surjective (map f) ↔ (∀ i, Function.Surjective (f i)) :=
-  DFinsupp.mapRange_surjective (hf := fun _ ↦ map_zero _)
+lemma map_surjective : Function.Surjective (map f) ↔ (∀ i, Function.Surjective (f i)) := by
+  simpa [map, DFinsupp.mapRange.coe_addMonoidHom] using
+    DFinsupp.mapRange_surjective (hf := fun _ ↦ map_zero _)
 
 lemma map_eq_iff (x y : ⨁ i, α i) :
     map f x = map f y ↔ ∀ i, f i (x i) = f i (y i) := by
@@ -505,6 +596,4 @@ end DirectSum
 and the corresponding finite product. -/
 def DirectSum.addEquivProd {ι : Type*} [Fintype ι] (G : ι → Type*) [(i : ι) → AddCommMonoid (G i)] :
     DirectSum ι G ≃+ ((i : ι) → G i) :=
-  ⟨DFinsupp.equivFunOnFintype, fun g h ↦ funext fun _ ↦ by
-    simp only [DFinsupp.equivFunOnFintype, Equiv.toFun_as_coe, Equiv.coe_fn_mk,
-      ← DFinsupp.add_apply, Pi.add_apply]⟩
+  ⟨coeffEquiv.trans DFinsupp.equivFunOnFintype, fun g h ↦ funext fun _ ↦ by simp⟩
