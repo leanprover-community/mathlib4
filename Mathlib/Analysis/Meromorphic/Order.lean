@@ -691,10 +691,15 @@ theorem le_meromorphicOrderAt_sum {ι : Type*} {s : Finset ι} {f : ι → 𝕜 
     exact (le_min (hn a (Finset.mem_insert_self a s)) (ih hf' hn')).trans
       (meromorphicOrderAt_add (hf a (Finset.mem_insert_self a s)) (MeromorphicAt.sum hf'))
 
-/-- In `WithTop ℤ`, a strict lower bound by an integer improves to `+ 1`. -/
-private lemma coe_add_one_le_of_coe_lt {m : ℤ} {y : WithTop ℤ} (h : (m : WithTop ℤ) < y) :
-    ((m + 1 : ℤ) : WithTop ℤ) ≤ y :=
-  WithTop.coe_le_iff.2 fun c hc ↦ Int.add_one_le_iff.2 (WithTop.coe_lt_iff.1 h c hc)
+/--
+If every summand of a finite sum has order greater than `n`, so does the sum. Strict version of
+`le_meromorphicOrderAt_sum`.
+-/
+theorem lt_meromorphicOrderAt_sum {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → E} {n : WithTop ℤ}
+    (hn₀ : n < ⊤) (hf : ∀ i ∈ s, MeromorphicAt (f i) x)
+    (hn : ∀ i ∈ s, n < meromorphicOrderAt (f i) x) :
+    n < meromorphicOrderAt (∑ i ∈ s, f i) x :=
+  ((Finset.lt_inf_iff hn₀).2 hn).trans_le (le_meromorphicOrderAt_sum hf fun _ ↦ Finset.inf_le)
 
 /--
 If `f` has order `n` at `x` and the monic expression `f ^ d + Σ_{j<d} a j * f ^ j` has order greater
@@ -708,37 +713,21 @@ theorem exists_meromorphicOrderAt_le_of_monic_lt {f : 𝕜 → 𝕜'} {a : ℕ �
       meromorphicOrderAt (f ^ d + ∑ j ∈ Finset.range d, a j * f ^ j) x) :
     ∃ j < d, meromorphicOrderAt (a j) x ≤ ((d - j) * n : ℤ) := by
   by_contra! hcon
+  have hd : meromorphicOrderAt (f ^ d) x = (d * n : ℤ) := by simp [meromorphicOrderAt_pow hf, hn]
   have hterms : ∀ j ∈ Finset.range d, MeromorphicAt (a j * f ^ j) x :=
     fun j hj ↦ (ha j (Finset.mem_range.1 hj)).mul (hf.pow j)
-  -- Every term `a j * f ^ j` has order at least `d * n + 1`.
-  have hterm : ∀ j ∈ Finset.range d,
-      ((d * n + 1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (a j * f ^ j) x := by
-    intro j hj
-    rw [meromorphicOrderAt_mul (ha j (Finset.mem_range.1 hj)) (hf.pow j),
-      meromorphicOrderAt_pow hf, hn]
-    calc ((d * n + 1 : ℤ) : WithTop ℤ)
-        = (((d : ℤ) - j) * n + 1 : ℤ) + ((j * n : ℤ) : WithTop ℤ) := by
-          rw [← WithTop.coe_add]; congr 1; ring
-      _ ≤ meromorphicOrderAt (a j) x + ((j * n : ℤ) : WithTop ℤ) := by
-          gcongr
-          exact coe_add_one_le_of_coe_lt (hcon j (Finset.mem_range.1 hj))
-      _ = meromorphicOrderAt (a j) x + (j : WithTop ℤ) * (n : WithTop ℤ) := by
-          rw [WithTop.coe_mul, WithTop.coe_natCast]
-  -- Hence so does the sum, and therefore `f ^ d = (f ^ d + Σ) - Σ`.
-  have hsum : ((d * n + 1 : ℤ) : WithTop ℤ) ≤
-      meromorphicOrderAt (∑ j ∈ Finset.range d, a j * f ^ j) x :=
-    le_meromorphicOrderAt_sum hterms hterm
-  have key : ((d * n + 1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (f ^ d) x := by
-    rw [show f ^ d = (f ^ d + ∑ j ∈ Finset.range d, a j * f ^ j)
-        + -(∑ j ∈ Finset.range d, a j * f ^ j) from (add_neg_cancel_right _ _).symm]
-    refine (le_min (coe_add_one_le_of_coe_lt hh) ?_).trans
-      (meromorphicOrderAt_add ((hf.pow d).add (MeromorphicAt.sum hterms))
-        (MeromorphicAt.sum hterms).neg)
-    rwa [meromorphicOrderAt_neg]
-  -- But `f ^ d` has order exactly `d * n`.
-  rw [meromorphicOrderAt_pow hf, hn, ← WithTop.coe_natCast (α := ℤ), ← WithTop.coe_mul,
-    WithTop.coe_le_coe] at key
-  omega
+  -- Otherwise, every `a j * f ^ j` has order greater than `d * n`, so `f ^ d` dominates the sum.
+  refine hh.ne' ((meromorphicOrderAt_add_eq_left_of_lt (MeromorphicAt.sum hterms) ?_).trans hd)
+  refine hd ▸ lt_meromorphicOrderAt_sum (WithTop.coe_lt_top _) hterms fun j hj ↦ ?_
+  have hj := Finset.mem_range.1 hj
+  have := hcon j hj
+  rw [meromorphicOrderAt_mul (ha j hj) (hf.pow j), meromorphicOrderAt_pow hf, hn]
+  cases h : meromorphicOrderAt (a j) x with
+  | top => simp [← WithTop.coe_natCast, ← WithTop.coe_mul]
+  | coe m =>
+    rw [h, WithTop.coe_lt_coe] at this
+    rw [← WithTop.coe_natCast, ← WithTop.coe_mul, ← WithTop.coe_add, WithTop.coe_lt_coe]
+    linarith
 
 section IsTheta
 
