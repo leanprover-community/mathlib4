@@ -80,10 +80,6 @@ variable [∀ m : M, Decidable (m ≠ 0)]
 def DirectSum.toAddMonoidAlgebra (f : ⨁ _ : ι, M) : AddMonoidAlgebra M ι := .ofCoeff f.toFinsupp
 
 @[simp]
-lemma DirectSum.toAddMonoidAlgebra_apply (f : ⨁ _ : ι, M) (i : ι) :
-    f.toAddMonoidAlgebra.coeff i = f i := rfl
-
-@[simp]
 theorem DirectSum.toAddMonoidAlgebra_of (i : ι) (m : M) :
     (DirectSum.of _ i m : ⨁ _ : ι, M).toAddMonoidAlgebra = .single i m := by
   ext : 1; exact DFinsupp.toFinsupp_single i m
@@ -172,7 +168,7 @@ theorem toAddMonoidAlgebra_zero [Semiring M] [∀ m : M, Decidable (m ≠ 0)] :
 @[simp]
 theorem toAddMonoidAlgebra_add [Semiring M] [∀ m : M, Decidable (m ≠ 0)] (f g : ⨁ _ : ι, M) :
     (f + g).toAddMonoidAlgebra = toAddMonoidAlgebra f + toAddMonoidAlgebra g := by
-  ext; simp
+  ext; simp [toAddMonoidAlgebra]
 
 @[simp]
 theorem toAddMonoidAlgebra_natCast [AddMonoid ι] [Semiring M] [∀ m : M, Decidable (m ≠ 0)] (n : ℕ) :

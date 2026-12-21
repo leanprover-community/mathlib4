@@ -40,6 +40,9 @@ Note: `open DirectSum` will enable the notation `⨁ i, β i` for `DirectSum ι 
 def DirectSum [∀ i, AddCommMonoid (β i)] : Type _ :=
   Π₀ i, β i
 
+set_option backward.inferInstanceAs.wrap.data false in
+deriving instance CoeFun for DirectSum
+
 /-- `⨁ i, f i` is notation for `DirectSum _ f` and equals the direct sum of `fun i ↦ f i`.
 Taking the direct sum over multiple arguments is possible, e.g. `⨁ (i) (j), f i j`. -/
 scoped[DirectSum] notation3 "⨁ "(...)", "r:(scoped f => DirectSum _ f) => r
@@ -65,21 +68,17 @@ instance {R : Type u} [Semiring R] [∀ i, AddCommMonoid (β i)] [∀ i, Module 
 
 deriving instance AddCommMonoid, Inhabited, DFunLike for DirectSum
 
-instance {R : Type u} [Semiring R] [∀ i, AddCommMonoid (β i)] [∀ i, Module R (β i)] :
-    IsSMulApply R (⨁ i, β i) where
-
 instance [DecidableEq ι] [∀ i, AddCommMonoid (β i)] [∀ i, DecidableEq (β i)] :
     DecidableEq (DirectSum ι β) :=
   inferInstanceAs <| DecidableEq (Π₀ i, β i)
 
 variable (β) in
 /-- Coercion from a `DirectSum` to a pi type is an `AddMonoidHom`. -/
-@[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-12-20")]
 def coeFnAddMonoidHom [∀ i, AddCommMonoid (β i)] : (⨁ i, β i) →+ (Π i, β i) where
   toFun x := x
   __ := DFinsupp.coeFnAddMonoidHom
 
-@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-12-20")]
+@[simp]
 lemma coeFnAddMonoidHom_apply [∀ i, AddCommMonoid (β i)] (v : ⨁ i, β i) :
     coeFnAddMonoidHom β v = v :=
   rfl
@@ -91,35 +90,27 @@ variable [∀ i, AddCommGroup (β i)]
 instance : AddCommGroup (DirectSum ι β) :=
   inferInstanceAs (AddCommGroup (Π₀ i, β i))
 
-instance : IsNegApply (⨁ i, β i) where
-
-instance : IsSubApply (⨁ i, β i) where
-
-@[deprecated sub_apply +typeChanged (since := "2026-12-20")]
-protected theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
+@[simp]
+theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
   rfl
 
 end AddCommGroup
 
 variable [∀ i, AddCommMonoid (β i)]
 
-instance : IsZeroApply (⨁ i, β i) where
-
-instance : IsAddApply (⨁ i, β i) where
-
 @[ext] theorem ext {x y : DirectSum ι β} (w : ∀ i, x i = y i) : x = y :=
   DFunLike.ext _ _ w
 
-@[deprecated zero_apply +typeChanged (since := "2026-12-20")]
-protected theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
+@[simp]
+theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
   rfl
 
-@[deprecated add_apply +typeChanged (since := "2026-12-20")]
-protected theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
+@[simp]
+theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
   rfl
 
-@[deprecated sum_apply +typeChanged (since := "2026-12-20")]
-protected theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
+@[simp]
+theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
     (∑ a ∈ s, g a) i = ∑ a ∈ s, g a i :=
   DFinsupp.finsetSum_apply s g i
 

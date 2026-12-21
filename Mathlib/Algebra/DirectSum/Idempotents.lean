@@ -49,8 +49,8 @@ theorem completeOrthogonalIdempotents_idempotent [Fintype I] :
       of_eq_of_ne (h := hij.symm), Submodule.coe_zero]
   complete := by
     apply (decompose V).injective
-    ext i
-    rw [decompose_sum, sum_apply]
+    refine DFunLike.ext _ _ fun i ↦ ?_
+    rw [decompose_sum, DFinsupp.finsetSum_apply]
     simp [idempotent, of_apply]
 
 end OrthogonalIdempotents
