@@ -265,7 +265,7 @@ def baseSupp (i : ι) : Dual R H :=
 @[simp] lemma baseSupp_apply_h' (i j : ι) :
     b.baseSupp i (b.h' j) = b.A i j := by
   classical
-  simp only [baseSupp, LinearMap.coe_sum, Finset.sum_apply]
+  simp only [baseSupp, sum_apply]
   let e := LinearEquiv.ofEq _ _ b.coe_cartan_eq_span
   let f (k : ι) : R := b.A i k • (Basis.span b.linInd).repr (e <| b.h' j) k
   change ∑ k, f k = _
@@ -323,7 +323,7 @@ lemma linearIndependent_baseSupp [IsDomain R] [CharZero R] :
 
 @[simp] lemma baseSupp_apply_smul_f (i : ι) (x : H) :
     b.baseSupp i x • b.f i = -⁅x, b.f i⁆ := by
-  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← LinearMap.neg_apply]
+  rw [← neg_eq_iff_eq_neg, ← neg_smul, ← neg_apply]
   have := b.symm.baseSupp_apply_smul_e i x
   simp only [symm_baseSupp, Pi.neg_apply, symm_e] at this
   exact this
@@ -408,10 +408,10 @@ lemma iSupIndep_rootSpace :
   have hs0' : rootSpace H 0 = ⨆ i ∈ s0, LieModule.genWeightSpace L i := by simp [hs0]
   have hsU' : U = ⨆ i ∈ sU, LieModule.genWeightSpace L i := by
     simp only [hU, hsU, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hsV' : V = ⨆ i ∈ sV, LieModule.genWeightSpace L i := by
     simp only [hV, hsV, mem_ofPred_eq, iSup_exists, iSup_and, iSup_comm (ι := H → R),
-      iSup_iSup_eq_left, LinearMap.coe_sum, LinearMap.coe_smul]
+      iSup_iSup_eq_left, FunLike.coe_sum, FunLike.coe_smul]
   have hU0 : Disjoint s0 sU := by
     suffices ∀ g ∈ sU, g ≠ 0 by
       refine Set.disjoint_iff_forall_ne.mpr fun f hf g hg ↦ ?_
