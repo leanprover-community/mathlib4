@@ -560,10 +560,8 @@ variable {R₁ R₂ R₃ M N P : Type*} [Semiring R₁] [Semiring R₂] [Semirin
 /-- The semilinear map between multivariate formal power series obtained by applying a semilinear
 map `f : M →ₛₗ[τ] N` to each coefficient. -/
 def lmap : MvPowerSeries σ M →ₛₗ[τ₁₂] MvPowerSeries σ N where
-  __ := mapAddMonoidHom f
-  map_smul' r φ := by
-    funext n
-    exact f.map_smulₛₗ r (φ n)
+  __ := mapAddMonoidHom f.toAddMonoidHom
+  map_smul' r φ := funext fun n ↦ f.map_smulₛₗ r (φ n)
 
 theorem lmap_apply (φ : MvPowerSeries σ M) (n : σ →₀ ℕ) : lmap f φ n = f (φ n) :=
   rfl
@@ -609,27 +607,22 @@ section Map
 variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T]
 variable (f : R →+* S) (g : S →+* T)
 
+lemma mapAddMonoidHom_one : mapAddMonoidHom (σ := σ) f.toAddMonoidHom 1 = 1 := by
+  classical
+  ext n
+  simp [coeff_one, apply_ite f]
+
+lemma mapAddMonoidHom_mul (φ ψ : MvPowerSeries σ R) :
+    mapAddMonoidHom f.toAddMonoidHom (φ * ψ) = mapAddMonoidHom f φ * mapAddMonoidHom f ψ := by
+  classical
+  ext n
+  simp [coeff_mul]
+
 /-- The map between multivariate formal power series induced by a map on the coefficients. -/
 def map : MvPowerSeries σ R →+* MvPowerSeries σ S where
-  __ := mapAddMonoidHom f
-  map_one' := by
-    funext n
-    have : f (coeff n 1) = coeff n 1 := by
-      classical
-      rw [coeff_one, coeff_one]
-      split_ifs with h
-      · simp only [map_one]
-      · simp only [map_zero]
-    exact this
-  map_mul' φ ψ := by
-    funext n
-    have : f (coeff n (φ * ψ)) = coeff n (((mapAddMonoidHom f).toFun φ) *
-        ((mapAddMonoidHom f).toFun ψ)) := by
-      classical
-      rw [coeff_mul, map_sum, coeff_mul]
-      apply Finset.sum_congr rfl
-      rintro ⟨i, j⟩ _; rw [f.map_mul]; rfl
-    exact this
+  __ := mapAddMonoidHom f.toAddMonoidHom
+  map_one' := mapAddMonoidHom_one f
+  map_mul' := mapAddMonoidHom_mul f
 
 @[simp]
 theorem map_id : map (σ := σ) (RingHom.id R) = RingHom.id _ :=
