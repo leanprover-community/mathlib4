@@ -490,7 +490,7 @@ theorem sUnion_iUnion (s : ι → Set (Set α)) : ⋃₀ ⋃ i, s i = ⋃ i, ⋃
 theorem sInter_iUnion (s : ι → Set (Set α)) : ⋂₀ ⋃ i, s i = ⋂ i, ⋂₀ s i := by
   simp only [sInter_eq_biInter, biInter_iUnion]
 
-theorem iUnion_range_eq_sUnion (C : Set (Set α)) {f : ∀ s : C, ι → s.1}
+theorem iUnion_range_eq_sUnion (C : Set (Set α)) {f : ∀ s : C, ι → s.val}
     (hf : ∀ s : C, Surjective (f s)) : ⋃ y : ι, range (fun s : C => (f s y).val) = ⋃₀ C := by
   ext x; constructor
   · rintro ⟨s, ⟨y, rfl⟩, ⟨s, hs⟩, rfl⟩
