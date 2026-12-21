@@ -13,7 +13,6 @@ public import Mathlib.Data.Set.Image
 
 public section
 
-
 namespace Nat
 
 section Set

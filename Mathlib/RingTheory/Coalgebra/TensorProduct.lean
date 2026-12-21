@@ -24,7 +24,6 @@ as a coalgebra morphism.
 
 In particular, when `R = S` we get tensor products of coalgebras, and when `A = S` we get
 the base change `S ⊗[R] B` as an `S`-coalgebra.
-
 -/
 
 @[expose] public section
@@ -96,9 +95,9 @@ private lemma coassoc :
   ext x y
   let F : A ⊗[S] (A ⊗[S] A) ⊗[R] (B ⊗[R] (B ⊗[R] B)) ≃ₗ[S]
     A ⊗[R] B ⊗[S] (A ⊗[R] B ⊗[S] (A ⊗[R] B)) :=
-    AlgebraTensorModule.tensorTensorTensorComm _ _ _ _ _ _ _ _ ≪≫ₗ
+    AlgebraTensorModule.tensorTensorTensorComm .. ≪≫ₗ
       AlgebraTensorModule.congr (.refl _ _)
-        (AlgebraTensorModule.tensorTensorTensorComm _ _ _ _ _ _ _ _)
+        (AlgebraTensorModule.tensorTensorTensorComm ..)
   let F' : A ⊗[S] (A ⊗[S] A) ⊗[R] (B ⊗[R] (B ⊗[R] B)) →ₗ[S]
       A ⊗[R] B ⊗[S] (A ⊗[R] B ⊗[S] (A ⊗[R] B)) :=
     TensorProduct.mapOfCompatibleSMul .. ∘ₗ

@@ -18,7 +18,6 @@ import Mathlib.Topology.Algebra.UniformRing
 
 public section
 
-
 section ComplexSubfield
 
 open Complex Set

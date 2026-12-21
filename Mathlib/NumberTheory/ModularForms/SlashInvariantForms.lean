@@ -34,9 +34,11 @@ variable (F : Type*) (Γ : outParam <| Subgroup (GL (Fin 2) ℝ)) (k : outParam 
 
 /-- Functions `ℍ → ℂ` that are invariant under the `SlashAction`. -/
 structure SlashInvariantForm where
-  /-- The underlying function `ℍ → ℂ`.
+  /--
+  The underlying function `ℍ → ℂ`.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : ℍ → ℂ
   slash_action_eq' : ∀ γ ∈ Γ, toFun ∣[k] γ = toFun
 
@@ -51,7 +53,7 @@ instance (priority := 100) SlashInvariantForm.funLike :
   coe := SlashInvariantForm.toFun
   coe_injective f g h := by cases f; cases g; congr
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def SlashInvariantForm.Simps.coe (f : SlashInvariantForm Γ k) : ℍ → ℂ := f
 
 initialize_simps_projections SlashInvariantForm (toFun → coe, as_prefix coe)
@@ -110,7 +112,6 @@ theorem slash_action_eqn_SL'' {k : ℤ} {Γ : Subgroup SL(2, ℤ)} [SlashInvaria
     f (γ • z) = (denom γ z) ^ k * f z :=
   SlashInvariantForm.slash_action_eqn' f (by simpa using hγ) z
 
-
 instance [SlashInvariantFormClass F Γ k] : CoeTC F (SlashInvariantForm Γ k) :=
   ⟨fun f ↦ { slash_action_eq' := slash_action_eqn f, .. }⟩
 
@@ -120,7 +121,7 @@ instance instAdd : Add (SlashInvariantForm Γ k) :=
       slash_action_eq' := fun γ hγ ↦ by
         rw [SlashAction.add_slash, slash_action_eqn f γ hγ, slash_action_eqn g γ hγ] }⟩
 
-instance : IsAddApply (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsAddApply (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_add := FunLike.coe_add
 
@@ -130,7 +131,7 @@ instance instZero : Zero (SlashInvariantForm Γ k) :=
   ⟨{toFun := 0
     slash_action_eq' := fun _ _ ↦ SlashAction.zero_slash _ _}⟩
 
-instance : IsZeroApply (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsZeroApply (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_zero := FunLike.coe_zero
 
@@ -146,7 +147,7 @@ instance instSMul : SMul α (SlashInvariantForm Γ k) where
       rw [← smul_one_smul ℂ]
       simp [-smul_assoc, smul_slash, slash_action_eqn _ _ hγ, σ, Subgroup.HasDetOne.det_eq hγ] }
 
-instance : IsSMulApply α (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsSMulApply α (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_smul := FunLike.coe_smul
 
@@ -166,7 +167,7 @@ instance instSMulℝ : SMul α (SlashInvariantForm Γ k) where
       rw [← smul_one_smul ℝ, ← smul_one_smul ℂ, smul_slash,
         Complex.real_smul, mul_one, σ_ofReal, slash_action_eqn _ _ hγ] }
 
-instance : IsSMulApply α (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsSMulApply α (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_smulℝ := FunLike.coe_smul
 
@@ -179,7 +180,7 @@ instance instNeg : Neg (SlashInvariantForm Γ k) :=
     { toFun := -f
       slash_action_eq' := fun γ hγ => by rw [SlashAction.neg_slash, slash_action_eqn f γ hγ] }⟩
 
-instance : IsNegApply (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsNegApply (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_neg := FunLike.coe_neg
 
@@ -188,7 +189,7 @@ instance : IsNegApply (SlashInvariantForm Γ k) ℍ ℂ where
 instance instSub : Sub (SlashInvariantForm Γ k) :=
   ⟨fun f g => f + -g⟩
 
-instance : IsSubApply (SlashInvariantForm Γ k) ℍ ℂ where
+instance : IsSubApply (SlashInvariantForm Γ k) where
 
 @[deprecated (since := "2026-07-10")] alias coe_sub := FunLike.coe_sub
 
