@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Polynomial.Degree.Monomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Erase the leading term of a univariate polynomial
 

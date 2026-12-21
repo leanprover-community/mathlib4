@@ -11,9 +11,6 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Data.Set.Finite.Powerset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matroids
 

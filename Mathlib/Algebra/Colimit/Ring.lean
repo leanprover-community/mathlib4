@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct limit of rings, and fields
 

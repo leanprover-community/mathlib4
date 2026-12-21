@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The field of rational functions
 

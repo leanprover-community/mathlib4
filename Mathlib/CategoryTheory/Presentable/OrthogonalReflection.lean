@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
 
 import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Orthogonal-reflection construction
 

@@ -8,11 +8,7 @@ module
 public import Mathlib.Geometry.Euclidean.Projection
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Shift
 
-import Mathlib.Analysis.InnerProductSpace.Affine
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Altitudes of a simplex

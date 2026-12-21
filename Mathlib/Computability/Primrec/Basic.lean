@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Basic.Denumerable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The primitive recursive functions
 

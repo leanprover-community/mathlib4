@@ -9,9 +9,6 @@ public import Mathlib.Topology.Order.Basic
 
 import Mathlib.Order.SuccPred.LinearLocallyFinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Instances related to the discrete topology
 

@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 
 import Mathlib.Topology.MetricSpace.CauSeqFilter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Calculus results on exponential in a Banach algebra
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex cones
 
@@ -591,7 +588,7 @@ variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrde
 
 variable (R M) in
 /--
-The cone of strictly positive elements. This is also known as *strictly positive cone* in the
+The cone of strictly positive elements. This is also known as _strictly positive cone_ in the
 literature.
 -/
 def positive : ConvexCone R M where

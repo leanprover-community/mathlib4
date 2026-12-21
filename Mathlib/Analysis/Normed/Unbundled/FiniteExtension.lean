@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basis.norm
 

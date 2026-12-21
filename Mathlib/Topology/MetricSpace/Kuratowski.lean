@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Topology.Sets.Compacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Kuratowski embedding
 

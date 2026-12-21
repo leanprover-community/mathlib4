@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Group.MeasurableEquiv
 
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular measures
 

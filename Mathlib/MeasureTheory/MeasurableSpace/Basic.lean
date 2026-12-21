@@ -10,11 +10,6 @@ public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.SupClosed
 
-import Mathlib.Data.Int.Cast.Pi
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurable spaces and measurable functions
 

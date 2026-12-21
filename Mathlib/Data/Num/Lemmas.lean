@@ -16,9 +16,6 @@ import Mathlib.Data.Nat.Cast.Order.Basic
 
 import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `bitwise`
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the binary representation of integers
 -/

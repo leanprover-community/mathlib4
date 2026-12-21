@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.ZMod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Examples of zero-divisors in `AddMonoidAlgebra`s
 

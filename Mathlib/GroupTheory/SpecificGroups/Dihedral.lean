@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 
 import Mathlib.Basic.Finite.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dihedral Groups
 

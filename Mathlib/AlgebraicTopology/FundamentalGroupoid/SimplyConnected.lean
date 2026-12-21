@@ -10,10 +10,6 @@ public import Mathlib.Topology.Homotopy.Contractible
 
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.PUnit
-import Mathlib.CategoryTheory.PUnit
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Simply connected spaces

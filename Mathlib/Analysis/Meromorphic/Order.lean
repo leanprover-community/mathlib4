@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.WithTop.Untop0
 public import Mathlib.Analysis.Meromorphic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orders of Meromorphic Functions
 
@@ -155,7 +152,7 @@ theorem MeromorphicAt.meromorphicOrderAt_ne_top_iff_eventually_ne_zero {f : 𝕜
     obtain ⟨g, h₁g, h₂g, h₃g⟩ := hf.meromorphicOrderAt_ne_top_iff.1 h
     filter_upwards [h₃g, self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
       ((h₁g.continuousAt.ne_iff_eventually_ne continuousAt_const).mp h₂g)]
-    simp_all [zpow_ne_zero, sub_ne_zero]
+    simp_all [sub_ne_zero]
   · simp_all [meromorphicOrderAt_eq_top_iff, Eventually.frequently]
 
 @[deprecated (since := "2026-11-27")]
@@ -450,23 +447,6 @@ alias fun_meromorphicOrderAt_pow_id_sub_const := meromorphicOrderAt_fun_pow_id_s
 We establish additivity of the order under multiplication and taking powers.
 -/
 
-/-- The order of `-f` equals the order of `f`. -/
-@[to_fun (attr := simp) meromorphicOrderAt_fun_neg]
-theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
-    meromorphicOrderAt (-f) x = meromorphicOrderAt f x := by
-  symm
-  by_cases h₁ : ¬MeromorphicAt f x
-  · aesop
-  rw [not_not] at h₁
-  by_cases h₂ : meromorphicOrderAt f x = ⊤
-  · rw [h₂, eq_comm]
-    simp_all [meromorphicOrderAt_eq_top_iff]
-  lift meromorphicOrderAt f x to ℤ using h₂ with n hn
-  rw [eq_comm, MeromorphicAt.meromorphicOrderAt_eq_intCast_iff (by fun_prop)] at *
-  obtain ⟨g, hg⟩ := hn
-  use -g
-  simp_all
-
 /-- The order is additive when multiplying scalar-valued and vector-valued meromorphic functions. -/
 @[to_fun meromorphicOrderAt_fun_smul]
 theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
@@ -492,6 +472,16 @@ theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
 
 @[deprecated (since := "2026-11-27")]
 alias fun_meromorphicOrderAt_smul := meromorphicOrderAt_fun_smul
+
+/-- The order of a function `f` equals the order of `-f`. -/
+@[to_fun (attr := simp) meromorphicOrderAt_fun_neg]
+theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
+    meromorphicOrderAt (-f) x = meromorphicOrderAt f x := by
+  classical
+  by_cases hf : MeromorphicAt f x
+  · simpa [meromorphicOrderAt_const, Pi.neg_def]
+      using meromorphicOrderAt_fun_smul (.const (-1 : 𝕜) x) hf
+  · simp [hf]
 
 /-- The order is additive when multiplying meromorphic functions. -/
 @[to_fun meromorphicOrderAt_fun_mul]
@@ -578,7 +568,7 @@ theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphi
     MeromorphicAt.meromorphicOrderAt_eq_intCast_iff (hf.zpow n)]
   use g ^ n, h₁g.zpow h₂g
   constructor
-  · simp_all [zpow_eq_zero_iff hn]
+  · simp_all
   · filter_upwards [h₃g]
     intro y hy
     rw [Pi.pow_apply, hy, Algebra.smul_def, Algebra.smul_def, mul_zpow, ← map_zpow₀]

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Meromorphic.FactorizedRational
 import Mathlib.Analysis.Meromorphic.RCLike
 import Mathlib.Analysis.Normed.Module.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Canonical Decomposition
 

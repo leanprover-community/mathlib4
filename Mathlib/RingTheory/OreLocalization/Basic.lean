@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Submonoid.DistribMulAction
 public import Mathlib.GroupTheory.OreLocalization.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localization over left Ore sets.
 

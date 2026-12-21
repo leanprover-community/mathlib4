@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.WittVector.TeichmullerSeries
 
 import Mathlib.RingTheory.AdicCompletion.Functoriality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fontaine's θ map
 

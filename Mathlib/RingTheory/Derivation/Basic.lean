@@ -5,15 +5,11 @@ Authors: Nicolò Cavalleri, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
 
 import Mathlib.Algebra.Group.Action.FunLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Derivations

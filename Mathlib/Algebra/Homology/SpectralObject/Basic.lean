@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ExactSequence
 public import Mathlib.CategoryTheory.ComposableArrows.One
 public import Mathlib.CategoryTheory.ComposableArrows.Two
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral objects in abelian categories
 
