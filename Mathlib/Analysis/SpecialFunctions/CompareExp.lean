@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Growth estimates on `x ^ y` for complex `x`, `y`
 

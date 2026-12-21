@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
 import Mathlib.Analysis.Calculus.FDeriv.Const
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivative of the Cartesian product of functions
 

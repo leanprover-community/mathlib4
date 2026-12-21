@@ -33,7 +33,7 @@ subexpressions, for example `@[norm_num _ + _]` will match any addition.
 * `@[norm_num e1, e2, ...]` will match either `e1` or `e2` or ...
 
 Example:
-```lean
+```code lean
 @[norm_num -_] def evalNeg : NormNumExt where eval {u α} e := do
   let .app (f : Q($α → $α)) (a : Q($α)) ← whnfR e | failure
   let ra ← derive a
@@ -297,7 +297,7 @@ attribute for further information on extending `norm_num`.
   further details).
 
 Examples:
-```lean
+```code lean
 example : 43 ≤ 74 + (33 : ℤ) := by norm_num
 example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num
 ```
@@ -322,7 +322,7 @@ extending `norm_num1`.
 * `norm_num1 at l` normalizes at location(s) `l`.
 
 Examples:
-```lean
+```code lean
 example : 43 ≤ 74 + (33 : ℤ) := by norm_num1
 example : ¬ (7-2)/(2*3) ≥ (1:ℝ) + 2/(3^2) := by norm_num1
 ```
