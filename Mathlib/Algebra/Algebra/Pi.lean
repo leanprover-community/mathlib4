@@ -136,6 +136,18 @@ protected def compLeft (f : A →ₐ[R] B) (ι : Type*) : (ι → A) →ₐ[R] �
       ext
       exact f.commutes' c }
 
+variable (R) in
+/-- Reindex a family of algebras. -/
+@[simps!]
+protected def compRight {ι σ : Type*} (S : ι → Type*) [∀ i, Semiring (S i)] [∀ i, Algebra R (S i)]
+    (f : σ → ι) : (Π i, S i) →ₐ[R] Π i, S (f i) :=
+  AlgHom.pi fun x ↦ Pi.evalAlgHom R _ (f x)
+
+lemma compRight_apply_eq {ι σ : Type*} (S : ι → Type*) [∀ i, Semiring (S i)]
+    [∀ i, Algebra R (S i)] (f : σ → ι) (x : Π i, S i) :
+    AlgHom.compRight R S f x = fun i ↦ x (f i) :=
+  rfl
+
 end AlgHom
 
 namespace AlgEquiv
