@@ -78,7 +78,7 @@ theorem covered_le_p (A : Finset ℕ) (p : ℕ) (hp : 0 < p) : covered A p ≤ p
         Finset.card_le_card hsub
     _ = p := Finset.card_range p
 
-/-! ### Vanishing: the elementary obstructions -/
+/-! ## Vanishing: the elementary obstructions -/
 
 /-- If `A` covers all residue classes mod the prime `p`, the local factor at
 `p` vanishes. This is the machine-level form of "one of the tuple entries is
@@ -97,7 +97,7 @@ theorem series_eq_zero {B : ℕ} {A : Finset ℕ} {p : ℕ} (hp : p.Prime)
   refine Finset.prod_eq_zero (Nat.mem_primesLE.mpr ⟨hpB, hp⟩) ?_
   exact localFactor_eq_zero hp hcover
 
-/-! ### Positivity: admissibility -/
+/-! ## Positivity: admissibility -/
 
 /-- Local positivity: at a prime `p`, the local factor is positive whenever
 `A` misses at least one residue class mod `p`. -/
@@ -150,7 +150,7 @@ theorem series_pos {B : ℕ} {A : Finset ℕ}
   have hmem := Nat.mem_primesLE.mp hp
   exact localFactor_pos hmem.2 (hadm p hmem.1 hmem.2)
 
-/-! ### Normalization -/
+/-! ## Normalization -/
 
 /-- The singleton local factor is exactly `1`: every correction cancels when
 there is nothing to correct. -/
@@ -172,7 +172,7 @@ theorem series_singleton (B : ℕ) : series B {0} = 1 := by
   refine Finset.prod_eq_one fun p hp => ?_
   exact localFactor_singleton (Nat.prime_of_mem_primesLE hp)
 
-/-! ### Worked examples -/
+/-! ## Worked examples -/
 
 /-- The mod-3 exclusion: offsets `{0, 4, 8}` cover all three residue classes
 mod 3 (among `p, p+4, p+8` one is always divisible by 3), so the local
