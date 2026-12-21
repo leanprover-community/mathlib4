@@ -5,16 +5,12 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
 import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 import Mathlib.Tactic.FieldSimp
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Quadratic algebras: involution, norm, trace, change of generator, etc.

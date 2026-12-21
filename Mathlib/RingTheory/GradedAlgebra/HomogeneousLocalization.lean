@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogeneous Localization
 

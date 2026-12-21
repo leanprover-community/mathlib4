@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vertex operators
 
