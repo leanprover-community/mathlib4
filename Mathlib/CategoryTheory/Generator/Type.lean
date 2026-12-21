@@ -11,7 +11,6 @@ public import Mathlib.CategoryTheory.Generator.Basic
 # Generator of Type
 
 In this file, we show that `PUnit` is a separator of the category `Type u`.
-
 -/
 
 public section
@@ -23,7 +22,7 @@ namespace CategoryTheory
 lemma Types.isSeparator_punit : IsSeparator (PUnit.{u + 1}) := by
   intro X Y f g h
   ext x
-  exact ConcreteCategory.congr_hom (h PUnit (by simp) (TypeCat.ofHom (fun _ ↦ x)))
+  exact ConcreteCategory.congr_hom (h PUnit (by simp) (↾fun _ ↦ x))
     .unit
 
 end CategoryTheory

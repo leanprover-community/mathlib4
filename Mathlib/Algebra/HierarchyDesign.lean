@@ -5,8 +5,9 @@ Authors: Kim Morrison, Eric Wieser
 -/
 module
 
-public import Mathlib.Init
-public import Batteries.Util.LibraryNote
+public import Mathlib.Tactic.Ext
+
+import Mathlib.Init
 
 /-!
 # Documentation of the algebraic hierarchy
@@ -15,12 +16,13 @@ A library note giving advice on modifying the algebraic hierarchy.
 (It is not intended as a "tour".) This is ported directly from the Lean3 version, so may
 refer to files/types that currently only exist in mathlib3.
 
-TODO: Add sections about interactions with topological typeclasses, and order typeclasses.
+## TODO
 
+Add sections about algebra-order and algebra-topology mixins and interactions with
+normed typeclasses.
 -/
 
 @[expose] public section
-
 
 library_note «the algebraic hierarchy» /-- # The algebraic hierarchy
 
@@ -34,8 +36,8 @@ In mathlib, we try to avoid this by only introducing new algebraic typeclasses e
 1. when there is "real mathematics" to be done with them, or
 2. when there is a meaningful gain in simplicity by factoring out a common substructure.
 
-(As examples, at this point we don't have `Loop`, or `UnitalMagma`,
-but we do have `LieSubmodule` and `TopologicalField`!
+(As examples, at this point we don't have `Loop`, or `Quasigroup`,
+but we do have `LieSubmodule`, `NormedField` and `IsTopologicalDivisionRing`!
 We also have `GroupWithZero`, as an exemplar of point 2.)
 
 Generally in mathlib we use the extension mechanism (so `CommRing` extends `Ring`)
@@ -43,7 +45,7 @@ rather than mixins (e.g. with separate `Ring` and `CommMul` classes),
 in part because of the potential blow-up in term sizes described at
 https://www.ralfj.de/blog/2019/05/15/typeclasses-exponential-blowup.html
 However there is tension here, as it results in considerable duplication in the API,
-particularly in the interaction with order structures.
+particularly in the interaction with normed structures.
 
 This library note is not intended as a design document
 justifying and explaining the history of mathlib's algebraic hierarchy!
@@ -65,30 +67,30 @@ when applicable:
 
 * Instances transferred elementwise to products, like `Prod.Monoid`.
   See `Mathlib/Algebra/Group/Prod.lean` for more examples.
-  ```
+  ```code lean
   instance Prod.Z [Z M] [Z N] : Z (M × N) := ...
   ```
 * Instances transferred elementwise to pi types, like `Pi.Monoid`.
   See `Mathlib/Algebra/Group/Pi/Basic.lean` for more examples.
-  ```
+  ```code lean
   instance Pi.Z [∀ i, Z <| f i] : Z (Π i : I, f i) := ...
   ```
 * Instances transferred to `MulOpposite M`, like `MulOpposite.Monoid`.
   See `Mathlib/Algebra/Opposites.lean` for more examples.
-  ```
+  ```code lean
   instance MulOpposite.Z [Z M] : Z (MulOpposite M) := ...
   ```
 * Instances transferred to `ULift M`, like `ULift.Monoid`.
   See `Mathlib/Algebra/Group/ULift.lean` for more examples.
-  ```
+  ```code lean
   instance ULift.Z [Z M] : Z (ULift M) := ...
   ```
 * Definitions for transferring the proof fields of instances along
   injective or surjective functions that agree on the data fields,
   like `Function.Injective.monoid` and `Function.Surjective.monoid`.
-  We make these definitions `abbrev`, see note [reducible non-instances].
+  We make these definitions `abbrev`, see note "reducible non-instances" below.
   See `Mathlib/Algebra/Group/InjSurj.lean` for more examples.
-  ```
+  ```code lean
   abbrev Function.Injective.Z [Z M₂] (f : M₁ → M₂) (hf : f.Injective)
     (one : f 1 = 1) (mul : ∀ x y, f (x * y) = f x * f y) : Z M₁ := ...
 
@@ -97,18 +99,18 @@ when applicable:
   ```
 * Instances transferred elementwise to `Finsupp`s, like `Finsupp.semigroup`.
   See `Mathlib/Data/Finsupp/Pointwise.lean` for more examples.
-  ```
+  ```code lean
   instance Finsupp.Z [Z β] : Z (α →₀ β) := ...
   ```
 * Instances transferred elementwise to `Set`s, like `Set.monoid`.
   See `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` for more examples.
-  ```
+  ```code lean
   instance Set.Z [Z α] : Z (Set α) := ...
   ```
 * Definitions for transferring the entire structure across an equivalence, like `Equiv.monoid`.
   See `Mathlib/Algebra/Group/TransferInstance.lean` for more examples. See also the `transport`
   tactic.
-  ```
+  ```code lean
   def Equiv.Z (e : α ≃ β) [Z β] : Z α := ...
   /-- When there is a new notion of `Z`-equiv: -/
   def Equiv.ZEquiv (e : α ≃ β) [Z β] : by { letI := Equiv.Z e, exact α ≃Z β } := ...
@@ -130,7 +132,7 @@ When `Z` adds only new proof fields to an existing structure `Y`,
 you should provide instances transferring
 `Z α` to `Z (SubY α)`, like `Submonoid.toCommMonoid`.
 Typically this is done using the `Function.Injective.Z` definition mentioned above.
-```
+```code lean
 instance SubY.toZ [Z α] : Z (SubY α) :=
   coe_injective.Z coe ...
 ```
@@ -147,6 +149,7 @@ so for example we have `AddCommGrpCat` as a bundled `AddCommGroup`, and `TopComm
 (which bundles together `CommRing`, `TopologicalSpace`, and `IsTopologicalRing`).
 
 These bundled versions have many appealing features:
+
 * a uniform notation for morphisms `X ⟶ Y`
 * a uniform notation (and definition) for isomorphisms `X ≅ Y`
 * a uniform API for subobjects, via the partial order `Subobject X`
@@ -194,7 +197,7 @@ Some definitions that define objects of a class cannot be instances, because the
 explicit argument that does not occur in the conclusion. An example is `Preorder.lift` that has a
 function `f : α → β` as an explicit argument to lift a preorder on `β` to a preorder on `α`.
 
-If these definitions are used to define instances of this class *and* this class is an argument to
+If these definitions are used to define instances of this class _and_ this class is an argument to
 some other type-class so that type-class inference will have to unfold these instances to check
 for definitional equality, then these definitions should be marked `@[reducible]`.
 
@@ -232,7 +235,7 @@ Certain instances always apply during type-class resolution. For example, the in
 resolution problems of the form `AddGroup _`, and type-class inference will then do an
 exhaustive search to find a commutative group. These instances take a long time to fail.
 Other instances will only apply if the goal has a certain shape. For example
-`Int.instAddGroupInt : AddGroup ℤ` or
+`Int.instAddGroup : AddGroup ℤ` or
 `Prod.instAddGroup {α β} [AddGroup α] [AddGroup β] : AddGroup (α × β)`. Usually these instances
 will fail quickly, and when they apply, they are almost always the desired instance.
 For this reason, we want the instances of the second type (that only apply in specific cases) to
@@ -243,10 +246,23 @@ Therefore, if we create an instance that always applies, we set the priority of 
 100 (or something similar, which is below the default value of 1000).
 -/
 
+library_note «higher instance priority» /--
+Certain instances only apply if the goal has a certain shape. For example
+`Semiring.toModule [Semiring R] : Module R R` or `Int.instAddGroup : AddGroup ℤ`.
+Usually these instances will fail quickly, and when they apply, they are almost always
+the desired instance. For performance reasons it is sometimes useful to increase the
+priority of these instances, especially if they are defined very early on in mathlib
+(which would mean that they would be tried very late if they had the default priority).
+
+Therefore, if we create an instance that only applies in specific circumstances, and that
+is essentially always the right answer when it does apply, we may want to set the
+priority of these instances to 1100 (or something similar, which is above the default
+value of 1000).
+-/
 library_note «instance argument order» /--
 When type class inference applies an instance, it attempts to solve the sub-goals from left to
 right (it used to be from right to left in lean 3). For example in
-```
+```code lean
 instance {p : α → Sort*} [∀ x, IsEmpty (p x)] [Nonempty α] : IsEmpty (∀ x, p x)
 ```
 we make sure to write `[∀ x, IsEmpty (p x)]` on the left of `[Nonempty α]` to avoid an expensive
@@ -256,7 +272,7 @@ This helps to speed up failing type class searches, for example those triggered 
 
 In some situations, we can't reorder type class assumptions because one depends on the other,
 for example in
-```
+```code lean
 instance {G : Type*} [Group G] [IsKleinFour G] : IsAddKleinFour (Additive G)
 ```
 where the `Group G` instance appears in `IsKleinFour G`. Future work may be done to improve the
@@ -270,7 +286,7 @@ etc.
 
 It is often the case that one may desire to work with a commutative subobject inside an
 ambient noncommutative type. In cases like `Subgroup.center` or `Subring.center`, the subobject is
-*always* commutative, and in these cases one should simply imbue those subobjects (coerced to
+_always_ commutative, and in these cases one should simply imbue those subobjects (coerced to
 `Type`) with the appropriate `Comm*` instance. However, in other cases, the commutativity of the
 subobject may be conditional on commutativity of some other object. For example,
 `Subgroup.closure s` is not always commutative, but it is when `s` is a commutative subset.
@@ -279,19 +295,19 @@ commutative.
 
 For such scenarios, users should prefer to use the unbundled `IsMulCommutative` typeclass, and to
 provide theorems such as:
-```
+```code lean
 theorem isMulCommutative_closure {G : Type*} [Group G] {k : Set G}
-    (hcomm : ∀ x ∈ k, ∀ y ∈ k, x * y = y * x) :
+    (hcomm : k.Pairwise Commute) :
     IsMulCommutative (closure k)
 ```
-or even *instances* such as
-```
+or even _instances_ such as
+```code lean
 instance Subgroup.instIsMulCommutative_closure {S G : Type*} [Group G] [SetLike S G]
     [MulMemClass S G] (s : S) [IsMulCommutative s] :
     IsMulCommutative (closure (s : Set G))
 ```
 and
-```
+```code lean
 instance Subgroup.isMulCommutative_topologicalClosure [T2Space G] (s : Subgroup G)
     [IsMulCommutative s] : IsMulCommutative s.topologicalClosure
 ```
@@ -303,7 +319,7 @@ In practice, we wish to be able to use the library of theorems about (bundled) c
 subobjects as well, and so we also provide instances which take as input the unbundled
 `Group G` and `IsMulCommutative G` and produce the bundled `CommGroup G`. However, to avoid
 deleterious effects to type class synthesis for bundled commutativity (by forcing Lean to search
-the entirery of both the bundled and unbundled hierarchies), these instances are only
+the entirety of both the bundled and unbundled hierarchies), these instances are only
 available inside the `IsMulCommutative` scope and are simultaneously given the very low priority
 `50`.
 -/

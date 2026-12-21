@@ -6,8 +6,8 @@ Authors: Kim Morrison, Johannes Hölzl, Reid Barton, Sean Leather, Yury Kudryash
 -/
 module
 
-public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Types.Basic
+
 /-!
 # Forgetful functors
 
@@ -18,13 +18,13 @@ A concrete category is a category `C` where the objects and morphisms correspond
 Each concrete category `C` comes with a canonical faithful functor `forget C : C ⥤ Type*`.
 We impose no restrictions on the category `C`, so `Type` has the identity forgetful functor.
 
-We say that a concrete category `C` admits a *forgetful functor* to a concrete category `D`, if it
+We say that a concrete category `C` admits a _forgetful functor_ to a concrete category `D`, if it
 has a functor `forget₂ C D : C ⥤ D` such that `(forget₂ C D) ⋙ (forget D) = forget C`, see
 `class HasForget₂`.  Due to `Faithful.div_comp`, it suffices to verify that `forget₂.obj` and
 `forget₂.map` agree with the equality above; then `forget₂` will satisfy the functor laws
 automatically, see `HasForget₂.mk'`.
 
-We say that a concrete category `C` admits a *forgetful functor* to a concrete category `D`, if it
+We say that a concrete category `C` admits a _forgetful functor_ to a concrete category `D`, if it
 has a functor `forget₂ C D : C ⥤ D` such that `(forget₂ C D) ⋙ (forget D) = forget C`, see
 `class HasForget₂`.  Due to `Faithful.div_comp`, it suffices to verify that `forget₂.obj` and
 `forget₂.map` agree with the equality above; then `forget₂` will satisfy the functor laws
@@ -32,7 +32,7 @@ automatically, see `HasForget₂.mk'`.
 
 ## References
 
-See [Ahrens and Lumsdaine, *Displayed Categories*][ahrens2017] for
+See {cite "ahrens2017"}[Ahrens and Lumsdaine, _Displayed Categories_] for
 related work.
 -/
 
@@ -48,20 +48,17 @@ variable (C : Type*) [Category* C] {FC : outParam <| C → C → Type*} {CC : ou
 /-- The forgetful functor from a concrete category to the category of types. -/
 abbrev forget : C ⥤ Type w where
   obj X := ToType X
-  map f := TypeCat.ofHom f
+  map f := ↾f
 
 instance : (forget C).Faithful where
-  map_injective h := ConcreteCategory.hom_ext _ _ fun x ↦ ConcreteCategory.congr_hom h x
+  map_injective h := ConcreteCategory.hom_ext _ _ fun x ↦ congr($h x)
 
 variable {C}
 
 @[simp]
 lemma ConcreteCategory.forget_map_eq_ofHom {X Y : C} (f : X ⟶ Y) :
-    (forget C).map f = TypeCat.ofHom f :=
+    (forget C).map f = ↾f :=
   rfl
-
-@[deprecated (since := "2026-04-11")] alias ConcreteCategory.forget_map_eq_coe :=
-  ConcreteCategory.forget_map_eq_ofHom
 
 theorem forget_obj (X : C) : (forget C).obj X = ToType X := rfl
 
@@ -69,7 +66,7 @@ theorem forget_obj (X : C) : (forget C).obj X = ToType X := rfl
 when `h : f = g` is an equality between morphisms in a concrete category.
 -/
 protected theorem congr_fun {X Y : C} {f g : X ⟶ Y} (h : f = g) (x : ToType X) : f x = g x :=
-  congrFun (congrArg (fun k : X ⟶ Y => (k : ToType X → ToType Y)) h) x
+  congr($h x)
 
 /-- Analogue of `congr_arg f h`,
 when `h : x = x'` is an equality between elements of objects in a concrete category.
@@ -116,20 +113,16 @@ instance ObjectProperty.FullSubcategory.hasForget₂ (P : ObjectProperty C) :
   forget₂ := P.ι
   forget_comp := rfl
 
-@[deprecated (since := "2026-04-18")] alias FullSubcategory.hasForget₂ :=
-  ObjectProperty.FullSubcategory.hasForget₂
-
 /-- In order to construct a “partially forgetting” functor, we do not need to verify functor laws;
 it suffices to ensure that compositions agree with `forget₂ C D ⋙ forget D = forget C`.
 -/
-@[implicit_reducible]
+@[instance_reducible]
 def HasForget₂.mk' (obj : C → D) (h_obj : ∀ X, (forget D).obj (obj X) = (forget C).obj X)
     (map : ∀ {X Y}, (X ⟶ Y) → (obj X ⟶ obj Y))
     (h_map : ∀ {X Y} {f : X ⟶ Y}, (forget D).map (map f) ≍ (forget C).map f) :
     HasForget₂ C D where
   forget₂ := Functor.Faithful.div _ _ _ @h_obj _ @h_map
   forget_comp := by apply Functor.Faithful.div_comp
-
 
 variable (C D) in
 /-- Composition of `HasForget₂` instances. -/
@@ -150,7 +143,7 @@ lemma ConcreteCategory.forget₂_comp_apply [HasForget₂ C D] {X Y Z : C}
   rw [Functor.map_comp, CategoryTheory.comp_apply]
 
 instance hom_isIso {X Y : C} (f : X ⟶ Y) [IsIso f] :
-    IsIso (C := Type _) (TypeCat.ofHom (ConcreteCategory.hom f)) :=
+    IsIso (C := Type _) (↾(ConcreteCategory.hom f)) :=
   ((forget C).mapIso (asIso f)).isIso_hom
 
 end CategoryTheory

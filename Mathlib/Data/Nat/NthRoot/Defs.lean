@@ -5,7 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Init
+import Mathlib.Init
 
 /-!
 # Definition of `Nat.nthRoot`
@@ -18,7 +18,7 @@ The function is defined in terms of natural numbers with no dependencies outside
 
 /-- `Nat.nthRoot n a = ⌊(a : ℝ) ^ (1 / n : ℝ)⌋₊` defined in terms of natural numbers.
 
-We use Newton's method to find a root of $x^n = a$,
+We use Newton's method to find a root of $`x^n = a`,
 so it converges superexponentially fast. -/
 def Nat.nthRoot : Nat → Nat → Nat
   | 0, _ => 1

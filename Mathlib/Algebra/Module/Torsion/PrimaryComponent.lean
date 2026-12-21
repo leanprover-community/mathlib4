@@ -5,8 +5,6 @@ Authors: Xavier Généreux, María Inés de Frutos Fernández
 -/
 module
 
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!
@@ -14,15 +12,14 @@ public import Mathlib.RingTheory.DedekindDomain.Factorization
 
 Let `A` be a commutative ring and `I`, an ideal of `A`.
 Given an `A`-Module `M` it's `I`-primary component is defined as
-  $$M(I) := \bigcup_{i : \mathbb{N}} \text{torsionBySet A  M }  I ^ i.$$
+  $$`M(I) := \bigcup_{i : \mathbb{N}} \text{torsionBySet A  M }  I ^ i.`
 
 For `P : HeightOneSpectrum A`, the main result of this file is that
-  $$M \cong \bigoplus_{P} M(P).$$
+  $$`M \cong \bigoplus_{P} M(P).`
 
 ## Main definitions
 
 * `Ideal.primaryComponent` : The `I`-primary component of an `A`-module `M`.
-
 -/
 
 @[expose] public section
@@ -72,6 +69,7 @@ theorem primaryComponent_map_mem (φ : M₁ →ₗ[A] M₂) (c : primaryComponen
 
 /-- Given an A-linear map between M₁ and M₂, `primaryComponent.map` is the
 restriction to the I-primaryComponent components of M₁ and M₂. -/
+@[simps!]
 def primaryComponent.map (φ : M₁ →ₗ[A] M₂) : primaryComponent M₁ I →ₗ[A] primaryComponent M₂ I :=
   (φ.domRestrict (primaryComponent M₁ I)).codRestrict (primaryComponent M₂ I) (fun c ↦
     by simpa only [LinearMap.domRestrict_apply] using primaryComponent_map_mem I φ c)
@@ -111,7 +109,7 @@ theorem primaryComponent_sup (N₁ N₂ : Submodule A M) (hD : Disjoint N₁ N�
     (primaryComponent ↥(N₁ ⊔ N₂) I).map (N₁ ⊔ N₂).subtype =
     (primaryComponent N₁ I).map N₁.subtype ⊔ (primaryComponent N₂ I).map N₂.subtype := by
   ext x
-  simp_all only [mem_map, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
+  simp only [mem_map, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
     Subtype.forall, subtype_apply, Subtype.exists, SetLike.mk_smul_mk, mk_eq_zero, exists_and_left,
     exists_prop, exists_eq_right_right, Submodule.mem_sup]
   constructor
@@ -146,7 +144,7 @@ theorem iSup_primaryComponent_eq_top (h : IsTorsion A M) :
   have ha0 : span {a} ≠ ⊥ := by simpa using nonZeroDivisors.ne_zero ha
   rw [← iInf_maxPowDividing_eq ha0] at hmem
   let : Fintype (mulSupport fun v : HeightOneSpectrum A => v.maxPowDividing (span {a})) :=
-    Finite.fintype (hasFiniteMulSupport ha0)
+    Finite.fintype (hasFiniteMulSupport (span {a}))
   let S := (mulSupport fun v : HeightOneSpectrum A => v.maxPowDividing (span {a})).toFinset
   have : (⨅ i : HeightOneSpectrum A, i.maxPowDividing (span {a})) =
       (⨅ i ∈ S, i.maxPowDividing (span {a})) := by
@@ -161,13 +159,13 @@ theorem iSup_primaryComponent_eq_top (h : IsTorsion A M) :
     fun r hr s hs hrs ↦ (isCoprime_pow_of_ne _ _ hrs _ _).sup_eq
   rw [this, ← iSup_torsionBySet_ideal_eq_torsionBySet_iInf hPairwise] at hmem
   revert x
-  rw [← SetLike.le_def]
+  rw [← le_iff_mem_imp_mem]
   refine iSup_mono (fun P x hxmem ↦ ?_)
   by_cases hPS : P ∈ S
   · simp_all only [mem_nonZeroDivisors_iff_ne_zero, ne_eq, mem_toFinset, mem_mulSupport,
       one_eq_top, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
       Subtype.forall, iSup_pos, S]
-    exact ⟨(Associates.mk P.asIdeal).count (Associates.mk (span {a})).factors, fun _ b ↦ hxmem _ b⟩
+    exact ⟨multiplicity P.asIdeal (span {a}), fun _ b ↦ hxmem _ b⟩
   · simp_all
 
 variable (A M) in
@@ -185,6 +183,30 @@ theorem iSupIndep_primaryComponent :
   rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero] at hSupIndep
   apply hSupIndep _ _ ?_ hsum
   exact fun P hP ↦ torsionBySet_le_torsionBySet_pow _ _ (Finset.le_sup hP) _ (hmem P hP)
+
+theorem primaryComponent.map_surjective {M₁ M₂ : Type*}
+    [AddCommGroup M₁] [AddCommGroup M₂] [Module A M₁] [Module A M₂] (hM₁ : IsTorsion A M₁)
+    (P : HeightOneSpectrum A) (φ : M₁ →ₗ[A] M₂) (hf : Surjective φ) :
+    Surjective (primaryComponent.map P.asIdeal φ) := by
+  classical
+  rintro ⟨y, hy⟩
+  obtain ⟨b, rfl⟩ : ∃ a, φ a = y := hf y
+  obtain ⟨f, hf⟩ : ∃ f : Π₀ i : HeightOneSpectrum A, primaryComponent M₁ i.asIdeal,
+      (DFinsupp.lsum ℕ fun i : HeightOneSpectrum A ↦
+      (primaryComponent M₁ i.asIdeal).subtype) f = b := by
+    simp only [← mem_iSup_iff_exists_dfinsupp, iSup_primaryComponent_eq_top hM₁, mem_top]
+  refine ⟨f P, Subtype.ext ?_⟩
+  simp only [map_apply_coe]
+  rw [eq_comm, ← sub_eq_zero]
+  refine (Submodule.disjoint_def.mp (iSupIndep_primaryComponent A M₂ P)) _ ?_ ?_
+  · exact Submodule.sub_mem _ hy (primaryComponent_map_mem _ _ _)
+  · have hdiff : φ b - φ ↑(f P) = ∑ Q ∈ f.support \ {P}, φ ↑(f Q) := by
+      rw [sub_eq_iff_eq_add',
+        ← Finset.sum_eq_add_sum_sdiff_singleton P (fun P ↦ φ (f P)) (by aesop)]
+      simpa [DFinsupp.sumAddHom_apply, DFinsupp.sum] using congr(φ $hf).symm
+    rw [hdiff]
+    exact Submodule.sum_mem _ fun Q hQ ↦ Submodule.mem_iSup_of_mem Q <|
+        Submodule.mem_iSup_of_mem (by grind) (primaryComponent_map_mem _ _ _)
 
 end IsDedekindDomain
 

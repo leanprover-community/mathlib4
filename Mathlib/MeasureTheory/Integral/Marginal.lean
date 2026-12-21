@@ -26,11 +26,11 @@ space (e.g. `((ι ⊕ ι') → ℝ) ≃ (ι → ℝ) × (ι' → ℝ)`).
   over all variables in `s`. It returns a function that still takes the same variables as `f`,
   but is constant in the variables in `s`. Mathematically, if `s = {i₁, ..., iₖ}`,
   then `lmarginal μ s f` is the expression
-  $$
+  $$`
   \vec{x}\mapsto \int\!\!\cdots\!\!\int f(\vec{x}[\vec{y}])dy_{i_1}\cdots dy_{i_k}.
-  $$
-  where $\vec{x}[\vec{y}]$ is the vector $\vec{x}$ with $x_{i_j}$ replaced by $y_{i_j}$ for all
-  $1 \le j \le k$.
+`
+  where $`\vec{x}[\vec{y}]` is the vector $`\vec{x}` with $`x_{i_j}` replaced by $`y_{i_j}` for all
+  $`1 \le j \le k`.
   If `f` is the distribution of a random variable, this is the marginal distribution of all
   variables not in `s` (but not the most general notion, since we only consider product measures
   here).
@@ -52,14 +52,12 @@ since there is no well-behaved measure on the domain of `f`.
 ## TODO
 
 * Define the marginal function for functions taking values in a Banach space.
-
 -/
 
 @[expose] public section
 
-
 open scoped ENNReal
-open Set Function Equiv Finset
+open Function Equiv Finset
 
 noncomputable section
 
@@ -83,19 +81,14 @@ def lmarginal (μ : ∀ i, Measure (X i)) (s : Finset δ) (f : (∀ i, X i) → 
 @[inherit_doc]
 notation "∫⋯∫⁻_" s ", " f " ∂" μ:70 => lmarginal μ s f
 
-@[inherit_doc]
-notation "∫⋯∫⁻_" s ", " f => lmarginal (fun _ ↦ volume) s f
+@[inherit_doc lmarginal]
+notation3 "∫⋯∫⁻_" s ", " f => lmarginal (fun _ ↦ volume) s f
 
 variable (μ)
 
 theorem _root_.Measurable.lmarginal [∀ i, SigmaFinite (μ i)] (hf : Measurable f) :
-    Measurable (∫⋯∫⁻_s, f ∂μ) := by
-  refine Measurable.lintegral_prod_right ?_
-  refine hf.comp ?_
-  rw [measurable_pi_iff]; intro i
-  by_cases hi : i ∈ s
-  · simpa [hi, updateFinset] using measurable_pi_iff.1 measurable_snd _
-  · simpa [hi, updateFinset] using measurable_pi_iff.1 measurable_fst _
+    Measurable (∫⋯∫⁻_s, f ∂μ) :=
+  Measurable.lintegral_prod_right (hf.comp measurable_updateFinset')
 
 @[simp] theorem lmarginal_empty (f : (∀ i, X i) → ℝ≥0∞) : ∫⋯∫⁻_∅, f ∂μ = f := by
   ext1 x

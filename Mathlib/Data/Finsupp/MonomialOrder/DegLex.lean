@@ -9,20 +9,19 @@ public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Data.Finsupp.Weight
 
-/-! Homogeneous lexicographic monomial ordering
+/-! # Homogeneous lexicographic monomial ordering
 
 * `MonomialOrder.degLex`: a variant of the lexicographic ordering that first compares degrees.
-For this, `σ` needs to be embedded with an ordering relation which satisfies `WellFoundedGT σ`.
-(This last property is automatic when `σ` is finite).
+  For this, `σ` needs to be embedded with an ordering relation which satisfies `WellFoundedGT σ`.
+  (This last property is automatic when `σ` is finite).
 
 The type synonym is `DegLex (σ →₀ ℕ)` and the two lemmas `MonomialOrder.degLex_le_iff`
 and `MonomialOrder.degLex_lt_iff` rewrite the ordering as comparisons in the type `Lex (σ →₀ ℕ)`.
 
 ## References
 
-* [Cox, Little and O'Shea, *Ideals, varieties, and algorithms*][coxlittleoshea1997]
-* [Becker and Weispfenning, *Gröbner bases*][Becker-Weispfenning1993]
-
+* {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
 -/
 
 @[expose] public section
@@ -183,9 +182,8 @@ noncomputable instance orderBot : OrderBot (DegLex (α →₀ ℕ)) where
       exact bot_le
     · simp [h]
 
-instance wellFoundedLT [WellFoundedGT α] :
-    WellFoundedLT (DegLex (α →₀ ℕ)) :=
-  ⟨wellFounded wellFounded_gt wellFounded_lt fun n ↦ (zero_le n).not_gt⟩
+instance wellFoundedLT [WellFoundedGT α] : WellFoundedLT (DegLex (α →₀ ℕ)) :=
+  wellFounded wellFounded_gt wellFounded_lt fun n ↦ n.not_lt_zero
 
 end DegLex
 
@@ -237,7 +235,7 @@ example : single (1 : Fin 2) 1 ≺[degLex] single 0 1 := by
   rw [degLex_lt_iff, single_lt_iff]
   exact Nat.one_pos
 
-/-- for the deg-lexicographic ordering, X 0 * X 1 < X 0  ^ 2 -/
+/-- for the deg-lexicographic ordering, `X 0 * X 1 < X 0  ^ 2` -/
 example : (single 0 1 + single 1 1) ≺[degLex] single (0 : Fin 2) 2 := by
   rw [degLex_lt_iff, lt_iff, ofDegLex_toDegLex]
   simp only [Fin.isValue, map_add, degree_single, Nat.reduceAdd, ofDegLex_toDegLex,

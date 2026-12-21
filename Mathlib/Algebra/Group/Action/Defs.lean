@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Opposites
-public import Mathlib.Tactic.Spread
 public import Mathlib.Logic.Function.Iterate
+
+import Mathlib.Tactic.Spread
 
 /-!
 # Definitions of group actions
@@ -32,10 +33,10 @@ Also provided are typeclasses regarding the interaction of different group actio
 
 ## Notation
 
-- `a • b` is used as notation for `SMul.smul a b`.
-- `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
+* `a • b` is used as notation for `SMul.smul a b`.
+* `a +ᵥ b` is used as notation for `VAdd.vadd a b`.
 
-## Implementation details
+## Implementation notes
 
 This file should avoid depending on other parts of `GroupTheory`, to avoid import cycles.
 More sophisticated lemmas belong in `GroupTheory.GroupAction`.
@@ -53,12 +54,10 @@ open Function (Injective Surjective)
 
 variable {M N G H α β γ δ : Type*}
 
-attribute [to_additive Add.toVAdd /-- See also `AddMonoid.toAddAction` -/] instSMulOfMul
-
--- see Note [lower instance priority]
-/-- See also `Monoid.toMulAction` and `MulZeroClass.toSMulWithZero`. -/
-@[deprecated instSMulOfMul (since := "2025-10-18"), implicit_reducible]
-def Mul.toSMul (α : Type*) [Mul α] : SMul α α := ⟨(· * ·)⟩
+-- `instSMulOfMul` carries priority 1100 in core, and `to_additive` copies that priority
+-- over to `instVAddOfAdd`.
+/- See also `Monoid.toMulAction` and `MulZeroClass.toSMulWithZero`. -/
+attribute [to_additive /-- See also `AddMonoid.toAddAction` -/] instSMulOfMul
 
 /-- Like `Mul.toSMul`, but multiplies on the right.
 
@@ -78,7 +77,8 @@ lemma op_smul_eq_mul {α : Type*} [Mul α] (a b : α) : MulOpposite.op a • b =
 @[to_additive (attr := simp)]
 lemma MulOpposite.smul_eq_mul_unop [Mul α] (a : αᵐᵒᵖ) (b : α) : a • b = b * a.unop := rfl
 
-/-- Type class for actions by additive semigroups, with notation `g +ᵥ p`.
+/--
+Type class for actions by additive semigroups, with notation `g +ᵥ p`.
 
 The `AddSemigroupAction G P` typeclass says that the additive semigroup `G` acts additively on a
 type `P`.  More precisely this means that the action satisfies the axiom
@@ -86,19 +86,22 @@ type `P`.  More precisely this means that the action satisfies the axiom
 `G` acts on `P`.
 
 For example, if `A` is an additive semigroup and `X` is a type, if a mathematician says
-say "let `A` act on the set `X`" they will usually mean `[AddSemigroupAction A X]`. -/
+say "let `A` act on the set `X`" they will usually mean `[AddSemigroupAction A X]`.
+-/
 class AddSemigroupAction (G P : Type*) [AddSemigroup G] extends VAdd G P where
   /-- Associativity of `+ᵥ` and `+` -/
   add_vadd : ∀ (g₁ g₂ : G) (p : P), (g₁ + g₂) +ᵥ p = g₁ +ᵥ g₂ +ᵥ p
 
-/-- Type class for actions by semigroups, with notation `g • p`.
+/--
+Type class for actions by semigroups, with notation `g • p`.
 
 The `SemigroupAction G P` typeclass says that the semigroup `G` acts multiplicatively on a type `P`.
 More precisely this means that the action satisfies the axiom `(g₁ * g₂) • p = g₁ • (g₂ • p)`.
 A mathematician might simply say that the semigroup `G` acts on `P`.
 
 For example, if `G` is a semigroup and `X` is a type, if a mathematician says
-say "let `G` act on the set `X`" they will probably mean  `[SemigroupAction G X]`. -/
+say "let `G` act on the set `X`" they will probably mean  `[SemigroupAction G X]`.
+-/
 @[to_additive (attr := ext)]
 class SemigroupAction (α β : Type*) [Semigroup α] extends SMul α β where
   /-- Associativity of `•` and `*` -/
@@ -128,9 +131,9 @@ More precisely this means that the action satisfies the two axioms `1 • p = p`
 acts on `P`.
 
 For example, if `G` is a group and `X` is a type, if a mathematician says
-say "let `G` act on the set `X`" they will probably mean  `[AddAction G X]`.
+say "let `G` act on the set `X`" they will probably mean `[MulAction G X]`.
 -/
-@[to_additive (attr := ext)]
+@[to_additive (attr := ext, wikidata Q288465)]
 class MulAction (α : Type*) (β : Type*) [Monoid α] extends SemigroupAction α β where
   /-- One is the neutral element for `•` -/
   protected one_smul : ∀ b : β, (1 : α) • b = b
@@ -172,13 +175,11 @@ An example of where this is used is `LinearMap.prod_equiv`.
 
 /-- Commutativity of actions is a symmetric relation. This lemma can't be an instance because this
 would cause a loop in the instance search graph. -/
-@[to_additive]
+@[to_additive
+/-- Commutativity of additive actions is a symmetric relation. This lemma can't be an instance
+because this would cause a loop in the instance search graph. -/]
 lemma SMulCommClass.symm (M N α : Type*) [SMul M α] [SMul N α] [SMulCommClass M N α] :
     SMulCommClass N M α where smul_comm a' a b := (smul_comm a a' b).symm
-
-/-- Commutativity of additive actions is a symmetric relation. This lemma can't be an instance
-because this would cause a loop in the instance search graph. -/
-add_decl_doc VAddCommClass.symm
 
 @[to_additive]
 lemma Function.Injective.smulCommClass [SMul M α] [SMul N α] [SMul M β] [SMul N β]
@@ -217,14 +218,16 @@ lemma smul_assoc {M N} [SMul M N] [SMul N α] [SMul M α] [IsScalarTower M N α]
 @[to_additive]
 instance Semigroup.isScalarTower [Semigroup α] : IsScalarTower α α α := ⟨mul_assoc⟩
 
-/-- An instance of `SMulDistribClass G R S` states that the multiplicative
+/--
+An instance of `SMulDistribClass G R S` states that the multiplicative
 action of `G` on `S` is determined by the multiplicative actions of `G` on `R`
 and `R` on `S`.
 
 This is similar to `IsScalarTower` except that the action of `G` distributes
 over the action of `R` on `S`.
 
-E.g. if `M/L/K` is a tower of galois extensions then `SMulDistribClass Gal(M/K) L M`. -/
+E.g. if `M/L/K` is a tower of galois extensions then `SMulDistribClass Gal(M/K) L M`.
+-/
 class SMulDistribClass (G R S : Type*) [SMul G R] [SMul G S] [SMul R S] : Prop where
   smul_distrib_smul (g : G) (r : R) (s : S) : g • r • s = (g • r) • (g • s)
 
@@ -283,7 +286,8 @@ variable [SMul M α]
 
 /-- Auxiliary definition for `SMul.comp`, `MulAction.compHom`,
 `DistribMulAction.compHom`, `Module.compHom`, etc. -/
-@[to_additive (attr := simp) /-- Auxiliary definition for `VAdd.comp`, `AddAction.compHom`, etc. -/]
+@[to_additive (attr := simp, implicit_reducible)
+/-- Auxiliary definition for `VAdd.comp`, `AddAction.compHom`, etc. -/]
 def comp.smul (g : N → M) (n : N) (a : α) : α := g n • a
 
 variable (α)
@@ -436,7 +440,7 @@ lemma smul_iterate_apply (a : M) (n : ℕ) (x : α) : (a • ·)^[n] x = a ^ n �
   rw [smul_iterate]
 
 /-- Pullback a multiplicative action along an injective map respecting `•`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
     /-- Pullback an additive action along an injective map respecting `+ᵥ`. -/]
 protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : Injective f)
@@ -445,7 +449,7 @@ protected abbrev Function.Injective.mulAction [SMul M β] (f : β → α) (hf : 
   mul_smul c₁ c₂ x := hf <| by simp only [smul, mul_smul]
 
 /-- Pushforward a multiplicative action along a surjective map respecting `•`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
     /-- Pushforward an additive action along a surjective map respecting `+ᵥ`. -/]
 protected abbrev Function.Surjective.mulAction [SMul M β] (f : α → β) (hf : Surjective f)
@@ -456,15 +460,15 @@ protected abbrev Function.Surjective.mulAction [SMul M β] (f : α → β) (hf :
 section
 variable (M)
 
+-- see Note [higher instance priority]
 /-- The regular action of a monoid on itself by left multiplication.
 
 This is promoted to a module by `Semiring.toModule`. -/
--- see Note [lower instance priority]
 @[to_additive
 /-- The regular action of a monoid on itself by left addition.
 
 This is promoted to an `AddTorsor` by `addGroup_is_addTorsor`. -/]
-instance (priority := 910) Monoid.toMulAction : MulAction M M where
+instance (priority := 1100) Monoid.toMulAction : MulAction M M where
   smul := (· * ·)
   one_smul := one_mul
   mul_smul := mul_assoc
@@ -472,6 +476,11 @@ instance (priority := 910) Monoid.toMulAction : MulAction M M where
 @[to_additive]
 instance IsScalarTower.left : IsScalarTower M M α where
   smul_assoc x y z := mul_smul x y z
+
+@[to_additive]
+instance {R M : Type*} [CommMonoid M] [SMul R M] [IsScalarTower R M M] : SMulCommClass R M M where
+  smul_comm r s x := by
+    rw [← one_smul M (s • x), ← smul_assoc, smul_comm, smul_assoc, one_smul]
 
 variable {M}
 
@@ -611,10 +620,10 @@ end CompatibleScalar
 /-- Typeclass for multiplicative actions on multiplicative structures.
 
 The key axiom here is `smul_mul : g • (x * y) = (g • x) * (g • y)`.
-If `G` is a group (with group law multiplication) and `Γ` is its automorphism
-group then there is a natural instance of `MulDistribMulAction Γ G`.
+If `G` is a multiplicative group with automorphism group `Γ`, then there is a natural instance of
+`MulDistribMulAction Γ G`.
 
-The axiom is also satisfied by a Galois group $Gal(L/K)$ acting on the field `L`,
+The axiom is also satisfied by a Galois group $`Gal(L/K)` acting on the field `L`,
 but here you can use the even stronger class `MulSemiringAction`, which captures
 how the action plays with both multiplication and addition. -/
 @[ext]
@@ -624,11 +633,29 @@ class MulDistribMulAction (M N : Type*) [Monoid M] [Monoid N] extends MulAction 
   /-- Distributivity of `•` across `*` -/
   smul_mul : ∀ (r : M) (x y : N), r • (x * y) = r • x * r • y
 
+/--
+Typeclass for additive actions on additive structures.
+
+The key axiom here is `vadd_add : g +ᵥ (x + y) = (g +ᵥ x) + (g +ᵥ y)`.
+If `G` is an additive group with additive automorphism group `Γ`, then there is a natural instance
+of `AddDistribAddAction Γ G`.
+-/
+@[ext]
+class AddDistribAddAction (M N : Type*) [AddMonoid M] [AddMonoid N] extends AddAction M N where
+  /-- Acting on `0` by a scalar gives `0` -/
+  vadd_zero : ∀ r : M, r +ᵥ (0 : N) = 0
+  /-- Distributivity of `+ᵥ` across `+` -/
+  vadd_add : ∀ (r : M) (x y : N), r +ᵥ (x + y) = (r +ᵥ x) + (r +ᵥ y)
+
 export MulDistribMulAction (smul_one)
+export AddDistribAddAction (vadd_zero)
+
+attribute [to_additive existing] MulDistribMulAction
 
 section MulDistribMulAction
 variable [Monoid M] [Monoid N] [MulDistribMulAction M N]
 
+@[to_additive]
 lemma smul_mul' (a : M) (b₁ b₂ : N) : a • (b₁ * b₂) = a • b₁ * a • b₂ :=
   MulDistribMulAction.smul_mul ..
 

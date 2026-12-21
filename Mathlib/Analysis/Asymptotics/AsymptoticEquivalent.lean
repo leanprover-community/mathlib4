@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
+
 import Mathlib.Analysis.Asymptotics.Theta
 
 /-!
@@ -26,49 +27,55 @@ We use the notation `u ~[l] v := IsEquivalent l u v`, which you can use by openi
 
 If `β` is a `NormedAddCommGroup` :
 
-- `_ ~[l] _` is an equivalence relation
-- Equivalent statements for `u ~[l] const _ c` :
-  - If `c ≠ 0`, this is true iff `Tendsto u l (𝓝 c)` (see `isEquivalent_const_iff_tendsto`)
-  - For `c = 0`, this is true iff `u =ᶠ[l] 0` (see `isEquivalent_zero_iff_eventually_zero`)
+* `_ ~[l] _` is an equivalence relation
+* Equivalent statements for `u ~[l] const _ c` :
+  * If `c ≠ 0`, this is true iff `Tendsto u l (𝓝 c)` (see `isEquivalent_const_iff_tendsto`)
+  * For `c = 0`, this is true iff `u =ᶠ[l] 0` (see `isEquivalent_zero_iff_eventually_zero`)
 
 If `β` is a `NormedField` :
 
-- Alternative characterization of the relation (see `isEquivalent_iff_exists_eq_mul`) :
+* Alternative characterization of the relation (see `isEquivalent_iff_exists_eq_mul`) :
 
   `u ~[l] v ↔ ∃ (φ : α → β) (hφ : Tendsto φ l (𝓝 1)), u =ᶠ[l] φ * v`
 
-- Provided some non-vanishing hypothesis, this can be seen as `u ~[l] v ↔ Tendsto (u/v) l (𝓝 1)`
+* Provided some non-vanishing hypothesis, this can be seen as `u ~[l] v ↔ Tendsto (u/v) l (𝓝 1)`
   (see `isEquivalent_iff_tendsto_one`)
-- For any constant `c`, `u ~[l] v` implies `Tendsto u l (𝓝 c) ↔ Tendsto v l (𝓝 c)`
+* For any constant `c`, `u ~[l] v` implies `Tendsto u l (𝓝 c) ↔ Tendsto v l (𝓝 c)`
   (see `IsEquivalent.tendsto_nhds_iff`)
-- `*` and `/` are compatible with `_ ~[l] _` (see `IsEquivalent.mul` and `IsEquivalent.div`)
+* `*` and `/` are compatible with `_ ~[l] _` (see `IsEquivalent.mul` and `IsEquivalent.div`)
 
 If `β` is a `NormedLinearOrderedField` :
 
-- If `u ~[l] v`, we have `Tendsto u l atTop ↔ Tendsto v l atTop`
+* If `u ~[l] v`, we have `Tendsto u l atTop ↔ Tendsto v l atTop`
   (see `IsEquivalent.tendsto_atTop_iff`)
 
-## Implementation Notes
+## Implementation notes
 
 Note that `IsEquivalent` takes the parameters `(l : Filter α) (u v : α → β)` in that order.
 This is to enable `calc` support, as `calc` requires that the last two explicit arguments are `u v`.
-
 -/
 
 public section
-
 
 namespace Asymptotics
 
 open Filter Function
 
-open Topology
+open scoped Topology
 
 section NormedAddCommGroup
 
-variable {α β : Type*} [NormedAddCommGroup β]
+variable {α E : Type*} [NormedAddCommGroup E]
 
-variable {u v w : α → β} {l : Filter α}
+variable {u v w : α → E} {l : Filter α}
+
+/-- Two functions `u` and `v` are said to be asymptotically equivalent along a filter `l`
+  (denoted as `u ~[l] v` in the `Asymptotics` namespace)
+  when `u x - v x = o(v x)` as `x` converges along `l`. -/
+@[expose] def IsEquivalent (l : Filter α) (u v : α → E) :=
+  (u - v) =o[l] v
+
+@[inherit_doc] scoped notation:50 u " ~[" l:50 "] " v:50 => Asymptotics.IsEquivalent l u v
 
 theorem IsEquivalent.isLittleO (h : u ~[l] v) : (u - v) =o[l] v := h
 
@@ -76,7 +83,7 @@ nonrec theorem IsEquivalent.isBigO (h : u ~[l] v) : u =O[l] v :=
   (IsBigO.congr_of_sub h.isBigO.symm).mp (isBigO_refl _ _)
 
 theorem IsEquivalent.isBigO_symm (h : u ~[l] v) : v =O[l] u := by
-  convert h.isLittleO.right_isBigO_add
+  convert! h.isLittleO.right_isBigO_add
   simp
 
 theorem IsEquivalent.isTheta (h : u ~[l] v) : u =Θ[l] v :=
@@ -95,15 +102,15 @@ theorem IsEquivalent.symm (h : u ~[l] v) : v ~[l] u :=
   (h.isLittleO.trans_isBigO h.isBigO_symm).symm
 
 @[trans]
-theorem IsEquivalent.trans {l : Filter α} {u v w : α → β} (huv : u ~[l] v) (hvw : v ~[l] w) :
+theorem IsEquivalent.trans {l : Filter α} {u v w : α → E} (huv : u ~[l] v) (hvw : v ~[l] w) :
     u ~[l] w :=
   (huv.isLittleO.trans_isBigO hvw.isBigO).triangle hvw.isLittleO
 
-theorem IsEquivalent.congr_left {u v w : α → β} {l : Filter α} (huv : u ~[l] v) (huw : u =ᶠ[l] w) :
+theorem IsEquivalent.congr_left {u v w : α → E} {l : Filter α} (huv : u ~[l] v) (huw : u =ᶠ[l] w) :
     w ~[l] v :=
   huv.congr' (huw.sub (EventuallyEq.refl _ _)) (EventuallyEq.refl _ _)
 
-theorem IsEquivalent.congr_right {u v w : α → β} {l : Filter α} (huv : u ~[l] v) (hvw : v =ᶠ[l] w) :
+theorem IsEquivalent.congr_right {u v w : α → E} {l : Filter α} (huv : u ~[l] v) (hvw : v =ᶠ[l] w) :
     u ~[l] w :=
   (huv.symm.congr_left hvw).symm
 
@@ -111,12 +118,12 @@ theorem isEquivalent_zero_iff_eventually_zero : u ~[l] 0 ↔ u =ᶠ[l] 0 := by
   rw [IsEquivalent, sub_zero]
   exact isLittleO_zero_right_iff
 
-theorem isEquivalent_zero_iff_isBigO_zero : u ~[l] 0 ↔ u =O[l] (0 : α → β) := by
+theorem isEquivalent_zero_iff_isBigO_zero : u ~[l] 0 ↔ u =O[l] (0 : α → E) := by
   refine ⟨IsEquivalent.isBigO, fun h ↦ ?_⟩
   rw [isEquivalent_zero_iff_eventually_zero, eventuallyEq_iff_exists_mem]
   exact ⟨{ x : α | u x = 0 }, isBigO_zero_right_iff.mp h, fun x hx ↦ hx⟩
 
-theorem isEquivalent_const_iff_tendsto {c : β} (h : c ≠ 0) :
+theorem isEquivalent_const_iff_tendsto {c : E} (h : c ≠ 0) :
     u ~[l] const _ c ↔ Tendsto u l (𝓝 c) := by
   simp +unfoldPartialApp only [IsEquivalent, const, isLittleO_const_iff h]
   constructor <;> intro h
@@ -126,12 +133,12 @@ theorem isEquivalent_const_iff_tendsto {c : β} (h : c ≠ 0) :
   · have := h.sub (tendsto_const_nhds (x := c))
     rwa [sub_self] at this
 
-theorem IsEquivalent.tendsto_const {c : β} (hu : u ~[l] const _ c) : Tendsto u l (𝓝 c) := by
+theorem IsEquivalent.tendsto_const {c : E} (hu : u ~[l] const _ c) : Tendsto u l (𝓝 c) := by
   rcases em <| c = 0 with rfl | h
   · exact (tendsto_congr' <| isEquivalent_zero_iff_eventually_zero.mp hu).mpr tendsto_const_nhds
   · exact (isEquivalent_const_iff_tendsto h).mp hu
 
-theorem IsEquivalent.tendsto_nhds {c : β} (huv : u ~[l] v) (hu : Tendsto u l (𝓝 c)) :
+theorem IsEquivalent.tendsto_nhds {c : E} (huv : u ~[l] v) (hu : Tendsto u l (𝓝 c)) :
     Tendsto v l (𝓝 c) := by
   by_cases h : c = 0
   · subst c
@@ -140,25 +147,25 @@ theorem IsEquivalent.tendsto_nhds {c : β} (huv : u ~[l] v) (hu : Tendsto u l (�
   · rw [← isEquivalent_const_iff_tendsto h] at hu ⊢
     exact huv.symm.trans hu
 
-theorem IsEquivalent.tendsto_nhds_iff {c : β} (huv : u ~[l] v) :
+theorem IsEquivalent.tendsto_nhds_iff {c : E} (huv : u ~[l] v) :
     Tendsto u l (𝓝 c) ↔ Tendsto v l (𝓝 c) :=
   ⟨huv.tendsto_nhds, huv.symm.tendsto_nhds⟩
 
 theorem IsEquivalent.add_isLittleO (huv : u ~[l] v) (hwv : w =o[l] v) : u + w ~[l] v := by
-  simpa only [IsEquivalent, add_sub_right_comm] using huv.add hwv
+  simpa only [IsEquivalent, add_sub_right_comm] using! huv.add hwv
 
 theorem IsEquivalent.sub_isLittleO (huv : u ~[l] v) (hwv : w =o[l] v) : u - w ~[l] v := by
-  simpa only [sub_eq_add_neg] using huv.add_isLittleO hwv.neg_left
+  simpa only [sub_eq_add_neg] using! huv.add_isLittleO hwv.neg_left
 
 theorem IsLittleO.add_isEquivalent (hu : u =o[l] w) (hv : v ~[l] w) : u + v ~[l] w :=
   add_comm v u ▸ hv.add_isLittleO hu
 
-theorem IsEquivalent.add_const_of_norm_tendsto_atTop {c : β}
+theorem IsEquivalent.add_const_of_norm_tendsto_atTop {c : E}
     (huv : u ~[l] v) (hv : Tendsto (norm ∘ v) l atTop) :
     (u · + c) ~[l] v :=
   huv.add_isLittleO <| isLittleO_const_left.mpr (Or.inr hv)
 
-theorem IsEquivalent.const_add_of_norm_tendsto_atTop {c : β}
+theorem IsEquivalent.const_add_of_norm_tendsto_atTop {c : E}
     (huv : u ~[l] v) (hv : Tendsto (norm ∘ v) l atTop) :
     (c + u ·) ~[l] v :=
   (isLittleO_const_left.mpr (Or.inr hv)).add_isEquivalent huv
@@ -167,7 +174,7 @@ theorem IsLittleO.isEquivalent (huv : (u - v) =o[l] v) : u ~[l] v := huv
 
 theorem IsEquivalent.neg (huv : u ~[l] v) : (fun x ↦ -u x) ~[l] fun x ↦ -v x := by
   rw [IsEquivalent]
-  convert huv.isLittleO.neg_left.neg_right
+  convert! huv.isLittleO.neg_left.neg_right
   simp [neg_add_eq_sub]
 
 end NormedAddCommGroup
@@ -184,10 +191,10 @@ theorem isEquivalent_iff_exists_eq_mul :
   constructor <;> rintro ⟨φ, hφ, h⟩ <;> [refine ⟨φ + 1, ?_, ?_⟩; refine ⟨φ - 1, ?_, ?_⟩]
   · conv in 𝓝 _ => rw [← zero_add (1 : β)]
     exact hφ.add tendsto_const_nhds
-  · convert h.fun_add (EventuallyEq.refl l v) <;> simp [add_mul]
+  · convert! h.fun_add (EventuallyEq.refl l v) <;> simp [add_mul]
   · conv in 𝓝 _ => rw [← sub_self (1 : β)]
     exact hφ.sub tendsto_const_nhds
-  · convert h.fun_sub (EventuallyEq.refl l v); simp [sub_mul]
+  · convert! h.fun_sub (EventuallyEq.refl l v); simp [sub_mul]
 
 theorem IsEquivalent.exists_eq_mul (huv : u ~[l] v) :
     ∃ (φ : α → β) (_ : Tendsto φ l (𝓝 1)), u =ᶠ[l] φ * v :=
@@ -202,9 +209,6 @@ theorem isEquivalent_of_tendsto_one (huv : Tendsto (u / v) l (𝓝 1)) :
   replace h : ∃ᶠ t in l, (u / v) t = 0 := h.mono fun x ⟨hv, hu⟩ ↦ by simp [hv]
   simpa using tendsto_nhds_unique_of_frequently_eq (b := 0) huv tendsto_const_nhds h
 
-@[deprecated (since := "2026-01-26")] alias isEquivalent_of_tendsto_one' :=
-  isEquivalent_of_tendsto_one
-
 theorem isEquivalent_iff_tendsto_one (hz : ∀ᶠ x in l, v x ≠ 0) :
     u ~[l] v ↔ Tendsto (u / v) l (𝓝 1) := by
   constructor
@@ -213,7 +217,7 @@ theorem isEquivalent_iff_tendsto_one (hz : ∀ᶠ x in l, v x ≠ 0) :
     simp only [Pi.sub_apply, sub_div] at this
     have key : Tendsto (fun x ↦ v x / v x) l (𝓝 1) :=
       (tendsto_congr' <| hz.mono fun x hnz ↦ @div_self _ _ (v x) hnz).mpr tendsto_const_nhds
-    convert this.add key
+    convert! this.add key
     · simp
     · simp
   · exact isEquivalent_of_tendsto_one
@@ -227,15 +231,16 @@ theorem IsEquivalent.smul {α E 𝕜 : Type*} [NormedField 𝕜] [NormedAddCommG
     (fun x ↦ a x • u x) ~[l] fun x ↦ b x • v x := by
   rcases hab.exists_eq_mul with ⟨φ, hφ, habφ⟩
   have : ((fun x ↦ a x • u x) - (fun x ↦ b x • v x)) =ᶠ[l] fun x ↦ b x • (φ x • u x - v x) := by
-    convert (habφ.comp₂ (· • ·) <| EventuallyEq.refl _ u).fun_sub
-      (EventuallyEq.refl _ fun x ↦ b x • v x) using 1
+    convert
+      (habφ.comp₂ (· • ·) <| EventuallyEq.refl _ u).fun_sub
+        (EventuallyEq.refl _ fun x ↦ b x • v x) using 1
     ext
     rw [Pi.mul_apply, mul_comm, mul_smul, ← smul_sub]
-  refine (isLittleO_congr this.symm <| EventuallyEq.rfl).mp ((isBigO_refl b l).smul_isLittleO ?_)
+  refine (isLittleO_congr this.symm EventuallyEq.rfl).mp ((isBigO_refl b l).smul_isLittleO ?_)
   rcases huv.isBigO.exists_pos with ⟨C, hC, hCuv⟩
   rw [IsEquivalent] at *
   rw [isLittleO_iff] at *
-  rw [IsBigOWith] at hCuv
+  rw [isBigOWith_iff] at hCuv
   simp only [Metric.tendsto_nhds, dist_eq_norm] at hφ
   intro c hc
   specialize hφ (c / 2 / C) (div_pos (div_pos hc zero_lt_two) hC)
@@ -286,7 +291,7 @@ protected theorem IsEquivalent.inv (huv : u ~[l] v) : u⁻¹ ~[l] v⁻¹ := by
   rcases huv with ⟨φ, hφ, h⟩
   rw [← inv_one]
   refine ⟨fun x ↦ (φ x)⁻¹, Tendsto.inv₀ hφ (by simp), ?_⟩
-  convert h.fun_inv
+  convert! h.fun_inv
   simp [mul_comm]
 
 protected theorem IsEquivalent.div (htu : t ~[l] u) (hvw : v ~[l] w) :

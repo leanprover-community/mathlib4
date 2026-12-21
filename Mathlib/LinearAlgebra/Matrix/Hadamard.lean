@@ -6,7 +6,6 @@ Authors: Lu-Ming Zhang
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.Data.Matrix.Basic
 
 /-!
 # Hadamard product of matrices
@@ -16,7 +15,7 @@ and contains basic properties about them.
 
 ## Main definition
 
-- `Matrix.hadamard`: defines the Hadamard product,
+* `Matrix.hadamard`: defines the Hadamard product,
   which is the pointwise product of two matrices of the same size.
 
 ## Notation
@@ -25,7 +24,7 @@ and contains basic properties about them.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/hadamard_product_(matrices)>
+* {url}`https://en.wikipedia.org/wiki/hadamard_product_(matrices)`
 
 ## Tags
 
@@ -33,7 +32,6 @@ hadamard product, hadamard
 -/
 
 @[expose] public section
-
 
 variable {α m n R : Type*}
 
@@ -193,6 +191,7 @@ variable (R) [NonUnitalSemiring α]
 theorem sum_hadamard_eq : (∑ i : m, ∑ j : n, (A ⊙ B) i j) = trace (A * Bᵀ) :=
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem dotProduct_vecMul_hadamard [DecidableEq m] [DecidableEq n] (v : m → α) (w : n → α) :
     v ᵥ* (A ⊙ B) ⬝ᵥ w = trace (diagonal v * A * (B * diagonal w)ᵀ) := by
   rw [← sum_hadamard_eq, Finset.sum_comm]

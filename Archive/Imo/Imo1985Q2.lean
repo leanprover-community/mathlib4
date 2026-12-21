@@ -3,34 +3,38 @@ Copyright (c) 2025 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan, David Renshaw
 -/
-import Mathlib.Algebra.Order.Ring.Canonical
-import Mathlib.Algebra.Order.Star.Basic
-import Mathlib.Data.Int.NatAbs
-import Mathlib.Data.Nat.ModEq
+module
+
+public import Mathlib.Algebra.Order.Ring.Canonical
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Data.Int.NatAbs
+public import Mathlib.Data.Nat.ModEq
 
 /-!
 # IMO 1985 Q2
 
-Fix a natural number $n ≥ 3$ and define $N=\{1, 2, 3, \dots, n-1\}$. Fix another natural number
-$j ∈ N$ coprime to $n$. Each number in $N$ is now colored with one of two colors, say red or black,
+Fix a natural number `n ≥ 3` and define $`N=\{1, 2, 3, \dots, n-1\}`. Fix another natural number
+`j ∈ N` coprime to `n`. Each number in `N` is now colored with one of two colors, say red or black,
 so that:
 
-1. $i$ and $n-i$ always receive the same color, and
-2. $i$ and $|j-i|$ receive the same color for all $i ∈ N, i ≠ j$.
+1. `i` and `n-i` always receive the same color, and
+2. `i` and `|j-i|` receive the same color for all `i ∈ N, i ≠ j`.
 
-Prove that all numbers in $N$ must receive the same color.
+Prove that all numbers in `N` must receive the same color.
 
 ## Solution
 
-Let $a \sim b$ denote that $a$ and $b$ have the same color.
-Because $j$ is coprime to $n$, every number in $N$ is of the form $kj\bmod n$ for a unique
-$1 ≤ k < n$, so it suffices to show that $kj\bmod n \sim (k-1)j\bmod n$ for $1 < k < n$.
-In this range of $k$, $kj\bmod n ≠ j$, so
+Let $`a \sim b` denote that `a` and `b` have the same color.
+Because `j` is coprime to `n`, every number in `N` is of the form $`kj\bmod n` for a unique
+`1 ≤ k < n`, so it suffices to show that $`kj\bmod n \sim (k-1)j\bmod n` for `1 < k < n`.
+In this range of `k`, $`kj\bmod n ≠ j`, so
 
-* if $kj\bmod n > j$, $kj\bmod n \sim kj\bmod n - j = (k-1)j\bmod n$ using rule 2;
-* if $kj\bmod n < j$, $kj\bmod n \sim j - kj\bmod n \sim n - j + kj\bmod n = (k-1)j\bmod n$
+* if $`kj\bmod n > j`, $`kj\bmod n \sim kj\bmod n - j = (k-1)j\bmod n` using rule 2;
+* if $`kj\bmod n < j`, $`kj\bmod n \sim j - kj\bmod n \sim n - j + kj\bmod n = (k-1)j\bmod n`
   using rule 2 then rule 1.
 -/
+
+public section
 
 namespace Imo1985Q2
 
@@ -49,7 +53,7 @@ lemma C_mul_mod {n j : ℕ} (hn : 3 ≤ n) (hj : j ∈ Set.Ico 1 n) (cpj : Nat.C
   | base => rw [one_mul, Nat.mod_eq_of_lt hj.2]
   | succ k hk₁ ih =>
     have nej : (k + 1) * j % n ≠ j := by
-      by_contra! h; nth_rw 2 [← Nat.mod_eq_of_lt hj.2, ← one_mul j] at h
+      by_contra h; nth_rw 2 [← Nat.mod_eq_of_lt hj.2, ← one_mul j] at h
       replace h : (k + 1) % n = 1 % n := Nat.ModEq.cancel_right_of_coprime cpj h
       rw [Nat.mod_eq_of_lt hk.2, Nat.mod_eq_of_lt (by lia)] at h
       lia

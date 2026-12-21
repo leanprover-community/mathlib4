@@ -6,8 +6,6 @@ Authors: Rida Hamadani
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
-public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 /-!
 # Subwalks
@@ -20,6 +18,7 @@ We define a relation on walks stating that one walk is the subwalk of another.
   subwalk of the second walk.
 
 ## Tags
+
 walks, subwalks
 -/
 
@@ -40,8 +39,14 @@ lemma isSubwalk_rfl {u v} (p : G.Walk u v) : p.IsSubwalk p :=
   ⟨nil, nil, by simp⟩
 
 @[simp]
-lemma nil_isSubwalk {u v} (q : G.Walk u v) : (Walk.nil : G.Walk u u).IsSubwalk q :=
+lemma isSubwalk_nil_start {u v} (q : G.Walk u v) : (Walk.nil : G.Walk u u).IsSubwalk q :=
   ⟨nil, q, by simp⟩
+
+@[deprecated (since := "2026-07-11")] alias nil_isSubwalk := isSubwalk_nil_start
+
+@[simp]
+theorem isSubwalk_nil_end {u v} (q : G.Walk u v) : (nil : G.Walk v v).IsSubwalk q :=
+  ⟨q, nil, by simp⟩
 
 protected lemma IsSubwalk.cons {u v u' v' w} {p : G.Walk u v} {q : G.Walk u' v'}
     (hpq : p.IsSubwalk q) (h : G.Adj w u') : p.IsSubwalk (q.cons h) := by
@@ -115,9 +120,9 @@ theorem isSubwalk_iff_support_isInfix {v w v' w' : V} {p₁ : G.Walk v w} {p₂ 
     refine ⟨p₂.take s.length |>.copy rfl ?_, p₂.drop (s.length + p₁.length) |>.copy ?_ rfl, ?_⟩
     · simp [p₂.getVert_eq_support_getElem (by lia : s.length ≤ p₂.length), ← h,
         List.getElem_zero]
-    · simp [p₂.getVert_eq_support_getElem (by omega), ← h, ← p₁.getVert_eq_support_getElem le_rfl]
+    · simp [p₂.getVert_eq_support_getElem this, ← h, ← p₁.getVert_eq_support_getElem le_rfl]
     apply ext_support
-    simp only [← h, support_append, support_copy, take_support_eq_support_take_succ,
+    simp only [← h, support_append, support_copy, support_take,
       List.take_append, drop_support_eq_support_drop_min, List.tail_drop]
     rw [Nat.min_eq_left (by grind), List.drop_append, List.drop_append,
       List.drop_eq_nil_of_le (by lia), List.drop_eq_nil_of_le (by grind), ← p₁.cons_tail_support]
@@ -205,6 +210,16 @@ protected lemma IsSubwalk.copy {u v u' v' x y x' y'} {p : G.Walk x y} {q : G.Wal
     (p.copy hx hy).IsSubwalk (q.copy hu hv) := by
   simp [isSubwalk_iff_support_isInfix, isSubwalk_iff_support_isInfix.mp h]
 
+protected lemma IsSubwalk.reverse {p : G.Walk u v} {q : G.Walk u' v'} (h : p.IsSubwalk q) :
+    p.reverse.IsSubwalk q.reverse := by
+  obtain ⟨ru, rv, rfl⟩ := h
+  exact ⟨rv.reverse, ru.reverse, by simp [append_assoc]⟩
+
+@[simp]
+lemma isSubwalk_reverse_iff {p : G.Walk u v} {q : G.Walk u' v'} :
+    p.reverse.IsSubwalk q.reverse ↔ p.IsSubwalk q :=
+  ⟨(by simpa using ·.reverse), .reverse⟩
+
 protected lemma IsSubwalk.dropLast {u v u' v'} {p : G.Walk u v} {q : G.Walk u' v'}
     (hpq : p.IsSubwalk q) : p.dropLast.IsSubwalk q :=
   (isSubwalk_take _ _).trans hpq
@@ -224,7 +239,7 @@ theorem take_isSubwalk_take {u v n k} (p : G.Walk u v) (h : n ≤ k) :
     · exact isSubwalk_take _ _
     · cases k
       · exact isSubwalk_of_append_left rfl
-      simp [isSubwalk_iff_support_isInfix, take_support_eq_support_take_succ, List.IsPrefix.isInfix]
+      simp [isSubwalk_iff_support_isInfix, support_take, List.IsPrefix.isInfix]
 
 theorem drop_isSubwalk_drop {u v n k} (p : G.Walk u v) (h : n ≤ k) :
     (p.drop k).IsSubwalk (p.drop n) := by

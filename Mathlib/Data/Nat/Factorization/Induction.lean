@@ -13,21 +13,20 @@ public import Mathlib.Data.Nat.Factorization.Defs
 
 @[expose] public section
 
-open Nat Finset List Finsupp
+open Nat Finsupp
 
 namespace Nat
-variable {a b m n p : ℕ}
+variable {a b n p : ℕ}
 
 /-! ## Definitions -/
-
 
 /-- Given `P 0, P 1` and a way to extend `P a` to `P (p ^ n * a)` for prime `p` not dividing `a`,
 we can define `P` for all natural numbers. -/
 @[elab_as_elim]
 def recOnPrimePow {motive : ℕ → Sort*} (zero : motive 0) (one : motive 1)
-    (prime_pow_mul : ∀ a p n : ℕ, p.Prime → ¬p ∣ a → 0 < n → motive a → motive (p ^ n * a))
-    (a : ℕ) : motive a :=
-  Nat.strongRecOn' a fun n =>
+    (prime_pow_mul : ∀ a p n : ℕ, p.Prime → ¬p ∣ a → 0 < n → motive a → motive (p ^ n * a)) :
+    ∀ a, motive a :=
+  Nat.strongRec fun n ↦
     match n with
     | 0 => fun _ => zero
     | 1 => fun _ => one

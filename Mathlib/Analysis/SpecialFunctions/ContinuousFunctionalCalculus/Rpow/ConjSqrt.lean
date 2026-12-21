@@ -25,15 +25,12 @@ public section ConjSqrt
 
 variable {A : Type*} [PartialOrder A] [Ring A] [StarRing A] [TopologicalSpace A]
   [StarOrderedRing A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [NonnegSpectrumClass ℝ A] [SeparatelyContinuousMul A]
+  [SeparatelyContinuousMul A]
 
 /-- Conjugation by the square root of an element, i.e. `sqrt c * a * sqrt c`. -/
 @[expose]
 noncomputable def conjSqrt (c : A) : A →L[ℝ] A where
   toLinearMap := .mulLeftRight ℝ (sqrt c, sqrt c)
-  cont := by
-    dsimp [LinearMap.mulLeftRight, LinearMap.mulLeft, LinearMap.mulRight]
-    fun_prop
 
 @[simp] lemma toLinearMap_conjSqrt (c : A) :
     (conjSqrt c).toLinearMap = .mulLeftRight ℝ (sqrt c, sqrt c) := rfl
@@ -54,6 +51,8 @@ lemma conjSqrt_le_conjSqrt {c a b : A} (h : a ≤ b) : conjSqrt c a ≤ conjSqrt
   conjSqrt_monotone h
 
 variable [IsSemitopologicalRing A] [T2Space A]
+
+set_option linter.overlappingInstances false
 
 @[grind =]
 lemma isStrictlyPositive_conjSqrt_iff (c a : A) (hc : IsStrictlyPositive c := by cfc_tac) :

@@ -5,31 +5,28 @@ Authors: Michal Staromiejski
 -/
 module
 
-public import Mathlib.Algebra.Ring.Pi
-public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.Spectrum.Maximal.Basic
+
+import Mathlib.RingTheory.Spectrum.Maximal.Basic
 
 /-!
-
 # Non-local rings
 
 This file gathers some results about non-local rings.
 
 ## Main results
 
-- `not_isLocalRing_of_nontrivial_pi`: for an index type `ι` with at least two elements and
+* `not_isLocalRing_of_nontrivial_pi`: for an index type `ι` with at least two elements and
   an indexed family of (semi)rings `R : ι → Type*`, the indexed product (semi)ring
   `Π i, R i` is not local.
-- `not_isLocalRing_of_prod_of_nontrivial`: the product of two nontrivial (semi)rings is not
+* `not_isLocalRing_of_prod_of_nontrivial`: the product of two nontrivial (semi)rings is not
   local.
-- `not_isLocalRing_tfae`: the following conditions are equivalent for a commutative (semi)ring `R`:
+* `not_isLocalRing_tfae`: the following conditions are equivalent for a commutative (semi)ring `R`:
     * `R` is not local,
     * the maximal spectrum of `R` is nontrivial,
     * `R` has two distinct maximal ideals.
-- `exists_surjective_of_not_isLocalRing`: there exists a surjective ring homomorphism from
+* `exists_surjective_of_not_isLocalRing`: there exists a surjective ring homomorphism from
   a non-local commutative ring onto a product of two fields.
-
 -/
 
 public section
@@ -87,7 +84,7 @@ theorem exists_surjective_of_not_isLocalRing.{u} {R : Type u} [CommRing R] [Nont
     ∃ (K₁ K₂ : Type u) (_ : Field K₁) (_ : Field K₂) (f : R →+* K₁ × K₂),
       Function.Surjective f := by
   /- get two different maximal ideals and project on the product of quotients -/
-  obtain ⟨m₁, m₂, _, _, hm₁m₂⟩ := (not_isLocalRing_tfae.out 0 2).mp h
+  obtain ⟨m₁, m₂, _, _, hm₁m₂⟩ := (not_isLocalRing_tfae.out 1 3).mp h
   let e := Ideal.quotientInfEquivQuotientProd m₁ m₂ <| Ideal.isCoprime_of_isMaximal hm₁m₂
   let f := e.toRingHom.comp <| Ideal.Quotient.mk (m₁ ⊓ m₂)
   use R ⧸ m₁, R ⧸ m₂, Ideal.Quotient.field m₁, Ideal.Quotient.field m₂, f

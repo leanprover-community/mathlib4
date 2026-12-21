@@ -6,17 +6,17 @@ Authors: Yuyang Zhao
 module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Algebra.Polynomial.BigOperators
-public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Algebra.Polynomial.Eval.SMul
+
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Eval.SMul
 
 /-!
 # Sum of iterated derivatives
 
 This file introduces `Polynomial.sumIDeriv`, the sum of the iterated derivatives of a polynomial,
 as a linear map. This is used in particular in the proof of the Lindemann-Weierstrass theorem
-(see https://github.com/leanprover-community/mathlib4/pull/6718).
+(see {url}`https://github.com/leanprover-community/mathlib4/pull/6718`).
 
 ## Main results
 
@@ -34,7 +34,6 @@ as a linear map. This is used in particular in the proof of the Lindemann-Weiers
   `Polynomial.aeval_iterate_derivative_of_ge`: applying `Polynomial.aeval` to iterated derivatives
 * `Polynomial.aeval_sumIDeriv`, `Polynomial.aeval_sumIDeriv_of_pos`: applying `Polynomial.aeval` to
   `Polynomial.sumIDeriv`
-
 -/
 
 @[expose] public section
@@ -55,7 +54,7 @@ Sum of iterated derivatives of a polynomial, as a linear map
 
 This definition does not allow different weights for the derivatives. It is likely that it could be
 extended to allow them, but this was not needed for the initial use case (the integration by parts
-of the integral $I_i$ in the
+of the integral $`I_i` in the
 [Lindemann-Weierstrass](https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem)
 theorem).
 -/
@@ -216,7 +215,7 @@ theorem aeval_sumIDeriv_of_pos [Nontrivial A] [NoZeroDivisors A] (p : R[X]) {q :
     · exact (aeval_iterate_derivative_of_ge A p q h).choose_spec.1
     · rw [natDegree_zero]; exact Nat.zero_le _
   have hc (k) (hk : q ≤ k) : ∀ (r : A), aeval r (derivative^[k] p) = q ! • aeval r (c k) := by
-    simp_rw [c, dif_pos hk]
+    simp_rw [c, dite_eq_left hk]
     exact (aeval_iterate_derivative_of_ge A p q hk).choose_spec.2
   refine ⟨∑ x ∈ Ico q (p.natDegree + 1), c x, ?_, ?_⟩
   · refine (natDegree_sum_le _ _).trans ?_

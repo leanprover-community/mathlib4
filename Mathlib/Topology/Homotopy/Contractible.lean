@@ -5,8 +5,8 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Homotopy.Path
 
 /-!
 # Contractible spaces
@@ -46,6 +46,7 @@ end ContinuousMap
 open ContinuousMap
 
 /-- A contractible space is one that is homotopy equivalent to `Unit`. -/
+@[pibase topology P000199]
 class ContractibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   hequiv_unit' : Nonempty (X ≃ₕ Unit)
 
@@ -57,7 +58,7 @@ theorem id_nullhomotopic (X : Type*) [TopologicalSpace X] [ContractibleSpace X] 
     (ContinuousMap.id X).Nullhomotopic := by
   obtain ⟨hv⟩ := ContractibleSpace.hequiv_unit X
   use hv.invFun ()
-  convert hv.left_inv.symm
+  convert! hv.left_inv.symm
 
 theorem contractible_iff_id_nullhomotopic (Y : Type*) [TopologicalSpace Y] :
     ContractibleSpace Y ↔ (ContinuousMap.id Y).Nullhomotopic := by
@@ -72,7 +73,7 @@ theorem contractible_iff_id_nullhomotopic (Y : Type*) [TopologicalSpace Y] :
             left_inv := ?_
             right_inv := ?_ }⟩ }
   · exact h.symm
-  · convert Homotopic.refl (ContinuousMap.id Unit)
+  · convert! Homotopic.refl (ContinuousMap.id Unit)
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -92,11 +93,23 @@ protected theorem Homeomorph.contractibleSpace_iff (e : X ≃ₜ Y) :
     ContractibleSpace X ↔ ContractibleSpace Y :=
   e.toHomotopyEquiv.contractibleSpace_iff
 
+lemma homotopic_of_indiscrete [IndiscreteTopology Y] (f g : C(X, Y)) : f.Homotopic g :=
+  ⟨⟨fun (t, a) ↦ if t = 0 then f a else g a, continuous_of_indiscreteTopology⟩, by simp, by simp⟩
+
+lemma nullhomotopic_of_indiscrete [Nonempty Y] [IndiscreteTopology Y] (f : C(X, Y)) :
+    f.Nullhomotopic := by
+  inhabit Y
+  use default
+  exact homotopic_of_indiscrete _ _
+
 namespace ContractibleSpace
 
 instance [Nonempty Y] [Subsingleton Y] : ContractibleSpace Y :=
   let ⟨_⟩ := nonempty_unique Y
   ⟨⟨(Homeomorph.homeomorphOfUnique Y Unit).toHomotopyEquiv⟩⟩
+
+instance [Nonempty Y] [IndiscreteTopology Y] : ContractibleSpace Y :=
+  (contractible_iff_id_nullhomotopic Y).mpr (nullhomotopic_of_indiscrete _)
 
 variable (X Y) in
 theorem hequiv [ContractibleSpace X] [ContractibleSpace Y] :

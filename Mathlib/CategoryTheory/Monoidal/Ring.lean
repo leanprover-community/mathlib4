@@ -5,8 +5,7 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp_
-public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 /-!
 # Ring objects in cartesian monoidal categories
@@ -21,8 +20,8 @@ The categories of bundled ring objects and bundled commutative ring objects are
 denoted `RingObjCat C` and `CommRingObjCat C` respectively.
 
 ## TODO
-* develop the theory of bimonoidal categories and relate this with `Rig`-objects
 
+* develop the theory of bimonoidal categories and relate this with `Rig`-objects
 -/
 
 @[expose] public section
