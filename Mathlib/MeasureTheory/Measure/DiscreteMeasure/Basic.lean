@@ -12,11 +12,11 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Main statements
 
-* `discreteMeasure_iUnion_le`, `discreteMeasure_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
+* `discrete_iUnion_le`, `discrete_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
   subadditivity for arbitrary, not only countable, unions of measurable sets, and additivity for
   disjoint such unions.
-* `discreteMeasure_id_apply`, `discreteMeasure_id_apply_singleton`: the measure of a set and of a
-  point under `discreteMeasure w id`.
+* `discrete_id_apply`, `discrete_id_apply_singleton`: the measure of a set and of a
+  point under `discrete w id`.
 * `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by the
   masses of its points.
 * `Measure.IsDiscrete.isProbabilityMeasure_iff`: characterisation of probability measures among
@@ -38,163 +38,163 @@ variable {α ι ι' : Type*} [MeasurableSpace α]
 
 namespace Measure
 
-lemma discreteMeasure_apply_eq_tsum_subtype₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
-    (hs : NullMeasurableSet s (discreteMeasure p x)) :
-    discreteMeasure p x s = ∑' i : x ⁻¹' s, p i := by
-  rw [discreteMeasure_apply₀ hs, tsum_subtype]
+lemma discrete_apply_eq_tsum_subtype₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+    (hs : NullMeasurableSet s (discrete p x)) :
+    discrete p x s = ∑' i : x ⁻¹' s, p i := by
+  rw [discrete_apply₀ hs, tsum_subtype]
   refine tsum_congr fun i ↦ ?_
   by_cases hi : p i = 0
   · simp [hi, indicator_apply_eq_zero.2 fun _ ↦ hi]
-  rw [dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi))]
+  rw [dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discrete x hi))]
   by_cases hxi : x i ∈ s <;> simp [hxi]
 
 /-- For an arbitrary set `s`, the total weight of the indices `i` with `x i ∈ s` is at most the
 measure of `s`. -/
-lemma tsum_subtype_le_discreteMeasure_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
-    ∑' i : x ⁻¹' s, p i ≤ discreteMeasure p x s := by
-  rw [← measure_toMeasurable s, discreteMeasure_apply_eq_tsum_subtype₀
+lemma tsum_subtype_le_discrete_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
+    ∑' i : x ⁻¹' s, p i ≤ discrete p x s := by
+  rw [← measure_toMeasurable s, discrete_apply_eq_tsum_subtype₀
     (measurableSet_toMeasurable _ s).nullMeasurableSet]
   exact tsum_mono_subtype p (preimage_mono (subset_toMeasurable _ s))
 
 /-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
 null-measurable sets. -/
-lemma discreteMeasure_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
-    (hU : NullMeasurableSet (⋃ j, s j) (discreteMeasure p x)) :
-    discreteMeasure p x (⋃ j, s j) ≤ ∑' j, discreteMeasure p x (s j) := by
-  rw [discreteMeasure_apply_eq_tsum_subtype₀ hU, preimage_iUnion]
+lemma discrete_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
+    (hU : NullMeasurableSet (⋃ j, s j) (discrete p x)) :
+    discrete p x (⋃ j, s j) ≤ ∑' j, discrete p x (s j) := by
+  rw [discrete_apply_eq_tsum_subtype₀ hU, preimage_iUnion]
   exact (tsum_iUnion_le_tsum p fun j ↦ x ⁻¹' s j).trans
-    (tsum_le_tsum fun j ↦ tsum_subtype_le_discreteMeasure_apply p x (s j))
+    (tsum_le_tsum fun j ↦ tsum_subtype_le_discrete_apply p x (s j))
 
 /-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
 measurable sets. -/
-lemma discreteMeasure_iUnion_le (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
+lemma discrete_iUnion_le (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
     (hU : MeasurableSet (⋃ j, s j)) :
-    discreteMeasure p x (⋃ j, s j) ≤ ∑' j, discreteMeasure p x (s j) :=
-  discreteMeasure_iUnion_le₀ hU.nullMeasurableSet
+    discrete p x (⋃ j, s j) ≤ ∑' j, discrete p x (s j) :=
+  discrete_iUnion_le₀ hU.nullMeasurableSet
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 null-measurable sets. -/
-lemma discreteMeasure_iUnion₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
-    (hs : ∀ j, NullMeasurableSet (s j) (discreteMeasure p x))
-    (hU : NullMeasurableSet (⋃ j, s j) (discreteMeasure p x))
-    (hd : Pairwise (AEDisjoint (discreteMeasure p x) on s)) :
-    discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) :=
-  le_antisymm (discreteMeasure_iUnion_le₀ hU) (tsum_meas_le_meas_iUnion_of_disjoint₀ _ hs hd)
+lemma discrete_iUnion₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
+    (hs : ∀ j, NullMeasurableSet (s j) (discrete p x))
+    (hU : NullMeasurableSet (⋃ j, s j) (discrete p x))
+    (hd : Pairwise (AEDisjoint (discrete p x) on s)) :
+    discrete p x (⋃ j, s j) = ∑' j, discrete p x (s j) :=
+  le_antisymm (discrete_iUnion_le₀ hU) (tsum_meas_le_meas_iUnion_of_disjoint₀ _ hs hd)
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
-lemma discreteMeasure_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
+lemma discrete_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
     (hs : ∀ j, MeasurableSet (s j)) (hU : MeasurableSet (⋃ j, s j))
     (hd : Pairwise (Disjoint on s)) :
-    discreteMeasure p x (⋃ j, s j) = ∑' j, discreteMeasure p x (s j) :=
-  discreteMeasure_iUnion₀ (fun j ↦ (hs j).nullMeasurableSet) hU.nullMeasurableSet hd.aedisjoint
+    discrete p x (⋃ j, s j) = ∑' j, discrete p x (s j) :=
+  discrete_iUnion₀ (fun j ↦ (hs j).nullMeasurableSet) hU.nullMeasurableSet hd.aedisjoint
 
-lemma discreteMeasure_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
-    (hs : NullMeasurableSet s (discreteMeasure p x)) :
-    discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) := by
-  rw [discreteMeasure_apply_eq_tsum_subtype₀ hs, tsum_subtype]
+lemma discrete_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+    (hs : NullMeasurableSet s (discrete p x)) :
+    discrete p x s = ∑' i, p i * s.indicator 1 (x i) := by
+  rw [discrete_apply_eq_tsum_subtype₀ hs, tsum_subtype]
   refine tsum_congr fun i ↦ ?_
   by_cases hxi : x i ∈ s <;> simp [hxi]
 
-lemma discreteMeasure_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α) {s : Set α}
-    (hs : MeasurableSet s) : discreteMeasure p x s = ∑' i, p i * s.indicator 1 (x i) :=
-  discreteMeasure_apply_eq_tsum_indicator₀ hs.nullMeasurableSet
+lemma discrete_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α) {s : Set α}
+    (hs : MeasurableSet s) : discrete p x s = ∑' i, p i * s.indicator 1 (x i) :=
+  discrete_apply_eq_tsum_indicator₀ hs.nullMeasurableSet
 
-lemma discreteMeasure_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
-    discreteMeasure p x univ = ∑' i, p i := by
-  simp [discreteMeasure_apply₀ MeasurableSet.univ.nullMeasurableSet]
+lemma discrete_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
+    discrete p x univ = ∑' i, p i := by
+  simp [discrete_apply₀ MeasurableSet.univ.nullMeasurableSet]
 
 /-! ### Weights indexed by the points themselves
 
-`discreteMeasure w id` is the measure with weight `w a` at `a`. -/
+`discrete w id` is the measure with weight `w a` at `a`. -/
 
 section Id
 
 variable {s t u : Set α}
 
-lemma discreteMeasure_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
-    discreteMeasure w id s = ∑' a, s.indicator w a := by
-  rw [discreteMeasure_apply_eq_tsum_indicator _ _ hs]
+lemma discrete_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
+    discrete w id s = ∑' a, s.indicator w a := by
+  rw [discrete_apply_eq_tsum_indicator _ _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases h : a ∈ s <;> simp [h]
 
-lemma discreteMeasure_id_apply₀ {w : α → ℝ≥0∞} (hs : NullMeasurableSet s (discreteMeasure w id)) :
-    discreteMeasure w id s = ∑' a, s.indicator w a := by
-  rw [discreteMeasure_def, sum_apply₀ _ hs]
+lemma discrete_id_apply₀ {w : α → ℝ≥0∞} (hs : NullMeasurableSet s (discrete w id)) :
+    discrete w id s = ∑' a, s.indicator w a := by
+  rw [discrete_def, sum_apply₀ _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases hw : w a = 0
   · rw [smul_apply, hw, zero_smul, indicator_apply_eq_zero.2 fun _ ↦ hw]
   rw [smul_apply, smul_eq_mul,
-    dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure id hw))]
+    dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discrete id hw))]
   by_cases ha : a ∈ s <;> simp [ha]
 
 @[simp]
-lemma discreteMeasure_id_apply_singleton (w : α → ℝ≥0∞)
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] (a : α) :
-    discreteMeasure w id {a} = w a := by
-  have h : NullMeasurableSet {a} (discreteMeasure w id) :=
-    measurableSet_singleton (α := NullMeasurableSpace α (discreteMeasure w id)) a
-  rw [discreteMeasure_id_apply₀ h, tsum_eq_single a fun b hb ↦ by simp [hb]]
+lemma discrete_id_apply_singleton (w : α → ℝ≥0∞)
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] (a : α) :
+    discrete w id {a} = w a := by
+  have h : NullMeasurableSet {a} (discrete w id) :=
+    measurableSet_singleton (α := NullMeasurableSpace α (discrete w id)) a
+  rw [discrete_id_apply₀ h, tsum_eq_single a fun b hb ↦ by simp [hb]]
   simp
 
-lemma discreteMeasure_id_apply_eq_tsum_subtype (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
-    discreteMeasure w id s = ∑' a : s, w a := by
-  rw [discreteMeasure_id_apply _ hs, tsum_subtype]
+lemma discrete_id_apply_eq_tsum_subtype (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
+    discrete w id s = ∑' a : s, w a := by
+  rw [discrete_id_apply _ hs, tsum_subtype]
 
-lemma discreteMeasure_id_apply_eq_zero_iff (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
-    discreteMeasure w id s = 0 ↔ Disjoint (support w) s := by
-  rw [discreteMeasure_id_apply _ hs, tsum_eq_zero_iff]
+lemma discrete_id_apply_eq_zero_iff (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
+    discrete w id s = 0 ↔ Disjoint (support w) s := by
+  rw [discrete_id_apply _ hs, tsum_eq_zero_iff]
   exact funext_iff.symm.trans indicator_eq_zero'
 
 @[simp]
-lemma discreteMeasure_id_apply_inter {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
-    (h : support w ⊆ u) : discreteMeasure w id (s ∩ u) = discreteMeasure w id s := by
-  rw [discreteMeasure_id_apply _ (hs.inter hu), discreteMeasure_id_apply _ hs]
+lemma discrete_id_apply_inter {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
+    (h : support w ⊆ u) : discrete w id (s ∩ u) = discrete w id s := by
+  rw [discrete_id_apply _ (hs.inter hu), discrete_id_apply _ hs]
   refine tsum_congr fun a ↦ ?_
   by_cases ha : w a = 0
   · rw [indicator_apply_eq_zero.2 fun _ ↦ ha, indicator_apply_eq_zero.2 fun _ ↦ ha]
   · have hau : a ∈ u := h ha
     by_cases has : a ∈ s <;> simp [has, hau]
 
-lemma discreteMeasure_id_apply_eq_of_inter_eq {w : α → ℝ≥0∞} (hs : MeasurableSet s)
+lemma discrete_id_apply_eq_of_inter_eq {w : α → ℝ≥0∞} (hs : MeasurableSet s)
     (ht : MeasurableSet t) (hu : MeasurableSet u) (h : support w ⊆ u) (hst : s ∩ u = t ∩ u) :
-    discreteMeasure w id s = discreteMeasure w id t := by
-  rw [← discreteMeasure_id_apply_inter hs hu h, ← discreteMeasure_id_apply_inter ht hu h, hst]
+    discrete w id s = discrete w id t := by
+  rw [← discrete_id_apply_inter hs hu h, ← discrete_id_apply_inter ht hu h, hst]
 
-lemma discreteMeasure_id_mono {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
-    (h : s ∩ u ⊆ t) (hw : support w ⊆ u) : discreteMeasure w id s ≤ discreteMeasure w id t := by
-  rw [← discreteMeasure_id_apply_inter hs hu hw]
+lemma discrete_id_mono {w : α → ℝ≥0∞} (hs : MeasurableSet s) (hu : MeasurableSet u)
+    (h : s ∩ u ⊆ t) (hw : support w ⊆ u) : discrete w id s ≤ discrete w id t := by
+  rw [← discrete_id_apply_inter hs hu hw]
   exact measure_mono h
 
 @[simp]
-lemma restrict_discreteMeasure_id {w : α → ℝ≥0∞} (hu : MeasurableSet u) (h : support w ⊆ u) :
-    (discreteMeasure w id).restrict u = discreteMeasure w id := by
+lemma restrict_discrete_id {w : α → ℝ≥0∞} (hu : MeasurableSet u) (h : support w ⊆ u) :
+    (discrete w id).restrict u = discrete w id := by
   ext s hs
-  rw [restrict_apply hs, discreteMeasure_id_apply_inter hs hu h]
+  rw [restrict_apply hs, discrete_id_apply_inter hs hu h]
 
-lemma discreteMeasure_id_apply_finset (w : α → ℝ≥0∞)
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] (s : Finset α) :
-    discreteMeasure w id s = ∑ a ∈ s, w a := by
-  have h : NullMeasurableSet (s : Set α) (discreteMeasure w id) :=
-    s.measurableSet (α := NullMeasurableSpace α (discreteMeasure w id))
-  rw [discreteMeasure_id_apply₀ h, ← tsum_subtype, Finset.tsum_subtype']
+lemma discrete_id_apply_finset (w : α → ℝ≥0∞)
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] (s : Finset α) :
+    discrete w id s = ∑ a ∈ s, w a := by
+  have h : NullMeasurableSet (s : Set α) (discrete w id) :=
+    s.measurableSet (α := NullMeasurableSpace α (discrete w id))
+  rw [discrete_id_apply₀ h, ← tsum_subtype, Finset.tsum_subtype']
 
 @[simp]
-lemma discreteMeasure_id_apply_fintype (w : α → ℝ≥0∞)
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure w id))] [Fintype α]
-    (s : Set α) : discreteMeasure w id s = ∑ a, s.indicator w a := by
-  have h : NullMeasurableSet s (discreteMeasure w id) :=
-    s.toFinite.measurableSet (α := NullMeasurableSpace α (discreteMeasure w id))
-  rw [discreteMeasure_id_apply₀ h, tsum_fintype]
+lemma discrete_id_apply_fintype (w : α → ℝ≥0∞)
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] [Fintype α]
+    (s : Set α) : discrete w id s = ∑ a, s.indicator w a := by
+  have h : NullMeasurableSet s (discrete w id) :=
+    s.toFinite.measurableSet (α := NullMeasurableSpace α (discrete w id))
+  rw [discrete_id_apply₀ h, tsum_fintype]
 
-lemma discreteMeasure_id_injective [MeasurableSingletonClass α] :
-    Injective fun w : α → ℝ≥0∞ ↦ discreteMeasure w id := fun w w' h ↦ funext fun a ↦ by
+lemma discrete_id_injective [MeasurableSingletonClass α] :
+    Injective fun w : α → ℝ≥0∞ ↦ discrete w id := fun w w' h ↦ funext fun a ↦ by
   simpa using congrArg (· {a}) h
 
 @[simp]
-lemma discreteMeasure_id_inj [MeasurableSingletonClass α] {w w' : α → ℝ≥0∞} :
-    discreteMeasure w id = discreteMeasure w' id ↔ w = w' :=
-  discreteMeasure_id_injective.eq_iff
+lemma discrete_id_inj [MeasurableSingletonClass α] {w w' : α → ℝ≥0∞} :
+    discrete w id = discrete w' id ↔ w = w' :=
+  discrete_id_injective.eq_iff
 
 end Id
 
@@ -207,31 +207,31 @@ measurable sets. -/
 lemma Measure.IsDiscrete.measure_iUnion (μ : Measure α) [μ.IsDiscrete] {s : ι → Set α}
     (hs : ∀ i, MeasurableSet (s i)) (hU : MeasurableSet (⋃ i, s i))
     (hd : Pairwise (Disjoint on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) := by
-  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
-  exact discreteMeasure_iUnion _ _ hs hU hd
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
+  exact discrete_iUnion _ _ hs hU hd
 
 section MeasurableSingletonClass
 
 variable {μ ν : Measure α} [μ.IsDiscrete]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
 
-lemma Measure.IsDiscrete.eq_discreteMeasure (μ : Measure α) [μ.IsDiscrete]
+lemma Measure.IsDiscrete.eq_discrete (μ : Measure α) [μ.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α μ)] :
-    μ = discreteMeasure (fun a ↦ μ {a}) id := by
-  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
+    μ = discrete (fun a ↦ μ {a}) id := by
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
   simp
 
 lemma Measure.IsDiscrete.ext_iff [ν.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α ν)] : μ = ν ↔ ∀ a, μ {a} = ν {a} := by
   refine ⟨fun h _ ↦ h ▸ rfl, fun h ↦ ?_⟩
-  rw [IsDiscrete.eq_discreteMeasure μ, IsDiscrete.eq_discreteMeasure ν]
+  rw [IsDiscrete.eq_discrete μ, IsDiscrete.eq_discrete ν]
   simp_rw [h]
 
 lemma Measure.IsDiscrete.apply_eq_tsum₀ {s : Set α} (hs : NullMeasurableSet s μ) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a := by
-  rw [IsDiscrete.eq_discreteMeasure μ] at hs
-  conv_lhs => rw [IsDiscrete.eq_discreteMeasure μ]
-  exact discreteMeasure_id_apply₀ hs
+  rw [IsDiscrete.eq_discrete μ] at hs
+  conv_lhs => rw [IsDiscrete.eq_discrete μ]
+  exact discrete_id_apply₀ hs
 
 lemma Measure.IsDiscrete.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
