@@ -753,6 +753,10 @@ theorem self_comp_symm_toHom (f : M ≃[L] N) :
 theorem symm_trans (f : M ≃[L] N) (g : N ≃[L] P) : (f.trans g).symm = g.symm.trans f.symm :=
   rfl
 
+@[simp, deprecated symm_trans +typeChanged (since := "2026-12-20")]
+theorem comp_symm (f : M ≃[L] N) (g : N ≃[L] P) : (g.comp f).symm = f.symm.comp g.symm :=
+  rfl
+
 @[deprecated "no replacement" (since := "2026-12-20")]
 theorem comp_right_injective (h : M ≃[L] N) :
     Function.Injective (fun f ↦ f.comp h : (N ≃[L] P) → (M ≃[L] P)) := by
