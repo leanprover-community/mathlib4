@@ -161,8 +161,7 @@ def sheafComposeNatTrans :
   app P := (adj₂.homEquiv _ _).symm (whiskerRight (adj₁.unit.app P) F)
   naturality {P Q} f := by
     dsimp
-    rw [← adj₂.homEquiv_naturality_left_symm,
-      ← adj₂.homEquiv_naturality_right_symm]
+    rw [← adj₂.homEquiv_naturality_left_symm, ← adj₂.homEquiv_naturality_right_symm]
     congr 1
     ext X
     have := congr($(adj₁.unit.naturality f).app X)
