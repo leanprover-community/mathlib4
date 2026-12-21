@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Category.Preorder
-public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Category of preorders
@@ -18,7 +15,6 @@ This defines `Preord`, the category of preorders with monotone maps.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -143,8 +139,8 @@ instance : Inhabited Preord :=
 /-- Constructs an equivalence between preorders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : Preord.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -166,7 +162,7 @@ end Preord
 -/
 @[simps]
 def preordToCat : Preord.{u} ⥤ Cat where
-  obj X := ↧X.1
+  obj X := ↧X.carrier
   map f := f.hom.monotone.functor.toCatHom
 
 instance : preordToCat.{u}.Faithful where

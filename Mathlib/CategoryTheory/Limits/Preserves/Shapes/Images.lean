@@ -5,7 +5,6 @@ Authors: Jujian Zhang
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
 /-!
@@ -15,7 +14,6 @@ In this file, we show that if a functor preserves spans and cospans, then it pre
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
