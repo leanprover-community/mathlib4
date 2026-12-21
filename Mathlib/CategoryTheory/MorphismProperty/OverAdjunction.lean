@@ -72,7 +72,9 @@ def Over.mapComp {f : X ⟶ Y} (hf : P f) {g : Y ⟶ Z} (hg : P g) [Q.RespectsIs
 
 variable {Q} in
 /-- An isomorphism `X ≅ Y` induces an equivalence between `P.Over Q X` and `P.Over Q Y`. -/
-@[simps!]
+@[simps! functor_obj_left functor_obj_hom functor_map_left inverse_obj_left inverse_obj_hom
+  inverse_map_left unitIso_hom_app_left unitIso_inv_app_left counitIso_hom_app_left
+  counitIso_inv_app_left]
 def Over.mapIso [P.RespectsIso] [Q.RespectsIso] (e : X ≅ Y) : P.Over Q X ≌ P.Over Q Y :=
   Comma.mapRightIso _ (Discrete.natIso fun _ ↦ e)
 
@@ -260,7 +262,9 @@ def Under.mapComp {f : X ⟶ Y} (hf : P f) {g : Y ⟶ Z} (hg : P g) [Q.RespectsI
 
 variable {Q} in
 /-- An isomorphism `X ≅ Y` induces an equivalence between `P.Under Q Y` and `P.Under Q X`. -/
-@[simps!]
+@[simps! functor_obj_right functor_obj_hom functor_map_right inverse_obj_right inverse_obj_hom
+  inverse_map_right unitIso_hom_app_right unitIso_inv_app_right counitIso_hom_app_right
+  counitIso_inv_app_right]
 def Under.mapIso [P.RespectsIso] [Q.RespectsIso] (e : X ≅ Y) : P.Under Q Y ≌ P.Under Q X :=
   Comma.mapLeftIso _ (Discrete.natIso fun _ ↦ e.symm)
 
