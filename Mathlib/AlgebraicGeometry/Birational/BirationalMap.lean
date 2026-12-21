@@ -161,7 +161,7 @@ def PartialIso.toBirationalMap (f : X.PartialIso Y) : X.BirationalMap Y where
 @[stacks 0BAA "(2) 'if' part"]
 lemma PartialIso.isOver_toBirationalMap {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
     (f : X.PartialIso Y) (hf : f.IsOver sX sY) : f.toBirationalMap.IsOver sX sY :=
-  have : f.toPartialMap.IsOver sX sY := ⟨(Category.assoc _ _ _).trans hf⟩
+  have : f.toPartialMap.IsOver sX sY := f.isOver_toPartialMap_iff.mpr hf
   inferInstanceAs (f.toRationalMap.IsOver sX sY)
 
 /-- Any birational map between irreducible schemes can be represented by a

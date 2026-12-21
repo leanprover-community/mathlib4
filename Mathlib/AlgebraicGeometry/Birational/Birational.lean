@@ -169,6 +169,7 @@ def toPartialMap (f : X.PartialIso Y) : X.PartialMap Y where
   dense_domain := f.dense_source
   hom := f.iso.hom ≫ f.target.ι
 
+@[simp]
 lemma isOver_toPartialMap_iff (f : X.PartialIso Y) :
     f.toPartialMap.IsOver sX sY ↔ f.IsOver sX sY :=
   ⟨fun h ↦ (Category.assoc _ _ _).symm.trans h.over, fun h ↦ ⟨(Category.assoc _ _ _).trans h⟩⟩
