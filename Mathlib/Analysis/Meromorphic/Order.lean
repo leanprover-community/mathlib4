@@ -719,7 +719,7 @@ theorem exists_meromorphicOrderAt_le_of_monic_lt {f : 𝕜 → 𝕜'} {a : ℕ �
           rw [← WithTop.coe_add]; congr 1; ring
       _ ≤ meromorphicOrderAt (a j) x + ((j * n : ℤ) : WithTop ℤ) := by
           gcongr
-          exact coe_add_one_le_of_coe_lt (hcon j hj)
+          exact coe_add_one_le_of_coe_lt (hcon j (Finset.mem_range.1 hj))
       _ = meromorphicOrderAt (a j) x + (j : WithTop ℤ) * (n : WithTop ℤ) := by
           rw [WithTop.coe_mul, WithTop.coe_natCast]
   -- Hence so does the sum, and therefore `f ^ d = (f ^ d + Σ) - Σ`.
@@ -732,7 +732,7 @@ theorem exists_meromorphicOrderAt_le_of_monic_lt {f : 𝕜 → 𝕜'} {a : ℕ �
     refine (le_min (coe_add_one_le_of_coe_lt hh) ?_).trans
       (meromorphicOrderAt_add ((hf.pow d).add (MeromorphicAt.sum hterms))
         (MeromorphicAt.sum hterms).neg)
-    rwa [← meromorphicOrderAt_neg]
+    rwa [meromorphicOrderAt_neg]
   -- But `f ^ d` has order exactly `d * n`.
   rw [meromorphicOrderAt_pow hf, hn, ← WithTop.coe_natCast (α := ℤ), ← WithTop.coe_mul,
     WithTop.coe_le_coe] at key

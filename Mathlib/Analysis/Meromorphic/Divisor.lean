@@ -505,7 +505,7 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     (hf.pow d).add (MeromorphicOn.sum fun j _ ↦ (ha j).mul (hf.pow j))
   rw [Function.locallyFinsuppWithin.le_def]
   intro z
-  by_cases! hz : z \notin U
+  by_cases! hz : z ∉ U
   · simp [hz]
   have hdiv j : divisor (a j) U z = (meromorphicOrderAt (a j) z).untop₀ :=
     divisor_apply (ha j) hz
@@ -544,11 +544,11 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     obtain ⟨j, hj, hle⟩ :=
       exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j ↦ ha j z hz) hn hm
     have hsingle := single_le_sum (f := fun i ↦ ((meromorphicOrderAt (a i) z).untop₀)⁻)
-      (fun _ _ ↦ negPart_nonneg _) hj
+      (fun _ _ ↦ negPart_nonneg _) (mem_range.2 hj)
     have hne : meromorphicOrderAt (a j) z ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hle
     lift meromorphicOrderAt (a j) z to ℤ using hne with m hm'
     rw [WithTop.coe_le_coe] at hle
-    have hjd : (j : ℤ) < d := by exact_mod_cast mem_range.1 hj
+    have hjd : (j : ℤ) < d := by exact_mod_cast hj
     have hm0 : m ≤ 0 := hle.trans (mul_nonpos_of_nonneg_of_nonpos (by linarith) h0.le)
     have hmn : -n ≤ -m := by nlinarith
     simp only [WithTop.untop₀_coe, negPart_eq_neg.2 hm0] at hsingle
