@@ -272,7 +272,8 @@ theorem edgeConnectivity_le_degree [Fintype (G.neighborSet u)] [Nontrivial V] :
   iSup₂_le fun _ h ↦ IsEdgeConnected.le_degree _ h
 
 theorem edgeConnectivity_le_minDegree [Fintype V] [Nontrivial V] [DecidableRel G.Adj] :
-    G.edgeConnectivity ≤ G.minDegree := iSup₂_le fun _ h ↦ h.le_minDegree
+    G.edgeConnectivity ≤ G.minDegree :=
+  iSup₂_le fun _ h ↦ h.le_minDegree
 
 /-!
 ### 2-reachability
