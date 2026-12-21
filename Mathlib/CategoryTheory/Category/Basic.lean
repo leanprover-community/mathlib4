@@ -13,8 +13,6 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
-set_option doc.verso.module false
-
 /-!
 # Categories
 
@@ -29,7 +27,7 @@ Introduces notations in the `CategoryTheory` scope
 * `f ≫ g` for composition in the 'arrows' convention (type as `\gg`).
 
 Users may like to add `g ⊚ f` for composition in the standard convention, using
-```lean
+```code lean
 local notation:80 g " ⊚ " f:80 => CategoryTheory.CategoryStruct.comp f g    -- type as \oo
 ```
 -/

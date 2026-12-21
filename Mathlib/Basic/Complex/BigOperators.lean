@@ -31,6 +31,7 @@ theorem ofReal_sum (f : α → ℝ) : ((∑ i ∈ s, f i : ℝ) : ℂ) = ∑ i �
 
 @[simp, norm_cast]
 lemma ofReal_expect (f : α → ℝ) : (𝔼 i ∈ s, f i : ℝ) = 𝔼 i ∈ s, (f i : ℂ) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* ℂ)
   map_expect ofRealHom ..
 
 @[simp, norm_cast]

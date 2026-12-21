@@ -127,7 +127,7 @@ theorem resolventLM_sub_resolventLM {z₁ z₂ : R} (hz₁ : z₁ ∈ f.resolven
   congr 1
   ext x
   rw [LinearMap.smul_apply, compLinearMap_apply (by simp [range_inverseLM hz₂, sub_domain])]
-  simp [sub_apply, vadd_apply, vadd_apply, ← sub_smul]
+  simp [LinearPMap.sub_apply, ← sub_smul]
 
 theorem resolventLM_comm [IsCancelMulZero R] [Module.IsTorsionFree R E] (z₁ z₂ : R) :
     f.resolventLM z₁ ∘ₗ f.resolventLM z₂ = f.resolventLM z₂ ∘ₗ f.resolventLM z₁ := by
@@ -154,7 +154,7 @@ theorem resolventLM_sub_resolventLM' {f g : E →ₗ.[R] E} {z : R} (hz₁ : z �
   congr 2
   ext x hf hg : 1
   · simpa [sub_domain] using inf_comm g.domain f.domain
-  · simpa [sub_apply] using neg_add_eq_sub _ _
+  · simpa [LinearPMap.sub_apply] using neg_add_eq_sub _ _
 
 end resolvent
 
