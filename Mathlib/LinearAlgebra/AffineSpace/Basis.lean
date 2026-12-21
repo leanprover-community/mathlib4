@@ -425,4 +425,21 @@ lemma toAffineBasis_apply_none (b : Basis ι k V) (p : P) : b.toAffineBasis p no
 lemma toAffineBasis_apply_some (b : Basis ι k V) (p : P) (i : ι) :
     b.toAffineBasis p (some i) = b i +ᵥ p := rfl
 
+lemma basisOf_toAffineBasis_apply (b : Basis ι k V) (p : P) (i : ι) :
+    (b.toAffineBasis p).basisOf none ⟨some i, Option.some_ne_none i⟩ = b i := by
+  simp
+
+@[simp]
+lemma basisOf_toAffineBasis (b : Basis ι k V) (p : P) :
+    (b.toAffineBasis p).basisOf none = b.reindex (Equiv.optionNeNoneEquiv ι).symm := by
+  ext ⟨x, _⟩
+  cases x with
+  | none => grind
+  | some _ => simp
+
+@[simp]
+lemma AffineBasis.toAffineBasis_basisOf [DecidableEq ι] (c : AffineBasis ι k P) (i : ι) :
+    (c.basisOf i).toAffineBasis (c i) = c.reindex (Equiv.optionSubtypeNe i).symm := by
+  ext ⟨_ | _⟩ <;> simp
+
 end Module.Basis
