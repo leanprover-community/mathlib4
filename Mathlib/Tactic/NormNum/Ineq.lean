@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Invertible
 public import Mathlib.Algebra.Order.Ring.Cast
 public import Mathlib.Tactic.NormNum.Eq
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_num` extensions for inequalities.
 -/

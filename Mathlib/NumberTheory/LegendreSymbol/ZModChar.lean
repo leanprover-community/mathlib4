@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.MulChar.Basic
 
 import Mathlib.Data.Int.Range
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic characters on ℤ/nℤ
 

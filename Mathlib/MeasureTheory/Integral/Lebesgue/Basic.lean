@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Pi
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lower Lebesgue integral for `ℝ≥0∞`-valued functions
 
@@ -341,7 +338,7 @@ theorem lintegral_eq_zero_iff' {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) 
       _ ≥ ∫⁻ _ in {x | ε ≤ f x}, ε ∂μ :=
         setLIntegral_mono_ae hf.restrict (ae_of_all μ fun _ ↦ id)
       _ = _ := setLIntegral_const _ _
-  obtain ⟨u, -, bu, tu⟩ := exists_seq_strictAnti_tendsto' (α := ℝ≥0∞) zero_lt_one
+  obtain ⟨u, -, bu, tu⟩ := exists_seq_strictAnti_tendsto' (X := ℝ≥0∞) zero_lt_one
   have u_union : {x | f x ≠ 0} = ⋃ n, {x | u n ≤ f x} := by
     ext x
     rw [mem_iUnion, mem_ofPred_eq, ← pos_iff_ne_zero]

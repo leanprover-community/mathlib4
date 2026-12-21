@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
 import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalences of sheaf categories
 

@@ -8,8 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Order.Bounds.Lattice
 
 /-!
 # Cofinality of an ordinal

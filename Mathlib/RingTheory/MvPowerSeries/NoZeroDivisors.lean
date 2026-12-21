@@ -7,11 +7,7 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
-import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # ZeroDivisors in a MvPowerSeries ring
 

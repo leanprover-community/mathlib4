@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.Set.Subsingleton
 
-set_option doc.verso true
-
 /-!
 # Support of a permutation: basic definitions
 

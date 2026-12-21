@@ -13,9 +13,6 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.GroupTheory.Perm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cycles of a permutation
 

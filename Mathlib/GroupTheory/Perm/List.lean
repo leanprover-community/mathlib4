@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Data.Finset.Card
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Permutations from a list
 
