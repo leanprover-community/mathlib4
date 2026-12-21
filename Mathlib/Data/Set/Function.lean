@@ -159,7 +159,7 @@ theorem MapsTo.iterate {f : α → α} {s : Set α} (h : MapsTo f s s) : ∀ n, 
 theorem MapsTo.restrict_comp_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) :
     hg.restrict g t p ∘ hf.restrict f s t = (hg.comp hf).restrict (g ∘ f) s p := rfl
 
-@[to_fun (attr := simp) restrict_fun_comp]
+@[to_fun restrict_fun_comp]
 theorem MapsTo.restrict_comp {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
     (hfg : InvOn g f s t) :
     (hg.comp hf).restrict (g ∘ f) s s = id := by
