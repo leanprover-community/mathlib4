@@ -491,8 +491,8 @@ theorem divisor_sphere_comp_sub_const_eq_divisor_sphere {c : 𝕜} {R : ℝ} {f 
 
 open Finset in
 /--
-**Pole divisor under a monic relation**: `d` times the pole divisor of `f` is bounded by the pole
-divisor of `f ^ d + Σ_{j<d} a j * f ^ j` plus `d` times the sum of the pole divisors of the
+**Pole divisor of a monic polynomial in `f`**: `d` times the pole divisor of `f` is bounded by the
+pole divisor of `f ^ d + Σ_{j<d} a j * f ^ j` plus `d` times the sum of the pole divisors of the
 coefficients. At a pole of order `k` of `f`, either the monic expression has a pole of order at
 least `d k`, or the leading term is cancelled and some coefficient has a pole of order at least `k`.
 -/
