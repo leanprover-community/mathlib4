@@ -140,8 +140,8 @@ that haven't been formalised at all yet and only depend on the material here are
 
 ## References
 
-* [Patrick Iglesias-Zemmour, *Diffeology*][zemmour2013diffeology]
-* <https://ncatlab.org/nlab/show/diffeological+space>
+* {cite "zemmour2013diffeology"}[Patrick Iglesias-Zemmour, _Diffeology_]
+* {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
 
@@ -175,7 +175,7 @@ class DiffeologicalSpace (X : Type*) where
   locality {n : ℕ} {p : 𝔼ⁿ → X} (hp : ∀ x : 𝔼ⁿ, ∃ u : Set 𝔼ⁿ, IsOpen u ∧ x ∈ u ∧
     ∀ {m : ℕ} {f : 𝔼ᵐ → 𝔼ⁿ}, (∀ x, f x ∈ u) → ContDiff ℝ ∞ f → p ∘ f ∈ plots m) : p ∈ plots n
   /-- The D-topology of the diffeology. This is included as part of the data in order to give
-  control over what the D-topology is defeq to. See also note [forgetful inheritance]. -/
+  control over what the D-topology is defeq to. See also {library_note}`forgetful inheritance`. -/
   dTopology : TopologicalSpace X := {
     IsOpen u := ∀ ⦃n : ℕ⦄, ∀ p ∈ plots n, IsOpen (p ⁻¹' u)
     isOpen_univ := fun _ _ _ ↦ isOpen_univ

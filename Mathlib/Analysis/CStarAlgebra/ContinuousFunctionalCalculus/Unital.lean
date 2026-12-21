@@ -13,7 +13,7 @@ public import Mathlib.Topology.ContinuousMap.StarOrdered
 /-!
 # The continuous functional calculus
 
-This file defines a generic API for the *continuous functional calculus* which is suitable in a wide
+This file defines a generic API for the _continuous functional calculus_ which is suitable in a wide
 range of settings.
 
 A continuous functional calculus for an element `a : A` in a topological `R`-algebra is a continuous
@@ -89,7 +89,7 @@ positive semidefinite (because `cfc` preserves the predicate), and this is truly
 √a * √a = cfc NNReal.sqrt a * cfc NNReal.sqrt a =
   cfc (NNReal.sqrt ^ 2) a = cfc id a = a
 ```
-The composition property allows us to show that, in fact, this is the *unique* positive semidefinite
+The composition property allows us to show that, in fact, this is the _unique_ positive semidefinite
 square root of `a` because, if `b` is any positive semidefinite square root, then
 ```
 b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
@@ -98,21 +98,21 @@ b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
 
 ## Main declarations
 
-+ `ContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A` satisfying
+* `ContinuousFunctionalCalculus R A (p : A → Prop)`: a class stating that every `a : A` satisfying
   `p a` has a star algebra homomorphism from the continuous `R`-valued functions on the
   `R`-spectrum of `a` into the algebra `A`. This map is a closed embedding, and satisfies the
   **spectral mapping theorem**.
-+ `cfcHom : p a → C(spectrum R a, R) →⋆ₐ[R] A`: the underlying star algebra homomorphism for an
+* `cfcHom : p a → C(spectrum R a, R) →⋆ₐ[R] A`: the underlying star algebra homomorphism for an
   element satisfying property `p`.
-+ `cfc : (R → R) → A → A`: an unbundled version of `cfcHom` which takes the junk value `0` when
+* `cfc : (R → R) → A → A`: an unbundled version of `cfcHom` which takes the junk value `0` when
   `cfcHom` is not defined.
-+ `cfcUnits`: builds a unit from `cfc f a` when `f` is nonzero and continuous on the
+* `cfcUnits`: builds a unit from `cfc f a` when `f` is nonzero and continuous on the
   spectrum of `a`.
 
 ## Main theorems
 
-+ `cfc_comp : cfc (x ↦ g (f x)) a = cfc g (cfc f a)`
-+ `cfc_polynomial`: the continuous functional calculus extends the polynomial functional calculus.
+* `cfc_comp : cfc (x ↦ g (f x)) a = cfc g (cfc f a)`
+* `cfc_polynomial`: the continuous functional calculus extends the polynomial functional calculus.
 
 ## Implementation notes
 
@@ -145,20 +145,20 @@ open Topology ContinuousMap
 
 section Basic
 
-/-- A star `R`-algebra `A` has a *continuous functional calculus* for elements satisfying the
+/-- A star `R`-algebra `A` has a _continuous functional calculus_ for elements satisfying the
 property `p : A → Prop` if
 
-+ for every such element `a : A` there is a star algebra homomorphism
+* for every such element `a : A` there is a star algebra homomorphism
   `cfcHom : C(spectrum R a, R) →⋆ₐ[R] A` sending the (restriction of) the identity map to `a`.
-+ `cfcHom` is continuous and injective and the spectrum of the image of function `f` is its range.
-+ `cfcHom` preserves the property `p`.
-+ `p 0` is true, which ensures among other things that `p ≠ fun _ ↦ False`.
+* `cfcHom` is continuous and injective and the spectrum of the image of function `f` is its range.
+* `cfcHom` preserves the property `p`.
+* `p 0` is true, which ensures among other things that `p ≠ fun _ ↦ False`.
 
 The property `p` is marked as an `outParam` so that the user need not specify it. In practice,
 
-+ for `R := ℂ`, we choose `p := IsStarNormal`,
-+ for `R := ℝ`, we choose `p := IsSelfAdjoint`,
-+ for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
+* for `R := ℂ`, we choose `p := IsStarNormal`,
+* for `R := ℝ`, we choose `p := IsSelfAdjoint`,
+* for `R := ℝ≥0`, we choose `p := (0 ≤ ·)`.
 
 Instead of directly providing the data we opt instead for a `Prop` class. In all relevant cases,
 the continuous functional calculus is uniquely determined, and utilizing this approach
@@ -298,7 +298,7 @@ end cfcL
 section CFC
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` applied to bare functions.
+/-- This is the _continuous functional calculus_ of an element `a : A` applied to bare functions.
 When either `a` does not satisfy the predicate `p` (i.e., `a` is not `IsStarNormal`,
 `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when `f : R → R` is
 not continuous on the spectrum of `a`, then `cfc f a` returns the junk value `0`.

@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Ring.SumsOfSquares
 /-!
 # Semireal rings
 
-A semireal ring is a commutative ring (with unit) in which `-1` is *not* a sum of squares.
+A semireal ring is a commutative ring (with unit) in which `-1` is _not_ a sum of squares.
 
 For instance, linearly ordered rings are semireal, because sums of squares are positive and `-1` is
 not.
@@ -21,7 +21,7 @@ not.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 public section

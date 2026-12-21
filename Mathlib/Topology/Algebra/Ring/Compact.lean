@@ -7,7 +7,6 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
@@ -20,13 +19,13 @@ import Mathlib.Topology.Algebra.Ring.Ideal
 
 ## Main results
 
-- `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
+* `IsArtinianRing.finite_of_compactSpace_of_t2Space`:
   Compact Hausdorff Artinian rings are finite (and thus discrete).
-- `Ideal.isOpen_of_isMaximal`:
+* `Ideal.isOpen_of_isMaximal`:
   Maximal ideals are open in compact Hausdorff Noetherian rings.
-- `IsLocalRing.isOpen_iff_finite_quotient`:
+* `IsLocalRing.isOpen_iff_finite_quotient`:
   An ideal in a compact Hausdorff Noetherian local ring is open iff it has finite index.
-- `IsDedekindDomain.isOpen_iff`:
+* `IsDedekindDomain.isOpen_iff`:
   An ideal in a compact Hausdorff Dedekind domain (that is not a field) is open iff it is non-zero.
 
 ## TODO

@@ -20,7 +20,7 @@ We denote it by `Πʳ i, [R i, A i]_[𝓕]`.
 
 The main case of interest, which we shall refer to as the "classical restricted product",
 is that of `𝓕 = cofinite`. Recall that this is the filter of all subsets of `ι`, which are
-*cofinite* in the sense that they have finite complement.
+_cofinite_ in the sense that they have finite complement.
 Hence, the associated restricted product is the set of all `x : Π i, R i` such that
 `x j ∈ A j` for all but finitely many `j`s. We denote it simply by `Πʳ i, [R i, A i]`.
 
@@ -125,7 +125,7 @@ lemma range_coe_principal {S : Set ι} :
 @[simp] lemma eventually (x : Πʳ i, [R i, A i]_[𝓕]) : ∀ᶠ i in 𝓕, x i ∈ A i := x.property
 
 variable (𝓕) in
-/-- The *structure map* of the restricted product is the obvious inclusion from `Π i, A i`
+/-- The _structure map_ of the restricted product is the obvious inclusion from `Π i, A i`
 into `Πʳ i, [R i, A i]_[𝓕]`. -/
 def structureMap (x : Π i, A i) : Πʳ i, [R i, A i]_[𝓕] :=
   ⟨fun i ↦ x i, .of_forall fun i ↦ (x i).property⟩
