@@ -926,9 +926,9 @@ theorem isIndepSet_iff : G.IsIndepSet s ↔ s.Pairwise (fun v w ↦ ¬G.Adj v w)
 theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s :=
   .rfl
 
-theorem isIndepSet_empty : G.IsIndepSet ∅ := Set.pairwise_empty _
+protected theorem IsIndepSet.empty : G.IsIndepSet ∅ := Set.pairwise_empty _
 
-theorem isIndepSet_singleton (a : α) : G.IsIndepSet {a} := by simp
+protected theorem IsIndepSet.singleton (a : α) : G.IsIndepSet {a} := by simp
 
 /-- An independent set is a clique in the complement graph and vice versa. -/
 @[simp] theorem isClique_compl : Gᶜ.IsClique s ↔ G.IsIndepSet s := by
