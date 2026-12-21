@@ -283,10 +283,12 @@ theorem not_isField_iff_exists_prime [Nontrivial R] :
   obtain ⟨I, hI, hIm⟩ := exists_maximal_of_not_isField h
   exact ⟨I, hI, hIm.isPrime⟩
 
-/-- Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
+/--
+Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
 division (semi)ring.
 
-This result actually holds for all division semirings, but we lack the predicate to state it. -/
+This result actually holds for all division semirings, but we lack the predicate to state it.
+-/
 theorem isField_iff_isSimpleOrder_ideal : IsField R ↔ IsSimpleOrder (Ideal R) := by
   cases subsingleton_or_nontrivial R
   · exact

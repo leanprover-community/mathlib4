@@ -10,6 +10,9 @@ public import Lake.Load.Toml
 
 import Batteries.Tactic.OpenPrivate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 variable {α : Type}
@@ -108,7 +111,7 @@ Suffix for a download still in flight, before it is renamed to `<hash>.ltar`. On
 def PARTSUFFIX :=
   s!".{PROCTAG}.part"
 
-/-- curl version at https://github.com/leanprover-community/static-curl -/
+/-- curl version at [static-curl](https://github.com/leanprover-community/static-curl) -/
 def CURLVERSION :=
   "8.23.0"
 
@@ -154,9 +157,9 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
 It is not a global counter, and can be reset to 0 as long as the lean githash or lake manifest has
 changed since the last time this counter was touched.
 
-NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
+NOTE: making changes to the generated `.ltar` files invalidates them while it _does not_ change
 the file hash! This means any such change needs to be accompanied by a change
-to the root hash affecting *all* files
+to the root hash affecting _all_ files
 (e.g. any modification to lakefile, lean-toolchain or manifest). -/
 def rootHashGeneration : UInt64 := 5
 
@@ -281,7 +284,7 @@ structure CurlMode where
 /-- For uploads, require a system curl of 8.20 or later. For downloads, choose the
 `CurlMode`: the cached static binary or a system curl of 7.84 or later runs in
 parallel, without retries on 8.18 and 8.19. For an older curl, the tool downloads
-a static binary on Linux x86_64 and aarch64, and runs serially elsewhere. -/
+a static binary on Linux `x86_64` and `aarch64`, and runs serially elsewhere. -/
 def validateCurl (upload := false) : IO CurlMode := do
   if !upload && (← CURLBIN.pathExists) then return { parallel := true }
   let version ← curlVersion "curl"
