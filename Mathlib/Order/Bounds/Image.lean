@@ -332,12 +332,12 @@ lemma IsCofinalFor.image_of_antitone (hst : IsCofinalFor s t) (hf : Antitone f) 
 @[to_dual]
 theorem IsCofinal.image_of_monotone (hs : IsCofinal s) (hf : Monotone f)
     (hf' : IsCofinal (.range f)) : IsCofinal (f '' s) :=
-  ((hs.isCofinalFor .univ).image_of_monotone hf).isCofinal (by simpa)
+  ((hs.isCofinalFor .univ).image_of_monotone hf).isCofinal_right (by simpa)
 
 @[to_dual]
 theorem IsCofinal.image_of_antitone (hs : IsCofinal s) (hf : Antitone f)
     (hf' : IsCoinitial (.range f)) : IsCoinitial (f '' s) :=
-  ((hs.isCofinalFor .univ).image_of_antitone hf).isCoinitial (by simpa)
+  ((hs.isCofinalFor .univ).image_of_antitone hf).isCoinitial_right (by simpa)
 
 @[deprecated (since := "2026-12-21")] alias IsCofinal.image := IsCofinal.image_of_monotone
 
