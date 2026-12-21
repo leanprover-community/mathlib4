@@ -40,7 +40,7 @@ runs:
         head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
     # Checkout the PR branch into a subdirectory. HEAD only (fetch-depth: 1) is
-    # enough: the cache is fetched HEAD-scoped and warmed from the master snapshot,
+    # enough: the cache is fetched HEAD-scoped,
     # so no parent-commit history is needed. This is untrusted (potentially fork)
     # code we build, so don't leave the GITHUB_TOKEN in pr-branch/.git/config where
     # that code could read it.

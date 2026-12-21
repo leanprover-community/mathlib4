@@ -115,7 +115,11 @@ theorem IsCofinal.isCofinalFor (h : IsCofinal s) (t : Set α) : IsCofinalFor t s
   fun a _ ↦ h a
 
 @[to_dual]
+<<<<<<< HEAD
 theorem IsCofinalFor.isCofinal (hst : IsCofinalFor s t) (ht : IsCofinal s) : IsCofinal t := by
+=======
+theorem IsCofinalFor.isCofinal_right (hst : IsCofinalFor s t) (ht : IsCofinal s) : IsCofinal t := by
+>>>>>>> master
   intro a
   obtain ⟨b, hb, hab⟩ := ht a
   obtain ⟨c, hc, hbc⟩ := hst hb
@@ -316,9 +320,11 @@ theorem IsCofinal.of_not_bddAbove {s : Set α} (h : ¬ BddAbove s) : IsCofinal s
   contrapose h
   exact .of_not_isCofinal h
 
-/-- In a linear order with no maximum, cofinal sets are the same as unbounded sets. -/
+/-- In a linear order with no maximum, cofinal sets are the same as sets that are
+unbounded above. -/
 @[to_dual
-/-- In a linear order with no minimum, coinitial sets are the same as unbounded sets. -/]
+/-- In a linear order with no minimum, coinitial sets are the same as sets that are
+unbounded below. -/]
 theorem not_isCofinal_iff_bddAbove [NoMaxOrder α] {s : Set α} : ¬ IsCofinal s ↔ BddAbove s := by
   use .of_not_isCofinal
   rw [not_isCofinal_iff]
