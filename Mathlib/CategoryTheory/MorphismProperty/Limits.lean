@@ -841,6 +841,37 @@ lemma IsStableUnderCoproductsOfShape.mk (J : Type*) [W.RespectsIso]
     rintro ⟨j⟩
     simp [φ, hα]
 
+variable {W} in
+lemma IsStableUnderCoproductsOfShape.mk_walkingPair [W.RespectsIso]
+    (hW : ∀ {X₁ X₂ Y₁ Y₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) [HasBinaryCoproduct X₁ X₂]
+      [HasBinaryCoproduct Y₁ Y₂],
+      W f₁ → W f₂ → W (coprod.map f₁ f₂)) :
+    W.IsStableUnderCoproductsOfShape WalkingPair where
+  condition Z₁ Z₂ c₁ c₂ hc₁ hc₂ f hf φ hφ := by
+    replace hc₁ := (IsColimit.precomposeInvEquiv (diagramIsoPair Z₁) _).symm hc₁
+    replace hc₂ := (IsColimit.precomposeInvEquiv (diagramIsoPair Z₂) _).symm hc₂
+    have : HasBinaryCoproduct (Z₁.obj ⟨.left⟩) (Z₁.obj ⟨.right⟩) := ⟨_, hc₁⟩
+    have : HasBinaryCoproduct (Z₂.obj ⟨.left⟩) (Z₂.obj ⟨.right⟩) := ⟨_, hc₂⟩
+    let e₁ := IsColimit.coconePointUniqueUpToIso (coprodIsCoprod _ _) hc₁
+    let e₂ := IsColimit.coconePointUniqueUpToIso (coprodIsCoprod _ _) hc₂
+    have inl_e₁_hom : coprod.inl ≫ e₁.hom = c₁.ι.app _ := by
+      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
+        (coprodIsCoprod _ _) hc₁ (.mk (.left))
+    have inr_e₁_hom : coprod.inr ≫ e₁.hom = c₁.ι.app _ := by
+      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
+        (coprodIsCoprod _ _) hc₁ (.mk (.right))
+    have inl_e₂_hom : coprod.inl ≫ e₂.hom = c₂.ι.app _ := by
+      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
+        (coprodIsCoprod _ _) hc₂ (.mk (.left))
+    have inr_e₂_hom : coprod.inr ≫ e₂.hom = c₂.ι.app _ := by
+      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
+        (coprodIsCoprod _ _) hc₂ (.mk (.right))
+    refine (W.arrow_mk_iso_iff (Arrow.isoMk e₁ e₂ ?_)).1 (hW _ _ (hf ⟨.left⟩) (hf ⟨.right⟩))
+    dsimp
+    ext
+    · simpa [reassoc_of% inl_e₁_hom, inl_e₂_hom] using hφ ⟨.left⟩
+    · simpa [reassoc_of% inr_e₁_hom, inr_e₂_hom] using hφ ⟨.right⟩
+
 instance (J : Type*) [(monomorphisms C).IsStableUnderCoproductsOfShape J]
     {X₁ X₂ : J → C} (f : ∀ j, X₁ j ⟶ X₂ j) [HasCoproduct X₁] [HasCoproduct X₂]
     [∀ j, Mono (f j)] :

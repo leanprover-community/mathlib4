@@ -15,57 +15,62 @@ public import Mathlib.SetTheory.Ordinal.Arithmetic
 
 @[expose] public section
 
-universe w v u
+universe w
 
 namespace CategoryTheory
 
 open Limits
 
-variable {C : Type u} [Category.{v} C] (W : MorphismProperty C)
+variable {C : Type*} [Category* C] (W : MorphismProperty C)
 
 namespace MorphismProperty
 
-variable {J : Type w} [LinearOrder J]
-
-variable {X Y : J → C} (f : ∀ j, X j ⟶ Y j)
+variable {J : Type w} [LinearOrder J] {X Y : J → C} (f : ∀ j, X j ⟶ Y j)
 
 namespace transfiniteCompositionOfShapeSigmaMap
 
 open Classical in
+/-- Given a family of morphisms `f k : X k ⟶ Y k` for all `k : J`, and `i : J`,
+this is the family of objects `J → C` when sends `j` to `X j` when `i ≤ j`
+and `Y j` otherwise. -/
 def obj (_ : ∀ j, X j ⟶ Y j) (i j : J) : C :=
   if i ≤ j then X j else Y j
 
-def objIso₁ (i j : J) (hij : i ≤ j) : obj f i j ≅ X j :=
+/-- `obj f i j ≅ X j` identifies to `X j` when `i ≤ j`. -/
+def objIso₁ (i j : J) (hij : i ≤ j := by grind) : obj f i j ≅ X j :=
   eqToIso (dite_eq_left hij)
 
-def objIso₂ (i j : J) (hij : j < i) : obj f i j ≅ Y j :=
+/-- `obj f i j ≅ X j` identifies to `Y j` when `j < i`. -/
+def objIso₂ (i j : J) (hij : j < i := by grind) : obj f i j ≅ Y j :=
   eqToIso (dite_eq_right (by simpa using hij))
 
-def map (i₁ i₂ : J) (h : i₁ ≤ i₂) (j : J) :
+/-- The obvious morphism `obj f i₁ j ⟶ obj f i₂ j` when `i₁ ≤ i₂`. -/
+def map (i₁ i₂ j : J) (h : i₁ ≤ i₂ := by grind) :
     obj f i₁ j ⟶ obj f i₂ j :=
   if hi₂ : i₂ ≤ j then
-    (objIso₁ f i₁ j (by grind)).hom ≫ (objIso₁ f i₂ j hi₂).inv
+    (objIso₁ f i₁ j).hom ≫ (objIso₁ f i₂ j hi₂).inv
   else
     if hi₁ : i₁ ≤ j then
-      (objIso₁ f i₁ j hi₁).hom ≫ f j ≫ (objIso₂ f i₂ j (by grind)).inv
+      (objIso₁ f i₁ j hi₁).hom ≫ f j ≫ (objIso₂ f i₂ j).inv
     else
-      (objIso₂ f i₁ j (by grind)).hom ≫ (objIso₂ f i₂ j (by grind)).inv
+      (objIso₂ f i₁ j).hom ≫ (objIso₂ f i₂ j).inv
 
-lemma map_eq_of_le₂ (i₁ i₂ : J) (h : i₁ ≤ i₂) (j : J) (hi₂ : i₂ ≤ j) :
-    map f i₁ i₂ h j = (objIso₁ f i₁ j (by grind)).hom ≫ (objIso₁ f i₂ j hi₂).inv := by
+lemma map_eq_of_le₂ (i₁ i₂ j : J) (h : i₁ ≤ i₂ := by grind) (hi₂ : i₂ ≤ j := by grind) :
+    map f i₁ i₂ j h = (objIso₁ f i₁ j).hom ≫ (objIso₁ f i₂ j hi₂).inv := by
   grind [map]
 
 @[simp]
 lemma map_refl (i j : J) :
-    map f i i (by rfl) j = 𝟙 _ := by
+    map f i i j = 𝟙 _ := by
   grind [map]
 
 @[reassoc (attr := simp)]
-lemma map_trans (i₁ i₂ i₃ : J) (hi₁₂ : i₁ ≤ i₂) (hi₂₃ : i₂ ≤ i₃) (j : J) :
-    map f i₁ i₂ hi₁₂ j ≫ map f i₂ i₃ hi₂₃ j = map f i₁ i₃ (hi₁₂.trans hi₂₃) j := by
+lemma map_trans (i₁ i₂ i₃ j : J) (hi₁₂ : i₁ ≤ i₂ := by grind) (hi₂₃ : i₂ ≤ i₃ := by grind) :
+    map f i₁ i₂ j hi₁₂ ≫ map f i₂ i₃ j hi₂₃ = map f i₁ i₃ j := by
   grind [map]
 
 open Classical in
+/-- The morphism `obj f i j ⟶ Y j` for all `j : J`. -/
 def objι (i j : J) :
     obj f i j ⟶ Y j :=
   if hi : i ≤ j then
@@ -74,62 +79,61 @@ def objι (i j : J) :
     (objIso₂ f i j (by grind)).hom
 
 @[reassoc (attr := simp)]
-lemma objIso₁_inv_objι (i j : J) (hi : i ≤ j) :
-    (objIso₁ f i j hi).inv ≫ objι f i j = f j:= by
+lemma objIso₁_inv_objι (i j : J) (hi : i ≤ j := by grind) :
+    (objIso₁ f i j hi).inv ≫ objι f i j = f j := by
   grind [objι]
 
 @[reassoc (attr := simp)]
-lemma map_objι (i₁ i₂ : J) (hi : i₁ ≤ i₂) (j : J) :
-    map f i₁ i₂ hi j ≫ objι f i₂ j = objι f i₁ j := by
+lemma map_objι (i₁ i₂ j : J) (hi : i₁ ≤ i₂ := by grind) :
+    map f i₁ i₂ j hi ≫ objι f i₂ j = objι f i₁ j := by
   grind [map, objι]
 
 @[reassoc (attr := simp)]
-lemma objIso₂_inv_map (i₁ i₂ : J) (hi : i₁ ≤ i₂) (j : J) (hi₁ : j < i₁) :
-    (objIso₂ f i₁ j hi₁).inv ≫ map f i₁ i₂ hi j = (objIso₂ f i₂ j (by grind)).inv := by
+lemma objIso₂_inv_map (i₁ i₂ j : J) (hi : i₁ ≤ i₂ := by grind) (hi₁ : j < i₁ := by grind) :
+    (objIso₂ f i₁ j hi₁).inv ≫ map f i₁ i₂ j hi = (objIso₂ f i₂ j (by grind)).inv := by
   grind [map]
 
+/-- Given a family of morphisms `f k : X k ⟶ Y k` for `k : J`, this is the bifunctor
+`J ⥤ Discrete J ⥤ C` which sends `i : J` to the functor `Discrete J ⥤ C` which
+sends `j` to `obj f i j`, which is `X j` when `i ≤ j` and `Y j` otherwise. -/
 @[simps, implicit_reducible]
 def diagramFunctor :
     J ⥤ Discrete J ⥤ C where
   obj i := Discrete.functor (obj f i)
-  map {i₁ i₂} g := Discrete.natTrans (fun ⟨j⟩ ↦ map f i₁ i₂ (leOfHom g) j)
+  map {i₁ i₂} g := Discrete.natTrans (fun ⟨j⟩ ↦ map f i₁ i₂ j (leOfHom g))
 
 instance (j : J) [OrderBot J] [SuccOrder J] :
-    ((diagramFunctor f).flip.obj (.mk j)).IsWellOrderContinuous where
+    ((diagramFunctor f).flip.obj ⟨j⟩).IsWellOrderContinuous where
   nonempty_isColimit m hm := by
-    by_cases h : m ≤ j
+    by_cases! h : m ≤ j
     · exact ⟨{
         desc s := (objIso₁ f m j h).hom ≫ (objIso₁ f ⊥ j bot_le).inv ≫
           s.ι.app ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩
         fac s k := by
-          rw [← s.w (show ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩ ⟶ k from homOfLE bot_le)]
+          rw [← s.w (homOfLE bot_le : ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩ ⟶ k)]
           dsimp
           grind [map]
         uniq s l hl := by
-          simp [← hl ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩, map_eq_of_le₂ f _ _ bot_le j h]
+          simp [← hl ⟨⊥, Order.IsSuccLimit.bot_lt hm⟩, map_eq_of_le₂ f _ _ j bot_le h]
       }⟩
-    · simp only [not_le] at h
-      exact ⟨{
+    · exact ⟨{
         desc s := (objIso₂ f m j h).hom ≫
             (objIso₂ f _ _ (Order.lt_succ_of_not_isMax (not_isMax_iff.2 ⟨_, h⟩))).inv ≫
             s.ι.app ⟨Order.succ j, hm.succ_lt_iff.2 h⟩
         fac s k := by
           dsimp
-          by_cases hk : Order.succ j ≤ k
-          · rw [← s.w (show ⟨Order.succ j, hm.succ_lt_iff.2 h⟩ ⟶ k from homOfLE hk)]
+          by_cases! hk : Order.succ j ≤ k
+          · rw [← s.w (homOfLE hk : ⟨Order.succ j, hm.succ_lt_iff.2 h⟩ ⟶ k)]
             dsimp
             grind [map]
-          · simp only [not_le] at hk
-            rw [← s.w (show k ⟶ ⟨Order.succ j, hm.succ_lt_iff.2 h⟩ from homOfLE hk.le)]
+          · rw [← s.w (homOfLE hk.le : k ⟶ ⟨Order.succ j, hm.succ_lt_iff.2 h⟩)]
             dsimp
             grind [map]
         uniq s l hl := by simp [← hl ⟨Order.succ j, hm.succ_lt_iff.2 h⟩]
       }⟩
 
-variable [HasCoproductsOfShape J C] in
-noncomputable def isoBot [OrderBot J] : ∐ (obj f ⊥) ≅ ∐ X :=
-  Sigma.mapIso (fun j ↦ objIso₁ f ⊥ j bot_le)
-
+/-- Given a family of morphisms `f k : X k ⟶ Y k` for `k : J`, this is the cocone
+the functor `diagramFunctor f : J ⥤ Discrete J ⥤ C` with point `Discrete.fnctor Y`. -/
 @[simps, implicit_reducible]
 def cocone : Cocone (diagramFunctor f) where
   pt := Discrete.functor Y
@@ -141,12 +145,11 @@ def isColimitCocone [SuccOrder J] [NoMaxOrder J] :
     { desc s := (objIso₂ f (Order.succ j) j (Order.lt_succ j)).inv ≫
         s.ι.app (Order.succ j)
       fac s i := by
-        by_cases hij : i ≤ Order.succ j
+        by_cases! hij : i ≤ Order.succ j
         · rw [← s.w (homOfLE hij)]
           dsimp
           grind [map, objι]
-        · simp only [not_le] at hij
-          have : ¬ i ≤ j := by
+        · have : ¬ i ≤ j := by
             simp only [not_le]
             exact lt_of_le_of_lt (Order.le_succ j) hij
           rw [← s.w (homOfLE hij.le)]
@@ -192,7 +195,7 @@ lemma isPushout (i : J) :
     have hφ₁ (s) :
         (objIso₂ f _ _ (Order.lt_succ i)).inv ≫ φ s i = s.inr := by simp [φ]
     have hφ₂ (s) (j : J) :
-        map f _ _ (Order.le_succ i) j ≫ φ s j = Sigma.ι (obj f i) j ≫ s.inl := by
+        map f _ _ j ≫ φ s j = Sigma.ι (obj f i) j ≫ s.inl := by
       dsimp [φ]
       split_ifs with h₁ h₂
       · simp [map, dite_eq_left h₁]
@@ -208,17 +211,17 @@ lemma isPushout (i : J) :
     by_cases hij : i = j
     · subst hij
       rw [Category.assoc] at hl₂
-      rw [← cancel_epi ((objIso₂ f (Order.succ i) i (Order.lt_succ i)).inv), hl₂, hφ₁]
+      rw [← cancel_epi ((objIso₂ f (Order.succ i) i).inv), hl₂, hφ₁]
     · replace hl₁ := Sigma.ι _ j ≫= hl₁
       simp only [ι_colimMap_assoc, ← hφ₂, Discrete.functor_obj_eq_as,
         Discrete.natTrans_app, diagramFunctor_obj, diagramFunctor_map] at hl₁
-      have : IsIso (map f _ _ (Order.le_succ i) j) := by
+      have : IsIso (map f i (Order.succ i) j) := by
         dsimp [map]
         split_ifs
         · infer_instance
         · grind
         · infer_instance
-      rwa [← cancel_epi (map f _ _ (Order.le_succ i) j)]⟩
+      rwa [← cancel_epi (map f i (Order.succ i) j)]⟩
 
 end transfiniteCompositionOfShapeSigmaMap
 
@@ -231,11 +234,10 @@ noncomputable def transfiniteCompositionOfShapeSigmaMap :
     TransfiniteCompositionOfShape (MorphismProperty.ofHoms f).pushouts J
       (Limits.Sigma.map f) where
   F := diagramFunctor f ⋙ colim
-  isoBot := isoBot f
+  isoBot := Sigma.mapIso (fun j ↦ objIso₁ f ⊥ j bot_le)
   incl := { app i := colim.map ((cocone f).ι.app i) }
   isColimit := isColimitOfPreserves colim (isColimitCocone f)
   map_mem i hi := MorphismProperty.pushouts_mk _ (isPushout f i) ⟨i⟩
-  fac := by dsimp [isoBot]; cat_disch
 
 instance [W.IsStableUnderTransfiniteCompositionOfShape J]
     [W.IsStableUnderCobaseChange] :
@@ -329,41 +331,12 @@ instance [W.ContainsIdentities] [W.RespectsIso] :
 
 instance [HasFiniteCoproducts C] [W.IsMultiplicative]
     [W.IsStableUnderCobaseChange] :
-    W.IsStableUnderCoproductsOfShape WalkingPair := by
-  suffices ∀ {X₁ X₂ Y₁ Y₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂),
-      W f₁ → W f₂ → W (coprod.map f₁ f₂) by
-    constructor
-    intro Z₁ Z₂ c₁ c₂ hc₁ hc₂ f hf φ hφ
-    replace hc₁ := (IsColimit.precomposeInvEquiv (diagramIsoPair Z₁) _).symm hc₁
-    replace hc₂ := (IsColimit.precomposeInvEquiv (diagramIsoPair Z₂) _).symm hc₂
-    let e₁ := IsColimit.coconePointUniqueUpToIso (coprodIsCoprod _ _) hc₁
-    let e₂ := IsColimit.coconePointUniqueUpToIso (coprodIsCoprod _ _) hc₂
-    have inl_e₁_hom : coprod.inl ≫ e₁.hom = c₁.ι.app (.mk (.left)) := by
-      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coprodIsCoprod _ _) hc₁ (.mk (.left))
-    have inr_e₁_hom : coprod.inr ≫ e₁.hom = c₁.ι.app (.mk (.right)) := by
-      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coprodIsCoprod _ _) hc₁ (.mk (.right))
-    have inl_e₂_hom : coprod.inl ≫ e₂.hom = c₂.ι.app (.mk (.left)) := by
-      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coprodIsCoprod _ _) hc₂ (.mk (.left))
-    have inr_e₂_hom : coprod.inr ≫ e₂.hom = c₂.ι.app (.mk (.right)) := by
-      simpa using IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coprodIsCoprod _ _) hc₂ (.mk (.right))
-    refine (W.arrow_mk_iso_iff ?_).1
-      (this _ _ (hf (.mk .left)) (hf (.mk .right)))
-    refine Arrow.isoMk e₁ e₂ ?_
-    dsimp
-    ext
-    · simpa [reassoc_of% inl_e₁_hom, inl_e₂_hom] using hφ (.mk .left)
-    · simpa [reassoc_of% inr_e₁_hom, inr_e₂_hom] using hφ (.mk .right)
-  intro X₁ X₂ Y₁ Y₂ f₁ f₂ hf₁ hf₂
-  have h₁ : W (coprod.map f₁ (𝟙 X₂)) :=
-    W.of_isPushout (IsPushout.of_coprod_inl_with_id f₁ X₂) hf₁
-  have h₂ : W (coprod.map (𝟙 Y₁) f₂) :=
-    W.of_isPushout (IsPushout.of_coprod_inr_with_id Y₁ f₂) hf₂
-  convert W.comp_mem _ _ h₁ h₂
-  cat_disch
+    W.IsStableUnderCoproductsOfShape WalkingPair :=
+  .mk_walkingPair
+    (fun {X₁ X₂ Y₁ Y₂} f₁ f₂ _ _ hf₁ hf₂ ↦ by
+      rw [show coprod.map f₁ f₂ = coprod.map f₁ (𝟙 X₂) ≫ coprod.map (𝟙 Y₁) f₂ by cat_disch]
+      exact W.comp_mem _ _ (W.of_isPushout (IsPushout.of_coprod_inl_with_id f₁ X₂) hf₁)
+        (W.of_isPushout (IsPushout.of_coprod_inr_with_id Y₁ f₂) hf₂))
 
 instance [HasFiniteCoproducts C] [W.IsMultiplicative]
     [W.IsStableUnderCobaseChange] : W.IsStableUnderFiniteCoproducts :=
