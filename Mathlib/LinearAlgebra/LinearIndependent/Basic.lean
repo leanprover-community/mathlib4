@@ -140,7 +140,7 @@ theorem LinearIndepOn.map_injOn (hv : LinearIndepOn R v s) (f : M →ₗ[R] M')
   (f.linearIndepOn_iff_of_injOn hf_inj).mpr hv
 
 /-- A family of vectors in a submodule is linearly independent iff it is linearly independent
-    in the ambient space. -/
+in the ambient space. -/
 theorem Submodule.linearIndependent_subtype_comp_iff (p : Submodule R M) {v : ι → p} :
     LinearIndependent R (p.subtype ∘ v) ↔ LinearIndependent R v :=
   LinearMap.linearIndependent_iff_of_injOn _ p.subtype_injective.injOn
