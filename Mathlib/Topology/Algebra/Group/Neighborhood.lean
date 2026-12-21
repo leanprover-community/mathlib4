@@ -24,17 +24,11 @@ open Set Filter Function Topology Pointwise
 
 variable {G : Type*}
 
-section IsTopologicalGroup
+section Group
+variable [TopologicalSpace G] [Group G]
 
-variable [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-
-@[to_additive exists_nhds_half_neg]
-theorem exists_nhds_split_inv {s : Set G} (hs : s ∈ 𝓝 (1 : G)) :
-    ∃ V ∈ 𝓝 (1 : G), ∀ v ∈ V, ∀ w ∈ V, v / w ∈ s := by
-  have : (fun p : G × G => p.1 * p.2⁻¹) ⁻¹' s ∈ 𝓝 ((1, 1) : G × G) :=
-    continuousAt_fst.mul continuousAt_snd.inv (by simpa)
-  simpa only [div_eq_mul_inv, nhds_prod_eq, mem_prod_self_iff, prod_subset_iff, mem_preimage] using
-    this
+section SeparatelyContinuousMul
+variable [SeparatelyContinuousMul G]
 
 @[to_additive]
 theorem nhds_translation_mul_inv (x : G) : comap (· * x⁻¹) (𝓝 1) = 𝓝 x :=
@@ -72,11 +66,6 @@ theorem Filter.HasBasis.nhds_of_one' {ι : Sort*} {p : ι → Prop} {s : ι → 
     (𝓝 x).HasBasis p fun i ↦ x • (s i) := by
   rw [← map_mul_left_nhds_one x]
   exact hb.map (x * ·)
-
-@[to_additive]
-theorem Filter.HasBasis.nhds_one_inv {ι : Sort*} {p : ι → Prop} {U : ι → Set G}
-    (hU : (𝓝 1).HasBasis p U) : (𝓝 1).HasBasis p fun i ↦ (U i)⁻¹ := by
-  simpa [← nhds_inv] using hU.inv
 
 @[to_additive]
 theorem mem_closure_iff_nhds_one {x : G} {s : Set G} :
@@ -257,6 +246,24 @@ theorem IsTopologicalGroup.of_comm_of_nhds_one {G : Type*} [CommGroup G] [Topolo
     (hleft : ∀ x₀ : G, 𝓝 x₀ = map (x₀ * ·) (𝓝 1)) : IsTopologicalGroup G :=
   IsTopologicalGroup.of_nhds_one hmul hinv hleft (by simpa using! tendsto_id)
 
+end SeparatelyContinuousMul
+
+section IsTopologicalGroup
+variable [IsTopologicalGroup G]
+
+@[to_additive exists_nhds_half_neg]
+theorem exists_nhds_split_inv {s : Set G} (hs : s ∈ 𝓝 (1 : G)) :
+    ∃ V ∈ 𝓝 (1 : G), ∀ v ∈ V, ∀ w ∈ V, v / w ∈ s := by
+  have : (fun p : G × G => p.1 * p.2⁻¹) ⁻¹' s ∈ 𝓝 ((1, 1) : G × G) :=
+    continuousAt_fst.mul continuousAt_snd.inv (by simpa)
+  simpa only [div_eq_mul_inv, nhds_prod_eq, mem_prod_self_iff, prod_subset_iff, mem_preimage] using
+    this
+
+@[to_additive]
+theorem Filter.HasBasis.nhds_one_inv {ι : Sort*} {p : ι → Prop} {U : ι → Set G}
+    (hU : (𝓝 1).HasBasis p U) : (𝓝 1).HasBasis p fun i ↦ (U i)⁻¹ := by
+  simpa [← nhds_inv] using hU.inv
+
 variable (G) in
 /-- Any first countable topological group has an antitone neighborhood basis `u : ℕ → Set G` for
 which `(u (n + 1)) ^ 2 ⊆ u n`. The existence of such a neighborhood basis is a key tool for
@@ -283,14 +290,6 @@ theorem IsTopologicalGroup.exists_antitone_basis_nhds_one [FirstCountableTopolog
   obtain ⟨φ, -, hφ, φ_anti_basis⟩ := HasAntitoneBasis.subbasis_with_rel ⟨hu, u_anti⟩ event_mul
   exact ⟨u ∘ φ, φ_anti_basis, fun n => hφ n.lt_succ_self⟩
 
-end IsTopologicalGroup
-
-section NhdsMul
-
-section
-
-variable [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-
 @[to_additive]
 theorem nhds_mul (x y : G) : 𝓝 (x * y) = 𝓝 x * 𝓝 y :=
   calc
@@ -308,6 +307,4 @@ def nhdsMulHom : G →ₙ* Filter G where
   toFun := 𝓝
   map_mul' _ _ := nhds_mul _ _
 
-end
-
-end NhdsMul
+end IsTopologicalGroup
