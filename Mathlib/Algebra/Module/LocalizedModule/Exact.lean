@@ -13,8 +13,8 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 
 ## Main definitions
 
-- `LocalizedModule.map_exact`: Localization of modules is an exact functor.
-- `IsLocalizedModule.map_exact`: A variant expressed in terms of `IsLocalizedModule`.
+* `LocalizedModule.map_exact`: Localization of modules is an exact functor.
+* `IsLocalizedModule.map_exact`: A variant expressed in terms of `IsLocalizedModule`.
 -/
 
 public section

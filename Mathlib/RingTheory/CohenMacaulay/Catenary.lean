@@ -58,7 +58,7 @@ lemma Ideal.ofList_height_eq_length_of_isWeaklyRegular (rs : List R) (reg : IsWe
       have : (rs.take n).take i  = rs.take i := by
         simp [List.take_take, (lt_of_lt_of_eq hi len').le]
       rw [List.getElem_take, this]
-      exact reg.1 i (lt_of_lt_of_le hi (rs.length_take_le' n))
+      exact reg.regular_mod_prev i (lt_of_lt_of_le hi (rs.length_take_le' n))
     have := hq.isPrime
     have le := (hn (rs.take n) reg' (ne_top_of_le_ne_top h (Ideal.span_mono
       (fun r hr ↦ List.mem_of_mem_take hr))) len').trans (Ideal.height_mono hq.1.2)
@@ -67,7 +67,7 @@ lemma Ideal.ofList_height_eq_length_of_isWeaklyRegular (rs : List R) (reg : IsWe
     have p_min : p ∈ (Module.annihilator R
       (R ⧸ Ideal.ofList (rs.take n) • (⊤ : Ideal R))).minimalPrimes := by
       simpa [← eq, Ideal.annihilator_quotient] using hq
-    absurd IsSMulRegular.notMem_of_mem_minimalPrimes (reg.1 n (by simp [len])) p_min
+    absurd IsSMulRegular.notMem_of_mem_minimalPrimes (reg.regular_mod_prev n (by simp [len])) p_min
     apply hp.le
     apply (Ideal.subset_span _)
     simp
@@ -215,7 +215,7 @@ lemma isRegular_of_maximalIdeal_mem_ofList_minimalPrimes
         have eq := ModuleCat.depth_eq_supportDim_of_cohenMacaulay (ModuleCat.of R R)
         rw [depth_eq_dim_quotient_associated_prime_of_isCohenMacaulay p (ModuleCat.of R R) ass,
           Module.supportDim_self_eq_ringKrullDim, WithBot.coe_unbot] at eq
-        have : Nontrivial (R ⧸ p) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ass.1)
+        have : Nontrivial (R ⧸ p) := Ideal.Quotient.nontrivial_iff.mpr ass.toIsPrime.ne_top
         have : IsLocalHom (Ideal.Quotient.mk p) :=
           IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
         have : IsLocalRing (R ⧸ p) :=
@@ -283,8 +283,9 @@ lemma isRegular_of_ofList_height_eq_length_of_isCohenMacaulayLocalRing [IsCohenM
   · rcases maximalIdeal_mem_ofList_append_minimalPrimes_of_ofList_height_eq_length rs mem ht with
       ⟨rs', min, len⟩
     rw [← Nat.cast_add, ← List.length_append] at len
-    have := (isRegular_of_maximalIdeal_mem_ofList_minimalPrimes _ min len).1.1 i
-      (lt_of_lt_of_eq (Nat.lt_add_right rs'.length hi) List.length_append.symm)
+    have := (isRegular_of_maximalIdeal_mem_ofList_minimalPrimes _ min
+      len).toIsWeaklyRegular.regular_mod_prev i (lt_of_lt_of_eq (Nat.lt_add_right rs'.length hi)
+        List.length_append.symm)
     rw [List.take_append_of_le_length (le_of_lt hi)] at this
     simpa [List.getElem_append_left' hi rs'] using this
   · simpa using! (ne_top_of_le_ne_top Ideal.IsPrime.ne_top' (span_le.mpr (mem ·))).symm
@@ -294,7 +295,7 @@ lemma Ideal.depth_le_height [IsLocalRing R] (I : Ideal R) (netop : I ≠ ⊤) :
   simp only [IsLocalRing.ideal_depth_eq_sSup_length_isRegular I netop (ModuleCat.of R R),
     exists_prop, sSup_le_iff, Set.mem_ofPred_eq, forall_exists_index, and_imp]
   intro n rs reg mem len
-  simpa [← len, ← ofList_height_eq_length_of_isWeaklyRegular' rs reg.1
+  simpa [← len, ← ofList_height_eq_length_of_isWeaklyRegular' rs reg.toIsWeaklyRegular
     (fun r hr ↦ le_maximalIdeal netop (mem r hr))] using! Ideal.height_mono (span_le.mpr (mem ·))
 
 lemma Ideal.exist_isRegular_length_eq_height [IsCohenMacaulayLocalRing R]
@@ -303,9 +304,9 @@ lemma Ideal.exist_isRegular_length_eq_height [IsCohenMacaulayLocalRing R]
   rcases Ideal.exists_spanRank_eq_and_height_eq I netop with ⟨J, le, rank, ht⟩
   simp only [Submodule.fg_iff_spanRank_eq_spanFinrank.mpr
       ((isNoetherianRing_iff_ideal_fg R).mp ‹_› J), Cardinal.nat_eq_ofENat] at rank
-  obtain ⟨⟨s, span⟩, hs⟩ : ∃ s : { s : Finset R // Submodule.span R s = J}, s.1.card =
+  obtain ⟨⟨s, span⟩, hs⟩ : ∃ s : { s : Finset R // Submodule.span R s = J}, s.val.card =
     Submodule.spanFinrank J := by
-    have : {x | ∃ s : { s : Finset R // Submodule.span R s = J}, s.1.card = x}.Nonempty := by
+    have : {x | ∃ s : { s : Finset R // Submodule.span R s = J}, s.val.card = x}.Nonempty := by
       rcases (isNoetherianRing_iff_ideal_fg R).mp ‹_› J with ⟨s, hs⟩
       use s.card, ⟨s, hs⟩
     simpa only [Submodule.spanFinrank_eq_iInf J, iInf, Set.range] using! Nat.sInf_mem this
@@ -331,7 +332,7 @@ lemma Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime [IsCohen
   have mem' := (fun r hr ↦ le_maximalIdeal_of_isPrime p (mem r hr))
   have CM := (quotient_regular_isCohenMacaulay_iff_isCohenMacaulay (ModuleCat.of R R) rs reg).mp
     ((isCohenMacaulayLocalRing_iff R).mp ‹_›)
-  have ht_eq := Ideal.ofList_height_eq_length_of_isWeaklyRegular' rs reg.1 mem'
+  have ht_eq := Ideal.ofList_height_eq_length_of_isWeaklyRegular' rs reg.toIsWeaklyRegular mem'
   rw [← len, (isCohenMacaulayLocalRing_def R).mp ‹_›,
     ← depth_quotient_isRegular_add_length_eq_depth (ModuleCat.of R R) rs reg]
   have ass : p ∈ associatedPrimes R (R ⧸ ofList rs • (⊤ : Ideal R)) := by
@@ -350,13 +351,13 @@ lemma ringKrullDim_quotient_eq_iSup_quotient_minimalPrimes (I : Ideal R) :
   apply le_antisymm
   · simp only [ringKrullDim_quotient, Order.krullDim, iSup_le_iff]
     intro sp
-    have := sp.head.1.isPrime
-    rcases Ideal.exists_minimalPrimes_le ((PrimeSpectrum.mem_zeroLocus _ _).mp sp.head.2) with
-      ⟨p, min, le⟩
+    have := sp.head.val.isPrime
+    rcases Ideal.exists_minimalPrimes_le
+      ((PrimeSpectrum.mem_zeroLocus _ _).mp sp.head.property) with ⟨p, min, le⟩
     apply le_trans _ (le_biSup _ min)
     let sp' : LTSeries (PrimeSpectrum.zeroLocus (p : Set R)) := {
       length := sp.length
-      toFun i := ⟨(sp.toFun i).1, le_trans le (Subtype.coe_le_coe.mpr (LTSeries.head_le sp i))⟩
+      toFun i := ⟨(sp.toFun i).val, le_trans le (Subtype.coe_le_coe.mpr (LTSeries.head_le sp i))⟩
       step i := sp.step i }
     convert le_iSup _ sp'
     rfl
@@ -373,13 +374,13 @@ lemma Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim [IsCohenMacaulayLoc
   have fin : Finite min := finite_minimalPrimes_of_isNoetherianRing R I
   have non : Nonempty min :=  Ideal.nonempty_minimalPrimes netop
   apply le_antisymm
-  · let f : min → WithBot ℕ∞ := fun x ↦ ringKrullDim (R ⧸ x.1)
+  · let f : min → WithBot ℕ∞ := fun x ↦ ringKrullDim (R ⧸ x.val)
     rcases exists_eq_ciSup_of_finite (f := f) with ⟨p, hp⟩
-    have := p.2.isPrime
-    rw [← hp, ← Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime p.1]
+    have := p.property.isPrime
+    rw [← hp, ← Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime p.val]
     apply add_le_add_left (WithBot.coe_le_coe.mpr (iInf_le_iff.mpr fun b a ↦ a p))
-  · let g : min → ℕ∞ := fun x ↦ x.1.height
+  · let g : min → ℕ∞ := fun x ↦ x.val.height
     rcases exists_eq_ciInf_of_finite (f := g) with ⟨p, hp⟩
-    have := p.2.isPrime
-    rw [← hp, ← Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime p.1]
+    have := p.property.isPrime
+    rw [← hp, ← Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime p.val]
     apply add_le_add_right (le_iSup_iff.mpr fun b a ↦ a p)
