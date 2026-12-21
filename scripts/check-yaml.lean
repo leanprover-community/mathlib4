@@ -8,6 +8,9 @@ module
 import Lean.Data.Json
 import Lean.Linter.Deprecated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Script to check `undergrad.yaml`, `overview.yaml`, `100.yaml` and `1000.yaml`
 
 This assumes `yaml_check.py` has first translated these to `json` files.
@@ -49,7 +52,7 @@ def processDb (env : Environment) (file : String) : IO Bool := do
 
 public unsafe def main : IO Unit := do
   initSearchPath (← findSysroot)
-  withImportModules #[`Mathlib, `Archive] ∅ (trustLevel := 1024) fun env => do
+  withImportModules #[`Mathlib, `Archive, `Counterexamples] ∅ (trustLevel := 1024) fun env => do
     let results ← databases.mapM (fun p ↦ processDb env p)
     unless results.all id do
       IO.Process.exit 1

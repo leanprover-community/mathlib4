@@ -5,14 +5,12 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Ordering.Basic
 public import Mathlib.Order.OrderDual
 
 /-!
 # Comparison
 
 This file provides basic results about orderings and comparison in linear orders.
-
 
 ## Definitions
 
@@ -23,7 +21,6 @@ This file provides basic results about orderings and comparison in linear orders
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 

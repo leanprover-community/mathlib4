@@ -9,7 +9,6 @@ public import Mathlib.Data.Set.NAry
 public import Mathlib.Order.Bounds.Basic
 
 /-!
-
 # Images of upper/lower bounds under monotone functions
 
 In this file we prove various results about the behaviour of bounds under monotone/antitone maps.
@@ -312,7 +311,7 @@ end AntitoneMonotone
 end Image2
 
 section IsCofinalFor
-variable {α β : Type*} [Preorder α] [Preorder β] {s t : Set α} {f : α → β}
+variable {α β : Type*} [Preorder α] [Preorder β] {s t : Set α} {f : α → β} {g : β → α}
 
 @[to_dual]
 lemma IsCofinalFor.image_of_monotone (hst : IsCofinalFor s t) (hf : Monotone f) :
@@ -329,6 +328,27 @@ lemma IsCofinalFor.image_of_antitone (hst : IsCofinalFor s t) (hf : Antitone f) 
   rintro a ha
   obtain ⟨b, hb, hab⟩ := hst ha
   exact ⟨b, hb, hf hab⟩
+
+-- TODO: prove from the previous theorem
+theorem IsCofinal.image (hs : IsCofinal s) (hf : Monotone f)
+    (hf' : IsCofinal (.range f)) : IsCofinal (f '' s) := by
+  intro a
+  obtain ⟨_, ⟨b, rfl⟩, hb⟩ := hf' a
+  obtain ⟨c, hc, hc'⟩ := hs b
+  exact ⟨_, mem_image_of_mem f hc, hb.trans (hf hc')⟩
+
+/-- A cofinal subset of a cofinal subset is cofinal. -/
+theorem IsCofinal.trans {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
+    IsCofinal (Subtype.val '' t) :=
+  ht.image (Subtype.val_monotone _) (by simpa)
+
+theorem GaloisConnection.isCofinal_range (h : GaloisConnection g f) :
+    IsCofinal (range f) :=
+  fun a ↦ ⟨_, mem_range_self _, GaloisConnection.le_u_l h a⟩
+
+theorem GaloisConnection.map_isCofinal (h : GaloisConnection g f) (hs : IsCofinal s) :
+    IsCofinal (f '' s) :=
+  hs.image h.monotone_u h.isCofinal_range
 
 end IsCofinalFor
 
@@ -366,6 +386,7 @@ theorem isLUB_prod {s : Set (α × β)} {p : α × β} :
       ⟨H.1.2 <| monotone_fst.mem_upperBounds_image hq,
         H.2.2 <| monotone_snd.mem_upperBounds_image hq⟩
 
+@[to_dual]
 lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {g : α × β → γ}
     (hg : Monotone g) {d : Set (α × β)} (hd : DirectedOn (· ≤ ·) d) :
     upperBounds (g '' d) = upperBounds (g '' (Prod.fst '' d) ×ˢ (Prod.snd '' d)) := le_antisymm
@@ -373,7 +394,6 @@ lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {
   (upperBounds_mono_set (image_mono subset_fst_image_prod_snd_image))
 
 end Prod
-
 
 section Pi
 

@@ -11,6 +11,9 @@ import Mathlib.Tactic.Linter.TextBased
 import ImportGraph.Imports.FromSource
 import Cli.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open ImportGraph
 
 /-!
@@ -20,8 +23,9 @@ This file defines the `lint-style` executable which runs all text-based style li
 The linters themselves are defined in `Mathlib/Tactic/Linter/TextBased.lean`.
 
 In addition, this checks that
-- `Mathlib.Init` is (transitively) imported in all of mathlib, and
-- every file in `scripts` is documented in its top-level README.
+
+* `Mathlib.Init` is (transitively) imported in all of mathlib, and
+* every file in `scripts` is documented in its top-level README.
 -/
 
 open Cli Lean.Linter Mathlib.Linter.TextBased System.FilePath
@@ -178,7 +182,7 @@ def undocumentedScripts (opts : LinterOptions) : IO Nat := do
   -- Check if the README text contains each file enclosed in backticks.
   let readme : String ← IO.FS.readFile ("scripts" / "README.md")
   -- These are data files for linter exceptions: don't complain about these *for now*.
-  let dataFiles := #["noshake.json", "nolints-style.txt"]
+  let dataFiles := #["nolints-style.txt"]
   let undocumented := allScripts.filter fun script ↦
     !readme.contains s!"`{script}`" && !dataFiles.contains script
   if undocumented.size > 0 then

@@ -6,7 +6,8 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Int.Notation
-public import Mathlib.Tactic.Push.Attr
+
+import Mathlib.Tactic.Push.Attr
 
 /-!
 # Cast of integers to function types
@@ -29,7 +30,7 @@ variable {ι : Type*} {π : ι → Type*} [∀ i, IntCast (π i)]
 instance instIntCast : IntCast (∀ i, π i) where intCast n _ := n
 
 @[simp]
-theorem intCast_apply (n : ℤ) (i : ι) : (n : ∀ i, π i) i = n :=
+protected theorem intCast_apply (n : ℤ) (i : ι) : (n : ∀ i, π i) i = n :=
   rfl
 
 @[push ←]
