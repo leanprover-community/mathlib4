@@ -183,8 +183,7 @@ lemma sheafComposeNatTrans_app_uniq (P : Cᵒᵖ ⥤ A)
     α = (sheafComposeNatTrans J F adj₁ adj₂).app P := by
   apply (adj₂.homEquiv _ _).injective
   dsimp [ObjectProperty.ι_obj, sheafComposeNatTrans, id_obj]
-  rw [Equiv.apply_symm_apply]
-  rw [← hα]
+  rw [Equiv.apply_symm_apply, ← hα]
   apply adj₂.homEquiv_unit
 
 lemma GrothendieckTopology.preservesSheafification_iff_of_adjunctions_of_hasSheafCompose :
