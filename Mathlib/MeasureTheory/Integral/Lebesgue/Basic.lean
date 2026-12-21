@@ -304,10 +304,15 @@ theorem setLIntegral_congr_fun {f g : α → ℝ≥0∞} {s : Set α} (hs : Meas
     (hfg : EqOn f g s) : ∫⁻ x in s, f x ∂μ = ∫⁻ x in s, g x ∂μ :=
   setLIntegral_congr_fun₀ hs.nullMeasurableSet hfg
 
-lemma setLIntegral_eq_zero {f : α → ℝ≥0∞} {s : Set α} (h's : EqOn f 0 s) :
+lemma setLIntegral_eq_zero_ae {f : α → ℝ≥0∞} {s : Set α} (h's : ∀ᵐ x ∂μ, x ∈ s → f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
-  grw [setLIntegral_le_mul, zero_mul]
-  exact fun x hx ↦ (h's hx).le
+  simp only [← nonpos_iff_eq_zero] at h's
+  grw [setLIntegral_mono_ae aemeasurable_const h's]
+  simp
+
+lemma setLIntegral_eq_zero {f : α → ℝ≥0∞} {s : Set α} (h's : EqOn f 0 s) :
+    ∫⁻ x in s, f x ∂μ = 0 :=
+  setLIntegral_eq_zero_ae <| .of_forall h's
 
 @[deprecated (since := "2026-12-20")]
 alias setLIntegral_eq_zero₀ := setLIntegral_eq_zero
@@ -357,14 +362,15 @@ theorem lintegral_eq_zero_iff {f : α → ℝ≥0∞} (hf : Measurable f) : ∫�
 
 /-- The measurability assumption is necessary, otherwise there are counterexamples: for instance,
 the conclusion fails if `s = univ` and `f` is the characteristic function of a Vitali set. -/
-theorem setLIntegral_eq_zero_iff' {s : Set α} (hs : MeasurableSet s)
+theorem setLIntegral_eq_zero_iff' {s : Set α}
     {f : α → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict s)) :
     ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
-  (lintegral_eq_zero_iff' hf).trans (ae_restrict_iff' hs)
+  (lintegral_eq_zero_iff' hf).trans <| ae_restrict_iff₀ <|
+    hf.nullMeasurableSet_preimage (measurableSet_singleton 0)
 
-theorem setLIntegral_eq_zero_iff {s : Set α} (hs : MeasurableSet s) {f : α → ℝ≥0∞}
-    (hf : Measurable f) : ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
-  setLIntegral_eq_zero_iff' hs hf.aemeasurable
+theorem setLIntegral_eq_zero_iff {s : Set α} {f : α → ℝ≥0∞} (hf : Measurable f) :
+    ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
+  setLIntegral_eq_zero_iff' hf.aemeasurable
 
 theorem lintegral_pos_iff_support {f : α → ℝ≥0∞} (hf : Measurable f) :
     (0 < ∫⁻ a, f a ∂μ) ↔ 0 < μ (Function.support f) := by
@@ -435,7 +441,6 @@ theorem lintegral_zero_measure {m : MeasurableSpace α} (f : α → ℝ≥0∞) 
     ∫⁻ a, f a ∂(0 : Measure α) = 0 := by
   simp [lintegral]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem lintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
     ∫⁻ a, f a ∂(μ + ν) = ∫⁻ a, f a ∂μ + ∫⁻ a, f a ∂ν := by
@@ -443,6 +448,7 @@ theorem lintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
   refine (ENNReal.iSup_add_iSup ?_).symm
   rintro ⟨φ, hφ⟩ ⟨ψ, hψ⟩
   refine ⟨⟨φ ⊔ ψ, sup_le hφ hψ⟩, ?_⟩
+  simp only
   gcongr
   exacts [le_sup_left, le_sup_right]
 
