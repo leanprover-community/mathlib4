@@ -210,8 +210,8 @@ lemma isPushout (i : J) :
       rw [Category.assoc] at hl₂
       rw [← cancel_epi ((objIso₂ f (Order.succ i) i (Order.lt_succ i)).inv), hl₂, hφ₁]
     · replace hl₁ := Sigma.ι _ j ≫= hl₁
-      dsimp at hl₁
-      erw [Sigma.ι_map_assoc, ← hφ₂] at hl₁
+      simp only [ι_colimMap_assoc, ← hφ₂, Discrete.functor_obj_eq_as,
+        Discrete.natTrans_app, diagramFunctor_obj, diagramFunctor_map] at hl₁
       have : IsIso (map f _ _ (Order.le_succ i) j) := by
         dsimp [map]
         split_ifs
