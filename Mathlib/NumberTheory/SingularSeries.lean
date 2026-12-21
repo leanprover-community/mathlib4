@@ -3,14 +3,16 @@ Copyright (c) 2026 the Cipher research program (Z. Blalock, ed.). All rights res
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cipher (Hermes research program)
 -/
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Rat.Cast.Lemmas
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 
 /-!
 # The finite singular series
@@ -41,6 +43,8 @@ the local factor is defined over `ℚ` so that all identities are exact.
 Only the deterministic layer is claimed here: no asymptotic statement
 (Hardy–Littlewood, Bateman–Horn) is used or asserted.
 -/
+
+@[expose] public section
 
 namespace SingularSeries
 
@@ -199,3 +203,5 @@ theorem series_pair_pos (B : ℕ) : 0 < series B {0, 2} := by
     omega
 
 end SingularSeries
+
+end
