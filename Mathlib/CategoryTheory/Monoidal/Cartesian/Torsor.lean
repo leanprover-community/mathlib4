@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 # Torsors in a cartesian monoidal category
 
 A module object `X` over a monoid object `M` is a torsor for the topology
-`J` if `M` acts simply transitively on `X` and `locally `X` is trivial on some `J`-cover.
+`J` if `M` acts simply transitively on `X` and locally `X` is trivial on some `J`-cover.
 -/
 
 @[expose] public section
@@ -152,7 +152,7 @@ instance (s : 𝟙_ C ⟶ X) [IsHomogeneous M X] :
   smul_hom := by
     have : μ ≫ (ρ_ M).inv = (ρ_ _).inv ≫ μ ▷ 𝟙_ C := by simp
     dsimp [isoOfHom]
-    simp only [Iso.trans_hom, Iso.symm_hom, reassoc_of% this, smul_isoTensorOfHom_hom_assoc]
+    simp only [reassoc_of% this, smul_isoTensorOfHom_hom_assoc]
     simp
 
 @[to_additive]
