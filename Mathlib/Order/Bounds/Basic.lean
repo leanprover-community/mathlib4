@@ -115,7 +115,7 @@ theorem IsCofinal.isCofinalFor (h : IsCofinal s) (t : Set α) : IsCofinalFor t s
   fun a _ ↦ h a
 
 @[to_dual]
-theorem IsCofinalFor.isCofinal (hst : IsCofinalFor s t) (ht : IsCofinal s) : IsCofinal t := by
+theorem IsCofinalFor.isCofinal_right (hst : IsCofinalFor s t) (ht : IsCofinal s) : IsCofinal t := by
   intro a
   obtain ⟨b, hb, hab⟩ := ht a
   obtain ⟨c, hc, hbc⟩ := hst hb
