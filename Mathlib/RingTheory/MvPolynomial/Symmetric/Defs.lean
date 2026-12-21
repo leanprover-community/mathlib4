@@ -100,6 +100,7 @@ theorem esymm_one (s : Multiset R) : s.esymm 1 = s.sum := by
 theorem esymm_card (s : Multiset R) : s.esymm s.card = s.prod := by
   simp [esymm]
 
+-- TODO: `Multiset.insert_eq_cons` being simp means that `esymm {x, y}` is not simp normal form
 lemma esymm_pair_one (x y : R) :
     esymm (x ::ₘ {y}) 1 = x + y := by
   simp [esymm, powersetCard_one, add_comm]
