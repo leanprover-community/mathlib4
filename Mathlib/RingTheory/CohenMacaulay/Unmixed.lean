@@ -59,7 +59,7 @@ lemma isCohenMacaulayRing_of_unmixed
     IsCohenMacaulayRing R := by
   apply (isCohenMacaulayRing_def R).mpr (fun p hp ↦ (isCohenMacaulayLocalRing_def _).mpr ?_)
   have netop : p.height ≠ ⊤ := by
-    have := p.finiteHeight_of_isNoetherianRing.1
+    have := p.finiteHeight_of_isNoetherianRing.eq_top_or_height_ne_top
     have := Ideal.IsPrime.ne_top hp
     tauto
   have {i : ℕ} : i ≤ p.height → ∃ rs : List R, (∀ r ∈ rs, r ∈ p) ∧ IsWeaklyRegular R rs ∧
@@ -92,7 +92,7 @@ lemma isCohenMacaulayRing_of_unmixed
         Nat.lt_succ_iff] at hi
       rw [List.take_append_of_le_length hi]
       rcases lt_or_eq_of_le hi with lt|eq
-      · simpa [← List.getElem_append_left' lt [r]] using reg.1 i lt
+      · simpa [← List.getElem_append_left' lt [r]] using reg.regular_mod_prev i lt
       · rw [List.getElem_concat_length eq, Ideal.smul_eq_mul, Ideal.mul_top,
           List.take_of_length_le (ge_of_eq eq)]
         exact hr
@@ -149,12 +149,12 @@ theorem isCohenMacaulayRing_iff_unmixed : IsCohenMacaulayRing R ↔
     apply le_antisymm (Ideal.ofList_height_le_length' _ mem)
     simpa only [List.length_map, ← ht, ← Ideal.map_ofList]
       using IsLocalization.height_le_height_map p.primeCompl _
-  have := cm p hp.1
+  have := cm p hp.toIsPrime
   have reg := isRegular_of_ofList_height_eq_length_of_isCohenMacaulayLocalRing _ mem ht_eq_len
   have CM := (quotient_regular_isCohenMacaulay_iff_isCohenMacaulay
     (ModuleCat.of (Localization.AtPrime p) (Localization.AtPrime p))
     (l.map (algebraMap R (Localization.AtPrime p))) reg).mp
-    ((isCohenMacaulayLocalRing_iff _).mp (cm p hp.1))
+    ((isCohenMacaulayLocalRing_iff _).mp (cm p hp.toIsPrime))
   have := IsRegular.quot_ofList_smul_nontrivial reg ⊤
   let S := ((Localization.AtPrime p) ⧸ Ideal.ofList
     (l.map (algebraMap R (Localization.AtPrime p))) • (⊤ : Ideal (Localization.AtPrime p)))
