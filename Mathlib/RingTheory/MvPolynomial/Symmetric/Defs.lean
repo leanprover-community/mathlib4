@@ -121,12 +121,11 @@ theorem two_mul_esymm_two {R : Type*} [CommRing R] (s : Multiset R) :
     2 * s.esymm 2 = s.sum ^ 2 - (s.map (· ^ 2)).sum :=
   eq_sub_of_add_eq (two_mul_esymm_two_add_sum_map_sq s)
 
-private theorem esymm_map_inv_aux {R : Type*} [Field R] (s : Multiset R) :
-    0 ∉ s → ∀ j k, s.card = j + k → (s.map (·⁻¹)).esymm k * s.prod = s.esymm j := by
-  induction s using Multiset.induction with
+private theorem esymm_map_inv_aux {R : Type*} [Field R] {s : Multiset R} (h0 : 0 ∉ s) {j k : ℕ}
+    (h : s.card = j + k) : (s.map (·⁻¹)).esymm k * s.prod = s.esymm j := by
+  induction s using Multiset.induction generalizing j k with
   | empty => grind [map_zero, card_zero]
   | cons a t _ =>
-    intro _ j k _
     cases k
     · grind [esymm_zero, esymm_card]
     cases j
