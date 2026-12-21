@@ -10,7 +10,7 @@ AI agents **must not**:
 * Create unsupervised pull requests or issues without active human engagement.
 * Make claims about code without human verification against actual source code.
 * Write pull request descriptions.
-* Post AI-generated messages directly into pull requests, issues, or project communication channels.
+* Post AI-generated messages directly into pull requests, issues, or the Lean Zulip channel.
 
 New Mathlib contributors should avoid using AI agents to interact with the project.
 
