@@ -299,10 +299,7 @@ lemma bijective_deriv
 variable
     {s : M → F} {x : M} (hs : MDiffAt s x)
     (hx : x ∈ e.baseSet)
-#check mfderiv% (T% (e.funToSec s)) x
-#check e.derivInv I (e.funToSec s x) ∘L .prod (.id 𝕜 <| TangentSpace% x) (d% s x)
-set_option linter.tacticCheckInstances true in
-set_option linter.unusedTactic false in
+
 lemma mfderiv_total_funToSec
     [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
     {s : M → F} {x : M} (hs : MDiffAt s x)
@@ -312,69 +309,21 @@ lemma mfderiv_total_funToSec
   unfold derivInv invFunCast tangentSpaceEquiv
   dsimp only
   set v := TotalSpace.mk' F x (e.funToSec s x)
-  -- #check derivInv I e v
-  -- #check ContinuousLinearMap.prod (.id 𝕜 <| TangentSpace% x) (d% s x)
-  -- #check mfderiv% e.toOpenPartialHomeomorph.symm (e v)
-  -- #check ((equivTangentSpaceProd I 𝓘(𝕜, F) (e v)).trans
-  --         ((tangentSpaceCast I (e v).1 x).prodCongr (fromTangentSpace (e v).2)))
   ext u
   suffices (mfderiv% (T% (e.funToSec s)) x) u =
-    (tangentSpaceCast (I.prod 𝓘(𝕜, F))
-     (e.toOpenPartialHomeomorph.symm (e ⟨x, e.funToSec s x⟩)) ⟨x, e.funToSec s x⟩)
-    ((mfderiv% e.toOpenPartialHomeomorph.symm (e ⟨x, e.funToSec s x⟩))
-      ((equivTangentSpaceProd I 𝓘(𝕜, F) (e ⟨x, e.funToSec s x⟩)).symm
-        ((tangentSpaceCast I x (e ⟨x, e.funToSec s x⟩).1) u,
-          (tangentSpaceCast 𝓘(𝕜, F) (s x) (e ⟨x, e.funToSec s x⟩).2) ((mfderiv% s x) u)))) by
+    tangentSpaceCast (I.prod 𝓘(𝕜, F)) (e.toOpenPartialHomeomorph.symm (e v)) v
+    (mfderiv% e.toOpenPartialHomeomorph.symm (e v)
+      <| equivTangentSpaceProd I 𝓘(𝕜, F) (e v) |>.symm
+           ((tangentSpaceCast I x (e v).1) u,
+           tangentSpaceCast 𝓘(𝕜, F) (s x) (e v).2 <| mfderiv% s x u)) by
     simpa
-
-  -- #check  with_reducible% (mfderiv% (T% (e.funToSec s)) x) u =
-  -- (tangentSpaceCast (I.prod 𝓘(𝕜, F)) (e.toOpenPartialHomeomorph.symm (e v)) v)
-  --   ((mfderiv% e.toOpenPartialHomeomorph.symm (e v))
-  --     ((equivTangentSpaceProd I 𝓘(𝕜, F) (e v)).symm
-  --       ((tangentSpaceCast I x (e v).1) u, (tangentSpaceCast 𝓘(𝕜, F) (s x) (e v).2) ((mfderiv%
-  --       s x) u))))
-
-  -- #check with_reducible%
-  --   (mfderiv% (T% (e.funToSec s)) x) u =
-  --   (tangentSpaceCast (I.prod 𝓘(𝕜, F)) (e.toOpenPartialHomeomorph.symm (e v)) v)
-  --   ((mfderiv% e.toOpenPartialHomeomorph.symm (e v))
-  --     ((equivTangentSpaceProd I 𝓘(𝕜, F) (e v)).symm
-  --       ((tangentSpaceCast I (e v).1 x).symm u, (tangentSpaceCast 𝓘(𝕜, F) (s x) (e v).2)
-  --       ((mfderiv% s x) u))))
-  --
-  -- #check (fromTangentSpace (e v).2).symm ((fromTangentSpace (s x)) ((mfderiv% s x) u))
-  -- #check (d% s x) u
-  -- #check with_reducible% (fromTangentSpace (𝕜 := 𝕜) (e v).2).symm ((d% s x) u)
-  -- #check ((fromTangentSpace (s x)) ((mfderiv% s x) u))
-  -- #check (fromTangentSpace (e v).2).symm
-  -- #check with_reducible% (fromTangentSpace (𝕜 := 𝕜) (e v).2).symm ((fromTangentSpace (s x))
-  -- ((mfderiv% s x) u))
-  have ev : e v = (x, s x) := by
-    simp [v, hx]
-  -- #check with_reducible% (e.totalSpace_mk_funToSec hx s).mfderiv_eq (I := I)
-  -- (I' := I.prod 𝓘(𝕜, F))
   rw [(e.totalSpace_mk_funToSec hx s).mfderiv_eq]
-  -- #check with_reducible% ((tangentSpaceCast (I.prod 𝓘(𝕜, F)) ((e.toOpenPartialHomeomorph.symm ∘
-  -- fun x : M ↦ (x, s x)) x) ⟨x, e.funToSec s x⟩).toContinuousLinearMap ∘SL mfderiv%
-  -- (e.toOpenPartialHomeomorph.symm ∘ fun x : M ↦ (x, s x)) x) u
   have D₁ : MDiffAt (fun x ↦ (x, s x)) x := mdifferentiableAt_id.prodMk hs
   have D₂ : MDiffAt (e.toOpenPartialHomeomorph.symm) (x, s x) :=
     mdifferentiableAt_symm I e <| (mk_mem_target e).mpr hx
   rw [mfderiv_comp x D₂ D₁]
-  -- #check
-  --   with_reducible% ((tangentSpaceCast (I.prod 𝓘(𝕜, F)) ((e.toOpenPartialHomeomorph.symm ∘ fun
-  --   x ↦ (x, s x)) x) ⟨x, e.funToSec s
-  -- x⟩).toContinuousLinearMap ∘SL
-  --     mfderiv% e.toOpenPartialHomeomorph.symm (x, s x) ∘SL (mfderiv% fun x ↦ (x, s x)) x)
-  --   u
   simp [dsimp% mfderiv_prodMk' mdifferentiableAt_id hs]
-  -- #check with_reducible% (tangentSpaceCast (I.prod 𝓘(𝕜, F)) (e.toOpenPartialHomeomorph.symm (x,
-  -- s x)) ⟨x, e.funToSec s x⟩)
-  --   ((mfderiv% e.toOpenPartialHomeomorph.symm (x, s x)) (((mfderiv% fun x ↦ (x, s x)) x) u))
-  --have := mfderiv_of_eq (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F)) e.toOpenPartialHomeomorph.symm ev
-  have ev' := ev.symm
-  congr 3
-  congr
+  congr 3 <;> simp [v, hx]
 
 noncomputable def _root_.Bundle.vert (v : TotalSpace F V) :
     Submodule 𝕜 (TangentSpace% v) :=
