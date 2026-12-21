@@ -78,7 +78,7 @@ def iterate (f : α → α) (a : α) : Stream' α
 1. Applying `g` repeatedly to get a stream of `α` values
 2. Applying `f` to each value to convert them to `β`
 -/
-def corec (f : α → β) (g : α → α) (a : α) : Stream' β := map f (iterate g a)
+def corec (f : α → β) (g : α → α) (init : α) : Stream' β := map f (iterate g init)
 
 /-- Given an initial state value `a : α` and functions `f : α → β` and `g : α → α`,
 `corecOn a f g` creates a stream by repeatedly:
