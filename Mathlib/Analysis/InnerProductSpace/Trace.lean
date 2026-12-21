@@ -149,7 +149,7 @@ theorem trace_zero : trace (0 : E →L[ℂ] E) = 0 := by
 
 @[simp]
 theorem trace_smul (c : ℂ) : (c • A).trace = c * A.trace := by
-  simp [trace_def, traceOfBasis_def, ← tsum_mul_left]
+  simp [trace_def, traceOfBasis_def, ← tsum_mul_left, inner_smul_right]
 
 theorem trace_adjoint : A.adjoint.trace = conj A.trace := by
   simp [trace_def, traceOfBasis_def, Complex.conj_tsum, ContinuousLinearMap.adjoint_inner_right]
