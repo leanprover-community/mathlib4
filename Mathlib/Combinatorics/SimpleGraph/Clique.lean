@@ -256,14 +256,16 @@ instance [DecidableEq α] [DecidableRel G.Adj] {n : ℕ} {s : Finset α} :
 
 variable {G H} {a b c : α}
 
-@[simp] lemma IsNClique.empty_iff : G.IsNClique n ∅ ↔ n = 0 := by simp [isNClique_iff, eq_comm]
+@[simp] protected lemma IsNClique.empty_iff : G.IsNClique n ∅ ↔ n = 0 := by
+  simp [isNClique_iff, eq_comm]
 
 protected lemma IsNClique.empty : G.IsNClique 0 ∅ := by simp
 
 @[simp]
-lemma IsNClique.singleton_iff : G.IsNClique n {a} ↔ n = 1 := by simp [isNClique_iff, eq_comm]
+protected lemma IsNClique.singleton_iff : G.IsNClique n {a} ↔ n = 1 := by
+  simp [isNClique_iff, eq_comm]
 
-lemma IsNClique.singleton : G.IsNClique 1 {a} := by simp
+protected lemma IsNClique.singleton : G.IsNClique 1 {a} := by simp
 
 theorem IsNClique.mono (h : G ≤ H) : G.IsNClique n s → H.IsNClique n s := by
   simp_rw [isNClique_iff]
@@ -987,13 +989,13 @@ structure IsNIndepSet (n : ℕ) (s : Finset α) : Prop where
   card_eq : s.card = n
 
 @[simp]
-lemma IsNIndepSet.empty_iff : G.IsNIndepSet n ∅ ↔ n = 0 := by
+protected lemma IsNIndepSet.empty_iff : G.IsNIndepSet n ∅ ↔ n = 0 := by
   simp [isNIndepSet_iff, eq_comm]
 
-lemma IsNIndepSet.empty : G.IsNIndepSet 0 ∅ := by simp
+protected lemma IsNIndepSet.empty : G.IsNIndepSet 0 ∅ := by simp
 
 @[simp]
-lemma IsNIndepSet.singleton_iff {a : α} {n : ℕ} : G.IsNIndepSet n {a} ↔ n = 1 := by
+protected lemma IsNIndepSet.singleton_iff {a : α} {n : ℕ} : G.IsNIndepSet n {a} ↔ n = 1 := by
   simp [isNIndepSet_iff, eq_comm]
 
 protected lemma IsNIndepSet.singleton {G : SimpleGraph α} {a : α} : G.IsNIndepSet 1 {a} := by simp
