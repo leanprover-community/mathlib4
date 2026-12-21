@@ -60,15 +60,17 @@ lemma PrimeSpectrum.range_comap_algebraMap_tensorProduct (R S T : Type*) [CommRi
 namespace RingHom
 
 variable {P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
+  (hPi : RespectsIso P) (hPl : OfLocalizationSpan P)
+
+include hPi hPl
 
 /-- If `P` can be checked on a standard open cover of the source, it is stable under finite
 products. -/
-lemma OfLocalizationSpan.pi (hP : OfLocalizationSpan P) (hPi : RespectsIso P)
-    {ι : Type u} [_root_.Finite ι] {R S : ι → Type u} [∀ i, CommRing (R i)]
+lemma OfLocalizationSpan.pi {ι : Type u} [_root_.Finite ι] {R S : ι → Type u} [∀ i, CommRing (R i)]
     [∀ i, CommRing (S i)] (f : ∀ i, R i →+* S i) (hf : ∀ i, P (f i)) :
     P (RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom R i)) := by
   classical
-  apply hP.ofIsLocalization hPi _ _ (Ideal.span_single_eq_top R)
+  apply hPl.ofIsLocalization hPi _ _ (Ideal.span_single_eq_top R)
   rintro ⟨r, i, rfl⟩
   let i₁ : Algebra (∀ i, R i) (R i) := (Pi.evalRingHom R i).toAlgebra
   let i₂ : Algebra (∀ i, S i) (S i) := (Pi.evalRingHom S i).toAlgebra
@@ -85,12 +87,16 @@ lemma OfLocalizationSpan.pi (hP : OfLocalizationSpan P) (hPi : RespectsIso P)
       (Pi.evalRingHom S i).surjective
     simp [IsIdempotentElem, ← Pi.single_mul_left]
 
+section CodescendsAlong
+
+variable (hP : CodescendsAlong P FaithfullyFlat) {R : Type u} [CommRing R]
+
+include hP
+
 /-- Suppose `P` descends along faithfully flat ring maps and can be checked on a standard open
 cover of the source. Then `P` descends along jointly surjective families of flat ring maps with
 open image. -/
-lemma CodescendsAlong.of_forall_flat (hP : CodescendsAlong P FaithfullyFlat)
-    (hPi : RespectsIso P) (hPl : OfLocalizationSpan P)
-    {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+lemma CodescendsAlong.of_forall_flat {S : Type u} [CommRing S] [Algebra R S]
     {ι : Type u} (T : ι → Type u) [∀ i, CommRing (T i)] [∀ i, Algebra R (T i)]
     [∀ i, Module.Flat R (T i)]
     (ho : ∀ i, IsOpen (Set.range (PrimeSpectrum.comap (algebraMap R (T i)))))
@@ -121,9 +127,7 @@ lemma CodescendsAlong.of_forall_flat (hP : CodescendsAlong P FaithfullyFlat)
 
 /-- Variant of `RingHom.CodescendsAlong.of_forall_flat` where the family is indexed by the
 points of `Spec R`. -/
-lemma CodescendsAlong.of_forall_exists_flat (hP : CodescendsAlong P FaithfullyFlat)
-    (hPi : RespectsIso P) (hPl : OfLocalizationSpan P)
-    {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+lemma CodescendsAlong.of_forall_exists_flat {S : Type u} [CommRing S] [Algebra R S]
     (H : ∀ p : PrimeSpectrum R, ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T),
       p ∈ Set.range (PrimeSpectrum.comap (algebraMap R T)) ∧ Module.Flat R T ∧
       IsOpen (Set.range (PrimeSpectrum.comap (algebraMap R T))) ∧
@@ -133,10 +137,8 @@ lemma CodescendsAlong.of_forall_exists_flat (hP : CodescendsAlong P FaithfullyFl
   exact hP.of_forall_flat hPi hPl T ho (Set.iUnion_eq_univ_iff.mpr fun p ↦ ⟨p, hmem p⟩) hT
 
 /-- Variant of `RingHom.CodescendsAlong.of_forall_exists_flat` for morphisms of `R`-algebras. -/
-lemma CodescendsAlong.algHom_of_forall_exists_flat (hP : CodescendsAlong P FaithfullyFlat)
-    (hPi : RespectsIso P) (hPl : OfLocalizationSpan P)
-    {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    (f : A →ₐ[R] B)
+lemma CodescendsAlong.algHom_of_forall_exists_flat {A B : Type u} [CommRing A] [CommRing B]
+    [Algebra R A] [Algebra R B] (f : A →ₐ[R] B)
     (H : ∀ p : PrimeSpectrum R, ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T),
       p ∈ Set.range (PrimeSpectrum.comap (algebraMap R T)) ∧ Module.Flat R T ∧
       IsOpen (Set.range (PrimeSpectrum.comap (algebraMap R T))) ∧
@@ -168,5 +170,7 @@ lemma CodescendsAlong.algHom_of_forall_exists_flat (hP : CodescendsAlong P Faith
         e₁.toRingEquiv.toRingHom := congr($(h).toRingHom)
   rw [h']
   exact hPi.2 _ _ (hPi.1 _ _ hT)
+
+end CodescendsAlong
 
 end RingHom
