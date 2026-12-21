@@ -13,7 +13,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 
 In this file we prove that a uniform space with countably generated uniformity filter is
 pseudometrizable: there exists a `PseudoMetricSpace` structure that generates the same uniformity.
-The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
+The proof follows {cite "melikhov2011"}[Sergey Melikhov, Metrizable uniform spaces].
 
 ## Main definitions
 
@@ -23,7 +23,6 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 
 * `UniformSpace.pseudoMetricSpace`: given a uniform space `X` with countably generated `𝓤 X`,
   constructs a `PseudoMetricSpace X` instance that is compatible with the uniform space structure.
-
 * `UniformSpace.metricSpace`: given a T₀ uniform space `X` with countably generated `𝓤 X`,
   constructs a `MetricSpace X` instance that is compatible with the uniform space structure.
 
@@ -32,10 +31,8 @@ The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
 * `UniformSpace.metrizable_uniformity`: if `X` is a uniform space with countably generated `𝓤 X`,
   then there exists a `PseudoMetricSpace` structure that is compatible with this `UniformSpace`
   structure. Use `UniformSpace.pseudoMetricSpace` or `UniformSpace.metricSpace` instead.
-
 * `UniformSpace.pseudoMetrizableSpace`: a uniform space with countably generated `𝓤 X` is
   pseudometrizable.
-
 * `UniformSpace.metrizableSpace`: a T₀ uniform space with countably generated `𝓤 X` is
   metrizable. This is not an instance to avoid loops.
 
@@ -279,13 +276,13 @@ example {X : Type*} [t : TopologicalSpace X] [t.MetrizableSpace] :
     t.metrizableSpaceMetric.toPseudoMetricSpace = t.pseudoMetrizableSpacePseudoMetric := by
   with_reducible_and_instances rfl
 
-variable {α : Type*}
+variable {X : Type*}
 open TopologicalSpace
 
 instance (priority := 100) PseudoEMetricSpace.pseudoMetrizableSpace
-    [PseudoEMetricSpace α] : PseudoMetrizableSpace α :=
+    [PseudoEMetricSpace X] : PseudoMetrizableSpace X :=
   inferInstance
 
 instance (priority := 100) EMetricSpace.metrizableSpace
-    [EMetricSpace α] : MetrizableSpace α :=
+    [EMetricSpace X] : MetrizableSpace X :=
   inferInstance

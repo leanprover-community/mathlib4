@@ -146,7 +146,8 @@ end Parser
 
 variable (a b : ℕ)
 
-/-- Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
+/--
+Use `![...]` notation for displaying a `Fin`-indexed matrix, for example:
 
 ```
 #eval !![1, 2; 3, 4] + !![3, 4; 5, 6]  -- !![4, 6; 8, 10]

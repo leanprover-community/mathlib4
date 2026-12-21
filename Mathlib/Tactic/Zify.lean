@@ -54,6 +54,7 @@ propositions about `Int` (the supertype), without changing the type of any varia
   type `· ≤ ·` will allow `push_cast` to do more work.
 
 Examples:
+
 ```
 example (a b c x y z : Nat) (h : ¬ x*y*z < 0) : c < a + 3*b := by
   zify
