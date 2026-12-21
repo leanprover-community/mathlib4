@@ -229,7 +229,7 @@ variable {R S : Type*} [CommRing R] [IsDomain R] [CommRing S]
 
 theorem le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S} {p : R[X]}
     (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ) (h : ρ ≤ abv m) :
-    abv (p.leadingCoeff) * (abv m - ρ) ^ p.natDegree ≤ abv (p.eval m) := by
+    abv p.leadingCoeff * (abv m - ρ) ^ p.natDegree ≤ abv (p.eval m) := by
   rw [hsplit.eval_eq_prod_roots, map_mul, map_multiset_prod, Multiset.map_map,
     hsplit.natDegree_eq_card_roots, ← Multiset.prod_replicate, ← Multiset.map_const]
   gcongr
@@ -242,9 +242,8 @@ theorem pow_le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S}
     (hm : ρ + 1 ≤ abv m) (hlc : 1 ≤ abv p.leadingCoeff) (hd : d ≤ p.natDegree) :
     (abv m - ρ) ^ d ≤ abv (p.eval m) := by
   have hρ : 1 ≤ abv m - ρ := by grind
-  refine le_trans ?_ (le_abv_eval_of_roots_le abv m hsplit hroots (by grind))
-  rw [← one_mul ((abv m - ρ) ^ d)]
-  gcongr
+  grw [← le_abv_eval_of_roots_le abv m hsplit hroots (by grind), ← hlc, one_mul,
+    pow_le_pow_right₀ hρ hd]
 
 end AbsoluteValue
 

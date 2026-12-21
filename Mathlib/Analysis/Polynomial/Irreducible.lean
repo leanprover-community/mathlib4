@@ -52,7 +52,7 @@ See `Polynomial.irreducible_of_abs_eval_eq_mul_prime` for the specialization to 
 lemma irreducible_of_eval_eq_mul_prime {A : Type*} [CommRing A] [IsDomain A]
     (i : R →+* A) (abv : AbsoluteValue A S) {f : R[X]} {m s p : R} {ρ : S}
     {d : ℕ} (hlb : ∀ x : R, x ≠ 0 → 1 ≤ abv (i x)) (hp : Prime p)
-    (hdeg : 0 < f.natDegree) (hsplit : (f.map i).Splits) (hroots : ∀ x ∈ (f.map i).roots, abv x ≤ ρ)
+    (hf : f ≠ 0) (hsplit : (f.map i).Splits) (hroots : ∀ x ∈ (f.map i).roots, abv x ≤ ρ)
     (hd : ∀ q : R[X], ¬ IsUnit q → q ∣ f → d ≤ q.natDegree) (hrho : ρ + 1 ≤ abv (i m))
     (hs : abv (i s) < (abv (i m) - ρ) ^ d) (heval : f.eval m = s * p) : Irreducible f := by
   have hi : Function.Injective i := by grind [injective_iff_map_eq_zero, AbsoluteValue.map_zero]
@@ -68,7 +68,8 @@ lemma irreducible_of_eval_eq_mul_prime {A : Type*} [CommRing A] [IsDomain A]
   rw [irreducible_iff]
   constructor
   · intro hu
-    exact hdeg.ne' (natDegree_eq_zero_of_isUnit hu)
+    refine hp.not_isUnit <| isUnit_of_mul_isUnit_right (x := s) ?_
+    simpa [heval] using hu.map (evalRingHom m)
   · intro a b hab
     by_contra! hc
     rw [hab, eval_mul] at heval
@@ -86,7 +87,7 @@ integer `m` with `ρ + 1 ≤ |m|`, then `f` is irreducible.
 This is Proposition 1 of [abbott2020] and a special case of
 `Polynomial.irreducible_of_eval_eq_mul_prime` above. -/
 theorem irreducible_of_abs_eval_eq_mul_prime {f : ℤ[X]} {m : ℤ} {s p d : ℕ} {ρ : ℝ}
-    (hp : Nat.Prime p) (hdeg : 0 < f.natDegree) (hroots : ∀ x ∈ f.aroots ℂ, ‖x‖ ≤ ρ)
+    (hp : Nat.Prime p) (hdeg : f ≠ 0) (hroots : ∀ x ∈ f.aroots ℂ, ‖x‖ ≤ ρ)
     (hd : ∀ q : ℤ[X], ¬ IsUnit q → q ∣ f → d ≤ q.natDegree) (hrho : ρ + 1 ≤ |m|)
     (hs : s < (|m| - ρ) ^ d) (heval : |f.eval m| = s * p) : Irreducible f := by
   obtain ⟨t, ht1, ht2⟩ : ∃ t : ℤ, |t| < (|m| - ρ) ^ d ∧ f.eval m = t * p := by
