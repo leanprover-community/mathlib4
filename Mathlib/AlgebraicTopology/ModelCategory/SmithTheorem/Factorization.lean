@@ -5,16 +5,12 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
-public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
-public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.CategoryTheory.Presentable.Basic
-public import Mathlib.CategoryTheory.SmallObject.Iteration.Basic
+public import Mathlib.CategoryTheory.SmallObject.Basic
 
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Limits.EssentiallySmall
-import Mathlib.CategoryTheory.SmallObject.TransfiniteCompositionLifting
-import Mathlib.CategoryTheory.SmallObject.TransfiniteIteration
+import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
 
 /-!
 # A factorization lemma
@@ -32,7 +28,10 @@ can be factored as a composition `a ≫ b = f` with `a` in `J.rlp.llp` and `b` i
 (see `HomotopicalAlgebra.SmithTheorem.exists_factorization`).
 In this file, all the definitions are private apart from the main lemma
 `exists_factorization`, and the more precise version `exists_factorization'`
-in which `a` is a relative `J`-cell complex.
+in which `a` is a relative `J`-cell complex. (In Smith's theorem, there will be no
+given class `J`: its existence under suitable assumptions (which involve the solution
+set condition) will be given by the results in the file
+`Mathlib/AlgebraicTopology/ModelCategory/SmithTheorem/Small.lean`.)
 
 The proof proceeds as follows. The given morphism `f : X ⟶ Y` can be thought
 as an object in the category `Over Y`. We do a construction by transfinite induction
@@ -361,5 +360,16 @@ public lemma exists_factorization {X Y : C} (f : X ⟶ Y) (hf : W f) :
   refine ⟨Z, a, b,
     transfiniteCompositionsOfShape_pushouts_coproducts_le_llp_rlp J κ.ord.ToType _ ?_, hb, fac⟩
   simpa using ha.transfiniteCompositionOfShape.mem
+
+include hJ₁ hJ₂ hκ in
+open MorphismProperty in
+public lemma llp_rlp [W.IsStableUnderRetracts] [HasSmallObjectArgument.{w} J] :
+    J.rlp.llp = I.rlp.llp ⊓ W := by
+  refine le_antisymm ?_ (fun X Y f ⟨hf₁, hf₂⟩ ↦ ?_)
+  · rwa [J.llp_rlp_of_hasSmallObjectArgument, retracts_le_iff,
+      transfiniteCompositions_le_iff, pushouts_le_iff, coproducts_le_iff]
+  · obtain ⟨Z, a, b, ha, hb, fac⟩ := exists_factorization hJ₁ hJ₂ κ hκ f hf₂
+    have := hf₁ _ hb
+    exact MorphismProperty.of_retract (.ofLeftLiftingProperty fac) ha
 
 end HomotopicalAlgebra.SmithTheorem
