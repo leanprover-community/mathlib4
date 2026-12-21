@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of a linear equivalence
 
