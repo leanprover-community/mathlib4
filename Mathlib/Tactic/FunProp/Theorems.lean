@@ -353,7 +353,8 @@ def getTheoremFromConst (declName : Name) (prio : Nat := eval_prio default) : Me
       }
     | .fvar .. =>
       let (_,_,b') ← forallMetaTelescope info.type
-      let keys ← RefinedDiscrTree.initializeLazyEntryWithEta b'
+      -- `keys` is stored in the `.olean` file, so it should not contain a metavariable context.
+      let keys ← RefinedDiscrTree.computeEntriesWithEta b'
       let thm : GeneralTheorem := {
         funPropName := funPropName
         thmName := declName
