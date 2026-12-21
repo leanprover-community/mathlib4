@@ -7,7 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.AlgebraicTopology.ModelCategory.JoyalTrick
-public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Lemma19
+public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Small
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteCompositionCoproducts
 public import Mathlib.CategoryTheory.Presentable.SmallObject
 
