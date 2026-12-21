@@ -80,17 +80,36 @@ lemma isMultiplicative_cofibrations :
   rw [h₁]
   infer_instance
 
-variable [CategoryWithFibrations C] [CategoryWithWeakEquivalences C]
-  (h₂ : fibrations C = (I.rlp.llp ⊓ weakEquivalences C).rlp)
+variable [CategoryWithWeakEquivalences C]
 
-include h₁ h₂ in
+include h₁ in
+lemma trivialCofibrations_eq_inter :
+    trivialCofibrations C = I.rlp.llp ⊓ weakEquivalences C := by
+  rw [trivialCofibrations, h₁]
+
+include h₁ in
+lemma isStableUnderTransfiniteComposition_inter
+    [IsStableUnderTransfiniteComposition.{w} (trivialCofibrations C)] :
+    IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C) := by
+  rwa [← trivialCofibrations_eq_inter _ h₁]
+
+include h₁ in
+lemma isStableUnderCobaseChange_inter
+    [(trivialCofibrations C).IsStableUnderCobaseChange] :
+    (I.rlp.llp ⊓ weakEquivalences C).IsStableUnderCobaseChange := by
+  rwa [← trivialCofibrations_eq_inter _ h₁]
+
+variable [CategoryWithFibrations C]
+  (h₂ : fibrations C = (trivialCofibrations C).rlp)
+
+include h₂ in
 lemma cm4a {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y)
     [hi₁ : Cofibration i] [hi₂ : WeakEquivalence i] [hp : Fibration p] :
     HasLiftingProperty i p := by
-  rw [cofibration_iff, h₁] at hi₁
-  rw [weakEquivalence_iff] at hi₂
+  --rw [cofibration_iff, h₁] at hi₁
+  --rw [weakEquivalence_iff] at hi₂
   rw [fibration_iff, h₂] at hp
-  exact hp _ ⟨hi₁, hi₂⟩
+  exact hp _ (mem_trivialCofibrations i)
 
 variable (h₃ : I.rlp ≤ weakEquivalences C)
   (h₄ : I ≤ solutionSetCondition.{w} (weakEquivalences C))
@@ -99,7 +118,7 @@ include h₁ h₂ h₃ in
 lemma cm5b' [HasSmallObjectArgument.{w} I] :
     (cofibrations C).HasFunctorialFactorization (trivialFibrations C) := by
   have le : I.rlp ≤ trivialFibrations C := by
-    simp [trivialFibrations, h₂, ← le_llp_iff_le_rlp, h₃]
+    simp [trivialFibrations, ← le_llp_iff_le_rlp, trivialCofibrations, h₁, h₂, h₃]
   exact .of_le h₁.symm.le le
 
 include h₁ h₂ h₃ in
@@ -113,23 +132,23 @@ open ExistsSmall
 variable [MorphismProperty.IsSmall.{w} I] [IsLocallyPresentable.{w} C]
   [(weakEquivalences C).HasTwoOutOfThreeProperty]
   [(weakEquivalences C).IsStableUnderRetracts]
-  [IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C)]
-  [IsStableUnderCobaseChange (I.rlp.llp ⊓ weakEquivalences C)]
+  [IsStableUnderTransfiniteComposition.{w} (trivialCofibrations C)]
+  [IsStableUnderCobaseChange (trivialCofibrations C)]
 
 omit [CategoryWithFibrations C] in
 include h₁ h₃ h₄ in
-lemma trivialCofibrations_eq :
+lemma trivialCofibrations_eq_llp_rlp :
     trivialCofibrations C = (J h₄).rlp.llp := by
   obtain ⟨κ, _, hκ⟩ := IsPresentable.exists_cardinal_of_small (fun (f : I.toSet) ↦ f.val.left)
+  have := isStableUnderTransfiniteComposition_inter I h₁
+  have := isStableUnderCobaseChange_inter I h₁
   rw [llp_rlp (exists_fac h₄) (J_le_inter h₃ h₄) κ (fun i hi ↦ hκ ⟨Arrow.mk i, by simpa⟩),
     trivialCofibrations, h₁]
 
 include h₁ h₂ h₃ h₄ in
 lemma cm5a :
     (trivialCofibrations C).HasFactorization (fibrations C) := by
-  obtain ⟨κ, _, hκ⟩ := IsPresentable.exists_cardinal_of_small (fun (f : I.toSet) ↦ f.val.left)
-  simp only [trivialCofibrations, h₁, h₂, rlp_llp_rlp,
-    ← llp_rlp (exists_fac h₄) (J_le_inter h₃ h₄) κ (fun i hi ↦ hκ ⟨Arrow.mk i, by simpa⟩)]
+  simp only [h₂, trivialCofibrations_eq_llp_rlp I h₁ h₃ h₄, rlp_llp_rlp]
   infer_instance
 
 end SmithTheorem
@@ -150,24 +169,24 @@ then, there exists a model category structure on `C` with `W` as weak equivalenc
 @[instance_reducible]
 def smithTheorem (I : MorphismProperty C)
     [CategoryWithCofibrations C] [CategoryWithFibrations C] [CategoryWithWeakEquivalences C]
-    [MorphismProperty.IsSmall.{w} I] [IsLocallyPresentable.{w} C]
+    [IsLocallyPresentable.{w} C] [MorphismProperty.IsSmall.{w} I]
     [(weakEquivalences C).IsStableUnderRetracts]
     [(weakEquivalences C).HasTwoOutOfThreeProperty]
-    [IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C)]
-    [IsStableUnderCobaseChange (I.rlp.llp ⊓ weakEquivalences C)]
+    [IsStableUnderTransfiniteComposition.{w} (trivialCofibrations C)]
+    [IsStableUnderCobaseChange (trivialCofibrations C)]
     (h₁ : cofibrations C = I.rlp.llp)
-    (h₂ : fibrations C = (I.rlp.llp ⊓ weakEquivalences C).rlp)
+    (h₂ : fibrations C = (trivialCofibrations C).rlp)
     (h₃ : I.rlp ≤ weakEquivalences C)
     (h₄ : I ≤ solutionSetCondition.{w} (weakEquivalences C)) :
     ModelCategory C where
   cm3b := by rw [h₂]; infer_instance
   cm3c := by rw [h₁]; infer_instance
-  cm4a i p _ _ _ := cm4a I h₁ h₂ i p
-  cm4b i p _ _ _ := by
+  cm4a _ _ _ _ _ := SmithTheorem.cm4a h₂ ..
+  cm4b _ _ _ _ _ := by
     have := isStableUnderCobaseChange_cofibrations I h₁
     have := isMultiplicative_cofibrations I h₁
     have := cm5b I h₁ h₂ h₃
-    exact hasLiftingProperty_of_joyalTrick (fun _ _ _ _ _ ↦ cm4a I h₁ h₂ _ _) i p
+    exact hasLiftingProperty_of_joyalTrick (fun _ _ _ _ _ ↦ cm4a h₂ ..) ..
   cm5a := cm5a I h₁ h₂ h₃ h₄
   cm5b := cm5b I h₁ h₂ h₃
 
