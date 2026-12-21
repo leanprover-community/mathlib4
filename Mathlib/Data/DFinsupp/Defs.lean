@@ -1220,6 +1220,9 @@ def mapRange.addMonoidHom (f : ∀ i, β₁ i →+ β₂ i) : (Π₀ i, β₁ i)
   map_zero' := mapRange_zero _ _
   map_add' := mapRange_add _ (fun i => (f i).map_zero) fun i => (f i).map_add
 
+theorem mapRange.coe_addMonoidHom (f : ∀ i, β₁ i →+ β₂ i) :
+    ⇑(mapRange.addMonoidHom f) = mapRange (fun i x ↦ f i x) (fun i ↦ (f i).map_zero) := rfl
+
 @[simp]
 theorem mapRange.addMonoidHom_id :
     (mapRange.addMonoidHom fun i => AddMonoidHom.id (β₂ i)) = AddMonoidHom.id _ :=
