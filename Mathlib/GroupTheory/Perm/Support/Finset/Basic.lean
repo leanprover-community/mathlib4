@@ -148,9 +148,6 @@ lemma ofSubtype_subtypePerm_eq_iff_supportFinset_subset {g c : Equiv.Perm α} {s
     · rw [ofSubtype_apply_of_not_mem (p := (· ∈ s)) _ ha, eq_comm, ← notMem_supportFinset_iff]
       exact Finset.notMem_mono hc ha
 
-@[deprecated (since := "2026-11-16")] alias ofSubtype_eq_iff :=
-    ofSubtype_subtypePerm_eq_iff_supportFinset_subset
-
 theorem supportFinset_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
     (ofSubtype u).supportFinset = u.supportFinset.map (Function.Embedding.subtype p) := by
   ext x

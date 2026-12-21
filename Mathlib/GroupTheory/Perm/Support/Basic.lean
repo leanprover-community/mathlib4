@@ -385,7 +385,9 @@ theorem eqOn_pow_inter_support_of_eqOn_inter_support
     Set.EqOn ⇑(f ^ k) ⇑(g ^ k) (f.support ∩ g.support) := by
   induction k with
   | zero => exact eqOn_refl id (f.support ∩ g.support)
-  | succ k ih => exact h.comp_left.trans (ih.comp_right h.mapsTo_inter_right_support)
+  | succ k ih =>
+    simpa only [pow_succ, coe_mul] using
+      h.comp_left.trans (ih.comp_right h.mapsTo_inter_right_support)
 
 theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x)
     (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x :=
