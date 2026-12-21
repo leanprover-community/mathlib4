@@ -501,8 +501,8 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     d • (divisor f U)⁻
       ≤ (divisor (f ^ d + ∑ j ∈ range d, a j * f ^ j) U)⁻
         + d • ∑ j ∈ range d, (divisor (a j) U)⁻ := by
-  have hh : MeromorphicOn (f ^ d + ∑ j ∈ range d, a j * f ^ j) U :=
-    (hf.pow d).add (MeromorphicOn.sum fun j hj ↦ (ha j (mem_range.1 hj)).mul (hf.pow j))
+  have hh : MeromorphicOn (f ^ d + ∑ j ∈ range d, a j * f ^ j) U := by
+    fun_prop (disch := grind only [= mem_range])
   rw [Function.locallyFinsuppWithin.le_def]
   intro z
   by_cases! hz : z ∉ U
@@ -515,9 +515,8 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
     Finset.sum_apply, divisor_apply hf hz, divisor_apply hh hz, hdiv]
   simp only [nsmul_eq_mul]
-  have hpos : 0 ≤ ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ := by positivity
-  have hdpos : 0 ≤ (d : ℤ) * ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
-    mul_nonneg (Nat.cast_nonneg d) hpos
+  have hdpos : 0 ≤ (d : ℤ) * ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ := by
+    positivity
   have hh₀ : 0 ≤ ((meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z).untop₀)⁻ :=
     negPart_nonneg _
   cases hn : meromorphicOrderAt f z with
