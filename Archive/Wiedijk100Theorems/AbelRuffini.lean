@@ -55,6 +55,6 @@ theorem exists_not_solvable_by_rad : ∃ x : ℂ, IsAlgebraic ℚ x ∧ x ∉ so
   obtain ⟨x, hx⟩ := Splits.exists_eval_eq_zero (splits (quintic.map (algebraMap ℚ ℂ)))
     (by rw [degree_map]; exact h.ne')
   rw [eval_map_algebraMap] at hx
-  refine ⟨x, ⟨quintic, ne_zero_of_degree_gt h, hx⟩, not_solvable_by_rad x hx⟩
+  exact ⟨x, ⟨quintic, ne_zero_of_degree_gt h, hx⟩, not_solvable_by_rad x hx⟩
 
 end AbelRuffini
