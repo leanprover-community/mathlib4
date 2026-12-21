@@ -529,7 +529,7 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     exact add_nonneg hh₀ hdpos
   -- Pole of order `-n` at `z`.
   simp only [WithTop.untop₀_coe, negPart_eq_neg.2 h0.le]
-  by_cases hm :
+  by_cases! hm :
     meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z ≤ ((d * n : ℤ) : WithTop ℤ)
   · -- Case 1: the monic expression has a pole of order at least `d * (-n)`.
     have hne : meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z ≠ ⊤ :=
@@ -610,9 +610,8 @@ theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 →
     rw [WithTop.untop₀_coe, WithTop.coe_le_coe] at h₁
     cases hn : meromorphicOrderAt f z with
     | top =>
-      rcases Nat.eq_zero_or_pos j with hj0 | hj0
-      · subst hj0
-        simp only [Nat.cast_zero, zero_mul, add_zero, WithTop.coe_le_coe]
+      obtain rfl | hj0 := j.eq_zero_or_pos
+      · simp only [Nat.cast_zero, zero_mul, add_zero, WithTop.coe_le_coe]
         linarith
       · rw [WithTop.mul_top (mod_cast hj0.ne')]
         simp
