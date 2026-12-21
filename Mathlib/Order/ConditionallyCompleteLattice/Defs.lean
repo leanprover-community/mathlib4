@@ -8,8 +8,6 @@ module
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.WellFounded
 
-import Mathlib.Order.SetNotation
-
 /-!
 # Definitions of conditionally complete lattices
 

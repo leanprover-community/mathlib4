@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
-import Mathlib.CategoryTheory.Preadditive.Basic
-
 /-!
 # Linear categories
 
