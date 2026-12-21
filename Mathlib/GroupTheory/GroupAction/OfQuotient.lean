@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # MulAction, DistribMulAction and MulDistribMulAction of quotient group on fixed points
 

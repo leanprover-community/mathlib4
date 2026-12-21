@@ -21,7 +21,7 @@ This file defines the Cantor ternary set and proves a few properties.
 
 * `preCantorSet n`: The order `n` pre-Cantor set, defined inductively as the union of the images
   under the functions `(· / 3)` and `((2 + ·) / 3)`, with `preCantorSet 0 := Set.Icc 0 1`, i.e.
-  `preCantorSet 0` is the unit interval [0,1].
+  `preCantorSet 0` is the unit interval `[0,1]`.
 * `cantorSet`: The ternary Cantor set, defined as the intersection of all pre-Cantor sets.
 * `cantorToTernary`: given a number `x` in the Cantor set, returns its ternary representation
   `(d₀, d₁, ...)` consisting only of digits `0` and `2`, such that `x = 0.d₀d₁...`
@@ -96,7 +96,7 @@ lemma preCantorSet_subset_unitInterval {n : ℕ} : preCantorSet n ⊆ Set.Icc 0 
   rw [← preCantorSet_zero]
   exact preCantorSet_antitone (by simp)
 
-/-- The ternary Cantor set is a subset of [0,1]. -/
+/-- The ternary Cantor set is a subset of `[0,1]`. -/
 lemma cantorSet_subset_unitInterval : cantorSet ⊆ Set.Icc 0 1 :=
   Set.iInter_subset _ 0
 
