@@ -6,9 +6,7 @@ Authors: Yury Kudryashov, Anatole Dedecker
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Data.Set.Card
 
-import Mathlib.Data.Finset.Max
 import Mathlib.Topology.Order.Rolle
 
 /-!
@@ -36,12 +34,15 @@ We prove four versions of this theorem.
 * `exists_deriv_eq_zero'` relates to `exists_deriv_eq_zero` as `exists_hasDerivAt_eq_zero'`
   relates to `exists_hasDerivAt_eq_zero`.
 
-* `Set.OrdConnected.encard_zero_set_le_hasDerivAt` and `Set.OrdConnected.encard_zero_set_le_deriv`:
-  Rolle zero-counting bounds on an order-connected set `s` (for instance an interval), showing
-  that the extended cardinality (`Set.encard`) of `{x ∈ s | f x = 0}` is at most that of the
-  zeros of a derivative witness `f'` (or `deriv f`) in `interior s` plus one, together with
-  finiteness and `Set.ncard` corollaries under the assumption that the derivative has finitely many
-  zeros.
+We also show that on a given interval (or more generally an order-connected set `s`), a
+continuous function differentiable on `interior s` has at most one zero more than its derivative:
+
+* `Set.OrdConnected.encard_zero_set_le_hasDerivAt` and `Set.OrdConnected.encard_zero_set_le_deriv`
+  compare `{x ∈ s | f x = 0}.encard` with the `encard` of the zeros of `f'` (or `deriv f`) in
+  `interior s` plus one.
+* `Set.OrdConnected.finite_zero_set_of_hasDerivAt`, `Set.OrdConnected.ncard_zero_set_le_hasDerivAt`,
+  and the corresponding `deriv` and `ℝ` versions deduce finiteness and `Set.ncard` bounds when the
+  derivative has finitely many zeros.
 
 ## References
 
@@ -121,9 +122,8 @@ private lemma encard_zero_set_le_of_rolle {f g : ℝ → ℝ} {s : Set ℝ} (hs 
   · rw [Set.Infinite.encard_eq hfin, top_add]
     exact le_top
 
-/-- **Rolle zero-counting bound** on an order-connected set `s`: if `f` is continuous on `s` and
-has derivative witness `f'` on `interior s`, then the extended cardinality (`Set.encard`) of
-`{x ∈ s | f x = 0}` is at most that of `{x ∈ interior s | f' x = 0}` plus one. -/
+/-- On an order-connected set `s`, a continuous function with derivative `f'` on `interior s` has
+at most one zero more in `s` than `f'` has in `interior s`, measured using `Set.encard`. -/
 theorem Set.OrdConnected.encard_zero_set_le_hasDerivAt {s : Set ℝ} (hs : s.OrdConnected)
     (hfc : ContinuousOn f s) (hff' : ∀ x ∈ interior s, HasDerivAt f (f' x) x) :
     {x ∈ s | f x = 0}.encard ≤ {x ∈ interior s | f' x = 0}.encard + 1 :=
@@ -131,67 +131,95 @@ theorem Set.OrdConnected.encard_zero_set_le_hasDerivAt {s : Set ℝ} (hs : s.Ord
     exists_hasDerivAt_eq_zero hxy (hfc.mono (hs.out hx hy)) (hfx.trans hfy.symm)
       fun z hz ↦ hff' z (interior_maximal (Ioo_subset_Icc_self.trans (hs.out hx hy)) isOpen_Ioo hz)
 
-/-- **Rolle zero-counting bound** (`deriv` version on an order-connected set `s`): if `f` is
-continuous on `s`, then the extended cardinality (`Set.encard`) of `{x ∈ s | f x = 0}` is at most
-that of `{x ∈ interior s | deriv f x = 0}` plus one. -/
+/-- On an order-connected set `s`, a continuous function has at most one zero more in `s` than
+`deriv f` has in `interior s`, measured using `Set.encard`. -/
 theorem Set.OrdConnected.encard_zero_set_le_deriv {s : Set ℝ} (hs : s.OrdConnected)
     (hfc : ContinuousOn f s) :
     {x ∈ s | f x = 0}.encard ≤ {x ∈ interior s | deriv f x = 0}.encard + 1 :=
   encard_zero_set_le_of_rolle hs fun _ hx _ hy hxy hfx hfy ↦
     exists_deriv_eq_zero hxy (hfc.mono (hs.out hx hy)) (hfx.trans hfy.symm)
 
-private lemma finite_and_ncard_le_of_encard_le {A B : Set ℝ} (hle : A.encard ≤ B.encard + 1)
-    (hB : B.Finite) : A.Finite ∧ A.ncard ≤ B.ncard + 1 := by
-  have hA : A.Finite :=
-    Set.encard_lt_top_iff.mp <| hle.trans_lt (WithTop.add_lt_top.mpr ⟨hB.encard_lt_top,
-      WithTop.one_lt_top⟩)
-  refine ⟨hA, ENat.natCast_le_natCast.mp ?_⟩
-  simpa only [Nat.cast_add, Nat.cast_one, hA.cast_ncard_eq, hB.cast_ncard_eq] using hle
+private lemma finite_of_encard_le_add_one {A B : Set ℝ} (hle : A.encard ≤ B.encard + 1)
+    (hB : B.Finite) : A.Finite :=
+  Set.encard_lt_top_iff.mp <| hle.trans_lt (WithTop.add_lt_top.mpr ⟨hB.encard_lt_top,
+    WithTop.one_lt_top⟩)
 
-/-- If `f` is continuous on an order-connected set `s`, has derivative witness `f'` on `interior s`,
-and `{x ∈ interior s | f' x = 0}` is finite, then `{x ∈ s | f x = 0}` is finite and its `ncard`
-is at most `{x ∈ interior s | f' x = 0}.ncard + 1`. -/
+private lemma ncard_le_of_encard_le_add_one {A B : Set ℝ} (hle : A.encard ≤ B.encard + 1)
+    (hB : B.Finite) : A.ncard ≤ B.ncard + 1 := by
+  have hA := finite_of_encard_le_add_one hle hB
+  exact ENat.natCast_le_natCast.mp <| by
+    simpa only [Nat.cast_add, Nat.cast_one, hA.cast_ncard_eq, hB.cast_ncard_eq] using hle
+
+/-- If `f` is continuous on an order-connected set `s`, has derivative `f'` on `interior s`, and
+`f'` has finitely many zeros in `interior s`, then `f` has finitely many zeros in `s`. -/
+theorem Set.OrdConnected.finite_zero_set_of_hasDerivAt {s : Set ℝ} (hs : s.OrdConnected)
+    (hfc : ContinuousOn f s) (hff' : ∀ x ∈ interior s, HasDerivAt f (f' x) x)
+    (hfin : {x ∈ interior s | f' x = 0}.Finite) :
+    {x ∈ s | f x = 0}.Finite :=
+  finite_of_encard_le_add_one (hs.encard_zero_set_le_hasDerivAt hfc hff') hfin
+
+/-- On an order-connected set `s`, if `f` is continuous on `s`, has derivative `f'` on
+`interior s`, and `f'` has finitely many zeros in `interior s`, then `f` has at most one zero
+more in `s` than `f'` has in `interior s`. -/
 theorem Set.OrdConnected.ncard_zero_set_le_hasDerivAt {s : Set ℝ} (hs : s.OrdConnected)
     (hfc : ContinuousOn f s) (hff' : ∀ x ∈ interior s, HasDerivAt f (f' x) x)
     (hfin : {x ∈ interior s | f' x = 0}.Finite) :
-    {x ∈ s | f x = 0}.Finite ∧
-      {x ∈ s | f x = 0}.ncard ≤ {x ∈ interior s | f' x = 0}.ncard + 1 :=
-  finite_and_ncard_le_of_encard_le (hs.encard_zero_set_le_hasDerivAt hfc hff') hfin
+    {x ∈ s | f x = 0}.ncard ≤ {x ∈ interior s | f' x = 0}.ncard + 1 :=
+  ncard_le_of_encard_le_add_one (hs.encard_zero_set_le_hasDerivAt hfc hff') hfin
 
-/-- If `f` is continuous on an order-connected set `s` and `{x ∈ interior s | deriv f x = 0}` is
-finite, then `{x ∈ s | f x = 0}` is finite and its `ncard` is at most
-`{x ∈ interior s | deriv f x = 0}.ncard + 1`. -/
+/-- If `f` is continuous on an order-connected set `s` and `deriv f` has finitely many zeros in
+`interior s`, then `f` has finitely many zeros in `s`. -/
+theorem Set.OrdConnected.finite_zero_set_of_deriv {s : Set ℝ} (hs : s.OrdConnected)
+    (hfc : ContinuousOn f s) (hfin : {x ∈ interior s | deriv f x = 0}.Finite) :
+    {x ∈ s | f x = 0}.Finite :=
+  finite_of_encard_le_add_one (hs.encard_zero_set_le_deriv hfc) hfin
+
+/-- On an order-connected set `s`, if `f` is continuous on `s` and `deriv f` has finitely many
+zeros in `interior s`, then `f` has at most one zero more in `s` than `deriv f` has in
+`interior s`. -/
 theorem Set.OrdConnected.ncard_zero_set_le_deriv {s : Set ℝ} (hs : s.OrdConnected)
     (hfc : ContinuousOn f s) (hfin : {x ∈ interior s | deriv f x = 0}.Finite) :
-    {x ∈ s | f x = 0}.Finite ∧
-      {x ∈ s | f x = 0}.ncard ≤ {x ∈ interior s | deriv f x = 0}.ncard + 1 :=
-  finite_and_ncard_le_of_encard_le (hs.encard_zero_set_le_deriv hfc) hfin
+    {x ∈ s | f x = 0}.ncard ≤ {x ∈ interior s | deriv f x = 0}.ncard + 1 :=
+  ncard_le_of_encard_le_add_one (hs.encard_zero_set_le_deriv hfc) hfin
 
-/-- **Rolle zero-counting bound** (`HasDerivAt` version on `ℝ`): if `f` has derivative witness `f'`
-everywhere, then `{x | f x = 0}.encard ≤ {x | f' x = 0}.encard + 1`. -/
+/-- On `ℝ`, a function with derivative `f'` everywhere has at most one zero more than `f'`,
+measured using `Set.encard`. -/
 theorem encard_zero_set_le_hasDerivAt (hff' : ∀ x, HasDerivAt f (f' x) x) :
     {x | f x = 0}.encard ≤ {x | f' x = 0}.encard + 1 := by
   have hcont : Continuous f := continuous_iff_continuousAt.mpr fun x ↦ (hff' x).continuousAt
   simpa using ordConnected_univ.encard_zero_set_le_hasDerivAt hcont.continuousOn
     fun x _ ↦ hff' x
 
-/-- **Rolle zero-counting bound** (`deriv` version on `ℝ`): if `f` is continuous, then
-`{x | f x = 0}.encard ≤ {x | deriv f x = 0}.encard + 1`. -/
+/-- On `ℝ`, a continuous function has at most one zero more than `deriv f`, measured using
+`Set.encard`. -/
 theorem encard_zero_set_le_deriv (hf : Continuous f) :
     {x | f x = 0}.encard ≤ {x | deriv f x = 0}.encard + 1 := by
   simpa using ordConnected_univ.encard_zero_set_le_deriv hf.continuousOn
 
-/-- If `f` has derivative witness `f'` everywhere and `{x | f' x = 0}` is finite, then
-`{x | f x = 0}` is finite and `{x | f x = 0}.ncard ≤ {x | f' x = 0}.ncard + 1`. -/
+/-- If `f` has derivative `f'` everywhere and `f'` has finitely many zeros, then `f` has finitely
+many zeros. -/
+theorem finite_zero_set_of_hasDerivAt (hff' : ∀ x, HasDerivAt f (f' x) x)
+    (hfin : {x | f' x = 0}.Finite) :
+    {x | f x = 0}.Finite :=
+  finite_of_encard_le_add_one (encard_zero_set_le_hasDerivAt hff') hfin
+
+/-- On `ℝ`, if `f` has derivative `f'` everywhere and `f'` has finitely many zeros, then `f` has at
+most one zero more than `f'`. -/
 theorem ncard_zero_set_le_hasDerivAt (hff' : ∀ x, HasDerivAt f (f' x) x)
     (hfin : {x | f' x = 0}.Finite) :
-    {x | f x = 0}.Finite ∧ {x | f x = 0}.ncard ≤ {x | f' x = 0}.ncard + 1 :=
-  finite_and_ncard_le_of_encard_le (encard_zero_set_le_hasDerivAt hff') hfin
+    {x | f x = 0}.ncard ≤ {x | f' x = 0}.ncard + 1 :=
+  ncard_le_of_encard_le_add_one (encard_zero_set_le_hasDerivAt hff') hfin
 
-/-- If `f` is continuous and `{x | deriv f x = 0}` is finite, then `{x | f x = 0}` is finite and
-`{x | f x = 0}.ncard ≤ {x | deriv f x = 0}.ncard + 1`. -/
+/-- If `f` is continuous on `ℝ` and `deriv f` has finitely many zeros, then `f` has finitely many
+zeros. -/
+theorem finite_zero_set_of_deriv (hf : Continuous f) (hfin : {x | deriv f x = 0}.Finite) :
+    {x | f x = 0}.Finite :=
+  finite_of_encard_le_add_one (encard_zero_set_le_deriv hf) hfin
+
+/-- On `ℝ`, if `f` is continuous and `deriv f` has finitely many zeros, then `f` has at most one
+zero more than `deriv f`. -/
 theorem ncard_zero_set_le_deriv (hf : Continuous f) (hfin : {x | deriv f x = 0}.Finite) :
-    {x | f x = 0}.Finite ∧ {x | f x = 0}.ncard ≤ {x | deriv f x = 0}.ncard + 1 :=
-  finite_and_ncard_le_of_encard_le (encard_zero_set_le_deriv hf) hfin
+    {x | f x = 0}.ncard ≤ {x | deriv f x = 0}.ncard + 1 :=
+  ncard_le_of_encard_le_add_one (encard_zero_set_le_deriv hf) hfin
 
 end ZeroCounting
