@@ -462,19 +462,6 @@ end ContMDiffMap
 
 section EquivTangentBundleProd
 
-variable (I I' M M') in
-/-- The tangent bundle of a product is canonically isomorphic to the product of the tangent
-bundles. -/
-@[simps] def equivTangentBundleProd :
-    TangentBundle (I.prod I') (M × M') ≃ (TangentBundle I M) × (TangentBundle I' M') where
-  toFun p := (⟨p.proj.1, p.snd.1⟩, ⟨p.proj.2, p.snd.2⟩)
-  invFun p := ⟨(p.1.proj, p.2.proj), (p.1.snd, p.2.snd)⟩
-
-lemma equivTangentBundleProd_eq_tangentMap_prod_tangentMap :
-    equivTangentBundleProd I M I' M' = fun (p : TangentBundle (I.prod I') (M × M')) ↦
-      (tangentMap% (@Prod.fst M M') p, tangentMap% (@Prod.snd M M') p) := by
-  simp only [tangentMap_prodFst, tangentMap_prodSnd]; rfl
-
 variable [IsManifold I 1 M] [IsManifold I' 1 M']
 
 /-- The canonical equivalence between the tangent bundle of a product and the product of
@@ -552,6 +539,7 @@ lemma contMDiff_equivTangentBundleProd_symm :
     rw [range_prodMap] at U
     rw [fderivWithin_comp _ (by exact D0) differentiableWithinAt_fst mapsTo_fst_prod (U _ _)]
     simp [fderivWithin_fst, U]
+    rfl
   · /- check that the composition with the second projection in the target chart is smooth.
     For this, we check that it coincides locally with the projection `pM' : TM × TM' → TM'` read in
     the target chart, which is obviously smooth. -/
@@ -591,6 +579,7 @@ lemma contMDiff_equivTangentBundleProd_symm :
     rw [range_prodMap] at U
     rw [fderivWithin_comp _ (by exact D0) differentiableWithinAt_snd mapsTo_snd_prod (U _ _)]
     simp [fderivWithin_snd, U]
+    rfl
 
 end EquivTangentBundleProd
 

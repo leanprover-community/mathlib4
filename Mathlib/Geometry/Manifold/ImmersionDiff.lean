@@ -90,7 +90,7 @@ lemma prodMap {y : N} (hf : IsDiffImmersionAt I I' f x) {g : N → N'}
     IsDiffImmersionAt (I.prod J) (I'.prod J') (Prod.map f g) (x, y) := by
   rw [isDiffImmersionAt_iff, mfderiv_prodMap hf.mdifferentiableAt hg.mdifferentiableAt]
   rw [isDiffImmersionAt_iff] at hf hg
-  exact hf.prodMap hg
+  exact (hf.prodMap hg).comp_continuousLinearEquivalence.continuousLinearEquivalence_comp
 
 lemma of_mfderiv_isInvertible (hf : (mfderiv% f x).IsInvertible) : IsDiffImmersionAt I I' f x := by
   rw [isDiffImmersionAt_iff]
