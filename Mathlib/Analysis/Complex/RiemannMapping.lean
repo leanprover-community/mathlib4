@@ -13,6 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Complex.Order
+import Mathlib.Analysis.LocallyConvex.RCLike
 import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.ContinuousFunctionalCalculus
