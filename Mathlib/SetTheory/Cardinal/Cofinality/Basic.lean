@@ -5,11 +5,7 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cofinality of an order

@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 
 import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Pin group and the Spin group
 

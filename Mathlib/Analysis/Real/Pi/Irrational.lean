@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 
 import Mathlib.Topology.Algebra.Order.Floor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Real.pi` is irrational
 

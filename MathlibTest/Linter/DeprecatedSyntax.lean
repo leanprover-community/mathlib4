@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+public import Mathlib.Tactic.Linter.Style
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -69,6 +70,8 @@ set_option linter.style.includeStr false in
 example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
+-- The following tests intentionally exercise `set_option ... in section`.
+set_option linter.style.inSection false
 /--
 warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
 set_option maxHeartbeats 10 in

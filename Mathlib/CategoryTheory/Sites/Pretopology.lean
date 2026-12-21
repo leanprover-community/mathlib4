@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import Mathlib.CategoryTheory.Sites.Precoverage
 public import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck pretopologies
 

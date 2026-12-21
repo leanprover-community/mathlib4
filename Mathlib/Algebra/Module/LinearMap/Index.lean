@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 import Mathlib.Algebra.Exact.Sequence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The index of a linear map
 

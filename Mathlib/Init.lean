@@ -44,9 +44,6 @@ public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 This is the root file in Mathlib: it is imported by virtually _all_ Mathlib files.
 For this reason, the imports of this file are carefully curated.
@@ -104,6 +101,7 @@ register_linter_set linter.mathlibStandardSet :=
   linter.style.extendedBinder
   linter.style.header
   linter.style.includeStr
+  linter.style.inSection
   linter.style.lambdaSyntax
   linter.style.longLine
   linter.style.longFile

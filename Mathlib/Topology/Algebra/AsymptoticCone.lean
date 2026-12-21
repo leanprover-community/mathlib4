@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Topology
 
 import Mathlib.Analysis.Convex.Between
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotic cone of a set
 

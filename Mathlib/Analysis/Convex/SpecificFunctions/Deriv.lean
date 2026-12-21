@@ -12,9 +12,6 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Collection of convex functions
 

@@ -9,9 +9,6 @@ public import Mathlib.Order.Ideal
 
 import Mathlib.Data.Finset.Max
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The back and forth method and countable dense linear orders
 

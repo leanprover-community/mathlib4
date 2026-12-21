@@ -11,9 +11,6 @@ public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Combinatorics.Enumerative.Pentagonal.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euler function and pentagonal number theorem
 

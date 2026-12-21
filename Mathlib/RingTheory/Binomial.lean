@@ -13,11 +13,7 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Module
 
-import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.GroupTheory.GroupAction.Ring
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Binomial rings

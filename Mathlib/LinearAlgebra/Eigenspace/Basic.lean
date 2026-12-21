@@ -8,13 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Tactic.Peel
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Eigenvectors and eigenvalues

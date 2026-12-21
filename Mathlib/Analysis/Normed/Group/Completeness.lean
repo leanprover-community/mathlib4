@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completeness of normed groups
 
@@ -42,9 +39,9 @@ open Filter Finset
 
 section Metric
 
-variable {α : Type*} [PseudoMetricSpace α]
+variable {X : Type*} [PseudoMetricSpace X]
 
-lemma Metric.exists_subseq_summable_dist_of_cauchySeq (u : ℕ → α) (hu : CauchySeq u) :
+lemma Metric.exists_subseq_summable_dist_of_cauchySeq (u : ℕ → X) (hu : CauchySeq u) :
     ∃ f : ℕ → ℕ, StrictMono f ∧ Summable fun i => dist (u (f (i + 1))) (u (f i)) := by
   obtain ⟨f, hf₁, hf₂⟩ := Metric.exists_subseq_bounded_of_cauchySeq u hu
     (fun n => (1 / (2 : ℝ)) ^ n) (fun n => by positivity)
