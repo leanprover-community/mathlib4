@@ -64,11 +64,11 @@ lemma nullMeasurableSet_of_countable (s : Set α) : NullMeasurableSet s μ := by
     .of_null (measure_mono_null (fun a (ha : a ∈ s \ C) ↦ ha.2) hμ)
   simpa [inter_union_sdiff] using h1.union h2
 
-lemma eq_discreteMeasure_of_countable :
-    μ = discreteMeasure (fun c : C ↦ μ {(c : α)}) Subtype.val := by
+lemma eq_discrete_of_countable :
+    μ = discrete (fun c : C ↦ μ {(c : α)}) Subtype.val := by
   ext s hs
   have hdiff : μ (s \ C) = 0 := measure_mono_null (fun a (ha : a ∈ s \ C) ↦ ha.2) hμ
-  rw [discreteMeasure_apply₀ hs.nullMeasurableSet]
+  rw [discrete_apply₀ hs.nullMeasurableSet]
   calc μ s = μ (s ∩ C) := by
         rw [← measure_inter_add_sdiff s (measurableSet_of_countable_of_singleton hC hCm), hdiff,
           add_zero]
@@ -81,12 +81,12 @@ lemma eq_discreteMeasure_of_countable :
     _ = _ := tsum_congr fun c ↦ by by_cases h : (c : α) ∈ s <;> simp [h, dirac_apply' _ hs]
 
 lemma Measure.isDiscrete_of_measure_compl_eq_zero : μ.IsDiscrete := by
-  rw [eq_discreteMeasure_of_countable hC hCm hμ]
+  rw [eq_discrete_of_countable hC hCm hμ]
   infer_instance
 
 lemma sFinite_of_countable : SFinite μ := by
   have : Countable C := hC.to_subtype
-  rw [eq_discreteMeasure_of_countable hC hCm hμ, discreteMeasure_def]
+  rw [eq_discrete_of_countable hC hCm hμ, discrete_def]
   infer_instance
 
 lemma measurableSingletonClass_nullMeasurableSpace_of_countable :

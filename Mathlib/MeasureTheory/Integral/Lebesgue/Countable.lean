@@ -124,21 +124,21 @@ end DiracAndCount
 
 section DiscreteMeasure
 
-lemma lintegral_discreteMeasure {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α}
-    [MeasurableSingletonClass (NullMeasurableSpace α (discreteMeasure p x))] (f : α → ℝ≥0∞) :
-    ∫⁻ a, f a ∂discreteMeasure p x = ∑' i, p i * f (x i) := by
-  rw [discreteMeasure_def, lintegral_sum_measure]
+lemma lintegral_discrete {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α}
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))] (f : α → ℝ≥0∞) :
+    ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
+  rw [discrete_def, lintegral_sum_measure]
   refine tsum_congr fun i ↦ ?_
   by_cases hi : p i = 0
   · simp [hi]
   rw [lintegral_smul_measure, smul_eq_mul,
-    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure x hi))]
+    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discrete x hi))]
 
 lemma Measure.IsDiscrete.lintegral_eq_tsum [μ.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α μ)] (f : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂μ = ∑' a, μ {a} * f a := by
-  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
-  rw [lintegral_discreteMeasure]
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
+  rw [lintegral_discrete]
   simp
 
 end DiscreteMeasure
