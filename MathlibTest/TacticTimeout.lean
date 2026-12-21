@@ -2,10 +2,12 @@ module
 
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Test that tactics respond to a cancellation request
 -/
-
 
 variable {α}
 
