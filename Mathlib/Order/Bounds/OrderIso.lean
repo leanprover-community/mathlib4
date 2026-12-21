@@ -59,7 +59,7 @@ theorem isCofinal_image {s : Set α} : IsCofinal (f '' s) ↔ IsCofinal s :=
 theorem isCofinal_preimage {s : Set β} : IsCofinal (f ⁻¹' s) ↔ IsCofinal s := by
   rw [← image_symm_eq_preimage, isCofinal_image]
 
-@[deprecated (since := "2026-11-22")] alias map_isCofinal := isCofinal_image
-@[deprecated (since := "2026-11-22")] alias map_isCofinal_iff := isCofinal_image
+@[deprecated (since := "2026-12-21")] alias map_isCofinal := isCofinal_image
+@[deprecated (since := "2026-12-21")] alias map_isCofinal_iff := isCofinal_image
 
 end OrderIso

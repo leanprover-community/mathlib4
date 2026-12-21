@@ -11,7 +11,6 @@ public import Mathlib.GroupTheory.OrderOfElement
 
 import Mathlib.Algebra.Group.TypeTags.Finite
 
-
 /-!
 # Finite order elements in normed rings.
 

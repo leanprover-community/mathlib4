@@ -9,8 +9,6 @@ public import Mathlib.CategoryTheory.Localization.Triangulated
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
-import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-
 /-! # Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,
@@ -34,7 +32,8 @@ for example, the subcategory of bounded below complexes in the homotopy category
 of an additive category is not closed under isomorphisms.
 
 ## References
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section

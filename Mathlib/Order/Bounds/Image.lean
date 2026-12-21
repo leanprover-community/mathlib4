@@ -339,14 +339,14 @@ theorem IsCofinal.image_of_antitone (hs : IsCofinal s) (hf : Antitone f)
     (hf' : IsCoinitial (.range f)) : IsCoinitial (f '' s) :=
   ((hs.isCofinalFor .univ).image_of_antitone hf).isCoinitial (by simpa)
 
-@[deprecated (since := "2026-11-22")] alias IsCofinal.image := IsCofinal.image_of_monotone
+@[deprecated (since := "2026-12-21")] alias IsCofinal.image := IsCofinal.image_of_monotone
 
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 @[to_dual
-/-- A coinitial subset of a coinitial subset is cofinal. -/]
+/-- A coinitial subset of a coinitial subset is coinitial. -/]
 theorem IsCofinal.trans {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image_of_monotone (Subtype.mono_coe _) (by simpa)
+  ht.image_of_monotone (Subtype.val_monotone _) (by simpa)
 
 @[to_dual]
 theorem GaloisConnection.isCofinal_range (h : GaloisConnection g f) :
@@ -394,6 +394,7 @@ theorem isLUB_prod {s : Set (α × β)} {p : α × β} :
       ⟨H.1.2 <| monotone_fst.mem_upperBounds_image hq,
         H.2.2 <| monotone_snd.mem_upperBounds_image hq⟩
 
+@[to_dual]
 lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {g : α × β → γ}
     (hg : Monotone g) {d : Set (α × β)} (hd : DirectedOn (· ≤ ·) d) :
     upperBounds (g '' d) = upperBounds (g '' (Prod.fst '' d) ×ˢ (Prod.snd '' d)) := le_antisymm
@@ -401,7 +402,6 @@ lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {
   (upperBounds_mono_set (image_mono subset_fst_image_prod_snd_image))
 
 end Prod
-
 
 section Pi
 
