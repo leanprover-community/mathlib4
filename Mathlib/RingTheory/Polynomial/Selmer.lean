@@ -94,7 +94,7 @@ theorem X_pow_sub_X_sub_one_gal :
   · rwa [Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_one,
       Polynomial.map_X] at h
   · classical
-    intro F _ hF
+    intro F _ _ hF
     have := hF.natDegree_eq_card_roots
     rw [Monic.natDegree_map (hp ▸ trinomial_monic zero_lt_one hn)] at this
     rw [this]

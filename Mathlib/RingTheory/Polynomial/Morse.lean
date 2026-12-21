@@ -5,9 +5,11 @@ Authors: Thomas Browning
 -/
 module
 
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.GroupTheory.Perm.ClosureSwap
-public import Mathlib.NumberTheory.NumberField.Ideal.Basic
+public import Mathlib.NumberTheory.NumberField.ExistsRamified
 
 /-!
 # Galois Groups of Morse Polynomials
@@ -31,26 +33,6 @@ Such polynomials are called _Morse functions_ in Section 4.4 of
 -/
 
 public section
-
-section Inertia
-
--- #40955
-theorem NumberField.supr_inertia_primeSpectrum_eq_top (S G : Type*) [CommRing S] [Module.Finite ℤ S]
-    [IsDomain S] [FaithfulSMul ℤ S] [Group G] [MulSemiringAction G S] [IsGaloisGroup G ℤ S] :
-    ⨆ m : PrimeSpectrum S, m.asIdeal.toAddSubgroup.inertia G = ⊤ := by
-  sorry
-
-theorem NumberField.supr_inertia_maximalSpectrum_eq_top (S G : Type*) [CommRing S] [Module.Finite ℤ S]
-    [IsDomain S] [FaithfulSMul ℤ S] [Group G] [MulSemiringAction G S] [IsGaloisGroup G ℤ S] :
-    ⨆ m : MaximalSpectrum S, m.asIdeal.toAddSubgroup.inertia G = ⊤ := by
-  rw [eq_top_iff, ← NumberField.supr_inertia_primeSpectrum_eq_top S G, iSup_le_iff]
-  intro p
-  obtain ⟨m, hm, hpm⟩ := p.1.exists_le_maximal p.2.ne_top
-  intro x hx
-  apply Subgroup.mem_iSup_of_mem ⟨m, hm⟩
-  exact fun x ↦ hpm (hx x)
-
-end Inertia
 
 namespace Polynomial
 
@@ -113,12 +95,13 @@ theorem Splits.surjective_toPermHom_of_iSup_inertia_eq_top
 open NumberField in
 attribute [local instance] Gal.splits_ℚ_ℂ in
 /-- If the roots of an irreducible monic polynomial `f₀` have at most one collision in each
-residue field, then the Galois group surjects onto the symmetric group `S_n`.
+finite residue field, then the Galois group surjects onto the symmetric group `S_n`.
 
-Such polynomials are called *Morse functions* in Section 4.4 of [serre-galois]. -/
+Such polynomials are called _Morse functions_ in Section 4.4 of
+{cite "serre-galois"}[Serre 2008]. -/
 theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
     (f₀ : ℤ[X]) (hif₀ : Irreducible f₀) (hmf₀ : f₀.Monic)
-    (h : ∀ (F : Type) [Field F], (f₀.map (algebraMap ℤ F)).Splits →
+    (h : ∀ (F : Type) [Field F] [Finite F], (f₀.map (algebraMap ℤ F)).Splits →
       f₀.natDegree ≤ (f₀.rootSet F).ncard + 1) :
     Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) ℂ) := by
   let f : ℚ[X] := f₀.map (algebraMap ℤ ℚ)
@@ -158,7 +141,7 @@ theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
     obtain ⟨g, hg⟩ := this (e.permCongr.symm φ)
     exact ⟨g, by simp [Equiv.Perm.ext_iff, he, ← e.permCongr.eq_symm_apply.mp hg]⟩
   refine hsf₀.surjective_toPermHom_of_iSup_inertia_eq_top (fun m ↦ ?_)
-    (supr_inertia_maximalSpectrum_eq_top R G)
+    (iSup_inertia_maximalSpectrum_eq_top R G)
   let := Ideal.Quotient.field m.asIdeal
   grw [ncard_rootSet_le]
   apply h
