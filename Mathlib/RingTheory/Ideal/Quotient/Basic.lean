@@ -156,11 +156,8 @@ theorem maximal_of_isField {R} [Ring R] (I : Ideal R) [I.IsTwoSided] (hqf : IsFi
     exact hxy (Ideal.Quotient.eq.2 (mul_one (x - y) ▸ I.mul_mem_left _ h))
   · intro J x hIJ hxnI hxJ
     rcases hqf.mul_inv_cancel (mt Ideal.Quotient.eq_zero_iff_mem.1 hxnI) with ⟨⟨y⟩, hy⟩
-    have hyx : Ideal.Quotient.mk I (y * x) = 1 := by
-      rw [map_mul, hqf.mul_comm, ← map_mul]
-      exact hy
     rw [← zero_add (1 : R), ← sub_self (y * x), sub_add]
-    exact J.sub_mem (J.mul_mem_left _ hxJ) (hIJ (Ideal.Quotient.eq.1 hyx))
+    exact J.sub_mem (J.mul_mem_left _ hxJ) (hIJ (Quotient.eq.1 (by simpa [hqf.mul_comm])))
 
 /-- The quotient of a ring by an ideal is a field iff the ideal is maximal. -/
 theorem maximal_ideal_iff_isField_quotient {R} [CommRing R] (I : Ideal R) :
