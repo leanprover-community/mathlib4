@@ -6,9 +6,7 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
-public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
-public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.TensorProduct.Pi
 
 /-!
@@ -33,30 +31,6 @@ universe u
 
 open TensorProduct
 
-/-- The image of `Spec (S ⊗[R] T) ⟶ Spec S` is the preimage of the image of `Spec T ⟶ Spec R`. -/
-lemma PrimeSpectrum.range_comap_algebraMap_tensorProduct (R S T : Type*) [CommRing R]
-    [CommRing S] [CommRing T] [Algebra R S] [Algebra R T] :
-    Set.range (comap (algebraMap S (S ⊗[R] T))) =
-      comap (algebraMap R S) ⁻¹' Set.range (comap (algebraMap R T)) := by
-  ext p
-  let r := comap (algebraMap R S) p
-  rw [Set.mem_preimage, ← nontrivial_iff_mem_rangeComap, ← nontrivial_iff_mem_rangeComap]
-  let κ := p.asIdeal.ResidueField
-  let _ : Algebra r.asIdeal.ResidueField κ :=
-    (Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId R S) rfl).toRingHom.toAlgebra
-  have : IsScalarTower R r.asIdeal.ResidueField κ := .of_algebraMap_eq' <|
-    (Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId R S) rfl).comp_algebraMap.symm
-  let e₁ := AlgebraTensorModule.cancelBaseChange R S κ κ T
-  let e₂ := AlgebraTensorModule.cancelBaseChange R r.asIdeal.ResidueField κ κ T
-  rw [e₁.toEquiv.nontrivial_congr, ← e₂.toEquiv.nontrivial_congr]
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · by_contra h'
-    have : Subsingleton (r.asIdeal.ResidueField ⊗[R] T) := not_nontrivial_iff_subsingleton.mp h'
-    exact not_subsingleton (κ ⊗[r.asIdeal.ResidueField] (r.asIdeal.ResidueField ⊗[R] T))
-      inferInstance
-  · have : Nontrivial (r.asIdeal.ResidueField ⊗[R] T) := h
-    infer_instance
-
 namespace RingHom
 
 variable {P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
@@ -66,26 +40,18 @@ include hPi hPl
 
 /-- If `P` can be checked on a standard open cover of the source, it is stable under finite
 products. -/
-lemma OfLocalizationSpan.pi {ι : Type u} [_root_.Finite ι] {R S : ι → Type u} [∀ i, CommRing (R i)]
-    [∀ i, CommRing (S i)] (f : ∀ i, R i →+* S i) (hf : ∀ i, P (f i)) :
+lemma OfLocalizationSpan.pi {ι : Type u} [_root_.Finite ι] {R S : ι → Type u}
+    [∀ i, CommRing (R i)] [∀ i, CommRing (S i)] (f : ∀ i, R i →+* S i) (hf : ∀ i, P (f i)) :
     P (RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom R i)) := by
   classical
-  apply hPl.ofIsLocalization hPi _ _ (Ideal.span_single_eq_top R)
-  rintro ⟨r, i, rfl⟩
-  let i₁ : Algebra (∀ i, R i) (R i) := (Pi.evalRingHom R i).toAlgebra
-  let i₂ : Algebra (∀ i, S i) (S i) := (Pi.evalRingHom S i).toAlgebra
-  refine ⟨R i, S i, inferInstance, inferInstance, i₁, i₂, ?_, ?_, f i, rfl, hf i⟩
-  · refine IsLocalization.away_of_isIdempotentElem ?_ (ker_evalRingHom _ _)
-      (Pi.evalRingHom R i).surjective
-    simp [IsIdempotentElem, ← Pi.single_mul_left]
-  · have h : (RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom R i)) (Pi.single i 1) =
-        Pi.single i 1 := by
-      ext j
-      obtain rfl | h := eq_or_ne j i <;> simp [*]
-    rw [h]
-    refine IsLocalization.away_of_isIdempotentElem ?_ (ker_evalRingHom _ _)
-      (Pi.evalRingHom S i).surjective
-    simp [IsIdempotentElem, ← Pi.single_mul_left]
+  refine hPl.ofIsLocalization hPi _ _ (Ideal.span_single_eq_top R) fun ⟨_, i, rfl⟩ ↦ ?_
+  algebraize [Pi.evalRingHom R i, Pi.evalRingHom S i]
+  have : IsLocalization.Away (RingHom.pi (fun i ↦ (f i).comp (Pi.evalRingHom R i))
+      (Pi.single i 1)) (S i) := by
+    convert IsLocalization.away_single (S := S) i rfl
+    ext j
+    obtain rfl | h := eq_or_ne j i <;> simp [*]
+  exact ⟨R i, S i, _, _, _, _, IsLocalization.away_single i rfl, this, f i, rfl, hf i⟩
 
 section CodescendsAlong
 
@@ -116,14 +82,11 @@ lemma CodescendsAlong.of_forall_flat {S : Type u} [CommRing S] [Algebra R S]
     (Algebra.TensorProduct.comm ..).trans <|
       (Algebra.TensorProduct.piRight R R S (fun i : t ↦ T i)).trans <|
         .piCongrRight fun i ↦ Algebra.TensorProduct.comm ..
-  have h : algebraMap A (A ⊗[R] S) = e.symm.toRingEquiv.toRingHom.comp
-      (RingHom.pi fun i : t ↦ (algebraMap (T i) (T i ⊗[R] S)).comp (Pi.evalRingHom _ i)) := by
-    refine RingHom.ext fun a ↦ ((AlgEquiv.symm_apply_eq e).mpr ?_).symm
-    ext i
-    simp [e]
-    rfl
-  rw [h]
-  exact hPi.1 _ _ (hPl.pi hPi _ fun i ↦ H i)
+  convert hPi.1 _ e.symm.toRingEquiv (hPl.pi hPi _ fun i ↦ H i) using 1
+  refine RingHom.ext fun a ↦ e.injective ?_
+  ext i
+  simp [e]
+  rfl
 
 /-- Variant of `RingHom.CodescendsAlong.of_forall_flat` where the family is indexed by the
 points of `Spec R`. -/
@@ -150,26 +113,16 @@ lemma CodescendsAlong.algHom_of_forall_exists_flat {A B : Type u} [CommRing A] [
   have hrange := PrimeSpectrum.range_comap_algebraMap_tensorProduct R A T
   refine ⟨A ⊗[R] T, inferInstance, inferInstance, hrange ▸ hp, inferInstance,
     hrange ▸ ho.preimage (PrimeSpectrum.continuous_comap _), ?_⟩
-  let e₁ : A ⊗[R] T ≃ₐ[R] T ⊗[R] A := Algebra.TensorProduct.comm R A T
-  let e₂ : T ⊗[R] B ≃ₐ[R] (A ⊗[R] T) ⊗[A] B :=
+  let e : T ⊗[R] B ≃ₐ[R] (A ⊗[R] T) ⊗[A] B :=
     (Algebra.TensorProduct.comm R T B).trans <|
       ((Algebra.TensorProduct.cancelBaseChange R A A B T).symm.restrictScalars R).trans <|
         (Algebra.TensorProduct.comm A B (A ⊗[R] T)).restrictScalars R
-  have h : IsScalarTower.toAlgHom R (A ⊗[R] T) ((A ⊗[R] T) ⊗[A] B) =
-      (e₂.toAlgHom.comp ((Algebra.TensorProduct.map (.id T T) f).restrictScalars R)).comp
-        e₁.toAlgHom := by
-    ext a
-    · have : (a ⊗ₜ[R] (1 : T)) ⊗ₜ[A] (1 : B) = (1 : A ⊗[R] T) ⊗ₜ[A] f a := by
-        rw [← mul_one (f a), show f a * 1 = a • (1 : B) from (Algebra.smul_def a (1 : B)).symm,
-          ← TensorProduct.smul_tmul, Algebra.TensorProduct.one_def, TensorProduct.smul_tmul',
-          smul_eq_mul, mul_one]
-      simpa [e₁, e₂, Algebra.TensorProduct.one_def] using this
-    · simp [e₁, e₂]
-  have h' : algebraMap (A ⊗[R] T) ((A ⊗[R] T) ⊗[A] B) =
-      (e₂.toRingEquiv.toRingHom.comp (Algebra.TensorProduct.map (.id T T) f).toRingHom).comp
-        e₁.toRingEquiv.toRingHom := congr($(h).toRingHom)
-  rw [h']
-  exact hPi.2 _ _ (hPi.1 _ _ hT)
+  convert hPi.2 _ (Algebra.TensorProduct.comm R A T).toRingEquiv
+    (hPi.1 _ e.toRingEquiv hT) using 1
+  ext a
+  · simpa [e, Algebra.smul_def, Algebra.TensorProduct.one_def, RingHom.algebraMap_toAlgebra] using
+      TensorProduct.smul_tmul a (1 : A ⊗[R] T) (1 : B)
+  · simp [e]
 
 end CodescendsAlong
 
