@@ -43,8 +43,8 @@ all modules refer to `R`-module.
 
 ## References
 
-* [Commutative Algebra, Theorem 28][matsumuraCommAlg]
-* [W. Bruns, J. Herzog, Cohen–Macaulay rings][brunsHerzog1998]
+* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
+* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, Cohen–Macaulay rings]
 -/
 
 @[expose] public section

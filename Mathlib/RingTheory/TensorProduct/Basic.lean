@@ -24,7 +24,7 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## References
 
-* [C. Kassel, *Quantum Groups* (§II.4)][Kassel1995]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
 -/
 
 @[expose] public section
@@ -303,7 +303,7 @@ Using this as the `@[ext]` lemma instead of `Algebra.TensorProduct.ext'` allows 
 lemmas specific to `A →ₐ[S] _` and `B →ₐ[R] _`; notably this allows recursion into nested tensor
 products of algebras.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ext ⦃f g : (A ⊗[R] B) →ₐ[S] C⦄
     (ha : f.comp includeLeft = g.comp includeLeft)
@@ -565,7 +565,7 @@ of `smul` actions. Furthermore, this would not be a mere definitional diamond bu
 mathematical diamond in which `A ⊗[R] A` had two distinct scalar actions on itself: one from its
 multiplication, and one from this would-be instance. Arguably we could live with this but in any
 case the real fix is to address the ambiguity in notation, probably along the lines outlined here:
-https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.234773.20base.20change/near/240929258
+{url}`https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.234773.20base.20change/near/240929258`
 -/
 @[instance_reducible]
 protected def module : Module (A ⊗[R] B) M where

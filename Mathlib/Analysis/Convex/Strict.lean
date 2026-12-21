@@ -372,7 +372,7 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Convex sets in an ordered space
+## Convex sets in an ordered space
 
 Relates `Convex` and `Set.OrdConnected`.
 -/

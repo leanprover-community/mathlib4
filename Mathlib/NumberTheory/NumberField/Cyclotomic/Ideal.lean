@@ -10,7 +10,6 @@ public import Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind
 
 import Mathlib.RingTheory.NormTrace
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
-import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
 
 /-!
 # Ideals in cyclotomic fields

@@ -16,7 +16,7 @@ import Mathlib.Order.Interval.Finset.SuccPred
 # Making a sequence disjoint
 
 This file defines the way to make a sequence of sets - or, more generally, a map from a partially
-ordered type `ι` into a (generalized) Boolean algebra `α` - into a *pairwise disjoint* sequence with
+ordered type `ι` into a (generalized) Boolean algebra `α` - into a _pairwise disjoint_ sequence with
 the same partial sups.
 
 For a sequence `f : ℕ → α`, this new sequence will be `f 0`, `f 1 \ f 0`, `f 2 \ (f 0 ⊔ f 1) ⋯`.

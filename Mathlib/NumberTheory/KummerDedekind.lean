@@ -49,7 +49,7 @@ with a formula).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -221,8 +221,7 @@ theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
   rw [Equiv.coe_fn_mk, Equiv.symm_symm, Equiv.ofBijective_apply]
   dsimp only
   unfold IsDedekindDomain.idealFactorsEquivOfQuotEquiv
-  rw [OrderIso.ofHomInv_apply]
-  erw [IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
+  rw [OrderIso.ofHomInv_apply, IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
   dsimp only
   rw [map_span, image_singleton, map_span, image_singleton, coe_coe,
     quotMapEquivQuotQuotMap_symm_apply, span_union, span_eq, sup_comm,

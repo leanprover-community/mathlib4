@@ -11,12 +11,10 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.Nat
 
-import Mathlib.Data.Nat.Cast.Pi
-
 /-!
 # Cast of natural numbers (additional theorems)
 
-This file proves additional properties about the *canonical* homomorphism from
+This file proves additional properties about the _canonical_ homomorphism from
 the natural numbers into an additive monoid with a one (`Nat.cast`).
 
 ## Main declarations

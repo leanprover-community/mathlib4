@@ -17,8 +17,8 @@ negation. This generalizes the usual absolute value on real numbers (`|x| = max 
 
 ## Notation
 
-- `|a|`: The *absolute value* of an element `a` of an additive lattice ordered group
-- `|a|ₘ`: The *absolute value* of an element `a` of a multiplicative lattice ordered group
+- `|a|`: The _absolute value_ of an element `a` of an additive lattice ordered group
+- `|a|ₘ`: The _absolute value_ of an element `a` of a multiplicative lattice ordered group
 -/
 
 public section
