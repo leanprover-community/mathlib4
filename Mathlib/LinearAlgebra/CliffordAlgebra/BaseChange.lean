@@ -92,7 +92,13 @@ def toBaseChange (Q : QuadraticForm R V) :
       rw [CliffordAlgebra.forall_mul_self_eq_iff (isUnit_of_invertible _)]
       refine TensorProduct.AlgebraTensorModule.curry_injective ?_
       ext v w
-      dsimp
+      simp only [TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_add,
+        LinearMap.restrictScalars_comp, TensorProduct.curry_apply, add_apply,
+        LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply,
+        TensorProduct.AlgebraTensorModule.map_tmul, LinearMap.id_coe, id_eq, LinearMap.compl₂_apply,
+        LinearMap.mul_apply_apply, Algebra.TensorProduct.tmul_mul_tmul, LinearMap.flip_apply,
+        LinearMap.compr₂_apply, QuadraticMap.polarBilin_apply_apply, Algebra.linearMap_apply,
+        Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       exact hpure_tensor v w
     intro v w
     rw [← TensorProduct.tmul_add, CliffordAlgebra.ι_mul_ι_add_swap,
