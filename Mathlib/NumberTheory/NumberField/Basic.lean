@@ -86,6 +86,7 @@ theorem of_tower [NumberField K] [NumberField L] [Algebra K L] (E : Type*) [Fiel
 
 theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
   letI := CharZero.of_addMonoidHom e.toAddMonoidHom (by simp) e.injective
+  have := LinearEquivClass.rat_of_ringEquivClass (F := K ≃+* L)
   {
     to_charZero := inferInstance
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
