@@ -550,9 +550,9 @@ end MapAddMonoidHom
 
 section LMap
 
-variable {R₂ R₃ M N P : Type*} [Semiring R] [Semiring R₂] [Semiring R₃]
-  [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module R₂ N] [Module R₃ P]
-  {τ₁₂ : R →+* R₂} {τ₂₃ : R₂ →+* R₃} {τ₁₃ : R →+* R₃} [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
+variable {R₁ R₂ R₃ M N P : Type*} [Semiring R₁] [Semiring R₂] [Semiring R₃]
+  [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R₁ M] [Module R₂ N] [Module R₃ P]
+  {τ₁₂ : R₁ →+* R₂} {τ₂₃ : R₂ →+* R₃} {τ₁₃ : R₁ →+* R₃} [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
   (f : M →ₛₗ[τ₁₂] N) (g : N →ₛₗ[τ₂₃] P)
 
 /-- The semilinear map between multivariate formal power series obtained by applying a semilinear
@@ -566,7 +566,7 @@ theorem lmap_apply (φ : MvPowerSeries σ M) (n : σ →₀ ℕ) : lmap f φ n =
   rfl
 
 @[simp]
-theorem lmap_id : lmap (σ := σ) (LinearMap.id : M →ₗ[R] M) = LinearMap.id :=
+theorem lmap_id : lmap (σ := σ) (LinearMap.id : M →ₗ[R₁] M) = LinearMap.id :=
   rfl
 
 theorem lmap_comp : lmap (σ := σ) (g.comp f) = (lmap g).comp (lmap f) :=
@@ -576,7 +576,7 @@ theorem lmap_comp : lmap (σ := σ) (g.comp f) = (lmap g).comp (lmap f) :=
 theorem lmap_lmap (p : MvPowerSeries σ M) : lmap g (lmap f p) = lmap (g.comp f) p :=
   rfl
 
-variable {S T : Type*} [Semiring S] [Semiring T] [Module R S] [Module R₂ T] (f : S →ₛₗ[τ₁₂] T)
+variable {S T : Type*} [Semiring S] [Semiring T] [Module R₁ S] [Module R₂ T] (f : S →ₛₗ[τ₁₂] T)
 
 @[simp]
 theorem coeff_lmap (n : σ →₀ ℕ) (φ : MvPowerSeries σ S) : coeff n (lmap f φ) = f (coeff n φ) :=
