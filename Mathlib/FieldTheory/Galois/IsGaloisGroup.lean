@@ -203,15 +203,19 @@ instance intermediateField [Finite G] [hGKL : IsGaloisGroup G K L] :
   have := hGKL.isGalois
   .of_mulEquiv_algEquiv e fun _ _ ↦ rfl
 
-#adaptation_note
-/-- Before nightly-2026-09-11 this elaborated within the default `synthInstance.maxHeartbeats`.
-Synthesizing the `Algebra K ↑(IsScalarTower.toAlgHom K F L).fieldRange` instance needed by the
-`rw [← IsScalarTower.toAlgHom_fieldRange K F L]` step now exceeds it. The responsible Lean change
-has not been pinned down; it lies between nightly-2026-09-09 and nightly-2026-09-11. The proof
-itself is unchanged, so the original is restored by deleting the `set_option` line below. -/
-set_option synthInstance.maxHeartbeats 80000 in
--- Synthesizing `Algebra K ↑(IsScalarTower.toAlgHom K F L).fieldRange` needs more than the
--- default limit; see adaptation note above.
+/-- If `G` is a finite Galois group for `L/K` and `K ⊆ E ⊆ L` is a tower of fields, then the fixing
+subgroup of the image of `E` in `L` is a Galois group for `L/E`.
+See `of_isScalarTower` for a more general version.
+
+This case is split off for perfomance reasons. -/
+private theorem of_isScalarTower' [Finite G] (E : Type*) [Field E] [Algebra K E] [Algebra E L]
+    [IsScalarTower K E L] [IsGaloisGroup G K L] :
+    IsGaloisGroup (fixingSubgroup G (Set.range (algebraMap E L))) E L := by
+  rw [← IsScalarTower.toAlgHom_fieldRange K E L]
+  exact .of_ringEquiv _ _ _ L
+    (AlgHom.equivFieldRange (IsScalarTower.toAlgHom K E L)).toRingEquiv.symm
+      fun ⟨_, ⟨x, rfl⟩⟩ ↦ by simp [AlgEquiv.symm_apply_eq, Subtype.ext_iff]
+
 attribute [local instance] FractionRing.liftAlgebra in
 /-- If `G` is a finite Galois group for `B / R` and `R ⊆ A ⊆ B` is a tower of commutative domains
 with `A` integrally closed, then the fixing subgroup of the image of `A` in `B` is a Galois group
@@ -229,11 +233,7 @@ theorem of_isScalarTower [Finite G] (R B A : Type*) [CommRing R] [CommRing B] [C
   let L := FractionRing B
   let : MulSemiringAction G L := IsFractionRing.mulSemiringAction G B L
   rw [IsFractionRing.fixingSubgroup_range_algebraMap G F L]
-  have : IsGaloisGroup (fixingSubgroup G (Set.range (algebraMap F L))) F L := by
-    rw [← IsScalarTower.toAlgHom_fieldRange K F L]
-    exact IsGaloisGroup.of_ringEquiv _ _ _ L
-      (AlgHom.equivFieldRange (IsScalarTower.toAlgHom K F L)).toRingEquiv.symm
-        fun ⟨_, ⟨x, rfl⟩⟩ ↦ by simp [AlgEquiv.symm_apply_eq, Subtype.ext_iff]
+  have := of_isScalarTower' G K L F
   exact IsGaloisGroup.of_isFractionRing _ A B F L
 
 @[simp]
@@ -338,8 +338,8 @@ include K in
 /-- If `G` acts as a Galois group on `L/K` and the subgroup `H` acts as a Galois group on `L/B`,
 then the fixing subgroup of `algebraMap B L` inside `G` equals `H`.
 See `fixingSubgroup_range_algebraMap` for a more general version. -/
-theorem fixingSubgroup_range_algebraMap' [Finite G] (B : Type*) [CommSemiring B] [Algebra B L]
-    [IsGaloisGroup H B L] :
+private theorem fixingSubgroup_range_algebraMap' [Finite G] (B : Type*) [CommSemiring B]
+    [Algebra B L] [IsGaloisGroup H B L] :
     fixingSubgroup G (Set.range (algebraMap B L)) = H := by
   rw [← fixedPoints_eq_range_algebraMap G K L H, fixingSubgroup_fixedPoints]
 
