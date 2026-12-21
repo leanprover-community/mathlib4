@@ -23,7 +23,8 @@ one-dimensional Hausdorff measure of the image `f '' s`.
   on `s`. By "almost everywhere", we mean that the curve is allowed to cross itself at a
   null-measure set, and is `f` allowed to stay at a point within an interval. We also provide the
   strictly injective version `MeasureTheory.Measure.hausdorffMeasure_image_eq_eVariationOn_of_injOn`
-  for convenience.
+  and the monotone version
+  `MeasureTheory.Measure.hausdorffMeasure_image_eq_eVariationOn_of_monotoneOn` for convenience.
 -/
 
 open ENNReal Set Filter Topology Metric
@@ -145,5 +146,14 @@ theorem hausdorffMeasure_image_eq_eVariationOn_of_injOn (hs : s.OrdConnected)
     exact ordConnected_singleton
   · convert ordConnected_empty
     grind
+
+/-- For a continuous and monotone map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the
+variation of `f`. -/
+theorem hausdorffMeasure_image_eq_eVariationOn_of_monotoneOn [PartialOrder E] (hs : s.OrdConnected)
+    (hcont : ContinuousOn f s) (hf : MonotoneOn f s) :
+    μH[1] (f '' s) = eVariationOn f s := by
+  refine hausdorffMeasure_image_eq_eVariationOn hs hcont <| .of_forall fun y ↦ ?_
+  obtain ⟨u, hu, h : s ∩ f ⁻¹' {y} = s ∩ u⟩ := ordConnected_singleton.preimage_monotoneOn hf
+  simpa [h] using hs.inter hu
 
 end MeasureTheory.Measure
