@@ -16,7 +16,6 @@ import Mathlib.Analysis.PSeries
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
-
 /-!
 # The digamma function
 

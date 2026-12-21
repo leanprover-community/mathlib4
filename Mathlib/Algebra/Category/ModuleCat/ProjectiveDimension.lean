@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 
 import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 /-!
 # Projective Dimension in ModuleCat
@@ -23,14 +21,11 @@ all universe level where the ring `R` is small.
 * `ModuleCat.hasProjectiveDimensionLE_of_semiLinearEquiv`: a module `N` satisfy
   `HasProjectiveDimensionLE N n` if it is semi-linear equivalent to a module `M` that
   `HasProjectiveDimensionLE M n`.
-
 * `ModuleCat.projectiveDimension_eq_of_semiLinearEquiv`: `projectiveDimension` is preserved
   under arbitrary semi-linear equivalence.
-
 * `ModuleCat.hasProjectiveDimensionLE_of_linearEquiv`: a module `N` satisfy
   `HasProjectiveDimensionLE N n` if it is linear equivalent to a module `M` that
   `HasProjectiveDimensionLE M n`.
-
 * `ModuleCat.projectiveDimension_eq_of_linearEquiv`: `projectiveDimension` is preserved
   under arbitrary linear equivalence.
 -/
