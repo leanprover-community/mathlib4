@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
 /-!
 # Categories with chosen finite products
@@ -794,39 +793,6 @@ noncomputable def tensorLeftIsoProd [HasBinaryProducts C] (X : C) :
     (CartesianMonoidalCategory.tensorProductIsBinaryProduct X Y).conePointUniqueUpToIso
       (limit.isLimit _)
 
-open Limits
-
-variable {P : ObjectProperty C}
-
-instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})] : P.ContainsUnit where
-  prop_unit := by
-    apply P.prop_of_isLimit (isTerminalTensorUnit)
-    simp
-
-instance [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.TensorLE P P where
-  prop_tensor X Y _ _ := by
-    apply P.prop_of_isLimit (tensorProductIsBinaryProduct X Y)
-    rintro ⟨⟨j⟩⟩ <;> simp_all
-
-instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})]
-    [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.IsMonoidal where
-
--- TODO: Introduce `ClosedUnderFiniteProducts`?
-/-- The restriction of a Cartesian-monoidal category along an object property that's closed under
-finite products is Cartesian-monoidal. -/
-@[simps!]
-instance fullSubcategory [P.IsMonoidal] :
-    CartesianMonoidalCategory P.FullSubcategory where
-  isTerminalTensorUnit := .ofUniqueHom (fun X ↦ ObjectProperty.homMk (toUnit X.obj))
-    fun _ _ ↦ by ext; apply toUnit_unique
-  fst X Y := ObjectProperty.homMk (fst X.obj Y.obj)
-  snd X Y := ObjectProperty.homMk (snd X.obj Y.obj)
-  tensorProductIsBinaryProduct X Y :=
-    BinaryFan.IsLimit.mk _ (fun f g ↦ ObjectProperty.homMk (lift f.hom g.hom))
-      (by aesop_cat) (by aesop_cat) (by aesop_cat)
-  fst_def X Y := by ext; exact fst_def X.obj Y.obj
-  snd_def X Y := by ext; exact snd_def X.obj Y.obj
-
 end CartesianMonoidalCategory
 
 open MonoidalCategory CartesianMonoidalCategory
@@ -992,23 +958,7 @@ instance : Subsingleton F.Braided := (Braided.toMonoidal_injective F).subsinglet
 
 end Braided
 
-namespace EssImageSubcategory
-variable [F.Full] [F.Faithful] [PreservesFiniteProducts F] {T X Y Z : F.EssImageSubcategory}
-
-lemma tensor_obj (X Y : F.EssImageSubcategory) : (X ⊗ Y).obj = X.obj ⊗ Y.obj := rfl
-
-lemma lift_def (f : T ⟶ X) (g : T ⟶ Y) : lift f g = ObjectProperty.homMk (lift f.hom g.hom) := rfl
-
-lemma associator_hom_def (X Y Z : F.EssImageSubcategory) :
-    (α_ X Y Z).hom = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).hom := rfl
-
-lemma associator_inv_def (X Y Z : F.EssImageSubcategory) :
-    (α_ X Y Z).inv = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).inv := rfl
-
-lemma toUnit_def (X : F.EssImageSubcategory) :
-    toUnit X = ObjectProperty.homMk (toUnit X.obj) := rfl
-
-end Functor.EssImageSubcategory
+end Functor
 
 namespace NatTrans
 variable (F G : C ⥤ D) [F.Monoidal] [G.Monoidal]

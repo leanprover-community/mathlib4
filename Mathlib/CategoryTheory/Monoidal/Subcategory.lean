@@ -6,6 +6,7 @@ Authors: Antoine Labelle
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Transport
@@ -18,8 +19,8 @@ that is monoidal (i.e. it holds for the unit and is stable by `⊗`),
 we can put a monoidal structure on `P.FullSubcategory` (the category
 structure is defined in `Mathlib/CategoryTheory/ObjectProperty/FullSubcategory.lean`).
 
-When `C` is also braided/symmetric, the full monoidal subcategory also inherits the
-braided/symmetric structure.
+When `C` is also braided/symmetric/cartesian, the full monoidal subcategory also inherits the
+braided/symmetric/cartesian structure.
 
 ## TODO
 
@@ -196,5 +197,72 @@ theorem ihom_map_hom (X : P.FullSubcategory) {Y Z : P.FullSubcategory}
 end Closed
 
 end ObjectProperty
+
+namespace CartesianMonoidalCategory
+
+open MonoidalCategory Limits
+
+variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] {P : ObjectProperty C}
+
+instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})] : P.ContainsUnit where
+  prop_unit := by
+    apply P.prop_of_isLimit (isTerminalTensorUnit)
+    simp
+
+instance [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.TensorLE P P where
+  prop_tensor X Y _ _ := by
+    apply P.prop_of_isLimit (tensorProductIsBinaryProduct X Y)
+    rintro ⟨⟨j⟩⟩ <;> simp_all
+
+instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})]
+    [P.IsClosedUnderLimitsOfShape (Discrete WalkingPair)] : P.IsMonoidal where
+
+-- TODO: Introduce `ClosedUnderFiniteProducts`?
+/-- The restriction of a Cartesian-monoidal category along an object property that's closed under
+finite products is Cartesian-monoidal. -/
+@[simps!]
+instance fullSubcategory [P.IsMonoidal] :
+    CartesianMonoidalCategory P.FullSubcategory where
+  isTerminalTensorUnit := .ofUniqueHom (fun X ↦ ObjectProperty.homMk (toUnit X.obj))
+    fun _ _ ↦ by ext; apply toUnit_unique
+  fst X Y := ObjectProperty.homMk (fst X.obj Y.obj)
+  snd X Y := ObjectProperty.homMk (snd X.obj Y.obj)
+  tensorProductIsBinaryProduct X Y :=
+    BinaryFan.IsLimit.mk _ (fun f g ↦ ObjectProperty.homMk (lift f.hom g.hom))
+      (by aesop_cat) (by aesop_cat) (by aesop_cat)
+  fst_def X Y := by ext; exact fst_def X.obj Y.obj
+  snd_def X Y := by ext; exact snd_def X.obj Y.obj
+
+end CartesianMonoidalCategory
+
+namespace Functor
+
+namespace EssImageSubcategory
+
+open MonoidalCategory Limits
+
+variable
+  {C : Type*} [Category* C] [CartesianMonoidalCategory C]
+  {D : Type*} [Category* D] [CartesianMonoidalCategory D]
+  (F : C ⥤ D) {X Y Z : C}
+
+variable [F.Full] [F.Faithful] [PreservesFiniteProducts F] {T X Y Z : F.EssImageSubcategory}
+
+open CartesianMonoidalCategory
+
+lemma tensor_obj (X Y : F.EssImageSubcategory) : (X ⊗ Y).obj = X.obj ⊗ Y.obj := rfl
+
+lemma lift_def (f : T ⟶ X) (g : T ⟶ Y) : lift f g = ObjectProperty.homMk (lift f.hom g.hom) := rfl
+
+lemma associator_hom_def (X Y Z : F.EssImageSubcategory) :
+    (α_ X Y Z).hom = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).hom := rfl
+
+lemma associator_inv_def (X Y Z : F.EssImageSubcategory) :
+    (α_ X Y Z).inv = ObjectProperty.homMk (α_ X.obj Y.obj Z.obj).inv := rfl
+
+lemma toUnit_def (X : F.EssImageSubcategory) :
+    toUnit X = ObjectProperty.homMk (toUnit X.obj) := rfl
+
+end Functor.EssImageSubcategory
 
 end CategoryTheory
