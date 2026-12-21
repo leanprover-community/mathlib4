@@ -259,7 +259,7 @@ theorem negPart_divisor_add_le_max {f₁ f₂ : 𝕜 → E} {U : Set 𝕜} (hf�
   · simp [hz]
   simp only [Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.max_apply]
   by_cases hf₁₂ : meromorphicOrderAt (f₁ + f₂) z = ⊤
-  · simp [divisor_apply (hf₁.add hf₂) hz, hf₁₂, negPart_nonneg]
+  · simp [divisor_apply (hf₁.add hf₂) hz, hf₁₂]
   rw [← negPart_min]
   apply ((le_iff_posPart_negPart _ _).1 (min_divisor_le_divisor_add hf₁ hf₂ hf₁₂)).2
 
@@ -274,8 +274,7 @@ theorem negPart_divisor_add_le_add {f₁ f₂ : 𝕜 → E} {U : Set 𝕜} (hf�
     _ ≤ max (divisor f₁ U)⁻ (divisor f₂ U)⁻ :=
       negPart_divisor_add_le_max hf₁ hf₂
     _ ≤ (divisor f₁ U)⁻ + (divisor f₂ U)⁻ := by
-      by_cases h : (divisor f₁ U)⁻ ≤ (divisor f₂ U)⁻
-      <;> simp [negPart_nonneg]
+      simp
 
 /--
 If orders are finite, the divisor of the scalar product of two meromorphic functions is the sum of
@@ -517,15 +516,17 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
   simp only [nsmul_eq_mul]
   have hdpos : 0 ≤ (d : ℤ) * ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ := by
     positivity
-  have hh₀ : 0 ≤ ((meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z).untop₀)⁻ :=
-    negPart_nonneg _
+  have hh₀ : 0 ≤ ((meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z).untop₀)⁻ := by
+    positivity
   cases hn : meromorphicOrderAt f z with
-  | top => simpa using add_nonneg hh₀ hdpos
+  | top =>
+    simp only [WithTop.untop₀_top, negPart_zero, mul_zero]
+    positivity
   | coe n =>
   obtain h0 | h0 := le_or_gt 0 n
   · -- No pole of `f` at `z`: the left-hand side vanishes.
     simp only [WithTop.untop₀_coe, negPart_eq_zero.2 h0, mul_zero]
-    exact add_nonneg hh₀ hdpos
+    positivity
   -- Pole of order `-n` at `z`.
   simp only [WithTop.untop₀_coe, negPart_eq_neg.2 h0.le]
   by_cases! hm :
@@ -535,9 +536,9 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
       ne_top_of_le_ne_top WithTop.coe_ne_top hm
     lift meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z to ℤ using hne with m hm'
     rw [WithTop.coe_le_coe] at hm
-    have hdn : (d : ℤ) * n ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg d) h0.le
+    have hdn : (d : ℤ) * n ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) h0.le
     rw [WithTop.untop₀_coe, negPart_eq_neg.2 (hm.trans hdn)]
-    nlinarith
+    linarith
   · -- Case 2: the leading term is cancelled, so some coefficient has a pole of order `≥ -n`.
     obtain ⟨j, hj, hle⟩ :=
       exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j hj ↦ ha j hj z hz) hn hm
@@ -547,7 +548,7 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     lift meromorphicOrderAt (a j) z to ℤ using hne with m hm'
     rw [WithTop.coe_le_coe] at hle
     have hjd : (j : ℤ) < d := by exact_mod_cast hj
-    have hm0 : m ≤ 0 := hle.trans (mul_nonpos_of_nonneg_of_nonpos (by linarith) h0.le)
+    have hm0 : m ≤ 0 := hle.trans (mul_nonpos_of_nonneg_of_nonpos (by positivity) h0.le)
     have hmn : -n ≤ -m := by nlinarith
     simp only [WithTop.untop₀_coe, negPart_eq_neg.2 hm0] at hsingle
     have : (d : ℤ) * -n ≤ (d : ℤ) * ∑ i ∈ range d, ((meromorphicOrderAt (a i) z).untop₀)⁻ := by
@@ -585,10 +586,10 @@ theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 →
     Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
     Finset.sum_apply, divisor_apply hf hz, divisor_apply hh hz, hdiv]
   simp only [nsmul_eq_mul]
-  have hsum₀ : 0 ≤ ∑ j ∈ range (d + 1), ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
-    sum_nonneg fun _ _ ↦ negPart_nonneg _
-  have hdX : 0 ≤ (d : ℤ) * ((meromorphicOrderAt f z).untop₀)⁻ :=
-    mul_nonneg (Nat.cast_nonneg d) (negPart_nonneg _)
+  have hsum₀ : 0 ≤ ∑ j ∈ range (d + 1), ((meromorphicOrderAt (a j) z).untop₀)⁻ := by
+    positivity
+  have hdX : 0 ≤ (d : ℤ) * ((meromorphicOrderAt f z).untop₀)⁻ := by
+    positivity
   -- Every term `a j * f ^ j` has order at least `N := -(Σ (ord a j)⁻ + d (ord f)⁻)`.
   set N : ℤ := -(∑ j ∈ range (d + 1), ((meromorphicOrderAt (a j) z).untop₀)⁻
     + d * ((meromorphicOrderAt f z).untop₀)⁻) with hN
@@ -618,7 +619,7 @@ theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 →
     rw [← WithTop.coe_natCast, ← WithTop.coe_mul, ← WithTop.coe_add, WithTop.coe_le_coe]
     have h₂ := neg_negPart_untop₀_le (n : WithTop ℤ)
     rw [WithTop.untop₀_coe, WithTop.coe_le_coe] at h₂
-    have hn₀ : 0 ≤ n⁻ := negPart_nonneg _
+    have hn₀ : 0 ≤ n⁻ := by positivity
     have h₃ : -(j : ℤ) * n⁻ ≤ j * n := by nlinarith
     have h₄ : -(d : ℤ) * n⁻ ≤ -(j : ℤ) * n⁻ := by nlinarith
     linarith
