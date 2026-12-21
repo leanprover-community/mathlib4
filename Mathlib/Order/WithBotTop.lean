@@ -76,11 +76,14 @@ lemma coe_monotone [Preorder ι] :
     Monotone (WithBotTop.coe : ι → _) :=
   fun _ _ _ ↦ by simpa
 
-lemma eq_coe_of_ne_bot_of_ne_top {x : WithBotTop ι} (ne1 : x ≠ ⊥) (ne2 : x ≠ ⊤) :
+lemma eq_coe_of_ne_bot_of_ne_top {x : WithBotTop ι} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
     ∃ n : ι, x = n := by
-  obtain ⟨m, rfl⟩ := WithBot.ne_bot_iff_exists.mp ne1
-  obtain ⟨n, rfl⟩ := WithTop.ne_top_iff_exists.mp (WithBot.coe_inj.not.mp ne2)
-  exact ⟨n, rfl⟩
+  induction x using WithBotTop.rec <;> simp_all
+
+lemma eq_coe_iff_ne_bot_and_ne_top {x : WithBotTop ι} : (∃ n : ι, x = n) ↔
+    x ≠ ⊥ ∧ x ≠ ⊤ :=
+  ⟨fun ⟨n, hn⟩ ↦ ⟨hn.trans_ne (coe_ne_bot n),
+    hn.trans_ne (coe_ne_top n)⟩, fun ⟨h1, h2⟩ ↦ eq_coe_of_ne_bot_of_ne_top h1 h2⟩
 
 end WithBotTop
 
