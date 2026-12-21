@@ -5,11 +5,12 @@ Authors: Christian Merten, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Category.Ring.Under.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+
+import Mathlib.Algebra.Category.Ring.Under.Limits
 
 /-!
 # Flat morphisms
@@ -271,9 +272,10 @@ lemma mono_pushoutSection_of_iSup_eq {ι : Type*} [Finite ι] (VX : ι → X.Ope
       (Y.presheaf.map (homOfLE (by subst hUY hVU; gcongr; exact le_iSup _ _)).op).hom
   -- The map `Γ(X, U) ⟶ ∏ᵢ Γ(X, Vᵢ)`
   let ψ : Γ(X, UX) →ₐ[Γ(S, US)] Π i, Γ(X, VX i) := AlgHom.pi fun i ↦
-    ⟨(X.presheaf.map (homOfLE (hVU ▸ le_iSup VX i)).op).hom, fun r ↦ by
-      dsimp [RingHom.algebraMap_toAlgebra]
-      simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]⟩
+    { (X.presheaf.map (homOfLE (hVU ▸ le_iSup VX i)).op).hom with
+      commutes' r := by
+        dsimp [RingHom.algebraMap_toAlgebra]
+        simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map] }
   -- ... is injective by the sheaf axiom,
   have hψ : Function.Injective ψ := by
     intro s t est
@@ -292,11 +294,11 @@ lemma mono_pushoutSection_of_iSup_eq {ι : Type*} [Finite ι] (VX : ι → X.Ope
       ((CommRingCat.isPushout_tensorProduct _ _ _).flip.isoPushout.hom.hom.comp
       (by exact Pi.evalRingHom _ _))).comp (Algebra.TensorProduct.piRight _ Γ(S, US) _ _).toRingHom
   -- ... is also injective by our hypotheses on `Vᵢ`.
-  have hφ : Function.Injective φ := by
-    dsimp [φ]
-    refine .comp ?_ (Algebra.TensorProduct.piRight _ Γ(S, US) _ _).injective
-    exact .piMap fun i ↦ (hV _).comp <| CommRingCat.isPushout_tensorProduct _ _ _
-      |>.flip.isoPushout.commRingCatIsoToRingEquiv.injective
+  have hφ : Function.Injective φ :=
+    Function.Injective.comp (f := ⇑(Algebra.TensorProduct.piRight _ Γ(S, US) _ _))
+      (.piMap fun i ↦ (hV _).comp <| CommRingCat.isPushout_tensorProduct _ _ _
+        |>.flip.isoPushout.commRingCatIsoToRingEquiv.injective)
+      (Algebra.TensorProduct.piRight _ Γ(S, US) _ _).injective
   let e : pushout (iX.appLE US UX hUSX) (f.appLE US UT hUST) ≅
       .of (Γ(T, UT) ⊗[Γ(S, US)] Γ(X, UX)) :=
     (CommRingCat.isPushout_tensorProduct _ _ _).flip.isoPushout.symm
@@ -450,7 +452,7 @@ lemma mono_pushoutSection_of_isCompact_of_flat_left [Flat iX]
 
 lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_right [Flat f]
     (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT)
-    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (α := X) UX) :
+    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (X := X) UX) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   obtain ⟨I, hI, e⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hUX
   have hIUX (i : I) : i.val ≤ UX := by rw [e]; intro i; aesop
@@ -465,7 +467,7 @@ lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_right [Flat f]
 
 lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_left [Flat iX]
     (hUS : IsAffineOpen US) (hUX : IsAffineOpen UX)
-    (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (α := T) UT) :
+    (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (X := T) UT) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   suffices IsIso (pushoutSection H.flip hUSX hUST (hUY.trans (inf_comm _ _))) by
     rw [← isIso_comp_left_iff (pushoutSymmetry _ _).hom]; convert this; cat_disch
@@ -490,8 +492,8 @@ lemma mono_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat [Flat f]
 
 include H in
 lemma isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat [Flat f]
-    (hUS : IsAffineOpen US) (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (α := T) UT)
-    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (α := X) UX)
+    (hUS : IsAffineOpen US) (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (X := T) UT)
+    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (X := X) UX)
     (hiX : (iX.appLE US UX hUSX).hom.Flat) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   suffices IsIso (pushoutSection H.flip hUSX hUST (hUY.trans (inf_comm _ _))) by

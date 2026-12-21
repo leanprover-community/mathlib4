@@ -14,9 +14,9 @@ A proper ideal `I` is primary iff `xy ∈ I` implies `x ∈ I` or `y ∈ radical
 
 ## Main definitions
 
-- `Ideal.IsPrimary`
+* `Ideal.IsPrimary`
 
-## Implementation details
+## Implementation notes
 
 Uses a specialized phrasing of `Submodule.IsPrimary` to have better API-piercing usage.
 -/

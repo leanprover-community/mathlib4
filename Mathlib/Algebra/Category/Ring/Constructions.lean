@@ -20,6 +20,7 @@ import Mathlib.RingTheory.FreeCommRing
 # Constructions of (co)limits in `CommRingCat`
 
 In this file we provide the explicit (co)cones for various (co)limits in `CommRingCat`, including
+
 * tensor product is the pushout
 * tensor product over `ℤ` is the binary coproduct
 * `ℤ` is the initial object
@@ -146,9 +147,8 @@ lemma isPushout_iff_isPushout {R S : Type u} [CommRing R] [CommRing S] [Algebra 
     congr($((CommRingCat.isPushout_tensorProduct R R' S).inl_isoPushout_hom).hom r)
   have h3 (x : R') := congr($h.inl_isoPushout_inv x)
   dsimp only [hom_comp, RingHom.coe_comp, Function.comp_apply, hom_ofHom] at h3
-  let e' : R' ⊗[R] S ≃ₐ[R'] S' := {
-    __ := e
-    commutes' r := by simp [Iso.commRingCatIsoToRingEquiv, h2, e, h3] }
+  let e' : R' ⊗[R] S ≃ₐ[R'] S' := .ofCommutes e fun r ↦ by
+    simp [Iso.commRingCatIsoToRingEquiv, h2, e, h3]
   refine Algebra.IsPushout.of_equiv e' ?_
   ext s
   have h1 : (CommRingCat.isPushout_tensorProduct R R' S).isoPushout.hom
@@ -230,7 +230,6 @@ def coproductColimitCocone : Limits.ColimitCocone (pair A B) :=
   ⟨_, coproductCoconeIsColimit A B⟩
 
 end BinaryCoproduct
-
 
 section Terminal
 

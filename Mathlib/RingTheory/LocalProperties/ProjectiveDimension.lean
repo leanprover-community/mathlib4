@@ -15,9 +15,7 @@ import Mathlib.Algebra.Category.ModuleCat.Projective
 /-!
 # The Projective Dimension Equal to Supremum over Localizations
 
-In this file, we proved that projective dimension equal to supremum over localizations
-
-## Main definition and results
+We prove that projective dimension equal to the supremum over localizations.
 -/
 
 public section

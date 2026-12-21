@@ -14,7 +14,6 @@ public import Mathlib.Data.Fintype.EquivFin
 
 public section
 
-
 variable {α : Type*}
 
 open Finset

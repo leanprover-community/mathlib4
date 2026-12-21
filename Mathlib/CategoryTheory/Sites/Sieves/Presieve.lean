@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presieves
 
@@ -32,7 +29,6 @@ presieve, pullback
 -/
 
 @[expose] public section
-
 
 universe w v₁ v₂ u₁
 

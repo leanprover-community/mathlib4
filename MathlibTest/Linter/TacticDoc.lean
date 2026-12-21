@@ -1,7 +1,10 @@
 module
 
-public import Batteries.Tactic.Lint.Frontend
+public import Batteries.Linter.Frontend
 public import Mathlib.Tactic.Linter.TacticDocumentation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 syntax "noDocs" : tactic
 
