@@ -23,7 +23,6 @@ For the explicit construction of free groups, see `GroupTheory/FreeGroup`.
 
 * `FreeGroupBasis ι G` : a function from `ι` to `G` such that `G` is free over its image.
   Equivalently, an isomorphism between `G` and `FreeGroup ι`.
-
 * `IsFreeGroup G` : a typeclass to indicate that `G` is free over some generators
 * `Generators G` : given a group satisfying `IsFreeGroup G`, some indexing type over
   which `G` is free.
