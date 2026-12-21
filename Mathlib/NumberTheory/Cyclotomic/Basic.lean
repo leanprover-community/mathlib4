@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cyclotomic extensions
 
@@ -61,7 +58,6 @@ included in the `Cyclotomic` locale.
 -/
 
 @[expose] public section
-
 
 open Polynomial Algebra Module Set
 
@@ -494,7 +490,7 @@ theorem _root_.IsPrimitiveRoot.intermediateField_adjoin_isCyclotomicExtension
     IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}) := by
   change IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}).toSubalgebra
   rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos n)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos n)).isAlgebraic]
   exact hζ.adjoin_isCyclotomicExtension K
 
 end
@@ -668,7 +664,6 @@ instance algebra : Algebra K (CyclotomicField n K) := inferInstance
 
 /-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906 -/
 example : Ring.toIntAlgebra (CyclotomicField n ℚ) = CyclotomicField.instAlgebra _ _ _ := rfl
-
 
 instance [CharZero K] : CharZero (CyclotomicField n K) :=
   charZero_of_injective_algebraMap (algebraMap K _).injective
@@ -946,7 +941,7 @@ theorem IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin (F : Int
     {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
     IsCyclotomicExtension {n} K F ↔ F = IntermediateField.adjoin K {ζ} := by
   rw [← toSubalgebra_inj, adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos _)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos _)).isAlgebraic]
   exact _root_.isCyclotomicExtension_singleton_iff_eq_adjoin n F.toSubalgebra hζ
 
 theorem IntermediateField.isCyclotomicExtension_eq (F₁ F₂ : IntermediateField K L)

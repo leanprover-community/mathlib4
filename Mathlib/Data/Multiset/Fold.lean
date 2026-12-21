@@ -17,8 +17,7 @@ namespace Multiset
 
 variable {α β : Type*}
 
-/-! ### fold -/
-
+/-! ## fold -/
 
 section Fold
 

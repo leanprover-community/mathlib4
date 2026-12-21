@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.Combination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Carathéodory's convexity theorem
 
@@ -40,7 +37,6 @@ convex hull, caratheodory
 -/
 
 @[expose] public section
-
 
 open Set Finset
 
