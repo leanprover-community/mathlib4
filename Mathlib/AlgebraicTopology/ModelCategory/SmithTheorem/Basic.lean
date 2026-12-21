@@ -6,13 +6,34 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
-public import Mathlib.AlgebraicTopology.ModelCategory.JoyalTrick
-public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
 public import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Small
 public import Mathlib.CategoryTheory.Presentable.SmallObject
 
+import Mathlib.AlgebraicTopology.ModelCategory.JoyalTrick
+import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
+
 /-!
 # The theorem by Jeffrey Smith
+
+In this file, we obtain the theorem by Jeffery Smith's in the version
+given as theorem 1.7 in {cite "beke-2000"}[the paper by Tibor Beke].
+If `I` is a small class of morphisms in a locally presentable category `C`
+and a class of morphisms `W` is such that
+- `W` is stable under retracts and has the two-out-of-three property,
+- `I.rlp ≤ W`,
+- `I.rlp.llp ⊓ W` is closed under transfinite compositions and pushouts,
+- `W` satisfies the solution set condition as `I`,
+then, there exists a model category structure on `C` with `W` as weak equivalences,
+`I.rlp.llp` as cofibrations and `(I.rlp.llp ⊓ W).rlp` as fibrations.
+
+The formalized statement is `HomotopicalAlgebra.smithTheorem`. The proof
+proceeds by showing that there is a small class of morphisms `J`
+such that the class of trivial cofibrations (`I.rlp.llp ⊓ W`) is
+exactly `J.rlp.llp` (this was obtained in the files
+`Mathlib/AlgebraicTopology/ModelCategory/SmithTheorem/Small.lean` and
+`Mathlib/AlgebraicTopology/ModelCategory/SmithTheorem/Factorization.lean`).
+In particular, the model category that is constructed here is
+cofibrantly generated.
 
 ## References
 
@@ -87,29 +108,29 @@ lemma cm5b [HasSmallObjectArgument.{w} I] :
   have := cm5b' I h₁ h₂ h₃
   infer_instance
 
-include h₁ h₂ h₃ h₄ in
-open ExistsSmall in
-lemma cm5a [MorphismProperty.IsSmall.{w} I] [IsLocallyPresentable.{w} C]
-    [(weakEquivalences C).HasTwoOutOfThreeProperty]
-    [(weakEquivalences C).IsStableUnderRetracts]
-    [IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C)]
-    [IsStableUnderCobaseChange (I.rlp.llp ⊓ weakEquivalences C)] :
-    (trivialCofibrations C).HasFactorization (fibrations C) := by
-  -- TODO: make separate lemma for this
-  obtain ⟨κ, _, hκ⟩ : ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
-      ∀ {A B : C} (i : A ⟶ B) (hi : I i), IsCardinalPresentable A κ := by
-    choose κ' _ hκ' using fun (x : I.toSet) ↦ IsPresentable.exists_cardinal.{w} x.val.left
-    obtain ⟨κ, _, hκ⟩ :=
-      HasCardinalLT.exists_regular_cardinal_forall (fun x ↦ (κ' x).ord.ToType)
-    have : Fact κ.IsRegular := ⟨by assumption⟩
-    refine ⟨κ, inferInstance, fun {A _} i hi ↦ ?_⟩
-    have : IsCardinalPresentable A (κ' ⟨Arrow.mk i, hi⟩) := hκ' ⟨i, hi⟩
-    exact isCardinalPresentable_of_le _ (by simpa using (hκ ⟨i, hi⟩).le)
-  simp only [trivialCofibrations, h₁, h₂, ← llp_rlp (exists_fac h₄) (J_le_inter h₃ h₄) κ hκ,
-    rlp_llp_rlp]
-  infer_instance
+open ExistsSmall
 
--- TODO: add a lemma saying that trivial cofibrations are "generated" by `ExistsSmall.J`
+variable [MorphismProperty.IsSmall.{w} I] [IsLocallyPresentable.{w} C]
+  [(weakEquivalences C).HasTwoOutOfThreeProperty]
+  [(weakEquivalences C).IsStableUnderRetracts]
+  [IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C)]
+  [IsStableUnderCobaseChange (I.rlp.llp ⊓ weakEquivalences C)]
+
+omit [CategoryWithFibrations C] in
+include h₁ h₃ h₄ in
+lemma trivialCofibrations_eq :
+    trivialCofibrations C = (J h₄).rlp.llp := by
+  obtain ⟨κ, _, hκ⟩ := IsPresentable.exists_cardinal_of_small (fun (f : I.toSet) ↦ f.val.left)
+  rw [llp_rlp (exists_fac h₄) (J_le_inter h₃ h₄) κ (fun i hi ↦ hκ ⟨Arrow.mk i, by simpa⟩),
+    trivialCofibrations, h₁]
+
+include h₁ h₂ h₃ h₄ in
+lemma cm5a :
+    (trivialCofibrations C).HasFactorization (fibrations C) := by
+  obtain ⟨κ, _, hκ⟩ := IsPresentable.exists_cardinal_of_small (fun (f : I.toSet) ↦ f.val.left)
+  simp only [trivialCofibrations, h₁, h₂, rlp_llp_rlp,
+    ← llp_rlp (exists_fac h₄) (J_le_inter h₃ h₄) κ (fun i hi ↦ hκ ⟨Arrow.mk i, by simpa⟩)]
+  infer_instance
 
 end SmithTheorem
 
@@ -129,8 +150,7 @@ then, there exists a model category structure on `C` with `W` as weak equivalenc
 @[instance_reducible]
 def smithTheorem (I : MorphismProperty C)
     [CategoryWithCofibrations C] [CategoryWithFibrations C] [CategoryWithWeakEquivalences C]
-    [MorphismProperty.IsSmall.{w} I]
-    [IsLocallyPresentable.{w} C]
+    [MorphismProperty.IsSmall.{w} I] [IsLocallyPresentable.{w} C]
     [(weakEquivalences C).IsStableUnderRetracts]
     [(weakEquivalences C).HasTwoOutOfThreeProperty]
     [IsStableUnderTransfiniteComposition.{w} (I.rlp.llp ⊓ weakEquivalences C)]
