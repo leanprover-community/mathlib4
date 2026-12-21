@@ -102,7 +102,7 @@ theorem traceOfBasis_def (A : E →L[ℂ] E) {ι : Type*} (b : HilbertBasis ι �
     traceOfBasis A b = ∑' i, ⟪b i, A (b i)⟫_ℂ :=
   rfl
 
-theorem traceOfBasis_eq_tsum_enorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
+theorem traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
     (b : HilbertBasis ι ℂ E) :
     traceOfBasis A b = (∑' i, ‖CFC.sqrt A (b i)‖ₑ ^ 2).toReal := by
   rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ by finiteness, Complex.ofReal_tsum]
@@ -115,7 +115,7 @@ theorem traceOfBasis_eq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι ι' : Type*}
     (b : HilbertBasis ι ℂ E) (b' : HilbertBasis ι' ℂ E) :
     traceOfBasis A b = traceOfBasis A b' := by
   have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
-  rw [traceOfBasis_eq_tsum_enorm_sq hA, traceOfBasis_eq_tsum_enorm_sq hA,
+  rw [traceOfBasis_eq_tsum_eNorm_sq hA, traceOfBasis_eq_tsum_eNorm_sq hA,
     ← tsum_eNorm_sq_adjoint _ b b', h]
 
 omit [CompleteSpace E] in
