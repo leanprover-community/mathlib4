@@ -337,8 +337,7 @@ alias ⟨ContDiffWithinAt.of_comp_add_const, ContDiffWithinAt.comp_add_const⟩ 
 
 /-- Left addition by a constant preserves `C^n` regularity within a set at a point. -/
 theorem contDiffWithinAt_comp_const_add_iff {k : E} :
-    ContDiffWithinAt 𝕜 n (fun y ↦ f (k + y)) s x ↔
-      ContDiffWithinAt 𝕜 n f ({k} + s) (k + x) := by
+    ContDiffWithinAt 𝕜 n (fun y ↦ f (k + y)) s x ↔ ContDiffWithinAt 𝕜 n f ({k} + s) (k + x) := by
   simpa [add_comm] using contDiffWithinAt_comp_add_const_iff (f := f) (x := x) (k := k)
 
 alias ⟨ContDiffWithinAt.of_comp_const_add, ContDiffWithinAt.comp_const_add⟩ :=
