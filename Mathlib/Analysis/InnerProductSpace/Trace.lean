@@ -11,9 +11,6 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Traces in inner product spaces
 

@@ -20,6 +20,7 @@ import Mathlib.RingTheory.FreeCommRing
 # Constructions of (co)limits in `CommRingCat`
 
 In this file we provide the explicit (co)cones for various (co)limits in `CommRingCat`, including
+
 * tensor product is the pushout
 * tensor product over `ℤ` is the binary coproduct
 * `ℤ` is the initial object
@@ -229,7 +230,6 @@ def coproductColimitCocone : Limits.ColimitCocone (pair A B) :=
   ⟨_, coproductCoconeIsColimit A B⟩
 
 end BinaryCoproduct
-
 
 section Terminal
 

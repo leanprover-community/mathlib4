@@ -13,9 +13,9 @@ public import Mathlib.RingTheory.Smooth.Flat
 In this file we define weakly étale algebras. An `R`-algebra `S` is weakly étale if
 `S` is `R`-flat and the multiplication map `S ⊗[R] S → S` is flat.
 
-## TODOs
+## TODO
 
-- Show that a weakly étale algebra is formally unramified and in particular that
+* Show that a weakly étale algebra is formally unramified and in particular that
   a weakly étale algebra of finite presentation is étale (@chrisflav).
 -/
 
@@ -45,10 +45,7 @@ lemma ulift_iff : WeaklyEtale (ULift.{u₁} R) (ULift.{u₂} S) ↔ WeaklyEtale 
   rw [weaklyEtale_iff, weaklyEtale_iff, Module.Flat.ulift_left_iff, Module.Flat.ulift_right_iff]
   congr!
   conv_rhs => rw [← RingHom.Flat.ulift_iff.{u₁, u₂}]
-  rw [TensorProduct.lmul'_ulift, AlgHom.toRingHom_eq_coe]
-  /- `erw` is required because
-  `ULift.algebra'` causes instance diamonds in circumstances like this one. -/
-  erw [AlgHom.comp_toRingHom]
+  rw [TensorProduct.lmul'_ulift, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom]
   exact RingHom.Flat.comp_iff_of_bijective_right (Equiv.bijective _)
 
 @[stacks 092N "(2)"]

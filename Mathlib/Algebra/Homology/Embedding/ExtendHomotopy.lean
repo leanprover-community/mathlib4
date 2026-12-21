@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.HomotopyCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The extension functor on the homotopy categories
 
@@ -160,7 +157,6 @@ lemma ofExtend_extend (h : Homotopy f g) (e : c.Embedding c') [e.IsRelIff] :
     (h.extend e).ofExtend = h := by
   ext i j
   simp [ofExtend_hom, h.extend_hom_eq e rfl rfl]
-
 
 /-- If `e : c.Embedding c'` is an embedding of complex shapes,
 `f` and `g` are morphism between cochain complexes of shape `c`,

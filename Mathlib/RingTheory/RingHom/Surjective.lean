@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The meta properties of surjective ring homomorphisms.
 
@@ -25,7 +22,6 @@ Let `R` be a commutative ring, `M` be a submonoid of `R`.
 -/
 
 public section
-
 
 namespace RingHom
 

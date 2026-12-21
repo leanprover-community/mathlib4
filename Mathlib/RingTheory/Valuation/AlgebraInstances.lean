@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 /-!
 # Algebra instances
 
-This file contains several `Algebra` and `IsScalarTower` instances related to extensions
+This file contains several `Algebra` instances related to extensions
 of a field with a valuation, as well as their unit balls.
 
 ## Main definitions
@@ -48,9 +48,6 @@ theorem isIntegral_of_mem_ringOfIntegers' {x : integralClosure v.valuationSubrin
   apply isIntegral_of_mem_ringOfIntegers
 
 variable (E : Type _) [Field E] [Algebra K E] [Algebra L E] [IsScalarTower K L E]
-
--- Shortcut instance with potential performance benefit
-instance : IsScalarTower v.valuationSubring L E := inferInstance
 
 /-- Given an algebra between two field extensions `L` and `E` of a field `K` with a valuation `v`,
   create an algebra between their two rings of integers. -/
