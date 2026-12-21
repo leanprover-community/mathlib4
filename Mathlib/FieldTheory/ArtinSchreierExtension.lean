@@ -164,24 +164,25 @@ lemma Polynomial.taylor_coeff_ge_natDegree {R : Type*} [Semiring R] (r : R) (f :
 open Finset
 
 private
-lemma generator_of_charP {F K : Type*} {p : ℕ} [Field F] [CharP F p] [Field K]
+lemma generator_of_charP {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field K]
     [Algebra F K] [IsGalois F K] [hp : Fact p.Prime] (hrank : Module.finrank F K = p)
     (g : Gal(K/F)) (h_gen : Subgroup.zpowers g = ⊤) : ∃ z : K, g z = z - 1 := by
-  let := FiniteDimensional.of_finrank_pos (hp.elim.pos.trans_eq hrank.symm)
+  let := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
+  have : CharP F p := (expChar_prime_iff F hp.out).mp ‹ExpChar F p›
   have := (Algebra.charP_iff F K p).mp ‹CharP F p›
-  have h_ord := (IsGalois.card_aut_eq_finrank F K).trans hrank
   obtain ⟨y, hy⟩ := Algebra.trace_surjective F K 1
   let rp := Finset.range p
   use ∑ i : rp, (g ^ (i : ℕ)) y * i
   have hz1 : ∑ i : rp, (g ^ (i + 1 : ℕ)) y * (i + 1) = ∑ i : rp, (g ^ (i : ℕ)) y * i := by
     let f := fun (i : ℕ) ↦ (g ^ i) y * i
-    have hp1 : p - 1 + 1 = p := Nat.succ_pred_prime hp.elim
+    have hp1 : p - 1 + 1 = p := Nat.succ_pred_prime hp.out
     calc
     _ = ∑ i : rp, f (i + 1) := by simp [f]
     _ = ∑ i ∈ rp, f (i + 1) := (sum_subtype rp (fun _ ↦ Iff.of_eq rfl) fun i ↦ f (i + 1)).symm
     _ = ∑ i ∈ rp, f i := by subst rp f; rw [← hp1, sum_range_succ, sum_range_succ']; simp [hp1]
     _ = _ := sum_subtype rp (fun _ ↦ Iff.of_eq rfl) f
   have hz2 : ∑ i : rp, (g ^ (i + 1 : ℕ)) y = ∑ σ : Gal(K/F), σ y := by
+    have h_ord := (IsGalois.card_aut_eq_finrank F K).trans hrank
     let f := fun (i : rp) ↦ g ^ (i + 1 : ℕ)
     refine sum_bijective f ?_ (by simp) fun _ _ ↦ rfl
     refine (Nat.bijective_iff_injective_and_card f).mpr
@@ -207,12 +208,9 @@ lemma adjoin_artinSchreier (a : F) (z : K) (h : z ∈ (artinSchreier a).rootSet 
     IsSplittingField F F⟮z⟯ (artinSchreier a) := by
   let p := ringExpChar F
   have splits : ((artinSchreier a).map (algebraMap F F⟮z⟯)).Splits := by
-    rw [map_artinSchreier p a]
-    refine splits_artinSchreier p ?_ (c := ⟨z, mem_adjoin_simple_self F z⟩)
-    apply isRoot_of_eval₂_map_eq_zero (FaithfulSMul.algebraMap_injective ↥F⟮z⟯ K)
-    rw [IntermediateField.algebraMap_apply, eval₂_eq_eval_map, ← map_artinSchreier p a,
-      Polynomial.map_map, ← IsScalarTower.algebraMap_eq]
-    simpa using (mem_rootSet.mp h).2
+    apply splits_map_artinSchreier p (x := ⟨z, mem_adjoin_simple_self F z⟩)
+    apply FaithfulSMul.algebraMap_injective ↥F⟮z⟯ K
+    simp [← aeval_algebraMap_apply, aeval_eq_zero_of_mem_rootSet h]
   refine isSplittingField_iff.mpr ⟨splits, ge_antisymm_iff.mpr ⟨?_,
     adjoin_simple_le_iff.mpr (mem_adjoin_of_mem F h)⟩⟩
   rw [adjoin_le_iff, Set.subset_def, ← splits.image_rootSet_algebraMap]
