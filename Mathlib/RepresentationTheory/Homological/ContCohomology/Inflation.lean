@@ -70,7 +70,7 @@ the `N`-invariants `ρ.relInvariants N` induced by `ρ`. -/
   toMonoidHom.map_mul' _ _ := by ext; simp
 
 @[simp] lemma relInvariantsRho_coe_apply (g : G) (v : ρ.relInvariants N) :
-  (ρ.relInvariantsRho N g : ρ.relInvariants N → ρ.relInvariants N) v = ρ g v := rfl
+  ρ.relInvariantsRho N g v = ρ g v := rfl
 
 /-- A continuous intertwining map `f : ρ →ⁱL ρ'` restricts to a continuous intertwining map
 `ρ.relInvariantsRho N →ⁱL ρ'.relInvariantsRho N` on `N`-invariants. -/
@@ -125,9 +125,8 @@ variable {R N} in
 /-- The natural transformation whose component at a topological representation `π` of `G` is the
 inclusion of the `N`-invariants of `π`, regarded as a `G`-representation by restriction along the
 quotient map `G → G ⧸ N`. -/
-def inflι : (relInvariantsFunctor R N ⋙ resFunctor (QuotientGroup.mk' N)) ⟶ 𝟭 (TopRep R G) where
+def inflι : relInvariantsFunctor R N ⋙ resFunctor (QuotientGroup.mk' N) ⟶ 𝟭 (TopRep R G) where
   app := inflιapp N
-  naturality _ _ _ := rfl
 
 end TopRep
 
@@ -151,19 +150,14 @@ private lemma inflApp_naturality_aux {A B M : Type*} [Category A] [Category B] [
     (α : K ⟶ L ⋙ H) (ι : Φ ⋙ L ⟶ 𝟭 A) {π₁ π₂ : A} (f : π₁ ⟶ π₂) :
     (Φ ⋙ K).map f ≫ (α.app (Φ.obj π₂) ≫ H.map (ι.app π₂)) =
       (α.app (Φ.obj π₁) ≫ H.map (ι.app π₁)) ≫ H.map f := by
-  have h := (Functor.whiskerLeft Φ α ≫ Functor.whiskerRight ι H).naturality f
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-    Functor.comp_map, Functor.id_map, Category.assoc] at h ⊢
-  exact h
+  simpa using (Functor.whiskerLeft Φ α ≫ Functor.whiskerRight ι H).naturality f
 
 /-- The components `inflApp N n` are natural in the representation: they intertwine the
 functorial maps on continuous cohomology. -/
 lemma inflApp_naturality (n : ℕ) {π₁ π₂ : TopRep R G} (f : π₁ ⟶ π₂) :
     (relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n).map f ≫ inflApp R N n π₂ =
       inflApp R N n π₁ ≫ (HₜFunct R G n).map f :=
-  inflApp_naturality_aux (relInvariantsFunctor R N) (HₜFunct R (G ⧸ N) n)
-    (resFunctor (QuotientGroup.mk' N)) (HₜFunct R G n)
-    (resNatTrans R (QuotientTopGroup.mk N) n) (inflι R N) f
+  inflApp_naturality_aux (relInvariantsFunctor R N) (HₜFunct R (G ⧸ N) n) ..
 
 /-- The inflation maps `inflApp N n` as a natural transformation
 `relInvariantsFunctor N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n`. -/
