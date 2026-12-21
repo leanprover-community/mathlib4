@@ -308,7 +308,7 @@ where
 
 This gives the same encodings as `initializeLazyEntryWithEta`, but the resulting `LazyEntry`s don't
 contain a metavariable context or a local context. Use this for entries that are stored in an
-`.olean` file: the internal names of the variables in these contexts depend on what was elaborated
+`.olean` file: the mvarids in these contexts depend on what was elaborated
 earlier in the file, so storing them makes the `.olean` file change more often than necessary. -/
 def computeEntriesWithEta (e : Expr) (labelledStars : Bool := true) :
     MetaM (List (Key × LazyEntry)) := do
