@@ -175,8 +175,8 @@ theorem tendsto_approxOn {f : β → α} (hf : Measurable f) {s : Set α} {y₀ 
   simp -iota only [approxOn, coe_comp]
   refine tendsto_nearestPt (closure_minimal ?_ isClosed_closure hx)
   refine (Subtype.dense_iff.mp (denseRange_denseSeq s)).trans (closure_mono ?_)
-  rw [Nat.range_casesOn, Set.range_comp]
-  exact Set.subset_union_right
+  rw [Nat.range_casesOn, range_comp]
+  exact subset_union_right
 
 theorem tendstoUniformlyOn_approxOn {f : β → α} (hf : Measurable f) {s : Set α} {y₀ : α}
     (h₀ : y₀ ∈ s) [SeparableSpace s] {K : Set α} (hK : TotallyBounded K) (hKs : K ⊆ closure s) :
@@ -185,8 +185,8 @@ theorem tendstoUniformlyOn_approxOn {f : β → α} (hf : Measurable f) {s : Set
   simp -iota only [approxOn, coe_comp]
   refine (tendstoUniformlyOn_nearestPt hK (hKs.trans (closure_minimal ?_ isClosed_closure))).comp f
   refine (Subtype.dense_iff.mp (denseRange_denseSeq s)).trans (closure_mono ?_)
-  rw [Nat.range_casesOn, Set.range_comp]
-  exact Set.subset_union_right
+  rw [Nat.range_casesOn, range_comp]
+  exact subset_union_right
 
 theorem edist_approxOn_mono {f : β → α} (hf : Measurable f) {s : Set α} {y₀ : α} (h₀ : y₀ ∈ s)
     [SeparableSpace s] (x : β) {m n : ℕ} (h : m ≤ n) :
