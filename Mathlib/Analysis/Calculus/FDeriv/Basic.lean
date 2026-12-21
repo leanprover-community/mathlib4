@@ -43,6 +43,7 @@ relatively straightforward properties of the derivative.
 
 Deeper properties are defined in other files in the folder `Analysis/Calculus/FDeriv/`, which
 contain the usual formulas (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * bounded linear maps (`Linear.lean`)
 * bounded bilinear maps (`Bilinear.lean`)
@@ -73,7 +74,7 @@ something the simplifier can easily do). This means that one can write
 `example (x : ℝ) : Differentiable ℝ (fun x ↦ sin (exp (3 + x^2)) - 5 * cos x) := by simp`.
 If there are divisions, one needs to supply to the simplifier proofs that the denominators do
 not vanish, as in
-```lean
+```code lean
 example (x : ℝ) (h : 1 + sin x ≠ 0) : DifferentiableAt ℝ (fun x ↦ exp x / (1 + sin x)) x := by
   simp [h]
 ```
@@ -702,9 +703,6 @@ theorem differentiableAt_id : DifferentiableAt 𝕜 id x :=
 theorem differentiableWithinAt_id : DifferentiableWithinAt 𝕜 id s x :=
   differentiableAt_id.differentiableWithinAt
 
-@[deprecated (since := "2026-05-17")]
-alias differentiableWithinAt_id' := differentiableWithinAt_fun_id
-
 @[to_fun (attr := simp, fun_prop) differentiable_fun_id]
 theorem differentiable_id : Differentiable 𝕜 (id : E → E) := fun _ => differentiableAt_id
 
@@ -716,15 +714,11 @@ theorem differentiableOn_id : DifferentiableOn 𝕜 id s :=
 theorem fderiv_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E] : fderiv 𝕜 id x = .id 𝕜 E :=
   HasFDerivAt.fderiv (hasFDerivAt_id x)
 
-@[deprecated (since := "2026-05-17")] alias fderiv_id' := fderiv_fun_id
-
 @[to_fun fderivWithin_fun_id]
 theorem fderivWithin_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E]
     (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 id s x = .id 𝕜 E := by
   rw [DifferentiableAt.fderivWithin differentiableAt_id hxs]
   exact fderiv_id
-
-@[deprecated (since := "2026-05-17")] alias fderivWithin_id' := fderivWithin_fun_id
 
 end id
 

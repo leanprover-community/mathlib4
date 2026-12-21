@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.Norm.Defs
 
 ## Main result
 
-- `X_pow_sub_C_irreducible_iff_of_prime`: For `p` prime, `X ^ p - C a` is irreducible iff `a` is not
+* `X_pow_sub_C_irreducible_iff_of_prime`: For `p` prime, `X ^ p - C a` is irreducible iff `a` is not
   a `p`-power. This is not true for composite `n`. For example, `x^4+4=(x^2-2x+2)(x^2+2x+2)` but
   `-4` is not a 4th power.
 -/
@@ -130,5 +130,9 @@ theorem irreducible_X_pow_sub_C_iff_of_prime {p : ℕ} (hp : p.Prime) {a : K} :
 
 @[deprecated (since := "2026-10-29")]
 alias X_pow_sub_C_irreducible_iff_of_prime := irreducible_X_pow_sub_C_iff_of_prime
+
+theorem irreducible_X_sq_sub_C_iff_not_isSquare {a : K} :
+    Irreducible (X ^ 2 - C a) ↔ ¬IsSquare a := by
+  rw [irreducible_X_pow_sub_C_iff_of_prime Nat.prime_two, not_isSquare_iff_forall_sq_ne]
 
 end Irreducible

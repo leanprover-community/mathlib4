@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Interval.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals in a pi type
 
@@ -19,7 +16,6 @@ order are locally finite and calculates the cardinality of their intervals.
 -/
 
 public section
-
 
 open Finset Fintype
 

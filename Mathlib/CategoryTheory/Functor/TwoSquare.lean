@@ -7,13 +7,12 @@ module
 
 public import Mathlib.CategoryTheory.Products.Basic
 
-import Mathlib.CategoryTheory.Opposites
-
 /-!
 # 2-squares of functors
 
 Given four functors `T`, `L`, `R` and `B`, a 2-square `TwoSquare T L R B` consists of
 a natural transformation `w : T ⋙ R ⟶ L ⋙ B`:
+
 ```
      T
   C₁ ⥤ C₂

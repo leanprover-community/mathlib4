@@ -31,11 +31,10 @@ Simplicial objects equipped with a splitting form a category
 
 ## References
 
-* [Stacks: Splitting simplicial objects] https://stacks.math.columbia.edu/tag/017O
+* [Stacks: Splitting simplicial objects](https://stacks.math.columbia.edu/tag/017O)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -169,7 +168,6 @@ of epimorphisms `p.unop ≫ A.e`. -/
 def epiComp {Δ₁ Δ₂ : SimplexCategoryᵒᵖ} (A : IndexSet Δ₁) (p : Δ₁ ⟶ Δ₂) [Epi p.unop] :
     IndexSet Δ₂ :=
   ⟨A.1, ⟨p.unop ≫ A.e, epi_comp _ _⟩⟩
-
 
 variable {Δ' : SimplexCategoryᵒᵖ} (θ : Δ ⟶ Δ')
 

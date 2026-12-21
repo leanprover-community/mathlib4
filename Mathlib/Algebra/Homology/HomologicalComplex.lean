@@ -38,7 +38,6 @@ Defined in terms of these we have `C.dFrom i : C.X i ⟶ C.xNext i` and
 
 @[expose] public section
 
-
 universe v u
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -46,7 +45,8 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 variable {ι : Type*}
 variable (V : Type u) [Category.{v} V] [HasZeroMorphisms V]
 
-/-- A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
+/--
+A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
 has chain groups `X i` (objects in `V`) indexed by `i : ι`,
 and a differential `d i j` whenever `c.Rel i j`.
 
@@ -610,7 +610,6 @@ section Mk
 
 variable {V}
 
-
 variable (X₀ X₁ X₂ : V) (d₀ : X₁ ⟶ X₀) (d₁ : X₂ ⟶ X₁) (s : d₁ ≫ d₀ = 0)
   (succ : ∀ (S : ShortComplex V), Σ' (X₃ : V) (d₂ : X₃ ⟶ S.X₁), d₂ ≫ S.f = 0)
 
@@ -714,7 +713,8 @@ lemma mk_d (n : ℕ) :
   rw [dite_eq_left (by rfl), eqToHom_refl, id_comp]
   rfl
 
-/-- A simpler inductive constructor for `ℕ`-indexed chain complexes.
+/--
+A simpler inductive constructor for `ℕ`-indexed chain complexes.
 
 You provide explicitly the first differential,
 then a function which takes a differential,
@@ -741,7 +741,6 @@ theorem mk'_X_0 : (mk' X₀ X₁ d₀ succ').X 0 = X₀ :=
 @[to_dual (attr := simp)]
 theorem mk'_X_1 : (mk' X₀ X₁ d₀ succ').X 1 = X₁ :=
   rfl
-
 
 @[to_dual (attr := simp) mk'_d_0_1]
 theorem mk'_d_1_0 : (mk' X₀ X₁ d₀ succ').d 1 0 = d₀ := by
@@ -792,7 +791,8 @@ variable (P Q : ChainComplex V ℕ) (zero : P.X 0 ⟶ Q.X 0) (one : P.X 1 ⟶ Q.
           f' ≫ Q.d (n + 1) n = P.d (n + 1) n ≫ f),
       Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 2), f'' ≫ Q.d (n + 2) (n + 1) = P.d (n + 2) (n + 1) ≫ p.2.1)
 
-/-- An auxiliary construction for `mkHom`.
+/--
+An auxiliary construction for `mkHom`.
 
 Here we build by induction a family of commutative squares,
 but don't require at the type level that these successive commutative squares actually agree.

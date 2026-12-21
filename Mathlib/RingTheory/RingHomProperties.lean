@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of ring homomorphisms
 
@@ -25,7 +22,6 @@ The following meta-properties of predicates on ring homomorphisms are defined
 -/
 
 @[expose] public section
-
 
 universe u
 
