@@ -27,9 +27,10 @@ such basis by the theorem `exists_hilbertBasis` we use the axiom of choice to si
 This mirrors the construction of `LinearMap.trace`.
 
 ## TODO
- - generalize from `E →L[ℂ] E` to `E →L[𝕜] E` once CFC for the latter has been implemented.
+ - generalize `IsPositive.traceOfBasis_eq`, and the results depending on it, from `E →L[ℂ] E` to
+   `E →L[𝕜] E` once CFC for the latter has been implemented.
  - generalize `trace_rankOne` from linear maps on a finite dimensional space to continuous linear
-   maps on a infinite dimensional space. Available once the trace has been defined for `E →L[𝕜] E`.
+   maps on an infinite dimensional space.
 -/
 
 public section
@@ -91,20 +92,23 @@ theorem tsum_eNorm_sq_adjoint {𝕜 E F ι ι' : Type*} [RCLike 𝕜]
   refine tsum_congr fun i ↦ tsum_congr fun j ↦ ?_
   rw [adjoint_inner_right, ← inner_conj_symm, RCLike.eNorm_conj]
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- The trace of an operator on `E` for a given basis `b`. -/
 @[expose]
-noncomputable def traceOfBasis (A : E →L[ℂ] E) {ι : Type*} (b : HilbertBasis ι ℂ E) : ℂ :=
-  ∑' i, ⟪b i, A (b i)⟫_ℂ
+noncomputable def traceOfBasis (A : E →L[𝕜] E) {ι : Type*} (b : HilbertBasis ι 𝕜 E) : 𝕜 :=
+  ∑' i, ⟪b i, A (b i)⟫_𝕜
 
-omit [CompleteSpace E] in
-theorem traceOfBasis_def (A : E →L[ℂ] E) {ι : Type*} (b : HilbertBasis ι ℂ E) :
-    traceOfBasis A b = ∑' i, ⟪b i, A (b i)⟫_ℂ :=
+theorem traceOfBasis_def (A : E →L[𝕜] E) {ι : Type*} (b : HilbertBasis ι 𝕜 E) :
+    traceOfBasis A b = ∑' i, ⟪b i, A (b i)⟫_𝕜 :=
   rfl
 
-theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
-    (b : HilbertBasis ι ℂ E) :
+section Complex
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι : Type*}
+    (b : HilbertBasis ι ℂ H) :
     traceOfBasis A b = (∑' i, ‖CFC.sqrt A (b i)‖ₑ ^ 2).toReal := by
   rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ by finiteness, Complex.ofReal_tsum]
   refine tsum_congr fun i ↦ ?_
@@ -112,52 +116,56 @@ theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsP
     ← (CFC.sqrt_nonneg A).isSelfAdjoint.isSymmetric.apply_clm]
   simp [inner_self_eq_norm_sq_to_K]
 
-theorem IsPositive.traceOfBasis_eq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι ι' : Type*}
-    (b : HilbertBasis ι ℂ E) (b' : HilbertBasis ι' ℂ E) :
+theorem IsPositive.traceOfBasis_eq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι ι' : Type*}
+    (b : HilbertBasis ι ℂ H) (b' : HilbertBasis ι' ℂ H) :
     traceOfBasis A b = traceOfBasis A b' := by
   have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
   rw [hA.traceOfBasis_eq_tsum_eNorm_sq, hA.traceOfBasis_eq_tsum_eNorm_sq,
     ← tsum_eNorm_sq_adjoint _ b b', h]
 
-omit [CompleteSpace E] in
-theorem IsPositive.traceOfBasis_eq_toReal_tsum {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
-    (b : HilbertBasis ι ℂ E) :
-    traceOfBasis A b = (∑' i, ENNReal.ofReal (RCLike.re ⟪b i, A (b i)⟫_ℂ)).toReal := by
-  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ ENNReal.ofReal_ne_top, Complex.ofReal_tsum]
+end Complex
+
+theorem IsPositive.traceOfBasis_eq_toReal_tsum {A : E →L[𝕜] E} (hA : A.IsPositive) {ι : Type*}
+    (b : HilbertBasis ι 𝕜 E) :
+    traceOfBasis A b = (∑' i, ENNReal.ofReal (RCLike.re ⟪b i, A (b i)⟫_𝕜)).toReal := by
+  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ ENNReal.ofReal_ne_top, RCLike.ofReal_tsum]
   refine tsum_congr fun i ↦ ?_
   obtain ⟨hre, him⟩ := RCLike.nonneg_iff.mp (hA.inner_nonneg_right (b i))
   rw [ENNReal.toReal_ofReal hre]
   exact (RCLike.conj_eq_iff_re.mp (RCLike.conj_eq_iff_im.mpr him)).symm
 
-variable (E) in
-/-- The index set of the Hilbert basis `traceBasis E` used to define `ContinuousLinearMap.trace`. -/
-noncomputable def traceBasisIndex : Set E := (exists_hilbertBasis ℂ E).choose
+variable [CompleteSpace E]
 
-variable (E) in
+variable (𝕜 E) in
+/-- The index set of the Hilbert basis `traceBasis 𝕜 E` used to define
+`ContinuousLinearMap.trace`. -/
+noncomputable def traceBasisIndex : Set E := (exists_hilbertBasis 𝕜 E).choose
+
+variable (𝕜 E) in
 /-- An arbitrary Hilbert basis of `E`, used to define `ContinuousLinearMap.trace`. The trace of a
 positive operator does not depend on this choice, see `traceOfBasis_eq`. -/
-noncomputable def traceBasis : HilbertBasis (traceBasisIndex E) ℂ E :=
-    (exists_hilbertBasis ℂ E).choose_spec.choose
+noncomputable def traceBasis : HilbertBasis (traceBasisIndex 𝕜 E) 𝕜 E :=
+    (exists_hilbertBasis 𝕜 E).choose_spec.choose
 
 /-- The trace of an operator on `E`. -/
 @[expose]
-noncomputable def trace (A : E →L[ℂ] E) : ℂ := traceOfBasis A (traceBasis E)
+noncomputable def trace (A : E →L[𝕜] E) : 𝕜 := traceOfBasis A (traceBasis 𝕜 E)
 
-theorem trace_def (A : E →L[ℂ] E) : A.trace = A.traceOfBasis (traceBasis E) := rfl
+theorem trace_def (A : E →L[𝕜] E) : A.trace = A.traceOfBasis (traceBasis 𝕜 E) := rfl
 
-variable (A : E →L[ℂ] E)
+variable (A : E →L[𝕜] E)
 
 @[simp]
-theorem trace_zero : trace (0 : E →L[ℂ] E) = 0 := by
+theorem trace_zero : trace (0 : E →L[𝕜] E) = 0 := by
   simp [trace_def, traceOfBasis_def]
 
 @[simp]
-theorem trace_smul (c : ℂ) : (c • A).trace = c * A.trace := by
+theorem trace_smul (c : 𝕜) : (c • A).trace = c * A.trace := by
   simp [trace_def, traceOfBasis_def, ← tsum_mul_left, inner_smul_right]
 
 @[simp]
 theorem trace_adjoint : A.adjoint.trace = conj A.trace := by
-  simp [trace_def, traceOfBasis_def, Complex.conj_tsum, ContinuousLinearMap.adjoint_inner_right]
+  simp [trace_def, traceOfBasis_def, RCLike.conj_tsum, ContinuousLinearMap.adjoint_inner_right]
 
 @[simp]
 theorem trace_neg : (-A).trace = -A.trace := by
@@ -165,26 +173,21 @@ theorem trace_neg : (-A).trace = -A.trace := by
 
 section FiniteDimensional
 
-variable [FiniteDimensional ℂ E]
+variable [FiniteDimensional 𝕜 E]
 
-instance : Finite (traceBasisIndex E) :=
-  (traceBasis E).orthonormal.linearIndependent.finite
+instance : Finite (traceBasisIndex 𝕜 E) :=
+  (traceBasis 𝕜 E).orthonormal.linearIndependent.finite
 
-theorem trace_toLinearMap : A.toLinearMap.trace ℂ E = A.trace := by
-  have := Fintype.ofFinite (traceBasisIndex E)
+theorem trace_toLinearMap : A.toLinearMap.trace 𝕜 E = A.trace := by
+  have := Fintype.ofFinite (traceBasisIndex 𝕜 E)
   simp [trace_def, traceOfBasis_def,
-    LinearMap.trace_eq_sum_inner _ (traceBasis E).toOrthonormalBasis]
+    LinearMap.trace_eq_sum_inner _ (traceBasis 𝕜 E).toOrthonormalBasis]
 
 end FiniteDimensional
 
 section IsPositive
 
-variable {A B : E →L[ℂ] E}
-
-theorem IsPositive.trace_eq_traceOfBasis (hA : A.IsPositive) {ι : Type*}
-    (b : HilbertBasis ι ℂ E) : trace A = traceOfBasis A b := by
-  rw [trace_def]
-  exact traceOfBasis_eq hA _ b
+variable {A B : E →L[𝕜] E}
 
 theorem IsPositive.trace_nonneg (hA : A.IsPositive) : 0 ≤ A.trace :=
   tsum_nonneg fun _ ↦ hA.inner_nonneg_right _
@@ -197,5 +200,16 @@ theorem IsPositive.trace_add_le (hA : A.IsPositive) (hB : B.IsPositive) :
   exact_mod_cast ENNReal.toReal_add_le
 
 end IsPositive
+
+section Complex
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem IsPositive.trace_eq_traceOfBasis {A : H →L[ℂ] H} (hA : A.IsPositive) {ι : Type*}
+    (b : HilbertBasis ι ℂ H) : trace A = traceOfBasis A b := by
+  rw [trace_def]
+  exact traceOfBasis_eq hA _ b
+
+end Complex
 
 end ContinuousLinearMap
