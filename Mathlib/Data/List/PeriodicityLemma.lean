@@ -140,8 +140,8 @@ lemma HasPeriod.drop_prefix {w : List α} (p : ℕ) (per : HasPeriod w p) :
   rw [← prefix_append_right_inj (take p w)]
   simp_all [HasPeriod, take_append_drop]
 
-/-- If `w` has a period `p`, and we extend it to the left by its prefix whose length divides `p`,
-then the resulting word also has a period `p`. -/
+/-- If `w` has a period `p`, and we extend it to the left by its prefix whose length is a
+multiple of `p`, then the resulting word also has a period `p`. -/
 lemma HasPeriod.take_append (p n : ℕ) (w : List α) (dvd : p ∣ n)
     (len : n ≤ w.length) (per : HasPeriod w p) : HasPeriod (take n w ++ w) p := by
   rcases Nat.eq_zero_or_pos p with rfl | p_pos
