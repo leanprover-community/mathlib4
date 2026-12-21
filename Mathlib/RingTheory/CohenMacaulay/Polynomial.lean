@@ -54,7 +54,7 @@ lemma Polynomial.localization_at_comap_maximal_isCM_isCM [IsNoetherianRing R]
   by_cases eq : p = q
   · have reg : IsRegular (Localization.AtPrime p)
       (rs.map (algebraMap R (Localization.AtPrime p))) := by
-      refine ⟨IsWeaklyRegular.of_flat reg.1, ?_⟩
+      refine ⟨IsWeaklyRegular.of_flat reg.toIsWeaklyRegular, ?_⟩
       simp only [smul_eq_mul, mul_top]
       apply (ne_top_of_le_ne_top (b := maximalIdeal _) IsPrime.ne_top' _).symm
       simpa only [span_le] using! mem'
@@ -68,14 +68,15 @@ lemma Polynomial.localization_at_comap_maximal_isCM_isCM [IsNoetherianRing R]
     have fmem : f ∈ p := by
       rw [hf]
       exact Ideal.mem_sup_right (Submodule.mem_span_singleton_self f)
-    have reg'' : IsWeaklyRegular R[X] (rs.map (algebraMap R R[X])) := IsWeaklyRegular.of_flat reg.1
+    have reg'' : IsWeaklyRegular R[X] (rs.map (algebraMap R R[X])) :=
+      IsWeaklyRegular.of_flat reg.toIsWeaklyRegular
     have reg' : IsWeaklyRegular R[X] ((rs.map (algebraMap R R[X])) ++ [f]) := by
       refine ⟨fun i hi ↦ ?_⟩
       simp only [List.length_append, List.length_cons, List.length_nil, zero_add,
         Nat.lt_succ_iff] at hi
       rw [List.take_append_of_le_length hi]
       rcases lt_or_eq_of_le hi with lt|eq
-      · simpa only [← List.getElem_append_left' lt [f]] using reg''.1 i lt
+      · simpa only [← List.getElem_append_left' lt [f]] using reg''.regular_mod_prev i lt
       · rw [List.getElem_concat_length eq, List.take_of_length_le (ge_of_eq eq), smul_eq_mul,
           mul_top, ← map_ofList, algebraMap_eq]
         let : Algebra R[X] (R ⧸ ofList rs)[X] := RingHom.toAlgebra
@@ -127,7 +128,7 @@ theorem Polynomial.isCM_of_isCM [IsNoetherianRing R] [IsCohenMacaulayRing R] :
     convert IsLocalization.isLocalization_isLocalization_atPrime_isLocalization pc
       (Localization.AtPrime pS) pS
     exact (IsLocalization.under_map_of_isPrime_disjoint pc _ ‹_› disj).symm
-  have := (isCohenMacaulayRing_def R).mp ‹_› q (comap_isPrime C p)
+  have := (isCohenMacaulayRing_def R).mp ‹_› q (comap_isPrime p C)
   have : comap C pS = maximalIdeal (Localization.AtPrime q) := by
     rw [← IsLocalization.map_under q.primeCompl _ (comap C pS),
       ← IsLocalization.map_under q.primeCompl _ (maximalIdeal (Localization.AtPrime q))]
