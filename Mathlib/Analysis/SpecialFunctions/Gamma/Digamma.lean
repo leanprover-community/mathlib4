@@ -301,7 +301,7 @@ def gammaAnalyticSet : Set ℂ := {s | ∀ m : ℕ, s ≠ -m}
 
 theorem mem_gammaAnalyticSet : s ∈ gammaAnalyticSet ↔ ∀ m : ℕ, s ≠ -m := by rfl
 
-theorem ofReal_mem_gammaAnalyticSet (hx : 0 < x) : x ∈ gammaAnalyticSet := by
+theorem ofReal_mem_gammaAnalyticSet (hx : 0 < x) : (x : ℂ) ∈ gammaAnalyticSet := by
   simp only [mem_gammaAnalyticSet]
   exact_mod_cast (ne_neg_natCast_of_pos hx)
 
