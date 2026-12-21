@@ -10,7 +10,6 @@ public import Mathlib.Combinatorics.Quiver.Covering
 public import Mathlib.Combinatorics.Quiver.SingleObj
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # Schreier Graphs and Cayley Graphs
