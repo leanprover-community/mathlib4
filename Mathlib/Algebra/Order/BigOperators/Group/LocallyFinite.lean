@@ -7,9 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
-public import Mathlib.Data.Nat.SuccPred
 public import Mathlib.Order.Disjointed
-public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Big operators indexed by intervals
@@ -18,8 +17,6 @@ This file proves lemmas about `∏ x ∈ Ixx a b, f x` and `∑ x ∈ Ixx a b, f
 -/
 
 public section
-
-open Order
 
 variable {α M : Type*} [CommMonoid M] {f : α → M} {a b : α}
 
@@ -119,7 +116,7 @@ variable [LocallyFiniteOrderBot α]
 @[to_additive (dont_translate := α)]
 lemma prod_Iio_add_one_comm [Add α] [One α] [SuccAddOrder α] [NoMaxOrder α]
     (a : α) (f : α → M) : ∏ i < a + 1, f i = f a * (∏ i < a, f i) := by
-  simp [Iio_add_one_eq_Iic, ← Iio_insert, Finset.prod_insert]
+  simp [Iio_add_one_eq_Iic, ← insert_Iio, Finset.prod_insert]
 
 @[to_additive (dont_translate := α) (attr := simp)]
 lemma prod_Iio_add_one [Add α] [One α] [SuccAddOrder α] [NoMaxOrder α]
@@ -129,7 +126,7 @@ lemma prod_Iio_add_one [Add α] [One α] [SuccAddOrder α] [NoMaxOrder α]
 @[to_additive (dont_translate := α)]
 lemma prod_Iic_add_one_comm [Add α] [One α] [SuccAddOrder α] [NoMaxOrder α]
     (a : α) (f : α → M) : ∏ i ≤ a + 1, f i = f (a + 1) * (∏ i ≤ a, f i) := by
-  simp only [← Iio_insert, mem_Iio, lt_self_iff_false, not_false_eq_true, prod_insert,
+  simp only [← insert_Iio, mem_Iio, lt_self_iff_false, not_false_eq_true, prod_insert,
     prod_Iio_add_one_comm]
 
 @[to_additive (dont_translate := α) (attr := simp)]
@@ -156,7 +153,7 @@ end LinearOrder
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Given a sequence of finite sets `s₀ ⊆ s₁ ⊆ s₂ ⋯`, the product of `gᵢ` over `i ∈ sₙ` is equal
-to `∏_{i ∈ s₀} gᵢ` * `∏_{j < n, i ∈ sⱼ₊₁ \ sⱼ} gᵢ`. -/
+to `∏_{i ∈ s₀} gᵢ * ∏_{j < n, i ∈ sⱼ₊₁ \ sⱼ} gᵢ`. -/
 @[to_additive /-- Given a sequence of finite sets `s₀ ⊆ s₁ ⊆ s₂ ⋯`, the sum of `gᵢ` over `i ∈ sₙ` is
 equal to `∑_{i ∈ s₀} gᵢ` + `∑_{j < n, i ∈ sⱼ₊₁ \ sⱼ} gᵢ`.-/]
 lemma prod_eq_prod_range_sdiff
