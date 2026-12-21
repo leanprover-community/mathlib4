@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # With Density
 
@@ -33,7 +30,6 @@ an s-finite kernel.
 -/
 
 @[expose] public section
-
 
 open MeasureTheory ProbabilityTheory CompleteLattice
 

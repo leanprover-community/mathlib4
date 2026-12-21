@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Factors
 public import Mathlib.Data.Nat.PadicValNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `p`-adic Valuation
 

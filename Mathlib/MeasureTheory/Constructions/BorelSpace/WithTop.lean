@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Order.WithTop
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Borel measurable space on `WithTop`
 
@@ -28,7 +25,6 @@ We then prove that the natural inclusion `ι → WithTop ι` is measurable, and 
 -/
 
 @[expose] public section
-
 
 namespace WithTop
 
