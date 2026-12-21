@@ -702,18 +702,20 @@ than `d * n`, then the leading term `f ^ d` is cancelled by one of the other ter
 `a j` has order at most `(d - j) * n`.
 -/
 theorem exists_meromorphicOrderAt_le_of_monic_lt {f : 𝕜 → 𝕜'} {a : ℕ → 𝕜 → 𝕜'} {d : ℕ} {n : ℤ}
-    (hf : MeromorphicAt f x) (ha : ∀ j, MeromorphicAt (a j) x) (hn : meromorphicOrderAt f x = n)
+    (hf : MeromorphicAt f x) (ha : ∀ j < d, MeromorphicAt (a j) x)
+    (hn : meromorphicOrderAt f x = n)
     (hh : ((d * n : ℤ) : WithTop ℤ) <
       meromorphicOrderAt (f ^ d + ∑ j ∈ Finset.range d, a j * f ^ j) x) :
     ∃ j < d, meromorphicOrderAt (a j) x ≤ ((d - j) * n : ℤ) := by
   by_contra! hcon
   have hterms : ∀ j ∈ Finset.range d, MeromorphicAt (a j * f ^ j) x :=
-    fun j _ ↦ (ha j).mul (hf.pow j)
+    fun j hj ↦ (ha j (Finset.mem_range.1 hj)).mul (hf.pow j)
   -- Every term `a j * f ^ j` has order at least `d * n + 1`.
   have hterm : ∀ j ∈ Finset.range d,
       ((d * n + 1 : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (a j * f ^ j) x := by
     intro j hj
-    rw [meromorphicOrderAt_mul (ha j) (hf.pow j), meromorphicOrderAt_pow hf, hn]
+    rw [meromorphicOrderAt_mul (ha j (Finset.mem_range.1 hj)) (hf.pow j),
+      meromorphicOrderAt_pow hf, hn]
     calc ((d * n + 1 : ℤ) : WithTop ℤ)
         = (((d : ℤ) - j) * n + 1 : ℤ) + ((j * n : ℤ) : WithTop ℤ) := by
           rw [← WithTop.coe_add]; congr 1; ring

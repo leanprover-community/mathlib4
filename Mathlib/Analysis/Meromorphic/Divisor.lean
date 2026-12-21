@@ -502,13 +502,14 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
       ≤ (divisor (f ^ d + ∑ j ∈ range d, a j * f ^ j) U)⁻
         + d • ∑ j ∈ range d, (divisor (a j) U)⁻ := by
   have hh : MeromorphicOn (f ^ d + ∑ j ∈ range d, a j * f ^ j) U :=
-    (hf.pow d).add (MeromorphicOn.sum fun j _ ↦ (ha j).mul (hf.pow j))
+    (hf.pow d).add (MeromorphicOn.sum fun j hj ↦ (ha j (mem_range.1 hj)).mul (hf.pow j))
   rw [Function.locallyFinsuppWithin.le_def]
   intro z
   by_cases! hz : z ∉ U
   · simp [hz]
-  have hdiv j : divisor (a j) U z = (meromorphicOrderAt (a j) z).untop₀ :=
-    divisor_apply (ha j) hz
+  have hdiv : ∑ j ∈ range d, (divisor (a j) U z)⁻
+      = ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
+    sum_congr rfl fun j hj ↦ by rw [divisor_apply (ha j (mem_range.1 hj)) hz]
   simp only [Function.locallyFinsuppWithin.coe_nsmul, Pi.smul_apply,
     Function.locallyFinsuppWithin.coe_add, Pi.add_apply,
     Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
@@ -541,7 +542,7 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
   · -- Case 2: the leading term is cancelled, so some coefficient has a pole of order `≥ -n`.
     push Not at hm
     obtain ⟨j, hj, hle⟩ :=
-      exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j ↦ ha j z hz) hn hm
+      exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j hj ↦ ha j hj z hz) hn hm
     have hsingle := single_le_sum (f := fun i ↦ ((meromorphicOrderAt (a i) z).untop₀)⁻)
       (fun _ _ ↦ negPart_nonneg _) (mem_range.2 hj)
     have hne : meromorphicOrderAt (a j) z ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hle
