@@ -33,13 +33,9 @@ can be found in `Mathlib/Analysis/Normed/Algebra/PowerBounded.lean`.
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {S T : E →L[𝕜] E}
 
-open ContinuousLinearMap in
 protected theorem IsPowerBounded.conj (hT : IsPowerBounded T) (e : E ≃L[𝕜] F) :
-    IsPowerBounded (e.conjContinuousAlgEquiv T) := by
-  obtain ⟨C, hC⟩ := hT
-  refine ⟨‖(e : E →L[𝕜] F)‖ * (C * ‖(e.symm : F →L[𝕜] E)‖), fun n ↦ ?_⟩
-  rw [← map_pow, ContinuousLinearEquiv.conjContinuousAlgEquiv_apply]
-  grw [opNorm_comp_le, opNorm_comp_le, hC n]
+    IsPowerBounded (e.conjContinuousAlgEquiv T) :=
+  hT.map e.conjContinuousAlgEquiv.toContinuousAlgHom
 
 protected theorem IsPowerBounded.comp (hS : IsPowerBounded S) (hT : IsPowerBounded T)
     (hST : Commute S T) : IsPowerBounded (S ∘L T) :=

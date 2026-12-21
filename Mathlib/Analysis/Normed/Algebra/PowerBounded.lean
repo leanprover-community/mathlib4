@@ -5,6 +5,7 @@ Authors: Tjeerd Jan Heeringa
 -/
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
 set_option doc.verso true
@@ -27,6 +28,7 @@ Results specific to continuous linear maps can be found in
 
 * `IsPowerBounded.of_norm_le_one`: elements of norm at most one are power bounded.
 * `IsPowerBounded.mul`: the product of two commuting power bounded elements is power bounded.
+* `IsPowerBounded.map`: power boundedness is preserved by continuous algebra homomorphisms.
 * `IsPowerBounded.gelfandRadius_le_one`: the Gelfand radius of a power bounded element is at most
   one.
 * `IsPowerBounded.of_gelfandRadius_lt_one`: an element with Gelfand radius less than one is power
@@ -88,6 +90,20 @@ protected theorem smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 A] 
   rw [smul_pow, norm_smul, norm_pow]
   exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg c) hc)).trans (hC n)
 
+/-- Power boundedness is preserved by bounded multiplicative maps, which need not be linear. See
+`IsPowerBounded.map` for a version for continuous algebra homomorphisms. -/
+theorem map_of_bound {B F : Type*} [SeminormedRing B] [FunLike F A B] [MonoidHomClass F A B]
+    (ha : IsPowerBounded a) (f : F) {K : ℝ} (hK : 0 ≤ K) (hf : ∀ x, ‖f x‖ ≤ K * ‖x‖) :
+    IsPowerBounded (f a) := by
+  obtain ⟨C, hC⟩ := ha
+  exact ⟨K * C, fun n ↦ by grw [← map_pow, hf, hC n]⟩
+
+/-- Power boundedness is preserved by continuous algebra homomorphisms. -/
+protected theorem map {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A]
+    [SeminormedRing B] [NormedAlgebra 𝕜 B] (ha : IsPowerBounded a) (f : A →A[𝕜] B) :
+    IsPowerBounded (f a) :=
+  ha.map_of_bound f (norm_nonneg _) f.toContinuousLinearMap.le_opNorm
+
 theorem gelfandRadius_le_one (ha : IsPowerBounded a) : gelfandRadius a ≤ 1 := by
   obtain ⟨C, hC⟩ := ha
   exact gelfandRadius_le_of_bound zero_le_one (C := C) (by simpa using hC)
@@ -97,6 +113,17 @@ theorem of_gelfandRadius_lt_one (ha : gelfandRadius a < 1) : IsPowerBounded a :=
   exact ⟨C, by simpa using hC⟩
 
 end IsPowerBounded
+
+@[simp]
+theorem isPowerBounded_neg_iff : IsPowerBounded (-a) ↔ IsPowerBounded a := by
+  have (n : ℕ) : ‖(-a) ^ n‖ = ‖a ^ n‖ := by
+    rcases neg_one_pow_eq_or A n with h | h <;> simp [neg_pow a, h]
+  simp [IsPowerBounded, this]
+
+@[simp]
+theorem isPowerBounded_star_iff [StarRing A] [NormedStarGroup A] :
+    IsPowerBounded (star a) ↔ IsPowerBounded a := by
+  simp [IsPowerBounded, ← star_pow]
 
 /-- Power boundedness is invariant under powers. -/
 theorem isPowerBounded_pow_iff {k : ℕ} (hk : k ≠ 0) :
