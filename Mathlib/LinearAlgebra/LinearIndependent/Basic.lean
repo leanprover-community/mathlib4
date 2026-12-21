@@ -343,12 +343,6 @@ theorem span_le_span_iff [Nontrivial R] {s t u : Set M} (hl : LinearIndependent 
     (hsu : s ⊆ u) (htu : t ⊆ u) : span R s ≤ span R t ↔ s ⊆ t :=
   ⟨le_of_span_le_span hl hsu htu, span_mono⟩
 
-/-- A linear independent family with values in a submodule `p` gives a linear independent family in
-    the module `↥p`. -/
-theorem Submodule.linearIndependent_subtype_coind (p : Submodule R M) (h : ∀ i : ι, v i ∈ p) :
-    LinearIndependent R v ↔ LinearIndependent R (Subtype.coind v h : ι → p) :=
-  p.linearIndependent_subtype_comp_iff (v := Subtype.coind v h)
-
 end Semiring
 
 section Module
