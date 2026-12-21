@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Completeness of ℓp space
 

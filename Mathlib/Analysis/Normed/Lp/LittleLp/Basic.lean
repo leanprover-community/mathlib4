@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Pointwise.Bounds
 public import Mathlib.Analysis.Normed.Lp.LittleLp.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # The norm on ℓp space
 
