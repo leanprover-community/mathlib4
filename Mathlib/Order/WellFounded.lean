@@ -326,7 +326,7 @@ theorem StrictMono.isCofinal_range_of_wellFoundedLT {f : β → β} [WellFounded
 deprecated StrictMono.isCofinal_range_of_wellFoundedLT +typeChanged (since := "2026-12-21"))]
 theorem StrictMono.not_bddAbove_range_of_wellFoundedLT {f : β → β} [WellFoundedLT β] [NoMaxOrder β]
     (hf : StrictMono f) : ¬ BddAbove (Set.range f) := by
-  intro ⟨a, ha⟩
+  rintro ⟨a, ha⟩
   obtain ⟨b, hb⟩ := exists_gt a
   exact ((hf.le_apply.trans_lt (hf hb)).trans_le <| ha (Set.mem_range_self _)).false
 

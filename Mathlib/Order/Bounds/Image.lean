@@ -317,7 +317,7 @@ variable {α β : Type*} [Preorder α] [Preorder β] {s t : Set α} {f : α → 
 lemma IsCofinalFor.image_of_monotone (hst : IsCofinalFor s t) (hf : Monotone f) :
     IsCofinalFor (f '' s) (f '' t) := by
   simp only [IsCofinalFor, forall_mem_image, exists_mem_image]
-  intro a ha
+  rintro a ha
   obtain ⟨b, hb, hab⟩ := hst ha
   exact ⟨b, hb, hf hab⟩
 
@@ -325,7 +325,7 @@ lemma IsCofinalFor.image_of_monotone (hst : IsCofinalFor s t) (hf : Monotone f) 
 lemma IsCofinalFor.image_of_antitone (hst : IsCofinalFor s t) (hf : Antitone f) :
     IsCoinitialFor (f '' s) (f '' t) := by
   simp only [IsCoinitialFor, forall_mem_image, exists_mem_image]
-  intro a ha
+  rintro a ha
   obtain ⟨b, hb, hab⟩ := hst ha
   exact ⟨b, hb, hf hab⟩
 
