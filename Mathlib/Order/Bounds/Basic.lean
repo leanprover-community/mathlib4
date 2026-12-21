@@ -316,9 +316,11 @@ theorem IsCofinal.of_not_bddAbove {s : Set α} (h : ¬ BddAbove s) : IsCofinal s
   contrapose h
   exact .of_not_isCofinal h
 
-/-- In a linear order with no maximum, cofinal sets are the same as sets that are unbounded above. -/
+/-- In a linear order with no maximum, cofinal sets are the same as sets that are
+unbounded above. -/
 @[to_dual
-/-- In a linear order with no minimum, coinitial sets are the same as sets that are unbounded below. -/]
+/-- In a linear order with no minimum, coinitial sets are the same as sets that are
+unbounded below. -/]
 theorem not_isCofinal_iff_bddAbove [NoMaxOrder α] {s : Set α} : ¬ IsCofinal s ↔ BddAbove s := by
   use .of_not_isCofinal
   rw [not_isCofinal_iff]
