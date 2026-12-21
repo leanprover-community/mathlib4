@@ -26,6 +26,8 @@ complex Banach algebra has nonempty spectrum.
 
 ## Main results
 
+* `spectralRadius_le_gelfandRadius`: the spectral radius is at most the Gelfand radius, over any
+  normed field.
 * `spectrum.hasDerivAt_resolvent_const_left`: the resolvent function is differentiable on the
   resolvent set.
 * `spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
@@ -48,6 +50,33 @@ variable {𝕜 A : Type*}
 
 open scoped NNReal Topology Ring
 open Filter ENNReal
+
+section
+
+variable [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] {a : A}
+  {k : 𝕜}
+
+variable (𝕜) in
+/-- The spectral radius is at most the Gelfand radius. -/
+theorem spectralRadius_le_gelfandRadius (a : A) :
+    spectralRadius 𝕜 a ≤ ENNReal.ofReal (gelfandRadius a) := by
+  refine (spectralRadius_le_liminf_pow_eNorm_rPow_one_div 𝕜 a).trans_eq (Tendsto.liminf_eq ?_)
+  simpa [← ofReal_rpow_of_nonneg] using tendsto_ofReal (tendsto_gelfandRadius a)
+
+theorem mem_resolventSet_of_gelfandRadius_lt (h : gelfandRadius a < ‖k‖) :
+    k ∈ resolventSet 𝕜 a := by
+  refine spectrum.mem_resolventSet_of_spectralRadius_lt ?_
+  grw [spectralRadius_le_gelfandRadius, ← ofReal_norm]
+  exact (ofReal_lt_ofReal_iff_of_nonneg (gelfandRadius_nonneg a)).mpr h
+
+theorem spectrum.norm_le_gelfandRadius_of_mem (hk : k ∈ spectrum 𝕜 a) : ‖k‖ ≤ gelfandRadius a :=
+  le_of_not_gt fun h ↦ hk (mem_resolventSet_of_gelfandRadius_lt h)
+
+theorem spectrum.subset_closedBall_gelfandRadius (a : A) :
+    spectrum 𝕜 a ⊆ Metric.closedBall 0 (gelfandRadius a) :=
+  fun _ hk ↦ mem_closedBall_zero_iff.mpr (norm_le_gelfandRadius_of_mem hk)
+
+end
 
 namespace spectrum
 
