@@ -429,6 +429,39 @@ lemma RingHom.OfLocalizationSpan.ofIsLocalization'
   exact ⟨Rᵣ, Sᵣ, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, IsLocalization.Away.map Rᵣ Sᵣ f r, IsLocalization.map_comp _, hf⟩
 
+/-- To show that `f : R →+* S` satisfies a property `P` that can be checked on a standard open
+cover of the source, it suffices to find for every prime `p` of `R` an `r ∉ p` such that the
+localization of `f` away from `r` satisfies `P`. -/
+lemma RingHom.OfLocalizationSpan.of_exists_of_isPrime (hP : RingHom.OfLocalizationSpan P)
+    {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p, P (Localization.awayMap f r)) :
+    P f := by
+  choose u hu hPu using H
+  refine hP f (Set.range fun p : PrimeSpectrum R ↦ u p.asIdeal) ?_ fun ⟨_, p, rfl⟩ ↦ hPu _
+  by_contra h
+  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ h
+  exact hu m (hle (Ideal.subset_span ⟨⟨m, hm.isPrime⟩, rfl⟩))
+
+/-- Variant of `RingHom.OfLocalizationSpan.of_exists_of_isPrime` for algebras, where the
+localization of `R → S` away from `r` is expressed as a base change. -/
+lemma RingHom.OfLocalizationSpan.of_exists_of_isPrime' (hP : RingHom.OfLocalizationSpan P)
+    (hPi : RingHom.RespectsIso P) {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      P (algebraMap (Localization.Away r) (Localization.Away r ⊗[R] S))) :
+    P (algebraMap R S) := by
+  refine hP.of_exists_of_isPrime _ fun p _ ↦ ?_
+  obtain ⟨r, hr, hf⟩ := H p
+  refine ⟨r, hr, ?_⟩
+  let e : Localization.Away r ⊗[R] S ≃ₐ[R] Localization.Away (algebraMap R S r) :=
+    (Algebra.TensorProduct.comm R _ _).trans
+      ((IsLocalization.Away.tensorEquiv _ r (Localization.Away r)).restrictScalars R)
+  have : Localization.awayMap (algebraMap R S) r =
+      e.toRingHom.comp (algebraMap (Localization.Away r) (Localization.Away r ⊗[R] S)) := by
+    refine IsLocalization.ringHom_ext (Submonoid.powers r) (RingHom.ext fun x ↦ ?_)
+    simp [Localization.awayMap, IsLocalization.Away.map, ← IsScalarTower.algebraMap_apply]
+  rw [this]
+  exact hPi.left _ e.toRingEquiv hf
+
 set_option backward.isDefEq.respectTransparency.types false in
 lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization
     (hP : RingHom.OfLocalizationSpanTarget P) (hP' : RingHom.RespectsIso P)
