@@ -220,7 +220,6 @@ instance [P.IsClosedUnderLimitsOfShape (Discrete PEmpty.{1})]
 -- TODO: Introduce `ClosedUnderFiniteProducts`?
 /-- The restriction of a Cartesian-monoidal category along an object property that's closed under
 finite products is Cartesian-monoidal. -/
-@[simps!]
 instance fullSubcategory [P.IsMonoidal] :
     CartesianMonoidalCategory P.FullSubcategory where
   isTerminalTensorUnit := .ofUniqueHom (fun X ↦ ObjectProperty.homMk (toUnit X.obj))
