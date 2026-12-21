@@ -540,9 +540,10 @@ jobs:
     #
     # It does not depend on `upload_cache`: it reconstitutes this run's oleans
     # from the `cache-staging` artifact `build` produces (this commit's
-    # freshly-built delta) and uses `get-cache` for the rest.
-    # The `verify the Mathlib cache is complete` step reports missing files
-    # before the offline test and lint steps.
+    # freshly-built delta) and fetches the rest
+    # via the `get-cache` action. The `verify the Mathlib cache is complete`
+    # step below fails loudly if that reconstitution is incomplete,
+    # rather than silently rebuilding under landrun (which has no network).
     #
     # Gating: runs when `build` succeeded or failed (not cancelled/skipped). Running
     # on build FAILURE too means `lint` still reports results on a failed build,
@@ -585,7 +586,8 @@ jobs:
           pr_branch_ref: ${{ inputs.pr_branch_ref }}
           tools_branch_ref: ${{ inputs.tools_branch_ref }}
 
-      # Pre-populate the local cache with the `.ltar` files that `build` staged.
+      # Pre-populate the local cache with this commit's freshly-built delta: the
+      # `cache-staging` artifact `build` produces holds its newly-built `.ltar`.
       # Gated on `cache-staging-has-files`: a full cache hit stages nothing (no
       # artifact is uploaded), and `get-cache` alone then covers the commit.
       - name: download cache staging artifact
@@ -595,8 +597,10 @@ jobs:
           name: cache-staging
           path: /home/lean/.cache/mathlib
 
-      # Use the staged files and the runner cache, optionally warm from the
-      # master snapshot, then fetch missing files and unpack this commit's oleans.
+      # Optionally warm from the master `cache-snapshot` and fetch/unpack
+      # this commit's oleans. The staged `.ltar` placed above are already local, so
+      # `get-cache`'s `cache get` decompresses them and downloads only the missing
+      # files.
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:

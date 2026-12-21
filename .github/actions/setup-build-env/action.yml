@@ -40,9 +40,10 @@ runs:
         head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
     # Checkout the PR branch into a subdirectory. HEAD only (fetch-depth: 1) is
-    # enough for the HEAD-scoped cache fetch. This is untrusted (potentially fork)
-    # code, so don't leave the GITHUB_TOKEN in pr-branch/.git/config where that
-    # code could read it.
+    # enough: the cache is fetched HEAD-scoped,
+    # so no parent-commit history is needed. This is untrusted (potentially fork)
+    # code we build, so don't leave the GITHUB_TOKEN in pr-branch/.git/config where
+    # that code could read it.
     - name: Checkout PR branch
       uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       with:
