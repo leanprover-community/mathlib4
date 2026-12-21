@@ -33,8 +33,10 @@ section SMul
 
 variable [SMul R S]
 
--- The scalar action instances in this file have low priority because they also apply to `ℚ≥0`,
--- where they must lose to the `nnqsmul` field of `DivisionSemiring`.
+/-- This instance creates a diamond for the `ℚ≥0`-action on a division ring `K`
+when `K` is a free variable, therefore we make it have low priority. A better long term solution
+would be to remove the `nnqsmul` field from `DivisionRing` and to have the forgetful instance
+`DivisionRing → DivisionSemiring` define `nnqsmul` in terms of `qsmul`, as this instance does. -/
 instance (priority := 100) instSMul : SMul R≥0 S where
   smul c x := c.val • x
 
