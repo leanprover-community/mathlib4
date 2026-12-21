@@ -95,8 +95,8 @@ def corecOn (a : α) (f : α → β) (g : α → α) : Stream' β :=
 2. The next state value (`α`) to process
 
 This is a more convenient form when the next element and state are computed together. -/
-def corec' (f : α → β × α) (a : α) : Stream' β :=
-  corec (Prod.fst ∘ f) (Prod.snd ∘ f) a
+def corec' (f : α → β × α) (init : α) : Stream' β :=
+  corec (Prod.fst ∘ f) (Prod.snd ∘ f) init
 
 /-- Use a state monad to generate a stream through corecursion -/
 def corecState {σ α} (cmd : StateM σ α) (s : σ) : Stream' α :=
