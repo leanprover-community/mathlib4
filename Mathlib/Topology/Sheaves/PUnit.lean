@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presheaves on `PUnit`
 
@@ -17,7 +14,6 @@ Presheaves on `PUnit` satisfy sheaf condition iff its value at empty set is a te
 -/
 
 public section
-
 
 namespace TopCat.Presheaf
 

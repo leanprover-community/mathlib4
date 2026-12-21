@@ -17,7 +17,6 @@ Most of the former contents of this file have been moved to Batteries.
 
 @[expose] public section
 
-
 universe u v w x
 
 variable {α : Type u} {α' : Type w} {β : Type v} {β' : Type x} {γ δ : Type*}
@@ -292,7 +291,7 @@ theorem map_bijective {f : α → γ} {g : β → δ} :
 end Sum
 
 /-!
-### Ternary sum
+## Ternary sum
 
 Abbreviations for the maps from the summands to `α ⊕ β ⊕ γ`. This is useful for pattern-matching.
 -/
@@ -317,7 +316,7 @@ def in₂ (c : γ) : α ⊕ (β ⊕ γ) :=
 end Sum3
 
 /-!
-### PSum
+## PSum
 -/
 
 namespace PSum

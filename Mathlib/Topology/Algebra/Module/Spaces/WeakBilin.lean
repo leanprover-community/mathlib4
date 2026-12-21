@@ -5,8 +5,6 @@ Authors: Kalle Kytölä, Moritz Doll
 -/
 module
 
-public import Mathlib.LinearAlgebra.BilinearMap
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.IsWeak
 
 /-!
@@ -41,7 +39,7 @@ The main definition is the type `WeakBilin B`.
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -50,14 +48,13 @@ weak-star, weak dual, duality
 
 @[expose] public section
 
-
 noncomputable section
 
 open Filter
 
 open Topology
 
-variable {α 𝕜 𝕝 E F : Type*}
+variable {X 𝕜 𝕝 E F : Type*}
 
 section WeakTopology
 
@@ -143,7 +140,7 @@ theorem eval_continuous (y : F) : Continuous (pairing B · y) := by
   fun_prop
 
 @[fun_prop]
-theorem continuous_of_continuous_eval [TopologicalSpace α] {g : α → WeakBilin B}
+theorem continuous_of_continuous_eval [TopologicalSpace X] {g : X → WeakBilin B}
     (h : ∀ y, Continuous fun a => pairing B (g a) y) : Continuous g :=
   IsWeak.continuous_of_continuous_eval (pairing B) h
 
@@ -154,7 +151,7 @@ theorem isEmbedding {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} (hB : Function.Inje
   IsWeak.isEmbedding hB
 
 @[deprecated IsWeak.tendsto_iff_forall_eval_tendsto +typeChanged (since := "2026-10-30")]
-theorem tendsto_iff_forall_eval_tendsto {l : Filter α} {f : α → WeakBilin B} {x : WeakBilin B}
+theorem tendsto_iff_forall_eval_tendsto {l : Filter X} {f : X → WeakBilin B} {x : WeakBilin B}
     (hB : Function.Injective B) :
     Tendsto f l (𝓝 x) ↔ ∀ y, Tendsto (fun i => pairing B (f i) y) l (𝓝 (pairing B x y)) :=
   IsWeak.tendsto_iff_forall_eval_tendsto (pairing_injective hB)
@@ -182,7 +179,6 @@ section Ring
 variable [TopologicalSpace 𝕜] [CommRing 𝕜]
 variable [AddCommGroup E] [Module 𝕜 E]
 variable [AddCommGroup F] [Module 𝕜 F]
-
 
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 

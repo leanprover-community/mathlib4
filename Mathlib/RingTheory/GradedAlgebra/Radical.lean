@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Radicals of homogeneous ideals
 
@@ -40,7 +37,6 @@ homogeneous, radical
 -/
 
 @[expose] public section
-
 
 open GradedRing DirectSum SetLike Finset
 

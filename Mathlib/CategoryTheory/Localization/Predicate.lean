@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Construction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Predicate for localized categories
 
@@ -34,7 +31,6 @@ and natural isomorphisms between functors.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

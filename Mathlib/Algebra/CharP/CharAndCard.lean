@@ -11,9 +11,6 @@ import Mathlib.Algebra.CharP.Basic
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.RingTheory.Coprime.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic and cardinality
 
@@ -25,7 +22,6 @@ characteristic, cardinality, ring
 -/
 
 public section
-
 
 /-- A prime `p` is a unit in a commutative ring `R` of nonzero characteristic iff it does not divide
 the characteristic. -/

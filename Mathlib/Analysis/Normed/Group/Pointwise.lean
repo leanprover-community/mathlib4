@@ -10,9 +10,6 @@ public import Mathlib.Topology.MetricSpace.Thickening
 
 import Mathlib.Analysis.Normed.Group.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of pointwise addition of sets in normed groups
 
@@ -21,7 +18,6 @@ Notably, we show that the sum of bounded sets remain bounded.
 -/
 
 public section
-
 
 open Metric Set Pointwise Topology
 

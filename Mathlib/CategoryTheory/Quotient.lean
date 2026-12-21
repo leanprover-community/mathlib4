@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotient category
 
@@ -22,7 +19,6 @@ relation, `functor_map_eq_iff` says that no unnecessary identifications have bee
 -/
 
 @[expose] public section
-
 
 /-- A `HomRel` on `C` consists of a relation on every hom-set. -/
 def HomRel (C) [Quiver C] :=
