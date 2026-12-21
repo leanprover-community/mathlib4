@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.List.NodupEquivFin
+public import Mathlib.Logic.Function.Coequalizer
 
 /-!
 # Equivalences between `Fintype`, `Fin` and `Finite`
@@ -207,6 +208,10 @@ theorem Finite.of_surjective {α β : Sort*} [Finite α] (f : α → β) (H : Su
 
 instance Quot.finite {α : Sort*} [Finite α] (r : α → α → Prop) : Finite (Quot r) :=
   Finite.of_surjective _ Quot.mk_surjective
+
+instance Function.Coequalizer.finite {α β : Type*} [Finite β] (f g : α → β) :
+    Finite (Function.Coequalizer f g) :=
+  Quot.finite _
 
 instance Quotient.finite {α : Sort*} [Finite α] (s : Setoid α) : Finite (Quotient s) :=
   Quot.finite _

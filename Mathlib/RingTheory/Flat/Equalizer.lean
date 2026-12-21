@@ -312,6 +312,17 @@ lemma AlgHom.tensorEqualizerEquiv_apply [Module.Flat R T]
     AlgHom.tensorEqualizerEquiv S T f g x = AlgHom.tensorEqualizer S T f g x :=
   rfl
 
+@[simp]
+lemma AlgHom.tensorEqualizer_tmul (x : T) (y : AlgHom.equalizer f g) :
+    AlgHom.tensorEqualizer S T f g (x ⊗ₜ y) = ⟨x ⊗ₜ y, by simp [show f y = g y from y.property]⟩ :=
+  rfl
+
+@[simp]
+lemma AlgHom.tensorEqualizerEquiv_symm_tmul [Module.Flat R T] (x : T) (y : AlgHom.equalizer f g) :
+    (AlgHom.tensorEqualizerEquiv S T f g).symm ⟨x ⊗ₜ y, by simp [show f y = g y from y.property]⟩ =
+      x ⊗ₜ y :=
+  (AlgHom.tensorEqualizerEquiv S T f g).symm_apply_eq.mpr rfl
+
 variable (R A) in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /--
@@ -362,6 +373,72 @@ lemma Algebra.kerTensorProductMapIdToAlgHomEquiv_symm_apply [Module.Flat R T]
     (h₁ : Function.Surjective (algebraMap S T)) (x y z) :
     ((kerTensorProductMapIdToAlgHomEquiv R S T A h₁).symm ((x ⊗ₜ y) ⊗ₜ z)).val =
       x ⊗ₜ (y * z.val) := rfl
+
+end Algebra
+
+namespace Algebra
+
+variable {R S A B : Type u} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
+  [Algebra R A] [Algebra R S] [Algebra R B] (f g : A →ₐ[R] B)
+  (T : Type u) [CommRing T] [Algebra R T] [Module.Flat R T]
+
+/-- (Implementation) The isomorphism
+`T ⊗[R] eq(f, g) ≃ (T ⊗[R] S) ⊗[T] eq(T ⊗ f, T ⊗ g)`. -/
+private def tensorEqualizerAuxLeft :
+    T ⊗[R] (S ⊗[R] AlgHom.equalizer f g) ≃ₐ[T]
+      (T ⊗[R] S) ⊗[T] AlgHom.equalizer (TensorProduct.map (.id T T) f)
+        (TensorProduct.map (.id T T) g) :=
+  (TensorProduct.assoc R R T T S _).symm.trans <|
+    (TensorProduct.cancelBaseChange R T T (T ⊗[R] S) _).symm.trans <|
+      TensorProduct.congr .refl (f.tensorEqualizerEquiv T T g)
+
+/-- (Implementation) The isomorphism
+`T ⊗[R] eq(S ⊗ f, S ⊗ g) ≃ eq((T ⊗[R] S) ⊗[T] (T ⊗ f), (T ⊗[R] S) ⊗[T] (T ⊗ g))`. -/
+private def tensorEqualizerAuxRight :
+    T ⊗[R] AlgHom.equalizer (TensorProduct.map (.id S S) f) (TensorProduct.map (.id S S) g) ≃ₐ[T]
+      AlgHom.equalizer
+        (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) (TensorProduct.map (.id T T) f))
+        (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) (TensorProduct.map (.id T T) g)) :=
+  let e₁ : AlgHom.equalizer (TensorProduct.map (.id T T) (TensorProduct.map (.id R S) f))
+      (TensorProduct.map (.id T T) (TensorProduct.map (.id R S) g)) ≃ₐ[T]
+      AlgHom.equalizer ((TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) f).restrictScalars T)
+        ((TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) g).restrictScalars T) :=
+    AlgHom.equalizerCongr (TensorProduct.assoc R R T T S A).symm
+      (TensorProduct.assoc R R T T S B).symm (by ext <;> simp) (by ext <;> simp)
+  let e₂ : AlgHom.equalizer
+      (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) (TensorProduct.map (.id T T) f))
+      (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) (TensorProduct.map (.id T T) g)) ≃ₐ[T ⊗[R] S]
+      AlgHom.equalizer (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) f)
+        (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) g) :=
+    AlgHom.equalizerCongr (TensorProduct.cancelBaseChange R T (T ⊗[R] S) (T ⊗[R] S) A)
+      (TensorProduct.cancelBaseChange R T (T ⊗[R] S) (T ⊗[R] S) B) (by ext; simp) (by ext; simp)
+  ((TensorProduct.map (.id R S) f).tensorEqualizerEquiv T T
+    (TensorProduct.map (.id R S) g)).trans <| e₁.trans <| (AlgEquiv.refl : AlgHom.equalizer
+      (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) f)
+      (TensorProduct.map (.id (T ⊗[R] S) (T ⊗[R] S)) g) ≃ₐ[T] _).trans
+        (e₂.symm.restrictScalars T)
+
+variable (S) in
+/-- For `T` flat over `R`, the base change along `R → T` of the canonical map
+`S ⊗[R] eq(f, g) → eq(S ⊗ f, S ⊗ g)` is bijective if and only if the canonical map
+`(T ⊗[R] S) ⊗[T] eq(T ⊗ f, T ⊗ g) → eq((T ⊗[R] S) ⊗ f, (T ⊗[R] S) ⊗ g)` is. -/
+lemma TensorProduct.bijective_map_tensorEqualizer_iff :
+    Function.Bijective (TensorProduct.map (.id T T) (f.tensorEqualizer R S g)) ↔
+      Function.Bijective ((TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S)
+        (TensorProduct.map (.id T T) g)) := by
+  have heq : (tensorEqualizerAuxRight (S := S) f g T).toAlgHom.comp
+      (TensorProduct.map (.id T T) (f.tensorEqualizer R S g)) =
+        ((TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S)
+          (TensorProduct.map (.id T T) g)).comp (tensorEqualizerAuxLeft f g T).toAlgHom := by
+    ext x <;> rfl
+  have heq' :
+      tensorEqualizerAuxRight f g T ∘ TensorProduct.map (.id T T) (f.tensorEqualizer R S g) =
+      (TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S) (TensorProduct.map (.id T T) g) ∘
+        tensorEqualizerAuxLeft f g T :=
+    funext (DFunLike.congr_fun heq)
+  refine ((tensorEqualizerAuxRight (S := S) f g T).bijective.of_comp_iff' _).symm.trans ?_
+  rw [heq']
+  exact Function.Bijective.of_comp_iff _ (tensorEqualizerAuxLeft f g T).bijective
 
 end Algebra
 

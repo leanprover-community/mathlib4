@@ -1084,6 +1084,31 @@ theorem equalizer_toSubmodule {φ ψ : A →ₐ[R] B} :
 theorem le_equalizer {φ ψ : A →ₐ[R] B} {S : Subalgebra R A} :
     S ≤ equalizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
 
+variable {A' B' : Type*} [Semiring A'] [Algebra R A'] [Semiring B'] [Algebra R B']
+  (eA : A ≃ₐ[R] A') (eB : B ≃ₐ[R] B') {f g : A →ₐ[R] B} {f' g' : A' →ₐ[R] B'}
+  (hf : (eB : B →ₐ[R] B').comp f = f'.comp eA) (hg : (eB : B →ₐ[R] B').comp g = g'.comp eA)
+
+/-- Equalizers of isomorphic pairs of algebra homomorphisms are isomorphic. -/
+def equalizerCongr : equalizer f g ≃ₐ[R] equalizer f' g' :=
+  have hf' (x : A) : eB (f x) = f' (eA x) := DFunLike.congr_fun hf x
+  have hg' (x : A) : eB (g x) = g' (eA x) := DFunLike.congr_fun hg x
+  .ofAlgHom
+    (((eA : A →ₐ[R] A').comp (equalizer f g).val).codRestrict _ fun x ↦ by
+      simp [← hf', ← hg', show f x = g x from x.property])
+    (((eA.symm : A' →ₐ[R] A).comp (equalizer f' g').val).codRestrict _ fun x ↦ eB.injective <| by
+      simp [hf', hg', show f' x = g' x from x.property])
+    (AlgHom.ext fun x ↦ Subtype.ext (eA.apply_symm_apply _))
+    (AlgHom.ext fun x ↦ Subtype.ext (eA.symm_apply_apply _))
+
+@[simp]
+lemma coe_equalizerCongr_apply (x : equalizer f g) : (equalizerCongr eA eB hf hg x : A') = eA x :=
+  rfl
+
+@[simp]
+lemma coe_equalizerCongr_symm_apply (x : equalizer f' g') :
+    ((equalizerCongr eA eB hf hg).symm x : A) = eA.symm x :=
+  rfl
+
 end AlgHom
 
 end Equalizer
