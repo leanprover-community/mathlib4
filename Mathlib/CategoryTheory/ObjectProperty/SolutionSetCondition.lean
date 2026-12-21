@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
 public import Mathlib.CategoryTheory.ObjectProperty.Small
@@ -45,6 +46,17 @@ lemma exists_fac {Y : C} (f : X ⟶ Y) (hY : P Y) :
   hX.choose_spec.2.2 f hY
 
 end solutionSetCondition
+
+lemma solutionSetCondition_eq_top
+    {P : ObjectProperty C} (hP : SolutionSetCondition.{w} P.ι) :
+    solutionSetCondition.{w} P = ⊤ := by
+  rw [eq_top_iff]
+  intro X _
+  obtain ⟨ι, Y, f, hf⟩ := hP X
+  refine ⟨.ofObj (fun i ↦ (Y i).obj), inferInstance, ?_, fun Z g hZ ↦ ?_⟩
+  · rintro _ ⟨i⟩; exact (Y i).property
+  · obtain ⟨i, a, rfl⟩ := hf ⟨_, hZ⟩ g
+    exact ⟨_, ⟨i⟩, f i, a.hom, rfl⟩
 
 end ObjectProperty
 
