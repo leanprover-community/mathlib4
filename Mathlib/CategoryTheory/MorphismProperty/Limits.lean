@@ -867,6 +867,11 @@ class IsStableUnderCoproducts : Prop where
 
 attribute [instance] IsStableUnderCoproducts.isStableUnderCoproductsOfShape
 
+instance [W.IsStableUnderFiniteCoproducts] (J : Type w) [Finite J] :
+    W.IsStableUnderCoproductsOfShape J := by
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin J
+  exact IsStableUnderColimitsOfShape.of_equivalence (Discrete.equivalence e.symm)
+
 lemma coproducts_le [IsStableUnderCoproducts.{w} W] :
     coproducts.{w} W ≤ W := by
   intro X Y f hf

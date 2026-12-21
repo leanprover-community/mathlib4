@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Presentable.SmallObject
 
 import Mathlib.AlgebraicTopology.ModelCategory.JoyalTrick
 import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
+import Mathlib.CategoryTheory.MorphismProperty.TransfiniteCompositionCoproducts
 
 /-!
 # The theorem by Jeffrey Smith
@@ -44,18 +45,6 @@ cofibrantly generated.
 public section
 
 universe w
-
-namespace CategoryTheory.MorphismProperty
-
-open Limits
-
--- done in #25848
--- Mathlib/CategoryTheory/MorphismProperty/TransfiniteCompositionCoproducts.lean
-instance {C : Type*} [Category* C] [HasCoproducts.{w} C] (W : MorphismProperty C)
-    [IsStableUnderTransfiniteComposition.{w} W]
-    [W.IsStableUnderCobaseChange] : IsStableUnderCoproducts.{w} W := sorry
-
-end CategoryTheory.MorphismProperty
 
 namespace HomotopicalAlgebra
 
