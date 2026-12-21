@@ -222,7 +222,7 @@ theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
   dsimp only
   unfold IsDedekindDomain.idealFactorsEquivOfQuotEquiv
   rw [OrderIso.ofHomInv_apply]
-  erw [IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
+  rw [IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
   dsimp only
   rw [map_span, image_singleton, map_span, image_singleton, coe_coe,
     quotMapEquivQuotQuotMap_symm_apply, span_union, span_eq, sup_comm,

@@ -161,7 +161,7 @@ def sheafComposeNatTrans :
   app P := (adj₂.homEquiv _ _).symm (whiskerRight (adj₁.unit.app P) F)
   naturality {P Q} f := by
     dsimp
-    erw [← adj₂.homEquiv_naturality_left_symm,
+    rw [← adj₂.homEquiv_naturality_left_symm,
       ← adj₂.homEquiv_naturality_right_symm]
     congr 1
     ext X
@@ -183,7 +183,7 @@ lemma sheafComposeNatTrans_app_uniq (P : Cᵒᵖ ⥤ A)
     α = (sheafComposeNatTrans J F adj₁ adj₂).app P := by
   apply (adj₂.homEquiv _ _).injective
   dsimp [ObjectProperty.ι_obj, sheafComposeNatTrans, id_obj]
-  erw [Equiv.apply_symm_apply]
+  rw [Equiv.apply_symm_apply]
   rw [← hα]
   apply adj₂.homEquiv_unit
 

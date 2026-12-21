@@ -82,7 +82,7 @@ def multiforkEvaluationCone (F : K ⥤ Sheaf J D) (E : Cone (F ⋙ sheafToPreshe
         intro ii
         rw [Presheaf.IsSheaf.amalgamate_map, Category.assoc, ← (F.map f).hom.naturality, ←
           Category.assoc, Presheaf.IsSheaf.amalgamate_map]
-        erw [Category.assoc, ← E.w f]
+        rw [Category.assoc, ← E.w f]
         cat_disch }
 
 variable [HasLimitsOfShape K D]

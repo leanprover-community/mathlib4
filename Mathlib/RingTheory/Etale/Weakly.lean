@@ -46,9 +46,7 @@ lemma ulift_iff : WeaklyEtale (ULift.{u₁} R) (ULift.{u₂} S) ↔ WeaklyEtale 
   congr!
   conv_rhs => rw [← RingHom.Flat.ulift_iff.{u₁, u₂}]
   rw [TensorProduct.lmul'_ulift, AlgHom.toRingHom_eq_coe]
-  /- `erw` is required because
-  `ULift.algebra'` causes instance diamonds in circumstances like this one. -/
-  erw [AlgHom.comp_toRingHom]
+  rw [AlgHom.comp_toRingHom]
   exact RingHom.Flat.comp_iff_of_bijective_right (Equiv.bijective _)
 
 @[stacks 092N "(2)"]

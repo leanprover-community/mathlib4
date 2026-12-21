@@ -807,7 +807,7 @@ def opIso (n : SimplexCategory) :
     refine stdSimplex.ext _ _ (fun i ↦ ?_)
     dsimp
     rw [stdSimplex.opObjEquiv_apply, op_map]
-    erw [Equiv.apply_symm_apply]
+    rw [Equiv.apply_symm_apply]
     dsimp
     rw [map_rev_map_op_apply]
     aesop)
