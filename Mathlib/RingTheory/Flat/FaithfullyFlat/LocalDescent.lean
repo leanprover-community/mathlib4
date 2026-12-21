@@ -34,14 +34,15 @@ open TensorProduct
 namespace RingHom
 
 variable {P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-  (hPi : RespectsIso P) (hPl : OfLocalizationSpan P)
+  (hPl : OfLocalizationSpan P)
 
-include hPi hPl
+include hPl
 
 /-- If `P` can be checked on a standard open cover of the source, it is stable under finite
 products. -/
-lemma OfLocalizationSpan.pi {ι : Type u} [_root_.Finite ι] {R S : ι → Type u}
-    [∀ i, CommRing (R i)] [∀ i, CommRing (S i)] (f : ∀ i, R i →+* S i) (hf : ∀ i, P (f i)) :
+lemma OfLocalizationSpan.pi (hPi : RespectsIso P) {ι : Type u} [_root_.Finite ι]
+    {R S : ι → Type u} [∀ i, CommRing (R i)] [∀ i, CommRing (S i)] (f : ∀ i, R i →+* S i)
+    (hf : ∀ i, P (f i)) :
     P (RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom R i)) := by
   classical
   refine hPl.ofIsLocalization hPi _ _ (Ideal.span_single_eq_top R) fun ⟨_, i, rfl⟩ ↦ ?_
@@ -59,6 +60,11 @@ variable (hP : CodescendsAlong P FaithfullyFlat) {R : Type u} [CommRing R]
 
 include hP
 
+omit hPl in
+/-- A property that codescends along faithfully flat ring maps respects isomorphisms. -/
+lemma CodescendsAlong.respectsIso_of_faithfullyFlat : RespectsIso P :=
+  hP.respectsIso fun e ↦ FaithfullyFlat.of_bijective e.bijective
+
 /-- Suppose `P` descends along faithfully flat ring maps and can be checked on a standard open
 cover of the source. Then `P` descends along jointly surjective families of flat ring maps with
 open image. -/
@@ -70,6 +76,7 @@ lemma CodescendsAlong.of_forall_flat {S : Type u} [CommRing S] [Algebra R S]
     (H : ∀ i, P (algebraMap (T i) (T i ⊗[R] S))) :
     P (algebraMap R S) := by
   classical
+  have hPi := hP.respectsIso_of_faithfullyFlat
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover _ ho hT.ge
   let A : Type u := ∀ i : t, T i
   have : Module.FaithfullyFlat R A := by
@@ -97,19 +104,21 @@ lemma CodescendsAlong.of_forall_exists_flat {S : Type u} [CommRing S] [Algebra R
       P (algebraMap T (T ⊗[R] S))) :
     P (algebraMap R S) := by
   choose T _ _ hmem _ ho hT using H
-  exact hP.of_forall_flat hPi hPl T ho (Set.iUnion_eq_univ_iff.mpr fun p ↦ ⟨p, hmem p⟩) hT
+  exact hP.of_forall_flat hPl T ho (Set.iUnion_eq_univ_iff.mpr fun p ↦ ⟨p, hmem p⟩) hT
 
 /-- Variant of `RingHom.CodescendsAlong.of_forall_exists_flat` for morphisms of `R`-algebras. -/
 lemma CodescendsAlong.algHom_of_forall_exists_flat {A B : Type u} [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] (f : A →ₐ[R] B)
-    (H : ∀ p : PrimeSpectrum R, ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T),
+    (H : ∀ p ∈ Set.range (PrimeSpectrum.comap (algebraMap R A)),
+      ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T),
       p ∈ Set.range (PrimeSpectrum.comap (algebraMap R T)) ∧ Module.Flat R T ∧
       IsOpen (Set.range (PrimeSpectrum.comap (algebraMap R T))) ∧
       P (Algebra.TensorProduct.map (.id T T) f).toRingHom) :
     P f.toRingHom := by
+  have hPi := hP.respectsIso_of_faithfullyFlat
   algebraize [f.toRingHom]
-  refine hP.of_forall_exists_flat hPi hPl fun p ↦ ?_
-  obtain ⟨T, _, _, hp, _, ho, hT⟩ := H (PrimeSpectrum.comap (algebraMap R A) p)
+  refine hP.of_forall_exists_flat hPl fun p ↦ ?_
+  obtain ⟨T, _, _, hp, _, ho, hT⟩ := H _ ⟨p, rfl⟩
   have hrange := PrimeSpectrum.range_comap_algebraMap_tensorProduct R A T
   refine ⟨A ⊗[R] T, inferInstance, inferInstance, hrange ▸ hp, inferInstance,
     hrange ▸ ho.preimage (PrimeSpectrum.continuous_comap _), ?_⟩
