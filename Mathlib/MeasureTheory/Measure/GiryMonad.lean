@@ -23,7 +23,7 @@ monad to an honest monad of the functor `measure : MeasCat ⥤ MeasCat`.
 
 ## References
 
-* <https://ncatlab.org/nlab/show/Giry+monad>
+* {url}`https://ncatlab.org/nlab/show/Giry+monad`
 
 ## Tags
 
