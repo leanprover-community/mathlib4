@@ -9,15 +9,9 @@ public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.Support
 
-import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.DiracProba
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Empirical measures and the Krylov–Bogolyubov theorem

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.CategoryTheory.Abelian.Exact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pseudoelements in abelian categories
 

@@ -7,8 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Order.Bounds.OrderIso
 
 /-!
 # Fundamental sequences
