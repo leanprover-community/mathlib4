@@ -6,6 +6,9 @@ Authors: Simon Hudon, Mario Carneiro, Thomas Murrills
 module
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 /-!
 # Tests for `norm_num` extensions
