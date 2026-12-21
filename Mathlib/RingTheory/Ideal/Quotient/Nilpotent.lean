@@ -30,14 +30,14 @@ theorem Ideal.IsNilpotent.induction_on (hI : IsNilpotent I)
       P (J.map (Ideal.Quotient.mk I)) → P J) :
     P I := by
   obtain ⟨n, hI : I ^ n = ⊥⟩ := hI
-  induction n using Nat.strong_induction_on generalizing S with | _ n H
+  induction n using Nat.strong_induction_on generalizing S with | ind n H
   by_cases hI' : I = ⊥
   · subst hI'
     apply h₁
     rw [← Ideal.zero_eq_bot, zero_pow two_ne_zero]
   rcases n with - | n
   · rw [pow_zero, Ideal.one_eq_top] at hI
-    haveI := subsingleton_of_bot_eq_top hI.symm
+    have := subsingleton_of_bot_eq_top hI.symm
     exact (hI' (Subsingleton.elim _ _)).elim
   rcases n with - | n
   · rw [pow_one] at hI

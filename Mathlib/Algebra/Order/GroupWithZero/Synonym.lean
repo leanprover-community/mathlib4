@@ -16,14 +16,9 @@ Transfer algebraic instances from `α` to `αᵒᵈ` and `Lex α`.
 
 public section
 
-
-open Function
-
 variable {α : Type*}
 
-
-/-! ### Order dual -/
-
+/-! ## Order dual -/
 
 namespace OrderDual
 
@@ -54,8 +49,7 @@ instance [CommGroupWithZero α] : CommGroupWithZero αᵒᵈ := inferInstanceAs 
 
 end OrderDual
 
-/-! ### Lexicographic order -/
-
+/-! ## Lexicographic order -/
 
 namespace Lex
 

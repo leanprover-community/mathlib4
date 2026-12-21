@@ -6,9 +6,9 @@ Authors: Kim Morrison, Johan Commelin
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 /-!
 The functor of forming finitely supported functions on a type with values in a `[Ring R]`
@@ -16,14 +16,12 @@ is the left adjoint of
 the forgetful functor from `R`-modules to types.
 -/
 
-@[expose] public section
-
+@[expose] public noncomputable section
 
 assert_not_exists Cardinal
 
-noncomputable section
-
 open CategoryTheory
+open scoped MonoidAlgebra
 
 namespace ModuleCat
 
@@ -39,8 +37,16 @@ variable [Ring R]
 free `R`-module with generators `x : X`, implemented as the type `X →₀ R`.
 -/
 def free : Type u ⥤ ModuleCat R where
-  obj X := ModuleCat.of R (X →₀ R)
+  obj X := ↧(X →₀ R)
   map {_ _} f := ofHom <| Finsupp.lmapDomain _ _ (f : _ → _)
+
+/-- The free functor `Type u ⥤ ModuleCat R` sending a type `X` to the
+free `R`-module with generators `x : X`, implemented as the monoid algebra `R[X]`.
+-/
+@[simps]
+def monoidAlgebraFree : Type u ⥤ ModuleCat.{u} R where
+  obj X := ↧R[X]
+  map f := ofHom (MonoidAlgebra.mapDomainLinearMap R R f)
 
 variable {R}
 
@@ -82,8 +88,7 @@ def freeHomEquiv {X : Type u} {M : ModuleCat.{u} R} :
 
 variable (R)
 
-/-- The free-forgetful adjunction for R-modules.
--/
+/-- The free-forgetful adjunction for R-modules. -/
 def adj : free R ⊣ forget (ModuleCat.{u} R) :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun _ _ => freeHomEquiv
@@ -107,20 +112,20 @@ variable [CommRing R]
 
 namespace FreeMonoidal
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical isomorphism `𝟙_ (ModuleCat R) ≅ (free R).obj (𝟙_ (Type u))`.
 (This should not be used directly: it is part of the implementation of the
 monoidal structure on the functor `free R`.) -/
 def εIso : 𝟙_ (ModuleCat R) ≅ (free R).obj (𝟙_ (Type u)) where
   hom := ofHom <| Finsupp.lsingle PUnit.unit
-  inv := ofHom <| Finsupp.lapply PUnit.unit
+  inv := ofHom <| FunLike.evalLinearMap R (𝟙_ (Type u) →₀ R) PUnit.unit
   hom_inv_id := by
     ext
     simp [free]
   inv_hom_id := by
     ext ⟨⟩
     dsimp [freeMk]
-    erw [Finsupp.lapply_apply, Finsupp.lsingle_apply]
-    rw [Finsupp.single_eq_same]
+    erw [FunLike.evalLinearMap_apply, Finsupp.lsingle_apply, Finsupp.single_eq_same]
 
 @[simp]
 lemma εIso_hom_one : (εIso R).hom 1 = freeMk PUnit.unit := rfl
@@ -128,8 +133,7 @@ lemma εIso_hom_one : (εIso R).hom 1 = freeMk PUnit.unit := rfl
 @[simp]
 lemma εIso_inv_freeMk (x : PUnit) : (εIso R).inv (freeMk x) = 1 := by
   dsimp [εIso, freeMk]
-  erw [Finsupp.lapply_apply]
-  rw [Finsupp.single_eq_same]
+  erw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same]
 
 /-- The canonical isomorphism `(free R).obj X ⊗ (free R).obj Y ≅ (free R).obj (X ⊗ Y)`
 for two types `X` and `Y`.
@@ -233,6 +237,7 @@ open Finsupp
 -- Conceptually, it would be nice to construct this via "transport of enrichment",
 -- using the fact that `ModuleCat.Free R : Type ⥤ ModuleCat R` and `ModuleCat.forget` are both lax
 -- monoidal. This still seems difficult, so we just do it by hand.
+set_option backward.isDefEq.respectTransparency.types false in
 instance categoryFree : Category (Free R C) where
   Hom := fun X Y : C => (X ⟶ Y) →₀ R
   id := fun X : C => Finsupp.single (𝟙 X) 1
@@ -250,12 +255,12 @@ instance : Preadditive (Free R C) where
   homGroup _ _ := Finsupp.instAddCommGroup
   add_comp X Y Z f f' g := by
     dsimp +instances [CategoryTheory.categoryFree]
-    rw [Finsupp.sum_add_index'] <;> · simp [add_mul]
+    rw [Finsupp.sum_add_index'] <;> simp [add_mul]
   comp_add X Y Z f g g' := by
     dsimp +instances [CategoryTheory.categoryFree]
     rw [← Finsupp.sum_add]
     congr; ext r h
-    rw [Finsupp.sum_add_index'] <;> · simp [mul_add]
+    rw [Finsupp.sum_add_index'] <;> simp [mul_add]
 
 instance : Linear R (Free R C) where
   homModule _ _ := Finsupp.module _ R
@@ -330,6 +335,7 @@ def lift (F : C ⥤ D) : Free R C ⥤ D where
         rw [single_comp_single _ _ f' g' r s]
         simp [mul_comm r s, mul_smul]
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem lift_map_single (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) (r : R) :
     (lift R F).map (single f r) = r • F.map f := by simp
 
@@ -347,6 +353,7 @@ instance lift_linear (F : C ⥤ D) : (lift R F).Linear R where
     dsimp
     rw [Finsupp.sum_smul_index] <;> simp [Finsupp.smul_sum, mul_smul]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The embedding into the `R`-linear completion, followed by the lift,
 is isomorphic to the original functor.

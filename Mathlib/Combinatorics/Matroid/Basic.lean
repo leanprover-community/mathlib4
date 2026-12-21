@@ -6,10 +6,10 @@ Authors: Peter Nelson
 module
 
 public import Mathlib.Combinatorics.Matroid.Init
-public import Mathlib.Data.Finite.Prod
 public import Mathlib.Data.Set.Card
-public import Mathlib.Data.Set.Finite.Powerset
 public import Mathlib.Order.UpperLower.Closure
+
+import Mathlib.Data.Set.Finite.Powerset
 
 /-!
 # Matroids
@@ -48,10 +48,9 @@ Given `M : Matroid α` ...
 * `RankPos M` means that the bases of `M` are nonempty.
 * `Finitary M` means that a set is independent if and only if all its finite subsets are
     independent.
-
 * `aesop_mat` : a tactic designed to prove `X ⊆ M.E` for some set `X` and matroid `M`.
 
-## Implementation details
+## Implementation notes
 
 There are a few design decisions worth discussing.
 
@@ -69,7 +68,8 @@ There are a few design decisions worth discussing.
   and that all lack nice properties.
   Many different competing notions of infinite matroid were studied through the years;
   in fact, the problem of which definition is the best was only really solved in 2013,
-  when Bruhn et al. [2] showed that there is a unique 'reasonable' notion of an infinite matroid
+  when {cite "bruhnDiestelKriesellPendavinghWollan2013"}[Bruhn et al. 2013] showed that there is
+  a unique 'reasonable' notion of an infinite matroid
   (these objects had previously defined by Higgs under the name 'B-matroid').
   These are defined by adding one carefully chosen axiom to the standard set,
   and adapting existing axioms to not mention set cardinalities;
@@ -90,7 +90,8 @@ There are a few design decisions worth discussing.
   all bases of a finite matroid `M` are finite and have the same cardinality;
   this cardinality is an important invariant known as the 'rank' of `M`.
   For infinite matroids, bases are not in general equicardinal;
-  in fact the equicardinality of bases of infinite matroids is independent of ZFC [3].
+  in fact the equicardinality of bases of infinite matroids is independent of ZFC
+  ({cite "bowlerGeschke2015"}[Bowler–Geschke 2015]).
   What is still true is that either all bases are finite and equicardinal,
   or all bases are infinite. This means that the natural notion of 'size'
   for a set in matroid theory is given by the function `Set.encard`, which
@@ -144,7 +145,7 @@ There are a few design decisions worth discussing.
   Second, because we are typically interested in subsets of the ground set `M.E`,
   using `Set.compl` is inconvenient, since `Xᶜ ⊆ M.E` is typically false for `X ⊆ M.E`.
   On the other hand (especially when duals arise), it is common to complement
-  a set `X ⊆ M.E` *within* the ground set, giving `M.E \ X`.
+  a set `X ⊆ M.E` _within_ the ground set, giving `M.E \ X`.
   For this reason, we use the term `compl` in theorem names to refer to taking a set difference
   with respect to the ground set, rather than a complement within a type. The lemma
   `compl_isBase_dual` is one of the many examples of this.
@@ -155,11 +156,10 @@ There are a few design decisions worth discussing.
 
 ## References
 
-* [J. Oxley, Matroid Theory][oxley2011]
-* [H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
-  Adv. Math 239 (2013), 18-46][bruhnDiestelKriesellPendavinghWollan2013]
-* [N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
-  Proc. Amer. Math. Soc. 144 (2016), 459-471][bowlerGeschke2015]
+* {cite "oxley2011"}[J. Oxley, _Matroid Theory_]
+* {cite "bruhnDiestelKriesellPendavinghWollan2013"}[H. Bruhn, R. Diestel, M. Kriesell, R.
+  Pendavingh, P. Wollan, _Axioms for infinite matroids_]
+* {cite "bowlerGeschke2015"}[N. Bowler, S. Geschke, _Self-dual uniform matroids on infinite sets_]
 -/
 
 @[expose] public section
@@ -168,7 +168,7 @@ assert_not_exists Field
 
 open Set
 
-/-- A predicate `P` on sets satisfies the **exchange property** if,
+/-- A predicate `P` on sets satisfies the *exchange property* if,
 for all `X` and `Y` satisfying `P` and all `a ∈ X \ Y`, there exists `b ∈ Y \ X` so that
 swapping `a` for `b` in `X` maintains `P`. -/
 def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=
@@ -179,7 +179,8 @@ def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=
 def Matroid.ExistsMaximalSubsetProperty {α : Type*} (P : Set α → Prop) (X : Set α) : Prop :=
   ∀ I, P I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun K ↦ P K ∧ K ⊆ X) J
 
-/-- A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
+/--
+A `Matroid α` is a ground set `E` of type `Set α`, and a nonempty collection of its subsets
 satisfying the exchange property and the maximal subset property. Each such set is called a
 `Base` of `M`. An `Indep`endent set is just a set contained in a base, but we include this
 predicate as a structure field for better definitional properties.
@@ -323,6 +324,8 @@ end exchange
 
 section aesop
 
+-- This is necessary as `aesop` uses private lemmas for its proof terms: without this option,
+-- the aesop proofs will not work, and any `aesop` auto-params will not fire.
 set_option backward.privateInPublic true
 
 /-- The `aesop_mat` tactic attempts to prove a set is contained in the ground set of a matroid.
@@ -450,7 +453,7 @@ theorem empty_not_isBase [h : RankPos M] : ¬M.IsBase ∅ :=
   h.empty_not_isBase
 
 theorem IsBase.nonempty [RankPos M] (hB : M.IsBase B) : B.Nonempty := by
-  rw [nonempty_iff_ne_empty]; rintro rfl; exact M.empty_not_isBase hB
+  by_contra! rfl; exact M.empty_not_isBase hB
 
 theorem IsBase.rankPos_of_nonempty (hB : M.IsBase B) (h : B.Nonempty) : M.RankPos := by
   rw [rankPos_iff]
@@ -531,15 +534,22 @@ variable {B B' I J D X : Set α} {e f : α}
 theorem indep_iff : M.Indep I ↔ ∃ B, M.IsBase B ∧ I ⊆ B :=
   M.indep_iff' (I := I)
 
-theorem setOf_indep_eq (M : Matroid α) : {I | M.Indep I} = lowerClosure ({B | M.IsBase B}) := by
-  simp_rw [indep_iff, lowerClosure, LowerSet.coe_mk, mem_setOf, le_eq_subset]
+set_option backward.isDefEq.respectTransparency false in
+theorem setOfPred_indep_eq (M : Matroid α) : {I | M.Indep I} = lowerClosure ({B | M.IsBase B}) := by
+  simp_rw [indep_iff, lowerClosure, LowerSet.coe_mk, mem_ofPred]
+
+@[deprecated (since := "2026-07-09")]
+alias setOf_indep_eq := setOfPred_indep_eq
 
 theorem Indep.exists_isBase_superset (hI : M.Indep I) : ∃ B, M.IsBase B ∧ I ⊆ B :=
   indep_iff.1 hI
 
 theorem dep_iff : M.Dep D ↔ ¬M.Indep D ∧ D ⊆ M.E := Iff.rfl
 
-theorem setOf_dep_eq (M : Matroid α) : {D | M.Dep D} = {I | M.Indep I}ᶜ ∩ Iic M.E := rfl
+theorem setOfPred_dep_eq (M : Matroid α) : {D | M.Dep D} = {I | M.Indep I}ᶜ ∩ Iic M.E := rfl
+
+@[deprecated (since := "2026-07-09")]
+alias setOf_dep_eq := setOfPred_dep_eq
 
 @[aesop unsafe 30% (rule_sets := [Matroid])]
 theorem Indep.subset_ground (hI : M.Indep I) : I ⊆ M.E := by
@@ -590,7 +600,7 @@ theorem IsBase.indep (hB : M.IsBase B) : M.Indep B :=
   Exists.elim M.exists_isBase (fun _ hB ↦ hB.indep.subset (empty_subset _))
 
 theorem Dep.nonempty (hD : M.Dep D) : D.Nonempty := by
-  rw [nonempty_iff_ne_empty]; rintro rfl; exact hD.not_indep M.empty_indep
+  by_contra! rfl; exact hD.not_indep M.empty_indep
 
 theorem Indep.finite [RankFinite M] (hI : M.Indep I) : I.Finite :=
   let ⟨_, hB, hIB⟩ := hI.exists_isBase_superset
@@ -661,7 +671,7 @@ theorem IsBase.exchange_isBase_of_indep (hB : M.IsBase B) (hf : f ∉ B)
   rw [h, encard_singleton, encard_eq_one] at hcard
   obtain ⟨x, hx⟩ := hcard
   obtain (rfl : f = x) := hx.subset ⟨hfB, hf⟩
-  simp_rw [← h, ← singleton_union, ← hx, _root_.sdiff_sdiff_right_self, inf_eq_inter, inter_comm B,
+  simp_rw [← h, ← singleton_union, ← hx, _root_.sdiff_sdiff_right_self, inter_comm B,
     sdiff_union_inter]
   exact hB'
 
@@ -843,13 +853,12 @@ theorem IsBasis'.isBasis (hI : M.IsBasis' I X) (hX : X ⊆ M.E := by aesop_mat) 
 theorem IsBasis'.subset (hI : M.IsBasis' I X) : I ⊆ X :=
   hI.1.2
 
-
 @[aesop unsafe 15% (rule_sets := [Matroid])]
 theorem IsBasis.subset_ground (hI : M.IsBasis I X) : X ⊆ M.E :=
   hI.2
 
 theorem IsBasis.isBasis_inter_ground (hI : M.IsBasis I X) : M.IsBasis I (X ∩ M.E) := by
-  convert! hI
+  convert hI
   rw [inter_eq_self_of_subset_left hI.subset_ground]
 
 @[aesop unsafe 15% (rule_sets := [Matroid])]
@@ -1025,7 +1034,7 @@ theorem IsBasis.iUnion_isBasis_iUnion {ι : Type _} (X I : ι → Set α)
 
 theorem IsBasis.isBasis_iUnion {ι : Type _} [Nonempty ι] (X : ι → Set α)
     (hI : ∀ i, M.IsBasis I (X i)) : M.IsBasis I (⋃ i, X i) := by
-  convert! IsBasis.iUnion_isBasis_iUnion X (fun _ ↦ I) (fun i ↦ hI i) _ <;> rw [iUnion_const]
+  convert IsBasis.iUnion_isBasis_iUnion X (fun _ ↦ I) (fun i ↦ hI i) _ <;> rw [iUnion_const]
   exact (hI (Classical.arbitrary ι)).indep
 
 theorem IsBasis.isBasis_sUnion {Xs : Set (Set α)} (hne : Xs.Nonempty)
@@ -1034,27 +1043,30 @@ theorem IsBasis.isBasis_sUnion {Xs : Set (Set α)} (hne : Xs.Nonempty)
   have := Iff.mpr nonempty_coe_sort hne
   exact IsBasis.isBasis_iUnion _ fun X ↦ h X X.prop
 
-theorem Indep.isBasis_setOf_insert_isBasis (hI : M.Indep I) :
+theorem Indep.isBasis_setOfPred_insert_isBasis (hI : M.Indep I) :
     M.IsBasis I {x | M.IsBasis I (insert x I)} := by
   refine hI.isBasis_of_forall_insert (fun e he ↦ (?_ : M.IsBasis _ _))
     (fun e he ↦ ⟨fun hu ↦ he.2 ?_, he.1.subset_ground⟩)
   · rw [insert_eq_of_mem he]; exact hI.isBasis_self
   simpa using (hu.eq_of_isBasis he.1).symm
 
+@[deprecated (since := "2026-07-09")]
+alias Indep.isBasis_setOf_insert_isBasis := Indep.isBasis_setOfPred_insert_isBasis
+
 theorem IsBasis.union_isBasis_union (hIX : M.IsBasis I X) (hJY : M.IsBasis J Y)
     (h : M.Indep (I ∪ J)) : M.IsBasis (I ∪ J) (X ∪ Y) := by
   rw [union_eq_iUnion, union_eq_iUnion]
   refine IsBasis.iUnion_isBasis_iUnion _ _ ?_ ?_
-  · simp only [Bool.forall_bool, cond_false, cond_true]; exact ⟨hJY, hIX⟩
+  · simp only [Bool.forall_bool, Bool.cond_false, Bool.cond_true]; exact ⟨hJY, hIX⟩
   rwa [← union_eq_iUnion]
 
 theorem IsBasis.isBasis_union (hIX : M.IsBasis I X) (hIY : M.IsBasis I Y) :
     M.IsBasis I (X ∪ Y) := by
-  convert! hIX.union_isBasis_union hIY _ <;> rw [union_self]; exact hIX.indep
+  convert hIX.union_isBasis_union hIY _ <;> rw [union_self]; exact hIX.indep
 
 theorem IsBasis.isBasis_union_of_subset (hI : M.IsBasis I X) (hJ : M.Indep J) (hIJ : I ⊆ J) :
     M.IsBasis J (J ∪ X) := by
-  convert! hJ.isBasis_self.union_isBasis_union hI _ <;>
+  convert hJ.isBasis_self.union_isBasis_union hI _ <;>
   rw [union_eq_self_of_subset_right hIJ]
   assumption
 
@@ -1102,7 +1114,8 @@ end IsBasis
 section Finite
 
 /-- For finite `E`, finitely many matroids have ground set contained in `E`. -/
-theorem finite_setOf_matroid {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E ⊆ E}.Finite := by
+theorem finite_setOfPred_matroid {E : Set α} (hE : E.Finite) :
+    {M : Matroid α | M.E ⊆ E}.Finite := by
   set f : Matroid α → Set α × (Set (Set α)) := fun M ↦ ⟨M.E, {B | M.IsBase B}⟩
   have hf : f.Injective := by
     refine fun M M' hMM' ↦ ?_
@@ -1111,12 +1124,18 @@ theorem finite_setOf_matroid {E : Set α} (hE : E.Finite) : {M : Matroid α | M.
   rw [← Set.finite_image_iff hf.injOn]
   refine (hE.finite_subsets.prod hE.finite_subsets.finite_subsets).subset ?_
   rintro _ ⟨M, hE : M.E ⊆ E, rfl⟩
-  simp only [Set.mem_prod, Set.mem_setOf_eq]
+  simp only [Set.mem_prod, Set.mem_ofPred_eq]
   exact ⟨hE, fun B hB ↦ hB.subset_ground.trans hE⟩
 
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_matroid := finite_setOfPred_matroid
+
 /-- For finite `E`, finitely many matroids have ground set `E`. -/
-theorem finite_setOf_matroid' {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E = E}.Finite :=
-  (finite_setOf_matroid hE).subset (fun M ↦ by rintro rfl; exact subset_refl M.E)
+theorem finite_setOfPred_matroid' {E : Set α} (hE : E.Finite) : {M : Matroid α | M.E = E}.Finite :=
+  (finite_setOfPred_matroid hE).subset (fun M ↦ by rintro rfl; exact subset_refl M.E)
+
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_matroid' := finite_setOfPred_matroid'
 
 end Finite
 

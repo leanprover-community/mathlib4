@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 In this file, we introduce a definition `Functor.PushoutObjObj.flipTensor`
 which switches the two morphisms involved in pushout-tensor-products
 in a braided category.
-
 -/
 
 @[expose] public section
@@ -35,10 +34,5 @@ obtain a similar structure for `f₂` and `f₁`. -/
 @[simps!]
 def flipTensor : (curriedTensor C).PushoutObjObj f₂ f₁ :=
   sq.flip.ofNatIso (BraidedCategory.curriedBraidingNatIso _).symm
-
-set_option backward.defeqAttrib.useBackward true in
-@[simp]
-lemma flipTensor_ι : dsimp% sq.flipTensor.ι = sq.ι ≫ (β_ _ _).inv := by
-  simp [flipTensor]
 
 end CategoryTheory.Functor.PushoutObjObj
