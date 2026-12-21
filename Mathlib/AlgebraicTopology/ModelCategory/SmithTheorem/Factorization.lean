@@ -27,15 +27,17 @@ factors through a morphism in `J`. Then, any morphism `f : X ⟶ Y` satisfying `
 can be factored as a composition `a ≫ b = f` with `a` in `J.rlp.llp` and `b` in `I.rlp`
 (see `HomotopicalAlgebra.SmithTheorem.exists_factorization`).
 In this file, all the definitions are private apart from the main lemma
-`exists_factorization`, and the more precise version `exists_factorization'`
-in which `a` is a relative `J`-cell complex. (In Smith's theorem, there will be no
+`exists_factorization`, the more precise version `exists_factorization'`
+in which `a` is a relative `J`-cell complex, and the important lemma `llp_rlp`
+which says that `J.rlp.llp = I.rlp.llp ⊓ W` when `W` is stable under retracts and `J`
+admits the small object argument. (In Smith's theorem, there will be no
 given class `J`: its existence under suitable assumptions (which involve the solution
 set condition) will be given by the results in the file
 `Mathlib/AlgebraicTopology/ModelCategory/SmithTheorem/Small.lean`.)
 
 The proof proceeds as follows. The given morphism `f : X ⟶ Y` can be thought
 as an object in the category `Over Y`. We do a construction by transfinite induction
-in this category  that is similar to the construction in the small object argument
+in this category that is similar to the construction in the small object argument
 in the file `Mathlib/CategoryTheory/SmallObject/IsCardinalForSmallObjectArgument.lean`.
 Given an object `g : Over Y`, we introduce a type `Index I W g` which is empty
 if `g.hom` does not belong to `W` and otherwise consists in the data of
