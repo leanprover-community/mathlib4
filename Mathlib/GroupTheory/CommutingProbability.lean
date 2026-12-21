@@ -136,6 +136,15 @@ theorem commProb_eq_sum_card_centralizer [Fintype G] :
   exact (subtypeProdEquivSigmaSubtype Commute).trans <| sigmaCongrRight fun _ ↦
     (subtypeEquivRight fun _ ↦ Commute.symm_iff.trans mem_centralizer_singleton_iff.symm)
 
+theorem commProb_eq_sum_inv_index_centralizer [Fintype G] :
+    commProb G = (∑ g : G, ((centralizer {g}).index : ℚ)⁻¹) / Nat.card G := by
+  rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, sq, ← div_div]
+  congr 1
+  rw [div_eq_mul_inv, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun g _ ↦ ?_
+  rw [← div_eq_mul_inv, ← (centralizer {g}).card_mul_index, Nat.cast_mul,
+    div_mul_cancel_left₀ (Nat.cast_ne_zero.mpr Nat.card_pos.ne')]
+
 theorem MonoidHom.commProb_le_commProb_of_surjective {G' : Type*} [Group G']
     (f : G →* G') (hf : Function.Surjective f) : commProb G ≤ commProb G' := by
   by_cases h : Finite G
@@ -206,29 +215,26 @@ theorem commProb_le_index_center :
     commProb G ≤ 1 / (center G).index + (1 - 1 / (center G).index) / (Nat.card G).minFac := by
   classical
   have := Fintype.ofFinite G
-  set n := Nat.card G
-  set p := n.minFac
-  have hn : (0 : ℚ) < n := mod_cast Nat.card_pos
-  have hp : (0 : ℚ) < p := mod_cast n.minFac_pos
+  set p := (Nat.card G).minFac
   -- Central elements have centralizer `G`; the others have centralizer of index at least `p`.
-  have hC (g : G) :
-      (Nat.card (centralizer {g}) : ℚ) ≤ n / p + if g ∈ center G then (n - n / p : ℚ) else 0 := by
+  have hC (g : G) : ((centralizer {g}).index : ℚ)⁻¹ ≤
+      (p : ℚ)⁻¹ + if g ∈ center G then 1 - (p : ℚ)⁻¹ else 0 := by
     split_ifs with hg
-    · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
-      simp [n]
-    · have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
+    · simp [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg)]
+    · rw [add_zero]
+      gcongr
+      · exact_mod_cast (Nat.card G).minFac_pos
+      exact Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
         hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g))) (index_dvd_card _)
-      rw [add_zero, le_div_iff₀ hp]
-      exact_mod_cast (Nat.mul_le_mul_left _ hi).trans_eq (card_mul_index _)
-  have hZ : (Nat.card (center G) : ℚ) = n / (center G).index := by
-    rw [eq_div_iff (Nat.cast_ne_zero.mpr (center G).index_ne_zero)]
-    exact_mod_cast (center G).card_mul_index
-  rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, div_le_iff₀ (by positivity)]
+  have hZ : (Nat.card (center G) : ℚ) / Nat.card G = 1 / (center G).index := by
+    rw [← (center G).card_mul_index, Nat.cast_mul, div_mul_cancel_left₀ (by simp), one_div]
+  rw [commProb_eq_sum_inv_index_centralizer, div_le_iff₀ (Nat.cast_pos.mpr Nat.card_pos)]
   refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
   simp only [Finset.sum_add_distrib, Finset.sum_ite, Finset.sum_const, nsmul_eq_mul,
-    Finset.card_univ, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
-  rw [hZ]
-  field_simp; ring
+    Finset.card_univ, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card, mul_zero, add_zero]
+  rw [← hZ]
+  field_simp
+  ring
 
 theorem commProb_le_index_center' :
     commProb G ≤ (1 + 1 / (center G).index) / 2 := by
