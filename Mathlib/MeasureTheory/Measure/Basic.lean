@@ -32,7 +32,7 @@ extension of the restricted measure.
 
 ## Implementation notes
 
-Given `μ : Measure α`, `μ s` is the value of the *outer measure* applied to `s`.
+Given `μ : Measure α`, `μ s` is the value of the _outer measure_ applied to `s`.
 This conveniently allows us to apply the measure to sets without proving that they are measurable.
 We get countable subadditivity for all sets, but only countable additivity for measurable sets.
 
@@ -60,8 +60,8 @@ The measure is denoted `volume`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measure_(mathematics)>
-* <https://en.wikipedia.org/wiki/Almost_everywhere>
+* {url}`https://en.wikipedia.org/wiki/Measure_(mathematics)`
+* {url}`https://en.wikipedia.org/wiki/Almost_everywhere`
 
 ## Tags
 

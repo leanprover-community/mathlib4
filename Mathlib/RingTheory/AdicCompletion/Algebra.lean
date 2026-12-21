@@ -17,9 +17,9 @@ completion of any module is a module over the adic completion of the ring.
 
 ## Main definitions
 
-- `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
+* `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
 
-- `AdicCompletion.liftRingHom`: given a compatible family of ring maps
+* `AdicCompletion.liftRingHom`: given a compatible family of ring maps
   `R →+* S ⧸ I ^ n`, the lift ring map `R →+* AdicCompletion I S`.
 
 ## Implementation notes

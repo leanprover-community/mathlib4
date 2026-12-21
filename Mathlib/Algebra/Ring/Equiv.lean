@@ -10,7 +10,6 @@ public import Mathlib.Algebra.GroupWithZero.Equiv
 public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Logic.Equiv.Set
-public import Mathlib.Util.Delaborators
 
 import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Tactic.DSimpPercent
@@ -318,7 +317,7 @@ end symm
 
 section simps
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : R ≃+* S) : S → R :=
   e.symm
 

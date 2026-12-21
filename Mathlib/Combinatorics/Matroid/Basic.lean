@@ -68,7 +68,8 @@ There are a few design decisions worth discussing.
   and that all lack nice properties.
   Many different competing notions of infinite matroid were studied through the years;
   in fact, the problem of which definition is the best was only really solved in 2013,
-  when Bruhn et al. [2] showed that there is a unique 'reasonable' notion of an infinite matroid
+  when {cite "bruhnDiestelKriesellPendavinghWollan2013"}[Bruhn et al. 2013] showed that there is
+  a unique 'reasonable' notion of an infinite matroid
   (these objects had previously defined by Higgs under the name 'B-matroid').
   These are defined by adding one carefully chosen axiom to the standard set,
   and adapting existing axioms to not mention set cardinalities;
@@ -89,7 +90,8 @@ There are a few design decisions worth discussing.
   all bases of a finite matroid `M` are finite and have the same cardinality;
   this cardinality is an important invariant known as the 'rank' of `M`.
   For infinite matroids, bases are not in general equicardinal;
-  in fact the equicardinality of bases of infinite matroids is independent of ZFC [3].
+  in fact the equicardinality of bases of infinite matroids is independent of ZFC
+  ({cite "bowlerGeschke2015"}[Bowler–Geschke 2015]).
   What is still true is that either all bases are finite and equicardinal,
   or all bases are infinite. This means that the natural notion of 'size'
   for a set in matroid theory is given by the function `Set.encard`, which
@@ -143,7 +145,7 @@ There are a few design decisions worth discussing.
   Second, because we are typically interested in subsets of the ground set `M.E`,
   using `Set.compl` is inconvenient, since `Xᶜ ⊆ M.E` is typically false for `X ⊆ M.E`.
   On the other hand (especially when duals arise), it is common to complement
-  a set `X ⊆ M.E` *within* the ground set, giving `M.E \ X`.
+  a set `X ⊆ M.E` _within_ the ground set, giving `M.E \ X`.
   For this reason, we use the term `compl` in theorem names to refer to taking a set difference
   with respect to the ground set, rather than a complement within a type. The lemma
   `compl_isBase_dual` is one of the many examples of this.
@@ -154,11 +156,10 @@ There are a few design decisions worth discussing.
 
 ## References
 
-* [J. Oxley, Matroid Theory][oxley2011]
-* [H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
-  Adv. Math 239 (2013), 18-46][bruhnDiestelKriesellPendavinghWollan2013]
-* [N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
-  Proc. Amer. Math. Soc. 144 (2016), 459-471][bowlerGeschke2015]
+* {cite "oxley2011"}[J. Oxley, _Matroid Theory_]
+* {cite "bruhnDiestelKriesellPendavinghWollan2013"}[H. Bruhn, R. Diestel, M. Kriesell, R.
+  Pendavingh, P. Wollan, _Axioms for infinite matroids_]
+* {cite "bowlerGeschke2015"}[N. Bowler, S. Geschke, _Self-dual uniform matroids on infinite sets_]
 -/
 
 @[expose] public section
@@ -167,7 +168,7 @@ assert_not_exists Field
 
 open Set
 
-/-- A predicate `P` on sets satisfies the **exchange property** if,
+/-- A predicate `P` on sets satisfies the *exchange property* if,
 for all `X` and `Y` satisfying `P` and all `a ∈ X \ Y`, there exists `b ∈ Y \ X` so that
 swapping `a` for `b` in `X` maintains `P`. -/
 def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=

@@ -21,7 +21,7 @@ This file proves results about bipartite simple graphs, including several double
   that `v ∈ s` and `w ∈ t`, or `v ∈ t` and `w ∈ s`.
 
   Note that in this implementation, if `G.IsBipartiteWith s t`, `s ∪ t` need not cover the vertices
-  of `G`, instead `s ∪ t` is only required to cover the *support* of `G`, that is, the vertices
+  of `G`, instead `s ∪ t` is only required to cover the _support_ of `G`, that is, the vertices
   that form edges in `G`. This definition is equivalent to the expected definition. If `s` and `t`
   do not cover all the vertices, one recovers a covering of all the vertices by unioning the
   missing vertices `(s ∪ t)ᶜ` to either `s` or `t`.

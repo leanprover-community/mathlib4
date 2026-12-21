@@ -29,7 +29,7 @@ the colors.
   colorings have a coercion to `V → α`.
 
 * `G.Colorable n` is the proposition that `G` is `n`-colorable, which
-  is whether there exists a coloring with at most *n* colors.
+  is whether there exists a coloring with at most _n_ colors.
 * `G.chromaticNumber` is the minimal `n` such that `G` is `n`-colorable,
   or `⊤` if it cannot be colored with finitely many colors.
   (Cardinal-valued chromatic numbers are more niche, so we stick to `ℕ∞`.)
@@ -41,8 +41,8 @@ the colors.
 ## TODO
 
   * Gather material from:
-    * https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean
-    * https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean
+    * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
+    * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
 
   * Trees
 

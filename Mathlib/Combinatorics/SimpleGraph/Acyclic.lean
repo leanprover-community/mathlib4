@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Hasse
 /-!
 # Acyclic graphs and trees
 
-This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
+This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 ## Main definitions
 
@@ -32,7 +32,8 @@ This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
 
 The structure of the proofs for `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree`, including
 supporting lemmas about `SimpleGraph.IsBridge`, generally follows the high-level description
-for these theorems for multigraphs from [Chou1994].
+for these theorems for multigraphs from {cite "Chou1994"}[C.-T. Chou,
+_A formal theory of undirected graphs in higher-order logic_].
 
 ## Tags
 
