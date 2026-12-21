@@ -946,9 +946,8 @@ theorem integral_comp_mul_right (hc : c ≠ 0) :
   simp_rw [integral_smul_measure, intervalIntegral, A.setIntegral_map,
     ENNReal.toReal_ofReal (abs_nonneg c)]
   rcases hc.lt_or_gt with h | h
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_neg,
-      Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
-  · simp [h, mul_div_cancel_right₀, hc, abs_of_pos]
+  · simp [h, hc, abs_of_neg, Measure.restrict_congr_set (α := ℝ) (μ := volume) Ico_ae_eq_Ioc]
+  · simp [h, hc, abs_of_pos]
 
 @[simp]
 theorem smul_integral_comp_mul_right (c) :

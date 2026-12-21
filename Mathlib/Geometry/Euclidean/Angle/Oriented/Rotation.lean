@@ -44,11 +44,10 @@ def rotationAux (θ : Real.Angle) : V →ₗᵢ[ℝ] V :=
       Real.Angle.sin θ • (LinearIsometryEquiv.toLinearEquiv J).toLinearMap)
     (by
       intro x y
-      simp only [RCLike.conj_to_real, id, LinearMap.smul_apply, LinearMap.add_apply,
-        LinearMap.id_coe, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
-        Orientation.areaForm_rightAngleRotation_left, Orientation.inner_rightAngleRotation_left,
-        Orientation.inner_rightAngleRotation_right, inner_add_left, inner_smul_left,
-        inner_add_right, inner_smul_right]
+      simp only [add_apply, smul_apply, LinearMap.id_coe, id, LinearEquiv.coe_toLinearMap,
+        LinearIsometryEquiv.coe_toLinearEquiv, inner_add_right, inner_smul_right, inner_add_left,
+        inner_smul_left, conj_trivial, inner_rightAngleRotation_left,
+        inner_rightAngleRotation_right, mul_neg, LinearIsometryEquiv.inner_map_map]
       linear_combination ⟪x, y⟫ * θ.cos_sq_add_sin_sq)
 
 @[simp]
@@ -67,7 +66,7 @@ def rotation (θ : Real.Angle) : V ≃ₗᵢ[ℝ] V :=
       · simp only [o.rightAngleRotation_rightAngleRotation, o.rotationAux_apply,
           Function.comp_apply, id, LinearEquiv.coe_toLinearMap, LinearIsometry.coe_toLinearMap,
           LinearIsometryEquiv.coe_toLinearEquiv, map_smul, map_sub, LinearMap.coe_comp,
-          LinearMap.id_coe, LinearMap.smul_apply, LinearMap.sub_apply]
+          LinearMap.id_coe, smul_apply, sub_apply]
         module
       · simp)
     (by
@@ -76,7 +75,7 @@ def rotation (θ : Real.Angle) : V ≃ₗᵢ[ℝ] V :=
       · simp only [o.rightAngleRotation_rightAngleRotation, o.rotationAux_apply,
           Function.comp_apply, id, LinearEquiv.coe_toLinearMap, LinearIsometry.coe_toLinearMap,
           LinearIsometryEquiv.coe_toLinearEquiv, map_add, map_smul, LinearMap.coe_comp,
-          LinearMap.id_coe, LinearMap.smul_apply, LinearMap.sub_apply]
+          LinearMap.id_coe, smul_apply, sub_apply]
         module
       · simp)
 
@@ -156,9 +155,9 @@ theorem rotation_trans (θ₁ θ₂ : Real.Angle) :
 @[simp]
 theorem kahler_rotation_left (x y : V) (θ : Real.Angle) :
     o.kahler (o.rotation θ x) y = conj (θ.toCircle : ℂ) * o.kahler x y := by
-  simp only [o.rotation_apply, map_add, map_mul, map_smulₛₗ, RingHom.id_apply,
-    LinearMap.add_apply, LinearMap.smul_apply, real_smul, kahler_rightAngleRotation_left,
-    Real.Angle.coe_toCircle, Complex.conj_ofReal, conj_I]
+  simp only [o.rotation_apply, map_add, map_mul, map_smulₛₗ, RingHom.id_apply, add_apply,
+    smul_apply, real_smul, kahler_rightAngleRotation_left, Real.Angle.coe_toCircle,
+    Complex.conj_ofReal, conj_I]
   ring
 
 /-- Negating a rotation is equivalent to rotation by π plus the angle. -/
