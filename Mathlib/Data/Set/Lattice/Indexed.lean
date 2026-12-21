@@ -537,7 +537,7 @@ theorem iUnion_nonempty_index (s : Set α) (t : s.Nonempty → Set β) :
 end
 
 @[simp]
-theorem iInter_iInter_eq_left {b : ι} {s : ∀ x : ι, x = b → Set α} :
+theorem iInter_iInter_eq_left {i : ι} {s : ∀ j = i, Set α} :
     ⋂ (x) (h : x = b), s x h = s b rfl :=
   iInf_iInf_eq_left
 
