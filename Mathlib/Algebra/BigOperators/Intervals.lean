@@ -265,8 +265,7 @@ lemma Fin.prod_Icc_div [CommGroup M] {n : ℕ} {a b : Fin n} (hab : a ≤ b)
   · simp
     grind
   · grind
-  · simp only [Order.lt_add_one_iff, is_le', ↓reduceDIte]
-    rfl
+  · simp [Fin.castSucc_mk n a a.isLt]
 
 /-- Telescopic product over `Fin`. -/
 @[to_additive /-- Telescopic sum over `Fin`. -/]
