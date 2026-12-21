@@ -64,6 +64,7 @@ lemma IsSymmetric.re_trace_eq_sum_eigenvalues {T : E →ₗ[𝕜] E} (hT : T.IsS
   exact RCLike.ofReal_re_ax _
 
 open InnerProductSpace in
+@[simp]
 lemma _root_.InnerProductSpace.trace_rankOne (x y : E) :
     (rankOne 𝕜 x y).trace 𝕜 E = inner 𝕜 y x := by
   rw [rankOne_def', ContinuousLinearMap.toLinearMap_comp, trace_comp_comm',
@@ -154,8 +155,13 @@ theorem trace_zero : trace (0 : E →L[ℂ] E) = 0 := by
 theorem trace_smul (c : ℂ) : (c • A).trace = c * A.trace := by
   simp [trace_def, traceOfBasis_def, ← tsum_mul_left, inner_smul_right]
 
+@[simp]
 theorem trace_adjoint : A.adjoint.trace = conj A.trace := by
   simp [trace_def, traceOfBasis_def, Complex.conj_tsum, ContinuousLinearMap.adjoint_inner_right]
+
+@[simp]
+theorem trace_neg : (-A).trace = -A.trace := by
+  simp [trace_def, traceOfBasis_def, tsum_neg]
 
 section FiniteDimensional
 
