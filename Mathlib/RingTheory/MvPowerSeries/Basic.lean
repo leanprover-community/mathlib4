@@ -503,14 +503,14 @@ end Semiring
 
 section MapAddMonoidHom
 
-variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T] (f : R →+ S) (g : S →+ T)
+variable {S T : Type*} [AddMonoid R] [AddMonoid S] [AddMonoid T] (f : R →+ S) (g : S →+ T)
 
 /-- The additive map between multivariate formal power series obtained by applying an additive
 map `f : R →+ S` to each coefficient. -/
 def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
-  toFun φ n := f <| coeff n φ
-  map_zero' := ext fun _n => f.map_zero
-  map_add' _ _ := ext fun _ => map_add f _ _
+  toFun φ n := f (φ n)
+  map_zero' := funext fun _ => f.map_zero
+  map_add' _ _ := funext fun _ => f.map_add _ _
 
 @[simp]
 theorem mapAddMonoidHom_id : mapAddMonoidHom (σ := σ) (AddMonoidHom.id R) = AddMonoidHom.id _ :=
@@ -519,6 +519,13 @@ theorem mapAddMonoidHom_id : mapAddMonoidHom (σ := σ) (AddMonoidHom.id R) = Ad
 theorem mapAddMonoidHom_comp :
     mapAddMonoidHom (σ := σ) (g.comp f) = (mapAddMonoidHom g).comp (mapAddMonoidHom f) :=
   rfl
+
+@[simp]
+theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
+    mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
+  rfl
+
+variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
 
 @[simp]
 theorem coeff_mapAddMonoidHom (n : σ →₀ ℕ) (φ : MvPowerSeries σ R) :
@@ -541,11 +548,6 @@ theorem mapAddMonoidHom_monomial (n : σ →₀ ℕ) (a : R) :
 theorem mapAddMonoidHom_C (a : R) : mapAddMonoidHom (σ := σ) f (C a) = C (f a) :=
   mapAddMonoidHom_monomial _ _ _
 
-@[simp]
-theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
-    mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
-  rfl
-
 end MapAddMonoidHom
 
 section LMap
@@ -558,9 +560,10 @@ variable {R₁ R₂ R₃ M N P : Type*} [Semiring R₁] [Semiring R₂] [Semirin
 /-- The semilinear map between multivariate formal power series obtained by applying a semilinear
 map `f : M →ₛₗ[τ] N` to each coefficient. -/
 def lmap : MvPowerSeries σ M →ₛₗ[τ₁₂] MvPowerSeries σ N where
-  toFun φ n := f (φ n)
-  map_add' _ _ := funext fun _ => map_add f _ _
-  map_smul' r φ := funext fun n => f.map_smulₛₗ r (φ n)
+  __ := mapAddMonoidHom f
+  map_smul' r φ := by
+    funext n
+    exact f.map_smulₛₗ r (φ n)
 
 theorem lmap_apply (φ : MvPowerSeries σ M) (n : σ →₀ ℕ) : lmap f φ n = f (φ n) :=
   rfl
@@ -606,28 +609,27 @@ section Map
 variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T]
 variable (f : R →+* S) (g : S →+* T)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The map between multivariate formal power series induced by a map on the coefficients. -/
 def map : MvPowerSeries σ R →+* MvPowerSeries σ S where
-  toFun φ n := f <| coeff n φ
-  map_zero' := ext fun _n => f.map_zero
-  map_one' :=
-    ext fun n =>
-      show f (coeff n 1) = coeff n 1 by
-        classical
-        rw [coeff_one, coeff_one]
-        split_ifs with h
-        · simp only [map_one]
-        · simp only [map_zero]
-  map_add' φ ψ :=
-    ext fun n => show f (coeff n (φ + ψ)) = f (coeff n φ) + f (coeff n ψ) by simp
-  map_mul' φ ψ :=
-    ext fun n =>
-      show f _ = _ by
-        classical
-        rw [coeff_mul, map_sum, coeff_mul]
-        apply Finset.sum_congr rfl
-        rintro ⟨i, j⟩ _; rw [f.map_mul]; rfl
+  __ := mapAddMonoidHom f
+  map_one' := by
+    funext n
+    have : f (coeff n 1) = coeff n 1 := by
+      classical
+      rw [coeff_one, coeff_one]
+      split_ifs with h
+      · simp only [map_one]
+      · simp only [map_zero]
+    exact this
+  map_mul' φ ψ := by
+    funext n
+    have : f (coeff n (φ * ψ)) = coeff n (((mapAddMonoidHom f).toFun φ) *
+        ((mapAddMonoidHom f).toFun ψ)) := by
+      classical
+      rw [coeff_mul, map_sum, coeff_mul]
+      apply Finset.sum_congr rfl
+      rintro ⟨i, j⟩ _; rw [f.map_mul]; rfl
+    exact this
 
 @[simp]
 theorem map_id : map (σ := σ) (RingHom.id R) = RingHom.id _ :=
@@ -895,7 +897,7 @@ theorem algebraMap_apply {r : R} :
 /-- Change of coefficients in mv power series, as an `AlgHom` -/
 def mapAlgHom (φ : A →ₐ[R] B) :
     MvPowerSeries σ A →ₐ[R] MvPowerSeries σ B where
-  toRingHom := MvPowerSeries.map φ
+  __ := MvPowerSeries.map φ
   commutes' r := by
     simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
       MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, map_C, RingHom.coe_coe,
