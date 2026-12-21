@@ -5,7 +5,6 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 /-!
@@ -18,7 +17,6 @@ natural inclusion into the prime spectrum to avoid API duplication for zero loci
 -/
 
 public section
-
 
 noncomputable section
 

@@ -5,9 +5,10 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Types.Coyoneda
 public import Mathlib.CategoryTheory.Monoidal.Center
-public import Mathlib.Tactic.ApplyFun
+public import Mathlib.CategoryTheory.Monoidal.Types.Coyoneda
+
+import Mathlib.Tactic.ApplyFun
 
 /-!
 # Enriched categories
@@ -31,12 +32,11 @@ We verify that when `V = Type v`, all these notions reduce to the usual ones.
 
 ## References
 
-* [Kim Morrison, David Penneys, _Monoidal Categories Enriched in Braided Monoidal Categories_]
-  [morrison-penney-enriched]
+* {cite "morrison-penney-enriched"}[K. Morrison, D. Penneys,
+  _Monoidal Categories Enriched in Braided Monoidal Categories_]
 -/
 
 @[expose] public section
-
 
 universe w w' v v' u₁ u₂ u₃
 
@@ -50,7 +50,8 @@ open MonoidalCategory
 
 variable (V : Type v) [Category.{w} V] [MonoidalCategory V]
 
-/-- A `V`-category is a category enriched in a monoidal category `V`.
+/--
+A `V`-category is a category enriched in a monoidal category `V`.
 
 Note that we do not assume that `V` is a concrete category,
 so there may not be an "honest" underlying category at all!
@@ -119,6 +120,7 @@ variable (F : V ⥤ W) [F.LaxMonoidal]
 
 open Functor.LaxMonoidal
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : EnrichedCategory W (TransportEnrichment F C) where
   Hom := fun X Y : C => F.obj (X ⟶[V] Y)
   id := fun X : C => ε F ≫ F.map (eId V X)
@@ -127,14 +129,14 @@ instance : EnrichedCategory W (TransportEnrichment F C) where
     simp only [comp_whiskerRight, Category.assoc, Functor.LaxMonoidal.μ_natural_left_assoc,
       Functor.LaxMonoidal.left_unitality_inv_assoc]
     simp_rw [← F.map_comp]
-    convert! F.map_id _
+    convert F.map_id _
     simp
   comp_id X Y := by
     simp only [MonoidalCategory.whiskerLeft_comp, Category.assoc,
       Functor.LaxMonoidal.μ_natural_right_assoc,
       Functor.LaxMonoidal.right_unitality_inv_assoc]
     simp_rw [← F.map_comp]
-    convert! F.map_id _
+    convert F.map_id _
     simp
   assoc P Q R S := by
     rw [comp_whiskerRight, Category.assoc, μ_natural_left_assoc,
@@ -160,14 +162,14 @@ def categoryOfEnrichedCategoryType (C : Type u₁) [𝒞 : EnrichedCategory (Typ
   Hom X Y := 𝒞.Hom X Y
   id X := eId (Type v) X PUnit.unit
   comp f g := eComp (Type v) _ _ _ ⟨f, g⟩
-  id_comp f := ConcreteCategory.congr_hom (e_id_comp (Type v) _ _) f
-  comp_id f := ConcreteCategory.congr_hom (e_comp_id (Type v) _ _) f
-  assoc f g h := ConcreteCategory.congr_hom (e_assoc (Type v) _ _ _ _) ⟨f, g, h⟩
+  id_comp f := congr($(e_id_comp (Type v) _ _) f)
+  comp_id f := congr($(e_comp_id (Type v) _ _) f)
+  assoc f g h := congr($(e_assoc (Type v) _ _ _ _) ⟨f, g, h⟩)
 
 attribute [local simp] types_tensorObj_def in
 /-- Construct a `Type v`-enriched category from an honest category.
 -/
-@[implicit_reducible]
+@[instance_reducible]
 def enrichedCategoryTypeOfCategory (C : Type u₁) [𝒞 : Category.{v} C] :
     EnrichedCategory (Type v) C where
   Hom X Y := 𝒞.Hom X Y
@@ -176,6 +178,7 @@ def enrichedCategoryTypeOfCategory (C : Type u₁) [𝒞 : Category.{v} C] :
 
 /-- We verify that an enriched category in `Type u` is just the same thing as an honest category.
 -/
+@[implicit_reducible]
 def enrichedCategoryTypeEquivCategory (C : Type u₁) :
     EnrichedCategory (Type v) C ≃ Category.{v} C where
   toFun _ := categoryOfEnrichedCategoryType C
@@ -185,7 +188,8 @@ section
 
 variable {W : Type v} [Category.{w} W] [MonoidalCategory W] [EnrichedCategory W C]
 
-/-- A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
+/--
+A type synonym for `C`, which should come equipped with a `V`-enriched category structure.
 In a moment we will equip this with the (honest) category structure
 so that `X ⟶ Y` is `(𝟙_ W) ⟶ (X ⟶[W] Y)`.
 
@@ -210,10 +214,12 @@ def ForgetEnrichment (W : Type v) [Category.{w} W] [MonoidalCategory W] (C : Typ
 variable (W)
 
 /-- Typecheck an object of `C` as an object of `ForgetEnrichment W C`. -/
+@[implicit_reducible]
 def ForgetEnrichment.of (X : C) : ForgetEnrichment W C :=
   X
 
 /-- Typecheck an object of `ForgetEnrichment W C` as an object of `C`. -/
+@[implicit_reducible]
 def ForgetEnrichment.to (X : ForgetEnrichment W C) : C :=
   X
 
@@ -337,11 +343,10 @@ variable {W : Type v'} [Category.{w'} W] [MonoidalCategory W]
   {D : Type u₂} [EnrichedCategory W D]
   {E : Type u₃} [EnrichedCategory W E]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An enriched functor induces an honest functor of the underlying categories,
 by mapping the `(𝟙_ W)`-shaped morphisms.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def forget (F : EnrichedFunctor W C D) :
     ForgetEnrichment W C ⥤ ForgetEnrichment W D where
   obj X := ForgetEnrichment.of W (F.obj (ForgetEnrichment.to W X))
@@ -349,14 +354,12 @@ def forget (F : EnrichedFunctor W C D) :
     ForgetEnrichment.homOf W
       (ForgetEnrichment.homTo W f ≫ F.map (ForgetEnrichment.to W _) (ForgetEnrichment.to W _))
   map_comp f g := by
-    dsimp
     apply_fun ForgetEnrichment.homTo W
     · simp only [Iso.cancel_iso_inv_left, Category.assoc, ← tensorHom_comp_tensorHom,
         ForgetEnrichment.homTo_homOf, EnrichedFunctor.map_comp, ForgetEnrichment.homTo_comp]
       rfl
     · intro f g w; apply_fun ForgetEnrichment.homOf W at w; simpa using w
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `EnrichedFunctor.forget` distributes over composition of enriched functors up to isomorphism. -/
 @[simps!]
 def forgetComp (F : EnrichedFunctor W C D) (G : EnrichedFunctor W D E) :
@@ -385,11 +388,13 @@ We now turn to natural transformations between `V`-functors.
 
 The most commonly encountered definition of an enriched natural transformation
 is a collection of morphisms
+
 ```
 (𝟙_ W) ⟶ (F.obj X ⟶[V] G.obj X)
 ```
+
 satisfying an appropriate analogue of the naturality square.
-(c.f. https://ncatlab.org/nlab/show/enriched+natural+transformation)
+(c.f. {url}`https://ncatlab.org/nlab/show/enriched+natural+transformation`)
 
 This is the same thing as a natural transformation `F.forget ⟶ G.forget`.
 
@@ -412,9 +417,11 @@ whether or not that object actually exists.
 This presheaf has components `(enrichedNatTransYoneda F G).obj A`
 what we call the `A`-graded enriched natural transformations,
 which are collections of morphisms
+
 ```
 A ⟶ (F.obj X ⟶[V] G.obj X)
 ```
+
 satisfying a similar analogue of the naturality square,
 this time incorporating a half-braiding on `A`.
 
@@ -423,7 +430,6 @@ as the special case `A := 𝟙_ V` with the trivial half-braiding,
 and when defining `enrichedNatTransYoneda F G` we use the half-braidings
 coming from the ambient braiding on `V`.)
 -/
-
 
 /-- The type of `A`-graded natural transformations between `V`-functors `F` and `G`.
 This is the type of morphisms in `V` from `A` to the `V`-object of natural transformations.
@@ -478,6 +484,7 @@ variable [BraidedCategory V]
 
 open BraidedCategory
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- A presheaf isomorphic to the Yoneda embedding of
 the `V`-object of natural transformations from `F` to `G`.
@@ -512,8 +519,8 @@ def enrichedFunctorTypeEquivFunctor {C : Type u₁} [𝒞 : EnrichedCategory (Ty
   toFun F :=
     { obj := fun X => F.obj X
       map := fun f => F.map _ _ f
-      map_id := fun X => ConcreteCategory.congr_hom (F.map_id X) PUnit.unit
-      map_comp := fun f g => ConcreteCategory.congr_hom (F.map_comp _ _ _) ⟨f, g⟩ }
+      map_id := fun X => congr($(F.map_id X) PUnit.unit)
+      map_comp := fun f g => congr($(F.map_comp _ _ _) ⟨f, g⟩) }
   invFun F :=
     { obj := fun X => F.obj X
       map := fun _ _ => ↾fun f => F.map f
@@ -533,7 +540,7 @@ def enrichedNatTransYonedaTypeIsoYonedaNatTrans {C : Type v} [EnrichedCategory (
     (fun α =>
       { hom := ↾fun σ ↦ ↾fun x =>
           { app X := σ.app X x
-            naturality X Y f := ConcreteCategory.congr_hom (σ.naturality X Y) ⟨x, f⟩ }
+            naturality X Y f := congr($(σ.naturality X Y) ⟨x, f⟩) }
         inv := ↾fun σ ↦
           { app X := ↾fun x => (σ.hom x).app X
             naturality X Y := by ext ⟨x, f⟩; exact (σ.hom x).naturality f } })
