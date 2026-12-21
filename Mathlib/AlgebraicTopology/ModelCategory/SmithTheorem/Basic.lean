@@ -15,7 +15,7 @@ import Mathlib.AlgebraicTopology.ModelCategory.SmithTheorem.Factorization
 /-!
 # The theorem by Jeffrey Smith
 
-In this file, we obtain the theorem by Jeffery Smith's in the version
+In this file, we obtain the theorem by Jeffrey Smith's in the version
 given as theorem 1.7 in {cite "beke-2000"}[the paper by Tibor Beke].
 If `I` is a small class of morphisms in a locally presentable category `C`
 and a class of morphisms `W` is such that
