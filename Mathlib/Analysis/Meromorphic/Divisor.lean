@@ -540,7 +540,6 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     rw [WithTop.untop₀_coe, negPart_eq_neg.2 (hm.trans hdn)]
     nlinarith
   · -- Case 2: the leading term is cancelled, so some coefficient has a pole of order `≥ -n`.
-    push Not at hm
     obtain ⟨j, hj, hle⟩ :=
       exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j hj ↦ ha j hj z hz) hn hm
     have hsingle := single_le_sum (f := fun i ↦ ((meromorphicOrderAt (a i) z).untop₀)⁻)
