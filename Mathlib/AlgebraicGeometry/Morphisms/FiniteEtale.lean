@@ -37,15 +37,8 @@ abbrev finiteEtale : MorphismProperty Scheme.{u} := @IsFinite ⊓ @Etale
 
 namespace finiteEtale
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : HasAffineProperty finiteEtale (affineAnd fun f ↦ f.Finite ∧ f.Etale) := by
-  rw [HasAffineProperty.iff]
-  refine ⟨inferInstance, ?_⟩
-  ext X Y f _
-  change _ ↔ IsFinite f ∧ Etale f
-  rw [affineAnd_apply, HasAffineProperty.iff_of_isAffine (P := @IsFinite), and_assoc]
-  refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Etale)]
+instance : HasAffineProperty finiteEtale (affineAnd fun f ↦ f.Finite ∧ f.Etale) :=
+  HasAffineProperty.affineAnd_inf inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance : finiteEtale.{u}.IsMultiplicative := inferInstance
