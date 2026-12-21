@@ -5,7 +5,7 @@ Authors: Peter Pfaffelhuber
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+public import Mathlib.MeasureTheory.Measure.Count
 
 /-!
 # Discrete measures
@@ -24,6 +24,8 @@ their closure properties.
 * `Measure.discrete` and `Measure.IsDiscrete` are closed under `•` (`discrete_smul`,
   `isDiscrete_smul`), `+` (`discrete_add`, `isDiscrete_add`), `sum` and `tsum` (`discrete_tsum`,
   `sum_discrete`, `isDiscrete_sum`) and finite sums (`isDiscrete_finsetSum`).
+* `isDiscrete_dirac`, `isDiscrete_count`, `isDiscrete_of_countable`: Dirac measures, the counting
+  measure and all measures on countable spaces are discrete.
 * `discrete_eq_discrete_id`: regrouping along the fibres of `x`, every `discrete p x` is of the
   form `discrete w id`; hence it is discrete (`isDiscrete_discrete`).
 
@@ -164,6 +166,10 @@ instance isDiscrete_sum (μ : ι → Measure α) [∀ i, (μ i).IsDiscrete] : (s
 instance isDiscrete_finsetSum (s : Finset ι) (μ : ι → Measure α) [∀ i, (μ i).IsDiscrete] :
     (∑ i ∈ s, μ i).IsDiscrete := by
   rw [← sum_coe_finset]
+  infer_instance
+
+instance isDiscrete_count : (count : Measure α).IsDiscrete := by
+  rw [count]
   infer_instance
 
 instance isDiscrete_add (μ ν : Measure α) [μ.IsDiscrete] [ν.IsDiscrete] : (μ + ν).IsDiscrete := by
