@@ -134,6 +134,9 @@ theorem mapEquiv_refl : P.mapEquiv (Equiv.refl α) = Equiv.refl (P α) := rfl
 theorem symm_mapEquiv (f : α ≃ β) : (P.mapEquiv f).symm = P.mapEquiv f.symm := rfl
 
 @[simp]
+theorem coe_symm_mapEquiv (f : α ≃ β) : (P.mapEquiv f).symm = P.map f.symm := rfl
+
+@[simp]
 theorem trans_mapEquiv (f : α ≃ β) (g : β ≃ γ) :
     (P.mapEquiv f).trans (P.mapEquiv g) = P.mapEquiv (f.trans g) := rfl
 
