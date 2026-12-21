@@ -222,7 +222,7 @@ theorem digamma_eq_deriv_log_Gamma : digamma x = deriv (·.Gamma.log) x := by
   exact (deriv_log_comp_eq_logDeriv (differentiableAt_Gamma hx) (Gamma_ne_zero hx)).symm
 
 include hx in
-theorem digamma_apply_add_one : digamma (x + 1) = digamma x + 1 / x := by
+theorem digamma_apply_add_one : digamma (x + 1) = digamma x + x⁻¹ := by
   rw [← Complex.ofReal_inj]; push_cast
   convert Complex.digamma_apply_add_one x (mod_cast hx) <;> simp [← digamma_ofReal]
 
