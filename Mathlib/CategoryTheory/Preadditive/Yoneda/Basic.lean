@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.Yoneda
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
-import Mathlib.CategoryTheory.Preadditive.Opposite
-
 /-!
 # The Yoneda embedding for preadditive categories
 
@@ -26,7 +24,6 @@ embedding in the expected way and deduce that the preadditive Yoneda embedding i
 -/
 
 @[expose] public section
-
 
 universe v u u₁
 

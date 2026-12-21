@@ -16,7 +16,7 @@ A flat (`IsFlat`) of a matroid `M` is a combinatorial analogue of a subspace of 
 and is defined to be a subset `F` of the ground set of `M` such that for each basis
 `I` for `F`, every set having `I` as a basis is contained in `F`.
 
-The *closure* of a set `X` in a matroid `M` is the intersection of all flats of `M` containing `X`.
+The _closure_ of a set `X` in a matroid `M` is the intersection of all flats of `M` containing `X`.
 This is a combinatorial analogue of the linear span of a set of vectors.
 
 For `M : Matroid α`, this file defines a predicate `M.IsFlat : Set α → Prop` and a function
@@ -538,8 +538,9 @@ lemma Indep.inter_isBasis_iInter [Nonempty ι] {X : ι → Set α} (hI : M.Indep
     (h : ∀ i, M.IsBasis ((X i) ∩ I) (X i)) : M.IsBasis ((⋂ i, X i) ∩ I) (⋂ i, X i) := by
   convert
     hI.inter_isBasis_biInter (ι := PLift ι) univ_nonempty (X := fun i ↦ X i.down)
-      (by simpa using fun (i : PLift ι) ↦ h i.down) <;>
-  · simp only [mem_univ, iInter_true]
+      (by simpa using fun (i : PLift ι) ↦ h i.down)
+  all_goals
+    simp only [mem_univ, iInter_true]
     exact (iInter_plift_down X).symm
 
 lemma Indep.inter_isBasis_sInter {Xs : Set (Set α)} (hI : M.Indep I) (hXs : Xs.Nonempty)
@@ -816,7 +817,6 @@ end insert
 lemma ext_closure {M₁ M₂ : Matroid α} (h : ∀ X, M₁.closure X = M₂.closure X) : M₁ = M₂ :=
   ext_indep (by simpa using h univ)
     (fun _ _ ↦ by simp_rw [indep_iff_forall_closure_sdiff_ne, h])
-
 
 section Spanning
 

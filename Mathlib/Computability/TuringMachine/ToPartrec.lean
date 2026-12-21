@@ -122,6 +122,7 @@ prove that only finitely many labels are accessible.) The labels are:
 
 In addition to these basic states, we define some additional subroutines that are used in the
 above:
+
 * `push'`, `peek'`, `pop'` are special versions of the builtins that use the local store to supply
   inputs and outputs.
 * `unrev`: special case `move false rev main` to move everything from `rev` back to `main`. Used as
@@ -143,8 +144,6 @@ The main theorem of this section is `tr_eval`, which asserts that for each that 
 the state `init c v` steps to `halt v'` in finitely many steps if and only if
 `Code.eval c v = some v'`.
 -/
-
-
 
 namespace PartrecToTM2
 
@@ -404,7 +403,8 @@ def trCont : Cont → Cont'
   | Cont.comp c k => Cont'.comp c (trCont k)
   | Cont.fix c k => Cont'.fix c (trCont k)
 
-/-- We use `PosNum` to define the translation of binary natural numbers. A natural number is
+/--
+We use `PosNum` to define the translation of binary natural numbers. A natural number is
 represented as a little-endian list of `bit0` and `bit1` elements:
 
 ```
@@ -414,13 +414,15 @@ represented as a little-endian list of `bit0` and `bit1` elements:
     4 = [bit0, bit0, bit1]
 ```
 
-In particular, this representation guarantees no trailing `bit0`'s at the end of the list. -/
+In particular, this representation guarantees no trailing `bit0`'s at the end of the list.
+-/
 def trPosNum : PosNum → List Γ'
   | PosNum.one => [Γ'.bit1]
   | PosNum.bit0 n => Γ'.bit0 :: trPosNum n
   | PosNum.bit1 n => Γ'.bit1 :: trPosNum n
 
-/-- We use `Num` to define the translation of binary natural numbers. Positive numbers are
+/--
+We use `Num` to define the translation of binary natural numbers. Positive numbers are
 translated using `trPosNum`, and `trNum 0 = []`. So there are never any trailing `bit0`'s in
 a translated `Num`.
 
@@ -448,7 +450,8 @@ theorem trNat_zero : trNat 0 = [] := by rw [trNat, Nat.cast_zero]; rfl
 theorem trNat_default : trNat default = [] :=
   trNat_zero
 
-/-- Lists are translated with a `cons` after each encoded number.
+/--
+Lists are translated with a `cons` after each encoded number.
 For example:
 
 ```
@@ -463,7 +466,8 @@ def trList : List ℕ → List Γ'
   | [] => []
   | n::ns => trNat n ++ Γ'.cons :: trList ns
 
-/-- Lists of lists are translated with a `consₗ` after each encoded list.
+/--
+Lists of lists are translated with a `consₗ` after each encoded list.
 For example:
 
 ```
@@ -990,7 +994,7 @@ theorem trStmts₁_trans {q q'} : q' ∈ trStmts₁ q → trStmts₁ q' ⊆ trSt
     · exact Or.inr (Or.inr <| Or.inr <| q₂_ih h h')
 
 theorem trStmts₁_self (q) : q ∈ trStmts₁ q := by
-  induction q <;> · first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
+  induction q <;> first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
 
 /-- The (finite!) set of machine states visited during the course of evaluation of `c`,
 including the state `ret k` but not any states after that (that is, the states visited while

@@ -9,8 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Sym.Card
 
-import Mathlib.Data.Set.Card
-
 /-!
 # Definitions for finite and locally finite graphs
 
@@ -43,7 +41,6 @@ or `card_verts`.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
