@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Nat.Prime.Basic
+
 import Mathlib.Algebra.Group.Int.Units
 
 /-!
@@ -16,7 +17,6 @@ TODO: This file can probably be merged with `Mathlib/Data/Int/NatPrime.lean`.
 -/
 
 public section
-
 
 namespace Nat
 

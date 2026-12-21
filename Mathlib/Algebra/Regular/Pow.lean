@@ -6,6 +6,7 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+
 import Mathlib.Algebra.Regular.Basic
 
 /-!
@@ -17,7 +18,6 @@ Move to `Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean`?
 -/
 
 public section
-
 
 variable {R : Type*} {a : R}
 

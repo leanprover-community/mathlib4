@@ -6,6 +6,7 @@ Authors: Jeremy Tan
 module
 
 public import Mathlib.Analysis.Complex.Basic
+
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Positivity
@@ -26,12 +27,11 @@ left with angle less than `π`.
 
 ## References
 
-* https://planetmath.org/proofofabelslimittheorem
-* https://en.wikipedia.org/wiki/Abel%27s_theorem
+* {url}`https://planetmath.org/proofofabelslimittheorem`
+* {url}`https://en.wikipedia.org/wiki/Abel%27s_theorem`
 -/
 
 @[expose] public section
-
 
 open Filter Finset
 
@@ -233,7 +233,7 @@ theorem tendsto_tsum_powerSeries_nhdsWithin_stolzSet
       _ = _ := by
         rw [← mul_rotate, mul_div_cancel_right₀ _ (by linarith only [zn]),
           div_mul_cancel₀ _ (by linarith only [hM])]
-  convert! add_lt_add S₁ S₂ using 1
+  convert add_lt_add S₁ S₂ using 1
   linarith only
 
 /-- **Abel's limit theorem**. Given a power series converging at 1, the corresponding function

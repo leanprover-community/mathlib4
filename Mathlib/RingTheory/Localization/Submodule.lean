@@ -5,9 +5,8 @@ Authors: Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston, Anne Baan
 -/
 module
 
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.EssentialFiniteness
+public import Mathlib.RingTheory.Localization.Ideal
 
 /-!
 # Submodules in localizations of commutative rings
@@ -17,12 +16,12 @@ public import Mathlib.RingTheory.EssentialFiniteness
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) (S : Type*) [CommSemiring S]
 variable [Algebra R S]
@@ -88,8 +87,8 @@ instance {R} [CommRing R] [IsNoetherianRing R] (S : Submonoid R) :
 
 lemma _root_.Algebra.EssFiniteType.isNoetherianRing
     (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.EssFiniteType R S] [IsNoetherianRing R] : IsNoetherianRing S := by
-  exact IsLocalization.isNoetherianRing (Algebra.EssFiniteType.submonoid R S) _
+    [Algebra.EssFiniteType R S] [IsNoetherianRing R] : IsNoetherianRing S :=
+  IsLocalization.isNoetherianRing (Algebra.EssFiniteType.submonoid R S) _
     (Algebra.FiniteType.isNoetherianRing R _)
 section NonZeroDivisors
 

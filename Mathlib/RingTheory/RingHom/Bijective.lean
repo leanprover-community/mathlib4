@@ -6,6 +6,7 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.LocalProperties.Basic
+
 import Mathlib.RingTheory.LocalProperties.Exactness
 
 /-!
@@ -13,7 +14,7 @@ import Mathlib.RingTheory.LocalProperties.Exactness
 
 We show some meta properties of bijective ring homomorphisms.
 
-## Implementation details
+## Implementation notes
 
 We don't define a `RingHom.Bijective` predicate, but use `fun f ↦ Function.Bijective f` as
 the ring hom property.

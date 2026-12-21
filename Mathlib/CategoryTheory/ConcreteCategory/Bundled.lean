@@ -5,8 +5,8 @@ Authors: Kim Morrison, Johannes Hölzl, Reid Barton, Sean Leather
 -/
 module
 
+import Batteries.Linter.Misc
 import Mathlib.Init
-import Batteries.Tactic.Lint.Misc
 
 /-!
 # Bundled types

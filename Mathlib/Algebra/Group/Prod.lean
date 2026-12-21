@@ -101,10 +101,17 @@ instance instMonoid [Monoid M] [Monoid N] : Monoid (M × N) :=
 @[to_additive]
 instance instIsMulTorsionFree [Monoid M] [Monoid N] [IsMulTorsionFree M] [IsMulTorsionFree N] :
     IsMulTorsionFree (M × N) where
+  eq_of_pow_eq_pow_of_commute n hn a b h hab := by
+    rw [commute_iff_eq, Prod.ext_iff] at *
+    exact ⟨eq_of_pow_eq_pow_of_commute hn h.1 hab.1, eq_of_pow_eq_pow_of_commute hn h.2 hab.2⟩
+
+@[to_additive]
+instance [Monoid M] [Monoid N] [HasUniqueRoots M] [HasUniqueRoots N] :
+    HasUniqueRoots (M × N) where
   pow_left_injective n hn a b hab := by
     ext <;> apply pow_left_injective hn; exacts [congr(($hab).1), congr(($hab).2)]
 
-@[to_additive Prod.subNegMonoid]
+@[to_additive]
 instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
   div_eq_mul_inv _ _ := by ext <;> exact div_eq_mul_inv ..
   zpow z a := ⟨ZPow.zpow z a.1, ZPow.zpow z a.2⟩
@@ -316,7 +323,7 @@ namespace MonoidHom
 variable (M N) [MulOneClass M] [MulOneClass N]
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `M`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `A` -/]
 def fst : M × N →* M :=
@@ -325,7 +332,7 @@ def fst : M × N →* M :=
     map_mul' := fun _ _ => rfl }
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `N`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `B` -/]
 def snd : M × N →* N :=
@@ -409,7 +416,7 @@ theorem coe_prod (f : M →* N) (g : M →* P) : ⇑(f.prod g) = Function.prod f
   rfl
 
 @[to_additive (attr := simp) prod_apply]
-theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
+protected theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
   rfl
 
 @[to_additive (attr := simp) fst_comp_prod]
@@ -517,6 +524,9 @@ theorem coe_prodComm : ⇑(prodComm : M × N ≃* N × M) = Prod.swap :=
 theorem coe_prodComm_symm : ⇑(prodComm : M × N ≃* N × M).symm = Prod.swap :=
   rfl
 
+@[to_additive (attr := simp) prodComm_trans_prodComm]
+theorem prodComm_trans_prodComm : (prodComm : M × N ≃* N × M).trans prodComm = .refl _ := rfl
+
 variable [MulOneClass P]
 
 /-- The equivalence between `(M × N) × P` and `M × (N × P)` is multiplicative. -/
@@ -590,6 +600,29 @@ def prodUnique [Unique N] : M × N ≃* M :=
 
 end
 
+section curry
+
+variable {α β M : Type*} [Mul M]
+
+variable (α β M) in
+/-- `MulEquiv` version of `Equiv.curry`. -/
+@[to_additive /-- `AddEquiv` version of `Equiv.curry`. -/]
+protected def curry : (α × β → M) ≃* (α → β → M) where
+  toEquiv := .curry α β M
+  map_mul' _ _ := rfl
+
+@[to_additive (attr := simp)]
+lemma toEquiv_curry :
+    (MulEquiv.curry α β M : (α × β → M) ≃ (α → β → M)) = .curry α β M := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_apply (x) : MulEquiv.curry α β M x = Function.curry x := rfl
+
+@[to_additive (attr := simp)]
+lemma curry_symm_apply (x) : (MulEquiv.curry α β M).symm x = Function.uncurry x := rfl
+
+end curry
+
 section
 
 variable [Monoid M] [Monoid N]
@@ -647,7 +680,6 @@ theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (em
 end Units
 
 /-! ### Multiplication and division as homomorphisms -/
-
 
 section BundledMulDiv
 

@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 public import Mathlib.Topology.Algebra.UniformMulAction
 public import Mathlib.Topology.MetricSpace.Lipschitz
+
 import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
@@ -23,7 +24,6 @@ properties shared by normed groups and by `R≥0`.
 We deduce a `ContinuousMul` instance from `LipschitzMul`, etc.  In principle there should
 be an intermediate typeclass for uniform spaces, but the algebraic hierarchy there (see
 `IsUniformGroup`) is structured differently.
-
 -/
 
 @[expose] public section
@@ -78,7 +78,7 @@ instance (priority := 100) LipschitzMul.continuousMul : ContinuousMul β :=
 instance Submonoid.lipschitzMul (s : Submonoid β) : LipschitzMul s where
   lipschitz_mul := ⟨LipschitzMul.C β, by
     rintro ⟨x₁, x₂⟩ ⟨y₁, y₂⟩
-    convert! lipschitzWith_lipschitz_const_mul_edist ⟨(x₁ : β), x₂⟩ ⟨y₁, y₂⟩ using 1⟩
+    convert lipschitzWith_lipschitz_const_mul_edist ⟨(x₁ : β), x₂⟩ ⟨y₁, y₂⟩ using 1⟩
 
 @[to_additive]
 instance MulOpposite.lipschitzMul : LipschitzMul βᵐᵒᵖ where
@@ -108,14 +108,16 @@ section IsBoundedSMul
 
 variable [Zero α] [Zero β] [SMul α β]
 
-/-- Mixin typeclass on a scalar action of a metric space `α` on a metric space `β` both with
+/--
+Mixin typeclass on a scalar action of a metric space `α` on a metric space `β` both with
 distinguished points `0`, requiring compatibility of the action in the sense that
 `dist (x • y₁) (x • y₂) ≤ dist x 0 * dist y₁ y₂` and
 `dist (x₁ • y) (x₂ • y) ≤ dist x₁ x₂ * dist y 0`.
 
 If `[NormedDivisionRing α] [SeminormedAddCommGroup β] [Module α β]` are assumed, then prefer writing
 `[NormSMulClass α β]` instead of using `[IsBoundedSMul α β]`, since while equivalent, typeclass
-search can only infer the latter from the former and not vice versa. -/
+search can only infer the latter from the former and not vice versa.
+-/
 class IsBoundedSMul : Prop where
   dist_smul_pair' : ∀ x : α, ∀ y₁ y₂ : β, dist (x • y₁) (x • y₂) ≤ dist x 0 * dist y₁ y₂
   dist_pair_smul' : ∀ x₁ x₂ : α, ∀ y : β, dist (x₁ • y) (x₂ • y) ≤ dist x₁ x₂ * dist y 0
@@ -155,7 +157,7 @@ instance (priority := 100) IsBoundedSMul.continuousSMul : ContinuousSMul α β w
 
 instance (priority := 100) IsBoundedSMul.toUniformContinuousConstSMul :
     UniformContinuousConstSMul α β :=
-  ⟨fun c => ((lipschitzWith_iff_dist_le_mul (K := nndist c 0)).2 fun _ _ =>
+  ⟨fun c => ((lipschitzWith_iff_dist_le_mul (K := nnDist c 0)).2 fun _ _ =>
     dist_smul_pair c _ _).uniformContinuous⟩
 
 @[to_fun]

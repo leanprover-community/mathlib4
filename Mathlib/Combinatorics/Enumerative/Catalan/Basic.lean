@@ -16,9 +16,9 @@ import Mathlib.Tactic.Field
 /-!
 # Catalan numbers
 
-The Catalan numbers (http://oeis.org/A000108) are probably the most ubiquitous sequence of integers
-in mathematics. They enumerate several important objects like binary trees, Dyck paths, and
-triangulations of convex polygons.
+The Catalan numbers ({url}`http://oeis.org/A000108`) are probably the most ubiquitous sequence of
+integers in mathematics. They enumerate several important objects like binary trees, Dyck paths,
+and triangulations of convex polygons.
 
 ## Main definitions
 
@@ -30,25 +30,25 @@ triangulations of convex polygons.
 * `catalan_eq_centralBinom_div`: The explicit formula for the Catalan number using the central
   binomial coefficient, `catalan n = Nat.centralBinom n / (n + 1)`.
 
-## Implementation details
+## Implementation notes
 
-The proof of `catalan_eq_centralBinom_div` follows https://math.stackexchange.com/questions/3304415
+The proof of `catalan_eq_centralBinom_div` follows
+{url}`https://math.stackexchange.com/questions/3304415`.
 
 ## TODO
 
 * Prove that the Catalan numbers enumerate many interesting objects.
 * Provide the many variants of Catalan numbers, e.g. associated to complex reflection groups,
   Fuss-Catalan, etc.
-
 -/
 
 @[expose] public section
-
 
 open Finset
 
 /-- The recursive definition of the sequence of Catalan numbers:
 `catalan (n + 1) = ∑ i : Fin n.succ, catalan i * catalan (n - i)` -/
+@[oeis A000108]
 def catalan : ℕ → ℕ
   | 0 => 1
   | n + 1 =>

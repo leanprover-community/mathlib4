@@ -5,10 +5,10 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Tactic.Widget.SelectPanelUtils
-import ProofWidgets.Component.Basic
-import ProofWidgets.Component.OfRpcMethod
 public meta import ProofWidgets.Component.Basic
+public import Mathlib.Tactic.Widget.SelectPanelUtils
+
+meta import ProofWidgets.Component.OfRpcMethod
 
 /-! # GCongr widget
 
