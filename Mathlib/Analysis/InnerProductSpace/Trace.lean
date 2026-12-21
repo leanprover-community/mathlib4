@@ -103,7 +103,7 @@ theorem traceOfBasis_def (A : E →L[ℂ] E) {ι : Type*} (b : HilbertBasis ι �
     traceOfBasis A b = ∑' i, ⟪b i, A (b i)⟫_ℂ :=
   rfl
 
-theorem traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
+theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
     (b : HilbertBasis ι ℂ E) :
     traceOfBasis A b = (∑' i, ‖CFC.sqrt A (b i)‖ₑ ^ 2).toReal := by
   rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ by finiteness, Complex.ofReal_tsum]
@@ -112,15 +112,15 @@ theorem traceOfBasis_eq_tsum_eNorm_sq {A : E →L[ℂ] E} (hA : A.IsPositive) {�
     ← (CFC.sqrt_nonneg A).isSelfAdjoint.isSymmetric.apply_clm]
   simp [inner_self_eq_norm_sq_to_K]
 
-theorem traceOfBasis_eq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι ι' : Type*}
+theorem IsPositive.traceOfBasis_eq {A : E →L[ℂ] E} (hA : A.IsPositive) {ι ι' : Type*}
     (b : HilbertBasis ι ℂ E) (b' : HilbertBasis ι' ℂ E) :
     traceOfBasis A b = traceOfBasis A b' := by
   have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
-  rw [traceOfBasis_eq_tsum_eNorm_sq hA, traceOfBasis_eq_tsum_eNorm_sq hA,
+  rw [hA.traceOfBasis_eq_tsum_eNorm_sq, hA.traceOfBasis_eq_tsum_eNorm_sq,
     ← tsum_eNorm_sq_adjoint _ b b', h]
 
 omit [CompleteSpace E] in
-theorem traceOfBasis_eq_toReal_tsum {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
+theorem IsPositive.traceOfBasis_eq_toReal_tsum {A : E →L[ℂ] E} (hA : A.IsPositive) {ι : Type*}
     (b : HilbertBasis ι ℂ E) :
     traceOfBasis A b = (∑' i, ENNReal.ofReal (RCLike.re ⟪b i, A (b i)⟫_ℂ)).toReal := by
   rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ ENNReal.ofReal_ne_top, Complex.ofReal_tsum]
@@ -181,7 +181,7 @@ section IsPositive
 
 variable {A B : E →L[ℂ] E}
 
-theorem trace_eq_traceOfBasis (hA : A.IsPositive) {ι : Type*}
+theorem IsPositive.trace_eq_traceOfBasis (hA : A.IsPositive) {ι : Type*}
     (b : HilbertBasis ι ℂ E) : trace A = traceOfBasis A b := by
   rw [trace_def]
   exact traceOfBasis_eq hA _ b
@@ -189,10 +189,7 @@ theorem trace_eq_traceOfBasis (hA : A.IsPositive) {ι : Type*}
 theorem IsPositive.trace_nonneg (hA : A.IsPositive) : 0 ≤ A.trace :=
   tsum_nonneg fun _ ↦ hA.inner_nonneg_right _
 
-theorem trace_nonneg (hA : 0 ≤ A) : 0 ≤ A.trace :=
-  hA.of_nonneg.trace_nonneg
-
-theorem trace_add_le (hA : A.IsPositive) (hB : B.IsPositive) :
+theorem IsPositive.trace_add_le (hA : A.IsPositive) (hB : B.IsPositive) :
     trace (A + B) ≤ trace A + trace B := by
   simp_rw [trace_def, traceOfBasis_eq_toReal_tsum (hA.add hB), traceOfBasis_eq_toReal_tsum hA,
     traceOfBasis_eq_toReal_tsum hB, add_apply, inner_add_right, map_add,
