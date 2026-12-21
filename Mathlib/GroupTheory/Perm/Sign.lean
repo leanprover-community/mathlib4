@@ -39,7 +39,8 @@ variable {α : Type u} [DecidableEq α] {β : Type v}
 
 namespace Equiv.Perm
 
-/-- `modSwap i j` contains permutations up to swapping `i` and `j`.
+/--
+`modSwap i j` contains permutations up to swapping `i` and `j`.
 
 We use this to partition permutations in `Matrix.det_zero_of_row_eq`, such that each partition
 sums up to `0`.
@@ -130,7 +131,7 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
   apply top_unique
   rw [← mclosure_isSwap, Submonoid.closure_le]
   rintro _ h
-  obtain ⟨i, j, ne, rfl⟩ := isSwap_iff_exists_swap.1 h; clear h
+  obtain ⟨i, j, ne, rfl⟩ := isSwap_iff_exists_ne_eq_swap.1 h; clear h
   wlog lt : i < j generalizing i j
   · rw [swap_comm]; exact this _ _ ne.symm (ne.lt_or_gt.resolve_left lt)
   induction j using Fin.induction with
@@ -143,10 +144,12 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     rw [swap_comm, ← swap_mul_swap_mul_swap (y := Fin.castSucc j) lts.ne lt.ne]
     exact mul_mem (mul_mem mem <| ih lts.ne lts) mem
 
-/-- Like `swap_induction_on`, but with the composition on the right of `f`.
+/--
+Like `swap_induction_on`, but with the composition on the right of `f`.
 
 An induction principle for permutations. If `motive` holds for the identity permutation, and
-is preserved under composition with a non-trivial swap, then `motive` holds for all permutations. -/
+is preserved under composition with a non-trivial swap, then `motive` holds for all permutations.
+-/
 @[elab_as_elim]
 theorem swap_induction_on' [Finite α] {motive : Perm α → Prop} (f : Perm α) (one : motive 1)
     (mul_swap : ∀ f x y, x ≠ y → motive f → motive (f * swap x y)) : motive f :=
@@ -433,11 +436,11 @@ theorem sign_surjective [Nontrivial α] : Function.Surjective (sign : Perm α �
 
 theorem eq_sign_of_surjective_hom {s : Perm α →* ℤˣ} (hs : Surjective s) : s = sign :=
   have : ∀ {f}, IsSwap f → s f = -1 := fun {f} hf =>
-    let ⟨x, y, hxy, hxy'⟩ := isSwap_iff_exists_swap.1 hf
+    let ⟨x, y, hxy, hxy'⟩ := isSwap_iff_exists_ne_eq_swap.1 hf
     hxy'.symm ▸
       by_contradiction fun h => by
         have : ∀ f, IsSwap f → s f = 1 := fun f hf => by
-          obtain ⟨a, b, hab, hab'⟩ := isSwap_iff_exists_swap.1 hf
+          obtain ⟨a, b, hab, hab'⟩ := isSwap_iff_exists_ne_eq_swap.1 hf
           rw [← isConj_iff_eq, ← Or.resolve_right (Int.units_eq_one_or _) h, hab']
           exact s.map_isConj (isConj_swap hab hxy)
         let ⟨g, hg⟩ := hs (-1)

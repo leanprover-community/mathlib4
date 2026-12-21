@@ -48,9 +48,11 @@ theorem IsUnit.nonempty_invertible [Monoid α] {a : α} (h : IsUnit a) : Nonempt
   let ⟨x, hx⟩ := h
   ⟨x.invertible.copy _ hx.symm⟩
 
-/-- Convert `IsUnit` to `Invertible` using `Classical.choice`.
+/--
+Convert `IsUnit` to `Invertible` using `Classical.choice`.
 
-Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice. -/
+Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice.
+-/
 @[instance_reducible]
 noncomputable def IsUnit.invertible [Monoid α] {a : α} (h : IsUnit a) : Invertible a :=
   Classical.choice h.nonempty_invertible

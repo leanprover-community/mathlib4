@@ -90,6 +90,12 @@ theorem IsLeast.dual (h : IsLeast s a) : IsGreatest (ofDual ⁻¹' s) (toDual a)
 theorem IsLUB.dual (h : IsLUB s a) : IsGLB (ofDual ⁻¹' s) (toDual a) :=
   h
 
+@[to_dual]
+theorem isLUB_ulift {s : Set (ULift α)} {a : ULift α} :
+    IsLUB s a ↔ IsLUB (ULift.up ⁻¹' s) a.down :=
+  ⟨fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩,
+    fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩⟩
+
 /-- If `a` is the least element of a set `s`, then subtype `s` is an order with bottom element. -/
 @[to_dual
 /-- If `a` is the greatest element of a set `s`, then subtype `s` is an order with top element. -/]
@@ -101,6 +107,8 @@ abbrev IsLeast.orderBot (h : IsLeast s a) :
 @[to_dual]
 theorem isLUB_congr (h : upperBounds s = upperBounds t) : IsLUB s a ↔ IsLUB t a := by
   rw [IsLUB, IsLUB, h]
+
+/-! ## Cofinality -/
 
 @[to_dual (attr := simp)]
 lemma IsCofinalFor.of_subset (hst : s ⊆ t) : IsCofinalFor s t :=
@@ -125,6 +133,7 @@ protected lemma IsCofinalFor.mono_left (hst : s ⊆ t) (htu : IsCofinalFor t u) 
 protected lemma IsCofinalFor.mono_right (htu : t ⊆ u) (hst : IsCofinalFor s t) :
     IsCofinalFor s u := hst.trans htu.isCofinalFor
 
+@[to_dual]
 lemma DirectedOn.isCofinalFor_fst_image_prod_snd_image {β : Type*} [Preorder β] {s : Set (α × β)}
     (hs : DirectedOn (· ≤ ·) s) : IsCofinalFor ((Prod.fst '' s) ×ˢ (Prod.snd '' s)) s := by
   rintro ⟨_, _⟩ ⟨⟨x, hx, rfl⟩, y, hy, rfl⟩
@@ -194,8 +203,118 @@ theorem directedOn_or_directedOn_of_union'
     · aesop
     · exact .inr ⟨h, ht⟩
 
+@[simp]
+theorem IsCofinal.univ : IsCofinal (@univ α) :=
+  fun a ↦ ⟨a, ⟨⟩, le_rfl⟩
+
+instance : Inhabited {s : Set α // IsCofinal s} :=
+  ⟨_, .univ⟩
+
+theorem IsCofinal.of_isEmpty [IsEmpty α] {s : Set α} : IsCofinal s :=
+  fun a ↦ isEmptyElim a
+
+theorem isCofinal_empty_iff : IsCofinal (∅ : Set α) ↔ IsEmpty α := by
+  refine ⟨fun h ↦ ⟨fun a ↦ ?_⟩, fun h ↦ .of_isEmpty⟩
+  simpa using h a
+
+theorem IsCofinal.nonempty [Nonempty α] {s : Set α} (hs : IsCofinal s) : s.Nonempty := by
+  inhabit α
+  exact (hs default).imp fun _ ↦ And.left
+
+@[simp]
+theorem isCofinal_singleton_iff {x : α} : IsCofinal {x} ↔ IsTop x := by
+  simp [IsCofinal, IsTop]
+
+theorem IsCofinal.singleton_top [OrderTop α] : IsCofinal {(⊤ : α)} := by
+  simp
+
+@[simp]
+theorem not_isCofinal_Iio (x : α) : ¬ IsCofinal (Iio x) := by
+  intro hx
+  have := hx x
+  grind
+
+section PartialOrder
+variable {α : Type*} [PartialOrder α]
+
+theorem IsCofinal.mem_of_isMax {s : Set α} {a : α} (ha : IsMax a) (hs : IsCofinal s) : a ∈ s := by
+  obtain ⟨b, hb, hb'⟩ := hs a
+  rwa [ha.eq_of_ge hb'] at hb
+
+theorem IsCofinal.top_mem [OrderTop α] {s : Set α} (hs : IsCofinal s) : ⊤ ∈ s :=
+  hs.mem_of_isMax isMax_top
+
+@[simp]
+theorem isCofinal_iff_top_mem [OrderTop α] {s : Set α} : IsCofinal s ↔ ⊤ ∈ s :=
+  ⟨IsCofinal.top_mem, fun hs _ ↦ ⟨⊤, hs, le_top⟩⟩
+
+variable [IsDirectedOrder α]
+
+theorem IsCofinal.inter_of_isUpperSet_left {s t : Set α} (hs : IsCofinal s) (ht : IsUpperSet t)
+    (ht₀ : t.Nonempty) : IsCofinal (t ∩ s) := by
+  intro y
+  obtain ⟨x, hx⟩ := ht₀
+  obtain ⟨m, hxm, hym⟩ := exists_ge_ge x y
+  obtain ⟨z, hz, hyz⟩ := hs m
+  exact ⟨z, ⟨ht (hxm.trans hyz) hx, hz⟩, hym.trans hyz⟩
+
+theorem IsCofinal.inter_of_isUpperSet_right {s t : Set α} (hs : IsCofinal s) (ht : IsUpperSet t)
+    (ht₀ : t.Nonempty) : IsCofinal (s ∩ t) := by
+  rw [inter_comm]
+  exact hs.inter_of_isUpperSet_left ht ht₀
+
+theorem IsUpperSet.isCofinal {s : Set α} (hs : IsUpperSet s) (hs₀ : s.Nonempty) : IsCofinal s := by
+  simpa using IsCofinal.univ.inter_of_isUpperSet_left hs hs₀
+
+@[simp] protected theorem IsCofinal.Ici (x : α) : IsCofinal (Ici x) := by
+  simpa using (IsUpperSet.Ici x).isCofinal
+
+@[simp] protected theorem IsCofinal.Ioi [NoMaxOrder α] (x : α) : IsCofinal (Ioi x) := by
+  simpa using (IsUpperSet.Ioi x).isCofinal
+
+end PartialOrder
+
+section LinearOrder
+variable {α : Type*} [LinearOrder α]
+
+theorem not_isCofinal_iff {s : Set α} : ¬ IsCofinal s ↔ ∃ x, ∀ y ∈ s, y < x := by
+  simp [IsCofinal]
+
+theorem BddAbove.of_not_isCofinal {s : Set α} (h : ¬ IsCofinal s) : BddAbove s := by
+  rw [not_isCofinal_iff] at h
+  obtain ⟨x, h⟩ := h
+  exact ⟨x, fun y hy ↦ (h y hy).le⟩
+
+theorem IsCofinal.of_not_bddAbove {s : Set α} (h : ¬ BddAbove s) : IsCofinal s := by
+  contrapose h
+  exact .of_not_isCofinal h
+
+/-- In a linear order with no maximum, cofinal sets are the same as unbounded sets. -/
+theorem not_isCofinal_iff_bddAbove [NoMaxOrder α] {s : Set α} : ¬ IsCofinal s ↔ BddAbove s := by
+  use .of_not_isCofinal
+  rw [not_isCofinal_iff]
+  rintro ⟨x, h⟩
+  obtain ⟨z, hz⟩ := exists_gt x
+  exact ⟨z, fun y hy ↦ (h hy).trans_lt hz⟩
+
+alias ⟨_, BddAbove.not_isCofinal⟩ := not_isCofinal_iff_bddAbove
+
+/-- In a linear order with no maximum, cofinal sets are the same as unbounded sets. -/
+theorem not_bddAbove_iff_isCofinal [NoMaxOrder α] {s : Set α} : ¬ BddAbove s ↔ IsCofinal s :=
+  not_iff_comm.1 not_isCofinal_iff_bddAbove
+
+alias ⟨_, IsCofinal.not_bddAbove⟩ := not_bddAbove_iff_isCofinal
+
+theorem IsCofinal.noMaxOrder [NoMaxOrder α] {s : Set α} (hs : IsCofinal s) : NoMaxOrder s where
+  exists_gt x := by
+    obtain ⟨y, hxy⟩ := exists_gt x.val
+    obtain ⟨z, hz, hyz⟩ := hs y
+    exact ⟨⟨z, hz⟩, hxy.trans_le hyz⟩
+
+end LinearOrder
+
 /-!
-### Monotonicity
+## Monotonicity
 -/
 
 @[to_dual]
@@ -251,6 +370,11 @@ theorem IsLeast.mono (ha : IsLeast s a) (hb : IsLeast t b) (hst : s ⊆ t) : b �
 theorem IsLUB.mono (ha : IsLUB s a) (hb : IsLUB t b) (hst : s ⊆ t) : a ≤ b :=
   IsLeast.mono hb ha <| upperBounds_mono_set hst
 
+theorem IsCofinal.mono {s t : Set α} (h : s ⊆ t) (hs : IsCofinal s) : IsCofinal t := by
+  intro a
+  obtain ⟨b, hb, hb'⟩ := hs a
+  exact ⟨b, h hb, hb'⟩
+
 @[to_dual]
 theorem subset_lowerBounds_upperBounds (s : Set α) : s ⊆ lowerBounds (upperBounds s) :=
   fun _ hx _ hy => hy hx
@@ -260,7 +384,7 @@ theorem Set.Nonempty.bddAbove_lowerBounds (hs : s.Nonempty) : BddAbove (lowerBou
   hs.mono (subset_upperBounds_lowerBounds s)
 
 /-!
-### Conversions
+## Conversions
 -/
 
 @[to_dual]
@@ -315,7 +439,7 @@ theorem IsLeast.nonempty (h : IsLeast s a) : s.Nonempty :=
   ⟨a, h.1⟩
 
 /-!
-### Union and intersection
+## Union and intersection
 -/
 
 @[to_dual (attr := simp)]
@@ -429,9 +553,9 @@ theorem BddAbove.exists_ge [SemilatticeSup γ] {s : Set γ} (hs : BddAbove s) (x
   (bddAbove_iff_exists_ge x₀).mp hs
 
 /-!
-### Specific sets
+## Specific sets
 
-#### Unbounded intervals
+### Unbounded intervals
 -/
 
 @[to_dual]
@@ -491,7 +615,7 @@ theorem upperBounds_Iio {a : γ} : upperBounds (Iio a) = Ici a :=
 end
 
 /-!
-#### Singleton
+### Singleton
 -/
 
 @[to_dual (attr := simp)]
@@ -510,7 +634,7 @@ theorem upperBounds_singleton : upperBounds {a} = Ici a :=
   isLUB_singleton.upperBounds_eq
 
 /-!
-#### Bounded intervals
+### Bounded intervals
 -/
 
 @[to_dual (attr := simp)]
@@ -584,7 +708,7 @@ theorem bddBelow_bddAbove_iff_subset_Icc : BddBelow s ∧ BddAbove s ↔ ∃ a b
     exists_and_right]
 
 /-!
-#### Univ
+### Univ
 -/
 
 @[to_dual (attr := simp)]
@@ -619,7 +743,7 @@ theorem NoTopOrder.upperBounds_univ [NoTopOrder α] : upperBounds (univ : Set α
 theorem not_bddAbove_univ [NoTopOrder α] : ¬BddAbove (univ : Set α) := by simp [BddAbove]
 
 /-!
-#### Empty set
+### Empty set
 -/
 
 @[to_dual (attr := simp)]
@@ -647,7 +771,7 @@ theorem nonempty_of_not_bddAbove [ha : Nonempty α] (h : ¬BddAbove s) : s.Nonem
   (Nonempty.elim ha) fun x => (not_bddAbove_iff'.1 h x).imp fun _ ha => ha.1
 
 /-!
-#### insert
+### insert
 -/
 
 /-- Adding a point to a set preserves its boundedness above. -/
@@ -693,7 +817,7 @@ macro "bddDefault" : tactic =>
     | apply OrderBot.bddBelow)
 
 /-!
-#### Pair
+### Pair
 -/
 
 @[to_dual]
@@ -705,7 +829,7 @@ theorem isGreatest_pair [LinearOrder γ] {a b : γ} : IsGreatest {a, b} (max a b
   isGreatest_singleton.insert _
 
 /-!
-#### Lower/upper bounds
+### Lower/upper bounds
 -/
 
 @[to_dual (attr := simp)]
@@ -727,6 +851,11 @@ protected theorem IsLUB.isLUB_sSup [OrderSupSet α] {s : Set α} {a : α} :
 theorem exists_isLUB_iff_isLUB_sSup [OrderSupSet α] {s : Set α} :
     (∃ a, IsLUB s a) ↔ IsLUB s (sSup s) :=
   ⟨fun ⟨_, h⟩ ↦ h.isLUB_sSup, fun h ↦ ⟨_, h⟩⟩
+
+@[to_dual]
+theorem exists_isBot_iff_isBot_sSup_empty [OrderSupSet α] :
+    (∃ a : α, IsBot a) ↔ IsBot (sSup (∅ : Set α)) := by
+  simpa only [isLUB_empty_iff] using exists_isLUB_iff_isLUB_sSup (s := ∅)
 
 /-- Constructs an `OrderInfSet` from an `OrderSupSet` by defining the infimum of a set as the
 supremum of its lower bounds. -/
@@ -802,7 +931,7 @@ theorem minimal_iff_isLeast [LinearOrder α] {s : Set α} {a : α} :
   (Std.Total.directedOn s).minimal_iff_isLeast
 
 /-!
-### (In)equalities with the least upper bound and the greatest lower bound
+## (In)equalities with the least upper bound and the greatest lower bound
 -/
 
 section Preorder
@@ -890,6 +1019,11 @@ theorem IsLUB.sSup_eq {s : Set α} {a : α} (h : IsLUB s a) :
 theorem IsLUB.iSup_eq {f : ι → α} {a : α} (h : IsLUB (.range f) a) :
     iSup f = a :=
   h.sSup_eq
+
+@[to_dual]
+theorem IsLUB.iSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) :
+    ⨆ i : s, f i = a :=
+  (image_eq_range f s ▸ H).sSup_eq
 
 @[to_dual (attr := simp)]
 theorem sSup_singleton {a : α} : sSup {a} = a :=
