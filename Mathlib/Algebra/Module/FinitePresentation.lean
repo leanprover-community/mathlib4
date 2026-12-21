@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.RingTheory.Flat.IsBaseChange
+public import Mathlib.RingTheory.Localization.Algebra
 public import Mathlib.RingTheory.Localization.BaseChange
 
 import Mathlib.LinearAlgebra.LeftExact
@@ -461,8 +462,8 @@ lemma Module.Finite.exists_localizedModuleMap_powers_eq [Module.Finite R M] {u v
     (LocalizedModule.mkLinearMap _ _) ?_
   ext x
   dsimp
-  simp only [LocalizedModule.map_mk, LocalizedModule.mk_eq, one_smul, Subtype.exists,
-    Submonoid.mk_smul, exists_prop]
+  simp only [LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk, LocalizedModule.mk_eq,
+    one_smul, Subtype.exists, Submonoid.mk_smul, exists_prop]
   refine ⟨t, ⟨1, by simp⟩, ?_⟩
   obtain ⟨a, rfl⟩ := exists_eq_mul_left_of_dvd ht
   simp only [mul_smul, ← Submonoid.smul_def, ← LinearMap.smul_apply, hs]
