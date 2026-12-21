@@ -2308,6 +2308,11 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.Group.ZeroAtInfty
 public import Mathlib.Analysis.Normed.Lp.Finsupp
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Defs
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Single
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace

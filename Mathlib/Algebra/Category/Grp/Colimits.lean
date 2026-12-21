@@ -218,7 +218,7 @@ noncomputable def isColimit_of_bijective_desc [DecidableEq J]
   fac s j := by
     ext x
     dsimp
-    conv_lhs => erw [← Quot.ι_desc F c j x]
+    conv_lhs => rw [← Quot.ι_desc F c j x]
     rw [← AddEquiv.ofBijective_apply _ h, AddEquiv.symm_apply_apply]
     simp only [Quot.ι_desc, Functor.const_obj_obj]
   uniq s m hm := by
