@@ -643,8 +643,7 @@ lemma homogeneousComponent_ne_zero {f : MvPolynomial σ R} {d : σ →₀ ℕ} (
 
 lemma homogeneousComponent_totalDegree_ne_zero {f : MvPolynomial σ R} (h : f ≠ 0) :
     f.homogeneousComponent f.totalDegree ≠ 0 := by
-  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h)
-    Finsupp.degree
+  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h) Finsupp.degree
   exact homogeneousComponent_ne_zero hd1 hd2.symm
 
 @[simp]
