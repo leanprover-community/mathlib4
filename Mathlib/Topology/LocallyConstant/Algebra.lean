@@ -7,14 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Group.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
-public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Algebra.GroupWithZero.Indicator
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Algebraic structure on locally constant functions

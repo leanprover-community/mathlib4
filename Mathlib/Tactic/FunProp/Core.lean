@@ -13,9 +13,6 @@ public meta import Qq
 public import Batteries.Tactic.Exact
 public import Mathlib.Tactic.FunProp.Theorems
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tactic `fun_prop` for proving function properties like `Continuous f`, `Differentiable ℝ f`, ...
 -/

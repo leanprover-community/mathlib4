@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Smoothness of standard maps associated to the product of manifolds
 
