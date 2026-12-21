@@ -250,6 +250,16 @@ lemma alternatingMapLinearEquiv_comp (g : N →ₗ[R] N') (f : M [⋀^Fin n]→�
   simp only [alternatingMapLinearEquiv_comp_ιMulti, LinearMap.compAlternatingMap_apply,
     LinearMap.coe_comp, comp_apply, alternatingMapLinearEquiv_apply_ιMulti]
 
+/-- Elements of exterior powers graded-commute in the exterior algebra: if `x ∈ ⋀ⁱ M` and
+`y ∈ ⋀ʲ M` then `x * y = (-1) ^ (j * i) • (y * x)`. -/
+lemma mul_anticomm {i j : ℕ} (x : ⋀[R]^i M) (y : ⋀[R]^j M) :
+    (x * y : ExteriorAlgebra R M) = ((-1 : ℤˣ) ^ (j * i)) • (y * x : ExteriorAlgebra R M) := by
+  let s n := (⋀[R]^n M).subtype
+  suffices (LinearMap.mul R _).compl₁₂ (s i) (s j) =
+      ((-1 : ℤˣ) ^ (j * i)) • (LinearMap.mul R _).flip.compl₁₂ (s i) (s j) from congr($this x y)
+  ext u v
+  simpa [s] using ExteriorAlgebra.ιMulti_mul_ιMulti_anticomm R u v
+
 /-! Functoriality of the exterior powers. -/
 
 variable (n) in

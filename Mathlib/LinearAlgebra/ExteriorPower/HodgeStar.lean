@@ -104,7 +104,7 @@ where `★` is the Hodge star and `D` is the discriminant of `B` with respect to
 
 In the case that `vol` is the volume of a basis which is orthonormal wrt `B` we have `D = ±1`, and
 for an inner product `D = 1`, recovering the familiar `★ ★ = (-1) ^ (k * l)`. -/
-@[simp↓] public lemma discr_smul_hodgeStar_hodgeStar (hBs : B.IsSymm) (hlk : l + k = finrank R M)
+public lemma discr_smul_hodgeStar_hodgeStar (hBs : B.IsSymm) (hlk : l + k = finrank R M)
     (x : ⋀[R]^k M) :
     B.discr vol • hodgeStar B hB vol hlk (hodgeStar B hB vol hkl x) = (-1 : R) ^ (k * l) • x := by
   refine (B.bijective_exteriorPower k hB).injective <| LinearMap.ext fun y ↦ ?_

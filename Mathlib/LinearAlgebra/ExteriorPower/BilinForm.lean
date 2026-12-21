@@ -40,14 +40,18 @@ public protected def exteriorPower : LinearMap.BilinForm R (⋀[R]^n M) :=
     B.exteriorPower n (ιMulti R n v) (ιMulti R n w) = (Matrix.of fun i j ↦ B (v j) (w i)).det := by
   simp [LinearMap.BilinForm.exteriorPower]
 
-/-- If `B` is symmetric, so is the induced bilinear form on each exterior power. -/
-public lemma isSymm_exteriorPower (hB : B.IsSymm) :
-    (B.exteriorPower n).IsSymm := by
-  rw [LinearMap.isSymm_iff_eq_flip]
+@[simp] public lemma flip_exteriorPower :
+    (B.exteriorPower n).flip = LinearMap.BilinForm.exteriorPower B.flip n := by
   ext v w
   simp only [LinearMap.compAlternatingMap_apply, LinearMap.flip_apply, bilinForm_ιMulti_ιMulti]
   rw [← Matrix.det_transpose]
-  exact congr_arg _ (Matrix.ext fun _ _ ↦ hB.eq _ _)
+  rfl
+
+/-- If `B` is symmetric, so is the induced bilinear form on each exterior power. -/
+public lemma isSymm_exteriorPower (hB : B.IsSymm) :
+    (B.exteriorPower n).IsSymm := by
+  rw [LinearMap.isSymm_iff_eq_flip] at hB ⊢
+  rw [flip_exteriorPower, ← hB]
 
 public lemma bijective_exteriorPower [Module.Free R M] [Module.Finite R M] (hB : Bijective B) :
     Bijective (B.exteriorPower n) := by
