@@ -40,6 +40,12 @@ such that `IsScalarTower R A A` holds (equivalent to the data of a ring homomorp
 by `ringHomEquivModuleIsScalarTower`), we can still define `1 : Submodule R A` and
 `Mul (Submodule R A)`, but `1` is only a left identity, not necessarily a right one.
 
+## References
+
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_]
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+
 ## Tags
 
 multiplication of submodules, division of submodules, submodule semiring
@@ -530,9 +536,11 @@ section
 
 open scoped Pointwise
 
-/-- `Submodule.pointwiseNeg` distributes over multiplication.
+/--
+`Submodule.pointwiseNeg` distributes over multiplication.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def hasDistribPointwiseNeg {A} [Ring A] [Algebra R A] : HasDistribNeg (Submodule R A) :=
   toAddSubmonoid_injective.hasDistribNeg _ neg_toAddSubmonoid mul_toAddSubmonoid
@@ -755,7 +763,8 @@ theorem mker_spanSingleton :
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in [Weibel2013] or Theorem 2.4 in [RobertsSingh1993]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel 2013] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :
@@ -769,11 +778,13 @@ section
 
 variable {α : Type*} [Monoid α] [MulSemiringAction α A] [SMulCommClass α R A]
 
-/-- The action on a submodule corresponding to applying the action to every element.
+/--
+The action on a submodule corresponding to applying the action to every element.
 
 This is available as an instance in the `Pointwise` locale.
 
-This is a stronger version of `Submodule.pointwiseDistribMulAction`. -/
+This is a stronger version of `Submodule.pointwiseDistribMulAction`.
+-/
 @[instance_reducible]
 protected def pointwiseMulSemiringAction : MulSemiringAction α (Submodule R A) where
   __ := Submodule.pointwiseDistribMulAction
@@ -854,7 +865,7 @@ section Quotient
 In fact, we define `x ∈ I / J` to be `∀ y ∈ J, x * y ∈ I` (see `mem_div_iff_forall_mul_mem`),
 which is equivalent to `x • J ⊆ I` (see `mem_div_iff_smul_subset`), but nicer to use in proofs.
 
-This is the general form of the ideal quotient, traditionally written $I : J$.
+This is the general form of the ideal quotient, traditionally written `I : J`.
 -/
 instance : Div (Submodule R A) :=
   ⟨fun I J =>
