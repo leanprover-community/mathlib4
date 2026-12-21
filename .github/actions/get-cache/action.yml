@@ -1,5 +1,5 @@
 # Get this commit's oleans, in two phases:
-#   1. Warm the cache from the `cache-snapshot` GitHub artifact (canonical repo only).
+#   1. Optionally warm the cache from the `cache-snapshot` GitHub artifact (canonical repo only).
 #   2. Fetch this commit's oleans from the remote cache with the trusted master-built binary.
 # The fetch is HEAD-scoped (reads only this commit's own cache scope). The warm is fail-safe
 # (any failure → just the remote fetch) and its source is hardcoded, so nothing can redirect
@@ -29,6 +29,20 @@ runs:
         HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       run: |
         set -uo pipefail
+
+        # Rise prewarms the local cache hourly. For PR builds, skip the snapshot
+        # lookup and leave run_id unset so the download step below also skips.
+        # Match the fork and branch events of "Predict PR runner" in build_template.yml.
+        if [[ "$RUNNER_NAME" == runner-rise-* ]]; then
+          case "$GITHUB_EVENT_NAME:$GITHUB_REF" in
+            push:refs/heads/master|push:refs/heads/staging|push:refs/heads/trying) ;;
+            pull_request_target:*|push:refs/heads/*)
+              echo "Skipping cache-snapshot on a Rise PR runner"
+              exit 0
+              ;;
+          esac
+        fi
+
         # `gh api` prints an error response on stdout and skips `--jq`. This wrapper prints
         # nothing when the call fails.
         api() { local out; out=$(gh api "$@" 2>/dev/null) && printf '%s\n' "${out}"; }
@@ -130,8 +144,8 @@ runs:
           -- bash -euo pipefail -c \
           'rm -rf .lake/build/lib/lean/Mathlib; exec "${CACHE_BIN}" --repo="${CACHE_REPO}" get' \
           2>&1 | tee "${log}"
-        # Warmth = how much the snapshot covered HEAD: files already cached locally
-        # (just decompressed) vs downloaded. Parsed best-effort from the log.
+        # Count local hits from all sources (runner, staging and snapshot) and
+        # attempted downloads. Parse the log on a best-effort basis.
         warm=$(grep -oE 'Decompressing [0-9]+ already-cached' "${log}" | grep -oE '[0-9]+' | head -1 || true)
         cold=$(grep -oE 'Attempting to download [0-9]+' "${log}" | grep -oE '[0-9]+' | head -1 || true)
         echo "Cache warmth: ${warm:-0} already-cached (warm) / ${cold:-0} downloaded (cold)"
