@@ -147,7 +147,7 @@ protected noncomputable abbrev field {R} [CommRing R] (I : Ideal R) [I.IsMaximal
     __ := Quotient.divisionRing I }
 
 /-- If the quotient by an ideal is a field, then the ideal is maximal. -/
-theorem maximal_of_isField {R} [Ring R] (I : Ideal R) [I.IsTwoSided] (hqf : IsField (R ⧸ I)) :
+theorem maximal_of_isField (hqf : IsField (R ⧸ I)) :
     I.IsMaximal := by
   apply Ideal.isMaximal_iff.2
   constructor
