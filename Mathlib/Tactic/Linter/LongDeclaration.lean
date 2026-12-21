@@ -10,7 +10,7 @@ module
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-meta import Lean.Elab.Command
+public meta import Lean.Linter.Basic
 
 /-!
 # A linter for long commands

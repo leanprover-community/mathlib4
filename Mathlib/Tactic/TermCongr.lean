@@ -6,6 +6,8 @@ Authors: Kyle Miller
 module
 
 public import Mathlib.Lean.Meta.CongrTheorems
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 /-! # `congr(...)` congruence quotations
 

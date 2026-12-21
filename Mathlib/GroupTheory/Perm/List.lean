@@ -6,9 +6,10 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.GroupTheory.Perm.Support.Basic
-public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
 import Mathlib.Algebra.Order.Group.Nat
+public import Mathlib.Data.Finset.Card
+public import Mathlib.GroupTheory.Perm.Support.Finset.Basic
 
 /-!
 # Permutations from a list

@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Star.Orthogonal
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 /-!
 # Star-orthogonality and the continuous functional calculus

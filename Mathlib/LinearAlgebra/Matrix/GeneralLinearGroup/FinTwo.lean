@@ -6,6 +6,7 @@ Authors: David Loeffler
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Classification of elements of `GL (Fin 2) R`

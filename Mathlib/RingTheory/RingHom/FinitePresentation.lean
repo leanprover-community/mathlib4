@@ -9,7 +9,6 @@ public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.LocalProperties.Basic
 
 import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
-import Mathlib.RingTheory.Localization.Finiteness
 
 /-!
 # The meta properties of finitely-presented ring homomorphisms.

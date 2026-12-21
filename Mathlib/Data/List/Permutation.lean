@@ -8,12 +8,12 @@ module
 public import Mathlib.Data.List.Duplicate
 public import Mathlib.Data.Nat.Factorial.Basic
 
-import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.List.Count
 import Mathlib.Data.List.Induction
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Finiteness.Attr
+public import Mathlib.Tactic.Linter.Style
 
 /-!
 # Permutations of a list

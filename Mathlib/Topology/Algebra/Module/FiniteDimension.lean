@@ -9,7 +9,6 @@ public meta import Lean.Meta.Tactic.Rfl
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.RingTheory.Finiteness.Cofinite
-public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology

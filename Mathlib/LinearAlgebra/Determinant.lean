@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.LinearAlgebra.Dual.Basis
 
 /-!
 # Determinant of families of vectors

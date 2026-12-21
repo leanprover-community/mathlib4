@@ -6,10 +6,11 @@ Authors: Kenny Lau
 module
 
 public import Mathlib.Algebra.Group.InjSurj
-public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Algebra.Opposites
 
 import Mathlib.Tactic.Conv
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Commute.Defs
 
 /-!
 # Group structures on the multiplicative and additive opposites

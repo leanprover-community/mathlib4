@@ -5,10 +5,11 @@ Authors: Anne Baanen, Ashvni Narayanan
 -/
 module
 
-public import Mathlib.FieldTheory.RatFunc.Valuation -- import originally for deprecation, TODO: shake
 
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 
 /-!
 # Function fields

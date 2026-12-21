@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Eigenvalues are the roots of the minimal polynomial.

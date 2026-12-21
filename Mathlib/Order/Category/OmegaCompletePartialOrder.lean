@@ -6,7 +6,7 @@ Authors: Simon Hudon
 module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
-public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Category of types with an omega complete partial order

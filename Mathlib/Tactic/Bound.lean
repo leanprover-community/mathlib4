@@ -9,6 +9,7 @@ public meta import Aesop
 public meta import Mathlib.Tactic.Bound.Attribute
 public meta import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Tactic.Linarith.Frontend
+public import Mathlib.Tactic.Bound.Attribute
 
 /-!
 # The `bound` tactic

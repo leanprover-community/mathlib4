@@ -5,7 +5,7 @@ Authors: Julian Kuelshammer
 -/
 module
 
-public import Mathlib.Algebra.Group.Semigroup
+public import Mathlib.Init
 
 /-!
 # Instances on pempty

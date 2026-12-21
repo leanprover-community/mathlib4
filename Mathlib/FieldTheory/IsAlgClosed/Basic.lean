@@ -10,6 +10,7 @@ public import Mathlib.FieldTheory.Perfect
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Algebraically Closed Field

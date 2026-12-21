@@ -5,9 +5,9 @@ Authors: Patrick Massot, Kim Morrison, Mario Carneiro
 -/
 module
 
-public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.CategoryTheory.Types.Basic
 
 /-!
 # Category instance for topological spaces

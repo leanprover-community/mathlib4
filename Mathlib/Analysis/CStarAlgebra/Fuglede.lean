@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.CStarAlgebra.Exponential
 
 /-! # The Fuglede–Putnam–Rosenblum theorem
 

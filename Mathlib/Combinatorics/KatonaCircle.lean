@@ -9,7 +9,6 @@ public import Mathlib.Data.Finset.Density
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Nat.Choose.Cast
 
-import Mathlib.Data.Fintype.Prod
 
 /-!
 # The Katona circle method

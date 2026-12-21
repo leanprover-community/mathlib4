@@ -6,7 +6,7 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.DualNumber
-public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
 
 /-!
 # Matrices of dual numbers are isomorphic to dual numbers over matrices
