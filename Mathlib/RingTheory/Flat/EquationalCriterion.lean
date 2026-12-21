@@ -158,8 +158,8 @@ theorem tfae_equational_criterion : List.TFAE [
     refine ⟨k, fun i ↦ a' (single i 1), fun j ↦ y' (single j 1), fun i ↦ ?_, fun j ↦ ?_⟩
     · simpa [x', ← map_smul, ← map_sum, smul_single] using
         congr($ha'y' (.single i 1))
-    · simp_rw [← smul_eq_mul, ← smul_apply, ← map_smul, ← sum_apply, ← map_sum, smul_single,
-        smul_eq_mul, mul_one,
+    · simp_rw [← smul_eq_mul, ← smul_apply (F := Fin k →₀ R), ← map_smul, ← sum_apply, ← map_sum,
+        smul_single, smul_eq_mul, mul_one,
         ← (fun _ ↦ equivFunOnFinite_symm_apply_apply _ _ : ∀ x, f' x = f x), univ_sum_single]
       simpa using congr($ha' j)
   tfae_finish

@@ -130,9 +130,7 @@ theorem polar_singleton {a : E} : B.polar {a} = { y | ‖B a y‖ ≤ 1 } := le_
 theorem mem_polar_singleton {x : E} (y : F) : y ∈ B.polar {x} ↔ ‖B x y‖ ≤ 1 := by
   simp only [polar_singleton, Set.mem_ofPred_eq]
 
-theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by
-  simp only [polar_singleton, map_zero, LinearMap.zero_apply, norm_zero, zero_le_one,
-    Set.ofPred_true]
+theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by simp
 
 @[simp]
 lemma polar_insert_zero (s : Set E) : B.polar (insert 0 s) = B.polar s := by
@@ -174,8 +172,7 @@ theorem polar_univ (h : SeparatingRight B) : B.polar Set.univ = {(0 : F)} := by
   rcases NormedField.exists_norm_lt 𝕜 hε with ⟨c, hc, hcε⟩
   calc
     ‖B x y‖ = ‖c‖ * ‖B (c⁻¹ • x) y‖ := by
-      rw [B.map_smul, LinearMap.smul_apply, smul_eq_mul, norm_mul, norm_inv,
-        mul_inv_cancel_left₀ hc.ne']
+      rw [B.map_smul, smul_apply, smul_eq_mul, norm_mul, norm_inv, mul_inv_cancel_left₀ hc.ne']
     _ ≤ ε * 1 := by gcongr; exact hy _ trivial
     _ = ε := mul_one _
 
