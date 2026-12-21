@@ -497,7 +497,7 @@ coefficients. At a pole of order `k` of `f`, either the monic expression has a p
 least `d k`, or the leading term is cancelled and some coefficient has a pole of order at least `k`.
 -/
 theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 → 𝕜} {d : ℕ}
-    (hf : MeromorphicOn f U) (ha : ∀ j, MeromorphicOn (a j) U) :
+    (hf : MeromorphicOn f U) (ha : ∀ j < d, MeromorphicOn (a j) U) :
     d • (divisor f U)⁻
       ≤ (divisor (f ^ d + ∑ j ∈ range d, a j * f ^ j) U)⁻
         + d • ∑ j ∈ range d, (divisor (a j) U)⁻ := by
@@ -514,8 +514,7 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
     Finset.sum_apply, divisor_apply hf hz, divisor_apply hh hz, hdiv]
   simp only [nsmul_eq_mul]
-  have hpos : 0 ≤ ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
-    sum_nonneg fun _ _ ↦ negPart_nonneg _
+  have hpos : 0 ≤ ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ := by positivity
   have hdpos : 0 ≤ (d : ℤ) * ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
     mul_nonneg (Nat.cast_nonneg d) hpos
   have hh₀ : 0 ≤ ((meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z).untop₀)⁻ :=
@@ -552,8 +551,8 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     have hm0 : m ≤ 0 := hle.trans (mul_nonpos_of_nonneg_of_nonpos (by linarith) h0.le)
     have hmn : -n ≤ -m := by nlinarith
     simp only [WithTop.untop₀_coe, negPart_eq_neg.2 hm0] at hsingle
-    have : (d : ℤ) * -n ≤ (d : ℤ) * ∑ i ∈ range d, ((meromorphicOrderAt (a i) z).untop₀)⁻ :=
-      mul_le_mul_of_nonneg_left (hmn.trans hsingle) (Nat.cast_nonneg d)
+    have : (d : ℤ) * -n ≤ (d : ℤ) * ∑ i ∈ range d, ((meromorphicOrderAt (a i) z).untop₀)⁻ := by
+      grw [hmn, hsingle]
     linarith
 
 /-- In `WithTop ℤ`, every element is bounded below by minus the negative part of its
@@ -614,7 +613,7 @@ theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 →
       · subst hj0
         simp only [Nat.cast_zero, zero_mul, add_zero, WithTop.coe_le_coe]
         linarith
-      · rw [WithTop.mul_top (by exact_mod_cast hj0.ne')]
+      · rw [WithTop.mul_top (mod_cast hj0.ne')]
         simp
     | coe n =>
     simp only [hn, WithTop.untop₀_coe] at hN hdX
