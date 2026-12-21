@@ -332,7 +332,7 @@ def dualAnnihilator {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M
 @[simp]
 theorem mem_dualAnnihilator (φ : Module.Dual R M) : φ ∈ W.dualAnnihilator ↔ ∀ w ∈ W, φ w = 0 := by
   simp_rw [dualAnnihilator, LinearMap.mem_ker, LinearMap.ext_iff, dualRestrict_apply,
-    Subtype.forall, LinearMap.zero_apply]
+    Subtype.forall, zero_apply]
 
 /-- That $`\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)`.
 This is the definition of the dual annihilator of the submodule `W`. -/
@@ -472,8 +472,8 @@ variable (f : M₁ →ₗ[R] M₂)
 theorem ker_dualMap_eq_dualAnnihilator_range :
     LinearMap.ker f.dualMap = (range f).dualAnnihilator := by
   ext
-  simp_rw [mem_ker, LinearMap.ext_iff, Submodule.mem_dualAnnihilator,
-    ← SetLike.mem_coe, coe_range, Set.forall_mem_range, dualMap_apply, LinearMap.zero_apply]
+  simp_rw [mem_ker, LinearMap.ext_iff, Submodule.mem_dualAnnihilator, ← SetLike.mem_coe, coe_range,
+    Set.forall_mem_range, dualMap_apply, zero_apply]
 
 theorem range_dualMap_le_dualAnnihilator_ker :
     LinearMap.range f.dualMap ≤ (ker f).dualAnnihilator := by
