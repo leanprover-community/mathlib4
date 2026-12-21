@@ -103,37 +103,6 @@ theorem traceOfBasis_def (A : E →L[𝕜] E) {ι : Type*} (b : HilbertBasis ι 
     traceOfBasis A b = ∑' i, ⟪b i, A (b i)⟫_𝕜 :=
   rfl
 
-section Complex
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι : Type*}
-    (b : HilbertBasis ι ℂ H) :
-    traceOfBasis A b = (∑' i, ‖CFC.sqrt A (b i)‖ₑ ^ 2).toReal := by
-  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ by finiteness, Complex.ofReal_tsum]
-  refine tsum_congr fun i ↦ ?_
-  conv_lhs => rw [← CFC.sqrt_mul_sqrt_self A hA.nonneg, mul_apply_eq_comp,
-    ← (CFC.sqrt_nonneg A).isSelfAdjoint.isSymmetric.apply_clm]
-  simp [inner_self_eq_norm_sq_to_K]
-
-theorem IsPositive.traceOfBasis_eq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι ι' : Type*}
-    (b : HilbertBasis ι ℂ H) (b' : HilbertBasis ι' ℂ H) :
-    traceOfBasis A b = traceOfBasis A b' := by
-  have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
-  rw [hA.traceOfBasis_eq_tsum_eNorm_sq, hA.traceOfBasis_eq_tsum_eNorm_sq,
-    ← tsum_eNorm_sq_adjoint _ b b', h]
-
-end Complex
-
-theorem IsPositive.traceOfBasis_eq_toReal_tsum {A : E →L[𝕜] E} (hA : A.IsPositive) {ι : Type*}
-    (b : HilbertBasis ι 𝕜 E) :
-    traceOfBasis A b = (∑' i, ENNReal.ofReal (RCLike.re ⟪b i, A (b i)⟫_𝕜)).toReal := by
-  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ ENNReal.ofReal_ne_top, RCLike.ofReal_tsum]
-  refine tsum_congr fun i ↦ ?_
-  obtain ⟨hre, him⟩ := RCLike.nonneg_iff.mp (hA.inner_nonneg_right (b i))
-  rw [ENNReal.toReal_ofReal hre]
-  exact (RCLike.conj_eq_iff_re.mp (RCLike.conj_eq_iff_im.mpr him)).symm
-
 variable [CompleteSpace E]
 
 variable (𝕜 E) in
@@ -189,6 +158,16 @@ section IsPositive
 
 variable {A B : E →L[𝕜] E}
 
+omit [CompleteSpace E] in
+theorem IsPositive.traceOfBasis_eq_toReal_tsum {A : E →L[𝕜] E} (hA : A.IsPositive) {ι : Type*}
+    (b : HilbertBasis ι 𝕜 E) :
+    traceOfBasis A b = (∑' i, ENNReal.ofReal (RCLike.re ⟪b i, A (b i)⟫_𝕜)).toReal := by
+  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ ENNReal.ofReal_ne_top, RCLike.ofReal_tsum]
+  refine tsum_congr fun i ↦ ?_
+  obtain ⟨hre, him⟩ := RCLike.nonneg_iff.mp (hA.inner_nonneg_right (b i))
+  rw [ENNReal.toReal_ofReal hre]
+  exact (RCLike.conj_eq_iff_re.mp (RCLike.conj_eq_iff_im.mpr him)).symm
+
 theorem IsPositive.trace_nonneg (hA : A.IsPositive) : 0 ≤ A.trace :=
   tsum_nonneg fun _ ↦ hA.inner_nonneg_right _
 
@@ -204,6 +183,22 @@ end IsPositive
 section Complex
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem IsPositive.traceOfBasis_eq_tsum_eNorm_sq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι : Type*}
+    (b : HilbertBasis ι ℂ H) :
+    traceOfBasis A b = (∑' i, ‖CFC.sqrt A (b i)‖ₑ ^ 2).toReal := by
+  rw [traceOfBasis_def, ENNReal.tsum_toReal_eq fun _ ↦ by finiteness, Complex.ofReal_tsum]
+  refine tsum_congr fun i ↦ ?_
+  conv_lhs => rw [← CFC.sqrt_mul_sqrt_self A hA.nonneg, mul_apply_eq_comp,
+    ← (CFC.sqrt_nonneg A).isSelfAdjoint.isSymmetric.apply_clm]
+  simp [inner_self_eq_norm_sq_to_K]
+
+theorem IsPositive.traceOfBasis_eq {A : H →L[ℂ] H} (hA : A.IsPositive) {ι ι' : Type*}
+    (b : HilbertBasis ι ℂ H) (b' : HilbertBasis ι' ℂ H) :
+    traceOfBasis A b = traceOfBasis A b' := by
+  have h : (CFC.sqrt A).adjoint = CFC.sqrt A := (CFC.sqrt_nonneg A).isSelfAdjoint
+  rw [hA.traceOfBasis_eq_tsum_eNorm_sq, hA.traceOfBasis_eq_tsum_eNorm_sq,
+    ← tsum_eNorm_sq_adjoint _ b b', h]
 
 theorem IsPositive.trace_eq_traceOfBasis {A : H →L[ℂ] H} (hA : A.IsPositive) {ι : Type*}
     (b : HilbertBasis ι ℂ H) : trace A = traceOfBasis A b := by
