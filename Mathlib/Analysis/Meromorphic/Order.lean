@@ -724,7 +724,7 @@ theorem exists_meromorphicOrderAt_le_of_monic_lt {f : 𝕜 → 𝕜'} {a : ℕ �
     (hf : MeromorphicAt f x) (ha : ∀ j, MeromorphicAt (a j) x) (hn : meromorphicOrderAt f x = n)
     (hh : ((d * n : ℤ) : WithTop ℤ) <
       meromorphicOrderAt (f ^ d + ∑ j ∈ Finset.range d, a j * f ^ j) x) :
-    ∃ j ∈ Finset.range d, meromorphicOrderAt (a j) x ≤ (((d : ℤ) - j) * n : ℤ) := by
+    ∃ j < d, meromorphicOrderAt (a j) x ≤ (((d : ℤ) - j) * n : ℤ) := by
   by_contra! hcon
   have hterms : ∀ j ∈ Finset.range d, MeromorphicAt (a j * f ^ j) x :=
     fun j _ ↦ (ha j).mul (hf.pow j)

@@ -546,11 +546,10 @@ theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → �
     (hf.pow d).add (MeromorphicOn.sum fun j _ ↦ (ha j).mul (hf.pow j))
   rw [Function.locallyFinsuppWithin.le_def]
   intro z
-  by_cases hz : z ∈ U
-  swap
+  by_cases! hz : z \notin U
   · simp [hz]
-  have hdiv : ∀ j, divisor (a j) U z = (meromorphicOrderAt (a j) z).untop₀ :=
-    fun j ↦ divisor_apply (ha j) hz
+  have hdiv j : divisor (a j) U z = (meromorphicOrderAt (a j) z).untop₀ :=
+    divisor_apply (ha j) hz
   simp only [Function.locallyFinsuppWithin.coe_nsmul, Pi.smul_apply,
     Function.locallyFinsuppWithin.coe_add, Pi.add_apply,
     Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
