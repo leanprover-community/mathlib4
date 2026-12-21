@@ -64,7 +64,7 @@ if `M` acts simply transitively on `X` and there exists a `J`-covering that triv
 @[to_additive existing]
 class IsTorsor (J : GrothendieckTopology C) (M : C) [MonObj M] (X : C) [ModObj M X] where
   isHomogeneous : IsHomogeneous M X := by infer_instance
-  exists_coversTop : ∃ (I : Type max u v) (U : I → C),
+  exists_coversTop : ∃ (I : Type u) (U : I → C),
     J.CoversTop U ∧ ∀ (i : I), IsTrivialOver M X (U i)
 
 namespace IsTorsor
