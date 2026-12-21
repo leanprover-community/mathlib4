@@ -3,8 +3,10 @@ Copyright (c) 2021 Thomas Browning. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Thomas Browning
 -/
-import Mathlib.FieldTheory.AbelRuffini
-import Mathlib.RingTheory.Polynomial.Selmer
+module
+
+public import Mathlib.FieldTheory.AbelRuffini
+public import Mathlib.RingTheory.Polynomial.Selmer
 
 /-!
 # Construction of an algebraic number that is not solvable by radicals
@@ -31,7 +33,8 @@ attribute [local instance] splits_ℚ_ℂ
 noncomputable def quintic : ℚ[X] := X ^ 5 - X - 1
 
 theorem degree_quintic : quintic.degree = 5 := by
-  rw [quintic]; compute_degree <;> norm_num
+  rw [quintic]
+  compute_degree!
 
 theorem irreducible_quintic : Irreducible quintic :=
   X_pow_sub_X_sub_one_irreducible_rat (by norm_num)
