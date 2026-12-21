@@ -9,9 +9,6 @@ public import Mathlib.Data.ENat.WithBot
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Krull dimensions of (commutative) rings
 
