@@ -381,6 +381,53 @@ theorem _root_.IsSelfAdjoint.isSymmetric_linearPMap {A : E →ₗ.[𝕜] E} (hA 
   (isSymmetric_iff_le_adjoint (IsSelfAdjoint.dense_domain hA)).mpr
       (le_of_eq (isSelfAdjoint_def.mp hA).symm)
 
+/-- A symmetric operator that is surjective has dense domain. -/
+theorem IsSymmetric.dense_domain_of_surjective
+    {A : E →ₗ.[𝕜] E}
+    (hA_symm : IsSymmetric A)
+    (hA_surj : Function.Surjective (fun x : A.domain => A x)) :
+    Dense (A.domain : Set E) := by
+  rw [Submodule.dense_iff_topologicalClosure_eq_top,
+    Submodule.topologicalClosure_eq_top_iff]
+  rw [Submodule.eq_bot_iff]
+  intro y hy
+  rw [Submodule.mem_orthogonal] at hy
+  rcases hA_surj y with ⟨x, hx⟩
+  dsimp at hx
+  rcases hA_surj x with ⟨u, hu⟩
+  dsimp at hu
+  specialize hy u u.property
+  rw [← hx, ← hA_symm, hu] at hy
+  simp at hy
+  simpa [hy] using hx.symm
+
+/-- A symmetric operator that is surjective is self-adjoint. -/
+theorem IsSymmetric.isSelfAdjoint_of_surjective
+    {A : E →ₗ.[𝕜] E}
+    (hA_symm : IsSymmetric A)
+    (hA_surj : Function.Surjective (fun x : A.domain => A x)) :
+    IsSelfAdjoint A := by
+  have hA_dense := hA_symm.dense_domain_of_surjective hA_surj
+  ext x
+  constructor
+  · intro hx
+    change x ∈ A.adjoint.domain at hx
+    rw [mem_adjoint_domain_iff_exists x] at hx
+    rcases hx with ⟨y, hy⟩
+    rcases hA_surj y with ⟨x', hx'⟩
+    dsimp at hx'
+    have hxx': x = (x' : E) := by
+      apply ext_inner_right 𝕜
+      intro v
+      rcases hA_surj v with ⟨u, hu⟩
+      dsimp at hu
+      rw [← hu, ← hA_symm x' u, hx', hy u]
+    simp [hxx']
+  · intro hx
+    exact (hA_symm.le_adjoint hA_dense).1 hx
+  · symm
+    exact (hA_symm.le_adjoint hA_dense).2 rfl
+
 end Symmetric
 
 end LinearPMap
