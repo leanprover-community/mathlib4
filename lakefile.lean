@@ -1,7 +1,6 @@
 import Lake
 
 set_option doc.verso true
-set_option doc.verso.suggestions false
 
 open Lake DSL
 
@@ -51,7 +50,6 @@ abbrev mathlibLeanOptions := #[
     ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
     ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
     ⟨`doc.verso, true⟩, -- docs are written in Verso by default
-    ⟨`doc.verso.suggestions, false⟩,
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 

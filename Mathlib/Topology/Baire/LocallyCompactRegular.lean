@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.Sets.Compacts
 
-set_option doc.verso.suggestions false
-
 /-!
 # Second Baire theorem
 

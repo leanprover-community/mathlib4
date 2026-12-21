@@ -202,8 +202,6 @@ info: «Prop».le_of_imp' {α : Type} [PartialOrder α] (a b : α) (_h : b ≤ a
 #guard_msgs in
 #check Prop.le_of_imp'
 
-set_option doc.verso.suggestions false
-
 /-! Test the `to_dual_insert_cast` framework. -/
 
 @[to_dual lt_sum_eq_of_le']

@@ -2,8 +2,6 @@ module
 
 public import Mathlib.Util.AliasIn
 
-set_option doc.verso.suggestions false
-
 /-! Tests for the `@[alias_in]` attribute, within the module system  -/
 
 public section

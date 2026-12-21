@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Module.Prod
 public import Mathlib.Algebra.Module.Torsion.Free
 
-set_option doc.verso.suggestions false
-
 /-!
 # Product of torsion-free modules
 

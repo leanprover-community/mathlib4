@@ -1497,3 +1497,5 @@ universe v u in
 def ULift.orderIso {α : Type u} [Preorder α] :
     ULift.{v} α ≃o α :=
   Equiv.ulift.toOrderIso (fun _ _ ↦ id) (fun _ _ ↦ id)
+
+set_option linter.style.longFile 1700

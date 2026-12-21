@@ -30,8 +30,6 @@ variable (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
   -- `V` vector bundle
 
-set_option doc.verso.suggestions false
-
 /-! Tests for the `T%` elaborator, inserting calls to `TotalSpace.mk'` automatically. -/
 section TotalSpace
 

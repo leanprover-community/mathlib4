@@ -10,8 +10,6 @@ public import Mathlib.Data.Fintype.Order
 
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
-set_option doc.verso.suggestions false
-
 /-!
 # Results on order homomorphism classes and lattice operations
 -/

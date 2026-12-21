@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Nakayama
 
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas on idempotent finitely generated ideals
 -/

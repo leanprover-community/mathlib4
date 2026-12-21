@@ -11,8 +11,6 @@ public import Cache.Upload.Rclone
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 # The S3 backend
 

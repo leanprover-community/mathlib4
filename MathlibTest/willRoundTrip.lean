@@ -5,8 +5,6 @@ public import Mathlib.Lean.Name
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! Tests that if `Lean.Name.willRoundTrip` is true for a name, then it roundtrips. We do not
 insist that if `Lean.Name.willRoundTrip` is false, then it does _not_ roundtrip. -/
 

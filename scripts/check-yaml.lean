@@ -11,8 +11,6 @@ import Lean.Linter.Deprecated
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Script to check `undergrad.yaml`, `overview.yaml`, `100.yaml` and `1000.yaml`
 
 This assumes `yaml_check.py` has first translated these to `json` files.

@@ -9,8 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 
 import Mathlib.CategoryTheory.Functor.RegularEpi
 
-set_option doc.verso.suggestions false
-
 /-!
 # The category of simplicial sets is a regular epi category
 -/

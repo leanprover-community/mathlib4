@@ -130,8 +130,6 @@ end used
 
 section setOptionIn
 
-set_option doc.verso.suggestions false
-
 /-! Test workaround for lean4#11313 -/
 
 set_option linter.unusedDecidableInType false in

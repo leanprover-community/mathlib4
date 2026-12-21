@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # The complete lattice structure on two-sided ideals
 -/

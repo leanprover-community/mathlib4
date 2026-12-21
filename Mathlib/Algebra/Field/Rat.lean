@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.NNRat.Defs
 
-set_option doc.verso.suggestions false
-
 /-!
 # The rational numbers form a field
 

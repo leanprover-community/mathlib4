@@ -8,8 +8,6 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Interval.Finset.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals in a pi type
 

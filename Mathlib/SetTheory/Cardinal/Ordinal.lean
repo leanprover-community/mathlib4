@@ -8,8 +8,6 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.Principal
 
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinal arithmetic with cardinals
 

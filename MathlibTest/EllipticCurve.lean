@@ -6,8 +6,6 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! Test for kernel reduction of elliptic curve `nsmul`
 
 In `addOrderOf_basepoint`, the `decide` tests that the kernel is able to reduce the `nsmul`

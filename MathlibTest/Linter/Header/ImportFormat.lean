@@ -29,6 +29,4 @@ warning: Imports can be reformatted:
 Note: This linter can be disabled by writing `set_option linter.style.header.imports false` just after the import block.
 -/
 #guard_msgs in
-set_option doc.verso.suggestions false
-
 /-! -/

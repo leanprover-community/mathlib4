@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Order.Archimedean.Defs
 
 import Mathlib.Data.Rat.Floor
 
-set_option doc.verso.suggestions false
-
 /-!
 # Submonoids of archimedean monoids
 

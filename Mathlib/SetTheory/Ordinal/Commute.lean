@@ -7,8 +7,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Ordinal arithmetic commutativity
 

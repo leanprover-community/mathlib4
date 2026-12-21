@@ -10,8 +10,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 import Mathlib.Analysis.Normed.Group.Continuity
 
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sums and products in topological fields
 

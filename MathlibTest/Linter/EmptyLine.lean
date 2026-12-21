@@ -3,8 +3,6 @@ import Mathlib.Tactic.Linter.EmptyLine
 
 set_option linter.style.emptyLine true
 
-set_option doc.verso.suggestions false
-
 /-!
 -/
 

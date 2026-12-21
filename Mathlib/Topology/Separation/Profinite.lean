@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
-set_option doc.verso.suggestions false
-
 /-!
 # Separation properties: profinite spaces
 -/

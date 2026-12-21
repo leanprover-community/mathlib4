@@ -10,8 +10,6 @@ set_option doc.verso.suggestions false
 
 open Matrix CartanMatrix
 
-set_option doc.verso.suggestions false
-
 /-! # Literals over `ℤ` -/
 
 -- No edge from `0` to `1`, so the search from `0` fails.

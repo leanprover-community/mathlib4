@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Additional instances for two-sided ideals.
 -/

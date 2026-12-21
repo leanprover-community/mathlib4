@@ -247,8 +247,6 @@ Note: This linter can be disabled with `set_option linter.upstreamableDecl false
 #guard_msgs in
 private def propose_to_move_this_private_def : ℕ := 0
 
-set_option doc.verso.suggestions false
-
 /-! Structures and inductives should be treated just like definitions:
 no warnings by default, unless we enable the option. -/
 

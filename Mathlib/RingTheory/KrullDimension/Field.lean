@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.KrullDimension.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # The Krull dimension of a field
 

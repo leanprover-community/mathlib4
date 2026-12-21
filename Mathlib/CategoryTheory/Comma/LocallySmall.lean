@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.EssentiallySmall
 
-set_option doc.verso.suggestions false
-
 /-!
 # Comma categories are locally small
 

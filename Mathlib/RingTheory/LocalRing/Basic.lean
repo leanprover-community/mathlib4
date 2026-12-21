@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.LocalRing.Defs
 
 import Mathlib.Algebra.Group.Units.Opposite
 
-set_option doc.verso.suggestions false
-
 /-!
 # Local rings
 

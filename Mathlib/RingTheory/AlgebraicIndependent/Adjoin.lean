@@ -8,8 +8,6 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic Independence
 

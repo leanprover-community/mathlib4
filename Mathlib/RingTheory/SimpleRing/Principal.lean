@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.SimpleRing.Field
 
 import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
-set_option doc.verso.suggestions false
-
 /-!
 # A commutative simple ring is a principal ideal domain
 

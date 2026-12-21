@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
-set_option doc.verso.suggestions false
-
 /-!
 # Results on the eigenvalue 0
 

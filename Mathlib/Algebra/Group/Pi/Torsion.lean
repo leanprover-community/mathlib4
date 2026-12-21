@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Group.Torsion
 
-set_option doc.verso.suggestions false
-
 /-!
 # Torsion of products
 

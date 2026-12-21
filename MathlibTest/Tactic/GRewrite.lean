@@ -190,8 +190,6 @@ end dvd
 
 section wildcard
 
-set_option doc.verso.suggestions false
-
 /-! Rewriting at a wildcard `*`, i.e. `grw [h] at *`, will sometimes include a rewrite at `h` itself
 and sometimes not, according to whether the generalized rewrite is valid or not; this is the case
 approximately (not exactly) when the relation in the type of `h` is an equivalence relation.  See

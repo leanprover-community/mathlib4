@@ -68,8 +68,6 @@ example [Ring R] : (1 : R[X]).coeff n = if n = 0 then 1 else 0 := by compute_deg
 
 example [Ring R] (h : (0 : R) = 6) : (1 : R[X]).coeff 1 = 6 := by compute_degree!
 
-set_option doc.verso.suggestions false
-
 /-! Test error messages -/
 
 /--

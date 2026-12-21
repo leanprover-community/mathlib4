@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 
-set_option doc.verso.suggestions false
-
 /-!
 # Indexed product of uniform spaces
 -/

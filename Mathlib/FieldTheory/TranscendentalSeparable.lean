@@ -7,8 +7,6 @@ module
 
 public import Mathlib.FieldTheory.SeparablyGenerated
 
-set_option doc.verso.suggestions false
-
 /-!
 # Transcendental separable extensions
 

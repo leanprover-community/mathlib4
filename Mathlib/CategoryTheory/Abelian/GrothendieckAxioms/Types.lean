@@ -9,8 +9,6 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
-set_option doc.verso.suggestions false
-
 /-!
 # The category of types satisfies Grothendieck's AB5 axiom
 

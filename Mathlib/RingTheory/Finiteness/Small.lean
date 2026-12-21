@@ -8,8 +8,6 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
-set_option doc.verso.suggestions false
-
 /-! # Smallness properties of modules and algebras -/
 
 public section

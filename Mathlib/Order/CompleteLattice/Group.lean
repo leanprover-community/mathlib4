@@ -10,8 +10,6 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 
-set_option doc.verso.suggestions false
-
 /-! # Complete lattices and groups -/
 
 public section

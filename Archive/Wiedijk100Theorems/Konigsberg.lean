@@ -9,8 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Trails
 public import Mathlib.Tactic.DeriveFintype
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso.suggestions false
-
 /-!
 # The Königsberg bridges problem
 

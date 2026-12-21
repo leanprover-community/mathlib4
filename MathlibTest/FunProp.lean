@@ -14,8 +14,6 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Main test file for `fun_prop`
 
 Use this file for `fun_prop` tests that depend on mathlib

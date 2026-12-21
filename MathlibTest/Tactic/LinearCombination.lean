@@ -19,8 +19,6 @@ local notation "ℝ" => Real
 @[instance] axiom Real.linearOrder : LinearOrder ℝ
 @[instance] axiom Real.isStrictOrderedRing : IsStrictOrderedRing ℝ
 
-set_option doc.verso.suggestions false
-
 /-! # Simple Cases with ℤ and two or less equations -/
 
 example (x y : ℤ) (h1 : 3 * x + 2 * y = 10) : 3 * x + 2 * y = 10 := by

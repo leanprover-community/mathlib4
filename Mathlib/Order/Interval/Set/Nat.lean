@@ -9,8 +9,6 @@ public import Mathlib.Data.Set.Card
 
 import Mathlib.Order.Interval.Finset.Nat
 
-set_option doc.verso.suggestions false
-
 /-!
 # Finite intervals of naturals
 

@@ -8,8 +8,6 @@ module
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Guide: Conversion mode tactic
 
 This is a curated guide to point you toward how `conv` mode works and what tactics are available.

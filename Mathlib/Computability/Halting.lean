@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Computability.RE
 
-set_option doc.verso.suggestions false
-
 /-!
 # Computability theory and the halting problem
 

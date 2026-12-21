@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.RCLike.Inner
 
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonality of characters of a finite abelian group
 

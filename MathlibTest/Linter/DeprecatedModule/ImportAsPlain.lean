@@ -7,8 +7,6 @@ import MathlibTest.Linter.DeprecatedModule.ImportBase
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 This file imports a deprecated module with a plain `import`.
 -/

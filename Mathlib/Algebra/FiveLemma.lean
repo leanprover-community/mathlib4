@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # The five lemma in terms of modules
 

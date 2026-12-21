@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Hofer's lemma
 

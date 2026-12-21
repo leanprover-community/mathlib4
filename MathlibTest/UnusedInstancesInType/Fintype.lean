@@ -112,8 +112,6 @@ end used
 
 section importFintypeOfFinite
 
-set_option doc.verso.suggestions false
-
 /-!
 Checks that `Fintype.ofFinite` is located in `Mathlib.Data.Fintype.EquivFin`, which is relevant for the message displayed in `MathlibTest.UnusedInstancesInType.Fintype.NeedingImport`.
 

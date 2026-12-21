@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subsemigroup.Operations
 public import Mathlib.GroupTheory.Subsemigroup.Center
 
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about subsemigroups
 

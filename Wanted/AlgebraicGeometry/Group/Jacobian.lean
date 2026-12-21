@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso.suggestions false
+
 /-
 Preliminary design for Jacobians in algebraic geometry.
 
@@ -59,8 +61,6 @@ def_wanted Jacobian (C : Over (Spec (.of k))) [IsProper C.hom]
     Over (Spec (.of k))
 
 namespace Jacobian
-
-set_option doc.verso.suggestions false
 
 /-! # The Jacobian of `C` is an abelian variety. -/
 

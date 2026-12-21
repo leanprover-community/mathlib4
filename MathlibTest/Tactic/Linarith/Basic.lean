@@ -745,8 +745,6 @@ end findSquares
 example (x : Int) (h : x = -2) : x = no_index(-2) := by
   linarith [h]
 
-set_option doc.verso.suggestions false
-
 /-! # `linarith?` suggestions -/
 
 /--

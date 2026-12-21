@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.ContinuousOn
 
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of piecewise defined functions
 -/

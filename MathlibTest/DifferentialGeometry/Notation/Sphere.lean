@@ -6,8 +6,6 @@ public import Mathlib.Geometry.Manifold.Notation
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Tests for the differential geometry elaborators for spheres in metric spaces
 
 *Note.*

@@ -6,8 +6,6 @@ public import Mathlib.Tactic.FastInstance
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 From `v4.23.0-rc2` through to `nightly-2025-09-02`, `grind` panicked here.
 

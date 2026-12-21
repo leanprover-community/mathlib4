@@ -155,8 +155,6 @@ end term
 
 section deprecation
 
-set_option doc.verso.suggestions false
-
 /-! This section tests the deprecation of "goal-style" `tfae_have` syntax. -/
 
 /--

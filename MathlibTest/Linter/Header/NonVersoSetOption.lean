@@ -5,8 +5,6 @@ set_option linter.style.header true
 /--
 warning: The module doc-string for a file should be the first command after the imports
 and any necessary `set_option` commands.
-set_option doc.verso.suggestions false
-
 Please, add a module doc-string (`/-! ... -/`) before `set_option linter.omit true`.
 
 Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.

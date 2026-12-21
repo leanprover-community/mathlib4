@@ -6,8 +6,6 @@ set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
 
-set_option doc.verso.suggestions false
-
 /-!
 Basic subsingleton instances
 -/

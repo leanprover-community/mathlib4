@@ -10,8 +10,6 @@ public import Cache.Upload.Defs
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 # The upload operation
 

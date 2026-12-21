@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.Algebra.Ring.PUnit
 
-set_option doc.verso.suggestions false
-
 /-!
 # Instances on PUnit
 

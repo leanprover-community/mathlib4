@@ -29,8 +29,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Tests for the `positivity` tactic
 
 This tactic proves goals of the form `0 ≤ a` and `0 < a`.

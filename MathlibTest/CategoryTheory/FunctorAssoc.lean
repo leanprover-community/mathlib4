@@ -15,8 +15,6 @@ class Foo (F : C₁ ⥤ C₂) where
 
 variable (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) (H : C₃ ⥤ C₄)
 
-set_option doc.verso.suggestions false
-
 /-!
 The purpose of these tests is to prevent diamonds in the situation where
 we have a typeclass (e.g. `Functor.Monoidal` or `Functor.CommShift`)

@@ -9,8 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Completeness of normed groups
 

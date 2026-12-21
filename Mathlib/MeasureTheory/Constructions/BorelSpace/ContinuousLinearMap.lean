@@ -9,8 +9,6 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-set_option doc.verso.suggestions false
-
 /-!
 # Measurable functions in normed spaces
 -/

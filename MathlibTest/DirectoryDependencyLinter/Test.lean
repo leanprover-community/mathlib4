@@ -12,8 +12,6 @@ set_option linter.style.header true
 /--
 warning: The module doc-string for a file should be the first command after the imports
 and any necessary `set_option` commands.
-set_option doc.verso.suggestions false
-
 Please, add a module doc-string (`/-! ... -/`) before `example :=
   trivial`.
 

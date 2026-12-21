@@ -7,8 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Presentable objects are stable under retracts
 -/

@@ -8,8 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
-set_option doc.verso.suggestions false
-
 /-!
 # Scheme-theoretically dominant morphisms
 

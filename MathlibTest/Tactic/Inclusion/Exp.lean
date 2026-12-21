@@ -29,8 +29,6 @@ example {x : ℝ} (hx : 1 ≤ x) : 2 ≤ Real.exp x := by dyadic_interval [prec 
 
 example (x : ℝ) : 0 ≤ Real.exp x := by dyadic_interval
 
-set_option doc.verso.suggestions false
-
 /-! The results of `Mathlib.Analysis.Complex.ExponentialBounds` on `exp` and `log 2`. Goals with a
 division of reals are rewritten first, since `dyadic_interval` has no division for `ℝ` yet. -/
 

@@ -8,8 +8,6 @@ set_option doc.verso.suggestions false
 set_option linter.unusedTactic false
 set_option linter.unusedVariables false
 
-set_option doc.verso.suggestions false
-
 /-!
 Basic check of `#check`
 -/

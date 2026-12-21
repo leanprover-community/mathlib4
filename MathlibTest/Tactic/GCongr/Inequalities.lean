@@ -21,8 +21,6 @@ set_option doc.verso.suggestions false
 namespace GCongrTests
 
 private axiom test_sorry : ∀ {α}, α
-set_option doc.verso.suggestions false
-
 /-! # Inequality tests for the `gcongr` tactic -/
 
 open Nat Finset

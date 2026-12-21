@@ -95,8 +95,6 @@ variable (Q : Set ℕ → Prop)
 #guard_msgs in
 #check (x : Nat) → α x
 
-set_option doc.verso.suggestions false
-
 /-!
 Disabling binder predicates
 -/

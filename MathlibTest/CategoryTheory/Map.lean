@@ -76,8 +76,6 @@ def one : Nat := 1
 @[map]
 lemma one_plus_one : 1 + 1 = 2 := rfl
 
-set_option doc.verso.suggestions false
-
 /-!
 `map_of%` pushes `Functor.map` through an equality and applies `simp only [Functor.map_comp, Functor.map_id]` on each
 side.

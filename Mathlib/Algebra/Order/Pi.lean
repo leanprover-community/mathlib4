@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Pi
 
-set_option doc.verso.suggestions false
-
 /-!
 # Pi instances for ordered groups and monoids
 

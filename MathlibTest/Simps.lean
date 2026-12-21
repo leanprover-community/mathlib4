@@ -1062,8 +1062,6 @@ example {M N} [One M] [One N] : (1 : M × N) = ⟨1, 1⟩ := by simp
 example {M N} [Zero M] [Zero N] : (0 : M × N) = ⟨0, 0⟩ := by simp
 
 section
-set_option doc.verso.suggestions false
-
 /-! Test `dsimp, simp` with the option `simpRhs` -/
 
 attribute [local simp] Nat.add

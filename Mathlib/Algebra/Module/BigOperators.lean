@@ -10,8 +10,6 @@ public import Mathlib.Data.Fintype.BigOperators
 
 import Mathlib.Algebra.Module.End
 
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sums over modules over a ring
 -/

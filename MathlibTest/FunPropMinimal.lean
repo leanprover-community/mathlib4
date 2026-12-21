@@ -14,8 +14,6 @@ public import Mathlib.Tactic.SuccessIfFailWithMsg
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Tests for the `fun_prop` tactic
 
 This file is designed for development of `fun_prop` and does not depend on most of mathlib. It

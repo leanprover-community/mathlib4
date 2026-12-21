@@ -5,8 +5,6 @@ import Mathlib.Init
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! Checks that some utilities are available already when importing `Mathlib.Init`. -/
 
 #guard_msgs (substring := true) in

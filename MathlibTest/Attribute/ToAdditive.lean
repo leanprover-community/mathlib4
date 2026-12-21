@@ -281,8 +281,6 @@ def fixedNumeralTest {α} [One α] :=
 def fixedNumeralTest2 {α} [One α] :=
   @OfNat.ofNat ((fun _ => ℕ) (1 : α)) 1 (@One.toOfNat1 ((fun _ => ℕ) (1 : α)) _)
 
-set_option doc.verso.suggestions false
-
 /-! Test the namespace bug (https://github.com/leanprover-community/mathlib4/pull/8733).
 This code should *not* generate a lemma
   `add_some_def.in_namespace`. -/

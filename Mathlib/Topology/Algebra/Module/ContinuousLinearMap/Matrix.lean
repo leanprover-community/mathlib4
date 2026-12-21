@@ -8,8 +8,6 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Instances.Matrix
 
-set_option doc.verso.suggestions false
-
 /-! # Continuous linear maps and matrices
 
 In this file we collect definitions and theorems about various maps for matrices as continuous

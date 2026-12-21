@@ -16,8 +16,6 @@ set_option doc.verso.suggestions false
 
 open ImportGraph
 
-set_option doc.verso.suggestions false
-
 /-!
 # Text-based style linters
 

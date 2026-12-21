@@ -25,8 +25,6 @@ notation3 "∀ᶠ " (...) " in " f ", " r:(scoped p => Filter.eventually p f) =>
 /-- info: ∀ᶠ (x : ℕ) in Filter.atTop, x < 3 : Prop -/
 #guard_msgs in #check ∀ᶠ x in Filter.atTop, x < 3
 
-set_option doc.verso.suggestions false
-
 /-!
 Test that `pp.tagAppFns` causes tokens to be tagged with head constant.
 -/

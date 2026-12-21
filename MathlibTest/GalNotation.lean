@@ -11,8 +11,6 @@ import Mathlib.Algebra.Field.ULift
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! Tests for the notation `Gal(L/K)`. -/
 
 universe uR uS uK uL

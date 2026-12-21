@@ -132,8 +132,6 @@ example (x y z : Nat) (h : x + y = z) : y + x = z := by
   · rw [Nat.add_comm]
   exact h
 
-set_option doc.verso.suggestions false
-
 /-! Check that we don't unfold at semireducible transparency: although `congr!` (which
 `convert` relies on) applies lemmas at reducible transparency, it used to call
 `assumption`/`rfl` at default transparency and solve too much.

@@ -5,8 +5,6 @@ import Mathlib.CategoryTheory.Yoneda
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 # Tests for the unification hints of `Mathlib/CategoryTheory/Yoneda.lean`
 

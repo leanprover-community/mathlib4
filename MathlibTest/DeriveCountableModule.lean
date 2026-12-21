@@ -6,8 +6,6 @@ import Mathlib.Tactic.DeriveCountable
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-!
 # Regression test: `deriving Countable` under the module system
 

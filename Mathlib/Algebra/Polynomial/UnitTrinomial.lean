@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.Coprime.Basic
 
 import Mathlib.Data.Int.Order.Units
 
-set_option doc.verso.suggestions false
-
 /-!
 # Unit Trinomials
 

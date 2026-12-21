@@ -9,8 +9,6 @@ import Mathlib.Tactic.Polynomial.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Tests for the `norm_matmul` simproc -/
 
 open Matrix

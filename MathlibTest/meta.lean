@@ -9,8 +9,6 @@ public import Mathlib.Tactic.Relation.Rfl
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-set_option doc.verso.suggestions false
-
 /-! # Tests for mathlib extensions to `Lean.Expr` and `Lean.Meta` -/
 
 namespace Tests

@@ -59,8 +59,6 @@ info: fun₀
 
 end PrettyPrinter
 
-set_option doc.verso.suggestions false
-
 /-! # (computable) number theory examples -/
 
 /-- info: fun₀ | 2 => 2 | 7 => 1 -/

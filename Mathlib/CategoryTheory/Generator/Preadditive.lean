@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.Generator.Basic
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
-set_option doc.verso.suggestions false
-
 /-!
 # Separators in preadditive categories
 

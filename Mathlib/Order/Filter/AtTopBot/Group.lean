@@ -11,8 +11,6 @@ public import Mathlib.Order.Filter.AtTopBot.Monoid
 
 import Mathlib.Order.Filter.AtTopBot.Map
 
-set_option doc.verso.suggestions false
-
 /-!
 # Convergence to ±infinity in ordered commutative groups
 -/

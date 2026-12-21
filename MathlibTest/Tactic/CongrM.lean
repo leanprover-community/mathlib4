@@ -13,8 +13,6 @@ set_option autoImplicit true
 
 section docs
 
-set_option doc.verso.suggestions false
-
 /-! These are the examples from the tactic documentation -/
 
 example {a b c d : ℕ} :

@@ -7,8 +7,6 @@ set_option doc.verso.suggestions false
 
 universe u
 
-set_option doc.verso.suggestions false
-
 /-!
 # Tests for `pp.mdata`
 

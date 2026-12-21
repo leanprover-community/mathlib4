@@ -8,8 +8,6 @@ set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
 
-set_option doc.verso.suggestions false
-
 /-! `convert` should not pop up goals about instances. -/
 example {a b c : ℕ} (hab : instLTNat.lt a b) : Nat.instLinearOrder.toLT.lt a c := by
   convert (preTransparency := .reducible) hab

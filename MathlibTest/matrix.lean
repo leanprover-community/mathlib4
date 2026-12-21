@@ -26,8 +26,6 @@ open Qq
 
 namespace Matrix
 
-set_option doc.verso.suggestions false
-
 /-! Test that the dimensions are inferred correctly, even for empty matrices -/
 section dimensions
 

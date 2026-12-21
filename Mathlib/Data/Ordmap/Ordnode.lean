@@ -1497,3 +1497,5 @@ def image {α β} [LE β] [DecidableLE β] (f : α → β) (t : Ordnode α) : Or
 end
 
 end Ordnode
+
+set_option linter.style.longFile 1700
