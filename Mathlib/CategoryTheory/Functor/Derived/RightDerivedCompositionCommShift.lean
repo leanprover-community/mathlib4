@@ -19,6 +19,7 @@ L₁|  L₂|   L₃|
   D₁ ⥤ D₂ ⥤ D₃
    RF₁₂   RF₂₃
 ```
+
 In the situation above, when we have natural transformations
 `α₁₂ : F₁₂ ⋙ L₂ ⟶ L₁ ⋙ RF₁₂`, `α₂₃ : F₂₃ ⋙ L₃ ⟶ L₂ ⋙ RF₂₃`,
 an isomorphism `e : F₁₂ ⋙ F₂₃ ≅ F₁₃` where `F₁₃ : C₁ ⥤ C₃`,

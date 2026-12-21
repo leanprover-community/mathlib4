@@ -23,7 +23,6 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
 @[expose] public section
 
-
 namespace FreeGroup
 
 variable {α : Type*}
