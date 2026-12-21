@@ -1113,9 +1113,6 @@ theorem NormedSpace.toLocallyConvexSpace' [NormedSpace 𝕜 E] [Module ℝ E] [I
   .ofBasisZero ℝ E _ _ Metric.nhds_basis_ball fun _ _ ↦ by
     simpa using (normSeminorm 𝕜 E).convex_ball 0 _
 
-instance NormedSpace.toLocallyConvexSpace_real [NormedSpace ℝ E] : LocallyConvexSpace ℝ E :=
-  .ofBasisZero ℝ E _ _ Metric.nhds_basis_ball fun _ _ ↦ by
-    simpa using (normSeminorm ℝ E).convex_ball 0 _
 
 end NormedSpace
 
