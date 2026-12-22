@@ -36,9 +36,9 @@ variable {C ι : Type*} [Category* C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
 lemma quasiIsoAt_of_colimitPresentation_of_isFiltered
     {K L : HomologicalComplex C c} (f : K ⟶ L) (i : ι)
-    (pK : ColimitPresentation J K) (pL : ColimitPresentation J L)
-    (φ : pK.diag ⟶ pL.diag) (hφ : ∀ (j : J), φ.app j ≫ pL.ι.app _ = pK.ι.app _ ≫ f)
-    (h : ∀ (j : J), QuasiIsoAt (φ.app j) i := by infer_instance) :
+    (pK : ColimitPresentation J K) (pL : ColimitPresentation J L) (φ : pK.diag ⟶ pL.diag)
+    (h : ∀ (j : J), QuasiIsoAt (φ.app j) i := by infer_instance)
+    (hφ : ∀ (j : J), φ.app j ≫ pL.ι.app _ = pK.ι.app _ ≫ f := by cat_disch) :
     QuasiIsoAt f i := by
   rw [quasiIsoAt_iff_isIso_homologyMap]
   exact (isomorphisms _).colimitsOfShape_le _
@@ -49,16 +49,15 @@ lemma quasiIsoAt_of_colimitPresentation_of_isFiltered
 
 lemma quasiIso_of_colimitPresentation_of_isFiltered
     {K L : HomologicalComplex C c} (f : K ⟶ L)
-    (pK : ColimitPresentation J K) (pL : ColimitPresentation J L)
-    (φ : pK.diag ⟶ pL.diag) (hφ : ∀ (j : J), φ.app j ≫ pL.ι.app _ = pK.ι.app _ ≫ f)
-    (h : ∀ (j : J), QuasiIso (φ.app j) := by infer_instance) :
+    (pK : ColimitPresentation J K) (pL : ColimitPresentation J L) (φ : pK.diag ⟶ pL.diag)
+    (h : ∀ (j : J), QuasiIso (φ.app j) := by infer_instance)
+    (hφ : ∀ (j : J), φ.app j ≫ pL.ι.app _ = pK.ι.app _ ≫ f := by cat_disch) :
     QuasiIso f where
-  quasiIsoAt i := quasiIsoAt_of_colimitPresentation_of_isFiltered f i pK pL φ hφ
+  quasiIsoAt i := quasiIsoAt_of_colimitPresentation_of_isFiltered f i pK pL φ
 
 instance : IsStableUnderColimitsOfShape (quasiIso C c) J where
   condition _ _ _ _ h₁ h₂ f hf φ hφ :=
-    quasiIso_of_colimitPresentation_of_isFiltered φ (.mk _ _ h₁) (.mk _ _ h₂) f
-      (fun j ↦ (hφ j).symm) hf
+    quasiIso_of_colimitPresentation_of_isFiltered φ (.mk _ _ h₁) (.mk _ _ h₂) f hf
 
 instance : IsStableUnderFilteredColimits.{w, w} (quasiIso C c) where
 
