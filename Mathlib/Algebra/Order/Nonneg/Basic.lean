@@ -181,6 +181,13 @@ theorem mk_eq_zero [Zero α] [Preorder α] {x : α} (hx : 0 ≤ x) :
     (⟨x, hx⟩ : Nonneg α) = 0 ↔ x = 0 :=
   Nonneg.ext_iff
 
+@[simp] lemma mk_zero [Zero α] [Preorder α] : (⟨0, le_rfl⟩ : Nonneg α) = 0 := rfl
+
+-- See note [specialised high priority simp lemma]
+@[simp high]
+protected lemma nonpos_iff_eq_zero [Zero α] [PartialOrder α] (a : Nonneg α) : a ≤ 0 ↔ a = 0 :=
+  ⟨fun h ↦ le_antisymm h a.val_nonneg, fun h ↦ h.symm ▸ a.val_nonneg⟩
+
 instance add [AddZeroClass α] [Preorder α] [AddLeftMono α] : Add (Nonneg α) :=
   ⟨fun x y => ⟨x + y, add_nonneg x.val_nonneg y.val_nonneg⟩⟩
 
@@ -236,6 +243,10 @@ theorem mk_eq_one {x : α} (hx : 0 ≤ x) :
   Nonneg.ext_iff
 
 end One
+
+instance [Zero α] [One α] [Preorder α] [ZeroLEOneClass α] [NeZero (1 : α)] :
+    Nontrivial (Nonneg α) where
+  exists_pair_ne := ⟨1, 0, fun h ↦ one_ne_zero congr($(h).val)⟩
 
 section Mul
 
@@ -316,6 +327,9 @@ instance addMonoidWithOne : AddMonoidWithOne (Nonneg α) :=
     toNatCast := Nonneg.natCast
     natCast_zero := by ext; simp
     natCast_succ := fun _ => by ext; simp }
+
+instance [CharZero α] : CharZero (Nonneg α) where
+  cast_injective _ _ h := Nat.cast_injective (R := α) congr($(h).val)
 
 end AddMonoidWithOne
 

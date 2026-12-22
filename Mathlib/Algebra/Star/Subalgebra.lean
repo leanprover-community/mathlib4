@@ -791,6 +791,10 @@ theorem range_eq_map_top (φ : A →⋆ₐ[R] B) : φ.range = (⊤ : StarSubalge
   StarSubalgebra.ext fun x =>
     ⟨by rintro ⟨a, ha⟩; exact ⟨a, by simp, ha⟩, by rintro ⟨a, -, ha⟩; exact ⟨a, ha⟩⟩
 
+@[simp]
+theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 end
 
 variable [StarModule R B]
