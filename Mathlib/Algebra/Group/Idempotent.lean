@@ -121,17 +121,24 @@ structure IdempotentElem (M : Type*) [Mul M] where
 
 namespace IdempotentElem
 
-instance {M : Type*} [Mul M] : CoeOut (IdempotentElem M) M where
+instance [Mul M] : CoeOut (IdempotentElem M) M where
   coe := IdempotentElem.val
 
 attribute [coe] val
 
 initialize_simps_projections IdempotentElem (val → coe, as_prefix coe)
 
+lemma coe_injective [Mul M] : Function.Injective (val : IdempotentElem M → M) :=
+  fun _ _ ↦ IdempotentElem.ext
+
+@[simp, norm_cast]
+lemma coe_inj [Mul M] {a b : IdempotentElem M} : (a : M) = b ↔ a = b :=
+  coe_injective.eq_iff
+
 @[simps (attr := norm_cast)]
 instance [MulOneClass M] : One (IdempotentElem M) where one := ⟨1, .one⟩
 
 end IdempotentElem
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.coe_one := IdempotentElem.coe_one

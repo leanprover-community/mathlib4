@@ -155,14 +155,14 @@ instance : Compl (IdempotentElem R) where compl a := ⟨1 - a, a.isIdempotentEle
 
 end IdempotentElem
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.coe_compl := IdempotentElem.coe_compl
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.compl_compl := IdempotentElem.compl_compl
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.zero_compl := IdempotentElem.compl_zero
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.one_compl := IdempotentElem.compl_one

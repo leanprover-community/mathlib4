@@ -42,5 +42,5 @@ instance [MulZeroClass M₀] : Zero (IdempotentElem M₀) where zero := ⟨0, .z
 
 end IdempotentElem
 
-@[deprecated (since := "2026-12-14")]
+@[deprecated (since := "2026-12-22")]
 alias IsIdempotentElem.coe_zero := IdempotentElem.coe_zero

@@ -228,15 +228,16 @@ instance : BooleanAlgebra (IdempotentElem R) where
 
 /-- In a commutative ring, the idempotents are in 1-1 correspondence with pairs of elements
 whose product is 0 and whose sum is 1. The correspondence is given by `a ↔ (a, 1 - a)`. -/
-def toIdempotentPair : IdempotentElem R ≃o IdempotentPair R where
+@[simps]
+def orderIsoIdempotentPair : IdempotentElem R ≃o IdempotentPair R where
   toFun a := ⟨a, 1 - a, by simp_rw [mul_sub, mul_one, a.isIdempotentElem.eq, sub_self],
     by rw [add_sub_cancel]⟩
   invFun a := ⟨a.fst, a.isIdempotentElem_fst⟩
   right_inv a := by ext; rfl
   map_rel_iff' := Iff.rfl
 
-@[deprecated (since := "2026-11-20")]
-alias _root_.OrderIso.isIdempotentElemMulZeroAddOne := IdempotentElem.toIdempotentPair
+@[deprecated (since := "2026-12-22")]
+alias _root_.OrderIso.isIdempotentElemMulZeroAddOne := IdempotentElem.orderIsoIdempotentPair
 
 end CommRing
 
@@ -246,13 +247,13 @@ section Deprecated
 
 variable [CommSemiring R] {a b : {a : R × R // a.1 * a.2 = 0 ∧ a.1 + a.2 = 1}}
 
-@[deprecated IdempotentPair.fst_ext +typeChanged (since := "2026-12-14")]
+@[deprecated IdempotentPair.fst_ext +typeChanged (since := "2026-12-22")]
 lemma mul_eq_zero_add_eq_one_ext_left (eq : a.val.1 = b.val.1) : a = b := by
   refine Subtype.ext <| Prod.ext_iff.mpr ⟨eq, eq_of_mul_eq_add_eq_one a.val.1 ?_ a.property.2 ?_⟩
   · rw [a.property.1, mul_comm, eq, b.property.1]
   · rw [eq, b.property.2]
 
-@[deprecated IdempotentPair.snd_ext +typeChanged (since := "2026-12-14")]
+@[deprecated IdempotentPair.snd_ext +typeChanged (since := "2026-12-22")]
 lemma mul_eq_zero_add_eq_one_ext_right (eq : a.val.2 = b.val.2) : a = b := by
   refine Subtype.ext <| Prod.ext_iff.mpr ⟨eq_of_mul_eq_add_eq_one a.val.2 ?_ ?_ ?_, eq⟩
   · rw [mul_comm, a.property.1, eq, b.property.1]
