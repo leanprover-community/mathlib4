@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `S`-integers and `S`-units of fraction fields of Dedekind domains
 
@@ -70,10 +67,8 @@ open scoped nonZeroDivisors
 
 universe u v
 
-section
-
-variable {R : Type u} [CommRing R]
-  (S : Set <| HeightOneSpectrum R) (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
+variable {R : Type u} [CommRing R] (S : Set <| HeightOneSpectrum R)
+  (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-! ## `S`-integers -/
 
@@ -128,9 +123,11 @@ lemma Localization.submonoid_le_nonZeroDivisors : Localization.submonoid S ≤ R
 instance [IsDomain R] [Finite (ClassGroup R)] : Fact (IsMulTorsion (ClassGroup R)) :=
   ⟨isMulTorsion_of_finite⟩
 
+variable [IsDedekindDomain R]
+
 namespace IsDedekindDomain
 
-variable (R) [IsDedekindDomain R]
+variable (R)
 
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
 @[simp] lemma integer_univ : (Set.univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
@@ -206,8 +203,6 @@ end IsDedekindDomain
 
 namespace Set
 
-variable [IsDedekindDomain R]
-
 /-- The subgroup of `S`-units of `Kˣ`. -/
 @[simps!]
 def unit : Subgroup Kˣ :=
@@ -246,11 +241,8 @@ def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
 
 end Set
 
-namespace IsDedekindDomain
-
-variable (R) [IsDedekindDomain R]
-
-lemma unit_empty :
+variable (R) in
+lemma IsDedekindDomain.unit_empty :
     (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K).toMonoidHom).range := by
   ext
   refine ⟨fun hx ↦ ?_, fun ⟨u, hu⟩ v ↦ hu ▸ by simp [v.asIdeal.notMem_of_isUnit u.isUnit]⟩
@@ -258,16 +250,11 @@ lemma unit_empty :
   obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (inv_mem hx · id |>.le)
   exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp_all, Units.ext ha⟩
 
-end IsDedekindDomain
-
-end
-
 namespace IsDedekindDomain.HeightOneSpectrum
 
 open WithZero
 
-variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
-  [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
+variable {K} (v : HeightOneSpectrum R)
 
 /-! ## Valuations of non-zero elements -/
 
@@ -322,12 +309,9 @@ end IsDedekindDomain.HeightOneSpectrum
 
 /-! ## Valuations on S-units -/
 
-open IsDedekindDomain
-
 namespace Set
 
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] (S : Set (HeightOneSpectrum R))
-  (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+open IsDedekindDomain
 
 /-- The valuations of an `S`-unit at the primes in `S`. -/
 @[simps!]
