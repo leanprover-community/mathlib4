@@ -302,7 +302,7 @@ variable {R E F : Type*} [_root_.Finite E] [CommRing R]
 If `R` has no non-trivial idempotents, any algebra map `(E → R) → (F → R)` is given by
 reindexing.
 This lemma assumes `Nonempty E`. For a version assuming `Nontrivial R` instead, see
-`AlgHom.eq_compRight_of_forall_isIdempotentElem_or`.
+`AlgHom.eq_compRight_of_forall_or_of_isIdempotentElem`.
 -/
 lemma AlgHom.eq_compRight_of_forall_or_of_isIdempotentElem_of_nonempty [Nonempty E]
     (H : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1) (f : (E → R) →ₐ[R] F → R) :
@@ -396,8 +396,8 @@ end
 variable {R S A B : Type u} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R S] [Algebra R B]
 
-/-- Any algebra map between finite étale algebras, is étale locally finite split. -/
-lemma AlgHom.exists_isSplit [Module.Finite R A] [Algebra.Etale R A] [Module.Finite R B]
+/-- Any algebra map between finite étale algebras is étale locally finite split. -/
+lemma AlgHom.exists_isFiniteSplit [Module.Finite R A] [Algebra.Etale R A] [Module.Finite R B]
     [Algebra.Etale R B] (f : A →ₐ[R] B) (p : PrimeSpectrum R) :
     ∃ (S : Type u) (_ : CommRing S) (_ : Algebra R S),
       Algebra.Etale R S ∧
