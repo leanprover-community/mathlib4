@@ -7,10 +7,12 @@ Authors: David Loeffler
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Instances.Matrix
 
 import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
 # Topology on matrix groups
@@ -27,14 +29,14 @@ variable {n R S : Type*} [Fintype n] [DecidableEq n]
   [CommRing R] [TopologicalSpace R] [CommRing S] [TopologicalSpace S] {f : R →+* S}
 
 /-!
-### Topology of the general linear group
+## Topology of the general linear group
 -/
 
 namespace Matrix.GeneralLinearGroup
 
 @[fun_prop]
-theorem continuous_apply {α : Type*} [TopologicalSpace α]
-    (f : α → GL n R) (hf : Continuous f) (i : n) :
+theorem continuous_apply {X : Type*} [TopologicalSpace X]
+    (f : X → GL n R) (hf : Continuous f) (i : n) :
     Continuous (fun x ↦ f x i) :=
   (by fun_prop : Continuous fun A : Matrix n n R ↦ A i).comp <| by fun_prop
 
@@ -76,7 +78,7 @@ lemma continuous_upperRightHom {R : Type*} [Ring R] [TopologicalSpace R] [IsTopo
 end Matrix.GeneralLinearGroup
 
 /-!
-### Topology of the special linear group
+## Topology of the special linear group
 -/
 namespace Matrix.SpecialLinearGroup
 
@@ -86,8 +88,8 @@ instance : TopologicalSpace (SL n R) :=
   inferInstanceAs <| TopologicalSpace (Subtype _)
 
 @[fun_prop]
-theorem continuous_apply {α : Type*} [TopologicalSpace α]
-    (f : α → SL n R) (hf : Continuous f) (i) :
+theorem continuous_apply {X : Type*} [TopologicalSpace X]
+    (f : X → SL n R) (hf : Continuous f) (i) :
     Continuous (fun x ↦ f x i) :=
   (by fun_prop : Continuous fun A : Matrix n n R ↦ A i).comp <| by fun_prop
 
@@ -134,7 +136,7 @@ instance isTopologicalGroup : IsTopologicalGroup (SL n R) where
 @[deprecated (since := "2026-08-21")] alias topologicalGroup := isTopologicalGroup
 
 /-!
-### Mapping `SL(n, R)` to `GL(n, R)`
+## Mapping `SL(n, R)` to `GL(n, R)`
 -/
 section toGL
 
@@ -172,7 +174,7 @@ end toGL
 section mapGL
 
 /-!
-### Shortcuts for the composite `SL(n, R) → GL(n, S)`
+## Shortcuts for the composite `SL(n, R) → GL(n, S)`
 -/
 variable [Algebra R S] [IsTopologicalRing S]
 
@@ -198,5 +200,20 @@ lemma isClosedEmbedding_mapGL [IsTopologicalRing R] [T1Space R] [T1Space S]
 end mapGL
 
 end Matrix.SpecialLinearGroup
+
+/-!
+### Topology of the special unitary group
+-/
+namespace Matrix
+
+lemma isClosed_specialUnitaryGroup [StarRing R] [ContinuousStar R] [IsTopologicalRing R]
+    [T1Space R] : IsClosed (specialUnitaryGroup n R : Set (Matrix n n R)) :=
+  isClosed_unitary.inter (isClosed_singleton.preimage continuous_id.matrix_det)
+
+instance [StarRing R] [ContinuousStar R] [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
+    CompactSpace (specialUnitaryGroup n R) :=
+  isCompact_iff_compactSpace.mp isClosed_specialUnitaryGroup.isCompact
+
+end Matrix
 
 end

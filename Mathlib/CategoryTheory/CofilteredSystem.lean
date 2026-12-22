@@ -71,9 +71,11 @@ theorem nonempty_sections_of_finite_cofiltered_system.init {J : Type u} [SmallCa
   obtain ⟨⟨u, hu⟩⟩ := TopCat.nonempty_limitCone_of_compact_t2_cofiltered_system.{u} F'
   exact ⟨u, hu⟩
 
-/-- The cofiltered limit of nonempty finite types is nonempty.
+/--
+The cofiltered limit of nonempty finite types is nonempty.
 
-See `nonempty_sections_of_finite_inverse_system` for a specialization to inverse limits. -/
+See `nonempty_sections_of_finite_inverse_system` for a specialization to inverse limits.
+-/
 theorem nonempty_sections_of_finite_cofiltered_system {J : Type u} [Category.{w} J]
     [IsCofilteredOrEmpty J] (F : J ⥤ Type v) [∀ j : J, Finite (F.obj j)]
     [∀ j : J, Nonempty (F.obj j)] : F.sections.Nonempty := by
@@ -96,7 +98,8 @@ theorem nonempty_sections_of_finite_cofiltered_system {J : Type u} [Category.{w}
   simp_rw [← h]
   rfl
 
-/-- The inverse limit of nonempty finite types is nonempty.
+/--
+The inverse limit of nonempty finite types is nonempty.
 
 See `nonempty_sections_of_finite_cofiltered_system` for a generalization to cofiltered limits.
 That version applies in almost all cases, and the only difference is that this version
@@ -105,7 +108,8 @@ allows `J` to be empty.
 This may be regarded as a generalization of Kőnig's lemma.
 To specialize: given a locally finite connected graph, take `Jᵒᵖ` to be `ℕ` and
 `F j` to be length-`j` paths that start from an arbitrary fixed vertex.
-Elements of `F.sections` can be read off as infinite rays in the graph. -/
+Elements of `F.sections` can be read off as infinite rays in the graph.
+-/
 theorem nonempty_sections_of_finite_inverse_system {J : Type u} [Preorder J] [IsDirectedOrder J]
     (F : Jᵒᵖ ⥤ Type v) [∀ j : Jᵒᵖ, Finite (F.obj j)] [∀ j : Jᵒᵖ, Nonempty (F.obj j)] :
     F.sections.Nonempty := nonempty_sections_of_finite_cofiltered_system F
@@ -184,8 +188,7 @@ theorem eventualRange_mapsTo (f : j ⟶ i) :
 
 theorem IsMittagLeffler.eq_image_eventualRange (h : F.IsMittagLeffler) (f : j ⟶ i) :
     F.eventualRange i = F.map f '' F.eventualRange j :=
-  (h.subset_image_eventualRange F f).antisymm <| mapsTo_iff_image_subset.1
-    (F.eventualRange_mapsTo f)
+  (h.subset_image_eventualRange F f).antisymm <| (F.eventualRange_mapsTo f).image_subset
 
 theorem eventualRange_eq_iff {f : i ⟶ j} :
     F.eventualRange j = range (F.map f) ↔

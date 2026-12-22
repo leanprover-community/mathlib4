@@ -16,7 +16,6 @@ We show that every module is the direct limit of its finitely generated submodul
 ## Main definitions
 
 * `Module.fgSystem`: the directed system of finitely generated submodules of a module.
-
 * `Module.fgSystem.equiv`: the isomorphism between a module and the direct limit of its
   finitely generated submodules.
 -/
