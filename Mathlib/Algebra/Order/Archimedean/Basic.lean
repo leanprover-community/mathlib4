@@ -10,7 +10,6 @@ public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.Order.Group.Basic
-import Mathlib.Algebra.Order.Monoid.Units
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Order.Int.LeastGreatest
 
@@ -467,9 +466,6 @@ instance Nonneg.instMulArchimedean [CommSemiring R] [PartialOrder R] [IsStrictOr
     [Archimedean R] [ExistsAddOfLE R] :
     MulArchimedean (Nonneg R) :=
   ⟨fun x _ hy ↦ (pow_unbounded_of_one_lt x hy).imp fun _ h ↦ h.le⟩
-
-instance : Archimedean NNRat := Nonneg.instArchimedean
-instance : MulArchimedean NNRat := Nonneg.instMulArchimedean
 
 /-- A linear ordered archimedean ring is a floor ring. This is not an `instance` because in some
 cases we have a computable `floor` function. -/

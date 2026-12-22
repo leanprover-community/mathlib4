@@ -11,7 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Polynomial.Degree.Domain
-import Mathlib.Algebra.Polynomial.Degree.Support
 
 /-!
 # The derivative map on polynomials
