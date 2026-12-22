@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Smooth.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal-smoothness of finite products of rings
 
@@ -41,7 +38,7 @@ theorem of_pi [FormallySmooth R (Π i, A i)] (i) :
       simp [pow_two, sub_mul, mul_sub, ← Pi.single_mul]
     · intro x y
       change Ideal.Quotient.mk _ _ = Ideal.Quotient.mk _ _ * Ideal.Quotient.mk _ _
-      simp +instances only [AlgHom.toRingHom_eq_coe, LinearMap.coe_single, Pi.single_mul, map_mul]
+      simp +instances only [LinearMap.coe_single, Pi.single_mul, map_mul]
   · ext x
     change (Pi.single i x) i = x
     simp

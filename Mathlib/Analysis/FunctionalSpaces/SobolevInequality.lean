@@ -12,9 +12,6 @@ import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Data.Finset.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gagliardo-Nirenberg-Sobolev inequality
 

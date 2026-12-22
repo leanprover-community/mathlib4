@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Field.UnitBall
 public import Mathlib.Analysis.Normed.Module.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplicative actions of/on balls and spheres
 

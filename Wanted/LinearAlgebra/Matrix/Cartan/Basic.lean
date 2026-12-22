@@ -5,9 +5,7 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
-public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 
 namespace CartanMatrix
 
@@ -32,8 +30,3 @@ theorem_wanted isFiniteCartan_f₄ : F₄.IsFiniteCartan
 theorem_wanted isFiniteCartan_g₂ : G₂.IsFiniteCartan
 
 end CartanMatrix
-
-theorem_wanted Matrix.IsFiniteCartan.hasDynkinType
-    {l : Type*} [Fintype l] [DecidableEq l] [Nonempty l]
-    {M : Matrix l l ℤ} (hM : M.IsFiniteCartan) (hM' : M.IsIndecomposable) :
-    M.HasDynkinType
