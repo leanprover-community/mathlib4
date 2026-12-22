@@ -92,6 +92,20 @@ theorem fourierIntegral_eq_half_sub_half_period_translate {w : V} (hw : w ≠ 0)
   exacts [(Real.fourierIntegral_convergent_iff w).2 hf,
     (Real.fourierIntegral_convergent_iff w).2 (hf.comp_add_right _)]
 
+variable (f) in
+/-- Riemann-Lebesgue lemma for functions on a real inner-product space: the integral
+`∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 as `w → ∞`. -/
+theorem tendsto_integral_exp_inner_smul_cocompact : Tendsto (𝓕 f) (cocompact V) (𝓝 0) := by
+  by_cases h : CompleteSpace E ∧ Integrable f; swap
+  · convert tendsto_const_nhds (x := (0 : E)) with w
+    rw [Real.fourier_eq]
+    rw [← Real.fourierIntegral_convergent_iff w] at h
+    grind [integral_of_not_completeSpace, integral_undef]
+  have := h.1
+  have hf := memLp_one_iff_integrable.mpr h.2
+  rw [← Real.fourierTransform_toLp hf, ← Lp.fourierTransformZeroAtInftyCLM_toBCF]
+  apply zero_at_infty ((Lp.fourierTransformZeroAtInftyCLM V E) (hf.toLp f))
+
 /-- Riemann-Lebesgue Lemma for continuous and compactly-supported functions: the integral
 `∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 w.r.t. `cocompact V`. Note that this is primarily
 of interest as a preparatory step for the more general result
@@ -176,20 +190,6 @@ theorem tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support 
   exact lt_add_of_pos_left _ hB_pos
 
 variable (f)
-
-/-- Riemann-Lebesgue lemma for functions on a real inner-product space: the integral
-`∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 as `w → ∞`. -/
-theorem tendsto_integral_exp_inner_smul_cocompact : Tendsto (𝓕 f) (cocompact V) (𝓝 0) := by
-  by_cases h : CompleteSpace E ∧ Integrable f; swap
-  · convert tendsto_const_nhds (x := (0 : E)) with w
-    simp only [Real.fourier_eq, integral, Real.fourierIntegral_convergent_iff, dite_eq_right_iff]
-    intro a b
-    by_contra
-    exact h ⟨a, b⟩
-  have := h.1
-  have hf := memLp_one_iff_integrable.mpr h.2
-  rw [← Real.fourierTransform_toLp hf, ← Lp.fourierTransformZeroAtInftyCLM_toBCF]
-  apply zero_at_infty ((Lp.fourierTransformZeroAtInftyCLM V E) (hf.toLp f))
 
 /-- The Riemann-Lebesgue lemma for functions on `ℝ`. -/
 theorem Real.tendsto_integral_exp_smul_cocompact (f : ℝ → E) :
