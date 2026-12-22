@@ -23,7 +23,7 @@ public section
 
 namespace MeasureTheory
 
-open Set Filter ENNReal
+open Function Set Filter ENNReal
 
 open scoped Topology
 
@@ -168,5 +168,115 @@ theorem ae_lt_top' {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (h2f : ∫�
 theorem ae_lt_top {f : α → ℝ≥0∞} (hf : Measurable f) (h2f : ∫⁻ x, f x ∂μ ≠ ∞) :
     ∀ᵐ x ∂μ, f x < ∞ :=
   ae_lt_top' hf.aemeasurable h2f
+
+section OuterMeasure
+
+variable {ρ : OuterMeasure α}
+
+/-- Let `ρ` be an outer measure and let `f` be an a.e. measurable function.
+Suppose that `ρ (f ⁻¹' {0}) = 0`, `ρ (f ⁻¹' {∞}) = 0`, and
+`ρ (f ⁻¹' Ico a b) ≤ b * μ (f ⁻¹' Ico a b)` for all `a < b < ∞`.
+Then `ρ univ ≤ ∫⁻ x, f x ∂μ`.
+
+The proof cuts the space into the sets `f ⁻¹' {0}`, `f ⁻¹' {∞}`, and
+`f ⁻¹' Ico (c ^ n) (c ^ (n + 1))`, `n : ℤ`, for some `c > 1`, then lets `c` tend to `1`. -/
+theorem outerMeasure_univ_le_lintegral_of_forall_apply_inter_preimage_Ico_le'
+    {f : α → ℝ≥0∞} (hfm : AEMeasurable f μ) (h₀ : ρ (f ⁻¹' {0}) = 0) (hinf : ρ (f ⁻¹' {∞}) = 0)
+    (hIco : ∀ a b, a < b → b ≠ ∞ → ρ (f ⁻¹' Ico a b) ≤ b * μ (f ⁻¹' Ico a b)) :
+    ρ univ ≤ ∫⁻ x, f x ∂μ := by
+  replace hIco : ∀ a b, b ≠ ∞ → ρ (f ⁻¹' Ico a b) ≤ b * μ (f ⁻¹' Ico a b) := by
+    intro a b hb
+    by_cases! hab : a < b
+    · exact hIco a b hab hb
+    · simp [hab]
+  -- It suffices to prove `ρ s ≤ c * ∫⁻ x in s, f x ∂μ` for `1 < c < ∞`.
+  suffices ∀ c, 1 < c → c < ∞ → ρ univ ≤ c * ∫⁻ x, f x ∂μ by
+    have := left_nhdsWithin_Ioo_neBot ENNReal.one_lt_top
+    have hlim : Tendsto (fun t ↦ t * ∫⁻ x, f x ∂μ) (𝓝[Ioo 1 ∞] 1) (𝓝 (∫⁻ x, f x ∂μ)) := by
+      simpa using (ENNReal.Tendsto.mul_const tendsto_id (.inl one_ne_zero)).mono_left
+        nhdsWithin_le_nhds
+    refine ge_of_tendsto hlim ?_
+    filter_upwards [self_mem_nhdsWithin]
+    simpa
+  intro c hc₁ hc_inf
+  -- We cut `s` into the pieces where `f = 0`, `f = ∞`, and `c ^ n ≤ f x < c ^ (n + 1)`, `n : ℤ`.
+  set A : ℤ → Set α := fun n ↦ f ⁻¹' Ico (c ^ n) (c ^ (n + 1))
+  have hAm n : NullMeasurableSet (A n) μ :=
+    hfm.nullMeasurableSet_preimage measurableSet_Ico
+  have hAd : Pairwise (Disjoint on A) := by
+    refine pairwise_disjoint_on A |>.mpr fun i j hij ↦ .preimage _ ?_
+    simp [ENNReal.zpow_le_of_le hc₁.le (Int.add_one_le_iff.mpr hij)]
+  have hS : f ⁻¹' {0} ∪ f ⁻¹' {∞} ∪ ⋃ n, A n = univ := by
+    simp_rw [A, ← preimage_iUnion, ← preimage_union,
+      ← ENNReal.Ioo_zero_top_eq_iUnion_Ico_zpow hc₁ hc_inf.ne, union_assoc, ← insert_eq]
+    simp
+  have hAn n : ρ (A n) ≤ c * ∫⁻ x in A n, f x ∂μ := by
+    grw [hIco _ _ (by finiteness), ← mul_le_setLIntegral_ae' (hAm n) <| .of_forall fun x hx ↦ hx.1]
+    rw [← mul_assoc]
+    gcongr
+    simp (disch := first | positivity | finiteness) [ENNReal.zpow_add, mul_comm]
+  calc
+    ρ univ = ρ (f ⁻¹' {0} ∪ f ⁻¹' {∞} ∪ ⋃ n, A n) := by rw [hS]
+    _ ≤ ∑' n, c * ∫⁻ x in A n, f x ∂μ := by
+      grw [measure_union_le, measure_union_le, measure_iUnion_le, hAn]
+      simp [*]
+    _ = c * ∫⁻ x in ⋃ n, A n, f x ∂μ := by
+      rw [ENNReal.tsum_mul_left, lintegral_iUnion₀ hAm hAd.aedisjoint]
+    _ ≤ c * ∫⁻ x, f x ∂μ := by grw [setLIntegral_le_lintegral (⋃ n, A n)]
+
+/-- Let `ρ` be an outer measure and let `f` be an a.e. measurable function.
+Suppose that `μ` is finite at the filter `(𝓝 0).comap f` (e.g., `{x | f x = 0}` has finite measure),
+`ρ (f ⁻¹' {∞}) = 0`, and `ρ (f ⁻¹' Ico a b) ≤ b * μ (f ⁻¹' Ico a b)` for all `a < b < ∞`.
+Then `ρ univ ≤ ∫⁻ x, f x ∂μ`.
+
+This is a version of `outerMeasure_univ_le_lintegral_of_forall_apply_inter_preimage_Ico_le'`
+that does not assume `ρ (f ⁻¹' {0}) = 0`. -/
+theorem outerMeasure_univ_le_lintegral_of_forall_apply_inter_preimage_Ico_le
+    {f : α → ℝ≥0∞} (hfm : AEMeasurable f μ)
+    (h₀ : μ.FiniteAtFilter ((𝓝 0).comap f)) (hinf : ρ (f ⁻¹' {∞}) = 0)
+    (hIco : ∀ a b, a < b → b ≠ ∞ → ρ (f ⁻¹' Ico a b) ≤ b * μ (f ⁻¹' Ico a b)) :
+    ρ univ ≤ ∫⁻ x, f x ∂μ := by
+  refine outerMeasure_univ_le_lintegral_of_forall_apply_inter_preimage_Ico_le' hfm ?_ hinf hIco
+  have hle : ∀ᶠ b in 𝓝[>] 0, ρ (f ⁻¹' {0}) ≤ b * μ (f ⁻¹' Iio b) := by
+    filter_upwards [Ioo_mem_nhdsGT zero_lt_top] with b ⟨hb₀, hb_top⟩
+    gconvert hIco 0 b hb₀ hb_top.ne
+    · simpa
+    · apply Ico_subset_Iio_self
+  have ht : Tendsto (μ ∘ (f ⁻¹' Iio ·)) (𝓝[>] 0) (𝓝 (μ (f ⁻¹' {0}))) := by
+    convert tendsto_measure_biInter_gt _ _ _ <;> try infer_instance
+    · ext
+      simp [forall_gt_iff_le]
+    · refine fun b hb ↦ hfm.nullMeasurableSet_preimage measurableSet_Iio
+    · intro b c _ hbc
+      grw [hbc]
+    · simpa [lt_top_iff_ne_top] using h₀.exists_mem_basis (ENNReal.nhds_zero_basis.comap f)
+  have hμ₀ : μ (f ⁻¹' {0}) < ∞ := by
+    rcases h₀.exists_mem_basis ((basis_sets _).comap f) with ⟨U, hU₀, hμU⟩
+    gconvert hμU
+    simpa using mem_of_mem_nhds hU₀
+  simpa using ge_of_tendsto
+    (ENNReal.Tendsto.mul (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id) (.inr hμ₀.ne) ht (by simp))
+    hle
+
+/-- Let `ρ` be an outer measure, let `s` be a set of finite measure `μ`,
+and let `f` be a function that is a.e. measurable on `s`.
+Suppose that `ρ (s ∩ f ⁻¹' {∞}) = 0` and `ρ (s ∩ f ⁻¹' Ico a b) ≤ b * μ (s ∩ f ⁻¹' Ico a b)`
+for all `a < b < ∞`. Then `ρ s ≤ ∫⁻ x in s, f x ∂μ`. -/
+theorem outerMeasure_le_setLIntegral_of_forall_apply_inter_preimage_Ico_le
+    {f : α → ℝ≥0∞} {s : Set α} (hfm : AEMeasurable f (μ.restrict s))
+    (hμs : μ s ≠ ∞) (hinf : ρ (s ∩ f ⁻¹' {∞}) = 0)
+    (hIco : ∀ a b, a < b → b ≠ ∞ → ρ (s ∩ f ⁻¹' Ico a b) ≤ b * μ (s ∩ f ⁻¹' Ico a b)) :
+    ρ s ≤ ∫⁻ x in s, f x ∂μ :=
+  calc
+    ρ s = ρ.restrict s univ := by simp
+    _ ≤ ∫⁻ x in s, f x ∂μ := by
+      apply outerMeasure_univ_le_lintegral_of_forall_apply_inter_preimage_Ico_le hfm
+      · refine ⟨univ, univ_mem, ?_⟩
+        simp [hμs.lt_top]
+      · simpa [inter_comm] using hinf
+      · grw [← μ.le_restrict_apply]
+        simpa [inter_comm] using hIco
+
+end OuterMeasure
 
 end MeasureTheory

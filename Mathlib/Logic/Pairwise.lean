@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Logic.Function.Basic
 
+import Mathlib.Tactic.GCongr.Core
+
 /-!
 # Relations holding pairwise
 
@@ -33,6 +35,7 @@ variable {f : ι → α} {s : Set α} {a b : α}
 def Pairwise (r : α → α → Prop) :=
   ∀ ⦃i j⦄, i ≠ j → r i j
 
+@[gcongr]
 theorem Pairwise.mono (hr : Pairwise r) (h : ∀ ⦃i j⦄, r i j → p i j) : Pairwise p :=
   fun _i _j hij => h <| hr hij
 

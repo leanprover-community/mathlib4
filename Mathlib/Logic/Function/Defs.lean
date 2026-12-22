@@ -147,6 +147,8 @@ abbrev onFun (f : β → β → φ) (g : α → β) : α → α → φ := fun x 
 @[inherit_doc onFun]
 scoped infixl:2 " on " => onFun
 
+theorem onFun_def (f : β → β → φ) (g : α → β) : (f on g) = fun x y => f (g x) (g y) := rfl
+
 /- ### The argument-reversing map -/
 
 /-- For a two-argument function `f`, `swap f` is the same function but taking the arguments
