@@ -435,6 +435,10 @@ theorem top_toSubmodule : ((⊤ : LieSubalgebra R L) : Submodule R L) = ⊤ :=
 theorem mem_top (x : L) : x ∈ (⊤ : LieSubalgebra R L) :=
   mem_univ x
 
+@[simp]
+theorem _root_.LieHom.range_id : (LieHom.id (R := R) (L₁ := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 theorem _root_.LieHom.range_eq_map : f.range = map f ⊤ := by
   ext
   simp
