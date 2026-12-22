@@ -101,24 +101,28 @@ theorem integer_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.integer K
 
 end Set
 
+namespace Localization
+
 /-- The submonoid of non-zero elements of `R` that are not contained in any non-zero prime ideal
     away from `S`. -/
-def Localization.submonoid : Submonoid R := Ideal.sInfPrimeCompl
+def submonoid : Submonoid R := Ideal.sInfPrimeCompl
   ((fun v : HeightOneSpectrum R ↦ v.asIdeal) '' Sᶜ)
   (by rintro _ ⟨v, _, rfl⟩; exact v.isPrime) ⊓ nonZeroDivisors R
 
 @[simp]
-lemma Localization.mem_submonoid_iff {r : R} :
-    r ∈ Localization.submonoid S ↔ (∀ v ∉ S, r ∉ v.asIdeal) ∧ r ∈ nonZeroDivisors R := by
-  simp [Localization.submonoid]
+lemma mem_submonoid_iff {r : R} :
+    r ∈ submonoid S ↔ (∀ v ∉ S, r ∉ v.asIdeal) ∧ r ∈ nonZeroDivisors R := by
+  simp [submonoid]
 
 @[simp]
-lemma Localization.submonoid_eq_primeCompl (P : HeightOneSpectrum R) :
+lemma submonoid_eq_primeCompl (P : HeightOneSpectrum R) :
     submonoid {P}ᶜ = Ideal.primeCompl P ⊓ nonZeroDivisors R := by
   ext
   simp
 
-lemma Localization.submonoid_le_nonZeroDivisors : Localization.submonoid S ≤ R⁰ := inf_le_right
+lemma submonoid_le_nonZeroDivisors : submonoid S ≤ R⁰ := inf_le_right
+
+end Localization
 
 instance [IsDomain R] [Finite (ClassGroup R)] : Fact (IsMulTorsion (ClassGroup R)) :=
   ⟨isMulTorsion_of_finite⟩
