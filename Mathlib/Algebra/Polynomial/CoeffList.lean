@@ -222,6 +222,18 @@ theorem leadingCoeff_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
     (ofCoeffList l).leadingCoeff = l.getLastD 0 := by
   rw [leadingCoeff, natDegree_ofCoeffList h, coeff_ofCoeffList_length_sub_one]
 
+theorem ofCoeffList_ne_zero {l : List R} (h : l.getLastD 0 ≠ 0) : ofCoeffList l ≠ 0 := by
+  intro h1
+  rw [← coeff_ofCoeffList_length_sub_one, h1] at h
+  contradiction
+
+theorem ofCoeffList_eq_zero {l : List R} (h : ∀ x ∈ l, x = 0) : ofCoeffList l = 0 := by
+  induction l with
+  | nil => rw [ofCoeffList_nil]
+  | cons c l ih =>
+    rw [List.forall_mem_cons] at h
+    rw [ofCoeffList_cons, h.1, ih h.2, map_zero, mul_zero, add_zero]
+
 @[simp]
 theorem ofCoeffList_reverse_coeffList (P : R[X]) : ofCoeffList P.coeffList.reverse = P := by
   ext i
