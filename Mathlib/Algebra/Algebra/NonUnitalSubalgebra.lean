@@ -1157,7 +1157,6 @@ theorem comap_center_le_center {B} [NonUnitalNonAssocSemiring B] [Module R B]
   Set.preimage_center_subset hf
 
 @[simp]
--- TODO: change hypothesis to `AlgEquivClass` when `AlgEquiv` becomes non-unital.
 theorem map_center_eq {B} [NonUnitalNonAssocSemiring B] [Module R B] [IsScalarTower R B B]
     [SMulCommClass R B B] (f : A ≃ₐ[R] B) :
     map f.toNonUnitalAlgHom (center R A) = center R B :=

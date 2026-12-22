@@ -122,7 +122,17 @@ protected def _root_.NonUnitalAlgHom.ofClass
     map_smul' := map_smulₛₗ f }
 
 @[deprecated (since := "2026-12-22")] alias toNonUnitalAlgSemiHom := NonUnitalAlgHom.ofClass
-@[deprecated (since := "2026-12-22")] alias toNonUnitalAlgHom := NonUnitalAlgHom.ofClass
+
+/-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` into an actual
+`NonUnitalAlgHom`. -/
+@[deprecated NonUnitalAlgHom.ofClass +typeChanged (since := "2026-12-22")]
+def toNonUnitalAlgHom {F R : Type*} [Monoid R] {A B : Type*}
+    [NonUnitalNonAssocSemiring A] [DistribMulAction R A]
+    [NonUnitalNonAssocSemiring B] [DistribMulAction R B]
+    [FunLike F A B] [NonUnitalAlgHomClass F R A B] (f : F) : A →ₙₐ[R] B :=
+  { (f : A →ₙ+* B) with
+    toFun := f
+    map_smul' := map_smulₛₗ f }
 
 end NonUnitalAlgHomClass
 

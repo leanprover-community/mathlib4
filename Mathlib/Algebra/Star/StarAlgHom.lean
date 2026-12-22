@@ -62,6 +62,8 @@ structure NonUnitalStarAlgHom (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemir
 by forgetting the interaction with the star operation. -/
 add_decl_doc NonUnitalStarAlgHom.toNonUnitalAlgHom
 
+attribute [coe] NonUnitalStarAlgHom.toNonUnitalAlgHom
+
 namespace NonUnitalStarAlgHomClass
 
 variable {F R A B : Type*} [Monoid R]

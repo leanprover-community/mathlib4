@@ -936,7 +936,7 @@ theorem inclusion_injective {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) :
 
 @[simp]
 theorem inclusion_self {S : NonUnitalStarSubalgebra R A} :
-    inclusion (le_refl S) = NonUnitalStarAlgHom.id R S :=
+    inclusion (le_refl S) = .id R S :=
   NonUnitalStarAlgHom.ext fun _x => Subtype.ext rfl
 
 @[simp]
