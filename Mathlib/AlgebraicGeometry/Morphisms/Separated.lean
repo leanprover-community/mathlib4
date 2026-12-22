@@ -56,14 +56,12 @@ theorem isSeparated_eq_diagonal_isClosedImmersion :
 /-- Monomorphisms are separated. -/
 instance (priority := 900) isSeparated_of_mono [Mono f] : IsSeparated f where
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : MorphismProperty.RespectsIso @IsSeparated := by
   rw [isSeparated_eq_diagonal_isClosedImmersion]
   infer_instance
 
 instance (priority := 900) [IsSeparated f] : QuasiSeparated f where
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance stableUnderComposition : MorphismProperty.IsStableUnderComposition @IsSeparated := by
   rw [isSeparated_eq_diagonal_isClosedImmersion]
   infer_instance
@@ -74,22 +72,18 @@ instance [IsSeparated f] [IsSeparated g] : IsSeparated (f ≫ g) :=
 instance : MorphismProperty.IsMultiplicative @IsSeparated where
   id_mem _ := inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @IsSeparated := by
   rw [isSeparated_eq_diagonal_isClosedImmersion]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsZariskiLocalAtTarget @IsSeparated := by
   rw [isSeparated_eq_diagonal_isClosedImmersion]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsSeparated g] :
     IsSeparated (pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsSeparated f] :
     IsSeparated (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance

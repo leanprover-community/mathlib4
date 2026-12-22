@@ -327,7 +327,6 @@ lemma IsSeparated.eq_valuativeCriterion :
 
 end Uniqueness
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The **valuative criterion** for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.eq_valuativeCriterion :

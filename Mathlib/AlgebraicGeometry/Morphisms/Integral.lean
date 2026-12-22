@@ -39,7 +39,6 @@ namespace IsIntegralHom
 
 variable {X Y Z S : Scheme.{u}}
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance hasAffineProperty : HasAffineProperty @IsIntegralHom (affineAnd RingHom.IsIntegral) := by
   rw [HasAffineProperty.affineAnd_iff _ RingHom.isIntegral_respectsIso
     RingHom.isIntegral_isStableUnderBaseChange.localizationPreserves.away
@@ -63,11 +62,9 @@ instance : IsMultiplicative @IsIntegralHom where
 instance (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegralHom f] [IsIntegralHom g] : IsIntegralHom (f ≫ g) :=
   MorphismProperty.comp_mem _ _ _ ‹_› ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ S) (g : Y ⟶ S) [IsIntegralHom g] : IsIntegralHom (Limits.pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ S) (g : Y ⟶ S) [IsIntegralHom f] : IsIntegralHom (Limits.pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance
 

@@ -116,17 +116,14 @@ instance : MorphismProperty.IsMultiplicative @LocallyQuasiFinite where
 instance : MorphismProperty.IsStableUnderBaseChange @LocallyQuasiFinite :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.QuasiFinite.isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyQuasiFinite g] :
     LocallyQuasiFinite (pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyQuasiFinite f] :
     LocallyQuasiFinite (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (V : Y.Opens) [LocallyQuasiFinite f] : LocallyQuasiFinite (f ∣_ V) :=
   IsZariskiLocalAtTarget.restrict ‹_› V
 
@@ -266,7 +263,6 @@ instance (priority := low) [IsPreimmersion f] : LocallyQuasiFinite f := by
     .of_isPreimmersion (pullback.snd _ _) (isClosed_discrete _)
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 nonrec lemma locallyQuasiFinite_iff_isDiscrete_preimage_singleton
     {f : X ⟶ Y} [LocallyOfFiniteType f] :
     LocallyQuasiFinite f ↔ ∀ x, IsDiscrete (f ⁻¹' {x}) := by
@@ -293,7 +289,6 @@ nonrec lemma locallyQuasiFinite_iff_isDiscrete_preimage_singleton
   exact (Algebra.QuasiFinite.iff_finite_comap_preimage_singleton).mpr fun x ↦
     ((Spec.map φ).isCompact_preimage_singleton _).finite (H _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 nonrec lemma LocallyQuasiFinite.of_finite_preimage_singleton
     [LocallyOfFiniteType f] (hf : ∀ x, (f ⁻¹' {x}).Finite) : LocallyQuasiFinite f := by
   change id _ -- avoid typeclass synthesis from getting stuck on the wlog hypothesis.

@@ -43,7 +43,6 @@ alias Scheme.Hom.finite_app := IsFinite.finite_app
 
 namespace IsFinite
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : HasAffineProperty @IsFinite (affineAnd RingHom.Finite) := by
   rw [HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
     RingHom.finite_localizationPreserves.away RingHom.finite_ofLocalizationSpan]
@@ -72,17 +71,14 @@ lemma SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := 900) [IsIso f] : IsFinite f := of_isIso @IsFinite f
 
 instance {Z : Scheme.{u}} (g : Y ⟶ Z) [IsFinite f] [IsFinite g] : IsFinite (f ≫ g) :=
   IsStableUnderComposition.comp_mem f g ‹IsFinite f› ‹IsFinite g›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite g] : IsFinite (Limits.pullback.fst f g) :=
   MorphismProperty.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite f] : IsFinite (Limits.pullback.snd f g) :=
   MorphismProperty.pullback_snd _ _ inferInstance
 
