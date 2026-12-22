@@ -249,13 +249,13 @@ protected lemma of_hom_ext (f : X ⟶ Y)
   refine ⟨fun {U hU V hV hVU} ↦ ?_⟩
   let := (f.appLE U V hVU).hom.toAlgebra
   refine Algebra.FormallyUnramified.iff_comp_injective.mpr fun R _ _ I hI g₁ g₂ hg₁g₂ ↦ ?_
-  have hg₁ : f.appLE U V hVU ≫ CommRingCat.ofHom g₁.toRingHom =
+  have hg₁ : f.appLE U V hVU ≫ CommRingCat.ofHom g₁ =
       CommRingCat.ofHom (algebraMap _ R) :=
     CommRingCat.hom_ext g₁.comp_algebraMap
-  have hg₂ : f.appLE U V hVU ≫ CommRingCat.ofHom g₂.toRingHom =
+  have hg₂ : f.appLE U V hVU ≫ CommRingCat.ofHom g₂ =
       CommRingCat.ofHom (algebraMap _ R) :=
     CommRingCat.hom_ext g₂.comp_algebraMap
-  have := H (.of R) (.of (R ⧸ I)) (CommRingCat.ofHom (Ideal.Quotient.mkₐ Γ(Y, U) I).toRingHom)
+  have := H (.of R) (.of (R ⧸ I)) (CommRingCat.ofHom (Ideal.Quotient.mkₐ Γ(Y, U) I))
     Ideal.Quotient.mk_surjective (by simpa)
     (Spec.map (CommRingCat.ofHom g₁.toRingHom) ≫ hV.fromSpec)
     (Spec.map (CommRingCat.ofHom g₂.toRingHom) ≫ hV.fromSpec)

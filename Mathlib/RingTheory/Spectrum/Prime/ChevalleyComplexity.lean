@@ -105,7 +105,7 @@ private def coeffSubmodule (e : InductionObj R n) : Submodule R₀ R :=
   .span R₀ ({1} ∪ ⋃ i, coeff(e i))
 
 private lemma coeffSubmodule_mapRingHom_comp (e : InductionObj R n) (f : R →ₐ[R₀] S) :
-    ({ val := mapRingHom f.toRingHom ∘ e } : InductionObj S n).coeffSubmodule R₀
+    ({ val := mapRingHom f ∘ e } : InductionObj S n).coeffSubmodule R₀
       = (e.coeffSubmodule R₀).map f.toLinearMap := by
   simp [coeffSubmodule, Submodule.map_span, Set.image_iUnion, ← Set.range_comp,
     coeff_map_eq_comp]
@@ -346,9 +346,9 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
   · calc
       comap Polynomial.C '' (zeroLocus (.range e) \ zeroLocus {f})
         = comap q₁.toRingHom '' (comap Polynomial.C ''
-            (comap (mapRingHom q₁.toRingHom) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) ∪
+            (comap (mapRingHom q₁) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) ∪
           comap q₂.toRingHom '' (comap Polynomial.C ''
-            (comap (mapRingHom q₂.toRingHom) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) :=
+            (comap (mapRingHom q₂) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) :=
         Set.image_of_range_union_range_eq_univ (by ext; simp) (by ext; simp)
           (by rw [Ideal.Quotient.mkₐ_toRingHom,
             ← range_comap_algebraMap_localization_compl_eq_range_comap_quotientMk,
@@ -806,10 +806,10 @@ lemma chevalley_mvPolynomial_mvPolynomial
     (hS : ∀ C ∈ S, ∀ j, (C.g j).degrees ≤ d)
     (hf : ∀ i, (f (.X i)).degrees ≤ d) :
     ∃ T : ConstructibleSetData (MvPolynomial (Fin n) R),
-      comap f.toRingHom '' S.toSet = T.toSet ∧
+      comap f '' S.toSet = T.toSet ∧
       ∀ C ∈ T, C.n ≤ numBound k m n d ∧ ∀ i j, (C.g i).degreeOf j ≤ degBound k m n d := by
   let g : MvPolynomial (Fin m) (MvPolynomial (Fin n) R) →+* MvPolynomial (Fin m) R :=
-    eval₂Hom f.toRingHom X
+    eval₂Hom f X
   have hg : g.comp (algebraMap (MvPolynomial (Fin n) R) _) = f.toRingHom := by
     ext x : 2 <;> simp [g]
   let σ : MvPolynomial (Fin m) R →+* MvPolynomial (Fin m) (MvPolynomial (Fin n) R) :=

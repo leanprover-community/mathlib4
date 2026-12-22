@@ -104,15 +104,15 @@ are in one-to-one correspondence with its prime spectrum. -/
 @[expose]
 noncomputable
 def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpectrum R where
-  toFun f := ⟨f.toRingHom.ker, RingHom.ker_isPrime f.toRingHom⟩
+  toFun f := ⟨f.ker, RingHom.ker_isPrime f.toRingHom⟩
   invFun p := AlgHom.comp
     (AlgEquiv.ofBijective (Algebra.ofId _ _) (bijective_algebraMap_quotient _ _)).symm.toAlgHom
     (Ideal.Quotient.mkₐ _ p.asIdeal)
   left_inv f := by
     ext
     dsimp
-    have : f.toRingHom.ker.IsPrime := RingHom.ker_isPrime f.toRingHom
-    apply (AlgEquiv.ofBijective (ofId k (R ⧸ f.toRingHom.ker))
+    have : f.ker.IsPrime := RingHom.ker_isPrime f.toRingHom
+    apply (AlgEquiv.ofBijective (ofId k (R ⧸ f.ker))
       (bijective_algebraMap_quotient _ _)).injective
     rw [AlgEquiv.apply_symm_apply, AlgEquiv.coe_ofBijective, ofId_apply,
       IsScalarTower.algebraMap_apply k R]
@@ -125,7 +125,7 @@ def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpec
 
 @[simp]
 lemma coe_algHomEquivPrimeSpectrum [IsFiniteSplit k R] (f : R →ₐ[k] k) :
-    algHomEquivPrimeSpectrum k R f = f.toRingHom.ker :=
+    algHomEquivPrimeSpectrum k R f = f.ker :=
   rfl
 
 instance [IsSepClosed k] [EssFiniteType k R] [FormallyEtale k R] : IsFiniteSplit k R := by

@@ -538,7 +538,7 @@ def mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ �
 
 @[simp]
 lemma mapAlgHom_apply [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂)
-    (x : MvPolynomial σ S₁) : mapAlgHom f x = map f.toRingHom x := rfl
+    (x : MvPolynomial σ S₁) : mapAlgHom f x = map f x := rfl
 
 @[simp]
 theorem mapAlgHom_id [Algebra R S₁] :
@@ -789,7 +789,7 @@ variable [Algebra S R] [Algebra S A]
 /-- Version of `aeval` for defining algebra homs out of `MvPolynomial σ R` over a smaller base ring
   than `R`. -/
 def aevalTower (f : R →ₐ[S] A) (X : σ → A) : MvPolynomial σ R →ₐ[S] A :=
-  { eval₂Hom f.toRingHom X with
+  { eval₂Hom f X with
     commutes' := fun r => by
       simp [IsScalarTower.algebraMap_eq S R (MvPolynomial σ R), algebraMap_eq] }
 

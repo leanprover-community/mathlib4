@@ -615,7 +615,7 @@ noncomputable abbrev ker : Ideal P.Ring := P.toExtension.ker
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-lemma ker_eq_ker_aeval_val : P.ker = (aeval P.val).toRingHom.ker := by
+lemma ker_eq_ker_aeval_val : P.ker = (aeval P.val).ker := by
   simp [ker, Extension.ker, algebraMap_eq]
 
 lemma ker_mvPolynomial : (mvPolynomial R ι).ker = ⊥ := by
@@ -633,7 +633,7 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma ker_ofAlgHom {I : Type*} (f : MvPolynomial I R →ₐ[R] S) (h : Function.Surjective ⇑f) :
-    (ofAlgHom f h).ker = RingHom.ker f.toRingHom := by
+    (ofAlgHom f h).ker = f.ker := by
   change RingHom.ker _ = _
   congr
   exact MvPolynomial.ringHom_ext (by simp) (by simp [ofAlgHom])
@@ -646,7 +646,7 @@ lemma ker_ofAlgEquiv (P : Generators R S ι) {T : Type*} [CommRing T] [Algebra R
     RingEquiv.ker_toRingHom, ← RingHom.ker_eq_comap_bot, ← ker_eq_ker_aeval_val]
 
 lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
-    P.ker.map (Q.toComp P).toAlgHom.toRingHom =
+    P.ker.map (Q.toComp P).toAlgHom =
       RingHom.ker (Q.ofComp P).toAlgHom.toRingHom := by
   let : DecidableEq (ι' →₀ ℕ) := Classical.decEq _
   apply le_antisymm
@@ -750,7 +750,7 @@ lemma ofComp_kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x
     ← coe_eval₂Hom, ← map_aeval, P.aeval_val_σ]
 
 lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
-    Ideal.map (Q.ofComp P).toAlgHom.toRingHom (Q.comp P).ker = Q.ker := by
+    Ideal.map (Q.ofComp P).toAlgHom (Q.comp P).ker = Q.ker := by
   ext x
   rw [Ideal.mem_map_iff_of_surjective]
   · constructor
@@ -765,8 +765,8 @@ lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
 
 lemma ker_comp_eq_sup (Q : Generators S T ι') (P : Generators R S ι) :
     (Q.comp P).ker =
-      Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ⊔
-        Ideal.comap (Q.ofComp P).toAlgHom.toRingHom Q.ker := by
+      Ideal.map (Q.toComp P).toAlgHom P.ker ⊔
+        Ideal.comap (Q.ofComp P).toAlgHom Q.ker := by
   rw [← map_ofComp_ker Q P, Ideal.comap_map_of_surjective]
   · rw [← sup_assoc, Algebra.Generators.map_toComp_ker, ← RingHom.ker_eq_comap_bot]
     apply le_antisymm (le_trans le_sup_right le_sup_left)

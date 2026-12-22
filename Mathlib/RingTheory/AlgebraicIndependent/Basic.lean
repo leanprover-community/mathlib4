@@ -46,7 +46,7 @@ defined to be the maximal cardinality of an `R`-algebraically independent set in
 
 theorem algebraicIndependent_iff_ker_eq_bot :
     AlgebraicIndependent R x ↔
-      RingHom.ker (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom = ⊥ :=
+      (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).ker = ⊥ :=
   RingHom.injective_iff_ker_eq_bot _
 
 @[simp]
@@ -422,7 +422,7 @@ theorem exists_maximal_algebraicIndependent (s t : Set A) (hst : s ⊆ t)
   exact fun x ⟨w, hyc, hwy⟩ ↦ (hc hyc).2 hwy
 
 theorem AlgebraicIndependent.repr_ker (hx : AlgebraicIndependent R x) :
-    hx.repr.toRingHom.ker = ⊥ :=
+    hx.repr.ker = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1 (AlgEquiv.injective _)
 
 /-- The isomorphism between `MvPolynomial (Option ι) R` and the polynomial ring over

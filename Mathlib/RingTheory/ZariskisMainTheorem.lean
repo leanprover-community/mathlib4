@@ -330,7 +330,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
     fun p hp ↦ not_not.mp fun hp' ↦ hx.transcendental ⟨p, hp', hp⟩
   generalize hf : aeval (R := R) x = f at *
   obtain rfl : f X = x := by simp [← hf]
-  let := f.toRingHom.toAlgebra
+  let := f.toAlgebra
   have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite R[X] S := RingHom.finite_algebraMap.mpr hx'
   have : FaithfulSMul R[X] S := by
@@ -406,7 +406,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_au
     rw [Ideal.comap_comap]
     convert congr(($hQ.symm).asIdeal)
     ext; simp [g]
-  exact .of_surjectiveOnStalks (Q.comap g.toRingHom) _ g
+  exact .of_surjectiveOnStalks (Q.comap g) _ g
     (RingHom.surjectiveOnStalks_of_surjective hf₁) rfl
 
 set_option backward.isDefEq.respectTransparency false in

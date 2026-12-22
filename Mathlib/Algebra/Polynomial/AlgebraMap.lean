@@ -152,7 +152,7 @@ This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
 -/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
-  toRingHom := eval₂RingHom' f.toRingHom b hf
+  toRingHom := eval₂RingHom' f b hf
   commutes' _ := (eval₂_C _ _).trans (f.commutes _)
 
 section Map
@@ -161,11 +161,11 @@ section Map
 
   This is the algebra version of `Polynomial.mapRingHom`. -/
 def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
-  toRingHom := mapRingHom f.toRingHom
+  toRingHom := mapRingHom f
   commutes' := by simp
 
 @[simp]
-theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f.toRingHom :=
+theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f :=
   rfl
 
 @[simp]

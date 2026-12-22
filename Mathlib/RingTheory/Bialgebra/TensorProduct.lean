@@ -257,7 +257,7 @@ lemma comul_includeRight [CommSemiring A] [CommSemiring B] [Bialgebra R B] [Alge
         (Algebra.TensorProduct.includeRight (A := A)).toRingHom
         (by simp [← IsScalarTower.algebraMap_eq])
         (by simp [← IsScalarTower.algebraMap_eq])).comp
-        (Bialgebra.comulAlgHom R B).toRingHom := by
+        (Bialgebra.comulAlgHom R B) := by
   ext x; simp [← (ℛ R x).eq, TensorProduct.tmul_sum]
 
 section CommSemiring
