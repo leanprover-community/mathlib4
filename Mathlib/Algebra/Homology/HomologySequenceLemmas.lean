@@ -276,11 +276,11 @@ lemma quasiIsoAt_g (hS : S.ShortExact) (i : ι) (h₁ : ExactAt S.X₁ i)
 
 lemma quasiIso_f (hS : S.ShortExact) (h : S.X₃.Acyclic) :
     _root_.QuasiIso S.f where
-  quasiIsoAt _ := hS.quasiIsoAt_f _ (h _) (fun _ _ ↦ (h _))
+  quasiIsoAt _ := hS.quasiIsoAt_f _ (h _) (fun _ _ ↦ h _)
 
 lemma quasiIso_g (hS : S.ShortExact) (h : S.X₁.Acyclic) :
     _root_.QuasiIso S.g where
-  quasiIsoAt _ := hS.quasiIsoAt_g _ (h _) (fun _ _ ↦ (h _))
+  quasiIsoAt _ := hS.quasiIsoAt_g _ (h _) (fun _ _ ↦ h _)
 
 lemma acyclic_X₁_iff (hS : S.ShortExact) :
     S.X₁.Acyclic ↔ _root_.QuasiIso S.g :=
