@@ -264,8 +264,9 @@ open AlgEquiv IntermediateField
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ x = y`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ x = y := by
+  have hy : IsAlgebraic K y :=  Algebra.IsAlgebraic.isAlgebraic y
   have hx : IsAlgebraic K x := ⟨minpoly K y, ne_zero hy.isIntegral, h_ev⟩
   set f : K⟮x⟯ ≃ₐ[K] K⟮y⟯ := algEquiv hx (eq_of_root hy h_ev)
   have hxy : (liftNormal f L) ((algebraMap (↥K⟮x⟯) L) (AdjoinSimple.gen K x)) = y := by
@@ -274,9 +275,9 @@ theorem exists_algEquiv_of_root [Normal K L] {x y : L} (hy : IsAlgebraic K y)
 
 /-- If `x : L` is a root of `minpoly K y`, then we can find `(σ : Gal(L/K))` with `σ y = x`.
   That is, `x` and `y` are Galois conjugates. -/
-theorem exists_algEquiv_of_root' [Normal K L] {x y : L} (hy : IsAlgebraic K y)
+theorem exists_algEquiv_of_root' [Normal K L] {x y : L}
     (h_ev : (Polynomial.aeval x) (minpoly K y) = 0) : ∃ σ : Gal(L/K), σ y = x := by
-  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root hy h_ev
+  obtain ⟨σ, hσ⟩ := exists_algEquiv_of_root h_ev
   use σ.symm
   rw [← hσ, symm_apply_apply]
 

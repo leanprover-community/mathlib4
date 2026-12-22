@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-
 /-!
 # The category of `R`-modules
 

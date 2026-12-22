@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.MetricSpace.Isometry
 
-import Mathlib.Algebra.Group.IsApply
 import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
