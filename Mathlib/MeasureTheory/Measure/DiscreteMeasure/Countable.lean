@@ -31,6 +31,7 @@ or kernels are needed, e.g. for `map`, `bind` or integrals with respect to such 
 * `Measure.isDiscrete_of_measure_compl_eq_zero`, `sFinite_of_countable`,
   `measurableSingletonClass_nullMeasurableSpace_of_countable`: conversely, a measure living on
   countably many measurable points satisfies the three conditions.
+* `Measure.sFinite_discrete`: `discrete p x` is s-finite if the index type is countable.
 
 ## Implementation notes
 
@@ -53,6 +54,12 @@ namespace MeasureTheory
 variable {α : Type*} [MeasurableSpace α]
 
 open Measure
+
+/-- A discrete measure with countably many atoms is s-finite. -/
+instance Measure.sFinite_discrete {ι : Type*} [Countable ι] (p : ι → ℝ≥0∞) (x : ι → α) :
+    SFinite (discrete p x) := by
+  rw [discrete_def]
+  infer_instance
 
 /-! ### Measures living on countably many measurable points -/
 
