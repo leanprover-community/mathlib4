@@ -453,7 +453,7 @@ theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
   classical
   by_cases hf : MeromorphicAt f x
   · simpa [meromorphicOrderAt_const, Pi.neg_def]
-      using fun_meromorphicOrderAt_smul (.const (-1 : 𝕜) x) hf
+      using meromorphicOrderAt_fun_smul (.const (-1 : 𝕜) x) hf
   · simp [hf]
 
 /-- The order is additive when multiplying meromorphic functions. -/
