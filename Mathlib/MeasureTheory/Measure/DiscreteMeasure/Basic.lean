@@ -120,10 +120,6 @@ lemma discrete_id_apply_singleton (w : α → ℝ≥0∞)
     discrete w id {a} = w a :=
   discrete_id_apply_singleton₀ (nullMeasurableSet_singleton a)
 
-lemma discrete_id_apply_eq_tsum_subtype (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
-    discrete w id s = ∑' a : s, w a := by
-  rw [discrete_id_apply _ hs, tsum_subtype]
-
 lemma discrete_id_apply_eq_zero_iff (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discrete w id s = 0 ↔ Disjoint (support w) s := by
   rw [discrete_id_apply _ hs, tsum_eq_zero_iff]
