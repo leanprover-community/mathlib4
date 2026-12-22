@@ -171,11 +171,9 @@ instance quasiCompact_isStableUnderBaseChange :
 
 variable {Z : Scheme.{u}}
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [QuasiCompact g] : QuasiCompact (pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [QuasiCompact f] : QuasiCompact (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance
 

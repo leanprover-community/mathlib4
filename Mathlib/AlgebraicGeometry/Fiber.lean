@@ -93,7 +93,6 @@ lemma Scheme.Hom.range_fiberι (f : X ⟶ Y) (y : Y) :
     Set.range (f.fiberι y) = f ⁻¹' {y} := by
   simp [fiber, fiberι, Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (y : Y) : IsPreimmersion (f.fiberι y) :=
   MorphismProperty.pullback_fst _ _ inferInstance
 
@@ -129,13 +128,11 @@ lemma Scheme.Hom.isCompact_preimage_singleton (f : X ⟶ Y) [QuasiCompact f] (y 
     IsCompact (f ⁻¹' {y}) :=
   f.range_fiberι y ▸ isCompact_range (f.fiberι y).continuous
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) [IsAffineHom f] (y : Y) : IsAffine (f.fiber y) :=
   haveI : IsAffineHom (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd _ _ inferInstance
   isAffine_of_isAffineHom (f.fiberToSpecResidueField y)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (y : Y) [LocallyOfFiniteType f] : JacobsonSpace (f.fiber y) :=
   have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd _ _ inferInstance

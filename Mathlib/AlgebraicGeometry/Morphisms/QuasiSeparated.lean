@@ -110,7 +110,6 @@ instance : HasAffineProperty @QuasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpac
 instance (priority := 900) (f : X ⟶ Y) [Mono f] :
     QuasiSeparated f where
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance quasiSeparated_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition @QuasiSeparated :=
   quasiSeparated_eq_diagonal_is_quasiCompact.symm ▸ inferInstance
@@ -118,7 +117,6 @@ instance quasiSeparated_isStableUnderComposition :
 instance : MorphismProperty.IsMultiplicative @QuasiSeparated where
   id_mem _ := inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance quasiSeparated_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange @QuasiSeparated :=
   quasiSeparated_eq_diagonal_is_quasiCompact.symm ▸ inferInstance
@@ -132,12 +130,10 @@ theorem quasiSeparatedSpace_iff_quasiSeparated (X : Scheme) :
     QuasiSeparatedSpace X ↔ QuasiSeparated (terminal.from X) :=
   (HasAffineProperty.iff_of_isAffine (P := @QuasiSeparated)).symm
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [QuasiSeparated g] :
     QuasiSeparated (pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [QuasiSeparated f] :
     QuasiSeparated (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance
