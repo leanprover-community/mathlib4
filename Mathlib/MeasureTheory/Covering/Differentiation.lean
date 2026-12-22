@@ -10,54 +10,62 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+import Mathlib.MeasureTheory.Integral.Lebesgue.LEWithDensity
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.Topology.Order.CountableSeparating
 
 /-!
 # Differentiation of measures
 
-On a second countable metric space with a measure `μ`, consider a Vitali family
-(i.e., for each `x` one has a family of sets shrinking to `x`,
-with a good behavior with respect to covering theorems).
-Consider also another measure `ρ`.
-Then, for almost every `x`, the ratio `ρ a / μ a` converges
-when `a` shrinks to `x` along the Vitali family,
-towards the Radon-Nikodym derivative of `ρ` with respect to `μ`.
-This is the main theorem on differentiation of measures.
+On a second countable metric space with a measure `μ`, consider a Vitali family (i.e., for each `x`
+one has a family of sets shrinking to `x`, with a good behavior with respect to covering theorems).
+Consider also another measure `ρ`. Then, for almost every `x`, the ratio `ρ a / μ a` converges when
+`a` shrinks to `x` along the Vitali family, towards the Radon-Nikodym derivative of `ρ` with
+respect to `μ`. This is the main theorem on differentiation of measures.
 
-This theorem is proved in this file, under the name `VitaliFamily.ae_tendsto_rnDeriv`.
-Note that, almost surely, `μ a` is eventually positive and finite
-(see `VitaliFamily.ae_eventually_measure_pos` and `VitaliFamily.eventually_measure_lt_top`),
-so the ratio really makes sense.
+This theorem is proved in this file, under the name `VitaliFamily.ae_tendsto_rnDeriv`. Note that,
+almost surely, `μ a` is eventually positive and finite (see
+`VitaliFamily.ae_eventually_measure_pos` and `VitaliFamily.eventually_measure_lt_top`), so the
+ratio really makes sense.
 
-For concrete applications, one needs concrete instances of Vitali families,
-as provided for instance by `Besicovitch.vitaliFamily` (for balls)
-or by `Vitali.vitaliFamily` (for doubling measures).
+For concrete applications, one needs concrete instances of Vitali families, as provided for instance
+by `Besicovitch.vitaliFamily` (for balls) or by `Vitali.vitaliFamily` (for doubling measures).
 
-Specific applications to Lebesgue density points and the Lebesgue differentiation theorem
-are also derived:
+Specific applications to Lebesgue density points and the Lebesgue differentiation theorem are also
+derived:
 
 * `VitaliFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
-  `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
-* `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`,
-  the average of `y ↦ ‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family.
+  then `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
+* `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
+  average of `y ↦ ‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family.
 
 ## Outer measures
 
-While for measures, the ratio `ρ a / μ a` tends to the Radon-Nikodym derivative,
-for an _outer measure_ `ρ`, the lower limit of this ratio provides some useful estimates.
+If `ρ` is an _outer measure_, then we prove some useful upper estimates on `ρ s`
+in terms of `v.liminfRatio ρ x` defined as the lower limit of `ρ a / μ a` along `v.filterAt x`.
 
 Namely, let `ρ` be an outer measure that vanishes on `μ`-null sets.
-Let `v.liminfRatio ρ x` be the lower limit of `ρ a / μ a` as `a` shrinks to `x`.
-Then `VitaliFamily.outerMeasure_le_lintegral_liminfRatio` states that
-`ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for any set `s`.
 
-Note that in this case `v.liminfRatio ρ` is not guaranteed to be a.e.-measurable,
-and right hand side is the lower Lebesgue integral.
+: `VitaliFamily.outerMeasure_le_of_frequently_le`
+
+  If `ρ a ≤ ν a` frequently along `v.filterAt x` for all `x ∈ s`, where `ν` is another measure,
+  then `ρ s ≤ ν s`.
+
+: `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`
+
+  `ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for any set `s`.
+
+  Note that in this case `v.liminfRatio ρ` is not guaranteed to be a.e.-measurable,
+  and right hand side is the lower Lebesgue integral.
 
 ## Sketch of proof
 
-Let `v` be a Vitali family for `μ`. Assume for simplicity that `ρ` is absolutely continuous with
+Let `v` be a Vitali family for `μ`.
+First, assume that `ρ` is an outer measure that is absolutely continuous with respect to `μ`.
+
+Let `f x = v.liminfRatio ρ x` be the lower limit of `ρ a / μ a` along `v.filterAt x`.
+
+Assume for simplicity that `ρ` is absolutely continuous with
 respect to `μ`, as the case of a singular measure is easier.
 
 It is easy to see that a set `s` on which `liminf ρ a / μ a < q` satisfies `ρ s ≤ q * μ s`, by using
@@ -264,54 +272,12 @@ Note that `v.liminfRatio ρ` need not be measurable, and `MeasureTheory.lintegra
 is the _lower_ Lebesgue integral. -/
 theorem outerMeasure_le_lintegral_liminfRatio (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X) :
     ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ := by
-  /- First, we choose a measurable function `g` that has the same integrals on all measurable sets.
-  Then we apply `outerMeasure_le_setLIntegral_of_forall_apply_inter_preimage_Ico_le`,
-  reducing the goal to `ρ (s ∩ g ⁻¹' Ico a b) ≤ b * μ (s ∩ g ⁻¹' Ico a b)`, where `a < b < ∞`.
-
-  If `g` was equal to `f`, this would follow immediately from `outerMeasure_le_of_frequently_le`.
-  The actual proof uses `outerMeasure_toMeasurable_le_of_frequently_le`
-  and the fact that the inequalities `g x < b ≤ f x` can't be true
-  on a measurable set of positive measure. -/
-  refine outerMeasure_le_lintegral_of_measurable_of_measure_ne_top (ν := μ) (fun s hs hμs ↦ ?_) s
-  classical
-  set f := v.liminfRatio ρ
-  -- If the right hand side is infinite, then there is nothing to prove.
-  by_cases hfin : ∫⁻ x in s, f x ∂μ = ∞
-  · rw [hfin]; exact le_top
-  -- `g` is a measurable function such that `∫⁻ x in A, g x ∂μ = ∫⁻ x in A, f x ∂μ` for any set `A`.
-  obtain ⟨g, hgm, -, hgint⟩ := exists_measurable_le_forall_setLIntegral_eq μ f
-  rw [hgint]
-  apply outerMeasure_le_setLIntegral_of_forall_apply_inter_preimage_Ico_le
-  · exact hgm.aemeasurable
-  · exact hμs
-  · apply hρ
-    rw [inter_comm, ← Measure.restrict_apply (by measurability)]
-    rw [hgint] at hfin
-    simpa [ae_iff, Set.preimage] using ae_lt_top hgm hfin
-  · -- The key estimate: `ρ (s ∩ g ⁻¹' Ico a b) ≤ b * μ (s ∩ g ⁻¹' Ico a b)`
-    intro a b hab hb
-    have : OuterRegular (b • μ) := .smul μ hb
-    set L := s ∩ {x | f x < b} ∩ g ⁻¹' Ico a b
-    have hfreq : ∀ x ∈ L, ∃ᶠ u in v.filterAt x, ρ u ≤ (b • μ) u := by
-      rintro x ⟨⟨-, hfx⟩, -, hxb⟩
-      exact v.frequently_le_mul_of_liminfRatio_lt hb hfx
-    gconvert v.outerMeasure_toMeasurable_le_of_frequently_le (b • μ) hρ L hfreq
-      using 1
-    · apply measure_mono_ae <| ae_subset.mpr <| hρ ?_
-      apply measure_eq_zero_of_setLIntegral_le_of_ae_lt (f := g) (g := Function.const X b)
-      · measurability
-      · grw [sdiff_subset, inter_subset_left, ← hgint]
-        exact hfin
-      · grw [ae_restrict_iff' (by measurability), ← subset_toMeasurable]
-        exact .of_forall fun x ⟨⟨_, _, h⟩, _⟩ ↦ h
-      · rw [← hgint]
-        apply setLIntegral_mono' (by measurability)
-        rintro x ⟨hx, hxL⟩
-        grw [← subset_toMeasurable] at hxL
-        simp_all [L]
-    · simp only [smul_apply, smul_eq_mul, L]
-      gcongr
-      order
+  refine outerMeasure_le_setLIntegral_of_forall_mapsTo_Iio_apply_le_mul hρ (fun b hb t ht ↦ ?_) s
+  have hb := hb.ne
+  have : OuterRegular (b • μ) := .smul μ hb
+  have := v.outerMeasure_toMeasurable_le_of_frequently_le (b • μ) hρ t fun x hx ↦
+    v.frequently_le_mul_of_liminfRatio_lt hb (ht hx)
+  simpa using this
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets.
 If `v.liminfRatio ρ x = 0` for all `x ∈ s`, then `ρ s = 0`. -/
