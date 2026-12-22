@@ -40,7 +40,8 @@ section sylvester
 
 variable {R S : Type*} [Semiring R] [Semiring S]
 
-/-- The Sylvester matrix of two polynomials `f` and `g` of degrees `m` and `n` respectively is a
+/--
+The Sylvester matrix of two polynomials `f` and `g` of degrees `m` and `n` respectively is a
 `(m+n) × (m+n)` matrix with the coefficients of `f` and `g` arranged in a specific way. Here, `m`
 and `n` are free variables, not necessarily equal to the actual degrees of the polynomials `f` and
 `g`.
@@ -223,7 +224,7 @@ private lemma resultant_add_mul_monomial_right (hk : k + m ≤ n) (hf : f.natDeg
           simp only [Fin.addCases_right, Fin.val_natAdd, sub_eq_self, this]
           rw [ite_eq_right, mul_zero]
           lia
-      lia
+      lia -filterFacts
   rw [resultant, resultant, ← this m le_rfl]
   congr 1
   ext i j
@@ -276,7 +277,7 @@ lemma resultant_C_mul_right (r : R) :
         induction j₂ using Fin.addCases with
         | left j₂ => simp
         | right i => simp at hi
-      lia
+      lia -filterFacts
   rw [resultant, resultant, ← this m le_rfl]
   congr 1
   ext i j
@@ -316,8 +317,8 @@ lemma resultant_succ_left_deg (hf : f.natDegree ≤ m) :
         have : ((Fin.last m).castAdd (n + 1)).succAbove ((j.natAdd m).cast (by grind)) =
           j.natAdd _ := by ext; simp [Fin.succAbove, Fin.lt_def, add_right_comm]
         simp only [ite_and, this, Fin.addCases_right]
-        split_ifs with h₁ h₂ h₃ h₃ <;> try lia
-        exact coeff_eq_zero_of_natDegree_lt (by lia)
+        split_ifs with h₁ h₂ h₃ h₃ <;> try lia -filterFacts
+        exact coeff_eq_zero_of_natDegree_lt (by lia -filterFacts)
   · rintro (b : Fin ((m + 1) + (n + 1))) - hb
     suffices f.sylvester g (m + 1) (n + 1) (.last (m + 1 + n)) b = 0 by simp [this]
     induction b using Fin.addCases with
@@ -667,7 +668,7 @@ lemma resultant_pow_right (hm : f.natDegree ≤ m) (hg : g.leadingCoeff ^ n ≠ 
 lemma resultant_X_sub_C_pow_left (r : R) (g : R[X]) (m n : ℕ) (hn : g.natDegree ≤ n) :
     ((X - C r) ^ m).resultant g m n = eval r g ^ m := by
   nontriviality R
-  convert resultant_pow_left _ _ _ _ _ _ <;> simp [natDegree_pow', hn]
+  convert resultant_pow_left .. <;> simp [natDegree_pow', hn]
 
 lemma resultant_X_sub_C_pow_right (f : R[X]) (r : R) (m n : ℕ) (hm : f.natDegree ≤ m) :
     f.resultant ((X - C r) ^ n) m n = (-1) ^ (m * n) * eval r f ^ n := by
@@ -971,10 +972,12 @@ lemma discr_of_degree_eq_two {f : R[X]} (hf : f.degree = 2) :
     Matrix.cons_val_fin_one, Matrix.cons_val_one, Matrix.cons_val, hf]
   ring_nf
 
-/-- Relation between the resultant and the discriminant.
+/--
+Relation between the resultant and the discriminant.
 
 (Note this is actually false when `f` is a constant polynomial not equal to 1, so the assumption on
-the degree is genuinely needed.) -/
+the degree is genuinely needed.)
+-/
 lemma resultant_deriv {f : R[X]} (hf : 0 < f.degree) :
     resultant f f.derivative f.natDegree (f.natDegree - 1) =
       (-1) ^ (f.natDegree * (f.natDegree - 1) / 2) * f.leadingCoeff * f.discr := by

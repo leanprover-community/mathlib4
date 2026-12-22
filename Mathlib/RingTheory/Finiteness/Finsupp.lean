@@ -44,14 +44,15 @@ theorem finsuppLinearMap_bijective_of_moduleFinite [Module.Finite R M] :
     Function.Bijective (finsuppLinearMap S : (ι →₀ M →ₗ[R] N) → M →ₗ[R] ι →₀ N) := by
   have ⟨s, span_s⟩ := Module.finite_def.mp ‹Module.Finite R M›
   classical refine ⟨finsuppLinearMap_injective ..,
-    fun x ↦ ⟨.onFinset (s.sup fun m ↦ (x m).support) (lapply · ∘ₗ x) fun i h ↦ ?_, ?_⟩⟩
+    fun x ↦ ⟨.onFinset (s.sup fun m ↦ (x m).support)
+      (FunLike.evalLinearMap R (ι →₀ N) · ∘ₗ x) fun i h ↦ ?_, ?_⟩⟩
   · contrapose h; exact LinearMap.ext_on span_s (by simpa using! h)
   · ext; rfl
 
 theorem finsuppLinearMap_bijective_of_finite [Finite ι] :
     Function.Bijective (finsuppLinearMap S : (ι →₀ M →ₗ[R] N) → M →ₗ[R] ι →₀ N) where
   left := finsuppLinearMap_injective ..
-  right x := ⟨equivFunOnFinite.symm fun i ↦ lapply i ∘ₗ x, by ext; simp⟩
+  right x := ⟨equivFunOnFinite.symm fun i ↦ FunLike.evalLinearMap R (ι →₀ N) i ∘ₗ x, by ext; simp⟩
 
 end LinearMap
 
@@ -147,7 +148,7 @@ theorem fg_ker_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P)
   · rwa [inf_of_le_right (show (LinearMap.ker f) ≤
       (LinearMap.ker g).comap f from comap_mono bot_le)]
 
-/-- If $M → N → P → 0$ is exact and $M$ and $P$ are finitely generated then so is $N$.
+/-- If `M → N → P → 0` is exact and `M` and `P` are finitely generated then so is `N`.
 
 This is the `Module.Finite` version of `Submodule.fg_of_fg_map_of_fg_inf_ker`. -/
 @[stacks 0519 "(1)"]
@@ -196,7 +197,7 @@ variable {σ : Type*} [Finite σ]
 instance : Module.Finite ℤ (FreeAddCommGroup σ) :=
   .of_surjective _ (FreeAddCommGroup.equivFinsupp σ).toIntLinearEquiv.symm.surjective
 
-instance : AddMonoid.FG (FreeAddCommGroup σ) := by
-  rw [← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]; infer_instance
+instance : IsAddFG (FreeAddCommGroup σ) := by
+  rw [← Module.Finite.iff_addGroup_fg]; infer_instance
 
 end FreeAddCommGroup

@@ -13,9 +13,6 @@ public import Mathlib.Order.Fin.Finset
 import Mathlib.Order.Fin.SuccAboveOrderIso
 import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard simplex
 
@@ -809,8 +806,7 @@ def opIso (n : SimplexCategory) :
     ext g
     refine stdSimplex.ext _ _ (fun i ↦ ?_)
     dsimp
-    rw [stdSimplex.opObjEquiv_apply, op_map]
-    erw [Equiv.apply_symm_apply]
+    rw [stdSimplex.opObjEquiv_apply, op_map, Equiv.apply_symm_apply]
     dsimp
     rw [map_rev_map_op_apply]
     aesop)

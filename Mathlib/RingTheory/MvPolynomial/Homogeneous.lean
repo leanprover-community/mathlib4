@@ -299,9 +299,11 @@ theorem sub (hφ : IsHomogeneous φ n) (hψ : IsHomogeneous ψ n) : IsHomogeneou
 
 end CommRing
 
-/-- The homogeneous degree bounds the total degree.
+/--
+The homogeneous degree bounds the total degree.
 
-See also `MvPolynomial.IsHomogeneous.totalDegree` when `φ` is non-zero. -/
+See also `MvPolynomial.IsHomogeneous.totalDegree` when `φ` is non-zero.
+-/
 lemma totalDegree_le (hφ : IsHomogeneous φ n) : φ.totalDegree ≤ n := by
   apply Finset.sup_le
   intro d hd
@@ -414,12 +416,12 @@ lemma exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux
     eval_zero, one_pow, mul_one, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero aux, zero_add]
   contrapose hFn
   ext d
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   obtain rfl | hd := eq_or_ne d 0
   · apply hFn
   · contrapose! hd
     ext i
-    rw [Finsupp.coe_zero, Pi.zero_apply]
+    rw [zero_apply]
     by_cases hi : i ∈ d.support
     · have := hF.finSuccEquiv_coeff_isHomogeneous n 0 (add_zero _) hd
       simp only [weight_apply, Pi.one_apply, smul_eq_mul, mul_one, Finsupp.sum] at this
@@ -609,15 +611,12 @@ lemma rename_homogeneousComponent {τ : Type*} {φ : σ → τ} (n : ℕ) (p : M
   | add p q hp hq => simp [map_add, hp, hq]
 
 @[aesop simp]
-lemma homogeneousComponent_monomial {R σ : Type*} [CommSemiring R] (m : σ →₀ ℕ) (c : R) (n : ℕ) :
+lemma homogeneousComponent_monomial (m : σ →₀ ℕ) (c : R) (n : ℕ) :
     (monomial m c).homogeneousComponent n = if m.degree = n then monomial m c else 0 := by
-  classical
-  split_ifs with h
-  · simp [h, homogeneousComponent_eq_self, isHomogeneous_monomial]
-  · simp [h, homogeneousComponent_eq_zero']
+  simp_rw [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl), eq_comm]
 
-lemma homogeneousComponent_mul_eq_of_totalDegree_le {R σ : Type*} [CommSemiring R]
-    {f g : MvPolynomial σ R} {n m : ℕ} (hn : f.totalDegree ≤ n) (hm : g.totalDegree ≤ m) :
+lemma homogeneousComponent_mul_eq_of_totalDegree_le {f g : MvPolynomial σ R} {n m : ℕ}
+    (hn : f.totalDegree ≤ n) (hm : g.totalDegree ≤ m) :
     (f * g).homogeneousComponent (n + m) = f.homogeneousComponent n * g.homogeneousComponent m := by
   rw [f.as_sum, g.as_sum]
   simp only [map_sum, Finset.sum_mul_sum, homogeneousComponent_monomial, monomial_mul_monomial]
@@ -628,33 +627,29 @@ lemma homogeneousComponent_mul_eq_of_totalDegree_le {R σ : Type*} [CommSemiring
   have : j.degree ≤ m := le_trans (le_totalDegree hj) hm
   grind
 
-lemma homogeneousComponent_pow_eq_of_totalDegree_le {R σ : Type*} [CommSemiring R]
-    {f : MvPolynomial σ R} {n : ℕ} (hn : f.totalDegree ≤ n) (k : ℕ) :
+lemma homogeneousComponent_pow_eq_of_totalDegree_le {f : MvPolynomial σ R} {n : ℕ}
+    (hn : f.totalDegree ≤ n) (k : ℕ) :
     (f ^ k).homogeneousComponent (k * n) = f.homogeneousComponent n ^ k := by
   induction k with
   | zero => simp
   | succ k hk =>
     rw [add_mul, one_mul, pow_succ, pow_succ, ← hk]
     refine homogeneousComponent_mul_eq_of_totalDegree_le ?_ hn
-    apply le_trans (totalDegree_pow _ _)
-    exact mul_le_mul_right hn _
+    exact (totalDegree_pow _ _).trans (by gcongr)
 
-lemma homogeneousComponent_ne_zero {R σ : Type*} [CommSemiring R]
-    {f : MvPolynomial σ R} {d : σ →₀ ℕ} (hd : d ∈ f.support) {n : ℕ} (hn : n = d.degree) :
-    f.homogeneousComponent n ≠ 0 := by
+lemma homogeneousComponent_ne_zero {f : MvPolynomial σ R} {d : σ →₀ ℕ} (hd : d ∈ f.support) {n : ℕ}
+    (hn : d.degree = n) : f.homogeneousComponent n ≠ 0 := by
   rw [ne_zero_iff]
   use d
   simpa [coeff_homogeneousComponent, hn] using hd
 
-lemma homogeneousComponent_totalDegree_ne_zero {R σ : Type*} [CommSemiring R]
-    {f : MvPolynomial σ R} (h : f ≠ 0) : f.homogeneousComponent f.totalDegree ≠ 0 := by
-  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h)
-    fun d ↦ d.sum fun x e ↦ e
-  exact homogeneousComponent_ne_zero hd1 hd2
+lemma homogeneousComponent_totalDegree_ne_zero {f : MvPolynomial σ R} (h : f ≠ 0) :
+    f.homogeneousComponent f.totalDegree ≠ 0 := by
+  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h) Finsupp.degree
+  exact homogeneousComponent_ne_zero hd1 hd2.symm
 
 @[simp]
-lemma totalDegree_homogeneousComponent_totalDegree {R σ : Type*} [CommSemiring R]
-    (f : MvPolynomial σ R) :
+lemma totalDegree_homogeneousComponent_totalDegree (f : MvPolynomial σ R) :
     (f.homogeneousComponent f.totalDegree).totalDegree = f.totalDegree := by
   obtain rfl | h := eq_or_ne f 0
   · simp

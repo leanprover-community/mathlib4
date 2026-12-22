@@ -105,7 +105,7 @@ theorem aleph_mul_aleph0 (o : Ordinal) : ℵ_ o * ℵ₀ = ℵ_ o := by
 
 theorem mul_le_of_le {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a ≤ c) (hb : b ≤ c) : a * b ≤ c := by
   rw [← Cardinal.mul_eq_self hc]
-  exact mul_le_mul' ha hb
+  gcongr
 
 theorem mul_lt_of_lt {a b c : Cardinal} (hc : ℵ₀ ≤ c) (ha : a < c) (hb : b < c) : a * b < c := by
   apply (mul_le_mul' (le_max_left a b) (le_max_right a b)).trans_lt
