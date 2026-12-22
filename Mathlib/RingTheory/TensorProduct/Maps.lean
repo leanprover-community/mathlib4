@@ -496,6 +496,28 @@ lemma cancelBaseChange_symm_tmul (a : A) (b : B) :
 
 end
 
+section
+
+variable (T A B : Type*) [CommSemiring T] [Algebra R T]
+  [CommSemiring A] [Algebra R A] [CommSemiring B] [Algebra R B]
+
+/-- Base change distributes over the tensor product of algebras. This is
+`TensorProduct.AlgebraTensorModule.distribBaseChange` as an isomorphism of algebras. -/
+def distribBaseChange : T ⊗[R] (A ⊗[R] B) ≃ₐ[T] (T ⊗[R] A) ⊗[T] (T ⊗[R] B) :=
+  (TensorProduct.assoc R R T T A B).symm.trans (cancelBaseChange R T T (T ⊗[R] A) B).symm
+
+@[simp]
+lemma distribBaseChange_tmul (t : T) (a : A) (b : B) :
+    distribBaseChange R T A B (t ⊗ₜ (a ⊗ₜ b)) = (t ⊗ₜ a) ⊗ₜ (1 ⊗ₜ b) :=
+  rfl
+
+@[simp]
+lemma distribBaseChange_symm_tmul (t t' : T) (a : A) (b : B) :
+    (distribBaseChange R T A B).symm ((t ⊗ₜ a) ⊗ₜ (t' ⊗ₜ b)) = (t * t') ⊗ₜ (a ⊗ₜ b) :=
+  TensorProduct.AlgebraTensorModule.distribBaseChange_symm_tmul ..
+
+end
+
 variable {R S A}
 
 section mapRingHom
