@@ -542,26 +542,6 @@ end CStarRing
 
 section Unitization
 
-open ContinuousMapZero Unitization
-
-variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
-variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
-variable [StarModule 𝕜 A] {p : A → Prop} {p₁ : Unitization 𝕜 A → Prop}
-variable [NonUnitalContinuousFunctionalCalculus 𝕜 A p]
-
-namespace Unitization
-
-variable [CompleteSpace A]
-
-theorem isometricContinuousFunctionalCalculus (hp₁ : ∀ y : Unitization 𝕜 A, p₁ y ↔ p y.snd) :
-    IsometricContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ :=
-  have := continuousFunctionalCalculus hp₁
-  .of_cStarRing
-
-end Unitization
-
-section StandardInstances
-
 variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [CStarRing A] [CompleteSpace A]
 
 instance Unitization.instIsometricContinuousFunctionalCalculusIsStarNormal
@@ -575,8 +555,6 @@ instance Unitization.instIsometricContinuousFunctionalCalculusIsSelfAdjoint
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
     IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
   .of_cStarRing
-
-end StandardInstances
 
 end Unitization
 
