@@ -585,7 +585,7 @@ lemma isPosSymmetrizable_F₄ : F₄.IsPosSymmetrizable := by
   rw [isSymm_diagonal_mul_iff]
   intro i j
   fin_cases i <;> fin_cases j <;> decide
-git
+
 lemma isPosSymmetrizable_G₂ : G₂.IsPosSymmetrizable := by
   apply isPosSymmetrizable_iff.mpr ⟨![1, 3], fun i ↦ by fin_cases i <;> decide, ?_⟩
   rw [isSymm_diagonal_mul_iff]
