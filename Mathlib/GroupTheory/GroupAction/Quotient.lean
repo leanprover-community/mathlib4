@@ -106,6 +106,22 @@ theorem Quotient.mk_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) :
 theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b • q.out) = b • q := by
   simp
 
+/-- An action on `G` that descends to `G ⧸ H` and commutes with left multiplication still
+commutes with it on the quotient. -/
+@[to_additive /-- An action on `G` that descends to `G ⧸ H` and commutes with left addition
+still commutes with it on the quotient. -/]
+instance Quotient.smulCommClass [QuotientAction X H] [SMulCommClass G X G] :
+    SMulCommClass G X (G ⧸ H) where
+  smul_comm g b q := Quotient.inductionOn' q fun a ↦ congr(QuotientGroup.mk $(smul_comm g b a))
+
+/-- A transitive action on `G` that descends to `G ⧸ H` is transitive on the quotient. -/
+@[to_additive /-- A transitive action on `G` that descends to `G ⧸ H` is transitive on the
+quotient. -/]
+instance Quotient.isPretransitive [QuotientAction X H] [IsPretransitive X G] :
+    IsPretransitive X (G ⧸ H) where
+  exists_smul_eq q r := Quotient.inductionOn₂' q r fun a b ↦
+    (exists_smul_eq X a b).imp fun _ h ↦ congr(QuotientGroup.mk $h)
+
 theorem _root_.QuotientGroup.out_conj_pow_minimalPeriod_mem (g : G) (q : G ⧸ H) :
     q.out⁻¹ * g ^ Function.minimalPeriod (g • ·) q * q.out ∈ H := by
   rw [mul_assoc, ← QuotientGroup.eq, QuotientGroup.out_eq', ← smul_eq_mul, Quotient.mk_smul_out,

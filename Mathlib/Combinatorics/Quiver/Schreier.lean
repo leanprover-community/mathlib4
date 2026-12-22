@@ -30,13 +30,10 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
   along `FreeGroup.lift`.
 * `SchreierGraph.pathFromWord` - The path in the symmetrified Schreier graph induced by a
   word of generators (forward edges) and inverses (backward edges).
-* `SchreierCosetGraph ι H` - The Schreier graph of the action of `G` on cosets `G ⧸ H`.
 * `CayleyGraph ι` - The Cayley graph of a group `G` with generators `ι : S → G`, defined as
   the Schreier graph of `G` acting on itself by left multiplication.
-* `SchreierCosetGraph.asAut` - The prefunctor on a Schreier coset graph induced by right
-  multiplication by `g⁻¹`, for a normal subgroup.
-* `CayleyGraph.asAut` - The prefunctor on a Cayley graph induced by right multiplication by
-  `g⁻¹`.
+* `SchreierGraph.smulPrefunctor` - The prefunctor on a Schreier graph induced by an element
+  of a second action on the vertices that commutes with the action defining the graph.
 
 ## Main results
 
@@ -56,15 +53,15 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
   weakly connected component when the generators generate the entire group.
 * `Quiver.cayleyUniqueWeaklyConnectedComponent` - A Cayley graph has exactly one weakly
   connected component when the generators generate the entire group.
-* `Quiver.SchreierCosetGraph.asAut_comp_inv` - Right multiplication by `g⁻¹` is invertible,
-  `asAut ι N g⁻¹` being inverse to `asAut ι N g`, so these prefunctors are automorphisms.
-* `Quiver.SchreierCosetGraph.asAut_labelling` - Right multiplication by `g⁻¹` induces an
-  automorphism of the Schreier coset graph preserving labels.
-* `Quiver.SchreierCosetGraph.exists_asAut_obj_eq` - These automorphisms act transitively on
-  the vertices: any coset can be carried to any other.
-* `Quiver.CayleyGraph.asAut_comp_inv`, `Quiver.CayleyGraph.asAut_labelling` - The same two
-  facts for right multiplication on a Cayley graph.
-* `Quiver.CayleyGraph.exists_asAut_obj_eq` - Vertex-transitivity of Cayley graphs.
+* `SchreierGraph.smulPrefunctor_labelling`, `SchreierGraph.smulPrefunctor_comp_inv` - A
+  commuting action induces label-preserving prefunctors of a Schreier graph, which are
+  automorphisms when the acting type is a group.
+* `SchreierGraph.exists_smulPrefunctor_obj_eq` - If the commuting action is transitive, these
+  prefunctors carry any vertex to any other.
+* `Quiver.CayleyGraph.exists_smulPrefunctor_obj_eq` - Vertex-transitivity of Cayley graphs,
+  through right multiplication.
+* `SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal` - Vertex-transitivity of the Schreier
+  graph of `G` acting on `G ⧸ N` (the Schreier coset graph) for a normal subgroup `N`.
 
 ## Implementation notes
 
@@ -326,19 +323,6 @@ end Reachability
 
 end SchreierGraph
 
-section SchreierCosetGraph
-
-variable {G S : Type*} [Group G] (ι : S → G) (H : Subgroup G)
-
-/-- A Schreier coset graph is the Schreier graph of the action of `G` on the cosets `G ⧸ H`. -/
-abbrev SchreierCosetGraph : Type _ := SchreierGraph (G ⧸ H) ι
-
-/-- The labelling for Schreier coset graphs. -/
-abbrev SchreierCosetGraph.labelling : SchreierCosetGraph ι H ⥤q SingleObj S :=
-  SchreierGraph.labelling (G ⧸ H) ι
-
-end SchreierCosetGraph
-
 section CayleyGraph
 
 variable {G S : Type*} [Group G] (ι : S → G)
@@ -430,95 +414,89 @@ end Finiteness
 
 section Automorphisms
 
-variable {G S : Type*} [Group G] (ι : S → G) (N : Subgroup G) [N.Normal]
+namespace SchreierGraph
 
-/-- The prefunctor on a Schreier coset graph induced by right multiplication by `g⁻¹`.
-This maps each coset `xN` to `xg⁻¹N`. -/
-def SchreierCosetGraph.asAut (g : G) :
-    SchreierCosetGraph ι N ⥤q SchreierCosetGraph ι N where
-  obj x := ⟨x.toVertex * (g : G ⧸ N)⁻¹⟩
-  map := fun ⟨s, hs⟩ ↦ ⟨s, hs ▸ SchreierGraph.ext (mul_assoc (ι s : G ⧸ N) ..).symm⟩
+variable {V M A S : Type*} [SMul M V] (ι : S → M)
 
-/-- Right multiplication by the identity is the identity prefunctor. -/
-theorem SchreierCosetGraph.asAut_one :
-    SchreierCosetGraph.asAut ι N 1 = .id (SchreierCosetGraph ι N) := by
-  refine Prefunctor.ext' (fun X ↦ by simp [asAut]) (fun X Y ⟨s, hs⟩ ↦ ?_)
-  exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
+section SMul
 
-/-- Right multiplication by a product is the composition of right multiplications.
-Together with `SchreierCosetGraph.asAut_one`, this exhibits `g ↦ asAut ι N g` as a monoid
-homomorphism to endomorphisms of the coset graph under composition. The factors appear in the
-opposite order because `⋙q` composes diagrammatically. -/
-theorem SchreierCosetGraph.asAut_mul (g h : G) :
-    SchreierCosetGraph.asAut ι N (g * h) =
-    SchreierCosetGraph.asAut ι N h ⋙q SchreierCosetGraph.asAut ι N g := by
-  refine Prefunctor.ext' (fun X ↦ by simp [asAut, mul_assoc]) (fun X Y ⟨s, hs⟩ ↦ ?_)
-  exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
+variable [SMul A V] [SMulCommClass M A V]
 
-/-- Right multiplication by `g⁻¹` followed by right multiplication by `g` is the identity,
-so each `SchreierCosetGraph.asAut ι N g` is invertible. -/
-theorem SchreierCosetGraph.asAut_comp_inv (g : G) :
-    SchreierCosetGraph.asAut ι N g ⋙q SchreierCosetGraph.asAut ι N g⁻¹ =
-      .id (SchreierCosetGraph ι N) := by
-  rw [← SchreierCosetGraph.asAut_mul, inv_mul_cancel, SchreierCosetGraph.asAut_one]
+/-- The prefunctor on a Schreier graph induced by `a : A`, where `A` acts on the vertices and
+this action commutes with the one defining the graph. It maps each vertex `x` to `a • x`. -/
+def smulPrefunctor (a : A) : SchreierGraph V ι ⥤q SchreierGraph V ι where
+  obj x := ⟨a • x.toVertex⟩
+  map := fun ⟨s, hs⟩ ↦ ⟨s, hs ▸ SchreierGraph.ext (smul_comm (ι s) a _)⟩
 
-/-- Right multiplication by `g` followed by right multiplication by `g⁻¹` is the identity. -/
-theorem SchreierCosetGraph.asAut_inv_comp (g : G) :
-    SchreierCosetGraph.asAut ι N g⁻¹ ⋙q SchreierCosetGraph.asAut ι N g =
-      .id (SchreierCosetGraph ι N) := by
-  rw [← SchreierCosetGraph.asAut_mul, mul_inv_cancel, SchreierCosetGraph.asAut_one]
+@[simp]
+lemma smulPrefunctor_obj (a : A) (x : SchreierGraph V ι) :
+    (smulPrefunctor ι a).obj x = ⟨a • x.toVertex⟩ := rfl
 
-/-- Right multiplication preserves the edge labelling of the Schreier coset graph. -/
-theorem SchreierCosetGraph.asAut_labelling (g : G) :
-    SchreierCosetGraph.asAut ι N g ⋙q SchreierCosetGraph.labelling ι N =
-    SchreierCosetGraph.labelling ι N :=
+/-- A commuting action preserves the edge labelling of the Schreier graph. -/
+theorem smulPrefunctor_labelling (a : A) :
+    smulPrefunctor ι a ⋙q labelling V ι = labelling V ι :=
   rfl
 
-/-- The automorphisms given by right multiplication act transitively on the vertices of a
-Schreier coset graph: any coset can be carried to any other. This is vertex-transitivity. -/
-theorem SchreierCosetGraph.exists_asAut_obj_eq (x y : SchreierCosetGraph ι N) :
-    ∃ g : G, (SchreierCosetGraph.asAut ι N g).obj x = y := by
-  obtain ⟨g, hg⟩ := QuotientGroup.mk_surjective (y.toVertex⁻¹ * x.toVertex)
-  exact ⟨g, by simp [asAut, hg]⟩
+/-- If a transitive action on the vertices commutes with the action defining the Schreier
+graph, then the label-preserving prefunctors it induces carry any vertex to any other. When `A`
+is a group these are automorphisms, so this is vertex-transitivity. -/
+theorem exists_smulPrefunctor_obj_eq [MulAction.IsPretransitive A V] (x y : SchreierGraph V ι) :
+    ∃ a : A, (smulPrefunctor ι a).obj x = y :=
+  (MulAction.exists_smul_eq A x.toVertex y.toVertex).imp fun _ h ↦ SchreierGraph.ext h
 
-/-- The prefunctor on a Cayley graph induced by right multiplication by `g⁻¹`. -/
-def CayleyGraph.asAut (g : G) : CayleyGraph ι ⥤q CayleyGraph ι where
-  obj x := ⟨x.toVertex * g⁻¹⟩
-  map := fun ⟨s, hs⟩ ↦ ⟨s, hs ▸ SchreierGraph.ext (mul_assoc (ι s) ..).symm⟩
+end SMul
 
-/-- Right multiplication by the identity is the identity prefunctor. -/
-theorem CayleyGraph.asAut_one : CayleyGraph.asAut ι 1 = .id (CayleyGraph ι) := by
-  refine Prefunctor.ext' (fun X ↦ by simp [asAut]) (fun X Y ⟨s, hs⟩ ↦ ?_)
+section MulAction
+
+variable [Monoid A] [MulAction A V] [SMulCommClass M A V]
+
+/-- Acting by the identity is the identity prefunctor. -/
+theorem smulPrefunctor_one : smulPrefunctor ι (1 : A) = .id (SchreierGraph V ι) := by
+  refine Prefunctor.ext' (fun X ↦ by simp) (fun X Y ⟨s, hs⟩ ↦ ?_)
   exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
 
-/-- Right multiplication by a product is the composition of right multiplications, in the
+/-- Acting by a product is the composition of the two prefunctors. The factors appear in the
 opposite order because `⋙q` composes diagrammatically. -/
-theorem CayleyGraph.asAut_mul (g h : G) :
-    CayleyGraph.asAut ι (g * h) = CayleyGraph.asAut ι h ⋙q CayleyGraph.asAut ι g := by
-  refine Prefunctor.ext' (fun X ↦ by simp [asAut, mul_assoc]) (fun X Y ⟨s, hs⟩ ↦ ?_)
+theorem smulPrefunctor_mul (a b : A) :
+    smulPrefunctor ι (a * b) = smulPrefunctor (V := V) ι b ⋙q smulPrefunctor ι a := by
+  refine Prefunctor.ext' (fun X ↦ by simp [mul_smul]) (fun X Y ⟨s, hs⟩ ↦ ?_)
   exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
 
-/-- Right multiplication by `g⁻¹` followed by right multiplication by `g` is the identity,
-so each `CayleyGraph.asAut ι g` is invertible. -/
-theorem CayleyGraph.asAut_comp_inv (g : G) :
-    CayleyGraph.asAut ι g ⋙q CayleyGraph.asAut ι g⁻¹ = .id (CayleyGraph ι) := by
-  rw [← CayleyGraph.asAut_mul, inv_mul_cancel, CayleyGraph.asAut_one]
+end MulAction
 
-/-- Right multiplication by `g` followed by right multiplication by `g⁻¹` is the identity. -/
-theorem CayleyGraph.asAut_inv_comp (g : G) :
-    CayleyGraph.asAut ι g⁻¹ ⋙q CayleyGraph.asAut ι g = .id (CayleyGraph ι) := by
-  rw [← CayleyGraph.asAut_mul, mul_inv_cancel, CayleyGraph.asAut_one]
+section Group
 
-/-- Right multiplication preserves the edge labelling of the Cayley graph. -/
-theorem CayleyGraph.asAut_labelling (g : G) :
-    CayleyGraph.asAut ι g ⋙q CayleyGraph.labelling ι = CayleyGraph.labelling ι :=
-  rfl
+variable [Group A] [MulAction A V] [SMulCommClass M A V]
+
+/-- Acting by `a` and then by `a⁻¹` is the identity, so each `smulPrefunctor ι a` is
+invertible when `A` is a group. -/
+theorem smulPrefunctor_comp_inv (a : A) :
+    smulPrefunctor ι a ⋙q smulPrefunctor ι a⁻¹ = .id (SchreierGraph V ι) := by
+  rw [← smulPrefunctor_mul, inv_mul_cancel, smulPrefunctor_one]
+
+/-- Acting by `a⁻¹` and then by `a` is the identity. -/
+theorem smulPrefunctor_inv_comp (a : A) :
+    smulPrefunctor ι a⁻¹ ⋙q smulPrefunctor ι a = .id (SchreierGraph V ι) := by
+  rw [← smulPrefunctor_mul, mul_inv_cancel, smulPrefunctor_one]
+
+end Group
+
+end SchreierGraph
+
+variable {G S : Type*} [Group G] (ι : S → G)
 
 /-- Vertex-transitivity of Cayley graphs: right multiplication carries any vertex to any
 other. -/
-theorem CayleyGraph.exists_asAut_obj_eq (x y : CayleyGraph ι) :
-    ∃ g : G, (CayleyGraph.asAut ι g).obj x = y :=
-  ⟨y.toVertex⁻¹ * x.toVertex, by simp [asAut]⟩
+theorem CayleyGraph.exists_smulPrefunctor_obj_eq (x y : CayleyGraph ι) :
+    ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
+  SchreierGraph.exists_smulPrefunctor_obj_eq ι x y
+
+/-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication
+carries any coset to any other. -/
+theorem SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal (N : Subgroup G) [N.Normal]
+    (x y : SchreierGraph (G ⧸ N) ι) :
+    ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
+  SchreierGraph.exists_smulPrefunctor_obj_eq ι x y
 
 end Automorphisms
 
