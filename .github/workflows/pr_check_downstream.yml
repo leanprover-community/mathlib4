@@ -145,7 +145,7 @@ jobs:
       - name: Check team membership
         if: github.event_name == 'issue_comment'
         id: actorTeams
-        uses: tspascoal/get-user-teams-membership@b2546c5affc730fd8e3d8483ae9ad3621938c2f9 # v4.0.2
+        uses: tspascoal/get-user-teams-membership@239f45b779d25e70c2e669134c6ed90826f008a1 # v4.0.3
         with:
           organization: leanprover-community
           username: ${{ github.event.comment.user.login }}
@@ -180,7 +180,7 @@ jobs:
       # Checks out leanprover-community/mathlib-ci at the canonical
       # pinned SHA (see `.github/actions/get-mathlib-ci/action.yml`,
       # auto-bumped by `update_dependencies.yml`).  Lands the checkout
-      # at `ci-tools/`, including the composite actions we use below.
+      # at `ci-tools/`, including the check-downstream actions we use below.
       - name: Get mathlib-ci
         uses: ./workflow-actions/.github/actions/get-mathlib-ci
 
@@ -194,9 +194,11 @@ jobs:
           commenter: ${{ github.event.comment.user.login || github.actor }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Pinned here and bumped by hand after review, not taken from `ci-tools/`:
+      # see `.github/actions/get-mathlib-ci/README.md`.
       - name: Mint App token (for downstream-reports)
         id: app_token
-        uses: ./ci-tools/.github/actions/azure-create-github-app-token
+        uses: leanprover-community/mathlib-ci/.github/actions/azure-create-github-app-token@d6393a535c054122e507b6c5e1b2f4c31c604121
         with:
           app-id: ${{ secrets.DOWNSTREAM_REPORTS_AUTOMATION_APP_ID }}
           key-vault-name: ${{ vars.MATHLIB_AZ_KEY_VAULT_NAME }}

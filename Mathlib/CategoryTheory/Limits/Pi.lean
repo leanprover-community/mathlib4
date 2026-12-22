@@ -133,6 +133,7 @@ in a category of indexed families.
 With the addition of
 `import CategoryTheory.Limits.Types.Products`
 we can use:
+
 ```
 attribute [local instance] hasLimit_of_hasLimit_comp_eval
 example : hasBinaryProducts (I → Type v₁) := ⟨by infer_instance⟩
