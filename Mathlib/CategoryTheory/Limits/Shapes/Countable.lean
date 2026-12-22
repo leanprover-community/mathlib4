@@ -22,7 +22,6 @@ limits, see `sequentialFunctor_initial`.
 * There is a series of `proof_wanted` in `Wanted/CategoryTheory/Limits/Shapes/Countable.lean`,
   implying that all cofiltered limits over countable categories are isomorphic to sequential
   limits.
-
 * Prove the dual result for filtered colimits.
 -/
 

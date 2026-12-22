@@ -63,8 +63,12 @@ theorem none_eq_bot : (none : WithBot α) = (⊥ : WithBot α) :=
   rfl
 
 @[to_dual]
-theorem some_eq_coe (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
+theorem optionSome_eq_some (a : α) : (Option.some a : WithBot α) = (↑a : WithBot α) :=
   rfl
+
+@[deprecated (since := "2026-11-20")] protected alias some_eq_coe := optionSome_eq_some
+@[deprecated (since := "2026-11-20")]
+protected alias _root_.WithTop.some_eq_coe := _root_.WithTop.optionSome_eq_some
 
 @[to_dual (attr := simp)]
 theorem bot_ne_coe : ⊥ ≠ (a : WithBot α) :=
@@ -482,8 +486,11 @@ lemma unbotA_le_iff [Nonempty α] (hx : x ≠ ⊥) : x.unbotA ≤ a ↔ x ≤ a 
 lemma unbotA_mono [Nonempty α] (hy : x ≠ ⊥) (h : x ≤ y) : x.unbotA ≤ y.unbotA := unbotD_mono hy h
 
 @[to_dual]
-lemma map_le_iff (f : α → β) (mono_iff : ∀ {a b}, f a ≤ f b ↔ a ≤ b) :
-    x.map f ≤ y.map f ↔ x ≤ y := by cases x <;> cases y <;> simp [mono_iff]
+lemma map_le_map_iff (f : α → β) (hf : ∀ {a b}, f a ≤ f b ↔ a ≤ b) :
+    x.map f ≤ y.map f ↔ x ≤ y := by cases x <;> cases y <;> simp [hf]
+
+@[to_dual (attr := deprecated (since := "2026-12-11"))]
+alias map_le_iff := map_le_map_iff
 
 end LE
 
@@ -533,6 +540,10 @@ lemma lt_unbotA_iff [Nonempty α] (hx : x ≠ ⊥) : a < x.unbotA ↔ a < x := l
 @[to_dual lt_untopA_iff]
 lemma unbotA_lt_iff [Nonempty α] (hx : x ≠ ⊥) : x.unbotA < a ↔ x < a := by
   lift x to α using hx; simp
+
+@[to_dual]
+lemma map_lt_map_iff [LT β] (f : α → β) (hf : ∀ {a b}, f a < f b ↔ a < b) :
+    x.map f < y.map f ↔ x < y := by cases x <;> cases y <;> simp [hf]
 
 end LT
 
@@ -944,7 +955,7 @@ lemma le_ofDual_iff {x : WithTop α} {y : WithBot αᵒᵈ} :
 
 @[to_dual (attr := simp)]
 lemma ofDual_le_ofDual_iff {x y : WithBot αᵒᵈ} :
-    WithBot.ofDual x ≤ WithBot.ofDual y ↔ y ≤ x := by cases x <;> cases y <;> simp_all
+    WithBot.ofDual x ≤ WithBot.ofDual y ↔ y ≤ x := by cases x <;> cases y <;> simp
 
 end LE
 

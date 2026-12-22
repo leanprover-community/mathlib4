@@ -32,7 +32,7 @@ open Equiv Equiv.Perm Function
 
 namespace Set
 
-/-! ### Equality on a set -/
+/-! ## Equality on a set -/
 section equality
 
 variable {s s₁ s₂ : Set α} {f₁ f₂ f₃ : α → β} {g : β → γ} {a : α}
@@ -113,12 +113,14 @@ section MapsTo
 theorem mapsTo_iff_image_subset : MapsTo f s t ↔ f '' s ⊆ t :=
   image_subset_iff.symm
 
-theorem MapsTo.subset_preimage (hf : MapsTo f s t) : s ⊆ f ⁻¹' t := hf
+alias ⟨MapsTo.image_subset, MapsTo.of_image_subset⟩ := mapsTo_iff_image_subset
 
 theorem mapsTo_iff_subset_preimage : MapsTo f s t ↔ s ⊆ f ⁻¹' t := Iff.rfl
 
+alias ⟨MapsTo.subset_preimage, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
+
 theorem mapsTo_prodMap_diagonal : MapsTo (Prod.map f f) (diagonal α) (diagonal β) :=
-  mapsTo_iff_subset_preimage.mpr <| diagonal_subset_iff.2 fun _ => rfl
+  .of_subset_preimage <| diagonal_subset_iff.2 fun _ => rfl
 
 @[simp]
 theorem mapsTo_singleton {x : α} : MapsTo f {x} t ↔ f x ∈ t :=
@@ -132,10 +134,7 @@ theorem mapsTo_empty (f : α → β) (t : Set β) : MapsTo f ∅ t :=
 
 /-- If `f` maps `s` to `t` and `s` is non-empty, `t` is non-empty. -/
 theorem MapsTo.nonempty (h : MapsTo f s t) (hs : s.Nonempty) : t.Nonempty :=
-  (hs.image f).mono (mapsTo_iff_image_subset.mp h)
-
-theorem MapsTo.image_subset (h : MapsTo f s t) : f '' s ⊆ t :=
-  mapsTo_iff_image_subset.1 h
+  (hs.image f).mono h.image_subset
 
 theorem MapsTo.congr (h₁ : MapsTo f₁ s t) (h : EqOn f₁ f₂ s) : MapsTo f₂ s t := fun _ hx =>
   h hx ▸ h₁ hx
@@ -153,7 +152,7 @@ theorem mapsTo_id (s : Set α) : MapsTo id s s := fun _ => id
 
 theorem MapsTo.iterate {f : α → α} {s : Set α} (h : MapsTo f s s) : ∀ n, MapsTo f^[n] s s
   | 0 => fun _ => id
-  | n + 1 => (MapsTo.iterate h n).comp h
+  | n + 1 => h.comp (MapsTo.iterate h n)
 
 theorem MapsTo.iterate_restrict {f : α → α} {s : Set α} (h : MapsTo f s s) (n : ℕ) :
     (h.restrict f s s)^[n] = (h.iterate n).restrict _ _ _ := by
@@ -239,7 +238,7 @@ theorem MapsTo.mem_iff (h : MapsTo f s t) (hc : MapsTo f sᶜ tᶜ) {x} : f x �
 
 end MapsTo
 
-/-! ### Injectivity on a set -/
+/-! ## Injectivity on a set -/
 section injOn
 
 theorem Subsingleton.injOn (hs : s.Subsingleton) (f : α → β) : InjOn f s := fun _ hx _ hy _ =>
@@ -292,10 +291,6 @@ theorem injOn_insert {f : α → β} {s : Set α} {a : α} (has : a ∉ s) :
 
 @[simp] lemma injOn_univ : InjOn f univ ↔ Injective f := by simp [InjOn, Injective]
 
-theorem injOn_of_injective (h : Injective f) {s : Set α} : InjOn f s := fun _ _ _ _ hxy => h hxy
-
-alias _root_.Function.Injective.injOn := injOn_of_injective
-
 -- A specialization of `injOn_of_injective` for `Subtype.val`.
 theorem injOn_subtypeVal {p : α → Prop} {s : Set {x // p x}} : Set.InjOn Subtype.val s :=
   Subtype.coe_injective.injOn
@@ -319,7 +314,7 @@ lemma InjOn.comp_iff (hf : InjOn f s) : InjOn (g ∘ f) s ↔ InjOn g (f '' s) :
 lemma InjOn.iterate {f : α → α} {s : Set α} (h : InjOn f s) (hf : MapsTo f s s) :
     ∀ n, InjOn f^[n] s
   | 0 => injOn_id _
-  | (n + 1) => (h.iterate hf n).comp h hf
+  | (n + 1) => h.comp (h.iterate hf n) (hf.iterate n)
 
 lemma injOn_of_subsingleton [Subsingleton α] (f : α → β) (s : Set α) : InjOn f s :=
   (injective_of_subsingleton _).injOn
@@ -449,7 +444,7 @@ lemma exists_eq_graphOn [Nonempty β] {s : Set (α × β)} :
 
 end graphOn
 
-/-! ### Surjectivity on a set -/
+/-! ## Surjectivity on a set -/
 section surjOn
 
 theorem SurjOn.subset_range (h : SurjOn f s t) : t ⊆ range f :=
@@ -531,7 +526,7 @@ lemma surjOn_comp_iff : SurjOn (g ∘ f) s p ↔ SurjOn g (f '' s) p :=
 
 lemma SurjOn.iterate {f : α → α} {s : Set α} (h : SurjOn f s s) : ∀ n, SurjOn f^[n] s s
   | 0 => surjOn_id _
-  | (n + 1) => (h.iterate n).comp h
+  | (n + 1) => h.comp (h.iterate n)
 
 lemma SurjOn.comp_left (hf : SurjOn f s t) (g : β → γ) : SurjOn (g ∘ f) s (g '' t) := by
   rw [SurjOn, image_comp g f]; exact image_mono hf
@@ -604,7 +599,7 @@ theorem _root_.Subtype.coind_bijective {α β} {f : α → β} {p : Set β} (h :
 
 end surjOn
 
-/-! ### Bijectivity -/
+/-! ## Bijectivity -/
 section bijOn
 
 theorem BijOn.mapsTo (h : BijOn f s t) : MapsTo f s t :=
@@ -719,7 +714,7 @@ theorem bijOn_image_image {p₁ : α → γ} {p₂ : β → δ} {g : γ → δ} 
 
 lemma BijOn.iterate {f : α → α} {s : Set α} (h : BijOn f s s) : ∀ n, BijOn f^[n] s s
   | 0 => s.bijOn_id
-  | (n + 1) => (h.iterate n).comp h
+  | (n + 1) => h.comp (h.iterate n)
 
 lemma bijOn_of_subsingleton' [Subsingleton α] [Subsingleton β] (f : α → β)
     (h : s.Nonempty ↔ t.Nonempty) : BijOn f s t :=
@@ -790,7 +785,7 @@ theorem BijOn.sdiff_singleton (h₁ : BijOn f s t) (h₂ : a ∈ s) :
 
 end bijOn
 
-/-! ### left inverse -/
+/-! ## left inverse -/
 namespace LeftInvOn
 
 theorem eqOn (h : LeftInvOn f' f s) : EqOn (f' ∘ f) id s :=
@@ -851,7 +846,7 @@ theorem image_image' (hf : LeftInvOn f' f s) (hs : s₁ ⊆ s) : f' '' f '' s₁
 
 end LeftInvOn
 
-/-! ### Right inverse -/
+/-! ## Right inverse -/
 section RightInvOn
 namespace RightInvOn
 
@@ -916,7 +911,7 @@ theorem image_eq_preimage_of_leftInvOn_injOn {f : α → β} {g : β → α} {s 
 
 end RightInvOn
 
-/-! ### Two-side inverses -/
+/-! ## Two-side inverses -/
 namespace InvOn
 
 lemma _root_.Set.invOn_id (s : Set α) : InvOn id id s s := ⟨s.leftInvOn_id, s.rightInvOn_id⟩
@@ -943,7 +938,7 @@ end InvOn
 
 end Set
 
-/-! ### `invFunOn` is a left/right inverse -/
+/-! ## `invFunOn` is a left/right inverse -/
 namespace Function
 
 variable {s : Set α} {f : α → β} {a : α} {b : β}
@@ -1225,7 +1220,7 @@ lemma apply_eq_of_range_eq_singleton {f : α → β} {b : β} (h : range f = {b}
 
 end Function
 
-/-! ### Equivalences, permutations -/
+/-! ## Equivalences, permutations -/
 namespace Set
 
 variable {p : β → Prop} [DecidablePred p] {f : α ≃ Subtype p} {g g₁ g₂ : Perm α} {s t : Set α}

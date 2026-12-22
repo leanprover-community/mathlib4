@@ -23,6 +23,7 @@ import Mathlib.LinearAlgebra.Pi
 * `Module.Injective`: an `R`-module `Q` is injective if and only if every injective `R`-linear
   map descends to a linear map to `Q`, i.e. in the following diagram, if `f` is injective then there
   is an `R`-linear map `h : Y ⟶ Q` such that `g = h ∘ f`
+
   ```
   X --- f ---> Y
   |
@@ -104,21 +105,22 @@ section Ext
 
 variable {i f}
 
-@[ext (iff := false)]
+@[ext (iff := false), deprecated_arg to_fun_eq toLinearPMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.ext {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
-    (to_fun_eq : ∀ ⦃x : N⦄ ⦃ha : x ∈ a.domain⦄ ⦃hb : x ∈ b.domain⦄,
+    (toLinearPMap_eq : ∀ ⦃x : N⦄ ⦃ha : x ∈ a.domain⦄ ⦃hb : x ∈ b.domain⦄,
       a.toLinearPMap ⟨x, ha⟩ = b.toLinearPMap ⟨x, hb⟩) :
     a = b := by
   rcases a with ⟨a, a_le, e1⟩
   congr
-  exact LinearPMap.ext domain_eq to_fun_eq
+  exact LinearPMap.ext domain_eq toLinearPMap_eq
 
 /-- A dependent version of `ExtensionOf.ext` -/
+@[deprecated_arg to_fun_eq toLinearPMap_eq (since := "2026-12-09")]
 theorem ExtensionOf.dExt {a b : ExtensionOf i f} (domain_eq : a.domain = b.domain)
-    (to_fun_eq :
+    (toLinearPMap_eq :
       ∀ ⦃x : a.domain⦄ ⦃y : b.domain⦄, (x : N) = y → a.toLinearPMap x = b.toLinearPMap y) :
     a = b :=
-  ext domain_eq fun _ _ _ ↦ to_fun_eq rfl
+  ext domain_eq fun _ _ _ ↦ toLinearPMap_eq rfl
 
 theorem ExtensionOf.dExt_iff {a b : ExtensionOf i f} :
     a = b ↔ ∃ _ : a.domain = b.domain, ∀ ⦃x : a.domain⦄ ⦃y : b.domain⦄,
@@ -463,7 +465,6 @@ lemma Module.Injective.extension_property
 
 end lifting_property
 
-
 universe w in
 instance Module.Injective.pi
     (R : Type u) [Ring R] {ι : Type w} (M : ι → Type v) [Small.{v} R]
@@ -481,11 +482,11 @@ universe u' in
 attribute [local instance] RingHomInvPair.of_ringEquiv in
 theorem Module.Injective.of_ringEquiv {R : Type u} [Ring R] [Small.{v} R] {S : Type u'} [Ring S]
     {M : Type v} {N : Type v'} [AddCommGroup M] [AddCommGroup N] [Module R M] [Module S N]
-    (e₁ : R ≃+* S) (e₂ : M ≃ₛₗ[RingHomClass.toRingHom e₁] N)
+    (e₁ : R ≃+* S) (e₂ : M ≃ₛₗ[e₁.toRingHom] N)
     [inj : Module.Injective R M] : Module.Injective S N := by
   apply Module.Baer.injective (fun I g ↦ ?_)
   let I' := Submodule.map e₁.symm.toSemilinearEquiv.toLinearMap I
-  let e : I' ≃ₛₗ[RingHomClass.toRingHom e₁] I := (e₁.symm.toSemilinearEquiv.submoduleMap I).symm
+  let e : I' ≃ₛₗ[e₁.toRingHom] I := (e₁.symm.toSemilinearEquiv.submoduleMap I).symm
   let f : I' →ₗ[R] M := e₂.symm.toLinearMap.comp (g.comp e.toLinearMap)
   have hf (x) (hx : x ∈ I') : f ⟨x, hx⟩ = e₂.symm (g ⟨e₁ x, by simp_all [I']⟩) := rfl
   obtain ⟨f', hf'⟩ := Module.Baer.of_injective ‹_› I' f

@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 import Mathlib.Data.Nat.Prime.Factorial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas of Gauss and Eisenstein
 
@@ -20,7 +17,6 @@ The main results are `ZMod.gauss_lemma` and `ZMod.eisenstein_lemma`.
 -/
 
 public section
-
 
 open Finset Nat
 

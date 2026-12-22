@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subterminal objects
 
@@ -29,7 +26,6 @@ We also construct the subcategory of subterminal objects.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

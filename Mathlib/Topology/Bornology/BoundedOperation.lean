@@ -163,6 +163,7 @@ open Filter Bornology
 
 /-
 TODO:
+
 * Generalize the following to bornologies and `BoundedFoo` classes.
 * Add `BoundedNeg`, `BoundedInv` and `BoundedDiv` in the process.
 -/
