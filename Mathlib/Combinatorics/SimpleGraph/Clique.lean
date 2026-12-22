@@ -239,6 +239,7 @@ theorem Embedding.isClique_image {G' : SimpleGraph β} {f : G ↪g G'} :
     G'.IsClique (f '' s) ↔ G.IsClique s :=
   ⟨(f.map_adj_iff.mp <| · ⟨·, ·, rfl⟩ ⟨·, ·, rfl⟩ <| f.injective.ne ·), .image f.toHom⟩
 
+@[simp]
 theorem Iso.isClique_image {G' : SimpleGraph β} {f : G ≃g G'} :
     G'.IsClique (f '' s) ↔ G.IsClique s :=
   f.toEmbedding.isClique_image
@@ -772,6 +773,7 @@ theorem cliqueSet_map_of_equiv (G : SimpleGraph α) (e : α ≃ β) (n : ℕ) :
     simp [e.exists_congr_left]
   · simpa using cliqueSet_map hn G e.toEmbedding
 
+@[simp]
 theorem Iso.image_map_cliqueSet {G' : SimpleGraph β} (f : G ≃g G') (n : ℕ) :
     .map f '' G.cliqueSet n = G'.cliqueSet n := by
   refine Set.ext fun s ↦ ⟨?_, fun h ↦ ⟨s.map f.symm, ?_, by simp [Finset.map_map]⟩⟩
