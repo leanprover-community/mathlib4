@@ -312,6 +312,17 @@ lemma AlgHom.tensorEqualizerEquiv_apply [Module.Flat R T]
     AlgHom.tensorEqualizerEquiv S T f g x = AlgHom.tensorEqualizer S T f g x :=
   rfl
 
+@[simp]
+lemma AlgHom.tensorEqualizer_tmul (x : T) (y : AlgHom.equalizer f g) :
+    AlgHom.tensorEqualizer S T f g (x ⊗ₜ y) = ⟨x ⊗ₜ y, by simp [show f y = g y from y.property]⟩ :=
+  rfl
+
+@[simp]
+lemma AlgHom.tensorEqualizerEquiv_symm_tmul [Module.Flat R T] (x : T) (y : AlgHom.equalizer f g) :
+    (AlgHom.tensorEqualizerEquiv S T f g).symm ⟨x ⊗ₜ y, by simp [show f y = g y from y.property]⟩ =
+      x ⊗ₜ y :=
+  (AlgHom.tensorEqualizerEquiv S T f g).symm_apply_eq.mpr rfl
+
 variable (R A) in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /--
@@ -364,6 +375,98 @@ lemma Algebra.kerTensorProductMapIdToAlgHomEquiv_symm_apply [Module.Flat R T]
       x ⊗ₜ (y * z.val) := rfl
 
 end Algebra
+
+section DistribBaseChange
+
+variable {R : Type*} (S T : Type*) [CommRing R] [CommRing S] [Algebra R S]
+  [CommRing T] [Algebra R T] [Module.Flat R T]
+  {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] (f g : A →ₐ[R] B)
+
+/-- For `T` flat over `R`, this is the isomorphism
+`T ⊗[R] (S ⊗[R] eq(f, g)) ≃ (T ⊗[R] S) ⊗[T] eq(T ⊗ f, T ⊗ g)`. -/
+def AlgHom.distribBaseChangeTensorEqualizer :
+    T ⊗[R] (S ⊗[R] AlgHom.equalizer f g) ≃ₐ[T]
+      (T ⊗[R] S) ⊗[T] AlgHom.equalizer (Algebra.TensorProduct.map (.id T T) f)
+        (Algebra.TensorProduct.map (.id T T) g) :=
+  (Algebra.TensorProduct.distribBaseChange R T S _).trans
+    (Algebra.TensorProduct.congr .refl (f.tensorEqualizerEquiv T T g))
+
+@[simp]
+lemma AlgHom.distribBaseChangeTensorEqualizer_tmul (t : T) (s : S) (x : AlgHom.equalizer f g) :
+    f.distribBaseChangeTensorEqualizer S T g (t ⊗ₜ (s ⊗ₜ x)) =
+      (t ⊗ₜ s) ⊗ₜ ⟨1 ⊗ₜ x, by simp [show f x = g x from x.property]⟩ :=
+  rfl
+
+@[simp]
+lemma AlgHom.distribBaseChangeTensorEqualizer_symm_tmul (t t' : T) (s : S)
+    (x : AlgHom.equalizer f g) :
+    (f.distribBaseChangeTensorEqualizer S T g).symm
+      ((t ⊗ₜ s) ⊗ₜ ⟨t' ⊗ₜ x, by simp [show f x = g x from x.property]⟩) =
+        (t * t') ⊗ₜ (s ⊗ₜ x) := by
+  simp [distribBaseChangeTensorEqualizer]
+
+/-- For `T` flat over `R`, this is the isomorphism
+`T ⊗[R] eq(S ⊗ f, S ⊗ g) ≃ eq((T ⊗[R] S) ⊗[T] (T ⊗ f), (T ⊗[R] S) ⊗[T] (T ⊗ g))`. -/
+def AlgHom.distribBaseChangeEqualizerTensor :
+    T ⊗[R] AlgHom.equalizer (Algebra.TensorProduct.map (.id R S) f)
+        (Algebra.TensorProduct.map (.id R S) g) ≃ₐ[T]
+      AlgHom.equalizer
+        (Algebra.TensorProduct.map (.id T (T ⊗[R] S)) (Algebra.TensorProduct.map (.id T T) f))
+        (Algebra.TensorProduct.map (.id T (T ⊗[R] S)) (Algebra.TensorProduct.map (.id T T) g)) :=
+  (AlgHom.tensorEqualizerEquiv T T _ _).trans <|
+    AlgHom.equalizerCongr (Algebra.TensorProduct.distribBaseChange R T S A)
+      (Algebra.TensorProduct.distribBaseChange R T S B) (by ext <;> simp) (by ext <;> simp)
+
+@[simp]
+lemma AlgHom.coe_distribBaseChangeEqualizerTensor_apply
+    (x : T ⊗[R] AlgHom.equalizer (Algebra.TensorProduct.map (.id R S) f)
+      (Algebra.TensorProduct.map (.id R S) g)) :
+    (f.distribBaseChangeEqualizerTensor S T g x : (T ⊗[R] S) ⊗[T] (T ⊗[R] A)) =
+      Algebra.TensorProduct.distribBaseChange R T S A
+        (Algebra.TensorProduct.map (.id T T) (AlgHom.equalizer _ _).val x) := by
+  simp [distribBaseChangeEqualizerTensor]
+
+@[simp]
+lemma AlgHom.map_val_distribBaseChangeEqualizerTensor_symm_apply
+    (x : AlgHom.equalizer
+      (Algebra.TensorProduct.map (.id T (T ⊗[R] S)) (Algebra.TensorProduct.map (.id T T) f))
+      (Algebra.TensorProduct.map (.id T (T ⊗[R] S)) (Algebra.TensorProduct.map (.id T T) g))) :
+    Algebra.TensorProduct.map (.id T T) (AlgHom.equalizer _ _).val
+      ((f.distribBaseChangeEqualizerTensor S T g).symm x) =
+        (Algebra.TensorProduct.distribBaseChange R T S A).symm x := by
+  rw [AlgEquiv.eq_symm_apply, ← coe_distribBaseChangeEqualizerTensor_apply,
+    AlgEquiv.apply_symm_apply]
+
+lemma AlgHom.distribBaseChangeEqualizerTensor_comp_map_tensorEqualizer :
+    (f.distribBaseChangeEqualizerTensor S T g).toAlgHom.comp
+        (Algebra.TensorProduct.map (.id T T) (f.tensorEqualizer R S g)) =
+      ((Algebra.TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S)
+        (Algebra.TensorProduct.map (.id T T) g)).comp
+          (f.distribBaseChangeTensorEqualizer S T g).toAlgHom := by
+  ext x <;> rfl
+
+lemma AlgHom.distribBaseChangeEqualizerTensor_map_tensorEqualizer
+    (x : T ⊗[R] (S ⊗[R] AlgHom.equalizer f g)) :
+    f.distribBaseChangeEqualizerTensor S T g
+        (Algebra.TensorProduct.map (.id T T) (f.tensorEqualizer R S g) x) =
+      (Algebra.TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S)
+        (Algebra.TensorProduct.map (.id T T) g) (f.distribBaseChangeTensorEqualizer S T g x) :=
+  DFunLike.congr_fun (f.distribBaseChangeEqualizerTensor_comp_map_tensorEqualizer S T g) x
+
+/-- For `T` flat over `R`, the base change along `R → T` of the canonical map
+`S ⊗[R] eq(f, g) → eq(S ⊗ f, S ⊗ g)` is bijective if and only if the canonical map
+`(T ⊗[R] S) ⊗[T] eq(T ⊗ f, T ⊗ g) → eq((T ⊗[R] S) ⊗[T] (T ⊗ f), (T ⊗[R] S) ⊗[T] (T ⊗ g))`
+is. -/
+lemma Algebra.TensorProduct.bijective_map_tensorEqualizer_iff :
+    Function.Bijective (Algebra.TensorProduct.map (.id T T) (f.tensorEqualizer R S g)) ↔
+      Function.Bijective ((Algebra.TensorProduct.map (.id T T) f).tensorEqualizer T (T ⊗[R] S)
+        (Algebra.TensorProduct.map (.id T T) g)) := by
+  rw [← (f.distribBaseChangeEqualizerTensor S T g).bijective.of_comp_iff',
+    ← Function.Bijective.of_comp_iff _ (f.distribBaseChangeTensorEqualizer S T g).bijective]
+  exact iff_of_eq <| congrArg _ <| funext <|
+    f.distribBaseChangeEqualizerTensor_map_tensorEqualizer S T g
+
+end DistribBaseChange
 
 namespace RingHom
 
