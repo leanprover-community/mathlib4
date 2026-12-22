@@ -104,8 +104,8 @@ lemma range_map (f : R →+ S) :
     refine ⟨ofCoeff x, ?_⟩
     ext i; exact hx i
 
-/-- `MonoidAlgebra.map` of a surjective function is surjective. -/
-@[to_additive /-- `AddMonoidAlgebra.map` of an surjective function is surjective. -/]
+/-- `TotalMonoidAlgebra.map` of a surjective function is surjective. -/
+@[to_additive /-- `TotalAddMonoidAlgebra.map` of an surjective function is surjective. -/]
 lemma map_surjective (f : R →+ S) (he : Surjective f) : Surjective (map (M := M) f) := by
   rw [← Set.range_eq_univ, range_map]
   ext y
@@ -201,11 +201,11 @@ lemma mapDomainNonUnitalRingHom_comp (f : N →ₙ* O) (g : M →ₙ* N)
 variable (R) in
 /-- Equivalent monoids have additively isomorphic total monoid algebras.
 
-`MonoidAlgebra.mapDomain` as an `AddEquiv`. -/
+`TotalMonoidAlgebra.mapDomain` as an `AddEquiv`. -/
 @[to_additive (dont_translate := R)
 /-- Equivalent additive monoids have additively isomorphic total additive monoid algebras.
 
-`AddMonoidAlgebra.mapDomain` as an `AddEquiv`. -/]
+`TotalAddMonoidAlgebra.mapDomain` as an `AddEquiv`. -/]
 def mapDomainAddEquiv (e : M ≃ N) : R⟦M⟧ ≃+ R⟦N⟧ where
   toFun x := x.mapDomain e
   invFun x := x.mapDomain e.symm
@@ -234,11 +234,11 @@ lemma mapDomainAddEquiv_trans (e₁ : M ≃ N) (e₂ : N ≃ O) :
 variable (M) in
 /-- Additively isomorphic rings have additively isomorphic total monoid algebras.
 
-`MonoidAlgebra.map` as an `AddEquiv`. -/
+`TotalMonoidAlgebra.map` as an `AddEquiv`. -/
 @[to_additive (dont_translate := R S)
 /-- Additively isomorphic rings have additively isomorphic additive total monoid algebras.
 
-`AddMonoidAlgebra.map` as an `AddEquiv`. -/]
+`TotalAddMonoidAlgebra.map` as an `AddEquiv`. -/]
 def mapAddEquiv (e : R ≃+ S) : R⟦M⟧ ≃+ S⟦M⟧ where
   toFun := .map e
   invFun := .map e.symm
