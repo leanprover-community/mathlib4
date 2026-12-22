@@ -239,7 +239,7 @@ theorem isCyclic_charP_tfae :
     obtain ⟨z, hgz⟩ := generator_of_charP hrank g h_gen
     have hz := (hgal.mem_bot_iff_fixed z).mp.mt (by grind)
     refine ⟨z, ⟨hz, (hgal.mem_bot_iff_fixed _).mpr (fun γ ↦ ?_),
-      (primitive_element_iff_minpoly_natDegree_eq F z).mpr (Eq.symm ?_)⟩⟩
+        (primitive_element_iff_minpoly_natDegree_eq F z).mpr (Eq.symm ?_)⟩⟩
     · obtain ⟨n, rfl⟩ : ∃ n, g ^ n = γ := Subgroup.mem_zpowers_iff.mp (by simp [h_gen])
       simpa [← AlgEquiv.smul_def] using MulAction.mem_fixedBy_zpow (by simp [hgz, sub_pow_char]) n
     · simpa [hrank, ← hp.out.dvd_iff_eq (natDegree_eq_one_iff.mp.mt hz)] using
