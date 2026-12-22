@@ -213,6 +213,16 @@ theorem extendOfIsometry_unique (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x
   simp [extendOfIsometry, extendOfNorm_unique h_dense 1 (by simp [h_norm])
     g.toContinuousLinearMap H]
 
+theorem range_extendOfIsometry [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
+    (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x‖ = ‖e x‖) :
+    (f.extendOfIsometry h_dense h_norm).toLinearMap.range = f.range.topologicalClosure := by
+  apply SetLike.coe_injective
+  rw [Submodule.topologicalClosure_coe, LinearMap.coe_range, LinearMap.coe_range,
+    LinearIsometry.coe_toLinearMap, ← Set.image_univ, ← h_dense.closure_range,
+    ← (f.extendOfIsometry h_dense h_norm).isometry.isClosedEmbedding.closure_image_eq,
+    ← Set.range_comp]
+  simp [Function.comp_def]
+
 end extendOfIsometry
 
 end LinearMap
