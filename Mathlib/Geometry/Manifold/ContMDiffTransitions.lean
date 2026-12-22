@@ -107,7 +107,7 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
     letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
     IsManifold I n M' := by
   let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
-  refine { compatibleAt := ?_ }
+  refine { chartAt_symm_trans_chartAt_mem := ?_ }
   intro y y'
   change (((hf.localInverseAt (g y)).trans (chartAt H (g y))).symm ≫ₕ
     ((hf.localInverseAt (g y')).trans (chartAt H (g y')))) ∈ _

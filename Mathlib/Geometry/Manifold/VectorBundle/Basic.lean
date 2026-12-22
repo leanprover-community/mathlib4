@@ -455,7 +455,7 @@ between two trivializations `e`, `e'` for `E`, considered as charts to `B × F`,
 fiberwise linear. -/
 instance ContMDiffFiberwiseLinear.hasGroupoid :
     HasGroupoid (TotalSpace F E) (contMDiffFiberwiseLinear B F IB n) where
-  compatibleAt := by
+  chartAt_symm_trans_chartAt_mem := by
     intro x x'
     rw [FiberBundle.chartedSpace'_chartAt, FiberBundle.chartedSpace'_chartAt]
     set e := trivializationAt F E x.proj with he
