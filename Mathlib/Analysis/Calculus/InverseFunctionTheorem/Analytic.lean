@@ -47,6 +47,7 @@ lemma analyticAt_comp_iff_left_of_deriv_ne_zero (hf : AnalyticAt 𝕜 f x) (hf' 
 @[deprecated (since := "2026-12-20")]
 alias analyticAt_comp_iff_of_deriv_ne_zero := analyticAt_comp_iff_left_of_deriv_ne_zero
 
+omit [CompleteSpace 𝕜] [CharZero 𝕜] in
 lemma analyticAt_comp_iff_right_of_hasFDerivAt {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace F] [CompleteSpace G]

@@ -120,7 +120,8 @@ theorem exists_analyticOnNhd_eqOn_exp_comp (hUc : IsSimplyConnected U) (hUo : Is
     ∃ f : X → ℂ, AnalyticOnNhd ℂ f U ∧ EqOn (exp ∘ f) g U := by
   obtain ⟨f, hfc, hf_eq⟩ := exists_continuousOn_eqOn_exp_comp hUc hUo hga.continuousOn hU₀
   refine ⟨f, fun z hz ↦ ?_, hf_eq⟩
-  rw [← analyticAt_comp_iff_right_of_deriv_ne_zero analyticAt_cexp (by simp)
+  rw [← analyticAt_comp_iff_right_of_hasFDerivAt analyticAt_cexp
+    ((hasDerivAt_exp _).hasFDerivAt_equiv (exp_ne_zero _))
     (hfc.continuousAt (hUo.mem_nhds hz))]
   refine hga _ hz |>.congr ?_
   filter_upwards [hUo.mem_nhds hz] with z' hz' using (hf_eq hz').symm
