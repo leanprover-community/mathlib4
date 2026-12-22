@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.AlgCat.Basic
 public import Mathlib.Algebra.Category.Ring.Under.Basic
-public import Mathlib.CategoryTheory.Limits.Over
 public import Mathlib.CategoryTheory.WithTerminal.Cone
+
+import Mathlib.CategoryTheory.Limits.Over
 
 /-!
 # The category of commutative algebras over a commutative ring
@@ -135,7 +136,7 @@ instance hasForgetToAlgCat : HasForget₂ (CommAlgCat.{v} R) (AlgCat.{v} R) wher
     (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).obj A = ↧A := rfl
 
 @[simp] lemma forget₂_commRingCat_map (f : A ⟶ B) :
-    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = CommRingCat.ofHom f.hom := rfl
+    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = CommRingCat.ofHom f.hom.toRingHom := rfl
 
 @[simp] lemma forget₂_algCat_obj (A : CommAlgCat.{v} R) :
     (forget₂ (CommAlgCat.{v} R) (AlgCat.{v} R)).obj A = ↧A := rfl
@@ -149,8 +150,8 @@ variable (A B) in
 @[simps]
 def homEquivCommRingCat :
     (A ⟶ B) ≃ {f : CommRingCat.of A ⟶ ↧B // f.hom.comp (algebraMap R A) = algebraMap R B} where
-  toFun f := ⟨CommRingCat.ofHom f.hom, congr($f.hom.comp_algebraMap)⟩
-  invFun f := CommAlgCat.ofHom ⟨f.val.hom, fun r ↦ congr($f.prop r)⟩
+  toFun f := ⟨CommRingCat.ofHom f.hom.toRingHom, congr($f.hom.comp_algebraMap)⟩
+  invFun f := CommAlgCat.ofHom { f.val.hom with commutes' r := congr($f.prop r) }
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -213,7 +214,7 @@ def commAlgCatEquivUnder (R : CommRingCat) : CommAlgCat R ≌ Under R where
   inverse.obj A := ↧A
   inverse.map {A B} f := CommAlgCat.ofHom <| CommRingCat.toAlgHom f
   unitIso := NatIso.ofComponents fun A ↦
-    CommAlgCat.isoMk { toRingEquiv := .refl A, commutes' _ := rfl }
+    CommAlgCat.isoMk (.ofCommutes (.refl A) fun _ ↦ rfl)
   counitIso := .refl _
 
 -- TODO: Generalize to `UnivLE.{u, v}` once `commAlgCatEquivUnder` is generalized.

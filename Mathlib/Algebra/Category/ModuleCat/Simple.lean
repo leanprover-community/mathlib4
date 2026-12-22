@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 
 import Mathlib.Algebra.Category.ModuleCat.Subobject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simple objects in the category of `R`-modules
 
@@ -22,7 +19,6 @@ We prove simple modules are exactly simple objects in the category of `R`-module
 -/
 
 public section
-
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 

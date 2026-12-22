@@ -23,7 +23,6 @@ This file defines rays in modules.
 
 * `SameRay`: two vectors belong to the same ray if they are proportional with a nonnegative
   coefficient.
-
 * `Module.Ray` is a type for the equivalence class of nonzero vectors in a module with some
   common positive multiple.
 -/
@@ -244,7 +243,7 @@ instance RayVector.Setoid : Setoid (RayVector R M) where
   iseqv :=
     ⟨fun _ => SameRay.refl _, fun h => h.symm, by
       intro x y z hxy hyz
-      exact hxy.trans hyz fun hy => (y.2 hy).elim⟩
+      exact hxy.trans hyz fun hy => (y.property hy).elim⟩
 
 /-- A ray (equivalence class of nonzero vectors with common positive multiples) in a module. -/
 def Module.Ray :=

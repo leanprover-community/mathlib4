@@ -8,18 +8,17 @@ module
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Sets.Closeds
 
-import Mathlib.Topology.Compactness.Bases
-
 /-!
 # Clopen subsets in Cartesian products
 
 In general, a clopen subset in a Cartesian product of topological spaces
 cannot be written as a union of "clopen boxes",
-i.e. products of clopen subsets of the components (see [buzyakovaClopenBox] for counterexamples).
+i.e. products of clopen subsets of the components (see
+{cite "buzyakovaClopenBox"}[Buzyakova 2001] for counterexamples).
 
 However, when one of the factors is compact, a clopen subset can be written as such a union.
 Our argument in `TopologicalSpace.Clopens.exists_prod_subset`
-follows the one given in [buzyakovaClopenBox].
+follows the one given in {cite "buzyakovaClopenBox"}[Buzyakova 2001].
 
 We deduce that in a product of compact spaces, a clopen subset is a finite union of clopen boxes,
 and use that to prove that the property of having countably many clopens is preserved by taking
@@ -27,8 +26,8 @@ Cartesian products of compact spaces (this is relevant to the theory of light pr
 
 ## References
 
-- [buzyakovaClopenBox]: *On clopen sets in Cartesian products*, 2001.
-- [engelking1989]: *General Topology*, 1989.
+* {cite "buzyakovaClopenBox"}[R. Z. Buzyakova, _On clopen sets in Cartesian products_], 2001.
+* {cite "engelking1989"}[R. Engelking, _General Topology_], 1989.
 -/
 
 public section
@@ -85,7 +84,7 @@ instance finite_prod [Finite (Clopens X)] [Finite (Clopens Y)] :
 lemma countable_iff_secondCountable [T2Space X] [TotallyDisconnectedSpace X] :
     Countable (Clopens X) ↔ SecondCountableTopology X := by
   refine ⟨fun h ↦ ⟨_, ?_, isTopologicalBasis_isClopen.eq_generateFrom⟩, fun h ↦ ?_⟩
-  · let f : {s : Set X | IsClopen s} → Clopens X := fun s ↦ ⟨s.1, s.2⟩
+  · let f : {s : Set X | IsClopen s} → Clopens X := fun s ↦ ⟨s.val, s.property⟩
     exact Injective.of_eq_imp_le (f := f) (·.le) |>.countable
   · have : ∀ (s : Clopens X), ∃ (t : Finset (countableBasis X)),
         s.carrier = (SetLike.coe t).sUnion :=

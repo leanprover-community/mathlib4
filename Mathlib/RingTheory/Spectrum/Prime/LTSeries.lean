@@ -12,10 +12,11 @@ public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 ## Main results
 
-* `PrimeSpectrum.exist_ltSeries_mem_one_of_mem_last`: Let $R$ be a Noetherian ring,
-  $\mathfrak{p}_0 < \dots < \mathfrak{p}_n$ be a chain of primes, $x \in \mathfrak{p}_n$.
-  Then we can find another chain of primes $\mathfrak{q}_0 < \dots < \mathfrak{q}_n$ such that
-  $x \in \mathfrak{q}_1$, $\mathfrak{p}_0 = \mathfrak{q}_0$ and $\mathfrak{p}_n = \mathfrak{q}_n$.
+* `PrimeSpectrum.exist_ltSeries_mem_one_of_mem_last`: Let `R` be a Noetherian ring,
+  $`\mathfrak{p}_0 < \dots < \mathfrak{p}_n` be a chain of primes, $`x \in \mathfrak{p}_n`.
+  Then we can find another chain of primes $`\mathfrak{q}_0 < \dots < \mathfrak{q}_n` such that
+  $`x \in \mathfrak{q}_1`, $`\mathfrak{p}_0 = \mathfrak{q}_0` and
+  $`\mathfrak{p}_n = \mathfrak{q}_n`.
 -/
 
 public section
@@ -66,18 +67,18 @@ theorem exist_mem_one_of_mem_two {p₁ p₀ p₂ : PrimeSpectrum R}
           rw [← Localization.AtPrime.map_eq_maximalIdeal]
           exact mem_map_of_mem (algebraMap R (Localization.AtPrime p₂.asIdeal)) hx
   rw [← e.symm_apply_apply q] at h₀ h₁ hxq
-  have hq : (e q).1 < p₂ := by
+  have hq : (e q).val < p₂ := by
     have h : e.symm (e q) < e.symm ⟨p₂, le_refl p₂⟩ :=
       h₁.trans_eq Localization.AtPrime.map_eq_maximalIdeal.symm
     rwa [OrderIso.lt_iff_lt, Subtype.mk_lt_mk] at h
-  exact Exists.intro (e q).1
+  exact Exists.intro (e q).val
     ⟨(p₂.asIdeal.under_map_of_isLocalizationAtPrime hq.le).le hxq, e.symm.lt_iff_lt.mp h₀, hq⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Let $R$ be a Noetherian ring, $\mathfrak{p}_0 < \dots < \mathfrak{p}_n$ be a
-  chain of primes, $x \in \mathfrak{p}_n$. Then we can find another chain of primes
-  $\mathfrak{q}_0 < \dots < \mathfrak{q}_n$ such that $x \in \mathfrak{q}_1$,
-  $\mathfrak{p}_0 = \mathfrak{q}_0$ and $\mathfrak{p}_n = \mathfrak{q}_n$. -/
+/-- Let `R` be a Noetherian ring, $`\mathfrak{p}_0 < \dots < \mathfrak{p}_n` be a
+  chain of primes, $`x \in \mathfrak{p}_n`. Then we can find another chain of primes
+  $`\mathfrak{q}_0 < \dots < \mathfrak{q}_n` such that $`x \in \mathfrak{q}_1`,
+  $`\mathfrak{p}_0 = \mathfrak{q}_0` and $`\mathfrak{p}_n = \mathfrak{q}_n`. -/
 theorem exist_ltSeries_mem_one_of_mem_last (p : LTSeries (PrimeSpectrum R))
     {x : R} (hx : x ∈ p.last.asIdeal) : ∃ q : LTSeries (PrimeSpectrum R),
     x ∈ (q 1).asIdeal ∧ p.length = q.length ∧ p.head = q.head ∧ p.last = q.last := by
