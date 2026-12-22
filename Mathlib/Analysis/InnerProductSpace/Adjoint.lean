@@ -1067,7 +1067,6 @@ theorem LinearIsometry.self_comp_adjoint [CompleteSpace E] [CompleteSpace E'] (f
   ext
   symm
   refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (LinearMap.mem_range_self _ _) ?_
-  rintro _ ⟨_, rfl⟩
   simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
 
 theorem LinearIsometry.self_comp_adjoint' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
