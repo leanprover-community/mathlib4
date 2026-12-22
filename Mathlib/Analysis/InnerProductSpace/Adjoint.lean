@@ -1058,6 +1058,7 @@ theorem LinearIsometry.adjoint_comp_self' [FiniteDimensional 𝕜 E] [FiniteDime
   ext x
   congrm $f.adjoint_comp_self x
 
+@[simp]
 theorem LinearIsometry.self_comp_adjoint [CompleteSpace E] [CompleteSpace F] (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap ∘L f.toContinuousLinearMap.adjoint = f.range.starProjection := by
   ext
@@ -1065,6 +1066,8 @@ theorem LinearIsometry.self_comp_adjoint [CompleteSpace E] [CompleteSpace F] (f 
   refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (LinearMap.mem_range_self _ _) ?_
   simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
 
+/-- A version of `LinearIsometry.self_comp_adjoint` in terms of `LinearMap.adjoint`. -/
+@[simp]
 theorem LinearIsometry.self_comp_adjoint' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
     (f : E →ₗᵢ[𝕜] F) :
     f.toLinearMap ∘ₗ f.adjoint = f.range.starProjection.toLinearMap := by
