@@ -24,7 +24,6 @@ to allow for possible normalization. As an example, consider a finite extension 
 which is a discretely valued field. We may choose the valuation on `K` to be either:
 
 1. the valuation where the uniformizer is mapped to one (more precisely, `-1` in `ℤᵐ⁰`) or
-
 2. the valuation where `p` is mapped to one.
 
 For the algebraic closure of `ℚ_[p]`, if we choose the valuation of `p` to be one, then the
@@ -36,15 +35,14 @@ without first determining the normalizations once and for all.
 
 * `Valuation.HasExtension vR vA` : The valuation `vA` on `A` is an extension of the valuation
   `vR` on `R`.
-
 * `Valuation.HasExtension.mapValueGroup₀ vR vA` : The extension of valuation groups associated to
   an extension of the valuation `vR` on `R` to `vA` on `A`, which is uniquely characterized by the
   lemmas `mapValueGroup₀_strictMono`, `mapValueGroup₀_strictMono`, and `mapValueGroup₀_uniq`.
 
 ## References
 
-* [N. Bourbaki, *Commutative Algebra*][bourbaki1989b] Chapter VI §3, Valuations.
-* <https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations>
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
 
@@ -201,8 +199,9 @@ instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
 lemma coe_algebraMap_valuationSubring_eq (x : K₀) :
     (algebraMap K₀ L₀ x : L) = algebraMap K L (x : K) := rfl
 
-instance instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
-  inferInstanceAs (IsScalarTower vK.integer K L)
+@[deprecated "use infer_instance instead" (since := "2026-11-29")]
+theorem instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
+  inferInstance
 
 instance instIsScalarTower_valuationSubring' : IsScalarTower K₀ L₀ L :=
   instIsScalarTowerInteger

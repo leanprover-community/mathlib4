@@ -19,7 +19,7 @@ import Mathlib.RingTheory.Invariant.Basic
 
 ## References
 
-* [Jacobson, *Basic Algebra I, 4.12*][jacobson1974]
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
 -/
 
 noncomputable section
@@ -91,7 +91,6 @@ open Classical in
 theorem coeff_classSumBasis (c : ConjRootClass F K) (i : K) :
     (classSumBasis F R K c : R[K]).coeff i = if ConjRootClass.mk F i = c then 1 else 0 := by
   rw [← classSumBasis_repr_apply_mk, Module.Basis.repr_self, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 open Classical in
 theorem coe_classSumBasis (c : ConjRootClass F K) :
@@ -105,8 +104,7 @@ theorem coeff_coe_mul_classSumBasis_zero
     (x * classSumBasis F R K c : R[K]).coeff 0 =
       (classSumBasis F R K).repr x (-c) * c.carrier.ncard := by
   rw [coe_classSumBasis, mul_sum, AddMonoidAlgebra.coeff_sum]
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply,
-    AddMonoidAlgebra.coeff_mul_single_apply, zero_add, mul_one]
+  simp only [sum_apply, AddMonoidAlgebra.coeff_mul_single_apply, zero_add, mul_one]
   classical
   calc
     _ = ∑ a ∈ c.carrier, (classSumBasis F R K).repr x (-c) := by
