@@ -199,7 +199,7 @@ lemma generator_of_charP [IsGalois F K] (hrank : Module.finrank F K = p)
   let := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
   have := (Algebra.charP_iff F K p).mp ((expChar_prime_iff F hp.out).mp ‹ExpChar F p›)
   obtain ⟨y, hy⟩ := Algebra.trace_surjective F K 1
-  let rp := Finset.range p
+  let rp := range p
   use ∑ i : rp, (g ^ (i : ℕ)) y * i
   have hz1 : ∑ i : rp, (g ^ (i + 1 : ℕ)) y * (i + 1) = ∑ i : rp, (g ^ (i : ℕ)) y * i := by
     let f := fun (i : ℕ) ↦ (g ^ i) y * i
@@ -232,6 +232,8 @@ theorem isCyclic_charP_tfae :
   have : CharP F p := (expChar_prime_iff F hp.out).mp ‹ExpChar F p›
   have := (Algebra.charP_iff F K p).mp ‹CharP F p›
   have ha := fun (a : F) ↦ isMonicOfDegree_artinSchreier p a
+  have hmin {a : F} {z : K} (hirr) (h) : artinSchreier a = minpoly F z :=
+    eq_of_irreducible_of_monic hirr h (ha a).monic
   tfae_have 1 → 3 := fun ⟨hrank, hgal⟩ ↦ by
     have := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
     have h_ord := hrank ▸ hgal.card_aut_eq_finrank F K
@@ -247,20 +249,15 @@ theorem isCyclic_charP_tfae :
   tfae_have 3 → 4 := by
     refine fun ⟨z, hz, ⟨a, _⟩, htop⟩ ↦ ⟨a, z, Eq.symm ?_, htop⟩
     have heval : (artinSchreier a).aeval z = 0 := by simp_all [artinSchreier_def p]
-    refine eq_of_irreducible_of_monic ((irreducible_or_splits_artinSchreier a).resolve_right ?_)
-      heval (ha a).monic
+    refine hmin ((irreducible_or_splits_artinSchreier a).resolve_right ?_) heval
     contrapose hz
-    rw [← mem_rootSet_of_ne (ha a).ne_zero,
-      ← Splits.image_rootSet_algebraMap (A := F) (by simpa using hz)] at heval
-    aesop
-  tfae_have 4 → 5 := by
-    refine fun ⟨a, z, h, htop⟩ ↦ ⟨a, Nonempty.intro ?_⟩
-    have h_int : IsIntegral F z := ne_zero_iff.mp (h ▸ (ha a).ne_zero)
-    simpa [← h] using IsAdjoinRootMonic.mkOfPrimitiveElement h_int htop
+    exact mem_bot.mpr (hz.mem_range_of_isRoot (ha a).ne_zero
+      (by simpa [eval_map_algebraMap] using heval))
+  tfae_have 4 → 5 := fun ⟨a, z, h, htop⟩ ↦ ⟨a, Nonempty.intro (h ▸
+    IsAdjoinRootMonic.mkOfPrimitiveElement (ne_zero_iff.mp (h ▸ (ha a).ne_zero)) htop)⟩
   tfae_have 5 → 2 := by
-    refine fun ⟨a, ⟨h1, h2⟩⟩ ↦ ⟨a, ⟨h1.irreducible, ?_⟩⟩
-    have heval := h1.aeval_root_self
-    refine isSplittingField_iff_intermediateField.mpr ⟨splits_map_artinSchreier p heval, ?_⟩
+    refine fun ⟨a, ⟨h1, h2⟩⟩ ↦ ⟨a, ⟨h1.irreducible, isSplittingField_iff_intermediateField.mpr
+      ⟨splits_map_artinSchreier p h1.aeval_root_self, ?_⟩⟩⟩
     rw [adjoin_eq_top_iff_of_isAlgebraic (fun _ ↦ isAlgebraic_of_mem_rootSet),
         eq_top_iff, ← h1.adjoin_root_eq_top]
     exact Algebra.adjoin_mono (by simp [h2.mem_rootSet])
@@ -270,12 +267,12 @@ theorem isCyclic_charP_tfae :
         (by simp [artinSchreier_def p, derivative_pow]))⟩
     have : FiniteDimensional F K := h2.finiteDimensional
     have hd : ((artinSchreier a).map (algebraMap F K)).degree ≠ 0 := by
-      simpa [map_artinSchreier p, degree_artinSchreier p] using hp.out.ne_zero
+      simpa [degree_artinSchreier p] using hp.out.ne_zero
     set z := rootOfSplits h2.splits hd with hz
     have heval : (artinSchreier a).aeval z = 0 := by simpa using eval_rootOfSplits h2.splits hd
-    have splits' := adjoin_artinSchreier a z ((ha a).monic.mem_rootSet.mpr heval)
+    have splits' := adjoin_artinSchreier a _ ((ha a).monic.mem_rootSet.mpr heval)
     rw [← (primitive_element_iff_minpoly_natDegree_eq F z).mp (h2.subfield_eq_top splits')]
-    simp [← (ha a).natDegree_eq, eq_of_irreducible_of_monic h1 heval (ha a).monic]
+    simp [← (ha a).natDegree_eq, hmin h1 heval]
   tfae_finish
 
 /- This is the first step towards the Artin-Schreier-Witt construction.
