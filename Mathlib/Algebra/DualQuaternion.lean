@@ -21,7 +21,7 @@ rigid motions in 3D space can be represented by dual quaternions of unit length.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Dual_quaternion>
+* {url}`https://en.wikipedia.org/wiki/Dual_quaternion`
 -/
 
 @[expose] public section

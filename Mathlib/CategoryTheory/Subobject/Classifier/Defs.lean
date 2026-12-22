@@ -17,7 +17,7 @@ We define a structure containing the data of a subobject classifier in a categor
 `CategoryTheory.Subobject.Classifier C`.
 
 c.f. the following Lean 3 code, where similar work was done:
-https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean
+{url}`https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean`
 
 ## Main definitions
 
@@ -42,11 +42,12 @@ Let `C` refer to a category with a terminal object.
   `CategoryTheory.Subobject.presheaf C` is a subobject classifier in `C`.
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
-  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of [MM92]).
+  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of
+  {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]).
 
 ## References
 
-* [S. MacLane and I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section

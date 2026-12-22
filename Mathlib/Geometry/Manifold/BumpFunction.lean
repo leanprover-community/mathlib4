@@ -9,8 +9,6 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-!

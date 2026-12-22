@@ -257,7 +257,7 @@ theorem codRestrict_domRestrict (h : ∀ x : s, f x ∈ t) :
 
 /-- Reverse of `Set.codRestrict_domRestrict`. -/
 theorem MapsTo.restrict_eq_codRestrict (h : MapsTo f s t) :
-    h.restrict f s t = codRestrict (s.domRestrict f) t fun x => h x.property :=
+    h.restrict f s t = codRestrict (s.domRestrict f) t (Subtype.forall.mpr h) :=
   rfl
 
 theorem MapsTo.coe_restrict (h : Set.MapsTo f s t) :
@@ -332,7 +332,6 @@ theorem injOn_iff_injective : InjOn f s ↔ Injective (s.domRestrict f) :=
 
 alias ⟨InjOn.injective, _⟩ := Set.injOn_iff_injective
 
-set_option backward.isDefEq.respectTransparency false in
 theorem MapsTo.restrict_inj (h : MapsTo f s t) : Injective (h.restrict f s t) ↔ InjOn f s := by
   rw [h.restrict_eq_codRestrict, injective_codRestrict, injOn_iff_injective]
 

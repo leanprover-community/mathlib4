@@ -47,7 +47,7 @@ def castAddHom (α : Type*) [AddGroupWithOne α] : ℤ →+ α where
 section AddGroupWithOne
 variable [AddGroupWithOne α]
 
-@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = fun x : ℤ => (x : α) := rfl
+@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = Int.cast := rfl
 
 lemma _root_.Even.intCast {n : ℤ} (h : Even n) : Even (n : α) := h.map (castAddHom α)
 
@@ -88,7 +88,7 @@ def castRingHom : ℤ →+* α where
   map_one' := cast_one
   map_mul' := cast_mul
 
-@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = fun x : ℤ ↦ (x : α) := rfl
+@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = Int.cast := rfl
 
 lemma cast_commute : ∀ (n : ℤ) (a : α), Commute ↑n a
   | (n : ℕ), x => by simpa using n.cast_commute x
@@ -340,7 +340,7 @@ theorem eq_intCast [FunLike F ℤ α] [RingHomClass F ℤ α] (f : F) (n : ℤ) 
 
 @[simp]
 theorem map_intCast [FunLike F α β] [RingHomClass F α β] (f : F) (n : ℤ) : f n = n :=
-  eq_intCast ((f : α →+* β).comp (Int.castRingHom α)) n
+  eq_intCast ((RingHom.ofClass f).comp (Int.castRingHom α)) n
 
 namespace RingHom
 

@@ -53,9 +53,9 @@ which are not globally defined by a cubic equation valid over the entire base.
 
 ## References
 
-* [N Katz and B Mazur, _Arithmetic Moduli of Elliptic Curves_][katz_mazur]
-* [P Deligne, _Courbes Elliptiques: Formulaire (d'après J. Tate)_][deligne_formulaire]
-* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+* {cite "katz_mazur"}[N Katz and B Mazur, _Arithmetic Moduli of Elliptic Curves_]
+* {cite "deligne_formulaire"}[P Deligne, _Courbes Elliptiques: Formulaire (d'après J. Tate)_]
+* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -283,7 +283,7 @@ lemma map_map {B : Type w} [CommRing B] (g : A →+* B) : (W.map f).map g = W.ma
 @[simp]
 lemma map_baseChange {S : Type s} [CommRing S] [Algebra R S] {A : Type v} [CommRing A] [Algebra R A]
     [Algebra S A] [IsScalarTower R S A] {B : Type w} [CommRing B] [Algebra R B] [Algebra S B]
-    [IsScalarTower R S B] (g : A →ₐ[S] B) : (W⁄A).map g = W⁄B :=
+    [IsScalarTower R S B] (g : A →ₐ[S] B) : (W⁄A).map g.toRingHom = W⁄B :=
   congrArg W.map <| g.comp_algebraMap_of_tower R
 
 variable {f} in

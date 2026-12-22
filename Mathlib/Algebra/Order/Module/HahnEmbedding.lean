@@ -41,7 +41,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* [M. Hausner, J.G. Wendel, _Ordered vector spaces_][hausnerwendel1952]
+* {cite "hausnerwendel1952"}[M. Hausner, J.G. Wendel, _Ordered vector spaces_]
 -/
 
 @[expose] public section
@@ -258,7 +258,7 @@ structure IsPartial (f : M →ₗ.[K] Lex R⟦FiniteArchimedeanClass M⟧) : Pro
   strictMono : StrictMono f
   /-- A partial Hahn embedding always extends `baseEmbedding`. -/
   baseEmbedding_le : seed.baseEmbedding ≤ f
-  /-- If a Hahn series $f$ is in the range, then any truncation of $f$ is also in the range. -/
+  /-- If a Hahn series `f` is in the range, then any truncation of `f` is also in the range. -/
   truncLT_mem_range : ∀ x, ∀ c,
     toLex (HahnSeries.truncLTLinearMap K c (ofLex (f x))) ∈ LinearMap.range f.toFun
 
