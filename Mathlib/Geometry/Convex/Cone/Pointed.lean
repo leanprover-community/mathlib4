@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointed cones
 

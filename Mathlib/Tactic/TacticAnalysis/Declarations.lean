@@ -15,9 +15,6 @@ public import Mathlib.Util.ParseCommand
 
 import Mathlib.Util.VersoRoles
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tactic linters
 

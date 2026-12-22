@@ -2310,6 +2310,11 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.Group.ZeroAtInfty
 public import Mathlib.Analysis.Normed.Lp.Finsupp
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Defs
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Single
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 public import Mathlib.Analysis.Normed.Lp.Matrix
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
@@ -5395,6 +5400,7 @@ public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.Bilinear
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.BlockTriangularFrom
 public import Mathlib.LinearAlgebra.Matrix.Cartan
 public import Mathlib.LinearAlgebra.Matrix.Cartan.AddLeaf
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
@@ -5577,6 +5583,7 @@ public import Mathlib.LinearAlgebra.SpecialLinearGroup
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+public import Mathlib.LinearAlgebra.SymmetricAlgebra.Grading
 public import Mathlib.LinearAlgebra.SymplecticGroup
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basis
@@ -6487,6 +6494,7 @@ public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Order.Interval.Finset.Floor
 public import Mathlib.Order.Interval.Finset.Gaps
 public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Order.Interval.Finset.SignedDist
 public import Mathlib.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.Interval.Lex
 public import Mathlib.Order.Interval.Multiset

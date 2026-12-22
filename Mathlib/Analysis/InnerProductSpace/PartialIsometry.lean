@@ -22,10 +22,6 @@ spaces `E` and `F`, i.e. continuous linear maps which are isometric on the ortho
   `T` to its initial space `(ker T)ᗮ`, as a linear isometry.
 - `LinearIsometry.extendByZero`: the partial isometry formed by extending a linear isometry
   `f : K →ₗᵢ[𝕜] F` on a subspace `K` admitting an orthogonal projection by zero on `Kᗮ`.
-- `LinearIsometryEquiv.extendByZero`: the partial isometry formed by extending a linear isometry
-  equivalence `e : K ≃ₗᵢ[𝕜] L` between subspaces by zero on `Kᗮ`.
-- `ContinuousLinearMap.IsPartialIsometry.toLinearIsometryEquiv`: a partial isometry `T`, as a linear
-  isometry equivalence from `(ker T)ᗮ` to `range T`.
 
 ## Main statements
 
@@ -41,10 +37,8 @@ spaces `E` and `F`, i.e. continuous linear maps which are isometric on the ortho
 - `ContinuousLinearMap.IsPartialIsometry.adjoint_comp_self_eq_starProjection`: the initial
   projection `T† ∘L T` is the projection onto `(ker T)ᗮ`.
 - `ContinuousLinearMap.IsPartialIsometry.isClosed_range`: a partial isometry has closed range.
-- `LinearIsometryEquiv.adjoint_extendByZero`: the adjoint of `e.extendByZero` is
-  `e.symm.extendByZero`.
-- `ContinuousLinearMap.IsPartialIsometry.extendByZero_toLinearIsometryEquiv`: every partial isometry
-  on a Hilbert space is the extension by zero of a linear isometry equivalence between subspaces.
+- `ContinuousLinearMap.IsPartialIsometry.extendByZero_toLinearIsometry`: every partial isometry
+  on a Hilbert space is the extension by zero of a linear isometry on a subspace.
 
 ## Implementation notes
 
@@ -355,8 +349,10 @@ section HasOrthogonalProjection
 
 variable [K.HasOrthogonalProjection]
 
-/-- The partial isometry formed by extending a linear isometry `f : K →ₗᵢ[𝕜] F` on a subspace `K`
-by zero on `Kᗮ`. -/
+/-- The canonical partial isometry formed by extending a linear isometry `f : K →ₗᵢ[𝕜] F`
+on a subspace `K` by zero on `Kᗮ`.
+
+This is unrelated to `ContinuousLinearMap.extend`, which extends along a dense embedding. -/
 @[expose]
 noncomputable def extendByZero (f : K →ₗᵢ[𝕜] F) : E →L[𝕜] F :=
   f.toContinuousLinearMap ∘L K.orthogonalProjectionOnto
@@ -380,44 +376,32 @@ theorem norm_extendByZero_apply (f : K →ₗᵢ[𝕜] F) (x : E) :
     ‖f.extendByZero x‖ = ‖K.orthogonalProjectionOnto x‖ := by
   simp [extendByZero_apply]
 
+theorem norm_extendByZero_le (f : K →ₗᵢ[𝕜] F) : ‖f.extendByZero‖ ≤ 1 :=
+  opNorm_le_bound _ zero_le_one fun x ↦ by
+    simpa using K.norm_orthogonalProjectionOnto_apply_le x
+
 theorem extendByZero_apply_of_mem_orthogonal (f : K →ₗᵢ[𝕜] F) {x : E} (hx : x ∈ Kᗮ) :
     f.extendByZero x = 0 := by
   simp [extendByZero_apply, Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hx]
 
 @[simp]
 theorem ker_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.ker = Kᗮ := by
-  ext x
-  rw [LinearMap.mem_ker, coe_coe, extendByZero_apply, map_eq_zero_iff f f.injective,
-    Submodule.orthogonalProjectionOnto_eq_zero_iff]
+  simpa [extendByZero] using K.orthogonalProjectionOnto.toLinearMap.ker_comp_of_ker_eq_bot
+    (LinearMap.ker_eq_bot.mpr f.injective)
 
 @[simp]
-theorem range_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.range = f.toLinearMap.range := by
-  refine le_antisymm ?_ ?_
-  · rintro _ ⟨x, rfl⟩
-    exact ⟨K.orthogonalProjectionOnto x, rfl⟩
-  · rintro _ ⟨x, rfl⟩
-    exact ⟨x, by simp⟩
+theorem range_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.range = f.toLinearMap.range :=
+  LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr fun x ↦ ⟨x, by simp⟩)
 
 theorem isPartialIsometry_extendByZero (f : K →ₗᵢ[𝕜] F) : f.extendByZero.IsPartialIsometry := by
   intro x hx
   rw [ker_extendByZero, Submodule.orthogonal_orthogonal] at hx
   simp [Submodule.starProjection_eq_self_iff.mpr hx]
 
-variable (K) in
-@[simp]
-theorem extendByZero_subtypeₗᵢ : K.subtypeₗᵢ.extendByZero = K.starProjection :=
-  rfl
-
-theorem extendByZero_comp {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
-    (g : F →ₗᵢ[𝕜] G) (f : K →ₗᵢ[𝕜] F) :
-    (g.comp f).extendByZero = g.toContinuousLinearMap ∘L f.extendByZero :=
-  rfl
-
 @[simp]
 theorem extendByZero_inj {f g : K →ₗᵢ[𝕜] F} : f.extendByZero = g.extendByZero ↔ f = g := by
-  refine ⟨fun h ↦ ?_, fun h ↦ h ▸ rfl⟩
-  ext x
-  simpa using congr($h x)
+  refine ⟨fun h ↦ toContinuousLinearMap_injective ?_, fun h ↦ h ▸ rfl⟩
+  simpa using congr($h ∘L K.subtypeL)
 
 end HasOrthogonalProjection
 
@@ -427,17 +411,17 @@ variable [CompleteSpace E] [CompleteSpace F] [CompleteSpace K]
 
 theorem adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero† = K.subtypeL ∘L f.toContinuousLinearMap† := by
-  simp only [extendByZero, adjoint_comp, Submodule.adjoint_orthogonalProjectionOnto]
+  simp [extendByZero, adjoint_comp, Submodule.adjoint_orthogonalProjectionOnto]
 
 /-- The initial projection of `f.extendByZero` is the projection onto `K`. -/
-theorem adjoint_comp_self_extendByZero (f : K →ₗᵢ[𝕜] F) :
+theorem adjoint_extendByZero_comp_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero† ∘L f.extendByZero = K.starProjection := by
-  ext x
-  simp [extendByZero, Submodule.adjoint_orthogonalProjectionOnto, ContinuousLinearMap.comp_assoc,
-    ← ContinuousLinearMap.comp_assoc (f.toContinuousLinearMap†)]
+  rw [adjoint_extendByZero, extendByZero, ContinuousLinearMap.comp_assoc,
+    ← ContinuousLinearMap.comp_assoc _ f.toContinuousLinearMap, f.adjoint_comp_self]
+  rfl
 
 /-- The final projection of `f.extendByZero` agrees with that of `f`. -/
-theorem self_comp_adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
+theorem extendByZero_comp_adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
     f.extendByZero ∘L f.extendByZero† = f.toContinuousLinearMap ∘L f.toContinuousLinearMap† := by
   ext y
   simp [adjoint_extendByZero, extendByZero_apply]
@@ -445,128 +429,3 @@ theorem self_comp_adjoint_extendByZero (f : K →ₗᵢ[𝕜] F) :
 end Complete
 
 end LinearIsometry
-
-/-! ### Partial isometries from linear isometry equivalences -/
-
-namespace LinearIsometryEquiv
-
-open ContinuousLinearMap
-
-protected theorem isPartialIsometry (f : E ≃ₗᵢ[𝕜] F) :
-    f.toLinearIsometry.toContinuousLinearMap.IsPartialIsometry :=
-  f.toLinearIsometry.isPartialIsometry
-
-variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
-  {K : Submodule 𝕜 E} {L : Submodule 𝕜 F} {M : Submodule 𝕜 G}
-
-section HasOrthogonalProjection
-
-variable [K.HasOrthogonalProjection]
-
-/-- The partial isometry formed by extending a linear isometry equivalence `e : K ≃ₗᵢ[𝕜] L` between
-subspaces `K` of `E` and `L` of `F` by zero on `Kᗮ`. -/
-@[expose]
-noncomputable def extendByZero (e : K ≃ₗᵢ[𝕜] L) : E →L[𝕜] F :=
-  (L.subtypeₗᵢ.comp e.toLinearIsometry).extendByZero
-
-theorem extendByZero_apply (e : K ≃ₗᵢ[𝕜] L) (x : E) :
-    e.extendByZero x = e (K.orthogonalProjectionOnto x) :=
-  rfl
-
-@[simp]
-theorem extendByZero_apply_coe (e : K ≃ₗᵢ[𝕜] L) (x : K) : e.extendByZero x = e x := by
-  simp [extendByZero_apply]
-
-theorem isPartialIsometry_extendByZero (e : K ≃ₗᵢ[𝕜] L) : e.extendByZero.IsPartialIsometry :=
-  LinearIsometry.isPartialIsometry_extendByZero _
-
-@[simp]
-theorem ker_extendByZero (e : K ≃ₗᵢ[𝕜] L) : e.extendByZero.ker = Kᗮ :=
-  LinearIsometry.ker_extendByZero _
-
-@[simp]
-theorem range_extendByZero (e : K ≃ₗᵢ[𝕜] L) : e.extendByZero.range = L := by
-  refine le_antisymm ?_ fun y hy ↦ ⟨e.symm ⟨y, hy⟩, by simp⟩
-  rintro _ ⟨x, rfl⟩
-  exact (e (K.orthogonalProjectionOnto x)).property
-
-variable (K) in
-/-- Extending the identity of `K` by zero gives the orthogonal projection onto `K`. -/
-@[simp]
-theorem extendByZero_refl : (LinearIsometryEquiv.refl 𝕜 K).extendByZero = K.starProjection :=
-  rfl
-
-theorem extendByZero_trans [L.HasOrthogonalProjection] (e : K ≃ₗᵢ[𝕜] L) (e' : L ≃ₗᵢ[𝕜] M) :
-    (e.trans e').extendByZero = e'.extendByZero ∘L e.extendByZero := by
-  ext x
-  simp [extendByZero_apply _ x]
-
-@[simp]
-theorem extendByZero_symm_comp_extendByZero [L.HasOrthogonalProjection] (e : K ≃ₗᵢ[𝕜] L) :
-    e.symm.extendByZero ∘L e.extendByZero = K.starProjection := by
-  rw [← extendByZero_trans, self_trans_symm, extendByZero_refl]
-
-@[simp]
-theorem extendByZero_comp_extendByZero_symm [L.HasOrthogonalProjection] (e : K ≃ₗᵢ[𝕜] L) :
-    e.extendByZero ∘L e.symm.extendByZero = L.starProjection := by
-  rw [← extendByZero_trans, symm_trans_self, extendByZero_refl]
-
-end HasOrthogonalProjection
-
-section Complete
-
-variable [CompleteSpace E] [CompleteSpace F] [CompleteSpace K] [CompleteSpace L]
-
-@[simp]
-theorem adjoint_extendByZero (e : K ≃ₗᵢ[𝕜] L) : e.extendByZero† = e.symm.extendByZero := by
-  symm
-  rw [eq_adjoint_iff]
-  intro y x
-  have h := e.inner_map_map (e.symm (L.orthogonalProjectionOnto y)) (K.orthogonalProjectionOnto x)
-  rw [e.apply_symm_apply] at h
-  simpa [extendByZero_apply] using h.symm
-
-/-- The initial projection of `e.extendByZero` is the projection onto `K`. -/
-theorem adjoint_comp_self_extendByZero (e : K ≃ₗᵢ[𝕜] L) :
-    e.extendByZero† ∘L e.extendByZero = K.starProjection := by
-  simp
-
-/-- The final projection of `e.extendByZero` is the projection onto `L`. -/
-theorem self_comp_adjoint_extendByZero (e : K ≃ₗᵢ[𝕜] L) :
-    e.extendByZero ∘L e.extendByZero† = L.starProjection := by
-  simp
-
-end Complete
-
-end LinearIsometryEquiv
-
-namespace ContinuousLinearMap.IsPartialIsometry
-
-variable [CompleteSpace E] {T : E →L[𝕜] F}
-
-/-- Extending the linear isometry associated to a partial isometry `T` by zero recovers `T`. -/
-@[simp]
-theorem extendByZero_toLinearIsometry (hT : T.IsPartialIsometry) :
-    hT.toLinearIsometry.extendByZero = T := by
-  ext x
-  rw [LinearIsometry.extendByZero_apply, toLinearIsometry_apply, ← Submodule.starProjection_apply,
-    apply_starProjection_orthogonal_ker]
-
-/-- A partial isometry `T`, as a linear isometry equivalence from its initial space `(ker T)ᗮ` to
-its final space `range T`. -/
-noncomputable def toLinearIsometryEquiv (hT : T.IsPartialIsometry) : T.kerᗮ ≃ₗᵢ[𝕜] T.range :=
-  hT.toLinearIsometry.equivRange.trans (.ofEq _ _ hT.range_toLinearIsometry)
-
-@[simp]
-theorem coe_toLinearIsometryEquiv_apply (hT : T.IsPartialIsometry) (x : T.kerᗮ) :
-    (hT.toLinearIsometryEquiv x : F) = T x := by
-  rfl
-
-/-- Extending the linear isometry equivalence associated to a partial isometry `T` by zero
-recovers `T`. -/
-@[simp]
-theorem extendByZero_toLinearIsometryEquiv (hT : T.IsPartialIsometry) :
-    hT.toLinearIsometryEquiv.extendByZero = T :=
-  hT.extendByZero_toLinearIsometry
-
-end ContinuousLinearMap.IsPartialIsometry

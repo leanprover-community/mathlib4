@@ -8,11 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Localization.Defs
 
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of algebras
 

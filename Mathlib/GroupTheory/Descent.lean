@@ -11,11 +11,6 @@ public import Mathlib.Order.Northcott
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fintype.Order
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Descent Theorem

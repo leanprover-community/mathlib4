@@ -14,9 +14,6 @@ public import Batteries.Tactic.Unreachable
 
 meta import Mathlib.Util.VersoRoles
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The unused tactic linter
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility of linear and quadratic polynomials
 

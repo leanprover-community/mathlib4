@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.OmegaCompletePartialOrder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chain complete partial orders
 
