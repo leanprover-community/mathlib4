@@ -3973,6 +3973,7 @@ public import Mathlib.Computability.StateTransition
 public import Mathlib.Computability.TuringDegree
 public import Mathlib.Computability.TuringMachine.Computable
 public import Mathlib.Computability.TuringMachine.Config
+public import Mathlib.Computability.TuringMachine.OracleTM2
 public import Mathlib.Computability.TuringMachine.PostTuringMachine
 public import Mathlib.Computability.TuringMachine.StackTuringMachine
 public import Mathlib.Computability.TuringMachine.Tape
