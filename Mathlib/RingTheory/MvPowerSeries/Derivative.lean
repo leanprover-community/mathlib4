@@ -238,44 +238,18 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R
   simp only [← coeff_apply, coeff_pderiv]
   fun_prop
 
-variable [CommRing R] [CommRing S] [Algebra R S] {a : σ → MvPowerSeries τ S}
+section CommSemiring
 
-theorem eventually_coeff_mul_pderiv_eq_zero (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ) :
-    ∀ᶠ j in cofinite, ∀ u, coeff e (u * pderiv i (a j)) = 0 := by
-  classical
-  have h : ∀ᶠ j in cofinite, ∀ x ∈ Finset.antidiagonal e, coeff (x.2 + single i 1) (a j) = 0 := by
-    rw [eventually_all_finset]
-    exact fun x _ ↦ eventually_cofinite.mpr (ha.coeff_zero _)
-  filter_upwards [h] with j hj u
-  simp +contextual [coeff_mul, Finset.sum_eq_zero, coeff_pderiv, hj]
+variable [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-theorem coeff_mul_pderiv_finite (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ)
-    (e : τ →₀ ℕ) : (fun j ↦ coeff e (u j * pderiv i (a j))).HasFiniteSupport :=
-  (eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).subset
-    fun j hj h ↦ hj (h (u j))
+variable [UniformSpace S] (a : σ → MvPowerSeries τ S)
 
-section Subst
-
-variable [UniformSpace S]
-
-theorem summable_mul_pderiv (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ) :
-    Summable fun j ↦ u j * pderiv i (a j) :=
-  summable_iff_summable_coeff.mpr fun e ↦
-    summable_of_hasFiniteSupport (coeff_mul_pderiv_finite ha u i e)
-
-theorem summable_aeval_pderiv (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
+theorem summable_aeval_pderiv (i : τ) (p : MvPolynomial σ R) :
     Summable fun j ↦ MvPolynomial.aeval a (MvPolynomial.pderiv j p) * pderiv i (a j) :=
   summable_of_ne_finset_zero fun j hj ↦ by
     rw [MvPolynomial.pderiv_eq_zero_of_notMem_vars hj, map_zero, zero_mul]
 
-variable [DiscreteUniformity S]
-
-theorem coeff_tsum_mul_pderiv (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ) (e : τ →₀ ℕ)
-    {s : Finset σ} (hs : ∀ j ∉ s, coeff e (u j * pderiv i (a j)) = 0) :
-    coeff e (∑' j, u j * pderiv i (a j)) = ∑ j ∈ s, coeff e (u j * pderiv i (a j)) := by
-  rw [← (hasSum_iff_hasSum_coeff.mp (summable_mul_pderiv ha u i).hasSum e).tsum_eq, tsum_eq_sum hs]
-
-theorem pderiv_aeval_tsum (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
+theorem pderiv_aeval_tsum [DiscreteUniformity S] (i : τ) (p : MvPolynomial σ R) :
     pderiv i (p.aeval a) = ∑' j : σ, (p.pderiv j).aeval a * pderiv i (a j) := by
   classical
   induction p using MvPolynomial.induction_on with
@@ -297,12 +271,50 @@ theorem pderiv_aeval_tsum (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolyno
       · simp_rw [key, add_mul, mul_assoc]
       · exact summable_of_ne_finset_zero (s := {j}) fun k hk ↦ by simp_all
 
+omit [UniformSpace S] in
+theorem pderiv_aeval [Fintype σ] (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
+    pderiv i (p.aeval a) = ∑ j, (p.pderiv j).aeval a * (a j).pderiv i := by
+  let : UniformSpace S := ⊥
+  rw [pderiv_aeval_tsum, tsum_fintype]
+
+end CommSemiring
+
+variable [CommRing R] [CommRing S] [Algebra R S] {a : σ → MvPowerSeries τ S}
+
+theorem eventually_coeff_mul_pderiv_eq_zero (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ) :
+    ∀ᶠ j in cofinite, ∀ u, coeff e (u * pderiv i (a j)) = 0 := by
+  classical
+  have h : ∀ᶠ j in cofinite, ∀ x ∈ Finset.antidiagonal e, coeff (x.2 + single i 1) (a j) = 0 := by
+    rw [eventually_all_finset]
+    exact fun x _ ↦ eventually_cofinite.mpr (ha.coeff_zero _)
+  filter_upwards [h] with j hj u
+  simp +contextual [coeff_mul, Finset.sum_eq_zero, coeff_pderiv, hj]
+
+theorem coeff_mul_pderiv_finite (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ)
+    (e : τ →₀ ℕ) : (fun j ↦ coeff e (u j * pderiv i (a j))).HasFiniteSupport :=
+  (eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).subset
+    fun j hj h ↦ hj (h (u j))
+
+section Subst
+
+variable [UniformSpace S] (u : σ → MvPowerSeries τ S)
+
+theorem summable_mul_pderiv (ha : HasSubst a) (i : τ) :
+    Summable fun j ↦ u j * pderiv i (a j) :=
+  summable_iff_summable_coeff.mpr fun e ↦
+    summable_of_hasFiniteSupport (coeff_mul_pderiv_finite ha u i e)
+
+theorem coeff_tsum_mul_pderiv [DiscreteUniformity S] (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ)
+    {s : Finset σ} (hs : ∀ j ∉ s, coeff e (u j * pderiv i (a j)) = 0) :
+    coeff e (∑' j, u j * pderiv i (a j)) = ∑ j ∈ s, coeff e (u j * pderiv i (a j)) := by
+  rw [← (hasSum_iff_hasSum_coeff.mp (summable_mul_pderiv u ha i).hasSum e).tsum_eq, tsum_eq_sum hs]
+
 /-- **Chain rule** for substitution of multivariate power series,
 `(∂/∂Xᵢ) f(a) = ∑ⱼ (∂f/∂Xⱼ)(a) * (∂aⱼ/∂Xᵢ)`.
 
 This form makes no finiteness assumption on the type `σ` of variables; see
 `MvPowerSeries.pderiv_subst` for the version with a `Finset.sum`. -/
-theorem pderiv_subst_tsum (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
+theorem pderiv_subst_tsum [DiscreteUniformity S] (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
     pderiv i (f.subst a) = ∑' j, (pderiv j f).subst a * pderiv i (a j) := by
   let : UniformSpace R := ⊥
   revert f
@@ -313,7 +325,7 @@ theorem pderiv_subst_tsum (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
     obtain ⟨s, hs⟩ : ∃ s, ∀ j ∉ s, ∀ w, coeff e (w * pderiv i (a j)) = 0 :=
       ⟨(eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).toFinset,
         fun _ hj ↦ by simpa using hj⟩
-    simp only [← coeff_apply, coeff_tsum_mul_pderiv ha _ i e fun j hj ↦ hs j hj _]
+    simp only [← coeff_apply, coeff_tsum_mul_pderiv _ ha i e fun j hj ↦ hs j hj _]
     fun_prop
   · simp [funext_iff, subst_coe, pderiv_coe, pderiv_aeval_tsum]
 
@@ -328,11 +340,6 @@ theorem pderiv_subst [Fintype σ] (ha : HasSubst a) (f : MvPowerSeries σ R) (i 
   let : UniformSpace R := ⊥
   let : UniformSpace S := ⊥
   rw [pderiv_subst_tsum ha, tsum_fintype]
-
-theorem pderiv_aeval [Fintype σ] (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
-    pderiv i (p.aeval a) = ∑ j, (p.pderiv j).aeval a * (a j).pderiv i := by
-  let : UniformSpace S := ⊥
-  rw [pderiv_aeval_tsum, tsum_fintype]
 
 end Substitution
 
