@@ -26,7 +26,7 @@ reflexivity, while `dsimp` requires the proof to hold at `.instances` transparen
 This tactic is a temporary workaround.
 `bdsimp` also rewrites in depended-on positions, which means the result can fail to typecheck at
 the expected `.instances` transparency level. For example:
-```lean
+```code lean
 @[expose] def two := 2
 @[defeq] lemma two_eq : two = 2 := by rfl
 instance : NeZero two := inferInstanceAs (NeZero 2)
