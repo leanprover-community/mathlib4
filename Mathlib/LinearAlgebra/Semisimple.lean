@@ -137,7 +137,6 @@ lemma eq_zero_of_isNilpotent_isSemisimple (hn : IsNilpotent f) (hs : f.IsSemisim
   erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
   exact hs.annihilator_isRadical _ _ ⟨n, h0⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
     (hn : IsNilpotent f) (hs : IsFinitelySemisimple f) : f = 0 := by
   have (p) (hp₁ : p ∈ f.invtSubmodule) (hp₂ : Module.Finite R p) : f.restrict hp₁ = 0 := by
@@ -158,8 +157,7 @@ lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
     let g : ℕ → M := fun i ↦ (f ^ i) x
     have hg : {(f ^ i) x | (i : ℕ) (_ : i ≤ k)} = g '' Iic k := by ext; simp [g]
     exact Module.Finite.span_of_finite _ <| hg ▸ toFinite (g '' Iic k)
-  simpa [LinearMap.restrict_apply, Subtype.ext_iff] using
-    congr($(this p hp₁ hp₂) ⟨x, Submodule.subset_span ⟨0, k.zero_le, rfl⟩⟩)
+  exact congr($(this p hp₁ hp₂) ⟨x, Submodule.subset_span ⟨0, k.zero_le, rfl⟩⟩)
 
 @[simp]
 lemma isSemisimple_sub_algebraMap_iff {μ : R} :

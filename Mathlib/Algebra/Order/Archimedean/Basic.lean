@@ -469,9 +469,6 @@ instance Nonneg.instMulArchimedean [CommSemiring R] [PartialOrder R] [IsStrictOr
     MulArchimedean (Nonneg R) :=
   ⟨fun x _ hy ↦ (pow_unbounded_of_one_lt x hy).imp fun _ h ↦ h.le⟩
 
-instance : Archimedean NNRat := Nonneg.instArchimedean
-instance : MulArchimedean NNRat := Nonneg.instMulArchimedean
-
 /-- A linear ordered archimedean ring is a floor ring. This is not an `instance` because in some
 cases we have a computable `floor` function. -/
 @[instance_reducible]
