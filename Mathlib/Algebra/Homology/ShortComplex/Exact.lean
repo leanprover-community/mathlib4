@@ -845,12 +845,12 @@ section
 variable {X Y : C} (f : X ⟶ Y)
 
 /-- The exact short complex `kernel f ⟶ X ⟶ Y` for any morphism `f : X ⟶ Y`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def kernelSequence : ShortComplex C :=
   ShortComplex.mk _ _ (kernel.condition f)
 
 /-- The exact short complex `X ⟶ Y ⟶ cokernel f` for any morphism `f : X ⟶ Y`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def cokernelSequence : ShortComplex C :=
   ShortComplex.mk _ _ (cokernel.condition f)
 

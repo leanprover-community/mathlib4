@@ -221,6 +221,20 @@ abbrev shortExact (C : Type*) [Category* C] [Limits.HasZeroMorphisms C] :
     ObjectProperty (ShortComplex C) :=
   ShortComplex.ShortExact
 
+section Abelian
+
+variable [Abelian C] {X Y : C} (f : X ⟶ Y)
+
+lemma kernelSequence_shortExact [Epi f] : (kernelSequence f).ShortExact where
+  epi_g := by assumption
+  exact := kernelSequence_exact f
+
+lemma cokernelSequence_shortExact [Mono f] : (cokernelSequence f).ShortExact where
+  mono_f := by assumption
+  exact := cokernelSequence_exact f
+
+end Abelian
+
 end ShortComplex
 
 /-- The category of short exact sequences. -/
