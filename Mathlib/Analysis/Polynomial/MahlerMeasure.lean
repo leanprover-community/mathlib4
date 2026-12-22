@@ -5,13 +5,13 @@ Authors: Fabrizio Barroero, Kevin H. Wilson
 -/
 module
 
-public import Mathlib.Analysis.Analytic.Polynomial
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
-public import Mathlib.Analysis.Polynomial.Norm
-public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
-public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.Analysis.Polynomial.Fourier
+public import Mathlib.Analysis.Polynomial.Norm
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
+
+import Mathlib.Analysis.Analytic.Polynomial
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.Convex.Integral
 
 /-!
 # Mahler measure of complex polynomials
@@ -21,23 +21,23 @@ properties.
 
 ## Main definitions
 
-- `Polynomial.logMahlerMeasure p`: the logarithmic Mahler measure of a polynomial `p` defined as
+* `Polynomial.logMahlerMeasure p`: the logarithmic Mahler measure of a polynomial `p` defined as
   `(2 * π)⁻¹ * ∫ x ∈ (0, 2 * π), log ‖p (e ^ (i * x))‖`.
-- `Polynomial.mahlerMeasure p`: the (exponential) Mahler measure of a polynomial `p`, which is equal
+* `Polynomial.mahlerMeasure p`: the (exponential) Mahler measure of a polynomial `p`, which is equal
   to `e ^ p.logMahlerMeasure` if `p` is nonzero, and `0` otherwise.
-- `Polynomial.mapMahlerMeasure p v`: the (exponential) Mahler measure of a polynomial `p` over a
+* `Polynomial.mapMahlerMeasure p v`: the (exponential) Mahler measure of a polynomial `p` over a
   ring `A` whose coefficients are mapped to `ℂ` via `v : A →+* ℂ`
 
 ## Main results
 
-- `Polynomial.mahlerMeasure_mul`: the Mahler measure of the product of two polynomials is the
+* `Polynomial.mahlerMeasure_mul`: the Mahler measure of the product of two polynomials is the
   product of their Mahler measures.
-- `mahlerMeasure_eq_leadingCoeff_mul_prod_roots`: the Mahler measure of a polynomial is the absolute
+* `mahlerMeasure_eq_leadingCoeff_mul_prod_roots`: the Mahler measure of a polynomial is the absolute
   value of its leading coefficient times the product of the absolute values of its roots lying
   outside the unit disk.
-- `mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: **Landau's inequality** — the Mahler measure is
+* `mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: **Landau's inequality** — the Mahler measure is
   at most the ℓ² norm of the coefficient vector.
-- `norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure`: **Mignotte's coefficient
+* `norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure`: **Mignotte's coefficient
   bound** — if `f = g * h` with `M(h) ≥ 1`, then `‖g.coeff n‖ ≤ C(deg g, n) · M(f)`.
 -/
 
@@ -137,12 +137,12 @@ theorem mahlerMeasure_mul (p q : ℂ[X]) :
   rw [MeasureTheory.ae_iff]
   apply Set.Finite.measure_zero _ MeasureTheory.volume
   simp only [Classical.not_imp]
-  apply Set.Finite.of_finite_image (f := circleMap 0 1) _ <|
-    (injOn_circleMap_of_abs_sub_le one_ne_zero (by simp)).mono (fun _ h ↦ h.1)
-  apply (p * q).roots.finite_toSet.subset
-  rintro _ ⟨_, ⟨_, h⟩, _⟩
-  contrapose h
-  simp_all [log_mul]
+  apply Set.Finite.of_finite_image (f := circleMap 0 1)
+  · apply (p * q).roots.finite_toSet.subset
+    rintro _ ⟨_, ⟨_, h⟩, _⟩
+    contrapose h
+    simp_all [log_mul]
+  · exact (injOn_circleMap_of_abs_sub_le one_ne_zero (by simp)).mono fun _ h ↦ h.1
 
 @[simp]
 theorem prod_mahlerMeasure_eq_mahlerMeasure_prod (s : Multiset ℂ[X]) :
@@ -194,17 +194,19 @@ theorem mahlerMeasure_X_add_C (z : ℂ) : (X + C z).mahlerMeasure = max 1 ‖z�
   simp [← sub_neg_eq_add, ← map_neg]
 
 @[simp]
-theorem mahlerMeasure_C_mul_X_add_C {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
+theorem mahlerMeasure_C_mul_X_add_C (a b : ℂ) :
     (C a * X + C b).mahlerMeasure = max ‖a‖ ‖b‖ := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp
   simp only [show C a * X + C b = C a * (X + C (a⁻¹ * b)) by simp [mul_add, ← map_mul, ha],
-    mahlerMeasure_mul, mahlerMeasure_const, ← coe_nnnorm, mahlerMeasure_X_add_C]
+    mahlerMeasure_mul, mahlerMeasure_const, ← coe_nnNorm, mahlerMeasure_X_add_C]
   norm_cast
   simp [mul_max, ha]
 
 theorem mahlerMeasure_of_degree_eq_one {p : ℂ[X]} (h : p.degree = 1) :
     p.mahlerMeasure = max ‖p.coeff 1‖ ‖p.coeff 0‖ := by
   rw [eq_X_add_C_of_degree_le_one (le_of_eq h)]
-  simp [mahlerMeasure_C_mul_X_add_C (show p.coeff 1 ≠ 0 by exact coeff_ne_zero_of_eq_degree h)]
+  simp
 
 /-- The logarithmic Mahler measure of a polynomial is the `log` of the absolute value of its leading
   coefficient plus the sum of the `log`s of the absolute values of its roots lying outside the unit
@@ -273,14 +275,17 @@ theorem mahlerMeasure_le_sum_norm_coeff (p : ℂ[X]) : p.mahlerMeasure ≤ p.sum
     p.intervalIntegrable_mahlerMeasure (by simp)
   rw [EventuallyLE, eventually_iff_exists_mem]
   use {x : ℝ | eval (circleMap 0 1 x) p ≠ 0}
+  simp only [mem_ofPred]
   constructor
   · rw [mem_ae_iff, compl_def, Measure.restrict_apply' (by simp)]
     apply (Finite.of_sdiff _ <| finite_singleton (2 * π)).measure_zero
     simp only [ne_eq, mem_ofPred_eq, Decidable.not_not, inter_sdiff_assoc, Icc_sdiff_right]
     rw [ofPred_inter_eq_sep]
-    apply Finite.of_finite_image (f := circleMap 0 1) ((Multiset.finite_toSet p.roots).subset _)
-      <| fun _ h _ k l ↦ injOn_circleMap_of_abs_sub_le' one_ne_zero (by linarith) h.1 k.1 l
-    simp [hp]
+    apply Finite.of_finite_image (f := circleMap 0 1)
+    · apply (Multiset.finite_toSet p.roots).subset
+      simp [hp]
+    · exact fun _ h _ k l ↦
+        injOn_circleMap_of_abs_sub_le' one_ne_zero (by linarith) h.1 k.1 l
   · intro _ _
     gcongr
     rw [eval_eq_sum]
@@ -296,7 +301,8 @@ Mahler measure (`mahlerMeasure_mul`), it gives the Mignotte bound on coefficient
 factors.
 
 TODO: restate using a dedicated polynomial ℓ² norm once one is defined (see the TODO in
-`Mathlib.Analysis.Polynomial.Norm`). -/
+`Mathlib.Analysis.Polynomial.Norm`).
+-/
 theorem mahlerMeasure_le_sqrt_sum_sq_norm_coeff (p : Polynomial ℂ) :
     p.mahlerMeasure ≤ √(∑ i ∈ p.support, ‖p.coeff i‖ ^ 2) := by
   -- Proof: Jensen's inequality (twice) + Parseval's identity
@@ -380,7 +386,7 @@ theorem norm_coeff_le_choose_mul_mahlerMeasure (n : ℕ) (p : ℂ[X]) :
       gcongr with a
       exact le_max_right 1 ‖a‖
     _ ≤ ∏ z ∈ p.roots.toFinset, (1 ⊔ ‖z‖) ^ count z x := by
-      simp_rw [← coe_nnnorm]
+      simp_rw [← coe_nnNorm]
       norm_cast
       exact Finset.prod_le_prod_of_subset_of_one_le (toFinset_subset.mpr (subset_of_le hx.1))
         (fun a _ _ ↦ one_le_pow₀ (le_max_left 1 ‖a‖))
@@ -410,7 +416,7 @@ theorem supNorm_le_choose_natDegree_div_two_mul_mahlerMeasure (p : Polynomial �
   calc p.supNorm = ‖p.coeff i‖ := hi
     _ ≤ (p.natDegree.choose i) * p.mahlerMeasure := p.norm_coeff_le_choose_mul_mahlerMeasure i
     _ ≤ (p.natDegree.choose (p.natDegree / 2)) * p.mahlerMeasure :=
-      mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.choose_le_middle i p.natDegree)
+      mul_le_mul_of_nonneg_right (mod_cast Nat.choose_le_middle i p.natDegree)
         p.mahlerMeasure_nonneg
 
 /-!
@@ -425,7 +431,8 @@ of `g * h`.
 Combined with `mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (Landau's inequality), this gives
 the classical Mignotte bound
 `‖g.coeff n‖ ≤ C(deg g, n) · √(∑ i ∈ f.support, ‖f.coeff i‖ ^ 2)`
-used in polynomial factorization algorithms (Berlekamp–Zassenhaus). -/
+used in polynomial factorization algorithms (Berlekamp–Zassenhaus).
+-/
 theorem norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure (n : ℕ) (g h : ℂ[X])
     (hh : 1 ≤ h.mahlerMeasure) :
     ‖g.coeff n‖ ≤ g.natDegree.choose n * (g * h).mahlerMeasure :=

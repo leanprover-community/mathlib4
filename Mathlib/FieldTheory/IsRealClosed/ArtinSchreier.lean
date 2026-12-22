@@ -30,6 +30,13 @@ open IntermediateField Module Nat Polynomial
 
 variable {F : Type u} {K : Type u} [Field F] [Field K] [Algebra F K] [Hac : IsAlgClosed K]
 
+lemma IntermediateField.top_algClosed {E : IntermediateField F K} (h : E = ⊤) :
+    IsAlgClosed E := by
+  let f1 := (IntermediateField.equivOfEq h).toRingEquiv
+  let f2 := (IntermediateField.topEquiv (F := F) (E := K)).toRingEquiv
+  have := IsAlgClosed.of_ringEquiv _ _ f2.symm
+  apply IsAlgClosed.of_ringEquiv _ _ f1.symm
+
 -- All of these lemmas are easy corollaries of the main theorem.
 
 /- If a field admits an algebraically closed extension of degree dividing a prime `p`, any
@@ -49,7 +56,7 @@ lemma exists_root_or_all_irreducible_divisors' {p : ℕ} (f : F[X]) (hr : finran
     (hp : p.Prime) :
     (∃ x, f.IsRoot x) ∨ p ∣ f.natDegree :=
   (exists_root_or_all_irreducible_divisors f hr hp).imp_right (fun h ↦
-    dvd_natDegree_of_monic_of_irreducible f (fun d _ h1 h2 ↦ (h d h1 h2).symm.dvd))
+    dvd_natDegree_of_monic_of_irreducible f p (fun d _ h1 h2 ↦ (h d h1 h2).symm.dvd))
 
 /- A field admitting a finite extension which is algebraically closed is perfect. -/
 lemma perfect_of_finite_dimensional_algebraic_closure [hf : FiniteDimensional F K] :
@@ -77,18 +84,18 @@ lemma perfect_of_finite_dimensional_algebraic_closure [hf : FiniteDimensional F 
 /- If a field admits an extension of prime degree `p` which is algebraically closed, then
    its characteristic cannot equal `p`. -/
 lemma not_charP_of_finrank {p : ℕ} (hp : p.Prime) (hr : finrank F K = p) : ¬CharP F p := by
-  let t := p - 1
-  subst hr
-  have hf := FiniteDimensional.of_finrank_pos hp.pos
+--  let t := p - 1
+  have hf := FiniteDimensional.of_finrank_pos (hr ▸ hp.pos)
   have := perfect_of_finite_dimensional_algebraic_closure (hf := hf)
   have : IsAlgClosure F K := ⟨Hac, inferInstance⟩
   have h : IsGalois F K := inferInstance
+  have := Fact.mk hp
   by_contra
-  obtain ⟨a, x, ha⟩ := ((isCyclic_charP_tfae hp rfl).out 1 5).mp h
+  obtain ⟨a, x, ha1, ha2⟩ := (isCyclic_charP_tfae.out 1 4 rfl).mp ⟨hr, h⟩
+  have Hac' := IntermediateField.top_algClosed ha2
   have h := (degree_eq_iff_natDegree_eq_of_pos one_pos).mp
-    (Hac.degree_eq_one_of_irreducible K
-    (irreducible_artinSchreierPoly_tower hp rfl a x ha))
-  rw [(artinSchreierPoly_isMonicOfDegree _ hp.one_lt).1] at h
+    (Hac'.degree_eq_one_of_irreducible _ (irreducible_artinSchreierPoly_tower ha1 (p := p)))
+  rw [natDegree_artinSchreier p] at h
   simp_all [Nat.not_prime_one]
 
 /- If `a` and `b` belong to a field which admits an algebraically closed quadratic extension,
@@ -105,7 +112,7 @@ lemma isSquare_mul_add_or_isSquare_neg (h : finrank F K ∣ 2) (a b : F) :
     simp only [IsRoot.def, g, eval_add, eval_monomial] at hx
     grind only
   · obtain ⟨f, h3, h4, ⟨e, he⟩⟩ := exists_monic_irreducible_factor g
-      (not_isUnit_of_natDegree_pos g (by simp [h1.1]))
+      (not_isUnit_of_natDegree_pos g (by simp [h1.natDegree_eq]))
     subst g
     have hf : f.IsMonicOfDegree 2 := ⟨h f h4 ⟨e, he⟩, h3⟩
     let f₀ := f.coeff 0; let f₁ := f.coeff 1; let e₀ := e.coeff 0; let e₁ := e.coeff 1
@@ -145,14 +152,14 @@ lemma isAlgClosed_of_isSquare_neg_one [hf : FiniteDimensional F K] (hm : IsSquar
     have h := ((isCyclic_tfae (fixedField (zpowers g)) K ?_).out 1 2).mp
     · rw [hr] at h
       have ⟨a, h2, _⟩ := h ⟨inferInstance, hG⟩
-      have h3 := (X_pow_sub_C_irreducible_iff_of_prime hp).mp h2
+      have h3 := (irreducible_X_pow_sub_C_iff_of_prime hp).mp h2
       by_cases h1 : p = 2
       · subst h1
         absurd (isSquare_iff_exists_sq a).mp.mt (by aesop)
         refine (isSquare_mul_add_or_isSquare_neg hr.dvd 0 a).elim (by simp) (fun h ↦ ?_)
         have := (hm.map (algebraMap F _)).mul h
         aesop
-      · have h := ((X_pow_sub_C_irreducible_iff_of_prime_pow_of_ne_two hp h1 (n := 2)
+      · have h := ((irreducible_X_pow_sub_C_iff_of_prime_pow_of_ne_two hp h1 (n := 2)
             (by simp)).mpr h3).natDegree_dvd_finrank (Hac.splits _)
         simp [hr, not_pos_pow_dvd hp.one_lt] at h
     rw [hr]

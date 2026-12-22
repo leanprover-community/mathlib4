@@ -5,9 +5,9 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Elab.Exception
 public meta import Batteries.Lean.NameMapAttribute
+public meta import Lean.Elab.Exception
+public import Mathlib.Init
 
 /-!
 # `@[notation_class]` attribute for `@[simps]`
@@ -100,7 +100,7 @@ structure AutomaticProjectionData where
   findArgs : Name := `Simps.defaultfindArgs
 deriving Inhabited
 
-/-- `@[notation_class]` attribute. Note: this is *not* a `NameMapAttribute` because we key on the
+/-- `@[notation_class]` attribute. Note: this is _not_ a `NameMapAttribute` because we key on the
 argument of the attribute, not the declaration name. -/
 initialize notationClassAttr : NameMapExtension AutomaticProjectionData ← do
   let ext ← registerNameMapExtension AutomaticProjectionData
