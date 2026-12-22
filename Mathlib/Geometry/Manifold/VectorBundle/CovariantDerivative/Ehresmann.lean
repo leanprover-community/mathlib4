@@ -41,6 +41,22 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [∀ x : M, TopologicalSpace (V x)] [FiberBundle F V]
   -- `V` vector bundle
 
+noncomputable def Bundle.vert (v : TotalSpace F V) :
+    Submodule 𝕜 (TangentSpace% v) :=
+  (mfderiv (I.prod 𝓘(𝕜, F)) I TotalSpace.proj v).ker
+
+lemma Bundle.Trivialization.comap_vert
+    [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I]
+    {e : Trivialization F (π F V)} [MemTrivializationAtlas e]
+    {v : TotalSpace F V} (hv : v ∈ e.source) :
+    vert v = Submodule.comap (e.deriv I v).toLinearMap
+      (Submodule.prod ⊥ ⊤) := by
+  ext x
+  have : Prod.fst ∘ e =ᶠ[𝓝 v] TotalSpace.proj := e.fst_comp_eventuallyEq <| e.mem_source.1 hv
+  rw [vert, this.symm.mfderiv_eq, mfderiv_comp v mdifferentiableAt_fst (e.mdifferentiableAt I hv)]
+  simp
+  rfl
+
 --- TODO FROM HERE!
 
 namespace IsCovariantDerivativeOn
@@ -63,7 +79,7 @@ lemma projection_apply (hcov : IsCovariantDerivativeOn F cov s) (x : M) (f : F) 
 
 lemma cov_eq_proj (hcov : IsCovariantDerivativeOn F cov s) (σ : M → F)
     {x : M} (X₀ : TM x) (hσ : MDiffAt (T% σ) x) (hx : x ∈ s := by trivial) :
-    cov σ x X₀ = hcov.projection x (σ x) (X₀, mfderiv I 𝓘(𝕜, F) σ x X₀) := by
+    cov σ x X₀ = hcov.projection x (σ x) (X₀, d% σ x X₀) := by
   simpa using! congr($(hcov.eq_one_form hσ) X₀)
 
 noncomputable def horiz (hcov : IsCovariantDerivativeOn F cov s) (x : M) (f : F) :
@@ -83,12 +99,12 @@ lemma horiz_vert_direct_sum (hcov : IsCovariantDerivativeOn F cov s) (x : M) (f 
 
 variable [IsManifold I 1 M]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma mem_horiz_iff_exists [FiniteDimensional 𝕜 E] (hcov : IsCovariantDerivativeOn F cov s) {x : M}
-    {f : F} {u : TM x} {v : F} (hx : x ∈ s := by trivial) : (u, v) ∈ hcov.horiz x f ↔
+    {f : F} {u : TM x} {v : F} (hx : x ∈ s := by trivial) :
+    (u, v) ∈ hcov.horiz x f ↔
     ∃ s : M → F, MDiffAt s x ∧
                  s x = f ∧
-                 mfderiv I 𝓘(𝕜, F) s x u = v ∧
+                 d% s x u = v ∧
                  cov s x u = 0 := by
   constructor
   · intro huv
@@ -130,7 +146,6 @@ def pushCovDer
     (M → F) → (Π x : M, TangentSpace% x →L[𝕜] F) :=
   fun σ x ↦ e.continuousLinearMapAt 𝕜 x ∘L (cov (e.funToSec σ) x)
 
-set_option backward.isDefEq.respectTransparency.types false in
 -- FIXME Decide whether we want to add enough assumption to use the commented out statement
 omit [IsManifold I 1 M] in
 lemma pushCovDer_secToFun -- [CompleteSpace 𝕜]
@@ -139,7 +154,7 @@ lemma pushCovDer_secToFun -- [CompleteSpace 𝕜]
     [ContMDiffVectorBundle 1 F V I]
     {cov : (Π x : M, V x) → (Π x : M, TangentSpace% x →L[𝕜] V x)}
     (hcov : IsCovariantDerivativeOn F cov e.baseSet)
-    {u : TangentSpace% x} {σ : Π x : M, V x} {x : M}
+    {u : TangentSpace% x} {σ : Π x : M, V x}
     (hσ : MDiffAt T%σ x)
     (hx : x ∈ e.baseSet := by assumption) :
 --  e.pushCovDer cov (e.secToFun σ) x = (e.linearEquivAt 𝕜 x hx).toContinuousLinearMap ∘L (cov σ x)
@@ -339,18 +354,17 @@ lemma proj_mderiv {σ : Π x : M, V x} (x : M)
   let s := t.secToFun σ
   let Tσx := mfderiv% (T% σ) x
   let Ttσx := mfderiv% t (σ x)
-  ext1 X₀
+  ext1 u
   have hcov := cov.isCovariantDerivativeOn_pushCovDer t
   have hx := mem_baseSet_trivializationAt F V x
   have hs : MDiffAt (T% s) x := t.mdifferentiableAt_total_secToFun hx hσ
-  change cov σ x X₀ = cov.proj (T% σ x) (mfderiv% (T% σ) x X₀)
+  rw [ContinuousLinearMap.comp_apply]
   apply t.eq_of hx
   rw  [cov.snd_triv_proj (T% σ x),
        ← t.pushCovDer_secToFun cov.isCovariantDerivativeOn hσ,
-       hcov.cov_eq_proj s X₀ hs, t.mfderiv_comp_section hσ _ hx]
+       hcov.cov_eq_proj s u hs, t.deriv_comp_mfderiv_section hσ _ hx]
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma mem_horiz_iff_exists [FiniteDimensional 𝕜 E]
     {cov : CovariantDerivative I F V} {v : TotalSpace F V}
     (w : TangentSpace% v) :
@@ -358,7 +372,7 @@ lemma mem_horiz_iff_exists [FiniteDimensional 𝕜 E]
     w ∈ cov.horiz v ↔ ∃ σ : Π x, V x,
                         MDiffAt (T% σ) v.proj ∧
                         σ v.proj = v ∧
-                        mfderiv% (T% σ) v.proj u = w ∧
+                        mfderiv% (T% σ) v.proj u = tangentSpaceCast _ v (σ v.proj) w ∧
                         cov σ v.proj u = 0
     := by
   set u := mfderiv (I.prod 𝓘(𝕜, F)) I TotalSpace.proj v w with u_def
@@ -399,7 +413,9 @@ lemma mem_horiz_iff_exists [FiniteDimensional 𝕜 E]
     · exact Trivialization.mdifferentiableAt_secToFun t hvproj σdiff
     · exact t.secToFun_apply_of_eq σval
     · erw [hTvtw]
-      erw [t.mvfderiv_secToFun_apply σdiff hvproj, mfderivσ, σval] -- TODO: fix erw
+      erw [t.mvfderiv_secToFun σdiff hvproj]
+      suffices ((t.deriv I ⟨v.proj, σ v.proj⟩) ((mfderiv% (T% σ) v.proj) u)).2 = (Tvt w).2 by simpa
+      rw [mfderivσ, σval] -- TODO: fix erw
       rfl
 
 end CovariantDerivative

@@ -50,6 +50,10 @@ lemma secToFun_apply_of_eq {v : TotalSpace F E} (h : σ v.proj = v) :
     e.secToFun σ v.proj = (e v).2 := by
   simp [secToFun, h]
 
+lemma secToFun_eq_comp (σ : Π x, E x) :
+    e.secToFun σ = Prod.snd ∘ e.toFun' ∘ T% σ :=
+  rfl
+
 lemma secToFun_congr (h : σ x = σ' x) : e.secToFun σ x = e.secToFun σ' x := by
   simp [secToFun, h]
 
