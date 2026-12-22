@@ -3,33 +3,44 @@ Copyright (c) 2026 Marcelo Lynch. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcelo Lynch
 -/
+module
 
-import Cache.Cli
-import Cache.Requests
-import Cache.Location
-import Cache.Marker
-import Cache.Upload
-import Cache.Query
-import Cache.Warning
-import Cache.Lean
+public import Cache.Cli
+public import Cache.Hashing
+public import Cache.Lake
+public import Cache.Lean
+public import Cache.Location
+public import Cache.Marker
+public import Cache.Query
+public import Cache.Requests
+public import Cache.Upload
+public import Cache.Warning
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
-- Container model (trust levels, URL shapes)
-- Trust-ordered fallback chains per repo
-- URL construction (`Location`) with support for per-SHA scoping
-- CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
-- `--unsafe` read locations (`readLocationsFrom`) and the
+
+* Container model (trust levels, URL shapes)
+* Trust-ordered fallback chains per repo
+* URL construction (`Location`) with support for per-SHA scoping
+* CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
+* `--unsafe` read locations (`readLocationsFrom`) and the
   non-default-scope security warning it triggers
-- Decompression-pipeline carry across download rounds (`DecompState`,
+* Decompression-pipeline carry across download rounds (`DecompState`,
   `finalizeDecomp`, `monitorCurl`)
-- Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
+* Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
   miss, skip, or failed, per HTTP status and curl exit code
-- The two retry-flag tiers (`curlRetryArgs`)
-- Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
-- Utility functions (URL extraction, filename hashing, etc.)
+* The two retry-flag tiers (`curlRetryArgs`)
+* Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
+* Utility functions (URL extraction, filename hashing, etc.)
+* Module selection for `get` with a module of a downstream project
+  (`getHashMemo`, `filterByRootModules`)
+* Module arguments whose root is also a directory of a dependency
+  (`leanModulesFromSpec`)
 
 Anything that touches the network is left to CI, which exercises the
 `cache get`/`put` paths end-to-end on real containers. The unit tests spawn
@@ -148,18 +159,6 @@ def test_Container_parse : IO Unit := do
   assertTrue "unknown rejected"       (Container.parse? "bogus" == none)
   assertTrue "empty rejected"         (Container.parse? "" == none)
 
-/-- The Azure URL each container resolves to: `mathlib4-{name}`. These URLs go into every
-request, and changing one means re-coordinating the Azure side with every
-consumer, so they are pinned here. -/
-def test_Container_azureURL : IO Unit := do
-  IO.println "Container.azureURL:"
-  assertEq "master URL"
-    "https://lakecache.blob.core.windows.net/mathlib4-master"
-    Container.master.azureURL
-  assertEq "forks URL"
-    "https://lakecache.blob.core.windows.net/mathlib4-forks"
-    Container.forks.azureURL
-
 /-- A variable that names a read URL or a read chain arrives trimmed, and an
 empty or whitespace-only value means unset. `MATHLIB_CACHE_BASE_URL`,
 `MATHLIB_CACHE_GET_URL`, and `MATHLIB_CACHE_FROM` follow that rule. CI wires
@@ -182,27 +181,18 @@ def test_envValueNormalization : IO Unit := do
     (shown (normalizeBaseURL (some "https://cache.example.org///")))
   assertEq "a slash-only value reads as unset" "<unset>" (shown (normalizeBaseURL (some "/")))
 
-/-- The read base follows `MATHLIB_CACHE_BASE_URL` when the variable is set. Without
-it, reads address `publicCacheEndpoint`, and reads of the `master` container
-address the Azure account when `MATHLIB_CACHE_DEBUG_USE_LEGACY` selects the
-legacy read host. `getBaseURLFrom` is pure, so this test covers every branch;
-the environment-reading wrapper (`getBaseURL`) adds no logic of its own. -/
+/-- `getBaseURLFrom` returns `MATHLIB_CACHE_BASE_URL` when the variable is set, and
+`publicCacheEndpoint` otherwise. -/
 def test_getBaseURLFrom : IO Unit := do
   IO.println "getBaseURLFrom:"
   assertEq "no override → the read endpoint"
-    "https://cache.mathlib.org" (getBaseURLFrom .master none false)
-  assertEq "legacy → the storage account for master"
-    "https://lakecache.blob.core.windows.net" (getBaseURLFrom .master none true)
-  assertEq "legacy leaves forks on the read endpoint"
-    publicCacheEndpoint (getBaseURLFrom .forks none true)
+    "https://cache.mathlib.org" (getBaseURLFrom none)
   assertEq "override → the given base"
-    "https://cache.example.org" (getBaseURLFrom .master (some "https://cache.example.org") false)
-  assertEq "override wins over legacy"
-    "https://cache.example.org" (getBaseURLFrom .master (some "https://cache.example.org") true)
+    "https://cache.example.org" (getBaseURLFrom (some "https://cache.example.org"))
   -- A GitHub Actions `${{ vars.… }}` lookup yields "" while the variable is
   -- undefined, so an empty value must keep the default.
   assertEq "empty value counts as unset"
-    publicCacheEndpoint (getBaseURLFrom .master (some "") false)
+    publicCacheEndpoint (getBaseURLFrom (some ""))
 
 end ContainerModel
 
@@ -211,7 +201,8 @@ section PerRepoAllowlist
 /-- Trust-ordered read chain per GitHub repo: the tool tries containers in this
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
-- The fork chain leads with `master` (shared upstream deps), then `forks`
+
+* The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
 def test_defaultContainersForRepo : IO Unit := do
@@ -233,14 +224,14 @@ def test_effectiveGetBases : IO Unit := do
       (← getEnvNonEmpty "MATHLIB_CACHE_FROM").isSome then
     IO.println "  skipped: MATHLIB_CACHE_GET_URL or MATHLIB_CACHE_FROM is set"
     return
-  let base ← getBaseURL .master
+  let base ← getBaseURL
   assertTrue "default chain pairs each container with its read base"
     ((← effectiveGetBases MATHLIBREPO) ==
       [(some .master, base)])
   cacheFromOverride.set (some [.forks, .master])
   assertTrue "--cache-from override keeps its order"
     ((← effectiveGetBases MATHLIBREPO) ==
-      [(some .forks, ← getBaseURL .forks), (some .master, base)])
+      [(some .forks, base), (some .master, base)])
   cacheFromOverride.set none
 
 end PerRepoAllowlist
@@ -255,8 +246,8 @@ def fileURLOf (container? : Option Container) (repo url fileName : String)
 
 /-- URL construction for a cache file. The path shape follows the container
 (`Container.flatPath`), not the repo, so the same repo lands flat in `master`
-and prefixed in `forks`. A `none` container is the user-supplied-URL case
-(`MATHLIB_CACHE_GET_URL` / `_PUT_URL`), where the shape follows the repo alone.
+and prefixed in `forks`. A `none` container is the user-supplied read URL
+(`MATHLIB_CACHE_GET_URL`), which is flat for every repo.
 
 A per-SHA scope (`MATHLIB_CACHE_REPO_SCOPE`) inserts `{sha}` between repo and
 hash on prefixed paths only — `/f/{repo}/{sha}/{hash}` — keeping each commit's
@@ -279,13 +270,12 @@ def test_fileURL : IO Unit := do
   assertEq "forks prefixes by repo for a fork repo"
     "https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc.ltar"
     (fileURLOf (some .forks) "alice/mathlib4" base "abc.ltar")
-  -- No container (user-supplied URL): the shape follows the repo — flat for the
-  -- canonical repo, prefixed otherwise.
+  -- No container (user-supplied read URL): flat for every repo.
   assertEq "user URL is flat for the canonical repo"
     "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none MATHLIBREPO "https://custom.example/cache" "abc.ltar")
-  assertEq "user URL prefixes by repo for a fork repo"
-    "https://custom.example/cache/f/alice/mathlib4/abc.ltar"
+  assertEq "user URL is flat for a fork repo too"
+    "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none "alice/mathlib4" "https://custom.example/cache" "abc.ltar")
   -- A scope adds a `{sha}` path segment on prefixed paths.
   assertEq "scope adds a SHA segment on a fork path"
@@ -509,6 +499,59 @@ def test_hash_roundtrip : IO Unit := do
 
 end RoundTrip
 
+section ModuleSelection
+
+open Cache.Hashing in
+/-- `get` with a downstream module `Down.Top` and the cache module `Archive.Foo`, which is
+outside the closure of `Mathlib`. The `partial` scenario of `Cache/test/downstream.sh` checks
+the common case against the real cache. Here, `Down.Top` imports:
+* through `Down.Mid`, `Batteries.X`, which is outside the closure of `Mathlib`, and its
+  import `Batteries.Z`, which is inside;
+* the unknown module `Nowhere.Y`. -/
+def test_filterByRootModules_downstream : IO Unit := do
+  IO.println "module selection (filterByRootModules):"
+  let dir ← IO.FS.createTempDir
+  try
+    for (path, content) in [("lakefile.lean", ""), ("lean-toolchain", ""),
+        ("lake-manifest.json", ""), ("Mathlib.lean", "import Mathlib.B\nimport Batteries.Z\n"),
+        ("Mathlib/B.lean", ""), ("Batteries/X.lean", "import Batteries.Z\n"),
+        ("Batteries/Z.lean", ""), ("Archive/Foo.lean", ""),
+        ("Down/Top.lean", "import Down.Mid\nimport Mathlib.B\n"),
+        ("Down/Mid.lean", "import Batteries.X\nimport Nowhere.Y\n")] do
+      let file := dir / path
+      if let some parent := file.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile file content
+    let roots := [`Down.Top, `Archive.Foo]
+    let files := roots.map fun mod => (mod, Lean.modToFilePath dir mod "lean")
+    let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo (.ofList files))
+      { mathlibDepPath := dir, srcSearchPath := [dir] }
+    let selected := memo.filterByRootModules roots
+    assertEq "get selects the closure of Archive.Foo and what both Down.Top and Mathlib import"
+      (toString ["Archive.Foo", "Batteries.Z", "Mathlib.B"])
+      (toString (selected.keys.map toString).mergeSort)
+  finally
+    IO.FS.removeDirAll dir
+
+/-- A glob resolves to the downstream package `Down` in `root`, also when the dependency `dep`
+before it in the search path has a directory `Down/` (see `findWithExtBase`). -/
+def test_leanModulesFromSpec_shadowedRoot : IO Unit := do
+  IO.println "module arguments (leanModulesFromSpec):"
+  let dir ← IO.FS.createTempDir
+  try
+    let (dep, root) := (dir / "dep", dir / "root")
+    for path in [dep / "Down" / "Down" / "Top.lean", root / "Down.lean",
+        root / "Down" / "Top.lean"] do
+      if let some parent := path.parent then IO.FS.createDirAll parent
+      IO.FS.writeFile path ""
+    let mods ← withSuppressedOutput <| Cache.IO.leanModulesFromSpec [dep, root] "Down.+"
+    assertEq "Down.+ walks the folder of the downstream package"
+      (toString [(`Down.Top, (root / "Down" / "Top.lean").toString)])
+      (toString (mods.toOption.getD #[] |>.toList.map fun (mod, file) => (mod, file.toString)))
+  finally
+    IO.FS.removeDirAll dir
+
+end ModuleSelection
+
 section Marker
 
 /-- URL shape of the per-SHA marker that `cache put` writes and `cache query`
@@ -517,13 +560,9 @@ probes with a HEAD request (`Location.markerURL?`). The marker lives at
 all artifacts for the commit were uploaded. -/
 def test_markerURL : IO Unit := do
   IO.println "Location.markerURL?:"
-  let dest (backend : UploadBackend) (container? : Option Container)
-      (putBase? : Option String) : String :=
-    ((uploadLocationFrom backend none putBase? container? "alice/mathlib4"
+  let dest (container? : Option Container) (putBase? : Option String) : String :=
+    ((uploadLocationFrom .s3 none putBase? container? "alice/mathlib4"
       (some "abc123")).toOption.bind (·.markerURL?)).getD "(unresolved)"
-  assertEq "forks marker URL under the Azure base"
-    "https://lakecache.blob.core.windows.net/mathlib4-forks/m/alice/mathlib4/abc123"
-    (dest .azure (some .forks) none)
   -- The marker lives under `/m/`, its own namespace, and is keyed by repo.
   assertEq "marker is under /m/, keyed by repo"
     "m/leanprover-community/mathlib4/deadbeef"
@@ -533,7 +572,7 @@ def test_markerURL : IO Unit := do
   -- location, rooted at `{base}/{container}` (`uploadLocationFrom`).
   assertEq "marker URL follows a rebased upload destination"
     "https://bucket.example.org/mirror/mathlib4-forks/m/alice/mathlib4/abc123"
-    (dest .s3 (some .forks) (some "https://bucket.example.org/mirror"))
+    (dest (some .forks) (some "https://bucket.example.org/mirror"))
   -- The repo segment is lowercased, so an upload and a probe for the same fork
   -- meet at one path regardless of how the owner name was capitalized.
   assertEq "marker repo is lowercased in the path"
@@ -541,11 +580,11 @@ def test_markerURL : IO Unit := do
     (((Container.forks.location "U" "Alice/Mathlib4" (some "abc123")).marker?.map
       (·.path)).getD "(no marker)")
 
-/-- Marker probes use the container's read base (`markerProbeURL`). Marker
-writes use the upload location (`Location.markerURL?`). -/
+/-- `markerProbeURL` builds the marker probe URL on the read base, and
+`Location.markerURL?` builds the marker write URL on the upload location. -/
 def test_markerProbeURL : IO Unit := do
   IO.println "markerProbeURL:"
-  let base ← getBaseURL .forks
+  let base ← getBaseURL
   assertEq "probe URL follows the read base"
     s!"{base}/mathlib4-forks/m/alice/mathlib4/abc123"
     ((← markerProbeURL .forks "alice/mathlib4" "abc123").getD "(no marker)")
@@ -609,30 +648,29 @@ def test_readLocations : IO Unit := do
       "user.email=cache-test@example.invalid", "-c", "commit.gpgsign=false",
       "commit", "--quiet", "--allow-empty", "--no-verify", "-m", "cache test"]
     let head := (← IO.runCmd "git" #["log", "-1", "--format=%H"]).trimAsciiEnd.copy
-    let masterBase ← getBaseURL .master
-    let forksBase ← getBaseURL .forks
+    let base ← getBaseURL
     let paths (locations : List Location) :=
       locations.map fun l => (l.fileURL "x.ltar", l.sha?, l.label)
     cacheFromOverride.set none
     scopeOverride.set none
     assertTrue "the default fork chain uses HEAD only for forks"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4") dir) ==
-        [(s!"{masterBase}/mathlib4-master/f/x.ltar", none, "master"),
-         (s!"{forksBase}/mathlib4-forks/f/alice/mathlib4/{head}/x.ltar", some head, "forks")])
+        [(s!"{base}/mathlib4-master/f/x.ltar", none, "master"),
+         (s!"{base}/mathlib4-forks/f/alice/mathlib4/{head}/x.ltar", some head, "forks")])
     assertTrue "the canonical default chain contains only master"
       (paths (← withSuppressedCacheOutput (readLocations MATHLIBREPO) dir) ==
-        [(s!"{masterBase}/mathlib4-master/f/x.ltar", none, "master")])
+        [(s!"{base}/mathlib4-master/f/x.ltar", none, "master")])
     scopeOverride.set (some "abc1")
     assertTrue "an explicit scope replaces HEAD"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4") dir) ==
-        [(s!"{masterBase}/mathlib4-master/f/x.ltar", none, "master"),
-         (s!"{forksBase}/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1", "forks")])
+        [(s!"{base}/mathlib4-master/f/x.ltar", none, "master"),
+         (s!"{base}/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1", "forks")])
     cacheFromOverride.set (some [.forks, .master])
     assertTrue "unsafe rounds preserve the requested container and SHA order"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4" ["abc2", "abc3"]) dir) ==
-        [(s!"{forksBase}/mathlib4-forks/f/alice/mathlib4/abc2/x.ltar", some "abc2", "forks"),
-         (s!"{forksBase}/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3", "forks"),
-         (s!"{masterBase}/mathlib4-master/f/x.ltar", none, "master")])
+        [(s!"{base}/mathlib4-forks/f/alice/mathlib4/abc2/x.ltar", some "abc2", "forks"),
+         (s!"{base}/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3", "forks"),
+         (s!"{base}/mathlib4-master/f/x.ltar", none, "master")])
     cacheFromOverride.set (some [])
     assertTrue "an empty container override produces no locations"
       ((← withSuppressedCacheOutput (readLocations "alice/mathlib4") dir).isEmpty)
@@ -696,8 +734,7 @@ reader off the repo's default trust boundary:
 
 1. a scope is set (`--scope=` or `MATHLIB_CACHE_REPO_SCOPE`) and differs from
    the checked-out HEAD;
-2. `--cache-from=LIST` differs from the repo's default chain (passing the
-   default explicitly is not widening);
+2. `--cache-from=LIST` is not a prefix of the repo's default chain;
 3. `--repo=` is given and differs from the detected git remote, or names a
    non-canonical repo with no detectable remote to compare against.
 
@@ -736,6 +773,17 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
     assertTrue "--cache-from widening the chain warns"
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master, .forks]) MATHLIBREPO))
+
+    -- A fork can drop the fallback, but skipping master changes which cache serves a hit.
+    assertTrue "--cache-from=master on a fork does not warn"
+      (!(← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.master]) "alice/mathlib4")))
+    assertTrue "--cache-from=forks on a fork warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks]) "alice/mathlib4"))
+    assertTrue "--cache-from reordering the chain warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks, .master]) "alice/mathlib4"))
 
     -- A fork checkout (remote ≠ resolved repo) stays silent without an explicit --repo.
     assertTrue "a fork checkout without --repo does not warn"
@@ -808,6 +856,11 @@ def test_getNonDefaultScopeReason : IO Unit := do
       (reason == "--cache-from=forks, master (explicit container override)")
 
     let reason ← withSuppressedCacheOutput
+      (getNonDefaultScopeReason none none (some [.forks]) "alice/mathlib4")
+    assertTrue "skipping master on a fork reports the cache-from override"
+      (reason == "--cache-from=forks (explicit container override)")
+
+    let reason ← withSuppressedCacheOutput
       (getNonDefaultScopeReason (some "bob/mathlib4") (some "alice/mathlib4") none "bob/mathlib4")
     assertTrue "repo reason names the override and the detected remote"
       (reason == "--repo=bob/mathlib4 (overrides detected git remote: alice/mathlib4)")
@@ -868,6 +921,13 @@ def test_missingFilesLines : IO Unit := do
   assertTrue "fork hint points at cache query" (containsSub fork "lake exe cache query")
   assertTrue "fork hint points at --scope" (containsSub fork "lake exe cache get --scope=")
   assertTrue "fork hint states the trust consequence" (containsSub fork "trusting the artifacts")
+  assertTrue "fork hint omits --repo when none was passed" (!containsSub fork "--repo=")
+  let forkRepo := "\n".intercalate
+    (missingFilesForkLines "alice/mathlib4" "cafe0123" 7 (some "bob/mathlib4"))
+  assertTrue "fork hint repeats --repo in cache query"
+    (containsSub forkRepo "lake exe cache query --repo=bob/mathlib4")
+  assertTrue "fork hint repeats --repo in cache get"
+    (containsSub forkRepo "lake exe cache get --repo=bob/mathlib4 --scope=")
   let generic := "\n".intercalate (missingFilesGenericLines 7)
   assertTrue "generic warning reports the miss count" (containsSub generic "7 file(s)")
   assertTrue "generic warning explains divergence" (containsSub generic "diverged from upstream")
@@ -915,11 +975,11 @@ plain archive without a `.git` directory.
 
 Two distinct failure modes are tested:
 
-* **Nonexistent path** — `IO.Process.output` throws before git even starts
+* *Nonexistent path* — `IO.Process.output` throws before git even starts
   (the OS rejects the invalid cwd). The `try...catch` in `getRemoteRepo` must
   catch the exception and return `none`.
 
-* **Non-git directory** — git runs successfully but the path is not a repo, so
+* *Non-git directory* — git runs successfully but the path is not a repo, so
   every git command exits non-zero. The existing exit-code checks already handle
   this path; the test pins that `none` is returned here too.
 
@@ -959,9 +1019,9 @@ including inside dependency builds where the checkout may not be a git repo (or
 may lack a local `master`). Both failure modes degrade to `false` (= "not an
 ancestor", so the caller keeps its default behavior):
 
-* **Nonexistent path** — `IO.Process.output` throws before git starts; the
+* *Nonexistent path* — `IO.Process.output` throws before git starts; the
   `try...catch` must intercept it.
-* **Non-git directory** — git runs but exits non-zero; the `exitCode == 0`
+* *Non-git directory* — git runs but exits non-zero; the `exitCode == 0`
   check returns `false`.
 
 The positive topology cases (HEAD on master ⇒ `true`; diverged branch ⇒ `false`)
@@ -982,14 +1042,99 @@ section CliOptions
 
 open Cache.Cli
 
+/-- The last `--lake-cache` option wins, including an explicit opt-out. Invalid values fail
+instead of silently selecting a backend. -/
+def test_lakeCacheOpt : IO Unit := do
+  IO.println "lakeCacheOpt?:"
+  let parse := Cache.LakeCache.lakeCacheOpt?
+  assertTrue "absent option leaves the environment in control" (parse [] matches .ok none)
+  assertTrue "bare flag enables Lake's cache" (parse ["--lake-cache"] matches .ok (some true))
+  assertTrue "a later opt-out wins"
+    (parse ["--lake-cache", "--lake-cache=false"] matches .ok (some false))
+  assertTrue "a later bare flag wins"
+    (parse ["--lake-cache=false", "--lake-cache"] matches .ok (some true))
+  assertTrue "invalid values fail" (parse ["--lake-cache=yes"] matches .error _)
+
+/-- Exercise the dispatcher in child processes because its rejection paths call `Process.exit`.
+An empty workspace and invalid Lake options keep these checks before any cache transfer. -/
+def test_lakeCacheDispatch : IO Unit := do
+  IO.println "Lake cache dispatch:"
+  let exe ← IO.appPath
+  let dir ← IO.FS.createTempDir
+  try
+    let check (args : List String) (env : String) (exitCode : UInt32)
+        (message : String := "") : IO Unit := do
+      let out ← IO.Process.output {
+        cmd := exe.toString
+        args := #["--test-lake-dispatch"] ++ args.toArray
+        env := #[(Cache.LakeCache.lakeEnvVar, some env)]
+        cwd := dir }
+      assertTrue s!"MATHLIB_USE_LAKE_CACHE={env} {args}: exit {out.exitCode}, {out.stderr.trimAscii}"
+        (out.exitCode == exitCode && out.stderr.contains message)
+    -- A Lake-only rejection establishes that the variable selects the download path.
+    for cmd in ["get", "get!"] do
+      check [cmd, "--repo=unused"] "1" 1 "does not work with `--lake-cache`"
+    check ["get-"] "1" 1 "`cache get-` does not work with Lake's cache"
+    check ["put"] "1" 0
+    check ["put", "--lake-cache"] "0" 1 "needs `--staging-dir=DIR`"
+    -- Returning false hands control back to the legacy dispatcher, before option validation.
+    for cmd in ["get", "get!", "get-"] do
+      check [cmd, "--lake-cache=false", "--repo=unused"] "1" 0
+  finally
+    IO.FS.removeDirAll dir
+
+/-- `resolveCommit` turns a ref of a real checkout into a full commit SHA, and rejects a ref that
+names no commit, such as an option of `git rev-parse` or an empty ref. -/
+def test_resolveCommit : IO Unit := do
+  IO.println "resolveCommit (local git run):"
+  if (← getEnvNonEmpty "GIT_DIR").isSome || (← getEnvNonEmpty "GIT_WORK_TREE").isSome then
+    IO.println "  skipped: Git directory overrides are set"
+    return
+  let dir ← IO.FS.createTempDir
+  try
+    discard <| IO.runCmd "git" #["init", "--quiet", "--template=", dir.toString]
+    let git (args : Array String) : IO String := do
+      let out ← IO.Process.output { cmd := "git", args, cwd := dir }
+      return out.stdout.trimAscii.copy
+    discard <| git #["-c", "user.name=cache-test", "-c", "user.email=cache-test@example.invalid",
+      "-c", "commit.gpgsign=false", "commit", "--quiet", "--allow-empty", "--no-verify", "-m", "t"]
+    let head ← git #["rev-parse", "HEAD"]
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [] }
+    let resolve (ref : String) : IO (Option String) := do
+      try return some (← ReaderT.run (Cache.LakeCache.resolveCommit ref) ctx)
+      catch _ => return none
+    assertTrue "HEAD resolves to the commit" ((← resolve "HEAD") == some head)
+    assertTrue "a short SHA resolves to the full SHA"
+      ((← resolve (head.take 10).copy) == some head)
+    for bad in ["--show-toplevel", "", "no-such-branch"] do
+      assertTrue s!"'{bad}' fails" ((← resolve bad) == none)
+  finally
+    IO.FS.removeDirAll dir
+
+/-- `mathlibEntry?` finds mathlib under the name that the workspace gives it, from the `HEAD` commit
+of the mathlib checkout, and falls back to the entry named `mathlib` without that commit. -/
+def test_mathlibEntry : IO Unit := do
+  IO.println "mathlibEntry?:"
+  let head := String.ofList (List.replicate 40 'a')
+  let other := String.ofList (List.replicate 40 'b')
+  let entry (name rev : String) : Lake.PackageEntry :=
+    { name := .mkSimple name, inherited := false
+      src := .git "https://example.invalid" rev none none }
+  let entries := #[entry "mathlib" other, entry "mathlib4" head]
+  let find := Cache.LakeCache.mathlibEntry?
+  assertTrue "the entry that pins HEAD" (find entries (some head) == some ("mathlib4", head))
+  assertTrue "without HEAD, the entry named mathlib" (find entries none == some ("mathlib", other))
+  assertTrue "no entry" (find #[entry "batteries" other] (some head) == none)
+
 /-- `isKnownOpt` is the gatekeeper that decides whether a `--`-prefixed token
 in the command line is a recognized option or a typo. Unknown options error
 out with a help message rather than being silently ignored — important so a
 typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
-- A named option matches if `--{name}=` is a prefix of the token.
-- A flag matches if the token is exactly `--{name}` (no `=`).
+
+* A named option matches if `--{name}=` is a prefix of the token.
+* A flag matches if the token is exactly `--{name}` (no `=`).
 
 These tests pin the contract so a future refactor can't accidentally accept
 unknown options or reject known ones. -/
@@ -1003,6 +1148,8 @@ def test_isKnownOpt : IO Unit := do
   assertTrue "--staging-dir=/tmp is known"   (isKnownOpt "--staging-dir=/tmp")
   assertTrue "--unsafe-window=5 is known" (isKnownOpt "--unsafe-window=5")
   assertTrue "--backend=s3 is known"         (isKnownOpt "--backend=s3")
+  assertTrue "--lake-cache is known" (isKnownOpt "--lake-cache")
+  assertTrue "--lake-cache=false is known" (isKnownOpt "--lake-cache=false")
 
   -- Empty value passes recognition (parseNamedOpt returns the empty string
   -- for these — callers decide whether to treat that as an error).
@@ -1040,12 +1187,12 @@ def test_isKnownOpt : IO Unit := do
 /-- `parseNamedOpt` extracts the value of a `--name=value` option from a
 list of args. The rules tests pin:
 
-- Missing option → `none`.
-- Single occurrence → the value after `=`.
-- Empty value (`--scope=`) → `some ""` (caller decides what to do).
-- Multiple occurrences → the *last* one wins (`findRev?`). This mirrors
+* Missing option → `none`.
+* Single occurrence → the value after `=`.
+* Empty value (`--scope=`) → `some ""` (caller decides what to do).
+* Multiple occurrences → the _last_ one wins (`findRev?`). This mirrors
   conventional shell semantics where `--scope=a --scope=b` resolves to `b`.
-- Non-matching args are ignored, even if they look similar (e.g.,
+* Non-matching args are ignored, even if they look similar (e.g.,
   `--scope-other=` is a different option name).
 -/
 def test_parseNamedOpt : IO Unit := do
@@ -1103,7 +1250,6 @@ def test_parseFlagOpt : IO Unit := do
 
 /-- A boolean environment variable is on for `1` and `true`, off for `0` and
 `false`, and `ifUnset` for an absent or blank value.
-`MATHLIB_CACHE_DEBUG_USE_LEGACY` reads this way with `ifUnset := false`.
 
 `ifUnset` decides the unset case alone: a variable that defaults on still reads
 `0` as off, and a value the parser cannot read warns and falls back to
@@ -1256,21 +1402,31 @@ def test_classifyDownload : IO Unit := do
   assertTrue "no status fails"
     (classifyDownload none 0 matches .failed)
 
-/-- The put config discards every response body: stdout must carry only the
-per-transfer JSON reports (`--write-out '%{json}'`) that `monitorCurl`
-parses. -/
+/-- The config discards each response body so stdout can carry curl's transfer reports.
+The local curl run also checks that the file reaches the configured URL. -/
 def test_mkPutConfigContent : IO Unit := do
-  IO.println "mkPutConfigContent:"
-  let dest : Location :=
-    { root := "https://example.invalid/mathlib4-master"
-      label := "master"
-      scope? := none }
-  let cfg := mkPutConfigContent dest #["/tmp/00000000deadbeef.ltar"]
-  assertTrue "uploads the file" ((cfg.splitOn "-T /tmp/00000000deadbeef.ltar").length == 2)
-  assertTrue "addresses {root}/{filesDir}/{name}"
-    ((cfg.splitOn
-      "url = https://example.invalid/mathlib4-master/f/00000000deadbeef.ltar").length == 2)
-  assertTrue "discards the response body" ((cfg.splitOn s!"-o {IO.nullDevice}").length == 2)
+  IO.println "mkPutConfigContent (local curl run):"
+  let curl ← Cache.IO.getCurl
+  let dir ← IO.FS.createTempDir
+  try
+    let src := dir / "00000000deadbeef.ltar"
+    IO.FS.writeFile src "artifact"
+    let dest := dir / "dest.art"
+    let destSlashed := dest.toString.replace "\\" "/"
+    let url := if System.Platform.isWindows then s!"file:///{destSlashed}" else s!"file://{dest}"
+    let config := dir / "put.cfg"
+    let content := mkPutConfigContent #[(src, url)]
+    -- A file:// upload has no response body, so the curl run cannot test this requirement.
+    assertTrue "discards the response body" (content.contains s!"-o {IO.nullDevice}")
+    IO.FS.writeFile config content
+    let res ← IO.Process.output
+      { cmd := curl, args := #["--silent", "--config", config.toString] }
+    assertTrue s!"curl succeeds (exit {res.exitCode}: {res.stderr.trimAscii})" (res.exitCode == 0)
+    assertTrue "the file arrives at the URL"
+      ((← dest.pathExists) && (← IO.FS.readFile dest) == "artifact")
+    assertTrue "the local file upload produces no stdout" res.stdout.isEmpty
+  finally
+    IO.FS.removeDirAll dir
 
 /-- `classifyUpload`: a clean 200/201 delivers, a 409/412 skips for a
 non-overwrite put, and every other answer — a 404 included — is a failure. -/
@@ -1302,8 +1458,8 @@ def test_uploadBackendParse : IO Unit := do
   assertTrue "s3 parses, case-insensitively" (UploadBackend.parse? "S3" == some .s3)
   assertTrue "an unknown name is rejected" ((UploadBackend.parse? "gcs").isNone)
 
-/-- `azureAuthFrom` resolves the azure backend's credential: the bearer
-token. A missing bearer errors naming the fix. -/
+/-- `azureAuthFrom` returns the bearer token, or an error when the token is
+missing. -/
 def test_azureAuthFrom : IO Unit := do
   IO.println "azureAuthFrom:"
   assertTrue "bearer token" (azureAuthFrom (some "bear") matches .ok "bear")
@@ -1393,12 +1549,8 @@ def test_locationNormalization : IO Unit := do
     "https://cache.example/bucket/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar"
     (container.fileURL "x.ltar")
 
-/-- `uploadLocationFrom` resolves the upload location per backend. Each
-backend writes the container layout under the base that
-`MATHLIB_CACHE_PUT_BASE_URL` names. The azure backend defaults to the Azure
-account, and the s3 backend has no default. `MATHLIB_CACHE_PUT_URL` overrides
-both with one endpoint (`Location.ofEndpoint`). Each case pins the URL of a
-file, the URL of the marker, and the label. -/
+/-- `uploadLocationFrom` resolves the upload location per backend. Each case
+pins the URL of a file, the URL of the marker, and the label. -/
 def test_uploadLocationFrom : IO Unit := do
   IO.println "uploadLocationFrom:"
   let urls (r : Except String Location) : Option (String × Option String × String) :=
@@ -1434,39 +1586,30 @@ def test_uploadLocationFrom : IO Unit := do
   assertTrue "s3: a PUT_URL without a bucket path errors"
     (uploadLocationFrom .s3 (some "https://my.example.org") none none MATHLIBREPO none
       matches .error _)
-  assertTrue "azure: the Azure account for the container"
-    (urls (uploadLocationFrom .azure none none (some .forks) "alice/mathlib4" (some "sha1")) ==
-      some (s!"{azureAccountURL}/mathlib4-forks/f/alice/mathlib4/sha1/x.ltar",
-        some s!"{azureAccountURL}/mathlib4-forks/m/alice/mathlib4/sha1", "forks"))
-  -- Each backend errors when the configuration is incomplete for it: a
-  -- missing container, or a missing s3 base.
-  assertTrue "azure: no container errors"
+  assertTrue "azure: no PUT_URL errors"
     (uploadLocationFrom .azure none none none "alice/mathlib4" none
       matches .error _)
+  assertTrue "azure: a container with PUT_URL errors"
+    (uploadLocationFrom .azure (some "https://upload.example/bucket") none
+      (some .forks) MATHLIBREPO none matches .error _)
   assertTrue "s3: a put base without a container errors"
     (uploadLocationFrom .s3 none (some "https://s3.example.org/x") none MATHLIBREPO none
       matches .error _)
   assertTrue "s3: no put base errors"
     (uploadLocationFrom .s3 none none (some .forks) "alice/mathlib4" none
       matches .error _)
-  assertTrue "azure: a put base rebases the container write"
-    (urls (uploadLocationFrom .azure none (some putBase) (some .forks)
-        "Alice/Mathlib4" (some "sha1")) == forksScoped)
+  assertTrue "azure: a put base without a PUT_URL still errors"
+    (uploadLocationFrom .azure none (some putBase) none
+      "alice/mathlib4" (some "sha1") matches .error _)
   -- PUT_URL keeps the opposite empty rule from every read variable: any set
   -- value counts, an empty one included, so a misconfigured endpoint fails
   -- the upload rather than divert it to the backend's location.
   assertTrue "an empty PUT_URL still counts"
     ((uploadLocationFrom .azure (some "") none none MATHLIBREPO none).toOption.map (·.root) ==
       some "")
-  assertTrue "an empty PUT_URL does not select a configured fallback container"
-    ((uploadLocationFrom .azure (some "") (some putBase) (some .forks)
-      "alice/mathlib4" none).toOption.map (·.root) == some "")
   assertTrue "s3: an empty PUT_URL errors despite a valid fallback container"
     (uploadLocationFrom .s3 (some "") (some putBase) (some .forks)
       "alice/mathlib4" none matches .error _)
-  assertTrue "azure: an empty put base means unset"
-    ((uploadLocationFrom .azure none (some "") (some .forks) "alice/mathlib4" none).toOption.map
-      (·.root) == some Container.forks.azureURL)
   assertTrue "s3: an empty put base means unset, so it errors"
     (uploadLocationFrom .s3 none (some "") (some .forks) "alice/mathlib4" none
       matches .error _)
@@ -1476,23 +1619,23 @@ def test_uploadLocationFrom : IO Unit := do
       some "https://s3.example.org/bucket-prefix/mathlib4-forks")
 
 /-- Flat locations have no commit scope. Repo-namespaced locations take the
-supplied SHA, on either backend. -/
+supplied SHA. -/
 def test_uploadLocationScope : IO Unit := do
   IO.println "uploadLocationScope:"
-  for backend in [UploadBackend.azure, .s3] do
-    for scope? in [none, some "abc1"] do
-      for (putURL?, container?) in
-          [(some "https://upload.example/bucket", none),
-           (none, some Container.master), (none, some Container.forks)] do
-        let result := uploadLocationFrom backend putURL? (some "https://upload.example/bucket")
-          container? MATHLIBREPO scope?
-        match result with
-        | .ok location =>
-          assertTrue s!"{repr backend}: endpoint {putURL?}, \
-            container {repr container?}, scope {scope?}"
-            (location.sha? == if putURL?.isSome || container? == some Container.master
-              then none else scope?)
-        | .error error => assertTrue s!"scope test resolves: {error}" false
+  for scope? in [none, some "abc1"] do
+    for (backend, putURL?, container?) in
+        [(UploadBackend.azure, some "https://upload.example/bucket", none),
+         (.s3, some "https://upload.example/bucket", none),
+         (.s3, none, some Container.master), (.s3, none, some Container.forks)] do
+      let result := uploadLocationFrom backend putURL? (some "https://upload.example/bucket")
+        container? MATHLIBREPO scope?
+      match result with
+      | .ok location =>
+        assertTrue s!"{repr backend}: endpoint {putURL?}, \
+          container {repr container?}, scope {scope?}"
+          (location.sha? == if putURL?.isSome || container? == some Container.master
+            then none else scope?)
+      | .error error => assertTrue s!"scope test resolves: {error}" false
 
 /-- The curl arguments an s3 upload signs each request with (`s3CurlArgs`),
 and the `If-None-Match: *` guard the curl tool adds to a non-overwrite put on
@@ -1519,7 +1662,7 @@ def test_s3CurlArgs : IO Unit := do
   assertTrue "overwrite drops If-None-Match" (!s3Static.contains "If-None-Match: *")
 
 /-- The transfer-tool policy for the s3 backend: rclone when available, curl
-otherwise; MATHLIB_CACHE_PUT_FORCE_CURL selects curl regardless. The azure
+otherwise; `MATHLIB_CACHE_PUT_FORCE_CURL` selects curl regardless. The azure
 backend has no policy to test: it always transfers with curl
 (`azurePutStaged`). -/
 def test_s3UploadToolFrom : IO Unit := do
@@ -1774,19 +1917,19 @@ def test_readLocationsFrom : IO Unit := do
   assertTrue "unsafe scopes have no effect without forks"
     (paths (readLocationsFrom "Alice/Mathlib4" [(some .master, "U_m")] none ["abc3", "abc4"]) ==
       [("U_m/mathlib4-master/f/x.ltar", none)])
-  assertTrue "a fork endpoint retains its explicit scope"
+  assertTrue "a fork endpoint is flat and takes no explicit scope"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
       (some "abc1") [] (some "abc2")) ==
-      [("U_e/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
+      [("U_e/f/x.ltar", none)])
   assertTrue "an endpoint does not inherit the forks HEAD fallback"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      none [] (some "abc2")) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      none [] (some "abc2")) == [("U_e/f/x.ltar", none)])
   assertTrue "a canonical endpoint stays flat and has no commit scope"
     (paths (readLocationsFrom MATHLIBREPO [(none, "U_e")] (some "abc1") []) ==
       [("U_e/f/x.ltar", none)])
   assertTrue "unsafe scopes do not expand an endpoint"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/x.ltar", none)])
   assertTrue "an empty chain gives no locations"
     ((readLocationsFrom "Alice/Mathlib4" [] (some "abc1") ["abc3"]).isEmpty)
 
@@ -1859,6 +2002,16 @@ def test_monitorCurl_carries_decomp_state : IO Unit := do
   assertTrue "the batch size survives the round" (s.decomp.lastBatchSize == 7)
   assertTrue "the decompressed counter survives the round" (s.decomp.decompressed == 42)
   assertTrue "the decompFailed counter survives the round" (s.decomp.decompFailed == 1)
+
+/-- A curl run that exits 0 without a report for every transfer counts the missing
+reports as failures. -/
+def test_monitorCurl_counts_unreported_transfers : IO Unit := do
+  IO.println "monitorCurl counts unreported transfers as failed:"
+  let (s, _) ← withSuppressedOutput <|
+    monitorCurl #["--version"] 3 "Uploaded" "speed_upload"
+      (classifyUpload · · true)
+  assertTrue "no transfer reported" (s.done == 0 && s.success == 0)
+  assertTrue "the unreported transfers count as failed" (s.failed == 3)
 
 end DecompPipeline
 
@@ -1937,7 +2090,6 @@ end TransferDiagnostics
 def runAll : IO Unit := do
   test_Container_name
   test_Container_parse
-  test_Container_azureURL
   test_envValueNormalization
   test_getBaseURLFrom
   test_defaultContainersForRepo
@@ -1951,6 +2103,8 @@ def runAll : IO Unit := do
   test_isRemoteURL
   test_UInt64_asLTar
   test_hash_roundtrip
+  test_filterByRootModules_downstream
+  test_leanModulesFromSpec_shadowedRoot
   test_markerURL
   test_markerProbeURL
   test_getRepoScope
@@ -1966,6 +2120,10 @@ def runAll : IO Unit := do
   test_headIsAncestorOfMaster_gitFallback
   test_parseEnvFlag
   test_isKnownOpt
+  test_lakeCacheOpt
+  test_lakeCacheDispatch
+  test_resolveCommit
+  test_mathlibEntry
   test_parseNamedOpt
   test_parseFlagOpt
   test_curlFollowRedirectArgs
@@ -1994,6 +2152,7 @@ def runAll : IO Unit := do
   test_readLocationsFrom
   test_finalizeDecomp
   test_monitorCurl_carries_decomp_state
+  test_monitorCurl_counts_unreported_transfers
   test_splitWriteOut
   test_curlGetWriteOut_real_curl
   test_transferDiagnostics
@@ -2001,10 +2160,13 @@ def runAll : IO Unit := do
 end Cache.Test
 
 open Cache Cache.Test Cache.Requests in
-def main : IO UInt32 := do
-  -- Resolve the legacy switch the way the tool's `main` does, so the read-base
-  -- assertions see the setting the environment names.
-  useLegacy.set (← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false))
+public def main (args : List String) : IO UInt32 := do
+  if let "--test-lake-dispatch" :: args := args then
+    let (options, args) := args.partition (·.startsWith "--")
+    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := ".", srcSearchPath := [] }
+    let selected ← ReaderT.run (Cache.LakeCache.runIfSelected args options) ctx
+    -- Zero means the dispatcher leaves the command to the legacy cache.
+    return if selected then 2 else 0
   runAll
   let n ← failures.get
   if n == 0 then

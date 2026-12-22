@@ -5,7 +5,6 @@ Authors: Robert Y. Lewis, Chris Hughes
 -/
 module
 
-public import Mathlib.RingTheory.Multiplicity
 public import Mathlib.RingTheory.Valuation.Basic
 
 /-!

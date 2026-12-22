@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Analysis.Fourier.PoissonSummation
 
-
 /-!
 # Poisson summation applied to the Gaussian
 
