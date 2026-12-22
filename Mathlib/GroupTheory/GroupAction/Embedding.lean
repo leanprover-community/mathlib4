@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.Group.Opposite
 
-import Mathlib.Algebra.Group.Action.Pi
-
 /-!
 # Group actions on embeddings
 

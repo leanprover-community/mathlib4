@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Star.Basic
 
-import Mathlib.Tactic.FastInstance
-
 /-!
 # `ULift` instances for star operations
 

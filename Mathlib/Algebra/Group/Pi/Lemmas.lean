@@ -6,11 +6,7 @@ Authors: Simon Hudon, Patrick Massot
 module
 
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Data.Set.Piecewise
-
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Algebra.Group.SelfInv
 
 /-!
 # Extra lemmas about products of monoids and groups
