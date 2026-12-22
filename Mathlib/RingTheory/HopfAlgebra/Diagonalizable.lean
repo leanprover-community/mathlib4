@@ -52,17 +52,16 @@ class IsDiagonalizable (R : Type*) (A : Type u) [CommRing R] [Semiring A] [Bialg
   See `IsDiagonalizable.monoidAlgebra` and `IsDiagonalizable.of_bialgEquiv`. -/
   exists_group (R A) : ∃ (G : Type u) (_ : Group G), Nonempty (A ≃ₐc[R] R[G])
 
+@[deprecated (since := "2026-12-22")]
+alias IsDiagonalizable.exists_iso := IsDiagonalizable.exists_group
+
 /-- A "diagonalizable bialgebra" is in fact a Hopf algebra. -/
 @[implicit_reducible]
 noncomputable def ofIsDiagonalizable [IsDiagonalizable R A] : HopfAlgebra R A :=
   letI := (IsDiagonalizable.exists_group R A).choose_spec.choose
   (IsDiagonalizable.exists_group R A).choose_spec.choose_spec.some.hopfAlgebra
 
-instance [Subsingleton R] : IsDiagonalizable R A := by
-  have : Subsingleton A := (algebraMap R A).codomain_trivial
-  have := BialgEquiv.ofBijective (f := Bialgebra.counitBialgHom R A)
-    ⟨Function.injective_of_subsingleton _, Function.surjective_to_subsingleton _⟩
-  exact ⟨_, _, ⟨this.trans (bialgEquivOfSubsingleton PUnit).symm⟩⟩
+instance [Subsingleton R] : IsDiagonalizable R A := ⟨_, _, ⟨.ofSubsingletonRing R A R[PUnit]⟩⟩
 
 lemma IsDiagonalizable.of_bialgEquiv [IsDiagonalizable R A] (e : A ≃ₐc[R] B) :
     IsDiagonalizable R B := by
@@ -108,10 +107,7 @@ group. -/
 lemma IsDiagonalizable.exists_commGroup {A : Type u} [CommSemiring A] [Bialgebra R A]
     [IsDiagonalizable R A] : ∃ (G : Type u) (_ : CommGroup G), Nonempty (A ≃ₐc[R] R[G]) := by
   cases subsingleton_or_nontrivial R
-  · have : Subsingleton A := (algebraMap R A).codomain_trivial
-    exact ⟨PUnit, inferInstance, ⟨(BialgEquiv.ofBijective (Bialgebra.counitBialgHom R A)
-      ⟨Function.injective_of_subsingleton _, Function.surjective_to_subsingleton _⟩).trans
-        (bialgEquivOfSubsingleton PUnit).symm⟩⟩
+  · exact ⟨PUnit, inferInstance, ⟨.ofSubsingletonRing ..⟩⟩
   obtain ⟨G, _, ⟨e⟩⟩ := IsDiagonalizable.exists_group R A
   refine ⟨G, { mul_comm a b := of_injective (R := R) ?_ }, ⟨e⟩⟩
   apply e.symm.injective
