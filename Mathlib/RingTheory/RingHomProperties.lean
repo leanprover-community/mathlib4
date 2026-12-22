@@ -257,6 +257,33 @@ lemma CodescendsAlong.algebraMap_tensorProduct (hPQ : CodescendsAlong P Q)
   let _ : Algebra T (S ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
   hPQ h H
 
+variable {Q} in
+/-- Let `f : R →+* S` and `f' : R' →+* S'` be related by ring isomorphisms `u : R ≃+* R'` and
+`v : S ≃+* S'`. If `P` codescends along `Q` and `u` satisfies `Q`, then `P f'` implies `P f`. -/
+lemma CodescendsAlong.of_ringEquiv (hPQ : CodescendsAlong P Q) {R S R' S' : Type u} [CommRing R]
+    [CommRing S] [CommRing R'] [CommRing S'] {f : R →+* S} {f' : R' →+* S'} (u : R ≃+* R')
+    (v : S ≃+* S') (h : f'.comp u.toRingHom = v.toRingHom.comp f) (hu : Q u.toRingHom)
+    (hf' : P f') : P f := by
+  algebraize [f, u.toRingHom, f', f'.comp u.toRingHom, v.toRingHom]
+  have : IsScalarTower R S S' := .of_algebraMap_eq fun r ↦ RingHom.congr_fun h r
+  have : Algebra.IsPushout R S R' S' := by
+    rw [Algebra.isPushout_iff]
+    refine .of_equiv (AlgebraTensorModule.congr (.refl S S)
+      (AlgEquiv.ofCommutes u.symm fun r ↦ u.symm_apply_apply r).toLinearEquiv ≪≫ₗ
+        AlgebraTensorModule.rid R S S ≪≫ₗ
+          (AlgEquiv.ofCommutes v fun _ ↦ rfl).toLinearEquiv) fun x ↦ ?_
+    simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra] using congr($h (u.symm x)).symm
+  exact hPQ hu hf'
+
+variable {Q} in
+/-- If `Q` holds for all ring isomorphisms and `P` codescends along `Q`, then `P` respects
+isomorphisms. -/
+lemma CodescendsAlong.respectsIso (hPQ : CodescendsAlong P Q)
+    (hQ : ∀ {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S), Q e.toRingHom) :
+    RespectsIso P :=
+  ⟨fun _ e hf ↦ hPQ.of_ringEquiv (.refl _) e.symm (by ext; simp) (hQ _) hf,
+    fun _ e hf ↦ hPQ.of_ringEquiv e (.refl _) rfl (hQ e) hf⟩
+
 lemma CodescendsAlong.includeRight (hPQ : CodescendsAlong P Q) (h : Q (algebraMap R T))
     (H : P ((Algebra.TensorProduct.includeRight.toRingHom : T →+* S ⊗[R] T))) :
     P (algebraMap R S) := by
