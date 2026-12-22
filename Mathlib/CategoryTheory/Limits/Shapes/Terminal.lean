@@ -283,6 +283,7 @@ lemma limIsoEvaluation_inv_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
   ext
   simp [limIsoEvaluation]
 
+-- TODO: generate this lemma from `limIsoEvaluation_inv_π` using `@[to_app]` once #38815 is merged
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
@@ -307,6 +308,7 @@ lemma ι_colimIsoEvaluation_hom [HasColimitsOfShape J C] {X : J} (h : IsTerminal
   ext
   simp [colimIsoEvaluation]
 
+-- TODO: generate this lemma from `ι_colimIsoEvaluation_hom` using `@[to_app]` once #38815 is merged
 @[reassoc (attr := simp)]
 lemma ι_colimIsoEvaluation_hom_app [HasColimitsOfShape J C] {X : J} (h : IsTerminal X)
     (D : J ⥤ C) :
