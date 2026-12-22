@@ -352,11 +352,11 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- On morphisms with affine target, being a closed immersion is precisely having affine source
 and being surjective on global sections. -/
 instance IsClosedImmersion.hasAffineProperty : HasAffineProperty @IsClosedImmersion
-    (fun X _ f ↦ IsAffine X ∧ Function.Surjective (f.appTop)) := by
-  convert! HasAffineProperty.of_isZariskiLocalAtTarget @IsClosedImmersion
+    (affineAnd fun f ↦ Function.Surjective f) := by
+  convert! HasAffineProperty.of_isZariskiLocalAtTarget @IsClosedImmersion using 1
+  ext
   refine ⟨fun ⟨h₁, h₂⟩ ↦ of_surjective_of_isAffine _ h₂, by apply isAffine_surjective_of_isAffine⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma isClosedImmersion_iff_isAffineHom {f : X ⟶ Y} :
     IsClosedImmersion f ↔
       IsAffineHom f ∧ ∀ U : Y.Opens, IsAffineOpen U → Function.Surjective (f.app U) := by
@@ -367,7 +367,6 @@ lemma Scheme.Hom.app_surjective (f : X ⟶ Y) (U : Y.Opens) (hU : IsAffineOpen U
     [IsClosedImmersion f] : Function.Surjective (f.app U) :=
   (isClosedImmersion_iff_isAffineHom.mp ‹_›).2 U hU
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Being a closed immersion is stable under base change. -/
 instance IsClosedImmersion.isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange @IsClosedImmersion := by
@@ -392,7 +391,6 @@ instance (f : X ⟶ Y) (V : Y.Opens) [IsClosedImmersion f] :
     IsClosedImmersion (f ∣_ V) :=
   IsZariskiLocalAtTarget.restrict ‹_› V
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Closed immersions are locally of finite type. -/
 instance (priority := 900) {X Y : Scheme.{u}} (f : X ⟶ Y) [h : IsClosedImmersion f] :
     LocallyOfFiniteType f := by
