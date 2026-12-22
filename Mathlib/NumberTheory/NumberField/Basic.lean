@@ -86,6 +86,7 @@ theorem of_tower [NumberField K] [NumberField L] [Algebra K L] (E : Type*) [Fiel
 
 theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
   letI := CharZero.of_addMonoidHom e.toAddMonoidHom (by simp) e.injective
+  have := LinearEquivClass.rat_of_ringEquivClass (F := K ≃+* L)
   {
     to_charZero := inferInstance
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
@@ -202,7 +203,7 @@ theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 
 /-- The ring isomorphism `(𝓞 K) ≃+* (𝓞 L)` given by restricting
   a ring isomorphism `e : K ≃+* L` to `𝓞 K`. -/
 def mapRingEquiv {K L : Type*} [Field K] [Field L] (e : K ≃+* L) : (𝓞 K) ≃+* (𝓞 L) :=
-  RingEquiv.ofRingHom (mapRingHom e) (mapRingHom e.symm)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom)
     (RingHom.ext fun x => ext (EquivLike.right_inv e x.val))
       (RingHom.ext fun x => ext (EquivLike.left_inv e x.val))
 
@@ -226,11 +227,13 @@ example : Algebra.id (𝓞 K) = inst_ringOfIntegersAlgebra K K := rfl
 
 namespace RingOfIntegers
 
+#adaptation_note
+/-- This definition should be changed to make `f` an `AlgHom` instead of using `AlgHomClass`. -/
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` given by restricting an algebra homomorphism
   `f : K →ₐ[k] L` to `𝓞 K`. -/
 def mapAlgHom {k K L F : Type*} [Field k] [Field K] [Field L] [Algebra k K]
     [Algebra k L] [FunLike F K L] [AlgHomClass F k K L] (f : F) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
-  toRingHom := mapRingHom f
+  toRingHom := mapRingHom (.ofClass f)
   commutes' x := SetCoe.ext (AlgHomClass.commutes
     ((AlgHom.ofClass f).restrictScalars (𝓞 k)) x)
 
