@@ -37,10 +37,9 @@ namespace AlgebraicGeometry
 
 variable (S : Scheme.{u})
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The category of schemes affine over `S`. -/
 @[implicit_reducible]
-def AffineOver : Type _ := MorphismProperty.Over @IsAffineHom ⊤ S
+def AffineOver : Type _ := MorphismProperty.Over affineHom ⊤ S
 deriving Category
 
 namespace AffineOver
@@ -65,19 +64,16 @@ section
 
 variable {S} {T : Scheme.{u}} (f : T ⟶ S)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Base change along `f : T ⟶ S`. -/
 @[simps! obj_left obj_hom map_left, implicit_reducible]
 def pullback : AffineOver S ⥤ AffineOver T :=
   MorphismProperty.Over.pullback _ _ f
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Composition with an affine morphism `f : T ⟶ S`. -/
 @[simps! obj_left obj_hom map_left, implicit_reducible]
 def map [IsAffineHom f] : AffineOver T ⥤ AffineOver S :=
   MorphismProperty.Over.map ⊤ ‹IsAffineHom f›
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Composition with an affine morphism is left adjoint to base change. -/
 def mapPullbackAdjunction [IsAffineHom f] : map f ⊣ pullback f :=
   MorphismProperty.Over.mapPullbackAdj _ _ f _ trivial
@@ -164,8 +160,7 @@ instance : HasLimitsOfShape J (AffineOver S)ᵒᵖ :=
 instance hasColimitsOfShape_of_isAffine : HasColimitsOfShape J (AffineOver S) :=
   Limits.hasColimitsOfShape_of_hasLimitsOfShape_op
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : HasColimitsOfShape J (MorphismProperty.Over @IsAffineHom ⊤ S) :=
+instance : HasColimitsOfShape J (MorphismProperty.Over affineHom ⊤ S) :=
   hasColimitsOfShape_of_isAffine _
 
 variable (T : Scheme.{u}) [IsAffine T] (f : T ⟶ S)
@@ -186,9 +181,8 @@ instance preservesColimitsOfShapePullback [PreservesLimitsOfShape Jᵒᵖ (Under
 instance [Flat f] : PreservesFiniteColimits (pullback f) where
   preservesFiniteColimits _ := inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [Flat f] :
-    PreservesFiniteColimits (MorphismProperty.Over.pullback @IsAffineHom ⊤ f) :=
+    PreservesFiniteColimits (MorphismProperty.Over.pullback affineHom ⊤ f) :=
   inferInstanceAs <| PreservesFiniteColimits (pullback f)
 
 end AffineBase
