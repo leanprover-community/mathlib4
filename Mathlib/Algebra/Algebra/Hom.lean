@@ -147,6 +147,9 @@ def toAddMonoidHom' (f : A →ₐ[R] B) : A →+ B := f.toRingHom
 instance coeOutAddMonoidHom : CoeOut (A →ₐ[R] B) (A →+ B) :=
   ⟨AlgHom.toAddMonoidHom'⟩
 
+instance coeOutRingHom : CoeOut (A →ₐ[R] B) (A →+* B) :=
+  ⟨AlgHom.toRingHom⟩
+
 @[simp]
 theorem coe_mk {f : A →+* B} (h₁ h₂) : ((⟨f, h₁, h₂⟩ : A →ₐ[R] B) : A → B) = f :=
   rfl
