@@ -74,12 +74,8 @@ theorem minpoly_omega :
 /-- `QuadraticAlgebra R a b` is isomorphic to $`R[X]/(X^2-bX-a)` via `ω ↦ X`. -/
 noncomputable def isAdjoinRootMonic :
     IsAdjoinRootMonic (QuadraticAlgebra R a b) (X ^ 2 - C b * X - C a) where
-  map := (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map
-  map_surjective :=
-    (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).map_surjective
-  ker_map := by
-    rw [← minpoly_omega a b]
-    exact (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).ker_map
+  __ := IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top
+  ker_map := minpoly_omega a b ▸ (IsAdjoinRootMonic.mkOfAdjoinEqTop' adjoin_omega_eq_top).ker_map
   monic := by monicity!
 
 @[simp]
