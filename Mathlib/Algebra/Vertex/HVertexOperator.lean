@@ -32,7 +32,7 @@ here allows us to consider composites and scalar-multiply by multivariable Laure
 
 ## References
 
-* [R. Borcherds, _Vertex Algebras, Kac-Moody Algebras, and the Monster_][borcherds1986vertex]
+* {cite "borcherds1986vertex"}[R. Borcherds, _Vertex Algebras, Kac-Moody Algebras, and the Monster_]
 -/
 
 @[expose] public section

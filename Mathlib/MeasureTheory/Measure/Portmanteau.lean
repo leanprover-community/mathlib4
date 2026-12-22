@@ -78,7 +78,7 @@ Some specific considerations on the assumptions in the different implications:
 
 ## References
 
-* [Billingsley, _Convergence of probability measures_][billingsley1999]
+* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
 
 ## Tags
 

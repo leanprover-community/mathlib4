@@ -24,7 +24,7 @@ provides API for the canonical decomposition.
 This file also formulates an extended version of the canonical decomposition that takes zeros on
 poles on the boundary of the ball into account.
 
-See Page 160f of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
+See Page 160f of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
 discussion.
 -/
 
@@ -321,7 +321,7 @@ private lemma canonicalDecomposition_aux₃ {z : ℂ} (hR : 0 < R) :
   simp [← WithTop.coe_mul]
 
 /--
-**Canonical decomposition:** A meromorphic function `f` on a disk is equal, up to modification over
+*Canonical decomposition:* A meromorphic function `f` on a disk is equal, up to modification over
 a discrete set, to a product of canonical factors and a meromorphic function `g` without zeros or
 poles in the interior of the disk.
 -/
@@ -475,7 +475,7 @@ structure ECanonicalDecomp (f g : ℂ → E) (R : ℝ) where
     * factorizedRational (divisor f (sphere 0 R))) • g
 
 /--
-**Extended canonical decomposition:** A meromorphic function on a closed disk is equal, up to
+*Extended canonical decomposition:* A meromorphic function on a closed disk is equal, up to
 modification over a discrete set, to a product of a non-vanishing analytic function, canonical
 factors and meromorphic functions of the form `(x - const) ^ n` where `const` is on the
 circumference of the disk.

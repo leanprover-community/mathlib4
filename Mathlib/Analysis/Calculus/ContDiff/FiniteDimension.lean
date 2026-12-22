@@ -22,7 +22,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞} {f : D → E} {s : Set D}
 
-/-! ### Finite-dimensional results -/
+/-! ## Finite-dimensional results -/
 
 section FiniteDimensional
 

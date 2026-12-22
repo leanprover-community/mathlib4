@@ -199,7 +199,7 @@ end ApproxGluing
 section Sum
 
 /-!
-### Metric on `X ⊕ Y`
+## Metric on `X ⊕ Y`
 
 A particular case of the previous construction is when one uses basepoints in `X` and `Y` and one
 glues only along the basepoints, putting them at distance 1. We give a direct definition of
@@ -509,7 +509,7 @@ end Gluing --section
 section InductiveLimit
 
 /-!
-### Inductive limit of metric spaces
+## Inductive limit of metric spaces
 
 In this section, we define the inductive limit of
 

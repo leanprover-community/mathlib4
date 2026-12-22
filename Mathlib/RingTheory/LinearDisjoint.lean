@@ -23,7 +23,7 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 # Linearly disjoint subalgebras
 
 This file contains basics about linearly disjoint subalgebras.
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 
 ## Main definitions
@@ -68,7 +68,7 @@ See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 ### Equivalent characterization by `IsDomain` or `IsField` of tensor product
 
 The following results are related to the equivalent characterizations in
-<https://mathoverflow.net/questions/8324>.
+{url}`https://mathoverflow.net/questions/8324`.
 
 * `Subalgebra.LinearDisjoint.isDomain_of_injective`,
   `Subalgebra.LinearDisjoint.exists_field_of_isDomain_of_injective`:
@@ -587,8 +587,8 @@ theorem exists_field_of_isDomain_of_injective (A : Type v) [CommRing A] (B : Typ
   ⟨K, inferInstance, inferInstance,
     i.comp Algebra.TensorProduct.includeLeft,
     i.comp Algebra.TensorProduct.includeRight,
-    hi.comp (Algebra.TensorProduct.includeLeft_injective hb),
-    hi.comp (Algebra.TensorProduct.includeRight_injective ha), by
+    hi.comp (Algebra.TensorProduct.includeLeft_injective (S := R) hb),
+    hi.comp (Algebra.TensorProduct.includeRight_injective (R := R) ha), by
       simpa only [AlgHom.range_comp] using (include_range R A B).map i hi⟩
 
 /-- If `A ⊗[R] B` is a field, then `A` and `B` are linearly disjoint. -/
