@@ -82,11 +82,12 @@ public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [Tr
       ⟨i, mem_univ i, mul_pos (hr' i) <| by positivity⟩
   linarith
 
-public lemma posDef_diagonal_mul_of_isSymmetriable [DecidableEq ι] [StarRing R] [TrivialStar R]
-    {u : ι → R} (h : A.IsPosSymmetrizable) (hu : ∀ i, 0 < u i) (hAu : ∀ i, 0 < (A *ᵥ u) i) :
-    ∃ d, (diagonal d * A).PosDef := by
-  obtain ⟨d, hd, h⟩ := isPosSymmetrizable_iff.mp h
-  exact ⟨d, posDef_diagonal_mul_of_mulVec_pos hA hd h hu hAu⟩
+public lemma exists_posDef_diagonal_mul_of_isPosSymmetrizable [DecidableEq ι] [StarRing R]
+    [TrivialStar R] {u : ι → R} (h : A.IsPosSymmetrizable) (hu : ∀ i, 0 < u i)
+    (hAu : ∀ i, 0 < (A *ᵥ u) i) :
+    ∃ d, (∀ i, 0 < d i) ∧ (diagonal d * A).PosDef := by
+  obtain ⟨d, hd, hsymm⟩ := isPosSymmetrizable_iff.mp h
+  exact ⟨d, hd, posDef_diagonal_mul_of_mulVec_pos hA hd hsymm hu hAu⟩
 
 end
 
