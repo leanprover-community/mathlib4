@@ -50,7 +50,7 @@ alias analyticAt_comp_iff_of_deriv_ne_zero := analyticAt_comp_iff_left_of_deriv_
 omit [CompleteSpace 𝕜] [CharZero 𝕜] in
 lemma analyticAt_comp_iff_right_of_hasFDerivAt {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace F] [CompleteSpace G]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace F]
     {f : E → F} {g : F → G} {g' : F ≃L[𝕜] G} {x : E} (hg : AnalyticAt 𝕜 g (f x))
     (hg' : HasFDerivAt g (g' : F →L[𝕜] G) (f x)) (hf : ContinuousAt f x) :
     AnalyticAt 𝕜 (g ∘ f) x ↔ AnalyticAt 𝕜 f x := by
