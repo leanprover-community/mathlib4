@@ -110,10 +110,12 @@ instance algHomClass : AlgHomClass (A →ₐ[R] B) R A B where
   map_one f := f.map_one'
   commutes f := f.commutes'
 
-@[simp] lemma _root_.AlgHomClass.linearMapOfClass_ofClass {R A B F : Type*} [CommSemiring R]
+@[deprecated "" (since := "2026-12-22")]
+lemma _root_.AlgHomClass.linearMapOfClass_ofClass {R A B F : Type*} [CommSemiring R]
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [FunLike F A B] [AlgHomClass F R A B]
-    (f : F) : (AlgHom.ofClass f : A →ₗ[R] B) = f := rfl
+    (f : F) : LinearMap.ofClass (AlgHom.ofClass f) = .ofClass f := rfl
 
+set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-09-08")] alias
 _root_.AlgHomClass.toLinearMap_toAlgHom := AlgHomClass.linearMapOfClass_ofClass
 
@@ -306,8 +308,10 @@ def toLinearMap : A →ₗ[R] B where
   map_add' := map_add _
   map_smul' := map_smul _
 
-theorem toLinearMap_eq_coe (f : A →ₐ[R] B) : f.toLinearMap = f :=
+theorem toLinearMap_eq_ofClass (f : A →ₐ[R] B) : f.toLinearMap = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-12-22")] alias toLinearMap_eq_coe := toLinearMap_eq_ofClass
 
 @[simp]
 theorem toLinearMap_apply (p : A) : φ.toLinearMap p = φ p :=

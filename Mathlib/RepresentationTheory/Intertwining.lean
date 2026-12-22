@@ -86,6 +86,10 @@ lemma toLinearMap_mk (f : V →ₗ[A] W) (h) :
 lemma isIntertwining (f : IntertwiningMap ρ σ) (g : G) (v : V) :
     f (ρ g v) = σ g (f v) := congr($(f.isIntertwining' g) v)
 
+attribute [coe] toLinearMap
+
+-- instance : CoeOut (IntertwiningMap ρ σ) (V →ₗ[A] W) := ⟨toLinearMap⟩
+
 lemma toLinearMap_apply (f : IntertwiningMap ρ σ) (v : V) : f.toLinearMap v = f v := rfl
 
 @[simp] lemma coe_toLinearMap (f : IntertwiningMap ρ σ) : (f.toLinearMap : _ → _) = f := rfl

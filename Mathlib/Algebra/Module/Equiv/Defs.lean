@@ -119,7 +119,7 @@ variable {F}
 /-- Reinterpret an element of a type of semilinear equivalences as a semilinear equivalence. -/
 protected def _root_.LinearEquiv.ofClass [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
     [EquivLike F M M₂] [SemilinearEquivClass F σ M M₂] (f : F) : M ≃ₛₗ[σ] M₂ :=
-  { (f : M ≃+ M₂), (f : M →ₛₗ[σ] M₂) with }
+  { (f : M ≃+ M₂), LinearMap.ofClass f with }
 
 @[deprecated (since := "2026-11-22")] alias semilinearEquiv := LinearEquiv.ofClass
 

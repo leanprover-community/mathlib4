@@ -51,9 +51,9 @@ class CoalgHomClass (F : Type*) (R A B : outParam Type*)
     [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid B] [Module R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B] [FunLike F A B] : Prop
     extends SemilinearMapClass F (RingHom.id R) A B where
-  counit_comp : ∀ f : F, counit ∘ₗ (f : A →ₗ[R] B) = counit
-  map_comp_comul : ∀ f : F, TensorProduct.map (f : A →ₗ[R] B)
-    (f : A →ₗ[R] B) ∘ₗ comul = comul ∘ₗ (f : A →ₗ[R] B)
+  counit_comp : ∀ f : F, counit ∘ₗ (.ofClass f) = counit
+  map_comp_comul : ∀ f : F, TensorProduct.map (.ofClass f)
+    (.ofClass f) ∘ₗ comul = comul ∘ₗ (.ofClass f)
 
 attribute [simp] CoalgHomClass.counit_comp CoalgHomClass.map_comp_comul
 
@@ -67,7 +67,7 @@ variable {R A B F : Type*} [CommSemiring R]
 /-- Turn an element of a type `F` satisfying `CoalgHomClass F R A B` into an actual
 `CoalgHom`. -/
 protected def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
-  { (f : A →ₗ[R] B) with
+  { LinearMap.ofClass f with
     toFun := f
     counit_comp := CoalgHomClass.counit_comp f
     map_comp_comul := CoalgHomClass.map_comp_comul f }
@@ -77,11 +77,6 @@ protected def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
 @[simp]
 theorem counit_comp_apply (f : F) (x : A) : counit (f x) = counit (R := R) x :=
   congr($(counit_comp f) _)
-
-@[simp]
-theorem map_comp_comul_apply (f : F) (x : A) :
-    TensorProduct.map f f (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
-  congr($(map_comp_comul f) _)
 
 end CoalgHomClass
 
@@ -109,6 +104,17 @@ instance coalgHomClass : CoalgHomClass (A →ₗc[R] B) R A B where
   counit_comp := fun f => f.counit_comp
   map_comp_comul := fun f => f.map_comp_comul
 
+@[simp]
+theorem map_comp_comul_apply (f : A →ₗc[R] B) (x : A) :
+    TensorProduct.map f.toLinearMap f.toLinearMap (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
+  congr($(map_comp_comul f) _)
+
+@[deprecated map_comp_comul_apply +typeChanged (since := "2026-12-22")]
+theorem _root_.CoalgHomClass.map_comp_comul_apply {F} [FunLike F A B] [CoalgHomClass F R A B]
+    (f : F) (x : A) :
+    TensorProduct.map (.ofClass f) (.ofClass f) (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
+  congr($(CoalgHomClass.map_comp_comul f) _)
+
 /-- See {library_note}`custom simps projection` -/
 def Simps.apply {R α β : Type*} [CommSemiring R]
     [AddCommMonoid α] [Module R α] [AddCommMonoid β]
@@ -134,17 +140,26 @@ theorem mk_coe {f : A → B} (h₁ h₂ h₃ h₄) : ⇑(⟨⟨⟨f, h₁⟩, h�
 
 @[deprecated (since := "2026-11-19")] alias coe_mks := mk_coe
 
+attribute [coe] toLinearMap
+
+-- instance : CoeOut (A →ₗc[R] B) (A →ₗ[R] B) := ⟨toLinearMap⟩
+
 @[simp, norm_cast]
-theorem coe_linearMap_mk {f : A →ₗ[R] B} (h h₁) : ((⟨f, h, h₁⟩ : A →ₗc[R] B) : A →ₗ[R] B) = f :=
+theorem toLinearMap_mk {f : A →ₗ[R] B} (h h₁) : (⟨f, h, h₁⟩ : A →ₗc[R] B).toLinearMap = f :=
   rfl
 
-@[simp]
-theorem toLinearMap_eq_ofClass (f : A →ₗc[R] B) : f.toLinearMap = f :=
+@[deprecated toLinearMap_mk +typeChanged (since := "2026-12-22")]
+theorem coe_linearMap_mk {f : A →ₗ[R] B} (h h₁) :
+    LinearMap.ofClass (⟨f, h, h₁⟩ : A →ₗc[R] B) = f :=
+  rfl
+
+theorem toLinearMap_eq_ofClass (f : A →ₗc[R] B) : f.toLinearMap = .ofClass f :=
   rfl
 
 @[deprecated (since := "2026-09-09")] alias toLinearMap_eq_coe := toLinearMap_eq_ofClass
 
-theorem coe_linearMapOfClass (f : A →ₗc[R] B) : ⇑(f : A →ₗ[R] B) = f :=
+@[deprecated LinearMap.coe_ofClass +typeChanged (since := "2026-12-22")]
+theorem coe_linearMapOfClass (f : A →ₗc[R] B) : ⇑(LinearMap.ofClass f) = f :=
   rfl
 
 @[simp]
@@ -164,9 +179,14 @@ theorem coe_inj {φ₁ φ₂ : A →ₗc[R] B} : (φ₁ : A → B) = φ₂ ↔ �
 @[deprecated (since := "2026-09-09")] alias coe_fn_injective := coe_injective
 @[deprecated (since := "2026-09-09")] alias coe_fn_inj := coe_inj
 
-theorem linearMapOfClass_injective : Function.Injective ((↑) : (A →ₗc[R] B) → A →ₗ[R] B) :=
+theorem toLinearMap_injective : Function.Injective (toLinearMap : (A →ₗc[R] B) → A →ₗ[R] B) :=
   fun φ₁ φ₂ H => coe_injective <|
-    show ((φ₁ : A →ₗ[R] B) : A → B) = ((φ₂ : A →ₗ[R] B) : A → B) from congr_arg _ H
+    show (φ₁.toLinearMap : A → B) = (φ₂.toLinearMap : A → B) from congr_arg _ H
+
+theorem linearMapOfClass_injective :
+    Function.Injective (LinearMap.ofClass : (A →ₗc[R] B) → A →ₗ[R] B) :=
+  fun φ₁ φ₂ H => coe_injective <|
+    show (LinearMap.ofClass φ₁ : A → B) = (LinearMap.ofClass φ₂ : A → B) from congr_arg _ H
 
 @[deprecated (since := "2026-09-09")] alias coe_linearMap_injective := linearMapOfClass_injective
 
@@ -193,10 +213,9 @@ theorem ext_of_ring {f g : R →ₗc[R] A} (h : f 1 = g 1) : f = g :=
 /-- Copy of a `CoalgHom` with a new `toFun` equal to the old one. Useful to fix definitional
 equalities. -/
 protected def copy (f : A →ₗc[R] B) (f' : A → B) (h : f' = ⇑f) : A →ₗc[R] B :=
-  { toLinearMap := (f : A →ₗ[R] B).copy f' h
+  { toLinearMap := f.toLinearMap.copy f' h
     counit_comp := by ext; simp_all
-    map_comp_comul := by simp only [(f : A →ₗ[R] B).copy_eq f' h,
-      CoalgHomClass.map_comp_comul] }
+    map_comp_comul := by simp only [f.toLinearMap.copy_eq f' h, map_comp_comul] }
 
 @[simp]
 theorem coe_copy (f : A →ₗc[R] B) (f' : A → B) (h : f' = ⇑f) : ⇑(f.copy f' h) = f' :=
@@ -220,11 +239,14 @@ theorem coe_id : ⇑(CoalgHom.id R A) = id :=
   rfl
 
 @[simp]
-theorem id_toLinearMap : (CoalgHom.id R A : A →ₗ[R] A) = LinearMap.id := rfl
+theorem toLinearMa_id : (CoalgHom.id R A).toLinearMap = LinearMap.id := rfl
+
+@[deprecated toLinearMa_id +typeChanged (since := "2026-12-22")]
+theorem id_toLinearMap : LinearMap.ofClass (CoalgHom.id R A) = LinearMap.id := rfl
 
 /-- Composition of coalgebra homomorphisms. -/
 @[simps!] def comp (φ₁ : B →ₗc[R] C) (φ₂ : A →ₗc[R] B) : A →ₗc[R] C :=
-  { (φ₁ : B →ₗ[R] C) ∘ₗ (φ₂ : A →ₗ[R] B) with
+  { φ₁.toLinearMap ∘ₗ φ₂.toLinearMap with
     counit_comp := by ext; simp
     map_comp_comul := by ext; simp [map_comp] }
 
@@ -232,8 +254,12 @@ theorem id_toLinearMap : (CoalgHom.id R A : A →ₗ[R] A) = LinearMap.id := rfl
 theorem coe_comp (φ₁ : B →ₗc[R] C) (φ₂ : A →ₗc[R] B) : ⇑(φ₁.comp φ₂) = φ₁ ∘ φ₂ := rfl
 
 @[simp]
+theorem toLinearMap_comp (φ₁ : B →ₗc[R] C) (φ₂ : A →ₗc[R] B) :
+    (φ₁.comp φ₂).toLinearMap = φ₁.toLinearMap ∘ₗ φ₂.toLinearMap := rfl
+
+@[deprecated toLinearMap_comp +typeChanged (since := "2026-12-22")]
 theorem comp_toLinearMap (φ₁ : B →ₗc[R] C) (φ₂ : A →ₗc[R] B) :
-    φ₁.comp φ₂ = (φ₁ : B →ₗ[R] C) ∘ₗ (φ₂ : A →ₗ[R] B) := rfl
+    LinearMap.ofClass (φ₁.comp φ₂) = (LinearMap.ofClass φ₁) ∘ₗ (.ofClass φ₂) := rfl
 
 variable (φ : A →ₗc[R] B)
 
@@ -294,8 +320,12 @@ theorem counitCoalgHom_apply (x : A) :
     counitCoalgHom R A x = counit x := rfl
 
 @[simp]
+theorem toLinearMap_counitCoalgHom :
+    (counitCoalgHom R A).toLinearMap = counit (R := R) (A := A) := rfl
+
+@[deprecated toLinearMap_counitCoalgHom +typeChanged (since := "2026-12-22")]
 theorem counitCoalgHom_toLinearMap :
-    counitCoalgHom R A = counit (R := R) (A := A) := rfl
+    LinearMap.ofClass (counitCoalgHom R A) = counit (R := R) (A := A) := rfl
 
 variable {R}
 
