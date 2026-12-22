@@ -215,7 +215,8 @@ instance instMonObjSpecAsOverSpec [Bialgebra R A] : MonObj ((Spec A).asOver (Spe
 set_option backward.isDefEq.respectTransparency false in
 lemma one_spec_asOver_spec [Bialgebra R A] :
     η[(Spec A).asOver (Spec R)] = LaxMonoidal.ε (algSpec R) ≫
-      Over.homMk (V := (Spec A).asOver (Spec R)) (Spec.map ⇓((Bialgebra.counitAlgHom R A).toRingHom))
+      Over.homMk (V := (Spec A).asOver (Spec R))
+        (Spec.map ⇓((Bialgebra.counitAlgHom R A).toRingHom))
         (by simp [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
           CommRingCat.of_carrier]) := rfl
 
