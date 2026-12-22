@@ -200,7 +200,7 @@ variable {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field K] [Algebra F K]
 
 private
 lemma generator_of_charP [IsGalois F K] (hrank : Module.finrank F K = p)
-    (g : Gal(K/F)) (h_gen : Subgroup.zpowers g = ⊤) : ∃ z : K, g z = z - 1 := by
+    {g : Gal(K/F)} (h_gen : Subgroup.zpowers g = ⊤) : ∃ z : K, g z = z - 1 := by
   open Finset in
   let := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
   have := (Algebra.charP_iff F K p).mp ((expChar_prime_iff F hp.out).mp ‹ExpChar F p›)
@@ -242,9 +242,9 @@ theorem isCyclic_charP_tfae :
     eq_of_irreducible_of_monic hirr h (ha a).monic
   tfae_have 1 → 3 := fun ⟨hrank, hgal⟩ ↦ by
     have := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
-    have h_ord := hrank ▸ hgal.card_aut_eq_finrank F K
-    obtain ⟨g, h_gen⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (isCyclic_of_prime_card h_ord)
-    obtain ⟨z, hgz⟩ := generator_of_charP hrank g h_gen
+    obtain ⟨g, h_gen⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (isCyclic_of_prime_card
+      (hrank ▸ hgal.card_aut_eq_finrank F K))
+    obtain ⟨z, hgz⟩ := generator_of_charP hrank h_gen
     have hz := (hgal.mem_bot_iff_fixed z).mp.mt (by grind)
     refine ⟨z, ⟨hz, (hgal.mem_bot_iff_fixed _).mpr (fun γ ↦ ?_),
         (primitive_element_iff_minpoly_natDegree_eq F z).mpr (Eq.symm ?_)⟩⟩
