@@ -294,8 +294,8 @@ protected theorem IsOpen.Ici (a : X) : IsOpen (Ici a) :=
 protected theorem IsClosed.Iio (a : X) : IsClosed (Iio a) :=
   isClosed_iff_isLowerSet.mpr <| .Iio a
 
-protected theorem IsClosed.Iic (a : X) : IsClosed (Iic a) :=
-  isClosed_iff_isLowerSet.mpr <| .Iic a
+instance : ClosedIicTopology X where
+  isClosed_Iic a := isClosed_iff_isLowerSet.mpr <| .Iic a
 
 end Preorder
 
@@ -405,8 +405,8 @@ protected theorem IsOpen.Iic (a : X) : IsOpen (Iic a) :=
 protected theorem IsClosed.Ioi (a : X) : IsClosed (Ioi a) :=
   isClosed_iff_isUpperSet.mpr <| .Ioi a
 
-protected theorem IsClosed.Ici (a : X) : IsClosed (Ici a) :=
-  isClosed_iff_isUpperSet.mpr <| .Ici a
+instance : ClosedIciTopology X where
+  isClosed_Ici a := isClosed_iff_isUpperSet.mpr <| .Ici a
 
 end Preorder
 

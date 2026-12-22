@@ -238,12 +238,6 @@ protected theorem IsOpen.Ioc {X : Type*} [LinearOrder X] [TopologicalSpace X]
     [IsScottHausdorff X univ] (a b : X) : IsOpen (Ioc a b) :=
   isOpen_iff_dirSupInacc.mpr <| .Ioc a b
 
-protected theorem IsClosed.Iic (a : X) : IsClosed (Iic a) :=
-  isClosed_iff_dirSupClosed.mpr <| .Iic a
-
-protected theorem IsClosed.Ici (a : X) : IsClosed (Ici a) :=
-  isClosed_iff_dirSupClosed.mpr <| .Ici a
-
 protected theorem IsClosed.Ioi (a : X) : IsClosed (Ioi a) :=
   isClosed_iff_dirSupClosed.mpr <| .Ioi a
 
@@ -254,13 +248,13 @@ protected theorem IsClosed.Icc (a b : X) : IsClosed (Icc a b) :=
   isClosed_iff_dirSupClosed.mpr <| .Icc a b
 
 instance : ClosedIicTopology X where
-  isClosed_Iic := IsClosed.Iic
+  isClosed_Iic a := isClosed_iff_dirSupClosed.mpr <| .Iic a
 
 instance : ClosedIciTopology X where
-  isClosed_Ici := IsClosed.Ici
+  isClosed_Ici a := isClosed_iff_dirSupClosed.mpr <| .Ici a
 
 protected theorem IsClopen.Iic (a : X) : IsClopen (Iic a) :=
-  ⟨IsClosed.Iic a, IsOpen.Iic a⟩
+  ⟨isClosed_Iic, IsOpen.Iic a⟩
 
 protected theorem IsClopen.Ioi {X : Type*} [LinearOrder X] [TopologicalSpace X]
     [IsScottHausdorff X univ] (a : X) : IsClopen (Ioi a) :=
