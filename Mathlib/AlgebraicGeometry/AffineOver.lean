@@ -6,6 +6,7 @@ Authors: Christian Merten
 module
 
 public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.AlgebraicGeometry.ColimitsOver
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
@@ -23,6 +24,8 @@ affine, this category is equivalent to the opposite of the category of `Γ(S, �
   `Γ(S, ⊤)`-algebras. It is an equivalence if `S` is affine.
 - `AlgebraicGeometry.AffineOver.pullbackΓIso`: For affine schemes, base change corresponds to
   the pushout of algebras.
+- `AlgebraicGeometry.AffineOver.hasFiniteColimits`: `AffineOver S` has finite colimits for any
+  scheme `S`. They commute with base change along open immersions from affine schemes.
 -/
 
 @[expose] public section
@@ -192,6 +195,57 @@ instance [Flat f] :
   inferInstanceAs <| PreservesFiniteColimits (pullback f)
 
 end AffineBase
+
+section Colimits
+
+variable {S}
+
+instance (i) : IsAffine (S.directedAffineCover.X i) := i.property
+
+section
+
+variable {J : Type t} [UnivLE.{t, u}] [SmallCategory J] [FinCategory J] (D : J ⥤ AffineOver S)
+
+set_option backward.isDefEq.respectTransparency.types false in
+/-- Finite colimits in `AffineOver S` are glued from the colimits over the affine opens of `S`. -/
+def colimitGluingData : S.directedAffineCover.ColimitGluingData D where
+  cocone _ := colimit.cocone _
+  isColimit _ := colimit.isColimit _
+  prop_trans := by infer_instance
+
+instance {U V : S.affineOpens} (hUV : U.val ≤ V.val) :
+    PreservesColimitsOfShape J (pullback (S.homOfLE hUV)) :=
+  inferInstance
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance : HasColimit D where
+  exists_colimit := ⟨(colimitGluingData D).gluedCocone, (colimitGluingData D).isColimitGluedCocone⟩
+
+end
+
+instance hasFiniteColimits : HasFiniteColimits (AffineOver S) where
+  out _ _ _ := { }
+
+set_option backward.isDefEq.respectTransparency.types false in
+lemma preservesFiniteColimits_pullback_ι (V : S.Opens) (hV : IsAffineOpen V) :
+    PreservesFiniteColimits (pullback V.ι) where
+  preservesFiniteColimits _ _ _ := ⟨fun {D} ↦
+    preservesColimit_of_preserves_colimit_cocone (colimitGluingData D).isColimitGluedCocone <|
+      ((colimitGluingData D).isColimit ⟨V, hV⟩).ofIsoColimit
+        ((colimitGluingData D).mapCoconePullbackIso ⟨V, hV⟩).symm⟩
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance {U : Scheme.{u}} (f : U ⟶ S) [IsOpenImmersion f] [IsAffine U] :
+    PreservesFiniteColimits (pullback f) := by
+  have := preservesFiniteColimits_pullback_ι f.opensRange (isAffineOpen_opensRange f)
+  let iso : pullback f ≅ pullback f.opensRange.ι ⋙ pullback f.isoOpensRange.hom :=
+    MorphismProperty.Over.pullbackComp (P := @IsAffineHom) (Q := ⊤) f.isoOpensRange.hom
+      f.opensRange.ι f (by simp)
+  have : (pullback f.isoOpensRange.hom).IsEquivalence :=
+    inferInstanceAs (MorphismProperty.Over.pullback @IsAffineHom ⊤ _).IsEquivalence
+  exact ⟨fun J _ _ ↦ preservesColimitsOfShape_of_natIso iso.symm⟩
+
+end Colimits
 
 end AffineOver
 

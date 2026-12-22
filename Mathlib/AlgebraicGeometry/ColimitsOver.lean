@@ -276,6 +276,17 @@ def isColimitGluedCocone : IsColimit d.gluedCocone := by
     rw [Scheme.OpenCover.map_glueMorphismsOverOfLocallyDirected_left]
     simp [𝒱, ← this]
 
+/-- The base change of the glued cocone to `𝒰.X i` is the given cocone. -/
+noncomputable def mapCoconePullbackIso (i : 𝒰.I₀) :
+    (Over.pullback P ⊤ (𝒰.f i)).mapCocone d.gluedCocone ≅ d.cocone i := by
+  refine Cocone.ext (d.pullbackGluedIso i) fun j ↦ (Iso.eq_comp_inv _).mp ?_
+  ext : 1
+  apply pullback.hom_ext
+  · exact ((pullback.lift_fst ..).trans (d.fst_gluedCocone_ι j i)).trans
+      (congr(_ ≫ $(d.pullbackGluedIso_inv_fst i)).symm.trans (Category.assoc ..).symm)
+  · exact ((pullback.lift_snd ..).trans (MorphismProperty.Over.w ((d.cocone i).ι.app j)).symm).trans
+      (congr(_ ≫ $(d.pullbackGluedIso_inv_snd i)).symm.trans (Category.assoc ..).symm)
+
 end ColimitGluingData
 
 lemma hasColimit_of_locallyDirected
