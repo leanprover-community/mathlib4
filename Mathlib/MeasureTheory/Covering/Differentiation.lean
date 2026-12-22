@@ -715,6 +715,10 @@ theorem aemeasurable_limRatio (_hρ : ρ ≪ μ) : AEMeasurable (v.liminfRatio �
 noncomputable def limRatioMeas (_v : VitaliFamily μ) (_hρ : ρ ≪ μ) : X → ℝ≥0∞ :=
   ρ.rnDeriv μ
 
+variable (hρ : ρ ≪ μ)
+include hρ
+
+set_option linter.unusedSectionVars false in
 /-- If `ρ` is absolutely continuous with respect to `μ`, then for almost every `x`,
 the ratio `ρ a / μ a` converges as `a` shrinks to `x` along a Vitali family for `μ`. -/
 @[deprecated ae_tendsto_rnDeriv +typeChanged (since := "2026-12-21")]
@@ -722,15 +726,11 @@ theorem ae_tendsto_div :
     ∀ᵐ x ∂μ, ∃ c, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 c) := by
   filter_upwards [v.ae_tendsto_rnDeriv ρ] with x hx using ⟨_, hx⟩
 
-variable (hρ : ρ ≪ μ)
-include hρ
-
+set_option linter.unusedSectionVars false in
 @[deprecated ae_tendsto_rnDeriv +typeChanged (since := "2026-12-21")]
 theorem ae_tendsto_rnDeriv_of_absolutelyContinuous :
-    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (ρ.rnDeriv μ x)) := by
-  filter_upwards [v.rnDeriv_ae_le_liminfRatio hρ, v.ae_limsup_le_rnDeriv hρ] with x h₁ h₂
-  exact tendsto_of_le_liminf_of_limsup_le h₁ h₂
-
+    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (ρ.rnDeriv μ x)) :=
+  v.ae_tendsto_rnDeriv ρ
 
 omit [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure ρ]
   [IsLocallyFiniteMeasure μ] in
