@@ -128,3 +128,11 @@ theorem RingHom.finite_ofLocalizationSpan : RingHom.OfLocalizationSpan @RingHom.
   simp_rw [Submonoid.map_powers] at hn₂
   use n₂ + n₁
   exact le_iSup (fun x : s => Submodule.span R (sf x : Set S)) r hn₂
+
+open TensorProduct in
+lemma Module.Finite.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      Module.Finite (Localization.Away r) (Localization.Away r ⊗[R] S)) :
+    Module.Finite R S := by
+  simp_rw [← RingHom.finite_algebraMap] at H ⊢
+  exact RingHom.finite_ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.finite_respectsIso H
