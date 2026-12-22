@@ -419,24 +419,18 @@ lemma ltSubmodule_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
     ltSubmodule v (Units.mk0 _ hxv) ≤ S :=
   (leSubmodule_v_le_of_mem v hx).trans' (ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe _ _ _)
 
--- the ideals do not use the submodules due to `Submodule.comap _ (Algebra.linearMap _ _)`
--- requiring commutativity
+lemma comap_integer_smul_le (o x : 𝓞) :
+    v.comap v.integer.subtype (o • x) ≤ v.comap v.integer.subtype x := by
+  simpa [comap_apply] using mul_le_of_le_one_of_le o.prop le_rfl
 
 /-- The ideal of elements of the valuation subring whose valuation is less than or equal to a
 certain value. -/
-def leIdeal (γ : Γ₀) : Ideal 𝓞 where
-  __ := AddSubgroup.addSubgroupOf (leAddSubgroup v γ) v.integer.toAddSubgroup
-  smul_mem' r x h :=
-    -- need to specify the subgroup, it is not inferred otherwise
-    (AddSubgroup.mem_addSubgroupOf (K := v.integer.toAddSubgroup)).mpr <| by
-      simpa using mul_le_of_le_one_of_le r.prop h
+abbrev leIdeal (γ : Γ₀) : Ideal 𝓞 :=
+  leSubmoduleOfSMulLe (v.comap v.integer.subtype) (comap_integer_smul_le v) γ
 
 /-- The ideal of elements of the valuation subring whose valuation is less than a certain unit. -/
-def ltIdeal (γ : Γ₀ˣ) : Ideal 𝓞 where
-  __ := AddSubgroup.addSubgroupOf (ltAddSubgroup v γ) v.integer.toAddSubgroup
-  smul_mem' r x h := by
-    change v ((r : R) * x) < γ -- not sure why simp can't get us to here
-    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.prop h
+abbrev ltIdeal (γ : Γ₀ˣ) : Ideal 𝓞 :=
+  ltSubmoduleOfSMulLe (v.comap v.integer.subtype) (comap_integer_smul_le v) γ
 
 -- Can't use `leAddSubgroup` because `addSubgroupOf` is a dependent function
 lemma leIdeal_mono : Monotone (leIdeal v) :=
@@ -450,13 +444,11 @@ lemma ltIdeal_le_leIdeal (γ : Γ₀ˣ) :
   fun _ h ↦ h.le
 
 variable {v} in
-@[simp]
 lemma mem_leIdeal_iff {γ : Γ₀} {x : 𝓞} :
     x ∈ leIdeal v γ ↔ v (x : R) ≤ γ :=
   Iff.rfl
 
 variable {v} in
-@[simp]
 lemma mem_ltIdeal_iff {γ : Γ₀ˣ} {x : 𝓞} :
     x ∈ ltIdeal v γ ↔ v (x : R) < γ :=
   Iff.rfl
@@ -474,8 +466,7 @@ lemma leIdeal_map_algebraMap_eq_leSubmodule_min {K : Type*} [Field K] (v : Valua
     (γ : Γ₀) :
     Submodule.map (Algebra.linearMap _ _) (leIdeal v γ) = leSubmodule v (min 1 γ) := by
   ext x
-  simp only [Submodule.mem_map, mem_leIdeal_iff, Algebra.linearMap_apply,
-    mem_leSubmoduleOfSMulLe_iff]
+  simp only [Submodule.mem_map, Algebra.linearMap_apply, mem_leSubmoduleOfSMulLe_iff]
   constructor
   · rintro ⟨y, hy, rfl⟩
     rcases min_cases 1 γ with ⟨h, _⟩ | ⟨h, _⟩
