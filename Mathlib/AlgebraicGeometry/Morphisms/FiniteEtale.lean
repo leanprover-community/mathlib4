@@ -131,22 +131,9 @@ lemma mono_iff {Y Z : X.FiniteEtale} (f : Y ⟶ Z) :
     fun h ↦ (forget X ⋙ Over.forget X).mono_of_mono_map h⟩
 
 /-- The base change functor along `f : X ⟶ Y` for finite étale schemes. -/
-@[implicit_reducible]
+@[simps! obj_left obj_hom map_left, implicit_reducible]
 noncomputable def pullback {Y : Scheme.{u}} (f : X ⟶ Y) : Y.FiniteEtale ⥤ X.FiniteEtale :=
   MorphismProperty.Over.pullback finiteEtale ⊤ f
-
-@[simp]
-lemma pullback_obj_left {Y : Scheme.{u}} (f : X ⟶ Y) (Z : Y.FiniteEtale) :
-    ((pullback f).obj Z).left = Limits.pullback Z.hom f := rfl
-
-@[simp]
-lemma pullback_obj_hom {Y : Scheme.{u}} (f : X ⟶ Y) (Z : Y.FiniteEtale) :
-    ((pullback f).obj Z).hom = pullback.snd Z.hom f := rfl
-
-@[simp]
-lemma pullback_map_left {Y : Scheme.{u}} (f : X ⟶ Y) {Z W : Y.FiniteEtale} (g : Z ⟶ W) :
-    ((pullback f).map g).left = pullback.lift (pullback.fst Z.hom f ≫ g.left)
-      (pullback.snd Z.hom f) (by simp [pullback.condition]) := rfl
 
 end FiniteEtale
 
