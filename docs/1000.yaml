@@ -3216,7 +3216,9 @@ Q5454965:
 
 Q5455495:
   title: Fitting's theorem
-  decl: Subgroup.isNilpotent_sup_of_normal
+  decls:
+    - Subgroup.isNilpotent_sup_of_normal
+    - Subgroup.nilpotencyClass_sup_le
   authors: Kim Morrison
   date: 2026
 
