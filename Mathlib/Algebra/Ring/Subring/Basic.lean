@@ -225,7 +225,8 @@ variable (g : S →+* T) (f : R →+* S)
 
 /-! ## range -/
 
-/-- The range of a ring homomorphism, as a subring of the target. See Note [range copy pattern]. -/
+/-- The range of a ring homomorphism, as a subring of the target.
+See {library_note}`range copy pattern`. -/
 def range (f : R →+* S) : Subring S :=
   ((⊤ : Subring R).map f).copy (Set.range f) Set.image_univ.symm
 
@@ -243,6 +244,10 @@ theorem mem_range' {f : R →+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range �
 theorem range_eq_map (f : R →+* S) : f.range = Subring.map f ⊤ := by
   ext
   simp
+
+@[simp]
+theorem range_id : (RingHom.id R).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem mem_range_self (f : R →+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩

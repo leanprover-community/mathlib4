@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connectivity of simple graphs
 
@@ -122,6 +119,15 @@ theorem reachable_fromEdgeSet_eq_reflTransGen_toRel {s : Set (Sym2 V)} :
 theorem reachable_fromEdgeSet_fromRel_eq_reflTransGen {r : V → V → Prop} (sym : Std.Symm r) :
     (fromEdgeSet <| Sym2.fromRel sym).Reachable = Relation.ReflTransGen r :=
   reachable_fromEdgeSet_eq_reflTransGen_toRel
+
+theorem reachable_fromRel_eq_reflTransGen {r : V → V → Prop} [Std.Symm r] :
+    (fromRel r).Reachable = Relation.ReflTransGen r := by
+  rw [reachable_eq_reflTransGen, ← Relation.reflTransGen_reflGen,
+    ← Relation.reflTransGen_reflGen (r := r)]
+  congr 1
+  ext a b
+  simp only [Relation.reflGen_iff, fromRel_adj, Std.Symm.iff (r := r) b a]
+  tauto
 
 protected theorem Reachable.map {u v : V} {G : SimpleGraph V} {G' : SimpleGraph V'} (f : G →g G')
     (h : G.Reachable u v) : G'.Reachable (f u) (f v) :=

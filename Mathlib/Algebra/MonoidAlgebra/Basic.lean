@@ -5,12 +5,8 @@ Authors: Johannes Hölzl, Yury Kudryashov, Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.MonoidAlgebra.Module
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Algebra structure on monoid algebras
