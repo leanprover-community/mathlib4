@@ -275,7 +275,7 @@ lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} 
 
 lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) (s : Set α) :
     ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s :=
-  setLIntegral_le_mul fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
+  setLIntegral_le_mul le_iSup₂
 
 theorem lintegral_congr_ae {f g : α → ℝ≥0∞} (h : f =ᵐ[μ] g) : ∫⁻ a, f a ∂μ = ∫⁻ a, g a ∂μ :=
   le_antisymm (lintegral_mono_ae h.le) (lintegral_mono_ae h.symm.le)
