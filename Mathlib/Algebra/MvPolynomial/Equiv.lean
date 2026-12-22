@@ -896,6 +896,37 @@ lemma Polynomial.totalDegree_toMvPolynomial (p : R[X]) (i : σ) :
   · simpa using (p.toMvPolynomial i).degreeOf_le_totalDegree i
 
 @[simp]
+lemma Polynomial.toMvPolynomial_monomial (n : ℕ) (r : R) (i : σ) :
+    (monomial n r).toMvPolynomial i = .monomial (.single i n) r := by
+  simp [toMvPolynomial, MvPolynomial.monomial_eq]
+
+@[simp]
+lemma Polynomial.coeff_toMvPolynomial_single (p : R[X]) (i : σ) (d : ℕ) :
+    (p.toMvPolynomial i).coeff (.single i d) = p.coeff d := by
+  induction p using Polynomial.induction_on' with
+  | add => simp_all
+  | monomial =>
+    classical
+    simp [(Finsupp.single_injective i).eq_iff, Finsupp.single_apply]
+
+lemma Polynomial.coeff_toMvPolynomial_eq_zero (p : R[X]) {i j : σ} (hij : i ≠ j) {d : σ →₀ ℕ}
+    (h : d j ≠ 0) :
+    (p.toMvPolynomial i).coeff d = 0 := by
+  induction p using Polynomial.induction_on' with
+  | add => simp_all
+  | monomial n a =>
+    classical
+    aesop
+
+lemma Polynomial.support_toMvPolynomial [DecidableEq σ] (p : R[X]) (i : σ) :
+    (p.toMvPolynomial i).support = p.support.image (.single i) := by
+  ext d
+  by_cases h : d.support ⊆ {i}
+  · have h : d = .single i (d i) := Finsupp.eq_single_iff.mpr ⟨h, by simp⟩
+    grind [coeff_toMvPolynomial_single]
+  · grind [coeff_toMvPolynomial_eq_zero]
+
+@[simp]
 lemma MvPolynomial.eval_comp_toMvPolynomial (f : σ → R) (i : σ) :
     (eval f).comp (toMvPolynomial (R := R) i).toRingHom = Polynomial.evalRingHom (f i) := by
   ext <;> simp
