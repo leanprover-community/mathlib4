@@ -74,12 +74,12 @@ lemma dirac_absolutelyContinuous_discrete {p : ι → ℝ≥0∞} (x : ι → α
     (hi : p i ≠ 0) : dirac (x i) ≪ discrete p x :=
   absolutelyContinuous_sum_right i (absolutelyContinuous_smul hi)
 
-/-- If a point `x i` with positive weight is null measurable for `discrete p x`, then it is
-measurable. -/
-lemma measurableSet_singleton_of_discrete {p : ι → ℝ≥0∞} {x : ι → α} {i : ι}
-    (hs : NullMeasurableSet {x i} (discrete p x)) (hi : p i ≠ 0) :
+/-- If points are null measurable for `discrete p x`, then every point `x i` with positive weight
+is measurable. -/
+lemma measurableSet_singleton_of_discrete {p : ι → ℝ≥0∞} {x : ι → α}
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))] {i : ι} (hi : p i ≠ 0) :
     MeasurableSet {x i} := by
-  have h := hs.mono_ac (dirac_absolutelyContinuous_discrete x hi)
+  have h := (nullMeasurableSet_singleton (x i)).mono_ac (dirac_absolutelyContinuous_discrete x hi)
   exact h.measurableSet_of_measure_singleton_ne_zero (by simp)
 
 @[simp]
