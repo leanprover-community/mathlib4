@@ -372,7 +372,7 @@ include hρ
 omit [IsLocallyFiniteMeasure ρ] in
 /-- Lower estimate: if `ρ ≪ μ`, then `ρ.rnDeriv μ ≤ v.liminfRatio ρ` almost everywhere.
 This follows from `outerMeasure_le_lintegral_liminfRatio`. -/
-private theorem rnDeriv_aeLE_liminfRatio : ρ.rnDeriv μ ≤ᵐ[μ] v.liminfRatio ρ := by
+private theorem rnDeriv_aeLE_liminfRatio : ρ.rnDeriv μ ≤ᵐ[μ] v.liminfRatio ρ.toOuterMeasure := by
   refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_rnDeriv ρ μ) fun s _ _ ↦ ?_
   grw [Measure.setLIntegral_rnDeriv_le, ← coe_toOuterMeasure]
   exact v.outerMeasure_le_lintegral_liminfRatio hρ s
@@ -439,7 +439,7 @@ theorem ae_tendsto_rnDeriv :
 
 /-- For a locally finite measure `ρ`, the lower limit `v.liminfRatio ρ` of `ρ a / μ a` is almost
 everywhere equal to the Radon-Nikodym derivative of `ρ` with respect to `μ`. -/
-theorem liminfRatio_ae_eq_rnDeriv : v.liminfRatio ρ =ᵐ[μ] ρ.rnDeriv μ := by
+theorem liminfRatio_ae_eq_rnDeriv : v.liminfRatio ρ.toOuterMeasure =ᵐ[μ] ρ.rnDeriv μ := by
   filter_upwards [v.ae_tendsto_rnDeriv ρ] with x hx using v.liminfRatio_eq_of_tendsto hx
 
 /-! ### Lebesgue density points -/
@@ -682,17 +682,19 @@ theorem null_of_frequently_le_of_frequently_ge (hρ : ρ ≪ μ) {c d : ℝ≥0�
 
 @[deprecated "use `liminfRatio_ae_eq_rnDeriv` and `ae_tendsto_rnDeriv`" (since := "2026-12-21")]
 theorem ae_tendsto_limRatio (_hρ : ρ ≪ μ) :
-    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.liminfRatio ρ x)) := by
+    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x)
+      (𝓝 (v.liminfRatio ρ.toOuterMeasure x)) := by
   filter_upwards [v.ae_tendsto_rnDeriv ρ, v.liminfRatio_ae_eq_rnDeriv ρ] with x hx h'x
   rwa [h'x]
 
 @[deprecated "use `liminfRatio_ae_eq_rnDeriv`" +typeChanged (since := "2026-12-21")]
 theorem exists_measurable_supersets_limRatio (_hρ : ρ ≪ μ) {p q : ℝ≥0∞} (hpq : p < q) :
     ∃ a b, MeasurableSet a ∧ MeasurableSet b ∧
-      {x | v.liminfRatio ρ x < p} ⊆ a ∧ {x | q < v.liminfRatio ρ x} ⊆ b ∧ μ (a ∩ b) = 0 := by
-  set N := toMeasurable μ {x | v.liminfRatio ρ x ≠ ρ.rnDeriv μ x}
+      {x | v.liminfRatio ρ.toOuterMeasure x < p} ⊆ a ∧
+        {x | q < v.liminfRatio ρ.toOuterMeasure x} ⊆ b ∧ μ (a ∩ b) = 0 := by
+  set N := toMeasurable μ {x | v.liminfRatio ρ.toOuterMeasure x ≠ ρ.rnDeriv μ x}
   have hN : μ N = 0 := by rw [measure_toMeasurable]; exact v.liminfRatio_ae_eq_rnDeriv ρ
-  have hsub {x} (hx : x ∉ N) : v.liminfRatio ρ x = ρ.rnDeriv μ x := by
+  have hsub {x} (hx : x ∉ N) : v.liminfRatio ρ.toOuterMeasure x = ρ.rnDeriv μ x := by
     by_contra h
     exact hx (subset_toMeasurable _ _ h)
   refine ⟨N ∪ {x | ρ.rnDeriv μ x < p}, N ∪ {x | q < ρ.rnDeriv μ x},
@@ -705,7 +707,7 @@ theorem exists_measurable_supersets_limRatio (_hρ : ρ ≪ μ) {p q : ℝ≥0�
     grind
 
 @[deprecated "use `liminfRatio_ae_eq_rnDeriv`" (since := "2026-12-21")]
-theorem aemeasurable_limRatio (_hρ : ρ ≪ μ) : AEMeasurable (v.liminfRatio ρ) μ :=
+theorem aemeasurable_limRatio (_hρ : ρ ≪ μ) : AEMeasurable (v.liminfRatio ρ.toOuterMeasure) μ :=
   (measurable_rnDeriv ρ μ).aemeasurable.congr (v.liminfRatio_ae_eq_rnDeriv ρ).symm
 
 /-- A measurable version of `v.liminfRatio ρ`. This is now defined to be `ρ.rnDeriv μ`. -/
