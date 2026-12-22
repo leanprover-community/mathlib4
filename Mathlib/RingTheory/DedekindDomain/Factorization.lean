@@ -840,10 +840,12 @@ classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every pr
 satisfying `Q`, then `P` holds for every class. -/
 theorem ClassGroup.induction_on_prime (Q : Ideal R → Prop)
     (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
-    (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, mk0 I = C ∧ Q I) {P : ClassGroup R → Prop}
-    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → Q 𝔭 → P C → P (mk0 𝔭 * C))
+    (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, mk0 I = C ∧ Q I) {motive : ClassGroup R → Prop}
+    (one : motive 1)
+    (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → Q 𝔭 → motive C →
+      motive (mk0 𝔭 * C))
     (C : ClassGroup R) :
-    P C := by
+    motive C := by
   obtain ⟨⟨I, hI⟩, rfl, hI'⟩ := hC C
   induction I using UniqueFactorizationMonoid.induction_on_prime with
   | h₁ => simp at hI
@@ -851,15 +853,16 @@ theorem ClassGroup.induction_on_prime (Q : Ideal R → Prop)
   | h₃ I 𝔭 hI₀ h𝔭 ih =>
     rw [← Submonoid.mk_mul_mk _ _ _ (mem_nonZeroDivisors_of_ne_zero h𝔭.ne_zero)
       (mem_nonZeroDivisors_of_ne_zero hI₀), map_mul]
-    exact mul _ _ (Ideal.isPrime_of_prime h𝔭) (hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
+    exact mk0_mul _ _ (Ideal.isPrime_of_prime h𝔭) (hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
       (ih _ <| hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
 
 /-- An induction principle for the class group. Let `P` be a property of classes. If `P` holds for
 `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_prime' {P : ClassGroup R → Prop} (one : P 1)
-    (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → P C → P (mk0 𝔭 * C)) (C : ClassGroup R) :
-    P C :=
+theorem ClassGroup.induction_on_prime' {motive : ClassGroup R → Prop} (one : motive 1)
+    (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → motive C → motive (mk0 𝔭 * C))
+    (C : ClassGroup R) :
+    motive C :=
   ClassGroup.induction_on_prime (fun _ ↦ True) (by simp)
     (fun C ↦ by simpa using mk0_surjective C) one (by simpa only [true_imp_iff]) C
 
@@ -867,14 +870,14 @@ theorem ClassGroup.induction_on_prime' {P : ClassGroup R → Prop} (one : P 1)
 of classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭` not
 dividing `J`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_not_dvd {J : Ideal R} (hJ : J ≠ ⊥) {P : ClassGroup R → Prop}
-    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime →
-      ¬ (𝔭 : Ideal R) ∣ J → P C → P (mk0 𝔭 * C)) (C : ClassGroup R) :
-    P C :=
+theorem ClassGroup.induction_on_not_dvd {J : Ideal R} (hJ : J ≠ ⊥) {motive : ClassGroup R → Prop}
+    (one : motive 1) (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime →
+      ¬ (𝔭 : Ideal R) ∣ J → motive C → motive (mk0 𝔭 * C)) (C : ClassGroup R) :
+    motive C :=
   ClassGroup.induction_on_prime (IsCoprime · J)
     (fun _ _ _ ⟨_, h⟩ hI ↦ (h ▸ hI).of_mul_left_left)
     (fun C ↦ exists_mk0_eq_and_isCoprime C hJ) one
-    (fun 𝔭 C h𝔭 hc ↦ mul 𝔭 C h𝔭 fun hd ↦
+    (fun 𝔭 C h𝔭 hc ↦ mk0_mul 𝔭 C h𝔭 fun hd ↦
       (h𝔭.isMaximal (nonZeroDivisors.coe_ne_zero 𝔭)).isCoprime_iff_not_le.mp hc
         (Ideal.le_of_dvd hd)) C
 
@@ -907,7 +910,7 @@ theorem IsPrincipalIdealRing.of_isPrime_of_not_dvd {J : Ideal R} (hJ : J ≠ ⊥
   rw [← ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_of_ne_zero hI)]
   induction ClassGroup.mk0 ⟨I, _⟩ using ClassGroup.induction_on_not_dvd hJ with
   | one => rfl
-  | mul 𝔭 C h𝔭 hd hC =>
+  | mk0_mul 𝔭 C h𝔭 hd hC =>
     rw [hC, mul_one, ClassGroup.mk0_eq_one_iff]
     exact h 𝔭 h𝔭 hd
 

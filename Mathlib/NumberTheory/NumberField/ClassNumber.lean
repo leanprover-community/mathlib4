@@ -8,7 +8,6 @@ module
 public import Mathlib.NumberTheory.ClassNumber.AdmissibleAbs
 public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 
 import Mathlib.NumberTheory.RamificationInertia.Galois
