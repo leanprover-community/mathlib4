@@ -386,7 +386,7 @@ variable {N N' : Type*} [AddCommGroup N] [AddCommGroup N'] [Module R N] [Module 
 lemma lTensor_injective_iff_injective [Module.FaithfullyFlat R M] :
     Function.Injective (f.lTensor M) ↔ Function.Injective f := by
   rw [← LinearMap.exact_zero_iff_injective (M ⊗[R] Unit), ← LinearMap.exact_zero_iff_injective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := Unit →ₗ[R] N), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
@@ -394,7 +394,7 @@ lemma lTensor_surjective_iff_surjective [Module.FaithfullyFlat R M] :
     Function.Surjective (f.lTensor M) ↔ Function.Surjective f := by
   rw [← LinearMap.exact_zero_iff_surjective (M ⊗[R] Unit),
     ← LinearMap.exact_zero_iff_surjective Unit]
-  conv_rhs => rw [← lTensor_exact_iff_exact R M]
+  conv_rhs => rw [← FunLike.coe_zero (F := N' →ₗ[R] Unit), ← lTensor_exact_iff_exact R M]
   simp
 
 @[simp]
