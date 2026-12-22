@@ -242,21 +242,13 @@ lemma tendsto_zero_iff_meromorphicOrderAt_pos (hf : MeromorphicAt f x) :
 `z₀`. -/
 theorem meromorphicOrderAt_congr (hf₁₂ : f₁ =ᶠ[𝓝[≠] x] f₂) :
     meromorphicOrderAt f₁ x = meromorphicOrderAt f₂ x := by
-  by_cases hf₁ : MeromorphicAt f₁ x; swap
-  · have : ¬ MeromorphicAt f₂ x := by
-      contrapose hf₁
-      exact hf₁.congr hf₁₂.symm
-    simp [hf₁, this]
-  rw [eq_comm]
-  cases h₁f₁ : meromorphicOrderAt f₁ x with
-  | top =>
-    rw [meromorphicOrderAt_eq_top_iff] at h₁f₁ ⊢
-    filter_upwards [hf₁₂, h₁f₁] using by grind
-  | coe n =>
-    obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf₁).1 h₁f₁
-    rw [meromorphicOrderAt_eq_int_iff (hf₁.congr hf₁₂)]
-    use g, h₁g, h₂g
-    filter_upwards [hf₁₂, h₃g] using by grind
+  simp +contextual [meromorphicOrderAt, MeromorphicAt.meromorphicAt_congr hf₁₂, hf₁₂.congr_left,
+    dite_eq_iff']
+
+@[simp]
+theorem meromorphicOrderAt_update [DecidableEq 𝕜] (f : 𝕜 → E) (x y : 𝕜) (c : E) :
+    meromorphicOrderAt (Function.update f x c) y = meromorphicOrderAt f y :=
+  meromorphicOrderAt_congr <| Function.update_eventuallyEq_nhdsNE f x y c
 
 /-- Compatibility of notions of `order` for analytic and meromorphic functions. -/
 lemma AnalyticAt.meromorphicOrderAt_eq (hf : AnalyticAt 𝕜 f x) :
@@ -694,20 +686,12 @@ theorem codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top (hf : Meromorphic
   rw [Filter.disjoint_principal_right]
   rcases (hf x hx).eventually_eq_zero_or_eventually_ne_zero with h₁f | h₁f
   · filter_upwards [eventually_eventually_nhdsWithin.2 h₁f] with a h₁a
-    suffices ∀ᶠ (z : 𝕜) in 𝓝[≠] a, f z = 0 by
+    suffices f =ᶠ[𝓝[≠] a] 0 by
       simp +contextual [meromorphicOrderAt_eq_top_iff, this]
-    obtain rfl | hax := eq_or_ne a x
-    · exact h₁a
-    rw [eventually_nhdsWithin_iff, eventually_nhds_iff] at h₁a ⊢
-    obtain ⟨t, h₁t, h₂t, h₃t⟩ := h₁a
-    use t \ {x}, fun y h₁y _ ↦ h₁t y h₁y.1 h₁y.2
-    exact ⟨h₂t.sdiff isClosed_singleton, Set.mem_sdiff_of_mem h₃t hax⟩
+    exact h₁a.filter_mono <| nhdsNE_le_nhdsWithin_compl_singleton _ _
   · filter_upwards [hf.eventually_analyticAt_or_mem_compl hx, h₁f] with a h₁a h'₁a
-    simp only [mem_compl_iff, Set.mem_sdiff, mem_image, mem_ofPred_eq, Subtype.exists,
-      exists_and_right, exists_eq_right, not_exists, not_or, not_and, not_forall, Decidable.not_not]
-    rcases h₁a with h' | h'
-    · simp +contextual [h'.meromorphicOrderAt_eq, h'.analyticOrderAt_eq_zero.2, h'₁a]
-    · exact fun ha ↦ (h' ha).elim
+    rw [or_iff_not_imp_right, mem_compl_iff, not_not] at h₁a
+    simp_all [AnalyticAt.meromorphicOrderAt_eq_zero_iff]
 
 @[deprecated (since := "2026-07-09")]
 alias codiscrete_setOf_meromorphicOrderAt_eq_zero_or_top :=
@@ -737,18 +721,6 @@ theorem codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top (hf : Merom
 @[deprecated (since := "2026-07-09")]
 alias codiscreteWithin_setOf_meromorphicOrderAt_eq_zero_or_top :=
   codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top
-
-/-- The set where a meromorphic function has zero or infinite
-order is codiscrete within its domain of meromorphicity. -/
-theorem codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top (hf : MeromorphicOn f U) :
-    {u : U | meromorphicOrderAt f u = 0 ∨ meromorphicOrderAt f u = ⊤} ∈ Filter.codiscrete U := by
-  rw [mem_codiscrete_subtype_iff_mem_codiscreteWithin]
-  convert hf.codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top
-  aesop
-
-@[deprecated (since := "2026-07-09")]
-alias codiscrete_setOf_meromorphicOrderAt_eq_zero_or_top :=
-  codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top
 
 /--
 A function meromorphic on `U`, with meromorphic order nowhere `⊤`, is nonvanishing away from a

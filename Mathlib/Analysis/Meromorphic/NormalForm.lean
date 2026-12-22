@@ -471,16 +471,18 @@ theorem meromorphicNFAt_comp_sub_const_iff_meromorphicNFAt {c : 𝕜} {f : 𝕜 
 variable (f x) in
 /-- If `f` is meromorphic at `x`, convert `f` to normal form at `x` by changing its value at `x`.
 Otherwise, returns the 0 function. -/
+@[no_expose]
 noncomputable def toMeromorphicNFAt :
-    𝕜 → E := by
-  by_cases hf : MeromorphicAt f x
-  · classical -- do not complain about decidability issues in Function.update
-    apply Function.update f x
-    by_cases h₁f : meromorphicOrderAt f x = (0 : ℤ)
-    · rw [meromorphicOrderAt_eq_int_iff hf] at h₁f
-      exact (Classical.choose h₁f) x
-    · exact 0
-  · exact 0
+    𝕜 → E :=
+  letI := Classical.dec
+  if MeromorphicAt f x then
+    Function.update f x <|
+      if h : ∃ c, Filter.Tendsto f (𝓝[≠] x) (𝓝 c) then
+        h.choose
+      else
+        0
+  else
+    0
 
 /-- Conversion to normal form at `x` changes the value only at x. -/
 lemma MeromorphicAt.eqOn_compl_singleton_toMeromorphicNFAt (hf : MeromorphicAt f x) :
@@ -494,7 +496,13 @@ lemma MeromorphicAt.eqOn_compl_singleton_toMeromorphicNFAt (hf : MeromorphicAt f
 
 @[simp] lemma toMeromorphicNFAt_of_meromorphicOrderAt_ne_zero
     (horder : meromorphicOrderAt f x ≠ 0) : toMeromorphicNFAt f x x = 0 := by
-  simp [toMeromorphicNFAt, meromorphicAt_of_meromorphicOrderAt_ne_zero, horder]
+  have hfm : MeromorphicAt f x := meromorphicAt_of_meromorphicOrderAt_ne_zero horder
+  rcases horder.lt_or_gt with hlt | hpos
+  · simp [toMeromorphicNFAt, tendsto_nhds_iff_meromorphicOrderAt_nonneg, *]
+  · have h : ∃ c, Filter.Tendsto f (𝓝[≠] x) (𝓝 c) :=
+      ⟨0, tendsto_zero_of_meromorphicOrderAt_pos hpos⟩
+    simp [toMeromorphicNFAt,
+      tendsto_nhds_unique h.choose_spec (tendsto_zero_of_meromorphicOrderAt_pos hpos), *]
 
 /-- Conversion to normal form at `x` changes the value only at x. -/
 lemma MeromorphicAt.eq_nhdsNE_toMeromorphicNFAt (hf : MeromorphicAt f x) :
@@ -504,33 +512,16 @@ lemma MeromorphicAt.eq_nhdsNE_toMeromorphicNFAt (hf : MeromorphicAt f x) :
 /-- After conversion to normal form at `x`, the function has normal form. -/
 theorem meromorphicNFAt_toMeromorphicNFAt :
     MeromorphicNFAt (toMeromorphicNFAt f x) x := by
-  by_cases hf : MeromorphicAt f x
-  · by_cases h₂f : meromorphicOrderAt f x = ⊤
-    · have : toMeromorphicNFAt f x =ᶠ[𝓝 x] 0 := by
-        apply eventuallyEq_nhds_of_eventuallyEq_nhdsNE
-        · exact hf.eq_nhdsNE_toMeromorphicNFAt.symm.trans (meromorphicOrderAt_eq_top_iff.1 h₂f)
-        · simp [h₂f, toMeromorphicNFAt, hf]
-      apply AnalyticAt.meromorphicNFAt
-      rw [analyticAt_congr this]
-      exact analyticAt_const
-    · lift meromorphicOrderAt f x to ℤ using h₂f with n hn
-      obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 hn.symm
-      right
-      use n, g, h₁g, h₂g
-      apply eventuallyEq_nhds_of_eventuallyEq_nhdsNE (hf.eq_nhdsNE_toMeromorphicNFAt.symm.trans h₃g)
-      simp only [toMeromorphicNFAt, hf, ↓reduceDIte, ← hn, WithTop.coe_zero,
-        WithTop.coe_eq_zero, ne_eq, Function.update_self, sub_self, Pi.smul_apply', Pi.pow_apply]
-      split_ifs with h₃f
-      · obtain ⟨h₁G, _, h₃G⟩ :=
-          Classical.choose_spec ((meromorphicOrderAt_eq_int_iff hf).1 (h₃f ▸ hn.symm))
-        apply Filter.EventuallyEq.eq_of_nhds
-        apply (h₁G.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)).1
-        filter_upwards [h₃g, h₃G]
-        simp_all
-        sorry
-      · simp [h₃f, zero_zpow]
-  · simp only [toMeromorphicNFAt, hf, ↓reduceDIte]
-    exact analyticAt_const.meromorphicNFAt
+  classical
+  unfold toMeromorphicNFAt
+  split_ifs with hfm hc
+  · refine (hfm.update _ _ |>.analyticAt ?_).meromorphicNFAt
+    rw [continuousAt_update_same]
+    exact hc.choose_spec
+  · rw [meromorphicNFAt_iff_analyticAt_or]
+    refine .inr ⟨hfm.update _ _, ?_⟩
+    simpa [tendsto_nhds_iff_meromorphicOrderAt_nonneg hfm] using hc
+  · fun_prop
 
 @[simp]
 lemma MeromorphicAt.meromorphicOrderAt_toMeromorphicNFAt (hf : MeromorphicAt f x) :
@@ -599,8 +590,8 @@ lemma MeromorphicAt.toMeromorphicNFAt_eventuallyEq_nhds_iff {f g : 𝕜 → E} (
               ((meromorphicOrderAt_eq_int_iff h₀f.meromorphicAt).1 h₃f)
             rw [← h₁g.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE h₀.continuousAt]
             rw [hn] at h₃g
-            simp only [zpow_zero, one_smul, ne_eq] at h₃g h₂
-            exact (h₃g.filter_mono nhdsWithin_le_nhds).symm.trans sorry
+            simp only [zpow_zero, one_smul, ne_eq] at h₃g h₂ ⊢
+            exact (h₃g.filter_mono nhdsWithin_le_nhds).symm.trans h₂
           simp only [Function.update_self]
           exact Filter.EventuallyEq.eq_of_nhds this.symm
         · rw [eq_comm]
@@ -804,6 +795,7 @@ variable (f U) in
 If `f` is meromorphic on `U`, convert `f` to normal form on `U` by changing its values along a
 discrete subset within `U`. Otherwise, returns the 0 function.
 -/
+@[no_expose]
 noncomputable def toMeromorphicNFOn :
     𝕜 → E := by
   by_cases h₁f : MeromorphicOn f U
