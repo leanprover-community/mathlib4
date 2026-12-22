@@ -10,9 +10,6 @@ public meta import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # A tactic for normalization over modules
 
 This file provides the two tactics `match_scalars` and `module`.  Given a goal which is an equality

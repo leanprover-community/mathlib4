@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.PGroup
 
 import Mathlib.Data.Fintype.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sylow theorems
 

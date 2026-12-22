@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.DedekindDomain.PID
 
 import Mathlib.RingTheory.Localization.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Instances for Dedekind domains
 
@@ -79,10 +76,10 @@ theorem FractionRing.isSeparable_of_isLocalization (hM : M ≤ R⁰) :
     (FractionRing.algEquiv Sₘ L).symm.toRingEquiv
   apply ringHom_ext R⁰
   ext
-  simp only [RingHom.coe_comp,
-      RingHom.coe_coe, Function.comp_apply, ← algebraMap_apply]
-  rw [algebraMap_apply R Rₘ (FractionRing R), AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes,
-    algebraMap_apply R S L, algebraMap_apply S Sₘ L, AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
+  simp only [RingHom.coe_comp, Function.comp_apply, ← algebraMap_apply]
+  rw [algebraMap_apply R Rₘ (FractionRing R), RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
+    AlgEquiv.commutes, algebraMap_apply R S L, algebraMap_apply S Sₘ L, RingEquiv.coe_toRingHom,
+    AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes]
   simp only [← algebraMap_apply]
   rw [algebraMap_apply R Rₘ (FractionRing Rₘ), ← algebraMap_apply Rₘ, ← algebraMap_apply]
 
