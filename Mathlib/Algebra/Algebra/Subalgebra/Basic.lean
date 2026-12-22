@@ -1090,15 +1090,11 @@ variable {A' B' : Type*} [Semiring A'] [Algebra R A'] [Semiring B'] [Algebra R B
 
 /-- Equalizers of isomorphic pairs of algebra homomorphisms are isomorphic. -/
 def equalizerCongr : equalizer f g ≃ₐ[R] equalizer f' g' :=
-  have hf' (x : A) : eB (f x) = f' (eA x) := DFunLike.congr_fun hf x
-  have hg' (x : A) : eB (g x) = g' (eA x) := DFunLike.congr_fun hg x
-  .ofAlgHom
-    (((eA : A →ₐ[R] A').comp (equalizer f g).val).codRestrict _ fun x ↦ by
-      simp [← hf', ← hg', show f x = g x from x.property])
-    (((eA.symm : A' →ₐ[R] A).comp (equalizer f' g').val).codRestrict _ fun x ↦ eB.injective <| by
-      simp [hf', hg', show f' x = g' x from x.property])
-    (AlgHom.ext fun x ↦ Subtype.ext (eA.apply_symm_apply _))
-    (AlgHom.ext fun x ↦ Subtype.ext (eA.symm_apply_apply _))
+  (eA.subalgebraMap _).trans <| Subalgebra.equivOfEq _ _ <| by
+    ext x
+    obtain ⟨x, rfl⟩ := eA.surjective x
+    simp [← show ∀ x, eB (f x) = f' (eA x) from DFunLike.congr_fun hf,
+      ← show ∀ x, eB (g x) = g' (eA x) from DFunLike.congr_fun hg]
 
 @[simp]
 lemma coe_equalizerCongr_apply (x : equalizer f g) : (equalizerCongr eA eB hf hg x : A') = eA x :=
