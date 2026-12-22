@@ -58,7 +58,7 @@ lemma comapIso_hom_fst (I : Y.IdealSheafData) (f : X ⟶ Y) :
 lemma comap_comp (I : Z.IdealSheafData) (f : X ⟶ Y) (g : Y ⟶ Z) :
     I.comap (f ≫ g) = (I.comap g).comap f := by
   let e : pullback f (I.comap g).subschemeι ≅ pullback (f ≫ g) I.subschemeι :=
-    asIso (pullback.map _ _ _ _ (𝟙 _) (I.comapIso g).hom (𝟙 _) (by simp) (by simp)) ≪≫
+    pullback.mapIso (.refl _) (I.comapIso g) (.refl _) (by simp) (by simp) ≪≫
       pullbackRightPullbackFstIso _ _ _
   rw [comap, comap, ← Scheme.Hom.ker_comp_of_isIso e.hom]
   simp [e]
