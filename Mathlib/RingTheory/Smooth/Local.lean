@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.LocalRing.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formally smooth local algebras
 -/
@@ -99,7 +96,7 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange
       AlgebraTensorModule.cancelBaseChange_tmul]
     simp
   rw [← this]
-  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).comp_injective _).symm
-  exact ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).symm.injective_comp _).symm
+  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange ..).comp_injective _).symm
+  exact ((AlgebraTensorModule.cancelBaseChange ..).symm.injective_comp _).symm
 
 end Algebra

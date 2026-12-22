@@ -11,13 +11,13 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 /-! # Sub-divided power-ideals
 
 Let `A` be a commutative (semi)ring and let `I` be an ideal of `A` with a divided power
-structure `hI`. A subideal `J` of `I` is a *sub-dp-ideal* of `(I, hI)` if, for all `n ∈ ℕ > 0` and
+structure `hI`. A subideal `J` of `I` is a _sub-dp-ideal_ of `(I, hI)` if, for all `n ∈ ℕ > 0` and
 all `x ∈ J`, `hI.dpow n x ∈ J`.
 
 ## Main definitions
 
 * `DividedPowers.IsSubDPIdeal` : A sub-ideal `J` of a divided power ideal `(I, hI)` is a
-  *sub-dp-ideal* if for all `n > 0` and all `x ∈ J`, `hI.dpow n j ∈ J`.
+  _sub-dp-ideal_ if for all `n > 0` and all `x ∈ J`, `hI.dpow n j ∈ J`.
 * `DividedPowers.SubDPIdeal` : A bundled version of `IsSubDPIdeal`.
 * `DividedPowers.IsSubDPIdeal.dividedPowers`: the divided power structure on a sub-dp-ideal.
 * `DividedPowers.IsSubDPIdeal.prod` : if `J` is an `A`-ideal, then `I ⬝ J` is a sub-dp-ideal of `I`.
@@ -61,13 +61,11 @@ lattice.
 
 ## References
 
-* [P. Berthelot, *Cohomologie cristalline des schémas de caractéristique $p$ > 0*][Berthelot-1974]
-
-* [P. Berthelot and A. Ogus, *Notes on crystalline cohomology*][BerthelotOgus-1978]
-
-* [N. Roby, *Lois polynomes et lois formelles en théorie des modules*][Roby-1963]
-
-* [N. Roby, *Les algèbres à puissances dividées*][Roby-1965]
+* {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de caractéristique
+  `p` > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_]
+* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
+* {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_]
 -/
 
 @[expose] public section
@@ -123,7 +121,7 @@ lemma dpow_eq_of_mem {n : ℕ} {a : A} (ha : a ∈ J) :
 
 theorem isDPMorphism (hJ : IsSubDPIdeal hI J) :
     (IsSubDPIdeal.dividedPowers hI hJ).IsDPMorphism hI (RingHom.id A) := by
-  simpa only [isDPMorphism_iff, Ideal.map_id, RingHom.id_apply]
+  simpa [isDPMorphism_iff]
     using ⟨hJ.isSubideal, fun _ _ _ ha ↦ by rw [dpow_eq_of_mem _ _ ha]⟩
 
 end IsSubDPIdeal
@@ -148,7 +146,8 @@ theorem isSubDPIdeal_inf_iff {A : Type*} [CommRing A] {I : Ideal A} (hI : Divide
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} {hI : DividedPowers I} [CommSemiring B]
   {J : Ideal B} {hJ : DividedPowers J}
 
-/-- [P. Berthelot and A. Ogus, *Notes on crystalline cohomology* (Lemma 3.6)][BerthelotOgus-1978] -/
+/-- {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_]
+(Lemma 3.6) -/
 theorem span_isSubDPIdeal_iff {S : Set A} (hS : S ⊆ I) :
     IsSubDPIdeal hI (span S) ↔ ∀ {n : ℕ} (_ : n ≠ 0), ∀ s ∈ S, hI.dpow n s ∈ span S := by
   refine ⟨fun hhI n hn s hs ↦ hhI.dpow_mem n hn (subset_span hs), fun hhI ↦ ?_⟩
@@ -258,8 +257,8 @@ lemma toIsSubDPIdeal (J : SubDPIdeal hI) : IsSubDPIdeal hI J.carrier where
 open Ideal
 
 /-- If `J` is an ideal of `A`, then `I⬝J` is a sub-dp-ideal of `I`.
-See [P. Berthelot, *Cohomologie cristalline des schémas de caractéristique $p$ > 0*,
-(Proposition 1.6.1 (i))][Berthelot-1974] -/
+See {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de caractéristique
+`p` > 0_] (Proposition 1.6.1 (i)) -/
 def prod (J : Ideal A) : SubDPIdeal hI where
   carrier := I • J
   isSubideal := mul_le_left

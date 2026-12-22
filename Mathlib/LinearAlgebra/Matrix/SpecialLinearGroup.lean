@@ -15,7 +15,7 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation.Lemmas
 
 /-!
-# The Special Linear group $SL(n, R)$
+# The Special Linear group `SL(n, R)`
 
 This file defines the elements of the Special Linear group `SpecialLinearGroup n R`, consisting
 of all square `R`-matrices with determinant `1` on the fintype `n` by `n`.  In addition, we define
@@ -48,7 +48,7 @@ of a regular `↑` coercion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Special_linear_group
+* {url}`https://en.wikipedia.org/wiki/Special_linear_group`
 
 ## Tags
 
@@ -254,8 +254,8 @@ variable (n) (e : R ≃+* S) (g : S ≃+* T)
 
 /-- The equivalence between `SL n R` and `SL n S` given by `f : R ≃+* S`. -/
 def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
-  toFun := map e
-  invFun := map e.symm
+  toFun := map e.toRingHom
+  invFun := map e.symm.toRingHom
   left_inv A := by ext; simp
   right_inv A := by ext; simp
   map_mul' := map_mul _
@@ -272,7 +272,7 @@ def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
     .trans (mapEquiv n e) (mapEquiv n g) = mapEquiv n (e.trans g) := rfl
 
 @[simp] lemma toMonoidHom_mapEquiv :
-    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e := rfl
+    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e.toRingHom := rfl
 
 end Equiv
 
@@ -406,9 +406,11 @@ def center_equiv_rootsOfUnity' (i : n) :
     simp
 
 open scoped Classical in
-/-- An equivalence of groups, from the center of the special linear group to the roots of unity.
+/--
+An equivalence of groups, from the center of the special linear group to the roots of unity.
 
-See also `center_equiv_rootsOfUnity'`. -/
+See also `center_equiv_rootsOfUnity'`.
+-/
 noncomputable def center_equiv_rootsOfUnity :
     center (SpecialLinearGroup n R) ≃* rootsOfUnity (max (Fintype.card n) 1) R :=
   (isEmpty_or_nonempty n).by_cases
@@ -928,12 +930,14 @@ open scoped MatrixGroups
 
 open Matrix Matrix.SpecialLinearGroup
 
-/-- The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
+/--
+The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
 
 This element acts naturally on the Euclidean plane as a rotation about the origin by `π / 2`.
 
 This element also acts naturally on the hyperbolic plane as rotation about `i` by `π`. It
-represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry. -/
+represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry.
+-/
 def S : SL(2, ℤ) := .mk !![0, -1; 1, 0] (by simp [det_fin_two_of])
 
 /-- The matrix `T = [[1, 1], [0, 1]]` as an element of `SL(2, ℤ)`. -/

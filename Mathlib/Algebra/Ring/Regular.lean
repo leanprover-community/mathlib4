@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.GroupWithZero.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about regular elements in rings.
 -/

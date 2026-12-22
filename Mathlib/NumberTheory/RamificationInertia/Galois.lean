@@ -39,7 +39,7 @@ Assume `B / A` is a finite extension of Dedekind domains, `K` is the fraction ri
 
 ## References
 
-* [J Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -91,7 +91,10 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
   [IsIntegralClosure B A L] [FiniteDimensional K L]
 
 noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
-  smul σ Q := primesOver.mk p (map (galRestrict A K L B σ) Q.val)
+  smul σ Q :=
+    have : (map (galRestrict A K L B σ).toRingHom Q).IsPrime :=
+      map_isPrime_of_surjective (AlgEquiv.surjective _) (by simp)
+    primesOver.mk p (map (galRestrict A K L B σ).toRingHom Q)
   one_smul Q := by
     apply Subtype.val_inj.mp
     change map _ Q.val = Q.val
@@ -104,11 +107,11 @@ noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
       ((galRestrict A K L B) σ).toRingHom).symm
 
 theorem coe_smul_primesOver_eq_map_galRestrict (σ : Gal(L/K)) (P : primesOver p B) :
-    (σ • P).val = map (galRestrict A K L B σ) P :=
+    (σ • P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 theorem coe_smul_primesOver_mk_eq_map_galRestrict (σ : Gal(L/K)) (P : Ideal B) [P.IsPrime]
-    [P.LiesOver p] : (σ • primesOver.mk p P).val = map (galRestrict A K L B σ) P :=
+    [P.LiesOver p] : (σ • primesOver.mk p P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 end MulAction
@@ -382,7 +385,7 @@ variable (R K L S : Type*) [CommRing R] [CommRing S] [Algebra R S] [Field K] [Fi
 
 lemma exists_comap_galRestrict_eq [IsDedekindDomain R] [IsGalois K L] {p : Ideal R}
     {P₁ P₂ : Ideal S} (hP₁ : P₁ ∈ primesOver p S) (hP₂ : P₂ ∈ primesOver p S) :
-    ∃ σ, P₁.comap (galRestrict R K L S σ) = P₂ := by
+    ∃ σ, P₁.comap (galRestrict R K L S σ).toRingHom = P₂ := by
   have : IsDomain S :=
     (IsIntegralClosure.equiv R S L (integralClosure R L)).toMulEquiv.isDomain (integralClosure R L)
   have := IsIntegralClosure.isDedekindDomain R K L S

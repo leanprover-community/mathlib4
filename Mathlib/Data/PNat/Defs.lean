@@ -14,9 +14,6 @@ public import Mathlib.Tactic.Lift
 
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The positive natural numbers
 
@@ -136,14 +133,6 @@ theorem toPNat'_coe {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
 @[simp]
 theorem coe_toPNat' (n : ℕ+) : (n : ℕ).toPNat' = n :=
   eq (toPNat'_coe n.pos)
-
-@[deprecated "use `one_le`" (since := "2026-05-07")]
-protected theorem one_le (n : ℕ+) : (1 : ℕ+) ≤ n :=
-  n.property
-
-@[deprecated "use `not_lt_one`" (since := "2026-05-07")]
-protected theorem not_lt_one (n : ℕ+) : ¬n < 1 :=
-  not_lt_of_ge n.property
 
 instance : Inhabited ℕ+ :=
   ⟨1⟩

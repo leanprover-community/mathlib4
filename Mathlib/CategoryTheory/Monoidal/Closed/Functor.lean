@@ -24,8 +24,8 @@ categories, and these could be generalised.
 
 ## References
 
-https://ncatlab.org/nlab/show/cartesian+closed+functor
-https://ncatlab.org/nlab/show/Frobenius+reciprocity
+{url}`https://ncatlab.org/nlab/show/cartesian+closed+functor`
+{url}`https://ncatlab.org/nlab/show/Frobenius+reciprocity`
 
 ## Tags
 
@@ -49,7 +49,9 @@ variable (F : C ⥤ D) {L : D ⥤ C}
 
 /-- The Frobenius morphism for an adjunction `L ⊣ F` at `A` is given by the morphism
 
-    L(FA ⨯ B) ⟶ LFA ⨯ LB ⟶ A ⨯ LB
+```
+L(FA ⨯ B) ⟶ LFA ⨯ LB ⟶ A ⨯ LB
+```
 
 natural in `B`, where the first morphism is the product comparison and the latter uses the counit
 of the adjunction.
@@ -175,7 +177,8 @@ theorem expComparison_iso_of_frobeniusMorphism_iso (h : L ⊣ F) (A : C)
   rw [← frobeniusMorphism_mate F h]; infer_instance
 
 open Limits in
-/-- If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
+/--
+If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
 Cartesian closed.
 
 TODO: Show the converse, that if `F` is Cartesian closed and its left adjoint preserves binary

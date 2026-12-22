@@ -32,11 +32,11 @@ TODO: read the array-backed form directly, rather than converting it to the `vec
 
 ## Main definitions
 
-- `matchMatrixLit?`: match a matrix literal, closed by default.
-- `ofArrayLitToVecCons?`: rewrite an array-backed matrix literal into the `vecCons` form.
-- `ofArrayLitsToVecCons?`: rewrite the array-backed matrix literals among the arguments of an
+* `matchMatrixLit?`: match a matrix literal, closed by default.
+* `ofArrayLitToVecCons?`: rewrite an array-backed matrix literal into the `vecCons` form.
+* `ofArrayLitsToVecCons?`: rewrite the array-backed matrix literals among the arguments of an
   application into the `vecCons` form.
-- `withVecConsLits`: adapt a simproc computing with `vecCons` literals to array-backed literals.
+* `withVecConsLits`: adapt a simproc computing with `vecCons` literals to array-backed literals.
 -/
 
 public meta section

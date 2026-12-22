@@ -8,7 +8,6 @@ module
 public meta import Mathlib.Tactic.Ring.RingNF
 public import Mathlib.Tactic.Hessenberg.CoeffList
 public import Mathlib.Tactic.Matrix.Parsing
-public import Mathlib.Tactic.Ring.RingNF
 
 meta import Mathlib.Tactic.Hessenberg.CoeffList
 
@@ -90,7 +89,7 @@ simproc_decl norm_charpoly (Matrix.charpoly _) := fun e => do
 `eval_charpoly` evaluates the characteristic polynomial of matrix literals over a commutative ring
 `α` with `[Algebra α ℚ] [FaithfulSMul α ℚ]`, such as `ℚ` and `ℤ`.
 
-```lean
+```code lean
 example : Matrix.charpoly (R := ℤ) !![1, 2; 3, 4] = X ^ 2 - 5 * X - 2 := by
   eval_charpoly
 ```
