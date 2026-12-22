@@ -42,11 +42,9 @@ namespace finiteEtale
 instance : HasAffineProperty finiteEtale (affineAnd fun f ↦ f.Finite ∧ f.Etale) :=
   HasAffineProperty.affineAnd_inf inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : finiteEtale.{u}.IsMultiplicative := inferInstance
+instance : finiteEtale.{u}.IsMultiplicative := .inf
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : finiteEtale.{u}.IsStableUnderBaseChange := inferInstance
+instance : finiteEtale.{u}.IsStableUnderBaseChange := .inf
 
 instance : finiteEtale.{u}.HasOfPostcompProperty finiteEtale where
   of_postcomp f g hg hfg := by
@@ -66,6 +64,7 @@ lemma mono_iff_isOpenImmersion_and_isClosedImmersion (f : X ⟶ Y) [IsFinite f] 
 namespace Scheme
 
 /-- The category `FiniteEtale X` is the category of schemes finite étale over `X`. -/
+@[implicit_reducible]
 protected def FiniteEtale (X : Scheme.{u}) : Type _ := MorphismProperty.Over finiteEtale ⊤ X
 deriving Category, HasPullbacks, HasFiniteLimits
 
@@ -88,6 +87,7 @@ instance {Y Z : X.FiniteEtale} (f : Y ⟶ Z) : Etale f.left := by
   exact .of_comp f.left Z.hom
 
 /-- The forgetful functor from schemes finite étale over `X` to schemes over `X`. -/
+@[implicit_reducible]
 def forget : X.FiniteEtale ⥤ Over X :=
   MorphismProperty.Over.forget finiteEtale ⊤ X
 
@@ -111,6 +111,9 @@ lemma forget_obj_left (Y : X.FiniteEtale) : ((forget X).obj Y).left = Y.left := 
 @[simp]
 lemma forget_obj_hom (Y : X.FiniteEtale) : ((forget X).obj Y).hom = Y.hom := rfl
 
+@[simp]
+lemma forget_map_left {Y Z : X.FiniteEtale} (f : Y ⟶ Z) : ((forget X).map f).left = f.left := rfl
+
 variable {X}
 
 /-- Construct an object of `X.FiniteEtale` from a finite étale morphism `f : Y ⟶ X`. -/
@@ -128,8 +131,22 @@ lemma mono_iff {Y Z : X.FiniteEtale} (f : Y ⟶ Z) :
     fun h ↦ (forget X ⋙ Over.forget X).mono_of_mono_map h⟩
 
 /-- The base change functor along `f : X ⟶ Y` for finite étale schemes. -/
-noncomputable abbrev pullback {Y : Scheme.{u}} (f : X ⟶ Y) : Y.FiniteEtale ⥤ X.FiniteEtale :=
+@[implicit_reducible]
+noncomputable def pullback {Y : Scheme.{u}} (f : X ⟶ Y) : Y.FiniteEtale ⥤ X.FiniteEtale :=
   MorphismProperty.Over.pullback finiteEtale ⊤ f
+
+@[simp]
+lemma pullback_obj_left {Y : Scheme.{u}} (f : X ⟶ Y) (Z : Y.FiniteEtale) :
+    ((pullback f).obj Z).left = Limits.pullback Z.hom f := rfl
+
+@[simp]
+lemma pullback_obj_hom {Y : Scheme.{u}} (f : X ⟶ Y) (Z : Y.FiniteEtale) :
+    ((pullback f).obj Z).hom = pullback.snd Z.hom f := rfl
+
+@[simp]
+lemma pullback_map_left {Y : Scheme.{u}} (f : X ⟶ Y) {Z W : Y.FiniteEtale} (g : Z ⟶ W) :
+    ((pullback f).map g).left = pullback.lift (pullback.fst Z.hom f ≫ g.left)
+      (pullback.snd Z.hom f) (by simp [pullback.condition]) := rfl
 
 end FiniteEtale
 
