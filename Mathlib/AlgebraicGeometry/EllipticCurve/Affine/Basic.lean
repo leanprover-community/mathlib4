@@ -306,7 +306,7 @@ lemma Equation.baseChange {x y : A} (h : (W⁄A).Equation x y) : (W⁄B).Equatio
 variable {f} in
 lemma baseChange_equation (hf : Function.Injective f) (x y : A) :
     (W⁄B).Equation (f x) (f y) ↔ (W⁄A).Equation x y := by
-  rw [← map_equation _ hf, map_baseChange, AlgHom.coe_toRingHom]
+  rw [← AlgHom.coe_toRingHom, ← map_equation _ hf, map_baseChange]
 
 lemma baseChange_polynomialX :
     (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f.toRingHom) := by
@@ -349,7 +349,7 @@ lemma baseChange_nonsingular [Algebra R S] [Algebra R F] [Algebra S F] [IsScalar
     [Algebra R B] [Algebra S B] [IsScalarTower R S B] (W : Affine R) {f : F →ₐ[S] B}
     (hf : Function.Injective f) (x y : F) :
     (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄F).Nonsingular x y := by
-  rw [← map_nonsingular _ hf, map_baseChange, AlgHom.coe_toRingHom]
+  rw [← AlgHom.coe_toRingHom, ← map_nonsingular _ hf, map_baseChange]
 
 end Field
 
