@@ -16,7 +16,7 @@ In this file we show some results connecting multivariate polynomial rings and l
 
 ## Main results
 
-- `MvPolynomial.isLocalization`: If `S` is the localization of `R` at a submonoid `M`, then
+* `MvPolynomial.isLocalization`: If `S` is the localization of `R` at a submonoid `M`, then
   `MvPolynomial σ S` is the localization of `MvPolynomial σ R` at the image of `M` in
   `MvPolynomial σ R`.
 -/
@@ -36,7 +36,8 @@ attribute [local instance] algebraMvPolynomial
 If `S` is the localization of `R` at a submonoid `M`, then `MvPolynomial σ S`
 is the localization of `MvPolynomial σ R` at `M.map MvPolynomial.C`.
 
-See also `Polynomial.isLocalization` for the univariate case. -/
+See also `Polynomial.isLocalization` for the univariate case.
+-/
 instance isLocalization : IsLocalization (M.map <| C (σ := σ)) (MvPolynomial σ S) :=
   isLocalizedModule_iff_isLocalization.mp <| (isLocalizedModule_iff_isBaseChange M S _).mpr <|
     .of_equiv (algebraTensorAlgEquiv _ _).toLinearEquiv fun _ ↦ by simp
@@ -97,9 +98,8 @@ private lemma auxInv_auxHom : (auxInv S r).comp (auxHom (S := S) r).toRingHom = 
   rw [← RingHom.cancel_right (Ideal.Quotient.mk_surjective)]
   ext x
   · simp [auxInv]
-  · simp only [auxInv, AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe,
-      Function.comp_apply, auxHom_mk, aeval_X, RingHomCompTriple.comp_eq, invSelf, Away.lift,
-      lift_mk'_spec]
+  · simp only [auxInv, RingHom.coe_comp, AlgHom.coe_toRingHom, Function.comp_apply, auxHom_mk,
+      aeval_X, RingHomCompTriple.comp_eq, invSelf, Away.lift, lift_mk'_spec]
     simp only [map_one]
     rw [← map_one (Ideal.Quotient.mk _), ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem,
       ← Ideal.neg_mem_iff, neg_sub]

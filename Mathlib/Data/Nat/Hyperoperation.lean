@@ -20,7 +20,7 @@ This file defines the Hyperoperation sequence.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Hyperoperation>
+* {url}`https://en.wikipedia.org/wiki/Hyperoperation`
 
 ## Tags
 
@@ -28,7 +28,6 @@ hyperoperation
 -/
 
 @[expose] public section
-
 
 /-- Implementation of the hyperoperation sequence
 where `hyperoperation n m k` is the `n`th hyperoperation between `m` and `k`.

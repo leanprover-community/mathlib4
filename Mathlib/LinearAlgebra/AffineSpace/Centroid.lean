@@ -17,7 +17,6 @@ ring.
 
 * `centroidWeights`: A constant weight function assigning to each index in a `Finset` the same
   weight, equal to the reciprocal of the number of elements.
-
 * `centroid`: the centroid of a `Finset` of points, defined as the affine combination using
   `centroidWeights`.
 -/
