@@ -7,6 +7,7 @@ public import Mathlib.Data.Prod.Basic
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.Simps
+import all Mathlib.Tactic.Simps.Basic -- so that we can test some internal functions
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
