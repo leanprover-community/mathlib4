@@ -131,8 +131,8 @@ theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.m
 def mapEquiv (f : α ≃ β) : P α ≃ P β where
   toFun := P.map f
   invFun := P.map f.symm
-  left_inv x := by rw [P.map_map, Equiv.symm_comp_self, P.id_map]
-  right_inv x := by rw [P.map_map, Equiv.self_comp_symm, P.id_map]
+  left_inv x := by rw [P.map_map, Equiv.symm_comp_self, P.map_id_apply]
+  right_inv x := by rw [P.map_map, Equiv.self_comp_symm, P.map_id_apply]
 
 @[simp]
 theorem coe_mapEquiv (f : α ≃ β) : P.mapEquiv f = P.map f := rfl
