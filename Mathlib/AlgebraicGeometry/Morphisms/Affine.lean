@@ -172,6 +172,9 @@ instance : HasAffineProperty @IsAffineHom fun X _ _ _ ↦ IsAffine X where
     rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
+instance : IsZariskiLocalAtTarget affineHom.{u} := inferInstance
+
+set_option backward.isDefEq.respectTransparency.types false in
 instance isAffineHom_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange @IsAffineHom := by
   apply HasAffineProperty.isStableUnderBaseChange

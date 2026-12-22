@@ -200,7 +200,6 @@ section
 
 variable {J : Type t} [UnivLE.{t, u}] [SmallCategory J] [FinCategory J] (D : J ⥤ AffineOver S)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Finite colimits in `AffineOver S` are glued from the colimits over the affine opens of `S`. -/
 def colimitGluingData : S.directedAffineCover.ColimitGluingData D where
   cocone _ := colimit.cocone _
@@ -211,7 +210,6 @@ instance {U V : S.affineOpens} (hUV : U.val ≤ V.val) :
     PreservesColimitsOfShape J (pullback (S.homOfLE hUV)) :=
   inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : HasColimit D where
   exists_colimit := ⟨(colimitGluingData D).gluedCocone, (colimitGluingData D).isColimitGluedCocone⟩
 
@@ -220,7 +218,6 @@ end
 instance hasFiniteColimits : HasFiniteColimits (AffineOver S) where
   out _ _ _ := { }
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma preservesFiniteColimits_pullback_ι (V : S.Opens) (hV : IsAffineOpen V) :
     PreservesFiniteColimits (pullback V.ι) where
   preservesFiniteColimits _ _ _ := ⟨fun {D} ↦
@@ -228,15 +225,14 @@ lemma preservesFiniteColimits_pullback_ι (V : S.Opens) (hV : IsAffineOpen V) :
       ((colimitGluingData D).isColimit ⟨V, hV⟩).ofIsoColimit
         ((colimitGluingData D).mapCoconePullbackIso ⟨V, hV⟩).symm⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {U : Scheme.{u}} (f : U ⟶ S) [IsOpenImmersion f] [IsAffine U] :
     PreservesFiniteColimits (pullback f) := by
   have := preservesFiniteColimits_pullback_ι f.opensRange (isAffineOpen_opensRange f)
   let iso : pullback f ≅ pullback f.opensRange.ι ⋙ pullback f.isoOpensRange.hom :=
-    MorphismProperty.Over.pullbackComp (P := @IsAffineHom) (Q := ⊤) f.isoOpensRange.hom
+    MorphismProperty.Over.pullbackComp (P := affineHom) (Q := ⊤) f.isoOpensRange.hom
       f.opensRange.ι f (by simp)
   have : (pullback f.isoOpensRange.hom).IsEquivalence :=
-    inferInstanceAs (MorphismProperty.Over.pullback @IsAffineHom ⊤ _).IsEquivalence
+    inferInstanceAs (MorphismProperty.Over.pullback affineHom ⊤ _).IsEquivalence
   exact ⟨fun J _ _ ↦ preservesColimitsOfShape_of_natIso iso.symm⟩
 
 end Colimits
