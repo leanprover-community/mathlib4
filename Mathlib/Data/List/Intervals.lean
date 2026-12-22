@@ -12,12 +12,10 @@ import Mathlib.Order.Lattice
 /-!
 # Intervals in ℕ
 
-This file defines intervals of naturals. `List.Ico m n` is the list of integers greater than `m`
-and strictly less than `n`.
+This file defines the intervals `List.Ico`, `List.Ioo` and `List.Icc` of natural numbers.
 
 ## TODO
 
-* Define `Ioo` and `Icc`, state basic lemmas about them.
 * Also do the versions for integers?
 * One could generalise even further, defining 'locally finite partial orders', for which
   `Set.Ico a b` is `[Finite]`, and 'locally finite total orders', for which there is a list model.
@@ -198,5 +196,54 @@ theorem trichotomy (n a b : ℕ) : n < a ∨ b ≤ n ∨ n ∈ Ico a b := by
   grind [mem]
 
 end Ico
+
+/-- `Ioo n m` is the list of natural numbers `n < x < m`. -/
+def Ioo (n m : ℕ) : List ℕ :=
+  range' (n + 1) (m - (n + 1))
+
+namespace Ioo
+
+@[simp]
+theorem self_empty {a : ℕ} : Ioo a a = [] := by
+  rw [Ioo]
+  simp
+
+@[simp]
+theorem length (n m : ℕ) : List.length (Ioo n m) = m - n - 1 := by
+  rw [Ioo]
+  simp
+  rfl
+
+@[simp]
+theorem mem {n m x : ℕ} : x ∈ Ioo n m ↔ n < x ∧ x < m := by
+  rw [Ioo]
+  simp only [mem_range'_1]
+  omega
+
+end Ioo
+
+/-- `Icc n m` is the list of natural numbers `n ≤ x ≤ m`. -/
+def Icc (n m : ℕ) : List ℕ :=
+  range' n (m + 1 - n)
+
+namespace Icc
+
+@[simp]
+theorem self_singleton {a : ℕ} : Icc a a = [a] := by
+  rw [Icc]
+  simp
+
+@[simp]
+theorem length (n m : ℕ) : List.length (Icc n m) = m + 1 - n := by
+  rw [Icc]
+  simp
+
+@[simp]
+theorem mem {n m x : ℕ} : x ∈ Icc n m ↔ n ≤ x ∧ x ≤ m := by
+  rw [Icc]
+  simp only [mem_range'_1, and_congr_right_iff]
+  omega
+
+end Icc
 
 end List
