@@ -11,13 +11,36 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 /-!
 # Discrete measures on countably many measurable points
 
+`Measure.IsDiscrete μ` only says that `μ` is a sum of weighted Dirac measures. In order to work
+with such a measure in measure theory, one typically needs in addition that `μ` is s-finite and
+that points are null measurable for `μ`. This file shows that these three conditions together say
+exactly that `μ` lives on countably many measurable points: there is a countable set `C` with
+`MeasurableSet {c}` for all `c ∈ C` and `μ Cᶜ = 0`.
+
+Under these conditions, discrete measures fit well into measure theory: every set is null
+measurable and every function is a.e.-measurable. Hence no measurability assumptions on functions
+or kernels are needed, e.g. for `map`, `bind` or integrals with respect to such a measure.
+
 ## Main statements
 
 * `Measure.isDiscrete_sFinite_nullMeasurable_iff`: `[μ.IsDiscrete] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]` holds if and only if there is a countable
-  set `C` of measurable points with `μ Cᶜ = 0`. Under these assumptions, every set is
-  null measurable (`Measure.IsDiscrete.nullMeasurableSet`) and every function is a.e.-measurable
-  (`Measure.IsDiscrete.aemeasurable`).
+  set `C` of measurable points with `μ Cᶜ = 0`.
+* `Measure.IsDiscrete.nullMeasurableSet`, `Measure.IsDiscrete.aemeasurable`: under these
+  assumptions, every set is null measurable and every function is a.e.-measurable.
+* `Measure.isDiscrete_of_measure_compl_eq_zero`, `sFinite_of_countable`,
+  `measurableSingletonClass_nullMeasurableSpace_of_countable`: conversely, a measure living on
+  countably many measurable points satisfies the three conditions.
+
+## Implementation notes
+
+We do not introduce a class for measures living on countably many measurable points. Instead,
+results assume the three instances `[μ.IsDiscrete] [SFinite μ]
+[MeasurableSingletonClass (NullMeasurableSpace α μ)]`, which are inferred for the usual
+constructions, and use `Measure.IsDiscrete.exists_countable` to obtain the countable set. The three
+conditions are independent: the counting measure on `ℝ` is discrete and has measurable points, but
+is not s-finite; on a type with at least two points and the trivial σ-algebra, `dirac a` is a
+discrete probability measure, but its points are not null measurable.
 -/
 
 @[expose] public section
