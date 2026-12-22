@@ -980,9 +980,14 @@ variable (R) in
 lemma vle_one_of_isIntegerRing [IsIntegerRing R] (x : R) : x ≤ᵥ 1 := by
   simpa using smul_vle x (1 : R)
 
-lemma IsIntegerSMul.of_forall_smul_one_vle_one {O : Type*} [SMul O R] [IsScalarTower O R R]
-    (h : ∀ o : O, o • (1 : R) ≤ᵥ 1) : IsIntegerSMul O R where
-  smul_vle o x := by
+lemma isIntegerSMul_iff_forall_smul_one_vle_one {O : Type*} [SMul O R] [IsScalarTower O R R] :
+    IsIntegerSMul O R ↔ ∀ o : O, o • (1 : R) ≤ᵥ 1 := by
+  constructor
+  · intro _ o
+    exact smul_vle o 1
+  · intro h
+    constructor
+    intro o x
     rw [← one_mul x, ← smul_mul_assoc]
     exact mul_vle_mul_left (h o) _
 
@@ -1319,7 +1324,7 @@ def mapPosSubmonoid : posSubmonoid A →* posSubmonoid B where
   map_mul' := by simp
 
 instance [ValuativeRel.IsIntegerRing A] : IsIntegerSMul A B :=
-  .of_forall_smul_one_vle_one fun a ↦ by
+  isIntegerSMul_iff_forall_smul_one_vle_one.mpr fun a ↦ by
     simpa [Algebra.smul_def] using
       (vle_iff_vle (B := B)).mpr (vle_one_of_isIntegerRing A a)
 

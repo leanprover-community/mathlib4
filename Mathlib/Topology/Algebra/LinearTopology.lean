@@ -167,6 +167,14 @@ instance [DiscreteTopology M] : IsLinearTopology R M :=
     exact hasBasis_pure _
   mk_of_hasBasis R this
 
+theorem _root_.Topology.IsInducing.isLinearTopology {N : Type*} [AddCommGroup N] [Module R N]
+    [TopologicalSpace N] [IsLinearTopology R N] (f : M →ₗ[R] N) (hf : Topology.IsInducing f) :
+    IsLinearTopology R M := by
+  refine .mk_of_hasBasis R (p := fun N' : Submodule R N ↦ (N' : Set N) ∈ 𝓝 0)
+    (s := fun N' ↦ N'.comap f) ?_
+  rw [hf.nhds_eq_comap, map_zero]
+  exact (hasBasis_submodule R).comap _
+
 variable (R R') in
 open Set Pointwise in
 /-- Assume that `M` is a module over two rings `R` and `R'`, and that its topology

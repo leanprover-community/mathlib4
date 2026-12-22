@@ -315,6 +315,51 @@ end integer
 
 end Field
 
+section SMul
+
+variable {R O Γ₀ : Type*} [Ring R] [Semiring O] [Module O R] [LinearOrderedCommGroupWithZero Γ₀]
+  (v : Valuation R Γ₀) (h : ∀ (o : O) (x : R), v (o • x) ≤ v x)
+
+/-- The closed ball of radius `γ` around `0`, as an `O`-submodule of `R`, for any ring `O` acting
+on `R` without increasing the valuation. -/
+def leSubmoduleOfSMulLe (γ : Γ₀) : Submodule O R where
+  __ := leAddSubgroup v γ
+  smul_mem' o x hx := (h o x).trans hx
+
+/-- The open ball of radius `γ` around `0`, as an `O`-submodule of `R`, for any ring `O` acting
+on `R` without increasing the valuation. -/
+def ltSubmoduleOfSMulLe (γ : Γ₀ˣ) : Submodule O R where
+  __ := ltAddSubgroup v γ
+  smul_mem' o x hx := (h o x).trans_lt hx
+
+lemma leSubmoduleOfSMulLe_monotone : Monotone (leSubmoduleOfSMulLe v h) :=
+  leAddSubgroup_monotone v
+
+lemma ltSubmoduleOfSMulLe_monotone : Monotone (ltSubmoduleOfSMulLe v h) :=
+  ltAddSubgroup_monotone v
+
+lemma ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe (γ : Γ₀ˣ) :
+    ltSubmoduleOfSMulLe v h γ ≤ leSubmoduleOfSMulLe v h γ :=
+  ltAddSubgroup_le_leAddSubgroup v γ
+
+variable {v} in
+@[simp]
+lemma mem_leSubmoduleOfSMulLe_iff {γ : Γ₀} {x : R} :
+    x ∈ leSubmoduleOfSMulLe v h γ ↔ v x ≤ γ :=
+  Iff.rfl
+
+variable {v} in
+@[simp]
+lemma mem_ltSubmoduleOfSMulLe_iff {γ : Γ₀ˣ} {x : R} :
+    x ∈ ltSubmoduleOfSMulLe v h γ ↔ v x < γ :=
+  Iff.rfl
+
+/-- The integers of `v` act on `R` without increasing the valuation. -/
+lemma valuation_integer_smul_le (o : v.integer) (x : R) : v (o • x) ≤ v x := by
+  simpa [Subring.smul_def] using mul_le_of_le_one_of_le o.prop le_rfl
+
+end SMul
+
 section Ideal
 
 variable {R : Type u} {Γ₀ : Type v} [Ring R] [LinearOrderedCommGroupWithZero Γ₀]
@@ -323,35 +368,34 @@ local notation "𝓞" => v.integer
 
 /-- The `v.integer`-submodule of `R` of elements whose valuation is less than or equal to a
 certain value. -/
-def leSubmodule (γ : Γ₀) : Submodule 𝓞 R where
-  __ := leAddSubgroup v γ
-  smul_mem' r x h := by
-    simpa [Subring.smul_def] using mul_le_of_le_one_of_le r.prop h
+abbrev leSubmodule (γ : Γ₀) : Submodule 𝓞 R :=
+  leSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ
 
 /-- The `v.integer`-submodule of `R` of elements whose valuation is less than a certain unit. -/
-def ltSubmodule (γ : Γ₀ˣ) : Submodule 𝓞 R where
-  __ := ltAddSubgroup v γ
-  smul_mem' r x h := by
-    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.prop h
+abbrev ltSubmodule (γ : Γ₀ˣ) : Submodule 𝓞 R :=
+  ltSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ
 
+@[deprecated leSubmoduleOfSMulLe_monotone +typeChanged (since := "2026-12-22")]
 lemma leSubmodule_monotone : Monotone (leSubmodule v) :=
   leAddSubgroup_monotone v
 
+@[deprecated ltSubmoduleOfSMulLe_monotone +typeChanged (since := "2026-12-22")]
 lemma ltSubmodule_monotone : Monotone (ltSubmodule v) :=
   ltAddSubgroup_monotone v
 
+@[deprecated ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe +typeChanged (since := "2026-12-22")]
 lemma ltSubmodule_le_leSubmodule (γ : Γ₀ˣ) :
     ltSubmodule v γ ≤ leSubmodule v (γ : Γ₀) :=
   ltAddSubgroup_le_leAddSubgroup v γ
 
 variable {v} in
-@[simp]
+@[deprecated mem_leSubmoduleOfSMulLe_iff +typeChanged (since := "2026-12-22")]
 lemma mem_leSubmodule_iff {γ : Γ₀} {x : R} :
     x ∈ leSubmodule v γ ↔ v x ≤ γ :=
   Iff.rfl
 
 variable {v} in
-@[simp]
+@[deprecated mem_ltSubmoduleOfSMulLe_iff +typeChanged (since := "2026-12-22")]
 lemma mem_ltSubmodule_iff {γ : Γ₀ˣ} {x : R} :
     x ∈ ltSubmodule v γ ↔ v x < γ :=
   Iff.rfl
@@ -373,7 +417,7 @@ lemma leSubmodule_v_le_of_mem {K : Type*} [Field K] (v : Valuation K Γ₀)
 lemma ltSubmodule_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
     {S : Submodule v.integer K} {x : K} (hx : x ∈ S) (hxv : v x ≠ 0) :
     ltSubmodule v (Units.mk0 _ hxv) ≤ S :=
-  (leSubmodule_v_le_of_mem v hx).trans' (ltSubmodule_le_leSubmodule _ _)
+  (leSubmodule_v_le_of_mem v hx).trans' (ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe _ _ _)
 
 -- the ideals do not use the submodules due to `Submodule.comap _ (Algebra.linearMap _ _)`
 -- requiring commutativity
@@ -430,7 +474,8 @@ lemma leIdeal_map_algebraMap_eq_leSubmodule_min {K : Type*} [Field K] (v : Valua
     (γ : Γ₀) :
     Submodule.map (Algebra.linearMap _ _) (leIdeal v γ) = leSubmodule v (min 1 γ) := by
   ext x
-  simp only [Submodule.mem_map, mem_leIdeal_iff, Algebra.linearMap_apply, mem_leSubmodule_iff]
+  simp only [Submodule.mem_map, mem_leIdeal_iff, Algebra.linearMap_apply,
+    mem_leSubmoduleOfSMulLe_iff]
   constructor
   · rintro ⟨y, hy, rfl⟩
     rcases min_cases 1 γ with ⟨h, _⟩ | ⟨h, _⟩
@@ -460,60 +505,5 @@ lemma ltIdeal_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
   (leIdeal_v_le_of_mem v hx).trans' (ltIdeal_le_leIdeal _ _)
 
 end Ideal
-
-section SMul
-
-variable {R O Γ₀ : Type*} [Ring R] [Semiring O] [Module O R] [LinearOrderedCommGroupWithZero Γ₀]
-  (v : Valuation R Γ₀) (h : ∀ (o : O) (x : R), v (o • x) ≤ v x)
-
-/-- The closed ball of radius `γ` around `0`, as an `O`-submodule of `R`, for any ring `O` acting
-on `R` without increasing the valuation. This generalizes `Valuation.leSubmodule`, which is the
-case `O = v.integer`. -/
-def leSubmoduleOfSMulLe (γ : Γ₀) : Submodule O R where
-  __ := leAddSubgroup v γ
-  smul_mem' o x hx := (h o x).trans hx
-
-/-- The open ball of radius `γ` around `0`, as an `O`-submodule of `R`, for any ring `O` acting
-on `R` without increasing the valuation. This generalizes `Valuation.ltSubmodule`, which is the
-case `O = v.integer`. -/
-def ltSubmoduleOfSMulLe (γ : Γ₀ˣ) : Submodule O R where
-  __ := ltAddSubgroup v γ
-  smul_mem' o x hx := (h o x).trans_lt hx
-
-lemma leSubmoduleOfSMulLe_monotone : Monotone (leSubmoduleOfSMulLe v h) :=
-  leAddSubgroup_monotone v
-
-lemma ltSubmoduleOfSMulLe_monotone : Monotone (ltSubmoduleOfSMulLe v h) :=
-  ltAddSubgroup_monotone v
-
-lemma ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe (γ : Γ₀ˣ) :
-    ltSubmoduleOfSMulLe v h γ ≤ leSubmoduleOfSMulLe v h γ :=
-  ltAddSubgroup_le_leAddSubgroup v γ
-
-variable {v} in
-@[simp]
-lemma mem_leSubmoduleOfSMulLe_iff {γ : Γ₀} {x : R} :
-    x ∈ leSubmoduleOfSMulLe v h γ ↔ v x ≤ γ :=
-  Iff.rfl
-
-variable {v} in
-@[simp]
-lemma mem_ltSubmoduleOfSMulLe_iff {γ : Γ₀ˣ} {x : R} :
-    x ∈ ltSubmoduleOfSMulLe v h γ ↔ v x < γ :=
-  Iff.rfl
-
-/-- The integers of `v` act on `R` without increasing the valuation. -/
-lemma valuation_integer_smul_le (o : v.integer) (x : R) : v (o • x) ≤ v x := by
-  simpa [Subring.smul_def] using mul_le_of_le_one_of_le o.prop le_rfl
-
-lemma leSubmoduleOfSMulLe_integer (γ : Γ₀) :
-    leSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ = leSubmodule v γ :=
-  rfl
-
-lemma ltSubmoduleOfSMulLe_integer (γ : Γ₀ˣ) :
-    ltSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ = ltSubmodule v γ :=
-  rfl
-
-end SMul
 
 end Valuation

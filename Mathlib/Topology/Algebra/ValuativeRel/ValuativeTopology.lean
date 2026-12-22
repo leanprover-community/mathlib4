@@ -490,28 +490,6 @@ end Field
 
 end TopologicalSpace
 
-section Integers
-
-variable {R O : Type*} [CommRing R] [ValuativeRel R] [CommRing O] [Algebra O R] {v : Valuation R Γ₀}
-
-theorem Integers.of_compatible [v.Compatible] (hO : v.Integers O) :
-    (valuation R).Integers O where
-  hom_inj := hO.hom_inj
-  map_le_one x := (valuation R).vle_one_iff.mp <| v.vle_one_iff.mpr <| hO.map_le_one x
-  exists_of_le_one _ h :=
-    hO.exists_of_le_one <| v.vle_one_iff.mp <| (valuation R).vle_one_iff.mpr h
-
-theorem Integers.isIntegerSMul (hO : (valuation R).Integers O) :
-    IsIntegerSMul O R where
-  smul_vle _ _ := (valuation R).vle_iff_le.mpr hO.smul_le
-
-/-- The ring of integers of `R` acts on `R` by integers. -/
-instance : IsIntegerSMul (valuation R).integer R where
-  smul_vle o x :=
-    (Valuation.vle_iff_le (valuation R)).mpr ((valuation R).valuation_integer_smul_le o x)
-
-end Integers
-
 end Valuation
 
 namespace IsValuativeTopology
