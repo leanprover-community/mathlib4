@@ -53,7 +53,7 @@ noncomputable section
 
 open Complex Filter Asymptotics Real Set MeasureTheory
 
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 namespace HurwitzZeta
 
@@ -359,6 +359,50 @@ lemma completedCosZeta_neg (a : UnitAddCircle) (s : ℂ) :
     completedCosZeta (-a) s = completedCosZeta a s := by
   simp [completedCosZeta]
 
+/-- Conjugation symmetry for `completedHurwitzZetaEven₀`. -/
+@[simp]
+lemma completedHurwitzZetaEven₀_conj (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven₀ a (conj s) = conj (completedHurwitzZetaEven₀ a s) := by
+  rw [completedHurwitzZetaEven₀, completedHurwitzZetaEven₀, map_div₀, map_ofNat,
+    show conj s / 2 = conj (s / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzEvenFEPair a).Λ₀_conj (fun _ _ ↦ by simp [hurwitzEvenFEPair])
+    (by simp [hurwitzEvenFEPair]) (by simp [hurwitzEvenFEPair]) (by simp [hurwitzEvenFEPair]) _
+
+/-- Conjugation symmetry for `completedHurwitzZetaEven`. -/
+@[simp]
+lemma completedHurwitzZetaEven_conj (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaEven a (conj s) = conj (completedHurwitzZetaEven a s) := by
+  rw [completedHurwitzZetaEven, completedHurwitzZetaEven, map_div₀, map_ofNat,
+    show conj s / 2 = conj (s / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzEvenFEPair a).Λ_conj (fun _ _ ↦ by simp [hurwitzEvenFEPair])
+    (by simp [hurwitzEvenFEPair]) (by simp [hurwitzEvenFEPair]) (by simp [hurwitzEvenFEPair]) _
+
+/-- Conjugation symmetry for `completedCosZeta₀`. -/
+@[simp]
+lemma completedCosZeta₀_conj (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta₀ a (conj s) = conj (completedCosZeta₀ a s) := by
+  rw [completedCosZeta₀, completedCosZeta₀, map_div₀, map_ofNat,
+    show conj s / 2 = conj (s / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzEvenFEPair a).symm.Λ₀_conj (fun _ _ ↦ by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair]) _
+
+/-- Conjugation symmetry for `completedCosZeta`. -/
+@[simp]
+lemma completedCosZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    completedCosZeta a (conj s) = conj (completedCosZeta a s) := by
+  rw [completedCosZeta, completedCosZeta, map_div₀, map_ofNat,
+    show conj s / 2 = conj (s / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzEvenFEPair a).symm.Λ_conj (fun _ _ ↦ by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair])
+    (by simp [WeakFEPair.symm, hurwitzEvenFEPair]) _
+
 @[simp]
 lemma completedCosZeta₀_neg (a : UnitAddCircle) (s : ℂ) :
     completedCosZeta₀ (-a) s = completedCosZeta₀ a s := by
@@ -602,6 +646,17 @@ lemma hurwitzZetaEven_neg (a : UnitAddCircle) (s : ℂ) :
     hurwitzZetaEven (-a) s = hurwitzZetaEven a s := by
   simp [hurwitzZetaEven]
 
+/-- Conjugation symmetry for `hurwitzZetaEven`. -/
+@[simp]
+lemma hurwitzZetaEven_conj (a : UnitAddCircle) (s : ℂ) :
+    hurwitzZetaEven a (conj s) = conj (hurwitzZetaEven a s) := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · simp only [map_zero, hurwitzZetaEven_apply_zero]
+    split_ifs <;> simp [map_ofNat]
+  · rw [hurwitzZetaEven_def_of_ne_or_ne (.inr ((map_ne_zero _).mpr hs)),
+      hurwitzZetaEven_def_of_ne_or_ne (.inr hs), map_div₀, completedHurwitzZetaEven_conj,
+      Gammaℝ_conj]
+
 /-- The trivial zeroes of the even Hurwitz zeta function. -/
 theorem hurwitzZetaEven_neg_two_mul_nat_add_one (a : UnitAddCircle) (n : ℕ) :
     hurwitzZetaEven a (-2 * (n + 1)) = 0 := by
@@ -706,6 +761,15 @@ lemma cosZeta_apply_zero (a : UnitAddCircle) : cosZeta a 0 = -1 / 2 :=
 lemma cosZeta_neg (a : UnitAddCircle) (s : ℂ) :
     cosZeta (-a) s = cosZeta a s := by
   simp [cosZeta]
+
+/-- Conjugation symmetry for `cosZeta`. -/
+@[simp]
+lemma cosZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    cosZeta a (conj s) = conj (cosZeta a s) := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · simp [cosZeta_apply_zero, map_ofNat]
+  · rw [cosZeta, Function.update_of_ne ((map_ne_zero _).mpr hs), Function.update_of_ne hs,
+      map_div₀, completedCosZeta_conj, Gammaℝ_conj]
 
 /-- The trivial zeroes of the cosine zeta function. -/
 theorem cosZeta_neg_two_mul_nat_add_one (a : UnitAddCircle) (n : ℕ) :
