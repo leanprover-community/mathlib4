@@ -27,7 +27,7 @@ as an alternating sum (indexed by the symmetric group in `n + 1` letters) of
 simplices obtained by subdividing `s`.
 
 ## References
-* [Allen Hatcher, *Algebraic topology*, §2.1][hatcher02]
+* {cite "hatcher02"}[Allen Hatcher, *Algebraic topology*], §2.1
 
 -/
 
