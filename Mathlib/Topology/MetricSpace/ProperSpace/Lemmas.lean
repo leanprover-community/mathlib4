@@ -55,8 +55,8 @@ and `closedBall x r \ s` is closed,
 then `s` includes an annulus `closedBall x r \ ball x r'` for some `r' < r`. -/
 theorem Metric.exists_lt_closedBall_diff_ball_subset (hs : IsClosed (closedBall x r \ s))
     (hsph : sphere x r ⊆ s) : ∃ r' < r, closedBall x r \ ball x r' ⊆ s := by
-  obtain ⟨r', hr'r, hr'⟩ := exists_lt_subset_ball hs
-    (by rwa [sdiff_subset_comm, closedBall_sdiff_ball])
+  obtain ⟨r', hr'r, hr'⟩ : ∃ r' < r, closedBall x r \ s ⊆ ball x r' :=
+    exists_lt_subset_ball hs <| by rwa [sdiff_subset_comm, closedBall_sdiff_ball]
   grind
 
 /-- Let `f` and `g` be functions continuous on a closed ball in a proper space.
