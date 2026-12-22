@@ -102,15 +102,7 @@ lemma CovariantDerivative.lift_vec_apply {v : TotalSpace F V} (u : TangentSpace%
 @[simp]
 lemma CovariantDerivative.lift_vec_mem_horiz {v : TotalSpace F V} (u : TangentSpace% v.proj) :
     cov.lift_vec v u ∈ cov.horiz v := by
-  let t := trivializationAt F V v.proj
-  have hcov := cov.isCovariantDerivativeOn_pushCovDer t
-  let tlift := hcov.lift_vec v.proj (t v).2
-  rw [lift_vec_apply, CovariantDerivative.mem_horiz_iff_proj]
-  -- TODO: cleanup
-  simp only [proj, IsCovariantDerivativeOn.lift_vec_apply, ContinuousLinearMap.coe_comp,
-             Function.comp_apply]
-  rw [t.deriv_derivInv_apply mem_trivializationAt_proj_source]
-  simp
+  simp [lift_vec_apply, CovariantDerivative.mem_horiz_iff_proj, proj]
 
 @[simp]
 lemma CovariantDerivative.proj_lift_vec {v : TotalSpace F V} (u : TangentSpace% v.proj) :
