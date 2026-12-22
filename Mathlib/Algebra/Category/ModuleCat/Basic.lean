@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2019 Robert A. Spencer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert A. Spencer, Markus Himmel
+Authors: Robert A. Spencer, Julia Himmel
 -/
 module
 
@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
-
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The category of `R`-modules
@@ -39,7 +34,6 @@ Similarly, given an isomorphism `f : M ≅ N` use `f.toLinearEquiv` and given a 
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -319,7 +313,7 @@ instance : Zero (M ⟶ N) where
 instance : SMul ℕ (M ⟶ N) where
   smul n f := ⟨n • f.hom⟩
 
-@[simp] lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
+lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
 instance : Neg (M ⟶ N) where
   neg f := ⟨-f.hom⟩
@@ -334,7 +328,7 @@ instance : Sub (M ⟶ N) where
 instance : SMul ℤ (M ⟶ N) where
   smul n f := ⟨n • f.hom⟩
 
-@[simp] lemma hom_zsmul (n : ℤ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
+lemma hom_zsmul (n : ℤ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
 instance : AddCommGroup (M ⟶ N) :=
   Function.Injective.addCommGroup (Hom.hom) hom_injective

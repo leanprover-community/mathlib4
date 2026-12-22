@@ -19,7 +19,6 @@ import Mathlib.CategoryTheory.Limits.Preorder
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 
-
 noncomputable section
 
 open TopologicalSpace CategoryTheory Opposite Topology
@@ -346,7 +345,7 @@ lemma _root_.AlgebraicGeometry.IsOpenImmersion.of_isLocalization {R S} [CommRing
     (Submonoid.powers f) S (Localization.Away f)).symm.toAlgHom.toRingHom) :=
     inferInstanceAs (IsIso (IsLocalization.algEquiv
       (Submonoid.powers f) S (Localization.Away f)).toRingEquiv.toCommRingCatIso.inv)
-  simp only [AlgHom.toRingHom_eq_coe, AlgEquiv.toAlgHom_toRingHom] at H ⊢
+  simp only [AlgEquiv.toRingHom_toAlgHom] at H ⊢
   infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
@@ -865,6 +864,7 @@ set_option backward.isDefEq.respectTransparency.types false in
   Y ---g---> Z
 
 ```
+
 is a pullback square and `g` is an open immersion, then the stalk map induced by `snd` at `p`
 is isomorphic to the stalk map of `f` at `fst p`.
 -/

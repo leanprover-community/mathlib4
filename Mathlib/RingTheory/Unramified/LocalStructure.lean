@@ -23,15 +23,15 @@ As a corollary, we also obtain results about the local structure of etale and sm
 
 ## Main definition and results
 
-- `HasStandardEtaleSurjectionOn`: The predicate
+* `HasStandardEtaleSurjectionOn`: The predicate
   "there exists a standard etale algebra `A` over `R` that surjects onto `S[1/f]`".
-- `Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`:
+* `Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`:
   If `S` is a finite type `R`-algebra that is unramified at a prime `p`, then
   there exists a standard etale algebra over `R` that surjects onto `S[1/f]` for some `f ∉ p`.
-- `Algebra.IsEtaleAt.exists_isStandardEtale`:
+* `Algebra.IsEtaleAt.exists_isStandardEtale`:
   If `S` is a finitely presented `R`-algebra that is etale at a prime `p`, then
   `S[1/f]` is standard etale for some `f ∉ p`.
-- `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`:
+* `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`:
   If `S` is a finitely presented `R`-algebra that is smooth at a prime `p`, then
   there exists some `f ∉ p` such that `S[1/f]` is `R`-isomorphic to a standard etale algebra
   over `R[x₁,...,xₙ]`.
@@ -298,7 +298,7 @@ lemma exists_primesOver_under_adjoin_eq_singleton_and_residueField_bijective
     rw [← AlgHom.range_eq_top, ← top_le_iff, ← ht]
     refine adjoin_singleton_le ?_
     use algebraMap (R[t]) _ ⟨t, self_mem_adjoin_singleton _ _⟩
-    rw [AlgHom.toRingHom_eq_coe, IsScalarTower.coe_toAlgHom, ← IsScalarTower.algebraMap_apply]
+    rw [IsScalarTower.toRingHom_toAlgHom, ← IsScalarTower.algebraMap_apply]
     rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -313,7 +313,7 @@ private lemma exists_hasStandardEtaleSurjectionOn_of_finite
   let := Localization.AtPrime.algebraOfLiesOver Q' Q
   have : Module.Finite S' S := .of_restrictScalars_finite R _ _
   have : IsUnramifiedAt S' Q := .of_restrictScalars R _
-  have hφ : Function.Bijective (Localization.localRingHom Q' Q S'.val rfl) :=
+  have hφ : Function.Bijective (Localization.localRingHom Q' Q S'.val.toRingHom rfl) :=
     ⟨Localization.localRingHom_injective_of_primesOver_eq_singleton hQ',
       Localization.localRingHom_surjective_of_primesOver_eq_singleton hQ' hQ'Q.2⟩
   obtain ⟨r, hrQ', H⟩ := Localization.exists_awayMap_bijective_of_residueField_surjective hQ' hQ'Q.2

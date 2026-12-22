@@ -71,9 +71,11 @@ protected theorem HasSubst.X (t : τ) :
     HasSubst (MvPowerSeries.X t : MvPowerSeries τ S) := by
   simp [HasSubst]
 
-/-- The univariate `X : R⟦X⟧` can be substituted in power series
+/--
+The univariate `X : R⟦X⟧` can be substituted in power series
 
-This lemma is added because `simp` doesn't find it from `HasSubst.X`. -/
+This lemma is added because `simp` doesn't find it from `HasSubst.X`.
+-/
 protected theorem HasSubst.X' : HasSubst (X : R⟦X⟧) :=
   HasSubst.X _
 
@@ -105,7 +107,6 @@ variable {f g : MvPowerSeries τ R}
 theorem HasSubst.add (hf : HasSubst f) (hg : HasSubst g) :
     HasSubst (f + g) :=
   (Commute.all _ _).isNilpotent_add hf hg
-
 
 theorem HasSubst.mul_left (hf : HasSubst f) :
     HasSubst (f * g) := by
@@ -176,10 +177,12 @@ theorem coe_substAlgHom (ha : HasSubst a) :
   MvPowerSeries.coe_substAlgHom ha.const
 
 attribute [local instance] DiscreteTopology.instContinuousSMul in
-/-- Rewrite `PowerSeries.substAlgHom` as `PowerSeries.aeval`.
+/--
+Rewrite `PowerSeries.substAlgHom` as `PowerSeries.aeval`.
 
 Its use is discouraged because it introduces a topology and might lead
-into awkward comparisons. -/
+into awkward comparisons.
+-/
 theorem substAlgHom_eq_aeval
     [UniformSpace R] [DiscreteUniformity R] [UniformSpace S] [DiscreteUniformity S]
     (ha : HasSubst a) :
@@ -408,7 +411,12 @@ lemma rescale_eq_subst (r : R) (f : PowerSeries R) :
 noncomputable abbrev rescaleAlgHom (r : R) : R⟦X⟧ →ₐ[R] R⟦X⟧ :=
   MvPowerSeries.rescaleAlgHom (fun _ ↦ r)
 
-theorem coe_rescaleAlgHom (r : R) : rescaleAlgHom r = rescale r := by
+theorem toRingHom_rescaleAlgHom (r : R) : (rescaleAlgHom r).toRingHom = rescale r := by
+  ext f
+  rw [rescale_eq, AlgHom.coe_toRingHom, MvPowerSeries.rescaleAlgHom_apply]
+
+@[deprecated toRingHom_rescaleAlgHom +typeChanged (since := "2026-12-09")]
+theorem coe_rescaleAlgHom (r : R) : RingHom.ofClass (rescaleAlgHom r) = rescale r := by
   ext f
   rw [rescale_eq, RingHom.coe_coe, MvPowerSeries.rescaleAlgHom_apply]
 
@@ -448,10 +456,12 @@ def substInvFun : ℕ → R
   | n + 1 => - ⅟(P.coeff 1) *
       (coeff (n + 1) (P.subst (∑ i : Fin (n + 1), C (substInvFun i.val) * X ^ i.val)))
 
-/-- Given a power series `P = u • X + O(X²)` with `u` invertible,
+/--
+Given a power series `P = u • X + O(X²)` with `u` invertible,
 this is the power series `Q` such that `P(Q(X)) = X`. See `PowerSeries.subst_substInv_right`.
 
-See also `PowerSeries.substInvOfIsUnit` for a variant using `IsUnit`. -/
+See also `PowerSeries.substInvOfIsUnit` for a variant using `IsUnit`.
+-/
 noncomputable
 def substInv : PowerSeries R := .mk (substInvFun P)
 
@@ -460,7 +470,7 @@ lemma coeff_subst_sum_C_substInvFun_mul_X_pow_sub_X (n : ℕ) :
     coeff n (P.subst (∑ i : Fin (n + 1), C (substInvFun P i.val) * X ^ i.val) - X) = 0 := by
   obtain (_ | _ | n) := n
   · rw [map_sub, coeff_subst']
-    · simp +contextual [finsum_eq_single (a := 0), substInvFun, zero_pow_eq, hP]
+    · simp [finsum_eq_single (a := 0), substInvFun, zero_pow_eq, hP]
     · simp [substInvFun, HasSubst]
   · rw [map_sub, coeff_subst']
     · rw [finsum_eq_single (a := 1)]
@@ -499,7 +509,7 @@ lemma coeff_subst_sum_C_substInvFun_mul_X_pow_sub_X (n : ℕ) :
             rw [coeff_subst']
             · rfl
             · simp [HasSubst, ← PowerSeries.constantCoeff.eq_def, hB']
-          · simp +contextual
+          · simp
         · refine .subset (Set.finite_Iio (n + 3)) fun i ↦ ?_
           obtain ⟨B, rfl⟩ : X ∣ B := by rwa [X_dvd_iff]
           simp +contextual [mul_pow, coeff_X_pow_mul', Nat.lt_succ_iff]
@@ -554,11 +564,13 @@ section IsUnit
 
 variable (P : R⟦X⟧) (hP : P.constantCoeff = 0) (hP' : IsUnit (P.coeff 1))
 
-/-- Given a power series `P = u • X + O(X²)` with `u` is an unit in ring `R`,
+/--
+Given a power series `P = u • X + O(X²)` with `u` is an unit in ring `R`,
 this is the power series `Q` such that `P(Q(X)) = X`.
 See `PowerSeries.subst_substInvOfIsUnit_right`.
 
-See also `PowerSeries.substInv` for a variant using `Invertible`. -/
+See also `PowerSeries.substInv` for a variant using `Invertible`.
+-/
 noncomputable
 def substInvOfIsUnit : PowerSeries R :=
   letI := hP'.invertible

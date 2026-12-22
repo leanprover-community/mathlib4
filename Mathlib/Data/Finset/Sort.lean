@@ -24,8 +24,7 @@ open Multiset Nat
 
 variable {α β : Type*}
 
-/-! ### sort -/
-
+/-! ## sort -/
 
 section sort
 

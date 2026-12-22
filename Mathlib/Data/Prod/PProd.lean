@@ -8,15 +8,11 @@ module
 import Batteries.Logic
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extra facts about `PProd`
 -/
 
 @[expose] public section
-
 
 open Function
 
