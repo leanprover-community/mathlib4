@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Localization.Ideal
 
-import Mathlib.RingTheory.Localization.Basic
-
 /-!
 # Localizations of commutative rings at the complement of a prime ideal
 
@@ -299,7 +297,7 @@ For an `R`-algebra homomorphism `f : S →ₐ[R] P` and prime ideals `I = f⁻¹
 See `localAlgHom'` for a variant where the base ring `R` is also localized.
 -/
 noncomputable def localAlgHom [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal P) [J.IsPrime]
-    (f : S →ₐ[R] P) (hIJ : I = J.comap f) :
+    (f : S →ₐ[R] P) (hIJ : I = J.comap f.toRingHom) :
     Localization.AtPrime I →ₐ[R] Localization.AtPrime J where
   __ := localRingHom I J f.toRingHom hIJ
   commutes' r := by
@@ -308,7 +306,7 @@ noncomputable def localAlgHom [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal
 
 variable {S} in
 @[simp] lemma localAlgHom_apply [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal P) [J.IsPrime]
-    (f : S →ₐ[R] P) (hIJ : I = J.comap f) (x) :
+    (f : S →ₐ[R] P) (hIJ : I = J.comap f.toRingHom) (x) :
     localAlgHom I J f hIJ x = localRingHom I J f.toRingHom hIJ x := rfl
 
 variable {S} in
@@ -319,7 +317,7 @@ See `localAlgEquiv'` for a variant where the base ring is also localized.
 -/
 @[simps]
 noncomputable def localAlgEquiv [Algebra R P] (I : Ideal S) [I.IsPrime] (J : Ideal P) [J.IsPrime]
-    (f : S ≃ₐ[R] P) (hIJ : I = J.comap f) :
+    (f : S ≃ₐ[R] P) (hIJ : I = J.comap f.toRingHom) :
     Localization.AtPrime I ≃ₐ[R] Localization.AtPrime J where
   __ := localAlgHom I J f.toAlgHom hIJ
   __ := localRingEquiv I J f.toRingEquiv hIJ
@@ -449,7 +447,7 @@ the induced algebra homomorphism from the localization of `S` at `J` to the loca
 See `localAlgHom` for a variant where the base ring `R` is not localized.
 -/
 @[simps!]
-noncomputable def localAlgHom' (f : S →ₐ[R] P) (h : J = K.comap f) :
+noncomputable def localAlgHom' (f : S →ₐ[R] P) (h : J = K.comap f.toRingHom) :
     Localization.AtPrime J →ₐ[Localization.AtPrime I] Localization.AtPrime K :=
   (localAlgHom J K f h).extendScalarsOfIsLocalization (Localization.AtPrime I) I.primeCompl
 
@@ -462,7 +460,7 @@ Isomorphic algebras have isomorphic localizations.
 See `localAlgEquiv` for a variant where the base ring is not localized.
 -/
 @[simps!]
-noncomputable def localAlgEquiv' (f : S ≃ₐ[R] P) (h : J = K.comap f) :
+noncomputable def localAlgEquiv' (f : S ≃ₐ[R] P) (h : J = K.comap f.toRingHom) :
     Localization.AtPrime J ≃ₐ[Localization.AtPrime I] Localization.AtPrime K :=
   (localAlgEquiv J K f h).extendScalarsOfIsLocalization (Localization.AtPrime I) I.primeCompl
 

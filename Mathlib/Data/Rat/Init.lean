@@ -22,7 +22,7 @@ This file is eligible to upstreaming to Batteries.
 @[inherit_doc] notation "ℚ" => Rat
 
 /-- Nonnegative rational numbers. -/
-def NNRat := Nonneg ℚ
+abbrev NNRat := Nonneg ℚ
 
 @[inherit_doc] notation "ℚ≥0" => NNRat
 

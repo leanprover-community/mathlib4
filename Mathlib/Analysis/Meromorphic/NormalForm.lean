@@ -340,7 +340,8 @@ theorem MeromorphicNFAt.zpow {f : 𝕜 → 𝕜} {n : ℤ} {x : 𝕜} (hf : Mero
     Pi.pow_def, (hf.analyticAt_of_ne_zero _).continuousAt.zpow₀]
 
 /-- If `f` is meromorphic in normal form, then so is its inverse. -/
-@[fun_prop] theorem MeromorphicNFAt.inv {f : 𝕜 → 𝕜} (hf : MeromorphicNFAt f x) :
+@[to_fun (attr := fun_prop)]
+theorem MeromorphicNFAt.inv {f : 𝕜 → 𝕜} (hf : MeromorphicNFAt f x) :
     MeromorphicNFAt f⁻¹ x := by
   simp only [meromorphicNFAt_iff_meromorphicAt_and, meromorphicOrderAt_inv, neg_eq_zero,
     Pi.inv_apply, inv_eq_zero, MeromorphicAt.inv_iff, ne_eq]
@@ -351,6 +352,7 @@ theorem MeromorphicNFAt.zpow {f : 𝕜 → 𝕜} {n : ℤ} {x : 𝕜} (hf : Mero
 @[simp] theorem meromorphicNFAt_inv {f : 𝕜 → 𝕜} : MeromorphicNFAt f⁻¹ x ↔ MeromorphicNFAt f x :=
   ⟨fun h ↦ by simpa using h.inv, .inv⟩
 
+@[to_fun (attr := fun_prop)]
 theorem MeromorphicNFOn.div {f : 𝕜 → 𝕜} {g : 𝕜 → 𝕜} {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
     (hg : MeromorphicNFAt g x) (hor : g x ≠ 0 ∨ f x ≠ 0) : MeromorphicNFAt (f / g) x := by
   rw [div_eq_mul_inv]
@@ -422,6 +424,7 @@ theorem exists_meromorphicNFAt_update [DecidableEq 𝕜] (h : MeromorphicAt f x)
 variable (f x) in
 /-- If `f` is meromorphic at `x`, convert `f` to normal form at `x` by changing its value at `x`.
 Otherwise, returns the 0 function. -/
+@[no_expose]
 noncomputable def toMeromorphicNFAt :
     𝕜 → E := by
   classical exact
@@ -691,6 +694,7 @@ variable (f U) in
 If `f` is meromorphic on `U`, convert `f` to normal form on `U` by changing its values along a
 discrete subset within `U`. Otherwise, returns the 0 function.
 -/
+@[no_expose]
 noncomputable def toMeromorphicNFOn :
     𝕜 → E := by
   by_cases h₁f : MeromorphicOn f U

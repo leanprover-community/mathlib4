@@ -51,5 +51,5 @@ theorem Meromorphic.exists_meromorphicOrderAt_eq_top_iff_eventually_zero {f : �
   · apply eventuallyEq_codiscrete_iff_forall_eventuallyEq_nhdsNE.2
       (fun x ↦meromorphicOrderAt_eq_top_iff.1 (h x))
   · intro _
-    rw [meromorphicOrderAt_eq_top_iff, Filter.Eventually]
+    rw [meromorphicOrderAt_eq_top_iff, Filter.EventuallyEq]
     apply mem_codiscrete_iff_forall_mem_nhdsNE.1 h

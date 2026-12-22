@@ -697,7 +697,7 @@ lemma subset_slitPlane_iff_of_subset_sphere {r : ℝ} {s : Set ℂ} (hs : s ⊆ 
   have : ‖z‖ = r := by simpa using hs hzs
   simpa [← this, ← norm_neg z ▸ eq_coe_norm_of_nonneg (neg_nonneg.mpr hz)]
 
-lemma mem_slitPlane_iff_re_lt_norm {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
+lemma mem_slitPlane_iff_neg_norm_lt_re {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
   rw [mem_slitPlane_iff]
   cases le_or_gt z.re 0 with
   | inl hle =>
@@ -708,7 +708,7 @@ lemma mem_slitPlane_iff_re_lt_norm {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.
     simp [hgt, (neg_nonpos_of_nonneg (norm_nonneg z)).trans_lt]
 
 lemma mem_slitPlane_iff_norm_sub_one_lt {z : ℂ} : z ∈ slitPlane ↔ ‖z - 1‖ < ‖z‖ + 1 := by
-  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_re_lt_norm]
+  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_neg_norm_lt_re]
   simp [add_sq, Complex.sq_norm, normSq_apply]
   grind
 
