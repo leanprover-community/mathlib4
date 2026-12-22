@@ -12,13 +12,16 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Countable
 # `map`, `bind`, `join` and products of discrete measures
 
 We compute `map` and `bind` of `discrete p x` along maps that are a.e.-measurable with
-respect to `discrete p x` (`map_discrete`, `discrete_bind`).
+respect to `discrete p x` (`map_discrete₀`, `discrete_bind₀`), and along arbitrary maps if
+`discrete p x` is s-finite and has null measurable points (`map_discrete`, `discrete_bind`).
 
 The monad laws hold for arbitrary functions and kernels.
 
 ## Main statements
 
-* `map_discrete`, `discrete_bind`: `map` and `bind` along a.e.-measurable maps.
+* `map_discrete₀`, `discrete_bind₀`: `map` and `bind` along a.e.-measurable maps.
+* `map_discrete`, `discrete_bind`: `map` and `bind` along arbitrary maps, assuming
+  `[SFinite (discrete p x)] [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))]`.
 * `join_discrete`, `Measure.isDiscrete_join`: `join` of a discrete mixture of measures.
 * `Measure.isDiscrete_map`: the pushforward of a discrete measure along any map is discrete.
 * `Measure.IsDiscrete.bind`, `Measure.IsDiscrete.sFinite_bind`,
@@ -52,7 +55,7 @@ lemma aemeasurable_dirac_of_discrete {f : α → β}
   hf.mono_ac (dirac_absolutelyContinuous_discrete x hi)
 
 /-- The pushforward of a discrete measure along an a.e.-measurable map. -/
-lemma map_discrete {g : α → β} (hg : AEMeasurable g (discrete p x)) :
+lemma map_discrete₀ {g : α → β} (hg : AEMeasurable g (discrete p x)) :
     (discrete p x).map g = discrete p (g ∘ x) := by
   rw [discrete_def, map_sum hg, discrete_def]
   refine congrArg _ (funext fun i ↦ ?_)
@@ -64,9 +67,9 @@ lemma map_discrete {g : α → β} (hg : AEMeasurable g (discrete p x)) :
 /-- `discrete p x` is the pushforward of `discrete p id` along `x`. -/
 lemma discrete_eq_map [MeasurableSpace ι] (hx : Measurable x) :
     discrete p x = (discrete p id).map x :=
-  (map_discrete hx.aemeasurable).symm
+  (map_discrete₀ hx.aemeasurable).symm
 
-lemma discrete_bind {f : α → Measure β} (hf : AEMeasurable f (discrete p x)) :
+lemma discrete_bind₀ {f : α → Measure β} (hf : AEMeasurable f (discrete p x)) :
     (discrete p x).bind f = sum fun i ↦ p i • f (x i) := by
   rw [discrete_def, bind_sum _ _ hf]
   refine congrArg _ (funext fun i ↦ ?_)
@@ -74,6 +77,20 @@ lemma discrete_bind {f : α → Measure β} (hf : AEMeasurable f (discrete p x))
   · simp [hi]
   have hfi := aemeasurable_dirac_of_discrete hf hi
   rw [bind_smul _ _ hfi, dirac_bind₀ hfi]
+
+section NullMeasurable
+
+variable [SFinite (discrete p x)] [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))]
+
+/-- The pushforward of an s-finite discrete measure with null measurable points along any map. -/
+lemma map_discrete (g : α → β) : (discrete p x).map g = discrete p (g ∘ x) :=
+  map_discrete₀ (IsDiscrete.aemeasurable _ g)
+
+/-- `bind` of an s-finite discrete measure with null measurable points along any kernel. -/
+lemma discrete_bind (f : α → Measure β) : (discrete p x).bind f = sum fun i ↦ p i • f (x i) :=
+  discrete_bind₀ (IsDiscrete.aemeasurable _ f)
+
+end NullMeasurable
 
 /-- `join` of a discrete mixture of measures; no assumption is needed. -/
 lemma join_discrete (p : ι → ℝ≥0∞) (ν : ι → Measure α) :
@@ -90,7 +107,7 @@ instance Measure.isDiscrete_map (μ : Measure α) [μ.IsDiscrete] (g : α → β
     (μ.map g).IsDiscrete := by
   by_cases hg : AEMeasurable g μ
   · obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
-    rw [map_discrete hg]
+    rw [map_discrete₀ hg]
     infer_instance
   by_cases hμ : μ = 0
   · simp only [hμ, Measure.map_zero]
@@ -102,7 +119,7 @@ instance Measure.isDiscrete_map (μ : Measure α) [μ.IsDiscrete] (g : α → β
 lemma Measure.isDiscrete_bind (μ : Measure α) [μ.IsDiscrete] {f : α → Measure β}
     (hf : AEMeasurable f μ) [∀ a, (f a).IsDiscrete] : (μ.bind f).IsDiscrete := by
   obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
-  rw [discrete_bind hf]
+  rw [discrete_bind₀ hf]
   infer_instance
 
 /-- `join` of a discrete mixture of discrete measures is discrete. -/
@@ -157,8 +174,8 @@ instance Measure.IsDiscrete.sFinite_map (g : α → β) : SFinite (μ.map g) := 
   obtain ⟨C, hC, hCm, hμ⟩ := IsDiscrete.exists_countable (discrete p id)
   have : Countable C := hC.to_subtype
   rw [eq_discrete_of_countable hC hCm hμ,
-    map_discrete (aemeasurable_of_countable hC hCm (by
-      rwa [← eq_discrete_of_countable hC hCm hμ]) g), discrete]
+    map_discrete₀ (aemeasurable_of_countable hC hCm (by
+      rwa [← eq_discrete_of_countable hC hCm hμ]) g)]
   infer_instance
 
 end Inherit
@@ -203,7 +220,7 @@ instance isDiscrete_prod (μ : Measure α) (ν : Measure β) [μ.IsDiscrete] [ν
   obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
   obtain ⟨q, rfl⟩ := ν.exists_eq_discrete
   rw [discrete_def, prod_sum_left]
-  simp_rw [prod_smul_left, dirac_prod, map_discrete measurable_prodMk_left.aemeasurable]
+  simp_rw [prod_smul_left, dirac_prod, map_discrete₀ measurable_prodMk_left.aemeasurable]
   infer_instance
 
 private lemma isDiscrete_pi_fin : ∀ (n : ℕ) {X : Fin n → Type*} [∀ i, MeasurableSpace (X i)]
