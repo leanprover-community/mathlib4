@@ -904,17 +904,13 @@ theorem isFiniteCartan_B (n : ℕ) : (B n).IsFiniteCartan := by
 
 theorem isFiniteCartan_A (n : ℕ) : (A n).IsFiniteCartan := by
   have h : A n = (C (n + 1)).submatrix Fin.castSucc Fin.castSucc := by
-    ext
-    dsimp [A, C]
-    grind
+    ext; dsimp [A, C]; grind
   exact h ▸ (isFiniteCartan_C _).submatrix (Fin.castSucc_injective n)
 
 theorem isFiniteCartan_D (n : ℕ) : (D n).IsFiniteCartan := by
   suffices (D (n + 4)).IsFiniteCartan by
     have h : D n = (D (n + 4)).submatrix (Fin.castAdd 4) (Fin.castAdd 4) := by
-      ext
-      simp only [D, of_apply, submatrix_apply]
-      grind
+      ext; dsimp [D]; grind
     exact h ▸ this.submatrix (Fin.castAdd_injective n 4)
   let u (j : ℕ) : ℤ := (if j < 2 then 1 else 2) * ((n + 4 - j) * (n + 3 + j))
   refine IsFiniteCartan.mk_of_isPosSymmetrizable_of_mulVec_pos (D_diag _) (D_off_diag_nonpos _)
