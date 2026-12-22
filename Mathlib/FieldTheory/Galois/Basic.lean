@@ -177,7 +177,7 @@ instance isGalois_bot : IsGalois F (⊥ : IntermediateField F E) :=
 
 theorem IsGalois.of_equiv_equiv {M N : Type*} [Field N] [Field M] [Algebra M N]
     [h : IsGalois F E] {f : F ≃+* M} {g : E ≃+* N}
-    (hcomp : (algebraMap M N).comp f = (g : E →+* N).comp (algebraMap F E)) :
+    (hcomp : (algebraMap M N).comp f.toRingHom = g.toRingHom.comp (algebraMap F E)) :
     IsGalois M N :=
   isGalois_iff.mpr ⟨Algebra.IsSeparable.of_equiv_equiv f g hcomp, Normal.of_equiv_equiv hcomp⟩
 

@@ -272,8 +272,7 @@ theorem exists_algHom_adjoin_of_splits' :
   refine ⟨(hK s hs).1.tower_top, (hK s hs).1.minpoly_splits_tower_top' ?_⟩
   convert (hK s hs).2
   ext
-  simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe,
-    AlgHom.coe_comp, Function.comp_apply, f']
+  simp only [RingHom.coe_comp, AlgHom.coe_toRingHom, AlgHom.coe_comp, Function.comp_apply, f']
   congrm f $(AlgEquiv.symm_apply_apply ..)
 
 include hK in
