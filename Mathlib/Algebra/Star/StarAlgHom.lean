@@ -72,7 +72,7 @@ variable [FunLike F A B] [NonUnitalAlgHomClass F R A B]
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` and `StarHomClass F A B`
 into an actual `NonUnitalStarAlgHom`. -/
 protected def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
-  { (f : A →ₙₐ[R] B) with
+  { NonUnitalAlgHom.ofClass f with
     map_star' := map_star f }
 
 @[deprecated (since := "2026-09-02")] alias toNonUnitalStarAlgHom := NonUnitalStarAlgHom.ofClass
@@ -251,7 +251,7 @@ variable (R : Type*) {S A B : Type*} [Monoid R] [Monoid S] [Star A] [Star B]
 /-- If a monoid `R` acts on another monoid `S`, then a non-unital star algebra homomorphism
 over `S` can be viewed as a non-unital star algebra homomorphism over `R`. -/
 def restrictScalars (f : A →⋆ₙₐ[S] B) : A →⋆ₙₐ[R] B :=
-  { (f : A →ₙₐ[S] B).restrictScalars R with
+  { f.toNonUnitalAlgHom.restrictScalars R with
     map_star' := map_star f }
 
 @[simp]

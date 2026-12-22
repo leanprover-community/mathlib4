@@ -777,8 +777,8 @@ set_option backward.isDefEq.respectTransparency false in
 def lift : (A →ₙₐ[R] C) ≃ (Unitization R A →ₐ[R] C) where
   toFun := NonUnitalAlgHom.toAlgHom
   invFun φ := φ.toNonUnitalAlgHom.comp (inrNonUnitalAlgHom R A)
-  left_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
-  right_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
+  left_inv φ := by ext; simp
+  right_inv φ := by ext; simp
 
 theorem lift_symm_apply_apply (φ : Unitization R A →ₐ[R] C) (a : A) :
     Unitization.lift.symm φ a = φ a :=

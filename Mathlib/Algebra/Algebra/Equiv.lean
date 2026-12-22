@@ -668,7 +668,8 @@ theorem toNonUnitalAlgHom_inj {e₁ e₂ : A₁ ≃ₐ[R] A₂} :
     e₁.toNonUnitalAlgHom = e₂.toNonUnitalAlgHom ↔ e₁ = e₂ :=
   toNonUnitalAlgHom_injective.eq_iff
 
-theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) : e.toNonUnitalAlgHom = (e : A₁ →ₙₐ[R] A₂) :=
+theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) :
+    e.toNonUnitalAlgHom = .ofClass e :=
   rfl
 
 end toNonUnitalAlgHom
