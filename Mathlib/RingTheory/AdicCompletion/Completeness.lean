@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 import Mathlib.RingTheory.AdicCompletion.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completeness of the Adic Completion for Finitely Generated Ideals
 
@@ -214,8 +211,8 @@ instance {σ : Type*} [Finite σ] :
     simp_rw [Ideal.map_span, ← Set.range_comp]
     congr 2; ext1
     simp [AdicCompletion.algebraMap_apply, ← MvPolynomial.coe_X, toAdicCompletion_coe]
-  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv,
-    ← RingEquiv.toRingHom_eq_coe, this, IsAdicComplete.map_algebraMap_iff]
+  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv, this,
+    IsAdicComplete.map_algebraMap_iff]
   exact AdicCompletion.isAdicComplete (MvPolynomial.fg_idealOfVars σ R)
 
 end MvPowerSeries

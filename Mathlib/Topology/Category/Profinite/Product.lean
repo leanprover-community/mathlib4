@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Category.Profinite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compact subsets of products as limits in `Profinite`
 

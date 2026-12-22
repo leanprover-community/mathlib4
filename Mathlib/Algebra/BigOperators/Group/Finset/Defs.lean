@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.Data.Multiset.Bind
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators
 
