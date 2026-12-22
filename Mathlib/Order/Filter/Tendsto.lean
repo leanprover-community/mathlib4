@@ -303,7 +303,6 @@ protected theorem Tendsto.if' {α β : Type*} {l₁ : Filter α} {l₂ : Filter 
     Tendsto (fun a => if p a then f a else g a) l₁ l₂ :=
   (tendsto_inf_left hf).if (tendsto_inf_left hg)
 
-
 theorem tendsto_piecewise_iff {l₁ : Filter α} {l₂ : Filter β} {f g : α → β} {s : Set α}
     [∀ x, Decidable (x ∈ s)] :
     Tendsto (piecewise s f g) l₁ l₂ ↔ Tendsto f (l₁ ⊓ 𝓟 s) l₂ ∧ Tendsto g (l₁ ⊓ 𝓟 sᶜ) l₂ :=
