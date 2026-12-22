@@ -52,7 +52,7 @@ Let `v` be such a Vitali family.
 @[expose] public section
 
 open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
-open scoped Topology ENNReal
+open scoped Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -161,8 +161,7 @@ protected theorem measurableSet_u {p : X × Set X} (hp : p ∈ h.index) :
 
 /-- Let `ρ` be an outer measure (or a measure) that vanishes on `μ`-null sets.
 Then the `ρ`-measure of `s` is at most the sum of the `ρ`-measures of the sets of the covering. -/
-theorem outerMeasure_le_tsum_of_null_imp_null [SecondCountableTopology X] {F : Type*}
-    [FunLike F (Set X) ℝ≥0∞] [OuterMeasureClass F X] {ρ : F}
+theorem outerMeasure_le_tsum_of_null_imp_null [SecondCountableTopology X] {ρ : OuterMeasure X}
     (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) : ρ s ≤ ∑' p : h.index, ρ (h.covering p) := by
   grw [measure_le_inter_add_sdiff ρ s (⋃ p ∈ h.index, h.covering p),
     hρ h.measure_sdiff_biUnion, inter_subset_right, add_zero]

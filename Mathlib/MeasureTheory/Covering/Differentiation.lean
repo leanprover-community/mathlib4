@@ -369,18 +369,16 @@ section AbsolutelyContinuous
 variable (hρ : ρ ≪ μ)
 include hρ
 
+omit [IsLocallyFiniteMeasure ρ] in
 /-- Lower estimate: if `ρ ≪ μ`, then `ρ.rnDeriv μ ≤ v.liminfRatio ρ` almost everywhere.
 This follows from `outerMeasure_le_lintegral_liminfRatio`. -/
 private theorem rnDeriv_aeLE_liminfRatio : ρ.rnDeriv μ ≤ᵐ[μ] v.liminfRatio ρ := by
   refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_rnDeriv ρ μ) fun s _ _ ↦ ?_
-  rw [Measure.setLIntegral_rnDeriv hρ, ← coe_toOuterMeasure]
+  grw [Measure.setLIntegral_rnDeriv_le, ← coe_toOuterMeasure]
   exact v.outerMeasure_le_lintegral_liminfRatio hρ s
 
 /-- Upper estimate: if `ρ ≪ μ`, then the upper limit of `ρ a / μ a` is at most `ρ.rnDeriv μ x`
-for almost every `x`.
-
-U
--/
+for almost every `x`. -/
 private theorem limsup_aeLE_rnDeriv :
     (limsup (fun a ↦ ρ a / μ a) <| v.filterAt ·) ≤ᵐ[μ] ρ.rnDeriv μ := by
   rw [eventuallyLE_iff_forall_eventually_le_or_ge]
