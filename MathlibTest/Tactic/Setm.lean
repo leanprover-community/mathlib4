@@ -8,6 +8,9 @@ module
 import Mathlib.Tactic.Setm
 import Mathlib.Tactic.FailIfNoProgress
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /- Basic usage. -/
 example : 1 + 2 = 3 := by
   setm ?a + ?b = _

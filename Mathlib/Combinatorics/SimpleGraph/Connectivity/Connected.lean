@@ -15,14 +15,12 @@ public import Mathlib.Combinatorics.SimpleGraph.Paths
 
 * `SimpleGraph.Reachable` for the relation of whether there exists
   a walk between a given pair of vertices
-
 * `SimpleGraph.Preconnected` and `SimpleGraph.Connected` are predicates
   on simple graphs for whether every vertex can be reached from every other,
   and in the latter case, whether the vertex type is nonempty.
 
 * `SimpleGraph.ConnectedComponent` is the type of connected components of
   a given graph.
-
 * `SimpleGraph.IsBridge` for whether an edge is a bridge edge
 
 ## Main statements
@@ -48,7 +46,7 @@ variable (G : SimpleGraph V) (G' : SimpleGraph V') (G'' : SimpleGraph V'')
 
 /-! ## `Reachable` and `Connected` -/
 
-/-- Two vertices are *reachable* if there is a walk between them.
+/-- Two vertices are _reachable_ if there is a walk between them.
 This is equivalent to `Relation.ReflTransGen` of `G.Adj`.
 See `SimpleGraph.reachable_iff_reflTransGen`. -/
 def Reachable (u v : V) : Prop := Nonempty (G.Walk u v)
@@ -121,6 +119,15 @@ theorem reachable_fromEdgeSet_eq_reflTransGen_toRel {s : Set (Sym2 V)} :
 theorem reachable_fromEdgeSet_fromRel_eq_reflTransGen {r : V → V → Prop} (sym : Std.Symm r) :
     (fromEdgeSet <| Sym2.fromRel sym).Reachable = Relation.ReflTransGen r :=
   reachable_fromEdgeSet_eq_reflTransGen_toRel
+
+theorem reachable_fromRel_eq_reflTransGen {r : V → V → Prop} [Std.Symm r] :
+    (fromRel r).Reachable = Relation.ReflTransGen r := by
+  rw [reachable_eq_reflTransGen, ← Relation.reflTransGen_reflGen,
+    ← Relation.reflTransGen_reflGen (r := r)]
+  congr 1
+  ext a b
+  simp only [Relation.reflGen_iff, fromRel_adj, Std.Symm.iff (r := r) b a]
+  tauto
 
 protected theorem Reachable.map {u v : V} {G : SimpleGraph V} {G' : SimpleGraph V'} (f : G →g G')
     (h : G.Reachable u v) : G'.Reachable (f u) (f v) :=
@@ -352,11 +359,13 @@ theorem Preconnected.infinite_edgeSet_iff_infinite (h : G.Preconnected) :
   contrapose!
   exact h.finite_edgeSet_iff_finite
 
-/-- A graph is connected if it's preconnected and contains at least one vertex.
+/--
+A graph is connected if it's preconnected and contains at least one vertex.
 This follows the convention observed by mathlib that something is connected iff it has
 exactly one connected component.
 
-There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`. -/
+There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`.
+-/
 @[mk_iff]
 structure Connected : Prop where
   protected preconnected : G.Preconnected
@@ -851,7 +860,7 @@ lemma Preconnected.exists_adj_of_nontrivial [Nontrivial V] {G : SimpleGraph V} (
 section BridgeEdges
 variable {u v : V} {e : Sym2 V}
 
-/-- An edge of a graph is a *bridge* if without it, its incident vertices
+/-- An edge of a graph is a _bridge_ if without it, its incident vertices
 are not reachable from one another. -/
 def IsBridge (G : SimpleGraph V) (e : Sym2 V) : Prop :=
   Sym2.lift ⟨fun v w ↦ ¬ (G.deleteEdges {e}).Reachable v w, by simp [reachable_comm]⟩ e
@@ -978,8 +987,6 @@ alias Connected.connected_delete_edge_of_not_isBridge :=
 
 theorem IsBridge.anti {G' : SimpleGraph V} {e : Sym2 V} (hG : G ≤ G') (h : G'.IsBridge e) :
     G.IsBridge e := by obtain ⟨a, b⟩ := e; rw [isBridge_iff] at ⊢ h; grw [hG]; assumption
-
-@[deprecated (since := "2026-05-16")] alias IsBridge.anti_of_mem_edgeSet := IsBridge.anti
 
 @[simp] lemma isBridge_sup_edge : (G ⊔ edge u v).IsBridge s(u, v) ↔ G.IsBridge s(u, v) := by
   simp [isBridge_iff, deleteEdges_sup]
