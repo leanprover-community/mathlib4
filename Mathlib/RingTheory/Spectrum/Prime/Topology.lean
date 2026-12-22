@@ -1385,7 +1385,7 @@ open TopologicalSpace (Clopens Opens)
 with idempotent elements in the ring. -/
 @[stacks 00EE]
 def idempotentElemEquivClopens : IdempotentElem R ≃o Clopens (PrimeSpectrum R) :=
-  IdempotentElem.toIdempotentPair.trans idempotentPairEquivClopens
+  IdempotentElem.orderIsoIdempotentPair.trans idempotentPairEquivClopens
 
 lemma basicOpen_idempotentElemEquivClopens_symm (s) :
     basicOpen (idempotentElemEquivClopens (R := R).symm s).val = s.toOpens :=
