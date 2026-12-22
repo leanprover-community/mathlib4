@@ -103,6 +103,13 @@ theorem norm_abs_apply (T : E →L[ℂ] F) (x : E) : ‖T.abs x‖ = ‖T x‖ :
 theorem ker_abs (T : E →L[ℂ] F) : T.abs.ker = T.ker := by
   simp [← ker_adjoint_comp_self]
 
+theorem abs_apply_eq_zero_iff (T : E →L[ℂ] F) (x : E) : T.abs x = 0 ↔ T x = 0 := by
+  rw [← norm_eq_zero, norm_abs_apply, norm_eq_zero]
+
+theorem orthogonal_ker_eq_topologicalClosure_range_abs (T : E →L[ℂ] F) :
+    T.kerᗮ = T.abs.range.topologicalClosure := by
+  rw [← T.ker_abs, orthogonal_ker, adjoint_abs]
+
 @[simp]
 protected theorem norm_abs (T : E →L[ℂ] F) : ‖T.abs‖ = ‖T‖ := by
   simp_rw [norm_def T.abs, norm_abs_apply, norm_def]

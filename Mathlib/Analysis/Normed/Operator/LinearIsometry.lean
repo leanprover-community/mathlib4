@@ -228,6 +228,11 @@ instance completeSpace_map [RingHomSurjective σ₁₂] (p : Submodule R E) [Com
     CompleteSpace (p.map (f : E →ₛₗ[σ₁₂] E₂)) :=
   ((isComplete_map_iff f).2 <| completeSpace_coe_iff_isComplete.1 ‹_›).completeSpace_coe
 
+instance completeSpace_range [RingHomSurjective σ₁₂] [CompleteSpace E] :
+    CompleteSpace f.toLinearMap.range :=
+  IsComplete.completeSpace_coe (s := f.toLinearMap.range) <| by
+    simpa using f.isometry.isUniformInducing.isComplete_range
+
 @[simp]
 theorem dist_map (x y : E) : dist (f x) (f y) = dist x y :=
   f.isometry.dist_eq x y
