@@ -9,8 +9,6 @@ public import Mathlib.Algebra.CharZero.AddMonoidHom
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
-import Mathlib.Algebra.Algebra.Rat
-
 /-!
 # Number fields
 
@@ -18,9 +16,9 @@ This file defines a number field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `NumberField` defines a number field as a field which has characteristic zero and is finite
+* `NumberField` defines a number field as a field which has characteristic zero and is finite
   dimensional over ℚ.
-- `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
+* `RingOfIntegers` defines the ring of integers (or number ring) corresponding to a number field
   as the integral closure of ℤ in the number field.
 
 ## Implementation notes
@@ -30,9 +28,9 @@ but are independent of that choice.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -88,10 +86,14 @@ theorem of_tower [NumberField K] [NumberField L] [Algebra K L] (E : Type*) [Fiel
 
 theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
   letI := CharZero.of_addMonoidHom e.toAddMonoidHom (by simp) e.injective
+  have := LinearEquivClass.rat_of_ringEquivClass (F := K ≃+* L)
   {
     to_charZero := inferInstance
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
   }
+
+instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ K] :
+    NumberField K where
 
 /-- The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
@@ -201,7 +203,7 @@ theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 
 /-- The ring isomorphism `(𝓞 K) ≃+* (𝓞 L)` given by restricting
   a ring isomorphism `e : K ≃+* L` to `𝓞 K`. -/
 def mapRingEquiv {K L : Type*} [Field K] [Field L] (e : K ≃+* L) : (𝓞 K) ≃+* (𝓞 L) :=
-  RingEquiv.ofRingHom (mapRingHom e) (mapRingHom e.symm)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom)
     (RingHom.ext fun x => ext (EquivLike.right_inv e x.val))
       (RingHom.ext fun x => ext (EquivLike.left_inv e x.val))
 
@@ -227,19 +229,18 @@ namespace RingOfIntegers
 
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` given by restricting an algebra homomorphism
   `f : K →ₐ[k] L` to `𝓞 K`. -/
-def mapAlgHom {k K L F : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [FunLike F K L] [AlgHomClass F k K L] (f : F) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
-  toRingHom := mapRingHom f
-  commutes' x := SetCoe.ext (AlgHomClass.commutes
-    ((AlgHom.ofClass f).restrictScalars (𝓞 k)) x)
+def mapAlgHom {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (f : K →ₐ[k] L) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
+  toRingHom := mapRingHom f.toRingHom
+  commutes' x := SetCoe.ext ((f.restrictScalars (𝓞 k)).commutes x)
 
 /-- The isomorphism of algebras `(𝓞 K) ≃ₐ[𝓞 k] (𝓞 L)` given by restricting
   an isomorphism of algebras `e : K ≃ₐ[k] L` to `𝓞 K`. -/
-def mapAlgEquiv {k K L E : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [EquivLike E K L] [AlgEquivClass E k K L] (e : E) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
-  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom (AlgEquiv.ofClass e).symm)
-    (AlgHom.ext fun x => ext (EquivLike.right_inv e x.val))
-      (AlgHom.ext fun x => ext (EquivLike.left_inv e x.val))
+def mapAlgEquiv {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (e : K ≃ₐ[k] L) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
+  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom e.symm)
+    (AlgHom.ext fun x => ext (e.right_inv x.val))
+    (AlgHom.ext fun x => ext (e.left_inv x.val))
 
 instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra k L] [Algebra K L] [IsScalarTower k K L] :
@@ -248,14 +249,16 @@ instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
 
 variable {K}
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `FaithfulSMul.algebraMap_injective`.
 -/
 lemma coe_injective : Function.Injective (algebraMap (𝓞 K) K) :=
   FaithfulSMul.algebraMap_injective _ _
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_eq_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
@@ -263,7 +266,8 @@ This is a convenient abbreviation for `map_eq_zero_iff` applied to
 lemma coe_eq_zero_iff {x : 𝓞 K} : algebraMap _ K x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ coe_injective
 
-/-- The canonical map from `𝓞 K` to `K` is injective.
+/--
+The canonical map from `𝓞 K` to `K` is injective.
 
 This is a convenient abbreviation for `map_ne_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
@@ -283,8 +287,10 @@ theorem isIntegral (x : 𝓞 K) : IsIntegral ℤ x := by
   refine ⟨P, hPm, ?_⟩
   rwa [IsScalarTower.algebraMap_eq (S := 𝓞 K), ← Polynomial.hom_eval₂, coe_eq_zero_iff] at hP
 
-instance [NumberField K] : IsFractionRing (𝓞 K) K :=
-  integralClosure.isFractionRing_of_finite_extension ℚ _
+/-- If `K` is an algebraic extension of `ℚ`, then `K` is the fraction field of `𝓞 K`. -/
+instance [CharZero K] [Algebra.IsAlgebraic ℚ K] : IsFractionRing (𝓞 K) K :=
+  have : Algebra.IsAlgebraic ℤ K := .trans ℤ ℚ K
+  integralClosure.isFractionRing_of_algebraic <| by simp
 
 instance : IsIntegralClosure (𝓞 K) ℤ K :=
   integralClosure.isIntegralClosure _ _
@@ -441,6 +447,9 @@ theorem mem_span_integralBasis {x : K} :
 
 theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=
   IsIntegralClosure.rank ℤ ℚ K (𝓞 K)
+
+instance [Algebra.IsQuadraticExtension ℚ K] : Algebra.IsQuadraticExtension ℤ (𝓞 K) where
+  finrank_eq_two' := by rw [RingOfIntegers.rank, Algebra.IsQuadraticExtension.finrank_eq_two]
 
 end NumberField
 

@@ -17,7 +17,7 @@ typeclass instead.
 ## Main definitions
 
 * `RestrictScalars R S M`: the `S`-module `M` viewed as an `R` module when `S` is an `R`-algebra.
-  Note that by default we do *not* have a `Module S (RestrictScalars R S M)` instance
+  Note that by default we do _not_ have a `Module S (RestrictScalars R S M)` instance
   for the original action.
   This is available as a def `RestrictScalars.moduleOrig` if really needed.
 * `RestrictScalars.addEquiv : RestrictScalars R S M ≃+ M`: the additive equivalence
@@ -57,12 +57,12 @@ variable [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M] [Module S
 ```
 With the assumptions above we can't directly state our map as we have no `Module R M` structure, but
 `RestrictScalars` permits it to be written as:
-```lean
+```code lean
 -- an `R`-module structure on `M` is provided by `RestrictScalars` which is compatible
 example : RestrictScalars R S M →ₗ[R] S := sorry
 ```
 However, it is usually better just to add this extra structure as an argument:
-```lean
+```lean +warning
 -- an `R`-module structure on `M` and proof of its compatibility is provided by the user
 example [Module R M] [IsScalarTower R S M] : M →ₗ[R] S := sorry
 ```
@@ -101,7 +101,8 @@ section
 
 attribute [local instance] RestrictScalars.moduleOrig
 
-/-- When `M` is a module over a ring `S`, and `S` is an algebra over `R`, then `M` inherits a
+/--
+When `M` is a module over a ring `S`, and `S` is an algebra over `R`, then `M` inherits a
 module structure over `R`. Not an instance because `S` cannot be inferred.
 
 The preferred way of setting this up is `[Module R M] [Module S M] [IsScalarTower R S M]`.
@@ -109,7 +110,8 @@ The preferred way of setting this up is `[Module R M] [Module S M] [IsScalarTowe
 abbrev Module.restrictScalars [Module S M] : Module R M :=
   Module.compHom M (algebraMap R S)
 
-/-- When `M` is a module over a ring `S`, and `S` is an algebra over `R`, then `M` inherits a
+/--
+When `M` is a module over a ring `S`, and `S` is an algebra over `R`, then `M` inherits a
 module structure over `R`.
 
 The preferred way of setting this up is `[Module R M] [Module S M] [IsScalarTower R S M]`.

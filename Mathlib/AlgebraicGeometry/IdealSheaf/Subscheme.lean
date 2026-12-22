@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subscheme associated to an ideal sheaf
 
@@ -75,8 +72,7 @@ lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
   rw [← Ideal.mk_ker (I := I.ideal _)]
   change RingHom.ker (Spec.map φ ≫ _).appTop.hom = (RingHom.ker φ.hom).comap _
   rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv, RingHom.comap_ker,
-    RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom, ← CommRingCat.hom_comp,
-    ← CommRingCat.hom_comp]
+    Iso.toRingHom_commRingCatIsoToRingEquiv, ← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
   congr 2
   simp only [Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Category.assoc,
     Scheme.ΓSpecIso_naturality, Scheme.Opens.topIso_hom]
@@ -335,7 +331,7 @@ def gluedTo : I.glueData.glued ⟶ X :=
 @[reassoc (attr := simp)]
 private lemma ι_gluedTo (U : X.affineOpens) :
     I.glueData.ι U ≫ I.gluedTo = I.glueDataObjι U ≫ U.val.ι :=
-  Multicoequalizer.π_desc _ _ _ _ _
+  Multicoequalizer.π_desc ..
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

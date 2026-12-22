@@ -24,7 +24,7 @@ normed group
 
 @[expose] public section
 
-variable {𝓕 α ι E F G : Type*}
+variable {𝓕 α ι E F G X : Type*}
 
 open Filter Function Metric Bornology
 open ENNReal Filter NNReal Pointwise
@@ -355,7 +355,7 @@ theorem NormedGroup.nhds_one_basis_norm_lt :
 @[to_additive]
 theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
-  convert Metric.uniformity_basis_dist (α := E)
+  convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
 
 open Finset
@@ -394,10 +394,6 @@ alias toReal_enorm' := toReal_eNorm'
 
 @[to_additive (attr := simp) ofReal_norm]
 lemma ofReal_norm' (x : E) : .ofReal ‖x‖ = ‖x‖ₑ := ENNReal.ofReal_eq_coe_nnreal _
-
-@[deprecated (since := "2026-05-25")] alias ofReal_norm_eq_enorm := ofReal_norm
-
-@[deprecated (since := "2026-05-25")] alias ofReal_norm_eq_enorm' := ofReal_norm'
 
 @[to_additive eNorm_eq_iff_norm_eq]
 theorem eNorm'_eq_iff_norm_eq {x : E} {y : F} : ‖x‖ₑ = ‖y‖ₑ ↔ ‖x‖ = ‖y‖ := by
@@ -1246,7 +1242,7 @@ end NormedGroup
 
 section NormedAddGroup
 
-variable [NormedAddGroup E] [TopologicalSpace α] {f : α → E}
+variable [NormedAddGroup E] [TopologicalSpace X] {f : X → E}
 
 /-! Some relations with `HasCompactSupport` -/
 

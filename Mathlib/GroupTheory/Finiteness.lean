@@ -51,11 +51,13 @@ section
 
 open Pointwise
 
-/-- A type with addition is finitely generated if there is a finite subset such that every
+/--
+A type with addition is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite sum of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`. -/
+`AddSubmonoid.FG`, `AddMonoid.FG`, `AddSubgroup.FG`, and `AddGroup.FG`.
+-/
 class IsAddFG (M : Type*) [Add M] : Prop where
   out (M) : ∃ S : Finset M, AddSubsemigroup.closure (S : Set M) = ⊤
 
@@ -63,11 +65,13 @@ section Mul
 
 variable {M M' : Type*} [Mul M] [Mul M']
 
-/-- A type with multiplication is finitely generated if there is a finite subset such that every
+/--
+A type with multiplication is finitely generated if there is a finite subset such that every
 element of the type can be written as a finite product of elements from this finite subset.
 
 This generalizes and will eventually replace the four existing definitions
-`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`. -/
+`Submonoid.FG`, `Monoid.FG`, `Subgroup.FG`, and `Group.FG`.
+-/
 @[to_additive existing]
 class IsMulFG (M : Type*) [Mul M] : Prop where
   out (M) : ∃ S : Finset M, Subsemigroup.closure (S : Set M) = ⊤
@@ -452,6 +456,37 @@ instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
 
 end Subgroup
 
+section Extension
+
+variable {G G' : Type*} [Group G] [Group G']
+
+-- Note that the following fails for monoids in place of groups (e.g., consider `ℕ →₀ ℕ` (the free
+-- commutative monoid on countably many generators) and the degree map `x ↦ ∑ i, x i` to `ℕ`.
+-- Its kernel is `⊥` and its image is `ℕ`, both finitely generated, but `ℕ →₀ ℕ` is not.)
+open Subgroup MonoidHom in
+/-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely generated,
+then so is `G`. This implies that `G` is finitely generated when there exists a short exact
+sequence `G'' → G → G' → 1` with `G'` and `G''` finitely generated. -/
+@[to_additive /-- If `f : G → G'` satisfies `f.ker ≤ H` and both `f.range` and `H` are finitely
+generated, then so is `G`. This implies that `G` is finitely generated when there exists a short
+exact sequence `G'' → G → G' → 0` with `G'` and `G''` finitely generated. -/]
+theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [IsMulFG H]
+    [IsMulFG f.range] :
+    IsMulFG G := by
+  classical
+  obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
+  obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
+  grw [Finset.coe_image, ← map_closure, map_eq_range_iff, h] at ht
+  exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
+
+@[to_additive]
+theorem IsMulFG.of_subgroup_quotient (H : Subgroup G) [H.Normal] [IsMulFG H] [IsMulFG (G ⧸ H)] :
+    IsMulFG G :=
+  have : IsMulFG (QuotientGroup.mk' H).range := QuotientGroup.range_mk' H ▸ inferInstance
+  .of_ker_le (QuotientGroup.mk' H) (QuotientGroup.ker_mk' H).le
+
+end Extension
+
 end
 
 /-! ### Monoids and submonoids -/
@@ -659,13 +694,10 @@ variable {G H : Type*} [Group G] [AddGroup H]
 section Subgroup
 
 /-- A subgroup of `G` is finitely generated if it is the closure of a finite subset of `G`. -/
-@[to_additive]
+@[to_additive /-- An additive subgroup of `H` is finitely generated if
+it is the closure of a finite subset of `H`. -/]
 abbrev Subgroup.FG (P : Subgroup G) : Prop :=
   IsMulFG P
-
-/-- An additive subgroup of `H` is finitely generated if it is the closure of a finite subset of
-`H`. -/
-add_decl_doc AddSubgroup.FG
 
 /-- An equivalent expression of `Subgroup.FG` in terms of `Set.Finite` instead of `Finset`. -/
 @[to_additive /-- An equivalent expression of `AddSubgroup.fg` in terms of `Set.Finite` instead of
