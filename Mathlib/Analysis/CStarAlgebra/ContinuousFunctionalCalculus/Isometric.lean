@@ -568,13 +568,13 @@ instance Unitization.instIsometricContinuousFunctionalCalculusIsStarNormal
     [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
     [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] :
     IsometricContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
-  isometricContinuousFunctionalCalculus fun _ ↦ isStarNormal_iff_snd
+  .of_cStarRing
 
 instance Unitization.instIsometricContinuousFunctionalCalculusIsSelfAdjoint
     [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
     IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
-  isometricContinuousFunctionalCalculus fun _ ↦ isSelfAdjoint_iff_snd
+  .of_cStarRing
 
 end StandardInstances
 
