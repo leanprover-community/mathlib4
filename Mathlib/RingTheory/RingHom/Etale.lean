@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.RingHom.Unramified
 public import Mathlib.RingTheory.Smooth.Fiber
 public import Mathlib.RingTheory.Smooth.Flat
 
+import Mathlib.RingTheory.Etale.Pi
+
 /-!
 # Étale ring homomorphisms
 
@@ -87,5 +89,10 @@ lemma Etale.iff_flat_and_formallyUnramified {f : R →+* S} :
     RingHom.formallyUnramified_algebraMap, RingHom.finitePresentation_algebraMap]
   refine ⟨fun h ↦ ⟨inferInstance, inferInstance, inferInstance⟩,
     fun ⟨_, _, _⟩ ↦ .of_formallyUnramified_of_flat⟩
+
+lemma Etale.hasFiniteProducts : HasFiniteProducts.{u} Etale := by
+  introv R _ h
+  simp only [etale_algebraMap] at h ⊢
+  infer_instance
 
 end RingHom

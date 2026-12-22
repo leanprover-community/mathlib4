@@ -26,8 +26,6 @@ finite étale morphisms. We study the category `P.Over ⊤ S` of schemes over `S
   pushout of algebras.
 - `AlgebraicGeometry.AffineAnd.hasFiniteColimits`: If `Q` is stable under finite products and
   equalizers, `P.Over ⊤ S` has finite colimits for any scheme `S`.
-- `AlgebraicGeometry.AffineAnd.preservesFiniteColimits_pullback`: If moreover equalizers of
-  `Q`-algebras are stable under base change, these colimits commute with arbitrary base change.
 -/
 
 @[expose] public section
@@ -204,8 +202,6 @@ lemma preservesFiniteColimits_pullback_of_isOpenImmersion {S T : Scheme.{u}} [Is
     exact preservesColimitsOfShape_of_natIso
       (MorphismProperty.Over.pullbackComp f.isoOpensRange.hom f.opensRange.ι f (by simp)).symm
 
-/-- If moreover equalizers of `Q`-algebras are stable under base change, base change along any
-morphism preserves finite colimits. -/
 theorem preservesFiniteColimits_pullback (hQse : RingHom.HasStableEqualizers Q) {S T : Scheme.{u}}
     (f : T ⟶ S) : PreservesFiniteColimits (MorphismProperty.Over.pullback P ⊤ f) where
   preservesFiniteColimits J _ _ := by

@@ -296,6 +296,25 @@ nonrec lemma Scheme.Hom.isIso_iff_finrank_eq : IsIso f ↔ finrank f = 1 := by
     rwa [finrank_SpecMap_eq_finrank ‹_› ‹_›] at h
   infer_instance
 
+lemma isIso_of_isPullback_of_isIso {A B A' B' X Y : Scheme.{u}} {f : A ⟶ B} {f' : A' ⟶ B'}
+    {a : A' ⟶ A} {b : B' ⟶ B} {p : B ⟶ X} {p' : B' ⟶ Y} {g : Y ⟶ X} (h : IsPullback a f' f b)
+    (h' : IsPullback b p' p g) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
+    (hp : IsOpenMap p) (hp' : IsClosedMap p) [PreconnectedSpace X] [Nonempty Y] [IsIso f'] :
+    IsIso f := by
+  rw [f.isIso_iff_finrank_eq]
+  have hU : IsClopen {b | f.finrank b = 1}ᶜ := (f.isLocallyConstant_finrank.isClopen_fiber 1).compl
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  have h2 : g y ∉ p '' {b | f.finrank b = 1}ᶜ := by
+    rintro ⟨x, hx, hxy⟩
+    obtain ⟨z, rfl, -⟩ := Scheme.exists_preimage_of_isPullback h' x y hxy
+    exact hx <| by
+      simp [← Scheme.Hom.finrank_of_isPullback _ _ _ _ h, Scheme.Hom.finrank_eq_one_of_isIso]
+  have h3 := (isClopen_iff.mp ⟨hp' _ hU.1, hp _ hU.2⟩).resolve_right
+    fun h ↦ h2 (h ▸ Set.mem_univ _)
+  ext x
+  by_contra hx
+  exact Set.notMem_empty _ (h3 ▸ Set.mem_image_of_mem p hx)
+
 end
 
 end AlgebraicGeometry

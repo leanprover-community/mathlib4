@@ -48,6 +48,11 @@ theorem finite_isStableUnderBaseChange : IsStableUnderBaseChange @Finite := by
   intros
   infer_instance
 
+lemma finite_hasFiniteProducts : HasFiniteProducts @Finite := by
+  introv R _ h
+  simp only [finite_algebraMap] at h ⊢
+  infer_instance
+
 end RingHom
 
 open scoped Pointwise

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Logic.Function.Coequalizer
 public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.RingHom.Etale
+public import Mathlib.RingTheory.RingHom.Finite
 public import Mathlib.RingTheory.TotallySplit
 
 import Mathlib.RingTheory.Etale.Descent
@@ -14,8 +16,6 @@ import Mathlib.RingTheory.Finiteness.Descent
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 import Mathlib.RingTheory.Flat.FaithfullyFlat.LocalDescent
 import Mathlib.RingTheory.RingHom.Bijective
-import Mathlib.RingTheory.RingHom.Etale
-import Mathlib.RingTheory.RingHom.Finite
 import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 
 /-!
@@ -170,3 +170,22 @@ theorem AlgHom.bijective_tensorEqualizer_of_etale (S : Type u) [CommRing S] [Alg
     (PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation).isOpen_range,
     (Algebra.TensorProduct.bijective_map_tensorEqualizer_iff ..).mpr <|
       AlgHom.bijective_tensorEqualizer_of_compRight _ eA eB hf hg⟩
+
+namespace RingHom
+
+lemma hasEqualizers_finite_and_etale : HasEqualizers.{u} fun f ↦ f.Finite ∧ f.Etale := by
+  introv R hS hT
+  simp only [finite_algebraMap, etale_algebraMap] at hS hT ⊢
+  obtain ⟨_, _⟩ := hS
+  obtain ⟨_, _⟩ := hT
+  exact f.finite_and_etale_equalizer g
+
+lemma hasStableEqualizers_finite_and_etale :
+    HasStableEqualizers.{u} fun f ↦ f.Finite ∧ f.Etale := by
+  introv R hA hB
+  simp only [finite_algebraMap, etale_algebraMap] at hA hB
+  obtain ⟨_, _⟩ := hA
+  obtain ⟨_, _⟩ := hB
+  exact f.bijective_tensorEqualizer_of_etale g S
+
+end RingHom
