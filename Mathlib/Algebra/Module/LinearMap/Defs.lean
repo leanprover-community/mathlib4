@@ -784,7 +784,8 @@ instance : Zero (M →ₛₗ[σ₁₂] M₂) :=
 
 instance : IsZeroApply (M →ₛₗ[σ₁₂] M₂) where
 
-@[simp] lemma coe_zero_iff (f : M →ₛₗ[σ₁₂] M₂) : ⇑f = 0 ↔ f = 0 := by
+@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-12-22")]
+lemma coe_zero_iff (f : M →ₛₗ[σ₁₂] M₂) : ⇑f = 0 ↔ f = 0 := by
   aesop
 
 @[deprecated zero_apply +typeChanged (since := "2026-12-18")]
