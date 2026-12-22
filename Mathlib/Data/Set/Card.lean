@@ -39,7 +39,7 @@ tactic so that finiteness goals are discharged automatically in `Set.ncard` theo
 * `toFinite_tac` is a tactic that tries to synthesize a `Set.Finite s` argument with
   `Set.toFinite`. This will work for `s : Set α` where there is a `Finite α` instance.
 
-## Implementation Notes
+## Implementation notes
 
 The theorems in this file are very similar to those in `Mathlib/Data/Finset/Card.lean`, but with
 `Set` operations instead of `Finset`. We first prove all the theorems for `Set.encard`, and then
@@ -610,10 +610,12 @@ theorem Finite.exists_bijOn_of_encard_eq [Nonempty β] (hs : s.Finite) (h : s.en
   rw [(hs.image f).eq_of_subset_of_encard_le (image_subset_iff.mpr hf)
     (h.symm.trans hinj.encard_image.symm).le]
 
-/-- A version of the pigeonhole principle for `Set`s rather than `Finset`s.
+/--
+A version of the pigeonhole principle for `Set`s rather than `Finset`s.
 
 See also `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`.
+-/
 lemma exists_ne_map_eq_of_encard_lt_of_maps_to (hc : t.encard < s.encard) (hf : MapsTo f s t) :
     ∃ a₁ ∈ s, ∃ a₂ ∈ s, a₁ ≠ a₂ ∧ f a₁ = f a₂ := by
   contrapose! hc
@@ -639,7 +641,6 @@ syntax "to_encard_tac" : tactic
 macro_rules
   | `(tactic| to_encard_tac) => `(tactic|
       simp only [← Nat.cast_le (α := ℕ∞), ← Nat.cast_inj (R := ℕ∞), Nat.cast_add, Nat.cast_one])
-
 
 /-- The cardinality of `s : Set α` . Has the junk value `0` if `s` is infinite -/
 noncomputable def ncard (s : Set α) : ℕ := ENat.toNat s.encard
@@ -959,10 +960,12 @@ theorem ncard_range_of_injective (hf : Function.Injective f) :
 
 theorem BijOn.ncard_eq {t : Set β} (h : Set.BijOn f s t) : s.ncard = t.ncard := ncard_congr' h.equiv
 
-/-- A version of the pigeonhole principle for `Set`s rather than `Finset`s.
+/--
+A version of the pigeonhole principle for `Set`s rather than `Finset`s.
 
 See also `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_encard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_encard_lt_of_maps_to`.
+-/
 theorem exists_ne_map_eq_of_ncard_lt_of_maps_to {t : Set β} (hc : t.ncard < s.ncard) {f : α → β}
     (hf : ∀ a ∈ s, f a ∈ t) (ht : t.Finite := by toFinite_tac) :
     ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by

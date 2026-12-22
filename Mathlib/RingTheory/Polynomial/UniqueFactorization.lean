@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 # Unique factorization for univariate and multivariate polynomials
 
 ## Main results
+
 * `Polynomial.wfDvdMonoid`:
   If an integral domain is a `WFDvdMonoid`, then so is its polynomial ring.
 * `Polynomial.uniqueFactorizationMonoid`, `MvPolynomial.uniqueFactorizationMonoid`:
@@ -138,8 +139,8 @@ instance (priority := 100) uniqueFactorizationMonoid :
       let ⟨b', hb', he⟩ := Multiset.mem_map.1 hb
       he ▸ (prime_rename_iff (σ := σ) ↑s).2 (h b' hb'),
       Units.map (@rename s σ D _ (↑)).toRingHom.toMonoidHom u, by
-      rw [Multiset.prod_hom, Units.coe_map, AlgHom.toRingHom_eq_coe, RingHom.toMonoidHom_eq_coe,
-        AlgHom.toRingHom_toMonoidHom, MonoidHom.coe_ofClass, ← map_mul, hw]⟩
+      rw [Multiset.prod_hom, Units.coe_map, RingHom.coe_toMonoidHom, AlgHom.coe_toRingHom,
+        ← map_mul, hw]⟩
 
 end MvPolynomial
 

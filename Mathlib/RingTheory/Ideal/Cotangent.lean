@@ -27,7 +27,6 @@ Additional support is also given to the cotangent space `m ⧸ m ^ 2` of a local
 
 @[expose] public section
 
-
 namespace Ideal
 
 -- Universes need to be explicit to avoid bad universe levels in `quotCotangent`
@@ -77,7 +76,7 @@ theorem cotangent_subsingleton_iff : Subsingleton I.Cotangent ↔ IsIdempotentEl
     exact fun x hx => (I.toCotangent_eq_zero ⟨x, hx⟩).mp (Subsingleton.elim _ _)
   · exact fun e =>
       ⟨fun x y =>
-        Quotient.inductionOn₂' x y fun x y =>
+        Quotient.inductionOn₂ x y fun x y =>
           I.toCotangent_eq.mpr <| ((pow_two I).trans e).symm ▸ I.sub_mem x.prop y.prop⟩
 
 /-- The inclusion map `I ⧸ I ^ 2` to `R ⧸ I ^ 2`. -/
@@ -200,7 +199,7 @@ def quotCotangent : (R ⧸ I ^ 2) ⧸ I.cotangentIdeal ≃+* R ⧸ I := by
 
 attribute [local implicit_reducible] Submodule.restrictScalars in
 /-- The map `I/I² → J/J²` if `I ≤ f⁻¹(J)`. -/
-def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f) :
+def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f.toRingHom) :
     I₁.Cotangent →ₗ[R] I₂.Cotangent := by
   refine Submodule.mapQ ((I₁ • ⊤ : Submodule A I₁).restrictScalars R)
     ((I₂ • ⊤ : Submodule B I₂).restrictScalars R) ?_ ?_
@@ -209,13 +208,13 @@ def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁
     rw [Submodule.restrictScalars_mem, Submodule.mem_smul_top_iff,
       Ideal.smul_eq_mul, ← pow_two] at hx
     rw [Submodule.mem_comap, Submodule.restrictScalars_mem,
-      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h,
-      AlgHom.toLinearMap_apply, Ideal.smul_eq_mul, ← pow_two, ← Ideal.mem_comap]
-    exact Ideal.le_comap_pow f 2 (Ideal.pow_right_mono h 2 hx)
+      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h, AlgHom.toLinearMap_apply,
+      Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_ofClass, ← Ideal.mem_comap]
+    exact Ideal.le_comap_pow f.toRingHom 2 (Ideal.pow_right_mono h 2 hx)
 
 @[simp]
 lemma mapCotangent_toCotangent
-    (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f) (x : I₁) :
+    (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f.toRingHom) (x : I₁) :
     Ideal.mapCotangent I₁ I₂ f h (Ideal.toCotangent I₁ x) =
       Ideal.toCotangent I₂ ⟨f x, h x.property⟩ := rfl
 

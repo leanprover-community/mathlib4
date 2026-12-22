@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Algebra.Hom
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -160,11 +161,10 @@ instance : FunLike (A →ₛₙₐ[φ] B) A B where
   coe f := f.toFun
   coe_injective := by rintro ⟨⟨⟨f, _⟩, _⟩, _⟩ ⟨⟨⟨g, _⟩, _⟩, _⟩ h; congr
 
-@[simp]
 theorem toFun_eq_coe (f : A →ₛₙₐ[φ] B) : f.toFun = ⇑f :=
   rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →ₛₙₐ[φ] B) : A → B := f
 
 initialize_simps_projections NonUnitalAlgHom
@@ -215,7 +215,6 @@ theorem toMulHom_eq_coe (f : A →ₛₙₐ[φ] B) : f.toMulHom = ↑f :=
 theorem coe_to_distribMulActionHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₑ+[φ] B) = f :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_to_mulHom (f : A →ₛₙₐ[φ] B) : ⇑(f : A →ₙ* B) = f :=
   rfl
 
@@ -257,10 +256,7 @@ variable {R A B : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [NonUnitalNonAssocSemiring B] [Module R B]
 
 /-- Interpret a `NonUnitalAlgHom` as a `LinearMap`. -/
-protected def toLinearMap (f : A →ₙₐ[R] B) : A →ₗ[R] B where
-  toFun := f.toFun
-  map_add' := f.map_add
-  map_smul' := f.map_smul
+protected def toLinearMap (f : A →ₙₐ[R] B) : A →ₗ[R] B where __ := f
 
 @[simp] lemma coe_toLinearMap (f : A →ₙₐ[R] B) : ⇑f.toLinearMap = f := rfl
 
@@ -351,7 +347,6 @@ theorem coe_inverse' (f : A →ₛₙₐ[φ] B) (g : B → A)
 
 Note that much of this is copied from [`LinearAlgebra/Prod`](../../LinearAlgebra/Prod). -/
 
-
 section Prod
 
 variable (R A B)
@@ -436,6 +431,11 @@ theorem inr_apply (x : B) : inr R A B x = (0, x) :=
   rfl
 
 end Prod
+
+/-- Interpret a non-unital algebra morphism as a non-unital ring morphism. -/
+def toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : A →ₙ+* B := NonUnitalRingHomClass.toNonUnitalRingHom f
+
+@[simp] lemma coe_toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : ⇑f.toNonUnitalRingHom = f := rfl
 
 end NonUnitalAlgHom
 

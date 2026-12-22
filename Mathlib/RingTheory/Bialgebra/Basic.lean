@@ -38,7 +38,7 @@ homomorphisms that satisfy the coalgebra axioms to define a bialgebra structure 
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bialgebra>
+* {url}`https://en.wikipedia.org/wiki/Bialgebra`
 
 ## Tags
 

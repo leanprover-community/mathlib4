@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.PFunctor.Univariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # M-types
 
@@ -18,7 +15,6 @@ as the greatest fixpoint of a polynomial functor.
 -/
 
 @[expose] public section
-
 
 universe u uA uB v w
 
