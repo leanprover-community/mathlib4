@@ -55,19 +55,22 @@ lemma isEpi_of_surjective_algebraMap (h : Surjective (algebraMap R A)) :
 
 end Semiring
 
--- TODO Generalise to any localization
-instance (R A : Type*) [CommRing R] [IsDomain R] [Field A] [Algebra R A] [IsFractionRing R A] :
-    Algebra.IsEpi R A := by
-  refine (isEpi_iff_forall_one_tmul_eq R A).mpr fun x ↦ ?_
-  obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective R x
-  set f := algebraMap R A with hf
-  replace hb : f b ≠ 0 := by aesop
-  calc 1 ⊗ₜ[R] (f a / f b)
-       = 1 ⊗ₜ[R] (a • (1 / f b)) := by rw [← smul_div_assoc, algebraMap_eq_smul_one a]
-     _ = f a ⊗ₜ[R] (1 / f b) := by rw [← smul_tmul, algebraMap_eq_smul_one a]
-     _ = (b • (f a / f b)) ⊗ₜ[R] (1 / f b) := by rw [smul_def, mul_div_cancel₀ _ hb]
-     _ = (f a / f b) ⊗ₜ[R] (b • (1 / f b)) := by rw [smul_tmul]
-     _ = (f a / f b) ⊗ₜ[R] 1 := by rw [smul_def, mul_div_cancel₀ _ hb]
+/-- A localization of a commutative semiring is epi. -/
+lemma _root_.IsLocalization.isEpi {R : Type*} [CommSemiring R] (M : Submonoid R)
+    (S : Type*) [CommSemiring S] [Algebra R S] [IsLocalization M S] : Algebra.IsEpi R S := by
+  refine (isEpi_iff_forall_one_tmul_eq R S).mpr ?_
+  have h : (Algebra.TensorProduct.includeRight : S →ₐ[R] S ⊗[R] S) =
+      Algebra.TensorProduct.includeLeft :=
+    (IsLocalization.algHom_subsingleton M).elim _ _
+  exact DFunLike.congr_fun h
+
+instance _root_.Localization.isEpi {R : Type*} [CommSemiring R] (M : Submonoid R) :
+    Algebra.IsEpi R (Localization M) :=
+  IsLocalization.isEpi M (Localization M)
+
+instance (R A : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A] [IsFractionRing R A] :
+    Algebra.IsEpi R A :=
+  IsLocalization.isEpi (nonZeroDivisors R) A
 
 section Ring
 
