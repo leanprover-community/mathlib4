@@ -105,6 +105,9 @@ lemma artinSchreier_ne_zero (a : R) : artinSchreier a ≠ 0 :=
   have := ExpChar.nontrivial R p
   (monic_artinSchreier p a).ne_zero
 
+lemma degree_artinSchreier (a : R) : (artinSchreier a).degree = p :=
+  (degree_eq_iff_natDegree_eq (artinSchreier_ne_zero p a)).mpr (natDegree_artinSchreier p a)
+
 end ExpChar
 
 end CommRing
@@ -179,14 +182,14 @@ lemma Polynomial.taylor_coeff_ge_natDegree {R : Type*} [Semiring R] (r : R) (f :
 open Finset
 
 lemma IsCyclic.bijective_of_finite_order {G : Type*} {g : G} [Group G] [Finite G]
-    (h : Subgroup.zpowers g = ⊤) {p : ℕ} (h_ord : Nat.card G = p) :
-    Function.Bijective fun (x : Finset.range p) ↦ g ^ (↑x : ℕ) := by
+    (h : Subgroup.zpowers g = ⊤) {n : ℕ} (h_ord : Nat.card G = n) :
+    Function.Bijective fun (x : Finset.range n) ↦ g ^ (↑x : ℕ) := by
   refine (Nat.bijective_iff_surjective_and_card _).mpr ⟨fun a ↦ ?_, ?_⟩
   · classical
     have := Fintype.ofFinite
     have := eq_univ_iff_forall.mp (IsCyclic.image_range_orderOf (a := g) (by simp [h])) a
     have h_ord1 := h_ord ▸ orderOf_eq_card_of_zpowers_eq_top h
-    obtain ⟨i, hi1, hi2⟩ : ∃ a_1 ∈ range p, g ^ a_1 = a := by simpa [h_ord1, this]
+    obtain ⟨i, hi1, hi2⟩ : ∃ a_1 ∈ range n, g ^ a_1 = a := by simpa [h_ord1, this]
     use ⟨i, hi1⟩, hi2
   · rw [h_ord, Nat.card_eq_finsetCard, card_range]
 
@@ -275,8 +278,7 @@ theorem isCyclic_charP_tfae :
       (by simp [artinSchreier_def p, derivative_pow]))⟩
     have : FiniteDimensional F K := h2.finiteDimensional
     have hd : ((artinSchreier a).map (algebraMap F K)).degree ≠ 0 := by
-      simpa [degree_map] using (degree_eq_iff_natDegree_eq (ha a).ne_zero).mp.mt
-        ((ha a).natDegree_eq.trans_ne hp.out.ne_zero)
+      simpa [map_artinSchreier p, degree_artinSchreier p] using hp.out.ne_zero
     set z := rootOfSplits h2.splits hd with hz
     have heval : (artinSchreier a).aeval z = 0 := by simpa using eval_rootOfSplits h2.splits hd
     have splits' := adjoin_artinSchreier a z ((ha a).monic.mem_rootSet.mpr heval)
