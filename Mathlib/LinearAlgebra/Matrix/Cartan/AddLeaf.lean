@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Attaching a leaf to a Cartan matrix
 

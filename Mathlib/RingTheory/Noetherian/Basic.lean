@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.RingTheory.Ideal.Prod
 public import Mathlib.RingTheory.Noetherian.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Noetherian rings and modules
 

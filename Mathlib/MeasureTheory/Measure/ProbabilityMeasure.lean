@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Probability measures
 

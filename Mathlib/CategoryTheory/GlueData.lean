@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
 import Mathlib.CategoryTheory.Limits.Types.Coproducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gluing data
 

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Galois.GaloisObjects
 import Mathlib.Basic.Finite.Sum
 import Mathlib.CategoryTheory.Limits.Shapes.CombinedProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Decomposition of objects into connected components and applications
 

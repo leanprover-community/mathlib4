@@ -8,9 +8,6 @@ module
 public import Mathlib.ModelTheory.Basic
 public import Mathlib.SetTheory.Cardinal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Language Maps
 

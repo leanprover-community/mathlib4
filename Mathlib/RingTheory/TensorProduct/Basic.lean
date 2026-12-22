@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The tensor product of R-algebras
 
@@ -455,7 +452,7 @@ attribute [local instance] TensorProduct.rightAlgebra
 
 lemma algebraMap_eq_includeRight :
     letI := rightAlgebra (R := R) (A := A) (B := B)
-    algebraMap B (A ⊗[R] B) = includeRight (R := R) (A := A) (B := B) := rfl
+    algebraMap B (A ⊗[R] B) = (includeRight (R := R) (A := A) (B := B)).toRingHom := rfl
 
 instance right_isScalarTower : IsScalarTower R B (A ⊗[R] B) :=
   IsScalarTower.of_algebraMap_eq fun r => (Algebra.TensorProduct.includeRight.commutes r).symm

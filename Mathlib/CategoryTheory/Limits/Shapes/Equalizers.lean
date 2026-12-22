@@ -1,14 +1,11 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel
+Authors: Kim Morrison, Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Equalizers and coequalizers

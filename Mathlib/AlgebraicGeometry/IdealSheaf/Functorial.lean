@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functorial constructions of ideal sheaves
 
@@ -188,7 +185,7 @@ lemma ideal_map (I : X.IdealSheafData) (f : X ⟶ Y) [QuasiCompact f] (U : Y.aff
     (H : IsAffineOpen (f ⁻¹ᵁ U)) :
     (I.map f).ideal U = (I.ideal ⟨_, H⟩).comap (f.app U).hom := by
   have : RingHom.ker (I.subschemeObjIso ⟨_, H⟩).inv.hom = ⊥ :=
-    RingHom.ker_coe_equiv (I.subschemeObjIso ⟨_, H⟩).symm.commRingCatIsoToRingEquiv
+    RingEquiv.ker_toRingHom (I.subschemeObjIso ⟨_, H⟩).symm.commRingCatIsoToRingEquiv
   simp [map, ← RingHom.comap_ker, subschemeι_app _ ⟨_, H⟩,
     this, ← RingHom.ker_eq_comap_bot]
 
