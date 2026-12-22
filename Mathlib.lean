@@ -3971,6 +3971,9 @@ public import Mathlib.Computability.Reduce
 public import Mathlib.Computability.RegularExpressions
 public import Mathlib.Computability.StateTransition
 public import Mathlib.Computability.TuringDegree
+public import Mathlib.Computability.TuringMachine.BakerGillSolovay
+public import Mathlib.Computability.TuringMachine.BakerGillSolovay.Collapse
+public import Mathlib.Computability.TuringMachine.BakerGillSolovay.Separation
 public import Mathlib.Computability.TuringMachine.Computable
 public import Mathlib.Computability.TuringMachine.Config
 public import Mathlib.Computability.TuringMachine.OracleTM2
