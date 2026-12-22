@@ -773,7 +773,7 @@ theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : In
   filter_upwards [main, v.ae_eventually_measure_pos] with x hx h'x
   have M c (hc : c ∈ t) :
       Tendsto (fun a => (∫⁻ y in a, ‖f y - c‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 ‖f x - c‖ₑ) := by
-    obtain ⟨n, xn⟩ : ∃ n, x ∈ A.set n := by simpa [← A.spanning] using mem_univ x
+    obtain ⟨n, xn⟩ : ∃ n, x ∈ A.set n := A.exists_mem x
     specialize hx n c hc
     simp only [xn, indicator_of_mem] at hx
     apply hx.congr' _
