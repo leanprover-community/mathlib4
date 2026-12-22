@@ -244,6 +244,13 @@ theorem mgf_bernoulliMeasure {Y : Ω → ℝ} (hY : HasLaw Y Ber(1, 0, p) P) (t 
   simp
   ring
 
+/-- The moment-generating function of a Bernoulli random variable is bounded by
+`exp (p * (exp t - 1))`. -/
+theorem mgf_bernoulliMeasure_le {Y : Ω → ℝ} (hY : HasLaw Y Ber(1, 0, p) P) (t : ℝ) :
+    mgf Y P t ≤ Real.exp (p * (Real.exp t - 1)) := by
+  rw [mgf_bernoulliMeasure hY]
+  grind [Real.add_one_le_exp]
+
 end HasLaw
 
 end ProbabilityTheory
