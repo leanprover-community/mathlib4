@@ -147,7 +147,7 @@ protected noncomputable abbrev field {R} [CommRing R] (I : Ideal R) [I.IsMaximal
     __ := Quotient.divisionRing I }
 
 /-- If the quotient by an ideal is a field, then the ideal is maximal. -/
-theorem maximal_of_isField {R} [CommRing R] (I : Ideal R) (hqf : IsField (R ⧸ I)) :
+theorem maximal_of_isField (hqf : IsField (R ⧸ I)) :
     I.IsMaximal := by
   apply Ideal.isMaximal_iff.2
   constructor
@@ -156,8 +156,8 @@ theorem maximal_of_isField {R} [CommRing R] (I : Ideal R) (hqf : IsField (R ⧸ 
     exact hxy (Ideal.Quotient.eq.2 (mul_one (x - y) ▸ I.mul_mem_left _ h))
   · intro J x hIJ hxnI hxJ
     rcases hqf.mul_inv_cancel (mt Ideal.Quotient.eq_zero_iff_mem.1 hxnI) with ⟨⟨y⟩, hy⟩
-    rw [← zero_add (1 : R), ← sub_self (x * y), sub_add]
-    exact J.sub_mem (J.mul_mem_right _ hxJ) (hIJ (Ideal.Quotient.eq.1 hy))
+    rw [← zero_add (1 : R), ← sub_self (y * x), sub_add]
+    exact J.sub_mem (J.mul_mem_left _ hxJ) (hIJ (Quotient.eq.1 (by simpa [hqf.mul_comm])))
 
 /-- The quotient of a ring by an ideal is a field iff the ideal is maximal. -/
 theorem maximal_ideal_iff_isField_quotient {R} [CommRing R] (I : Ideal R) :
