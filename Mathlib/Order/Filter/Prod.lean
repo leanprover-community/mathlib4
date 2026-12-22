@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Tendsto
 
-set_option doc.verso.module false
-
 /-!
 # Product and coproduct filters
 
@@ -20,12 +18,12 @@ of two filters is the largest filter `l` such that `Filter.Tendsto Prod.fst l f`
 
 The product filter cannot be defined using the monad structure on filters. For example:
 
-```lean
+```code lean
 F := do {x ← seq, y ← top, return (x, y)}
 G := do {y ← top, x ← seq, return (x, y)}
 ```
 hence:
-```lean
+```code lean
 s ∈ F  ↔  ∃ n, [n..∞] × univ ⊆ s
 s ∈ G  ↔  ∀ i:ℕ, ∃ n, [n..∞] × {i} ⊆ s
 ```
