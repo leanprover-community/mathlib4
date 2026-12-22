@@ -254,12 +254,6 @@ nonrec lemma Scheme.Hom.isLocallyConstant_finrank [LocallyOfFinitePresentation f
   have := Module.FinitePresentation.of_finite_of_finitePresentation
   exact Module.isLocallyConstant_rankAtStalk
 
-/-- The rank of a finite flat locally finitely presented morphism to a connected scheme is
-constant. -/
-lemma Scheme.Hom.finrank_eq_of_preconnectedSpace [LocallyOfFinitePresentation f]
-    [PreconnectedSpace Y] (y y' : Y) : f.finrank y = f.finrank y' :=
-  f.isLocallyConstant_finrank.apply_eq_of_preconnectedSpace y y'
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The rank of an isomorphism is `1`. -/
 lemma Scheme.Hom.finrank_eq_one_of_isIso (f : X ⟶ Y) [IsIso f] : finrank f = 1 := by
