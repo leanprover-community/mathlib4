@@ -16,8 +16,8 @@ In this file we define the Fourier transform on $`L^2` as a linear isometry equi
 
 * `MeasureTheory.Lp.fourierTransformₗᵢ`: The Fourier transform on $`L^2` as a linear isometry
   equivalence.
-* `MeasureTheory.Lp.fourierTransformZeroAtInftyCLM`: The Fourier transform from $L^2$ to $C_0$ as a
-  continuous linear map.
+* `MeasureTheory.Lp.fourierTransformZeroAtInftyCLM`: The Fourier transform from $`L^2` to $`C_0` as
+  a continuous linear map.
 
 ## Main statements
 
@@ -187,7 +187,7 @@ theorem fourierTransformZeroAtInftyCLM_toBCF (f : Lp (α := E) F 1) :
     (isClosed_eq (by fun_prop) (Real.Lp.fourierTransformCLM E F).cont)
   intro f
   ext x
-  simpa using Real.fourier_congr_ae (coeFn_toLp f 1 volume).symm x
+  simpa using Real.fourier_congr_ae (coeFn_toLp f (by simp) volume).symm x
 
 theorem fourierTransformZeroAtInftyCLM_apply_apply (f : Lp (α := E) F 1) (x : E) :
     Lp.fourierTransformZeroAtInftyCLM E F f x = 𝓕 (f : E → F) x := by

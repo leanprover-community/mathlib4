@@ -124,7 +124,7 @@ instance instContinuousFourierInv : ContinuousFourierInv 𝓢(V, E) 𝓢(V, E) w
 @[simp]
 lemma fourierInv_coe (f : 𝓢(V, E)) : 𝓕⁻ (f : V → E) = 𝓕⁻ f := by
   ext x
-  exact (fourierInv_eq_fourier_neg f x).symm
+  exact fourierInv_eq_fourier_neg f x
 
 lemma fourierInv_apply_eq (f : 𝓢(V, E)) :
     𝓕⁻ f = (compCLMOfContinuousLinearEquiv ℂ (LinearIsometryEquiv.neg ℝ (E := V))) (𝓕 f) := by
@@ -136,14 +136,14 @@ instance instFourierPair : FourierPair 𝓢(V, E) 𝓢(V, E) where
   fourierInv_fourier_eq := by
     intro f
     ext x
-    rw [fourierInv_coe, fourier_coe, f.continuous.fourierInv_fourier_eq f.integrable
+    rw [← fourierInv_coe, ← fourier_coe, f.continuous.fourierInv_fourier_eq f.integrable
       (𝓕 f).integrable]
 
 instance instFourierInvPair : FourierInvPair 𝓢(V, E) 𝓢(V, E) where
   fourier_fourierInv_eq := by
     intro f
     ext x
-    rw [fourier_coe, fourierInv_coe, f.continuous.fourier_fourierInv_eq f.integrable
+    rw [← fourier_coe, ← fourierInv_coe, f.continuous.fourier_fourierInv_eq f.integrable
       (𝓕 f).integrable]
 
 end definition
@@ -271,7 +271,7 @@ theorem integral_fourierInv_mul_eq (f : 𝓢(V, ℂ)) (g : 𝓢(V, ℂ)) :
 
 theorem integral_sesq_fourier_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (g ξ) = ∫ x, M (f x) (𝓕⁻ g x) := by
-  simpa [fourierInv_coe] using! VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip M
+  simpa [← fourierInv_coe] using! VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip M
     (L := innerₗ V) continuous_fourierChar continuous_inner f.integrable g.integrable
 
 /--
@@ -299,7 +299,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 theorem norm_fourier_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
     ‖𝓕 f x‖ ≤ ‖f.toLp 1‖ := calc
-  _ = ‖∫ (v : V), 𝐞 (-inner ℝ v x) • f v‖ := by rw [fourier_coe, Real.fourier_eq]
+  _ = ‖∫ (v : V), 𝐞 (-inner ℝ v x) • f v‖ := by rw [← fourier_coe, Real.fourier_eq]
   _ ≤ ∫ (v : V), ‖𝐞 (-inner ℝ v x) • f v‖ := norm_integral_le_integral_norm _
   _ = _ := by simp [norm_toLp_one]
 
@@ -320,7 +320,7 @@ theorem fourierTransform_toLp_one_eq (f : 𝓢(V, F)) :
 
 theorem norm_fourierInv_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
     ‖𝓕⁻ f x‖ ≤ ‖f.toLp 1‖ := calc
-  _ = ‖∫ (v : V), 𝐞 (inner ℝ v x) • f v‖ := by rw [fourierInv_coe, Real.fourierInv_eq]
+  _ = ‖∫ (v : V), 𝐞 (inner ℝ v x) • f v‖ := by rw [← fourierInv_coe, Real.fourierInv_eq]
   _ ≤ ∫ (v : V), ‖𝐞 (inner ℝ v x) • f v‖ := norm_integral_le_integral_norm _
   _ = _ := by simp [norm_toLp_one]
 
