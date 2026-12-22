@@ -355,8 +355,8 @@ lemma toEquiv_ofBijective (f : A →ₐc[R] B) (hf) : (ofBijective f hf).toEquiv
 variable (R A B) in
 /-- Over the trivial ring, any two bialgebras are isomorphic. -/
 noncomputable def ofSubsingletonRing [Subsingleton R] : A ≃ₐc[R] B :=
-  have : Subsingleton A := (algebraMap R A).codomain_trivial
-  have : Subsingleton B := (algebraMap R B).codomain_trivial
+  haveI : Subsingleton A := (algebraMap R A).codomain_trivial
+  haveI : Subsingleton B := (algebraMap R B).codomain_trivial
   (ofBijective (Bialgebra.counitBialgHom R A)
     ⟨injective_of_subsingleton _, surjective_to_subsingleton _⟩).trans
       (ofBijective (Bialgebra.counitBialgHom R B)
