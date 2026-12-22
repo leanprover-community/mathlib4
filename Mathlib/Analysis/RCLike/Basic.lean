@@ -18,9 +18,6 @@ public import Mathlib.Tactic.LinearCombination
 
 import Batteries.Classes.Cast
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
 
@@ -270,11 +267,14 @@ instance (priority := 100) charZero_rclike : CharZero K :=
 
 @[rclike_simps, norm_cast]
 lemma ofReal_expect {α : Type*} (s : Finset α) (f : α → ℝ) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : K) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
   map_expect (algebraMap ..) ..
 
 @[norm_cast]
 lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :
-    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i := map_balance (algebraMap ..) ..
+    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
+  map_balance (algebraMap ..) ..
 
 @[simp] lemma ofReal_comp_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     ofReal ∘ balance f = balance (ofReal ∘ f : ι → K) := funext <| ofReal_balance _
@@ -820,14 +820,13 @@ noncomputable instance Real.instRCLike : RCLike ℝ where
     simp only [add_zero, mul_zero, Algebra.algebraMap_self, RingHom.id_apply, AddMonoidHom.id_apply]
   ofReal_re_ax _ := rfl
   ofReal_im_ax _ := rfl
-  mul_re_ax z w := by simp only [sub_zero, mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_ax z w := by simp only [add_zero, zero_mul, mul_zero, AddMonoidHom.zero_apply]
-  conj_re_ax z := by simp only [starRingEnd_apply, star_id_of_comm]
-  conj_im_ax _ := by simp only [neg_zero, AddMonoidHom.zero_apply]
-  conj_I_ax := by simp only [map_zero, neg_zero]
-  norm_sq_eq_def_ax z := by simp only [sq, Real.norm_eq_abs, ← abs_mul, abs_mul_self z, add_zero,
-    mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_I_ax _ := by simp only [mul_zero, AddMonoidHom.zero_apply]
+  mul_re_ax z w := by simp
+  mul_im_ax z w := by simp
+  conj_re_ax z := by simp
+  conj_im_ax _ := by simp
+  conj_I_ax := by simp
+  norm_sq_eq_def_ax z := by simp [sq]
+  mul_im_I_ax _ := by simp
   le_iff_re_im := (and_iff_left rfl).symm
 
 end Instances

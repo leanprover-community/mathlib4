@@ -10,9 +10,6 @@ public import Mathlib.Topology.Order.LeftRightNhds
 
 import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of LUB and GLB in an order topology
 -/

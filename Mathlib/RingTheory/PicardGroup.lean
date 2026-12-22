@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Picard group of a commutative ring
 

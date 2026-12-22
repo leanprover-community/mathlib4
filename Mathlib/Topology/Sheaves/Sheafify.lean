@@ -9,9 +9,6 @@ public import Mathlib.Topology.Sheaves.LocalPredicate
 
 import Mathlib.Topology.Sheaves.Skyscraper
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheafification of `Type`-valued presheaves
 

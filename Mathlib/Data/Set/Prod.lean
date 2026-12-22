@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Image
 
 import Mathlib.Data.Sum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sets in product and pi types
 

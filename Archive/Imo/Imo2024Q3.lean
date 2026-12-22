@@ -11,9 +11,6 @@ public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2024 Q3
 

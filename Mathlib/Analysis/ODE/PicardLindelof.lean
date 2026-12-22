@@ -10,9 +10,6 @@ public import Mathlib.Topology.MetricSpace.Contracting
 
 import Mathlib.Topology.Algebra.Order.Floor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Picard-Lindelöf (Cauchy-Lipschitz) Theorem
 

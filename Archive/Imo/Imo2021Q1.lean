@@ -9,9 +9,6 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2021 Q1
 

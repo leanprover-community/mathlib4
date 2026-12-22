@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classification of elements of `GL (Fin 2) R`
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.PFunctor.Multivariate.W
 public import Mathlib.Data.QPF.Multivariate.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The initial algebra of a multivariate qpf is again a qpf.
 
