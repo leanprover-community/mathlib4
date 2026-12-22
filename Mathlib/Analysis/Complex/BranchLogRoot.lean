@@ -167,7 +167,7 @@ theorem exists_analyticOnNhd_eqOn_exp_comp
     (hUc : IsSimplyConnected U) (hUo : IsOpen U)
     {g : X → ℂ} (hga : AnalyticOnNhd ℂ g U) (hU₀ : 0 ∉ g '' U)
     : ∃ f : X → ℂ, AnalyticOnNhd ℂ f U ∧ EqOn (exp ∘ f) g U := by
-  obtain ⟨f, hf, hf_eq⟩ := exists_contDiffOn_eqOn_exp_comp hUc hUo WithTop.top_ne_zero 
+  obtain ⟨f, hf, hf_eq⟩ := exists_contDiffOn_eqOn_exp_comp hUc hUo WithTop.top_ne_zero
     (hga.contDiffOn hUo.uniqueDiffOn) hU₀
   exact ⟨f, hUo.analyticOn_iff_analyticOnNhd.mp hf.analyticOn, hf_eq⟩
 
