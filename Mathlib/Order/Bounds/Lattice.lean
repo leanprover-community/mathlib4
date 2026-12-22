@@ -41,10 +41,12 @@ theorem isLUB_iUnion_iff_of_isLUB {u : ι → α} (hs : ∀ i, IsLUB (s i) (u i)
   refine isLUB_congr ?_
   simp_rw [range_eq_iUnion, upperBounds_iUnion, upperBounds_singleton, (hs _).upperBounds_eq]
 
+@[to_dual]
 theorem isCofinal_iff_iUnion_Iic_eq_univ {s : Set α} :
     IsCofinal s ↔ ⋃ i ∈ s, Iic i = univ := by
   simp [IsCofinal, eq_univ_iff_forall]
 
+@[to_dual]
 theorem isCofinal_iff_iUnion_Iio_eq_univ [NoMaxOrder α] {s : Set α} :
     IsCofinal s ↔ ⋃ i ∈ s, Iio i = univ where
   mpr hs := by
