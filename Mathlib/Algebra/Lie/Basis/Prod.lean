@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Lie.Semisimple.Basic
 
 import Mathlib.Algebra.Lie.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of bases Lie algebras
 

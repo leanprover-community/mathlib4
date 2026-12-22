@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplexOne
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binary products `Δ[n] ⊗ Δ[1]`
 
@@ -323,14 +320,14 @@ lemma filtration.isPushout (j : Fin p) :
   · simp
   · cat_disch
 
-lemma filtration.exists_desc
+private lemma filtration.exists_desc
     {X : SSet.{u}} {j : Fin (p + 1)}
     (α : ∀ (i : Fin (p + 1)) (_ : i ≤ j), Δ[p + 1] ⟶ X)
     (hα : ∀ (i : Fin p) (hi : i.succ ≤ j),
       stdSimplex.δ i.succ.castSucc ≫
         α i.castSucc (i.castSucc_le_succ.trans hi) =
       stdSimplex.δ i.succ.castSucc ≫ α i.succ hi) :
-    ∃ (φ : (filtration j : SSet.{u}) ⟶ X),
+    ∃ φ : (filtration j : SSet.{u}) ⟶ X,
       ∀ (i : Fin (p + 1)) (hi : i ≤ j), ι hi ≫ φ = α i hi := by
   induction j using Fin.induction with
   | zero =>
@@ -383,10 +380,10 @@ instance (i : Fin (p + 1)) : Mono (ι.{u} i) := Nonsingular.mono _
 
 @[ext]
 lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
-    (h : ∀ (i : Fin (p + 1)), ι i ≫ f = ι i ≫ g) :
+    (h : ∀ i : Fin (p + 1), ι i ≫ f = ι i ≫ g) :
     f = g := by
   ext ⟨⟨m⟩⟩ x
-  have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by simp
+  have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by tauto
   simp only [← filtration_last.{u} p, filtration, Subfunctor.iSup_obj,
     Set.mem_iUnion, Subtype.exists, exists_prop,
     Subcomplex.mem_ofSimplex_obj_iff] at hx
@@ -402,8 +399,8 @@ lemma exists_desc
     (hα : ∀ (i : Fin p),
       stdSimplex.δ i.succ.castSucc ≫ α i.castSucc =
         stdSimplex.δ i.succ.castSucc ≫ α i.succ) :
-    ∃ (φ : Δ[p] ⊗ Δ[1] ⟶ X),
-      ∀ (i : Fin (p + 1)), ι i ≫ φ = α i := by
+    ∃ φ : Δ[p] ⊗ Δ[1] ⟶ X,
+      ∀ i : Fin (p + 1), ι i ≫ φ = α i := by
   obtain ⟨ψ, hψ⟩ := filtration.exists_desc (fun i hi ↦ α i) (fun i _ ↦ hα i)
   exact ⟨(Subcomplex.topIso _).inv ≫ (Subcomplex.eqToIso (filtration_last p)).inv ≫ ψ,
     fun i ↦ by rw [← hψ i (Fin.le_last i)]; rfl⟩

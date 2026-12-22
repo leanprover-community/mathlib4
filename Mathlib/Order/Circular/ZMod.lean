@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Order.Circular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The circular order on `ZMod n`
 

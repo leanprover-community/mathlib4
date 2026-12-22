@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.UpperLower.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intersecting families
 

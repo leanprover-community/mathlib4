@@ -23,7 +23,7 @@ that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
 ## References
 
 * We follow the notes of Peter Howard's Spring 2020 _M612: Partial Differential Equations_ lecture,
-  see[howard]
+  see {cite "howard"}[P. Howard, _Second Order Elliptic PDE: The Lax-Milgram Theorem_]
 
 ## Tags
 
