@@ -44,7 +44,7 @@ Extensions run in `PositivityM`, which is `MetaM` together with a cache of the r
 freely: this does not discard the cache.
 
 Example:
-```lean
+```code lean
 @[positivity min _ _] def evalMin : PositivityExt where eval {u α} zα pα? e := do
   let .app (.app (f : Q($α → $α → $α)) (a : Q($α))) (b : Q($α)) ← withReducible (whnf e)
     | throwError "not min"
@@ -61,7 +61,7 @@ syntax (name := positivity) "positivity " term,+ : attr
 prove `f x₁ ... xₙ > 0`, `f x₁ ... xₙ ≥ 0`, or `f x₁ ... xₙ ≠ 0`
 (or the forms `0 < f x₁ ... xₙ`, `0 ≤ f x₁ ... xₙ`, and `0 ≠ f x₁ ... xₙ`).
 The head `f` must be a constant. For example:
-```lean
+```code lean
 attribute [positivity_lemma] ite_pos ite_nonneg ite_ne_zero
 ```
 
