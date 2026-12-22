@@ -945,6 +945,11 @@ structure Context where
   defName : Name
   /-- Universe parameters of the original declaration (and all generated declarations) -/
   univs : List Name
+  /--
+  Do we decide projections automatically?
+  This is true if no projection arguments were given to `simps`.
+  -/
+  autoProjs : Bool
 
 /-- The state for the `SimpsM` monad -/
 structure State where
@@ -1127,7 +1132,7 @@ private partial def addProjections (nm : NameStruct) (type lhs rhs : Expr)
   /- Don't recursively continue if `str` is not a structure or if the structure is in
   `notRecursive`. -/
   if strInfo?.isNone ||
-    (todo.isEmpty && str ∈ cfg.notRecursive && !mustBeStr && toApply.isEmpty) then
+    ((← read).autoProjs && str ∈ cfg.notRecursive && !mustBeStr && toApply.isEmpty) then
     if mustBeStr then
       throwError "Invalid `simps` attribute. Target {str} is not a structure"
     if !todoNext.isEmpty && str ∉ cfg.notRecursive then
@@ -1153,7 +1158,7 @@ private partial def addProjections (nm : NameStruct) (type lhs rhs : Expr)
     else
       addProjection stxProj nm.toName type lhs rhs args
   let rhsWhnf ← withTransparency cfg.rhsMd <| whnf rhsEta
-  trace[simps.debug] "The right-hand-side {indentExpr rhsAp}\n reduces to {indentExpr rhsWhnf}"
+  trace[simps.debug] "The right-hand side {indentExpr rhsEta}\n reduces to {indentExpr rhsWhnf}"
   if !rhsWhnf.getAppFn.isConstOf ctor then
     -- if I'm about to run into an error, try to set the transparency for `rhsMd` higher.
     if cfg.rhsMd == .reducible && (mustBeStr || !todoNext.isEmpty || !toApply.isEmpty) then
@@ -1237,7 +1242,7 @@ private partial def addProjections (nm : NameStruct) (type lhs rhs : Expr)
       fun (x, stx) ↦ (dropPrefixIfNotNumber? x (proj.lastComponentAsString ++ "_")).map
         (·.toString, stx)
     -- we only continue with this field if it is default or mentioned in todo
-    if !(isDefault && todo.isEmpty) && newTodo.isEmpty then return
+    if !(isDefault && (← read).autoProjs) && newTodo.isEmpty then return
     let newLhs := projExpr.instantiateLambdasOrApps #[lhsAp]
     let newName := nm.update proj.lastComponentAsString isPrefix
     trace[simps.debug] "Recursively add projections for:{indentExpr newLhs}"
@@ -1270,10 +1275,12 @@ def simpsTac (ref : Syntax) (nm : Name) (cfg : Config := {})
         else
           let s := nm.lastComponentAsString
           if (← isInstance nm) ∧ s.startsWith "inst" then [] else [s]}
+  let ctx : Simps.Context :=
+    { cfg, defName := nm, univs := d.levelParams, autoProjs := todo.isEmpty }
   let ⟨_, { lemmas, ..}⟩ ← MetaM.run' <| StateRefT'.run (s := { lemmas := #[] }) <|
-    ReaderT.run (r := { cfg, defName := nm, univs := d.levelParams }) <|
-    addProjections ref nm d.type lhs (d.value! (allowOpaque := true)) (args := #[])
-      (mustBeStr := true) todo (toApply := [])
+    ReaderT.run (r := ctx) <|
+      addProjections ref nm d.type lhs (d.value! (allowOpaque := true)) (args := #[])
+        (mustBeStr := true) todo (toApply := [])
   return lemmas
 
 /-- elaborate the syntax and run `simpsTac`. -/
