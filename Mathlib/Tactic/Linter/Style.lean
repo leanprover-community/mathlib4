@@ -30,6 +30,7 @@ This file defines the following linters:
   of the file: enforcing this invariant makes minimising files or moving code between files easier
 * the `inSection` linter checks for commands scoped with `... in section`
 * the `longFile` linter checks for files which have more than 1500 lines
+  (disabled by default in mathlib)
 * the `longLine` linter checks for lines which have more than 100 characters
 * the `openClassical` linter checks for `open (scoped) Classical` statements which are not
   scoped to a single declaration

@@ -58,8 +58,6 @@ the other inside the proof. A few of the theorems, such as `ncard_union_le` do n
 finiteness arguments; they are true by coincidence due to junk values.
 -/
 
-set_option linter.style.longFile 1700
-
 @[expose] public section
 
 namespace Set

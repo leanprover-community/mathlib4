@@ -47,7 +47,6 @@ their counterparts in `Mathlib/Analysis/Complex/Basic.lean` (which causes linter
 
 A few lemmas requiring heavier imports are in `Mathlib/Analysis/RCLike/Lemmas.lean`.
 -/
-set_option linter.style.longFile 1700
 
 @[expose] public section
 
