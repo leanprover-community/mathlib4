@@ -47,12 +47,20 @@ lemma analyticAt_comp_iff_left_of_deriv_ne_zero (hf : AnalyticAt 𝕜 f x) (hf' 
 @[deprecated (since := "2026-12-20")]
 alias analyticAt_comp_iff_of_deriv_ne_zero := analyticAt_comp_iff_left_of_deriv_ne_zero
 
-lemma analyticAt_comp_iff_right_of_deriv_ne_zero {f : E → 𝕜} {g : 𝕜 → 𝕜} {x : E}
-    (hg : AnalyticAt 𝕜 g (f x)) (hg' : deriv g (f x) ≠ 0) (hf : ContinuousAt f x) :
+lemma analyticAt_comp_iff_right_of_hasFDerivAt {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace F] [CompleteSpace G]
+    {f : E → F} {g : F → G} {g' : F ≃L[𝕜] G} {x : E} (hg : AnalyticAt 𝕜 g (f x))
+    (hg' : HasFDerivAt g (g' : F →L[𝕜] G) (f x)) (hf : ContinuousAt f x) :
     AnalyticAt 𝕜 (g ∘ f) x ↔ AnalyticAt 𝕜 f x := by
   refine ⟨fun h ↦ ?_, (hg.comp ·)⟩
-  let r := hg.hasStrictDerivAt.localInverse _ _ _ hg'
-  have hra : AnalyticAt 𝕜 r ((g ∘ f) x) := hg.analyticAt_localInverse hg'
-  exact hra.comp h |>.congr (hf.eventually <| hg.hasStrictDerivAt.eventually_left_inverse hg')
+  have hs : HasStrictFDerivAt g (g' : F →L[𝕜] G) (f x) := hg'.fderiv ▸ hg.hasStrictFDerivAt
+  let R := hs.toOpenPartialHomeomorph g
+  have hx : f x ∈ R.source := hs.mem_toOpenPartialHomeomorph_source
+  have hr : AnalyticAt 𝕜 R.symm (g (f x)) := by
+    have hRx : R.symm (g (f x)) = f x := R.left_inv hx
+    refine R.analyticAt_symm (i := g') (R.map_source hx) ?_ ?_ <;> rw [hRx]
+    exacts [hg, hg'.fderiv]
+  exact (hr.comp_of_eq h rfl).congr <| hf.eventually hs.eventually_left_inverse
 
 end
