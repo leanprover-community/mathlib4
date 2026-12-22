@@ -634,9 +634,8 @@ theorem outerMeasure_le_lintegral_of_measurable_of_measure_ne_top [SFinite μ] [
   · measurability
   · finiteness
   · measurability
-  · simp only [Function.onFun_def]
-    grw [inter_subset_right, inter_subset_right]
-    apply disjoint_disjointed
+  · refine disjoint_disjointed ν.toFiniteSpanningSetsIn.set |>.mono fun _ _ h ↦ h.mono ?_ ?_ <;>
+      exact inter_subset_right
 
 /-- To prove `μ s ≤ ∫⁻ x in s, f x ∂ν` for all sets `s`,
 it suffices to do so for measurable sets of finite measure `ν'`,
