@@ -47,8 +47,9 @@ over `R` and the coefficient list `s` of `k * f`. -/
 def proveEq (goal : Q(Prop)) : MetaM Expr := do
   let g ← mkFreshExprMVar goal
   try
-    let thms ← [``map_ofCoeffList_cons, ``map_ofCoeffList_nil].foldlM (·.addConst ·)
-      (← NormCast.pushCastExt.getTheorems)
+    let thms ← [``Polynomial.ofCoeffList_cons, ``Polynomial.ofCoeffList_nil, ``Polynomial.map_add,
+        ``Polynomial.map_mul, ``Polynomial.map_X, ``Polynomial.map_C, ``Polynomial.map_zero,
+        ``Int.coe_castRingHom].foldlM (·.addConst ·) (← NormCast.pushCastExt.getTheorems)
     let ctx ← Simp.mkContext (simpTheorems := #[thms]) (congrTheorems := ← getSimpCongrTheorems)
     if let (some g', _) ← simpTarget g.mvarId! ctx then AtomM.run .reducible (Polynomial.proveEq g')
   catch _ => throwError "could not match the polynomial with its coefficients"
