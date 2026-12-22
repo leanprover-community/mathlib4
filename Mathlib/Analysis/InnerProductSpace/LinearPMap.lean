@@ -33,6 +33,8 @@ We will develop the basics of the theory of unbounded operators on Hilbert space
 * `IsSelfAdjoint.isClosed`: Every self-adjoint operator is closed.
 * `LinearPMap.isSymmetric_iff_le_adjoint`: A densely defined operator is symmetric
   if and only if it is contained in its adjoint.
+* `LinearPMap.IsSymmetric.isSelfAdjoint_of_surjective`: A surjective symmetric operator
+  is self-adjoint.
 
 ## Notation
 
@@ -414,17 +416,13 @@ theorem _root_.IsSelfAdjoint.isSymmetric_linearPMap {A : E →ₗ.[𝕜] E} (hA 
 theorem IsSymmetric.dense_domain_of_surjective
     {A : E →ₗ.[𝕜] E}
     (hA_symm : IsSymmetric A)
-    (hA_surj : Function.Surjective (fun x : A.domain => A x)) :
+    (hA_surj : Function.Surjective A) :
     Dense (A.domain : Set E) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top,
-    Submodule.topologicalClosure_eq_top_iff]
-  rw [Submodule.eq_bot_iff]
+    Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
   intro y hy
-  rw [Submodule.mem_orthogonal] at hy
   rcases hA_surj y with ⟨x, hx⟩
-  dsimp at hx
   rcases hA_surj x with ⟨u, hu⟩
-  dsimp at hu
   specialize hy u u.property
   rw [← hx, ← hA_symm, hu] at hy
   simp at hy
@@ -434,26 +432,23 @@ theorem IsSymmetric.dense_domain_of_surjective
 theorem IsSymmetric.isSelfAdjoint_of_surjective
     {A : E →ₗ.[𝕜] E}
     (hA_symm : IsSymmetric A)
-    (hA_surj : Function.Surjective (fun x : A.domain => A x)) :
+    (hA_surj : Function.Surjective A) :
     IsSelfAdjoint A := by
   have hA_dense := hA_symm.dense_domain_of_surjective hA_surj
+  rw [isSelfAdjoint_def]
   ext x
-  constructor
-  · intro hx
-    change x ∈ A.adjoint.domain at hx
-    rw [mem_adjoint_domain_iff_exists x] at hx
-    rcases hx with ⟨y, hy⟩
-    rcases hA_surj y with ⟨x', hx'⟩
-    dsimp at hx'
-    have hxx': x = (x' : E) := by
-      apply ext_inner_right 𝕜
-      intro v
-      rcases hA_surj v with ⟨u, hu⟩
-      dsimp at hu
-      rw [← hu, ← hA_symm x' u, hx', hy u]
-    simp [hxx']
-  · intro hx
-    exact (hA_symm.le_adjoint hA_dense).1 hx
+  · constructor
+    · intro hx
+      rcases (mem_adjoint_domain_iff_exists x).mp hx with ⟨y, hy⟩
+      rcases hA_surj y with ⟨x', hx'⟩
+      have hxx' : x = (x' : E) := by
+        apply ext_inner_right 𝕜
+        intro v
+        rcases hA_surj v with ⟨u, hu⟩
+        rw [← hu, ← hA_symm x' u, hx', hy u]
+      simp [hxx']
+    · intro hx
+      exact (hA_symm.le_adjoint hA_dense).1 hx
   · symm
     exact (hA_symm.le_adjoint hA_dense).2 rfl
 
