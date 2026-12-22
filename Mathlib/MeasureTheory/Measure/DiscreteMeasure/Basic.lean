@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Main statements
 
-* `discrete_iUnion_le`, `discrete_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
+* `discrete_iUnion_le₀`, `discrete_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
   subadditivity for arbitrary, not only countable, unions of measurable sets, and additivity for
   disjoint such unions.
 * `discrete_id_apply`, `discrete_id_apply_singleton`: the measure of a set and of a
@@ -60,10 +60,6 @@ lemma discrete_apply_eq_tsum_subtype₀ {p : ι → ℝ≥0∞} {x : ι → α} 
   rw [dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discrete x hi))]
   by_cases hxi : x i ∈ s <;> simp [hxi]
 
-lemma discrete_apply_eq_tsum_subtype (p : ι → ℝ≥0∞) (x : ι → α) {s : Set α}
-    (hs : MeasurableSet s) : discrete p x s = ∑' i : x ⁻¹' s, p i :=
-  discrete_apply_eq_tsum_subtype₀ hs.nullMeasurableSet
-
 /-- For an arbitrary set `s`, the total weight of the indices `i` with `x i ∈ s` is at most the
 measure of `s`. -/
 lemma tsum_subtype_le_discrete_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
@@ -80,13 +76,6 @@ lemma discrete_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' →
   rw [discrete_apply_eq_tsum_subtype₀ hU, preimage_iUnion]
   exact (tsum_iUnion_le_tsum p fun j ↦ x ⁻¹' s j).trans
     (tsum_le_tsum fun j ↦ tsum_subtype_le_discrete_apply p x (s j))
-
-/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
-measurable sets. -/
-lemma discrete_iUnion_le (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
-    (hU : MeasurableSet (⋃ j, s j)) :
-    discrete p x (⋃ j, s j) ≤ ∑' j, discrete p x (s j) :=
-  discrete_iUnion_le₀ hU.nullMeasurableSet
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 null-measurable sets. -/
@@ -111,10 +100,6 @@ lemma discrete_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α
   rw [discrete_apply_eq_tsum_subtype₀ hs, tsum_subtype]
   refine tsum_congr fun i ↦ ?_
   by_cases hxi : x i ∈ s <;> simp [hxi]
-
-lemma discrete_apply_eq_tsum_indicator (p : ι → ℝ≥0∞) (x : ι → α) {s : Set α}
-    (hs : MeasurableSet s) : discrete p x s = ∑' i, p i * s.indicator 1 (x i) :=
-  discrete_apply_eq_tsum_indicator₀ hs.nullMeasurableSet
 
 lemma discrete_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
     discrete p x univ = ∑' i, p i := by
