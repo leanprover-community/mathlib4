@@ -255,17 +255,17 @@ lemma IsDedekindDomain.unit_empty :
   obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (inv_mem hx · id |>.le)
   exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp_all, Units.ext ha⟩
 
+/-! ## Valuations of non-zero elements -/
+
 namespace IsDedekindDomain.HeightOneSpectrum
 
-open WithZero
+open WithZero Units
 
 variable {K} (v : HeightOneSpectrum R)
 
-/-! ## Valuations of non-zero elements -/
-
 /-- The multiplicative `v`-adic valuation on `Kˣ`. -/
 def valuationOfNeZero : Kˣ →* Multiplicative ℤ :=
-  unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
+  unitsWithZeroEquiv.toMonoidHom.comp <| map <| v.valuation K
 
 @[simp]
 theorem valuationOfNeZero_eq (x : Kˣ) : (v.valuationOfNeZero x : ℤᵐ⁰) = v.valuation K x :=
@@ -299,7 +299,7 @@ theorem valuationOfNeZero_surjective : Function.Surjective (v.valuationOfNeZero 
 @[simp]
 theorem valuation_of_unit_eq (x : Rˣ) :
     v.valuationOfNeZero (Units.map (algebraMap R K : R →* K) x) = 1 := by
-  rw [valuationOfNeZero_eq_iff, Units.coe_map, eq_iff_le_not_lt]
+  rw [valuationOfNeZero_eq_iff, coe_map, eq_iff_le_not_lt]
   constructor
   · exact v.valuation_le_one x
   · obtain ⟨x, _, hx, _⟩ := x
@@ -309,8 +309,6 @@ theorem valuation_of_unit_eq (x : Rˣ) :
     rw [not_lt, ← hx, ← mul_one <| v.valuation _ _, valuation_of_algebraMap]
     gcongr
     exact v.intValuation_le_one _
-
-open Units
 
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
 def valuationOfNeZeroMod (n : ℕ) : ModPow K n →* Multiplicative (ZMod n) :=
