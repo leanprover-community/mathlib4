@@ -8,9 +8,6 @@ module
 public import Archive.MiuLanguage.DecisionNec
 public import Mathlib.Tactic.Linarith
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Decision procedure - sufficient condition and decidability
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hausdorff distance
 

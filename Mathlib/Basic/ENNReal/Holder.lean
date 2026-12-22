@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Basic.ENNReal.Inv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Hölder triples
 
 This file defines a new class: `ENNReal.HolderTriple` which takes arguments `p q r : ℝ≥0∞`,

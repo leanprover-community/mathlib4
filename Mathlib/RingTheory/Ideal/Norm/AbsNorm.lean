@@ -11,14 +11,10 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
 import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Data.SetLike.Fintype
 import Mathlib.LinearAlgebra.FreeModule.Determinant
 import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ideal norms

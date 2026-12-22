@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.NhdsWithin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Neighborhoods and continuity relative to a subset
 

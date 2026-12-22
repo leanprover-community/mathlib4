@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.Congruence.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.SetTheory.Cardinal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The coproduct (a.k.a. the free product) of groups or monoids
 

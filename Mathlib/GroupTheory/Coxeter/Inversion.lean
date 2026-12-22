@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Coxeter.Length
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reflections, inversions, and inversion sequences
 

@@ -9,9 +9,6 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.LocalExtr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactness of a closed interval
 

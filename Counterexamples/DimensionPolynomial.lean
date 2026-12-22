@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.KrullDimension.LocalRing
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Krull dimension of polynomial ring
 

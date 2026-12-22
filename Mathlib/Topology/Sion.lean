@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Formalization of Sion's version of the von Neumann minimax theorem
 
 ## Statements

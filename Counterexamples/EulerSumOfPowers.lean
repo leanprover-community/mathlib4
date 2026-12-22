@@ -7,9 +7,6 @@ module
 
 public import Mathlib.NumberTheory.FLT.Three
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euler's sum of powers conjecture
 

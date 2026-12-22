@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import Mathlib.Tactic.Peel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2024 Q1
 

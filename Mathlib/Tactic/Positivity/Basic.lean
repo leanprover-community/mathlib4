@@ -15,9 +15,6 @@ public import Mathlib.Data.Nat.Factorial.Basic  -- shake: keep (Qq dependency)
 public import Mathlib.Data.PNat.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Positivity.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `positivity` core extensions
 
