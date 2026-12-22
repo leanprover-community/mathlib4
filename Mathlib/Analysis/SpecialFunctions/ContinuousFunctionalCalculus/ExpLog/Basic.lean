@@ -9,7 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
 /-!
 # The exponential and logarithm based on the continuous functional calculus

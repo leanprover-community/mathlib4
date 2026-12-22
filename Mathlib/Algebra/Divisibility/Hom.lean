@@ -9,8 +9,6 @@ module
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Equiv.Defs
 
-import Mathlib.Algebra.Group.Hom.Defs
-
 /-!
 # Mapping divisibility across multiplication-preserving homomorphisms
 

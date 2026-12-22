@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
-import Mathlib.Analysis.Normed.Group.RadialFunction
-
 /-!
 # Reflection
 
