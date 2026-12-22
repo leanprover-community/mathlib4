@@ -117,6 +117,14 @@ variable [TopologicalSpace X] [Preorder X] [ClosedIicTopology X] {f : Y → X} {
 theorem isClosed_Iic : IsClosed (Iic a) :=
   ClosedIicTopology.isClosed_Iic a
 
+@[to_dual self (reorder := 4 5, 6 7), closedness .]
+theorem isClosed_Icc [ClosedIciTopology X] {a b : X} : IsClosed (Icc a b) :=
+  .inter isClosed_Ici isClosed_Iic
+
+@[to_dual self (reorder := 4 5, 6 7), simp, closedness =]
+theorem closure_Icc [ClosedIciTopology X] (a b : X) : closure (Icc a b) = Icc a b :=
+  isClosed_Icc.closure_eq
+
 @[to_dual]
 instance : ClosedIciTopology Xᵒᵈ where
   isClosed_Ici _ := isClosed_Iic (X := X)
@@ -436,14 +444,6 @@ instance : ClosedIicTopology X where
 instance : OrderClosedTopology Xᵒᵈ :=
   ⟨isClosed_le_prod' (X := X)⟩
 
-@[to_dual self, closedness .]
-theorem isClosed_Icc {a b : X} : IsClosed (Icc a b) :=
-  IsClosed.inter isClosed_Ici isClosed_Iic
-
-@[to_dual self, simp, closedness =]
-theorem closure_Icc (a b : X) : closure (Icc a b) = Icc a b :=
-  isClosed_Icc.closure_eq
-
 @[to_dual self (reorder := f g, a₁ a₂, hf hg)]
 theorem le_of_tendsto_of_tendsto_of_frequently {f g : Y → X} {b : Filter Y} {a₁ a₂ : X}
     (hf : Tendsto f b (𝓝 a₁)) (hg : Tendsto g b (𝓝 a₂)) (h : ∃ᶠ x in b, f x ≤ g x) : a₁ ≤ a₂ :=
@@ -571,7 +571,7 @@ end PartialOrder
 
 section Lattice
 
-variable [TopologicalSpace X] [Lattice X] [OrderClosedTopology X]
+variable [TopologicalSpace X] [Lattice X] [ClosedIicTopology X] [ClosedIciTopology X]
 
 @[closedness .]
 theorem isClosed_uIcc {a b : X} : IsClosed (uIcc a b) :=

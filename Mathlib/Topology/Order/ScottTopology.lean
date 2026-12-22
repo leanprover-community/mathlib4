@@ -244,9 +244,6 @@ protected theorem IsClosed.Ioi (a : X) : IsClosed (Ioi a) :=
 protected theorem IsClosed.Ioc (a b : X) : IsClosed (Ioc a b) :=
   isClosed_iff_dirSupClosed.mpr <| .Ioc a b
 
-protected theorem IsClosed.Icc (a b : X) : IsClosed (Icc a b) :=
-  isClosed_iff_dirSupClosed.mpr <| .Icc a b
-
 instance : ClosedIicTopology X where
   isClosed_Iic a := isClosed_iff_dirSupClosed.mpr <| .Iic a
 
