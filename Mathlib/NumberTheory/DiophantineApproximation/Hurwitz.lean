@@ -21,18 +21,11 @@ This strengthens the corresponding `Real.infinite_rat_abs_sub_lt_one_div_den_sq_
 (Dirichlet's Theorem) with constant `1` proved in
 `Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $`\sqrt 5` is
 best possible, with the golden ratio being a counterexample for larger constants.
-(Dirichlet's Theorem) with constant $1$ proved in
-`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. We also prove that the constant
-$\sqrt 5$ is best possible, with `Real.goldenRatio` being a counterexample for larger constants.
 
 The proof avoids continued fractions entirely, instead using _Farey brackets_, which are pairs of
-rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with `qr - ps = 1`. We can show that at least one of
+rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with $`qr - ps = 1`. We can show that at least one of
 $`\frac{p}{q}`, $`\frac{r}{s}` and the mediant $`\frac{p+r}{q+s}` satisfies the bound, and by
 repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
-The proof of Hurwitz's Theorem avoids continued fractions entirely, instead using *Farey brackets*,
-which are pairs of rationals $\frac{p}{q} < \xi < \frac{r}{s}$ with $qr - ps = 1$. We can show that
-at least one of $\frac{p}{q}$, $\frac{r}{s}$ and the mediant $\frac{p+r}{q+s}$ satisfies the bound,
-and by repeatedly constructing smaller intervals around $\xi$, infinitude is achieved.
 
 ## Main definitions
 
