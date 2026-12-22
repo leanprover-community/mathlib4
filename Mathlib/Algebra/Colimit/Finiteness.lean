@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Colimit.Module
 public import Mathlib.RingTheory.Finiteness.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modules as direct limits of finitely generated submodules
 

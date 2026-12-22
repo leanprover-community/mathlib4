@@ -15,9 +15,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Artinian rings and modules
 
@@ -414,7 +411,7 @@ theorem Function.Surjective.isArtinianRing {R} [Semiring R] {S} [Semiring S] {F}
     [FunLike F R S] [RingHomClass F R S]
     {f : F} (hf : Function.Surjective f) [H : IsArtinianRing R] : IsArtinianRing S := by
   rw [isArtinianRing_iff] at H ⊢
-  exact (Ideal.orderEmbeddingOfSurjective f hf).wellFounded H
+  exact (Ideal.orderEmbeddingOfSurjective (.ofClass f) hf).wellFounded H
 
 instance isArtinianRing_rangeS {R} [Semiring R] {S} [Semiring S] (f : R →+* S) [IsArtinianRing R] :
     IsArtinianRing f.rangeS :=

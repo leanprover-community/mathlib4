@@ -12,9 +12,6 @@ import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Shrink
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Hales-Jewett theorem
 

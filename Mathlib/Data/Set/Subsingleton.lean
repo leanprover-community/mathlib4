@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Insert
 public import Mathlib.Tactic.ByContra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subsingleton
 

@@ -20,9 +20,6 @@ import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.NumberTheory.LSeries.SumCoeff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Wiener-Ikehara Tauberian theorem
 
