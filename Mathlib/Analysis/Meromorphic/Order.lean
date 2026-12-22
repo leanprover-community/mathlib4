@@ -385,22 +385,6 @@ The order of a constant function is `⊤` if the constant is zero and `0` otherw
 We establish additivity of the order under multiplication and taking powers.
 -/
 
-/-- The order of a function `f` equals the order of `-f`. -/
-@[to_fun meromorphicOrderAt_fun_neg]
-theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
-    meromorphicOrderAt f x = meromorphicOrderAt (-f) x := by
-  by_cases h₁ : ¬MeromorphicAt f x
-  · aesop
-  rw [not_not] at h₁
-  by_cases h₂ : meromorphicOrderAt f x = ⊤
-  · rw [h₂, eq_comm]
-    simp_all [meromorphicOrderAt_eq_top_iff]
-  lift meromorphicOrderAt f x to ℤ using h₂ with n hn
-  rw [eq_comm, meromorphicOrderAt_eq_int_iff (by fun_prop)] at *
-  obtain ⟨g, hg⟩ := hn
-  use -g
-  simp_all
-
 /-- The order is additive when multiplying scalar-valued and vector-valued meromorphic functions. -/
 @[to_fun] theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
     {f : 𝕜 → R} {g : 𝕜 → E} (hf : MeromorphicAt f x) (hg : MeromorphicAt g x) :
@@ -422,6 +406,16 @@ theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
       use F • G, h₁F.smul h₁G, by simp [h₂F, h₂G]
       filter_upwards [self_mem_nhdsWithin, h₃F, h₃G] with a ha hfa hga
       simp [hfa, hga, smul_comm (F a), zpow_add₀ (sub_ne_zero.mpr ha), mul_smul]
+
+/-- The order of a function `f` equals the order of `-f`. -/
+@[to_fun (attr := simp) meromorphicOrderAt_fun_neg]
+theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
+    meromorphicOrderAt (-f) x = meromorphicOrderAt f x := by
+  classical
+  by_cases hf : MeromorphicAt f x
+  · simpa [meromorphicOrderAt_const, Pi.neg_def]
+      using fun_meromorphicOrderAt_smul (.const (-1 : 𝕜) x) hf
+  · simp [hf]
 
 /-- The order is additive when multiplying meromorphic functions. -/
 @[to_fun] theorem meromorphicOrderAt_mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)

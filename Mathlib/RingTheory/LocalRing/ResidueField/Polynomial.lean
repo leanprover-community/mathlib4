@@ -71,8 +71,8 @@ def residueFieldMapCAlgEquiv (hJ : J = I.map C) :
   · apply AlgHom.toRingHom_injective
     apply IsFractionRing.injective_comp_algebraMap (A := I.ResidueField[X])
     dsimp [RatFunc.liftAlgHom]
-    simp only [AlgHom.comp_toRingHom, AlgHom.toRingHom_mk, RingHom.comp_assoc,
-      RatFunc.liftRingHom_comp_algebraMap, RingHomCompTriple.comp_eq, f]
+    simp only [AlgHom.toRingHom_comp, RingHom.comp_assoc, RatFunc.liftRingHom_comp_algebraMap,
+      RingHomCompTriple.comp_eq, f]
     ext <;> simp [← IsScalarTower.algebraMap_apply,
       IsScalarTower.algebraMap_apply R R[X] J.ResidueField]
   · apply AlgHom.toRingHom_injective
@@ -101,17 +101,17 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable
 def fiberEquivQuotient (f : R[X] →ₐ[R] S) (hf : Function.Surjective f) (p : Ideal R) [p.IsPrime] :
     p.Fiber S ≃ₐ[p.ResidueField] p.ResidueField[X] ⧸
-      ((RingHom.ker (f : R[X] →+* S)).map (mapRingHom (algebraMap R p.ResidueField))) := by
+      (f.toRingHom.ker.map (mapRingHom (algebraMap R p.ResidueField))) := by
   refine .ofAlgHom (Algebra.TensorProduct.lift (Algebra.ofId _ _) (AlgHom.liftOfSurjective _ hf
     ((Ideal.Quotient.mkₐ _ _).comp (mapAlgHom (Algebra.ofId _ _))) ?_) fun _ _ ↦ .all _ _)
     (Ideal.Quotient.liftₐ _ (aeval (1 ⊗ₜ f .X)) ?_) ?_ ?_
-  · simp [AlgHom.comp_toRingHom, ← RingHom.comap_ker, ← Ideal.map_le_iff_le_comap, -coe_mapRingHom]
+  · simp [AlgHom.toRingHom_comp, ← RingHom.comap_ker, ← Ideal.map_le_iff_le_comap]
   · change Ideal.map _ _ ≤ RingHom.ker (aeval _).toRingHom
     rw [Ideal.map_le_iff_le_comap, RingHom.comap_ker]
     have : ((aeval (1 ⊗ₜ[R] f X : p.Fiber S)).restrictScalars R).comp
         (mapAlgHom (Algebra.ofId R p.ResidueField)) =
         Algebra.TensorProduct.includeRight.comp f := by ext; simp
-    exact .trans_eq (by intro; aesop) congr(RingHom.ker (RingHomClass.toRingHom $this)).symm
+    exact .trans_eq (by intro; aesop) congr(RingHom.ker (RingHom.ofClass $this)).symm
   · apply Ideal.Quotient.algHom_ext
     ext
     simp [-coe_mapRingHom]

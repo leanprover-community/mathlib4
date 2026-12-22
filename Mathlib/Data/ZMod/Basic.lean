@@ -1115,7 +1115,7 @@ instance subsingleton_ringHom [Semiring R] : Subsingleton (ZMod n →+* R) :=
 
 instance subsingleton_ringEquiv [Semiring R] : Subsingleton (ZMod n ≃+* R) :=
   ⟨fun f g => by
-    rw [RingEquiv.toRingHom_inj_iff]
+    rw [← RingEquiv.toRingHom_inj]
     apply RingHom.ext_zmod _ _⟩
 
 set_option backward.isDefEq.respectTransparency false in

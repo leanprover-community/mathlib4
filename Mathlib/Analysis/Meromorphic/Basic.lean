@@ -44,7 +44,8 @@ lemma AnalyticAt.meromorphicAt {f : 𝕜 → E} {x : 𝕜} (hf : AnalyticAt 𝕜
 /-- Characterization of `MeromorphicAt` that uses the germ of the function
 at the punctured neighborhood only.
 
-This lemma also proves existence of `meromorphicOrderAt`. -/
+The number `n` in this lemma is equal to `meromorphicOrderAt`,
+which is defined later. -/
 lemma meromorphicAt_iff_eventuallyEq_zero_or_exists_order {f : 𝕜 → E} {x : 𝕜} :
     MeromorphicAt f x ↔
       (f =ᶠ[𝓝[≠] x] 0 ∨ ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧
