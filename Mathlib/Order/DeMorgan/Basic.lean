@@ -187,6 +187,7 @@ theorem isAntichain_isFixedPt_dmnot : IsAntichain (· ≤ ·) {x : α | IsFixedP
     rw [hx, hy] at this
     exact hxy <| hle.antisymm this
 
+/-- De Morgan implication `⇰` -/
 def DeMorganAlgebra.dmimp (x y : α) : α := ∼x ⊔ y
 
 infixr:60 " ⇰ " => DeMorganAlgebra.dmimp
