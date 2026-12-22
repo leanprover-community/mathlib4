@@ -32,19 +32,22 @@ namespace Projectivization
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
 /-- The line through representatives of two distinct points of `ℙ K V` avoids `0`. -/
-theorem sub_smul_add_smul_ne_zero {u v : V} (hu : u ≠ 0) (hv : v ≠ 0)
-    (huv : mk K u hu ≠ mk K v hv) (t : K) : (1 - t) • u + t • v ≠ 0 := by
+theorem smul_sub_add_ne_zero {u v : V} (hu : u ≠ 0) (hv : v ≠ 0)
+    (huv : mk K u hu ≠ mk K v hv) (t : K) : t • (v - u) + u ≠ 0 := by
   have hli := (independent_mk_iff_LinearIndependent hu hv).1 ((independent_pair_iff_ne _ _).2 huv)
   intro h
-  obtain ⟨h₁, rfl⟩ := LinearIndependent.pair_iff.1 hli _ _ h
+  have h' : (1 - t) • u + t • v = 0 := by
+    rw [← h, sub_smul, one_smul, smul_sub]
+    abel
+  obtain ⟨h₁, rfl⟩ := LinearIndependent.pair_iff.1 hli _ _ h'
   simp at h₁
 
 end Projectivization
 
 open Projectivization
 
-variable {K V : Type*} [DivisionRing K] [TopologicalSpace K] [ContinuousSub K]
-  [PathConnectedSpace K] [AddCommGroup V] [Module K V]
+variable {K V : Type*} [DivisionRing K] [TopologicalSpace K] [PathConnectedSpace K]
+  [AddCommGroup V] [Module K V]
   [TopologicalSpace V] [ContinuousAdd V] [ContinuousSMul K V]
 
 /-- The projectivization of a nonzero subspace is path-connected. -/
@@ -61,11 +64,11 @@ theorem Submodule.isPathConnected_projectivization {W : Submodule K V} (hW : W �
   have hvW : v ∈ W := hq
   let γ : Path (0 : K) 1 := PathConnectedSpace.somePath 0 1
   let δ : Path (Projectivization.mk K u hu) (Projectivization.mk K v hv) :=
-    { toFun t := Projectivization.mk K _ (sub_smul_add_smul_ne_zero hu hv huv (γ t))
+    { toFun t := Projectivization.mk K _ (smul_sub_add_ne_zero hu hv huv (γ t))
       continuous_toFun := continuous_mk (by fun_prop) _
       source' := by simp
       target' := by simp }
-  exact ⟨δ, fun t ↦ W.add_mem (W.smul_mem _ huW) (W.smul_mem _ hvW)⟩
+  exact ⟨δ, fun t ↦ W.add_mem (W.smul_mem _ (W.sub_mem hvW huW)) huW⟩
 
 namespace Projectivization
 
