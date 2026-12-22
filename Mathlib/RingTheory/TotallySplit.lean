@@ -24,9 +24,13 @@ locally totally split.
 
 ## Main results
 
-* `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`: If `S` is finite étale over `R` of
-  some constant rank, there exists a faithfully flat, finite étale `R`-algebra `T` such that
+* `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale_of_rankAtStalk`: If `S` is finite étale over
+  `R` of some constant rank, there exists a faithfully flat, finite étale `R`-algebra `T` such that
   `T ⊗[R] S` is finite split.
+* `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale`: Every finite étale `R`-algebra is finite
+  split étale locally on `R`.
+* `AlgHom.exists_eq_compRight_of_etale`: Étale locally on `R`, two parallel maps between finite
+  étale `R`-algebras are simultaneously given by reindexing.
 -/
 
 universe u
@@ -310,7 +314,7 @@ lemma AlgHom.eq_compRight_of_forall_or_of_isIdempotentElem_of_nonempty [Nonempty
   classical
   nontriviality R
   cases nonempty_fintype E
-  have hor (i) (j) : f (Pi.single j 1) i = 0 ∨ f (Pi.single j 1) i = 1 := by
+  have h (i) (j) : f (Pi.single j 1) i = 0 ∨ f (Pi.single j 1) i = 1 := by
     apply H
     rw [IsIdempotentElem, ← Pi.mul_apply, ← map_mul, ← Pi.single_mul_left]
     simp
@@ -334,7 +338,7 @@ lemma AlgHom.eq_compRight_of_forall_or_of_isIdempotentElem_of_nonempty [Nonempty
   | single j r =>
     rw [← mul_one r, ← smul_eq_mul, Pi.single_smul, map_smul, Pi.smul_apply, smul_eq_mul,
       compRight_apply]
-    obtain (h | h) := hor i j <;> grind [Pi.smul_apply, smul_eq_mul]
+    obtain (h | h) := h i j <;> grind [Pi.smul_apply, smul_eq_mul]
 
 /-- Variant of `AlgHom.eq_compRight_of_forall_or_of_isIdempotentElem_of_nonempty` that assumes
 `Nontrivial R` instead. -/
@@ -393,8 +397,52 @@ lemma AlgHom.exists_notMem_eq_compRight [_root_.Finite F] (f : (E → R) →ₐ[
 
 end
 
-variable {R S A B : Type u} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
-  [Algebra R A] [Algebra R S] [Algebra R B]
+variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
+
+/-- Étale locally on the base, two parallel maps between finite étale algebras are simultaneously
+given by reindexing. -/
+lemma AlgHom.exists_eq_compRight_of_etale [Module.Finite R A] [Algebra.Etale R A]
+    [Module.Finite R B] [Algebra.Etale R B] (f g : A →ₐ[R] B) (p : PrimeSpectrum R) :
+    ∃ (S : Type u) (_ : CommRing S) (_ : Algebra R S), Algebra.Etale R S ∧
+      p ∈ Set.range (PrimeSpectrum.comap (algebraMap R S)) ∧
+      ∃ (n m : ℕ) (eA : S ⊗[R] A ≃ₐ[S] (Fin n → S)) (eB : S ⊗[R] B ≃ₐ[S] (Fin m → S))
+        (σ τ : Fin m → Fin n),
+        eB.toAlgHom.comp (Algebra.TensorProduct.map (.id S S) f) =
+          (AlgHom.compRight S _ σ).comp eA.toAlgHom ∧
+        eB.toAlgHom.comp (Algebra.TensorProduct.map (.id S S) g) =
+          (AlgHom.compRight S _ τ).comp eA.toAlgHom := by
+  classical
+  obtain ⟨S, _, _, _, ⟨p, rfl⟩, hA⟩ :=
+    Algebra.IsFiniteSplit.exists_tensorProduct_of_etale (S := A) p
+  obtain ⟨T, _, _, _, ⟨p, rfl⟩, ⟨m, ⟨eB⟩⟩⟩ :=
+    Algebra.IsFiniteSplit.exists_tensorProduct_of_etale (S := S ⊗[R] B) p
+  obtain ⟨n, ⟨eA⟩⟩ : Algebra.IsFiniteSplit T (T ⊗[S] (S ⊗[R] A)) := inferInstance
+  let _ : Algebra R T := Algebra.compHom T (algebraMap R S)
+  have : IsScalarTower R S T := .of_algebraMap_eq' rfl
+  let eA₁ := (Algebra.TensorProduct.cancelBaseChange R S T T A).symm.trans eA
+  let eB₁ := (Algebra.TensorProduct.cancelBaseChange R S T T B).symm.trans eB
+  let φ (f : A →ₐ[R] B) : (Fin n → T) →ₐ[T] (Fin m → T) :=
+    eB₁.toAlgHom.comp ((Algebra.TensorProduct.map (.id T T) f).comp eA₁.symm.toAlgHom)
+  obtain ⟨r, hr, σ, hσ⟩ := AlgHom.exists_notMem_eq_compRight
+    ((AlgEquiv.sumArrowEquivProdArrow _ _ T T).symm.toAlgHom.comp ((φ f).prod (φ g))) p.asIdeal
+  have : Algebra.Etale R T := .comp R S T
+  have hp : p ∈ Set.range (PrimeSpectrum.comap (algebraMap T (Localization.Away r))) := by
+    rwa [PrimeSpectrum.localization_away_comap_range _ r]
+  obtain ⟨p, rfl⟩ := hp
+  let e (C : Type u) [CommRing C] [Algebra R C] (k : ℕ) (e : T ⊗[R] C ≃ₐ[T] (Fin k → T)) :
+      Localization.Away r ⊗[R] C ≃ₐ[Localization.Away r] (Fin k → Localization.Away r) :=
+    ((Algebra.TensorProduct.cancelBaseChange R T _ _ C).symm.trans
+      (Algebra.TensorProduct.congr .refl e)).trans (Algebra.TensorProduct.piScalarRight ..)
+  have h (a : A) (i : Fin m ⊕ Fin m) := congr(Algebra.TensorProduct.piScalarRight T
+    (Localization.Away r) (Localization.Away r) (Fin m ⊕ Fin m) ($hσ (1 ⊗ₜ eA₁ (1 ⊗ₜ a))) i)
+  refine ⟨Localization.Away r, inferInstance, inferInstance, .comp R T _, ⟨p, ?_⟩, n, m,
+    e A n eA₁, e B m eB₁, σ ∘ .inl, σ ∘ .inr, ?_, ?_⟩
+  · rw [IsScalarTower.algebraMap_eq R T, IsScalarTower.algebraMap_eq R S T]
+    rfl
+  · ext a i
+    simpa [e, φ] using h a (.inl i)
+  · ext a i
+    simpa [e, φ] using h a (.inr i)
 
 /-- Any algebra map between finite étale algebras is étale locally finite split. -/
 lemma AlgHom.exists_isFiniteSplit [Module.Finite R A] [Algebra.Etale R A] [Module.Finite R B]
@@ -403,37 +451,7 @@ lemma AlgHom.exists_isFiniteSplit [Module.Finite R A] [Algebra.Etale R A] [Modul
       Algebra.Etale R S ∧
       p ∈ Set.range (PrimeSpectrum.comap (algebraMap R S)) ∧
       (Algebra.TensorProduct.map (AlgHom.id S S) f).IsFiniteSplit := by
-  classical
-  wlog hA : Algebra.IsFiniteSplit R A
-  · obtain ⟨S, _, _, _, ⟨p, rfl⟩, hS⟩ := Algebra.IsFiniteSplit.exists_tensorProduct_of_etale p
-      (S := A)
-    obtain ⟨S', _, _, _, ⟨q, rfl⟩, hS'⟩ := this (Algebra.TensorProduct.map (.id S S) f) p hS
-    let _ : Algebra R S' := Algebra.compHom S' (algebraMap R S)
-    have : IsScalarTower R S S' := .of_algebraMap_eq' rfl
-    refine ⟨S', inferInstance, inferInstance, .comp _ S _, ⟨q, rfl⟩, ?_⟩
-    rwa [AlgHom.IsFiniteSplit.iff_of_isScalarTower S]
-  wlog hB : Algebra.IsFiniteSplit R B
-  · obtain ⟨S, _, _, _, ⟨p, rfl⟩, hS⟩ := Algebra.IsFiniteSplit.exists_tensorProduct_of_etale p
-      (S := B)
-    obtain ⟨S', _, _, _, ⟨q, rfl⟩, hS'⟩ := this
-      (A := S ⊗[R] A) (B := S ⊗[R] B) (R := S)
-      (Algebra.TensorProduct.map (.id S S) f) p inferInstance hS
-    let _ : Algebra R S' := Algebra.compHom S' (algebraMap R S)
-    have : IsScalarTower R S S' := .of_algebraMap_eq' rfl
-    refine ⟨S', inferInstance, inferInstance, .comp _ S _, ⟨q, rfl⟩, ?_⟩
-    rwa [AlgHom.IsFiniteSplit.iff_of_isScalarTower S]
-  obtain ⟨n, ⟨eA⟩⟩ := hA
-  obtain ⟨m, ⟨eB⟩⟩ := hB
-  let f' : (Fin n → R) →ₐ[R] Fin m → R := eB.toAlgHom.comp (f.comp eA.symm.toAlgHom)
-  obtain ⟨r, hr, σ, hσ⟩ := AlgHom.exists_notMem_eq_compRight f' p.asIdeal
-  refine ⟨Localization.Away r, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
-  · rwa [PrimeSpectrum.localization_away_comap_range _ r]
-  · let e := TensorProduct.piScalarRight R (Localization.Away r) (Localization.Away r) (Fin m)
-    apply AlgHom.IsFiniteSplit.mk _
-      (Algebra.TensorProduct.congr .refl eA |>.trans (Algebra.TensorProduct.piScalarRight ..))
-      (Algebra.TensorProduct.congr .refl eB |>.trans (Algebra.TensorProduct.piScalarRight ..)) σ
-    ext a : 2
-    simpa [Algebra.TensorProduct.piScalarRight_tmul, f', e, AlgHom.compRight_apply_eq] using
-      congr(e ($(hσ) (1 ⊗ₜ eA a)))
+  obtain ⟨S, _, _, _, hp, _, _, eA, eB, σ, _, hf, _⟩ := f.exists_eq_compRight_of_etale f p
+  exact ⟨S, inferInstance, inferInstance, inferInstance, hp, .mk _ eA eB σ hf⟩
 
 end
