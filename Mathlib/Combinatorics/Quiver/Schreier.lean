@@ -367,11 +367,7 @@ lemma cayleyGraph_symmetrify_neighborSet_eq (g : CayleyGraph ι) :
   refine Set.Subset.antisymm ?_ ?_
   · rintro h (⟨s, hs⟩ | ⟨s, hs⟩)
     · exact .inl ⟨ι s, Set.mem_range_self s, hs⟩
-    · refine .inr ⟨ι s, Set.mem_range_self s, ?_⟩
-      dsimp
-      -- `Symmetrify` does not unfold during `rw`, so retype `hs` at the Cayley graph first
-      have h_eq : (ι s • h : CayleyGraph ι) = g := hs
-      rw [← h_eq, inv_smul_smul]
+    · exact .inr ⟨ι s, Set.mem_range_self s, inv_smul_eq_iff.2 hs.symm⟩
   · rintro _ (⟨m, ⟨s, rfl⟩, rfl⟩ | ⟨m, ⟨s, rfl⟩, rfl⟩)
     · exact ⟨.inl ⟨s, rfl⟩⟩
     · exact ⟨.inr ⟨s, smul_inv_smul (ι s) g⟩⟩
@@ -441,9 +437,7 @@ This maps each coset `xN` to `xg⁻¹N`. -/
 def SchreierCosetGraph.asAut (g : G) :
     SchreierCosetGraph ι N ⥤q SchreierCosetGraph ι N where
   obj x := ⟨x.toVertex * (g : G ⧸ N)⁻¹⟩
-  map := fun {x _} ⟨s, hs⟩ ↦ ⟨s, by
-    subst hs
-    exact SchreierGraph.ext (mul_assoc (ι s : G ⧸ N) x.toVertex (g : G ⧸ N)⁻¹).symm⟩
+  map := fun ⟨s, hs⟩ ↦ ⟨s, hs ▸ SchreierGraph.ext (mul_assoc (ι s : G ⧸ N) ..).symm⟩
 
 /-- Right multiplication by the identity is the identity prefunctor. -/
 theorem SchreierCosetGraph.asAut_one :
@@ -490,9 +484,7 @@ theorem SchreierCosetGraph.exists_asAut_obj_eq (x y : SchreierCosetGraph ι N) :
 /-- The prefunctor on a Cayley graph induced by right multiplication by `g⁻¹`. -/
 def CayleyGraph.asAut (g : G) : CayleyGraph ι ⥤q CayleyGraph ι where
   obj x := ⟨x.toVertex * g⁻¹⟩
-  map := fun {x _} ⟨s, hs⟩ ↦ ⟨s, by
-    subst hs
-    exact SchreierGraph.ext (mul_assoc (ι s) x.toVertex g⁻¹).symm⟩
+  map := fun ⟨s, hs⟩ ↦ ⟨s, hs ▸ SchreierGraph.ext (mul_assoc (ι s) ..).symm⟩
 
 /-- Right multiplication by the identity is the identity prefunctor. -/
 theorem CayleyGraph.asAut_one : CayleyGraph.asAut ι 1 = .id (CayleyGraph ι) := by
