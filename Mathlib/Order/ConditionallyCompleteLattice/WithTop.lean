@@ -354,18 +354,12 @@ instance WithTop.WithBot.completeLattice {α : Type*}
     · exact (WithTop.isLUB_sSup' h).2 ha⟩
   isGLB_sInf S := private ⟨fun a haS ↦
     show ite _ _ _ ≤ a by
-      simp only [.of_orderBot, not_true_eq_false, or_false]
-      split_ifs with h₁
-      · cases a
-        · exact le_rfl
-        cases h₁ haS
+      split_ifs
+      · grind [BddBelow.of_orderBot]
       · cases a
         · exact le_top
-        · apply WithTop.coe_le_coe.2
-          refine csInf_le ?_ haS
-          use ⊥
-          intro b _
-          exact bot_le,
+        · rw [WithTop.coe_le_coe]
+          exact csInf_le .of_orderBot haS,
     fun a haS ↦ (WithTop.isGLB_sInf' ⟨a, haS⟩).2 haS⟩
 
 instance WithBot.WithTop.completeLinearOrder {α : Type*}
