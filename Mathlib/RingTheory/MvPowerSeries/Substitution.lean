@@ -510,7 +510,7 @@ theorem subst_comp_subst_apply (ha : HasSubst a) (hb : HasSubst b) (f : MvPowerS
 
 section
 
-variable (w : τ → ℕ) {n k : ℕ∞} {S : Type*} [CommRing S] [Algebra R S] {a b : σ → MvPowerSeries τ S}
+variable (w : τ → ℕ) {n k : ℕ∞} {b : σ → MvPowerSeries τ S}
 
 theorem le_weightedOrder_subst (ha : HasSubst a) (f : MvPowerSeries σ R) :
     ⨅ (d : σ →₀ ℕ) (_ : coeff d f ≠ 0), d.weight (weightedOrder w ∘ a) ≤
