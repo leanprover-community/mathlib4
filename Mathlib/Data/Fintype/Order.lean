@@ -191,11 +191,10 @@ instance Fin.completeBooleanAlgebraFin1 : CompleteBooleanAlgebra (Fin 1) where
 instance Fin.completeAtomicBooleanAlgebraFin1 : CompleteAtomicBooleanAlgebra (Fin 1) :=
   completeBooleanAlgebraFin1.toCompleteAtomicBooleanAlgebra
 
-noncomputable instance Fin.completeLinearOrder {n : ℕ} [Nat.AtLeastTwo n] :
-    CompleteLinearOrder (Fin n) :=
+noncomputable instance Fin.completeLinearOrder {n : ℕ} [NeZero n] : CompleteLinearOrder (Fin n) :=
   Fintype.toCompleteLinearOrder _
 
-noncomputable instance Fin.completeDeMorganAlgebra {n : ℕ} [Nat.AtLeastTwo n] :
+noncomputable instance Fin.completeDeMorganAlgebra {n : ℕ} [NeZero n] :
     CompleteDeMorganAlgebra (Fin n) :=
   Fintype.toCompleteDeMorganAlgebra _
 

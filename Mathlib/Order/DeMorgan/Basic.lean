@@ -35,6 +35,8 @@ four-valued Belnap-Dunn logic.
 * {cite "BalbesDwinger1975"}[Balbes, Raymond and Dwinger, Philip, "Chapter XI. De Morgan Algebras
 and Lukasiewicz Algebras", _Distributive lattices_]
 * {cite "BlythVarlet1994"}[Blyth, Thomas Scott and Varlet, J. C., _Ockham Algebras_]
+* {cite "gastaminza1968"}[Gastaminza, M. L. and Gastaminza, S., _Characterization of a De Morgan
+Lattice in Terms of Implication and Negation_]
 
 ## Tags
 
@@ -184,6 +186,76 @@ theorem isAntichain_isFixedPt_dmnot : IsAntichain (· ≤ ·) {x : α | IsFixedP
     have := dmnot_le_dmnot_iff_le.2 hle
     rw [hx, hy] at this
     exact hxy <| hle.antisymm this
+
+def DeMorganAlgebra.dmimp (x y : α) : α := ∼x ⊔ y
+
+infixr:60 " ⇰ " => DeMorganAlgebra.dmimp
+
+recommended_spelling "dmimp" for "⇰" in [DeMorganAlgebra.dmimp, «term_⇰_»]
+
+theorem dmimp_eq : x ⇰ y = ∼x ⊔ y := rfl
+
+theorem dmimp_dmnot_comm (x y : α) : x ⇰ ∼y = y ⇰ ∼x := by
+  unfold DeMorganAlgebra.dmimp
+  ac_rfl
+
+@[simp]
+theorem dmnot_dmimp_dmnot : ∼x ⇰ ∼y = y ⇰ x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+  ac_rfl
+
+@[simp]
+theorem dmnot_dmimp (x : α) : ∼x ⇰ x = x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+@[simp]
+theorem dmimp_dmnot (x : α) : x ⇰ ∼x = ∼x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+@[simp]
+theorem dmimp_top : x ⇰ ⊤ = ⊤ := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+@[simp]
+theorem top_dmimp : ⊤ ⇰ x = x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+@[simp]
+theorem bot_dmimp : ⊥ ⇰ x = ⊤ := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+@[simp]
+theorem dmimp_bot : x ⇰ ⊥ = ∼x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+theorem dmimp_dmimp (x y z : α) : x ⇰ y ⇰ z = x ⊓ y ⇰ z := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+  ac_rfl
+
+theorem dmimp_left_comm (x y z : α) : x ⇰ y ⇰ z = y ⇰ x ⇰ z := by
+  unfold DeMorganAlgebra.dmimp
+  ac_rfl
+
+@[simp]
+theorem dmimp_idem : y ⇰ y ⇰ x = y ⇰ x := by
+  unfold DeMorganAlgebra.dmimp
+  simp
+
+theorem dmimp_inf_distrib (x y z : α) : x ⇰ y ⊓ z = (x ⇰ y) ⊓ (x ⇰ z) := by
+  unfold DeMorganAlgebra.dmimp
+  rw [sup_inf_left]
+
+theorem sup_dmimp_distrib (x y z : α) : x ⊔ y ⇰ z = (x ⇰ z) ⊓ (y ⇰ z) := by
+  unfold DeMorganAlgebra.dmimp
+  rw [← sup_inf_right, dmnot_sup]
 
 instance OrderDual.instDeMorganAlgebra : DeMorganAlgebra αᵒᵈ where
   __ := instDistribLattice α
