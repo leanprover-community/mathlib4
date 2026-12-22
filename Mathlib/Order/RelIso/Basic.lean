@@ -55,7 +55,8 @@ infixl:25 " →r " => RelHom
 
 section
 
-/-- `RelHomClass F r s` asserts that `F` is a type of functions such that all `f : F`
+/--
+`RelHomClass F r s` asserts that `F` is a type of functions such that all `f : F`
 satisfy `r a b → s (f a) (f b)`.
 
 The relations `r` and `s` are `outParam`s since figuring them out from a goal is a higher-order
@@ -541,21 +542,21 @@ def sumLexMap (f : r ↪r s) (g : t ↪r u) : Sum.Lex r t ↪r Sum.Lex s u where
 def prodLexMkLeft (s : β → β → Prop) {a : α} (h : ¬r a a) : s ↪r Prod.Lex r s where
   toFun := Prod.mk a
   inj' := Prod.mk_right_injective a
-  map_rel_iff' := by simp [Prod.lex_def, h]
+  map_rel_iff' := by simp [Prod.lex_iff, h]
 
 /-- `fun a ↦ Prod.mk a b` as a relation embedding. -/
 @[simps]
 def prodLexMkRight (r : α → α → Prop) {b : β} (h : ¬s b b) : r ↪r Prod.Lex r s where
   toFun a := (a, b)
   inj' := Prod.mk_left_injective b
-  map_rel_iff' := by simp [Prod.lex_def, h]
+  map_rel_iff' := by simp [Prod.lex_iff, h]
 
 /-- `Prod.map` as a relation embedding. -/
 @[simps]
 def prodLexMap (f : r ↪r s) (g : t ↪r u) : Prod.Lex r t ↪r Prod.Lex s u where
   toFun := Prod.map f g
   inj' := f.injective.prodMap g.injective
-  map_rel_iff' := by simp [Prod.lex_def, f.map_rel_iff, g.map_rel_iff, f.inj]
+  map_rel_iff' := by simp [Prod.lex_iff, f.map_rel_iff, g.map_rel_iff, f.inj]
 
 end RelEmbedding
 
@@ -630,12 +631,13 @@ protected def symm (f : r ≃r s) : s ≃r r :=
   ⟨f.toEquiv.symm, @fun a b => by
     erw [← f.map_rel_iff, f.toEquiv.apply_symm_apply, f.toEquiv.apply_symm_apply]⟩
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because `RelIso` defines custom coercions other than the ones given by `DFunLike`. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because `RelIso` defines custom coercions other than the ones given by
+  `DFunLike`. -/
 def Simps.apply (h : r ≃r s) : α → β :=
   h
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.symm_apply (h : r ≃r s) : β → α :=
   h.symm
 
@@ -830,9 +832,11 @@ noncomputable def embeddingSurjectiveEquivIso :
   left_inv _ := rfl
   right_inv _ := by ext; rfl
 
-/-- Transport a `RelHom` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelHom` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.arrowCongr` for `RelHom`. -/
+This is `Equiv.arrowCongr` for `RelHom`.
+-/
 @[simps apply symm_apply]
 def relHomCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}
@@ -845,9 +849,11 @@ def relHomCongr {α₁ β₁ α₂ β₂}
 
 attribute [simps! -isSimp apply_apply symm_apply_apply] relHomCongr
 
-/-- Transport a `RelEmbedding` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelEmbedding` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.embeddingCongr` for `RelEmbedding`. -/
+This is `Equiv.embeddingCongr` for `RelEmbedding`.
+-/
 @[simps apply symm_apply]
 def relEmbeddingCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}
@@ -870,9 +876,11 @@ lemma relEmbeddingCongr_trans_relEmbeddingCongr {α₁ β₁ α₂ β₂ α₃ �
     (relEmbeddingCongr e₁ e₂).trans (relEmbeddingCongr e₁' e₂') =
       relEmbeddingCongr (e₁.trans e₁') (e₂.trans e₂') := rfl
 
-/-- Transport a `RelIso` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelIso` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.equivCongr` for `RelIso`. -/
+This is `Equiv.equivCongr` for `RelIso`.
+-/
 @[simps apply symm_apply]
 def relIsoCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}
@@ -907,7 +915,7 @@ lexicographic orders on the product.
 -/
 def prodLexCongr {α₁ α₂ β₁ β₂ r₁ r₂ s₁ s₂} (e₁ : @RelIso α₁ β₁ r₁ s₁) (e₂ : @RelIso α₂ β₂ r₂ s₂) :
     Prod.Lex r₁ r₂ ≃r Prod.Lex s₁ s₂ :=
-  ⟨Equiv.prodCongr e₁.toEquiv e₂.toEquiv, by simp [Prod.lex_def, e₁.map_rel_iff, e₂.map_rel_iff,
+  ⟨Equiv.prodCongr e₁.toEquiv e₂.toEquiv, by simp [Prod.lex_iff, e₁.map_rel_iff, e₂.map_rel_iff,
     e₁.injective.eq_iff]⟩
 
 /-- Two relations on empty types are isomorphic. -/
