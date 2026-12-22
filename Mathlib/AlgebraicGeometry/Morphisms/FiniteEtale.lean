@@ -12,12 +12,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 /-!
 # Finite étale morphisms
 
-We define the morphism property of finite étale morphisms of schemes and show its basic properties.
+We define the morphism property of finite étale morphisms of schemes and the category of schemes
+finite étale over a scheme `X`, and show their basic properties.
 Statements about a single morphism `f` should assume `[IsFinite f] [Etale f]`.
 
 ## Main definitions and results
 
 - `AlgebraicGeometry.finiteEtale`: The morphism property of finite étale morphisms.
+- `AlgebraicGeometry.Scheme.FiniteEtale`: The category of schemes finite étale over a scheme `X`.
 - `AlgebraicGeometry.mono_iff_isOpenImmersion_and_isClosedImmersion`: A finite étale morphism is a
   monomorphism if and only if it is an open and closed immersion.
 -/
@@ -60,5 +62,77 @@ lemma mono_iff_isOpenImmersion_and_isClosedImmersion (f : X ⟶ Y) [IsFinite f] 
     Mono f ↔ IsOpenImmersion f ∧ IsClosedImmersion f :=
   ⟨fun _ ↦ ⟨.of_flat_of_mono f, (IsClosedImmersion.iff_isFinite_and_mono f).mpr
     ⟨inferInstance, ‹_›⟩⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+namespace Scheme
+
+/-- The category `FiniteEtale X` is the category of schemes finite étale over `X`. -/
+protected def FiniteEtale (X : Scheme.{u}) : Type _ := MorphismProperty.Over finiteEtale ⊤ X
+deriving Category, HasPullbacks, HasFiniteLimits
+
+namespace FiniteEtale
+
+variable (X : Scheme.{u})
+
+instance (Y : X.FiniteEtale) : dsimp% IsFinite Y.hom := Y.prop.1
+
+instance (Y : X.FiniteEtale) : dsimp% Etale Y.hom := Y.prop.2
+
+variable {X} in
+instance {Y Z : X.FiniteEtale} (f : Y ⟶ Z) : IsFinite f.left := by
+  have : IsFinite (f.left ≫ Z.hom) := by rw [CategoryTheory.Over.w]; infer_instance
+  exact .of_comp f.left Z.hom
+
+variable {X} in
+instance {Y Z : X.FiniteEtale} (f : Y ⟶ Z) : Etale f.left := by
+  have : Etale (f.left ≫ Z.hom) := by rw [CategoryTheory.Over.w]; infer_instance
+  exact .of_comp f.left Z.hom
+
+/-- The forgetful functor from schemes finite étale over `X` to schemes over `X`. -/
+def forget : X.FiniteEtale ⥤ Over X :=
+  MorphismProperty.Over.forget finiteEtale ⊤ X
+
+/-- The forgetful functor from schemes finite étale over `X` to schemes over `X` is
+fully faithful. -/
+def forgetFullyFaithful : (forget X).FullyFaithful :=
+  MorphismProperty.Comma.forgetFullyFaithful _ _ _
+
+instance : (forget X).Full :=
+  (forgetFullyFaithful X).full
+
+instance : (forget X).Faithful :=
+  (forgetFullyFaithful X).faithful
+
+instance : PreservesFiniteLimits (forget X) :=
+  inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.forget _ ⊤ X))
+
+@[simp]
+lemma forget_obj_left (Y : X.FiniteEtale) : ((forget X).obj Y).left = Y.left := rfl
+
+@[simp]
+lemma forget_obj_hom (Y : X.FiniteEtale) : ((forget X).obj Y).hom = Y.hom := rfl
+
+variable {X}
+
+/-- Construct an object of `X.FiniteEtale` from a finite étale morphism `f : Y ⟶ X`. -/
+abbrev mk {Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [Etale f] : X.FiniteEtale :=
+  MorphismProperty.Over.mk _ f ⟨inferInstance, inferInstance⟩
+
+@[simp]
+lemma forget_mk {Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [Etale f] :
+    (forget X).obj (.mk f) = Over.mk f := rfl
+
+lemma mono_iff {Y Z : X.FiniteEtale} (f : Y ⟶ Z) :
+    Mono f ↔ IsOpenImmersion f.left ∧ IsClosedImmersion f.left := by
+  rw [← mono_iff_isOpenImmersion_and_isClosedImmersion]
+  exact ⟨fun _ ↦ inferInstanceAs <| Mono ((forget X ⋙ Over.forget X).map f),
+    fun h ↦ (forget X ⋙ Over.forget X).mono_of_mono_map h⟩
+
+/-- The base change functor along `f : X ⟶ Y` for finite étale schemes. -/
+noncomputable abbrev pullback {Y : Scheme.{u}} (f : X ⟶ Y) : Y.FiniteEtale ⥤ X.FiniteEtale :=
+  MorphismProperty.Over.pullback finiteEtale ⊤ f
+
+end FiniteEtale
+
+end Scheme
 
 end AlgebraicGeometry
