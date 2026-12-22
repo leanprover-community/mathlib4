@@ -8,8 +8,6 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
-
 /-!
 # Local properties of modules and submodules
 
