@@ -287,20 +287,14 @@ instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrder
   CanonicallyOrderedAdd.toIsOrderedRing
 
 instance [NonUnitalNonAssocRing α] : HasDistribNeg (WithTop α) where
-  neg_mul x y := by
-    cases x with
-    | top => by_cases hy : y = 0 <;> simp [hy]
-    | coe x =>
-      cases y with
-      | top => by_cases hx : x = 0 <;> simp [hx]
-      | coe y => exact mod_cast neg_mul x y
-  mul_neg x y := by
-    cases x with
-    | top => by_cases hy : y = 0 <;> simp [hy]
-    | coe x =>
-      cases y with
-      | top => by_cases hx : x = 0 <;> simp [hx]
-      | coe y => exact mod_cast mul_neg x y
+  neg_mul
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast neg_mul x y
+  mul_neg
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast mul_neg x y
 
 /-- A version of `WithTop.map` for `RingHom`s. -/
 @[to_dual (attr := simps -fullyApplied)

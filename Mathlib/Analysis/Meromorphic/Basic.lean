@@ -44,7 +44,8 @@ lemma AnalyticAt.meromorphicAt {f : 𝕜 → E} {x : 𝕜} (hf : AnalyticAt 𝕜
 /-- Characterization of `MeromorphicAt` that uses the germ of the function
 at the punctured neighborhood only.
 
-This lemma also proves existence of `meromorphicOrderAt`. -/
+The number `n` in this lemma is equal to `meromorphicOrderAt`,
+which is defined later. -/
 lemma meromorphicAt_iff_eventuallyEq_zero_or_exists_order {f : 𝕜 → E} {x : 𝕜} :
     MeromorphicAt f x ↔
       (f =ᶠ[𝓝[≠] x] 0 ∨ ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧
@@ -316,12 +317,14 @@ protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x)
       norm_cast at hfg
       rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hfg
       exact .congr (by fun_prop) hfg.symm
-    · have H₁ : Tendsto (fun y ↦ ‖y - x‖ ^ n * ‖g y‖) (𝓝[≠] x) (𝓝 (‖f x‖)) := by
-        simpa [norm_smul] using (h'.continuousWithinAt.tendsto.congr' hfg).norm
-      have H₂ : Tendsto (fun y ↦ ‖y - x‖ ^ n * ‖g y‖) (𝓝[≠] x) atTop :=
-        tendsto_zpow_nhdsGT_zero_atTop hn |>.comp (tendsto_norm_sub_self_nhdsNE x)
-          |>.atTop_mul_pos (by simpa) hga.continuousAt.continuousWithinAt.norm.tendsto
-      exact (H₁.not_tendsto (disjoint_nhds_atTop _) H₂).elim
+    · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
+        h'.continuousWithinAt.congr' hfg
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
+        ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop)
+          (by simp +contextual [MapsTo, sub_eq_zero])
+      refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp (by rwa [sub_self] at H₂)
+        |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
 
 theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
     AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
@@ -709,12 +712,12 @@ theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) 
   and continuous (thanks to the formula for a meromorphic function around the point `x`), so it is
   analytic. -/
   have : ∀ᶠ y in 𝓝[U \ {x}] x, ContinuousAt f y := by
-    gconvert (h x hx).eventually_continuousAt
-    simp
+    have : U \ {x} ⊆ {x}ᶜ := by simp
+    exact nhdsWithin_mono _ this (h x hx).eventually_continuousAt
   filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
   exact (h y h'y.1).analyticAt hy
 
-theorem eventually_codiscreteWithin_analyticAt (f : 𝕜 → E) (h : MeromorphicOn f U) :
+theorem eventually_codiscreteWithin_analyticAt {f : 𝕜 → E} (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
   rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
   exact fun _ ↦ h.eventually_analyticAt
@@ -726,7 +729,7 @@ theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] (h : Mer
     ({z | AnalyticAt 𝕜 f z}ᶜ ∩ U).Countable := by
   apply (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
     (isDiscrete_of_codiscreteWithin _)
-  simpa using! eventually_codiscreteWithin_analyticAt f h
+  simpa using! eventually_codiscreteWithin_analyticAt h
 
 end MeromorphicOn
 

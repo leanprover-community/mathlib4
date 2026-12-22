@@ -140,23 +140,14 @@ at this point. See also the iff version `tendsto_cobounded_iff_meromorphicOrderA
 lemma tendsto_cobounded_of_meromorphicOrderAt_neg (ho : meromorphicOrderAt f x < 0) :
     Tendsto f (𝓝[≠] x) (Bornology.cobounded E) := by
   have hf : MeromorphicAt f x := meromorphicAt_of_meromorphicOrderAt_ne_zero ho.ne
-  simp only [← tendsto_norm_atTop_iff_cobounded]
   obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp ho.ne_top
   have m_neg : m < 0 := by simpa [← hm] using ho
   rcases (meromorphicOrderAt_eq_int_iff hf).1 hm.symm with ⟨g, g_an, gx, hg⟩
-  have A : Tendsto (fun z ↦ ‖(z - x) ^ m • g z‖) (𝓝[≠] x) atTop := by
-    simp only [norm_smul]
-    apply Filter.Tendsto.atTop_mul_pos (C := ‖g x‖) (by simp [gx]) _
-      g_an.continuousAt.continuousWithinAt.tendsto.norm
-    have : Tendsto (fun z ↦ z - x) (𝓝[≠] x) (𝓝[≠] 0) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have : ContinuousWithinAt (fun z ↦ z - x) {x}ᶜ x := by fun_prop
-        simpa using this.tendsto
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        simpa [sub_eq_zero] using hy
-    exact (tendsto_norm_cobounded_atTop.comp (tendsto_zpow_nhdsNE_zero_cobounded m_neg)).comp this
-  apply A.congr'
-  filter_upwards [hg] with z hz using by simp [hz]
+  rw [tendsto_congr' hg]
+  have : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
+    ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop) (by simp [MapsTo, sub_eq_zero])
+  exact tendsto_zpow_nhdsNE_zero_cobounded m_neg |>.comp (by rwa [sub_self] at this)
+    |>.cobounded_smul_nhds g_an.continuousAt.continuousWithinAt gx
 
 /-- If the order of a meromorphic function is zero, then this function converges to a nonzero
 limit at this point. See also the iff version `tendsto_ne_zero_iff_meromorphicOrderAt_eq_zero`. -/
@@ -345,13 +336,15 @@ The order of a constant function is `⊤` if the constant is zero and `0` otherw
   simp [Semiring.toGrindSemiring_ofNat 𝕜' n]
 
 /-- The order of `(· - x) ^ n` at `x` is `n`. -/
-@[simp, to_fun] theorem meromorphicOrderAt_zpow_id_sub_const {n : ℤ} :
+@[simp, to_fun meromorphicOrderAt_fun_zpow_id_sub_const]
+theorem meromorphicOrderAt_zpow_id_sub_const {n : ℤ} :
     meromorphicOrderAt ((· - x) ^ n) x = n := by
   rw [meromorphicOrderAt_eq_int_iff (by fun_prop)]
   exact ⟨1, analyticAt_const, one_ne_zero, by simp⟩
 
 /-- The order of `(· - x) ^ n` at `x` is `n`. -/
-@[simp, to_fun] theorem meromorphicOrderAt_pow_id_sub_const {n : ℕ} :
+@[simp, to_fun meromorphicOrderAt_fun_pow_id_sub_const]
+theorem meromorphicOrderAt_pow_id_sub_const {n : ℕ} :
     meromorphicOrderAt ((· - x) ^ n) x = n := by
   convert meromorphicOrderAt_zpow_id_sub_const
   simp only [zpow_natCast]
@@ -436,7 +429,6 @@ theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphic
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
   simpa using meromorphicOrderAt_prod fun (i : ℕ) (_ : i ∈ Finset.range n) ↦ hf
 
-
 /-- The order of the inverse is the negative of the order. -/
 @[to_fun (attr := simp) meromorphicOrderAt_fun_inv] theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
     meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
@@ -451,7 +443,8 @@ theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphic
   rw [← WithTop.LinearOrderedAddCommGroup.coe_neg, meromorphicOrderAt_eq_int_iff hf.inv]
   obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 ha.symm
   use g⁻¹, h₁g.inv h₂g, inv_ne_zero h₂g
-  refine h₃g.inv.trans (by simp [smul_inv₀, EventuallyEq])
+  filter_upwards [h₃g] with z hz
+  simp [hz, smul_inv₀]
 
 /-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
 @[to_fun meromorphicOrderAt_fun_zpow]
@@ -690,7 +683,35 @@ theorem eventually_analyticAt_or_mem_compl (h : MeromorphicOn f U) (hx : x ∈ U
 /-- Meromorphic functions on `U` are analytic on `U`, outside of a discrete subset. -/
 theorem analyticAt_mem_codiscreteWithin (hf : MeromorphicOn f U) :
     { x | AnalyticAt 𝕜 f x } ∈ Filter.codiscreteWithin U :=
-  hf.eventually_codiscreteWithin_analyticAt
+  eventually_codiscreteWithin_analyticAt hf
+
+/-- The set where a meromorphic function has zero or infinite
+order is codiscrete within its domain of meromorphicity. -/
+theorem codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top (hf : MeromorphicOn f U) :
+    {u : U | meromorphicOrderAt f u = 0 ∨ meromorphicOrderAt f u = ⊤} ∈ Filter.codiscrete U := by
+  rw [mem_codiscrete_subtype_iff_mem_codiscreteWithin, mem_codiscreteWithin]
+  intro x hx
+  rw [Filter.disjoint_principal_right]
+  rcases (hf x hx).eventually_eq_zero_or_eventually_ne_zero with h₁f | h₁f
+  · filter_upwards [eventually_eventually_nhdsWithin.2 h₁f] with a h₁a
+    suffices ∀ᶠ (z : 𝕜) in 𝓝[≠] a, f z = 0 by
+      simp +contextual [meromorphicOrderAt_eq_top_iff, this]
+    obtain rfl | hax := eq_or_ne a x
+    · exact h₁a
+    rw [eventually_nhdsWithin_iff, eventually_nhds_iff] at h₁a ⊢
+    obtain ⟨t, h₁t, h₂t, h₃t⟩ := h₁a
+    use t \ {x}, fun y h₁y _ ↦ h₁t y h₁y.1 h₁y.2
+    exact ⟨h₂t.sdiff isClosed_singleton, Set.mem_sdiff_of_mem h₃t hax⟩
+  · filter_upwards [hf.eventually_analyticAt_or_mem_compl hx, h₁f] with a h₁a h'₁a
+    simp only [mem_compl_iff, Set.mem_sdiff, mem_image, mem_ofPred_eq, Subtype.exists,
+      exists_and_right, exists_eq_right, not_exists, not_or, not_and, not_forall, Decidable.not_not]
+    rcases h₁a with h' | h'
+    · simp +contextual [h'.meromorphicOrderAt_eq, h'.analyticOrderAt_eq_zero.2, h'₁a]
+    · exact fun ha ↦ (h' ha).elim
+
+@[deprecated (since := "2026-07-09")]
+alias codiscrete_setOf_meromorphicOrderAt_eq_zero_or_top :=
+  codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top
 
 /--
 Variant of `codiscrete_setOfPred_meromorphicOrderAt_eq_zero_or_top`: The set where a meromorphic
@@ -907,3 +928,27 @@ theorem meromorphicOrderAt_logDeriv_nonneg (hf : MeromorphicAt f x)
   exact (h₁g.deriv.div h₁g h₂g).meromorphicOrderAt_nonneg
 
 end deriv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow_id_sub_const := meromorphicOrderAt_fun_zpow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow_id_sub_const := meromorphicOrderAt_fun_pow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_smul := meromorphicOrderAt_fun_smul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_mul := meromorphicOrderAt_fun_mul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow := meromorphicOrderAt_fun_pow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow := meromorphicOrderAt_fun_zpow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_inv := meromorphicOrderAt_fun_inv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_div := meromorphicOrderAt_fun_div

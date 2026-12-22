@@ -418,7 +418,7 @@ theorem isOpen_setOfPred_eventually_nhdsNE_apply [TopologicalSpace Y] [T1Space Y
   isOpen_setOfPred_eventually_nhdsWithin_apply hfc nhdsNE_le_nhdsWithin_compl_singleton
 
 theorem isOpen_setOfPred_eventually_nhdsNE [T1Space X] {p : X → Prop} :
-    IsOpen { x | ∀ᶠ y in 𝓝[≠] x, p y } :=
+    IsOpen {x | ∀ᶠ y in 𝓝[≠] x, p y} :=
   isOpen_setOfPred_eventually_nhdsNE_apply continuous_id
 
 @[deprecated (since := "2026-12-19")]

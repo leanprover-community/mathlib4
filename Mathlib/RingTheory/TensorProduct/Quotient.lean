@@ -176,7 +176,7 @@ def Algebra.tensorQuotientTensorEquiv (e : R' ⊗[R] S) :
   haveI hψφ : (ψ.restrictScalars R').comp φ =
       (Algebra.TensorProduct.includeRight.restrictScalars R').comp (Ideal.Quotient.mkₐ _ _) := by
     ext; simp [ψ, φ]
-  haveI heψ : Ideal.span {φ e} ≤ RingHom.ker (RingHomClass.toRingHom ψ) := by
+  haveI heψ : Ideal.span {φ e} ≤ ψ.toRingHom.ker := by
     simpa [Ideal.span_le] using congr($hψφ e)
   AlgEquiv.ofAlgHom (Algebra.TensorProduct.lift (Algebra.ofId _ _) (Ideal.quotientMapₐ _ φ
     (Ideal.map_le_iff_le_comap.mp (by
