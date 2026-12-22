@@ -163,6 +163,21 @@ theorem iff_of_openCover (𝒰 : Y.OpenCover) :
     P f ↔ ∀ i, P (𝒰.pullbackHom f i) :=
   ⟨fun H _ ↦ of_isPullback (.of_hasPullback _ _) H, of_openCover _⟩
 
+/-- Variant of `AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover` for a morphism of
+schemes over `S` and an open cover of `S`. -/
+lemma iff_of_openCover_of_over {X Y S : Scheme.{u}} [X.Over S] [Y.Over S] (f : X ⟶ Y) [f.IsOver S]
+    (𝒰 : S.OpenCover) :
+    P f ↔ ∀ i, P (pullback.map (X ↘ S) (𝒰.f i) (Y ↘ S) (𝒰.f i) f (𝟙 _) (𝟙 _)
+      (by simp) (by simp)) := by
+  rw [iff_of_openCover (P := P) (𝒰.pullback₁ (Y ↘ S))]
+  refine forall_congr' fun i ↦ ?_
+  have heq : pullback.snd f (pullback.fst (Y ↘ S) (𝒰.f i)) =
+      (pullbackRightPullbackFstIso _ _ _).hom ≫ (pullback.congrHom (by simp) rfl).hom ≫
+        pullback.map (X ↘ S) (𝒰.f i) (Y ↘ S) (𝒰.f i) f (𝟙 _) (𝟙 _) (by simp) (by simp) := by
+    apply pullback.hom_ext <;> simp [pullback.condition]
+  change P (pullback.snd f (pullback.fst (Y ↘ S) (𝒰.f i))) ↔ _
+  rw [heq, P.cancel_left_of_respectsIso, P.cancel_left_of_respectsIso]
+
 lemma of_range_subset_iSup [P.RespectsRight @IsOpenImmersion] {ι : Type*} (U : ι → Y.Opens)
     (H : Set.range f ⊆ (⨆ i, U i : Y.Opens)) (hf : ∀ i, P (f ∣_ U i)) : P f := by
   let g : X ⟶ (⨆ i, U i : Y.Opens) := IsOpenImmersion.lift (Scheme.Opens.ι _) f (by simpa using H)

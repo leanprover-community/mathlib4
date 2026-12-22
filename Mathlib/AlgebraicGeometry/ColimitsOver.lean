@@ -32,7 +32,18 @@ universe u
 
 open CategoryTheory Limits MorphismProperty
 
-namespace AlgebraicGeometry.Scheme.Cover
+namespace AlgebraicGeometry
+
+/-- Variant of `AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover` for morphisms in
+`W.Over Q S` and an open cover of `S`. -/
+lemma IsZariskiLocalAtTarget.left_iff_of_openCover {P W Q : MorphismProperty Scheme.{u}}
+    [IsZariskiLocalAtTarget P] [Q.IsMultiplicative] [W.IsStableUnderBaseChange]
+    [Q.IsStableUnderBaseChange] {S : Scheme.{u}} {X Y : W.Over Q S} {f : X ⟶ Y}
+    (𝒰 : S.OpenCover) :
+    P f.left ↔ ∀ i, P ((MorphismProperty.Over.pullback W Q (𝒰.f i)).map f).left :=
+  iff_of_openCover_of_over ..
+
+namespace Scheme.Cover
 
 variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange] [P.IsMultiplicative]
   {S : Scheme.{u}} {J : Type*} [Category* J] (D : J ⥤ P.Over ⊤ S)
@@ -295,4 +306,6 @@ lemma hasColimit_of_locallyDirected
       prop_trans := H }
   ⟨d.gluedCocone, d.isColimitGluedCocone⟩
 
-end AlgebraicGeometry.Scheme.Cover
+end Scheme.Cover
+
+end AlgebraicGeometry
