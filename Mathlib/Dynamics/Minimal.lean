@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 /-!
 # Minimal action of a group
 
-In this file we define an action of a monoid `M` on a topological space `α` to be *minimal* if the
+In this file we define an action of a monoid `M` on a topological space `α` to be _minimal_ if the
 `M`-orbit of every point `x : α` is dense. We also provide an additive version of this definition
 and prove some basic facts about minimal actions.
 
@@ -23,18 +23,17 @@ and prove some basic facts about minimal actions.
 group action, minimal
 -/
 
-@[expose] public section
+public section
 
+open scoped Pointwise
 
-open Pointwise
-
-/-- An action of an additive monoid `M` on a topological space is called *minimal* if the `M`-orbit
+/-- An action of an additive monoid `M` on a topological space is called _minimal_ if the `M`-orbit
 of every point `x : α` is dense. -/
 class AddAction.IsMinimal (M α : Type*) [AddMonoid M] [TopologicalSpace α] [AddAction M α] :
     Prop where
   dense_orbit : ∀ x : α, Dense (AddAction.orbit M x)
 
-/-- An action of a monoid `M` on a topological space is called *minimal* if the `M`-orbit of every
+/-- An action of a monoid `M` on a topological space is called _minimal_ if the `M`-orbit of every
 point `x : α` is dense. -/
 @[to_additive]
 class MulAction.IsMinimal (M α : Type*) [Monoid M] [TopologicalSpace α] [MulAction M α] :

@@ -7,10 +7,14 @@ module
 
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Module.Rat
-public import Mathlib.Data.NNRat.Order
 public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.Algebra.Order.Nonneg
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Nat
+
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Topology on the rational numbers
@@ -18,14 +22,14 @@ public import Mathlib.Topology.Instances.Nat
 The structure of a metric space on `ℚ` is introduced in this file, induced from `ℝ`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Metric Set Topology
 
 namespace Rat
 
 instance : MetricSpace ℚ :=
-  MetricSpace.induced (↑) Rat.cast_injective Real.metricSpace
+  fast_instance% MetricSpace.induced (↑) Rat.cast_injective Real.metricSpace
 
 theorem dist_eq (x y : ℚ) : dist x y = |(x : ℝ) - y| := rfl
 
@@ -83,8 +87,7 @@ theorem uniformContinuous_add : UniformContinuous fun p : ℚ × ℚ => p.1 + p.
 theorem uniformContinuous_neg : UniformContinuous (@Neg.neg ℚ _) :=
   Metric.uniformContinuous_iff.2 fun ε ε0 =>
     ⟨_, ε0, fun _ _ h => by
-      #adaptation_note /-- We can remove `_root_.` after https://github.com/leanprover/lean4/pull/12504 -/
-      simpa only [_root_.abs_sub_comm, dist_eq, cast_neg, neg_sub_neg] using h⟩
+      simpa only [abs_sub_comm, dist_eq, cast_neg, neg_sub_neg] using h⟩
 
 instance : IsUniformAddGroup ℚ :=
   IsUniformAddGroup.mk' Rat.uniformContinuous_add Rat.uniformContinuous_neg
@@ -109,24 +112,16 @@ end Rat
 
 namespace NNRat
 
-instance : MetricSpace ℚ≥0 :=
-  Subtype.metricSpace
-
-set_option linter.style.whitespace false in
+set_option linter.style.whitespace false in -- linter false positive
 @[simp ←, push_cast]
 lemma dist_eq (p q : ℚ≥0) : dist p q = dist (p : ℚ) (q : ℚ) := rfl
 
-set_option linter.style.whitespace false in
+set_option linter.style.whitespace false in -- linter false positive
 @[simp ←, push_cast]
-lemma nndist_eq (p q : ℚ≥0) : nndist p q = nndist (p : ℚ) (q : ℚ) := rfl
+lemma nnDist_eq (p q : ℚ≥0) : nnDist p q = nnDist (p : ℚ) (q : ℚ) := rfl
 
-instance : IsTopologicalSemiring ℚ≥0 where
-  toContinuousAdd := continuousAdd_induced Nonneg.coeRingHom
-  toContinuousMul := continuousMul_induced Nonneg.coeRingHom
+@[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
-instance : ContinuousSub ℚ≥0 := ⟨Continuous.subtype_mk (by fun_prop) _⟩
-
-instance : OrderTopology ℚ≥0 := orderTopology_of_ordConnected (t := Set.Ici 0)
 instance : ContinuousInv₀ ℚ≥0 := inferInstance
 
 -- Special case of `IsBoundedSMul.continuousSMul` but this shortcut instance reduces dependencies
@@ -140,6 +135,6 @@ instance {R : Type*} [TopologicalSpace R] [MulAction ℚ R] [MulAction ℚ≥0 R
     fun_prop
 
 instance : ContinuousSMul ℚ≥0 NNReal where
-  continuous_smul := Continuous.subtype_mk (by fun_prop) _
+  continuous_smul := Continuous.nonnegMk (by fun_prop) _
 
 end NNRat

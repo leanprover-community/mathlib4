@@ -9,15 +9,14 @@ public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 /-!
-
 # Connection between adic properties and topological properties
 
 ## Main results
-- `IsAdic.isPrecomplete_iff`:
-  `IsPrecomplete I R` is equivalent to `CompleteSpace R` in the adic topology.
-- `IsAdic.isAdicComplete_iff`:
-  `IsAdicComplete I R` is equivalent to `CompleteSpace R` and `T2Space R` in the adic topology.
 
+* `IsAdic.isPrecomplete_iff`:
+  `IsPrecomplete I R` is equivalent to `CompleteSpace R` in the adic topology.
+* `IsAdic.isAdicComplete_iff`:
+  `IsAdicComplete I R` is equivalent to `CompleteSpace R` and `T2Space R` in the adic topology.
 -/
 
 public section
@@ -36,7 +35,7 @@ end TopologicalSpace
 
 section UniformSpace
 
-open Topology Uniformity
+open scoped Uniformity
 
 variable {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
   {I : Ideal R} (hI : IsAdic I)
@@ -77,3 +76,28 @@ protected lemma IsAdic.isAdicComplete_iff : IsAdicComplete I R ↔ CompleteSpace
   rw [isAdicComplete_iff, hI.isHausdorff_iff, hI.isPrecomplete_iff, and_comm]
 
 end UniformSpace
+
+section congrRingEquiv
+
+variable {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R) (e : R ≃+* S)
+
+theorem IsPrecomplete.congr_ringEquiv :
+    IsPrecomplete (I.map e.toRingHom) S ↔ IsPrecomplete I R := by
+  let : WithIdeal R := ⟨I⟩
+  let : WithIdeal S := ⟨I.map e.toRingHom⟩
+  rw [iff_comm, IsAdic.isPrecomplete_iff (by rfl), IsAdic.isPrecomplete_iff (by rfl)]
+  exact completeSpace_congr (e := WithIdeal.uniformEquiv e rfl) (by
+    simpa using UniformEquiv.isUniformEmbedding ..)
+
+theorem IsHausdorff.congr_ringEquiv : IsHausdorff (I.map e.toRingHom) S ↔ IsHausdorff I R := by
+  let : WithIdeal R := ⟨I⟩
+  let : WithIdeal S := ⟨I.map e.toRingHom⟩
+  rw [iff_comm, IsAdic.isHausdorff_iff rfl, IsAdic.isHausdorff_iff rfl]
+  exact ⟨fun _ ↦ (WithIdeal.uniformEquiv e rfl).toHomeomorph.t2Space, fun _ ↦
+    (WithIdeal.uniformEquiv e rfl).toHomeomorph.symm.t2Space⟩
+
+theorem IsAdicComplete.congr_ringEquiv :
+    IsAdicComplete (I.map e.toRingHom) S ↔ IsAdicComplete I R := by
+  simp [isAdicComplete_iff, IsHausdorff.congr_ringEquiv, IsPrecomplete.congr_ringEquiv]
+
+end congrRingEquiv

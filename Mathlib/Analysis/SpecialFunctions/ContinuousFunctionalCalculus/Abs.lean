@@ -5,12 +5,11 @@ Authors: Jon Bannon, Jireh Loreaux
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
-
 
 /-!
 # Absolute value defined via the continuous functional calculus
@@ -20,8 +19,7 @@ and provides basic API.
 
 ## Main declarations
 
-+ `CFC.abs`: The absolute value as `abs a := CFC.sqrt (star a * a)`.
-
+* `CFC.abs`: The absolute value as `abs a := CFC.sqrt (star a * a)`.
 -/
 
 @[expose] public section
@@ -40,7 +38,7 @@ section Real
 variable [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
   [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [PartialOrder A] [StarOrderedRing A]
 
 /-- The absolute value defined via the non-unital continuous functional calculus. -/
 noncomputable def abs (a : A) := sqrt (star a * a)
@@ -58,6 +56,27 @@ lemma abs_star (a : A) (ha : IsStarNormal a := by cfc_tac) : abs (star a) = abs 
 @[simp, grind =]
 lemma abs_zero : abs (0 : A) = 0 := by
   simp [abs]
+
+/-- The function `a ↦ 2⁻¹ • (abs a + a)`. On self-adjoint elements it coincides with `a⁺`
+(see `CFC.halfAbsAddSelf_eq_posPart`), but unlike `a ↦ a⁺` it is continuous on all of `A`
+(see `CFC.continuous_halfAbsAddSelf`). -/
+noncomputable def halfAbsAddSelf (a : A) : A := (2 : ℝ)⁻¹ • (abs a + a)
+
+lemma halfAbsAddSelf_def (a : A) : halfAbsAddSelf a = (2 : ℝ)⁻¹ • (abs a + a) := rfl
+
+@[simp, grind =]
+lemma halfAbsAddSelf_zero : halfAbsAddSelf (0 : A) = 0 := by
+  simp [halfAbsAddSelf_def]
+
+lemma halfAbsAddSelf_add_halfAbsAddSelf_neg (a : A) :
+    halfAbsAddSelf a + halfAbsAddSelf (-a) = abs a := by
+  simp only [halfAbsAddSelf_def, abs_neg]
+  module
+
+lemma halfAbsAddSelf_sub_halfAbsAddSelf_neg (a : A) :
+    halfAbsAddSelf a - halfAbsAddSelf (-a) = a := by
+  simp only [halfAbsAddSelf_def, abs_neg]
+  module
 
 variable [IsTopologicalRing A] [T2Space A]
 
@@ -111,7 +130,6 @@ lemma abs_nnrpow_two (a : A) : abs a ^ (2 : ℝ≥0) = star a * a := by
 lemma abs_nnrpow_two_mul (a : A) (x : ℝ≥0) :
     abs a ^ (2 * x) = (star a * a) ^ x := by rw [← nnrpow_nnrpow, abs_nnrpow_two]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma abs_nnrpow (a : A) (x : ℝ≥0) :
     abs a ^ x = (star a * a) ^ (x / 2) := by
   simp only [← abs_nnrpow_two_mul, mul_div_left_comm, ne_eq, OfNat.ofNat_ne_zero,
@@ -143,12 +161,22 @@ lemma abs_add_self (a : A) (ha : IsSelfAdjoint a := by cfc_tac) : abs a + a = 2 
   simpa [two_smul] using
     congr($(CFC.posPart_add_negPart a) + $(CFC.posPart_sub_negPart a)).symm
 
+@[grind =]
+lemma halfAbsAddSelf_eq_posPart (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
+    halfAbsAddSelf a = a⁺ := by
+  rw [halfAbsAddSelf, abs_add_self a, ← ofNat_smul_eq_nsmul ℝ, smul_smul]
+  norm_num
+
+@[grind =]
+lemma halfAbsAddSelf_neg_eq_negPart (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
+    halfAbsAddSelf (-a) = a⁻ := by
+  rw [halfAbsAddSelf_eq_posPart _, posPart_neg]
+
 @[simp, grind =]
 lemma cfcAbs_cfcAbs (a : A) : abs (abs a) = abs a := abs_of_nonneg ..
 
 variable [StarModule ℝ A]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp, grind =]
 lemma abs_smul_nonneg {R : Type*} [Semiring R] [SMulWithZero R ℝ≥0] [SMul R A]
     [IsScalarTower R ℝ≥0 A] (r : R) (a : A) :
@@ -177,7 +205,7 @@ lemma _root_.cfcₙ_norm_nonneg (f : 𝕜 → 𝕜) (a : A) : 0 ≤ cfcₙ (‖f
   cfcₙ_nonneg fun _ _ ↦ by simp
 
 variable [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
-  [NonnegSpectrumClass ℝ A] [IsTopologicalRing A] [T2Space A]
+  [IsTopologicalRing A] [T2Space A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable [StarModule 𝕜 A] [StarModule ℝ A] [IsScalarTower ℝ 𝕜 A] in
@@ -202,8 +230,7 @@ lemma _root_.cfcₙ_comp_norm (f : 𝕜 → 𝕜) (a : A) (ha : p a := by cfc_ta
     cfcₙ (f ‖·‖) a = cfcₙ f (abs a) := by
   obtain (hf0 | hf0) := em (f 0 = 0)
   · rw [cfcₙ_comp' f (‖·‖) a, ← abs_eq_cfcₙ_coe_norm _ a]
-  · rw [cfcₙ_apply_of_not_map_zero _ hf0,
-      cfcₙ_apply_of_not_map_zero _ (fun h ↦ (hf0 <| by simpa using h).elim)]
+  · grind [norm_zero]
 
 lemma quasispectrum_abs (a : A) (ha : p a := by cfc_tac) :
     quasispectrum 𝕜 (abs a) = (fun z ↦ (‖z‖ : 𝕜)) '' quasispectrum 𝕜 a := by
@@ -219,16 +246,19 @@ section Real
 
 variable [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [PartialOrder A] [StarOrderedRing A]
   [IsTopologicalRing A] [T2Space A]
 
 lemma abs_eq_cfc_norm (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
     abs a = cfc (‖·‖) a := by
   rw [abs_eq_cfcₙ_norm _, cfcₙ_eq_cfc]
 
-@[simp]
-lemma abs_one : abs (1 : A) = 1 := by
-  simp [abs]
+theorem abs_coe_unitary (U : unitary A) : abs (U : A) = 1 := by simp [abs]
+
+@[simp] theorem abs_of_mem_unitary {U : A} (hU : U ∈ unitary A) : abs U = 1 :=
+  abs_coe_unitary ⟨U, hU⟩
+
+lemma abs_one : abs (1 : A) = 1 := by simp
 
 variable [StarModule ℝ A]
 
@@ -242,7 +272,7 @@ lemma abs_natCast (n : ℕ) : abs (n : A) = n := by
 
 @[simp]
 lemma abs_ofNat (n : ℕ) [n.AtLeastTwo] : abs (ofNat(n) : A) = ofNat(n) := by
-  simpa using abs_natCast n
+  simpa using! abs_natCast n
 
 @[simp]
 lemma abs_intCast (n : ℤ) : abs (n : A) = |n| := by
@@ -260,7 +290,7 @@ variable {p : A → Prop} [RCLike 𝕜]
   [Ring A] [TopologicalSpace A] [StarRing A] [PartialOrder A]
   [StarOrderedRing A] [Algebra 𝕜 A]
   [ContinuousFunctionalCalculus 𝕜 A p]
-  [Algebra ℝ A] [NonnegSpectrumClass ℝ A] [IsTopologicalRing A] [T2Space A]
+  [Algebra ℝ A] [IsTopologicalRing A] [T2Space A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable [StarModule 𝕜 A] [StarModule ℝ A] [IsScalarTower ℝ 𝕜 A] in
@@ -289,10 +319,16 @@ section Isometric
 variable [NonUnitalNormedRing A] [StarRing A] [ContinuousStar A]
   [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A] [CompleteSpace A]
+  [PartialOrder A] [StarOrderedRing A] [CompleteSpace A]
 
+@[fun_prop]
 protected lemma continuous_abs : Continuous (CFC.abs : A → A) :=
   continuousOn_sqrt.comp_continuous (by fun_prop) (by cfc_tac)
+
+@[fun_prop]
+lemma continuous_halfAbsAddSelf : Continuous (halfAbsAddSelf : A → A) := by
+  unfold halfAbsAddSelf
+  fun_prop
 
 end Isometric
 
@@ -303,13 +339,13 @@ section CStar
 variable [NonUnitalNormedRing A] [StarRing A] [CStarRing A]
   [NormedSpace ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-  [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [PartialOrder A] [StarOrderedRing A]
 
 open CFC
 
 @[simp, grind =]
 lemma abs_eq_zero_iff {a : A} : abs a = 0 ↔ a = 0 := by
-  rw [CFC.abs, sqrt_eq_zero_iff _, CStarRing.star_mul_self_eq_zero_iff]
+  rw [CFC.abs, sqrt_eq_zero_iff _, star_mul_self_eq_zero]
 
 @[simp, grind =]
 lemma norm_abs {a : A} : ‖abs a‖ = ‖a‖ := by

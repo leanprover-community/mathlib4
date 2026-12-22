@@ -5,9 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Data.Int.Range
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.MulChar.Basic
+
+import Mathlib.Data.Int.Range
 
 /-!
 # Quadratic characters on ℤ/nℤ
@@ -23,14 +24,12 @@ quadratic character, zmod
 
 @[expose] public section
 
-
 /-!
 ### Quadratic characters mod 4 and 8
 
 We define the primitive quadratic characters `χ₄` on `ZMod 4`
 and `χ₈`, `χ₈'` on `ZMod 8`.
 -/
-
 
 namespace ZMod
 
@@ -76,7 +75,7 @@ theorem χ₄_nat_eq_if_mod_four (n : ℕ) :
 /-- Alternative description of `χ₄ n` for odd `n : ℕ` in terms of powers of `-1` -/
 theorem χ₄_eq_neg_one_pow {n : ℕ} (hn : n % 2 = 1) : χ₄ n = (-1) ^ (n / 2) := by
   rw [χ₄_nat_eq_if_mod_four]
-  simp only [hn, Nat.one_ne_zero, if_false]
+  simp only [hn, Nat.one_ne_zero, ite_false]
   nth_rewrite 3 [← Nat.div_add_mod n 4]
   nth_rewrite 3 [show 4 = 2 * 2 by lia]
   rw [mul_assoc, add_comm, Nat.add_mul_div_left _ _ zero_lt_two, pow_add, pow_mul,

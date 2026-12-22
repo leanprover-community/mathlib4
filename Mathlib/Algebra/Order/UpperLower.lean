@@ -6,11 +6,12 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-public import Mathlib.Algebra.Group.Pointwise.Set.Lattice
-public import Mathlib.Algebra.Order.Group.Defs
-public import Mathlib.Algebra.Order.Group.OrderIso
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.UpperLower.Closure
+
+import Mathlib.Algebra.Group.Pointwise.Set.Lattice
+import Mathlib.Algebra.Order.Group.Defs
+import Mathlib.Algebra.Order.Group.OrderIso
 
 /-!
 # Algebraic operations on upper/lower sets
@@ -18,12 +19,10 @@ public import Mathlib.Order.UpperLower.Closure
 Upper/lower sets are preserved under pointwise algebraic operations in ordered groups.
 -/
 
-@[expose] public section
+public section
 
-
-open Function Set
-
-open Pointwise
+open Set
+open scoped Pointwise
 
 section OrderedCommMonoid
 
@@ -64,21 +63,19 @@ theorem IsUpperSet.mul_right (hs : IsUpperSet s) : IsUpperSet (s * t) := by
   rw [mul_comm]
   exact hs.mul_left
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 theorem IsLowerSet.mul_left (ht : IsLowerSet t) : IsLowerSet (s * t) := ht.toDual.mul_left
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 theorem IsLowerSet.mul_right (hs : IsLowerSet s) : IsLowerSet (s * t) := hs.toDual.mul_right
 
 @[to_additive]
 theorem IsUpperSet.inv {α : Type*} [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
-  {s : Set α} (hs : IsUpperSet s) : IsLowerSet s⁻¹ := fun _ _ h ↦ hs <| inv_le_inv' h
+  {s : Set α} (hs : IsUpperSet s) : IsLowerSet s⁻¹ := fun _ _ h ↦ hs <| by gcongr
 
 @[to_additive]
 theorem IsLowerSet.inv {α : Type*} [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
-  {s : Set α} (hs : IsLowerSet s) : IsUpperSet s⁻¹ := fun _ _ h ↦ hs <| inv_le_inv' h
+  {s : Set α} (hs : IsLowerSet s) : IsUpperSet s⁻¹ := fun _ _ h ↦ hs <| by gcongr
 
 @[to_additive]
 theorem IsUpperSet.div_left {α : Type*} [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
@@ -91,12 +88,10 @@ theorem IsUpperSet.div_right (hs : IsUpperSet s) : IsUpperSet (s / t) := by
   rw [div_eq_mul_inv]
   exact hs.mul_right
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 theorem IsLowerSet.div_left {α : Type*} [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
   {s t : Set α} (ht : IsLowerSet t) : IsUpperSet (s / t) := ht.toDual.div_left
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 theorem IsLowerSet.div_right (hs : IsLowerSet s) : IsLowerSet (s / t) := hs.toDual.div_right
 
@@ -108,15 +103,15 @@ instance : One (UpperSet α) :=
 
 @[to_additive]
 instance : Mul (UpperSet α) :=
-  ⟨fun s t ↦ ⟨image2 (· * ·) s t, s.2.mul_right⟩⟩
+  ⟨fun s t ↦ ⟨image2 (· * ·) s t, s.upper'.mul_right⟩⟩
 
 @[to_additive]
 instance : Div (UpperSet α) :=
-  ⟨fun s t ↦ ⟨image2 (· / ·) s t, s.2.div_right⟩⟩
+  ⟨fun s t ↦ ⟨image2 (· / ·) s t, s.upper'.div_right⟩⟩
 
 @[to_additive]
 instance : SMul α (UpperSet α) :=
-  ⟨fun a s ↦ ⟨(a • ·) '' s, s.2.smul⟩⟩
+  ⟨fun a s ↦ ⟨(a • ·) '' s, s.upper'.smul⟩⟩
 
 omit [IsOrderedMonoid α] in
 @[to_additive (attr := simp, norm_cast)]
@@ -169,15 +164,15 @@ instance : One (LowerSet α) :=
 
 @[to_additive]
 instance : Mul (LowerSet α) :=
-  ⟨fun s t ↦ ⟨image2 (· * ·) s t, s.2.mul_right⟩⟩
+  ⟨fun s t ↦ ⟨image2 (· * ·) s t, s.lower'.mul_right⟩⟩
 
 @[to_additive]
 instance : Div (LowerSet α) :=
-  ⟨fun s t ↦ ⟨image2 (· / ·) s t, s.2.div_right⟩⟩
+  ⟨fun s t ↦ ⟨image2 (· / ·) s t, s.lower'.div_right⟩⟩
 
 @[to_additive]
 instance : SMul α (LowerSet α) :=
-  ⟨fun a s ↦ ⟨(a • ·) '' s, s.2.smul⟩⟩
+  ⟨fun a s ↦ ⟨(a • ·) '' s, s.lower'.smul⟩⟩
 
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_mul (s t : LowerSet α) : (↑(s * t) : Set α) = s * t :=

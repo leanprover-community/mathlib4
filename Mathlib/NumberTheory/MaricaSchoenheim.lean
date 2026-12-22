@@ -5,19 +5,20 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Combinatorics.SetFamily.FourFunctions
 public import Mathlib.Data.Nat.Squarefree
+
+import Mathlib.Combinatorics.SetFamily.FourFunctions
 
 /-!
 # The Marica-Schönheim special case of Graham's conjecture
 
-Graham's conjecture states that if $0 < a_1 < \dots a_n$ are integers, then
-$\max_{i, j} \frac{a_i}{\gcd(a_i, a_j)} \ge n$. This file proves the conjecture when the $a_i$ are
+Graham's conjecture states that if $`0 < a_1 < \dots a_n` are integers, then
+$`\max_{i, j} \frac{a_i}{\gcd(a_i, a_j)} \ge n`. This file proves the conjecture when the $`a_i` are
 squarefree as a corollary of the Marica-Schönheim inequality.
 
 ## References
 
-[*Applications of the FKG Inequality and Its Relatives*, Graham][Graham1983]
+{cite "Graham1983"}[_Applications of the FKG Inequality and Its Relatives_, Graham]
 -/
 
 @[expose] public section
@@ -29,8 +30,8 @@ namespace Nat
 
 /-- Statement of Graham's conjecture (which is now a theorem in the literature).
 
-Graham's conjecture states that if $0 < a_1 < \dots a_n$ are integers, then
-$\max_{i, j} \frac{a_i}{\gcd(a_i, a_j)} \ge n$. -/
+Graham's conjecture states that if $`0 < a_1 < \dots a_n` are integers, then
+$`\max_{i, j} \frac{a_i}{\gcd(a_i, a_j)} \ge n`. -/
 def GrahamConjecture (n : ℕ) (f : ℕ → ℕ) : Prop :=
   n ≠ 0 → StrictMonoOn f (Set.Iio n) → ∃ i < n, ∃ j < n, (f i).gcd (f j) * n ≤ f i
 
@@ -50,7 +51,7 @@ lemma grahamConjecture_of_squarefree {n : ℕ} (f : ℕ → ℕ) (hf' : ∀ k < 
     _ = n - 1 := by rw [card_Ioo, tsub_zero]
     _ < n := tsub_lt_self hn.bot_lt zero_lt_one
   · rw [Finset.card_image_of_injOn, card_Iio]
-    simpa using prod_primeFactors_invOn_squarefree.2.injOn.comp hf.injOn hf'
+    simpa using! prod_primeFactors_invOn_squarefree.2.injOn.comp hf.injOn hf'
   · simp only [𝒜, forall_mem_diffs, forall_mem_image, mem_Ioo, mem_Iio, Set.MapsTo, mem_coe]
     rintro i hi j hj
     rw [← primeFactors_div_gcd (hf' _ hi) (hf' _ hj).ne_zero,

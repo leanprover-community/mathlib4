@@ -5,7 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.Limits.Presentation
 
 import Mathlib.CategoryTheory.Adjunction.Limits
@@ -28,15 +27,6 @@ is essentially small.
 
 By requiring `P.limitsOfShape J ≤ P`, we introduce a typeclass
 `P.IsClosedUnderLimitsOfShape J`.
-
-
-## TODO
-
-* formalize the closure of `P` under finite limits (which require
-  iterating over `ℕ`), and more generally the closure under limits
-  indexed by a category whose type of arrows has a cardinality
-  that is bounded by a certain regular cardinal (@joelriou)
-
 -/
 
 @[expose] public section
@@ -51,7 +41,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `limit F` for some
+/-- The property of objects that are _equal_ to `limit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictLimitsOfShape : ObjectProperty C
   | limit (F : J ⥤ C) [HasLimit F] (hF : ∀ j, P (F.obj j)) :
@@ -62,6 +52,13 @@ lemma strictLimitsOfShape_monotone {Q : ObjectProperty C} (h : P ≤ Q) :
     P.strictLimitsOfShape J ≤ Q.strictLimitsOfShape J := by
   rintro _ ⟨F, hF⟩
   exact ⟨F, fun j ↦ h _ (hF j)⟩
+
+@[simp]
+lemma strictLimitsOfShape_bot [Nonempty J] :
+    strictLimitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
+  rw [eq_bot_iff]
+  rintro _ ⟨_, h⟩
+  exact h (Classical.arbitrary J)
 
 /-- A structure expressing that `X : C` is the limit of a functor
 `diag : J ⥤ C` such that `P (diag.obj j)` holds for all `j`. -/
@@ -130,6 +127,12 @@ lemma strictLimitsOfShape_le_limitsOfShape :
   rintro X ⟨F, hF⟩
   exact ⟨.limit F hF⟩
 
+@[simp]
+lemma limitsOfShape_bot [Nonempty J] : limitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
+  rw [eq_bot_iff]
+  rintro X ⟨⟨_, h⟩⟩
+  exact h (Classical.arbitrary J)
+
 instance : (P.limitsOfShape J).IsClosedUnderIsomorphisms where
   of_iso := by rintro _ _ e ⟨h⟩; exact ⟨h.ofIso e⟩
 
@@ -164,7 +167,7 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
     ObjectProperty.Small.{w} (P.strictLimitsOfShape J) := by
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasLimit (F ⋙ P.ι) }) ↦
-      (⟨_, letI := F.2; ⟨F.1 ⋙ P.ι, fun j ↦ (F.1.obj j).2⟩⟩)) ?_
+      (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
   rintro ⟨_, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 
@@ -188,7 +191,20 @@ lemma IsClosedUnderLimitsOfShape.mk' [P.IsClosedUnderIsomorphisms]
     rw [← isoClosure_strictLimitsOfShape]
     exact monotone_isoClosure h
 
+instance [Nonempty J] : IsClosedUnderLimitsOfShape (⊥ : ObjectProperty C) J where
+  limitsOfShape_le := by rw [limitsOfShape_bot]
+
+instance : IsClosedUnderLimitsOfShape (⊤ : ObjectProperty C) J where
+  limitsOfShape_le _ _ := by trivial
+
 export IsClosedUnderLimitsOfShape (limitsOfShape_le)
+
+instance {ι : Type*} (P : ι → ObjectProperty C) [∀ i, (P i).IsClosedUnderLimitsOfShape J] :
+    (⨅ i, P i).IsClosedUnderLimitsOfShape J where
+  limitsOfShape_le := by
+    simp only [le_iInf_iff]
+    intro i
+    exact (limitsOfShape_monotone _ (iInf_le _ _)).trans (limitsOfShape_le (P i) J)
 
 section
 
@@ -245,20 +261,12 @@ lemma isClosedUnderLimitsOfShape_inverseImage_iff (P : ObjectProperty D)
     [P.IsClosedUnderIsomorphisms] (e : C ≌ D) :
     (P.inverseImage e.functor).IsClosedUnderLimitsOfShape J ↔ P.IsClosedUnderLimitsOfShape J := by
   refine ⟨fun H ↦ ?_, fun _ ↦ inferInstance⟩
-  convert inferInstanceAs
-    (((P.inverseImage e.functor).inverseImage e.inverse).IsClosedUnderLimitsOfShape J)
+  convert
+    (inferInstance :
+      ((P.inverseImage e.functor).inverseImage e.inverse).IsClosedUnderLimitsOfShape J)
   ext X
   simpa using P.prop_iff_of_iso (e.counitIso.app X).symm
 
 end ObjectProperty
 
-namespace Limits
-
-@[deprecated (since := "2025-09-22")] alias ClosedUnderLimitsOfShape :=
-  ObjectProperty.IsClosedUnderLimitsOfShape
-@[deprecated (since := "2025-09-22")] alias closedUnderLimitsOfShape_of_limit :=
-  ObjectProperty.IsClosedUnderLimitsOfShape.mk'
-@[deprecated (since := "2025-09-22")] alias ClosedUnderLimitsOfShape.limit :=
-  ObjectProperty.prop_limit
-
-end CategoryTheory.Limits
+end CategoryTheory

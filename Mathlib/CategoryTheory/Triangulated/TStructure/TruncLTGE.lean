@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Triangulated.TStructure.Basic
 public import Mathlib.CategoryTheory.Triangulated.Subcategory
+public import Mathlib.CategoryTheory.Triangulated.TStructure.Basic
 
 /-!
 # Truncations for a t-structure
@@ -15,13 +15,18 @@ Let `t` be a t-structure on a (pre)triangulated category `C`.
 In this file, for any `n : ℤ`, we construct truncation functors `t.truncLT n : C ⥤ C`,
 `t.truncGE n : C ⥤ C` and natural transformations `t.truncLTι n : t.truncLT n ⟶ 𝟭 C`,
 `t.truncGEπ n : 𝟭 C ⟶ t.truncGE n` and
-`t.truncGEδLT n : t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C (1 : ℤ)` which are
+`t.truncGEδLT n : t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C 1` which are
 part of a distinguished triangle
 `(t.truncLT n).obj X ⟶ X ⟶ (t.truncGE n).obj X ⟶ ((t.truncLT n).obj X)⟦1⟧` for any `X : C`,
 with `(t.truncLT n).obj X < n` and `(t.truncGE n).obj X ≥ n`.
 
 We obtain various properties of these truncation functors.
-
+Variants `truncGT` and `truncLE` are introduced in the file
+`Mathlib/CategoryTheory/Triangulated/TStucture/TruncLEGT.lean`.
+Extensions to indices in `EInt` instead of `ℤ` are introduced in the file
+`Mathlib/CategoryTheory/Triangulated/TStucture/ETrunc.lean`.
+The spectral object attached to an object `X : C` is constructed in the file
+`Mathlib/CategoryTheory/Triangulated/TStucture/SpectralObject.lean`.
 -/
 
 universe v u
@@ -39,7 +44,6 @@ namespace TStructure
 
 variable (t : TStructure C)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Two morphisms `T ⟶ T'` between distinguished triangles must coincide when
 they coincide on the middle object, and there are integers `a ≤ b` such that
 for a t-structure, we have `T.obj₁ ≤ a` and `T'.obj₃ ≥ b`. -/
@@ -97,7 +101,7 @@ variable (n : ℤ) (X : C)
 /-- Given a t-structure `t` on `C`, `X : C` and `n : ℤ`, this is a distinguished
 triangle `obj₁ ⟶ X ⟶ obj₃ ⟶ obj₁⟦1⟧` where `obj₁` is `< n` and `obj₃` is `≥ n`.
 (This should not be used directly: use `truncLT` and `truncGE` instead.) -/
-@[simps! obj₂]
+@[simps! obj₂, local implicit_reducible]
 noncomputable def triangle : Triangle C :=
   Triangle.mk
     (t.exists_triangle X (n - 1) n
@@ -146,7 +150,7 @@ noncomputable def triangleMap : triangle t n X ⟶ triangle t n Y :=
 functorial (distinguished) triangle `obj₁ ⟶ X ⟶ obj₃ ⟶ obj₁⟦1⟧` for any `X : C`,
 where `obj₁` is `< n` and `obj₃` is `≥ n`.
 (This should not be used directly: use `triangleLTGE` instead.) -/
-@[simps]
+@[simps, local implicit_reducible]
 noncomputable def triangleFunctor : C ⥤ Triangle C where
   obj := triangle t n
   map φ := triangleMap t n φ
@@ -210,17 +214,18 @@ end TruncAux
 
 public section
 
+attribute [local implicit_reducible] TruncAux.triangle
+
 /-- Given a t-structure `t` on a pretriangulated category `C` and `n : ℤ`, this
 is the `< n`-truncation functor. See also the natural transformation `truncLTι`. -/
 noncomputable def truncLT (n : ℤ) : C ⥤ C :=
   TruncAux.triangleFunctor t n ⋙ Triangle.π₁
 
-set_option backward.isDefEq.respectTransparency false in
 instance (n : ℤ) : (t.truncLT n).Additive where
   map_add {_ _ _ _} := by
     dsimp only [truncLT, Functor.comp_map]
     rw [Functor.map_add]
-    dsimp
+    rfl
 
 /-- The natural transformation `t.truncLT n ⟶ 𝟭 C` when `t` is a t-structure
 on a category `C` and `n : ℤ`. -/
@@ -232,12 +237,11 @@ is the `≥ n`-truncation functor. See also the natural transformation `truncGE�
 noncomputable def truncGE (n : ℤ) : C ⥤ C :=
   TruncAux.triangleFunctor t n ⋙ Triangle.π₃
 
-set_option backward.isDefEq.respectTransparency false in
 instance (n : ℤ) : (t.truncGE n).Additive where
   map_add {_ _ _ _} := by
     dsimp only [truncGE, Functor.comp_map]
     rw [Functor.map_add]
-    dsimp
+    rfl
 
 /-- The natural transformation `𝟭 C ⟶ t.truncGE n` when `t` is a t-structure
 on a category `C` and `n : ℤ`. -/
@@ -268,16 +272,16 @@ lemma isGE_truncGE_obj (X : C) (a b : ℤ) (hn : b ≤ a := by lia) :
 instance (X : C) (n : ℤ) : t.IsGE ((t.truncGE n).obj X) n :=
   t.isGE_truncGE_obj ..
 
-/-- The connecting morphism `t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C (1 : ℤ)`
+/-- The connecting morphism `t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C 1`
 when `t` is a t-structure on a pretriangulated category and `n : ℤ`. -/
 noncomputable def truncGEδLT (n : ℤ) :
-    t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C (1 : ℤ) :=
+    t.truncGE n ⟶ t.truncLT n ⋙ shiftFunctor C 1 :=
   Functor.whiskerLeft (TruncAux.triangleFunctor t n) Triangle.π₃Toπ₁
 
 /-- The distinguished triangle `(t.truncLT n).obj A ⟶ A ⟶ (t.truncGE n).obj A ⟶ ...`
 as a functor `C ⥤ Triangle C` when `t` is a `t`-structure on a pretriangulated
 category `C` and `n : ℤ`. -/
-@[expose, simps!]
+@[expose, simps!, implicit_reducible]
 noncomputable def triangleLTGE (n : ℤ) : C ⥤ Triangle C :=
   Triangle.functorMk (t.truncLTι n) (t.truncGEπ n) (t.truncGEδLT n)
 
@@ -305,24 +309,21 @@ lemma truncGEπ_comp_truncGEδLT_app (n : ℤ) (X : C) :
 
 @[reassoc (attr := simp)]
 lemma truncGEδLT_comp_truncLTι_app (n : ℤ) (X : C) :
-    (t.truncGEδLT n).app X ≫ ((t.truncLTι n).app X)⟦(1 : ℤ)⟧' = 0 :=
+    (t.truncGEδLT n).app X ≫ ((t.truncLTι n).app X)⟦1⟧' = 0 :=
   comp_distTriang_mor_zero₃₁ _ (t.triangleLTGE_distinguished n X)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma truncLTι_comp_truncGEπ (n : ℤ) :
     t.truncLTι n ≫ t.truncGEπ n = 0 := by
   cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma truncGEπ_comp_truncGEδLT (n : ℤ) :
     t.truncGEπ n ≫ t.truncGEδLT n = 0 := by cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma truncGEδLT_comp_truncLTι (n : ℤ) :
-    t.truncGEδLT n ≫ Functor.whiskerRight (t.truncLTι n) (shiftFunctor C (1 : ℤ)) = 0 := by
+    t.truncGEδLT n ≫ Functor.whiskerRight (t.truncLTι n) (shiftFunctor C 1) = 0 := by
   cat_disch
 
 /-- The natural transformation `t.truncLT a ⟶ t.truncLT b` when `a ≤ b`. -/
@@ -338,9 +339,8 @@ noncomputable def natTransTruncGEOfLE (a b : ℤ) (h : a ≤ b) :
 @[reassoc (attr := simp)]
 lemma natTransTruncLTOfLE_ι_app (a b : ℤ) (h : a ≤ b) (X : C) :
     (t.natTransTruncLTOfLE a b h).app X ≫ (t.truncLTι b).app X = (t.truncLTι a).app X := by
-  simpa using ((TruncAux.triangleFunctorNatTransOfLE t a b h).app X).comm₁.symm
+  simpa using! ((TruncAux.triangleFunctorNatTransOfLE t a b h).app X).comm₁.symm
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma natTransTruncLTOfLE_ι (a b : ℤ) (h : a ≤ b) :
     t.natTransTruncLTOfLE a b h ≫ t.truncLTι b = t.truncLTι a := by
@@ -350,23 +350,22 @@ lemma natTransTruncLTOfLE_ι (a b : ℤ) (h : a ≤ b) :
 lemma π_natTransTruncGEOfLE_app (a b : ℤ) (h : a ≤ b) (X : C) :
     (t.truncGEπ a).app X ≫ (t.natTransTruncGEOfLE a b h).app X = (t.truncGEπ b).app X := by
   simpa only [TruncAux.triangleFunctor_obj, TruncAux.triangle_obj₂,
-    TruncAux.triangleFunctorNatTransOfLE_app_hom₂, Category.id_comp] using
+    TruncAux.triangleFunctorNatTransOfLE_app_hom₂, Category.id_comp] using!
     ((TruncAux.triangleFunctorNatTransOfLE t a b h).app X).comm₂
 
 @[reassoc]
 lemma truncGEδLT_comp_natTransTruncLTOfLE_app (a b : ℤ) (h : a ≤ b) (X : C) :
-  (t.truncGEδLT a).app X ≫ ((natTransTruncLTOfLE t a b h).app X)⟦(1 :ℤ)⟧' =
+  (t.truncGEδLT a).app X ≫ ((natTransTruncLTOfLE t a b h).app X)⟦1⟧' =
     (t.natTransTruncGEOfLE a b h).app X ≫ (t.truncGEδLT b).app X :=
   ((TruncAux.triangleFunctorNatTransOfLE t a b h).app X).comm₃
 
 @[reassoc]
 lemma truncGEδLT_comp_whiskerRight_natTransTruncLTOfLE (a b : ℤ) (h : a ≤ b) :
-  t.truncGEδLT a ≫ Functor.whiskerRight (natTransTruncLTOfLE t a b h) (shiftFunctor C (1 : ℤ)) =
+  t.truncGEδLT a ≫ Functor.whiskerRight (natTransTruncLTOfLE t a b h) (shiftFunctor C 1) =
     t.natTransTruncGEOfLE a b h ≫ t.truncGEδLT b := by
   ext X
   exact t.truncGEδLT_comp_natTransTruncLTOfLE_app a b h X
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma π_natTransTruncGEOfLE (a b : ℤ) (h : a ≤ b) :
     t.truncGEπ a ≫ t.natTransTruncGEOfLE a b h = t.truncGEπ b := by
@@ -393,7 +392,7 @@ lemma natTransTriangleLTGEOfLE_trans (a b c : ℤ) (hab : a ≤ b) (hbc : b ≤ 
 @[simp]
 lemma natTransTruncLTOfLE_refl (a : ℤ) :
     t.natTransTruncLTOfLE a a (by rfl) = 𝟙 _ :=
-  congr_arg (fun x ↦ Functor.whiskerRight x (Triangle.π₁)) (t.natTransTriangleLTGEOfLE_refl a)
+  congr(Functor.whiskerRight $(t.natTransTriangleLTGEOfLE_refl a) Triangle.π₁)
 
 @[simp]
 lemma natTransTruncLTOfLE_trans (a b c : ℤ) (hab : a ≤ b) (hbc : b ≤ c) :
@@ -405,7 +404,7 @@ lemma natTransTruncLTOfLE_trans (a b c : ℤ) (hab : a ≤ b) (hbc : b ≤ c) :
 @[simp]
 lemma natTransTruncGEOfLE_refl (a : ℤ) :
     t.natTransTruncGEOfLE a a (by rfl) = 𝟙 _ :=
-  congr_arg (fun x ↦ Functor.whiskerRight x (Triangle.π₃)) (t.natTransTriangleLTGEOfLE_refl a)
+  congr(Functor.whiskerRight $(t.natTransTriangleLTGEOfLE_refl a) Triangle.π₃)
 
 @[simp]
 lemma natTransTruncGEOfLE_trans (a b c : ℤ) (hab : a ≤ b) (hbc : b ≤ c) :
@@ -442,7 +441,6 @@ instance (n : ℤ) : t.IsLE (0 : C) n := t.isLE_of_isZero (isZero_zero C) n
 
 instance (n : ℤ) : t.IsGE (0 : C) n := t.isGE_of_isZero (isZero_zero C) n
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isLE_iff_isIso_truncLTι_app (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (X : C) :
     t.IsLE X n₀ ↔ IsIso (((t.truncLTι n₁)).app X) := by
   subst h
@@ -461,7 +459,6 @@ lemma isLE_iff_isIso_truncLTι_app (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (X : 
   rw [this]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isGE_iff_isIso_truncGEπ_app (n : ℤ) (X : C) :
     t.IsGE X n ↔ IsIso ((t.truncGEπ n).app X) := by
   constructor
@@ -469,7 +466,7 @@ lemma isGE_iff_isIso_truncGEπ_app (n : ℤ) (X : C) :
     obtain ⟨e, he⟩ := t.triangle_iso_exists
       (inv_rot_of_distTriang _ (contractible_distinguished X))
       (t.triangleLTGE_distinguished n X) (Iso.refl X) (n - 1) n
-      (t.isLE_of_iso (shiftFunctor C (-1 : ℤ)).mapZeroObject.symm _)
+      (t.isLE_of_iso (shiftFunctor C (-1)).mapZeroObject.symm _)
       (by dsimp; infer_instance) (by dsimp; infer_instance) (by dsimp; infer_instance)
     dsimp at he
     have : (truncGEπ t n).app X = e.hom.hom₃ := by
@@ -505,7 +502,6 @@ lemma isZero_truncGE_obj_of_isLE (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (X : C)
   rw [← t.isLE_iff_isZero_truncGE_obj _ _ h X]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 lemma from_truncGE_obj_ext {n : ℤ} {X : C} {Y : C}
     {f₁ f₂ : (t.truncGE n).obj X ⟶ Y} (h : (t.truncGEπ n).app X ≫ f₁ = (t.truncGEπ n).app X ≫ f₂)
     [t.IsGE Y n] :
@@ -519,7 +515,6 @@ lemma from_truncGE_obj_ext {n : ℤ} {X : C} {Y : C}
     (by exact t.isLE_shift _ (n-1) 1 (n-2) (by lia)) inferInstance
   rw [hg, hg', comp_zero]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma to_truncLT_obj_ext {n : ℤ} {Y : C} {X : C}
     {f₁ f₂ : Y ⟶ (t.truncLT n).obj X}
     (h : f₁ ≫ (t.truncLTι n).app X = f₂ ≫ (t.truncLTι n).app X)
@@ -534,13 +529,11 @@ lemma to_truncLT_obj_ext {n : ℤ} {Y : C} {X : C}
     (by dsimp; apply (t.isGE_shift _ n (-1) (n + 1) (by lia)))
   rw [hg, hg', zero_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma truncLT_map_truncLTι_app (n : ℤ) (X : C) :
     (t.truncLT n).map ((t.truncLTι n).app X) = (t.truncLTι n).app ((t.truncLT n).obj X) :=
   t.to_truncLT_obj_ext (by simp)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma truncGE_map_truncGEπ_app (n : ℤ) (X : C) :
     (t.truncGE n).map ((t.truncGEπ n).app X) = (t.truncGEπ n).app ((t.truncGE n).obj X) :=
@@ -573,9 +566,9 @@ section
 variable {X Y : C} (f : X ⟶ Y) (n : ℤ) [t.IsGE Y n]
 
 lemma descTruncGE_aux :
-  ∃ (f' : (t.truncGE n).obj X ⟶ Y), f = (t.truncGEπ n).app X ≫ f' :=
+    ∃ (f' : (t.truncGE n).obj X ⟶ Y), f = (t.truncGEπ n).app X ≫ f' :=
   Triangle.yoneda_exact₂ _ (t.triangleLTGE_distinguished n X) f
-    (t.zero_of_isLE_of_isGE _ (n-1)  n (by lia) (by dsimp; infer_instance) inferInstance)
+    (t.zero_of_isLE_of_isGE _ (n-1) n (by lia) (by dsimp; infer_instance) inferInstance)
 
 /-- Constructor for morphisms from `(t.truncGE n).obj X`. -/
 noncomputable def descTruncGE :
@@ -584,7 +577,7 @@ noncomputable def descTruncGE :
 
 @[reassoc (attr := simp)]
 lemma π_descTruncGE {X Y : C} (f : X ⟶ Y) (n : ℤ) [t.IsGE Y n] :
-    (t.truncGEπ n).app X ≫ t.descTruncGE f n  = f :=
+    (t.truncGEπ n).app X ≫ t.descTruncGE f n = f :=
   (t.descTruncGE_aux f n).choose_spec.symm
 
 end
@@ -603,10 +596,10 @@ lemma isGE_iff_orthogonal (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (X : C) :
 
 lemma isLE₂ (T : Triangle C) (hT : T ∈ distTriang C) (n : ℤ) (h₁ : t.IsLE T.obj₁ n)
     (h₃ : t.IsLE T.obj₃ n) : t.IsLE T.obj₂ n := by
-  rw [t.isLE_iff_orthogonal n (n+1) rfl]
+  rw [t.isLE_iff_orthogonal n (n + 1) rfl]
   intro Y f hY
   obtain ⟨f', hf'⟩ := Triangle.yoneda_exact₂ _ hT f
-    (t.zero _ n (n + 1) (by lia) )
+    (t.zero _ n (n + 1) (by lia))
   rw [hf', t.zero f' n (n + 1) (by lia), comp_zero]
 
 lemma isGE₂ (T : Triangle C) (hT : T ∈ distTriang C) (n : ℤ) (h₁ : t.IsGE T.obj₁ n)
@@ -634,7 +627,6 @@ instance : t.bounded.IsTriangulated := by
   dsimp [bounded]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isIso_truncLT_map_iff {X Y : C} (f : X ⟶ Y) (n : ℤ) :
     IsIso ((t.truncLT n).map f) ↔
       ∃ (Z : C) (g : Y ⟶ Z) (h : Z ⟶ ((t.truncLT n).obj X)⟦1⟧)
@@ -651,10 +643,9 @@ lemma isIso_truncLT_map_iff {X Y : C} (f : X ⟶ Y) (n : ℤ) :
     suffices ((t.truncLT n).map f) = e.hom.hom₁ by rw [this]; infer_instance
     exact t.to_truncLT_obj_ext (Eq.trans (by cat_disch) e.hom.comm₁)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isIso_truncGE_map_iff {Y Z : C} (g : Y ⟶ Z) (n₀ n₁ : ℤ) (hn : n₀ + 1 = n₁) :
     IsIso ((t.truncGE n₁).map g) ↔
-      ∃ (X : C) (f : X ⟶ Y) (h : ((t.truncGE n₁).obj Z) ⟶ X⟦(1 : ℤ)⟧)
+      ∃ (X : C) (f : X ⟶ Y) (h : ((t.truncGE n₁).obj Z) ⟶ X⟦1⟧)
         (_ : Triangle.mk f (g ≫ (t.truncGEπ n₁).app Z) h ∈ distTriang _), t.IsLE X n₀ := by
   refine ⟨fun hf ↦ ?_, fun ⟨X, f, h, mem, _⟩ ↦ ?_⟩
   · refine ⟨_, (t.truncLTι n₁).app Y, inv ((t.truncGE n₁).map g) ≫ (t.truncGEδLT n₁).app Y,
@@ -675,7 +666,6 @@ instance (X : C) (a b : ℤ) [t.IsLE X b] : t.IsLE ((t.truncLT a).obj X) b := by
   · have := (t.isLE_iff_isIso_truncLTι_app (a - 1) a (by lia) X).1 (t.isLE_of_le _ b _ (by lia))
     exact t.isLE_of_iso (show X ≅ _ from (asIso ((t.truncLTι a).app X)).symm) _
 
-set_option backward.isDefEq.respectTransparency false in
 instance (X : C) (a b : ℤ) [t.IsGE X a] : t.IsGE ((t.truncGE b).obj X) a := by
   by_cases h : a ≤ b
   · exact t.isGE_truncGE_obj ..
@@ -717,12 +707,11 @@ lemma isIso₂_truncGE_map_of_isLE (T : Triangle C) (hT : T ∈ distTriang C)
   have H := someOctahedron rfl (rot_of_distTriang _ hT)
     (rot_of_distTriang _ (t.triangleLTGE_distinguished (n₀ + 1) T.obj₃))
     (rot_of_distTriang _ mem)
-  have : t.IsLE (X⟦(1 : ℤ)⟧) (n₀ - 1) :=
+  have : t.IsLE (X⟦1⟧) (n₀ - 1) :=
     t.isLE₂ _ H.mem (n₀ - 1) (t.isLE_shift T.obj₁ n₀ 1 (n₀ - 1) (by lia))
       (t.isLE_shift ((t.truncLT (n₀ + 1)).obj T.obj₃) n₀ 1 (n₀-1) (by lia))
   exact t.isLE_of_shift X n₀ 1 (n₀ - 1) (by lia)
 
-set_option backward.isDefEq.respectTransparency false in
 instance (X : C) (a b : ℤ) [t.IsGE X a] :
     t.IsGE ((t.truncLT b).obj X) a := by
   rw [t.isGE_iff_isZero_truncLT_obj]
@@ -732,7 +721,6 @@ instance (X : C) (a b : ℤ) [t.IsGE X a] :
   refine IsZero.of_iso ?_ (asIso ((t.truncLT a).map ((t.truncLTι b).app X)))
   rwa [← isGE_iff_isZero_truncLT_obj]
 
-set_option backward.isDefEq.respectTransparency false in
 instance (X : C) (a b : ℤ) [t.IsLE X b] : t.IsLE ((t.truncGE a).obj X) b := by
   rw [t.isLE_iff_isZero_truncGE_obj b (b + 1) rfl]
   have := t.isIso₂_truncGE_map_of_isLE _ (t.triangleLTGE_distinguished a X) b _ rfl
@@ -770,7 +758,6 @@ instance (a b : ℤ) (X : C) :
   rw [← t.isLE_iff_isIso_truncLTι_app (b - 1) b (by lia)]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural transformation `t.truncGELT a b ⟶ t.truncLTGE a b`
 (which is an isomorphism, see `truncGELTIsoLTGE`.) -/
 noncomputable def truncGELTToLTGE (a b : ℤ) :
@@ -780,14 +767,12 @@ noncomputable def truncGELTToLTGE (a b : ℤ) :
   naturality _ _ _ :=
     t.to_truncLT_obj_ext (by dsimp; exact t.from_truncGE_obj_ext (by simp))
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma truncGELTToLTGE_app_pentagon (a b : ℤ) (X : C) :
     (t.truncGEπ a).app _ ≫ (t.truncGELTToLTGE a b).app X ≫ (t.truncLTι b).app _ =
       (t.truncLTι b).app X ≫ (t.truncGEπ a).app X := by
   simp [truncGELTToLTGE]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma truncGELTToLTGE_app_pentagon_uniqueness {a b : ℤ} {X : C}
     (φ : (t.truncGELT a b).obj X ⟶ (t.truncLTGE a b).obj X)
     (hφ : (t.truncGEπ a).app _ ≫ φ ≫ (t.truncLTι b).app _ =
@@ -795,7 +780,6 @@ lemma truncGELTToLTGE_app_pentagon_uniqueness {a b : ℤ} {X : C}
     (t.truncGELTToLTGE a b).app X = φ :=
   t.to_truncLT_obj_ext (by dsimp; exact t.from_truncGE_obj_ext (by cat_disch))
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma truncLT_map_truncGE_map_truncLTι_app_fac (a b : ℤ) (X : C) :
     (t.truncLTι b).app ((t.truncGE a).obj ((t.truncLT b).obj X)) ≫
@@ -810,19 +794,18 @@ lemma truncLT_map_truncGE_map_truncLTι_app_fac (a b : ℤ) (X : C) :
 as a natural transformation. -/
 @[expose, simps!]
 noncomputable def truncGELTδLT (a b : ℤ) :
-    t.truncGELT a b ⟶ t.truncLT a ⋙ shiftFunctor C (1 : ℤ) :=
+    t.truncGELT a b ⟶ t.truncLT a ⋙ shiftFunctor C 1 :=
   Functor.whiskerLeft (t.truncLT b) (t.truncGEδLT a) ≫
-    Functor.whiskerRight (t.truncLTι b) (t.truncLT a ⋙ shiftFunctor C (1 : ℤ))
+    Functor.whiskerRight (t.truncLTι b) (t.truncLT a ⋙ shiftFunctor C 1)
 
 /-- The functorial (distinguished) triangle
 `(t.truncLT a).obj X ⟶ (t.truncLT b).obj X ⟶ (t.truncGELT a b).obj X ⟶ ...`
 when `a ≤ b`. -/
-@[expose, simps!]
+@[expose, simps!, implicit_reducible]
 noncomputable def triangleLTLTGELT (a b : ℤ) (h : a ≤ b) : C ⥤ Triangle C :=
   Triangle.functorMk (t.natTransTruncLTOfLE a b h)
     (Functor.whiskerLeft (t.truncLT b) (t.truncGEπ a)) (t.truncGELTδLT a b)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma triangleLTLTGELT_distinguished (a b : ℤ) (h : a ≤ b) (X : C) :
     (t.triangleLTLTGELT a b h).obj X ∈ distTriang C := by
   have := t.isIso_truncLT_map_truncLTι_app a b h X
@@ -833,7 +816,6 @@ lemma triangleLTLTGELT_distinguished (a b : ℤ) (h : a ≤ b) (X : C) :
   simp only [Category.comp_id, IsIso.eq_inv_comp]
   exact t.to_truncLT_obj_ext (by simp)
 
-set_option backward.isDefEq.respectTransparency false in
 instance (a b : ℤ) : IsIso (t.truncGELTToLTGE a b) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro X
@@ -844,7 +826,7 @@ instance (a b : ℤ) : IsIso (t.truncGELTToLTGE a b) := by
     have eq : u₁₂ ≫ u₂₃ = u₁₃ := by simp [u₁₂, u₂₃, u₁₃]
     have H := someOctahedron eq (t.triangleLTLTGELT_distinguished a b h X)
       (t.triangleLTGE_distinguished b X) (t.triangleLTGE_distinguished a X)
-    let m₁ : (t.truncGELT a b).obj X ⟶  _ := H.m₁
+    let m₁ : (t.truncGELT a b).obj X ⟶ _ := H.m₁
     have : IsIso ((t.truncLT b).map H.m₁) :=
       t.isIso₁_truncLT_map_of_isGE _ H.mem b (by dsimp; infer_instance)
     have eq' : t.liftTruncLT m₁ (b - 1) b (by lia) = (t.truncGELTToLTGE a b).app X :=
@@ -859,7 +841,6 @@ instance (a b : ℤ) : IsIso (t.truncGELTToLTGE a b) := by
     refine ⟨0, ?_, ?_⟩
     all_goals exact IsZero.eq_of_src (t.isZero _ (b-1) a (by lia)) _ _
 
-set_option backward.isDefEq.respectTransparency false in
 instance (a b : ℤ) (X : C) :
     IsIso ((t.truncLT b).map ((t.truncGE a).map ((t.truncLTι b).app X))) := by
   rw [← t.truncLT_map_truncGE_map_truncLTι_app_fac a b X]

@@ -17,17 +17,16 @@ Results specific to the additive circle over `ℝ`.
 
 @[expose] public section
 
-
 noncomputable section
 
-open AddCommGroup Set Function AddSubgroup TopologicalSpace Topology
+open AddCommGroup Set Function AddSubgroup
 
 namespace AddCircle
 
 variable (p : ℝ)
 
 instance pathConnectedSpace : PathConnectedSpace <| AddCircle p :=
-  (inferInstance : PathConnectedSpace (Quotient _))
+  inferInstanceAs <| PathConnectedSpace (Quotient _)
 
 /-- The "additive circle" `ℝ ⧸ ℤ ∙ p` is compact. -/
 instance compactSpace [Fact (0 < p)] : CompactSpace <| AddCircle p := by
@@ -47,6 +46,9 @@ section UnitAddCircle
 /-- The unit circle `ℝ ⧸ ℤ`. -/
 abbrev UnitAddCircle :=
   AddCircle (1 : ℝ)
+
+/-- The product indexed by `d` of copies of the unit circle. -/
+abbrev UnitAddTorus (d : Type*) := d → UnitAddCircle
 
 end UnitAddCircle
 
@@ -80,7 +82,7 @@ lemma toAddCircle_injective : Function.Injective (toAddCircle : ZMod N → _) :=
   intro x y hxy
   have : (0 : ℝ) < N := Nat.cast_pos.mpr (NeZero.pos _)
   rwa [toAddCircle_apply, toAddCircle_apply, AddCircle.coe_eq_coe_iff_of_mem_Ico,
-    div_left_inj' this.ne', Nat.cast_inj, (val_injective N).eq_iff] at hxy <;>
+    div_left_inj₀ this.ne', Nat.cast_inj, (val_injective N).eq_iff] at hxy <;>
   exact ⟨by positivity, by simpa only [zero_add, div_lt_one this, Nat.cast_lt] using val_lt _⟩
 
 @[simp] lemma toAddCircle_inj {j k : ZMod N} : toAddCircle j = toAddCircle k ↔ j = k :=

@@ -103,18 +103,17 @@ lemma pi_indepFun_pi_of_prod_bcf (mX : ∀ s, AEMeasurable (X s) P)
     (h : ∀ (f : (s : S) → E s →ᵇ ℝ) (g : (t : T) → F t →ᵇ ℝ),
       P[(∏ s, f s ∘ (X s)) * (∏ t, g t ∘ (Y t))] = P[∏ s, f s ∘ (X s)] * P[∏ t, g t ∘ (Y t)]) :
     IndepFun (fun ω s ↦ X s ω) (fun ω t ↦ Y t ω) P := by
-  rw [indepFun_iff_map_prod_eq_prod_map_map (aemeasurable_pi_lambda _ mX)
-    (aemeasurable_pi_lambda _ mY)]
+  rw [indepFun_iff_map_prod_eq_prod_map_map (.of_eval mX) (.of_eval mY)]
   refine eq_prod_of_integral_prod_mul_prod_boundedContinuousFunction fun f g ↦ ?_
   rw [integral_map, integral_map, integral_map]
-  · convert h f g <;> simp
+  · convert! h f g <;> simp
   any_goals fun_prop
   all_goals exact Measurable.aestronglyMeasurable (by fun_prop)
 
 omit [Fintype S] [Fintype T] in variable [Finite S] [Finite T] in
-/-- Two families of random variables $(X_1, ..., X_p)$ and $(Y_1, ..., Y_q)$ are independent if
-for all real bounded continuous functions $f$ and $g$,
-$$P[f(X_1, ..., X_p) g(Y_1, ..., Y_q)] = P[f(X_1, ..., X_p)] * P[g(Y_1, ..., Y_q)].$$ -/
+/-- Two families of random variables $`(X_1, ..., X_p)` and $`(Y_1, ..., Y_q)` are independent if
+for all real bounded continuous functions `f` and `g`,
+$$`P[f(X_1, ..., X_p) g(Y_1, ..., Y_q)] = P[f(X_1, ..., X_p)] * P[g(Y_1, ..., Y_q)].` -/
 lemma pi_indepFun_pi_of_bcf (mX : ∀ s, AEMeasurable (X s) P)
     (mY : ∀ t, AEMeasurable (Y t) P)
     (h : ∀ (f : (Π s, E s) →ᵇ ℝ) (g : (Π t, F t) →ᵇ ℝ),
@@ -122,18 +121,19 @@ lemma pi_indepFun_pi_of_bcf (mX : ∀ s, AEMeasurable (X s) P)
     IndepFun (fun ω s ↦ X s ω) (fun ω t ↦ Y t ω) P := by
   have := Fintype.ofFinite S; have := Fintype.ofFinite T
   refine pi_indepFun_pi_of_prod_bcf mX mY fun f g ↦ ?_
-  convert h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩)
-    (∏ t, (g t).compContinuous ⟨Function.eval t, by fun_prop⟩) <;> simp
+  convert!
+    h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩)
+      (∏ t, (g t).compContinuous ⟨Function.eval t, by fun_prop⟩) <;> simp
 
 lemma indepFun_pi_of_prod_bcf (mZ : AEMeasurable Z P)
     (mY : ∀ t, AEMeasurable (Y t) P)
     (h : ∀ (f : G →ᵇ ℝ) (g : (t : T) → F t →ᵇ ℝ),
       P[f ∘ Z * (∏ t, g t ∘ (Y t))] = P[f ∘ Z] * P[∏ t, g t ∘ (Y t)]) :
     IndepFun Z (fun ω t ↦ Y t ω) P := by
-  rw [indepFun_iff_map_prod_eq_prod_map_map mZ (aemeasurable_pi_lambda _ mY)]
+  rw [indepFun_iff_map_prod_eq_prod_map_map mZ (.of_eval mY)]
   refine eq_prod_of_integral_mul_prod_boundedContinuousFunction fun f g ↦ ?_
   rw [integral_map, integral_map, integral_map]
-  · convert h f g <;> simp
+  · convert! h f g <;> simp
   any_goals fun_prop
   all_goals exact Measurable.aestronglyMeasurable (by fun_prop)
 
@@ -145,17 +145,17 @@ lemma indepFun_pi_of_bcf (mZ : AEMeasurable Z P)
     IndepFun Z (fun ω t ↦ Y t ω) P := by
   have := Fintype.ofFinite T
   refine indepFun_pi_of_prod_bcf mZ mY fun f g ↦ ?_
-  convert h f (∏ t, (g t).compContinuous ⟨Function.eval t, by fun_prop⟩) <;> simp
+  convert! h f (∏ t, (g t).compContinuous ⟨Function.eval t, by fun_prop⟩) <;> simp
 
 lemma pi_indepFun_of_prod_bcf (mX : ∀ s, AEMeasurable (X s) P)
     (mU : AEMeasurable U P)
     (h : ∀ (f : (s : S) → E s →ᵇ ℝ) (g : H →ᵇ ℝ),
       P[(∏ s, f s ∘ (X s)) * g ∘ U] = P[∏ s, f s ∘ (X s)] * P[g ∘ U]) :
     IndepFun (fun ω s ↦ X s ω) U P := by
-  rw [indepFun_iff_map_prod_eq_prod_map_map (aemeasurable_pi_lambda _ mX) mU]
+  rw [indepFun_iff_map_prod_eq_prod_map_map (.of_eval mX) mU]
   refine eq_prod_of_integral_prod_mul_boundedContinuousFunction fun f g ↦ ?_
   rw [integral_map, integral_map, integral_map]
-  · convert h f g <;> simp
+  · convert! h f g <;> simp
   any_goals fun_prop
   all_goals exact Measurable.aestronglyMeasurable (by fun_prop)
 
@@ -167,11 +167,11 @@ lemma pi_indepFun_of_bcf (mX : ∀ s, AEMeasurable (X s) P)
     IndepFun (fun ω s ↦ X s ω) U P := by
   have := Fintype.ofFinite S
   refine pi_indepFun_of_prod_bcf mX mU fun f g ↦ ?_
-  convert h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩) g <;> simp
+  convert! h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩) g <;> simp
 
-/-- Two random variables $X$ and $Y$ are independent if
-for all real bounded continuous functions $f$ and $g$,
-$$P[f(X) g(Y)] = P[f(X)] * P[g(Y)].$$ -/
+/-- Two random variables `X` and `Y` are independent if
+for all real bounded continuous functions `f` and `g`,
+$$`P[f(X) g(Y)] = P[f(X)] * P[g(Y)].` -/
 lemma indepFun_of_bcf (mZ : AEMeasurable Z P) (mU : AEMeasurable U P)
     (h : ∀ (f : G →ᵇ ℝ) (g : H →ᵇ ℝ), P[f ∘ Z * g ∘ U] = P[f ∘ Z] * P[g ∘ U]) :
     IndepFun Z U P := by
@@ -227,20 +227,20 @@ lemma indicator_indepFun_pi_of_prod_bcf
   · exact hg.indicator₀ mA
 
 omit [Fintype S] in variable [Finite S] in
-/-- The indicator of a set $A$ and a family of random variables $(X_1, ..., X_p)$ are independent
-if for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X_1, ..., X_p)] = P(A) P[f(X_1, ..., X_p)].$$ -/
+/-- The indicator of a set `A` and a family of random variables $`(X_1, ..., X_p)` are independent
+if for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X_1, ..., X_p)] = P(A) P[f(X_1, ..., X_p)].` -/
 lemma indicator_indepFun_pi_of_bcf
     {A : Set Ω} (mA : NullMeasurableSet A P) (mX : ∀ s, AEMeasurable (X s) P)
     (h : ∀ f : (Π s, E s) →ᵇ ℝ, ∫ ω in A, f (X · ω) ∂P = P.real A * ∫ ω, f (X · ω) ∂P) :
     (A.indicator (1 : Ω → ℝ)) ⟂ᵢ[P] (fun ω s ↦ X s ω) := by
   have := Fintype.ofFinite S
   refine indicator_indepFun_pi_of_prod_bcf mA mX fun f ↦ ?_
-  convert h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩) <;> simp
+  convert! h (∏ s, (f s).compContinuous ⟨Function.eval s, by fun_prop⟩) <;> simp
 
-/-- The indicator of a set $A$ and a random variable $X$ are independent
-if for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X)] = P(A) P[f(X)].$$ -/
+/-- The indicator of a set `A` and a random variable `X` are independent
+if for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X)] = P(A) P[f(X)].` -/
 lemma indicator_indepFun_of_bcf
     {A : Set Ω} (mA : NullMeasurableSet A P) (mZ : AEMeasurable Z P)
     (h : ∀ f : G →ᵇ ℝ, ∫ ω in A, f (Z ω) ∂P = P.real A * ∫ ω, f (Z ω) ∂P) :
@@ -248,7 +248,7 @@ lemma indicator_indepFun_of_bcf
   suffices (A.indicator (1 : Ω → ℝ)) ⟂ᵢ[P] (fun ω (_ : Unit) ↦ Z ω) from
     this.comp (measurable_id) (measurable_pi_apply ())
   refine indicator_indepFun_pi_of_prod_bcf mA (fun _ ↦ mZ) fun f ↦ ?_
-  convert h (f ()) <;> simp
+  convert! h (f ()) <;> simp
 
 end Indicator
 
@@ -289,9 +289,9 @@ lemma indep_comap_pi_of_prod_bcf (hm : m ≤ mΩ) (mX : ∀ s, AEMeasurable (X s
     (indepSets_comap_pi_of_prod_bcf (fun A hA ↦ (hm A hA).nullMeasurableSet) mX h)
 
 omit [Fintype S] in variable [Finite S] in
-/-- A sigma-algebra $\mathcal{A}$ and a family of random variables $(X_1, ..., X_p)$ are independent
-if for all set $A \in \mathcal{A}$ and for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X_1, ..., X_p)] = P(A) P[f(X_1, ..., X_p)].$$ -/
+/-- A sigma-algebra $`\mathcal{A}` and a family of random variables $`(X_1, ..., X_p)` are
+independent if for all set $`A \in \mathcal{A}` and for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X_1, ..., X_p)] = P(A) P[f(X_1, ..., X_p)].` -/
 lemma indep_comap_pi_of_bcf (hm : m ≤ mΩ) (mX : ∀ s, AEMeasurable (X s) P)
     (h : ∀ A, MeasurableSet[m] A → ∀ f : (Π s, E s) →ᵇ ℝ,
       ∫ ω in A, f (X · ω) ∂P = P.real A * ∫ ω, f (X · ω) ∂P) :
@@ -299,9 +299,9 @@ lemma indep_comap_pi_of_bcf (hm : m ≤ mΩ) (mX : ∀ s, AEMeasurable (X s) P)
   (Indep_iff_IndepSets _ _ P).2
     (indepSets_comap_pi_of_bcf (fun A hA ↦ (hm A hA).nullMeasurableSet) mX h)
 
-/-- A sigma-algebra $\mathcal{A}$ and a random variable $X$ are independent
-if for all set $A \in \mathcal{A}$ and for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X)] = P(A) P[f(X)].$$ -/
+/-- A sigma-algebra $`\mathcal{A}` and a random variable `X` are independent
+if for all set $`A \in \mathcal{A}` and for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X)] = P(A) P[f(X)].` -/
 lemma indep_comap_of_bcf (hm : m ≤ mΩ) (mZ : AEMeasurable Z P)
     (h : ∀ A, MeasurableSet[m] A → ∀ f : G →ᵇ ℝ,
       ∫ ω in A, f (Z ω) ∂P = P.real A * ∫ ω, f (Z ω) ∂P) :
@@ -327,11 +327,11 @@ lemma process_indepFun_process_of_prod_bcf
   IndepFun.process_indepFun_process₀ mX mY
     fun I J ↦ pi_indepFun_pi_of_prod_bcf (by fun_prop) (by fun_prop) (h I J)
 
-/-- Two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S, t_1, ..., t_q \in T$ and
-for all real bounded continuous functions $f$ and $g$,
-$$P[f(X_{s_1}, ..., X_{s_p}) g(Y_{t_1}, ..., Y_{t_q})] =
-P[f(X_{s_1}, ..., X_{s_p})] * P[g(Y_{t_1}, ..., Y_{t_q})].$$ -/
+/-- Two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S, t_1, ..., t_q \in T` and
+for all real bounded continuous functions `f` and `g`,
+$$`P[f(X_{s_1}, ..., X_{s_p}) g(Y_{t_1}, ..., Y_{t_q})] =
+P[f(X_{s_1}, ..., X_{s_p})] * P[g(Y_{t_1}, ..., Y_{t_q})].` -/
 lemma process_indepFun_process_of_bcf
     (mX : ∀ s, AEMeasurable (X s) P) (mY : ∀ t, AEMeasurable (Y t) P)
     (h : ∀ (I : Finset S) (J : Finset T) (f : (Π s : I, E s) →ᵇ ℝ) (g : (Π t : J, F t) →ᵇ ℝ),
@@ -383,10 +383,10 @@ lemma indicator_indepFun_process_of_prod_bcf
   IndepFun.indepFun_process₀ ((aemeasurable_indicator_const_iff 1).2 mA) mX
     fun I ↦ indicator_indepFun_pi_of_prod_bcf mA (by fun_prop) (h I)
 
-/-- The indicator of a set $A$ and a stochastic process $(X_s)_{s \in S}$ are independent if
-for all $s_1, ..., s_p \in S$ and for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X_{s_1}, ..., X_{s_p})] =
-P(A) P[f(X_{s_1}, ..., X_{s_p})].$$ -/
+/-- The indicator of a set `A` and a stochastic process $`(X_s)_{s \in S}` are independent if
+for all $`s_1, ..., s_p \in S` and for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X_{s_1}, ..., X_{s_p})] =
+P(A) P[f(X_{s_1}, ..., X_{s_p})].` -/
 lemma indicator_indepFun_process_of_bcf
     {A : Set Ω} (mA : NullMeasurableSet A P) (mX : ∀ s, AEMeasurable (X s) P)
     (h : ∀ (I : Finset S) (f : (Π s : I, E s) →ᵇ ℝ),
@@ -427,11 +427,11 @@ lemma indep_comap_process_of_prod_bcf
   (Indep_iff_IndepSets _ _ P).2
     (indepSets_comap_process_of_prod_bcf (fun A hA ↦ (hm A hA).nullMeasurableSet) mX h)
 
-/-- A sigma-algebra $\mathcal{A}$ and a stochastic process $(X_s)_{s \in S}$ are independent if
-for all $A \in \mathcal{A}$, for all $s_1, ..., s_p \in S$ and
-for all real bounded continuous function $f$,
-$$P[\mathbb{I}_A f(X_{s_1}, ..., X_{s_p})] =
-P(A) P[f(X_{s_1}, ..., X_{s_p})].$$ -/
+/-- A sigma-algebra $`\mathcal{A}` and a stochastic process $`(X_s)_{s \in S}` are independent if
+for all $`A \in \mathcal{A}`, for all $`s_1, ..., s_p \in S` and
+for all real bounded continuous function `f`,
+$$`P[\mathbb{I}_A f(X_{s_1}, ..., X_{s_p})] =
+P(A) P[f(X_{s_1}, ..., X_{s_p})].` -/
 lemma indep_comap_process_of_bcf
     (hm : m ≤ mΩ) (mX : ∀ s, AEMeasurable (X s) P)
     (h : ∀ A, MeasurableSet[m] A → ∀ (I : Finset S) (f : (Π s : I, E s) →ᵇ ℝ),

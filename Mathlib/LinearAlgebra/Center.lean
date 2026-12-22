@@ -6,13 +6,13 @@ Authors: Antoine Chambert-Loir
 
 module
 
-public import Mathlib.LinearAlgebra.Transvection
+public import Mathlib.LinearAlgebra.Transvection.Basic
 
 /-!
 # Center of the algebra of linear endomorphisms
 
 If `V` is an `R`-module, we say that an endomorphism `f : Module.End R V`
-is a *homothety* with central ratio if there exists `a ∈ Set.center R`
+is a _homothety_ with central ratio if there exists `a ∈ Set.center R`
 such that `f x = a • x` for all `x`.
 By `Module.End.mem_subsemiringCenter_iff`, these linear maps constitute
 the center of `Module.End R V`.
@@ -21,19 +21,16 @@ the center of `Module.End R V`.
 In what follows, `V` is assumed to be a free `R`-module.
 
 * `LinearMap.commute_transvections_iff_of_basis`:
-  if an endomorphism `f : V →ₗ[R] V` commutes with every elementary transvections
-  (in a given basis), then it is an homothety with central ratio.
+  if an endomorphism `f : V →ₗ[R] V` commutes with every elementary transvection
+  (in a given basis), then it is a homothety with central ratio.
   (Assumes that the basis is provided and has a non trivial set of indices.)
-
 * `LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`:
   over a commutative ring `R` which is a domain, an endomorphism `f : V →ₗ[R] V`
-  of a free domain such that `v` and `f v` are not linearly independent,
+  of a free module such that `v` and `f v` are not linearly independent,
   for all `v : V`, is a homothety.
-
 * `LinearMap.exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent`:
   a variant that does not assume that `R` is commutative.
   Then the homothety has central ratio.
-
 * `LinearMap.exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis`:
   a variant that does not assume that `R` has the strong rank condition,
   but requires a basis.
@@ -41,12 +38,11 @@ In what follows, `V` is assumed to be a free `R`-module.
 Note. In the noncommutative case, the last two results do not hold
 when the rank is equal to 1. Indeed, right multiplications
 with noncentral ratio of the `R`-module `R` satisfy the property
-that `f v` and `v` are linearly independent, for all `v : V`,
+that `f v` and `v` are linearly dependent, for all `v : V`,
 but they are not left multiplication by some element.
-
 -/
 
-@[expose] public section
+public section
 
 open Module LinearMap LinearEquiv Set Finsupp
 
@@ -54,7 +50,12 @@ namespace LinearMap
 
 variable {R V : Type*}
 
-set_option backward.isDefEq.respectTransparency false in
+theorem mem_center_of_apply_eq_smul [Semiring R] [AddCommMonoid V]
+    [Module R V] {f : V →ₗ[R] V} {a : R}
+    (hf : ∀ x, f x = a • x) :
+    f ∈ center (End R V) := by
+  simp [mem_center_iff, isMulCentral_iff, commute_iff_eq, mul_assoc, LinearMap.ext_iff, hf]
+
 /-- A linear endomorphism of a free module of rank at least 2
 that commutes with transvections consists of homotheties with central ratio. -/
 theorem commute_transvections_iff_of_basis
@@ -77,7 +78,7 @@ theorem commute_transvections_iff_of_basis
   have h_allEq (i j : ι) : b.coord i (f (b i)) = b.coord j (f (b j)) := by
     by_cases hij : j = i
     · simp [hij]
-    simpa using congr_arg (b.coord i) (hcomm j i hij 1)
+    simpa using congr(b.coord i $(hcomm j i hij 1))
   replace hcomm (i : ι) (r : R) : r • f (b i) = b.coord i (f (b i)) • r • b i := by
     obtain ⟨j, hji⟩ := exists_ne i
     simpa [h_allEq j i] using hcomm j i hji r
@@ -85,25 +86,25 @@ theorem commute_transvections_iff_of_basis
   refine ⟨b.coord i (f (b i)), fun r ↦ by simpa using congr(b.coord i $(hcomm i r)), ?_⟩
   ext x
   rw [← b.linearCombination_repr x, linearCombination_apply, map_finsuppSum]
-  simp only [smul_apply, End.one_apply, smul_sum]
+  simp only [LinearMap.smul_apply, one_apply_eq_self, smul_sum]
   apply sum_congr
   intro j _
   simp [Subring.smul_def, h_allEq i j, hcomm j]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- Over a domain, an endomorphism `f` of a free module `V`
-of rank ≠ 1 such that `f v` and `v` are colinear, for all `v : V`,
+/--
+Over a domain, an endomorphism `f` of a free module `V`
+of rank ≠ 1 such that `f v` and `v` are collinear, for all `v : V`,
 consists of homotheties with central ratio.
 
 In the commutative case, use `LinearMap.exists_eq_smul_id`.
 
 This is a variant of `LinearMap.exists_mem_center_apply_smul`
-which switches the use `StrongRankInduction` and `finrank`
+which switches the use of `StrongRankInduction` and `finrank`
 for the cardinality of a given basis.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : K`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     [Ring R] [IsDomain R] [AddCommGroup V] [Module R V]
     {f : V →ₗ[R] V}
@@ -123,13 +124,13 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     · simp [hj]
     · have : t = 0 ∨ b.repr (f (b i)) j = 0 := by
         rw [b.ext_elem_iff] at h
-        simpa [single_eq_of_ne' hj] using h j
+        simpa [single_eq_of_ne hj] using h j
       apply Or.resolve_left this
       contrapose h'
       refine ⟨?_, h'⟩
       simp only [h', zero_smul, add_zero] at h
       contrapose hj
-      apply b.linearIndependent.eq_of_smul_apply_eq_smul_apply s 0 i j hj
+      refine (b.linearIndependent.eq_of_smul_apply_eq_smul_apply s 0 i j hj ?_).symm
       simpa using h
   have h' (i j) (hij : i ≠ j) (r : R) : b.coord i (f (b i)) * r = r * b.coord j (f (b j)) := by
     -- we use that `f (b i + r • b j)` is a multiple of `b i + r • b j`
@@ -138,8 +139,8 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     simp only [Nat.succ_eq_add_one, Nat.reduceAdd,
       LinearIndependent.pair_iff, not_forall, not_and] at h
     obtain ⟨s, t, h, hst⟩ := h
-    simp only [b.ext_elem_iff, map_add, _root_.map_smul, coe_add, Finsupp.coe_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    simp only [b.ext_elem_iff, map_add, _root_.map_smul, add_apply, smul_apply, smul_eq_mul,
+      map_zero, zero_apply] at h
     have hx : x = b i + r • b j := by
       simp only [Basis.repr_symm_apply, linearCombination_apply, x]
       rw [← add_right_cancel_iff, sum_update_add] <;>
@@ -175,21 +176,21 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     rw [commute_iff_eq, h' i j (Ne.symm hij), feq i j, feq i i]
     simp
   refine ⟨⟨b.coord i (f (b i)), ?_⟩, ?_⟩
-  · simpa  [Subring.mem_center_iff, commute_iff_eq, eq_comm] using ha
+  · simpa [Subring.mem_center_iff, commute_iff_eq, eq_comm] using ha
   apply b.ext
-  simpa only [smul_apply, End.one_apply, Subring.smul_def] using feq i
+  simpa [Subring.smul_def] using feq i
 
-set_option backward.isDefEq.respectTransparency false in
-/-- Over a domain `R`, an endomorphism `f` of a free module `V`
-of rank ≠ 1 such that `f v` and `v` are colinear, for all `v : V`,
+/--
+Over a domain `R`, an endomorphism `f` of a free module `V`
+of rank ≠ 1 such that `f v` and `v` are collinear, for all `v : V`,
 consists of homotheties with central ratio.
 
-When `R`does not satisfy `StrongRankCondition`, use
+When `R` does not satisfy `StrongRankCondition`, use
 `LinearMap.exists_mem_center_apply_eq_smul_of_basis`.
 
 When `finrank R V = 1`, up to a linear equivalence `V ≃ₗ[R] R`,
-then any `f` is *right*-multiplication by some `a : K`,
-but not necessarily *left*-multiplication by an element of the center of `R`. -/
+then any `f` is _right_-multiplication by some `a : R`,
+but not necessarily _left_-multiplication by an element of the center of `R`. -/
 theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent
     [Ring R] [IsDomain R] [StrongRankCondition R]
     [AddCommGroup V] [Module R V] [Free R V]
@@ -210,7 +211,7 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent
   exact exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis b h
 
 /-- Over a commutative domain, an endomorphism `f` of a free module `V`
-such that `f v` and `v` are colinear, for all `v : V`,
+such that `f v` and `v` are collinear, for all `v : V`,
 consists of homotheties. -/
 theorem exists_eq_smul_id_of_forall_notLinearIndependent
     [CommRing R] [IsDomain R] [AddCommGroup V] [Module R V] [Free R V] {f : V →ₗ[R] V}

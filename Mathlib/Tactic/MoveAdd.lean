@@ -6,13 +6,12 @@ Authors: Arthur Paulino, Damiano Testa
 module
 
 public meta import Mathlib.Lean.Meta
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Order.Defs.LinearOrder
 public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Order.Defs.LinearOrder
 
 /-!
-
 # `move_add` a tactic for moving summands in expressions
 
 The tactic `move_add` rearranges summands in expressions.
@@ -31,7 +30,7 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   * `move_add [← a]` changes the goal to `a + b + c` (effectively, `a` moved to the left).
   * `move_add [a]` changes the goal to `b + c + a` (effectively, `a` moved to the right);
 
-  The tactic reorders *all* sub-expressions of the target at the same time.
+  The tactic reorders _all_ sub-expressions of the target at the same time.
   For instance, if `⊢ 0 < if b + a < b + a + c then a + b else b + a` is the goal, then
   * `move_add [a]` changes the goal to `0 < if b + a < b + c + a then b + a else b + a`
     (`a` moved to the right in three sums);
@@ -42,20 +41,20 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
 
   If the list contains more than one term, the tactic effectively tries to move each term preceded
   by `←` to the left, each term not preceded by `←` to the right
-  *maintaining the relative order in the call*.
+  _maintaining the relative order in the call_.
   Thus, applying `move_add [a, b, c, ← d, ← e]` returns summands of the form
   `d + e + [...] + a + b + c`, i.e. `d` and `e` have the same relative position in the input list
   and in the final rearrangement (and similarly for `a, b, c`).
   In particular, `move_add [a, b]` likely has the same effect as
   `move_add [a]; move_add [b]`: first, we move `a` to the right, then we move `b` also to the
-  right, *after* `a`.
+  right, _after_ `a`.
   However, if the terms matched by `a` and `b` do not overlap, then `move_add [← a, ← b]`
   has the same effect as `move_add [b]; move_add [a]`:
-  first, we move `b` to the left, then we move `a` also to the left, *before* `a`.
+  first, we move `b` to the left, then we move `a` also to the left, _before_ `b`.
   The behaviour in the situation where `a` and `b` overlap is unspecified: `move_add`
   will descend into subexpressions, but the order in which they are visited depends
   on which rearrangements have already happened.
-  Also note, though, that `move_add [a, b]` may differ `move_add [a]; move_add [b]`,
+  Also note, though, that `move_add [a, b]` may differ from `move_add [a]; move_add [b]`,
   for instance when `a` and `b` are `DefEq`.
 
 * Unification of inputs and repetitions: `move_add [_, ← _, a * _]`
@@ -88,7 +87,7 @@ needs to have inbuilt the lemmas asserting the analogues of
 `add_comm, add_assoc, add_left_comm` for the new operation.
 Currently, `move_oper` supports `HAdd.hAdd`, `HMul.hMul`, `And`, `Or`, `Max.max`, `Min.min`.
 
-These lemmas should be added to `Mathlib.MoveAdd.move_oper_simpCtx`.
+These lemmas should be added to `Mathlib.MoveAdd.moveOperSimpCtx`.
 
 See `MathlibTest/MoveAdd.lean` for sample usage of `move_oper`.
 
@@ -119,10 +118,6 @@ def Lean.Expr.getExprInputs : Expr → Array Expr
   | proj _ _ e        => #[e]
   | _ => #[]
 
-/-- `size e` returns the number of subexpressions of `e`. -/
-@[deprecated Lean.Expr.sizeWithoutSharing (since := "2025-09-04")]
-partial def Lean.Expr.size (e : Expr) : ℕ := (e.getExprInputs.map size).foldl (· + ·) 1
-
 namespace Mathlib.MoveAdd
 
 section ExprProcessing
@@ -138,6 +133,7 @@ This section produces the permutations of the variables for `move_add`.
 The user controls the final order by passing a list of terms to the tactic.
 Each term can be preceded by `←` or not.
 In the final ordering,
+
 * terms preceded by `←` appear first,
 * terms not preceded by `←` appear last,
 * all remaining terms remain in their current relative order.
@@ -163,6 +159,7 @@ from `L` by only keeping the first component (i.e. `L.map Prod.fst`) has no dupl
 The properties that we mention here assume that this is the case.
 
 Thus, `weight L` is a function `α → ℤ` with the following properties:
+
 * if `(a, true)  ∈ L`, then `weight L a` is strictly negative;
 * if `(a, false) ∈ L`, then `weight L a` is strictly positive;
 * if neither `(a, true)` nor `(a, false)` is in `L`, then `weight L a = 0`.
@@ -183,14 +180,16 @@ def weight (L : List (α × Bool)) (a : α) : ℤ :=
 following the requirements imposed by `instructions : List (α × Bool)`.
 
 These are the requirements:
+
 * elements of `toReorder` that appear with `true` in `instructions` appear at the
-  *beginning* of the reordered list, in the order in which they appear in `instructions`;
+  _beginning_ of the reordered list, in the order in which they appear in `instructions`;
 * similarly, elements of `toReorder` that appear with `false` in `instructions` appear at the
-  *end* of the reordered list, in the order in which they appear in `instructions`;
+  _end_ of the reordered list, in the order in which they appear in `instructions`;
 * finally, elements of `toReorder` that do not appear in `instructions` appear "in the middle"
   with the order that they had in `toReorder`.
 
 For example,
+
 * `reorderUsing [0, 1, 2] [(0, false)] = [1, 2, 0]`,
 * `reorderUsing [0, 1, 2] [(1, true)] = [1, 0, 2]`,
 * `reorderUsing [0, 1, 2] [(1, true), (0, false)] = [1, 2, 0]`.
@@ -209,7 +208,8 @@ def reorderUsing (toReorder : List α) (instructions : List (α × Bool)) : List
 
 end reorder
 
-/-- `prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
+/--
+`prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
 term representing a repeated application of a binary operation and that the summands are the
 last two arguments passed to the operation.
 It returns the expression consisting of the operation with all its arguments already applied,
@@ -230,6 +230,7 @@ Such an expression is the result of `prepareOp`.
 
 If `exs` is the list `[e₁, e₂, ..., eₙ]` of `Expr`essions, then `sumList prepOp left_assoc? exs`
 returns
+
 * `prepOp (prepOp( ... prepOp (prepOp e₁ e₂) e₃) ... eₙ)`, if `left_assoc?` is `false`, and
 * `prepOp e₁ (prepOp e₂ (... prepOp (prepOp eₙ₋₁  eₙ))`, if `left_assoc?` is `true`.
 -/
@@ -253,14 +254,16 @@ variable (R : Expr) in
 /-- If `sum` is an expression consisting of repeated applications of `op`, then `getAddends`
 returns the Array of those recursively determined arguments whose type is DefEq to `R`. -/
 partial def getAddends (sum : Expr) : MetaM (Array Expr) := do
+  let sum := sum.consumeMData
   if sum.isAppOf op then
     let inR ← sum.getAppArgs.filterM fun r => do isDefEq R (← inferType r <|> pure R)
     let new ← inR.mapM (getAddends ·)
     return new.foldl Array.append  #[]
   else return #[sum]
 
-/-- Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
-looking for instance of the operation `op`.
+/--
+Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
+looking for instances of the operation `op`.
 
 Possibly returns duplicates!
 -/
@@ -282,7 +285,7 @@ it rearranges the operands of such subexpressions following the order implied by
 (as in `reorderUsing`),
 it returns the list of pairs of expressions `(old_sum, new_sum)`, for which `old_sum ≠ new_sum`
 sorted by decreasing value of `Lean.Expr.size`.
-In particular, a subexpression of an `old_sum` can only appear *after* its over-expression.
+In particular, a subexpression of an `old_sum` can only appear _after_ its over-expression.
 -/
 def rankSums (tgt : Expr) (instructions : List (Expr × Bool)) : MetaM (List (Expr × Expr)) := do
   let sums ← getOps op (← instantiateMVars tgt)
@@ -307,18 +310,18 @@ def permuteExpr (tgt : Expr) (instructions : List (Expr × Bool)) : MetaM Expr :
     permTgt := permTgt.replace (if · == old then new else none)
   return permTgt
 
-/-- `pairUp L R` takes to lists `L R : List Expr` as inputs.
+/-- `pairUp L R` takes two lists `L R : List Expr` as inputs.
 It scans the elements of `L`, looking for a corresponding `DefEq` `Expr`ession in `R`.
 If it finds one such element `d`, then it sets the element `d : R` aside, removing it from `R`, and
 it continues with the matching on the remainder of `L` and on `R.erase d`.
 
-At the end, it returns the sublist of `R` of the elements that were matched to some element of `R`,
+At the end, it returns the sublist of `R` of the elements that were matched to some element of `L`,
 in the order in which they appeared in `L`,
 as well as the sublist of `L` of elements that were not matched, also in the order in which they
 appeared in `L`.
 
 Example:
-```lean
+```code lean
 #eval do
   let L := [mkNatLit 0, (← mkFreshExprMVar (some (mkConst ``Nat))), mkNatLit 0] -- i.e. [0, _, 0]
   let R := [mkNatLit 0, mkNatLit 0,                                 mkNatLit 1] -- i.e. [0, 1]
@@ -339,7 +342,7 @@ def pairUp : List (Expr × Bool × Syntax) → List Expr →
                   return ((d, m.2.1)::found, unfound)
   | _, _ => return ([], [])
 
-/-- `move_oper_simpCtx` is the `Simp.Context` for the reordering internal to `move_oper`.
+/-- `moveOperSimpCtx` is the `Simp.Context` for the reordering internal to `move_oper`.
 To support a new binary operation, extend the list in this definition, so that it contains
 enough lemmas to allow `simp` to close a generic permutation goal for the new binary operation.
 -/
@@ -355,7 +358,8 @@ def moveOperSimpCtx : MetaM Simp.Context := do
   let simpThms ← simpNames.foldlM (·.addConst ·) ({} : SimpTheorems)
   Simp.mkContext {} (simpTheorems := #[simpThms])
 
-/-- `reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
+/--
+`reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
 operation and a list of "instructions" `instr` that it passes to `permuteExpr`.
 
 * It creates a version `permuted_mv` of `mv` with subexpressions representing `op`-sums reordered
@@ -383,8 +387,10 @@ def reorderAndSimp (mv : MVarId) (instr : List (Expr × Bool)) :
 * an array of `Expr × Bool × Syntax`, as in the output of `parseArrows`,
 * the `Name` `op` of a binary operation,
 * an `Expr`ession `tgt`.
+
 It unifies each `Expr`ession appearing as a first factor of the array with the atoms
 for the operation `op` in the expression `tgt`, returning
+
 * the lists of pairs of a matched subexpression with the corresponding `Bool`ean;
 * a pair of a list of error messages and the corresponding list of Syntax terms where the error
   should be thrown;
@@ -410,6 +416,7 @@ open Elab Parser Tactic
 /-- `parseArrows` parses an input of the form `[a, ← b, _ * (1 : ℤ)]`, consisting of a list of
 terms, each optionally preceded by the arrow `←`.
 It returns an array of triples consisting of
+
 * the `Expr`ession corresponding to the parsed term,
 * the `Bool`ean `true` if the arrow is present in front of the term,
 * the underlying `Syntax` of the given term.
@@ -426,20 +433,23 @@ def parseArrows : TSyntax `Lean.Parser.Tactic.rwRuleSeq → TermElabM (Array (Ex
 
 initialize registerTraceClass `Tactic.move_oper
 
-/-- The tactic `move_add` rearranges summands of expressions.
-Calling `move_add [a, ← b, ...]` matches `a, b,...` with summands in the main goal.
-It then moves `a` to the far right and `b` to the far left of each addition in which they appear.
-The side to which the summands are moved is determined by the presence or absence of the arrow `←`.
+/--
+`move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
+Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
+(potentially with underscores).
 
-The inputs `a, b,...` can be any terms, also with underscores.
-The tactic uses the first "new" summand that unifies with each one of the given inputs.
+If `a` contains underscores, they are filled in by unification with the first matching occurrence.
+Subterms with different values for the underscores are not matched, unless you repeat `a`.
 
-There is a multiplicative variant, called `move_mul`.
+Currently, `move_oper` supports the operators `HAdd.hAdd` (`· + ·`), `HMul.hMul` (`· * ·`),
+`And` (`· ∧ ·`), `Or` (`· ∨ ·`), `Max.max` and `Min.min`. To support more operations, add them to
+`Mathlib.MoveAdd.moveOperSimpCtx`.
 
-There is also a general tactic for a "binary associative commutative operation": `move_oper`.
-In this case the syntax requires providing first a term whose head symbol is the operation.
-E.g. `move_oper HAdd.hAdd [...]` is the same as `move_add`, while `move_oper Max.max [...]`
-rearranges `max`s.
+* `move_add [...]` uses addition as the operation: it abbreviates `move_oper HAdd.add [...]`.
+* `move_mul [...]` uses multiplication as the operation: it abbreviates `move_oper HMul.mul [...]`.
+* `move_oper op [← a]` moves the atoms matching `a` to the far left hand side instead of the right.
+* `move_oper op [a, b, ← c, ← d, ...]` moves multiple atoms simultaneously, in the order indicated
+  by the arguments: `c` will appear to the left of `d` and `a` will appear to the left of `b`.
 -/
 elab (name := moveOperTac) "move_oper" id:ident rws:rwRuleSeq : tactic => withMainContext do
   -- parse the operation

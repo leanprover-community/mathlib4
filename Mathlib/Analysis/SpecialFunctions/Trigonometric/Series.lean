@@ -29,9 +29,9 @@ open scoped Nat
 
 /-! ### `cos` and `sin` for `ℝ` and `ℂ` -/
 
-
 section SinCos
 
+set_option backward.defeqAttrib.useBackward true in
 theorem Complex.hasSum_cos' (z : ℂ) :
     HasSum (fun n : ℕ => (z * Complex.I) ^ (2 * n) / ↑(2 * n)!) (Complex.cos z) := by
   rw [Complex.cos, Complex.exp_eq_exp_ℂ]
@@ -48,6 +48,7 @@ theorem Complex.hasSum_cos' (z : ℂ) :
     neg_mul, mul_neg, neg_div, add_neg_cancel, zero_div, add_zero,
     mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℂ) ≠ 0)]
 
+set_option backward.defeqAttrib.useBackward true in
 theorem Complex.hasSum_sin' (z : ℂ) :
     HasSum (fun n : ℕ => (z * Complex.I) ^ (2 * n + 1) / ↑(2 * n + 1)! / Complex.I)
       (Complex.sin z) := by
@@ -110,6 +111,30 @@ theorem Real.cos_eq_tsum (r : ℝ) : Real.cos r = ∑' n : ℕ, (-1) ^ n * r ^ (
 theorem Real.sin_eq_tsum (r : ℝ) :
     Real.sin r = ∑' n : ℕ, (-1) ^ n * r ^ (2 * n + 1) / ↑(2 * n + 1)! :=
   (Real.hasSum_sin r).tsum_eq.symm
+
+theorem Real.abs_cos_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
+    |Real.cos r - ∑ m ∈ Finset.range n, (-1) ^ m * r ^ (2 * m) / (2 * m)!| ≤
+      |r| ^ (2 * n) / (2 * n)! := by
+  suffices Antitone fun m : ℕ ↦ |r| ^ (2 * m) / (2 * m)! by
+    have h : Summable fun m ↦ |r| ^ (2 * m) / (2 * m)! := by
+      simpa [abs_div] using (hasSum_cos r).summable.abs
+    simpa [Real.cos_eq_tsum, pow_mul, mul_div_assoc] using alternating_series_error_bound _ this h n
+  refine antitone_nat_of_succ_le fun m ↦ ?_
+  bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
+
+theorem Real.abs_sin_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
+    |Real.sin r - ∑ m ∈ Finset.range n, (-1) ^ m * r ^ (2 * m + 1) / (2 * m + 1)!| ≤
+      |r| ^ (2 * n + 1) / (2 * n + 1)! := by
+  wlog hr0 : 0 ≤ r generalizing r
+  · simpa [Odd.neg_pow (odd_two_mul_add_one _), neg_div, neg_add_eq_sub, abs_sub_comm] using
+      this (r := -r) (by simpa using hr) (by linarith)
+  suffices Antitone fun m : ℕ ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! by
+    have h : Summable fun m ↦ |r| ^ (2 * m + 1) / (2 * m + 1)! := by
+      simpa [abs_div] using (hasSum_sin r).summable.abs
+    simpa [Real.sin_eq_tsum, abs_of_nonneg hr0, mul_div_assoc] using
+      alternating_series_error_bound _ this h n
+  refine antitone_nat_of_succ_le fun m ↦ ?_
+  bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
 
 end SinCos
 

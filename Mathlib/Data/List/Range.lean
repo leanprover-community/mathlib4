@@ -54,16 +54,12 @@ theorem isChain_cons_range_succ (r : ℕ → ℕ → Prop) (n a : ℕ) :
     ← isChain_range_succ, range_succ_eq_map]
   exact fun _ => Iff.rfl
 
-@[deprecated (since := "2025-09-21")]
-alias chain_range_succ := isChain_cons_range_succ
-@[deprecated (since := "2025-09-24")]
-alias chain'_range_succ := isChain_range_succ
-
 section Ranges
 
 /--
 From `l : List ℕ`, construct `l.ranges : List (List ℕ)` such that `l.ranges.map List.length = l`
 and `l.ranges.join = range l.sum`
+
 * Example: `[1,2,3].ranges = [[0],[1,2],[3,4,5]]` -/
 def ranges : List ℕ → List (List ℕ)
   | [] => nil

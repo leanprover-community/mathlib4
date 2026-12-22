@@ -6,7 +6,6 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Finset.Pi
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -63,9 +62,6 @@ theorem piFinset_empty [Nonempty α] : piFinset (fun _ => ∅ : ∀ i, Finset (�
 @[simp]
 lemma piFinset_nonempty : (piFinset s).Nonempty ↔ ∀ a, (s a).Nonempty := by simp [piFinset]
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-alias ⟨_, Aesop.piFinset_nonempty_of_forall_nonempty⟩ := piFinset_nonempty
-
 lemma _root_.Finset.Nonempty.piFinset_const {ι : Type*} [Fintype ι] [DecidableEq ι] {s : Finset β}
     (hs : s.Nonempty) : (piFinset fun _ : ι ↦ s).Nonempty := piFinset_nonempty.2 fun _ ↦ hs
 
@@ -85,7 +81,7 @@ theorem piFinset_disjoint_of_disjoint (t₁ t₂ : ∀ a, Finset (δ a)) {a : α
     (h : Disjoint (t₁ a) (t₂ a)) : Disjoint (piFinset t₁) (piFinset t₂) :=
   disjoint_iff_ne.2 fun f₁ hf₁ f₂ hf₂ eq₁₂ =>
     disjoint_iff_ne.1 h (f₁ a) (mem_piFinset.1 hf₁ a) (f₂ a) (mem_piFinset.1 hf₂ a)
-      (congr_fun eq₁₂ a)
+      congr($eq₁₂ a)
 
 lemma piFinset_image [∀ a, DecidableEq (δ a)] (f : ∀ a, γ a → δ a) (s : ∀ a, Finset (γ a)) :
     piFinset (fun a ↦ (s a).image (f a)) = (piFinset s).image fun b a ↦ f _ (b a) := by
@@ -103,7 +99,7 @@ lemma eval_image_piFinset (t : ∀ a, Finset (δ a)) (a : α) [DecidableEq (δ a
 lemma eval_image_piFinset_const {β} [DecidableEq β] (t : Finset β) (a : α) :
     ((piFinset fun _i : α ↦ t).image fun f ↦ f a) = t := by
   obtain rfl | ht := t.eq_empty_or_nonempty
-  · haveI : Nonempty α := ⟨a⟩
+  · have : Nonempty α := ⟨a⟩
     simp
   · exact eval_image_piFinset (fun _ ↦ t) a fun _ _ ↦ ht
 
@@ -111,7 +107,7 @@ variable [∀ a, DecidableEq (δ a)]
 
 lemma piFinset_inter (s t : ∀ a, Finset (δ a)) :
     piFinset (fun i ↦ s i ∩ t i) = piFinset s ∩ piFinset t := by
-  ext; grind
+  grind
 
 lemma filter_piFinset_of_notMem (t : ∀ a, Finset (δ a)) (a : α) (x : δ a) (hx : x ∉ t a) :
     {f ∈ piFinset t | f a = x} = ∅ := by
@@ -128,7 +124,7 @@ lemma piFinset_update_singleton_eq_filter_piFinset_eq (s : ∀ i, Finset (δ i))
 
 end Fintype
 
-/-! ### pi -/
+/-! ## pi -/
 
 /-- A dependent product of fintypes, indexed by a fintype, is a fintype. -/
 instance Pi.instFintype {α : Type*} {β : α → Type*} [DecidableEq α] [Fintype α]
@@ -142,7 +138,8 @@ theorem Fintype.piFinset_univ {α : Type*} {β : α → Type*} [DecidableEq α] 
       (Finset.univ : Finset (∀ a, β a)) :=
   rfl
 
-/-- There are finitely many embeddings between finite types.
+/--
+There are finitely many embeddings between finite types.
 
 This instance used to be computable (using `DecidableEq` arguments), but
 it makes things a lot harder to work with here.
@@ -154,7 +151,7 @@ noncomputable instance _root_.Function.Embedding.fintype {α β} [Fintype α] [F
 instance RelHom.instFintype {α β} [Fintype α] [Fintype β] [DecidableEq α] {r : α → α → Prop}
     {s : β → β → Prop} [DecidableRel r] [DecidableRel s] : Fintype (r →r s) :=
   Fintype.ofEquiv {f : α → β // ∀ {x y}, r x y → s (f x) (f y)} <| Equiv.mk
-    (fun f ↦ ⟨f.1, f.2⟩) (fun f ↦ ⟨f.1, f.2⟩) (fun _ ↦ rfl) (fun _ ↦ rfl)
+    (fun f ↦ ⟨f.val, f.property⟩) (fun f ↦ ⟨f.toFun, f.map_rel'⟩) (fun _ ↦ rfl) (fun _ ↦ rfl)
 
 noncomputable instance RelEmbedding.instFintype {α β} [Fintype α] [Fintype β]
     {r : α → α → Prop} {s : β → β → Prop} : Fintype (r ↪r s) :=
@@ -166,7 +163,7 @@ theorem Finset.univ_pi_univ {α : Type*} {β : α → Type*} [DecidableEq α] [F
     (Finset.univ.pi fun a : α => (Finset.univ : Finset (β a))) = Finset.univ := by
   ext; simp
 
-/-! ### Diagonal -/
+/-! ## Diagonal -/
 
 namespace Finset
 variable {ι : Type*} [DecidableEq (ι → α)] {s : Finset α} {f : ι → α}
@@ -181,7 +178,7 @@ end Finset
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-! ## Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).
@@ -189,7 +186,6 @@ Every constructor here should have a corresponding `Fintype` instance in the pre
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 
@@ -216,5 +212,27 @@ end SetFiniteConstructors
 theorem forall_finite_image_eval_iff {δ : Type*} [Finite δ] {κ : δ → Type*} {s : Set (∀ d, κ d)} :
     (∀ d, (eval d '' s).Finite) ↔ s.Finite :=
   ⟨fun h => (Finite.pi h).subset <| subset_pi_eval_image _ _, fun h _ => h.image _⟩
+
+@[simp]
+lemma iUnion_cons {n : ℕ} (f : Fin n → Set α) (s : Set α) :
+    iUnion (Fin.cons s f) = s ∪ ⋃ i, f i := by
+  ext
+  simp [Fin.exists_iff_succ]
+
+@[simp]
+lemma iUnion_snoc {n : ℕ} (f : Fin n → Set α) (s : Set α) :
+    iUnion (Fin.snoc f s) = (⋃ i, f i) ∪ s := by
+  ext
+  simp [Fin.exists_iff_castSucc, or_comm]
+
+lemma iUnion_fin_add_one_eq_iUnion_succ {n : ℕ} (f : Fin (n + 1) → Set α) :
+    ⋃ i, f i = f 0 ∪ Set.iUnion (f ∘ Fin.succ) := by
+  cases f using Fin.consCases
+  simp [Function.comp_def]
+
+lemma iUnion_fin_add_one_eq_iUnion_castSucc {n : ℕ} (f : Fin (n + 1) → Set α) :
+    ⋃ i, f i = Set.iUnion (f ∘ Fin.castSucc) ∪ f (.last n) := by
+  cases f using Fin.snocCases
+  simp [Function.comp_def]
 
 end Set

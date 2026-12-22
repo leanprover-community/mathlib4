@@ -5,9 +5,10 @@ Authors: Sébastien Gouëzel, David Renshaw
 -/
 module
 
-import all Lean.Meta.Tactic.Simp.Rewrite
 public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Util.DischargerAsTactic
+
+import all Lean.Meta.Tactic.Simp.Rewrite -- for `Simp.dischargeUsingAssumption?`
 
 /-!
 # Discharger for `field_simp` tactic
@@ -17,6 +18,7 @@ expressions. In order to do this, the denominators need to be certified as nonze
 contains the discharger which carries out these checks.
 
 Currently the discharger tries four strategies:
+
 1. `assumption`
 2. `positivity`
 3. `norm_num`
@@ -29,12 +31,10 @@ get (a cheap approximation of) `positivity` on fields without a partial order.
 The refactor of `positivity` to avoid a partial order assumption would be large but not
 fundamentally difficult.
 
-### Main declarations
+## Main declarations
 
 * `Mathlib.Tactic.FieldSimp.discharge`: the discharger, of type `Expr → SimpM (Option Expr)`
-
 * `field_simp_discharge`: tactic syntax for the discharger (most useful for testing/debugging)
-
 -/
 
 public meta section
@@ -47,8 +47,7 @@ open Qq
 /-- Constructs a trace message for the `discharge` function. -/
 private def dischargerTraceMessage {ε : Type*} (prop : Expr) :
     Except ε (Option Expr) → SimpM MessageData
-| .error _ | .ok none => return m!"{crossEmoji} discharge {prop}"
-| .ok (some _) => return m!"{checkEmoji} discharge {prop}"
+| _ => return m!"discharge {prop}"
 
 /-- Default discharge strategy for `field` and `field_simp`: try to solve the (in)equality `prop`,
 of the form `t = 0` or `t > 0`, by one of the following strategies:

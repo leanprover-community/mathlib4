@@ -15,6 +15,7 @@ Just as there are natural transformations between functors, there are transforma
 between lax functors. The equality in the naturality condition of a natural transformation gets
 replaced by a specified 2-morphism. Now, there are three possible types of transformations (between
 lax functors):
+
 * lax natural transformations;
 * oplax natural transformations;
 * strong natural transformations.
@@ -40,15 +41,16 @@ Using these, we define three (scoped) `CategoryStruct` instances on `B ⥤ᴸ C`
 transformations respectively.
 
 We also provide API for going between lax transformations and strong transformations:
+
 * `LaxTrans.StrongCore η`: a structure on a lax transformation between lax functors that
   promotes it to a strong transformation.
 * `StrongTrans.mkOfLax η η'`: given a lax transformation `η` such that each component
   2-morphism is an isomorphism, `mkOfLax` gives the corresponding strong transformation.
 
 ## References
-* [Niles Johnson, Donald Yau, *2-Dimensional Categories*](https://arxiv.org/abs/2002.06055),
-  section 4.2.
 
+* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
+  section 4.2.
 -/
 
 @[expose] public section
@@ -169,7 +171,6 @@ theorem vComp_naturality_comp {a b c : B} (f : a ⟶ b) (g : b ⟶ c) :
       bicategory
 
 /-- Vertical composition of lax transformations. -/
-@[simps]
 def vComp (η : LaxTrans F G) (θ : LaxTrans G H) : LaxTrans F H where
   app a := vCompApp η θ a
   naturality := vCompNaturality η θ
@@ -177,6 +178,7 @@ def vComp (η : LaxTrans F G) (θ : LaxTrans G H) : LaxTrans F H where
   naturality_id := vComp_naturality_id η θ
   naturality_comp := vComp_naturality_comp η θ
 
+attribute [local simp] vCompApp vCompNaturality in
 /-- `CategoryStruct` on `B ⥤ᴸ C` where the (1-)morphisms are given by lax
 transformations. -/
 @[simps! id_app id_naturality comp_app comp_naturality]
@@ -298,6 +300,7 @@ def vComp (η : OplaxTrans F G) (θ : OplaxTrans G H) : OplaxTrans F H where
   naturality_id := vComp_naturality_id η θ
   naturality_comp := vComp_naturality_comp η θ
 
+attribute [local simp] vCompApp vCompNaturality in
 /-- `CategoryStruct` on `B ⥤ᴸ C` where the (1-)morphisms are given by oplax
 transformations. -/
 @[simps! id_app id_naturality comp_app comp_naturality]
@@ -312,6 +315,7 @@ end OplaxTrans
 that is "natural up to 2-isomorphisms".
 
 More precisely, it consists of the following:
+
 * a 1-morphism `η.app a : F.obj a ⟶ G.obj a` for each object `a : B`.
 * a 2-isomorphism `η.naturality f : app a ≫ G.map f ≅ F.map f ≫ app b` for each 1-morphism
   `f : a ⟶ b`.
@@ -342,9 +346,11 @@ attribute [nolint docBlame] CategoryTheory.Lax.StrongTrans.app
 attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
-/-- A structure on a lax transformation that promotes it to a strong transformation.
+/--
+A structure on a lax transformation that promotes it to a strong transformation.
 
-See `StrongTrans.mkOfLax`. -/
+See `StrongTrans.mkOfLax`.
+-/
 structure LaxTrans.StrongCore {F G : B ⥤ᴸ C} (η : F ⟶ G) where
   /-- The underlying 2-isomorphisms of the naturality constraint. -/
   naturality {a b : B} (f : a ⟶ b) : η.app a ≫ G.map f ≅ F.map f ≫ η.app b
@@ -391,6 +397,9 @@ instance : Inhabited (StrongTrans F F) :=
 
 variable {F} {G H : B ⥤ᴸ C} (η : StrongTrans F G) (θ : StrongTrans G H)
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Vertical composition of strong natural transformations. -/
 @[simps!]
 def vComp : StrongTrans F H :=

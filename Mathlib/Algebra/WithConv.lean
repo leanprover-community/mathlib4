@@ -6,7 +6,6 @@ Authors: Monica Omar
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 
 /-! # Type synonym for linear map convolutive ring and intrinsic star
@@ -21,11 +20,13 @@ This is given for any type `A` so that we can have `WithConv (A →ₗ[R] B)`,
 
 @[expose] public section
 
-/-- A type synonym for the convolutive product of linear maps and intrinsic star.
+/--
+A type synonym for the convolutive product of linear maps and intrinsic star.
 
 The instances for the convolutive product and intrinsic star are only available with this type.
 
-Use `WithConv.linearEquiv` to coerce into this type. -/
+Use `WithConv.linearEquiv` to coerce into this type.
+-/
 structure WithConv A where
   /-- Converts an element of `A` to `WithConv A`. -/ toConv ::
   /-- Converts an element of `WithConv A` back to `A`. -/ ofConv : A
@@ -39,7 +40,7 @@ meta def delabToConv : Delab := delabApp
 
 variable {R A B C : Type*}
 
-lemma ofConv_toConv (x : A) : ofConv (toConv x) = x := rfl
+@[simp] lemma ofConv_toConv (x : A) : ofConv (toConv x) = x := rfl
 @[simp] lemma toConv_ofConv (x : WithConv A) : toConv (ofConv x) = x := rfl
 
 lemma ofConv_surjective : Function.Surjective (@ofConv A) :=
@@ -82,10 +83,16 @@ instance [AddGroup A] : AddGroup (WithConv A) := (WithConv.equiv A).addGroup
 instance [AddCommGroup A] : AddCommGroup (WithConv A) := (WithConv.equiv A).addCommGroup
 @[to_additive] instance [Monoid R] [MulAction R A] : MulAction R (WithConv A) :=
   fast_instance% (WithConv.equiv A).mulAction R
-instance [Monoid R] [AddCommMonoid A] [DistribMulAction R A] : DistribMulAction R (WithConv A) :=
-  fast_instance% (WithConv.equiv A).distribMulAction R
-instance [Semiring R] [AddCommMonoid A] [Module R A] : Module R (WithConv A) :=
-  fast_instance% (WithConv.equiv A).module R
+
+/-- Lift an equivalence between `A` and `B` to `WithConv A` and `WithConv B`. -/
+protected def congr (f : A ≃ B) : WithConv A ≃ WithConv B :=
+  (WithConv.equiv A).trans (f.trans (WithConv.equiv B).symm)
+
+@[simp] lemma congr_apply (f : A ≃ B) (x : WithConv A) :
+    WithConv.congr f x = toConv (f x.ofConv) := rfl
+@[simp] lemma symm_congr (f : A ≃ B) : (WithConv.congr f).symm = WithConv.congr f.symm := rfl
+lemma symm_congr_apply (f : A ≃ B) (x : WithConv B) :
+    (WithConv.congr f).symm x = toConv (f.symm x.ofConv) := by simp
 
 section AddGroup
 variable [AddGroup A]
@@ -97,9 +104,11 @@ variable [AddGroup A]
 
 end AddGroup
 
-@[simp] lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
+@[to_additive (attr := simp)]
+lemma ofConv_smul [Monoid R] [MulAction R A] (c : R) (x : WithConv A) :
     ofConv (c • x) = c • ofConv x := rfl
-@[simp] lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
+@[to_additive (attr := simp)]
+lemma toConv_smul [Monoid R] [MulAction R A] (c : R) (x : A) :
     toConv (c • x) = c • toConv x := rfl
 
 section
@@ -121,6 +130,11 @@ variable (A) in
 @[simp] theorem toEquiv_addEquiv : (WithConv.addEquiv A : WithConv A ≃ A) = WithConv.equiv A := rfl
 
 end
+
+instance [Monoid R] [AddCommMonoid A] [DistribMulAction R A] : DistribMulAction R (WithConv A) :=
+  fast_instance% (WithConv.addEquiv A).distribMulAction R
+instance [Semiring R] [AddCommMonoid A] [Module R A] : Module R (WithConv A) :=
+  fast_instance% (WithConv.addEquiv A).module R
 
 variable [AddCommMonoid A]
 
@@ -149,5 +163,23 @@ protected def linearEquiv [Semiring R] [Module R A] : WithConv A ≃ₗ[R] A whe
     s.sum.ofConv = (s.map ofConv).sum := map_multiset_sum (WithConv.addEquiv _) _
 @[simp] lemma toConv_multisetSum (s : Multiset A) :
     toConv s.sum = (s.map toConv).sum := map_multiset_sum (WithConv.addEquiv _).symm _
+
+section
+variable [Semiring R] [Module R A] [AddCommMonoid B] [Module R B]
+
+/-- Lift a linear equivalence between `A` and `B` to `WithConv A` and `WithConv B`. -/
+def congrLinearEquiv (f : A ≃ₗ[R] B) : WithConv A ≃ₗ[R] WithConv B :=
+  (WithConv.linearEquiv R A).trans (f.trans (WithConv.linearEquiv R B).symm)
+
+@[simp] lemma congrLinearEquiv_apply (f : A ≃ₗ[R] B) (x : WithConv A) :
+    congrLinearEquiv f x = toConv (f x.ofConv) := rfl
+@[simp] lemma symm_congrLinearEquiv (f : A ≃ₗ[R] B) :
+    (congrLinearEquiv f).symm = congrLinearEquiv f.symm := rfl
+lemma symm_congrLinearEquiv_apply (f : A ≃ₗ[R] B) (x : WithConv B) :
+    (congrLinearEquiv f).symm x = toConv (f.symm x.ofConv) := by simp
+@[simp] theorem toEquiv_congrLinearEquiv (f : A ≃ₗ[R] B) :
+    (congrLinearEquiv f).toEquiv = WithConv.congr f.toEquiv := rfl
+
+end
 
 end WithConv

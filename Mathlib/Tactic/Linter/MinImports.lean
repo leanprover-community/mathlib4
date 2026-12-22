@@ -5,8 +5,8 @@ Authors: Damiano Testa
 -/
 module
 
-public meta import ImportGraph.Imports.ImportGraph
 public meta import ImportGraph.Graph.TransitiveClosure
+public meta import ImportGraph.Imports.ImportGraph
 public import Mathlib.Tactic.MinImports
 
 /-! # The `minImports` linter
@@ -26,7 +26,7 @@ meta section
 open Lean Elab Command Linter
 
 /-!
-### The "minImports" linter
+## The "minImports" linter
 
 The "minImports" linter tracks information about minimal imports over several commands.
 -/
@@ -35,6 +35,7 @@ namespace Mathlib.Linter
 
 /--
 `ImportState` is the structure keeping track of the data that the `minImports` linter uses.
+
 * `transClosure` is the import graph of the current file.
 * `minImports` is the `NameSet` of minimal imports to build the file up to the current command.
 * `importSize` is the number of transitive imports to build the file up to the current command.
@@ -52,7 +53,7 @@ structure ImportState where
 /--
 `minImportsRef` keeps track of cumulative imports across multiple commands, using `ImportState`.
 -/
-private initialize minImportsRef : IO.Ref ImportState ← IO.mkRef {}
+initialize minImportsRef : IO.Ref ImportState ← IO.mkRef {}
 
 /-- `#reset_min_imports` sets to empty the current list of cumulative imports. -/
 elab "#reset_min_imports" : command => minImportsRef.set {}
@@ -67,9 +68,9 @@ information.
 It also works incrementally, providing information that is better suited, for instance, to split
 files.
 
-Another important difference is that the `minImports` *linter* starts counting imports from
-where the option is set to `true` *downwards*, whereas the `#min_imports` *command* looks at the
-imports needed from the command *upwards*.
+Another important difference is that the `minImports` _linter_ starts counting imports from
+where the option is set to `true` _downwards_, whereas the `#min_imports` _command_ looks at the
+imports needed from the command _upwards_.
 -/
 public register_option linter.minImports : Bool := {
   defValue := false
@@ -125,7 +126,7 @@ def minImportsLinter : Linter where run := withSetOptionIn fun stx ↦ do
     -- when the linter reaches the end of the file or `#exit`, it gives a report
     if #[``Parser.Command.eoi, ``Lean.Parser.Command.exit].contains stx.getKind then
       let explicitImportsInFile : NameSet :=
-        .ofArray ((env.imports.map (·.module)).erase `Init)
+        .ofArray ((env.imports.map (·.module)).filter (!isInitImport ·))
       let newImps := importsSoFar \ explicitImportsInFile
       let currentlyUnneededImports := explicitImportsInFile \ importsSoFar
       -- we read the current file, to do a custom parsing of the imports:
@@ -146,7 +147,7 @@ def minImportsLinter : Linter where run := withSetOptionIn fun stx ↦ do
         logWarningAt ((impMods.raw.find? (·.isOfKind `import)).getD default)
           m!"-- missing imports\n{"\n".intercalate withImport.toList}"
     let id ← getId stx
-    let newImports := getIrredundantImports env (← getAllImports stx id)
+    let newImports := (getIrredundantImports env (← getAllImports stx id)).filter (!isInitImport ·)
     let tot := (newImports.append importsSoFar)
     let redundant := env.findRedundantImports tot.toArray
     let currImports := tot \ redundant

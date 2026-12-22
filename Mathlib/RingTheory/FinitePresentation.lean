@@ -5,11 +5,11 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Data.Finite.Sum
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Finiteness.Ideal
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.MvPolynomial.Tower
+
+import Mathlib.Basic.Finite.Sum
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Finiteness conditions in commutative algebra
@@ -18,13 +18,12 @@ In this file we define several notions of finiteness that are common in commutat
 
 ## Main declarations
 
-- `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
-  all of these express that some object is finitely generated *as module* over some base ring.
-- `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
-  all of these express that some object is finitely generated *as algebra* over some base ring.
-- `Algebra.FinitePresentation`, `RingHom.FinitePresentation`, `AlgHom.FinitePresentation`
-  all of these express that some object is finitely presented *as algebra* over some base ring.
-
+* `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
+  all of these express that some object is finitely generated _as module_ over some base ring.
+* `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
+  all of these express that some object is finitely generated _as algebra_ over some base ring.
+* `Algebra.FinitePresentation`, `RingHom.FinitePresentation`, `AlgHom.FinitePresentation`
+  all of these express that some object is finitely presented _as algebra_ over some base ring.
 -/
 
 @[expose] public section
@@ -83,14 +82,14 @@ theorem equiv [FinitePresentation R A] (e : A ≃ₐ[R] B) : FinitePresentation 
   suffices (RingHom.ker (AlgHom.comp (e : A →ₐ[R] B) f).toRingHom) = RingHom.ker f.toRingHom by
     rw [this]
     exact hf.2
-  have hco : (AlgHom.comp (e : A →ₐ[R] B) f).toRingHom = RingHom.comp (e.toRingEquiv : A ≃+* B)
+  have hco : (AlgHom.comp (e : A →ₐ[R] B) f).toRingHom = RingHom.comp e.toRingEquiv.toRingHom
     f.toRingHom := by
     have h : (AlgHom.comp (e : A →ₐ[R] B) f).toRingHom =
       e.toAlgHom.toRingHom.comp f.toRingHom := rfl
-    have h1 : ↑e.toRingEquiv = e.toAlgHom.toRingHom := rfl
+    have h1 : e.toRingEquiv.toRingHom = e.toAlgHom.toRingHom := rfl
     rw [h, h1]
   rw [RingHom.ker_eq_comap_bot, hco, ← Ideal.comap_comap, ← RingHom.ker_eq_comap_bot,
-    RingHom.ker_coe_equiv (AlgEquiv.toRingEquiv e), RingHom.ker_eq_comap_bot]
+    RingEquiv.ker_toRingHom, RingHom.ker_eq_comap_bot]
 
 variable (R)
 
@@ -122,7 +121,7 @@ then so is `B`. -/
 theorem of_surjective {f : A →ₐ[R] B} (hf : Function.Surjective f)
     (hker : (RingHom.ker f.toRingHom).FG)
     [FinitePresentation R A] : FinitePresentation R B :=
-  letI : FinitePresentation R (A ⧸ RingHom.ker f) := FinitePresentation.quotient hker
+  letI : FinitePresentation R (A ⧸ f.toRingHom.ker) := FinitePresentation.quotient hker
   equiv (Ideal.quotientKerAlgEquivOfSurjective hf)
 
 theorem iff :
@@ -132,7 +131,7 @@ theorem iff :
   · rintro ⟨n, f, hf⟩
     exact ⟨n, RingHom.ker f.toRingHom, Ideal.quotientKerAlgEquivOfSurjective hf.1, hf.2⟩
   · rintro ⟨n, I, e, hfg⟩
-    letI := (FinitePresentation.mvPolynomial_aux R _).quotient hfg
+    let := (FinitePresentation.mvPolynomial_aux R _).quotient hfg
     exact equiv e
 
 /-- An algebra is finitely presented if and only if it is a quotient of a polynomial ring whose
@@ -147,14 +146,14 @@ theorem iff_quotient_mvPolynomial' :
     refine
       ⟨ULift (Fin n), inferInstance, f.comp ulift_var.toAlgHom, hfs.comp ulift_var.surjective,
         Ideal.fg_ker_comp _ _ ?_ hfk ulift_var.surjective⟩
-    simpa using Submodule.fg_bot
+    simpa using! Submodule.fg_bot
   · rintro ⟨ι, hfintype, f, hf⟩
     have equiv := MvPolynomial.renameEquiv R (Fintype.equivFin ι)
     use Fintype.card ι, f.comp equiv.symm, hf.1.comp (AlgEquiv.symm equiv).surjective
-    refine Ideal.fg_ker_comp (S := MvPolynomial ι R) (A := A) _ f ?_ hf.2 equiv.symm.surjective
-    simpa using Submodule.fg_bot
+    refine Ideal.fg_ker_comp (S := MvPolynomial ι R) (A := A) _ f.toRingHom ?_ hf.2
+      equiv.symm.surjective
+    simpa using! Submodule.fg_bot
 
-set_option backward.isDefEq.respectTransparency false in
 universe v in
 /-- If `A` is a finitely presented `R`-algebra, then `MvPolynomial (Fin n) A` is finitely presented
 as `R`-algebra. -/
@@ -162,7 +161,6 @@ theorem mvPolynomial_of_finitePresentation [FinitePresentation R A] (ι : Type v
     FinitePresentation R (MvPolynomial ι A) := by
   have hfp : FinitePresentation R A := inferInstance
   rw [iff_quotient_mvPolynomial'] at hfp ⊢
-  classical
   -- Make universe level `v` explicit so it matches that of `ι`
   obtain ⟨(ι' : Type v), _, f, hf_surj, hf_ker⟩ := hfp
   let g := (MvPolynomial.mapAlgHom f).comp (MvPolynomial.sumAlgEquiv R ι ι').toAlgHom
@@ -171,9 +169,9 @@ theorem mvPolynomial_of_finitePresentation [FinitePresentation R A] (ι : Type v
     ⟨ι ⊕ ι', by infer_instance, g,
       (MvPolynomial.map_surjective f.toRingHom hf_surj).comp (AlgEquiv.surjective _),
       Ideal.fg_ker_comp _ _ ?_ ?_ (AlgEquiv.surjective _)⟩
-  · rw [AlgEquiv.toAlgHom_eq_coe, AlgEquiv.toAlgHom_toRingHom, AlgHom.ker_coe_equiv]
+  · rw [AlgEquiv.toRingHom_toAlgHom, RingEquiv.ker_toRingHom]
     exact Submodule.fg_bot
-  · rw [AlgHom.toRingHom_eq_coe, MvPolynomial.mapAlgHom_coe_ringHom, MvPolynomial.ker_map]
+  · rw [MvPolynomial.toRingHom_mapAlgHom, MvPolynomial.ker_map]
     exact hf_ker.map MvPolynomial.C
 
 variable (R A B)
@@ -184,7 +182,7 @@ theorem trans [Algebra A B] [IsScalarTower R A B] [FinitePresentation R A]
     [FinitePresentation A B] : FinitePresentation R B := by
   have hfpB : FinitePresentation A B := inferInstance
   obtain ⟨n, I, e, hfg⟩ := iff.1 hfpB
-  letI : FinitePresentation R (MvPolynomial (Fin n) A ⧸ I) :=
+  let : FinitePresentation R (MvPolynomial (Fin n) A ⧸ I) :=
     (mvPolynomial_of_finitePresentation _).quotient hfg
   exact equiv (e.restrictScalars R)
 
@@ -201,7 +199,7 @@ instance self : FinitePresentation R R :=
 /-- `R[X]` is finitely presented as `R`-algebra. -/
 instance polynomial [FinitePresentation R A] : FinitePresentation R A[X] :=
   letI := FinitePresentation.mvPolynomial R A Unit
-  have := equiv (MvPolynomial.pUnitAlgEquiv.{_, 0} A)
+  have := equiv (MvPolynomial.uniqueAlgEquiv.{_, 0} A PUnit)
   .trans _ A _
 
 open MvPolynomial
@@ -213,8 +211,8 @@ theorem of_restrict_scalars_finitePresentation [Algebra A B] [IsScalarTower R A 
     FinitePresentation.{w₂, w₃} A B := by
   classical
   obtain ⟨n, f, hf, s, hs⟩ := FinitePresentation.out (R := R) (A := B)
-  letI RX := MvPolynomial (Fin n) R
-  letI AX := MvPolynomial (Fin n) A
+  let RX := MvPolynomial (Fin n) R
+  let AX := MvPolynomial (Fin n) A
   refine ⟨n, MvPolynomial.aeval (f ∘ X), ?_, ?_⟩
   · rw [← AlgHom.range_eq_top, ← Algebra.adjoin_range_eq_range_aeval,
       Set.range_comp f MvPolynomial.X, eq_top_iff, ← @adjoin_adjoin_of_tower R A B,
@@ -231,22 +229,23 @@ theorem of_restrict_scalars_finitePresentation [Algebra A B] [IsScalarTower R A 
       apply Subalgebra.restrictScalars_injective R
       rw [← adjoin_restrictScalars, adjoin_range_X, Subalgebra.restrictScalars_top,
         Subalgebra.restrictScalars_top]
-    letI g : t → AX := fun x => MvPolynomial.C (x : A) - map (algebraMap R A) (t' x)
+    let g : t → AX := fun x => MvPolynomial.C (x : A) - map (algebraMap R A) (t' x)
     refine ⟨s.image (map (algebraMap R A)) ∪ t.attach.image g, ?_⟩
     rw [Finset.coe_union, Finset.coe_image, Finset.coe_image, Finset.attach_eq_univ,
       Finset.coe_univ, Set.image_univ]
     let s₀ := (MvPolynomial.map (algebraMap R A)) '' s ∪ Set.range g
-    let I := RingHom.ker (MvPolynomial.aeval (R := A) (f ∘ MvPolynomial.X))
+    let I := (MvPolynomial.aeval (R := A) (f ∘ MvPolynomial.X)).toRingHom.ker
     change Ideal.span s₀ = I
     have leI : Ideal.span ((MvPolynomial.map (algebraMap R A)) '' s ∪ Set.range g) ≤
-      RingHom.ker (MvPolynomial.aeval (R := A) (f ∘ MvPolynomial.X)) := by
+      RingHom.ker (MvPolynomial.aeval (R := A) (f ∘ MvPolynomial.X)).toRingHom := by
       rw [Ideal.span_le]
       rintro _ (⟨x, hx, rfl⟩ | ⟨⟨x, hx⟩, rfl⟩) <;>
       rw [SetLike.mem_coe, RingHom.mem_ker]
-      · rw [MvPolynomial.aeval_map_algebraMap (R := R) (A := A), ← aeval_unique]
+      · rw [AlgHom.coe_toRingHom, MvPolynomial.aeval_map_algebraMap (R := R) (A := A),
+          ← aeval_unique]
         have := Ideal.subset_span hx
         rwa [hs] at this
-      · rw [map_sub, MvPolynomial.aeval_map_algebraMap, ← aeval_unique,
+      · rw [map_sub, AlgHom.coe_toRingHom, MvPolynomial.aeval_map_algebraMap, ← aeval_unique,
           MvPolynomial.aeval_C, ht', Subtype.coe_mk, sub_self]
     apply leI.antisymm
     intro x hx
@@ -281,8 +280,8 @@ theorem of_restrict_scalars_finitePresentation [Algebra A B] [IsScalarTower R A 
         · exact Set.mem_range_self _
         · refine add_mem (Ideal.mul_mem_left _ _ hq₂) (Ideal.mul_mem_right _ _ hq₁)
     obtain ⟨_, ⟨p, rfl⟩, q, hq, rfl⟩ := AddSubmonoid.mem_sup.mp this
-    rw [map_add, aeval_map_algebraMap, ← aeval_unique, show MvPolynomial.aeval (f ∘ X) q = 0
-      from leI hq, add_zero] at hx
+    rw [map_add, AlgHom.coe_toRingHom, aeval_map_algebraMap, ← aeval_unique,
+      show MvPolynomial.aeval (f ∘ X) q = 0 from leI hq, add_zero] at hx
     suffices Ideal.span (s : Set RX) ≤ (Ideal.span s₀).comap (MvPolynomial.map <| algebraMap R A) by
       refine add_mem ?_ hq
       rw [hs] at this
@@ -358,9 +357,9 @@ theorem ker_fg_of_mvPolynomial {n : ℕ} (f : MvPolynomial (Fin n) R →ₐ[R] A
         · exact add_mem (Ideal.mul_mem_right _ _ hy₁) (Ideal.mul_mem_left _ _ hy₂)
     obtain ⟨_, ⟨x, rfl⟩, y, hy, rfl⟩ := AddSubmonoid.mem_sup.mp this
     refine add_mem ?_ hy
-    simp only [RXn, RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_add,
-      show f y = 0 from leI hy, add_zero, hh'] at hx
-    suffices Ideal.span (s : Set RXm) ≤ (Ideal.span s').comap aeval_h by
+    simp only [AlgHom.coe_toRingHom, RingHom.mem_ker, map_add, hh', show f y = 0 from leI hy,
+      add_zero, RXn] at hx
+    suffices Ideal.span (s : Set RXm) ≤ (Ideal.span s').comap aeval_h.toRingHom by
       apply this
       rwa [hs]
     rw [Ideal.span_le]
@@ -375,8 +374,8 @@ theorem ker_fG_of_surjective (f : A →ₐ[R] B) (hf : Function.Surjective f)
     [FinitePresentation R A] [FinitePresentation R B] : (RingHom.ker f.toRingHom).FG := by
   obtain ⟨n, g, hg, _⟩ := FinitePresentation.out (R := R) (A := A)
   convert (ker_fg_of_mvPolynomial (f.comp g) (hf.comp hg)).map g.toRingHom
-  simp_rw [RingHom.ker_eq_comap_bot, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom]
-  rw [← Ideal.comap_comap, Ideal.map_comap_of_surjective (g : MvPolynomial (Fin n) R →+* A) hg]
+  simp_rw [RingHom.ker_eq_comap_bot, AlgHom.toRingHom_comp]
+  rw [← Ideal.comap_comap, Ideal.map_comap_of_surjective g.toRingHom hg]
 
 end FinitePresentation
 
@@ -455,7 +454,8 @@ universe u v
 
 open Polynomial
 
-/-- Induction principle for finitely presented ring homomorphisms.
+/--
+Induction principle for finitely presented ring homomorphisms.
 
 For a property to hold for all finitely presented ring homs, it suffices for it to hold for
 `Polynomial.C : R → R[X]`, surjective ring homs with finitely generated kernels, and to be closed
@@ -463,6 +463,7 @@ under composition.
 
 Note that to state this conveniently for ring homs between rings of different universes, we carry
 around two predicates `P` and `Q`, which should be "the same" apart from universes:
+
 * `P`, for ring homs `(R : Type u) → (S : Type u)`.
 * `Q`, for ring homs `(R : Type u) → (S : Type v)`.
 -/
@@ -476,7 +477,7 @@ lemma polynomial_induction
       P R S f → Q S T g → Q R T (g.comp f))
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) (hf : f.FinitePresentation) :
     Q R S f := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   obtain ⟨n, g, hg, hg'⟩ := hf
   let g' := g.toRingHom
   change Surjective g' at hg
@@ -490,16 +491,16 @@ lemma polynomial_induction
     refine fg_ker _ _ _ (hg.comp (MvPolynomial.C_surjective (Fin 0))) ?_
     rw [← comap_ker]
     convert hg'.map (MvPolynomial.isEmptyRingEquiv R (Fin 0)).toRingHom using 1
-    simp only [RingEquiv.toRingHom_eq_coe]
+    simp only [← MvPolynomial.isEmptyRingEquiv_symm_toRingHom]
     exact Ideal.comap_symm (MvPolynomial.isEmptyRingEquiv R (Fin 0))
   | succ n IH =>
     let e : MvPolynomial (Fin (n + 1)) R ≃ₐ[R] MvPolynomial (Fin n) R[X] :=
       (MvPolynomial.renameEquiv R (finSuccEquiv n)).trans (MvPolynomial.optionEquivRight R (Fin n))
-    have he : (ker (g'.comp <| RingHomClass.toRingHom e.symm)).FG := by
+    have he : (ker (g'.comp e.symm.toRingHom)).FG := by
       rw [← RingHom.comap_ker]
       convert hg'.map e.toAlgHom.toRingHom using 1
       exact Ideal.comap_symm e.toRingEquiv
-    have := IH (R := R[X]) (S := S) (g'.comp e.symm) (hg.comp e.symm.surjective) he
+    have := IH (R := R[X]) (S := S) (g'.comp e.symm.toRingHom) (hg.comp e.symm.surjective) he
     convert comp _ _ _ _ _ (polynomial _) this using 1
     rw [comp_assoc, comp_assoc]
     congr 1 with r
@@ -543,9 +544,8 @@ theorem comp_surjective {f : A →ₐ[R] B} {g : B →ₐ[R] C} (hf : f.FinitePr
   RingHom.FinitePresentation.comp_surjective hf hg hker
 
 theorem of_surjective (f : A →ₐ[R] B) (hf : Surjective f) (hker : (RingHom.ker f.toRingHom).FG) :
-    f.FinitePresentation := by
-  -- Porting note: added `convert`
-  convert RingHom.FinitePresentation.of_surjective f hf hker
+    f.FinitePresentation :=
+  RingHom.FinitePresentation.of_surjective f.toRingHom hf hker
 
 theorem of_finiteType [IsNoetherianRing A] {f : A →ₐ[R] B} : f.FiniteType ↔ f.FinitePresentation :=
   RingHom.FinitePresentation.of_finiteType

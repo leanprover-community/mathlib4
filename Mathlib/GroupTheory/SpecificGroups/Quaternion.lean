@@ -5,7 +5,6 @@ Authors: Julian Kuelshammer
 -/
 module
 
-public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 /-!
@@ -14,9 +13,9 @@ public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 We define the (generalised) quaternion groups `QuaternionGroup n` of order `4n`, also known as
 dicyclic groups, with elements `a i` and `xa i` for `i : ZMod n`. The (generalised) quaternion
 groups can be defined by the presentation
-$\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
-$a^i$ and `xa i` for $x * a^i$. For `n=2` the quaternion group `QuaternionGroup 2` is isomorphic to
-the unit integral quaternions `(Quaternion ℤ)ˣ`.
+$`\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle`. We write `a i` for
+$`a^i` and `xa i` for $`x * a^i`. For `n=2` the quaternion group `QuaternionGroup 2` is isomorphic
+to the unit integral quaternions `(Quaternion ℤ)ˣ`.
 
 ## Main definition
 
@@ -33,21 +32,19 @@ inconvenient to carry around this condition we define `QuaternionGroup` also for
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dicyclic_group
-* https://en.wikipedia.org/wiki/Quaternion_group
+* {url}`https://en.wikipedia.org/wiki/Dicyclic_group`
+* {url}`https://en.wikipedia.org/wiki/Quaternion_group`
 
 ## TODO
 
 Show that `QuaternionGroup 2 ≃* (Quaternion ℤ)ˣ`.
-
 -/
 
 @[expose] public section
 
-
 /-- The (generalised) quaternion group `QuaternionGroup n` of order `4n`. It can be defined by the
-presentation $\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle$. We write `a i` for
-$a^i$ and `xa i` for $x * a^i$.
+presentation $`\langle a, x | a^{2n} = 1, x^2 = a^n, x^{-1}ax=a^{-1}\rangle`. We write `a i` for
+$`a^i` and `xa i` for $`x * a^i`.
 -/
 inductive QuaternionGroup (n : ℕ) : Type
   | a : ZMod (2 * n) → QuaternionGroup n
@@ -92,26 +89,24 @@ set_option backward.privateInPublic.warn false in
 instance : Group (QuaternionGroup n) where
   mul := mul
   mul_assoc := by
-    rintro (i | i) (j | j) (k | k) <;> simp only [(· * ·), mul] <;> ring_nf
-    congr
-    calc
-      -(n : ZMod (2 * n)) = 0 - n := by rw [zero_sub]
-      _ = 2 * n - n := by norm_cast; simp
-      _ = n := by ring
+    unfold instHMul
+    rintro (i | i) (j | j) (k | k) <;> simp only [mul] <;> ring_nf
+    have : (2 * n : ZMod (2 * n)) = 0 := by norm_cast; simp
+    grind
   one := one
   one_mul := by
     rintro (i | i)
-    · exact congr_arg a (zero_add i)
-    · exact congr_arg xa (sub_zero i)
+    · congrm a $(zero_add i)
+    · congrm xa $(sub_zero i)
   mul_one := by
     rintro (i | i)
-    · exact congr_arg a (add_zero i)
-    · exact congr_arg xa (add_zero i)
+    · congrm a $(add_zero i)
+    · congrm xa $(add_zero i)
   inv := inv
   inv_mul_cancel := by
     rintro (i | i)
-    · exact congr_arg a (neg_add_cancel i)
-    · exact congr_arg a (sub_self (n + i))
+    · congrm a $(neg_add_cancel i)
+    · congrm a $(sub_self (n + i))
 
 @[simp]
 theorem a_mul_a (i j : ZMod (2 * n)) : a i * a j = a (i + j) :=
@@ -170,7 +165,7 @@ instance [NeZero n] : Fintype (QuaternionGroup n) :=
   Fintype.ofEquiv _ fintypeHelper
 
 instance : Nontrivial (QuaternionGroup n) :=
-  ⟨⟨a 0, xa 0, by simp [- a_zero]⟩⟩
+  ⟨⟨a 0, xa 0, by simp [-a_zero]⟩⟩
 
 /-- If `0 < n`, then `QuaternionGroup n` has `4n` elements.
 -/
@@ -205,7 +200,7 @@ theorem xa_pow_four (i : ZMod (2 * n)) : xa i ^ 4 = 1 := by
 @[simp]
 theorem orderOf_xa [NeZero n] (i : ZMod (2 * n)) : orderOf (xa i) = 4 := by
   change _ = 2 ^ 2
-  haveI : Fact (Nat.Prime 2) := Fact.mk Nat.prime_two
+  have : Fact (Nat.Prime 2) := Fact.mk Nat.prime_two
   apply orderOf_eq_prime_pow
   · intro h
     simp only [pow_one, xa_sq] at h
@@ -226,13 +221,12 @@ theorem quaternionGroup_one_isCyclic : IsCyclic (QuaternionGroup 1) := by
 -/
 @[simp]
 theorem orderOf_a_one : orderOf (a 1 : QuaternionGroup n) = 2 * n := by
-  rcases eq_zero_or_neZero n with hn | hn
-  · subst hn
-    simp_rw [mul_zero, orderOf_eq_zero_iff']
+  rcases eq_zero_or_neZero n with rfl | hn
+  · simp_rw [mul_zero, orderOf_eq_zero_iff']
     intro n h
     rw [one_def, a_one_pow]
     apply mt a.inj
-    haveI : CharZero (ZMod (2 * 0)) := ZMod.charZero
+    have : CharZero (ZMod (2 * 0)) := ZMod.charZero
     simpa using h.ne'
   apply (Nat.le_of_dvd
     (NeZero.pos _) (orderOf_dvd_of_pow_eq_one (@a_one_pow_n n))).lt_or_eq.resolve_left
@@ -252,10 +246,9 @@ theorem orderOf_a [NeZero n] (i : ZMod (2 * n)) :
 
 theorem exponent : Monoid.exponent (QuaternionGroup n) = 2 * lcm n 2 := by
   rw [← normalize_eq 2, ← lcm_mul_left, normalize_eq]
-  norm_num
-  rcases eq_zero_or_neZero n with hn | hn
-  · subst hn
-    simp only [lcm_zero_left, mul_zero]
+  simp only [Nat.reduceMul]
+  rcases eq_zero_or_neZero n with rfl | hn
+  · simp only [lcm_zero_left, mul_zero]
     exact Monoid.exponent_eq_zero_of_order_zero orderOf_a_one
   apply Nat.dvd_antisymm
   · apply Monoid.exponent_dvd_of_forall_pow_eq_one

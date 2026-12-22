@@ -1,13 +1,12 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.HomCongr
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import Mathlib.Tactic.CategoryTheory.Elementwise
+public import Mathlib.CategoryTheory.HomCongr
 
 /-!
 # Computation of `Over A` for a presheaf `A`
@@ -38,12 +37,13 @@ to interact with the actual construction, the mere existence of the equivalence 
 triangle should generally be sufficient.
 
 ## Main results
+
 * `overEquivPresheafCostructuredArrow`:
   the equivalence `Over A ≌ (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v`
 * `CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow`: the natural isomorphism
   `CostructuredArrow.toOver yoneda A ⋙ (overEquivPresheafCostructuredArrow A).functor ≅ yoneda`
 
-## Implementation details
+## Implementation notes
 
 The proof needs to introduce "correction terms" in various places in order to overcome DTT issues,
 and these need to be canceled against each other when appropriate. It is important to deal with
@@ -54,15 +54,17 @@ leads to manageable goals containing only a small number of correction terms. Ge
 the form `F.map (eqToHom _)` for these correction terms and try to push them as far outside as
 possible.
 
-## Future work
+## TODO
+
 * If needed, it should be possible to show that the equivalence is natural in `A`.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Lemma 1.4.12
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 1.4.12
 
 ## Tags
-presheaf, over category, coyoneda
 
+presheaf, over category, coyoneda
 -/
 
 @[expose] public section
@@ -76,8 +78,6 @@ universe w v u
 variable {C : Type u} [Category.{v} C] {A : Cᵒᵖ ⥤ Type v}
 
 namespace OverPresheafAux
-
-attribute [local simp] FunctorToTypes.naturality
 
 /-! ### Construction of the forward functor `Over A ⥤ (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v` -/
 
@@ -94,10 +94,8 @@ namespace MakesOverArrow
 /-- "Functoriality" of `MakesOverArrow η s` in `η`. -/
 lemma map₁ {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} {ε : F ⟶ G}
     (hε : ε ≫ μ = η) {X : C} {s : yoneda.obj X ⟶ A} {u : F.obj (op X)}
-    (h : MakesOverArrow η s u) : MakesOverArrow μ s (ε.app _ u) := by
-  have := elementwise_of% NatTrans.comp_app ε μ
-  dsimp only [Types.hom_eq_coe] at this
-  exact ⟨by rw [← this, hε, h.app]⟩
+    (h : MakesOverArrow η s u) : MakesOverArrow μ s (ε.app _ u) :=
+  ⟨by rw [← comp_apply, ← NatTrans.comp_app, hε, h.app]⟩
 
 /-- Functoriality of `MakesOverArrow η s` in `s`. -/
 lemma map₂ {F : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {X Y : C} (f : X ⟶ Y)
@@ -154,7 +152,7 @@ lemma map_val {Y : C} {η : yoneda.obj Y ⟶ A} {X : C} {s : yoneda.obj X ⟶ A}
 /-- Functoriality of `OverArrows η s` in `η`. -/
 def map₁ {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} {X : C} {s : yoneda.obj X ⟶ A}
     (u : OverArrows η s) (ε : F ⟶ G) (hε : ε ≫ μ = η) : OverArrows μ s :=
-  ⟨ε.app _ u.val, MakesOverArrow.map₁ hε u.2⟩
+  ⟨ε.app _ u.val, MakesOverArrow.map₁ hε u.property⟩
 
 @[simp]
 lemma map₁_val {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} {X : C}
@@ -166,7 +164,7 @@ lemma map₁_val {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} {X : C
 def map₂ {F : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {X Y : C} {s : yoneda.obj X ⟶ A}
     {t : yoneda.obj Y ⟶ A} (u : OverArrows η t) (f : X ⟶ Y) (hst : yoneda.map f ≫ t = s) :
     OverArrows η s :=
-  ⟨F.map f.op u.val, MakesOverArrow.map₂ f hst u.2⟩
+  ⟨F.map f.op u.val, MakesOverArrow.map₂ f hst u.property⟩
 
 @[simp]
 lemma map₂_val {F : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {X Y : C} (f : X ⟶ Y)
@@ -194,9 +192,10 @@ lemma yonedaArrow_val {Y : C} {η : yoneda.obj Y ⟶ A} {X : C} {s : yoneda.obj 
 
 /-- If `η` is also `yoneda`-costructured, then `OverArrows η s` is just morphisms of costructured
 arrows. -/
-def costructuredArrowIso (s t : CostructuredArrow yoneda A) : OverArrows s.hom t.hom ≅ t ⟶ s where
-  hom p := CostructuredArrow.homMk p.val (by simp)
-  inv f := yonedaArrow f.left f.w
+def costructuredArrowIso (s t : CostructuredArrow yoneda A) :
+    (OverArrows s.hom t.hom) ≅ (t ⟶ s) where
+  hom := ↾fun p ↦ CostructuredArrow.homMk p.val (by simp)
+  inv := ↾fun f ↦ yonedaArrow f.left f.w
 
 end OverArrows
 
@@ -207,22 +206,25 @@ smaller universe. -/
 def restrictedYonedaObj {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) :
     (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v where
   obj s := OverArrows η s.unop.hom
-  map f u := u.map₂ f.unop.left f.unop.w
+  map f := ↾fun u ↦ u.map₂ f.unop.left f.unop.w
 
+set_option backward.defeqAttrib.useBackward true in
 /-- Functoriality of `restrictedYonedaObj η` in `η`. -/
 @[simps]
 def restrictedYonedaObjMap₁ {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} (ε : F ⟶ G)
     (hε : ε ≫ μ = η) : restrictedYonedaObj η ⟶ restrictedYonedaObj μ where
-  app _ u := u.map₁ ε hε
+  app _ := ↾fun u ↦ u.map₁ ε hε
 
 /--
 This is basically just `yoneda : Over A ⥤ (Over A)ᵒᵖ ⥤ Type (max u v)` restricted in the second
 argument along the forgetful functor `CostructuredArrow yoneda A ⥤ Over A`, but done in a way
 that we land in a smaller universe.
 
-This is one direction of the equivalence we're constructing. -/
+This is one direction of the equivalence we're constructing.
+-/
 @[simps]
-def restrictedYoneda (A : Cᵒᵖ ⥤ Type v) : Over A ⥤ (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v where
+def restrictedYoneda (A : Cᵒᵖ ⥤ Type v) :
+    Over A ⥤ (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v where
   obj η := restrictedYonedaObj η.hom
   map ε := restrictedYonedaObjMap₁ ε.left ε.w
 
@@ -237,11 +239,12 @@ def toOverYonedaCompRestrictedYoneda (A : Cᵒᵖ ⥤ Type v) :
     (fun s => NatIso.ofComponents (fun _ => OverArrows.costructuredArrowIso _ _) (by cat_disch))
     (by cat_disch)
 
-/-! ### Construction of the backward functor `((CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) ⥤ Over A` -/
+/-! ### Construction of the backward functor
+`((CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) ⥤ Over A` -/
 
-/-- This lemma will be key to establishing good simp normal forms. -/
 lemma map_mkPrecomp_eqToHom {F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} {X Y : C} {f : X ⟶ Y}
-    {g g' : yoneda.obj Y ⟶ A} (h : g = g') {x : F.obj (op (CostructuredArrow.mk g'))} :
+    {g g' : yoneda.obj Y ⟶ A} (h : g = g')
+    {x : F.obj (op (CostructuredArrow.mk g'))} :
     F.map (CostructuredArrow.mkPrecomp g f).op (F.map (eqToHom (by rw [h])) x) =
       F.map (eqToHom (by rw [h])) (F.map (CostructuredArrow.mkPrecomp g' f).op x) := by
   cat_disch
@@ -249,14 +252,15 @@ lemma map_mkPrecomp_eqToHom {F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} 
 attribute [local simp] map_mkPrecomp_eqToHom
 
 /--
-To give an object of `Over A`, we will in particular need a presheaf `Cᵒᵖ ⥤ Type v`. This is the
-definition of that presheaf on objects.
+To give an object of `Over A`, we will in particular need a presheaf `Cᵒᵖ ⥤ Type v`. This is
+the definition of that presheaf on objects.
 
 We would prefer to think of this sigma type to be indexed by natural transformations
 `yoneda.obj X ⟶ A` instead of `A.obj (op X)`. These are equivalent by the Yoneda lemma, but
 we cannot use the former because that type lives in the wrong universe. Hence, we will provide
 a lot of API that will enable us to pretend that we are really indexing over
-`yoneda.obj X ⟶ A`. -/
+`yoneda.obj X ⟶ A`.
+-/
 def YonedaCollection (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) (X : C) : Type v :=
   Σ s : A.obj (op X), F.obj (op (CostructuredArrow.mk (yonedaEquiv.symm s)))
 
@@ -301,7 +305,7 @@ lemma ext {p q : YonedaCollection F X} (h : p.fst = q.fst)
   rcases p with ⟨p, p'⟩
   rcases q with ⟨q, q'⟩
   obtain rfl : p = q := yonedaEquiv.symm.injective h
-  exact Sigma.ext rfl (by simpa [snd] using h'.symm)
+  exact Sigma.ext rfl (by simpa [snd] using! h'.symm)
 
 /-- Functoriality of `YonedaCollection F X` in `F`. -/
 def map₁ {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G) :
@@ -319,6 +323,7 @@ lemma map₁_yonedaEquivFst {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} 
     (YonedaCollection.map₁ η p).yonedaEquivFst = p.yonedaEquivFst := by
   simp only [YonedaCollection.yonedaEquivFst_eq, map₁_fst]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma map₁_snd {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (p : YonedaCollection F X) : (YonedaCollection.map₁ η p).snd =
@@ -340,6 +345,7 @@ lemma map₂_yonedaEquivFst {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
     (YonedaCollection.map₂ F f p).yonedaEquivFst = A.map f.op p.yonedaEquivFst := by
   simp only [YonedaCollection.yonedaEquivFst_eq, map₂_fst, yonedaEquiv_naturality]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma map₂_snd {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
     (YonedaCollection.map₂ F f p).snd = F.map ((CostructuredArrow.mkPrecomp p.fst f).op ≫
@@ -382,13 +388,15 @@ end YonedaCollection
 def yonedaCollectionPresheaf (A : Cᵒᵖ ⥤ Type v) (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :
     Cᵒᵖ ⥤ Type v where
   obj X := YonedaCollection F X.unop
-  map f := YonedaCollection.map₂ F f.unop
+  map f := ↾(YonedaCollection.map₂ F f.unop)
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- Functoriality of `yonedaCollectionPresheaf A F` in `F`. -/
 @[simps]
 def yonedaCollectionPresheafMap₁ {F G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G) :
     yonedaCollectionPresheaf A F ⟶ yonedaCollectionPresheaf A G where
-  app _ := YonedaCollection.map₁ η
+  app _ := ↾(YonedaCollection.map₁ η)
   naturality := by
     intros
     ext
@@ -401,12 +409,15 @@ def yonedaCollectionFunctor (A : Cᵒᵖ ⥤ Type v) :
   obj := yonedaCollectionPresheaf A
   map η := yonedaCollectionPresheafMap₁ η
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The Yoneda lemma yields a natural transformation `yonedaCollectionPresheaf A F ⟶ A`. -/
 @[simps]
 def yonedaCollectionPresheafToA (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :
     yonedaCollectionPresheaf A F ⟶ A where
-  app _ := YonedaCollection.yonedaEquivFst
+  app _ := ↾(YonedaCollection.yonedaEquivFst)
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- This is the reverse direction of the equivalence we're constructing. -/
 @[simps! obj map]
 def costructuredArrowPresheafToOver (A : Cᵒᵖ ⥤ Type v) :
@@ -422,12 +433,14 @@ def unitForward {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : C) :
     YonedaCollection (restrictedYonedaObj η) X → F.obj (op X) :=
   fun p => p.snd.val
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma unitForward_naturality₁ {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} (ε : F ⟶ G)
     (hε : ε ≫ μ = η) (X : C) (p : YonedaCollection (restrictedYonedaObj η) X) :
     unitForward μ X (p.map₁ (restrictedYonedaObjMap₁ ε hε)) = ε.app _ (unitForward η X p) := by
   simp [unitForward]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma unitForward_naturality₂ {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X Y : C) (f : X ⟶ Y)
     (p : YonedaCollection (restrictedYonedaObj η) Y) :
@@ -439,14 +452,14 @@ lemma unitForward_naturality₂ {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X Y : C
 lemma app_unitForward {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : Cᵒᵖ)
     (p : YonedaCollection (restrictedYonedaObj η) X.unop) :
     η.app X (unitForward η X.unop p) = p.yonedaEquivFst := by
-  simpa [unitForward] using p.snd.app_val
+  simpa [unitForward] using! p.snd.app_val
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Backward direction of the unit. -/
 def unitBackward {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : C) :
     F.obj (op X) → YonedaCollection (restrictedYonedaObj η) X :=
   fun x => YonedaCollection.mk (yonedaEquiv.symm (η.app _ x)) ⟨x, ⟨by simp⟩⟩
 
+set_option backward.isDefEq.respectTransparency false in
 lemma unitForward_unitBackward {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : C) :
     unitForward η X ∘ unitBackward η X = id :=
   funext fun x => by simp [unitForward, unitBackward]
@@ -462,25 +475,30 @@ lemma unitBackward_unitForward {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : C) :
 @[simps]
 def unitAuxAuxAux {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) (X : C) :
     YonedaCollection (restrictedYonedaObj η) X ≅ F.obj (op X) where
-  hom := unitForward η X
-  inv := unitBackward η X
-  hom_inv_id := unitBackward_unitForward η X
-  inv_hom_id := unitForward_unitBackward η X
+  hom := ↾(unitForward η X)
+  inv := ↾(unitBackward η X)
+  hom_inv_id := ConcreteCategory.ext (TypeCat.Fun.ext (unitBackward_unitForward η X))
+  inv_hom_id := ConcreteCategory.ext (TypeCat.Fun.ext (unitForward_unitBackward η X))
 
+set_option backward.defeqAttrib.useBackward true in
 /-- Intermediate stage of assembling the unit. -/
-@[simps!]
+@[simps! inv_app hom_app]
 def unitAuxAux {F : Cᵒᵖ ⥤ Type v} (η : F ⟶ A) :
     yonedaCollectionPresheaf A (restrictedYonedaObj η) ≅ F :=
-  NatIso.ofComponents (fun X => unitAuxAuxAux η X.unop) (by cat_disch)
+  NatIso.ofComponents (fun X => unitAuxAuxAux η X.unop)
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- Intermediate stage of assembling the unit. -/
-@[simps! hom]
+@[simps! hom_left]
 def unitAux (η : Over A) : (restrictedYoneda A ⋙ costructuredArrowPresheafToOver A).obj η ≅ η :=
-  Over.isoMk (unitAuxAux η.hom) (by cat_disch)
+  Over.isoMk (unitAuxAux η.hom)
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- The unit of the equivalence we're constructing. -/
 def unit (A : Cᵒᵖ ⥤ Type v) : 𝟭 (Over A) ≅ restrictedYoneda A ⋙ costructuredArrowPresheafToOver A :=
-  Iso.symm <| NatIso.ofComponents unitAux (by cat_disch)
+  Iso.symm <| NatIso.ofComponents unitAux
 
 end unit
 
@@ -490,13 +508,16 @@ section counit
 
 variable {F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} {X : C}
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma OverArrows.yonedaCollectionPresheafToA_val_fst (s : yoneda.obj X ⟶ A)
     (p : OverArrows (yonedaCollectionPresheafToA F) s) : p.val.fst = s := by
   simpa [YonedaCollection.yonedaEquivFst_eq] using p.app_val
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Forward direction of the counit. -/
-def counitForward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) (s : CostructuredArrow yoneda A) :
+def counitForward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)
+    (s : CostructuredArrow yoneda A) :
     F.obj (op s) → OverArrows (yonedaCollectionPresheafToA F) s.hom :=
   fun x => ⟨YonedaCollection.mk s.hom x, ⟨by simp [YonedaCollection.yonedaEquivFst_eq]⟩⟩
 
@@ -504,18 +525,20 @@ lemma counitForward_val_fst (s : CostructuredArrow yoneda A) (x : F.obj (op s)) 
     (counitForward F s x).val.fst = s.hom := by
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma counitForward_val_snd (s : CostructuredArrow yoneda A) (x : F.obj (op s)) :
     (counitForward F s x).val.snd = F.map (eqToHom (by simp [← CostructuredArrow.eq_mk])) x :=
   YonedaCollection.mk_snd _ _
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma counitForward_naturality₁ {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (s : (CostructuredArrow yoneda A)ᵒᵖ) (x : F.obj s) : counitForward G s.unop (η.app s x) =
       OverArrows.map₁ (counitForward F s.unop x) (yonedaCollectionPresheafMap₁ η) (by cat_disch) :=
   OverArrows.ext <| YonedaCollection.ext (by simp) (by simp)
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma counitForward_naturality₂ (s t : (CostructuredArrow yoneda A)ᵒᵖ) (f : t ⟶ s) (x : F.obj t) :
@@ -526,14 +549,19 @@ lemma counitForward_naturality₂ (s t : (CostructuredArrow yoneda A)ᵒᵖ) (f 
       f ≫ eqToHom (by simp [← CostructuredArrow.eq_mk]) := by
     apply Quiver.Hom.unop_inj
     simp
+  have : F.map (CostructuredArrow.mkPrecomp
+      (YonedaCollection.fst (counitForward F (unop t) x).val) f.unop.left).op
+      (F.map (eqToHom (by simp; rfl)) x) = _ :=
+    map_mkPrecomp_eqToHom (h := by simp)
   cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Backward direction of the counit. -/
-def counitBackward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) (s : CostructuredArrow yoneda A) :
+def counitBackward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)
+    (s : CostructuredArrow yoneda A) :
     OverArrows (yonedaCollectionPresheafToA F) s.hom → F.obj (op s) :=
   fun p => F.map (eqToHom (by simp [← CostructuredArrow.eq_mk])) p.val.snd
 
+set_option backward.isDefEq.respectTransparency false in
 lemma counitForward_counitBackward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)
     (s : CostructuredArrow yoneda A) : counitForward F s ∘ counitBackward F s = id :=
   funext fun p => OverArrows.ext <| YonedaCollection.ext (by simp) (by simp [counitBackward])
@@ -544,21 +572,25 @@ lemma counitBackward_counitForward (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ T
 
 /-- Intermediate stage of assembling the counit. -/
 @[simps]
-def counitAuxAux (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) (s : CostructuredArrow yoneda A) :
+def counitAuxAux (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v)
+    (s : CostructuredArrow yoneda A) :
     F.obj (op s) ≅ OverArrows (yonedaCollectionPresheafToA F) s.hom where
-  hom := counitForward F s
-  inv := counitBackward F s
-  hom_inv_id := counitBackward_counitForward F s
-  inv_hom_id := counitForward_counitBackward F s
+  hom := ↾(counitForward F s)
+  inv := ↾(counitBackward F s)
+  hom_inv_id := ConcreteCategory.ext (TypeCat.Fun.ext (counitBackward_counitForward F s))
+  inv_hom_id := ConcreteCategory.ext (TypeCat.Fun.ext (counitForward_counitBackward F s))
 
+set_option backward.defeqAttrib.useBackward true in
 /-- Intermediate stage of assembling the counit. -/
 @[simps! hom]
 def counitAux (F : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :
     F ≅ restrictedYonedaObj (yonedaCollectionPresheafToA F) :=
   NatIso.ofComponents (fun s => counitAuxAux F s.unop) (by cat_disch)
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The counit of the equivalence we're constructing. -/
-def counit (A : Cᵒᵖ ⥤ Type v) : (costructuredArrowPresheafToOver A ⋙ restrictedYoneda A) ≅ 𝟭 _ :=
+def counit (A : Cᵒᵖ ⥤ Type v) :
+    (costructuredArrowPresheafToOver A ⋙ restrictedYoneda A) ≅ 𝟭 _ :=
   Iso.symm <| NatIso.ofComponents counitAux (by cat_disch)
 
 end counit
@@ -573,7 +605,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then we have an equivalence between p
 triangle involving this equivalence, see
 `CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow`.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def overEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     Over A ≌ ((CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :=
   .mk (restrictedYoneda A) (costructuredArrowPresheafToOver A) (unit A) (counit A)
@@ -583,7 +615,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then the Yoneda embedding for
 `CostructuredArrow yoneda A` factors through `Over A` via a forgetful functor and an
 equivalence.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     CostructuredArrow.toOver yoneda A ⋙ (overEquivPresheafCostructuredArrow A).functor ≅ yoneda :=
   toOverYonedaCompRestrictedYoneda A
@@ -607,8 +639,8 @@ def CostructuredArrow.toOverCompYoneda (A : Cᵒᵖ ⥤ Type v) (T : Over A) :
 theorem CostructuredArrow.overEquivPresheafCostructuredArrow_inverse_map_toOverCompYoneda
     {A : Cᵒᵖ ⥤ Type v} {T : Over A} {X : CostructuredArrow yoneda A}
     (f : (CostructuredArrow.toOver yoneda A).obj X ⟶ T) :
-    (overEquivPresheafCostructuredArrow A).inverse.map
-      (((CostructuredArrow.toOverCompYoneda A T).hom.app (op X) f)) =
+    dsimp% (overEquivPresheafCostructuredArrow A).inverse.map
+      ((CostructuredArrow.toOverCompYoneda A T).hom.app (op X) f) =
       (CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow A).isoCompInverse.inv.app X ≫
         f ≫ (overEquivPresheafCostructuredArrow A).unit.app T := by
   simp [CostructuredArrow.toOverCompYoneda]
@@ -617,7 +649,7 @@ theorem CostructuredArrow.overEquivPresheafCostructuredArrow_inverse_map_toOverC
 theorem CostructuredArrow.overEquivPresheafCostructuredArrow_functor_map_toOverCompYoneda
     {A : Cᵒᵖ ⥤ Type v} {T : Over A} {X : CostructuredArrow yoneda A}
     (f : yoneda.obj X ⟶ (overEquivPresheafCostructuredArrow A).functor.obj T) :
-    (overEquivPresheafCostructuredArrow A).functor.map
+    dsimp% (overEquivPresheafCostructuredArrow A).functor.map
       (((CostructuredArrow.toOverCompYoneda A T).inv.app (op X) f)) =
       (CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow A).hom.app X ≫ f := by
   simp [CostructuredArrow.toOverCompYoneda]
@@ -641,7 +673,7 @@ def CostructuredArrow.toOverCompCoyoneda (A : Cᵒᵖ ⥤ Type v) :
 theorem CostructuredArrow.overEquivPresheafCostructuredArrow_inverse_map_toOverCompCoyoneda
     {A : Cᵒᵖ ⥤ Type v} {T : Over A} {X : CostructuredArrow yoneda A}
     (f : (CostructuredArrow.toOver yoneda A).obj X ⟶ T) :
-    (overEquivPresheafCostructuredArrow A).inverse.map
+    dsimp% (overEquivPresheafCostructuredArrow A).inverse.map
       (((CostructuredArrow.toOverCompCoyoneda A).hom.app (op X)).app T f) =
       (CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow A).isoCompInverse.inv.app X ≫
         f ≫ (overEquivPresheafCostructuredArrow A).unit.app T := by
@@ -651,7 +683,7 @@ theorem CostructuredArrow.overEquivPresheafCostructuredArrow_inverse_map_toOverC
 theorem CostructuredArrow.overEquivPresheafCostructuredArrow_functor_map_toOverCompCoyoneda
     {A : Cᵒᵖ ⥤ Type v} {T : Over A} {X : CostructuredArrow yoneda A}
     (f : yoneda.obj X ⟶ (overEquivPresheafCostructuredArrow A).functor.obj T) :
-    (overEquivPresheafCostructuredArrow A).functor.map
+    dsimp% (overEquivPresheafCostructuredArrow A).functor.map
       (((CostructuredArrow.toOverCompCoyoneda A).inv.app (op X)).app T f) =
       (CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow A).hom.app X ≫ f := by
   simp [CostructuredArrow.toOverCompCoyoneda]

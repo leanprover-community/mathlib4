@@ -13,13 +13,13 @@ public import Mathlib.Data.Nat.Sqrt
 # `IsSquare` and `Even` for natural numbers
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists MonoidWithZero DenselyOrdered
 
 namespace Nat
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℕ}
 

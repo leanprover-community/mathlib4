@@ -18,7 +18,7 @@ and `c : M`, then `(.mk c : Mᵈᵐᵃ) • [f]` is represented by the function 
 We also prove basic properties of this action.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory Filter
 open scoped ENNReal
@@ -37,7 +37,7 @@ instance : SMul Mᵈᵐᵃ (Lp E p μ) where
   smul c f := Lp.compMeasurePreserving (mk.symm c • ·) (measurePreserving_smul _ _) f
 
 @[to_additive (attr := simp)]
-theorem smul_Lp_val (c : Mᵈᵐᵃ) (f : Lp E p μ) : (c • f).1 = c • f.1 := rfl
+theorem smul_Lp_val (c : Mᵈᵐᵃ) (f : Lp E p μ) : (c • f).val = c • f.val := rfl
 
 @[to_additive]
 theorem smul_Lp_ae_eq (c : Mᵈᵐᵃ) (f : Lp E p μ) : c • f =ᵐ[μ] (f <| mk.symm c • ·) :=
@@ -56,10 +56,10 @@ theorem smul_Lp_const [IsFiniteMeasure μ] (c : Mᵈᵐᵃ) (a : E) :
 
 @[to_additive]
 theorem mk_smul_indicatorConstLp (c : M)
-    {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (b : E) :
+    {s : Set α} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (b : E) :
     mk c • indicatorConstLp p hs hμs b =
-      indicatorConstLp p (hs.preimage <| measurable_const_smul c)
-        (by rwa [SMulInvariantMeasure.measure_preimage_smul c hs]) b :=
+      indicatorConstLp p (hs.preimage <| (measurePreserving_smul c μ).quasiMeasurePreserving)
+        (by rwa [measure_preimage_smul_of_nullMeasurableSet hs c]) b :=
   rfl
 
 instance [SMul N α] [SMulCommClass M N α] [SMulInvariantMeasure N α μ] [MeasurableConstSMul N α] :
@@ -104,8 +104,10 @@ theorem norm_smul_Lp (c : Mᵈᵐᵃ) (f : Lp E p μ) : ‖c • f‖ = ‖f‖ 
   Lp.norm_compMeasurePreserving _ _
 
 @[to_additive (attr := simp)]
-theorem nnnorm_smul_Lp (c : Mᵈᵐᵃ) (f : Lp E p μ) : ‖c • f‖₊ = ‖f‖₊ :=
+theorem nnNorm_smul_Lp (c : Mᵈᵐᵃ) (f : Lp E p μ) : ‖c • f‖₊ = ‖f‖₊ :=
   NNReal.eq <| Lp.norm_compMeasurePreserving _ _
+
+@[to_additive (attr := deprecated (since := "2026-10-31"))] alias nnnorm_smul_Lp := nnNorm_smul_Lp
 
 @[to_additive (attr := simp)]
 theorem dist_smul_Lp (c : Mᵈᵐᵃ) (f g : Lp E p μ) : dist (c • f) (c • g) = dist f g := by

@@ -5,17 +5,18 @@ Authors: Robin Böhne, Wojciech Nawrocki, Patrick Massot, Aaron Liu
 -/
 module
 
-public import Mathlib.Lean.Name
-public import Mathlib.Tactic.Widget.SelectPanelUtils
-public import ProofWidgets.Component.OfRpcMethod
-public import Lean.Server.Rpc.RequestHandling
-public import ProofWidgets.Component.Basic
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
+public meta import Mathlib.Lean.Name
+public meta import ProofWidgets.Component.Basic
+public import Mathlib.Tactic.Widget.SelectPanelUtils
+
+import ProofWidgets.Component.Basic
+import ProofWidgets.Component.OfRpcMethod
 
 /-! # Conv widget
 
 This is a slightly improved version of one of the examples that used to be
-in the ProofWidget library. It defines a `conv?` tactic that displays a widget panel
+in the ProofWidgets library. It defines a `conv?` tactic that displays a widget panel
 allowing to generate a `conv` call zooming to the subexpression selected in the goal.
 -/
 
@@ -148,7 +149,7 @@ where
     | _ =>
       if let some n := n then do -- found the argument (it is `acc[n]`)
         let bis : Array BinderInfo :=
-          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).map (·.bInfo)
+          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).2.map (·.bInfo)
         if bis[n]? == some .default then -- explicit argument
           -- find the number of explicit arguments between the head and this arg (inclusive)
           arg ((bis.take n).count .default + 1)
@@ -166,7 +167,7 @@ public def Path.ofSubExprPos (expr : Expr) (pos : SubExpr.Pos) : MetaM Path :=
 
 open Lean.Parser.Tactic.Conv in
 /--
-Given a `path : Path` and `xs : TSepArray ``enterArg ","`, generate the `conv` syntax
+Given a `path : Path` and ```xs : TSepArray ``enterArg ","```, generate the `conv` syntax
 corresponding to `enter [xs,*]` followed by traversing `path`. If `loc` is `some fvar`,
 start with `conv at fvar =>`, otherwise if `loc` is `none` start with `conv =>`.
 -/

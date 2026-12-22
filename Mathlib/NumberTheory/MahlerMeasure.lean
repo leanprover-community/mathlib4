@@ -5,14 +5,14 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
-public import Mathlib.Algebra.Polynomial.OfFn
-public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
-public import Mathlib.Data.Pi.Interval
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 public import Mathlib.RingTheory.SimpleRing.Principal
+
+import Mathlib.Algebra.Polynomial.OfFn
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Data.Pi.Interval
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 
 /-!
 # Mahler measure of integer polynomials
@@ -21,14 +21,15 @@ The main purpose of this file is to prove some facts about the Mahler measure of
 polynomials, in particular Northcott's Theorem for the Mahler measure.
 
 ## Main results
-- `Polynomial.finite_mahlerMeasure_le`: Northcott's Theorem: the set of integer polynomials of
+
+* `Polynomial.finite_mahlerMeasure_le`: Northcott's Theorem: the set of integer polynomials of
   degree at most `n` and Mahler measure at most `B` is finite.
-- `Polynomial.card_mahlerMeasure_le_prod`: an upper bound on the number of integer polynomials
+* `Polynomial.card_mahlerMeasure_le_prod`: an upper bound on the number of integer polynomials
   of degree at most `n` and Mahler measure at most `B`.
-- `Polynomial.cyclotomic_mahlerMeasure_eq_one`: the Mahler measure of a cyclotomic polynomial is 1.
-- `Polynomial.pow_eq_one_of_mahlerMeasure_eq_one`: if an integer polynomial has Mahler measure equal
+* `Polynomial.cyclotomic_mahlerMeasure_eq_one`: the Mahler measure of a cyclotomic polynomial is 1.
+* `Polynomial.pow_eq_one_of_mahlerMeasure_eq_one`: if an integer polynomial has Mahler measure equal
   to 1, then all its complex nonzero roots are roots of unity.
-- `Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: if an integer non-constant polynomial has
+* `Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: if an integer non-constant polynomial has
   Mahler measure equal to 1 and is not a multiple of X, then it is divisible by a cyclotomic
   polynomial.
 -/
@@ -41,7 +42,7 @@ open Int
 
 lemma one_le_mahlerMeasure_of_ne_zero {p : ℤ[X]} (hp : p ≠ 0) :
     1 ≤ (p.map (castRingHom ℂ)).mahlerMeasure := by
-  apply le_trans _ (p.map (castRingHom ℂ)).leading_coeff_le_mahlerMeasure
+  apply le_trans _ (p.map (castRingHom ℂ)).leadingCoeff_le_mahlerMeasure
   rw [leadingCoeff_map_of_injective (castRingHom ℂ).injective_int, eq_intCast]
   norm_cast
   exact one_le_abs <| leadingCoeff_ne_zero.mpr hp
@@ -61,15 +62,12 @@ theorem ncard_boxPoly : (boxPoly n B₁ B₂).ncard = ∏ i, (⌊B₂ i⌋ - ⌈
       simpa using ⟨fun i ↦ ceil_le.mpr (prop i).1, fun i ↦ le_floor.mpr (prop i).2⟩
     · refine ⟨Nat.le_of_lt_succ <| ofFn_natDegree_lt (Nat.le_add_left 1 n) p.val, fun i ↦ ?_⟩
       have prop := Finset.mem_Icc.mp p.property
-      rw [ofFn_coeff_eq_val_of_lt _ i.2]
+      rw [ofFn_coeff_eq_val_of_lt _ i.isLt]
       exact ⟨ceil_le.mp (prop.1 i), le_floor.mp (prop.2 i)⟩
     · grind [boxPoly, ofFn_comp_toFn_eq_id_of_natDegree_lt]
     · grind [toFn_comp_ofFn_eq_id]
   · norm_cast
     grind [Pi.card_Icc, card_Icc]
-
-@[deprecated (since := "2026-02-02")]
-alias card_eq_of_natDegree_le_of_coeff_le := ncard_boxPoly
 
 open NNReal
 
@@ -141,7 +139,7 @@ lemma norm_leadingCoeff_eq_one_of_mahlerMeasure_eq_one :
     ‖(p.map (castRingHom ℂ)).leadingCoeff‖ = 1 := by
   rcases eq_or_ne p 0 with _ | hp
   · simp_all
-  have h_ineq := h ▸ (leading_coeff_le_mahlerMeasure <| p.map (castRingHom ℂ))
+  have h_ineq := h ▸ (leadingCoeff_le_mahlerMeasure <| p.map (castRingHom ℂ))
   rw [leadingCoeff_map_of_injective (castRingHom ℂ).injective_int, eq_intCast] at ⊢ h_ineq
   norm_cast at ⊢ h_ineq
   grind [leadingCoeff_eq_zero]
@@ -224,7 +222,7 @@ theorem cyclotomic_dvd_of_mahlerMeasure_eq_one (hX : ¬ X ∣ p) (hpdeg : p.degr
   obtain ⟨z, _⟩ := Splits.exists_eval_eq_zero (IsAlgClosed.splits <| p.map (castRingHom ℂ))
     hpdegC
   have hz₀ : z ≠ 0 := by
-    contrapose! hX
+    contrapose hX
     simp_all [X_dvd_iff, coeff_zero_eq_aeval_zero]
   have h_z_root : z ∈ p.aroots ℂ := by aesop
   obtain ⟨m, h_m_pos, h_prim⟩ := isPrimitiveRoot_of_mahlerMeasure_eq_one h hz₀ h_z_root

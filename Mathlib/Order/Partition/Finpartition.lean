@@ -5,14 +5,13 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Data.Finset.Lattice.Prod
-public import Mathlib.Data.Finset.Pairwise
-public import Mathlib.Data.Fintype.Powerset
-public import Mathlib.Data.Setoid.Basic
-public import Mathlib.Order.Atoms
-public import Mathlib.Order.SupIndep
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Finset.Pairwise
+public import Mathlib.Data.Finset.Preimage
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Order.Atoms
+public import Mathlib.Order.Partition.Basic
+public import Mathlib.Order.Setoid.Basic
 
 /-!
 # Finite partitions
@@ -26,6 +25,7 @@ purely order theoretically in Sperner theory.
 ## Constructions
 
 We provide many ways to build finpartitions:
+
 * `Finpartition.ofErase`: Builds a finpartition by erasing `⊥` for you.
 * `Finpartition.ofSubset`: Builds a finpartition from a subset of the parts of a previous
   finpartition.
@@ -33,6 +33,7 @@ We provide many ways to build finpartitions:
 * `Finpartition.indiscrete`: The indiscrete, aka trivial, aka pure, finpartition made of a single
   part.
 * `Finpartition.discrete`: The discrete finpartition of `s : Finset α` made of singletons.
+* `Finpartition.toSubtype`: Turns a finpartition of a type to one of a subtype.
 * `Finpartition.bind`: Puts together the finpartitions of the parts of a finpartition into a new
   finpartition.
 * `Finpartition.extend`: Extends a finpartition of `a` to a finpartition of `a ⊔ b` by adding `b`
@@ -41,6 +42,8 @@ We provide many ways to build finpartitions:
   by adding `b \ a` as a new part (if nonempty).
 * `Finpartition.restrict`: Restricts a finpartition of `a` to `b` where `b ≤ a` by intersecting
   each part with `b`.
+* `Finpartition.ofPairwiseDisjoint`: Builds a finpartition from a finset `parts` of pairwise
+  disjoint elements.
 * `Finpartition.combine`: Combines a family of partitions of pairwise disjoint elements into a
   partition of their sup.
 * `Finpartition.ofExistsUnique`: Builds a finpartition from a collection of parts such that each
@@ -71,7 +74,6 @@ The specialisation to `Finset α` could be generalised to atomistic orders.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
@@ -115,6 +117,12 @@ def ofSubset {a b : α} (P : Finpartition a) {parts : Finset α} (subset : parts
     sup_parts := sup_parts
     bot_notMem := fun h ↦ P.bot_notMem (subset h) }
 
+lemma sum_ofSubset_eq_sum {a b : α} (P : Finpartition a) {parts : Finset α}
+    (subset : parts ⊆ P.parts) (sup_parts : parts.sup id = b)
+    {X : Type*} [AddCommMonoid X] (f : α → X) (hf : ∀ p ∈ P.parts, p ∉ parts → f p = 0) :
+    ∑ p ∈ (P.ofSubset subset sup_parts).parts, f p = ∑ p ∈ P.parts, f p :=
+  Finset.sum_subset subset hf
+
 /-- Changes the type of a finpartition to an equal one. -/
 @[simps]
 def copy {a b : α} (P : Finpartition a) (h : a = b) : Finpartition b where
@@ -123,7 +131,6 @@ def copy {a b : α} (P : Finpartition a) (h : a = b) : Finpartition b where
   sup_parts := h ▸ P.sup_parts
   bot_notMem := P.bot_notMem
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Transfer a finpartition over an order isomorphism. -/
 def map {β : Type*} [Lattice β] [OrderBot β] {a : α} (e : α ≃o β) (P : Finpartition a) :
     Finpartition (e a) where
@@ -188,6 +195,24 @@ theorem ne_bot {b : α} (hb : b ∈ P.parts) : b ≠ ⊥ := by
 protected theorem disjoint : (P.parts : Set α).PairwiseDisjoint id :=
   P.supIndep.pairwiseDisjoint
 
+section Apply
+
+variable {β : Type*} {f : α → β}
+
+/-- The `sup` of a sup-bot-preserving map `f` over the parts of a `Finpartition` equals `f a`. -/
+theorem sup_parts_apply [SemilatticeSup β] [OrderBot β] (hf : ∀ x y, f (x ⊔ y) = f x ⊔ f y)
+    (hbot : f ⊥ = ⊥) : P.parts.sup f = f a :=
+  (apply_sup_eq_sup_comp f hf hbot).symm.trans (congrArg f P.sup_parts)
+
+/-- Parts of a `Finpartition` are pairwise disjoint under an inf-bot-preserving map. -/
+theorem pairwiseDisjoint_apply [SemilatticeInf β] [OrderBot β] (hf : ∀ x y, f (x ⊓ y) = f x ⊓ f y)
+    (hbot : f ⊥ = ⊥) : (P.parts : Set α).PairwiseDisjoint f := by
+  intro _ hx _ hy hxy
+  have := (P.disjoint hx hy hxy).eq_bot
+  simp_all [disjoint_iff, ← hf]
+
+end Apply
+
 variable {P}
 
 @[simp]
@@ -232,11 +257,10 @@ abbrev _root_.IsAtom.uniqueFinpartition (ha : IsAtom a) : Unique (Finpartition a
 
 instance [Fintype α] [DecidableEq α] (a : α) : Fintype (Finpartition a) :=
   @Fintype.ofSurjective { p : Finset α // p.SupIndep id ∧ p.sup id = a ∧ ⊥ ∉ p } (Finpartition a) _
-    (Subtype.fintype _) (fun i ↦ ⟨i.1, i.2.1, i.2.2.1, i.2.2.2⟩) fun ⟨_, y, z, w⟩ ↦
-    ⟨⟨_, y, z, w⟩, rfl⟩
+    (Subtype.fintype _) (fun i ↦ ⟨i.val, i.property.1, i.property.2.1, i.property.2.2⟩)
+    fun ⟨_, y, z, w⟩ ↦ ⟨⟨_, y, z, w⟩, rfl⟩
 
 /-! ### Refinement order -/
-
 
 section Order
 
@@ -271,6 +295,12 @@ instance [Decidable (a = ⊥)] : OrderTop (Finpartition a) where
       simpa [h, P.ne_bot hx] using P.le hx
     · exact fun b hb ↦ ⟨a, mem_singleton_self _, P.le hb⟩
 
+@[simp]
+theorem mem_parts_top {b : α} [Decidable (a = ⊥)] :
+    b ∈ (⊤ : Finpartition a).parts ↔ b = a ∧ b ≠ ⊥ := by
+  simp only [Top.top]
+  split_ifs <;> simp +contextual [*]
+
 theorem parts_top_subset (a : α) [Decidable (a = ⊥)] : (⊤ : Finpartition a).parts ⊆ {a} := by
   intro b hb
   have hb : b ∈ Finpartition.parts (dite _ _ _) := hb
@@ -302,17 +332,61 @@ theorem exists_le_of_le {a b : α} {P Q : Finpartition a} (h : P ≤ Q) (hb : b 
   exact Q.supIndep (erase_subset _ _) hb (notMem_erase _ _)
 
 theorem card_mono {a : α} {P Q : Finpartition a} (h : P ≤ Q) : #Q.parts ≤ #P.parts := by
-  classical
   have : ∀ b ∈ Q.parts, ∃ c ∈ P.parts, c ≤ b := fun b ↦ exists_le_of_le h
   choose f hP hf using this
   rw [← card_attach]
-  refine card_le_card_of_injOn (fun b ↦ f _ b.2) (fun b _ ↦ hP _ b.2) fun b _ c _ h ↦ ?_
+  refine card_le_card_of_injOn (fun b ↦ f _ b.property) (fun b _ ↦ hP _ b.property)
+    fun b _ c _ h ↦ ?_
   exact
     Subtype.coe_injective
-      (Q.disjoint.elim b.2 c.2 fun H ↦
-        P.ne_bot (hP _ b.2) <| disjoint_self.1 <| H.mono (hf _ b.2) <| h.le.trans <| hf _ c.2)
+      (Q.disjoint.elim b.property c.property fun H ↦
+        P.ne_bot (hP _ b.property) <| disjoint_self.1 <|
+          H.mono (hf _ b.property) <| h.le.trans <| hf _ c.property)
 
 end Order
+
+section ToSubtype
+
+variable {s : α} (P : Finpartition s) {Pr : α → Prop}
+  (Prsup : ∀ ⦃s t : α⦄, Pr s → Pr t → Pr (s ⊔ t)) (Prinf : ∀ ⦃s t : α⦄, Pr s → Pr t → Pr (s ⊓ t))
+  (Prbot : Pr (⊥ : α)) (hs : Pr s) (hP : ∀ p ∈ P.parts, Pr p)
+
+/-- A `Finpartition` constructor in `Subtype Pr` for `Pr : Set X → Prop` such that `Pr` is closed
+under intersection and union and `Pr ⊥` holds from a `P : Finpartition s` with explicit assumptions
+that `Pr s` and `Pr p` for each part `p`. -/
+noncomputable def toSubtype :
+    letI : Lattice (Subtype Pr) := Subtype.lattice Prsup Prinf
+    letI : OrderBot (Subtype Pr) := Subtype.orderBot Prbot
+    Finpartition (⟨s, hs⟩ : Subtype Pr) :=
+  letI : Lattice (Subtype Pr) := Subtype.lattice Prsup Prinf
+  letI : OrderBot (Subtype Pr) := Subtype.orderBot Prbot
+  { parts := preimage P.parts Subtype.val Subtype.val_injective.injOn
+    supIndep t ht i hi hi' := by
+      classical
+      have : (fun (i : Subtype Pr) => (id i).val) = id ∘ Subtype.val := rfl
+      rw [disjoint_subtype_iff Prinf Prbot, sup_coe, this, ← sup_image t Subtype.val id]
+      · apply P.supIndep
+        · simpa [image_subset_iff_subset_preimage] using ht
+        · simpa using hi
+        · simpa [i.property] using hi'
+      exact Prsup
+    sup_parts := by
+      simpa [Finset.sup_preimage_val_id Prsup Prbot hP] using P.sup_parts
+    bot_notMem := by simpa [mem_preimage, Subtype.coe_bot Prbot] using P.bot_notMem }
+
+@[simp]
+lemma mem_toSubtype_iff (p : Subtype Pr) :
+    letI : Lattice (Subtype Pr) := Subtype.lattice Prsup Prinf
+    letI : OrderBot (Subtype Pr) := Subtype.orderBot Prbot
+    p ∈ (toSubtype P Prsup Prinf Prbot hs hP).parts ↔ p.val ∈ P.parts := by simp [toSubtype]
+
+lemma sum_eq_sum_finpartition_subtype {X : Type*} [AddCommMonoid X] (f : α → X) :
+    letI : Lattice (Subtype Pr) := Subtype.lattice Prsup Prinf
+    letI : OrderBot (Subtype Pr) := Subtype.orderBot Prbot
+    ∑ p ∈ P.parts, f p = ∑ p ∈ (Finpartition.toSubtype P Prsup Prinf Prbot hs hP).parts, f p := by
+  apply Finset.sum_bij (fun p hpP => ⟨p, hP p hpP⟩) <;> simp
+
+end ToSubtype
 
 end Lattice
 
@@ -369,7 +443,7 @@ instance : SemilatticeInf (Finpartition a) :=
 def restrict (P : Finpartition a) (hb : b ≤ a) : Finpartition b where
   parts := (P.parts.image (· ⊓ b)).erase ⊥
   supIndep := supIndep_iff_pairwiseDisjoint.mpr fun x hx y hy hxy => by
-    simp only [coe_erase, coe_image, Set.mem_diff, Set.mem_image, Set.mem_singleton_iff] at hx hy
+    simp only [coe_erase, coe_image, Set.mem_sdiff, Set.mem_image, Set.mem_singleton_iff] at hx hy
     obtain ⟨⟨px, hpx, rfl⟩, _⟩ := hx
     obtain ⟨⟨py, hpy, rfl⟩, _⟩ := hy
     simpa [Function.onFun, id_eq]
@@ -379,6 +453,39 @@ def restrict (P : Finpartition a) (hb : b ≤ a) : Finpartition b where
     have : P.parts.sup (fun x => x) = a := P.sup_parts
     rw [this, inf_eq_right.mpr hb]
   bot_notMem := notMem_erase _ _
+
+@[simp]
+theorem parts_restrict (P : Finpartition a) (hb : b ≤ a) :
+    (P.restrict hb).parts = (P.parts.image (· ⊓ b)).erase ⊥ :=
+  rfl
+
+@[gcongr]
+theorem restrict_mono {P Q : Finpartition a} (hb : b ≤ a) (hPQ : P ≤ Q) :
+    P.restrict hb ≤ Q.restrict hb := by
+  intro x hx
+  simp_rw [parts_restrict, mem_erase, mem_image] at hx ⊢
+  obtain ⟨h, x, hx, rfl⟩ := hx
+  obtain ⟨y, hy, hxy⟩ := hPQ hx
+  exact ⟨y ⊓ b, ⟨ne_bot_of_le_ne_bot h (by gcongr), y, hy, rfl⟩, by gcongr⟩
+
+@[simp]
+theorem restrict_top (hb : b ≤ a) : restrict ⊤ hb = ⊤ := by
+  simp_rw [Top.top]
+  rcases eq_or_ne b ⊥ with rfl | hb'
+  · exact Subsingleton.elim ..
+  rw [dite_eq_right (ne_bot_of_le_ne_bot hb' hb), dite_eq_right hb']
+  ext1
+  simp_rw [parts_restrict, indiscrete_parts, image_singleton, inf_eq_right.mpr hb,
+    erase_eq_of_notMem (mem_singleton.not.mpr hb'.symm)]
+
+theorem restrict_inf (P Q : Finpartition a) (hb : b ≤ a) :
+    (P ⊓ Q).restrict hb = P.restrict hb ⊓ Q.restrict hb := by
+  refine le_antisymm (Monotone.map_inf_le (fun _ _ => restrict_mono hb) _ _) (fun x => ?_)
+  simp only [parts_inf, parts_restrict, mem_erase, mem_image, mem_product, Prod.exists]
+  rintro ⟨h, -, -, ⟨⟨-, y, hy, rfl⟩, ⟨-, z, hz, rfl⟩⟩, rfl⟩
+  exact ⟨y ⊓ z ⊓ b, ⟨by ac_nf at h ⊢, y ⊓ z,
+    ⟨ne_bot_of_le_ne_bot h <| inf_le_inf inf_le_left inf_le_left, y, z, ⟨hy, hz⟩, rfl⟩, rfl⟩,
+    by ac_nf⟩
 
 /-- The sum of a set-valued function over restricted partition parts equals the sum over original
 parts with `f (· ⊓ b)`, provided `f ⊥ = 0` (so bottom terms don't contribute). -/
@@ -396,8 +503,22 @@ lemma sum_restrict (P : Finpartition a) (hb : b ≤ a) {M : Type*} [AddCommMonoi
   have hz : ∑ x ∈ P.parts.filter (¬ · ⊓ b ≠ ⊥), f (x ⊓ b) = 0 := Finset.sum_eq_zero fun x hx => by
     simp only [ne_eq, Decidable.not_not, Finset.mem_filter] at hx
     rw [hx.2, hf]
-  simp only [restrict, heq, ← Finset.sum_filter_add_sum_filter_not P.parts (· ⊓ b ≠ ⊥), hz,
+  simp only [parts_restrict, heq, ← Finset.sum_filter_add_sum_filter_not P.parts (· ⊓ b ≠ ⊥), hz,
     Finset.sum_image hinj, add_zero]
+
+/-- A `Finpartition` constructor of `parts.sup id` from a finset `parts` of pairwise disjoint
+elements. Any `⊥` elements in `parts` are erased. -/
+@[deprecated ofErase +typeChanged (since := "2026-10-01"), simps! parts]
+def ofPairwiseDisjoint (parts : Finset α) (hdisjoint : (parts : Set α).PairwiseDisjoint id) :
+    Finpartition (parts.sup id) :=
+  ofErase parts hdisjoint.supIndep rfl
+
+@[deprecated Finset.sum_erase +typeChanged (since := "2026-10-01")]
+lemma sum_ofPairwiseDisjoint_eq_sum {parts : Finset α}
+    (hdisjoint : (parts : Set α).PairwiseDisjoint id)
+    {X : Type*} [AddCommMonoid X] {f : α → X} (hf : f ⊥ = 0) :
+    ∑ p ∈ (ofPairwiseDisjoint parts hdisjoint).parts, f p = ∑ p ∈ parts, f p :=
+  parts.sum_erase hf
 
 end DistribLattice
 
@@ -416,7 +537,7 @@ def combine {ι : Type*} {I : Finset ι} {a : ι → α} (P : ∀ i, Finpartitio
     rw [sup_biUnion]
     exact sup_congr rfl fun i _ => (P i).sup_parts
   bot_notMem := by
-    rw [mem_biUnion]; push_neg; exact fun i _ => (P i).bot_notMem
+    rw [mem_biUnion]; push Not; exact fun i _ => (P i).bot_notMem
 
 /-- The sum of a set-valued function over a combined partition equals the sum of sums over component
 partitions. -/
@@ -438,7 +559,7 @@ variable {P : Finpartition a} {Q : ∀ i ∈ P.parts, Finpartition i}
 finpartition of `a` obtained by juxtaposing all the subpartitions. -/
 @[simps! parts]
 def bind (P : Finpartition a) (Q : ∀ i ∈ P.parts, Finpartition i) : Finpartition a :=
-  (combine (fun i : P.parts => Q i.1 i.2) P.supIndep.attach).copy <| by
+  (combine (fun i : P.parts => Q i.val i.property) P.supIndep.attach).copy <| by
     rw [Finset.sup_attach (f := fun x => x), ← Function.id_def, P.sup_parts]
 
 theorem mem_bind : b ∈ (P.bind Q).parts ↔ ∃ A hA, b ∈ (Q A hA).parts := by
@@ -450,7 +571,7 @@ theorem mem_bind : b ∈ (P.bind Q).parts ↔ ∃ A hA, b ∈ (Q A hA).parts := 
     exact ⟨⟨A, hA⟩, mem_attach _ ⟨A, hA⟩, h⟩
 
 theorem card_bind (Q : ∀ i ∈ P.parts, Finpartition i) :
-    #(P.bind Q).parts = ∑ A ∈ P.parts.attach, #(Q _ A.2).parts := by
+    #(P.bind Q).parts = ∑ A ∈ P.parts.attach, #(Q _ A.property).parts := by
   apply card_biUnion
   rintro ⟨b, hb⟩ - ⟨c, hc⟩ - hbc
   rw [Function.onFun, Finset.disjoint_left]
@@ -459,7 +580,7 @@ theorem card_bind (Q : ∀ i ∈ P.parts, Finpartition i) :
   exact
     (Q b hb).ne_bot hdb
       (eq_bot_iff.2 <|
-        (le_inf ((Q b hb).le hdb) <| (Q c hc).le hdc).trans <| (P.disjoint hb hc hbc).le_bot)
+        (le_inf ((Q b hb).le hdb) <| (Q c hc).le hdc).trans (P.disjoint hb hc hbc).le_bot)
 
 end Bind
 
@@ -518,12 +639,69 @@ lemma parts_subset_extendOfLE (hab : a ≤ b) : P.parts ⊆ (P.extendOfLE hab).p
   · cases le_antisymm (sdiff_eq_bot_iff.mp hr) hab; rfl
   · exact Finset.subset_insert _ _
 
+lemma mem_parts_or_eq_sdiff_of_mem_extendOfLE (hab : a ≤ b) {p : α}
+    (hp : p ∈ (P.extendOfLE hab).parts) : p ∈ P.parts ∨ p = b \ a := by
+  by_cases h : a < b
+  · simp_all [parts_extendOfLE_of_lt _ h, mem_insert, Or.comm]
+  · left
+    simpa [parts_extendOfLE_of_eq _ (LE.le.eq_of_not_lt hab h)] using hp
+
 end GeneralizedBooleanAlgebra
+
+section CompleteLattice
+
+variable [CompleteLattice α] {a : α}
+
+/-- Converts a `Finpartition` into a `Partition`. -/
+def toPartition (P : Finpartition a) : Partition a where
+  parts := P.parts
+  sSupIndep' := P.supIndep.sSupIndep
+  bot_notMem' := P.bot_notMem
+  sSup_eq' := by rw [← Finset.sup_id_eq_sSup, P.sup_parts]
+
+@[simp]
+theorem coe_toPartition (P : Finpartition a) : (P.toPartition : Set α) = P.parts :=
+  rfl
+
+@[simp]
+theorem mem_toPartition (P : Finpartition a) {y : α} : y ∈ P.toPartition ↔ y ∈ P.parts :=
+  .rfl
+
+@[simp]
+theorem toPartition_le_toPartition {P Q : Finpartition a} : P.toPartition ≤ Q.toPartition ↔ P ≤ Q :=
+  .rfl
+
+theorem toPartition_injective : Function.Injective (toPartition (a := a)) :=
+  .of_eq_imp_le fun h ↦ toPartition_le_toPartition.mpr h.le
+
+@[gcongr]
+theorem strictMono_toPartition : StrictMono (toPartition (a := a)) :=
+  strictMono_of_le_iff_le fun _ _ ↦ toPartition_le_toPartition.symm
+
+instance : CanLift (Partition a) (Finpartition a) toPartition (fun P ↦ (P : Set α).Finite) where
+  prf := by
+    rintro ⟨s, hs₁, hs₂, rfl⟩ h
+    lift s to Finset α using h
+    exact ⟨⟨s, hs₁.supIndep, s.sup_id_eq_sSup, hs₂⟩, rfl⟩
+
+@[simp]
+theorem toPartition_top [Decidable (a = ⊥)] : (⊤ : Finpartition a).toPartition = ⊤ := by
+  ext
+  rw [mem_toPartition, mem_parts_top, Partition.mem_top_iff]
+
+end CompleteLattice
+
+@[simp]
+theorem toPartition_inf [Order.Frame α] [DecidableEq α] {x : α} (P Q : Finpartition x) :
+    (P ⊓ Q).toPartition = P.toPartition ⊓ Q.toPartition := by
+  ext b
+  simp_rw [Partition.mem_inf_iff, mem_toPartition, parts_inf, Finset.mem_erase, Finset.mem_image,
+    Finset.mem_product, Prod.exists]
+  grind only
 
 end Finpartition
 
 /-! ### Finite partitions of finsets -/
-
 
 namespace Finpartition
 
@@ -532,7 +710,7 @@ variable [DecidableEq α] {s t u : Finset α} (P : Finpartition s) {a : α}
 lemma subset {a : Finset α} (ha : a ∈ P.parts) : a ⊆ s := P.le ha
 
 theorem nonempty_of_mem_parts {a : Finset α} (ha : a ∈ P.parts) : a.Nonempty :=
-  nonempty_iff_ne_empty.2 <| P.ne_bot ha
+  ne_empty_iff_nonempty.1 <| P.ne_bot ha
 
 @[simp]
 theorem empty_notMem_parts : ∅ ∉ P.parts := P.bot_notMem
@@ -644,9 +822,9 @@ theorem mem_part_iff_exists {b} : a ∈ P.part b ↔ ∃ p ∈ P.parts, a ∈ p 
     exact hap
 
 /-- Equivalence between a finpartition's parts as a dependent sum and the partitioned set. -/
-def equivSigmaParts : s ≃ Σ t : P.parts, t.1 where
-  toFun x := ⟨⟨P.part x.1, P.part_mem.2 x.2⟩, ⟨x, P.mem_part x.2⟩⟩
-  invFun x := ⟨x.2, mem_of_subset (P.le x.1.2) x.2.2⟩
+def equivSigmaParts : s ≃ Σ t : P.parts, t.val where
+  toFun x := ⟨⟨P.part x.val, P.part_mem.2 x.property⟩, ⟨x, P.mem_part x.property⟩⟩
+  invFun x := ⟨x.2, mem_of_subset (P.le x.1.property) x.2.property⟩
   left_inv x := by simp
   right_inv x := by
     ext e
@@ -655,13 +833,13 @@ def equivSigmaParts : s ≃ Σ t : P.parts, t.1 where
       rw [P.part_eq_of_mem mp mf]
     · simp
 
-lemma exists_enumeration : ∃ f : s ≃ Σ t : P.parts, Fin #t.1,
+lemma exists_enumeration : ∃ f : s ≃ Σ t : P.parts, Fin #t.val,
     ∀ a b : s, P.part a = P.part b ↔ (f a).1 = (f b).1 := by
-  use P.equivSigmaParts.trans ((Equiv.refl _).sigmaCongr (fun t ↦ t.1.equivFin))
+  use P.equivSigmaParts.trans ((Equiv.refl _).sigmaCongr (fun t ↦ t.val.equivFin))
   simp [equivSigmaParts, Equiv.sigmaCongr, Equiv.sigmaCongrLeft]
 
 theorem sum_card_parts : ∑ i ∈ P.parts, #i = #s := by
-  convert congr_arg Finset.card P.biUnion_parts
+  convert! congr($(P.biUnion_parts).card)
   rw [card_biUnion P.supIndep.pairwiseDisjoint]
   rfl
 
@@ -795,7 +973,7 @@ variable {F : Finset (Finset α)}
 theorem mem_atomise :
     t ∈ (atomise s F).parts ↔
       t.Nonempty ∧ ∃ Q ⊆ F, {i ∈ s | ∀ u ∈ F, u ∈ Q ↔ i ∈ u} = t := by
-  simp only [atomise, ofErase, bot_eq_empty, mem_erase, mem_image, nonempty_iff_ne_empty,
+  simp only [atomise, ofErase, bot_eq_empty, mem_erase, mem_image, ← ne_empty_iff_nonempty,
     mem_powerset]
 
 theorem atomise_empty (hs : s.Nonempty) : (atomise s ∅).parts = {s} := by

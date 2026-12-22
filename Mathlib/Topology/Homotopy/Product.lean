@@ -5,7 +5,6 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homotopy.Path
 
 /-!
@@ -20,34 +19,34 @@ path products commute with path composition, and that projection is the inverse
 of products.
 
 ## Definitions
+
 ### General homotopies
-- `ContinuousMap.Homotopy.pi homotopies`: Let f and g be a family of functions
+* `ContinuousMap.Homotopy.pi homotopies`: Let f and g be a family of functions
   indexed on I, such that for each i ∈ I, fᵢ and gᵢ are maps from A to Xᵢ.
   Let `homotopies` be a family of homotopies from fᵢ to gᵢ for each i.
   Then `Homotopy.pi homotopies` is the canonical homotopy
   from ∏ f to ∏ g, where ∏ f is the product map from A to Πi, Xᵢ,
   and similarly for ∏ g.
 
-- `ContinuousMap.HomotopyRel.pi homotopies`: Same as `ContinuousMap.Homotopy.pi`, but
+* `ContinuousMap.HomotopyRel.pi homotopies`: Same as `ContinuousMap.Homotopy.pi`, but
   all homotopies are done relative to some set S ⊆ A.
 
-- `ContinuousMap.Homotopy.prod F G` is the product of homotopies F and G,
+* `ContinuousMap.Homotopy.prod F G` is the product of homotopies F and G,
   where F is a homotopy between f₀ and f₁, G is a homotopy between g₀ and g₁.
   The result F × G is a homotopy between (f₀ × g₀) and (f₁ × g₁).
   Again, all homotopies are done relative to S.
 
-- `ContinuousMap.HomotopyRel.prod F G`: Same as `ContinuousMap.Homotopy.prod`, but
+* `ContinuousMap.HomotopyRel.prod F G`: Same as `ContinuousMap.Homotopy.prod`, but
   all homotopies are done relative to some set S ⊆ A.
 
 ### Path products
-- `Path.Homotopic.pi` The product of a family of path classes, where a path class is an equivalence
+* `Path.Homotopic.pi` The product of a family of path classes, where a path class is an equivalence
   class of paths up to path homotopy.
 
-- `Path.Homotopic.prod` The product of two path classes.
+* `Path.Homotopic.prod` The product of two path classes.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -76,8 +75,8 @@ end Pi
 
 section Prod
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {A : Type*} [TopologicalSpace A]
-  {f₀ f₁ : C(A, α)} {g₀ g₁ : C(A, β)} {S : Set A}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {A : Type*} [TopologicalSpace A]
+  {f₀ f₁ : C(A, X)} {g₀ g₁ : C(A, Y)} {S : Set A}
 
 /-- The product of homotopies `F` and `G`,
   where `F` takes `f₀` to `f₁` and `G` takes `g₀` to `g₁` -/
@@ -118,6 +117,7 @@ def pi (γ : ∀ i, Path.Homotopic.Quotient (as i) (bs i)) : Path.Homotopic.Quot
   (_root_.Quotient.map Path.pi fun x y hxy =>
     Nonempty.map (piHomotopy x y) (Classical.nonempty_pi.mpr hxy)) (Quotient.choice γ)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem pi_lift (γ : ∀ i, Path (as i) (bs i)) :
     (Path.Homotopic.pi fun i => (Quotient.mk (γ i))) = Quotient.mk (Path.pi γ) := by
   simp_rw [← Quotient.mk'_eq_mk, Quotient.mk', pi, Quotient.choice_eq, Quotient.map_mk]
@@ -148,15 +148,14 @@ theorem proj_pi (i : ι) (paths : ∀ i, Path.Homotopic.Quotient (as i) (bs i)) 
 @[simp]
 theorem pi_proj (p : Path.Homotopic.Quotient as bs) : (pi fun i => proj i p) = p := by
   induction p using Quotient.inductionOn
-  simp_rw [Quotient.mk''_eq_mk, proj, ← Path.Homotopic.Quotient.mk_map]
-  erw [pi_lift]
+  simp only [Quotient.mk''_eq_mk, ← Path.Homotopic.Quotient.mk_map, pi_lift]
   congr
 
 end Pi
 
 section Prod
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {a₁ a₂ a₃ : α} {b₁ b₂ b₃ : β}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {a₁ a₂ a₃ : X} {b₁ b₂ b₃ : Y}
   {p₁ p₁' : Path a₁ a₂} {p₂ p₂' : Path b₁ b₂} (q₁ : Path.Homotopic.Quotient a₁ a₂)
   (q₂ : Path.Homotopic.Quotient b₁ b₂)
 
@@ -185,7 +184,7 @@ theorem comp_prod_eq_prod_comp : prod q₁ q₂ ⬝ prod r₁ r₂ = prod (q₁ 
   induction r₁, r₂ using Path.Homotopic.Quotient.ind₂
   simp only [prod_lift, ← Path.Homotopic.Quotient.mk_trans, Path.trans_prod_eq_prod_trans]
 
-variable {c₁ c₂ : α × β}
+variable {c₁ c₂ : X × Y}
 
 /-- Abbreviation for projection onto the left coordinate of a path class. -/
 abbrev projLeft (p : Path.Homotopic.Quotient c₁ c₂) : Path.Homotopic.Quotient c₁.1 c₂.1 :=

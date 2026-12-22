@@ -6,21 +6,20 @@ Authors: Johannes Hölzl, Mario Carneiro, Johan Commelin, Reid Barton, Thomas Mu
 module
 
 public meta import Lean.Meta.Tactic.Cases
-import all Lean.MetavarContext
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.Push
 
-/-!
+import all Lean.MetavarContext -- for `mkAuxMVarType`
 
+/-!
 # Without loss of generality tactic
 
 The tactic `wlog h : P` will add an assumption `h : P` to the main goal,
 and add a new goal that requires showing that the case `h : ¬ P` can be reduced to the case
-where `P` holds (typically by symmetry). `wlog! h : P` is a variant that will also call `push_neg`
+where `P` holds (typically by symmetry). `wlog! h : P` is a variant that will also call `push Not`
 at `h : ¬ P`.
 
 The new goal will be placed at the top of the goal stack.
-
 -/
 
 public meta section
@@ -58,8 +57,9 @@ structure WLOGResult where
 `h : ¬ P` can be reduced to the case where `P` holds (typically by symmetry).
 
 In `reductionGoal`, there will be two additional assumptions:
-- `h : ¬ P`: the assumption that `P` does not hold
-- `H`: which is the statement that in the old context `P` suffices to prove the goal.
+
+* `h : ¬ P`: the assumption that `P` does not hold
+* `H`: which is the statement that in the old context `P` suffices to prove the goal.
   If `H` is `none`, the name `this` is used.
 
 If `xs` is `none`, all hypotheses are reverted to produce the reduction goal's hypothesis `H`.
@@ -105,8 +105,8 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
   let (hFVar, hGoal) ← if inaccessible then hGoal.intro1 else hGoal.intro1P
   /- Split the reduction goal by cases on `h`. Keep the one with `¬h` as the reduction goal,
   and prove the easy goal by applying `H` to all its premises, which are fvars in the context. -/
-  let (⟨easyGoal, hyp⟩, ⟨reductionGoal, negHyp⟩) ←
-    reductionGoal.byCases P <| if inaccessible then `_ else h
+  let h ← if inaccessible then reductionGoal.withContext (mkFreshBinderNameForTactic h) else pure h
+  let (⟨easyGoal, hyp⟩, ⟨reductionGoal, negHyp⟩) ← reductionGoal.byCases P h
   easyGoal.withContext do
     -- Exclude ldecls from the `mkAppN` arguments
     let HArgFVarIds ← revertedFVars.filterM (notM ·.isLetVar)
@@ -133,23 +133,26 @@ def wlogCore (h : TSyntax ``binderIdent) (P : Term) (xs : Option (TSyntaxArray `
     reductionGoal.withContext do
       let negHygName := mkIdent <| ← reductionFVarIds.2.getUserName
       Push.push (← Push.elabPushConfig cfg) none (.const ``Not) (.targets #[(negHygName)] false)
-          (failIfUnchanged := false)
+        (ifUnchanged := .error)
 
 /-- `wlog h : P` adds an assumption `h : P` to the main goal, and adds a side goal that
 requires showing that the case `h : ¬ P` can be reduced to the case where `P` holds
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
-- `h : ¬ P`: the assumption that `P` does not hold
-- `this`: which is the statement that in the old context `P` suffices to prove the goal.
+
+* `h : ¬ P`: the assumption that `P` does not hold
+* `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
+
+In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
   goal. In this way, the wlog-claim `this` can be applied to `x` and `y` in different orders
   (exploiting symmetry, which is the typical use case).
-* `wlog! h : P` also calls `push_neg` at the generated hypothesis `h`.
+* `wlog! h : P` also calls `push Not` at the generated hypothesis `h`.
   `wlog! h : P ∧ Q` will transform `¬ (P ∧ Q)` to `P → ¬ Q`
-* `wlog! +distrib h : P` also calls `push_neg +distrib` at the generated hypothesis `h`.
+* `wlog! +distrib h : P` also calls `push +distrib Not` at the generated hypothesis `h`.
   `wlog! +distrib h : P ∧ Q` will transform `¬ (P ∧ Q)` to `¬P ∨ ¬Q`.
 -/
 syntax (name := wlog) "wlog " binderIdent " : " term

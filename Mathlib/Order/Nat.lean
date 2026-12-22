@@ -14,14 +14,14 @@ public import Mathlib.Order.Bounds.Defs
 
 This file contains the linear order instance on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## TODO
 
 Move the `LinearOrder ℕ` instance here (https://github.com/leanprover-community/mathlib4/pull/13092).
 -/
 
-@[expose] public section
+public section
 
 namespace Nat
 

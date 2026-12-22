@@ -5,9 +5,9 @@ Authors: Kim Morrison, Kyle Miller
 -/
 module
 
-public meta import Mathlib.Util.AddRelatedDecl
-public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public meta import Mathlib.Tactic.ToAdditive
+public meta import Mathlib.Util.AddRelatedDecl
+public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
 /-!
 # Tools to reformulate category-theoretic lemmas in concrete categories
@@ -23,9 +23,9 @@ For more details, see the documentation attached to the `syntax` declaration.
 
 ## Main definitions
 
-- The `@[elementwise]` attribute.
+* The `@[elementwise]` attribute.
 
-- The `elementwise_of% h` term elaborator.
+* The `elementwise_of% h` term elaborator.
 
 ## Implementation
 
@@ -45,11 +45,6 @@ section theorems
 
 universe u
 
-theorem forall_congr_forget_Type (α : Type u) (p : α → Prop) :
-    (∀ (x : (forget (Type u)).obj α), p x) ↔ ∀ (x : α), p x := Iff.rfl
-
-theorem forget_hom_Type (α β : Type u) (f : α ⟶ β) : DFunLike.coe f = f := rfl
-
 theorem hom_elementwise {C : Type*} [Category* C]
     {FC : outParam <| C → C → Type*} {CC : outParam <| C → Type*}
     {_ : outParam <| ∀ X Y, FunLike (FC X Y) (CC X) (CC Y)} [ConcreteCategory C FC]
@@ -63,10 +58,6 @@ def elementwiseThms : List Name :=
     ``ConcreteCategory.coe_id, ``ConcreteCategory.coe_comp,
     ``CategoryTheory.comp_apply, ``CategoryTheory.id_apply,
     ``CategoryTheory.hom_id, ``CategoryTheory.hom_comp, ``id_eq, ``Function.comp_apply,
-    -- further simplifications if the category is `Type`
-    ``forget_hom_Type, ``forall_congr_forget_Type, ``types_comp_apply, ``types_id_apply,
-    -- further simplifications of `forget`
-    ``forget_obj, ``ConcreteCategory.forget_map_eq_coe,
     -- simp can itself simplify trivial equalities into `true`. Adding this lemma makes it
     -- easier to detect when this has occurred.
     ``implies_true]
@@ -100,7 +91,7 @@ def elementwiseExpr (src : Name) (pf : Expr) (simpSides := true) :
         -- check that it's not a simp-trivial equality:
         forallTelescope ty' fun _ ty' => do
           if let some (_, lhs, rhs) := ty'.eq? then
-            if ← Batteries.Tactic.Lint.isSimpEq lhs rhs then
+            if ← Batteries.Linter.isSimpEq lhs rhs then
               throwError "applying simp to both sides reduces elementwise lemma for {src} \
                 to the trivial equality {ty'}. \
                 Either add `nosimp` or remove the `elementwise` attribute."
@@ -171,6 +162,7 @@ creates a new lemma for a `ConcreteCategory` giving an equation with those morph
 to some value.
 
 Syntax examples:
+
 - `@[elementwise]`
 - `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
 - `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
@@ -178,7 +170,7 @@ Syntax examples:
 
 Example application of `elementwise`:
 
-```lean
+```code lean
 @[elementwise]
 lemma some_lemma {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...) : f ≫ g = h := ...
@@ -186,7 +178,7 @@ lemma some_lemma {C : Type*} [Category* C]
 
 produces
 
-```lean
+```code lean
 lemma some_lemma_apply {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...)
     {CC : ...} {FC : ...} [...] [ConcreteCategory C FC] (x : ToType X) : g (f x) = h x := ...
@@ -236,7 +228,7 @@ produces a proof of equation `∀ (x : X), f x = g x`, but with compositions ful
 right associated and identities removed.
 
 A typical example is using `elementwise_of%` to dynamically generate rewrite lemmas:
-```lean
+```code lean
 example (M N K : MonCat) (f : M ⟶ N) (g : N ⟶ K) (h : M ⟶ K) (w : f ≫ g = h) (m : M) :
     g (f m) = h m := by rw [elementwise_of% w]
 ```

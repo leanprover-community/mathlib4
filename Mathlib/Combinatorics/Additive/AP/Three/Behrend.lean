@@ -5,11 +5,12 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Combinatorics.Additive.AP.Three.Defs
-public import Mathlib.Combinatorics.Pigeonhole
+
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Behrend's bound on Roth numbers
@@ -35,10 +36,10 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, *Behrend’s Construction*]
-  (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* Behrend, F. A., "On sets of integers which contain no three terms in arithmetical progression"
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Bryan Gillespie, _Behrend’s Construction_](http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
+* {cite "behrend1946"}[F. A. Behrend, _On sets of integers which contain no three terms in
+  arithmetical progression_]
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 
@@ -83,15 +84,14 @@ namespace Behrend
 variable {n d k N : ℕ} {x : Fin n → ℕ}
 
 /-!
-### Turning the sphere into 3AP-free set
+## Turning the sphere into 3AP-free set
 
-We define `Behrend.sphere`, the intersection of the $L^2$ sphere with the positive quadrant of
-integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphere and
+We define `Behrend.sphere`, the intersection of the $`L^2` sphere with the positive quadrant of
+integer points. Because the $`L^2` closed ball is strictly convex, the $`L^2` sphere and
 `Behrend.sphere` are 3AP-free (`threeAPFree_sphere`). Then we can turn this set in
 `Fin n → ℕ` into a set in `ℕ` using `Behrend.map`, which preserves `ThreeAPFree` because it is
 an additive monoid homomorphism.
 -/
-
 
 /-- The box `{0, ..., d - 1}^n` as a `Finset`. -/
 def box (n d : ℕ) : Finset (Fin n → ℕ) :=
@@ -144,6 +144,7 @@ theorem map_succ (a : Fin (n + 1) → ℕ) :
 theorem map_succ' (a : Fin (n + 1) → ℕ) : map d a = a 0 + map d (a ∘ Fin.succ) * d :=
   map_succ _
 
+set_option backward.defeqAttrib.useBackward true in
 theorem map_monotone (d : ℕ) : Monotone (map d : (Fin n → ℕ) → ℕ) := fun x y h => by
   dsimp; exact sum_le_sum fun i _ => Nat.mul_le_mul_right _ <| h i
 
@@ -176,7 +177,7 @@ nonrec theorem threeAPFree_sphere : ThreeAPFree (sphere n d k : Set (Fin n → �
     { toFun := fun f => toLp 2 (((↑) : ℕ → ℝ) ∘ f)
       map_zero' := PiLp.ext fun _ => cast_zero
       map_add' := fun _ _ => PiLp.ext fun _ => cast_add _ _ }
-  refine ThreeAPFree.of_image (AddMonoidHomClass.isAddFreimanHom f (Set.mapsTo_image _ _))
+  refine ThreeAPFree.of_image (AddHomClass.isAddFreimanHom f (Set.mapsTo_image _ _))
     ((toLp_injective 2).comp_injOn cast_injective.comp_left.injOn) (Set.subset_univ _) ?_
   refine (threeAPFree_sphere 0 (√↑k)).mono (Set.image_subset_iff.2 fun x => ?_)
   rw [Set.mem_preimage, mem_sphere_zero_iff_norm]
@@ -224,14 +225,13 @@ theorem card_sphere_le_rothNumberNat (n d k : ℕ) :
   exact fun h _ i => (h i).trans_le le_self_add
 
 /-!
-### Optimization
+## Optimization
 
 Now that we know how to turn the integer points of any sphere into a 3AP-free set, we find a
 sphere containing many integer points by the pigeonhole principle. This gives us an implicit bound
 that we then optimize by tweaking the parameters. The (almost) optimal parameters are
 `Behrend.nValue` and `Behrend.dValue`.
 -/
-
 
 theorem exists_large_sphere_aux (n d : ℕ) : ∃ k ∈ range (n * (d - 1) ^ 2 + 1),
     (↑(d ^ n) / ((n * (d - 1) ^ 2 :) + 1) : ℝ) ≤ #(sphere n d k) := by
@@ -249,9 +249,7 @@ theorem exists_large_sphere (n d : ℕ) :
   · simp
   obtain rfl | hd := d.eq_zero_or_pos
   · simp
-  refine (div_le_div_of_nonneg_left ?_ ?_ ?_).trans hk
-  · exact cast_nonneg _
-  · exact cast_add_one_pos _
+  refine (div_le_div_of_nonneg_left (by positivity) (by positivity) ?_).trans hk
   simp only [← le_sub_iff_add_le', cast_mul, ← mul_sub, cast_pow, cast_sub hd, sub_sq, one_pow,
     cast_one, mul_one, sub_add, sub_sub_self]
   apply one_le_mul_of_one_le_of_one_le
@@ -343,7 +341,7 @@ noncomputable def nValue (N : ℕ) : ℕ :=
 noncomputable def dValue (N : ℕ) : ℕ := ⌊(N : ℝ) ^ (nValue N : ℝ)⁻¹ / 2⌋₊
 
 theorem nValue_pos (hN : 2 ≤ N) : 0 < nValue N :=
-  ceil_pos.2 <| Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 <| hN
+  ceil_pos.2 <| Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 hN
 
 theorem three_le_nValue (hN : 64 ≤ N) : 3 ≤ nValue N := by
   rw [nValue, ← lt_iff_add_one_le, lt_ceil, cast_two]
@@ -366,7 +364,7 @@ theorem dValue_pos (hN₃ : 8 ≤ N) : 0 < dValue N := by
       apply le_sqrt_of_sq_le
       rw [one_pow, le_log_iff_exp_le hN₀]
       exact (exp_one_lt_d9.le.trans <| by norm_num).trans (cast_le.2 hN₃)
-    apply (mul_le_mul_of_nonneg_left this <| log_nonneg one_le_two).trans _
+    grw [this]
     rw [← mul_assoc, ← le_div_iff₀ (Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 _), div_sqrt]
     · apply log_two_mul_two_le_sqrt_log_eight.trans
       apply Real.sqrt_le_sqrt
@@ -388,7 +386,7 @@ theorem le_N (hN : 2 ≤ N) : (2 * dValue N - 1) ^ nValue N ≤ N := by
     rw [cast_ne_zero]
     apply (nValue_pos hN).ne'
   rw [← le_div_iff₀']
-  · exact floor_le (div_nonneg (rpow_nonneg (cast_nonneg _) _) zero_le_two)
+  · exact floor_le (by positivity)
   apply zero_lt_two
 
 theorem bound (hN : 4096 ≤ N) : (N : ℝ) ^ (nValue N : ℝ)⁻¹ / exp 1 < dValue N := by
@@ -485,6 +483,6 @@ theorem roth_lower_bound : (N : ℝ) * exp (-4 * √(log N)) ≤ rothNumberNat N
   obtain h₁ | h₁ := le_or_gt 4096 N
   · exact (roth_lower_bound_explicit h₁).le
   · apply (lower_bound_le_one hN h₁.le).trans
-    simpa using rothNumberNat.monotone hN
+    simpa using! rothNumberNat.monotone hN
 
 end Behrend

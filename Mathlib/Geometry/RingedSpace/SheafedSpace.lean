@@ -28,7 +28,6 @@ universe u v w' w
 
 variable (C : Type u) [Category.{v} C]
 
-
 -- We could enable the following line:
 -- attribute [local aesop safe cases (rule_sets := [CategoryTheory])] Opposite
 -- but may need
@@ -48,9 +47,10 @@ namespace SheafedSpace
 instance coeCarrier : CoeOut (SheafedSpace C) TopCat where coe X := X.carrier
 
 instance coeSort : CoeSort (SheafedSpace C) Type* where
-  coe X := X.1
+  coe X := X.toPresheafedSpace
 
 /-- Extract the `sheaf C (X : Top)` from a `SheafedSpace C`. -/
+@[implicit_reducible]
 def sheaf (X : SheafedSpace C) : Sheaf C (X : TopCat) :=
   ⟨X.presheaf, X.IsSheaf⟩
 
@@ -69,11 +69,10 @@ def unit (X : TopCat) : SheafedSpace (Discrete Unit) :=
   { @PresheafedSpace.const (Discrete Unit) _ X ⟨⟨⟩⟩ with IsSheaf := Presheaf.isSheaf_unit _ }
 
 instance : Inhabited (SheafedSpace (Discrete Unit)) :=
-  ⟨unit (TopCat.of PEmpty)⟩
+  ⟨unit ↧PEmpty⟩
 
 instance : Category (SheafedSpace C) :=
-  show Category (InducedCategory (PresheafedSpace C) SheafedSpace.toPresheafedSpace) by
-    infer_instance
+  inferInstanceAs <| Category (InducedCategory (PresheafedSpace C) SheafedSpace.toPresheafedSpace)
 
 @[ext (iff := false)]
 theorem ext {X Y : SheafedSpace C} (α β : X ⟶ Y) (w : α.hom.base = β.hom.base)
@@ -124,7 +123,6 @@ attribute [local simp] id comp
 theorem id_hom (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom = 𝟙 X.toPresheafedSpace :=
   rfl
 
-@[simp]
 theorem id_hom_base (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom.base = 𝟙 (X : TopCat) :=
   rfl
 
@@ -154,14 +152,6 @@ theorem comp_hom_c_app' {X Y Z : SheafedSpace C} (α : X ⟶ Y) (β : Y ⟶ Z) (
 theorem congr_hom_app {X Y : SheafedSpace C} {α β : X ⟶ Y} (h : α = β) (U) :
     α.hom.c.app U = β.hom.c.app U ≫ X.presheaf.map (eqToHom (by subst h; rfl)) :=
   (PresheafedSpace.congr_app (by rw [h]) U)
-
-@[deprecated (since := "2025-12-18")] alias id_base := id_hom_base
-@[deprecated (since := "2025-12-18")] alias id_c := id_hom_c
-@[deprecated (since := "2025-12-18")] alias id_c_app := id_hom_c_app
-@[deprecated (since := "2025-12-18")] alias comp_base := comp_hom_base
-@[deprecated (since := "2025-12-18")] alias comp_c_app := comp_hom_c_app
-@[deprecated (since := "2025-12-18")] alias comp_c_app' := comp_hom_c_app'
-@[deprecated (since := "2025-12-18")] alias congr_app := congr_hom_app
 
 variable (C)
 
@@ -220,7 +210,7 @@ noncomputable instance (J : Type w) [Category.{w'} J] [Small.{v} J] [HasLimitsOf
   ⟨fun {K} =>
     createsColimitOfFullyFaithfulOfIso
       ⟨(PresheafedSpace.colimitCocone (K ⋙ forgetToPresheafedSpace)).pt,
-        limit_isSheaf _ fun j ↦ Sheaf.pushforward_sheaf_of_sheaf _ (K.obj (unop j)).2⟩
+        limit_isSheaf _ fun j ↦ Sheaf.pushforward_sheaf_of_sheaf _ (K.obj (unop j)).IsSheaf⟩
       (colimit.isoColimitCocone ⟨_, PresheafedSpace.colimitCoconeIsColimit _⟩).symm⟩
 
 noncomputable instance [HasLimits C] :
@@ -246,6 +236,7 @@ variable [PreservesLimits (CategoryTheory.forget C)]
 variable [PreservesFilteredColimits (CategoryTheory.forget C)]
 variable [(CategoryTheory.forget C).ReflectsIsomorphisms]
 
+set_option backward.isDefEq.respectTransparency.types false in
 attribute [local ext] DFunLike.ext in
 include instCC in
 lemma hom_stalk_ext {X Y : SheafedSpace C} (f g : X ⟶ Y) (h : f.hom.base = g.hom.base)
@@ -258,7 +249,7 @@ lemma hom_stalk_ext {X Y : SheafedSpace C} (f g : X ⟶ Y) (h : f.hom.base = g.h
   ext U s
   refine section_ext X.sheaf _ _ _ fun x hx ↦
     show X.presheaf.germ _ x _ _ = X.presheaf.germ _ x _ _ from ?_
-  erw [← PresheafedSpace.stalkMap_germ_apply ⟨f, fc⟩, ← PresheafedSpace.stalkMap_germ_apply ⟨f, gc⟩]
+  rw [← PresheafedSpace.stalkMap_germ_apply ⟨f, fc⟩, ← PresheafedSpace.stalkMap_germ_apply ⟨f, gc⟩]
   simp [h']
 
 attribute [local ext] DFunLike.ext in
@@ -272,7 +263,7 @@ lemma mono_of_base_injective_of_stalk_epi {X Y : SheafedSpace C} (f : X ⟶ Y)
   refine SheafedSpace.hom_stalk_ext ⟨g, gc⟩ ⟨g, hc⟩ rfl fun x ↦ ?_
   rw [← cancel_epi (f.hom.stalkMap (g x)), stalkCongr_hom, stalkSpecializes_refl, Category.id_comp,
     ← PresheafedSpace.stalkMap.comp ⟨g, gc⟩ f.hom, ← PresheafedSpace.stalkMap.comp ⟨g, hc⟩ f.hom]
-  replace e := congr_arg InducedCategory.Hom.hom e
+  replace e := congr($(e).hom)
   congr 1
 
 attribute [local ext] DFunLike.ext in
@@ -282,7 +273,7 @@ lemma epi_of_base_surjective_of_stalk_mono {X Y : SheafedSpace C} (f : X ⟶ Y)
     (h₂ : ∀ x, Mono (f.hom.stalkMap x)) : Epi f := by
   constructor
   intro Z ⟨g, gc⟩ ⟨h, hc⟩ e
-  rw [InducedCategory.hom_ext_iff] at e
+  apply_fun InducedCategory.Hom.hom at e
   obtain rfl : g = h := ConcreteCategory.hom_ext _ _ fun y ↦ by
     rw [← (h₁ y).choose_spec]
     simpa using congr(($e).base.hom (h₁ y).choose)

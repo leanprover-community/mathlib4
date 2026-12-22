@@ -5,8 +5,7 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Tactic.TypeStar
-public import Mathlib.Tactic.Lemma
+import Mathlib.Init
 
 /-!
 # Propositional typeclasses on several maps
@@ -19,11 +18,11 @@ by Frédéric Dupuis and Heather Macbeth for linear maps.
 * `CompTriple.IsId φ`, which expresses that `φ = id`
 
 TODO :
-* align with RingHomCompTriple
 
+* align with RingHomCompTriple
 -/
 
-@[expose] public section
+public section
 
 section CompTriple
 

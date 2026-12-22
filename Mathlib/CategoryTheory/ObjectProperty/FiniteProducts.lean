@@ -5,9 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
-public import Mathlib.CategoryTheory.Limits.FullSubcategory
-public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
+public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
+
+import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+import Mathlib.CategoryTheory.Limits.FullSubcategory
+import Mathlib.Data.Fintype.Shrink
 
 /-!
 # Properties of objects that are stable under finite products
@@ -19,10 +21,11 @@ We introduce a constructor for `P.IsClosedUnderFiniteProducts`
 assuming `P.IsClosedUnderBinaryProducts`,
 `P.IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty)` and that `C`
 has finite products.
-
 -/
 
-@[expose] public section
+universe w
+
+public section
 
 namespace CategoryTheory.ObjectProperty
 
@@ -53,6 +56,11 @@ lemma prop_terminal [P.IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty)] [HasTer
     P (⊤_ C) :=
   P.prop_of_isTerminal _ terminalIsTerminal
 
+-- see Note [lower instance priority]
+instance (priority := 100) [P.IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty)] [HasTerminal C] :
+    P.Nonempty :=
+  nonempty_of_prop P.prop_terminal
+
 lemma IsClosedUnderBinaryProducts.closedUnderIsomorphisms [HasTerminal C]
     [P.IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty)] [P.IsClosedUnderBinaryProducts] :
     P.IsClosedUnderIsomorphisms where
@@ -65,6 +73,15 @@ lemma IsClosedUnderBinaryProducts.closedUnderIsomorphisms [HasTerminal C]
 class IsClosedUnderFiniteProducts : Prop where
   isClosedUnderLimitsOfShape (J : Type) [Finite J] :
     P.IsClosedUnderLimitsOfShape (Discrete J) := by infer_instance
+
+variable {P} in
+/-- `IsClosedUnderFiniteProducts` may be checked at any universe. -/
+lemma IsClosedUnderFiniteProducts.of_isClosedUnderLimitsOfShape
+    (H : ∀ (J : Type w) [Finite J], P.IsClosedUnderLimitsOfShape (Discrete J)) :
+    P.IsClosedUnderFiniteProducts where
+  isClosedUnderLimitsOfShape J _ := by
+    rw [P.isClosedUnderLimitsOfShape_iff_of_equivalence (Discrete.equivalence (equivShrink.{w} _))]
+    exact H _
 
 instance [P.IsClosedUnderFiniteProducts] (J : Type*) [Finite J] :
     P.IsClosedUnderLimitsOfShape (Discrete J) := by
@@ -94,7 +111,7 @@ instance [P.ContainsZero] [P.IsClosedUnderIsomorphisms] :
     obtain ⟨Z, hZ, hZ₂⟩ := P.exists_prop_of_containsZero
     have hX : IsTerminal X :=
       (IsLimit.equivOfNatIsoOfIso p.diag.uniqueFromEmpty _ _
-        (by exact Cone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).1 p.isLimit
+        (by exact Cone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).toFun p.isLimit
     exact P.prop_of_isZero (IsZero.of_iso hZ
       (IsLimit.conePointUniqueUpToIso hX (IsZero.isTerminal hZ)))
 
@@ -131,6 +148,11 @@ lemma prop_initial [P.IsClosedUnderColimitsOfShape (Discrete.{0} PEmpty)] [HasIn
     P (⊥_ C) :=
   P.prop_of_isInitial _ initialIsInitial
 
+-- see Note [lower instance priority]
+instance (priority := 100) [P.IsClosedUnderColimitsOfShape (Discrete.{0} PEmpty)] [HasInitial C] :
+    P.Nonempty :=
+  nonempty_of_prop P.prop_initial
+
 lemma IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms [HasInitial C]
     [P.IsClosedUnderColimitsOfShape (Discrete.{0} PEmpty)] [P.IsClosedUnderBinaryCoproducts] :
     P.IsClosedUnderIsomorphisms where
@@ -143,6 +165,16 @@ lemma IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms [HasInitial C]
 class IsClosedUnderFiniteCoproducts : Prop where
   isClosedUnderColimitsOfShape (J : Type) [Finite J] :
     P.IsClosedUnderColimitsOfShape (Discrete J) := by infer_instance
+
+variable {P} in
+/-- `IsClosedUnderFiniteProducts` may be checked at any universe. -/
+lemma IsClosedUnderFiniteCoproducts.of_isClosedUnderColimitsOfShape
+    (H : ∀ (J : Type w) [Finite J], P.IsClosedUnderColimitsOfShape (Discrete J)) :
+    P.IsClosedUnderFiniteCoproducts where
+  isClosedUnderColimitsOfShape J _ := by
+    rw [P.isClosedUnderColimitsOfShape_iff_of_equivalence
+      (Discrete.equivalence (equivShrink.{w} _))]
+    exact H _
 
 instance [P.IsClosedUnderFiniteCoproducts] (J : Type*) [Finite J] :
     P.IsClosedUnderColimitsOfShape (Discrete J) := by
@@ -172,7 +204,7 @@ instance [P.ContainsZero] [P.IsClosedUnderIsomorphisms] :
     obtain ⟨Z, hZ, hZ₂⟩ := P.exists_prop_of_containsZero
     have hX : IsInitial X :=
       (IsColimit.equivOfNatIsoOfIso p.diag.uniqueFromEmpty _ _
-        (by exact Cocone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).1 p.isColimit
+        (by exact Cocone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).toFun p.isColimit
     exact P.prop_of_isZero (IsZero.of_iso hZ
       (IsColimit.coconePointUniqueUpToIso hX (IsZero.isInitial hZ)))
 

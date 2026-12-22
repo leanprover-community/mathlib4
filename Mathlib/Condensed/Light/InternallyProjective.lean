@@ -7,10 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Projective.Internal
 public import Mathlib.Condensed.Light.Epi
-public import Mathlib.Condensed.Light.Functors
 public import Mathlib.Condensed.Light.Monoidal
-/-!
 
+/-!
 # Characterization of internal projectivity in light condensed modules
 
 This file gives an explicit condition on light condensed modules over a ring `R` to be internally
@@ -20,12 +19,14 @@ projective, namely the following:
 only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : P ⊗ R[S] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : P ⊗ R[S'] ⟶ A`, making the diagram
+
 ```
 P ⊗ R[S'] --> A
   |           |
   v           v
 P ⊗ R[S]  --> B
 ```
+
 commute.
 
 We also provide the analogous characterization with the tensor product commuted the other way around
@@ -73,33 +74,33 @@ lemma ihom_map_val_app (A B P : LightCondMod.{u} R) (S : LightProfinite) (e : A 
     (x : (P ⟶[LightCondMod R] A).obj.obj ⟨S⟩) :
     (((ihom P).map e).hom.app ⟨S⟩) x = (ihomPoints R P B S).symm (ihomPoints R P A S x ≫ e) := by
   apply (ihomPoints R P B S).injective
-  simp only [ihomPoints_apply, Equiv.apply_symm_apply, ← MonoidalClosed.uncurry_natural_right,
-    ← Adjunction.homEquiv_naturality_right_symm]
+  simp only [ihomPoints_apply, ← MonoidalClosed.uncurry_natural_right,
+    ← Adjunction.homEquiv_naturality_right_symm, Equiv.apply_symm_apply]
   congr
-  cat_disch
+  apply (coherentTopology LightProfinite.{u}).yonedaEquiv.injective
+  simp [dsimp% GrothendieckTopology.yonedaEquiv_comp]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma ihomPoints_symm_comp (B P : LightCondMod.{u} R) (S S' : LightProfinite) (π : S ⟶ S')
     (f : P ⊗ (free R).obj S'.toCondensed ⟶ B) :
     (ihomPoints R P B S).symm (P ◁ (free R).map (lightProfiniteToLightCondSet.map π) ≫ f) =
       ((P ⟶[LightCondMod R] B).obj.map π.op) ((ihomPoints R P B S').symm f) := by
-  have : (lightProfiniteToLightCondSet.map π).hom.app (Opposite.op S) (𝟙 S) =
-      S'.toCondensed.obj.map π.op (𝟙 S') := rfl
-  simp [ihomPoints_symm_apply, MonoidalClosed.curry_natural_left, Adjunction.homEquiv_apply,
-    GrothendieckTopology.yonedaEquiv_apply, this]
-  rfl
+  simpa [ihomPoints_symm_apply, MonoidalClosed.curry_natural_left, Adjunction.homEquiv_apply] using!
+    (GrothendieckTopology.yonedaEquiv_naturality _ _ _).symm
 
 /--
 `P : LightCondMod R` is internally projective if and
 only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : P ⊗ R[S] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : P ⊗ R[S'] ⟶ A`, making the diagram
+
 ```
 P ⊗ R[S'] --> A
   |           |
   v           v
 P ⊗ R[S]  --> B
 ```
+
 commute.
 -/
 lemma internallyProjective_iff_tensor_condition (P : LightCondMod R) : InternallyProjective P ↔
@@ -108,7 +109,7 @@ lemma internallyProjective_iff_tensor_condition (P : LightCondMod R) : Internall
         (π : S' ⟶ S) (_ : Function.Surjective π) (g' : P ⊗ (free R).obj S'.toCondensed ⟶ A),
           (P ◁ ((lightProfiniteToLightCondSet ⋙ free R).map π)) ≫ g = g' ≫ e) := by
   refine ⟨fun ⟨h⟩ A B e he S g ↦ ?_, fun h ↦ ⟨⟨fun {A B} e he ↦ ?_⟩⟩⟩
-  · have hh := h.1 e
+  · have hh := h.preserves e
     rw [LightCondMod.epi_iff_locallySurjective_on_lightProfinite] at hh
     specialize hh S ((ihomPoints R P B S).symm g)
     obtain ⟨S', π, hπ, g', hh⟩ := hh
@@ -133,12 +134,14 @@ lemma internallyProjective_iff_tensor_condition (P : LightCondMod R) : Internall
 only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : R[S] ⊗ P ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : R[S'] ⊗ P ⟶ A`, making the diagram
+
 ```
 R[S'] ⊗ P --> A
   |           |
   v           v
 R[S] ⊗ P  --> B
 ```
+
 commute.
 -/
 lemma internallyProjective_iff_tensor_condition' (P : LightCondMod R) : InternallyProjective P ↔
@@ -157,18 +160,19 @@ lemma internallyProjective_iff_tensor_condition' (P : LightCondMod R) : Internal
     refine ⟨S', π, hπ, (β_ _ _).hom ≫ g', ?_⟩
     simp [← hh]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 Given a `P : LightCondSet`, the light free light condensed module `R[P]` is internally projective if
 and only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : R[P × S] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : R[P × S'] ⟶ A`, making the diagram
+
 ```
 R[P × S'] --> A
   |           |
   v           v
 R[P × S]  --> B
 ```
+
 commute.
 -/
 lemma free_internallyProjective_iff_tensor_condition (P : LightCondSet.{u}) :
@@ -192,7 +196,7 @@ lemma free_internallyProjective_iff_tensor_condition (P : LightCondSet.{u}) :
     rw [assoc, ← hh, ← assoc, ← assoc]
     -- Generated by `simp? [← μ_natural_right]`.
     -- Leaving it unsqueezed is too slow
-    simp only [comp_obj, Functor.comp_map, μIso_hom, ← μ_natural_right, μIso_inv, assoc, μ_δ,
+    simp only [Functor.comp_map, μIso_hom, ← μ_natural_right, μIso_inv, assoc, μ_δ,
       comp_id]
 
 /--
@@ -200,12 +204,14 @@ Given a `P : LightCondSet`, the light free light condensed module `R[P]` is inte
 and only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : R[S × P] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : R[S' × P] ⟶ A`, making the diagram
+
 ```
 R[S' × P] --> A
   |           |
   v           v
 R[S × P]  --> B
 ```
+
 commute.
 -/
 lemma free_internallyProjective_iff_tensor_condition' (P : LightCondSet.{u}) :
@@ -231,17 +237,21 @@ lemma free_internallyProjective_iff_tensor_condition' (P : LightCondSet.{u}) :
     simp only [comp_obj, Functor.comp_map, μIso_hom, ← μ_natural_left, μIso_inv, assoc, μ_δ,
       comp_id]
 
+attribute [-simp] ObjectProperty.whiskerLeft_def ObjectProperty.whiskerRight_def
+
 /--
 Given a `P : LightProfinite`, the light free light condensed module `R[P]` is internally projective
 if and only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : R[P × S] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : R[P × S'] ⟶ A`, making the diagram
+
 ```
 R[P × S'] --> A
   |           |
   v           v
 R[P × S]  --> B
 ```
+
 commute.
 -/
 lemma free_lightProfinite_internallyProjective_iff_tensor_condition (P : LightProfinite.{u}) :
@@ -270,12 +280,14 @@ Given a `P : LightProfinite`, the light free light condensed module `R[P]` is in
 if and only if, for all `A B : LightCondMod R`, for all epimorphisms `e : A ⟶ B`, for all
 `S : LightProfinite` and all morphisms `g : R[S × P] ⟶ B`, there exists a `S' : LightProfinite`
 with a surjection `π : S' ⟶ S` and a morphism `g' : R[S' × P] ⟶ A`, making the diagram
+
 ```
 R[S' × P] --> A
   |           |
   v           v
 R[S × P]  --> B
 ```
+
 commute.
 -/
 lemma free_lightProfinite_internallyProjective_iff_tensor_condition' (P : LightProfinite.{u}) :

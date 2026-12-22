@@ -6,7 +6,8 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.Data.List.Chain
-public import Mathlib.Data.List.Flatten
+
+import Mathlib.Data.List.Flatten
 
 /-!
 # Split a list into contiguous runs of elements which pairwise satisfy a relation.
@@ -14,11 +15,11 @@ public import Mathlib.Data.List.Flatten
 This file provides the basic API for `List.splitBy` which is defined in Core.
 The main results are the following:
 
-- `List.flatten_splitBy`: the lists in `List.splitBy` join to the original list.
-- `List.nil_notMem_splitBy`: the empty list is not contained in `List.splitBy`.
-- `List.isChain_of_mem_splitBy`: any two adjacent elements in a list in
+* `List.flatten_splitBy`: the lists in `List.splitBy` join to the original list.
+* `List.nil_notMem_splitBy`: the empty list is not contained in `List.splitBy`.
+* `List.isChain_of_mem_splitBy`: any two adjacent elements in a list in
   `List.splitBy` are related by the specified relation.
-- `List.isChain_getLast_head_splitBy`: the last element of each list in `List.splitBy` is not
+* `List.isChain_getLast_head_splitBy`: the last element of each list in `List.splitBy` is not
   related to the first element of the next list.
 -/
 
@@ -122,8 +123,6 @@ theorem isChain_of_mem_splitBy {r : α → α → Bool} {l : List α} (h : m ∈
   match l, h with
   | a::l, h => apply isChain_of_mem_splitByLoop _ _ h <;> simp
 
-@[deprecated (since := "2025-09-24")] alias chain'_of_mem_splitBy := isChain_of_mem_splitBy
-
 private theorem isChain_getLast_head_splitByLoop {r : α → α → Bool} (l : List α) {a : α}
     {g : List α} {gs : List (List α)} (hgs' : [] ∉ gs)
     (hgs : gs.IsChain fun b a ↦ ∃ ha hb, r (a.getLast ha) (b.head hb) = false)
@@ -197,7 +196,8 @@ theorem splitBy_flatten {r : α → α → Bool} {l : List (List α)} (hn : [] �
     obtain ⟨_, _, H⟩ := hc'.1 (l.head (ne_nil_of_mem hx)) (head_mem_head? _)
     rwa [head_flatten_eq_head_head]
 
-/-- A characterization of `splitBy m r` as the unique list `l` such that:
+/--
+A characterization of `splitBy m r` as the unique list `l` such that:
 
 * The lists of `l` join to `m`.
 * It does not contain the empty list.
@@ -237,8 +237,5 @@ theorem splitBy_append_cons {r : α → α → Bool} {l : List α} {a : α} (m :
     (l ++ a :: m).splitBy r = l.splitBy r ++ (a :: m).splitBy r := by
   apply splitBy_append
   simpa
-
-@[deprecated (since := "2025-09-24")]
-alias chain'_getLast_head_splitBy := isChain_getLast_head_splitBy
 
 end List

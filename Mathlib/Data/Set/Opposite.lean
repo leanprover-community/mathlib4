@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.Data.Opposite
+public import Mathlib.Basic.Opposite
 public import Mathlib.Data.Set.Operations
 
 /-!
@@ -53,7 +53,7 @@ theorem unop_op (s : Set αᵒᵖ) : s.unop.op = s := rfl
 /-- The members of the opposite of a set are in bijection with the members of the set itself. -/
 @[simps]
 def opEquiv_self (s : Set α) : s.op ≃ s :=
-  ⟨fun x ↦ ⟨unop x, x.2⟩, fun x ↦ ⟨op x, x.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
+  ⟨fun x ↦ ⟨unop x, x.property⟩, fun x ↦ ⟨op x, x.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
 /-- Taking opposites as an equivalence of powersets. -/
 @[simps]

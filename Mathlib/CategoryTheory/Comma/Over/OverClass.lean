@@ -5,7 +5,6 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Reassoc
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 
 /-!
@@ -19,12 +18,12 @@ This is analogous to how we view ringhoms as structures via the `Algebra` typecl
 
 For other applications use unbundled arrows or `CategoryTheory.Over`.
 
-## Main definition
-- `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
-  `X ↘ S : X ⟶ S` is the structure morphism.
-- `CategoryTheory.HomIsOver`:
-  `HomIsOver f S` asserts that `f` commutes with the structure morphisms.
+## Main definitions
 
+* `CategoryTheory.OverClass`: `OverClass X S` equips `X` with a morphism into `S`.
+  `X ↘ S : X ⟶ S` is the structure morphism.
+* `CategoryTheory.HomIsOver`:
+  `HomIsOver f S` asserts that `f` commutes with the structure morphisms.
 -/
 
 @[expose] public section
@@ -54,7 +53,7 @@ def over (X S : C) (_ : OverClass X S := by infer_instance) : X ⟶ S := OverCla
 /-- The structure morphism `X ↘ S : X ⟶ S` given `OverClass X S`. -/
 notation:90 X:90 " ↘ " S:90 => CategoryTheory.over X S inferInstance
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def OverClass.Simps.over (X S : C) [OverClass X S] : X ⟶ S := X ↘ S
 
 initialize_simps_projections OverClass (hom → over)
@@ -66,7 +65,7 @@ and that `S` is (uniquely) inferable from the structure of `X`.
 -/
 class CanonicallyOverClass (X : C) (S : semiOutParam C) extends OverClass X S where
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def CanonicallyOverClass.Simps.over (X S : C) [CanonicallyOverClass X S] : X ⟶ S := X ↘ S
 
 initialize_simps_projections CanonicallyOverClass (hom → over)
@@ -155,8 +154,7 @@ instance (f : X ⟶ Y) [IsIso f] [HomIsOver f S] : IsIso (asOverHom S f) :=
 attribute [local simp] Iso.inv_comp_eq in
 instance {e : X ≅ Y} [HomIsOver e.hom S] : HomIsOver e.inv S where
 
--- FIXME: False positive from the linter
-set_option linter.style.whitespace false in
+set_option linter.style.whitespace false in -- linter false positive
 attribute [local simp ←] Iso.eq_inv_comp in
 instance {e : X ≅ Y} [HomIsOver e.inv S] : HomIsOver e.hom S where
 
@@ -174,6 +172,7 @@ instance {f : X ⟶ Y} [IsIso f] [HomIsOver f S] : HomIsOver (inv f) S where
 
 end OverClass
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Reinterpret an isomorphism over an object `S` into an isomorphism in the category over `S`. -/
 @[simps]
 def Iso.asOver (e : X ≅ Y) [HomIsOver e.hom S] : OverClass.asOver X S ≅ OverClass.asOver Y S where

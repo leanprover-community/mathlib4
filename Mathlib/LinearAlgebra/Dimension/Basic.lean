@@ -6,8 +6,8 @@ Authors: Mario Carneiro, Johannes Hölzl, Sander Dahmen, Kim Morrison
 module
 
 public import Mathlib.Algebra.Algebra.Tower
-public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!
 # Dimension of modules and vector spaces
@@ -32,8 +32,7 @@ inserting `lift`s. The types `M`, `M'`, ... all live in different universes,
 and `M₁`, `M₂`, ... all live in the same universe.
 -/
 
-@[expose] public section
-
+public section
 
 noncomputable section
 
@@ -50,7 +49,8 @@ section
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable (R M)
 
-/-- The rank of a module, defined as a term of type `Cardinal`.
+/--
+The rank of a module, defined as a term of type `Cardinal`.
 
 We define this as the supremum of the cardinalities of linearly independent subsets.
 The supremum may not be attained, see https://mathoverflow.net/a/263053.
@@ -65,11 +65,13 @@ See also `Module.finrank` for a `ℕ`-valued function which returns the correct 
 for a finite-dimensional vector space (but 0 for an infinite-dimensional vector space).
 -/
 @[stacks 09G3 "first part"]
-protected irreducible_def Module.rank : Cardinal :=
-  ⨆ ι : { s : Set M // LinearIndepOn R id s }, (#ι.1)
+protected def Module.rank : Cardinal :=
+  ⨆ ι : { s : Set M // LinearIndepOn R id s }, (#ι.val)
+
+alias Module.rank_def := Module.rank.eq_def
 
 theorem rank_le_card : Module.rank R M ≤ #M :=
-  (Module.rank_def _ _).trans_le (ciSup_le' fun _ ↦ mk_set_le _)
+  ciSup_le' fun _ ↦ mk_set_le _
 
 instance nonempty_linearIndependent_set : Nonempty {s : Set M // LinearIndepOn R id s} :=
   ⟨⟨∅, linearIndepOn_empty _ _⟩⟩
@@ -85,7 +87,7 @@ theorem cardinal_lift_le_rank {ι : Type w} {v : ι → M}
     (hv : LinearIndependent R v) :
     Cardinal.lift.{v} #ι ≤ Cardinal.lift.{w} (Module.rank R M) := by
   rw [Module.rank]
-  refine le_trans ?_ (lift_le.mpr <| le_ciSup (bddAbove_range _) ⟨_, hv.linearIndepOn_id⟩)
+  refine le_trans ?_ (lift_le.mpr <| le_ciSup bddAbove_of_small ⟨_, hv.linearIndepOn_id⟩)
   exact lift_mk_le'.mpr ⟨(Equiv.ofInjective _ hv.injective).toEmbedding⟩
 
 lemma aleph0_le_rank {ι : Type w} [Infinite ι] {v : ι → M}
@@ -102,14 +104,30 @@ theorem cardinal_le_rank' {s : Set M}
 
 theorem _root_.LinearIndepOn.encard_le_toENat_rank {ι : Type*} {v : ι → M} {s : Set ι}
     (hs : LinearIndepOn R v s) : s.encard ≤ (Module.rank R M).toENat := by
-  simpa using OrderHom.mono (β := ℕ∞) Cardinal.toENat hs.linearIndependent.cardinal_lift_le_rank
+  simpa using OrderHom.mono (β := ℕ∞) Cardinal.toENat.toOrderHom
+    hs.linearIndependent.cardinal_lift_le_rank
 
 end LinearIndependent
 
 namespace Module
 
-variable [Semiring R] [AddCommMonoid M] [Module R M] [Nontrivial R]
+variable [Semiring R] [AddCommMonoid M] [Module R M]
 
+theorem exists_set_linearIndependent_of_lt_lift_rank {c : Cardinal.{w}}
+    (h : Cardinal.lift.{v} c < Cardinal.lift.{w} (Module.rank R M)) :
+    ∃ s : Set M, Cardinal.lift.{w} #s = Cardinal.lift.{v} c ∧ LinearIndepOn R id s := by
+  rcases Cardinal.lt_lift_iff.mp h with ⟨c', hc', hcc'⟩
+  rcases exists_lt_of_lt_ciSup (by simpa [← hcc', Module.rank] using h) with ⟨⟨s, hs⟩, h⟩
+  rcases Cardinal.le_mk_iff_exists_subset.mp h.le with ⟨t, hst, ht⟩
+  exact ⟨t, by simp [ht, hcc'], hs.mono hst⟩
+
+theorem exists_set_linearIndependent_of_lt_rank {c : Cardinal.{v}} (h : c < Module.rank R M) :
+    ∃ s : Set M, #s = c ∧ LinearIndepOn R id s := by
+  simpa using exists_set_linearIndependent_of_lt_lift_rank (Cardinal.lift_lt.mpr h)
+
+variable [Nontrivial R]
+
+-- TODO: the forward directions of the next few theorems don't need [Nontrivial R]
 /-- Note: if the rank of a module is infinite, it may not contain a linear independent subset
 with cardinality equal to the rank, see
 https://mathoverflow.net/questions/263020/maximum-cardinal-of-a-set-of-linearly-independent-vectors-in-a-module. -/
@@ -118,12 +136,12 @@ theorem le_rank_iff_exists_finset {n : ℕ} :
   mp le := by
     contrapose! le
     obtain _ | n := n; · simp at le
-    rw [Module.rank, nat_succ, Order.lt_succ_iff, ciSup_le_iff (bddAbove_range _)]
+    rw [Module.rank, Nat.cast_add_one, lt_natCast_add_one_iff, ciSup_le_iff bddAbove_of_small]
     intro s
     contrapose! le
-    rw [← Order.succ_le_iff, ← nat_succ] at le
+    rw [← natCast_add_one_le_iff, ← Nat.cast_add_one] at le
     have ⟨t, ht⟩ := exists_finset_eq_card le
-    exact ⟨t.map (.subtype _), by simpa using ht.symm, s.2.mono <| by simp⟩
+    exact ⟨t.map (.subtype _), by simpa using ht.symm, s.property.mono <| by simp⟩
   mpr := fun ⟨s, card_s, ind_s⟩ ↦ ind_s.cardinal_le_rank'.trans_eq' <| by simpa using card_s
 
 theorem le_rank_iff {n : ℕ} : n ≤ Module.rank R M ↔ ∃ v : Fin n → M, LinearIndependent R v := by
@@ -149,7 +167,7 @@ variable [Semiring R] [AddCommMonoid M] [Module R M] [Semiring R']
 variable (R M) in
 @[nontriviality, simp]
 theorem rank_subsingleton [Subsingleton R] : Module.rank R M = 1 := by
-  rw [Module.rank_def, ciSup_eq_of_forall_le_of_forall_lt_exists_gt]
+  rw [Module.rank, ciSup_eq_of_forall_le_of_forall_lt_exists_gt]
   · have := Module.subsingleton R M
     simp [Set.subsingleton_of_subsingleton]
   · intro w hw
@@ -160,6 +178,11 @@ theorem Module.one_le_rank_iff : 1 ≤ Module.rank R M ↔ ∃ f : R →ₗ[R] M
   refine le_rank_iff_exists_linearMap.trans ⟨fun ⟨f, hf⟩ ↦ ?_, fun ⟨f, hf⟩ ↦ ?_⟩
   · exact ⟨f ∘ₗ _, by apply hf.comp (LinearEquiv.piUnique R ..).symm.injective⟩
   · exact ⟨f ∘ₗ _, hf.comp (LinearEquiv.piUnique R ..).injective⟩
+
+theorem Module.rank_eq_zero_of_not_faithfulSMul (h : ¬ FaithfulSMul R M) : Module.rank R M = 0 := by
+  contrapose! h
+  obtain ⟨f, hf⟩ := by rwa [← Cardinal.one_le_iff_ne_zero, one_le_rank_iff] at h
+  exact ⟨fun {x y} hxy ↦ hf (by simpa [← map_smul] using hxy (f 1))⟩
 
 section
 variable [AddCommMonoid M'] [Module R' M']
@@ -173,8 +196,8 @@ theorem lift_rank_le_of_injective_injectiveₛ (i : R' → R) (j : M →+ M')
     (hi : Injective i) (hj : Injective j)
     (hc : ∀ (r : R') (m : M), j (i r • m) = r • j m) :
     lift.{v'} (Module.rank R M) ≤ lift.{v} (Module.rank R' M') := by
-  simp_rw [Module.rank, lift_iSup (bddAbove_range _)]
-  exact ciSup_mono' (bddAbove_range _) fun ⟨s, h⟩ ↦ ⟨⟨j '' s,
+  simp_rw [Module.rank, lift_iSup bddAbove_of_small]
+  exact ciSup_mono_of_forall_exists' bddAbove_of_small fun ⟨s, h⟩ ↦ ⟨⟨j '' s,
     LinearIndepOn.id_image (h.linearIndependent.map_of_injective_injectiveₛ i j hi hj hc)⟩,
     lift_mk_le'.mpr ⟨(Equiv.Set.image j s hj).toEmbedding⟩⟩
 
@@ -230,14 +253,14 @@ end
 end Semiring
 
 /-- TODO: prove that nontrivial commutative semirings satisfy the strong rank condition,
-following *Free sets and free subsemimodules in a semimodule* by Yi-Jia Tan, Theorem 3.2.
+following _Free sets and free subsemimodules in a semimodule_ by Yi-Jia Tan, Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
 https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition. -/
 theorem CommSemiring.rank_self (R) [CommSemiring R] : Module.rank R R = 1 := by
   nontriviality R
-  rw [le_antisymm_iff, ← not_lt, ← Order.succ_le_iff, ← Nat.cast_one, ← nat_succ,
-    Module.le_rank_iff_exists_linearMap, Nat.cast_one, Module.one_le_rank_iff]
+  rw [le_antisymm_iff, ← not_lt, ← two_le_iff_one_lt, ← Nat.cast_two,
+    Module.le_rank_iff_exists_linearMap, Module.one_le_rank_iff]
   refine ⟨fun ⟨f, inj⟩ ↦ ?_, _, (LinearEquiv.refl ..).injective⟩
   have := inj (a₁ := f ![0, 1] • ![1, 0]) (a₂ := f ![1, 0] • ![0, 1]) <| by
     simp_rw [map_smul, smul_eq_mul]; apply mul_comm
@@ -257,8 +280,8 @@ theorem lift_rank_le_of_injective_injective [AddCommGroup M'] [Module R' M']
     (i : R' → R) (j : M →+ M') (hi : ∀ r, i r = 0 → r = 0) (hj : Injective j)
     (hc : ∀ (r : R') (m : M), j (i r • m) = r • j m) :
     lift.{v'} (Module.rank R M) ≤ lift.{v} (Module.rank R' M') := by
-  simp_rw [Module.rank, lift_iSup (bddAbove_range _)]
-  exact ciSup_mono' (bddAbove_range _) fun ⟨s, h⟩ ↦
+  simp_rw [Module.rank, lift_iSup bddAbove_of_small]
+  exact ciSup_mono_of_forall_exists' bddAbove_of_small fun ⟨s, h⟩ ↦
     ⟨⟨j '' s, LinearIndepOn.id_image <| h.linearIndependent.map_of_injective_injective i j hi
       (fun _ _ ↦ hj <| by rwa [j.map_zero]) hc⟩,
     lift_mk_le'.mpr ⟨(Equiv.Set.image j s hj).toEmbedding⟩⟩
@@ -287,7 +310,7 @@ theorem lift_rank_le_of_injective_injective
   refine _root_.lift_rank_le_of_injective_injectiveₛ i j hi hj fun r _ ↦ ?_
   have := congr($hc r)
   simp only [RingHom.coe_comp, comp_apply] at this
-  simp_rw [smul_def, AddMonoidHom.coe_coe, map_mul, this]
+  simp_rw [smul_def, AddMonoidHom.coe_ofClass, map_mul, this]
 
 /-- If `S / R` and `S' / R'` are algebras, `i : R →+* R'` is a surjective ring homomorphism,
 `j : S →+* S'` is an injective ring homomorphism, such that `R → R' → S'` and `R → S → S'` commute,
@@ -299,7 +322,7 @@ theorem lift_rank_le_of_surjective_injective
   refine _root_.lift_rank_le_of_surjective_injective i j hi hj fun r _ ↦ ?_
   have := congr($hc r)
   simp only [RingHom.coe_comp, comp_apply] at this
-  simp only [smul_def, AddMonoidHom.coe_coe, map_mul, this]
+  simp only [smul_def, AddMonoidHom.coe_ofClass, map_mul, this]
 
 /-- If `S / R` and `S' / R'` are algebras, `i : R ≃+* R'` and `j : S ≃+* S'` are
 ring isomorphisms, such that `R → R' → S'` and `R → S → S'` commute,
@@ -309,7 +332,8 @@ theorem lift_rank_eq_of_equiv_equiv (i : R ≃+* R') (j : S ≃+* S')
     lift.{v'} (Module.rank R S) = lift.{v} (Module.rank R' S') := by
   refine _root_.lift_rank_eq_of_equiv_equiv i j i.bijective fun r _ ↦ ?_
   have := congr($hc r)
-  simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, comp_apply] at this
+  simp only [RingEquiv.toRingHom_eq_ofClass, RingHom.coe_comp, RingHom.coe_ofClass, comp_apply]
+    at this
   simp only [smul_def, RingEquiv.coe_toAddEquiv, map_mul, this]
 
 variable {S' : Type v} [Semiring S'] [Algebra R' S']
@@ -357,16 +381,16 @@ theorem LinearMap.rank_le_of_injective (f : M →ₗ[R] M₁) (i : Injective f) 
 -- source, by arbitrarily lifting a basis.
 theorem lift_rank_range_le (f : M →ₗ[R] M') : Cardinal.lift.{v}
     (Module.rank R (LinearMap.range f)) ≤ Cardinal.lift.{v'} (Module.rank R M) := by
-  simp only [Module.rank_def]
-  rw [Cardinal.lift_iSup (Cardinal.bddAbove_range _)]
+  simp only [Module.rank]
+  rw [Cardinal.lift_iSup Cardinal.bddAbove_of_small]
   apply ciSup_le'
   rintro ⟨s, li⟩
   apply le_trans
   swap
   · apply Cardinal.lift_le.mpr
-    refine le_ciSup (Cardinal.bddAbove_range _) ⟨rangeSplitting f '' s, ?_⟩
+    refine le_ciSup Cardinal.bddAbove_of_small ⟨rangeSplitting f '' s, ?_⟩
     apply LinearIndependent.of_comp f.rangeRestrict
-    convert li.comp (Equiv.Set.rangeSplittingImageEquiv f s) (Equiv.injective _) using 1
+    convert! li.comp (Equiv.Set.rangeSplittingImageEquiv f s) (Equiv.injective _) using 1
   · exact (Cardinal.lift_mk_eq'.mpr ⟨Equiv.Set.rangeSplittingImageEquiv f s⟩).ge
 
 theorem rank_range_le (f : M →ₗ[R] M₁) : Module.rank R (LinearMap.range f) ≤ Module.rank R M := by
@@ -379,6 +403,11 @@ theorem lift_rank_map_le (f : M →ₗ[R] M') (p : Submodule R M) :
 
 theorem rank_map_le (f : M →ₗ[R] M₁) (p : Submodule R M) :
     Module.rank R (p.map f) ≤ Module.rank R p := by simpa using lift_rank_map_le f p
+
+theorem rank_map_eq {f : M →ₗ[R] M₁} (hf : Injective f) (p : Submodule R M) :
+    Module.rank R (p.map f) = Module.rank R p :=
+  le_antisymm (rank_map_le f p)
+    ((f.submoduleMap p).rank_le_of_injective <| LinearMap.submoduleMap_injective hf p)
 
 lemma Submodule.rank_mono {s t : Submodule R M} (h : s ≤ t) : Module.rank R s ≤ Module.rank R t :=
   (Submodule.inclusion h).rank_le_of_injective fun ⟨x, _⟩ ⟨y, _⟩ eq =>
@@ -446,12 +475,22 @@ lemma rank_le_of_isSMulRegular {S : Type*} [CommSemiring S] [Algebra S R] [Modul
   ((Algebra.lsmul S R M s).restrict h).rank_le_of_injective <|
     fun _ _ h ↦ by simpa using hr (Subtype.ext_iff.mp h)
 
+lemma rank_le_of_isRightRegular (L L' : Submodule R M) {r : R} (hc : IsRightRegular r)
+    (h : ∀ x ∈ L, r • x ∈ L') :
+    Module.rank R L ≤ Module.rank R L' := by
+  nontriviality R
+  rw [Module.rank_def]
+  refine ciSup_le' fun ⟨t, ht⟩ ↦ ?_
+  apply LinearIndependent.cardinal_le_rank (v := fun x ↦ (⟨r • x.val, h _ x.val.property⟩ : L'))
+  refine .of_comp L'.subtype <| .smul_of_isRightRegular ?_ (w := fun _ ↦ r) fun _ ↦ hc
+  exact ht.linearIndependent.map_injOn L.subtype L.injective_subtype.injOn
+
 variable (R R' M) in
 lemma Module.rank_top_le_rank_of_isScalarTower [Module R' M]
     [SMulWithZero R R'] [IsScalarTower R R' M] [FaithfulSMul R R'] [IsScalarTower R R' R'] :
     Module.rank R' M ≤ Module.rank R M := by
   rw [Module.rank, Module.rank]
-  exact ciSup_le' fun ⟨s, hs⟩ ↦ le_ciSup_of_le (Cardinal.bddAbove_range _)
+  exact ciSup_le' fun ⟨s, hs⟩ ↦ le_ciSup_of_le Cardinal.bddAbove_of_small
     ⟨s, hs.restrict_scalars (by simpa [← faithfulSMul_iff_injective_smul_one])⟩ le_rfl
 
 variable (R R') in
@@ -467,6 +506,21 @@ lemma Module.rank_bot_le_rank_of_isScalarTower (T : Type u') [Module R R'] [NonA
     [Module R T] [Module R' T] [IsScalarTower R' T T] [FaithfulSMul R' T] [IsScalarTower R R' T] :
     Module.rank R R' ≤ Module.rank R T := by
   simpa using Module.lift_rank_bot_le_lift_rank_of_isScalarTower R R' T
+
+/-- If every `R`-linearly independent subset of `N` is `R'`-linearly independent, then the
+`R`-rank of `N` is at most the `R'`-rank of its `R'`-span. -/
+theorem Submodule.rank_le_rank_span_of_linearIndepOn [Nontrivial R] [Nontrivial R'] [Module R' M]
+    (N : Submodule R M) (H : ∀ s ⊆ (N : Set M), LinearIndepOn R id s → LinearIndepOn R' id s) :
+    Module.rank R N ≤ Module.rank R' (span R' (N : Set M)) := by
+  rw [Module.rank_def]
+  apply ciSup_le'
+  intro ⟨s, hs⟩
+  dsimp only
+  apply LinearIndependent.cardinal_le_rank (v := fun x ↦ ⟨x.val, subset_span x.val.property⟩)
+  apply LinearIndependent.of_comp (span R' (N : Set M)).subtype
+  have hli := hs.linearIndependent.map_injOn N.subtype N.injective_subtype.injOn
+  exact (linearIndepOn_id_range_iff hli.injective).mp
+    (H _ (Set.range_subset_iff.mpr fun x ↦ x.val.property) hli.linearIndepOn_id)
 
 end
 
