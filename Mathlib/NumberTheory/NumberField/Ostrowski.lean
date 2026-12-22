@@ -70,7 +70,7 @@ open NumberField in
 lemma RingOfIntegers.absoluteValue_le_one (x : 𝓞 K) : f x ≤ 1 :=
   hfna.apply_le_one_of_isIntegral
     (fun _ ↦ by simpa using hfna.apply_intCast_le_one (map_zero_le f 1) (map_one f) f.map_neg)
-    x.isIntegral_coe
+    (RingOfIntegers.isIntegral_coe x)
 
 namespace NumberField
 
@@ -86,7 +86,8 @@ lemma exists_num_denom_of_adicAbv_eq_one {α : K} {v : HeightOneSpectrum (𝓞 K
   let S : Set (HeightOneSpectrum (𝓞 K)) := {v}ᶜ
   let γ : S.integer K := ⟨α, fun _ _ ↦ by simp_all [S, (toNNReal_le_one_iff hb).mp h_abs]⟩
   obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj (Localization.submonoid S) γ
-  refine ⟨x, y, ?_, by simpa [adicAbv_coe_eq_one_iff, S] using hy_away⟩
+  refine ⟨x, y, ?_, by
+    simpa [← Subalgebra.algebraMap_apply, adicAbv_coe_eq_one_iff, S] using hy_away⟩
   rw [eq_div_iff <| IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hy_nzd]
   exact Subtype.ext_iff.mp h
 
@@ -114,7 +115,7 @@ def heightOneSpectrumOfAbsoluteValue : HeightOneSpectrum (𝓞 K) where
     obtain ⟨c, b, h, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 K) a
     by_cases hfb : f b < 1
     · exact ⟨b, hfb, nonZeroDivisors.ne_zero h⟩
-    grind [map_inv₀, RingOfIntegers.absoluteValue_le_one]
+    grind [map_inv₀, Subalgebra.algebraMap_apply, RingOfIntegers.absoluteValue_le_one]
 
 include hf_nontriv
 
@@ -135,7 +136,8 @@ lemma apply_eq_one_of_adicAbv_eq_one {b : ℝ≥0} (hb : 1 < b) {x : K}
   obtain ⟨y, z, rfl, hz⟩ := exists_num_denom_of_adicAbv_eq_one hb hx.le
   have hy : (heightOneSpectrumOfAbsoluteValue hfna hf_nontriv).adicAbv hb (y : K) = 1 := by
     simpa [hz] using hx
-  rw [adicAbv_coe_eq_one_iff, notMem_heightOneSpectrumOfAbsoluteValue] at hy hz
+  rw [← Subalgebra.algebraMap_apply, adicAbv_coe_eq_one_iff,
+    notMem_heightOneSpectrumOfAbsoluteValue] at hy hz
   simp [hy, hz]
 
 /-- **Ostrowski's Theorem, non-archimedean case** A nontrivial non-archimedean absolute value on a
@@ -145,7 +147,8 @@ theorem exists_heightOneSpectrum_eq_adicAbv :
     ∃! P : HeightOneSpectrum (𝓞 K), ∃ b, ∃ hb : 1 < b, f = adicAbv P hb := by
   let P := heightOneSpectrumOfAbsoluteValue hfna hf_nontriv
   obtain ⟨π, hπ⟩ := P.intValuation_exists_uniformizer
-  have hπv_ne : P.valuation K π ≠ 0 := by simp [valuation_of_algebraMap, hπ]
+  have hπv_ne : P.valuation K π ≠ 0 := by
+    simp [← Subalgebra.algebraMap_apply, valuation_of_algebraMap, hπ]
   have hπ_pos : 0 < f π := f.pos ((P.valuation K).ne_zero_iff.mp hπv_ne)
   let b : ℝ≥0 := ⟨(f π)⁻¹, by positivity⟩
   have hb : 1 < b := by

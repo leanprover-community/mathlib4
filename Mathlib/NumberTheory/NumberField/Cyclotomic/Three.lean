@@ -69,9 +69,8 @@ theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     infer_instance
   obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.property
   replace hn : (↑u : K) ^ ((⟨n, hnpos⟩ : ℕ+) : ℕ) = 1 := by
-    rw [← map_pow]
-    convert map_one (algebraMap (𝓞 K) K)
-    rw_mod_cast [hxu, hn]
+    change (u : K) ^ n = 1
+    rw [← NumberField.Units.coe_pow, hxu, hn]
     simp
   obtain ⟨r, hr3, hru⟩ := hζ.exists_pow_or_neg_mul_pow_of_isOfFinOrder (by decide)
     (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hnpos, hn⟩)
@@ -118,7 +117,7 @@ theorem eq_one_or_neg_one_of_unit_of_congruent
     rw [sub_eq_iff_eq_add] at hx
     refine ⟨-n, -x, sub_eq_iff_eq_add.2 ?_⟩
     simp only [Nat.cast_ofNat, mul_neg, Int.cast_neg, ← neg_add, ← hx, Units.val_neg,
-      IsUnit.unit_spec, RingOfIntegers.neg_mk, neg_neg]
+      IsUnit.unit_spec, neg_neg]
   · exact (hζ.pow_of_coprime 2 (by decide)).not_exists_int_prime_dvd_sub_of_prime_ne_two'
       (by decide) hcong
   · apply (hζ.pow_of_coprime 2 (by decide)).not_exists_int_prime_dvd_sub_of_prime_ne_two'

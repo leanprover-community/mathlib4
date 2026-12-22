@@ -325,7 +325,7 @@ theorem mk_eq_iff {v₁ v₂ : HeightOneSpectrum (𝓞 K)} : mk v₁ = mk v₂ �
   have ⟨x, hx1, hx2⟩ : ∃ x : 𝓞 K, x ∈ v₁.asIdeal ∧ x ∉ v₂.asIdeal := by
     by_contra! H
     exact h <| HeightOneSpectrum.ext_iff.mpr <| IsMaximal.eq_of_le (isMaximal v₁) IsPrime.ne_top' H
-  use x
+  use algebraMap _ K x
   simp only [mk_apply]
   rw [← norm_lt_one_iff_mem K] at hx1
   rw [← norm_eq_one_iff_notMem K] at hx2
@@ -355,7 +355,7 @@ theorem hasFiniteMulSupport_int {x : 𝓞 K} (h_x_nezero : x ≠ 0) :
   have (w : FinitePlace K) : w x ≠ 1 ↔ w x < 1 :=
     ne_iff_lt_iff_le.mpr <| norm_embedding_eq w x ▸ norm_le_one K w.maximalIdeal x
   simp_rw [Function.HasFiniteMulSupport, Function.mulSupport, this, ← norm_embedding_eq,
-    norm_lt_one_iff_mem, ← Ideal.dvd_span_singleton]
+    ← Subalgebra.algebraMap_apply, norm_lt_one_iff_mem, ← Ideal.dvd_span_singleton]
   have h : {v : HeightOneSpectrum (𝓞 K) | v.asIdeal ∣ span {x}}.Finite := by
     apply Ideal.finite_factors
     simp only [Submodule.zero_eq_bot, ne_eq, span_singleton_eq_bot, h_x_nezero, not_false_eq_true]
@@ -370,7 +370,7 @@ theorem hasFiniteMulSupport {x : K} (h_x_nezero : x ≠ 0) :
   rcases IsFractionRing.div_surjective (𝓞 K) x with ⟨a, b, hb, rfl⟩
   simp_all only [ne_eq, div_eq_zero_iff, FaithfulSMul.algebraMap_eq_zero_iff, not_or, map_div₀]
   obtain ⟨ha, hb⟩ := h_x_nezero
-  simp_rw [← RingOfIntegers.coe_eq_algebraMap]
+  simp_rw [Subalgebra.algebraMap_apply]
   fun_prop
 
 lemma hasFiniteMulSupport_fun_pow_multiplicity {M : Type*} [CommMonoid M]

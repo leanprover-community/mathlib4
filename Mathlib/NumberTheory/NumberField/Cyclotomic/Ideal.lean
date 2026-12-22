@@ -199,7 +199,7 @@ omit hp hK [NumberField K] in
 lemma associated_sub_one_of_isPrimitiveRoot [NeZero p] {η : K} (hη : IsPrimitiveRoot η p) :
     Associated (hζ.toInteger - 1) (hη.toInteger - 1) := by
   obtain ⟨i, -, hi, hζη⟩ := hζ.isPrimitiveRoot_iff.mp hη
-  rw [show hη.toInteger = hζ.toInteger ^ i from RingOfIntegers.ext hζη.symm]
+  rw [show hη.toInteger = hζ.toInteger ^ i from Subtype.ext hζη.symm]
   exact hζ.toInteger_isPrimitiveRoot.associated_sub_one_pow_sub_one_of_coprime hi
 
 omit [NumberField K] hK in

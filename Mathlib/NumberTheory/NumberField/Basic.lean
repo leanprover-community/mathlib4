@@ -98,34 +98,17 @@ instance of_isQuadraticExtension [CharZero K] [Algebra.IsQuadraticExtension ℚ 
 /-- The ring of integers (or number ring) corresponding to a number field
 is the integral closure of ℤ in the number field.
 
-This is defined as its own type, rather than a `Subalgebra`, for performance reasons:
-looking for instances of the form `SMul (RingOfIntegers _) (RingOfIntegers _)` makes
-much more effective use of the discrimination tree than instances of the form
-`SMul (Subtype _) (Subtype _)`.
-The drawback is we have to copy over instances manually.
+This is a `def` rather than an `abbrev`, so that instance search and `simp` see `𝓞 K` and do not
+unfold it to `integralClosure ℤ K`. The algebraic structure comes from the generic instances on
+subalgebras.
 -/
 @[wikidata Q1358313]
-def RingOfIntegers : Type _ :=
+def RingOfIntegers : Subalgebra ℤ K :=
   integralClosure ℤ K
-deriving CommRing, IsDomain, Nontrivial
 
 @[inherit_doc] scoped notation "𝓞" => NumberField.RingOfIntegers
 
 namespace RingOfIntegers
-
-instance [NumberField K] : CharZero (𝓞 K) :=
-  inferInstanceAs (CharZero (integralClosure _ _))
-
-instance {L : Type*} [Ring L] [Algebra K L] : Algebra (𝓞 K) L :=
-  inferInstanceAs (Algebra (integralClosure _ _) L)
-
-instance : Algebra (𝓞 K) K := inferInstanceAs _
-
-instance : IsTorsionFree (𝓞 K) K :=
-  inferInstanceAs (IsTorsionFree (integralClosure _ _) _)
-
-instance {L : Type*} [Ring L] [Algebra K L] : IsScalarTower (𝓞 K) K L :=
-  inferInstanceAs (IsScalarTower (integralClosure _ _) K L)
 
 instance {G : Type*} [Group G] [MulSemiringAction G K] : MulSemiringAction G (𝓞 K) :=
   inferInstanceAs (MulSemiringAction G (integralClosure ℤ K))
@@ -133,20 +116,7 @@ instance {G : Type*} [Group G] [MulSemiringAction G K] : MulSemiringAction G (�
 instance {G : Type*} [Group G] [MulSemiringAction G K] : SMulDistribClass G (𝓞 K) K :=
   inferInstanceAs (SMulDistribClass G (integralClosure ℤ K) K)
 
--- verify that the two algebra instances agree
-example : instAlgebra (L := K) (K := K) = instAlgebra_1 (K := K) := by
-  with_reducible_and_instances rfl
-
 variable {K}
-
-/-- The canonical coercion from `𝓞 K` to `K`. -/
-@[coe]
-abbrev val (x : 𝓞 K) : K := algebraMap _ _ x
-
-/-- This instance has to be `CoeHead` because we only want to apply it from `𝓞 K` to `K`. -/
-instance : CoeHead (𝓞 K) K := ⟨val⟩
-
-lemma coe_eq_algebraMap (x : 𝓞 K) : (x : K) = algebraMap _ _ x := rfl
 
 /-- The coercion to `K` commutes with the action of a group acting on `K`.
 See `coe_smul` for the action of `𝓞 K` on `𝓞 L`. -/
@@ -155,46 +125,14 @@ theorem coe_smul' {G : Type*} [Group G] [MulSemiringAction G K] (g : G) (x : �
     ((g • x : 𝓞 K) : K) = g • (x : K) :=
   rfl
 
-@[ext] theorem ext {x y : 𝓞 K} (h : (x : K) = (y : K)) : x = y :=
-  Subtype.ext h
-
-@[norm_cast]
-theorem eq_iff {x y : 𝓞 K} : (x : K) = (y : K) ↔ x = y :=
-  NumberField.RingOfIntegers.ext_iff.symm
-
-@[simp] lemma map_mk (x : K) (hx) : algebraMap (𝓞 K) K ⟨x, hx⟩ = x := rfl
-
-lemma coe_mk {x : K} (hx) : ((⟨x, hx⟩ : 𝓞 K) : K) = x := rfl
-
-lemma mk_eq_mk (x y : K) (hx hy) : (⟨x, hx⟩ : 𝓞 K) = ⟨y, hy⟩ ↔ x = y := by simp
-
-@[simp] lemma mk_one : (⟨1, one_mem _⟩ : 𝓞 K) = 1 :=
-  rfl
-
-@[simp] lemma mk_zero : (⟨0, zero_mem _⟩ : 𝓞 K) = 0 :=
-  rfl
--- TODO: these lemmas don't seem to fire?
-@[simp] lemma mk_add_mk (x y : K) (hx hy) : (⟨x, hx⟩ : 𝓞 K) + ⟨y, hy⟩ = ⟨x + y, add_mem hx hy⟩ :=
-  rfl
-
-@[simp] lemma mk_mul_mk (x y : K) (hx hy) : (⟨x, hx⟩ : 𝓞 K) * ⟨y, hy⟩ = ⟨x * y, mul_mem hx hy⟩ :=
-  rfl
-
-@[simp] lemma mk_sub_mk (x y : K) (hx hy) : (⟨x, hx⟩ : 𝓞 K) - ⟨y, hy⟩ = ⟨x - y, sub_mem hx hy⟩ :=
-  rfl
-
-@[simp] lemma neg_mk (x : K) (hx) : (-⟨x, hx⟩ : 𝓞 K) = ⟨-x, neg_mem hx⟩ :=
-  rfl
-
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The ring homomorphism `(𝓞 K) →+* (𝓞 L)` given by restricting a ring homomorphism
   `f : K →+* L` to `𝓞 K`. -/
 def mapRingHom {K L : Type*} [Field K] [Field L] (f : K →+* L) : (𝓞 K) →+* (𝓞 L) where
-  toFun k := ⟨f k.val, map_isIntegral_int f k.property⟩
-  map_zero' := by ext; simp only [map_mk, map_zero]
-  map_one' := by ext; simp only [map_mk, map_one]
-  map_add' x y := by ext; simp only [map_mk, map_add]
-  map_mul' x y := by ext; simp only [map_mk, map_mul]
+  toFun k := ⟨f k, map_isIntegral_int f k.property⟩
+  map_zero' := by ext; simp
+  map_one' := by ext; simp
+  map_add' x y := by ext; simp
+  map_mul' x y := by ext; simp
 
 @[simp]
 theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 𝓞 K) :
@@ -204,8 +142,8 @@ theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 
   a ring isomorphism `e : K ≃+* L` to `𝓞 K`. -/
 def mapRingEquiv {K L : Type*} [Field K] [Field L] (e : K ≃+* L) : (𝓞 K) ≃+* (𝓞 L) :=
   RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom)
-    (RingHom.ext fun x => ext (EquivLike.right_inv e x.val))
-      (RingHom.ext fun x => ext (EquivLike.left_inv e x.val))
+    (RingHom.ext fun x => Subtype.ext (EquivLike.right_inv e x.val))
+      (RingHom.ext fun x => Subtype.ext (EquivLike.left_inv e x.val))
 
 @[simp]
 theorem mapRingEquiv_apply {K L : Type*} [Field K] [Field L] (e : K ≃+* L) (x : 𝓞 K) :
@@ -221,6 +159,9 @@ end RingOfIntegers
 between their two rings of integers. -/
 instance inst_ringOfIntegersAlgebra [Algebra K L] : Algebra (𝓞 K) (𝓞 L) :=
   (RingOfIntegers.mapRingHom (algebraMap K L)).toAlgebra
+
+/-- Shortcut instance: the generic instances on subalgebras make this search slow. -/
+instance [Algebra K L] : SMul (𝓞 K) (𝓞 L) := Algebra.toSMul
 
 -- diamond at `reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906
 example : Algebra.id (𝓞 K) = inst_ringOfIntegersAlgebra K K := rfl
@@ -242,8 +183,8 @@ def mapAlgHom {k K L F : Type*} [Field k] [Field K] [Field L] [Algebra k K]
 def mapAlgEquiv {k K L E : Type*} [Field k] [Field K] [Field L] [Algebra k K]
     [Algebra k L] [EquivLike E K L] [AlgEquivClass E k K L] (e : E) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
   AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom (AlgEquiv.ofClass e).symm)
-    (AlgHom.ext fun x => ext (EquivLike.right_inv e x.val))
-      (AlgHom.ext fun x => ext (EquivLike.left_inv e x.val))
+    (AlgHom.ext fun x => Subtype.ext (EquivLike.right_inv e x.val))
+      (AlgHom.ext fun x => Subtype.ext (EquivLike.left_inv e x.val))
 
 instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra k L] [Algebra K L] [IsScalarTower k K L] :
@@ -266,7 +207,7 @@ The canonical map from `𝓞 K` to `K` is injective.
 This is a convenient abbreviation for `map_eq_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
 -/
-lemma coe_eq_zero_iff {x : 𝓞 K} : algebraMap _ K x = 0 ↔ x = 0 :=
+lemma coe_eq_zero_iff {x : 𝓞 K} : (x : K) = 0 ↔ x = 0 :=
   map_eq_zero_iff _ coe_injective
 
 /--
@@ -275,20 +216,18 @@ The canonical map from `𝓞 K` to `K` is injective.
 This is a convenient abbreviation for `map_ne_zero_iff` applied to
 `FaithfulSMul.algebraMap_injective`.
 -/
-lemma coe_ne_zero_iff {x : 𝓞 K} : algebraMap _ K x ≠ 0 ↔ x ≠ 0 :=
+lemma coe_ne_zero_iff {x : 𝓞 K} : (x : K) ≠ 0 ↔ x ≠ 0 :=
   map_ne_zero_iff _ coe_injective
 
 theorem minpoly_coe (x : 𝓞 K) :
     minpoly ℤ (x : K) = minpoly ℤ x :=
   minpoly.algebraMap_eq RingOfIntegers.coe_injective x
 
-theorem isIntegral_coe (x : 𝓞 K) : IsIntegral ℤ (algebraMap _ K x) :=
+theorem isIntegral_coe (x : 𝓞 K) : IsIntegral ℤ (x : K) :=
   x.property
 
-theorem isIntegral (x : 𝓞 K) : IsIntegral ℤ x := by
-  obtain ⟨P, hPm, hP⟩ := x.isIntegral_coe
-  refine ⟨P, hPm, ?_⟩
-  rwa [IsScalarTower.algebraMap_eq (S := 𝓞 K), ← Polynomial.hom_eval₂, coe_eq_zero_iff] at hP
+theorem isIntegral (x : 𝓞 K) : IsIntegral ℤ x :=
+  isIntegral_algebraMap_iff.mp (isIntegral_coe x)
 
 /-- If `K` is an algebraic extension of `ℚ`, then `K` is the fraction field of `𝓞 K`. -/
 instance [CharZero K] [Algebra.IsAlgebraic ℚ K] : IsFractionRing (𝓞 K) K :=
@@ -310,8 +249,6 @@ protected noncomputable def equiv (R : Type*) [CommRing R] [Algebra R K]
   (IsIntegralClosure.equiv ℤ R K _).symm.toRingEquiv
 
 variable (K)
-
-instance [CharZero K] : CharZero (𝓞 K) := .of_module K
 
 variable [NumberField K]
 
@@ -387,7 +324,7 @@ instance {G : Type*} [Group G] [MulSemiringAction G L] [SMulCommClass G K L] :
 
 instance {G : Type*} [Group G] [MulSemiringAction G L] [SMulCommClass G K L] :
     SMulCommClass G (𝓞 K) (𝓞 L) where
-  smul_comm _ _ _ := by simp [RingOfIntegers.ext_iff, smul_comm]
+  smul_comm _ _ _ := by simp [Subtype.ext_iff, smul_comm]
 
 instance : IsIntegralClosure (𝓞 L) (𝓞 K) L :=
   IsIntegralClosure.tower_top (R := ℤ)
@@ -411,12 +348,15 @@ instance extension_isNoetherian [NumberField K] [NumberField L] : IsNoetherian (
 theorem ker_algebraMap_eq_bot : RingHom.ker (algebraMap (𝓞 K) (𝓞 L)) = ⊥ :=
   (RingHom.ker_eq_bot_iff_eq_zero (algebraMap (𝓞 K) (𝓞 L))).mpr <| fun x hx => by
   have h : (algebraMap K L) x = (algebraMap (𝓞 K) (𝓞 L)) x := rfl
-  simp only [hx, map_zero, map_eq_zero, RingOfIntegers.coe_eq_zero_iff] at h
-  exact h
+  simpa [hx] using h
 
 /-- The algebraMap between ring of integers is injective. -/
 theorem algebraMap.injective : Function.Injective (algebraMap (𝓞 K) (𝓞 L)) :=
   (RingHom.injective_iff_ker_eq_bot (algebraMap (𝓞 K) (𝓞 L))).mpr (ker_algebraMap_eq_bot K L)
+
+/-- Shortcut instance: the generic instances on subalgebras make this search slow. -/
+instance : FaithfulSMul (𝓞 K) (𝓞 L) :=
+  (faithfulSMul_iff_algebraMap_injective _ _).mpr <| algebraMap.injective K L
 
 instance : IsTorsionFree (𝓞 K) (𝓞 L) :=
   isTorsionFree_iff_algebraMap_injective.mpr <| algebraMap.injective K L
@@ -440,7 +380,7 @@ theorem integralBasis_apply (i : Free.ChooseBasisIndex ℤ (𝓞 K)) :
 
 @[simp]
 theorem integralBasis_repr_apply (x : (𝓞 K)) (i : Free.ChooseBasisIndex ℤ (𝓞 K)) :
-    (integralBasis K).repr (algebraMap _ _ x) i =
+    (integralBasis K).repr x i =
       (algebraMap ℤ ℚ) ((RingOfIntegers.basis K).repr x i) :=
   Basis.localizationLocalization_repr_algebraMap ℚ (nonZeroDivisors ℤ) K _ x i
 

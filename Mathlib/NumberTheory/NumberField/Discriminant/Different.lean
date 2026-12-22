@@ -74,7 +74,7 @@ lemma absNorm_differentIdeal : (differentIdeal ℤ 𝒪).absNorm = (discr K).nat
     congr! 2
     ext i j
     simp [b', Module.Basis.toMatrix_apply, mul_comm (RingOfIntegers.basis K i),
-      b, integralBasis_apply, ← map_mul, Algebra.trace_localization ℤ ℤ⁰]
+      b, integralBasis_apply, Algebra.coe_trace_int]
 
 lemma discr_mem_differentIdeal : ↑(discr K) ∈ differentIdeal ℤ 𝒪 := by
   have := (differentIdeal ℤ 𝒪).absNorm_mem
@@ -141,6 +141,8 @@ theorem linearDisjoint_of_isGalois_isCoprime_discr (K₁ K₂ : IntermediateFiel
     exact Int.isUnit_iff_abs_eq.not.mpr <| by linarith [abs_discr_gt_two this]
   exact h.isUnit_of_dvd' (NumberField.discr_dvd_discr _ _) (NumberField.discr_dvd_discr _ _)
 
+-- `FaithfulSMul (𝓞 K₁) (FractionRing (𝓞 L))` is slow to find
+set_option synthInstance.maxHeartbeats 40000 in
 /--
 Let `K₁` and `K₂` be two number fields and assume that their different ideals (over ℤ) are coprime.
 Then, the absolute value of the discriminant of their compositum is equal to
