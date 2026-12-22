@@ -156,7 +156,8 @@ class InfiniteDimensional : Prop where
   arbitrary length. -/
   exists_relSeries_with_length : ∀ n : ℕ, ∃ x : RelSeries r, x.length = n
 
-instance [IsEmpty α] : FiniteDimensional r where
+/-- See {library_note}`lower instance priority`. -/
+instance (priority := 100) [IsEmpty α] : FiniteDimensional r where
   exists_relSeries_length_le := ⟨0, (‹IsEmpty α›.elim <| · 0)⟩
 
 variable {r} in
@@ -824,7 +825,9 @@ lemma SetRel.IsWellFounded.of_finiteDimensional [r.FiniteDimensional] : r.IsWell
 abbrev FiniteDimensionalOrder (γ : Type*) [Preorder γ] :=
   SetRel.FiniteDimensional {(a, b) : γ × γ | a < b}
 
-instance (γ : Type*) [Preorder γ] [Subsingleton γ] : FiniteDimensionalOrder γ where
+/-- See {library_note}`lower instance priority`. -/
+instance (priority := 100) (γ : Type*) [Preorder γ] [Subsingleton γ] :
+    FiniteDimensionalOrder γ where
   exists_relSeries_length_le := by
     refine ⟨1, fun x ↦ ?_⟩
     by_contra r
