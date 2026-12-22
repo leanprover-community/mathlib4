@@ -85,6 +85,12 @@ theorem weightedTotalDegree'_toMvPolynomial [IsOrderedAddMonoid M] (p : Polynomi
   simp [weightedTotalDegree', Polynomial.support_toMvPolynomial, Function.comp_def,
     Finsupp.weight_single]
 
+@[simp]
+theorem weightedTotalDegree'_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) :=
+  weightedTotalDegree'_toMvPolynomial p zero_le
+
 section OrderBot
 
 variable [OrderBot M]
@@ -121,6 +127,14 @@ theorem weightedTotalDegree_toMvPolynomial [IsOrderedAddMonoid M] {p : Polynomia
 theorem weightedTotalDegree_zero (w : σ → M) :
     weightedTotalDegree w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree, support_zero, Finset.sup_empty]
+
+@[simp]
+theorem weightedTotalDegree_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  by_cases hp : p = 0
+  · simp [hp, weightedTotalDegree_zero, bot_eq_zero]
+  exact weightedTotalDegree_toMvPolynomial hp zero_le
 
 theorem le_weightedTotalDegree (w : σ → M) {φ : MvPolynomial σ R} {d : σ →₀ ℕ}
     (hd : d ∈ φ.support) : weight w d ≤ φ.weightedTotalDegree w :=
