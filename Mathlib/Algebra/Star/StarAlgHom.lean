@@ -115,6 +115,8 @@ protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass 
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := NonUnitalStarAlgHom.coe_ofClass
 
+instance : CoeOut (A →⋆ₙₐ[R] B) (A →ₙₐ[R] B) := ⟨NonUnitalStarAlgHom.toNonUnitalAlgHom⟩
+
 @[simp]
 theorem coe_toNonUnitalAlgHom {f : A →⋆ₙₐ[R] B} : (f.toNonUnitalAlgHom : A → B) = f :=
   rfl
