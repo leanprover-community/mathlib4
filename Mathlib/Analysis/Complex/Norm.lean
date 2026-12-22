@@ -154,7 +154,7 @@ lemma nnNorm_ratCast (q : ℚ) : ‖(q : ℂ)‖₊ = ‖(q : ℝ)‖₊ := nnNo
 @[deprecated (since := "2026-10-31")] alias nnnorm_ratCast := nnNorm_ratCast
 
 @[simp 1100, norm_cast]
-lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : ℂ)‖₊ = q := by simp [nnNorm]; rfl
+lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : ℂ)‖₊ = q := by simp [nnNorm]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_nnratCast := nnNorm_nnRatCast
 

@@ -250,7 +250,7 @@ lemma similar_iff_exists_pairwise_dist_eq :
 lemma similar_iff_exists_pos_dist_eq : Similar v₁ v₂ ↔
     (∃ r : ℝ, 0 < r ∧ ∀ (i₁ i₂ : ι), (dist (v₁ i₁) (v₁ i₂) = r * dist (v₂ i₁) (v₂ i₂))) := by
   rw [similar_iff_exists_dist_eq]
-  simp_rw [← pos_iff_ne_zero, NNReal.exists, ← NNReal.coe_pos, NNReal.coe_mk]
+  simp_rw [← pos_iff_ne_zero, Nonneg.exists, ← NNReal.coe_pos, NNReal.coe_mk]
   grind
 
 /-- Similarity holds iff pairwise distances are proportional with a positive ratio. -/
@@ -258,7 +258,7 @@ lemma similar_iff_exists_pos_pairwise_dist_eq :
     Similar v₁ v₂ ↔ (∃ r : ℝ, 0 < r ∧ Pairwise fun i₁ i₂ ↦ (dist (v₁ i₁) (v₁ i₂) =
       r * dist (v₂ i₁) (v₂ i₂))) := by
   simp_rw [similar_iff_exists_pairwise_dist_eq]
-  simp_rw [← pos_iff_ne_zero, NNReal.exists, ← NNReal.coe_pos, NNReal.coe_mk]
+  simp_rw [← pos_iff_ne_zero, Nonneg.exists, ← NNReal.coe_pos, NNReal.coe_mk]
   grind
 
 namespace Similar

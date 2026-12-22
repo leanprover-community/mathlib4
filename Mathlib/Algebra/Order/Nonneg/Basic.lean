@@ -242,6 +242,8 @@ theorem mk_eq_one {x : α} (hx : 0 ≤ x) :
     (⟨x, hx⟩ : Nonneg α) = 1 ↔ x = 1 :=
   Nonneg.ext_iff
 
+@[simp] lemma mk_one : (⟨1, zero_le_one⟩ : Nonneg α) = 1 := rfl
+
 end One
 
 instance [Zero α] [One α] [Preorder α] [ZeroLEOneClass α] [NeZero (1 : α)] :

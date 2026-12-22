@@ -54,7 +54,7 @@ theorem integral_measureT (f : ℝ → ℝ) :
     restrict_withDensity (by measurability),
     integral_withDensity_eq_integral_smul (by fun_prop)]
   congr! 2 with x hx
-  simp [NNReal.smul_def, mul_comm]
+  simp [mul_comm]
 
 theorem intervalIntegrable_sqrt_one_sub_sq_inv :
     IntervalIntegrable (fun x ↦ √(1 - x ^ 2)⁻¹) volume (-1) 1 := by

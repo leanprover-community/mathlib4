@@ -796,7 +796,7 @@ section toNNRealLinear
 noncomputable def toNNRealLinear (Λ : C_c(α, ℝ) →ₚ[ℝ] ℝ) :
     C_c(α, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0 where
   toFun f := .mk (Λ (toRealLinearMap f)) (Λ.map_nonneg (by simp))
-  map_add' f g := by simp; rfl
+  map_add' f g := by simp
   map_smul' a f := by simp [NNReal.smul_def]; rfl
 
 @[simp]

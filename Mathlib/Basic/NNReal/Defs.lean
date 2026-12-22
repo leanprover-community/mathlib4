@@ -8,8 +8,10 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Algebra.Order.Nonneg.CompleteLattice
+public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Algebra.Order.Nonneg.Interval
 public import Mathlib.Algebra.Order.Nonneg.Module
+public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Order.Interval.Set.OrdConnected
 
@@ -18,26 +20,11 @@ import Mathlib.Tactic.Basify.Attr
 /-!
 # Nonnegative real numbers
 
-In this file we define `NNReal` (notation: `ℝ≥0`) to be the type of non-negative real numbers,
-a.k.a. the interval `[0, ∞)`. We also define the following operations and structures on `ℝ≥0`:
-
-* the order on `ℝ≥0` is the restriction of the order on `ℝ`; these relations define a conditionally
-  complete linear order with a bottom element, `ConditionallyCompleteLinearOrderBot`;
-* `a + b` and `a * b` are the restrictions of addition and multiplication of real numbers to `ℝ≥0`;
-  these operations together with `0 = ⟨0, _⟩` and `1 = ⟨1, _⟩` turn `ℝ≥0` into a conditionally
-  complete linear ordered archimedean commutative semifield; we have no typeclass for this in
-  `mathlib` yet, so we define the following instances instead:
-
-  * `IsOrderedRing ℝ≥0`;
-  * `OrderedCommSemiring ℝ≥0`;
-  * `CanonicallyOrderedAdd ℝ≥0`;
-  * `LinearOrderedCommGroupWithZero ℝ≥0`;
-  * `CanonicallyLinearOrderedAddCommMonoid ℝ≥0`;
-  * `Archimedean ℝ≥0`;
-  * `ConditionallyCompleteLinearOrderBot ℝ≥0`.
-
-  These instances are derived from corresponding instances about the type `{x : α // 0 ≤ x}` in an
-  appropriate ordered field/ring/group/monoid `α`, see `Mathlib/Algebra/Order/Nonneg/Ring.lean`.
+In this file we develop the basic API for the non-negative real numbers `ℝ≥0`, a.k.a. the interval
+`[0, ∞)`. `NNReal` is defined as an abbreviation for `Nonneg ℝ`, from which it inherits its order
+and algebraic structure: it is a conditionally complete linearly ordered archimedean commutative
+semifield, with a bottom element and canonically ordered addition. See
+`Mathlib/Algebra/Order/Nonneg/` for the instances.
 
 * `Real.toNNReal x` is defined as `⟨max x 0, _⟩`, i.e. `↑(Real.toNNReal x) = x` when `0 ≤ x` and
   `↑(Real.toNNReal x) = 0` otherwise.
@@ -59,82 +46,27 @@ assert_not_exists TrivialStar
 open Function
 
 /-- Nonnegative real numbers, denoted as `ℝ≥0` within the NNReal namespace -/
-def NNReal := Nonneg ℝ
+abbrev NNReal := Nonneg ℝ
 
 namespace NNReal
 
 @[inherit_doc] scoped notation "ℝ≥0" => NNReal
 
-/-- Coercion `ℝ≥0 → ℝ`. -/
-@[coe] def toReal : ℝ≥0 → ℝ := Nonneg.val
+/-- Coercion `ℝ≥0 → ℝ`.
+
+This is made instance-reducible so that instances on `ℝ≥0` stated in terms of `NNReal.toReal` are
+defeq at instance transparency to the corresponding instances on `Nonneg ℝ`, stated in terms of
+`Nonneg.val`. -/
+@[coe, instance_reducible] def toReal : ℝ≥0 → ℝ := Nonneg.val
 
 instance : Coe ℝ≥0 ℝ := ⟨toReal⟩
 
-/--
-Constructor of ℝ≥0 from a nonnegative real number.
-
-Important: You should use `NNReal.mk` instead of the anonymous constructor `⟨_, _⟩` to avoid abuse
-of the definitional equality between `ℝ≥0` and `{ r : ℝ // 0 ≤ r }`.
--/
-protected def mk (x : ℝ) (hx : 0 ≤ x) : ℝ≥0 := ⟨x, hx⟩
-
-instance : Zero ℝ≥0 := ⟨.mk 0 le_rfl⟩
-instance : One ℝ≥0 := ⟨.mk 1 zero_le_one⟩
-instance : Bot ℝ≥0 := ⟨0⟩
-
-deriving instance
-  Nontrivial, Inhabited,
-  PartialOrder, SemilatticeSup, SemilatticeInf, DistribLattice,
-  Semiring, CommMonoidWithZero, CommSemiring, AddCancelCommMonoid,
-  Sub, OrderedSub, OrderBot,
-  CanonicallyOrderedAdd, NoZeroDivisors, DenselyOrdered,
-  Archimedean, MulArchimedean, IsOrderedRing, IsStrictOrderedRing
-  for NNReal
-
-noncomputable section
-deriving instance LinearOrder for NNReal
-end
-
 example : (0 : ℝ≥0) = ⊥ := by with_reducible_and_instances rfl
-
--- a computable copy of `Nonneg.instNNRatCast`
-instance : NNRatCast ℝ≥0 where nnratCast r := ⟨r, r.cast_nonneg⟩
-
-noncomputable instance : Inv ℝ≥0 where
-  inv x := .mk (x : ℝ)⁻¹ (inv_nonneg.mpr x.val_nonneg)
-
-noncomputable instance : Div ℝ≥0 where
-  div x y := .mk ((x : ℝ) / (y : ℝ)) (div_nonneg x.val_nonneg y.val_nonneg)
-
-noncomputable instance : SMul ℚ≥0 ℝ≥0 where
-  smul x y := .mk (x • (y : ℝ)) <| by
-    rw [NNRat.smul_def]; exact mul_nonneg x.cast_nonneg y.val_nonneg
-
-noncomputable instance zpow : Pow ℝ≥0 ℤ where
-  pow x n := .mk ((x : ℝ) ^ n) (zpow_nonneg x.val_nonneg _)
-
-/-- Redo the `Nonneg.semifield` instance, because this will get unfolded a lot,
-and ends up inserting the non-reducible defeq `ℝ≥0 = { x // x ≥ 0 }` in places where
-it needs to be reducible(-with-instances).
--/
-noncomputable instance : Semifield ℝ≥0 := fast_instance%
-  Function.Injective.semifield toReal Nonneg.val_injective
-    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ => rfl)
-
-instance : IsOrderedRing ℝ≥0 :=
-  Nonneg.isOrderedRing
-
-instance : IsStrictOrderedRing ℝ≥0 :=
-  Nonneg.isStrictOrderedRing
-
-noncomputable instance : LinearOrderedCommGroupWithZero ℝ≥0 where
-  bot_le h := h.val_nonneg
 
 example {p q : ℝ≥0} (h1p : 0 < p) (h2p : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
   with_reducible_and_instances exact inv_anti₀ h1p h2p
 
-@[simp] lemma mk_coe (a : ℝ≥0) (ha : 0 ≤ (a : ℝ)) : NNReal.mk (a : ℝ) ha = a := rfl
+@[simp] lemma mk_coe (a : ℝ≥0) (ha : 0 ≤ (a : ℝ)) : .mk (a : ℝ) ha = a := rfl
 
 -- Simp lemma to put back `n.val` into the normal form given by the coercion.
 @[simp]
@@ -149,10 +81,12 @@ instance canLift : CanLift ℝ ℝ≥0 toReal fun r => 0 ≤ r := Nonneg.instCan
 theorem ne_iff {x y : ℝ≥0} : (x : ℝ) ≠ (y : ℝ) ↔ x ≠ y :=
   not_congr NNReal.eq_iff.symm
 
+@[deprecated Nonneg.forall +typeChanged (since := "2026-12-21")]
 protected theorem «forall» {p : ℝ≥0 → Prop} :
     (∀ x : ℝ≥0, p x) ↔ ∀ (x : ℝ) (hx : 0 ≤ x), p (.mk x hx) :=
   Nonneg.forall
 
+@[deprecated Nonneg.exists +typeChanged (since := "2026-12-21")]
 protected theorem «exists» {p : ℝ≥0 → Prop} :
     (∃ x : ℝ≥0, p x) ↔ ∃ (x : ℝ) (hx : 0 ≤ x), p (.mk x hx) :=
   Nonneg.exists
@@ -207,8 +141,11 @@ protected theorem coe_injective : Injective ((↑) : ℝ≥0 → ℝ) := Nonneg.
 
 @[simp, norm_cast, basify_op] lemma coe_one : ((1 : ℝ≥0) : ℝ) = 1 := rfl
 
-@[simp] lemma mk_zero : NNReal.mk 0 le_rfl = 0 := rfl
-@[simp] lemma mk_one : NNReal.mk 1 zero_le_one = 1 := rfl
+@[deprecated Nonneg.mk_zero +typeChanged (since := "2026-12-21")]
+lemma mk_zero : (.mk 0 le_rfl : ℝ≥0) = 0 := rfl
+
+@[deprecated Nonneg.mk_one +typeChanged (since := "2026-12-21")]
+lemma mk_one : (.mk 1 zero_le_one : ℝ≥0) = 1 := rfl
 
 @[simp, norm_cast, basify_op]
 protected theorem coe_add (r₁ r₂ : ℝ≥0) : ((r₁ + r₂ : ℝ≥0) : ℝ) = r₁ + r₂ :=
@@ -284,10 +221,6 @@ instance smulCommClass_right {M N : Type*} [MulAction ℝ N] [SMul M N] [SMulCom
 instance {M : Type*} [AddMonoid M] [DistribMulAction ℝ M] : DistribMulAction ℝ≥0 M :=
   fast_instance% DistribMulAction.compHom M toRealHom.toMonoidHom
 
-/-- A `Module` over `ℝ` restricts to a `Module` over `ℝ≥0`. -/
-instance {M : Type*} [AddCommMonoid M] [Module ℝ M] : Module ℝ≥0 M :=
-  fast_instance% Module.compHom M toRealHom
-
 /-- An `Algebra` over `ℝ` restricts to an `Algebra` over `ℝ≥0`. -/
 instance {A : Type*} [Semiring A] [Algebra ℝ A] : Algebra ℝ≥0 A where
   commutes' r x := by simp [Algebra.commutes]
@@ -356,44 +289,48 @@ noncomputable example : LinearOrder ℝ≥0 := by infer_instance
 section
 variable {a b : ℝ} {ha : 0 ≤ a} {hb : 0 ≤ b}
 
-@[gcongr, simp] theorem mk_le_mk : NNReal.mk a ha ≤ NNReal.mk b hb ↔ a ≤ b := Iff.rfl
+@[deprecated Nonneg.mk_le_mk +typeChanged (since := "2026-12-21")]
+theorem mk_le_mk : Nonneg.mk a ha ≤ Nonneg.mk b hb ↔ a ≤ b := Iff.rfl
 
-@[gcongr, simp] theorem mk_lt_mk : NNReal.mk a ha < NNReal.mk b hb ↔ a < b := Iff.rfl
+@[deprecated Nonneg.mk_lt_mk +typeChanged (since := "2026-12-21")]
+theorem mk_lt_mk : Nonneg.mk a ha < Nonneg.mk b hb ↔ a < b := Iff.rfl
 
-@[simp] theorem mk_eq_zero : NNReal.mk a ha = 0 ↔ a = 0 := coe_inj.symm
+@[deprecated Nonneg.mk_eq_zero +typeChanged (since := "2026-12-21")]
+theorem mk_eq_zero : Nonneg.mk a ha = 0 ↔ a = 0 := coe_inj.symm
 /-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful. -/
 /-! No `NNReal.mk_neg`, `not_lt_zero` is more useful. -/
 
-@[simp] theorem zero_eq_mk : 0 = NNReal.mk a ha ↔ 0 = a := coe_inj.symm
+@[simp] theorem zero_eq_mk : 0 = Nonneg.mk a ha ↔ 0 = a := coe_inj.symm
 /-! No `NNReal.mk_nonneg`, that's just a special case of `zero_le`. -/
-@[simp] theorem mk_pos : 0 < NNReal.mk a ha ↔ 0 < a := Iff.rfl
+@[simp] theorem mk_pos : 0 < Nonneg.mk a ha ↔ 0 < a := Iff.rfl
 
-@[simp] theorem mk_eq_one : NNReal.mk a ha = 1 ↔ a = 1 := coe_inj.symm
-@[simp] theorem mk_le_one : NNReal.mk a ha ≤ 1 ↔ a ≤ 1 := Iff.rfl
-@[simp] theorem mk_lt_one : NNReal.mk a ha < 1 ↔ a < 1 := Iff.rfl
+@[deprecated Nonneg.mk_eq_one +typeChanged (since := "2026-12-21")]
+theorem mk_eq_one : Nonneg.mk a ha = 1 ↔ a = 1 := coe_inj.symm
+@[simp] theorem mk_le_one : Nonneg.mk a ha ≤ 1 ↔ a ≤ 1 := Iff.rfl
+@[simp] theorem mk_lt_one : Nonneg.mk a ha < 1 ↔ a < 1 := Iff.rfl
 
-@[simp] theorem one_eq_mk : 1 = NNReal.mk a ha ↔ 1 = a := coe_inj.symm
-@[simp] theorem one_le_mk : 1 ≤ NNReal.mk a ha ↔ 1 ≤ a := Iff.rfl
-@[simp] theorem one_lt_mk : 1 < NNReal.mk a ha ↔ 1 < a := Iff.rfl
+@[simp] theorem one_eq_mk : 1 = Nonneg.mk a ha ↔ 1 = a := coe_inj.symm
+@[simp] theorem one_le_mk : 1 ≤ Nonneg.mk a ha ↔ 1 ≤ a := Iff.rfl
+@[simp] theorem one_lt_mk : 1 < Nonneg.mk a ha ↔ 1 < a := Iff.rfl
 
-@[simp] theorem mk_eq_natCast {n : ℕ} : NNReal.mk a ha = n ↔ a = n := coe_inj.symm
-@[simp] theorem mk_le_natCast {n : ℕ} : NNReal.mk a ha ≤ n ↔ a ≤ n := Iff.rfl
-@[simp] theorem mk_lt_natCast {n : ℕ} : NNReal.mk a ha < n ↔ a < n := Iff.rfl
+@[simp] theorem mk_eq_natCast {n : ℕ} : Nonneg.mk a ha = n ↔ a = n := coe_inj.symm
+@[simp] theorem mk_le_natCast {n : ℕ} : Nonneg.mk a ha ≤ n ↔ a ≤ n := Iff.rfl
+@[simp] theorem mk_lt_natCast {n : ℕ} : Nonneg.mk a ha < n ↔ a < n := Iff.rfl
 
-@[simp] theorem natCast_eq_mk {n : ℕ} : n = NNReal.mk a ha ↔ n = a := coe_inj.symm
-@[simp] theorem natCast_le_mk {n : ℕ} : n ≤ NNReal.mk a ha ↔ n ≤ a := Iff.rfl
-@[simp] theorem natCast_lt_mk {n : ℕ} : n < NNReal.mk a ha ↔ n < a := Iff.rfl
+@[simp] theorem natCast_eq_mk {n : ℕ} : n = Nonneg.mk a ha ↔ n = a := coe_inj.symm
+@[simp] theorem natCast_le_mk {n : ℕ} : n ≤ Nonneg.mk a ha ↔ n ≤ a := Iff.rfl
+@[simp] theorem natCast_lt_mk {n : ℕ} : n < Nonneg.mk a ha ↔ n < a := Iff.rfl
 
 section ofNat
 variable {n : ℕ} [n.AtLeastTwo]
 
-@[simp] theorem mk_eq_ofNat : NNReal.mk a ha = ofNat(n) ↔ a = ofNat(n) := coe_inj.symm
-@[simp] theorem mk_le_ofNat : NNReal.mk a ha ≤ ofNat(n) ↔ a ≤ ofNat(n) := Iff.rfl
-@[simp] theorem mk_lt_ofNat : NNReal.mk a ha < ofNat(n) ↔ a < ofNat(n) := Iff.rfl
+@[simp] theorem mk_eq_ofNat : Nonneg.mk a ha = ofNat(n) ↔ a = ofNat(n) := coe_inj.symm
+@[simp] theorem mk_le_ofNat : Nonneg.mk a ha ≤ ofNat(n) ↔ a ≤ ofNat(n) := Iff.rfl
+@[simp] theorem mk_lt_ofNat : Nonneg.mk a ha < ofNat(n) ↔ a < ofNat(n) := Iff.rfl
 
-@[simp] theorem ofNat_eq_mk : ofNat(n) = NNReal.mk a ha ↔ ofNat(n) = a := coe_inj.symm
-@[simp] theorem ofNat_le_mk : ofNat(n) ≤ NNReal.mk a ha ↔ ofNat(n) ≤ a := Iff.rfl
-@[simp] theorem ofNat_lt_mk : ofNat(n) < NNReal.mk a ha ↔ ofNat(n) < a := Iff.rfl
+@[simp] theorem ofNat_eq_mk : ofNat(n) = Nonneg.mk a ha ↔ ofNat(n) = a := coe_inj.symm
+@[simp] theorem ofNat_le_mk : ofNat(n) ≤ Nonneg.mk a ha ↔ ofNat(n) ≤ a := Iff.rfl
+@[simp] theorem ofNat_lt_mk : ofNat(n) < Nonneg.mk a ha ↔ ofNat(n) < a := Iff.rfl
 
 end ofNat
 
@@ -410,8 +347,8 @@ protected theorem _root_.Real.toNNReal_mono {r₁ r₂ : ℝ} (h : r₁ ≤ r₂
 theorem _root_.Real.toNNReal_coe {r : ℝ≥0} : Real.toNNReal r = r :=
   NNReal.eq <| max_eq_left r.val_nonneg
 
-@[simp]
-theorem mk_natCast (n : ℕ) : NNReal.mk (n : ℝ) (n.cast_nonneg) = n :=
+@[deprecated Nonneg.mk_natCast +typeChanged (since := "2026-12-21")]
+theorem mk_natCast (n : ℕ) : Nonneg.mk (n : ℝ) (n.cast_nonneg) = n :=
   NNReal.eq (NNReal.coe_natCast n).symm
 
 @[simp]
@@ -448,7 +385,7 @@ example : Semiring ℝ≥0 := by infer_instance
 
 example : CommMonoid ℝ≥0 := by infer_instance
 
-example : IsOrderedMonoid ℝ≥0 := instLinearOrderedCommGroupWithZero.toIsOrderedMonoid
+example : IsOrderedMonoid ℝ≥0 := by infer_instance
 
 noncomputable example : LinearOrderedCommMonoidWithZero ℝ≥0 := by infer_instance
 
@@ -492,9 +429,6 @@ theorem bddAbove_coe {s : Set ℝ≥0} : BddAbove (((↑) : ℝ≥0 → ℝ) '' 
 
 theorem bddBelow_coe (s : Set ℝ≥0) : BddBelow (((↑) : ℝ≥0 → ℝ) '' s) :=
   ⟨0, fun _ ⟨q, _, eq⟩ => eq ▸ q.val_nonneg⟩
-
-noncomputable instance : ConditionallyCompleteLinearOrderBot ℝ≥0 :=
-  fast_instance% Nonneg.instConditionallyCompleteLinearOrderBot
 
 @[norm_cast]
 theorem coe_sSup (s : Set ℝ≥0) : (↑(sSup s) : ℝ) = sSup (((↑) : ℝ≥0 → ℝ) '' s) := by
@@ -561,10 +495,6 @@ theorem coe_min (x y : ℝ≥0) : ((min x y : ℝ≥0) : ℝ) = min (x : ℝ) (y
 @[simp]
 theorem zero_le_coe {q : ℝ≥0} : 0 ≤ (q : ℝ) :=
   q.val_nonneg
-
-instance instIsStrictOrderedModule {M : Type*} [AddCommMonoid M] [PartialOrder M]
-    [Module ℝ M] [IsStrictOrderedModule ℝ M] :
-    IsStrictOrderedModule ℝ≥0 M := inferInstanceAs <| IsStrictOrderedModule (Nonneg ℝ) M
 
 end NNReal
 
@@ -720,7 +650,7 @@ theorem le_toNNReal_iff_coe_le {r : ℝ≥0} {p : ℝ} (hp : 0 ≤ p) : r ≤ Re
 
 theorem le_toNNReal_iff_coe_le' {r : ℝ≥0} {p : ℝ} (hr : 0 < r) : r ≤ Real.toNNReal p ↔ ↑r ≤ p :=
   (le_or_gt 0 p).elim le_toNNReal_iff_coe_le fun hp => by
-    simp [(hp.trans_le r.coe_nonneg).not_ge, toNNReal_eq_zero.2 hp.le, hr.not_ge]
+    simp [(hp.trans_le r.coe_nonneg).not_ge, toNNReal_eq_zero.2 hp.le, hr.ne']
 
 theorem toNNReal_lt_iff_lt_coe {r : ℝ} {p : ℝ≥0} (ha : 0 ≤ r) : Real.toNNReal r < p ↔ r < ↑p := by
   rw [← NNReal.coe_lt_coe, Real.coe_toNNReal r ha]
@@ -801,8 +731,8 @@ end Sub
 
 section Inv
 
-@[simp]
-theorem inv_mk {r : ℝ} (hr : 0 ≤ r) : (NNReal.mk r hr)⁻¹ = .mk (r⁻¹) (inv_nonneg.2 hr) := rfl
+@[deprecated Nonneg.inv_mk +typeChanged (since := "2026-12-21")]
+theorem inv_mk {r : ℝ} (hr : 0 ≤ r) : (Nonneg.mk r hr)⁻¹ = .mk (r⁻¹) (inv_nonneg.2 hr) := rfl
 
 @[simp]
 theorem inv_le {r p : ℝ≥0} (h : r ≠ 0) : r⁻¹ ≤ p ↔ 1 ≤ r * p := by
@@ -945,9 +875,9 @@ namespace Real
 @[pp_nodot]
 def nnabs : ℝ →*₀ ℝ≥0 where
   toFun x := ⟨|x|, abs_nonneg x⟩
-  map_zero' := by simp; rfl
-  map_one' := by simp; rfl
-  map_mul' x y := by simp [abs_mul]; rfl
+  map_zero' := by simp
+  map_one' := by simp
+  map_mul' x y := by simp [abs_mul]
 
 @[norm_cast, simp]
 theorem coe_nnabs (x : ℝ) : (nnabs x : ℝ) = |x| :=

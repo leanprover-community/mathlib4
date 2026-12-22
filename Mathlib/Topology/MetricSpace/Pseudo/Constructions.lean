@@ -140,9 +140,6 @@ end MulOpposite
 
 section NNReal
 
-instance : PseudoMetricSpace ℝ≥0 :=
-  inferInstanceAs <| PseudoMetricSpace (Nonneg ℝ)
-
 lemma NNReal.dist_eq (a b : ℝ≥0) : dist a b = |(a : ℝ) - b| := rfl
 
 lemma NNReal.nnDist_eq (a b : ℝ≥0) : nnDist a b = max (a - b) (b - a) :=
@@ -180,7 +177,7 @@ lemma NNReal.ball_zero_eq_Ico' (c : ℝ≥0) :
 lemma NNReal.ball_zero_eq_Ico (c : ℝ) :
     Metric.ball (0 : ℝ≥0) c = Set.Ico 0 c.toNNReal := by
   by_cases! c_pos : 0 < c
-  · convert! NNReal.ball_zero_eq_Ico' (NNReal.mk c c_pos.le)
+  · convert! NNReal.ball_zero_eq_Ico' (.mk c c_pos.le)
     simp [Real.toNNReal, c_pos.le]
   simp [c_pos]
 
@@ -189,7 +186,7 @@ lemma NNReal.closedBall_zero_eq_Icc' (c : ℝ≥0) :
 
 lemma NNReal.closedBall_zero_eq_Icc {c : ℝ} (c_nn : 0 ≤ c) :
     Metric.closedBall (0 : ℝ≥0) c = Set.Icc 0 c.toNNReal := by
-  convert! NNReal.closedBall_zero_eq_Icc' (NNReal.mk c c_nn)
+  convert! NNReal.closedBall_zero_eq_Icc' (.mk c c_nn)
   simp [Real.toNNReal, c_nn]
 
 end NNReal

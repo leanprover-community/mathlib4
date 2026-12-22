@@ -11,9 +11,8 @@ public import Mathlib.Topology.MetricSpace.Cauchy
 /-!
 # The reals are complete
 
-This file provides the instances `CompleteSpace ℝ` and `CompleteSpace ℝ≥0`.
-Along the way, we add a shortcut instance for the natural topology on `ℝ≥0`
-(the one induced from `ℝ`), and add some basic API.
+This file provides the instance `CompleteSpace ℝ`, from which `CompleteSpace ℝ≥0` follows, and
+adds some basic API about the topology on `ℝ≥0`.
 -/
 
 @[expose] public section
@@ -40,13 +39,6 @@ namespace NNReal
 ## Topology on `ℝ≥0`
 All the instances are inherited from the corresponding structures on the reals.
 -/
-
-instance : TopologicalSpace ℝ≥0 := inferInstance
-
-instance : CompleteSpace ℝ≥0 :=
-  (completeSpace_iff_isComplete_range Nonneg.isUniformInducing_val).2 <| by
-    rw [Nonneg.range_val]
-    exact isClosed_Ici.isComplete
 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : ℝ≥0 → ℝ) :=
