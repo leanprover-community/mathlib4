@@ -107,7 +107,7 @@ protected theorem map_eq (f : α → β) (a : P.A) (g : P.B a → α) :
 protected theorem map_id_apply (x : P α) : P.map id x = x := rfl
 
 @[deprecated (since := "2026-12-22")]
-alias id_map := PFunctor.map_id_apply
+protected alias id_map := PFunctor.map_id_apply
 
 @[simp]
 protected theorem map_fun_id_apply (x : P α) : P.map (fun x => x) x = x := rfl
