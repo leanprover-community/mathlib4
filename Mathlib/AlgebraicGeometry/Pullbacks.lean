@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fibred products of schemes
 

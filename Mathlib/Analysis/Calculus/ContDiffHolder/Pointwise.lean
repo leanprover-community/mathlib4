@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Topology.MetricSpace.Holder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuously `k` times differentiable functions with pointwise Hölder continuous derivatives
 

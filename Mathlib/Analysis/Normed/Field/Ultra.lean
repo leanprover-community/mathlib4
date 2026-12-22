@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Ring.Ultra
 
 import Mathlib.Data.Nat.Choose.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditions to have an ultrametric norm on a division ring
 

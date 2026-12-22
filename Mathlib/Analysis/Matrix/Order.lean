@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.RCLike.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The partial order on matrices
 

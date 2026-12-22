@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 public import Mathlib.Order.Copy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck topologies
 

@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 import Mathlib.Tactic.AdaptationNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Satellite configurations for Besicovitch covering lemma in vector spaces
 

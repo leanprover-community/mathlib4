@@ -16,9 +16,6 @@ import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Bicones
 import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representably flat functors
 

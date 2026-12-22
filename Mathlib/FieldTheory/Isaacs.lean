@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.PrimitiveElement
 
 import Mathlib.GroupTheory.CosetCover
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic extensions are determined by their sets of minimal polynomials up to isomorphism
 

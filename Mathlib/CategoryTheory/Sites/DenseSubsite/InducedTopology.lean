@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 public import Mathlib.CategoryTheory.Sites.InducedTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induced Topology
 

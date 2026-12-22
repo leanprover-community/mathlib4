@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
 import Mathlib.RingTheory.Noetherian.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Hopkins–Levitzki theorem
 
