@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counit morphisms for multivariate polynomials
 
@@ -77,7 +74,7 @@ See `MvPolynomial.ACounit` for a “relative” variant for algebras over a base
 and `MvPolynomial.counit` for the “absolute” variant with `A = ℤ`.
 -/
 noncomputable def counitNat : MvPolynomial A ℕ →+* A :=
-  ACounit ℕ A
+  (ACounit ℕ A).toRingHom
 
 theorem counit_surjective : Surjective (counit R) :=
   ACounit_surjective ℤ R

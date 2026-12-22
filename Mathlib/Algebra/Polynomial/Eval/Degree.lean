@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-
 /-!
 # Evaluation of polynomials and degrees
 
@@ -67,7 +65,7 @@ theorem eval_eq_sum_range' {p : R[X]} {n : ℕ} (hn : p.degree < n) (x : R) :
   simp [eval_eq_sum_coeff, p.sum_coeff_eq_sum_range _ _ hn]
 
 /-- A reformulation of the expansion of (1 + y)^d:
-$$(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.$$
+$$`(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.`
 -/
 theorem eval_monomial_one_add_sub [CommRing S] (d : ℕ) (y : S) :
     eval (1 + y) (monomial d (d + 1 : S)) - eval y (monomial d (d + 1 : S)) =
@@ -120,7 +118,7 @@ variable (f) in
 /-- If `R` and `S` are isomorphic, then so are their polynomial rings. -/
 @[simps!]
 def mapEquiv (e : R ≃+* S) : R[X] ≃+* S[X] :=
-  RingEquiv.ofRingHom (mapRingHom e) (mapRingHom e.symm) (by simp) (by simp)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom) (by simp) (by simp)
 
 theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
   ⟨fun hfp x =>

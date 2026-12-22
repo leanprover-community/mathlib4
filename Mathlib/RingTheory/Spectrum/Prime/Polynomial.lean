@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime spectrum of (multivariate) polynomials
 

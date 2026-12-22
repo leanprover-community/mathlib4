@@ -12,9 +12,6 @@ import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.RingTheory.AdjoinRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results about coefficients of polynomials being integral
 
@@ -209,7 +206,7 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
       exact this (f := g) (RingHom.IsIntegralElem.of_map
         (g := (rename ((↑) : f.vars → σ)).toRingHom) (rename_injective _ Subtype.val_injective)
         (.of_comp (f := (killCompl (f := ((↑) : f.vars → σ)) Subtype.val_injective).toRingHom) <| by
-        simp only [AlgHom.toRingHom_eq_coe, algebraMap_def, RingHom.coe_coe, hg]
+        simp only [algebraMap_def, AlgHom.coe_toRingHom, hg]
         convert
           H.map
             ((rename Subtype.val).comp

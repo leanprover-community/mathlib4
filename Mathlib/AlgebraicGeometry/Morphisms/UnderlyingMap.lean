@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Constructors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties on the underlying functions of morphisms of schemes
 
