@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.Topology.Category.CompHaus.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Profinite Types
 

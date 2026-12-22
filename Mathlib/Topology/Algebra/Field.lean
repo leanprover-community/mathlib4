@@ -13,9 +13,6 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.Nonneg
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological fields
 

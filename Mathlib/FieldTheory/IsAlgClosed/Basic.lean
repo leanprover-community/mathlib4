@@ -9,11 +9,7 @@ public import Mathlib.FieldTheory.Extension
 public import Mathlib.FieldTheory.Perfect
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Localization.Integral
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Algebraically Closed Field

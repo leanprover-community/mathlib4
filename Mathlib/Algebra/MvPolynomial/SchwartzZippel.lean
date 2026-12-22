@@ -15,9 +15,6 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fin.Tuple.Finset
 import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Schwartz-Zippel lemma
 

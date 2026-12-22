@@ -9,9 +9,6 @@ public import Mathlib.Data.Nat.Basic
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A compiler for arithmetic expressions
 

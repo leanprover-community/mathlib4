@@ -11,9 +11,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 import Mathlib.Order.Bounds.OrderIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semiconjugate by `sSup`
 

@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.Topology
 
 import Mathlib.Algebra.Order.Interval.Set.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral over an interval
 

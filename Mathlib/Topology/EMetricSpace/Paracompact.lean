@@ -9,9 +9,6 @@ public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.EMetricSpace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Extended) metric spaces are paracompact
 

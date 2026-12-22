@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-
 Preliminary design for Jacobians in algebraic geometry.
 

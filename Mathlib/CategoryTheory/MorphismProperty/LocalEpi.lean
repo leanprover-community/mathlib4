@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Localization.Bousfield
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local epimorphisms with respect to an object property
 

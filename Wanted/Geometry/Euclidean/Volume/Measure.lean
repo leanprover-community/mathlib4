@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 open MeasureTheory Measure Module
 
 /-- show the scaling factor equals to the ratio between the volume of `d`-dimensional

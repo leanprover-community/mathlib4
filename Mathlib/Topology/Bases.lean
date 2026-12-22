@@ -11,9 +11,6 @@ public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Topology.ContinuousOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases of topologies. Countability axioms.
 

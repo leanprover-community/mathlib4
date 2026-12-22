@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed spaces
 

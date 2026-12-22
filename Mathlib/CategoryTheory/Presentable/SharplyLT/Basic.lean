@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Presentable.CardinalDirectedPoset
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.Directed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sharply smaller regular cardinals
 

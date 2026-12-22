@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.LSeries.Basic
 public import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Odd Hurwitz zeta functions
 

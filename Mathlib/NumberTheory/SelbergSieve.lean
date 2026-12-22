@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 import Mathlib.Tactic.FieldSimp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Selberg Sieve
 

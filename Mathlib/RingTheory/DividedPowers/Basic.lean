@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Enumerative.Bell
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.

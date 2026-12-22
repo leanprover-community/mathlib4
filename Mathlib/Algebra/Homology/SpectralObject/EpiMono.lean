@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.SpectralObject.Differentials
 public import Mathlib.CategoryTheory.ComposableArrows.Four
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induced morphisms that are epi or mono
 

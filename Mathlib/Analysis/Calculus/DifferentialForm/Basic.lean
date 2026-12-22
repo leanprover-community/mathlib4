@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exterior derivative of a differential form on a normed space
 

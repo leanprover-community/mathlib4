@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Neighborhoods relative to a subset
 

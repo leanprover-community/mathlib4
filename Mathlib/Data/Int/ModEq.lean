@@ -9,9 +9,6 @@ public import Mathlib.Data.Nat.ModEq
 
 import Mathlib.Data.Int.Cast.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Congruences modulo an integer
 

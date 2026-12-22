@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.SplitIfs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orders
 
