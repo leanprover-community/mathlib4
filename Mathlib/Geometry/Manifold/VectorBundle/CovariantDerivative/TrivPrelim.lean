@@ -35,6 +35,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 lemma tangentSpaceCast_symm_apply (x y : M) (u : TangentSpace% y) :
     (tangentSpaceCast I x y).symm u = tangentSpaceCast I y x u := rfl
 
+@[simp]
+lemma tangentSpaceCast_self (x : M) :
+    tangentSpaceCast I x x = .refl _ _ := rfl
+
 open NormedSpace in
 @[simp]
 lemma fromTangentSpace_symm_fromTangentSpace

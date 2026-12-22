@@ -220,37 +220,6 @@ lemma pushCovDer_isCovariantDerivativeOn
     rw [hcov.leibniz hs hg hx]
     simp [e.linearMapAt_funToSec (hu hx)]
 
--- This is PAIIIIINNNN and currently unused
-variable {e} in
-lemma coordChangeL_coordChangeL
-    {e' : Trivialization F (π F V)} [MemTrivializationAtlas e']
-    {x : M} (hx : x ∈ e.baseSet ∩ e'.baseSet) (v : F) :
-    e'.coordChangeL 𝕜 e x (e.coordChangeL 𝕜 e' x v) = v := by
-  have hx' := inter_comm _ _ ▸ hx
-  change ((coordChangeL 𝕜 e' e x) ∘ (coordChangeL 𝕜 e e' x)) v = v
-  rw [coe_coordChangeL _ _ hx]
-  rw [coe_coordChangeL _ _ hx']
-  change
-    ((linearEquivAt 𝕜 e x hx'.2 ∘ (linearEquivAt 𝕜 e' x hx'.1).symm)  ∘
-    (linearEquivAt 𝕜 e' x hx'.1 ∘ (linearEquivAt 𝕜 e x hx'.2).symm))
-     v = v
-  rw [Function.comp_assoc]
-  conv =>
-    congr
-    congr
-    rfl
-    rw [← Function.comp_assoc]
-  change
-    ((linearEquivAt 𝕜 e x _) ∘
-    (↑(linearEquivAt 𝕜 e' x hx'.1).symm ∘ₗ (linearEquivAt 𝕜 e' x hx'.1).toLinearMap) ∘ _)
-    v = v
-  rw [(linearEquivAt 𝕜 e' x hx'.1).symm_comp]
-  simp only [LinearMap.id_coe, CompTriple.comp_eq]
-  change (↑(linearEquivAt 𝕜 e x hx'.2) ∘ₗ (linearEquivAt 𝕜 e x _).symm.toLinearMap) v = v
-  rw [(linearEquivAt 𝕜 e x hx'.2).comp_symm]
-  simp
-
-
 end to_trivialization
 
 end Bundle.Trivialization
@@ -317,20 +286,25 @@ lemma comap_trivializationAt_horiz (cov : CovariantDerivative I F V) (v : TotalS
     haveI d_covDerOn := cov.isCovariantDerivativeOn_pushCovDer t
     horiz cov v = Submodule.comap (t.deriv I v).toLinearMap
       (d_covDerOn.horiz v.proj (t v).2) := by
-  -- FIXME: needing all those lets and the change is awful
   let t := trivializationAt F V v.proj
   let Tvt := t.deriv I v
   have hcov := cov.isCovariantDerivativeOn_pushCovDer t
   let tproj := hcov.projection v.proj (t v).2
   let t' := t.continuousLinearEquivAt 𝕜 v.proj (mem_baseSet_trivializationAt F V v.proj)
   ext u
-  change _ = 0 ↔ tproj (Tvt u) = 0
+  rw [mem_horiz_iff_proj, Submodule.mem_comap]
   suffices t'.symm (tproj (Tvt u)) = 0 ↔ tproj (Tvt u) = 0 by
-    simp only [proj, t, ContinuousLinearMap.toLinearMap_comp, LinearMap.coe_comp,
-      ContinuousLinearMap.coe_coe, Function.comp_apply,
-      t.symmL_apply (FiberBundle.mem_baseSet_trivializationAt' v.proj)]
+    simp only [proj, ContinuousLinearMap.comp_apply,
+      t.symmL_apply (FiberBundle.mem_baseSet_trivializationAt' v.proj), t]
     exact this
   simp
+
+lemma mem_horiz_iff_deriv (cov : CovariantDerivative I F V) (v : TotalSpace F V)
+    (w : TangentSpace% v) :
+    letI t := trivializationAt F V v.proj
+    haveI d_covDerOn := cov.isCovariantDerivativeOn_pushCovDer t
+    w ∈ horiz cov v ↔ t.deriv I v w ∈ (d_covDerOn.horiz v.proj (t v).2) := by
+  simp [comap_trivializationAt_horiz]
 
 omit [ContMDiffVectorBundle 1 F V I] in
 lemma horiz_vert_direct_sum [ContMDiffVectorBundle 1 F V I]
@@ -382,63 +356,32 @@ lemma mem_horiz_iff_exists [FiniteDimensional 𝕜 E]
   have hvproj : v.proj ∈ t.baseSet := FiberBundle.mem_baseSet_trivializationAt' v.proj
   have hTvtw : (Tvt w).1 = u :=
     t.mfderiv_proj_fst_deriv FiberBundle.mem_trivializationAt_proj_source w |>.symm
-  simp_rw [cov.comap_trivializationAt_horiz v, ← t_def, ← Tvt_def, Submodule.mem_comap,
-           hcov.mem_horiz_iff_exists]
+  simp_rw [cov.mem_horiz_iff_deriv  v, ← t_def, ← Tvt_def, hcov.mem_horiz_iff_exists]
   constructor
   · rintro ⟨s, sdiff, sval, mfderivs, covs⟩
     use t.funToSec s, ?_, ?_, ?_, ?_
     · exact t.mdifferentiableAt_funToSec hvproj sdiff
     · simp [sval, hvproj]
-    · -- TODO needs a lot of cleanup here
-      -- TODO cleanup those erw by understanding why we sometimes have Tvt and
-      -- sometimes Tvt.toLinerMap
-      erw [hTvtw] at mfderivs
+    · rw [hTvtw] at mfderivs
       rw [u_def, t.mfderiv_total_funToSec sdiff hvproj]
       simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.prod_apply,
         ContinuousLinearMap.coe_id', id_eq]
-      erw [mfderivs]
-      rw [t.mfderiv_proj_fst_deriv FiberBundle.mem_trivializationAt_proj_source]
-      have : (((Trivialization.deriv I t v) w).1, (Tvt w).2) = Tvt w := rfl
-      erw [this, Tvt_def, t.funToSec_proj_eq hvproj sval]
-      exact t.derivInv_deriv_apply FiberBundle.mem_trivializationAt_proj_source w
-    · rw [ContinuousLinearMap.coe_coe] at covs
-      simp [t.pushCovDer_funToSec cov, ← hTvtw, covs]
+      rw [mfderivs, t.mfderiv_proj_fst_deriv FiberBundle.mem_trivializationAt_proj_source,
+          show ((Trivialization.deriv I t v w).1, (Tvt w).2) = Tvt w from rfl,
+          Tvt_def, t.funToSec_proj_eq hvproj sval, ← show v = ⟨v.proj, v.snd⟩ from rfl]
+      simp [t.derivInv_deriv_apply FiberBundle.mem_trivializationAt_proj_source w]
+    · simp [t.pushCovDer_funToSec cov, ← hTvtw, covs]
   · rintro ⟨σ, σdiff, σval, mfderivσ, covσ⟩
     use t.secToFun σ, ?_, ?_, ?_
-    · rw [t.pushCovDer_secToFun cov.isCovariantDerivativeOn σdiff]
-      -- TODO cleanup those erw by understanding why we sometimes have Tvt and
-      -- sometimes Tvt.toLinerMap
-      erw [hTvtw, covσ]
+    · rw [t.pushCovDer_secToFun cov.isCovariantDerivativeOn σdiff, hTvtw, covσ]
       exact t.map_zero 𝕜 hvproj
-    · exact Trivialization.mdifferentiableAt_secToFun t hvproj σdiff
+    · exact t.mdifferentiableAt_secToFun hvproj σdiff
     · exact t.secToFun_apply_of_eq σval
-    · erw [hTvtw]
-      erw [t.mvfderiv_secToFun σdiff hvproj]
-      suffices ((t.deriv I ⟨v.proj, σ v.proj⟩) ((mfderiv% (T% σ) v.proj) u)).2 = (Tvt w).2 by simpa
-      rw [mfderivσ, σval] -- TODO: fix erw
+    · suffices (t.deriv I ⟨v.proj, σ v.proj⟩ <| mfderiv% (T% σ) v.proj u).2 = (Tvt w).2 by
+        simpa [hTvtw, t.mvfderiv_secToFun σdiff hvproj]
+      rw [mfderivσ, σval]
       rfl
 
 end CovariantDerivative
 end horiz
-
--- variable (E E') in
--- /-- The trivial connection on a trivial bundle, given by the directional derivative -/
--- @[simps]
--- noncomputable def trivial : CovariantDerivative 𝓘(𝕜, E) E'
---   (Bundle.Trivial E E') where
---   toFun X s := fun x ↦ fderiv 𝕜 s x (X x)
---   isCovariantDerivativeOn :=
---   { addX X X' σ x _ := by simp
---     smulX X σ c' x _ := by simp
---     add X σ σ' x hσ hσ' hx := by
---       rw [Bundle.Trivial.mdifferentiableAt_iff] at hσ hσ'
---       rw [fderiv_add hσ hσ']
---       rfl
---     smul_constX σ a x hx := by simp [fderiv_const_smul_of_field a]
---     leibniz X σ f x hσ hf hx := by
---       have : fderiv 𝕜 (f • σ) x = f x • fderiv 𝕜 σ x + (fderiv 𝕜 f x).smulRight (σ x) :=
---         fderiv_smul (by simp_all) (by simp_all)
---       simp [this, bar]
---       rfl }
-
 end

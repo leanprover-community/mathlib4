@@ -118,12 +118,10 @@ lemma CovariantDerivative.proj_lift_vec {v : TotalSpace F V} (u : TangentSpace% 
   rw [← cov.mem_horiz_iff_proj]
   exact lift_vec_mem_horiz u
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma CovariantDerivative.mfderiv_proj_lift_vec {v : TotalSpace F V} (u : TangentSpace% v.proj) :
     mfderiv (I.prod 𝓘(𝕜, F)) I TotalSpace.proj v (cov.lift_vec v u) = u := by
-  unfold CovariantDerivative.lift_vec
-  simp
+  simp [CovariantDerivative.lift_vec]
 
 lemma CovariantDerivative.lift_vec_eq_iff {v : TotalSpace F V} (u : TangentSpace% v.proj)
     (w : TangentSpace% v) :
@@ -138,10 +136,8 @@ lemma CovariantDerivative.lift_vec_eq_iff {v : TotalSpace F V} (u : TangentSpace
     have hcov := cov.isCovariantDerivativeOn_pushCovDer t
     have mem := FiberBundle.mem_baseSet_trivializationAt F V v.proj
     apply (t.bijective_deriv mem_trivializationAt_proj_source).1
-    unfold CovariantDerivative.lift_vec
-    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply]
-    rw [t.deriv_derivInv_apply mem_trivializationAt_proj_source]
-    rw [hcov.lift_vec_eq_iff]
+    simp only [CovariantDerivative.lift_vec, ContinuousLinearMap.coe_comp, Function.comp_apply]
+    rw [t.deriv_derivInv_apply mem_trivializationAt_proj_source, hcov.lift_vec_eq_iff]
     constructor
     · rw [cov.coe_proj, Function.comp_apply, Function.comp_apply] at h
       apply t.injective_symm mem
@@ -171,15 +167,12 @@ lemma CovariantDerivative.lift_vec_eq [IsManifold I 1 M] [FiniteDimensional 𝕜
     rw [hcov.mem_horiz_iff_exists] at this
     have proj_lift : (hcov.lift_vec v.proj (e v).2 u).1 = u := by simp
     rcases this with ⟨s, sdiff, sval, mfderivs, covs⟩
-    use e.funToSec s, ?_, ?_, ?_, ?_
-    · exact e.mdifferentiableAt_funToSec hv sdiff
-    · simp [sval, hv]
+    use e.funToSec s, e.mdifferentiableAt_funToSec hv sdiff, by simp [sval, hv], ?_, ?_
     · rw [IsCovariantDerivativeOn.lift_vec_apply] at mfderivs
       simp [e.mfderiv_total_funToSec sdiff hv,
             e.mfderiv_proj_derivInv_apply (e.mem_source.mpr hv) u, mfderivs,
             e.derivInv_congr (show ⟨v.proj, e.funToSec s v.proj⟩ = v by
               simp only [hv, sval, e.mk_funToSec_of_eq])]
-      rfl
     · rw [proj_lift] at covs
       simp [e.pushCovDer_funToSec cov, e.mfderiv_proj_fst_deriv, e.deriv_derivInv_apply, covs, hv']
   · simp [hv']
