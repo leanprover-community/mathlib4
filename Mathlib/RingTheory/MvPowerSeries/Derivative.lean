@@ -32,9 +32,9 @@ See also `PowerSeries.derivative` for the univariate setting.
   derivatives.
 * `MvPowerSeries.pderiv_pow`: power rule.
 * `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
-* `MvPowerSeries.continuous_pderiv`: `pderiv R i` is continuous for the product topology.
+* `MvPowerSeries.continuous_pderiv`: `pderiv i` is continuous for the product topology.
 * `MvPowerSeries.pderiv_subst_tsum`: the chain rule for substitution,
-  `pderiv S i (subst a f) = ∑' j, subst a (pderiv R j f) * pderiv S i (a j)`.
+  `pderiv i (subst a f) = ∑' j, subst a (pderiv j f) * pderiv i (a j)`.
 * `MvPowerSeries.pderiv_subst`: the same chain rule as a `Finset.sum`, when there are only
   finitely many variables.
 -/
@@ -297,8 +297,6 @@ theorem pderiv_aeval_tsum (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolyno
       · simp_rw [key, add_mul, mul_assoc]
       · exact summable_of_ne_finset_zero (s := {j}) fun k hk ↦ by simp_all
 
-variable [UniformSpace R] [DiscreteUniformity R]
-
 /-- **Chain rule** for substitution of multivariate power series,
 `(∂/∂Xᵢ) f(a) = ∑ⱼ (∂f/∂Xⱼ)(a) * (∂aⱼ/∂Xᵢ)`.
 
@@ -306,6 +304,7 @@ This form makes no finiteness assumption on the type `σ` of variables; see
 `MvPowerSeries.pderiv_subst` for the version with a `Finset.sum`. -/
 theorem pderiv_subst_tsum (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
     pderiv i (f.subst a) = ∑' j, (pderiv j f).subst a * pderiv i (a j) := by
+  let : UniformSpace R := ⊥
   revert f
   rw [← funext_iff]
   refine DenseRange.equalizer denseRange_toMvPowerSeries (by fun_prop) ?_ ?_
@@ -331,8 +330,7 @@ theorem pderiv_subst [Fintype σ] (ha : HasSubst a) (f : MvPowerSeries σ R) (i 
   rw [pderiv_subst_tsum ha, tsum_fintype]
 
 theorem pderiv_aeval [Fintype σ] (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
-    pderiv i (MvPolynomial.aeval a p) =
-      ∑ j : σ, MvPolynomial.aeval a (MvPolynomial.pderiv j p) * pderiv i (a j) := by
+    pderiv i (p.aeval a) = ∑ j, (p.pderiv j).aeval a * (a j).pderiv i := by
   let : UniformSpace S := ⊥
   rw [pderiv_aeval_tsum, tsum_fintype]
 
