@@ -28,6 +28,9 @@ or kernels are needed, e.g. for `map`, `bind` or integrals with respect to such 
   set `C` of measurable points with `μ Cᶜ = 0`.
 * `Measure.IsDiscrete.nullMeasurableSet`, `Measure.IsDiscrete.aemeasurable`: under these
   assumptions, every set is null measurable and every function is a.e.-measurable.
+* `Measure.IsDiscrete.apply_eq_tsum`, `Measure.IsDiscrete.measure_iUnion`: hence the measure of
+  any set is the sum of the masses of its points, and additivity holds for arbitrary disjoint
+  unions, without measurability assumptions.
 * `Measure.isDiscrete_of_measure_compl_eq_zero`, `sFinite_of_countable`,
   `measurableSingletonClass_nullMeasurableSpace_of_countable`: conversely, a measure living on
   countably many measurable points satisfies the three conditions.
@@ -145,7 +148,8 @@ lemma Measure.IsDiscrete.exists_countable :
   have hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α) := fun c hc ↦
     (hnm c).measurableSet_of_measure_singleton_ne_zero (by simpa using hc.ne')
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
-  have hμ : μ Cᶜ = 0 := by simp [IsDiscrete.apply_eq_tsum μ hCmeas.compl, C, indicator_apply]
+  have hμ : μ Cᶜ = 0 := by
+    simp [IsDiscrete.apply_eq_tsum₀ hCmeas.compl.nullMeasurableSet, C, indicator_apply]
   exact ⟨C, hC, hCm, hμ⟩
 
 lemma Measure.IsDiscrete.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
@@ -155,6 +159,17 @@ lemma Measure.IsDiscrete.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ
 lemma Measure.IsDiscrete.aemeasurable (f : α → β) : AEMeasurable f μ :=
   have ⟨_, hC, hCm, hμ⟩ := IsDiscrete.exists_countable μ
   aemeasurable_of_countable hC hCm hμ f
+
+/-- The measure of any set is the sum of the masses of its points. -/
+lemma Measure.IsDiscrete.apply_eq_tsum (s : Set α) :
+    μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
+  apply_eq_tsum₀ (IsDiscrete.nullMeasurableSet μ s)
+
+/-- Additivity holds for arbitrary, not only countable, disjoint unions of arbitrary sets. -/
+lemma Measure.IsDiscrete.measure_iUnion {ι : Type*} {s : ι → Set α}
+    (hd : Pairwise (Disjoint on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) :=
+  measure_iUnion₀ (fun _ ↦ IsDiscrete.nullMeasurableSet μ _) (IsDiscrete.nullMeasurableSet μ _)
+    hd.aedisjoint
 
 end SFinite
 

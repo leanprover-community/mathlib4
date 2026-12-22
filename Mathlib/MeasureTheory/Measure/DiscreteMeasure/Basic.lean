@@ -12,9 +12,9 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Main statements
 
-* `discrete_iUnion_le₀`, `discrete_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
-  subadditivity for arbitrary, not only countable, unions of measurable sets, and additivity for
-  disjoint such unions.
+* `discrete_iUnion_le₀`, `discrete_iUnion₀`, `Measure.IsDiscrete.measure_iUnion₀`:
+  subadditivity for arbitrary, not only countable, unions of null measurable sets, and additivity
+  for disjoint such unions.
 * `discrete_id_apply`, `discrete_id_apply_singleton`: the measure of a set and of a
   point under `discrete w id`.
 * `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by the
@@ -24,15 +24,9 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Implementation notes
 
-Many results assume `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`, i.e. that points are
-null measurable for `μ`, rather than `[MeasurableSingletonClass α]`. This is the natural
-assumption connecting discrete measures with measure theory: every point of positive mass is then
-measurable (`measurableSet_singleton_of_discrete`), and a discrete measure is determined by the
-masses of its points (`Measure.IsDiscrete.eq_discrete`, `Measure.IsDiscrete.ext_iff`), while
-nothing is required of points of zero mass. The assumption is inferred from
-`[MeasurableSingletonClass α]`. Where a result only needs particular sets to be null measurable,
-a `₀` version takes this as an explicit hypothesis (e.g. `discrete_id_apply_singleton₀`), and the
-version assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` is deduced from it.
+Several results assume `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` (points are
+null measurable for `μ`), rather than `[MeasurableSingletonClass α]`, but the former is implied by
+the latter thanks to instance resolution (`NullMeasurableSet.instMeasurableSingletonClass`).
 
 ## Tags
 
@@ -85,14 +79,6 @@ lemma discrete_iUnion₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Se
     (hd : Pairwise (AEDisjoint (discrete p x) on s)) :
     discrete p x (⋃ j, s j) = ∑' j, discrete p x (s j) :=
   le_antisymm (discrete_iUnion_le₀ hU) (tsum_meas_le_meas_iUnion_of_disjoint₀ _ hs hd)
-
-/-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
-measurable sets. -/
-lemma discrete_iUnion (p : ι → ℝ≥0∞) (x : ι → α) {s : ι' → Set α}
-    (hs : ∀ j, MeasurableSet (s j)) (hU : MeasurableSet (⋃ j, s j))
-    (hd : Pairwise (Disjoint on s)) :
-    discrete p x (⋃ j, s j) = ∑' j, discrete p x (s j) :=
-  discrete_iUnion₀ (fun j ↦ (hs j).nullMeasurableSet) hU.nullMeasurableSet hd.aedisjoint
 
 lemma discrete_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
     (hs : NullMeasurableSet s (discrete p x)) :
@@ -205,12 +191,12 @@ end Measure
 open Measure
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
-measurable sets. -/
-lemma Measure.IsDiscrete.measure_iUnion (μ : Measure α) [μ.IsDiscrete] {s : ι → Set α}
-    (hs : ∀ i, MeasurableSet (s i)) (hU : MeasurableSet (⋃ i, s i))
-    (hd : Pairwise (Disjoint on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) := by
+null measurable sets. -/
+lemma Measure.IsDiscrete.measure_iUnion₀ {μ : Measure α} [μ.IsDiscrete] {s : ι → Set α}
+    (hs : ∀ i, NullMeasurableSet (s i) μ) (hU : NullMeasurableSet (⋃ i, s i) μ)
+    (hd : Pairwise (AEDisjoint μ on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) := by
   obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
-  exact discrete_iUnion _ _ hs hU hd
+  exact discrete_iUnion₀ hs hU hd
 
 section MeasurableSingletonClass
 
@@ -234,13 +220,8 @@ lemma Measure.IsDiscrete.apply_eq_tsum₀ {s : Set α} (hs : NullMeasurableSet s
   conv_lhs => rw [IsDiscrete.eq_discrete μ]
   exact discrete_id_apply₀ hs
 
-variable (μ) in
-lemma Measure.IsDiscrete.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
-    μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
-  apply_eq_tsum₀ hs.nullMeasurableSet
-
 lemma Measure.IsDiscrete.isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ ∑' a, μ {a} = 1 := by
-  rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscrete.apply_eq_tsum μ .univ]
+  rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscrete.apply_eq_tsum₀ nullMeasurableSet_univ]
   simp
 
 end MeasurableSingletonClass
