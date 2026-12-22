@@ -944,11 +944,17 @@ lemma skolem {ι : Type*} {α : ι → Type*} [∀ i, Nonempty (α i)]
 -/
 
 section EventuallyEq
-variable {l : Filter α} {f g : α → β}
+variable {l l' : Filter α} {f g : α → β}
 
 theorem EventuallyEq.eventually (h : f =ᶠ[l] g) : ∀ᶠ x in l, f x = g x := h
 
 @[simp] lemma eventuallyEq_top : f =ᶠ[⊤] g ↔ f = g := by simp [EventuallyEq, funext_iff]
+
+@[simp]
+lemma eventuallyEq_sup : f =ᶠ[l ⊔ l'] g ↔ f =ᶠ[l] g ∧ f =ᶠ[l'] g := eventually_sup
+
+@[simp]
+lemma eventuallyEq_pure {a} : f =ᶠ[pure a] g ↔ f a = g a := .rfl
 
 theorem EventuallyEq.rw {l : Filter α} {f g : α → β} (h : f =ᶠ[l] g) (p : α → β → Prop)
     (hf : ∀ᶠ x in l, p x (f x)) : ∀ᶠ x in l, p x (g x) :=
