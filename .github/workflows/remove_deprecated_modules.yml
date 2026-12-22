@@ -174,7 +174,7 @@ jobs:
       id: find-pr
       uses: ./.github/actions/find-open-pr
       with:
-        token: ${{ secrets.GITHUB_TOKEN }}
+        token: ${{ github.token }}
         branch: ${{ env.BRANCH_NAME }}
 
     - name: Send Zulip message (blocked by open PR)
