@@ -201,49 +201,61 @@ end Ico
 def Ioo (n m : ℕ) : List ℕ :=
   range' (n + 1) (m - (n + 1))
 
-namespace Ioo
-
 @[simp]
-theorem self_empty {a : ℕ} : Ioo a a = [] := by
+theorem Ioo_self {a : ℕ} : Ioo a a = [] := by
   rw [Ioo]
   simp
 
 @[simp]
-theorem length (n m : ℕ) : List.length (Ioo n m) = m - n - 1 := by
+protected theorem length_Ioo (n m : ℕ) : (Ioo n m).length = m - n - 1 := by
   rw [Ioo]
   simp
   rfl
 
 @[simp]
-theorem mem {n m x : ℕ} : x ∈ Ioo n m ↔ n < x ∧ x < m := by
+theorem mem_Ioo {n m x : ℕ} : x ∈ Ioo n m ↔ n < x ∧ x < m := by
   rw [Ioo]
   simp only [mem_range'_1]
-  omega
+  lia
 
-end Ioo
+@[simp]
+theorem toList_roo_eq_Ioo (n m : ℕ) : (n<...<m).toList = Ioo n m := by
+  rw [Ioo, Nat.toList_roo_eq_toList_rco]
+  by_cases h : n + 1 ≤ m
+  case pos =>
+    rw [List.range'_eq_toList_rco, Nat.add_sub_cancel' h]
+  case neg =>
+    have hm : m ≤ n + 1 := by lia
+    simp [Nat.toList_rco_eq_nil hm, Nat.sub_eq_zero_of_le hm]
 
 /-- `Icc n m` is the list of natural numbers `n ≤ x ≤ m`. -/
 def Icc (n m : ℕ) : List ℕ :=
   range' n (m + 1 - n)
 
-namespace Icc
-
 @[simp]
-theorem self_singleton {a : ℕ} : Icc a a = [a] := by
+theorem Icc_self {a : ℕ} : Icc a a = [a] := by
   rw [Icc]
   simp
 
 @[simp]
-theorem length (n m : ℕ) : List.length (Icc n m) = m + 1 - n := by
+protected theorem length_Icc (n m : ℕ) : (Icc n m).length = m + 1 - n := by
   rw [Icc]
   simp
 
 @[simp]
-theorem mem {n m x : ℕ} : x ∈ Icc n m ↔ n ≤ x ∧ x ≤ m := by
+theorem mem_Icc {n m x : ℕ} : x ∈ Icc n m ↔ n ≤ x ∧ x ≤ m := by
   rw [Icc]
   simp only [mem_range'_1, and_congr_right_iff]
-  omega
+  lia
 
-end Icc
+@[simp]
+theorem toList_rcc_eq_Icc (n m : ℕ) : (n...=m).toList = Icc n m := by
+  rw [Icc, Nat.toList_rcc_eq_toList_rco]
+  by_cases h : n ≤ m + 1
+  case pos =>
+    rw [List.range'_eq_toList_rco, Nat.add_sub_cancel' h]
+  case neg =>
+    have hm : m + 1 ≤ n := by lia
+    simp [Nat.toList_rco_eq_nil hm, Nat.sub_eq_zero_of_le hm]
 
 end List
