@@ -10,9 +10,6 @@ public import Mathlib.Data.Nat.Cast.Basic
 
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cast of naturals into fields
 
@@ -24,7 +21,6 @@ This file concerns the canonical homomorphism `ℕ → F`, where `F` is a field.
 -/
 
 public section
-
 
 namespace Nat
 

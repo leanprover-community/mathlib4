@@ -14,7 +14,6 @@ public import Mathlib.RingTheory.Localization.Integral
 
 public section
 
-
 namespace RingHom
 
 open scoped TensorProduct

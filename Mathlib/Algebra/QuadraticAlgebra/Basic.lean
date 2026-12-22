@@ -5,11 +5,11 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
+import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -18,29 +18,30 @@ import Mathlib.Tactic.FieldSimp
 Let `R` be a commutative ring. We define:
 
 * `QuadraticAlgebra.star`: the quadratic involution
-
 * `QuadraticAlgebra.norm`: the norm
-
 * `QuadraticAlgebra.trace`: the trace, as an `R`-linear map
-
 * `QuadraticAlgebra.changeGenerator` and `QuadraticAlgebra.changeGeneratorEquiv`: the `R`-algebra
   map, respectively isomorphism (when `u` is a unit), induced by the change of generator
   `ω ↦ u • ω + k`
 
 * `QuadraticAlgebra.mapRingHom`: the ring homomorphism induced by a ring homomorphism `R →+* S`
-
 * `QuadraticAlgebra.baseChange`: the `R`-algebra homomorphism induced by a base change `R → S`
 
 We prove:
 
 * `QuadraticAlgebra.isUnit_iff_norm_isUnit`:
   `w : QuadraticAlgebra R a b` is a unit iff `w.norm` is a unit in `R`.
-
 * `QuadraticAlgebra.norm_mem_nonZeroDivisors_iff`:
   `w : QuadraticAlgebra R a b` isn't a zero divisor iff
   `w.norm` isn't a zero divisor in `R`.
 
-* If `K` is a field, and `∀ r, r ^ 2 ≠ a + b * r`, then `QuadraticAlgebra K a b` is a field.
+## Implementation notes
+
+If `K` is a field, then `QuadraticAlgebra K a b` is a field if and only if `X ^ 2 - b * X - a` has
+no root in `K`. The `Field` instance takes this condition as `[Fact (∀ r, r ^ 2 ≠ a + b * r)]`,
+which is inferred from `[Fact (¬ IsSquare a)]` when `b = 0`. (In
+`Mathlib/Algebra/QuadraticAlgebra/Discriminant.lean`, it is also inferred from
+`[Fact (¬ IsSquare (discr a b))]` when `2 ≠ 0` in `K`.)
 -/
 
 @[expose] public section
@@ -593,6 +594,25 @@ theorem baseChange_injective [FaithfulSMul R S] :
   mapRingHom_injective _ a b (FaithfulSMul.algebraMap_injective R S)
 
 end baseChange
+
+section dualNumber
+
+open scoped DualNumber
+
+variable [CommRing R]
+
+variable (R) in
+/-- `QuadraticAlgebra R 0 0` is the algebra of dual numbers, with `ω` the nilpotent `ε`. -/
+@[simps!]
+def algEquivDualNumber :
+    QuadraticAlgebra R 0 0 ≃ₐ[R] DualNumber R :=
+  AlgEquiv.ofAlgHom (lift ⟨ε, by simp⟩)
+    (DualNumber.lift ⟨(Algebra.ofId R _, ω), by ext <;> simp,
+      fun _ ↦ Commute.all _ _⟩)
+    (by apply DualNumber.algHom_ext; simp)
+    (by apply algHom_ext; simp)
+
+end dualNumber
 
 section field
 

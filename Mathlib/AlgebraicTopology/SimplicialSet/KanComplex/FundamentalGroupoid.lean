@@ -19,7 +19,6 @@ can be represented by a single edge (see `SSet.FundamentalGroupoid.homMk_surject
 and commutative triangles in the fundamental groupoid of `X` all arise from
 `Edge.CompStruct` structures (i.e. `2`-simplices of `X`), see
 `SSet.FundamentalGroupoid.homMk_comp_iff`.
-
 -/
 
 @[expose] public section

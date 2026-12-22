@@ -15,8 +15,6 @@ public import Mathlib.Topology.Algebra.Star
 
 @[expose] public section
 
-
-
 @[inherit_doc]
 notation:25 M " →L⋆[" R "] " M₂ => ContinuousLinearMap (starRingEnd R) M M₂
 
