@@ -13,10 +13,8 @@ public import Mathlib.Topology.Connected.PathConnected
 /-!
 # Path-connectedness of projective space
 
-Let `K` be a path-connected topological division ring (for example `ℝ`, `ℂ` or `ℍ`) and let `V` be
-a topological vector space over `K`. Choose a path `γ` from `0` to `1` in `K`. Two distinct points
-`[u] ≠ [v]` of `ℙ K V` are joined by the path `t ↦ [(1 - γ t) • u + γ t • v]`: since `u` and `v`
-are linearly independent, this combination is never `0`.
+We show that the projectivization of a nontrivial topological vector space over a path-connected
+topological division ring (for example `ℝ`, `ℂ` or `ℍ`) is path-connected.
 
 ## Main results
 
