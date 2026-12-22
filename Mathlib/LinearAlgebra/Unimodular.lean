@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unimodular elements and completion to a basis
 

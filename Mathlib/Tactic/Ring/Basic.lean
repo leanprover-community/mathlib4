@@ -9,9 +9,6 @@ public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat`
 public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ring` tactic
 
