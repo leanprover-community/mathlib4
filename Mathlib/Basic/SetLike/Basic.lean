@@ -283,6 +283,11 @@ instance {α : Type*} : IsMemExt (Set α) where
 instance {A B : Type*} [SetLike A B] : IsMemExt A where
   mem_ext h := SetLike.coe_injective <| Set.ext h
 
+-- Lower priority so that the `SetLike` instance is tried first
+instance (priority := low) {A B : Type*} [Membership B A] [PartialOrder A] [IsMemLE A B] :
+    IsMemExt A where
+  mem_ext h := by simp [le_antisymm_iff, le_iff_mem_imp_mem, h]
+
 /-- Note: implementers of `SetLike` must copy this lemma in order to tag it with `@[ext]`. -/
 alias SetLike.ext := mem_ext
 alias SetLike.ext_iff := mem_ext_iff
@@ -291,7 +296,7 @@ alias SetLike.ext_iff := mem_ext_iff
 @[instance_reducible]
 def SetLike.ofMembership {A B : Type*} [Membership B A] [IsMemExt A] : SetLike A B where
   coe s := {x | x ∈ s}
-  coe_injective := by exact fun _ _ h => mem_ext fun x => congr(x ∈ $h).to_iff
+  coe_injective := private fun _ _ h => mem_ext fun x => congr(x ∈ $h).to_iff
 
 section default
 
