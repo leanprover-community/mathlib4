@@ -306,11 +306,21 @@ theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
 @[simp]
 theorem pure_sup_nhdsNE (a : X) : pure a ⊔ 𝓝[≠] a = 𝓝 a := by rw [← sup_comm, nhdsNE_sup_pure]
 
+@[simp]
+lemma insert_eventuallyEqSet_nhdsNE_iff {s t : Set X} {x : X} :
+    insert x s =ᶠ[𝓝[≠] x] t ↔ s =ᶠ[𝓝[≠] x] t :=
+  eventually_congr <| eventually_mem_nhdsWithin.mono <| by grind
+
+@[simp]
+lemma eventuallyEqSet_insert_nhdsNE_iff {s t : Set X} {x : X} :
+    s =ᶠ[𝓝[≠] x] insert x t ↔ s =ᶠ[𝓝[≠] x] t := by
+   rw [eventuallyEqSet_comm, insert_eventuallyEqSet_nhdsNE_iff, eventuallyEqSet_comm]
+
 lemma eventuallyEqSet_insert_iff {s t : Set X} {x : X} :
-    insert x s =ᶠ[𝓝 x] insert x t ↔ s =ᶠ[𝓝[≠] x] t := by
-  simp only [eventuallyEqSet_iff, ← pure_sup_nhdsNE, eventually_sup, eventually_pure]
-  rw [and_iff_right (by simp)]
-  exact eventually_congr <| by simp +contextual [eventually_nhdsWithin_iff]
+    insert x s =ᶠ[𝓝 x] insert x t ↔ s =ᶠ[𝓝[≠] x] t :=
+  calc
+    _ ↔ insert x s =ᶠ[𝓝[≠] x] insert x t := by simp [eventuallyEqSet_iff, ← pure_sup_nhdsNE]
+    _ ↔ _ := by simp
 
 lemma continuousAt_iff_nhdsNE [TopologicalSpace β] {f : X → β} {a : X} :
     ContinuousAt f a ↔ Tendsto f (𝓝[≠] a) (𝓝 (f a)) := by
