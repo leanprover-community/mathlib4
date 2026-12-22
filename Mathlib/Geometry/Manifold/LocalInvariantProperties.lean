@@ -687,8 +687,12 @@ theorem HasGroupoid.comp
     (H : ∀ e ∈ G₂, LiftPropOn (IsLocalStructomorphWithinAt G₁) (e : H₂ → H₂) e.source) :
     @HasGroupoid H₁ _ H₃ _ (ChartedSpace.comp H₁ H₂ H₃) G₁ :=
   let _ := ChartedSpace.comp H₁ H₂ H₃
-  { compatible := by
-      rintro _ _ ⟨e, he, f, hf, rfl⟩ ⟨e', he', f', hf', rfl⟩
+  { compatibleAt := by
+      intro p p'
+      refine (?_ : ∀ e ∈ atlas H₂ H₃, ∀ f ∈ atlas H₁ H₂, ∀ e' ∈ atlas H₂ H₃, ∀ f' ∈ atlas H₁ H₂,
+        (e ≫ₕ f).symm ≫ₕ (e' ≫ₕ f') ∈ G₁) _ (chart_mem_atlas _ p) _ (chart_mem_atlas _ _) _
+        (chart_mem_atlas _ p') _ (chart_mem_atlas _ _)
+      intro e he f hf e' he' f' hf'
       apply G₁.locality
       intro x hx
       simp only [mfld_simps] at hx

@@ -58,7 +58,7 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
 
 lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
     mfderiv% (chartAt H y) x = tangentCoordChange I x y x := by
-  have := mdifferentiableAt_atlas (I := I) (ChartedSpace.chart_mem_atlas _) hsrc
+  have := mdifferentiableAt_atlas (I := I) (chart_mem_atlas _ _) hsrc
   simp [mfderiv, ite_eq_left this, Function.comp_assoc]
   rfl
 

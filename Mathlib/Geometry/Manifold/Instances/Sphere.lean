@@ -352,10 +352,8 @@ theorem stereographic'_target {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : sphe
 modelled on the Euclidean space of dimension `n`. -/
 instance EuclideanSpace.instChartedSpaceSphere {n : ℕ} [Fact (finrank ℝ E = n + 1)] :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (sphere (0 : E) 1) where
-  atlas := {f | ∃ v : sphere (0 : E) 1, f = stereographic' n v}
   chartAt v := stereographic' n (-v)
   mem_chart_source v := by simpa using ne_neg_of_mem_unit_sphere ℝ v
-  chart_mem_atlas v := ⟨-v, rfl⟩
 
 instance (n : ℕ) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
@@ -389,7 +387,11 @@ instance EuclideanSpace.instIsManifoldSphere
     IsManifold (𝓡 n) ω (sphere (0 : E) 1) :=
   isManifold_of_contDiffOn (𝓡 n) ω (sphere (0 : E) 1)
     (by
-      rintro _ _ ⟨v, rfl⟩ ⟨v', rfl⟩
+      rintro _ _ ⟨w, rfl⟩ ⟨w', rfl⟩
+      simp only [show ∀ w : sphere (0 : E) 1,
+        chartAt (EuclideanSpace ℝ (Fin n)) w = stereographic' n (-w) from fun _ ↦ rfl]
+      generalize -w = v
+      generalize -w' = v'
       let U :=
         (-- Removed type ascription, and this helped for some reason with timeout issues?
             OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ)

@@ -795,9 +795,9 @@ theorem isManifold_of_contDiffOn {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     (h : ∀ e e' : OpenPartialHomeomorph M H, e ∈ atlas H M → e' ∈ atlas H M →
       ContDiffOn 𝕜 n (I ∘ e.symm ≫ₕ e' ∘ I.symm) (I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I)) :
     IsManifold I n M where
-  compatible := by
+  compatibleAt := by
     have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ (h _ _)
-    apply StructureGroupoid.compatible
+    exact this.compatibleAt
 
 /-- For any model with corners, the model space is a `C^n` manifold -/
 instance instIsManifoldModelSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
@@ -852,7 +852,7 @@ instance {a : ℕ∞ω} [IsManifold I ω M] :
 instance : IsManifold I 0 M := by
   suffices HasGroupoid M (contDiffGroupoid 0 I) from mk' I 0 M
   constructor
-  intro e e' he he'
+  intro x y
   rw [contDiffGroupoid_zero_eq]
   trivial
 
@@ -874,6 +874,9 @@ lemma mem_maximalAtlas_iff {e : OpenPartialHomeomorph M H} :
 
 theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
   StructureGroupoid.subset_maximalAtlas _
+
+theorem refl_mem_maximalAtlas : OpenPartialHomeomorph.refl H ∈ maximalAtlas I n H :=
+  (contDiffGroupoid n I).id_mem_maximalAtlas
 
 theorem chart_mem_maximalAtlas [IsManifold I n M] (x : M) :
     chartAt H x ∈ maximalAtlas I n M :=
@@ -925,8 +928,13 @@ instance prod {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedA
     [IsManifold I n M] (M' : Type*) [TopologicalSpace M'] [ChartedSpace H' M']
     [IsManifold I' n M'] :
     IsManifold (I.prod I') n (M × M') where
-  compatible := by
-    rintro f g ⟨f1, hf1, f2, hf2, rfl⟩ ⟨g1, hg1, g2, hg2, rfl⟩
+  compatibleAt := by
+    rintro ⟨x1, x2⟩ ⟨y1, y2⟩
+    simp only [prodChartedSpace_chartAt]
+    have hf1 := chart_mem_atlas H x1
+    have hf2 := chart_mem_atlas H' x2
+    have hg1 := chart_mem_atlas H y1
+    have hg2 := chart_mem_atlas H' y2
     rw [OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.prod_trans]
     have h1 := (contDiffGroupoid n I).compatible hf1 hg1
     have h2 := (contDiffGroupoid n I').compatible hf2 hg2
@@ -943,7 +951,12 @@ lemma mem_maximalAtlas_prod [IsManifold I n M] [IsManifold I' n M']
     {e' : OpenPartialHomeomorph M' H'} (he' : e' ∈ maximalAtlas I' n M') :
     e.prod e' ∈ maximalAtlas (I.prod I') n (M × M') := by
   simp only [mem_maximalAtlas_iff]
-  rintro e'' ⟨f, hf, f', hf', rfl⟩
+  rintro _ ⟨⟨x, x'⟩, rfl⟩
+  simp only [prodChartedSpace_chartAt]
+  have hf := chart_mem_atlas H x
+  have hf' := chart_mem_atlas H' x'
+  set f := chartAt H x
+  set f' := chartAt H' x'
   rw [OpenPartialHomeomorph.prod_symm_trans_prod,
     OpenPartialHomeomorph.prod_symm_trans_prod]
   constructor <;>
@@ -959,7 +972,11 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 /-- The disjoint union of two `C^n` manifolds modelled on `(E, H)`
 is a `C^n` manifold modelled on `(E, H)`. -/
 instance disjointUnion : IsManifold I n (M ⊕ M') where
-  compatible {e} e' he he' := by
+  compatibleAt x y := by
+    have he := chart_mem_atlas H x
+    have he' := chart_mem_atlas H y
+    generalize chartAt H x = e at he ⊢
+    generalize chartAt H y = e' at he' ⊢
     obtain (h | h) := isEmpty_or_nonempty H
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
     obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he

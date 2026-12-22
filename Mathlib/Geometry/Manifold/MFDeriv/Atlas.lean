@@ -453,7 +453,7 @@ lemma mfderiv_extChartAt_self :
   rw [← TangentBundle.continuousLinearMapAt_trivializationAt (by simp),
     TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (by simp)]
   ext v
-  simpa using! (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
+  simpa using! (tangentBundleCore I M).coordChange_self x x (mem_chart_source H x) v
 
 set_option backward.isDefEq.respectTransparency false in
 -- TODO: should there be a version for `extChartAt`?

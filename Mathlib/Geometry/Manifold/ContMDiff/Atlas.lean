@@ -197,7 +197,7 @@ lemma symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     (hf' : ContMDiffOn I I n f.symm f.target) :
     ϕ.symm.trans (f.trans ϕ') ∈ contDiffGroupoid n I := by
   simpa [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.refl_symm] using
-    compatible_of_mem_maximalAtlas (subset_maximalAtlas (chartedSpaceSelf_atlas.mpr rfl))
+    compatible_of_mem_maximalAtlas (refl_mem_maximalAtlas (I := I) (n := n))
       (symm_trans_trans_mem_maximalAtlas_of_contMDiffOn hϕ hϕ' hf hf')
 
 lemma IsManifold.mem_maximalAtlas_iff_contMDiffOn [IsManifold I n M]

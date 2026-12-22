@@ -33,8 +33,15 @@ variable [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
 groupoid. -/
 class HasGroupoid {H : Type*} [TopologicalSpace H] (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (G : StructureGroupoid H) : Prop where
-  compatible :
-    ∀ {e e' : OpenPartialHomeomorph M H}, e ∈ atlas H M → e' ∈ atlas H M → e.symm ≫ₕ e' ∈ G
+  compatibleAt : ∀ x y : M, (chartAt H x).symm ≫ₕ chartAt H y ∈ G
+
+theorem HasGroupoid.compatible {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] {G : StructureGroupoid H} [h : HasGroupoid M G]
+    {e e' : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) :
+    e.symm ≫ₕ e' ∈ G := by
+  obtain ⟨x, rfl⟩ := he
+  obtain ⟨y, rfl⟩ := he'
+  exact h.compatibleAt x y
 
 /-- Reformulate in the `StructureGroupoid` namespace the compatibility condition of charts in a
 charted space admitting a structure groupoid, to make it more easily accessible with dot
@@ -47,24 +54,23 @@ theorem StructureGroupoid.compatible {H : Type*} [TopologicalSpace H] (G : Struc
 
 theorem hasGroupoid_of_le {G₁ G₂ : StructureGroupoid H} (h : HasGroupoid M G₁) (hle : G₁ ≤ G₂) :
     HasGroupoid M G₂ :=
-  ⟨fun he he' ↦ hle (h.compatible he he')⟩
+  ⟨fun x y ↦ hle (h.compatibleAt x y)⟩
 
 theorem hasGroupoid_inf_iff {G₁ G₂ : StructureGroupoid H} : HasGroupoid M (G₁ ⊓ G₂) ↔
     HasGroupoid M G₁ ∧ HasGroupoid M G₂ :=
   ⟨(fun h ↦ ⟨hasGroupoid_of_le h inf_le_left, hasGroupoid_of_le h inf_le_right⟩),
-  fun ⟨h1, h2⟩ ↦ { compatible := fun he he' ↦ ⟨h1.compatible he he', h2.compatible he he'⟩ }⟩
+  fun ⟨h1, h2⟩ ↦ { compatibleAt := fun x y ↦ ⟨h1.compatibleAt x y, h2.compatibleAt x y⟩ }⟩
 
 theorem hasGroupoid_of_pregroupoid (PG : Pregroupoid H) (h : ∀ {e e' : OpenPartialHomeomorph M H},
     e ∈ atlas H M → e' ∈ atlas H M → PG.property (e.symm ≫ₕ e') (e.symm ≫ₕ e').source) :
     HasGroupoid M PG.groupoid :=
-  ⟨fun he he' ↦ mem_groupoid_of_pregroupoid.mpr ⟨h he he', h he' he⟩⟩
+  ⟨fun x y ↦ mem_groupoid_of_pregroupoid.mpr
+    ⟨h (chart_mem_atlas H x) (chart_mem_atlas H y), h (chart_mem_atlas H y) (chart_mem_atlas H x)⟩⟩
 
 /-- The trivial charted space structure on the model space is compatible with any groupoid. -/
 instance hasGroupoid_model_space (H : Type*) [TopologicalSpace H] (G : StructureGroupoid H) :
     HasGroupoid H G where
-  compatible {e e'} he he' := by
-    rw [chartedSpaceSelf_atlas] at he he'
-    simp [he, he', StructureGroupoid.id_mem]
+  compatibleAt _ _ := by simp [StructureGroupoid.id_mem]
 
 /-- Any charted space structure is compatible with the groupoid of all open partial
 homeomorphisms. -/
@@ -110,12 +116,12 @@ theorem mem_maximalAtlas_iff {e : OpenPartialHomeomorph M H} :
 theorem StructureGroupoid.compatible_of_mem_maximalAtlas_right
     {e' : OpenPartialHomeomorph M H} {x : M}
     (he' : e' ∈ G.maximalAtlas M) : (chartAt H x).symm ≫ₕ e' ∈ G :=
-  (he' _ (ChartedSpace.chart_mem_atlas x)).2
+  (he' _ (chart_mem_atlas H x)).2
 
 theorem StructureGroupoid.compatible_of_mem_maximalAtlas_left
     {e' : OpenPartialHomeomorph M H} {x : M}
     (he' : e' ∈ G.maximalAtlas M) : e'.symm ≫ₕ chartAt H x ∈ G :=
-  (he' _ (ChartedSpace.chart_mem_atlas x)).1
+  (he' _ (chart_mem_atlas H x)).1
 
 /-- Changing coordinates between two elements of the maximal atlas gives rise to an element
 of the structure groupoid. -/
@@ -155,12 +161,15 @@ variable (G)
 
 /-- In the model space, the identity is in any maximal atlas. -/
 theorem StructureGroupoid.id_mem_maximalAtlas : OpenPartialHomeomorph.refl H ∈ G.maximalAtlas H :=
-  G.subset_maximalAtlas <| by simp
+  fun e' he' ↦ by
+    rw [eq_refl_of_mem_atlas_self he']
+    exact ⟨by simpa using G.id_mem, by simpa using G.id_mem⟩
 
 /-- In the model space, any element of the groupoid is in the maximal atlas. -/
 theorem StructureGroupoid.mem_maximalAtlas_of_mem_groupoid {f : OpenPartialHomeomorph H H}
     (hf : f ∈ G) : f ∈ G.maximalAtlas H := by
-  rintro e (rfl : e = OpenPartialHomeomorph.refl H)
+  intro e he
+  obtain rfl := eq_refl_of_mem_atlas_self he
   exact ⟨G.trans (G.symm hf) G.id_mem, G.trans (G.symm G.id_mem) hf⟩
 
 theorem StructureGroupoid.maximalAtlas_mono {G G' : StructureGroupoid H} (h : G ≤ G') :
@@ -215,10 +224,8 @@ whole space `X`, then that open partial homeomorphism induces an `H`-charted spa
 `IsOpenEmbedding.singletonChartedSpace`.) -/
 @[instance_reducible]
 def singletonChartedSpace (h : e.source = Set.univ) : ChartedSpace H X where
-  atlas := {e}
   chartAt _ := e
   mem_chart_source _ := by rw [h]; apply mem_univ
-  chart_mem_atlas _ := by tauto
 
 @[simp, mfld_simps]
 theorem singletonChartedSpace_chartAt_eq (h : e.source = Set.univ) {x : X} :
@@ -230,8 +237,9 @@ theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : X} :
   h
 
 theorem singletonChartedSpace_mem_atlas_eq (h : e.source = Set.univ)
-    (e' : OpenPartialHomeomorph X H) (h' : e' ∈ (e.singletonChartedSpace h).atlas) : e' = e :=
-  h'
+    (e' : OpenPartialHomeomorph X H) (h' : e' ∈ @atlas H _ X _ (e.singletonChartedSpace h)) :
+    e' = e :=
+  by obtain ⟨_, rfl⟩ := h'; rfl
 
 /-- Given an open partial homeomorphism `e` from a space `X` into `H`, if its source covers the
 whole space `X`, then the induced charted space structure on `X` is `HasGroupoid G` for any
@@ -241,10 +249,9 @@ theorem singleton_hasGroupoid (h : e.source = Set.univ) (G : StructureGroupoid H
     letI := e.singletonChartedSpace h
     HasGroupoid X G :=
   { __ := e.singletonChartedSpace h
-    compatible := by
-      intro e' e'' he' he''
-      rw [e.singletonChartedSpace_mem_atlas_eq h e' he',
-        e.singletonChartedSpace_mem_atlas_eq h e'' he'']
+    compatibleAt := by
+      intro x y
+      change e.symm ≫ₕ e ∈ G
       refine G.mem_of_eqOnSource ?_ e.symm_trans_self
       have hle : idRestrGroupoid ≤ G := (closedUnderRestriction_iff_id_le G).mp (by assumption)
       exact StructureGroupoid.le_iff.mp hle _ (idRestrGroupoid_mem _) }
@@ -282,12 +289,8 @@ variable (s : Opens M)
 
 /-- An open subset of a charted space is naturally a charted space. -/
 protected instance instChartedSpace : ChartedSpace H s where
-  atlas := ⋃ x : s, {(chartAt H x.val).subtypeRestr ⟨x⟩}
   chartAt x := (chartAt H x.val).subtypeRestr ⟨x⟩
   mem_chart_source x := ⟨trivial, mem_chart_source H x.val⟩
-  chart_mem_atlas x := by
-    simp only [mem_iUnion, mem_singleton_iff]
-    use x
 
 lemma chartAt_eq {s : Opens M} {x : s} : chartAt H x = (chartAt H x.val).subtypeRestr ⟨x⟩ := rfl
 
@@ -295,8 +298,8 @@ lemma chartAt_eq {s : Opens M} {x : s} : chartAt H x = (chartAt H x.val).subtype
 of some chart on `M`. -/
 lemma chart_eq {s : Opens M} (hs : Nonempty s) {e : OpenPartialHomeomorph s H}
     (he : e ∈ atlas H s) : ∃ x : s, e = (chartAt H (x : M)).subtypeRestr hs := by
-  rcases he with ⟨xset, ⟨x, hx⟩, he⟩
-  exact ⟨x, mem_singleton_iff.mp (by convert he)⟩
+  obtain ⟨x, rfl⟩ := he
+  exact ⟨x, rfl⟩
 
 /-- If `t` is a non-empty open subset of `H`,
 every chart of `t` is the restriction of some chart on `H`. -/
@@ -308,11 +311,8 @@ lemma chart_eq' {t : Opens H} (ht : Nonempty t) {e' : OpenPartialHomeomorph t H}
 /-- If a groupoid `G` is `ClosedUnderRestriction`, then an open subset of a space which is
 `HasGroupoid G` is naturally `HasGroupoid G`. -/
 protected instance instHasGroupoid [ClosedUnderRestriction G] : HasGroupoid s G where
-  compatible := by
-    rintro e e' ⟨_, ⟨x, hc⟩, he⟩ ⟨_, ⟨x', hc'⟩, he'⟩
-    rw [hc.symm, mem_singleton_iff] at he
-    rw [hc'.symm, mem_singleton_iff] at he'
-    rw [he, he']
+  compatibleAt := by
+    intro x x'
     refine G.mem_of_eqOnSource ?_
       (subtypeRestr_symm_trans_subtypeRestr (s := s) _ (chartAt H x) (chartAt H x'))
     apply closedUnderRestriction'
@@ -490,6 +490,6 @@ def OpenPartialHomeomorph.toStructomorph {e : OpenPartialHomeomorph M H} (he : e
       (by convert e.image_source_eq_target ▸ image_eq_empty.mpr (isEmpty_coe_sort.mp h))
     exact { Homeomorph.empty with
       -- `c'` cannot exist: it would be the restriction of `chartAt H x` at some `x ∈ t`.
-      mem_groupoid := fun _ c' _ ⟨_, ⟨x, _⟩, _⟩ ↦ (this.false x).elim }
+      mem_groupoid := fun _ c' _ ⟨x, _⟩ ↦ (this.false x).elim }
 
 end HasGroupoid
