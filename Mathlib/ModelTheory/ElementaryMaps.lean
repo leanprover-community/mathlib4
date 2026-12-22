@@ -7,9 +7,6 @@ module
 
 public import Mathlib.ModelTheory.Substructures
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Elementary Maps Between First-Order Structures
 

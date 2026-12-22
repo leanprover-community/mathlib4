@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 public import Mathlib.RingTheory.MvPowerSeries.LinearTopology
 public import Mathlib.RingTheory.Nilpotent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Substitutions in multivariate power series
 
 Here we define the substitution of power series into other power series.
@@ -453,9 +450,7 @@ theorem eval₂_subst
       eval₂ (algebraMap R T) (fun s ↦ eval₂ (algebraMap S T) b (a s)) f := by
   let ε : MvPowerSeries τ S →ₐ[R] T := (aeval hb).restrictScalars R
   have hε : Continuous ε := continuous_aeval hb
-  simpa only [AlgHom.coe_restrictScalars', AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_restrictScalars, RingHom.coe_coe, ε, coe_aeval]
-    using comp_subst_apply ha hε f
+  simpa [AlgHom.coe_restrictScalars', ε, coe_aeval] using comp_subst_apply ha hε f
 
 variable {υ : Type*}
   {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -722,7 +717,7 @@ theorem rescale_zero :
   · simp [h, coeff_apply, ← @coeff_zero_eq_constantCoeff_apply, coeff_apply]
   · simp only [coeff_apply]
     convert zero_mul _
-    simp only [DFunLike.ext_iff, not_forall, Finsupp.coe_zero, Pi.zero_apply] at h
+    simp only [DFunLike.ext_iff, not_forall, zero_apply] at h
     obtain ⟨s, h⟩ := h
     simp only [Finsupp.prod]
     apply Finset.prod_eq_zero (i := s) _ (zero_pow h)

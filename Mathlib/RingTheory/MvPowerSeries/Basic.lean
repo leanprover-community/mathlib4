@@ -11,9 +11,6 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal (multivariate) power series
 
@@ -614,7 +611,7 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     dsimp at h
     subst i
     rw [mem_antidiagonal] at hij
-    rw [← hij, Finsupp.add_apply, Finsupp.single_eq_same]
+    rw [← hij, add_apply, Finsupp.single_eq_same]
     exact Nat.le_add_right n _
   · intro h
     refine ⟨fun m => coeff (m + single s n) φ, ?_⟩
@@ -647,7 +644,8 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
           apply H
           rw [← hij, hi]
           ext
-          rw [coe_add, coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left, add_comm]
+          rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left,
+            add_comm]
         · exact zero_mul _
       · contrapose! H
         ext t
@@ -795,14 +793,11 @@ theorem algebraMap_apply {r : R} :
 /-- Change of coefficients in mv power series, as an `AlgHom` -/
 def mapAlgHom (φ : A →ₐ[R] B) :
     MvPowerSeries σ A →ₐ[R] MvPowerSeries σ B where
-  toRingHom := MvPowerSeries.map φ
-  commutes' r := by
-    simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-      MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, map_C, RingHom.coe_coe,
-      AlgHom.commutes]
+  toRingHom := MvPowerSeries.map φ.toRingHom
+  commutes' r := by simp [MvPowerSeries.algebraMap_apply]
 
 theorem mapAlgHom_apply (φ : A →ₐ[R] B) (f : MvPowerSeries σ A) :
-    mapAlgHom (σ := σ) φ f = MvPowerSeries.map φ f := rfl
+    mapAlgHom (σ := σ) φ f = MvPowerSeries.map φ.toRingHom f := rfl
 
 instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries σ R)) :=
   ⟨⟨⊥, ⊤, by

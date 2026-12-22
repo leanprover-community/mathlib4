@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.RingTheory.Finiteness.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite-dimensional vector spaces
 
@@ -141,13 +138,12 @@ noncomputable def basisSingleton (ι : Type*) [Unique ι] (h : finrank K V = 1) 
       left_inv := fun w => by
         apply_fun b.repr using b.repr.toEquiv.injective
         apply_fun Finsupp.uniqueEquiv default
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          smul_eq_mul, Pi.smul_apply, Finsupp.uniqueEquiv_apply]
+        simp only [Finsupp.single_eq_same, map_smul, Finsupp.uniqueEquiv_apply, smul_apply,
+          smul_eq_mul]
         exact div_mul_cancel₀ _ h
       right_inv := fun f => by
         ext
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          RingHom.id_apply, smul_eq_mul, Pi.smul_apply]
+        simp only [map_smul, smul_apply, smul_eq_mul, Finsupp.single_eq_same]
         exact mul_div_cancel_right₀ _ h }
 
 @[simp]
@@ -400,7 +396,7 @@ theorem ker_noncommProd_eq_of_supIndep_ker [FiniteDimensional K V] {ι : Type*} 
       ker_comp_eq_of_commute_of_disjoint_ker]
     · simp_rw [Finset.mem_insert_coe, iSup_insert, Finset.mem_coe, ih]
     · exact s.noncommProd_commute _ _ _ fun j hj ↦
-        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia)
+        comm (s.mem_insert_self i) (Finset.mem_insert_of_mem hj) (by lia -filterFacts)
     · replace h := Finset.supIndep_iff_disjoint_erase.mp h i (s.mem_insert_self i)
       simpa [ih, hi, Finset.sup_eq_iSup] using h
 

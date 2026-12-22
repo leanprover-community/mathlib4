@@ -51,8 +51,8 @@ that this result has not previously been established at this level of generality
 
 The second part of the traditional statement of Engel's theorem concerns nilpotency of the Lie
 algebra and a proof of this for general coefficients appeared in the literature as long ago
-[as 1937][zorn1937]. This also follows trivially from `LieModule.isNilpotent_iff_forall` simply by
-taking `M = L`.
+as {cite "zorn1937"}[Zorn 1937]. This also follows trivially from `LieModule.isNilpotent_iff_forall`
+simply by taking `M = L`.
 
 It is pleasing that the two parts of the traditional statements of Engel's theorem are thus unified
 into a single statement about nilpotency of Lie modules. This is not usually emphasised.
@@ -63,6 +63,10 @@ into a single statement about nilpotency of Lie modules. This is not usually emp
   * `LieAlgebra.isEngelian_of_isNoetherian`
   * `LieModule.isNilpotent_iff_forall`
   * `LieAlgebra.isNilpotent_iff_forall`
+
+## References
+
+* {cite "zorn1937"}[M. Zorn, _On a theorem of Engel_]
 -/
 
 @[expose] public section

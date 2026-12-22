@@ -434,7 +434,7 @@ lemma two_mul_ω_pow [Fact q.Prime] (odd : Odd q) (leg3 : legendreSym q 3 = -1) 
     exact Odd.add_one odd
   rw [this, one_add_α_pow_q_succ odd leg3]
 
-/-- If 3 is not a square and 2 is square then $\omega^{(q+1)/2}=-1$. -/
+/-- If 3 is not a square and 2 is square then $`\omega^{(q+1)/2}=-1`. -/
 lemma pow_ω [Fact q.Prime] (odd : Odd q)
     (leg3 : legendreSym q 3 = -1)
     (leg2 : legendreSym q 2 = 1) :

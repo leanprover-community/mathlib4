@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.FractionalIdeal.Inverse
 
 import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind domains and invertible ideals
 

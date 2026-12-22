@@ -15,9 +15,6 @@ public import Mathlib.CategoryTheory.Subfunctor.Image
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import Mathlib.CategoryTheory.Presentable.StrongGenerator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categories of presheaves are locally presentable
 
