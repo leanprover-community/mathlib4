@@ -666,8 +666,10 @@ noncomputable def Set.BijOn.equiv {α : Type*} {β : Type*} {s : Set α} {t : Se
   Equiv.ofBijective _ h.bijective
 
 @[simp]
-theorem Set.BijOn.val_equiv_apply {α : Type*} {β : Type*} {s : Set α} {t : Set β} (f : α → β)
-    (h : BijOn f s t) (x : s) : (h.equiv f x).val = f x.val := rfl
+theorem Set.BijOn.equiv_apply_val {α β : Type*} {s : Set α} {t : Set β} (f : α → β)
+    (h : BijOn f s t) (x : s) :
+    (h.equiv f x).val = f x.val :=
+  rfl
 
 /-- The composition of an updated function with an equiv on a subtype can be expressed as an
 updated function. -/
