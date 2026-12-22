@@ -64,7 +64,7 @@ namespace Polynomial.Gal
 
 section Rationals
 
-@[deprecated "Now an instance". (since := "2026-12-23")]
+@[deprecated "Now an instance." (since := "2026-12-23")]
 theorem splits_ℚ_ℂ {p : ℚ[X]} : Fact ((p.map (algebraMap ℚ ℂ)).Splits) :=
   inferInstance
 
