@@ -24,7 +24,7 @@ See also `Prime`, `Associated`, and `Irreducible` in
 ## Notation
 
 We provide `Mˣ` as notation for `Units M`,
-resembling the notation $R^{\times}$ for the units of a ring, which is common in mathematics.
+resembling the notation $`R^{\times}` for the units of a ring, which is common in mathematics.
 
 ## TODO
 
@@ -98,9 +98,9 @@ instance instInv : Inv αˣ :=
   ⟨fun u => ⟨u.inv, u.val, u.inv_val, u.val_inv⟩⟩
 attribute [instance] AddUnits.instNeg
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 @[to_additive
-/-- See Note [custom simps projection] -/]
+/-- See {library_note}`custom simps projection` -/]
 def Simps.val_inv (u : αˣ) : α := ↑(u⁻¹)
 
 initialize_simps_projections Units (as_prefix val, val_inv → null, inv → val_inv, as_prefix val_inv)

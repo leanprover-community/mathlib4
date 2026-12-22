@@ -30,7 +30,7 @@ convex independence.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Convex_position
+* {url}`https://en.wikipedia.org/wiki/Convex_position`
 
 ## TODO
 

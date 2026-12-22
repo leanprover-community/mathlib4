@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimal polynomial of roots of unity
 
@@ -36,20 +33,16 @@ namespace IsPrimitiveRoot
 
 section CommRing
 
-variable {n : ℕ} {K : Type*} [CommRing K] {μ : K} (h : IsPrimitiveRoot μ n)
+variable {n : ℕ} {R : Type*} [CommRing R] {μ : R} (h : IsPrimitiveRoot μ n)
 include h
 
-/-- `μ` is integral over `ℤ`. -/
-theorem isIntegral (hpos : 0 < n) : IsIntegral ℤ μ := by
-  use X ^ n - 1
-  constructor
-  · exact monic_X_pow_sub_C 1 (ne_of_lt hpos).symm
-  · simp only [((IsPrimitiveRoot.iff_def μ n).mp h).left, eval₂_one, eval₂_X_pow, eval₂_sub,
-      sub_self]
+/-- A primitive root of unity is integral over any commutative ring. -/
+theorem isIntegral {A : Type*} [CommRing A] [Algebra A R] (hpos : 0 < n) : IsIntegral A μ :=
+  ⟨X ^ n - 1, monic_X_pow_sub_one hpos.ne', by simp [h.pow_eq_one]⟩
 
 section IsDomain
 
-variable [IsDomain K] [CharZero K]
+variable [IsDomain R] [CharZero R]
 
 /-- The minimal polynomial of a root of unity `μ` divides `X ^ n - 1`. -/
 theorem minpoly_dvd_x_pow_sub_one : minpoly ℤ μ ∣ X ^ n - 1 := by
@@ -185,14 +178,14 @@ theorem minpoly_eq_pow_coprime {m : ℕ} (hcop : Nat.Coprime m n) :
 then the minimal polynomial of a primitive `n`-th root of unity `μ`
 has `μ ^ m` as root. -/
 theorem pow_isRoot_minpoly {m : ℕ} (hcop : Nat.Coprime m n) :
-    IsRoot (map (Int.castRingHom K) (minpoly ℤ μ)) (μ ^ m) := by
+    IsRoot (map (Int.castRingHom R) (minpoly ℤ μ)) (μ ^ m) := by
   simp only [minpoly_eq_pow_coprime h hcop, IsRoot.def, eval_map]
   exact minpoly.aeval ℤ (μ ^ m)
 
-/-- `primitiveRoots n K` is a subset of the roots of the minimal polynomial of a primitive
+/-- `primitiveRoots n R` is a subset of the roots of the minimal polynomial of a primitive
 `n`-th root of unity `μ`. -/
-theorem is_roots_of_minpoly [DecidableEq K] :
-    primitiveRoots n K ⊆ (map (Int.castRingHom K) (minpoly ℤ μ)).roots.toFinset := by
+theorem is_roots_of_minpoly [DecidableEq R] :
+    primitiveRoots n R ⊆ (map (Int.castRingHom R) (minpoly ℤ μ)).roots.toFinset := by
   by_cases hn : n = 0; · simp_all
   have : NeZero n := ⟨hn⟩
   have hpos := Nat.pos_of_ne_zero hn
@@ -206,16 +199,8 @@ theorem is_roots_of_minpoly [DecidableEq K] :
 /-- The degree of the minimal polynomial of `μ` is at least `totient n`. -/
 theorem totient_le_degree_minpoly : Nat.totient n ≤ (minpoly ℤ μ).natDegree := by
   classical
-  let P : ℤ[X] := minpoly ℤ μ
-  -- minimal polynomial of `μ`
-  let P_K : K[X] := map (Int.castRingHom K) P
-  -- minimal polynomial of `μ` sent to `K[X]`
-  calc
-    n.totient = (primitiveRoots n K).card := h.card_primitiveRoots.symm
-    _ ≤ P_K.roots.toFinset.card := Finset.card_le_card (is_roots_of_minpoly h)
-    _ ≤ Multiset.card P_K.roots := Multiset.toFinset_card_le _
-    _ ≤ P_K.natDegree := card_roots' _
-    _ ≤ P.natDegree := natDegree_map_le
+  grw [← h.card_primitiveRoots, Finset.card_le_card (is_roots_of_minpoly h),
+    Multiset.toFinset_card_le, card_roots', natDegree_map_le]
 
 end IsDomain
 
