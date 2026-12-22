@@ -141,8 +141,8 @@ theorem linearDisjoint_of_isGalois_isCoprime_discr (K₁ K₂ : IntermediateFiel
     exact Int.isUnit_iff_abs_eq.not.mpr <| by linarith [abs_discr_gt_two this]
   exact h.isUnit_of_dvd' (NumberField.discr_dvd_discr _ _) (NumberField.discr_dvd_discr _ _)
 
--- `FaithfulSMul (𝓞 K₁) (FractionRing (𝓞 L))` is slow to find
 set_option synthInstance.maxHeartbeats 40000 in
+-- `FaithfulSMul (𝓞 K₁) (FractionRing (𝓞 L))` is slow to find
 /--
 Let `K₁` and `K₂` be two number fields and assume that their different ideals (over ℤ) are coprime.
 Then, the absolute value of the discriminant of their compositum is equal to

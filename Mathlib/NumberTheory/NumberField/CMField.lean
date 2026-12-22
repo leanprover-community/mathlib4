@@ -304,7 +304,7 @@ noncomputable def unitsMulComplexConjInv : (𝓞 K)ˣ →* torsion K where
     intro _ _
     rw [MulMemClass.mk_mul_mk, Subtype.mk_eq_mk]
     apply coe_injective
-    simp only [map_mul, mul_inv_rev, Units.val_mul, map_units_inv]
+    simp only [map_mul, mul_inv_rev, Units.val_mul, MulMemClass.coe_mul]
     ring
 
 theorem unitsMulComplexConjInv_apply (u : (𝓞 K)ˣ) :

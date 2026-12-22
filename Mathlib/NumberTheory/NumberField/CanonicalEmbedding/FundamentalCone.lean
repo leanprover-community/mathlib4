@@ -285,8 +285,8 @@ a nonzero divisors since we will use later on the isomorphism
 def preimageOfMemIntegerSet (a : integerSet K) : (𝓞 K)⁰ :=
   ⟨(mem_integerSet.mp a.prop).2.choose, mem_nonZeroDivisors_of_ne_zero (by
   simp_rw [ne_eq, ← RingOfIntegers.coe_injective.eq_iff, ← (mixedEmbedding_injective K).eq_iff,
-    map_zero, Subalgebra.algebraMap_apply, (mem_integerSet.mp a.prop).2.choose_spec, ne_zero_of_mem_integerSet,
-    not_false_eq_true])⟩
+    map_zero, Subalgebra.algebraMap_apply, (mem_integerSet.mp a.prop).2.choose_spec,
+    ne_zero_of_mem_integerSet, not_false_eq_true])⟩
 
 @[simp]
 theorem mixedEmbedding_preimageOfMemIntegerSet (a : integerSet K) :

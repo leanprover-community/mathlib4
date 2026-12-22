@@ -332,7 +332,8 @@ theorem norm_toInteger_sub_one_eq_one {n : ℕ} [IsCyclotomicExtension {n} ℚ K
   have : NumberField K := IsCyclotomicExtension.numberField {n} ℚ K
   have : NeZero n := NeZero.of_gt h₁
   dsimp only
-  rw [norm_eq_iff ℤ (Sₘ := K) (Rₘ := ℚ) le_rfl, map_sub, map_one, map_one, Subalgebra.algebraMap_apply,
+  rw [norm_eq_iff ℤ (Sₘ := K) (Rₘ := ℚ) le_rfl, map_sub, map_one, map_one,
+    Subalgebra.algebraMap_apply,
     sub_one_norm_eq_eval_cyclotomic hζ h₁ (cyclotomic.irreducible_rat (NeZero.pos _)),
     eval_one_cyclotomic_of_not_isPrimePow (by lia) h₂, Int.cast_one]
 
@@ -568,7 +569,8 @@ theorem prime_dvd_of_dvd_norm_sub_one {n : ℕ} (hn : 2 ≤ n) {K : Type*}
     rw [norm_eq_iff ℤ (Sₘ := K) (Rₘ := ℚ) le_rfl, map_sub, map_one, Subalgebra.algebraMap_apply,
       show ζ - 1 = algebraMap ℚ⟮ζ⟯ K (IntermediateField.AdjoinSimple.gen ℚ ζ - 1) by rfl,
       ← norm_norm (S := ℚ⟮ζ⟯), Algebra.norm_algebraMap, map_pow, map_pow, ← norm_localization ℤ
-      (nonZeroDivisors ℤ) (Sₘ := ℚ⟮ζ⟯), map_sub (algebraMap _ _), Subalgebra.algebraMap_apply, map_one]
+      (nonZeroDivisors ℤ) (Sₘ := ℚ⟮ζ⟯), map_sub (algebraMap _ _), Subalgebra.algebraMap_apply,
+      map_one]
   rw [h] at hp
   rsuffices ⟨q, hq, t, s, ht₁, ht₂, hs⟩ :
       ∃ q, q.Prime ∧ ∃ t s, t ≠ 0 ∧ n = q ^ t ∧ (p : ℤ) ∣ (q : ℤ) ^ s := by
@@ -800,8 +802,8 @@ theorem isIntegralClosure_adjoin_singleton {ζ : K} [hcycl : IsCyclotomicExtensi
   · exact FaithfulSMul.algebraMap_injective _ K
   · intro _
     have := congr(Subalgebra.map (IsScalarTower.toAlgHom ℤ (𝓞 K) K) $(adjoin_singleton_eq_top hζ))
-    simp only [AlgHom.map_adjoin_singleton, IsScalarTower.coe_toAlgHom', Subalgebra.algebraMap_apply,
-      Algebra.map_top] at this
+    simp only [AlgHom.map_adjoin_singleton, IsScalarTower.coe_toAlgHom',
+      Subalgebra.algebraMap_apply, Algebra.map_top] at this
     simp [IsIntegralClosure.isIntegral_iff (A := 𝓞 K), this, ← SetLike.mem_coe]
 
 variable (n)

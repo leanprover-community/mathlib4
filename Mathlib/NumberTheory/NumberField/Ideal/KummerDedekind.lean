@@ -88,7 +88,8 @@ def ZModXQuotSpanEquivQuotSpan (hp : ¬ p ∣ exponent θ) :
       Set.image_singleton, Polynomial.map_map,
       Int.quotientSpanNatEquivZMod_comp_Quotient_mk])).toRingEquiv.trans
     ((quotientEquiv _ _ (mapEquiv (Int.quotientSpanNatEquivZMod p)) rfl).symm.trans
-      ((quotMapEquivQuotQuotMap (not_dvd_exponent_iff.mp hp).eq_top (RingOfIntegers.isIntegral θ)).symm.trans
+      ((quotMapEquivQuotQuotMap (not_dvd_exponent_iff.mp hp).eq_top
+          (RingOfIntegers.isIntegral θ)).symm.trans
         (quotientEquivAlgOfEq ℤ (by simp only [algebraMap_int_eq, map_span, eq_intCast,
           Set.image_singleton, Int.cast_natCast])).toRingEquiv))
 
@@ -101,7 +102,8 @@ theorem ZModXQuotSpanEquivQuotSpan_mk_apply (hp : ¬ p ∣ exponent θ) (Q : ℤ
     quotientMap_mk, RingEquiv.coe_toRingHom, mapEquiv_symm_apply, Polynomial.map_map,
     Int.quotientSpanNatEquivZMod_comp_castRingHom]
   exact congr_arg (quotientEquivAlgOfEq ℤ (by simp [map_span, -Int.coe_castRingHom])) <|
-    quotMapEquivQuotQuotMap_symm_apply (not_dvd_exponent_iff.mp hp).eq_top (RingOfIntegers.isIntegral θ) Q
+    quotMapEquivQuotQuotMap_symm_apply (not_dvd_exponent_iff.mp hp).eq_top
+      (RingOfIntegers.isIntegral θ) Q
 
 section monicFactorsMod
 
@@ -121,7 +123,8 @@ theorem mem_monicFactorsMod_iff {Q : (ZMod p)[X]} :
     Q ∈ monicFactorsMod θ p ↔
       Irreducible Q ∧ Q.Monic ∧ Q ∣ (minpoly ℤ θ).map (Int.castRingHom (ZMod p)) := by
   rw [monicFactorsMod, Multiset.mem_toFinset,
-    Polynomial.mem_normalizedFactors_iff (map_monic_ne_zero (minpoly.monic (RingOfIntegers.isIntegral θ)))]
+    Polynomial.mem_normalizedFactors_iff
+      (map_monic_ne_zero (minpoly.monic (RingOfIntegers.isIntegral θ)))]
 
 theorem irreducible_monicFactorsMod (Q : monicFactorsMod θ p) :
     Irreducible (Q : (ZMod p)[X]) :=
@@ -213,7 +216,8 @@ theorem primesOverSpanEquivMonicFactorsMod_symm_apply (hp : ¬ p ∣ exponent θ
     {Q : (ZMod p)[X]} (hQ : Q ∈ monicFactorsMod θ p) :
     ((primesOverSpanEquivMonicFactorsMod hp).symm ⟨Q, hQ⟩ : Ideal (𝓞 K)) =
       (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk
-        inferInstance (by simp [NeZero.ne p]) (not_dvd_exponent_iff.mp hp).eq_top (RingOfIntegers.isIntegral θ)).symm
+        inferInstance (by simp [NeZero.ne p]) (not_dvd_exponent_iff.mp hp).eq_top
+        (RingOfIntegers.isIntegral θ)).symm
         ⟨Q.map (Int.quotientSpanNatEquivZMod p).symm.toRingHom, by
           rw [← primesOverSpanEquivMonicFactorsModAux_symm_apply]
           exact ((primesOverSpanEquivMonicFactorsModAux _).symm ⟨Q, hQ⟩).prop⟩ := rfl
