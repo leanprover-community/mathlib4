@@ -47,7 +47,7 @@ This requires:
 
 ## References
 
-* [Aubrun et al. _Entangleability of cones_][aubrunEntangleabilityCones2021]
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 public section

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Centroid of a Finite Set of Points in Affine Space
 

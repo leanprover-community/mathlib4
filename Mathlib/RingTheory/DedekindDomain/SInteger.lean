@@ -39,9 +39,9 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 
 ## References
 
-* [D Marcus, _Number Fields_][marcus1977number]
-* [J W S Cassels, A Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
-* [J Neukirch, _Algebraic Number Theory_][Neukirch1992]
+* {cite "marcus1977number"}[D Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J W S Cassels, A Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 

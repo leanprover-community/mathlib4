@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.RingTheory.Ideal.Maps
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ideals in product rings

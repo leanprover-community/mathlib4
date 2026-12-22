@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Fintype.Order
-import Mathlib.Order.Preorder.Finite
 
 /-!
 # Correctness of Bird's determinant algorithm
@@ -20,7 +19,7 @@ This file contains a proof that Bird's division-free algorithm computes
 `Matrix.det`, in both its matrix form `BirdDet.Spec.birdDet`
 (`birdDetSpec_eq_det`) and its flat-array form `BirdDet.birdDet`
 (`det_eq_birdDet`), formalizing the combinatorial argument of
-[Richard S. Bird, _A simple division-free algorithm for computing determinants_][bird2011].
+{cite "bird2011"}[Richard S. Bird, _A simple division-free algorithm for computing determinants_].
 
 ## Correspondence with the paper
 

@@ -24,7 +24,7 @@ site, Grothendieck topology, space
 ## References
 
 * [nLab, _Grothendieck topology_](https://ncatlab.org/nlab/show/Grothendieck+topology)
-* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 
 ## Implementation notes
 

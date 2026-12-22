@@ -62,6 +62,11 @@ instance [Zero M] [MulZeroClass N] : Mul (ZeroHom M N) where
 
 instance [Zero M] [MulZeroClass N] : IsMulApply (ZeroHom M N) where
 
+@[simp]
+theorem ofFun_mul [Zero M] [MulZeroClass N] [DecidableEq M] (f g : M → N) :
+    ofFun (f * g) = ofFun f * ofFun g :=
+  ext fun x ↦ by by_cases hx : x = 0 <;> simp [hx]
+
 theorem mul_comp [Zero M] [Zero N] [MulZeroClass P] (g₁ g₂ : ZeroHom N P) (f : ZeroHom M N) :
     (g₁ * g₂).comp f = g₁.comp f * g₂.comp f := rfl
 
@@ -232,7 +237,7 @@ monoid with zero morphism sending `x` to `f x * g x`. -/
 instance {β} [CommMonoidWithZero β] : Mul (α →*₀ β) where
   mul f g :=
     { (f * g : α →* β) with
-      map_zero' := by dsimp; rw [map_zero, zero_mul] }
+      map_zero' := by simp }
 
 /-- The trivial homomorphism between monoids with zero, sending 0 to 0 and all other elements to 1.
 -/
