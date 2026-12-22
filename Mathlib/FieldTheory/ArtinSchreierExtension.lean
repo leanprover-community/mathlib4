@@ -179,27 +179,25 @@ lemma Polynomial.taylor_coeff_ge_natDegree {R : Type*} [Semiring R] (r : R) (f :
   · rw [← h0, coeff_taylor_natDegree]; rfl
   · grind [coeff_eq_zero_of_natDegree_lt, natDegree_taylor]
 
-open Finset
-
 lemma IsCyclic.bijective_of_finite_order {G : Type*} {g : G} [Group G] [Finite G]
     (h : Subgroup.zpowers g = ⊤) {n : ℕ} (h_ord : Nat.card G = n) :
     Function.Bijective fun (x : Finset.range n) ↦ g ^ (↑x : ℕ) := by
-  refine (Nat.bijective_iff_surjective_and_card _).mpr ⟨fun a ↦ ?_, ?_⟩
-  · classical
-    have := Fintype.ofFinite
-    have := eq_univ_iff_forall.mp (IsCyclic.image_range_orderOf (a := g) (by simp [h])) a
-    have h_ord1 := h_ord ▸ orderOf_eq_card_of_zpowers_eq_top h
-    obtain ⟨i, hi1, hi2⟩ : ∃ a_1 ∈ range n, g ^ a_1 = a := by simpa [h_ord1, this]
-    use ⟨i, hi1⟩, hi2
-  · rw [h_ord, Nat.card_eq_finsetCard, card_range]
+  refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun a b h1 ↦ ?_, ?_⟩
+  · simp only [pow_inj_mod, orderOf_eq_card_of_zpowers_eq_top h, h_ord] at h1
+    repeat rw [Nat.mod_eq_of_lt (by grind)] at h1
+    simp_all only [SetLike.coe_eq_coe]
+  · rw [h_ord, Nat.card_eq_finsetCard, Finset.card_range]
+
+end Lemmas
+
+variable {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field K] [Algebra F K] [hp : Fact p.Prime]
 
 private
-lemma generator_of_charP {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field K]
-    [Algebra F K] [IsGalois F K] [hp : Fact p.Prime] (hrank : Module.finrank F K = p)
+lemma generator_of_charP [IsGalois F K] (hrank : Module.finrank F K = p)
     (g : Gal(K/F)) (h_gen : Subgroup.zpowers g = ⊤) : ∃ z : K, g z = z - 1 := by
+  open Finset in
   let := FiniteDimensional.of_finrank_pos (hrank ▸ hp.out.pos)
-  have : CharP F p := (expChar_prime_iff F hp.out).mp ‹ExpChar F p›
-  have := (Algebra.charP_iff F K p).mp ‹CharP F p›
+  have := (Algebra.charP_iff F K p).mp ((expChar_prime_iff F hp.out).mp ‹ExpChar F p›)
   obtain ⟨y, hy⟩ := Algebra.trace_surjective F K 1
   let rp := Finset.range p
   use ∑ i : rp, (g ^ (i : ℕ)) y * i
@@ -223,12 +221,7 @@ lemma generator_of_charP {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field 
     rw [sum_sub_distrib, hz1, map_finsetSum]
   _ = _ := by rw [hz2, ← trace_eq_sum_automorphisms, hy, map_one, map_one]
 
-end Lemmas
-
 open Field IntermediateField minpoly Polynomial
-
-variable {F K : Type*} {p : ℕ} [Field F] [ExpChar F p] [Field K] [Algebra F K]
-  [hp : Fact p.Prime]
 
 theorem isCyclic_charP_tfae :
     [Module.finrank F K = p ∧ IsGalois F K,
@@ -253,7 +246,7 @@ theorem isCyclic_charP_tfae :
         degree_dvd (Algebra.IsIntegral.isIntegral z (R := F))
   tfae_have 3 → 4 := by
     refine fun ⟨z, hz, ⟨a, _⟩, htop⟩ ↦ ⟨a, z, Eq.symm ?_, htop⟩
-    have heval : (artinSchreier a).aeval z = 0 := by rw [artinSchreier_def p]; aesop
+    have heval : (artinSchreier a).aeval z = 0 := by simp_all [artinSchreier_def p]
     refine eq_of_irreducible_of_monic ((irreducible_or_splits_artinSchreier a).resolve_right ?_)
       heval (ha a).monic
     contrapose hz
@@ -265,25 +258,24 @@ theorem isCyclic_charP_tfae :
     have h_int : IsIntegral F z := ne_zero_iff.mp (h ▸ (ha a).ne_zero)
     simpa [← h] using IsAdjoinRootMonic.mkOfPrimitiveElement h_int htop
   tfae_have 5 → 2 := by
-    refine fun ⟨a, ⟨h1, h2⟩⟩ ↦ ⟨a, ?_⟩
+    refine fun ⟨a, ⟨h1, h2⟩⟩ ↦ ⟨a, ⟨h1.irreducible, ?_⟩⟩
     have heval := h1.aeval_root_self
-    refine ⟨h1.irreducible, isSplittingField_iff_intermediateField.mpr
-      ⟨splits_map_artinSchreier p heval, ?_⟩⟩
+    refine isSplittingField_iff_intermediateField.mpr ⟨splits_map_artinSchreier p heval, ?_⟩
     rw [adjoin_eq_top_iff_of_isAlgebraic (fun _ ↦ isAlgebraic_of_mem_rootSet),
         eq_top_iff, ← h1.adjoin_root_eq_top]
     exact Algebra.adjoin_mono (by simp [h2.mem_rootSet])
   tfae_have 2 → 1 := by
     refine fun ⟨a, h1, h2⟩ ↦ ⟨Eq.symm ?_, IsGalois.of_separable_splitting_field
-      ((separable_iff_derivative_ne_zero h1).mpr
-      (by simp [artinSchreier_def p, derivative_pow]))⟩
+        ((separable_iff_derivative_ne_zero h1).mpr
+        (by simp [artinSchreier_def p, derivative_pow]))⟩
     have : FiniteDimensional F K := h2.finiteDimensional
     have hd : ((artinSchreier a).map (algebraMap F K)).degree ≠ 0 := by
       simpa [map_artinSchreier p, degree_artinSchreier p] using hp.out.ne_zero
     set z := rootOfSplits h2.splits hd with hz
     have heval : (artinSchreier a).aeval z = 0 := by simpa using eval_rootOfSplits h2.splits hd
     have splits' := adjoin_artinSchreier a z ((ha a).monic.mem_rootSet.mpr heval)
-    simpa [← (ha a).natDegree_eq, eq_of_irreducible_of_monic h1 heval (ha a).monic]
-        using (primitive_element_iff_minpoly_natDegree_eq F z).mp (h2.subfield_eq_top splits')
+    rw [← (primitive_element_iff_minpoly_natDegree_eq F z).mp (h2.subfield_eq_top splits')]
+    simp [← (ha a).natDegree_eq, eq_of_irreducible_of_monic h1 heval (ha a).monic]
   tfae_finish
 
 /- This is the first step towards the Artin-Schreier-Witt construction.
@@ -291,13 +283,12 @@ theorem isCyclic_charP_tfae :
 lemma irreducible_artinSchreierPoly_tower {a : F} {x : K} (hx : minpoly F x = artinSchreier a) :
     Irreducible (artinSchreier (algebraMap F F⟮x⟯ a * ⟨x, mem_adjoin_simple_self F x⟩ ^ (p - 1)))
     := by
-  have hp := hp.elim
+  have hp := hp.out
   by_contra h
   have splits := (irreducible_or_splits_artinSchreier _).resolve_left h
   have h_a := natDegree_artinSchreier p a
-  have hs := fun y : F⟮x⟯ ↦
-    have h_a1 := isMonicOfDegree_artinSchreier p y
-    (degree_eq_iff_natDegree_eq h_a1.ne_zero).mp.mt (h_a1.natDegree_eq.trans_ne hp.ne_zero)
+  have hs (y : F⟮x⟯) : (artinSchreier y).degree ≠ 0 := by
+    simpa [degree_artinSchreier p y] using hp.ne_zero
   set y := rootOfSplits splits (hs _) with hy
   have h_int : IsIntegral F x := ne_zero_iff.mp (by simpa [hx] using artinSchreier_ne_zero p a)
   obtain ⟨f, h_pb, hf⟩ := (adjoin.powerBasis h_int).exists_eq_aeval y
