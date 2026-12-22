@@ -89,8 +89,8 @@ lemma meromorphicOrderAt_eq_top_iff :
 
 lemma eventuallyConst_nhdsNE_iff_meromorphicOrderAt_sub_eq_top :
     EventuallyConst f (𝓝[≠] x) ↔ ∃ c, meromorphicOrderAt (f · - c) x = ⊤ := by
-  simp only [eventuallyConst_iff_exists_eventuallyEq, meromorphicOrderAt_eq_top_iff,
-    sub_eq_zero, EventuallyEq]
+  simp [eventuallyConst_iff_exists_eventuallyEq, meromorphicOrderAt_eq_top_iff, EventuallyEq,
+    sub_eq_zero]
 
 /-- The order of a meromorphic function `f` at `z₀` equals an integer `n` iff `f` can locally be
 written as `f z = (z - z₀) ^ n • g z`, where `g` is analytic and does not vanish at `z₀`. -/
@@ -120,6 +120,14 @@ lemma meromorphicOrderAt_eq_int_iff {n : ℤ} (hf : MeromorphicAt f x) : meromor
         zpow_natCast]
     exact ⟨fun h ↦ ⟨g, hg_an, hg_ne, h ▸ hg_eq⟩,
       AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero ⟨g, hg_an, hg_ne, hg_eq⟩⟩
+
+/-- If `f` can be written as `(z - x) ^ n • g z` on a punctured neighborhood of `x`,
+where `g` is analytic and does not vanish at `x`, then `f` has order `n` at `x`. -/
+theorem meromorphicOrderAt_eq_int_of_eventuallyEq {n : ℤ} {g : 𝕜 → E} (hg : AnalyticAt 𝕜 g x)
+    (hg₀ : g x ≠ 0) (hfg : f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) : meromorphicOrderAt f x = n := by
+  have hfm : MeromorphicAt f x := meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mpr <|
+    .inr ⟨n, g, hg, hg₀, hfg⟩
+  exact meromorphicOrderAt_eq_int_iff hfm |>.mpr ⟨g, hg, hg₀, hfg⟩
 
 /--
 The order of a meromorphic function `f` at `z₀` is finite iff `f` can locally be
@@ -306,6 +314,11 @@ When seen as meromorphic functions, analytic functions have nonnegative order.
 theorem AnalyticAt.meromorphicOrderAt_nonneg (hf : AnalyticAt 𝕜 f x) :
     0 ≤ meromorphicOrderAt f x := by
   simp [hf.meromorphicOrderAt_eq]
+
+/-- An analytic function has order zero at `x` iff it does not vanish at `x`. -/
+theorem AnalyticAt.meromorphicOrderAt_eq_zero_iff (hf : AnalyticAt 𝕜 f x) :
+    meromorphicOrderAt f x = 0 ↔ f x ≠ 0 := by
+  simp [hf.meromorphicOrderAt_eq, hf.analyticOrderAt_eq_zero]
 
 /-- A meromorphic function has non-negative order iff there exists an analytic extension. -/
 theorem MeromorphicAt.meromorphicOrderAt_nonneg_iff
