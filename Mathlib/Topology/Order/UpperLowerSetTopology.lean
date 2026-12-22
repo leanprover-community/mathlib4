@@ -252,7 +252,7 @@ instance toAlexandrovDiscrete : AlexandrovDiscrete X where
 lemma isClosed_iff_isLowerSet : IsClosed s ↔ IsLowerSet s := by
   rw [← isOpen_compl_iff, isOpen_iff_isUpperSet, isLowerSet_compl.symm, compl_compl]
 
-@[deprecated (since := "2026-10-17")]
+@[deprecated (since := "2026-12-22")]
 alias isClosed_iff_isLower := isClosed_iff_isLowerSet
 
 lemma closure_eq_lowerClosure {s : Set X} : closure s = lowerClosure s := by
@@ -367,7 +367,7 @@ instance toAlexandrovDiscrete : AlexandrovDiscrete X := IsUpperSet.toAlexandrovD
 lemma isClosed_iff_isUpperSet : IsClosed s ↔ IsUpperSet s := by
   rw [← isOpen_compl_iff, isOpen_iff_isLowerSet, isUpperSet_compl.symm, compl_compl]
 
-@[deprecated (since := "2026-10-17")]
+@[deprecated (since := "2026-12-22")]
 alias isClosed_iff_isUpper := isClosed_iff_isUpperSet
 
 lemma closure_eq_upperClosure {s : Set X} : closure s = upperClosure s :=
