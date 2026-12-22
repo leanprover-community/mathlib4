@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Algebra.Order.Sub.Prod
 public import Mathlib.Data.Fintype.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2010 Q5
 

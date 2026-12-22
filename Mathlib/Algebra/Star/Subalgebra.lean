@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star subalgebras
 
@@ -793,6 +790,10 @@ protected def range
 theorem range_eq_map_top (φ : A →⋆ₐ[R] B) : φ.range = (⊤ : StarSubalgebra R A).map φ :=
   StarSubalgebra.ext fun x =>
     ⟨by rintro ⟨a, ha⟩; exact ⟨a, by simp, ha⟩, by rintro ⟨a, -, ha⟩; exact ⟨a, ha⟩⟩
+
+@[simp]
+theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 end
 

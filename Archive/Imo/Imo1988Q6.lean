@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.WLOG
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 1988 Q6 and constant descent Vieta jumping
 

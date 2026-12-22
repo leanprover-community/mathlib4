@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 public import Mathlib.LinearAlgebra.Matrix.Polynomial
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cramer's rule and adjugate matrices
 

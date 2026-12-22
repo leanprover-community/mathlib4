@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RingTheory.Artinian.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie subalgebras
 
@@ -437,6 +434,10 @@ theorem top_toSubmodule : ((⊤ : LieSubalgebra R L) : Submodule R L) = ⊤ :=
 @[simp]
 theorem mem_top (x : L) : x ∈ (⊤ : LieSubalgebra R L) :=
   mem_univ x
+
+@[simp]
+theorem _root_.LieHom.range_id : (LieHom.id (R := R) (L₁ := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem _root_.LieHom.range_eq_map : f.range = map f ⊤ := by
   ext

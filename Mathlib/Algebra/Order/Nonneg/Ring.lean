@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Nonneg.CompleteLattice
 public import Mathlib.Algebra.Order.Ring.InjSurj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled ordered algebra instance on the type of nonnegative elements
 

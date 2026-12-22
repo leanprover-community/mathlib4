@@ -10,9 +10,6 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import Mathlib.Topology.UrysohnsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniformizable Spaces
 

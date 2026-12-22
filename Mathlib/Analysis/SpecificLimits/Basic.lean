@@ -13,9 +13,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Instances.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A collection of specific limit computations
 

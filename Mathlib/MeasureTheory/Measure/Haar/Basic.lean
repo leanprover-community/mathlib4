@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Measure.Content
 
 import Mathlib.Topology.Algebra.Group.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Haar measure
 

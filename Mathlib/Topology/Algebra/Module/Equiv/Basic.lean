@@ -9,9 +9,6 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear equivalences
 

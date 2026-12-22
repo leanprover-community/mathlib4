@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Derivation.Basic
 
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivations of univariate polynomials
 

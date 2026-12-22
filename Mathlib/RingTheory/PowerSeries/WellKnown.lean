@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.Algebra.Algebra.Rat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of well-known power series
 

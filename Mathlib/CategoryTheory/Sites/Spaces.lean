@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Lattice
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import Mathlib.Topology.Sets.OpenCover
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck topology on a topological space
 

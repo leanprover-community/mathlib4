@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.ClusterPt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity in topological spaces
 

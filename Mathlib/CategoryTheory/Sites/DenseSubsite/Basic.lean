@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.LocallyFullyFaithful
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dense subsites
 

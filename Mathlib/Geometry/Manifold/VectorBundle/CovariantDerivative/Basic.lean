@@ -11,9 +11,6 @@ public import Mathlib.Topology.VectorBundle.Hom
 
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covariant derivatives
 
