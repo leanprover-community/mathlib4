@@ -304,7 +304,7 @@ protected theorem map_mk (x : F.P α) : F.map f (.mk x) = .mk (F.P.map f x) := r
 theorem map_id_apply : F.map id x = x := by cases x; rfl
 
 @[simp]
-theorem map_id_apply' : F.map (fun x : α => x) x = x := F.map_id_apply x
+theorem map_fun_id_apply : F.map (fun x : α => x) x = x := F.map_id_apply x
 
 theorem map_map : F.map g (F.map f x) = F.map (g ∘ f) x := by cases x; rfl
 
@@ -312,7 +312,7 @@ theorem map_map : F.map g (F.map f x) = F.map (g ∘ f) x := by cases x; rfl
 theorem map_id : F.map (@id α) = id := funext F.map_id_apply
 
 @[simp]
-theorem map_id' : F.map (fun x : α => x) = fun x => x := funext F.map_id_apply'
+theorem map_fun_id : F.map (fun x : α => x) = fun x => x := funext F.map_fun_id_apply
 
 theorem map_comp_map : F.map g ∘ F.map f = F.map (g ∘ f) := funext (F.map_map f g)
 

@@ -223,7 +223,7 @@ theorem mk_dest (x : F.Cofix) : .mk x.dest = x := by
   refine ⟨F.map (fun x => ⟨(.mk x.dest, x), rfl⟩) y.dest, ?_, ?_⟩
   · rw [← hxy, mk, dest_corec, F.map_map, F.map_map, Function.comp_def, Function.comp_def]
     rfl
-  · rw [F.map_map, Function.comp_def, ← funext id_def, F.map_id_apply]
+  · rw [F.map_map, Function.comp_def, F.map_fun_id_apply]
 
 @[simp]
 theorem dest_mk (x : F F.Cofix) : dest (.mk x) = x := by
