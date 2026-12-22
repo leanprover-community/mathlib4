@@ -364,12 +364,12 @@ lemma leftUnitor_hom_naturality (f : X ⟶ Y) :
     _ ◁ f  ≫ (leftUnitor Y).hom = (leftUnitor X).hom ≫ f := rfl
 
 @[reassoc (attr := simp)]
-lemma leftUnitor_inv_map_δ_zero :
+lemma leftUnitor_inv_δ_zero :
     (stdSimplex.leftUnitor X).inv ≫ stdSimplex.δ 0 ▷ X =
       ι₁ ≫ (β_ _ _).hom := rfl
 
 @[reassoc (attr := simp)]
-lemma leftUnitor_inv_map_δ_one :
+lemma leftUnitor_inv_δ_one :
     (stdSimplex.leftUnitor X).inv ≫ stdSimplex.δ 1 ▷ X =
       ι₀ ≫ (β_ _ _).hom := rfl
 
@@ -409,24 +409,24 @@ lemma rightUnitor_hom_naturality (f : X ⟶ Y) :
     f ▷ _ ≫  (rightUnitor Y).hom = (rightUnitor X).hom ≫ f := rfl
 
 @[reassoc (attr := simp)]
-lemma rightUnitor_inv_map_δ_zero :
+lemma rightUnitor_inv_δ_zero :
     (stdSimplex.rightUnitor X).inv ≫ X ◁ stdSimplex.δ 0 =
       ι₁ := rfl
 
 @[reassoc (attr := simp)]
-lemma rightUnitor_inv_map_δ_one :
+lemma rightUnitor_inv_δ_one :
     (stdSimplex.rightUnitor X).inv ≫ X ◁ stdSimplex.δ 1 =
       ι₀ := rfl
 
 @[reassoc (attr := simp)]
 lemma rightUnitor_hom_ι₀ :
     (stdSimplex.rightUnitor X).hom ≫ ι₀ = X ◁ stdSimplex.δ 1 := by
-  rw [← rightUnitor_inv_map_δ_one, Iso.hom_inv_id_assoc]
+  rw [← rightUnitor_inv_δ_one, Iso.hom_inv_id_assoc]
 
 @[reassoc (attr := simp)]
 lemma rightUnitor_hom_ι₁ :
     (stdSimplex.rightUnitor X).hom ≫ ι₁ = X ◁ stdSimplex.δ 0 := by
-  rw [← rightUnitor_inv_map_δ_zero, Iso.hom_inv_id_assoc]
+  rw [← rightUnitor_inv_δ_zero, Iso.hom_inv_id_assoc]
 
 end stdSimplex
 
