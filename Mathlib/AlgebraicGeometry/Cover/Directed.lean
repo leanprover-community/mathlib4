@@ -316,6 +316,8 @@ def directedAffineCover : X.OpenCover where
 
 instance : Preorder X.directedAffineCover.I₀ := inferInstanceAs <| Preorder X.affineOpens
 
+instance (U : X.directedAffineCover.I₀) : IsAffine (X.directedAffineCover.X U) := U.property
+
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 instance : Scheme.Cover.LocallyDirected X.directedAffineCover :=

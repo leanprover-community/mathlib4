@@ -35,7 +35,34 @@ namespace AlgebraicGeometry.Scheme.Cover
 
 variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
   {S : Scheme.{u}} {J : Type*} [Category* J] (D : J ⥤ P.Over ⊤ S)
-  (𝒰 : S.OpenCover) [Category* 𝒰.I₀] [𝒰.LocallyDirected]
+  (𝒰 : S.OpenCover)
+
+variable {D} in
+/-- Suppose `D` has a colimit that is preserved by base change to an open cover of `S`. Then a
+cocone on `D` is colimiting if its base changes to the cover are. -/
+noncomputable def isColimitOfOpenCover [HasColimit D]
+    [∀ i, PreservesColimit D (Over.pullback P ⊤ (𝒰.f i))] (c : Cocone D)
+    (hc : ∀ i, IsColimit ((Over.pullback P ⊤ (𝒰.f i)).mapCocone c)) : IsColimit c := by
+  let F := Over.forget P ⊤ S ⋙ CategoryTheory.Over.forget S
+  have h (i) : IsIso ((Over.pullback P ⊤ (𝒰.f i)).map (colimit.desc D c)) := by
+    let h := isColimitOfPreserves (Over.pullback P ⊤ (𝒰.f i)) (colimit.isColimit D)
+    have h2 : (Over.pullback P ⊤ (𝒰.f i)).map (colimit.desc D c) =
+        (h.coconePointUniqueUpToIso (hc i)).hom := by
+      refine h.hom_ext fun a ↦ ?_
+      rw [IsColimit.comp_coconePointUniqueUpToIso_hom, Functor.mapCocone_ι_app,
+        ← Functor.map_comp, colimit.cocone_ι, colimit.ι_desc]
+      rfl
+    rw [h2]
+    infer_instance
+  have : IsIso (F.map (colimit.desc D c)) :=
+    (IsZariskiLocalAtTarget.left_iff_of_openCover (P := isomorphisms Scheme.{u})
+      (f := (colimit.desc D c).hom) 𝒰).mpr fun i ↦ inferInstanceAs <| IsIso <|
+        (Over.forget P ⊤ _ ⋙ CategoryTheory.Over.forget _).map
+          ((Over.pullback P ⊤ (𝒰.f i)).map (colimit.desc D c))
+  have : IsIso ((colimit.isColimit D).desc c) := isIso_of_reflects_iso (colimit.desc D c) F
+  exact IsColimit.ofPointIso (colimit.isColimit D)
+
+variable [Category* 𝒰.I₀] [𝒰.LocallyDirected]
 
 /-- The data required for gluing the colimits of the `Dᵢ : J ⥤ P.Over ⊤ (𝒰.X i)`. -/
 structure ColimitGluingData (D : J ⥤ P.Over ⊤ S) (𝒰 : S.OpenCover)
@@ -261,6 +288,17 @@ def isColimitGluedCocone : IsColimit d.gluedCocone := by
     rw [Scheme.OpenCover.map_glueMorphismsOverOfLocallyDirected_left]
     simp [𝒱, ← this]
 
+/-- The base change of the glued cocone to `𝒰.X i` is the given cocone. -/
+noncomputable def mapCoconePullbackIso (i : 𝒰.I₀) :
+    (Over.pullback P ⊤ (𝒰.f i)).mapCocone d.gluedCocone ≅ d.cocone i := by
+  refine Cocone.ext (d.pullbackGluedIso i) fun j ↦ (Iso.eq_comp_inv _).mp ?_
+  ext : 1
+  apply pullback.hom_ext
+  · exact ((pullback.lift_fst ..).trans (d.fst_gluedCocone_ι j i)).trans
+      (congr(_ ≫ $(d.pullbackGluedIso_inv_fst i)).symm.trans (Category.assoc ..).symm)
+  · exact ((pullback.lift_snd ..).trans (MorphismProperty.Over.w ((d.cocone i).ι.app j)).symm).trans
+      (congr(_ ≫ $(d.pullbackGluedIso_inv_snd i)).symm.trans (Category.assoc ..).symm)
+
 end ColimitGluingData
 
 lemma hasColimit_of_locallyDirected
@@ -272,5 +310,16 @@ lemma hasColimit_of_locallyDirected
     { cocone _ := colimit.cocone _
       isColimit _ := colimit.isColimit _ }
   ⟨d.gluedCocone, d.isColimitGluedCocone⟩
+
+lemma preservesColimit_pullback_of_locallyDirected
+    [∀ {i j : 𝒰.I₀} (hij : i ⟶ j), PreservesColimitsOfShape J (Over.pullback P ⊤ (𝒰.trans hij))]
+    [∀ i, HasColimit (D ⋙ Over.pullback _ _ (𝒰.f i))]
+    [Quiver.IsThin 𝒰.I₀] [Small.{u} 𝒰.I₀] [IsZariskiLocalAtTarget P] (i : 𝒰.I₀) :
+    PreservesColimit D (Over.pullback P ⊤ (𝒰.f i)) :=
+  let d : ColimitGluingData D 𝒰 :=
+    { cocone _ := colimit.cocone _
+      isColimit _ := colimit.isColimit _ }
+  preservesColimit_of_preserves_colimit_cocone d.isColimitGluedCocone <|
+    (d.isColimit i).ofIsoColimit (d.mapCoconePullbackIso i).symm
 
 end AlgebraicGeometry.Scheme.Cover

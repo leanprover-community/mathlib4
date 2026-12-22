@@ -26,6 +26,8 @@ finite étale morphisms. We study the category `P.Over ⊤ S` of schemes over `S
   pushout of algebras.
 - `AlgebraicGeometry.AffineAnd.hasFiniteColimits`: If `Q` is stable under finite products and
   equalizers, `P.Over ⊤ S` has finite colimits for any scheme `S`.
+- `AlgebraicGeometry.AffineAnd.preservesFiniteColimits_pullback`: If moreover equalizers of
+  `Q`-algebras are stable under base change, these colimits commute with arbitrary base change.
 -/
 
 @[expose] public section
@@ -145,26 +147,92 @@ lemma preservesColimitsOfShape_pullback_of_isAffine [P.IsStableUnderBaseChange]
 
 end Affine
 
-variable (S : Scheme.{u})
-
-lemma hasFiniteColimits [P.IsStableUnderBaseChange] (hQi : RingHom.RespectsIso Q)
-    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) :
-    HasFiniteColimits (P.Over ⊤ S) where
-  out J _ _ := by
-    have h (T : Scheme.{u}) [IsAffine T] : HasColimitsOfShape J (P.Over ⊤ T) := by
-      have := isEquivalence_Γ P T hQi
-      have := CommRingCat.Under.hasFiniteLimits hQi hQp hQe Γ(T, ⊤)
-      have : HasLimitsOfShape Jᵒᵖ (P.Over ⊤ T)ᵒᵖ :=
-        Adjunction.hasLimitsOfShape_of_equivalence (Γ Q P T)
-      exact hasColimitsOfShape_of_hasLimitsOfShape_op
+lemma preservesFiniteColimits_pullback_of_isAffine_of_flat [P.IsStableUnderBaseChange]
+    (hQi : RingHom.RespectsIso Q) (hQp : RingHom.HasFiniteProducts Q)
+    (hQe : RingHom.HasEqualizers Q) {S T : Scheme.{u}} [IsAffine S] [IsAffine T] (f : T ⟶ S)
+    [Flat f] : PreservesFiniteColimits (MorphismProperty.Over.pullback P ⊤ f) where
+  preservesFiniteColimits J _ _ := by
     have := isStableUnderCobaseChange_toMorphismProperty P hQi
-    have (i : S.directedAffineCover.I₀) : IsAffine (S.directedAffineCover.X i) := i.property
-    have {i j : S.directedAffineCover.I₀} (hij : i ⟶ j) : PreservesColimitsOfShape J
-        (MorphismProperty.Over.pullback P ⊤ (Scheme.Cover.trans S.directedAffineCover hij)) := by
-      have := CommRingCat.Under.preservesFiniteLimits_pushout_of_flat hQi hQp hQe
-        (Scheme.Cover.trans S.directedAffineCover hij).appTop
-        (HasRingHomProperty.appTop @Flat _ inferInstance)
-      exact preservesColimitsOfShape_pullback_of_isAffine P _ hQi
-    exact ⟨fun D ↦ Scheme.Cover.hasColimit_of_locallyDirected D S.directedAffineCover⟩
+    have := CommRingCat.Under.preservesFiniteLimits_pushout_of_flat hQi hQp hQe f.appTop
+      (HasRingHomProperty.appTop @Flat _ inferInstance)
+    exact preservesColimitsOfShape_pullback_of_isAffine P _ hQi
+
+lemma hasFiniteColimits_of_isAffine (hQi : RingHom.RespectsIso Q)
+    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) (S : Scheme.{u})
+    [IsAffine S] : HasFiniteColimits (P.Over ⊤ S) where
+  out J _ _ := by
+    have := isEquivalence_Γ P S hQi
+    have := CommRingCat.Under.hasFiniteLimits hQi hQp hQe Γ(S, ⊤)
+    have : HasLimitsOfShape Jᵒᵖ (P.Over ⊤ S)ᵒᵖ :=
+      Adjunction.hasLimitsOfShape_of_equivalence (Γ Q P S)
+    exact hasColimitsOfShape_of_hasLimitsOfShape_op
+
+variable [P.IsStableUnderBaseChange] (hQi : RingHom.RespectsIso Q)
+  (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q)
+
+include hQi hQp hQe
+
+lemma preservesColimitsOfShape_pullback_trans {S : Scheme.{u}} {J : Type} [SmallCategory J]
+    [FinCategory J] {U V : S.directedAffineCover.I₀} (hUV : U ⟶ V) :
+    PreservesColimitsOfShape J
+      (MorphismProperty.Over.pullback P ⊤ (Scheme.Cover.trans S.directedAffineCover hUV)) :=
+  have := preservesFiniteColimits_pullback_of_isAffine_of_flat P hQi hQp hQe
+    (Scheme.Cover.trans S.directedAffineCover hUV)
+  inferInstance
+
+lemma hasFiniteColimits (S : Scheme.{u}) : HasFiniteColimits (P.Over ⊤ S) where
+  out J _ _ :=
+    have (U : S.directedAffineCover.I₀) :=
+      hasFiniteColimits_of_isAffine P hQi hQp hQe (S.directedAffineCover.X U)
+    have {U V : S.directedAffineCover.I₀} (hUV : U ⟶ V) :=
+      preservesColimitsOfShape_pullback_trans P hQi hQp hQe (J := J) hUV
+    ⟨fun D ↦ Scheme.Cover.hasColimit_of_locallyDirected D S.directedAffineCover⟩
+
+lemma preservesFiniteColimits_pullback_of_isOpenImmersion {S T : Scheme.{u}} [IsAffine T]
+    (f : T ⟶ S) [IsOpenImmersion f] :
+    PreservesFiniteColimits (MorphismProperty.Over.pullback P ⊤ f) where
+  preservesFiniteColimits J _ _ := by
+    have hf : IsAffine f.opensRange := isAffineOpen_opensRange f
+    have (U : S.directedAffineCover.I₀) :=
+      hasFiniteColimits_of_isAffine P hQi hQp hQe (S.directedAffineCover.X U)
+    have {U V : S.directedAffineCover.I₀} (hUV : U ⟶ V) :=
+      preservesColimitsOfShape_pullback_trans P hQi hQp hQe (J := J) hUV
+    have : PreservesColimitsOfShape J (MorphismProperty.Over.pullback P ⊤ f.opensRange.ι) :=
+      ⟨fun {D} ↦ Scheme.Cover.preservesColimit_pullback_of_locallyDirected D S.directedAffineCover
+        ⟨f.opensRange, hf⟩⟩
+    have := preservesFiniteColimits_pullback_of_isAffine_of_flat P hQi hQp hQe f.isoOpensRange.hom
+    exact preservesColimitsOfShape_of_natIso
+      (MorphismProperty.Over.pullbackComp f.isoOpensRange.hom f.opensRange.ι f (by simp)).symm
+
+/-- If moreover equalizers of `Q`-algebras are stable under base change, base change along any
+morphism preserves finite colimits. -/
+theorem preservesFiniteColimits_pullback (hQse : RingHom.HasStableEqualizers Q) {S T : Scheme.{u}}
+    (f : T ⟶ S) : PreservesFiniteColimits (MorphismProperty.Over.pullback P ⊤ f) where
+  preservesFiniteColimits J _ _ := by
+    let 𝒰 : T.OpenCover := (Scheme.OpenCover.affineRefinement (S.affineCover.pullback₁ f)).openCover
+    have := hasFiniteColimits P hQi hQp hQe T
+    have (i : 𝒰.I₀) : IsAffine (𝒰.X i) := isAffine_Spec _
+    have (i : 𝒰.I₀) := preservesFiniteColimits_pullback_of_isOpenImmersion P hQi hQp hQe (𝒰.f i)
+    refine ⟨fun {D} ↦ ⟨fun {c} hc ↦ ⟨Scheme.Cover.isColimitOfOpenCover 𝒰 _ fun i ↦ ?_⟩⟩⟩
+    let g : 𝒰.X i ⟶ S.affineCover.X i.1 :=
+      (Scheme.OpenCover.fromAffineRefinement (S.affineCover.pullback₁ f)).h₀ i ≫ pullback.snd _ _
+    have h : 𝒰.f i ≫ f = g ≫ S.affineCover.f i.1 := by
+      have h2 := (Scheme.OpenCover.fromAffineRefinement (S.affineCover.pullback₁ f)).w₀ i
+      exact congr($h2.symm ≫ f).trans ((Category.assoc _ _ _).trans
+        (congr(_ ≫ $pullback.condition).trans (Category.assoc _ _ _).symm))
+    have : IsAffine (S.affineCover.X i.1) := isAffine_Spec _
+    have : IsOpenImmersion (S.affineCover.f i.1) := S.affineCover.map_prop _
+    have := preservesFiniteColimits_pullback_of_isOpenImmersion P hQi hQp hQe (S.affineCover.f i.1)
+    have := isStableUnderCobaseChange_toMorphismProperty P hQi
+    have := hQse.preservesFiniteLimits_pushout hQi hQp hQe g.appTop
+    have : PreservesColimitsOfShape J (MorphismProperty.Over.pullback P ⊤ g) :=
+      preservesColimitsOfShape_pullback_of_isAffine P g hQi
+    have : PreservesColimitsOfShape J
+        (MorphismProperty.Over.pullback P ⊤ f ⋙ MorphismProperty.Over.pullback P ⊤ (𝒰.f i)) :=
+      preservesColimitsOfShape_of_natIso
+        ((MorphismProperty.Over.pullbackComp g (S.affineCover.f i.1) (𝒰.f i ≫ f) h).symm ≪≫
+          MorphismProperty.Over.pullbackComp (𝒰.f i) f)
+    exact isColimitOfPreserves
+      (MorphismProperty.Over.pullback P ⊤ f ⋙ MorphismProperty.Over.pullback P ⊤ (𝒰.f i)) hc
 
 end AlgebraicGeometry.AffineAnd
