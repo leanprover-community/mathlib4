@@ -862,9 +862,8 @@ lemma Polynomial.toMvPolynomial_eq_rename_optionEquivLeft_symm (p : R[X]) (i : �
     p.toMvPolynomial i = ((MvPolynomial.optionEquivLeft R Empty).symm
       (p.mapEquiv (MvPolynomial.isEmptyAlgEquiv R Empty).symm)).rename fun _ ↦ i := by
   induction p using Polynomial.induction_on' with
-  | add p q hp hq => simp_all
-  | monomial n a =>
-    simp [MvPolynomial.optionEquivLeft_symm_apply, ← C_mul_X_pow_eq_monomial, toMvPolynomial]
+  | add => simp_all
+  | monomial => simp [← C_mul_X_pow_eq_monomial]
 
 @[simp]
 lemma Polynomial.degreeOf_toMvPolynomial (p : R[X]) (i : σ) :
