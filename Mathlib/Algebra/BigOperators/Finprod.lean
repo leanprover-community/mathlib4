@@ -345,6 +345,8 @@ lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
     (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
   (Nat.castAddMonoidHom M).map_finsum_plift f (Set.toFinite _)
 
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
 lemma Nat.cast_finsum' {M : Type*} [AddCommMonoidWithOne M] [CharZero M]
     (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
@@ -355,6 +357,8 @@ lemma Int.cast_finsum [Finite ι] {M : Type*} [AddCommGroupWithOne M]
     (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
   (Int.castAddHom M).map_finsum_plift f (Set.toFinite _)
 
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
 lemma Int.cast_finsum' {M : Type*} [AddCommGroupWithOne M] [CharZero M]
     (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
