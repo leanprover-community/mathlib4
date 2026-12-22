@@ -7,6 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
+public import Mathlib.CategoryTheory.Localization.LocallySmall
 
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.OfAdjunction
 import Mathlib.CategoryTheory.Quotient.LocallySmall
@@ -546,5 +547,14 @@ lemma locallySmall_of_isLocalization {D : Type*} [Category* D]
     LocallySmall.{w} D :=
   locallySmall_of_faithful ((BifibrantObject.localizerMorphism C).localizedFunctor
     BifibrantObject.toHoCat L).inv
+
+variable (C) in
+/-- If `C` is a locally `w`-small model category, then there is a locally `w`-small
+localized category of `C` with respect to weak equivalences. -/
+@[irreducible]
+noncomputable def ModelCategory.hasLocalization [LocallySmall.{w} C] :
+    MorphismProperty.HasLocalization.{w} (weakEquivalences C) :=
+  have := locallySmall_of_isLocalization.{w} (weakEquivalences C).Q
+  MorphismProperty.hasLocalizationOfLocallySmall _ (weakEquivalences C).Q
 
 end HomotopicalAlgebra
