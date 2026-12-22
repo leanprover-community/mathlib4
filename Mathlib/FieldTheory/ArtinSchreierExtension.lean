@@ -108,6 +108,13 @@ lemma artinSchreier_ne_zero (a : R) : artinSchreier a ≠ 0 :=
 lemma degree_artinSchreier (a : R) : (artinSchreier a).degree = p :=
   (degree_eq_iff_natDegree_eq (artinSchreier_ne_zero p a)).mpr (natDegree_artinSchreier p a)
 
+include p in
+lemma separable_artinSchreier (a : R) : (artinSchreier a).Separable := by
+  have : CharP R p := (expChar_prime_iff R hp.out).mp ‹ExpChar R p›
+  simp only [artinSchreier_def p, separable_def, derivative_sub, derivative_pow, CharP.cast_eq_zero,
+    map_zero, zero_mul, derivative_X, mul_one, zero_sub, derivative_C, sub_zero]
+  apply IsCoprime.neg_right isCoprime_one_right
+
 end ExpChar
 
 end CommRing
@@ -154,8 +161,8 @@ lemma adjoin_artinSchreier {K : Type*} [Field K] [Algebra F K] (a : F) (z : K)
     apply splits_map_artinSchreier p (x := ⟨z, mem_adjoin_simple_self F z⟩)
     apply FaithfulSMul.algebraMap_injective ↥F⟮z⟯ K
     simp [← aeval_algebraMap_apply, aeval_eq_zero_of_mem_rootSet h]
-  refine isSplittingField_iff.mpr ⟨splits, ge_antisymm_iff.mpr ⟨?_,
-    adjoin_simple_le_iff.mpr (mem_adjoin_of_mem F h)⟩⟩
+  refine isSplittingField_iff.mpr ⟨splits, ?_⟩
+  refine ge_antisymm_iff.mpr ⟨?_, adjoin_simple_le_iff.mpr (mem_adjoin_of_mem F h)⟩
   rw [adjoin_le_iff, ← splits.image_rootSet_algebraMap]
   exact fun x ⟨y, _, hy⟩ ↦ by simp [← hy]
 
@@ -169,9 +176,8 @@ lemma Polynomial.IsSplittingField.subfield_eq_top {K L : Type*} [Field K]
     [Field L] [Algebra K L] {f : Polynomial K} [IsSplittingField K L f]
     {E : IntermediateField K L} (h1 : IsSplittingField K E f) : E = ⊤ := by
   rw [← IntermediateField.finrank_eq_one_iff_eq_top, ← finrank_top,
-    ← subalgebra_top_finrank_eq_submodule_top_finrank, Subalgebra.finrank_eq_one_iff,
-    ← IsSplittingField.splits_iff L (f.map (algebraMap K E))]
-  exact h1.splits
+    ← subalgebra_top_finrank_eq_submodule_top_finrank, Subalgebra.finrank_eq_one_iff]
+  exact (IsSplittingField.splits_iff L _).mp h1.splits
 
 lemma Polynomial.taylor_coeff_ge_natDegree {R : Type*} [Semiring R] (r : R) (f : Polynomial R)
     {n : ℕ} (h : f.natDegree ≤ n) : ((taylor r) f).coeff n = f.coeff n := by
@@ -251,8 +257,8 @@ theorem isCyclic_charP_tfae :
     have heval : (artinSchreier a).aeval z = 0 := by simp_all [artinSchreier_def p]
     refine hmin ((irreducible_or_splits_artinSchreier a).resolve_right ?_) heval
     contrapose hz
-    exact mem_bot.mpr (hz.mem_range_of_isRoot (ha a).ne_zero
-      (by simpa [eval_map_algebraMap] using heval))
+    refine mem_bot.mpr (hz.mem_range_of_isRoot (ha a).ne_zero ?_)
+    simpa [eval_map_algebraMap] using heval
   tfae_have 4 → 5 := fun ⟨a, z, h, htop⟩ ↦ ⟨a, Nonempty.intro (h ▸
     IsAdjoinRootMonic.mkOfPrimitiveElement (ne_zero_iff.mp (h ▸ (ha a).ne_zero)) htop)⟩
   tfae_have 5 → 2 := by
@@ -263,8 +269,7 @@ theorem isCyclic_charP_tfae :
     exact Algebra.adjoin_mono (by simp [h2.mem_rootSet])
   tfae_have 2 → 1 := by
     refine fun ⟨a, h1, h2⟩ ↦ ⟨Eq.symm ?_, IsGalois.of_separable_splitting_field
-        ((separable_iff_derivative_ne_zero h1).mpr
-        (by simp [artinSchreier_def p, derivative_pow]))⟩
+      (separable_artinSchreier p a)⟩
     have : FiniteDimensional F K := h2.finiteDimensional
     have hd : ((artinSchreier a).map (algebraMap F K)).degree ≠ 0 := by
       simpa [degree_artinSchreier p] using hp.out.ne_zero
@@ -284,8 +289,8 @@ lemma irreducible_artinSchreierPoly_tower {a : F} {x : K} (hx : minpoly F x = ar
   by_contra h
   have splits := (irreducible_or_splits_artinSchreier _).resolve_left h
   have h_a := natDegree_artinSchreier p a
-  have hs (y : F⟮x⟯) : (artinSchreier y).degree ≠ 0 := by
-    simpa [degree_artinSchreier p y] using hp.ne_zero
+  have hs (z : F⟮x⟯) : (artinSchreier z).degree ≠ 0 := by
+    simpa [degree_artinSchreier p z] using hp.ne_zero
   set y := rootOfSplits splits (hs _) with hy
   have h_int : IsIntegral F x := ne_zero_iff.mp (by simpa [hx] using artinSchreier_ne_zero p a)
   obtain ⟨f, h_pb, hf⟩ := (adjoin.powerBasis h_int).exists_eq_aeval y
