@@ -44,32 +44,37 @@ variable {α ι ι' : Type*} [MeasurableSpace α]
 
 namespace Measure
 
-lemma discrete_apply_eq_tsum_subtype₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
+lemma discrete_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
     (hs : NullMeasurableSet s (discrete p x)) :
-    discrete p x s = ∑' i : x ⁻¹' s, p i := by
-  rw [discrete_apply₀ hs, tsum_subtype]
+    discrete p x s = ∑' i, p i * s.indicator 1 (x i) := by
+  rw [discrete_apply₀ hs]
   refine tsum_congr fun i ↦ ?_
   by_cases hi : p i = 0
-  · simp [hi, indicator_apply_eq_zero.2 fun _ ↦ hi]
+  · simp [hi]
   rw [dirac_apply₀ _ (hs.mono_ac (dirac_absolutelyContinuous_discrete x hi))]
-  by_cases hxi : x i ∈ s <;> simp [hxi]
 
 /-- For an arbitrary set `s`, the total weight of the indices `i` with `x i ∈ s` is at most the
-measure of `s`. -/
-lemma tsum_subtype_le_discrete_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
-    ∑' i : x ⁻¹' s, p i ≤ discrete p x s := by
-  rw [← measure_toMeasurable s, discrete_apply_eq_tsum_subtype₀
-    (measurableSet_toMeasurable _ s).nullMeasurableSet]
-  exact tsum_mono_subtype p (preimage_mono (subset_toMeasurable _ s))
+measure of `s`, with equality if `s` is null measurable (`discrete_apply_eq_tsum_indicator₀`). -/
+lemma tsum_indicator_le_discrete_apply (p : ι → ℝ≥0∞) (x : ι → α) (s : Set α) :
+    ∑' i, p i * s.indicator 1 (x i) ≤ discrete p x s := by
+  rw [← measure_toMeasurable s,
+    discrete_apply_eq_tsum_indicator₀ (measurableSet_toMeasurable _ s).nullMeasurableSet]
+  gcongr with i
+  exact subset_toMeasurable _ s
 
 /-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
 null-measurable sets. -/
 lemma discrete_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
     (hU : NullMeasurableSet (⋃ j, s j) (discrete p x)) :
     discrete p x (⋃ j, s j) ≤ ∑' j, discrete p x (s j) := by
-  rw [discrete_apply_eq_tsum_subtype₀ hU, preimage_iUnion]
-  exact (tsum_iUnion_le_tsum p fun j ↦ x ⁻¹' s j).trans
-    (tsum_le_tsum fun j ↦ tsum_subtype_le_discrete_apply p x (s j))
+  rw [discrete_apply_eq_tsum_indicator₀ hU]
+  refine le_trans ?_ (tsum_le_tsum fun j ↦ tsum_indicator_le_discrete_apply p x (s j))
+  rw [tsum_comm]
+  refine tsum_le_tsum fun i ↦ ?_
+  by_cases h : x i ∈ ⋃ j, s j
+  · obtain ⟨j, hj⟩ := mem_iUnion.1 h
+    exact le_trans (by simp [h, hj]) (le_tsum _ j)
+  · simp [h]
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 null-measurable sets. -/
@@ -79,13 +84,6 @@ lemma discrete_iUnion₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Se
     (hd : Pairwise (AEDisjoint (discrete p x) on s)) :
     discrete p x (⋃ j, s j) = ∑' j, discrete p x (s j) :=
   le_antisymm (discrete_iUnion_le₀ hU) (tsum_meas_le_meas_iUnion_of_disjoint₀ _ hs hd)
-
-lemma discrete_apply_eq_tsum_indicator₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : Set α}
-    (hs : NullMeasurableSet s (discrete p x)) :
-    discrete p x s = ∑' i, p i * s.indicator 1 (x i) := by
-  rw [discrete_apply_eq_tsum_subtype₀ hs, tsum_subtype]
-  refine tsum_congr fun i ↦ ?_
-  by_cases hxi : x i ∈ s <;> simp [hxi]
 
 lemma discrete_apply_univ (p : ι → ℝ≥0∞) (x : ι → α) :
     discrete p x univ = ∑' i, p i := by
@@ -128,8 +126,7 @@ lemma discrete_id_apply_eq_zero_iff (w : α → ℝ≥0∞) (hs : MeasurableSet 
 lemma discrete_id_mono {w : α → ℝ≥0∞} (hs : MeasurableSet s) (h : s ∩ support w ⊆ t) :
     discrete w id s ≤ discrete w id t := by
   rw [discrete_id_apply _ hs]
-  refine le_trans ?_ (tsum_subtype_le_discrete_apply w id t)
-  rw [tsum_subtype]
+  refine le_trans ?_ (tsum_indicator_le_discrete_apply w id t)
   refine tsum_le_tsum fun a ↦ ?_
   by_cases ha : w a = 0
   · simp [indicator_apply_eq_zero.2 fun _ ↦ ha]
