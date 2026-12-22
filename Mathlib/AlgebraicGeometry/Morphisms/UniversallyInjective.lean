@@ -58,7 +58,8 @@ theorem universallyInjective_eq_diagonal :
     @UniversallyInjective = diagonal @Surjective := by
   apply le_antisymm
   · intro X Y f hf
-    refine ⟨fun x ↦ ⟨pullback.fst f f x, hf.1 _ _ _ (IsPullback.of_hasPullback f f) ?_⟩⟩
+    refine ⟨fun x ↦ ⟨pullback.fst f f x,
+      hf.universally_injective _ _ _ (IsPullback.of_hasPullback f f) ?_⟩⟩
     rw [← Scheme.Hom.comp_apply, pullback.diagonal_fst]
     rfl
   · rw [← universally_eq_iff.mpr (inferInstance : IsStableUnderBaseChange (diagonal @Surjective)),
@@ -66,7 +67,7 @@ theorem universallyInjective_eq_diagonal :
     apply universally_mono
     intro X Y f hf x₁ x₂ e
     obtain ⟨t, ht₁, ht₂⟩ := Scheme.Pullback.exists_preimage_pullback _ _ e
-    obtain ⟨t, rfl⟩ := hf.1 t
+    obtain ⟨t, rfl⟩ := hf.surj t
     rw [← ht₁, ← ht₂, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.diagonal_fst,
       pullback.diagonal_snd]
 
@@ -147,8 +148,8 @@ theorem tfae_universallyInjective :
       rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at this
       congrm $(this).2.hom
     let q := pullback.lift (f := f) (g := f) g₁ g₂ <| by
-      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, AlgHom.toRingHom_eq_coe,
-        Category.assoc, ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
+      simp only [g₁, g₂, Scheme.SpecToEquivOfField_symm_apply, Category.assoc,
+        ← f.SpecMap_residueFieldMap_fromSpecResidueField x, ← Spec.map_comp_assoc]
       congr 2
       ext a
       simp only [CommRingCat.hom_comp, RingHom.comp_apply]

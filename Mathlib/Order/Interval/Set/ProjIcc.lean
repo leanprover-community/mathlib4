@@ -30,7 +30,6 @@ We also prove some trivial properties of these maps.
 
 @[expose] public section
 
-
 variable {α β : Type*} [LinearOrder α]
 
 open Function
@@ -110,12 +109,14 @@ theorem projIcc_val (x : Icc a b) : projIcc a b h x = x := by
   cases x
   apply projIcc_of_mem
 
-theorem projIci_surjOn : SurjOn (projIci a) (Ici a) univ := fun x _ => ⟨x, x.2, projIci_coe x⟩
+theorem projIci_surjOn : SurjOn (projIci a) (Ici a) univ := fun x _ =>
+  ⟨x, x.property, projIci_coe x⟩
 
-theorem projIic_surjOn : SurjOn (projIic b) (Iic b) univ := fun x _ => ⟨x, x.2, projIic_coe x⟩
+theorem projIic_surjOn : SurjOn (projIic b) (Iic b) univ := fun x _ =>
+  ⟨x, x.property, projIic_coe x⟩
 
 theorem projIcc_surjOn : SurjOn (projIcc a b h) (Icc a b) univ := fun x _ =>
-  ⟨x, x.2, projIcc_val h x⟩
+  ⟨x, x.property, projIcc_val h x⟩
 
 theorem projIci_surjective : Surjective (projIci a) := fun x => ⟨x, projIci_coe x⟩
 
@@ -233,8 +234,8 @@ theorem IicExtend_coe (f : Iic b → β) (x : Iic b) : IicExtend f x = f x :=
 theorem IccExtend_val (f : Icc a b → β) (x : Icc a b) : IccExtend h f x = f x :=
   congr(f $(projIcc_val h x))
 
-/-- If `f : α → β` is a constant both on $(-∞, a]$ and on $[b, +∞)$, then the extension of this
-function from $[a, b]$ to the whole line is equal to the original function. -/
+/-- If `f : α → β` is a constant both on `(-∞, a]` and on `[b, +∞)`, then the extension of this
+function from `[a, b]` to the whole line is equal to the original function. -/
 theorem IccExtend_eq_self (f : α → β) (ha : ∀ x < a, f x = f a) (hb : ∀ x, b < x → f x = f b) :
     IccExtend h (f ∘ (↑)) = f := by
   ext x

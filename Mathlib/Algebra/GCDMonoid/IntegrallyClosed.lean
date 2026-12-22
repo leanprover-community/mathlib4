@@ -14,7 +14,6 @@ public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 
 public section
 
-
 open scoped Polynomial
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]

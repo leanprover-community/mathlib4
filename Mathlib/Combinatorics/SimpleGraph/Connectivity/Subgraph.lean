@@ -26,9 +26,11 @@ variable {V : Type u} {V' : Type v} {G : SimpleGraph V} {G' : SimpleGraph V'}
 
 namespace Subgraph
 
-/-- A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
+/--
+A subgraph is preconnected if it is preconnected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Preconnected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Preconnected
 
@@ -40,9 +42,11 @@ instance {H : G.Subgraph} : CoeFun H.Preconnected (fun _ => ∀ u v : H.verts, H
 protected lemma preconnected_iff {H : G.Subgraph} :
     H.Preconnected ↔ H.coe.Preconnected := ⟨fun ⟨h⟩ => h, .mk⟩
 
-/-- A subgraph is connected if it is connected when coerced to be a simple graph.
+/--
+A subgraph is connected if it is connected when coerced to be a simple graph.
 
-Note: This is a structure to make it so one can be precise about how dot notation resolves. -/
+Note: This is a structure to make it so one can be precise about how dot notation resolves.
+-/
 protected structure Connected (H : G.Subgraph) : Prop where
   protected coe : H.coe.Connected
 
@@ -90,8 +94,8 @@ protected lemma Connected.mono {H H' : G.Subgraph} (hle : H ≤ H') (hv : H.vert
 
 protected lemma Connected.mono' {H H' : G.Subgraph}
     (hle : ∀ v w, H.Adj v w → H'.Adj v w) (hv : H.verts = H'.verts)
-    (h : H.Connected) : H'.Connected := by
-  exact h.mono ⟨hv.le, hle⟩ hv
+    (h : H.Connected) : H'.Connected :=
+  h.mono ⟨hv.le, hle⟩ hv
 
 lemma connected_sup {H K : G.Subgraph}
     (hH : H.Preconnected) (hK : K.Preconnected) (hn : (H ⊓ K).verts.Nonempty) :
@@ -172,7 +176,7 @@ end ConnectedComponent
 
 namespace Walk
 
-variable {u v w : V}
+variable {u v w : V} (p : G.Walk u v)
 
 /-- The subgraph consisting of the vertices and edges of the walk. -/
 @[simp]
@@ -216,6 +220,10 @@ theorem edgeSet_toSubgraph (p : G.Walk u v) : p.toSubgraph.edgeSet = p.edgeSet :
 theorem _root_.SimpleGraph.Adj.toSubgraph_toWalk (h : G.Adj u v) :
     h.toWalk.toSubgraph = G.subgraphOfAdj h := by
   ext <;> simp
+
+@[simp]
+theorem fromEdgeSet_edgeSet : fromEdgeSet p.edgeSet = p.toSubgraph.spanningCoe := by
+  rw [← edgeSet_toSubgraph, Subgraph.fromEdgeSet_edgeSet]
 
 @[simp]
 theorem toSubgraph_append (p : G.Walk u v) (q : G.Walk v w) :
@@ -505,7 +513,7 @@ lemma exists_mem_support_mem_erase_mem_support_takeUntil_eq_empty (s : Finset V)
     (h : {x ∈ s | x ∈ p.support}.Nonempty) :
     ∃ x ∈ s, ∃ hx : x ∈ p.support, {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support} = ∅ := by
   simp only [← Finset.subset_empty]
-  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | _ n ih
+  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | ind n ih
   simp only [Finset.Nonempty, mem_filter] at h
   obtain ⟨x, hxs, hx⟩ := h
   obtain h | h := Finset.eq_empty_or_nonempty {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support}
@@ -700,8 +708,8 @@ protected lemma Reachable.coe_subgraphMap {G' : G.Subgraph} {G'' : G'.coe.Subgra
 
 protected lemma Reachable.coe_coeSubgraph {G' : G.Subgraph} (G'' : G'.coe.Subgraph)
     {u v : G''.verts} (hreachable : G''.coe.Reachable u v) :
-    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp_all))
-      (Subgraph.vert _ v (by simp_all)) :=
+    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp))
+      (Subgraph.vert _ v (by simp)) :=
   hreachable.coe_subgraphMap G'.hom
 
 namespace Subgraph

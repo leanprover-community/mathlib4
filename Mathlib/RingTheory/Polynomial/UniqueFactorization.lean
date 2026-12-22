@@ -14,6 +14,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 # Unique factorization for univariate and multivariate polynomials
 
 ## Main results
+
 * `Polynomial.wfDvdMonoid`:
   If an integral domain is a `WFDvdMonoid`, then so is its polynomial ring.
 * `Polynomial.uniqueFactorizationMonoid`, `MvPolynomial.uniqueFactorizationMonoid`:
@@ -103,10 +104,11 @@ noncomputable def fintypeSubtypeMonicDvd (f : D[X]) (hf : f ≠ 0) :
   have hy : y ≠ 0 := Associates.mk_ne_zero.mpr hf
   let H := { x : Associates D[X] // x ∣ y }
   let hfin : Fintype H := UniqueFactorizationMonoid.fintypeSubtypeDvd y hy
-  let i : G → H := fun x ↦ ⟨Associates.mk x.1, Associates.mk_dvd_mk.2 x.2.2⟩
+  let i : G → H := fun x ↦ ⟨Associates.mk x.val, Associates.mk_dvd_mk.2 x.property.2⟩
   refine Fintype.ofInjective i fun x y heq ↦ ?_
   rw [Subtype.mk.injEq] at heq ⊢
-  exact eq_of_monic_of_associated x.2.1 y.2.1 (Associates.mk_eq_mk_iff_associated.mp heq)
+  exact eq_of_monic_of_associated x.property.1 y.property.1
+    (Associates.mk_eq_mk_iff_associated.mp heq)
 
 end Polynomial
 
@@ -137,8 +139,8 @@ instance (priority := 100) uniqueFactorizationMonoid :
       let ⟨b', hb', he⟩ := Multiset.mem_map.1 hb
       he ▸ (prime_rename_iff (σ := σ) ↑s).2 (h b' hb'),
       Units.map (@rename s σ D _ (↑)).toRingHom.toMonoidHom u, by
-      rw [Multiset.prod_hom, Units.coe_map, AlgHom.toRingHom_eq_coe, RingHom.toMonoidHom_eq_coe,
-        AlgHom.toRingHom_toMonoidHom, MonoidHom.coe_ofClass, ← map_mul, hw]⟩
+      rw [Multiset.prod_hom, Units.coe_map, RingHom.coe_toMonoidHom, AlgHom.coe_toRingHom,
+        ← map_mul, hw]⟩
 
 end MvPolynomial
 

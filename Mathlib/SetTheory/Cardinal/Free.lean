@@ -58,7 +58,8 @@ instance : Countable (FreeMonoid α) := .of_equiv _ FreeMonoid.toListEquiv.symm
 @[to_additive]
 instance : Countable (FreeGroup α) := inferInstanceAs <| Countable (Quot _)
 
-instance : Countable (FreeAddCommGroup α) := inferInstanceAs <| Countable (Quot _)
+@[to_additive]
+instance : Countable (FreeCommGroup α) := inferInstanceAs <| Countable (Quot _)
 
 instance : Countable (FreeRing α) := inferInstanceAs <| Countable (MonoidAlgebra ℤ _)
 
@@ -118,9 +119,11 @@ end Cardinal
 
 section Nonempty
 
-/-- A commutative ring can be constructed on any non-empty type.
+/--
+A commutative ring can be constructed on any non-empty type.
 
-See also `Infinite.nonempty_field`. -/
+See also `Infinite.nonempty_field`.
+-/
 instance nonempty_commRing [Nonempty α] : Nonempty (CommRing α) := by
   obtain hR | hR := finite_or_infinite α
   · obtain ⟨x⟩ := nonempty_fintype α

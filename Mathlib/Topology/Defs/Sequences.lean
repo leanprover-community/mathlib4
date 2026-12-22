@@ -16,6 +16,7 @@ In this file we define sequential closure, continuity, compactness etc.
 ## Main definitions
 
 ### Set operation
+
 * `seqClosure s`: sequential closure of a set, the set of limits of sequences of points of `s`;
 
 ### Predicates
@@ -29,9 +30,9 @@ In this file we define sequential closure, continuity, compactness etc.
 
 ### Type classes
 
-* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a *Fréchet-Urysohn
-  space*, i.e., the sequential closure of any set is equal to its closure.
-* `SequentialSpace X`: a typeclass saying that a topological space is a *sequential space*, i.e.,
+* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a _Fréchet-Urysohn
+  space_, i.e., the sequential closure of any set is equal to its closure.
+* `SequentialSpace X`: a typeclass saying that a topological space is a _sequential space_, i.e.,
   any sequentially closed set in this space is closed. This condition is weaker than being a
   Fréchet-Urysohn space.
 * `SeqCompactSpace X`: a typeclass saying that a topological space is sequentially compact, i.e.,
@@ -75,20 +76,22 @@ variable (X)
 
 /-- A space `X` is sequentially compact if every sequence in `X` has a
 converging subsequence. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000020]
 class SeqCompactSpace : Prop where
   isSeqCompact_univ : IsSeqCompact (univ : Set X)
 
 export SeqCompactSpace (isSeqCompact_univ)
 
-/-- A topological space is called a *Fréchet-Urysohn space*, if the sequential closure of any set
+/-- A topological space is called a _Fréchet-Urysohn space_, if the sequential closure of any set
 is equal to its closure. Since one of the inclusions is trivial, we require only the non-trivial one
 in the definition. -/
+@[pibase topology P000080]
 class FrechetUrysohnSpace : Prop where
   closure_subset_seqClosure : ∀ s : Set X, closure s ⊆ seqClosure s
 
-/-- A topological space is said to be a *sequential space* if any sequentially closed set in this
+/-- A topological space is said to be a _sequential space_ if any sequentially closed set in this
 space is closed. This condition is weaker than being a Fréchet-Urysohn space. -/
+@[pibase topology P000079]
 class SequentialSpace : Prop where
   isClosed_of_seq : ∀ s : Set X, IsSeqClosed s → IsClosed s
 
