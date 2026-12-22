@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Conductor
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.IsAdjoinRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kummer-Dedekind theorem
 
@@ -224,8 +221,7 @@ theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
   rw [Equiv.coe_fn_mk, Equiv.symm_symm, Equiv.ofBijective_apply]
   dsimp only
   unfold IsDedekindDomain.idealFactorsEquivOfQuotEquiv
-  rw [OrderIso.ofHomInv_apply]
-  erw [IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
+  rw [OrderIso.ofHomInv_apply, IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
   dsimp only
   rw [map_span, image_singleton, map_span, image_singleton, coe_coe,
     quotMapEquivQuotQuotMap_symm_apply, span_union, span_eq, sup_comm,

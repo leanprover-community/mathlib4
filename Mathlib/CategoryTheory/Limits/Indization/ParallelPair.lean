@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.CategoryTheory.Limits.Indization.IndObject
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Parallel pairs of natural transformations between ind-objects
 

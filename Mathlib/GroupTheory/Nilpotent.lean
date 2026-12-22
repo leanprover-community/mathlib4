@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.Sylow
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.QuotientGroup.Simple
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent groups
 

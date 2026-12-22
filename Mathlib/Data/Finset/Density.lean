@@ -6,15 +6,10 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.Positivity.Basic
 
-import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.Data.Rat.Cast.CharZero
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Density of a finite set

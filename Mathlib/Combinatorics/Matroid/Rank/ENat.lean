@@ -11,9 +11,6 @@ public import Mathlib.Data.ENat.Lattice
 
 import Mathlib.Tactic.TautoSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ℕ∞`-valued rank
 

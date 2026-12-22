@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Vertex.HVertexOperator
 public import Mathlib.Data.Int.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vertex operators
 
