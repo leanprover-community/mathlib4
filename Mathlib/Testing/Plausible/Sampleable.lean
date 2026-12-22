@@ -11,11 +11,9 @@ public meta import Plausible.Sampleable
 public import Mathlib.Data.Int.Order.Basic
 public import Plausible.Sampleable
 
-import Plausible.Arbitrary
-import Plausible.Gen
-import Plausible.Random
-
 /-!
+# `Plausible`: `Shrinkable` and `SampleableExt` instances
+
 This module contains `Plausible.Shrinkable` and `Plausible.SampleableExt` instances for mathlib
 types.
 -/
@@ -49,7 +47,6 @@ meta instance Rat.Arbitrary : Arbitrary Rat where
     return Rat.divInt d n
 
 meta instance Rat.sampleableExt : SampleableExt Rat := by infer_instance
-
 
 meta instance PNat.Arbitrary : Arbitrary PNat where
   arbitrary := do

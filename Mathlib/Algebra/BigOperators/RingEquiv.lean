@@ -16,7 +16,6 @@ import Mathlib.Algebra.Ring.Opposite
 
 public section
 
-
 namespace RingEquiv
 
 variable {α R S : Type*}

@@ -15,9 +15,9 @@ meta properties.
 
 ## Main definitions
 
-- `RingHom.IsStandardSmooth`: A ring homomorphism `R →+* S` is standard smooth if `S` is standard
+* `RingHom.IsStandardSmooth`: A ring homomorphism `R →+* S` is standard smooth if `S` is standard
   smooth as `R`-algebra.
-- `RingHom.IsStandardSmoothOfRelativeDimension n`: A ring homomorphism `R →+* S` is standard
+* `RingHom.IsStandardSmoothOfRelativeDimension n`: A ring homomorphism `R →+* S` is standard
   smooth of relative dimension `n` if `S` is standard smooth of relative dimension `n` as
   `R`-algebra.
 
@@ -25,7 +25,6 @@ meta properties.
 
 This contribution was created as part of the AIM workshop "Formalizing algebraic geometry"
 in June 2024.
-
 -/
 
 @[expose] public section
@@ -82,7 +81,7 @@ lemma IsStandardSmoothOfRelativeDimension.id :
   Algebra.IsStandardSmoothOfRelativeDimension.id R
 
 lemma IsStandardSmoothOfRelativeDimension.equiv (e : R ≃+* S) :
-    IsStandardSmoothOfRelativeDimension 0 (e : R →+* S) := by
+    IsStandardSmoothOfRelativeDimension 0 e.toRingHom := by
   algebraize [e.toRingHom]
   exact Algebra.IsStandardSmoothOfRelativeDimension.of_algebraMap_bijective e.bijective
 
@@ -224,9 +223,13 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
       congrm $H
     relation := e.symm ∘ P.relation
     span_range_relation_eq_ker := by
-      rw [Set.range_comp, ← AlgEquiv.coe_toRingEquiv e.symm, AlgEquiv.symm_toRingEquiv,
-        ← Ideal.map_span, P.span_range_relation_eq_ker, Ideal.map_symm]
-      exact congr(RingHom.ker $H).symm
+      calc
+        _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
+        _ = Ideal.map e.symm.toRingHom P.ker := by
+          rw [← Ideal.map_span, P.span_range_relation_eq_ker]
+        _ = _ := by
+          rw [AlgEquiv.symm_toRingEquiv, Ideal.map_symm]
+          exact congr(RingHom.ker $H).symm
     map := _
     map_inj := Function.injective_id }
   let P' : Algebra.SubmersivePresentation (MvPolynomial (Fin n) R) S σ σ :=

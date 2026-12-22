@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Preadditive.Opposite
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace CategoryTheory

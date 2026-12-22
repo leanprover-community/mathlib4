@@ -21,32 +21,32 @@ number theory.
 
 ## Mathematical overview
 
-The Bernoulli numbers $(B_0, B_1, B_2, \ldots)=(1, -1/2, 1/6, 0, -1/30, \ldots)$ are
-a sequence of rational numbers. They show up in the formula for the sums of $k$th
-powers. They are related to the Taylor series expansions of $x/\tan(x)$ and
-of $\coth(x)$, and also show up in the values that the Riemann Zeta function
+The Bernoulli numbers $`(B_0, B_1, B_2, \ldots)=(1, -1/2, 1/6, 0, -1/30, \ldots)` are
+a sequence of rational numbers. They show up in the formula for the sums of `k`th
+powers. They are related to the Taylor series expansions of $`x/\tan(x)` and
+of $`\coth(x)`, and also show up in the values that the Riemann Zeta function
 takes both at both negative and positive integers (and hence in the
-theory of modular forms). For example, if $1 \leq n$ then
+theory of modular forms). For example, if $`1 \leq n` then
 
-$$\zeta(2n)=\sum_{t\geq1}t^{-2n}=(-1)^{n+1}\frac{(2\pi)^{2n}B_{2n}}{2(2n)!}.$$
+$$`\zeta(2n)=\sum_{t\geq1}t^{-2n}=(-1)^{n+1}\frac{(2\pi)^{2n}B_{2n}}{2(2n)!}.`
 
 This result is formalised in Lean: `riemannZeta_two_mul_nat`.
 
 The Bernoulli numbers can be formally defined using the power series
 
-$$\sum B_n\frac{t^n}{n!}=\frac{t}{1-e^{-t}}$$
+$$`\sum B_n\frac{t^n}{n!}=\frac{t}{1-e^{-t}}`
 
-although that happens to not be the definition in mathlib (this is an *implementation
-detail* and need not concern the mathematician).
+although that happens to not be the definition in mathlib (this is an _implementation
+detail_ and need not concern the mathematician).
 
-Note that $B_1=-1/2$, meaning that we are using the $B_n^-$ of
+Note that $`B_1=-1/2`, meaning that we are using the $`B_n^-` of
 [from Wikipedia](https://en.wikipedia.org/wiki/Bernoulli_number).
 
 ## Implementation detail
 
 The Bernoulli numbers are defined using well-founded induction, by the formula
-$$B_n=1-\sum_{k\lt n}\frac{\binom{n}{k}}{n-k+1}B_k.$$
-This formula is true for all $n$ and in particular $B_0=1$. Note that this is the definition
+$$`B_n=1-\sum_{k\lt n}\frac{\binom{n}{k}}{n-k+1}B_k.`
+This formula is true for all `n` and in particular $`B_0=1`. Note that this is the definition
 for positive Bernoulli numbers, which we call `bernoulli'`. The negative Bernoulli numbers are
 then defined as `bernoulli := (-1)^n * bernoulli'`.
 
@@ -62,24 +62,22 @@ The proof of von Staudt-Clausen's theorem follows Rado's JLMS 1934 paper
 
 ## References
 
-* https://en.wikipedia.org/wiki/Bernoulli_number
-* [R. Rado, *A New Proof of a Theorem of v. Staudt*][Rado1934]
+* {url}`https://en.wikipedia.org/wiki/Bernoulli_number`
+* {cite "Rado1934"}[R. Rado, _A New Proof of a Theorem of v. Staudt_]
+* {cite "orosi2018faulhaber"}[G. Orosi, _A simple derivation of Faulhaber's formula_]
 -/
 
-
 @[expose] public section
-
 
 open Nat Finset Finset.Nat PowerSeries
 
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
-/-! ### Definitions -/
-
+/-! ## Definitions -/
 
 /-- The Bernoulli numbers:
-the $n$-th Bernoulli number $B_n$ is defined recursively via
-$$B_n = 1 - \sum_{k < n} \binom{n}{k}\frac{B_k}{n+1-k}$$ -/
+the `n`-th Bernoulli number $`B_n` is defined recursively via
+$$`B_n = 1 - \sum_{k < n} \binom{n}{k}\frac{B_k}{n+1-k}` -/
 @[oeis A164555 "numerators", oeis A027642 "denominators"]
 def bernoulli' (n : ℕ) : ℚ :=
   1 - ∑ k : Fin n, n.choose k / (n - k + 1) * bernoulli' k
@@ -105,8 +103,7 @@ theorem bernoulli'_spec' (n : ℕ) :
   refine sum_congr rfl fun x hx => ?_
   simp only [add_tsub_cancel_of_le, mem_range_succ_iff.mp hx, cast_sub]
 
-/-! ### Examples -/
-
+/-! ## Examples -/
 
 section Examples
 
@@ -116,12 +113,12 @@ theorem bernoulli'_zero : bernoulli' 0 = 1 := by
   simp
 
 @[simp]
-theorem bernoulli'_one : bernoulli' 1 = 1 / 2 := by
+theorem bernoulli'_one : bernoulli' 1 = 2⁻¹ := by
   rw [bernoulli'_def]
   norm_num
 
 @[simp]
-theorem bernoulli'_two : bernoulli' 2 = 1 / 6 := by
+theorem bernoulli'_two : bernoulli' 2 = 6⁻¹ := by
   rw [bernoulli'_def]
   norm_num [sum_range_succ, sum_range_succ, sum_range_zero]
 
@@ -131,10 +128,23 @@ theorem bernoulli'_three : bernoulli' 3 = 0 := by
   norm_num [sum_range_succ, sum_range_succ, sum_range_zero]
 
 @[simp]
-theorem bernoulli'_four : bernoulli' 4 = -1 / 30 := by
-  have : Nat.choose 4 2 = 6 := by decide -- shrug
+theorem bernoulli'_four : bernoulli' 4 = -30⁻¹ := by
+  have : Nat.choose 4 2 = 6 := rfl
   rw [bernoulli'_def]
   norm_num [sum_range_succ, sum_range_succ, sum_range_zero, this]
+
+@[simp]
+theorem bernoulli'_five : bernoulli' 5 = 0 := by
+  have : Nat.choose 5 2 = 10 := rfl
+  rw [bernoulli'_def]
+  norm_num [sum_range_succ, sum_range_succ, sum_range_zero, this]
+
+@[simp]
+theorem bernoulli'_six : bernoulli' 6 = 42⁻¹ := by
+  have H₁ : Nat.choose 6 2 = 15 := rfl
+  have H₂ : Nat.choose 6 4 = 15 := rfl
+  rw [bernoulli'_def]
+  norm_num [sum_range_succ, sum_range_succ, sum_range_zero, H₁, H₂]
 
 end Examples
 
@@ -200,15 +210,35 @@ def bernoulli (n : ℕ) : ℚ :=
 theorem bernoulli'_eq_bernoulli (n : ℕ) : bernoulli' n = (-1) ^ n * bernoulli n := by
   simp [bernoulli, ← mul_assoc, ← sq, ← pow_mul, mul_comm n 2]
 
+theorem neg_bernoulli'_succ_eq_bernoulli (n : ℕ) :
+    -bernoulli' (n + 1) = (-1) ^ n * bernoulli (n + 1) := by
+  simp [bernoulli, ← mul_assoc, ← pow_add]
+
 @[simp]
 theorem bernoulli_zero : bernoulli 0 = 1 := by simp [bernoulli]
 
 @[simp]
-theorem bernoulli_one : bernoulli 1 = -1 / 2 := by norm_num [bernoulli]
+theorem bernoulli_one : bernoulli 1 = -2⁻¹ := by norm_num [bernoulli]
 
 @[simp]
 theorem bernoulli_two : bernoulli 2 = 6⁻¹ := by
   simp [bernoulli]
+
+@[simp]
+theorem bernoulli_three : bernoulli 3 = 0 := by
+  simp [bernoulli]
+
+@[simp]
+theorem bernoulli_four : bernoulli 4 = -30⁻¹ := by
+  norm_num [bernoulli]
+
+@[simp]
+theorem bernoulli_five : bernoulli 5 = 0 := by
+  simp [bernoulli]
+
+@[simp]
+theorem bernoulli_six : bernoulli 6 = 42⁻¹ := by
+  norm_num [bernoulli]
 
 @[simp]
 theorem bernoulli_eq_zero_of_odd {n : ℕ} (h_odd : Odd n) (hlt : 1 < n) : bernoulli n = 0 := by
@@ -288,9 +318,9 @@ theorem bernoulliPowerSeries_mul_exp_sub_one : bernoulliPowerSeries A * (exp A -
 
 section Faulhaber
 
-/-- **Faulhaber's theorem** relating the **sum of p-th powers** to the Bernoulli numbers:
-$$\sum_{k=0}^{n-1} k^p = \sum_{i=0}^p B_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.$$
-See https://proofwiki.org/wiki/Faulhaber%27s_Formula and [orosi2018faulhaber] for
+/-- *Faulhaber's theorem* relating the *sum of p-th powers* to the Bernoulli numbers:
+$$`\sum_{k=0}^{n-1} k^p = \sum_{i=0}^p B_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.`
+See {url}`https://proofwiki.org/wiki/Faulhaber%27s_Formula` and {cite "orosi2018faulhaber"}[Orosi 2018] for
 the proof provided here. -/
 theorem sum_range_pow (n p : ℕ) :
     (∑ k ∈ range n, (k : ℚ) ^ p) =
@@ -353,9 +383,9 @@ theorem sum_range_pow (n p : ℕ) :
   refine sum_congr rfl fun x _ => ?_
   simp [field, factorial]
 
-/-- Alternate form of **Faulhaber's theorem**, relating the sum of p-th powers to the Bernoulli
+/-- Alternate form of *Faulhaber's theorem*, relating the sum of p-th powers to the Bernoulli
 numbers:
-$$\sum_{k=1}^{n} k^p = \sum_{i=0}^p (-1)^iB_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.$$
+$$`\sum_{k=1}^{n} k^p = \sum_{i=0}^p (-1)^iB_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.`
 Deduced from `sum_range_pow`. -/
 theorem sum_Ico_pow (n p : ℕ) :
     (∑ k ∈ Ico 1 (n + 1), (k : ℚ) ^ p) =
@@ -403,11 +433,11 @@ end Faulhaber
 section vonStaudtClausen
 
 /-!
-### The von Staudt-Clausen Theorem
+## The von Staudt-Clausen Theorem
 
-Here we formalize Rado's proof of von Staudt-Clausen's theorem, which states that for any $k \ge 0$,
-$$B_{2k} + \sum_{p \text{ prime}, (p - 1) \mid 2k} \frac{1}{p} \in \mathbb{Z}.$$
-Rado's proof is based on Faulhaber's theorem and induction on $k$.
+Here we formalize Rado's proof of von Staudt-Clausen's theorem, which states that for any
+$`k \ge 0`, $$`B_{2k} + \sum_{p \text{ prime}, (p - 1) \mid 2k} \frac{1}{p} \in \mathbb{Z}.`
+Rado's proof is based on Faulhaber's theorem and induction on `k`.
 -/
 
 namespace Bernoulli
@@ -439,7 +469,8 @@ private lemma sum_pow_add_indicator_eq_zero {p : ℕ} (l : ℕ) [Fact p.Prime] :
 
 /- The subring of rationals that are `p`-integral, i.e. the valuation subring of the `p`-adic
 valuation. -/
-private abbrev pIntegrals (p : ℕ) [Fact p.Prime] : Subring ℚ := (Rat.padicValuation p).integer
+private noncomputable abbrev pIntegrals (p : ℕ) [Fact p.Prime] : Subring ℚ :=
+  (Rat.padicValuation p).integer
 
 private lemma mem_pIntegrals_iff_not_dvd_den {p : ℕ} [Fact p.Prime] {x : ℚ} :
     x ∈ pIntegrals p ↔ ¬ p ∣ x.den :=
@@ -521,7 +552,7 @@ private lemma choose_two_mul_succ_mul_div_eq {k m : ℕ} (x : ℚ) (hm_lt : m < 
   exact mod_cast Nat.choose_mul_succ_eq (2 * k) (2 * m) |>.symm
 
 /- `p`-integrality of the core even-index summand after denominator normalization. -/
-private lemma choose_mul_pow_div_mem_pIntegrals {k m p : ℕ} (hm_lt : m < k) [Fact p.Prime]
+private lemma choose_mul_pow_div_mem_pIntegrals {k m p : ℕ} [Fact p.Prime]
     (hd : 2 * k - 2 * m ≥ 2) :
     (((2 * k).choose (2 * m) : ℚ) * p ^ (2 * k - 2 * m - 1) / (2 * k - 2 * m + 1)) ∈
       pIntegrals p := by
@@ -551,7 +582,7 @@ private lemma bernoulli_even_term_mem_pIntegrals {k m p : ℕ} (hm_lt : m < k) [
     vonStaudtIndicator (2 * m) p * ((2 * k + 1).choose (2 * m)) *
       P / (2 * k + 1) := by rw [hpow]; field_simp [hp_ne]; ring
   rw [hdecomp]
-  have hcmp := choose_mul_pow_div_mem_pIntegrals (p := p) hm_lt (by lia)
+  have hcmp := choose_mul_pow_div_mem_pIntegrals (k := k) (m := m) (p := p) (by lia)
   have H x := choose_two_mul_succ_mul_div_eq x hm_lt
   apply sub_mem
   · rw [mul_assoc, mul_div_assoc]
@@ -568,7 +599,7 @@ private lemma bernoulli_even_term_mem_pIntegrals {k m p : ℕ} (hm_lt : m < k) [
     · simp
 
 /- The full remainder sum in Faulhaber's formula is `p`-integral. -/
-private lemma faulhaber_sum_mem_pIntegrals {k p : ℕ} (hk : k > 0) [Fact p.Prime]
+private lemma faulhaber_sum_mem_pIntegrals {k p : ℕ} [Fact p.Prime]
     (ih : ∀ m, 0 < m → m < k →
       (bernoulli (2 * m) + vonStaudtIndicator (2 * m) p / p) ∈ pIntegrals p) :
     (∑ i ∈ range (2 * k),
@@ -643,11 +674,11 @@ private lemma bernoulli_add_indicator_eq_sub {k p : ℕ} (hk : k > 0) [Fact p.Pr
 private lemma not_dvd_den_bernoulli_add_indicator {k p : ℕ} (hk : k > 0) [Fact p.Prime] :
     ¬ p ∣ (bernoulli (2 * k) + vonStaudtIndicator (2 * k) p / p).den := by
   induction k using Nat.strong_induction_on with
-  | _ k ih =>
+  | ind k ih =>
     obtain ⟨T, hT⟩ := bernoulli_add_indicator_eq_sub (p := p) hk
     rw [hT]
     have hT_int : (T : ℚ) ∈ pIntegrals p := intCast_mem _ T
-    have hR := faulhaber_sum_mem_pIntegrals hk fun m hm_pos hm_lt ↦
+    have hR := faulhaber_sum_mem_pIntegrals fun m hm_pos hm_lt ↦
       mem_pIntegrals_iff_not_dvd_den.mpr (ih m hm_lt hm_pos)
     exact mem_pIntegrals_iff_not_dvd_den.mp (sub_mem hT_int hR)
 
@@ -662,8 +693,8 @@ private lemma not_dvd_den_vonStaudt_sum {k p : ℕ} (hk : k > 0) [Fact p.Prime] 
   have hcop := (Nat.Coprime.of_dvd_left (Rat.add_den_dvd _ _) (hcop_ind.mul_left hcop_rest)).symm
   exact (Nat.Prime.coprime_iff_not_dvd Fact.out).1 hcop
 
-/-- **von Staudt-Clausen theorem:** For any natural number $k$, the sum
-$$B_{2k} + \sum_{p - 1 \mid 2k} \frac{1}{p}$$ is an integer.
+/-- *von Staudt-Clausen theorem:* For any natural number `k`, the sum
+$$`B_{2k} + \sum_{p - 1 \mid 2k} \frac{1}{p}` is an integer.
 -/
 theorem vonStaudt_clausen (k : ℕ) :
     bernoulli (2 * k) + ∑ p ∈ range (2 * k + 2) with p.Prime ∧ (p - 1) ∣ 2 * k,

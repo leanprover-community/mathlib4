@@ -17,7 +17,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 This file constructs colimits in the category of additive commutative groups, as
 quotients of finitely supported functions.
-
 -/
 
 @[expose] public section
@@ -217,7 +216,7 @@ noncomputable def isColimit_of_bijective_desc [DecidableEq J]
   fac s j := by
     ext x
     dsimp
-    conv_lhs => erw [← Quot.ι_desc F c j x]
+    conv_lhs => rw [← Quot.ι_desc F c j x]
     rw [← AddEquiv.ofBijective_apply _ h, AddEquiv.symm_apply_apply]
     simp only [Quot.ι_desc, Functor.const_obj_obj]
   uniq s m hm := by
@@ -270,7 +269,6 @@ instance hasColimit [Small.{w} J] (F : J ⥤ AddCommGrpCat.{w}) : HasColimit F :
   classical
   exact hasColimit_of_small_quot F inferInstance
 
-
 /--
 If `J` is `w`-small, then any functor `J ⥤ AddCommGrpCat.{w}` has a colimit.
 -/
@@ -316,7 +314,7 @@ noncomputable def cokernelIsoQuotient {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
   inv_hom_id := by
     ext x
     dsimp only [hom_comp, hom_ofHom, hom_zero, AddMonoidHom.coe_comp, coe_mk', lift_mk,
-      Function.comp_apply, AddMonoidHom.zero_apply, id_eq, hom_id, AddMonoidHom.coe_id]
+      Function.comp_apply, zero_apply, id_eq, hom_id, AddMonoidHom.coe_id]
     exact QuotientAddGroup.induction_on (α := H) x <| cokernel.π_desc_apply f _ _
 
 end AddCommGrpCat
