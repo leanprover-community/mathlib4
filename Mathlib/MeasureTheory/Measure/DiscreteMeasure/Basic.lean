@@ -24,15 +24,9 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Implementation notes
 
-Many results assume `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`, i.e. that points are
-null measurable for `μ`, rather than `[MeasurableSingletonClass α]`. This is the natural
-assumption connecting discrete measures with measure theory: every point of positive mass is then
-measurable (`measurableSet_singleton_of_discrete`), and a discrete measure is determined by the
-masses of its points (`Measure.IsDiscrete.eq_discrete`, `Measure.IsDiscrete.ext_iff`), while
-nothing is required of points of zero mass. The assumption is inferred from
-`[MeasurableSingletonClass α]`. Where a result only needs particular sets to be null measurable,
-a `₀` version takes this as an explicit hypothesis (e.g. `discrete_id_apply_singleton₀`), and the
-version assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` is deduced from it.
+Several results assume `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` (points are
+null measurable for `μ`), rather than `[MeasurableSingletonClass α]`, but the former is implied by
+the latter thanks to instance resolution (`NullMeasurableSet.instMeasurableSingletonClass`).
 
 ## Tags
 
