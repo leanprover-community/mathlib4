@@ -20,8 +20,10 @@ show that `θ` is differentiable on `ℍ`, and `θ(τ) - 1` has exponential deca
 
 We also define the theta constants `jacobiThetaNull₂` and `jacobiThetaNull₄`,
 
-$$\theta_2(\tau) = \sum_{n \in \mathbb{Z}} \exp (i \pi (n + 1/2) ^ 2 \tau), \qquad
-\theta_4(\tau) = \sum_{n \in \mathbb{Z}} (-1) ^ n \exp (i \pi n ^ 2 \tau),$$
+$$`
+  \theta_2(\tau) = \sum_{n \in \mathbb{Z}} \exp (i \pi (n + 1/2) ^ 2 \tau), \qquad
+  \theta_4(\tau) = \sum_{n \in \mathbb{Z}} (-1) ^ n \exp (i \pi n ^ 2 \tau),
+`
 
 and prove the transformation laws of `jacobiThetaNull₂`, `θ₃ = jacobiTheta` and `jacobiThetaNull₄`
 under `τ ↦ 1 + τ` and `τ ↦ -1 / τ`. Finally, we show that `jacobiThetaNull₂` and
