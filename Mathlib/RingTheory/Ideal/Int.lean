@@ -150,7 +150,9 @@ theorem primesEquiv_apply_coe (v : HeightOneSpectrum R) :
 @[simp]
 theorem primesEquiv_symm_apply_asIdeal (p : Nat.Primes) :
     (primesEquiv.symm p).asIdeal = span {(p : R)} := by
-  simp [primesEquiv, Ideal.map_span, ← map_symm, -AlgEquiv.toRingEquiv_toRingHom]
+  rw [primesEquiv, Equiv.symm_trans_apply, equivOfRingEquiv_symm_apply_asIdeal,
+    primesEquivInt_symm_apply_asIdeal]
+  simp [Ideal.map_span, ← map_symm]
 
 theorem primesEquiv_int : primesEquiv (R := ℤ) = primesEquivInt :=
   Equiv.ext fun _ ↦ Subtype.ext (by simp [Ideal.under])

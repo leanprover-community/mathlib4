@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Topology.Algebra.Constructions
 
-import Mathlib.Algebra.Star.Basic
-
 /-!
 # Continuity of `star`
 

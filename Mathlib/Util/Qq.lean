@@ -9,7 +9,6 @@ public import Lean.Meta.Tactic.Assumption
 public import Qq
 
 import Mathlib.Init
-import Qq.Typ
 
 /-!
 # Extra `Qq` helpers

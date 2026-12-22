@@ -102,20 +102,20 @@ ideal in `ℤ`. -/
 `IsDedekindDomain.HeightOneSpectrum.primesEquiv`, as the absolute norm of the ideal of `ℤ` below \
 `v.asIdeal`." (since := "2026-10-24")]
 noncomputable def natGenerator (v : HeightOneSpectrum R) : ℕ :=
-  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ)) |>.natAbs
+  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom) |>.natAbs
 
 @[deprecated "The definition of `IsDedekindDomain.HeightOneSpectrum.primesEquiv` now goes through \
 the absolute norm rather than through `natGenerator`, so there is no replacement."
 (since := "2026-10-24")]
 theorem span_natGenerator (v : HeightOneSpectrum R) :
-    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
+    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom := by
   simp [natGenerator]
 
 @[deprecated "The definition of `IsDedekindDomain.HeightOneSpectrum.primesEquiv` now goes through \
 the absolute norm rather than through `natGenerator`, so there is no replacement."
 (since := "2026-10-24")]
 theorem natGenerator_dvd_iff (v : HeightOneSpectrum R) {n : ℕ} :
-    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
+    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R).toRingHom := by
   rw [← span_natGenerator, Ideal.mem_span_singleton]
   exact Int.ofNat_dvd.symm
 
