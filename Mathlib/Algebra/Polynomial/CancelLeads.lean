@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.ComputeDegree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cancel the leading terms of two polynomials
 
@@ -25,7 +22,6 @@ Thus it is useful for induction or minimal-degree arguments.
 -/
 
 @[expose] public section
-
 
 namespace Polynomial
 

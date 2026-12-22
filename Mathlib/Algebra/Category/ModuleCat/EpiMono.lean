@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monomorphisms in `Module R`
 
@@ -20,7 +17,6 @@ if and only if it is injective, and similarly an epimorphism if and only if it i
 -/
 
 @[expose] public section
-
 
 universe v u
 

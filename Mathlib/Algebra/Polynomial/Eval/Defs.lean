@@ -5,7 +5,6 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Polynomial.Basic
 
 /-!
@@ -20,6 +19,7 @@ public import Mathlib.Algebra.Polynomial.Basic
 * `Polynomial.map`: apply `f : R →+* S` to the coefficients of `p : R[X]`.
 
 We also provide the following bundled versions:
+
 * `Polynomial.eval₂AddMonoidHom`, `Polynomial.eval₂RingHom`
 * `Polynomial.evalRingHom`
 * `Polynomial.compRingHom`
@@ -189,7 +189,6 @@ We next prove that eval₂ is multiplicative
 as long as target ring is commutative
 (even if the source ring is not).
 -/
-
 
 section Eval₂
 

@@ -18,25 +18,25 @@ import Mathlib.RingTheory.Finiteness.Quotient
 
 ## Main definitions
 
-- `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
-- `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
-- `differentIdeal`: The different ideal of an extension of integral domains.
+* `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
+* `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
+* `differentIdeal`: The different ideal of an extension of integral domains.
 
 ## Main results
 
-- `conductor_mul_differentIdeal`:
+* `conductor_mul_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `𝔣 * 𝔇 = (f'(x))`
     with `f` being the minimal polynomial of `x`.
-- `aeval_derivative_mem_differentIdeal`:
+* `aeval_derivative_mem_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `f'(x) ∈ 𝔇`
     with `f` being the minimal polynomial of `x`.
-- `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
+* `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
   (in the sense of `Algebra.IsUnramifiedAt`).
-- `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
+* `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
 
 ## TODO
 
-- Show properties of the different ideal
+* Show properties of the different ideal
 -/
 
 @[expose] public section
@@ -112,7 +112,7 @@ theorem traceDual_span_of_basis [FiniteDimensional K L] [Algebra.IsSeparable K L
 
 @[simp]
 lemma traceDual_bot :
-    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range]
+    (⊥ : Submodule B L)ᵛ = ⊤ := by ext; simp [mem_traceDual, -RingHom.mem_range']
 
 open scoped Classical in
 lemma traceDual_top' :
@@ -516,13 +516,13 @@ lemma coeSubmodule_differentIdeal :
     Algebra.linearMap B L := by ext; simp
   rw [coeSubmodule, ← this]
   have H : RingHom.comp (algebraMap (FractionRing A) (FractionRing B))
-      ↑(FractionRing.algEquiv A K).symm.toRingEquiv =
-        RingHom.comp ↑(FractionRing.algEquiv B L).symm.toRingEquiv (algebraMap K L) := by
+      (FractionRing.algEquiv A K).symm.toRingEquiv.toRingHom =
+        RingHom.comp ↑(FractionRing.algEquiv B L).symm.toRingEquiv.toRingHom (algebraMap K L) := by
     apply IsLocalization.ringHom_ext A⁰
     ext
-    simp only [RingHom.coe_comp, RingHom.coe_coe,
-      AlgEquiv.coe_toRingEquiv, Function.comp_apply, AlgEquiv.commutes,
-      ← IsScalarTower.algebraMap_apply]
+    simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
+      AlgEquiv.symm_toEquiv_eq_symm, RingHom.coe_comp, RingEquiv.coe_toRingHom, RingEquiv.coe_mk,
+      EquivLike.coe_coe, Function.comp_apply, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
     rw [IsScalarTower.algebraMap_apply A B L, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
   have : Algebra.IsSeparable (FractionRing A) (FractionRing B) :=
     Algebra.IsSeparable.of_equiv_equiv _ _ H

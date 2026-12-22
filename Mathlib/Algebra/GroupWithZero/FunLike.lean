@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Group.PowIterate
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 
 import Mathlib.Algebra.Group.FunLike
-import Mathlib.Algebra.GroupWithZero.InjSurj
-import Mathlib.Algebra.GroupWithZero.Pi
 
 /-! # Group with zero instances for `FunLike` types
 In this file we define various instances related to `GroupWithZero` for `FunLike` types.
@@ -18,7 +16,7 @@ There are two different variants: either the multiplication is given by composit
 pointwise multiplication.
 
 Note that currently, these are not registered as instances, but only `abbrev`s to avoid long
-typeclass searches.
+typeclass searches. See {library_note}`IsApply classes`.
 -/
 
 @[expose] public section
@@ -48,6 +46,12 @@ end Comp
 section SMulWithZero
 
 variable [DFunLike F α β] [∀ a, Zero (β a)] [Zero F] [IsZeroApply F]
+
+/-- A `FunLike` type with `(r • f) x = r • f x` is a `SMulZeroClass` if `β` is a
+`SMulZeroClass`. -/
+protected abbrev smulZeroClass [∀ a, SMulZeroClass R (β a)] [SMul R F] [IsSMulApply R F] :
+    SMulZeroClass R F :=
+  Function.Injective.smulZeroClass ⟨_, FunLike.coe_zero⟩ DFunLike.coe_injective FunLike.coe_smul
 
 /-- A `FunLike` type with `(r • f) x = r • f x` is a `SMulWithZero` if `β` is a `SMulWithZero`. -/
 protected abbrev smulWithZero [Zero R] [∀ a, SMulWithZero R (β a)] [SMul R F] [IsSMulApply R F] :
