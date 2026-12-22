@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.FinitePresentation
 
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteMultiequalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely presentable objects in `Under R` with `R : CommRingCat`
 
@@ -90,7 +87,7 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
   obtain ⟨π, rfl, hπ, s, hs⟩ :
       ∃ π : P ⟶ S, iP ≫ π = f ∧ Function.Surjective π ∧ (RingHom.ker π.hom).FG := by
     obtain ⟨π, h₁, h₂⟩ := hn
-    exact ⟨⇓π, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
+    exact ⟨⇓π.toRingHom, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
   obtain ⟨i, g', hg', hg''⟩ : ∃ (i : J) (g' : P ⟶ F.obj i),
       π ≫ g = g' ≫ c.ι.app i ∧ iP ≫ g' = α.app i := by
     choose j x h using fun i ↦ Types.jointly_surjective_of_isColimit hc' ((π ≫ g) (.X i))

@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 
 import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind eta function
 

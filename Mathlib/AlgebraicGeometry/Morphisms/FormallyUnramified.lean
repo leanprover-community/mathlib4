@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Unramified.LocalRing
 
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formally unramified morphisms
 
@@ -252,11 +249,13 @@ protected lemma of_hom_ext (f : X ⟶ Y)
   refine ⟨fun {U hU V hV hVU} ↦ ?_⟩
   let := (f.appLE U V hVU).hom.toAlgebra
   refine Algebra.FormallyUnramified.iff_comp_injective.mpr fun R _ _ I hI g₁ g₂ hg₁g₂ ↦ ?_
-  have hg₁ : f.appLE U V hVU ≫ ⇓g₁ = ⇓(algebraMap _ R) := CommRingCat.hom_ext g₁.comp_algebraMap
-  have hg₂ : f.appLE U V hVU ≫ ⇓g₂ = ⇓(algebraMap _ R) := CommRingCat.hom_ext g₂.comp_algebraMap
-  have := H (.of R) (.of (R ⧸ I)) ⇓(Ideal.Quotient.mkₐ Γ(Y, U) I)
+  have hg₁ : f.appLE U V hVU ≫ ⇓g₁.toRingHom =
+      ⇓(algebraMap _ R) := CommRingCat.hom_ext g₁.comp_algebraMap
+  have hg₂ : f.appLE U V hVU ≫ ⇓g₂.toRingHom =
+      ⇓(algebraMap _ R) := CommRingCat.hom_ext g₂.comp_algebraMap
+  have := H (.of R) (.of (R ⧸ I)) ⇓(Ideal.Quotient.mkₐ Γ(Y, U) I).toRingHom
     Ideal.Quotient.mk_surjective (by simpa)
-    (Spec.map ⇓g₁ ≫ hV.fromSpec) (Spec.map ⇓g₂ ≫ hV.fromSpec)
+    (Spec.map ⇓g₁.toRingHom ≫ hV.fromSpec) (Spec.map ⇓g₂.toRingHom ≫ hV.fromSpec)
     (by simp only [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, ← AlgHom.comp_toRingHom, *])
     (by simp only [Category.assoc, ← hU.SpecMap_appLE_fromSpec f hV hVU, ← Spec.map_comp_assoc, *])
   rw [cancel_mono, Spec.map_inj] at this

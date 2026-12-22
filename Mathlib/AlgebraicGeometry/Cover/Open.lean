@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Open covers of schemes
 

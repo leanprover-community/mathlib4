@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.LightProfinite.AsLimit
 import Mathlib.CategoryTheory.Functor.OfSequence
 import Mathlib.Topology.Category.CompHausLike.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injectivity of light profinite spaces
 

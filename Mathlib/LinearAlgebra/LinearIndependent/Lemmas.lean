@@ -17,9 +17,6 @@ import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Finsupp.SumProd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear independence
 

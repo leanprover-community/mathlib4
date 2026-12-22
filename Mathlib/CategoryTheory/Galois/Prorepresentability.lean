@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pro-Representability of fiber functors
 
@@ -351,7 +348,7 @@ lemma endEquivAutGalois_π (f : End F) (A : PointedGaloisObject F) :
   change F.map ((((sectionsFunctor _).map (autIsoFibers F).inv) _).val A).asIso.hom A.pt = _
   dsimp [autIsoFibers]
   simp only [endEquivSectionsFibers_π]
-  erw [evaluationEquivOfIsGalois_symm_fiber]
+  rw [evaluationEquivOfIsGalois_symm_fiber]
 
 @[simp]
 theorem endEquivAutGalois_mul (f g : End F) :

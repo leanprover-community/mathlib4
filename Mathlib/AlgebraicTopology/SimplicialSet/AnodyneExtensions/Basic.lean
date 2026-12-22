@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.SmallObject.Basic
 
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Anodyne extensions
 

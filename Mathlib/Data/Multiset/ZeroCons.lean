@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Multiset.Defs
 public import Mathlib.Order.BoundedOrder.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of `0` and `::ₘ`
 

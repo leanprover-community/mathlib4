@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.RingTheory.TotallySplit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category of finite étale `R`-algebras
 
@@ -133,7 +130,7 @@ to its finite prime spectrum. -/
 @[expose, simps]
 def FiniteEtale.finiteSpec (k : Type u) [Field k] : (FiniteEtale.{v} k)ᵒᵖ ⥤ FintypeCat.{v} where
   obj R := ↧(PrimeSpectrum R.unop.obj)
-  map f := FintypeCat.homMk (PrimeSpectrum.comap f.unop.hom.hom)
+  map f := FintypeCat.homMk (PrimeSpectrum.comap f.unop.hom.hom.toRingHom)
 
 set_option backward.defeqAttrib.useBackward true in
 /-- If the geometric point `Ω` factors through `S`, the fiber can be computed after base change
@@ -188,7 +185,7 @@ noncomputable def FiniteEtale.equivOfIsSepClosed (Ω : Type u) [Field Ω] [IsSep
       dsimp
       rw [FintypeCat.equivEquivIso_apply_hom, FintypeCat.homMk_apply]
       dsimp
-      rw [← Pi.coe_evalAlgHom Ω]
+      rw [← Pi.toRingHom_evalAlgHom Ω]
       simp [Algebra.FormallyEtale.equivPiOfIsSepClosed_comap,
         Algebra.FormallyEtale.equivPiOfIsSepClosed_self_apply] }
 

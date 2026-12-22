@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime spectrum of a commutative (semi)ring
 
