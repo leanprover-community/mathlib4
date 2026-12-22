@@ -29,7 +29,10 @@ null measurable for `μ`, rather than `[MeasurableSingletonClass α]`. This is t
 assumption connecting discrete measures with measure theory: every point of positive mass is then
 measurable (`measurableSet_singleton_of_discrete`), and a discrete measure is determined by the
 masses of its points (`Measure.IsDiscrete.eq_discrete`, `Measure.IsDiscrete.ext_iff`), while
-nothing is required of points of zero mass.
+nothing is required of points of zero mass. The assumption is inferred from
+`[MeasurableSingletonClass α]`. Where a result only needs particular sets to be null measurable,
+a `₀` version takes this as an explicit hypothesis (e.g. `discrete_id_apply_singleton₀`), and the
+version assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]` is deduced from it.
 
 ## Tags
 
@@ -135,14 +138,16 @@ lemma discrete_id_apply (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discrete w id s = ∑' a, s.indicator w a :=
   discrete_id_apply₀ hs.nullMeasurableSet
 
+lemma discrete_id_apply_singleton₀ {w : α → ℝ≥0∞} {a : α}
+    (ha : NullMeasurableSet {a} (discrete w id)) : discrete w id {a} = w a := by
+  rw [discrete_id_apply₀ ha, tsum_eq_single a fun b hb ↦ by simp [hb]]
+  simp
+
 @[simp]
 lemma discrete_id_apply_singleton (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] (a : α) :
-    discrete w id {a} = w a := by
-  have h : NullMeasurableSet {a} (discrete w id) :=
-    measurableSet_singleton (α := NullMeasurableSpace α (discrete w id)) a
-  rw [discrete_id_apply₀ h, tsum_eq_single a fun b hb ↦ by simp [hb]]
-  simp
+    discrete w id {a} = w a :=
+  discrete_id_apply_singleton₀ (nullMeasurableSet_singleton a)
 
 lemma discrete_id_apply_eq_tsum_subtype (w : α → ℝ≥0∞) (hs : MeasurableSet s) :
     discrete w id s = ∑' a : s, w a := by
@@ -180,20 +185,24 @@ lemma restrict_discrete_id {w : α → ℝ≥0∞} (h : support w ⊆ u) :
   ext s hs
   rw [restrict_apply hs, discrete_id_apply_inter hs h]
 
+lemma discrete_id_apply_finset₀ {w : α → ℝ≥0∞} {s : Finset α}
+    (hs : NullMeasurableSet (s : Set α) (discrete w id)) : discrete w id s = ∑ a ∈ s, w a := by
+  rw [discrete_id_apply₀ hs, ← tsum_subtype, Finset.tsum_subtype']
+
 lemma discrete_id_apply_finset (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] (s : Finset α) :
-    discrete w id s = ∑ a ∈ s, w a := by
-  have h : NullMeasurableSet (s : Set α) (discrete w id) :=
-    s.measurableSet (α := NullMeasurableSpace α (discrete w id))
-  rw [discrete_id_apply₀ h, ← tsum_subtype, Finset.tsum_subtype']
+    discrete w id s = ∑ a ∈ s, w a :=
+  discrete_id_apply_finset₀ (s.measurableSet (α := NullMeasurableSpace α (discrete w id)))
+
+lemma discrete_id_apply_fintype₀ [Fintype α] {w : α → ℝ≥0∞}
+    (hs : NullMeasurableSet s (discrete w id)) : discrete w id s = ∑ a, s.indicator w a := by
+  rw [discrete_id_apply₀ hs, tsum_fintype]
 
 @[simp]
 lemma discrete_id_apply_fintype (w : α → ℝ≥0∞)
     [MeasurableSingletonClass (NullMeasurableSpace α (discrete w id))] [Fintype α]
-    (s : Set α) : discrete w id s = ∑ a, s.indicator w a := by
-  have h : NullMeasurableSet s (discrete w id) :=
-    s.toFinite.measurableSet (α := NullMeasurableSpace α (discrete w id))
-  rw [discrete_id_apply₀ h, tsum_fintype]
+    (s : Set α) : discrete w id s = ∑ a, s.indicator w a :=
+  discrete_id_apply_fintype₀ (s.toFinite.measurableSet (α := NullMeasurableSpace α (discrete w id)))
 
 lemma discrete_id_injective [MeasurableSingletonClass α] :
     Injective fun w : α → ℝ≥0∞ ↦ discrete w id := fun w w' h ↦ funext fun a ↦ by
