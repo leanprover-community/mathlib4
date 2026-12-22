@@ -124,6 +124,17 @@ end DiracAndCount
 
 section DiscreteMeasure
 
+lemma lintegral_discrete₀ {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α} {f : α → ℝ≥0∞}
+    (hf : AEMeasurable f (discrete p x)) :
+    ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
+  rw [discrete_def, lintegral_sum_measure]
+  refine tsum_congr fun i ↦ ?_
+  by_cases hi : p i = 0
+  · simp [hi]
+  rw [lintegral_smul_measure, smul_eq_mul,
+    lintegral_dirac₀ _ (hf.mono_ac (dirac_absolutelyContinuous_discrete x hi))]
+
+/-- Unlike `lintegral_discrete₀`, this needs no measurability of `f`. -/
 lemma lintegral_discrete {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α}
     [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))] (f : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
