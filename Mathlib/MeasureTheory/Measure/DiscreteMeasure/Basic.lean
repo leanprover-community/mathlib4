@@ -13,14 +13,11 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 ## Main statements
 
 * `discrete_iUnion_le₀`, `discrete_iUnion₀`, `Measure.IsDiscrete.measure_iUnion₀`:
-  subadditivity for arbitrary, not only countable, unions of null measurable sets, and additivity
-  for disjoint such unions.
-* `discrete_id_apply`, `discrete_id_apply_singleton`: the measure of a set and of a
-  point under `discrete w id`.
-* `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by the
-  masses of its points.
-* `Measure.IsDiscrete.isProbabilityMeasure_iff`: characterisation of probability measures among
-  discrete measures, assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
+  (sub-)additivity for arbitrary (disjoint) unions of null measurable sets.
+* `discrete_id_apply`: the measure of a set under `discrete w id`.
+* `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by
+  the masses of its points.
+* `Measure.IsDiscrete.isProbabilityMeasure_iff`: characterisation of probability measures.
 
 ## Implementation notes
 
