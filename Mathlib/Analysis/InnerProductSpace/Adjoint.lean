@@ -1043,36 +1043,32 @@ theorem Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A : Matrix m n 𝕜) :
 
 end Matrix
 
-variable {E E' : Type*}
-  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
-  [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E']
-
 @[simp]
-theorem LinearIsometry.adjoint_comp_self [CompleteSpace E] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_self [CompleteSpace E] [CompleteSpace F] (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap.adjoint ∘L f.toContinuousLinearMap = 1 :=
   f.toContinuousLinearMap.isometry_iff_adjoint_comp_self.mp f.isometry
 
 /-- A version of `LinearIsometry.adjoint_comp_self` in terms of `LinearMap.adjoint`. -/
 @[simp]
-theorem LinearIsometry.adjoint_comp_self' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
-    (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.adjoint_comp_self' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.adjoint ∘ₗ f.toLinearMap = LinearMap.id := by
   have := FiniteDimensional.completeSpace 𝕜 E
-  have := FiniteDimensional.completeSpace 𝕜 E'
+  have := FiniteDimensional.completeSpace 𝕜 F
   ext x
   congrm $f.adjoint_comp_self x
 
-theorem LinearIsometry.self_comp_adjoint [CompleteSpace E] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.self_comp_adjoint [CompleteSpace E] [CompleteSpace F] (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap ∘L f.toContinuousLinearMap.adjoint = f.range.starProjection := by
   ext
   symm
   refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (LinearMap.mem_range_self _ _) ?_
   simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
 
-theorem LinearIsometry.self_comp_adjoint' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
-    (f : E →ₗᵢ[𝕜] E') :
+theorem LinearIsometry.self_comp_adjoint' [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+    (f : E →ₗᵢ[𝕜] F) :
     f.toLinearMap ∘ₗ f.adjoint = f.range.starProjection.toLinearMap := by
   have := FiniteDimensional.completeSpace 𝕜 E
-  have := FiniteDimensional.completeSpace 𝕜 E'
+  have := FiniteDimensional.completeSpace 𝕜 F
   ext x
   congrm $f.self_comp_adjoint x
