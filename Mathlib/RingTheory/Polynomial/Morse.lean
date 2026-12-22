@@ -108,19 +108,15 @@ theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
   let K := f.SplittingField
   let R := 𝓞 K
   let G := f.Gal
-  suffices Function.Surjective (MulAction.toPermHom G (f.rootSet ℂ)) from
-    ⟨Gal.galActionHom_injective (f₀.map (algebraMap ℤ ℚ)) ℂ, this⟩
+  refine ⟨Gal.galActionHom_injective (f₀.map (algebraMap ℤ ℚ)) ℂ, ?_⟩
   have : NumberField K := {}
-  have : IsGalois ℚ K := { to_normal := SplittingField.instNormal f }
+  have : IsGalois ℚ K := {}
   have : IsGaloisGroup G ℚ K := IsGaloisGroup.of_isGalois ℚ K
   have hif : Irreducible f := hmf₀.irreducible_iff_irreducible_map_fraction_map.mp hif₀
-  have hmf : Monic f := hmf₀.map (algebraMap ℤ ℚ)
   have hsf : (f.map (algebraMap ℚ K)).Splits := SplittingField.splits f
   have hsf₀ : (f₀.map (algebraMap ℤ R)).Splits := by
-    rw [map_map, ← IsScalarTower.algebraMap_eq, IsScalarTower.algebraMap_eq ℤ R K, ← map_map] at hsf
-    refine hsf.of_splits_algebraMap fun x hx ↦ ?_
-    rw [rootSet_map] at hx
-    exact IsIntegralClosure.isIntegral_iff.mp ⟨f₀, hmf₀, aeval_eq_zero_of_mem_rootSet hx⟩
+    rw [map_map, ← IsScalarTower.algebraMap_eq] at hsf
+    exact hsf.of_isIntegralClosure hmf₀
   have hφ : (algebraMap R K) '' (f₀.rootSet R) = f.rootSet K := by
     rw [hsf₀.image_rootSet_algebraMap, rootSet_map]
   rw [Set.image_eq_iff_surjOn_mapsTo] at hφ
@@ -139,7 +135,7 @@ theorem bijective_toPermHom_of_natDegree_le_ncard_rootSet_of_splits
   suffices Function.Surjective (MulAction.toPermHom G (f₀.rootSet R)) by
     intro φ
     obtain ⟨g, hg⟩ := this (e.permCongr.symm φ)
-    exact ⟨g, by simp [Equiv.Perm.ext_iff, he, ← e.permCongr.eq_symm_apply.mp hg]⟩
+    exact ⟨g, by simp [Gal.galActionHom, Equiv.Perm.ext_iff, he, ← e.permCongr.eq_symm_apply.mp hg]⟩
   refine hsf₀.surjective_toPermHom_of_iSup_inertia_eq_top (fun m ↦ ?_)
     (iSup_inertia_maximalSpectrum_eq_top R G)
   let := Ideal.Quotient.field m.asIdeal
