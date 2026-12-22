@@ -410,7 +410,6 @@ lemma δ_ι_zero :
     stdSimplex.{u}.δ 0 ≫ ι (0 : Fin (p + 1)) = ι₁ :=
   yonedaEquiv.injective rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma δ_ι_last :
     stdSimplex.{u}.δ (Fin.last (p + 1)) ≫ ι (Fin.last p) = ι₀ := by
@@ -428,7 +427,6 @@ lemma δ_ι_last :
     dsimp
     rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
     (hij : i ≤ j.castSucc := by grind) :
@@ -460,7 +458,6 @@ lemma δ_ι_of_lt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : i < j.castSucc := b
   obtain ⟨i, rfl⟩ := i.eq_castSucc_of_ne_last (Fin.ne_last_of_lt hij)
   rw [Fin.pred_succ, Fin.castPred_castSucc, ι_δ_whiskerRight_of_le ..]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma ι_δ_whiskerRight_of_gt (i : Fin (p + 2)) (j : Fin (p + 1))
     (hij : j.castSucc < i := by grind) :
@@ -492,7 +489,6 @@ lemma δ_ι_of_gt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : j.succ < i := by gr
     (by rwa [← Fin.succ_lt_succ_iff, Fin.castSucc_castPred, Fin.succ_pred])]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
     (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.succ) =
       (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.castSucc) := by
