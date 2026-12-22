@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.KanExtension
 public import Mathlib.CategoryTheory.Products.Associator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Day convolution monoidal structure
 
