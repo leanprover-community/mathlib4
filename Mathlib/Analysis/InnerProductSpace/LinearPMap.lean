@@ -413,10 +413,8 @@ theorem _root_.IsSelfAdjoint.isSymmetric_linearPMap {A : E →ₗ.[𝕜] E} (hA 
       (le_of_eq (isSelfAdjoint_def.mp hA).symm)
 
 /-- A symmetric operator that is surjective has dense domain. -/
-theorem IsSymmetric.dense_domain_of_surjective
-    {A : E →ₗ.[𝕜] E}
-    (hA_symm : IsSymmetric A)
-    (hA_surj : Function.Surjective A) :
+theorem IsSymmetric.dense_domain_of_surjective {A : E →ₗ.[𝕜] E}
+    (hA_symm : IsSymmetric A) (hA_surj : Function.Surjective A) :
     Dense (A.domain : Set E) := by
   rw [Submodule.dense_iff_topologicalClosure_eq_top,
     Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
@@ -429,10 +427,8 @@ theorem IsSymmetric.dense_domain_of_surjective
   simpa [hy] using hx.symm
 
 /-- A symmetric operator that is surjective is self-adjoint. -/
-theorem IsSymmetric.isSelfAdjoint_of_surjective
-    {A : E →ₗ.[𝕜] E}
-    (hA_symm : IsSymmetric A)
-    (hA_surj : Function.Surjective A) :
+theorem IsSymmetric.isSelfAdjoint_of_surjective {A : E →ₗ.[𝕜] E}
+    (hA_symm : IsSymmetric A) (hA_surj : Function.Surjective A) :
     IsSelfAdjoint A := by
   have hA_dense := hA_symm.dense_domain_of_surjective hA_surj
   rw [isSelfAdjoint_def]
