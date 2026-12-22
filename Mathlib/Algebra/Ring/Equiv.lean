@@ -647,6 +647,14 @@ def toRingHom (e : R ≃+* S) : R →+* S :=
 theorem toRingHom_injective : Function.Injective (toRingHom : R ≃+* S → R →+* S) := fun _ _ h =>
   RingEquiv.ext (RingHom.ext_iff.1 h)
 
+@[simp]
+theorem toRingHom_inj (f g : R ≃+* S) : f.toRingHom = g.toRingHom ↔ f = g :=
+  toRingHom_injective.eq_iff
+
+@[deprecated toRingHom_inj +typeChanged (since := "2026-12-16")]
+theorem toRingHom_inj_iff (f g : R ≃+* S) : f = g ↔ f.toRingHom = g.toRingHom :=
+  ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
+
 theorem toRingHom_eq_ofClass (f : R ≃+* S) : f.toRingHom = .ofClass f := rfl
 
 @[deprecated (since := "2026-12-09")] alias toRingHom_eq_coe := toRingHom_eq_ofClass
@@ -786,14 +794,6 @@ theorem comp_symm (e : R ≃+* S) : e.toRingHom.comp e.symm.toRingHom = RingHom.
 @[simp]
 theorem symm_comp (e : R ≃+* S) : e.symm.toRingHom.comp e.toRingHom = RingHom.id R :=
   RingHom.ext e.symm_apply_apply
-
-@[simp]
-theorem toRingHom_inj (f g : R ≃+* S) : f.toRingHom = g.toRingHom ↔ f = g :=
-  ⟨fun h => ext <| RingHom.ext_iff.mp h, fun h => by rw [h]⟩
-
-@[deprecated toRingHom_inj +typeChanged (since := "2026-12-16")]
-theorem toRingHom_inj_iff (f g : R ≃+* S) : f = g ↔ f.toRingHom = g.toRingHom :=
-  ⟨fun h => by rw [h], fun h => ext <| RingHom.ext_iff.mp h⟩
 
 /-- The two paths coercion can take to a `NonUnitalRingHom` are equivalent. -/
 @[simp, norm_cast]
@@ -960,6 +960,7 @@ def ofRingHom (f : R →+* S) (g : S →+* R) (h₁ : f.comp g = RingHom.id S)
 
 attribute [simp] ofRingHom_apply
 
+@[simp]
 theorem toRingHom_ofRingHom (f : R →+* S) (g : S →+* R) (h₁ h₂) :
     (ofRingHom f g h₁ h₂).toRingHom = f :=
   rfl

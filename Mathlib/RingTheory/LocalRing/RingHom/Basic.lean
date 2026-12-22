@@ -168,7 +168,7 @@ namespace RingEquiv
 protected theorem isLocalRing {A B : Type*} [Semiring A] [IsLocalRing A] [Semiring B]
     (e : A ≃+* B) : IsLocalRing B :=
   haveI := e.symm.toEquiv.nontrivial
-  IsLocalRing.of_surjective (.ofClass e : A →+* B) e.surjective
+  IsLocalRing.of_surjective e.toRingHom e.surjective
 
 end RingEquiv
 

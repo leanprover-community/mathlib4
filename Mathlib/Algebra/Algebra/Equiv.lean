@@ -195,6 +195,7 @@ instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ ≃+* A₂) where coe := toRingEqu
 theorem coe_toEquiv : ((e : A₁ ≃ A₂) : A₁ → A₂) = e :=
   rfl
 
+-- TODO: this should be removed
 @[simp]
 lemma ringHomOfClass_ringEquivOfClass {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁]
     [NonAssocSemiring A₂] [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
