@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.SmoothNumbers
 
 import Mathlib.Algebra.Order.Group.Indicator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sum of the reciprocals of the primes diverges
 

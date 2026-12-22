@@ -15,11 +15,6 @@ public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
 
-import Mathlib.Order.Notation
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic definitions about `≤` and `<`
 

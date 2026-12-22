@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Nat.Find
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of holors
 

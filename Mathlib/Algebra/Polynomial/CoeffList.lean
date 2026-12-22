@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Tactic.Polynomial.Core
 
-import Mathlib.Algebra.Polynomial.EraseLead
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A list of coefficients of a polynomial
 

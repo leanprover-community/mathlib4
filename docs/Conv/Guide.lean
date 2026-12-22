@@ -5,6 +5,9 @@ Authors: Kyle Miller
 -/
 module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Guide: Conversion mode tactic
 
 This is a curated guide to point you toward how `conv` mode works and what tactics are available.
@@ -21,12 +24,12 @@ where `convSeq` is any sequence of "`conv` tactics", which are tactics specifica
 for `conv` mode.
 
 The `in` clause is exactly the same as the arguments to the `conv` tactic `pattern`.
-```lean
+```
 conv in ...pattArgs... =>
   ...
 ```
 is short for
-```lean
+```
 conv =>
   pattern ...patArgs...
   ...
@@ -68,7 +71,7 @@ in Lean 4 core.
 
 * `done` checks that there are no `conv` goals remaining.
 * `skip` does nothing. It can be used to be the single tactic in an otherwise empty `conv` block.
-  It does *not* skip a `conv` goal.
+  It does _not_ skip a `conv` goal.
 * `rfl` skips/closes a `conv` goal by using `rfl`. (Remember, the actual goal is `⊢ lhs = ?rhs`, so
   this sets `?rhs := lhs` and uses `rfl` to prove `lhs = lhs`.)
 

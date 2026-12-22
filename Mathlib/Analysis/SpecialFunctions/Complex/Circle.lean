@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.Covering.AddCircle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maps on the unit circle
 

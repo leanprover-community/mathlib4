@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed spaces
 
@@ -103,7 +100,7 @@ instance NormedSpace.discreteTopology_zmultiples
   have : HasUniqueDiv E := .of_module_rat E
   rcases eq_or_ne e 0 with (rfl | he)
   · rw [AddSubgroup.zmultiples_zero_eq_bot]
-    exact Subsingleton.discreteTopology (α := ↑(⊥ : Subspace ℚ E))
+    exact Subsingleton.discreteTopology (X := ↑(⊥ : Subspace ℚ E))
   · rw [discreteTopology_iff_isOpen_singleton_zero, isOpen_induced_iff]
     refine ⟨Metric.ball 0 ‖e‖, Metric.isOpen_ball, ?_⟩
     ext ⟨x, hx⟩
