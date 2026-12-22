@@ -704,7 +704,7 @@ end ColimitsOfShape
 @[pp_with_univ]
 class IsStableUnderFilteredColimits (W : MorphismProperty C) : Prop where
   isStableUnderColimitsOfShape (J : Type w') [Category.{w} J] [IsFiltered J] :
-    W.IsStableUnderColimitsOfShape J := by infer_instance
+    W.IsStableUnderColimitsOfShape J := by intros; infer_instance
 
 attribute [instance] IsStableUnderFilteredColimits.isStableUnderColimitsOfShape
 
