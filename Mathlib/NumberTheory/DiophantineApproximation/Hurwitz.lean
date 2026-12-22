@@ -92,8 +92,7 @@ structure IsFarey (ξ : ℝ) (p q r s : ℤ) : Prop where
   /-- `r / s` is an upper bound for `ξ`. -/
   right : ξ < (r : ℝ) / s
 
-/-- Divisionless reformulation of Hurwitz bound
-`|ξ - x / y| < 1 / (√5 * y ^ 2)`. -/
+/-- Divisionless reformulation of Hurwitz bound `|ξ - x / y| < 1 / (√5 * y ^ 2)`. -/
 def IsGoodApprox (ξ : ℝ) (x y : ℤ) : Prop :=
   0 < y ∧ |(y : ℝ) * ξ - x| * y * √5 < 1
 
@@ -104,8 +103,7 @@ theorem isGoodApprox_iff {x y : ℤ} :
 
 private lemma sq_sqrt_five : √5 ^ 2 = 5 := sq_sqrt (by norm_num)
 
-/-- A lemma to bound the denominators of a Farey interval given
-both endpoints fail the Hurwitz bound -/
+-- A lemma to bound the denominators of a Farey interval given both endpoints fail the Hurwitz bound
 private theorem aux₀ {a b c d : ℤ} (hdet : b * c - a * d = 1) (hA : 1 ≤ √5 * b * ((b : ℝ) * ξ - a))
     (hB : 1 ≤ √5 * d * ((c : ℝ) - d * ξ)) : (b : ℝ) ^ 2 + (d : ℝ) ^ 2 ≤ √5 * (b * d) := by
   have hdetR : (b : ℝ) * c - a * d = 1 := mod_cast hdet
@@ -123,22 +121,20 @@ private theorem aux₁ {b d : ℝ} (hb : 0 < b) (h : b ^ 2 + d ^ 2 ≤ √5 * (b
     nlinarith [sq_sqrt_five]
   constructor <;> nlinarith
 
-private theorem aux₁' {b d : ℝ} (hd : 0 < d)
-    (h : b ^ 2 + d ^ 2 ≤ √5 * (b * d)) :
+private theorem aux₁' {b d : ℝ} (hd : 0 < d) (h : b ^ 2 + d ^ 2 ≤ √5 * (b * d)) :
     (√5 - 1) * d ≤ 2 * b ∧ 2 * b ≤ (√5 + 1) * d := by
   apply aux₁ hd
   linarith
 
 /-! ### Bridging `IsGoodApprox` to `aux₀` hypotheses -/
 
-private lemma one_le_of_not_isGoodApprox {x y : ℤ} (hy : 0 < y)
-    (h : ¬ IsGoodApprox ξ x y) :
+private lemma one_le_of_not_isGoodApprox {x y : ℤ} (hy : 0 < y) (h : ¬ IsGoodApprox ξ x y) :
     1 ≤ |(y : ℝ) * ξ - x| * y * √5 := by
   rw [IsGoodApprox, not_and, not_lt] at h
   exact h hy
 
-private lemma one_le_sqrt_five_mul_of_not_isGoodApprox_left {a b : ℤ}
-    (hb : 0 < b) (hlt : (a : ℝ) / b < ξ) (h : ¬ IsGoodApprox ξ a b) :
+private lemma one_le_sqrt_five_mul_of_not_isGoodApprox_left {a b : ℤ} (hb : 0 < b)
+    (hlt : (a : ℝ) / b < ξ) (h : ¬ IsGoodApprox ξ a b) :
     1 ≤ √5 * b * ((b : ℝ) * ξ - a) := by
   have h' := one_le_of_not_isGoodApprox hb h
   have hbR : 0 < (b : ℝ) := mod_cast hb
@@ -148,8 +144,8 @@ private lemma one_le_sqrt_five_mul_of_not_isGoodApprox_left {a b : ℤ}
   rw [abs_of_pos hpos] at h'
   linarith
 
-private lemma one_le_sqrt_five_mul_of_not_isGoodApprox_right {c d : ℤ}
-    (hd : 0 < d) (hgt : ξ < (c : ℝ) / d) (h : ¬ IsGoodApprox ξ c d) :
+private lemma one_le_sqrt_five_mul_of_not_isGoodApprox_right {c d : ℤ} (hd : 0 < d)
+    (hgt : ξ < (c : ℝ) / d) (h : ¬ IsGoodApprox ξ c d) :
     1 ≤ √5 * d * ((c : ℝ) - d * ξ) := by
   have h' := one_le_of_not_isGoodApprox hd h
   have hdR : 0 < (d : ℝ) := mod_cast hd
@@ -173,15 +169,13 @@ private lemma two_mul_ne_sqrt_five_sub_one_mul {b d : ℤ} (hb : 0 < b) :
 /-! ### Mediant properties -/
 
 private lemma sub_eq_one_div_mul {p q r s : ℤ} (hq : 0 < q) (hs : 0 < s)
-    (hdet : q * r - p * s = 1) :
-    (r : ℝ) / s - p / q = 1 / ((q : ℝ) * s) := by
+    (hdet : q * r - p * s = 1) : (r : ℝ) / s - p / q = 1 / ((q : ℝ) * s) := by
   have hdetR : (q : ℝ) * r - p * s = 1 := mod_cast hdet
   field_simp
   linear_combination hdetR
 
 private lemma left_lt_mediant {p q r s : ℤ} (hq : 0 < q) (hs : 0 < s)
-    (hdet : q * r - p * s = 1) :
-    (p : ℝ) / q < ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) := by
+    (hdet : q * r - p * s = 1) : (p : ℝ) / q < ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) := by
   have hqR : (0 : ℝ) < q := mod_cast hq
   have hsR : (0 : ℝ) < s := mod_cast hs
   have hqsR : (0 : ℝ) < q + s := by linarith
@@ -191,8 +185,7 @@ private lemma left_lt_mediant {p q r s : ℤ} (hq : 0 < q) (hs : 0 < s)
   linarith
 
 private lemma mediant_lt_right {p q r s : ℤ} (hq : 0 < q) (hs : 0 < s)
-    (hdet : q * r - p * s = 1) :
-    ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) < (r : ℝ) / s := by
+    (hdet : q * r - p * s = 1) : ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) < (r : ℝ) / s := by
   have hqR : (0 : ℝ) < q := mod_cast hq
   have hsR : (0 : ℝ) < s := mod_cast hs
   have hqsR : (0 : ℝ) < q + s := by linarith
@@ -203,8 +196,7 @@ private lemma mediant_lt_right {p q r s : ℤ} (hq : 0 < q) (hs : 0 < s)
 
 private lemma ne_mediant (hξ : Irrational ξ) {p q r s : ℤ} :
     ξ ≠ ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) := by
-  have hcast : ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ)
-    = (((p + r : ℤ) / (q + s : ℤ) : ℚ) : ℝ) := by
+  have hcast : ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) = (((p + r : ℤ) / (q + s : ℤ) : ℚ) : ℝ) := by
     push_cast; ring
   rw [hcast]
   exact hξ.ne_rat _
@@ -212,8 +204,7 @@ private lemma ne_mediant (hξ : Irrational ξ) {p q r s : ℤ} :
 namespace IsFarey
 
 private theorem of_lt_mediant {p q r s : ℤ} (h : IsFarey ξ p q r s)
-    (hm : ξ < ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ)) :
-    IsFarey ξ p q (p + r) (q + s) where
+    (hm : ξ < ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ)) : IsFarey ξ p q (p + r) (q + s) where
   q_pos := h.q_pos
   s_pos := add_pos h.q_pos h.s_pos
   det := by linear_combination h.det
@@ -221,8 +212,7 @@ private theorem of_lt_mediant {p q r s : ℤ} (h : IsFarey ξ p q r s)
   right := hm
 
 private theorem of_mediant_lt {p q r s : ℤ} (h : IsFarey ξ p q r s)
-    (hm : ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) < ξ) :
-    IsFarey ξ (p + r) (q + s) r s where
+    (hm : ((p + r : ℤ) : ℝ) / ((q + s : ℤ) : ℝ) < ξ) : IsFarey ξ (p + r) (q + s) r s where
   q_pos := add_pos h.q_pos h.s_pos
   s_pos := h.s_pos
   det := by linear_combination h.det
@@ -231,14 +221,14 @@ private theorem of_mediant_lt {p q r s : ℤ} (h : IsFarey ξ p q r s)
 
 /-! ### Key step: one of three consecutive Farey endpoints is good -/
 
-private theorem abs_sub_lt_of_mem {p q r s : ℤ} (h : IsFarey ξ p q r s)
-    {z : ℝ} (hl : (p : ℝ) / q ≤ z) (hr : z ≤ (r : ℝ) / s) :
+private theorem abs_sub_lt_of_mem {p q r s : ℤ} (h : IsFarey ξ p q r s) {z : ℝ}
+    (hl : (p : ℝ) / q ≤ z) (hr : z ≤ (r : ℝ) / s) :
     |ξ - z| < 1 / ((q : ℝ) * s) := by
   rw [abs_sub_lt_iff, ← sub_eq_one_div_mul h.q_pos h.s_pos h.det]
   exact ⟨by linarith [h.right], by linarith [h.left]⟩
 
-/-- If `IsFarey ξ p q r s`, then at least one of `p/q`, `r/s`, and the
-mediant `(p + r)/(q + s)` satisfies the Hurwitz bound. -/
+/-- If `IsFarey ξ p q r s`, then at least one of `p/q`, `r/s`, and the mediant `(p + r)/(q + s)`
+satisfies the Hurwitz bound. -/
 theorem isGoodApprox_or (hξ : Irrational ξ) {p q r s : ℤ} (h : IsFarey ξ p q r s) :
     IsGoodApprox ξ p q ∨ IsGoodApprox ξ r s ∨ IsGoodApprox ξ (p + r) (q + s) := by
   by_contra hcon
@@ -271,8 +261,8 @@ theorem isGoodApprox_or (hξ : Irrational ξ) {p q r s : ℤ} (h : IsFarey ξ p 
     have heq : 2 * q = (√5 - 1) * s := by linarith
     exact two_mul_ne_sqrt_five_sub_one_mul h.s_pos heq
 
-/-- If `IsFarey ξ p q r s`, then there exists a good approximation to `ξ` closer
-than the width of the bracket. -/
+/-- If `IsFarey ξ p q r s`, then there exists a good approximation to `ξ` closer than the width of
+the bracket. -/
 theorem exists_isGoodApprox (hξ : Irrational ξ) {p q r s : ℤ} (h : IsFarey ξ p q r s) :
     ∃ x y : ℤ, IsGoodApprox ξ x y ∧ |ξ - (x : ℝ) / y| < 1 / ((q : ℝ) * s) := by
   have hpr := (h.left.trans h.right).le
