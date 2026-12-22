@@ -15,9 +15,6 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Order.Archimedean.Submonoid
 import Mathlib.RingTheory.Valuation.Archimedean
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite places of number fields
 
@@ -97,7 +94,7 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] {R : Type*} [CommRing R
 /-- The embedding of a field inside its `adicCompletion` with respect to `v`. -/
 noncomputable def FinitePlace.embedding : K →+* adicCompletion K v :=
   (adicCompletion.equiv K v).symm.toRingHom.comp
-    (UniformSpace.Completion.coeRingHom.comp (WithVal.equiv (v.valuation K)).symm)
+    (UniformSpace.Completion.coeRingHom.comp (WithVal.equiv (v.valuation K)).symm.toRingHom)
 
 theorem FinitePlace.embedding_apply (x : K) : embedding v x = ↑x := rfl
 

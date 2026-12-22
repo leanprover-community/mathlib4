@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filtrations
 

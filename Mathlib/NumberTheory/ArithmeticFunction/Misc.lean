@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Factorization.PrimePow
 public import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Miscellaneous arithmetic Functions
 

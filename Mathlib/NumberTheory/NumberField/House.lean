@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.EquivReindex
 public import Mathlib.NumberTheory.SiegelsLemma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # House of an algebraic number
 

@@ -9,11 +9,6 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.ContinuousMap.Basic
 
-import Mathlib.Topology.Algebra.Monoid.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of topological monoids
 

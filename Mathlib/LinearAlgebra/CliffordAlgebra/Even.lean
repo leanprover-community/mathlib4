@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The universal property of the even subalgebra
 

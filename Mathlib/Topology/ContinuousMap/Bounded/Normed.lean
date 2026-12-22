@@ -5,14 +5,10 @@ Authors: Sébastien Gouëzel, Mario Carneiro, Yury Kudryashov, Heather Macbeth
 -/
 module
 
-public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Inheritance of normed algebraic structures by bounded continuous functions

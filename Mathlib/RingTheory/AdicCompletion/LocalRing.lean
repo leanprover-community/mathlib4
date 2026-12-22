@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.SpanRankOperations
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Properties of Complete Local Ring
 

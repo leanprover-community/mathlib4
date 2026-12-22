@@ -13,9 +13,6 @@ public import Mathlib.CategoryTheory.Comma.Over.StrictInitial
 import Mathlib.CategoryTheory.Sites.Subcanonical
 import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pro-étale site
 

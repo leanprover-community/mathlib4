@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Documentation of the algebraic hierarchy
 
@@ -289,7 +286,7 @@ etc.
 
 It is often the case that one may desire to work with a commutative subobject inside an
 ambient noncommutative type. In cases like `Subgroup.center` or `Subring.center`, the subobject is
-*always* commutative, and in these cases one should simply imbue those subobjects (coerced to
+_always_ commutative, and in these cases one should simply imbue those subobjects (coerced to
 `Type`) with the appropriate `Comm*` instance. However, in other cases, the commutativity of the
 subobject may be conditional on commutativity of some other object. For example,
 `Subgroup.closure s` is not always commutative, but it is when `s` is a commutative subset.

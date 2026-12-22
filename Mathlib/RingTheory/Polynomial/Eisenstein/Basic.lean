@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
 import Mathlib.RingTheory.Ideal.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Eisenstein polynomials
 

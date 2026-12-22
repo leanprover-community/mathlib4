@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Util.AliasIn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # CW complexes
 

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Generator.StrongGenerator
 public import Mathlib.CategoryTheory.Presentable.Limits
 public import Mathlib.CategoryTheory.Presentable.Retracts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentable generators
 

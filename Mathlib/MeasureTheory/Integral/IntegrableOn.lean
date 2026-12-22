@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Functions integrable on a set and at a filter
 
 We define `IntegrableOn f s μ := Integrable f (μ.restrict s)` and prove theorems like
@@ -368,9 +365,9 @@ theorem IntegrableOn.indicator (h : IntegrableOn f s μ) (ht : MeasurableSet t) 
   Integrable.indicator h ht
 
 theorem integrable_indicatorConstLp {E} [NormedAddCommGroup E] {p : ℝ≥0∞} {s : Set α}
-    (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
+    (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (c : E) :
     Integrable (indicatorConstLp p hs hμs c) μ := by
-  rw [integrable_congr indicatorConstLp_coeFn, integrable_indicator_iff hs, IntegrableOn,
+  rw [integrable_congr indicatorConstLp_coeFn, integrable_indicator_iff₀ hs, IntegrableOn,
     integrable_const_iff, isFiniteMeasure_restrict]
   exact .inr hμs
 
