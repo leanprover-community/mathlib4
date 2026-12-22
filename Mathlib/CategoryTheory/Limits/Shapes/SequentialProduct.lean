@@ -63,7 +63,7 @@ noncomputable def functorMap : ∀ n,
   intro n
   refine Limits.Pi.map fun m ↦ if h : m < n then eqToHom ?_ else
     if h' : m < n + 1 then eqToHom ?_ ≫ f m ≫ eqToHom ?_ else eqToHom ?_
-  all_goals lia
+  all_goals lia -filterFacts
 
 lemma functorMap_commSq_succ (n : ℕ) :
     (Functor.ofOpSequence (functorMap f)).map (homOfLE (by lia : n ≤ n + 1)).op ≫ Pi.π _ n ≫
@@ -113,9 +113,11 @@ lemma functorMap_commSq {n m : ℕ} (h : ¬(m < n)) :
 
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M`. This is a limit cone, see `CategoryTheory.Limits.SequentialProduct.isLimit`.
 -/
 @[implicit_reducible]
@@ -151,9 +153,11 @@ lemma cone_π_app_comp_Pi_π_neg (m n : ℕ) (h : ¬(n < m)) : (cone f).π.app �
 
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M` is indeed a limit cone.
 -/
 noncomputable def isLimit : IsLimit (cone f) where

@@ -11,6 +11,7 @@ public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.NumberTheory.Padics.PadicNorm
 
+import Mathlib.Analysis.Normed.Field.Ultra
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
@@ -21,7 +22,7 @@ Ostrowski's Theorem for the field `ℚ`: every absolute value on `ℚ` is equiva
 
 ## Main results
 
-- `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
+* `Rat.AbsoluteValue.equiv_real_or_padic`: given an absolute value on `ℚ`, it is equivalent
   to the standard Archimedean (Euclidean) absolute value `Rat.AbsoluteValue.real` or to a `p`-adic
   absolute value `Rat.AbsoluteValue.padic p` for a unique prime number `p`.
 
@@ -31,9 +32,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, *Ostrowski's Theorem for Q*][conradQ]
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
-* [J. W. S. Cassels, *Local fields*][cassels1986local]
+* {cite "conradQ"}[K. Conrad, _Ostrowski's Theorem for Q_]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
+* {cite "cassels1986local"}[J. W. S. Cassels, _Local fields_]
 
 ## Tags
 
@@ -284,7 +285,7 @@ lemma apply_le_sum_digits (n : ℕ) {m : ℕ} (hm : 1 < m) :
   replace hia := List.mem_zipIdx hia
   simp only [Function.comp_apply, Nat.cast_mul, Nat.cast_pow, AbsoluteValue.map_mul,
     AbsoluteValue.map_pow]
-  refine mul_le_mul_of_nonneg_right ?_ <| pow_nonneg (f.nonneg _) i
+  gcongr
   simp only [zero_le, zero_add, true_and] at hia
   exact (hcoef (List.mem_iff_get.mpr ⟨⟨i, hia.1⟩, hia.2.symm⟩)).le
 
@@ -425,6 +426,13 @@ theorem equiv_real_of_unbounded : f.IsEquiv real := by
       rw [rpow_logb (by positivity) (by norm_cast; omega)
         (map_pos_of_ne_zero f (mod_cast ne_zero_of_lt h))]
     rw [hfn, ← eq_of_eq_pow oneltm h notbdd hfm hfn]
+
+/-- The restriction to `ℚ` of an archimedean absolute value on a field of characteristic zero is
+equivalent to the standard absolute value. -/
+theorem under_isEquiv_real_of_not_isNonarchimedean {K : Type*} [Field K] [CharZero K]
+    {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) : (v.under ℚ).IsEquiv real :=
+  equiv_real_of_unbounded fun h ↦ hv <|
+    AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one.mpr fun n ↦ by simpa using h n
 
 end Archimedean
 

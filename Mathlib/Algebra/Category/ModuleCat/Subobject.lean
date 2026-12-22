@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -76,7 +76,8 @@ theorem toKernelSubobject_arrow {M N : ModuleCat R} {f : M ⟶ N} (x : LinearMap
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/10959): the whole proof was just `simp [toKernelSubobject]`.
   simp [toKernelSubobject, -hom_comp, ← CategoryTheory.comp_apply]
 
-/-- An extensionality lemma showing that two elements of a cokernel by an image
+/--
+An extensionality lemma showing that two elements of a cokernel by an image
 are equal if they differ by an element of the image.
 
 The application is for homology:
