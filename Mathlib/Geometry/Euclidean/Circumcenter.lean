@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
-import Mathlib.Tactic.DeriveFintype
-
 /-!
 # Circumcenter and circumradius
 
@@ -25,8 +23,7 @@ the circumcenter.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Circumscribed_circle
-
+* {url}`https://en.wikipedia.org/wiki/Circumscribed_circle`
 -/
 
 @[expose] public section

@@ -5,11 +5,10 @@ Authors: Kim Morrison, Alex J. Best, Yaël Dillies
 -/
 module
 
-public import Qq
 public import Lean.Meta.Tactic.Assumption
+public import Qq
 
 import Mathlib.Init
-import Qq.Typ
 
 /-!
 # Extra `Qq` helpers
@@ -61,7 +60,7 @@ def mkDecideProofQ (p : Q(Prop)) : MetaM Q($p) := mkDecideProof p
 Usually `β` is `q(Multiset α)` or `q(Finset α)` or `q(Set α)`.
 
 As an example
-```lean
+```code lean
 mkSetLiteralQ q(Finset ℝ) (List.range 4 |>.map fun n : ℕ ↦ q($n•π))
 ```
 produces the expression `{0 • π, 1 • π, 2 • π, 3 • π} : Finset ℝ`.
@@ -88,6 +87,32 @@ def mkNatLitQ (n : Nat) : Q(Nat) := mkNatLit n
 
 This is a Qq version of `Lean.mkIntLit`. -/
 def mkIntLitQ (n : Int) : Q(Int) := mkIntLit n
+
+/-- Build the numeral of the integer `i` in `α`: `mkNumeral` on the absolute value, negated if
+`i` is negative. -/
+def mkIntNumeralQ {u : Level} (α : Q(Type u)) (i : Int) : MetaM Q($α) := do
+  let n ← mkNumeral α i.natAbs
+  have n : Q($α) := n
+  if i < 0 then
+    let _ ← synthInstanceQ q(Neg $α)
+    return q(-$n)
+  else
+    return n
+
+/-- Build the numeral of the rational `r` in `α`: the integer numeral of `r.num` if `r` is an
+integer, and otherwise `p / q` on the numerals of `|r.num|` and `r.den`, negated if `r` is
+negative, which is the form in which `norm_num` displays rationals. -/
+def mkRatNumeralQ {u : Level} (α : Q(Type u)) (r : Rat) : MetaM Q($α) := do
+  if r.den == 1 then mkIntNumeralQ α r.num
+  else
+    have p : Q($α) := ← mkNumeral α r.num.natAbs
+    have q : Q($α) := ← mkNumeral α r.den
+    let _ ← synthInstanceQ q(Div $α)
+    if r.num < 0 then
+      let _ ← synthInstanceQ q(Neg $α)
+      return q(-($p / $q))
+    else
+      return q($p / $q)
 
 /-- Build the numeral `i : Fin n`. -/
 def mkFinLitQ (n : Nat) (i : Nat) : MetaM Q(Fin $n) := do
@@ -116,11 +141,23 @@ def unconsListLitQ {u : Level} {α : Q(Type u)} (l : Q(List $α)) :
   have : $l =Q $hd :: $tl := ⟨⟩
   return ⟨hd, tl, ⟨⟩⟩
 
-/-- Version of `instantiateMVarsQ` that returns the Qq-fact that the new expression is equal to the
-previous one. -/
+/--
+Instantiate the level metavariables in `u`, remembering that the result is defeq to `u`.
+
+This is a `Qq` version of `Lean.instantiateLevelMVars`.
+-/
+-- The `u'` binder is used in the return type, but the linter cannot see through `=QL`
+def instantiateLevelMVarsQ (u : Level) : MetaM ((_u' : Level) ×' (_u' =QL u)) :=
+  return ⟨← instantiateLevelMVars u, ⟨⟩⟩
+
+/--
+Instantiate the metavariables in `e`, remembering that the result is defeq to `e`.
+
+This is a variant of `Qq.instantiateMVarsQ` which returns the Qq-fact that the new expression is
+equal to the previous one.
+-/
 def instantiateMVarsQ' {u : Level} {α : Q(Sort u)} (e : Q($α)) :
-    MetaM <| (e' : Q($α)) ×' ($e' =Q $e) := do
-  let e' ← instantiateMVars e
-  return ⟨e', ⟨⟩⟩
+    MetaM ((e' : Q($α)) ×' $e' =Q $e) :=
+  return ⟨← instantiateMVarsQ e, ⟨⟩⟩
 
 end Qq

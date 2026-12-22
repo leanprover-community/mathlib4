@@ -1,5 +1,7 @@
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 set_option pp.unicode.fun true
 
@@ -66,7 +68,6 @@ Hint: failures to find a model with corners can be debugged with the command `se
 variable {V' : (E × E')→ Type*} [TopologicalSpace (TotalSpace F V')] [∀ x, TopologicalSpace (V' x)]
   [FiberBundle F V'] {f : N → TotalSpace F V'} {x : N} in
 #check mfderiv% f x
-
 
 -- Fiber bundles with more complicated fibers, e.g. products of normed spaces.
 
