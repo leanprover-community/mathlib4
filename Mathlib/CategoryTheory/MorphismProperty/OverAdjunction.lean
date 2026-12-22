@@ -70,14 +70,6 @@ def Over.mapComp {f : X ⟶ Y} (hf : P f) {g : Y ⟶ Z} (hg : P g) [Q.RespectsIs
     map (f := fg) Q (by subst hfg; exact P.comp_mem f g hf hg) ≅ map Q hf ⋙ map Q hg :=
   NatIso.ofComponents (fun X ↦ Over.isoMk (Iso.refl _))
 
-variable {Q} in
-/-- An isomorphism `X ≅ Y` induces an equivalence between `P.Over Q X` and `P.Over Q Y`. -/
-@[simps! functor_obj_left functor_obj_hom functor_map_left inverse_obj_left inverse_obj_hom
-  inverse_map_left unitIso_hom_app_left unitIso_inv_app_left counitIso_hom_app_left
-  counitIso_inv_app_left]
-def Over.mapIso [P.RespectsIso] [Q.RespectsIso] (e : X ≅ Y) : P.Over Q X ≌ P.Over Q Y :=
-  Comma.mapRightIso _ (Discrete.natIso fun _ ↦ e)
-
 end Map
 
 section Pullback
@@ -158,26 +150,6 @@ noncomputable def Over.pullbackMapHomPullback [P.IsStableUnderComposition]
   app A :=
     Over.homMk (pullback.map _ _ _ _ (𝟙 A.left) f (𝟙 Z) (by simp) (by cat_disch))
     (by simp) (Q.pullbackMap (Q.id_mem _) hQf (by simp) (by cat_disch))
-
-/-- Base change along the identity is naturally isomorphic to the identity functor. -/
-@[simps! hom_app_left inv_app_left]
-noncomputable def Over.pullbackId [P.HasPullbacksAlong (𝟙 X)]
-    [P.IsStableUnderBaseChangeAlong (𝟙 X)] [Q.IsStableUnderBaseChange] :
-    Over.pullback P Q (𝟙 X) ≅ 𝟭 (P.Over Q X) :=
-  NatIso.ofComponents
-    fun A ↦ Over.isoMk (asIso (pullback.fst A.hom (𝟙 X))) (by simp [pullback.condition])
-
-/-- Base change along an isomorphism is an equivalence of categories. -/
-@[simps! functor inverse]
-noncomputable def Over.pullbackEquivalence [P.IsStableUnderBaseChange] [P.HasPullbacks]
-    [Q.IsStableUnderBaseChange] (e : X ≅ Y) : P.Over Q Y ≌ P.Over Q X :=
-  .mk (Over.pullback P Q e.hom) (Over.pullback P Q e.inv)
-    (Over.pullbackId.symm ≪≫ Over.pullbackComp e.inv e.hom (𝟙 Y) (by simp))
-    ((Over.pullbackComp e.hom e.inv (𝟙 X) (by simp)).symm ≪≫ Over.pullbackId)
-
-instance [P.IsStableUnderBaseChange] [P.HasPullbacks] [Q.IsStableUnderBaseChange] (f : X ⟶ Y)
-    [IsIso f] : (Over.pullback P Q f).IsEquivalence :=
-  (Over.pullbackEquivalence (asIso f)).isEquivalence_functor
 
 /-- `MorphismProperty.Over.pullback` commutes with `MorphismProperty.Over.forget`. -/
 @[simps!]
@@ -260,14 +232,6 @@ def Under.mapComp {f : X ⟶ Y} (hf : P f) {g : Y ⟶ Z} (hg : P g) [Q.RespectsI
     map (f := fg) Q (by subst hfg; exact P.comp_mem f g hf hg) ≅ map Q hg ⋙ map Q hf :=
   NatIso.ofComponents (fun X ↦ Under.isoMk (Iso.refl _))
 
-variable {Q} in
-/-- An isomorphism `X ≅ Y` induces an equivalence between `P.Under Q Y` and `P.Under Q X`. -/
-@[simps! functor_obj_right functor_obj_hom functor_map_right inverse_obj_right inverse_obj_hom
-  inverse_map_right unitIso_hom_app_right unitIso_inv_app_right counitIso_hom_app_right
-  counitIso_inv_app_right]
-def Under.mapIso [P.RespectsIso] [Q.RespectsIso] (e : X ≅ Y) : P.Under Q Y ≌ P.Under Q X :=
-  Comma.mapLeftIso _ (Discrete.natIso fun _ ↦ e.symm)
-
 end Map
 
 section Pushout
@@ -329,28 +293,6 @@ lemma Under.pushoutCongr_hom_app_left_fst {f : X ⟶ Y} [P.HasPushoutsAlong f] {
     pushout.inl _ _ ≫ ((Under.pushoutCongr h).hom.app A).right = pushout.inl _ _ := by
   subst h
   simp [pushoutCongr]
-
-/-- Cobase change along the identity is naturally isomorphic to the identity functor. -/
-@[simps! hom_app_right inv_app_right]
-noncomputable def Under.pushoutId [P.HasPushoutsAlong (𝟙 X)]
-    [P.IsStableUnderCobaseChangeAlong (𝟙 X)] [Q.IsStableUnderCobaseChange] :
-    Under.pushout P Q (𝟙 X) ≅ 𝟭 (P.Under Q X) :=
-  NatIso.ofComponents
-    fun A ↦
-      have : IsIso (𝟙 X : (Functor.fromPUnit X).obj A.left ⟶ X) := inferInstanceAs (IsIso (𝟙 X))
-      Under.isoMk (asIso (pushout.inl A.hom (𝟙 X))).symm (by simp)
-
-/-- Cobase change along an isomorphism is an equivalence of categories. -/
-@[simps! functor inverse]
-noncomputable def Under.pushoutEquivalence [P.IsStableUnderCobaseChange] [P.HasPushouts]
-    [Q.IsStableUnderCobaseChange] (e : X ≅ Y) : P.Under Q X ≌ P.Under Q Y :=
-  .mk (Under.pushout P Q e.hom) (Under.pushout P Q e.inv)
-    (Under.pushoutId.symm ≪≫ Under.pushoutComp e.hom e.inv (𝟙 X) (by simp))
-    ((Under.pushoutComp e.inv e.hom (𝟙 Y) (by simp)).symm ≪≫ Under.pushoutId)
-
-instance [P.IsStableUnderCobaseChange] [P.HasPushouts] [Q.IsStableUnderCobaseChange] (f : X ⟶ Y)
-    [IsIso f] : (Under.pushout P Q f).IsEquivalence :=
-  (Under.pushoutEquivalence (asIso f)).isEquivalence_functor
 
 /-- `MorphismProperty.Under.pushout` commutes with `MorphismProperty.Under.forget`. -/
 @[simps!]

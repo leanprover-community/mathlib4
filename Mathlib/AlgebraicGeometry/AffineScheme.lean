@@ -152,6 +152,24 @@ lemma ext_of_isAffine {X Y : Scheme} [IsAffine Y] {f g : X ⟶ Y} (e : f.appTop 
     f = g := by
   rw [← cancel_mono Y.toSpecΓ, Scheme.toSpecΓ_naturality, Scheme.toSpecΓ_naturality, e]
 
+/-- Morphisms into an affine scheme correspond to ring homomorphisms on global sections. -/
+@[simps]
+def Scheme.homEquivOfIsAffine {X Y : Scheme.{u}} [IsAffine Y] :
+    (X ⟶ Y) ≃ (Γ(Y, ⊤) ⟶ Γ(X, ⊤)) where
+  toFun f := f.appTop
+  invFun φ := X.toSpecΓ ≫ Spec.map φ ≫ Y.isoSpec.inv
+  left_inv f := by simp [← Scheme.toSpecΓ_naturality_assoc]
+  right_inv φ := by
+    have h : Y.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(Y, ⊤)).hom = 𝟙 _ := by
+      rw [← Scheme.toSpecΓ_appTop, ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id,
+        Scheme.Hom.id_appTop]
+    simp only [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, Category.assoc,
+      Scheme.ΓSpecIso_naturality, reassoc_of% h]
+
+lemma Scheme.Hom.appTop_bijective_of_isAffine {X Y : Scheme.{u}} [IsAffine Y] :
+    Function.Bijective (fun f : X ⟶ Y ↦ f.appTop) :=
+  Scheme.homEquivOfIsAffine.bijective
+
 instance (P : MorphismProperty Scheme.{u}) {S : Scheme.{u}} (𝒰 : S.AffineCover P) (i : 𝒰.I₀) :
     IsAffine (𝒰.cover.X i) :=
   inferInstanceAs <| IsAffine (Spec _)

@@ -46,9 +46,6 @@ the preimage of any affine open subset of `Y` is affine. -/
 class IsAffineHom {X Y : Scheme} (f : X ⟶ Y) : Prop where
   isAffine_preimage : ∀ U : Y.Opens, IsAffineOpen U → IsAffineOpen (f ⁻¹ᵁ U)
 
-/-- The morphism property of affine morphisms. -/
-abbrev affineHom : MorphismProperty Scheme.{u} := @IsAffineHom
-
 lemma IsAffineOpen.preimage {X Y : Scheme} {U : Y.Opens} (hU : IsAffineOpen U)
     (f : X ⟶ Y) [IsAffineHom f] :
     IsAffineOpen (f ⁻¹ᵁ U) :=
@@ -170,9 +167,6 @@ instance : HasAffineProperty @IsAffineHom fun X _ _ _ ↦ IsAffine X where
     simp only [targetAffineLocally, Scheme.affineOpens, Set.coe_ofPred, Set.mem_ofPred_eq,
       Subtype.forall, isAffineHom_iff]
     rfl
-
-set_option backward.isDefEq.respectTransparency.types false in
-instance : IsZariskiLocalAtTarget affineHom.{u} := inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance isAffineHom_isStableUnderBaseChange :
