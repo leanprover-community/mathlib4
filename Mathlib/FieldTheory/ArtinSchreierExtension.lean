@@ -6,13 +6,11 @@ Authors: Kiran S. Kedlaya
 module
 
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.IsAdjoinRoot
-public import Mathlib.RingTheory.Trace.Basic
 
 import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.RingTheory.Trace.Basic
 
 /-!
 # Artin-Schreier Extensions
