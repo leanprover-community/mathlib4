@@ -50,8 +50,7 @@ public lemma sum_le_apply_of_mem {s : Finset ι} {k l : ι} (hk : k ∉ s) (hl :
 
 open Finset in
 public lemma posDef_diagonal_mul_of_mulVec_pos [DecidableEq ι] [StarRing R] [TrivialStar R]
-    {d u : ι → R} (hd : ∀ i, 0 < d i)
-    (hsymm : (diagonal d * A).IsSymm) (hu : ∀ i, 0 < u i)
+    {d u : ι → R} (hd : ∀ i, 0 < d i) (hsymm : (diagonal d * A).IsSymm) (hu : ∀ i, 0 < u i)
     (hAu : ∀ i, 0 < (A *ᵥ u) i) :
     (diagonal d * A).PosDef := by
   refine posDef_iff_dotProduct_mulVec.mpr ⟨isHermitian_iff_isSymm.mpr hsymm, fun x hx ↦ ?_⟩
