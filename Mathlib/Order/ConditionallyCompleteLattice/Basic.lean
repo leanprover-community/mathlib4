@@ -67,8 +67,8 @@ instance (priority := 100) CompleteLattice.toConditionallyCompleteLattice [Compl
 -- see Note [lower instance priority]
 instance (priority := 100) CompleteLinearOrder.toConditionallyCompleteLinearOrderBot {α : Type*}
     [h : CompleteLinearOrder α] : ConditionallyCompleteLinearOrderBot α where
-  csSup_of_not_bddAbove := fun _ H ↦ (H OrderTop.bddAbove).elim
-  csInf_of_not_bddBelow := fun _ H ↦ (H OrderBot.bddBelow).elim
+  csSup_of_not_bddAbove := fun _ H ↦ (H .of_orderTop).elim
+  csInf_of_not_bddBelow := fun _ H ↦ (H .of_orderBot).elim
   __ := CompleteLattice.toConditionallyCompleteLattice
   __ := h
 
@@ -364,7 +364,7 @@ lemma sSup_iUnion_Iic (f : ι → α) : sSup (⋃ (i : ι), Iic (f i)) = ⨆ i, 
 
 @[to_dual]
 theorem csSup_eq_top_of_top_mem [OrderTop α] {s : Set α} (hs : ⊤ ∈ s) : sSup s = ⊤ :=
-  eq_top_iff.2 <| le_csSup OrderTop.bddAbove hs
+  eq_top_iff.2 <| le_csSup .of_orderTop hs
 
 open Function
 
@@ -393,9 +393,9 @@ lemma csInf_eq_iff (hs : s.Nonempty) (n : α) :
   have : OrderBot α := WellFoundedLT.toOrderBot α
   constructor
   · intro rfl
-    exact ⟨csInf_mem hs, fun _ ↦ csInf_le OrderBot.bddBelow⟩
+    exact ⟨csInf_mem hs, fun _ ↦ csInf_le .of_orderBot⟩
   · intro ⟨hn, hle⟩
-    exact le_antisymm (csInf_le OrderBot.bddBelow hn) (le_csInf hs hle)
+    exact le_antisymm (csInf_le .of_orderBot hn) (le_csInf hs hle)
 
 @[to_dual]
 theorem MonotoneOn.map_csInf {β : Type*} [ConditionallyCompleteLattice β] {f : α → β}
@@ -447,22 +447,22 @@ theorem le_csSup_iff' {s : Set α} {a : α} (h : BddAbove s) :
 
 theorem le_csInf_iff' {s : Set α} {a : α} (ne : s.Nonempty) :
     a ≤ sInf s ↔ ∀ b : α, b ∈ s → a ≤ b :=
-  le_csInf_iff OrderBot.bddBelow ne
+  le_csInf_iff .of_orderBot ne
 
 @[deprecated (since := "2026-08-25")] alias le_csInf_iff'' := le_csInf_iff'
 
-theorem csInf_le' (h : a ∈ s) : sInf s ≤ a := csInf_le OrderBot.bddBelow h
+theorem csInf_le' (h : a ∈ s) : sInf s ≤ a := csInf_le .of_orderBot h
 
 theorem exists_lt_of_lt_csSup' {s : Set α} {a : α} (h : a < sSup s) : ∃ b ∈ s, a < b := by
   contrapose! h
   exact csSup_le' h
 
 theorem notMem_of_lt_csInf' {x : α} {s : Set α} (h : x < sInf s) : x ∉ s :=
-  notMem_of_lt_csInf h OrderBot.bddBelow
+  notMem_of_lt_csInf h .of_orderBot
 
 @[gcongr mid]
 theorem csInf_le_csInf' {s t : Set α} (h₁ : t.Nonempty) (h₂ : t ⊆ s) : sInf s ≤ sInf t :=
-  csInf_le_csInf OrderBot.bddBelow h₁ h₂
+  csInf_le_csInf .of_orderBot h₁ h₂
 
 @[gcongr mid]
 theorem csSup_le_csSup' {s t : Set α} (h₁ : BddAbove t) (h₂ : s ⊆ t) : sSup s ≤ sSup t := by

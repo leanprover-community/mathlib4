@@ -113,7 +113,7 @@ theorem _root_.Monotone.iSup_comp_tendsto_atTop
     [Preorder β] [ConditionallyCompleteLattice γ] [OrderTop γ]
     {l : Filter α} [l.NeBot] {f : β → γ} (hf : Monotone f) {g : α → β} (hg : Tendsto g l atTop) :
     ⨆ a, f (g a) = ⨆ b, f b :=
-  hf.ciSup_comp_tendsto_atTop OrderTop.bddAbove hg
+  hf.ciSup_comp_tendsto_atTop .of_orderTop hg
 
 /-- If `f` is an antitone function taking values in a complete lattice
 and `g` tends to `atBot` along a nontrivial filter,
@@ -126,7 +126,7 @@ theorem _root_.Antitone.iSup_comp_tendsto_atBot
     [Preorder β] [ConditionallyCompleteLattice γ] [OrderTop γ]
     {l : Filter α} [l.NeBot] {f : β → γ} (hf : Antitone f) {g : α → β} (hg : Tendsto g l atBot) :
     ⨆ a, f (g a) = ⨆ b, f b :=
-  hf.ciSup_comp_tendsto_atBot OrderTop.bddAbove hg
+  hf.ciSup_comp_tendsto_atBot .of_orderTop hg
 
 /-- If `s` is a monotone family of sets and `f` tends to `atTop` along a nontrivial filter,
 then the indexed union of `s ∘ f` is equal to the indexed union of `s`. -/

@@ -839,8 +839,11 @@ theorem upperBounds_insert (a : α) (s : Set α) :
 
 /-- When there is a global maximum, every set is bounded above. -/
 @[to_dual (attr := simp) /-- When there is a global minimum, every set is bounded below. -/]
-protected theorem OrderTop.bddAbove [OrderTop α] {s : Set α} : BddAbove s :=
+protected theorem BddAbove.of_orderTop [OrderTop α] {s : Set α} : BddAbove s :=
   ⟨⊤, fun a _ => OrderTop.le_top a⟩
+
+@[to_dual (attr := deprecated (since := "2026-12-22"))]
+alias OrderTop.bddAbove := BddAbove.of_orderTop
 
 /-- Sets are automatically bounded or cobounded in complete lattices. To use the same statements
 in complete and conditionally complete lattices but let automation fill automatically the
@@ -848,8 +851,8 @@ boundedness proofs in complete lattices, we use the tactic `bddDefault` in the s
 in the form `(hA : BddAbove A := by bddDefault)`. -/
 macro "bddDefault" : tactic =>
   `(tactic| first
-    | exact OrderTop.bddAbove
-    | exact OrderBot.bddBelow)
+    | exact BddAbove.of_orderTop
+    | exact BddBelow.of_orderBot)
 
 /-!
 ### Pair

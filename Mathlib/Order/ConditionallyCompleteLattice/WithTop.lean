@@ -266,7 +266,7 @@ theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
   rwa [nonempty_preimage_some_iff]
 
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
-  isGLB_sInf' OrderBot.bddBelow
+  isGLB_sInf' .of_orderBot
 
 instance : CompleteLinearOrder (WithTop α) where
   __ := linearOrder
@@ -283,7 +283,7 @@ theorem coe_sSup {s : Set α} (hb : BddAbove s) : ↑(sSup s) = (⨆ a ∈ s, �
 @[norm_cast]
 theorem coe_sInf {s : Set α} (hs : s.Nonempty) :
     ↑(sInf s) = (⨅ a ∈ s, ↑a : WithTop α) := by
-  rw [coe_sInf' hs OrderBot.bddBelow, sInf_image]
+  rw [coe_sInf' hs .of_orderBot, sInf_image]
 
 end WithTop
 
@@ -315,9 +315,9 @@ instance WithTop.conditionallyCompleteLattice {α : Type*}
 
 @[to_dual]
 instance [CompleteLattice α] : CompleteLattice (WithTop α) where
-  isLUB_sSup s := ⟨fun _ ↦ le_csSup OrderTop.bddAbove, fun _ has ↦
+  isLUB_sSup s := ⟨fun _ ↦ le_csSup .of_orderTop, fun _ has ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (csSup_le · has)⟩
-  isGLB_sInf s := ⟨fun _ ↦ csInf_le OrderBot.bddBelow, fun _ hsa ↦
+  isGLB_sInf s := ⟨fun _ ↦ csInf_le .of_orderBot, fun _ hsa ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (le_csInf · hsa)⟩
 
 instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
@@ -331,7 +331,7 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableLE := inferInstance
   toDecidableEq := inferInstance
   toDecidableLT := inferInstance
-  csSup_of_not_bddAbove s := absurd OrderTop.bddAbove
+  csSup_of_not_bddAbove s := absurd .of_orderTop
   csInf_of_not_bddBelow s h := by simp [h]
 
 instance [ConditionallyCompleteLinearOrder α] :
@@ -341,7 +341,7 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableEq := inferInstance
   toDecidableLT := inferInstance
   csSup_of_not_bddAbove s h := by simp [h]
-  csInf_of_not_bddBelow s := absurd OrderBot.bddBelow
+  csInf_of_not_bddBelow s := absurd .of_orderBot
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]
@@ -354,7 +354,7 @@ instance WithTop.WithBot.completeLattice {α : Type*}
     · exact (WithTop.isLUB_sSup' h).2 ha⟩
   isGLB_sInf S := private ⟨fun a haS ↦
     show ite _ _ _ ≤ a by
-      simp only [OrderBot.bddBelow, not_true_eq_false, or_false]
+      simp only [.of_orderBot, not_true_eq_false, or_false]
       split_ifs with h₁
       · cases a
         · exact le_rfl
@@ -382,7 +382,7 @@ theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)
     ⨆ i ∈ s, f i = ⨆ i ∈ s, (f i : WithBot α) := by
   rcases hs with ⟨j, hj⟩
   have : Nonempty ι := Nonempty.intro j
-  refine le_antisymm ((WithBot.coe_iSup OrderTop.bddAbove).trans_le <|
+  refine le_antisymm ((WithBot.coe_iSup .of_orderTop).trans_le <|
     iSup_le_iff.mpr fun i ↦ ?_) <| iSup_le_iff.mpr <| fun _ ↦ iSup_le_iff.mpr <|
       fun hi ↦ WithBot.coe_le_coe.mpr (le_biSup _ hi)
   by_cases h : i ∈ s
