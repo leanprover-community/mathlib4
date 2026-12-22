@@ -446,7 +446,7 @@ instance instCompleteSpace [CompleteSpace β] : CompleteSpace C₀(α, β) :=
   (completeSpace_iff_isComplete_range isometry_toBCF.isUniformInducing).mpr
     isClosed_range_toBCF.isComplete
 
-theorem lipschitz_eval_const (x : α) : LipschitzWith 1 fun f : C₀(α, β) ↦ f x :=
+theorem lipschitzWith_one_eval (x : α) : LipschitzWith 1 fun f : C₀(α, β) ↦ f x :=df
   LipschitzWith.mk_one fun _ _ => by
     simp_rw [← dist_toBCF_eq_dist, ← toBCF_apply]
     apply dist_coe_le_dist x
