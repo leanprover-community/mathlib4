@@ -92,10 +92,7 @@ private lemma motzkin_ne_sos_aux₁ {ι : Type*} {s : Finset ι}
     rw [eq_comm, Finset.sum_eq_zero_iff_of_nonneg fun _ _ ↦ sq_nonneg _] at h1
     exact sq_eq_zero_iff.mp (h1 i hi)
   -- This contradicts the choice of d.
-  have : s.Nonempty := by
-    by_contra! rfl
-    simpa [motzkin] using congr($h |>.coeff 0)
-  obtain ⟨i, hi1, hi2⟩ := s.exists_mem_eq_sup this (fun i ↦ (g i).totalDegree)
+  obtain ⟨i, hi1, hi2⟩ := s.exists_mem_eq_sup (Set.nonempty_of_mem hi) (fun i ↦ (g i).totalDegree)
   specialize h2 i hi1
   rw [hd, hi2] at h2
   replace h2 := congr($h2 |>.totalDegree)
@@ -137,18 +134,18 @@ private lemma mem_support_xZero {R : Type*} [CommSemiring R] {f : MvPolynomial (
   rw [Finsupp.mem_support_iff, not_not] at hm2
   rw [Polynomial.mem_support_iff, f.as_sum, xZero_sum, Polynomial.finsetSum_coeff]
   simp only [xZero_monomial, apply_ite (AddMonoidAlgebra.coeff · (m 1)),
-    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Polynomial.coeff_monomial,
-    Finsupp.single_apply, ← ite_and, ← hm2]
+    AddMonoidAlgebra.coeff_zero, zero_apply, Polynomial.coeff_monomial,
+    Finsupp.single_apply, ← ite_and, eq_comm (a := m 1), ← hm2]
   have : ∀ d, d = m ↔ d 0 = m 0 ∧ d 1 = m 1 := by simp [Finsupp.ext_iff]
-  simp only [← this, Finset.sum_ite_eq', hm1, ite_true, ← mem_support_iff]
+  simp [← this, Finset.sum_ite_eq', hm1, ← mem_support_iff]
 
 private lemma mem_support_yZero {R : Type*} [CommSemiring R] {f : MvPolynomial (Fin 2) R}
     {m : Fin 2 →₀ ℕ} (hm1 : m ∈ f.support) (hm2 : 1 ∉ m.support) : m 0 ∈ (yZero f).support := by
   rw [Finsupp.mem_support_iff, not_not] at hm2
   rw [Polynomial.mem_support_iff, f.as_sum, yZero_sum, Polynomial.finsetSum_coeff]
   simp only [yZero_monomial, apply_ite (AddMonoidAlgebra.coeff · (m 0)),
-    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Polynomial.coeff_monomial,
-    Finsupp.single_apply, ← ite_and, ← hm2, and_comm]
+    AddMonoidAlgebra.coeff_zero, zero_apply, Polynomial.coeff_monomial,
+    Finsupp.single_apply, ← ite_and, ← hm2, eq_comm (a := m 0), and_comm]
   have : ∀ d, d = m ↔ d 0 = m 0 ∧ d 1 = m 1 := by simp [Finsupp.ext_iff]
   simp only [← this, Finset.sum_ite_eq', hm1, ite_true, ← mem_support_iff]
 
@@ -236,7 +233,7 @@ theorem motzkin_ne_sos {ι : Type*} (s : Finset ι) (g : ι → MvPolynomial (Fi
     conv =>
       left; left; right; right; intro m
       rw [Finset.sum_subset hit (fun _ _ hm ↦ by simp [notMem_support_iff.mp hm])]
-    simp [← Finset.sum_product', coeff_monomial, ← Finset.sum_filter, auxₜ, sq]
+    simp [← Finset.sum_product', coeff_monomial, ← Finset.sum_filter, eq_comm, auxₜ, sq]
   rw [coeff_sum, Finset.sum_congr rfl this] at h
   -- Hence, it is nonnegative. Contradiction.
   have : 0 ≤ ∑ i ∈ s, (g i).coeff ⟪1, 1⟫ ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
