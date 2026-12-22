@@ -94,6 +94,7 @@ attribute [local instance] Over.coeFromHom
 
 /-- This is just composition of morphisms in `C`. Another way to express this would be
 `(Over.map f).obj a`, but our definition has nicer definitional properties. -/
+@[implicit_reducible]
 def app {P Q : C} (f : P ⟶ Q) (a : Over P) : Over Q :=
   a.hom ≫ f
 
@@ -135,6 +136,7 @@ attribute [local instance] Pseudoelement.setoid
 
 /-- A `Pseudoelement` of `P` is just an equivalence class of arrows ending in `P` by being
 pseudo-equal. -/
+@[implicit_reducible]
 def Pseudoelement (P : C) : Type max u v :=
   Quotient (Pseudoelement.setoid P)
 
@@ -285,9 +287,6 @@ theorem mono_of_zero_of_map_zero {P Q : C} (f : P ⟶ Q) : (∀ a, f a = 0 → a
     (pseudoZero_iff (g : Over P)).1 <|
       h _ <| show f g = 0 from (pseudoZero_iff (g ≫ f : Over Q)).2 hg
 
-section
-
-set_option backward.isDefEq.respectTransparency false in
 /-- An epimorphism is surjective on pseudoelements. -/
 theorem pseudo_surjective_of_epi {P Q : C} (f : P ⟶ Q) [Epi f] : Function.Surjective f :=
   fun qbar =>
@@ -296,8 +295,6 @@ theorem pseudo_surjective_of_epi {P Q : C} (f : P ⟶ Q) [Epi f] : Function.Surj
       Quotient.sound
         ⟨pullback f q.hom, 𝟙 (pullback f q.hom), pullback.snd _ _, inferInstance, inferInstance, by
           rw [Category.id_comp, ← pullback.condition, app_hom, Over.coe_hom]⟩⟩
-
-end
 
 /-- A morphism that is surjective on pseudoelements is an epimorphism. -/
 theorem epi_of_pseudo_surjective {P Q : C} (f : P ⟶ Q) : Function.Surjective f → Epi f := by
@@ -313,9 +310,6 @@ theorem epi_of_pseudo_surjective {P Q : C} (f : P ⟶ Q) : Function.Surjective f
   rw [Category.assoc, comm]
   apply Category.comp_id
 
-section
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Two morphisms in an exact sequence are exact on pseudoelements. -/
 theorem pseudo_exact_of_exact {S : ShortComplex C} (hS : S.Exact) :
     ∀ b, S.g b = 0 → ∃ a, S.f a = b :=
@@ -344,14 +338,9 @@ theorem pseudo_exact_of_exact {S : ShortComplex C} (hS : S.Exact) :
           rw [Category.assoc]
           congr
 
-end
-
 theorem apply_eq_zero_of_comp_eq_zero {P Q R : C} (f : Q ⟶ R) (a : P ⟶ Q) : a ≫ f = 0 → f a = 0 :=
   fun h => by simp [over_coe_def, pseudoApply_mk', h]
 
-section
-
-set_option backward.isDefEq.respectTransparency false in
 /-- If two morphisms are exact on pseudoelements, they are exact. -/
 theorem exact_of_pseudo_exact (S : ShortComplex C)
     (hS : ∀ b, S.g b = 0 → ∃ a, S.f a = b) : S.Exact :=
@@ -383,9 +372,6 @@ theorem exact_of_pseudo_exact (S : ShortComplex C)
       rw [(Iso.eq_inv_comp (asIso j)).2 pullback.condition.symm]
       simp only [Category.assoc, kernel.condition, HasZeroMorphisms.comp_zero])
 
-end
-
-set_option backward.isDefEq.respectTransparency false in
 /-- If two pseudoelements `x` and `y` have the same image under some morphism `f`, then we can form
 their "difference" `z`. This pseudoelement has the properties that `f z = 0` and for all
 morphisms `g`, if `g y = 0` then `g z = g x`. -/
@@ -409,7 +395,6 @@ theorem sub_of_eq_image {P Q : C} (f : P ⟶ Q) (x y : P) :
           change app g (a'' : Over P) ≈ app g a
           exact ⟨R, 𝟙 R, p, inferInstance, ep, by simp [a'', sub_eq_add_neg, this]⟩⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 If `f : P ⟶ R` and `g : Q ⟶ R` are morphisms and `p : P` and `q : Q` are pseudoelements such
 that `f p = g q`, then there is some `s : pullback f g` such that `fst s = p` and `snd s = q`.

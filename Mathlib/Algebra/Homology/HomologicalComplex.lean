@@ -622,7 +622,7 @@ def mkAux : ℕ → ShortComplex V
 variable (d₀ : X₀ ⟶ X₁) (d₁ : X₁ ⟶ X₂) (s : d₀ ≫ d₁ = 0)
   (succ : ∀ (S : ShortComplex V), Σ' (X₄ : V) (d₂ : S.X₃ ⟶ X₄), S.g ≫ d₂ = 0) in
 /-- Auxiliary definition for `mk`. -/
-@[to_dual existing]
+@[to_dual existing, implicit_reducible]
 def _root_.CochainComplex.mkAux : ℕ → ShortComplex V
   | 0 => ShortComplex.mk _ _ s
   | n + 1 => ShortComplex.mk _ _ (succ (CochainComplex.mkAux n)).2.2
@@ -720,7 +720,7 @@ You provide explicitly the first differential,
 then a function which takes a differential,
 and returns the next object, its differential, and the fact it composes appropriately to zero.
 -/
-@[to_dual
+@[to_dual (attr := implicit_reducible)
 /-- A simpler inductive constructor for `ℕ`-indexed cochain complexes.
 
 You provide explicitly the first differential,

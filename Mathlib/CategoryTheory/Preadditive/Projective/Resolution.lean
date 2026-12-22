@@ -124,7 +124,7 @@ instance (n : ℕ) : Epi (P.π.f n) := by
 variable (Z)
 
 /-- A projective object admits a trivial projective resolution: itself in degree 0. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def self [Projective Z] : ProjectiveResolution Z where
   complex := (ChainComplex.single₀ C).obj Z
   π := 𝟙 ((ChainComplex.single₀ C).obj Z)

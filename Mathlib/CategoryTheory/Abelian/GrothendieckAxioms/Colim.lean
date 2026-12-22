@@ -99,7 +99,7 @@ variable [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] [HasZeroMorphism
 /-- Given `S : ShortComplex (J ⥤ C)` and (colimit) cocones for `S.X₁`, `S.X₂`,
 `S.X₃` equipped with suitable data, this is the induced
 short complex `c₁.pt ⟶ c₂.pt ⟶ c₃.pt`. -/
-@[simps]
+@[simps, implicit_reducible]
 def colim.mapShortComplex : ShortComplex C :=
   ShortComplex.mk f g (hc₁.hom_ext (fun j ↦ by
     rw [reassoc_of% (hf j), hg j, comp_zero, ← NatTrans.comp_app_assoc, S.zero,
@@ -107,7 +107,6 @@ def colim.mapShortComplex : ShortComplex C :=
 
 variable {S c₂ c₃}
 
-set_option backward.defeqAttrib.useBackward true in
 include hc₂ hc₃ hS in
 /-- Assuming `HasExactColimitsOfShape J C`, this lemma rephrases the exactness
 of the functor `colim : (J ⥤ C) ⥤ C` by saying that if `S : ShortComplex (J ⥤ C)`

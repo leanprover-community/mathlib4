@@ -136,7 +136,7 @@ variable [Limits.HasKernels C] [Limits.HasCokernels C]
 namespace OfCoimageImageComparisonIsIso
 
 /-- The factorisation of a morphism through its abelian image. -/
-@[simps]
+@[simps, implicit_reducible]
 def imageMonoFactorisation {X Y : C} (f : X ⟶ Y) : MonoFactorisation f where
   I := Abelian.image f
   m := kernel.ι _
@@ -144,7 +144,6 @@ def imageMonoFactorisation {X Y : C} (f : X ⟶ Y) : MonoFactorisation f where
   e := kernel.lift _ f (cokernel.condition _)
   fac := kernel.lift_ι _ _ _
 
-set_option backward.defeqAttrib.useBackward true in
 theorem imageMonoFactorisation_e' {X Y : C} (f : X ⟶ Y) :
     (imageMonoFactorisation f).e = cokernel.π _ ≫ Abelian.coimageImageComparison f := by
   dsimp
@@ -152,9 +151,9 @@ theorem imageMonoFactorisation_e' {X Y : C} (f : X ⟶ Y) :
   simp only [Abelian.coimageImageComparison, Category.assoc,
     cokernel.π_desc_assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If the coimage-image comparison morphism for a morphism `f` is an isomorphism,
 we obtain an image factorisation of `f`. -/
+@[implicit_reducible]
 def imageFactorisation {X Y : C} (f : X ⟶ Y) [IsIso (Abelian.coimageImageComparison f)] :
     ImageFactorisation f where
   F := imageMonoFactorisation f
@@ -167,13 +166,11 @@ def imageFactorisation {X Y : C} (f : X ⟶ Y) [IsIso (Abelian.coimageImageCompa
         ext
         simp }
 
-set_option backward.isDefEq.respectTransparency false in
 instance [HasZeroObject C] {X Y : C} (f : X ⟶ Y) [Mono f]
     [IsIso (Abelian.coimageImageComparison f)] : IsIso (imageMonoFactorisation f).e := by
   rw [imageMonoFactorisation_e']
   exact IsIso.comp_isIso
 
-set_option backward.defeqAttrib.useBackward true in
 instance [HasZeroObject C] {X Y : C} (f : X ⟶ Y) [Epi f] : IsIso (imageMonoFactorisation f).m := by
   dsimp
   infer_instance
@@ -188,7 +185,6 @@ variable [Limits.HasFiniteProducts C]
 
 attribute [local instance] Limits.HasFiniteBiproducts.of_hasFiniteProducts
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A category with finite products in which coimage-image comparisons are all isomorphisms
 is a normal mono category.
 -/
@@ -213,7 +209,6 @@ lemma isNormalMonoCategory : IsNormalMonoCategory C where
           rw [IsIso.inv_comp_eq, eq_comm]
           exact (imageMonoFactorisation f).fac }⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A category with finite products in which coimage-image comparisons are all isomorphisms
 is a normal epi category.
 -/
@@ -339,7 +334,7 @@ theorem comp_coimage_π_eq_zero {R : C} {g : Q ⟶ R} (h : f ≫ g = 0) : f ≫ 
 end
 
 /-- Factoring through the image is a strong epi-mono factorisation. -/
-@[simps]
+@[simps, implicit_reducible]
 def imageStrongEpiMonoFactorisation : StrongEpiMonoFactorisation f where
   I := Abelian.image f
   m := image.ι f
@@ -348,7 +343,7 @@ def imageStrongEpiMonoFactorisation : StrongEpiMonoFactorisation f where
   e_strong_epi := strongEpi_of_epi _
 
 /-- Factoring through the coimage is a strong epi-mono factorisation. -/
-@[simps]
+@[simps, implicit_reducible]
 def coimageStrongEpiMonoFactorisation : StrongEpiMonoFactorisation f where
   I := Abelian.coimage f
   m := Abelian.factorThruCoimage f
@@ -375,7 +370,6 @@ section Images
 
 variable {X Y : C} (f : X ⟶ Y)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The coimage-image comparison morphism is always an isomorphism in an abelian category.
 See `CategoryTheory.Abelian.ofCoimageImageComparisonIsIso` for the converse.
 -/
@@ -398,7 +392,6 @@ abbrev coimageIsoImage : Abelian.coimage f ≅ Abelian.image f :=
 abbrev coimageIsoImage' : Abelian.coimage f ≅ image f :=
   IsImage.isoExt (coimageStrongEpiMonoFactorisation f).toMonoIsImage (Image.isImage f)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem coimageIsoImage'_hom :
     (coimageIsoImage' f).hom =
       cokernel.desc _ (factorThruImage f) (by simp [← cancel_mono (Limits.image.ι f)]) := by
@@ -407,11 +400,10 @@ theorem coimageIsoImage'_hom :
     Category.assoc, IsImage.lift_ι, coimageStrongEpiMonoFactorisation_m,
     Limits.image.fac]
 
-set_option backward.isDefEq.respectTransparency false in
+@[reassoc]
 theorem factorThruImage_comp_coimageIsoImage'_inv :
     factorThruImage f ≫ (coimageIsoImage' f).inv = cokernel.π _ := by
-  simp only [IsImage.isoExt_inv, image.isImage_lift, image.fac_lift,
-    coimageStrongEpiMonoFactorisation_e]
+  simp
 
 variable {Z : C} (g : Y ⟶ Z)
 
@@ -422,19 +414,18 @@ variable {Z : C} (g : Y ⟶ Z)
   simp [← cancel_mono (Abelian.factorThruCoimage _)]
 
 /-- `Abelian.image` as a functor from the arrow category. -/
-@[simps]
+@[simps, implicit_reducible]
 def im : Arrow C ⥤ C where
   obj f := Abelian.image f.hom
   map {f g} u := kernel.lift _ (Abelian.image.ι f.hom ≫ u.right) <| by simp [← Arrow.w_assoc u]
 
 /-- `Abelian.coimage` as a functor from the arrow category. -/
-@[simps]
+@[simps, implicit_reducible]
 def coim : Arrow C ⥤ C where
   obj f := Abelian.coimage f.hom
   map {f g} u := cokernel.desc _ (u.left ≫ Abelian.coimage.π g.hom) <| by
     simp [← Category.assoc, coimage.comp_π_eq_zero]; simp
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The image and coimage of an arrow are naturally isomorphic. -/
 @[simps!]
 def coimIsoIm : coim (C := C) ≅ im :=
@@ -445,18 +436,13 @@ def coimIsoIm : coim (C := C) ≅ im :=
 abbrev imageIsoImage : Abelian.image f ≅ image f :=
   IsImage.isoExt (imageStrongEpiMonoFactorisation f).toMonoIsImage (Image.isImage f)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_hom_comp_image_ι : (imageIsoImage f).hom ≫ Limits.image.ι _ = kernel.ι _ := by
   simp only [IsImage.isoExt_hom, IsImage.lift_ι, imageStrongEpiMonoFactorisation_m]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_inv :
     (imageIsoImage f).inv =
       kernel.lift _ (Limits.image.ι f) (by simp [← cancel_epi (factorThruImage f)]) := by
-  ext
-  rw [IsImage.isoExt_inv, image.isImage_lift, Limits.image.fac_lift,
-    imageStrongEpiMonoFactorisation_e, Category.assoc, kernel.lift_ι, equalizer_as_kernel,
-    kernel.lift_ι, Limits.image.fac]
+  cat_disch
 
 end Images
 

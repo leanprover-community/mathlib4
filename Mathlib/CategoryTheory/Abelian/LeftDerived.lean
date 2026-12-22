@@ -61,6 +61,7 @@ variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
 /-- When `F : C ⥤ D` is an additive functor, this is
 the functor `C ⥤ HomotopyCategory D (ComplexShape.down ℕ)` which
 sends `X : C` to `F` applied to a projective resolution of `X`. -/
+@[implicit_reducible]
 noncomputable def Functor.leftDerivedToHomotopyCategory (F : C ⥤ D) [F.Additive] :
     C ⥤ HomotopyCategory D (ComplexShape.down ℕ) :=
   projectiveResolutions C ⋙ F.mapHomotopyCategory _
@@ -102,6 +103,7 @@ lemma ProjectiveResolution.isoLeftDerivedToHomotopyCategoryObj_hom_naturality
       Iso.inv_hom_id, comp_id]
 
 /-- The left derived functors of an additive functor. -/
+@[implicit_reducible]
 noncomputable def Functor.leftDerived (F : C ⥤ D) [F.Additive] (n : ℕ) : C ⥤ D :=
   F.leftDerivedToHomotopyCategory ⋙ HomotopyCategory.homologyFunctor D _ n
 
@@ -174,7 +176,6 @@ noncomputable def NatTrans.leftDerivedToHomotopyCategory
     F.leftDerivedToHomotopyCategory ⟶ G.leftDerivedToHomotopyCategory :=
   Functor.whiskerLeft _ (NatTrans.mapHomotopyCategory α (ComplexShape.down ℕ))
 
-set_option backward.isDefEq.respectTransparency false in
 lemma ProjectiveResolution.leftDerivedToHomotopyCategory_app_eq
     {F G : C ⥤ D} [F.Additive] [G.Additive] (α : F ⟶ G) {X : C} (P : ProjectiveResolution X) :
     (NatTrans.leftDerivedToHomotopyCategory α).app X =
@@ -218,7 +219,6 @@ theorem NatTrans.leftDerived_id (F : C ⥤ D) [F.Additive] (n : ℕ) :
   simp only [leftDerivedToHomotopyCategory_id, Functor.whiskerRight_id']
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp, reassoc]
 theorem NatTrans.leftDerived_comp {F G H : C ⥤ D} [F.Additive] [G.Additive] [H.Additive]
     (α : F ⟶ G) (β : G ⟶ H) (n : ℕ) :
@@ -227,7 +227,6 @@ theorem NatTrans.leftDerived_comp {F G H : C ⥤ D} [F.Additive] [G.Additive] [H
 
 namespace ProjectiveResolution
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A component of the natural transformation between left-derived functors can be computed
 using a chosen projective resolution. -/
 lemma leftDerived_app_eq
@@ -271,13 +270,11 @@ lemma fromLeftDerivedZero'_naturality {C} [Category* C] [Abelian C] {X Y : C} (f
     HomologicalComplex.p_opcyclesMap_assoc, Functor.mapHomologicalComplex_map_f,
     pOpcycles_comp_fromLeftDerivedZero', pOpcycles_comp_fromLeftDerivedZero'_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance (F : C ⥤ D) [F.Additive] (X : C) [Projective X] :
     IsIso ((ProjectiveResolution.self X).fromLeftDerivedZero' F) := by
   dsimp [ProjectiveResolution.fromLeftDerivedZero']
-  rw [ChainComplex.isIso_descOpcycles_iff]
-  refine ⟨ShortComplex.Splitting.exact ?_, inferInstance⟩
+  simp only [Functor.map_id, ChainComplex.isIso_descOpcycles_iff]
+  refine ⟨ShortComplex.Splitting.exact ?_, by dsimp; infer_instance⟩
   exact
     { r := 0
       s := 𝟙 _
@@ -285,8 +282,6 @@ instance (F : C ⥤ D) [F.Additive] (X : C) [Projective X] :
 
 end ProjectiveResolution
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural transformation `F.leftDerived 0 ⟶ F`. -/
 noncomputable def Functor.fromLeftDerivedZero (F : C ⥤ D) [F.Additive] :
     F.leftDerived 0 ⟶ F where
@@ -294,15 +289,13 @@ noncomputable def Functor.fromLeftDerivedZero (F : C ⥤ D) [F.Additive] :
       (ChainComplex.isoHomologyι₀ _).hom ≫ (projectiveResolution X).fromLeftDerivedZero' F
   naturality {X Y} f := by
     dsimp [leftDerived]
-    rw [assoc, assoc, ← ProjectiveResolution.fromLeftDerivedZero'_naturality f
-      (projectiveResolution X) (projectiveResolution Y)
-      (ProjectiveResolution.lift f _ _) (by simp),
-      ← HomologicalComplex.homologyι_naturality_assoc]
-    erw [← NatTrans.naturality_assoc]
+    simp only [HomologicalComplex.isoHomologyι_hom, assoc,
+      ← ProjectiveResolution.fromLeftDerivedZero'_naturality f (projectiveResolution X)
+          (projectiveResolution Y) (ProjectiveResolution.lift f _ _) (by simp),
+      ← HomologicalComplex.homologyι_naturality_assoc,
+      ← dsimp% (HomotopyCategory.homologyFunctorFactors D (.down ℕ) 0).hom.naturality_assoc]
     rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma ProjectiveResolution.fromLeftDerivedZero_eq
     {X : C} (P : ProjectiveResolution X) (F : C ⥤ D) [F.Additive] :
     F.fromLeftDerivedZero.app X = (P.isoLeftDerivedObj F 0).hom ≫
@@ -318,8 +311,9 @@ lemma ProjectiveResolution.fromLeftDerivedZero_eq
   rw [assoc, ← cancel_epi ((HomotopyCategory.homologyFunctor _ _ 0).map
       (P.isoLeftDerivedToHomotopyCategoryObj F).inv), ← Functor.map_comp_assoc,
       Iso.inv_hom_id, Functor.map_id, id_comp, ← h₁, h₂,
-      ← HomologicalComplex.homologyι_naturality_assoc]
-  erw [← NatTrans.naturality_assoc]
+      HomologicalComplex.isoHomologyι_hom, HomologicalComplex.isoHomologyι_hom,
+      ← HomologicalComplex.homologyι_naturality_assoc,
+      ← dsimp% (HomotopyCategory.homologyFunctorFactors D (.down ℕ) 0).hom.naturality_assoc]
   rfl
 
 instance (F : C ⥤ D) [F.Additive] (X : C) [Projective X] :
@@ -337,7 +331,6 @@ instance {X : C} (P : ProjectiveResolution X) :
   rw [ChainComplex.isIso_descOpcycles_iff, ShortComplex.exact_and_epi_g_iff_g_is_cokernel]
   exact ⟨CokernelCofork.mapIsColimit _ (P.isColimitCokernelCofork) F⟩
 
-set_option backward.isDefEq.respectTransparency false in
 instance (X : C) : IsIso (F.fromLeftDerivedZero.app X) := by
   dsimp [Functor.fromLeftDerivedZero]
   infer_instance

@@ -61,6 +61,7 @@ variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
 /-- When `F : C ⥤ D` is an additive functor, this is
 the functor `C ⥤ HomotopyCategory D (ComplexShape.up ℕ)` which
 sends `X : C` to `F` applied to an injective resolution of `X`. -/
+@[implicit_reducible]
 noncomputable def Functor.rightDerivedToHomotopyCategory (F : C ⥤ D) [F.Additive] :
     C ⥤ HomotopyCategory D (ComplexShape.up ℕ) :=
   injectiveResolutions C ⋙ F.mapHomotopyCategory _
@@ -103,6 +104,7 @@ lemma InjectiveResolution.isoRightDerivedToHomotopyCategoryObj_inv_naturality
       Iso.hom_inv_id, comp_id]
 
 /-- The right derived functors of an additive functor. -/
+@[implicit_reducible]
 noncomputable def Functor.rightDerived (F : C ⥤ D) [F.Additive] (n : ℕ) : C ⥤ D :=
   F.rightDerivedToHomotopyCategory ⋙ HomotopyCategory.homologyFunctor D _ n
 
@@ -175,7 +177,6 @@ noncomputable def NatTrans.rightDerivedToHomotopyCategory
     F.rightDerivedToHomotopyCategory ⟶ G.rightDerivedToHomotopyCategory :=
   Functor.whiskerLeft _ (NatTrans.mapHomotopyCategory α (ComplexShape.up ℕ))
 
-set_option backward.isDefEq.respectTransparency false in
 lemma InjectiveResolution.rightDerivedToHomotopyCategory_app_eq
     {F G : C ⥤ D} [F.Additive] [G.Additive] (α : F ⟶ G) {X : C} (P : InjectiveResolution X) :
     (NatTrans.rightDerivedToHomotopyCategory α).app X =
@@ -220,7 +221,6 @@ theorem NatTrans.rightDerived_id (F : C ⥤ D) [F.Additive] (n : ℕ) :
   simp only [rightDerivedToHomotopyCategory_id, Functor.whiskerRight_id']
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp, reassoc]
 theorem NatTrans.rightDerived_comp {F G H : C ⥤ D} [F.Additive] [G.Additive] [H.Additive]
     (α : F ⟶ G) (β : G ⟶ H) (n : ℕ) :
@@ -229,7 +229,6 @@ theorem NatTrans.rightDerived_comp {F G H : C ⥤ D} [F.Additive] [G.Additive] [
 
 namespace InjectiveResolution
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A component of the natural transformation between right-derived functors can be computed
 using a chosen injective resolution. -/
 lemma rightDerived_app_eq
@@ -278,12 +277,10 @@ lemma toRightDerivedZero'_naturality {C} [Category* C] [Abelian C] {X Y : C} (f 
     Functor.mapHomologicalComplex_map_f, toRightDerivedZero'_comp_iCycles_assoc,
     ← F.map_comp, comm]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance (F : C ⥤ D) [F.Additive] (X : C) [Injective X] :
     IsIso ((InjectiveResolution.self X).toRightDerivedZero' F) := by
   dsimp [InjectiveResolution.toRightDerivedZero']
-  rw [CochainComplex.isIso_liftCycles_iff]
+  simp only [Functor.map_id, CochainComplex.isIso_liftCycles_iff]
   refine ⟨ShortComplex.Splitting.exact ?_, inferInstance⟩
   exact
     { r := 𝟙 _
@@ -292,8 +289,6 @@ instance (F : C ⥤ D) [F.Additive] (X : C) [Injective X] :
 
 end InjectiveResolution
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural transformation `F ⟶ F.rightDerived 0`. -/
 noncomputable def Functor.toRightDerivedZero (F : C ⥤ D) [F.Additive] :
     F ⟶ F.rightDerived 0 where
@@ -305,12 +300,11 @@ noncomputable def Functor.toRightDerivedZero (F : C ⥤ D) [F.Additive] :
     rw [assoc, assoc, InjectiveResolution.toRightDerivedZero'_naturality_assoc f
       (injectiveResolution X) (injectiveResolution Y)
       (InjectiveResolution.desc f _ _) (by simp),
+      HomologicalComplex.isoHomologyπ_hom, HomologicalComplex.isoHomologyπ_hom,
       ← HomologicalComplex.homologyπ_naturality_assoc]
     erw [← NatTrans.naturality]
     rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma InjectiveResolution.toRightDerivedZero_eq
     {X : C} (I : InjectiveResolution X) (F : C ⥤ D) [F.Additive] :
     F.toRightDerivedZero.app X = I.toRightDerivedZero' F ≫
@@ -326,7 +320,9 @@ lemma InjectiveResolution.toRightDerivedZero_eq
       (I.isoRightDerivedToHomotopyCategoryObj F).hom),
     assoc, assoc, assoc, assoc, assoc, ← Functor.map_comp,
     Iso.inv_hom_id, Functor.map_id, comp_id,
-    reassoc_of% h₁, h₂, ← HomologicalComplex.homologyπ_naturality_assoc]
+    reassoc_of% h₁, h₂, HomologicalComplex.isoHomologyπ_hom,
+    HomologicalComplex.isoHomologyπ_hom,
+    ← HomologicalComplex.homologyπ_naturality_assoc]
   erw [← NatTrans.naturality]
   rfl
 
@@ -345,7 +341,6 @@ instance {X : C} (P : InjectiveResolution X) :
   rw [CochainComplex.isIso_liftCycles_iff, ShortComplex.exact_and_mono_f_iff_f_is_kernel]
   exact ⟨KernelFork.mapIsLimit _ (P.isLimitKernelFork) F⟩
 
-set_option backward.isDefEq.respectTransparency false in
 instance (X : C) : IsIso (F.toRightDerivedZero.app X) := by
   dsimp [Functor.toRightDerivedZero]
   infer_instance

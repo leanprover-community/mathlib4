@@ -211,6 +211,7 @@ variable [HasProjectiveResolutions C]
 if considered with target the homotopy category
 (`ℕ`-indexed chain complexes and chain maps up to homotopy).
 -/
+@[implicit_reducible]
 def projectiveResolutions : C ⥤ HomotopyCategory C (ComplexShape.down ℕ) where
   obj X := (HomotopyCategory.quotient _ _).obj (projectiveResolution X).complex
   map f := (HomotopyCategory.quotient _ _).map (ProjectiveResolution.lift f _ _)
@@ -232,7 +233,6 @@ def ProjectiveResolution.iso {X : C} (P : ProjectiveResolution X) :
       (HomotopyCategory.quotient _ _).obj P.complex :=
   HomotopyCategory.isoOfHomotopyEquiv (homotopyEquiv _ _)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma ProjectiveResolution.iso_inv_naturality {X Y : C} (f : X ⟶ Y)
     (P : ProjectiveResolution X) (Q : ProjectiveResolution Y)
@@ -257,7 +257,6 @@ end
 
 variable [EnoughProjectives C]
 
-set_option backward.isDefEq.respectTransparency false in
 variable {C} in
 theorem exact_d_f {X Y : C} (f : X ⟶ Y) :
     (ShortComplex.mk (d f) f (by simp)).Exact := by
@@ -286,8 +285,8 @@ variable (Z : C)
 -- The construction of the projective resolution `of` would be very, very slow
 -- if it were not broken into separate definitions and lemmas
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary definition for `ProjectiveResolution.of`. -/
+@[implicit_reducible]
 def ofComplex : ChainComplex C ℕ :=
   ChainComplex.mk' (Projective.over Z) (Projective.syzygies (Projective.π Z))
     (Projective.d (Projective.π Z)) (fun f => ⟨_, Projective.d f, by simp⟩)
@@ -309,7 +308,6 @@ lemma ofComplex_exactAt_succ (n : ℕ) :
 instance (n : ℕ) : Projective ((ofComplex Z).X n) := by
   obtain (_ | _ | _ | n) := n <;> apply Projective.projective_over
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In any abelian category with enough projectives,
 `ProjectiveResolution.of Z` constructs a projective resolution of the object `Z`.
 -/
