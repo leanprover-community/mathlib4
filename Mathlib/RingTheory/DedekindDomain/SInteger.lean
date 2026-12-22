@@ -196,7 +196,7 @@ instance isLocalizationSInteger [Fact (IsMulTorsion (ClassGroup R))] :
   exists_of_eq := fun h ↦
     ⟨1, by simpa using (IsFractionRing.injective R K (congrArg Subtype.val h))⟩
 
-/-- The ring of `S`-integers is a Dedekind domain when every element in class group has finite
+/-- The ring of `S`-integers is a Dedekind domain when every element in the class group has finite
   order. -/
 instance isDedekindDomainSInteger [Fact (IsMulTorsion (ClassGroup R))] :
     IsDedekindDomain (S.integer K) :=
