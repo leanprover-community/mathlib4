@@ -43,13 +43,13 @@ def Finsupp.optionSubtypeSumEqEquiv (α β : Type*)
 with degree less than or equal to `n`. -/
 def Sym.optionEquivNatSumLE (α : Type*) [DecidableEq α] (n : ℕ) :
     Sym (Option α) n ≃ {f : α →₀ ℕ // f.degree ≤ n} :=
-  (Sym.equivNatSum (Option α) n).trans (Finsupp.optionSubtypeSumEquiv α ℕ n)
+  (Sym.equivNatSum (Option α) n).trans (Finsupp.optionSubtypeSumEqEquiv α ℕ n)
 
 /-- Stars and bars for finitely supported functions with bounded total degree. -/
 lemma Finsupp.natCard_degree_le (α : Type*) [Finite α] (n : ℕ) :
     Nat.card {f : α →₀ ℕ // f.degree ≤ n} = Nat.choose (Nat.card α + n) n := by
   classical
-  rw [Nat.card_congr (Sym.equivNatSumLE α n).symm, Sym.natCard_sym_eq_choose,
+  rw [Nat.card_congr (Sym.optionEquivNatSumLE α n).symm, Sym.natCard_sym_eq_choose,
     Finite.card_option]
   grind
 

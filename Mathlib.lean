@@ -3779,6 +3779,7 @@ public import Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction
 public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 public import Mathlib.Combinatorics.Enumerative.Pentagonal.Ring
 public import Mathlib.Combinatorics.Enumerative.Schroder
+public import Mathlib.Combinatorics.Enumerative.StarsAndBars.Finsupp
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.Combinatorics.Extremal.RuzsaSzemeredi
 public import Mathlib.Combinatorics.Graph.Basic
@@ -4169,7 +4170,6 @@ public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 public import Mathlib.Data.Finsupp.Multiset
-public import Mathlib.Data.Finsupp.NatCard
 public import Mathlib.Data.Finsupp.NeLocus
 public import Mathlib.Data.Finsupp.Notation
 public import Mathlib.Data.Finsupp.Option
