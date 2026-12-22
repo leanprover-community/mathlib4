@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Nonneg.Add
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Algebra.Ring.InjSurj
 
+import Mathlib.Tactic.TermCongr
+
 /-!
 # Multiplicative structures on the types of nonnegative and positive elements
 -/
@@ -38,6 +40,10 @@ theorem mk_eq_one {x : α} (hx : 0 ≤ x) :
   Nonneg.ext_iff
 
 end One
+
+instance [Zero α] [One α] [Preorder α] [ZeroLEOneClass α] [NeZero (1 : α)] :
+    Nontrivial (Nonneg α) where
+  exists_pair_ne := ⟨1, 0, fun h ↦ one_ne_zero congr($(h).val)⟩
 
 section Mul
 

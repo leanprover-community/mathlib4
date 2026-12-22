@@ -114,6 +114,9 @@ instance addMonoidWithOne : AddMonoidWithOne (Nonneg α) :=
     natCast_zero := by ext; simp
     natCast_succ := fun _ => by ext; simp }
 
+instance [CharZero α] : CharZero (Nonneg α) where
+  cast_injective _ _ h := Nat.cast_injective (R := α) congr($(h).val)
+
 end AddMonoidWithOne
 
 section Semiring

@@ -13,7 +13,6 @@ public import Mathlib.Algebra.Order.Sub.Basic
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Data.PNat.Equiv
 
-import Mathlib.Algebra.GroupWithZero.Divisibility
 import Mathlib.Tactic.Basify.Attr
 
 /-!

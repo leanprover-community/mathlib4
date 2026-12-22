@@ -33,6 +33,13 @@ theorem mk_eq_zero [Zero α] [Preorder α] {x : α} (hx : 0 ≤ x) :
     (⟨x, hx⟩ : Nonneg α) = 0 ↔ x = 0 :=
   Nonneg.ext_iff
 
+@[simp] lemma mk_zero [Zero α] [Preorder α] : (⟨0, le_rfl⟩ : Nonneg α) = 0 := rfl
+
+-- See note [specialised high priority simp lemma]
+@[simp high]
+protected lemma nonpos_iff_eq_zero [Zero α] [PartialOrder α] (a : Nonneg α) : a ≤ 0 ↔ a = 0 :=
+  ⟨fun h ↦ le_antisymm h a.val_nonneg, fun h ↦ h.symm ▸ a.val_nonneg⟩
+
 instance add [AddZeroClass α] [Preorder α] [AddLeftMono α] : Add (Nonneg α) :=
   ⟨fun x y => ⟨x + y, add_nonneg x.val_nonneg y.val_nonneg⟩⟩
 

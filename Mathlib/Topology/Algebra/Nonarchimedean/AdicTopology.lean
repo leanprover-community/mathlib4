@@ -129,7 +129,7 @@ theorem adic_module_basis :
         replace a_in : a ∈ I ^ i := by simpa [(I ^ i).mul_top] using a_in
         exact smul_mem_smul a_in mem_top⟩ }
 
-/-- The topology on an `R`-module `M` associated to an ideal `M`. Submodules $I^n M$,
+/-- The topology on an `R`-module `M` associated to an ideal `M`. Submodules $`I^n M`,
 written `I^n • ⊤` form a basis of neighborhoods of zero. -/
 @[instance_reducible]
 def adicModuleTopology : TopologicalSpace M :=
