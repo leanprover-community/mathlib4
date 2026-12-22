@@ -5,7 +5,6 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 
@@ -76,29 +75,6 @@ universe u v
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
-
-namespace HeightOneSpectrum
-
-/-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
-def valuationOfNeZeroMod (n : ℕ) : (K/n) →* Multiplicative (ZMod n) :=
-  QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.valuationOfNeZero) <| by
-    rintro _ ⟨x, rfl⟩
-    simp
-
-@[simp]
-theorem valuationOfNeZeroMod_mk (n : ℕ) (x : Kˣ) :
-    v.valuationOfNeZeroMod n (x : K/n) = .ofAdd ((v.valuationOfNeZero x).toAdd : ZMod n) :=
-  rfl
-
-theorem valuationOfNeZeroMod_mk_eq_one_iff {n : ℕ} {x : Kˣ} :
-    v.valuationOfNeZeroMod n (x : K/n) = 1 ↔ (n : ℤ) ∣ log (v.valuation K x) := by
-  simp [ZMod.intCast_zmod_eq_zero_iff_dvd]
-
-theorem valuation_of_unit_mod_eq (n : ℕ) (x : Rˣ) :
-    v.valuationOfNeZeroMod n (Units.map (algebraMap R K : R →* K) x : K/n) = 1 := by
-  simp
-
-end HeightOneSpectrum
 
 /-! ## Selmer groups -/
 
