@@ -26,8 +26,8 @@ if [ -z "$LOGFILE" ]; then
     # Update existing threshold value
     sed -i "s/⟨\`grind.unusedLemmaThreshold, .ofNat [0-9]*⟩/⟨\`grind.unusedLemmaThreshold, .ofNat $THRESHOLD⟩/" "$LAKEFILE"
   else
-    # Insert after linter.allScriptsDocumented line
-    sed -i "/linter.allScriptsDocumented/a\\$OPTION_LINE" "$LAKEFILE"
+    # Insert at the start of the `mathlibOnlyLinters` array
+    sed -i "/abbrev mathlibOnlyLinters/a\\$OPTION_LINE" "$LAKEFILE"
   fi
 
   echo "Building Mathlib with grind.unusedLemmaThreshold=$THRESHOLD..."
