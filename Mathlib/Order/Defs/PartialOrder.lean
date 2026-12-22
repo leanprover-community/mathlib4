@@ -234,13 +234,14 @@ lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := by
   classical
   exact Decidable.le_iff_lt_or_eq
 
-/-- This typeclass allows automatic deduction of order properties
-for types equipped with the discrete order. -/
-class IsSymmOrder (α : Type*) [LE α] extends Std.Symm (‹LE α›.le)
+/-- The relation `≤` on `α` is symmetric. -/
+abbrev IsSymmOrder (α : Type*) [LE α] := Std.Symm (‹LE α›.le)
 
 section IsSymmOrder
 
-to_dual_for IsSymmOrder.toSymm := ⟨fun a b ↦ self.symm b a⟩
+to_dual_insert_cast_fun IsSymmOrder :=
+  (fun inst ↦ ⟨fun a b ↦ inst.symm b a⟩),
+  (fun inst ↦ ⟨fun a b ↦ inst.symm b a⟩)
 
 @[to_dual eq_of_ge]
 theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmOrder α]
