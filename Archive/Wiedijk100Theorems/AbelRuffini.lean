@@ -34,8 +34,6 @@ namespace AbelRuffini
 
 open Function Polynomial Polynomial.Gal Ideal
 
-attribute [local instance] splits_ℚ_ℂ
-
 variable (R : Type*) [CommRing R] (a b : ℕ)
 
 /-- A quintic polynomial that we will show is irreducible -/

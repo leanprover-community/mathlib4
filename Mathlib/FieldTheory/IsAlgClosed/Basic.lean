@@ -68,6 +68,9 @@ theorem IsAlgClosed.splits_domain {k K : Type*} [Field k] [IsAlgClosed k] [Field
 
 namespace IsAlgClosed
 
+instance [IsAlgClosed k] (p : k[X]) : Fact (p.Splits) :=
+  ⟨splits p⟩
+
 variable {k}
 
 /--
