@@ -65,9 +65,9 @@ lemma map_discrete₀ {g : α → β} (hg : AEMeasurable g (discrete p x)) :
   rw [Measure.map_smul _ hgi, map_dirac₀ hgi, Function.comp_apply]
 
 /-- `discrete p x` is the pushforward of `discrete p id` along `x`. -/
-lemma discrete_eq_map [MeasurableSpace ι] (hx : Measurable x) :
+lemma discrete_eq_map [MeasurableSpace ι] (hx : AEMeasurable x (discrete p id)) :
     discrete p x = (discrete p id).map x :=
-  (map_discrete₀ hx.aemeasurable).symm
+  (map_discrete₀ hx).symm
 
 lemma discrete_bind₀ {f : α → Measure β} (hf : AEMeasurable f (discrete p x)) :
     (discrete p x).bind f = sum fun i ↦ p i • f (x i) := by
