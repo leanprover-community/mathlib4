@@ -227,8 +227,6 @@ example : Algebra.id (𝓞 K) = inst_ringOfIntegersAlgebra K K := rfl
 
 namespace RingOfIntegers
 
-#adaptation_note
-/-- This definition should be changed to make `f` an `AlgHom` instead of using `AlgHomClass`. -/
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` given by restricting an algebra homomorphism
   `f : K →ₐ[k] L` to `𝓞 K`. -/
 def mapAlgHom {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
