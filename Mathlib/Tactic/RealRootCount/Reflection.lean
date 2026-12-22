@@ -45,61 +45,6 @@ open scoped Finset
 
 namespace Mathlib.Tactic.RealRootCount
 
-section ofCoeffList
-
-variable {R : Type*} [Semiring R] {l : List R}
-
-theorem ofCoeffList_ne_zero (h : l.getLastD 0 ≠ 0) : ofCoeffList l ≠ 0 := by
-  intro h1
-  rw [← coeff_ofCoeffList_length_sub_one, h1] at h
-  contradiction
-
-theorem ofCoeffList_coeffDerivative (p : List R) :
-    ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p) := by
-  ext n
-  rw [coeff_derivative, coeff_ofCoeffList, coeff_ofCoeffList, coeffDerivative]
-  cases p with
-  | nil => simp
-  | cons c p =>
-    rw [List.tail_cons, List.getD_cons_succ, List.getD_eq_getElem?_getD, List.getElem?_map,
-      List.getElem?_zipIdx, List.getD_eq_getElem?_getD]
-    cases p[n]? with
-    | none => simp
-    | some a => simp [Nat.cast_comm, add_comm]
-
-theorem ofCoeffList_coeffAddSmul {R : Type*} [CommSemiring R] (c : R) (p q : List R) :
-    ofCoeffList (coeffAddSmul c p q) = C c * ofCoeffList p + ofCoeffList q := by
-  induction p generalizing q with
-  | nil => rw [coeffAddSmul, ofCoeffList_nil, mul_zero, zero_add]
-  | cons x p ih =>
-    cases q with
-    | nil =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_nil, C_mul]
-      ring
-    | cons y q =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_cons, C_add, C_mul]
-      ring
-
-theorem ofCoeffList_coeffMul {R : Type*} [CommSemiring R] (p q : List R) :
-    ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q := by
-  induction p with
-  | nil => rw [coeffMul, List.foldr_nil, ofCoeffList_nil, zero_mul]
-  | cons c p ih =>
-    calc ofCoeffList (coeffMul (c :: p) q)
-      _ = ofCoeffList (coeffAddSmul c q (0 :: coeffMul p q)) := rfl
-      _ = C c * ofCoeffList q + X * (ofCoeffList p * ofCoeffList q) := by
-        rw [ofCoeffList_coeffAddSmul, ofCoeffList_zero_cons, ih]
-      _ = ofCoeffList (c :: p) * ofCoeffList q := by rw [ofCoeffList_cons, add_mul, mul_assoc]
-
-theorem ofCoeffList_eq_zero (h : ∀ x ∈ l, x = 0) : ofCoeffList l = 0 := by
-  induction l with
-  | nil => rw [ofCoeffList_nil]
-  | cons c l ih =>
-    rw [List.forall_mem_cons] at h
-    rw [ofCoeffList_cons, h.1, ih h.2, map_zero, mul_zero, add_zero]
-
-end ofCoeffList
-
 variable {p q : List ℤ} {step : SturmStep ℤ} {steps : List (SturmStep ℤ)} {entries : List (List ℤ)}
 
 /-- The real polynomial that `p` represents. -/

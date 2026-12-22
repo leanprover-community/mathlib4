@@ -54,12 +54,6 @@ namespace Mathlib.Tactic.RealRootCount
 
 variable {R : Type*}
 
-/-- The derivative of the polynomial that `p` represents.
-
-`ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p)` -/
-def coeffDerivative [Semiring R] (p : List R) : List R :=
-  (p.tail.zipIdx 1).map fun x => x.2 * x.1
-
 variable (R)
 
 /-- A step of a Sturm sequence.
