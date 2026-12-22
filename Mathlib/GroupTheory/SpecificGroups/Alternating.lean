@@ -12,9 +12,6 @@ import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.ConjAct
 import Mathlib.Tactic.IntervalCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Alternating Groups
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.Convex.PathConnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quasiconvex and quasiconcave functions
 

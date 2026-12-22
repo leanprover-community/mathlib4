@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Fin.Fin2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tuples of types, and their categorical structure.
 
@@ -55,8 +52,9 @@ def Arrow (α : TypeVec.{u} n) (β : TypeVec.{v} n) :=
 @[inherit_doc] scoped[MvFunctor] infixl:40 " ⟹ " => TypeVec.Arrow
 open scoped MvFunctor
 
-variable {α : TypeVec.{u} n} {β : TypeVec.{v} n} {γ : TypeVec.{w} n} {δ : TypeVec.{x} n} in
 section
+
+variable {α : TypeVec.{u} n} {β : TypeVec.{v} n} {γ : TypeVec.{w} n} {δ : TypeVec.{x} n}
 
 /-- Extensionality for arrows -/
 @[ext]

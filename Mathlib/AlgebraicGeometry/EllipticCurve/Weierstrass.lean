@@ -9,9 +9,6 @@ public import Mathlib.Algebra.CubicDiscriminant
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass equations of elliptic curves
 
@@ -286,7 +283,7 @@ lemma map_map {B : Type w} [CommRing B] (g : A →+* B) : (W.map f).map g = W.ma
 @[simp]
 lemma map_baseChange {S : Type s} [CommRing S] [Algebra R S] {A : Type v} [CommRing A] [Algebra R A]
     [Algebra S A] [IsScalarTower R S A] {B : Type w} [CommRing B] [Algebra R B] [Algebra S B]
-    [IsScalarTower R S B] (g : A →ₐ[S] B) : (W⁄A).map g = W⁄B :=
+    [IsScalarTower R S B] (g : A →ₐ[S] B) : (W⁄A).map g.toRingHom = W⁄B :=
   congrArg W.map <| g.comp_algebraMap_of_tower R
 
 variable {f} in

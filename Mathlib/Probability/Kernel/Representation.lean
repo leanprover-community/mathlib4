@@ -11,9 +11,6 @@ public import Mathlib.Probability.Kernel.Defs
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
 import Mathlib.Probability.CDF
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representation of kernels
 

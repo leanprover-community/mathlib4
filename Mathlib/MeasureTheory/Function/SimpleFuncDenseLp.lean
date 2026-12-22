@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Function.L1Space.AEEqFun
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Density of simple functions
 
@@ -633,7 +630,7 @@ def indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c 
 
 @[simp]
 theorem coe_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
-    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs hμs c :=
+    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs.nullMeasurableSet hμs c :=
   rfl
 
 theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :

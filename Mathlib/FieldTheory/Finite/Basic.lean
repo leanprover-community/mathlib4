@@ -15,9 +15,6 @@ public import Mathlib.FieldTheory.Perfect
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite fields
 
