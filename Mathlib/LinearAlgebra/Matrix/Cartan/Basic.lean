@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2021 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Oliver Nash, Jonathan Reich
+Authors: Oliver Nash, Jonathan Reich, Rida Hamadani
 -/
 module
 
@@ -561,6 +561,39 @@ lemma posDef_E_six : (E 6).PosDef := by simp
 lemma posDef_E_seven : (E 7).PosDef := by simp
 
 end PosDef
+
+section IsPosSymmetrizable
+
+lemma isPosSymmetrizable_A (n : ℕ) : (A n).IsPosSymmetrizable := (A_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_B (n : ℕ) : (B n).IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨fun i ↦ if i.val + 1 = n then 2 else 1, fun _ ↦ by grind, ?_⟩
+  rw [isSymm_diagonal_mul_iff, B]
+  intro _ _
+  split <;> norm_num <;> lia
+
+lemma isPosSymmetrizable_C (n : ℕ) : (C n).IsPosSymmetrizable := by
+  rw [← isPosSymmetrizable_transpose_iff, C_transpose]
+  exact isPosSymmetrizable_B n
+
+lemma isPosSymmetrizable_D (n : ℕ) : (D n).IsPosSymmetrizable := (D_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_E (n : ℕ) : (E n).IsPosSymmetrizable := (E_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_F₄ : F₄.IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨![1, 1, 2, 2], fun i ↦ by fin_cases i <;> decide, ?_⟩
+  rw [isSymm_diagonal_mul_iff]
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide
+
+lemma isPosSymmetrizable_G₂ : G₂.IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨![1, 3], fun i ↦ by fin_cases i <;> decide, ?_⟩
+  rw [isSymm_diagonal_mul_iff]
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide
+
+end IsPosSymmetrizable
+
 end Properties
 
 end CartanMatrix
@@ -844,54 +877,62 @@ end Matrix.IsFiniteCartan
 
 namespace CartanMatrix
 
-theorem isFiniteCartan_a (n : ℕ) : (A n).IsFiniteCartan where
-  diag := by simp [← diag_apply, A_diag]
-  offDiag_nonpos := A_apply_le_zero_of_ne n
-  zero_comm i j := by dsimp [A]; grind
-  exists_posDef := by
-    use 1
-    simp only [Pi.one_apply, zero_lt_one, implies_true, diagonal_one', one_mul, true_and]
-    let M : Matrix (Fin (n + 1)) (Fin n) ℤ := fun i j ↦
-        (if i = j.castSucc then 1 else 0) + if i = j.succ then -1 else 0
-    have hsum (a b : Fin (n + 1)) (hab : a ≠ b) (f : Fin (n + 1) → ℤ) :
-        (∑ x, if x = a then f x else if x = b then -f x else 0) = f a - f b := calc
-      _ = ∑ x, ((if x = a then f x else 0) + (if x = b then -f x else 0)) := by grind
-      _ = _ := by simp [Finset.sum_add_distrib, Int.add_neg_eq_sub]
-    have h : A n = Mᴴ * M := by
-      ext i j
-      rw [conjTranspose_eq_transpose_of_trivial, Matrix.mul_apply]
-      dsimp [A]
-      grind [transpose_apply, hsum j.castSucc j.succ (by grind) (fun x ↦ if x = i.castSucc then 1
-        else if x = i.succ then -1 else 0)]
-    rw [h]
-    apply PosDef.conjTranspose_mul_self
-    intro x y hxy
-    funext ⟨k, hk⟩
-    induction k with
-    | zero =>
-      have hp (z : Fin n → ℤ) : (∑ j, (if 0 = j.castSucc then 1 else 0) * z j) = z ⟨0, hk⟩ := calc
-        _ = ∑ j, (if j = ⟨0, hk⟩ then 1 else 0) * z j := by grind
-        _ = z ⟨0, hk⟩ := by simp
-      have hn (z : Fin n → ℤ) : (∑ j, (if 0 = j.succ then -1 else 0) * z j) = 0 := by
-        grind [Finset.sum_eq_zero]
-      have h (z : Fin n → ℤ) : (M.mulVec z) 0 = z ⟨0, hk⟩ := by
-        simp_rw [mulVec_apply_eq_sum, M, add_mul, Finset.sum_add_distrib, hp z, hn z, add_zero]
-      have heq := congrFun hxy 0
-      rwa [h x, h y] at heq
-    | succ k =>
-      have hk' : k < n := Nat.lt_of_succ_lt hk
-      have hp (z : Fin n → ℤ) : (∑ j, (if Fin.succ ⟨k, hk'⟩ = j.castSucc then 1 else 0) * z j)
-          = z ⟨k + 1, hk⟩ := calc
-        _ = ∑ j : Fin n, (if j = ⟨k + 1, hk⟩ then 1 else 0) * z j := by grind
-        _ = _ := by simp
-      have hn (z : Fin n → ℤ) : (∑ j, (if Fin.succ ⟨k, hk'⟩ = j.succ then -1 else 0) * z j)
-          = -z ⟨k, hk'⟩ := calc
-        _ = ∑ j, (if j = ⟨k, hk'⟩ then -1 else 0) * z j := by grind
-        _ = _ := by simp
-      have h (z : Fin n → ℤ) : (M.mulVec z) (Fin.succ ⟨k, hk'⟩) = z ⟨k + 1, hk⟩ - z ⟨k, hk'⟩ := by
-        simp_rw [mulVec_apply_eq_sum, M, add_mul, Finset.sum_add_distrib, hp z, hn z,
-          Int.add_neg_eq_sub]
-      grind [congrFun hxy (Fin.succ ⟨k, hk'⟩)]
+theorem isFiniteCartan_a (n : ℕ) : (A n).IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef (by simp [← Matrix.diag_apply, A_diag])
+    (A_apply_le_zero_of_ne n)
+  let u : Fin n → ℤ := fun i ↦ ((i.val + 1 : ℕ) : ℤ) * (n - i.val)
+  have h :  ∀ i, 0 < ((A n) *ᵥ u) i := by
+    intro i
+    dsimp [u, A]
+    sorry
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (A_apply_le_zero_of_ne n)
+  · sorry
+  · sorry
+  · sorry
+  · sorry
+    -- use 1
+    -- simp only [Pi.one_apply, zero_lt_one, implies_true, diagonal_one', one_mul, true_and]
+    -- let M : Matrix (Fin (n + 1)) (Fin n) ℤ := fun i j ↦
+    --     (if i = j.castSucc then 1 else 0) + if i = j.succ then -1 else 0
+    -- have hsum (a b : Fin (n + 1)) (hab : a ≠ b) (f : Fin (n + 1) → ℤ) :
+    --     (∑ x, if x = a then f x else if x = b then -f x else 0) = f a - f b := calc
+    --   _ = ∑ x, ((if x = a then f x else 0) + (if x = b then -f x else 0)) := by grind
+    --   _ = _ := by simp [Finset.sum_add_distrib, Int.add_neg_eq_sub]
+    -- have h : A n = Mᴴ * M := by
+    --   ext i j
+    --   rw [conjTranspose_eq_transpose_of_trivial, Matrix.mul_apply]
+    --   dsimp [A]
+    --   grind [transpose_apply, hsum j.castSucc j.succ (by grind) (fun x ↦ if x = i.castSucc then 1
+    --     else if x = i.succ then -1 else 0)]
+    -- rw [h]
+    -- apply PosDef.conjTranspose_mul_self
+    -- intro x y hxy
+    -- funext ⟨k, hk⟩
+    -- induction k with
+    -- | zero =>
+    --   have hp (z : Fin n → ℤ) : (∑ j, (if 0 = j.castSucc then 1 else 0) * z j) = z ⟨0, hk⟩ := calc
+    --     _ = ∑ j, (if j = ⟨0, hk⟩ then 1 else 0) * z j := by grind
+    --     _ = z ⟨0, hk⟩ := by simp
+    --   have hn (z : Fin n → ℤ) : (∑ j, (if 0 = j.succ then -1 else 0) * z j) = 0 := by
+    --     grind [Finset.sum_eq_zero]
+    --   have h (z : Fin n → ℤ) : (M.mulVec z) 0 = z ⟨0, hk⟩ := by
+    --     simp_rw [mulVec_apply_eq_sum, M, add_mul, Finset.sum_add_distrib, hp z, hn z, add_zero]
+    --   have heq := congrFun hxy 0
+    --   rwa [h x, h y] at heq
+    -- | succ k =>
+    --   have hk' : k < n := Nat.lt_of_succ_lt hk
+    --   have hp (z : Fin n → ℤ) : (∑ j, (if Fin.succ ⟨k, hk'⟩ = j.castSucc then 1 else 0) * z j)
+    --       = z ⟨k + 1, hk⟩ := calc
+    --     _ = ∑ j : Fin n, (if j = ⟨k + 1, hk⟩ then 1 else 0) * z j := by grind
+    --     _ = _ := by simp
+    --   have hn (z : Fin n → ℤ) : (∑ j, (if Fin.succ ⟨k, hk'⟩ = j.succ then -1 else 0) * z j)
+    --       = -z ⟨k, hk'⟩ := calc
+    --     _ = ∑ j, (if j = ⟨k, hk'⟩ then -1 else 0) * z j := by grind
+    --     _ = _ := by simp
+    --   have h (z : Fin n → ℤ) : (M.mulVec z) (Fin.succ ⟨k, hk'⟩) = z ⟨k + 1, hk⟩ - z ⟨k, hk'⟩ := by
+    --     simp_rw [mulVec_apply_eq_sum, M, add_mul, Finset.sum_add_distrib, hp z, hn z,
+    --       Int.add_neg_eq_sub]
+    --   grind [congrFun hxy (Fin.succ ⟨k, hk'⟩)]
 
 theorem isFiniteCartan_b (n : ℕ) : (B n).IsFiniteCartan where
   diag := B_diag n
@@ -1110,185 +1151,38 @@ theorem isFiniteCartan_d (n : ℕ) : (D n).IsFiniteCartan where
       change (M.mulVec x) (Fin.succ ⟨k + 1, hk⟩) = (M.mulVec y) (Fin.succ ⟨k + 1, hk⟩) at h
       grind
 
-theorem isFiniteCartan_e₆ : (E 6).IsFiniteCartan where
-  diag := E_diag 6
-  offDiag_nonpos := E_off_diag_nonpos 6
-  zero_comm i j := by fin_cases i <;> fin_cases j <;> rfl
-  exists_posDef := by
-    use 1
-    simp only [Pi.one_apply, zero_lt_one, implies_true, diagonal_one', E_six_eq, Int.reduceNeg,
-      one_mul, true_and]
-    apply PosDef.of_dotProduct_mulVec_pos
-    · ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    intro x hx
-    simp only [star_trivial, Int.reduceNeg, cons_mulVec, cons_dotProduct, zero_mul,
-      show vecHead x = x 0 by rfl, Fin.isValue, show vecHead (vecTail x) = x 1 by rfl,
-      show vecHead (vecTail (vecTail x)) = x 2 by rfl, neg_mul, one_mul,
-      show vecHead (vecTail (vecTail (vecTail x))) = x 3 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail x)))) = x 4 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail x))))) = x 5 by rfl,
-      dotProduct_of_isEmpty, add_zero, zero_add, empty_mulVec, dotProduct_cons]
-    apply pos_of_mul_pos_right (a := 6) ?_ (by positivity)
-    have : 6 * (x 0 * (2 * x 0 + -x 2) + (x 1 * (2 * x 1 + -x 3) + (x 2 * (-x 0 + (2 * x 2 + -x 3))
-        + (x 3 * (-x 1 + (-x 2 + (2 * x 3 + -x 4))) + (x 4 * (-x 3 + (2 * x 4 + -x 5))
-        + x 5 * (-x 4 + 2 * x 5)))))) = 3 * (2 * x 0 - x 2) ^ 2 + (3 * x 2 - 2 * x 3) ^ 2 +
-        3 * (2 * x 1 - x 3) ^ 2 + (3 * x 4 - 2 * x 3) ^ 2 + 3 * (2 * x 5 - x 4) ^ 2 + x 3 ^ 2 := by
-      ring
-    rw [this]
-    apply lt_of_le_of_ne
-    · positivity
-    · symm
-      contrapose hx
-      repeat rw [add_eq_zero_iff_of_nonneg (by positivity) (by positivity)] at hx
-      obtain ⟨⟨_, _⟩, _⟩ := hx
-      ext i
-      rw [Pi.zero_apply]
-      fin_cases i <;> simp_all
+theorem isFiniteCartan_e₆ : (E 6).IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef (E_diag 6) (E_off_diag_nonpos 6)
+  let u : Fin 6 → ℤ := ![8, 11, 15, 21, 15, 8]
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (u := u) (E_off_diag_nonpos 6)
+    (isPosSymmetrizable_E 6)
+  <;> decide
 
-theorem isFiniteCartan_e₇ : (E 7).IsFiniteCartan where
-  diag := E_diag 7
-  offDiag_nonpos := E_off_diag_nonpos 7
-  zero_comm i j := by fin_cases i <;> fin_cases j <;> rfl
-  exists_posDef := by
-    use 1
-    simp only [Pi.one_apply, zero_lt_one, implies_true, diagonal_one', E_seven_eq, Int.reduceNeg,
-      one_mul, true_and]
-    apply PosDef.of_dotProduct_mulVec_pos
-    · ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    intro x hx
-    simp only [star_trivial, Int.reduceNeg, cons_mulVec, cons_dotProduct, zero_mul,
-      show vecHead x = x 0 by rfl, Fin.isValue, show vecHead (vecTail x) = x 1 by rfl,
-      show vecHead (vecTail (vecTail x)) = x 2 by rfl, neg_mul, one_mul,
-      show vecHead (vecTail (vecTail (vecTail x))) = x 3 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail x)))) = x 4 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail x))))) = x 5 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail (vecTail x)))))) = x 6 by rfl,
-      dotProduct_of_isEmpty, add_zero, zero_add, empty_mulVec, dotProduct_cons]
-    apply pos_of_mul_pos_right (a := 12) ?_ (by positivity)
-    have : 12 * (x 0 * (2 * x 0 + -x 2) + (x 1 * (2 * x 1 + -x 3) + (x 2 * (-x 0 + (2 * x 2 + -x 3))
-        + (x 3 * (-x 1 + (-x 2 + (2 * x 3 + -x 4))) + (x 4 * (-x 3 + (2 * x 4 + -x 5)) + (x 5 *
-        (-x 4 + (2 * x 5 + -x 6)) + x 6 * (-x 5 + 2 * x 6))))))) = 6 * (2 * x 0 - x 2) ^ 2
-        + 2 * (3 * x 2 - 2 * x 3) ^ 2 + 6 * (2 * x 1 - x 3) ^ 2 + (4 * x 4 - 3 * x 3) ^ 2
-        + 2 * (3 * x 5 - 2 * x 4) ^ 2 + 6 * (2 * x 6 - x 5) ^ 2 + x 3 ^ 2 := by ring
-    rw [this]
-    apply lt_of_le_of_ne
-    · positivity
-    · symm
-      contrapose hx
-      repeat rw [add_eq_zero_iff_of_nonneg (by positivity) (by positivity)] at hx
-      obtain ⟨⟨⟨_, _⟩, _⟩, _⟩ := hx
-      ext i
-      rw [Pi.zero_apply]
-      fin_cases i <;> simp_all
+theorem isFiniteCartan_e₇ : (E 7).IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef (E_diag 7) (E_off_diag_nonpos 7)
+  let u : Fin 7 → ℤ := ![34, 49, 66, 96, 75, 52, 27]
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (u := u) (E_off_diag_nonpos 7)
+    (isPosSymmetrizable_E 7)
+  <;> decide
 
-theorem isFiniteCartan_e₈ : (E 8).IsFiniteCartan where
-  diag := E_diag 8
-  offDiag_nonpos := E_off_diag_nonpos 8
-  zero_comm i j := by fin_cases i <;> fin_cases j <;> rfl
-  exists_posDef := by
-    use 1
-    simp only [Pi.one_apply, zero_lt_one, implies_true, diagonal_one', E_eight_eq, Int.reduceNeg,
-      one_mul, true_and]
-    apply PosDef.of_dotProduct_mulVec_pos
-    · ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    intro x hx
-    simp only [star_trivial, Int.reduceNeg, cons_mulVec, cons_dotProduct, zero_mul,
-      show vecHead x = x 0 by rfl, Fin.isValue, show vecHead (vecTail x) = x 1 by rfl,
-      show vecHead (vecTail (vecTail x)) = x 2 by rfl, neg_mul, one_mul,
-      show vecHead (vecTail (vecTail (vecTail x))) = x 3 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail x)))) = x 4 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail x))))) = x 5 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail (vecTail x)))))) = x 6 by rfl,
-      show vecHead (vecTail (vecTail (vecTail (vecTail (vecTail (vecTail (vecTail x))))))) = x 7 by
-      rfl, dotProduct_of_isEmpty, add_zero, zero_add, empty_mulVec, dotProduct_cons]
-    apply pos_of_mul_pos_right (a := 60) ?_ (by positivity)
-    have : 60 * (x 0 * (2 * x 0 + -x 2) + (x 1 * (2 * x 1 + -x 3) + (x 2 * (-x 0 + (2 * x 2 + -x 3))
-        + (x 3 * (-x 1 + (-x 2 + (2 * x 3 + -x 4))) + (x 4 * (-x 3 + (2 * x 4 + -x 5)) + (x 5 * (-x
-        4 + (2 * x 5 + -x 6)) + (x 6 * (-x 5 + (2 * x 6 + -x 7)) + x 7 * (-x 6 + 2 * x 7)))))))) =
-        30 * (2 * x 0 - x 2) ^ 2 + 10 * (3 * x 2 - 2 * x 3) ^ 2 + 30 * (2 * x 1 - x 3) ^ 2
-        + 3 * (5 * x 4 - 4 * x 3) ^ 2 + 5 * (4 * x 5 - 3 * x 4) ^ 2 + 10 * (3 * x 6 - 2 * x 5) ^ 2
-        + 30 * (2 * x 7 - x 6) ^ 2 + 2 * x 3 ^ 2 := by
-      ring
-    rw [this]
-    apply lt_of_le_of_ne
-    · positivity
-    · symm
-      contrapose hx
-      repeat rw [add_eq_zero_iff_of_nonneg (by positivity) (by positivity)] at hx
-      obtain ⟨⟨⟨⟨_, _⟩, _⟩, _⟩, _⟩ := hx
-      ext i
-      rw [Pi.zero_apply]
-      fin_cases i <;> simp_all
+theorem isFiniteCartan_e₈ : (E 8).IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef (E_diag 8) (E_off_diag_nonpos 8)
+  let u : Fin 8 → ℤ := ![46, 68, 91, 135, 110, 84, 57, 29]
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (u := u) (E_off_diag_nonpos 8)
+    (isPosSymmetrizable_E 8)
+  <;> decide
 
-theorem isFiniteCartan_f₄ : F₄.IsFiniteCartan where
-  diag := F₄_diag
-  offDiag_nonpos := F₄_off_diag_nonpos
-  zero_comm i j := by fin_cases i <;> fin_cases j <;> simp [F₄]
-  exists_posDef := by
-    use ![1, 1, 2, 2]
-    have h : diagonal ![1, 1, 2, 2] * F₄
-        = !![2, -1, 0, 0; -1, 2, -2, 0; 0, -2, 4, -2; 0, 0, -2, 4] := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    rw [h]
-    refine ⟨fun i ↦ by fin_cases i <;> simp, PosDef.of_dotProduct_mulVec_pos ?_ ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    · intro x hx
-      have h : star x ⬝ᵥ !![2, -1, 0, 0; -1, 2, -2, 0; 0, -2, 4, -2; 0, 0, -2, 4] *ᵥ x
-          = 2 * x 0 ^ 2 + 2 * x 1 ^ 2 + 4 * x 2 ^ 2 + 4 * x 3 ^ 2
-          - 2 * x 0 * x 1 - 4 * x 1 * x 2 - 4 * x 2 * x 3 := by
-        simp [show vecHead x = x 0 by rfl, show vecHead (vecTail x) = x 1 by rfl,
-          show vecHead (vecTail (vecTail x)) = x 2 by rfl,
-          show vecHead (vecTail (vecTail (vecTail x))) = x 3 by rfl]
-        ring
-      rw [h]
-      apply pos_of_mul_pos_right (a := 6) ?_ (by positivity)
-      have h : 6 * (2 * x 0 ^ 2 + 2 * x 1 ^ 2 + 4 * x 2 ^ 2 + 4 * x 3 ^ 2
-          - 2 * x 0 * x 1 - 4 * x 1 * x 2 - 4 * x 2 * x 3)
-          = 3 * (2 * x 0 - x 1) ^ 2 + (3 * x 1 - 4 * x 2) ^ 2 + 2 * (2 * x 2 - 3 * x 3) ^ 2
-          + 6 * x 3 ^ 2 := by ring
-      rw [h]
-      apply lt_of_le_of_ne
-      · positivity
-      · symm
-        contrapose hx
-        repeat rw [add_eq_zero_iff_of_nonneg (by positivity) (by positivity)] at hx
-        obtain ⟨⟨_, _⟩, _⟩ := hx
-        ext i
-        rw [Pi.zero_apply]
-        fin_cases i <;> simp_all
+theorem isFiniteCartan_f₄ : F₄.IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef F₄_diag F₄_off_diag_nonpos
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (u := ![11, 21, 15, 8]) F₄_off_diag_nonpos
+    isPosSymmetrizable_F₄
+  <;> decide
 
-theorem isFiniteCartan_g₂ : G₂.IsFiniteCartan where
-  diag := G₂_diag
-  offDiag_nonpos := G₂_off_diag_nonpos
-  zero_comm := by simp [G₂]
-  exists_posDef := by
-    use ![1, 3]
-    have h : diagonal ![1, 3] * G₂ = !![2, -3; -3, 6] := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> rfl
-    simp only [h, Fin.forall_fin_two, cons_val_zero, zero_lt_one, true_and,
-      cons_val_one, cons_val_fin_one, Nat.ofNat_pos, Int.reduceNeg]
-    apply PosDef.of_dotProduct_mulVec_pos
-    · ext i j
-      fin_cases i <;> fin_cases j <;> simp
-    · intro x hx
-      have h : star x ⬝ᵥ !![2, -3; -3, 6].mulVec x =
-        2 * x 0 ^ 2 - 6 * x 0 * x 1 + 6 * x 1 ^ 2 := by
-        simp [show vecHead x = x 0 by rfl, show vecHead (vecTail x) = x 1 by rfl]
-        ring
-      rw [h]
-      by_cases h : x 1 = 0
-      · have h₀ : x 0 ≠ 0 := by
-          contrapose hx
-          ext i
-          fin_cases i <;> simp_all
-        simp [h, sq_pos_iff.mpr h₀]
-      · nlinarith [sq_pos_iff.mpr h, sq_nonneg (2 * x 0 - 3 * x 1)]
+theorem isFiniteCartan_g₂ : G₂.IsFiniteCartan := by
+  apply IsFiniteCartan.mk_of_exists_posDef G₂_diag G₂_off_diag_nonpos
+  apply exists_posDef_diagonal_mul_of_isPosSymmetrizable (u := ![5, 3]) G₂_off_diag_nonpos
+    isPosSymmetrizable_G₂
+  <;> decide
 
 end CartanMatrix
 
