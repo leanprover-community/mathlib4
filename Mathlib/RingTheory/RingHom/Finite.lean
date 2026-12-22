@@ -125,11 +125,9 @@ theorem RingHom.finite_ofLocalizationSpan : RingHom.OfLocalizationSpan @RingHom.
   exact le_iSup (fun x : s => Submodule.span R (sf x : Set S)) r hn₂
 
 open TensorProduct in
-/-- `S` is a finite `R`-algebra if for every prime `p` of `R` there exists `r ∉ p` such that `Sᵣ`
-is a finite `Rᵣ`-algebra. -/
 lemma Module.Finite.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
       Module.Finite (Localization.Away r) (Localization.Away r ⊗[R] S)) :
     Module.Finite R S := by
   simp_rw [← RingHom.finite_algebraMap] at H ⊢
-  exact RingHom.finite_ofLocalizationSpan.of_exists_of_isPrime' RingHom.finite_respectsIso H
+  exact RingHom.finite_ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.finite_respectsIso H

@@ -91,11 +91,9 @@ lemma Etale.iff_flat_and_formallyUnramified {f : R →+* S} :
 end RingHom
 
 open TensorProduct in
-/-- `S` is étale over `R` if for every prime `p` of `R` there exists `r ∉ p` such that `Sᵣ` is
-étale over `Rᵣ`. -/
 lemma Algebra.Etale.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
       Algebra.Etale (Localization.Away r) (Localization.Away r ⊗[R] S)) :
     Algebra.Etale R S := by
   simp_rw [← RingHom.etale_algebraMap] at H ⊢
-  exact RingHom.Etale.ofLocalizationSpan.of_exists_of_isPrime' RingHom.Etale.respectsIso H
+  exact RingHom.Etale.ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.Etale.respectsIso H
