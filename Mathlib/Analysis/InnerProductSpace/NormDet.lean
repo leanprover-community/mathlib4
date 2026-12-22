@@ -287,7 +287,8 @@ theorem _root_.ContinuousLinearMap.normDet_sq [CompleteSpace V] (f : U →L[𝕜
     conv_rhs => rw [hf]
     rw [ContinuousLinearMap.adjoint_comp, ← ContinuousLinearMap.comp_assoc,
       ContinuousLinearMap.comp_assoc (ContinuousLinearMap.adjoint _),
-      f.range.subtypeₗᵢ.adjoint_comp_self, ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id,
+      f.range.subtypeₗᵢ.adjoint_comp_toContinuousLinearMap, ContinuousLinearMap.one_def,
+      ContinuousLinearMap.comp_id,
       ContinuousLinearMap.det, ContinuousLinearMap.toLinearMap_comp, ← det_toMatrix bu.toBasis,
       toMatrix_comp bu.toBasis b.toBasis bu.toBasis, ← ContinuousLinearMap.adjoint_toLinearMap,
       toMatrix_adjoint, f.toLinearMap.normDet_eq_norm_det_toMatrix_rangeRestrict bu b]
