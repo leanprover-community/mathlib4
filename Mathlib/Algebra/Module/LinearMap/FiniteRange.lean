@@ -5,8 +5,8 @@ Authors: Patrick Massot, Anatole Dedecker, Yongxi Lin
 -/
 module
 
-public import Mathlib.RingTheory.Finiteness.Cofinite
 public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.RingTheory.Finiteness.Cofinite
 
 /-!
 # `HasFiniteRange` predicate on linear maps, and the associated equivalence relation
@@ -20,7 +20,7 @@ In this file, we define:
   is always stable by addition, whereas `HasFiniteRange` might not be. The two notions agree
   over noetherian rings (hence, in particular, over fields).
 * `LinearMap.finiteRange`: the submodule of `E →ₗ[K] F` consisting of linear maps with
-  *noetherian* ranges. We allow ourself this slightly abusive name because the more natural
+  _noetherian_ ranges. We allow ourself this slightly abusive name because the more natural
   definition (the submodule of linear maps with finitely generated ranges) only makes sense over a
   noetherian ring, in which case the two notions agree.
 * `LinearMap.FiniteRangeSetoid.setoid`: the setoid on `E →ₗ[K] F` associated to
@@ -34,7 +34,6 @@ In this file, we define:
   so opening this scope allows this relation to be denoted by `≈`.
 * `LinearMap.IsQuasiInverse`: two linear maps `u` and `v` are **quasi-inverses** if we have
   `u ∘ₗ v ≈ id` and `v ∘ₗ u ≈ id` modulo linear maps with noetherian ranges.
-
 -/
 
 @[expose] public section
@@ -43,7 +42,7 @@ open LinearMap Submodule Module
 
 namespace LinearMap
 
-variable {K V V' V₂ V₂' V₃ : Type*}
+variable {K V V₂ V₃ : Type*}
 
 section Semiring
 
@@ -219,13 +218,15 @@ variable [CommRing K]
 
 namespace FiniteRangeSetoid
 
-/-- This is the equivalence relation on linear maps such that `u ≈ v` precisely
+/--
+This is the equivalence relation on linear maps such that `u ≈ v` precisely
 when `u - v` is a linear map with noetherian range. We allow ourself this slightly abusive name
 because the more natural definition (`u - v` has finitely generated range) only yields a
 well-behaved relation (more precisely, an additive congruence relation compatible with composition
 on both sides) over a noetherian ring, in which case the two notions agree.
 
-This setoid is declared as an instance in scope `LinearMap.FiniteRangeSetoid`. -/
+This setoid is declared as an instance in scope `LinearMap.FiniteRangeSetoid`.
+-/
 scoped instance setoid : Setoid (V →ₗ[K] V₂) := (LinearMap.finiteRange K V V₂).quotientRel
 
 lemma equiv_iff_hasNoetherianRange {u v : V →ₗ[K] V₂} : u ≈ v ↔ (u - v).HasNoetherianRange :=
@@ -234,6 +235,17 @@ lemma equiv_iff_hasNoetherianRange {u v : V →ₗ[K] V₂} : u ≈ v ↔ (u - v
 lemma equiv_iff_hasFiniteRange [IsNoetherianRing K] {u v : V →ₗ[K] V₂} :
     u ≈ v ↔ (u - v).HasFiniteRange := by
   rw [equiv_iff_hasNoetherianRange, hasNoetherianRange_iff_hasFiniteRange]
+
+lemma equiv_zero_iff_hasNoetherianRange {u : V →ₗ[K] V₂} : u ≈ 0 ↔ u.HasNoetherianRange := by
+  simp [equiv_iff_hasNoetherianRange]
+
+alias ⟨_, _root_.LinearMap.HasNoetherianRange.equiv_zero⟩ := equiv_zero_iff_hasNoetherianRange
+
+lemma equiv_zero_iff_hasFiniteRange [IsNoetherianRing K] {u : V →ₗ[K] V₂} :
+    u ≈ 0 ↔ u.HasFiniteRange := by
+  simp [equiv_iff_hasFiniteRange]
+
+alias ⟨_, _root_.LinearMap.HasFiniteRange.equiv_zero⟩ := equiv_zero_iff_hasFiniteRange
 
 lemma equiv_iff_isNoetherian_quotient_eqLocus {u v : V →ₗ[K] V₂} :
     u ≈ v ↔ IsNoetherian K (V ⧸ eqLocus u v) := by
@@ -268,6 +280,23 @@ lemma equiv_comp_left {u v : V →ₗ[K] V₂} {u' : V₂ →ₗ[K] V₃} (h : u
 lemma equiv_comp {u v : V →ₗ[K] V₂} {u' v' : V₂ →ₗ[K] V₃} (h : u ≈ v) (h' : u' ≈ v') :
     u' ∘ₗ u ≈ v' ∘ₗ v := by
   grw [equiv_comp_right h', equiv_comp_left h]
+
+lemma projection_equiv_zero_iff_isNoetherian {S T : Submodule K V} (hST : IsCompl S T) :
+    S.projection T hST ≈ 0 ↔ IsNoetherian K S := by
+  rw [equiv_zero_iff_hasNoetherianRange, hasNoetherianRange_iff_range, range_projection]
+
+lemma projection_equiv_zero {S T : Submodule K V} [IsNoetherian K S] (hST : IsCompl S T) :
+    S.projection T hST ≈ 0 :=
+  projection_equiv_zero_iff_isNoetherian hST |>.mpr inferInstance
+
+lemma projection_equiv_id_iff_isNoetherian {S T : Submodule K V} (hST : IsCompl S T) :
+    S.projection T hST ≈ id ↔ IsNoetherian K T := by
+  rw [Setoid.comm, equiv_iff_hasNoetherianRange, ← projection_eq_id_sub_projection,
+    hasNoetherianRange_iff_range, range_projection]
+
+lemma projection_equiv_id {S T : Submodule K V} [IsNoetherian K T] (hST : IsCompl S T) :
+    S.projection T hST ≈ id :=
+  projection_equiv_id_iff_isNoetherian hST |>.mpr inferInstance
 
 end FiniteRangeSetoid
 
@@ -311,6 +340,10 @@ lemma IsLeftQuasiInverse.equiv {u : V₃ →ₗ[K] V₂} {v : V₂ →ₗ[K] V�
 
 lemma IsRightQuasiInverse.equiv {u : V₃ →ₗ[K] V₂} {v : V₂ →ₗ[K] V₃}
     (h : u.IsRightQuasiInverse v) : v ∘ₗ u ≈ .id := h
+
+lemma _root_.LinearEquiv.isQuasiInverse (e : V ≃ₗ[K] V₂) :
+    e.symm.IsQuasiInverse e := by
+  simp [IsQuasiInverse, IsLeftQuasiInverse, IsRightQuasiInverse]
 
 @[symm]
 lemma IsQuasiInverse.symm {u : V₃ →ₗ[K] V₂} {v : V₂ →ₗ[K] V₃}
@@ -431,6 +464,17 @@ lemma IsQuasiInverse.of_comp_right {u : V →ₗ[K] V₂} {v : V₂ →ₗ[K] V�
     (hw : w.IsQuasiInverse (v ∘ₗ u)) :
     (w ∘ₗ v).IsQuasiInverse u :=
   ⟨hw.1, IsRightQuasiInverse.of_comp_right hv.1 hw.2⟩
+
+lemma isQuasiInverse_subtype_projectionOnto_iff {S T : Submodule K V} (hST : IsCompl S T) :
+    IsQuasiInverse S.subtype (S.projectionOnto T hST) ↔ IsNoetherian K T := by
+  rw [IsQuasiInverse, and_iff_left (by simp [IsRightQuasiInverse, projectionOnto_comp_subtype]),
+    IsLeftQuasiInverse, ← projection,
+    FiniteRangeSetoid.projection_equiv_id_iff_isNoetherian hST]
+
+lemma isQuasiInverse_subtype_projectionOnto {S T : Submodule K V} [IsNoetherian K T]
+    (hST : IsCompl S T) :
+    IsQuasiInverse S.subtype (S.projectionOnto T hST) :=
+  isQuasiInverse_subtype_projectionOnto_iff hST |>.mpr inferInstance
 
 end QuasiInverse
 

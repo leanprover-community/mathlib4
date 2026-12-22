@@ -6,36 +6,35 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.Computability.Encoding
-public import Mathlib.Logic.Small.List
 public import Mathlib.ModelTheory.Syntax
 public import Mathlib.SetTheory.Cardinal.Arithmetic
+
+import Mathlib.Logic.Small.List
 
 /-!
 # Encodings and Cardinality of First-Order Syntax
 
 ## Main Definitions
 
-- `FirstOrder.Language.Term.encoding` encodes terms as lists.
-- `FirstOrder.Language.BoundedFormula.encoding` encodes bounded formulas as lists.
+* `FirstOrder.Language.Term.encoding` encodes terms as lists.
+* `FirstOrder.Language.BoundedFormula.encoding` encodes bounded formulas as lists.
 
 ## Main Results
 
-- `FirstOrder.Language.Term.card_le` shows that the number of terms in `L.Term α` is at most
+* `FirstOrder.Language.Term.card_le` shows that the number of terms in `L.Term α` is at most
   `max ℵ₀ # (α ⊕ Σ i, L.Functions i)`.
-- `FirstOrder.Language.BoundedFormula.card_le` shows that the number of bounded formulas in
+* `FirstOrder.Language.BoundedFormula.card_le` shows that the number of bounded formulas in
   `Σ n, L.BoundedFormula α n` is at most
   `max ℵ₀ (Cardinal.lift.{max u v} #α + Cardinal.lift.{u'} L.card)`.
 
 ## TODO
 
-- `Primcodable` instances for terms and formulas, based on the `encoding`s
-- Computability facts about term and formula operations, to set up a computability approach to
+* `Primcodable` instances for terms and formulas, based on the `encoding`s
+* Computability facts about term and formula operations, to set up a computability approach to
   incompleteness
-
 -/
 
 @[expose] public section
-
 
 universe u v w u'
 
@@ -48,7 +47,7 @@ variable {α : Type u'}
 
 open FirstOrder Cardinal
 
-open Computability List Structure Fin
+open Computability List Fin
 
 namespace Term
 
@@ -93,8 +92,7 @@ theorem listDecode_encode_list (l : List (L.Term α)) :
 
 /-- An encoding of terms as lists. -/
 @[simps]
-protected def encoding : Encoding (L.Term α) where
-  Γ := α ⊕ (Σ i, L.Functions i)
+protected def encoding : Encoding (L.Term α) (α ⊕ (Σ i, L.Functions i)) where
   encode := listEncode
   decode l := (listDecode l).head?.join
   decode_encode t := by
@@ -175,7 +173,6 @@ def sigmaAll : (Σ n, L.BoundedFormula α n) → Σ n, L.BoundedFormula α n
   | ⟨n + 1, φ⟩ => ⟨n, φ.all⟩
   | _ => default
 
-
 @[simp]
 lemma sigmaAll_apply {n} {φ : L.BoundedFormula α (n + 1)} :
     sigmaAll ⟨n + 1, φ⟩ = ⟨n, φ.all⟩ := rfl
@@ -227,7 +224,7 @@ theorem listDecode_encode_list (l : List (Σ n, L.BoundedFormula α n)) :
   | falsum => intro l; rw [listEncode, singleton_append, listDecode]
   | equal =>
     intro l
-    rw [listEncode, cons_append, cons_append, listDecode, dif_pos]
+    rw [listEncode, cons_append, cons_append, listDecode, dite_eq_left]
     · simp only [eq_mp_eq_cast, cast_eq, nil_append]
     · simp only
   | @rel φ_n φ_l φ_R ts =>
@@ -239,14 +236,14 @@ theorem listDecode_encode_list (l : List (Σ n, L.BoundedFormula α n)) :
       intro i
       simp only [Option.join, map_append, map_map, getElem?_fin, id, Option.bind_eq_some_iff,
         getElem?_eq_some_iff, length_append, length_map, length_finRange, exists_eq_right]
-      refine ⟨lt_of_lt_of_le i.2 le_self_add, ?_⟩
+      refine ⟨lt_of_lt_of_le i.isLt le_self_add, ?_⟩
       rw [getElem_append_left, getElem_map]
       · simp only [getElem_finRange, cast_mk, Fin.eta, Function.comp_apply, Sum.getLeft?_inl]
       · simp only [length_map, length_finRange, is_lt]
-    rw [dif_pos]
+    rw [dite_eq_left]
     swap
     · exact fun i => Option.isSome_iff_exists.2 ⟨⟨_, ts i⟩, h i⟩
-    rw [dif_pos]
+    rw [dite_eq_left]
     swap
     · intro i
       obtain ⟨h1, h2⟩ := Option.eq_some_iff_get_eq.1 (h i)
@@ -262,21 +259,21 @@ theorem listDecode_encode_list (l : List (Σ n, L.BoundedFormula α n)) :
     rw [length_map, length_finRange]
   | imp _ _ ih1 ih2 =>
     intro l
-    simp only [] at *
+    simp only at *
     rw [listEncode, List.append_assoc, cons_append, listDecode]
     simp only [ih1, ih2, length_cons, le_add_iff_nonneg_left, _root_.zero_le, ↓reduceDIte,
       getElem_cons_zero, getElem_cons_succ, sigmaImp_apply, drop_succ_cons, drop_zero]
   | all _ ih =>
     intro l
-    simp only [] at *
+    simp only at *
     rw [listEncode, cons_append, listDecode]
     simp only [ih, length_cons, le_add_iff_nonneg_left, _root_.zero_le, ↓reduceDIte,
       getElem_cons_zero, sigmaAll_apply, drop_succ_cons, drop_zero]
 
 /-- An encoding of bounded formulas as lists. -/
 @[simps]
-protected def encoding : Encoding (Σ n, L.BoundedFormula α n) where
-  Γ := (Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)
+protected def encoding : Encoding (Σ n, L.BoundedFormula α n)
+    ((Σ k, L.Term (α ⊕ Fin k)) ⊕ ((Σ n, L.Relations n) ⊕ ℕ)) where
   encode φ := φ.2.listEncode
   decode l := (listDecode l)[0]?
   decode_encode φ := by
@@ -292,8 +289,7 @@ theorem listEncode_sigma_injective :
 theorem card_le : #(Σ n, L.BoundedFormula α n) ≤
     max ℵ₀ (Cardinal.lift.{max u v} #α + Cardinal.lift.{u'} L.card) := by
   refine lift_le.1 (BoundedFormula.encoding.card_le_card_list.trans ?_)
-  rw [encoding_Γ, mk_list_eq_max_mk_aleph0, lift_max, lift_aleph0, lift_max, lift_aleph0,
-    max_le_iff]
+  rw [mk_list_eq_max_mk_aleph0, lift_max, lift_aleph0, lift_max, lift_aleph0, max_le_iff]
   refine ⟨?_, le_max_left _ _⟩
   rw [mk_sum, Term.card_sigma, mk_sum, ← add_eq_max le_rfl, mk_sum, mk_nat]
   simp only [lift_add, lift_lift, lift_aleph0]
@@ -323,7 +319,7 @@ instance : Countable (Σ n, L.BoundedFormula α n) := by
 
 instance : Countable (L.Formula α) :=
   (Function.Injective.countable
-    (f := fun φ => (⟨0, φ⟩ : Σ n, L.BoundedFormula α n))) <| sigma_mk_injective
+    (f := fun φ => (⟨0, φ⟩ : Σ n, L.BoundedFormula α n))) sigma_mk_injective
 
 end Countable
 

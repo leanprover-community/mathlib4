@@ -5,13 +5,14 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Init
+public meta import Lean.Elab.ConfigEval
 public meta import Lean.Elab.Eval
 public meta import Lean.Elab.Tactic.ElabTerm
-public meta import Lean.Elab.ConfigEval
+public import Mathlib.Init
 
 /-!
 # The `applyWith` tactic
+
 The `applyWith` tactic is like `apply`, but allows passing a custom configuration to the underlying
 `apply` operation.
 -/
@@ -21,7 +22,8 @@ public meta section
 namespace Mathlib.Tactic
 open Lean Parser Meta Elab Tactic Term
 
-/-- A configuration with at least one configuration option.
+/--
+A configuration with at least one configuration option.
 
 In comparison, `optConfig` allows zero or more options.
 -/
