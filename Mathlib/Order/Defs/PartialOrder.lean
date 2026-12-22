@@ -236,21 +236,21 @@ lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := by
 
 /-- This typeclass allows automatic deduction of order properties
 for types equipped with the discrete order. -/
-class IsSymmetricOrder (α : Type*) [LE α] extends Std.Symm (‹LE α›.le)
+class IsSymmOrder (α : Type*) [LE α] extends Std.Symm (‹LE α›.le)
 
-section IsSymmetricOrder
+section IsSymmOrder
 
-to_dual_for IsSymmetricOrder.toSymm := ⟨fun a b ↦ self.symm b a⟩
+to_dual_for IsSymmOrder.toSymm := ⟨fun a b ↦ self.symm b a⟩
 
 @[to_dual eq_of_ge]
-theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmetricOrder α]
+theorem eq_of_le {α : Type*} [PartialOrder α] [IsSymmOrder α]
     {a b : α} (hab : a ≤ b) : a = b :=
-  ‹PartialOrder α›.le_antisymm a b hab (‹IsSymmetricOrder α›.symm a b hab)
+  ‹PartialOrder α›.le_antisymm a b hab (‹IsSymmOrder α›.symm a b hab)
 
 @[to_dual ge_iff_eq]
-theorem le_iff_eq {α : Type*} [PartialOrder α] [IsSymmetricOrder α] {a b : α} : a ≤ b ↔ a = b :=
+theorem le_iff_eq {α : Type*} [PartialOrder α] [IsSymmOrder α] {a b : α} : a ≤ b ↔ a = b :=
   ⟨ eq_of_le (a := a) (b := b) , le_of_eq ⟩
 
-end IsSymmetricOrder
+end IsSymmOrder
 
 end PartialOrder

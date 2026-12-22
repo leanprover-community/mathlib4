@@ -46,22 +46,22 @@ instance PartialOrder.instBot : Bot (PartialOrder α) where
 
 @[simp] theorem bot_le_iff_eq {x y : α} : (⊥ : PartialOrder α).le x y ↔ x = y := Iff.rfl
 
-instance : @IsSymmetricOrder α ⊥ :=
-  @IsSymmetricOrder.mk α (⊥ : Preorder α) (fun _ _ hab ↦ hab.symm)
+instance : @IsSymmOrder α ⊥ :=
+  @IsSymmOrder.mk α (⊥ : Preorder α) (fun _ _ hab ↦ hab.symm)
 
-namespace IsSymmetricOrder
+namespace IsSymmOrder
 
 variable [Preorder α]
 
-theorem of_not_lt (h : ∀ a b : α, ¬ (a < b)) : IsSymmetricOrder α where
+theorem of_not_lt (h : ∀ a b : α, ¬ (a < b)) : IsSymmOrder α where
   symm a b hab := by
     by_contra hba
     exact h a b (lt_of_le_not_ge hab hba)
 
-theorem of_antichain (h : IsAntichain (· < ·) (.univ : Set α)) : IsSymmetricOrder α :=
+theorem of_antichain (h : IsAntichain (· < ·) (.univ : Set α)) : IsSymmOrder α :=
   of_not_lt fun a b hab ↦ h (Set.mem_univ a) (Set.mem_univ b) (ne_of_lt hab) hab
 
-variable [IsSymmetricOrder α]
+variable [IsSymmOrder α]
 
 theorem not_lt (a b : α) : ¬ (a < b) :=
   fun hab ↦ not_le_of_gt hab (symm hab.le)
@@ -69,4 +69,4 @@ theorem not_lt (a b : α) : ¬ (a < b) :=
 theorem antichain (s : Set α) : IsAntichain (α := α) (· < ·) s :=
   fun a _ b _ _ ↦ not_lt a b
 
-end IsSymmetricOrder
+end IsSymmOrder
