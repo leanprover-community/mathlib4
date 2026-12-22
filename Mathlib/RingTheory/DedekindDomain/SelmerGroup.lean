@@ -164,7 +164,7 @@ scoped notation:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
 
 open Lean PrettyPrinter.Delaborator SubExpr in
 /-- Pretty printer for the notation `K⟮S, n⟯` for `IsDedekindDomain.selmerGroup`. -/
-@[app_delab selmerGroup]
+@[scoped app_delab selmerGroup]
 meta def delabSelmerGroup : Delab :=
   whenNotPPOption getPPExplicit <| whenPPOption getPPNotation <| withOverApp 9 do
     `($(← withNaryArg 3 delab)⟮$(← withNaryArg 7 delab), $(← withNaryArg 8 delab)⟯)

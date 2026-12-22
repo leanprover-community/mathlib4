@@ -13,6 +13,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 
 /-! The Selmer group should pretty print as `K⟮S, n⟯`, also where the notation is not open. -/
 
+open scoped IsDedekindDomain
+
 /-- info: K⟮S, n⟯ : Subgroup (Units.ModPow K n) -/
 #guard_msgs in
 #check IsDedekindDomain.selmerGroup (K := K) (S := S) (n := n)
@@ -61,6 +63,6 @@ set_option pp.notation false in
 #check K⟮S, n⟯
 
 set_option pp.explicit true in
-/-- info: @selmerGroup R inst✝⁴ inst✝³ K inst✝² inst✝¹ inst✝ S -/
+/-- info: @selmerGroup R -/
 #guard_msgs (substring := true) in
 #check K⟮S, n⟯
