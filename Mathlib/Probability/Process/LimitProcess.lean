@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Process.Filtration
 public import Mathlib.Probability.Process.Indistinguishable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limit of a stochastic process
 
@@ -46,7 +49,7 @@ variable {ι Ω E F G : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω} [Topolog
 
 section HasLimitProcess
 
-/-! ### `HasLimitProcess` predicate -/
+/-! ## `HasLimitProcess` predicate -/
 
 /-- A stochastic process `X` satisfies `𝓕.HasLimitProcess X P` if it converges `P`-almost surely
 towards a `⨆ t, 𝓕 t`-strongly measurable random variable. -/
@@ -144,7 +147,7 @@ end HasLimitProcess
 
 section limitProcess
 
-/-! ### The limit of a process -/
+/-! ## The limit of a process -/
 
 section Def
 
@@ -300,10 +303,11 @@ end Preserved
 /-- If a stochastic process is bounded in `Lp` then its limit is in `Lp`. -/
 theorem memLp_limitProcess_of_eLpNorm_bdd {p : ℝ≥0∞} {F : Type*} [SeminormedAddGroup F]
     {𝓕 : Filtration ℕ mΩ} {X : ℕ → Ω → F} (hfm : ∀ n, AEStronglyMeasurable (X n) P)
-    (hbdd : ⨆ n, eLpNorm (X n) p P < ∞) : MemLp (limitProcess X 𝓕 P) p P := by
+    (hbdd : ⨆ n, eLpNorm (X n) p P < ∞) (hp : p ≠ 0) : MemLp (limitProcess X 𝓕 P) p P := by
   rw [limitProcess]
   split_ifs with h
   swap; · exact .zero
+  rw [memLp_iff_eLpNorm_of_ne_zero hp]
   refine (Lp.eLpNorm_lim_le_liminf_eLpNorm hfm _ ?_ (Classical.choose_spec h).2).trans_lt ?_
   · exact StronglyMeasurable.aestronglyMeasurable
       ((Classical.choose_spec h).1.mono (sSup_le fun m ⟨n, hn⟩ ↦ hn ▸ 𝓕.le _))

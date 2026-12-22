@@ -5,21 +5,31 @@ Authors: Rémy Degenne, Nick Kuhn, Yongxi Lin, Rohit Manokaran, Etienne Marion, 
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Order.LeftRightLim
+
+import Mathlib.Topology.MetricSpace.Bounded
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Càdlàg functions
 
-This file defines *càdlàg functions*, i.e. right-continuous functions with left limits. These
+This file defines _càdlàg functions_, i.e. right-continuous functions with left limits. These
 are for instance a common hypothesis made on stochastic processes.
 
-Using the `to_dual` machinery we also define *càglàd functions* (left-continuous with right limits).
+Using the `to_dual` machinery we also define _càglàd functions_ (left-continuous with right limits).
 -/
 
 @[expose] public section
 
 open Filter TopologicalSpace Bornology Set
 open scoped Topology ENNReal
+
+-- Allow `to_fun` to eta-expand `g ∘ f`. Ideally, `Function.comp_def` would be a global pull lemma
+-- instead, which is not supported yet: see https://github.com/leanprover-community/mathlib4/issues/40183.
+attribute [local push ←] Function.comp_def
 
 variable {X Y : Type*} [TopologicalSpace X] {f g : X → Y}
 
@@ -29,8 +39,8 @@ variable [Preorder X] [TopologicalSpace Y]
 
 /- TODO: Cannot tag this with `fun_prop` because it fails when tagging a lemma
 because of `to_dual`. -/
-/-- A function `f` is *right-continuous* if for any `a`, `f x → f a` when `x → a` and `x > a`. -/
-@[to_dual /-- A function `f` is *left-continuous* if for any `a`, `f x → f a` when `x → a`
+/-- A function `f` is _right-continuous_ if for any `a`, `f x → f a` when `x → a` and `x > a`. -/
+@[to_dual /-- A function `f` is _left-continuous_ if for any `a`, `f x → f a` when `x → a`
 and `x < a`. -/]
 def IsRightContinuous (f : X → Y) :=
   ∀ a, ContinuousWithinAt f (Set.Ioi a) a
@@ -97,9 +107,9 @@ section IsRightContinuousOn
 
 variable {s t : Set X}
 
-/-- A function `f` is *right-continuous on* a set `s` if for any `a ∈ s`, `f x → f a` when
+/-- A function `f` is _right-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a` when
 `x → a` with `x ∈ s` and `x > a`. -/
-@[to_dual /-- A function `f` is *left-continuous on* a set `s` if for any `a ∈ s`, `f x → f a`
+@[to_dual /-- A function `f` is _left-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a`
 when `x → a` with `x ∈ s` and `x < a`. -/]
 def IsRightContinuousOn (f : X → Y) (s : Set X) : Prop :=
   ∀ a ∈ s, ContinuousWithinAt f (s ∩ Ioi a) a
@@ -217,12 +227,12 @@ lemma IsRightContinuousOn.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul
 
 end IsRightContinuousOn
 
-/-- A function is *càglàd* if it is left-continuous and has right limits. -/
+/-- A function is _càglàd_ if it is left-continuous and has right limits. -/
 structure IsCaglad (f : X → Y) : Prop where
   isLeftContinuous : IsLeftContinuous f
   tendsto_nhdsGT : ∀ x, ∃ l, Tendsto f (𝓝[>] x) (𝓝 l)
 
-/-- A function is *càdlàg* if it is right-continuous and has left limits. -/
+/-- A function is _càdlàg_ if it is right-continuous and has left limits. -/
 @[to_dual existing]
 structure IsCadlag (f : X → Y) : Prop where
   isRightContinuous : IsRightContinuous f
@@ -301,6 +311,28 @@ lemma IsCadlag.tendsto_nhdsLT_leftLim [OrderTopology X] (hf : IsCadlag f) (x : X
     Tendsto f (𝓝[<] x) (𝓝 (f.leftLim x)) :=
   tendsto_leftLim_of_tendsto (hf.tendsto_nhdsLT x)
 
+/-- The image of a set of a second-countable linear order under a right-continuous function is a
+separable space. -/
+@[to_dual /-- The image of a set of a second-countable linear order under a left-continuous function
+is a separable space. -/]
+lemma IsRightContinuousOn.separableSpace_image [OrderTopology X] [SecondCountableTopology X]
+    {s : Set X} (hf : IsRightContinuousOn f s) : SeparableSpace (f '' s) := by
+  obtain ⟨d, hds, hdc, hd⟩ := exists_countable_subset_mem_closure_inter_Ici s
+  refine ⟨Subtype.val ⁻¹' (f '' d), (hdc.image _).preimage Subtype.val_injective, ?_⟩
+  rw [Subtype.dense_iff, Subtype.image_preimage_coe,
+    Set.inter_eq_self_of_subset_right (Set.image_mono hds)]
+  rintro _ ⟨x, hxs, rfl⟩
+  refine closure_mono (s := f '' (d ∩ Set.Ici x)) (Set.image_mono Set.inter_subset_left) ?_
+  exact ((isRightContinuousOn_iff_continuousWithinAt_inter_Ici.1 hf x hxs).mono
+    (Set.inter_subset_inter_left _ hds)).mem_closure_image (hd x hxs)
+
+/-- The range of a right-continuous function on a second-countable linear order is separable. -/
+@[to_dual /-- The range of a left-continuous function on a second-countable linear order is
+separable. -/]
+lemma IsRightContinuous.separableSpace_range [OrderTopology X] [SecondCountableTopology X]
+    (hf : IsRightContinuous f) : SeparableSpace (Set.range f) :=
+  Set.image_univ ▸ hf.isRightContinuousOn.separableSpace_image
+
 end LinearOrder
 
 section PseudoMetricSpace
@@ -310,10 +342,10 @@ variable [LinearOrder X] [PseudoMetricSpace Y]
 /-- A càdlàg function is locally bounded. -/
 @[to_dual /-- A càglàd function is locally bounded. -/]
 lemma IsCadlag.isLocallyBounded (hf : IsCadlag f) (x : X) : ∃ t ∈ 𝓝 x, IsBounded (f '' t) := by
-  obtain ⟨l, hl⟩ := hf.2 x
+  obtain ⟨l, hl⟩ := hf.tendsto_nhdsLT x
   obtain ⟨-, ⟨⟨A, ⟨hA, ⟨W, hW, rfl⟩⟩⟩, hAW⟩⟩ := Metric.exists_isBounded_image_of_tendsto hl
   obtain ⟨-, ⟨⟨B, ⟨hB, ⟨R, hR, rfl⟩⟩⟩, hBR⟩⟩ :=
-    Metric.exists_isBounded_image_of_tendsto (hf.1 x).tendsto
+    Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hA hB, ?_⟩
   apply ((hAW.union hBR).union (isBounded_singleton (x := f x))).subset
   rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩

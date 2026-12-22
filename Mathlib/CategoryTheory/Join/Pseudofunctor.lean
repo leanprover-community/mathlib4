@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Join.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudofunctoriality of categorical joins
 
@@ -29,7 +32,6 @@ open CategoryTheory.Functor
 
 section
 variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* D]
-
 
 variable (A) in
 /-- The structural isomorphism for composition of `pseudofunctorRight`. -/

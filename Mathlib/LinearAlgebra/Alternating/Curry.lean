@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Currying alternating forms
 
@@ -26,7 +29,7 @@ namespace AlternatingMap
 
 /-- Given an alternating map `f` in `n+1` variables, split the first variable to obtain
 a linear map into alternating maps in `n` variables, given by `x ↦ (m ↦ f (Matrix.vecCons x m))`.
-It can be thought of as a map $Hom(\bigwedge^{n+1} M, N) \to Hom(M, Hom(\bigwedge^n M, N))$.
+It can be thought of as a map $`Hom(\bigwedge^{n+1} M, N) \to Hom(M, Hom(\bigwedge^n M, N))`.
 
 This is `MultilinearMap.curryLeft` for `AlternatingMap`. See also
 `AlternatingMap.curryLeftLinearMap`. -/

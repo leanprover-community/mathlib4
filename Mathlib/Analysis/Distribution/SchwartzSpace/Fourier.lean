@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 public import Mathlib.Analysis.Fourier.Inversion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fourier transform on Schwartz functions
 
@@ -17,6 +20,7 @@ functions, in `fourierTransformCLM`. It is also given as a continuous linear equ
 `fourierTransformCLE`.
 
 ## Main statements
+
 * `SchwartzMap.fderivCLM_fourier_eq`: The derivative of the Fourier transform is given by the
   Fourier transform of the multiplication with `-(2 * π * Complex.I) • innerSL ℝ`.
 * `SchwartzMap.lineDerivOp_fourier_eq`: The line derivative of the Fourier transform is given by the
@@ -44,7 +48,8 @@ variable
 
 section definition
 
-/-- The Fourier transform on a real inner product space, as a continuous linear map on the
+/--
+The Fourier transform on a real inner product space, as a continuous linear map on the
 Schwartz space.
 
 This definition is only to define the Fourier transform, use `FourierTransform.fourierCLM` instead.
@@ -224,9 +229,11 @@ variable
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
+/--
+The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_bilin_fourier_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (g ξ) = ∫ x, M (f x) (𝓕 g x) := by
   simpa using! VectorFourier.integral_bilin_fourierIntegral_eq_flip M (L := innerₗ V)
@@ -242,9 +249,11 @@ theorem integral_fourier_mul_eq (f : 𝓢(V, ℂ)) (g : 𝓢(V, ℂ)) :
     ∫ ξ, 𝓕 f ξ * g ξ = ∫ x, f x * 𝓕 g x :=
   integral_bilin_fourier_eq f g (.mul ℂ ℂ)
 
-/-- The inverse Fourier transform satisfies `∫ 𝓕⁻ f * g = ∫ f * 𝓕⁻ g`, i.e., it is self-adjoint.
+/--
+The inverse Fourier transform satisfies `∫ 𝓕⁻ f * g = ∫ f * 𝓕⁻ g`, i.e., it is self-adjoint.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_bilin_fourierInv_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕⁻ f ξ) (g ξ) = ∫ x, M (f x) (𝓕⁻ g x) := by
   convert! (integral_bilin_fourier_eq (𝓕⁻ f) (𝓕⁻ g) M).symm
@@ -266,12 +275,22 @@ theorem integral_sesq_fourier_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L�
   simpa [fourierInv_coe] using! VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip M
     (L := innerₗ V) continuous_fourierChar continuous_inner f.integrable g.integrable
 
-/-- Plancherel's theorem for Schwartz functions.
+/--
+Plancherel's theorem for Schwartz functions.
 
-Version where the inner product is replaced by a general sesquilinear form `M`. -/
+Version where the inner product is replaced by a general sesquilinear form `M`.
+-/
 theorem integral_sesq_fourier_fourier (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (𝓕 g ξ) = ∫ x, M (f x) (g x) := by
   simpa using integral_sesq_fourier_eq f (𝓕 g) M
+
+/-- Plancherel's theorem for Schwartz functions.
+
+Version for the inverse Fourier transform, where the inner product is replaced by a general
+sesquilinear form `M`. -/
+theorem integral_sesq_fourierInv_fourierInv (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
+    ∫ ξ, M (𝓕⁻ f ξ) (𝓕⁻ g ξ) = ∫ x, M (f x) (g x) := by
+  simpa using (integral_sesq_fourier_eq (𝓕⁻ f) g M).symm
 
 end fubini
 
@@ -295,6 +314,32 @@ theorem norm_fourier_Lp_top_leq_toLp_one (f : 𝓢(V, F)) :
   norm_toLp_top_le.trans (seminorm_le_bound ℝ 0 0 _ (by positivity)
     (by simpa using norm_fourier_apply_le_toLp_one f))
 
+theorem fourierTransform_toLp_one_eq (f : 𝓢(V, F)) :
+    Lp.fourierTransform (f.toLp 1) = (𝓕 f).toBoundedContinuousFunction := by
+  ext x
+  simpa [fourier_coe] using fourier_congr_ae (coeFn_toLp f (by simp) volume) x
+
+theorem norm_fourierInv_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
+    ‖𝓕⁻ f x‖ ≤ ‖f.toLp 1‖ := calc
+  _ = ‖∫ (v : V), 𝐞 (inner ℝ v x) • f v‖ := by rw [fourierInv_coe, Real.fourierInv_eq]
+  _ ≤ ∫ (v : V), ‖𝐞 (inner ℝ v x) • f v‖ := norm_integral_le_integral_norm _
+  _ = _ := by simp [norm_toLp_one]
+
+theorem norm_toBoundedContinuousFunction_fourierInv_le_toLp_one (f : 𝓢(V, F)) :
+    ‖(𝓕⁻ f).toBoundedContinuousFunction‖ ≤ ‖f.toLp 1‖ := by
+  rw [BoundedContinuousFunction.norm_le (by positivity)]
+  simpa using norm_fourierInv_apply_le_toLp_one f
+
+theorem norm_fourierInv_Lp_top_le_toLp_one (f : 𝓢(V, F)) :
+    ‖(𝓕⁻ f).toLp ⊤‖ ≤ ‖f.toLp 1‖ :=
+  norm_toLp_top_le.trans (seminorm_le_bound ℝ 0 0 _ (by positivity)
+    (by simpa using norm_fourierInv_apply_le_toLp_one f))
+
+theorem fourierTransformInv_toLp_one_eq (f : 𝓢(V, F)) :
+    Lp.fourierTransformInv (f.toLp 1) = (𝓕⁻ f).toBoundedContinuousFunction := by
+  ext x
+  simpa [fourierInv_coe] using fourierInv_congr_ae (coeFn_toLp f (by simp) volume) x
+
 end L1
 
 section L2
@@ -306,7 +351,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
     ∫ ξ, ⟪𝓕 f ξ, 𝓕 g ξ⟫ = ∫ x, ⟪f x, g x⟫ :=
   integral_sesq_fourier_fourier f g (innerSL ℂ)
 
-theorem integral_norm_sq_fourier (f : 𝓢(V, H)) :
+@[simp] theorem integral_norm_sq_fourier (f : 𝓢(V, H)) :
     ∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
   apply Complex.ofRealLI.injective
   simpa [← LinearIsometry.integral_comp_comm, inner_self_eq_norm_sq_to_K] using
@@ -318,6 +363,26 @@ theorem inner_fourier_toL2_eq (f g : 𝓢(V, H)) :
 @[simp] theorem norm_fourier_toL2_eq (f : 𝓢(V, H)) :
     ‖(𝓕 f).toLp 2‖ = ‖f.toLp 2‖ := by
   simp_rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), inner_fourier_toL2_eq]
+
+/-- Plancherel's theorem for Schwartz functions.
+
+Version for the inverse Fourier transform. -/
+@[simp] theorem integral_inner_fourierInv_fourierInv (f g : 𝓢(V, H)) :
+    ∫ ξ, ⟪𝓕⁻ f ξ, 𝓕⁻ g ξ⟫ = ∫ x, ⟪f x, g x⟫ :=
+  integral_sesq_fourierInv_fourierInv f g (innerSL ℂ)
+
+@[simp] theorem integral_norm_sq_fourierInv (f : 𝓢(V, H)) :
+    ∫ ξ, ‖𝓕⁻ f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
+  apply Complex.ofRealLI.injective
+  simpa [← LinearIsometry.integral_comp_comm, inner_self_eq_norm_sq_to_K] using
+    integral_inner_fourierInv_fourierInv f f
+
+theorem inner_fourierInv_toL2_eq (f g : 𝓢(V, H)) :
+    ⟪(𝓕⁻ f).toLp 2, (𝓕⁻ g).toLp 2⟫ = ⟪f.toLp 2, g.toLp 2⟫ := by simp
+
+@[simp] theorem norm_fourierInv_toL2_eq (f : 𝓢(V, H)) :
+    ‖(𝓕⁻ f).toLp 2‖ = ‖f.toLp 2‖ := by
+  simp_rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), inner_fourierInv_toL2_eq]
 
 end L2
 

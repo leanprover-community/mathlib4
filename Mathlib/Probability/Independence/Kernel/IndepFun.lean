@@ -327,7 +327,6 @@ theorem indepFun_iff_compProd_map_prod_eq_compProd_prod_map_map
 section iIndepFun
 variable {β : ι → Type*} {m : ∀ i, MeasurableSpace (β i)} {f : ∀ i, Ω → β i}
 
-
 /-- If `f` is a family of mutually independent random variables (`iIndepFun m f μ`) and `S, T` are
 two disjoint index sets, then the tuple formed by `f i` for `i ∈ S` is independent of the
 tuple `(f i)_i` for `i ∈ T`. -/
@@ -413,9 +412,9 @@ theorem iIndepFun.indepFun_set (S T : Set ι) (hST : Disjoint S T)
     Finset.prod_union, Finset.prod_image (by simp), Finset.prod_image (by simp)]
   · congr 1
     · refine Finset.prod_congr rfl fun i hi => ?_
-      rw [h_sets_t'_univ i.2, Set.inter_univ]
+      rw [h_sets_t'_univ i.property, Set.inter_univ]
     · refine Finset.prod_congr rfl fun i hi => ?_
-      rw [h_sets_s'_univ i.2, Set.univ_inter]
+      rw [h_sets_s'_univ i.property, Set.univ_inter]
   · rw [Finset.disjoint_iff_inter_eq_empty]
     grind
 

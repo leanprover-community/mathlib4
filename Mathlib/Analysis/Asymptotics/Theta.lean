@@ -6,8 +6,9 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
-public import Mathlib.Analysis.Asymptotics.Prod
 public import Mathlib.Analysis.Normed.Module.Basic
+
+import Mathlib.Analysis.Asymptotics.Prod
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -21,13 +22,11 @@ given by `f =Θ[l] g ↔ f =O[l] g ∧ g =O[l] f`.
 
 public section
 
-
 open Filter
 
 open scoped Topology
 
 namespace Asymptotics
-
 
 variable {α : Type*} {β : Type*} {E : Type*} {F : Type*} {G : Type*} {E' : Type*}
   {F' : Type*} {G' : Type*} {E'' : Type*} {F'' : Type*}

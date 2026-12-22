@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Booleans
 
@@ -15,6 +18,7 @@ This file proves various trivial lemmas about Booleans and their
 relation to decidable propositions.
 
 ## Tags
+
 bool, boolean, Bool, De Morgan
 -/
 

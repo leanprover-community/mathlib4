@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Topology.MetricSpace.Cover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covering numbers
 
@@ -27,12 +30,14 @@ We prove inequalities between these covering and packing numbers.
   an `ε`-separated set in `A`.
 
 We define sets achieving these minimal/maximal cardinalities when they exist:
+
 * `minimalCover`: a finite internal `ε`-cover of a set `A` by closed balls with minimal cardinality.
 * `maximalSeparatedSet`: a finite `ε`-separated subset of a set `A` with maximal cardinality.
 
 ## Main statements
 
 We have the following inequalities between covering and packing numbers:
+
 * `externalCoveringNumber_le_coveringNumber`: external covering number ≤ covering number.
 * `packingNumber_two_mul_le_externalCoveringNumber`: packing number for `2 * ε` ≤ external covering
   number for `ε`.
@@ -42,11 +47,12 @@ We have the following inequalities between covering and packing numbers:
 
 The covering number is not monotone for set inclusion (because the cover must be contained
 in the set), but we have the following inequality:
+
 * `coveringNumber_subset_le`: if `A ⊆ B`, then `coveringNumber ε A ≤ coveringNumber (ε / 2) B`.
 
 ## References
 
-* [R. Vershynin, *High-dimensional probability*][vershynin2018high]
+* {cite "vershynin2018high"}[R. Vershynin, _High-dimensional probability_]
 -/
 
 @[expose] public section
@@ -234,7 +240,7 @@ lemma exists_set_encard_eq_coveringNumber (h : coveringNumber ε A ≠ ⊤) :
   have : Nonempty { s : Set X // s ⊆ A ∧ IsCover ε A s } := ⟨C', hC'_subset, hC'_cover⟩
   let h := ENat.exists_eq_iInf (fun C : {s : Set X // s ⊆ A ∧ IsCover ε A s} ↦ (C : Set X).encard)
   obtain ⟨C, hC⟩ := h
-  refine ⟨C, C.2.1, ?_, C.2.2, ?_⟩
+  refine ⟨C, C.property.1, ?_, C.property.2, ?_⟩
   · refine Set.encard_lt_top_iff.mp ?_
     simp only [hC, iInf_lt_top, encard_lt_top_iff, Subtype.exists, exists_prop]
     exact ⟨C', ⟨hC'_subset, hC'_cover⟩, hC'_fin⟩
@@ -276,7 +282,7 @@ lemma exists_set_encard_eq_packingNumber (h : packingNumber ε A ≠ ⊤) :
   simp_rw [iSup_subtype, iSup_and] at h_exists
   specialize h_exists h.lt_top
   obtain ⟨C, hC⟩ := h_exists
-  refine ⟨C, C.2.1, ?_, C.2.2, ?_⟩
+  refine ⟨C, C.property.1, ?_, C.property.2, ?_⟩
   · refine Set.encard_ne_top_iff.mp ?_
     rwa [hC]
   · rw [hC]
@@ -330,14 +336,14 @@ theorem packingNumber_two_mul_le_externalCoveringNumber (ε : ℝ≥0) (A : Set 
   intro C hC_cover D hD_subset hD_separated
   -- For each point in D, choose a point in C which is ε-close to it
   let f : D → C := fun x ↦
-    ⟨(hC_cover (hD_subset x.2)).choose, (hC_cover (hD_subset x.2)).choose_spec.1⟩
-  have hf' (x : D) : edist x.1 (f x) ≤ ε := (hC_cover (hD_subset x.2)).choose_spec.2
+    ⟨(hC_cover (hD_subset x.property)).choose, (hC_cover (hD_subset x.property)).choose_spec.1⟩
+  have hf' (x : D) : edist x.val (f x) ≤ ε := (hC_cover (hD_subset x.property)).choose_spec.2
   -- `⊢ D.encard ≤ C.encard`
   -- It suffices to prove that `f` is injective
   simp only [← Set.toENat_cardinalMk]
   gcongr
   refine Cardinal.mk_le_of_injective (f := f) fun x y hxy ↦ Subtype.ext ?_
-  apply Set.Pairwise.eq hD_separated x.2 y.2
+  apply Set.Pairwise.eq hD_separated x.property y.property
   simp only [not_lt]
   calc
     edist (x : X) y ≤ edist (x : X) (f x) + edist (f x : X) y := edist_triangle ..
@@ -393,7 +399,7 @@ lemma _root_.Isometry.coveringNumber_image' {f : X → Y} (hf : Isometry f) (hf_
   · simp only [coveringNumber, le_iInf_iff]
     intro C hC_subset hC_cover
     obtain ⟨C', hC'_subset, rfl⟩ : ∃ C', C' ⊆ A ∧ C = C'.image f := by
-      have (x : C) : ∃ y ∈ A, f y = x := by simpa using hC_subset x.2
+      have (x : C) : ∃ y ∈ A, f y = x := by simpa using hC_subset x.property
       choose g hg_mem hg using this
       refine ⟨Set.range g, ?_, ?_⟩
       · rwa [Set.range_subset_iff]

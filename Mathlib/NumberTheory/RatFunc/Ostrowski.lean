@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Valuation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski's theorem for `K(X)`
 
@@ -16,14 +19,15 @@ equivalent to either the `I`-adic valuation for some `I : HeightOneSpectrum K[X]
 valuation at infinity `FunctionField.inftyValuation K`.
 
 ## Main results
-- `RatFunc.valuation_isEquiv_infty_or_adic`: Ostrowski's theorem for `K(X)`.
 
-### TODO
-- Show that a nontrivial valuation `v`, trivial on `K`, is a rank one discrete valuation. (*)
+* `RatFunc.valuation_isEquiv_infty_or_adic`: Ostrowski's theorem for `K(X)`.
+
+## TODO
+
+* Show that a nontrivial valuation `v`, trivial on `K`, is a rank one discrete valuation. (1)
 -/
 
 @[expose] public noncomputable section
-
 
 open Multiplicative WithZero
 
@@ -186,7 +190,7 @@ lemma exists_zpow_uniformizingPolynomial {f : RatFunc K} (hf : f ≠ 0) :
       valuation_eq_valuation_uniformizingPolynomial_pow_of_valuation_X_le_one hle
         (p := p) (by aesop)]
 
--- TODO: remove the hypothesis [hv : IsRankOneDiscrete v] once TODO (*) is in Mathlib.
+-- TODO: remove the hypothesis [hv : IsRankOneDiscrete v] once TODO (1) is in Mathlib.
 lemma uniformizingPolynomial_isUniformizer [hv : IsRankOneDiscrete v] :
     v.IsUniformizer πᵥ := by
   have h0 : v πᵥ ≠ 0 := by simpa using uniformizingPolynomial_ne_zero hle

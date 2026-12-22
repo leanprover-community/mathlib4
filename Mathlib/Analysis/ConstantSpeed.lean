@@ -11,6 +11,9 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constant speed
 
@@ -44,7 +47,6 @@ arc-length, parameterization
 
 @[expose] public section
 
-
 open scoped NNReal ENNReal
 
 open Set
@@ -77,7 +79,7 @@ theorem hasConstantSpeedOnWith_iff_ordered :
   rcases le_total x y with (xy | yx)
   · exact h xs ys xy
   · rw [eVariationOn.subsingleton, ENNReal.ofReal_of_nonpos]
-    · exact mul_nonpos_of_nonneg_of_nonpos l.prop (sub_nonpos_of_le yx)
+    · exact mul_nonpos_of_nonneg_of_nonpos l.val_nonneg (sub_nonpos_of_le yx)
     · rintro z ⟨zs, xz, zy⟩ w ⟨ws, xw, wy⟩
       cases le_antisymm (zy.trans yx) xz
       cases le_antisymm (wy.trans yx) xw
@@ -91,9 +93,9 @@ theorem hasConstantSpeedOnWith_iff_variationOnFromTo_eq :
     rw [hasConstantSpeedOnWith_iff_ordered] at h
     rcases le_total x y with (xy | yx)
     · rw [variationOnFromTo.eq_of_le f s xy, h xs ys xy]
-      exact ENNReal.toReal_ofReal (mul_nonneg l.prop (sub_nonneg.mpr xy))
+      exact ENNReal.toReal_ofReal (mul_nonneg l.val_nonneg (sub_nonneg.mpr xy))
     · rw [variationOnFromTo.eq_of_ge f s yx, h ys xs yx]
-      have := ENNReal.toReal_ofReal (mul_nonneg l.prop (sub_nonneg.mpr yx))
+      have := ENNReal.toReal_ofReal (mul_nonneg l.val_nonneg (sub_nonneg.mpr yx))
       simp_all only [NNReal.val_eq_coe]; ring
   · rw [hasConstantSpeedOnWith_iff_ordered]
     rintro h x xs y ys xy
@@ -118,8 +120,8 @@ theorem HasConstantSpeedOnWith.union {t : Set ℝ} (hfs : HasConstantSpeedOnWith
       · rintro (⟨ws, zw, wx⟩ | ⟨wt, xw, wy⟩)
         exacts [⟨Or.inl ws, zw, wx.trans (ht.2 yt)⟩, ⟨Or.inr wt, (hs.2 zs).trans xw, wy⟩]
     rw [this, eVariationOn.union (f := f) (x := x), hfs zs hs.1 (hs.2 zs), hft ht.1 yt (ht.2 yt)]
-    · have q := ENNReal.ofReal_add (mul_nonneg l.prop (sub_nonneg.mpr (hs.2 zs)))
-        (mul_nonneg l.prop (sub_nonneg.mpr (ht.2 yt)))
+    · have q := ENNReal.ofReal_add (mul_nonneg l.val_nonneg (sub_nonneg.mpr (hs.2 zs)))
+        (mul_nonneg l.val_nonneg (sub_nonneg.mpr (ht.2 yt)))
       simp only [NNReal.val_eq_coe] at q
       rw [← q]
       ring_nf
@@ -208,10 +210,14 @@ theorem unique_unit_speed {φ : ℝ → ℝ} (φm : MonotoneOn φ s) (hfφ : Has
 /-- If both `f` and `f ∘ φ` have unit speed (on `Icc 0 t` and `Icc 0 s` respectively)
 and `φ` monotonically maps `Icc 0 s` onto `Icc 0 t`, then `φ` is the identity on `Icc 0 s`
 -/
-theorem unique_unit_speed_on_Icc_zero {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) {φ : ℝ → ℝ}
+theorem unique_unit_speed_on_Icc_zero {s t : ℝ} (hs : 0 ≤ s) {φ : ℝ → ℝ}
     (φm : MonotoneOn φ <| Icc 0 s) (φst : φ '' Icc 0 s = Icc 0 t)
     (hfφ : HasUnitSpeedOn (f ∘ φ) (Icc 0 s)) (hf : HasUnitSpeedOn f (Icc 0 t)) :
     EqOn φ id (Icc 0 s) := by
+  have ht : 0 ≤ t := by
+    obtain ⟨y, hy⟩ := (nonempty_Icc.2 hs).image φ
+    rw [φst] at hy
+    exact hy.1.trans hy.2
   rw [← φst] at hf
   convert unique_unit_speed φm hfφ hf ⟨le_rfl, hs⟩
   have : φ 0 = 0 := by

@@ -6,8 +6,12 @@ Authors: Noah Walker
 module
 
 public import Mathlib.Algebra.CharP.Defs
-public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Order.Ring.Synonym
+
+import Mathlib.Algebra.CharZero.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Characteristic of the order type synonyms
@@ -17,10 +21,9 @@ Transfer characteristic instances from `R` to `Rᵒᵈ` and `Lex R`.
 
 public section
 
-
 variable {R : Type*}
 
-/-! ### Order dual -/
+/-! ## Order dual -/
 
 namespace OrderDual
 
@@ -37,7 +40,7 @@ theorem ringChar_eq [NonAssocSemiring R] : ringChar Rᵒᵈ = ringChar R :=
 
 end OrderDual
 
-/-! ### Lexicographical order -/
+/-! ## Lexicographical order -/
 
 namespace Lex
 

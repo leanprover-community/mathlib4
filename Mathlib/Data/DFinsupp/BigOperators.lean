@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Data.DFinsupp.Ext
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dependent functions with finite support
 
@@ -229,7 +232,7 @@ also an `ZeroHom`.
 def sumZeroHom [∀ i, Zero (β i)] [AddCommMonoid γ] (φ : ∀ i, ZeroHom (β i) γ) :
     ZeroHom (Π₀ i, β i) γ where
   toFun f :=
-    (f.support'.lift fun s => ∑ i ∈ Multiset.toFinset s.1, φ i (f i)) <| by
+    (f.support'.lift fun s => ∑ i ∈ Multiset.toFinset s.val, φ i (f i)) <| by
       rintro ⟨sx, hx⟩ ⟨sy, hy⟩
       dsimp only [Subtype.coe_mk, toFun_eq_coe] at *
       refine Finset.sum_congr_of_eq_on_inter ?_ ?_ fun _ _ _ ↦ rfl <;> simp_all <;> grind
@@ -430,7 +433,6 @@ We provide these for `AddMonoidHom`, `MonoidHom`, `RingHom`, `AddEquiv`, and `Mu
 Lemmas for `LinearMap` and `LinearEquiv` are in another file.
 -/
 
-
 section
 
 variable [DecidableEq ι]
@@ -453,7 +455,6 @@ theorem dfinsuppProd_apply [MulOneClass R] [CommMonoid S] (f : Π₀ i, β i) (g
 end MonoidHom
 
 /-! The above lemmas, repeated for `DFinsupp.sumAddHom`. -/
-
 
 namespace AddMonoidHom
 

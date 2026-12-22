@@ -9,6 +9,9 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.RingTheory.PicardGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A class of examples of invertible modules that are not isomorphic to ideals
 
@@ -21,7 +24,7 @@ variable (R : Type*) [CommRing R]
 
 /-- The trivial square-zero extension of a commutative ring R given by the direct sum
 R ⊕ ⨁ₘ R⧸m where m ranges over maximal ideals of R. -/
-abbrev SqZeroExtQuotMax := TrivSqZeroExt R (Π₀ m : MaximalSpectrum R, R ⧸ m.1)
+abbrev SqZeroExtQuotMax := TrivSqZeroExt R (Π₀ m : MaximalSpectrum R, R ⧸ m.asIdeal)
 
 instance : IsFractionRing (SqZeroExtQuotMax R) (SqZeroExtQuotMax R) :=
   IsFractionRing.self_iff_nonZeroDivisors_le_isUnit.mpr fun x hx ↦

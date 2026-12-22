@@ -11,6 +11,9 @@ public import Mathlib.Order.Filter.IndicatorFunction
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Indicator of a set as an element of `Lp`
 
@@ -80,7 +83,7 @@ theorem _root_.HasCompactSupport.memLp_of_eNorm_bound {f : X → E} (hf : HasCom
     (h2f : AEStronglyMeasurable f μ) {C : ℝ≥0∞} (hfC : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ C) (hC : C ≠ ⊤) :
       MemLp f p μ := by
   have : MemLp f ∞ μ := by
-    rw [memLp_iff, eLpNorm_exponent_top h2f]
+    rw [memLp_exponent_top h2f]
     exact eLpNormEssSup_le_of_ae_eNorm_bound hfC |>.trans_lt hC.lt_top
   exact this.mono_exponent_of_measure_support_ne_top
     (fun x ↦ image_eq_zero_of_notMem_tsupport) hf.measure_ne_top le_top
@@ -256,7 +259,7 @@ protected def Lp.const : E →+ Lp E p μ where
 lemma Lp.coeFn_const : Lp.const p μ c =ᵐ[μ] Function.const α c :=
   AEEqFun.coeFn_const α c
 
-@[simp] lemma Lp.const_val : (Lp.const p μ c).1 = AEEqFun.const α c := rfl
+@[simp] lemma Lp.const_val : (Lp.const p μ c).val = AEEqFun.const α c := rfl
 
 @[simp]
 lemma MemLp.toLp_const : MemLp.toLp _ (memLp_const c) = Lp.const p μ c := rfl

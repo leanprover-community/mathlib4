@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Extra lemmas about invertible matrices
 
 A few of the `Invertible` lemmas generalize to multiplication of rectangular matrices.
@@ -25,7 +28,6 @@ in `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`.
 -/
 
 @[expose] public section
-
 
 open scoped Matrix
 

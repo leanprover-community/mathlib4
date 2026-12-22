@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.FieldTheory.SeparableClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Galois Extensions
 
@@ -39,7 +42,6 @@ Together, these two results prove the Galois correspondence.
 
 @[expose] public section
 
-
 open scoped Polynomial IntermediateField
 
 open Module AlgEquiv IntermediateField
@@ -58,7 +60,7 @@ class IsGalois : Prop where
 variable {F E}
 
 theorem isGalois_iff : IsGalois F E ↔ Algebra.IsSeparable F E ∧ Normal F E :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h =>
+  ⟨fun h => ⟨h.to_isSeparable, h.to_normal⟩, fun h =>
     { to_isSeparable := h.1
       to_normal := h.2 }⟩
 
@@ -85,8 +87,8 @@ theorem splits [IsGalois F E] (x : E) : ((minpoly F x).map (algebraMap F E)).Spl
 
 variable (E)
 
-/-- Let $E$ be a field. Let $G$ be a finite group acting on $E$.
-Then the extension $E / E^G$ is Galois. -/
+/-- Let `E` be a field. Let `G` be a finite group acting on `E`.
+Then the extension $`E / E^G` is Galois. -/
 @[stacks 09I3 "first part"]
 instance of_fixed_field (G : Type*) [Group G] [Finite G] [MulSemiringAction G E] :
     IsGalois (FixedPoints.subfield G E) E :=
@@ -100,18 +102,18 @@ theorem IntermediateField.AdjoinSimple.card_aut_eq_finrank [FiniteDimensional F 
   rw [← IntermediateField.card_algHom_adjoin_integral F hα h_sep h_splits]
   exact Nat.card_congr (algEquivEquivAlgHom F F⟮α⟯)
 
-/-- Let $E / F$ be a finite extension of fields. If $E$ is Galois over $F$, then
-$|\text{Aut}(E/F)| = [E : F]$. -/
+/-- Let `E / F` be a finite extension of fields. If `E` is Galois over `F`, then
+$`|\text{Aut}(E/F)| = [E : F]`. -/
 @[stacks 09I1 "'only if' part"]
 theorem card_aut_eq_finrank [FiniteDimensional F E] [IsGalois F E] :
     Nat.card Gal(E/F) = finrank F E := by
   obtain ⟨α, hα⟩ := Field.exists_primitive_element F E
   let iso : F⟮α⟯ ≃ₐ[F] E :=
-    { toFun := fun e => e.val
-      invFun := fun e => ⟨e, by rw [hα]; exact IntermediateField.mem_top⟩
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+    { toFun e := e.val
+      invFun e := ⟨e, by rw [hα]; exact IntermediateField.mem_top⟩
+      map_mul' _ _ := rfl
+      map_add' _ _ := rfl
+      map_smul' _ _ := rfl }
   have H : IsIntegral F α := IsGalois.integral F α
   have h_sep : IsSeparable F α := IsGalois.separable F α
   have h_splits : ((minpoly F α).map (algebraMap F E)).Splits := IsGalois.splits F α
@@ -143,8 +145,8 @@ section IsGaloisTower
 variable (F K E : Type*) [Field F] [Field K] [Field E] {E' : Type*} [Field E'] [Algebra F E']
 variable [Algebra F K] [Algebra F E] [Algebra K E] [IsScalarTower F K E]
 
-/-- Let $E / K / F$ be a tower of field extensions.
-If $E$ is Galois over $F$, then $E$ is Galois over $K$. -/
+/-- Let `E / K / F` be a tower of field extensions.
+If `E` is Galois over `F`, then `E` is Galois over `K`. -/
 @[stacks 09I2]
 theorem IsGalois.tower_top_of_isGalois [IsGalois F E] : IsGalois K E :=
   { to_isSeparable := Algebra.isSeparable_tower_top_of_isSeparable F K E
@@ -265,18 +267,18 @@ theorem fixingSubgroup_sup {K L : IntermediateField F E} :
 
 /-- The fixing subgroup of `K : IntermediateField F E` is isomorphic to `Gal(E/K)`. -/
 def fixingSubgroupEquiv : fixingSubgroup K ≃* Gal(E/K) where
-  toFun ϕ := { AlgEquiv.toRingEquiv (ϕ : Gal(E/F)) with commutes' := ϕ.mem }
+  toFun ϕ := .ofCommutes (AlgEquiv.toRingEquiv (ϕ : Gal(E/F))) ϕ.mem
   invFun ϕ := ⟨ϕ.restrictScalars _, ϕ.commutes⟩
   map_mul' _ _ := by ext; rfl
 
 @[simp]
 theorem coe_fixingSubgroupEquiv_apply (σ : K.fixingSubgroup) :
-    ⇑(K.fixingSubgroupEquiv σ) = ⇑σ.1 :=
+    ⇑(K.fixingSubgroupEquiv σ) = ⇑σ.val :=
   rfl
 
 @[simp]
 theorem coe_fixingSubgroupEquiv_symm_apply (σ : Gal(E/K)) :
-    ⇑(K.fixingSubgroupEquiv.symm σ).1 = ⇑σ :=
+    ⇑(K.fixingSubgroupEquiv.symm σ).val = ⇑σ :=
   rfl
 
 theorem fixingSubgroup_fixedField [FiniteDimensional F E] : fixingSubgroup (fixedField H) = H := by
@@ -300,17 +302,18 @@ def subgroupEquivAlgEquiv [FiniteDimensional F E] (H : Subgroup Gal(E/F)) :
 
 @[simp]
 theorem coe_subgroupEquivAlgEquiv_apply [FiniteDimensional F E] (σ : H) :
-    ⇑(subgroupEquivAlgEquiv H σ) = ⇑σ.1 :=
+    ⇑(subgroupEquivAlgEquiv H σ) = ⇑σ.val :=
   rfl
 
 @[simp]
 theorem coe_subgroupEquivAlgEquiv_symm_apply [FiniteDimensional F E] (σ : Gal(E/fixedField H)) :
-    ⇑((subgroupEquivAlgEquiv H).symm σ).1 = ⇑σ :=
+    ⇑((subgroupEquivAlgEquiv H).symm σ).val = ⇑σ :=
   rfl
 
 instance fixedField.smul : SMul K (fixedField (fixingSubgroup K)) where
   smul x y := ⟨x * y, fun ϕ => by
-    rw [smul_mul', show ϕ • (x : E) = ↑x from ϕ.2 x, show ϕ • (y : E) = ↑y from y.2 ϕ]⟩
+    rw [smul_mul', show ϕ • (x : E) = ↑x from ϕ.property x,
+      show ϕ • (y : E) = ↑y from y.property ϕ]⟩
 
 instance fixedField.algebra : Algebra K (fixedField (fixingSubgroup K)) where
   algebraMap :=
@@ -449,7 +452,7 @@ instance of_fixedField_normal_subgroup [IsGalois K L]
   to_normal := by
     apply normal_iff_forall_map_le'.mpr
     rintro σ x ⟨a, ha, rfl⟩ τ
-    exact (symm_apply_eq σ).mp (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_mem' hn τ.1 τ.2 σ⟩)
+    exact (symm_apply_eq σ).mp (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_mem' hn τ.val τ.property σ⟩)
 
 /-- If `H` is a normal Subgroup of `Gal(L / K)`, then `Gal(fixedField H / K)` is isomorphic to
 `Gal(L / K) ⧸ H`. -/
@@ -509,8 +512,8 @@ theorem of_fixedField_eq_bot [FiniteDimensional F E]
   rw [← isGalois_iff_isGalois_bot, ← h]
   exact IsGalois.of_fixed_field E (⊤ : Subgroup Gal(E/F))
 
-/-- Let $E / F$ be a finite extension of fields. If $|\text{Aut}(E/F)| = [E : F]$, then
-$E$ is Galois over $F$. -/
+/-- Let `E / F` be a finite extension of fields. If $`|\text{Aut}(E/F)| = [E : F]`, then
+`E` is Galois over `F`. -/
 @[stacks 09I1 "'if' part"]
 theorem of_card_aut_eq_finrank [FiniteDimensional F E]
     (h : Nat.card Gal(E/F) = finrank F E) : IsGalois F E := by
@@ -602,15 +605,15 @@ section normalClosure
 variable (k K F : Type*) [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F] [Algebra K F]
   [IsScalarTower k K F]
 
-/-- Let $F / K / k$ be a tower of field extensions. If $K$ is separable over $k$ and $F$ is normal
-over $k$, then the normal closure of $K$ over $k$ in $F$ is Galois over $k$. -/
+/-- Let `F / K / k` be a tower of field extensions. If `K` is separable over `k` and `F` is normal
+over `k`, then the normal closure of `K` over `k` in `F` is Galois over `k`. -/
 instance IsGalois.normalClosure_of_isSeparable [Algebra.IsSeparable k K] [Normal k F] :
     IsGalois k (normalClosure k K F) where
 
 variable [IsGalois k F]
 
-/-- Let $F / K / k$ be a tower of field extensions. If $F$ is Galois over $k$,
-then the normal closure of $K$ over $k$ in $F$ is Galois over $k$. -/
+/-- Let `F / K / k` be a tower of field extensions. If `F` is Galois over `k`,
+then the normal closure of `K` over `k` in `F` is Galois over `k`. -/
 @[stacks 0EXM]
 instance IsGalois.normalClosure : IsGalois k (normalClosure k K F) where
   to_isSeparable := Algebra.isSeparable_tower_bot_of_isSeparable k _ F
@@ -623,7 +626,6 @@ instance (priority := 100) IsAlgClosure.isGalois (k K : Type*) [Field k] [Field 
     [IsAlgClosure k K] [CharZero k] : IsGalois k K where
 
 end IsAlgClosure
-
 
 section restrictRestrictAlgEquivMapHom
 

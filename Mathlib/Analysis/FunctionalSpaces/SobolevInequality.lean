@@ -5,12 +5,15 @@ Authors: Floris van Doorn, Heather Macbeth
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 import Mathlib.Analysis.Calculus.Deriv.Pi
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.InnerProductSpace.NormPow
 import Mathlib.Data.Finset.Interval
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Gagliardo-Nirenberg-Sobolev inequality
@@ -46,6 +49,7 @@ We state these constants as separate definitions.
   Note that in this case the constant depends on the support of `u`.
 
 Potentially also useful:
+
 * `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one`: this is the inequality for `q = 1`.
   In this version, the codomain can be an arbitrary Banach space.
 * `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner`: in this version,
@@ -76,7 +80,8 @@ variable [DecidableEq ι]
 
 namespace GridLines
 
-/-- The "grid-lines operation" (not a standard name) which is central in the inductive proof of the
+/--
+The "grid-lines operation" (not a standard name) which is central in the inductive proof of the
 Sobolev inequality.
 
 For a finite dependent product `Π i : ι, A i` of sigma-finite measure spaces, a finite set `s` of
@@ -90,7 +95,8 @@ We are most interested in this operation when the set `s` is the universe in `ι
 "induction on dimension" we define it for a general set `s` of co-ordinates: the `s`-grid-lines
 operation on a function `f` which is constant along the co-ordinates in `sᶜ` is morally (that is, up
 to type-theoretic nonsense) the same thing as the universe-grid-lines operation on the associated
-function on the "lower-dimensional" space `Π i : s, A i`. -/
+function on the "lower-dimensional" space `Π i : s, A i`.
+-/
 def T (p : ℝ) (f : (∀ i, A i) → ℝ≥0∞) (s : Finset ι) : (∀ i, A i) → ℝ≥0∞ :=
   ∫⋯∫⁻_s, f ^ (1 - (s.card - 1 : ℝ) * p) * ∏ i ∈ s, (∫⋯∫⁻_{i}, f ∂μ) ^ p ∂μ
 
@@ -106,11 +112,13 @@ variable {p : ℝ}
     T μ p f ∅ x = f x ^ (1 + p) := by
   simp [T]
 
-/-- The main inductive step in the grid-lines lemma for the Gagliardo-Nirenberg-Sobolev inequality.
+/--
+The main inductive step in the grid-lines lemma for the Gagliardo-Nirenberg-Sobolev inequality.
 
 The grid-lines operation `GridLines.T` on a nonnegative function on a finitary product type is
 less than or equal to the grid-lines operation of its partial integral in one co-ordinate
-(the latter intuitively considered as a function on a space "one dimension down"). -/
+(the latter intuitively considered as a function on a space "one dimension down").
+-/
 theorem T_insert_le_T_lmarginal_singleton [∀ i, SigmaFinite (μ i)] (hp₀ : 0 ≤ p) (s : Finset ι)
     (hp : (s.card : ℝ) * p ≤ 1)
     (i : ι) (hi : i ∉ s) {f : (∀ i, A i) → ℝ≥0∞} (hf : Measurable f) :
@@ -244,7 +252,8 @@ theorem T_lmarginal_antitone [Fintype ι] [∀ i, SigmaFinite (μ i)]
 
 end GridLines
 
-/-- The "grid-lines lemma" (not a standard name), stated with a general parameter `p` as the
+/--
+The "grid-lines lemma" (not a standard name), stated with a general parameter `p` as the
 exponent.  Compare with `lintegral_prod_lintegral_pow_le`.
 
 For any finite dependent product `Π i : ι, A i` of sigma-finite measure spaces, for any
@@ -256,7 +265,8 @@ co-ordinate `i`, of a certain power of the integral of `f` along the "grid line"
 direction through `x`.
 
 This lemma bounds the Lebesgue integral of the grid-lines quantity by a power of the Lebesgue
-integral of `f`. -/
+integral of `f`.
+-/
 theorem lintegral_mul_prod_lintegral_pow_le
     [Fintype ι] [∀ i, SigmaFinite (μ i)] {p : ℝ} (hp₀ : 0 ≤ p)
     (hp : (#ι - 1 : ℝ) * p ≤ 1) {f : (∀ i : ι, A i) → ℝ≥0∞} (hf : Measurable f) :
@@ -640,7 +650,6 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_eq [FiniteDimensional ℝ F]
       push_cast
       simp_rw [mul_assoc]
 
-
 variable (F) in
 /-- The constant factor occurring in the conclusion of `eLpNorm_le_eLpNorm_fderiv_of_le`.
 It only depends on `F`, `μ`, `s`, `p` and `q`. -/
@@ -648,7 +657,6 @@ It only depends on `F`, `μ`, `s`, `p` and `q`. -/
     ℝ≥0 :=
   let p' : ℝ≥0 := (p⁻¹ - (finrank ℝ E : ℝ≥0)⁻¹)⁻¹
   (μ s).toNNReal ^ (1 / q - 1 / p' : ℝ) * SNormLESNormFDerivOfEqConst F μ p
-
 
 /-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable
 function `u` supported in a bounded set `s` in a normed space `E` of finite dimension

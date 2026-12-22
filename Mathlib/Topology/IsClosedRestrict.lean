@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Restriction of a closed compact set in a product space to a set of coordinates
 
 We show that the image of a compact closed set `s` in a product `Π i : ι, α i` by
@@ -65,16 +68,16 @@ lemma continuous_reorderRestrictProd [∀ i, TopologicalSpace (α i)] :
   simp only [reorderRestrictProd]
   split_ifs with h
   · fun_prop
-  · exact ((continuous_apply _).comp continuous_subtype_val).comp continuous_fst
+  · exact ((continuous_apply _).comp continuous_subtypeVal).comp continuous_fst
 
 lemma reorderRestrictProd_mem_preimage_image_restrict (p : Sᶜ.domRestrict '' s × (Π i : S, α i)) :
     reorderRestrictProd S s p ∈ Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s := by
-  obtain ⟨y, hy_mem_s, hy_eq⟩ := p.1.2
+  obtain ⟨y, hy_mem_s, hy_eq⟩ := p.1.property
   exact ⟨y, hy_mem_s, hy_eq.trans (restrict_compl_reorderRestrictProd p).symm⟩
 
 @[simp]
 lemma reorderRestrictProd_restrict_compl (x : Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s) :
-    reorderRestrictProd S s ⟨⟨Sᶜ.domRestrict x, x.2⟩, fun i ↦ (x : Π j, α j) i⟩ =
+    reorderRestrictProd S s ⟨⟨Sᶜ.domRestrict x, x.property⟩, fun i ↦ (x : Π j, α j) i⟩ =
       (x : Π j, α j) := by
   ext; simp [reorderRestrictProd]
 
@@ -84,23 +87,25 @@ noncomputable
 def _root_.Homeomorph.preimageImageRestrict (α : ι → Type*) [∀ i, TopologicalSpace (α i)]
     (S : Set ι) (s : Set (Π j, α j)) :
     Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s ≃ₜ Sᶜ.domRestrict '' s × (Π i : S, α i) where
-  toFun x := ⟨⟨Sᶜ.domRestrict x, x.2⟩, fun i ↦ (x : Π j, α j) i⟩
+  toFun x := ⟨⟨Sᶜ.domRestrict x, x.property⟩, fun i ↦ (x : Π j, α j) i⟩
   invFun p := ⟨reorderRestrictProd S s p, reorderRestrictProd_mem_preimage_image_restrict p⟩
   left_inv x := by ext; simp
   right_inv p := by ext <;> simp
   continuous_toFun := by
     refine (Continuous.subtype_mk (by fun_prop) _).prodMk ?_
     rw [continuous_pi_iff]
-    exact fun _ ↦ (continuous_apply _).comp continuous_subtype_val
+    exact fun _ ↦ (continuous_apply _).comp continuous_subtypeVal
   continuous_invFun := continuous_reorderRestrictProd.subtype_mk _
 
-/-- The image by `preimageImageRestrict α S s` of `s` seen as a set of
+/--
+The image by `preimageImageRestrict α S s` of `s` seen as a set of
 `Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s` is a set of
 `Sᶜ.domRestrict '' s × (Π i : S, α i)`, and the image of that set by `Prod.snd` is
 `S.domRestrict '' s`.
 
 Used in `IsCompact.isClosed_image_restrict` to prove that the restriction of a compact closed set
-in a product space to a set of coordinates is closed. -/
+in a product space to a set of coordinates is closed.
+-/
 lemma image_snd_preimageImageRestrict [∀ i, TopologicalSpace (α i)] :
     Prod.snd '' (Homeomorph.preimageImageRestrict α S s ''
         ((fun (x : Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s) ↦ (x : Π j, α j)) ⁻¹' s))
@@ -131,7 +136,7 @@ theorem IsCompact.isClosed_image_restrict (S : Set ι)
     isCompact_iff_compactSpace.mp (hs_compact.image (Pi.continuous_domRestrict _))
   refine isClosedMap_snd_of_compactSpace _ ?_
   rw [Homeomorph.isClosed_image]
-  exact hs_closed.preimage continuous_subtype_val
+  exact hs_closed.preimage continuous_subtypeVal
 
 lemma isClosedMap_restrict_of_compactSpace [∀ i, CompactSpace (α i)] :
     IsClosedMap (S.domRestrict : (Π i, α i) → _) := fun s hs ↦ by

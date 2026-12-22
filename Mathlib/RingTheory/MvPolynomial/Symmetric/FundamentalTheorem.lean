@@ -12,6 +12,9 @@ import Mathlib.Data.Finsupp.Notation
 import Mathlib.Data.Finsupp.WellFounded
 import Mathlib.RingTheory.MvPolynomial.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Fundamental Theorem of Symmetric Polynomials
 
@@ -25,7 +28,7 @@ The forward map is called `MvPolynomial.esymmAlgHom`.
 ## Proof strategy
 
 We follow the alternative proof on the Wikipedia page
-https://en.wikipedia.org/wiki/Elementary_symmetric_polynomial#Alternative_proof
+{url}`https://en.wikipedia.org/wiki/Elementary_symmetric_polynomial#Alternative_proof`
 It suffices to show `esymmAlgHom` is both injective and surjective.
 
 Endow the Fintype `σ` with a linear order and endow the (monic) monomials in the polynomial ring
@@ -95,12 +98,12 @@ lemma accumulate_last {i n m : ℕ} (hin : i < n) (hmi : m = i + 1) (t : Fin n �
 
 lemma accumulate_injective {n m} (hnm : n ≤ m) : Function.Injective (accumulate n m) := by
   refine fun t s he ↦ funext fun i ↦ ?_
-  obtain h | h := lt_or_ge (i.1 + 1) m
-  · have := accumulate_rec i.2 h s
-    rwa [← he, accumulate_rec i.2 h t, add_right_cancel_iff] at this
-  · have := h.antisymm (i.2.nat_succ_le.trans hnm)
-    rw [← accumulate_last i.2 this t, ← accumulate_last i.2 this s, he]
-    iterate 2 { intro j hj; exact ((j.2.trans_le hnm).not_ge hj).elim }
+  obtain h | h := lt_or_ge (i.val + 1) m
+  · have := accumulate_rec i.isLt h s
+    rwa [← he, accumulate_rec i.isLt h t, add_right_cancel_iff] at this
+  · have := h.antisymm (i.isLt.nat_succ_le.trans hnm)
+    rw [← accumulate_last i.isLt this t, ← accumulate_last i.isLt this s, he]
+    iterate 2 { intro j hj; exact ((j.isLt.trans_le hnm).not_ge hj).elim }
 
 lemma accumulate_invAccumulate {n m} (hmn : m ≤ n) {s : Fin m → ℕ} (hs : Antitone s) :
     accumulate n m (invAccumulate n m s) = s := funext <| fun ⟨i, hi⟩ ↦ by
@@ -131,8 +134,8 @@ section CommSemiring
 variable [CommSemiring R] [Fintype σ] [Fintype τ]
 
 variable (σ R n) in
-/-- The `R`-algebra homomorphism from $R[x_1,\dots,x_n]$ to the symmetric subalgebra of
-  $R[\{x_i \mid i ∈ σ\}]$ sending $x_i$ to the $i$-th elementary symmetric polynomial. -/
+/-- The `R`-algebra homomorphism from $`R[x_1,\dots,x_n]` to the symmetric subalgebra of
+  $`R[\{x_i \mid i ∈ σ\}]` sending $`x_i` to the `i`-th elementary symmetric polynomial. -/
 noncomputable def esymmAlgHom :
     MvPolynomial (Fin n) R →ₐ[R] symmetricSubalgebra σ R :=
   aeval (fun i ↦ ⟨esymm σ R (i + 1), esymm_isSymmetric σ R _⟩)
@@ -155,7 +158,7 @@ noncomputable def esymmAlgHomMonomial (t : Fin n →₀ ℕ) (r : R) :
 variable {i : Fin n} {r : R}
 
 lemma isSymmetric_esymmAlgHomMonomial (t : Fin n →₀ ℕ) (r : R) :
-    (esymmAlgHomMonomial σ t r).IsSymmetric := (esymmAlgHom _ _ _ _).2
+    (esymmAlgHomMonomial σ t r).IsSymmetric := (esymmAlgHom _ _ _ _).property
 
 lemma esymmAlgHomMonomial_single :
     esymmAlgHomMonomial σ (Finsupp.single i k) r = C r * esymm σ R (i + 1) ^ k := by
@@ -204,7 +207,7 @@ lemma supDegree_esymm [Nontrivial R] (him : i < m) :
   rw [(supDegree_monic_esymm him).1, ofLex_toLex]
   ext j
   simp_rw [Finsupp.indicator_apply, dite_eq_ite, mem_Iic, accumulate_apply, Finsupp.single_apply,
-    sum_ite_eq, mem_filter_univ, Fin.le_def]
+    sum_ite_eq', mem_filter_univ, Fin.le_def]
 
 lemma monic_esymm {i : ℕ} (him : i ≤ m) : Monic toLex (esymm (Fin m) R i) := by
   cases i with
@@ -221,8 +224,8 @@ lemma leadingCoeff_esymmAlgHomMonomial (t : Fin n →₀ ℕ) (hnm : n ≤ m) :
   | zero => rw [esymmAlgHom_zero, leadingCoeff_toLex_C]
   | add_single i _ _ _ _ ih =>
     rw [esymmAlgHomMonomial_add, esymmAlgHomMonomial_single_one,
-        ((monic_esymm <| i.2.trans_le hnm).pow toLex_add toLex.injective).leadingCoeff_mul_eq_left,
-        ih]
+      ((monic_esymm <| i.isLt.trans_le hnm).pow toLex_add toLex.injective).leadingCoeff_mul_eq_left,
+      ih]
     exacts [toLex.injective, toLex_add]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -230,13 +233,13 @@ lemma supDegree_esymmAlgHomMonomial (hr : r ≠ 0) (t : Fin n →₀ ℕ) (hnm :
     ofLex (supDegree toLex <| esymmAlgHomMonomial (Fin m) t r) = accumulate n m t := by
   nontriviality R
   induction t using Finsupp.induction₂ with
-  | zero => simp_rw [esymmAlgHom_zero, supDegree_toLex_C, ofLex_zero, Finsupp.coe_zero, map_zero]
+  | zero => simp_rw [esymmAlgHom_zero, supDegree_toLex_C, ofLex_zero, FunLike.coe_zero, map_zero]
   | add_single i _ _ _ _ ih =>
-    have := i.2.trans_le hnm
+    have := i.isLt.trans_le hnm
     rw [esymmAlgHomMonomial_add, esymmAlgHomMonomial_single_one,
-        Monic.supDegree_mul_of_ne_zero_left toLex.injective toLex_add, ofLex_add, Finsupp.coe_add,
-        ih, Finsupp.coe_add, map_add, Monic.supDegree_pow rfl toLex_add toLex.injective, ofLex_smul,
-        Finsupp.coe_smul, supDegree_esymm this, ← map_nsmul, ← Finsupp.coe_smul,
+        Monic.supDegree_mul_of_ne_zero_left toLex.injective toLex_add, ofLex_add, FunLike.coe_add,
+        ih, FunLike.coe_add, map_add, Monic.supDegree_pow rfl toLex_add toLex.injective, ofLex_smul,
+        FunLike.coe_smul, supDegree_esymm this, ← map_nsmul, ← FunLike.coe_smul,
         Finsupp.smul_single, nsmul_one, Nat.cast_id]
     · exact monic_esymm this
     · exact (monic_esymm this).pow toLex_add toLex.injective
@@ -326,7 +329,7 @@ lemma esymmAlgHom_fin_surjective (h : m ≤ n) :
     rw [map_mul]
     apply Subalgebra.mul_mem _ hp
     rw [AlgHom.mem_range]
-    refine ⟨X ⟨i, i.2.trans_le h⟩, ?_⟩
+    refine ⟨X ⟨i, i.isLt.trans_le h⟩, ?_⟩
     simp_rw [esymmAlgHom, aeval_X]
 
 lemma esymmAlgHom_surjective (hn : Fintype.card σ ≤ n) :

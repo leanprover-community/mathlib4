@@ -25,7 +25,6 @@ constructed via tensor products.
 
 @[expose] public section
 
-
 universe u v w
 
 noncomputable section
@@ -238,10 +237,12 @@ theorem p_comm : p1 𝒰 f g ≫ f = p2 𝒰 f g ≫ g := by
 variable (s : PullbackCone f g)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation)
+/--
+(Implementation)
 The canonical map `(s.X ×[X] Uᵢ) ×[s.X] (s.X ×[X] Uⱼ) ⟶ (Uᵢ ×[Z] Y) ×[X] Uⱼ`
 
-This is used in `gluedLift`. -/
+This is used in `gluedLift`.
+-/
 def gluedLiftPullbackMap (i j : 𝒰.I₀) :
     pullback ((𝒰.pullback₁ s.fst).f i) ((𝒰.pullback₁ s.fst).f j) ⟶
       (gluing 𝒰 f g).V ⟨i, j⟩ := by
@@ -270,7 +271,8 @@ theorem gluedLiftPullbackMap_snd (i j : 𝒰.I₀) :
   simp [gluedLiftPullbackMap]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The lifted map `s.X ⟶ (gluing 𝒰 f g).glued` in order to show that `(gluing 𝒰 f g).glued` is
+/--
+The lifted map `s.X ⟶ (gluing 𝒰 f g).glued` in order to show that `(gluing 𝒰 f g).glued` is
 indeed the pullback.
 
 Given a pullback cone `s`, we have the maps `s.fst ⁻¹' Uᵢ ⟶ Uᵢ` and
@@ -317,11 +319,13 @@ theorem gluedLift_p2 : gluedLift 𝒰 f g s ≫ p2 𝒰 f g = s.snd := by
   simp_rw [(Cover.ι_glueMorphisms <| 𝒰.pullback₁ s.fst)]
   simp [p2]
 
-/-- (Implementation)
+/--
+(Implementation)
 The canonical map `(W ×[X] Uᵢ) ×[W] (Uⱼ ×[Z] Y) ⟶ (Uⱼ ×[Z] Y) ×[X] Uᵢ = V j i` where `W` is
 the glued fibred product.
 
-This is used in `lift_comp_ι`. -/
+This is used in `lift_comp_ι`.
+-/
 def pullbackFstιToV (i j : 𝒰.I₀) :
     pullback (pullback.fst (p1 𝒰 f g) (𝒰.f i)) ((gluing 𝒰 f g).ι j) ⟶
       v 𝒰 f g j i :=
@@ -342,11 +346,13 @@ theorem pullbackFstιToV_snd (i j : 𝒰.I₀) :
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- We show that the map `W ×[X] Uᵢ ⟶ Uᵢ ×[Z] Y ⟶ W` is the first projection, where the
+/--
+We show that the map `W ×[X] Uᵢ ⟶ Uᵢ ×[Z] Y ⟶ W` is the first projection, where the
 first map is given by the lift of `W ×[X] Uᵢ ⟶ Uᵢ` and `W ×[X] Uᵢ ⟶ W ⟶ Y`.
 
 It suffices to show that the two map agrees when restricted onto `Uⱼ ×[Z] Y`. In this case,
-both maps factor through `V j i` via `pullback_fst_ι_to_V` -/
+both maps factor through `V j i` via `pullback_fst_ι_to_V`
+-/
 theorem lift_comp_ι (i : 𝒰.I₀) :
     pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ p2 𝒰 f g)
           (by rw [← pullback.condition_assoc, Category.assoc, p_comm]) ≫
@@ -593,8 +599,9 @@ def openCoverOfBase (𝒰 : OpenCover.{v} Z) (f : X ⟶ Z) (g : Y ⟶ Z) :
       ((Equiv.prodPUnit 𝒰.I₀).symm.trans (Equiv.sigmaEquivProd 𝒰.I₀ PUnit).symm) fun _ => Iso.refl _
   intro i
   rw [Iso.refl_hom, Category.id_comp, openCoverOfBase'_f]
-  ext : 1 <;>
-  · simp only [limit.lift_π, PullbackCone.mk_π_app, Equiv.trans_apply, Category.assoc,
+  ext : 1
+  all_goals
+    simp only [limit.lift_π, PullbackCone.mk_π_app, Equiv.trans_apply, Category.assoc,
     limit.lift_π_assoc, cospan_left, Category.comp_id,
       limit.isoLimitCone_inv_π_assoc, PullbackCone.π_app_left, IsPullback.cone_fst,
       pullbackSymmetry_hom_comp_snd_assoc, limit.isoLimitCone_inv_π,
