@@ -791,6 +791,10 @@ theorem range_eq_map_top (φ : A →⋆ₐ[R] B) : φ.range = (⊤ : StarSubalge
   StarSubalgebra.ext fun x =>
     ⟨by rintro ⟨a, ha⟩; exact ⟨a, by simp, ha⟩, by rintro ⟨a, -, ha⟩; exact ⟨a, ha⟩⟩
 
+@[simp]
+theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 end
 
 variable [StarModule R B]
@@ -860,10 +864,13 @@ variable (R : Type*) {S A B : Type*} [CommSemiring R]
   [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B]
   [Algebra R A] [Algebra R B] [IsScalarTower R S A] [IsScalarTower R S B] [Star A] [Star B]
 
-@[simps!]
 def StarAlgHom.restrictScalars (f : A →⋆ₐ[S] B) : A →⋆ₐ[R] B where
   toAlgHom := f.toAlgHom.restrictScalars R
   map_star' := map_star f
+
+@[simp]
+theorem StarAlgHom.restrictScalars_apply (f : A →⋆ₐ[S] B) (a : A) : f.restrictScalars R a = f a :=
+  rfl
 
 theorem StarAlgHom.restrictScalars_injective :
     Function.Injective (StarAlgHom.restrictScalars R : (A →⋆ₐ[S] B) → A →⋆ₐ[R] B) :=

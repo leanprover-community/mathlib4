@@ -227,7 +227,7 @@ def normalizationObjIso {U : Y.Opens} (hU : IsAffineOpen U) :
 set_option backward.isDefEq.respectTransparency false in
 lemma toNormalization_app_preimage (U : Y.affineOpens) :
     let := (f.app U.val).hom.toAlgebra
-    dsimp% f.toNormalization.app (f.fromNormalization ⁻¹ᵁ ↑U) =
+    f.toNormalization.app (f.fromNormalization ⁻¹ᵁ ↑U) =
       (f.normalizationObjIso U.property).hom ≫
       CommRingCat.ofHom (integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
       X.presheaf.map (eqToHom (by simp [← Scheme.Hom.comp_preimage])).op := by
@@ -466,7 +466,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
     have h₃ : f ⁻¹ᵁ U.val = toNormalization f ⁻¹ᵁ fromNormalization f ⁻¹ᵁ U.val := by
       simp [← Scheme.Hom.comp_preimage]
     trans Spec.map (f₀.appLE (g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁) ≫ (U.prop.preimage g).fromSpec
-    · simp only [AlgHom.toRingHom_eq_coe, comp_appLE, Spec.map_comp, Category.assoc, f₀]
+    · simp only [comp_appLE, Spec.map_comp, Category.assoc, f₀]
       rw [app_eq_appLE,
         IsAffineOpen.SpecMap_appLE_fromSpec _ _ ((U.property.preimage _).preimage _)]
       have : (toNormalization f).appLE (f₁ ⁻¹ᵁ g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁ =
@@ -480,8 +480,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
       #adaptation_note /-- Before #36613, the following simp call was not needed. -/
       simp [← Spec.map_comp_assoc, -Spec.map_comp]
       rfl
-    · simp only [AlgHom.toRingHom_eq_coe, hf₀, comp_appLE, Spec.map_comp, Category.assoc,
-        app_eq_appLE]
+    · simp only [hf₀, comp_appLE, Spec.map_comp, Category.assoc, app_eq_appLE]
       rw [IsAffineOpen.SpecMap_appLE_fromSpec _ _ ((U.property.preimage _).preimage _)]
       have : (toNormalization f).appLE (f₂ ⁻¹ᵁ g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁'.le =
         f.normalization.presheaf.map (eqToHom h₂').op ≫
