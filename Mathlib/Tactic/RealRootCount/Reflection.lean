@@ -98,15 +98,6 @@ theorem ofCoeffList_eq_zero (h : ∀ x ∈ l, x = 0) : ofCoeffList l = 0 := by
     rw [List.forall_mem_cons] at h
     rw [ofCoeffList_cons, h.1, ih h.2, map_zero, mul_zero, add_zero]
 
-public theorem map_ofCoeffList_nil {R : Type*} [Ring R] :
-    (ofCoeffList ([] : List ℤ)).map (Int.castRingHom R) = 0 := by
-  simp
-
-public theorem map_ofCoeffList_cons {R : Type*} [Ring R] (c : ℤ) (p : List ℤ) :
-    (ofCoeffList (c :: p)).map (Int.castRingHom R) =
-      (c : R[X]) + X * (ofCoeffList p).map (Int.castRingHom R) := by
-  simp [ofCoeffList_cons]
-
 end ofCoeffList
 
 variable {p q : List ℤ} {step : SturmStep ℤ} {steps : List (SturmStep ℤ)} {entries : List (List ℤ)}
@@ -174,7 +165,7 @@ theorem roots_toReal {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {k : �
 
 theorem eval_toReal_cons (c : ℤ) (p : List ℤ) (x : ℝ) :
     (toReal (c :: p)).eval x = c + x * (toReal p).eval x := by
-  simp [toReal, map_ofCoeffList_cons]
+  simp [toReal, ofCoeffList_cons]
 
 theorem cast_evalScaled (n d : ℤ) (p : List ℤ) {x : ℝ} (hx : d * x = n) :
     (d : ℝ) * evalScaled n d p = d ^ p.length * (toReal p).eval x := by
