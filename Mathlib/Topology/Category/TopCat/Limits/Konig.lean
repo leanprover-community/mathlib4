@@ -13,9 +13,9 @@ public import Mathlib.Topology.Category.TopCat.Limits.Basic
 
 A topological version of Kőnig's lemma is that the inverse limit of nonempty compact Hausdorff
 spaces is nonempty.  (Note: this can be generalized further to inverse limits of nonempty compact
-T0 spaces, where all the maps are closed maps; see [Stone1979] --- however there is an erratum
-for Theorem 4 that the element in the inverse limit can have cofinally many components that are
-not closed points.)
+T0 spaces, where all the maps are closed maps; see {cite "Stone1979"}[Stone 1979] --- however there
+is an erratum for Theorem 4 that the element in the inverse limit can have cofinally many components
+that are not closed points.)
 
 We give this in a more general form, which is that cofiltered limits
 of nonempty compact Hausdorff spaces are nonempty
@@ -28,7 +28,11 @@ The theorem is specialized to nonempty finite types (which are compact Hausdorff
 discrete topology) in lemmas `nonempty_sections_of_finite_cofiltered_system` and
 `nonempty_sections_of_finite_inverse_system` in `Mathlib/CategoryTheory/CofilteredSystem.lean`.
 
-(See <https://stacks.math.columbia.edu/tag/086J> for the Set version.)
+(See {url}`https://stacks.math.columbia.edu/tag/086J` for the Set version.)
+
+## References
+
+* {cite "Stone1979"}[A. H. Stone, _Inverse limits of compact spaces_]
 -/
 
 @[expose] public section
@@ -51,7 +55,7 @@ variable (F : J ⥤ TopCat.{v})
 
 /-- An arrow between two objects of a finite set `G` of objects of `J`. -/
 abbrev FiniteDiagramArrow {J : Type u} [SmallCategory J] (G : Finset J) :=
-  Σ' (X Y : J) (_ : X ∈ G) (_ : Y ∈ G), X ⟶ Y
+  Σ' (Y X : J) (_ : Y ∈ G) (_ : X ∈ G), X ⟶ Y
 
 /-- A finite set of objects of `J` together with a finite set of arrows between them. -/
 abbrev FiniteDiagram (J : Type u) [SmallCategory J] :=
@@ -62,7 +66,7 @@ a finite subset of objects and morphisms of `J`.
 -/
 def partialSections {J : Type u} [SmallCategory J] (F : J ⥤ TopCat.{v}) {G : Finset J}
     (H : Finset (FiniteDiagramArrow G)) : Set (∀ j, F.obj j) :=
-  {u | ∀ {f : FiniteDiagramArrow G} (_ : f ∈ H), F.map f.2.2.2.2 (u f.1) = u f.2.1}
+  {u | ∀ {f : FiniteDiagramArrow G} (_ : f ∈ H), F.map f.2.2.2.2 (u f.2.1) = u f.1}
 
 theorem partialSections.nonempty [IsCofilteredOrEmpty J] [h : ∀ j : J, Nonempty (F.obj j)]
     {G : Finset J} (H : Finset (FiniteDiagramArrow G)) : (partialSections F H).Nonempty := by
@@ -104,7 +108,7 @@ theorem partialSections.closed [∀ j : J, T2Space (F.obj j)] {G : Finset J}
     (H : Finset (FiniteDiagramArrow G)) : IsClosed (partialSections F H) := by
   have :
     partialSections F H =
-      ⋂ (f : FiniteDiagramArrow G) (_ : f ∈ H), {u | F.map f.2.2.2.2 (u f.1) = u f.2.1} := by
+      ⋂ (f : FiniteDiagramArrow G) (_ : f ∈ H), {u | F.map f.2.2.2.2 (u f.2.1) = u f.1} := by
     ext1
     simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     rfl
@@ -127,7 +131,7 @@ theorem nonempty_limitCone_of_compact_t2_cofiltered_system (F : J ⥤ TopCat.{ma
       partialSections.closed F _
   use u
   intro X Y f
-  let G : FiniteDiagram J := ⟨{X, Y}, {⟨X, Y, by grind, by grind, f⟩}⟩
+  let G : FiniteDiagram J := ⟨{X, Y}, {⟨Y, X, by grind, by grind, f⟩}⟩
   exact hu _ ⟨G, rfl⟩ (Finset.mem_singleton_self _)
 
 end TopologicalKonig

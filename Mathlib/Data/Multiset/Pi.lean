@@ -17,7 +17,6 @@ public import Mathlib.Data.Multiset.Bind
 
 @[expose] public section
 
-
 namespace Multiset
 
 section Pi
