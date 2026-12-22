@@ -561,6 +561,39 @@ lemma posDef_E_six : (E 6).PosDef := by simp
 lemma posDef_E_seven : (E 7).PosDef := by simp
 
 end PosDef
+
+section IsPosSymmetrizable
+
+lemma isPosSymmetrizable_A (n : ℕ) : (A n).IsPosSymmetrizable := (A_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_B (n : ℕ) : (B n).IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨fun i ↦ if i.val + 1 = n then 2 else 1, fun _ ↦ by grind, ?_⟩
+  rw [isSymm_diagonal_mul_iff, B]
+  intro _ _
+  split <;> norm_num <;> lia
+
+lemma isPosSymmetrizable_C (n : ℕ) : (C n).IsPosSymmetrizable := by
+  rw [← isPosSymmetrizable_transpose_iff, C_transpose]
+  exact isPosSymmetrizable_B n
+
+lemma isPosSymmetrizable_D (n : ℕ) : (D n).IsPosSymmetrizable := (D_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_E (n : ℕ) : (E n).IsPosSymmetrizable := (E_isSymm n).isPosSymmetrizable
+
+lemma isPosSymmetrizable_F₄ : F₄.IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨![1, 1, 2, 2], fun i ↦ by fin_cases i <;> decide, ?_⟩
+  rw [isSymm_diagonal_mul_iff]
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide
+git
+lemma isPosSymmetrizable_G₂ : G₂.IsPosSymmetrizable := by
+  apply isPosSymmetrizable_iff.mpr ⟨![1, 3], fun i ↦ by fin_cases i <;> decide, ?_⟩
+  rw [isSymm_diagonal_mul_iff]
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide
+
+end IsPosSymmetrizable
+
 end Properties
 
 end CartanMatrix
