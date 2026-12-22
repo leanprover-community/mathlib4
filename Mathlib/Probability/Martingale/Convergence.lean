@@ -62,37 +62,37 @@ The a.e. martingale convergence theorem states: if `f` is an L¹-bounded `ℱ`-s
 it converges almost everywhere to an integrable function which is measurable with respect to
 the σ-algebra `ℱ∞ := ⨆ n, ℱ n`.
 
-Mathematically, we proceed by first noting that a real sequence $(x_n)$ converges if
-(a) $\limsup_{n \to \infty} |x_n| < \infty$, (b) for all $a < b \in \mathbb{Q}$ we have the
-number of upcrossings of $(x_n)$ from below $a$ to above $b$ is finite.
-Thus, for all $\omega$ satisfying $\limsup_{n \to \infty} |f_n(\omega)| < \infty$ and the number of
-upcrossings of $(f_n(\omega))$ from below $a$ to above $b$ is finite for all $a < b \in \mathbb{Q}$,
-we have $(f_n(\omega))$ is convergent.
+Mathematically, we proceed by first noting that a real sequence $`(x_n)` converges if
+(a) $`\limsup_{n \to \infty} |x_n| < \infty`, (b) for all $`a < b \in \mathbb{Q}` we have the
+number of upcrossings of $`(x_n)` from below `a` to above `b` is finite.
+Thus, for all $`\omega` satisfying $`\limsup_{n \to \infty} |f_n(\omega)| < \infty` and the number
+of upcrossings of $`(f_n(\omega))` from below `a` to above `b` is finite for all
+$`a < b \in \mathbb{Q}`, we have $`(f_n(\omega))` is convergent.
 
-Hence, assuming $(f_n)$ is L¹-bounded, using Fatou's lemma, we have
-$$
+Hence, assuming $`(f_n)` is L¹-bounded, using Fatou's lemma, we have
+$$`
   \mathbb{E} \limsup_{n \to \infty} |f_n| \le \limsup_{n \to \infty} \mathbb{E}|f_n| < \infty
-$$
-implying $\limsup_{n \to \infty} |f_n| < \infty$ a.e. Furthermore, by the upcrossing estimate,
-the number of upcrossings is finite almost everywhere implying $f$ converges pointwise almost
+`
+implying $`\limsup_{n \to \infty} |f_n| < \infty` a.e. Furthermore, by the upcrossing estimate,
+the number of upcrossings is finite almost everywhere implying `f` converges pointwise almost
 everywhere.
 
-Thus, denoting $g$ the a.e. limit of $(f_n)$, $g$ is $\mathcal{F}_\infty$-measurable as for all
-$n$, $f_n$ is $\mathcal{F}_n$-measurable and $\mathcal{F}_n \le \mathcal{F}_\infty$. Finally, $g$
-is integrable as $|g| \le \liminf_{n \to \infty} |f_n|$ so
-$$
+Thus, denoting `g` the a.e. limit of $`(f_n)`, `g` is $`\mathcal{F}_\infty`-measurable as for all
+`n`, $`f_n` is $`\mathcal{F}_n`-measurable and $`\mathcal{F}_n \le \mathcal{F}_\infty`. Finally, `g`
+is integrable as $`|g| \le \liminf_{n \to \infty} |f_n|` so
+$$`
   \mathbb{E}|g| \le \mathbb{E} \limsup_{n \to \infty} |f_n| \le
     \limsup_{n \to \infty} \mathbb{E}|f_n| < \infty
-$$
+`
 as required.
 
 In terms of implementation, we have `tendsto_of_no_upcrossings` which shows that
-a bounded sequence converges if it does not visit below $a$ and above $b$ infinitely often
-for all $a, b ∈ s$ for some dense set $s$. So, we may skip the first step provided we can prove
-that the realizations are bounded almost everywhere. Indeed, suppose $|f_n(\omega)|$ is not
-bounded, then either $f_n(\omega) \to \pm \infty$ or one of $\limsup f_n(\omega)$ or
-$\liminf f_n(\omega)$ equals $\pm \infty$ while the other is finite. But the first case
-contradicts $\liminf |f_n(\omega)| < \infty$ while the second case contradicts finite upcrossings.
+a bounded sequence converges if it does not visit below `a` and above `b` infinitely often
+for all `a, b ∈ s` for some dense set `s`. So, we may skip the first step provided we can prove
+that the realizations are bounded almost everywhere. Indeed, suppose $`|f_n(\omega)|` is not
+bounded, then either $`f_n(\omega) \to \pm \infty` or one of $`\limsup f_n(\omega)` or
+$`\liminf f_n(\omega)` equals $`\pm \infty` while the other is finite. But the first case
+contradicts $`\liminf |f_n(\omega)| < \infty` while the second case contradicts finite upcrossings.
 
 Furthermore, we introduce `Filtration.limitProcess` which chooses the limiting random variable
 of a stochastic process if it exists, otherwise returning 0. Hence, instead of showing an
@@ -127,11 +127,13 @@ theorem upcrossings_eq_top_of_frequently_lt (hab : a < b) (h₁ : ∃ᶠ n in at
     (h₂ : ∃ᶠ n in atTop, b < f n ω) : upcrossings a b f ω = ∞ :=
   by_contradiction fun h => not_frequently_of_upcrossings_lt_top hab h ⟨h₁, h₂⟩
 
-/-- A realization of a stochastic process with bounded upcrossings and bounded limit inferiors is
+/--
+A realization of a stochastic process with bounded upcrossings and bounded limit inferiors is
 convergent.
 
 We use the spelling `< ∞` instead of the standard `≠ ∞` in the assumptions since it is not as easy
-to change `<` to `≠` under binders. -/
+to change `<` to `≠` under binders.
+-/
 theorem tendsto_of_upcrossings_lt_top (hf₁ : liminf (fun n => (‖f n ω‖₊ : ℝ≥0∞)) atTop < ∞)
     (hf₂ : ∀ a b : ℚ, a < b → upcrossings a b f ω < ∞) :
     ∃ c, Tendsto (fun n => f n ω) atTop (𝓝 c) := by
@@ -200,7 +202,7 @@ theorem Submartingale.exists_ae_trim_tendsto_of_bdd [IsFiniteMeasure μ] (hf : S
   · exact MeasurableSet.compl <| measurableSet_exists_tendsto
       fun n => (hf.stronglyMeasurable n).measurable.mono (le_iSup _ n) le_rfl
 
-/-- **Almost everywhere martingale convergence theorem**: An L¹-bounded submartingale converges
+/-- *Almost everywhere martingale convergence theorem*: An L¹-bounded submartingale converges
 almost everywhere to a `⨆ n, ℱ n`-measurable function. -/
 theorem Submartingale.ae_tendsto_limitProcess [IsFiniteMeasure μ] (hf : Submartingale f ℱ μ)
     (hbdd : ⨆ n, eLpNorm (f n) 1 μ < ∞) :
@@ -225,9 +227,9 @@ theorem Submartingale.ae_tendsto_limitProcess [IsFiniteMeasure μ] (hf : Submart
 
 /-- The limiting process of an Lᵖ-bounded submartingale is Lᵖ. -/
 theorem Submartingale.memLp_limitProcess {p : ℝ≥0∞} (hf : Submartingale f ℱ μ)
-    (hbdd : ⨆ n, eLpNorm (f n) p μ < ∞) : MemLp (ℱ.limitProcess f μ) p μ :=
+    (hbdd : ⨆ n, eLpNorm (f n) p μ < ∞) (hp : p ≠ 0) : MemLp (ℱ.limitProcess f μ) p μ :=
   memLp_limitProcess_of_eLpNorm_bdd
-    (fun n => ((hf.stronglyMeasurable n).mono (ℱ.le n)).aestronglyMeasurable) hbdd
+    (fun n => ((hf.stronglyMeasurable n).mono (ℱ.le n)).aestronglyMeasurable) hbdd hp
 
 end AeConvergence
 
@@ -254,39 +256,39 @@ sense) directly implies L¹-uniform boundedness. We note that our definition of 
 integrability is slightly non-standard but is equivalent to the usual literary definition. This
 equivalence is provided by `MeasureTheory.uniformIntegrable_iff`.
 
-(b) follows since given $n$, we have for all $m \ge n$,
-$$
+(b) follows since given `n`, we have for all $`m \ge n`,
+$$`
   \|f_n - \mathbb{E}[g \mid \mathcal{F}_n]\|_1 =
     \|\mathbb{E}[f_m - g \mid \mathcal{F}_n]\|_1 \le \|f_m - g\|_1.
-$$
-Thus, taking $m \to \infty$ provides the almost everywhere equality.
+`
+Thus, taking $`m \to \infty` provides the almost everywhere equality.
 
-Finally, to prove (c), we define $f_n := \mathbb{E}[h \mid \mathcal{F}_n]$. It is clear that
-$(f_n)_n$ is a martingale by the tower property for conditional expectations. Furthermore,
-$(f_n)_n$ is uniformly integrable in the probability sense. Indeed, as a single function is
-uniformly integrable in the measure theory sense, for all $\epsilon > 0$, there exists some
-$\delta > 0$ such that for all measurable set $A$ with $\mu(A) < δ$, we have
-$\mathbb{E}|h|\mathbf{1}_A < \epsilon$. So, since for sufficiently large $\lambda$, by the Markov
-inequality, we have for all $n$,
-$$
+Finally, to prove (c), we define $`f_n := \mathbb{E}[h \mid \mathcal{F}_n]`. It is clear that
+$`(f_n)_n` is a martingale by the tower property for conditional expectations. Furthermore,
+$`(f_n)_n` is uniformly integrable in the probability sense. Indeed, as a single function is
+uniformly integrable in the measure theory sense, for all $`\epsilon > 0`, there exists some
+$`\delta > 0` such that for all measurable set `A` with $`\mu(A) < δ`, we have
+$`\mathbb{E}|h|\mathbf{1}_A < \epsilon`. So, since for sufficiently large $`\lambda`, by the Markov
+inequality, we have for all `n`,
+$$`
   \mu(|f_n| \ge \lambda) \le \lambda^{-1}\mathbb{E}|f_n| \le \lambda^{-1}\mathbb{E}|h| < \delta,
-$$
-we have for sufficiently large $\lambda$, for all $n$,
-$$
+`
+we have for sufficiently large $`\lambda`, for all `n`,
+$$`
   \mathbb{E}|f_n|\mathbf{1}_{|f_n| \ge \lambda} \le
     \mathbb{E}|h|\mathbf{1}_{|f_n| \ge \lambda} < \epsilon,
-$$
-implying $(f_n)_n$ is uniformly integrable. Now, to prove $f_n \to h$ almost everywhere and in
-L¹, it suffices to show that $h = g$ almost everywhere where $g$ is the almost everywhere and L¹
-limit of $(f_n)_n$ from part (b) of the theorem. By noting that, for all $s \in \mathcal{F}_n$,
+`
+implying $`(f_n)_n` is uniformly integrable. Now, to prove $`f_n \to h` almost everywhere and in
+L¹, it suffices to show that `h = g` almost everywhere where `g` is the almost everywhere and L¹
+limit of $`(f_n)_n` from part (b) of the theorem. By noting that, for all $`s \in \mathcal{F}_n`,
 we have
-$$
+$$`
   \mathbb{E}g\mathbf{1}_s = \mathbb{E}[\mathbb{E}[g \mid \mathcal{F}_n]\mathbf{1}_s] =
     \mathbb{E}[\mathbb{E}[h \mid \mathcal{F}_n]\mathbf{1}_s] = \mathbb{E}h\mathbf{1}_s
-$$
-where $\mathbb{E}[g \mid \mathcal{F}_n] = \mathbb{E}[h \mid \mathcal{F}_n]$ almost everywhere
-by part (b); the equality also holds for all $s \in \mathcal{F}_\infty$ by Dynkin's theorem.
-Thus, as both $h$ and $g$ are $\mathcal{F}_\infty$-measurable, $h = g$ almost everywhere as
+`
+where $`\mathbb{E}[g \mid \mathcal{F}_n] = \mathbb{E}[h \mid \mathcal{F}_n]` almost everywhere
+by part (b); the equality also holds for all $`s \in \mathcal{F}_\infty` by Dynkin's theorem.
+Thus, as both `h` and `g` are $`\mathcal{F}_\infty`-measurable, `h = g` almost everywhere as
 required.
 
 Similar to the a.e. martingale convergence theorem, rather than showing the existence of the
@@ -296,7 +298,7 @@ theorem, we do not need to introduce an L¹ version of `Filtration.limitProcess`
 and the a.e. limit of a submartingale coincide.
 -/
 
-/-- Part a of the **L¹ martingale convergence theorem**: a uniformly integrable submartingale
+/-- Part a of the *L¹ martingale convergence theorem*: a uniformly integrable submartingale
 strongly adapted to the filtration `ℱ` converges a.e. and in L¹ to an integrable function which is
 measurable with respect to the σ-algebra `⨆ n, ℱ n`. -/
 theorem Submartingale.tendsto_eLpNorm_one_limitProcess (hf : Submartingale f ℱ μ)
@@ -304,7 +306,7 @@ theorem Submartingale.tendsto_eLpNorm_one_limitProcess (hf : Submartingale f ℱ
     Tendsto (fun n => eLpNorm (f n - ℱ.limitProcess f μ) 1 μ) atTop (𝓝 0) := by
   have hmeas := hunif.aestronglyMeasurable
   exact tendsto_Lp_finite_of_tendstoInMeasure le_rfl ENNReal.one_ne_top hmeas
-    (memLp_limitProcess_of_eLpNorm_bdd hmeas hunif.iSup_eLpNorm_lt) hunif.unifIntegrable
+    (memLp_limitProcess_of_eLpNorm_bdd hmeas hunif.iSup_eLpNorm_lt one_ne_zero) hunif.unifIntegrable
     (tendstoInMeasure_of_tendsto_ae hmeas <| hf.ae_tendsto_limitProcess hunif.iSup_eLpNorm_lt)
 
 theorem Submartingale.ae_tendsto_limitProcess_of_uniformIntegrable (hf : Submartingale f ℱ μ)
@@ -324,20 +326,20 @@ theorem Martingale.eq_condExp_of_tendsto_eLpNorm {μ : Measure Ω} (hf : Marting
       fun m => eLpNorm_condExp_le_eLpNorm _ le_rfl
   have hev : ∀ m ≥ n, eLpNorm (μ[f m - g | ℱ n]) 1 μ = eLpNorm (f n - μ[g | ℱ n]) 1 μ := by
     refine fun m hm => eLpNorm_congr_ae ((condExp_sub (hf.integrable m) hg _).trans ?_)
-    filter_upwards [hf.2 n m hm] with x hx
+    filter_upwards [hf.condExp_ae_eq hm] with x hx
     simp only [hx, Pi.sub_apply]
   exact tendsto_nhds_unique (tendsto_atTop_of_eventually_const hev) ht
 
-/-- Part b of the **L¹ martingale convergence theorem**: if `f` is a uniformly integrable martingale
+/-- Part b of the *L¹ martingale convergence theorem*: if `f` is a uniformly integrable martingale
 strongly adapted to the filtration `ℱ`, then for all `n`, `f n` is almost everywhere equal to the
 conditional expectation of its limiting process w.r.t. `ℱ n`. -/
 theorem Martingale.ae_eq_condExp_limitProcess (hf : Martingale f ℱ μ)
     (hbdd : UniformIntegrable f 1 μ) (n : ℕ) : f n =ᵐ[μ] μ[ℱ.limitProcess f μ | ℱ n] := by
   apply hf.eq_condExp_of_tendsto_eLpNorm _ (hf.submartingale.tendsto_eLpNorm_one_limitProcess hbdd)
   apply MemLp.integrable le_rfl
-  exact memLp_limitProcess_of_eLpNorm_bdd hbdd.aestronglyMeasurable hbdd.iSup_eLpNorm_lt
+  exact memLp_limitProcess_of_eLpNorm_bdd hbdd.aestronglyMeasurable hbdd.iSup_eLpNorm_lt one_ne_zero
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/-- Part c of the *L¹ martingale convergence theorem*: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges almost everywhere to `g`.
 
@@ -351,7 +353,8 @@ theorem Integrable.tendsto_ae_condExp (hg : Integrable g μ)
     hg.uniformIntegrable_condExp_filtration
   have hlimint : Integrable (ℱ.limitProcess (fun n => μ[g | ℱ n]) μ) μ := by
     apply MemLp.integrable le_rfl
-    exact memLp_limitProcess_of_eLpNorm_bdd hunif.aestronglyMeasurable hunif.iSup_eLpNorm_lt
+    exact memLp_limitProcess_of_eLpNorm_bdd hunif.aestronglyMeasurable
+      hunif.iSup_eLpNorm_lt one_ne_zero
   suffices g =ᵐ[μ] ℱ.limitProcess (fun n x => (μ[g | ℱ n]) x) μ by
     filter_upwards [this, (martingale_condExp g ℱ μ).submartingale.ae_tendsto_limitProcess
       hunif.iSup_eLpNorm_lt] with x heq ht
@@ -391,7 +394,7 @@ theorem Integrable.tendsto_ae_condExp (hg : Integrable g μ)
       integral_iUnion (fun n => hle _ (hfmeas n)) hf hlimint.integrableOn]
     exact tsum_congr fun n => heq _ (measure_lt_top _ _)
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/-- Part c of the *L¹ martingale convergence theorem*: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges in L¹ to `g`.
 
@@ -407,7 +410,7 @@ theorem Integrable.tendsto_eLpNorm_condExp (hg : Integrable g μ)
       (fun n => (stronglyMeasurable_condExp.mono (ℱ.le n)).aestronglyMeasurable)
       (hg.tendsto_ae_condExp hgmeas))
 
-/-- **Lévy's upward theorem**, almost everywhere version: given a function `g` and a filtration
+/-- *Lévy's upward theorem*, almost everywhere version: given a function `g` and a filtration
 `ℱ`, the sequence defined by `𝔼[g | ℱ n]` converges almost everywhere to `𝔼[g | ⨆ n, ℱ n]`. -/
 theorem tendsto_ae_condExp (g : Ω → ℝ) :
     ∀ᵐ x ∂μ, Tendsto (fun n => (μ[g | ℱ n]) x) atTop (𝓝 ((μ[g | ⨆ n, ℱ n]) x)) := by
@@ -420,7 +423,7 @@ theorem tendsto_ae_condExp (g : Ω → ℝ) :
   filter_upwards [heq, ht] with x hxeq hxt
   exact hxt.congr hxeq
 
-/-- **Lévy's upward theorem**, L¹ version: given a function `g` and a filtration `ℱ`, the
+/-- *Lévy's upward theorem*, L¹ version: given a function `g` and a filtration `ℱ`, the
 sequence defined by `𝔼[g | ℱ n]` converges in L¹ to `𝔼[g | ⨆ n, ℱ n]`. -/
 theorem tendsto_eLpNorm_condExp (g : Ω → ℝ) :
     Tendsto (fun n => eLpNorm (μ[g | ℱ n] - μ[g | ⨆ n, ℱ n]) 1 μ) atTop (𝓝 0) := by
