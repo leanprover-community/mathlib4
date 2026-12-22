@@ -25,15 +25,15 @@ This file registers `ℂ` as a normed field, expresses basic properties of the n
 on the real vector space structure of `ℂ`. Notably, it defines the following functions in the
 namespace `Complex`.
 
-|Name              |Type         |Description                                             |
-|------------------|-------------|--------------------------------------------------------|
-|`equivRealProdCLM`|ℂ ≃L[ℝ] ℝ × ℝ|The natural `ContinuousLinearEquiv` from `ℂ` to `ℝ × ℝ` |
-|`reCLM`           |ℂ →L[ℝ] ℝ    |Real part function as a `ContinuousLinearMap`           |
-|`imCLM`           |ℂ →L[ℝ] ℝ    |Imaginary part function as a `ContinuousLinearMap`      |
-|`ofRealCLM`       |ℝ →L[ℝ] ℂ    |Embedding of the reals as a `ContinuousLinearMap`       |
-|`ofRealLI`        |ℝ →ₗᵢ[ℝ] ℂ   |Embedding of the reals as a `LinearIsometry`            |
-|`conjCLE`         |ℂ ≃L[ℝ] ℂ    |Complex conjugation as a `ContinuousLinearEquiv`        |
-|`conjLIE`         |ℂ ≃ₗᵢ[ℝ] ℂ   |Complex conjugation as a `LinearIsometryEquiv`          |
+|Name              |Type           |Description                                             |
+|------------------|---------------|--------------------------------------------------------|
+|`equivRealProdCLM`|`ℂ ≃L[ℝ] ℝ × ℝ`|The natural `ContinuousLinearEquiv` from `ℂ` to `ℝ × ℝ` |
+|`reCLM`           |`ℂ →L[ℝ] ℝ`    |Real part function as a `ContinuousLinearMap`           |
+|`imCLM`           |`ℂ →L[ℝ] ℝ`    |Imaginary part function as a `ContinuousLinearMap`      |
+|`ofRealCLM`       |`ℝ →L[ℝ] ℂ`    |Embedding of the reals as a `ContinuousLinearMap`       |
+|`ofRealLI`        |`ℝ →ₗᵢ[ℝ] ℂ`   |Embedding of the reals as a `LinearIsometry`            |
+|`conjCLE`         |`ℂ ≃L[ℝ] ℂ`    |Complex conjugation as a `ContinuousLinearEquiv`        |
+|`conjLIE`         |`ℂ ≃ₗᵢ[ℝ] ℂ`   |Complex conjugation as a `LinearIsometryEquiv`          |
 
 We also register the fact that `ℂ` is an `RCLike` field.
 -/
@@ -696,6 +696,30 @@ lemma subset_slitPlane_iff_of_subset_sphere {r : ℝ} {s : Set ℂ} (hs : s ⊆ 
   rintro ⟨z, hzs, hz⟩
   have : ‖z‖ = r := by simpa using hs hzs
   simpa [← this, ← norm_neg z ▸ eq_coe_norm_of_nonneg (neg_nonneg.mpr hz)]
+
+lemma mem_slitPlane_iff_neg_norm_lt_re {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
+  rw [mem_slitPlane_iff]
+  cases le_or_gt z.re 0 with
+  | inl hle =>
+    rw [neg_lt_iff_pos_add, ← neg_lt_iff_pos_add',
+      ← sq_lt_sq₀ (neg_nonneg_of_nonpos hle) (norm_nonneg z), Complex.sq_norm, normSq_apply]
+    simp [hle.not_gt, ← sq, sq_pos_iff]
+  | inr hgt =>
+    simp [hgt, (neg_nonpos_of_nonneg (norm_nonneg z)).trans_lt]
+
+lemma mem_slitPlane_iff_norm_sub_one_lt {z : ℂ} : z ∈ slitPlane ↔ ‖z - 1‖ < ‖z‖ + 1 := by
+  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_neg_norm_lt_re]
+  simp [add_sq, Complex.sq_norm, normSq_apply]
+  grind
+
+/-- The ratio `z / w` belongs to the slit plane iff `z` and `w` don't point in opposite directions,
+i.e., iff the triangle inequality `‖z - w‖ ≤ ‖z‖ + ‖w‖` is strict. -/
+lemma div_mem_slitPlane_iff_norm_sub_lt_add {z w : ℂ} :
+    z / w ∈ slitPlane ↔ ‖z - w‖ < ‖z‖ + ‖w‖ := by
+  rcases eq_or_ne w 0 with rfl | hw₀
+  · simp
+  · rw [mem_slitPlane_iff_norm_sub_one_lt, div_sub_one hw₀, norm_div]
+    simp [field]
 
 end slitPlane
 

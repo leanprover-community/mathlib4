@@ -15,9 +15,6 @@ public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.Spectral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Zariski topology on the prime spectrum of a commutative (semi)ring
 
@@ -380,8 +377,8 @@ end Comap
 
 /-- Homeomorphism between prime spectra induced by an isomorphism of semirings. -/
 def homeomorphOfRingEquiv (e : R ≃+* S) : PrimeSpectrum R ≃ₜ PrimeSpectrum S where
-  toFun := comap (e.symm : S →+* R)
-  invFun := comap (e : R →+* S)
+  toFun := comap e.symm.toRingHom
+  invFun := comap e.toRingHom
   left_inv _ := (comap_comp_apply ..).symm.trans (by simp)
   right_inv _ := (comap_comp_apply ..).symm.trans (by simp)
 

@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
 
 import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relations in Geck's construction of a Lie algebra associated to a root system
 
