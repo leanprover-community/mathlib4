@@ -16,6 +16,8 @@ public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.LinearCombination
 
+import Batteries.Classes.Cast
+
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
 
@@ -38,7 +40,7 @@ The coercion from reals into an `RCLike` field is done by registering `RCLike.of
 a `CoeTC`. For this to work, we must proceed carefully to avoid problems involving circular
 coercions in the case `K=ℝ`; in particular, we cannot use the plain `Coe` and must set
 priorities carefully. This problem was already solved for `ℕ`, and we copy the solution detailed
-in `Mathlib/Data/Nat/Cast/Defs.lean`. See also Note [coercion into rings] for more details.
+in `Mathlib/Data/Nat/Cast/Defs.lean`. See also {library_note}`coercion into rings` for more details.
 
 In addition, several lemmas need to be set at priority 900 to make sure that they do not override
 their counterparts in `Mathlib/Analysis/Complex/Basic.lean` (which causes linter errors).
@@ -99,7 +101,7 @@ namespace RCLike
 @[coe] abbrev ofReal : ℝ → K := Algebra.cast
 
 /-- The priority must be set at 900 to ensure that coercions are tried in the right order.
-See Note [coercion into rings], or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
+See {library_note}`coercion into rings`, or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
 noncomputable instance (priority := 900) algebraMapCoe : CoeTC ℝ K :=
   ⟨ofReal⟩
 
@@ -265,11 +267,14 @@ instance (priority := 100) charZero_rclike : CharZero K :=
 
 @[rclike_simps, norm_cast]
 lemma ofReal_expect {α : Type*} (s : Finset α) (f : α → ℝ) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : K) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
   map_expect (algebraMap ..) ..
 
 @[norm_cast]
 lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :
-    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i := map_balance (algebraMap ..) ..
+    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
+  map_balance (algebraMap ..) ..
 
 @[simp] lemma ofReal_comp_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     ofReal ∘ balance f = balance (ofReal ∘ f : ι → K) := funext <| ofReal_balance _
@@ -815,14 +820,13 @@ noncomputable instance Real.instRCLike : RCLike ℝ where
     simp only [add_zero, mul_zero, Algebra.algebraMap_self, RingHom.id_apply, AddMonoidHom.id_apply]
   ofReal_re_ax _ := rfl
   ofReal_im_ax _ := rfl
-  mul_re_ax z w := by simp only [sub_zero, mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_ax z w := by simp only [add_zero, zero_mul, mul_zero, AddMonoidHom.zero_apply]
-  conj_re_ax z := by simp only [starRingEnd_apply, star_id_of_comm]
-  conj_im_ax _ := by simp only [neg_zero, AddMonoidHom.zero_apply]
-  conj_I_ax := by simp only [map_zero, neg_zero]
-  norm_sq_eq_def_ax z := by simp only [sq, Real.norm_eq_abs, ← abs_mul, abs_mul_self z, add_zero,
-    mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_I_ax _ := by simp only [mul_zero, AddMonoidHom.zero_apply]
+  mul_re_ax z w := by simp
+  mul_im_ax z w := by simp
+  conj_re_ax z := by simp
+  conj_im_ax _ := by simp
+  conj_I_ax := by simp
+  norm_sq_eq_def_ax z := by simp [sq]
+  mul_im_I_ax _ := by simp
   le_iff_re_im := (and_iff_left rfl).symm
 
 end Instances
@@ -950,10 +954,12 @@ protected lemma inv_pos : 0 < z⁻¹ ↔ 0 < z := by
   rw [← inv_inv z]
   exact RCLike.inv_pos_of_pos h
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
 (That is, a star ring in which the nonnegative elements are those of the form `star z * z`.)
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toStarOrderedRing : StarOrderedRing K :=
   StarOrderedRing.of_nonneg_iff'
     (h_add := fun {x y} hxy z => by
@@ -977,9 +983,11 @@ lemma toIsOrderedAddMonoid : IsOrderedAddMonoid K where
 
 scoped[ComplexOrder] attribute [instance] RCLike.toIsOrderedAddMonoid
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toIsStrictOrderedRing : IsStrictOrderedRing K :=
   .of_mul_pos fun z w hz hw ↦ by
     rw [lt_iff_re_im, map_zero] at hz hw ⊢
@@ -1078,8 +1086,8 @@ end CleanupLemmas
 
 section LinearMaps
 
-variable {α : Type*} {s : Set α} {l : Filter α} {x : α}
-variable {f : α → K} {a : K}
+variable {X : Type*} {s : Set X} {l : Filter X} {x : X}
+variable {f : X → K} {a : K}
 
 section re
 
@@ -1113,7 +1121,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.re (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ re (f x)) l (𝓝 (re a)) := (continuous_re.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.re (hf : Continuous f) :
     Continuous (fun x ↦ re (f x)) := continuous_re.comp hf
@@ -1127,8 +1135,8 @@ theorem _root_.ContinuousAt.re (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.re (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ re (f x)) s := fun x hx ↦ (hf x hx).re
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_re : LipschitzWith 1 (re (K := K)) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound reCLM 1 (by simpa using norm_re_le_norm)
@@ -1175,7 +1183,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.im (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ im (f x)) l (𝓝 (im a)) := (continuous_im.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.im (hf : Continuous f) :
     Continuous (fun x ↦ im (f x)) := continuous_im.comp hf
@@ -1189,8 +1197,8 @@ theorem _root_.ContinuousAt.im (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.im (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ im (f x)) s := fun x hx ↦ (hf x hx).im
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 lemma lipschitzWith_one_im : LipschitzWith 1 (im (K := K)) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound imCLM 1 (by simpa using norm_im_le_norm)
@@ -1250,7 +1258,7 @@ open Filter in
 theorem _root_.Filter.Tendsto.conj (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ conj (f x)) l (𝓝 (conj a)) := (continuous_conj.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 theorem _root_.Continuous.conj (hf : Continuous f) :
     Continuous (fun x ↦ conj (f x)) := continuous_conj.comp hf
@@ -1264,8 +1272,8 @@ theorem _root_.ContinuousAt.conj (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.conj (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ conj (f x)) s := fun x hx ↦ (hf x hx).conj
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_conj : LipschitzWith 1 (conj : K → K) := by
   simpa using AddMonoidHomClass.lipschitz_of_bound conj 1 (by simp)
@@ -1323,10 +1331,10 @@ theorem continuous_ofReal : Continuous (ofReal : ℝ → K) :=
   ofRealLI.continuous
 
 open Filter in
-theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : α → ℝ} (hf : Tendsto f l (𝓝 a)) :
+theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : X → ℝ} (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ ((f x) : K)) l (𝓝 ((a : K))) := (continuous_ofReal.tendsto _).comp hf
 
-variable [TopologicalSpace α] {f : α → ℝ}
+variable [TopologicalSpace X] {f : X → ℝ}
 
 theorem _root_.Continuous.ofReal (hf : Continuous f) :
     Continuous (fun x ↦ (f x : K)) := continuous_ofReal.comp hf
@@ -1340,8 +1348,8 @@ theorem _root_.ContinuousAt.ofReal (hf : ContinuousAt f x) :
 theorem _root_.ContinuousOn.ofReal (hf : ContinuousOn f s) :
     ContinuousOn (fun x ↦ (f x : K)) s := fun x hx ↦ (hf x hx).ofReal
 
-omit [TopologicalSpace α]
-variable [PseudoEMetricSpace α] {s : Set α} {Kf : NNReal}
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
 
 theorem lipschitzWith_one_ofReal : LipschitzWith 1 (ofReal : ℝ → K) :=
   ofRealLI.lipschitzWith
@@ -1367,7 +1375,7 @@ theorem _root_.Filter.Tendsto.normSq (hf : Tendsto f l (𝓝 a)) :
     Tendsto (fun x ↦ normSq (f x)) l (𝓝 (normSq a)) :=
   (continuous_normSq.tendsto _).comp hf
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 @[to_fun (attr := continuity, fun_prop)]
 theorem _root_.Continuous.normSq (hf : Continuous f) :
