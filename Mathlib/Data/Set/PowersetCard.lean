@@ -255,7 +255,7 @@ instance instInfinite [NeZero n] [Infinite α] : Infinite (powersetCard α n) :=
 protected theorem card :
     Nat.card (powersetCard α n) = (Nat.card α).choose n := by
   cases fintypeOrInfinite α
-  · simp [coe_finset]
+  · simp [coe_finset, Nat.card_eq_fintype_card]
   · rcases n with _ | n
     · simp [powersetCard]
     · rw [Nat.card_eq_zero_of_infinite (α := α), Nat.choose_zero_succ]
