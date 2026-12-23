@@ -454,7 +454,7 @@ lemma fderivWithin_extChartAt_comp_extChartAt_symm_range :
 /-- The manifold derivative of `extChartAt` at the basepoint is the identity. -/
 lemma mvfderiv_extChartAt_self :
   mvfderiv I (extChartAt I x) x = ContinuousLinearMap.id 𝕜 _ := by
-  rw [(mdifferentiableAt_extChartAt (I := I) (mem_chart_source H x)).mvfderiv]
+  rw [MDifferentiableAt.mvfderiv (mdifferentiableAt_extChartAt (I := I) (mem_chart_source H x))]
   exact fderivWithin_extChartAt_comp_extChartAt_symm_range
 
 lemma mfderiv_extChartAt_self :
