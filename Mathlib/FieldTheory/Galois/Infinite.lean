@@ -254,7 +254,7 @@ theorem isOpen_iff_finite (L : IntermediateField k K) [IsGalois k K] :
     rw [← fixedField_fixingSubgroup M, IntermediateField.le_fixedField_iff_le_fixingSubgroup]
     exact sub
   let _ : Algebra L L'.toIntermediateField := RingHom.toAlgebra
-    (IntermediateField.inclusion this).toRingHom
+    (IntermediateField.inclusion this)
   exact FiniteDimensional.left k L L'.toIntermediateField
 
 theorem normal_iff_isGalois (L : IntermediateField k K) [IsGalois k K] :

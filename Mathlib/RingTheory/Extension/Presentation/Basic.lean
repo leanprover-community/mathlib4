@@ -126,11 +126,11 @@ lemma exists_presentation_fin [FinitePresentation R S] :
   letI n : ℕ := H.choose
   letI f : MvPolynomial (Fin n) R →ₐ[R] S := H.choose_spec.choose
   haveI hf : Function.Surjective f := H.choose_spec.choose_spec.1
-  haveI hf' : f.toRingHom.ker.FG := H.choose_spec.choose_spec.2
+  haveI hf' : f.ker.FG := H.choose_spec.choose_spec.2
   letI H' := Submodule.fg_iff_exists_fin_generating_family.mp hf'
   let m : ℕ := H'.choose
   let v : Fin m → MvPolynomial (Fin n) R := H'.choose_spec.choose
-  have hv : Ideal.span (Set.range v) = f.toRingHom.ker :=
+  have hv : Ideal.span (Set.range v) = f.ker :=
     H'.choose_spec.choose_spec
   ⟨n, m,
     ⟨{__ := Generators.ofSurjective (fun x ↦ f (.X x)) (by convert hf; ext; simp)
@@ -258,7 +258,7 @@ variable (T) [CommRing T] [Algebra R T] (P : Presentation R S ι σ)
 
 lemma span_range_relation_eq_ker_baseChange :
     Ideal.span (Set.range fun i ↦ (MvPolynomial.map (algebraMap R T)) (P.relation i)) =
-      (aeval (S₁ := T ⊗[R] S) (P.baseChange T).val).toRingHom.ker := by
+      (aeval (S₁ := T ⊗[R] S) (P.baseChange T).val).ker := by
   apply le_antisymm
   · rw [Ideal.span_le]
     intro x ⟨y, hy⟩
@@ -277,7 +277,7 @@ lemma span_range_relation_eq_ker_baseChange :
       P.algebraMap_surjective
     let e := MvPolynomial.algebraTensorAlgEquiv (R := R) (σ := ι) (A := T)
     have H' : e.symm x ∈ (TensorProduct.map (AlgHom.id R T)
-        (IsScalarTower.toAlgHom R P.Ring S)).toRingHom.ker := by
+        (IsScalarTower.toAlgHom R P.Ring S)).ker := by
       rw [RingHom.mem_ker, ← hx]
       clear hx
       induction x using MvPolynomial.induction_on with
@@ -414,8 +414,8 @@ private lemma aux_eq_comp : Q.aux P =
   cases i <;> simp
 
 private lemma aux_ker :
-    (Q.aux P).toRingHom.ker =
-      Ideal.map (rename Sum.inr).toRingHom (aeval P.val).toRingHom.ker := by
+    (Q.aux P).ker =
+      Ideal.map (rename Sum.inr).toRingHom (aeval P.val).ker := by
   rw [aux_eq_comp, ← AlgHom.comap_ker, MvPolynomial.ker_mapAlgHom]
   change Ideal.comap _
     (Ideal.map (IsScalarTower.toAlgHom R (MvPolynomial ι R) _).toRingHom _) = _
@@ -435,7 +435,7 @@ lemma span_range_relation_eq_ker_comp : Ideal.span
     (Set.range (Sum.elim (Algebra.Presentation.compRelationAux Q P)
       fun rp ↦ (rename Sum.inr) (P.relation rp))) = (Q.comp P.toGenerators).ker := by
   rw [Generators.ker_eq_ker_aeval_val, Q.aeval_comp_val_eq, ← AlgHom.comap_ker]
-  change _ = Ideal.comap _ (aeval Q.val).toRingHom.ker
+  change _ = Ideal.comap _ (aeval Q.val).ker
   rw [← Q.ker_eq_ker_aeval_val, ← Q.span_range_relation_eq_ker, ← Q.aux_image_relation P,
     ← AlgHom.coe_toRingHom (Q.aux P), ← Ideal.map_span, Ideal.comap_map_of_surjective']
   · rw [Set.Sum.elim_range, Ideal.span_union, Q.aux_ker, ← P.ker_eq_ker_aeval_val,
