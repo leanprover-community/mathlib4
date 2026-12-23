@@ -27,7 +27,7 @@ by doing `lift C to ProperCone R E using hC`.
 ## TODO
 
 The next steps are:
-* Add `ConvexConeClass` that extends `SetLike` and and create an instance for `ProperCone`
+* Add `ConvexConeClass` that extends `SetLike` and replace the below instance
 * Define primal and dual cone programs and prove weak duality.
 * Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
 * Define linear programs and prove LP duality as a special case of cone duality.
@@ -76,13 +76,13 @@ lemma toPointedCone_injective : Injective ((↑) : ProperCone R E → PointedCon
 lemma toPointedCone_inj : C₁.toPointedCone = C₂.toPointedCone ↔ C₁ = C₂ :=
   toPointedCone_injective.eq_iff
 
+-- TODO: add `ConvexConeClass` that extends `SetLike` and replace the below instance
 instance : SetLike (ProperCone R E) E where
   coe C := C.carrier
   coe_injective _ _ h := ProperCone.toPointedCone_injective <| SetLike.coe_injective h
 
 instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 
--- TODO : fix `ClosedSubmodule.ext` and deprecate this
 @[ext]
 lemma ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
 
@@ -93,7 +93,6 @@ lemma pointed_toConvexCone (C : ProperCone R E) : (C : ConvexCone R E).Pointed :
   C.toPointedCone.pointed_toConvexCone
 
 protected lemma nonempty (C : ProperCone R E) : (C : Set E).Nonempty := C.toSubmodule.nonempty
-
 protected lemma isClosed (C : ProperCone R E) : IsClosed (C : Set E) := ClosedSubmodule.isClosed C
 
 protected lemma convex (C : ProperCone R E) : Convex R (C : Set E) := C.toPointedCone.convex
@@ -107,10 +106,11 @@ variable [T1Space E]
 lemma mem_bot : x ∈ (⊥ : ProperCone R E) ↔ x = 0 := .rfl
 
 lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
-
 lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
 
-lemma toPointedCone_eq_bot : C.toPointedCone = ⊥ ↔ C = ⊥ := ClosedSubmodule.toSubmodule_eq_bot
+-- Not `@[simp]` since `simp` can prove it via `ClosedSubmodule.toSubmodule_eq_bot`.
+lemma toPointedCone_eq_bot : C.toPointedCone = ⊥ ↔ C = ⊥ :=
+  toPointedCone_injective.eq_iff' toPointedCone_bot
 
 end T1Space
 
