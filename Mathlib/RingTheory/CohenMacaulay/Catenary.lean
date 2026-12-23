@@ -333,8 +333,15 @@ lemma Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_isPrime [IsCohen
   have CM := (quotient_regular_isCohenMacaulay_iff_isCohenMacaulay (ModuleCat.of R R) rs reg).mp
     ((isCohenMacaulayLocalRing_iff R).mp ‹_›)
   have ht_eq := Ideal.ofList_height_eq_length_of_isWeaklyRegular' rs reg.toIsWeaklyRegular mem'
+  have : ∀ r ∈ rs, r ∈ maximalIdeal R := by
+    intro r hr
+    simp only [mem_maximalIdeal, mem_nonunits_iff]
+    by_contra isu
+    absurd reg.top_ne_smul
+    simp [Ideal.eq_top_of_isUnit_mem (Ideal.ofList rs) (Ideal.subset_span hr) isu]
   rw [← len, (isCohenMacaulayLocalRing_def R).mp ‹_›,
-    ← depth_quotient_isRegular_add_length_eq_depth (ModuleCat.of R R) rs reg]
+    ← IsLocalRing.depth_quotient_isRegular_add_length_eq_depth (ModuleCat.of R R) rs
+    reg.toIsWeaklyRegular this]
   have ass : p ∈ associatedPrimes R (R ⧸ ofList rs • (⊤ : Ideal R)) := by
     apply Module.associatedPrimes.minimalPrimes_annihilator_subset_associatedPrimes
     simp only [smul_eq_mul, annihilator_quotient, mul_top]
