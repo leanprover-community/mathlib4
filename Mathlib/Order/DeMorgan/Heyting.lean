@@ -57,8 +57,8 @@ class DeMorganCoheytingAlgebra (α : Type*) extends CoheytingAlgebra α, DeMorga
 /-- A De Morgan Bi-Heyting algebra is a Bi-Heyting algebra with a De Morgan negation `∼`. -/
 class DeMorganBiheytingAlgebra (α : Type*) extends BiheytingAlgebra α, DeMorganAlgebra α
 
--- see Note [lower instance priority]
 @[to_dual]
+-- see Note [lower instance priority]
 instance (priority := 100) DeMorganBiheytingAlgebra.toDeMorganHeytingAlgebra
     [h : DeMorganBiheytingAlgebra α] :
     DeMorganHeytingAlgebra α where
