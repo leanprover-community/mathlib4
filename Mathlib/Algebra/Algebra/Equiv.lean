@@ -687,6 +687,11 @@ lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMa
 theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
   rfl
 
+@[simp]
+theorem toLinearMap_toNonUnitalAlgHom :
+    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
+  rfl
+
 theorem toLinearMap_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     (ofAlgHom f g h₁ h₂).toLinearMap = f.toLinearMap :=
   LinearMap.ext fun _ => rfl

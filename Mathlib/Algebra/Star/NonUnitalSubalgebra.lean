@@ -325,8 +325,7 @@ protected theorem coe_eq_zero {x : S} : (x : A) = 0 ↔ x = 0 :=
 
 @[simp]
 theorem toNonUnitalSubalgebra_subtype :
-    NonUnitalSubalgebraClass.subtype S =
-      (NonUnitalStarSubalgebraClass.subtype S).toNonUnitalAlgHom :=
+    NonUnitalSubalgebraClass.subtype S = NonUnitalStarSubalgebraClass.subtype S :=
   rfl
 
 @[simp]
@@ -337,7 +336,7 @@ theorem toSubring_subtype {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [
 
 /-- Transport a non-unital star subalgebra via a non-unital star algebra homomorphism. -/
 def map (f : A →⋆ₙₐ[R] B) (S : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgebra R B where
-  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map f.toNonUnitalAlgHom
+  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map f
   star_mem' := by rintro _ ⟨a, ha, rfl⟩; exact ⟨star a, star_mem (s := S) ha, map_star f a⟩
 
 @[gcongr]
@@ -364,8 +363,7 @@ theorem mem_map {S : NonUnitalStarSubalgebra R A} {f : A →⋆ₙₐ[R] B} {y :
   NonUnitalSubalgebra.mem_map
 
 theorem map_toNonUnitalSubalgebra {S : NonUnitalStarSubalgebra R A} {f : A →⋆ₙₐ[R] B} :
-    (map f S).toNonUnitalSubalgebra =
-      NonUnitalSubalgebra.map f.toNonUnitalAlgHom S.toNonUnitalSubalgebra :=
+    (map f S).toNonUnitalSubalgebra = NonUnitalSubalgebra.map f S.toNonUnitalSubalgebra :=
   SetLike.coe_injective rfl
 
 @[simp, norm_cast]
@@ -374,7 +372,7 @@ theorem coe_map (S : NonUnitalStarSubalgebra R A) (f : A →⋆ₙₐ[R] B) : ma
 
 /-- Preimage of a non-unital star subalgebra under a non-unital star algebra homomorphism. -/
 def comap (f : A →⋆ₙₐ[R] B) (S : NonUnitalStarSubalgebra R B) : NonUnitalStarSubalgebra R A where
-  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.comap f.toNonUnitalAlgHom
+  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.comap f
   star_mem' := @fun a (ha : f a ∈ S) =>
     show f (star a) ∈ S from (map_star f a).symm ▸ star_mem (s := S) ha
 
@@ -443,7 +441,7 @@ variable [CommSemiring R]
 
 /-- Range of an `NonUnitalAlgHom` as a `NonUnitalStarSubalgebra`. -/
 protected def range (φ : A →⋆ₙₐ[R] B) : NonUnitalStarSubalgebra R B where
-  toNonUnitalSubalgebra := NonUnitalAlgHom.range φ.toNonUnitalAlgHom
+  toNonUnitalSubalgebra := NonUnitalAlgHom.range (φ : A →ₙₐ[R] B)
   star_mem' := by rintro _ ⟨a, rfl⟩; exact ⟨star a, map_star φ a⟩
 
 theorem mem_range (φ : A →⋆ₙₐ[R] B) {y : B} :
