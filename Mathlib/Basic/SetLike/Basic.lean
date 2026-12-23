@@ -268,7 +268,7 @@ export IsMemLE (le_iff_mem_imp_mem)
 
 grind_pattern [membership] mem_of_le_of_mem => S ≤ T, x ∈ T
 
-instance (α : Type*) : IsMemLE (Set α) α where
+instance (α : Type*) : IsMemLE (Set α) where
   le_iff_mem_imp_mem := .rfl
 
 section default
@@ -285,7 +285,7 @@ An order defined this way automatically makes available an instance of `IsMemLE`
 
 @[deprecated (since := "2026-09-01")] alias LE.ofSetLike := LE.ofMembership
 
-instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
+instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A :=
   letI := LE.ofMembership A; { le_iff_mem_imp_mem := .rfl }
 
 /--
