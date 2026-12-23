@@ -35,7 +35,7 @@ The `p`-adic Witt polynomials are an infinite family of multivariate polynomials
 indexed by a natural number `n`, taking values in an arbitrary ring `R`.
 The variables of these polynomials are indexed by natural numbers.
 These polynomials satisfy the property that if
-`c₀ ≡ ω(x₀) (mod p)`, `c₁ ≡ ω(x₁) (mod p)`, `c₂ ≡ ω(x₂) (mod p)`, ..., `cₙ = ω(xₙ) (mod p)`,
+`c₀ ≡ ω(x₀) (mod p)`, `c₁ ≡ ω(x₁) (mod p)`, `c₂ ≡ ω(x₂) (mod p)`, ..., `cₙ ≡ ω(xₙ) (mod p)`,
 then the `n`th `wittPolynomial` evaluated on the variables `cᵢ`
 is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 
