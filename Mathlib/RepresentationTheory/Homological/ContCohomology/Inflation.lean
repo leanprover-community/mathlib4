@@ -64,7 +64,7 @@ lemma rho_mem_relInvariants {v : V} (hv : v ∈ ρ.relInvariants N) (g : G) :
 
 /-- For a normal subgroup `N` of `G`, `ρ.relInvariantsRho N` is the representation of `G` on
 the `N`-invariants `ρ.relInvariants N` induced by `ρ`. -/
-@[simps] def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
+def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
   toMonoidHom.toFun g := (ρ g).restrict (fun _ hv ↦ ρ.rho_mem_relInvariants N hv g)
   toMonoidHom.map_one' := by ext; simp
   toMonoidHom.map_mul' _ _ := by ext; simp
