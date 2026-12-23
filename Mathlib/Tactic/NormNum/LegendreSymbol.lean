@@ -309,7 +309,7 @@ partial def proveJacobiSymNat (ea eb : Q(ℕ)) : (er : Q(ℤ)) × Q(jacobiSymNat
           have hb : Q(Nat.mod $eb 2 = 0) := (q(Eq.refl 0) : Expr)
           have ec : Q(ℕ) := mkRawNatLit (b / 2)
           have hc : Q(Nat.div $eb 2 = $ec) := (q(Eq.refl $ec) : Expr)
-          have ⟨er, p⟩ := proveJacobiSymOdd ea ec
+          have ⟨er, p⟩ := proveJacobiSymNat ea ec
           ⟨er, q(jacobiSymNat.odd_even $ea $eb $ec $er $ha $hb $hc $p)⟩
     | _ =>
       have a := ea.natLit!
