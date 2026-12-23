@@ -692,7 +692,7 @@ theorem adicAbv'_coe_eq_one_iff : v.adicAbv' hb (algebraMap R K r) = 1 ↔ r ∉
 
 /-- An absolute value that is `1` on the `v`-adic units and takes the value `b⁻¹` at a uniformizer
 of `v` is the `v`-adic absolute value with base `b`. -/
-theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
+theorem eq_adicAbv'_of_apply_uniformizer {f : AbsoluteValue K ℝ}
     (h : ∀ x, v.adicAbv' hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
     (hfπ : f (algebraMap R K π) = (b : ℝ)⁻¹) :
     f = v.adicAbv' hb := by
@@ -706,6 +706,9 @@ theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
       mul_inv_cancel₀ (zpow_pos hb₀ _).ne']
   rw [map_mul, map_zpow₀, hfπ, inv_zpow', zpow_neg, mul_inv_eq_one₀ (zpow_pos hb₀ _).ne'] at this
   simp [this, adicAbv'_apply, toNNReal_neg_apply _ hxv]
+
+@[deprecated (since := "2026-12-23")] alias eq_adicAbv_of_apply_uniformizer :=
+  eq_adicAbv'_of_apply_uniformizer
 
 variable (K)
 
