@@ -437,12 +437,14 @@ lemma ModuleCat.depth_quotSMulTop_succ_eq_depth (N M : ModuleCat.{v} R) (x : R)
   have iff (i : ℕ) : Subsingleton (Ext N ↧(QuotSMulTop x M) i) ↔
     (Subsingleton (Ext N M i) ∧ Subsingleton (Ext N M (i + 1))) := by
     refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h1, h3⟩ ↦ ?_⟩
-    · exact @Function.Injective.subsingleton _ _ _ ((AddCommGrpCat.mono_iff_injective _).mp <|
-        (Ext.covariant_sequence_exact₂' N reg.smulShortComplex_shortExact i).mono_g
-        (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem i)) h
-    · exact @Function.Surjective.subsingleton _ _ _ h ((AddCommGrpCat.epi_iff_surjective _).mp <|
-        (Ext.covariant_sequence_exact₁' N reg.smulShortComplex_shortExact i (i + 1) rfl).epi_f
-        (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem (i + 1)))
+    · exact AddCommGrpCat.isZero_iff_subsingleton.mp
+        ((Ext.covariant_sequence_exact₂' N reg.smulShortComplex_shortExact i).isZero_of_both_zeros
+          (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem i)
+            ((AddCommGrpCat.isZero_iff_subsingleton.mpr h).eq_zero_of_tgt _))
+    · exact AddCommGrpCat.isZero_iff_subsingleton.mp (
+        (Ext.covariant_sequence_exact₁' N reg.smulShortComplex_shortExact i (i + 1)
+          rfl).isZero_of_both_zeros ((AddCommGrpCat.isZero_iff_subsingleton.mpr h).eq_zero_of_src _)
+            (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator mem (i + 1)))
     · exact AddCommGrpCat.subsingleton_of_isZero <| ShortComplex.Exact.isZero_of_both_zeros
         (Ext.covariant_sequence_exact₃' N reg.smulShortComplex_shortExact i (i + 1) rfl)
         ((AddCommGrpCat.isZero_of_iff_subsingleton.mpr h1).eq_zero_of_src _)
