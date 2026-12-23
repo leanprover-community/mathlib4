@@ -70,10 +70,6 @@ theorem degree_toReal_lt_degree (hlen : p.length < q.length) (h : coeffLead q �
   intro k hk
   rw [toReal, coeff_map, coeff_ofCoeffList, List.getD_eq_default _ _ (by lia), map_zero]
 
-theorem toReal_coeffDerivative (p : List ℤ) :
-    toReal (coeffDerivative p) = derivative (toReal p) := by
-  simp only [toReal, derivative_map, ofCoeffList_coeffDerivative]
-
 theorem roots_toReal {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {k : ℕ} {s : List ℤ}
     (hf : k • f = (ofCoeffList s).map (Int.castRingHom R)) (hs : coeffLead s ≠ 0) :
     (toReal s).roots = f.aroots ℝ := by
@@ -153,7 +149,7 @@ theorem isScaledSturmSeq_of_sturmEntries? {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
 theorem isScaledSturmSeq_of_entries? {d : SturmCertificate ℤ} (h : d.entries? = some entries) :
     IsScaledSturmSeq (toReal d.p) (derivative (toReal d.p)) entries := by
   obtain ⟨hlead, hsteps⟩ := SturmCertificate.entries?_eq_some_iff.mp h
-  simpa [toReal_coeffDerivative] using
+  simpa [toReal, derivative_map, ofCoeffList_coeffDerivative] using
     isScaledSturmSeq_of_sturmEntries? one_pos one_pos hlead hsteps
 
 /-- Sign variations of the Sturm sequence can be computed from the certificate's entries. -/
