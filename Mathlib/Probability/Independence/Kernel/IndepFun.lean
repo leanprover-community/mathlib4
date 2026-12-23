@@ -459,15 +459,9 @@ theorem iIndepFun.indepFun_prodMk (hf_Indep : iIndepFun f κ μ)
     measurable_pi_apply _
   let s : Finset ι := {i, j}
   have h_left : (fun ω => (f i ω, f j ω)) = (fun p : ∀ l : s, β l =>
-      (p ⟨i, Finset.mem_insert_self i _⟩,
-        p ⟨j, Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩)) ∘
-        fun a (j : s) => f j a := by
-    ext1 a
-    simp only
-    constructor
-  have h_meas_left : Measurable fun p : ∀ l : s, β l =>
-      (p ⟨i, Finset.mem_insert_self i _⟩,
-        p ⟨j, Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩) :=
+      (p ⟨i, by simp [s]⟩, p ⟨j, by simp [s]⟩)) ∘ fun a (j : s) => f j a :=
+    rfl
+  have h_meas_left : Measurable fun p : ∀ l : s, β l => (p ⟨i, by simp [s]⟩, p ⟨j, by simp [s]⟩) :=
     Measurable.prod (measurable_pi_apply _) (measurable_pi_apply _)
   rw [h_left, h_right]
   refine (hf_Indep.indepFun_finset s {k} ?_ hf_meas).comp h_meas_left h_meas_right
@@ -496,7 +490,7 @@ lemma iIndepFun.indepFun_prodMk_prodMk (hf_indep : iIndepFun f κ μ)
     IndepFun (fun a ↦ (f i a, f j a)) (fun a ↦ (f k a, f l a)) κ μ := by
   classical
   let g (i j : ι) (v : Π x : ({i, j} : Finset ι), β x) : β i × β j :=
-    ⟨v ⟨i, mem_insert_self _ _⟩, v ⟨j, mem_insert_of_mem <| mem_singleton_self _⟩⟩
+    ⟨v ⟨i, by simp⟩, v ⟨j, by simp⟩⟩
   have hg (i j : ι) : Measurable (g i j) := by fun_prop
   exact (hf_indep.indepFun_finset {i, j} {k, l} (by aesop) hf_meas).comp (hg i j) (hg k l)
 

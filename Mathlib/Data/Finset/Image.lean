@@ -549,7 +549,7 @@ lemma attach_cons (a : α) (s : Finset α) (ha) :
 theorem attach_insert [DecidableEq α] (s : Finset α) (a : α) :
     attach (insert a s) =
       insert (⟨a, mem_insert_self a s⟩ : { x // x ∈ insert a s })
-        ((attach s).image fun x => ⟨x.val, mem_insert_of_mem x.property⟩) := by
+        ((attach s).image fun x => ⟨x.val, mem_insert_of_mem a x.property⟩) := by
   ext ⟨x, hx⟩; simpa using hx
 
 @[simp]

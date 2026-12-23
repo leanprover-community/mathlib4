@@ -289,7 +289,7 @@ theorem dpow_sum' {M : Type*} [AddCommMonoid M] {I : AddSubmonoid M} (dpow : ℕ
       exact ⟨hn, rfl⟩
   | insert a s ha ih =>
     -- This should be golfable using `Finset.symInsertEquiv`
-    have hx' : ∀ i, i ∈ s → x i ∈ I := fun i hi ↦ hx i (mem_insert_of_mem hi)
+    have hx' : ∀ i, i ∈ s → x i ∈ I := fun i hi ↦ hx i (mem_insert_of_mem a hi)
     simp_rw [sum_insert ha,
       dpow_add (hx a (mem_insert_self a s)) (I.sum_mem fun i ↦ hx' i),
       sum_range, ih hx', mul_sum, sum_sigma', eq_comm]
@@ -361,7 +361,7 @@ theorem dpow_prod {ι : Type*} {r : ι → A} {s : Finset ι} (hs : s.Nonempty)
     · rw [dpow_mul]
       · simp only [Finset.card_insert_of_notMem has, add_tsub_cancel_right, nsmul_eq_mul,
           Nat.cast_pow, Finset.prod_insert has,
-          hrec h (fun i hi ↦ hs' i (mem_insert_of_mem hi)), ← mul_assoc]
+          hrec h (fun i hi ↦ hs' i (mem_insert_of_mem a hi)), ← mul_assoc]
         apply congr_arg₂ _ _ rfl
         have : #s = #s - 1 + 1 := by grind
         nth_rewrite 2 [this]
@@ -369,7 +369,7 @@ theorem dpow_prod {ι : Type*} {r : ι → A} {s : Finset ι} (hs : s.Nonempty)
         exact hs' a (mem_insert_self a s)
       · obtain ⟨j, hj⟩ := h
         rw [Finset.prod_eq_prod_sdiff_singleton_mul hj]
-        exact I.mul_mem_left _ (hs' j (mem_insert_of_mem hj))
+        exact I.mul_mem_left _ (hs' j (mem_insert_of_mem a hj))
     · simp [not_nonempty_iff_eq_empty.mp h]
 
 end BasicLemmas

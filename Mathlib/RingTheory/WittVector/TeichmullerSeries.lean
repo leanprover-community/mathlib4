@@ -64,7 +64,7 @@ theorem sum_coeff_eq_coeff_sum {α : Type*} {S : Finset α} (x : α → 𝕎 R)
       choose b hb hb' using this
       have : a = b :=
         congrArg (fun x ↦ x.val) <|
-          (h m).allEq ⟨a, S'.mem_insert_self a, hma⟩ ⟨b, S'.mem_insert_of_mem hb, hb'⟩
+          (h m).allEq ⟨a, S'.mem_insert_self a, hma⟩ ⟨b, S'.mem_insert_of_mem a hb, hb'⟩
       exact ha (this ▸ hb)
     rw [coeff_add_of_disjoint n _ _ this, hind n]
 

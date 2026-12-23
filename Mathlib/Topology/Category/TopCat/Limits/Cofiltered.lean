@@ -75,7 +75,7 @@ theorem isTopologicalBasis_cofiltered_limit (hC : IsLimit C) (T : ∀ j, Set (Se
           rw [Finset.set_biInter_insert]
           refine hh4 _ _ (hh5 _ (Finset.mem_insert_self _ _)) (hh1 _ hh3 hh4 ?_)
           intro e he
-          exact hh5 e (Finset.mem_insert_of_mem he)
+          exact hh5 e (Finset.mem_insert_of_mem a he)
       -- use the intermediate claim to finish off the goal using `univ` and `inter`.
       refine this _ _ _ (univ _) (inter _) ?_
       intro e he

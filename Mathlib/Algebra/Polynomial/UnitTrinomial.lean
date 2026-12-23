@@ -165,9 +165,9 @@ theorem isUnitTrinomial_iff :
   refine ⟨fun hp => ⟨hp.card_support_eq_three, fun k => hp.coeff_isUnit⟩, fun hp => ?_⟩
   obtain ⟨k, m, n, hkm, hmn, x, y, z, hx, hy, hz, rfl⟩ := card_support_eq_three.mp hp.1
   rw [support_trinomial hkm hmn hx hy hz] at hp
-  replace hx := hp.2 k (mem_insert_self k {m, n})
-  replace hy := hp.2 m (mem_insert_of_mem (mem_insert_self m {n}))
-  replace hz := hp.2 n (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n)))
+  replace hx := hp.2 k (by simp)
+  replace hy := hp.2 m (by simp)
+  replace hz := hp.2 n (by simp)
   simp_rw [coeff_add, coeff_C_mul, coeff_X_pow_self, mul_one, coeff_X_pow] at hx hy hz
   rw [ite_eq_right hkm.ne, ite_eq_right (hkm.trans hmn).ne] at hx
   rw [ite_eq_right hkm.ne', ite_eq_right hmn.ne] at hy

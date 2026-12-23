@@ -252,7 +252,7 @@ theorem finsetSum {ι} (s : Finset ι) {f : ι → Π i, E i} (hf : ∀ i ∈ s,
   · simp only [zero_mem_ℓp', Finset.sum_empty, imp_true_iff]
   · intro i s his ih hf
     simp only [his, Finset.sum_insert, not_false_iff]
-    exact (hf i (s.mem_insert_self i)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
+    exact (hf i (s.mem_insert_self i)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem i hj))
 
 section IsBoundedSMul
 

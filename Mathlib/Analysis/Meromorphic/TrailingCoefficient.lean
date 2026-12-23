@@ -361,7 +361,7 @@ theorem meromorphicTrailingCoeffAt_prod {ι : Type*} {s : Finset ι} {f : ι →
   | insert σ s₁ hσ hind =>
     have : ∀ σ₀ ∈ s₁, MeromorphicAt (f σ₀) x := by
       intro τ hτ
-      apply h τ (Finset.mem_insert_of_mem hτ)
+      apply h τ (Finset.mem_insert_of_mem σ hτ)
     rw [Finset.prod_insert hσ, Finset.prod_insert hσ,
       (h σ (Finset.mem_insert_self σ s₁)).meromorphicTrailingCoeffAt_mul
       (MeromorphicAt.prod this), hind this]

@@ -631,7 +631,7 @@ theorem lowerSemicontinuousWithinAt_sum {f : ι → X → γ} {a : Finset ι}
       simp only [ia, Finset.sum_insert, not_false_iff]
       exact
         LowerSemicontinuousWithinAt.add (ha _ (Finset.mem_insert_self ..))
-          (IH fun j ja => ha j (Finset.mem_insert_of_mem ja))
+          (IH fun j ja => ha j (Finset.mem_insert_of_mem _ ja))
 
 @[to_dual]
 theorem lowerSemicontinuousAt_sum {f : ι → X → γ} {a : Finset ι}

@@ -445,7 +445,7 @@ theorem sum_pointsWithCircumcenter {α : Type*} [AddCommMonoid α] {n : ℕ}
     ext x
     refine ⟨fun h => ?_, fun _ => mem_univ _⟩
     obtain i | - := x
-    · exact mem_insert_of_mem (mem_map_of_mem _ (mem_univ i))
+    · exact mem_insert_of_mem _ (mem_map_of_mem _ (mem_univ i))
     · exact mem_insert_self _ _
   change _ = (∑ i, f (pointIndexEmbedding n i)) + _
   rw [add_comm, h, ← sum_map, sum_insert]

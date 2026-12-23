@@ -118,7 +118,7 @@ theorem lt_hasProd [L.NeBot] [L.LeAtTop] [MulRightStrictMono α] (hf : HasProd f
   calc
     f i < f j * f i := lt_mul_of_one_lt_left' (f i) hj
     _ = ∏ k ∈ {j, i}, f k := by rw [Finset.prod_pair hij]
-    _ ≤ a := prod_le_hasProd _ (fun k hk ↦ hi k (hk ∘ mem_insert_of_mem ∘ mem_singleton.mpr)) hf
+    _ ≤ a := prod_le_hasProd _ (fun k hk ↦ hi k (hk ∘ mem_insert_of_mem j ∘ mem_singleton.mpr)) hf
 
 @[to_additive]
 protected theorem Multipliable.prod_le_tprod [L.NeBot] [L.LeAtTop] {f : ι → α} (s : Finset ι)

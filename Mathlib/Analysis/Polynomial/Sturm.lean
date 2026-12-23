@@ -175,7 +175,7 @@ theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (q :
   have hroot {s : ℝ[X]} (hs : s ∈ sturmSeq p (derivative p * q)) (x : ℝ) (hx : s.IsRoot x) :
       x < b := by
     refine (hc ?_).trans_lt (lt_add_one c)
-    exact Finset.mem_coe.mpr <| Finset.mem_insert_of_mem <| Multiset.mem_toFinset.mpr <|
+    exact Finset.mem_coe.mpr <| Finset.mem_insert_of_mem a <| Multiset.mem_toFinset.mpr <|
       (mem_roots hprod).mpr (eval_eq_zero_of_dvd_of_eval_eq_zero (List.dvd_prod hs) hx)
   have hpb : p.eval b ≠ 0 := fun h => (hroot hp_mem b h).false
   -- so the signs of the sequence at `b` are those of its leading coefficients

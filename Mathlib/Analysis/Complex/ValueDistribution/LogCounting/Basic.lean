@@ -268,7 +268,7 @@ theorem sum_toClosedBall_le_logCounting {D : Function.locallyFinsupp ℂ ℤ} {�
     finiteSupport _ (isCompact_closedBall 0 |r|)
   set t : Finset ℂ := insert 0 hfin.toFinset with ht_def
   have hmem {z : ℂ} : D.toClosedBall r z ≠ 0 → z ∈ t :=
-    fun hz ↦ Finset.mem_insert_of_mem (hfin.mem_toFinset.2 hz)
+    fun hz ↦ Finset.mem_insert_of_mem 0 (hfin.mem_toFinset.2 hz)
   have hmemρ : ∀ z : ℂ, D.toClosedBall ρ z ≠ 0 → z ∈ t := by
     intro z hz
     by_cases h : z ∈ closedBall (0 : ℂ) |ρ|
@@ -560,9 +560,9 @@ theorem logCounting_sum_top_le {α : Type*} (s : Finset α) (f : α → 𝕜 →
     calc logCounting (f a + ∑ x ∈ s, f x) ⊤ r
       _ ≤ (logCounting (f a) ⊤ + logCounting (∑ x ∈ s, f x) ⊤) r :=
         logCounting_add_top_le (h₁f a (Finset.mem_insert_self a s))
-          (Meromorphic.sum (fun σ hσ ↦ h₁f σ (Finset.mem_insert_of_mem hσ))) hr
+          (Meromorphic.sum (fun σ hσ ↦ h₁f σ (Finset.mem_insert_of_mem a hσ))) hr
       _ ≤ (logCounting (f a) ⊤ + ∑ x ∈ s, logCounting (f x) ⊤) r :=
-        add_le_add (by trivial) (hs (fun a ha ↦ h₁f a (Finset.mem_insert_of_mem ha)))
+        add_le_add (by trivial) (hs (fun a ha ↦ h₁f a (Finset.mem_insert_of_mem _ ha)))
 
 /--
 Asymptotically, the logarithmic counting function for the poles of a sum `∑ a ∈ s, f a` is less than

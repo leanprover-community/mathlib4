@@ -370,9 +370,9 @@ theorem tendsto_finsetProd_of_ne_top {ι : Type*} {f : ι → α → ℝ≥0∞}
     simp only [Finset.prod_insert has]
     apply Tendsto.mul (h _ (Finset.mem_insert_self _ _))
     · right
-      exact prod_ne_top fun i hi => h' _ (Finset.mem_insert_of_mem hi)
-    · exact IH (fun i hi => h _ (Finset.mem_insert_of_mem hi)) fun i hi =>
-        h' _ (Finset.mem_insert_of_mem hi)
+      exact prod_ne_top fun i hi => h' _ (Finset.mem_insert_of_mem _ hi)
+    · exact IH (fun i hi => h _ (Finset.mem_insert_of_mem _ hi)) fun i hi =>
+        h' _ (Finset.mem_insert_of_mem _ hi)
     · exact Or.inr (h' _ (Finset.mem_insert_self _ _))
 
 protected theorem continuousAt_const_mul {a b : ℝ≥0∞} (h : a ≠ ∞ ∨ b ≠ 0) :

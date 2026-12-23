@@ -161,7 +161,7 @@ theorem affineIndependent_iff_linearIndependent_vsub (p : ι → P) (i1 : ι) :
           Finset.weightedVSubOfPoint_insert, Finset.weightedVSubOfPoint_apply,
           Finset.sum_subtype_map_embedding fun x _ => hf2g2 x]
         exact hg
-      exact h s2 f hf hs2 i (Finset.mem_insert_of_mem (Finset.mem_map.2 ⟨i, hi, rfl⟩))
+      exact h s2 f hf hs2 i (mem_insert_of_mem i1 (Finset.mem_map.2 ⟨i, hi, rfl⟩))
     · intro h
       rw [linearIndependent_iff'] at h
       intro s w hw hs i hi

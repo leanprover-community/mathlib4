@@ -474,9 +474,8 @@ lemma support_binomial_subset [MulSemiringAction (Multiplicative ℕ) R] (k m : 
     support (C x * X ^ k + C y * X ^ m) ⊆ {k, m} :=
   support_add.trans
     (union_subset
-      ((support_C_mul_X_pow_subset k x).trans (singleton_subset_iff.mpr (mem_insert_self k {m})))
-      ((support_C_mul_X_pow_subset m y).trans
-        (singleton_subset_iff.mpr (mem_insert_of_mem (mem_singleton_self m)))))
+      ((support_C_mul_X_pow_subset k x).trans (by simp))
+      ((support_C_mul_X_pow_subset m y).trans (by simp)))
 
 lemma support_trinomial_subset [MulSemiringAction (Multiplicative ℕ) R] (k m n : ℕ) (x y z : R) :
     support (C x * X ^ k + C y * X ^ m + C z * X ^ n) ⊆ {k, m, n} :=
@@ -484,12 +483,9 @@ lemma support_trinomial_subset [MulSemiringAction (Multiplicative ℕ) R] (k m n
     (union_subset
       (support_add.trans
         (union_subset
-          ((support_C_mul_X_pow_subset k x).trans
-            (singleton_subset_iff.mpr (mem_insert_self k {m, n})))
-          ((support_C_mul_X_pow_subset m y).trans
-            (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_self m {n}))))))
-      ((support_C_mul_X_pow_subset n z).trans
-        (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n))))))
+          ((support_C_mul_X_pow_subset k x).trans (by simp))
+          ((support_C_mul_X_pow_subset m y).trans (by simp))))
+      ((support_C_mul_X_pow_subset n z).trans (by simp)))
 
 end Support
 
