@@ -127,7 +127,7 @@ For a list containing more detailed information, see https://leanprover-communit
 * Floris van Doorn (@fpvandoorn): measure theory, model theory, tactics
 * Frédéric Dupuis (@dupuisf): linear algebra, functional analysis
 * Sébastien Gouëzel (@sgouezel): topology, calculus, geometry, analysis, measure theory
-* Markus Himmel (@TwoFX): category theory
+* Julia Himmel (@TwoFX): category theory
 * Yury G. Kudryashov (@urkud): analysis, topology, measure theory
 * Robert Y. Lewis (@robertylewis): tactics, documentation
 * Jireh Loreaux (@j-loreaux): analysis, topology, operator algebras
