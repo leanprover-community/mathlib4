@@ -154,7 +154,7 @@ section Roots
 
 open Polynomial NNReal
 
-variable {F K : Type*} [CommRing F] [NormedCommRing K] [IsDomain K]
+variable {F K : Type*} [CommRing F] [SeminormedCommRing K] [IsDomain K]
 
 /-- Nonzero polynomials are nonzero away from a codiscrete set. -/
 lemma eventually_eval_ne_zero_codiscrete [IsDomain F] [TopologicalSpace F] [T1Space F]
