@@ -416,6 +416,11 @@ theorem IsAlgebraic.extendScalars [FaithfulSMul R S] {x : A}
   ⟨p.map (algebraMap _ _), by
     rwa [Polynomial.map_ne_zero_iff (FaithfulSMul.algebraMap_injective R S)], by simpa⟩
 
+alias IsAlgebraic.tower_top := IsAlgebraic.extendScalars
+
+theorem Transcendental.of_tower_top [FaithfulSMul R S] {x : A} (h : Transcendental S x) :
+    Transcendental R x := fun H ↦ h (H.tower_top S)
+
 /-- A special case of `IsAlgebraic.extendScalars`. This is extracted as a theorem
   because in some cases `IsAlgebraic.extendScalars` will just runs out of memory. -/
 theorem IsAlgebraic.tower_top_of_subalgebra_le
@@ -446,47 +451,18 @@ theorem Algebra.IsAlgebraic.extendScalars [FaithfulSMul R S]
     [Algebra.IsAlgebraic R A] : Algebra.IsAlgebraic S A :=
   ⟨fun _ ↦ (Algebra.IsAlgebraic.isAlgebraic (R := R) _).extendScalars S⟩
 
+alias Algebra.IsAlgebraic.tower_top := Algebra.IsAlgebraic.extendScalars
+
 variable (A) in
-theorem Algebra.IsAlgebraic.tower_bot_of_injective [Algebra.IsAlgebraic R A]
-    [FaithfulSMul S A] :
+theorem Algebra.IsAlgebraic.tower_bot [Algebra.IsAlgebraic R A] [FaithfulSMul S A] :
     Algebra.IsAlgebraic R S where
   isAlgebraic x := by
     simpa [isAlgebraic_algebraMap_iff] using isAlgebraic (R := R) (A := A) (algebraMap _ _ x)
 
+@[deprecated (since := "2026-12-24")]
+alias Algebra.IsAlgebraic.tower_bot_of_injective := Algebra.IsAlgebraic.tower_bot
+
 end CommRing
-
-section Field
-
-variable [Field K] [Field L] [Ring A]
-variable [Algebra K L] [Algebra L A] [Algebra K A] [IsScalarTower K L A]
-variable (L)
-
-/-- If `x` is algebraic over `K`, then `x` is algebraic over `L` when `L` is an extension of `K` -/
-@[stacks 09GF "part one"]
-theorem IsAlgebraic.tower_top {x : A} (A_alg : IsAlgebraic K x) :
-    IsAlgebraic L x :=
-  A_alg.extendScalars L
-
-variable {L} (K) in
-/-- If `x` is transcendental over `L`, then `x` is transcendental over `K` when
-  `L` is an extension of `K` -/
-theorem Transcendental.of_tower_top {x : A} (h : Transcendental L x) :
-    Transcendental K x := fun H ↦ h (H.tower_top L)
-
-/-- If A is an algebraic algebra over K, then A is algebraic over L when L is an extension of K -/
-@[stacks 09GF "part two"]
-theorem Algebra.IsAlgebraic.tower_top [Algebra.IsAlgebraic K A] : Algebra.IsAlgebraic L A :=
-  Algebra.IsAlgebraic.extendScalars K
-
-variable (K) (A)
-
-theorem Algebra.IsAlgebraic.tower_bot (K L A : Type*) [CommRing K] [Field L] [Ring A]
-    [Algebra K L] [Algebra L A] [Algebra K A] [IsScalarTower K L A]
-    [Nontrivial A] [Algebra.IsAlgebraic K A] :
-    Algebra.IsAlgebraic K L :=
-  tower_bot_of_injective A
-
-end Field
 
 end Ring
 
