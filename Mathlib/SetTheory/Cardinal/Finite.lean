@@ -43,7 +43,6 @@ protected def card (α : Type*) : ℕ :=
 theorem _root_.Cardinal.toNat_mk (α : Type*) : (mk α).toNat = Nat.card α :=
   rfl
 
-@[simp]
 theorem card_eq_fintype_card [Fintype α] : Nat.card α = Fintype.card α :=
   mk_toNat_eq_card
 
