@@ -18,7 +18,7 @@ a topology.
 ## Implementation notes
 
 Topology in mathlib heavily uses filters (even more than in Bourbaki). See explanations in
-{url}`https://leanprover-community.github.io/theories/topology.html`.
+{url}`https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html#filters`.
 
 ## References
 

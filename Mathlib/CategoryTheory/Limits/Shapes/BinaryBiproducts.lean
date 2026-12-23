@@ -199,23 +199,29 @@ theorem binary_cofan_inr_toCocone (c : BinaryBicone P Q) : BinaryCofan.inr c.toC
 
 /-- The retract of a binary bicone `c` given by `c.inl` and `c.fst`. -/
 @[simps]
-def retract_left (c : BinaryBicone P Q) : Retract P c.pt where
+def retractLeft (c : BinaryBicone P Q) : Retract P c.pt where
   i := c.inl
   r := c.fst
 
+@[deprecated (since := "2026-12-21")]
+alias retract_left := retractLeft
+
 /-- The retract of a binary bicone `c` given by `c.inr` and `c.snd`. -/
 @[simps]
-def retract_right (c : BinaryBicone P Q) : Retract Q c.pt where
+def retractRight (c : BinaryBicone P Q) : Retract Q c.pt where
   i := c.inr
   r := c.snd
 
-instance (c : BinaryBicone P Q) : IsSplitMono c.inl := c.retract_left.instIsSplitMonoI
+@[deprecated (since := "2026-12-21")]
+alias retract_right := retractRight
 
-instance (c : BinaryBicone P Q) : IsSplitMono c.inr := c.retract_right.instIsSplitMonoI
+instance (c : BinaryBicone P Q) : IsSplitMono c.inl := c.retractLeft.instIsSplitMonoI
 
-instance (c : BinaryBicone P Q) : IsSplitEpi c.fst := c.retract_left.instIsSplitEpiR
+instance (c : BinaryBicone P Q) : IsSplitMono c.inr := c.retractRight.instIsSplitMonoI
 
-instance (c : BinaryBicone P Q) : IsSplitEpi c.snd := c.retract_right.instIsSplitEpiR
+instance (c : BinaryBicone P Q) : IsSplitEpi c.fst := c.retractLeft.instIsSplitEpiR
+
+instance (c : BinaryBicone P Q) : IsSplitEpi c.snd := c.retractRight.instIsSplitEpiR
 
 /-- Convert a `BinaryBicone` into a `Bicone` over a pair. -/
 @[simps, implicit_reducible]
