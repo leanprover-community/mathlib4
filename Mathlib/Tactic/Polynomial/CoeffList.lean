@@ -33,6 +33,17 @@ the polynomial that `p` represents.
 `coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
 @[expose] def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
 
+theorem neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList [Ring R] {l : List R}
+    (h : coeffLead l ≠ 0) :
+    (-1) ^ (ofCoeffList l).natDegree * (ofCoeffList l).leadingCoeff =
+      if l.length % 2 = 0 then -coeffLead l else coeffLead l := by
+  cases l with
+  | nil => contradiction
+  | cons c l =>
+    rw [natDegree_ofCoeffList h, leadingCoeff_ofCoeffList h]
+    rcases Nat.even_or_odd l.length with hl | hl <;>
+      simp [coeffLead, ← Nat.even_iff, Nat.even_add_one, hl]
+
 /-- The coefficient list of `c • p + q`. -/
 @[expose] def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
   | [], q => q

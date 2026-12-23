@@ -78,18 +78,6 @@ theorem toReal_coeffAddSmul (c : ℤ) (p q : List ℤ) :
 theorem toReal_coeffMul (p q : List ℤ) : toReal (coeffMul p q) = toReal p * toReal q := by
   simp [toReal, ofCoeffList_coeffMul]
 
-theorem sign_neg_one_pow_mul_leadingCoeff_toReal (h : coeffLead p ≠ 0) :
-    sign ((-1) ^ (toReal p).natDegree * (toReal p).leadingCoeff) =
-      sign (if p.length % 2 = 0 then -coeffLead p else coeffLead p) := by
-  cases p with
-  | nil => exact absurd rfl h
-  | cons c p =>
-    simp only [natDegree_toReal h, leadingCoeff_toReal h, List.length_cons, Nat.add_sub_cancel]
-    rcases Nat.even_or_odd p.length with hp | hp
-    · rw [ite_eq_right (by grind), hp.neg_one_pow, one_mul, sign_intCast]
-    · rw [ite_eq_left (by grind), hp.neg_one_pow, neg_one_mul, Left.sign_neg, Left.sign_neg,
-        sign_intCast]
-
 theorem toReal_eq_map_algebraMap (R : Type*) [CommRing R] [Algebra R ℝ] (s : List ℤ) :
     toReal s = ((ofCoeffList s).map (Int.castRingHom R)).map (algebraMap R ℝ) := by
   rw [toReal, Polynomial.map_map]
@@ -234,7 +222,8 @@ theorem coeffLead_ne_zero_of_entries? {d : SturmCertificate ℤ} (h : d.entries?
 theorem signVariations_map_coeffLead (hentries : ∀ e ∈ entries, coeffLead e ≠ 0) :
     (entries.map coeffLead).signVariations =
       ((entries.map toReal).map (sign ∘ leadingCoeff)).signVariations := by
-  rw [← List.signVariations_map_sign, List.map_map, List.map_map]
+  rw [← List.signVariations_map_sign]
+  simp only [List.map_map]
   congrm List.signVariations ?_
   exact List.map_congr_left fun e he => by simp [leadingCoeff_toReal (hentries e he)]
 
@@ -242,10 +231,13 @@ theorem signVariations_map_neg_coeffLead (hentries : ∀ e ∈ entries, coeffLea
     (entries.map fun e => if e.length % 2 = 0 then -coeffLead e else coeffLead e).signVariations =
       ((entries.map toReal).map fun s =>
         sign ((-1) ^ s.natDegree * s.leadingCoeff)).signVariations := by
-  rw [← List.signVariations_map_sign, List.map_map, List.map_map]
+  rw [← List.signVariations_map_sign]
+  simp only [List.map_map]
   congrm List.signVariations ?_
-  exact List.map_congr_left fun e he =>
-    (sign_neg_one_pow_mul_leadingCoeff_toReal (hentries e he)).symm
+  exact List.map_congr_left fun e he => by
+    simp [← neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList (hentries e he), toReal,
+      natDegree_map_eq_of_injective, leadingCoeff_map_of_injective, Int.cast_injective,
+      sign_mul, sign_pow]
 
 /-- The Sturm sequence of `f` and `g` can be replaced by a scaled one when counting sign variations,
 if the sign `σ` does not change when a polynomial is multiplied by a positive constant. -/
@@ -295,7 +287,8 @@ public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra 
 theorem signVariations_map_evalScaled (n : ℤ) {d : ℤ} (hd : 0 < d) (entries : List (List ℤ)) :
     (entries.map (evalScaled n d)).signVariations =
       ((entries.map toReal).map (sign ∘ eval ((n : ℝ) / d))).signVariations := by
-  rw [← List.signVariations_map_sign, List.map_map, List.map_map]
+  rw [← List.signVariations_map_sign]
+  simp only [List.map_map]
   congrm List.signVariations ?_
   exact List.map_congr_left fun e _ => sign_evalScaled n hd e
 
