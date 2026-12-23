@@ -69,6 +69,7 @@ theorem spectrum.norm_le_gelfandRadius_of_mem {k : 𝕜} {a : A} (hk : k ∈ spe
     ‖k‖ ≤ gelfandRadius a :=
   le_of_not_gt fun h ↦ hk (mem_resolventSet_of_gelfandRadius_lt h)
 
+variable (𝕜) in
 theorem spectrum.subset_closedBall_gelfandRadius (a : A) :
     spectrum 𝕜 a ⊆ Metric.closedBall 0 (gelfandRadius a) :=
   fun _ hk ↦ mem_closedBall_zero_iff.mpr (norm_le_gelfandRadius_of_mem hk)
