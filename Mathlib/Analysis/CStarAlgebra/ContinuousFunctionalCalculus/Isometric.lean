@@ -548,13 +548,13 @@ section Unitization
 
 variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [CStarRing A] [CompleteSpace A]
 
-instance Unitization.instIsometricContinuousFunctionalCalculusIsStarNormal
+instance
     [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
     [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] :
     IsometricContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
   .of_cStarRing
 
-instance Unitization.instIsometricContinuousFunctionalCalculusIsSelfAdjoint
+instance
     [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
     IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
