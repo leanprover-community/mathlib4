@@ -10,7 +10,6 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.NumberTheory.MulChar.Duality
 
 import Mathlib.FieldTheory.Finite.Extension
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
 
 /-!
@@ -21,7 +20,7 @@ In this file, we study the Galois theory of cyclotomic extensions of `ℚ`.
 Let `n` be an integer. There is an isomorphism between `Gal(ℚ(ζₙ)/ℚ)` and `(ℤ/nℤ)ˣ` that sends `σ`
 to `a_σ` such that `σ (ζₙ) = ζₙ ^ a_σ`.
 
-Following [Washington][washington_cyclotomic], we define the bijection between subfields
+Following {cite "washington_cyclotomic"}[Washington], we define the bijection between subfields
 of `ℚ(ζₙ)` and subgroups of the group `Xₙ` of Dirichlet characters of level `n` such that
 `F` corresponds to `Y` if and only if the subgroup `H` of `(ℤ/nℤ)ˣ` corresponding to `F` by
 the above isomorphism is the orthogonal of `Y` for the nondegenerate pairing on `(ℤ/nℤ)ˣ × Xₙ`
@@ -142,7 +141,7 @@ theorem galEquivZMod_stabilizer :
     rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card, SetLike.coe_sort_coe, Nat.card_zpowers,
       MulEquiv.mapSubgroup_apply, Subgroup.coe_map]
     change _ ≤ Nat.card ((galEquivZMod n K).toEquiv '' _)
-    rw [Nat.card_image_equiv, SetLike.coe_sort_coe, Ideal.card_stabilizer_eq (span {(p : ℤ)}),
+    rw [Nat.card_image_equiv, SetLike.coe_sort_coe, card_stabilizer_eq Gal(K/ℚ) (span {(p : ℤ)}),
       ramificationIdxIn_eq_of_not_dvd p K hn, one_mul, ← orderOf_injective _ Units.coeHom_injective,
       Units.coeHom_apply, ZMod.coe_unitOfCoprime, inertiaDegIn_eq_of_not_dvd p K hn]
 

@@ -26,7 +26,8 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 public section

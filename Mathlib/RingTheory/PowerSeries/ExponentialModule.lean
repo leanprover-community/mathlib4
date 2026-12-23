@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring.NamePowerVars
 /-! # Exponential module of a commutative ring
 
 Let `R` be a commutative ring. The exponential module of `R` is the set of all power series
-`f : R⟦X⟧` that are *exponential* or *of exponential type*, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
+`f : R⟦X⟧` that are _exponential_ or _of exponential type_, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
 where `X₀` and `X₁` are two indeterminates, and `f(0) = 1`. It is an abelian group under
 multiplication, and an `R`-module under rescaling.
 
@@ -326,8 +326,8 @@ variable [CommRing A] [Algebra A R] {S : Type*} [CommRing S] [Algebra A S]
 modules induced by an `A`-algebra map on the coefficients. -/
 noncomputable def linearMap (φ : R →ₐ[A] S) :
     ExponentialModule R →ₗ[A] ExponentialModule S where
-  toFun f := ⟨ofMul (PowerSeries.map φ (f : R⟦X⟧)),
-    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map (φ  : R →+* S))⟩
+  toFun f := ⟨ofMul (PowerSeries.map φ.toRingHom (f : R⟦X⟧)),
+    (mem_exponentialModule_iff _).mpr ((isExponential_coe f).map φ.toRingHom)⟩
   map_add' f g  := coe_injective (by simp)
   map_smul' a f := coe_injective (by simp [rescale_algebraMap_map])
 
