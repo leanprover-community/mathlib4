@@ -5,10 +5,9 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.FieldTheory.PrimitiveElement
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
 /-!
 # Norm for (finite) ring extensions
@@ -33,12 +32,10 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_norm
-
+* {url}`https://en.wikipedia.org/wiki/Field_norm`
 -/
 
 public section
-
 
 universe u v w
 
@@ -63,7 +60,7 @@ section EqProdRoots
 /-- Given `pb : PowerBasis K S`, then the norm of `pb.gen` is
 `(-1) ^ pb.dim * coeff (minpoly K pb.gen) 0`. -/
 theorem PowerBasis.norm_gen_eq_coeff_zero_minpoly (pb : PowerBasis R S) :
-    norm R pb.gen = (-1) ^ pb.dim * coeff (minpoly R pb.gen) 0 := by
+    norm R pb.gen = (-1) ^ pb.dim * (minpoly R pb.gen).coeff 0 := by
   rw [norm_eq_matrix_det pb.basis, det_eq_sign_charpoly_coeff, charpoly_leftMulMatrix,
     Fintype.card_fin]
 
@@ -104,7 +101,7 @@ theorem norm_eq_zero_iff [IsDomain R] [IsDomain S] [Module.Free R S] [Module.Fin
     rw [← b.equivFun.apply_symm_apply v, b.equivFun_symm_apply, b.equivFun_apply,
       leftMulMatrix_mulVec_repr] at hv
     refine (mul_eq_zero.mp (b.ext_elem fun i => ?_)).resolve_right (show ∑ i, v i • b i ≠ 0 from ?_)
-    · simpa only [map_zero, Pi.zero_apply] using! congr_fun hv i
+    · simpa only [map_zero, Pi.zero_apply] using! congr($hv i)
     · contrapose v_ne with sum_eq
       apply b.equivFun.symm.injective
       rw [b.equivFun_symm_apply, sum_eq, map_zero]
@@ -171,7 +168,7 @@ end IntermediateField
 
 section EqProdEmbeddings
 
-open IntermediateField IntermediateField.AdjoinSimple Polynomial
+open IntermediateField.AdjoinSimple Polynomial
 
 variable (F) (E : Type*) [Field E] [Algebra K E]
 
@@ -214,13 +211,14 @@ lemma norm_eq_of_algEquiv [Ring T] [Algebra R T] (e : S ≃ₐ[R] T) (x) :
 
 set_option backward.isDefEq.respectTransparency false in
 lemma norm_eq_of_ringEquiv {A B C : Type*} [CommRing A] [CommRing B] [Ring C]
-    [Algebra A C] [Algebra B C] (e : A ≃+* B) (he : (algebraMap B C).comp e = algebraMap A C)
+    [Algebra A C] [Algebra B C] (e : A ≃+* B)
+    (he : (algebraMap B C).comp e.toRingHom = algebraMap A C)
     (x : C) :
     e (Algebra.norm A x) = Algebra.norm B x := by
   classical
   by_cases h : ∃ s : Finset C, Nonempty (Basis s B C)
   · obtain ⟨s, ⟨b⟩⟩ := h
-    let : Algebra A B := RingHom.toAlgebra e
+    let : Algebra A B := RingHom.toAlgebra e.toRingHom
     let : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' he.symm
     rw [Algebra.norm_eq_matrix_det b,
       Algebra.norm_eq_matrix_det (b.mapCoeffs e.symm (by simp [Algebra.smul_def, ← he])),
@@ -234,16 +232,15 @@ lemma norm_eq_of_ringEquiv {A B C : Type*} [CommRing A] [CommRing B] [Ring C]
 
 lemma norm_eq_of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*} [CommRing A₁] [Ring B₁]
     [CommRing A₂] [Ring B₂] [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)
-    (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁)) (x) :
+    (he : RingHom.comp (algebraMap A₂ B₂) e₁.toRingHom = e₂.toRingHom.comp (algebraMap A₁ B₁)) (x) :
     Algebra.norm A₁ x = e₁.symm (Algebra.norm A₂ (e₂ x)) := by
-  let := (RingHom.comp (e₂ : B₁ →+* B₂) (algebraMap A₁ B₁)).toAlgebra' ?_
-  · let e' : B₁ ≃ₐ[A₁] B₂ := { e₂ with commutes' := fun _ ↦ rfl }
+  let := (RingHom.comp e₂.toRingHom (algebraMap A₁ B₁)).toAlgebra' ?_
+  · let e' : B₁ ≃ₐ[A₁] B₂ := .ofCommutes e₂ fun _ ↦ rfl
     rw [← Algebra.norm_eq_of_ringEquiv e₁ he, ← Algebra.norm_eq_of_algEquiv e']
     simp [e']
   intro c x
   apply e₂.symm.injective
-  simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, map_mul,
-    RingEquiv.symm_apply_apply, commutes]
+  simp [commutes]
 
 end EqProdEmbeddings
 

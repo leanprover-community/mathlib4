@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -19,6 +19,7 @@ with respect to epimorphisms.
 ## Main results
 
 Besides the definition, we show that
+
 * the composition of two strong epimorphisms is a strong epimorphism,
 * if `f ≫ g` is a strong epimorphism, then so is `g`,
 * if `f` is both a strong epimorphism and a monomorphism, then it is an isomorphism
@@ -32,11 +33,10 @@ Show that the dual of a strong epimorphism is a strong monomorphism, and vice ve
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
 -/
 
 public section
-
 
 universe v u
 
@@ -105,7 +105,6 @@ instance (priority := 100) strongEpi_of_isIso [IsIso f] : StrongEpi f where
   epi := by infer_instance
   llp {_ _} _ := HasLiftingProperty.of_left_iso _ _
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_dual]
 theorem StrongEpi.of_arrow_iso {A B A' B' : C} {f : A ⟶ B} {g : A' ⟶ B'}
     (e : Arrow.mk f ≅ Arrow.mk g) [h : StrongEpi f] : StrongEpi g where

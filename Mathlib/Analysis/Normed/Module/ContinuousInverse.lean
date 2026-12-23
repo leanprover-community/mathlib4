@@ -6,8 +6,8 @@ Authors: Michael Rothgang
 module
 
 public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.Topology.Algebra.Module.Complement
 
 /-! # Continuous linear maps with a continuous left/right inverse
 
@@ -32,7 +32,6 @@ This concept is used to give an equivalent definition of immersions and submersi
   which is a continuous linear map itself
 * `ContinuousLinearMap.HasRightInverse`: a continuous linear map admits a right inverse
   which is a continuous linear map itself
-
 * `ContinuousLinearMap.HasLeftInverse.isClosed_range`: if `f` has a continuous left inverse,
   its range is closed
 * `ContinuousLinearMap.HasLeftInverse.closedComplemented_range`: if `f` has a continuous left
@@ -41,7 +40,6 @@ This concept is used to give an equivalent definition of immersions and submersi
 * `ContinuousLinearMap.HasLeftInverse.of_injective_of_isClosed_range_of_closedComplement_range`:
   if `f` is injective and has closed range with a closed complement, it admits a continuous left
   inverse
-
 * `ContinuousLinearEquiv.hasLeftInverse` and `ContinuousLinearEquiv.hasRightInverse`:
   a continuous linear equivalence admits a continuous left (resp. right) inverse
 * `ContinuousLinearMap.HasLeftInverse.comp`, `ContinuousLinearMap.HasRightInverse.comp`:
@@ -67,7 +65,6 @@ This concept is used to give an equivalent definition of immersions and submersi
 * Suppose `E` and `F` are Banach and `f : E → F` is Fredholm.
   If `f` is surjective, it has a continuous right inverse.
   If `f` is injective, it has a continuous left inverse.
-
 -/
 
 public section
@@ -181,7 +178,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*}
   [TopologicalSpace F] [AddCommGroup F] [Module 𝕜 F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
   [T2Space F] {f : E →L[𝕜] F}
 
-/-- If `f : E → F` is injective and `E` is finite-dimensional,
+/-- If `f : E → F` is injective and `F` is finite-dimensional,
 `f` has a continuous left inverse. -/
 lemma of_injective_of_finiteDimensional [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     (hf : Injective f) :
@@ -198,7 +195,7 @@ end NontriviallyNormedField
 section Ring
 
 -- The next lemmas assume we are working over a ring.
-variable {R E E' F F' G : Type*} [Ring R]
+variable {R E F : Type*} [Ring R]
   [TopologicalSpace E] [AddCommGroup E] [Module R E]
   [TopologicalSpace F] [AddCommGroup F] [Module R F] {f : E →L[R] F}
 

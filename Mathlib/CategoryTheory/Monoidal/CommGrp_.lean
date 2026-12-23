@@ -1,12 +1,12 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Grp
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
+public import Mathlib.CategoryTheory.Monoidal.Grp
 
 /-!
 # The category of commutative groups in a Cartesian monoidal category
@@ -225,9 +225,11 @@ theorem mapCommGrp_id_one (A : CommGrp C) :
   rfl
 
 @[simp]
-theorem mapCommpGrp_id_mul (A : CommGrp C) :
+theorem mapCommGrp_id_mul (A : CommGrp C) :
     μ[((𝟭 C).mapCommGrp.obj A).X] = 𝟙 _ ≫ μ[A.X] :=
   rfl
+
+@[deprecated (since := "2026-09-17")] alias mapCommpGrp_id_mul := mapCommGrp_id_mul
 
 @[simp]
 theorem comp_mapCommGrp_one (A : CommGrp C) :
@@ -269,7 +271,7 @@ attribute [local instance] Functor.Braided.ofChosenFiniteProducts in
 /-- `mapCommGrp` is functorial in the left-exact functor. -/
 @[simps]
 noncomputable def mapCommGrpFunctor : (C ⥤ₗ D) ⥤ CommGrp C ⥤ CommGrp D where
-  obj F := F.1.mapCommGrp
+  obj F := F.obj.mapCommGrp
   map α := mapCommGrpNatTrans α.hom
 
 end Functor
@@ -279,7 +281,6 @@ open CategoryTheory.Functor
 namespace Adjunction
 variable {F : C ⥤ D} {G : D ⥤ C} (a : F ⊣ G) [F.Braided] [G.Braided]
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- An adjunction of braided functors lifts to an adjunction of their lifts to commutative group
 objects. -/

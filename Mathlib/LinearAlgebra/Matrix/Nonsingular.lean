@@ -1,36 +1,39 @@
 /-
 Copyright (c) 2026 Junyan Xu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Junyan Xu, Aristotle AI
+Authors: Junyan Xu
 -/
 module
 
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Linear independence and nonsingularity of matrices
 
-In this file we formalize several theorems proved by Yi-Jia Tan in his paper [Tan2016]
-*Free sets and free subsemimodules in a semimodule*. As consequences, we show that
-commutative semirings satisfy the strong rank condition, and that the columns of a square matrix
-are linearly independent if and only if the matrix is nonsingular (over a commutative ring,
+In this file we formalize several theorems proved by Yi-Jia Tan in his paper
+{cite "Tan2016"}[_Free sets and free subsemimodules in a semimodule_]. As consequences, we
+show that commutative semirings satisfy the strong rank condition, and that the columns of a square
+matrix are linearly independent if and only if the matrix is nonsingular (over a commutative ring,
 a matrix is nonsingular if and only if its determinant is not a zero divisor).
 
 ## Main theorems
 
 * `Matrix.Nonsingular.of_linearIndependent_col`: if the columns of a square matrix are linearly
-  independent, then the matrix is nonsingular. Corollary 3.2(1) of [Tan2016].
-
+  independent, then the matrix is nonsingular. Corollary 3.2(1) of
+  {cite "Tan2016"}[Tan 2016].
 * `Matrix.Nonsingular.linearIndependent_col`: if a matrix over a commutative semiring with
   cancellative addition is nonsingular, then its columns are linearly independent.
-  Corollary 3.2(2) of [Tan2016].
+  Corollary 3.2(2) of {cite "Tan2016"}[Tan 2016].
 
 * `CommSemiring.strongRankCondition_of_nontrivial`: a commutative semiring satisfies the strong
   rank condition.
+
+## References
+
+* {cite "Tan2016"}[Y.-J. Tan, _Free sets and free subsemimodules in a semimodule_]
 -/
 
 public section
@@ -71,7 +74,7 @@ theorem Nonsingular.of_linearIndependent_col (ind : LinearIndependent R A.col) :
   refine ind (funext fun i ↦ ?_)
   let Ai := A.submatrix (Option.rec i f) (Option.rec j₀ g)
   have (s : ℤˣ) : Ai.detp s = ∑ j, (Aj j).detp (-s) * A.col (g j) i + D.detp s * A.col j₀ i := by
-    simp_rw [mul_comm]; rw [detp_option_expand_row_none, add_comm]
+    simp_rw [mul_comm <| detp ..]; rw [detp_option_expand_row_none, add_comm]
     congr!; aesop (add simp Function.update)
   have (a b : R) : (v a b).linearCombination R A.col i = a * Ai.detp 1 + b * Ai.detp (-1) := by
     simp [v, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum, add_add_add_comm, mul_add, this]
@@ -134,7 +137,7 @@ theorem isLeftRegular_iff_isRightRegular : IsLeftRegular A ↔ IsRightRegular A 
   classical rw [isLeftRegular_iff_nonsingular, isRightRegular_iff_nonsingular]
 
 omit [DecidableEq n] [Fintype n] in
-/-- https://mathoverflow.net/questions/511862/transpose-symmetry-of-injectivity-of-linear-maps-over-semirings
+/-- {url}`https://mathoverflow.net/questions/511862/transpose-symmetry-of-injectivity-of-linear-maps-over-semirings`
 asks whether this is still true without `IsCancelAdd R`. -/
 theorem linearIndependent_col_iff_row [Finite n] :
     LinearIndependent R A.col ↔ LinearIndependent R A.row := by

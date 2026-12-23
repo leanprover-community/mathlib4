@@ -5,7 +5,6 @@ Authors: Yudai Yamazaki
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.SemidirectProduct
 
 /-!
@@ -21,7 +20,7 @@ such as splittings and equivalences.
 - `(Add?)GroupExtension.Equiv S S'`: structure for equivalences of two group extensions `S` and `S'`
   as specific homomorphisms `E → E'` such that each diagram below is commutative
 
-```text
+```code text
 For multiplicative groups:
       ↗ E  ↘
 1 → N   ↓    G → 1
@@ -130,7 +129,7 @@ theorem rightHom_inl (n : N) : S.rightHom (S.inl n) = 1 := by
 @[to_additive (attr := simp)]
 theorem rightHom_comp_inl : S.rightHom.comp S.inl = 1 := by
   ext n
-  rw [MonoidHom.one_apply, MonoidHom.comp_apply]
+  rw [one_apply, MonoidHom.comp_apply]
   exact S.rightHom_inl n
 
 /-- `E` acts on `N` by conjugation. -/
@@ -164,7 +163,7 @@ namespace Equiv
 variable {S}
 variable {E' : Type*} [Group E'] {S' : GroupExtension N E' G}
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : EquivLike (S.Equiv S') E E' where
   coe equiv := equiv.toMulEquiv
   inv equiv := equiv.toMulEquiv.symm
@@ -188,11 +187,11 @@ theorem toMulEquiv_eq_coe : equiv.toMulEquiv = equiv := rfl
 theorem coe_toMulEquiv : ⇑(equiv : E ≃* E') = equiv := rfl
 
 @[to_additive (attr := simp)]
-theorem map_inl (n : N) : equiv (S.inl n) = S'.inl n := congrFun equiv.inl_comm n
+theorem map_inl (n : N) : equiv (S.inl n) = S'.inl n := congr($equiv.inl_comm n)
 
 @[to_additive (attr := simp)]
 theorem rightHom_map (e : E) : S'.rightHom (equiv e) = S.rightHom e :=
-  congrFun equiv.rightHom_comm e
+  congr($equiv.rightHom_comm e)
 
 /-- The inverse of an equivalence of group extensions is an equivalence. -/
 @[to_additive /-- The inverse of an equivalence of additive group extensions is an equivalence. -/]
@@ -201,8 +200,8 @@ def symm : S'.Equiv S where
   inl_comm := by rw [MulEquiv.symm_comp_eq, ← equiv.inl_comm]
   rightHom_comm := by rw [MulEquiv.comp_symm_eq, ← equiv.rightHom_comm]
 
-/-- See Note [custom simps projection]. -/
-@[to_additive /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.symm_apply : E' → E := equiv.symm
 
 @[to_additive (attr := simp)]
@@ -246,7 +245,7 @@ structure Section where
 
 namespace Section
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : FunLike S.Section G E where
   coe := toFun
   coe_injective := fun ⟨_, _⟩ ⟨_, _⟩ _ ↦ by congr
@@ -275,7 +274,7 @@ add_decl_doc Splitting.toSection
 
 namespace Splitting
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : FunLike S.Splitting G E where
   coe s := s.toFun
   coe_injective := by
@@ -294,8 +293,11 @@ variable {S}
 theorem coe_mk (s : G →* E) (hs : Function.RightInverse s S.rightHom) : (mk s hs : G → E) = s := rfl
 
 @[to_additive (attr := simp)]
-theorem coe_monoidHom_mk (s : G →* E) (hs : Function.RightInverse s S.rightHom) :
+theorem toMonoidHom_mk (s : G →* E) (hs : Function.RightInverse s S.rightHom) :
     (mk s hs : G →* E) = s := rfl
+
+@[to_additive (attr := deprecated (since := "2026-09-15"))]
+alias coe_monoidHom_mk := toMonoidHom_mk
 
 variable (s : S.Splitting)
 
@@ -305,7 +307,7 @@ theorem rightHom_splitting (g : G) : S.rightHom (s g) = g := s.rightInverse_righ
 @[to_additive (attr := simp)]
 theorem rightHom_comp_splitting : S.rightHom.comp s = MonoidHom.id G := by
   ext g
-  simp only [MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.coe_coe, rightHom_splitting]
+  simp only [MonoidHom.comp_apply, MonoidHom.id_apply, MonoidHom.coe_ofClass, rightHom_splitting]
 
 end Splitting
 

@@ -5,14 +5,12 @@ Authors: Nailin Guan
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
-public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
-public import Mathlib.Algebra.Category.ModuleCat.Injective
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.Injective.Dimension
 
-/-!
+import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+/-!
 # Injective Dimension in ModuleCat
 
 This file deals with preservation of `injectiveDimension` in (semi) linear equivalences.
@@ -23,16 +21,12 @@ all universe level where the ring `R` is small.
 
 * `ModuleCat.hasInjectiveDimensionLE_iff_of_linearEquiv`: `HasInjectiveDimensionLE` is preserved
   under arbitrary linear equivalence.
-
 * `ModuleCat.hasInjectiveDimensionLE_iff_of_semiLinearEquiv`: `HasInjectiveDimensionLE` is preserved
   under arbitrary semi-linear equivalence.
-
 * `ModuleCat.injectiveDimension_eq_of_semiLinearEquiv`: `injectiveDimension` is preserved
   under arbitrary semi-linear equivalence.
-
 * `ModuleCat.injectiveDimension_eq_of_linearEquiv`: `injectiveDimension` is preserved
   under arbitrary linear equivalence.
-
 -/
 
 public section
@@ -41,7 +35,7 @@ universe v v' u u'
 
 variable {R : Type u} [Ring R]
 
-open CategoryTheory Abelian
+open CategoryTheory
 
 namespace ModuleCat
 
@@ -88,7 +82,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv
 
 set_option backward.isDefEq.respectTransparency.types false in
 private lemma hasInjectiveDimensionLE_iff_of_semiLinearEquiv_aux [Small.{v} R']
-    {M : ModuleCat.{v} R} {N : ModuleCat.{v} R'} (e : M ≃ₛₗ[RingHomClass.toRingHom eR] N)
+    {M : ModuleCat.{v} R} {N : ModuleCat.{v} R'} (e : M ≃ₛₗ[eR.toRingHom] N)
     (n : ℕ) : HasInjectiveDimensionLE M n ↔ HasInjectiveDimensionLE N n := by
   induction n generalizing M N with
   | zero =>
@@ -106,8 +100,8 @@ private lemma hasInjectiveDimensionLE_iff_of_semiLinearEquiv_aux [Small.{v} R']
       f'.hom.exact_map_mkQ_range injf' (Submodule.mkQ_surjective _)
     let I : ModuleCat.{v} R :=
       let := Module.compHom I' eR.toRingHom
-      ModuleCat.of R I'
-    let eI : I ≃ₛₗ[RingHomClass.toRingHom eR] I' := {
+      ↧I'
+    let eI : I ≃ₛₗ[eR.toRingHom] I' := {
       __ := AddEquiv.refl I
       map_smul' r i := rfl }
     have : Injective (ModuleCat.of R I) := by
@@ -119,17 +113,16 @@ private lemma hasInjectiveDimensionLE_iff_of_semiLinearEquiv_aux [Small.{v} R']
       ModuleCat.shortComplexOfCompEqZero _ _ f.exact_map_mkQ_range.linearMap_comp_eq_zero
     have exactS := ModuleCat.shortComplex_shortExact S
       f.exact_map_mkQ_range injf (Submodule.mkQ_surjective _)
-    let eCoker : ModuleCat.of R (I ⧸ f.range) ≃ₛₗ[RingHomClass.toRingHom eR]
+    let eCoker : ModuleCat.of R (I ⧸ f.range) ≃ₛₗ[eR.toRingHom]
       ModuleCat.of R' (I' ⧸ f'.hom.range) :=
       Submodule.Quotient.equiv _ _ eI
         (by simp [f, ← Submodule.map_symm_eq_iff eI, LinearMap.range_comp])
     exact (exactS.hasInjectiveDimensionLT_X₃_iff n inferInstance).symm.trans
       ((ih eCoker).trans (exactS'.hasInjectiveDimensionLT_X₃_iff n inferInstance))
 
-set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] small_lift in
 lemma hasInjectiveDimensionLE_iff_of_semiLinearEquiv [Small.{v'} R']
-    {M : ModuleCat.{v} R} {N : ModuleCat.{v'} R'} (e : M ≃ₛₗ[RingHomClass.toRingHom eR] N)
+    {M : ModuleCat.{v} R} {N : ModuleCat.{v'} R'} (e : M ≃ₛₗ[eR.toRingHom] N)
     (n : ℕ) : HasInjectiveDimensionLE M n ↔ HasInjectiveDimensionLE N n := by
   let eM : M ≃ₗ[R] ModuleCat.of R (ULift.{v'} M) := ULift.moduleEquiv.symm
   let eN : N ≃ₗ[R'] ModuleCat.of R' (ULift.{v} N) := ULift.moduleEquiv.symm
@@ -138,7 +131,7 @@ lemma hasInjectiveDimensionLE_iff_of_semiLinearEquiv [Small.{v'} R']
   exact hasInjectiveDimensionLE_iff_of_semiLinearEquiv_aux eR ((eM.symm.trans e).trans eN) n
 
 lemma injectiveDimension_eq_of_semiLinearEquiv [Small.{v'} R']
-    {M : ModuleCat.{v} R} {N : ModuleCat.{v'} R'} (e : M ≃ₛₗ[RingHomClass.toRingHom eR] N) :
+    {M : ModuleCat.{v} R} {N : ModuleCat.{v'} R'} (e : M ≃ₛₗ[eR.toRingHom] N) :
     injectiveDimension M = injectiveDimension N := by
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
   induction N with
