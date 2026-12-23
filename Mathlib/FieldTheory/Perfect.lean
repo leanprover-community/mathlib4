@@ -94,21 +94,15 @@ section SubringBot
 
 instance (R : Type*) (p : ℕ) [Semiring R] [ExpChar R p] : PerfectRing (⊥ : Subsemiring R) p where
   bijective_frobenius := by
-    suffices h : ∀ x : (⊥ : Subsemiring R), x ^ p = x from
-      funext h ▸ bijective_id
-    simp_rw [Subtype.forall, Subtype.ext_iff, Subsemiring.coe_pow,
-      ← SetLike.mem_coe, Subsemiring.coe_bot, Set.forall_mem_range]
-    intro x
-    apply natCast_pow_expChar
+    refine congr(Function.Bijective $(funext ?_)).mpr bijective_id
+    intro ⟨_, ⟨n, rfl⟩⟩
+    simp [natCast_pow_expChar p]
 
 instance (R : Type*) (p : ℕ) [Ring R] [ExpChar R p] : PerfectRing (⊥ : Subring R) p where
   bijective_frobenius := by
-    suffices h : ∀ x : (⊥ : Subring R), x ^ p = x from
-      funext h ▸ bijective_id
-    simp_rw [Subtype.forall, Subtype.ext_iff, Subring.coe_pow,
-      ← SetLike.mem_coe, Subring.coe_bot, Set.forall_mem_range]
-    intro x
-    apply intCast_pow_expChar
+    refine congr(Function.Bijective $(funext ?_)).mpr bijective_id
+    intro ⟨_, ⟨n, rfl⟩⟩
+    simp [intCast_pow_expChar p]
 
 end SubringBot
 
