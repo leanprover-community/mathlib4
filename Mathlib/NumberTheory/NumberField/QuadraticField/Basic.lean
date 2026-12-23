@@ -77,7 +77,7 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
     (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b)⟩
 
 /-- The square root of `discr K` lies in `K`. -/
-theorem exists_sq_eq_discr : ∃ x : K, x ^ 2 = discr K := by
+theorem isSquare_intCast_discr : IsSquare (discr K) := by
   obtain ⟨e⟩ := nonempty_algEquiv_quadraticAlgebra_discr K
   exact ⟨e.symm QuadraticAlgebra.omega,
     by simp [← map_pow, QuadraticAlgebra.omega_pow_two_eq_add]⟩
