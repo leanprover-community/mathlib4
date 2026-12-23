@@ -529,6 +529,8 @@ theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
     mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
   rfl
 
+end MapAddMonoidHom
+
 section Semiring
 
 variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
@@ -555,8 +557,6 @@ theorem mapAddMonoidHom_C (a : R) : mapAddMonoidHom (σ := σ) f (C a) = C (f a)
   mapAddMonoidHom_monomial _ _ _
 
 end Semiring
-
-end MapAddMonoidHom
 
 section LMap
 
