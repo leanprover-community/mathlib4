@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.SemidirectProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group Extensions
 
@@ -132,7 +129,7 @@ theorem rightHom_inl (n : N) : S.rightHom (S.inl n) = 1 := by
 @[to_additive (attr := simp)]
 theorem rightHom_comp_inl : S.rightHom.comp S.inl = 1 := by
   ext n
-  rw [MonoidHom.one_apply, MonoidHom.comp_apply]
+  rw [one_apply, MonoidHom.comp_apply]
   exact S.rightHom_inl n
 
 /-- `E` acts on `N` by conjugation. -/
@@ -341,8 +338,11 @@ theorem toGroupExtension_rightHom : (toGroupExtension φ).rightHom = SemidirectP
   rfl
 
 /-- A canonical splitting of the group extension associated to the semidirect product -/
-def inr_splitting : (toGroupExtension φ).Splitting where
+def inrSplitting : (toGroupExtension φ).Splitting where
   __ := inr
   rightInverse_rightHom := rightHom_inr
+
+@[deprecated (since := "2026-12-21")]
+alias inr_splitting := inrSplitting
 
 end SemidirectProduct

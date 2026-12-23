@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2021 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Oliver Nash, Jonathan Reich
+Authors: Oliver Nash, Jonathan Reich, Rida Hamadani
 -/
 module
 
@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
 import Mathlib.Algebra.Order.Star.Int
+import Mathlib.LinearAlgebra.Matrix.ZMatrix
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormDet
 import Mathlib.Tactic.Simproc.IsIndecomposable
@@ -43,8 +44,8 @@ and shows that two distinct indices of such a matrix are joined by at most a tri
 
 ## References
 
-* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] plates I -- IX
-* [J. Humphreys, _Introduction to Lie Algebras and Representation Theory_][humphreys1972]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
   Chapter 11
 
 ## Tags
@@ -70,7 +71,8 @@ def E (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       (2 ≤ i.val ∧ i.val + 1 = j.val) ∨ (2 ≤ j.val ∧ j.val + 1 = i.val)
     then -1 else 0
 
-/-- `E 6` is the Cartan matrix of type E₆. See [bourbaki1968] plate V, page 277. -/
+/-- `E 6` is the Cartan matrix of type E₆. See {cite "bourbaki1968"}[Bourbaki 2002], plate V,
+page 277. -/
 lemma E_six_eq :
     E 6 = !![ 2,  0, -1,  0,  0,  0;
               0,  2,  0, -1,  0,  0;
@@ -83,7 +85,8 @@ lemma E_six_eq :
 @[deprecated "Use `E 6` instead" (since := "2026-07-29")]
 abbrev E₆ : Matrix (Fin 6) (Fin 6) ℤ := E 6
 
-/-- `E 7` is the Cartan matrix of type E₇. See [bourbaki1968] plate VI, page 281. -/
+/-- `E 7` is the Cartan matrix of type E₇. See {cite "bourbaki1968"}[Bourbaki 2002], plate VI,
+page 281. -/
 lemma E_seven_eq :
     E 7 = !![ 2,  0, -1,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0;
@@ -97,7 +100,8 @@ lemma E_seven_eq :
 @[deprecated "Use `E 7` instead" (since := "2026-07-29")]
 abbrev E₇ : Matrix (Fin 7) (Fin 7) ℤ := E 7
 
-/-- `E 8` is the Cartan matrix of type E₈. See [bourbaki1968] plate VII, page 285. -/
+/-- `E 8` is the Cartan matrix of type E₈. See {cite "bourbaki1968"}[Bourbaki 2002], plate VII,
+page 285. -/
 lemma E_eight_eq :
     E 8 = !![ 2,  0, -1,  0,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0,  0;
@@ -123,15 +127,15 @@ lemma E_nine_eq :
               0,  0,  0,  0,  0,  0, -1,  2, -1;
               0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
 
-/-- The Cartan matrix of type F₄. See [bourbaki1968] plate VIII, page 288. -/
+/-- The Cartan matrix of type F₄. See {cite "bourbaki1968"}[Bourbaki 2002], plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
   !![ 2, -1,  0,  0;
      -1,  2, -2,  0;
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/-- The Cartan matrix of type G₂. See [bourbaki1968] plate IX, page 290.
-We use the transpose of Bourbaki's matrix for consistency with F₄. -/
+/-- The Cartan matrix of type G₂. See {cite "bourbaki1968"}[Bourbaki 2002], plate IX, page 290. We
+use the transpose of Bourbaki's matrix for consistency with F₄. -/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]
@@ -243,6 +247,18 @@ theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
     · lia
     · rintro rfl
       simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
+
+@[simp] lemma C_submatrix_castSucc :
+    (C (n + 1)).submatrix Fin.castSucc Fin.castSucc = A n := by
+  ext
+  simp only [A, C, submatrix_apply, of_apply, Fin.ext_iff, Fin.val_castSucc]
+  grind
+
+@[simp] lemma D_submatrix_castLE {m n : ℕ} (h : m ≤ n) :
+    (D n).submatrix (Fin.castLE h) (Fin.castLE h) = D m := by
+  ext
+  simp only [D, submatrix_apply, of_apply, Fin.ext_iff, Fin.val_castLE]
+  grind
 
 @[simp] lemma E_submatrix_castLE {m n : ℕ} (h : m ≤ n) :
     (E n).submatrix (Fin.castLE h) (Fin.castLE h) = E m := by
@@ -557,6 +573,7 @@ lemma posDef_E_six : (E 6).PosDef := by simp
 lemma posDef_E_seven : (E 7).PosDef := by simp
 
 end PosDef
+
 end Properties
 
 end CartanMatrix
@@ -648,6 +665,20 @@ lemma mk_of_exists_posDef (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i
   exists_posDef' := by
     obtain ⟨d, hd, hd'⟩ := exists_posDef
     exact ⟨d, hd, fun x hx ↦ by simpa using hd'.dotProduct_mulVec_pos hx⟩
+
+/-- To show that a symmetrizable matrix `M`, with diagonal entries `2` and non-positive off-diagonal
+entries, is a finite-type Cartan matrix, it suffices to find a positive vector `u` such that
+`M *ᵥ u` is positive.
+
+If `M` is the Cartan matrix of a root system, one can take the entries of `u` to be the coefficients
+of the sum of the positive coroots with respect to the simple coroots: every entry of `M *ᵥ u` is
+then `2`. -/
+lemma mk_of_mulVec_pos (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i ≠ j → M i j ≤ 0)
+    (d : ι → ℤ) (hd : ∀ i, 0 < d i) (hsymm : ∀ i j, d i * M i j = d j * M j i)
+    (u : ι → ℤ) (hu : ∀ i, 0 < u i) (hMu : ∀ i, 0 < (M *ᵥ u) i) :
+    M.IsFiniteCartan :=
+  mk_of_exists_posDef diag offDiag_nonpos ⟨d, hd,
+    posDef_diagonal_mul_of_mulVec_pos offDiag_nonpos hd (isSymm_diagonal_mul_iff.mpr hsymm) hu hMu⟩
 
 variable (hM : M.IsFiniteCartan)
 include hM
@@ -770,44 +801,9 @@ lemma exists_pos_and_mulVec_pos : ∃ u : ι → ℤ, (∀ i, 0 < u i) ∧ (∀ 
   exact (hMu i).trans_le <| Finset.sum_le_sum_of_subset_of_nonpos (Finset.subset_univ _)
     fun j _ hj ↦ mul_nonpos_of_nonpos_of_nonneg (hM.offDiag_nonpos i j <| by aesop) (hu j)
 
-open Finset in
-theorem exists_posDef : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ (diagonal d * M).PosDef := by
-  obtain ⟨u, hu, hMu⟩ := hM.exists_pos_and_mulVec_pos
-  obtain ⟨d, hd, hsymm⟩ := isPosSymmetrizable_iff.mp <| hM.isPosSymmetrizable
-  have hd' i j : d i * M i j = d j * M j i := by simpa [diagonal_mul] using hsymm.apply j i
-  suffices ∀ x, x ≠ 0 → 0 < x ⬝ᵥ (diagonal d * M) *ᵥ x by
-    refine ⟨d, hd, posDef_iff_dotProduct_mulVec.mpr ⟨by ext; simp [diagonal_mul, hd'], ?_⟩⟩
-    exact fun x hx ↦ (this (star x) hx)
-  intro x hx
-  let y i := (∏ k ∈ univ.erase i, u k) * x i
-  have hy : u * y = (∏ k, u k) • x := funext fun _ ↦ by simp [y, ← mul_assoc, mul_prod_erase]
-  suffices 0 < (u * y) ⬝ᵥ (diagonal d * M) *ᵥ (u * y) by simpa only [hy, smul_dotProduct,
-    dotProduct_smul, mulVec_smul, smul_eq_mul, mul_pos_iff_of_pos_left (prod_pos fun k _ ↦ hu k)]
-  let C i j := d i * M i j * u i * u j
-  have h₁ : ∑ i, ∑ j, C i j * y j ^ 2 = ∑ i, ∑ j, C i j * y i ^ 2 := by
-    rw [sum_comm]
-    exact sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ by grind [hsymm.apply i j, diagonal_mul]
-  have h₂ : 2 * (u * y) ⬝ᵥ (diagonal d * M) *ᵥ (u * y) = ∑ i, ∑ j, C i j * y i ^ 2 +
-      ∑ i, ∑ j, C i j * y j ^ 2 - ∑ i, ∑ j, C i j * (y i - y j) ^ 2 := by
-    simp only [C, mulVec, dotProduct, diagonal_mul, mul_sum, Pi.mul_apply, ← sum_add_distrib,
-      ← sum_sub_distrib]
-    exact sum_congr rfl fun _ _ ↦ sum_congr rfl fun _ _ ↦ by ring
-  have h₃ : ∑ i, ∑ j, C i j * (y i - y j) ^ 2 ≤ 0 := by
-    refine sum_nonpos fun i _ ↦ sum_nonpos fun j _ ↦ ?_
-    rcases eq_or_ne i j with rfl | hij
-    · simp
-    · linarith [mul_nonpos_of_nonpos_of_nonneg (hM.offDiag_nonpos i j hij) <|
-        mul_nonneg (mul_pos (hd i) (mul_pos (hu i) (hu j))).le (sq_nonneg (y i - y j))]
-  have h₄ : 0 < ∑ i, ∑ j, C i j * y i ^ 2 := by
-    have hr j : ∑ k, C j k * y j ^ 2 = d j * u j * (M *ᵥ u) j * y j ^ 2 := by
-      simp only [C, mulVec, dotProduct, mul_sum, sum_mul]
-      exact sum_congr rfl fun _ _ ↦ by ring
-    have hr' j : 0 < d j * u j * (M *ᵥ u) j := mul_pos (mul_pos (hd j) (hu j)) (hMu j)
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
-    have : y i ≠ 0 := mul_ne_zero (prod_pos fun k _ ↦ hu k).ne' hi
-    simpa only [hr] using sum_pos' (fun j _ ↦ mul_nonneg (hr' j).le (sq_nonneg _))
-      ⟨i, mem_univ i, mul_pos (hr' i) <| by positivity⟩
-  linarith
+theorem exists_posDef : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ (diagonal d * M).PosDef :=
+  let ⟨_, hu, hMu⟩ := hM.exists_pos_and_mulVec_pos
+  exists_posDef_diagonal_mul_of_isPosSymmetrizable hM.offDiag_nonpos hM.isPosSymmetrizable hu hMu
 
 lemma det_pos :
     0 < M.det := by
@@ -872,5 +868,65 @@ lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
   interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
+
+namespace CartanMatrix
+
+variable (n : ℕ)
+
+@[simp] theorem isFiniteCartan_C : (C n).IsFiniteCartan := by
+  let u (j : ℕ) : ℤ := (j + 1) * (2 * n - 1 - j)
+  refine IsFiniteCartan.mk_of_mulVec_pos (C_diag n) (C_off_diag_nonpos n)
+    (fun i ↦ if i.val + 1 = n then 1 else 2) (by grind) (by simp only [C, of_apply]; grind)
+    (fun j ↦ u j) (fun j ↦ mul_pos (by positivity) (by lia)) fun ⟨i, hi⟩ ↦ ?_
+  let s : ℕ → Finset ℕ
+    | 0 => {0, 1}
+    | i + 1 => {i, i + 1, i + 2}
+  rw [mulVec, dotProduct, Finset.sum_fin_eq_sum_range, Finset.sum_congr_of_eq_on_inter (s₂ := s i)
+    (by dsimp [C]; grind) (by grind) fun _ _ _ ↦ rfl]
+  rcases i with _ | i <;> simp [C, s, u] <;> grind
+
+@[simp] theorem isFiniteCartan_B : (B n).IsFiniteCartan := by
+  simpa using (isFiniteCartan_C n).transpose
+
+@[simp] theorem isFiniteCartan_A : (A n).IsFiniteCartan := by
+  simpa using (isFiniteCartan_C (n + 1)).submatrix (Fin.castSucc_injective n)
+
+@[simp] theorem isFiniteCartan_D : (D n).IsFiniteCartan := by
+  suffices (D (n + 4)).IsFiniteCartan by
+    simpa using this.submatrix (Fin.castLE_injective (Nat.le_add_right n 4))
+  let u (j : ℕ) : ℤ := (if j < 2 then 1 else 2) * ((n + 4 - j) * (n + 3 + j))
+  refine IsFiniteCartan.mk_of_mulVec_pos (D_diag _) (D_off_diag_nonpos _)
+    1 (by simp) (by simp [(D_isSymm _).apply]) (fun j ↦ u j)
+    (fun j ↦ mul_pos (by positivity) (mul_pos (by lia) (by lia))) fun ⟨i, hi⟩ ↦ ?_
+  let s : ℕ → Finset ℕ
+    | 0 => {0, 2}
+    | 1 => {1, 2}
+    | 2 => {0, 1, 2, 3}
+    | i + 3 => {i + 2, i + 3, i + 4}
+  rw [mulVec, dotProduct, Finset.sum_fin_eq_sum_range, Finset.sum_congr_of_eq_on_inter (s₂ := s i)
+    (by simp only [D, of_apply]; grind) (by grind) fun _ _ _ ↦ rfl]
+  rcases i with _ | _ | _ | i <;> simp [D, s, u] <;> grind
+
+@[simp] theorem isFiniteCartan_E_iff {n : ℕ} : (E n).IsFiniteCartan ↔ n ≤ 8 :=
+  ⟨fun h ↦ by grind [h.det_pos, E_det], fun hn ↦ .mk_of_exists_posDef (E_diag n)
+    (E_off_diag_nonpos n) ⟨1, fun _ ↦ one_pos, by simpa using posDef_E_of_le hn⟩⟩
+
+alias ⟨_, isFiniteCartan_E_of_le⟩ := isFiniteCartan_E_iff
+
+theorem isFiniteCartan_E_six : (E 6).IsFiniteCartan := by simp
+
+theorem isFiniteCartan_E_seven : (E 7).IsFiniteCartan := by simp
+
+theorem isFiniteCartan_E_eight : (E 8).IsFiniteCartan := by simp
+
+theorem isFiniteCartan_F₄ : F₄.IsFiniteCartan :=
+  IsFiniteCartan.mk_of_mulVec_pos F₄_diag F₄_off_diag_nonpos
+    ![1, 1, 2, 2] (by decide) (by decide) ![11, 21, 15, 8] (by decide) (by decide)
+
+theorem isFiniteCartan_G₂ : G₂.IsFiniteCartan :=
+  IsFiniteCartan.mk_of_mulVec_pos G₂_diag G₂_off_diag_nonpos
+    ![1, 3] (by decide) (by decide) ![5, 3] (by decide) (by decide)
+
+end CartanMatrix
 
 end

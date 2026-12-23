@@ -5,9 +5,12 @@ import Mathlib.Tactic.Simproc.IsIndecomposable
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Matrix CartanMatrix
 
-/-! ## Literals over `ℤ` -/
+/-! # Literals over `ℤ` -/
 
 -- No edge from `0` to `1`, so the search from `0` fails.
 example : ¬(!![2, 0; -1, 2] : Matrix (Fin 2) (Fin 2) ℤ).IsIndecomposable := by
@@ -26,14 +29,14 @@ example : (!![] : Matrix (Fin 0) (Fin 0) ℤ).IsIndecomposable := by
 example : (!![0, 1, 0; 0, 0, 1; 1, 0, 0] : Matrix (Fin 3) (Fin 3) ℤ).IsIndecomposable := by
   simp only [reduceIsIndecomposable]
 
-/-! ## Matrices given by definitions -/
+/-! # Matrices given by definitions -/
 
 -- an existing definition, after rewriting it to a literal
 example : ¬(D 2).IsIndecomposable := by
   rw [D_two]
   simp [reduceIsIndecomposable]
 
-/-! ## Other entry types -/
+/-! # Other entry types -/
 
 example : (!![0, 1, 0; 0, 0, 1; 1, 0, 0] : Matrix (Fin 3) (Fin 3) ℕ).IsIndecomposable := by
   simp only [reduceIsIndecomposable]
@@ -41,7 +44,7 @@ example : (!![0, 1, 0; 0, 0, 1; 1, 0, 0] : Matrix (Fin 3) (Fin 3) ℕ).IsIndecom
 example : (!![1/2, 1/3; 1/5, 0] : Matrix (Fin 2) (Fin 2) ℚ).IsIndecomposable := by
   simp only [reduceIsIndecomposable]
 
-/-! ## Terms the simproc skips -/
+/-! # Terms the simproc skips -/
 
 -- Equality on `ℝ` is classical, so the kernel cannot decide it.
 /-- error: `simp` made no progress -/
