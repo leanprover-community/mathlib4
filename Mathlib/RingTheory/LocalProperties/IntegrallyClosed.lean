@@ -42,7 +42,7 @@ theorem IsIntegrallyClosed.iInf {ι : Type*} (S : ι → Subalgebra R K)
 theorem IsIntegrallyClosed.of_iInf_eq_bot {ι : Type*} (S : ι → Subalgebra R K)
     (h : ∀ i : ι, IsIntegrallyClosed (S i)) (hs : ⨅ i : ι, S i = ⊥) : IsIntegrallyClosed R :=
   have f : (⊥ : Subalgebra R K) ≃ₐ[R] R :=
-    Algebra.botEquivOfInjective (FaithfulSMul.algebraMap_injective R K)
+    Algebra.botEquivOfInjective R K
   (IsIntegrallyClosed.iInf S h).of_equiv (hs ▸ f).toRingEquiv
 
 theorem IsIntegrallyClosed.of_localization_submonoid [IsDomain R] {ι : Type*} (S : ι → Submonoid R)

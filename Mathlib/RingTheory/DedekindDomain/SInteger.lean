@@ -119,7 +119,7 @@ variable (R) [IsDedekindDomain R]
   tauto
 
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
-just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
+just `R` itself, via `Algebra.botEquiv`). -/
 @[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ := by
   ext x
   simp only [Set.integer, Set.mem_empty_iff_false, not_false_eq_true, true_implies]

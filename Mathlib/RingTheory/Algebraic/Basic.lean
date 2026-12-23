@@ -346,9 +346,9 @@ theorem isAlgebraic_of_isAlgebraic_bot {x : S} (halg : IsAlgebraic (⊥ : Subalg
   halg.of_ringHom_of_comp_eq (algebraMap R (⊥ : Subalgebra R S))
     (RingHom.id S) (by rintro ⟨_, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id rfl
 
-theorem isAlgebraic_bot_iff (h : Function.Injective (algebraMap R S)) {x : S} :
+theorem isAlgebraic_bot_iff [FaithfulSMul R S] {x : S} :
     IsAlgebraic (⊥ : Subalgebra R S) x ↔ IsAlgebraic R x :=
-  isAlgebraic_ringHom_iff_of_comp_eq (Algebra.botEquivOfInjective h).symm (RingHom.id S)
+  isAlgebraic_ringHom_iff_of_comp_eq (Algebra.botEquiv R S).symm (RingHom.id S)
     Function.injective_id rfl
 
 variable (R S) in
@@ -357,9 +357,9 @@ theorem algebra_isAlgebraic_of_algebra_isAlgebraic_bot_left
   Algebra.IsAlgebraic.of_ringHom_of_comp_eq (algebraMap R (⊥ : Subalgebra R S))
     (RingHom.id S) (by rintro ⟨_, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id (by ext; rfl)
 
-theorem algebra_isAlgebraic_bot_left_iff (h : Function.Injective (algebraMap R S)) :
+theorem algebra_isAlgebraic_bot_left_iff [FaithfulSMul R S] :
     Algebra.IsAlgebraic (⊥ : Subalgebra R S) S ↔ Algebra.IsAlgebraic R S := by
-  simp_rw [Algebra.isAlgebraic_def, isAlgebraic_bot_iff h]
+  simp_rw [Algebra.isAlgebraic_def, isAlgebraic_bot_iff]
 
 instance algebra_isAlgebraic_bot_right [Nontrivial R] :
     Algebra.IsAlgebraic R (⊥ : Subalgebra R S) :=
