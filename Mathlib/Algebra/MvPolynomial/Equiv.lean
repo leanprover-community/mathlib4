@@ -809,7 +809,7 @@ lemma finSuccEquiv_rename_finSuccEquiv (e : σ ≃ Fin n) (φ : MvPolynomial (Op
       Polynomial.map (rename e).toRingHom (optionEquivLeft R σ φ) := by
   suffices (finSuccEquiv R n).toRingEquiv.toRingHom.comp (rename ((Equiv.optionCongr e).trans
         (_root_.finSuccEquiv n).symm)).toRingHom =
-      (Polynomial.mapRingHom (rename e).toRingHom).comp (optionEquivLeft R σ).toRingHom by
+      (Polynomial.mapRingHom (rename e).toRingHom).comp (optionEquivLeft R σ) by
     congrm $this φ
   apply ringHom_ext
   · simp [Polynomial.algebraMap_apply, algebraMap_eq, finSuccEquiv_apply, optionEquivLeft_apply]
@@ -860,7 +860,7 @@ lemma Polynomial.toMvPolynomial_inj {i : σ} {p q : R[X]} :
 
 @[simp]
 lemma MvPolynomial.eval_comp_toMvPolynomial (f : σ → R) (i : σ) :
-    (eval f).comp (toMvPolynomial (R := R) i).toRingHom = Polynomial.evalRingHom (f i) := by
+    (eval f).comp (toMvPolynomial (R := R) i) = Polynomial.evalRingHom (f i) := by
   ext <;> simp
 
 @[simp]
