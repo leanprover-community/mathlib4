@@ -105,7 +105,7 @@ lemma of_algHom_localization (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
 /-- Use `Algebra.QuasiFiniteAt.of_surjectiveOnStalks` instead for `Algebra.QuasiFiniteAt R p`. -/
 lemma of_surjectiveOnStalks
     (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p] (q : Ideal T) [q.IsPrime]
-    (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (hq : p = Ideal.comap f.toRingHom q) :
+    (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (hq : p = Ideal.comap f q) :
     WeaklyQuasiFiniteAt R q := by
   subst hq
   exact of_algHom_localization _ _ (Localization.localAlgHom _ _ f rfl) (hf _ _)
@@ -176,7 +176,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have hφ₁ : Function.Surjective φ :=
     Algebra.TensorProduct.map_surjective _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective
-  have hφ₂ : RingHom.ker φ.toRingHom = (q.under A).map (algebraMap _ _) := by
+  have hφ₂ : φ.ker = (q.under A).map (algebraMap _ _) := by
     refine (Algebra.TensorProduct.map_ker _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective).trans ?_
     rw [show TensorProduct.includeRightRingHom = TensorProduct.includeRight.toRingHom by ext; simp]
@@ -190,7 +190,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have : (Ideal.map φ.toRingHom q).IsPrime :=
     Ideal.map_isPrime_of_surjective ‹_› <| hφ₂.trans_le Ideal.map_comap_le
   have := QuasiFiniteAt.baseChange (R := R) (S := _) (A := A ⧸ q.under A)
-    (p.map (Ideal.Quotient.mk ((p.under R).map (algebraMap R S)))) (q.map φ.toRingHom) (by
+    (p.map (Ideal.Quotient.mk ((p.under R).map (algebraMap R S)))) (q.map φ) (by
     apply Ideal.comap_injective_of_surjective _ Ideal.Quotient.mk_surjective
     rwa [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, Ideal.comap_comap,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.mpr Ideal.map_comap_le,
@@ -199,7 +199,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have : QuasiFiniteAt A (q.map φ.toRingHom) := .trans _ (A ⧸ q.under A) _
   let e := (Ideal.quotientEquivAlg ((q.under A).map (algebraMap _ _)) _ (.refl) (by simpa)).trans
     (Ideal.quotientKerAlgEquivOfSurjective hφ₁)
-  refine .of_surjectiveOnStalks (q.map φ.toRingHom) e.symm.toAlgHom
+  refine .of_surjectiveOnStalks (q.map φ) e.symm.toAlgHom
     e.symm.toRingEquiv.surjectiveOnStalks _ ?_
   rw [AlgEquiv.toRingHom_toAlgHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map]
   rfl

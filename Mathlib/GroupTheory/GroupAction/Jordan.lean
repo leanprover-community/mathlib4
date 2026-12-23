@@ -125,12 +125,12 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
       rw [isMultiplyPreprimitive_succ_iff_ofStabilizer G α le_rfl (a := a),
         is_one_preprimitive_iff]
       exact IsPreprimitive.of_surjective
-          ofFixingSubgroup_of_singleton_bijective.surjective
+          ofFixingSubgroupOfSingleton_bijective.surjective
     rw [hsa]
     rw [ofStabilizer.isMultiplyPretransitive (a := a)]
     rw [is_one_pretransitive_iff]
     exact IsPretransitive.of_surjective_map
-      ofFixingSubgroup_of_singleton_bijective.surjective
+      ofFixingSubgroupOfSingleton_bijective.surjective
   rcases Nat.lt_or_ge (2 * (n + 1)) (Nat.card α) with hn1 | hn2
   · -- CASE where 2 * s.ncard < Nat.card α
     -- get a, b ∈ s, a ≠ b
@@ -254,11 +254,11 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
       have : IsPreprimitive ↥(fixingSubgroup G (insert a (Subtype.val '' t)))
           (ofFixingSubgroup G (insert a (Subtype.val '' t))) :=
         IsPreprimitive.of_surjective
-          (ofFixingSubgroup_of_eq_bijective (hst := hst)).surjective
+          (ofFixingSubgroupOfEq_bijective (hst := hst)).surjective
       have hGs' : IsPreprimitive (fixingSubgroup (stabilizer G a) t)
         (ofFixingSubgroup (stabilizer G a) t) :=
         IsPreprimitive.of_surjective
-          ofFixingSubgroup_insert_map_bijective.surjective
+          ofFixingSubgroupInsertMap_bijective.surjective
       rw [isMultiplyPreprimitive_succ_iff_ofStabilizer G (a := a) _ (Nat.le_add_left 1 (n + 1))]
       refine hrec ht_prim ?_ ?_ hGs' Subtype.finite
       · -- t.card = Nat.succ n

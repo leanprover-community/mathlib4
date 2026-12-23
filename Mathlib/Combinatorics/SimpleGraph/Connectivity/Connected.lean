@@ -720,18 +720,24 @@ lemma mem_supp_of_adj_mem_supp {G : SimpleGraph V} (C : G.ConnectedComponent) {u
 
 /--
 Given a connected component `C` of a simple graph `G`, produce the induced graph on `C`.
-The declaration `connected_toSimpleGraph` shows it is connected, and `toSimpleGraph_hom`
+The declaration `connected_toSimpleGraph` shows it is connected, and `toSimpleGraphHom`
 provides the homomorphism back to `G`.
 -/
 def toSimpleGraph {G : SimpleGraph V} (C : G.ConnectedComponent) : SimpleGraph C := G.induce C.supp
 
 /-- Homomorphism from a connected component graph to the original graph. -/
-def toSimpleGraph_hom {G : SimpleGraph V} (C : G.ConnectedComponent) : C.toSimpleGraph →g G where
+def toSimpleGraphHom {G : SimpleGraph V} (C : G.ConnectedComponent) : C.toSimpleGraph →g G where
   toFun u := u.val
   map_rel' := id
 
-lemma toSimpleGraph_hom_apply {G : SimpleGraph V} (C : G.ConnectedComponent) (u : C) :
-    C.toSimpleGraph_hom u = u.val := rfl
+@[deprecated (since := "2026-12-21")]
+alias toSimpleGraph_hom := toSimpleGraphHom
+
+lemma toSimpleGraphHom_apply {G : SimpleGraph V} (C : G.ConnectedComponent) (u : C) :
+    C.toSimpleGraphHom u = u.val := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias toSimpleGraph_hom_apply := toSimpleGraphHom_apply
 
 lemma toSimpleGraph_adj {G : SimpleGraph V} (C : G.ConnectedComponent) {u v : V} (hu : u ∈ C)
     (hv : v ∈ C) : C.toSimpleGraph.Adj ⟨u, hu⟩ ⟨v, hv⟩ ↔ G.Adj u v := by
