@@ -25,7 +25,7 @@ is the number of those roots in the given open interval.
 
 ## Main results
 
-- `card_rootSet_of_realRootCount?`: If `realRootCount? d = some n` and `d` is a `SturmCertificate`
+- `ncard_rootSet_of_realRootCount?`: If `realRootCount? d = some n` and `d` is a `SturmCertificate`
   of a multiple `k * f` of a polynomial `f` then `f` has `n` distinct real roots.
 - `card_aroots_Ioo_of_realRootCountIoo?`: If `realRootCountIoo? d an ad bn bd = some n` and `d` is a
   `SturmCertificate` of a multiple `k * f` of a polynomial `f` then `f` has `n` distinct real roots
@@ -240,11 +240,11 @@ theorem sturmSignVariations_eq_of_entries? {d : SturmCertificate ℤ} (h : d.ent
   congrm (List.signVariations ?_ : ℤ)
   exact List.map_congr_left fun e he => (hτ e (coeffLead_ne_zero_of_entries? h e he)).symm
 
-public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]}
+public theorem ncard_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]}
     {d : SturmCertificate ℤ} {k n : ℕ}
     (hf : (k : R[X]) * f = (ofCoeffList d.p).map (Int.castRingHom R))
     (h : realRootCount? d = some n) :
-    Fintype.card (f.rootSet ℝ) = n := by
+    (f.rootSet ℝ).ncard = n := by
   rw [realRootCount?, Option.map_eq_some_iff] at h
   obtain ⟨entries, hentries, rfl⟩ := h
   obtain ⟨hlead, _⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
@@ -263,8 +263,7 @@ public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra 
       (fun c hc s => by simp [sign_mul, sign_pos hc])
       (fun e he => by simp [leadingCoeff_toReal he]),
     roots_toReal hf hlead] at key
-  have hcard : Fintype.card (f.rootSet ℝ) = #(f.aroots ℝ).toFinset := by simp [rootSet_def]
-  dsimp only
+  rw [rootSet_def, Set.ncard_coe_finset]
   lia
 
 public theorem card_aroots_Ioo_of_realRootCountIoo? {R : Type*} [CommRing R] [Algebra R ℝ]
