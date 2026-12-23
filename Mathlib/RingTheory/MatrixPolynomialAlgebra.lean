@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.MatrixAlgebra
 public import Mathlib.RingTheory.PolynomialAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra isomorphism between matrices of polynomials and polynomials of matrices
 
@@ -181,6 +178,6 @@ lemma evalRingHom_mapMatrix_comp_polyToMatrix :
   ext <;> simp [RingHom.polyToMatrix, -AlgEquiv.symm_toRingEquiv, diagonal, apply_ite]
 
 lemma evalRingHom_mapMatrix_comp_compRingEquiv {m} [Fintype m] [DecidableEq m] :
-    (evalRingHom 0).mapMatrix.comp (compRingEquiv m n R[X]) =
+    (evalRingHom 0).mapMatrix.comp (compRingEquiv m n R[X]).toRingHom =
       (compRingEquiv m n R).toRingHom.comp (evalRingHom 0).mapMatrix.mapMatrix := by
   ext; simp

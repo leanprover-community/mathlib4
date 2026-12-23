@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Logic.Function.FromTypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Function types of a given arity
 
 This provides `Function.OfArity`, such that `OfArity α β 2 = α → α → β`.
@@ -72,8 +69,11 @@ lemma fromTypes_fin_const (α β : Type u) (n : ℕ) :
 
 /-- The definitional equality between heterogeneous functions with constant
 domain and `n`-ary functions with that domain. -/
-def fromTypes_fin_const_equiv (α β : Type u) (n : ℕ) :
+def fromTypesFinConstEquiv (α β : Type u) (n : ℕ) :
     FromTypes (fun (_ : Fin n) => α) β ≃ OfArity α β n := .refl _
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_fin_const_equiv := fromTypesFinConstEquiv
 
 end FromTypes
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.Unramified.Finite
 public import Mathlib.RingTheory.Unramified.Locus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unramified algebras over fields
 
@@ -242,8 +239,8 @@ theorem Algebra.IsUnramifiedAt.not_minpoly_sq_dvd
     rw [← IsScalarTower.algebraMap_apply, ← aeval_algebraMap_apply, minpoly.aeval, map_zero]
   obtain ⟨⟨m, hm⟩, hm'⟩ := (IsLocalization.map_eq_zero_iff Q.primeCompl _ _).mp this
   obtain ⟨m, rfl⟩ := hp₂ m
-  simp_rw [← map_mul, ← AlgHom.coe_toRingHom, ← AlgHom.toRingHom_eq_coe, ← RingHom.mem_ker,
-    ← hp₁, Ideal.mem_span_singleton] at hm'
+  simp_rw [← map_mul, ← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ← hp₁,
+    Ideal.mem_span_singleton] at hm'
   rw [pow_two]
   rintro H
   have := (mul_dvd_mul_iff_right (minpoly.ne_zero (Algebra.IsIntegral.isIntegral _))).mp

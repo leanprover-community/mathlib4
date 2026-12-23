@@ -13,9 +13,6 @@ import Mathlib.Algebra.Lie.Derivation.Killing
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.LinearAlgebra.JordanChevalley
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Roots of Lie algebras with non-degenerate Killing forms
 

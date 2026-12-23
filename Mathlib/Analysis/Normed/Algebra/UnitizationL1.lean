@@ -8,20 +8,17 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
-/-! # Unitization equipped with the $L^1$ norm
+/-! # Unitization equipped with the $`L^1` norm
 
 In another file, the `Unitization 𝕜 A` of a non-unital normed `𝕜`-algebra `A` is equipped with the
 norm inherited as the pullback via a map (closely related to) the left-regular representation of the
 algebra on itself (see `Unitization.instNormedRing`).
 
 However, this construction is only valid (and an isometry) when `A` is a `RegularNormedAlgebra`.
-Sometimes it is useful to consider the unitization of a non-unital algebra with the $L^1$ norm
+Sometimes it is useful to consider the unitization of a non-unital algebra with the $`L^1` norm
 instead. This file provides that norm on the type synonym `WithLp 1 (Unitization 𝕜 A)`, along
 with the algebra isomorphism between `Unitization 𝕜 A` and `WithLp 1 (Unitization 𝕜 A)`.
-Note that `TrivSqZeroExt` is also equipped with the $L^1$ norm in the analogous way, but it is
+Note that `TrivSqZeroExt` is also equipped with the $`L^1` norm in the analogous way, but it is
 registered as an instance without the type synonym.
 
 One application of this is a straightforward proof that the quasispectrum of an element in a
@@ -39,19 +36,22 @@ open Unitization
 
 /-- The natural map between `Unitization 𝕜 A` and `𝕜 × A`, transferred to their `WithLp 1`
 synonyms. -/
-noncomputable def unitization_addEquiv_prod : WithLp 1 (Unitization 𝕜 A) ≃+ WithLp 1 (𝕜 × A) :=
+noncomputable def unitizationAddEquivProd : WithLp 1 (Unitization 𝕜 A) ≃+ WithLp 1 (𝕜 × A) :=
   (WithLp.linearEquiv 1 𝕜 (Unitization 𝕜 A)).toAddEquiv.trans <|
     (addEquiv 𝕜 A).trans (WithLp.linearEquiv 1 𝕜 (𝕜 × A)).symm.toAddEquiv
+
+@[deprecated (since := "2026-12-21")]
+alias unitization_addEquiv_prod := unitizationAddEquivProd
 
 noncomputable instance instUnitizationNormedAddCommGroup :
     NormedAddCommGroup (WithLp 1 (Unitization 𝕜 A)) :=
   NormedAddCommGroup.induced (WithLp 1 (Unitization 𝕜 A)) (WithLp 1 (𝕜 × A))
-    (unitization_addEquiv_prod 𝕜 A) (AddEquiv.injective _)
+    (unitizationAddEquivProd 𝕜 A) (AddEquiv.injective _)
 
-/-- Bundle `WithLp.unitization_addEquiv_prod` as a `UniformEquiv`. -/
+/-- Bundle `WithLp.unitizationAddEquivProd` as a `UniformEquiv`. -/
 noncomputable def uniformEquiv_unitization_addEquiv_prod :
     WithLp 1 (Unitization 𝕜 A) ≃ᵤ WithLp 1 (𝕜 × A) :=
-  { unitization_addEquiv_prod 𝕜 A with
+  { unitizationAddEquivProd 𝕜 A with
     uniformContinuous_invFun := uniformContinuous_comap' uniformContinuous_id
     uniformContinuous_toFun := uniformContinuous_iff_le_comap.mpr le_rfl }
 
