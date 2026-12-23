@@ -562,38 +562,6 @@ lemma posDef_E_seven : (E 7).PosDef := by simp
 
 end PosDef
 
-section IsPosSymmetrizable
-
-lemma isPosSymmetrizable_A (n : ℕ) : (A n).IsPosSymmetrizable := (A_isSymm n).isPosSymmetrizable
-
-lemma isPosSymmetrizable_B (n : ℕ) : (B n).IsPosSymmetrizable := by
-  apply isPosSymmetrizable_iff.mpr ⟨fun i ↦ if i.val + 1 = n then 2 else 1, fun _ ↦ by grind, ?_⟩
-  rw [isSymm_diagonal_mul_iff, B]
-  intro _ _
-  split <;> norm_num <;> lia
-
-lemma isPosSymmetrizable_C (n : ℕ) : (C n).IsPosSymmetrizable := by
-  rw [← isPosSymmetrizable_transpose_iff, C_transpose]
-  exact isPosSymmetrizable_B n
-
-lemma isPosSymmetrizable_D (n : ℕ) : (D n).IsPosSymmetrizable := (D_isSymm n).isPosSymmetrizable
-
-lemma isPosSymmetrizable_E (n : ℕ) : (E n).IsPosSymmetrizable := (E_isSymm n).isPosSymmetrizable
-
-lemma isPosSymmetrizable_F₄ : F₄.IsPosSymmetrizable := by
-  apply isPosSymmetrizable_iff.mpr ⟨![1, 1, 2, 2], fun i ↦ by fin_cases i <;> decide, ?_⟩
-  rw [isSymm_diagonal_mul_iff]
-  intro i j
-  fin_cases i <;> fin_cases j <;> decide
-
-lemma isPosSymmetrizable_G₂ : G₂.IsPosSymmetrizable := by
-  apply isPosSymmetrizable_iff.mpr ⟨![1, 3], fun i ↦ by fin_cases i <;> decide, ?_⟩
-  rw [isSymm_diagonal_mul_iff]
-  intro i j
-  fin_cases i <;> fin_cases j <;> decide
-
-end IsPosSymmetrizable
-
 end Properties
 
 end CartanMatrix
@@ -686,13 +654,12 @@ lemma mk_of_exists_posDef (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i
     obtain ⟨d, hd, hd'⟩ := exists_posDef
     exact ⟨d, hd, fun x hx ↦ by simpa using hd'.dotProduct_mulVec_pos hx⟩
 
-lemma mk_of_isPosSymmetrizable_of_mulVec_pos (diag : ∀ i, M i i = 2)
-    (offDiag_nonpos : ∀ i j, i ≠ j → M i j ≤ 0) (h : M.IsPosSymmetrizable) (u : ι → ℤ)
-    (hu : ∀ i, 0 < u i) (hMu : ∀ i, 0 < (M *ᵥ u) i) :
-    M.IsFiniteCartan := by
-  obtain ⟨d, hd, h⟩ := isPosSymmetrizable_iff.mp h
-  exact mk_of_exists_posDef diag offDiag_nonpos ⟨d, hd, posDef_diagonal_mul_of_mulVec_pos
-    offDiag_nonpos hd h hu hMu⟩
+lemma mk_of_mulVec_pos (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i ≠ j → M i j ≤ 0)
+    (d : ι → ℤ) (hd : ∀ i, 0 < d i) (hsymm : ∀ i j, d i * M i j = d j * M j i)
+    (u : ι → ℤ) (hu : ∀ i, 0 < u i) (hMu : ∀ i, 0 < (M *ᵥ u) i) :
+    M.IsFiniteCartan :=
+  mk_of_exists_posDef diag offDiag_nonpos ⟨d, hd,
+    posDef_diagonal_mul_of_mulVec_pos offDiag_nonpos hd (isSymm_diagonal_mul_iff.mpr hsymm) hu hMu⟩
 
 variable (hM : M.IsFiniteCartan)
 include hM
@@ -889,9 +856,9 @@ open Finset
 
 theorem isFiniteCartan_C (n : ℕ) : (C n).IsFiniteCartan := by
   let u (j : ℕ) : ℤ := (j + 1) * (2 * n - 1 - j)
-  refine IsFiniteCartan.mk_of_isPosSymmetrizable_of_mulVec_pos (C_diag n) (C_off_diag_nonpos n)
-    (isPosSymmetrizable_C n) (fun j ↦ u j) (fun j ↦ mul_pos (by positivity) (by lia))
-    fun ⟨i, hi⟩ ↦ ?_
+  refine IsFiniteCartan.mk_of_mulVec_pos (C_diag n) (C_off_diag_nonpos n)
+    (fun i ↦ if i.val + 1 = n then 1 else 2) (by grind) (by simp only [C, of_apply]; grind)
+    (fun j ↦ u j) (fun j ↦ mul_pos (by positivity) (by lia)) fun ⟨i, hi⟩ ↦ ?_
   let s : ℕ → Finset ℕ
     | 0 => {0, 1}
     | i + 1 => {i, i + 1, i + 2}
@@ -913,8 +880,8 @@ theorem isFiniteCartan_D (n : ℕ) : (D n).IsFiniteCartan := by
       ext; dsimp [D]; grind
     exact h ▸ this.submatrix (Fin.castAdd_injective n 4)
   let u (j : ℕ) : ℤ := (if j < 2 then 1 else 2) * ((n + 4 - j) * (n + 3 + j))
-  refine IsFiniteCartan.mk_of_isPosSymmetrizable_of_mulVec_pos (D_diag _) (D_off_diag_nonpos _)
-    (isPosSymmetrizable_D (n + 4)) (fun j ↦ u j)
+  refine IsFiniteCartan.mk_of_mulVec_pos (D_diag _) (D_off_diag_nonpos _)
+    1 (by simp) (by simp [(D_isSymm _).apply]) (fun j ↦ u j)
     (fun j ↦ mul_pos (by positivity) (mul_pos (by lia) (by lia))) fun ⟨i, hi⟩ ↦ ?_
   let s : ℕ → Finset ℕ
     | 0 => {0, 2}
@@ -938,12 +905,12 @@ theorem isFiniteCartan_e₇ : (E 7).IsFiniteCartan := isFiniteCartan_E_of_le <| 
 theorem isFiniteCartan_e₈ : (E 8).IsFiniteCartan := isFiniteCartan_E_of_le <| by decide
 
 theorem isFiniteCartan_F₄ : F₄.IsFiniteCartan :=
-  IsFiniteCartan.mk_of_isPosSymmetrizable_of_mulVec_pos F₄_diag F₄_off_diag_nonpos
-    isPosSymmetrizable_F₄ ![11, 21, 15, 8] (by decide) (by decide)
+  IsFiniteCartan.mk_of_mulVec_pos F₄_diag F₄_off_diag_nonpos
+    ![1, 1, 2, 2] (by decide) (by decide) ![11, 21, 15, 8] (by decide) (by decide)
 
 theorem isFiniteCartan_G₂ : G₂.IsFiniteCartan :=
-  IsFiniteCartan.mk_of_isPosSymmetrizable_of_mulVec_pos G₂_diag G₂_off_diag_nonpos
-    isPosSymmetrizable_G₂ ![5, 3] (by decide) (by decide)
+  IsFiniteCartan.mk_of_mulVec_pos G₂_diag G₂_off_diag_nonpos
+    ![1, 3] (by decide) (by decide) ![5, 3] (by decide) (by decide)
 
 end CartanMatrix
 
