@@ -28,7 +28,7 @@ theorem MvRatFunc.rank_eq_max_lift
   let K := FractionRing R
   refine ((rank_le_card _ _).trans ?_).antisymm ?_
   · rw [FractionRing.cardinalMk, MvPolynomial.cardinalMk_eq_max_lift]
-  -- have hinj := IsFractionRing.injective R K
+  have hinj := IsFractionRing.injective R K
   have h1 := (IsScalarTower.toAlgHom F R K).toLinearMap.rank_le_of_injective hinj
   rw [MvPolynomial.rank_eq_lift, mk_finsupp_nat, lift_max, lift_aleph0, max_le_iff] at h1
   obtain ⟨i⟩ := ‹Nonempty σ›
