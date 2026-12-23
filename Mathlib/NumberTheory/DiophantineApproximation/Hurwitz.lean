@@ -426,7 +426,11 @@ private lemma finite_setOf_den_le_abs_le (N : ℕ) (M : ℝ) :
 end Hurwitz
 
 /-- Given any `A > √5`, there are finitely many rationals `t` satisfying
-`|φ - t| < 1 / (A * (t.den : ℝ) ^ 2)`. -/
+`|φ - t| < 1 / (A * (t.den : ℝ) ^ 2)`.
+
+Using the irrationality of the golden ratio, this shows there exists an irrational `ξ` for which
+there are only finitely many 'good' approximations satisfying `|ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)`,
+so Hurwitz's Theorem contains the largest possible constant.-/
 theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A : ℝ} (hA : √5 < A) :
     {t : ℚ | |φ - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite := by
   refine (Hurwitz.finite_setOf_den_le_abs_le ⌊1 / (A * (A - √5))⌋₊ 3).subset ?_
