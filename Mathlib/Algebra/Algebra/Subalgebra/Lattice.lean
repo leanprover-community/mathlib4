@@ -53,10 +53,10 @@ instance : CompleteLattice (Subalgebra R A) where
   bot_le _S := fun _a ⟨_r, hr⟩ => hr ▸ algebraMap_mem _ _
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(min S₁ S₂) S₁ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_left).toRingHom
+  Algebra ↑(min S₁ S₂) S₁ := (Subalgebra.inclusion inf_le_left).toAlgebra
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(S₁ ⊓ S₂) S₂ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_right).toRingHom
+  Algebra ↑(S₁ ⊓ S₂) S₂ := (Subalgebra.inclusion inf_le_right).toAlgebra
 
 theorem sup_def (S T : Subalgebra R A) : S ⊔ T = adjoin R (S ∪ T : Set A) := rfl
 
@@ -256,8 +256,11 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
-theorem range_id : (AlgHom.id R A).range = ⊤ :=
+theorem _root_.AlgHom.range_id : (AlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.AlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₐ[R] B) : (⊤ : Subalgebra R A).map f = f.range :=
