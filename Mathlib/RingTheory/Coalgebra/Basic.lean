@@ -137,32 +137,32 @@ lemma sum_tmul_tmul_eq (repr : Repr R a ι)
 
 @[simp]
 theorem sum_counit_tmul_map_eq {B : Type*} [AddCommMonoid B] [Module R B]
-    (f : A →ₗ[R] B) (a : A) {repr : Repr R a ι} :
+    {F : Type*} [FunLike F A B] [LinearMapClass F R A B] (f : F) (a : A) {repr : Repr R a ι} :
     ∑ i ∈ repr.index, counit (R := R) (repr.left i) ⊗ₜ f (repr.right i) = 1 ⊗ₜ[R] f a := by
   have := sum_counit_tmul_eq repr
-  apply_fun LinearMap.lTensor R f at this
-  simp_all only [map_sum, LinearMap.lTensor_tmul]
+  apply_fun LinearMap.lTensor R (.ofClass f) at this
+  simp_all only [map_sum, LinearMap.lTensor_tmul, LinearMap.coe_ofClass]
 
 @[simp]
 theorem sum_map_tmul_counit_eq {B : Type*} [AddCommMonoid B] [Module R B]
-    (f : A →ₗ[R] B) (a : A) {repr : Repr R a ι} :
+    {F : Type*} [FunLike F A B] [LinearMapClass F R A B] (f : F) (a : A) {repr : Repr R a ι} :
     ∑ i ∈ repr.index, f (repr.left i) ⊗ₜ counit (R := R) (repr.right i) = f a ⊗ₜ[R] 1 := by
   have := sum_tmul_counit_eq repr
-  apply_fun LinearMap.rTensor R f at this
-  simp_all only [map_sum, LinearMap.rTensor_tmul]
+  apply_fun LinearMap.rTensor R (.ofClass f) at this
+  simp_all only [map_sum, LinearMap.rTensor_tmul, LinearMap.coe_ofClass]
 
 -- Cannot be @[simp] because `a₁` cannot be inferred by `simp`.
 theorem sum_map_tmul_tmul_eq {B : Type*} [AddCommMonoid B] [Module R B]
-    (f g h : A →ₗ[R] B) (a : A) {repr : Repr R a ι}
+    {F : Type*} [FunLike F A B] [LinearMapClass F R A B] (f g h : F) (a : A) {repr : Repr R a ι}
     {a₁ : (i : ι) → Repr R (repr.left i) (κ i)} {a₂ : (i : ι) → Repr R (repr.right i) (Λ i)} :
     ∑ i ∈ repr.index, ∑ j ∈ (a₂ i).index,
       f (repr.left i) ⊗ₜ (g ((a₂ i).left j) ⊗ₜ h ((a₂ i).right j)) =
     ∑ i ∈ repr.index, ∑ j ∈ (a₁ i).index,
       f ((a₁ i).left j) ⊗ₜ[R] (g ((a₁ i).right j) ⊗ₜ[R] h (repr.right i)) := by
   have := sum_tmul_tmul_eq repr a₁ a₂
-  apply_fun TensorProduct.map f
-    (TensorProduct.map g h) at this
-  simp_all only [map_sum, TensorProduct.map_tmul]
+  apply_fun TensorProduct.map (.ofClass f)
+    (TensorProduct.map (.ofClass g) (.ofClass h)) at this
+  simp_all only [map_sum, TensorProduct.map_tmul, LinearMap.coe_ofClass]
 
 lemma sum_counit_smul (𝓡 : Repr R a ι) :
     ∑ x ∈ 𝓡.index, counit (R := R) (𝓡.left x) • 𝓡.right x = a := by

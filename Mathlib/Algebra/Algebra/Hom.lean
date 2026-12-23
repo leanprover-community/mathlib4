@@ -303,6 +303,7 @@ instance {φ₁ : B →ₐ[R] C} {φ₂ : A →ₐ[R] B} :
     RingHomCompTriple φ₂.toRingHom φ₁.toRingHom (φ₁.comp φ₂).toRingHom := ⟨rfl⟩
 
 /-- R-Alg ⥤ R-Mod -/
+@[coe]
 def toLinearMap : A →ₗ[R] B where
   toFun := φ
   map_add' := map_add _

@@ -63,7 +63,7 @@ theorem coe_coeAlgHom : (coeAlgHom R F : F → α → β) = DFunLike.coe := rfl
 theorem toRingHom_coeAlgHom : (coeAlgHom R F).toRingHom = coeRingHom F := rfl
 
 @[simp, norm_cast]
-theorem toLinearMap_coeAlgHom : (coeAlgHom R F : F →ₗ[R] α → β) = coeLinearMap R F := rfl
+theorem toLinearMap_coeAlgHom : (coeAlgHom R F).toLinearMap = coeLinearMap R F := rfl
 
 variable (R F) in
 /-- Evaluation as an algebra homomorphism. -/
@@ -74,7 +74,7 @@ def evalAlgHom (x : α) : F →ₐ[R] β := (Pi.evalAlgHom R _ x).comp (coeAlgHo
 theorem toRingHom_evalAlgHom (x : α) : (evalAlgHom R F x).toRingHom = evalRingHom F x := rfl
 
 @[simp, norm_cast]
-theorem toLinearMap_evalAlgHom (x : α) : (evalAlgHom R F x : F →ₗ[R] β) = evalLinearMap R F x := rfl
+theorem toLinearMap_evalAlgHom (x : α) : (evalAlgHom R F x).toLinearMap = evalLinearMap R F x := rfl
 
 end AlgHom
 

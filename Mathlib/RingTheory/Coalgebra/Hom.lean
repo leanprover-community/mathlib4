@@ -78,6 +78,11 @@ protected def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
 theorem counit_comp_apply (f : F) (x : A) : counit (f x) = counit (R := R) x :=
   congr($(counit_comp f) _)
 
+@[simp]
+theorem map_comp_comul_apply {F} [FunLike F A B] [CoalgHomClass F R A B] (f : F) (x : A) :
+    TensorProduct.map (.ofClass f) (.ofClass f) (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
+  congr($(CoalgHomClass.map_comp_comul f) _)
+
 end CoalgHomClass
 
 namespace CoalgHom
@@ -108,12 +113,6 @@ instance coalgHomClass : CoalgHomClass (A →ₗc[R] B) R A B where
 theorem map_comp_comul_apply (f : A →ₗc[R] B) (x : A) :
     TensorProduct.map f.toLinearMap f.toLinearMap (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
   congr($(map_comp_comul f) _)
-
-@[deprecated map_comp_comul_apply +typeChanged (since := "2026-12-22")]
-theorem _root_.CoalgHomClass.map_comp_comul_apply {F} [FunLike F A B] [CoalgHomClass F R A B]
-    (f : F) (x : A) :
-    TensorProduct.map (.ofClass f) (.ofClass f) (σ₁₂ := .id _) (comul x) = comul (R := R) (f x) :=
-  congr($(CoalgHomClass.map_comp_comul f) _)
 
 /-- See {library_note}`custom simps projection` -/
 def Simps.apply {R α β : Type*} [CommSemiring R]

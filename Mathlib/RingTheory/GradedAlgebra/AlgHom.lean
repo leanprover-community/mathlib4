@@ -119,7 +119,13 @@ theorem coe_toAlgHom_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] 
 theorem toGradedRingHom_injective : Function.Injective (toGradedRingHom (𝒜 := 𝒜) (ℬ := ℬ)) :=
   fun _ _ h ↦ coe_fn_injective congr($h)
 
-theorem coe_linearMap_injective : Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
+theorem toLinearMap_injective :
+    Function.Injective ((·.toLinearMap) : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
+  AlgHom.toLinearMap_injective.comp coe_toAlgHom_injective
+
+@[deprecated toLinearMap_injective +typeChanged (since := "2026-12-23")]
+theorem coe_linearMap_injective :
+    Function.Injective (LinearMap.ofClass : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
   AlgHom.toLinearMap_injective.comp coe_toAlgHom_injective
 
 theorem ringHomOfClass_injective : Function.Injective (RingHom.ofClass : (𝒜 →ₐᵍ[R] ℬ) → A →+* B) :=
@@ -267,8 +273,12 @@ variable (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
 @[simp] lemma restrictScalars_toAlgHom :
     (f : A →ₐ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
 
-@[simp] lemma restrictScalars_coe_linearMap :
-    (f : A →ₗ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
+@[simp] lemma restrictScalars_toLinearMap :
+    f.toLinearMap.restrictScalars R₀ = (f.restrictScalars R₀).toLinearMap := rfl
+
+@[deprecated restrictScalars_toLinearMap +typeChanged (since := "2026-12-23")]
+lemma restrictScalars_coe_linearMap :
+    (LinearMap.ofClass f).restrictScalars R₀ = .ofClass (f.restrictScalars R₀) := rfl
 
 lemma restrictScalars_injective :
     Function.Injective (restrictScalars R₀ : (𝒜 →ₐᵍ[R] ℬ) → _) :=
