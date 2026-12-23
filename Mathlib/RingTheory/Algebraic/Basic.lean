@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 import Mathlib.Algebra.Polynomial.Expand
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic elements and algebraic extensions
 
@@ -113,8 +110,8 @@ theorem transcendental_iff_injective {x : A} :
 /-- An element `x` is transcendental over `R` if and only if the kernel of the ring homomorphism
 `Polynomial.aeval x` is the zero ideal. This is similar to `algebraicIndependent_iff_ker_eq_bot`. -/
 theorem transcendental_iff_ker_eq_bot {x : A} :
-    Transcendental R x ↔ RingHom.ker (aeval (R := R) x) = ⊥ := by
-  rw [transcendental_iff_injective, RingHom.injective_iff_ker_eq_bot]
+    Transcendental R x ↔ (aeval (R := R) x).ker  = ⊥ := by
+  simp [transcendental_iff_injective, ← RingHom.injective_iff_ker_eq_bot]
 
 theorem Algebra.isAlgebraic_of_not_injective (h : ¬ Function.Injective (algebraMap R A)) :
     Algebra.IsAlgebraic R A where
@@ -180,6 +177,9 @@ theorem IsLocalization.isAlgebraic [Nontrivial R] (M : Submonoid R) [IsLocalizat
     have ⟨⟨r, m⟩, h⟩ := surj M x
     refine ⟨C m.val * X - C r, fun eq ↦ hx ?_, by simpa [sub_eq_zero, mul_comm x] using h⟩
     rwa [← eq_mk'_iff_mul_eq, show r = 0 by simpa using congr(($eq).coeff 0), mk'_zero] at h
+
+instance [Nontrivial R] [IsFractionRing R S] : Algebra.IsAlgebraic R S :=
+  IsLocalization.isAlgebraic S (nonZeroDivisors R)
 
 open IsScalarTower
 

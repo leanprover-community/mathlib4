@@ -9,11 +9,6 @@ public import Mathlib.CategoryTheory.Monad.Limits  -- shake: keep (used in `exam
 public import Mathlib.Topology.Category.TopCat.Basic
 public import Mathlib.Topology.UniformSpace.Completion
 
-import Mathlib.CategoryTheory.Adjunction.Reflective
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of uniform spaces
 
@@ -256,7 +251,7 @@ noncomputable def adj : completionFunctor ⊣ forget₂ CpltSepUniformSpace Unif
       homEquiv_naturality_left_symm := fun {X' X Y} f g => by
         ext x
         dsimp [-Function.comp_apply]
-        erw [Completion.extension_map (γ := Y) g.hom.property f.hom.property]
+        erw [Completion.extension_map (Z := Y) g.hom.property f.hom.property]
         rfl }
 
 noncomputable instance : Reflective (forget₂ CpltSepUniformSpace UniformSpaceCat) where
