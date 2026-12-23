@@ -250,11 +250,11 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
     exact .of_quasiFinite
   obtain ⟨x, rfl⟩ : ∃ x : Spec R, P = x.asIdeal := ⟨⟨P, hP⟩, rfl⟩
   refine (MorphismProperty.arrow_mk_iso_iff _ (Arrow.isoMk ?_ ?_ ?_)).mp (hf x)
-  · refine pullback.mapIso (.refl _) (asIso (Spec.map (Spec.residueFieldIso _ x).inv)) (.refl _)
-      ?_ ?_ ≪≫ pullbackSymmetry _ _ ≪≫ pullbackSpecIso ..
+  · refine pullback.mapIso (.refl _) (Scheme.Spec.mapIso (Spec.residueFieldIso _ x).symm.op)
+      (.refl _) ?_ ?_ ≪≫ pullbackSymmetry _ _ ≪≫ pullbackSpecIso ..
     · simp; rfl
     · simp [← Spec.map_comp, fromSpecResidueField, Spec.fromSpecStalk_eq]
-  · exact asIso (Spec.map (Spec.residueFieldIso _ x).inv)
+  · exact Scheme.Spec.mapIso (Spec.residueFieldIso _ x).symm.op
   · simp [Hom.fiberToSpecResidueField]
 
 lemma locallyQuasiFinite_iff_isFinite_fiber {f : X ⟶ Y} [QuasiCompact f] :
