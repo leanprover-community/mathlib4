@@ -194,13 +194,11 @@ lemma isAffineHom_of_forall_exists_isAffineOpen
   · exact hfU
   · exact top_le_iff.mp (fun x _ ↦ by simpa using ⟨x, hxU x⟩)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsAffineHom f] [IsAffine Y] :
     IsAffine (pullback f g) :=
   letI : IsAffineHom (pullback.snd f g) := MorphismProperty.pullback_snd _ _ ‹_›
   isAffine_of_isAffineHom (pullback.snd f g)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsAffineHom g] [IsAffine X] :
     IsAffine (pullback f g) :=
   letI : IsAffineHom (pullback.fst f g) := MorphismProperty.pullback_fst _ _ ‹_›
@@ -219,6 +217,56 @@ lemma isPushout_appTop_of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P �
       (AffineScheme.ofHom g) :=
     IsPullback.of_map_of_faithful AffineScheme.forgetToScheme.{u} h
   exact (IsPullback.map AffineScheme.Γ.rightOp this).unop.flip
+
+section ΓpullbackIsoPushout
+
+variable {S : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
+
+/-- For affine schemes, the global sections of a fiber product are the pushout of the global
+sections. -/
+noncomputable def ΓpullbackIsoPushout : Γ(pullback f g, ⊤) ≅ pushout f.appTop g.appTop :=
+  (isPushout_appTop_of_isPullback (.of_hasPullback f g)).isoPushout
+
+@[reassoc (attr := simp)]
+lemma inl_ΓpullbackIsoPushout_inv :
+    pushout.inl f.appTop g.appTop ≫ (ΓpullbackIsoPushout f g).inv = (pullback.fst f g).appTop := by
+  simp [ΓpullbackIsoPushout]
+
+@[reassoc (attr := simp)]
+lemma inr_ΓpullbackIsoPushout_inv :
+    pushout.inr f.appTop g.appTop ≫ (ΓpullbackIsoPushout f g).inv = (pullback.snd f g).appTop := by
+  simp [ΓpullbackIsoPushout]
+
+@[reassoc (attr := simp)]
+lemma appTop_fst_ΓpullbackIsoPushout_hom :
+    (pullback.fst f g).appTop ≫ (ΓpullbackIsoPushout f g).hom = pushout.inl f.appTop g.appTop := by
+  simp [ΓpullbackIsoPushout]
+
+@[reassoc (attr := simp)]
+lemma appTop_snd_ΓpullbackIsoPushout_hom :
+    (pullback.snd f g).appTop ≫ (ΓpullbackIsoPushout f g).hom = pushout.inr f.appTop g.appTop := by
+  simp [ΓpullbackIsoPushout]
+
+variable {f g} in
+@[reassoc]
+lemma ΓpullbackIsoPushout_hom_naturality {X' Y' S' : Scheme.{u}}
+    [IsAffine X'] [IsAffine Y'] [IsAffine S'] {f' : X' ⟶ S'} {g' : Y' ⟶ S'}
+    (a : X' ⟶ X) (b : Y' ⟶ Y) (c : S' ⟶ S) (hf : f' ≫ c = a ≫ f) (hg : g' ≫ c = b ≫ g) :
+    (pullback.map f' g' f g a b c hf hg).appTop ≫ (ΓpullbackIsoPushout f' g').hom =
+      (ΓpullbackIsoPushout f g).hom ≫
+        pushout.map f.appTop g.appTop f'.appTop g'.appTop a.appTop b.appTop c.appTop
+          (by simp only [← Scheme.Hom.comp_appTop, hf])
+          (by simp only [← Scheme.Hom.comp_appTop, hg]) := by
+  rw [← cancel_epi (ΓpullbackIsoPushout f g).inv]
+  ext1
+  · rw [inl_ΓpullbackIsoPushout_inv_assoc, ← Scheme.Hom.comp_appTop_assoc, pullback.lift_fst,
+      Scheme.Hom.comp_appTop_assoc]
+    simp
+  · rw [inr_ΓpullbackIsoPushout_inv_assoc, ← Scheme.Hom.comp_appTop_assoc, pullback.lift_snd,
+      Scheme.Hom.comp_appTop_assoc]
+    simp
+
+end ΓpullbackIsoPushout
 
 set_option backward.isDefEq.respectTransparency false in
 instance {U V X : Scheme.{u}} (f : U ⟶ X) (g : V ⟶ X) [IsAffineHom f] [IsAffineHom g] :

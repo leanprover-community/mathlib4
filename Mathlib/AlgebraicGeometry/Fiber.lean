@@ -83,8 +83,8 @@ noncomputable def Spec.fiberToSpecResidueFieldIso (R S : Type u) [CommRing R] [C
     (pullbackSymmetry _ _ ≪≫ ?_ ≪≫ pullbackSpecIso R p.asIdeal.ResidueField S) ?_ ?_
   · refine pullback.congrHom
       (Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R) p).symm rfl ≪≫ ?_
-    refine asIso <| pullback.map _ _ _ _ (Spec.map (Scheme.Spec.residueFieldIso (.of R) _).inv)
-      (𝟙 _) (𝟙 _) (by simp) (by simp)
+    exact pullback.mapIso (Scheme.Spec.mapIso (Scheme.Spec.residueFieldIso (.of R) _).symm.op)
+      (.refl _) (.refl _) (by simp) (by simp)
   · exact Scheme.Spec.mapIso (Scheme.Spec.residueFieldIso (.of R) _).symm.op
   · cat_disch
 
@@ -93,7 +93,6 @@ lemma Scheme.Hom.range_fiberι (f : X ⟶ Y) (y : Y) :
     Set.range (f.fiberι y) = f ⁻¹' {y} := by
   simp [fiber, fiberι, Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (y : Y) : IsPreimmersion (f.fiberι y) :=
   MorphismProperty.pullback_fst _ _ inferInstance
 
@@ -129,13 +128,11 @@ lemma Scheme.Hom.isCompact_preimage_singleton (f : X ⟶ Y) [QuasiCompact f] (y 
     IsCompact (f ⁻¹' {y}) :=
   f.range_fiberι y ▸ isCompact_range (f.fiberι y).continuous
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) [IsAffineHom f] (y : Y) : IsAffine (f.fiber y) :=
   haveI : IsAffineHom (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd _ _ inferInstance
   isAffine_of_isAffineHom (f.fiberToSpecResidueField y)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (y : Y) [LocallyOfFiniteType f] : JacobsonSpace (f.fiber y) :=
   have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
     MorphismProperty.pullback_snd _ _ inferInstance

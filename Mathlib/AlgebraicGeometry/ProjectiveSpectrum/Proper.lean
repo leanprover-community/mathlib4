@@ -138,7 +138,6 @@ end IsSeparated
 
 section LocallyOfFiniteType
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.FiniteType (𝒜 0) A] : LocallyOfFiniteType (Proj.toSpecZero 𝒜) := by
   obtain ⟨x, hx, hx'⟩ := GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero 𝒜
   choose d hd hxd using hx'

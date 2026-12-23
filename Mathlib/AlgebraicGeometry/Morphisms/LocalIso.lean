@@ -58,7 +58,6 @@ lemma le_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [P.Contains
   rw [IsZariskiLocalAtSource.iff_of_openCover 𝒰 (P := P)]
   exact fun _ ↦ IsZariskiLocalAtSource.of_isOpenImmersion _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `IsLocalIso` is the weakest source-Zariski-local property containing identities. -/
 lemma eq_iInf :
     @IsLocalIso = ⨅ (P : MorphismProperty Scheme.{u}) (_ : P.ContainsIdentities)

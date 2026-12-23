@@ -132,6 +132,20 @@ lemma Under.hasFiniteLimits (hQi : RingHom.RespectsIso Q)
   have := hQe.hasEqualizers hQi
   hasFiniteLimits_of_hasEqualizers_and_finite_products
 
+lemma Under.preservesFiniteLimits_pushout_of_flat (hQi : RingHom.RespectsIso Q)
+    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q)
+    [(RingHom.toMorphismProperty Q).IsStableUnderCobaseChange] {R S : CommRingCat.{u}} (f : R ⟶ S)
+    (hf : f.hom.Flat) :
+    PreservesFiniteLimits (Under.pushout (RingHom.toMorphismProperty Q) ⊤ f) where
+  preservesFiniteLimits J _ _ := by
+    have := createsFiniteLimitsForget hQi hQp hQe R
+    have := preservesFiniteLimits_of_flat f hf
+    have : PreservesLimitsOfShape J (Under.pushout (RingHom.toMorphismProperty Q) ⊤ f ⋙
+        Under.forget (RingHom.toMorphismProperty Q) ⊤ S) :=
+      preservesLimitsOfShape_of_natIso (Under.pushoutCompForgetIso f).symm
+    exact preservesLimitsOfShape_of_reflects_of_preserves _
+      (Under.forget (RingHom.toMorphismProperty Q) ⊤ S)
+
 end CommRingCat
 
 variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop)

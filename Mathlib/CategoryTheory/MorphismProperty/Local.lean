@@ -128,6 +128,27 @@ lemma of_zeroHypercover [K.HasPullbacks] (h : ∀ (i : 𝒰.I₀), P (pullback.s
 lemma iff_of_zeroHypercover [K.HasPullbacks] : P f ↔ ∀ i, P (pullback.snd f (𝒰.f i)) :=
   ⟨fun hf _ ↦ pullbackSnd 𝒰.mem₀ ⟨_⟩ hf, fun h ↦ of_zeroHypercover _ h⟩
 
+/-- Variant of `CategoryTheory.MorphismProperty.IsLocalAtTarget.iff_of_zeroHypercover` for a
+morphism over `S` and a cover of `S`. -/
+lemma iff_of_zeroHypercover_of_comp_eq [K.HasPullbacks] [K.IsStableUnderBaseChange] {S : C}
+    {p : X ⟶ S} {q : Y ⟶ S} (h : f ≫ q = p) (𝒰 : Precoverage.ZeroHypercover.{w} K S) :
+    P f ↔ ∀ i, P (pullback.map p (𝒰.f i) q (𝒰.f i) f (𝟙 _) (𝟙 _) (by simp [h]) (by simp)) := by
+  subst h
+  let e (i) : Arrow.mk (pullback.snd f (pullback.fst q (𝒰.f i))) ≅
+      Arrow.mk (pullback.map (f ≫ q) (𝒰.f i) q (𝒰.f i) f (𝟙 _) (𝟙 _) (by simp) (by simp)) :=
+    Arrow.isoMk (pullbackRightPullbackFstIso _ _ _) (Iso.refl _)
+      (by apply pullback.hom_ext <;> simp [pullback.condition])
+  rw [iff_of_zeroHypercover (P := P) (𝒰.pullback₁ q)]
+  exact forall_congr' fun i ↦ P.arrow_mk_iso_iff (e i)
+
+/-- Variant of `CategoryTheory.MorphismProperty.IsLocalAtTarget.iff_of_zeroHypercover` for a
+morphism in `Over S` and a cover of `S`. -/
+lemma left_iff_of_zeroHypercover [K.HasPullbacks] [K.IsStableUnderBaseChange] {S : C}
+    {X Y : Over S} {f : X ⟶ Y} (𝒰 : Precoverage.ZeroHypercover.{w} K S) :
+    P f.left ↔ ∀ i, P ((Over.pullback (𝒰.f i)).map f).left := by
+  rw [iff_of_zeroHypercover_of_comp_eq (P := P) (Over.w f) 𝒰]
+  simp [pullback.map]
+
 instance inf (P Q : MorphismProperty C) [IsLocalAtTarget P K] [IsLocalAtTarget Q K] :
     IsLocalAtTarget (P ⊓ Q) K where
   pullbackSnd hR i h := ⟨pullbackSnd hR i h.1, pullbackSnd hR i h.2⟩
