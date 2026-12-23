@@ -383,13 +383,14 @@ private lemma sq_sub_mul_sub_sq_ne_zero {p q : ℤ} (hq : q ≠ 0) :
     p ^ 2 - p * q - q ^ 2 ≠ 0 := by
   intro h
   have hqR : (q : ℝ) ≠ 0 := mod_cast hq
-  have h1 : (2 * p - q) ^ 2 = 5 * q ^ 2 := by linarith
-  have h2 : ((2 * p - (q : ℝ)) / q) ^ 2 = 5 := by
-    rw [div_pow, div_eq_iff (pow_ne_zero 2 hqR)]
-    exact_mod_cast h1
   refine Nat.prime_five.irrational_sqrt ⟨|(2 * p - q) / q|, ?_⟩
   push_cast
-  rw [← Real.sqrt_sq_eq_abs, h2]
+  rw [← Real.sqrt_sq_eq_abs]
+  congr
+  have h1 : ((2 * p - (q : ℝ)) / q) ^ 2 = 5 := by
+    rw [div_pow, div_eq_iff (pow_ne_zero 2 hqR)]
+    exact_mod_cast (show (2 * p - q) ^ 2 = 5 * q ^ 2 by linarith)
+  rw [h1]
 
 private lemma sq_mul_lt_one {p q : ℤ} {A : ℝ} (hq : 0 < q) (hA : 0 < A)
     (h : |(q : ℝ) * φ - p| * q * A < 1) :
@@ -397,7 +398,6 @@ private lemma sq_mul_lt_one {p q : ℤ} {A : ℝ} (hq : 0 < q) (hA : 0 < A)
   have hqR : 0 < (q : ℝ) := mod_cast hq
   have hpos : 0 < A ^ 2 * q ^ 2 := by positivity
   set e : ℝ := q * φ - p
-  have he : 0 ≤ |e| * q * A := by positivity
   have hone : (1 : ℝ) ≤ |e ^ 2 - √5 * q * e| := by
     rw [sq_sub_sqrt_five_mul_eq]
     exact_mod_cast Int.one_le_abs (sq_sub_mul_sub_sq_ne_zero hq.ne')
@@ -406,8 +406,7 @@ private lemma sq_mul_lt_one {p q : ℤ} {A : ℝ} (hq : 0 < q) (hA : 0 < A)
       calc |e ^ 2 - √5 * q * e| ≤ |e ^ 2| + |√5 * q * e| := abs_sub _ _
         _ = |e| ^ 2 + √5 * q * |e| := by
           rw [abs_pow, abs_mul, abs_of_nonneg (mul_nonneg (sqrt_nonneg 5) hqR.le)]
-    have hmul : 0 ≤ √5 * A * q ^ 2 := by positivity
-    nlinarith
+    nlinarith [show 0 ≤ |e| * q * A by positivity, show 0 ≤ √5 * A * q ^ 2 by positivity]
   nlinarith
 
 private lemma finite_setOf_den_le_abs_le (N : ℕ) (M : ℝ) :
@@ -417,12 +416,12 @@ private lemma finite_setOf_den_le_abs_le (N : ℕ) (M : ℝ) :
     fun x : ℤ × ℕ ↦ (x.1 : ℚ) / x.2).subset ?_
   rintro t ⟨hden, habs⟩
   refine ⟨(t.num, t.den), ⟨?_, hden⟩, Rat.num_div_den t⟩
-  have hnum : |(t.num : ℝ)| ≤ k := by
-    calc |(t.num : ℝ)| = |(t : ℝ) * t.den| := by congr; exact_mod_cast (Rat.mul_den_eq_num t).symm
-      _ = |(t : ℝ)| * t.den := by rw [abs_mul, Nat.abs_cast]
-      _ ≤ M * N := mul_le_mul habs (mod_cast hden) (Nat.cast_nonneg _) ((abs_nonneg _).trans habs)
-      _ ≤ k := Int.le_ceil _
-  exact abs_le.mp (mod_cast hnum)
+  rw [Set.mem_Icc, ← abs_le]
+  suffices |(t.num : ℝ)| ≤ k by exact_mod_cast this
+  calc |(t.num : ℝ)| = |(t : ℝ) * t.den| := by congr; exact_mod_cast (Rat.mul_den_eq_num t).symm
+    _ = |(t : ℝ)| * t.den := by rw [abs_mul, Nat.abs_cast]
+    _ ≤ M * N := mul_le_mul habs (mod_cast hden) (Nat.cast_nonneg _) ((abs_nonneg _).trans habs)
+    _ ≤ k := Int.le_ceil _
 
 end Hurwitz
 
@@ -433,7 +432,7 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
   refine (Hurwitz.finite_setOf_den_le_abs_le ⌊1 / (A * (A - √5))⌋₊ 3).subset ?_
   rintro t ht
   have hA1 : 1 ≤ A := by nlinarith [Hurwitz.sq_sqrt_five, Real.sqrt_nonneg 5]
-  have hAA : 0 < A * (A - √5) := by positivity
+  -- have hAA : 0 < A * (A - √5) := by positivity
   have hAq : 0 < A * t.den ^ 2 := by positivity
   have happrox : |t.den * φ - t.num| * t.den * A < 1 := by
     calc |t.den * φ - t.num| * t.den * A = |t.den * (φ - t)| * t.den * A :=
@@ -445,7 +444,7 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
       (mod_cast happrox)
   push_cast at hden
   refine ⟨Nat.le_floor ?_, ?_⟩
-  · rw [le_div_iff₀ hAA, ← mul_assoc]
+  · rw [le_div_iff₀ (show 0 < A * (A - √5) by positivity), ← mul_assoc]
     refine le_trans ?_ hden.le
     gcongr
     exact le_self_pow₀ (mod_cast t.den_pos) two_ne_zero
