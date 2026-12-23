@@ -342,7 +342,7 @@ theorem LocallyIntegrable.integrableOn_nhds_isCompact [PseudoMetrizableSpace ε]
 
 theorem locallyIntegrable_iff [PseudoMetrizableSpace ε] [LocallyCompactSpace X] :
     LocallyIntegrable f μ ↔ ∀ k : Set X, IsCompact k → IntegrableOn f k μ :=
-  ⟨fun hf _k hk => hf.integrableOn_isCompact hk, fun hf x =>
+  ⟨by fun_prop, fun hf x =>
     let ⟨K, hK, h2K⟩ := exists_compact_mem_nhds x
     ⟨K, h2K, hf K hK⟩⟩
 
@@ -451,8 +451,7 @@ variable {ε''' : Type*} [TopologicalSpace ε'''] [ESeminormedAddCommMonoid ε''
   [ContinuousAdd ε'''] in
 theorem locallyIntegrable_finsetSum' {ι} (s : Finset ι) {f : ι → X → ε'''}
     (hf : ∀ i ∈ s, LocallyIntegrable (f i) μ) : LocallyIntegrable (∑ i ∈ s, f i) μ :=
-  Finset.sum_induction f (fun g => LocallyIntegrable g μ) (fun _ _ => LocallyIntegrable.add)
-    locallyIntegrable_zero hf
+  Finset.sum_induction f (LocallyIntegrable · μ) (by fun_prop) (by fun_prop) hf
 
 variable {ε''' : Type*} [TopologicalSpace ε'''] [ESeminormedAddCommMonoid ε''']
   [ContinuousAdd ε'''] in
@@ -477,7 +476,7 @@ theorem LocallyIntegrable.integrable_smul_left_of_hasCompactSupport
   rw [← this, indicator_smul]
   apply Integrable.smul_of_top_right
   · rw [integrable_indicator_iff hK.measurableSet]
-    exact hf.integrableOn_isCompact hK
+    fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
 
 /-- If `f` is locally integrable and `g` is continuous with compact support,
@@ -497,7 +496,7 @@ theorem LocallyIntegrable.integrable_smul_right_of_hasCompactSupport
   rw [← this, indicator_smul_left]
   apply Integrable.smul_of_top_left
   · rw [integrable_indicator_iff hK.measurableSet]
-    exact hf.integrableOn_isCompact hK
+    fun_prop
   · exact hg.memLp_top_of_hasCompactSupport h'g μ
 
 open Filter
