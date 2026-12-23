@@ -87,6 +87,9 @@ instance instInfFiniteIndexNormalSubgroup : Min (FiniteIndexNormalSubgroup G) :=
   }⟩
 
 @[to_additive]
+instance : IsMemInf (FiniteIndexNormalSubgroup G) G where
+
+@[to_additive]
 instance instSemilatticeInfFiniteIndexNormalSubgroup :
     SemilatticeInf (FiniteIndexNormalSubgroup G) :=
   SetLike.coe_injective.semilatticeInf _ .rfl .rfl fun _ _ ↦ rfl

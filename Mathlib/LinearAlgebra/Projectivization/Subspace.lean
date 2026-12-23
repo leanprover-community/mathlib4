@@ -145,6 +145,8 @@ instance : CompleteLattice (Subspace K V) where
   inf_le_right _ _ := Set.inter_subset_right
   le_inf _ _ _ := Set.subset_inter
 
+instance : IsMemInf (Subspace K V) (ℙ K V) where
+
 instance subspaceInhabited : Inhabited (Subspace K V) where default := ⊤
 
 /-- The span of the empty set is the bottom of the lattice of subspaces. -/

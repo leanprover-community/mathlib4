@@ -309,6 +309,8 @@ instance : Min (SubDPIdeal hI) :=
       isSubideal := fun _ hx ↦ J.isSubideal hx.1
       dpow_mem   := fun _ hn x hx ↦ ⟨J.dpow_mem _ hn x hx.1, J'.dpow_mem _ hn x hx.2⟩ }⟩
 
+instance : IsMemInf (SubDPIdeal hI) A where
+
 theorem inf_carrier_def (J J' : SubDPIdeal hI) : (J ⊓ J').carrier = J.carrier ⊓ J'.carrier := rfl
 
 instance : InfSet (SubDPIdeal hI) :=

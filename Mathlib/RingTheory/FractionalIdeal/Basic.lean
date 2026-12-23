@@ -486,6 +486,8 @@ theorem _root_.IsFractional.inf_right {I : Submodule R P} :
 instance : Min (FractionalIdeal S P) :=
   ⟨fun I J => ⟨I ⊓ J, I.isFractional.inf_right J⟩⟩
 
+instance : IsMemInf (FractionalIdeal S P) P where
+
 @[simp, norm_cast]
 theorem coeToSubmodule_inf (I J : FractionalIdeal S P) : ↑(I ⊓ J) = (I ⊓ J : Submodule R P) :=
   rfl

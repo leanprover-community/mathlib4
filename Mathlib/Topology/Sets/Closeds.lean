@@ -122,9 +122,13 @@ instance : Inhabited (Closeds X) :=
 theorem coe_sup (s t : Closeds X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t := by
   rfl
 
+instance : IsMemSup (Closeds X) X where
+
 @[simp, norm_cast]
 theorem coe_inf (s t : Closeds X) : (↑(s ⊓ t) : Set X) = ↑s ∩ ↑t :=
   rfl
+
+instance : IsMemInf (Closeds X) X where
 
 @[simp, norm_cast]
 theorem coe_top : (↑(⊤ : Closeds X) : Set X) = univ :=
@@ -350,6 +354,10 @@ instance : Bot (Clopens X) := ⟨⟨⊥, isClopen_empty⟩⟩
 instance : SDiff (Clopens X) := ⟨fun s t => ⟨s \ t, s.isClopen.diff t.isClopen⟩⟩
 instance : HImp (Clopens X) where himp s t := ⟨s ⇨ t, s.isClopen.himp t.isClopen⟩
 instance : Compl (Clopens X) := ⟨fun s => ⟨sᶜ, s.isClopen.compl⟩⟩
+
+instance : IsMemInf (Clopens X) X where
+
+instance : IsMemSup (Clopens X) X where
 
 @[simp, norm_cast] lemma coe_sup (s t : Clopens X) : ↑(s ⊔ t) = (s ∪ t : Set X) := rfl
 @[simp, norm_cast] lemma coe_inf (s t : Clopens X) : ↑(s ⊓ t) = (s ∩ t : Set X) := rfl

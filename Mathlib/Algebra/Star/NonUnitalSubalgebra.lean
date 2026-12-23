@@ -804,6 +804,8 @@ theorem coe_inf (S T : NonUnitalStarSubalgebra R A) : (↑(S ⊓ T) : Set A) = (
 theorem mem_inf {S T : NonUnitalStarSubalgebra R A} {x : A} : x ∈ S ⊓ T ↔ x ∈ S ∧ x ∈ T :=
   Iff.rfl
 
+instance : IsMemInf (NonUnitalStarSubalgebra R A) A where
+
 @[simp]
 theorem inf_toNonUnitalSubalgebra (S T : NonUnitalStarSubalgebra R A) :
     (S ⊓ T).toNonUnitalSubalgebra = S.toNonUnitalSubalgebra ⊓ T.toNonUnitalSubalgebra :=

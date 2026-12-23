@@ -9,6 +9,7 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
+public import Mathlib.Order.Lattice.SetLike
 
 /-!
 # Subsemigroups: definition
@@ -218,6 +219,9 @@ theorem coe_inf (p p' : Subsemigroup M) : ((p ⊓ p' : Subsemigroup M) : Set M) 
 @[to_additive (attr := simp)]
 theorem mem_inf {p p' : Subsemigroup M} {x : M} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
+
+@[to_additive]
+instance : IsMemInf (Subsemigroup M) M where
 
 @[to_additive]
 theorem subsingleton_of_subsingleton [Subsingleton (Subsemigroup M)] : Subsingleton M := by

@@ -226,6 +226,8 @@ theorem coe_inf : ↑(p ⊓ q) = (p ∩ q : Set M) :=
 theorem mem_inf {p q : Submodule R M} {x : M} : x ∈ p ⊓ q ↔ x ∈ p ∧ x ∈ q :=
   Iff.rfl
 
+instance : IsMemInf (Submodule R M) M where
+
 @[simp, norm_cast]
 theorem coe_sInf (P : Set (Submodule R M)) : (↑(sInf P) : Set M) = ⋂ p ∈ P, ↑p :=
   rfl

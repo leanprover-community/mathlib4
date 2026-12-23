@@ -419,6 +419,8 @@ theorem coe_inf : (↑(s ⊓ t) : Set P) = ↑s ∩ ↑t :=
 theorem mem_inf : x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J :=
   Iff.rfl
 
+instance : IsMemInf (Ideal P) P where
+
 @[simp]
 theorem mem_sup : x ∈ I ⊔ J ↔ ∃ i ∈ I, ∃ j ∈ J, x ≤ i ⊔ j :=
   Iff.rfl

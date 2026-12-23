@@ -183,6 +183,8 @@ theorem coe_inf (p p' : L.Substructure M) :
 theorem mem_inf {p p' : L.Substructure M} {x : M} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
+instance : IsMemInf (L.Substructure M) M where
+
 instance instInfSet : InfSet (L.Substructure M) :=
   ⟨fun s =>
     { carrier := ⋂ t ∈ s, (t : Set M)

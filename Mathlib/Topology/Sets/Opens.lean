@@ -172,6 +172,8 @@ theorem coe_inf (s t : Opens X) : (↑(s ⊓ t) : Set X) = ↑s ∩ ↑t :=
 @[simp]
 lemma mem_inf {s t : Opens X} {x : X} : x ∈ s ⊓ t ↔ x ∈ s ∧ x ∈ t := Iff.rfl
 
+instance : IsMemInf (Opens X) X where
+
 @[simp, norm_cast]
 theorem coe_sup (s t : Opens X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t :=
   rfl
@@ -179,6 +181,8 @@ theorem coe_sup (s t : Opens X) : (↑(s ⊔ t) : Set X) = ↑s ∪ ↑t :=
 @[simp]
 theorem mem_sup {s t : Opens X} {x : X} : x ∈ (s ⊔ t) ↔ x ∈ s ∨ x ∈ t :=
   .rfl
+
+instance : IsMemSup (Opens X) X where
 
 @[simp, norm_cast]
 theorem coe_bot : ((⊥ : Opens X) : Set X) = ∅ :=
@@ -528,6 +532,10 @@ instance [Subsingleton X] : Unique (OpenNhdsOf x) where
 
 instance : DistribLattice (OpenNhdsOf x) := fast_instance%
   toOpens_injective.distribLattice _ .rfl .rfl (fun _ _ ↦ rfl) fun _ _ ↦ rfl
+
+instance : IsMemInf (OpenNhdsOf x) X where
+
+instance : IsMemSup (OpenNhdsOf x) X where
 
 theorem basis_nhds : (𝓝 x).HasBasis (fun _ : OpenNhdsOf x => True) (↑) :=
   (nhds_basis_opens x).to_hasBasis (fun U hU => ⟨⟨⟨U, hU.2⟩, hU.1⟩, trivial, Subset.rfl⟩) fun U _ =>

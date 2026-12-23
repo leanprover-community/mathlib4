@@ -346,8 +346,12 @@ instance instBot : Bot (L.DefinableSet A α) :=
 instance instSup : Max (L.DefinableSet A α) :=
   ⟨fun s t => ⟨s ∪ t, s.property.union t.property⟩⟩
 
+instance : IsMemSup (L.DefinableSet A α) (α → M) where
+
 instance instInf : Min (L.DefinableSet A α) :=
   ⟨fun s t => ⟨s ∩ t, s.property.inter t.property⟩⟩
+
+instance : IsMemInf (L.DefinableSet A α) (α → M) where
 
 instance instCompl : Compl (L.DefinableSet A α) :=
   ⟨fun s => ⟨sᶜ, s.property.compl⟩⟩

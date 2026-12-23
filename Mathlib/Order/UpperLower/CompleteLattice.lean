@@ -109,6 +109,10 @@ instance _root_.LowerSet.completeLattice : CompleteLattice (LowerSet α) :=
   SetLike.coe_injective.completeLattice _
     .rfl .rfl (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl) rfl rfl
 
+instance _root_.LowerSet.instIsMemInf : IsMemInf (LowerSet α) α where
+
+instance _root_.LowerSet.instIsMemSup : IsMemSup (LowerSet α) α where
+
 @[to_dual existing]
 instance _root_.LowerSet.completelyDistribLattice : CompletelyDistribLattice (LowerSet α) :=
   .ofMinimalAxioms <| SetLike.coe_injective.completelyDistribLatticeMinimalAxioms .of _

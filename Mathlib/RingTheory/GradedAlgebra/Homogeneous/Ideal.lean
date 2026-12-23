@@ -305,6 +305,8 @@ instance : Max (HomogeneousIdeal 𝒜) :=
 instance : Min (HomogeneousIdeal 𝒜) :=
   ⟨fun I J => ⟨_, I.isHomogeneous.inf J.isHomogeneous⟩⟩
 
+instance : IsMemInf (HomogeneousIdeal 𝒜) A where
+
 instance : SupSet (HomogeneousIdeal 𝒜) :=
   ⟨fun S => ⟨⨆ s ∈ S, toIdeal s, Ideal.IsHomogeneous.iSup₂ fun s _ => s.isHomogeneous⟩⟩
 

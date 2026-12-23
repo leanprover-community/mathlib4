@@ -47,6 +47,10 @@ section instances
 
 variable (A : Type*) {B : Type*}
 
+instance (α : Type*) : IsMemInf (Set α) α where
+
+instance (α : Type*) : IsMemSup (Set α) α where
+
 instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Min A] [IsMemInf A B] :
     SemilatticeInf A where
   inf := (· ⊓ ·)

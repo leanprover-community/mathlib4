@@ -71,6 +71,8 @@ lemma mem_inf {I J : TwoSidedIdeal R} {x : R} :
     x ∈ I ⊓ J ↔ x ∈ I ∧ x ∈ J :=
   Iff.rfl
 
+instance : IsMemInf (TwoSidedIdeal R) R where
+
 instance : SupSet (TwoSidedIdeal R) where
   sSup s := { ringCon := sSup <| TwoSidedIdeal.ringCon '' s }
 

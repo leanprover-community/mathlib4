@@ -241,6 +241,9 @@ theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x �
   Iff.rfl
 
 @[to_additive]
+instance : IsMemInf (Subgroup G) G where
+
+@[to_additive]
 instance : InfSet (Subgroup G) :=
   ⟨fun s =>
     { (⨅ S ∈ s, Subgroup.toSubmonoid S).copy (⋂ S ∈ s, ↑S) (by simp) with
