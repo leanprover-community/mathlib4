@@ -263,7 +263,7 @@ lemma smoothedSum_fourier_eq :
     smoothedSum f σ (𝓕 ψ) x = ∫ t : ℝ, LSeries ↗f (σ + t * I) * ψ t * x ^ (t * I) :=
   calc
     _ = ∑' n, ∫ t, term ↗f σ n * 𝐞 (-((2 * π)⁻¹ * log (n / x) * t)) • ψ t := by
-      simp [smoothedSum, fourier_coe, fourier_eq, integral_const_mul]
+      simp [smoothedSum, ← fourier_coe, fourier_eq, integral_const_mul]
     _ = ∫ t, ∑' n, _ := by
       refine integral_tsum_of_summable_integral_norm (fun n ↦ ?_) ?_
       · exact (ψ.integrable.norm.const_mul ‖term ↗f σ n‖).mono' (by fun_prop)
@@ -296,7 +296,7 @@ lemma poleTerm_fourier_eq :
   calc
     _ = ↑(x ^ (1 - σ)) * ∫ u in Ici (-log x),
         ∫ t, (rexp (-u * (σ - 1)) : ℂ) • 𝐞 (-(t * ((2 * π)⁻¹ * u))) • ψ t := by
-      simp_rw [fourier_coe, fourier_real_eq, ← smul_eq_mul, ← integral_smul]
+      simp_rw [← fourier_coe, fourier_real_eq, ← smul_eq_mul, ← integral_smul]
     _ = ↑(x ^ (1 - σ)) * ∫ t, ∫ u in Ici (-log x), _ :=
       congr(_ * $(integral_integral_swap ((Integrable.mul_prod hint ψ.integrable.norm).mono'
         (by fun_prop) (.of_forall fun ⟨u, t⟩ ↦ by simp [Complex.norm_exp]))))
