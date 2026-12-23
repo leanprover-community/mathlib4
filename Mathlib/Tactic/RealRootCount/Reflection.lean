@@ -241,7 +241,7 @@ theorem sturmSignVariations_eq_of_entries? {d : SturmCertificate ℤ} (h : d.ent
   exact List.map_congr_left fun e he => (hτ e (coeffLead_ne_zero_of_entries? h e he)).symm
 
 public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]}
-    {d : SturmCertificate ℤ} {k n : ℕ} [Fintype (f.rootSet ℝ)]
+    {d : SturmCertificate ℤ} {k n : ℕ}
     (hf : (k : R[X]) * f = (ofCoeffList d.p).map (Int.castRingHom R))
     (h : realRootCount? d = some n) :
     Fintype.card (f.rootSet ℝ) = n := by
