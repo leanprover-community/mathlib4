@@ -151,9 +151,14 @@ lemma quotient_regular_isCohenMacaulay_iff_isCohenMacaulay
   have ntr1 : Nontrivial M := (Ideal.ofList rs • (⊤ : Submodule R M)).mkQ_surjective.nontrivial
   simp only [isCohenMacaulay_iff, ← not_nontrivial_iff_subsingleton, ntr1, not_true_eq_false,
     false_or, ntr2]
-  rw [← Module.supportDim_add_length_eq_supportDim_of_isRegular rs reg,
-    ← depth_quotient_isRegular_add_length_eq_depth M rs reg, WithBot.coe_add]
-  exact ENat.WithBot.add_natCast_cancel
+  have : ∀ r ∈ rs, r ∈ maximalIdeal R := by
+    intro r hr
+    simp only [mem_maximalIdeal, mem_nonunits_iff]
+    by_contra isu
+    absurd reg.top_ne_smul
+    simp [Ideal.eq_top_of_isUnit_mem (Ideal.ofList rs) (Ideal.subset_span hr) isu]
+  simp [← Module.supportDim_add_length_eq_supportDim_of_isRegular rs reg,
+    ← IsLocalRing.depth_quotient_isRegular_add_length_eq_depth M rs reg.toIsWeaklyRegular this]
 
 variable [p.IsPrime] {Rₚ : Type u'} [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p]
 
