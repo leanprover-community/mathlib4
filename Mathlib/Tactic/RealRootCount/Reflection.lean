@@ -52,7 +52,7 @@ noncomputable def toReal (p : List ℤ) : ℝ[X] := (ofCoeffList p).map (Int.cas
 
 theorem toReal_ne_zero (h : coeffLead p ≠ 0) : toReal p ≠ 0 := by
   simp only [toReal, Polynomial.map_ne_zero_iff, RingHom.injective_int]
-  exact ofCoeffList_ne_zero h
+  exact leadingCoeff_ne_zero.mp (by rwa [leadingCoeff_ofCoeffList h])
 
 theorem natDegree_toReal (h : coeffLead p ≠ 0) : (toReal p).natDegree = p.length - 1 := by
   simp only [toReal, natDegree_map_eq_of_injective, RingHom.injective_int, natDegree_ofCoeffList h]
@@ -136,7 +136,7 @@ theorem SturmStep.eq_zero_of_check (h : step.check p q = true) :
   calc C (step.a : ℝ) * toReal p + toReal step.b * toReal q + C (step.c : ℝ) * toReal step.r
     _ = toReal (coeffAddSmul step.c step.r (coeffAddSmul step.a p (coeffMul step.b q))) := by
       rw [toReal_coeffAddSmul, toReal_coeffAddSmul, toReal_coeffMul, add_comm]
-    _ = 0 := by rw [toReal, ofCoeffList_eq_zero hz, Polynomial.map_zero]
+    _ = 0 := by rw [toReal, ofCoeffList_eq_zero_iff.mpr hz, Polynomial.map_zero]
 
 theorem sturmEntries?_nil : sturmEntries? p q [] = some entries ↔ q = [] ∧ [p] = entries := by
   cases q <;> simp [sturmEntries?]
