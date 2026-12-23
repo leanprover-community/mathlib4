@@ -436,7 +436,7 @@ end Ring
 end TotalMonoidAlgebra
 
 /-!
-#### Conversions between `TotalAddMonoidAlgebra` and `TotalMonoidAlgebra`
+# Conversions between `TotalAddMonoidAlgebra` and `TotalMonoidAlgebra`
 -/
 
 namespace TotalAddMonoidAlgebra
