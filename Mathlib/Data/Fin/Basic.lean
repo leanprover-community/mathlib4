@@ -473,6 +473,12 @@ lemma strong_induction_on {n : ℕ} {motive : Fin n → Prop}
   induction i using Nat.strong_induction_on with
   | ind j hj => exact ind _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
 
+@[simp] theorem cases_one {n : ℕ} {motive : Fin (n + 2) → Sort _} {zero succ} :
+    Fin.cases (motive := motive) zero succ 1 = succ 0 := rfl
+
+@[simp] theorem cases_last {n : ℕ} {motive : Fin (n + 2) → Sort _} {zero succ} :
+    Fin.cases (motive := motive) zero succ (Fin.last _) = succ (Fin.last _) := rfl
+
 end Rec
 
 open scoped Relator in
