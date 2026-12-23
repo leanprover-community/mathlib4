@@ -106,8 +106,7 @@ theorem ker_abs (T : E →L[ℂ] F) : T.abs.ker = T.ker := by
 @[simp]
 theorem inner_abs_apply_abs_apply (T : E →L[ℂ] F) (x y : E) :
     inner ℂ (T.abs x) (T.abs y) = inner ℂ (T x) (T y) := by
-  rw [← adjoint_inner_right T.abs, adjoint_abs, ← comp_apply, abs_comp_abs, comp_apply,
-    adjoint_inner_right]
+  simp [← adjoint_inner_right, ← comp_apply]
 
 @[simp]
 theorem abs_apply_eq_zero_iff (T : E →L[ℂ] F) (x : E) : T.abs x = 0 ↔ T x = 0 :=
@@ -197,9 +196,8 @@ theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E
   simp [mul_def, adjoint_comp, ← comp_apply T.abs T.abs]
 
 /-- The absolute value commutes with conjugation by a linear isometry equivalence. -/
-theorem abs_linearIsometryEquiv_conj (T : E →L[ℂ] E) (U : G ≃ₗᵢ[ℂ] E) :
-    ((U.symm : E →L[ℂ] G) ∘L T ∘L (U : G →L[ℂ] E)).abs =
-      (U.symm : E →L[ℂ] G) ∘L T.abs ∘L (U : G →L[ℂ] E) := by
+theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : G ≃ₗᵢ[ℂ] E) :
+    (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs := by
   rw [← abs_comp_linearIsometryEquiv]
   exact abs_linearIsometry_comp U.symm.toLinearIsometry _
 
