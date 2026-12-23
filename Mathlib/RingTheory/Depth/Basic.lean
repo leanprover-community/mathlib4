@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 public import Mathlib.RingTheory.Depth.Rees
-public import Mathlib.RingTheory.Regular.Category
-public import Mathlib.Tactic.ENatToNat
 
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+import Mathlib.RingTheory.Regular.Category
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # The Definition of Depth
