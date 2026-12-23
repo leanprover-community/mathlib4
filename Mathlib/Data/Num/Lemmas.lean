@@ -14,8 +14,6 @@ public import Mathlib.Data.Num.Bitwise
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Nat.Cast.Order.Basic
 
-import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `bitwise`
-
 /-!
 # Properties of the binary representation of integers
 -/
@@ -780,11 +778,13 @@ theorem castNum_eq_bitwise {f : Num → Num → Num} {g : Bool → Bool → Bool
 
 @[simp, norm_cast]
 theorem castNum_or : ∀ m n : Num, ↑(m ||| n) = (↑m ||| ↑n : ℕ) := by
+  simp only [Nat.or_eq_bitwise]
   apply castNum_eq_bitwise fun x y => pos (PosNum.lor x y) <;>
     (try rintro (_ | _)) <;> (try rintro (_ | _)) <;> intros <;> rfl
 
 @[simp, norm_cast]
 theorem castNum_and : ∀ m n : Num, ↑(m &&& n) = (↑m &&& ↑n : ℕ) := by
+  simp only [Nat.and_eq_bitwise]
   apply castNum_eq_bitwise PosNum.land <;> intros <;> (try cases_type* Bool) <;> rfl
 
 @[simp, norm_cast]
@@ -793,6 +793,7 @@ theorem castNum_ldiff : ∀ m n : Num, (ldiff m n : ℕ) = Nat.ldiff m n := by
 
 @[simp, norm_cast]
 theorem castNum_xor : ∀ m n : Num, ↑(m ^^^ n) = (↑m ^^^ ↑n : ℕ) := by
+  simp only [Nat.xor_eq_bitwise]
   apply castNum_eq_bitwise PosNum.lxor <;> intros <;> (try cases_type* Bool) <;> rfl
 
 @[simp, norm_cast]
