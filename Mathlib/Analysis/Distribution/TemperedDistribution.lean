@@ -88,26 +88,7 @@ theorem toTemperedDistribution_apply (g : 𝓢(E, ℂ)) :
 
 end MeasureTheory.Measure
 
-namespace Function.HasTemperateGrowth
-
-variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
-  (μ : Measure E := by volume_tac) [hμ : μ.HasTemperateGrowth]
-
-set_option backward.privateInPublic true in
-/-- A function of temperate growth `f` defines a tempered distribution via integration, namely
-`g ↦ ∫ (x : E), g x • f x ∂μ`. -/
-@[deprecated "use `LocallyIntegrable.toTemperedDistribution`" (since := "2026-10-06")]
-def toTemperedDistribution {f : E → F} (hf : f.HasTemperateGrowth) : 𝓢'(E, F) :=
-  toPointwiseConvergenceCLM _ _ _ _ ((integralCLM ℂ μ) ∘L (bilinLeftCLM (lsmul ℂ ℂ) hf))
-
-set_option backward.privateInPublic true in
-@[deprecated "use `LocallyIntegrable.toTemperedDistribution_apply`" (since := "2026-10-06")]
-theorem toTemperedDistribution_apply {f : E → F} (hf : f.HasTemperateGrowth) (g : 𝓢(E, ℂ)) :
-    toTemperedDistribution μ hf g = ∫ (x : E), g x • f x ∂μ := rfl
-
-end Function.HasTemperateGrowth
-
-namespace MeasureTheory.LocallyIntegrable
+namespace TemperedDistribution
 
 open Asymptotics Filter
 
@@ -116,7 +97,7 @@ variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 
 /-- A locally integrable and polynomially bounded function `f` defines a tempered distribution via
 integration, namely `g ↦ ∫ (x : E), g x • f x ∂μ`. -/
-def toTemperedDistribution {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
+def ofLocallyIntegrable {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
     (hf' : f =O[Filter.cocompact E] (‖·‖ ^ k)) : 𝓢'(E, F) :=
   toPointwiseConvergenceCLM _ _ _ _ <|
     SchwartzMap.mkCLMtoNormedSpace (fun g ↦ ∫ x, g x • f x ∂μ) ?_ ?_ ?_
@@ -191,11 +172,30 @@ where finally
       _ = _ := by simp [k₁, k₂]
 
 @[simp]
-theorem toTemperedDistribution_apply {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
+theorem ofLocallyIntegrable_apply {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
     (hf' : f =O[Filter.cocompact E] (‖·‖ ^ k)) (g : 𝓢(E, ℂ)) :
-    toTemperedDistribution hf hf' g = ∫ x, g x • f x ∂μ := rfl
+    ofLocallyIntegrable hf hf' g = ∫ x, g x • f x ∂μ := rfl
 
-end MeasureTheory.LocallyIntegrable
+end TemperedDistribution
+
+namespace Function.HasTemperateGrowth
+
+variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+  (μ : Measure E := by volume_tac) [hμ : μ.HasTemperateGrowth]
+
+set_option backward.privateInPublic true in
+/-- A function of temperate growth `f` defines a tempered distribution via integration, namely
+`g ↦ ∫ (x : E), g x • f x ∂μ`. -/
+@[deprecated TemperedDistribution.ofLocallyIntegrable +typeChanged (since := "2026-12-23")]
+def toTemperedDistribution {f : E → F} (hf : f.HasTemperateGrowth) : 𝓢'(E, F) :=
+  toPointwiseConvergenceCLM _ _ _ _ ((integralCLM ℂ μ) ∘L (bilinLeftCLM (lsmul ℂ ℂ) hf))
+
+set_option backward.privateInPublic true in
+@[deprecated TemperedDistribution.ofLocallyIntegrable_apply +typeChanged (since := "2026-12-23")]
+theorem toTemperedDistribution_apply {f : E → F} (hf : f.HasTemperateGrowth) (g : 𝓢(E, ℂ)) :
+    toTemperedDistribution μ hf g = ∫ (x : E), g x • f x ∂μ := rfl
+
+end Function.HasTemperateGrowth
 
 namespace SchwartzMap
 
