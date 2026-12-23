@@ -243,7 +243,7 @@ theorem IsTranscendenceBasis.isAlgebraic_field {F E : Type*} {x : ι → E}
   have := hx.isAlgebraic
   set S := range x
   let : Algebra (adjoin F S) (IntermediateField.adjoin F S) :=
-    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toRingHom.toAlgebra
+    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toAlgebra
   have := (faithfulSMul_iff_algebraMap_injective _ _).mpr
     (Subalgebra.inclusion_injective (IntermediateField.algebra_adjoin_le_adjoin F S))
   have : IsScalarTower (adjoin F S) (IntermediateField.adjoin F S) E :=
