@@ -5,7 +5,6 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.GroupTheory.GroupAction.Transitive
 public import Mathlib.GroupTheory.Perm.ClosureSwap
@@ -105,13 +104,15 @@ Such polynomials are called _Morse functions_ in Section 4.4 of
 theorem Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits
     (f₀ : ℤ[X]) (hif₀ : Irreducible f₀) (hmf₀ : f₀.Monic)
     (h : ∀ (F : Type) [Field F] [Finite F], (f₀.map (algebraMap ℤ F)).Splits →
-      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1) :
-    Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) ℂ) := by
+      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1)
+      (L : Type*) [Field L] [IsAlgClosed L] [CharZero L]
+      [Fact (map (algebraMap ℚ L) (map (algebraMap ℤ ℚ) f₀)).Splits] : -- remove after #47704
+    Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) L) := by
   let f : ℚ[X] := f₀.map (algebraMap ℤ ℚ)
   let K := f.SplittingField
   let R := 𝓞 K
   let G := f.Gal
-  refine ⟨Gal.galActionHom_injective f ℂ, ?_⟩
+  refine ⟨Gal.galActionHom_injective f L, ?_⟩
   have : NumberField K := {}
   have : IsGalois ℚ K := {}
   have : IsGaloisGroup G ℚ K := IsGaloisGroup.of_isGalois ℚ K
@@ -126,13 +127,13 @@ theorem Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits
   let φ : f₀.rootSet R → f.rootSet K := hφ.2.restrict
   replace hφ : Function.Bijective φ :=
     Set.BijOn.bijective ⟨hφ.2, RingOfIntegers.coe_injective.injOn, hφ.1⟩
-  let e₀ : f.rootSet K ≃ f.rootSet ℂ := Gal.rootsEquivRootsAux f ℂ
-  let e : f₀.rootSet R ≃ f.rootSet ℂ := (Equiv.ofBijective φ hφ).trans e₀
+  let e₀ : f.rootSet K ≃ f.rootSet L := Gal.rootsEquivRootsAux f L
+  let e : f₀.rootSet R ≃ f.rootSet L := (Equiv.ofBijective φ hφ).trans e₀
   have he (g : G) (x : f₀.rootSet R) : e (g • x) = g • e x :=
     congrArg (fun a ↦ e₀ (g • a)) (e₀.symm_apply_apply (φ x)).symm
   have : MulAction.IsPretransitive G (f₀.rootSet R) :=
     (MulAction.isPretransitive_congr (f := ⟨e, he⟩) Function.surjective_id e.bijective).mpr
-      (Gal.galAction_isPretransitive f ℂ hif)
+      (Gal.galAction_isPretransitive f L hif)
   suffices Function.Surjective (MulAction.toPermHom G (f₀.rootSet R)) by
     intro φ
     obtain ⟨g, hg⟩ := this (e.permCongr.symm φ)
