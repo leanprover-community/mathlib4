@@ -15,7 +15,7 @@ on:
         type: string
         required: true
       backfill_to:
-        description: 'Full SHA of the last commit to include. Leave blank for a single commit.'
+        description: 'Full SHA of the last commit on the same toolchain. Leave blank for a single commit.'
         type: string
         required: false
 
@@ -40,8 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      head: ${{ steps.range.outputs.head }}
-      from: ${{ steps.range.outputs.from }}
+      tools_ref: ${{ steps.range.outputs.tools_ref }}
+      seeds: ${{ steps.range.outputs.seeds }}
       commits: ${{ steps.range.outputs.commits }}
       revisions: ${{ steps.range.outputs.revisions }}
     steps:
@@ -91,6 +91,10 @@ jobs:
             local sha
             git rev-list --first-parent "$@" > candidates.txt || exit 1
             while read -r sha; do
+              # A manual range can use just one seed at a toolchain boundary.
+              if [[ -n "$REQUESTED_FROM" ]] && ! git diff --quiet "$REQUESTED_FROM" "$sha" -- lean-toolchain; then
+                break
+              fi
               if cached "$sha"; then echo "$sha"; return; fi
             done < candidates.txt
           }
@@ -104,12 +108,17 @@ jobs:
             grep -Fxq "$REQUESTED_FROM" master-commits.txt
             grep -Fxq "$last" master-commits.txt
             git merge-base --is-ancestor "$REQUESTED_FROM" "$last"
-            # Git excludes the base, so use the parent of the first requested commit.
+            # The first requested commit can itself be the toolchain bump.
+            change="$(git rev-list --first-parent -1 "$REQUESTED_FROM..$last" -- lean-toolchain)"
+            if [[ -n "$change" ]]; then
+              echo "::error::Split the range at toolchain change $change and run each side separately."
+              exit 1
+            fi
             base="$REQUESTED_FROM^"
             from="$(first_cached --max-count=1000 "$base")"
             head="$(first_cached --reverse "$last^..HEAD")"
-            if [[ -z "$from" || -z "$head" ]]; then
-              echo '::error::Could not find cached endpoints for the requested range.'
+            if [[ -z "$from" && -z "$head" ]]; then
+              echo "::error::No cached endpoint uses the requested toolchain."
               exit 1
             fi
           else
@@ -129,27 +138,29 @@ jobs:
               exit 0
             fi
             base="$from"
+            [[ "$base" != "$(git rev-parse "$last")" ]] || exit 0
+            change="$(git rev-list --first-parent -1 "$from..$head" -- lean-toolchain)"
+            if [[ -n "$change" ]]; then
+              echo "::warning::Toolchain change $change. Backfill each side manually."
+              exit 0
+            fi
           fi
           git rev-list --first-parent --reverse "$base..$last" > commits.txt
-          [[ -s commits.txt ]] || exit 0
-          # Both downloads use the cache binary built at the newer endpoint.
-          change="$(git rev-list --first-parent -1 "$from..$head" -- lean-toolchain)"
-          if [[ -n "$change" ]]; then
-            echo "::warning::Skipping backfill across toolchain change $change."
-            exit 0
-          fi
           commits=()
           while read -r sha; do
             # The automatic search already checked each intermediate commit.
             if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && cached "$sha"; then continue; fi
             commits+=("$sha")
           done < commits.txt
-          echo "Backfill with cache seeds $from and $head: ${commits[*]}"
-          revisions="$(revision_root "$head")"
+          # Use the newest compatible seed for the cache tool and upload paths.
+          read -ra seeds <<< "$from $head"
+          tools_ref="${seeds[-1]}"
+          echo "Backfill with cache seeds ${seeds[*]}: ${commits[*]}"
+          revisions="$(revision_root "$tools_ref")"
           {
             echo "revisions=$revisions"
-            echo "head=$head"
-            echo "from=$from"
+            echo "tools_ref=$tools_ref"
+            echo "seeds=${seeds[*]}"
             echo "commits=${commits[*]}"
           } >> "$GITHUB_OUTPUT"
 
@@ -169,6 +180,11 @@ jobs:
       LAKE_NO_CACHE: true
       LAKE_ARTIFACT_CACHE: true
     steps:
+      # Reserve the last hour of the six-hour job for staging and upload.
+      - name: Set the build deadline
+        shell: bash
+        run: echo "BUILD_DEADLINE=$((EPOCHSECONDS + 5 * 60 * 60))" >> "$GITHUB_ENV"
+
       - name: Check out local actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -181,15 +197,14 @@ jobs:
       - name: Set up build environment
         uses: ./workflow-actions/.github/actions/setup-build-env
         with:
-          pr_branch_ref: ${{ needs.select_range.outputs.head }}
+          pr_branch_ref: ${{ needs.select_range.outputs.tools_ref }}
           fetch_depth: ${{ env.HISTORY_DEPTH }}
 
-      - name: Fetch both caches, then build and stage each commit in order
+      - name: Fetch cached outputs, then build and stage each commit in order
         id: build
         shell: bash
         env:
-          BUILT_SHA: ${{ needs.select_range.outputs.head }}
-          BACKFILL_FROM: ${{ needs.select_range.outputs.from }}
+          SEEDS: ${{ needs.select_range.outputs.seeds }}
           BACKFILL_COMMITS: ${{ needs.select_range.outputs.commits }}
         run: |
           set -euo pipefail
@@ -208,24 +223,32 @@ jobs:
               --env PATH --env HOME --env CI --env LEAN_SRC_PATH --env TMPDIR \
               --env LAKE_CACHE_DIR --env LAKE_NO_CACHE --env LAKE_ARTIFACT_CACHE -- "$@"
           }
-          for sha in "$BACKFILL_FROM" "$BUILT_SHA"; do
+          read -ra seeds <<< "$SEEDS"
+          for sha in "${seeds[@]}"; do
             git checkout --detach "$sha"
             # Omit the module argument for bulk downloads. Lake combines mappings
             # by input hash and skips artifacts it already has.
             sandbox lake env ../tools-branch/.lake/build/bin/cache get --lake-cache
           done
+          # A single build can outlast the budget. Finish staging only complete builds.
+          timed_lake() {
+            local remaining=$((BUILD_DEADLINE - EPOCHSECONDS))
+            (( remaining > 0 )) || return 124
+            sandbox timeout --kill-after=1m "${remaining}s" lake "$@"
+          }
           build_and_stage() {
             # Bash disables errexit in functions used as conditions. Check each command.
             local name mods deps mapping
+            (( EPOCHSECONDS < BUILD_DEADLINE )) || return 124
             git checkout --detach "$sha" || return
             mkdir -p "$outputs" || return
-            sandbox lake build Mathlib -o "$outputs/mathlib.jsonl" || return
+            timed_lake build Mathlib -o "$outputs/mathlib.jsonl" || return
             deps="$(jq -r '.packages[] | select(.type == "git") | .name' lake-manifest.json)" || return
             while read -r name; do
               [[ -n "$name" ]] || continue
-              mods="$(sandbox lake query "@$name:defaultModules" | sed 's/^/+/')" || return
+              mods="$(timed_lake query "@$name:defaultModules" | sed 's/^/+/')" || return
               mapfile -t modules <<< "$mods" || return
-              sandbox lake build "${modules[@]}" --package="$name" -o "$outputs/$name.jsonl" || return
+              timed_lake build "${modules[@]}" --package="$name" -o "$outputs/$name.jsonl" || return
             done <<< "$deps"
             cp lean-toolchain lake-manifest.json "$outputs/" || return
             # CacheM uses Mathlib.lean to locate this revision's manifest.
@@ -238,21 +261,19 @@ jobs:
           }
           read -ra commits <<< "$BACKFILL_COMMITS"
           built=()
-          # The job timeout discards every staged commit. Stop one hour before it,
-          # which leaves time for the build in progress and the artifact upload.
-          budget=$((300 * 60))
           for sha in "${commits[@]}"; do
-            if (( SECONDS > budget )); then
-              echo "::warning::Time budget reached before $sha. Use manual backfill for the remaining commits."
-              break
-            fi
             outputs="$staging/revisions/$sha"
             echo "::group::Backfill $sha"
             if build_and_stage; then
               built+=("$sha")
             else
-              echo "::warning::Build or staging failed for $sha. Skipping its cache publication."
               rm -rf "$outputs"
+              if (( EPOCHSECONDS >= BUILD_DEADLINE )); then
+                echo "::warning::Time budget reached at $sha. Resume manual backfill there."
+                echo '::endgroup::'
+                break
+              fi
+              echo "::warning::Build or staging failed for $sha. Skipping its cache publication."
             fi
             echo '::endgroup::'
           done
@@ -289,7 +310,6 @@ jobs:
       contents: read
       id-token: write
     env:
-      BUILT_SHA: ${{ needs.select_range.outputs.head }}
       LAKE_NO_CACHE: true
     steps:
       - name: Download the staging directory
@@ -298,10 +318,10 @@ jobs:
           name: lake-cache-backfill
           path: ${{ runner.temp }}/lake-cache-backfill
 
-      - name: Check out the later cached commit for the cache tool
+      - name: Check out the cached commit for the cache tool
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.BUILT_SHA }}
+          ref: ${{ needs.select_range.outputs.tools_ref }}
           persist-credentials: false
 
       - name: Configure Lean
