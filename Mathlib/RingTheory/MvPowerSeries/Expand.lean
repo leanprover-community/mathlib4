@@ -25,7 +25,7 @@ This operation is called `MvPowerSeries.expand` and it is an algebra homomorphis
 
 namespace MvPowerSeries
 
-variable {σ τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [hp : NeZero p]
+variable {σ τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [NeZero p]
 
 /--
 Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
@@ -33,7 +33,7 @@ Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ x
 See also `PowerSeries.expand`.
 -/
 noncomputable def expand : MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R :=
-  substAlgHom (HasSubst.X_pow hp.out)
+  substAlgHom (HasSubst.X_pow (NeZero.ne p))
 
 theorem expand_C (r : R) : expand p (C r : MvPowerSeries σ R) = C r := by
   conv_lhs => rw [← mul_one (C r), ← smul_eq_C_mul, expand, AlgHom.map_smul_of_tower,
@@ -41,12 +41,12 @@ theorem expand_C (r : R) : expand p (C r : MvPowerSeries σ R) = C r := by
 
 @[simp]
 theorem expand_X (i : σ) : expand p (X i : MvPowerSeries σ R) = X i ^ p :=
-  substAlgHom_X (HasSubst.X_pow hp.out) i
+  substAlgHom_X (HasSubst.X_pow (NeZero.ne p)) i
 
 @[simp]
 theorem expand_monomial (d : σ →₀ ℕ) (r : R) :
     expand p (monomial d r) = monomial (p • d) r := by
-  rw [expand, substAlgHom_monomial (HasSubst.X_pow hp.out), monomial_eq', Finsupp.prod,
+  rw [expand, substAlgHom_monomial (HasSubst.X_pow (NeZero.ne p)), monomial_eq', Finsupp.prod,
     Finsupp.prod_of_support_subset _ Finsupp.support_smul]
   · simp [pow_mul, algebraMap_apply, Algebra.algebraMap_self]
   · simp
@@ -61,17 +61,17 @@ theorem expand_one_apply (f : MvPowerSeries σ R) : expand 1 f = f := by simp
 @[simp]
 theorem map_expand (f : R →+* S) (φ : MvPowerSeries σ R) :
     map f (expand p φ) = expand p (map f φ) := by
-  simp [expand, map_subst (HasSubst.X_pow hp.out)]
+  simp [expand, map_subst (HasSubst.X_pow (NeZero.ne p))]
 
 section
 
 theorem HasSubst.expand {f : σ → MvPowerSeries τ S} (hf : HasSubst f) :
-    HasSubst fun i ↦ expand p (f i) := comp hf (HasSubst.X_pow hp.out)
+    HasSubst fun i ↦ expand p (f i) := comp hf (HasSubst.X_pow (NeZero.ne p))
 
 theorem expand_comp_substAlgHom {f : σ → MvPowerSeries τ S} (hf : HasSubst f) :
     (expand p).comp (substAlgHom hf) = substAlgHom (HasSubst.expand p hf) := by
   ext1 i
-  simp [expand, subst_comp_subst_apply hf (HasSubst.X_pow hp.out)]
+  simp [expand, subst_comp_subst_apply hf (HasSubst.X_pow (NeZero.ne p))]
 
 theorem expand_substAlgHom {f : σ → MvPowerSeries τ S} (hf : HasSubst f) {φ : MvPowerSeries σ S} :
     expand p (substAlgHom hf φ) = substAlgHom (HasSubst.expand p hf) φ := by
@@ -87,13 +87,14 @@ end
 here, but we don't have `rename` for `MvPowerSeries`. And for `eval₂Hom`, `eval₂`
 and `aeval`, the expression doesn't look good. -/
 
-variable (q : ℕ) [hq : NeZero q]
+variable (q : ℕ) [NeZero q]
 
 theorem expand_mul_eq_comp :
     expand (σ := σ) (R := R) (p * q) = (expand p).comp (expand q) := by
   ext1 i
-  simp [expand, pow_mul, subst_comp_subst_apply (HasSubst.X_pow hq.out) (HasSubst.X_pow hp.out),
-    subst_pow (HasSubst.X_pow hp.out), subst_X (HasSubst.X_pow hp.out)]
+  simp [expand, pow_mul,
+    subst_comp_subst_apply (HasSubst.X_pow (NeZero.ne q)) (HasSubst.X_pow (NeZero.ne p)),
+    subst_pow (HasSubst.X_pow (NeZero.ne p)), subst_X (HasSubst.X_pow (NeZero.ne p))]
 
 theorem expand_mul (φ : MvPowerSeries σ R) : φ.expand (p * q) = (φ.expand q).expand p :=
   congr($(expand_mul_eq_comp p q) φ)
@@ -102,14 +103,14 @@ theorem expand_mul (φ : MvPowerSeries σ R) : φ.expand (p * q) = (φ.expand q)
 theorem coeff_expand_smul (φ : MvPowerSeries σ R) (m : σ →₀ ℕ) :
     (expand p φ).coeff (p • m) = φ.coeff m := by
   classical
-  simp only [expand, substAlgHom_apply, coeff_subst (HasSubst.X_pow hp.out), smul_eq_mul]
+  simp only [expand, substAlgHom_apply, coeff_subst (HasSubst.X_pow (NeZero.ne p)), smul_eq_mul]
   have {d : σ →₀ ℕ} : (d.prod fun s e ↦ (X s (R := R) ^ p) ^ e) = monomial (p • d) 1 := by
     simp [monomial_smul_eq]
   rw [finsum_eq_single _ m]
   · rw [this, coeff_monomial, ite_eq_left rfl, mul_one]
   · intro d hd
     rw [this, coeff_monomial, ite_eq_right _, mul_zero]
-    simp [nsmul_right_inj hp.out, hd.symm]
+    simp [nsmul_right_inj (NeZero.ne p), hd.symm]
 
 @[simp]
 theorem constantCoeff_expand (φ : MvPowerSeries σ R) :
@@ -121,7 +122,7 @@ theorem coeff_expand_of_not_dvd (φ : MvPowerSeries σ R) {m : σ →₀ ℕ} {i
     (expand p φ).coeff m = 0 := by
   classical
   contrapose! h
-  simp only [expand, substAlgHom_apply, coeff_subst (HasSubst.X_pow hp.out)] at h
+  simp only [expand, substAlgHom_apply, coeff_subst (HasSubst.X_pow (NeZero.ne p))] at h
   obtain ⟨d, hd⟩ : ∃ (d : σ →₀ ℕ), (coeff m) (d.prod fun s e ↦ ((X s (R := R)) ^ p) ^ e) ≠ 0 := by
     by_contra! hc
     rw [finsum_eq_zero_of_forall_eq_zero fun d => by simp [hc d]] at h
@@ -161,7 +162,7 @@ theorem support_expand (φ : MvPowerSeries σ R) :
 theorem order_expand (φ : MvPowerSeries σ R) :
     (φ.expand p).order = p • φ.order := by
   by_cases! hφ : φ = 0
-  · simpa [hφ] using (ENat.mul_top (mod_cast hp.out)).symm
+  · simpa [hφ] using (ENat.mul_top (mod_cast NeZero.ne p)).symm
   · apply eq_of_le_of_ge
     · obtain ⟨d, hd₁, hd₂⟩ := exists_coeff_ne_zero_and_order (ne_zero_iff_order_finite.mp hφ)
       have : p • φ.order = (p • d).degree := by simp [← hd₂]
@@ -189,7 +190,7 @@ theorem expand_eq_expand {φ : MvPolynomial σ R} :
   by_cases! h : ∀ i, p ∣ n i
   · obtain ⟨m, hm⟩ : ∃ m, p • m = n := ⟨n.mapRange (fun a ↦ a / p) (by simp),
       by ext i; simp [(Nat.mul_div_cancel' (h i))]⟩
-    rw [← hm, coeff_expand_smul p _ _, φ.coeff_expand_smul _ hp.out, φ.coeff_coe]
+    rw [← hm, coeff_expand_smul p _ _, φ.coeff_expand_smul _ (NeZero.ne p), φ.coeff_coe]
   · obtain ⟨i, hi⟩ := h
     rw [coeff_expand_of_not_dvd p _ hi, MvPolynomial.coeff_expand_of_not_dvd _ hi]
 
@@ -201,15 +202,15 @@ theorem trunc'_expand [DecidableEq σ] {n : σ →₀ ℕ} (φ : MvPowerSeries �
       by ext i; simp [(Nat.mul_div_cancel' (h i))]⟩
     by_cases h_le : m ≤ n
     · rw [← hm, coeff_trunc', ite_eq_left (nsmul_le_nsmul_right h_le p), coeff_expand_smul,
-        MvPolynomial.coeff_expand_smul _ hp.out, coeff_trunc', ite_eq_left h_le]
+        MvPolynomial.coeff_expand_smul _ (NeZero.ne p), coeff_trunc', ite_eq_left h_le]
     · have not_le : ¬ p • m ≤ p • n := by
         obtain ⟨i, hi⟩ : ∃ i, m i > n i := by
           by_contra! hc
           exact h_le (Finsupp.coe_le_coe.mp hc)
         have : ¬ p • m i ≤ p • n i := by
-          simp [Nat.mul_lt_mul_of_pos_left hi (p.ne_zero_iff_zero_lt.mp hp.out)]
+          simp [Nat.mul_lt_mul_of_pos_left hi (NeZero.pos p)]
         exact Not.intro fun a ↦ this (a i)
-      rw [coeff_trunc', ← hm, ite_eq_right not_le, MvPolynomial.coeff_expand_smul _ hp.out,
+      rw [coeff_trunc', ← hm, ite_eq_right not_le, MvPolynomial.coeff_expand_smul _ (NeZero.ne p),
         coeff_trunc', ite_eq_right h_le]
   · obtain ⟨i, hi⟩ := h
     rw [MvPolynomial.coeff_expand_of_not_dvd _ hi]
@@ -228,22 +229,27 @@ section ExpChar
 
 variable [ExpChar R p]
 
+omit [NeZero p]
+
 theorem map_frobenius_expand {f : MvPowerSeries σ R} :
+    haveI : NeZero p := ⟨expChar_ne_zero R p⟩
     (f.expand p).map (frobenius R p) = f ^ p := by
   classical
+  have : NeZero p := ⟨expChar_ne_zero R p⟩
   rw [eq_iff_frequently_trunc'_eq, Filter.frequently_atTop]
   intro n
   use (p • n)
-  refine ⟨le_self_nsmul zero_le hp.out, ?_⟩
+  refine ⟨le_self_nsmul zero_le (NeZero.ne p), ?_⟩
   have : (((trunc' R (p • n) f).expand p).map (frobenius R p)).toMvPowerSeries =
     MvPowerSeries.map (frobenius R p) ((trunc' R (p • n) f).expand p) := by
     simp only [MvPolynomial.map_expand, ← expand_eq_expand p, map_expand]
     congr
   rw [trunc'_map, trunc'_expand, ← trunc'_trunc'_pow, ← MvPolynomial.coe_pow p,
     ← MvPolynomial.map_frobenius_expand, this, trunc'_map,
-    trunc'_expand_trunc' p (le_self_nsmul zero_le hp.out)]
+    trunc'_expand_trunc' p (le_self_nsmul zero_le (NeZero.ne p))]
 
 theorem map_iterateFrobenius_expand (f : MvPowerSeries σ R) (n : ℕ) :
+    haveI : NeZero p := ⟨expChar_ne_zero R p⟩
     map (iterateFrobenius R p n) (expand (p ^ n) f) = f ^ p ^ n := by
   induction n with
   | zero => simp [map_id]

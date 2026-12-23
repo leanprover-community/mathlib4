@@ -25,7 +25,7 @@ This operation is called `PowerSeries.expand` and it is an algebra homomorphism.
 
 namespace PowerSeries
 
-variable {τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [hp : NeZero p]
+variable {τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [NeZero p]
 
 /--
 Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
@@ -56,7 +56,7 @@ theorem expand_smul (a : R) (φ : PowerSeries R) :
 
 @[simp]
 theorem expand_X : expand p (X (R := R)) = X ^ p :=
-  substAlgHom_X (HasSubst.X_pow hp.out)
+  substAlgHom_X (HasSubst.X_pow (NeZero.ne p))
 
 @[simp]
 theorem expand_monomial (d : ℕ) (r : R) :
@@ -113,7 +113,7 @@ theorem coeff_expand {n : ℕ} :
     (φ.expand p).coeff n = if p ∣ n then φ.coeff (n / p) else 0 := by
   split_ifs with h
   · obtain ⟨q, hq⟩ := h
-    rw [hq, coeff_expand_mul, Nat.mul_div_cancel_left _ (p.pos_of_ne_zero hp.out)]
+    rw [hq, coeff_expand_mul, Nat.mul_div_cancel_left _ (NeZero.pos p)]
   exact coeff_expand_of_not_dvd p _ h
 
 @[simp]
@@ -124,11 +124,15 @@ section ExpChar
 
 variable [ExpChar R p]
 
+omit [NeZero p]
+
 theorem map_frobenius_expand {f : R⟦X⟧} :
+    haveI : NeZero p := ⟨expChar_ne_zero R p⟩
     (f.expand p).map (frobenius R p) = f ^ p := by
   rw [expand, map, MvPowerSeries.map_frobenius_expand p]
 
 theorem map_iterateFrobenius_expand (f : R⟦X⟧) (n : ℕ) :
+    haveI : NeZero p := ⟨expChar_ne_zero R p⟩
     map (iterateFrobenius R p n) (expand (p ^ n) f) = f ^ p ^ n := by
   rw [expand, map, MvPowerSeries.map_iterateFrobenius_expand p]
 
