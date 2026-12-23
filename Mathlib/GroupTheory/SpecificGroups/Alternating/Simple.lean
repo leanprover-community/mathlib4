@@ -137,7 +137,7 @@ theorem normal_subgroup_eq_bot_or_eq_top_of_card_ne_six
 theorem mem_map_kleinFour_ofSubtype {s : Finset α} (hs : s.card = 4) (k : alternatingGroup α) :
     k ∈ (kleinFour s).map (ofSubtype s) ↔
       (k : Perm α).supportFinset ⊆ s ∧ ((k : Perm α) = 1 ∨ (k : Perm α).cycleType = {2, 2}) := by
-  have hs : Nat.card s = 4 := by simpa
+  have hs : Nat.card s = 4 := by simpa [Nat.card_eq_finsetCard]
   by_cases hk : (k : Perm α).supportFinset ⊆ s
   · obtain ⟨σ, rfl⟩ := (mem_range_ofSubtype_iff s k).mpr hk
     simp_rw [and_iff_right hk, Subgroup.mem_map, ofSubtype_inj, existsAndEq, and_true,
