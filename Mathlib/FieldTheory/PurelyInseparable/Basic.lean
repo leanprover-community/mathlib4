@@ -540,7 +540,8 @@ theorem IsPurelyInseparable.of_injective_comp_algebraMap (L : Type w) [Field L] 
   let := (Classical.arbitrary (E →+* L)).toAlgebra
   let j : AlgebraicClosure E →ₐ[E] L := IsAlgClosed.lift
   exact ⟨⟨fun f g ↦ DFunLike.ext' <| j.injective.comp_left (congr_arg (⇑) <|
-    @h (j.toRingHom.comp f) (j.toRingHom.comp g) (by ext; simp))⟩, inferInstance⟩
+    @h (j.toRingHom.comp f.toRingHom) (j.toRingHom.comp g.toRingHom) (by ext; simp))⟩,
+    inferInstance⟩
 
 end Field
 
