@@ -32,13 +32,13 @@ theorem of_pi [FormallySmooth R (Π i, A i)] (i) :
     · change Ideal.Quotient.mk _ (Pi.single i 1) = 1
       rw [← (Ideal.Quotient.mk _).map_one, ← sub_eq_zero, ← map_sub,
         Ideal.Quotient.eq_zero_iff_mem]
-      have : Pi.single i 1 - 1 ∈ RingHom.ker (Pi.evalAlgHom R A i).toRingHom := by
+      have : Pi.single i 1 - 1 ∈ (Pi.evalAlgHom R A i).ker := by
         simp [RingHom.mem_ker]
       convert neg_mem (Ideal.pow_mem_pow this 2) using 1
       simp [pow_two, sub_mul, mul_sub, ← Pi.single_mul]
     · intro x y
       change Ideal.Quotient.mk _ _ = Ideal.Quotient.mk _ _ * Ideal.Quotient.mk _ _
-      simp +instances only [AlgHom.toRingHom_eq_coe, LinearMap.coe_single, Pi.single_mul, map_mul]
+      simp +instances only [LinearMap.coe_single, Pi.single_mul, map_mul]
   · ext x
     change (Pi.single i x) i = x
     simp
@@ -56,7 +56,7 @@ theorem pi_iff [Finite I] :
       rw [← hJ]
       exact Ideal.pow_mem_pow (by simpa using! hx) 2
     obtain ⟨e, he, he'⟩ := ((CompleteOrthogonalIdempotents.single A).map
-      g.toRingHom).lift_of_isNilpotent_ker (Ideal.Quotient.mk J) hJ'
+      g).lift_of_isNilpotent_ker (Ideal.Quotient.mk J) hJ'
         fun _ ↦ Ideal.Quotient.mk_surjective _
     replace he' : ∀ i, Ideal.Quotient.mk J (e i) = g (Pi.single i 1) := congr_fun he'
     let iso : B ≃ₐ[R] ∀ i, B ⧸ Ideal.span {1 - e i} :=

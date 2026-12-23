@@ -300,7 +300,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing A] [EquivLike E A B] [RingEquivClass E A B]
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
-    .of_surjective (e : A →+* B) (EquivLike.surjective e)
+    .of_surjective (RingHom.ofClass e) (EquivLike.surjective e)
   __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr
@@ -656,10 +656,10 @@ instance (priority := 100) of_isDiscreteValuationRing : ValuationRing A := infer
 
 end
 
-namespace Valuation.Integers
+namespace Valuation.IsIntegers
 
 variable {K Γ₀ O : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [CommRing O]
-    [Algebra O K] {v : Valuation K Γ₀} (hv : v.Integers O)
+    [Algebra O K] {v : Valuation K Γ₀} (hv : v.IsIntegers O)
 include hv
 
 lemma maximalIdeal_eq_setOfPred_le_v_algebraMap :
@@ -671,8 +671,20 @@ lemma maximalIdeal_eq_setOfPred_le_v_algebraMap :
   intro _ _ h
   rw [← hv.coe_span_singleton_eq_setOfPred_le_v_algebraMap, ← h.maximalIdeal_eq]
 
-@[deprecated (since := "2026-07-09")]
-alias maximalIdeal_eq_setOf_le_v_algebraMap := maximalIdeal_eq_setOfPred_le_v_algebraMap
+omit hv in
+@[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap (hv : v.Integers O) :
+    letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ),
+    (IsLocalRing.maximalIdeal O : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ)} :=
+  IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap hv
+
+@[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_eq_setOf_le_v_algebraMap :=
+  Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap
 
 lemma maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :
     letI : IsDomain O := hv.hom_inj.isDomain
@@ -685,11 +697,23 @@ lemma maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :
   rw [this, ← hv.coe_span_singleton_eq_setOfPred_le_v_algebraMap,
       ← Ideal.span_singleton_pow, ← h.maximalIdeal_eq]
 
-@[deprecated (since := "2026-07-09")]
-alias maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :=
-  maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+omit hv in
+@[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+    (hv : v.Integers O) :
+    letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ) (n : ℕ),
+    ((IsLocalRing.maximalIdeal O ^ n : Ideal O) : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ) ^ n} :=
+  IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hv
 
-end Valuation.Integers
+@[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-07-09")]
+alias _root_.Valuation.Integers.maximalIdeal_pow_eq_setOf_le_v_algebraMap_pow :=
+  Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+
+end Valuation.IsIntegers
 
 section Valuation.integer
 
@@ -698,7 +722,7 @@ variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] (v :
 lemma _root_.Irreducible.maximalIdeal_eq_setOfPred_le_v_coe
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) :
     (IsLocalRing.maximalIdeal v.integer : Set v.integer) = {y : v.integer | v y ≤ v ϖ} :=
-  (Valuation.integer.integers v).maximalIdeal_eq_setOfPred_le_v_algebraMap h
+  (Valuation.integer.isIntegers v).maximalIdeal_eq_setOfPred_le_v_algebraMap h
 
 @[deprecated (since := "2026-07-09")]
 alias _root_.Irreducible.maximalIdeal_eq_setOf_le_v_coe :=
@@ -708,7 +732,7 @@ lemma _root_.Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) (n : ℕ) :
     ((IsLocalRing.maximalIdeal v.integer ^ n : Ideal v.integer) : Set v.integer) =
       {y : v.integer | v y ≤ v (ϖ : K) ^ n} :=
-  (Valuation.integer.integers v).maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow h _
+  (Valuation.integer.isIntegers v).maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow h _
 
 @[deprecated (since := "2026-07-09")]
 alias _root_.Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow :=

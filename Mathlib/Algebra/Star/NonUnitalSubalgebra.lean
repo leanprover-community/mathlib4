@@ -870,8 +870,11 @@ theorem eq_top_iff {S : NonUnitalStarSubalgebra R A} : S = ⊤ ↔ ∀ x : A, x 
     fun h => by ext x; exact ⟨fun _ => mem_top, fun _ => h x⟩⟩
 
 @[simp]
-theorem range_id : NonUnitalStarAlgHom.range (NonUnitalStarAlgHom.id R A) = ⊤ :=
+theorem _root_.NonUnitalStarAlgHom.range_id : (NonUnitalStarAlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.NonUnitalStarAlgHom.range_id
 
 @[simp]
 theorem map_bot [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B] (f : A →⋆ₙₐ[R] B) :
@@ -889,10 +892,12 @@ def toTop : A →⋆ₙₐ[R] (⊤ : NonUnitalStarSubalgebra R A) :=
 
 end StarSubAlgebraA
 
-theorem range_eq_top [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
-    (f : A →⋆ₙₐ[R] B) : NonUnitalStarAlgHom.range f = (⊤ : NonUnitalStarSubalgebra R B) ↔
-      Function.Surjective f :=
+theorem _root_.NonUnitalStarAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
+    [StarModule R B] (f : A →⋆ₙₐ[R] B) : f.range = ⊤ ↔ Function.Surjective f :=
   NonUnitalStarAlgebra.eq_top_iff
+
+@[deprecated (since := "2026-12-18")]
+alias range_eq_top := _root_.NonUnitalStarAlgHom.range_eq_top
 
 @[simp]
 theorem map_top [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] (f : A →⋆ₙₐ[R] B) :

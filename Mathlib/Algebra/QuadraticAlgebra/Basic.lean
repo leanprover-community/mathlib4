@@ -5,7 +5,6 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
@@ -580,8 +579,12 @@ def baseChange :
     commutes' _ := by ext <;> simp [Algebra.algebraMap_eq_smul_one] }
 
 @[simp]
+theorem toRingHom_baseChange :
+    (baseChange S a b).toRingHom = mapRingHom (algebraMap R S) a b := rfl
+
+@[deprecated toRingHom_baseChange +typeChanged (since := "2026-12-09")]
 theorem coe_baseChange :
-    baseChange S a b = mapRingHom (algebraMap R S) a b := rfl
+    RingHom.ofClass (baseChange S a b) = mapRingHom (algebraMap R S) a b := rfl
 
 /-- The `QuadraticAlgebra R a b`-algebra structure on the base change of `QuadraticAlgebra R a b`
 along `R → S`. This is not an instance, since for `R = S` it clashes with `Algebra.id`. -/

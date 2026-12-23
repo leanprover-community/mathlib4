@@ -5,7 +5,7 @@ Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.WithTop
+public import Mathlib.Algebra.Order.AddGroupWithTop
 public import Mathlib.Algebra.Order.Ring.Canonical
 
 /-! # Structures involving `*` and `0` on `WithTop` and `WithBot`
@@ -214,6 +214,23 @@ lemma pow_lt_top [Preorder α] (hx : x < ⊤) : x ^ n < ⊤ := pow_lt_top_iff.2 
 
 end MonoidWithZero
 
+section nsmul
+variable [NonAssocSemiring α] [CharZero α]
+
+/-- `n • a = n * a` in `WithTop α`, without requiring `WithTop α` to be a `NonAssocSemiring`.
+
+This version works, e.g., for `α = ℤ`. -/
+@[simp]
+lemma nsmul_eq_natCast_mul (n : ℕ) (a : WithTop α) : n • a = (n : WithTop α) * a := by
+  induction a with
+  | top =>
+    by_cases! hn : n = 0
+    · simp [hn]
+    · rw [mul_top (mod_cast hn), nsmul_top hn]
+  | coe a => rw [← coe_nsmul, ← coe_natCast, ← coe_mul, nsmul_eq_mul]
+
+end nsmul
+
 @[to_dual]
 instance instCommMonoidWithZero [CommMonoidWithZero α] [NoZeroDivisors α] [Nontrivial α] :
     CommMonoidWithZero (WithTop α) where
@@ -268,6 +285,16 @@ instance instCommSemiring [CommSemiring α] [Subsingleton (AddUnits α)]
 instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α]
     [NoZeroDivisors α] [Nontrivial α] : IsOrderedRing (WithTop α) :=
   CanonicallyOrderedAdd.toIsOrderedRing
+
+instance [NonUnitalNonAssocRing α] : HasDistribNeg (WithTop α) where
+  neg_mul
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast neg_mul x y
+  mul_neg
+    | ⊤, y => by by_cases hy : y = 0 <;> simp [hy]
+    | (x : α), ⊤ => by by_cases hx : x = 0 <;> simp [hx]
+    | (x : α), (y : α) => mod_cast mul_neg x y
 
 /-- A version of `WithTop.map` for `RingHom`s. -/
 @[to_dual (attr := simps -fullyApplied)

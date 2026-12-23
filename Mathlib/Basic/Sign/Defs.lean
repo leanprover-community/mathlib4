@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Multiset.Defs
-
 /-!
 # Sign type
 
@@ -138,6 +135,9 @@ instance : BoundedOrder SignType where
     #adaptation_note /-- https://github.com/leanprover/lean4/pull/6053
     Added `by exact`, but don't understand why it was needed. -/
     by exact LE.of_neg
+
+@[simp] theorem bot_eq_neg_one : (⊥ : SignType) = -1 := rfl
+@[simp] theorem top_eq_one : (⊤ : SignType) = 1 := rfl
 
 instance : HasDistribNeg SignType where
   neg_neg := by rintro ⟨_⟩ <;> rfl

@@ -1,11 +1,10 @@
 module
 
 public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+public import Mathlib.Tactic.Linter.Style
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
-
-set_option trustEvalAsAxioms true
 
 set_option linter.style.admit true
 /--
@@ -53,71 +52,6 @@ warning: declaration uses `sorry`
 #guard_msgs in
 example : False := by admit
 
-set_option linter.style.native true
-
-/--
-warning: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by native_decide
-
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by decide +native
-#guard_msgs in
-example : 1 + 1 = 2 := by decide -native
-
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-theorem foo : 1 + 1 = 2 := by decide -native +native
--- We warn on `+native -native` even though this ends up using `-native`.
--- This is an implementation convenience.
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by decide +native -native
-
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by decide (native := true)
-#guard_msgs in
-example : 1 + 1 = 2 := by decide (native := false)
-
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by decide (config := { native := true })
-example : 1 + 1 = 2 := by decide (config := { native := false })
-/--
-warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
-
-Note: This linter can be disabled with `set_option linter.style.native false`
--/
-#guard_msgs in
-example : 1 + 1 = 2 := by decide (config := { native := true, kernel := false })
-
-set_option linter.style.native false
-
 set_option linter.style.includeStr true
 /--
 warning: Using `include_str` is not allowed in mathlib.
@@ -136,6 +70,8 @@ set_option linter.style.includeStr false in
 example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
+-- The following tests intentionally exercise `set_option ... in section`.
+set_option linter.style.inSection false
 /--
 warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
 set_option maxHeartbeats 10 in
