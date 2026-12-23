@@ -12,6 +12,7 @@ public import Mathlib.Tactic.ENatToNat
 
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 
 /-!
 # The Definition of Depth
@@ -527,10 +528,6 @@ lemma IsLocalRing.depth_quotient_isRegular_add_length_eq_depth [IsLocalRing R]
   simp [eq_top_of_isUnit_mem (ofList rs) (Ideal.subset_span hr) isu]
 
 section ring
-
-private instance (R : Type*) [CommRing R] (I : Ideal R) [IsNoetherianRing R] :
-    IsNoetherianRing (R ⧸ I) :=
-  isNoetherianRing_of_surjective R _ (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
 lemma IsLocalRing.depth_eq_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R']
