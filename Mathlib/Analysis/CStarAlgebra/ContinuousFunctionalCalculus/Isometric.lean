@@ -481,6 +481,10 @@ When `A` has a non-unital continuous functional calculus, the `Unitization 𝕜 
 `𝕜 := ℝ` or `𝕜 := ℂ`) has an isometric continuous functional calculus. This is useful for arguments
 involving the continuous functional calculus where we need to pass to the unitization, but we wish
 to remain agnostic about real or complex C⋆-algebras.
+
+In fact, whenever a complete Banach ⋆-`𝕜`-algebra with the C⋆-property has a continuous functional
+calculus it is automatically isometric. We don't record this as an instance because it would
+create a type class loop, thereby slowing down failing searches.
 -/
 
 section Instances
