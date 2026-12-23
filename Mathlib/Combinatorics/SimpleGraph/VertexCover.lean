@@ -5,7 +5,7 @@ Authors: Vlad Tsyrklevich
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.IndepSet
 public import Mathlib.Data.ENat.Lattice
 
 import Mathlib.SetTheory.Cardinal.NatCard

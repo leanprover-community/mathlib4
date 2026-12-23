@@ -5,8 +5,8 @@ Authors: Arthur Paulino, Kyle Miller
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.IndepSet
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Order.Setoid.Partition
 
