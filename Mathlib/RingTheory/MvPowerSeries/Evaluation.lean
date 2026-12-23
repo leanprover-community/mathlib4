@@ -352,7 +352,7 @@ theorem comp_aeval (ha : HasEval a)
   apply DFunLike.ext'
   simp only [AlgHom.coe_comp, coe_aeval ha]
   rw [← AlgHom.coe_toRingHom,
-    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε.toRingHom from hε), coe_aeval]
+    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε from hε), coe_aeval]
   congr!
   simp only [AlgHom.comp_algebraMap_of_tower]
 
