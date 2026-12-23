@@ -366,7 +366,7 @@ theorem two_zsmul_oangle_QPA₂_eq_two_zsmul_oangle_BAA₂ :
   refine two_zsmul_oangle_of_parallel cfg.QP_parallel_BA ?_
   convert! AffineSubspace.Parallel.refl (k := ℝ) (P := Pt) _ using 1
   rw [cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (by simp) (by simp) cfg.A₂_ne_A,
-      cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (by simp) (by simp) cfg.A₂_ne_P]
+    cfg.collinear_PAA₁A₂.affineSpan_eq_of_ne (by simp) (by simp) cfg.A₂_ne_P]
 
 end Oriented
 
