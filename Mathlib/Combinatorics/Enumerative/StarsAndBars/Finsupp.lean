@@ -29,10 +29,10 @@ and finitely supported functions on `α` whose values sum to at most `n`. -/
 def Finsupp.optionSubtypeSumEqEquiv (α M : Type*)
     [AddCommMonoid M] [LinearOrder M] [Sub M] [OrderedSub M] [CanonicallyOrderedAdd M]
     [AddLeftReflectLE M] (m : M) :
-    {g : Option α →₀ β // g.sum (fun _ d ↦ d) = n} ≃ {f : α →₀ β // f.sum (fun _ d ↦ d) ≤ n} where
+    {g : Option α →₀ M // g.sum (fun _ d ↦ d) = m} ≃ {f : α →₀ M // f.sum (fun _ d ↦ d) ≤ m} where
   toFun g := ⟨g.val.some, by grind [Finsupp.sum_option_index, le_add_left]⟩
   invFun f :=
-    ⟨f.val.optionElim (n - f.val.sum (fun _ d ↦ d)), by
+    ⟨f.val.optionElim (m - f.val.sum (fun _ d ↦ d)), by
       grind [Finsupp.sum_option_index, Finsupp.optionElim_apply_none,Finsupp.some_optionElim,
       tsub_add_cancel_of_le f.property]⟩
   left_inv f := by
