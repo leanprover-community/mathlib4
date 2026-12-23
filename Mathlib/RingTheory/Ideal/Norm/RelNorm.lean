@@ -239,7 +239,7 @@ theorem spanNorm_spanNorm_of_bot_or_top (eq_bot_or_top : ∀ I : Ideal R, I = �
   · rw [h, spanNorm_eq_bot_iff, spanNorm_eq_bot_iff, spanNorm_eq_bot_iff.mp h]
   · exact h ▸ (eq_top_iff_one _).mpr <| le_spanNorm_spanNorm R T I <| (eq_top_iff_one _).mp h
 
-attribute [local instance] Localization.AtPrime.algebra_localization_localization
+attribute [local instance] Localization.AtPrime.algebraLocalizationLocalization
 
 theorem spanNorm_spanNorm [IsDedekindDomain R] [IsDedekindDomain T] [IsDedekindDomain S]
     (I : Ideal S) : spanNorm R (spanNorm T I) = spanNorm R I := by
@@ -311,7 +311,7 @@ variable {R}
 
 private theorem relNorm_map_algEquiv_aux {T : Type*} [CommRing T] [IsDedekindDomain T]
     [IsIntegrallyClosed T] [Algebra R T] [Module.Finite R T] [IsTorsionFree R T]
-    (σ : S ≃ₐ[R] T) (I : Ideal S) : relNorm R (I.map (σ : S →+* T)) ≤ relNorm R I :=
+    (σ : S ≃ₐ[R] T) (I : Ideal S) : relNorm R (I.map σ.toRingHom) ≤ relNorm R I :=
   span_mono fun _ ⟨x, hx₁, hx₂⟩ ↦ ⟨σ.toRingEquiv.symm x,
     by rwa [SetLike.mem_coe, Ideal.symm_apply_mem_of_equiv_iff],
     hx₂ ▸ Algebra.intNorm_map_algEquiv _ x σ.symm⟩
@@ -319,17 +319,15 @@ private theorem relNorm_map_algEquiv_aux {T : Type*} [CommRing T] [IsDedekindDom
 @[simp]
 theorem relNorm_map_algEquiv {T : Type*} [CommRing T] [IsDedekindDomain T] [IsIntegrallyClosed T]
     [Algebra R T] [Module.Finite R T] [IsTorsionFree R T] (σ : S ≃ₐ[R] T) (I : Ideal S) :
-    relNorm R (I.map (σ : S →+* T)) = relNorm R I := by
+    relNorm R (I.map σ.toRingHom) = relNorm R I := by
   refine le_antisymm (relNorm_map_algEquiv_aux σ I) ?_
-  convert relNorm_map_algEquiv_aux σ.symm (I.map σ)
-  simp [map_map]
-  norm_cast
-  simp
+  convert relNorm_map_algEquiv_aux σ.symm (I.map σ.toRingHom)
+  simp [-RingEquiv.symm_mk]
 
 @[simp]
 theorem relNorm_comap_algEquiv {T : Type*} [CommRing T] [IsDedekindDomain T] [IsIntegrallyClosed T]
     [Algebra R T] [Module.Finite R T] [IsTorsionFree R T] (σ : S ≃ₐ[R] T) (I : Ideal T) :
-    relNorm R (I.comap (σ : S →+* T)) = relNorm R I :=
+    relNorm R (I.comap σ.toRingHom) = relNorm R I :=
   map_symm σ.toRingEquiv ▸ relNorm_map_algEquiv σ.symm I
 
 variable (R)
