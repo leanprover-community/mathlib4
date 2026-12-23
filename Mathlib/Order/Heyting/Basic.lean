@@ -59,7 +59,7 @@ open Function OrderDual
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp
 
-universe u
+universe u v
 
 variable {ι α β : Type*}
 
@@ -934,6 +934,32 @@ protected abbrev biheytingAlgebra [BiheytingAlgebra β] : BiheytingAlgebra α :=
 end Equiv
 
 end lift
+
+namespace ULift
+
+instance [GeneralizedHeytingAlgebra α] : GeneralizedHeytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.generalizedHeytingAlgebra _ down_le down_lt down_sup down_inf down_top
+    down_himp
+
+@[to_dual existing]
+instance [GeneralizedCoheytingAlgebra α] : GeneralizedCoheytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.generalizedCoheytingAlgebra _ down_le down_lt down_sup down_inf down_bot
+    down_sdiff
+
+instance [HeytingAlgebra α] : HeytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.heytingAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_compl down_himp
+
+@[to_dual existing]
+instance [CoheytingAlgebra α] : CoheytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.coheytingAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_hnot down_sdiff
+
+instance [BiheytingAlgebra α] : BiheytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.biheytingAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_compl down_hnot down_himp down_sdiff
+
+end ULift
 
 namespace PUnit
 
