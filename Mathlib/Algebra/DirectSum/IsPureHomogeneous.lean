@@ -60,8 +60,7 @@ theorem Rel.IsPureHomogeneous.addConGenIsHomogeneous (hr : Rel.IsPureHomogeneous
   | symm _ ih => exact AddConGen.Rel.symm ih
   | trans h h' ih ih' => exact AddConGen.Rel.trans ih ih'
   | add h h' ih ih' =>
-    simp only [decompose_add, add_apply, AddMemClass.coe_add]
-    exact AddConGen.Rel.add ih ih'
+    simp [AddConGen.Rel.add ih ih']
 
 end AddCommMonoid
 
@@ -71,15 +70,15 @@ variable [AddMonoid ι] [Semiring M] [AddSubmonoidClass σ M] [GradedRing ℳ]
 
 open RingConGen in
 theorem Rel.IsPureHomogeneous.ringConGenIsHomogeneous (hr : Rel.IsPureHomogeneous ℳ r) :
-    Rel.IsHomogeneous ℳ (RingConGen.Rel r) := by
+    Rel.IsHomogeneous ℳ (ringConGen r) := by
   let r' : M → M → Prop := fun a b ↦ r a b ∨ (a = 0 ∧ b = 0)
   have : ringConGen r = ringConGen r' := by
-  apply le_antisymm
-  · exact RingCon.ringConGen_mono (fun _ _ => Or.inl)
-  · rw [RingCon.ringConGen_le]
-    rintro _ _ (h | ⟨rfl, rfl⟩)
-    · exact RingCon.le_ringConGen _ _ h
-    · exact RingCon.refl _ _
+    apply le_antisymm
+    · exact RingCon.ringConGen_mono (fun _ _ => Or.inl)
+    · rw [RingCon.ringConGen_le]
+      rintro _ _ (h | ⟨rfl, rfl⟩)
+      · exact RingCon.le_ringConGen _ _ h
+      · exact RingCon.refl _ _
   rw [this]
   apply RingConGen.Rel.isHomogeneous_of
   refine Rel.IsPureHomogeneous.isHomogeneous ?_ ?_
