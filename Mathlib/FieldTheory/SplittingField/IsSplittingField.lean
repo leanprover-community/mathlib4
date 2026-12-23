@@ -197,3 +197,14 @@ theorem IntermediateField.adjoin_rootSet_isSplittingField (hp : (p.map (algebraM
 theorem Polynomial.isSplittingField_C (a : K) : Polynomial.IsSplittingField K K (C a) where
   splits' := by simp
   adjoin_rootSet' := by simp
+
+/-- A splitting field admits no proper subfield which is also a splitting field. -/
+theorem Polynomial.IsSplittingField.subfield_eq_top {K L : Type*} [Field K]
+    [Field L] [Algebra K L] {f : Polynomial K} [IsSplittingField K L f]
+    {E : IntermediateField K L} (h1 : IsSplittingField K E f) : E = ⊤ := by
+  refine IntermediateField.ext_iff.mpr (fun x ↦ ⟨fun _ ↦ IntermediateField.mem_top, fun hx ↦ ?_⟩)
+  have := (IsSplittingField.splits_iff L _).mp h1.splits
+  rw [← Subalgebra.finrank_eq_one_iff, subalgebra_top_finrank_eq_submodule_top_finrank,
+    finrank_top, Algebra.finrank_eq_one_iff_bijective_algebraMap] at this
+  obtain ⟨_, _⟩ := this.surjective x
+  aesop
