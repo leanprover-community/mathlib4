@@ -225,4 +225,34 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
 
+/-- If `w` has period `p > 0`, and a prefix of `w` of length at least `p` has a period `d` dividing
+`p`, then `w` has period `d`. -/
+lemma HasPeriod.of_take_of_dvd {w : List α} {p d m : ℕ} (per_p : HasPeriod w p) (p_pos : 0 < p)
+    (per_d : HasPeriod (take m w) d) (dvd : d ∣ p) (len : p ≤ m) : HasPeriod w d := by
+  rw [hasPeriod_iff_forall_getElem?_mod] at *
+  intro i hi
+  have h₁ : i % p < p := Nat.mod_lt i p_pos
+  have h₂ : i % p ≤ i := Nat.mod_le i p
+  have h₃ : i % d ≤ i % p := Nat.mod_mod_of_dvd i dvd ▸ Nat.mod_le (i % p) d
+  have h := per_d (i % p) (by rw [length_take]; lia)
+  rw [Nat.mod_mod_of_dvd i dvd, getElem?_take_of_lt (by lia), getElem?_take_of_lt (by lia)] at h
+  rw [per_p i hi, h]
+
+/-- If `w` has period `p > 0`, and a prefix of `w` of length at least `p + q - p.gcd q` has
+period `q`, then `w` has period `q`. -/
+theorem HasPeriod.of_take {w : List α} {p q m : ℕ} (per_p : HasPeriod w p) (p_pos : 0 < p)
+    (per_q : HasPeriod (take m w) q) (len : p + q - p.gcd q ≤ m) : HasPeriod w q := by
+  rcases Nat.eq_zero_or_pos q with rfl | q_pos
+  · exact hasPeriod_zero w
+  rcases le_total w.length m with h | h
+  · rwa [take_of_length_le h] at per_q
+  have gcd_le : p.gcd q ≤ q := Nat.gcd_le_right p q_pos
+  have per_p' : HasPeriod (take m w) p := per_p.infix (take_prefix m w).isInfix
+  have per_gcd : HasPeriod w (p.gcd q) := per_p.of_take_of_dvd p_pos
+    (per_p'.gcd per_q (by rwa [length_take, min_eq_left h])) (p.gcd_dvd_left q) (by lia)
+  rw [hasPeriod_iff_getElem?]
+  intro i hi
+  rw [← per_gcd.getElem?_mod _ i _ (by lia), ← per_gcd.getElem?_mod _ (i + q) _ (by lia),
+    Nat.add_mod, Nat.mod_eq_zero_of_dvd (p.gcd_dvd_right q), Nat.add_zero, Nat.mod_mod]
+
 end List
