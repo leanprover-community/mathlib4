@@ -118,6 +118,11 @@ theorem topologicalClosure_range_abs (T : E →L[ℂ] F) :
   rw [← T.ker_abs, orthogonal_ker, adjoint_abs]
 
 @[simp]
+theorem orthogonal_range_abs (T : E →L[ℂ] F) :
+    T.abs.rangeᗮ = T.ker := by
+  simp [orthogonal_range]
+
+@[simp]
 protected theorem norm_abs (T : E →L[ℂ] F) : ‖T.abs‖ = ‖T‖ := by
   simp_rw [norm_def T.abs, norm_abs_apply, norm_def]
 
@@ -188,18 +193,19 @@ theorem abs_linearIsometry_comp (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
     (isometry_iff_adjoint_comp_self U.toContinuousLinearMap).mp U.isometry, one_def]
 
 theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E) :
-    (T ∘L (U : G →L[ℂ] E)).abs = (U.symm : E →L[ℂ] G) ∘L T.abs ∘L (U : G →L[ℂ] E) := by
+    (T ∘L (U : G →L[ℂ] E)).abs = U.symm.conjStarAlgEquiv T.abs := by
   rw [ContinuousLinearMap.abs_def, CFC.sqrt_eq_iff _ _
     (T ∘L (U : G →L[ℂ] E)).isPositive_adjoint_comp_self.nonneg
-    (by simpa using (T.isPositive_abs.adjoint_conj (U : G →L[ℂ] E)).nonneg)]
+    (map_nonneg U.symm.conjStarAlgEquiv T.isPositive_abs.nonneg)]
   ext x
   simp [mul_def, adjoint_comp, ← comp_apply T.abs T.abs]
 
 /-- The absolute value commutes with conjugation by a linear isometry equivalence. -/
-theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : G ≃ₗᵢ[ℂ] E) :
+theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : E ≃ₗᵢ[ℂ] G) :
     (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs := by
-  rw [← abs_comp_linearIsometryEquiv]
-  exact abs_linearIsometry_comp U.symm.toLinearIsometry _
+  rw [LinearIsometryEquiv.conjStarAlgEquiv_apply, LinearIsometryEquiv.conjStarAlgEquiv_apply]
+  exact (abs_linearIsometry_comp U.toLinearIsometry _).trans
+    (abs_comp_linearIsometryEquiv T U.symm)
 
 end
 
