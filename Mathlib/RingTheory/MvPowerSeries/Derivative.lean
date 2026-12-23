@@ -33,6 +33,9 @@ See also `PowerSeries.derivative` for the univariate setting.
 * `MvPowerSeries.pderiv_pow`: power rule.
 * `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
 * `MvPowerSeries.continuous_pderiv`: `pderiv i` is continuous for the product topology.
+* `MvPowerSeries.derivation_aeval_tsum`, `MvPowerSeries.derivation_subst_tsum`: the chain rule
+  `D (subst a f) = ∑' j, subst a (pderiv j f) • D (a j)` for a continuous derivation `D` with values
+  in a linearly topologized module, and its analogue for `MvPowerSeries.aeval`.
 * `MvPowerSeries.pderiv_subst_tsum`: the chain rule for substitution,
   `pderiv i (subst a f) = ∑' j, subst a (pderiv j f) * pderiv i (a j)`.
 * `MvPowerSeries.pderiv_subst`: the same chain rule as a `Finset.sum`, when there are only
@@ -238,95 +241,90 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R
   simp only [← coeff_apply, coeff_pderiv]
   fun_prop
 
-section CommSemiring
-
-variable [CommSemiring R] [CommSemiring S] [Algebra R S] (a : σ → MvPowerSeries τ S)
-
-theorem summable_aeval_pderiv [TopologicalSpace S] (i : τ) (p : MvPolynomial σ R) :
-    Summable fun j ↦ MvPolynomial.aeval a (MvPolynomial.pderiv j p) * pderiv i (a j) :=
-  summable_of_ne_finset_zero fun j hj ↦ by
-    rw [MvPolynomial.pderiv_eq_zero_of_notMem_vars hj, map_zero, zero_mul]
-
-theorem pderiv_aeval_tsum [UniformSpace S] [DiscreteUniformity S] (i : τ) (p : MvPolynomial σ R) :
-    pderiv i (p.aeval a) = ∑' j : σ, (p.pderiv j).aeval a * pderiv i (a j) := by
-  classical
-  induction p using MvPolynomial.induction_on with
-  | C r => simp [algebraMap_apply]
-  | add p q hp hq =>
-    simp_rw [map_add, hp, hq, ← (summable_aeval_pderiv a i p).tsum_add
-      (summable_aeval_pderiv a i q), add_mul]
-  | mul_X p j hp =>
-    have key (k : σ) : ((p * .X j).pderiv k).aeval a =
-        (if k = j then p.aeval a else 0) + a j * (p.pderiv k).aeval a := by
-      rw [Derivation.leibniz]
-      obtain h | h := eq_or_ne k j
-      · simp [h]
-      · simp [MvPolynomial.pderiv_X_of_ne h.symm, h]
-    trans (∑' k, (if k = j then p.aeval a else 0) * pderiv i (a k)) +
-      ∑' k, a j * ((p.pderiv k).aeval a * pderiv i (a k))
-    · simp [tsum_ite_eq, (summable_aeval_pderiv a i p).tsum_mul_left, ← hp, Derivation.leibniz]
-    · rw [← Summable.tsum_add _ ((summable_aeval_pderiv a i p).mul_left _)]
-      · simp_rw [key, add_mul, mul_assoc]
-      · exact summable_of_ne_finset_zero (s := {j}) fun k hk ↦ by simp_all
-
-theorem pderiv_aeval [Fintype σ] (i : τ) (p : MvPolynomial σ R) :
-    pderiv i (p.aeval a) = ∑ j, (p.pderiv j).aeval a * (a j).pderiv i := by
-  let : UniformSpace S := ⊥
-  rw [pderiv_aeval_tsum, tsum_fintype]
-
-end CommSemiring
+theorem pderiv_aeval [CommSemiring R] [CommSemiring S] [Algebra R S] (a : σ → MvPowerSeries τ S)
+    (i : τ) (p : MvPolynomial σ R) :
+    pderiv i (p.aeval a) = ∑ j ∈ p.vars, (p.pderiv j).aeval a * pderiv i (a j) :=
+  MvPolynomial.derivation_aeval ((pderiv i).restrictScalars R) a p
 
 variable [CommRing R] [CommRing S] [Algebra R S] {a : σ → MvPowerSeries τ S}
 
-theorem eventually_coeff_mul_pderiv_eq_zero (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ) :
-    ∀ᶠ j in cofinite, ∀ u, coeff e (u * pderiv i (a j)) = 0 := by
-  classical
-  have h : ∀ᶠ j in cofinite, ∀ x ∈ Finset.antidiagonal e, coeff (x.2 + single i 1) (a j) = 0 := by
-    rw [eventually_all_finset]
-    exact fun x _ ↦ eventually_cofinite.mpr (ha.coeff_zero _)
-  filter_upwards [h] with j hj u
-  simp +contextual [coeff_mul, Finset.sum_eq_zero, coeff_pderiv, hj]
+section Derivation
 
-theorem coeff_mul_pderiv_finite (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ)
-    (e : τ →₀ ℕ) : (fun j ↦ coeff e (u j * pderiv i (a j))).HasFiniteSupport :=
-  (eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).subset
-    fun j hj h ↦ hj (h (u j))
+variable {M : Type*} [UniformSpace S] [AddCommGroup M] [Module R M] [TopologicalSpace M]
+  [IsTopologicalAddGroup M]
+
+section Aeval
+
+variable [UniformSpace R] [IsTopologicalSemiring R] [IsUniformAddGroup R] [IsUniformAddGroup S]
+  [CompleteSpace S] [T2Space S] [IsTopologicalRing S] [IsLinearTopology S S] [ContinuousSMul R S]
+  [Module S M] [IsScalarTower R S M] [ContinuousSMul S M] [IsLinearTopology S M]
+  {b : σ → S} {D : Derivation R S M}
+
+theorem hasSum_derivation_aeval (hD : Continuous D) (hb : HasEval b) (f : MvPowerSeries σ R) :
+    HasSum (fun j ↦ aeval hb (pderiv j f) • D (b j)) (D (aeval hb f)) := by
+  classical
+  rw [HasSum, ← tendsto_sub_nhds_zero_iff,
+    (IsLinearTopology.hasBasis_open_submodule S).tendsto_right_iff]
+  intro N hN
+  have hfin : ∀ᶠ j in cofinite, D (b j) ∈ N :=
+    ((map_zero D ▸ hD.tendsto 0).comp hb.tendsto_zero).eventually_mem (hN.mem_nhds N.zero_mem)
+  filter_upwards [eventually_ge_atTop (eventually_cofinite.mp hfin).toFinset] with t ht
+  have hmem (j : σ) (hj : j ∉ t) : D (b j) ∈ N := by
+    by_contra h
+    exact hj (ht (by simpa using h))
+  -- for fixed `t` the claim is a closed condition on `f`, so it suffices to check polynomials
+  have hcont := continuous_aeval (R := R) hb
+  refine denseRange_toMvPowerSeries.induction_on
+    (p := fun f ↦ ∑ j ∈ t, aeval hb (pderiv j f) • D (b j) - D (aeval hb f) ∈ N) f
+    ((N.toAddSubgroup.isClosed_of_isOpen hN).preimage (by fun_prop)) fun p ↦ ?_
+  have hp : D (MvPolynomial.aeval b p) =
+      ∑ j ∈ t ∪ p.vars, MvPolynomial.aeval b (p.pderiv j) • D (b j) := by
+    rw [MvPolynomial.derivation_aeval]
+    exact sum_subset subset_union_right fun j _ hj ↦ by
+      simp [MvPolynomial.pderiv_eq_zero_of_notMem_vars hj]
+  simp only [pderiv_coe, aeval_coe, hp]
+  rw [← neg_mem_iff, neg_sub, ← sum_sdiff_eq_sub subset_union_left]
+  exact N.sum_mem fun j hj ↦ N.smul_mem _ (hmem j (mem_sdiff.mp hj).2)
+
+theorem derivation_aeval_tsum [T2Space M] (hD : Continuous D) (hb : HasEval b)
+    (f : MvPowerSeries σ R) :
+    D (aeval hb f) = ∑' j, aeval hb (pderiv j f) • D (b j) :=
+  (hasSum_derivation_aeval hD hb f).tsum_eq.symm
+
+end Aeval
 
 section Subst
 
-variable [UniformSpace S] (u : σ → MvPowerSeries τ S)
+variable [DiscreteUniformity S] [Module (MvPowerSeries τ S) M]
+  [IsScalarTower R (MvPowerSeries τ S) M] [ContinuousSMul (MvPowerSeries τ S) M]
+  [IsLinearTopology (MvPowerSeries τ S) M]
+  {D : Derivation R (MvPowerSeries τ S) M}
 
-theorem summable_mul_pderiv (ha : HasSubst a) (i : τ) :
-    Summable fun j ↦ u j * pderiv i (a j) :=
-  summable_iff_summable_coeff.mpr fun e ↦
-    summable_of_hasFiniteSupport (coeff_mul_pderiv_finite ha u i e)
+attribute [local instance] DiscreteTopology.instContinuousSMul
 
-theorem coeff_tsum_mul_pderiv [DiscreteUniformity S] (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ)
-    {s : Finset σ} (hs : ∀ j ∉ s, coeff e (u j * pderiv i (a j)) = 0) :
-    coeff e (∑' j, u j * pderiv i (a j)) = ∑ j ∈ s, coeff e (u j * pderiv i (a j)) := by
-  rw [← (hasSum_iff_hasSum_coeff.mp (summable_mul_pderiv u ha i).hasSum e).tsum_eq, tsum_eq_sum hs]
+theorem hasSum_derivation_subst (hD : Continuous D) (ha : HasSubst a) (f : MvPowerSeries σ R) :
+    HasSum (fun j ↦ (pderiv j f).subst a • D (a j)) (D (f.subst a)) := by
+  let : UniformSpace R := ⊥
+  rw [← coe_substAlgHom ha, substAlgHom_eq_aeval]
+  exact hasSum_derivation_aeval hD ha.hasEval f
+
+theorem derivation_subst_tsum [T2Space M] (hD : Continuous D) (ha : HasSubst a)
+    (f : MvPowerSeries σ R) :
+    D (f.subst a) = ∑' j, (pderiv j f).subst a • D (a j) :=
+  (hasSum_derivation_subst hD ha f).tsum_eq.symm
 
 /-- **Chain rule** for substitution of multivariate power series,
 `(∂/∂Xᵢ) f(a) = ∑ⱼ (∂f/∂Xⱼ)(a) * (∂aⱼ/∂Xᵢ)`.
 
 This form makes no finiteness assumption on the type `σ` of variables; see
 `MvPowerSeries.pderiv_subst` for the version with a `Finset.sum`. -/
-theorem pderiv_subst_tsum [DiscreteUniformity S] (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
-    pderiv i (f.subst a) = ∑' j, (pderiv j f).subst a * pderiv i (a j) := by
-  let : UniformSpace R := ⊥
-  revert f
-  rw [← funext_iff]
-  refine DenseRange.equalizer denseRange_toMvPowerSeries (by fun_prop) ?_ ?_
-  · refine continuous_pi_iff.mpr fun e ↦ ?_
-    -- the finite set of contributing indices does not depend on `f`
-    obtain ⟨s, hs⟩ : ∃ s, ∀ j ∉ s, ∀ w, coeff e (w * pderiv i (a j)) = 0 :=
-      ⟨(eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).toFinset,
-        fun _ hj ↦ by simpa using hj⟩
-    simp only [← coeff_apply, coeff_tsum_mul_pderiv _ ha i e fun j hj ↦ hs j hj _]
-    fun_prop
-  · simp [funext_iff, subst_coe, pderiv_coe, pderiv_aeval_tsum]
+theorem pderiv_subst_tsum (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
+    pderiv i (f.subst a) = ∑' j, (pderiv j f).subst a * pderiv i (a j) :=
+  derivation_subst_tsum (D := (pderiv i).restrictScalars R) (continuous_pderiv i) ha f
 
 end Subst
+
+end Derivation
 
 /-- **Chain rule** for substitution of multivariate power series in finitely many variables,
 `(∂/∂Xᵢ) f(a) = ∑ⱼ (∂f/∂Xⱼ)(a) * (∂aⱼ/∂Xᵢ)`.
