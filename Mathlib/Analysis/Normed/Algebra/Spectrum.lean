@@ -574,7 +574,7 @@ open scoped Topology
 
 section NormedField
 
-variable [NormedField 𝕜] [NormedAlgebra 𝕜 A] [instSMulMem : SMulMemClass SA 𝕜 A]
+variable [NormedField 𝕜] [NormedAlgebra 𝕜 A] [instSMulMem : SMulMemClass SA 𝕜]
 variable (S : SA) [hS : IsClosed (S : Set A)] (x : S)
 
 open SubalgebraClass in
@@ -678,7 +678,7 @@ alias Subalgebra.spectrum_isBounded_connectedComponentIn :=
 
 end NormedField
 
-variable [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A] [SMulMemClass SA 𝕜 A]
+variable [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A] [SMulMemClass SA 𝕜]
 variable (S : SA) [hS : IsClosed (S : Set A)] (x : S)
 
 /-- Let `S` be a closed subalgebra of a Banach algebra `A`. If for `x : S` the complement of the

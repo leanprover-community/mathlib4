@@ -537,7 +537,7 @@ instance [Π i, Inv (R i)] [∀ i, InvMemClass (S i) (R i)] [∀ i, ContinuousIn
     exact (continuous_inclusion hT).comp continuous_inv
 
 @[to_additive]
-instance {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G (R i)]
+instance {G : Type*} [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G]
     [∀ i, ContinuousConstSMul G (R i)] :
     ContinuousConstSMul G (Πʳ i, [R i, B i]_[𝓕]) where
   continuous_const_smul g := by
@@ -560,7 +560,7 @@ instance [Π i, Mul (R i)] [∀ i, MulMemClass (S i) (R i)] [∀ i, ContinuousMu
   isEmbedding_coe_of_principal.continuousMul φ
 
 @[to_additive]
-instance {G : Type*} [TopologicalSpace G] [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G (R i)]
+instance {G : Type*} [TopologicalSpace G] [Π i, SMul G (R i)] [∀ i, SMulMemClass (S i) G]
     [∀ i, ContinuousSMul G (R i)] :
     ContinuousSMul G (Πʳ i, [R i, B i]_[𝓟 T]) :=
   isEmbedding_coe_of_principal.continuousSMul continuous_id rfl
@@ -599,7 +599,7 @@ instance [Π i, Mul (R i)] [∀ i, MulMemClass (S i) (R i)] [∀ i, ContinuousMu
 
 @[to_additive]
 instance continuousSMul {G : Type*} [TopologicalSpace G] [Π i, SMul G (R i)]
-    [∀ i, SMulMemClass (S i) G (R i)] [∀ i, ContinuousSMul G (R i)] :
+    [∀ i, SMulMemClass (S i) G] [∀ i, ContinuousSMul G (R i)] :
     ContinuousSMul G (Πʳ i, [R i, B i]) where
   continuous_smul := by
     rw [continuous_dom_prod_left hBopen.out]

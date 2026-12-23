@@ -62,7 +62,7 @@ instance : AddSubmonoidClass (ClosedSubmodule R M) M where
   zero_mem s := s.zero_mem
   add_mem {s} := s.add_mem
 
-instance : SMulMemClass (ClosedSubmodule R M) R M where
+instance : SMulMemClass (ClosedSubmodule R M) R where
   smul_mem {s} r := s.smul_mem r
 
 instance : Coe (ClosedSubmodule R M) (Submodule R M) where
