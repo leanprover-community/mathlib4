@@ -31,7 +31,7 @@ open scoped Topology
 
 namespace MeasureTheory
 
-variable {α β ι : Type*} {m : MeasurableSpace α} [PseudoEMetricSpace β] {μ : Measure α}
+variable {α X ι : Type*} {m : MeasurableSpace α} [PseudoEMetricSpace X] {μ : Measure α}
 
 namespace Egorov
 
@@ -42,10 +42,10 @@ set of elements such that `f k x` and `g x` are separated by at least `1 / (n + 
 
 This definition is useful for Egorov's theorem.
 -/
-def notConvergentSeq [Preorder ι] (f : ι → α → β) (g : α → β) (n : ℕ) (j : ι) : Set α :=
+def notConvergentSeq [Preorder ι] (f : ι → α → X) (g : α → X) (n : ℕ) (j : ι) : Set α :=
   ⋃ (k) (_ : j ≤ k), { x | (n : ℝ≥0∞)⁻¹ < edist (f k x) (g x) }
 
-variable {n : ℕ} {j : ι} {s : Set α} {ε : ℝ≥0∞} {f : ι → α → β} {g : α → β}
+variable {n : ℕ} {j : ι} {s : Set α} {ε : ℝ≥0∞} {f : ι → α → X} {g : α → X}
 
 theorem mem_notConvergentSeq_iff [Preorder ι] {x : α} :
     x ∈ notConvergentSeq f g n j ↔ ∃ k ≥ j, (n : ℝ≥0∞)⁻¹ < edist (f k x) (g x) := by
@@ -193,10 +193,10 @@ alias tendstoUniformlyOn_diff_iUnionNotConvergentSeq :=
 end Egorov
 
 variable [SemilatticeSup ι] [Nonempty ι] [Countable ι]
-  {f : ι → α → β} {g : α → β} {s : Set α} {ε : ℝ≥0∞}
+  {f : ι → α → X} {g : α → X} {s : Set α} {ε : ℝ≥0∞}
 
-/-- **Egorov's theorem**: If `f : ι → α → β` is a sequence of functions that
-converges to `g : α → β` almost everywhere on a measurable set `s` of finite measure,
+/-- **Egorov's theorem**: If `f : ι → α → X` is a sequence of functions that
+converges to `g : α → X` almost everywhere on a measurable set `s` of finite measure,
 and the distance between `f n a` and `g a` is measurable for all `n`,
 then for all `ε > 0`, there exists a subset `t ⊆ s` such that `μ t ≤ ε` and `f` converges to `g`
 uniformly on `s \ t`. We require the index type `ι` to be countable, and usually `ι = ℕ`.
@@ -216,8 +216,8 @@ theorem tendstoUniformlyOn_of_ae_tendsto_of_measurable_edist
   · exact Egorov.measure_iUnionNotConvergentSeq hε hf' hsm' hs hfg
   · exact Egorov.tendstoUniformlyOn_sdiff_iUnionNotConvergentSeq hε hf' hsm' hs hfg
 
-/-- **Egorov's theorem**: If `f : ι → α → β` is a sequence of functions that
-converges to `g : α → β` almost everywhere on a null measurable set `s` of finite measure,
+/-- **Egorov's theorem**: If `f : ι → α → X` is a sequence of functions that
+converges to `g : α → X` almost everywhere on a null measurable set `s` of finite measure,
 and the distance between `f n a` and `g a` is a.e. measurable for all `n`,
 then for all `ε > 0`, there exists a set `t` such that `μ t ≤ ε` and `f` converges to `g`
 uniformly on `s \ t`. We require the index type `ι` to be countable, and usually `ι = ℕ`.
@@ -235,8 +235,8 @@ theorem tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_edist
   · exact Egorov.measure_iUnionNotConvergentSeq hε hf hsm hs hfg
   · exact Egorov.tendstoUniformlyOn_sdiff_iUnionNotConvergentSeq hε hf hsm hs hfg
 
-/-- **Egorov's theorem**: If `f : ι → α → β` is a sequence of strongly measurable functions that
-converges to `g : α → β` almost everywhere on a measurable set `s` of finite measure,
+/-- **Egorov's theorem**: If `f : ι → α → X` is a sequence of strongly measurable functions that
+converges to `g : α → X` almost everywhere on a measurable set `s` of finite measure,
 then for all `ε > 0`, there exists a subset `t ⊆ s` such that `μ t ≤ ε` and `f` converges to `g`
 uniformly on `s \ t`. We require the index type `ι` to be countable, and usually `ι = ℕ`.
 

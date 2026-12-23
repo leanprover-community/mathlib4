@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2019 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel
+Authors: Kim Morrison, Julia Himmel
 -/
 module
 
@@ -47,7 +47,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

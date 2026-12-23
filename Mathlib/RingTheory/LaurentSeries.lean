@@ -17,7 +17,7 @@ import Mathlib.RingTheory.PowerSeries.Trunc
 /-!
 # Laurent Series
 
-In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an *arbitrary*
+In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an _arbitrary_
 type with a zero. They are denoted `R⸨X⸩`.
 
 ## Main Definitions
@@ -1214,7 +1214,7 @@ lemma algebraMap_C_mem_adicCompletionIntegers (x : K) :
       adicCompletionIntegers K⟮X⟯ (idealX K) := by
   have : HahnSeries.C x = ofPowerSeries ℤ K (PowerSeries.C x) := by
     simp [C_apply, ofPowerSeries_C]
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this]
+  simp only [RingHom.comp_apply, this]
   apply LaurentSeriesRingEquiv_mem_valuationSubring
 
 instance : Algebra K ((idealX K).adicCompletionIntegers K⟮X⟯) :=

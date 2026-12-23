@@ -16,8 +16,8 @@ import Mathlib.Algebra.Order.Group.Multiset
 
 ## Main definitions
 
-- `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
-- `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
 
 ## Implementation notes
 

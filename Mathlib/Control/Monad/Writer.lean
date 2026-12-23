@@ -17,8 +17,8 @@ computation progresses.
 
 ## References
 
-- https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
-- [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
+* https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
+* [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
 -/
 
 @[expose] public section
@@ -194,7 +194,7 @@ export MonadWriterAdapter (adaptWriter)
 variable {m : Type u → Type*}
 /-- Transitivity.
 
-see Note [lower instance priority] -/
+see {library_note}`lower instance priority` -/
 instance (priority := 100) monadWriterAdapterTrans {n : Type u → Type v}
     [MonadWriterAdapter ω m] [MonadFunctor m n] : MonadWriterAdapter ω n where
   adaptWriter f := monadMap (fun {α} ↦ (adaptWriter f : m α → m α))

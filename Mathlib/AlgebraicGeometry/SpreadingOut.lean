@@ -37,9 +37,9 @@ Spec 𝒪_{X, x} ⟶ U ⊆ X
     ↓             ↓
 Spec 𝒪_{Y, y} ⟶ Y
 ```
-- `AlgebraicGeometry.spread_out_unique_of_isGermInjective`:
+* `AlgebraicGeometry.spread_out_unique_of_isGermInjective`:
   The lift is "unique" if the germ map is injective at `x`.
-- `AlgebraicGeometry.spread_out_of_isGermInjective`:
+* `AlgebraicGeometry.spread_out_of_isGermInjective`:
   The lift exists if `Y` is locally of finite type and the germ map is injective at `x`.
 
 ## TODO
