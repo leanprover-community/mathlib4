@@ -228,7 +228,7 @@ theorem bitwise_diff : (bitwise fun a b ↦ a && not b) = ldiff := by
   cases m <;> cases n <;> simp [bitwise, natBitwise, ldiff, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
 theorem bitwise_xor : bitwise xor = Int.xor := by
-  funext m n
+  ext m n
   cases m <;> cases n <;> simp [bitwise, natBitwise, Int.xor, Nat.eq_iff_testBit_eq]
 
 @[simp]
