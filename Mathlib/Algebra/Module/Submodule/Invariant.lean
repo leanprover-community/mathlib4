@@ -51,7 +51,11 @@ theorem mem_invtSubmodule_iff_map_le {p : Submodule R M} :
 theorem mem_invtSubmodule_iff_mapsTo {p : Submodule R M} :
     p ∈ f.invtSubmodule ↔ Set.MapsTo f p p := Iff.rfl
 
-alias ⟨_, _root_.Set.Mapsto.mem_invtSubmodule⟩ := mem_invtSubmodule_iff_mapsTo
+alias ⟨_root_.Set.MapsTo.of_mem_invtSubmodule, _root_.Set.MapsTo.mem_invtSubmodule⟩ :=
+  mem_invtSubmodule_iff_mapsTo
+
+@[deprecated (since := "2026-12-19")]
+alias _root_.Set.Mapsto.mem_invtSubmodule := _root_.Set.MapsTo.mem_invtSubmodule
 
 theorem mem_invtSubmodule_iff_forall_mem_of_mem {p : Submodule R M} :
     p ∈ f.invtSubmodule ↔ ∀ x ∈ p, f x ∈ p :=
