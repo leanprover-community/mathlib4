@@ -253,9 +253,12 @@ public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra 
       (τ := fun e => if e.length % 2 = 0 then -coeffLead e else coeffLead e)
       (fun c hc s => by simp [natDegree_C_mul hc.ne', sign_mul, sign_pos hc])
       (fun e he => by
-        simp [← neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList he, toReal,
-          natDegree_map_eq_of_injective, leadingCoeff_map_of_injective, Int.cast_injective,
-          sign_mul, sign_pow]),
+        cases e with
+        | nil => contradiction
+        | cons c e =>
+          rcases e.length.even_or_odd with h | h <;>
+            simp [natDegree_toReal he, leadingCoeff_toReal he, ← Nat.even_iff, Nat.even_add_one,
+              Left.sign_neg, h]),
     sturmSignVariations_eq_of_entries? hentries (τ := coeffLead)
       (fun c hc s => by simp [sign_mul, sign_pos hc])
       (fun e he => by simp [leadingCoeff_toReal he]),
