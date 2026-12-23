@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.OrderClosed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maximum/minimum on the closure of a set
 
@@ -20,7 +17,6 @@ not) maximum (or minimum) on a set `s` at a point `a` and is continuous on the c
 -/
 
 public section
-
 
 open Filter Set
 

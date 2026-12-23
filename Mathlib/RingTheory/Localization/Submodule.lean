@@ -8,11 +8,6 @@ module
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Localization.Ideal
 
-import Mathlib.RingTheory.Localization.FractionRing
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodules in localizations of commutative rings
 
@@ -27,7 +22,6 @@ commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) (S : Type*) [CommSemiring S]
 variable [Algebra R S]

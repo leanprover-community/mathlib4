@@ -102,13 +102,13 @@ lemma mapDomainBialgHom_single (f : M →* N) (m : M) (r : R) :
 /-- A `R`-bialgebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `MonoidHom`s because `of` doesn't additivise. -/
 @[to_additive (dont_translate := A) (attr := ext high)
 /-- A `R`-bialgebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `AddMonoidHom`s because `of` doesn't multiplicativise. -/]
 lemma bialgHom_ext ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
   (single_one_right : ∀ (m : M), φ₁ (single m 1) = φ₂ (single m 1))
@@ -350,7 +350,7 @@ variable [CommSemiring R] [CommSemiring S]
 section Semiring
 variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M] [AddMonoid N]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 lemma bialgHom_ext' ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
     (single_one_right : (φ₁ : A[M] →* B).comp (of A M) = (φ₂ : A[M] →* B).comp (of A M))
     (single_one_left : (φ₁ : A[M] →ₐ[R] B).comp singleZeroAlgHom =

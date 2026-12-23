@@ -11,9 +11,6 @@ public import Mathlib.Order.Hom.CompleteLattice
 
 import Mathlib.Data.Set.Lattice.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # liminfs and limsups of functions and filters
 
@@ -281,8 +278,14 @@ theorem blimsup_false {f : Filter β} {u : β → α} : (blimsup u f fun _ => Fa
 /-- Same as `limsup_const` applied to `⊥` but without the `NeBot f` assumption -/
 @[to_dual (attr := simp)
 /-- Same as `liminf_const` applied to `⊤` but without the `NeBot f` assumption -/]
-theorem limsup_const_bot {f : Filter β} : limsup (fun _ : β => (⊥ : α)) f = (⊥ : α) := by
+theorem limsup_const_bot {f : Filter β} : limsup (fun _ : β ↦ (⊥ : α)) f = (⊥ : α) := by
   rw [limsup_eq, eq_bot_iff]
+  exact sInf_le (Eventually.of_forall fun _ => le_rfl)
+
+@[simp]
+theorem limsup_const_zero [Zero α] [IsBotZeroClass α] {f : Filter β} :
+    limsup (fun _ : β ↦ (0 : α)) f = (0 : α) := by
+  rw [limsup_eq, ← nonpos_iff_eq_zero]
   exact sInf_le (Eventually.of_forall fun _ => le_rfl)
 
 @[to_dual]
@@ -951,7 +954,7 @@ theorem limsup_finset_sup [ConditionallyCompleteLinearOrder β] [OrderBot β] {f
     (h₂ : ∀ i ∈ s, f.IsBoundedUnder (· ≤ ·) (F i) := by exact fun _ _ ↦ by isBoundedDefault) :
     limsup (fun a ↦ sup s (fun i ↦ F i a)) f = sup s (fun i ↦ limsup (F i) f) := by
   rcases eq_or_neBot f with (rfl | _)
-  · simp [limsup_eq, csInf_univ]
+  · simp [limsup_eq, sInf_univ]
   rcases Finset.eq_empty_or_nonempty s with (rfl | s_nemp)
   · simp only [sup_empty, limsup_const]
   rw [← Finset.sup'_eq_sup s_nemp fun i ↦ limsup (F i) f, ← limsup_finset_sup' s_nemp h₁ h₂]
