@@ -371,6 +371,24 @@ theorem ciSup_lt_iff {a : α} {f : ι → α} : ⨆ i, f i < a ↔ ∀ x, f x < 
 
 end Nonempty
 
+section OrderBot
+
+variable [OrderBot α]
+
+@[to_dual ciInf_le_iff_of_ne_top]
+theorem le_ciSup_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
+  obtain _ | _ := isEmpty_or_nonempty ι
+  · simp [ha]
+  · simp [le_ciSup_iff]
+
+@[to_dual lt_ciInf_iff_of_ne_top]
+theorem ciSup_lt_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : ⨆ i, f i < a ↔ ∀ x, f x < a := by
+  obtain _ | _ := isEmpty_or_nonempty ι
+  · simp [ha.bot_lt]
+  · simp [ciSup_lt_iff]
+
+end OrderBot
+
 @[to_dual ciInf_le_of_exists_le]
 theorem le_ciSup_of_exists_le {a : α} {f : ι → α} : (∃ x, a ≤ f x) → a ≤ ⨆ i, f i := by
   intro ⟨x, hx⟩
@@ -385,24 +403,6 @@ theorem forall_lt_of_ciSup_lt {a : α} {f : ι → α} : ⨆ i, f i < a → ∀ 
   · simp [ciSup_lt_iff]
 
 end CCLO
-
-section CCLOB
-
-variable {α ι : Type*} [ConditionallyCompleteLinearOrder α] [OrderBot α] [Finite ι]
-
-@[to_dual ciInf_le_iff_of_ne_top]
-theorem le_ciSup_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
-  obtain _ | _ := isEmpty_or_nonempty ι
-  · simp [ha]
-  · simp [le_ciSup_iff]
-
-@[to_dual lt_ciInf_iff_of_ne_top]
-theorem ciSup_lt_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : ⨆ i, f i < a ↔ ∀ x, f x < a := by
-  obtain _ | _ := isEmpty_or_nonempty ι
-  · simp [ha.bot_lt]
-  · simp [ciSup_lt_iff]
-
-end CCLOB
 
 end Finite
 
