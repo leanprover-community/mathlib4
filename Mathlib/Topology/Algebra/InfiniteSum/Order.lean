@@ -151,7 +151,7 @@ omit [IsOrderedMonoid α] in
 @[to_additive]
 theorem tprod_le_of_prod_le' (ha₂ : 1 ≤ a₂) (h : ∀ s, ∏ i ∈ s, f i ≤ a₂) :
     ∏'[L] i, f i ≤ a₂ := by
-  by_cases hL : L.NeBot
+  rcases L.neBot_or_eq_bot with hL | hL
   · by_cases hf : Multipliable f L
     · exact hf.tprod_le_of_prod_le h
     · rwa [tprod_eq_one_of_not_multipliable hf]
@@ -170,7 +170,7 @@ theorem HasProd.le_one [L.NeBot] (h : ∀ i, g i ≤ 1) (ha : HasProd g a L) : a
 @[to_additive tsum_nonneg]
 theorem one_le_tprod (h : ∀ i, 1 ≤ g i) : 1 ≤ ∏'[L] i, g i := by
   by_cases hg : Multipliable g L
-  · by_cases hL : L.NeBot
+  · rcases L.neBot_or_eq_bot with hL | hL
     · exact hg.hasProd.one_le h
     · simpa [tprod_bot hL] using one_le_finprod' h
   · rw [tprod_eq_one_of_not_multipliable hg]
@@ -178,7 +178,7 @@ theorem one_le_tprod (h : ∀ i, 1 ≤ g i) : 1 ≤ ∏'[L] i, g i := by
 @[to_additive]
 theorem tprod_le_one (h : ∀ i, f i ≤ 1) : ∏'[L] i, f i ≤ 1 := by
   by_cases hf : Multipliable f L
-  · by_cases hL : L.NeBot
+  · rcases L.neBot_or_eq_bot with hL | hL
     · exact hf.hasProd.le_one h
     · simp only [tprod_bot hL]
       exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one) h
@@ -249,7 +249,7 @@ theorem HasProd.nonneg [L.NeBot] {f : ι → α} (hf : ∀ i, 0 ≤ f i) {a : α
 theorem tprod_nonneg {f : ι → α} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ ∏'[L] x, f x := by
   by_cases h : Multipliable f L
-  · by_cases hbot : L.NeBot
+  · rcases L.neBot_or_eq_bot with hbot | hbot
     · exact h.hasProd.nonneg hf
     · simpa [tprod_bot hbot] using finprod_nonneg hf
   · simp [tprod_eq_one_of_not_multipliable h]

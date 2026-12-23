@@ -81,9 +81,9 @@ lemma support_eq_univ_iff {L : SummationFilter β} :
 instance [IsEmpty β] (L : SummationFilter β) : L.LeAtTop :=
   ⟨support_eq_univ_iff.mp <| Subsingleton.elim ..⟩
 
-lemma leAtTop_of_not_NeBot (L : SummationFilter β) (hL : ¬L.NeBot) : L.LeAtTop := by
+lemma leAtTop_of_filter_eq_bot (L : SummationFilter β) (hL : L.filter = ⊥) : L.LeAtTop := by
   have hLs : L.support = Set.univ := by
-    simp [SummationFilter.support, L.neBot_or_eq_bot.resolve_left hL]
+    simp [SummationFilter.support, hL]
   exact ⟨L.support_eq_univ_iff.mp hLs⟩
 
 /-- Decidability instance: useful when working with `Finset` sums / products. -/

@@ -152,7 +152,7 @@ theorem ContinuousLinearEquiv.tsum_eq_iff [T2Space M] [T2Space M₂]
     {f : ι → M} (e : M ≃SL[σ] M₂) {y : M₂} :
     (∑'[L] z, e (f z)) = y ↔ ∑'[L] z, f z = e.symm y := by
   by_cases hf : Summable f L
-  · by_cases hL : L.NeBot
+  · rcases L.neBot_or_eq_bot with hL | hL
     · exact ⟨fun h ↦ (e.hasSum.mp ((e.summable.mpr hf).hasSum_iff.mpr h)).tsum_eq, fun h ↦
         (e.hasSum.mpr (hf.hasSum_iff.mpr h)).tsum_eq⟩
     · simp only [tsum_bot hL, eq_symm_apply]

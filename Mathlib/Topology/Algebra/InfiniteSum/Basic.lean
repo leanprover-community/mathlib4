@@ -249,7 +249,7 @@ lemma Topology.IsClosedEmbedding.map_tprod {ι α α' G : Type*}
     (f : ι → α) {L : SummationFilter ι} {g : G} [FunLike G α α'] [MonoidHomClass G α α']
     (hge : Topology.IsClosedEmbedding g) :
     g (∏'[L] i, f i) = ∏'[L] i, g (f i) := by
-  by_cases hL : L.NeBot
+  rcases L.neBot_or_eq_bot with hL | hL
   · by_cases h : Multipliable f L
     · exact h.map_tprod g hge.continuous
     · rw [tprod_eq_one_of_not_multipliable h, tprod_eq_one_of_not_multipliable, map_one]
@@ -282,7 +282,7 @@ lemma Topology.IsInducing.multipliable_iff_tprod_comp_mem_range [CommMonoid γ] 
   · intro hf
     constructor
     · exact hf.map g hg.continuous
-    · by_cases hL : L.NeBot
+    · rcases L.neBot_or_eq_bot with hL | hL
       · exact ⟨_, hf.map_tprod g hg.continuous⟩
       · by_cases hfs : (mulSupport fun x ↦ g (f x)).Finite
         · simp [tprod_bot hL, finprod_eq_prod _ hfs, ← _root_.map_prod]
@@ -573,7 +573,7 @@ theorem HasProd.mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
 theorem tprod_mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
     (h_closed : IsClosed (s : Set α)) {f : ι → α} (h : ∀ i, f i ∈ s) (L := unconditional ι) :
     ∏'[L] i, f i ∈ s := by
-  by_cases hL : L.NeBot
+  rcases L.neBot_or_eq_bot with hL | hL
   · by_cases hf : Multipliable f L
     · exact hf.hasProd.mem h_closed h
     · simp [tprod_eq_one_of_not_multipliable hf, one_mem]

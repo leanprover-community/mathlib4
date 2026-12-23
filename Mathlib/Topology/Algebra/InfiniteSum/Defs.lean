@@ -168,14 +168,13 @@ notation3 "∏' "(...)", "r:67:(scoped f => tprod f (unconditional _)) => r
 notation3 "∑' "(...)", "r:67:(scoped f => tsum f (unconditional _)) => r
 
 @[to_additive]
-lemma hasProd_bot (hL : ¬L.NeBot) (f : β → α) (a : α) :
+lemma hasProd_bot (hL : L.filter = ⊥) (f : β → α) (a : α) :
     HasProd f a L := by
-  have : L.filter = ⊥ := by contrapose! hL; exact ⟨hL⟩
-  rw [HasProd, this]
+  rw [HasProd, hL]
   exact tendsto_bot
 
 @[to_additive]
-lemma multipliable_bot (hL : ¬L.NeBot) (f : β → α) :
+lemma multipliable_bot (hL : L.filter = ⊥) (f : β → α) :
     Multipliable f L :=
   ⟨1, hasProd_bot hL ..⟩
 
@@ -189,9 +188,9 @@ equal to the finite sum (which is taken to be 1 if the support of `f` is infinit
 
 Note that in this case `HasSum f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tsum` is a question of conventions. -/]
-lemma tprod_bot (hL : ¬L.NeBot) (f : β → α) : ∏'[L] b, f b = ∏ᶠ b, f b := by
+lemma tprod_bot (hL : L.filter = ⊥) (f : β → α) : ∏'[L] b, f b = ∏ᶠ b, f b := by
   simp only [tprod_def, dite_eq_left (multipliable_bot hL f)]
-  have : L.LeAtTop := L.leAtTop_of_not_NeBot hL
+  have : L.LeAtTop := L.leAtTop_of_filter_eq_bot hL
   rw [L.support_eq_univ, Set.inter_univ, Set.mulIndicator_univ]
   by_cases hf : (mulSupport f).Finite
   · rw [eq_true_intro hf, ite_eq_left]

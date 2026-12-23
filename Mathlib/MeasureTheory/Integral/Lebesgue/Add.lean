@@ -218,8 +218,8 @@ private theorem lintegral_liminf_nat_le' {f : ℕ → α → ℝ≥0∞} (h_meas
 theorem lintegral_liminf_le' {ι : Type*} {f : ι → α → ℝ≥0∞} {u : Filter ι}
     [IsCountablyGenerated u] (h_meas : ∀ i, AEMeasurable (f i) μ) :
     ∫⁻ a, liminf (fun i => f i a) u ∂μ ≤ liminf (fun i => ∫⁻ a, f i a ∂μ) u := by
-  by_cases! hu : ¬ u.NeBot
-  · simp_all
+  rcases eq_or_neBot u with rfl | hu
+  · simp
   · obtain ⟨g, hg⟩ : ∃ g : ℕ → ι,
         Tendsto (fun n => ∫⁻ a, f (g n) a ∂μ) atTop (𝓝 (liminf (fun i => ∫⁻ a, f i a ∂μ) u)) ∧
         Tendsto g atTop u :=
