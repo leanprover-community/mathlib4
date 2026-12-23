@@ -34,7 +34,7 @@ universe u₁ u₂ u₃
 
 open CategoryTheory TopRep ContRepresentation
 
-variable {R : Type u₁} [Ring R] {G H : Type u₂} [Group G] [Group H]
+variable {R : Type u₁} [Ring R] {G : Type u₂} [Group G]
 
 namespace ContRepresentation
 
