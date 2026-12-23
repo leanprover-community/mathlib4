@@ -612,7 +612,7 @@ theorem isLocalization_away_iff_atPrime_of_basicOpen_eq_singleton [Algebra R S]
     IsLocalization.Away f S ↔ IsLocalization.AtPrime S p.asIdeal :=
   have : IsLocalization.AtPrime (Localization.Away f) p.asIdeal := by
     refine .of_le_of_exists_dvd (.powers f) _
-      (Submonoid.powers_le.mpr <| by apply h ▸ Set.mem_singleton p) fun r hr ↦ ?_
+      (Submonoid.powers_le.mpr <| by apply h ▸ Set.mem_singleton_self p) fun r hr ↦ ?_
     contrapose! hr
     simp_rw [← Ideal.mem_span_singleton] at hr
     have ⟨q, prime, le, disj⟩ := Ideal.exists_le_prime_disjoint (Ideal.span {r})

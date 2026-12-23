@@ -282,7 +282,7 @@ theorem zeroLocus_empty_of_one_mem {s : Set R} (h : (1 : R) ∈ s) : zeroLocus s
 
 @[simp]
 theorem zeroLocus_singleton_one : zeroLocus ({1} : Set R) = ∅ :=
-  zeroLocus_empty_of_one_mem (Set.mem_singleton (1 : R))
+  zeroLocus_empty_of_one_mem (Set.mem_singleton_self (1 : R))
 
 theorem zeroLocus_empty_iff_eq_top {I : Ideal R} : zeroLocus (I : Set R) = ∅ ↔ I = ⊤ := by
   constructor
