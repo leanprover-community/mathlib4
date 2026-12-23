@@ -261,7 +261,7 @@ variable [Module S M] [IsScalarTower R S M] [ContinuousSMul S M] [IsLinearTopolo
   {b : σ → S} {D : Derivation R S M} (hb : HasEval b) (f : MvPowerSeries σ R)
 
 theorem hasSum_derivation_aeval (hD : Continuous D) :
-    HasSum (fun j ↦ aeval hb (pderiv j f) • D (b j)) (D (aeval hb f)) := by
+    HasSum (fun j ↦ (f.pderiv j).aeval hb • D (b j)) (D (f.aeval hb)) := by
   classical
   rw [HasSum, ← tendsto_sub_nhds_zero_iff,
     (IsLinearTopology.hasBasis_open_submodule S).tendsto_right_iff]
@@ -280,7 +280,7 @@ theorem hasSum_derivation_aeval (hD : Continuous D) :
     exact (mem_sdiff.mp hj).2 <| ht ((eventually_cofinite.mp hfin).mem_toFinset.mpr h)
 
 theorem derivation_aeval_tsum [T2Space M] (hD : Continuous D) :
-    D (aeval hb f) = ∑' j, aeval hb (pderiv j f) • D (b j) :=
+    D (aeval hb f) = ∑' j, (pderiv j f).aeval hb • D (b j) :=
   (hasSum_derivation_aeval hb f hD).tsum_eq.symm
 
 end Aeval
