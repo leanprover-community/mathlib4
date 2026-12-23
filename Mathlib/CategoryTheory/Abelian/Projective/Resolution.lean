@@ -1,16 +1,13 @@
 /-
 Copyright (c) 2022 Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison, Jakob von Raumer, Joël Riou
+Authors: Julia Himmel, Kim Morrison, Jakob von Raumer, Joël Riou
 -/
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import Mathlib.Tactic.SuppressCompilation
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Abelian categories with enough projectives have projective resolutions

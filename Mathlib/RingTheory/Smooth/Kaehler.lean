@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation of smoothness and `Ω[S⁄R]`
 
@@ -59,8 +56,8 @@ we get an `R`-derivation `P → I` via `x ↦ x - g (f x)`.
 -/
 @[simps]
 def derivationOfSectionOfKerSqZero (f : P →ₐ[R] S)
-    (hf' : (RingHom.ker (f : P →+* S)) ^ 2 = ⊥) (g : S →ₐ[R] P)
-    (hg : f.comp g = AlgHom.id R S) : Derivation R P (RingHom.ker (f : P →+* S)) where
+    (hf' : f.toRingHom.ker ^ 2 = ⊥) (g : S →ₐ[R] P)
+    (hg : f.comp g = AlgHom.id R S) : Derivation R P f.toRingHom.ker where
   toFun x := ⟨x - g (f x), by
     simpa [RingHom.mem_ker, sub_eq_zero] using congr($hg.symm (f x))⟩
   map_add' x y := by simp only [map_add, AddMemClass.mk_add_mk, Subtype.mk.injEq]; ring

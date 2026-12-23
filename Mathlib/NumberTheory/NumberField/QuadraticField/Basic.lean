@@ -13,9 +13,6 @@ import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.Algebra.CharP.Invertible
 import Mathlib.RingTheory.QuadraticAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic fields
 

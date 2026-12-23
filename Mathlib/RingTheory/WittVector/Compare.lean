@@ -24,8 +24,8 @@ of the inverse limit of `ZMod (p^n)`.
 
 ## References
 
-* [Hazewinkel, _Witt Vectors_][Haze09]
-* [Commelin and Lewis, _Formalizing the Ring of Witt Vectors_][CL21]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ theorem zmodEquivTrunc_apply {x : ZMod (p ^ n)} :
   rfl
 
 /-- The following diagram commutes:
-```text
+```code text
           ZMod (p^n) ----------------------------> ZMod (p^m)
             |                                        |
             |                                        |
@@ -107,7 +107,7 @@ theorem commutes_symm' {m : ℕ} (hm : n ≤ m) (x : TruncatedWittVector p m (ZM
   simp
 
 /-- The following diagram commutes:
-```text
+```code text
 TruncatedWittVector p n (ZMod p) ----> TruncatedWittVector p m (ZMod p)
             |                                        |
             |                                        |

@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Order.Ring.Pow
 public import Mathlib.Data.Nat.NthRoot.Defs
 
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring.Basic
-import Mathlib.Tactic.Zify
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Lemmas about `Nat.nthRoot`

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting properties in cochain complexes
 
