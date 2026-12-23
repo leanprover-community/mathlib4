@@ -270,7 +270,6 @@ theorem hasSum_derivation_aeval (hD : Continuous D) :
     (hD.tendsto' 0 0 (map_zero D)).comp hb.tendsto_zero (hN.mem_nhds N.zero_mem)
   filter_upwards [eventually_ge_atTop (eventually_cofinite.mp hfin).toFinset] with t ht
   have hcont := continuous_aeval (R := R) hb
-  -- for fixed `t` the claim is a closed condition on `f`, so it suffices to check polynomials
   refine denseRange_toMvPowerSeries.induction_on f
     ((N.toAddSubgroup.isClosed_of_isOpen hN).preimage (by fun_prop)) fun p ↦ ?_
   simp only [pderiv_coe, aeval_coe, MvPolynomial.derivation_aeval]
