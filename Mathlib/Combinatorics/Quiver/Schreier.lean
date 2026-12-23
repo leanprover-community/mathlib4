@@ -437,6 +437,7 @@ theorem smulPrefunctor_labelling (a : A) :
     smulPrefunctor ι a ⋙q labelling V ι = labelling V ι :=
   rfl
 
+variable (A) in
 /-- If a transitive action on the vertices commutes with the action defining the Schreier
 graph, then the label-preserving prefunctors it induces carry any vertex to any other. When `A`
 is a group these are automorphisms, so this is vertex-transitivity. -/
@@ -450,6 +451,7 @@ section MulAction
 
 variable [Monoid A] [MulAction A V] [SMulCommClass M A V]
 
+variable (A) in
 /-- Acting by the identity is the identity prefunctor. -/
 theorem smulPrefunctor_one : smulPrefunctor ι (1 : A) = .id (SchreierGraph V ι) := by
   refine Prefunctor.ext' (fun X ↦ by simp) (fun X Y ⟨s, hs⟩ ↦ ?_)
@@ -489,14 +491,14 @@ variable {G S : Type*} [Group G] (ι : S → G)
 other. -/
 theorem CayleyGraph.exists_smulPrefunctor_obj_eq (x y : CayleyGraph ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
-  SchreierGraph.exists_smulPrefunctor_obj_eq ι x y
+  SchreierGraph.exists_smulPrefunctor_obj_eq Gᵐᵒᵖ ι x y
 
 /-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication
 carries any coset to any other. -/
 theorem SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal (N : Subgroup G) [N.Normal]
     (x y : SchreierGraph (G ⧸ N) ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
-  SchreierGraph.exists_smulPrefunctor_obj_eq ι x y
+  SchreierGraph.exists_smulPrefunctor_obj_eq Gᵐᵒᵖ ι x y
 
 end Automorphisms
 
