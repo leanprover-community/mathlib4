@@ -34,6 +34,7 @@ To define the ring operations on `WittVector p R`, we need to study the so-calle
 The `p`-adic Witt polynomials are an infinite family of multivariate polynomials
 indexed by a natural number `n`, taking values in an arbitrary ring `R`.
 The variables of these polynomials are indexed by natural numbers.
+The `n`-th Witt polynomial uses only the variables `X 0` through `X n`.
 These polynomials satisfy the property that if
 `c₀ ≡ ω(x₀) (mod p)`, `c₁ ≡ ω(x₁) (mod p)`, `c₂ ≡ ω(x₂) (mod p)`, ..., `cₙ ≡ ω(xₙ) (mod p)`,
 then the `n`th `wittPolynomial` evaluated on the variables `cᵢ`
