@@ -216,8 +216,7 @@ theorem testBit_bit_succ (m b) : ∀ n, testBit (bit b n) (Nat.succ m) = testBit
 
 theorem bitwise_or : bitwise or = lor := by
   ext m n
-  cases m <;> cases n <;>
-    simp [bitwise, natBitwise, lor, Nat.eq_iff_testBit_eq, Bool.and_comm]
+  cases m <;> cases n <;> simp [bitwise, natBitwise, lor, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
 theorem bitwise_and : bitwise and = land := by
   ext m n
