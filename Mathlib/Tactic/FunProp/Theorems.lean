@@ -116,7 +116,7 @@ def LambdaTheorem.getProof (thm : LambdaTheorem) : MetaM Expr := do
 theorem `thmName`. Entries about private theorems are only stored in the private part of the
 `.olean` file: other modules can't access the theorem, so `fun_prop` would fail there with an
 unknown constant error when trying to apply it. -/
-def exportPublicTheorem {α : Type} (thmName : Name) (e : α) : OLeanEntries (Option α) :=
+private def exportPublicTheorem {α : Type} (thmName : Name) (e : α) : OLeanEntries (Option α) :=
   if isPrivateName thmName then ⟨none, none, some e⟩ else .uniform (some e)
 
 /-- Environment extension storing lambda theorems. -/
