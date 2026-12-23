@@ -168,15 +168,15 @@ notation3 "∏' "(...)", "r:67:(scoped f => tprod f (unconditional _)) => r
 notation3 "∑' "(...)", "r:67:(scoped f => tsum f (unconditional _)) => r
 
 @[to_additive]
-lemma hasProd_bot (hL : L.filter = ⊥) (f : β → α) (a : α) :
-    HasProd f a L := by
-  rw [HasProd, hL]
+lemma hasProd_bot (f : β → α) (a : α) :
+    HasProd f a ⊥ := by
+  rw [HasProd, SummationFilter.bot_filter]
   exact tendsto_bot
 
 @[to_additive]
-lemma multipliable_bot (hL : L.filter = ⊥) (f : β → α) :
-    Multipliable f L :=
-  ⟨1, hasProd_bot hL ..⟩
+lemma multipliable_bot (f : β → α) :
+    Multipliable f ⊥ :=
+  ⟨1, hasProd_bot ..⟩
 
 /-- If the summation filter is the trivial filter `⊥`, then the topological product is equal to the
 finite product (which is taken to be 1 if the multiplicative support of `f` is infinite).
@@ -188,15 +188,14 @@ equal to the finite sum (which is taken to be 1 if the support of `f` is infinit
 
 Note that in this case `HasSum f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tsum` is a question of conventions. -/]
-lemma tprod_bot (hL : L.filter = ⊥) (f : β → α) : ∏'[L] b, f b = ∏ᶠ b, f b := by
-  simp only [tprod_def, dite_eq_left (multipliable_bot hL f)]
-  have : L.LeAtTop := L.leAtTop_of_filter_eq_bot hL
-  rw [L.support_eq_univ, Set.inter_univ, Set.mulIndicator_univ]
+lemma tprod_bot (f : β → α) : ∏'[⊥] b, f b = ∏ᶠ b, f b := by
+  simp only [tprod_def, dite_eq_left (multipliable_bot f)]
+  rw [(⊥ : SummationFilter β).support_eq_univ, Set.inter_univ, Set.mulIndicator_univ]
   by_cases hf : (mulSupport f).Finite
   · rw [eq_true_intro hf, ite_eq_left]
     simp only [and_true]
     infer_instance
-  · rwa [ite_eq_right (by tauto), ite_eq_left (hasProd_bot hL _ _), finprod_of_infinite_mulSupport]
+  · rwa [ite_eq_right (by tauto), ite_eq_left (hasProd_bot _ _), finprod_of_infinite_mulSupport]
 
 variable {f : β → α} {a : α} {s : Finset β}
 

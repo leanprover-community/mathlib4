@@ -28,6 +28,7 @@ variable {α β γ : Type*}
 
 /-- A filter on the set of finite subsets of a type `β`. (Used for defining infinite topological
 sums and products, as limits along the given filter of partial sums / products over finsets.) -/
+@[ext]
 structure SummationFilter (β) where
   /-- The filter -/
   filter : Filter (Finset β)
@@ -49,10 +50,16 @@ class NeBot (L : SummationFilter β) : Prop where
 /-- Makes the `NeBot` instance visible to the typeclass machinery. -/
 instance (L : SummationFilter β) [L.NeBot] : L.filter.NeBot := NeBot.ne_bot
 
-lemma neBot_or_eq_bot (L : SummationFilter β) : L.NeBot ∨ L.filter = ⊥ := by
+instance : Bot (SummationFilter β) := ⟨⟨⊥⟩⟩
+
+@[simp] lemma bot_filter : (⊥ : SummationFilter β).filter = ⊥ := rfl
+
+lemma eq_or_neBot (L : SummationFilter β) : L = ⊥ ∨ L.NeBot := by
   by_cases h : L.filter = ⊥
-  · exact .inr h
-  · exact .inl ⟨⟨h⟩⟩
+  · exact .inl (SummationFilter.ext h)
+  · exact .inr ⟨⟨h⟩⟩
+
+instance : (⊥ : SummationFilter β).LeAtTop := ⟨bot_le⟩
 
 section support
 
@@ -80,11 +87,6 @@ lemma support_eq_univ_iff {L : SummationFilter β} :
 
 instance [IsEmpty β] (L : SummationFilter β) : L.LeAtTop :=
   ⟨support_eq_univ_iff.mp <| Subsingleton.elim ..⟩
-
-lemma leAtTop_of_filter_eq_bot (L : SummationFilter β) (hL : L.filter = ⊥) : L.LeAtTop := by
-  have hLs : L.support = Set.univ := by
-    simp [SummationFilter.support, hL]
-  exact ⟨L.support_eq_univ_iff.mp hLs⟩
 
 /-- Decidability instance: useful when working with `Finset` sums / products. -/
 instance (L : SummationFilter β) [L.LeAtTop] : DecidablePred (· ∈ L.support) :=
@@ -136,10 +138,10 @@ for the intended applications, and this avoids requiring a `DecidableEq` instanc
 /-- If `L` has well-defined support, then so does its map along an embedding. -/
 instance (L : SummationFilter β) [HasSupport L] (f : β ↪ γ) : HasSupport (L.map f) := by
   constructor
-  obtain (h | h) := L.neBot_or_eq_bot
+  obtain rfl | h := L.eq_or_neBot
+  · simp
   · simp only [map_filter, eventually_map, Finset.coe_map, image_subset_iff, support_map]
     filter_upwards [L.eventually_le_support] with a using by grind
-  · simp [h]
 
 /-- Pullback of a summation filter along an embedding. -/
 @[simps] noncomputable def comap (L : SummationFilter β) (f : γ ↪ β) : SummationFilter γ where
