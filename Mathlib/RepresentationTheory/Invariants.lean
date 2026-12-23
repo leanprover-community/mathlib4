@@ -78,7 +78,9 @@ def invariants : Submodule k V where
 
 /-- The restricted `k`-module structure on the invariants submodule, registered at priority 1100.
 At `k = ℤ` this wins over `AddCommGroup.toIntModule`, keeping the inferred `Module ℤ` instance on
-`↥(invariants ρ)` uniform with the general-`k` default (both are `Submodule.module`). -/
+`↥(invariants ρ)` uniform with the general-`k` default (both are `Submodule.module`).
+This is a local fix for issue #47740.
+-/
 instance (priority := 1100) invariantsModule : Module k ↥(invariants ρ) := Submodule.module _
 
 @[simp]

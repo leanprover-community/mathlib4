@@ -59,6 +59,7 @@ namespace Coinvariants
 
 instance : AddCommGroup (Coinvariants ρ) := fast_instance% inferInstanceAs <| AddCommGroup (_ ⧸ _)
 
+/-- This is a local fix for issue #47740.-/
 instance (priority := 1100) : Module k (Coinvariants ρ) :=
   fast_instance% inferInstanceAs <| Module k (_ ⧸ _)
 
