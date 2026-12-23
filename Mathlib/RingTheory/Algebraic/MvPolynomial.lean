@@ -66,8 +66,9 @@ theorem transcendental_polynomial_aeval_X (i : σ) {f : R[X]} (hf : Transcendent
   have := transcendental_supported_polynomial_aeval_X R (Set.notMem_empty i) hf
   let g := (Algebra.botEquivOfInjective (MvPolynomial.C_injective σ R)).symm.trans
     (Subalgebra.equivOfEq _ _ supported_empty).symm
-  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g (RingHom.id (MvPolynomial σ R))
-    Function.injective_id (by ext1; rfl), RingHom.id_apply, ← Transcendental]
+  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g.toRingEquiv
+      (RingHom.id (MvPolynomial σ R)) Function.injective_id (by ext1; rfl), RingHom.id_apply,
+    ← Transcendental]
 
 theorem transcendental_polynomial_aeval_X_iff (i : σ) {f : R[X]} :
     Transcendental R (Polynomial.aeval (X i : MvPolynomial σ R) f) ↔ Transcendental R f := by

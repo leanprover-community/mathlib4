@@ -8,7 +8,6 @@ module
 public meta import Mathlib.Tactic.Ring.RingNF
 public import Mathlib.Tactic.Hessenberg.CoeffList
 public import Mathlib.Tactic.Matrix.Parsing
-public import Mathlib.Tactic.Ring.RingNF
 
 meta import Mathlib.Tactic.Hessenberg.CoeffList
 
