@@ -13,11 +13,15 @@ import Mathlib.RingTheory.MvPowerSeries.Equiv
 import Mathlib.RingTheory.PowerSeries.Ideal
 
 /-!
-# Power Series over Regular Local Ring
+# Power series over a regular local ring
 
-In this file we prove that power series and finite variable multi-variable power series
-over regular local rings are again regular.
+In this file we prove that the power series ring, and the multivariate power series ring in
+finitely many variables, over a regular local ring is again a regular local ring.
 
+## Main results
+
+* `MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing`: `MvPowerSeries ι R` is regular local
+  if `R` is and `ι` is finite.
 -/
 
 variable {R : Type*} [CommRing R]
