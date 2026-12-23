@@ -5,17 +5,12 @@ Authors: Mario Carneiro, Emily Riehl, Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Coskeletal
-public import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
-public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
-public import Mathlib.CategoryTheory.Category.ReflQuiv
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import Mathlib.CategoryTheory.Category.Cat.Terminal
+public import Mathlib.CategoryTheory.Category.ReflQuiv
 
 /-!
-
 # The homotopy category of a simplicial set
 
 The homotopy category of a simplicial set is defined as a quotient of the free category on its

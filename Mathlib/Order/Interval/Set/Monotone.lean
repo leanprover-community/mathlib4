@@ -6,8 +6,9 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Data.Set.Monotone
-public import Mathlib.Order.Interval.Set.Disjoint
 public import Mathlib.Order.SuccPred.Archimedean
+
+import Mathlib.Order.Interval.Set.Disjoint
 
 /-!
 # Monotonicity on intervals
@@ -17,7 +18,6 @@ about functions monotone on intervals in `SuccOrder`s.
 -/
 
 public section
-
 
 open Set
 

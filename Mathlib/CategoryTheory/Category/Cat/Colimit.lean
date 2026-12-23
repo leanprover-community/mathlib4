@@ -5,9 +5,9 @@ Authors: Mario Carneiro, Emily Riehl
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialSet.NerveAdjunction
 public import Mathlib.CategoryTheory.Monad.Limits
 
+import Mathlib.AlgebraicTopology.SimplicialSet.NerveAdjunction
 
 /-!
 # The category of small categories has all small colimits.
@@ -20,7 +20,6 @@ homotopy category functor `SSet ⥤ Cat`.
 -/
 
 public section
-
 
 noncomputable section
 

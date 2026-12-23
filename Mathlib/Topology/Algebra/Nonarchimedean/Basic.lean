@@ -5,9 +5,7 @@ Authors: Kevin Buzzard, Johan Commelin, Ashwin Iyengar, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Mathlib.Topology.Algebra.Ring.Basic
 
 /-!
 # Nonarchimedean Topology
@@ -21,10 +19,9 @@ group is nonarchimedean.
 
 ## Definitions
 
-- `NonarchimedeanAddGroup`: nonarchimedean additive group.
-- `NonarchimedeanGroup`: nonarchimedean multiplicative group.
-- `NonarchimedeanRing`: nonarchimedean ring.
-
+* `NonarchimedeanAddGroup`: nonarchimedean additive group.
+* `NonarchimedeanGroup`: nonarchimedean multiplicative group.
+* `NonarchimedeanRing`: nonarchimedean ring.
 -/
 
 public section

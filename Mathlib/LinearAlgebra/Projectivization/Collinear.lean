@@ -6,11 +6,10 @@ Authors: Edison Xie, Bhavik Mehta
 module
 
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
-public import Mathlib.LinearAlgebra.Projectivization.Independence
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+import Mathlib.LinearAlgebra.Projectivization.Independence
 
 /-!
-
 # Collinearity in Projective Space
 
 This file defines collinearity of points in projective space and proves
@@ -24,8 +23,8 @@ the uniqueness of the line through two distinct points.
   line (submodule of dimension 2) containing both points.
 
 ## Tags
-Projective space, collinearity, projective geometry
 
+Projective space, collinearity, projective geometry
 -/
 
 @[expose] public section

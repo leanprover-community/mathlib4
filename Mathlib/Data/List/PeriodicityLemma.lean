@@ -5,9 +5,9 @@ Authors: Štěpán Holub
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Tactic.TacticAnalysis.Declarations
+
+import Mathlib.Algebra.Order.Group.Nat
 
 /-! # Periods of words (Lists)
 
@@ -21,7 +21,6 @@ Equivalent characterizations in terms of indices and modular arithmetic are also
 ## Tags
 
 periodicity lemma, Fine-Wilf theorem, period, periodicity
-
 -/
 
 @[expose] public section
@@ -37,6 +36,7 @@ which can be seen in two equivalent ways:
 · The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
   with offset `p`.
 · The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+
 The definition is given in terms of the self-overlap.
 -/
 def HasPeriod (w : List α) (p : ℕ) : Prop := w <+: take p w ++ w
@@ -69,7 +69,7 @@ lemma hasPeriod_zero (w : List α) : HasPeriod w 0 := by
 
 @[simp]
 lemma hasPeriod_of_length_le (w : List α) (p : ℕ) (large : w.length ≤ p) : HasPeriod w p := by
-  rw [HasPeriod]; simp_all [(take_eq_self_iff w).mpr large]
+  rw [HasPeriod]; simp [(take_eq_self_iff w).mpr large]
 
 lemma hasPeriod_empty (p : ℕ) : HasPeriod ([] : List α) p := by
   simp
@@ -139,7 +139,7 @@ then the resulting word also has a period `p`. -/
 lemma HasPeriod.take_append (p n : ℕ) (w : List α) (dvd : p ∣ n)
     (len : n ≤ w.length) (per : HasPeriod w p) : HasPeriod (take n w ++ w) p := by
   rcases Nat.eq_zero_or_pos p with rfl | p_pos
-  · simp_all [HasPeriod]
+  · simp [HasPeriod]
   rcases Nat.eq_zero_or_pos n with rfl | pos
   · simp_all
   rw [hasPeriod_iff_forall_getElem?_mod]
@@ -204,7 +204,7 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
         exact per_q.drop_of_hasPeriod_add (this ▸ per_p)
       have per_q' : HasPeriod (drop q w) q := by
         apply @HasPeriod.factor _ (take q w) (drop q w) [] q
-        all_goals simp_all
+        simp_all
       have gcd_stable : (p - q).gcd q = p.gcd q := gcd_sub_self_left (le_of_lt q_lt_p)
       have drop_len : q ≤ (drop q w).length := by
         rw [length_drop]
@@ -224,7 +224,5 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
       · exact (gcd_stable ▸ IH).take_append (p.gcd q) q (drop q w)
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
-  decreasing_by
-    all_goals grind
 
 end List

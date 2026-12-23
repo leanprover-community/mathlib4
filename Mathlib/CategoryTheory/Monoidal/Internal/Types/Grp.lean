@@ -1,13 +1,13 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
-public import Mathlib.CategoryTheory.Monoidal.Grp
 public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.CategoryTheory.Monoidal.Grp
+public import Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic
 
 /-!
 # `Grp (Type u) ≌ GrpCat.{u}`

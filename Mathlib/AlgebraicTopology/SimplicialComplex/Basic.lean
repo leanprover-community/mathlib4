@@ -5,12 +5,14 @@ Authors: Bolton Bailey
 -/
 module
 
-public import Mathlib.Order.UpperLower.Relative
-public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.BourbakiWitt
-public import Mathlib.Tactic.NormNum.Ineq
-public import Mathlib.Tactic.NormNum.Pow
+public import Mathlib.Order.UpperLower.Relative
+
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.NormNum.Pow
 
 /-!
 # Abstract Simplicial complexes
@@ -34,11 +36,9 @@ name `Geometry.SimplicialComplex` using affine combinations in another file.
 
 * `s ∈ K` means that `s` is a face of `K`. This notation arises from a `SetLike` instance.
 * `K ≤ L` means that the faces of `K` are faces of `L`.
-
 -/
 
 @[expose] public section
-
 
 open Finset Set
 
@@ -81,7 +81,7 @@ instance : LE (PreAbstractSimplicialComplex ι) where
 instance : LT (PreAbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsConcreteLE (PreAbstractSimplicialComplex ι) where
+instance : IsMemLE (PreAbstractSimplicialComplex ι) where
   le_iff := .rfl
 
 instance : PartialOrder (PreAbstractSimplicialComplex ι) :=
@@ -146,7 +146,6 @@ def map {α β : Type*} [DecidableEq β] (K : PreAbstractSimplicialComplex α) (
 
 end PreAbstractSimplicialComplex
 
-
 /--
 An `AbstractSimplicialComplex` is a `PreAbstractSimplicialComplex` which contains all singletons.
 -/
@@ -205,7 +204,7 @@ instance : LE (AbstractSimplicialComplex ι) where
 instance : LT (AbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsConcreteLE (AbstractSimplicialComplex ι) where
+instance : IsMemLE (AbstractSimplicialComplex ι) where
   le_iff := .rfl
 
 instance : PartialOrder (AbstractSimplicialComplex ι) :=

@@ -6,9 +6,7 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Units.Defs
-public import Mathlib.Algebra.Regular.Defs
 
 /-!
 # Regular elements
@@ -131,7 +129,6 @@ theorem IsRegular.and_of_mul_of_mul (ab : IsRegular (a * b)) (ba : IsRegular (b 
   isRegular_mul_and_mul_iff.mp ⟨ab, ba⟩
 
 end Semigroup
-
 
 section MulOneClass
 

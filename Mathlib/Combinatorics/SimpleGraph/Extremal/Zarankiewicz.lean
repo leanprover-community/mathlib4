@@ -5,10 +5,8 @@ Authors: Mitchell Horner
 -/
 module
 
-public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
@@ -30,7 +28,7 @@ namespace SimpleGraph
 number of edges in a `completeBipartiteGraph (Fin s) (Fin t)`-free bipartite graph with parts of
 size `m` and `n`.
 
-This is the *extremal graph theory* version of the **Zarankiewicz function**. -/
+This is the _extremal graph theory_ version of the **Zarankiewicz function**. -/
 noncomputable def zarankiewicz (m n s t : ℕ) : ℕ :=
   open Classical in
   sup { G : SimpleGraph (Fin m ⊕ Fin n) | G ≤ completeBipartiteGraph (Fin m) (Fin n)
