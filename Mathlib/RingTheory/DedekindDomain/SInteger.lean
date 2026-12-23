@@ -361,6 +361,10 @@ instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
   .of_ker_le (S.unitValuation K) <|
     (S.ker_unitValuation K).trans_le (Subgroup.inclusion_range (unit_mono K S.empty_subset)).ge
 
+variable {S K} in
+/-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
+For the ring of integers of a number field this is the finite generation in
+**Dirichlet's S-unit theorem**. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.integer K)ˣ :=
   let e := unitEquivUnitsInteger S K
   .of_injective (e.symm : _ →* S.unit K) <| EquivLike.injective e.symm
