@@ -41,6 +41,12 @@ The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponen
 -/
 noncomputable def artinSchreier (a : R) : Polynomial R := X ^ ringExpChar R - X - C a
 
+theorem CharZero.artinSchreier_eq [CharZero R] (a : R) : artinSchreier a = - C a := by
+  simp [artinSchreier]
+
+theorem CharTwo.artinSchreier_eq [CharP R 2] (a : R) : artinSchreier a = X ^ 2 + X + C a := by
+  simp [artinSchreier, ringExpChar.eq R 2, CharTwo.sub_eq_add]
+
 section ExpChar
 
 variable (p : ℕ) [ExpChar R p]
