@@ -98,7 +98,7 @@ variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 /-- A locally integrable and polynomially bounded function `f` defines a tempered distribution via
 integration, namely `g ↦ ∫ (x : E), g x • f x ∂μ`. -/
 def ofLocallyIntegrable {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
-    (hf' : f =O[Filter.cocompact E] (‖·‖ ^ k)) : 𝓢'(E, F) :=
+    (hf' : f =O[.cocompact E] (‖·‖ ^ k)) : 𝓢'(E, F) :=
   toPointwiseConvergenceCLM _ _ _ _ <|
     SchwartzMap.mkCLMtoNormedSpace (fun g ↦ ∫ x, g x • f x ∂μ) ?_ ?_ ?_
 where finally
@@ -173,7 +173,7 @@ where finally
 
 @[simp]
 theorem ofLocallyIntegrable_apply {f : E → F} {k : ℕ} (hf : LocallyIntegrable f μ)
-    (hf' : f =O[Filter.cocompact E] (‖·‖ ^ k)) (g : 𝓢(E, ℂ)) :
+    (hf' : f =O[.cocompact E] (‖·‖ ^ k)) (g : 𝓢(E, ℂ)) :
     ofLocallyIntegrable hf hf' g = ∫ x, g x • f x ∂μ := rfl
 
 end TemperedDistribution
