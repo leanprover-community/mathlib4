@@ -287,10 +287,6 @@ theorem dmnot_compl_dmnot_self [DeMorganBiheytingAlgebra α] (x : α) : ∼(∼x
   simp [← himp_bot, ← top_sdiff', dmnot_himp]
 
 @[to_dual]
-theorem dmnot_compl_dmnot_eq_hnot [DeMorganBiheytingAlgebra α] : ∼(∼x)ᶜ = ￢x :=
-  dmnot_compl_dmnot_self x
-
-@[to_dual]
 theorem compl_dmnot_self [DeMorganBiheytingAlgebra α] (x : α) : (∼x)ᶜ = ∼￢x := by
   simp [← dmnot_inj_iff]
 
