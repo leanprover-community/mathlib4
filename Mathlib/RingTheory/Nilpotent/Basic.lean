@@ -219,20 +219,6 @@ section Semiring
 
 variable [Semiring R] {x y : R}
 
-/-- If two elements of a semiring sum to zero and a power of the right one vanishes,
-then the same power of the left one vanishes. -/
-theorem pow_eq_zero_of_add_eq_zero_left {n : ℕ} (h : x + y = 0) (hy : y ^ n = 0) :
-    x ^ n = 0 := by
-  obtain hn | hn := Nat.even_or_odd n
-  · rwa [hn.pow_eq_pow_of_add_eq_zero h]
-  · rwa [eq_zero_iff_eq_zero_of_add_eq_zero (hn.pow_add_pow_eq_zero_of_add_eq_zero h)]
-
-/-- If two elements of a semiring sum to zero and a power of the left one vanishes,
-then the same power of the right one vanishes. -/
-theorem pow_eq_zero_of_add_eq_zero_right {n : ℕ} (h : x + y = 0) (hx : x ^ n = 0) :
-    y ^ n = 0 :=
-  pow_eq_zero_of_add_eq_zero_left (add_eq_zero_comm.mp h) hx
-
 /-- If two elements of a semiring sum to zero and the right one is nilpotent,
 then so is the left one. -/
 theorem IsNilpotent.of_add_eq_zero_left (h : x + y = 0) (hy : IsNilpotent y) :
