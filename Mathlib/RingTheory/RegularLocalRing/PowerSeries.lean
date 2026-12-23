@@ -29,11 +29,9 @@ instance PowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRin
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
   apply le_trans _ ringKrullDim_succ_le_ringKrullDim_powerseries
   rw [← (isRegularLocalRing_iff R).mp ‹_›, ← Nat.cast_one, ← Nat.cast_add, Nat.cast_le,
-    PowerSeries.maximalIdeal_eq_sup]
-  apply ((IsNoetherian.noetherian _).spanFinrank_sup_le (IsNoetherian.noetherian _)).trans
-  apply add_le_add (Ideal.spanFinrank_map_le_of_fg _ (maximalIdeal R).fg_of_isNoetherianRing)
-  exact (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_singleton X)).trans
-    (Set.ncard_singleton X).le
+    ← Ideal.map_comap_of_surjective _ constantCoeff_surj (maximalIdeal R),
+    ← maximalIdeal_eq_comap_constantCoeff]
+  exact spanFinrank_le_spanFinrank_map_constantCoeff_add_one_of_isPrime
 
 public instance MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing [IsRegularLocalRing R]
     {ι : Type*} [Finite ι] : IsRegularLocalRing (MvPowerSeries ι R) := by
