@@ -25,7 +25,7 @@ We also prove lemmas about lattice operations agreeing with set operations.
 
 section defs
 
-variable (A : Type*) (B : outParam Type*) [Membership B A]
+variable (A : Type*) {B : outParam Type*} [Membership B A]
 
 /-- A class to indicate that the infimum on a type corresponds to set intersection. -/
 class IsMemInf [Min A] where
@@ -47,14 +47,14 @@ section instances
 
 variable (A : Type*) {B : Type*}
 
-instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Min A] [IsMemInf A B] :
+instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Min A] [IsMemInf A] :
     SemilatticeInf A where
   inf := (· ⊓ ·)
   inf_le_left := by membership
   inf_le_right := by membership
   le_inf := by membership
 
-instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Max A] [IsMemSup A B] :
+instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Max A] [IsMemSup A] :
     SemilatticeSup A where
   sup := (· ⊔ ·)
   le_sup_left := by membership
@@ -69,7 +69,7 @@ instance [Membership B A] [PartialOrder A] [IsMemLE A B]
 The meet-semilattice induced from a `SetLike` instance by inclusion.
 Note that this constructs a `PartialOrder` instance.
 -/
-@[instance_reducible] def SemilatticeInf.ofSetLike [SetLike A B] [Min A] [IsMemInf A B] :
+@[instance_reducible] def SemilatticeInf.ofSetLike [SetLike A B] [Min A] [IsMemInf A] :
     SemilatticeInf A :=
   let _ := PartialOrder.ofSetLike A
   inferInstance
@@ -78,7 +78,7 @@ Note that this constructs a `PartialOrder` instance.
 The join-semilattice induced from a `SetLike` instance by inclusion.
 Note that this constructs a `PartialOrder` instance.
 -/
-@[instance_reducible] def SemilatticeSup.ofSetLike [SetLike A B] [Max A] [IsMemSup A B] :
+@[instance_reducible] def SemilatticeSup.ofSetLike [SetLike A B] [Max A] [IsMemSup A] :
     SemilatticeSup A :=
   let _ := PartialOrder.ofSetLike A
   inferInstance
