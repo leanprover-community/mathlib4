@@ -10,7 +10,7 @@ as well as tactics that use the former and allow to develop the latter.
 
 ## Installation
 
-You can find detailed instructions to install Lean, mathlib, and supporting tools on [our website](https://leanprover-community.github.io/get_started.html).
+You can find detailed instructions to install Lean, mathlib, and supporting tools on [our website](https://mathlib.org/get_started.html).
 Alternatively, click on the button below to open a GitHub Codespace containing the project.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/leanprover-community/mathlib4)
