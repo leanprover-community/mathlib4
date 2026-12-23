@@ -26,9 +26,9 @@ public noncomputable section
 
 /-- Equivalence between finitely supported functions on `Option α` whose values sum to `n`
 and finitely supported functions on `α` whose values sum to at most `n`. -/
-def Finsupp.optionSubtypeSumEqEquiv (α β : Type*)
-    [AddCommMonoid β] [LinearOrder β] [Sub β] [OrderedSub β] [CanonicallyOrderedAdd β]
-    [AddLeftReflectLE β] (n : β) :
+def Finsupp.optionSubtypeSumEqEquiv (α M : Type*)
+    [AddCommMonoid M] [LinearOrder M] [Sub M] [OrderedSub M] [CanonicallyOrderedAdd M]
+    [AddLeftReflectLE M] (m : M) :
     {g : Option α →₀ β // g.sum (fun _ d ↦ d) = n} ≃ {f : α →₀ β // f.sum (fun _ d ↦ d) ≤ n} where
   toFun g := ⟨g.val.some, by grind [Finsupp.sum_option_index, le_add_left]⟩
   invFun f :=
@@ -61,5 +61,3 @@ local instance (α : Type*) [Finite α] (n : ℕ) : Fintype {f : α →₀ ℕ /
 lemma Finsupp.finCard_degree_le (α : Type*) [Fintype α] (n : ℕ) :
     Fintype.card {f : α →₀ ℕ // f.degree ≤ n} = Nat.choose (Fintype.card α + n) n := by
   simp [← Nat.card_eq_fintype_card, Finsupp.natCard_degree_le α n]
-
-end
