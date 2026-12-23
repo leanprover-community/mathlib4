@@ -5,6 +5,7 @@ Authors: Johan Commelin
 -/
 module
 
+public import Mathlib.Algebra.Algebra.IsSimpleRing
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Algebraic.Defs
 public import Mathlib.RingTheory.Polynomial.Tower
@@ -323,13 +324,13 @@ theorem AlgEquiv.isAlgebraic_iff (e : A ≃ₐ[R] B) :
 
 end
 
-theorem isAlgebraic_algebraMap_iff {a : S} (h : Function.Injective (algebraMap S A)) :
+theorem isAlgebraic_algebraMap_iff {a : S} [FaithfulSMul S A] :
     IsAlgebraic R (algebraMap S A a) ↔ IsAlgebraic R a :=
-  isAlgebraic_algHom_iff (IsScalarTower.toAlgHom R S A) h
+  isAlgebraic_algHom_iff (IsScalarTower.toAlgHom R S A) (FaithfulSMul.algebraMap_injective S A)
 
-theorem transcendental_algebraMap_iff {a : S} (h : Function.Injective (algebraMap S A)) :
+theorem transcendental_algebraMap_iff {a : S} [FaithfulSMul S A] :
     Transcendental R (algebraMap S A a) ↔ Transcendental R a := by
-  simp_rw [Transcendental, isAlgebraic_algebraMap_iff h]
+  simp_rw [Transcendental, isAlgebraic_algebraMap_iff]
 
 namespace Subalgebra
 
@@ -406,13 +407,14 @@ section CommRing
 variable [CommRing R] [CommRing S] [Ring A]
 variable [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
 
+variable (S) in
 /-- If `x` is algebraic over `R`, then `x` is algebraic over `S` when `S` is an extension of `R`,
   and the map from `R` to `S` is injective. -/
-theorem IsAlgebraic.extendScalars (hinj : Function.Injective (algebraMap R S)) {x : A}
+theorem IsAlgebraic.extendScalars [FaithfulSMul R S] {x : A}
     (A_alg : IsAlgebraic R x) : IsAlgebraic S x :=
   let ⟨p, hp₁, hp₂⟩ := A_alg
   ⟨p.map (algebraMap _ _), by
-    rwa [Ne, ← degree_eq_bot, degree_map_eq_of_injective hinj, degree_eq_bot], by simpa⟩
+    rwa [Polynomial.map_ne_zero_iff (FaithfulSMul.algebraMap_injective R S)], by simpa⟩
 
 /-- A special case of `IsAlgebraic.extendScalars`. This is extracted as a theorem
   because in some cases `IsAlgebraic.extendScalars` will just runs out of memory. -/
@@ -420,13 +422,15 @@ theorem IsAlgebraic.tower_top_of_subalgebra_le
     {A B : Subalgebra R S} (hle : A ≤ B) {x : S}
     (h : IsAlgebraic A x) : IsAlgebraic B x := by
   let : Algebra A B := (Subalgebra.inclusion hle).toAlgebra
+  have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr
+    (Subalgebra.inclusion_injective hle)
   have : IsScalarTower A B S := .of_algebraMap_eq fun _ ↦ rfl
-  exact h.extendScalars (Subalgebra.inclusion_injective hle)
+  exact h.extendScalars B
 
 /-- If `x` is transcendental over `S`, then `x` is transcendental over `R` when `S` is an extension
   of `R`, and the map from `R` to `S` is injective. -/
-theorem Transcendental.restrictScalars (hinj : Function.Injective (algebraMap R S)) {x : A}
-    (h : Transcendental S x) : Transcendental R x := fun H ↦ h (H.extendScalars hinj)
+theorem Transcendental.restrictScalars [FaithfulSMul R S] {x : A}
+    (h : Transcendental S x) : Transcendental R x := fun H ↦ h (H.extendScalars S)
 
 /-- A special case of `Transcendental.restrictScalars`. This is extracted as a theorem
   because in some cases `Transcendental.restrictScalars` will just runs out of memory. -/
@@ -435,17 +439,19 @@ theorem Transcendental.of_tower_top_of_subalgebra_le
     (h : Transcendental B x) : Transcendental A x :=
   fun H ↦ h (H.tower_top_of_subalgebra_le hle)
 
+variable (R) in
 /-- If A is an algebraic algebra over R, then A is algebraic over S when S is an extension of R,
   and the map from `R` to `S` is injective. -/
-theorem Algebra.IsAlgebraic.extendScalars (hinj : Function.Injective (algebraMap R S))
+theorem Algebra.IsAlgebraic.extendScalars [FaithfulSMul R S]
     [Algebra.IsAlgebraic R A] : Algebra.IsAlgebraic S A :=
-  ⟨fun _ ↦ (Algebra.IsAlgebraic.isAlgebraic _).extendScalars hinj⟩
+  ⟨fun _ ↦ (Algebra.IsAlgebraic.isAlgebraic (R := R) _).extendScalars S⟩
 
+variable (A) in
 theorem Algebra.IsAlgebraic.tower_bot_of_injective [Algebra.IsAlgebraic R A]
-    (hinj : Function.Injective (algebraMap S A)) :
+    [FaithfulSMul S A] :
     Algebra.IsAlgebraic R S where
   isAlgebraic x := by
-    simpa [isAlgebraic_algebraMap_iff hinj] using isAlgebraic (R := R) (A := A) (algebraMap _ _ x)
+    simpa [isAlgebraic_algebraMap_iff] using isAlgebraic (R := R) (A := A) (algebraMap _ _ x)
 
 end CommRing
 
@@ -459,7 +465,7 @@ variable (L)
 @[stacks 09GF "part one"]
 theorem IsAlgebraic.tower_top {x : A} (A_alg : IsAlgebraic K x) :
     IsAlgebraic L x :=
-  A_alg.extendScalars (algebraMap K L).injective
+  A_alg.extendScalars L
 
 variable {L} (K) in
 /-- If `x` is transcendental over `L`, then `x` is transcendental over `K` when
@@ -470,7 +476,7 @@ theorem Transcendental.of_tower_top {x : A} (h : Transcendental L x) :
 /-- If A is an algebraic algebra over K, then A is algebraic over L when L is an extension of K -/
 @[stacks 09GF "part two"]
 theorem Algebra.IsAlgebraic.tower_top [Algebra.IsAlgebraic K A] : Algebra.IsAlgebraic L A :=
-  Algebra.IsAlgebraic.extendScalars (algebraMap K L).injective
+  Algebra.IsAlgebraic.extendScalars K
 
 variable (K) (A)
 
@@ -478,7 +484,7 @@ theorem Algebra.IsAlgebraic.tower_bot (K L A : Type*) [CommRing K] [Field L] [Ri
     [Algebra K L] [Algebra L A] [Algebra K A] [IsScalarTower K L A]
     [Nontrivial A] [Algebra.IsAlgebraic K A] :
     Algebra.IsAlgebraic K L :=
-  tower_bot_of_injective (algebraMap L A).injective
+  tower_bot_of_injective A
 
 end Field
 
