@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryFan
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructors for combining (co)fans
 
@@ -46,7 +43,7 @@ abbrev combPairHoms : (i : ι₁ ⊕ ι₂) → bc.pt ⟶ Sum.elim f₁ f₂ i
 
 variable {c₁ c₂ bc}
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] Sum.elim in
 /-- If `c₁` and `c₂` are limit fans and `bc` is a limit binary fan on their cone
 points, then the fan constructed from `combPairHoms` is a limit cone. -/
 def combPairIsLimit : IsLimit (Fan.mk bc.pt (combPairHoms c₁ c₂ bc)) :=
@@ -56,8 +53,9 @@ def combPairIsLimit : IsLimit (Fan.mk bc.pt (combPairHoms c₁ c₂ bc)) :=
       · exact Fan.IsLimit.lift h₁ (fun a ↦ s.proj (.inl a))
       · exact Fan.IsLimit.lift h₂ (fun a ↦ s.proj (.inr a)))
     (fun s w ↦ by
-      cases w <;>
-      · simp only [fan_mk_proj, combPairHoms]
+      cases w
+      all_goals
+        simp only [fan_mk_proj, combPairHoms]
         erw [← Category.assoc, h.fac]
         simp only [mk_π_app, IsLimit.fac])
     (fun s m hm ↦ Fan.IsLimit.hom_ext h _ _ <| fun w ↦ by
@@ -82,7 +80,7 @@ abbrev combPairHoms : (i : ι₁ ⊕ ι₂) → Sum.elim f₁ f₂ i ⟶ bc.pt
 
 variable {c₁ c₂ bc}
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] Sum.elim in
 /-- If `c₁` and `c₂` are colimit cofans and `bc` is a colimit binary cofan on their cocone
 points, then the cofan constructed from `combPairHoms` is a colimit cocone. -/
 def combPairIsColimit : IsColimit (Cofan.mk bc.pt (combPairHoms c₁ c₂ bc)) :=
@@ -92,8 +90,9 @@ def combPairIsColimit : IsColimit (Cofan.mk bc.pt (combPairHoms c₁ c₂ bc)) :
       · exact Cofan.IsColimit.desc h₁ (fun a ↦ s.inj (.inl a))
       · exact Cofan.IsColimit.desc h₂ (fun a ↦ s.inj (.inr a)))
     (fun s w ↦ by
-      cases w <;>
-      · simp only [cofan_mk_inj, combPairHoms, Category.assoc]
+      cases w
+      all_goals
+        simp only [cofan_mk_inj, combPairHoms, Category.assoc]
         erw [h.fac]
         simp only [Cofan.mk_ι_app, Cofan.IsColimit.fac])
     (fun s m hm ↦ Cofan.IsColimit.hom_ext h _ _ <| fun w ↦ by

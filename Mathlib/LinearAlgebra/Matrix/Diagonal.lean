@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Diagonal matrices
 
@@ -25,7 +22,6 @@ matrix, diagonal, linear map
 -/
 
 public section
-
 
 open LinearMap Matrix Set Submodule Matrix
 

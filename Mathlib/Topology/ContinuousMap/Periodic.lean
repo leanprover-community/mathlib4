@@ -21,7 +21,7 @@ section Periodicity
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-! ### Summing translates of a function -/
+/-! ## Summing translates of a function -/
 
 /-- Summing the translates of `f` by `ℤ • p` gives a map which is periodic with period `p`.
 (This is true without any convergence conditions, since if the sum doesn't converge it is taken to
@@ -35,10 +35,10 @@ theorem periodic_tsum_comp_add_zsmul [AddCommGroup X] [ContinuousAdd X] [AddComm
     -- This `have` unfolds the function composition in `Equiv.summable_iff`.
     have : Summable fun (c : ℤ) => f.comp (ContinuousMap.addRight (Equiv.addRight 1 c • p)) :=
       (Equiv.addRight (1 : ℤ)).summable_iff.mpr h
-    simp_rw [← tsum_apply h, ← tsum_apply this]
+    simp_rw [tsum_apply h, tsum_apply this]
     simp [Equiv.coe_addRight, comp_apply, add_one_zsmul, add_comm (_ • p) p, ← add_assoc]
   · rw [tsum_eq_zero_of_not_summable h]
-    simp only [coe_zero, Pi.zero_apply]
+    simp
 
 end Periodicity
 

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 public import Mathlib.CategoryTheory.Limits.Unit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits and colimits in comma categories
 
@@ -24,7 +21,6 @@ The duals of all the above are also given.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -212,12 +208,9 @@ end Comma
 
 namespace Arrow
 
-set_option backward.isDefEq.respectTransparency false in
 instance hasLimit (F : J ⥤ Arrow T) [i₁ : HasLimit (F ⋙ leftFunc)] [i₂ : HasLimit (F ⋙ rightFunc)] :
     HasLimit F := by
-  have : HasLimit (F ⋙ Comma.fst _ _) := i₁
-  have : HasLimit (F ⋙ Comma.snd _ _) := i₂
-  apply Comma.hasLimit
+  apply +allowSynthFailures Comma.hasLimit <;> assumption
 
 instance hasLimitsOfShape [HasLimitsOfShape J T] : HasLimitsOfShape J (Arrow T) where
 
@@ -227,12 +220,9 @@ instance hasFiniteLimits [HasFiniteLimits T] : HasFiniteLimits (Arrow T) where
 instance hasLimits [HasLimits T] : HasLimits (Arrow T) :=
   ⟨fun _ _ => inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency false in
 instance hasColimit (F : J ⥤ Arrow T) [i₁ : HasColimit (F ⋙ leftFunc)]
     [i₂ : HasColimit (F ⋙ rightFunc)] : HasColimit F := by
-  have : HasColimit (F ⋙ Comma.fst _ _) := i₁
-  have : HasColimit (F ⋙ Comma.snd _ _) := i₂
-  apply Comma.hasColimit
+  apply +allowSynthFailures Comma.hasColimit <;> assumption
 
 instance hasColimitsOfShape [HasColimitsOfShape J T] : HasColimitsOfShape J (Arrow T) where
 

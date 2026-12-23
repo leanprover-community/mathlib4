@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.Prime
 public import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals over a ring
 
@@ -28,7 +25,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 -/
 
 public section
-
 
 universe u v w
 

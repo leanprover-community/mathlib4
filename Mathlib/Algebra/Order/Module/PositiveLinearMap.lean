@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
-import Mathlib.Algebra.Group.FunLike
-
 /-! # Positive linear maps
 
 This file defines positive linear maps as a linear map that is also an order homomorphism.
@@ -48,8 +46,8 @@ variable {F R E₁ E₂ : Type*} [Semiring R]
   [OrderHomClass F E₁ E₂]
 
 /-- Reinterpret an element of a type of positive linear maps as a positive linear map. -/
-def PositiveLinearMap.ofClass (f : F) : E₁ →ₚ[R] E₂ :=
-  { (f : E₁ →ₗ[R] E₂), (f : E₁ →o E₂) with }
+protected def PositiveLinearMap.ofClass (f : F) : E₁ →ₚ[R] E₂ :=
+  { (f : E₁ →ₗ[R] E₂), OrderHom.ofClass f with }
 
 @[deprecated (since := "2026-06-10")]
 alias PositiveLinearMapClass.toPositiveLinearMap := PositiveLinearMap.ofClass

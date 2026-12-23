@@ -9,9 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Prod
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.Data.Int.Cast.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semiring, ring etc. structures on `R × S`
 
@@ -28,15 +25,22 @@ trivial `simp` lemmas, and define the following operations on `RingHom`s and sim
 
 @[expose] public section
 
-
 variable {R R' S S' T : Type*}
 
 namespace Prod
 
+instance instLeftDistribClass
+    [Mul R] [Mul S] [Add R] [Add S] [LeftDistribClass R] [LeftDistribClass S] :
+    LeftDistribClass (R × S) where
+  left_distrib _ _ _ := by ext <;> exact left_distrib ..
+
+instance instRightDistribClass
+    [Mul R] [Mul S] [Add R] [Add S] [RightDistribClass R] [RightDistribClass S] :
+    RightDistribClass (R × S) where
+  right_distrib _ _ _ := by ext <;> exact right_distrib ..
+
 /-- Product of two distributive types is distributive. -/
 instance instDistrib [Distrib R] [Distrib S] : Distrib (R × S) where
-  left_distrib _ _ _ := by ext <;> exact left_distrib ..
-  right_distrib _ _ _ := by ext <;> exact right_distrib ..
 
 /-- Product of two `NonUnitalNonAssocSemiring`s is a `NonUnitalNonAssocSemiring`. -/
 instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring R] [NonUnitalNonAssocSemiring S] :
@@ -278,13 +282,23 @@ theorem coe_prodComm_symm : ⇑(prodComm : R × S ≃+* S × R).symm = Prod.swap
 theorem prodComm_trans_prodComm : (prodComm : R × S ≃+* S × R).trans prodComm = .refl _ := rfl
 
 @[simp]
+theorem fst_comp_toRingHom_prodComm :
+    (RingHom.fst S R).comp prodComm.toRingHom = RingHom.snd R S :=
+  RingHom.ext fun _ => rfl
+
+@[deprecated fst_comp_toRingHom_prodComm +typeChanged (since := "2026-12-09")]
 theorem fst_comp_coe_prodComm :
-    (RingHom.fst S R).comp ↑(prodComm : R × S ≃+* S × R) = RingHom.snd R S :=
+    (RingHom.fst S R).comp (.ofClass prodComm) = RingHom.snd R S :=
   RingHom.ext fun _ => rfl
 
 @[simp]
+theorem snd_comp_toRingHom_prodComm :
+    (RingHom.snd S R).comp prodComm.toRingHom = RingHom.fst R S :=
+  RingHom.ext fun _ => rfl
+
+@[deprecated snd_comp_toRingHom_prodComm +typeChanged (since := "2026-12-09")]
 theorem snd_comp_coe_prodComm :
-    (RingHom.snd S R).comp ↑(prodComm : R × S ≃+* S × R) = RingHom.fst R S :=
+    (RingHom.snd S R).comp (.ofClass prodComm) = RingHom.fst R S :=
   RingHom.ext fun _ => rfl
 
 section

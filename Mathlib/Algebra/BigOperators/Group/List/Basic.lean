@@ -16,10 +16,6 @@ public import Mathlib.Data.List.TakeDrop
 public import Mathlib.Order.Basic
 
 import Mathlib.Algebra.Divisibility.Basic
-import Mathlib.Algebra.Group.Commute.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Sums and products from lists
@@ -511,7 +507,6 @@ lemma drop_sum_flatten (L : List (List α)) (i : ℕ) :
   · cases i <;> simp [*]
 
 end List
-
 
 namespace List
 

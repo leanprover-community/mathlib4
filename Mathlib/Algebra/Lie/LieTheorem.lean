@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.Weights.Basic
 
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie's theorem for Solvable Lie algebras.
 
@@ -28,10 +25,12 @@ section
 
 /-
 The following variables generalize the setting where:
+
 - `R` is a principal ideal domain of characteristic zero,
 - `L` is a Lie algebra over `R`,
 - `V` is a Lie algebra module over `L`
 - `A` is a Lie ideal of `L`.
+
 Besides generalizing, it also make the proof of `lie_stable` syntactically smoother.
 -/
 variable {R L A V : Type*} [CommRing R]
@@ -130,8 +129,7 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
     apply iSup_le
     intro i x hx
     simp only [Module.End.mem_maxGenEigenspace, zero_smul, sub_zero]
-    induction i using Nat.strong_induction_on generalizing x
-    next i ih =>
+    induction i using Nat.strong_induction_on generalizing x with | ind i ih
     obtain rfl | hi := eq_or_ne i 0
     · simp_all [U']
     obtain ⟨j, hj, hj'⟩ := key i hi

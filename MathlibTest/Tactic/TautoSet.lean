@@ -6,8 +6,10 @@ Authors: Lenny Taelman
 module
 import Mathlib.Tactic.TautoSet
 
-variable {α : Type} {A B C D E : Set α}
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+variable {α : Type} {A B C D E : Set α}
 
 example (h : B ∪ C ⊆ A ∪ A) : B ⊆ A := by tauto_set
 example (h : B ∩ B ∩ C ⊇ A) : A ⊆ B := by tauto_set
@@ -87,8 +89,6 @@ example : ∀ x : ℕ, x ≠ 0 → x = x := by
   have : ({x} : Set Nat) ⊆ Set.univ := by
     tauto_set
   rfl
-
-
 
 /-
   Examples from the Matroid Decomposition Theorem Verification,
