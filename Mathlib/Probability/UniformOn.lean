@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.ConditionalProbability
 
-
 /-!
 # Classical probability
 
@@ -37,7 +36,6 @@ predicates.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

@@ -6,7 +6,8 @@ Authors: Mario Carneiro, Johannes Hölzl, Patrick Massot
 module
 
 public import Mathlib.Data.Set.Image
-public import Mathlib.Data.Sum.Basic
+
+import Mathlib.Data.Sum.Basic
 
 /-!
 # Sets in product and pi types
@@ -27,13 +28,11 @@ This file contains basic results on the following notions, which are defined in 
 
 @[expose] public section
 
-
 open Function
 
 namespace Set
 
 /-! ### Cartesian binary product of sets -/
-
 
 section Prod
 
@@ -335,7 +334,6 @@ theorem prod_eq_prod_iff_of_nonempty (h : (s ×ˢ t).Nonempty) :
       snd_image_prod h.1 t, ← snd_image_prod h₁.1 t₁, heq]
   · grind
 
-
 theorem prod_eq_prod_iff :
     s ×ˢ t = s₁ ×ˢ t₁ ↔ s = s₁ ∧ t = t₁ ∨ (s = ∅ ∨ t = ∅) ∧ (s₁ = ∅ ∨ t₁ = ∅) := by
   symm
@@ -345,7 +343,7 @@ theorem prod_eq_prod_iff :
     rintro ⟨rfl, rfl⟩
     exact prod_eq_empty_iff.mp h
   rw [prod_eq_prod_iff_of_nonempty h]
-  rw [nonempty_iff_ne_empty, Ne, prod_eq_empty_iff] at h
+  rw [← ne_empty_iff_nonempty, Ne, prod_eq_empty_iff] at h
   simp_rw [h, false_and, or_false]
 
 @[simp]
@@ -412,7 +410,6 @@ In this section we prove some lemmas about the diagonal set `{p | p.1 = p.2}` an
 `fun x ↦ (x, x)`.
 -/
 
-
 section Diagonal
 
 variable {α : Type*} {s t : Set α}
@@ -472,10 +469,10 @@ open Set
 
 variable {X Y Z}
 
-/-- The fiber product $X \times_Y Z$. -/
+/-- The fiber product $`X \times_Y Z`. -/
 abbrev Function.Pullback (f : X → Y) (g : Z → Y) := {p : X × Z // f p.1 = g p.2}
 
-/-- The fiber product $X \times_Y X$. -/
+/-- The fiber product $`X \times_Y X`. -/
 abbrev Function.PullbackSelf (f : X → Y) := f.Pullback f
 
 /-- The projection from the fiber product to the first factor. -/
@@ -486,43 +483,52 @@ def Function.Pullback.snd {f : X → Y} {g : Z → Y} (p : f.Pullback g) : Z := 
 
 open Function.Pullback in
 lemma Function.pullback_comm_sq (f : X → Y) (g : Z → Y) :
-    f ∘ @fst X Y Z f g = g ∘ @snd X Y Z f g := funext fun p ↦ p.2
+    f ∘ @fst X Y Z f g = g ∘ @snd X Y Z f g := funext fun p ↦ p.property
 
-/-- The diagonal map $\Delta: X \to X \times_Y X$. -/
+/-- The diagonal map $`\Delta: X \to X \times_Y X`. -/
 @[simps]
 def toPullbackDiag (f : X → Y) (x : X) : f.Pullback f := ⟨(x, x), rfl⟩
 
-/-- The diagonal $\Delta(X) \subseteq X \times_Y X$. -/
+/-- The diagonal $`\Delta(X) \subseteq X \times_Y X`. -/
 def Function.pullbackDiagonal (f : X → Y) : Set (f.Pullback f) := {p | p.fst = p.snd}
 
-/-- Three functions between the three pairs of spaces $X_i, Y_i, Z_i$ that are compatible
-  induce a function $X_1 \times_{Y_1} Z_1 \to X_2 \times_{Y_2} Z_2$. -/
+/-- Three functions between the three pairs of spaces $`X_i, Y_i, Z_i` that are compatible
+  induce a function $`X_1 \times_{Y_1} Z_1 \to X_2 \times_{Y_2} Z_2`. -/
 def Function.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
     {f₁ : X₁ → Y₁} {g₁ : Z₁ → Y₁} {f₂ : X₂ → Y₂} {g₂ : Z₂ → Y₂}
     (mapX : X₁ → X₂) (mapY : Y₁ → Y₂) (mapZ : Z₁ → Z₂)
     (commX : f₂ ∘ mapX = mapY ∘ f₁) (commZ : g₂ ∘ mapZ = mapY ∘ g₁)
     (p : f₁.Pullback g₁) : f₂.Pullback g₂ :=
   ⟨(mapX p.fst, mapZ p.snd),
-    (congr_fun commX _).trans <| (congr_arg mapY p.2).trans <| congr_fun commZ.symm _⟩
+    (congr_fun commX _).trans <| (congr_arg mapY p.property).trans <| congr_fun commZ.symm _⟩
 
 open Function.Pullback in
-/-- The projection $(X \times_Y Z) \times_Z (X \times_Y Z) \to X \times_Y X$. -/
-def Function.PullbackSelf.map_fst {f : X → Y} {g : Z → Y} :
+/-- The projection $`(X \times_Y Z) \times_Z (X \times_Y Z) \to X \times_Y X`. -/
+def Function.PullbackSelf.mapFst {f : X → Y} {g : Z → Y} :
     (@snd X Y Z f g).PullbackSelf → f.PullbackSelf :=
   mapPullback fst g fst (pullback_comm_sq f g) (pullback_comm_sq f g)
 
+@[deprecated (since := "2026-12-21")]
+alias Function.PullbackSelf.map_fst := Function.PullbackSelf.mapFst
+
 open Function.Pullback in
-/-- The projection $(X \times_Y Z) \times_X (X \times_Y Z) \to Z \times_Y Z$. -/
-def Function.PullbackSelf.map_snd {f : X → Y} {g : Z → Y} :
+/-- The projection $`(X \times_Y Z) \times_X (X \times_Y Z) \to Z \times_Y Z`. -/
+def Function.PullbackSelf.mapSnd {f : X → Y} {g : Z → Y} :
     (@fst X Y Z f g).PullbackSelf → g.PullbackSelf :=
   mapPullback snd f snd (pullback_comm_sq f g).symm (pullback_comm_sq f g).symm
 
+@[deprecated (since := "2026-12-21")]
+alias Function.PullbackSelf.map_snd := Function.PullbackSelf.mapSnd
+
 open Function.PullbackSelf Function.Pullback
-theorem preimage_map_fst_pullbackDiagonal {f : X → Y} {g : Z → Y} :
-    @map_fst X Y Z f g ⁻¹' pullbackDiagonal f = pullbackDiagonal (@snd X Y Z f g) := by
+theorem preimage_mapFst_pullbackDiagonal {f : X → Y} {g : Z → Y} :
+    @mapFst X Y Z f g ⁻¹' pullbackDiagonal f = pullbackDiagonal (@snd X Y Z f g) := by
   ext ⟨⟨p₁, p₂⟩, he⟩
   simp_rw [pullbackDiagonal, mem_ofPred, Subtype.ext_iff, Prod.ext_iff]
   exact (and_iff_left he).symm
+
+@[deprecated (since := "2026-12-21")]
+alias preimage_map_fst_pullbackDiagonal := preimage_mapFst_pullbackDiagonal
 
 theorem Function.Injective.preimage_pullbackDiagonal {f : X → Y} {g : Z → X} (inj : g.Injective) :
     mapPullback g id g (by rfl) (by rfl) ⁻¹' pullbackDiagonal f = pullbackDiagonal (f ∘ g) :=
@@ -614,7 +620,6 @@ theorem offDiag_insert (ha : a ∉ s) : (insert a s).offDiag = s.offDiag ∪ {a}
 end OffDiag
 
 /-! ### Cartesian set-indexed product of sets -/
-
 
 section Pi
 
@@ -722,9 +727,10 @@ theorem pi_if {p : ι → Prop} [h : DecidablePred p] (s : Set ι) (t₁ t₂ : 
       pi ({ i ∈ s | p i }) t₁ ∩ pi ({ i ∈ s | ¬p i }) t₂ := by
   ext f
   refine ⟨fun h => ?_, ?_⟩
-  · constructor <;>
-      · rintro i ⟨his, hpi⟩
-        simpa [*] using h i
+  · constructor
+    all_goals
+      rintro i ⟨his, hpi⟩
+      simpa [*] using h i
   · rintro ⟨ht₁, ht₂⟩ i his
     by_cases p i <;> simp_all
 
@@ -843,7 +849,7 @@ theorem univ_pi_eq_singleton_iff {a} : pi univ t = {a} ↔ ∀ i, t i = {a i} :=
 theorem pi_subset_pi_iff : pi s t₁ ⊆ pi s t₂ ↔ (∀ i ∈ s, t₁ i ⊆ t₂ i) ∨ pi s t₁ = ∅ := by
   refine
     ⟨fun h => or_iff_not_imp_right.2 ?_, fun h => h.elim pi_mono fun h' => h'.symm ▸ empty_subset _⟩
-  rw [← Ne, ← nonempty_iff_ne_empty]
+  rw [← Ne, ne_empty_iff_nonempty]
   intro hne i hi
   simpa only [eval_image_pi hi hne, eval_image_pi hi (hne.mono h)] using
     image_mono (f := fun f : ∀ i, α i => f i) h
@@ -985,7 +991,7 @@ end graphOn
 
 /-! ### Vertical line test -/
 
-/-- **Vertical line test** for functions.
+/-- *Vertical line test* for functions.
 
 Let `f : α → β × γ` be a function to a product. Assume that `f` is surjective on the first factor
 and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` at most once.
@@ -1000,7 +1006,7 @@ lemma exists_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjective (Pr
   rintro ⟨g, rfl⟩
   exact hf _ _ (hf₁ (f g).1).choose_spec
 
-/-- **Line test** for equivalences.
+/-- *Line test* for equivalences.
 
 Let `f : α → β × γ` be a homomorphism to a product of monoids. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` and every
@@ -1021,7 +1027,7 @@ lemma exists_equiv_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjecti
     left_inv := fun h ↦ by rw [← he₁₂]
     right_inv := fun i ↦ by rw [he₁₂] }, he₁⟩
 
-/-- **Vertical line test** for functions.
+/-- *Vertical line test* for functions.
 
 Let `s : Set (β × γ)` be a set in a product. Assume that `s` maps bijectively to the first factor.
 Then `s` is the graph of some function `f : β → γ`. -/

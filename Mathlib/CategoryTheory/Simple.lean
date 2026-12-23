@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -32,7 +32,6 @@ We show that any simple object is indecomposable.
 -/
 
 public section
-
 
 noncomputable section
 

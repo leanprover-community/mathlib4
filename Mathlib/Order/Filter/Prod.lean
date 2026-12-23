@@ -14,22 +14,21 @@ In this file we prove some basic properties of `f ×ˢ g` and `Filter.coprod f g
 of two filters is the largest filter `l` such that `Filter.Tendsto Prod.fst l f` and
 `Filter.Tendsto Prod.snd l g`.
 
-## Implementation details
+## Implementation notes
 
 The product filter cannot be defined using the monad structure on filters. For example:
 
-```lean
+```code lean
 F := do {x ← seq, y ← top, return (x, y)}
 G := do {y ← top, x ← seq, return (x, y)}
 ```
 hence:
-```lean
+```code lean
 s ∈ F  ↔  ∃ n, [n..∞] × univ ⊆ s
 s ∈ G  ↔  ∀ i:ℕ, ∃ n, [n..∞] × {i} ⊆ s
 ```
 Now `⋃ i, [i..∞] × {i}` is in `G` but not in `F`.
 As product filter we want to have `F` as result.
-
 -/
 
 public section

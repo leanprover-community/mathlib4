@@ -23,11 +23,9 @@ definition is a quotient module of `I`, but the alternative definition as an ide
 also given, and the two are `R`-equivalent as in `Ideal.cotangentEquivIdeal`.
 
 Additional support is also given to the cotangent space `m ⧸ m ^ 2` of a local ring.
-
 -/
 
 @[expose] public section
-
 
 namespace Ideal
 
@@ -78,7 +76,7 @@ theorem cotangent_subsingleton_iff : Subsingleton I.Cotangent ↔ IsIdempotentEl
     exact fun x hx => (I.toCotangent_eq_zero ⟨x, hx⟩).mp (Subsingleton.elim _ _)
   · exact fun e =>
       ⟨fun x y =>
-        Quotient.inductionOn₂' x y fun x y =>
+        Quotient.inductionOn₂ x y fun x y =>
           I.toCotangent_eq.mpr <| ((pow_two I).trans e).symm ▸ I.sub_mem x.prop y.prop⟩
 
 /-- The inclusion map `I ⧸ I ^ 2` to `R ⧸ I ^ 2`. -/
@@ -107,11 +105,11 @@ lemma Cotangent.smul_eq_zero_of_mem {I : Ideal R}
     {x} (hx : x ∈ I) (m : I.Cotangent) : x • m = 0 := by
   obtain ⟨m, rfl⟩ := Ideal.toCotangent_surjective _ m
   rw [← map_smul, Ideal.toCotangent_eq_zero, pow_two]
-  exact Ideal.mul_mem_mul hx m.2
+  exact Ideal.mul_mem_mul hx m.property
 
 lemma isTorsionBySet_cotangent :
     Module.IsTorsionBySet R I.Cotangent I :=
-  fun m x ↦ m.smul_eq_zero_of_mem x.2
+  fun m x ↦ m.smul_eq_zero_of_mem x.property
 
 /-- `I ⧸ I ^ 2` as an ideal of `R ⧸ I ^ 2`. -/
 def cotangentIdeal (I : Ideal R) : Ideal (R ⧸ I ^ 2) :=
@@ -201,7 +199,7 @@ def quotCotangent : (R ⧸ I ^ 2) ⧸ I.cotangentIdeal ≃+* R ⧸ I := by
 
 attribute [local implicit_reducible] Submodule.restrictScalars in
 /-- The map `I/I² → J/J²` if `I ≤ f⁻¹(J)`. -/
-def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f) :
+def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f.toRingHom) :
     I₁.Cotangent →ₗ[R] I₂.Cotangent := by
   refine Submodule.mapQ ((I₁ • ⊤ : Submodule A I₁).restrictScalars R)
     ((I₂ • ⊤ : Submodule B I₂).restrictScalars R) ?_ ?_
@@ -210,14 +208,15 @@ def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁
     rw [Submodule.restrictScalars_mem, Submodule.mem_smul_top_iff,
       Ideal.smul_eq_mul, ← pow_two] at hx
     rw [Submodule.mem_comap, Submodule.restrictScalars_mem,
-      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h,
-      AlgHom.toLinearMap_apply, Ideal.smul_eq_mul, ← pow_two, ← Ideal.mem_comap]
-    exact Ideal.le_comap_pow f 2 (Ideal.pow_right_mono h 2 hx)
+      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h, AlgHom.toLinearMap_apply,
+      Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_ofClass, ← Ideal.mem_comap]
+    exact Ideal.le_comap_pow f.toRingHom 2 (Ideal.pow_right_mono h 2 hx)
 
 @[simp]
 lemma mapCotangent_toCotangent
-    (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f) (x : I₁) :
-    Ideal.mapCotangent I₁ I₂ f h (Ideal.toCotangent I₁ x) = Ideal.toCotangent I₂ ⟨f x, h x.2⟩ := rfl
+    (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁ ≤ I₂.comap f.toRingHom) (x : I₁) :
+    Ideal.mapCotangent I₁ I₂ f h (Ideal.toCotangent I₁ x) =
+      Ideal.toCotangent I₂ ⟨f x, h x.property⟩ := rfl
 
 namespace Cotangent
 
@@ -412,7 +411,7 @@ lemma Ideal.mapCotangent_surjective_of_comap_eq (surj : Function.Surjective (alg
       (le_of_le_of_eq le_sup_right eq.symm)) := by
   intro x
   rcases I.toCotangent_surjective x with ⟨x', rfl⟩
-  rcases Ideal.exists_of_comap_eq_ker_sup _ surj eq x'.2 with ⟨y', mem, hy'⟩
+  rcases Ideal.exists_of_comap_eq_ker_sup _ surj eq x'.property with ⟨y', mem, hy'⟩
   use J.toCotangent ⟨y', mem⟩
   simpa using I.toCotangent.congr_arg (SetCoe.ext hy')
 

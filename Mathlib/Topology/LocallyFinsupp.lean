@@ -294,8 +294,7 @@ protected def addSubmonoid [AddMonoid Y] : AddSubmonoid (X → Y) where
       use t₁ ∩ t₂, inter_mem ht₁.1 ht₂.1
       apply Set.Finite.subset (s := (t₁ ∩ f.support) ∪ (t₂ ∩ g.support)) (ht₁.2.union ht₂.2)
       intro a ha
-      simp_all only [support_subset_iff, ne_eq, mem_ofPred_eq,
-        mem_inter_iff, mem_support, Pi.add_apply, mem_union, true_and]
+      simp only [ne_eq, mem_inter_iff, mem_support, mem_union]
       by_contra! hCon
       simp_all
 
@@ -320,31 +319,43 @@ protected lemma memAddSubgroup [AddGroup Y] (D : locallyFinsuppWithin U Y) :
 Assign a function with locally finite support within `U` to a function in the subgroup.
 -/
 @[simps]
-def mk_of_mem_addSubmonoid [AddMonoid Y] (f : X → Y)
+def mkOfMemAddSubmonoid [AddMonoid Y] (f : X → Y)
     (hf : f ∈ locallyFinsuppWithin.addSubmonoid U) :
     locallyFinsuppWithin U Y := ⟨f, hf.1, hf.2⟩
 
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubmonoid := mkOfMemAddSubmonoid
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubmonoid_toFun := mkOfMemAddSubmonoid_toFun
+
 instance [AddMonoid Y] : Add (locallyFinsuppWithin U Y) where
-  add D₁ D₂ := mk_of_mem_addSubmonoid (D₁ + D₂) <| add_mem D₁.memAddSubmonoid D₂.memAddSubmonoid
+  add D₁ D₂ := mkOfMemAddSubmonoid (D₁ + D₂) <| add_mem D₁.memAddSubmonoid D₂.memAddSubmonoid
 
 instance [AddMonoid Y] : SMul ℕ (locallyFinsuppWithin U Y) where
-  smul n D := mk_of_mem_addSubmonoid (n • D) <| nsmul_mem D.memAddSubmonoid n
+  smul n D := mkOfMemAddSubmonoid (n • D) <| nsmul_mem D.memAddSubmonoid n
 
 /--
 Assign a function with locally finite support within `U` to a function in the subgroup.
 -/
 @[simps]
-def mk_of_mem_addSubgroup [AddGroup Y] (f : X → Y) (hf : f ∈ locallyFinsuppWithin.addSubgroup U) :
+def mkOfMemAddSubgroup [AddGroup Y] (f : X → Y) (hf : f ∈ locallyFinsuppWithin.addSubgroup U) :
     locallyFinsuppWithin U Y := ⟨f, hf.1, hf.2⟩
 
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubgroup := mkOfMemAddSubgroup
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubgroup_toFun := mkOfMemAddSubgroup_toFun
+
 instance [AddGroup Y] : Neg (locallyFinsuppWithin U Y) where
-  neg D := mk_of_mem_addSubgroup (-D) <| neg_mem D.memAddSubgroup
+  neg D := mkOfMemAddSubgroup (-D) <| neg_mem D.memAddSubgroup
 
 instance [AddGroup Y] : Sub (locallyFinsuppWithin U Y) where
-  sub D₁ D₂ := mk_of_mem_addSubgroup (D₁ - D₂) <| sub_mem D₁.memAddSubgroup D₂.memAddSubgroup
+  sub D₁ D₂ := mkOfMemAddSubgroup (D₁ - D₂) <| sub_mem D₁.memAddSubgroup D₂.memAddSubgroup
 
 instance [AddGroup Y] : SMul ℤ (locallyFinsuppWithin U Y) where
-  smul n D := mk_of_mem_addSubgroup (n • D) <| zsmul_mem D.memAddSubgroup n
+  smul n D := mkOfMemAddSubgroup (n • D) <| zsmul_mem D.memAddSubgroup n
 
 @[simp] lemma coe_zero [AddMonoid Y] :
     ((0 : locallyFinsuppWithin U Y) : X → Y) = 0 := rfl
@@ -372,7 +383,7 @@ instance [AddCommMonoid Y] : AddCommMonoid (locallyFinsuppWithin U Y) :=
     (↑(∑ n ∈ s, F n) : X → Y) = ∑ n ∈ s, (F n : X → Y) := by
   classical
   induction s using Finset.induction with
-  | empty => simp_all
+  | empty => simp
   | insert => simp_all
 
 @[simp] lemma coe_finsum {ι : Type*} {F : ι → locallyFinsuppWithin U ℤ} :
@@ -462,7 +473,7 @@ instance [SemilatticeSup Y] [Zero Y] : Max (locallyFinsuppWithin U Y) where
       use t₁ ∩ t₂, inter_mem ht₁.1 ht₂.1
       apply Set.Finite.subset (s := (t₁ ∩ D₁.support) ∪ (t₂ ∩ D₂.support)) (ht₁.2.union ht₂.2)
       intro a ha
-      simp_all only [mem_inter_iff, mem_support, ne_eq, mem_union, true_and]
+      simp only [mem_inter_iff, mem_support, ne_eq, mem_union]
       by_contra! hCon
       simp_all }
 
@@ -486,7 +497,7 @@ instance [SemilatticeInf Y] [Zero Y] : Min (locallyFinsuppWithin U Y) where
       use t₁ ∩ t₂, inter_mem ht₁.1 ht₂.1
       apply Set.Finite.subset (s := (t₁ ∩ D₁.support) ∪ (t₂ ∩ D₂.support)) (ht₁.2.union ht₂.2)
       intro a ha
-      simp_all only [mem_inter_iff, mem_support, ne_eq, mem_union, true_and]
+      simp only [mem_inter_iff, mem_support, ne_eq, mem_union]
       by_contra! hCon
       simp_all }
 
@@ -770,7 +781,6 @@ lemma _root_.Function.locallyFinsupp.disjoint_nhdsWithin_cofinite
     Disjoint (𝓝[f.support] p) cofinite :=
   disjoint_nhdsWithin_cofinite_of_mem f p (mem_univ _)
 
-
 /-!
 ### Composition a.k.a. `mapRange`
 
@@ -804,7 +814,6 @@ theorem support_mapRange_subset (f : Y → Z) (hf : f 0 = 0) (g : locallyFinsupp
 
 end MapRange
 
-
 section Truncation
 
 /-!
@@ -831,7 +840,7 @@ noncomputable abbrev truncate₁ [One Y] [ZeroLEOneClass Y] (D : locallyFinsuppW
     locallyFinsuppWithin U Y := D.truncate 1 zero_le_one
 
 /-- Evaluation of the truncation. -/
-@[simp] lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
+lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
     D.truncate y hy z = min (D z) y := by simp
 
 /-- Truncation of the zero function. -/

@@ -19,11 +19,9 @@ See also `LinearAlgebra.Trace` for the trace of an endomorphism.
 ## Tags
 
 matrix, trace, diagonal
-
 -/
 
 @[expose] public section
-
 
 open Matrix
 
@@ -120,6 +118,20 @@ lemma trace_blockDiagonal' [DecidableEq p] {m : p → Type*} [∀ i, Fintype (m 
     trace (blockDiagonal' M) = ∑ i, trace (M i) := by
   simp [blockDiagonal', trace, Finset.sum_sigma']
 
+@[simp]
+lemma trace_fromBlocks (A : Matrix n n R) (B : Matrix n m R) (C : Matrix m n R) (D : Matrix m m R) :
+    trace (fromBlocks A B C D) = trace A + trace D := by
+  simp [trace, fromBlocks]
+
+@[simp]
+lemma trace_comp (M : Matrix n n (Matrix m m R)) : trace (comp n n m m R M) = trace (trace M) := by
+  simp [trace, Fintype.sum_prod_type, Finset.sum_comm (α := n)]
+
+@[simp]
+lemma trace_trace_comp_symm (M : Matrix (n × m) (n × m) R) :
+    trace (trace ((comp n n m m R).symm M)) = trace M := by
+  rw [← trace_comp, Equiv.apply_symm_apply]
+
 end AddCommMonoid
 
 section AddCommGroup
@@ -164,11 +176,13 @@ theorem trace_mul_cycle' [NonUnitalCommSemiring R] (A : Matrix m n R) (B : Matri
     (C : Matrix p m R) : trace (A * (B * C)) = trace (C * (A * B)) := by
   rw [← Matrix.mul_assoc, trace_mul_comm]
 
-/-- The trace of a positive power of `A * B` is unchanged when the factors are reversed.
+/--
+The trace of a positive power of `A * B` is unchanged when the factors are reversed.
 The matrices `A` and `B` may be rectangular.
 
 This requires a positive exponent because the identity does not hold at exponent zero when the index
-types have different cardinalities. -/
+types have different cardinalities.
+-/
 theorem trace_mul_pow_comm_of_ne_zero [CommSemiring R] [DecidableEq m] [DecidableEq n]
     (A : Matrix m n R) (B : Matrix n m R) {k : ℕ} (hk : k ≠ 0) :
     trace ((A * B) ^ k) = trace ((B * A) ^ k) := by
@@ -177,10 +191,12 @@ theorem trace_mul_pow_comm_of_ne_zero [CommSemiring R] [DecidableEq m] [Decidabl
     rw [pow_succ, ← Matrix.mul_assoc, trace_mul_cycle, ← Matrix.mul_pow_mul, Matrix.mul_assoc,
       ← pow_succ]
 
-/-- For square matrices, the trace of any power of `A * B` is unchanged when the factors
+/--
+For square matrices, the trace of any power of `A * B` is unchanged when the factors
 are reversed.
 
-Unlike the rectangular version `trace_mul_pow_comm_of_ne_zero`, this also holds at exponent zero. -/
+Unlike the rectangular version `trace_mul_pow_comm_of_ne_zero`, this also holds at exponent zero.
+-/
 theorem trace_mul_pow_comm [CommSemiring R] [DecidableEq n] (A B : Matrix n n R) (k : ℕ) :
     trace ((A * B) ^ k) = trace ((B * A) ^ k) :=
   match k with

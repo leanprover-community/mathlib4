@@ -63,7 +63,7 @@ theorem Rel.smul {r : A → A → Prop} (k : S) ⦃a b : A⦄ (h : Rel r a b) : 
 /-- `EqvGen (RingQuot.Rel r)` is a ring congruence. -/
 def ringCon (r : R → R → Prop) : RingCon R where
   r := Relation.EqvGen (Rel r)
-  iseqv := Relation.EqvGen.is_equivalence _
+  iseqv := Relation.EqvGen.equivalence _
   add' {a b c d} hab hcd := by
     induction hab generalizing c d with
     | rel _ _ hab =>
@@ -395,7 +395,6 @@ We now verify that in the case of a commutative ring, the `RingQuot` constructio
 agrees with the quotient by the appropriate ideal.
 -/
 
-
 variable {B : Type uR} [CommRing B]
 
 /-- The universal ring homomorphism from `RingQuot r` to `B ⧸ Ideal.ofRel r`. -/
@@ -428,7 +427,6 @@ theorem idealQuotientToRingQuot_apply (r : B → B → Prop) (x : B) :
     idealQuotientToRingQuot r (Ideal.Quotient.mk _ x) = mkRingHom r x :=
   rfl
 
-
 /-- The ring equivalence between `RingQuot r` and `(Ideal.ofRel r).quotient`
 -/
 def ringQuotEquivIdealQuotient (r : B → B → Prop) : RingQuot r ≃+* B ⧸ Ideal.ofRel r :=
@@ -453,7 +451,10 @@ variable (S)
     commutes' _ := by rfl }
 
 @[simp]
-theorem mkAlgHom_coe (s : A → A → Prop) : (mkAlgHom S s : A →+* RingQuot s) = mkRingHom s := (rfl)
+theorem toRingHom_mkAlgHom (s : A → A → Prop) : (mkAlgHom S s).toRingHom = mkRingHom s := (rfl)
+
+@[deprecated toRingHom_mkAlgHom +typeChanged (since := "2026-12-09")]
+theorem mkAlgHom_coe (s : A → A → Prop) : RingHom.ofClass (mkAlgHom S s) = mkRingHom s := (rfl)
 
 theorem mkAlgHom_rel {s : A → A → Prop} {x y : A} (w : s x y) :
     mkAlgHom S s x = mkAlgHom S s y := by
@@ -548,8 +549,7 @@ then their quotients are also equivalent.
 case of the third isomorphism theorem.) -/
 def equivQuotEquiv (f : A ≃+* B) (rel : A → A → Prop) :
     RingQuot rel ≃+* RingQuot (rel on f.symm) :=
-  let f_alg : A ≃ₐ[ℕ] B :=
-    AlgEquiv.ofRingEquiv (f := f) (fun n ↦ by simp)
+  let f_alg : A ≃ₐ[ℕ] B := { f with map_smul' n := by simp }
   algEquivQuotAlgEquiv f_alg rel |>.toRingEquiv
 
 end Algebra

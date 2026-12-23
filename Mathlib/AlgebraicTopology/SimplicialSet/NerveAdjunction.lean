@@ -9,7 +9,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Category.Cat.CartesianClosed
 
 import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
-import Mathlib.CategoryTheory.Limits.Presheaf
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
@@ -34,7 +34,6 @@ reflective. Since the category of simplicial sets is cocomplete, we conclude in
 
 Finally we show that `hoFunctor : SSet.{u} ⥤ Cat.{u, u}` preserves finite cartesian products; note
 that it fails to preserve infinite products.
-
 -/
 
 @[expose] public section
@@ -386,7 +385,6 @@ isomorphism, the composite of the adjunctions `SSet.coskAdj 2` and `nerve₂Adj`
 noncomputable def nerveAdjunction : hoFunctor ⊣ nerveFunctor :=
   Adjunction.ofNatIsoRight ((SSet.coskAdj 2).comp Truncated.nerve₂Adj) Nerve.cosk₂Iso.symm
 
-
 /-- Repleteness exists for full and faithful functors but not fully faithful functors, which is
 why we do this inefficiently. -/
 instance nerveFunctor.faithful : nerveFunctor.{u, u}.Faithful :=
@@ -450,7 +448,7 @@ lemma isIso_prodComparison_of_stdSimplex {D : SSet.{u}} (X : SSet.{u})
     rw [NatTrans.isIso_iff_isIso_app]
     exact fun x ↦ H (x.left).len
   exact isIso_app_coconePt_of_preservesColimit _ (prodComparisonNatTrans hoFunctor _) _
-    (Presheaf.isColimitTautologicalCocone' X)
+    (denseAtUliftYoneda X)
 
 instance isIso_prodComparison (X Y : SSet.{u}) :
     IsIso (prodComparison hoFunctor X Y) := isIso_prodComparison_of_stdSimplex _ fun m ↦ by

@@ -14,13 +14,13 @@ public import Mathlib.Topology.Category.TopCat.Monoidal
 
 In this file, we introduce some API in order to study the geometric
 realization functor (and its right adjoint the singular simplicial set functor):
+
 * `SimplexCategory.toTopHomeo`: the homeomorphism between the geometric
-realization of `Δ[n]` and `stdSimplex ℝ (Fin (n + 1))`;
+  realization of `Δ[n]` and `stdSimplex ℝ (Fin (n + 1))`;
 * `TopCat.toSSetObj₀Equiv : toSSet.obj X _⦋0⦌ ≃ X` for `X : TopCat`;
 * `SSet.stdSimplex.toTopObjIsoI : |Δ[1]| ≅ TopCat.I`;
 * `SSet.stdSimplex.toSSetObjI : Δ[1] ⟶ TopCat.toSSet.obj TopCat.I`:
-the morphism corresponding to `toTopObjIsoI.hom` by adjunction.
-
+  the morphism corresponding to `toTopObjIsoI.hom` by adjunction.
 -/
 
 @[expose] public section
@@ -82,7 +82,7 @@ of the singular simplicial set of `X` and `X`. -/
 noncomputable def toSSetObj₀Equiv {X : TopCat.{u}} :
     toSSet.obj X _⦋0⦌ ≃ X :=
   (toSSetObjEquiv X _).trans
-    { toFun f := f.1 (default : _)
+    { toFun f := f.toFun (default : _)
       invFun x := ⟨fun _ ↦ x, by fun_prop⟩
       left_inv _ := by
         ext x
@@ -209,16 +209,16 @@ lemma toSSetObj_app_const_zero :
     toSSetObjI.app (op ⦋0⦌) (const _ 0 _) = TopCat.toSSetObj₀Equiv.symm 0 := by
   apply yonedaEquiv.symm.injective
   trans stdSimplex.δ 1 ≫ toSSetObjI
-  · simp [← yonedaEquiv_symm_comp, stdSimplex.δ_one_eq_const]
-  · simp
+  · simp [← yonedaEquiv_symm_comp, stdSimplex.δ_one_eq_const, yonedaEquiv_symm_zero]
+  · simp [yonedaEquiv_symm_zero]
 
 @[simp]
 lemma toSSetObj_app_const_one :
     toSSetObjI.app (op ⦋0⦌) (const _ 1 _) = TopCat.toSSetObj₀Equiv.symm 1 := by
   apply yonedaEquiv.symm.injective
   trans stdSimplex.δ 0 ≫ toSSetObjI
-  · simp [← yonedaEquiv_symm_comp, stdSimplex.δ_zero_eq_const]
-  · simp
+  · simp [← yonedaEquiv_symm_comp, stdSimplex.δ_zero_eq_const, yonedaEquiv_symm_zero]
+  · simp [yonedaEquiv_symm_zero]
 
 open Functor.Monoidal in
 @[reassoc (attr := simp)]
