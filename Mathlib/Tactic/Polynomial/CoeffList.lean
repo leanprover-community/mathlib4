@@ -33,41 +33,25 @@ the polynomial that `p` represents.
 `coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
 @[expose] def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
 
-theorem neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList [Ring R] {l : List R}
-    (h : coeffLead l ≠ 0) :
-    (-1) ^ (ofCoeffList l).natDegree * (ofCoeffList l).leadingCoeff =
-      if l.length % 2 = 0 then -coeffLead l else coeffLead l := by
-  cases l with
-  | nil => contradiction
-  | cons c l =>
-    rw [natDegree_ofCoeffList h, leadingCoeff_ofCoeffList h]
-    rcases Nat.even_or_odd l.length with hl | hl <;>
-      simp [coeffLead, ← Nat.even_iff, Nat.even_add_one, hl]
-
 /-- The coefficient list of `c • p + q`. -/
 @[expose] def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
   | [], q => q
   | x :: p, [] => c * x :: coeffAddSmul c p []
   | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
 
-theorem ofCoeffList_coeffAddSmul [CommSemiring R] (c : R) (p q : List R) :
+theorem ofCoeffList_coeffAddSmul [Semiring R] (c : R) (p q : List R) :
     ofCoeffList (coeffAddSmul c p q) = C c * ofCoeffList p + ofCoeffList q := by
   induction p generalizing q with
   | nil => rw [coeffAddSmul, ofCoeffList_nil, mul_zero, zero_add]
   | cons x p ih =>
-    cases q with
-    | nil =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_nil, C_mul]
-      ring
-    | cons y q =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_cons, C_add, C_mul]
-      ring
+    cases q <;>
+      simp [coeffAddSmul, ofCoeffList_cons, ih, mul_add, ← mul_assoc, X_mul_C, add_add_add_comm]
 
 /-- The coefficient list of `p * q`. -/
 @[expose] def coeffMul [Semiring R] (p q : List R) : List R :=
   p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
 
-theorem ofCoeffList_coeffMul [CommSemiring R] (p q : List R) :
+theorem ofCoeffList_coeffMul [Semiring R] (p q : List R) :
     ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q := by
   induction p with
   | nil => rw [coeffMul, List.foldr_nil, ofCoeffList_nil, zero_mul]
