@@ -8,8 +8,6 @@ module
 public import Mathlib.Data.Nat.Factorization.PrimePow
 public import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 
-import Mathlib.Algebra.BigOperators.Ring.Nat
-
 /-!
 # Miscellaneous arithmetic Functions
 

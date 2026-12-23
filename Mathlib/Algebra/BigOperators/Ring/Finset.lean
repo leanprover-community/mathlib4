@@ -289,6 +289,13 @@ theorem prod_range_natCast_sub (n k : ℕ) :
     rw [prod_eq_zero hnk, prod_eq_zero hnk] <;> simp
 
 end CommRing
+
+theorem odd_prod_iff (s : Finset ι) (f : ι → ℕ) :
+    Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih => simp [Nat.odd_mul, ih]
+
 end Finset
 
 open Finset
