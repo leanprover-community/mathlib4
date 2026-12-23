@@ -13,9 +13,6 @@ import Mathlib.CategoryTheory.EffectiveEpi.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.PiProd
 import Mathlib.Order.Interval.Finset.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℕ-indexed products as sequential limits
 
@@ -50,14 +47,20 @@ noncomputable def functorObj : ℕ → C :=
   fun n ↦ ∏ᶜ (fun m ↦ if _ : m < n then M m else N m)
 
 /-- The projection map from `functorObj M N n` to `M m`, when `m < n` -/
-noncomputable def functorObjProj_pos (n m : ℕ) (h : m < n) :
+noncomputable def functorObjProjPos (n m : ℕ) (h : m < n) :
     functorObj M N n ⟶ M m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_pos (by lia))
 
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_pos := functorObjProjPos
+
 /-- The projection map from `functorObj M N n` to `N m`, when `m ≥ n` -/
-noncomputable def functorObjProj_neg (n m : ℕ) (h : ¬(m < n)) :
+noncomputable def functorObjProjNeg (n m : ℕ) (h : ¬(m < n)) :
     functorObj M N n ⟶ N m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_neg (by lia))
+
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_neg := functorObjProjNeg
 
 /-- The transition maps in the sequential limit of products -/
 noncomputable def functorMap : ∀ n,
@@ -65,7 +68,7 @@ noncomputable def functorMap : ∀ n,
   intro n
   refine Limits.Pi.map fun m ↦ if h : m < n then eqToHom ?_ else
     if h' : m < n + 1 then eqToHom ?_ ≫ f m ≫ eqToHom ?_ else eqToHom ?_
-  all_goals lia
+  all_goals lia -filterFacts
 
 set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_succ (n : ℕ) :

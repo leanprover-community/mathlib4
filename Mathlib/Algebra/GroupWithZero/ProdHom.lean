@@ -8,11 +8,7 @@ module
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.GroupWithZero.WithZero
 
-import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Homomorphisms for products of groups with zero

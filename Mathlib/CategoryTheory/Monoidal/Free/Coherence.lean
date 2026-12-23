@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -29,8 +29,9 @@ is thin.
 
 ## References
 
-* [Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
-  proof of normalization for monoids][beylin1996]
+* {cite "beylin1996"}[I. Beylin, P. Dybjer,
+  _Extracting a proof of coherence for monoidal categories from a proof of normalization for
+  monoids_]
 -/
 
 @[expose] public section

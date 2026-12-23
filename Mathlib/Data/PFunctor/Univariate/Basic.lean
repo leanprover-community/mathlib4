@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.W.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomial Functors
 
@@ -107,7 +104,13 @@ protected theorem map_eq (f : α → β) (a : P.A) (g : P.B a → α) :
   rfl
 
 @[simp]
-protected theorem id_map (x : P α) : P.map id x = x := rfl
+protected theorem map_id_apply (x : P α) : P.map id x = x := rfl
+
+@[deprecated (since := "2026-12-22")]
+protected alias id_map := PFunctor.map_id_apply
+
+@[simp]
+protected theorem map_fun_id_apply (x : P α) : P.map (fun x => x) x = x := rfl
 
 @[simp]
 protected theorem map_map (f : α → β) (g : β → γ) (x : P α) :
@@ -116,6 +119,10 @@ protected theorem map_map (f : α → β) (g : β → γ) (x : P α) :
 variable (α) in
 @[simp]
 theorem map_id : P.map (@id α) = id := rfl
+
+variable (α) in
+@[simp]
+theorem map_fun_id : P.map (fun x : α => x) = fun x => x := rfl
 
 theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
 
@@ -135,7 +142,7 @@ theorem map_surjective {f : α → β} (hf : f.Surjective) : (P.map f).Surjectiv
 
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
-  id_map x := P.id_map x
+  id_map x := P.map_id_apply x
   comp_map f g x := P.map_map f g x |>.symm
 
 /-- Re-export existing definition of W-types and adapt it to a packaged definition of polynomial
