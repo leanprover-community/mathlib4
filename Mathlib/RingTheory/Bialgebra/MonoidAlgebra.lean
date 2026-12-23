@@ -241,11 +241,11 @@ lemma mapDomainBialgHom_mul (f g : M →* N) :
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f) (by simp)
-        (by simp)) (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (by simp)) (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end CommMonoid
 end CommSemiring
@@ -417,11 +417,11 @@ lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f)
         (by ext; simp) (by ext; simp))
-        (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end AddCommMonoid
 end CommSemiring

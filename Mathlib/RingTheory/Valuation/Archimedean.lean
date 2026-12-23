@@ -87,7 +87,7 @@ lemma isPrincipalIdealRing_iff_not_denselyOrdered [MulArchimedean (MonoidHom.mra
   refine ⟨fun _ ↦ not_denselyOrdered_of_isPrincipalIdealRing hv, fun H ↦ ?_⟩
   rcases subsingleton_or_nontrivial (MonoidHom.mrange v)ˣ with hs | _
   · have := bijective_algebraMap_of_subsingleton_units_mrange hv
-    exact .of_surjective (RingEquiv.ofBijective (algebraMap O F) this).symm.toRingHom
+    exact .of_surjective (RingEquiv.ofBijective (algebraMap O F) this).symm
       (RingEquiv.ofBijective (algebraMap O F) this).symm.surjective
   have : IsDomain O := hv.hom_inj.isDomain
   have : ValuationRing O := ValuationRing.of_isIntegers v hv
