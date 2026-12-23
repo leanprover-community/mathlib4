@@ -244,52 +244,45 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R
 theorem pderiv_aeval [CommSemiring R] [CommSemiring S] [Algebra R S] (a : σ → MvPowerSeries τ S)
     (i : τ) (p : MvPolynomial σ R) :
     pderiv i (p.aeval a) = ∑ j ∈ p.vars, (p.pderiv j).aeval a * pderiv i (a j) :=
-  MvPolynomial.derivation_aeval ((pderiv i).restrictScalars R) a p
+  p.derivation_aeval ((pderiv i).restrictScalars R) a
 
 variable [CommRing R] [CommRing S] [Algebra R S] {a : σ → MvPowerSeries τ S}
 
 section Derivation
 
-variable {M : Type*} [UniformSpace S] [AddCommGroup M] [Module R M] [TopologicalSpace M]
-  [IsTopologicalAddGroup M]
+variable [UniformSpace S]
+variable {M : Type*} [AddCommGroup M] [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
 section Aeval
 
 variable [UniformSpace R] [IsTopologicalSemiring R] [IsUniformAddGroup R] [IsUniformAddGroup S]
   [CompleteSpace S] [T2Space S] [IsTopologicalRing S] [IsLinearTopology S S] [ContinuousSMul R S]
-  [Module S M] [IsScalarTower R S M] [ContinuousSMul S M] [IsLinearTopology S M]
-  {b : σ → S} {D : Derivation R S M}
+variable [Module S M] [IsScalarTower R S M] [ContinuousSMul S M] [IsLinearTopology S M]
+  {b : σ → S} {D : Derivation R S M} (hb : HasEval b) (f : MvPowerSeries σ R)
 
-theorem hasSum_derivation_aeval (hD : Continuous D) (hb : HasEval b) (f : MvPowerSeries σ R) :
+theorem hasSum_derivation_aeval (hD : Continuous D) :
     HasSum (fun j ↦ aeval hb (pderiv j f) • D (b j)) (D (aeval hb f)) := by
   classical
   rw [HasSum, ← tendsto_sub_nhds_zero_iff,
     (IsLinearTopology.hasBasis_open_submodule S).tendsto_right_iff]
   intro N hN
   have hfin : ∀ᶠ j in cofinite, D (b j) ∈ N :=
-    ((map_zero D ▸ hD.tendsto 0).comp hb.tendsto_zero).eventually_mem (hN.mem_nhds N.zero_mem)
+    (hD.tendsto' 0 0 (map_zero D)).comp hb.tendsto_zero (hN.mem_nhds N.zero_mem)
   filter_upwards [eventually_ge_atTop (eventually_cofinite.mp hfin).toFinset] with t ht
-  have hmem (j : σ) (hj : j ∉ t) : D (b j) ∈ N := by
-    by_contra h
-    exact hj (ht (by simpa using h))
-  -- for fixed `t` the claim is a closed condition on `f`, so it suffices to check polynomials
   have hcont := continuous_aeval (R := R) hb
-  refine denseRange_toMvPowerSeries.induction_on
-    (p := fun f ↦ ∑ j ∈ t, aeval hb (pderiv j f) • D (b j) - D (aeval hb f) ∈ N) f
+  -- for fixed `t` the claim is a closed condition on `f`, so it suffices to check polynomials
+  refine denseRange_toMvPowerSeries.induction_on f
     ((N.toAddSubgroup.isClosed_of_isOpen hN).preimage (by fun_prop)) fun p ↦ ?_
-  have hp : D (MvPolynomial.aeval b p) =
-      ∑ j ∈ t ∪ p.vars, MvPolynomial.aeval b (p.pderiv j) • D (b j) := by
-    rw [MvPolynomial.derivation_aeval]
-    exact sum_subset subset_union_right fun j _ hj ↦ by
-      simp [MvPolynomial.pderiv_eq_zero_of_notMem_vars hj]
-  simp only [pderiv_coe, aeval_coe, hp]
-  rw [← neg_mem_iff, neg_sub, ← sum_sdiff_eq_sub subset_union_left]
-  exact N.sum_mem fun j hj ↦ N.smul_mem _ (hmem j (mem_sdiff.mp hj).2)
+  simp only [pderiv_coe, aeval_coe, MvPolynomial.derivation_aeval]
+  rw [← sum_sdiff_sub_sum_sdiff]
+  refine N.sub_mem (N.sum_mem fun j hj ↦ ?_) (N.sum_mem fun j hj ↦ N.smul_mem _ ?_)
+  · simp [MvPolynomial.pderiv_eq_zero_of_notMem_vars (mem_sdiff.mp hj).2]
+  · by_contra h
+    exact (mem_sdiff.mp hj).2 <| ht ((eventually_cofinite.mp hfin).mem_toFinset.mpr h)
 
-theorem derivation_aeval_tsum [T2Space M] (hD : Continuous D) (hb : HasEval b)
-    (f : MvPowerSeries σ R) :
+theorem derivation_aeval_tsum [T2Space M] (hD : Continuous D) :
     D (aeval hb f) = ∑' j, aeval hb (pderiv j f) • D (b j) :=
-  (hasSum_derivation_aeval hD hb f).tsum_eq.symm
+  (hasSum_derivation_aeval hb f hD).tsum_eq.symm
 
 end Aeval
 
@@ -297,8 +290,7 @@ section Subst
 
 variable [DiscreteUniformity S] [Module (MvPowerSeries τ S) M]
   [IsScalarTower R (MvPowerSeries τ S) M] [ContinuousSMul (MvPowerSeries τ S) M]
-  [IsLinearTopology (MvPowerSeries τ S) M]
-  {D : Derivation R (MvPowerSeries τ S) M}
+  [IsLinearTopology (MvPowerSeries τ S) M] {D : Derivation R (MvPowerSeries τ S) M}
 
 attribute [local instance] DiscreteTopology.instContinuousSMul
 
@@ -306,11 +298,10 @@ theorem hasSum_derivation_subst (hD : Continuous D) (ha : HasSubst a) (f : MvPow
     HasSum (fun j ↦ (pderiv j f).subst a • D (a j)) (D (f.subst a)) := by
   let : UniformSpace R := ⊥
   rw [← coe_substAlgHom ha, substAlgHom_eq_aeval]
-  exact hasSum_derivation_aeval hD ha.hasEval f
+  exact hasSum_derivation_aeval ha.hasEval f hD
 
 theorem derivation_subst_tsum [T2Space M] (hD : Continuous D) (ha : HasSubst a)
-    (f : MvPowerSeries σ R) :
-    D (f.subst a) = ∑' j, (pderiv j f).subst a • D (a j) :=
+    (f : MvPowerSeries σ R) : D (f.subst a) = ∑' j, (pderiv j f).subst a • D (a j) :=
   (hasSum_derivation_subst hD ha f).tsum_eq.symm
 
 /-- **Chain rule** for substitution of multivariate power series,
