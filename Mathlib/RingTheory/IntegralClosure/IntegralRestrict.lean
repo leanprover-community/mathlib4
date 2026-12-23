@@ -19,10 +19,11 @@ In this file, we assume `A` is an integrally closed domain; `K` is the fraction 
 We call this the AKLB setup.
 
 ## Main definitions
-- `galRestrict`: The restriction `Aut(L/K) → Aut(B/A)` as an `MulEquiv` in an AKLB setup.
-- `Algebra.intTrace`: The trace map of a finite extension of integrally closed domains `B/A` is
+
+* `galRestrict`: The restriction `Aut(L/K) → Aut(B/A)` as an `MulEquiv` in an AKLB setup.
+* `Algebra.intTrace`: The trace map of a finite extension of integrally closed domains `B/A` is
   defined to be the restriction of the trace map of `Frac(B)/Frac(A)`.
-- `Algebra.intNorm`: The norm map of a finite extension of integrally closed domains `B/A` is
+* `Algebra.intNorm`: The norm map of a finite extension of integrally closed domains `B/A` is
   defined to be the restriction of the norm map of `Frac(B)/Frac(A)`.
 -/
 
@@ -90,18 +91,16 @@ def galLift (σ : B →ₐ[A] B₂) : L →ₐ[K] L₂ :=
   haveI := IsTorsionFree.trans_faithfulSMul A K L₂
   haveI := IsIntegralClosure.isLocalization A K L B
   haveI H : ∀ (y : Algebra.algebraMapSubmonoid B A⁰),
-      IsUnit (((algebraMap B₂ L₂).comp σ) (y : B)) := by
+      IsUnit (((algebraMap B₂ L₂).comp σ.toRingHom) (y : B)) := by
     rintro ⟨_, x, hx, rfl⟩
-    simpa only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, AlgHom.commutes,
-      isUnit_iff_ne_zero, ne_eq, map_eq_zero_iff _ (FaithfulSMul.algebraMap_injective _ _),
+    simpa [map_eq_zero_iff _ (FaithfulSMul.algebraMap_injective _ _),
       ← IsScalarTower.algebraMap_apply] using nonZeroDivisors.ne_zero hx
   haveI H_eq : (IsLocalization.lift (S := L) H).comp (algebraMap K L) = (algebraMap K L₂) := by
     apply IsLocalization.ringHom_ext A⁰
     ext
-    simp only [RingHom.coe_comp, Function.comp_apply, ← IsScalarTower.algebraMap_apply A K L,
-      ← IsScalarTower.algebraMap_apply A K L₂,
+    simp [← IsScalarTower.algebraMap_apply A K L, ← IsScalarTower.algebraMap_apply A K L₂,
       IsScalarTower.algebraMap_apply A B L, IsScalarTower.algebraMap_apply A B₂ L₂,
-      IsLocalization.lift_eq, RingHom.coe_coe, AlgHom.commutes]
+      AlgHom.commutes]
   { IsLocalization.lift (S := L) H with commutes' := DFunLike.congr_fun H_eq }
 
 omit [IsIntegralClosure B₂ A L₂] in
@@ -168,12 +167,12 @@ def galRestrictHom : (L →ₐ[K] L) ≃* (B →ₐ[A] B) where
 @[simp]
 lemma algebraMap_galRestrictHom_apply (σ : L →ₐ[K] L) (x : B) :
     algebraMap B L (galRestrictHom A K L B σ x) = σ (algebraMap B L x) :=
-  algebraMap_galRestrict'_apply _ _ _ _ _
+  algebraMap_galRestrict'_apply ..
 
 @[simp, nolint unusedHavesSuffices] -- false positive from unfolding galRestrictHom
 lemma galRestrictHom_symm_algebraMap_apply (σ : B →ₐ[A] B) (x : B) :
     (galRestrictHom A K L B).symm σ (algebraMap B L x) = algebraMap B L (σ x) :=
-  galLift_algebraMap_apply _ _ _ _ _
+  galLift_algebraMap_apply ..
 
 /-- The restriction `Aut(L/K) → Aut(B/A)` in an AKLB setup. -/
 noncomputable

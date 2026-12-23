@@ -14,13 +14,12 @@ In this file we prove that the (topological) support of a function includes the 
 derivative. As a corollary, we show that the derivative of a function with compact support has
 compact support.
 
-## Keywords
+## Tags
 
 derivative, support
 -/
 
 public section
-
 
 universe u v
 
@@ -29,7 +28,6 @@ variable {E : Type v} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {f : 𝕜 → E} {x : 𝕜}
 
 /-! ### Support of derivatives -/
-
 
 section Support
 

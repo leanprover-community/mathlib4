@@ -158,10 +158,13 @@ variable (F) in
 The function that sends any `p : F[X]` to `Polynomial.hilbertPoly p d` is an `F`-linear map from
 `F[X]` to `F[X]`.
 -/
-noncomputable def hilbertPoly_linearMap (d : ℕ) : F[X] →ₗ[F] F[X] where
+noncomputable def hilbertPolyLinearMap (d : ℕ) : F[X] →ₗ[F] F[X] where
   toFun p := hilbertPoly p d
   map_add' p q := hilbertPoly_add_left p q d
   map_smul' r p := hilbertPoly_smul r p d
+
+@[deprecated (since := "2026-12-21")]
+alias hilbertPoly_linearMap := hilbertPolyLinearMap
 
 variable [CharZero F]
 
@@ -180,7 +183,7 @@ theorem coeff_mul_invOneSubPow_eq_hilbertPoly_eval
       simp only [eval_finsetSum, eval_smul, smul_eq_mul]
       rw [← Finset.sum_coe_sort]
       have h_le (i : p.support) : (i : ℕ) ≤ n :=
-        le_trans (le_natDegree_of_ne_zero <| mem_support_iff.1 i.2) hn.le
+        le_trans (le_natDegree_of_ne_zero <| mem_support_iff.1 i.property) hn.le
       have h (i : p.support) : eval ↑n (preHilbertPoly F d ↑i) = (n + d - ↑i).choose d := by
         rw [preHilbertPoly_eq_choose_add_sub _ _ (Nat.le_add_right_of_le (h_le i)),
           Nat.sub_add_comm (h_le i)]
