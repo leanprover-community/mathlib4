@@ -20,7 +20,7 @@ namespace ENat.WithBot
 
 lemma eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
     ∃ n : ℕ, x = n :=
-  WithBotTop.eq_coe_of_ne_bot_of_ne_top ne1 ne2
+  WithBotTop.eq_coe_of_ne_bot_of_ne_top hbot htop
 
 variable {C : WithBot ℕ∞ → Sort*} (bot : C ⊥) (top : C ⊤) (coe : ∀ n : ℕ, C n)
 
