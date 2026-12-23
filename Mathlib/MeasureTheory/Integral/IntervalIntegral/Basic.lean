@@ -1149,24 +1149,10 @@ theorem sum_fin_integral_adjacent_intervals {n : ℕ} {a : Fin (n + 1) → ℝ}
     (hint : ∀ k : Fin n, IntervalIntegrable f μ (a k.castSucc) (a k.succ)) :
     ∑ k : Fin n,
       ∫ x in a k.castSucc..a k.succ, f x ∂μ = ∫ x in (a 0)..(a <| Fin.last n), f x ∂μ := by
-  rw [Finset.sum_fin_eq_sum_range]
-  let b : ℕ → ℝ := fun x ↦ if h : x < n + 1 then a ⟨x, h⟩ else a <| Fin.last n
-  have hbcastSucc : ∀ (k : ℕ) (hk : k < n), b k = a (⟨k, hk⟩ : Fin n).castSucc := by
-    intro k hk
-    rw [show b k = a ⟨k, Nat.lt_add_right 1 hk⟩ by grind]
-    congr
-  have hbgt : ∀ (k : ℕ), n ≤ k → b k = b (k + 1) := by grind
-  calc
-  _ = ∑ i ∈ Finset.range n, ∫ (x : ℝ) in (b i)..(b <| i + 1), f x ∂μ := by
-    congr
-    ext k
-    by_cases hk : k < n
-    · grind
-    · simp [hk, ↓reduceDIte, hbgt k (not_lt.mp hk)]
-  _ = _ := by
-    rw [sum_integral_adjacent_intervals (a := b)]
-    · grind
-    · grind
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ → ℝ, a = fun k : Fin (n + 1) ↦ b k :=
+    ⟨fun k ↦ a (.ofNat (n + 1) k), by simp⟩
+  simpa [Finset.sum_range] using
+    sum_integral_adjacent_intervals (f := f) (μ := μ) (a := b) (n := n) fun k hk ↦ hint ⟨k, hk⟩
 
 theorem integral_interval_sub_left (hab : IntervalIntegrable f μ a b)
     (hac : IntervalIntegrable f μ a c) :
