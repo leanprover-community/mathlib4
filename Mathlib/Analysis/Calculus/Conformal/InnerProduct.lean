@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.Conformal.NormedSpace
 public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conformal maps between inner product spaces
 
@@ -19,7 +16,6 @@ is conformal at `x` iff the derivative preserves inner products up to a scalar m
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

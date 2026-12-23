@@ -88,7 +88,7 @@ lemma globalDimension_eq_biSup_module_finite_projectiveDimension [Small.{v} R] :
     globalDimension.{v} R =
       ⨆ (M : ModuleCat.{v} R), ⨆ (_ : Module.Finite R M), projectiveDimension.{v} M := by
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp only [le_bot_iff, globalDimension_eq_bot_iff, iSup_eq_bot,
@@ -100,7 +100,7 @@ lemma globalDimension_eq_biSup_module_finite_projectiveDimension [Small.{v} R] :
 lemma globalDimension_eq_iSup_injectiveDimension [Small.{v} R] : globalDimension.{v} R =
     ⨆ (M : ModuleCat.{v} R), injectiveDimension.{v} M := by
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp only [le_bot_iff, globalDimension_eq_bot_iff, iSup_eq_bot,
