@@ -159,7 +159,8 @@ TODO(MR): investigate if using `mvfderiv` can avoid the "pain" above, and be a c
 
 section Complex
 
-/-- Derivative of `z ↦ (denom g z) ^ k`: $\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}$. -/
+/-- Derivative of `z ↦ (denom g z) ^ k`:
+$`\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}`. -/
 lemma hasDerivAt_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
     HasDerivAt (fun z ↦ denom g z ^ k) (k * g 1 0 * denom g τ ^ (k - 1)) τ := by
   have hd : HasDerivAt (denom g ·) (g 1 0) τ := by
@@ -168,7 +169,7 @@ lemma hasDerivAt_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
   simpa only [Function.comp_def, mul_right_comm] using this
 
 /-- Derivative of `z ↦ (denom g z) ^ k`:
-$\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}$. -/
+$`\frac{d}{dz}[(cz+d)^k] = k \cdot c \cdot (cz+d)^{k-1}`. -/
 lemma deriv_denom_zpow (g : GL (Fin 2) ℝ) (k : ℤ) (τ : ℍ) :
     deriv (fun z ↦ denom g z ^ k) τ = k * g 1 0 * denom g τ ^ (k - 1) :=
   (hasDerivAt_denom_zpow g k τ).deriv

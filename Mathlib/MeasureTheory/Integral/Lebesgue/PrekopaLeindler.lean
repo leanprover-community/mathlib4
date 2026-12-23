@@ -15,14 +15,14 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 # Prékopa–Leindler inequality
 
 This file proves the Prékopa–Leindler inequality for a finite-dimensional real vector space `E`:
-Let $0 ≤ a ≤ 1$ and let `f g j : E → ℝ≥0∞`, suppose that these functions satisfy
-$$
+Let `0 ≤ a ≤ 1` and let `f g j : E → ℝ≥0∞`, suppose that these functions satisfy
+$$`
 f(x)^{1-a} g(y)^a \le j((1-a)x+ay)
-$$
-for all $x$ and $y$ in `E`, then
-$$
+`
+for all `x` and `y` in `E`, then
+$$`
 \left(\int f(x) dx\right)^{1-a} \left(\int g(x) dx\right)^a \le \int j(x) dx
-$$
+`
 where integrals are with respect to a Haar measure.
 -/
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Residue Field of local rings
 
@@ -136,8 +133,8 @@ theorem map_map (f : R →+* S) (g : S →+* T) (x : ResidueField R) [IsLocalHom
 @[simps apply]
 noncomputable def mapEquiv (f : R ≃+* S) :
     IsLocalRing.ResidueField R ≃+* IsLocalRing.ResidueField S where
-  toFun := map (f : R →+* S)
-  invFun := map (f.symm : S →+* R)
+  toFun := map f.toRingHom
+  invFun := map f.symm.toRingHom
   left_inv x := by
     rw [map_map]
     convert map_id_apply x
@@ -156,7 +153,7 @@ theorem mapEquiv.symm (f : R ≃+* S) : (mapEquiv f).symm = mapEquiv f.symm :=
 @[simp]
 theorem mapEquiv_trans (e₁ : R ≃+* S) (e₂ : S ≃+* T) :
     mapEquiv (e₁.trans e₂) = (mapEquiv e₁).trans (mapEquiv e₂) :=
-  RingEquiv.toRingHom_injective <| map_comp (e₁ : R →+* S) (e₂ : S →+* T)
+  RingEquiv.toRingHom_injective <| map_comp (.ofClass e₁) (.ofClass e₂)
 
 @[simp]
 theorem mapEquiv_refl : mapEquiv (RingEquiv.refl R) = RingEquiv.refl _ :=

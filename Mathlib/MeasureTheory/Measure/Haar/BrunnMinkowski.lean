@@ -16,11 +16,13 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Brunn–Minkowski theorem
 
-This file proves the Brunn–Minkowski theorem for a finite-dimensional real vector space $E$:
-for nonempty measurable sets $A$ and $B$, we have
- - $μ(A)^{1/n} + μ(B)^{1/n} ≤ μ(A + B)^{1/n}$
- - $μ(A)^{1-a} μ(B)^a ≤ μ ((1 - a) • A + a • B)$ for $0 ≤ a ≤ 1$ (multiplicative version)
-where $n$ is the dimension of $E$, and $μ$ is a Haar measure.
+This file proves the Brunn–Minkowski theorem for a finite-dimensional real vector space `E`:
+for nonempty measurable sets `A` and `B`, we have
+
+* $`μ(A)^{1/n} + μ(B)^{1/n} ≤ μ(A + B)^{1/n}`
+* $`μ(A)^{1-a} μ(B)^a ≤ μ ((1 - a) • A + a • B)` for `0 ≤ a ≤ 1` (multiplicative version)
+
+where `n` is the dimension of `E`, and `μ` is a Haar measure.
 -/
 
 public section

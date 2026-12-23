@@ -11,10 +11,6 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 
 import Mathlib.Algebra.Order.Hom.Units
-import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ring topologised by a valuation
@@ -166,7 +162,8 @@ def equiv : WithVal v ≃+* R where
 variable {S : Type*} [Ring S] {Λ₀ : Type*} [LinearOrderedCommGroupWithZero Λ₀] (w : Valuation S Λ₀)
 
 /-- Lift a ring hom to `WithVal`. -/
-def map (f : R →+* S) : WithVal v →+* WithVal w := (equiv w).symm.toRingHom.comp (f.comp (equiv v))
+def map (f : R →+* S) : WithVal v →+* WithVal w :=
+  (equiv w).symm.toRingHom.comp (f.comp (equiv v).toRingHom)
 
 @[simp] theorem map_id : map v v (.id R) = .id (WithVal v) := rfl
 
@@ -197,7 +194,7 @@ theorem congr_trans {T : Type*} [Ring T] (u : Valuation T Γ₀) (f : R ≃+* S)
     (congr v w f).symm x = toVal v (f.symm x.ofVal) := rfl
 
 /-- Canonical valuation on the `WithVal v` type synonym. -/
-def valuation : Valuation (WithVal v) Γ₀ := v.comap (equiv v)
+def valuation : Valuation (WithVal v) Γ₀ := v.comap (equiv v).toRingHom
 
 lemma valuation_toVal (x : R) : valuation v (toVal v x) = v x := rfl
 
