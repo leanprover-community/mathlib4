@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Ezequiel. All rights reserved.
+Copyright (c) 2026 Ezequiel S. Santos. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Ezequiel
+Authors: Ezequiel S. Santos
 -/
 module
 
@@ -36,6 +36,7 @@ section SMul
 
 variable [SMul M α] [ContinuousConstSMul M α]
 
+/-- Scalar action of `Mᵈᵐᵃ` on `C(α, β)` by precomposition on the domain. -/
 @[to_additive /-- Scalar action of `Mᵈᵃᵃ` on `C(α, β)` by precomposition on the domain. -/]
 instance instSMulContinuousMap : SMul Mᵈᵐᵃ C(α, β) where
   smul c f := ⟨c • (f : α → β), f.continuous.comp (continuous_const_smul (mk.symm c))⟩
@@ -71,34 +72,24 @@ instance instSMulCommClass_dom : SMulCommClass Mᵈᵐᵃ Nᵈᵐᵃ C(α, β) w
 
 end SMul
 
-section MulAction
-
-variable [Monoid M] [MulAction M α] [ContinuousConstSMul M α]
-
+/-- Action of `Mᵈᵐᵃ` on `C(α, β)` by precomposition on the domain. -/
 @[to_additive /-- Additive action of `Mᵈᵃᵃ` on `C(α, β)` by precomposition on the domain. -/]
-instance instMulActionContinuousMap : MulAction Mᵈᵐᵃ C(α, β) where
+instance instMulActionContinuousMap [Monoid M] [MulAction M α] [ContinuousConstSMul M α] :
+    MulAction Mᵈᵐᵃ C(α, β) where
   one_smul f := by ext; simp [smul_continuousMap_apply]
   mul_smul x y f := by ext; simp [smul_continuousMap_apply, mul_smul]
 
-end MulAction
-
-section ContinuousConstSMul
-
-variable [SMul M α] [ContinuousConstSMul M α]
-
+/-- Continuity of the domain action of `Mᵈᵐᵃ` on `C(α, β)` for fixed scalars. -/
 @[to_additive /-- Continuity of the additive domain action of `Mᵈᵃᵃ` on `C(α, β)` for fixed
 scalars. -/]
-instance instContinuousConstSMulContinuousMap : ContinuousConstSMul Mᵈᵐᵃ C(α, β) where
+instance instContinuousConstSMulContinuousMap [SMul M α] [ContinuousConstSMul M α] :
+    ContinuousConstSMul Mᵈᵐᵃ C(α, β) where
   continuous_const_smul c := continuous_precomp ⟨_, continuous_const_smul (mk.symm c)⟩
 
-end ContinuousConstSMul
-
-section ContinuousSMul
-
-variable [SMul M α] [TopologicalSpace M] [ContinuousSMul M α] [LocallyCompactSpace α]
-
+/-- Continuity of the domain action of `Mᵈᵐᵃ` on `C(α, β)`. -/
 @[to_additive /-- Continuity of the additive domain action of `Mᵈᵃᵃ` on `C(α, β)`. -/]
-instance instContinuousSMulContinuousMap : ContinuousSMul Mᵈᵐᵃ C(α, β) where
+instance instContinuousSMulContinuousMap [SMul M α] [TopologicalSpace M] [ContinuousSMul M α]
+    [LocallyCompactSpace α] : ContinuousSMul Mᵈᵐᵃ C(α, β) where
   continuous_smul := by
     let h : C(Mᵈᵐᵃ, C(α, α)) :=
       (ContinuousMap.mk (fun p : M × α => p.1 • p.2) continuous_smul).curry.comp (.mk mk.symm)
@@ -109,7 +100,5 @@ instance instContinuousSMulContinuousMap : ContinuousSMul Mᵈᵐᵃ C(α, β) w
     change f ((h c) a) = (c • f) a
     rw [smul_continuousMap_apply, comp_apply]
     congr 1
-
-end ContinuousSMul
 
 end DomMulAct
