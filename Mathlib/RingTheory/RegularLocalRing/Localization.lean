@@ -86,7 +86,7 @@ lemma isRegularRing_of_localization_maximal_isRegularLocalRing [IsNoetherianRing
     (Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p)))
   let e : Rₚ ≃ₐ[Rₘ] Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization m.primeCompl Rₘ e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rₚ (Ideal.map (algebraMap R Rₘ) p) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rₘ) p).primeCompl e.symm
   exact IsRegularLocalRing.of_isLocalization Rₘ (Ideal.map (algebraMap R Rₘ) p) Rₚ
