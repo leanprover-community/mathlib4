@@ -255,17 +255,9 @@ end lift
 theorem dmnot_sup_dmnot_compl_self [DeMorganHeytingAlgebra α] (x : α) : ∼x ⊔ ∼(xᶜ) = ⊤ := by
   simp [← dmnot_inf]
 
-@[to_dual (attr := simp)]
-theorem sup_dmnot_compl_dmnot_self [DeMorganHeytingAlgebra α] (x : α) : x ⊔ ∼((∼x)ᶜ) = ⊤ := by
-  simpa using dmnot_sup_dmnot_compl_self (∼x)
-
 @[to_dual]
 theorem dmnot_sup_dmnot_compl_eq_top [DeMorganHeytingAlgebra α] : ∼x ⊔ ∼(xᶜ) = ⊤ :=
   dmnot_sup_dmnot_compl_self _
-
-@[to_dual]
-theorem sup_dmnot_compl_dmnot_eq_top [DeMorganHeytingAlgebra α] : x ⊔ ∼((∼x)ᶜ) = ⊤ :=
-  sup_dmnot_compl_dmnot_self _
 
 @[to_dual dmnot_hnot_le_hnot_dmnot_self]
 theorem compl_dmnot_le_dmnot_compl_self [DeMorganHeytingAlgebra α] : (∼x)ᶜ ≤ ∼(xᶜ) := by
@@ -274,11 +266,6 @@ theorem compl_dmnot_le_dmnot_compl_self [DeMorganHeytingAlgebra α] : (∼x)ᶜ 
     rhs
     rw [← inf_top_eq ((∼x)ᶜ), ← dmnot_sup_dmnot_compl_self x, inf_sup_left]
     simp
-
-@[to_dual dmnot_hnot_dmnot_le_hnot_self]
-theorem compl_le_dmnot_compl_dmnot_self [DeMorganHeytingAlgebra α] : xᶜ ≤ ∼((∼x)ᶜ) := by
-  apply dmnot_le_dmnot_iff_le.1
-  simpa using compl_dmnot_le_dmnot_compl_self
 
 @[to_dual (reorder := x y) le_dmnot_sdiff]
 theorem dmnot_himp_le [DeMorganHeytingAlgebra α] : ∼(x ⇨ y) ≤ x ⇨ (∼y) := by
@@ -314,12 +301,15 @@ theorem isFixedPt_dmnot_compl [DeMorganBooleanAlgebra α] (h : IsFixedPt dmnot x
 
 /-! ### `BooleanAlgebra` as a `DeMorganBooleanAlgebra` -/
 
+/-- A `BooleanAlgebra` is a `DeMorganBooleanAlgebra` by setting `∼x = xᶜ`. -/
 @[instance_reducible]
 def BooleanAlgebra.toDeMorganBooleanAlgebra [BooleanAlgebra α] : DeMorganBooleanAlgebra α where
   dmnot := compl
   dmnot_dmnot := by simp
   dmnot_sup := by simp
 
+/-- By setting `∼x = xᶜ`, a `BooleanAlgebra` is also a `KleeneLattice` because
+`⊥ = x ⊓ xᶜ ≤ y ⊔ yᶜ = ⊤`. -/
 @[instance_reducible]
 def BooleanAlgebra.toKleeneLattice [BooleanAlgebra α] : KleeneLattice α where
   __ := toDeMorganBooleanAlgebra

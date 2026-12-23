@@ -102,7 +102,7 @@ instance (priority := 100) DeMorganAlgebra.toBoundedOrder [h : DeMorganAlgebra �
 
 section DeMorganAlgebra
 
-variable [DeMorganAlgebra α] {x y : α}
+variable [DeMorganAlgebra α] {x y z : α}
 
 @[simp]
 theorem dmnot_dmnot (x : α) : ∼∼x = x :=
@@ -190,6 +190,7 @@ theorem isAntichain_isFixedPt_dmnot : IsAntichain (· ≤ ·) {x : α | IsFixedP
 /-- De Morgan implication `x ⇰ y = ∼x ⊔ y` -/
 def DeMorganAlgebra.dmimp (x y : α) : α := ∼x ⊔ y
 
+/-- De Morgan implication -/
 infixr:60 " ⇰ " => DeMorganAlgebra.dmimp
 
 recommended_spelling "dmimp" for "⇰" in [DeMorganAlgebra.dmimp, «term_⇰_»]
@@ -330,6 +331,7 @@ instance Pi.instKleeneLattice {ι : Type u} {α : ι → Type v} [∀ i, KleeneL
 
 /-- A centered Kleene lattice is a Kleene lattice with a fixed point of `∼`. -/
 class CenteredKleeneLattice (α : Type*) extends KleeneLattice α where
+  /-- The fixed point of `∼` in a Kleene lattice. -/
   center : α
   dmnot_center : IsFixedPt dmnot center
 
