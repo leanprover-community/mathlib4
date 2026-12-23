@@ -340,12 +340,6 @@ end Complete
 
 end ContinuousLinearMap
 
-/-! ### Linear isometries are partial isometries -/
-
 protected theorem LinearIsometry.isPartialIsometry (f : E →ₗᵢ[𝕜] F) :
     f.toContinuousLinearMap.IsPartialIsometry :=
   fun x _ ↦ f.norm_map x
-
-protected theorem LinearIsometryEquiv.isPartialIsometry (f : E ≃ₗᵢ[𝕜] F) :
-    f.toLinearIsometry.toContinuousLinearMap.IsPartialIsometry :=
-  f.toLinearIsometry.isPartialIsometry
