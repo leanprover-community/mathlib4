@@ -17,8 +17,7 @@ Let `P` be a morphism property in the category of schemes and `S` be a scheme. L
 Suppose the restrictions of `D` to `Dᵢ : J ⥤ P.Over ⊤ (𝒰.X i)` have a colimit for every `i`,
 then we show that also `D` has a colimit under the following assumptions:
 
-* `P` is local on the source.
-* For `i ⟶ j`, the transition map `𝒰.X i ⟶ 𝒰.X j` satisfies `P`.
+* `P` is local at the target and stable under base change.
 * For `i ⟶ j`, the base change functor `P.Over ⊤ (𝒰.X j) ⥤ P.Over ⊤ (𝒰.X i)` preserves
   colimits of shape `J`.
 
@@ -34,7 +33,7 @@ open CategoryTheory Limits MorphismProperty
 
 namespace AlgebraicGeometry.Scheme.Cover
 
-variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange] [P.IsMultiplicative]
+variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
   {S : Scheme.{u}} {J : Type*} [Category* J] (D : J ⥤ P.Over ⊤ S)
   (𝒰 : S.OpenCover) [Category* 𝒰.I₀] [𝒰.LocallyDirected]
 
@@ -45,98 +44,81 @@ structure ColimitGluingData (D : J ⥤ P.Over ⊤ S) (𝒰 : S.OpenCover)
   cocone (i : 𝒰.I₀) : Cocone (D ⋙ MorphismProperty.Over.pullback P ⊤ (𝒰.f i))
   /-- The cocones on the `Dᵢ` are colimiting. -/
   isColimit (i : 𝒰.I₀) : IsColimit (cocone i)
-  prop_trans {i j : 𝒰.I₀} (hij : i ⟶ j) : P (𝒰.trans hij)
 
 namespace ColimitGluingData
 
 variable {D} {𝒰} (d : ColimitGluingData D 𝒰)
 
-/-- (Implementation) Auxiliary natural transformation for construction of
-`AlgebraicGeometry.Scheme.Cover.ColimitGluingData.functor`. -/
-@[simps!]
-noncomputable
-def trans {i j : 𝒰.I₀} (hij : i ⟶ j) :
-    D ⋙ Over.pullback P ⊤ (𝒰.f i) ⋙ Over.map _ (d.prop_trans hij) ⟶
-      D ⋙ Over.pullback P ⊤ (𝒰.f j) :=
-  D.whiskerLeft <| Over.pullbackMapHomPullback (P := P) (Q := ⊤) _ _ trivial _ _
+include d in
+lemma hom_ext {i : 𝒰.I₀} {T : Scheme.{u}} {Y : P.Over ⊤ T} (t : 𝒰.X i ⟶ T)
+    {g h : (d.cocone i).pt.left ⟶ Y.left} (hg : g ≫ Y.hom = (d.cocone i).pt.hom ≫ t)
+    (hh : h ≫ Y.hom = (d.cocone i).pt.hom ≫ t)
+    (H : ∀ a, ((d.cocone i).ι.app a).left ≫ g = ((d.cocone i).ι.app a).left ≫ h) : g = h := by
+  have : Over.homMk (B := (Over.pullback P ⊤ t).obj Y) (pullback.lift g _ hg) (by simp) =
+      Over.homMk (B := (Over.pullback P ⊤ t).obj Y) (pullback.lift h _ hh) (by simp) := by
+    refine (d.isColimit i).hom_ext fun a ↦ ?_
+    ext
+    apply pullback.hom_ext <;> simp [H]
+  simpa using congr($(this).left ≫ pullback.fst _ _)
 
-/-- (Implementation) Cocone for transition map for construction of
-`AlgebraicGeometry.Scheme.Cover.ColimitGluingData.functor`. -/
-@[simps! pt ι_app]
-noncomputable
-def transitionCocone {i j : 𝒰.I₀} (hij : i ⟶ j) :
-    Cocone (D ⋙ Over.pullback P ⊤ (𝒰.f i) ⋙ Over.map _ (d.prop_trans hij)) :=
-  (Cocone.precompose (d.trans hij)).obj (d.cocone j)
+variable [∀ {i j} (hij : i ⟶ j), PreservesColimitsOfShape J (Over.pullback P ⊤ (𝒰.trans hij))]
+
+/-- (Implementation) The base change of `colim Dⱼ` to `𝒰.X i` is `colim Dᵢ`. -/
+noncomputable def transitionIso {i j : 𝒰.I₀} (hij : i ⟶ j) :
+    (d.cocone i).pt ≅ (Over.pullback P ⊤ (𝒰.trans hij)).obj (d.cocone j).pt :=
+  (d.isColimit i).coconePointsIsoOfNatIso
+    (isColimitOfPreserves (Over.pullback P ⊤ (𝒰.trans hij)) (d.isColimit j)) <|
+      D.isoWhiskerLeft (Over.pullbackComp _ _ _) ≪≫ (Functor.associator _ _ _).symm
 
 /-- (Implementation) Transition map for construction of
 `AlgebraicGeometry.Scheme.Cover.ColimitGluingData.functor`. -/
-noncomputable
-def transitionMap {i j : 𝒰.I₀} (hij : i ⟶ j) :
-    (Over.map ⊤ (d.prop_trans hij)).obj (d.cocone i).pt ⟶ (d.cocone j).pt :=
-  (isColimitOfPreserves (Over.map ⊤ (d.prop_trans hij)) (d.isColimit i)).desc
-    (d.transitionCocone hij)
+noncomputable def transitionMap {i j : 𝒰.I₀} (hij : i ⟶ j) :
+    (d.cocone i).pt.left ⟶ (d.cocone j).pt.left :=
+  (d.transitionIso hij).hom.left ≫ pullback.fst _ _
+
+@[reassoc (attr := simp)]
+lemma transitionMap_hom {i j : 𝒰.I₀} (hij : i ⟶ j) :
+    d.transitionMap hij ≫ (d.cocone j).pt.hom = (d.cocone i).pt.hom ≫ 𝒰.trans hij := by
+  have : (d.transitionIso hij).hom.left ≫ pullback.snd _ _ = _ := Over.w (d.transitionIso hij).hom
+  rw [transitionMap, Category.assoc, pullback.condition, reassoc_of% this]
 
 @[reassoc]
 lemma cocone_ι_transitionMap {i j : 𝒰.I₀} (hij : i ⟶ j) (a : J) :
-    (Over.map ⊤ (d.prop_trans hij)).map ((d.cocone i).ι.app a) ≫
-      d.transitionMap hij = (d.trans hij).app a ≫ (d.cocone j).ι.app a := by
-  simp [transitionMap, ← Functor.mapCocone_ι_app, transitionCocone]
+    ((d.cocone i).ι.app a).left ≫ d.transitionMap hij =
+      pullback.map _ _ _ _ (𝟙 _) (𝒰.trans hij) (𝟙 _) (by simp) (by simp) ≫
+        ((d.cocone j).ι.app a).left := by
+  have h : (d.cocone i).ι.app a ≫ (d.transitionIso hij).hom = _ :=
+    (d.isColimit i).comp_coconePointsIsoOfNatIso_hom _ _ a
+  replace h := congr($(h).left ≫ pullback.fst _ _)
+  simp only [Comma.comp_hom, CategoryTheory.Comma.comp_left, Category.assoc] at h
+  have h2 : ((Over.pullback P ⊤ (𝒰.trans hij)).map ((d.cocone j).ι.app a)).left ≫
+      pullback.fst _ _ = pullback.fst _ _ ≫ ((d.cocone j).ι.app a).left := pullback.lift_fst _ _ _
+  refine h.trans (congr(_ ≫ $h2).trans ((Category.assoc _ _ _).symm.trans congr($(?_) ≫ _)))
+  apply pullback.hom_ext <;> simp
 
 @[simp]
-lemma transitionMap_id (i : 𝒰.I₀) :
-    d.transitionMap (𝟙 i) = ((Over.mapId _ _ _).hom.app (d.cocone i).pt) := by
-  apply (isColimitOfPreserves (Over.map ⊤ (d.prop_trans <| 𝟙 i)) (d.isColimit i)).hom_ext
-  intro
-  ext
+lemma transitionMap_id (i : 𝒰.I₀) : d.transitionMap (𝟙 i) = 𝟙 _ := by
+  refine d.hom_ext (𝒰.trans (𝟙 i)) (d.transitionMap_hom _) (by simp) fun a ↦ ?_
   simp [cocone_ι_transitionMap]
 
 @[simp]
 lemma transitionMap_comp {i j k : 𝒰.I₀} (hij : i ⟶ j) (hjk : j ⟶ k) :
-    d.transitionMap (hij ≫ hjk) =
-      (Over.mapComp ⊤ (d.prop_trans hij) (d.prop_trans hjk) (𝒰.trans (hij ≫ hjk))).hom.app _ ≫
-      (Over.map ⊤ (d.prop_trans hjk)).map (d.transitionMap hij) ≫
-        d.transitionMap hjk := by
-  apply (isColimitOfPreserves (Over.map ⊤ <| d.prop_trans _) (d.isColimit i)).hom_ext
-  intro
-  ext
-  simp [← Functor.map_comp_assoc, cocone_ι_transitionMap, pullback.map_comp_assoc]
+    d.transitionMap (hij ≫ hjk) = d.transitionMap hij ≫ d.transitionMap hjk := by
+  refine d.hom_ext (𝒰.trans (hij ≫ hjk)) (d.transitionMap_hom _) ?_ fun a ↦ ?_
+  · simp
+  · simp [cocone_ι_transitionMap, cocone_ι_transitionMap_assoc, pullback.map_comp_assoc]
 
 /-- (Implementation): Underlying functor of associated relative gluing datum. -/
 @[simps]
 noncomputable def functor : 𝒰.I₀ ⥤ Scheme where
   obj i := (d.cocone i).pt.left
-  map {i j} hij := (d.transitionMap hij).left
-
-variable [∀ {i j} (hij : i ⟶ j), PreservesColimitsOfShape J (Over.pullback P ⊤ (𝒰.trans hij))]
+  map hij := d.transitionMap hij
 
 lemma isPullback {i j : 𝒰.I₀} (hij : i ⟶ j) :
-    IsPullback (d.transitionMap hij).left (d.cocone i).pt.hom
-      (d.cocone j).pt.hom (𝒰.trans hij) := by
-  let iso1 : (d.cocone i).pt ≅ _ :=
-    (d.isColimit i).coconePointsIsoOfNatIso
-      (isColimitOfPreserves (Over.pullback P ⊤ (𝒰.trans hij)) (d.isColimit j)) <|
-      D.isoWhiskerLeft (Over.pullbackComp _ _ _) ≪≫ (Functor.associator _ _ _).symm
-  have heq : (Over.map _ (d.prop_trans hij)).map iso1.hom ≫
-        (Over.mapPullbackAdj _ _ _ (d.prop_trans hij) trivial).counit.app _ =
-      d.transitionMap hij := by
-    apply (isColimitOfPreserves (Over.map _ (d.prop_trans hij)) (d.isColimit i)).hom_ext
-    intro a
-    dsimp only [Functor.comp_obj, Functor.id_obj, Functor.mapCocone_pt, Functor.const_obj_obj,
-      Functor.mapCocone_ι_app, Iso.trans_hom, Functor.isoWhiskerLeft_hom, Iso.symm_hom]
-    rw [IsColimit.coconePointsIsoOfNatIso_hom, ← Functor.map_comp_assoc, IsColimit.ι_map,
-      Functor.mapCocone_ι_app, Functor.map_comp, Category.assoc,
-      Adjunction.counit_naturality, cocone_ι_transitionMap]
-    ext
-    dsimp
-    rw [Category.comp_id, ← Category.assoc]
-    congr 1
-    apply pullback.hom_ext <;> simp
-  let iso2 : (d.cocone i).pt.left ≅ pullback (d.cocone j).pt.hom (𝒰.trans hij) :=
-    (MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).mapIso iso1
-  refine .of_iso (IsPullback.of_hasPullback _ _) iso2.symm (.refl _) (.refl _) (.refl _) ?_ ?_
-      (by simp) (by simp)
-  · simpa [← cancel_epi iso2.hom] using! congr($(heq).left)
-  · exact (Over.w iso1.inv).symm
+    IsPullback (d.transitionMap hij) (d.cocone i).pt.hom (d.cocone j).pt.hom (𝒰.trans hij) :=
+  .of_iso_pullback ⟨d.transitionMap_hom hij⟩
+    ((MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).mapIso (d.transitionIso hij)) rfl
+    (Over.w (d.transitionIso hij).hom)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The relative gluing datum associated to the family of the `colim Dᵢ`. -/
@@ -145,7 +127,8 @@ noncomputable
 def relativeGluingData : 𝒰.RelativeGluingData where
   functor := d.functor
   natTrans.app i := (d.cocone i).pt.hom
-  equifibered {i j} hij := d.isPullback hij
+  natTrans.naturality _ _ hij := d.transitionMap_hom hij
+  equifibered _ _ hij := d.isPullback hij
 
 variable [Quiver.IsThin 𝒰.I₀] [Small.{u} 𝒰.I₀] [IsZariskiLocalAtTarget P]
 
@@ -193,7 +176,7 @@ noncomputable def gluedCocone : Cocone D := by
       conv_rhs => rw [← colimit.w d.relativeGluingData.functor hij]
       simp only [← Category.assoc]
       congr 1
-      exact congr($(d.cocone_ι_transitionMap hij a).left).symm
+      exact (d.cocone_ι_transitionMap hij a).symm
     · intro
       simp [𝒱, pullback.condition, glued]
   · ext
@@ -228,20 +211,22 @@ def isColimitGluedCocone : IsColimit d.gluedCocone := by
   · refine ⟨𝒱.glueMorphismsOverOfLocallyDirected ?_ ?_ ?_, trivial, trivial⟩
     · intro i
       exact ((d.isColimit i).desc (Functor.mapCocone _ s)).left ≫ pullback.fst _ _
-    · intro i j hij
-      simp only [Functor.mapCocone_pt, MorphismProperty.Over.pullback_obj_left,
-        Functor.id_obj, Functor.const_obj_obj]
-      change (d.transitionMap hij).left ≫ _ ≫ _ = _
-      have : d.transitionMap hij ≫ (d.isColimit j).desc ((Over.pullback P ⊤ (𝒰.f j)).mapCocone s) =
-          (Over.map ⊤ (d.prop_trans hij)).map
-            ((d.isColimit i).desc ((MorphismProperty.Over.pullback P ⊤ (𝒰.f i)).mapCocone s)) ≫
-          (Over.pullbackMapHomPullback _ (d.prop_trans hij) trivial _ _).app _ := by
-        apply (isColimitOfPreserves (Over.map ⊤ <| d.prop_trans _) (d.isColimit i)).hom_ext
-        intro
-        ext
-        apply pullback.hom_ext <;> simp [cocone_ι_transitionMap_assoc, ← Functor.map_comp_assoc]
-      rw [← Over.comp_left_assoc, ← Comma.comp_hom, this]
-      simp
+    · intro (i : 𝒰.I₀) (j : 𝒰.I₀) hij
+      have h (k) : ((d.isColimit k).desc ((Over.pullback P ⊤ (𝒰.f k)).mapCocone s)).left ≫
+          pullback.snd _ _ = _ := Over.w ((d.isColimit k).desc (Functor.mapCocone _ s))
+      change d.transitionMap hij ≫ _ ≫ _ = _
+      refine d.hom_ext (Y := s.pt) (𝒰.f i) ?_ ?_ fun a ↦ ?_
+      · dsimp
+        rw [Category.assoc, Category.assoc, pullback.condition, reassoc_of% h j,
+          transitionMap_hom_assoc, 𝒰.trans_map]
+      · dsimp
+        rw [Category.assoc, pullback.condition, reassoc_of% h i]
+      · have h2 (k) := congr($((d.isColimit k).fac
+          ((Over.pullback P ⊤ (𝒰.f k)).mapCocone s) a).left ≫ pullback.fst _ _)
+        simp only [Comma.comp_hom, CategoryTheory.Comma.comp_left, Category.assoc] at h2
+        dsimp
+        rw [cocone_ι_transitionMap_assoc, h2, h2]
+        simp
     · intro i
       have : _ ≫ pullback.snd _ _ = _ := Over.w ((d.isColimit i).desc (Functor.mapCocone _ s))
       simp only [glued, Category.assoc, 𝒱, pullback.condition]
@@ -279,15 +264,13 @@ def isColimitGluedCocone : IsColimit d.gluedCocone := by
 end ColimitGluingData
 
 lemma hasColimit_of_locallyDirected
-    (H : ∀ {i j} (hij : i ⟶ j), P (𝒰.trans hij))
     [∀ {i j : 𝒰.I₀} (hij : i ⟶ j), PreservesColimitsOfShape J (Over.pullback P ⊤ (𝒰.trans hij))]
     [∀ i, HasColimit (D ⋙ Over.pullback _ _ (𝒰.f i))]
     [Quiver.IsThin 𝒰.I₀] [Small.{u} 𝒰.I₀] [IsZariskiLocalAtTarget P] :
     HasColimit D :=
   let d : ColimitGluingData D 𝒰 :=
     { cocone _ := colimit.cocone _
-      isColimit _ := colimit.isColimit _
-      prop_trans := H }
+      isColimit _ := colimit.isColimit _ }
   ⟨d.gluedCocone, d.isColimitGluedCocone⟩
 
 end AlgebraicGeometry.Scheme.Cover
