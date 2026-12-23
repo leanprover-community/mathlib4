@@ -45,27 +45,27 @@ class Flat (f : X ⟶ Y) : Prop where
       (f.appLE U V e).hom.Flat
 
 /-- The morphism property `Flat`. -/
-abbrev Scheme.flat : MorphismProperty Scheme.{u} := @Flat
+abbrev flat : MorphismProperty Scheme.{u} := @Flat
 
 @[simp]
-lemma Scheme.flat_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.flat f ↔ Flat f := Iff.rfl
+lemma flat_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    flat f ↔ Flat f := Iff.rfl
 
 alias Scheme.Hom.flat_appLE := Flat.flat_appLE
 
 namespace Flat
 
-instance : HasRingHomProperty Scheme.flat RingHom.Flat where
+instance : HasRingHomProperty flat RingHom.Flat where
   isLocal_ringHomProperty := RingHom.Flat.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [Scheme.flat_apply, flat_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [flat_apply, flat_iff, affineLocally_iff_forall_isAffineOpen]
 
 instance (priority := 900) [IsOpenImmersion f] : Flat f :=
   HasRingHomProperty.of_isOpenImmersion
     RingHom.Flat.containsIdentities
 
-instance : MorphismProperty.IsStableUnderComposition Scheme.flat :=
+instance : MorphismProperty.IsStableUnderComposition flat :=
   HasRingHomProperty.stableUnderComposition RingHom.Flat.stableUnderComposition
 
 @[simp]
@@ -76,23 +76,23 @@ instance comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hf : Flat f] [hg : Flat g] : Flat (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
-instance : MorphismProperty.Respects Scheme.flat @IsOpenImmersion where
+instance : MorphismProperty.Respects flat @IsOpenImmersion where
   postcomp _ _ _ _ := inferInstance
 
-instance : MorphismProperty.IsMultiplicative Scheme.flat where
+instance : MorphismProperty.IsMultiplicative flat where
   id_mem _ := inferInstance
 
-instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange Scheme.flat :=
+instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange flat :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.Flat.isStableUnderBaseChange
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [Flat g] : Flat (pullback.fst f g) :=
-  Scheme.flat.pullback_fst _ _ inferInstance
+  flat.pullback_fst _ _ inferInstance
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [Flat f] : Flat (pullback.snd f g) :=
-  Scheme.flat.pullback_snd _ _ inferInstance
+  flat.pullback_snd _ _ inferInstance
 
 instance (f : X ⟶ Y) (V : Y.Opens) [Flat f] : Flat (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict (P := Scheme.flat) ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := flat) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [Flat f] : Flat (f.resLE V U e) := by
   delta Scheme.Hom.resLE; infer_instance
@@ -101,7 +101,7 @@ lemma of_stalkMap (H : ∀ x, (f.stalkMap x).hom.Flat) : Flat f :=
   HasRingHomProperty.of_stalkMap RingHom.Flat.ofLocalizationPrime H
 
 lemma stalkMap [Flat f] (x : X) : (f.stalkMap x).hom.Flat :=
-  HasRingHomProperty.stalkMap (P := Scheme.flat)
+  HasRingHomProperty.stalkMap (P := flat)
     (fun f hf J hJ ↦ hf.localRingHom J (J.comap f) rfl) ‹_› x
 
 lemma iff_flat_stalkMap : Flat f ↔ ∀ x, (f.stalkMap x).hom.Flat :=
@@ -109,14 +109,14 @@ lemma iff_flat_stalkMap : Flat f ↔ ∀ x, (f.stalkMap x).hom.Flat :=
 
 instance {X : Scheme.{u}} {ι : Type v} [Small.{u} ι] {Y : ι → Scheme.{u}} {f : ∀ i, Y i ⟶ X}
     [∀ i, Flat (f i)] : Flat (Sigma.desc f) :=
-  IsZariskiLocalAtSource.sigmaDesc (P := Scheme.flat) (fun _ ↦ inferInstance)
+  IsZariskiLocalAtSource.sigmaDesc (P := flat) (fun _ ↦ inferInstance)
 
 set_option backward.isDefEq.respectTransparency false in
 instance (priority := low) [Subsingleton Y] [IsIntegral Y] : Flat f := by
-  refine (MorphismProperty.cancel_right_of_respectsIso Scheme.flat _ Y.isoSpec.hom).mp ?_
+  refine (MorphismProperty.cancel_right_of_respectsIso flat _ Y.isoSpec.hom).mp ?_
   refine (IsZariskiLocalAtSource.iff_of_openCover X.affineCover).mpr fun i ↦ ?_
   rw [← Spec.map_preimage (X.affineCover.f i ≫ f ≫ Y.isoSpec.hom),
-    HasRingHomProperty.Spec_iff (P := Scheme.flat)]
+    HasRingHomProperty.Spec_iff (P := flat)]
   exact .of_isField (isField_of_isIntegral_of_subsingleton _) _
 
 /-- A surjective, quasi-compact, flat morphism is a quotient map. -/
@@ -149,7 +149,7 @@ lemma isQuotientMap_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Qua
   refine ((PrimeSpectrum.isQuotientMap_of_generalizingMap ?_ ?_).isOpen_preimage).mp hs
   · exact (surjective_iff (Spec.map φ)).mp inferInstance
   · apply RingHom.Flat.generalizingMap_comap
-    rwa [← HasRingHomProperty.Spec_iff (P := Scheme.flat)]
+    rwa [← HasRingHomProperty.Spec_iff (P := flat)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- A flat surjective morphism of schemes is an epimorphism in the category of schemes. -/
@@ -168,11 +168,11 @@ lemma epi_of_flat_of_surjective (f : X ⟶ Y) [Flat f] [Surjective f] : Epi f :=
 
 lemma flat_and_surjective_iff_faithfullyFlat_of_isAffine [IsAffine X] [IsAffine Y] :
     Flat f ∧ Surjective f ↔ f.appTop.hom.FaithfullyFlat := by
-  rw [← Scheme.flat_apply, ← Scheme.surjective_apply,
+  rw [← flat_apply, ← surjective_apply,
     RingHom.FaithfullyFlat.iff_flat_and_comap_surjective,
-    MorphismProperty.arrow_mk_iso_iff Scheme.surjective (arrowIsoSpecΓOfIsAffine f),
-    MorphismProperty.arrow_mk_iso_iff Scheme.flat (arrowIsoSpecΓOfIsAffine f),
-    ← HasRingHomProperty.Spec_iff (P := Scheme.flat)]
+    MorphismProperty.arrow_mk_iso_iff surjective (arrowIsoSpecΓOfIsAffine f),
+    MorphismProperty.arrow_mk_iso_iff flat (arrowIsoSpecΓOfIsAffine f),
+    ← HasRingHomProperty.Spec_iff (P := flat)]
   refine and_congr Iff.rfl ((surjective_iff _).trans ?_)
   rfl
 
@@ -180,11 +180,11 @@ end Flat
 
 lemma Scheme.Hom.flat_appTop [IsAffine X] [IsAffine Y] [Flat f] :
     f.appTop.hom.Flat :=
-  HasRingHomProperty.appTop (P := Scheme.flat) _ inferInstance
+  HasRingHomProperty.appTop (P := flat) _ inferInstance
 
 lemma flat_and_surjective_SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
     Flat (Spec.map f) ∧ Surjective (Spec.map f) ↔ f.hom.FaithfullyFlat := by
-  rw [← Scheme.flat_apply, HasRingHomProperty.Spec_iff (P := Scheme.flat),
+  rw [← flat_apply, HasRingHomProperty.Spec_iff (P := flat),
     RingHom.FaithfullyFlat.iff_flat_and_comap_surjective, surjective_iff]
   rfl
 

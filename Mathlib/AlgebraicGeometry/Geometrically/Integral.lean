@@ -44,19 +44,19 @@ class GeometricallyIntegral (f : X ⟶ Y) : Prop where
   geometrically_isIntegral : geometrically IsIntegral f
 
 /-- The morphism property `GeometricallyIntegral`. -/
-abbrev Scheme.geometricallyIntegral : MorphismProperty Scheme.{u} := @GeometricallyIntegral
+abbrev geometricallyIntegral : MorphismProperty Scheme.{u} := @GeometricallyIntegral
 
 @[simp]
-lemma Scheme.geometricallyIntegral_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.geometricallyIntegral f ↔ GeometricallyIntegral f := Iff.rfl
+lemma geometricallyIntegral_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyIntegral f ↔ GeometricallyIntegral f := Iff.rfl
 
 lemma GeometricallyIntegral.eq_geometrically :
-    Scheme.geometricallyIntegral = geometrically IsIntegral := by
+    geometricallyIntegral = geometrically IsIntegral := by
   ext; exact geometricallyIntegral_iff _
 
 lemma GeometricallyIntegral.eq_geometricallyReduced_inf_geometricallyIrreducible :
-    Scheme.geometricallyIntegral =
-      Scheme.geometricallyReduced ⊓ Scheme.geometricallyIrreducible := by
+    geometricallyIntegral =
+      geometricallyReduced ⊓ geometricallyIrreducible := by
   rw [eq_geometrically, GeometricallyReduced.eq_geometrically,
     GeometricallyIrreducible.eq_geometrically, ← geometrically_inf]
   congr with X
@@ -73,21 +73,21 @@ lemma GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible
     GeometricallyIntegral f :=
   GeometricallyIntegral.eq_geometricallyReduced_inf_geometricallyIrreducible.ge _ ⟨‹_›, ‹_›⟩
 
-instance : IsStableUnderBaseChange Scheme.geometricallyIntegral :=
+instance : IsStableUnderBaseChange geometricallyIntegral :=
   GeometricallyIntegral.eq_geometrically ▸ inferInstance
 
 instance [GeometricallyIntegral g] : GeometricallyIntegral (pullback.fst f g) :=
-  Scheme.geometricallyIntegral.pullback_fst f g inferInstance
+  geometricallyIntegral.pullback_fst f g inferInstance
 
 instance [GeometricallyIntegral f] : GeometricallyIntegral (pullback.snd f g) :=
-  Scheme.geometricallyIntegral.pullback_snd f g inferInstance
+  geometricallyIntegral.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyIntegral f] : GeometricallyIntegral (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
 instance (s : S) [GeometricallyIntegral f] :
     GeometricallyIntegral (f.fiberToSpecResidueField s) :=
-  Scheme.geometricallyIntegral.pullback_snd _ _ inferInstance
+  geometricallyIntegral.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyIntegral f] : IsIntegral (f.fiber s) :=
   GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback _ _)

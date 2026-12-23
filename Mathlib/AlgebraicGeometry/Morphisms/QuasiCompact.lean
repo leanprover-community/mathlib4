@@ -42,11 +42,11 @@ class QuasiCompact (f : X ⟶ Y) : Prop where
   isCompact_preimage : ∀ U : Set Y, IsOpen U → IsCompact U → IsCompact (f ⁻¹' U)
 
 /-- The morphism property `QuasiCompact`. -/
-abbrev Scheme.quasiCompact : MorphismProperty Scheme.{u} := @QuasiCompact
+abbrev quasiCompact : MorphismProperty Scheme.{u} := @QuasiCompact
 
 @[simp]
-lemma Scheme.quasiCompact_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.quasiCompact f ↔ QuasiCompact f := Iff.rfl
+lemma quasiCompact_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    quasiCompact f ↔ QuasiCompact f := Iff.rfl
 
 variable {f} in
 theorem quasiCompact_iff_isSpectralMap : QuasiCompact f ↔ IsSpectralMap f :=
@@ -117,7 +117,7 @@ theorem isCompact_basicOpen (X : Scheme) {U : X.Opens} (hU : IsCompact (U : Set 
   refine ⟨Set.range g, Set.finite_range g, ?_⟩
   rw [iSup_range, ← iSup_inf_eq, iSup_subtype, ← e, inf_eq_right.mpr (X.basicOpen_le f)]
 
-instance : HasAffineProperty Scheme.quasiCompact (fun X _ _ _ ↦ CompactSpace X) where
+instance : HasAffineProperty quasiCompact (fun X _ _ _ ↦ CompactSpace X) where
   eq_targetAffineLocally' := by
     ext X Y f
     simp only [quasiCompact_iff_forall_isAffineOpen, isCompact_iff_compactSpace,
@@ -139,7 +139,7 @@ instance : HasAffineProperty Scheme.quasiCompact (fun X _ _ _ ↦ CompactSpace X
 set_option backward.isDefEq.respectTransparency.types false in
 theorem compactSpace_iff_quasiCompact (X : Scheme) :
     CompactSpace X ↔ QuasiCompact (terminal.from X) := by
-  rw [← Scheme.quasiCompact_apply, HasAffineProperty.iff_of_isAffine (P := Scheme.quasiCompact)]
+  rw [← quasiCompact_apply, HasAffineProperty.iff_of_isAffine (P := quasiCompact)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance {X : Scheme} [CompactSpace X] : QuasiCompact X.toSpecΓ :=
@@ -157,17 +157,17 @@ lemma QuasiCompact.compactSpace_of_compactSpace {X Y : Scheme.{u}} (f : X ⟶ Y)
   exact QuasiCompact.isCompact_preimage _ isOpen_univ CompactSpace.isCompact_univ
 
 instance quasiCompact_isStableUnderComposition :
-    MorphismProperty.IsStableUnderComposition Scheme.quasiCompact where
+    MorphismProperty.IsStableUnderComposition quasiCompact where
   comp_mem _ _ _ _ := inferInstance
 
-instance : MorphismProperty.IsMultiplicative Scheme.quasiCompact where
+instance : MorphismProperty.IsMultiplicative quasiCompact where
   id_mem _ := inferInstance
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 instance quasiCompact_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange Scheme.quasiCompact := by
-  let := HasAffineProperty.isLocal_affineProperty Scheme.quasiCompact
+    MorphismProperty.IsStableUnderBaseChange quasiCompact := by
+  let := HasAffineProperty.isLocal_affineProperty quasiCompact
   apply HasAffineProperty.isStableUnderBaseChange
   apply AffineTargetMorphismProperty.IsStableUnderBaseChange.mk
   intro X Y S _ _ f g h
@@ -179,10 +179,10 @@ instance quasiCompact_isStableUnderBaseChange :
 variable {Z : Scheme.{u}}
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [QuasiCompact g] : QuasiCompact (pullback.fst f g) :=
-  Scheme.quasiCompact.pullback_fst f g inferInstance
+  quasiCompact.pullback_fst f g inferInstance
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [QuasiCompact f] : QuasiCompact (pullback.snd f g) :=
-  Scheme.quasiCompact.pullback_snd f g inferInstance
+  quasiCompact.pullback_snd f g inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [QuasiCompact f] : QuasiCompact (f ∣_ V) :=

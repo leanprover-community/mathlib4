@@ -42,31 +42,31 @@ class GeometricallyConnected (f : X ⟶ Y) : Prop where
   geometrically_connectedSpace : geometrically (ConnectedSpace ·) f
 
 /-- The morphism property `GeometricallyConnected`. -/
-abbrev Scheme.geometricallyConnected : MorphismProperty Scheme.{u} := @GeometricallyConnected
+abbrev geometricallyConnected : MorphismProperty Scheme.{u} := @GeometricallyConnected
 
 @[simp]
-lemma Scheme.geometricallyConnected_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.geometricallyConnected f ↔ GeometricallyConnected f := Iff.rfl
+lemma geometricallyConnected_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyConnected f ↔ GeometricallyConnected f := Iff.rfl
 
 lemma GeometricallyConnected.eq_geometrically :
-    Scheme.geometricallyConnected = geometrically (ConnectedSpace ·) := by
+    geometricallyConnected = geometrically (ConnectedSpace ·) := by
   ext; exact geometricallyConnected_iff _
 
-instance : IsStableUnderBaseChange Scheme.geometricallyConnected :=
+instance : IsStableUnderBaseChange geometricallyConnected :=
   GeometricallyConnected.eq_geometrically ▸ inferInstance
 
 instance [GeometricallyConnected g] : GeometricallyConnected (pullback.fst f g) :=
-  Scheme.geometricallyConnected.pullback_fst f g inferInstance
+  geometricallyConnected.pullback_fst f g inferInstance
 
 instance [GeometricallyConnected f] : GeometricallyConnected (pullback.snd f g) :=
-  Scheme.geometricallyConnected.pullback_snd f g inferInstance
+  geometricallyConnected.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyConnected f] : GeometricallyConnected (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
 instance (s : S) [GeometricallyConnected f] :
     GeometricallyConnected (f.fiberToSpecResidueField s) :=
-  Scheme.geometricallyConnected.pullback_snd _ _ inferInstance
+  geometricallyConnected.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyConnected f] : ConnectedSpace (f.fiber s) :=
   GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)

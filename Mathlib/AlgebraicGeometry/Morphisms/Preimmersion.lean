@@ -32,37 +32,36 @@ class IsPreimmersion {X Y : Scheme} (f : X ⟶ Y) : Prop extends SurjectiveOnSta
   isEmbedding (f) : IsEmbedding f
 
 /-- The morphism property `IsPreimmersion`. -/
-abbrev Scheme.isPreimmersion : MorphismProperty Scheme.{u} := @IsPreimmersion
+abbrev isPreimmersion : MorphismProperty Scheme.{u} := @IsPreimmersion
 
 @[simp]
-lemma Scheme.isPreimmersion_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.isPreimmersion f ↔ IsPreimmersion f := Iff.rfl
+lemma isPreimmersion_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    isPreimmersion f ↔ IsPreimmersion f := Iff.rfl
 
 alias Scheme.Hom.isEmbedding := IsPreimmersion.isEmbedding
 
 lemma isPreimmersion_eq_inf :
-    Scheme.isPreimmersion =
-      (Scheme.surjectiveOnStalks ⊓ topologically IsEmbedding : MorphismProperty _) := by
+    isPreimmersion = (surjectiveOnStalks ⊓ topologically IsEmbedding : MorphismProperty _) := by
   ext
-  rw [Scheme.isPreimmersion_apply, isPreimmersion_iff]
+  rw [isPreimmersion_apply, isPreimmersion_iff]
   rfl
 
 namespace IsPreimmersion
 
-instance : IsZariskiLocalAtTarget Scheme.isPreimmersion :=
+instance : IsZariskiLocalAtTarget isPreimmersion :=
   isPreimmersion_eq_inf ▸ inferInstance
 
 instance (priority := 900) {X Y : Scheme} (f : X ⟶ Y) [IsOpenImmersion f] : IsPreimmersion f where
   isEmbedding := f.isOpenEmbedding.isEmbedding
   stalkMap_surjective _ := (ConcreteCategory.bijective_of_isIso _).2
 
-instance : MorphismProperty.IsMultiplicative Scheme.isPreimmersion where
+instance : MorphismProperty.IsMultiplicative isPreimmersion where
   id_mem _ := inferInstance
   comp_mem f g _ _ := ⟨g.isEmbedding.comp f.isEmbedding⟩
 
 instance comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) [IsPreimmersion f]
     [IsPreimmersion g] : IsPreimmersion (f ≫ g) :=
-  Scheme.isPreimmersion.comp_mem f g inferInstance inferInstance
+  isPreimmersion.comp_mem f g inferInstance inferInstance
 
 instance (priority := 900) {X Y} (f : X ⟶ Y) [IsPreimmersion f] : Mono f :=
   SurjectiveOnStalks.mono_of_injective f.isEmbedding.injective
@@ -84,7 +83,7 @@ theorem comp_iff {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) [IsPreimmersion g]
 lemma SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
     IsPreimmersion (Spec.map f) ↔ IsEmbedding (PrimeSpectrum.comap f.hom) ∧
       f.hom.SurjectiveOnStalks := by
-  rw [← HasRingHomProperty.Spec_iff (P := Scheme.surjectiveOnStalks), isPreimmersion_iff, and_comm]
+  rw [← HasRingHomProperty.Spec_iff (P := surjectiveOnStalks), isPreimmersion_iff, and_comm]
   rfl
 
 lemma mk_SpecMap {R S : CommRingCat.{u}} {f : R ⟶ S}
@@ -100,9 +99,9 @@ lemma of_isLocalization {R S : Type u} [CommRing R] (M : Submonoid R) [CommRing 
     (RingHom.surjectiveOnStalks_of_isLocalization (M := M) S)
 
 open Limits MorphismProperty in
-instance : IsStableUnderBaseChange Scheme.isPreimmersion := by
+instance : IsStableUnderBaseChange isPreimmersion := by
   refine .mk' fun X Y Z f g _ _ ↦ ?_
-  have := pullback_fst (P := Scheme.surjectiveOnStalks) f g inferInstance
+  have := pullback_fst (P := surjectiveOnStalks) f g inferInstance
   constructor
   let L (x : (pullback f g :)) : { x : X × Y | f x.1 = g x.2 } :=
     ⟨⟨pullback.fst f g x, pullback.snd f g x⟩,
@@ -115,10 +114,10 @@ instance : IsStableUnderBaseChange Scheme.isPreimmersion := by
 variable {X Y Z : Scheme} (f : X ⟶ Z) (g : Y ⟶ Z)
 
 instance [IsPreimmersion g] : IsPreimmersion (Limits.pullback.fst f g) :=
-  Scheme.isPreimmersion.pullback_fst f g inferInstance
+  isPreimmersion.pullback_fst f g inferInstance
 
 instance [IsPreimmersion f] : IsPreimmersion (Limits.pullback.snd f g) :=
-  Scheme.isPreimmersion.pullback_snd f g inferInstance
+  isPreimmersion.pullback_snd f g inferInstance
 
 instance (f : X ⟶ Y) (V : Y.Opens) [IsPreimmersion f] : IsPreimmersion (f ∣_ V) :=
   IsZariskiLocalAtTarget.restrict ‹_› V

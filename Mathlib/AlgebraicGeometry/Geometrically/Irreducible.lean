@@ -44,31 +44,31 @@ class GeometricallyIrreducible (f : X ⟶ Y) : Prop where
   geometrically_irreducibleSpace : geometrically (IrreducibleSpace ·) f
 
 /-- The morphism property `GeometricallyIrreducible`. -/
-abbrev Scheme.geometricallyIrreducible : MorphismProperty Scheme.{u} := @GeometricallyIrreducible
+abbrev geometricallyIrreducible : MorphismProperty Scheme.{u} := @GeometricallyIrreducible
 
 @[simp]
-lemma Scheme.geometricallyIrreducible_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.geometricallyIrreducible f ↔ GeometricallyIrreducible f := Iff.rfl
+lemma geometricallyIrreducible_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyIrreducible f ↔ GeometricallyIrreducible f := Iff.rfl
 
 lemma GeometricallyIrreducible.eq_geometrically :
-    Scheme.geometricallyIrreducible = geometrically (IrreducibleSpace ·) := by
+    geometricallyIrreducible = geometrically (IrreducibleSpace ·) := by
   ext; exact geometricallyIrreducible_iff _
 
-instance : IsStableUnderBaseChange Scheme.geometricallyIrreducible :=
+instance : IsStableUnderBaseChange geometricallyIrreducible :=
   GeometricallyIrreducible.eq_geometrically ▸ inferInstance
 
 instance [GeometricallyIrreducible g] : GeometricallyIrreducible (pullback.fst f g) :=
-  Scheme.geometricallyIrreducible.pullback_fst f g inferInstance
+  geometricallyIrreducible.pullback_fst f g inferInstance
 
 instance [GeometricallyIrreducible f] : GeometricallyIrreducible (pullback.snd f g) :=
-  Scheme.geometricallyIrreducible.pullback_snd f g inferInstance
+  geometricallyIrreducible.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyIrreducible f] : GeometricallyIrreducible (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
 instance (s : S) [GeometricallyIrreducible f] :
     GeometricallyIrreducible (f.fiberToSpecResidueField s) :=
-  Scheme.geometricallyIrreducible.pullback_snd _ _ inferInstance
+  geometricallyIrreducible.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyIrreducible f] : IrreducibleSpace (f.fiber s) :=
   GeometricallyIrreducible.geometrically_irreducibleSpace _ _ _ (.of_hasPullback _ _)

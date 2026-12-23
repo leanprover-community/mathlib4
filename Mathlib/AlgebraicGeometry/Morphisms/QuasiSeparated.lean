@@ -50,11 +50,11 @@ class QuasiSeparated (f : X ⟶ Y) : Prop where
   quasiCompact_diagonal : QuasiCompact (pullback.diagonal f) := by infer_instance
 
 /-- The morphism property `QuasiSeparated`. -/
-abbrev Scheme.quasiSeparated : MorphismProperty Scheme.{u} := @QuasiSeparated
+abbrev quasiSeparated : MorphismProperty Scheme.{u} := @QuasiSeparated
 
 @[simp]
-lemma Scheme.quasiSeparated_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.quasiSeparated f ↔ QuasiSeparated f := Iff.rfl
+lemma quasiSeparated_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    quasiSeparated f ↔ QuasiSeparated f := Iff.rfl
 
 attribute [instance] QuasiSeparated.quasiCompact_diagonal
 
@@ -106,11 +106,10 @@ theorem quasiCompact_affineProperty_iff_quasiSeparatedSpace [IsAffine Y] (f : X 
         (H ⟨_, isAffineOpen_opensRange f₁⟩ ⟨_, isAffineOpen_opensRange f₂⟩) e.symm
 
 theorem quasiSeparated_eq_diagonal_is_quasiCompact :
-    Scheme.quasiSeparated = MorphismProperty.diagonal Scheme.quasiCompact := by
-  ext; exact quasiSeparated_iff _
+    quasiSeparated = MorphismProperty.diagonal quasiCompact := by ext; exact quasiSeparated_iff _
 
 set_option backward.isDefEq.respectTransparency.types false in
-instance : HasAffineProperty Scheme.quasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X) where
+instance : HasAffineProperty quasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X) where
   __ := HasAffineProperty.copy
     quasiSeparated_eq_diagonal_is_quasiCompact.symm
     (by ext; exact quasiCompact_affineProperty_iff_quasiSeparatedSpace _)
@@ -119,14 +118,14 @@ instance (priority := 900) (f : X ⟶ Y) [Mono f] :
     QuasiSeparated f where
 
 instance quasiSeparated_isStableUnderComposition :
-    MorphismProperty.IsStableUnderComposition Scheme.quasiSeparated :=
+    MorphismProperty.IsStableUnderComposition quasiSeparated :=
   quasiSeparated_eq_diagonal_is_quasiCompact.symm ▸ inferInstance
 
-instance : MorphismProperty.IsMultiplicative Scheme.quasiSeparated where
+instance : MorphismProperty.IsMultiplicative quasiSeparated where
   id_mem _ := inferInstance
 
 instance quasiSeparated_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange Scheme.quasiSeparated :=
+    MorphismProperty.IsStableUnderBaseChange quasiSeparated :=
   quasiSeparated_eq_diagonal_is_quasiCompact.symm ▸ inferInstance
 
 instance quasiSeparated_comp (f : X ⟶ Y) (g : Y ⟶ Z) [QuasiSeparated f]
@@ -136,15 +135,15 @@ instance quasiSeparated_comp (f : X ⟶ Y) (g : Y ⟶ Z) [QuasiSeparated f]
 set_option backward.isDefEq.respectTransparency.types false in
 theorem quasiSeparatedSpace_iff_quasiSeparated (X : Scheme) :
     QuasiSeparatedSpace X ↔ QuasiSeparated (terminal.from X) :=
-  (HasAffineProperty.iff_of_isAffine (P := Scheme.quasiSeparated)).symm
+  (HasAffineProperty.iff_of_isAffine (P := quasiSeparated)).symm
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [QuasiSeparated g] :
     QuasiSeparated (pullback.fst f g) :=
-  Scheme.quasiSeparated.pullback_fst f g inferInstance
+  quasiSeparated.pullback_fst f g inferInstance
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [QuasiSeparated f] :
     QuasiSeparated (pullback.snd f g) :=
-  Scheme.quasiSeparated.pullback_snd f g inferInstance
+  quasiSeparated.pullback_snd f g inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [QuasiSeparated f] : QuasiSeparated (f ∣_ V) :=
@@ -184,7 +183,7 @@ theorem Scheme.quasiSeparatedSpace_of_isOpenCover
     {I : Type*} (U : I → X.Opens) (hU : IsOpenCover U)
     (hU₁ : ∀ i, IsAffineOpen (U i)) (hU₂ : ∀ i j, IsCompact (X := X) (U i ∩ U j)) :
     QuasiSeparatedSpace X := by
-  let := HasAffineProperty.isLocal_affineProperty Scheme.quasiCompact
+  let := HasAffineProperty.isLocal_affineProperty quasiCompact
   rw [← quasiCompact_affineProperty_iff_quasiSeparatedSpace X.toSpecΓ]
   have : ∀ i, IsAffine ((X.openCoverOfIsOpenCover U hU).X i) := hU₁
   refine AffineTargetMorphismProperty.diagonal_of_openCover_source _
@@ -198,10 +197,10 @@ theorem Scheme.quasiSeparatedSpace_of_isOpenCover
 set_option backward.isDefEq.respectTransparency false in
 lemma quasiSeparatedSpace_iff_quasiCompact_prod_lift :
     QuasiSeparatedSpace X ↔ QuasiCompact (prod.lift (𝟙 X) (𝟙 X)) := by
-  rw [← Scheme.quasiCompact_apply,
-    ← MorphismProperty.cancel_right_of_respectsIso Scheme.quasiCompact _ (prodIsoPullback X X).hom,
-    ← HasAffineProperty.iff_of_isAffine (f := terminal.from X) (P := Scheme.quasiSeparated),
-    Scheme.quasiSeparated_apply, quasiSeparated_iff]
+  rw [← quasiCompact_apply,
+    ← MorphismProperty.cancel_right_of_respectsIso quasiCompact _ (prodIsoPullback X X).hom,
+    ← HasAffineProperty.iff_of_isAffine (f := terminal.from X) (P := quasiSeparated),
+    quasiSeparated_apply, quasiSeparated_iff]
   congr!
   ext : 1 <;> simp
 
@@ -209,7 +208,7 @@ instance [QuasiSeparatedSpace X] : QuasiCompact (prod.lift (𝟙 X) (𝟙 X)) :=
   rwa [← quasiSeparatedSpace_iff_quasiCompact_prod_lift]
 
 instance [QuasiSeparatedSpace Y] (f g : X ⟶ Y) : QuasiCompact (equalizer.ι f g) :=
-  MorphismProperty.of_isPullback (P := Scheme.quasiCompact)
+  MorphismProperty.of_isPullback (P := quasiCompact)
     (isPullback_equalizer_prod f g).flip inferInstance
 
 instance [CompactSpace X] [QuasiSeparatedSpace Y] (f g : X ⟶ Y) :
@@ -236,17 +235,17 @@ set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := low) QuasiSeparated.of_quasiSeparatedSpace
     (f : X ⟶ Y) [QuasiSeparatedSpace X] : QuasiSeparated f :=
   have : QuasiSeparated (f ≫ Y.toSpecΓ) :=
-    (HasAffineProperty.iff_of_isAffine (P := Scheme.quasiSeparated)).mpr ‹_›
+    (HasAffineProperty.iff_of_isAffine (P := quasiSeparated)).mpr ‹_›
   .of_comp f Y.toSpecΓ
 
 theorem quasiSeparated_iff_quasiSeparatedSpace (f : X ⟶ Y) [QuasiSeparatedSpace Y] :
     QuasiSeparated f ↔ QuasiSeparatedSpace X :=
   ⟨fun _ ↦ quasiSeparatedSpace_of_quasiSeparated f, fun _ ↦ inferInstance⟩
 
-instance : MorphismProperty.HasOfPostcompProperty Scheme.quasiSeparated ⊤ where
+instance : MorphismProperty.HasOfPostcompProperty quasiSeparated ⊤ where
   of_postcomp f g _ _ := .of_comp f g
 
-instance : MorphismProperty.HasOfPostcompProperty Scheme.quasiCompact Scheme.quasiSeparated :=
+instance : MorphismProperty.HasOfPostcompProperty quasiCompact quasiSeparated :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     (by rw [quasiSeparated_eq_diagonal_is_quasiCompact])
 

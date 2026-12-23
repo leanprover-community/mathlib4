@@ -49,31 +49,31 @@ class GeometricallyReduced (f : X ⟶ Y) : Prop where
   geometrically_isReduced : geometrically IsReduced f
 
 /-- The morphism property `GeometricallyReduced`. -/
-abbrev Scheme.geometricallyReduced : MorphismProperty Scheme.{u} := @GeometricallyReduced
+abbrev geometricallyReduced : MorphismProperty Scheme.{u} := @GeometricallyReduced
 
 @[simp]
-lemma Scheme.geometricallyReduced_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.geometricallyReduced f ↔ GeometricallyReduced f := Iff.rfl
+lemma geometricallyReduced_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyReduced f ↔ GeometricallyReduced f := Iff.rfl
 
 lemma GeometricallyReduced.eq_geometrically :
-    Scheme.geometricallyReduced = geometrically IsReduced := by
+    geometricallyReduced = geometrically IsReduced := by
   ext; exact geometricallyReduced_iff _
 
-instance : IsStableUnderBaseChange Scheme.geometricallyReduced :=
+instance : IsStableUnderBaseChange geometricallyReduced :=
   GeometricallyReduced.eq_geometrically ▸ inferInstance
 
 instance [GeometricallyReduced g] : GeometricallyReduced (pullback.fst f g) :=
-  Scheme.geometricallyReduced.pullback_fst f g inferInstance
+  geometricallyReduced.pullback_fst f g inferInstance
 
 instance [GeometricallyReduced f] : GeometricallyReduced (pullback.snd f g) :=
-  Scheme.geometricallyReduced.pullback_snd f g inferInstance
+  geometricallyReduced.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyReduced f] : GeometricallyReduced (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
 instance (s : S) [GeometricallyReduced f] :
     GeometricallyReduced (f.fiberToSpecResidueField s) :=
-  Scheme.geometricallyReduced.pullback_snd _ _ inferInstance
+  geometricallyReduced.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyReduced f] : IsReduced (f.fiber s) :=
   GeometricallyReduced.geometrically_isReduced _ _ _ (.of_hasPullback _ _)

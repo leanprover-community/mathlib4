@@ -27,7 +27,7 @@ It is equivalent to ask only that `Y` is covered by affine opens whose preimage 
 * `AlgebraicGeometry.isAffineHom_isStableUnderBaseChange`:
   Affine morphisms are stable under base change.
 
-We also provide the instance `HasAffineProperty Scheme.isAffineHom fun X _ _ _ ↦ IsAffine X`.
+We also provide the instance `HasAffineProperty isAffineHom fun X _ _ _ ↦ IsAffine X`.
 -/
 
 public section
@@ -47,11 +47,11 @@ class IsAffineHom {X Y : Scheme} (f : X ⟶ Y) : Prop where
   isAffine_preimage : ∀ U : Y.Opens, IsAffineOpen U → IsAffineOpen (f ⁻¹ᵁ U)
 
 /-- The morphism property `IsAffineHom`. -/
-abbrev Scheme.isAffineHom : MorphismProperty Scheme.{u} := @IsAffineHom
+abbrev isAffineHom : MorphismProperty Scheme.{u} := @IsAffineHom
 
 @[simp]
-lemma Scheme.isAffineHom_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.isAffineHom f ↔ IsAffineHom f := Iff.rfl
+lemma isAffineHom_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    isAffineHom f ↔ IsAffineHom f := Iff.rfl
 
 lemma IsAffineOpen.preimage {X Y : Scheme} {U : Y.Opens} (hU : IsAffineOpen U)
     (f : X ⟶ Y) [IsAffineHom f] :
@@ -72,7 +72,7 @@ instance [IsAffineHom f] [IsAffineHom g] : IsAffineHom (f ≫ g) := by
   apply IsAffineHom.isAffine_preimage
   exact hU
 
-instance : MorphismProperty.IsMultiplicative Scheme.isAffineHom where
+instance : MorphismProperty.IsMultiplicative isAffineHom where
   id_mem := inferInstance
   comp_mem _ _ _ _ := inferInstance
 
@@ -150,7 +150,7 @@ lemma isAffineOpen_of_isAffineOpen_basicOpen (U) (s : Set Γ(X, U))
     rw [← (Scheme.Opens.ι _).isAffineOpen_iff_of_isOpenImmersion, Scheme.image_basicOpen]
     simpa [Scheme.Opens.toScheme_presheaf_obj] using hs₂ j hj
 
-instance : HasAffineProperty Scheme.isAffineHom fun X _ _ _ ↦ IsAffine X where
+instance : HasAffineProperty isAffineHom fun X _ _ _ ↦ IsAffine X where
   isLocal_affineProperty := by
     constructor
     · apply AffineTargetMorphismProperty.respectsIso_mk
@@ -177,7 +177,7 @@ instance : HasAffineProperty Scheme.isAffineHom fun X _ _ _ ↦ IsAffine X where
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance isAffineHom_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange Scheme.isAffineHom := by
+    MorphismProperty.IsStableUnderBaseChange isAffineHom := by
   apply HasAffineProperty.isStableUnderBaseChange
   let := HasAffineProperty.isLocal_affineProperty
   apply AffineTargetMorphismProperty.IsStableUnderBaseChange.mk
@@ -186,30 +186,30 @@ instance isAffineHom_isStableUnderBaseChange :
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := 100) isAffineHom_of_isAffine [IsAffine X] [IsAffine Y] : IsAffineHom f :=
-  (HasAffineProperty.iff_of_isAffine (P := Scheme.isAffineHom)).mpr inferInstance
+  (HasAffineProperty.iff_of_isAffine (P := isAffineHom)).mpr inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma isAffine_of_isAffineHom [IsAffineHom f] [IsAffine Y] : IsAffine X :=
-  (HasAffineProperty.iff_of_isAffine (P := Scheme.isAffineHom) (f := f)).mp inferInstance
+  (HasAffineProperty.iff_of_isAffine (P := isAffineHom) (f := f)).mp inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma isAffineHom_of_forall_exists_isAffineOpen
     (H : ∀ x : Y, ∃ U : Y.Opens, x ∈ U ∧ IsAffineOpen U ∧ IsAffineOpen (f ⁻¹ᵁ U)) :
     IsAffineHom f := by
   choose U hxU hU hfU using H
-  rw [← Scheme.isAffineHom_apply,
-    HasAffineProperty.iff_of_iSup_eq_top (P := Scheme.isAffineHom) fun i ↦ ⟨U i, hU i⟩]
+  rw [← isAffineHom_apply,
+    HasAffineProperty.iff_of_iSup_eq_top (P := isAffineHom) fun i ↦ ⟨U i, hU i⟩]
   · exact hfU
   · exact top_le_iff.mp (fun x _ ↦ by simpa using ⟨x, hxU x⟩)
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsAffineHom f] [IsAffine Y] :
     IsAffine (pullback f g) :=
-  letI : IsAffineHom (pullback.snd f g) := Scheme.isAffineHom.pullback_snd _ _ ‹_›
+  letI : IsAffineHom (pullback.snd f g) := isAffineHom.pullback_snd _ _ ‹_›
   isAffine_of_isAffineHom (pullback.snd f g)
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [IsAffineHom g] [IsAffine X] :
     IsAffine (pullback f g) :=
-  letI : IsAffineHom (pullback.fst f g) := Scheme.isAffineHom.pullback_fst _ _ ‹_›
+  letI : IsAffineHom (pullback.fst f g) := isAffineHom.pullback_fst _ _ ‹_›
   isAffine_of_isAffineHom (pullback.fst f g)
 
 lemma IsAffine.of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
@@ -327,7 +327,7 @@ theorem isAffineHom_diagonal_iff {f : X ⟶ Y} :
       ∀ (U : Y.Opens), IsAffineOpen U → ∀ V₁ ≤ f ⁻¹ᵁ U, ∀ V₂ ≤ f ⁻¹ᵁ U,
         IsAffineOpen V₁ → IsAffineOpen V₂ → IsAffineOpen (V₁ ⊓ V₂) := by
   refine congr($(HasAffineProperty.eq_targetAffineLocally
-    (.diagonal Scheme.isAffineHom)) f).to_iff.trans ?_
+    (.diagonal isAffineHom)) f).to_iff.trans ?_
   simp only [targetAffineLocally, diagonal_isAffine_iff_forall_isAffineOpen_inf,
     (IsOpenImmersion.opensEquiv (f ⁻¹ᵁ _).ι).forall_congr_left, Scheme.affineOpens,
     Subtype.forall, Set.mem_ofPred_eq, Scheme.Opens.opensRange_ι, ← Scheme.Hom.preimage_inf,

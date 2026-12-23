@@ -39,29 +39,29 @@ variable {X Y Z S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 class IsProper : Prop extends IsSeparated f, UniversallyClosed f, LocallyOfFiniteType f where
 
 /-- The morphism property `IsProper`. -/
-abbrev Scheme.isProper : MorphismProperty Scheme.{u} := @IsProper
+abbrev isProper : MorphismProperty Scheme.{u} := @IsProper
 
 @[simp]
-lemma Scheme.isProper_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.isProper f ↔ IsProper f := Iff.rfl
+lemma isProper_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    isProper f ↔ IsProper f := Iff.rfl
 
-lemma isProper_eq : Scheme.isProper =
-    (Scheme.isSeparated ⊓ Scheme.universallyClosed) ⊓ Scheme.locallyOfFiniteType := by
+lemma isProper_eq : isProper =
+    (isSeparated ⊓ universallyClosed) ⊓ locallyOfFiniteType := by
   ext X Y f
-  rw [Scheme.isProper_apply, isProper_iff, ← and_assoc]
+  rw [isProper_apply, isProper_iff, ← and_assoc]
   rfl
 
 namespace IsProper
 
-instance : MorphismProperty.RespectsIso Scheme.isProper := by
+instance : MorphismProperty.RespectsIso isProper := by
   rw [isProper_eq]
   infer_instance
 
-instance stableUnderComposition : MorphismProperty.IsStableUnderComposition Scheme.isProper := by
+instance stableUnderComposition : MorphismProperty.IsStableUnderComposition isProper := by
   rw [isProper_eq]
   infer_instance
 
-instance : MorphismProperty.IsMultiplicative Scheme.isProper := by
+instance : MorphismProperty.IsMultiplicative isProper := by
   rw [isProper_eq]
   infer_instance
 
@@ -69,11 +69,11 @@ instance [IsProper f] [IsProper g] : IsProper (f ≫ g) where
 
 instance (priority := 900) [IsFinite f] : IsProper f where
 
-instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange Scheme.isProper := by
+instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange isProper := by
   rw [isProper_eq]
   infer_instance
 
-instance : IsZariskiLocalAtTarget Scheme.isProper := by
+instance : IsZariskiLocalAtTarget isProper := by
   rw [isProper_eq]
   infer_instance
 
@@ -86,8 +86,8 @@ instance (f : X ⟶ Y) (V : Y.Opens) [IsProper f] : IsProper (f ∣_ V) where
 end IsProper
 
 lemma IsFinite.eq_isProper_inf_isAffineHom :
-    Scheme.isFinite = Scheme.isProper ⊓ Scheme.isAffineHom := by
-  have : Scheme.isAffineHom ⊓ Scheme.isSeparated = Scheme.isAffineHom :=
+    isFinite = isProper ⊓ isAffineHom := by
+  have : isAffineHom ⊓ isSeparated = isAffineHom :=
     inf_eq_left.mpr fun _ _ _ _ ↦ inferInstance
   rw [inf_comm, isProper_eq, inf_assoc, ← inf_assoc, this, eq_inf,
     IsIntegralHom.eq_universallyClosed_inf_isAffineHom, inf_assoc, inf_left_comm]
@@ -95,13 +95,13 @@ lemma IsFinite.eq_isProper_inf_isAffineHom :
 variable {f} in
 lemma IsFinite.iff_isProper_and_isAffineHom :
     IsFinite f ↔ IsProper f ∧ IsAffineHom f := by
-  rw [← Scheme.isFinite_apply, eq_isProper_inf_isAffineHom]
+  rw [← isFinite_apply, eq_isProper_inf_isAffineHom]
   rfl
 
 instance (priority := 100) [IsFinite f] : IsProper f :=
   (IsFinite.iff_isProper_and_isAffineHom.mp ‹_›).1
 
-instance : MorphismProperty.HasOfPostcompProperty Scheme.universallyClosed Scheme.isSeparated :=
+instance : MorphismProperty.HasOfPostcompProperty universallyClosed isSeparated :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     fun _ _ _ _ ↦ inferInstanceAs (UniversallyClosed _)
 
@@ -110,7 +110,7 @@ lemma UniversallyClosed.of_comp_of_isSeparated [UniversallyClosed (f ≫ g)] [Is
     UniversallyClosed f :=
   MorphismProperty.of_postcomp _ _ g ‹_› ‹_›
 
-instance : MorphismProperty.HasOfPostcompProperty Scheme.isProper Scheme.isSeparated :=
+instance : MorphismProperty.HasOfPostcompProperty isProper isSeparated :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     fun _ _ _ _ ↦ inferInstanceAs (IsProper _)
 
@@ -136,8 +136,8 @@ theorem isIntegral_appTop_of_universallyClosed (f : X ⟶ Y) [UniversallyClosed 
     f.appTop.hom.IsIntegral := by
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   have : UniversallyClosed (X.toSpecΓ ≫ Spec.map f.appTop) := by
-    rwa [← Scheme.universallyClosed_apply, ← Scheme.toSpecΓ_naturality,
-      MorphismProperty.cancel_right_of_respectsIso (P := Scheme.universallyClosed)]
+    rwa [← universallyClosed_apply, ← Scheme.toSpecΓ_naturality,
+      MorphismProperty.cancel_right_of_respectsIso (P := universallyClosed)]
   have : UniversallyClosed X.toSpecΓ := .of_comp_of_isSeparated _ (Spec.map f.appTop)
   rw [← IsIntegralHom.SpecMap_iff, IsIntegralHom.iff_universallyClosed_and_isAffineHom]
   exact ⟨.of_comp_surjective X.toSpecΓ _, inferInstance⟩

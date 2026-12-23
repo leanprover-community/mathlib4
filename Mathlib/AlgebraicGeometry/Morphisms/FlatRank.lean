@@ -202,8 +202,8 @@ function is at least `1` everywhere. -/
 nonrec lemma Scheme.Hom.one_le_finrank_iff_surjective : 1 ≤ finrank f ↔ Surjective f := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ?_⟩
   · wlog hY : ∃ R, Y = Spec R
-    · rw [← Scheme.surjective_apply,
-        IsZariskiLocalAtTarget.iff_of_openCover (P := Scheme.surjective) Y.affineCover]
+    · rw [← surjective_apply,
+        IsZariskiLocalAtTarget.iff_of_openCover (P := AlgebraicGeometry.surjective) Y.affineCover]
       intro i
       dsimp only [Scheme.Cover.pullbackHom]
       refine this _ (fun y ↦ ?_) ⟨_, rfl⟩
@@ -212,8 +212,8 @@ nonrec lemma Scheme.Hom.one_le_finrank_iff_surjective : 1 ≤ finrank f ↔ Surj
     obtain ⟨R, rfl⟩ := hY
     wlog hX : ∃ S, X = Spec S
     · have _ : IsAffine X := isAffine_of_isAffineHom f
-      rw [← Scheme.surjective_apply,
-        ← MorphismProperty.cancel_left_of_respectsIso Scheme.surjective X.isoSpec.inv]
+      rw [← surjective_apply,
+        ← MorphismProperty.cancel_left_of_respectsIso AlgebraicGeometry.surjective X.isoSpec.inv]
       refine this _ _ (fun x ↦ ?_) ⟨_, rfl⟩
       rw [finrank_comp_left_of_isIso]
       exact h x

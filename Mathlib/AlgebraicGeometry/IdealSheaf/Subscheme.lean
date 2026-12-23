@@ -430,12 +430,12 @@ private lemma glueDataObjIso_hom_restrict (U : X.affineOpens) :
   rw [← cancel_mono U.val.ι]; simp
 
 instance : IsPreimmersion I.gluedTo := by
-  rw [← Scheme.isPreimmersion_apply,
-    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := Scheme.isPreimmersion) _
+  rw [← isPreimmersion_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isPreimmersion) _
       (iSup_affineOpens_eq_top X)]
   intro U
-  rw [← MorphismProperty.cancel_left_of_respectsIso Scheme.isPreimmersion (I.glueDataObjIso U).hom,
-    glueDataObjIso_hom_restrict, Scheme.isPreimmersion_apply]
+  rw [← MorphismProperty.cancel_left_of_respectsIso isPreimmersion (I.glueDataObjIso U).hom,
+    glueDataObjIso_hom_restrict, isPreimmersion_apply]
   infer_instance
 
 private instance : QuasiCompact I.gluedTo :=
