@@ -96,7 +96,6 @@ theorem Splits.surjective_toPermHom_of_iSup_inertia_eq_top
   · simpa [Subgroup.closure_iUnion]
 
 open NumberField in
-attribute [local instance] Gal.splits_ℚ_ℂ in
 /-- If the roots of an irreducible monic polynomial `f₀` have at most one collision in each
 finite residue field, then the Galois group is the full symmetric group `S_n`.
 Such polynomials are called _Morse functions_ in Section 4.4 of
