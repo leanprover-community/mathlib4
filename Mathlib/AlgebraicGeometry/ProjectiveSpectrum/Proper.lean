@@ -99,8 +99,8 @@ instance isSeparated : IsSeparated (toSpecZero 𝒜) := by
   rw [← MorphismProperty.cancel_right_of_respectsIso (P := isClosedImmersion) _ e₁.hom,
     ← MorphismProperty.cancel_left_of_respectsIso (P := isClosedImmersion) e₂.inv]
   let F : Away 𝒜 i.2.val ⊗[𝒜 0] Away 𝒜 j.2.val →+* Away 𝒜 (i.2.val * j.2.val) :=
-    (Algebra.TensorProduct.lift (awayMapₐ 𝒜 j.2.property rfl)
-      (awayMapₐ 𝒜 i.2.property (mul_comm _ _)) (fun _ _ ↦ .all _ _)).toRingHom
+    Algebra.TensorProduct.lift (awayMapₐ 𝒜 j.2.property rfl)
+      (awayMapₐ 𝒜 i.2.property (mul_comm _ _)) (fun _ _ ↦ .all _ _)
   have : Function.Surjective F :=
     lift_awayMapₐ_awayMapₐ_surjective 𝒜 i.2.property j.2.property rfl i.1.property
   convert

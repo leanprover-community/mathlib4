@@ -197,7 +197,7 @@ lemma trans [QuasiFinite R S] [QuasiFinite S T] : QuasiFinite R T := by
 omit [Algebra S T] in
 lemma of_surjective_algHom [QuasiFinite R S] (f : S →ₐ[R] T) (hf : Function.Surjective f) :
     QuasiFinite R T :=
-  let := f.toRingHom.toAlgebra
+  let := f.toAlgebra
   let := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite S T := .of_surjective (Algebra.linearMap _ _) hf
   trans R S T
@@ -393,7 +393,7 @@ lemma QuasiFiniteAt.baseChange (p : Ideal S) [p.IsPrime] [QuasiFiniteAt R p]
 omit [Algebra S T] in
 lemma QuasiFiniteAt.of_surjectiveOnStalks (p : Ideal S) [p.IsPrime] [QuasiFiniteAt R p]
     (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (q : Ideal T) [q.IsPrime]
-    (hq : p = q.comap f.toRingHom) :
+    (hq : p = q.comap f) :
     QuasiFiniteAt R q := by
   subst hq
   refine .of_surjective_algHom

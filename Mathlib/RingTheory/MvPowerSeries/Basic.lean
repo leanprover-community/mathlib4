@@ -793,11 +793,11 @@ theorem algebraMap_apply {r : R} :
 /-- Change of coefficients in mv power series, as an `AlgHom` -/
 def mapAlgHom (φ : A →ₐ[R] B) :
     MvPowerSeries σ A →ₐ[R] MvPowerSeries σ B where
-  toRingHom := MvPowerSeries.map φ.toRingHom
+  toRingHom := MvPowerSeries.map φ
   commutes' r := by simp [MvPowerSeries.algebraMap_apply]
 
 theorem mapAlgHom_apply (φ : A →ₐ[R] B) (f : MvPowerSeries σ A) :
-    mapAlgHom (σ := σ) φ f = MvPowerSeries.map φ.toRingHom f := rfl
+    mapAlgHom (σ := σ) φ f = MvPowerSeries.map φ f := rfl
 
 instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries σ R)) :=
   ⟨⟨⊥, ⊤, by
@@ -992,7 +992,7 @@ namespace MvPowerSeries
 variable {σ R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : MvPowerSeries σ R)
 
 instance algebraMvPolynomial : Algebra (MvPolynomial σ R) (MvPowerSeries σ A) :=
-  RingHom.toAlgebra (MvPolynomial.coeToMvPowerSeries.algHom A).toRingHom
+  (MvPolynomial.coeToMvPowerSeries.algHom A).toAlgebra
 
 instance algebraMvPowerSeries : Algebra (MvPowerSeries σ R) (MvPowerSeries σ A) :=
   (map (algebraMap R A)).toAlgebra
