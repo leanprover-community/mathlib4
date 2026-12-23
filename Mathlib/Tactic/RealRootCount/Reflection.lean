@@ -219,26 +219,6 @@ theorem coeffLead_ne_zero_of_entries? {d : SturmCertificate ℤ} (h : d.entries?
   obtain ⟨hlead, hsteps⟩ := SturmCertificate.entries?_eq_some_iff.mp h
   exact coeffLead_ne_zero_of_sturmEntries? hlead hsteps
 
-theorem signVariations_map_coeffLead (hentries : ∀ e ∈ entries, coeffLead e ≠ 0) :
-    (entries.map coeffLead).signVariations =
-      ((entries.map toReal).map (sign ∘ leadingCoeff)).signVariations := by
-  rw [← List.signVariations_map_sign]
-  simp only [List.map_map]
-  congrm List.signVariations ?_
-  exact List.map_congr_left fun e he => by simp [leadingCoeff_toReal (hentries e he)]
-
-theorem signVariations_map_neg_coeffLead (hentries : ∀ e ∈ entries, coeffLead e ≠ 0) :
-    (entries.map fun e => if e.length % 2 = 0 then -coeffLead e else coeffLead e).signVariations =
-      ((entries.map toReal).map fun s =>
-        sign ((-1) ^ s.natDegree * s.leadingCoeff)).signVariations := by
-  rw [← List.signVariations_map_sign]
-  simp only [List.map_map]
-  congrm List.signVariations ?_
-  exact List.map_congr_left fun e he => by
-    simp [← neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList (hentries e he), toReal,
-      natDegree_map_eq_of_injective, leadingCoeff_map_of_injective, Int.cast_injective,
-      sign_mul, sign_pow]
-
 /-- The Sturm sequence of `f` and `g` can be replaced by a scaled one when counting sign variations,
 if the sign `σ` does not change when a polynomial is multiplied by a positive constant. -/
 theorem sturmSignVariations_of_isScaledSturmSeq {f g : ℝ[X]} {L : List ℝ[X]}
@@ -250,17 +230,15 @@ theorem sturmSignVariations_of_isScaledSturmSeq {f g : ℝ[X]} {L : List ℝ[X]}
   rintro s _ ⟨c, hc, rfl⟩
   exact (hσ c hc s).symm
 
-theorem sturm_R_of_isScaledSturmSeq {f : ℝ[X]} {L : List ℝ[X]}
-    (h : IsScaledSturmSeq f (derivative f) L) :
-    (f.roots.toFinset.card : ℤ) =
-      (L.map fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)).signVariations -
-        (L.map (sign ∘ leadingCoeff)).signVariations := by
-  rw [card_roots_univ_eq_sturmSignVariations_sub, sturmSignVariations_of_isScaledSturmSeq h,
-    sturmSignVariations_of_isScaledSturmSeq h]
-  · intro c hc s
-    simp [sign_mul, sign_pos hc]
-  · intro c hc s
-    simp [natDegree_C_mul hc.ne', sign_mul, sign_pos hc]
+theorem sturmSignVariations_eq_of_entries? {d : SturmCertificate ℤ} (h : d.entries? = some entries)
+    {σ : ℝ[X] → SignType} {τ : List ℤ → ℤ} (hσ : ∀ c > 0, ∀ s, σ (C c * s) = σ s)
+    (hτ : ∀ e, coeffLead e ≠ 0 → sign (τ e) = σ (toReal e)) :
+    sturmSignVariations (toReal d.p) (derivative (toReal d.p)) σ =
+      (entries.map τ).signVariations := by
+  rw [sturmSignVariations_of_isScaledSturmSeq (isScaledSturmSeq_of_entries? h) hσ,
+    ← List.signVariations_map_sign (l := entries.map τ), List.map_map, List.map_map]
+  congrm (List.signVariations ?_ : ℤ)
+  exact List.map_congr_left fun e he => (hτ e (coeffLead_ne_zero_of_entries? h e he)).symm
 
 public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]}
     {d : SturmCertificate ℤ} {k n : ℕ} [Fintype (f.rootSet ℝ)]
@@ -270,37 +248,21 @@ public theorem card_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra 
   rw [realRootCount?, Option.map_eq_some_iff] at h
   obtain ⟨entries, hentries, rfl⟩ := h
   obtain ⟨hlead, _⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
-  calc Fintype.card (f.rootSet ℝ)
-    _ = (toReal d.p).roots.toFinset.card := by
-      rw [roots_toReal hf hlead]
-      simp [rootSet_def]
-    _ = (((entries.map toReal).map fun s =>
-            sign ((-1) ^ s.natDegree * s.leadingCoeff)).signVariations -
-          ((entries.map toReal).map (sign ∘ leadingCoeff)).signVariations : ℤ).toNat := by
-      rw [← sturm_R_of_isScaledSturmSeq (isScaledSturmSeq_of_entries? hentries), Int.toNat_natCast]
-    _ = (entries.map fun e =>
-            if e.length % 2 = 0 then -coeffLead e else coeffLead e).signVariations -
-          (entries.map coeffLead).signVariations := by
-      have hlead := coeffLead_ne_zero_of_entries? hentries
-      rw [signVariations_map_neg_coeffLead hlead, signVariations_map_coeffLead hlead, Int.toNat_sub]
-
-theorem signVariations_map_evalScaled (n : ℤ) {d : ℤ} (hd : 0 < d) (entries : List (List ℤ)) :
-    (entries.map (evalScaled n d)).signVariations =
-      ((entries.map toReal).map (sign ∘ eval ((n : ℝ) / d))).signVariations := by
-  rw [← List.signVariations_map_sign]
-  simp only [List.map_map]
-  congrm List.signVariations ?_
-  exact List.map_congr_left fun e _ => sign_evalScaled n hd e
-
-theorem sturm_Ioo_of_isScaledSturmSeq {f : ℝ[X]} {L : List ℝ[X]} {a b : ℝ} (hab : a < b)
-    (ha : f.eval a ≠ 0) (hb : f.eval b ≠ 0) (h : IsScaledSturmSeq f (derivative f) L) :
-    (#{x ∈ f.roots.toFinset | a < x ∧ x < b} : ℤ) =
-      (L.map (sign ∘ eval a)).signVariations - (L.map (sign ∘ eval b)).signVariations := by
-  rw [card_roots_Ioo_eq_sturmSignVariations_sub hab ha hb,
-    sturmSignVariations_of_isScaledSturmSeq h, sturmSignVariations_of_isScaledSturmSeq h]
-  all_goals
-    intro c hc s
-    simp [sign_mul, sign_pos hc]
+  have key := card_roots_univ_eq_sturmSignVariations_sub (toReal d.p)
+  rw [sturmSignVariations_eq_of_entries? hentries
+      (τ := fun e => if e.length % 2 = 0 then -coeffLead e else coeffLead e)
+      (fun c hc s => by simp [natDegree_C_mul hc.ne', sign_mul, sign_pos hc])
+      (fun e he => by
+        simp [← neg_one_pow_natDegree_mul_leadingCoeff_ofCoeffList he, toReal,
+          natDegree_map_eq_of_injective, leadingCoeff_map_of_injective, Int.cast_injective,
+          sign_mul, sign_pow]),
+    sturmSignVariations_eq_of_entries? hentries (τ := coeffLead)
+      (fun c hc s => by simp [sign_mul, sign_pos hc])
+      (fun e he => by simp [leadingCoeff_toReal he]),
+    roots_toReal hf hlead] at key
+  have hcard : Fintype.card (f.rootSet ℝ) = #(f.aroots ℝ).toFinset := by simp [rootSet_def]
+  dsimp only
+  lia
 
 public theorem card_aroots_Ioo_of_realRootCountIoo? {R : Type*} [CommRing R] [Algebra R ℝ]
     {f : R[X]} {d : SturmCertificate ℤ} {an ad bn bd : ℤ} {k n : ℕ} {a b : ℝ}
@@ -316,15 +278,13 @@ public theorem card_aroots_Ioo_of_realRootCountIoo? {R : Type*} [CommRing R] [Al
   have hab' : (an : ℝ) / ad < bn / bd := by
     rw [div_lt_div_iff₀ (Int.cast_pos.mpr had) (Int.cast_pos.mpr hbd)]
     exact_mod_cast hab
-  rw [← roots_toReal hf hlead]
-  calc #{x ∈ (toReal d.p).roots.toFinset | (an : ℝ) / ad < x ∧ x < bn / bd}
-    _ = (((entries.map toReal).map (sign ∘ eval ((an : ℝ) / ad))).signVariations -
-          ((entries.map toReal).map (sign ∘ eval ((bn : ℝ) / bd))).signVariations : ℤ).toNat := by
-      rw [← sturm_Ioo_of_isScaledSturmSeq hab' (eval_toReal_ne_zero had ha)
-        (eval_toReal_ne_zero hbd hb) (isScaledSturmSeq_of_entries? hentries), Int.toNat_natCast]
-    _ = (entries.map (evalScaled an ad)).signVariations -
-          (entries.map (evalScaled bn bd)).signVariations := by
-      rw [signVariations_map_evalScaled an had, signVariations_map_evalScaled bn hbd,
-        Int.toNat_sub]
+  have key := card_roots_Ioo_eq_sturmSignVariations_sub hab' (eval_toReal_ne_zero had ha)
+    (eval_toReal_ne_zero hbd hb)
+  have hσ (x : ℝ) : ∀ c > 0, ∀ s : ℝ[X], (sign ∘ eval x) (C c * s) = (sign ∘ eval x) s :=
+    fun c hc s => by simp [sign_mul, sign_pos hc]
+  rw [sturmSignVariations_eq_of_entries? hentries (hσ _) fun e _ => sign_evalScaled an had e,
+    sturmSignVariations_eq_of_entries? hentries (hσ _) fun e _ => sign_evalScaled bn hbd e,
+    roots_toReal hf hlead] at key
+  lia
 
 end Mathlib.Tactic.RealRootCount
