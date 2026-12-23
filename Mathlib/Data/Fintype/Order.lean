@@ -176,7 +176,8 @@ end Fintype
 
 /-! ### Concrete instances -/
 
-instance Fin.completeLinearOrderFin1 : CompleteLinearOrder (Fin 1) where
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeLinearOrderFin1 : CompleteLinearOrder (Fin 1) where
   __ := instBiheytingAlgebra
   __ := instLinearOrder
   sSup _ := 0
@@ -184,11 +185,15 @@ instance Fin.completeLinearOrderFin1 : CompleteLinearOrder (Fin 1) where
   isLUB_sSup _ := by simp [IsLUB, upperBounds, Bot.bot]
   isGLB_sInf _ := by simp [IsGLB, lowerBounds]
 
-instance Fin.completeDeMorganAlgebraFin1 : CompleteDeMorganAlgebra (Fin 1) where
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeDeMorganAlgebraFin1 : CompleteDeMorganAlgebra (Fin 1) where
 
-instance Fin.completeBooleanAlgebraFin1 : CompleteBooleanAlgebra (Fin 1) where
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeBooleanAlgebraFin1 : CompleteBooleanAlgebra (Fin 1) where
 
-instance Fin.completeAtomicBooleanAlgebraFin1 : CompleteAtomicBooleanAlgebra (Fin 1) :=
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeAtomicBooleanAlgebraFin1 :
+    CompleteAtomicBooleanAlgebra (Fin 1) :=
   completeBooleanAlgebraFin1.toCompleteAtomicBooleanAlgebra
 
 noncomputable instance Fin.completeLinearOrder {n : ℕ} [NeZero n] : CompleteLinearOrder (Fin n) :=
