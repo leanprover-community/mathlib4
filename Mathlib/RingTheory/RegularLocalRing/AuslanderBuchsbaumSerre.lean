@@ -59,7 +59,7 @@ lemma exist_isSMulRegular_of_exist_hasProjectiveDimensionLE_aux [IsLocalRing R] 
     Module.Projective.of_equiv (Shrink.linearEquiv.{v} R (R ⧸ maximalIdeal R))
   have : Module.Free R (R ⧸ maximalIdeal R) := Module.free_of_flat_of_isLocalRing
   let b := Module.Free.chooseBasis R (R ⧸ maximalIdeal R)
-  have := b.1.annihilator_eq
+  have := b.repr.annihilator_eq
   rw [Module.annihilator_finsupp, Ideal.annihilator_quotient] at this
   absurd nebot
   rw [this, Module.annihilator_eq_bot.mpr inferInstance]
@@ -172,12 +172,12 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
       simpa [this] using Submodule.smul_mem_pointwise_smul (⟨r, eq0⟩ : maximalIdeal R) x ⊤ trivial
     let f : maximalIdeal R →ₗ[R] maximalIdeal R' := {
       toFun m := ⟨Ideal.Quotient.mk (Ideal.span {x}) m,
-        map_nonunit (Ideal.Quotient.mk (Ideal.span {x})) m.1 m.2⟩
+        map_nonunit (Ideal.Quotient.mk (Ideal.span {x})) m.val m.property⟩
       map_add' a b := by simp
       map_smul' r a := by simp [Algebra.smul_def, R']}
     have surjf : Function.Surjective f := by
       intro y
-      rcases Ideal.Quotient.mk_surjective y.1 with ⟨z, hz⟩
+      rcases Ideal.Quotient.mk_surjective y.val with ⟨z, hz⟩
       have : z ∈ maximalIdeal R := by
         simp [← maximalIdeal_comap (Ideal.Quotient.mk (Ideal.span {x})), hz]
       use ⟨z, this⟩
@@ -191,7 +191,7 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
     let e1' := (Shrink.linearEquiv.{v} R (maximalIdeal R')).symm.toLinearMap.comp
       (f.comp ((J'.comap g) ⊔ (Submodule.span R {⟨x, mem⟩})).subtype)
     have surje1' : Function.Surjective e1' := by
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Submodule.coe_subtype,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Submodule.coe_subtype,
         EquivLike.comp_surjective, e1']
       apply surjf.comp
       intro y
@@ -220,16 +220,15 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
       simp [← hz, f, Algebra.smul_def, R'])
     have compid : r'.comp i' = LinearMap.id := by
       ext y
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.trans_apply, LinearMap.id_coe, id_eq, SetLike.coe_eq_coe,
         EmbeddingLike.apply_eq_iff_eq, i']
       rcases Submodule.Quotient.mk_surjective _ (e2.symm (e1 y)) with ⟨z, hz⟩
       have : e1.symm (e2 (e2.symm (e1 y))) = y := by simp
       apply Eq.trans _ this
-      simp only [← hz, Submodule.mapQ_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [← hz, Submodule.mapQ_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Submodule.coe_subtype, Function.comp_apply, i3, Submodule.liftQ_apply, LinearMap.coe_comp,
-        LinearEquiv.coe_coe, Function.comp_apply, r', e2,
-        LinearMap.quotientInfEquivSupQuotient_apply_mk]
+        Function.comp_apply, r', e2, LinearMap.quotientInfEquivSupQuotient_apply_mk]
       simp [e1, e1']
     have : IsScalarTower R (R ⧸ Ideal.span {x}) (Shrink.{v} (maximalIdeal R')) :=
       (equivShrink (maximalIdeal R')).symm.isScalarTower R _
@@ -268,7 +267,7 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
     rw [e.isRegular_congr]
     constructor
     · rw [← RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff (R ⧸ Ideal.span {x})]
-      simpa [hrs] using reg.1
+      simpa [hrs] using reg.toIsWeaklyRegular
     · have : Ideal.ofList rs ≤ maximalIdeal R := by simp [← eq]
       apply (ne_top_of_le_ne_top _ (Submodule.smul_mono_left this)).symm
       simp only [Ideal.smul_top_eq_map, Ideal.Quotient.algebraMap_eq, ne_eq,
