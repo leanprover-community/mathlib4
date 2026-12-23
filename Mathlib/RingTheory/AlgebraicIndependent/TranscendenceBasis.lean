@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Matroid.Rank.Cardinal
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transcendence basis
 
@@ -243,7 +240,7 @@ theorem IsTranscendenceBasis.isAlgebraic_field {F E : Type*} {x : ι → E}
   have := hx.isAlgebraic
   set S := range x
   let : Algebra (adjoin F S) (IntermediateField.adjoin F S) :=
-    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toRingHom.toAlgebra
+    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toAlgebra
   have : IsScalarTower (adjoin F S) (IntermediateField.adjoin F S) E :=
     IsScalarTower.of_algebraMap_eq (congrFun rfl)
   exact Algebra.IsAlgebraic.extendScalars (R := adjoin F S) (Subalgebra.inclusion_injective _)
