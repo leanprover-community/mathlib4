@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Subring.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Subrings invariant under an action
 
 If a monoid acts on a ring via a `MulSemiringAction`, then `IsInvariantSubring` is
@@ -62,7 +59,11 @@ theorem IsInvariantSubring.coe_subtypeHom :
     (IsInvariantSubring.subtypeHom M U : U → R') = Subtype.val := rfl
 
 @[simp]
+theorem IsInvariantSubring.toRingHom_subtypeHom :
+    (IsInvariantSubring.subtypeHom M U).toRingHom = U.subtype := rfl
+
+@[deprecated IsInvariantSubring.toRingHom_subtypeHom +typeChanged (since := "2026-12-09")]
 theorem IsInvariantSubring.coe_subtypeHom' :
-    ((IsInvariantSubring.subtypeHom M U) : U →+* R') = U.subtype := rfl
+    RingHom.ofClass (IsInvariantSubring.subtypeHom M U) = U.subtype := rfl
 
 end

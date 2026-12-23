@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 import Mathlib.CategoryTheory.Limits.Constructions.Filtered
 import Mathlib.CategoryTheory.Presentable.Directed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing countable limits and colimits
 

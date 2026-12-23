@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Lie.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Products of Lie algebras
 
 This file defines the Lie algebra structure the Product of two Lie algebras

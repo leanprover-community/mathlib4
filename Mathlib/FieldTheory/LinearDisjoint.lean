@@ -14,7 +14,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
 # Linearly disjoint fields
 
 This file contains basics about the linearly disjoint fields.
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean`
 and `Mathlib/RingTheory/LinearDisjoint.lean` for details.
 
@@ -31,7 +31,7 @@ The `Subalgebra.LinearDisjoint` is stated for two `Subalgebra`s. The original de
 `IntermediateField.LinearDisjoint` is also stated for two `IntermediateField`s
 (see `IntermediateField.linearDisjoint_iff'` for the original statement).
 But it's probably useful if one of them can be generalized to an abstract field
-(see <https://github.com/leanprover-community/mathlib4/pull/9651#discussion_r1464070324>).
+(see {url}`https://github.com/leanprover-community/mathlib4/pull/9651#discussion_r1464070324`).
 This leads to the current design of `IntermediateField.LinearDisjoint`
 which is for one `IntermediateField` and one abstract field.
 It is not generalized to two abstract fields as this will break the dot notation.
@@ -74,7 +74,7 @@ It is not generalized to two abstract fields as this will break the dot notation
 ### Equivalent characterization by `IsDomain` or `IsField` of tensor product
 
 The following results are related to the equivalent characterizations in
-<https://mathoverflow.net/questions/8324>.
+{url}`https://mathoverflow.net/questions/8324`.
 
 * `IntermediateField.LinearDisjoint.isDomain'`,
   `IntermediateField.LinearDisjoint.exists_field_of_isDomain`:
