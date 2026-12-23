@@ -19,8 +19,8 @@ $$`\left|\xi - \frac{x}{y}\right| < \frac{1}{\sqrt{5}\,y^2} \,.`
 
 This strengthens the corresponding `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`
 (Dirichlet's Theorem) with constant `1` proved in
-`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $`\sqrt 5` is
-best possible, with the golden ratio being a counterexample for larger constants.
+`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. We also prove that the constant
+$`\sqrt 5` is best possible, with the golden ratio being a counterexample for larger constants.
 
 The proof avoids continued fractions entirely, instead using _Farey brackets_, which are pairs of
 rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with $`qr - ps = 1`. We can show that at least one of
@@ -41,10 +41,6 @@ repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
 
 * `Real.finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt`, which states that for
   all `A > √5` the set `{t : ℚ | |φ - t| < 1/(A * t.den^2)}` is finite.
-
-* `Real.exists_irrational_finite_of_sqrt_five_lt`, which states that `√5` in Hurwitz's theorem is
-  optimal: for all `A > √5`, there exists an irrational `ξ` with only finitely many rational
-  approximations `t` satisfying `|ξ - t| < 1 / (A * t.den ^ 2)`.
 
 ## Implementation notes
 
@@ -458,13 +454,5 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
     rw [abs_lt] at hlt
     rw [abs_le]
     constructor <;> linarith [goldenRatio_pos, goldenRatio_lt_two]
-
-/-- **Maximality of Hurwitz's theorem.** Given any `A > √5`, there exists an irrational `ξ` (namely
-`Real.goldenRatio`) for which there are only finitely many 'good' approximations satisfying
-`|ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)`. -/
-theorem exists_irrational_finite_of_sqrt_five_lt {A : ℝ} (hA : √5 < A) :
-    ∃ ξ : ℝ, Irrational ξ ∧ {t : ℚ | |ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite :=
-  ⟨φ, goldenRatio_irrational,
-    finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt hA⟩
 
 end Real
