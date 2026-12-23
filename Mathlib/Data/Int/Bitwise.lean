@@ -215,24 +215,21 @@ theorem testBit_bit_succ (m b) : ∀ n, testBit (bit b n) (Nat.succ m) = testBit
     cases b <;> simp only [Bool.not_false, Bool.not_true, Nat.testBit_bit_succ]
 
 theorem bitwise_or : bitwise or = lor := by
-  funext m n
+  ext m n
   cases m <;> cases n <;>
     simp [bitwise, natBitwise, lor, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
 theorem bitwise_and : bitwise and = land := by
-  funext m n
-  cases m <;> cases n <;>
-    simp [bitwise, natBitwise, land, Nat.eq_iff_testBit_eq, Bool.and_comm]
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, land, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
-theorem bitwise_diff : (bitwise fun a b => a && not b) = ldiff := by
-  funext m n
-  cases m <;> cases n <;>
-    simp [bitwise, natBitwise, ldiff, Nat.eq_iff_testBit_eq, Bool.and_comm]
+theorem bitwise_diff : (bitwise fun a b ↦ a && not b) = ldiff := by
+  ext m n
+  cases m <;> cases n <;> simp [bitwise, natBitwise, ldiff, Nat.eq_iff_testBit_eq, Bool.and_comm]
 
 theorem bitwise_xor : bitwise xor = Int.xor := by
   funext m n
-  cases m <;> cases n <;>
-    simp [bitwise, natBitwise, Int.xor, Nat.eq_iff_testBit_eq]
+  cases m <;> cases n <;> simp [bitwise, natBitwise, Int.xor, Nat.eq_iff_testBit_eq]
 
 @[simp]
 theorem bitwise_bit (f : Bool → Bool → Bool) (a m b n) :
