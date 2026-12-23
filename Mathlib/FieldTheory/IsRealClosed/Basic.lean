@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Domain
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Ring.Semireal.Defs
-public import Mathlib.Tactic.LinearCombination
+
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Real Closed Field
@@ -22,17 +23,19 @@ A real closed field is an algebraic generalisation of the real numbers.
 
 In this file we define real closed fields and prove some of their properties.
 
+The real numbers are shown to form a real closed field in
+`Mathlib/Analysis/Polynomial/IsRealClosed.lean`.
+
 TODO (Artie Khovanov) : equivalent conditions for a real field to be real closed
-TODO (Artie Khovanov) : real numbers, real algebraic numbers, hyperreals form a real closed field
+TODO (Artie Khovanov) : real algebraic numbers, hyperreals form a real closed field
 
 ## Main Definitions
 
-- `IsRealClosed R` is the typeclass saying `R` is a real closed field.
+* `IsRealClosed R` is the typeclass saying `R` is a real closed field.
 
 ## Tags
 
 real closed, rcf
-
 -/
 
 public section
@@ -41,6 +44,7 @@ open Polynomial
 
 /--
 A field `R` is real closed if all of the following hold:
+
 1. `R` is real (that is, `-1` is not a sum of squares in `R`).
 2. for every `x` in `R`, one of `x` or `-x` is a square.
 3. every odd-degree polynomial over `R` has a root in `R`.
@@ -88,7 +92,7 @@ theorem exists_eq_zpow_of_odd (x : R) {k : ℤ} (hk : Odd k) : ∃ r, x = r ^ k 
 theorem exists_eq_pow_of_isSquare {x : R} (hx : IsSquare x) {n : ℕ} (hn : n ≠ 0) :
     ∃ r, x = r ^ n := by
   induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
     rcases Nat.even_or_odd n with (even | odd)
     · rcases even with ⟨m, hm⟩
       rcases hx with ⟨s, hs⟩

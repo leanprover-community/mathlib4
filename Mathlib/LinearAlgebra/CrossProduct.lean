@@ -6,21 +6,18 @@ Authors: Martin Dvorak, Kyle Miller, Eric Wieser
 module
 
 public import Mathlib.Algebra.Lie.Basic
-public import Mathlib.LinearAlgebra.BilinearMap
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Cross products
 
-This module defines the cross product of vectors in $R^3$ for $R$ a commutative ring,
+This module defines the cross product of vectors in $`R^3` for `R` a commutative ring,
 as a bilinear map.
 
 ## Main definitions
 
-* `crossProduct` is the cross product of pairs of vectors in $R^3$.
+* `crossProduct` is the cross product of pairs of vectors in $`R^3`.
 
 ## Main results
 
@@ -41,12 +38,11 @@ cross product
 
 @[expose] public section
 
-
 open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The cross product of two vectors in $R^3$ for $R$ a commutative ring. -/
+/-- The cross product of two vectors in $`R^3` for `R` a commutative ring. -/
 def crossProduct : (Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R := by
   apply LinearMap.mk₂ R fun a b : Fin 3 → R =>
       ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
@@ -100,6 +96,7 @@ theorem triple_product_permutation (u v w : Fin 3 → R) : u ⬝ᵥ v ⨯₃ w =
   dsimp only [Matrix.cons_val]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The triple product of `u`, `v`, and `w` is equal to the determinant of the matrix
 with those vectors as its rows. -/
 theorem triple_product_eq_det (u v w : Fin 3 → R) : u ⬝ᵥ v ⨯₃ w = Matrix.det ![u, v, w] := by
@@ -176,8 +173,9 @@ theorem cross_cross_eq_smul_sub_smul (u v w : Fin 3 → R) :
     u ⨯₃ v ⨯₃ w = (u ⬝ᵥ w) • v - (v ⬝ᵥ w) • u := by
   simp_rw [cross_apply, vec3_dotProduct]
   ext i
-  fin_cases i <;>
-  · simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, cons_val,
+  fin_cases i
+  all_goals
+    simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, cons_val,
       Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring
 
@@ -186,7 +184,8 @@ theorem cross_cross_eq_smul_sub_smul' (u v w : Fin 3 → R) :
     u ⨯₃ (v ⨯₃ w) = (u ⬝ᵥ w) • v - (v ⬝ᵥ u) • w := by
   simp_rw [cross_apply, vec3_dotProduct]
   ext i
-  fin_cases i <;>
-  · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, cons_val, cons_val_one,
+  fin_cases i
+  all_goals
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, cons_val, cons_val_one,
       cons_val_zero, Fin.reduceFinMk, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring

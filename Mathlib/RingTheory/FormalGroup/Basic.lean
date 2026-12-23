@@ -6,7 +6,8 @@ Authors: Wenrong Zou
 module
 
 public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.Tactic.Ring.NamePowerVars
+
+import Mathlib.Tactic.Ring.NamePowerVars
 
 /-! # Formal group laws over commutative ring
 
@@ -22,20 +23,16 @@ of the formal group law `F(X,Y)`.
 ## Main definitions/lemmas
 
 * `FormalGroup R`: definition of one dimensional formal group law over commutative ring `R`.
-
 * Properties: `F(X,0) = X` and `F(0,X) = X`.
-
 * Additive formal group laws `𝔾ₐ` and multiplicative formal group laws `𝔾ₘ`.
-
 * `F.Point σ` taking values in the formal power series ring `MvPowerSeries σ R` with the property
-that constant coefficient is nilpotent. We have the following typeclass:
-- `AddMonoid (F.Point σ)`
-when `F` is a commutative formal group law
-- `AddCommMonoid (F.Point σ)`
+  that constant coefficient is nilpotent. We have the following typeclasses:
+  - `AddMonoid (F.Point σ)`
+  - `AddCommMonoid (F.Point σ)`, when `F` is a commutative formal group law
 
 ## References
-* [Hazewinkel, Michiel. Formal Groups and Applications][hazewinkel1978]
 
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_]
 -/
 
 @[expose] public section
@@ -54,15 +51,15 @@ variable (R) in
 /-- A structure for a 1-dimensional formal group law over `R`. -/
 @[ext]
 structure FormalGroup where
-  /-- The underlying power series $F(X, Y)$ in two variables. -/
+  /-- The underlying power series `F(X, Y)` in two variables. -/
   toPowerSeries : MvPowerSeries (Fin 2) R
   /-- The constant coefficient of the formal group law is zero. -/
   zero_constantCoeff : toPowerSeries.constantCoeff = 0
-  /-- The coefficient of $X$ in $F(X, Y)$ is 1. -/
+  /-- The coefficient of `X` in `F(X, Y)` is 1. -/
   lin_coeff_X : toPowerSeries.coeff (single 0 1) = 1
-  /-- The coefficient of $Y$ in $F(X, Y)$ is 1. -/
+  /-- The coefficient of `Y` in `F(X, Y)` is 1. -/
   lin_coeff_Y : toPowerSeries.coeff (single 1 1) = 1
-  /-- Associativity condition: $F(F(X, Y), Z) = F(X, F(Y, Z))$. -/
+  /-- Associativity condition: `F(F(X, Y), Z) = F(X, F(Y, Z))`. -/
   assoc : toPowerSeries.subst ![toPowerSeries.subst ![Y₀, Y₁], Y₂]
     = toPowerSeries.subst ![Y₀, toPowerSeries.subst ![Y₁, Y₂]] (S := R)
 
@@ -70,7 +67,7 @@ structure FormalGroup where
 instance FormalGroup.coeToPowerSeries : Coe (FormalGroup R) (MvPowerSeries (Fin 2) R) :=
   ⟨toPowerSeries⟩
 
-/-- Given a formal group `F`, `F.IsComm` is a proposition that $F(X,Y) = F(Y,X)$. -/
+/-- Given a formal group `F`, `F.IsComm` is a proposition that `F(X,Y) = F(Y,X)`. -/
 class FormalGroup.IsComm (F : FormalGroup R) : Prop where
   comm : F = (F : MvPowerSeries (Fin 2) R).subst ![X₁, X₀]
 
@@ -115,13 +112,13 @@ namespace FormalGroup
 variable {σ : Type*} (F : FormalGroup R)
 
 set_option linter.unusedVariables false in
-/-- `F.Point σ` represents the mathematical space of points of a formal group $F$
+/-- `F.Point σ` represents the mathematical space of points of a formal group `F`
 taking values in the formal power series ring `MvPowerSeries σ R` with the property
 that constant coefficient is nilpotent.
 
-TODO: Mathematically, a 1-dimensional formal group law $F$ over a ring $R$ defines a group
-structure on the elements of a complete local $R$-algebra (specifically, its maximal ideal)
-via the substitution operation $x +_F y = F(x, y)$. -/
+TODO: Mathematically, a 1-dimensional formal group law `F` over a ring `R` defines a group
+structure on the elements of a complete local `R`-algebra (specifically, its maximal ideal)
+via the substitution operation $`x +_F y = F(x, y)`. -/
 @[nolint unusedArguments]
 def Point (F : FormalGroup R) (σ : Type*) := {f : MvPowerSeries σ R // PowerSeries.HasSubst f}
 
@@ -201,7 +198,7 @@ namespace FormalGroup
 
 variable (F : FormalGroup R)
 
-/-- An abbreviation of $F(X,0)$ for a formal group $F$. -/
+/-- An abbreviation of `F(X,0)` for a formal group `F`. -/
 abbrev Xzero : PowerSeries R := subst ![PowerSeries.X, 0] F.toPowerSeries
 
 lemma constantCoeff_Xzero : F.Xzero.constantCoeff = 0 := by
@@ -221,6 +218,7 @@ lemma coeff_one_Xzero : F.Xzero.coeff 1 = 1 := by
     simp [hd₁]
   · exact HasSubst.X_zero
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma Xzero_subst_Xzero : F.Xzero.subst F.Xzero = F.Xzero := by
   calc
@@ -242,7 +240,7 @@ lemma Xzero_subst_Xzero : F.Xzero.subst F.Xzero = F.Xzero := by
         PowerSeries.HasSubst.X', PowerSeries.HasSubst]
 
 lemma Xzero_eq_X : F.Xzero = PowerSeries.X := by
-  haveI : Invertible (F.Xzero.coeff 1) := (coeff_one_Xzero F) ▸ invertibleOne
+  have : Invertible (F.Xzero.coeff 1) := (coeff_one_Xzero F) ▸ invertibleOne
   calc
     _ = F.Xzero.substInv.subst (F.Xzero.subst F.Xzero) := by
       have aux₀ : PowerSeries.HasSubst F.Xzero :=
@@ -252,7 +250,7 @@ lemma Xzero_eq_X : F.Xzero = PowerSeries.X := by
     _ = _ := by
       rw [Xzero_subst_Xzero, F.Xzero.subst_substInv_left F.constantCoeff_Xzero]
 
-/-- An abbreviation of $F(0,X)$ for a formal group $F$. -/
+/-- An abbreviation of `F(0,X)` for a formal group `F`. -/
 abbrev zeroX : PowerSeries R := subst ![0, PowerSeries.X] F.toPowerSeries
 
 lemma constantCoeff_zeroX : F.zeroX.constantCoeff = 0 := by
@@ -272,6 +270,7 @@ lemma coeff_one_zeroX : F.zeroX.coeff 1 = 1 := by
     simp [hd₁]
   · exact HasSubst.zero_X
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma zeroX_subst_zeroX : F.zeroX.subst F.zeroX = F.zeroX := by
   calc
@@ -292,11 +291,11 @@ lemma zeroX_subst_zeroX : F.zeroX.subst F.zeroX = F.zeroX := by
         PowerSeries.HasSubst.X', PowerSeries.HasSubst]
 
 lemma zeroX_eq_X : F.zeroX = PowerSeries.X := by
-  haveI : Invertible (F.zeroX.coeff 1) := (coeff_one_zeroX F) ▸ invertibleOne
+  have : Invertible (F.zeroX.coeff 1) := (coeff_one_zeroX F) ▸ invertibleOne
   calc
     _ = F.zeroX.substInv.subst (F.zeroX.subst F.zeroX) := by
       have aux₀ : PowerSeries.HasSubst F.zeroX :=
-        PowerSeries.HasSubst.of_constantCoeff_zero' <| F.constantCoeff_zeroX
+        PowerSeries.HasSubst.of_constantCoeff_zero' F.constantCoeff_zeroX
       rw [← PowerSeries.subst_comp_subst_apply aux₀ aux₀, PowerSeries.subst_substInv_left _
         F.constantCoeff_zeroX, PowerSeries.subst_X aux₀, zeroX]
     _ = _ := by
