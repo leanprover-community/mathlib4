@@ -14,7 +14,6 @@ public import Mathlib.Topology.LocallyConstant.Algebra
 
 @[expose] public section
 
-
 namespace LocallyConstant
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -56,7 +55,7 @@ def toContinuousMapAlgHom (R : Type*) [CommSemiring R] [Semiring Y] [Algebra R Y
   __ := toContinuousMapAddMonoidHom
   commutes' r := by
     ext x
-    simp [Algebra.smul_def]
+    simp
 
 @[simp] lemma toLinearMap_toContinuousMapAlgHom (R : Type*) [CommSemiring R] [Semiring Y]
     [Algebra R Y] [IsTopologicalSemiring Y] :

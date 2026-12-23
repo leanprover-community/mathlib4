@@ -23,7 +23,6 @@ Cartesian products of functions, and functions into Pi-types.
 
 public section
 
-
 open Filter Asymptotics ContinuousLinearMap Set
 
 section
@@ -42,8 +41,7 @@ variable {L : Filter (E × E)}
 
 section CartesianProduct
 
-/-! ### Derivative of the Cartesian product of two functions -/
-
+/-! ## Derivative of the Cartesian product of two functions -/
 
 section Prod
 
@@ -331,7 +329,7 @@ end prodMap
 section Pi
 
 /-!
-### Derivatives of functions `f : E → Π i, F' i`
+## Derivatives of functions `f : E → Π i, F' i`
 
 In this section we formulate `has*FDeriv*_pi` theorems as `iff`s, and provide two versions of each
 theorem:
@@ -343,7 +341,6 @@ theorem:
   and is designed to deduce differentiability of the components `fun x ↦ Φ x i` from
   differentiability of `Φ`.
 -/
-
 
 variable {ι : Type*} {F' : ι → Type*} [∀ i, NormedAddCommGroup (F' i)]
   [∀ i, NormedSpace 𝕜 (F' i)] {φ : ∀ i, E → F' i} {φ' : ∀ i, E →L[𝕜] F' i} {Φ : E → ∀ i, F' i}
@@ -494,7 +491,7 @@ theorem fderiv_apply (hΦ : DifferentiableAt 𝕜 Φ x) (i : ι) :
 end Pi
 
 /-!
-### Derivatives of tuples `f : E → Π i : Fin n.succ, F' i`
+## Derivatives of tuples `f : E → Π i : Fin n.succ, F' i`
 
 These can be used to prove results about functions of the form `fun x ↦ ![f x, g x, h x]`,
 as `Matrix.vecCons` is defeq to `Fin.cons`.
