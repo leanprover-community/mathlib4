@@ -534,10 +534,14 @@ lemma IsLocalRing.depth_eq_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R'
     simpa [len]
 
 lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetherianRing R]
-    {S : Type u} [CommRing S] [IsLocalRing S] [Algebra R S] [Small.{v} S] [IsNoetherianRing S]
+    {S : Type u} [CommRing S] [IsLocalRing S] [Algebra R S] [Small.{v} S]
     (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module S M]
-    [IsScalarTower R S M] [Nontrivial M] (surj : Function.Surjective (algebraMap R S)) :
+    [IsScalarTower R S M] (surj : Function.Surjective (algebraMap R S)) :
     IsLocalRing.depth (ModuleCat.of R M) = IsLocalRing.depth (ModuleCat.of S M) := by
+  rcases subsingleton_or_nontrivial M with _ | _
+  · exact (IsLocalRing.depth_eq_top_of_subsingleton _).trans
+      (IsLocalRing.depth_eq_top_of_subsingleton _).symm
+  have : IsNoetherianRing S := isNoetherianRing_of_surjective R S (algebraMap R S) surj
   have : Module.Finite S M := Module.Finite.of_restrictScalars_finite R S M
   have loc_hom : IsLocalHom (algebraMap R S) := surj.isLocalHom _
   simp only [depth_eq_sSup_length_isRegular]
