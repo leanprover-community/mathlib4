@@ -480,6 +480,10 @@ def RingSeminorm.toRingNorm {K : Type*} [Field K] (f : RingSeminorm K) (hnt : f 
             (apply_nonneg f _)
       exact hc hc0 }
 
+@[simp]
+theorem RingSeminorm.toRingNorm_apply {K : Type*} [Field K] (f : RingSeminorm K) (hnt : f ≠ 0)
+    (x : K) : f.toRingNorm hnt x = f x := rfl
+
 /-- The norm of a `NonUnitalNormedRing` as a `RingNorm`. -/
 @[simps!]
 def normRingNorm (R : Type*) [NonUnitalNormedRing R] : RingNorm R :=
