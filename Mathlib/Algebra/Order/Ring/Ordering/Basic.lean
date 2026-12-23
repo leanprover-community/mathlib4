@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -11,9 +11,6 @@ import Mathlib.Algebra.Field.IsField
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ring orderings

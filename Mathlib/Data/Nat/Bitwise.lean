@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Alex Keizer
+Authors: Julia Himmel, Alex Keizer
 -/
 module
 
@@ -15,9 +15,6 @@ import Mathlib.Order.Basic
 import Mathlib.Tactic.AdaptationNote
 
 import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `bitwise`
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Bitwise operations on natural numbers

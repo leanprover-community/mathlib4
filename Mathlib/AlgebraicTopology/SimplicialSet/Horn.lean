@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
 
 import Mathlib.CategoryTheory.Subfunctor.Equalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Horns
 

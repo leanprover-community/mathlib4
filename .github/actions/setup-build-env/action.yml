@@ -43,9 +43,8 @@ runs:
         branch: ${{ github.head_ref || github.ref_name }}
         head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
-    # PR builds need only HEAD and the master cache snapshot. Backfill needs
-    # the history to check out each commit. Keep Git credentials out of
-    # pr-branch/.git/config because fork code can read it.
+    # PR builds need only HEAD. Backfill needs history to check out each commit.
+    # Keep Git credentials out of pr-branch/.git/config because fork code can read it.
     - name: Checkout PR branch
       uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       with:

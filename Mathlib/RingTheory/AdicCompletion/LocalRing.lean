@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.SpanRankOperations
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Properties of Complete Local Ring
 
@@ -64,7 +61,7 @@ lemma isAdicComplete_self (fg : I.FG) :
 lemma isMaximal_map_of_le (m : Ideal R) [m.IsMaximal] (le : I ≤ m) (fg : I.FG) :
     (m.map (algebraMap R (AdicCompletion I R))).IsMaximal := by
   have mapeq : m.map (algebraMap R (AdicCompletion I R)) = (m.map (Ideal.Quotient.mk I)).comap
-    (AdicCompletion.evalOneₐ I).toRingHom := by
+    (AdicCompletion.evalOneₐ I) := by
     rw [← AdicCompletion.evalOneₐ_comp_algebraMap_eq_mk, ← Ideal.map_map,
       Ideal.comap_map_of_surjective' (evalOneₐ I).toRingHom (evalOneₐ_surjective I),
       eq_comm, sup_eq_left, AdicCompletion.ker_evalOneₐ_eq_map I fg]
