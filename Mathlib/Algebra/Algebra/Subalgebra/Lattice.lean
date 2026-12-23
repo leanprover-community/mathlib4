@@ -299,14 +299,12 @@ noncomputable def botEquivOfInjective (h : Function.Injective (algebraMap R A)) 
     AlgEquiv.ofBijective (Algebra.ofId R _)
       ⟨fun _x _y hxy => h congr($(hxy).val), fun ⟨_y, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The bottom subalgebra is isomorphic to the field. -/
 @[simps! symm_apply]
-noncomputable def botEquiv (F R : Type*) [Field F] [Semiring R] [Nontrivial R] [Algebra F R] :
+noncomputable def botEquiv (F R : Type*) [CommRing F] [Semiring R] [Nontrivial R] [Algebra F R]
+    [FaithfulSMul F R] :
     (⊥ : Subalgebra F R) ≃ₐ[F] F :=
-  botEquivOfInjective (RingHom.injective _)
+  botEquivOfInjective (FaithfulSMul.algebraMap_injective F R)
 
 end Algebra
 
