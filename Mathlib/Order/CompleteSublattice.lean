@@ -16,7 +16,8 @@ This file defines complete sublattices. These are subsets of complete lattices w
 under arbitrary suprema and infima. As a standard example one could take the complete sublattice of
 invariant submodules of some module with respect to a linear map.
 
-## Main definitions:
+## Main definitions
+
 * `CompleteSublattice`: the definition of a complete sublattice
 * `CompleteSublattice.mk'`: an alternate constructor for a complete sublattice, demanding fewer
   hypotheses
@@ -196,7 +197,7 @@ namespace CompleteLatticeHom
 
 /-- The range of a `CompleteLatticeHom` is a `CompleteSublattice`.
 
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 protected def range : CompleteSublattice β :=
   (CompleteSublattice.map f ⊤).copy (range f) image_univ.symm
 

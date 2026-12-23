@@ -13,7 +13,6 @@ public import Mathlib.Util.CompileInductive
 import Mathlib.Control.Applicative
 import Mathlib.Tactic.AdaptationNote
 
-
 /-!
 # Free constructions
 

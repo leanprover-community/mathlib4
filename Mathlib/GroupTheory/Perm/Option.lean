@@ -14,7 +14,6 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 @[expose] public section
 
-
 open Equiv
 
 @[simp]
