@@ -103,8 +103,7 @@ Such polynomials are called _Morse functions_ in Section 4.4 of
 theorem Gal.galActionHom_bijective_of_natDegree_le_ncard_rootSet_of_splits
     (f₀ : ℤ[X]) (hif₀ : Irreducible f₀) (hmf₀ : f₀.Monic)
     (h : ∀ (F : Type) [Field F] [Finite F], (f₀.map (algebraMap ℤ F)).Splits →
-      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1)
-      (L : Type*) [Field L] [CharZero L]
+      f₀.natDegree ≤ (f₀.rootSet F).ncard + 1) (L : Type*) [Field L] [CharZero L]
       [Fact ((f₀.map (algebraMap ℤ ℚ)).map (algebraMap ℚ L)).Splits] :
     Function.Bijective (Gal.galActionHom (f₀.map (algebraMap ℤ ℚ)) L) := by
   let f : ℚ[X] := f₀.map (algebraMap ℤ ℚ)
