@@ -44,7 +44,7 @@ variable {n m : ℕ} (P : MvPFunctor.{uA, uB} n)
 
 /-- Applying `P` to an object of `Type` -/
 @[coe]
-def Obj (α : TypeVec.{v} n) : Type (max uA uB v) :=
+def Obj (α : TypeVec.{v} n) : Type (max v uA uB) :=
   Σ a : P.A, P.B a ⟹ α
 
 instance : CoeFun (MvPFunctor.{uA, uB} n) (fun _ => TypeVec.{v} n → Type (max v uA uB)) where
