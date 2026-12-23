@@ -5,7 +5,6 @@ Authors: Wenrong Zou
 -/
 module
 
-public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 /-!
@@ -39,15 +38,17 @@ open MvPowerSeries Finsupp Function
 /-- A formal group law over a commutative ring `R` with (possibly infinite) coordinate
 index `σ`. -/
 @[ext]
-structure MvFormalGroup (σ : Type*) (R : Type*) [CommRing R] [DecidableEq σ] where
+structure MvFormalGroup (σ : Type*) (R : Type*) [CommRing R] where
   /-- The coordinate power series `F(i)(X, Y)`. -/
   toPowerSeries : σ → MvPowerSeries (Fin 2 × σ) R
   /-- Every coordinate has zero constant term. -/
   constantCoeff_eq_zero i : constantCoeff (toPowerSeries i) = 0
-  /-- The coefficient of `Xⱼ` in `F(i)` is the Kronecker delta. -/
-  coeff_single_zero i j : coeff (single (0, j) 1) (toPowerSeries i) = (1 : Matrix σ σ R) j i
-  /-- The coefficient of `Yⱼ` in `F(i)` is the Kronecker delta. -/
-  coeff_single_one i j : coeff (single (1, j) 1) (toPowerSeries i) = (1 : Matrix σ σ R) j i
+  /-- The coefficient of `Xⱼ` in `F(i)` agrees with its coefficient in `Xᵢ`. -/
+  coeff_single_zero i j : coeff (single (0, j) 1) (toPowerSeries i) =
+    coeff (single (0, j) 1) (X (0, i))
+  /-- The coefficient of `Yⱼ` in `F(i)` agrees with its coefficient in `Yᵢ`. -/
+  coeff_single_one i j : coeff (single (1, j) 1) (toPowerSeries i) =
+    coeff (single (1, j) 1) (X (1, i))
   /-- Every monomial `XᵐYⁿ` occurs in only finitely many `F(i)`. -/
   finite_ne_zero d : {i | coeff d (toPowerSeries i) ≠ 0}.Finite
   /-- Associativity condition: `F(F(X, Y), Z) = F(X, F(Y, Z))`, coordinate by coordinate. -/
@@ -60,40 +61,47 @@ structure MvFormalGroup (σ : Type*) (R : Type*) [CommRing R] [DecidableEq σ] w
 
 namespace MvFormalGroup
 
-variable {R : Type*} [CommRing R] {σ τ : Type*} [DecidableEq σ]
+variable {R S σ τ : Type*} [CommRing R] [CommRing S] [Algebra R S]
+variable (F : MvFormalGroup σ R) {x y z : σ → MvPowerSeries τ S}
 
 /-- Commutativity condition: `F(X, Y) = F(Y, X)`. -/
 class IsComm (F : MvFormalGroup σ R) : Prop where
   comm i : F.toPowerSeries i = (F.toPowerSeries i).subst (uncurry ![curry X 1, curry X 0])
 
-section Basic
+theorem subst_of_isComm [F.IsComm] (hx : HasSubst x) (hy : HasSubst y) (i : σ) :
+    (F.toPowerSeries i).subst (uncurry ![x, y]) = (F.toPowerSeries i).subst (uncurry ![y, x]) := by
+  conv_lhs => rw [IsComm.comm i]
+  rw [subst_pair_subst _ (HasSubst.X.curry 1) (HasSubst.X.curry 0) (hx.pair hy)]
+  congr! 2 with ⟨b, s⟩
+  simp [subst_X (hx.pair hy)]
 
-variable (F : MvFormalGroup σ R) {S : Type*} [CommRing S] [Algebra R S]
-  {x y z : σ → MvPowerSeries τ S}
+section Basic
 
 attribute [simp] constantCoeff_eq_zero
 
 @[simp]
-lemma coeff_single_zero_eq_ite {i j : σ} :
+lemma coeff_single_zero_eq_ite [DecidableEq σ] {i j : σ} :
     (F.toPowerSeries i).coeff (single (0, j) 1) = if j = i then 1 else 0 := by
-  rw [coeff_single_zero, Matrix.one_apply]
+  simp [coeff_single_zero, coeff_index_single_X]
 
 @[simp]
-lemma coeff_single_one_eq_ite {i j : σ} :
+lemma coeff_single_one_eq_ite [DecidableEq σ] {i j : σ} :
     (F.toPowerSeries i).coeff (single (1, j) 1) = if j = i then 1 else 0 := by
-  rw [coeff_single_one, Matrix.one_apply]
+  simp [coeff_single_one, coeff_index_single_X]
 
 theorem coeff_eq_of_degree_lt_two (i : σ) {d : Fin 2 × σ →₀ ℕ} (hd : d.degree < 2) :
     coeff d (F.toPowerSeries i) = coeff d (X (0, i) + X (1, i)) := by
+  classical
   obtain h0 | h1 : d.degree = 0 ∨ d.degree = 1 := by lia
   · have : d = 0 := d.degree_eq_zero_iff.mp h0
     simp [this, F.constantCoeff_eq_zero]
   · obtain ⟨⟨b, j⟩, rfl⟩ := (Finsupp.sum_eq_one_iff d).mp h1
     fin_cases b <;> simp [F.coeff_single_zero, F.coeff_single_one, coeff_X,
-      Finsupp.single_left_inj, eq_comm, Matrix.one_apply]
+      Finsupp.single_left_inj, eq_comm]
 
 theorem truncTotal_two [Finite σ] (i : σ) :
     (F.toPowerSeries i).truncTotal 2 = MvPolynomial.X (0, i) + MvPolynomial.X (1, i) := by
+  classical
   ext d
   rw [coeff_truncTotal_eq_ite, ← MvPolynomial.coeff_coe]
   split_ifs with hd
@@ -120,7 +128,6 @@ theorem assoc_subst (hx : HasSubst x) (hy : HasSubst y) (hz : HasSubst z) (i : �
   simpa [subst_pair_subst, HasSubst.X.curry, hF, ha, subst_X] using
     congr((subst (uncurry ![x, y, z])) $(F.assoc i))
 
-omit [DecidableEq σ] in
 private theorem subst_X_add_X (hx : HasSubst x) (hy : HasSubst y) (i : σ) :
     (X (0, i) + X (1, i) : MvPowerSeries (Fin 2 × σ) R).subst (uncurry ![x, y]) = x i + y i := by
   simp [subst_add (hx.pair hy), subst_X (hx.pair hy)]
@@ -156,29 +163,26 @@ theorem constantCoeff_rightX (i : σ) : constantCoeff (F.rightX i) = 0 :=
 
 theorem leftX_subst_leftX (i : σ) : (F.leftX i).subst F.leftX = F.leftX i := by
   have hs : HasSubst F.leftX := F.hasSubst_subst_pair .X .zero
-  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst F.leftX) = 0 :=
-    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hs, map_zero]
   have : (fun k ↦ (F.toPowerSeries k).subst (uncurry ![(0 : σ → MvPowerSeries σ R), 0])) = 0 := by
     have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
       funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
     funext k
     simp [this]
-  rw [subst_pair_subst _ (y := 0) .X .zero hs, funext (subst_X hs), h0,
-    F.assoc_subst (y := 0) (z := 0) .X .zero .zero i, this]
+  rw [subst_pair_subst _ (y := 0) .X .zero hs]
+  simp only [subst_X hs, Pi.zero_apply, zero_subst, ← Pi.zero_def]
+  rw [F.assoc_subst (y := 0) (z := 0) .X .zero .zero i, this]
 
 theorem rightX_subst_rightX (i : σ) : (F.rightX i).subst F.rightX = F.rightX i := by
   have hs : HasSubst F.rightX := F.hasSubst_subst_pair .zero .X
-  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst F.rightX) = 0 :=
-    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hs, map_zero]
   have : (fun k ↦ (F.toPowerSeries k).subst (uncurry ![(0 : σ → MvPowerSeries σ R), 0])) = 0 := by
     have : uncurry ![(0 : σ → MvPowerSeries σ R), 0] = 0 :=
       funext fun ⟨b, _⟩ ↦ by fin_cases b <;> rfl
     funext k
     simp [this]
-  rw [subst_pair_subst _ (x := 0) .zero .X hs, funext (subst_X hs), h0,
-    ← F.assoc_subst (x := 0) (y := 0) .zero .zero .X i, this]
+  rw [subst_pair_subst _ (x := 0) .zero .X hs]
+  simp only [subst_X hs, Pi.zero_apply, zero_subst, ← Pi.zero_def]
+  rw [← F.assoc_subst (x := 0) (y := 0) .zero .zero .X i, this]
 
-omit [DecidableEq σ] in
 private theorem eq_X_of_idempotent (g : σ → MvPowerSeries σ R) (hg : HasSubst g)
     (hg0 : ∀ i, constantCoeff (g i) = 0) (hlin : ∀ i, 2 ≤ (g i - X i).order)
     (hgg : ∀ i, (g i).subst g = g i) : g = X := by
@@ -227,27 +231,23 @@ theorem rightX_eq_X : F.rightX = X := by
 @[simp]
 protected theorem add_zero (hx : HasSubst x) (i : σ) :
     (F.toPowerSeries i).subst (uncurry ![x, 0]) = x i := by
-  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
-    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
-  rw [← subst_X (R := R) hx i, ← congrFun F.leftX_eq_X i,
-    subst_pair_subst _ (y := 0) .X .zero hx, funext (subst_X hx), h0]
+  rw [← subst_X (R := R) hx i, ← congrFun F.leftX_eq_X i, subst_pair_subst _ (y := 0) .X .zero hx]
+  simp [subst_X hx, ← Pi.zero_def]
 
 @[simp]
 protected theorem zero_add (hx : HasSubst x) (i : σ) :
     (F.toPowerSeries i).subst (uncurry ![0, x]) = x i := by
-  have h0 : (fun k ↦ ((0 : σ → MvPowerSeries σ R) k).subst x) = 0 :=
-    funext fun _ ↦ by rw [Pi.zero_apply, ← substAlgHom_apply hx, map_zero, Pi.zero_apply]
-  rw [← subst_X (R := R) hx i, ← congrFun F.rightX_eq_X i,
-    subst_pair_subst _ (x := 0) .zero .X hx, funext (subst_X hx), h0]
+  rw [← subst_X (R := R) hx i, ← congrFun F.rightX_eq_X i, subst_pair_subst _ (x := 0) .zero .X hx]
+  simp [subst_X hx, ← Pi.zero_def]
 
 end Basic
 
 /-- The additive formal group law `F(i)(X, Y) = Xᵢ + Yᵢ`. -/
-def additive (σ : Type*) (R : Type*) [CommRing R] [DecidableEq σ] : MvFormalGroup σ R where
+def additive (σ : Type*) (R : Type*) [CommRing R] : MvFormalGroup σ R where
   toPowerSeries i := X (0, i) + X (1, i)
   constantCoeff_eq_zero _ := by simp
-  coeff_single_zero i j := by simp [coeff_index_single_X, Matrix.one_apply]
-  coeff_single_one i j := by simp [coeff_index_single_X, Matrix.one_apply]
+  coeff_single_zero i j := by classical simp [coeff_index_single_X]
+  coeff_single_one i j := by classical simp [coeff_index_single_X]
   finite_ne_zero := ((HasSubst.X.curry 0).add (HasSubst.X.curry 1)).coeff_zero
   assoc i := by
     have hv (b : Fin 3) := HasSubst.X.curry (R := R) (σ := σ) b
