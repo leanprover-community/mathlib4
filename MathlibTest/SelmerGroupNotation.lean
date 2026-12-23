@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
 module
+
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 
 /-! Tests for the notation `K⟮S, n⟯` for `IsDedekindDomain.selmerGroup`. -/
@@ -11,7 +12,11 @@ import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K] (S S' : Set (IsDedekindDomain.HeightOneSpectrum R)) (n : ℕ)
 
-/-! The Selmer group should pretty print as `K⟮S, n⟯`, also where the notation is not open. -/
+/-! The Selmer group should pretty print as `K⟮S, n⟯`, but only when the notation's scope is open. -/
+
+/-- info: IsDedekindDomain.selmerGroup : Subgroup (Units.ModPow K n) -/
+#guard_msgs in
+#check IsDedekindDomain.selmerGroup (K := K) (S := S) (n := n)
 
 open scoped IsDedekindDomain
 
