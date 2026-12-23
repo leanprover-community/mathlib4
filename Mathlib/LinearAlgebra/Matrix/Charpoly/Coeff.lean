@@ -27,6 +27,9 @@ We give methods for computing coefficients of the characteristic polynomial.
 * `Matrix.trace_eq_neg_charpoly_coeff` proves that the trace is the negative of the (d-1)th
   coefficient of the characteristic polynomial, where d is the dimension of the matrix.
   For a nonzero ring, this is the second-highest coefficient.
+* `Matrix.charpoly_of_card_eq_two` and `Matrix.charpoly_of_card_eq_three` express the
+  characteristic polynomial of a `2 × 2` or `3 × 3` matrix in terms of its trace, its
+  determinant and, for `3 × 3`, the trace of its adjugate.
 * `Matrix.coeff_det_one_add_X_smul_eq_sum_minors` proves that the k-th coefficient of
   `det (1 + X • M)` equals the sum of all k×k principal minors of M.
 * `Matrix.charpoly_coeff_eq_sum_minors` expresses the coefficients of the characteristic
@@ -227,6 +230,21 @@ lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
 lemma charpoly_fin_two [Nontrivial R] (M : Matrix (Fin 2) (Fin 2) R) :
     M.charpoly = X ^ 2 - C M.trace * X + C M.det :=
   M.charpoly_of_card_eq_two <| Fintype.card_fin _
+
+/-- The characteristic polynomial of a `3 × 3` matrix. The coefficient of `X` is the trace of the
+adjugate, that is, the sum of the principal `2 × 2` minors. -/
+lemma charpoly_fin_three (M : Matrix (Fin 3) (Fin 3) R) :
+    M.charpoly = X ^ 3 - C M.trace * X ^ 2 + C M.adjugate.trace * X - C M.det := by
+  rw [charpoly, adjugate_fin_three, trace_fin_three_of, trace_fin_three, det_fin_three,
+    det_fin_three]
+  simp only [charmatrix_apply_eq, charmatrix_apply_ne, Fin.reduceNe, map_add, map_sub, map_mul]
+  ring
+
+lemma charpoly_of_card_eq_three (hn : Fintype.card n = 3) :
+    M.charpoly = X ^ 3 - C M.trace * X ^ 2 + C M.adjugate.trace * X - C M.det := by
+  let e := Fintype.equivFinOfCardEq hn
+  have ht (A : Matrix n n R) : (reindex e e A).trace = A.trace := e.symm.sum_comp fun i ↦ A i i
+  rw [← charpoly_reindex e, charpoly_fin_three, adjugate_reindex, ht, ht, det_reindex_self]
 
 end Matrix
 
