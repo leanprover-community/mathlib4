@@ -21,6 +21,7 @@ This file provides order instances on fintypes.
 ## Computable instances
 
 On a `Fintype`, we can construct
+
 * an `OrderBot` from `SemilatticeInf`.
 * an `OrderTop` from `SemilatticeSup`.
 * a `BoundedOrder` from `Lattice`.
@@ -33,6 +34,7 @@ Those instances are noncomputable because the definitions of `sSup` and `sInf` u
 and set membership is undecidable in general.
 
 On a `Fintype`, we can promote:
+
 * a `Lattice` to a `CompleteLattice`.
 * a `DistribLattice` to a `CompleteDistribLattice`.
 * a `LinearOrder` to a `CompleteLinearOrder`.
@@ -43,6 +45,7 @@ Those are marked as `def` to avoid typeclass loops.
 ## Concrete instances
 
 We provide a few instances for concrete types:
+
 * `Fin.completeLinearOrder`
 * `Bool.completeLinearOrder`
 * `Bool.completeBooleanAlgebra`
@@ -117,11 +120,13 @@ noncomputable abbrev toCompleteDistribLattice [DistribLattice α] [BoundedOrder 
     CompleteDistribLattice α := .ofMinimalAxioms (toCompleteDistribLatticeMinimalAxioms _)
 
 -- See note [reducible non-instances]
-/-- A finite bounded linear order is complete.
+/--
+A finite bounded linear order is complete.
 
 If the `α` is already a `BiheytingAlgebra`, then prefer to construct this instance manually using
 `Fintype.toCompleteLattice` instead, to avoid creating a diamond with
-`LinearOrder.toBiheytingAlgebra`. -/
+`LinearOrder.toBiheytingAlgebra`.
+-/
 noncomputable abbrev toCompleteLinearOrder
     [LinearOrder α] [BoundedOrder α] : CompleteLinearOrder α :=
   { toCompleteLattice α, ‹LinearOrder α›, LinearOrder.toBiheytingAlgebra _ with }
