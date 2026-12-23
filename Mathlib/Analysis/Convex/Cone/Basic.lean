@@ -167,31 +167,20 @@ def positive : ProperCone R E where
 end PositiveCone
 end ProperCone
 
-/-!
-### Topological properties of convex cones
+theorem zero_mem_of_nonempty_of_isClosed {R M : Type*} [Semiring R] [LinearOrder R]
+    [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R]
+    [DenselyOrdered R] [NoMaxOrder R] [ContinuousSMul R M] (C : SubMulAction { x : R // 0 < x } M)
+    (hne : (C : Set M).Nonempty) (hcl : IsClosed (C : Set M)) : 0 ∈ C := by
+  obtain ⟨x, hx⟩ := hne
+  have hfS : closure ((· • x : R → M) '' Set.Ioi 0) ⊆ C := by
+    rw [hcl.closure_subset_iff]
+    rintro _ ⟨_, h, rfl⟩
+    simpa using C.smul_mem ⟨_, h⟩ hx
+  exact hfS <| by simpa using
+    ContinuousWithinAt.mem_closure_image (f := (· • x : R → M)) (x := 0) (by fun_prop) (by simp)
 
-This section proves topological results about convex cones.
--/
-
-variable {R M : Type*} [Semiring R] [LinearOrder R] [AddCommMonoid M] [Module R M]
-  [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R] [DenselyOrdered R] [NoMaxOrder R]
-  [ContinuousSMul R M]
-
--- find_home: Mathlib.Topology.Closure
--- TODO : `SMul` instance in `Mathlib.Algebra.Order.Positive.Ring`
-lemma zero_mem_of_nonempty_of_isClosed (C : SubMulAction { x : R // 0 < x } M)
-    (hC : (C : Set M).Nonempty) (hSclos : IsClosed (C : Set M)) :
-    0 ∈ C := by
-  obtain ⟨x, hx⟩ := hC
-  let f : R → M := (· • x)
-  -- The closure of `f (0, ∞)` is a subset of `C`
-  have hfS : closure (f '' Set.Ioi 0) ⊆ C :=
-    hSclos.closure_subset_iff.2 <| by
-      rintro _ ⟨_, h, rfl⟩; exact C.smul_mem ⟨_, h⟩ hx
-  -- `f` is continuous at `0` from the right
-  have fc : ContinuousWithinAt f (Set.Ioi (0 : R)) 0 := by fun_prop
-  -- `0 ∈ closure f (0, ∞) ⊆ C, 0 ∈ C`
-  simpa [f, ← SetLike.mem_coe] using hfS <| fc.mem_closure_image <| by simp
+@[deprecated "type changed" (since := "2026-12-23")]
+alias ConvexCone.Pointed.of_nonempty_of_isClosed := zero_mem_of_nonempty_of_isClosed
 
 @[deprecated "type changed" (since := "2026-12-07")]
 alias canLift := ClosedSubmodule.instCanLiftSubmoduleToSubmoduleIsClosedCoe
