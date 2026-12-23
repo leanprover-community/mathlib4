@@ -8,7 +8,6 @@ module
 
 public import Lean.Meta.AppBuilder
 public import Lean.Meta.Match.MatcherInfo
-public import Lean.ProjFns
 public import Lean.Structure
 
 import Lean.Meta.Transform
@@ -30,7 +29,7 @@ namespace Lean
 
 namespace BinderInfo
 
-/-! ### Declarations about `BinderInfo` -/
+/-! ## Declarations about `BinderInfo` -/
 
 /-- The brackets corresponding to a given `BinderInfo`. -/
 def brackets : BinderInfo → String × String
@@ -118,7 +117,7 @@ def mkConst' (constName : Name) : MetaM Expr := do
 
 namespace Expr
 
-/-! ### Declarations about `Expr` -/
+/-! ## Declarations about `Expr` -/
 
 def bvarIdx? : Expr → Option Nat
   | bvar idx => some idx
@@ -186,9 +185,9 @@ Runs `cleanupAnnotations` on `type` and `forallE` bodies, and ignores metadata i
 /--
 Gets the indices `i` (in ascending order) of the binders of a nested `.forallE`,
 `(x₀ : A₀) → (x₁ : A₁) → ⋯ → X`, such that
-- the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
--  `p Aᵢ` is `true`
-- The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ`. (It's in this sense that
+* the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
+*  `p Aᵢ` is `true`
+* The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ`. (It's in this sense that
   `xᵢ : Aᵢ` is "unused".)
 
 Note that the argument to `p` may have loose bvars. This is a performance optimization.
@@ -258,10 +257,10 @@ section recognizers
 /--
 Return `some n` if `e` is one of the following
 
-- a nat literal (numeral)
-- `Nat.zero`
-- `Nat.succ x` where `isNumeral x`
-- `OfNat.ofNat _ x _` where `isNumeral x` -/
+* a nat literal (numeral)
+* `Nat.zero`
+* `Nat.succ x` where `isNumeral x`
+* `OfNat.ofNat _ x _` where `isNumeral x` -/
 partial def numeral? (e : Expr) : Option Nat :=
   if let some n := e.rawNatLit? then n
   else

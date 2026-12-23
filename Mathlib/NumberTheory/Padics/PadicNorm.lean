@@ -29,9 +29,9 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 

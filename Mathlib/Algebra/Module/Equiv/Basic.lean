@@ -181,9 +181,9 @@ namespace Module
 /-- `g : R ≃+* S` is `R`-linear when the module structure on `S` is `Module.compHom S g` . -/
 @[simps]
 def compHom.toLinearEquiv {R S : Type*} [Semiring R] [Semiring S] (g : R ≃+* S) :
-    haveI := compHom S (↑g : R →+* S)
+    haveI := compHom S g.toRingHom
     R ≃ₗ[R] S :=
-  letI := compHom S (↑g : R →+* S)
+  letI := compHom S g.toRingHom
   { g with
     toFun := (g : R → S)
     invFun := (g.symm : S → R)
@@ -366,7 +366,7 @@ This says that the forgetful functor from `R`-modules to types is representable,
 This is an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
 When `R` is commutative, we can take this to be the usual action with `S = R`.
 Otherwise, `S = ℕ` shows that the equivalence is additive.
-See note [bundled maps over different rings].
+See {library_note}`bundled maps over different rings`.
 -/
 @[simps]
 def ringLmapEquivSelf [Module S M] [SMulCommClass R S M] : (R →ₗ[R] M) ≃ₗ[S] M :=

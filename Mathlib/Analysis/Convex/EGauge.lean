@@ -251,9 +251,9 @@ with respect to the corresponding balanced set.
 
 This version assumes the following technical condition:
 
-- either `I` is the universal set;
-- or one of `x i`, `i ∈ I`, is nonzero;
-- or `𝕜` is nontrivially normed.
+* either `I` is the universal set;
+* or one of `x i`, `i ∈ I`, is nonzero;
+* or `𝕜` is nontrivially normed.
 -/
 theorem egauge_pi' {I : Set ι} (hI : I.Finite)
     {U : ∀ i, Set (E i)} (hU : ∀ i ∈ I, Balanced 𝕜 (U i))

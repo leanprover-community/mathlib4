@@ -23,9 +23,9 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G` is a `Group`
+* `G` is a `Group`
 
-- `k` is a set of elements of type `G`
+* `k` is a set of elements of type `G`
 
 Definitions in the file:
 

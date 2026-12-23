@@ -200,7 +200,9 @@ theorem pred_eval (v) : pred.eval v = pure [v.headI.pred] := by
 
 It is implemented as:
 
-    rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
+```code lean
+rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
+```
 
 The idea is that the initial state is `0 :: v`, and the `fix` keeps `n :: v` as its internal state;
 it calls `f (n :: v)` as the exit test and `n+1 :: v` as the next state. At the end we get
@@ -219,10 +221,12 @@ functions. `prec f g` evaluates as:
 
 It is implemented as:
 
-    G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
-    F (0 :: f_v :: v) = (f_v :: v)
-    F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
-    prec f g (a :: v) = [(F (a :: f v :: v)).head]
+```code lean
+G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
+F (0 :: f_v :: v) = (f_v :: v)
+F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
+prec f g (a :: v) = [(F (a :: f v :: v)).head]
+```
 
 Because `fix` always evaluates its body at least once, we must special case the `0` case to avoid
 calling `g` more times than necessary (which could be bad if `g` diverges). If the input is
@@ -388,7 +392,7 @@ Our initial sequential model is designed to be as similar as possible to the com
 semantics in terms of its primitives, but it is a sequential semantics, meaning that rather than
 defining an `eval c : List ℕ →. List ℕ` function for each program, defined by recursion on
 programs, we have a type `Cfg` with a step function `step : Cfg → Option cfg` that provides a
-deterministic evaluation order. In order to do this, we introduce the notion of a *continuation*,
+deterministic evaluation order. In order to do this, we introduce the notion of a _continuation_,
 which can be viewed as a `Code` with a hole in it where evaluation is currently taking place.
 Continuations can be assigned a `List ℕ →. List ℕ` semantics as well, with the interpretation
 being that given a `List ℕ` result returned from the code in the hole, the remainder of the

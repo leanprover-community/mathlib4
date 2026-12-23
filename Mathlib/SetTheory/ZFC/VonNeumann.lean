@@ -31,9 +31,9 @@ namespace ZFSet
 /-- The von Neumann hierarchy is defined so that `V_ o` is the union of the powersets of all
 `V_ a` for `a < o`. It satisfies the following properties:
 
-- `vonNeumann_zero`: `V_ 0 = ∅`
-- `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
-- `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
+* `vonNeumann_zero`: `V_ 0 = ∅`
+* `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
+* `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
 -/
 noncomputable def vonNeumann (o : Ordinal.{u}) : ZFSet.{u} :=
   ⋃ a : Set.Iio o, powerset (vonNeumann a)
@@ -81,6 +81,7 @@ theorem mem_vonNeumann_succ (x : ZFSet) : x ∈ V_ (succ (rank x)) := by
   simp [mem_vonNeumann]
 
 /-- Every set is in some element of the von Neumann hierarchy. -/
+@[stacks 000C]
 theorem exists_mem_vonNeumann (x : ZFSet) : ∃ o, x ∈ V_ o :=
   ⟨_, mem_vonNeumann_succ x⟩
 

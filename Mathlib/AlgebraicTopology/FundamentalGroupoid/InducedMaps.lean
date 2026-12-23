@@ -13,11 +13,11 @@ public import Mathlib.Topology.Homotopy.Equiv
 
 ## Main definitions
 
-- `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
+* `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
   between the induced functors `f : π(X) ⥤ π(Y)` and `g : π(X) ⥤ π(Y)`, given a homotopy
   `H : f ∼ g`
 
-- `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
+* `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
   `π(X)` and `π(Y)` given a homotopy equivalence `hequiv : X ≃ₕ Y` between them.
 -/
 
@@ -100,8 +100,8 @@ in a slightly different manner.
 
 The proof was rewritten in 2025 for two reasons:
 
-- the new proof is much more straightforward;
-- the new proof is fully universe polymorphic.
+* the new proof is much more straightforward;
+* the new proof is fully universe polymorphic.
 
 TODO: review which of these definitions and theorems are useful for other reasons,
 then deprecate the rest of them.
