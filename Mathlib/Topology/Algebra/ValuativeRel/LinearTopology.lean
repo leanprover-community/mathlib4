@@ -18,8 +18,8 @@ any ring `O` acting on `R` without increasing the valuation.
 
 * `IsLinearTopology.of_isIntegerSMul` : if `[IsIntegerSMul O R]`, then the topology on `R` is
   `O`-linear.
-* `Valuation.Integers.isLinearTopology` : if `O` is a ring of integers of `valuation R` in the sense
-  of `Valuation.Integers`, then the topology on `R` is `O`-linear.
+* `Valuation.IsIntegers.isLinearTopology` : if `O` is a ring of integers of `valuation R` in the
+  sense of `Valuation.IsIntegers`, then the topology on `R` is `O`-linear.
 -/
 
 @[expose] public section
@@ -45,14 +45,14 @@ end SMul
 
 end IsLinearTopology
 
-section Integers
+section IsIntegers
 
 variable {A : Type*} [CommRing A] [ValuativeRel A] {O : Type*} [CommRing O] [Algebra O A]
   [TopologicalSpace A] [IsValuativeTopology A]
 
-theorem _root_.Valuation.Integers.isLinearTopology (hO : (valuation A).Integers O) :
+theorem _root_.Valuation.IsIntegers.isLinearTopology (hO : (valuation A).IsIntegers O) :
     IsLinearTopology O A :=
   have := hO.isIntegerSMul
   .of_isIntegerSMul
 
-end Integers
+end IsIntegers

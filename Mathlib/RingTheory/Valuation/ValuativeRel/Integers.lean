@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 # Rings of integers of a valuative relation
 
 We show that a ring of integers of `ValuativeRel.valuation R`, in the sense of
-`Valuation.Integers`, acts on `R` by integers (`ValuativeRel.IsIntegerSMul`).
+`Valuation.IsIntegers`, acts on `R` by integers (`ValuativeRel.IsIntegerSMul`).
 -/
 
 public section
@@ -24,14 +24,14 @@ namespace Valuation
 variable {R O Γ₀ : Type*} [CommRing R] [ValuativeRel R] [CommRing O] [Algebra O R]
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation R Γ₀}
 
-theorem Integers.of_compatible [v.Compatible] (hO : v.Integers O) :
-    (valuation R).Integers O where
+theorem IsIntegers.of_compatible [v.Compatible] (hO : v.IsIntegers O) :
+    (valuation R).IsIntegers O where
   hom_inj := hO.hom_inj
   map_le_one x := (valuation R).vle_one_iff.mp <| v.vle_one_iff.mpr <| hO.map_le_one x
   exists_of_le_one _ h :=
     hO.exists_of_le_one <| v.vle_one_iff.mp <| (valuation R).vle_one_iff.mpr h
 
-theorem Integers.isIntegerSMul (hO : (valuation R).Integers O) :
+theorem IsIntegers.isIntegerSMul (hO : (valuation R).IsIntegers O) :
     IsIntegerSMul O R where
   smul_vle _ _ := (valuation R).vle_iff_le.mpr hO.smul_le
 
