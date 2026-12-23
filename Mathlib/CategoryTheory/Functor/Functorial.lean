@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Functor.Basic
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation

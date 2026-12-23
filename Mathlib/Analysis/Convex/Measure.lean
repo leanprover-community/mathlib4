@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex sets are null-measurable
 
@@ -21,7 +18,6 @@ convex set in `E`. Then the frontier of `s` has measure zero (see `Convex.addHaa
 -/
 
 public section
-
 
 open MeasureTheory MeasureTheory.Measure Set Metric Filter Bornology
 
