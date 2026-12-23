@@ -8,8 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Jacobson.Polynomial
 
-import Mathlib.RingTheory.Artinian.Module
-
 /-!
 # Jacobson Rings
 
@@ -126,8 +124,8 @@ instance (priority := 100) isJacobsonRing_quotient [IsJacobsonRing R] : IsJacobs
     rfl⟩
 
 theorem isJacobsonRing_iso (e : R ≃+* S) : IsJacobsonRing R ↔ IsJacobsonRing S where
-  mp _ := isJacobsonRing_of_surjective ⟨(e : R →+* S), e.surjective⟩
-  mpr _ := isJacobsonRing_of_surjective ⟨(e.symm : S →+* R), e.symm.surjective⟩
+  mp _ := isJacobsonRing_of_surjective ⟨e.toRingHom, e.surjective⟩
+  mpr _ := isJacobsonRing_of_surjective ⟨e.symm.toRingHom, e.symm.surjective⟩
 
 theorem isJacobsonRing_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] [IsJacobsonRing R] :
     IsJacobsonRing S := by
@@ -617,7 +615,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
     (v : S[X] ≃ₐ[R] T) (P : Ideal T) (hP : P.IsMaximal) :
     RingHom.IsIntegral (algebraMap R (T ⧸ P)) := by
   let Q := P.comap v.toAlgHom.toRingHom
-  have hw : Ideal.map v Q = P := map_comap_of_surjective (v : S[X] →+* T) v.surjective P
+  have hw : Ideal.map v Q = P := map_comap_of_surjective v.toRingHom v.surjective P
   have hQ : IsMaximal Q := comap_isMaximal_of_surjective _ v.surjective
   let w : (S[X] ⧸ Q) ≃ₐ[R] (T ⧸ P) := Ideal.quotientEquivAlg Q P v hw.symm
   let Q' := Q.comap (Polynomial.C)
@@ -625,15 +623,13 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   have h_eq : algebraMap R (T ⧸ P) =
     w.toRingEquiv.toRingHom.comp (w'.toRingHom.comp (algebraMap R (S ⧸ Q'))) := by
     ext r
-    simp only [AlgHom.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, AlgHom.comp_algebraMap_of_tower, coe_comp, coe_coe,
-      AlgEquiv.coe_toRingEquiv, Function.comp_apply, AlgEquiv.commutes]
+    simp
   rw [h_eq]
   apply RingHom.IsIntegral.trans
   · apply RingHom.IsIntegral.trans
     · apply IH
       apply Polynomial.isMaximal_comap_C_of_isJacobsonRing
-    · suffices w'.toRingHom = Ideal.quotientMap Q (Polynomial.C) le_rfl by
+    · suffices w' = Ideal.quotientMap Q (Polynomial.C) le_rfl by
         rw [this]
         rw [isIntegral_quotientMap_iff _]
         apply Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing

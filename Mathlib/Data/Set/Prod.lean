@@ -504,22 +504,31 @@ def Function.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
 
 open Function.Pullback in
 /-- The projection $`(X \times_Y Z) \times_Z (X \times_Y Z) \to X \times_Y X`. -/
-def Function.PullbackSelf.map_fst {f : X → Y} {g : Z → Y} :
+def Function.PullbackSelf.mapFst {f : X → Y} {g : Z → Y} :
     (@snd X Y Z f g).PullbackSelf → f.PullbackSelf :=
   mapPullback fst g fst (pullback_comm_sq f g) (pullback_comm_sq f g)
 
+@[deprecated (since := "2026-12-21")]
+alias Function.PullbackSelf.map_fst := Function.PullbackSelf.mapFst
+
 open Function.Pullback in
 /-- The projection $`(X \times_Y Z) \times_X (X \times_Y Z) \to Z \times_Y Z`. -/
-def Function.PullbackSelf.map_snd {f : X → Y} {g : Z → Y} :
+def Function.PullbackSelf.mapSnd {f : X → Y} {g : Z → Y} :
     (@fst X Y Z f g).PullbackSelf → g.PullbackSelf :=
   mapPullback snd f snd (pullback_comm_sq f g).symm (pullback_comm_sq f g).symm
 
+@[deprecated (since := "2026-12-21")]
+alias Function.PullbackSelf.map_snd := Function.PullbackSelf.mapSnd
+
 open Function.PullbackSelf Function.Pullback
-theorem preimage_map_fst_pullbackDiagonal {f : X → Y} {g : Z → Y} :
-    @map_fst X Y Z f g ⁻¹' pullbackDiagonal f = pullbackDiagonal (@snd X Y Z f g) := by
+theorem preimage_mapFst_pullbackDiagonal {f : X → Y} {g : Z → Y} :
+    @mapFst X Y Z f g ⁻¹' pullbackDiagonal f = pullbackDiagonal (@snd X Y Z f g) := by
   ext ⟨⟨p₁, p₂⟩, he⟩
   simp_rw [pullbackDiagonal, mem_ofPred, Subtype.ext_iff, Prod.ext_iff]
   exact (and_iff_left he).symm
+
+@[deprecated (since := "2026-12-21")]
+alias preimage_map_fst_pullbackDiagonal := preimage_mapFst_pullbackDiagonal
 
 theorem Function.Injective.preimage_pullbackDiagonal {f : X → Y} {g : Z → X} (inj : g.Injective) :
     mapPullback g id g (by rfl) (by rfl) ⁻¹' pullbackDiagonal f = pullbackDiagonal (f ∘ g) :=

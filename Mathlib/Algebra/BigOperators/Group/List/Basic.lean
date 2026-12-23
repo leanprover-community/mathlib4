@@ -16,7 +16,6 @@ public import Mathlib.Data.List.TakeDrop
 public import Mathlib.Order.Basic
 
 import Mathlib.Algebra.Divisibility.Basic
-import Mathlib.Algebra.Group.Commute.Defs
 
 /-!
 # Sums and products from lists
