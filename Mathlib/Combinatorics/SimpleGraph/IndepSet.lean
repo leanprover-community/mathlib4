@@ -35,7 +35,7 @@ variable {α β : Type*} (G H : SimpleGraph α)
 
 section IndepSet
 
-variable {s : Set α}
+variable {s t : Set α}
 
 /-- An independent set in a graph is a set of vertices that are pairwise not adjacent. -/
 @[wikidata Q1060343]
@@ -43,9 +43,6 @@ abbrev IsIndepSet (s : Set α) : Prop :=
   s.Pairwise (fun v w ↦ ¬G.Adj v w)
 
 theorem isIndepSet_iff : G.IsIndepSet s ↔ s.Pairwise (fun v w ↦ ¬G.Adj v w) :=
-  .rfl
-
-theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s :=
   .rfl
 
 /-- An independent set is a clique in the complement graph and vice versa. -/
@@ -58,8 +55,111 @@ theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s 
   rw [isIndepSet_iff, isClique_iff]; repeat rw [Set.Pairwise]
   simp [compl_adj]
 
+lemma not_isIndepSet_iff : ¬G.IsIndepSet s ↔ ∃ (v w : s), v ≠ w ∧ G.Adj v w := by
+  aesop (add simp [Set.Pairwise])
+
+variable {G} in
+@[simp]
+theorem induce_eq_bot : G.induce s = ⊥ ↔ G.IsIndepSet s := by
+  rw [isIndepSet_iff]
+  refine ⟨fun h u hu v hv hne ↦ ?_, fun h ↦ ?_⟩
+  · simp [← induce_adj (u := ⟨u, hu⟩) (v := ⟨v, hv⟩), h]
+  · ext ⟨v, hv⟩ ⟨w, hw⟩
+    by_cases hne : v = w
+    · simp [hne]
+    simpa using h hv hw hne
+
+theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s :=
+  .rfl
+
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsIndepSet s) :=
   decidable_of_iff' _ G.isIndepSet_iff
+
+variable {G H} {a b : α}
+
+lemma isIndepSet_empty : G.IsIndepSet ∅ :=
+  Set.pairwise_empty _
+
+lemma isIndepSet_singleton (a : α) : G.IsIndepSet {a} := Set.pairwise_singleton a _
+
+lemma IsIndepSet.of_subsingleton (hs : s.Subsingleton) : G.IsIndepSet s := hs.pairwise _
+
+lemma isIndepSet_pair : G.IsIndepSet {a, b} ↔ ¬G.Adj a b := by
+  simp [← isClique_compl]
+  grind
+
+@[simp]
+lemma isIndepSet_insert : G.IsIndepSet (insert a s) ↔ G.IsIndepSet s ∧ ∀ b ∈ s, ¬G.Adj a b := by
+  simp [← isClique_compl]
+  grind
+
+lemma IsIndepSet.insert (hs : G.IsIndepSet s) (h : ∀ b ∈ s, ¬G.Adj a b) :
+    G.IsIndepSet (insert a s) :=
+  isIndepSet_insert.mpr ⟨hs, h⟩
+
+@[gcongr]
+theorem IsIndepSet.subset (h : t ⊆ s) : G.IsIndepSet s → G.IsIndepSet t := Set.Pairwise.mono h
+
+variable (s) in
+@[simp]
+protected theorem IsIndepSet.bot : (⊥ : SimpleGraph α).IsIndepSet s :=
+  induce_eq_bot.mp rfl
+
+@[simp]
+theorem isIndepSet_top_iff : (⊤ : SimpleGraph α).IsIndepSet s ↔ s.Subsingleton := by
+  simp [← isClique_compl]
+
+alias ⟨IsIndepSet.subsingleton, _⟩ := isIndepSet_top_iff
+
+@[simp]
+theorem isIndepSet_univ : G.IsIndepSet .univ ↔ G = ⊥ := by
+  simp [← isClique_compl]
+
+protected theorem IsIndepSet.map (h : G.IsIndepSet s) {f : α ↪ β} :
+    (G.map f).IsIndepSet (f '' s) := by
+  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+  grind [h ha hb]
+
+theorem IsIndepSet.inter_left (hs : G.IsIndepSet s) (t : Set α) : G.IsIndepSet <| s ∩ t :=
+  Set.Pairwise.inter_left hs t
+
+theorem IsIndepSet.inter_right (hs : G.IsIndepSet s) (t : Set α) : G.IsIndepSet <| t ∩ s :=
+  Set.Pairwise.inter_right hs t
+
+theorem isIndepSet_sUnion {S : Set (Set α)} (hd : DirectedOn (· ⊆ ·) S) :
+    G.IsIndepSet (⋃₀ S) ↔ ∀ s ∈ S, G.IsIndepSet s :=
+  Set.pairwise_sUnion hd
+
+theorem isIndepSet_iUnion {ι : Type*} {s : ι → Set α} (hd : Directed (· ⊆ ·) s) :
+    G.IsIndepSet (⋃ i, s i) ↔ ∀ i, G.IsIndepSet (s i) :=
+  Set.pairwise_iUnion hd
+
+@[simp]
+theorem isIndepSetinduce_iff {f : α ↪ β} : (G.map f).IsIndepSet (f '' s) ↔ G.IsIndepSet s := by
+  simp [Set.Pairwise]
+  grind
+
+theorem IsIndepSet.of_sup_edge {v w : α} (hc : (G ⊔ edge v w).IsIndepSet s) : G.IsIndepSet s := by
+  simp [isIndepSet_iff, Set.Pairwise] at hc ⊢
+  grind
+
+
+protected theorem IsIndepSet.preimage {G' : SimpleGraph β} {F : Type*} [FunLike F α β]
+    [HomClass F G G'] {t : Set β} (f : F) (h : G'.IsIndepSet t) :
+    G.IsIndepSet (f ⁻¹' t) := by
+  intro u hu v hv _ hadj
+  have hadj' := map_rel f hadj
+  exact h hu hv hadj'.ne hadj'
+
+theorem Embedding.isIndepSet_image {G' : SimpleGraph β} {f : G ↪g G'} :
+    G'.IsIndepSet (f '' s) ↔ G.IsIndepSet s := by
+  simp only [← isClique_compl]
+  let f' : Gᶜ ↪g G'ᶜ := Embedding.complEquiv f
+  exact f'.isClique_image
+
+theorem Iso.isIndepSet_image {G' : SimpleGraph β} {f : G ≃g G'} :
+    G'.IsIndepSet (f '' s) ↔ G.IsIndepSet s :=
+  f.toEmbedding.isIndepSet_image
 
 /-- If `s` is an independent set, its complement meets every edge of `G`. -/
 lemma IsIndepSet.nonempty_mem_compl_mem_edge {s : Set α} (indA : G.IsIndepSet s) {e}
@@ -81,6 +181,7 @@ theorem isIndepSet_neighborSet_of_triangleFree (h : G.CliqueFree 3) (v : α) :
   obtain ⟨j, avj, k, avk, _, ajk⟩ := nind
   exact h {v, j, k} (is3Clique_triple_iff.mpr (by simp [avj, avk, ajk]))
 
+variable (G) in
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The embedding of an independent set of an induced subgraph of the subgraph `G` is an independent
