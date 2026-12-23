@@ -134,7 +134,7 @@ lemma projectiveDimension_quotSMulTop_eq_succ_of_isSMulRegular (M : ModuleCat.{v
         Ext.bilinearComp_apply_apply, Ext.smul_comp, Ext.mk₀_id_comp] at hz
       simpa [← hz] using Submodule.smul_mem_pointwise_smul _ _ ⊤ trivial
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simpa [projectiveDimension_eq_bot_iff, ModuleCat.isZero_iff_subsingleton] using sub.symm
@@ -167,7 +167,7 @@ lemma projectiveDimension_quotient_eq_length (rs : List R) (reg : IsRegular R rs
     projectiveDimension (ModuleCat.of R (Shrink.{v} (R ⧸ Ideal.ofList rs))) = rs.length := by
   have mem_max : ∀ x ∈ rs, x ∈ maximalIdeal R := by
     intro x hx
-    apply IsLocalRing.le_maximalIdeal reg.2.symm
+    apply IsLocalRing.le_maximalIdeal reg.top_ne_smul.symm
     simpa using (Ideal.mem_span x).mpr fun p a ↦ a hx
   let e : (Shrink.{v} (R ⧸ Ideal.ofList rs)) ≃ₗ[R]
     (Shrink.{v} R) ⧸ Ideal.ofList rs • (⊤ : Submodule R (Shrink.{v} R)) :=
@@ -176,7 +176,7 @@ lemma projectiveDimension_quotient_eq_length (rs : List R) (reg : IsRegular R rs
       simp )))
   rw [projectiveDimension_eq_of_iso e.toModuleIso,
     projectiveDimension_quotient_eq_add_length_of_isWeaklyRegular ↧(Shrink.{v} R) rs
-    (((Shrink.linearEquiv R R).isWeaklyRegular_congr rs).mpr reg.1) mem_max,
+    (((Shrink.linearEquiv R R).isWeaklyRegular_congr rs).mpr reg.toIsWeaklyRegular) mem_max,
     ModuleCat.projectiveDimension_eq_zero_of_projective, zero_add]
 
 end ModuleCat
@@ -231,7 +231,7 @@ lemma projectiveDimension_eq_quotient [Small.{v} R] [IsLocalRing R] [IsNoetheria
           Submodule.Quotient.mk_eq_zero, Submodule.mem_smul_pointwise_iff_exists, Submodule.mem_top,
           true_and] at hy
         rcases hy with ⟨z, hz⟩
-        have := y'.2
+        have := y'.property
         rw [← hz, LinearMap.mem_ker, map_smul] at this
         simp only [Submodule.Quotient.mk_eq_zero, Submodule.mem_smul_pointwise_iff_exists,
           Submodule.mem_top, true_and, Subtype.exists, SetLike.mk_smul_mk, LinearMap.mem_ker]
@@ -243,7 +243,7 @@ lemma projectiveDimension_eq_quotient [Small.{v} R] [IsLocalRing R] [IsNoetheria
       exact ((S_exact.hasProjectiveDimensionLT_X₃_iff n proj).trans (ih S.X₁ reg2')).trans
         (Sx_exact.hasProjectiveDimensionLT_X₃_iff n inferInstance).symm
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp only [le_bot_iff, projectiveDimension_eq_bot_iff,

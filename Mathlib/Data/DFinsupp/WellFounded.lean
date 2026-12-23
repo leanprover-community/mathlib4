@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Order
 
 import Mathlib.Tactic.AdaptationNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Well-foundedness of the lexicographic and product orders on `DFinsupp` and `Pi`
 
@@ -51,7 +48,6 @@ to be well-founded.
 -/
 
 public section
-
 
 variable {ι : Type*} {α : ι → Type*}
 
