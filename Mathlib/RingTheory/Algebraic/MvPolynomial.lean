@@ -87,9 +87,8 @@ theorem transcendental_supported_polynomial_aeval_X_iff
     exact Algebra.adjoin_mono (Set.singleton_subset_iff.2 (Set.mem_image_of_mem _ h))
       (Polynomial.aeval_mem_adjoin_singleton _ _)
   · rw [← transcendental_polynomial_aeval_X_iff R i]
-    refine h.restrictScalars fun _ _ heq ↦ MvPolynomial.C_injective σ R ?_
-    simp_rw [← MvPolynomial.algebraMap_eq]
-    congrm $(heq).val
+    have := FaithfulSMul.tower_bot R (supported R s) (MvPolynomial σ R)
+    exact h.restrictScalars
 
 theorem transcendental_supported_X {i : σ} {s : Set σ} (h : i ∉ s) :
     Transcendental (supported R s) (X i : MvPolynomial σ R) := by
