@@ -39,6 +39,8 @@ theorem extendScalars [alg : Algebra.IsAlgebraic R S] : AlgebraicIndependent S x
     (Algebra.IsAlgebraic.injective_tower_top S hx.algebraMap_injective) fun t fin ind i hi ↦ ?_
   let Rt := adjoin R (x '' t)
   let St := adjoin S (x '' t)
+  have := (faithfulSMul_iff_algebraMap_injective R A).mpr hx.algebraMap_injective
+  have : FaithfulSMul R ↥Rt := .tower_bot R Rt A
   let _ : Algebra Rt St :=
     (Rt.inclusion (T := St.restrictScalars R) <| adjoin_le <| by exact subset_adjoin).toAlgebra
   have : IsScalarTower Rt St A := .of_algebraMap_eq fun ⟨y, _⟩ ↦ show y = y from rfl
@@ -52,8 +54,7 @@ theorem extendScalars [alg : Algebra.IsAlgebraic R S] : AlgebraicIndependent S x
     have := Algebra.IsAlgebraic.nontrivial R S
     have := hx.algebraMap_injective.nontrivial
     exact adjoin_induction (fun _ h ↦ isAlgebraic_algebraMap (⟨_, subset_adjoin h⟩ : Rt))
-      (fun z ↦ ((alg.isAlgebraic z).algHom (IsScalarTower.toAlgHom R S A)).extendScalars
-        fun _ _ eq ↦ by exact hx.algebraMap_injective congr($(eq).val))
+      (fun z ↦ ((alg.isAlgebraic z).algHom (IsScalarTower.toAlgHom R S A)).extendScalars Rt)
       (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) hy⟩
   change Transcendental St (x i)
   exact (hx.transcendental_adjoin hi).extendScalars _
