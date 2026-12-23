@@ -157,6 +157,44 @@ theorem extendOfNorm_unique (h_dense : DenseRange e) (C : ℝ) (h_norm : ∀ (x 
   rw [compLeftInverse_apply_of_bdd _ _ ⟨C, h_norm⟩ x y hxy]
   simp [← hxy, ← H]
 
+theorem range_le_range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    f.range ≤ (f.extendOfNorm e).range := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨e x, extendOfNorm_eq h_dense h_norm x⟩
+
+theorem range_extendOfNorm_le [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    (f.extendOfNorm e).range ≤ f.range.topologicalClosure := by
+  have h_comp : f.extendOfNorm e ∘ e = f := by ext; simp [(extendOfNorm_eq h_dense h_norm)]
+  rw [← SetLike.coe_subset_coe, Submodule.topologicalClosure_coe, LinearMap.coe_range,
+    LinearMap.coe_range, ← h_comp, Set.range_comp]
+  exact (f.extendOfNorm e).cont.range_subset_closure_image_dense h_dense
+
+theorem range_extendOfNorm_of_isClosed [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (h_closed : IsClosed (Set.range (f.extendOfNorm e))) :
+    (f.extendOfNorm e).range = f.range.topologicalClosure := by
+  refine le_antisymm (range_extendOfNorm_le h_dense h_norm) ?_
+  apply Submodule.topologicalClosure_minimal
+  · exact range_le_range_extendOfNorm h_dense h_norm
+  · rw [LinearMap.coe_range]
+    exact h_closed
+
+theorem le_norm_extendOfNorm_apply (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (C : ℝ) (h_lower : ∀ x, ‖e x‖ ≤ C * ‖f x‖) (x : Eₗ) :
+    ‖x‖ ≤ C * ‖f.extendOfNorm e x‖ := by
+  refine h_dense.induction (fun _ ⟨y, hy⟩ ↦ ?_) (isClosed_le (by fun_prop) (by fun_prop)) x
+  rw [← hy, extendOfNorm_eq h_dense h_norm]
+  exact h_lower y
+
+theorem range_extendOfNorm [RingHomSurjective σ₁₂] [CompleteSpace Eₗ] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (C : ℝ≥0) (h_lower : ∀ x, ‖e x‖ ≤ C * ‖f x‖) :
+    (f.extendOfNorm e).range = f.range.topologicalClosure := by
+  apply range_extendOfNorm_of_isClosed h_dense h_norm
+  have h : AntilipschitzWith C (f.extendOfNorm e) := (f.extendOfNorm e).antilipschitz_of_bound
+    (le_norm_extendOfNorm_apply h_dense h_norm C h_lower)
+  exact h.isClosed_range (f.extendOfNorm e).uniformContinuous
+
 end NormedDivisionRing
 
 section NormedField
@@ -215,13 +253,8 @@ theorem extendOfIsometry_unique (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x
 
 theorem range_extendOfIsometry [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
     (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x‖ = ‖e x‖) :
-    (f.extendOfIsometry h_dense h_norm).toLinearMap.range = f.range.topologicalClosure := by
-  apply SetLike.coe_injective
-  rw [Submodule.topologicalClosure_coe, LinearMap.coe_range, LinearMap.coe_range,
-    LinearIsometry.coe_toLinearMap, ← Set.image_univ, ← h_dense.closure_range,
-    ← (f.extendOfIsometry h_dense h_norm).isometry.isClosedEmbedding.closure_image_eq,
-    ← Set.range_comp]
-  simp [Function.comp_def]
+    (f.extendOfIsometry h_dense h_norm).range = f.range.topologicalClosure :=
+  range_extendOfNorm h_dense ⟨1, by simp [h_norm]⟩ 1 (by simp [h_norm])
 
 end extendOfIsometry
 
