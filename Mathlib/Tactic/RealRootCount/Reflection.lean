@@ -26,9 +26,9 @@ is the number of those roots in the given open interval.
 ## Main results
 
 - `ncard_rootSet_of_realRootCount?`: If `realRootCount? d = some n` and `d` is a `SturmCertificate`
-  of a multiple `k * f` of a polynomial `f` then `f` has `n` distinct real roots.
+  of a multiple `k • f` of a polynomial `f` then `f` has `n` distinct real roots.
 - `card_aroots_Ioo_of_realRootCountIoo?`: If `realRootCountIoo? d an ad bn bd = some n` and `d` is a
-  `SturmCertificate` of a multiple `k * f` of a polynomial `f` then `f` has `n` distinct real roots
+  `SturmCertificate` of a multiple `k • f` of a polynomial `f` then `f` has `n` distinct real roots
   in the open interval from `an / ad` to `bn / bd`.
 
 ## Implementation notes
@@ -45,7 +45,7 @@ open scoped Finset
 
 namespace Mathlib.Tactic.RealRootCount
 
-variable {p q : List ℤ} {step : SturmStep ℤ} {steps : List (SturmStep ℤ)} {entries : List (List ℤ)}
+variable {p q : List ℤ} {steps : List (SturmStep ℤ)} {entries : List (List ℤ)}
 
 /-- The real polynomial that `p` represents. -/
 noncomputable def toReal (p : List ℤ) : ℝ[X] := (ofCoeffList p).map (Int.castRingHom ℝ)
@@ -53,6 +53,9 @@ noncomputable def toReal (p : List ℤ) : ℝ[X] := (ofCoeffList p).map (Int.cas
 theorem toReal_ne_zero (h : coeffLead p ≠ 0) : toReal p ≠ 0 := by
   simp only [toReal, Polynomial.map_ne_zero_iff, RingHom.injective_int]
   exact leadingCoeff_ne_zero.mp (by rwa [leadingCoeff_ofCoeffList h])
+
+theorem C_mul_toReal_ne_zero {x : ℝ} (hx : 0 < x) (h : coeffLead p ≠ 0) : C x * toReal p ≠ 0 :=
+  mul_ne_zero (C_ne_zero.mpr hx.ne') (toReal_ne_zero h)
 
 theorem natDegree_toReal (h : coeffLead p ≠ 0) : (toReal p).natDegree = p.length - 1 := by
   simp only [toReal, natDegree_map_eq_of_injective, RingHom.injective_int, natDegree_ofCoeffList h]
@@ -71,30 +74,20 @@ theorem toReal_coeffDerivative (p : List ℤ) :
     toReal (coeffDerivative p) = derivative (toReal p) := by
   simp only [toReal, derivative_map, ofCoeffList_coeffDerivative]
 
-theorem toReal_coeffAddSmul (c : ℤ) (p q : List ℤ) :
-    toReal (coeffAddSmul c p q) = C (c : ℝ) * toReal p + toReal q := by
-  simp [toReal, ofCoeffList_coeffAddSmul]
-
-theorem toReal_coeffMul (p q : List ℤ) : toReal (coeffMul p q) = toReal p * toReal q := by
-  simp [toReal, ofCoeffList_coeffMul]
-
 theorem toReal_eq_map_algebraMap (R : Type*) [CommRing R] [Algebra R ℝ] (s : List ℤ) :
     toReal s = ((ofCoeffList s).map (Int.castRingHom R)).map (algebraMap R ℝ) := by
-  rw [toReal, Polynomial.map_map]
-  congrm (ofCoeffList s).map ?_
-  exact RingHom.ext_int (Int.castRingHom ℝ) ((algebraMap R ℝ).comp (Int.castRingHom R))
+  rw [toReal, Polynomial.map_map, RingHom.eq_intCast' ((algebraMap R ℝ).comp _)]
 
 theorem roots_toReal {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {k : ℕ} {s : List ℤ}
-    (hf : (k : R[X]) * f = (ofCoeffList s).map (Int.castRingHom R)) (hs : coeffLead s ≠ 0) :
+    (hf : k • f = (ofCoeffList s).map (Int.castRingHom R)) (hs : coeffLead s ≠ 0) :
     (toReal s).roots = f.aroots ℝ := by
   have hk : k ≠ 0 := by
     rintro rfl
     apply toReal_ne_zero hs
     rw [toReal_eq_map_algebraMap R, ← hf]
     simp
-  rw [toReal_eq_map_algebraMap R, ← hf, Polynomial.map_mul, Polynomial.map_natCast,
-    ← C_eq_natCast]
-  exact roots_C_mul _ (Nat.cast_ne_zero.mpr hk)
+  rw [toReal_eq_map_algebraMap R, ← hf, ← coe_mapRingHom, map_nsmul, ← Nat.cast_smul_eq_nsmul ℝ]
+  exact roots_smul_of_ne_zero _ (Nat.cast_ne_zero.mpr hk)
 
 theorem eval_toReal_cons (c : ℤ) (p : List ℤ) (x : ℝ) :
     (toReal (c :: p)).eval x = c + x * (toReal p).eval x := by
@@ -125,168 +118,125 @@ theorem eval_toReal_ne_zero {n d : ℤ} (hd : 0 < d) (h : evalScaled n d p ≠ 0
     (toReal p).eval ((n : ℝ) / d) ≠ 0 := by
   rwa [← sign_ne_zero, ← sign_evalScaled n hd, sign_ne_zero]
 
-theorem SturmStep.check_iff :
-    step.check p q = true ↔ 0 < step.a ∧ 0 < step.c ∧ coeffLead q ≠ 0 ∧ step.r.length < q.length ∧
-      ∀ x ∈ coeffAddSmul step.c step.r (coeffAddSmul step.a p (coeffMul step.b q)), x = 0 := by
-  simp [SturmStep.check, and_assoc]
+theorem neg_C_mul_mod_C_mul {K : Type*} [Field K] {a c x y : K} {p q b r : K[X]}
+    (ha : a ≠ 0) (hy : y ≠ 0) (h : C a * p + b * q + C c * r = 0) (hdeg : r.degree < q.degree) :
+    -(C x * p) % (C y * q) = C (x * c / a) * r := by
+  have key : -(C x * p) = (C (x / a / y) * b) * (C y * q) + C (x * c / a) * r := by
+    have h₁ : C x = C (x / a) * C a := by rw [← C_mul, div_mul_cancel₀ _ ha]
+    have h₂ : C (x / a) = C (x / a / y) * C y := by rw [← C_mul, div_mul_cancel₀ _ hy]
+    have h₃ : C (x * c / a) = C (x / a) * C c := by rw [← C_mul, div_mul_eq_mul_div]
+    linear_combination (-p) * h₁ - C (x / a) * h + b * q * h₂ - r * h₃
+  rw [key, mul_add_mod_of_degree_lt]
+  rw [degree_C_mul hy, ← smul_eq_C_mul]
+  exact (degree_smul_le _ _).trans_lt hdeg
 
-theorem SturmStep.eq_zero_of_check (h : step.check p q = true) :
-    C (step.a : ℝ) * toReal p + toReal step.b * toReal q + C (step.c : ℝ) * toReal step.r = 0 := by
-  obtain ⟨_, _, _, _, hz⟩ := SturmStep.check_iff.mp h
-  calc C (step.a : ℝ) * toReal p + toReal step.b * toReal q + C (step.c : ℝ) * toReal step.r
-    _ = toReal (coeffAddSmul step.c step.r (coeffAddSmul step.a p (coeffMul step.b q))) := by
-      rw [toReal_coeffAddSmul, toReal_coeffAddSmul, toReal_coeffMul, add_comm]
-    _ = 0 := by rw [toReal, ofCoeffList_eq_zero_iff.mpr hz, Polynomial.map_zero]
+/-- `entries` represents the Sturm sequence of `u` and `v` up to positive constant factors. -/
+def IsScaledSturmSeq (u v : ℝ[X]) (entries : List (List ℤ)) : Prop :=
+  (sturmSeq u v).Forall₂ (fun s e ↦ coeffLead e ≠ 0 ∧ ∃ c > 0, s = C c * toReal e) entries
 
-theorem sturmEntries?_nil : sturmEntries? p q [] = some entries ↔ q = [] ∧ [p] = entries := by
-  cases q <;> simp [sturmEntries?]
-
-theorem sturmEntries?_cons :
-    sturmEntries? p q (step :: steps) = some entries ↔
-      step.check p q = true ∧
-        ∃ entries', sturmEntries? q step.r steps = some entries' ∧ p :: entries' = entries := by
-  simp [sturmEntries?]
-
-theorem exists_pos_eq_C_mul_neg_mod {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a c x y : K} {b u v r : K[X]} (ha : 0 < a) (hc : 0 < c) (hx : 0 < x) (hy : 0 < y)
-    (h : C a * (C x * u) + b * (C y * v) + C c * r = 0) (hdeg : r.degree < (C y * v).degree) :
-    ∃ z > 0, r = C z * (-u % v) := by
-  rw [degree_C_mul hy.ne', ← degree_C_mul hc.ne'] at hdeg
-  have key : C c * r = C (a * x) * (-u % v) :=
-    calc C c * r
-      _ = (b * C y * v + C c * r) % v := (mul_add_mod_of_degree_lt hdeg).symm
-      _ = (C (a * x) * -u) % v := by
-        congrm ?_ % v
-        rw [C_mul]
-        linear_combination h
-      _ = C (a * x) * (-u % v) := C_mul_mod ..
-  refine ⟨c⁻¹ * (a * x), by positivity, mul_left_cancel₀ (C_ne_zero.mpr hc.ne') ?_⟩
-  rw [key, ← mul_assoc, ← C_mul, mul_inv_cancel_left₀ hc.ne']
-
-/-- `L` is the Sturm sequence of `u` and `v` up to positive constant factors. -/
-def IsScaledSturmSeq (u v : ℝ[X]) (L : List ℝ[X]) : Prop :=
-  List.Forall₂ (fun s t => ∃ c > 0, t = C c * s) (sturmSeq u v) L
-
-theorem isScaledSturmSeq_of_sturmEntries? {u v : ℝ[X]} {x y : ℝ}
-    (hx : 0 < x) (hy : 0 < y) (hp : toReal p = C x * u) (hq : toReal q = C y * v) (hu : u ≠ 0)
-    (h : sturmEntries? p q steps = some entries) :
-    IsScaledSturmSeq u v (entries.map toReal) := by
+theorem isScaledSturmSeq_of_sturmEntries? {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+    (hp : coeffLead p ≠ 0) (h : sturmEntries? p q steps = some entries) :
+    IsScaledSturmSeq (C x * toReal p) (C y * toReal q) entries := by
   unfold IsScaledSturmSeq
-  induction steps generalizing p q u v x y entries with
+  induction steps generalizing p q x y entries with
   | nil =>
     obtain ⟨rfl, rfl⟩ := sturmEntries?_nil.mp h
-    obtain rfl : v = 0 := by simpa [toReal, hy.ne'] using hq.symm
-    rw [sturmSeq_cons hu, sturmSeq_zero_left]
-    exact .cons ⟨x, hx, hp⟩ .nil
+    have hq : C y * toReal [] = 0 := by simp [toReal]
+    rw [hq, sturmSeq_cons (C_mul_toReal_ne_zero hx hp), sturmSeq_zero_left]
+    exact .cons ⟨hp, x, hx, rfl⟩ .nil
   | cons step steps ih =>
     obtain ⟨hstep, entries, hsteps, rfl⟩ := sturmEntries?_cons.mp h
-    obtain ⟨ha, hc, hlead, hlen, _⟩ := SturmStep.check_iff.mp hstep
-    obtain ⟨z, hz, hr⟩ : ∃ z > 0, toReal step.r = C z * (-u % v) := by
-      apply exists_pos_eq_C_mul_neg_mod (Int.cast_pos.mpr ha) (Int.cast_pos.mpr hc) hx hy
-      · simpa only [hp, hq] using SturmStep.eq_zero_of_check hstep
-      · simpa only [hq] using degree_toReal_lt_degree hlen hlead
-    rw [List.map_cons, sturmSeq_cons hu]
-    have hv := toReal_ne_zero hlead
-    rw [hq] at hv
-    exact .cons ⟨x, hx, hp⟩ (ih hy hz hq hr (right_ne_zero_of_mul hv) hsteps)
-
-theorem SturmCertificate.entries?_eq_some_iff {d : SturmCertificate ℤ} :
-    d.entries? = some entries ↔
-      coeffLead d.p ≠ 0 ∧ sturmEntries? d.p (coeffDerivative d.p) d.steps = some entries := by
-  simp [SturmCertificate.entries?]
+    simp only [SturmStep.check, Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, List.all_eq_true,
+      beq_iff_eq, and_assoc, ← ofCoeffList_eq_zero_iff] at hstep
+    obtain ⟨ha, hc, hq, hlen, h⟩ := hstep
+    have h' : C (step.a : ℝ) * toReal p + toReal step.b * toReal q +
+        C (step.c : ℝ) * toReal step.r = 0 := by
+      simpa [toReal, ofCoeffList_coeffAddSmul, ofCoeffList_coeffMul, add_comm] using
+        congr(($h).map (Int.castRingHom ℝ))
+    have ha' : (0 : ℝ) < step.a := Int.cast_pos.mpr ha
+    have hc' : (0 : ℝ) < step.c := Int.cast_pos.mpr hc
+    rw [sturmSeq_cons (C_mul_toReal_ne_zero hx hp), neg_C_mul_mod_C_mul ha'.ne' hy.ne' h'
+      (degree_toReal_lt_degree hlen hq)]
+    exact .cons ⟨hp, x, hx, rfl⟩ (ih hy (by positivity) hq hsteps)
 
 theorem isScaledSturmSeq_of_entries? {d : SturmCertificate ℤ} (h : d.entries? = some entries) :
-    IsScaledSturmSeq (toReal d.p) (derivative (toReal d.p)) (entries.map toReal) := by
+    IsScaledSturmSeq (toReal d.p) (derivative (toReal d.p)) entries := by
   obtain ⟨hlead, hsteps⟩ := SturmCertificate.entries?_eq_some_iff.mp h
-  refine isScaledSturmSeq_of_sturmEntries? one_pos one_pos ?_ ?_ (toReal_ne_zero hlead) hsteps
-  · simp
-  · simp [toReal_coeffDerivative]
+  simpa [toReal_coeffDerivative] using
+    isScaledSturmSeq_of_sturmEntries? one_pos one_pos hlead hsteps
 
-theorem coeffLead_ne_zero_of_sturmEntries? (hp : coeffLead p ≠ 0)
-    (h : sturmEntries? p q steps = some entries) : ∀ e ∈ entries, coeffLead e ≠ 0 := by
-  induction steps generalizing p q entries with
-  | nil =>
-    obtain ⟨_, rfl⟩ := sturmEntries?_nil.mp h
-    simpa using hp
-  | cons step steps ih =>
-    obtain ⟨hstep, entries, hsteps, rfl⟩ := sturmEntries?_cons.mp h
-    obtain ⟨_, _, hlead, _⟩ := SturmStep.check_iff.mp hstep
-    rw [List.forall_mem_cons]
-    exact ⟨hp, ih hlead hsteps⟩
-
-theorem coeffLead_ne_zero_of_entries? {d : SturmCertificate ℤ} (h : d.entries? = some entries) :
-    ∀ e ∈ entries, coeffLead e ≠ 0 := by
-  obtain ⟨hlead, hsteps⟩ := SturmCertificate.entries?_eq_some_iff.mp h
-  exact coeffLead_ne_zero_of_sturmEntries? hlead hsteps
-
-/-- The Sturm sequence of `f` and `g` can be replaced by a scaled one when counting sign variations,
-if the sign `σ` does not change when a polynomial is multiplied by a positive constant. -/
-theorem sturmSignVariations_of_isScaledSturmSeq {f g : ℝ[X]} {L : List ℝ[X]}
-    (h : IsScaledSturmSeq f g L) {σ : ℝ[X] → SignType} (hσ : ∀ c > 0, ∀ s, σ (C c * s) = σ s) :
-    sturmSignVariations f g σ = (L.map σ).signVariations := by
-  congrm (List.signVariations ?_ : ℤ)
-  rw [← List.forall₂_eq_eq_eq]
-  refine List.rel_map ?_ h
-  rintro s _ ⟨c, hc, rfl⟩
-  exact (hσ c hc s).symm
-
+/-- Sign variations of the Sturm sequence can be computed from the certificate's entries. -/
 theorem sturmSignVariations_eq_of_entries? {d : SturmCertificate ℤ} (h : d.entries? = some entries)
-    {σ : ℝ[X] → SignType} {τ : List ℤ → ℤ} (hσ : ∀ c > 0, ∀ s, σ (C c * s) = σ s)
-    (hτ : ∀ e, coeffLead e ≠ 0 → sign (τ e) = σ (toReal e)) :
+    {σ : ℝ[X] → SignType} {τ : List ℤ → ℤ}
+    (hστ : ∀ c > 0, ∀ e, coeffLead e ≠ 0 → σ (C c * toReal e) = sign (τ e)) :
     sturmSignVariations (toReal d.p) (derivative (toReal d.p)) σ =
       (entries.map τ).signVariations := by
-  rw [sturmSignVariations_of_isScaledSturmSeq (isScaledSturmSeq_of_entries? h) hσ,
-    ← List.signVariations_map_sign (l := entries.map τ), List.map_map, List.map_map]
+  rw [← List.signVariations_map_sign (l := entries.map τ), List.map_map]
   congrm (List.signVariations ?_ : ℤ)
-  exact List.map_congr_left fun e he => (hτ e (coeffLead_ne_zero_of_entries? h e he)).symm
+  rw [← List.forall₂_eq_eq_eq]
+  refine List.rel_map ?_ (isScaledSturmSeq_of_entries? h)
+  rintro _ e ⟨he, c, hc, rfl⟩
+  exact hστ c hc e he
 
-public theorem ncard_rootSet_of_realRootCount? {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]}
-    {d : SturmCertificate ℤ} {k n : ℕ}
-    (hf : (k : R[X]) * f = (ofCoeffList d.p).map (Int.castRingHom R))
-    (h : realRootCount? d = some n) :
+theorem sturmSignVariations_atTop {d : SturmCertificate ℤ} (h : d.entries? = some entries) :
+    sturmSignVariations (toReal d.p) (derivative (toReal d.p)) (sign ∘ leadingCoeff) =
+      (entries.map coeffLead).signVariations :=
+  sturmSignVariations_eq_of_entries? h fun c hc e he ↦ by
+    simp [leadingCoeff_toReal he, sign_mul, sign_pos hc]
+
+theorem sturmSignVariations_atBot {d : SturmCertificate ℤ} (h : d.entries? = some entries) :
+    sturmSignVariations (toReal d.p) (derivative (toReal d.p))
+        (fun s ↦ sign ((-1) ^ s.natDegree * s.leadingCoeff)) =
+      (entries.map fun e ↦
+        if e.length % 2 = 0 then -coeffLead e else coeffLead e).signVariations :=
+  sturmSignVariations_eq_of_entries? h fun c hc e he ↦ by
+    have hlen : e ≠ [] := by rintro rfl; exact he rfl
+    have hpar : Even (e.length - 1) ↔ ¬ e.length % 2 = 0 := by grind
+    simp only [natDegree_C_mul hc.ne', natDegree_toReal he, neg_one_pow_eq_ite, hpar]
+    split_ifs <;> simp [leadingCoeff_toReal he, sign_mul, sign_pos hc, Left.sign_neg]
+
+theorem sturmSignVariations_eval {d : SturmCertificate ℤ} (h : d.entries? = some entries)
+    (n : ℤ) {m : ℤ} (hm : 0 < m) :
+    sturmSignVariations (toReal d.p) (derivative (toReal d.p)) (sign ∘ eval ((n : ℝ) / m)) =
+      (entries.map (evalScaled n m)).signVariations :=
+  sturmSignVariations_eq_of_entries? h fun c hc e _ ↦ by
+    simp [sign_evalScaled n hm, sign_mul, sign_pos hc]
+
+public section
+
+variable {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {d : SturmCertificate ℤ} {k n : ℕ}
+  (hf : k • f = (ofCoeffList d.p).map (Int.castRingHom R))
+include hf
+
+theorem ncard_rootSet_of_realRootCount? (h : realRootCount? d = some n) :
     (f.rootSet ℝ).ncard = n := by
   rw [realRootCount?, Option.map_eq_some_iff] at h
   obtain ⟨entries, hentries, rfl⟩ := h
-  obtain ⟨hlead, _⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
+  obtain ⟨hlead, -⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
   have key := card_roots_univ_eq_sturmSignVariations_sub (toReal d.p)
-  rw [sturmSignVariations_eq_of_entries? hentries
-      (τ := fun e => if e.length % 2 = 0 then -coeffLead e else coeffLead e)
-      (fun c hc s => by simp [natDegree_C_mul hc.ne', sign_mul, sign_pos hc])
-      (fun e he => by
-        cases e with
-        | nil => contradiction
-        | cons c e =>
-          rcases e.length.even_or_odd with h | h <;>
-            simp [natDegree_toReal he, leadingCoeff_toReal he, ← Nat.even_iff, Nat.even_add_one,
-              Left.sign_neg, h]),
-    sturmSignVariations_eq_of_entries? hentries (τ := coeffLead)
-      (fun c hc s => by simp [sign_mul, sign_pos hc])
-      (fun e he => by simp [leadingCoeff_toReal he]),
+  rw [sturmSignVariations_atBot hentries, sturmSignVariations_atTop hentries,
     roots_toReal hf hlead] at key
   rw [rootSet_def, Set.ncard_coe_finset]
   lia
 
-public theorem card_aroots_Ioo_of_realRootCountIoo? {R : Type*} [CommRing R] [Algebra R ℝ]
-    {f : R[X]} {d : SturmCertificate ℤ} {an ad bn bd : ℤ} {k n : ℕ} {a b : ℝ}
-    (ha : a = an / ad) (hb : b = bn / bd)
-    (hf : (k : R[X]) * f = (ofCoeffList d.p).map (Int.castRingHom R))
+theorem card_aroots_Ioo_of_realRootCountIoo? {an ad bn bd : ℤ}
     (h : realRootCountIoo? d an ad bn bd = some n) :
+    letI a : ℝ := an / ad
+    letI b : ℝ := bn / bd
     #{x ∈ (f.aroots ℝ).toFinset | a < x ∧ x < b} = n := by
-  subst ha hb
   simp only [realRootCountIoo?, Option.ite_none_right_eq_some, Option.map_eq_some_iff,
     Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, ne_eq, and_assoc] at h
   obtain ⟨had, hbd, hab, ha, hb, entries, hentries, rfl⟩ := h
-  obtain ⟨hlead, _⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
+  obtain ⟨hlead, -⟩ := SturmCertificate.entries?_eq_some_iff.mp hentries
   have hab' : (an : ℝ) / ad < bn / bd := by
     rw [div_lt_div_iff₀ (Int.cast_pos.mpr had) (Int.cast_pos.mpr hbd)]
     exact_mod_cast hab
   have key := card_roots_Ioo_eq_sturmSignVariations_sub hab' (eval_toReal_ne_zero had ha)
     (eval_toReal_ne_zero hbd hb)
-  have hσ (x : ℝ) : ∀ c > 0, ∀ s : ℝ[X], (sign ∘ eval x) (C c * s) = (sign ∘ eval x) s :=
-    fun c hc s => by simp [sign_mul, sign_pos hc]
-  rw [sturmSignVariations_eq_of_entries? hentries (hσ _) fun e _ => sign_evalScaled an had e,
-    sturmSignVariations_eq_of_entries? hentries (hσ _) fun e _ => sign_evalScaled bn hbd e,
+  rw [sturmSignVariations_eval hentries an had, sturmSignVariations_eval hentries bn hbd,
     roots_toReal hf hlead] at key
   lia
+
+end
 
 end Mathlib.Tactic.RealRootCount
