@@ -206,5 +206,5 @@ theorem Polynomial.IsSplittingField.subfield_eq_top {K L : Type*} [Field K]
   have := (IsSplittingField.splits_iff L _).mp h1.splits
   rw [← Subalgebra.finrank_eq_one_iff, subalgebra_top_finrank_eq_submodule_top_finrank,
     finrank_top, Algebra.finrank_eq_one_iff_bijective_algebraMap] at this
-  obtain ⟨_, _⟩ := this.surjective x
+  have := this.surjective x
   aesop
