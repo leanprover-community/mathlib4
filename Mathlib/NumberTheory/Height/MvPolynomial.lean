@@ -8,7 +8,6 @@ module
 public import Mathlib.NumberTheory.Height.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 
