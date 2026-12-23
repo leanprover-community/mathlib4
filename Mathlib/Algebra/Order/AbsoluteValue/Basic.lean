@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute values
 
@@ -387,6 +384,20 @@ lemma not_isNontrivial_apply {v : AbsoluteValue R S} (hv : ¬ v.IsNontrivial) {x
   v.not_isNontrivial_iff.mp hv _ hx
 
 end OrderedSemiring
+
+section LinearOrderedSemiring
+
+variable [Semiring R] [Semiring S] [LinearOrder S] {v : AbsoluteValue R S}
+
+/-- A trivial absolute value is non-archimedean. -/
+lemma isNonarchimedean_of_not_isNontrivial (hv : ¬ v.IsNontrivial) : IsNonarchimedean v :=
+  fun a b ↦ by by_cases a = 0 <;> by_cases a + b = 0 <;> simp_all
+
+/-- An absolute value that is not non-archimedean is nontrivial. -/
+lemma IsNontrivial.of_not_isNonarchimedean (hv : ¬ IsNonarchimedean v) : v.IsNontrivial :=
+  not_imp_comm.mp isNonarchimedean_of_not_isNontrivial hv
+
+end LinearOrderedSemiring
 
 section LinearOrderedSemifield
 

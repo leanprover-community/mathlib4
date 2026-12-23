@@ -107,7 +107,7 @@ open QuotientGroup
 
 /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N` under
 the canonical surjection. -/
-@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`\
+@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`
 under the canonical surjection. -/]
 theorem upperCentralSeriesStep_eq_comap_center :
     upperCentralSeriesStep N = Subgroup.comap (mk' N) (center (G ⧸ N)) := by

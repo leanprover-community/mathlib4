@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Tactic.Spread
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semirings and rings
 

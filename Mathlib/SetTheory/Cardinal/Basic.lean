@@ -14,9 +14,6 @@ public import Mathlib.Data.Set.Countable
 public import Mathlib.Logic.Small.Set
 public import Mathlib.SetTheory.Cardinal.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on cardinal numbers
 

@@ -15,9 +15,6 @@ import Mathlib.Algebra.Order.Group.MinMax
 import Mathlib.Algebra.Order.Interval.Set.Monoid
 import Mathlib.Order.Interval.Set.OrderIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Pre)images of intervals
 

@@ -11,11 +11,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.Star
 
-import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Topological properties of matrices

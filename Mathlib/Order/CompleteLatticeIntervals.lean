@@ -9,9 +9,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.LatticeIntervals
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Subtypes of conditionally complete linear orders
 
 In this file we give conditions on a subset of a conditionally complete linear order, to ensure that
