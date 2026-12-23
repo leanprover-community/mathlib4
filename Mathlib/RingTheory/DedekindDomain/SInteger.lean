@@ -248,7 +248,7 @@ end Set
 
 variable (R) in
 lemma IsDedekindDomain.unit_empty :
-    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K).toMonoidHom).range := by
+    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K : R →* K)).range := by
   ext
   refine ⟨fun hx ↦ ?_, fun ⟨u, hu⟩ v ↦ hu ▸ by simp [v.asIdeal.notMem_of_isUnit u.isUnit]⟩
   obtain ⟨a, ha⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (hx · id |>.le)
@@ -360,5 +360,9 @@ instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
   have : IsMulFG ((∅ : Set (HeightOneSpectrum R)).unit K) := unit_empty R K ▸ inferInstance
   .of_ker_le (S.unitValuation K) <|
     (S.ker_unitValuation K).trans_le (Subgroup.inclusion_range (unit_mono K S.empty_subset)).ge
+
+instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.integer K)ˣ :=
+  let e := unitEquivUnitsInteger S K
+  .of_injective (e.symm : _ →* S.unit K) <| EquivLike.injective e.symm
 
 end Set
