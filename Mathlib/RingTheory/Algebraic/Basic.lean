@@ -205,13 +205,13 @@ theorem isAlgebraic_algHom_iff (f : A →ₐ[R] B) (hf : Function.Injective f)
 
 section RingHom
 
-omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B]
 variable [Algebra S B] {FRS FAB : Type*}
 
 section
 
 variable (f : R →+* S) (g : A →+* B) {a : A}
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem IsAlgebraic.ringHom_of_comp_eq (halg : IsAlgebraic R a)
     (hf : Function.Injective f)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
@@ -220,11 +220,13 @@ theorem IsAlgebraic.ringHom_of_comp_eq (halg : IsAlgebraic R a)
   refine ⟨p.map f, (Polynomial.map_ne_zero_iff hf).2 h1, ?_⟩
   rw [← map_aeval_eq_aeval_map h, h2, map_zero]
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Transcendental.of_ringHom_of_comp_eq (H : Transcendental S (g a))
     (hf : Function.Injective f)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
     Transcendental R a := fun halg ↦ H (halg.ringHom_of_comp_eq f g hf h)
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.IsAlgebraic.ringHom_of_comp_eq [Algebra.IsAlgebraic R A]
     (hf : Function.Injective f) (hg : Function.Surjective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
@@ -233,6 +235,7 @@ theorem Algebra.IsAlgebraic.ringHom_of_comp_eq [Algebra.IsAlgebraic R A]
   obtain ⟨a, rfl⟩ := hg b
   exact (Algebra.IsAlgebraic.isAlgebraic a).ringHom_of_comp_eq f g hf h
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.Transcendental.of_ringHom_of_comp_eq [H : Algebra.Transcendental S B]
     (hf : Function.Injective f) (hg : Function.Surjective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
@@ -240,6 +243,7 @@ theorem Algebra.Transcendental.of_ringHom_of_comp_eq [H : Algebra.Transcendental
   rw [Algebra.transcendental_iff_not_isAlgebraic] at H ⊢
   exact fun halg ↦ H (halg.ringHom_of_comp_eq f g hf hg h)
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem IsAlgebraic.of_ringHom_of_comp_eq (halg : IsAlgebraic S (g a))
     (hf : Function.Surjective f) (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
@@ -249,17 +253,20 @@ theorem IsAlgebraic.of_ringHom_of_comp_eq (halg : IsAlgebraic S (g a))
   refine ⟨q, fun h' ↦ by simp [h'] at h1, hg ?_⟩
   rw [map_zero, map_aeval_eq_aeval_map h, h2]
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Transcendental.ringHom_of_comp_eq (H : Transcendental R a)
     (hf : Function.Surjective f) (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
     Transcendental S (g a) := fun halg ↦ H (halg.of_ringHom_of_comp_eq f g hf hg h)
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.IsAlgebraic.of_ringHom_of_comp_eq [Algebra.IsAlgebraic S B]
     (hf : Function.Surjective f) (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
     Algebra.IsAlgebraic R A :=
   ⟨fun a ↦ (Algebra.IsAlgebraic.isAlgebraic (g a)).of_ringHom_of_comp_eq f g hf hg h⟩
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.Transcendental.ringHom_of_comp_eq [H : Algebra.Transcendental R A]
     (hf : Function.Surjective f) (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
@@ -273,6 +280,7 @@ section
 
 variable (f : R ≃+* S) (g : A →+* B)
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem isAlgebraic_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) {a : A} :
@@ -280,6 +288,7 @@ theorem isAlgebraic_ringHom_iff_of_comp_eq
   ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g (EquivLike.surjective f) hg h,
     fun H ↦ H.ringHom_of_comp_eq f.toRingHom g (EquivLike.injective f) h⟩
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem transcendental_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) {a : A} :
@@ -292,12 +301,14 @@ section
 
 variable (f : R ≃+* S) (g : A ≃+* B)
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.isAlgebraic_ringHom_iff_of_comp_eq
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
     Algebra.IsAlgebraic S B ↔ Algebra.IsAlgebraic R A :=
   ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g.toRingHom f.surjective g.injective h,
     fun H ↦ H.ringHom_of_comp_eq f.toRingHom g.toRingHom f.injective g.surjective h⟩
 
+omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B] in
 theorem Algebra.transcendental_ringHom_iff_of_comp_eq
     (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
     Algebra.Transcendental S B ↔ Algebra.Transcendental R A := by

@@ -314,6 +314,8 @@ theorem CompleteLattice.hasSum : HasSum f (⨆ s : Finset ι, ∑ a ∈ s, f a) 
 
 open CompleteLattice Set
 
+section
+
 variable [T2Space α]
 
 theorem tsum_eq_iSup_sum : ∑' x, f x = ⨆ s : Finset ι, ∑ a ∈ s, f a :=
@@ -357,8 +359,11 @@ theorem tsum_eq_add_tsum_ite {f : ι' → α} (b : ι') :
     ∑' x, f x = f b + ∑' x, ite (x = b) 0 (f x) :=
   summable.tsum_eq_add_tsum_ite' b
 
-omit [T2Space α]
-variable [T3Space α]
+end
+
+section
+
+variable [ContinuousAdd α] [T3Space α]
 
 theorem tsum_fiberwise {ι''} (f : ι' → α) (g : ι' → ι'') :
     ∑' x, ∑' b : g ⁻¹' {x}, f b = ∑' i, f i := by
@@ -398,7 +403,8 @@ theorem tsum_iUnion {t : ι' → Set ι} (h : Set.univ.PairwiseDisjoint t) :
   nth_rw 2 [← tsum_univ]
   rw [← tsum_biUnion h, Set.biUnion_univ]
 
-omit [ContinuousAdd α] [T3Space α]
+end
+
 variable [IsOrderedAddMonoid α] [OrderClosedTopology α]
 
 /-- See also `Summable.tsum_le_tsum` for more general result without `CompleteLattice`

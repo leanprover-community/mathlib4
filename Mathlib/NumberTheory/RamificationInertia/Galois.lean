@@ -192,8 +192,8 @@ variable (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
 
 -- Note that `hPp` is not needed in this section: indeed `Nonempty (P.primesOver C)` implies
 -- that `P` is prime (see `Ideal.isPrime_of_liesOver`).
-omit hPp
 
+omit hPp in
 include G GAC GBC in
 theorem inertiaDegIn_mul_inertiaDegIn :
     p.inertiaDegIn B * P.inertiaDegIn C = p.inertiaDegIn C := by
@@ -203,6 +203,7 @@ theorem inertiaDegIn_mul_inertiaDegIn :
   rw [inertiaDegIn_eq_inertiaDeg p P G, inertiaDegIn_eq_inertiaDeg p Q GAC,
     inertiaDegIn_eq_inertiaDeg P Q GBC, ← inertiaDeg_tower P Q]
 
+omit hPp in
 variable {p} in
 include G GAC GBC in
 theorem ramificationIdxIn_mul_ramificationIdxIn [Flat B C] :
@@ -216,6 +217,7 @@ theorem ramificationIdxIn_mul_ramificationIdxIn [Flat B C] :
 @[deprecated (since := "2026-06-18")] alias ramificationIdxIn_mul_ramificationIdxIn' :=
   ramificationIdxIn_mul_ramificationIdxIn
 
+omit hPp in
 include GAC GBC in
 theorem ramificationIdxIn_above_le [Module.Finite A C] [Flat B C] :
     P.ramificationIdxIn C ≤ p.ramificationIdxIn C := by
@@ -224,6 +226,7 @@ theorem ramificationIdxIn_above_le [Module.Finite A C] [Flat B C] :
   rw [ramificationIdxIn_eq_ramificationIdx p Q GAC, ramificationIdxIn_eq_ramificationIdx P Q GBC]
   exact P.ramificationIdx_above_le Q
 
+omit hPp in
 include P G GAC in
 theorem ramificationIdxIn_below_le [Module.Finite A C] [Flat B C] :
     p.ramificationIdxIn B ≤ p.ramificationIdxIn C := by
@@ -233,6 +236,7 @@ theorem ramificationIdxIn_below_le [Module.Finite A C] [Flat B C] :
   rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC]
   exact P.ramificationIdx_below_le Q
 
+omit hPp in
 include GAC GBC in
 theorem inertiaDegIn_above_le [Module.Finite A C] :
     P.inertiaDegIn C ≤ p.inertiaDegIn C := by
@@ -241,6 +245,7 @@ theorem inertiaDegIn_above_le [Module.Finite A C] :
   rw [inertiaDegIn_eq_inertiaDeg p Q GAC, inertiaDegIn_eq_inertiaDeg P Q GBC]
   exact P.inertiaDeg_above_le Q
 
+omit hPp in
 include P G GAC in
 theorem inertiaDegIn_below_le [Module.Finite A C] :
     p.inertiaDegIn B ≤ p.inertiaDegIn C := by
