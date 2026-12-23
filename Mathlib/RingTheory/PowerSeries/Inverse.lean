@@ -251,10 +251,6 @@ lemma maximalIdeal_eq_comap_constantCoeff [IsLocalRing R] :
     maximalIdeal R⟦X⟧ = (maximalIdeal R).comap constantCoeff :=
   MvPowerSeries.maximalIdeal_eq_comap_constantCoeff
 
-lemma ker_constantCoeff : RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
-  ext
-  simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
-
 lemma maximalIdeal_eq_sup [IsLocalRing R] : maximalIdeal R⟦X⟧ =
     (maximalIdeal R).map PowerSeries.C ⊔ Ideal.span {X} := by
   simp [maximalIdeal_eq_comap_constantCoeff, ← ker_constantCoeff,
