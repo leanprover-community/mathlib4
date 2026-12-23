@@ -110,7 +110,7 @@ instance : ConvexSpace R (WithTop X) := .mk
       have : v₀ ∈ F.weights.support := by simpa using hv₀
       have h₂ : sConvexCombWithTop F.sConvexComb = ⊤ := by
         simp only [sConvexCombWithTop_eq_top, weights_sConvexComb, Finsupp.sum, ne_eq,
-          Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+          FunLike.coe_sum, FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
         positivity
       simpa [h₂, sConvexCombWithTop_eq_top, ← Finsupp.mem_support_iff] using hF)
 
