@@ -230,9 +230,8 @@ theorem _root_.Nat.card_divisors {n : ℕ} (hn : n ≠ 0) :
 /-- A nonzero natural number has an odd number of divisors if and only if it is a square. -/
 theorem _root_.Nat.odd_card_divisors_iff_isSquare {n : ℕ} (hn : n ≠ 0) :
     Odd #n.divisors ↔ IsSquare n := by
-  simp only [Nat.card_divisors hn, odd_prod_iff, Nat.isSquare_iff_even_factorization,
-    Nat.odd_add_one, not_odd_iff_even]
-  grind [factorization_eq_zero_of_not_dvd]
+  grind [card_divisors, odd_prod_iff, isSquare_iff_even_factorization,
+    factorization_eq_zero_of_not_dvd]
 
 @[simp]
 theorem _root_.Nat.divisors_card_eq_one_iff (n : ℕ) : #n.divisors = 1 ↔ n = 1 := by
