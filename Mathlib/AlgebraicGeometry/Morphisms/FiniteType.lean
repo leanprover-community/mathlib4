@@ -44,20 +44,28 @@ class LocallyOfFiniteType (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.FiniteType
 
+/-- The morphism property `LocallyOfFiniteType`. -/
+abbrev Scheme.locallyOfFiniteType : MorphismProperty Scheme.{u} := @LocallyOfFiniteType
+
+@[simp]
+lemma Scheme.locallyOfFiniteType_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    Scheme.locallyOfFiniteType f ↔ LocallyOfFiniteType f := Iff.rfl
+
 alias Scheme.Hom.finiteType_appLE := LocallyOfFiniteType.finiteType_appLE
 
-instance : HasRingHomProperty @LocallyOfFiniteType RingHom.FiniteType where
+instance : HasRingHomProperty Scheme.locallyOfFiniteType RingHom.FiniteType where
   isLocal_ringHomProperty := RingHom.finiteType_isLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [locallyOfFiniteType_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [Scheme.locallyOfFiniteType_apply, locallyOfFiniteType_iff,
+      affineLocally_iff_forall_isAffineOpen]
 
 instance (priority := 900) locallyOfFiniteType_of_isOpenImmersion [IsOpenImmersion f] :
     LocallyOfFiniteType f :=
   HasRingHomProperty.of_isOpenImmersion
     RingHom.finiteType_holdsForLocalizationAway.containsIdentities
 
-instance : MorphismProperty.IsStableUnderComposition @LocallyOfFiniteType :=
+instance : MorphismProperty.IsStableUnderComposition Scheme.locallyOfFiniteType :=
   HasRingHomProperty.stableUnderComposition RingHom.finiteType_stableUnderComposition
 
 instance locallyOfFiniteType_comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -68,24 +76,24 @@ theorem locallyOfFiniteType_of_comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [LocallyOfFiniteType (f ≫ g)] : LocallyOfFiniteType f :=
   HasRingHomProperty.of_comp (fun _ _ ↦ RingHom.FiniteType.of_comp_finiteType) ‹_›
 
-instance : MorphismProperty.IsMultiplicative @LocallyOfFiniteType where
+instance : MorphismProperty.IsMultiplicative Scheme.locallyOfFiniteType where
   id_mem _ := inferInstance
 
 open scoped TensorProduct in
 instance locallyOfFiniteType_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @LocallyOfFiniteType :=
+    MorphismProperty.IsStableUnderBaseChange Scheme.locallyOfFiniteType :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.finiteType_isStableUnderBaseChange
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType g] :
     LocallyOfFiniteType (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  Scheme.locallyOfFiniteType.pullback_fst f g inferInstance
 
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f] :
     LocallyOfFiniteType (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  Scheme.locallyOfFiniteType.pullback_snd f g inferInstance
 
 instance (f : X ⟶ Y) (V : Y.Opens) [LocallyOfFiniteType f] : LocallyOfFiniteType (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := Scheme.locallyOfFiniteType) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [LocallyOfFiniteType f] :
     LocallyOfFiniteType (f.resLE V U e) := by
@@ -139,7 +147,7 @@ The category of affine schemes locally of finite type over a fixed base scheme i
 TODO: extend this to (relatively) quasi-compact schemes.
 -/
 lemma essentiallySmall_costructuredArrow_Spec
-    (P : MorphismProperty Scheme.{u}) (hP : P ≤ @LocallyOfFiniteType) [P.RespectsIso] :
+    (P : MorphismProperty Scheme.{u}) (hP : P ≤ Scheme.locallyOfFiniteType) [P.RespectsIso] :
     EssentiallySmall.{u} (P.CostructuredArrow ⊤ Scheme.Spec X) := by
   let F := MorphismProperty.CostructuredArrow.forget P ⊤ Scheme.Spec X ⋙ CostructuredArrow.proj _ _
   refine .of_functor F ?_ ?_

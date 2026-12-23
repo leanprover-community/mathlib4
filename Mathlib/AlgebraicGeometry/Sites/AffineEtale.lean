@@ -43,7 +43,7 @@ variable {S : Scheme.{u}}
 /-- The small affine étale site: The category of affine schemes étale over `S`, whose objects are
 commutative rings `R` with an étale structure morphism `Spec R ⟶ S`. -/
 def AffineEtale (S : Scheme.{u}) : Type (u + 1) :=
-  MorphismProperty.CostructuredArrow @Etale.{u} ⊤ Scheme.Spec.{u} S
+  MorphismProperty.CostructuredArrow Scheme.etale.{u} ⊤ Scheme.Spec.{u} S
 deriving Category, HasPullbacks
 
 namespace AffineEtale

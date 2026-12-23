@@ -204,7 +204,8 @@ instance specOverSpec [Algebra R A] : (Spec A).Over (Spec R) where
 
 instance locallyOfFiniteType_specOverSpec [Algebra R A] [Algebra.FiniteType R A] :
     LocallyOfFiniteType (Spec A ↘ Spec R) := by
-  rw [specOverSpec_over, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [specOverSpec_over, ← Scheme.locallyOfFiniteType_apply,
+    HasRingHomProperty.Spec_iff (P := Scheme.locallyOfFiniteType)]
   simpa [RingHom.finiteType_algebraMap]
 
 attribute [local simp] AlgHom.toUnder in

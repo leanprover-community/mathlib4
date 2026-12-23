@@ -31,19 +31,25 @@ universe u
 
 namespace AlgebraicGeometry
 
-instance : DescendsAlong @LocallyOfFiniteType (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance :
+    DescendsAlong Scheme.locallyOfFiniteType
+      (Scheme.surjective ⊓ Scheme.flat ⊓ Scheme.quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FiniteType.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @LocallyOfFinitePresentation (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance :
+    DescendsAlong Scheme.locallyOfFinitePresentation
+      (Scheme.surjective ⊓ Scheme.flat ⊓ Scheme.quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FinitePresentation.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @Smooth (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong Scheme.smooth (Scheme.surjective ⊓ Scheme.flat ⊓ Scheme.quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.Smooth.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @FormallyUnramified (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance :
+    DescendsAlong Scheme.formallyUnramified
+      (Scheme.surjective ⊓ Scheme.flat ⊓ Scheme.quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.FormallyUnramified.codescendsAlong_faithfullyFlat
 
-instance : DescendsAlong @Etale (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
+instance : DescendsAlong Scheme.etale (Scheme.surjective ⊓ Scheme.flat ⊓ Scheme.quasiCompact) :=
   HasRingHomProperty.descendsAlong_flat RingHom.Etale.codescendsAlong_faithfullyFlat
 
 end AlgebraicGeometry

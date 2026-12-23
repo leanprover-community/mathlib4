@@ -197,13 +197,14 @@ lemma toNormalization_fromNormalization :
 
 set_option backward.isDefEq.respectTransparency false in
 instance : IsIntegralHom f.fromNormalization := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsIntegralHom) _
+  rw [← Scheme.isIntegralHom_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := Scheme.isIntegralHom) _
     (iSup_affineOpens_eq_top _)]
   intro U
   let e := IsOpenImmersion.isoOfRangeEq (f.fromNormalization ⁻¹ᵁ U).ι (f.normalizationOpenCover.f U)
       (by simpa using congr($(f.fromNormalization_preimage U).carrier))
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom e.inv,
-    ← MorphismProperty.cancel_right_of_respectsIso @IsIntegralHom _ U.property.isoSpec.hom]
+  rw [← MorphismProperty.cancel_left_of_respectsIso Scheme.isIntegralHom e.inv,
+    ← MorphismProperty.cancel_right_of_respectsIso Scheme.isIntegralHom _ U.property.isoSpec.hom]
   have : (f.normalizationDiagramMap.app (.op U)).hom.IsIntegral := by
     let := (f.app U).hom.toAlgebra
     change (algebraMap Γ(Y, U) (integralClosure Γ(Y, U) Γ(X, f ⁻¹ᵁ U))).IsIntegral
@@ -306,14 +307,15 @@ instance [IsIntegralHom f] : IsIso f.toNormalization := by
     (R := Γ(Y, U.val)) (A := ↑Γ(X, f ⁻¹ᵁ U.val))).toCommRingCatIso.op).hom)
 
 instance [IsAffineHom f] : IsAffineHom f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @IsAffineHom) (W' := @IsSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := Scheme.isAffineHom) (W' := Scheme.isSeparated) _
+    f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance
 
 instance : QuasiCompact f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @QuasiCompact)
-      (W' := @QuasiSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := Scheme.quasiCompact)
+      (W' := Scheme.quasiSeparated) _ f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance

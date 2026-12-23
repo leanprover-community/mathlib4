@@ -42,14 +42,21 @@ topological map is a closed embedding and the induced stalk maps are surjective.
 class IsClosedImmersion {X Y : Scheme} (f : X ⟶ Y) : Prop extends SurjectiveOnStalks f where
   isClosedEmbedding (f) : IsClosedEmbedding f
 
+/-- The morphism property `IsClosedImmersion`. -/
+abbrev Scheme.isClosedImmersion : MorphismProperty Scheme.{u} := @IsClosedImmersion
+
+@[simp]
+lemma Scheme.isClosedImmersion_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    Scheme.isClosedImmersion f ↔ IsClosedImmersion f := Iff.rfl
+
 alias Scheme.Hom.isClosedEmbedding := IsClosedImmersion.isClosedEmbedding
 
 namespace IsClosedImmersion
 
-lemma eq_inf : @IsClosedImmersion = (topologically IsClosedEmbedding) ⊓
-    @SurjectiveOnStalks := by
+lemma eq_inf : Scheme.isClosedImmersion = (topologically IsClosedEmbedding) ⊓
+    Scheme.surjectiveOnStalks := by
   ext X Y f
-  rw [isClosedImmersion_iff, and_comm]
+  rw [Scheme.isClosedImmersion_apply, isClosedImmersion_iff, and_comm]
   rfl
 
 lemma iff_isPreimmersion {X Y : Scheme} {f : X ⟶ Y} :
@@ -71,17 +78,17 @@ instance {X Y : Scheme} (f : X ⟶ Y) [IsIso f] : IsClosedImmersion f where
 instance (priority := low) {X Y : Scheme.{u}} [IsEmpty X] (f : X ⟶ Y) : IsClosedImmersion f :=
   .of_isPreimmersion _ (by rw [Set.range_eq_empty]; exact isClosed_empty)
 
-instance : MorphismProperty.IsMultiplicative @IsClosedImmersion where
+instance : MorphismProperty.IsMultiplicative Scheme.isClosedImmersion where
   id_mem _ := inferInstance
   comp_mem f g _ _ := ⟨g.isClosedEmbedding.comp f.isClosedEmbedding⟩
 
 /-- Composition of closed immersions is a closed immersion. -/
 instance comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) [IsClosedImmersion f]
     [IsClosedImmersion g] : IsClosedImmersion (f ≫ g) :=
-  MorphismProperty.IsStableUnderComposition.comp_mem f g inferInstance inferInstance
+  Scheme.isClosedImmersion.comp_mem f g inferInstance inferInstance
 
 /-- Composition with an isomorphism preserves closed immersions. -/
-instance respectsIso : MorphismProperty.RespectsIso @IsClosedImmersion := by
+instance respectsIso : MorphismProperty.RespectsIso Scheme.isClosedImmersion := by
   apply MorphismProperty.RespectsIso.mk <;> intro X Y Z e f hf <;> infer_instance
 
 instance {X : Scheme} (I : X.IdealSheafData) : IsClosedImmersion I.subschemeι :=
@@ -113,7 +120,8 @@ instance spec_of_quotient_mk {R : CommRingCat.{u}} (I : Ideal R) :
 closed immersion. -/
 lemma of_surjective_of_isAffine {X Y : Scheme} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
     (h : Function.Surjective (f.appTop)) : IsClosedImmersion f := by
-  rw [MorphismProperty.arrow_mk_iso_iff @IsClosedImmersion (arrowIsoSpecΓOfIsAffine f)]
+  rw [← Scheme.isClosedImmersion_apply,
+    MorphismProperty.arrow_mk_iso_iff Scheme.isClosedImmersion (arrowIsoSpecΓOfIsAffine f)]
   apply spec_of_surjective
   exact h
 
@@ -170,7 +178,7 @@ set_option backward.defeqAttrib.useBackward true in
 to the lattice of ideal sheaves. -/
 noncomputable
 def overEquivIdealSheafData (X : Scheme.{u}) :
-    (MorphismProperty.Over @IsClosedImmersion ⊤ X)ᵒᵖ ≌ X.IdealSheafData where
+    (MorphismProperty.Over Scheme.isClosedImmersion ⊤ X)ᵒᵖ ≌ X.IdealSheafData where
   functor := (MorphismProperty.Over.forget _ _ _).op ⋙ X.kerFunctor
   inverse :=
   { obj I := .op <| .mk _ I.subschemeι inferInstance
@@ -213,7 +221,8 @@ set_option backward.defeqAttrib.useBackward true in
 lemma isIso_of_ker_eq {Z₁ Z₂ X : Scheme.{u}} (i₁ : Z₁ ⟶ X) (i₂ : Z₂ ⟶ X)
     [IsClosedImmersion i₁] [IsClosedImmersion i₂] (f : Z₁ ⟶ Z₂)
     (h : f ≫ i₂ = i₁) (h' : i₁.ker = i₂.ker) : IsIso f := by
-  let f' : MorphismProperty.Over.mk ⊤ i₁ ‹_› ⟶ .mk ⊤ i₂ ‹_› := MorphismProperty.Over.homMk f h
+  let f' : MorphismProperty.Over.mk (P := Scheme.isClosedImmersion) ⊤ i₁ ‹_› ⟶
+      .mk (P := Scheme.isClosedImmersion) ⊤ i₂ ‹_› := MorphismProperty.Over.homMk f h
   suffices h : IsIso f'.op by
     rwa [isIso_op_iff, ← isIso_iff_of_reflects_iso _ (MorphismProperty.Over.forget ..),
       ← isIso_iff_of_reflects_iso _ (Over.forget _)] at h
@@ -342,22 +351,24 @@ end Affine
 variable {X Y Z : Scheme.{u}}
 
 /-- Being a closed immersion is local at the target. -/
-instance IsClosedImmersion.isZariskiLocalAtTarget : IsZariskiLocalAtTarget @IsClosedImmersion :=
+instance IsClosedImmersion.isZariskiLocalAtTarget :
+    IsZariskiLocalAtTarget Scheme.isClosedImmersion :=
   eq_inf ▸ inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- On morphisms with affine target, being a closed immersion is precisely having affine source
 and being surjective on global sections. -/
-instance IsClosedImmersion.hasAffineProperty : HasAffineProperty @IsClosedImmersion
+instance IsClosedImmersion.hasAffineProperty : HasAffineProperty Scheme.isClosedImmersion
     (fun X _ f ↦ IsAffine X ∧ Function.Surjective (f.appTop)) := by
-  convert! HasAffineProperty.of_isZariskiLocalAtTarget @IsClosedImmersion
+  convert! HasAffineProperty.of_isZariskiLocalAtTarget Scheme.isClosedImmersion
   refine ⟨fun ⟨h₁, h₂⟩ ↦ of_surjective_of_isAffine _ h₂, by apply isAffine_surjective_of_isAffine⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma isClosedImmersion_iff_isAffineHom {f : X ⟶ Y} :
     IsClosedImmersion f ↔
       IsAffineHom f ∧ ∀ U : Y.Opens, IsAffineOpen U → Function.Surjective (f.app U) := by
-  rw [HasAffineProperty.eq_targetAffineLocally @IsClosedImmersion]
+  rw [← Scheme.isClosedImmersion_apply,
+    HasAffineProperty.eq_targetAffineLocally Scheme.isClosedImmersion]
   exact targetAffineLocally_affineAnd_iff' RingHom.surjective_respectsIso _
 
 lemma Scheme.Hom.app_surjective (f : X ⟶ Y) (U : Y.Opens) (hU : IsAffineOpen U)
@@ -367,9 +378,9 @@ lemma Scheme.Hom.app_surjective (f : X ⟶ Y) (U : Y.Opens) (hU : IsAffineOpen U
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Being a closed immersion is stable under base change. -/
 instance IsClosedImmersion.isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @IsClosedImmersion := by
+    MorphismProperty.IsStableUnderBaseChange Scheme.isClosedImmersion := by
   apply HasAffineProperty.isStableUnderBaseChange
-  have := HasAffineProperty.isLocal_affineProperty @IsClosedImmersion
+  have := HasAffineProperty.isLocal_affineProperty Scheme.isClosedImmersion
   apply AffineTargetMorphismProperty.IsStableUnderBaseChange.mk
   intro X Y S _ _ f g ⟨ha, hsurj⟩
   exact ⟨inferInstance, RingHom.surjective_isStableUnderBaseChange.pullback_fst_appTop _
@@ -377,11 +388,11 @@ instance IsClosedImmersion.isStableUnderBaseChange :
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsClosedImmersion g] :
     IsClosedImmersion (Limits.pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ ‹_›
+  Scheme.isClosedImmersion.pullback_fst _ _ ‹_›
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsClosedImmersion f] :
     IsClosedImmersion (Limits.pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ ‹_›
+  Scheme.isClosedImmersion.pullback_snd _ _ ‹_›
 
 instance (f : X ⟶ Y) (V : Y.Opens) [IsClosedImmersion f] :
     IsClosedImmersion (f ∣_ V) :=
@@ -391,10 +402,12 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- Closed immersions are locally of finite type. -/
 instance (priority := 900) {X Y : Scheme.{u}} (f : X ⟶ Y) [h : IsClosedImmersion f] :
     LocallyOfFiniteType f := by
-  rw [HasRingHomProperty.eq_affineLocally @LocallyOfFiniteType,
+  rw [← Scheme.locallyOfFiniteType_apply,
+    HasRingHomProperty.eq_affineLocally Scheme.locallyOfFiniteType,
     ← and_iff_right (inferInstance : IsAffineHom f) (b := affineLocally _ _),
     ← targetAffineLocally_affineAnd_iff_affineLocally RingHom.finiteType_isLocal]
-  rw [HasAffineProperty.eq_targetAffineLocally @IsClosedImmersion] at h
+  rw [← Scheme.isClosedImmersion_apply,
+    HasAffineProperty.eq_targetAffineLocally Scheme.isClosedImmersion] at h
   exact targetAffineLocally_affineAnd_le (RingHom.FiniteType.of_surjective _) _ h
 
 /-- A surjective closed immersion is an isomorphism when the target is reduced. -/
@@ -418,12 +431,13 @@ nonrec theorem isClosedImmersion_of_comp_eq_id {X Y : Scheme.{u}} [Subsingleton 
     (f : X ⟶ Y) (g : Y ⟶ X) (hg : g ≫ f = 𝟙 Y) :
     IsClosedImmersion g := by
   wlog hX : ∃ R, X = Spec R
-  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @IsClosedImmersion) X.affineCover]
+  · rw [← Scheme.isClosedImmersion_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := Scheme.isClosedImmersion) X.affineCover]
     intro i
     by_cases hxU : Set.range g ⊆ (X.affineCover.f i).opensRange
     · rw [Scheme.Cover.pullbackHom,
         ← (IsOpenImmersion.isPullback_lift_id _ _ hxU).flip.isoPullback_inv_snd,
-        MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion]
+        MorphismProperty.cancel_left_of_respectsIso Scheme.isClosedImmersion]
       refine this (X.affineCover.f i ≫ f) _ ?_ ⟨_, rfl⟩
       rw [IsOpenImmersion.lift_fac_assoc, hg]
     · have : IsEmpty ((X.affineCover.pullback₁ g).X i) := by
@@ -437,7 +451,8 @@ nonrec theorem isClosedImmersion_of_comp_eq_id {X Y : Scheme.{u}} [Subsingleton 
   obtain ⟨R, rfl⟩ := hX
   wlog hY : ∃ S, Y = Spec S
   · have inst := (Scheme.isoSpec Y).inv.homeomorph.injective.subsingleton
-    rw [← MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion (Scheme.isoSpec Y).inv]
+    rw [← Scheme.isClosedImmersion_apply,
+      ← MorphismProperty.cancel_left_of_respectsIso Scheme.isClosedImmersion (Scheme.isoSpec Y).inv]
     exact this R (f ≫ (Scheme.isoSpec Y).hom) ((Scheme.isoSpec Y).inv ≫ g)
       (by simp [reassoc_of% hg]) ⟨_, rfl⟩
   obtain ⟨S, rfl⟩ := hY

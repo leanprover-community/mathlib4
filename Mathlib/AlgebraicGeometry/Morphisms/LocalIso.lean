@@ -29,30 +29,37 @@ open immersion. -/
 class IsLocalIso (f : X ⟶ Y) : Prop where
   exists_isOpenImmersion (x : X) : ∃ (U : X.Opens), x ∈ U ∧ IsOpenImmersion (U.ι ≫ f)
 
+/-- The morphism property `IsLocalIso`. -/
+abbrev Scheme.isLocalIso : MorphismProperty Scheme.{u} := @IsLocalIso
+
+@[simp]
+lemma Scheme.isLocalIso_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    Scheme.isLocalIso f ↔ IsLocalIso f := Iff.rfl
+
 namespace IsLocalIso
 
 variable (f : X ⟶ Y)
 
 lemma eq_sourceLocalClosure_isOpenImmersion :
-    @IsLocalIso = sourceLocalClosure IsOpenImmersion IsOpenImmersion := by
+    Scheme.isLocalIso = sourceLocalClosure IsOpenImmersion IsOpenImmersion := by
   ext
-  rw [isLocalIso_iff, sourceLocalClosure.iff_forall_exists]
+  rw [Scheme.isLocalIso_apply, isLocalIso_iff, sourceLocalClosure.iff_forall_exists]
 
-instance : IsZariskiLocalAtSource @IsLocalIso := by
+instance : IsZariskiLocalAtSource Scheme.isLocalIso := by
   rw [eq_sourceLocalClosure_isOpenImmersion]
   infer_instance
 
-instance : IsMultiplicative @IsLocalIso := by
+instance : IsMultiplicative Scheme.isLocalIso := by
   rw [eq_sourceLocalClosure_isOpenImmersion]
   infer_instance
 
-instance : IsStableUnderBaseChange @IsLocalIso := by
+instance : IsStableUnderBaseChange Scheme.isLocalIso := by
   rw [eq_sourceLocalClosure_isOpenImmersion]
   infer_instance
 
 /-- `IsLocalIso` is weaker than every source-Zariski-local property containing identities. -/
 lemma le_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [P.ContainsIdentities]
-    [IsZariskiLocalAtSource P] : @IsLocalIso ≤ P := by
+    [IsZariskiLocalAtSource P] : Scheme.isLocalIso ≤ P := by
   intro X Y f hf
   obtain ⟨𝒰, h⟩ := eq_sourceLocalClosure_isOpenImmersion ▸ hf
   rw [IsZariskiLocalAtSource.iff_of_openCover 𝒰 (P := P)]
@@ -60,12 +67,12 @@ lemma le_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [P.Contains
 
 /-- `IsLocalIso` is the weakest source-Zariski-local property containing identities. -/
 lemma eq_iInf :
-    @IsLocalIso = ⨅ (P : MorphismProperty Scheme.{u}) (_ : P.ContainsIdentities)
+    Scheme.isLocalIso = ⨅ (P : MorphismProperty Scheme.{u}) (_ : P.ContainsIdentities)
       (_ : IsZariskiLocalAtSource P), P := by
   refine le_antisymm ?_ ?_
   · simp only [le_iInf_iff]
     apply le_of_isZariskiLocalAtSource
-  · refine iInf_le_of_le @IsLocalIso (iInf_le_of_le inferInstance (iInf_le _ ?_))
+  · refine iInf_le_of_le Scheme.isLocalIso (iInf_le_of_le inferInstance (iInf_le _ ?_))
     infer_instance
 
 end IsLocalIso

@@ -232,14 +232,14 @@ end ValuativeCriterion.Existence
 /-- The **valuative criterion** for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.eq_valuativeCriterion :
-    @UniversallyClosed = ValuativeCriterion.Existence ⊓ @QuasiCompact := by
+    Scheme.universallyClosed = ValuativeCriterion.Existence ⊓ Scheme.quasiCompact := by
   rw [universallyClosed_eq_universallySpecializing, ValuativeCriterion.Existence.eq]
 
 /-- The **valuative criterion** for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.of_valuativeCriterion [QuasiCompact f]
     (hf : ValuativeCriterion.Existence f) : UniversallyClosed f := by
-  rw [eq_valuativeCriterion]
+  rw [← Scheme.universallyClosed_apply, eq_valuativeCriterion]
   exact ⟨hf, ‹_›⟩
 
 section Uniqueness
@@ -285,7 +285,8 @@ lemma IsSeparated.valuativeCriterion [IsSeparated f] : ValuativeCriterion.Unique
   let g : Z ⟶ Spec ↧S.R := pullback.snd _ _
   have : IsClosedImmersion g := MorphismProperty.pullback_snd _ _ inferInstance
   have hZ : IsAffine Z := by
-    rw [@HasAffineProperty.iff_of_isAffine @IsClosedImmersion] at this
+    rw [← Scheme.isClosedImmersion_apply,
+      @HasAffineProperty.iff_of_isAffine Scheme.isClosedImmersion] at this
     exact this.left
   suffices IsIso g by
     rw [← cancel_epi g]
@@ -315,12 +316,13 @@ lemma IsSeparated.valuativeCriterion [IsSeparated f] : ValuativeCriterion.Unique
       exact FaithfulSMul.algebraMap_injective S.R S.K
     rw [Scheme.Hom.comp_appTop] at this
     exact Function.Injective.of_comp this
-  · rw [@HasAffineProperty.iff_of_isAffine @IsClosedImmersion] at this
+  · rw [← Scheme.isClosedImmersion_apply,
+      @HasAffineProperty.iff_of_isAffine Scheme.isClosedImmersion] at this
     exact this.right
 
 /-- The **valuative criterion** for separated morphisms. -/
 lemma IsSeparated.eq_valuativeCriterion :
-    @IsSeparated = ValuativeCriterion.Uniqueness ⊓ @QuasiSeparated := by
+    Scheme.isSeparated = ValuativeCriterion.Uniqueness ⊓ Scheme.quasiSeparated := by
   ext X Y f
   exact ⟨fun _ ↦ ⟨IsSeparated.valuativeCriterion f, inferInstance⟩,
     fun ⟨H, _⟩ ↦ .of_valuativeCriterion f H⟩
@@ -330,7 +332,9 @@ end Uniqueness
 /-- The **valuative criterion** for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.eq_valuativeCriterion :
-    @IsProper = ValuativeCriterion ⊓ @QuasiCompact ⊓ @QuasiSeparated ⊓ @LocallyOfFiniteType := by
+    Scheme.isProper =
+      ValuativeCriterion ⊓ Scheme.quasiCompact ⊓ Scheme.quasiSeparated ⊓
+        Scheme.locallyOfFiniteType := by
   rw [isProper_eq, IsSeparated.eq_valuativeCriterion, ValuativeCriterion.eq,
     UniversallyClosed.eq_valuativeCriterion]
   simp_rw [inf_assoc]
@@ -342,7 +346,7 @@ lemma IsProper.eq_valuativeCriterion :
 @[stacks 0BX5]
 lemma IsProper.of_valuativeCriterion [QuasiCompact f] [QuasiSeparated f] [LocallyOfFiniteType f]
     (H : ValuativeCriterion f) : IsProper f := by
-  rw [eq_valuativeCriterion]
+  rw [← Scheme.isProper_apply, eq_valuativeCriterion]
   exact ⟨⟨⟨‹_›, ‹_›⟩, ‹_›⟩, ‹_›⟩
 
 end AlgebraicGeometry
