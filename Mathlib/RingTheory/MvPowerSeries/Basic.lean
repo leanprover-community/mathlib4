@@ -149,8 +149,8 @@ add_decl_doc MvPowerSeries.ext_iff
 
 theorem monomial_def [DecidableEq σ] (n : σ →₀ ℕ) :
     monomial n = LinearMap.single R (fun _ ↦ R) n := by
-  -- unify the `Decidable` arguments
   unfold monomial
+  -- unify the `Decidable` arguments
   rw [Subsingleton.elim (Classical.decEq σ) ‹_›]
 
 theorem coeff_monomial [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
@@ -522,13 +522,8 @@ def map : MvPowerSeries σ R →+* MvPowerSeries σ S where
     ext fun n =>
       show f _ = _ by
         classical
-        rw [coeff_mul, map_sum]
-        calc
-          _ = ∑ p ∈ antidiagonal n, ((coeff p.1) fun n ↦ f ((coeff n) φ)) *
-            (coeff p.2) fun n ↦ f ((coeff n) ψ) := by
-            apply Finset.sum_congr rfl
-            rintro ⟨i, j⟩ _; rw [f.map_mul]; rfl
-          _ = _ := (coeff_mul _ _ _).symm
+        simp only [coeff_mul, map_sum, map_mul]
+        rfl
 
 @[simp]
 theorem map_id : map (σ := σ) (RingHom.id R) = RingHom.id _ :=
