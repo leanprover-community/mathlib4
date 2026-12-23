@@ -51,7 +51,7 @@ variable (T : Type*) [CommSemiring T] [Algebra R T] [IsLocalization S T]
 variable (T' : Type*) [CommSemiring T'] [Algebra R T'] [IsLocalization S T']
 
 /-- The equivalence relation on `M × S` where `(m1, s1) ≈ (m2, s2)` if and only if
-for some (u : S), u * (s2 • m1 - s1 • m2) = 0 -/
+for some `(u : S)`, `u * (s2 • m1 - s1 • m2) = 0` -/
 def r (a b : M × S) : Prop :=
   ∃ u : S, u • b.2 • a.1 = u • a.2 • b.1
 
@@ -156,7 +156,7 @@ theorem mk_neg {M : Type*} [AddCommGroup M] [Module R M] {m : M} {s : S} :
 The multiplication on the localized module.
 Note that this gives a diamond with the instance on `R[S⁻¹]` (which does not require commutativity),
 but is defeq to it under `with_reducible_and_instances`.
-See https://github.com/leanprover-community/mathlib4/pull/25671 for an approach to generalize this
+See {url}`https://github.com/leanprover-community/mathlib4/pull/25671` for an approach to generalize this
 but it requires right `R` actions on `R`-algebras.
 -/
 protected def mul {A : Type*} [Semiring A] [Algebra R A] {S : Submonoid R}

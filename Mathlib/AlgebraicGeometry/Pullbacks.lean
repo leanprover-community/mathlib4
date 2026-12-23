@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 # Fibred products of schemes
 
 In this file we construct the fibred product of schemes via gluing.
-We roughly follow [har77] Theorem 3.3.
+We roughly follow {cite "har77"}[Hartshorne 1977], Theorem 3.3.
 
 In particular, the main construction is to show that for an open cover `{ Uᵢ }` of `X`, if there
 exist fibred products `Uᵢ ×[Z] Y` for each `i`, then there exists a fibred product `X ×[Z] Y`.
@@ -21,6 +21,10 @@ exist fibred products `Uᵢ ×[Z] Y` for each `i`, then there exists a fibred pr
 Then, for constructing the fibred product for arbitrary schemes `X, Y, Z`, we can use the
 construction to reduce to the case where `X, Y, Z` are all affine, where fibred products are
 constructed via tensor products.
+
+## References
+
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
@@ -38,7 +42,7 @@ namespace Pullback
 variable {X Y Z : Scheme.{u}} (𝒰 : OpenCover.{u} X) (f : X ⟶ Z) (g : Y ⟶ Z)
 variable [∀ i, HasPullback (𝒰.f i ≫ f) g]
 
-/-- The intersection of `Uᵢ ×[Z] Y` and `Uⱼ ×[Z] Y` is given by (Uᵢ ×[Z] Y) ×[X] Uⱼ -/
+/-- The intersection of `Uᵢ ×[Z] Y` and `Uⱼ ×[Z] Y` is given by (Uᵢ ×\[Z\] Y) ×\[X\] Uⱼ -/
 @[instance_reducible]
 def v (i j : 𝒰.I₀) : Scheme :=
   pullback ((pullback.fst (𝒰.f i ≫ f) g) ≫ 𝒰.f i) (𝒰.f j)
@@ -757,7 +761,7 @@ the morphism `Spec (S ⊗[R] T) ⟶ Spec T` obtained by applying `Spec.map` to t
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_inv_snd :
     (pullbackSpecIso R S T).inv ≫ pullback.snd _ _ =
-      Spec.map (ofHom (R := T) (S := S ⊗[R] T) (toRingHom includeRight)) :=
+      Spec.map (ofHom (R := T) (S := S ⊗[R] T) includeRight.toRingHom) :=
   limit.isoLimitCone_inv_π _ _
 
 /--
@@ -784,7 +788,7 @@ is the second projection.
 -/
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_hom_snd :
-    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom (toRingHom includeRight)) = pullback.snd _ _ := by
+    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom includeRight.toRingHom) = pullback.snd _ _ := by
   rw [← pullbackSpecIso_inv_snd, Iso.hom_inv_id_assoc]
 
 @[reassoc (attr := simp)]
@@ -806,10 +810,10 @@ lemma isPullback_SpecMap_pushout {A B C : CommRingCat} (f : A ⟶ B) (g : A ⟶ 
 
 lemma diagonal_SpecMap :
     pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)) ≫
         (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
-    AlgHom.toRingHom_eq_coe, Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
+    Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (x ⊗ₜ[R] 1); simp
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (1 ⊗ₜ[R] x); simp
 

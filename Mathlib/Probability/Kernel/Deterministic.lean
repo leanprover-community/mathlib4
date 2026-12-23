@@ -9,7 +9,6 @@ module
 public import Mathlib.Probability.Kernel.Composition.Prod
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
-import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 
 /-!
 # Class `IsDeterministic` of deterministic kernels
@@ -31,20 +30,21 @@ properties about them.
 * `comp_parallelComp_comp_copy`: if the composition of two Markov kernels `η ∘ₖ κ` is
   deterministic, the distribution over both `η ∘ₖ κ` and `κ` can be obtained by computing `η ∘ₖ κ`
   and `κ` independently. This corresponds to the equation of a Positive Markov category.
-  See Example 11.25 of [fritz2020].
+  See Example 11.25 of {cite "fritz2020"}[Fritz 2020].
 
 ## Implementation notes
 
 `comp_parallelComp_comp_copy` is true only when considering Markov kernels. To see why, consider
-the counterexample with $X = Y = \{\varnothing\}$, kernels $\kappa(\cdot | \varnothing) = 2\delta_
-{\varnothing}$ and $\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}$: although their
+the counterexample with $`X = Y = \{\varnothing\}`, kernels $`\kappa(\cdot | \varnothing) = 2\delta_
+{\varnothing}` and $`\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}`: although their
 composition is deterministic, the equation fails.
 
 ## References
 
-* [A synthetic approach to
-  Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]
-* [Moss and Perrone, _A category-theoretic proof of the ergodic decomposition theorem_][moss2023]
+* {cite "fritz2020"}[T. Fritz, _A synthetic approach to Markov kernels, conditional independence
+  and theorems on sufficient statistics_]
+* {cite "moss2023"}[S. Moss, P. Perrone,
+  _A category-theoretic proof of the ergodic decomposition theorem_]
 -/
 
 public section
@@ -141,9 +141,8 @@ lemma comp_parallelComp_comp_copy {γ : Type*} [MeasurableSpace γ] {κ : Kernel
   simp_rw [this]
   rw [lintegral_indicator ht]
   rcases ((η ∘ₖ κ) a).zero_one s with (h₀ | h₁)
-  · rw [h₀, zero_mul, setLIntegral_eq_zero_iff ht <| η.measurable_coe hs]
-    rw [comp_apply' _ _ _ hs, lintegral_eq_zero_iff <| η.measurable_coe hs] at h₀
-    filter_upwards [h₀] with x hx _ using hx
+  · grw [h₀, zero_mul, setLIntegral_le_lintegral]
+    rwa [comp_apply' _ _ _ hs] at h₀
   · /- In Example 11.25 of [fritz2020], the case where `((η ∘ₖ κ) a) s = 1` is not explicitly
     treated. We prove it here by using the fact that the hypothesis implies that
     `((η ∘ₖ κ) a) sᶜ = 0`, and thus that the integral of `1 - (η b) s` over `κ a` is zero. -/

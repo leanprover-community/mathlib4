@@ -7,11 +7,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Data.Nat.Digits.Defs
-
-import Mathlib.Algebra.Polynomial.EraseLead
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Tactic.Polynomial.Core
 
 /-!
 # A list of coefficients of a polynomial
@@ -189,10 +185,11 @@ noncomputable def ofCoeffList : List R → R[X]
   | [] => 0
   | c :: p => C c + X * ofCoeffList p
 
-@[simp]
+@[simp, polynomial_pre]
 theorem ofCoeffList_nil : ofCoeffList ([] : List R) = 0 := by
   simp [ofCoeffList]
 
+@[polynomial_pre]
 theorem ofCoeffList_cons (c : R) (p : List R) :
     ofCoeffList (c :: p) = C c + X * ofCoeffList p := by
   simp [ofCoeffList]
@@ -205,6 +202,25 @@ theorem coeff_ofCoeffList (l : List R) (i : ℕ) : (ofCoeffList l).coeff i = l.g
     cases i with
     | zero => simp [ofCoeffList_cons]
     | succ i => simp [ofCoeffList_cons, coeff_X_mul, ih]
+
+theorem natDegree_ofCoeffList_le (l : List R) : (ofCoeffList l).natDegree ≤ l.length - 1 := by
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro i hi
+  rw [coeff_ofCoeffList, List.getD_eq_getElem?_getD, List.getElem?_eq_none (by lia),
+    Option.getD_none]
+
+theorem coeff_ofCoeffList_length_sub_one (l : List R) :
+    (ofCoeffList l).coeff (l.length - 1) = l.getLastD 0 := by
+  cases l using List.reverseRecOn <;> simp
+
+theorem natDegree_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
+    (ofCoeffList l).natDegree = l.length - 1 :=
+  natDegree_eq_of_le_of_coeff_ne_zero (natDegree_ofCoeffList_le l)
+    (by rwa [coeff_ofCoeffList_length_sub_one])
+
+theorem leadingCoeff_ofCoeffList {l : List R} (h : l.getLastD 0 ≠ 0) :
+    (ofCoeffList l).leadingCoeff = l.getLastD 0 := by
+  rw [leadingCoeff, natDegree_ofCoeffList h, coeff_ofCoeffList_length_sub_one]
 
 @[simp]
 theorem ofCoeffList_reverse_coeffList (P : R[X]) : ofCoeffList P.coeffList.reverse = P := by

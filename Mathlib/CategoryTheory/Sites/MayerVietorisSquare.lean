@@ -14,9 +14,6 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 
 import Mathlib.CategoryTheory.Sites.Adjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mayer-Vietoris squares
 
@@ -120,7 +117,7 @@ set_option backward.isDefEq.respectTransparency false in
 a pullback square `sq` such that `sq.f₂₄` and `sq.f₃₄` are two monomorphisms
 which form a covering of `S.X₄`. -/
 @[simps! toSquare]
-noncomputable def mk_of_isPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃₄]
+noncomputable def mkOfIsPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃₄]
     (h₁ : sq.IsPullback) (h₂ : Sieve.ofTwoArrows sq.f₂₄ sq.f₃₄ ∈ J sq.X₄) :
     J.MayerVietorisSquare :=
   have : Mono sq.f₁₃ := h₁.mono_f₁₃
@@ -147,6 +144,12 @@ noncomputable def mk_of_isPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f�
         exact hm₁
       · rw [F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.right]
         exact hm₂)
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_isPullback := mkOfIsPullback
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_isPullback_toSquare := mkOfIsPullback_toSquare
 
 variable (S : J.MayerVietorisSquare)
 

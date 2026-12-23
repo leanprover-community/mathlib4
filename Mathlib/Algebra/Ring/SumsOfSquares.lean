@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.Subsemiring.Basic
 
 import Mathlib.Algebra.Ring.Parity -- Algebra.Group.Even can't prove `IsSquare 0` by simp
 import Mathlib.Tactic.ApplyFun
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Sums of squares

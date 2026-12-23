@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.SimpleRing.Basic
 
 import Mathlib.Order.CompleteLattice.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subfields
 
