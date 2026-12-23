@@ -48,8 +48,8 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
-* <https://en.wikipedia.org/wiki/Content_(measure_theory)>
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
+* {url}`https://en.wikipedia.org/wiki/Content_(measure_theory)`
 -/
 
 open scoped Finset
@@ -318,7 +318,7 @@ variable [S : MeasurableSpace G] [BorelSpace G]
 
 /-- For the outer measure coming from a content, all Borel sets are measurable. -/
 theorem borel_le_caratheodory : S ≤ μ.outerMeasure.caratheodory := by
-  rw [BorelSpace.measurable_eq (α := G)]
+  rw [BorelSpace.measurable_eq (X := G)]
   refine MeasurableSpace.generateFrom_le ?_
   intro U hU
   rw [μ.outerMeasure_caratheodory]

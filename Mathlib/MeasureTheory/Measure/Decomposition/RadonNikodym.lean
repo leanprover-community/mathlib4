@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Radon-Nikodym theorem
 

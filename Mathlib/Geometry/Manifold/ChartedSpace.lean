@@ -402,13 +402,13 @@ of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient 
 solves this problem. -/
 
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
 /-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i

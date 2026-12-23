@@ -8,9 +8,6 @@ module
 public import Mathlib.RepresentationTheory.FDRep
 public import Mathlib.RepresentationTheory.Rep.Res
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subspace of invariants a group representation
 
@@ -177,9 +174,12 @@ abbrev quotientToInvariants :
   ofQuotient (toInvariants ρ S) S
 
 /-- The intertwining map between the `G ⧸ S`-representation on the invariants of `ρ|_S` and `ρ`. -/
-abbrev quotientToInvariants_lift :
+abbrev quotientToInvariantsLift :
     Representation.IntertwiningMap (MonoidHom.comp (quotientToInvariants ρ S)
       (QuotientGroup.mk' _)) ρ := ⟨Submodule.subtype _, fun _ ↦ rfl⟩
+
+@[deprecated (since := "2026-12-21")]
+alias quotientToInvariants_lift := quotientToInvariantsLift
 
 end Subgroup
 end Invariants

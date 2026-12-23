@@ -11,12 +11,12 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 /-!
 # The Jacobi-Zariski exact sequence
 
-Given algebras $R \to S \to T$, the Jacobi-Zariski exact sequence is a long exact sequence
+Given algebras $`R \to S \to T`, the Jacobi-Zariski exact sequence is a long exact sequence
 relating the first homology of the naive cotangent complexes and the Kähler differentials of
 the respective algebras. It takes the form:
-$$
+$$`
 H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0
-$$
+`
 The maps in the sequence are
 
 * `Algebra.H1Cotangent.map`
@@ -31,22 +31,22 @@ The exactness lemmas are
 * `KaehlerDifferential.exact_mapBaseChange_map`
 * `KaehlerDifferential.map_surjective`
 
-When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
+When `T` is flat over `S`, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
 naturally extends via a base change map. The exactness lemma is
 `Algebra.Generators.H1Cotangent.exact_liftBaseChange_map_of_flat`. Globally, this extends
 the Jacobi-Zariski exact sequence to the left via a natural base change map, taking the form
-$$
+$$`
 T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})
-$$
+`
 The exactness lemma is `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat`.
 
 ## TODO
 
 The flatness assumption in `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat`
 is stronger than the `Tor`-vanishing conditions required in the full statement of
-[Stacks Project, 00S2], this should be refactored and generalized once more API
-for `Tor` modules is available.
+[Stacks 00S2](https://stacks.math.columbia.edu/tag/00S2), this should be refactored and
+generalized once more API for `Tor` modules is available.
 -/
 
 @[expose] public section
@@ -80,7 +80,7 @@ lemma Cotangent.surjective_map_ofComp :
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
   rw [← map_ofComp_ker Q P,
-    Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
+    Ideal.mem_map_iff_of_surjective (Q.ofComp P).toAlgHom.toRingHom] at this
   · obtain ⟨x, hx', rfl⟩ := this
     exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
   · exact toAlgHom_ofComp_surjective Q P
@@ -114,7 +114,7 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← RingHom.coe_coe, ← Ideal.map_mul,
+    rw [pow_two, ← map_ofComp_ker (P := P), ← AlgHom.coe_toRingHom, ← Ideal.map_mul,
       Ideal.mem_map_iff_of_surjective] at hx
     swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
@@ -132,12 +132,12 @@ lemma Cotangent.exact :
     refine (show Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ≤ _ from ?_) hz
     rw [Ideal.map_le_iff_le_comap]
     rintro w hw
-    simp only [AlgHom.toRingHom_eq_coe, Ideal.mem_comap, RingHom.coe_coe,
-      Submodule.mem_map, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.coe_subtype,
-      Subtype.exists, exists_and_right, exists_eq_right,
-      toExtension_Ring]
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Submodule.mem_map, Submodule.mem_comap,
+      Submodule.restrictScalars_mem, Submodule.coe_subtype, Subtype.exists, exists_and_right,
+      exists_eq_right, toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, AlgHom.coe_toRingHom,
+        Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl
@@ -492,7 +492,7 @@ private lemma auxMemKer (z : T ⊗[S] P.toExtension.H1Cotangent) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 open LinearMap in
-/-- When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
+/-- When `T` is flat over `S`, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
 naturally extends via a base change map. -/
 theorem exact_liftBaseChange_map_of_flat [Module.Flat S T] :
@@ -541,23 +541,23 @@ noncomputable
 def H1Cotangent.δ : H1Cotangent S T →ₗ[T] T ⊗[S] Ω[S⁄R] :=
   Generators.H1Cotangent.δ (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$, the sequence
-$H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R}$
+/-- Given algebras $`R \to S \to T`, the sequence
+$`H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R}`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_map_δ : Function.Exact (map R S T T) (δ R S T) :=
   Generators.H1Cotangent.exact_map_δ' (Generators.self S T)
     (Generators.self R S) (Generators.self R T) (Generators.defaultHom _ _)
 
-/-- Given algebras $R \to S \to T$, the sequence
-$H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R}$
+/-- Given algebras $`R \to S \to T`, the sequence
+$`H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R}`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_δ_mapBaseChange : Function.Exact (δ R S T) (mapBaseChange R S T) :=
   Generators.H1Cotangent.exact_δ_map (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$ and $T$ flat over $S$, the sequence
-$T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})$
+/-- Given algebras $`R \to S \to T` and `T` flat over `S`, the sequence
+$`T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_liftBaseChange_map_of_flat [Module.Flat S T] :
