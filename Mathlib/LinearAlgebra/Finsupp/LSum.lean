@@ -296,7 +296,7 @@ variable {γ : Type*} [Zero γ]
 
 section Finsupp
 
-@[deprecated "Eta expension" (since := "2026-12-21")]
+@[deprecated "Use `eta_expand`" (since := "2026-12-21")]
 theorem coe_finsupp_sum (t : ι →₀ γ) (g : ι → γ → M →ₛₗ[σ₁₂] M₂) :
     ⇑(t.sum g) = t.sum fun i d => g i d := rfl
 

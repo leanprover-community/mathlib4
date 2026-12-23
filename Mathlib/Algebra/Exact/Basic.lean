@@ -276,7 +276,7 @@ lemma exact_zero_iff_injective {M N : Type*} (P : Type*)
     [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
     [Module R P] (f : M →ₗ[R] N) :
     Function.Exact (0 : P → M) f ↔ Function.Injective f := by
-  rw [← FunLike.coe_zero (F := P →ₗ[R] M), exact_iff, ← ker_eq_bot, range_zero]
+  simp [Function.Exact, ← ker_eq_bot, Submodule.ext_iff]
 
 end Ring
 
@@ -285,7 +285,7 @@ lemma exact_zero_iff_surjective {M N : Type*} (P : Type*)
     [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
     [Module R P] (f : M →ₗ[R] N) :
     Function.Exact f (0 : N → P) ↔ Function.Surjective f := by
-  rw [← FunLike.coe_zero (F := N →ₗ[R] P), exact_iff, Eq.comm, ker_zero, range_eq_top]
+  simp [Function.Exact, ← range_eq_top, Submodule.ext_iff]
 
 end LinearMap
 

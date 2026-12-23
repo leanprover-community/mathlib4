@@ -130,7 +130,7 @@ open fwdDiff_aux
   simpa only [coe_fwdDiffₗ_pow] using map_sum (fwdDiffₗ M G h ^ n) f s
 
 section newton_formulae
-set_option trace.Tactic.norm_cast true in
+
 /--
 Express the `n`-th forward difference of `f` at `y` in terms of the values `f (y + k)`, for
 `0 ≤ k ≤ n`.
