@@ -166,15 +166,16 @@ def positive : ProperCone R E where
 end PositiveCone
 end ProperCone
 
-theorem zero_mem_of_nonempty_of_isClosed {R M : Type*} [Semiring R] [LinearOrder R]
+theorem zero_mem_of_nonempty_of_isClosed {R M S : Type*} [Semiring R] [LinearOrder R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R]
-    [DenselyOrdered R] [NoMaxOrder R] [ContinuousSMul R M] (C : SubMulAction { x : R // 0 < x } M)
+    [DenselyOrdered R] [NoMaxOrder R] [ContinuousSMul R M]
+    [SetLike S M] [SMulMemClass S { x : R // 0 < x } M] (C : S)
     (hne : (C : Set M).Nonempty) (hcl : IsClosed (C : Set M)) : 0 ∈ C := by
   obtain ⟨x, hx⟩ := hne
   have hfS : closure ((· • x : R → M) '' Set.Ioi 0) ⊆ C := by
     rw [hcl.closure_subset_iff]
     rintro _ ⟨_, h, rfl⟩
-    simpa using C.smul_mem ⟨_, h⟩ hx
+    simpa using SMulMemClass.smul_mem ⟨_, h⟩ hx
   exact hfS <| by simpa using
     ContinuousWithinAt.mem_closure_image (f := (· • x : R → M)) (x := 0) (by fun_prop) (by simp)
 
