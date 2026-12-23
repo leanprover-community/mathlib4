@@ -27,6 +27,7 @@ by doing `lift C to ProperCone R E using hC`.
 ## TODO
 
 The next steps are:
+
 * Add `ConvexConeClass` that extends `SetLike` and replace the below instance
 * Define primal and dual cone programs and prove weak duality.
 * Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
@@ -83,8 +84,7 @@ instance : SetLike (ProperCone R E) E where
 
 instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 
-@[ext]
-lemma ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
+@[ext] lemma ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
 
 lemma mem_toPointedCone : x ∈ C.toPointedCone ↔ x ∈ C := .rfl
 
