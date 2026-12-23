@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 
 ## Main results
 
-- `Ideal.quotientEquivPiSpan`: `S ⧸ I`, if `S` is finite free as a module over a PID `R`,
+* `Ideal.quotientEquivPiSpan`: `S ⧸ I`, if `S` is finite free as a module over a PID `R`,
   can be written as a product of quotients of `R` by principal ideals.
 -/
 

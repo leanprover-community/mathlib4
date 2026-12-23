@@ -10,8 +10,9 @@ public import Mathlib.CategoryTheory.Subobject.Basic
 /-!
 # Subobjects presheaf
 
-Following Section I.3 of [Sheaves in Geometry and Logic][MM92], we define the subobjects presheaf
-`Subobject.presheaf C` mapping any object `X` to its type of subobjects `Subobject X`.
+Following Section I.3 of {cite "maclanemoerdijk1992"}[Sheaves in Geometry and Logic], we define the
+subobjects presheaf `Subobject.presheaf C` mapping any object `X` to its type of subobjects
+`Subobject X`.
 
 ## Main definitions
 
@@ -23,8 +24,8 @@ Let `C` refer to a category with pullbacks.
 
 ## References
 
-* [S. MacLane and I. Moerdijk, *Sheaves in geometry and logic: A first introduction to topos
-  theory*][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in geometry and logic:
+  A first introduction to topos theory_]
 
 ## Tags
 

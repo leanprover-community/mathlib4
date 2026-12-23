@@ -16,7 +16,7 @@ For example, `K[x]` might not include `x⁻¹`.
 
 ## Notation
 
-- `F⟮α⟯`: adjoin a single element `α` to `F` (in scope `IntermediateField`).
+* `F⟮α⟯`: adjoin a single element `α` to `F` (in scope `IntermediateField`).
 -/
 
 @[expose] public section
@@ -229,7 +229,7 @@ theorem botEquiv_symm (x : F) : (botEquiv F E).symm x = algebraMap F _ x :=
   rfl
 
 noncomputable instance algebraOverBot : Algebra (⊥ : IntermediateField F E) F :=
-  (IntermediateField.botEquiv F E).toAlgHom.toRingHom.toAlgebra
+  (IntermediateField.botEquiv F E).toAlgHom.toAlgebra
 
 theorem coe_algebraMap_over_bot :
     (algebraMap (⊥ : IntermediateField F E) F : (⊥ : IntermediateField F E) → F) =
@@ -244,9 +244,11 @@ instance isScalarTower_over_bot : IsScalarTower (⊥ : IntermediateField F E) F 
       rw [coe_algebraMap_over_bot, (botEquiv F E).apply_symm_apply, botEquiv_symm,
         IsScalarTower.algebraMap_apply F (⊥ : IntermediateField F E) E])
 
-/-- The top `IntermediateField` is isomorphic to the field.
+/--
+The top `IntermediateField` is isomorphic to the field.
 
-This is the intermediate field version of `Subalgebra.topEquiv`. -/
+This is the intermediate field version of `Subalgebra.topEquiv`.
+-/
 @[simps!]
 def topEquiv : (⊤ : IntermediateField F E) ≃ₐ[F] E :=
   Subalgebra.topEquiv
@@ -637,7 +639,8 @@ variable {A B C : Type*} [Field A] [Field B] [Field C] [Algebra A B] [Algebra B 
 
 /-- Ring homomorphism between `A⟮b⟯` and `A⟮↑b⟯`. -/
 def RingHom.adjoinAlgebraMap : A⟮b⟯ →+* A⟮((algebraMap B C) b)⟯ :=
-  RingHom.codRestrict (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
+  RingHom.codRestrict
+    (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
     (fun x ↦ by
       rw [show (algebraMap B C) b = (Algebra.ofId B C).restrictScalars A b by rfl,
         ← Set.image_singleton, ← IntermediateField.adjoin_map A {b}]
@@ -687,12 +690,14 @@ section Induction
 
 variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
 
-/-- An intermediate field `S` is finitely generated if there exists `t : Finset E` such that
+/--
+An intermediate field `S` is finitely generated if there exists `t : Finset E` such that
 `IntermediateField.adjoin F t = S`.
 
 We use the class `Algebra.EssFiniteType F E` instead of `(⊤ : IntermediateField F E).FG` to say that
 `E` is finitely generated as an `F` extension.
-See `IntermediateField.fg_top_iff`. -/
+See `IntermediateField.fg_top_iff`.
+-/
 @[stacks 09FZ "second part"]
 def FG (S : IntermediateField F E) : Prop :=
   ∃ t : Finset E, adjoin F ↑t = S
