@@ -498,7 +498,7 @@ end Field
 This section contains lemmas about the rank of `Matrix.transpose` and `Matrix.conjTranspose`.
 -/
 
-private lemma eRank_transpose_map_le {S F : Type*} [DivisionRing R] [Semiring S]
+private lemma eRank_map_transpose_le {S F : Type*} [DivisionRing R] [Semiring S]
     [StrongRankCondition S] [FunLike F R S] [AddMonoidHomClass F R S]
     (A : Matrix m n R) (e : F) (he : ∀ x y, e (x * y) = e y * e x) :
     (Aᵀ.map e).eRank ≤ A.eRank := by
@@ -535,21 +535,21 @@ private lemma eRank_transpose_map_le {S F : Type*} [DivisionRing R] [Semiring S]
     _ = A.eRank := rfl
 
 @[simp]
-theorem eRank_transpose_map_op [DivisionRing R] (A : Matrix m n R) :
+theorem eRank_map_transpose_op [DivisionRing R] (A : Matrix m n R) :
     (Aᵀ.map MulOpposite.op).eRank = A.eRank :=
-  le_antisymm (eRank_transpose_map_le A MulOpposite.opAddEquiv (fun _ _ ↦ rfl))
-    (eRank_transpose_map_le (Aᵀ.map MulOpposite.op) MulOpposite.opAddEquiv.symm
+  le_antisymm (eRank_map_transpose_le A MulOpposite.opAddEquiv (fun _ _ ↦ rfl))
+    (eRank_map_transpose_le (Aᵀ.map MulOpposite.op) MulOpposite.opAddEquiv.symm
       (fun _ _ ↦ rfl))
 
 @[simp]
-theorem rank_transpose_map_op [DivisionRing R] (A : Matrix m n R) :
+theorem rank_map_transpose_op [DivisionRing R] (A : Matrix m n R) :
     (Aᵀ.map MulOpposite.op).rank = A.rank := by
-  rw [← eRank_toNat_eq_rank, eRank_transpose_map_op]; rfl
+  rw [← eRank_toNat_eq_rank, eRank_map_transpose_op]; rfl
 
 @[simp]
 theorem eRank_transpose [Field R] (A : Matrix m n R) : Aᵀ.eRank = A.eRank :=
-  le_antisymm (eRank_transpose_map_le A (AddMonoidHom.id R) mul_comm)
-    (eRank_transpose_map_le Aᵀ (AddMonoidHom.id R) mul_comm)
+  le_antisymm (eRank_map_transpose_le A (AddMonoidHom.id R) mul_comm)
+    (eRank_map_transpose_le Aᵀ (AddMonoidHom.id R) mul_comm)
 
 @[simp]
 theorem rank_transpose [Field R] (A : Matrix m n R) : Aᵀ.rank = A.rank := by
