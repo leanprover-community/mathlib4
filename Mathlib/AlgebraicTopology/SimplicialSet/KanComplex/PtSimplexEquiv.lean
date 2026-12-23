@@ -13,10 +13,31 @@ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
 /-!
 # Equivalence relations between pointed simplices
 
+Let `X` be a Kan complex, `n : ℕ` and `x : X _⦋0⦌`. Let `p` and `q`
+be two terms in `X.PtSimplex n x`, i.e.  `p` and `q` correspond to
+morphisms `Δ[n] ⟶ X` which are constant with value `x` on the boundary.
+There are different ways to describe the homotopy relation between `p`
+and `q`:
+- `SSet.PtSimplex.Homotopy p q` (which is defined in this file):
+  this involves a morphism `Δ[n] ⊗ Δ[1] ⟶ X` which can be thought of
+  as a `1`-parameter family of morphisms `Δ[n] ⟶ X` (all constant on
+  the boundary) which moves from `p` to `q`;
+- `SSet.PtSimplex.RelStruct p q i` (for any `i : Fin (n + 1))`:
+  this is given by a morphism `Δ[n + 1] ⟶ X` which restricts
+  to `p` on the `i.castSucc`th face, to `q` on the `i.succ`th face,
+  and to the constant map on the other faces.
+  (`SSet.PtSimplex.RelStruct₀` is the particular case `i := 0`)
+
+We show that for any `i : Fin (n + 1)`, `SSet.PtSimplex.RelStruct`
+defines an equivalence relation on `X.PtSimplex n x`, and that
+the existence of such a structure for any `i` is equivalent
+to the existence of a `SSet.PtSimplex.Homotopy` structure,
+see `SSet.PtSimplex.Homotopy.relStruct₀`, `SSet.PtSimplex.RelStruct₀.homotopy`,
+`SSet.PtSimplex.RelStruct₀.relStruct` and `SSet.PtSimplex.RelStruct.relStruct₀`.
 
 -/
 
-@[expose] public section
+public section
 
 universe u
 
@@ -41,7 +62,6 @@ open MulStruct
 variable [KanComplex X]
 
 /-- The symmetry of `RelStruct`. -/
-@[no_expose]
 noncomputable def symm {p q : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStruct p q i) :
     RelStruct q p i := by
   obtain _ | n  := n
@@ -55,7 +75,6 @@ noncomputable def symm {p q : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStruct 
         (mulOneEqSymm (relStructSuccEquivMulStruct h))⟩
 
 /-- The transivitiy of `RelStruct`. -/
-@[no_expose]
 noncomputable def trans {p q r : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStruct p q i)
     (h' : RelStruct q r i) : RelStruct p r i := by
   obtain _ | n := n
@@ -72,7 +91,6 @@ noncomputable def trans {p q r : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStru
         (relStructSuccEquivMulStruct h))⟩
 
 /-- A `RelStruct p q i.succ` structure deduced from a `RelStruct p q i.castSucc` structure. -/
-@[no_expose]
 noncomputable def succ {p q : X.PtSimplex n x} {i : Fin n} (h : RelStruct p q i.castSucc) :
     RelStruct p q i.succ := by
   obtain _ | n := n
@@ -82,7 +100,6 @@ noncomputable def succ {p q : X.PtSimplex n x} {i : Fin n} (h : RelStruct p q i.
       (mulOneEqOfOneMulEq (relStructCastSuccEquivMulStruct h.symm))
 
 /-- A `RelStruct p q i.castSucc` structure deduced from a `RelStruct p q i.succ` structure. -/
-@[no_expose]
 noncomputable def ofSucc {p q : X.PtSimplex n x} {i : Fin n} (h : RelStruct p q i.succ) :
     RelStruct p q i.castSucc := by
   obtain _ | n := n
@@ -92,7 +109,6 @@ noncomputable def ofSucc {p q : X.PtSimplex n x} {i : Fin n} (h : RelStruct p q 
       ((oneMulEqOfMulOneEq (relStructSuccEquivMulStruct h.symm)))
 
 /-- A `RelStruct₀ p q` structure deduced from a `RelStruct p q i` structure. -/
-@[no_expose]
 noncomputable def relStruct₀ {p q : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStruct p q i) :
     RelStruct₀ p q := by
   induction i using Fin.induction  with
@@ -132,6 +148,7 @@ end RelStruct₀
 namespace Homotopy
 
 /-- In dimension zero, the homotopy relation on `SSet.PtSimplex` is given by edges. -/
+@[expose]
 def equiv₀ {p q : X.PtSimplex 0 x} :
     Homotopy p q ≃ Edge ((equiv₀ x) p) ((equiv₀ x) q) where
   toFun h :=
@@ -186,7 +203,7 @@ variable {p q : X.PtSimplex (n + 1) x} (h : Homotopy p q)
 /-- Intermediate elements in `X.PtSimplex (n + 1) x` that are given by
 a homotopy between elements in `X.PtSimplex (n + 1) x`. -/
 @[simps]
-noncomputable def src (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
+private noncomputable def src (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
   map := stdSimplex.δ i.castSucc ≫ prodStdSimplex₁.ι i ≫ h.h
   comm := by
     ext j : 1
@@ -204,7 +221,7 @@ noncomputable def src (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
             h.δ_ι_h_eq_const_of_gt .., comp_const]
 
 @[simps, inherit_doc src]
-noncomputable def tgt (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
+private noncomputable def tgt (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
   map := stdSimplex.δ i.succ ≫ prodStdSimplex₁.ι i ≫ h.h
   comm := by
     ext j : 1
@@ -224,17 +241,17 @@ noncomputable def tgt (i : Fin (n + 2)) : X.PtSimplex (n + 1) x where
             h.δ_ι_h_eq_const_of_gt .., comp_const]
 
 @[simp]
-lemma src_zero : src h 0 = q := by
+private lemma src_zero : src h 0 = q := by
   ext : 1
   simp [prodStdSimplex₁.δ_ι_zero_assoc]
 
-lemma src_succ (i : Fin (n + 1)) :
+private lemma src_succ (i : Fin (n + 1)) :
     src h i.succ = tgt h i.castSucc := by
   ext : 1
   simp [prodStdSimplex₁.δ_succ_castSucc_ι_succ_assoc]
 
 @[simp]
-lemma tgt_last :
+private lemma tgt_last :
     tgt h (Fin.last _) = p := by
   ext : 1
   simp [prodStdSimplex₁.δ_ι_last_assoc]
@@ -244,7 +261,7 @@ and `i : Fin (n + 2)`, this is a `RelStruct` structure obtained by considering
 the restriction of the map `h.h : Δ[n + 1] ⊗ Δ[1] ⟶ X` to the `i`th
 nondegenerate `(n + 2)`-simplex of `Δ[n + 1] ⊗ Δ[1]`. -/
 @[simps]
-noncomputable def ρ (i : Fin (n + 2)) : RelStruct (src h i) (tgt h i) i where
+private noncomputable def ρ (i : Fin (n + 2)) : RelStruct (src h i) (tgt h i) i where
   map := prodStdSimplex₁.ι i ≫ h.h
   δ_castSucc_map := rfl
   δ_succ_map := rfl
@@ -256,7 +273,6 @@ end relStruct₀
 open relStruct₀ in
 /-- Given `p` and `q` in `X.PtSimplex n x`, this is a choice of map
 `Homotopy p q → RelStruct₀ p q`. -/
-@[no_expose]
 noncomputable def relStruct₀ [KanComplex X] {p q : X.PtSimplex n x} (h : Homotopy p q) :
     RelStruct₀ p q := by
   obtain _ | n := n
@@ -268,14 +284,6 @@ noncomputable def relStruct₀ [KanComplex X] {p q : X.PtSimplex n x} (h : Homot
     simpa using (this (Fin.last _)).symm
 
 end Homotopy
-
--- to be moved
-@[simp, grind =] theorem cases_one {n : ℕ} {motive : Fin (n + 2) → Sort _} {zero succ} :
-  Fin.cases (motive := motive) zero succ 1 = succ 0 := rfl
-
--- to be moved
-@[simp, grind =] theorem cases_last {n : ℕ} {motive : Fin (n + 2) → Sort _} {zero succ} :
-  Fin.cases (motive := motive) zero succ (Fin.last _) = succ (Fin.last _) := rfl
 
 /-- Given `p` and `q` in `X.PtSimplex n x`, this is a choice of map
 `RelStruct₀ p q → Homotopy p q`. -/
@@ -317,10 +325,15 @@ noncomputable def RelStruct₀.homotopy [KanComplex X]
             · simp [dsimp% stdSimplex.δ_comp_σ_of_gt_assoc hij]
     }⟩)
 
+/-- Given `p` and `q` in `X.PtSimplex n x`, and `i : Fin (n + 1)`,
+this is a choice of map `RelStruct p q i → Homotopy p q`. -/
+noncomputable def RelStruct.homotopy [KanComplex X]
+    {p q : X.PtSimplex n x} {i : Fin (n + 1)} (h : RelStruct p q i) : Homotopy p q :=
+  h.relStruct₀.homotopy
+
 /-- Up to homotopy (expressed here using `PtSimplex.RelStruct₀`),
 the multiplication on the homotopy groups of Kan complexes (which is done in the file
 `Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/HomotopyGroup.lean`) is well defined. -/
-@[no_expose]
 noncomputable def MulStruct.unique
     [KanComplex X] {p₀₁ p₁₂ p₀₂ p₀₁' p₁₂' p₀₂' : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : MulStruct p₀₁ p₁₂ p₀₂ i)
@@ -334,7 +347,6 @@ noncomputable def MulStruct.unique
 
 /-- From a `MulStruct p₀₁ p₁₂ p₀₂ i` structure for a Kan complex, one may obtain
 a `MulStruct p₀₁ p₁₂ p₀₂' i` structure when `p₀₂` and `p₀₂'` are homotopic. -/
-@[no_expose]
 noncomputable def MulStruct.unique'
     [KanComplex X] {p₀₁ p₁₂ p₀₂ p₀₂' : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : MulStruct p₀₁ p₁₂ p₀₂ i) (h₀₂ : RelStruct₀ p₀₂ p₀₂') :
