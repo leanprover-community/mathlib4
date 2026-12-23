@@ -6364,6 +6364,7 @@ public import Mathlib.Order.CountableSupClosed
 public import Mathlib.Order.Cover
 public import Mathlib.Order.DeMorgan.Basic
 public import Mathlib.Order.DeMorgan.Heyting
+public import Mathlib.Order.DeMorgan.Lemmas
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder
