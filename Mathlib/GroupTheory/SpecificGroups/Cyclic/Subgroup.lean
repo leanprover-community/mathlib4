@@ -335,6 +335,16 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
 
 end
 
+@[to_additive]
+lemma IsCyclic.powers_bijective [Finite G] {g : G} (h : Subgroup.zpowers g = ⊤)
+    {n : ℕ} (h_ord : Nat.card G = n) :
+    Function.Bijective fun (x : Finset.range n) ↦ g ^ (↑x : ℕ) := by
+  refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun a b h1 ↦ ?_, ?_⟩
+  · simp only [pow_inj_mod, orderOf_eq_card_of_zpowers_eq_top h, h_ord] at h1
+    repeat rw [Nat.mod_eq_of_lt (by grind)] at h1
+    simp_all only [SetLike.coe_eq_coe]
+  · rw [h_ord, Nat.card_eq_finsetCard, Finset.card_range]
+
 end Cyclic
 
 end
