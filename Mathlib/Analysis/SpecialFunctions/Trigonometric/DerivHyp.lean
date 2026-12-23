@@ -18,7 +18,8 @@ import Mathlib.Order.Monotone.Odd
 ## Main statements
 
 The differentiability of the hyperbolic trigonometric functions is proved, and their derivatives are
-computed.
+computed. The file also contains monotonicity and sign results for the real hyperbolic functions,
+and the limits of `Real.tanh` at `±∞`.
 
 ## Tags
 
@@ -471,6 +472,68 @@ theorem self_lt_sinh_iff : x < sinh x ↔ 0 < x :=
 @[simp]
 theorem sinh_lt_self_iff : sinh x < x ↔ x < 0 :=
   lt_iff_lt_of_le_iff_le self_le_sinh_iff
+
+/-- `tanh` is strictly monotone. -/
+@[gcongr]
+theorem tanh_strictMono : StrictMono tanh := fun x y h ↦ by
+  rwa [tanh_eq_sinh_div_cosh, tanh_eq_sinh_div_cosh, div_lt_div_iff₀ (cosh_pos x) (cosh_pos y),
+    ← sub_pos, mul_comm (sinh x), ← sinh_sub, sinh_pos_iff, sub_pos]
+
+@[simp]
+theorem tanh_inj : tanh x = tanh y ↔ x = y :=
+  tanh_strictMono.injective.eq_iff
+
+@[simp, gcongr]
+theorem tanh_le_tanh : tanh x ≤ tanh y ↔ x ≤ y :=
+  tanh_strictMono.le_iff_le
+
+@[simp]
+theorem tanh_lt_tanh : tanh x < tanh y ↔ x < y :=
+  tanh_strictMono.lt_iff_lt
+
+@[simp]
+theorem tanh_eq_zero : tanh x = 0 ↔ x = 0 :=
+  tanh_strictMono.injective.eq_iff' tanh_zero
+
+@[simp]
+theorem tanh_pos_iff : 0 < tanh x ↔ 0 < x := by simpa only [tanh_zero] using @tanh_lt_tanh 0 x
+
+@[simp]
+theorem tanh_nonpos_iff : tanh x ≤ 0 ↔ x ≤ 0 := by simpa only [tanh_zero] using @tanh_le_tanh x 0
+
+@[simp]
+theorem tanh_neg_iff : tanh x < 0 ↔ x < 0 := by simpa only [tanh_zero] using @tanh_lt_tanh x 0
+
+@[simp]
+theorem tanh_nonneg_iff : 0 ≤ tanh x ↔ 0 ≤ x := by simpa only [tanh_zero] using @tanh_le_tanh 0 x
+
+section Limits
+
+open Filter
+
+/-- `tanh` tends to `1` at `+∞`. -/
+theorem tendsto_tanh_atTop : Tendsto tanh atTop (𝓝 1) := by
+  refine tendsto_sub_nhds_zero_iff.1 ?_
+  have h : Tendsto (fun x ↦ exp (-x) / cosh x) atTop (𝓝 0) :=
+    squeeze_zero (fun x ↦ by positivity) (fun x ↦ div_le_self (exp_pos _).le (one_le_cosh x))
+      tendsto_exp_neg_atTop_nhds_zero
+  simpa only [tanh_eq_sinh_div_cosh, div_sub_one (cosh_pos _).ne', sinh_sub_cosh, neg_div,
+    neg_zero] using h.neg
+
+/-- `tanh` tends to `1` from below at `+∞`. -/
+theorem tendsto_tanh_atTop_nhdsLT : Tendsto tanh atTop (𝓝[<] 1) :=
+  tendsto_nhdsWithin_iff.2 ⟨tendsto_tanh_atTop, .of_forall tanh_lt_one⟩
+
+/-- `tanh` tends to `-1` at `-∞`. -/
+theorem tendsto_tanh_atBot : Tendsto tanh atBot (𝓝 (-1)) := by
+  simpa only [Function.comp_def, tanh_neg, neg_neg]
+    using (tendsto_tanh_atTop.comp tendsto_neg_atBot_atTop).neg
+
+/-- `tanh` tends to `-1` from above at `-∞`. -/
+theorem tendsto_tanh_atBot_nhdsGT : Tendsto tanh atBot (𝓝[>] (-1)) :=
+  tendsto_nhdsWithin_iff.2 ⟨tendsto_tanh_atBot, .of_forall neg_one_lt_tanh⟩
+
+end Limits
 
 theorem coth_gt_one {x : ℝ} (hx : 0 < x) : 1 < coth x := by
   rw [coth_eq_cosh_div_sinh]
