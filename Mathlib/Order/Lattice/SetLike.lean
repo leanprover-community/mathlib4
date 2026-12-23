@@ -62,7 +62,7 @@ instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Max A] [IsMemSup A] :
   sup_le := by membership
 
 instance [Membership B A] [PartialOrder A] [IsMemLE A B]
-    [Min A] [IsMemInf A B] [Max A] [IsMemSup A B] : DistribLattice A where
+    [Min A] [IsMemInf A] [Max A] [IsMemSup A] : DistribLattice A where
   le_sup_inf := by membership
 
 /--
