@@ -84,7 +84,7 @@ lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra R K]
 variable [hp : Fact p.Prime]
 
 lemma isMonicOfDegree_artinSchreier (a : R) : (artinSchreier a).IsMonicOfDegree p := by
-  have h1 := hp.elim.one_lt
+  have := hp.elim.one_lt
   have := ExpChar.nontrivial R p
   rw [artinSchreier_def p]
   constructor
