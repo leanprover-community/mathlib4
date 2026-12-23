@@ -5,8 +5,8 @@ Authors: Johan Commelin, Filippo A. E. Nuccio, Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
 /-!
 # Functoriality of the prime spectrum
@@ -17,7 +17,6 @@ In this file we define the induced map on prime spectra induced by a ring homomo
 
 * `PrimeSpectrum.comap`: The induced map on prime spectra by a ring homomorphism. The proof that
   it is continuous is in `Mathlib/RingTheory/Spectrum/Prime/Topology.lean`.
-
 -/
 
 @[expose] public section
@@ -86,12 +85,10 @@ def comapEquiv (e : R ≃+* S) : PrimeSpectrum R ≃o PrimeSpectrum S where
   toFun := comap e.symm.toRingHom
   invFun := comap e.toRingHom
   left_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp]
+    rw [← comap_comp_apply, RingEquiv.symm_comp]
     rfl
   right_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.comp_symm]
+    rw [← comap_comp_apply, RingEquiv.comp_symm]
     rfl
   map_rel_iff' {I J} := Ideal.comap_le_comap_iff_of_surjective _ e.symm.surjective ..
 
@@ -115,15 +112,12 @@ lemma sigmaToPi_apply (i : ι) (p : PrimeSpectrum (R i)) :
     sigmaToPi R ⟨i, p⟩ = comap (Pi.evalRingHom R i) p :=
   rfl
 
-@[deprecated (since := "2026-04-17")]
-alias coe_sigmaToPi_asIdeal := sigmaToPi_apply
-
 theorem sigmaToPi_injective : (sigmaToPi R).Injective := fun ⟨i, p⟩ ⟨j, q⟩ eq ↦ by
   classical
   obtain rfl | ne := eq_or_ne i j
   · congr; ext x
     simpa using congr(Function.update (0 : ∀ i, R i) i x ∈ $(eq).asIdeal)
-  · refine (p.1.ne_top_iff_one.mp p.2.ne_top ?_).elim
+  · refine (p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top ?_).elim
     have : Function.update (1 : ∀ i, R i) j 0 ∈ (sigmaToPi R ⟨j, q⟩).asIdeal := by simp
     simpa [← eq, Function.update_of_ne ne]
 
@@ -152,7 +146,7 @@ theorem exists_maximal_notMem_range_sigmaToPi_of_infinite :
   refine ⟨I, max, fun ⟨⟨i, p⟩, eq⟩ ↦ ?_⟩
   -- then I is not in the range of `sigmaToPi`
   have : ⇑(DFinsupp.single i 1) ∉ (sigmaToPi R ⟨i, p⟩).asIdeal := by
-    simpa using p.1.ne_top_iff_one.mp p.2.ne_top
+    simpa using p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top
   rw [eq] at this
   exact this (le ⟨.single i 1, rfl⟩)
 

@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Order.Star.Pi
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
@@ -25,11 +24,9 @@ vectors `v w : n → R` to the sum of the entrywise products `v i * w i`.
 ## Tags
 
 matrix
-
 -/
 
 public section
-
 
 variable {m n p R : Type*}
 

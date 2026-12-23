@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
 import Mathlib.Analysis.Complex.HalfPlane
 
 /-!
@@ -18,9 +18,7 @@ import Mathlib.Analysis.Complex.HalfPlane
 * We show that the `LSeries` of `f` is differentiable at `s` when `re s` is greater than
   the abscissa of absolute convergence of `f` (`LSeries.hasDerivAt`) and that its derivative
   there is the negative of the `LSeries` of the point-wise product `log * f` (`LSeries.deriv`).
-
 * We prove similar results for iterated derivatives (`LSeries.iteratedDeriv`).
-
 * We use this to show that `LSeries f` is holomorphic on the right half-plane of
   absolute convergence (`LSeries.analyticOnNhd`).
 

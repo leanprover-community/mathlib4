@@ -17,7 +17,6 @@ with nonempty index type have the same characteristic.
 
 public section
 
-
 namespace Matrix
 
 variable {n : Type*} {R : Type*} [DecidableEq n] [Nonempty n] [AddMonoidWithOne R]
@@ -29,7 +28,7 @@ instance instCharP (p : ℕ) [CharP R p] : CharP (Matrix n n R) p where
 instance instCharZero [CharZero R] : CharZero (Matrix n n R) where
   cast_injective _ _ h := by
     inhabit n
-    simpa [natCast_apply] using congr($h default default)
+    simpa [Matrix.natCast_apply] using congr($h default default)
 
 instance instExpChar : ∀ {p} [ExpChar R p], ExpChar (Matrix n n R) p
   | _, @ExpChar.zero _ _ _ => .zero

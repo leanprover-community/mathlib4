@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Join
+
+import Mathlib.Analysis.Convex.Combination
 
 /-!
 # Stone's separation theorem
@@ -20,7 +21,6 @@ complement is convex.
 -/
 
 public section
-
 
 open Set
 

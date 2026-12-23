@@ -6,6 +6,7 @@ Authors: Yury Kudryashov, Sébastien Gouëzel
 module
 
 public import Mathlib.Order.Bounds.Basic
+
 import Mathlib.Order.Interval.Set.LinearOrder
 
 /-!
@@ -18,7 +19,6 @@ set.
 -/
 
 public section
-
 
 open Set
 

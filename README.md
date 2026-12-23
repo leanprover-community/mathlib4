@@ -1,10 +1,10 @@
 # mathlib4
 
 ![GitHub CI](https://github.com/leanprover-community/mathlib4/actions/workflows/build.yml/badge.svg?branch=master)
-[![Bors enabled](https://raw.githubusercontent.com/bors-ng/bors-ng.github.io/refs/heads/master/images/badge_small.svg)](https://mathlib-bors-ca18eefec4cb.herokuapp.com/repositories/16)
+[![Bors enabled](https://raw.githubusercontent.com/bors-ng/bors-ng.github.io/refs/heads/master/images/badge_small.svg)](https://bors.mathlib.org/repositories/16)
 [![project chat](https://img.shields.io/badge/zulip-join_chat-brightgreen.svg)](https://leanprover.zulipchat.com)
 
-[Mathlib](https://leanprover-community.github.io) is a user maintained library for the [Lean theorem prover](https://leanprover.github.io).
+[Mathlib](https://leanprover-community.github.io) is a user maintained library for the [Lean theorem prover](https://lean-lang.org/).
 It contains both programming infrastructure and mathematics,
 as well as tactics that use the former and allow to develop the latter.
 
@@ -101,17 +101,6 @@ lake build Mathlib:docs
 The last step may take a while (>20 minutes).
 The HTML files can then be found in `.lake/build/doc`.
 
-## Transitioning from Lean 3
-
-For users familiar with Lean 3 who want to get up to speed in Lean 4 and migrate their existing
-Lean 3 code we have:
-
-- A [survival guide](https://github.com/leanprover-community/mathlib4/wiki/Lean-4-survival-guide-for-Lean-3-users)
-  for Lean 3 users
-- [Instructions to run `mathport`](https://github.com/leanprover-community/mathport#running-on-a-project-other-than-mathlib)
-  on a project other than mathlib. `mathport` is the tool the community used to port the entirety
-  of `mathlib` from Lean 3 to Lean 4.
-
 ### Dependencies
 
 If you are a mathlib contributor and want to update dependencies, use `lake update`,
@@ -138,7 +127,7 @@ For a list containing more detailed information, see https://leanprover-communit
 * Floris van Doorn (@fpvandoorn): measure theory, model theory, tactics
 * Frédéric Dupuis (@dupuisf): linear algebra, functional analysis
 * Sébastien Gouëzel (@sgouezel): topology, calculus, geometry, analysis, measure theory
-* Markus Himmel (@TwoFX): category theory
+* Julia Himmel (@TwoFX): category theory
 * Yury G. Kudryashov (@urkud): analysis, topology, measure theory
 * Robert Y. Lewis (@robertylewis): tactics, documentation
 * Jireh Loreaux (@j-loreaux): analysis, topology, operator algebras

@@ -5,10 +5,10 @@ Authors: Johan Commelin
 -/
 module
 
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.MvPolynomial.Polynomial
 public import Mathlib.Algebra.MvPolynomial.Rename
+
+import Mathlib.Algebra.MvPolynomial.Polynomial
+import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Function extensionality for multivariate polynomials
@@ -20,7 +20,6 @@ if they are equal upon evaluating them on an arbitrary assignment of the variabl
 
 * `MvPolynomial.funext`: two polynomials `φ ψ : MvPolynomial σ R`
   over an infinite integral domain `R` are equal if `eval x φ = eval x ψ` for all `x : σ → R`.
-
 -/
 
 public section

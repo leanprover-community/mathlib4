@@ -5,9 +5,9 @@ Authors: Eric Wieser
 -/
 module
 
-import Mathlib.Init
 public import Qq
-import Qq.Typ
+
+import Mathlib.Init
 
 /-! # Helpers to invoke functions involving algebra at tactic time
 

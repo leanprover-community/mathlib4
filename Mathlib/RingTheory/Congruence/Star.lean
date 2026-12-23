@@ -6,7 +6,6 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.Star.Basic
-import Mathlib.Data.Finset.Attr
 public import Mathlib.RingTheory.Congruence.Defs
 
 /-!
