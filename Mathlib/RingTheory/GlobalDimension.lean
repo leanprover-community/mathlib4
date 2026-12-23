@@ -88,7 +88,7 @@ lemma globalDimension_eq_biSup_module_finite_projectiveDimension [Small.{v} R] :
     globalDimension.{v} R =
       ⨆ (M : ModuleCat.{v} R), ⨆ (_ : Module.Finite R M), projectiveDimension.{v} M := by
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp only [le_bot_iff, globalDimension_eq_bot_iff, iSup_eq_bot,
@@ -100,7 +100,7 @@ lemma globalDimension_eq_biSup_module_finite_projectiveDimension [Small.{v} R] :
 lemma globalDimension_eq_iSup_injectiveDimension [Small.{v} R] : globalDimension.{v} R =
     ⨆ (M : ModuleCat.{v} R), injectiveDimension.{v} M := by
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp only [le_bot_iff, globalDimension_eq_bot_iff, iSup_eq_bot,
@@ -174,25 +174,25 @@ lemma globalDimension_localization_le [Small.{v} R] (S : Submonoid R) :
 
 lemma globalDimension_eq_iSup_loclization_prime [Small.{v} R] [IsNoetherianRing R] :
     globalDimension.{v} R =
-    ⨆ (p : PrimeSpectrum R), globalDimension.{v} (Localization.AtPrime p.1) := by
+    ⨆ (p : PrimeSpectrum R), globalDimension.{v} (Localization.AtPrime p.asIdeal) := by
   apply le_antisymm
   · simp only [globalDimension_eq_biSup_module_finite_projectiveDimension, iSup_le_iff]
     intro M fin
     simp only [M.projectiveDimension_eq_iSup_localizedModule_prime, iSup_le_iff]
     intro p
-    exact (le_iSup _ (M.localizedModule p.1.primeCompl)).trans
-      (le_iSup (fun (p : PrimeSpectrum R) ↦ globalDimension (Localization.AtPrime p.1)) p)
-  · exact iSup_le_iff.mpr (fun p ↦ globalDimension_localization_le p.1.primeCompl)
+    exact (le_iSup _ (M.localizedModule p.asIdeal.primeCompl)).trans
+      (le_iSup (fun (p : PrimeSpectrum R) ↦ globalDimension (Localization.AtPrime p.asIdeal)) p)
+  · exact iSup_le_iff.mpr (fun p ↦ globalDimension_localization_le p.asIdeal.primeCompl)
 
 lemma globalDimension_eq_iSup_loclization_maximal [Small.{v} R] [IsNoetherianRing R] :
     globalDimension.{v} R =
-    ⨆ (p : MaximalSpectrum R), globalDimension.{v} (Localization.AtPrime p.1) := by
+    ⨆ (p : MaximalSpectrum R), globalDimension.{v} (Localization.AtPrime p.asIdeal) := by
   apply le_antisymm
   · simp only [globalDimension_eq_biSup_module_finite_projectiveDimension, iSup_le_iff]
     intro M fin
     simp only [M.projectiveDimension_eq_iSup_localizedModule_maximal, iSup_le_iff]
-    exact fun m ↦ (le_iSup _ (M.localizedModule m.1.primeCompl)).trans
-      (le_iSup (fun (p : MaximalSpectrum R) ↦ globalDimension (Localization.AtPrime p.1)) m)
-  · exact iSup_le_iff.mpr (fun m ↦ globalDimension_localization_le m.1.primeCompl)
+    exact fun m ↦ (le_iSup _ (M.localizedModule m.asIdeal.primeCompl)).trans
+      (le_iSup (fun (p : MaximalSpectrum R) ↦ globalDimension (Localization.AtPrime p.asIdeal)) m)
+  · exact iSup_le_iff.mpr (fun m ↦ globalDimension_localization_le m.asIdeal.primeCompl)
 
 end GlobalDimension
