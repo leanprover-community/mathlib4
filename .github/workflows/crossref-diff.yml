@@ -141,39 +141,23 @@ jobs:
           BASE_REF: ${{ steps.pr.outputs.base-ref }}
         run: |
           set -euo pipefail
-          # Prints the newest successful push build of the merge-base on branch `$1`
-          # that still carries its `import-graph` artifact, or nothing. Expired
-          # artifacts stay listed with `expired: true`, and downloading one fails.
-          # An API error fails the step: it is not a cache miss.
-          find_run() {
-            local runs run live
-            runs="$(gh api -X GET "repos/$REPO/actions/runs" \
-                      -f head_sha="$MB" -f event=push -f status=success -f branch="$1" \
-                      --jq '.workflow_runs[] | select(.name=="continuous integration") | .id')" || return 1
-            for run in $runs; do
-              live="$(gh api "repos/$REPO/actions/runs/$run/artifacts" \
-                        --jq '[.artifacts[] | select(.name=="import-graph" and (.expired | not))] | length')" || return 1
-              if [ "$live" -gt 0 ]; then
-                echo "$run"
-                return 0
-              fi
-            done
-          }
-          RUN="$(find_run "$BASE_REF")"
-          # A `bump/*` branch contains `master`, so the merge-base can be a `master`
-          # commit, whose build ran on `master`.
-          if [ -z "$RUN" ] && [ "$BASE_REF" != "master" ]; then
-            RUN="$(find_run master)"
-          fi
-          if [ -n "$RUN" ]; then
-            {
-              echo "found=true"
-              echo "run-id=$RUN"
-            } | tee -a "$GITHUB_OUTPUT"
-          else
-            echo "found=false" | tee -a "$GITHUB_OUTPUT"
-            echo "No usable $BASE_REF Build for merge-base $MB (no run, or no live import-graph artifact)."
-          fi
+          # Prefer a push to the base branch. The same commit may have been built on master.
+          runs="$(gh api -X GET "repos/$REPO/actions/workflows/build.yml/runs" --paginate \
+            -f head_sha="$MB" -f event=push -f status=success |
+            jq -rs --arg base "$BASE_REF" '
+              [.[].workflow_runs[] | select(.head_branch == $base or .head_branch == "master")]
+              | sort_by(.head_branch != $base)[].id')"
+          for run in $runs; do
+            live="$(gh api "repos/$REPO/actions/runs/$run/artifacts?name=import-graph" \
+              --jq 'any(.artifacts[]; .expired == false)')"
+            if [ "$live" = true ]; then
+              echo "found=true" >> "$GITHUB_OUTPUT"
+              echo "run-id=$run" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "found=false" >> "$GITHUB_OUTPUT"
+          echo "No usable $BASE_REF build for merge-base $MB."
 
       - name: Download base-side artifact
         if: steps.base-run.outputs.found == 'true'
