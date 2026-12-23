@@ -8,6 +8,7 @@ module
 public import Mathlib.NumberTheory.Height.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 
@@ -24,6 +25,9 @@ with `ι` finite.
 public section
 
 section aux
+
+private lemma Height.iSup_fun_eq_max (f : Fin 2 → ℝ) : iSup f = max (f 0) (f 1) :=
+  eq_of_forall_ge_iff <| by simp [ciSup_le_iff, Fin.forall_fin_two]
 
 namespace IsNonarchimedean
 
