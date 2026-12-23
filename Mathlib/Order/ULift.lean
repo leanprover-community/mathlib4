@@ -62,16 +62,6 @@ instance [Compl α] : Compl (ULift.{v} α) where compl x := up <| x.downᶜ
 @[simp] theorem up_compl [Compl α] (a : α) : up (aᶜ) = (up a)ᶜ := rfl
 @[simp] theorem down_compl [Compl α] (a : ULift α) : down aᶜ = (down a)ᶜ := rfl
 
-instance [HImp α] : HImp (ULift.{v} α) where himp x y := up <| x.down ⇨ y.down
-
-@[simp] theorem up_himp [HImp α] (a b : α) : up (a ⇨ b) = up a ⇨ up b := rfl
-@[simp] theorem down_himp [HImp α] (a b : ULift α) : down (a ⇨ b) = down a ⇨ down b := rfl
-
-instance [HNot α] : HNot (ULift.{v} α) where hnot x := up <| ￢x.down
-
-@[simp] theorem up_hnot [HNot α] (a : α) : up (￢a) = ￢(up a) := rfl
-@[simp] theorem down_hnot [HNot α] (a : ULift α) : down (￢a) = ￢(down a) := rfl
-
 instance [Ord α] [inst : Std.OrientedOrd α] : Std.OrientedOrd (ULift.{v} α) where
   eq_swap := inst.eq_swap
 

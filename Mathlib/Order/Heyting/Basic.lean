@@ -937,6 +937,16 @@ end lift
 
 namespace ULift
 
+instance [HImp α] : HImp (ULift.{v} α) where himp x y := up <| x.down ⇨ y.down
+
+@[simp] theorem up_himp [HImp α] (a b : α) : up (a ⇨ b) = up a ⇨ up b := rfl
+@[simp] theorem down_himp [HImp α] (a b : ULift α) : down (a ⇨ b) = down a ⇨ down b := rfl
+
+instance [HNot α] : HNot (ULift.{v} α) where hnot x := up <| ￢x.down
+
+@[simp] theorem up_hnot [HNot α] (a : α) : up (￢a) = ￢(up a) := rfl
+@[simp] theorem down_hnot [HNot α] (a : ULift α) : down (￢a) = ￢(down a) := rfl
+
 instance [GeneralizedHeytingAlgebra α] : GeneralizedHeytingAlgebra (ULift.{v} α) :=
   ULift.down_injective.generalizedHeytingAlgebra _ down_le down_lt down_sup down_inf down_top
     down_himp
