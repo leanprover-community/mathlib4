@@ -61,6 +61,12 @@ lemma eq_or_neBot (L : SummationFilter β) : L = ⊥ ∨ L.NeBot := by
 
 instance : (⊥ : SummationFilter β).LeAtTop := ⟨bot_le⟩
 
+@[deprecated eq_or_neBot +typeChanged (since := "2026-12-23")]
+lemma neBot_or_eq_bot (L : SummationFilter β) : L.NeBot ∨ L.filter = ⊥ := by
+  obtain rfl | h := L.eq_or_neBot
+  · exact .inr rfl
+  · exact .inl h
+
 section support
 
 /-- The support of a summation filter (its `lim inf`, considered as a filter of sets). -/
@@ -87,6 +93,13 @@ lemma support_eq_univ_iff {L : SummationFilter β} :
 
 instance [IsEmpty β] (L : SummationFilter β) : L.LeAtTop :=
   ⟨support_eq_univ_iff.mp <| Subsingleton.elim ..⟩
+
+@[deprecated "use `eq_or_neBot` and the instance `(⊥ : SummationFilter β).LeAtTop`"
+  (since := "2026-12-23")]
+lemma leAtTop_of_not_NeBot (L : SummationFilter β) (hL : ¬L.NeBot) : L.LeAtTop := by
+  obtain rfl | h := L.eq_or_neBot
+  · infer_instance
+  · exact absurd h hL
 
 /-- Decidability instance: useful when working with `Finset` sums / products. -/
 instance (L : SummationFilter β) [L.LeAtTop] : DecidablePred (· ∈ L.support) :=
