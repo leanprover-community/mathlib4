@@ -512,6 +512,10 @@ def mapAddMonoidHom : MvPowerSeries σ R →+ MvPowerSeries σ S where
   map_zero' := funext fun _ => f.map_zero
   map_add' _ _ := funext fun _ => f.map_add _ _
 
+theorem mapAddMonoidHom_apply (φ : MvPowerSeries σ R) (n : σ →₀ ℕ) :
+    mapAddMonoidHom f φ n = f (φ n) :=
+  rfl
+
 @[simp]
 theorem mapAddMonoidHom_id : mapAddMonoidHom (σ := σ) (AddMonoidHom.id R) = AddMonoidHom.id _ :=
   rfl
@@ -524,6 +528,8 @@ theorem mapAddMonoidHom_comp :
 theorem mapAddMonoidHom_mapAddMonoidHom (p : MvPowerSeries σ R) :
     mapAddMonoidHom g (mapAddMonoidHom f p) = mapAddMonoidHom (g.comp f) p :=
   rfl
+
+section Semiring
 
 variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
 
@@ -547,6 +553,8 @@ theorem mapAddMonoidHom_monomial (n : σ →₀ ℕ) (a : R) :
 @[simp]
 theorem mapAddMonoidHom_C (a : R) : mapAddMonoidHom (σ := σ) f (C a) = C (f a) :=
   mapAddMonoidHom_monomial _ _ _
+
+end Semiring
 
 end MapAddMonoidHom
 
@@ -607,22 +615,17 @@ section Map
 variable {S T : Type*} [Semiring R] [Semiring S] [Semiring T]
 variable (f : R →+* S) (g : S →+* T)
 
-lemma mapAddMonoidHom_one : mapAddMonoidHom (σ := σ) f.toAddMonoidHom 1 = 1 := by
-  classical
-  ext n
-  simp [coeff_one, apply_ite f]
-
-lemma mapAddMonoidHom_mul (φ ψ : MvPowerSeries σ R) :
-    mapAddMonoidHom f.toAddMonoidHom (φ * ψ) = mapAddMonoidHom f φ * mapAddMonoidHom f ψ := by
-  classical
-  ext n
-  simp [coeff_mul]
-
 /-- The map between multivariate formal power series induced by a map on the coefficients. -/
 def map : MvPowerSeries σ R →+* MvPowerSeries σ S where
   __ := mapAddMonoidHom f.toAddMonoidHom
-  map_one' := mapAddMonoidHom_one f
-  map_mul' := mapAddMonoidHom_mul f
+  map_one' := by
+    classical
+    ext n
+    simp [coeff_one, apply_ite f]
+  map_mul' φ ψ := by
+    classical
+    ext n
+    simp [coeff_mul]
 
 @[simp]
 theorem map_id : map (σ := σ) (RingHom.id R) = RingHom.id _ :=
@@ -641,10 +644,8 @@ theorem constantCoeff_map (φ : MvPowerSeries σ R) :
   rfl
 
 @[simp]
-theorem map_monomial (n : σ →₀ ℕ) (a : R) : map f (monomial n a) = monomial n (f a) := by
-  classical
-  ext m
-  simp [coeff_monomial, apply_ite f]
+theorem map_monomial (n : σ →₀ ℕ) (a : R) : map f (monomial n a) = monomial n (f a) :=
+  mapAddMonoidHom_monomial f.toAddMonoidHom _ _
 
 @[simp]
 theorem map_C (a : R) : map (σ := σ) f (C a) = C (f a) :=
@@ -655,8 +656,7 @@ theorem map_X (s : σ) : map f (X s) = X s := by simp [MvPowerSeries.X]
 
 @[simp]
 theorem map_map (p : MvPowerSeries σ R) : map g (map f p) = map (g.comp f) p := by
-  ext n
-  simp
+  rfl
 
 theorem toAddMonoidHom_map :
     (map (σ := σ) f).toAddMonoidHom = mapAddMonoidHom f.toAddMonoidHom :=
