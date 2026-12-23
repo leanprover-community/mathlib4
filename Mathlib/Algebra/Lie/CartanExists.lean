@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Lie.Rank
 # Existence of Cartan subalgebras
 
 In this file we prove existence of Cartan subalgebras in finite-dimensional Lie algebras,
-following [barnes1967].
+following {cite "barnes1967"}[Barnes 1967].
 
 ## Main results
 
@@ -24,7 +24,7 @@ following [barnes1967].
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-We follow the proof strategy of Lemma 2 in [barnes1967].
+We follow the proof strategy of Lemma 2 in {cite "barnes1967"}[Barnes 1967].
 -/
 
 variable (R M)
@@ -132,7 +132,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-Lemma 2 in [barnes1967]. -/
+Lemma 2 in {cite "barnes1967"}[Barnes 1967]. -/
 lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     (E : {engel K x | x ∈ U}) (hUle : U ≤ E) (hmin : IsMin E) :
     IsBot E := by
@@ -220,11 +220,11 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
       · dsimp only [z] at hz₀
         simp only [hz₀, map_zero, LinearMap.zero_apply]
     -- If `z ≠ 0`, then `⁅α • u + x, z⁆` vanishes per axiom of Lie algebras
-    refine ⟨⟨z, hUle z.2⟩, ?_, ?_⟩
+    refine ⟨⟨z, hUle z.property⟩, ?_, ?_⟩
     · simpa only [coe_bracket_of_module, ne_eq, Submodule.mk_eq_zero, Subtype.ext_iff] using! hz₀
     · change ⁅z, _⁆ = (0 : E)
       ext
-      exact lie_self z.1
+      exact lie_self z.val
   -- We are left with the case `i ≠ 0`, and want to show `coeff χ i = 0`.
   -- We will do this once again by showing that `coeff χ i` vanishes
   -- on a sufficiently large subset `s` of `K`.
@@ -304,10 +304,10 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
   suffices engel K (v : L) ≤ engel K x by
     -- Indeed, in that case the minimality assumption on `E` implies
     -- that `E` is contained in the Engel subalgebra of `v`.
-    replace this : engel K x ≤ engel K (v : L) := (hmin ⟨_, v, v.2, rfl⟩ this).ge
+    replace this : engel K x ≤ engel K (v : L) := (hmin ⟨_, v, v.property, rfl⟩ this).ge
     intro z
     -- And so we are done, by the definition of Engel subalgebra.
-    simpa only [mem_engel_iff, Subtype.ext_iff, coe_toEnd_pow _ _ _ E] using! this z.2
+    simpa only [mem_engel_iff, Subtype.ext_iff, coe_toEnd_pow _ _ _ E] using! this z.property
   -- Now we are in good shape.
   -- Fix an element `z` in the Engel subalgebra of `y`.
   intro z hz
