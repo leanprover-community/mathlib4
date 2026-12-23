@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submodule quotients and direct sums
 
@@ -24,7 +21,6 @@ and the direct sum of quotients of modules by submodules.
 -/
 
 @[expose] public section
-
 
 namespace Submodule
 

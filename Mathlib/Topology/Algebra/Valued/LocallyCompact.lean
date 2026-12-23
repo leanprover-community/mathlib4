@@ -16,6 +16,7 @@ public import Mathlib.Topology.Algebra.Valued.ValuedField
 # Necessary and sufficient conditions for a locally compact valued field
 
 ## Main Definitions
+
 * `totallyBounded_iff_finite_residueField`: when the valuation ring is a DVR,
   it is totally bounded iff the residue field is finite.
 
@@ -189,7 +190,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
       · simp [hxy]
     · simp
     wlog! h : x ≤ 1 generalizing x y
-    · specialize this y⁻¹ x⁻¹ (inv_lt_inv' hxy) (inv_le_one_of_one_le (h.trans hxy).le)
+    · specialize this y⁻¹ x⁻¹ (inv_lt_inv hxy) (inv_le_one_of_one_le (h.trans hxy).le)
       refine (this.inv).subset ?_
       rw [Set.inv_Icc]
       intro

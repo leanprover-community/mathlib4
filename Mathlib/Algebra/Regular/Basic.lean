@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Units.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular elements
 
@@ -132,7 +129,6 @@ theorem IsRegular.and_of_mul_of_mul (ab : IsRegular (a * b)) (ba : IsRegular (b 
   isRegular_mul_and_mul_iff.mp ⟨ab, ba⟩
 
 end Semigroup
-
 
 section MulOneClass
 

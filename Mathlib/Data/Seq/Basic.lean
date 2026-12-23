@@ -10,9 +10,6 @@ public import Mathlib.Tactic.ENatToNat
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of sequences (possibly infinite lists)
 
@@ -429,7 +426,6 @@ theorem map_append (f : α → β) (s t) : map f (append s t) = append (map f s)
 end Map
 
 section Join
-
 
 @[simp]
 theorem join_nil : join nil = (nil : Seq α) :=
@@ -854,7 +850,6 @@ theorem Pairwise.cons_cons_of_trans {R : α → α → Prop} [IsTrans _ R] {hd t
   apply Pairwise.cons _ h_tl
   simp only [mem_cons_iff, forall_eq_or_imp]
   exact ⟨h_hd, fun x hx ↦ Trans.simple h_hd ((cons_elim h_tl).left x hx)⟩
-
 
 /-- Coinductive principle for `Pairwise`. -/
 theorem Pairwise.coind {R : α → α → Prop} {s : Seq α}

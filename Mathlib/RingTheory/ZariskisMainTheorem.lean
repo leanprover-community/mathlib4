@@ -24,36 +24,38 @@ closure of `R` in `S`.
 We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following steps
 
 1. `Algebra.ZariskisMainProperty.of_adjoin_eq_top`:
-  The case where `S = R[X]/I`.
-  The key is `Polynomial.not_ker_le_map_C_of_surjective_of_quasiFiniteAt`
-  which shows that there exists some `g ∈ I` such that some coefficient `gᵢ ∉ p`.
-  Then one basically takes `f = gᵢ` and `g` becomes monic in `R[1/gᵢ][X]` up to some minor technical
-  issues, and then `S[1/gᵢ]` is basically integral over `R[1/gᵢ]`.
+   The case where `S = R[X]/I`.
+   The key is `Polynomial.not_ker_le_map_C_of_surjective_of_quasiFiniteAt`
+   which shows that there exists some `g ∈ I` such that some coefficient `gᵢ ∉ p`.
+   Then one basically takes `f = gᵢ` and `g` becomes monic in `R[1/gᵢ][X]` up to some minor
+   technical issues, and then `S[1/gᵢ]` is basically integral over `R[1/gᵢ]`.
 2. `Algebra.ZariskisMainProperty.of_algHom_polynomial`:
-  The case where `S` is finite over `R⟨x⟩` for some `x : S`.
-  The following key results are first established:
-  - `isStronglyTranscendental_mk_radical_conductor`:
-    Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
-    `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
-  - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
-    If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
-    One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
-    A going down theorem is now available, which could be applied to
-    `Polynomial.map_under_lt_comap_of_quasiFiniteAt`:`(p ∩ R)[X] < p ∩ R<x>` to get a contradiction.
+   The case where `S` is finite over `R⟨x⟩` for some `x : S`.
+   The following key results are first established:
+   - `isStronglyTranscendental_mk_radical_conductor`:
+     Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
+     `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
+   - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
+     If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
+     One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
+     A going down theorem is now available, which could be applied to
+     `Polynomial.map_under_lt_comap_of_quasiFiniteAt`:`(p ∩ R)[X] < p ∩ R<x>` to get a
+     contradiction.
 
-  The second result applied to `S/√𝔣` together with the first result implies that
-  `p` does not contain `𝔣`.
-  The claim then follows from `Localization.localRingHom_bijective_of_not_conductor_le`.
+   The second result applied to `S/√𝔣` together with the first result implies that
+   `p` does not contain `𝔣`.
+   The claim then follows from `Localization.localRingHom_bijective_of_not_conductor_le`.
 3. `Algebra.ZariskisMainProperty.of_algHom_mvPolynomial`:
-  The case where `S` is finite over `R⟨x₁,...,xₙ⟩`. This is proved using induction on `n`.
+   The case where `S` is finite over `R⟨x₁,...,xₙ⟩`. This is proved using induction on `n`.
 
-## Main definition and results
-- `Algebra.ZariskisMainProperty`:
+## Main definitions and statements
+
+* `Algebra.ZariskisMainProperty`:
   We say that an `R` algebra `S` satisfies the Zariski's main property at a prime `p` of `S`
   if there exists `r ∉ p` in the integral closure `S'` of `R` in `S`, such that `S'[1/r] = S[1/r]`.
-- `Algebra.ZariskisMainProperty.of_finiteType`:
+* `Algebra.ZariskisMainProperty.of_finiteType`:
   If `S` is finite type over `R` and quasi-finite at `p`, then `ZariskisMainProperty` holds.
-- `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
+* `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`:
   If `S` is finite type over `R` and quasi-finite at `p`,
   then there exists a subalgebra `S'` of `R` that is finitely generated as an `R`-module,
   and some `r ∈ S'` such that `r ∉ p` and `S'[1/r] = S[1/r]`.
@@ -123,7 +125,7 @@ lemma ZariskisMainProperty.trans [Algebra S T] [IsScalarTower R S T] (p : Ideal 
   obtain ⟨k, hk⟩ := Hs a
   refine ⟨k + n, ?_⟩
   convert_to IsIntegral R (algebraMap S T ((s ^ ((m + 1) * n) * (s ^ m * t) ^ k * (s ^ k * a))))
-  · simp only [AlgHom.toRingHom_eq_coe, Algebra.toRingHom_ofId] at ha
+  · simp only [Algebra.toRingHom_ofId] at ha
     simp only [map_pow, map_mul, ha, pow_add, mul_pow]
     ring
   · exact .algebraMap (.mul ((hs.pow _).mul (hm.pow _)) hk)
@@ -167,11 +169,10 @@ lemma isIntegral_of_isIntegralElem_of_monic_of_natDegree_lt
     refine isIntegral_trans (A := R₂) (algebraMap S St t) ?_
     obtain ⟨q, hq, hq'⟩ := ht
     refine ⟨q.map (aeval ⟨_, Algebra.self_mem_adjoin_singleton _ _⟩).toRingHom, hq.map _, ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, eval₂_map, ← map_zero (algebraMap S St), ← hq',
-      hom_eval₂]
+    rw [eval₂_map, ← map_zero (algebraMap S St), ← hq', hom_eval₂]
     congr 1
     refine ringHom_ext (fun a ↦ ?_) ?_
-    · simp only [RingHom.comp_apply, RingHom.coe_coe, AlgHom.toRingHom_eq_coe, ← algebraMap_eq,
+    · simp only [RingHom.comp_apply, AlgHom.coe_toRingHom, ← algebraMap_eq,
         AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
     · simp
   simpa using IsLocalization.Away.isIntegral_of_isIntegral_map t
@@ -202,14 +203,14 @@ lemma exists_isIntegral_leadingCoeff_pow_smul_sub_of_isIntegralElem_of_mul_mem_r
     simp +zetaDelta [RingHom.algebraMap_toAlgebra, IsLocalization.Away.map, ← algebraMap_apply R S])
   have ha : IsUnit (algebraMap R R' a) := IsLocalization.Away.algebraMap_isUnit a
   have H : (aeval ((algebraMap S S') (φ X))).toRingHom.comp (mapRingHom (algebraMap R R')) =
-    (algebraMap S S').comp φ := by ext <;>
+    (algebraMap S S').comp φ.toRingHom := by ext <;>
       simp [-Polynomial.algebraMap_apply, ← Polynomial.algebraMap_eq]
   obtain ⟨q, hq⟩ := exists_isIntegral_sub_of_isIntegralElem_of_mul_mem_range (R := R')
     (aeval (algebraMap S S' (φ X))) (algebraMap S S' t)
     (C ha.unit⁻¹.val * p.map (algebraMap _ _)) (by
       obtain ⟨q, hqm, hq⟩ := ht
       refine ⟨q.map (mapRingHom (algebraMap _ _)), hqm.map _, ?_⟩
-      rw [eval₂_map, H, ← hom_eval₂, ← AlgHom.toRingHom_eq_coe, hq, map_zero]) (by
+      rw [eval₂_map, H, ← hom_eval₂, hq, map_zero]) (by
       nontriviality R'
       simp [Monic, leadingCoeff_C_mul_of_isUnit,
         leadingCoeff_map_of_leadingCoeff_ne_zero _ ha.ne_zero, a]) (by
@@ -344,11 +345,13 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
   ext
   simp [Ideal.mem_map_C_iff, coeff_C, apply_ite]
 
-/-- This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
+/--
+This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
 `R'` the integral closure of `R` in `K`, and `S' ⊆ L` the subalgebra spanned by `R'` and `S`,
 to aid typeclass synthesis.
 
-Use `not_isStronglyTranscendental_of_quasiFiniteAt` below instead. -/
+Use `not_isStronglyTranscendental_of_quasiFiniteAt` below instead.
+-/
 @[stacks 00Q1]
 private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_aux
     (K L : Type*) [Field K] [Field L] [Algebra R K] [Algebra R L] [Algebra S L] [Algebra K L]
@@ -380,7 +383,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_au
   have hf₄ : f.IsIntegral := by
     have : f = (g.restrictScalars R).comp ((Algebra.TensorProduct.comm _ _ _).toAlgHom.comp
         (IsScalarTower.toAlgHom _ _ _)) := by ext; simp [g]
-    simp only [this, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom, ← RingHom.comp_assoc]
+    simp only [this, AlgHom.toRingHom_comp, ← RingHom.comp_assoc]
     refine .trans _ _ (algebraMap_isIntegral_iff.mpr inferInstance) ?_
     exact RingHom.isIntegral_of_surjective _
       (hf₁.comp (Algebra.TensorProduct.comm _ _ _).surjective)
@@ -624,7 +627,7 @@ private lemma ZariskisMainProperty.of_algHom_mvPolynomial
         · rw [← Nat.sub_add_cancel (s.le_sup has), pow_add, mul_assoc]
           exact (hr.pow _).mul (hm _)
       · refine .of_comp_finiteType (f := algebraMap R _) ?_
-        rw [AlgHom.toRingHom_eq_coe, φ.comp_algebraMap, RingHom.finiteType_algebraMap]
+        rw [φ.comp_algebraMap, RingHom.finiteType_algebraMap]
         exact ⟨(Subalgebra.fg_top _).mpr ⟨_, rfl⟩⟩
     refine this.trans _ ⟨⟨r, hrR'⟩, hrp, ?_⟩
     suffices ⊤ ≤ R'.saturation (.powers r) (by simpa [Submonoid.powers_le]) by
