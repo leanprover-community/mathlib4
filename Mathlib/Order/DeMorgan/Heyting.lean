@@ -290,8 +290,12 @@ theorem dmnot_compl_dmnot_self [DeMorganBiheytingAlgebra α] (x : α) : ∼(∼x
 theorem dmnot_compl_dmnot_eq_hnot [DeMorganBiheytingAlgebra α] : ∼(∼x)ᶜ = ￢x :=
   dmnot_compl_dmnot_self x
 
-theorem compl_dmnot_comm [DeMorganBooleanAlgebra α] (x : α) : (∼x)ᶜ = ∼(xᶜ) :=
-  compl_unique dmnot_inf_dmnot_hnot_eq_bot dmnot_sup_dmnot_compl_eq_top
+@[to_dual]
+theorem compl_dmnot_self [DeMorganBiheytingAlgebra α] (x : α) : (∼x)ᶜ = ∼￢x := by
+  simp [← dmnot_inj_iff]
+
+theorem compl_dmnot_comm [DeMorganBooleanAlgebra α] (x : α) : (∼x)ᶜ = ∼(xᶜ) := by
+  simp [compl_dmnot_self]
 
 theorem isFixedPt_dmnot_compl [DeMorganBooleanAlgebra α] (h : IsFixedPt dmnot x) :
     IsFixedPt dmnot xᶜ := by

@@ -5,7 +5,6 @@ Authors: dringsim
 -/
 module
 
-public import Mathlib.Order.Antichain
 public import Mathlib.Order.PropInstances
 
 /-!
@@ -154,14 +153,12 @@ theorem dmnot_top : ∼(⊤ : α) = ⊥ :=
     rw [←top_sup_eq (∼x), dmnot_sup, dmnot_dmnot]
     simp
 
-@[mono]
 theorem dmnot_anti : Antitone (dmnot : α → α) := fun x y h ↦ by
   rw [← @sup_eq_right _ _ x y] at h
   have h' := congrArg dmnot h
   rw [dmnot_sup] at h'
   exact le_of_inf_eq' h'
 
-@[mono]
 theorem dmnot_strictAnti : StrictAnti (dmnot : α → α) :=
   dmnot_anti.strictAnti_of_injective dmnot_injective
 
@@ -178,14 +175,6 @@ theorem dmnot_le_of_dmnot_le (h : ∼y ≤ x) : ∼x ≤ y := by
 
 theorem dmnot_le_iff_dmnot_le : ∼x ≤ y ↔ ∼y ≤ x :=
   ⟨dmnot_le_of_dmnot_le, dmnot_le_of_dmnot_le⟩
-
-theorem isAntichain_isFixedPt_dmnot : IsAntichain (· ≤ ·) {x : α | IsFixedPt dmnot x} :=
-  fun x hx y hy hxy ↦ by
-    simp_all only [IsFixedPt, Set.mem_ofPred_eq, ne_eq, Pi.compl_apply, compl_iff_not]
-    intro hle
-    have := dmnot_le_dmnot_iff_le.2 hle
-    rw [hx, hy] at this
-    exact hxy <| hle.antisymm this
 
 /-- De Morgan implication `x ⇰ y = ∼x ⊔ y` -/
 def DeMorganAlgebra.dmimp (x y : α) : α := ∼x ⊔ y
