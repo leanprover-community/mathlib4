@@ -117,7 +117,7 @@ instance [SMul R₁ R] [Module R₁ L] [IsScalarTower R₁ R L] (L' : LieSubalge
   L'.toSubmodule.isScalarTower
 
 instance (L' : LieSubalgebra R L) [IsNoetherian R L] : IsNoetherian R L' :=
-  isNoetherian_submodule' _
+  inferInstanceAs (IsNoetherian R L'.toSubmodule)
 
 instance (L' : LieSubalgebra R L) [IsArtinian R L] : IsArtinian R L' :=
   isArtinian_submodule' _
@@ -434,6 +434,10 @@ theorem top_toSubmodule : ((⊤ : LieSubalgebra R L) : Submodule R L) = ⊤ :=
 @[simp]
 theorem mem_top (x : L) : x ∈ (⊤ : LieSubalgebra R L) :=
   mem_univ x
+
+@[simp]
+theorem _root_.LieHom.range_id : (LieHom.id (R := R) (L₁ := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem _root_.LieHom.range_eq_map : f.range = map f ⊤ := by
   ext
