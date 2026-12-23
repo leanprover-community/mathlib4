@@ -341,8 +341,8 @@ variable (R) in
 @[to_additive (dont_translate := R)
 /-- Isomorphic monoids have isomorphic total additive monoid algebras. -/]
 def mapDomainRingEquiv (e : M ≃* N) : R⟦M⟧ ≃+* R⟦N⟧ :=
-  letI : TendstoCofinite e := tendstoCofinite_of_injective (MulEquiv.injective e)
-  letI : TendstoCofinite e.symm := tendstoCofinite_of_injective (MulEquiv.injective e.symm)
+  letI : TendstoCofinite e := ⟨e.injective.tendsto_cofinite⟩
+  letI : TendstoCofinite e.symm := ⟨e.symm.injective.tendsto_cofinite⟩
   .ofRingHom (mapDomainRingHom R e) (mapDomainRingHom R e.symm)
     (by simp [← mapDomainRingHom_comp]) (by simp [← mapDomainRingHom_comp])
 
@@ -373,7 +373,7 @@ variable (M) in
 @[to_additive (dont_translate := R S)
 /-- Isomorphic rings have isomorphic total additive monoid algebras. -/]
 def mapRingEquiv (e : R ≃+* S) : R⟦M⟧ ≃+* S⟦M⟧ :=
-  .ofRingHom (mapRingHom M e) (mapRingHom M e.symm)
+  .ofRingHom (mapRingHom M e.toRingHom) (mapRingHom M e.symm.toRingHom)
     (by simp [← mapRingHom_comp]) (by simp [← mapRingHom_comp])
 
 @[to_additive (attr := simp)]
@@ -386,7 +386,7 @@ lemma mapRingEquiv_single (e : R ≃+* S) (r : R) (m : M) :
 
 @[to_additive]
 lemma toRingHom_mapRingEquiv (e : R ≃+* S) :
-    (mapRingEquiv M e).toRingHom = mapRingHom M e := rfl
+    (mapRingEquiv M e).toRingHom = mapRingHom M e.toRingHom := rfl
 
 @[to_additive (attr := simp)]
 lemma symm_mapRingEquiv (e : R ≃+* S) :
