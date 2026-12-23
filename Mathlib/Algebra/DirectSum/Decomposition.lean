@@ -166,8 +166,7 @@ theorem degree_eq_of_mem_mem {x : M} {i j : ι} (hxi : x ∈ ℳ i) (hxj : x ∈
 
 theorem mem_iff_exists_decompose_eq_of_same {m : M} {i : ι} :
     m ∈ ℳ i ↔ ∃ x, decompose ℳ m = DirectSum.of (fun i ↦ ℳ i) i x := by
-  simp_rw [Equiv.apply_eq_iff_eq_symm_apply, decompose_symm_of]
-  simp
+  simp [← Equiv.eq_symm_apply]
 
 theorem mem_iff_forall_ne_decompose_eq_zero {m : M} {i : ι} :
     m ∈ ℳ i ↔ ∀ j ≠ i, decompose ℳ m j = 0 := by
