@@ -862,13 +862,8 @@ theorem _root_.Group.card_dvd_prod_orderOf [Fintype G] : Nat.card G ∣ ∏ g : 
 
 /-- If `G` has a normal Sylow `p`-subgroup, then it is the only Sylow `p`-subgroup. -/
 @[instance_reducible]
-<<<<<<< HEAD
-noncomputable def unique_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
-    [P.Normal] : Unique (Sylow p G) := by
-=======
 noncomputable def uniqueOfNormal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
-    (h : P.Normal) : Unique (Sylow p G) := by
->>>>>>> master
+    [P.Normal] : Unique (Sylow p G) := by
   refine { uniq := fun Q ↦ ?_ }
   obtain ⟨x, h1⟩ := exists_smul_eq G P Q
   obtain ⟨x, h2⟩ := exists_smul_eq G P default
@@ -889,13 +884,8 @@ theorem normal_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p
   Subgroup.normal_of_characteristic _
 
 theorem characteristic_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
-<<<<<<< HEAD
     [P.Normal] : P.Characteristic := by
-  have _ := unique_of_normal P
-=======
-    (h : P.Normal) : P.Characteristic := by
-  have _ := uniqueOfNormal P h
->>>>>>> master
+  have _ := uniqueOfNormal P
   exact characteristic_of_subsingleton _
 
 theorem normal_of_normalizer_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
