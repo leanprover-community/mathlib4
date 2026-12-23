@@ -83,21 +83,18 @@ theorem roots_toReal {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {k : �
   have hk : (k : ℝ) ≠ 0 := fun hk => toReal_ne_zero hs (by rw [key, hk, zero_smul])
   rw [key, roots_smul_of_ne_zero _ hk, aroots_def]
 
-theorem eval_toReal_cons (c : ℤ) (p : List ℤ) (x : ℝ) :
-    (toReal (c :: p)).eval x = c + x * (toReal p).eval x := by
-  simp [toReal, ofCoeffList_cons]
-
 theorem cast_evalScaled (n d : ℤ) (p : List ℤ) {x : ℝ} (hx : d * x = n) :
     (d : ℝ) * evalScaled n d p = d ^ p.length * (toReal p).eval x := by
   induction p with
   | nil => simp [evalScaled, toReal]
   | cons c p ih =>
-    rw [evalScaled, eval_toReal_cons, List.length_cons]
+    rw [evalScaled, List.length_cons]
     push_cast
     calc (d : ℝ) * (c * d ^ p.length + n * evalScaled n d p)
       _ = c * d ^ (p.length + 1) + n * (d * evalScaled n d p) := by ring
       _ = c * d ^ (p.length + 1) + d * x * (d ^ p.length * (toReal p).eval x) := by rw [ih, hx]
       _ = d ^ (p.length + 1) * (c + x * (toReal p).eval x) := by ring
+      _ = d ^ (p.length + 1) * (toReal (c :: p)).eval x := by simp [toReal, ofCoeffList_cons]
 
 theorem sign_evalScaled (n : ℤ) {d : ℤ} (hd : 0 < d) (p : List ℤ) :
     sign (evalScaled n d p) = sign ((toReal p).eval ((n : ℝ) / d)) := by
