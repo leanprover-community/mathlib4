@@ -726,7 +726,7 @@ theorem prime_C_iff : Prime (C r : MvPolynomial σ R) ↔ Prime r :=
         · simp
         · simp
       rw [← rename_C ((↑) : s → σ)]
-      let f := (rename (R := R) ((↑) : s → σ)).toRingHom
+      let f := rename (R := R) ((↑) : s → σ)
       exact (((prime_C_iff_of_fintype s).2 hr).2.2 a' b' this).imp (map_dvd f) (map_dvd f)⟩⟩
 
 variable {σ}
@@ -997,6 +997,6 @@ lemma ker_mapAlgHom {S₁ S₂ σ : Type*} [CommRing S₁] [CommRing S₂] [Alge
     [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
     (MvPolynomial.mapAlgHom (σ := σ) f).ker =
       Ideal.map MvPolynomial.C f.ker :=
-  MvPolynomial.ker_map (f.toRingHom : S₁ →+* S₂)
+  MvPolynomial.ker_map (f : S₁ →+* S₂)
 
 end MvPolynomial

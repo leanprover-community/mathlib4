@@ -500,7 +500,7 @@ lemma polynomial_induction
       rw [← RingHom.comap_ker]
       convert hg'.map e.toAlgHom.toRingHom using 1
       exact Ideal.comap_symm e.toRingEquiv
-    have := IH (R := R[X]) (S := S) (g'.comp e.symm.toRingHom) (hg.comp e.symm.surjective) he
+    have := IH (R := R[X]) (S := S) (g'.comp e.symm) (hg.comp e.symm.surjective) he
     convert comp _ _ _ _ _ (polynomial _) this using 1
     rw [comp_assoc, comp_assoc]
     congr 1 with r

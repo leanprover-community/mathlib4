@@ -645,7 +645,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       (g.appLE U V hVU) (f.normalizationObjIso hU).hom (𝟙 _) (𝟙 _)
       (by simp [Scheme.Hom.fromNormalization_app _ hU]) (by simp) ≫
     (CommRingCat.isPushout_tensorProduct ..).flip.isoPushout.inv ≫
-    (RingEquiv.ofBijective ψ.toRingHom hψ).toCommRingCatIso.hom ≫
+    (RingEquiv.ofBijective ψ hψ).toCommRingCatIso.hom ≫
     ((pullback.snd f g).normalizationObjIso hV).inv ≫
     (pullback.snd f g).normalization.presheaf.map (eqToHom
       (by simp only [W, ← Scheme.Hom.comp_preimage, Scheme.Hom.normalizationPullback_snd])).op
@@ -668,7 +668,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
       exact Scheme.Hom.preimage_mono _ hVU
     trans (f.normalizationObjIso hU).hom ≫ CommRingCat.ofHom
-        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val.toRingHom ≫ (pullback.fst f g).appLE _ _ H
+        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val ≫ (pullback.fst f g).appLE _ _ H
     · rw [reassoc_of% Scheme.Hom.normalizationObjIso_hom_val, Scheme.Hom.appLE_comp_appLE]
     · congr 1
       ext x

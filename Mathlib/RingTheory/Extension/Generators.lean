@@ -57,7 +57,7 @@ structure Algebra.Generators where
   but this causes a diamond if there is an existing instance. -/
   algebra : Algebra (MvPolynomial ι R) S := (aeval val).toAlgebra
   algebraMap_eq :
-    algebraMap (MvPolynomial ι R) S = (aeval (R := R) val).toRingHom := by rfl
+    algebraMap (MvPolynomial ι R) S = aeval (R := R) val := by rfl
 
 namespace Algebra.Generators
 
@@ -661,7 +661,7 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     let e : (ι' ⊕ ι →₀ ℕ) ≃+ (ι' →₀ ℕ) × (ι →₀ ℕ) :=
       Finsupp.sumFinsuppAddEquivProdFinsupp
     suffices ∑ v ∈ (support x).map e, (monomial (e.symm v)) (x.coeff (e.symm v)) ∈
-        Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker by
+        Ideal.map (Q.toComp P).toAlgHom P.ker by
       simpa only [Finset.sum_map, Equiv.coe_toEmbedding, EquivLike.coe_coe,
         AddEquiv.symm_apply_apply, support_sum_monomial_coeff] using! this
     rw [← Finset.sum_fiberwise_of_maps_to (fun i ↦ Finset.mem_image_of_mem Prod.fst)]

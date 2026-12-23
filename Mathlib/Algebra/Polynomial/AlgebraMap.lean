@@ -583,14 +583,14 @@ theorem aevalTower_C (x : R) : aevalTower g y (C x) = g x :=
   eval₂_C _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R R[X] x) = g x :=
   eval₂_C _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g.toRingHom :=
+    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) : aevalTower g y (IsScalarTower.toAlgHom S R R[X] x) = g x :=

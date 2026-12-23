@@ -211,7 +211,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
       Function.Bijective (Ideal.ResidueField.mapₐ p P (Algebra.ofId _ _) (P.over_def p)) ∧
       (∀ P'' : Ideal (R' ⊗[R] integralClosure R S),
           P''.IsPrime → P''.LiesOver P → e₀ ∉ P'' → P'' =
-            P'.comap (Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val).toRingHom) ∧
+            P'.comap (Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val)) ∧
       ∀ P'' : Ideal (R' ⊗[R] S), P''.IsPrime → P''.LiesOver P → e ∉ P'' → P'' = P' := by
   obtain ⟨s, hsq, hRs, hs, hs₀⟩ := exists_notMem_and_isIntegral_forall_mem_of_ne_of_liesOver p q
   obtain ⟨m, f, b, hfm, hbm, hab, hfab, hf⟩ : ∃ (m : ℕ) (f : R[X])
@@ -492,7 +492,7 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
   refine ⟨R'', inferInstance, _, .comp R R' R'', Q, ‹_›, .trans _ P _, _, _, he', Fin.cons P'φ
     Q', Fin.cases P'φ.property.1 ?_, Fin.cases P'φ.property.2 ?_, hpQ, Fin.cases ?_ ?_, ?_⟩
   · intro P'' _ _
-    by_cases heP'' : e ∈ P''.comap φ.toRingHom
+    by_cases heP'' : e ∈ P''.comap φ
     · obtain ⟨h₁, h₂⟩ := H' P'' (by simpa [he'0]) inferInstance inferInstance
       exact ⟨h₁, Fin.cases (fun h ↦ (h (by simpa [he'0])).elim) (by simpa)⟩
     · have : P''.LiesOver P := .trans _ Q _
@@ -623,7 +623,7 @@ lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver_eq
   let e₁ : R' ⊗[R] S ≃ₐ[R'] R' ⊗[R] ULift.{u} S :=
     Algebra.TensorProduct.congr .refl ULift.algEquiv.symm
   refine ⟨R', _, _, ‹_›, P, ‹_›, ‹_›, n, e₁.symm ∘ e, he.map _,
-    fun i ↦ (P' i).comap e₁.toAlgHom.toRingHom, inferInstance, inferInstance, hP, by simpa,
+    fun i ↦ (P' i).comap e₁.toAlgHom, inferInstance, inferInstance, hP, by simpa,
     fun P'' _ _ ↦ ?_⟩
   have := H (P''.comap e₁.symm.toAlgHom) inferInstance inferInstance
   refine ⟨by simpa using this.1, fun i hi ↦ ?_⟩

@@ -54,7 +54,7 @@ def quotientSpanCXSubCAlgEquiv (x y : R) :
       (Ideal.quotientEquivAlg _ _ (quotientSpanXSubCAlgEquiv y) rfl).trans <|
         Ideal.quotientEquivAlgOfEq R <| by
           calc
-            _ = Ideal.map (quotientSpanXSubCAlgEquiv y).toRingHom
+            _ = Ideal.map (quotientSpanXSubCAlgEquiv y)
                 (Ideal.map (Ideal.Quotient.mk _) (Ideal.span {C x})) := by
               -- `simp` fails to close the goal
               rfl

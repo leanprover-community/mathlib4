@@ -992,7 +992,7 @@ namespace MvPowerSeries
 variable {σ R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : MvPowerSeries σ R)
 
 instance algebraMvPolynomial : Algebra (MvPolynomial σ R) (MvPowerSeries σ A) :=
-  RingHom.toAlgebra (MvPolynomial.coeToMvPowerSeries.algHom A).toRingHom
+  (MvPolynomial.coeToMvPowerSeries.algHom A).toAlgebra
 
 instance algebraMvPowerSeries : Algebra (MvPowerSeries σ R) (MvPowerSeries σ A) :=
   (map (algebraMap R A)).toAlgebra

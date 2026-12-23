@@ -456,7 +456,7 @@ def UniversalFactorizationRing.homEquiv :
           (p.map (algebraMap R S))).symm q)
     Algebra.TensorProduct.lift (R := MvPolynomial (Fin n) R) (S := R) (A := R)
       (B := MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) (C := S) (Algebra.ofId R S)
-      { toRingHom := f.val.toRingHom
+      { toRingHom := f.val
         commutes' r := congr($(f.property) r).trans
           (by simp [MvPolynomial.mapEquivMonic_symm_map_algebraMap]; rfl) } fun _ _ ↦ .all _ _
   left_inv f := by

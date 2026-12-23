@@ -113,7 +113,7 @@ theorem isUniformInducing_toCompletion :
     IsUniformInducing (toCompletion (K := K) (v := v)) := ⟨rfl⟩
 
 instance : IsUniformAddGroup (adicCompletion K v) :=
-  IsUniformInducing.isUniformAddGroup (equiv K v).toRingHom (isUniformInducing_toCompletion K v)
+  IsUniformInducing.isUniformAddGroup (equiv K v) (isUniformInducing_toCompletion K v)
 
 /-- The `v`-adic valuation on `adicCompletion K v`, transported from the completion along `equiv`.
 -/

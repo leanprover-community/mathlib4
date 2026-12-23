@@ -224,7 +224,7 @@ lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end CommMonoid
 end CommSemiring
@@ -400,7 +400,7 @@ lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end AddCommMonoid
 end CommSemiring

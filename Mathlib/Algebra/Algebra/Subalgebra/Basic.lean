@@ -395,11 +395,11 @@ theorem coe_val : (S.val : S → A) = ((↑) : S → A) := rfl
 theorem val_apply (x : S) : S.val x = (x : A) := rfl
 
 @[simp]
-theorem toSubsemiring_subtype : S.toSubsemiring.subtype = S.val.toRingHom := rfl
+theorem toSubsemiring_subtype : S.toSubsemiring.subtype = S.val := rfl
 
 @[simp]
 theorem toSubring_subtype {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (S : Subalgebra R A) :
-    S.toSubring.subtype = S.val.toRingHom := rfl
+    S.toSubring.subtype = S.val := rfl
 
 @[simp]
 theorem toSubmodule_subtype : S.toSubmodule.subtype = (S.val : S →ₗ[R] A) := rfl
@@ -867,7 +867,7 @@ instance toAlgebra {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α]
   Algebra.ofSubsemiring S.toSubsemiring
 
 theorem algebraMap_eq {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α] [Algebra R A]
-    [Algebra A α] (S : Subalgebra R A) : algebraMap S α = (algebraMap A α).comp S.val.toRingHom :=
+    [Algebra A α] (S : Subalgebra R A) : algebraMap S α = (algebraMap A α).comp S.val :=
   rfl
 
 theorem algebraMap_def {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α]

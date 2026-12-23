@@ -46,7 +46,7 @@ lemma comp_localizationAway_ker (P : Generators R S ι) (f : P.Ring)
     ((Generators.localizationAway T g).comp P).ker =
       Ideal.map ((Generators.localizationAway T g).toComp P).toAlgHom P.ker ⊔
         Ideal.span {rename Sum.inr f * X (Sum.inl ()) - 1} := by
-  have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom.toRingHom
+  have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom
       (Ideal.span {MvPolynomial.rename Sum.inr f * MvPolynomial.X (Sum.inl ()) - 1}) := by
     rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one,
       ker_localizationAway, AlgHom.coe_toRingHom, Hom.toAlgHom_X, toAlgHom_ofComp_rename, h,

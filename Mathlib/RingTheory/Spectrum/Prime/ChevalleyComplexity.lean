@@ -289,8 +289,8 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
   set q₂ := Ideal.Quotient.mkₐ R₀ (.span {c})
   have q₂_surjective : Surjective q₂ := Ideal.Quotient.mk_surjective
   set e₁ : InductionObj (Away c) n :=
-    ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) • mapRingHom q₁.toRingHom ∘ e⟩
-  set e₂ : InductionObj (R ⧸ Ideal.span {c}) n := ⟨mapRingHom q₂.toRingHom ∘ e⟩
+    ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) • mapRingHom q₁ ∘ e⟩
+  set e₂ : InductionObj (R ⧸ Ideal.span {c}) n := ⟨mapRingHom q₂ ∘ e⟩
   have degBound_e₁_le : e₁.degBound ≤ e.degBound := by
     unfold degBound
     gcongr with j
@@ -304,8 +304,8 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
     · gcongr
       exact degree_map_lt (by simp [q₂, ← hi]) (by simpa [hi] using hc)
   intro (H₁ : Statement R₀ _ _ e₁) (H₂ : Statement R₀ _ _ e₂) f
-  obtain ⟨T₁, hT₁⟩ := H₁ (mapRingHom q₁.toRingHom f)
-  obtain ⟨T₂, hT₂⟩ := H₂ (mapRingHom q₂.toRingHom f)
+  obtain ⟨T₁, hT₁⟩ := H₁ (mapRingHom q₁ f)
+  obtain ⟨T₂, hT₂⟩ := H₂ (mapRingHom q₂ f)
   simp only [forall_and] at hT₁ hT₂
   obtain ⟨hT₁, hT₁deg, hT₁span⟩ := hT₁
   obtain ⟨hT₂, hT₂deg, hT₂span⟩ := hT₂
@@ -810,7 +810,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
       ∀ C ∈ T, C.n ≤ numBound k m n d ∧ ∀ i j, (C.g i).degreeOf j ≤ degBound k m n d := by
   let g : MvPolynomial (Fin m) (MvPolynomial (Fin n) R) →+* MvPolynomial (Fin m) R :=
     eval₂Hom f X
-  have hg : g.comp (algebraMap (MvPolynomial (Fin n) R) _) = f.toRingHom := by
+  have hg : g.comp (algebraMap (MvPolynomial (Fin n) R) _) = f := by
     ext x : 2 <;> simp [g]
   let σ : MvPolynomial (Fin m) R →+* MvPolynomial (Fin m) (MvPolynomial (Fin n) R) :=
     map (algebraMap _ _)

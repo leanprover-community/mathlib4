@@ -187,7 +187,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
     exact Ideal.map_mono Ideal.map_comap_le
   have hφ₃ : φ.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom =
       Algebra.TensorProduct.includeRight.toRingHom.comp (Ideal.Quotient.mk _) := rfl
-  have : (Ideal.map φ.toRingHom q).IsPrime :=
+  have : (Ideal.map φ q).IsPrime :=
     Ideal.map_isPrime_of_surjective ‹_› <| hφ₂.trans_le Ideal.map_comap_le
   have := QuasiFiniteAt.baseChange (R := R) (S := _) (A := A ⧸ q.under A)
     (p.map (Ideal.Quotient.mk ((p.under R).map (algebraMap R S)))) (q.map φ) (by

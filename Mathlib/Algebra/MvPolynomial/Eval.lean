@@ -809,14 +809,14 @@ theorem aevalTower_ofNat (n : Nat) [n.AtLeastTwo] :
   _root_.map_ofNat _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R (MvPolynomial σ R) x) = g x :=
   eval₂_C _ _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y).toRingHom.comp (algebraMap R (MvPolynomial σ R)) = g.toRingHom :=
+    (aevalTower g y).toRingHom.comp (algebraMap R (MvPolynomial σ R)) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) :

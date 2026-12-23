@@ -203,7 +203,7 @@ lemma exists_derivative_mul_eq_and_isIntegral_coeff
   have hfd : f.natDegree ≠ 0 := by
     rw [ne_eq, hf.natDegree_eq_zero]
     rintro rfl
-    simpa using (RingHom.ker_ne_top φ.toRingHom).symm.trans_eq hfx
+    simpa using φ.ker_ne_top.symm.trans_eq hfx
   classical
   algebraize [φ.toRingHom.comp C]
   have := (algebraMap S B).domain_nontrivial

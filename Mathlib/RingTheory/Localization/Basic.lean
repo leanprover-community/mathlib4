@@ -185,7 +185,7 @@ variable (M) in
 include M in
 protected lemma bijective (f : S →+* Q) (hf : f.comp (algebraMap R S) = algebraMap R Q) :
     Function.Bijective f :=
-  (show f = (IsLocalization.algEquiv M S Q).toRingHom by
+  (show f = IsLocalization.algEquiv M S Q by
     apply IsLocalization.ringHom_ext M; rw [hf]; ext; simp) ▸
     (IsLocalization.algEquiv M S Q).toEquiv.bijective
 

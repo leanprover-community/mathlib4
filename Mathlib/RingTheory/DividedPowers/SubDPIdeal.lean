@@ -519,7 +519,7 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 a dp-morphism, then `J ⊓ I` is a sub-dp-ideal of `I`. -/
 def subDPIdeal_inf_of_quot {A : Type*} [CommRing A] {I : Ideal A} {hI : DividedPowers I}
     {J : Ideal A} {hJ : DividedPowers (I.map (Ideal.Quotient.mk J))} {φ : DPMorphism hI hJ}
-    (hφ : φ.toRingHom = Ideal.Quotient.mk J) :
+    (hφ : φ = Ideal.Quotient.mk J) :
     SubDPIdeal hI where
   carrier    := J ⊓ I
   isSubideal := by simp only [inf_le_right]

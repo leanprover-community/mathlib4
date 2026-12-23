@@ -56,7 +56,7 @@ theorem pi_iff [Finite I] :
       rw [← hJ]
       exact Ideal.pow_mem_pow (by simpa using! hx) 2
     obtain ⟨e, he, he'⟩ := ((CompleteOrthogonalIdempotents.single A).map
-      g.toRingHom).lift_of_isNilpotent_ker (Ideal.Quotient.mk J) hJ'
+      g).lift_of_isNilpotent_ker (Ideal.Quotient.mk J) hJ'
         fun _ ↦ Ideal.Quotient.mk_surjective _
     replace he' : ∀ i, Ideal.Quotient.mk J (e i) = g (Pi.single i 1) := congr_fun he'
     let iso : B ≃ₐ[R] ∀ i, B ⧸ Ideal.span {1 - e i} :=

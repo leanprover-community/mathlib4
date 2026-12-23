@@ -612,7 +612,7 @@ theorem Algebra.TensorProduct.map_ker (hf : Function.Surjective f) (hg : Functio
   rw [← RingHom.comap_ker]
   -- apply one step of exactness
   rw [← Algebra.TensorProduct.lTensor_ker _ hg,
-    RingHom.ker_eq_comap_bot (map (AlgHom.id R A) g).toRingHom]
+    (map (AlgHom.id R A) g).ker_eq_comap_bot]
   rw [← Ideal.comap_map_of_surjective
     (map (AlgHom.id R A) g).toRingHom (LinearMap.lTensor_surjective A hg)]
   -- apply the other step of exactness

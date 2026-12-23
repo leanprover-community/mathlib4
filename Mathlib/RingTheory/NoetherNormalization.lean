@@ -206,12 +206,12 @@ private noncomputable abbrev eqv1 :
   ((I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom)
     (I.map (varChange f).toRingHom) (finSuccEquiv k n).symm <| by
   set g := (finSuccEquiv k n)
-  have : g.symm.toRingHom.comp g.toRingHom = RingHom.id _ :=
+  have : g.symm.toRingHom.comp g = RingHom.id _ :=
     g.toRingEquiv.symm_toRingHom_comp_toRingHom
   calc
-    _ = Ideal.map ((RingHom.id _).comp (varChange f).toRingHom) I := by simp
-    _ = (I.map (varChange f).toRingHom).map (RingHom.id _) := by simp
-    _ = (I.map (varChange f).toRingHom).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
+    _ = Ideal.map ((RingHom.id _).comp (varChange f)) I := by simp
+    _ = (I.map (varChange f)).map (RingHom.id _) := by simp
+    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
       exact congr(Ideal.map $(this.symm) (I.map (varChange f).toRingHom))
     _ = _ := by simp [← Ideal.map_map]
 

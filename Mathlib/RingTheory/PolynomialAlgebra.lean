@@ -173,7 +173,7 @@ def polyEquivTensor : A[X] ≃ₐ[R] A ⊗[R] R[X] :=
 @[simp]
 theorem polyEquivTensor_apply (p : A[X]) :
     polyEquivTensor R A p =
-      p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]).toRingHom ((1 : A) ⊗ₜ[R] (X : R[X])) :=
+      p.eval₂ (includeLeft : A →ₐ[R] A ⊗[R] R[X]) ((1 : A) ⊗ₜ[R] (X : R[X])) :=
   rfl
 
 @[simp]
