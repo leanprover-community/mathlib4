@@ -360,6 +360,7 @@ theorem LocallyIntegrable.exists_nat_integrableOn [SecondCountableTopology X]
   refine ⟨u, u_open, eq_univ_of_univ_subset u_union, fun n ↦ ?_⟩
   simpa only [inter_univ] using hu n
 
+@[fun_prop]
 theorem MemLp.locallyIntegrable [IsLocallyFiniteMeasure μ] {p : ℝ≥0∞}
     (hf : MemLp f p μ) (hp : 1 ≤ p) : LocallyIntegrable f μ := by
   intro x
@@ -376,6 +377,7 @@ theorem locallyIntegrable_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc :
 @[deprecated (since := "2026-11-06")]
 alias locallyIntegrable_const_enorm := locallyIntegrable_const_eNorm
 
+@[fun_prop]
 theorem locallyIntegrable_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrable (fun _ => c) μ :=
   locallyIntegrable_const_eNorm eNorm_ne_top
@@ -391,8 +393,7 @@ theorem locallyIntegrableOn_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrableOn (fun _ => c) s μ :=
   locallyIntegrableOn_const_eNorm eNorm_ne_top
 
-theorem locallyIntegrable_zero : LocallyIntegrable (fun _ ↦ (0 : ε'')) μ :=
-  (integrable_zero X ε'' μ).locallyIntegrable
+theorem locallyIntegrable_zero : LocallyIntegrable (fun _ ↦ (0 : ε'')) μ := by fun_prop
 
 theorem locallyIntegrableOn_zero : LocallyIntegrableOn (fun _ ↦ (0 : ε'')) s μ :=
   locallyIntegrable_zero.locallyIntegrableOn s
@@ -417,14 +418,17 @@ theorem locallyIntegrable_map_homeomorph [BorelSpace X] [BorelSpace Y] (e : X �
     ext x
     simp only [mem_preimage, Homeomorph.symm_apply_apply]
 
+@[fun_prop]
 protected theorem LocallyIntegrable.add [ContinuousAdd ε''] {f g : X → ε''}
     (hf : LocallyIntegrable f μ) (hg : LocallyIntegrable g μ) : LocallyIntegrable (f + g) μ :=
   fun x ↦ (hf x).add (hg x)
 
+@[fun_prop]
 protected theorem LocallyIntegrable.sub {f g : X → E}
     (hf : LocallyIntegrable f μ) (hg : LocallyIntegrable g μ) : LocallyIntegrable (f - g) μ :=
   fun x ↦ (hf x).sub (hg x)
 
+@[fun_prop]
 protected theorem LocallyIntegrable.neg {f : X → E} (hf : LocallyIntegrable f μ) :
     LocallyIntegrable (-f) μ := fun x ↦ (hf x).neg
 
@@ -432,6 +436,7 @@ protected theorem LocallyIntegrable.neg {f : X → E} (hf : LocallyIntegrable f 
     LocallyIntegrable (-f) μ ↔ LocallyIntegrable f μ := by
   simp [← locallyIntegrableOn_univ]
 
+@[fun_prop]
 protected theorem LocallyIntegrable.smul {f : X → E} {𝕜 : Type*} [NormedAddCommGroup 𝕜]
     [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E] (hf : LocallyIntegrable f μ) (c : 𝕜) :
     LocallyIntegrable (c • f) μ := fun x ↦ (hf x).smul c
