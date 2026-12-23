@@ -112,6 +112,13 @@ structure LambdaTheorems where
 def LambdaTheorem.getProof (thm : LambdaTheorem) : MetaM Expr := do
   mkConstWithFreshMVarLevels thm.thmName
 
+/-- Used as `exportEntry?` in the `fun_prop` environment extensions, for an entry `e` about the
+theorem `thmName`. Entries about private theorems are only stored in the private part of the
+`.olean` file: other modules can't access the theorem, so `fun_prop` would fail there with an
+unknown constant error when trying to apply it. -/
+def exportPublicTheorem {α : Type} (thmName : Name) (e : α) : OLeanEntries (Option α) :=
+  if isPrivateName thmName then ⟨none, none, some e⟩ else .uniform (some e)
+
 /-- Environment extension storing lambda theorems. -/
 abbrev LambdaTheoremsExt := SimpleScopedEnvExtension LambdaTheorem LambdaTheorems
 
@@ -124,6 +131,7 @@ initialize lambdaTheoremsExt : LambdaTheoremsExt ←
       {d with theorems :=
         let es := d.theorems.getD (e.funPropName, e.thmArgs.type) #[]
         d.theorems.insert (e.funPropName, e.thmArgs.type) (es.push e)}
+    exportEntry? := fun _ e => exportPublicTheorem e.thmName e
   }
 
 /-- Get lambda theorems for particular function property `funPropName`. -/
@@ -213,6 +221,7 @@ initialize functionTheoremsExt : FunctionTheoremsExt ←
             funProperties.alter e.funPropName fun thms =>
               let thms := thms.getD #[]
               thms.push e}
+    exportEntry? := fun _ e => exportPublicTheorem e.thmOrigin.name e
   }
 
 set_option linter.style.docString.empty false in
@@ -239,6 +248,7 @@ initialize transitionTheoremsExt : GeneralTheoremsExt ←
     addEntry := fun d e =>
       {d with theorems := e.keys.foldl (fun thms (key, entry) =>
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
+    exportEntry? := fun _ e => exportPublicTheorem e.thmName e
   }
 
 /--
@@ -262,6 +272,7 @@ initialize morTheoremsExt : GeneralTheoremsExt ←
     addEntry := fun d e =>
       {d with theorems := e.keys.foldl (fun thms (key, entry) =>
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
+    exportEntry? := fun _ e => exportPublicTheorem e.thmName e
   }
 
 /-- Get morphism theorems applicable to `e`.
