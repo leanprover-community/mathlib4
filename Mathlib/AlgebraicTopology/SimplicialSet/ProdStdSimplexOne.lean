@@ -417,7 +417,6 @@ lemma δ_ι_last :
   apply prodStdSimplex.objEquiv.injective
   rw [stdSimplex.yonedaEquiv_δ_comp]
   ext i : 2
-  dsimp
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
   · simp [stdSimplex.objEquiv_symm_σ_apply.{u}]
