@@ -266,7 +266,7 @@ lemma mem_closure_X_union_C {R : Type*} [Ring R] (p : R[X]) :
     rw [pow_succ, ← mul_assoc]
     apply Subring.mul_mem _ hr
     apply Subring.subset_closure
-    apply Set.mem_insert
+    apply Set.mem_insert_self
 
 variable {R S : Type*} [CommRing R] [CommRing S] [IsDomain S]
 variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]

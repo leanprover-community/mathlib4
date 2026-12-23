@@ -190,7 +190,7 @@ instance : IsMulCommutative WitnessRing :=
   Subring.isMulCommutative_closure fun _ hx _ hy _ ↦ generators_commute hx hy
 
 /-- The element `aEnd`, as an element of `WitnessRing`. -/
-def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert _ _)⟩
+def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert_self _ _)⟩
 
 /-- The element `bEnd`, as an element of `WitnessRing`. -/
 def bw : WitnessRing :=
