@@ -73,7 +73,7 @@ them together to give a cone for the diagram `F`.
 `combinedIsLimit` shows that the new cone is limiting, and `evalCombined` shows it is
 (essentially) made up of the original cones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def combineCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) : Cone F where
   pt :=
     { obj := fun k => (c k).cone.pt
@@ -85,7 +85,6 @@ def combineCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) :
     { app := fun j => { app := fun k => (c k).cone.π.app j }
       naturality := fun j₁ j₂ g => by ext k; exact (c k).cone.π.naturality g }
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The stitched together cones each project down to the original given cones (up to iso). -/
 def evaluateCombinedCones (F : J ⥤ K ⥤ C) (c : ∀ k : K, LimitCone (F.flip.obj k)) (k : K) :
     ((evaluation K C).obj k).mapCone (combineCones F c) ≅ (c k).cone :=
@@ -103,7 +102,7 @@ them together to give a cocone for the diagram `F`.
 `combinedIsColimit` shows that the new cocone is colimiting, and `evalCombined` shows it is
 (essentially) made up of the original cocones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def combineCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj k)) : Cocone F where
   pt :=
     { obj := fun k => (c k).cocone.pt
@@ -115,7 +114,6 @@ def combineCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj
     { app := fun j => { app := fun k => (c k).cocone.ι.app j }
       naturality := fun j₁ j₂ g => by ext k; exact (c k).cocone.ι.naturality g }
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The stitched together cocones each project down to the original given cocones (up to iso). -/
 def evaluateCombinedCocones (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.obj k)) (k : K) :
     ((evaluation K C).obj k).mapCocone (combineCocones F c) ≅ (c k).cocone :=
@@ -131,7 +129,7 @@ def combinedIsColimit (F : J ⥤ K ⥤ C) (c : ∀ k : K, ColimitCocone (F.flip.
 An alternative colimit cocone in the functor category `K ⥤ C` in the case where `C` has
 `J`-shaped colimits, with cocone point `F.flip ⋙ colim`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def pointwiseCocone [HasColimitsOfShape J C] (F : J ⥤ K ⥤ C) : Cocone F where
   pt := F.flip ⋙ colim
   ι := {
