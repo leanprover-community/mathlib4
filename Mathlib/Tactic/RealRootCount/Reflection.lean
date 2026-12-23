@@ -74,20 +74,14 @@ theorem toReal_coeffDerivative (p : List ℤ) :
     toReal (coeffDerivative p) = derivative (toReal p) := by
   simp only [toReal, derivative_map, ofCoeffList_coeffDerivative]
 
-theorem toReal_eq_map_algebraMap (R : Type*) [CommRing R] [Algebra R ℝ] (s : List ℤ) :
-    toReal s = ((ofCoeffList s).map (Int.castRingHom R)).map (algebraMap R ℝ) := by
-  rw [toReal, Polynomial.map_map, RingHom.eq_intCast' ((algebraMap R ℝ).comp _)]
-
 theorem roots_toReal {R : Type*} [CommRing R] [Algebra R ℝ] {f : R[X]} {k : ℕ} {s : List ℤ}
     (hf : k • f = (ofCoeffList s).map (Int.castRingHom R)) (hs : coeffLead s ≠ 0) :
     (toReal s).roots = f.aroots ℝ := by
-  have hk : k ≠ 0 := by
-    rintro rfl
-    apply toReal_ne_zero hs
-    rw [toReal_eq_map_algebraMap R, ← hf]
-    simp
-  rw [toReal_eq_map_algebraMap R, ← hf, ← coe_mapRingHom, map_nsmul, ← Nat.cast_smul_eq_nsmul ℝ]
-  exact roots_smul_of_ne_zero _ (Nat.cast_ne_zero.mpr hk)
+  have key : toReal s = (k : ℝ) • f.map (algebraMap R ℝ) := by
+    rw [Nat.cast_smul_eq_nsmul, ← coe_mapRingHom, ← map_nsmul, hf, coe_mapRingHom, toReal,
+      Polynomial.map_map, RingHom.eq_intCast' ((algebraMap R ℝ).comp _)]
+  have hk : (k : ℝ) ≠ 0 := fun hk => toReal_ne_zero hs (by rw [key, hk, zero_smul])
+  rw [key, roots_smul_of_ne_zero _ hk, aroots_def]
 
 theorem eval_toReal_cons (c : ℤ) (p : List ℤ) (x : ℝ) :
     (toReal (c :: p)).eval x = c + x * (toReal p).eval x := by
