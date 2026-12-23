@@ -168,7 +168,7 @@ lemma toAlgHom_convPow (f : WithConv <| C →ₐc[R] A) :
   | n + 1 => by simp only [convPow_succ, pow_succ, toAlgHom_convMul, toAlgHom_convPow]
 
 instance : CommMonoid (WithConv <| C →ₐc[R] A) := fast_instance%
-  (toConv_injective.comp <| coe_linearMap_injective.comp ofConv_injective).commMonoid _
+  (toConv_injective.comp <| toLinearMap_injective.comp ofConv_injective).commMonoid _
     toLinearMap_convOne toLinearMap_convMul toLinearMap_convPow
 
 end BialgHom

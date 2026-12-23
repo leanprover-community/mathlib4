@@ -39,6 +39,8 @@ structure CoalgHom (R A B : Type*) [CommSemiring R]
   counit_comp : counit ∘ₗ toLinearMap = counit
   map_comp_comul : TensorProduct.map toLinearMap toLinearMap ∘ₗ comul = comul ∘ₗ toLinearMap
 
+attribute [simp] CoalgHom.counit_comp CoalgHom.map_comp_comul
+
 @[inherit_doc CoalgHom]
 infixr:25 " →ₗc " => CoalgHom _
 

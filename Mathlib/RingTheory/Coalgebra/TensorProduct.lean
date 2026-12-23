@@ -195,8 +195,12 @@ theorem map_tmul (f : M →ₗc[S] N) (g : P →ₗc[R] Q) (x : M) (y : P) :
   rfl
 
 @[simp]
+theorem toLinearMap_map (f : M →ₗc[S] N) (g : P →ₗc[R] Q) :
+    (map f g).toLinearMap = AlgebraTensorModule.map f.toLinearMap g.toLinearMap := rfl
+
+@[deprecated toLinearMap_map +typeChanged (since := "2026-12-23")]
 theorem map_toLinearMap (f : M →ₗc[S] N) (g : P →ₗc[R] Q) :
-    map f g = AlgebraTensorModule.map (f : M →ₗ[S] N) (g : P →ₗ[R] Q) := rfl
+    LinearMap.ofClass (map f g) = AlgebraTensorModule.map (.ofClass f) (.ofClass g) := rfl
 
 variable (R S M N P)
 
