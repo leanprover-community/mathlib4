@@ -533,7 +533,7 @@ end MapAddMonoidHom
 
 section Semiring
 
-variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
+variable {S : Type*} [Semiring R] [Semiring S] (f : R →+ S)
 
 @[simp]
 theorem coeff_mapAddMonoidHom (n : σ →₀ ℕ) (φ : MvPowerSeries σ R) :
