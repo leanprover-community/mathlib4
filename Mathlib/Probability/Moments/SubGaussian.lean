@@ -761,7 +761,7 @@ private lemma sum_of_iIndepFun_of_forall_aemeasurable
     simp_rw [← Finset.sum_apply, Finset.sum_insert his, Pi.add_apply, Finset.sum_apply]
     have h_indep' := (h_indep.indepFun_finsetSum_of_notMem₀ h_meas his).symm
     refine add_of_indepFun (h_subG _ (Finset.mem_insert_self _ _)) (h ?_) ?_
-    · exact fun i hi ↦ h_subG _ (Finset.mem_insert_of_mem hi)
+    · exact fun i hi ↦ h_subG _ (Finset.mem_insert_of_mem _ hi)
     · convert! h_indep'
       rw [Finset.sum_apply]
 

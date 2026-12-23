@@ -477,9 +477,9 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
   | insert a s ha hs =>
     rw [Finset.sum_insert ha, Finset.prod_insert ha, meromorphicOrderAt_mul
       (hf a (Finset.mem_insert_self a s))
-      (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))]
+      (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem a hi)))]
     congr
-    rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
+    rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem a hi))]
 
 /--
 A finprod of functions that do not vanish locally does not vanish locally.

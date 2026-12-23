@@ -75,7 +75,7 @@ theorem mem_finsetProd (t : Finset ι) (f : ι → Set α) (a : α) :
       · rw [Finset.prod_update_of_notMem hi, Function.update_self]
     · rintro ⟨g, hg, rfl⟩
       exact ⟨g i, hg (is.mem_insert_self _), is.prod g,
-        ⟨⟨g, fun hi ↦ hg (Finset.mem_insert_of_mem hi), rfl⟩, rfl⟩⟩
+        ⟨⟨g, fun hi ↦ hg (Finset.mem_insert_of_mem i hi), rfl⟩, rfl⟩⟩
 
 @[to_additive]
 lemma mem_pow_iff_prod {n : ℕ} {s : Set α} {a : α} :

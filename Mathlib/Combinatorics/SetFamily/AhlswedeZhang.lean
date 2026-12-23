@@ -423,7 +423,7 @@ lemma supSum_of_univ_notMem (h𝒜₁ : 𝒜.Nonempty) (h𝒜₂ : univ ∉ 𝒜
   · simpa using fun _ ↦ ne_of_mem_of_not_mem (mem_insert_self _ _) h𝒜₂
   · exact lt_add_one _
   · exact h𝒜
-  · exact fun h ↦ h𝒜₂ (mem_insert_of_mem h)
+  · exact fun h ↦ h𝒜₂ (mem_insert_of_mem s h)
 
 /-- The *Ahlswede-Zhang Identity*. -/
 lemma infSum_eq_one (h𝒜₁ : 𝒜.Nonempty) (h𝒜₀ : ∅ ∉ 𝒜) : infSum 𝒜 = 1 := by

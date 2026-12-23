@@ -38,7 +38,7 @@ theorem mul_eq_mul_prime_prod {α : Type*} [DecidableEq α] {x y a : R} {s : Fin
   | insert i s his ih =>
     rw [prod_insert his, ← mul_assoc] at hx
     have hpi : Prime (p i) := hp i (mem_insert_self _ _)
-    rcases ih (fun i hi ↦ hp i (mem_insert_of_mem hi)) hx with
+    rcases ih (fun i hi ↦ hp i (mem_insert_of_mem _ hi)) hx with
       ⟨t, u, b, c, htus, htu, hbc, rfl, rfl⟩
     have hit : i ∉ t := fun hit ↦ his (htus ▸ mem_union_left _ hit)
     have hiu : i ∉ u := fun hiu ↦ his (htus ▸ mem_union_right _ hiu)

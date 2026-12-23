@@ -88,7 +88,7 @@ theorem finiteInter_mem (cond : FiniteInter S) (F : Finset (Set α)) :
     suffices a ∩ ⋂₀ ↑s ∈ S by simpa
     exact
       cond.inter_mem (h2 (Finset.mem_insert_self a s))
-        (h1 fun x hx => h2 <| Finset.mem_insert_of_mem hx)
+        (h1 fun x hx => h2 <| Finset.mem_insert_of_mem a hx)
 
 theorem finiteInterClosure_insert {A : Set α} (cond : FiniteInter S) (P)
     (H : P ∈ finiteInterClosure (insert A S)) : P ∈ S ∨ ∃ Q ∈ S, P = A ∩ Q := by

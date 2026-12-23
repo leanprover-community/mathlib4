@@ -572,23 +572,23 @@ theorem tr_supports {S : Finset Λ} (ss : TM1.Supports M S) :
     | move d q =>
       cases h₁; refine TM1.stmts_trans ?_ h₂
       unfold TM1.stmts₁
-      exact Finset.mem_insert_of_mem TM1.stmts₁_self
+      exact Finset.mem_insert_of_mem _ TM1.stmts₁_self
     | write b q =>
       cases h₁; refine TM1.stmts_trans ?_ h₂
       unfold TM1.stmts₁
-      exact Finset.mem_insert_of_mem TM1.stmts₁_self
+      exact Finset.mem_insert_of_mem _ TM1.stmts₁_self
     | load b q IH =>
       refine IH _ (TM1.stmts_trans ?_ h₂) h₁ hs
       unfold TM1.stmts₁
-      exact Finset.mem_insert_of_mem TM1.stmts₁_self
+      exact Finset.mem_insert_of_mem _ TM1.stmts₁_self
     | branch p q₁ q₂ IH₁ IH₂ =>
       cases h : p a v <;> rw [trAux, h] at h₁
       · refine IH₂ _ (TM1.stmts_trans ?_ h₂) h₁ hs.2
         unfold TM1.stmts₁
-        exact Finset.mem_insert_of_mem (Finset.mem_union_right _ TM1.stmts₁_self)
+        exact Finset.mem_insert_of_mem _ (Finset.mem_union_right _ TM1.stmts₁_self)
       · refine IH₁ _ (TM1.stmts_trans ?_ h₂) h₁ hs.1
         unfold TM1.stmts₁
-        exact Finset.mem_insert_of_mem (Finset.mem_union_left _ TM1.stmts₁_self)
+        exact Finset.mem_insert_of_mem _ (Finset.mem_union_left _ TM1.stmts₁_self)
     | goto l =>
       cases h₁
       exact Finset.some_mem_insertNone.2 (Finset.mem_biUnion.2 ⟨_, hs _ _, TM1.stmts₁_self⟩)
@@ -903,7 +903,7 @@ theorem tr_supports [Inhabited Λ] {S : Finset Λ} (ss : Supports M S) :
         ∀ q' ∈ writes q, SupportsStmt (trSupp M S) (tr enc dec M q') by
       rcases Finset.mem_biUnion.1 h with ⟨l, hl, h⟩
       have :=
-        this _ (ss.2 _ hl) fun q' hq ↦ Finset.mem_biUnion.2 ⟨_, hl, Finset.mem_insert_of_mem hq⟩
+        this _ (ss.2 _ hl) fun q' hq ↦ Finset.mem_biUnion.2 ⟨_, hl, Finset.mem_insert_of_mem _ hq⟩
       rcases Finset.mem_insert.1 h with (rfl | h)
       exacts [this.1, this.2 _ h]
     intro q hs hw

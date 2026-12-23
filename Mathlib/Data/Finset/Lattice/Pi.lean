@@ -37,8 +37,8 @@ theorem inf_sup {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (
     inf_insert, inf_image]
   refine
     ⟨fun h g hg =>
-      h (g i <| mem_insert_self _ _) (fun j hj => g j <| mem_insert_of_mem hj)
-        (hg _ <| mem_insert_self _ _) fun j hj => hg _ <| mem_insert_of_mem hj,
+      h (g i <| mem_insert_self _ _) (fun j hj => g j <| mem_insert_of_mem i hj)
+        (hg _ <| mem_insert_self _ _) fun j hj => hg _ <| mem_insert_of_mem i hj,
       fun h a g ha hg => ?_⟩
   -- TODO: This `have` must be named to prevent it being shadowed by the internal `this` in `simpa`
   have aux : ∀ j : { x // x ∈ s }, ↑j ≠ i := fun j : s => ne_of_mem_of_not_mem j.property hi

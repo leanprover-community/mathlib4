@@ -213,15 +213,15 @@ theorem stmts₁_trans {q₁ q₂ : Stmt Γ Λ σ} : q₁ ∈ stmts₁ q₂ → 
     rcases h₁₂ with (rfl | h₁₂ | h₁₂)
     · unfold stmts₁ at h₀₁
       exact h₀₁
-    · exact Finset.mem_insert_of_mem (Finset.mem_union_left _ (IH₁ h₁₂))
-    · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ (IH₂ h₁₂))
+    · exact Finset.mem_insert_of_mem _ (Finset.mem_union_left _ (IH₁ h₁₂))
+    · exact Finset.mem_insert_of_mem _ (Finset.mem_union_right _ (IH₂ h₁₂))
   | goto l => subst h₁₂; exact h₀₁
   | halt => subst h₁₂; exact h₀₁
   | load _ q IH | _ _ _ q IH =>
     rcases h₁₂ with (rfl | h₁₂)
     · unfold stmts₁ at h₀₁
       exact h₀₁
-    · exact Finset.mem_insert_of_mem (IH h₁₂)
+    · exact Finset.mem_insert_of_mem _ (IH h₁₂)
 
 theorem stmts₁_supportsStmt_mono {S : Finset Λ} {q₁ q₂ : Stmt Γ Λ σ} (h : q₁ ∈ stmts₁ q₂)
     (hs : SupportsStmt S q₂) : SupportsStmt S q₁ := by
@@ -759,7 +759,7 @@ theorem tr_supports {S} (ss : TM2.Supports M S) : TM1.Supports (tr M) (trSupp M 
         ∀ l' ∈ trStmts₁ q, TM1.SupportsStmt (trSupp M S) (tr M l') by
       rcases Finset.mem_biUnion.1 h with ⟨l, lS, h⟩
       have :=
-        this _ (ss.2 l lS) fun x hx ↦ Finset.mem_biUnion.2 ⟨_, lS, Finset.mem_insert_of_mem hx⟩
+        this _ (ss.2 l lS) fun x hx ↦ Finset.mem_biUnion.2 ⟨_, lS, Finset.mem_insert_of_mem _ hx⟩
       rcases Finset.mem_insert.1 h with (rfl | h) <;> [exact this.1; exact this.2 _ h]
     clear h l'
     refine stmtStRec ?_ ?_ ?_ ?_ ?_

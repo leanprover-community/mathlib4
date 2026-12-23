@@ -449,7 +449,7 @@ theorem card_dvd_card_image₂_right (hf : ∀ a ∈ s, Injective (f a))
   obtain ⟨b, hb, h⟩ := h
   rwa [union_eq_right.2]
   exact (hs.eq (Set.mem_image_of_mem _ <| mem_insert_self _ _)
-      (Set.mem_image_of_mem _ <| mem_insert_of_mem hb) h).trans_subset
+      (Set.mem_image_of_mem _ <| mem_insert_of_mem a hb) h).trans_subset
     (image_subset_image₂_right hb)
 
 /-- If each partial application of `f` is injective, and images of `t` under those partial

@@ -384,7 +384,7 @@ theorem Finset.isCountablyCompact_biUnion (s : Finset ι) {f : ι → Set E}
   induction s using Finset.induction_on with
   | empty => simpa using isCountablyCompact_empty
   | @insert a s ha ih => simpa [Finset.biUnion_insert] using
-    (hf a (Finset.mem_insert_self a s)).union <| ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
+    (hf a (Finset.mem_insert_self a s)).union <| ih (fun i hi => hf i (mem_insert_of_mem a hi))
 
 /-- A finite union of countably compact sets is countably compact. -/
 theorem Set.Finite.isCountablyCompact_biUnion {s : Set ι} {f : ι → Set E} (hs : s.Finite)

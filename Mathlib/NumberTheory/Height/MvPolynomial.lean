@@ -52,7 +52,8 @@ lemma apply_sum_le (hv : IsNonarchimedean v) {s : Finset α} :
     · exact Finite.le_ciSup_of_le ⟨_, s.mem_insert_self a⟩ le_rfl
     · rcases isEmpty_or_nonempty s with hs | hs
       · simpa using Real.iSup_nonneg_of_nonnegHomClass v _
-      exact ciSup_le fun i ↦ Finite.le_ciSup_of_le (⟨i.val, Finset.mem_insert_of_mem i.prop⟩) le_rfl
+      exact ciSup_le fun i ↦ Finite.le_ciSup_of_le (⟨i.val, Finset.mem_insert_of_mem a i.prop⟩)
+        le_rfl
 
 /-- The ultrametric triangle inequality for finite sums. -/
 lemma apply_sum_univ_le [Fintype α] (hv : IsNonarchimedean v) :

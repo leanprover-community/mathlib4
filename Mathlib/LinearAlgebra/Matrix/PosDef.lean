@@ -282,7 +282,7 @@ theorem _root_.Matrix.posDef_sum {ι : Type*} [AddLeftMono R] {A : ι → Matrix
       by_cases h : ¬ hi.Nonempty
       · simp_all
       · exact PosDef.add (hA _ <| Finset.mem_insert_self i hi) <|
-          H (not_not.mp h) fun _ _hi => hA _ (Finset.mem_insert_of_mem _hi)
+          H (not_not.mp h) fun _ _hi => hA _ (Finset.mem_insert_of_mem i _hi)
 
 protected theorem smul {α : Type*} [CommSemiring α] [PartialOrder α] [StarRing α]
     [StarOrderedRing α] [Algebra α R] [StarModule α R] [PosSMulStrictMono α R]

@@ -752,7 +752,7 @@ lemma exists_appTop_map_eq_zero_of_isLimit [∀ {i j} (f : i ⟶ j), IsAffineHom
   choose U hU hxU j f H using this
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover (U ·) (fun x ↦ (U x).is_open'.mem_nhds (hxU x))
   obtain ⟨k, fk, hk⟩ := IsCofiltered.inf_exists (insert i <| t.image j) (by
-    exact t.attach.image fun x ↦ ⟨i, j x.val, by simp, Finset.mem_insert_of_mem
+    exact t.attach.image fun x ↦ ⟨i, j x.val, by simp, Finset.mem_insert_of_mem i
       (Finset.mem_image_of_mem _ x.property), f x.val⟩)
   refine ⟨k, fk (by simp), ?_⟩
   apply (D.obj k).IsSheaf.section_ext
@@ -761,9 +761,9 @@ lemma exists_appTop_map_eq_zero_of_isLimit [∀ {i j} (f : i ⟶ j), IsAffineHom
   refine ⟨D.map (fk (by simp)) ⁻¹ᵁ U l, le_top, hlU, ?_⟩
   dsimp
   simp only [map_zero]
-  have h₁ : fk (by simp) = fk (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hl)) ≫ f l :=
+  have h₁ : fk (by simp) = fk (Finset.mem_insert_of_mem i (Finset.mem_image_of_mem _ hl)) ≫ f l :=
     (hk (by simp) _ (Finset.mem_image.mpr ⟨⟨l, hl⟩, by simp, by simp⟩)).symm
-  have h₂ : D.map (fk (Finset.mem_insert_self _ _)) ⁻¹ᵁ U l ≤ D.map (fk (Finset.mem_insert_of_mem
+  have h₂ : D.map (fk (Finset.mem_insert_self _ _)) ⁻¹ᵁ U l ≤ D.map (fk (Finset.mem_insert_of_mem i
       (Finset.mem_image_of_mem _ hl))) ⁻¹ᵁ D.map (f l) ⁻¹ᵁ U l := by
     rw [← Scheme.Hom.comp_preimage, ← D.map_comp, h₁]
   convert congr((D.map (fk _)).appLE _ _ h₂ $(H l))

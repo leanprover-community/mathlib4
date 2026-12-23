@@ -36,7 +36,7 @@ lemma StrictConvex.centerMass_mem_interior {s : Set V} {t : Finset ι} {w : ι �
   | insert i t hi ht =>
     intro h₀ i' j' hi' hj' hi'j' hi'0 hj'0 hmem
     have zi : z i ∈ s := hmem _ (mem_insert_self _ _)
-    have hs₀ : ∀ j ∈ t, 0 ≤ w j := fun j hj => h₀ j <| mem_insert_of_mem hj
+    have hs₀ : ∀ j ∈ t, 0 ≤ w j := fun j hj => h₀ j <| mem_insert_of_mem i hj
     by_cases hsum_t : ∑ j ∈ t, w j = 0
     · have ws : ∀ j ∈ t, w j = 0 := (sum_eq_zero_iff_of_nonneg hs₀).1 hsum_t
       have h : i' ∈ t ∨ j' ∈ t := by grind
@@ -67,7 +67,7 @@ lemma StrictConvex.centerMass_mem_interior {s : Set V} {t : Finset ι} {w : ι �
         grind
     · exact strictConvex_iff_div.1 hs zi
         (hs.convex.centerMass_mem hs₀ (lt_of_le_of_ne (sum_nonneg hs₀) (Ne.symm hsum_t))
-          (fun j hj ↦ hmem j (mem_insert_of_mem hj))) hzi (by grind)
+          (fun j hj ↦ hmem j (mem_insert_of_mem i hj))) hzi (by grind)
         ((sum_nonneg hs₀).lt_of_ne' hsum_t)
 
 lemma StrictConvex.sum_mem_interior {s : Set V} {t : Finset ι} {w : ι → R} {z : ι → V}

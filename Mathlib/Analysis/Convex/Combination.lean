@@ -191,7 +191,7 @@ theorem Convex.centerMass_mem (hs : Convex R s) :
   | insert i t hi ht =>
     intro h₀ hpos hmem
     have zi : z i ∈ s := hmem _ (mem_insert_self _ _)
-    have hs₀ : ∀ j ∈ t, 0 ≤ w j := fun j hj => h₀ j <| mem_insert_of_mem hj
+    have hs₀ : ∀ j ∈ t, 0 ≤ w j := fun j hj => h₀ j <| mem_insert_of_mem i hj
     rw [sum_insert hi] at hpos
     by_cases hsum_t : ∑ j ∈ t, w j = 0
     · have ws : ∀ j ∈ t, w j = 0 := (sum_eq_zero_iff_of_nonneg hs₀).1 hsum_t
@@ -204,7 +204,7 @@ theorem Convex.centerMass_mem (hs : Convex R s) :
       refine convex_iff_div.1 hs zi (ht hs₀ ?_ ?_) ?_ (sum_nonneg hs₀) hpos
       · exact lt_of_le_of_ne (sum_nonneg hs₀) (Ne.symm hsum_t)
       · intro j hj
-        exact hmem j (mem_insert_of_mem hj)
+        exact hmem j (mem_insert_of_mem i hj)
       · exact h₀ _ (mem_insert_self _ _)
 
 theorem Convex.sum_mem (hs : Convex R s) (h₀ : ∀ i ∈ t, 0 ≤ w i) (h₁ : ∑ i ∈ t, w i = 1)
