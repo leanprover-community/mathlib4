@@ -88,7 +88,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
     (c : σ → S) {x : σ → S} (hx : HasEval x) : HasEval (x * c) :=
   mul_comm x c ▸ HasEval.mul_left c hx
 
-/-- [Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)][bourbaki1981]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
 theorem HasEval.map (hφ : Continuous φ) {a : σ → R} (ha : HasEval a) :
     HasEval (fun s ↦ φ (a s)) where
   hpow s := (ha.hpow s).map hφ
@@ -351,8 +351,8 @@ theorem comp_aeval (ha : HasEval a)
     ε.comp (aeval ha) = aeval (ha.map hε) := by
   apply DFunLike.ext'
   simp only [AlgHom.coe_comp, coe_aeval ha]
-  rw [← RingHom.coe_coe,
-    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous (ε : S →+* T) from hε), coe_aeval]
+  rw [← AlgHom.coe_toRingHom,
+    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε from hε), coe_aeval]
   congr!
   simp only [AlgHom.comp_algebraMap_of_tower]
 

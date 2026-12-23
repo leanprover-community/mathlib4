@@ -593,6 +593,11 @@ theorem intCast_mod (a : ℤ) (b : ℕ) : ((a % b : ℤ) : ZMod b) = (a : ZMod b
   rw [ZMod.intCast_eq_intCast_iff]
   apply Int.mod_modEq
 
+@[simp]
+theorem natCast_natMod (n : ℕ) [NeZero n] (a : ℤ) : ((a.natMod n : ℕ) : ZMod n) = a := by
+  have : (n : ℤ) ≠ 0 := by aesop
+  rw [Int.natMod, ← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ this), intCast_mod]
+
 theorem ker_intCastAddHom (n : ℕ) :
     (Int.castAddHom (ZMod n)).ker = AddSubgroup.zmultiples (n : ℤ) := by
   ext
@@ -1032,7 +1037,7 @@ theorem neg_val {n : ℕ} [NeZero n] (a : ZMod n) : (-a).val = if a = 0 then 0 e
   exact Nat.sub_lt (NeZero.pos n) (val_pos.mpr h)
 
 theorem val_neg_of_ne_zero {n : ℕ} [nz : NeZero n] (a : ZMod n) [na : NeZero a] :
-    (-a).val = n - a.val := by simp_all [neg_val a, na.out]
+    (-a).val = n - a.val := by simp [neg_val a, na.out]
 
 theorem val_sub {n : ℕ} [NeZero n] {a b : ZMod n} (h : b.val ≤ a.val) :
     (a - b).val = a.val - b.val := by
@@ -1110,7 +1115,7 @@ instance subsingleton_ringHom [Semiring R] : Subsingleton (ZMod n →+* R) :=
 
 instance subsingleton_ringEquiv [Semiring R] : Subsingleton (ZMod n ≃+* R) :=
   ⟨fun f g => by
-    rw [RingEquiv.toRingHom_inj_iff]
+    rw [← RingEquiv.toRingHom_inj]
     apply RingHom.ext_zmod _ _⟩
 
 set_option backward.isDefEq.respectTransparency false in

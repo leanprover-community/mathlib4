@@ -5,7 +5,7 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
 /-!
 # Dynkin types

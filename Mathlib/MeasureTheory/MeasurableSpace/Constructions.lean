@@ -203,6 +203,14 @@ instance Subtype.instMeasurableSpace {α} {p : α → Prop} [m : MeasurableSpace
     MeasurableSpace (Subtype p) :=
   m.comap ((↑) : _ → α)
 
+instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
+    MeasurableSpace (Nonneg M) :=
+  .comap Nonneg.val ‹_›
+
+@[fun_prop]
+lemma Nonneg.measurable_val {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
+    Measurable (Nonneg.val : Nonneg M → M) := comap_measurable _
+
 section
 
 variable [MeasurableSpace α]
@@ -248,6 +256,11 @@ theorem Measurable.subtype_mk {p : β → Prop} {f : α → β} (hf : Measurable
   hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]
+lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {f : α → M}
+    (hf : Measurable f) (h : ∀ x, 0 ≤ f x) : Measurable fun x => (⟨f x, h x⟩ : Nonneg M) :=
+  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+
+@[fun_prop]
 theorem Measurable.codRestrict {s : Set β} {f : α → β} (hf : Measurable f)
     (h : ∀ y, f y ∈ s) : Measurable (codRestrict f s h) := hf.subtype_mk
 
@@ -291,6 +304,7 @@ theorem measurable_of_restrict_of_restrict_compl {f : α → β} {s : Set α} (h
     (h₁ : Measurable (s.domRestrict f)) (h₂ : Measurable (sᶜ.domRestrict f)) : Measurable f :=
   measurable_of_measurable_union_cover s sᶜ hs hs.compl (union_compl_self s).ge h₁ h₂
 
+@[fun_prop]
 protected theorem Measurable.dite [∀ x, Decidable (x ∈ s)] {f : s → β} (hf : Measurable f)
     {g : (sᶜ : Set α) → β} (hg : Measurable g) (hs : MeasurableSet s) :
     Measurable fun x => if hx : x ∈ s then f ⟨x, hx⟩ else g ⟨x, hx⟩ :=
