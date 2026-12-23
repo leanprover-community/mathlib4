@@ -226,9 +226,7 @@ theorem exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional (hfd : Finit
           seminormFromBounded_of_mul_is_mul hg_nonneg hg_bdd (hg_mul k)
         have hfk : ‖k‖ = (smoothingSeminorm f hf_1 hf_na) ((algebraMap K L) k) := by
           rw [← hf_ext k, eq_comm, smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na hk]
-        simp only [hfk, hF', AddGroupSeminorm.toFun_eq_coe, RingSeminorm.toFun_eq_coe,
-          RingNorm.toRingSeminorm_apply, RingSeminorm.toRingNorm_apply]
-        rw [← smoothingSeminorm_of_mul f hf_1 hf_na hk y, Algebra.smul_def] }
+        simp [hfk, hF', ← smoothingSeminorm_of_mul f hf_1 hf_na hk y, Algebra.smul_def] }
   have hF_ext (k : K) : F ((algebraMap K L) k) = ‖k‖ := by
     rw [← hf_ext]
     exact smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na
