@@ -136,9 +136,8 @@ theorem map_injective {f : α → β} (hf : f.Injective) : (P.map f).Injective :
 
 theorem map_surjective {f : α → β} (hf : f.Surjective) : (P.map f).Surjective := by
   intro x
-  cases x with | mk a p
-  refine ⟨.mk a (Function.surjInv hf ∘ p), ?_⟩
-  rw [P.map_eq, ← Function.comp_assoc, Function.comp_surjInv, Function.id_comp]
+  refine ⟨P.map (Function.surjInv hf) x, ?_⟩
+  rw [P.map_map, Function.comp_surjInv, P.map_id_apply]
 
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
