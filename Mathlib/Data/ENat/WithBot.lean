@@ -18,9 +18,9 @@ public section
 
 namespace ENat.WithBot
 
-lemma eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (ne1 : x ≠ ⊥) (ne2 : x ≠ ⊤) :
+lemma eq_natCast_of_ne_bot_of_ne_top {x : WithBot ℕ∞} (hbot : x ≠ ⊥) (htop : x ≠ ⊤) :
     ∃ n : ℕ, x = n :=
-  WithBotTop.eq_coe_of_ne_bot_of_ne_top ne1 ne2
+  WithBotTop.eq_coe_of_ne_bot_of_ne_top hbot htop
 
 variable {C : WithBot ℕ∞ → Sort*} (bot : C ⊥) (top : C ⊤) (coe : ∀ n : ℕ, C n)
 
@@ -32,6 +32,8 @@ def recBotTopCoe : ∀ x, C x
 
 @[simp] lemma recBotTopCoe_bot : recBotTopCoe (C := C) bot top coe ⊥ = bot := rfl
 @[simp] lemma recBotTopCoe_coe (a : ℕ) : recBotTopCoe (C := C) bot top coe a = coe a := rfl
+@[simp] lemma recBotTopCoe_zero : recBotTopCoe (C := C) bot top coe 0 = coe 0 := rfl
+@[simp] lemma recBotTopCoe_one : recBotTopCoe (C := C) bot top coe 1 = coe 1 := rfl
 @[simp] lemma recBotTopCoe_top : recBotTopCoe (C := C) bot top coe ⊤ = top := rfl
 
 end ENat.WithBot
