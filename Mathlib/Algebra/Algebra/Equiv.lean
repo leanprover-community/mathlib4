@@ -684,12 +684,12 @@ variable [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂)
 lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap := rfl
 
 @[simp]
-theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
+theorem toLinearMap_toNonUnitalAlgHom :
+    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
   rfl
 
 @[simp]
-theorem toLinearMap_toNonUnitalAlgHom :
-    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
+theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
   rfl
 
 theorem toLinearMap_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
