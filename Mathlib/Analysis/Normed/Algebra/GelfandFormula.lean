@@ -27,6 +27,9 @@ complex Banach algebra has nonempty spectrum.
   resolvent set.
 * `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in Banach algebras over `ℂ`.
+* `mul_left_iterate_eNorm_rpow_one_div_tendsto_nhds_spectralRadius`,
+  `mul_left_iterate_norm_rpow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
+  spectral radius in non-unital Banach algebras over `ℂ`.
 * `Complex.nonempty_spectrum`: the spectrum of any element in a complex Banach algebra is nonempty.
 * `NormedRing.algEquivComplexOfComplete`: **Gelfand-Mazur theorem** For a complex
   Banach division algebra, the natural `algebraMap ℂ A` is an algebra isomorphism whose inverse
