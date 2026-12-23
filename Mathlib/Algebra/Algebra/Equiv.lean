@@ -683,6 +683,7 @@ variable [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂)
 @[simp]
 lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap := rfl
 
+@[simp]
 theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
   rfl
 
