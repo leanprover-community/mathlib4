@@ -117,7 +117,7 @@ lemma iSup_basicOpen_eq_top' {ι : Type*} (f : ι → A)
   | algebraMap r =>
     convert zero_mem (Ideal.span _)
     rw [sub_eq_zero]
-    exact (DirectSum.decompose_of_mem_same 𝒜 r.property).symm
+    exact RingHom.congr_arg _ (DirectSum.decompose_of_mem_same 𝒜 r.property).symm
   | add x y hx hy _ _ =>
     rw [map_add, add_sub_add_comm]
     exact add_mem ‹_› ‹_›
