@@ -423,18 +423,12 @@ theorem meromorphicOrderAt_zpow_id_sub_const {n : ℤ} :
   rw [MeromorphicAt.meromorphicOrderAt_eq_intCast_iff (by fun_prop)]
   exact ⟨fun z ↦ 1, by fun_prop, one_ne_zero, by aesop⟩
 
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_zpow_id_sub_const := meromorphicOrderAt_fun_zpow_id_sub_const
-
 /-- The order of `(· - x) ^ n` at `x` is `n`. -/
 @[to_fun (attr := simp) meromorphicOrderAt_fun_pow_id_sub_const]
 theorem meromorphicOrderAt_pow_id_sub_const {n : ℕ} :
     meromorphicOrderAt ((· - x) ^ n) x = n := by
   convert meromorphicOrderAt_zpow_id_sub_const
   simp only [zpow_natCast]
-
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_pow_id_sub_const := meromorphicOrderAt_fun_pow_id_sub_const
 
 /-- The order of `· - x` at `x` is `1`. -/
 @[simp] theorem meromorphicOrderAt_id_sub_const :
@@ -470,9 +464,6 @@ theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
       filter_upwards [self_mem_nhdsWithin, h₃F, h₃G] with a ha hfa hga
       simp [hfa, hga, smul_comm (F a), zpow_add₀ (sub_ne_zero.mpr ha), mul_smul]
 
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_smul := meromorphicOrderAt_fun_smul
-
 /-- The order of a function `f` equals the order of `-f`. -/
 @[to_fun (attr := simp) meromorphicOrderAt_fun_neg]
 theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
@@ -489,9 +480,6 @@ theorem meromorphicOrderAt_mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x) :
     meromorphicOrderAt (f * g) x = meromorphicOrderAt f x + meromorphicOrderAt g x :=
   meromorphicOrderAt_smul hf hg
-
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_mul := meromorphicOrderAt_fun_mul
 
 /-- The order is additive in products of meromorphic functions. -/
 @[to_fun meromorphicOrderAt_fun_prod]
@@ -542,9 +530,6 @@ theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphic
       simp only [Nat.cast_add, Nat.cast_one]
       ring
 
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_pow := meromorphicOrderAt_fun_pow
-
 /-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
 @[to_fun meromorphicOrderAt_fun_zpow]
 theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
@@ -575,9 +560,6 @@ theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphi
     congr 1
     rw [mul_comm, zpow_mul]
 
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_zpow := meromorphicOrderAt_fun_zpow
-
 /-- The order of the inverse is the negative of the order. -/
 @[to_fun meromorphicOrderAt_fun_inv]
 theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
@@ -601,9 +583,6 @@ theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
   intro _ h₁a h₂a
   simp [h₁a h₂a, Algebra.smul_def, mul_comm]
 
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_inv := meromorphicOrderAt_fun_inv
-
 /--
 The order of a quotient is the difference of the orders.
 -/
@@ -612,9 +591,6 @@ theorem meromorphicOrderAt_div {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x) :
     meromorphicOrderAt (f / g) x = meromorphicOrderAt f x - meromorphicOrderAt g x := by
   rw [div_eq_mul_inv, meromorphicOrderAt_mul hf hg.inv, meromorphicOrderAt_inv, sub_eq_add_neg]
-
-@[deprecated (since := "2026-11-27")]
-alias fun_meromorphicOrderAt_div := meromorphicOrderAt_fun_div
 
 /--
 Adding a locally vanishing function does not change the order.
@@ -1134,3 +1110,27 @@ theorem meromorphicOrderAt_logDeriv_nonneg (hf : MeromorphicAt f x)
   exact (h₁g.deriv.div h₁g h₂g).meromorphicOrderAt_nonneg
 
 end deriv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow_id_sub_const := meromorphicOrderAt_fun_zpow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow_id_sub_const := meromorphicOrderAt_fun_pow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_smul := meromorphicOrderAt_fun_smul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_mul := meromorphicOrderAt_fun_mul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow := meromorphicOrderAt_fun_pow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow := meromorphicOrderAt_fun_zpow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_inv := meromorphicOrderAt_fun_inv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_div := meromorphicOrderAt_fun_div
