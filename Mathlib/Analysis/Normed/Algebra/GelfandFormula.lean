@@ -50,8 +50,7 @@ open Filter ENNReal
 
 section
 
-variable [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] {a : A}
-  {k : 𝕜}
+variable [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A]
 
 variable (𝕜) in
 /-- The spectral radius is at most the Gelfand radius. -/
@@ -60,13 +59,14 @@ theorem spectralRadius_le_gelfandRadius (a : A) :
   refine (spectralRadius_le_liminf_pow_eNorm_rPow_one_div 𝕜 a).trans_eq (Tendsto.liminf_eq ?_)
   simpa [← ofReal_rpow_of_nonneg] using tendsto_ofReal (tendsto_gelfandRadius a)
 
-theorem mem_resolventSet_of_gelfandRadius_lt (h : gelfandRadius a < ‖k‖) :
+theorem mem_resolventSet_of_gelfandRadius_lt {k : 𝕜} {a : A} (h : gelfandRadius a < ‖k‖) :
     k ∈ resolventSet 𝕜 a := by
   refine spectrum.mem_resolventSet_of_spectralRadius_lt ?_
   grw [spectralRadius_le_gelfandRadius, ← ofReal_norm]
   exact (ofReal_lt_ofReal_iff_of_nonneg (gelfandRadius_nonneg a)).mpr h
 
-theorem spectrum.norm_le_gelfandRadius_of_mem (hk : k ∈ spectrum 𝕜 a) : ‖k‖ ≤ gelfandRadius a :=
+theorem spectrum.norm_le_gelfandRadius_of_mem {k : 𝕜} {a : A} (hk : k ∈ spectrum 𝕜 a) :
+    ‖k‖ ≤ gelfandRadius a :=
   le_of_not_gt fun h ↦ hk (mem_resolventSet_of_gelfandRadius_lt h)
 
 theorem spectrum.subset_closedBall_gelfandRadius (a : A) :
