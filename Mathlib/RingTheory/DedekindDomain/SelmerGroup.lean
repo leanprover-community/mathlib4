@@ -159,29 +159,28 @@ def selmerGroup : Subgroup <| K/n where
   mul_mem' hx hy v hv := by rw [map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
 
--- TODO: add a delaborator.
 @[inherit_doc selmerGroup]
-scoped notation:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
+scoped notation3:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
 
-theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, v.valuationOfNeZeroMod n x = 1 :=
+theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, v.valuationOfNeZeroMod n x = 1 :=
   .rfl
 
 theorem mk_mem_selmerGroup_iff {x : Kˣ} :
-    (x : K/n) ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ log (v.valuation K x) :=
+    (x : K/n) ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ log (v.valuation K x) :=
   mem_selmerGroup_iff.trans <| forall₂_congr fun v _ ↦ v.valuationOfNeZeroMod_mk_eq_one_iff
 
 namespace selmerGroup
 
-theorem monotone (hS : S ≤ S') : K⟮S,n⟯ ≤ K⟮S',n⟯ := fun _ hx v => hx v ∘ mt (@hS v)
+theorem monotone (hS : S ≤ S') : K⟮S, n⟯ ≤ K⟮S', n⟯ := fun _ hx v => hx v ∘ mt (@hS v)
 
 /-- The multiplicative `v`-adic valuations on `K⟮S, n⟯` for all `v ∈ S`. -/
-def valuation : K⟮S,n⟯ →* S → Multiplicative (ZMod n) where
+def valuation : K⟮S, n⟯ →* S → Multiplicative (ZMod n) where
   toFun x v := (v : HeightOneSpectrum R).valuationOfNeZeroMod n (x : K/n)
   map_one' := funext fun _ => map_one _
   map_mul' x y := by simp only [Subgroup.coe_mul, map_mul]; rfl
 
 theorem valuation_ker_eq :
-    valuation.ker = K⟮(∅ : Set <| HeightOneSpectrum R),n⟯.subgroupOf K⟮S,n⟯ := by
+    valuation.ker = K⟮(∅ : Set <| HeightOneSpectrum R), n⟯.subgroupOf K⟮S, n⟯ := by
   ext ⟨_, hx⟩
   constructor
   · intro hx' v _
@@ -191,7 +190,7 @@ theorem valuation_ker_eq :
   · exact fun hx' => funext fun v => hx' v <| Set.notMem_empty v
 
 /-- The natural homomorphism from `Rˣ` to `K⟮∅, n⟯`. -/
-def fromUnit {n : ℕ} : Rˣ →* K⟮(∅ : Set <| HeightOneSpectrum R),n⟯ where
+def fromUnit {n : ℕ} : Rˣ →* K⟮(∅ : Set <| HeightOneSpectrum R), n⟯ where
   toFun x :=
     ⟨QuotientGroup.mk <| Units.map (algebraMap R K).toMonoidHom x, fun v _ =>
       v.valuation_of_unit_mod_eq n x⟩
@@ -227,7 +226,7 @@ theorem fromUnit_ker [hn : Fact <| 0 < n] :
       by simp only [powMonoidHom_apply, RingHom.toMonoidHom_eq_coe, map_pow]⟩
 
 /-- The injection induced by the natural homomorphism from `Rˣ` to `K⟮∅, n⟯`. -/
-def fromUnitLift [Fact <| 0 < n] : (R/n) →* K⟮(∅ : Set <| HeightOneSpectrum R),n⟯ :=
+def fromUnitLift [Fact <| 0 < n] : (R/n) →* K⟮(∅ : Set <| HeightOneSpectrum R), n⟯ :=
   (QuotientGroup.kerLift _).comp
     (QuotientGroup.quotientMulEquivOfEq (fromUnit_ker (R := R))).symm.toMonoidHom
 
