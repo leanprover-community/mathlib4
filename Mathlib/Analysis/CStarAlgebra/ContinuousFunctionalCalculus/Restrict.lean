@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnit
 
 The main declaration in this file is:
 
-+ `SpectrumRestricts.cfc`: builds a continuous functional calculus over a subring of scalars.
+* `SpectrumRestricts.cfc`: builds a continuous functional calculus over a subring of scalars.
   This is used for automatically deriving the continuous functional calculi on selfadjoint or
   positive elements from the one for normal elements.
 
@@ -225,9 +225,9 @@ def nonUnitalStarAlgHom {R : Type u} {S : Type v} {A : Type w} [Semifield R]
     (φ : C(σₙ S a, S)₀ →⋆ₙₐ[S] A) {f : C(S, R)} (h : QuasispectrumRestricts a f) :
     C(σₙ R a, R)₀ →⋆ₙₐ[R] A :=
   (φ.restrictScalars R).comp <|
-    (nonUnitalStarAlgHom_postcomp (σₙ S a) (StarAlgHom.ofId R S).toNonUnitalStarAlgHom
+    (nonUnitalStarAlgHomPostcomp (σₙ S a) (StarAlgHom.ofId R S).toNonUnitalStarAlgHom
         (algebraMapCLM R S).continuous)
-      |>.comp <| nonUnitalStarAlgHom_precomp R
+      |>.comp <| nonUnitalStarAlgHomPrecomp R
         ⟨⟨Subtype.map f h.subset_preimage, (map_continuous f).subtype_map
           fun x (hx : x ∈ σₙ S a) => h.subset_preimage hx⟩, Subtype.ext h.map_zero⟩
 

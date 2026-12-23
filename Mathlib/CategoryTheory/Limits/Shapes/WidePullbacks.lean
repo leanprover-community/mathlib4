@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Wide pullbacks
 
@@ -113,7 +110,7 @@ instance subsingleton_hom : Quiver.IsThin (WidePullbackShape J) := fun _ _ => by
 
 @[to_dual]
 instance category : SmallCategory (WidePullbackShape J) :=
-  thin_category
+  thinCategory
 
 @[to_dual (attr := simp)]
 theorem hom_id (X : WidePullbackShape J) : Hom.id X = 𝟙 X :=

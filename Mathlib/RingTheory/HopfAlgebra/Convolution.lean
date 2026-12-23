@@ -25,10 +25,11 @@ f * g = f g
 diagrammatically, where `μ` stands for multiplication and `δ` for comultiplication.
 
 It also provides:
+
 - `HopfAlgebra.ofAntipodeOfAdjoin`, which upgrades a bialgebra `A` to a Hopf algebra
-given an algebra hom `S : A →ₐ[R] Aᵐᵒᵖ` satisfying the antipode identities on a generating set.
- `HopfAlgebra.ofSurjective`, which transfers the Hopf algebra axioms along a
-surjective bialgebra homomorphism intertwining the antipodes.
+  given an algebra hom `S : A →ₐ[R] Aᵐᵒᵖ` satisfying the antipode identities on a generating set.
+- `HopfAlgebra.ofSurjective`, which transfers the Hopf algebra axioms along a
+  surjective bialgebra homomorphism intertwining the antipodes.
 -/
 
 public section

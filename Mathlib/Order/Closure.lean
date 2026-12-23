@@ -42,7 +42,7 @@ place when using concrete closure operators such as `ConvexHull`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets
+* {url}`https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets`
 -/
 
 @[expose] public section
@@ -84,7 +84,7 @@ between `α` and `β` then `e ∘ c ∘ e⁻¹` is a closure operator on `β`. -
 @[simps apply]
 def conjBy {α β} [Preorder α] [Preorder β] (c : ClosureOperator α)
     (e : α ≃o β) : ClosureOperator β where
-  toFun := e.conj c
+  toFun := e.conj c.toOrderHom
   IsClosed b := c.IsClosed (e.symm b)
   monotone' _ _ h :=
     (map_le_map_iff e).mpr <| c.monotone <| (map_le_map_iff e.symm).mpr h

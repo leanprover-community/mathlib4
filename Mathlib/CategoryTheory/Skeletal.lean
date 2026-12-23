@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Thin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skeleton of a category
 
@@ -414,7 +411,7 @@ instance fromThinSkeleton_isEquivalence : (fromThinSkeleton C).IsEquivalence :=
 variable {C}
 
 theorem equiv_of_both_ways {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) : X ≈ Y :=
-  ⟨iso_of_both_ways f g⟩
+  ⟨isoOfBothWays f g⟩
 
 instance thinSkeletonPartialOrder : PartialOrder (ThinSkeleton C) :=
   { CategoryTheory.ThinSkeleton.preorder C with

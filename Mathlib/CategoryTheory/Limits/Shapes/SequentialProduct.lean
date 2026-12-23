@@ -47,14 +47,20 @@ noncomputable def functorObj : ℕ → C :=
   fun n ↦ ∏ᶜ (fun m ↦ if _ : m < n then M m else N m)
 
 /-- The projection map from `functorObj M N n` to `M m`, when `m < n` -/
-noncomputable def functorObjProj_pos (n m : ℕ) (h : m < n) :
+noncomputable def functorObjProjPos (n m : ℕ) (h : m < n) :
     functorObj M N n ⟶ M m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_pos (by lia))
 
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_pos := functorObjProjPos
+
 /-- The projection map from `functorObj M N n` to `N m`, when `m ≥ n` -/
-noncomputable def functorObjProj_neg (n m : ℕ) (h : ¬(m < n)) :
+noncomputable def functorObjProjNeg (n m : ℕ) (h : ¬(m < n)) :
     functorObj M N n ⟶ N m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_neg (by lia))
+
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_neg := functorObjProjNeg
 
 /-- The transition maps in the sequential limit of products -/
 noncomputable def functorMap : ∀ n,
@@ -62,7 +68,7 @@ noncomputable def functorMap : ∀ n,
   intro n
   refine Limits.Pi.map fun m ↦ if h : m < n then eqToHom ?_ else
     if h' : m < n + 1 then eqToHom ?_ ≫ f m ≫ eqToHom ?_ else eqToHom ?_
-  all_goals lia
+  all_goals lia -filterFacts
 
 set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_succ (n : ℕ) :
@@ -115,9 +121,11 @@ lemma functorMap_commSq {n m : ℕ} (h : ¬(m < n)) :
 set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M`. This is a limit cone, see `CategoryTheory.Limits.SequentialProduct.isLimit`.
 -/
 noncomputable def cone : Cone (Functor.ofOpSequence (functorMap f)) where
@@ -155,9 +163,11 @@ lemma cone_π_app_comp_Pi_π_neg (m n : ℕ) (h : ¬(n < m)) : (cone f).π.app �
 set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M` is indeed a limit cone.
 -/
 noncomputable def isLimit : IsLimit (cone f) where

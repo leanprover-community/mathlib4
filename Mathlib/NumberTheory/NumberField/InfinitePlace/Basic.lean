@@ -237,17 +237,26 @@ theorem disjoint_isReal_isComplex :
   Set.disjoint_iff.2 <| fun _ hw ↦ not_isReal_iff_isComplex.2 hw.2 hw.1
 
 /-- The real embedding associated to a real infinite place. -/
-noncomputable def embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
+noncomputable def embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
   ComplexEmbedding.IsReal.embedding (isReal_iff.mp hw)
 
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal := embeddingOfIsReal
+
 @[simp]
-theorem embedding_of_isReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ((embedding_of_isReal hw) x : ℂ) = (embedding w) x :=
+theorem embeddingOfIsReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ((embeddingOfIsReal hw) x : ℂ) = (embedding w) x :=
   ComplexEmbedding.IsReal.coe_embedding_apply (isReal_iff.mp hw) x
 
-theorem norm_embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ‖embedding_of_isReal hw x‖ = w x := by
-  rw [← norm_embedding_eq, ← embedding_of_isReal_apply hw, Complex.norm_real]
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal_apply := embeddingOfIsReal_apply
+
+theorem norm_embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ‖embeddingOfIsReal hw x‖ = w x := by
+  rw [← norm_embedding_eq, ← embeddingOfIsReal_apply hw, Complex.norm_real]
+
+@[deprecated (since := "2026-12-21")]
+alias norm_embedding_of_isReal := norm_embeddingOfIsReal
 
 @[simp]
 theorem isReal_of_mk_isReal {φ : K →+* ℂ} (h : IsReal (mk φ)) :
@@ -320,10 +329,6 @@ theorem card_filter_mk_eq [NumberField K] (w : InfinitePlace K) : #{φ | mk φ =
 open scoped Classical in
 protected noncomputable instance fintype [NumberField K] :
     Fintype (InfinitePlace K) := Set.fintypeRange _
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias NumberField.InfinitePlace.fintype := InfinitePlace.fintype
 
 open scoped Classical in
 @[to_additive]
@@ -415,8 +420,7 @@ theorem _root_.NumberField.is_primitive_element_of_infinitePlace_lt {x : 𝓞 K}
       have : (embedding w x).im = 0 := by
         rw [← Complex.conj_eq_iff_im]
         have := congr($h' x)
-        simp only [ComplexEmbedding.conjugate_coe_eq, AlgHom.toRingHom_eq_coe,
-          RingHom.coe_coe] at this
+        simp only [ComplexEmbedding.conjugate_coe_eq] at this
         rw [this]
         exact hψ.symm
       rwa [← norm_embedding_eq, ← Complex.re_add_im (embedding w x), this, Complex.ofReal_zero,
@@ -613,7 +617,7 @@ theorem isNontrivial : v.val.IsNontrivial := by
 variable {v} (K)
 
 /--
-*Weak approximation for infinite places*
+_Weak approximation for infinite places_
 The number field `K` is dense when embedded diagonally in the product
 `(v : InfinitePlace K) → WithAbs v.1`, in which `WithAbs v.1` represents `K` equipped with the
 topology coming from the infinite place `v`.
