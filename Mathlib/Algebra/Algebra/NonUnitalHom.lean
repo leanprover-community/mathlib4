@@ -163,7 +163,7 @@ variable {φ A B C}
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B]
     [NonUnitalAlgSemiHomClass F φ A B] (f : F) :
-  ⇑(NonUnitalAlgHom.ofClass f) = f := rfl
+    ⇑(NonUnitalAlgHom.ofClass f) = f := rfl
 
 @[deprecated NonUnitalAlgHom.coe_ofClass +typeChanged (since := "2026-12-22")]
 protected theorem coe_coe {F : Type*} [FunLike F A B]
