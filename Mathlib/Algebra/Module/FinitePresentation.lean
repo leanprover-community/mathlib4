@@ -453,8 +453,7 @@ lemma Module.Finite.exists_localizedModuleMap_powers_eq [Module.Finite R M] {u v
     ∃ r ∈ S, ∀ (t : R),
       r ∣ t → LocalizedModule.map (.powers t) u = LocalizedModule.map (.powers t) v := by
   obtain ⟨s, hs⟩ : ∃ (s : S), s • u = s • v := by
-    refine Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S
-      (N := N) (N' := N') (M := M) g u v ?_
+    refine Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S g u v ?_
     ext x
     simpa using DFunLike.congr_fun hf (f x)
   refine ⟨s, s.property, fun t ht ↦ LinearMap.restrictScalars_injective R ?_⟩

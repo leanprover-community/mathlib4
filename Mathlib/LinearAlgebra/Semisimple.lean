@@ -81,7 +81,7 @@ lemma isSemisimple_restrict_iff (p) (hp : p ∈ invtSubmodule f) :
     IsSemisimple (LinearMap.restrict f hp) ↔
     ∀ q ∈ f.invtSubmodule, q ≤ p → ∃ r ≤ p, r ∈ f.invtSubmodule ∧ Disjoint q r ∧ q ⊔ r = p := by
   let e : Submodule R[X] (AEval' (f.restrict hp)) ≃o Iic (AEval.mapSubmodule R M f ⟨p, hp⟩) :=
-    (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp).trans
+    (Submodule.orderIsoMapComap <| AEval.restrictEquivMapSubmodule f p hp).trans
       (Submodule.mapIic _)
   simp_rw [IsSemisimple, isSemisimpleModule_iff, e.complementedLattice_iff, disjoint_iff,
     ← (OrderIso.Iic _ _).complementedLattice_iff, Iic.complementedLattice_iff, Subtype.forall,
@@ -130,9 +130,8 @@ protected lemma _root_.LinearEquiv.isSemisimple_iff {M₂ : Type*} [AddCommGroup
 lemma eq_zero_of_isNilpotent_isSemisimple (hn : IsNilpotent f) (hs : f.IsSemisimple) : f = 0 := by
   have ⟨n, h0⟩ := hn
   rw [← aeval_X (R := R) f]; rw [← aeval_X_pow (R := R) f] at h0
-  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
-  -- anymore
-  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
+  rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker,
+    ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
   exact hs.annihilator_isRadical _ _ ⟨n, h0⟩
 
 lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
@@ -170,7 +169,7 @@ lemma IsSemisimple.restrict {p : Submodule R M} (hp : p ∈ f.invtSubmodule) (hf
   rw [IsSemisimple] at hf ⊢
   let e : Submodule R[X] (AEval' (LinearMap.restrict f hp)) ≃o
       Iic (AEval.mapSubmodule R M f ⟨p, hp⟩) :=
-    (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp).trans <|
+    (Submodule.orderIsoMapComap <| AEval.restrictEquivMapSubmodule f p hp).trans <|
       Submodule.mapIic _
   exact (isSemisimpleModule_iff ..).mpr (e.complementedLattice_iff.mpr inferInstance)
 
@@ -220,9 +219,7 @@ lemma IsSemisimple_smul (t : K) (h : f.IsSemisimple) :
 
 theorem isSemisimple_of_squarefree_aeval_eq_zero {p : K[X]}
     (hp : Squarefree p) (hpf : aeval f p = 0) : f.IsSemisimple := by
-  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
-  -- anymore
-  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M),
+  rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M),
     mem_annihilator, ← IsTorsionBy, ← isTorsionBySet_singleton_iff,
     isTorsionBySet_iff_is_torsion_by_span] at hpf
   let R := K[X] ⧸ Ideal.span {p}
@@ -298,8 +295,8 @@ theorem IsSemisimple.of_mem_adjoin_pair {a : End K M} (ha : a ∈ K[f, g]) :
   · rintro ⟨p⟩; exact p.induction_on (fun k ↦ by simp [R, commute_algebraMap_left])
       (fun p q hp hq ↦ by simpa [R] using! hp.add_left hq)
       fun n k ↦ by simpa [R, pow_succ, ← mul_assoc _ _ X] using! (·.mul_left comm)
-  · simpa only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, eval₂AlgHom_apply,
-      eval₂_map, AlgHom.comp_algebraMap_of_tower] using! minpoly.aeval K g
+  · simpa only [RingHom.mem_ker, AlgHom.coe_toRingHom, eval₂AlgHom_apply, eval₂_map,
+      AlgHom.comp_algebraMap_of_tower] using! minpoly.aeval K g
   have : K[f, g] ≤ φ.range := adjoin_le fun x ↦ by
     rintro (hx | hx) <;> rw [hx]
     · exact ⟨AdjoinRoot.of _ (AdjoinRoot.root _), (eval₂_C _ _).trans (aeval_X f)⟩

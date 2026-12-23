@@ -87,8 +87,7 @@ lemma of_algHom_localization (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   rw [weaklyQuasiFiniteAt_iff] at *
   have H : (p.under R).map (algebraMap R _) ≤
       ((q.under R).map (algebraMap R _)).comap f.toRingHom := by
-    rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
-      AlgHom.comp_algebraMap_of_tower]
+    rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap, AlgHom.comp_algebraMap_of_tower]
     grw [← Ideal.le_comap_map]
     intro x hx
     by_contra hx'
@@ -106,7 +105,7 @@ lemma of_algHom_localization (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
 /-- Use `Algebra.QuasiFiniteAt.of_surjectiveOnStalks` instead for `Algebra.QuasiFiniteAt R p`. -/
 lemma of_surjectiveOnStalks
     (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p] (q : Ideal T) [q.IsPrime]
-    (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (hq : p = Ideal.comap f q) :
+    (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (hq : p = Ideal.comap f.toRingHom q) :
     WeaklyQuasiFiniteAt R q := by
   subst hq
   exact of_algHom_localization _ _ (Localization.localAlgHom _ _ f rfl) (hf _ _)
@@ -180,9 +179,8 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have hφ₂ : RingHom.ker φ.toRingHom = (q.under A).map (algebraMap _ _) := by
     refine (Algebra.TensorProduct.map_ker _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective).trans ?_
-    rw [show TensorProduct.includeRightRingHom =
-        RingHomClass.toRingHom TensorProduct.includeRight by ext; simp]
-    simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, AlgHom.toRingHom_eq_coe, Ideal.comap_comap,
+    rw [show TensorProduct.includeRightRingHom = TensorProduct.includeRight.toRingHom by ext; simp]
+    simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, Ideal.comap_comap,
       AlgHom.comp_algebraMap_of_tower, Ideal.map_map]
     refine sup_eq_left.mpr ?_
     simp_rw [← TensorProduct.includeLeft.comp_algebraMap, ← Ideal.map_map, ← Ideal.comap_comap]
