@@ -805,7 +805,7 @@ instance IsQuadraticExtension.isCyclic : IsCyclic Gal(K/F) := by
   have := finrank_eq_two F K ▸ AlgEquiv.card_le
   rw [← Nat.card_eq_fintype_card] at this
   interval_cases h : Nat.card Gal(K/F)
-  · simp_all
+  · simp_all [Nat.card_pos.ne']
   · exact @isCyclic_of_subsingleton _ _ (Finite.card_le_one_iff_subsingleton.mp h.le)
   · exact isCyclic_of_prime_card h
 

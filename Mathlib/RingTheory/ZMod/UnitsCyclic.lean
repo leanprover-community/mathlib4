@@ -275,7 +275,7 @@ theorem isCyclic_units_four_mul_iff (n : ℕ) :
     Group.isCyclic_prod_iff]
   rintro ⟨-, -, h⟩
   have : NeZero n := ⟨hn0⟩
-  have : Odd (φ n) := by simpa [show φ 4 = 2 from rfl] using h
+  have : Odd (φ n) := by simpa [show φ 4 = 2 from rfl, Nat.card_eq_fintype_card] using h
   rw [Nat.odd_totient_iff] at this
   lia
 

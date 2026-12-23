@@ -501,7 +501,7 @@ decreasing_by
   have := Fintype.ofFinite V
   simp_wf
   have := Walk.IsPath.length_lt hp
-  lia
+  lia [Nat.card_eq_fintype_card]
 
 lemma IsCycles.reachable_sdiff_toSubgraph_spanningCoe [Finite V] {v w : V} (hcyc : G.IsCycles)
     (p : G.Walk v w) (hp : p.IsPath) : (G \ p.toSubgraph.spanningCoe).Reachable w v := by
