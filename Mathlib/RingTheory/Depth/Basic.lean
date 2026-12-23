@@ -12,7 +12,6 @@ import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.Regular.Category
-import Mathlib.Tactic.ENatToNat
 
 /-!
 # The Definition of Depth
@@ -463,16 +462,12 @@ lemma ModuleCat.depth_quotSMulTop_succ_eq_depth (N M : ModuleCat.{v} R) (x : R)
   · apply sSup_le (fun n hn ↦ ?_)
     by_cases eq0 : n = 0
     · simp [eq0]
-    · have : n - 1 + 1 = n := by
-        enat_to_nat
-        omega
+    · have : n - 1 + 1 = n := tsub_add_cancel_of_le (Order.one_le_iff_pos.mpr (Ne.pos eq0))
       rw [add_comm, ← this]
       apply add_le_add_left
       apply le_sSup
       intro i hi
-      have lt2 : i + 1 < n := by
-        enat_to_nat
-        omega
+      have lt2 : i + 1 < n := lt_tsub_iff_right.mp hi
       have lt1 : i < n := lt_of_le_of_lt (self_le_add_right _ _) lt2
       exact (iff i).mpr ⟨hn i lt1, hn (i + 1) lt2⟩
 
