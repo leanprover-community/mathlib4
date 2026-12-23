@@ -254,7 +254,8 @@ instance pullback.map_isIso {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) 
   · cat_disch
 
 /-- An isomorphism of cospans induces an isomorphism of pullbacks. -/
-@[to_dual (attr := simps)]
+@[to_dual (attr := simps)
+/-- An isomorphism of spans induces an isomorphism of pushouts. -/]
 def pullback.mapIso {W X Y Z S T : C} {f₁ : W ⟶ S} {f₂ : X ⟶ S} [HasPullback f₁ f₂]
     {g₁ : Y ⟶ T} {g₂ : Z ⟶ T} [HasPullback g₁ g₂] (i₁ : W ≅ Y) (i₂ : X ≅ Z) (i₃ : S ≅ T)
     (eq₁ : f₁ ≫ i₃.hom = i₁.hom ≫ g₁) (eq₂ : f₂ ≫ i₃.hom = i₂.hom ≫ g₂) :
