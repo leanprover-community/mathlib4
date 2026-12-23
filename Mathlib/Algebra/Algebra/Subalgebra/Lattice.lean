@@ -292,6 +292,9 @@ theorem bijective_algebraMap_iff {R A : Type*} [Field R] [Semiring A] [Nontrivia
   ⟨fun h => surjective_algebraMap_iff.1 h.2, fun h =>
     ⟨(algebraMap R A).injective, surjective_algebraMap_iff.2 h⟩⟩
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 variable (R A) in
 /-- The bottom subalgebra is isomorphic to the base ring. -/
 @[simps! symm_apply]
@@ -301,7 +304,12 @@ noncomputable def botEquiv [FaithfulSMul R A] : (⊥ : Subalgebra R A) ≃ₐ[R]
       ⟨fun _x _y hxy => FaithfulSMul.algebraMap_injective R A congr($(hxy).val),
         fun ⟨_y, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
 
-@[deprecated (since := "2026-12-23")] alias botEquivOfInjective := botEquiv
+/-- The bottom subalgebra is isomorphic to the base ring. -/
+@[deprecated botEquiv +typeChanged (since := "2026-12-23")]
+noncomputable def botEquivOfInjective (h : Function.Injective (algebraMap R A)) :
+    (⊥ : Subalgebra R A) ≃ₐ[R] R :=
+  haveI := (faithfulSMul_iff_algebraMap_injective R A).mpr h
+  botEquiv R A
 
 end Algebra
 
