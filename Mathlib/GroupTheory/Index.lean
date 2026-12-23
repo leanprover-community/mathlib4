@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Order.Interval.Set.Card
+import Mathlib.Order.Interval.Set.Nat
 
 /-!
 # Index of a Subgroup
@@ -607,7 +607,7 @@ lemma exists_pow_mem_of_index_ne_zero (h : H.index ≠ 0) (a : G) :
     simpa [hle₁, hle₂, he] using hc'
   have := (fintypeOfIndexNeZero h).finite
   have hcard := Nat.card_le_card_of_injective f hf
-  simp [← index_eq_card, Set.ncard_Icc] at hcard
+  simp [← index_eq_card] at hcard
 
 @[to_additive]
 lemma exists_pow_mem_of_relIndex_ne_zero (h : H.relIndex K ≠ 0) {a : G} (ha : a ∈ K) :
