@@ -2305,6 +2305,9 @@ Q2793600:
 
 Q2799491:
   title: Ringel–Youngs theorem
+  comment: >-
+    Partial result only: the [orientable genus formula for complete graphs](https://github.com/inho6019-star/ringel-youngs-lean/blob/8f0593bed0ac4a8f0bfcd3eb3e878cd49b097842/src/RingelYoungsFinal.lean#L14-L20)
+    is formalized using rotation systems. This does not establish the full Heawood map-colouring theorem.
 
 Q2800071:
   title: Perfect graph theorem
