@@ -518,9 +518,18 @@ lemma Scheme.Opens.isoOfLE_hom_ι {X : Scheme.{u}} {U V : X.Opens} (hUV : U ≤ 
   simp [isoOfLE]
 
 @[reassoc (attr := simp)]
+lemma Scheme.Opens.isoOfLE_inv_ι_preimage {X : Scheme.{u}} {U V : X.Opens} (hUV : U ≤ V) :
+    (isoOfLE hUV).inv ≫ (V.ι ⁻¹ᵁ U).ι = X.homOfLE hUV := by
+  simp [← cancel_mono V.ι, isoOfLE]
+
+@[deprecated "Use `Scheme.Opens.isoOfLE_inv_ι_preimage` and `Scheme.homOfLE_ι`."
+  (since := "2026-12-07"), reassoc]
 lemma Scheme.Opens.isoOfLE_inv_ι {X : Scheme.{u}} {U V : X.Opens} (hUV : U ≤ V) :
     (isoOfLE hUV).inv ≫ (V.ι ⁻¹ᵁ U).ι ≫ V.ι = U.ι := by
-  simp [isoOfLE]
+  simp
+
+attribute [deprecated "Use `Scheme.Opens.isoOfLE_inv_ι_preimage_assoc` and `Scheme.homOfLE_ι`."
+  (since := "2026-12-07")] Scheme.Opens.isoOfLE_inv_ι_assoc
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- For `f : R`, `D(f)` as an open subscheme of `Spec R` is isomorphic to `Spec R[1/f]`. -/

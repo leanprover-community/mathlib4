@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 
 import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Tactic.Qify
 import Mathlib.Tactic.Rify
 
 /-!
