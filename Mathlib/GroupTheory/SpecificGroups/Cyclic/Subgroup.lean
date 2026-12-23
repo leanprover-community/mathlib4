@@ -311,6 +311,15 @@ theorem IsCyclic.unique_npow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
 @[to_additive (attr := deprecated (since := "2026-12-07"))]
 alias IsCyclic.unique_zpow_zmod := IsCyclic.unique_npow_zmod
 
+@[to_additive]
+lemma IsCyclic.powers_bijective {g : α} (h : Subgroup.zpowers g = ⊤) :
+    Function.Bijective fun (x : Finset.range (Fintype.card α)) ↦ g ^ (↑x : ℕ) := by
+  refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun a b h1 ↦ ?_, ?_⟩
+  · simp only [pow_inj_mod, orderOf_eq_card_of_zpowers_eq_top h, Nat.card_eq_fintype_card] at h1
+    repeat rw [Nat.mod_eq_of_lt (by grind),] at h1
+    simp_all only [SetLike.coe_eq_coe]
+  · rw [Nat.card_eq_finsetCard, Finset.card_range, Fintype.card_eq_nat_card]
+
 variable [DecidableEq α]
 
 @[to_additive]
@@ -334,16 +343,6 @@ lemma IsCyclic.ext [Finite G] [IsCyclic G] {d : ℕ} {a b : ZMod d}
   simpa [ZMod.natCast_val, ZMod.cast_id'] using h
 
 end
-
-@[to_additive]
-lemma IsCyclic.powers_bijective [Finite G] {g : G} (h : Subgroup.zpowers g = ⊤)
-    {n : ℕ} (h_ord : Nat.card G = n) :
-    Function.Bijective fun (x : Finset.range n) ↦ g ^ (↑x : ℕ) := by
-  refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun a b h1 ↦ ?_, ?_⟩
-  · simp only [pow_inj_mod, orderOf_eq_card_of_zpowers_eq_top h, h_ord] at h1
-    repeat rw [Nat.mod_eq_of_lt (by grind)] at h1
-    simp_all only [SetLike.coe_eq_coe]
-  · rw [h_ord, Nat.card_eq_finsetCard, Finset.card_range]
 
 end Cyclic
 
