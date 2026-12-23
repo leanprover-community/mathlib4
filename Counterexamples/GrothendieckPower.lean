@@ -369,7 +369,7 @@ equations `v²=a²v` and `u²=abu-b²v`. -/
 def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     A →ₐ[R] S :=
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   have : IsScalarTower R B S :=
     .of_algebraMap_eq fun r ↦ ((mkAlgHomB v hv).commutes r).symm
   AlgHom.restrictScalars R (QuadraticAlgebra.lift
@@ -382,13 +382,13 @@ def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
 theorem mkAlgHom_U {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu U = u := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact quadratic_lift_omega u _
 
 theorem mkAlgHom_V {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu V = v := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact ((QuadraticAlgebra.lift _ : A →ₐ[B] S).commutes VB).trans (mkAlgHomB_VB v hv)
 
 end UniversalProperty
