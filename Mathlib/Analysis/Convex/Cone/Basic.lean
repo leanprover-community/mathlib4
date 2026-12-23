@@ -183,4 +183,4 @@ theorem zero_mem_of_nonempty_of_isClosed {R M : Type*} [Semiring R] [LinearOrder
 alias ConvexCone.Pointed.of_nonempty_of_isClosed := zero_mem_of_nonempty_of_isClosed
 
 @[deprecated "type changed" (since := "2026-12-07")]
-alias canLift := ClosedSubmodule.instCanLiftSubmoduleToSubmoduleIsClosedCoe
+alias ConvexCone.canLift := ClosedSubmodule.instCanLiftSubmoduleToSubmoduleIsClosedCoe
