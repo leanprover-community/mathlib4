@@ -8400,6 +8400,7 @@ public import Mathlib.Topology.Covering.FundamentalGroupCircle
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.Defs.Basic
 public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Topology.Defs.GDelta
 public import Mathlib.Topology.Defs.Induced
 public import Mathlib.Topology.Defs.Sequences
 public import Mathlib.Topology.Defs.Ultrafilter
