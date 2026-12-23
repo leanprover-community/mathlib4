@@ -292,7 +292,7 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 commute with shifts (and `τ` is compatible to these), then this is the
 induced natural transformation `F₁.mapTriangle ⟶ F₂.mapTriangle` between
 the corresponding functors on categories of triangles. -/
-@[simps, implicit_reducible]
+@[simps]
 def mapTriangle : F₁.mapTriangle ⟶ F₂.mapTriangle where
   app X :=
     { hom₁ := τ.app _
