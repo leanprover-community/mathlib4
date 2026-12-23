@@ -38,7 +38,7 @@ lemma Forall₂.prod_le_prod [Preorder M] [MulRightMono M]
 /-- If `l₁` is a sublist of `l₂` and all elements of `l₂.diff l₁` are greater than or equal to one,
 then `l₁.prod ≤ l₂.prod`. -/
 @[to_additive /-- If `l₁` is a sublist of `l₂` and all elements of `l₂.diff l₁` are nonnegative,
-  then `l₁.sum ≤ l₂.sum`. -/]
+then `l₁.sum ≤ l₂.sum`. -/]
 lemma Sublist.prod_le_prod_of_mem_diff [BEq M] [LawfulBEq M] [Preorder M]
     [MulRightMono M] [MulLeftMono M] {l₁ l₂ : List M} (h : l₁ <+ l₂)
     (h₁ : ∀ a ∈ l₂.diff l₁, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod := by
