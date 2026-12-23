@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.Order.Category.PartOrd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category of partial orders, with order embeddings as morphisms
 
@@ -153,7 +150,7 @@ lemma hom_inv_apply {X Y : PartOrdEmb} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) =
 
 instance hasForgetToPartOrd : HasForget₂ PartOrdEmb PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom f.hom
+  forget₂.map f := PartOrd.ofHom f.hom.toOrderHom
 
 /-- Constructs an equivalence between partial orders from an order isomorphism between them. -/
 @[simps]

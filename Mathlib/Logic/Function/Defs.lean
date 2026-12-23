@@ -10,9 +10,6 @@ public import Mathlib.Init
 import Mathlib.Tactic.Attr.Register
 import Mathlib.Tactic.FunProp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # General operations on functions
 -/

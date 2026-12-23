@@ -321,10 +321,6 @@ open scoped Classical in
 protected noncomputable instance fintype [NumberField K] :
     Fintype (InfinitePlace K) := Set.fintypeRange _
 
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias NumberField.InfinitePlace.fintype := InfinitePlace.fintype
-
 open scoped Classical in
 @[to_additive]
 theorem prod_eq_prod_mul_prod {α : Type*} [CommMonoid α] [NumberField K] (f : InfinitePlace K → α) :
@@ -415,8 +411,7 @@ theorem _root_.NumberField.is_primitive_element_of_infinitePlace_lt {x : 𝓞 K}
       have : (embedding w x).im = 0 := by
         rw [← Complex.conj_eq_iff_im]
         have := congr($h' x)
-        simp only [ComplexEmbedding.conjugate_coe_eq, AlgHom.toRingHom_eq_coe,
-          RingHom.coe_coe] at this
+        simp only [ComplexEmbedding.conjugate_coe_eq] at this
         rw [this]
         exact hψ.symm
       rwa [← norm_embedding_eq, ← Complex.re_add_im (embedding w x), this, Complex.ofReal_zero,
@@ -613,7 +608,7 @@ theorem isNontrivial : v.val.IsNontrivial := by
 variable {v} (K)
 
 /--
-*Weak approximation for infinite places*
+_Weak approximation for infinite places_
 The number field `K` is dense when embedded diagonally in the product
 `(v : InfinitePlace K) → WithAbs v.1`, in which `WithAbs v.1` represents `K` equipped with the
 topology coming from the infinite place `v`.

@@ -12,12 +12,12 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 ## Main definitions
 
-- `IsTensorProduct`: A predicate on `f : M₁ →ₗ[R] M₂ →ₗ[R] M` expressing that `f` realizes `M` as
+* `IsTensorProduct`: A predicate on `f : M₁ →ₗ[R] M₂ →ₗ[R] M` expressing that `f` realizes `M` as
   the tensor product of `M₁ ⊗[R] M₂`. This is defined by requiring the lift `M₁ ⊗[R] M₂ → M` to be
   bijective.
-- `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
+* `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
   `S`-module, expressing that `f` realizes `N` as the base change of `M` along `R → S`.
-- `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
+* `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
   ```
     R  →  S
     ↓     ↓
@@ -27,7 +27,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 ## Main results
 
-- `TensorProduct.isBaseChange`: `S ⊗[R] M` is the base change of `M` along `R → S`.
+* `TensorProduct.isBaseChange`: `S ⊗[R] M` is the base change of `M` along `R → S`.
 -/
 
 @[expose] public section
@@ -741,8 +741,9 @@ Let the following be a commutative diagram of rings
   R' →  S' →  T'
 ```
 where the left-hand square is a pushout. Then the following are equivalent:
-- the big rectangle is a pushout.
-- the right-hand square is a pushout.
+
+* the big rectangle is a pushout.
+* the right-hand square is a pushout.
 
 Note that this is essentially the isomorphism `T ⊗[S] (S ⊗[R] R') ≃ₐ[T] T ⊗[R] R'`.
 -/

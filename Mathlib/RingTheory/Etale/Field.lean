@@ -15,22 +15,22 @@ public import Mathlib.RingTheory.Unramified.Field
 
 Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
-- `Algebra.FormallyEtale.of_isSeparable`:
+* `Algebra.FormallyEtale.of_isSeparable`:
     If `L` is separable over `K`, then `L` is formally étale over `K`.
-- `Algebra.FormallyEtale.iff_isSeparable`:
+* `Algebra.FormallyEtale.iff_isSeparable`:
     If `L` is (essentially) of finite type over `K`, then `L/K` is étale iff `L/K` is separable.
-- `Algebra.FormallyEtale.iff_formallyUnramified_of_field`:
+* `Algebra.FormallyEtale.iff_formallyUnramified_of_field`:
     If `A` is (essentially) of finite type over `K`,
     then `A/K` is formally étale iff `A/K` is formally unramified.
-- `Algebra.FormallyEtale.iff_exists_algEquiv_prod`:
+* `Algebra.FormallyEtale.iff_exists_algEquiv_prod`:
     If `A` is (essentially) of finite type over `K`,
     then `A/K` is étale iff `A` is a finite product of separable field extensions.
-- `Algebra.Etale.iff_exists_algEquiv_prod`:
+* `Algebra.Etale.iff_exists_algEquiv_prod`:
     `A/K` is étale iff `A` is a finite product of finite separable field extensions.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -245,7 +245,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [FormallyEtale K A]
     [Algebra K B] [EssFiniteType K B] [FormallyEtale K B] [IsSepClosed K]
     (f : A →ₐ[K] B) (x : A) (p : PrimeSpectrum B) :
-    equivPiOfIsSepClosed K A x (p.comap f) = equivPiOfIsSepClosed K B (f x) p := by
+    equivPiOfIsSepClosed K A x (p.comap f.toRingHom) = equivPiOfIsSepClosed K B (f x) p := by
   dsimp [equivPiOfIsSepClosed]
   simp only [Equiv.piCongrLeft_symm_apply, AlgEquiv.piCongrRight_apply,
     IsArtinianRing.primeSpectrumEquivMaximalSpectrum_apply_asIdeal, PrimeSpectrum.comap_asIdeal,
@@ -256,9 +256,7 @@ lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [F
     apply FaithfulSMul.algebraMap_injective K (B ⧸ p.asIdeal)
     rw [← ofId_apply, ← ofId_apply]
     nth_rw 1 [heq]
-    simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
-    convert h
-    apply AlgEquiv.ofBijective_apply_symm_apply
+    simpa only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.ofBijective_apply_symm_apply]
   simp
 
 end Algebra.FormallyEtale
