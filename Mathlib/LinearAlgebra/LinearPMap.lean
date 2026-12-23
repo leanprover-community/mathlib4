@@ -1016,7 +1016,6 @@ theorem mem_graph_toLinearPMap {g : Submodule R (E × F)}
   rw [toLinearPMap_apply_aux hg]
   exact valFromGraph_mem hg x.property
 
---set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toLinearPMap_graph_eq (g : Submodule R (E × F))
     (hg : ∀ (x : E × F) (_hx : x ∈ g) (_hx' : x.fst = 0), x.snd = 0) :
