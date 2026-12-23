@@ -5,7 +5,7 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 /-!
@@ -153,6 +153,12 @@ instance [IsLocalRing R] : IsLocalRing (MvPowerSeries σ R) :=
     all_goals
       refine .of_mul_eq_one _ (mul_invOfUnit _ u ?_)
       simpa using h.symm
+
+lemma maximalIdeal_eq_comap_constantCoeff [IsLocalRing R] :
+    IsLocalRing.maximalIdeal (MvPowerSeries σ R) =
+      (IsLocalRing.maximalIdeal R).comap constantCoeff := by
+  ext
+  simp [isUnit_iff_constantCoeff]
 
 -- TODO(jmc): once adic topology lands, show that this is complete
 end CommRing

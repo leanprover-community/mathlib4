@@ -248,9 +248,8 @@ theorem map.isLocalHom : IsLocalHom (map f) :=
   MvPowerSeries.map.isLocalHom f
 
 lemma maximalIdeal_eq_comap_constantCoeff [IsLocalRing R] :
-    maximalIdeal R⟦X⟧ = (maximalIdeal R).comap constantCoeff := by
-  ext
-  simp [isUnit_iff_constantCoeff]
+    maximalIdeal R⟦X⟧ = (maximalIdeal R).comap constantCoeff :=
+  MvPowerSeries.maximalIdeal_eq_comap_constantCoeff
 
 lemma ker_constantCoeff : RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
   ext
