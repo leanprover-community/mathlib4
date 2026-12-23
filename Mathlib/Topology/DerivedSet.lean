@@ -21,8 +21,8 @@ open Filter
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem AccPt.map {β : Type*} [TopologicalSpace β] {F : Filter X} {x : X}
-    (h : AccPt x F) {f : X → β} (hf1 : ContinuousAt f x) (hf2 : Function.Injective f) :
+theorem AccPt.map {Y : Type*} [TopologicalSpace Y] {F : Filter X} {x : X}
+    (h : AccPt x F) {f : X → Y} (hf1 : ContinuousAt f x) (hf2 : Function.Injective f) :
     AccPt (f x) (map f F) := by
   apply map_neBot (m := f) (hf := h) |>.mono
   rw [Filter.map_inf hf2]
@@ -55,7 +55,7 @@ def relDerivedSet : Set X →o Set X where
 lemma relDerivedSet_subset {A : Set X} : relDerivedSet A ⊆ A :=
   Set.inter_subset_right
 
-theorem Continuous.image_derivedSet {β : Type*} [TopologicalSpace β] {A : Set X} {f : X → β}
+theorem Continuous.image_derivedSet {Y : Type*} [TopologicalSpace Y] {A : Set X} {f : X → Y}
     (hf1 : Continuous f) (hf2 : Function.Injective f) :
     f '' derivedSet A ⊆ derivedSet (f '' A) := by
   intro x hx

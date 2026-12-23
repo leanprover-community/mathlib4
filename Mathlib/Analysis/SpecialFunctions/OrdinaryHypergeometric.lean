@@ -14,20 +14,20 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 In this file, we define `ordinaryHypergeometric`, the _ordinary_ or _Gaussian_ hypergeometric
 function in a topological algebra `𝔸` over a field `𝕂` given by:
-$$
+$$`
 _2\mathrm{F}_1(a\ b\ c : \mathbb{K}, x : \mathbb{A}) = \sum_{n=0}^{\infty}\frac{(a)_n(b)_n}{(c)_n}
 \frac{x^n}{n!}   \,,
-$$
-with $(a)_n$ is the ascending Pochhammer symbol (see `ascPochhammer`).
+`
+with $`(a)_n` is the ascending Pochhammer symbol (see `ascPochhammer`).
 
 This file contains the basic definitions over a general field `𝕂` and notation for `₂F₁`,
 as well as showing that terms of the series are zero if any of the `(a b c : 𝕂)` are sufficiently
 large non-positive integers, rendering the series finite. In this file "sufficiently large" means
 that `-n < a` for the `n`-th term, and similarly for `b` and `c`.
 
-- `ordinaryHypergeometricSeries` is the `FormalMultilinearSeries` given above for some `(a b c : 𝕂)`
-- `ordinaryHypergeometric` is the sum of the series for some `(x : 𝔸)`
-- `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int` shows that the `n`-th term of the series is
+* `ordinaryHypergeometricSeries` is the `FormalMultilinearSeries` given above for some `(a b c : 𝕂)`
+* `ordinaryHypergeometric` is the sum of the series for some `(x : 𝔸)`
+* `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int` shows that the `n`-th term of the series is
   zero if any of the parameters are sufficiently large non-positive integers
 
 ## `[RCLike 𝕂]`
@@ -46,7 +46,7 @@ radius of convergence of the series is unity if the series is infinite, or `⊤`
 
 ## References
 
-See <https://en.wikipedia.org/wiki/Hypergeometric_function>.
+See {url}`https://en.wikipedia.org/wiki/Hypergeometric_function`.
 
 ## Tags
 

@@ -315,7 +315,7 @@ is decidable for this particular `a` we can still get a `Fintype` instance by us
 This instance pre-dates `Set.fintypeInsert`, and it is less efficient.
 When `Set.decidableMemOfFintype` is made a local instance, then this instance would
 override `Set.fintypeInsert` if not for the fact that its priority has been
-adjusted. See Note [lower instance priority]. -/
+adjusted. See {library_note}`lower instance priority`. -/
 instance (priority := 100) fintypeInsert' (a : α) (s : Set α) [Decidable <| a ∈ s] [Fintype s] :
     Fintype (insert a s : Set α) :=
   if h : a ∈ s then fintypeInsertOfMem s h else fintypeInsertOfNotMem s h
@@ -916,7 +916,7 @@ protected alias ⟨_, Infinite.image⟩ := infinite_image_iff
 
 theorem infinite_of_injOn_mapsTo {s : Set α} {t : Set β} {f : α → β} (hi : InjOn f s)
     (hm : MapsTo f s t) (hs : s.Infinite) : t.Infinite :=
-  ((infinite_image_iff hi).2 hs).mono (mapsTo_iff_image_subset.mp hm)
+  ((infinite_image_iff hi).2 hs).mono hm.image_subset
 
 theorem Infinite.exists_ne_map_eq_of_mapsTo {s : Set α} {t : Set β} {f : α → β} (hs : s.Infinite)
     (hf : MapsTo f s t) (ht : t.Finite) : ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by

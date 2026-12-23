@@ -18,9 +18,9 @@ equivalence between `Unitization R C₀(X, R)` and `C(OnePoint X, R)`.
 
 ## Main definitions
 
-+ `ZeroAtInftyContinuousMap.toOnePoint : C₀(X, R) → C(OnePoint X, R)` : the extension of
+* `ZeroAtInftyContinuousMap.toOnePoint : C₀(X, R) → C(OnePoint X, R)` : the extension of
   `f : C₀(X, R)` to the function which takes the value `0` at `∞`
-+ `ContinuousMap.toZeroAtInfty: C(OnePoint X, R) → C₀(X, R)` : `f ↦ fun x ↦ g x - g ∞`
+* `ContinuousMap.toZeroAtInfty: C(OnePoint X, R) → C₀(X, R)` : `f ↦ fun x ↦ g x - g ∞`
 * `ZeroAtInftyContinuousMap.unitizationEquiv : Unitization R C₀(X, R) ≃ C(OnePoint X, R)` :
   lift `ZeroAtInftyContinuousMap.toOnePoint` to an equivalence from the `Unitization`, with
   inverse given by `f ↦ .mk (f ∞, f.toZeroAtInfty)`

@@ -24,9 +24,9 @@ inertia group is contained in the decomposition group, they fit into a tower `A 
 
 For an intermediate ring `R` of `B`, we introduce two characteristic predicates:
 
-* `Ideal.IsDecompositionRing G P R`: `B` is Galois over `R` with Galois group the *decomposition
-  group* of `P`, that is the stabilizer of `P` in `G`;
-* `Ideal.IsInertiaRing G P R`: `B` is Galois over `R` with Galois group the *inertia group* of `P`,
+* `Ideal.IsDecompositionRing G P R`: `B` is Galois over `R` with Galois group the _decomposition
+  group_ of `P`, that is the stabilizer of `P` in `G`;
+* `Ideal.IsInertiaRing G P R`: `B` is Galois over `R` with Galois group the _inertia group_ of `P`,
   that is the subgroup of `G` acting trivially modulo `P`.
 
 ## Main results
@@ -67,22 +67,22 @@ open MulAction Pointwise
 
 section basic
 
-/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a *decomposition
-ring* of the prime `P`: the ring `B` is Galois over `R` with Galois group the *decomposition group*
+/-- `P.IsDecompositionRing G R` states that the intermediate ring `R` of `B` is a _decomposition
+ring_ of the prime `P`: the ring `B` is Galois over `R` with Galois group the _decomposition group_
 of `P`, that is the stabilizer of `P` under the action of `G`.
 
-This is the ring-level characteristic predicate; the classical decomposition *field* is
+This is the ring-level characteristic predicate; the classical decomposition _field_ is
 recovered by passing to fraction fields. -/
 @[mk_iff]
 class IsDecompositionRing extends IsGaloisGroup (stabilizer G P) R B
 
 instance [IsGaloisGroup (stabilizer G P) R B] : IsDecompositionRing G P R where
 
-/-- `P.IsInertiaRing G R` states that the intermediate ring `R` of `B` is an *inertia ring* of the
-prime `P`: the ring `B` is Galois over `R` with Galois group the *inertia group* of `P`, that is the
+/-- `P.IsInertiaRing G R` states that the intermediate ring `R` of `B` is an _inertia ring_ of the
+prime `P`: the ring `B` is Galois over `R` with Galois group the _inertia group_ of `P`, that is the
 elements of `G` acting trivially modulo `P` (a subgroup of the decomposition group).
 
-This is the ring-level characteristic predicate; the classical inertia *field* is recovered by
+This is the ring-level characteristic predicate; the classical inertia _field_ is recovered by
 passing to fraction fields. -/
 @[mk_iff]
 class IsInertiaRing extends IsGaloisGroup (inertia G P) R B
@@ -127,14 +127,14 @@ ramification index and the inertia degree of `p` in `B`. -/
 theorem IsDecompositionRing.finrank_top [P.IsDecompositionRing G R] :
     Module.finrank R B = p.ramificationIdxIn B * p.inertiaDegIn B := by
   have := IsGaloisGroup.finite G A B
-  rw [← IsGaloisGroup.card_eq_finrank' (stabilizer G P) R B, card_stabilizer_eq p]
+  rw [← IsGaloisGroup.card_eq_finrank' (stabilizer G P) R B, card_stabilizer_eq G p]
 
 /-- The degree `[B : R]` of `B` over the inertia ring `R` equals the ramification index of `p`
 in `B`. -/
 theorem IsInertiaRing.finrank_top [P.IsInertiaRing G R] :
     Module.finrank R B = p.ramificationIdxIn B := by
   have := IsGaloisGroup.finite G A B
-  rw [← IsGaloisGroup.card_eq_finrank' (inertia G P) R B, card_inertia_eq_ramificationIdxIn p]
+  rw [← IsGaloisGroup.card_eq_finrank' (inertia G P) R B, card_inertia_eq_ramificationIdxIn G p]
 
 variable [Algebra A R] [IsScalarTower A R B]
 
@@ -433,7 +433,7 @@ ramification index and the inertia degree of `p` in `B`.
   +typeChanged (since := "2026-11-28")]
 theorem IsDecompositionField.rank_left [IsDecompositionField K L P D] :
     Module.finrank D L = p.ramificationIdxIn B * p.inertiaDegIn B := by
-  rw [← IsGaloisGroup.card_eq_finrank (stabilizer Gal(L/K) P) D L, card_stabilizer_eq p]
+  rw [← IsGaloisGroup.card_eq_finrank (stabilizer Gal(L/K) P) D L, card_stabilizer_eq Gal(L/K) p]
 
 /--
 The degree `[D : K]` of the decomposition field `D` over `K` equals the number of prime ideals
@@ -460,7 +460,8 @@ The degree `[L : E]` of `L` over the inertia field `E` equals the ramification i
   +typeChanged (since := "2026-11-28")]
 theorem IsInertiaField.rank_left [IsInertiaField K L P E] :
     Module.finrank E L = p.ramificationIdxIn B := by
-  rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L, card_inertia_eq_ramificationIdxIn p]
+  rw [← IsGaloisGroup.card_eq_finrank (inertia Gal(L/K) P) E L,
+    card_inertia_eq_ramificationIdxIn Gal(L/K) p]
 
 /--
 The degree `[E : K]` of the inertia field `E` over `K` equals the product of the number of

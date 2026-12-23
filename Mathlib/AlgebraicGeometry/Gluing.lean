@@ -71,8 +71,8 @@ namespace Scheme
 1. An index type `J`
 2. A scheme `U i` for each `i : J`.
 3. A scheme `V i j` for each `i j : J`.
-  (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
-  limits library easier.)
+   (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
+   limits library easier.)
 4. An open immersion `f i j : V i j ⟶ U i` for each `i j : ι`.
 5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
@@ -507,8 +507,8 @@ the set of elements containing `x` is directed (and hence the name).
 For such a diagram, we can glue them directly since the gluing conditions are always satisfied.
 The intended usage is to provide the following instances:
 
-- `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
-- `(F ⋙ forget).IsLocallyDirected`
+* `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
+* `(F ⋙ forget).IsLocallyDirected`
 
 and to directly use the `colimit` API.
 Also see `AlgebraicGeometry.Scheme.IsLocallyDirected.openCover` for the open cover of the `colimit`.

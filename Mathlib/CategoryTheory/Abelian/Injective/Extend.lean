@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.CochainComplexPlus
 public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective resolutions as cochain complexes indexed by the integers
 

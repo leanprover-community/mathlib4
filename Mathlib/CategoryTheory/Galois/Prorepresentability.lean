@@ -50,7 +50,7 @@ an arbitrary `FintypeCat.{w}`.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 @[expose] public section
@@ -348,7 +348,7 @@ lemma endEquivAutGalois_π (f : End F) (A : PointedGaloisObject F) :
   change F.map ((((sectionsFunctor _).map (autIsoFibers F).inv) _).val A).asIso.hom A.pt = _
   dsimp [autIsoFibers]
   simp only [endEquivSectionsFibers_π]
-  erw [evaluationEquivOfIsGalois_symm_fiber]
+  rw [evaluationEquivOfIsGalois_symm_fiber]
 
 @[simp]
 theorem endEquivAutGalois_mul (f g : End F) :

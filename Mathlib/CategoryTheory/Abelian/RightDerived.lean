@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import Mathlib.CategoryTheory.Abelian.Injective.RightDerived
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Right-derived functors
 
