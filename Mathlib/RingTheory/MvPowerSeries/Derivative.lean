@@ -240,16 +240,14 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R
 
 section CommSemiring
 
-variable [CommSemiring R] [CommSemiring S] [Algebra R S]
+variable [CommSemiring R] [CommSemiring S] [Algebra R S] (a : σ → MvPowerSeries τ S)
 
-variable [UniformSpace S] (a : σ → MvPowerSeries τ S)
-
-theorem summable_aeval_pderiv (i : τ) (p : MvPolynomial σ R) :
+theorem summable_aeval_pderiv [TopologicalSpace S] (i : τ) (p : MvPolynomial σ R) :
     Summable fun j ↦ MvPolynomial.aeval a (MvPolynomial.pderiv j p) * pderiv i (a j) :=
   summable_of_ne_finset_zero fun j hj ↦ by
     rw [MvPolynomial.pderiv_eq_zero_of_notMem_vars hj, map_zero, zero_mul]
 
-theorem pderiv_aeval_tsum [DiscreteUniformity S] (i : τ) (p : MvPolynomial σ R) :
+theorem pderiv_aeval_tsum [UniformSpace S] [DiscreteUniformity S] (i : τ) (p : MvPolynomial σ R) :
     pderiv i (p.aeval a) = ∑' j : σ, (p.pderiv j).aeval a * pderiv i (a j) := by
   classical
   induction p using MvPolynomial.induction_on with
@@ -271,8 +269,7 @@ theorem pderiv_aeval_tsum [DiscreteUniformity S] (i : τ) (p : MvPolynomial σ R
       · simp_rw [key, add_mul, mul_assoc]
       · exact summable_of_ne_finset_zero (s := {j}) fun k hk ↦ by simp_all
 
-omit [UniformSpace S] in
-theorem pderiv_aeval [Fintype σ] (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
+theorem pderiv_aeval [Fintype σ] (i : τ) (p : MvPolynomial σ R) :
     pderiv i (p.aeval a) = ∑ j, (p.pderiv j).aeval a * (a j).pderiv i := by
   let : UniformSpace S := ⊥
   rw [pderiv_aeval_tsum, tsum_fintype]
@@ -337,7 +334,6 @@ end Subst
 See `MvPowerSeries.pderiv_subst_tsum` for a version valid for an arbitrary type of variables. -/
 theorem pderiv_subst [Fintype σ] (ha : HasSubst a) (f : MvPowerSeries σ R) (i : τ) :
     pderiv i (subst a f) = ∑ j, subst a (pderiv j f) * pderiv i (a j) := by
-  let : UniformSpace R := ⊥
   let : UniformSpace S := ⊥
   rw [pderiv_subst_tsum ha, tsum_fintype]
 
