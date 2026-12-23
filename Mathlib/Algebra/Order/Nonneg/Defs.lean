@@ -81,6 +81,8 @@ deriving DecidableEq
 
 namespace Pos
 
+@[deprecated (since := "2026-12-23")] protected alias property := val_pos
+
 attribute [coe] val
 
 variable [Zero α] [LT α] {a b : Pos α} {x : α}
