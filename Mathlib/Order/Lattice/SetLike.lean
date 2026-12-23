@@ -93,13 +93,13 @@ section SemilatticeSup
 
 variable [SemilatticeSup A] [IsMemLE A B] {p q : A}
 
-@[membership .]
-theorem mem_sup_left {x : B} (h : x ∈ p) : x ∈ p ⊔ q :=
-  mem_of_le_of_mem le_sup_left h
+-- @[membership .]
+-- theorem mem_sup_left {x : B} (h : x ∈ p) : x ∈ p ⊔ q :=
+--   mem_of_le_of_mem le_sup_left h
 
-@[membership .]
-theorem mem_sup_right {x : B} (h : x ∈ q) : x ∈ p ⊔ q :=
-  mem_of_le_of_mem le_sup_right h
+-- @[membership .]
+-- theorem mem_sup_right {x : B} (h : x ∈ q) : x ∈ p ⊔ q :=
+--   mem_of_le_of_mem le_sup_right h
 
 end SemilatticeSup
 
