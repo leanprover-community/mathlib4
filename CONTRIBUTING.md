@@ -1,1 +1,1 @@
-Please see [our contribution guide](https://leanprover-community.github.io/contribute/index.html) on our website.
+Please see [our contribution guide](https://mathlib.org/contribute/index.html) on our website.
