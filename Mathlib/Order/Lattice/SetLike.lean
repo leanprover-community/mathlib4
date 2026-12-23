@@ -25,7 +25,7 @@ We also prove lemmas about lattice operations agreeing with set operations.
 
 section defs
 
-variable (A : Type*) {B : Type*} [Membership B A]
+variable (A : Type*) (B : outParam Type*) [Membership B A]
 
 /-- A class to indicate that the infimum on a type corresponds to set intersection. -/
 class IsMemInf [Min A] where
@@ -43,29 +43,47 @@ class IsMemSup [Max A] where
 
 end defs
 
-section default
+section instances
 
 variable (A : Type*) {B : Type*}
 
-/-- The meet-semilattice induced from a `SetLike` instance by inclusion. -/
-@[reducible] def SemilatticeInf.ofSetLike [SetLike A B] [Min A] [IsMemInf A] :
+instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Min A] [IsMemInf A B] :
     SemilatticeInf A where
-  __ := PartialOrder.ofSetLike A
   inf := (· ⊓ ·)
   inf_le_left := by membership
   inf_le_right := by membership
   le_inf := by membership
 
-/-- The join-semilattice induced from a `SetLike` instance by inclusion. -/
-@[reducible] def SemilatticeSup.ofSetLike [SetLike A B] [Max A] [IsMemSup A] :
+instance [Membership B A] [PartialOrder A] [IsMemLE A B] [Max A] [IsMemSup A B] :
     SemilatticeSup A where
-  __ := PartialOrder.ofSetLike A
   sup := (· ⊔ ·)
   le_sup_left := by membership
   le_sup_right := by membership
   sup_le := by membership
 
-end default
+instance [Membership B A] [PartialOrder A] [IsMemLE A B]
+    [Min A] [IsMemInf A B] [Max A] [IsMemSup A B] : DistribLattice A where
+  le_sup_inf := by membership
+
+/--
+The meet-semilattice induced from a `SetLike` instance by inclusion.
+Note that this constructs a `PartialOrder` instance.
+-/
+@[instance_reducible] def SemilatticeInf.ofSetLike [SetLike A B] [Min A] [IsMemInf A B] :
+    SemilatticeInf A :=
+  let _ := PartialOrder.ofSetLike A
+  inferInstance
+
+/--
+The join-semilattice induced from a `SetLike` instance by inclusion.
+Note that this constructs a `PartialOrder` instance.
+-/
+@[instance_reducible] def SemilatticeSup.ofSetLike [SetLike A B] [Max A] [IsMemSup A B] :
+    SemilatticeSup A :=
+  let _ := PartialOrder.ofSetLike A
+  inferInstance
+
+end instances
 
 section lemmas
 
