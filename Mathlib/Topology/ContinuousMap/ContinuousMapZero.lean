@@ -560,6 +560,9 @@ def nonUnitalStarAlgHomPrecomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X
 @[deprecated (since := "2026-12-21")]
 alias nonUnitalStarAlgHom_precomp := nonUnitalStarAlgHomPrecomp
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp_apply := nonUnitalStarAlgHomPrecomp_apply
+
 variable (X) in
 /-- The functor `C(X, ·)₀` from non-unital topological star algebras (with non-unital continuous
 star homomorphisms) to non-unital star algebras. -/
@@ -575,6 +578,9 @@ def nonUnitalStarAlgHomPostcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ)
 
 @[deprecated (since := "2026-12-21")]
 alias nonUnitalStarAlgHom_postcomp := nonUnitalStarAlgHomPostcomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp_apply := nonUnitalStarAlgHomPostcomp_apply
 
 variable (R) in
 /-- Precomposition with a homeomorphism of the domains sending `0 : X` to `0 : Y` as a star

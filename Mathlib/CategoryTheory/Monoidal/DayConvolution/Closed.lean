@@ -182,6 +182,9 @@ lemma unit_app_evApp_app (x y : C) :
 @[deprecated (since := "2026-12-21")]
 alias unit_app_ev_app_app := unit_app_evApp_app
 
+@[deprecated (since := "2026-12-21")]
+alias unit_app_ev_app_app_assoc := unit_app_evApp_app_assoc
+
 lemma ev_naturality_app {G' H' : C ⥤ V} (ℌ' : DayConvolutionInternalHom F G' H')
     [DayConvolution F H'] (η : G ⟶ G') :
     DayConvolution.map (𝟙 F) (ℌ.map η ℌ') ≫ ℌ'.evApp = ℌ.evApp ≫ η := by
@@ -253,6 +256,9 @@ lemma coevApp_π (c j : C) :
 
 @[deprecated (since := "2026-12-21")]
 alias coev_app_π := coevApp_π
+
+@[deprecated (since := "2026-12-21")]
+alias coev_app_π_assoc := coevApp_π_assoc
 
 set_option backward.isDefEq.respectTransparency false in
 lemma coev_naturality_app {G' H' : C ⥤ V} [DayConvolution F G'] (η : G ⟶ G')

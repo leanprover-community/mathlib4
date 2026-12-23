@@ -53,6 +53,12 @@ noncomputable def valueGroup₀EquivWithZeroMulInt : v.ValueGroup₀ ≃*o ℤ�
 @[deprecated (since := "2026-12-21")]
 alias valueGroup₀_equiv_withZeroMulInt := valueGroup₀EquivWithZeroMulInt
 
+@[deprecated (since := "2026-12-21")]
+alias valueGroup₀_equiv_withZeroMulInt_apply := valueGroup₀EquivWithZeroMulInt_apply
+
+@[deprecated (since := "2026-12-21")]
+alias valueGroup₀_equiv_withZeroMulInt_symm_apply := valueGroup₀EquivWithZeroMulInt_symm_apply
+
 lemma valueGroup₀EquivWithZeroMulInt_apply_zero :
     valueGroup₀EquivWithZeroMulInt v 0 = 0 := by simp
 

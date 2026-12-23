@@ -176,6 +176,21 @@ def unitsFstOneMulEquivQuasiregular : unitsFstOne R A ≃* (PreQuasiregular A)ˣ
 @[deprecated (since := "2026-12-21")]
 alias unitsFstOne_mulEquiv_quasiregular := unitsFstOneMulEquivQuasiregular
 
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_apply :=
+  val_inv_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_inv_unitsFstOneMulEquivQuasiregular_symm_apply_coe
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_apply := val_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_unitsFstOneMulEquivQuasiregular_symm_apply_coe
+
 end Unitization
 
 section PreQuasiregular

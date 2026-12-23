@@ -148,6 +148,9 @@ noncomputable def mkOfIsPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃
 @[deprecated (since := "2026-12-21")]
 alias mk_of_isPullback := mkOfIsPullback
 
+@[deprecated (since := "2026-12-21")]
+alias mk_of_isPullback_toSquare := mkOfIsPullback_toSquare
+
 variable (S : J.MayerVietorisSquare)
 
 lemma isPushoutAddCommGrpFreeSheaf [HasWeakSheafify J AddCommGrpCat.{v}] :

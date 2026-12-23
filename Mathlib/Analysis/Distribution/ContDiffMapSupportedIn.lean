@@ -291,6 +291,9 @@ protected def ofSupportSubset {f : E → F} (hf : ContDiff ℝ n f) (hsupp : sup
 @[deprecated (since := "2026-12-21")]
 protected alias of_support_subset := ContDiffMapSupportedIn.ofSupportSubset
 
+@[deprecated (since := "2026-12-21")]
+alias coe_of_support_subset := coe_ofSupportSubset
+
 protected theorem bounded_iteratedFDeriv (f : 𝓓^{n}_{K}(E, F)) {i : ℕ} (hi : i ≤ n) :
     ∃ C, ∀ x, ‖iteratedFDeriv ℝ i f x‖ ≤ C :=
   Continuous.bounded_above_of_compact_support

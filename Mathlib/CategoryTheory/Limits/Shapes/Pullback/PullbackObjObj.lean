@@ -237,6 +237,12 @@ def ιIsoOfIsoLeft (iso : f₁ ≅ f₁') :
 @[deprecated (since := "2026-12-21")]
 alias ι_iso_of_iso_left := ιIsoOfIsoLeft
 
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_left_hom := ιIsoOfIsoLeft_hom
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_left_inv := ιIsoOfIsoLeft_inv
+
 variable {f₁ : Arrow C₁} {f₂ f₂' : Arrow C₂}
     (sq₁₂ : F.PushoutObjObj f₁.hom f₂.hom)
     (sq₁₂' : F.PushoutObjObj f₁.hom f₂'.hom)
@@ -284,6 +290,12 @@ def ιIsoOfIsoRight (iso : f₂ ≅ f₂') :
 
 @[deprecated (since := "2026-12-21")]
 alias ι_iso_of_iso_right := ιIsoOfIsoRight
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_right_hom := ιIsoOfIsoRight_hom
+
+@[deprecated (since := "2026-12-21")]
+alias ι_iso_of_iso_right_inv := ιIsoOfIsoRight_inv
 
 end Arrow
 
@@ -465,6 +477,12 @@ def πIsoOfIsoLeft (iso : f₁ ≅ f₁') :
 @[deprecated (since := "2026-12-21")]
 alias π_iso_of_iso_left := πIsoOfIsoLeft
 
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_left_hom := πIsoOfIsoLeft_hom
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_left_inv := πIsoOfIsoLeft_inv
+
 variable {f₁ : Arrow C₁} {f₃ f₃' : Arrow C₃}
   (sq₁₃ : G.PullbackObjObj f₁.hom f₃.hom)
   (sq₁₃' : G.PullbackObjObj f₁.hom f₃'.hom)
@@ -511,6 +529,12 @@ def πIsoOfIsoRight (iso : f₃ ≅ f₃') :
 
 @[deprecated (since := "2026-12-21")]
 alias π_iso_of_iso_right := πIsoOfIsoRight
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_right_hom := πIsoOfIsoRight_hom
+
+@[deprecated (since := "2026-12-21")]
+alias π_iso_of_iso_right_inv := πIsoOfIsoRight_inv
 
 end Arrow
 

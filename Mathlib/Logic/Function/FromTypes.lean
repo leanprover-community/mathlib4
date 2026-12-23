@@ -50,6 +50,12 @@ def fromTypesZeroEquiv (p : Fin 0 → Type u) (τ : Type u) :
 @[deprecated (since := "2026-12-21")]
 alias fromTypes_zero_equiv := fromTypesZeroEquiv
 
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_zero_equiv_apply := fromTypesZeroEquiv_apply
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_zero_equiv_symm_apply := fromTypesZeroEquiv_symm_apply
+
 /-- The definitional equality between `![]`-ary heterogeneous functions into `τ` and `τ`. -/
 @[simps!]
 def fromTypesNilEquiv (τ : Type u) : FromTypes ![] τ ≃ τ :=
@@ -57,6 +63,12 @@ def fromTypesNilEquiv (τ : Type u) : FromTypes ![] τ ≃ τ :=
 
 @[deprecated (since := "2026-12-21")]
 alias fromTypes_nil_equiv := fromTypesNilEquiv
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_nil_equiv_apply := fromTypesNilEquiv_apply
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_nil_equiv_symm_apply := fromTypesNilEquiv_symm_apply
 
 /-- The definitional equality between `p`-ary heterogeneous functions into `τ`
   and function from `vecHead p` to `(vecTail p)`-ary heterogeneous functions into `τ`. -/
@@ -67,6 +79,12 @@ def fromTypesSuccEquiv {n} (p : Fin (n + 1) → Type u) (τ : Type u) :
 @[deprecated (since := "2026-12-21")]
 alias fromTypes_succ_equiv := fromTypesSuccEquiv
 
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_succ_equiv_apply := fromTypesSuccEquiv_apply
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_succ_equiv_symm_apply := fromTypesSuccEquiv_symm_apply
+
 /-- The definitional equality between `(vecCons α p)`-ary heterogeneous functions into `τ`
   and function from `α` to `p`-ary heterogeneous functions into `τ`. -/
 @[simps!]
@@ -75,6 +93,12 @@ def fromTypesConsEquiv {n} (α : Type u) (p : Fin n → Type u) (τ : Type u) :
 
 @[deprecated (since := "2026-12-21")]
 alias fromTypes_cons_equiv := fromTypesConsEquiv
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_cons_equiv_apply := fromTypesConsEquiv_apply
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_cons_equiv_symm_apply := fromTypesConsEquiv_symm_apply
 
 namespace FromTypes
 

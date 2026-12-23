@@ -97,6 +97,9 @@ def ofCoeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f �
 @[deprecated (since := "2026-12-21")]
 alias of_coeff := ofCoeff
 
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_apply := ofCoeff_apply
+
 @[simp]
 theorem coeff_ofCoeff (f : Γ → V →ₗ[R] W)
     (hf : ∀ (x : V), (Function.support (fun g => f g x)).IsPWO) : (ofCoeff f hf).coeff = f :=

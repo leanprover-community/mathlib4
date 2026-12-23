@@ -78,6 +78,12 @@ protected def equivOfMapsTo :
 @[deprecated (since := "2026-12-21")]
 protected alias equiv_of_mapsTo := RootPairing.equivOfMapsTo
 
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_apply := equivOfMapsTo_apply
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_symm_apply := equivOfMapsTo_symm_apply
+
 end reflectionPerm
 
 variable (P : RootPairing ι R M N) [Finite ι]

@@ -58,6 +58,12 @@ def opEquivSelf (s : Set α) : s.op ≃ s :=
 @[deprecated (since := "2026-12-21")]
 alias opEquiv_self := opEquivSelf
 
+@[deprecated (since := "2026-12-21")]
+alias opEquiv_self_apply_coe := opEquivSelf_apply_coe
+
+@[deprecated (since := "2026-12-21")]
+alias opEquiv_self_symm_apply_coe := opEquivSelf_symm_apply_coe
+
 /-- Taking opposites as an equivalence of powersets. -/
 @[simps]
 def opEquiv : Set α ≃ Set αᵒᵖ :=

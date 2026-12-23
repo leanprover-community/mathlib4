@@ -263,6 +263,9 @@ each element in the matrix) as a unitary matrix. -/
 @[deprecated (since := "2026-12-21")]
 alias map_star := mapStar
 
+@[deprecated (since := "2026-12-21")]
+alias map_star_coe := mapStar_coe
+
 theorem mapStar_inv_eq_transpose (U : unitaryGroup n α) :
     (mapStar U)⁻¹ = UnitaryGroup.transpose U := by ext; simp
 

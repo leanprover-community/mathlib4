@@ -326,6 +326,9 @@ def mkOfMemAddSubmonoid [AddMonoid Y] (f : X → Y)
 @[deprecated (since := "2026-12-21")]
 alias mk_of_mem_addSubmonoid := mkOfMemAddSubmonoid
 
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubmonoid_toFun := mkOfMemAddSubmonoid_toFun
+
 instance [AddMonoid Y] : Add (locallyFinsuppWithin U Y) where
   add D₁ D₂ := mkOfMemAddSubmonoid (D₁ + D₂) <| add_mem D₁.memAddSubmonoid D₂.memAddSubmonoid
 
@@ -341,6 +344,9 @@ def mkOfMemAddSubgroup [AddGroup Y] (f : X → Y) (hf : f ∈ locallyFinsuppWith
 
 @[deprecated (since := "2026-12-21")]
 alias mk_of_mem_addSubgroup := mkOfMemAddSubgroup
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_mem_addSubgroup_toFun := mkOfMemAddSubgroup_toFun
 
 instance [AddGroup Y] : Neg (locallyFinsuppWithin U Y) where
   neg D := mkOfMemAddSubgroup (-D) <| neg_mem D.memAddSubgroup

@@ -225,6 +225,18 @@ def expMapSingle (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
 @[deprecated (since := "2026-12-21")]
 alias expMap_single := expMapSingle
 
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_apply := expMapSingle_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_source := expMapSingle_source
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_symm_apply := expMapSingle_symm_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_target := expMapSingle_target
+
 /--
 The derivative of `expMapSingle`, see `hasDerivAt_expMapSingle`.
 -/
