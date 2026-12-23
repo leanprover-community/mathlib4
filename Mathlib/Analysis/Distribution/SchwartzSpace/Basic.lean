@@ -12,7 +12,6 @@ public import Mathlib.Topology.Algebra.UniformFilterBasis
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 
@@ -20,8 +19,8 @@ import Mathlib.Analysis.Normed.Lp.SmoothApprox
 # Schwartz space
 
 This file defines the Schwartz space. Usually, the Schwartz space is defined as the set of smooth
-functions $f : ℝ^n → ℂ$ such that there exists $C_{αβ} > 0$ with $$|x^α ∂^β f(x)| < C_{αβ}$$ for
-all $x ∈ ℝ^n$ and for all multiindices $α, β$.
+functions $`f : ℝ^n → ℂ` such that there exists $`C_{αβ} > 0` with $$`|x^α ∂^β f(x)| < C_{αβ}` for
+all $`x ∈ ℝ^n` and for all multiindices `α, β`.
 In mathlib, we use a slightly different approach and define the Schwartz space as all
 smooth functions `f : E → F`, where `E` and `F` are real normed vector spaces such that for all
 natural numbers `k` and `n` we have uniform bounds `‖x‖ ^ k * ‖iteratedFDeriv ℝ n f x‖ < C`.
@@ -1266,7 +1265,7 @@ where finally
     simpa [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm,
       BoundedContinuousFunction.norm_le (apply_nonneg _ _)] using norm_le_seminorm 𝕜
 
-@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) (x : E) : toZeroAtInftyCLM 𝕜 E F f x = f x :=
+@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) : toZeroAtInftyCLM 𝕜 E F f = f.toZeroAtInfty :=
   rfl
 
 end ZeroAtInfty

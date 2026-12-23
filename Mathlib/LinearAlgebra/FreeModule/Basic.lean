@@ -13,9 +13,6 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free modules
 

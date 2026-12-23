@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 import Mathlib.Topology.Algebra.Group.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological monoids with open units
 
@@ -52,7 +49,7 @@ instance (priority := 900) (M : Type*) [Monoid M] [TopologicalSpace M] [Discrete
 
 instance (priority := 900) {M : Type*} [Group M] [TopologicalSpace M] [ContinuousInv M] :
     IsOpenUnits M where
-  isOpenEmbedding_unitsVal := toUnits_homeomorph.symm.isOpenEmbedding
+  isOpenEmbedding_unitsVal := toUnitsHomeomorph.symm.isOpenEmbedding
 
 instance (priority := 900) {M : Type*} [GroupWithZero M]
     [TopologicalSpace M] [ContinuousInv₀ M] [T1Space M] : IsOpenUnits M where

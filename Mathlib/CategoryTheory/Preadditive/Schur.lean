@@ -1,16 +1,13 @@
 /-
 Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Simple
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Schur's lemma
