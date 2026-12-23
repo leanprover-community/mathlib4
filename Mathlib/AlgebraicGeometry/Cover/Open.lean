@@ -166,8 +166,9 @@ def OpenCover.pullbackCoverAffineRefinementObjIso (f : X ⟶ Y) (𝒰 : Y.OpenCo
     (𝒰.affineRefinement.openCover.pullback₁ f).X i ≅
       ((𝒰.X i.1).affineCover.pullback₁ (𝒰.pullbackHom f i.1)).X i.2 :=
   pullbackSymmetry _ _ ≪≫ (pullbackRightPullbackFstIso _ _ _).symm ≪≫
-    pullbackSymmetry _ _ ≪≫ asIso (pullback.map _ _ _ _ (pullbackSymmetry _ _).hom (𝟙 _) (𝟙 _)
-      (by simp [Cover.pullbackHom]) (by simp))
+    pullbackSymmetry _ _ ≪≫ pullback.mapIso (pullbackSymmetry _ _)
+      (.refl ((𝒰.X i.1).affineCover.X i.2)) (.refl _) (by simp [Cover.pullbackHom])
+      ((Category.comp_id _).trans (Category.id_comp _).symm)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -177,15 +178,7 @@ lemma OpenCover.pullbackCoverAffineRefinementObjIso_inv_map (f : X ⟶ Y) (𝒰 
       (𝒰.affineRefinement.openCover.pullback₁ f).f i =
       ((𝒰.X i.1).affineCover.pullback₁ (𝒰.pullbackHom f i.1)).f i.2 ≫
         (𝒰.pullback₁ f).f i.1 := by
-  simp only [Precoverage.ZeroHypercover.pullback₁_toPreZeroHypercover,
-    PreZeroHypercover.pullback₁_X, AffineOpenCover.openCover_X, AffineOpenCover.openCover_f,
-    pullbackCoverAffineRefinementObjIso, Iso.trans_inv, asIso_inv, Iso.symm_inv, Category.assoc,
-    PreZeroHypercover.pullback₁_f, pullbackSymmetry_inv_comp_fst, IsIso.inv_comp_eq,
-    limit.lift_π_assoc, PullbackCone.mk_pt, cospan_left, PullbackCone.mk_π_app,
-    pullbackSymmetry_hom_comp_fst]
-  convert!
-    pullbackSymmetry_inv_comp_snd_assoc ((𝒰.X i.1).affineCover.f i.2) (pullback.fst _ _) _ using 2
-  exact pullbackRightPullbackFstIso_hom_snd _ _ _
+  simp [pullbackCoverAffineRefinementObjIso, OpenCover.affineRefinement, Cover.pullbackHom]
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
@@ -194,11 +187,10 @@ lemma OpenCover.pullbackCoverAffineRefinementObjIso_inv_pullbackHom
     (𝒰.pullbackCoverAffineRefinementObjIso f i).inv ≫
       𝒰.affineRefinement.openCover.pullbackHom f i =
       (𝒰.X i.1).affineCover.pullbackHom (𝒰.pullbackHom f i.1) i.2 := by
-  simp only [Cover.pullbackHom, pullbackCoverAffineRefinementObjIso, Iso.trans_inv, asIso_inv,
-    Iso.symm_inv, Category.assoc, pullbackSymmetry_inv_comp_snd, IsIso.inv_comp_eq, limit.lift_π,
-    PullbackCone.mk_π_app, Category.comp_id]
-  convert! pullbackSymmetry_inv_comp_fst ((𝒰.X i.1).affineCover.f i.2) (pullback.fst _ _)
-  exact pullbackRightPullbackFstIso_hom_fst _ _ _
+  have h : (pullbackRightPullbackFstIso (𝒰.f i.1) f ((𝒰.X i.1).affineCover.f i.2)).hom ≫
+      pullback.fst (𝒰.affineRefinement.openCover.f i) f = pullback.fst _ _ :=
+    pullbackRightPullbackFstIso_hom_fst _ _ _
+  simp [Cover.pullbackHom, pullbackCoverAffineRefinementObjIso, h]
 
 /-- A family of elements spanning the unit ideal of `R` gives an affine open cover of `Spec R`. -/
 @[simps]

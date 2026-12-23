@@ -197,7 +197,7 @@ theorem prod_embeddings_eq_finrank_pow [Algebra L F] [IsScalarTower K L F] [IsAl
   rw [Fintype.prod_equiv algHomEquivSigma (fun σ : F →ₐ[K] E => _) fun σ => σ.1 pb.gen,
     ← Finset.univ_sigma_univ, Finset.prod_sigma, ← Finset.prod_pow]
   · refine Finset.prod_congr rfl fun σ _ => ?_
-    let : Algebra L E := σ.toRingHom.toAlgebra
+    let : Algebra L E := σ.toAlgebra
     simp_rw [Finset.prod_const]
     congr
     exact AlgHom.card L F E
