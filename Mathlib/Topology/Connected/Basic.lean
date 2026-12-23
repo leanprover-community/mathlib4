@@ -625,12 +625,12 @@ theorem Continuous.image_connectedComponentIn_subset [TopologicalSpace Y] {f : X
 
 theorem Continuous.mapsTo_connectedComponent [TopologicalSpace Y] {f : X → Y} (h : Continuous f)
     (a : X) : MapsTo f (connectedComponent a) (connectedComponent (f a)) :=
-  mapsTo_iff_image_subset.2 <| h.image_connectedComponent_subset a
+  .of_image_subset <| h.image_connectedComponent_subset a
 
 theorem ContinuousOn.mapsTo_connectedComponentIn [TopologicalSpace Y] {f : X → Y} {s : Set X}
     (h : ContinuousOn f s) {a : X} (hx : a ∈ s) :
     MapsTo f (connectedComponentIn s a) (connectedComponentIn (f '' s) (f a)) :=
-  mapsTo_iff_image_subset.2 <| h.image_connectedComponentIn_subset hx
+  .of_image_subset <| h.image_connectedComponentIn_subset hx
 
 @[deprecated ContinuousOn.mapsTo_connectedComponentIn +typeChanged (since := "2026-07-27")]
 theorem Continuous.mapsTo_connectedComponentIn [TopologicalSpace Y] {f : X → Y} {s : Set X}

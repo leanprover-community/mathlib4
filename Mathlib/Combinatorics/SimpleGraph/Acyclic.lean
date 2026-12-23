@@ -138,7 +138,7 @@ theorem exists_maximal_isAcyclic_of_le_isAcyclic
 lemma IsAcyclic.isTree_connectedComponent (h : G.IsAcyclic) (c : G.ConnectedComponent) :
     c.toSimpleGraph.IsTree where
   connected := c.connected_toSimpleGraph
-  isAcyclic := h.comap c.toSimpleGraph_hom Subtype.val_injective
+  isAcyclic := h.comap c.toSimpleGraphHom Subtype.val_injective
 
 theorem IsAcyclic.of_card_le_two (h : ENat.card V ≤ 2) : G.IsAcyclic := by
   intro v p hp
