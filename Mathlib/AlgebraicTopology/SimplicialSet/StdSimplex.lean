@@ -183,7 +183,6 @@ lemma _root_.SSet.yonedaEquiv_const {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv (const x : Δ[0] ⟶ X) = x := by
   simp [yonedaEquiv, uliftYonedaEquiv]
 
-@[simp]
 lemma _root_.SSet.yonedaEquiv_symm_zero {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv.symm x = const x := by
   apply yonedaEquiv.injective
@@ -338,11 +337,13 @@ lemma yonedaEquiv_symm_naturality_left {X : SSet} {m n : SimplexCategory}
     stdSimplex.map f ≫ yonedaEquiv.symm g = yonedaEquiv.symm (X.map f.op g) := by
   rw [yonedaEquiv.eq_symm_apply, ← yonedaEquiv_naturality, yonedaEquiv.apply_symm_apply]
 
+@[reassoc]
 lemma stdSimplex.δ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n + 1⦌) (i : Fin (n + 2)) :
     stdSimplex.δ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.δ i x) :=
   yonedaEquiv_symm_naturality_left ..
 
+@[reassoc]
 lemma stdSimplex.σ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n⦌) (i : Fin (n + 1)) :
     stdSimplex.σ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.σ i x) :=
@@ -806,8 +807,7 @@ def opIso (n : SimplexCategory) :
     ext g
     refine stdSimplex.ext _ _ (fun i ↦ ?_)
     dsimp
-    rw [stdSimplex.opObjEquiv_apply, op_map]
-    erw [Equiv.apply_symm_apply]
+    rw [stdSimplex.opObjEquiv_apply, op_map, Equiv.apply_symm_apply]
     dsimp
     rw [map_rev_map_op_apply]
     aesop)

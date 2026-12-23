@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Data.List.Lattice
 
-import Mathlib.Data.List.Forall2
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.List.TakeDrop
 

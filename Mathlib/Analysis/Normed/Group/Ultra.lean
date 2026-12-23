@@ -185,7 +185,7 @@ In a group with an ultrametric norm, open balls around 1 of positive radius are 
 -/
 @[to_additive /-- In an additive group with an ultrametric norm, open balls around 0 of
 positive radius are open subgroups. -/]
-def ball_openSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
+def ballOpenSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
   carrier := Metric.ball (1 : S) r
   mul_mem' {x} {y} hx hy := by
     simp only [Metric.mem_ball, dist_eq_norm_inv_mul', inv_one, one_mul] at hx hy ⊢
@@ -194,12 +194,15 @@ def ball_openSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
   inv_mem' := by simp only [Metric.mem_ball, dist_one_right, norm_inv', imp_self, implies_true]
   isOpen' := Metric.isOpen_ball
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ball_openSubgroup := ballOpenSubgroup
+
 /--
 In a group with an ultrametric norm, closed balls around 1 of positive radius are open subgroups.
 -/
 @[to_additive /-- In an additive group with an ultrametric norm, closed balls around 0 of positive
 radius are open subgroups. -/]
-def closedBall_openSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
+def closedBallOpenSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
   carrier := Metric.closedBall (1 : S) r
   mul_mem' {x} {y} hx hy := by
     simp only [Metric.mem_closedBall, dist_eq_norm_inv_mul', inv_one, one_mul] at hx hy ⊢
@@ -207,6 +210,9 @@ def closedBall_openSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
   one_mem' := Metric.mem_closedBall_self hr.le
   inv_mem' := by simp only [mem_closedBall, dist_one_right, norm_inv', imp_self, implies_true]
   isOpen' := IsUltrametricDist.isOpen_closedBall _ hr.ne'
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias closedBall_openSubgroup := closedBallOpenSubgroup
 
 end nonarch
 
@@ -222,7 +228,7 @@ group, i.e. every neighborhood of 1 contains an open subgroup). -/
 (as a topological group, i.e. every neighborhood of 0 contains an open subgroup). -/]
 instance nonarchimedeanGroup : NonarchimedeanGroup M where
   is_nonarchimedean := by simpa only [Metric.mem_nhds_iff]
-    using fun U ⟨ε, hεp, hεU⟩ ↦ ⟨ball_openSubgroup M hεp, hεU⟩
+    using fun U ⟨ε, hεp, hεU⟩ ↦ ⟨ballOpenSubgroup M hεp, hεU⟩
 
 /-- Nonarchimedean norm of a product is less than or equal the norm of any term in the product.
 This version is phrased using `Finset.sup'` and `Finset.Nonempty` due to `Finset.sup`
