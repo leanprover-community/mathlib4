@@ -35,9 +35,9 @@ of mathlib consists of:
 - [The mathlib4 docs](https://leanprover-community.github.io/mathlib4_docs/index.html): documentation [generated
   automatically](https://github.com/leanprover/doc-gen4) from the source `.lean` files.
 - A description of [currently covered theories](https://leanprover-community.github.io/theories.html),
-  as well as an [overview](https://leanprover-community.github.io/mathlib-overview.html) for mathematicians.
+  as well as an [overview](https://mathlib.org/mathlib-overview.html) for mathematicians.
 - Some [extra Lean documentation](https://leanprover-community.github.io/learn.html) not specific to mathlib (see "Miscellaneous topics")
-- Documentation for people who would like to [contribute to mathlib](https://leanprover-community.github.io/contribute/index.html)
+- Documentation for people who would like to [contribute to mathlib](https://mathlib.org/contribute/index.html)
 
 Much of the discussion surrounding mathlib occurs in a [Zulip chat
 room](https://leanprover.zulipchat.com/), and you are welcome to join, or read
@@ -49,7 +49,7 @@ for quick reference.
 ## Contributing
 
 The complete documentation for contributing to ``mathlib`` is located
-[on the community guide contribute to mathlib](https://leanprover-community.github.io/contribute/index.html)
+[on the community guide contribute to mathlib](https://mathlib.org/contribute/index.html)
 
 You may want to subscribe to the `mathlib4` channel on [Zulip](https://leanprover.zulipchat.com/) to introduce yourself and your plan to the community.
 Often you can find community members willing to help you get started and advise you on the fit and
@@ -69,9 +69,9 @@ feasibility of your project.
 
 Mathlib has the following guidelines and conventions that must be followed
 
- - The [style guide](https://leanprover-community.github.io/contribute/style.html)
- - A guide on the [naming convention](https://leanprover-community.github.io/contribute/naming.html)
- - The [documentation style](https://leanprover-community.github.io/contribute/doc.html)
+ - The [style guide](https://mathlib.org/contribute/style.html)
+ - A guide on the [naming convention](https://mathlib.org/contribute/naming.html)
+ - The [documentation style](https://mathlib.org/contribute/doc.html)
 
 ### Downloading cached build files
 
