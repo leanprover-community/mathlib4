@@ -6,6 +6,7 @@ Authors: Nailin Guan, Yongle Hu
 module
 
 public import Mathlib.Algebra.Algebra.Shrink
+public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
@@ -126,7 +127,7 @@ lemma basis_lift_ker_le [IsLocalRing R]
   have : x ∈ LinearMap.ker (Finsupp.mapRange.linearMap (Submodule.mkQ (maximalIdeal R) ∘ₗ
     (Shrink.linearEquiv R R))) ↔ ∀ i : ι, x i ∈ (maximalIdeal R).comap (Shrink.ringEquiv R) := by
     simp only [LinearMap.mem_ker, Finsupp.mapRange.linearMap_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_coe, mem_comap, Finsupp.ext_iff, Finsupp.zero_apply]
+      LinearEquiv.coe_toLinearMap, mem_comap, Finsupp.ext_iff, zero_apply]
     congr!
     simpa [Shrink.ringEquiv] using! Ideal.Quotient.eq_zero_iff_mem
   simp only [LinearEquiv.ker_comp, this, mem_comap]
@@ -263,7 +264,7 @@ theorem AuslanderBuchsbaum [IsNoetherianRing R] [IsLocalRing R] (M : ModuleCat.{
   classical
   obtain ⟨n, hn⟩: ∃ n : ℕ, projectiveDimension M = n := by
     generalize hd : projectiveDimension M = d
-    induction d with
+    induction d using ENat.WithBot.recBotTopCoe with
     | top => simp [hd] at netop
     | bot =>
       absurd (ModuleCat.isZero_iff_subsingleton.mp ((projectiveDimension_eq_bot_iff M).mp hd))
