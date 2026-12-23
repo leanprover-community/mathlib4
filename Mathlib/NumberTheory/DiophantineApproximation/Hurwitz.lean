@@ -40,7 +40,7 @@ repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
   for irrational `ξ` the set `{t : ℚ | |ξ - t| < 1/(√5 * t.den^2)}` is infinite.
 
 * `Real.finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt`, which states that for
-  all `A > √5` the set `{t : ℚ | |goldenRatio - t| < 1/(A * t.den^2)}` is finite.
+  all `A > √5` the set `{t : ℚ | |φ - t| < 1/(A * t.den^2)}` is finite.
 
 * `Real.exists_irrational_finite_of_sqrt_five_lt`, which states that `√5` in Hurwitz's theorem is
   optimal: for all `A > √5`, there exists an irrational `ξ` with only finitely many rational
@@ -371,10 +371,12 @@ theorem infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational (hξ 
 
 /-! ### Optimality of √5 -/
 
+open scoped goldenRatio
+
 namespace Hurwitz
 
 private lemma sq_sub_sqrt_five_mul_eq {p q : ℤ} :
-    (q * goldenRatio - p) ^ 2 - √5 * q * (q * goldenRatio - p) = p ^ 2 - p * q - q ^ 2 := by
+    (q * φ - p) ^ 2 - √5 * q * (q * φ - p) = p ^ 2 - p * q - q ^ 2 := by
   linear_combination (-(q ^ 2) / 4) * sq_sqrt_five
 
 private lemma sq_sub_mul_sub_sq_ne_zero {p q : ℤ} (hq : q ≠ 0) :
@@ -390,11 +392,11 @@ private lemma sq_sub_mul_sub_sq_ne_zero {p q : ℤ} (hq : q ≠ 0) :
   rw [← Real.sqrt_sq_eq_abs, h2]
 
 private lemma sq_mul_lt_one {p q : ℤ} {A : ℝ} (hq : 0 < q) (hA : 0 < A)
-    (h : |(q : ℝ) * goldenRatio - p| * q * A < 1) :
+    (h : |(q : ℝ) * φ - p| * q * A < 1) :
     (q : ℝ) ^ 2 * A * (A - √5) < 1 := by
   have hqR : 0 < (q : ℝ) := mod_cast hq
   have hpos : 0 < A ^ 2 * q ^ 2 := by positivity
-  set e : ℝ := q * goldenRatio - p
+  set e : ℝ := q * φ - p
   have he : 0 ≤ |e| * q * A := by positivity
   have hone : (1 : ℝ) ≤ |e ^ 2 - √5 * q * e| := by
     rw [sq_sub_sqrt_five_mul_eq]
@@ -425,19 +427,19 @@ private lemma finite_setOf_den_le_abs_le (N : ℕ) (M : ℝ) :
 end Hurwitz
 
 /-- Given any `A > √5`, there are finitely many rationals `t` satisfying
-`|goldenRatio - t| < 1 / (A * (t.den : ℝ) ^ 2)`. -/
+`|φ - t| < 1 / (A * (t.den : ℝ) ^ 2)`. -/
 theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A : ℝ} (hA : √5 < A) :
-    {t : ℚ | |goldenRatio - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite := by
+    {t : ℚ | |φ - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite := by
   refine (Hurwitz.finite_setOf_den_le_abs_le ⌊1 / (A * (A - √5))⌋₊ 3).subset ?_
   rintro t ht
   have hA1 : 1 ≤ A := by nlinarith [Hurwitz.sq_sqrt_five, Real.sqrt_nonneg 5]
   have hAA : 0 < A * (A - √5) := by positivity
   have hAq : 0 < A * t.den ^ 2 := by positivity
-  have happrox : |t.den * goldenRatio - t.num| * t.den * A < 1 := by
-    calc |t.den * goldenRatio - t.num| * t.den * A = |t.den * (goldenRatio - t)| * t.den * A :=
+  have happrox : |t.den * φ - t.num| * t.den * A < 1 := by
+    calc |t.den * φ - t.num| * t.den * A = |t.den * (φ - t)| * t.den * A :=
         by rw [Rat.cast_def]; field_simp
-      _ = t.den * |goldenRatio - t| * t.den * A := by rw [abs_mul, Nat.abs_cast]
-      _ = |goldenRatio - t| * (A * t.den ^ 2) := by ring
+      _ = t.den * |φ - t| * t.den * A := by rw [abs_mul, Nat.abs_cast]
+      _ = |φ - t| * (A * t.den ^ 2) := by ring
       _ < 1 := (lt_div_iff₀ hAq).mp ht
   have hden := Hurwitz.sq_mul_lt_one (mod_cast t.den_pos) ((Real.sqrt_nonneg 5).trans_lt hA)
       (mod_cast happrox)
@@ -449,7 +451,7 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
     exact le_self_pow₀ (mod_cast t.den_pos) two_ne_zero
   · have hle : 1 ≤ A * t.den ^ 2 :=
       one_le_mul_of_one_le_of_one_le hA1 (one_le_pow₀ (mod_cast t.den_pos))
-    have hlt : |goldenRatio - t| < 1 := ht.trans_le ((div_le_one hAq).mpr hle)
+    have hlt : |φ - t| < 1 := ht.trans_le ((div_le_one hAq).mpr hle)
     rw [abs_lt] at hlt
     rw [abs_le]
     constructor <;> linarith [goldenRatio_pos, goldenRatio_lt_two]
@@ -459,7 +461,7 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
 `|ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)`. -/
 theorem exists_irrational_finite_of_sqrt_five_lt {A : ℝ} (hA : √5 < A) :
     ∃ ξ : ℝ, Irrational ξ ∧ {t : ℚ | |ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite :=
-  ⟨goldenRatio, goldenRatio_irrational,
+  ⟨φ, goldenRatio_irrational,
     finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt hA⟩
 
 end Real
