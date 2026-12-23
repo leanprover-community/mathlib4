@@ -73,7 +73,7 @@ insert_to_additive_translation LinearOrderedCommGroup LinearOrderedAddCommGroup
 
 section LinearOrderedCommGroup
 
-variable [CommGroup α] [LinearOrder α] [IsOrderedMonoid α] {a : α}
+variable [CommGroup α] [LinearOrder α] [IsOrderedMonoid α] {a b : α}
 
 @[to_additive]
 theorem eq_one_of_inv_eq (h : a⁻¹ = a) : a = 1 :=
@@ -124,6 +124,22 @@ theorem le_inv_self_iff : a ≤ a⁻¹ ↔ a ≤ 1 := by contrapose!; exact inv_
 
 @[to_additive (attr := simp)]
 theorem lt_inv_self_iff : a < a⁻¹ ↔ a < 1 := by contrapose!; exact inv_le_self_iff
+
+@[to_additive (attr := simp)]
+theorem div_le_mul_iff : a / b ≤ a * b ↔ 1 ≤ b := by
+  simp [div_le_iff_le_mul, mul_assoc]
+
+@[to_additive (attr := simp)]
+theorem div_lt_mul_iff : a / b < a * b ↔ 1 < b := by
+  simp [div_lt_iff_lt_mul, mul_assoc]
+
+@[to_additive (attr := simp)]
+theorem mul_le_div_iff : a * b ≤ a / b ↔ b ≤ 1 := by
+  simp [le_div_iff_mul_le, mul_assoc]
+
+@[to_additive (attr := simp)]
+theorem mul_lt_div_iff : a * b < a / b ↔ b < 1 := by
+  simp [lt_div_iff_mul_lt, mul_assoc]
 
 end LinearOrderedCommGroup
 
