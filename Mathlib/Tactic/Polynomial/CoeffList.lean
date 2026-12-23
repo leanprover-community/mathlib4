@@ -39,24 +39,19 @@ the polynomial that `p` represents.
   | x :: p, [] => c * x :: coeffAddSmul c p []
   | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
 
-theorem ofCoeffList_coeffAddSmul [CommSemiring R] (c : R) (p q : List R) :
+theorem ofCoeffList_coeffAddSmul [Semiring R] (c : R) (p q : List R) :
     ofCoeffList (coeffAddSmul c p q) = C c * ofCoeffList p + ofCoeffList q := by
   induction p generalizing q with
   | nil => rw [coeffAddSmul, ofCoeffList_nil, mul_zero, zero_add]
   | cons x p ih =>
-    cases q with
-    | nil =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_nil, C_mul]
-      ring
-    | cons y q =>
-      rw [coeffAddSmul, ofCoeffList_cons, ih, ofCoeffList_cons, ofCoeffList_cons, C_add, C_mul]
-      ring
+    cases q <;>
+      simp [coeffAddSmul, ofCoeffList_cons, ih, mul_add, ← mul_assoc, X_mul_C, add_add_add_comm]
 
 /-- The coefficient list of `p * q`. -/
 @[expose] def coeffMul [Semiring R] (p q : List R) : List R :=
   p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
 
-theorem ofCoeffList_coeffMul [CommSemiring R] (p q : List R) :
+theorem ofCoeffList_coeffMul [Semiring R] (p q : List R) :
     ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q := by
   induction p with
   | nil => rw [coeffMul, List.foldr_nil, ofCoeffList_nil, zero_mul]
