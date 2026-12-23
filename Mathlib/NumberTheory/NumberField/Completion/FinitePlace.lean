@@ -437,17 +437,17 @@ end LiesOver
 
 end NumberField
 
-@[deprecated (since := "2026-11-10")]
+@[deprecated (since := "2026-12-23")]
 alias NumberField.HeightOneSpectrum.adicAbv := adicAbv
 
-@[deprecated (since := "2026-11-10")]
+@[deprecated (since := "2026-12-23")]
 alias NumberField.HeightOneSpectrum.isNonarchimedean_adicAbv := isNonarchimedean_adicAbv
 
-@[deprecated (since := "2026-11-10")]
+@[deprecated (since := "2026-12-23")]
 alias NumberField.HeightOneSpectrum.adicAbv_add_le_max := adicAbv_add_le_max
 
-@[deprecated (since := "2026-11-10")]
+@[deprecated (since := "2026-12-23")]
 alias NumberField.HeightOneSpectrum.adicAbv_natCast_le_one := adicAbv_natCast_le_one
 
-@[deprecated (since := "2026-11-10")]
+@[deprecated (since := "2026-12-23")]
 alias NumberField.HeightOneSpectrum.adicAbv_intCast_le_one := adicAbv_intCast_le_one

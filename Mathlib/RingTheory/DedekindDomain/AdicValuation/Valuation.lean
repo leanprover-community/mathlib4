@@ -657,14 +657,15 @@ def adicAbvOfBase : AbsoluteValue K ℝ where
 theorem isNonarchimedean_adicAbvOfBase : IsNonarchimedean (α := K) (v.adicAbvOfBase hb) :=
   isNonarchimedean_adicAbvDef v hb
 
-theorem adicAbvOfBase_apply : v.adicAbvOfBase hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
+theorem adicAbvOfBase_apply :
+    v.adicAbvOfBase hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
 
-@[deprecated (since := "2026-11-10")] alias adicAbv_apply := adicAbvOfBase_apply
+@[deprecated (since := "2026-12-23")] alias adicAbv_apply := adicAbvOfBase_apply
 
 theorem adicAbvOfBase_lt_one_iff : v.adicAbvOfBase hb x < 1 ↔ v.valuation K x < 1 := by
   simpa [adicAbvOfBase_apply] using toNNReal_lt_one_iff hb
 
-@[deprecated (since := "2026-11-10")] alias adicAbv_lt_one_iff := adicAbvOfBase_lt_one_iff
+@[deprecated (since := "2026-12-23")] alias adicAbv_lt_one_iff := adicAbvOfBase_lt_one_iff
 
 /-- The `v`-adic absolute value of `r / s : K` is the absolute value of `r` divided by the absolute
 value of `s`. -/
@@ -672,23 +673,26 @@ theorem adicAbvOfBase_of_mk' {s : nonZeroDivisors R} :
     v.adicAbvOfBase hb (IsLocalization.mk' K r s) = v.intAdicAbv hb r / v.intAdicAbv hb s := by
   simp [adicAbvOfBase, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
 
-@[deprecated (since := "2026-11-10")] alias adicAbv_of_mk' := adicAbvOfBase_of_mk'
+@[deprecated (since := "2026-12-23")] alias adicAbv_of_mk' := adicAbvOfBase_of_mk'
 
 /-- The `v`-adic absolute value on `K` extends the `v`-adic absolute value on `R`. -/
-theorem adicAbvOfBase_of_algebraMap (r : R) : v.adicAbvOfBase hb (algebraMap R K r) = v.intAdicAbv hb r := by
+theorem adicAbvOfBase_of_algebraMap (r : R) :
+    v.adicAbvOfBase hb (algebraMap R K r) = v.intAdicAbv hb r := by
   simp [adicAbvOfBase, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
 
-@[deprecated (since := "2026-11-10")] alias adicAbv_of_algebraMap := adicAbvOfBase_of_algebraMap
+@[deprecated (since := "2026-12-23")] alias adicAbv_of_algebraMap := adicAbvOfBase_of_algebraMap
 
 theorem adicAbvOfBase_coe_le_one : v.adicAbvOfBase hb (algebraMap R K r) ≤ 1 := by
   rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_le_one v hb r
 
-theorem adicAbvOfBase_coe_lt_one_iff : v.adicAbvOfBase hb (algebraMap R K r) < 1 ↔ r ∈ v.asIdeal := by
+theorem adicAbvOfBase_coe_lt_one_iff :
+    v.adicAbvOfBase hb (algebraMap R K r) < 1 ↔ r ∈ v.asIdeal := by
   rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_lt_one_iff v hb r
 
-theorem adicAbvOfBase_coe_eq_one_iff : v.adicAbvOfBase hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
+theorem adicAbvOfBase_coe_eq_one_iff :
+    v.adicAbvOfBase hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
   rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_eq_one_iff v hb r
 
