@@ -47,9 +47,9 @@ all modules refer to `R`-module.
   `M`-regular element `x` in `maximalIdeal R`,
   `IsLocalRing.depth (QuotSMulTop x M) + 1 = IsLocalRing.depth M`
 
-* `IsLocalRing.depth_quotient_isRegular_add_length_eq_depth` : For `R` local, a `R`-module
-  `M` and a `M`-regular sequence `rs` in `maximalIdeal R`,
-  `depth N (M ⧸ (Ideal.ofList rs) • (⊤ : Submodule R M)) + rs.length = depth N M`
+* `IsLocalRing.depth_quotient_isRegular_add_length_eq_depth` : For `R` local, an `R`-module
+  `M` and an `M`-regular sequence `rs` in `maximalIdeal R`,
+  `IsLocalRing.depth (M ⧸ (Ideal.ofList rs) • ⊤) + rs.length = IsLocalRing.depth M`
 
 ## References
 
