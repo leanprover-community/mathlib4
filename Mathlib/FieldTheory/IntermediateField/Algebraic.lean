@@ -42,7 +42,7 @@ instance isAlgebraic_tower_bot [Algebra.IsAlgebraic K L] : Algebra.IsAlgebraic K
   Algebra.IsAlgebraic.of_injective S.val S.val.injective
 
 instance isAlgebraic_tower_top [Algebra.IsAlgebraic K L] : Algebra.IsAlgebraic S L :=
-  Algebra.IsAlgebraic.tower_top (K := K) S
+  Algebra.IsAlgebraic.tower_top K
 
 section FiniteDimensional
 

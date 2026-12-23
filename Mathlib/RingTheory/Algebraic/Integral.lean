@@ -392,7 +392,7 @@ theorem IsAlgebraic.isAlgebraic_iff_top [Algebra.IsAlgebraic R S]
 
 theorem IsAlgebraic.isAlgebraic_iff_bot [Algebra.IsAlgebraic S A] [FaithfulSMul S A] :
     Algebra.IsAlgebraic R A ↔ Algebra.IsAlgebraic R S :=
-  ⟨fun _ ↦ .tower_bot_of_injective A, fun _ ↦ .trans R S A⟩
+  ⟨fun _ ↦ .tower_bot A, fun _ ↦ .trans R S A⟩
 
 end Algebra
 
