@@ -71,14 +71,14 @@ def certificateOf {u : Level} {R : Q(Type u)} (_ : Q(CommRing $R)) (f : Q(Polyno
 
 /-- Core of the `norm_real_root_count` simproc. -/
 def proveCardRootSet (e : Q(ℕ)) : MetaM (Q(ℕ) × Expr) := do
-  let ~q(@Fintype.card (@Polynomial.rootSet $R $iR $f ℝ _ _ $iA) $inst) := e
-    | throwError "expected `Fintype.card (f.rootSet ℝ)`"
+  let ~q(Set.ncard (@Polynomial.rootSet $R $iR $f ℝ _ _ $iA)) := e
+    | throwError "expected `(f.rootSet ℝ).ncard`"
   let ⟨d, _, dE, hf⟩ ← certificateOf iR f
   let some n := realRootCount? d
     | throwError "the computed Sturm sequence is invalid"
   -- the kernel checks `h` by evaluating `realRootCount?`
   have h : Q(realRootCount? $dE = some $n) := (q(Eq.refl (some $n)) : Expr)
-  return (q($n), q(card_rootSet_of_realRootCount? $hf $h))
+  return (q($n), q(ncard_rootSet_of_realRootCount? $hf $h))
 
 /-- Prove `p`, an equation between literal numerical expressions using `norm_num`.
 
@@ -141,11 +141,11 @@ open Lean Meta Mathlib.Tactic.RealRootCount
 
 initialize registerTraceClass `Tactic.evalRealRootCount
 
-/-- The `norm_real_root_count` simproc rewrites `Fintype.card (f.rootSet ℝ)` to the number of
-distinct real roots of `f`, for an explicit polynomial `f` with rational coefficients over `ℤ`,
-`ℚ`, `ℝ` or any commutative ring `R` with an `Algebra R ℝ` instance. Terms that it cannot rewrite
-are skipped. -/
-simproc_decl norm_real_root_count (Fintype.card (Polynomial.rootSet _ ℝ)) := fun e => do
+/-- The `norm_real_root_count` simproc rewrites `(f.rootSet ℝ).ncard` to the number of distinct
+real roots of `f`, for an explicit polynomial `f` with rational coefficients over `ℤ`, `ℚ`, `ℝ` or
+any commutative ring `R` with an `Algebra R ℝ` instance. Terms that it cannot rewrite are
+skipped. -/
+simproc_decl norm_real_root_count (Set.ncard (Polynomial.rootSet _ ℝ)) := fun e => do
   try
     let (n, pf) ← proveCardRootSet e
     return .done { expr := n, proof? := some pf }
@@ -171,9 +171,9 @@ simproc_decl norm_real_root_count_Ioo
     return .continue
 
 /--
-`eval_real_root_count` rewrites `Fintype.card (f.rootSet ℝ)` to the number of distinct real roots
-of `f`, for an explicit polynomial `f` with rational coefficients over `ℤ`, `ℚ`, `ℝ` or any
-commutative ring `R` with an `Algebra R ℝ` instance.
+`eval_real_root_count` rewrites `(f.rootSet ℝ).ncard` to the number of distinct real roots of `f`,
+for an explicit polynomial `f` with rational coefficients over `ℤ`, `ℚ`, `ℝ` or any commutative
+ring `R` with an `Algebra R ℝ` instance.
 
 It also rewrites `#{x ∈ p.roots.toFinset | a < x ∧ x < b}` to the number of distinct real roots of
 `p` in the open interval from `a` to `b`, for an explicit polynomial `p` over `ℝ` with rational
@@ -184,7 +184,7 @@ coefficients over `ℤ`, `ℚ` or any commutative ring `R` with an `Algebra R �
 Examples:
 
 ```code lean
-example : Fintype.card ((X ^ 5 - 4 * X + 2 : ℚ[X]).rootSet ℝ) = 3 := by
+example : ((X ^ 5 - 4 * X + 2 : ℚ[X]).rootSet ℝ).ncard = 3 := by
   eval_real_root_count
 
 -- the roots between `0` and `3 / 2`
