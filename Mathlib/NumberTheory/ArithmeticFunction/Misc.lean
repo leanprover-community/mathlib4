@@ -227,6 +227,20 @@ theorem _root_.Nat.card_divisors {n : ℕ} (hn : n ≠ 0) :
   exact prod_congr n.support_factorization fun _ h =>
     sigma_zero_apply_prime_pow <| prime_of_mem_primeFactors h
 
+/-- A nonzero natural number has an odd number of divisors if and only if it is a square. -/
+theorem _root_.Nat.odd_card_divisors_iff_isSquare {n : ℕ} (hn : n ≠ 0) :
+    Odd #n.divisors ↔ IsSquare n := by
+  rw [Nat.card_divisors hn, Nat.isSquare_iff_even_factorization]
+  refine ⟨fun h p _ ↦ ?_, fun h ↦ ?_⟩
+  · by_contra hodd
+    have hp : p ∈ n.primeFactors := by
+      rw [← support_factorization, Finsupp.mem_support_iff]
+      exact fun h0 ↦ hodd (by simp [h0])
+    have heven : Even (n.factorization p + 1) := (not_even_iff_odd.mp hodd).add_one
+    exact not_even_iff_odd.mpr h (heven.trans_dvd (dvd_prod_of_mem (n.factorization · + 1) hp))
+  · exact prod_induction _ Odd (fun _ _ ↦ Odd.mul) odd_one fun p hp ↦
+      (h p (prime_of_mem_primeFactors hp)).add_one
+
 @[simp]
 theorem _root_.Nat.divisors_card_eq_one_iff (n : ℕ) : #n.divisors = 1 ↔ n = 1 := by
   rcases eq_or_ne n 0 with rfl | hn
