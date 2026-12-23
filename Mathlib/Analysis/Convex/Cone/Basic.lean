@@ -24,10 +24,6 @@ linear programs, the results from this file can be used to prove duality theorem
 One can turn `C : PointedCone R E` + `hC : IsClosed C` into `C : ProperCone R E` in a tactic block
 by doing `lift C to ProperCone R E using hC`.
 
-One can also turn `C : ConvexCone 𝕜 E` + `hC : Set.Nonempty C ∧ IsClosed C` into
-`C : ProperCone 𝕜 E` in a tactic block by doing `lift C to ProperCone 𝕜 E using hC`,
-assuming `𝕜` is a dense topological field.
-
 ## TODO
 
 The next steps are:
@@ -80,12 +76,10 @@ lemma toPointedCone_injective : Injective ((↑) : ProperCone R E → PointedCon
 lemma toPointedCone_inj : C₁.toPointedCone = C₂.toPointedCone ↔ C₁ = C₂ :=
   toPointedCone_injective.eq_iff
 
-@[deprecated ClosedSubmodule.instSetLike +typeChanged (since := "2026-12-07")]
 instance : SetLike (ProperCone R E) E where
   coe C := C.carrier
   coe_injective _ _ h := ProperCone.toPointedCone_injective <| SetLike.coe_injective h
 
-@[deprecated ClosedSubmodule.instPartialOrder +typeChanged (since := "2026-12-07")]
 instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 
 -- TODO : fix `ClosedSubmodule.ext` and deprecate this
@@ -98,10 +92,8 @@ lemma mem_toPointedCone : x ∈ C.toPointedCone ↔ x ∈ C := .rfl
 lemma pointed_toConvexCone (C : ProperCone R E) : (C : ConvexCone R E).Pointed :=
   C.toPointedCone.pointed_toConvexCone
 
--- TODO : add `ClosedSubmodule.nonempty` and deprecate this
 protected lemma nonempty (C : ProperCone R E) : (C : Set E).Nonempty := C.toSubmodule.nonempty
 
-@[deprecated ClosedSubmodule.isClosed +typeChanged (since := "2026-12-07")]
 protected lemma isClosed (C : ProperCone R E) : IsClosed (C : Set E) := ClosedSubmodule.isClosed C
 
 protected lemma convex (C : ProperCone R E) : Convex R (C : Set E) := C.toPointedCone.convex
@@ -112,16 +104,12 @@ protected nonrec lemma smul_mem (C : ProperCone R E) (hx : x ∈ C) (hr : 0 ≤ 
 section T1Space
 variable [T1Space E]
 
-@[deprecated ClosedSubmodule.mem_bot +typeChanged (since := "2026-12-07")]
 lemma mem_bot : x ∈ (⊥ : ProperCone R E) ↔ x = 0 := .rfl
 
-@[deprecated ClosedSubmodule.coe_bot +typeChanged (since := "2026-12-07")]
 lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
 
-@[deprecated ClosedSubmodule.toSubmodule_bot +typeChanged (since := "2026-12-07")]
 lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
 
-@[deprecated ClosedSubmodule.toSubmodule_eq_bot +typeChanged (since := "2026-12-07")]
 lemma toPointedCone_eq_bot : C.toPointedCone = ⊥ ↔ C = ⊥ := ClosedSubmodule.toSubmodule_eq_bot
 
 end T1Space
@@ -185,30 +173,25 @@ end ProperCone
 This section proves topological results about convex cones.
 -/
 
-namespace ConvexCone
-variable [Semifield 𝕜] [LinearOrder 𝕜] [Module 𝕜 E]
-
-variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [DenselyOrdered 𝕜] [NoMaxOrder 𝕜]
-  [ContinuousSMul 𝕜 E] {C : Set E}
+variable {R M : Type*} [Semiring R] [LinearOrder R] [AddCommMonoid M] [Module R M]
+  [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R] [DenselyOrdered R] [NoMaxOrder R]
+  [ContinuousSMul R M]
 
 -- find_home: Mathlib.Topology.Closure
 -- TODO : `SMul` instance in `Mathlib.Algebra.Order.Positive.Ring`
-lemma zero_mem_of_nonempty_of_isClosed (smul_mem : ∀ {a : 𝕜}, 0 < a → ∀ {x}, x ∈ C → a • x ∈ C)
-    (hC : (C : Set E).Nonempty) (hSclos : IsClosed (C : Set E)) :
+lemma zero_mem_of_nonempty_of_isClosed (C : SubMulAction { x : R // 0 < x } M)
+    (hC : (C : Set M).Nonempty) (hSclos : IsClosed (C : Set M)) :
     0 ∈ C := by
   obtain ⟨x, hx⟩ := hC
-  let f : 𝕜 → E := (· • x)
+  let f : R → M := (· • x)
   -- The closure of `f (0, ∞)` is a subset of `C`
   have hfS : closure (f '' Set.Ioi 0) ⊆ C :=
-    hSclos.closure_subset_iff.2 <| by rintro _ ⟨_, h, rfl⟩; exact smul_mem h hx
+    hSclos.closure_subset_iff.2 <| by
+      rintro _ ⟨_, h, rfl⟩; exact C.smul_mem ⟨_, h⟩ hx
   -- `f` is continuous at `0` from the right
-  have fc : ContinuousWithinAt f (Set.Ioi (0 : 𝕜)) 0 := by fun_prop
+  have fc : ContinuousWithinAt f (Set.Ioi (0 : R)) 0 := by fun_prop
   -- `0 ∈ closure f (0, ∞) ⊆ C, 0 ∈ C`
-  simpa [f, Pointed, ← SetLike.mem_coe] using hfS <| fc.mem_closure_image <| by simp
-
-variable [IsOrderedRing 𝕜]
+  simpa [f, ← SetLike.mem_coe] using hfS <| fc.mem_closure_image <| by simp
 
 @[deprecated "type changed" (since := "2026-12-07")]
 alias canLift := ClosedSubmodule.instCanLiftSubmoduleToSubmoduleIsClosedCoe
-
-end ConvexCone
