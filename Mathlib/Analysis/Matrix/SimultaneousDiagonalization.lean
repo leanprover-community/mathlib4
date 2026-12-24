@@ -87,20 +87,13 @@ theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA :
           simp only [mul_assoc],
       hV1, one_mul, mul_one]
 
-/-- A matrix `P` with `Pᴴ * A * P = 1` is invertible. -/
-lemma isUnit_det_of_conjTranspose_mul_mul_eq_one {A P : Matrix n n 𝕜} (hPA : Pᴴ * A * P = 1) :
-    IsUnit P.det := by
-  have h := congrArg det hPA
-  rw [det_mul, det_one] at h
-  exact isUnit_iff_ne_zero.mpr (right_ne_zero_of_mul_eq_one h)
-
 /-- The columns of a simultaneous diagonalizer solve the generalized eigenvalue problem: if
 `Pᴴ * A * P = 1` and `Pᴴ * B * P` is the diagonal matrix `D`, then `B * P = A * P * D`. -/
 theorem mul_eq_mul_diagonal_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → ℝ}
     (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d)) :
     B * P = A * P * diagonal (RCLike.ofReal ∘ d) := by
-  have hPh : IsUnit (Pᴴ).det := by
-    rw [det_conjTranspose]; exact (isUnit_det_of_conjTranspose_mul_mul_eq_one hPA).star
+  have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
+  have hPh : IsUnit (Pᴴ).det := by rw [det_conjTranspose]; exact hP.star
   have key : Pᴴ * (B * P) = Pᴴ * (A * P * diagonal (RCLike.ofReal ∘ d)) := by
     rw [← mul_assoc, hPB, show Pᴴ * (A * P * diagonal (RCLike.ofReal ∘ d))
       = (Pᴴ * A * P) * diagonal (RCLike.ofReal ∘ d) by simp only [mul_assoc], hPA, one_mul]
@@ -114,7 +107,7 @@ eigenvalues of the pencil `(A, B)`: each of them is a root of `det (B - μ • A
 theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → ℝ}
     (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d)) (i : n) :
     (B - (d i : 𝕜) • A).det = 0 := by
-  have hP := isUnit_det_of_conjTranspose_mul_mul_eq_one hPA
+  have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
   have key : Pᴴ * (B - (d i : 𝕜) • A) * P
       = diagonal (fun j ↦ (RCLike.ofReal (d j) : 𝕜) - (RCLike.ofReal (d i) : 𝕜)) := by
     rw [mul_sub, sub_mul, hPB, Matrix.mul_smul, Matrix.smul_mul, hPA, smul_one_eq_diagonal,
@@ -134,19 +127,6 @@ open Module
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
   {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
-/-- Changing the basis by an invertible matrix `P` acts on the matrix of a sesquilinear form by
-the congruence `Pᴴ * _ * P`. -/
-lemma toMatrix₂_map_toLinearEquiv (b : Basis n 𝕜 E) (A : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜)
-    (P : Matrix n n 𝕜) (hP : IsUnit P.det) :
-    toMatrix₂ (b.map (P.toLinearEquiv b hP)) (b.map (P.toLinearEquiv b hP)) A =
-      Pᴴ * toMatrix₂ b b A * P := by
-  have hc (j : n) : b.repr (b.map (P.toLinearEquiv b hP) j) = fun i ↦ P i j := by
-    ext i
-    simp [Matrix.toLinearEquiv, toLin_self, Finsupp.single_apply]
-  ext i j
-  rw [toMatrix₂_apply, apply_eq_star_dotProduct_toMatrix₂_mulVec b, hc, hc, Matrix.mul_assoc]
-  rfl
-
 /-- **Simultaneous diagonalization of two Hermitian forms**, basis version. If `A` and `B` are
 Hermitian sesquilinear forms and `A` is positive definite, then some basis is orthonormal for `A`
 and orthogonal for `B`. -/
@@ -161,7 +141,7 @@ theorem exists_basis_simultaneous_diagonalization {A B : E →ₗ⋆[𝕜] E →
     exact hA_pos _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
   obtain ⟨P, hPA, d, hPB⟩ :=
     hA'.exists_simultaneous_diagonalization ((B.isSymm_iff_isHermitian_toMatrix b).mp hB)
-  have hP := isUnit_det_of_conjTranspose_mul_mul_eq_one hPA
+  have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
   exact ⟨b.map (P.toLinearEquiv b hP), by rw [toMatrix₂_map_toLinearEquiv, hPA], d,
     by rw [toMatrix₂_map_toLinearEquiv, hPB]⟩
 
