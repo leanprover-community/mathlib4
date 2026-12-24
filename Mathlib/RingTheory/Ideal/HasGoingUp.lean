@@ -107,6 +107,20 @@ lemma iff_specializingMap_primeSpectrumComap :
     refine ⟨Q.asIdeal, (PrimeSpectrum.le_iff_specializes _ _).mpr hs, Q.isPrime, ⟨?_⟩⟩
     simpa [PrimeSpectrum.ext_iff] using heq.symm
 
+/-- Given an `A`-algebra `B` with the going up property, if the induced map `Spec B → Spec A`
+is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
+theorem ringKrullDim_le_of_comap_surjective
+    {A B : Type*} [CommRing A] [CommRing B]
+    [Algebra A B] [Algebra.HasGoingUp A B]
+    (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) :
+    ringKrullDim A ≤ ringKrullDim B := by
+  let f := PrimeSpectrum.comap (algebraMap A B)
+  refine Order.krullDim_le_of_gt_fibration f ?_ hsurj
+  intro P q hpq
+  obtain ⟨Q, hPQ, hQprime, hQover⟩ := Ideal.exists_ideal_gt_liesOver_of_lt
+    (p := (f P).asIdeal) (q := q.asIdeal) P.asIdeal ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hpq)
+  exact ⟨⟨Q, hQprime⟩, hPQ, PrimeSpectrum.ext_iff.mpr hQover.over.symm⟩
+
 variable (R S) in
 @[stacks 00HX]
 lemma trans (T : Type*) [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
