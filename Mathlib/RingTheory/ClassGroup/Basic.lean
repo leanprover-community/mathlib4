@@ -402,6 +402,13 @@ theorem ClassGroup.mk0_eq_one_iff [IsDedekindDomain R] {I : Ideal R} (hI : I ∈
     ClassGroup.mk0 ⟨I, hI⟩ = 1 ↔ I.IsPrincipal :=
   ClassGroup.mk_eq_one_iff.trans (coeSubmodule_isPrincipal R _)
 
+theorem IsPrincipalIdealRing.of_forall_classGroup_eq_one [IsDedekindDomain R]
+    (h : ∀ C : ClassGroup R, C = 1) : IsPrincipalIdealRing R := by
+  refine ⟨fun I ↦ ?_⟩
+  obtain rfl | hI := eq_or_ne I ⊥
+  · exact bot_isPrincipal
+  exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_of_ne_zero hI)).mp <| h _
+
 @[simp]
 theorem ClassGroup.mk0_top [IsDedekindDomain R] {h : (⊤ : Ideal R) ∈ (Ideal R)⁰} :
     ClassGroup.mk0 ⟨⊤, h⟩ = 1 :=
@@ -461,11 +468,7 @@ theorem card_classGroup_eq_one_iff [IsDedekindDomain R] [Fintype (ClassGroup R)]
   constructor; swap; · intros; convert card_classGroup_eq_one (R := R)
   rw [Fintype.card_eq_one_iff]
   rintro ⟨I, hI⟩
-  have eq_one : ∀ J : ClassGroup R, J = 1 := fun J => (hI J).trans (hI 1).symm
-  refine ⟨fun I => ?_⟩
-  by_cases hI : I = ⊥
-  · rw [hI]; exact bot_isPrincipal
-  · exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_iff_ne_zero.mpr hI)).mp (eq_one _)
+  exact .of_forall_classGroup_eq_one fun J ↦ (hI J).trans (hI 1).symm
 
 /-- If the class group is a torsion group, then every ideal has a nonzero power that is
 principal. -/

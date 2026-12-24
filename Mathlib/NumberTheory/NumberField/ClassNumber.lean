@@ -8,9 +8,8 @@ module
 public import Mathlib.NumberTheory.ClassNumber.AdmissibleAbs
 public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-public import Mathlib.RingTheory.RamificationInertia.Inertia
+public import Mathlib.NumberTheory.RamificationInertia.Galois
 
-import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!
@@ -135,11 +134,8 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
   (since := "2026-12-19")]
 theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le
     (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, absNorm (I : Ideal (𝓞 K)) ≤ M K →
-      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) := by
-  rw [← classNumber_eq_one_iff, classNumber, Fintype.card_eq_one_iff]
-  refine ⟨1, fun C ↦ ?_⟩
-  obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
-  simpa [← ClassGroup.mk0_eq_one_iff] using h hI
+      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) :=
+  isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime fun _ _ hI ↦ h hI
 
 /-- Let `K` be a number field and let `M K` be the Minkowski bound of `K`.
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes

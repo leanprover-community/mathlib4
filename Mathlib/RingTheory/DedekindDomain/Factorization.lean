@@ -49,8 +49,8 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
   there exists `a` such that `J = I + ⟨a⟩`.
 * `ClassGroup.exists_mk0_eq_and_isCoprime`: every ideal class contains an integral ideal coprime
   to a given nonzero ideal.
-* `ClassGroup.induction_on_prime`: an induction principle for the class group over the classes of
-  prime ideals satisfying a property that passes to divisors.
+* `ClassGroup.induction_on_prime_of_forall_exists`: an induction principle for the class group over
+  the classes of prime ideals satisfying a property that passes to divisors.
 * `Ideal.map_algebraMap_eq_finsetProd_pow`: if `p` is a maximal ideal, then the lift of `p`
   in an extension is the product of the primes over `p` to the power the ramification index.
 
@@ -838,7 +838,7 @@ theorem ClassGroup.exists_mk0_eq_and_isCoprime (C : ClassGroup R) {J : Ideal R} 
 divisors, and such that every class contains an ideal satisfying `Q`. Let `P` be a property of
 classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`
 satisfying `Q`, then `P` holds for every class. -/
-theorem ClassGroup.induction_on_prime (Q : Ideal R → Prop)
+theorem ClassGroup.induction_on_prime_of_forall_exists (Q : Ideal R → Prop)
     (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
     (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, mk0 I = C ∧ Q I) {motive : ClassGroup R → Prop}
     (one : motive 1)
@@ -859,11 +859,11 @@ theorem ClassGroup.induction_on_prime (Q : Ideal R → Prop)
 /-- An induction principle for the class group. Let `P` be a property of classes. If `P` holds for
 `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_prime' {motive : ClassGroup R → Prop} (one : motive 1)
+theorem ClassGroup.induction_on_prime {motive : ClassGroup R → Prop} (one : motive 1)
     (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → motive C → motive (mk0 𝔭 * C))
     (C : ClassGroup R) :
     motive C :=
-  ClassGroup.induction_on_prime (fun _ ↦ True) (by simp)
+  ClassGroup.induction_on_prime_of_forall_exists (fun _ ↦ True) (by simp)
     (fun C ↦ by simpa using mk0_surjective C) one (by simpa only [true_imp_iff]) C
 
 /-- An induction principle for the class group. Let `J` be a nonzero ideal and let `P` be a property
@@ -874,7 +874,7 @@ theorem ClassGroup.induction_on_not_dvd {J : Ideal R} (hJ : J ≠ ⊥) {motive :
     (one : motive 1) (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime →
       ¬ (𝔭 : Ideal R) ∣ J → motive C → motive (mk0 𝔭 * C)) (C : ClassGroup R) :
     motive C :=
-  ClassGroup.induction_on_prime (IsCoprime · J)
+  ClassGroup.induction_on_prime_of_forall_exists (IsCoprime · J)
     (fun _ _ _ ⟨_, h⟩ hI ↦ (h ▸ hI).of_mul_left_left)
     (fun C ↦ exists_mk0_eq_and_isCoprime C hJ) one
     (fun 𝔭 C h𝔭 hc ↦ mk0_mul 𝔭 C h𝔭 fun hd ↦
@@ -888,15 +888,9 @@ theorem IsPrincipalIdealRing.of_isPrime_of_forall_exists (Q : Ideal R → Prop)
     (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
     (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, ClassGroup.mk0 I = C ∧ Q I)
     (h : ∀ 𝔭 : (Ideal R)⁰, (𝔭 : Ideal R).IsPrime → Q 𝔭 → (𝔭 : Ideal R).IsPrincipal) :
-    IsPrincipalIdealRing R := by
-  suffices ∀ C : ClassGroup R, C = 1 by
-    refine ⟨fun I ↦ ?_⟩
-    obtain rfl | hI := eq_or_ne I ⊥
-    · exact bot_isPrincipal
-    exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_of_ne_zero hI)).mp <| this _
-  refine ClassGroup.induction_on_prime Q hQ hC rfl fun 𝔭 C h𝔭 h𝔭' hC ↦ ?_
-  rw [hC, mul_one, ClassGroup.mk0_eq_one_iff]
-  exact h 𝔭 h𝔭 h𝔭'
+    IsPrincipalIdealRing R :=
+  .of_forall_classGroup_eq_one <| ClassGroup.induction_on_prime_of_forall_exists Q hQ hC rfl
+    fun 𝔭 C h𝔭 h𝔭' hC ↦ by rw [hC, mul_one, ClassGroup.mk0_eq_one_iff]; exact h 𝔭 h𝔭 h𝔭'
 
 /-- Let `J` be a nonzero ideal. If every prime ideal not dividing `J` is principal, then `R` is a
 principal ideal ring. -/
@@ -904,11 +898,8 @@ theorem IsPrincipalIdealRing.of_isPrime_of_not_dvd {J : Ideal R} (hJ : J ≠ ⊥
     (h : ∀ 𝔭 : (Ideal R)⁰, (𝔭 : Ideal R).IsPrime → ¬ (𝔭 : Ideal R) ∣ J →
       (𝔭 : Ideal R).IsPrincipal) :
     IsPrincipalIdealRing R := by
-  refine ⟨fun I ↦ ?_⟩
-  obtain rfl | hI := eq_or_ne I ⊥
-  · exact bot_isPrincipal
-  rw [← ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_of_ne_zero hI)]
-  induction ClassGroup.mk0 ⟨I, _⟩ using ClassGroup.induction_on_not_dvd hJ with
+  refine .of_forall_classGroup_eq_one fun C ↦ ?_
+  induction C using ClassGroup.induction_on_not_dvd hJ with
   | one => rfl
   | mk0_mul 𝔭 C h𝔭 hd hC =>
     rw [hC, mul_one, ClassGroup.mk0_eq_one_iff]
