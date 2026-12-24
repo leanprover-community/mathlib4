@@ -35,7 +35,7 @@ variable (R : Type u) [CommRing R]
 
 open CategoryTheory
 
-/-- A local ring `R` is Gorenstein if `R` itself viewed as an `R`-module
+/-- A Noetherian local ring `R` is Gorenstein if `R` itself, viewed as an `R`-module,
 has finite injective dimension. -/
 class IsGorensteinLocalRing : Prop extends IsLocalRing R, IsNoetherianRing R where
   injectiveDimension_ne_top : injectiveDimension (ModuleCat.of R R) ≠ ⊤
@@ -56,27 +56,25 @@ lemma IsGorensteinLocalRing.of_ringEquiv {R' : Type v} [CommRing R'] (e : R ≃+
   rw [ModuleCat.injectiveDimension_eq_of_semiLinearEquiv e eR] at this
   exact (isGorensteinLocalRing_iff R').mpr this
 
-/-- A commutative ring is Gorenstein if its localization at every prime
+/-- A Noetherian ring is Gorenstein if its localization at every prime is
 `IsGorensteinLocalRing`. -/
-class IsGorensteinRing extends IsNoetherianRing R where
-  isGorenstein_localize : ∀ p : Ideal R, ∀ (_ : p.IsPrime),
+class IsGorensteinRing : Prop extends IsNoetherianRing R where
+  isGorensteinLocalRing_localization (p : Ideal R) [p.IsPrime] :
     IsGorensteinLocalRing (Localization.AtPrime p)
 
 lemma isGorensteinRing_iff [IsNoetherianRing R] : IsGorensteinRing R ↔
-    ∀ p : Ideal R, ∀ (_ : p.IsPrime), IsGorensteinLocalRing (Localization.AtPrime p) :=
+    ∀ (p : Ideal R) [p.IsPrime], IsGorensteinLocalRing (Localization.AtPrime p) :=
   ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
 
 lemma isGorensteinRing_iff' [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ p : PrimeSpectrum R, IsGorensteinLocalRing (Localization.AtPrime p.asIdeal) :=
-  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal p.isPrime, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
+  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
 
 lemma isGorensteinRing_of_ringEquiv {R' : Type v} [CommRing R']
     (e : R ≃+* R') [IsGorensteinRing R] : IsGorensteinRing R' := by
   have := isNoetherianRing_of_ringEquiv _ e
   apply (isGorensteinRing_iff R').mpr (fun p' hp' ↦ ?_)
   have := (isGorensteinRing_iff R).mp ‹_› (p'.comap (RingHomClass.toRingHom e))
-    (Ideal.comap_isPrime p' (RingHomClass.toRingHom e))
-  exact IsGorensteinLocalRing.of_ringEquiv
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime
-      (p'.comap (RingHomClass.toRingHom e)))
-        (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
+  exact IsGorensteinLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv
+    (Localization.AtPrime (p'.comap (RingHomClass.toRingHom e)))
+      (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
