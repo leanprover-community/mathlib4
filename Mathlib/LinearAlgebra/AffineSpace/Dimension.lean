@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Module.Torsion.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -201,36 +202,27 @@ theorem finDim_map_of_injective {f : A →ᵃ[R] A'} (hf : Function.Injective f)
   exact f.linear_injective_iff.mpr hf
 
 @[simp]
-theorem dim_le_zero_iff_subsingleton [IsDomain R] [Module.IsTorsionFree R s.direction] :
-    dim s ≤ 0 ↔ (s : Set A).Subsingleton := by
+theorem dim_le_zero_iff_isTorsion [IsDomain R] :
+    dim s ≤ 0 ↔ Module.IsTorsion R s.direction := by
   by_cases hs : s = ⊥
-  · simp [hs]
-  simp [dim_eq_rank, hs, rank_zero_iff, Submodule.subsingleton_iff_eq_bot]
+  · simpa [hs] using exists_ne 0
+  simp [dim_eq_rank, hs, rank_eq_zero_iff]
 
 @[simp]
 theorem finDim_le_zero_iff_subsingleton [StrongRankCondition R] [IsDomain R]
-    [Module.IsTorsionFree R s.direction] [Module.Finite R s.direction] :
-    finDim s ≤ 0 ↔ (s : Set A).Subsingleton := by
+    [Module.Finite R s.direction] :
+    finDim s ≤ 0 ↔ Module.IsTorsion R s.direction := by
   by_cases hs : s = ⊥
-  · simp [hs]
-  simp [finDim_eq_finrank, hs, Module.finrank_zero_iff, Submodule.subsingleton_iff_eq_bot]
-
-theorem dim_pos_iff_nontrivial [IsDomain R] [Module.IsTorsionFree R s.direction] :
-    0 < dim s ↔ (s : Set A).Nontrivial := by
-  contrapose!
-  simp
-
-theorem finDim_pos_iff_nontrivial [StrongRankCondition R] [IsDomain R]
-    [Module.IsTorsionFree R s.direction] [Module.Finite R s.direction] :
-    0 < finDim s ↔ (s : Set A).Nontrivial := by
-  contrapose!
-  simp
+  · simpa [hs] using exists_ne 0
+  simp [finDim_eq_finrank, hs, Module.finrank_eq_zero_iff]
 
 theorem dim_eq_zero_iff [IsDomain R] [Module.IsTorsionFree R s.direction] :
     dim s = 0 ↔ ∃ x : A, s = {x} := by
-  simp_rw [AffineSubspace.ext_iff, coe_singleton, Set.exists_eq_singleton_iff_nonempty_subsingleton,
-    ← dim_le_zero_iff_subsingleton, ← dim_ne_bot_iff]
-  cases s.dim <;> simp
+  refine ⟨fun h ↦ ?_, fun ⟨_, h⟩ ↦ by simp [h]⟩
+  simp_rw [AffineSubspace.ext_iff, coe_singleton, Set.exists_eq_singleton_iff_nonempty_subsingleton]
+  refine ⟨dim_ne_bot_iff.mp (by simp [h]), ?_⟩
+  rw [dim_eq_rank, WithBot.coe_eq_zero, rank_zero_iff] at h
+  exact direction_eq_bot_iff.mp <| Submodule.subsingleton_iff_eq_bot.mp h
 
 theorem finDim_eq_zero_iff [StrongRankCondition R] [IsDomain R] [Module.IsTorsionFree R s.direction]
     [Module.Finite R s.direction] : finDim s = 0 ↔ ∃ x : A, s = {x} := by

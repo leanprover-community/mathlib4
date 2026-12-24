@@ -837,6 +837,12 @@ lemma isTorsionFree_iff_torsion_eq_bot : IsTorsionFree R M ↔ torsion R M = ⊥
   simp [torsion, torsion', subset_antisymm_iff, exists_ne, isTorsionFree_iff_smul_eq_zero]
   grind
 
+theorem Module.isTorsion_iff_subsingleton [Module.IsTorsionFree R M] :
+    Module.IsTorsion R M ↔ Subsingleton M := by
+  refine ⟨fun h ↦ subsingleton_of_forall_eq 0 fun x ↦ ?_, fun _ _ ↦ ⟨1, Subsingleton.elim _ _⟩⟩
+  obtain ⟨⟨y, hy⟩, _⟩ := @h x
+  exact (isRegular_iff_mem_nonZeroDivisors.mpr hy).isSMulRegular (by simp_all)
+
 end CommRing
 end Torsion
 
