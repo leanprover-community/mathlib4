@@ -67,11 +67,11 @@ theorem Finite.isGreatest_ciSup [Nonempty ι] [Finite ι] (f : ι → α) :
   (isLUB_ciSup ((_root_.Set.finite_range f).bddAbove)).isGreatest (Finite.ciSup_mem f)
 
 @[to_dual csInf_le_iff]
-theorem Set.Finite.le_csSup_iff (h : s.Nonempty) (hs : s.Finite) : a ≤ sSup s ↔ ∃ x ∈ s, a ≤ x := by
+theorem Set.Finite.le_csSup_iff (hs : s.Finite) (h : s.Nonempty) : a ≤ sSup s ↔ ∃ x ∈ s, a ≤ x := by
   simpa using (h.isGreatest_csSup hs).le_iff
 
 @[to_dual lt_csInf_iff]
-theorem Set.Finite.csSup_lt_iff (h : s.Nonempty) (hs : s.Finite) : sSup s < a ↔ ∀ x ∈ s, x < a := by
+theorem Set.Finite.csSup_lt_iff (hs : s.Finite) (h : s.Nonempty) : sSup s < a ↔ ∀ x ∈ s, x < a := by
   simpa using (h.isGreatest_csSup hs).lt_iff
 
 section OrderBot
@@ -79,14 +79,14 @@ section OrderBot
 variable [OrderBot α]
 
 @[to_dual csInf_le_iff_of_ne_top]
-theorem Set.Finite.le_csSup_iff_of_ne_bot (ha : a ≠ ⊥) (hs : s.Finite) :
+theorem Set.Finite.le_csSup_iff_of_ne_bot (hs : s.Finite) (ha : a ≠ ⊥) :
     a ≤ sSup s ↔ ∃ x ∈ s, a ≤ x := by
   by_cases s.Nonempty
   · simp_all [hs.le_csSup_iff]
   · simp_all [Set.not_nonempty_iff_eq_empty]
 
 @[to_dual lt_csInf_iff_of_ne_top]
-theorem Set.Finite.csSup_lt_iff_of_ne_bot (ha : a ≠ ⊥) (hs : s.Finite)
+theorem Set.Finite.csSup_lt_iff_of_ne_bot (hs : s.Finite) (ha : a ≠ ⊥)
     : sSup s < a ↔ ∀ x ∈ s, x < a := by
   by_cases s.Nonempty
   · simp_all [hs.csSup_lt_iff]
