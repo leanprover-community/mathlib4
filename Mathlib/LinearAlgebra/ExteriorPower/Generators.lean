@@ -6,8 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
-public import Mathlib.LinearAlgebra.TensorPower.Basic
 public import Mathlib.LinearAlgebra.PiTensorProduct.Generators
+public import Mathlib.LinearAlgebra.TensorPower.Basic
 
 /-!
 # Generators of exterior powers
