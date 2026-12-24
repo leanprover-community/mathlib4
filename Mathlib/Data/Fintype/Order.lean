@@ -294,11 +294,11 @@ lemma le_ciSup (f : ι → α) (i : ι) : f i ≤ ⨆ j, f j :=
   le_ciSup_of_le i le_rfl
 
 @[to_dual le_of_le_ciInf]
-theorem le_of_ciSup_le {a : α} {f : ι → α} (h : ⨆ i, f i ≤ a) (i : ι) : f i ≤ a :=
+lemma le_of_ciSup_le {a : α} {f : ι → α} (h : ⨆ i, f i ≤ a) (i : ι) : f i ≤ a :=
   (le_ciSup f i).trans h
 
 @[to_dual lt_of_lt_ciInf]
-theorem lt_of_ciSup_lt {a : α} {f : ι → α} (h : ⨆ i, f i < a) (i : ι) : f i < a :=
+lemma lt_of_ciSup_lt {a : α} {f : ι → α} (h : ⨆ i, f i < a) (i : ι) : f i < a :=
   (le_ciSup f i).trans_lt h
 
 @[to_dual]
