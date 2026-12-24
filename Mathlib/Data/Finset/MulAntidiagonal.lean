@@ -5,9 +5,9 @@ Authors: Floris van Doorn, Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Data.Set.MulAntidiagonal
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-! # Multiplication antidiagonal as a `Finset`.
 
@@ -16,7 +16,6 @@ of an element in `s` and an element in `t` that multiply to `a`,
 given that `s` and `t` are well-ordered. -/
 
 @[expose] public section
-
 
 namespace Set
 

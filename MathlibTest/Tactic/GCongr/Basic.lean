@@ -1,4 +1,9 @@
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.CompleteLattice
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Testing for the `gcongr` tactic

@@ -9,9 +9,10 @@ public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Unitary
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Real.Star
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Star
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.Monoid.Submonoid
 
@@ -19,6 +20,7 @@ import Mathlib.Algebra.Order.Monoid.Submonoid
 # Complex number as a vector space over `ℝ`
 
 This file contains the following instances:
+
 * Any `•`-structure (`SMul`, `MulAction`, `DistribMulAction`, `Module`, `Algebra`) on
   `ℝ` imbues a corresponding structure on `ℂ`. This includes the statement that `ℂ` is an `ℝ`
   algebra.
@@ -52,14 +54,11 @@ element of a `StarModule` over `ℂ`.
 assert_not_exists NNReal
 namespace Complex
 
-open ComplexConjugate
-
 open scoped Complex.SMul
 
 variable {R : Type*} {S : Type*}
 
 attribute [local ext] Complex.ext
-
 
 /- The priority of the following instances has been manually lowered, as when they don't apply
 they lead Lean to a very costly path, and most often they don't apply (most actions on `ℂ` don't
@@ -138,7 +137,7 @@ theorem algHom_ext ⦃f g : ℂ →ₐ[ℝ] A⦄ (h : f I = g I) : f = g := by
 
 end
 
-open Module Submodule
+open Module
 
 /-- `ℂ` has a basis over `ℝ` given by `1` and `I`. -/
 noncomputable def basisOneI : Basis (Fin 2) ℝ ℂ :=
@@ -217,7 +216,7 @@ instance (priority := 900) StarModule.complexToReal {E : Type*} [AddCommGroup E]
 
 namespace Complex
 
-open ComplexConjugate
+open scoped ComplexConjugate
 
 /-- Linear map version of the real part function, from `ℂ` to `ℝ`. -/
 def reLm : ℂ →ₗ[ℝ] ℝ where
@@ -253,7 +252,7 @@ def conjAe : ℂ ≃ₐ[ℝ] ℂ :=
     invFun := conj
     left_inv := star_star
     right_inv := star_star
-    commutes' := conj_ofReal }
+    map_smul' := by simp }
 
 @[simp]
 theorem conjAe_coe : ⇑conjAe = conj :=
@@ -288,9 +287,11 @@ variable {A : Type*} [Ring A] [Algebra ℝ A]
 
 open Algebra
 
-/-- There is an `AlgHom` from `ℂ` to any `ℝ`-algebra with an element that squares to `-1`.
+/--
+There is an `AlgHom` from `ℂ` to any `ℝ`-algebra with an element that squares to `-1`.
 
-See `Complex.lift` for this as an equiv. -/
+See `Complex.lift` for this as an equiv.
+-/
 def liftAux (I' : A) (hf : I' * I' = -1) : ℂ →ₐ[ℝ] A :=
   AlgHom.ofLinearMap
     ((Algebra.linearMap ℝ A).comp reLm + (LinearMap.toSpanSingleton _ _ I').comp imLm)
@@ -325,12 +326,14 @@ theorem adjoin_I : ℝ[I] = ⊤ := by
 theorem range_liftAux (I' : A) (hI') : (liftAux I' hI').range = ℝ[I'] := by
   simp_rw [← Algebra.map_top, ← adjoin_I, AlgHom.map_adjoin, Set.image_singleton, liftAux_apply_I]
 
-/-- A universal property of the complex numbers, providing a unique `ℂ →ₐ[ℝ] A` for every element
+/--
+A universal property of the complex numbers, providing a unique `ℂ →ₐ[ℝ] A` for every element
 of `A` which squares to `-1`.
 
 This can be used to embed the complex numbers in the `Quaternion`s.
 
-This isomorphism is named to match the very similar `Zsqrtd.lift`. -/
+This isomorphism is named to match the very similar `Zsqrtd.lift`.
+-/
 @[simps +simpRhs]
 def lift : { I' : A // I' * I' = -1 } ≃ (ℂ →ₐ[ℝ] A) where
   toFun I' := liftAux I' I'.prop
@@ -426,11 +429,11 @@ theorem imaginaryPart_I_smul (a : A) : ℑ (I • a) = ℜ a := by
   simp [realPart_apply_coe, imaginaryPart_apply_coe, smul_comm I (2⁻¹ : ℝ), smul_smul I]
 
 theorem realPart_smul (z : ℂ) (a : A) : ℜ (z • a) = z.re • ℜ a - z.im • ℑ a := by
-  have := by congrm (ℜ ($((re_add_im z).symm) • a))
+  have := congr(ℜ ($((re_add_im z).symm) • a))
   simpa [-re_add_im, add_smul, ← smul_smul, sub_eq_add_neg]
 
 theorem imaginaryPart_smul (z : ℂ) (a : A) : ℑ (z • a) = z.re • ℑ a + z.im • ℜ a := by
-  have := by congrm (ℑ ($((re_add_im z).symm) • a))
+  have := congr(ℑ ($((re_add_im z).symm) • a))
   simpa [-re_add_im, add_smul, ← smul_smul]
 
 lemma skewAdjointPart_eq_I_smul_imaginaryPart (x : A) :
@@ -473,10 +476,10 @@ lemma imaginaryPart_imaginaryPart {x : A} : ℑ (ℑ x : A) = 0 :=
   (ℑ x).property.imaginaryPart
 
 lemma realPart_idem {x : A} : ℜ (ℜ x : A) = ℜ x :=
-  Subtype.ext <| (ℜ x).property.coe_realPart
+  Subtype.ext (ℜ x).property.coe_realPart
 
 lemma realPart_imaginaryPart {x : A} : ℜ (ℑ x : A) = ℑ x :=
-  Subtype.ext <| (ℑ x).property.coe_realPart
+  Subtype.ext (ℑ x).property.coe_realPart
 
 lemma realPart_surjective : Function.Surjective (realPart (A := A)) :=
   fun x ↦ ⟨(x : A), Subtype.ext x.property.coe_realPart⟩
@@ -505,11 +508,11 @@ lemma map_imaginaryPart (f : F) (x : A) : f (ℑ x) = ℑ (f x) := by
 
 end StarHomClass
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem ker_imaginaryPart : imaginaryPart.ker = selfAdjoint.submodule ℝ A := by
   ext x
-  simp [selfAdjoint.submodule, selfAdjoint.mem_iff, imaginaryPart, Subtype.ext_iff]
+  conv_rhs => rw [← Submodule.mem_toAddSubgroup]
+  simp [selfAdjoint.mem_iff, imaginaryPart, Subtype.ext_iff]
   grind
 
 @[simp]
@@ -539,8 +542,7 @@ def Complex.selfAdjointEquiv : selfAdjoint ℂ ≃ₗ[ℝ] ℝ where
 
 lemma Complex.coe_selfAdjointEquiv (z : selfAdjoint ℂ) :
     (selfAdjointEquiv z : ℂ) = z := by
-  simpa [selfAdjointEquiv_symm_apply]
-    using (congr_arg Subtype.val <| Complex.selfAdjointEquiv.left_inv z)
+  simpa [selfAdjointEquiv_symm_apply] using congr($(Complex.selfAdjointEquiv.left_inv z).val)
 
 @[simp]
 lemma realPart_ofReal (r : ℝ) : (ℜ (r : ℂ) : ℂ) = r := by
@@ -564,8 +566,7 @@ lemma star_mul_self_add_self_mul_star (a : A) :
     star a * a + a * star a = 2 • (ℜ a * ℜ a + ℑ a * ℑ a) :=
   have a_eq := (realPart_add_I_smul_imaginaryPart a).symm
   calc
-    star a * a + a * star a = _ :=
-      congr((star $(a_eq)) * $(a_eq) + $(a_eq) * (star $(a_eq)))
+    star a * a + a * star a = _ := congr((star $a_eq) * $a_eq + $a_eq * star $a_eq)
     _ = 2 • (ℜ a * ℜ a + ℑ a * ℑ a) := by
       simp [mul_add, add_mul, smul_smul, mul_smul_comm,
         smul_mul_assoc]
@@ -575,8 +576,7 @@ lemma star_mul_self_sub_self_mul_star (a : A) :
     star a * a - a * star a = 2 • I • (ℜ a * ℑ a - ℑ a * ℜ a) :=
   have a_eq := (realPart_add_I_smul_imaginaryPart a).symm
   calc
-    star a * a - a * star a = _ :=
-      congr((star $(a_eq)) * $(a_eq) - $(a_eq) * (star $(a_eq)))
+    star a * a - a * star a = _ := congr((star $a_eq) * $a_eq - $a_eq * star $a_eq)
     _ = 2 • I • (ℜ a * ℑ a - ℑ a * ℜ a) := by
       simp [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, smul_smul]
       module
@@ -661,6 +661,6 @@ instance {F E A : Type*} [AddCommGroup E] [PartialOrder E]
     StarHomClass F E A where
   map_star φ x := by
     rw [← realPart_add_I_smul_imaginaryPart x]
-    simp [(ℜ x).2.map' φ, IsSelfAdjoint.star_eq, (ℑ x).2.map' φ]
+    simp [(ℜ x).property.map' φ, IsSelfAdjoint.star_eq, (ℑ x).property.map' φ]
 
 end RealImaginaryPart

@@ -5,9 +5,9 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.DayConvolution
-public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.End
+public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
 /-! # Internal homs for day convolution
 
@@ -19,8 +19,9 @@ day convolutions and the data of the canonical morphisms to the aforementioned
 ends can be organised as data that exhibit `F` as monoidal closed in `C ⥤ V` for
 the Day convolution monoidal structure.
 
-## TODOs
-* When `LawfulDayConvolutionMonoidalStruct` (https://github.com/leanprover-community/mathlib4/issues/26820) lands, transport the
+## TODO
+
+* Now that `LawfulDayConvolutionMonoidalStruct` is merged, transport the
   constructions here to produce actual `CategoryTheory.MonoidalClosed` instances.
 -/
 
@@ -57,8 +58,7 @@ def dayConvolutionInternalHomDiagramFunctor (F : C ⥤ V) :
       naturality {c c'} f := by
         ext j k
         dsimp
-        simpa [-NatTrans.naturality] using!
-          congr_arg (ihom <| F.obj <| unop j).map (η.naturality <| k ◁ f) }
+        simp }
 
 /-- `DayConvolutionInternalHom F G H` asserts that `H` is the value at `G` of
 an internal hom functor of `F` for the Day convolution monoidal structure.
@@ -147,12 +147,11 @@ section ev
 
 variable [DayConvolution F H] (ℌ : DayConvolutionInternalHom F G H)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `ℌ : DayConvolutionInternalHom F H`, if we think of `H.obj G`
 as the internal hom `[F, G]`, then this is the transformation
 corresponding to the component at `G` of the "evaluation" natural morphism
 `F ⊛ [F, _] ⟶ 𝟭`. -/
-def ev_app : F ⊛ H ⟶ G :=
+def evApp : F ⊛ H ⟶ G :=
   DayConvolution.corepresentableBy F H |>.homEquiv.symm <|
     { app x := MonoidalClosed.uncurry <| ℌ.π x.2 x.1
       naturality {x y} f := by
@@ -168,22 +167,27 @@ def ev_app : F ⊛ H ⟶ G :=
         rw [reassoc_of% this]
         simp }
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+@[deprecated (since := "2026-12-21")]
+alias ev_app := evApp
+
 @[reassoc (attr := simp)]
-lemma unit_app_ev_app_app (x y : C) :
-    ((DayConvolution.unit F H).app (x, y) ≫ (ℌ.ev_app).app (x ⊗ y)) =
+lemma unit_app_evApp_app (x y : C) :
+    ((DayConvolution.unit F H).app (x, y) ≫ (ℌ.evApp).app (x ⊗ y)) =
     MonoidalClosed.uncurry (ℌ.π y x) := by
   have := Functor.descOfIsLeftKanExtension_fac_app (F ⊛ H)
     (DayConvolution.unit F H) G
   dsimp at this
-  simp [this, ev_app]
+  simp [this, evApp]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+@[deprecated (since := "2026-12-21")]
+alias unit_app_ev_app_app := unit_app_evApp_app
+
+@[deprecated (since := "2026-12-21")]
+alias unit_app_ev_app_app_assoc := unit_app_evApp_app_assoc
+
 lemma ev_naturality_app {G' H' : C ⥤ V} (ℌ' : DayConvolutionInternalHom F G' H')
     [DayConvolution F H'] (η : G ⟶ G') :
-    DayConvolution.map (𝟙 F) (ℌ.map η ℌ') ≫ ℌ'.ev_app = ℌ.ev_app ≫ η := by
+    DayConvolution.map (𝟙 F) (ℌ.map η ℌ') ≫ ℌ'.evApp = ℌ.evApp ≫ η := by
   apply DayConvolution.corepresentableBy F H |>.homEquiv.injective
   dsimp
   ext ⟨x, y⟩
@@ -202,7 +206,7 @@ set_option backward.isDefEq.respectTransparency false in
 as the internal hom `[F, G]`, then this is the transformation
 corresponding to the component at `G` of the "coevaluation" natural morphism
 `𝟭 ⟶ [F, F ⊛ _]`. -/
-def coev_app : G ⟶ H where
+def coevApp : G ⟶ H where
   app c :=
     Wedge.IsLimit.lift (ℌ.isLimitWedge c)
       (fun c' => MonoidalClosed.curry <|
@@ -236,54 +240,59 @@ def coev_app : G ⟶ H where
     rw [← this]
     simp [MonoidalClosed.curry_eq]
 
+@[deprecated (since := "2026-12-21")]
+alias coev_app := coevApp
+
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
-lemma coev_app_π (c j : C) :
-    ℌ.coev_app.app c ≫ ℌ.π c j =
+lemma coevApp_π (c j : C) :
+    ℌ.coevApp.app c ≫ ℌ.π c j =
     MonoidalClosed.curry ((DayConvolution.unit F G).app (j, c)) := by
-  dsimp [coev_app]
+  dsimp [coevApp]
   rw [← Wedge.mk_ι
       (F := dayConvolutionInternalHomDiagramFunctor F |>.obj _ |>.obj c)
       (H.obj c) (ℌ.π c) (ℌ.hπ c),
     Wedge.IsLimit.lift_ι]
 
-set_option backward.defeqAttrib.useBackward true in
+@[deprecated (since := "2026-12-21")]
+alias coev_app_π := coevApp_π
+
+@[deprecated (since := "2026-12-21")]
+alias coev_app_π_assoc := coevApp_π_assoc
+
 set_option backward.isDefEq.respectTransparency false in
 lemma coev_naturality_app {G' H' : C ⥤ V} [DayConvolution F G'] (η : G ⟶ G')
     (ℌ' : DayConvolutionInternalHom F (F ⊛ G') H') :
-    η ≫ ℌ'.coev_app =
-    ℌ.coev_app ≫ ℌ.map (DayConvolution.map (𝟙 _) η) ℌ' := by
+    η ≫ ℌ'.coevApp =
+    ℌ.coevApp ≫ ℌ.map (DayConvolution.map (𝟙 _) η) ℌ' := by
   ext c
   dsimp
   apply Wedge.IsLimit.hom_ext <| ℌ'.isLimitWedge c
   intro j
   apply MonoidalClosed.uncurry_injective
   dsimp
-  simp only [Category.assoc, coev_app_π, Functor.comp_obj, tensor_obj,
-    map_app_comp_π, coev_app_π_assoc, MonoidalClosed.uncurry_natural_right,
+  simp only [Category.assoc, coevApp_π, Functor.comp_obj, tensor_obj,
+    map_app_comp_π, coevApp_π_assoc, MonoidalClosed.uncurry_natural_right,
     MonoidalClosed.uncurry_curry, DayConvolution.unit_app_map_app,
     NatTrans.id_app, id_tensorHom]
   simp [MonoidalClosed.uncurry_natural_left]
 
 end coev
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem left_triangle_components (G : C ⥤ V) [DayConvolution F G]
     (ℌ : DayConvolutionInternalHom F (F ⊛ G) H) [DayConvolution F H] :
-    DayConvolution.map (𝟙 F) ℌ.coev_app ≫ ℌ.ev_app = 𝟙 (F ⊛ G) := by
+    DayConvolution.map (𝟙 F) ℌ.coevApp ≫ ℌ.evApp = 𝟙 (F ⊛ G) := by
   apply DayConvolution.corepresentableBy F G |>.homEquiv.injective
   dsimp
   ext ⟨x, y⟩
   apply MonoidalClosed.curry_injective
   simp [MonoidalClosed.curry_natural_left]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem right_triangle_components (G : C ⥤ V) [DayConvolution F H]
     (ℌ : DayConvolutionInternalHom F G H) {H' : C ⥤ V}
     (ℌ' : DayConvolutionInternalHom F (F ⊛ H) H') :
-    ℌ'.coev_app ≫ ℌ'.map ℌ.ev_app ℌ = 𝟙 H := by
+    ℌ'.coevApp ≫ ℌ'.map ℌ.evApp ℌ = 𝟙 H := by
   ext c
   apply Wedge.IsLimit.hom_ext <| ℌ.isLimitWedge c
   intro j

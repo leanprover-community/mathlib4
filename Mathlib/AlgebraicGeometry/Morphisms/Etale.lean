@@ -5,14 +5,11 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
-public import Mathlib.CategoryTheory.MorphismProperty.Comma
-public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
 /-!
-
 # Étale morphisms
 
 A morphism of schemes `f : X ⟶ Y` is étale if for each affine `U ⊆ Y`
@@ -20,9 +17,8 @@ and `V ⊆ f ⁻¹' U`, the induced map `Γ(Y, U) ⟶ Γ(X, V)` is étale.
 
 ## Main results
 
-- `AlgebraicGeometry.Etale.iff_smoothOfRelativeDimension_zero`: Etale is equivalent to
+* `AlgebraicGeometry.Etale.iff_smoothOfRelativeDimension_zero`: Etale is equivalent to
   smooth of relative dimension `0`.
-
 -/
 
 @[expose] public section
@@ -43,9 +39,14 @@ class Etale {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.Etale
 
-alias Scheme.Hom.etale_appLE := Etale.etale_appLE
+/-- The morphism property `Etale`. -/
+abbrev etale : MorphismProperty Scheme.{u} := @Etale
 
-@[deprecated (since := "2026-02-09")] alias IsEtale := Etale
+@[simp]
+lemma etale_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    etale f ↔ Etale f := Iff.rfl
+
+alias Scheme.Hom.etale_appLE := Etale.etale_appLE
 
 namespace Etale
 
@@ -53,50 +54,46 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The property of scheme morphisms `Etale` is associated with the ring
 homomorphism property `Etale`. -/
-instance : HasRingHomProperty @Etale RingHom.Etale where
+instance : HasRingHomProperty etale RingHom.Etale where
   isLocal_ringHomProperty := RingHom.Etale.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [etale_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [etale_apply, etale_iff, affineLocally_iff_forall_isAffineOpen]
 
 /-- Being étale is multiplicative. -/
-instance : MorphismProperty.IsMultiplicative @Etale :=
+instance : MorphismProperty.IsMultiplicative etale :=
   HasRingHomProperty.isMultiplicative RingHom.Etale.stableUnderComposition
     RingHom.Etale.containsIdentities
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The composition of étale morphisms is étale. -/
 instance etale_comp {Z : Scheme.{u}} (g : Y ⟶ Z) [Etale f] [Etale g] :
     Etale (f ≫ g) :=
-  MorphismProperty.comp_mem _ f g ‹Etale f› ‹Etale g›
+  etale.comp_mem f g ‹Etale f› ‹Etale g›
 
 /-- Etale is stable under base change. -/
-instance etale_isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @Etale :=
+instance etale_isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange etale :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.Etale.isStableUnderBaseChange
 
 /-- Open immersions are étale. -/
 instance (priority := 900) [IsOpenImmersion f] : Etale f :=
   HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [Etale g] :
     Etale (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  etale.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [Etale f] :
     Etale (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  etale.pullback_snd f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [Etale f] : Etale (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := etale) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [Etale f] :
     Etale (f.resLE V U e) := by
   delta Scheme.Hom.resLE; infer_instance
 
-lemma eq_smoothOfRelativeDimension_zero : @Etale = @SmoothOfRelativeDimension 0 := by
+lemma eq_smoothOfRelativeDimension_zero : etale = smoothOfRelativeDimension 0 := by
   apply HasRingHomProperty.ext
   introv
   have : @RingHom.Etale = @RingHom.IsStandardSmoothOfRelativeDimension 0 := by
@@ -106,7 +103,7 @@ lemma eq_smoothOfRelativeDimension_zero : @Etale = @SmoothOfRelativeDimension 0 
   · exact RingHom.Etale.ofLocalizationSpanTarget
 
 lemma iff_smoothOfRelativeDimension_zero : Etale f ↔ SmoothOfRelativeDimension 0 f := by
-  rw [eq_smoothOfRelativeDimension_zero]
+  rw [← etale_apply, eq_smoothOfRelativeDimension_zero]
 
 instance [Etale f] : SmoothOfRelativeDimension 0 f := by
   rwa [← iff_smoothOfRelativeDimension_zero]
@@ -119,9 +116,8 @@ instance (priority := 900) [Etale f] : FormallyUnramified f where
   formallyUnramified_appLE {_} hU {_} hV e :=
     (f.etale_appLE hU hV e).formallyUnramified
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : MorphismProperty.HasOfPostcompProperty
-    @Etale (@LocallyOfFiniteType ⊓ @FormallyUnramified) := by
+    etale (locallyOfFiniteType ⊓ formallyUnramified) := by
   rw [MorphismProperty.hasOfPostcompProperty_iff_le_diagonal]
   intro X Y f ⟨hft, hfu⟩
   exact inferInstanceAs <| Etale (pullback.diagonal f)
@@ -129,11 +125,11 @@ instance : MorphismProperty.HasOfPostcompProperty
 /-- If `f ≫ g` is étale and `g` unramified, then `f` is étale. -/
 lemma of_comp {Z : Scheme.{u}} (g : Y ⟶ Z) [Etale (f ≫ g)] [LocallyOfFiniteType g]
     [FormallyUnramified g] : Etale f :=
-  of_postcomp _ (W' := @LocallyOfFiniteType ⊓ @FormallyUnramified) f g ⟨‹_›, ‹_›⟩ ‹_›
+  of_postcomp _ (W' := locallyOfFiniteType ⊓ formallyUnramified) f g ⟨‹_›, ‹_›⟩ ‹_›
 
-instance : MorphismProperty.HasOfPostcompProperty @Etale @Etale := by
-  apply MorphismProperty.HasOfPostcompProperty.of_le (W := @Etale)
-    (Q := (@LocallyOfFiniteType ⊓ @FormallyUnramified))
+instance : MorphismProperty.HasOfPostcompProperty etale etale := by
+  apply MorphismProperty.HasOfPostcompProperty.of_le (W := etale)
+    (Q := (locallyOfFiniteType ⊓ formallyUnramified))
   intro X Y f hf
   constructor <;> infer_instance
 
@@ -152,27 +148,22 @@ end Etale
 
 namespace Scheme
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The category `Etale X` is the category of schemes étale over `X`. -/
-protected def Etale (X : Scheme.{u}) : Type _ := MorphismProperty.Over @Etale ⊤ X
+protected def Etale (X : Scheme.{u}) : Type _ := MorphismProperty.Over etale ⊤ X
 deriving Category, HasPullbacks, HasFiniteLimits
 
 variable (X : Scheme.{u})
 
-set_option backward.defeqAttrib.useBackward true in
 instance (Y : X.Etale) : dsimp% Etale Y.hom := Y.prop
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X : Scheme.{u}} {Z Y : X.Etale} (f : Z ⟶ Y) : Etale f.left := by
   have : Etale (f.left ≫ Y.hom) := by rw [CategoryTheory.Over.w]; infer_instance
   exact Etale.of_comp f.left Y.hom
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The forgetful functor from schemes étale over `X` to schemes over `X`. -/
 def Etale.forget : X.Etale ⥤ Over X :=
-  MorphismProperty.Over.forget @Etale ⊤ X
+  MorphismProperty.Over.forget etale ⊤ X
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The forgetful functor from schemes étale over `X` to schemes over `X` is fully faithful. -/
 def Etale.forgetFullyFaithful : (Etale.forget X).FullyFaithful :=
   MorphismProperty.Comma.forgetFullyFaithful _ _ _
@@ -214,7 +205,6 @@ def Etale.rec {motive : X.Etale → Sort*}
     motive T :=
   mk _ _ T.prop
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : PreservesFiniteLimits (Etale.forget X) :=
   inferInstanceAs (PreservesFiniteLimits (MorphismProperty.Over.forget _ ⊤ X))
 
