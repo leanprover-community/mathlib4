@@ -29,7 +29,7 @@ has an injective map to `Set B`.  This module provides standard
 boilerplate for every `SetLike`: a `coe_sort`, a `coe` to set,
 and various extensionality and simp lemmas. The order induced by set inclusion is
 called `PartialOrder.ofSetlike`: this is not an instance for flexibility in choosing orders.
-The class `IsMemLE` abstractly states the order is equal to that induced by set inclusion
+The class `IsMemLE` abstractly states the order is equal to that induced by set inclusion;
 an instance is automatically available when defining a `PartialOrder` as
 `.ofSetLike (MySubobject X)`.
 

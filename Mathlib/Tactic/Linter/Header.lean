@@ -31,7 +31,7 @@ remaining file
 
 It emits a warning if
 
-* the copyright statement is malformed
+* the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
 * the first non-`import` command is not a module doc-string.
@@ -103,10 +103,10 @@ The input is the copyright string, the output is an array of `Syntax × String` 
 
 The linter checks that
 
-* the first and last line of the copyright are a `("/-", "-/")` pair, each on its own line
+* the first and last line of the copyright are a `("/-", "-/")` pair, each on its own line;
 * the first line is begins with `Copyright (c) 20` and ends with `. All rights reserved.`;
 * the second line equals `expectedLicense` (determined by the `linter.style.header.license` option,
-  defaults to the Mathlib default)
+  defaults to the Mathlib default);
 * the remainder of the string begins with `Authors: `, does not end with `.` and
   contains no ` and ` nor a double space, except possibly after a line break.
 -/
@@ -238,7 +238,7 @@ remaining file
 
 It emits a warning if
 
-* the copyright statement is malformed
+* the copyright statement is malformed;
 * `Mathlib.Tactic` is imported;
 * any import in `Lake` is present;
 * the first non-`import` command is not a module doc-string.
