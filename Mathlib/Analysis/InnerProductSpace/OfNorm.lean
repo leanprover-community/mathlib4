@@ -5,10 +5,9 @@ Authors: Heather Macbeth
 -/
 module
 
-public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Analysis.InnerProductSpace.Convex
-public import Mathlib.Algebra.Module.LinearMap.Rat
-public import Mathlib.Tactic.Module
+
+import Mathlib.Algebra.Module.LinearMap.Rat
 
 /-!
 # Inner product space derived from a norm
@@ -19,25 +18,25 @@ parallelogram identity. The parallelogram identity is a way to express the inner
 
 ## Main results
 
-- `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
+* `InnerProductSpace.ofNorm`: a normed space whose norm respects the parallelogram identity,
   can be seen as an inner product space.
 
 ## Implementation notes
 
 We define `inner_`
 
-$$\langle x, y \rangle := \frac{1}{4} (‖x + y‖^2 - ‖x - y‖^2 + i ‖ix + y‖ ^ 2 - i ‖ix - y‖^2)$$
+$$`\langle x, y \rangle := \frac{1}{4} (‖x + y‖^2 - ‖x - y‖^2 + i ‖ix + y‖ ^ 2 - i ‖ix - y‖^2)`
 
 and use the parallelogram identity
 
-$$‖x + y‖^2 + ‖x - y‖^2 = 2 (‖x‖^2 + ‖y‖^2)$$
+$$`‖x + y‖^2 + ‖x - y‖^2 = 2 (‖x‖^2 + ‖y‖^2)`
 
 to prove it is an inner product, i.e., that it is conjugate-symmetric (`inner_.conj_symm`) and
 linear in the first argument. `add_left` is proved by judicious application of the parallelogram
 identity followed by tedious arithmetic. `smul_left` is proved step by step, first noting that
-$\langle λ x, y \rangle = λ \langle x, y \rangle$ for $λ ∈ ℕ$, $λ = -1$, hence $λ ∈ ℤ$ and $λ ∈ ℚ$
-by arithmetic. Then by continuity and the fact that ℚ is dense in ℝ, the same is true for ℝ.
-The case of ℂ then follows by applying the result for ℝ and more arithmetic.
+$`\langle λ x, y \rangle = λ \langle x, y \rangle` for `λ ∈ ℕ`, `λ = -1`, hence `λ ∈ ℤ` and
+`λ ∈ ℚ` by arithmetic. Then by continuity and the fact that ℚ is dense in ℝ, the same is true for
+ℝ. The case of ℂ then follows by applying the result for ℝ and more arithmetic.
 
 ## TODO
 
@@ -45,9 +44,9 @@ Move upstream to `Analysis.InnerProductSpace.Basic`.
 
 ## References
 
-- [Jordan, P. and von Neumann, J., *On inner products in linear, metric spaces*][Jordan1935]
-- https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law
-- https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf
+* {cite "Jordan1935"}[P. Jordan, J. von Neumann, _On inner products in linear, metric spaces_]
+* {url}`https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law`
+* {url}`https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf`
 
 ## Tags
 
@@ -55,7 +54,6 @@ inner product space, Hilbert space, norm
 -/
 
 @[expose] public section
-
 
 open RCLike
 
@@ -129,7 +127,7 @@ theorem inner_.conj_symm (x y : E) : conj (inner_ 𝕜 y x) = inner_ 𝕜 x y :=
   rw [add_comm y x, norm_sub_rev]
   by_cases hI : (I : 𝕜) = 0
   · simp only [hI, neg_zero, zero_mul]
-  have hI' := I_mul_I_of_nonzero hI
+  have hI' := I_mul_I_of_ne_zero hI
   have I_smul (v : E) : ‖(I : 𝕜) • v‖ = ‖v‖ := by rw [norm_smul, norm_I_of_ne_zero hI, one_mul]
   have h₁ : ‖(I : 𝕜) • y - x‖ = ‖(I : 𝕜) • x + y‖ := by
     convert I_smul ((I : 𝕜) • x + y)
@@ -155,8 +153,8 @@ theorem add_left (x y z : E) : inner_ 𝕜 (x + y) z = inner_ 𝕜 x z + inner_ 
   have h7 := parallelogram_identity ((I : 𝕜) • y + z) z
   have h8 := parallelogram_identity ((I : 𝕜) • y - z) z
   apply_fun 𝓚 at h1 h2 h3 h4 h5 h6 h7 h8
-  simp only [map_add, map_mul, map_ofNat, smul_add] at *
-  abel_nf at * -- TODO this should be `module_nf` (then the `smul_add` above can go)
+  simp only [map_add, map_mul, map_ofNat] at *
+  module_nf with 𝕜 at *
   linear_combination (- h1 + h2 + h3 - h4 + I * (- h5 + h6 + h7 - h8)) / 8
 
 private theorem rat_prop (r : ℚ) : innerProp' E (r : 𝕜) := by
@@ -180,7 +178,7 @@ private theorem I_prop : innerProp' E (I : 𝕜) := by
   · rw [hI]
     simpa using real_prop (𝕜 := 𝕜) 0
   intro x y
-  have hI' := I_mul_I_of_nonzero hI
+  have hI' := I_mul_I_of_ne_zero hI
   rw [conj_I, inner_, inner_, mul_left_comm, smul_smul, hI', neg_one_smul]
   have h₁ : ‖-x - y‖ = ‖x + y‖ := by rw [← neg_add', norm_neg]
   have h₂ : ‖-x + y‖ = ‖x - y‖ := by rw [← neg_sub, norm_neg, sub_eq_neg_add]
@@ -201,7 +199,7 @@ open InnerProductSpaceable
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. -/
 @[instance_reducible]
 noncomputable def InnerProductSpace.ofNorm
@@ -217,7 +215,7 @@ noncomputable def InnerProductSpace.ofNorm
 variable (E)
 variable [InnerProductSpaceable E]
 
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. Do
 `casesI nonempty_innerProductSpace 𝕜 E` to locally upgrade `InnerProductSpaceable E` to
 `InnerProductSpace 𝕜 E`. -/

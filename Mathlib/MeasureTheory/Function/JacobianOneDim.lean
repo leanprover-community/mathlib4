@@ -26,8 +26,7 @@ the interval integral and with stronger requirements on the integrand.
 
 public section
 
-
-open MeasureTheory MeasureTheory.Measure Metric Filter Set Module Asymptotics
+open MeasureTheory MeasureTheory.Measure Filter Set Module
   TopologicalSpace ContinuousLinearMap
 
 open scoped NNReal ENNReal Topology Pointwise
@@ -190,7 +189,7 @@ theorem lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn (hs : MeasurableSet
       setLIntegral_measure_zero a _ (a_count.measure_zero volume)
     rw [← h_union, lintegral_union (hb.union hc) h_disj, this, zero_add]
     have : ∫⁻ x in b, ENNReal.ofReal (f' x) * u (f x) = 0 :=
-      setLIntegral_eq_zero hb (fun x hx ↦ by simp [deriv_b x hx])
+      setLIntegral_eq_zero fun x hx ↦ by simp [deriv_b x hx]
     rw [lintegral_union hc h_disj', this, zero_add]
   have J : ∫⁻ x in f '' s, u x = ∫⁻ x in f '' c, u x := by
     apply setLIntegral_congr
@@ -418,9 +417,6 @@ theorem integral_image_eq_integral_deriv_smul_of_antitoneOn (hs : MeasurableSet 
   simp only [abs_neg, abs_one, one_smul] at B
   rw [A, ← image_comp] at B
   convert! B using 3 with x hx x <;> simp [n, e]
-
-@[deprecated (since := "2026-03-19")] alias integral_image_eq_integral_deriv_smul_of_antitone :=
-  integral_image_eq_integral_deriv_smul_of_antitoneOn
 
 theorem integral_Icc_deriv_smul_of_deriv_nonpos {a b : ℝ} {g : ℝ → F}
     (hf : ContinuousOn f (Icc a b))

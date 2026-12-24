@@ -6,10 +6,11 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Clopen
+
+import Mathlib.Topology.Clopen
 
 /-!
-## Ultrametric spaces
+# Ultrametric spaces
 
 This file defines ultrametric spaces, implemented as a mixin on the `Dist`,
 so that it can apply on pseudometric spaces as well.
@@ -19,7 +20,7 @@ so that it can apply on pseudometric spaces as well.
 * `IsUltrametricDist X`: Annotates `dist : X → X → ℝ` as respecting the ultrametric inequality
   of `dist(x, z) ≤ max {dist(x,y), dist(y,z)}`
 
-## Implementation details
+## Implementation notes
 
 The mixin could have been defined as a hypothesis to be carried around, instead of relying on
 typeclass synthesis. However, since we declare a (pseudo)metric space on a type using
