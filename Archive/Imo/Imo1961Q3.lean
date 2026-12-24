@@ -12,9 +12,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 Solve the equation
 
-$\cos^n x - \sin^n x = 1$,
+$`\cos^n x - \sin^n x = 1`,
 
-where $n$ is a given positive integer.
+where `n` is a given positive integer.
 
 The solution is based on the one at the
 [Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1961_IMO_Problems/Problem_3)

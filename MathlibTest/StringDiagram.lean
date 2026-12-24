@@ -1,5 +1,10 @@
-import Mathlib.Tactic.Widget.StringDiagram
-import ProofWidgets.Component.Panel.SelectionPanel
+module
+
+public import Mathlib.Tactic.Widget.StringDiagram
+public import ProofWidgets.Component.Panel.SelectionPanel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Example use of string diagram widgets -/
 

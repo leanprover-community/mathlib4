@@ -5,13 +5,12 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Analysis.Fourier.FourierTransform
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.MeasureTheory.Group.Integral
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 /-!
 # The Riemann-Lebesgue Lemma
@@ -32,20 +31,20 @@ equivalence to an inner-product space.
 
 ## Main results
 
-- `tendsto_integral_exp_inner_smul_cocompact` : for `V` a finite-dimensional real inner product
+* `tendsto_integral_exp_inner_smul_cocompact` : for `V` a finite-dimensional real inner product
   space and `f : V → E`, the function `fun w : V ↦ ∫ v : V, exp (2 * π * ⟪w, v⟫ * I) • f v`
   tends to 0 along `cocompact V`.
-- `tendsto_integral_exp_smul_cocompact` : for `V` a finite-dimensional real vector space (endowed
+* `tendsto_integral_exp_smul_cocompact` : for `V` a finite-dimensional real vector space (endowed
   with its unique Hausdorff topological vector space structure), and `W` the dual of `V`, the
   function `fun w : W ↦ ∫ v : V, exp (2 * π * w v * I) • f v` tends to along `cocompact W`.
-- `Real.tendsto_integral_exp_smul_cocompact`: special case of functions on `ℝ`.
-- `Real.zero_at_infty_fourierIntegral` and `Real.zero_at_infty_vector_fourierIntegral`:
+* `Real.tendsto_integral_exp_smul_cocompact`: special case of functions on `ℝ`.
+* `Real.tendsto_integral_cpow_mul_I_smul_atTop`: multiplicative form for functions on `ℝ`,
+  `∫ t, x ^ (t * I) • f t → 0` as `x → ∞`.
+* `Real.zero_at_infty_fourierIntegral` and `Real.zero_at_infty_vector_fourierIntegral`:
   reformulations explicitly using the Fourier integral.
 -/
 
 public section
-
-noncomputable section
 
 open MeasureTheory Filter Complex Set Module
 
@@ -61,6 +60,7 @@ variable [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [InnerProduct
 local notation3 "i" => fun (w : V) => (1 / (2 * ‖w‖ ^ 2) : ℝ) • w
 
 /-- Shifting `f` by `(1 / (2 * ‖w‖ ^ 2)) • w` negates the integral in the Riemann-Lebesgue lemma. -/
+@[deprecated "no longer needed to prove the Riemann–Lebesgue lemma" (since := "2026-10-22")]
 theorem fourierIntegral_half_period_translate {w : V} (hw : w ≠ 0) :
     (∫ v : V, 𝐞 (-⟪v, w⟫) • f (v + i w)) = -∫ v : V, 𝐞 (-⟪v, w⟫) • f v := by
   have hiw : ⟪i w, w⟫ = 1 / 2 := by
@@ -81,6 +81,7 @@ theorem fourierIntegral_half_period_translate {w : V} (hw : w ≠ 0) :
   simp only [integral_neg]
 
 /-- Rewrite the Fourier integral in a form that allows us to use uniform continuity. -/
+@[deprecated "no longer needed to prove the Riemann–Lebesgue lemma" (since := "2026-10-22")]
 theorem fourierIntegral_eq_half_sub_half_period_translate {w : V} (hw : w ≠ 0)
     (hf : Integrable f) :
     ∫ v : V, 𝐞 (-⟪v, w⟫) • f v = (1 / (2 : ℂ)) • ∫ v : V, 𝐞 (-⟪v, w⟫) • (f v - f (v + i w)) := by
@@ -91,10 +92,25 @@ theorem fourierIntegral_eq_half_sub_half_period_translate {w : V} (hw : w ≠ 0)
   exacts [(Real.fourierIntegral_convergent_iff w).2 hf,
     (Real.fourierIntegral_convergent_iff w).2 (hf.comp_add_right _)]
 
+variable (f) in
+/-- Riemann-Lebesgue lemma for functions on a real inner-product space: the integral
+`∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 as `w → ∞`. -/
+theorem tendsto_integral_exp_inner_smul_cocompact : Tendsto (𝓕 f) (cocompact V) (𝓝 0) := by
+  by_cases h : CompleteSpace E ∧ Integrable f; swap
+  · convert tendsto_const_nhds (x := (0 : E)) with w
+    rw [Real.fourier_eq]
+    rw [← Real.fourierIntegral_convergent_iff w] at h
+    grind [integral_of_not_completeSpace, integral_undef]
+  have := h.1
+  have hf := memLp_one_iff_integrable.mpr h.2
+  rw [← Real.fourierTransform_toLp hf, ← Lp.fourierTransformZeroAtInftyCLM_toBCF]
+  apply zero_at_infty ((Lp.fourierTransformZeroAtInftyCLM V E) (hf.toLp f))
+
 /-- Riemann-Lebesgue Lemma for continuous and compactly-supported functions: the integral
 `∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 w.r.t. `cocompact V`. Note that this is primarily
 of interest as a preparatory step for the more general result
 `tendsto_integral_exp_inner_smul_cocompact` in which `f` can be arbitrary. -/
+@[deprecated tendsto_integral_exp_inner_smul_cocompact +typeChanged (since := "2026-10-22")]
 theorem tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support (hf1 : Continuous f)
     (hf2 : HasCompactSupport f) :
     Tendsto (fun w : V => ∫ v : V, 𝐞 (-⟪v, w⟫) • f v) (cocompact V) (𝓝 0) := by
@@ -175,35 +191,6 @@ theorem tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support 
 
 variable (f)
 
-/-- Riemann-Lebesgue lemma for functions on a real inner-product space: the integral
-`∫ v, exp (-2 * π * ⟪w, v⟫ * I) • f v` tends to 0 as `w → ∞`. -/
-theorem tendsto_integral_exp_inner_smul_cocompact :
-    Tendsto (fun w : V => ∫ v, 𝐞 (-⟪v, w⟫) • f v) (cocompact V) (𝓝 0) := by
-  by_cases hfi : Integrable f; swap
-  · convert! tendsto_const_nhds (x := (0 : E)) with w
-    apply integral_undef
-    rwa [Real.fourierIntegral_convergent_iff]
-  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
-  obtain ⟨g, hg_supp, hfg, hg_cont, -⟩ :=
-    hfi.exists_hasCompactSupport_integral_sub_le (div_pos hε two_pos)
-  refine
-    ((Metric.tendsto_nhds.mp
-            (tendsto_integral_exp_inner_smul_cocompact_of_continuous_compact_support hg_cont
-              hg_supp))
-          _ (div_pos hε two_pos)).mp
-      (Eventually.of_forall fun w hI => ?_)
-  rw [dist_eq_norm] at hI ⊢
-  have : ‖(∫ v, 𝐞 (-⟪v, w⟫) • f v) - ∫ v, 𝐞 (-⟪v, w⟫) • g v‖ ≤ ε / 2 := by
-    refine le_trans ?_ hfg
-    simp_rw [← integral_sub ((Real.fourierIntegral_convergent_iff w).2 hfi)
-      ((Real.fourierIntegral_convergent_iff w).2 (hg_cont.integrable_of_hasCompactSupport hg_supp)),
-      ← smul_sub, ← Pi.sub_apply]
-    exact VectorFourier.norm_fourierIntegral_le_integral_norm 𝐞 _ (innerₗ V) (f - g) w
-  replace := add_lt_add_of_le_of_lt this hI
-  rw [add_halves] at this
-  refine ((le_of_eq ?_).trans (norm_add_le _ _)).trans_lt this
-  simp only [sub_zero, sub_add_cancel]
-
 /-- The Riemann-Lebesgue lemma for functions on `ℝ`. -/
 theorem Real.tendsto_integral_exp_smul_cocompact (f : ℝ → E) :
     Tendsto (fun w : ℝ => ∫ v : ℝ, 𝐞 (-(v * w)) • f v) (cocompact ℝ) (𝓝 0) := by
@@ -215,9 +202,32 @@ theorem Real.tendsto_integral_exp_smul_cocompact (f : ℝ → E) :
 theorem Real.zero_at_infty_fourier (f : ℝ → E) : Tendsto (𝓕 f) (cocompact ℝ) (𝓝 0) :=
   tendsto_integral_exp_inner_smul_cocompact f
 
+/-- For `0 < x`, the character `t ↦ x ^ (t * I)` of `ℝ` is `t ↦ 𝐞 (t * log x / (2 * π))`. -/
+theorem Real.fourierChar_mul_log_div_two_pi {x : ℝ} (hx : 0 < x) (t : ℝ) :
+    (𝐞 (t * Real.log x / (2 * π)) : ℂ) = (x : ℂ) ^ (t * I) := by
+  rw [Real.fourierChar_apply, cpow_def_of_ne_zero (ofReal_ne_zero.mpr hx.ne'),
+    ← ofReal_log hx.le]
+  congr 1
+  push_cast
+  field
+
+/-- The Riemann-Lebesgue lemma for functions on `ℝ`, in multiplicative form: the integrals
+`∫ t, x ^ (t * I) • f t` tend to `0` as `x → ∞`. -/
+theorem Real.tendsto_integral_cpow_mul_I_smul_atTop (f : ℝ → E) :
+    Tendsto (fun x : ℝ ↦ ∫ t : ℝ, (x : ℂ) ^ (t * I) • f t) atTop (𝓝 0) := by
+  have h : Tendsto (fun x ↦ -(log x / (2 * π))) atTop (cocompact ℝ) :=
+    (tendsto_neg_atTop_atBot.comp
+      (tendsto_log_atTop.atTop_div_const (by positivity))).mono_right atBot_le_cocompact
+  refine ((zero_at_infty_fourier f).comp h).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with x hx
+  simp only [Function.comp_apply, fourier_real_eq]
+  refine integral_congr_ae (.of_forall fun t ↦ ?_)
+  simp [← mul_div_assoc, Circle.smul_def, fourierChar_mul_log_div_two_pi hx]
+
 /-- Riemann-Lebesgue lemma for functions on a finite-dimensional inner-product space, formulated
 via dual space. **Do not use** -- it is only a stepping stone to
 `tendsto_integral_exp_smul_cocompact` where the inner-product-space structure isn't required. -/
+private
 theorem tendsto_integral_exp_smul_cocompact_of_inner_product (μ : Measure V) [μ.IsAddHaarMeasure] :
     Tendsto (fun w : StrongDual ℝ V => ∫ v, 𝐞 (-w v) • f v ∂μ) (cocompact (StrongDual ℝ V))
     (𝓝 0) := by

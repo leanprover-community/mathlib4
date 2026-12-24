@@ -24,7 +24,6 @@ something like `{ fuel: ℕ, time: ℕ }` even though there is no linear order.
 
 In most cases, the codomain will be a linear ordered additive monoid like
 `ℝ`, `ℝ≥0`, `ℝ≥0∞`, in which all of the axioms below are satisfied.
-
 -/
 
 public section
@@ -103,7 +102,7 @@ instance [AddZeroClass R] [SemilatticeSup R] [AddLeftMono R] [AddRightMono R] :
       intro x y z
       simp only [sup_le_iff]
       refine ⟨(d.triangle x y z).trans ?_, (d'.triangle x y z).trans ?_⟩ <;>
-      apply add_le_add <;> simp
+      gcongr <;> simp
   }
 
 @[simp, push_cast]
