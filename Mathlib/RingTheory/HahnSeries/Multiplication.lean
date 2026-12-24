@@ -154,6 +154,8 @@ protected def equiv (Γ R V : Type*) [PartialOrder Γ] [Zero V] [SMul R V] :
   left_inv _ := rfl
   right_inv _ := rfl
 
+@[deprecated (since := "2026-12-25")] alias of := ofHahnSeries
+
 @[simp]
 lemma equiv_symm_apply (Γ R V : Type*) [PartialOrder Γ] [Zero V] [SMul R V] :
     ⇑(HahnModule.equiv Γ R V).symm = ofHahnSeries R := rfl
@@ -193,10 +195,14 @@ instance [AddGroup V] : Sub (HahnModule Γ R V) where
 @[simp] theorem ofHahnSeries_zero [Zero V] : ofHahnSeries R (0 : V⟦Γ⟧) = 0 := rfl
 @[simp] theorem ofHahnSeries_add [AddCommMonoid V] (x y : V⟦Γ⟧) :
     ofHahnSeries R (x + y) = ofHahnSeries R x + ofHahnSeries R y := rfl
-@[simp] theorem of_neg {V} [NegZeroClass V] [SMul R V] (x : V⟦Γ⟧) :
+@[simp] theorem ofHahnSeries_neg [NegZeroClass V] (x : V⟦Γ⟧) :
     ofHahnSeries R (-x) = - ofHahnSeries R x := rfl
-@[simp] theorem ofHahnSeries_sub {V} [AddCommGroup V] [SMul R V] (x y : V⟦Γ⟧) :
+@[simp] theorem ofHahnSeries_sub [AddCommGroup V] (x y : V⟦Γ⟧) :
     ofHahnSeries R (x - y) = ofHahnSeries R x - ofHahnSeries R y := rfl
+
+@[deprecated (since := "2026-12-25")] alias of_zero := ofHahnSeries_zero
+@[deprecated (since := "2026-12-25")] alias of_add := ofHahnSeries_add
+@[deprecated (since := "2026-12-25")] alias of_sub := ofHahnSeries_sub
 
 @[simp] theorem toHahnSeries_zero [Zero V] : (0 : HahnModule Γ R V).toHahnSeries = 0 := rfl
 @[simp] theorem toHahnSeries_add [AddCommMonoid V] (x y : HahnModule Γ R V) :
@@ -205,6 +211,10 @@ instance [AddGroup V] : Sub (HahnModule Γ R V) where
     (- x).toHahnSeries = -(x.toHahnSeries) := rfl
 @[simp] theorem toHahnSeries_sub [AddCommGroup V] (x y : HahnModule Γ R V) :
     (x - y).toHahnSeries = x.toHahnSeries - y.toHahnSeries := rfl
+
+@[deprecated (since := "2026-12-25")] alias of_symm_zero := toHahnSeries_zero
+@[deprecated (since := "2026-12-25")] alias of_symm_add := toHahnSeries_add
+@[deprecated (since := "2026-12-25")] alias of_symm_sub := toHahnSeries_sub
 
 @[simp]
 theorem toHahnSeries_eq_zero [Zero V] {x : HahnModule Γ R V} : x.toHahnSeries = 0 ↔ x = 0 :=
@@ -239,8 +249,8 @@ instance [AddCommGroup V] : AddCommGroup (HahnModule Γ R V) where
     simp
   zsmul_neg' n x := by
     simp only [(· • ·), SMul.smul]
-    rw [of_neg, ofHahnSeries_toHahnSeries, ofHahnSeries_toHahnSeries, Int.natCast_add_one,
-      zsmul_eq_smul, negSucc_zsmul, zsmul_eq_smul, of_neg, ← Int.natCast_add_one,
+    rw [ofHahnSeries_neg, ofHahnSeries_toHahnSeries, ofHahnSeries_toHahnSeries, Int.natCast_add_one,
+      zsmul_eq_smul, negSucc_zsmul, zsmul_eq_smul, ofHahnSeries_neg, ← Int.natCast_add_one,
       natCast_zsmul]
 
 @[simp] theorem ofHahnSeries_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnSeries Γ V) :
@@ -265,6 +275,9 @@ instance instBaseSMul : SMul R (HahnModule Γ R V) where
     ofHahnSeries R (r • x) = r • ofHahnSeries R x := rfl
 @[simp] theorem toHahnSeries_smul (r : R) (x : HahnModule Γ R V) :
     (r • x).toHahnSeries = r • x.toHahnSeries := rfl
+
+@[deprecated (since := "2026-12-25")] alias of_smul := ofHahnSeries_smul
+@[deprecated (since := "2026-12-25")] alias of_symm_smul := toHahnSeries_smul
 
 instance : SMulZeroClass R (HahnModule Γ R V) where smul_zero x := by ext; simp
 
@@ -490,6 +503,9 @@ instance [NonUnitalNonAssocSemiring R] : Mul R⟦Γ⟧ where
 
 theorem toHahnSeries_smul_ofHahnSeries_eq_mul [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} :
     (x • HahnModule.ofHahnSeries R y).toHahnSeries = x * y := rfl
+
+@[deprecated (since := "2026-12-25")] alias of_symm_smul_of_eq_mul :=
+  toHahnSeries_smul_ofHahnSeries_eq_mul
 
 theorem coeff_mul [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} {a : Γ} :
     (x * y).coeff a =
