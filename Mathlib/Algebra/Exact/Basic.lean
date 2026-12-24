@@ -272,18 +272,16 @@ lemma exact_subtype_ker_map (g : N →ₗ[R] P) :
   exact_iff.mpr (Submodule.range_subtype _).symm
 
 @[simp]
-lemma exact_zero_iff_injective {M N : Type*} (P : Type*)
-    [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
-    [Module R P] (f : M →ₗ[R] N) :
+lemma exact_zero_iff_injective {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P]
+    [Module R N] [Module R M] (f : M →ₗ[R] N) :
     Function.Exact (0 : P → M) f ↔ Function.Injective f := by
   simp [Function.Exact, ← ker_eq_bot, Submodule.ext_iff]
 
 end Ring
 
 @[simp]
-lemma exact_zero_iff_surjective {M N : Type*} (P : Type*)
-    [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P] [Module R N] [Module R M]
-    [Module R P] (f : M →ₗ[R] N) :
+lemma exact_zero_iff_surjective {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommMonoid P]
+    [Module R N] [Module R M] (f : M →ₗ[R] N) :
     Function.Exact f (0 : N → P) ↔ Function.Surjective f := by
   simp [Function.Exact, ← range_eq_top, Submodule.ext_iff]
 
