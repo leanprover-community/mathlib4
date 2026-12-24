@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.GradedMonoid
 public import Mathlib.RingTheory.FiniteStability
-public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
@@ -35,7 +34,7 @@ blowup in the future.
 
 @[expose] public section
 
-variable {ι R A N}
+variable {ι R A : Type*}
 
 section
 
@@ -51,9 +50,8 @@ def reesAlgebra : Subalgebra R (AddMonoidAlgebra A ι) where
     refine Submodule.finsuppSum_mem R (F i) a.coeff _ fun j _ ↦
       Submodule.finsuppSum_mem R (F i) b.coeff _ fun k _ ↦ ?_
     by_cases h : j + k = i
-    · simp_all only [Set.mem_ofPred_eq, ↓reduceIte]
-      rw [← h]
-      exact SetLike.GradedMul.mul_mem (ha j) (hb k)
+    · subst h
+      simpa using SetLike.GradedMul.mul_mem (ha j) (hb k)
     · simp [h]
   add_mem' ha hb i := by
     simp_all only [Set.mem_ofPred_eq, AddMonoidAlgebra.coeff_add]
@@ -66,7 +64,7 @@ def reesAlgebra : Subalgebra R (AddMonoidAlgebra A ι) where
     · simp [h]
 
 lemma mem_reesAlgebra_iff (a : AddMonoidAlgebra A ι) :
-    a ∈ reesAlgebra F ↔ ∀ i, a.coeff i ∈ F i := Iff.of_eq rfl
+    a ∈ reesAlgebra F ↔ ∀ i, a.coeff i ∈ F i := Iff.rfl
 
 lemma mem_reesAlgebra_iff_support (a : AddMonoidAlgebra A ι) :
     a ∈ reesAlgebra F ↔ ∀ i ∈ a.coeff.support, a.coeff i ∈ F i := by
@@ -79,21 +77,18 @@ lemma mem_reesAlgebra_iff_support (a : AddMonoidAlgebra A ι) :
 lemma reesAlgebra.single_mem (i : ι) (r : A) :
     AddMonoidAlgebra.single i r ∈ reesAlgebra F ↔ r ∈ F i := by
   rw [mem_reesAlgebra_iff]
-  constructor
-  · intro h
-    contrapose! h
-    use i
-    simpa
-  · intro h j
-    by_cases hij : i = j
-    · simpa [← hij]
-    · simp [hij]
+  refine ⟨fun h ↦ by simpa using h i, fun h j ↦ ?_⟩
+  obtain rfl | hij := eq_or_ne i j
+  · simpa
+  · simp [hij]
 
 end
 
 namespace Ideal
 
 variable [Semiring R] {I : Ideal R} [I.IsTwoSided]
+
+-- TODO: Generalize `Submodule.nat_power_gradedMonoid` to take a noncommutative base.
 
 /-- The graded monoid given by powers of an ideal -/
 def toGradedMonoid : ℕ → Ideal R := fun i ↦ I ^ i
@@ -124,11 +119,9 @@ lemma reesAlgebra.monomial_coeff_mem {I : Ideal R} (f : reesAlgebra I.toGradedMo
   reesAlgebra.monomial_mem.mpr ((mem_reesAlgebra_iff I.toGradedMonoid _).mp f.property i)
 
 lemma reesAlgebra.as_sum_support {I : Ideal R} (f : reesAlgebra I.toGradedMonoid) :
-    f = ∑ i ∈ f.val.coeff.support,
-      ⟨monomial i (f.val.coeff i), reesAlgebra.monomial_coeff_mem f i⟩ := by
-  refine SetCoe.ext ?_
-  have : f.val.coeff.support = support f.val := Finset.eq_of_veq rfl
-  simpa [this] using Polynomial.as_sum_support f.val
+    f = ∑ i ∈ Polynomial.support f.val,
+      ⟨monomial i (f.val.coeff i), reesAlgebra.monomial_coeff_mem f i⟩ :=
+  SetCoe.ext (by simpa using Polynomial.as_sum_support f.val)
 
 lemma monomial_mem_adjoin_monomial {I : Ideal R} {n : ℕ} {r : R} (hr : r ∈ I ^ n) :
     monomial n r ∈ Algebra.adjoin R (Submodule.map (monomial 1 : R →ₗ[R] R[X]) I : Set R[X]) := by
