@@ -1,19 +1,19 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 public import Mathlib.Algebra.Category.ModuleCat.Subobject
+
+import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 
 /-!
 # The category of abelian groups is well-powered
 -/
 
 public section
-
 
 open CategoryTheory
 

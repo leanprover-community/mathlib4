@@ -3,37 +3,42 @@ Copyright (c) 2020 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jalex Stark, Kyle Miller
 -/
-import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 
 /-!
 # The Friendship Theorem
 
 ## Definitions and Statement
-- A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
-- A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
+* A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
+* A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
   to every other vertex.
-- The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
+* The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
   politician.
 
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
-- Assume `G` is a finite friendship graph.
-- First we show that any two nonadjacent vertices have the same degree
-- Assume for contradiction that `G` does not have a politician.
-- Conclude from the last two points that `G` is `d`-regular for some `d : ℕ`.
-- Show that `G` has `d ^ 2 - d + 1` vertices.
-- By casework, show that if `d = 0, 1, 2`, then `G` has a politician.
-- If `3 ≤ d`, let `p` be a prime factor of `d - 1`.
-- If `A` is the adjacency matrix of `G` with entries in `ℤ/pℤ`, we show that `A ^ p` has trace `1`.
-- This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
+
+* Assume `G` is a finite friendship graph.
+* First we show that any two nonadjacent vertices have the same degree
+* Assume for contradiction that `G` does not have a politician.
+* Conclude from the last two points that `G` is `d`-regular for some `d : ℕ`.
+* Show that `G` has `d ^ 2 - d + 1` vertices.
+* By casework, show that if `d = 0, 1, 2`, then `G` has a politician.
+* If `3 ≤ d`, let `p` be a prime factor of `d - 1`.
+* If `A` is the adjacency matrix of `G` with entries in `ℤ/pℤ`, we show that `A ^ p` has trace `1`.
+* This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
 
 ## References
-- [P. Erdős, A. Rényi, V. Sós, *On A Problem of Graph Theory*][erdosrenyisos]
-- [C. Huneke, *The Friendship Theorem*][huneke2002]
 
+* {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
+* {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
 -/
+
+@[expose] public section
 
 namespace Theorems100
 
@@ -200,9 +205,7 @@ theorem card_mod_p_of_regular {p : ℕ} (dmod : (d : ZMod p) = 1) (hd : G.IsRegu
     (Fintype.card V : ZMod p) = 1 := by
   have hpos : 0 < Fintype.card V := Fintype.card_pos_iff.mpr inferInstance
   rw [← Nat.succ_pred_eq_of_pos hpos, Nat.succ_eq_add_one, Nat.pred_eq_sub_one]
-  simp only [add_eq_right, Nat.cast_add, Nat.cast_one]
-  have h := congr_arg (fun n : ℕ => (n : ZMod p)) (card_of_regular hG hd)
-  revert h; simp [dmod]
+  simpa [dmod] using congr(($(card_of_regular hG hd) : ZMod p))
 
 end Nonempty
 

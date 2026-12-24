@@ -40,8 +40,8 @@ tactic.
 
 ## TODO
 
-- Surface non-progress-related errors from `repeat`.
-- Allow `add_group`s `ifUnchanged` behavior to be configurable.
+* Surface non-progress-related errors from `repeat`.
+* Allow `add_group`s `ifUnchanged` behavior to be configurable.
 
 ## Tags
 
@@ -96,7 +96,7 @@ For additive commutative groups, use the `abel` tactic instead.
 For multiplicative groups, use the `group` tactic instead.
 
 Example:
-```lean
+```code lean
 example {G : Type} [AddGroup G] (a b c d : G) (h : c = (a + 2 • b) + (-(b + b) + (-a)) + d) :
     a + c + (-d) = a := by
   add_group at h -- normalizes `h` which becomes `h : c = d`
@@ -123,6 +123,8 @@ macro_rules
               Mathlib.Tactic.Group._zsmul_trick,
               Mathlib.Tactic.Group._zsmul_trick_one,
               Mathlib.Tactic.Group._zsmul_trick_one',
+              Mathlib.Tactic.Group._add_self_trick,
+              Mathlib.Tactic.Group._add_add_self_trick,
               _zsmul_neg_trick, _neg_zsmul_trick, _neg_neg_trick,
               _add_zsmul_neg_trick, _add_neg_zsmul_trick, _add_neg_neg_trick,
               add_neg_cancel_right, neg_add_cancel_right,

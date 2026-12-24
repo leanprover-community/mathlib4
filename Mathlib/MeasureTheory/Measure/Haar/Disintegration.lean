@@ -19,7 +19,7 @@ it suffices to check that it is true ae along all translates of a given vector s
 See `MeasureTheory.ae_mem_of_ae_add_linearMap_mem`.
 
 TODO: this holds more generally in any locally compact group, see
-[Fremlin, *Measure Theory* (volume 4, 443Q)][fremlin_vol4]
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4, 443Q)]
 -/
 
 public section
@@ -100,7 +100,7 @@ theorem LinearMap.exists_map_addHaar_eq_smul_addHaar' (h : Function.Surjective L
       (addHaarScalarFactor_pos_of_isAddHaarMeasure (μT.map L') ν).ne'
   refine ⟨c₀ * c₁, by simp [pos_iff_ne_zero, c₀_pos, c₁_pos],
     ENNReal.mul_lt_top c₀_fin.lt_top c₁_fin.lt_top, ?_⟩
-  simp only [I, h₀, Measure.map_smul, J, smul_smul, h₁]
+  simp only [I, h₀, Measure.map_smul, J, smul_smul, h₁, P_cont.aemeasurable, L'_cont.aemeasurable]
   rw [mul_assoc, mul_comm _ c₁, ← mul_assoc]
 
 /-- The image of an additive Haar measure under a surjective linear map is proportional to a given
