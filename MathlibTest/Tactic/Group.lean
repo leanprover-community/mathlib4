@@ -26,6 +26,20 @@ example (n : ℕ) (a : G) : a^n*(a⁻¹)^n = 1 := by group
 
 example (a : G) : a^2*a⁻¹*a⁻¹ = 1 := by group
 
+-- Two adjacent copies of the same element are combined.
+
+example (b : G) : b * b = b ^ 2 := by group
+
+example (a b : G) : a * b * b = a * b ^ 2 := by group
+
+example (b : G) : b * b * b = b ^ 3 := by group
+
+example (a b : G) : b * b * a = b ^ 2 * a := by group
+
+example (b : G) (h : b * b = 1) : b ^ 2 = 1 := by
+  group at h ⊢
+  exact h
+
 example (n m : ℕ) (a : G) : a^n*a^m = a^(m+n) := by group
 
 example (n : ℕ) (a : G) : a^(n-n) = 1 := by group

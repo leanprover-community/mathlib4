@@ -5,7 +5,6 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
@@ -125,7 +124,7 @@ theorem lift_cof_congr_of_strictMono {f : α → β} (hf : StrictMono f) (hf' : 
     refine ⟨_, Set.mem_range_self ⟨c, hc⟩, ?_⟩
     rw [← hf.le_iff_le]
     exact hb.trans (hc'.trans (hg ⟨c, hc⟩))
-  · exact (lift_le.2 <| cof_le (hs.image hf.monotone hf')).trans mk_image_le_lift
+  · exact (lift_le.2 <| cof_le (hs.image_of_monotone hf.monotone hf')).trans mk_image_le_lift
 
 theorem cof_congr_of_strictMono {f : α → γ} (hf : StrictMono f) (hf' : IsCofinal (range f)) :
     cof α = cof γ := by
