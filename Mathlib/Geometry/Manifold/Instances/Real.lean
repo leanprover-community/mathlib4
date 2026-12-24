@@ -557,15 +557,12 @@ instance instIsManifoldIcc (x y : ℝ) [Fact (x < y)] {n : ℕ∞ω} :
       from fun z ↦ toLp 2 fun i ↦ -z i + (y - x)) :=
     PiLp.contDiff_toLp.comp <| PiLp.contDiff_ofLp.neg.add contDiff_const
   apply isManifold_of_contDiffOn
-  intro e e' he he'
-  have hmem : ∀ e ∈ atlas (EuclideanHalfSpace 1) (Icc x y),
-      e = IccLeftChart x y ∨ e = IccRightChart x y := by
-    rintro _ ⟨z, rfl⟩
-    by_cases h' : z.val < y
-    · exact Or.inl (ite_eq_left h')
-    · exact Or.inr (ite_eq_right h')
-  replace he := hmem e he
-  replace he' := hmem e' he'
+  intro z w
+  have hchart (z : Icc x y) : chartAt (EuclideanHalfSpace 1) z = IccLeftChart x y ∨
+      chartAt (EuclideanHalfSpace 1) z = IccRightChart x y :=
+    ite_eq_or_eq _ _ _
+  generalize chartAt (EuclideanHalfSpace 1) z = e, hchart z = he
+  generalize chartAt (EuclideanHalfSpace 1) w = e', hchart w = he'
   /- We need to check that any composition of two charts gives a `C^∞` function. Each chart can be
   either the left chart or the right chart, leaving 4 possibilities that we handle successively. -/
   rcases he with (rfl | rfl) <;> rcases he' with (rfl | rfl)

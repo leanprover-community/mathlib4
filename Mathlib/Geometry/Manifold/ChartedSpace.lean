@@ -47,8 +47,6 @@ stable under composition and inverse, to which the change of coordinates should 
   This is a type class.
 * `HasGroupoid M G` : when `G` is a structure groupoid on `H` and `M` is a charted space
   modelled on `H`, require that all coordinate changes belong to `G`. This is a type class.
-* `atlas H M` : when `M` is a charted space modelled on `H`, the atlas of this charted
-  space structure, i.e., the set of preferred charts `Set.range (chartAt H)`.
 * `G.maximalAtlas M` : when `M` is a charted space modelled on `H` and admitting `G` as a
   structure groupoid, one can consider all the open partial homeomorphisms from `M` to `H` such that
   changing coordinate from any chart to them belongs to `G`. This is a larger atlas, called the
@@ -69,8 +67,9 @@ Additional useful definitions:
   its inverse both belong to the pregroupoid (ex: construct diffeos from smooth maps)
 * `chartAt H x` is a preferred chart at `x : M` when `M` has a charted space structure modelled on
   `H`.
-* `G.compatible he he'` states that, for any two charts `e` and `e'` in the atlas, the composition
-  of `e.symm` and `e'` belongs to the groupoid `G` when `M` admits `G` as a structure groupoid.
+* `G.chartAt_symm_trans_chartAt_mem x y` states that, for any two points `x y : M`, the composition
+  of `(chartAt H x).symm` and `chartAt H y` belongs to the groupoid `G` when `M` admits `G` as a
+  structure groupoid.
 * `G.compatible_of_mem_maximalAtlas he he'` states that, for any two charts `e` and `e'` in the
   maximal atlas associated to the groupoid `G`, the composition of `e.symm` and `e'` belongs to the
   `G` if `M` admits `G` as a structure groupoid.
@@ -131,9 +130,9 @@ open scoped Manifold
 /-! ### Charted spaces -/
 /-- A charted space is a topological space endowed with a chart `chartAt x`, an open partial
 homeomorphism taking values in a model space `H`, at each point `x`, such that `x` lies in the
-source of `chartAt x`. The set of these charts is called the `atlas`: in the smooth case,
-choosing the charts point by point is convenient to construct the tangent bundle in an efficient
-way.
+source of `chartAt x`. We informally call the family of these charts the atlas of the charted space.
+In the smooth case, choosing the charts point by point is convenient to construct the tangent bundle
+in an efficient way.
 The model space is written as an explicit parameter as there can be several model spaces for a
 given topological space. For instance, a complex manifold (modelled over `ℂ^n`) will also be seen
 sometimes as a real manifold over `ℝ^(2n)`.
@@ -155,11 +154,14 @@ lemma mem_chart_source (H : Type*) {M : Type*} [TopologicalSpace H] [Topological
   ChartedSpace.mem_chart_source x
 
 /-- The atlas of charts in a `ChartedSpace`: the set of all preferred charts `chartAt H x`. -/
+@[deprecated "Use the family of charts `chartAt H` instead." (since := "2026-12-23")]
 def atlas (H : Type*) [TopologicalSpace H] (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] : Set (OpenPartialHomeomorph M H) :=
   Set.range (chartAt H)
 
-@[simp, mfld_simps]
+set_option linter.deprecated false in
+@[deprecated "Use the family of charts `chartAt H` instead of `atlas H M`." (since := "2026-12-23"),
+  simp, mfld_simps]
 lemma chart_mem_atlas (H : Type*) {M : Type*} [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] (x : M) : chartAt H x ∈ atlas H M :=
   mem_range_self x
@@ -199,21 +201,30 @@ theorem ChartedSpace.isOpen_iff (s : Set M) :
   rw [isOpen_iff_of_cover (fun i ↦ (chartAt H i).open_source) (iUnion_source_chartAt H M)]
   simp only [(chartAt H _).isOpen_image_iff_of_subset_source inter_subset_left]
 
-/-- `achart H x` is the chart at `x`, considered as an element of the atlas.
-Especially useful for working with `BasicContMDiffVectorBundleCore`. -/
+set_option linter.deprecated false in
+/-- `achart H x` is the chart at `x`, considered as an element of the atlas. -/
+@[deprecated "Use `chartAt H x` instead, or index by the point `x` itself."
+  (since := "2026-12-23")]
 def achart (x : M) : atlas H M :=
   ⟨chartAt H x, chart_mem_atlas H x⟩
 
+set_option linter.deprecated false in
+@[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23")]
 theorem achart_def (x : M) : achart H x = ⟨chartAt H x, chart_mem_atlas H x⟩ :=
   rfl
 
-@[simp, mfld_simps]
+set_option linter.deprecated false in
+@[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23"), simp, mfld_simps]
 theorem coe_achart (x : M) : (achart H x : OpenPartialHomeomorph M H) = chartAt H x :=
   rfl
 
+set_option linter.deprecated false in
+@[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23")]
 theorem achart_val (x : M) : (achart H x).val = chartAt H x :=
   rfl
 
+set_option linter.deprecated false in
+@[deprecated mem_chart_source +typeChanged (since := "2026-12-23")]
 theorem mem_achart_source (x : M) : x ∈ (achart H x).val.source :=
   mem_chart_source H x
 
@@ -337,27 +348,23 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
   chartAt _ := OpenPartialHomeomorph.refl H
   mem_chart_source x := mem_univ x
 
-/-- Without the assumption `Nonempty H`, the atlas of the model space is still contained in
-`{refl H}`. -/
-theorem eq_refl_of_mem_atlas_self {H : Type*} [TopologicalSpace H] {e : OpenPartialHomeomorph H H}
-    (he : e ∈ atlas H H) : e = OpenPartialHomeomorph.refl H := by
-  obtain ⟨_, rfl⟩ := he
-  rfl
-
-/-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
-the atlas members are just the identity. -/
-@[simp, mfld_simps]
-theorem chartedSpaceSelf_atlas {H : Type*} [TopologicalSpace H] [Nonempty H]
-    {e : OpenPartialHomeomorph H H} :
-    e ∈ atlas H H ↔ e = OpenPartialHomeomorph.refl H := by
-  refine ⟨eq_refl_of_mem_atlas_self, ?_⟩
-  rintro rfl
-  exact ⟨Classical.arbitrary H, rfl⟩
-
 /-- In the model space, `chartAt` is always the identity. -/
 @[simp, mfld_simps]
 theorem chartAt_self_eq {H : Type*} [TopologicalSpace H] {x : H} :
     chartAt H x = OpenPartialHomeomorph.refl H := rfl
+
+set_option linter.deprecated false in
+/-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
+the atlas members are just the identity. -/
+@[deprecated chartAt_self_eq +typeChanged (since := "2026-12-23"), simp, mfld_simps]
+theorem chartedSpaceSelf_atlas {H : Type*} [TopologicalSpace H] [Nonempty H]
+    {e : OpenPartialHomeomorph H H} :
+    e ∈ atlas H H ↔ e = OpenPartialHomeomorph.refl H := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨_, rfl⟩
+    rfl
+  · rintro rfl
+    exact ⟨Classical.arbitrary H, rfl⟩
 
 /-- Any discrete space is a charted space over a singleton set.
 We keep this as a definition (not an instance) to avoid instance search trying to search for
@@ -545,6 +552,9 @@ lemma ChartedSpace.sum_chartAt_inr (x' : M') :
   rw [ChartedSpace.sum_chartAt_inr]
   exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
+set_option linter.deprecated false in
+@[deprecated "Use `ChartedSpace.sum_chartAt_inl` and `ChartedSpace.sum_chartAt_inr` instead."
+  (since := "2026-12-23")]
 lemma ChartedSpace.mem_atlas_sum [h : Nonempty H]
     {e : OpenPartialHomeomorph (M ⊕ M') H} (he : e ∈ atlas H (M ⊕ M')) :
     (∃ f : OpenPartialHomeomorph M H, f ∈ (atlas H M)

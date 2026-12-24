@@ -387,7 +387,7 @@ instance EuclideanSpace.instIsManifoldSphere
     IsManifold (𝓡 n) ω (sphere (0 : E) 1) :=
   isManifold_of_contDiffOn (𝓡 n) ω (sphere (0 : E) 1)
     (by
-      rintro _ _ ⟨w, rfl⟩ ⟨w', rfl⟩
+      intro w w'
       simp only [show ∀ w : sphere (0 : E) 1,
         chartAt (EuclideanSpace ℝ (Fin n)) w = stereographic' n (-w) from fun _ ↦ rfl]
       generalize -w = v

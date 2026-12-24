@@ -106,25 +106,55 @@ lemma mdifferentiableAt_symm_of_mem_maximalAtlas
 
 variable [IsManifold I 1 M] [IsManifold I' 1 M'] [IsManifold I'' 1 M'']
 
-theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x :=
-  contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx
-    |>.mdifferentiableAt one_ne_zero
+theorem mdifferentiableAt_chart {x y : M} (hy : y ∈ (chartAt H x).source) :
+    MDiffAt (chartAt H x) y :=
+  mdifferentiableAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hy
 
-theorem mdifferentiableOn_atlas (h : e ∈ atlas H M) : MDiff[e.source] e :=
-  fun _x hx => (mdifferentiableAt_atlas h hx).mdifferentiableWithinAt
+theorem mdifferentiableOn_chart (x : M) : MDiff[(chartAt H x).source] (chartAt H x) :=
+  fun _y hy => (mdifferentiableAt_chart hy).mdifferentiableWithinAt
 
-theorem mdifferentiableAt_atlas_symm (h : e ∈ atlas H M) {x : H} (hx : x ∈ e.target) :
-    MDiffAt e.symm x :=
-  mdifferentiableAt_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx
+theorem mdifferentiableAt_chart_symm {x : M} {y : H} (hy : y ∈ (chartAt H x).target) :
+    MDiffAt (chartAt H x).symm y :=
+  mdifferentiableAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hy
 
-theorem mdifferentiableOn_atlas_symm (h : e ∈ atlas H M) : MDiff[e.target] e.symm :=
-  fun _x hx => (mdifferentiableAt_atlas_symm h hx).mdifferentiableWithinAt
-
-theorem mdifferentiable_of_mem_atlas (h : e ∈ atlas H M) : e.MDifferentiable I I :=
-  ⟨mdifferentiableOn_atlas h, mdifferentiableOn_atlas_symm h⟩
+theorem mdifferentiableOn_chart_symm (x : M) :
+    MDiff[(chartAt H x).target] (chartAt H x).symm :=
+  fun _y hy => (mdifferentiableAt_chart_symm hy).mdifferentiableWithinAt
 
 theorem mdifferentiable_chart (x : M) : (chartAt H x).MDifferentiable I I :=
-  mdifferentiable_of_mem_atlas (chart_mem_atlas _ _)
+  ⟨mdifferentiableOn_chart x, mdifferentiableOn_chart_symm x⟩
+
+section deprecated
+
+set_option linter.deprecated false
+
+@[deprecated mdifferentiableAt_chart +typeChanged (since := "2026-12-23")]
+theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x := by
+  obtain ⟨y, rfl⟩ := h
+  exact mdifferentiableAt_chart hx
+
+@[deprecated mdifferentiableOn_chart +typeChanged (since := "2026-12-23")]
+theorem mdifferentiableOn_atlas (h : e ∈ atlas H M) : MDiff[e.source] e := by
+  obtain ⟨y, rfl⟩ := h
+  exact mdifferentiableOn_chart y
+
+@[deprecated mdifferentiableAt_chart_symm +typeChanged (since := "2026-12-23")]
+theorem mdifferentiableAt_atlas_symm (h : e ∈ atlas H M) {x : H} (hx : x ∈ e.target) :
+    MDiffAt e.symm x := by
+  obtain ⟨y, rfl⟩ := h
+  exact mdifferentiableAt_chart_symm hx
+
+@[deprecated mdifferentiableOn_chart_symm +typeChanged (since := "2026-12-23")]
+theorem mdifferentiableOn_atlas_symm (h : e ∈ atlas H M) : MDiff[e.target] e.symm := by
+  obtain ⟨y, rfl⟩ := h
+  exact mdifferentiableOn_chart_symm y
+
+@[deprecated mdifferentiable_chart +typeChanged (since := "2026-12-23")]
+theorem mdifferentiable_of_mem_atlas (h : e ∈ atlas H M) : e.MDifferentiable I I := by
+  obtain ⟨y, rfl⟩ := h
+  exact mdifferentiable_chart y
+
+end deprecated
 
 end Charts
 

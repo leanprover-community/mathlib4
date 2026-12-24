@@ -166,11 +166,10 @@ lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
     contDiffGroupoid, mem_groupoid_of_pregroupoid, contDiffPregroupoid,
     ← contMDiffOn_iff_contDiffOn]
   intro x
-  have he := chart_mem_atlas H x
   have he' := contMDiffOn_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   have he'' := contMDiffOn_symm_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   all_goals apply I.contMDiff.comp_contMDiffOn
   · apply he'.comp (hφ'.comp (I.contMDiffOn_symm.mono (by simp)) (by grind)) (by grind)

@@ -792,11 +792,11 @@ theorem isManifold_of_contDiffOn {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M]
-    (h : ∀ e e' : OpenPartialHomeomorph M H, e ∈ atlas H M → e' ∈ atlas H M →
-      ContDiffOn 𝕜 n (I ∘ e.symm ≫ₕ e' ∘ I.symm) (I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I)) :
+    (h : ∀ x y : M, ContDiffOn 𝕜 n (I ∘ (chartAt H x).symm ≫ₕ chartAt H y ∘ I.symm)
+      (I.symm ⁻¹' ((chartAt H x).symm ≫ₕ chartAt H y).source ∩ range I)) :
     IsManifold I n M where
   chartAt_symm_trans_chartAt_mem := by
-    have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ (h _ _)
+    have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ h
     exact this.chartAt_symm_trans_chartAt_mem
 
 /-- For any model with corners, the model space is a `C^n` manifold -/
@@ -872,15 +872,17 @@ lemma mem_maximalAtlas_iff {e : OpenPartialHomeomorph M H} :
     e ∈ maximalAtlas I n M ↔ e ∈ (contDiffGroupoid n I).maximalAtlas M := by
   rfl
 
-theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
-  StructureGroupoid.subset_maximalAtlas _
-
 theorem refl_mem_maximalAtlas : OpenPartialHomeomorph.refl H ∈ maximalAtlas I n H :=
   (contDiffGroupoid n I).id_mem_maximalAtlas
 
 theorem chart_mem_maximalAtlas [IsManifold I n M] (x : M) :
     chartAt H x ∈ maximalAtlas I n M :=
   StructureGroupoid.chart_mem_maximalAtlas _ x
+
+set_option linter.deprecated false in
+@[deprecated IsManifold.chart_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
+  StructureGroupoid.subset_maximalAtlas _
 
 theorem compatible_of_mem_maximalAtlas {e e' : OpenPartialHomeomorph M H}
     (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
@@ -894,28 +896,14 @@ lemma maximalAtlas_subset_of_le {m n : ℕ∞ω} (h : m ≤ n) :
 variable (n) in
 /-- The empty set is a `C^n` manifold w.r.t. any charted space and model. -/
 instance empty [IsEmpty M] : IsManifold I n M := by
-  apply isManifold_of_contDiffOn
-  intro e e' _ _ x hx
-  set t := I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I
-  -- Since `M` is empty, the condition about compatibility of transition maps is vacuous.
-  have : (e.symm ≫ₕ e').source = ∅ := calc (e.symm ≫ₕ e').source
-    _ = (e.symm.source) ∩ e.symm ⁻¹' e'.source := by rw [← OpenPartialHomeomorph.trans_source]
-    _ = (e.symm.source) ∩ e.symm ⁻¹' ∅ := by rw [eq_empty_of_isEmpty (e'.source)]
-    _ = (e.symm.source) ∩ ∅ := by rw [preimage_empty]
-    _ = ∅ := inter_empty e.symm.source
-  have : t = ∅ := calc t
-    _ = I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I := by
-      rw [← Subtype.preimage_val_eq_preimage_val_iff]
-    _ = ∅ ∩ range I := by rw [this, preimage_empty]
-    _ = ∅ := empty_inter (range I)
-  apply (this ▸ hx).elim
+  exact isManifold_of_contDiffOn I n M fun x ↦ isEmptyElim x
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 variable (n) in
 /-- A discrete space `M` is a smooth manifold over the trivial model on a trivial normed space. -/
 theorem of_discreteTopology [DiscreteTopology M] [Unique E] :
     IsManifold (modelWithCornersSelf 𝕜 E) n M := by
-  apply isManifold_of_contDiffOn _ _ _ (fun _ _ _ _ ↦ contDiff_of_subsingleton.contDiffOn)
+  apply isManifold_of_contDiffOn _ _ _ (fun _ _ ↦ contDiff_of_subsingleton.contDiffOn)
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 example [Unique E] : IsManifold (𝓘(𝕜, E)) n (Fin 2) := of_discreteTopology _
@@ -931,14 +919,9 @@ instance prod {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedA
   chartAt_symm_trans_chartAt_mem := by
     rintro ⟨x1, x2⟩ ⟨y1, y2⟩
     simp only [prodChartedSpace_chartAt]
-    have hf1 := chart_mem_atlas H x1
-    have hf2 := chart_mem_atlas H' x2
-    have hg1 := chart_mem_atlas H y1
-    have hg2 := chart_mem_atlas H' y2
     rw [OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.prod_trans]
-    have h1 := (contDiffGroupoid n I).compatible hf1 hg1
-    have h2 := (contDiffGroupoid n I').compatible hf2 hg2
-    exact contDiffGroupoid_prod h1 h2
+    exact contDiffGroupoid_prod ((contDiffGroupoid n I).chartAt_symm_trans_chartAt_mem x1 y1)
+      ((contDiffGroupoid n I').chartAt_symm_trans_chartAt_mem x2 y2)
 
 section
 
@@ -953,14 +936,10 @@ lemma mem_maximalAtlas_prod [IsManifold I n M] [IsManifold I' n M']
   simp only [mem_maximalAtlas_iff]
   rintro ⟨x, x'⟩
   simp only [prodChartedSpace_chartAt]
-  have hf := chart_mem_atlas H x
-  have hf' := chart_mem_atlas H' x'
-  set f := chartAt H x
-  set f' := chartAt H' x'
   rw [OpenPartialHomeomorph.prod_symm_trans_prod,
     OpenPartialHomeomorph.prod_symm_trans_prod]
   constructor <;>
-    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, subset_maximalAtlas]
+    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, chart_mem_maximalAtlas]
 
 end
 
@@ -973,28 +952,20 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 is a `C^n` manifold modelled on `(E, H)`. -/
 instance disjointUnion : IsManifold I n (M ⊕ M') where
   chartAt_symm_trans_chartAt_mem x y := by
-    have he := chart_mem_atlas H x
-    have he' := chart_mem_atlas H y
-    generalize chartAt H x = e at he ⊢
-    generalize chartAt H y = e' at he' ⊢
     obtain (h | h) := isEmpty_or_nonempty H
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
-    obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he
-    · obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inl]
-        exact hM.compatible hf hf'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-    · -- Analogous argument to the first case: is there a way to deduplicate?
-      obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inr]
-        exact hM'.compatible hf hf'
+    obtain (x | x) := x <;> obtain (y | y) := y <;>
+      simp only [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inl]
+      exact hM.chartAt_symm_trans_chartAt_mem x y
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inr]
+      exact hM'.chartAt_symm_trans_chartAt_mem x y
 
 end DisjointUnion
 

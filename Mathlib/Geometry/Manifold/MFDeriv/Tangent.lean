@@ -38,7 +38,7 @@ theorem tangentMap_chart {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.
   dsimp [tangentMap]
   rw [MDifferentiableAt.mfderiv]
   · rfl
-  · exact mdifferentiableAt_atlas (chart_mem_atlas _ _) h
+  · exact mdifferentiableAt_chart h
 
 /-- The derivative of the inverse of the chart at a base point is the inverse of the chart of the
 tangent bundle, composed with the identification between the tangent bundle of the model space and
@@ -49,7 +49,7 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
     tangentMap% (chartAt H p.proj).symm q =
       (chartAt (ModelProd H E) p).symm (TotalSpace.toProd H E q) := by
   dsimp only [tangentMap]
-  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_atlas_symm (chart_mem_atlas _ _) h)]
+  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_chart_symm h)]
   simp only [TangentBundle.chartAt, tangentBundleCore,
     mfld_simps]
   -- `simp` fails to apply `PartialEquiv.prod_symm` with `ModelProd`
@@ -58,7 +58,7 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
 
 lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
     mfderiv% (chartAt H y) x = tangentCoordChange I x y x := by
-  have := mdifferentiableAt_atlas (I := I) (chart_mem_atlas _ _) hsrc
+  have := mdifferentiableAt_chart (I := I) hsrc
   simp [mfderiv, ite_eq_left this, Function.comp_assoc]
   rfl
 

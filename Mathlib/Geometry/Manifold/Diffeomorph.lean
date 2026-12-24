@@ -453,9 +453,9 @@ variable (e : E ≃L[𝕜] F)
 
 instance instIsManifoldtransContinuousLinearEquiv [IsManifold I n M] :
     IsManifold (I.transContinuousLinearEquiv e) n M := by
-  refine isManifold_of_contDiffOn (I.transContinuousLinearEquiv e) n M fun e₁ e₂ h₁ h₂ => ?_
-  refine e.contDiff.comp_contDiffOn
-      (((contDiffGroupoid n I).compatible h₁ h₂).1.comp e.symm.contDiff.contDiffOn ?_)
+  refine isManifold_of_contDiffOn (I.transContinuousLinearEquiv e) n M fun x y => ?_
+  have h := ((contDiffGroupoid n I).chartAt_symm_trans_chartAt_mem x y).1
+  refine e.contDiff.comp_contDiffOn (h.comp e.symm.contDiff.contDiffOn ?_)
   simp [preimage_comp, range_comp, mapsTo_iff_subset_preimage,
     ContinuousLinearEquiv.image_eq_preimage_symm]
 

@@ -689,10 +689,14 @@ theorem HasGroupoid.comp
   let _ := ChartedSpace.comp H₁ H₂ H₃
   { chartAt_symm_trans_chartAt_mem := by
       intro p p'
-      refine (?_ : ∀ e ∈ atlas H₂ H₃, ∀ f ∈ atlas H₁ H₂, ∀ e' ∈ atlas H₂ H₃, ∀ f' ∈ atlas H₁ H₂,
-        (e ≫ₕ f).symm ≫ₕ (e' ≫ₕ f') ∈ G₁) _ (chart_mem_atlas _ p) _ (chart_mem_atlas _ _) _
-        (chart_mem_atlas _ p') _ (chart_mem_atlas _ _)
-      intro e he f hf e' he' f' hf'
+      rw [chartAt_comp, chartAt_comp]
+      have hf := G₁.chart_mem_maximalAtlas (chartAt H₂ p p)
+      have hf' := G₁.chart_mem_maximalAtlas (chartAt H₂ p' p')
+      have hee' := G₂.chartAt_symm_trans_chartAt_mem p p'
+      set e := chartAt H₂ p
+      set e' := chartAt H₂ p'
+      set f := chartAt H₁ (e p)
+      set f' := chartAt H₁ (e' p')
       apply G₁.locality
       intro x hx
       simp only [mfld_simps] at hx
@@ -701,8 +705,8 @@ theorem HasGroupoid.comp
           f.symm ⁻¹' ((e.symm ≫ₕ e').source ∩ e.symm ≫ₕ e' ⁻¹' f'.source) := by
         simp only [hx, mfld_simps]
       obtain ⟨φ, hφG₁, hφ, hφ_dom⟩ := LocalInvariantProp.liftPropOn_indep_chart
-        (isLocalStructomorphWithinAt_localInvariantProp G₁) (G₁.subset_maximalAtlas hf)
-        (G₁.subset_maximalAtlas hf') (H _ (G₂.compatible he he')) hxs' hxs
+        (isLocalStructomorphWithinAt_localInvariantProp G₁) hf hf'
+        (H _ hee') hxs' hxs
       simp_rw [← OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_assoc] at hφ
       simp_rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.trans_assoc]

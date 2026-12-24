@@ -65,8 +65,8 @@ theorem contDiffOn_fderiv_coord_change [IsManifold I (n + 1) M]
   intro x hx
   refine (ContDiffWithinAt.fderivWithin_right ?_ I.uniqueDiffOn le_rfl
     <| h hx).mono h
-  refine (I.contDiffOn_extendCoordChange (subset_maximalAtlas (chart_mem_atlas H i))
-    (subset_maximalAtlas (chart_mem_atlas H j)) x hx).mono_of_mem_nhdsWithin ?_
+  refine (I.contDiffOn_extendCoordChange (chart_mem_maximalAtlas i)
+    (chart_mem_maximalAtlas j) x hx).mono_of_mem_nhdsWithin ?_
   exact I.extendCoordChange_source_mem_nhdsWithin hx
 
 open IsManifold
@@ -115,10 +115,10 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
       simp_rw [Function.comp_apply, ((chartAt H j).extend I).left_inv hy]
     · simp_rw [Function.comp_apply, (chartAt H i).extend_left_inv hxi,
         (chartAt H j).extend_left_inv hxj]
-    · exact (I.contDiffWithinAt_extendCoordChange' (subset_maximalAtlas (chart_mem_atlas H j))
-        (subset_maximalAtlas (chart_mem_atlas H k)) hxj hxk).differentiableWithinAt one_ne_zero
-    · exact (I.contDiffWithinAt_extendCoordChange' (subset_maximalAtlas (chart_mem_atlas H i))
-        (subset_maximalAtlas (chart_mem_atlas H j)) hxi hxj).differentiableWithinAt one_ne_zero
+    · exact (I.contDiffWithinAt_extendCoordChange' (chart_mem_maximalAtlas j)
+        (chart_mem_maximalAtlas k) hxj hxk).differentiableWithinAt one_ne_zero
+    · exact (I.contDiffWithinAt_extendCoordChange' (chart_mem_maximalAtlas i)
+        (chart_mem_maximalAtlas j) hxi hxj).differentiableWithinAt one_ne_zero
     · intro x _; exact mem_range_self _
     · exact I.uniqueDiffWithinAt_image
     · rw [Function.comp_apply, (chartAt H i).extend_left_inv hxi]
@@ -136,7 +136,7 @@ theorem tangentBundleCore_coordChange_eq (x x' z : M) :
       fderivWithin 𝕜 (extChartAt I x' ∘ (extChartAt I x).symm) (range I) (extChartAt I x z) :=
   rfl
 
-@[deprecated (since := "2026-12-21")]
+@[deprecated (since := "2026-12-23")]
 alias tangentBundleCore_coordChange_achart := tangentBundleCore_coordChange_eq
 
 section tangentCoordChange
@@ -324,7 +324,7 @@ lemma tangentBundleCore.isContMDiff [h : IsManifold I (n + 1) M] :
     (tangentBundleCore I M).IsContMDiff I n := by
   have : IsManifold I n M := .of_le (n := n + 1) (le_self_add)
   refine ⟨fun i j => ?_⟩
-  rw [contMDiffOn_iff_source_of_mem_maximalAtlas (subset_maximalAtlas (chart_mem_atlas H i)),
+  rw [contMDiffOn_iff_source_of_mem_maximalAtlas (chart_mem_maximalAtlas i),
     contMDiffOn_iff_contDiffOn]
   · refine ((contDiffOn_fderiv_coord_change (I := I) i j).congr fun x hx => ?_).mono ?_
     · rw [PartialEquiv.trans_source'] at hx
