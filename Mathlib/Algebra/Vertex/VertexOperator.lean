@@ -26,9 +26,9 @@ In this file we introduce vertex operators as linear maps to Laurent series.
 
 ## References
 
-* [G. Mason, _Vertex rings and Pierce bundles_][mason2017]
-* [A. Matsuo, K. Nagatomo, _On axioms for a vertex algebra and locality of quantum
-  fields_][matsuo1997]
+* {cite "mason2017"}[G. Mason, _Vertex rings and Pierce bundles_]
+* {cite "matsuo1997"}[A. Matsuo, K. Nagatomo, _On axioms for a vertex algebra and locality of
+  quantum fields_]
 -/
 
 @[expose] public section
@@ -85,7 +85,8 @@ noncomputable def ofCoeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) : VertexOperator R V :=
   HVertexOperator.ofCoeff f fun x ↦ (BddBelow.isWF (hf x)).isPWO
 
-@[deprecated (since := "2026-12-14")] alias of_coeff := ofCoeff
+@[deprecated (since := "2026-12-21")]
+alias of_coeff := ofCoeff
 
 @[simp]
 theorem ofCoeff_apply_coeff (f : ℤ → Module.End R V)
@@ -93,7 +94,8 @@ theorem ofCoeff_apply_coeff (f : ℤ → Module.End R V)
     ((ofCoeff f hf) x).carrier.coeff n = (f n) x := by
   rfl
 
-@[deprecated (since := "2026-12-14")] alias of_coeff_apply_coeff := ofCoeff_apply_coeff
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_apply_coeff := ofCoeff_apply_coeff
 
 @[simp]
 theorem ncoeff_ofCoeff (f : ℤ → Module.End R V)
@@ -102,6 +104,7 @@ theorem ncoeff_ofCoeff (f : ℤ → Module.End R V)
   ext v
   rw [ncoeff_apply, coeff_apply_apply, ofCoeff_apply_coeff]
 
-@[deprecated (since := "2026-12-14")] alias ncoeff_of_coeff := ncoeff_ofCoeff
+@[deprecated (since := "2026-12-21")]
+alias ncoeff_of_coeff := ncoeff_ofCoeff
 
 end VertexOperator

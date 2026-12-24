@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomial bounds for trigonometric functions
 
@@ -120,11 +117,18 @@ lemma sin_sq_le_sq : sin x ^ 2 ≤ x ^ 2 := by
 lemma abs_sin_lt_abs (hx : x ≠ 0) : |sin x| < |x| := sq_lt_sq.1 (sin_sq_lt_sq hx)
 lemma abs_sin_le_abs : |sin x| ≤ |x| := sq_le_sq.1 sin_sq_le_sq
 
+/-- For `x ≠ 0` we have `1 - x ^ 2 / 2 < cos x`.
+
+See `Real.cos_lt_one_sub_sq_div_two_add_pow_four` for the matching upper bound and
+`Real.sum_lt_cos` for the general bound. -/
 lemma one_sub_sq_div_two_lt_cos (hx : x ≠ 0) : 1 - x ^ 2 / 2 < cos x := by
   have := (sin_sq_lt_sq (by positivity)).trans_eq' (sin_sq_eq_half_sub (x / 2))
   ring_nf at this
   linarith
 
+/-- For every `x` we have `1 - x ^ 2 / 2 ≤ cos x`.
+
+See `Real.cos_le_one_sub_sq_div_two_add_pow_four` for the matching upper bound. -/
 lemma one_sub_sq_div_two_le_cos : 1 - x ^ 2 / 2 ≤ cos x := by
   rcases eq_or_ne x 0 with rfl | hx
   case inl => simp
@@ -152,6 +156,9 @@ lemma cos_le_one_sub_mul_cos_sq (hx : |x| ≤ π) : cos x ≤ 1 - 2 / π ^ 2 * x
 For 0 < x we have x - x ^ 3 / 6 < sin x.
 
 This inequality is tight, in that the constant 6 is best possible.
+
+See `Real.sin_lt_sub_cube_add_pow_five` for the matching upper bound and
+`Real.sum_lt_sin_of_pos` for the general bound.
 -/
 theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := by
   let f (t : ℝ) : ℝ := Real.sin t - (t - t ^ 3 / 6)
@@ -168,6 +175,8 @@ theorem sin_gt_sub_cube {x : ℝ} (hx : 0 < x) : x - x ^ 3 / 6 < Real.sin x := b
 For 0 ≤ x we have x - x ^ 3 / 6 ≤ sin x.
 
 This inequality is tight, in that the constant 6 is best possible.
+
+See `Real.sin_le_sub_cube_add_pow_five` for the matching upper bound.
 -/
 theorem sin_ge_sub_cube {x : ℝ} (hx : 0 ≤ x) : x - x ^ 3 / 6 ≤ Real.sin x := by
   obtain rfl | hx := hx.eq_or_lt

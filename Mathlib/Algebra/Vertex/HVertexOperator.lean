@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vertex operators
 
@@ -95,20 +92,26 @@ def ofCoeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f �
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
-@[deprecated (since := "2026-12-14")] alias of_coeff := ofCoeff
+@[deprecated (since := "2026-12-21")]
+alias of_coeff := ofCoeff
+
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_apply := ofCoeff_apply
 
 @[simp]
 theorem coeff_ofCoeff (f : Γ → V →ₗ[R] W)
     (hf : ∀ (x : V), (Function.support (fun g => f g x)).IsPWO) : (ofCoeff f hf).coeff = f :=
   rfl
 
-@[deprecated (since := "2026-12-14")] alias coeff_of_coeff := coeff_ofCoeff
+@[deprecated (since := "2026-12-21")]
+alias coeff_of_coeff := coeff_ofCoeff
 
 @[simp]
 theorem ofCoeff_coeff (A : HVertexOperator Γ R V W) : ofCoeff A.coeff A.isPWO_support_coeff = A :=
   rfl
 
-@[deprecated (since := "2026-12-14")] alias of_coeff_coeff := ofCoeff_coeff
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_coeff := ofCoeff_coeff
 
 end Coeff
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.PathCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of morphisms in a path category.
 
