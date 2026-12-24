@@ -19,9 +19,9 @@ rational number, that is `↑v = q` for some `q : ℚ`.
 
 ## Main Theorems
 
-- `GenContFract.coe_of_rat_eq` shows that
+* `GenContFract.coe_of_rat_eq` shows that
   `GenContFract.of v = GenContFract.of q` for `v : α` given that `↑v = q` and `q : ℚ`.
-- `GenContFract.terminates_iff_rat` shows that
+* `GenContFract.terminates_iff_rat` shows that
   `GenContFract.of v` terminates if and only if `↑v = q` for some `q : ℚ`.
 
 ## Tags
@@ -137,7 +137,7 @@ Before we can show that the continued fraction of a rational number terminates, 
 some technical translation lemmas. More precisely, in this section, we show that, given a rational
 number `q : ℚ` and value `v : K` with `v = ↑q`, the continued fraction of `q` and `v` coincide.
 In particular, we show that
-```lean
+```code lean
     (↑(GenContFract.of q : GenContFract ℚ) : GenContFract K) = GenContFract.of v
 ```
 in `GenContFract.coe_of_rat_eq`.

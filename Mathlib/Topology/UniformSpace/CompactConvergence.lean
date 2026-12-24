@@ -39,9 +39,7 @@ and also prove its basic properties.
   Given `K : Set α` and `V : Set (β × β)`,
   let `E(K, V) : Set (C(α, β) × C(α, β))` be the set of pairs of continuous functions `α → β`
   which are `V`-close on `K`:
-  $$
-    E(K, V) = \{ (f, g) | ∀ (x ∈ K), (f x, g x) ∈ V \}.
-  $$
+  $$`E(K, V) = \{ (f, g) | ∀ (x ∈ K), (f x, g x) ∈ V \}.`
   Then the sets `E(K, V)` for all compact sets `K` and all entourages `V`
   form a basis of entourages of `C(α, β)`.
 
@@ -62,7 +60,7 @@ and also prove its basic properties.
   This fact is not available as a separate theorem.
   Instead, we override the projection of `ContinuousMap.compactConvergenceUniformity`
   to `TopologicalSpace` to be `ContinuousMap.compactOpen` and prove that they agree,
-  see Note [forgetful inheritance] and implementation notes below.
+  see {library_note}`forgetful inheritance` and implementation notes below.
 
 * `ContinuousMap.tendsto_iff_tendstoLocallyUniformly`:
   on a weakly locally compact space,
@@ -75,7 +73,7 @@ and also prove its basic properties.
 
 ## Implementation notes
 
-For technical reasons (see Note [forgetful inheritance]),
+For technical reasons (see {library_note}`forgetful inheritance`),
 instead of defining a `UniformSpace C(α, β)` structure
 and proving in a theorem that it agrees with the compact-open topology,
 we override the projection right in the definition,
@@ -170,7 +168,7 @@ which defines topology of uniform convergence on compact sets.
 We use `ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn`
 to show that the induced topology agrees with the compact-open topology
 and replace the topology with `compactOpen` to avoid non-defeq diamonds,
-see Note [forgetful inheritance]. -/
+see {library_note}`forgetful inheritance`. -/
 instance compactConvergenceUniformSpace : UniformSpace C(α, β) :=
   .replaceTopology (.comap toUniformOnFunIsCompact inferInstance) <| by
     refine TopologicalSpace.ext_nhds fun f ↦ eq_of_forall_le_iff fun l ↦ ?_
@@ -248,8 +246,7 @@ theorem tendsto_of_tendstoLocallyUniformly (h : TendstoLocallyUniformly (fun i a
     Tendsto F p (𝓝 f) := by
   rw [tendsto_iff_forall_isCompact_tendstoUniformlyOn]
   intro K hK
-  rw [← tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK]
-  exact h.tendstoLocallyUniformlyOn
+  exact h.tendstoUniformlyOn hK
 
 /--
 In a weakly locally compact space,

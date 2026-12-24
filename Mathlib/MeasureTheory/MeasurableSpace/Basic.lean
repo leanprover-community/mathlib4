@@ -10,11 +10,6 @@ public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.SupClosed
 
-import Mathlib.Data.Int.Cast.Pi
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurable spaces and measurable functions
 
@@ -304,7 +299,7 @@ variable {m : MeasurableSpace α}
 @[fun_prop]
 theorem Measurable.iterate {f : α → α} (hf : Measurable f) : ∀ n, Measurable f^[n]
   | 0 => measurable_id
-  | n + 1 => (Measurable.iterate hf n).comp hf
+  | n + 1 => hf.comp (Measurable.iterate hf n)
 
 variable {mβ : MeasurableSpace β}
 
@@ -326,6 +321,7 @@ protected theorem Measurable.piecewise {_ : DecidablePred (· ∈ s)} (hs : Meas
 `Measurable (ite (x=0) 0 1)` by
 `exact Measurable.ite (measurableSet_singleton 0) measurable_const measurable_const`,
 but replacing `Measurable.ite` by `Measurable.piecewise` in that example proof does not work. -/
+@[fun_prop]
 protected lemma Measurable.ite {p : α → Prop} {_ : DecidablePred p}
     (hp : MeasurableSet {a : α | p a}) (hf : Measurable f) (hg : Measurable g) :
     Measurable fun x ↦ ite (p x) (f x) (g x) :=

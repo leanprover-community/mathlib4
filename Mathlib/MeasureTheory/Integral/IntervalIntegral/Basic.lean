@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.Topology
 
 import Mathlib.Algebra.Order.Interval.Set.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral over an interval
 
@@ -51,6 +48,9 @@ three possible intervals with the same endpoints for two reasons:
 
 integral
 -/
+
+-- TODO: Consider splitting `IntervalIntegrable` and `intervalIntegral` into separate files
+set_option linter.style.longFile 1700
 
 @[expose] public section
 
@@ -688,12 +688,12 @@ def intervalIntegral (f : ℝ → E) (a b : ℝ) (μ : Measure ℝ) : E :=
   (∫ x in Ioc a b, f x ∂μ) - ∫ x in Ioc b a, f x ∂μ
 
 @[inherit_doc intervalIntegral]
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
 
 /-- The interval integral `∫ x in a..b, f x` is defined
 as `∫ x in Ioc a b, f x - ∫ x in Ioc b a, f x`. If `a ≤ b`, then it equals
 `∫ x in Ioc a b, f x`, otherwise it equals `-∫ x in Ioc b a, f x`. -/
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => intervalIntegral f a b volume) => r
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => intervalIntegral f a b volume) => r
 
 namespace intervalIntegral
 
@@ -1144,6 +1144,15 @@ theorem sum_integral_adjacent_intervals {a : ℕ → ℝ} {n : ℕ}
     ∑ k ∈ Finset.range n, ∫ x in a k..a <| k + 1, f x ∂μ = ∫ x in (a 0)..(a n), f x ∂μ := by
   rw [← Nat.Ico_zero_eq_range]
   exact sum_integral_adjacent_intervals_Ico zero_le fun k hk => hint k hk.2
+
+theorem sum_fin_integral_adjacent_intervals {n : ℕ} {a : Fin (n + 1) → ℝ}
+    (hint : ∀ k : Fin n, IntervalIntegrable f μ (a k.castSucc) (a k.succ)) :
+    ∑ k : Fin n,
+      ∫ x in a k.castSucc..a k.succ, f x ∂μ = ∫ x in (a 0)..(a <| Fin.last n), f x ∂μ := by
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ → ℝ, a = fun k : Fin (n + 1) ↦ b k :=
+    ⟨fun k ↦ a (.ofNat (n + 1) k), by simp⟩
+  simpa [Finset.sum_range] using
+    sum_integral_adjacent_intervals (f := f) (μ := μ) (a := b) (n := n) fun k hk ↦ hint ⟨k, hk⟩
 
 theorem integral_interval_sub_left (hab : IntervalIntegrable f μ a b)
     (hac : IntervalIntegrable f μ a c) :

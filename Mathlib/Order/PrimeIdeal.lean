@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.PFilter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime ideals
 
@@ -26,7 +23,7 @@ structure, such as a bottom element, a top element, or a join-semilattice struct
 
 ## References
 
-- {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
+* {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
 
 ## Tags
 

@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Extensive
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adhesive categories
 
@@ -40,8 +37,8 @@ set_option doc.verso.suggestions false
 
 ## References
 
-- https://ncatlab.org/nlab/show/adhesive+category
-- {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
+* https://ncatlab.org/nlab/show/adhesive+category
+* {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 
 @[expose] public section

@@ -7,17 +7,13 @@ module
 
 public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Subalgebra
-public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Basic.Real.Star
 public import Mathlib.Topology.Algebra.Module.Star
 
-import Mathlib.Algebra.Star.Pi
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Topology.Algebra.Star.Unitary
 
 /-!
 # Normed star rings and algebras
@@ -262,6 +258,13 @@ theorem norm_coe_unitary [Nontrivial E] (U : unitary E) : ‖(U : E)‖ = 1 := b
 theorem norm_of_mem_unitary [Nontrivial E] {U : E} (hU : U ∈ unitary E) : ‖U‖ = 1 :=
   norm_coe_unitary ⟨U, hU⟩
 
+theorem norm_coe_unitary_le_one (U : unitary E) : ‖(U : E)‖ ≤ 1 := by
+  nontriviality E
+  exact (norm_coe_unitary U).le
+
+theorem norm_le_one_of_mem_unitary {U : E} (hU : U ∈ unitary E) : ‖U‖ ≤ 1 :=
+  norm_coe_unitary_le_one ⟨U, hU⟩
+
 @[simp]
 theorem norm_coe_unitary_mul (U : unitary E) (A : E) : ‖(U : E) * A‖ = ‖A‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)]
@@ -284,6 +287,21 @@ theorem norm_mul_mem_unitary (A : E) {U : E} (hU : U ∈ unitary E) : ‖A * U�
 end Unital
 
 end CStarRing
+
+section Unitary
+
+variable [NormedRing E] [StarRing E] [CStarRing E]
+
+lemma isBounded_unitary : Bornology.IsBounded (unitary E : Set E) :=
+  isBounded_iff_forall_norm_le.mpr ⟨1, fun _ hu ↦ CStarRing.norm_le_one_of_mem_unitary hu⟩
+
+lemma isCompact_unitary [ProperSpace E] : IsCompact (unitary E : Set E) :=
+  Metric.isCompact_of_isClosed_isBounded isClosed_unitary isBounded_unitary
+
+instance [ProperSpace E] : CompactSpace (unitary E) :=
+  isCompact_iff_compactSpace.mp isCompact_unitary
+
+end Unitary
 
 section SelfAdjoint
 

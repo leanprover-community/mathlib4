@@ -11,9 +11,6 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 
 import Mathlib.Algebra.Regular.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear independence
 
@@ -513,7 +510,7 @@ theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
     LinearIndepOn R id (f '' s) :=
   hs.id_imageₛ <| LinearMap.injOn_of_disjoint_ker le_rfl hf_inj
 
--- See, for example, Keith Conrad's note [ConradLinearChar]
+-- See, for example, Keith Conrad's note [conrad2013]
 --  <https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf>
 /-- Dedekind's linear independence of characters -/
 @[stacks 0CKL]
