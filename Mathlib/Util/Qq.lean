@@ -9,7 +9,6 @@ public import Lean.Meta.Tactic.Assumption
 public import Qq
 
 import Mathlib.Init
-import Qq.Typ
 
 /-!
 # Extra `Qq` helpers
@@ -61,7 +60,7 @@ def mkDecideProofQ (p : Q(Prop)) : MetaM Q($p) := mkDecideProof p
 Usually `β` is `q(Multiset α)` or `q(Finset α)` or `q(Set α)`.
 
 As an example
-```lean
+```code lean
 mkSetLiteralQ q(Finset ℝ) (List.range 4 |>.map fun n : ℕ ↦ q($n•π))
 ```
 produces the expression `{0 • π, 1 • π, 2 • π, 3 • π} : Finset ℝ`.
@@ -142,17 +141,21 @@ def unconsListLitQ {u : Level} {α : Q(Type u)} (l : Q(List $α)) :
   have : $l =Q $hd :: $tl := ⟨⟩
   return ⟨hd, tl, ⟨⟩⟩
 
-/-- Instantiate the level metavariables in `u`, remembering that the result is defeq to `u`.
+/--
+Instantiate the level metavariables in `u`, remembering that the result is defeq to `u`.
 
-This is a `Qq` version of `Lean.instantiateLevelMVars`. -/
+This is a `Qq` version of `Lean.instantiateLevelMVars`.
+-/
 -- The `u'` binder is used in the return type, but the linter cannot see through `=QL`
 def instantiateLevelMVarsQ (u : Level) : MetaM ((_u' : Level) ×' (_u' =QL u)) :=
   return ⟨← instantiateLevelMVars u, ⟨⟩⟩
 
-/-- Instantiate the metavariables in `e`, remembering that the result is defeq to `e`.
+/--
+Instantiate the metavariables in `e`, remembering that the result is defeq to `e`.
 
 This is a variant of `Qq.instantiateMVarsQ` which returns the Qq-fact that the new expression is
-equal to the previous one. -/
+equal to the previous one.
+-/
 def instantiateMVarsQ' {u : Level} {α : Q(Sort u)} (e : Q($α)) :
     MetaM ((e' : Q($α)) ×' $e' =Q $e) :=
   return ⟨← instantiateMVarsQ e, ⟨⟩⟩
