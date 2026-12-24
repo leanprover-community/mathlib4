@@ -9,9 +9,6 @@ public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.Filter
 public import Mathlib.Topology.Maps.Proper.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A map is proper iff it is continuous and universally closed
 -/

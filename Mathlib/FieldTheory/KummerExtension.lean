@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.RingTheory.Norm.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kummer Extensions
 

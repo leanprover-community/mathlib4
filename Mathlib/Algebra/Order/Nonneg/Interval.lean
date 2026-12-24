@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals in the type of nonnegative elements
 

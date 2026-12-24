@@ -5,10 +5,7 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
 /-!
 # Dynkin types

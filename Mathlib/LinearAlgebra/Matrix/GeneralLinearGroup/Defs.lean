@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The General Linear group `GL(n, R)`
 
@@ -249,7 +246,7 @@ def mapEquiv : GL n R ≃* GL n S :=
     .trans (mapEquiv n f) (mapEquiv n g) = mapEquiv n (f.trans g) := rfl
 
 @[simp] lemma toMonoidHom_mapEquiv :
-    (mapEquiv n f : GL n R →* GL n S) = map (f : R →+* S) := rfl
+    (mapEquiv n f : GL n R →* GL n S) = map f.toRingHom := rfl
 
 end Equiv
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
 import Mathlib.Algebra.Notation.Pi.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Zero morphisms and zero objects
 

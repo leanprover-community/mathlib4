@@ -10,9 +10,6 @@ public import Mathlib.Data.ZMod.IntUnitsPower
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graded tensor products over graded algebras
 

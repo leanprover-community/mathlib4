@@ -24,15 +24,15 @@ vertex has at least √n colored neighbors.
 A fun summer collaboration by
 Reid Barton, Johan Commelin, Jesse Michael Han, Chris Hughes, Robert Y. Lewis, and Patrick Massot,
 based on Don Knuth's account of the story
-(https://www.cs.stanford.edu/~knuth/papers/huang.pdf),
-using the Lean theorem prover (https://leanprover.github.io/),
+({url}`https://www.cs.stanford.edu/~knuth/papers/huang.pdf`),
+using the Lean theorem prover ({url}`https://leanprover.github.io/`),
 by Leonardo de Moura at Microsoft Research, and his collaborators
-(https://leanprover.github.io/people/),
+({url}`https://leanprover.github.io/people/`),
 and using Lean's user maintained mathematics library
-(https://github.com/leanprover-community/mathlib).
+({url}`https://github.com/leanprover-community/mathlib`).
 
-The project was developed at https://github.com/leanprover-community/lean-sensitivity and is now
-archived at https://github.com/leanprover-community/mathlib/blob/master/archive/sensitivity.lean
+The project was developed at {url}`https://github.com/leanprover-community/lean-sensitivity` and is now
+archived at {url}`https://github.com/leanprover-community/mathlib/blob/master/archive/sensitivity.lean`
 -/
 
 namespace Sensitivity
@@ -50,9 +50,9 @@ open Bool Finset Fintype Function LinearMap Module Module.DualBases
 
 Notations:
 
-- `ℕ` denotes natural numbers (including zero).
-- `Fin n` = {0, ⋯ , n - 1}.
-- `Bool` = {`true`, `false`}.
+* `ℕ` denotes natural numbers (including zero).
+* `Fin n` = `{0, ⋯, n - 1}`.
+* `Bool` = `{true, false}`.
 -/
 
 /-- The hypercube in dimension `n`. -/
@@ -255,7 +255,7 @@ theorem finrank_V : finrank ℝ (V n) = 2 ^ n := by
 
 /-! ## The linear map -/
 
-/-- The linear operator $f_n$ corresponding to Huang's matrix $A_n$,
+/-- The linear operator $`f_n` corresponding to Huang's matrix $`A_n`,
 defined inductively as a ℝ-linear map from `V n` to `V n`. -/
 noncomputable def f : ∀ n, V n →ₗ[ℝ] V n
   | 0 => 0
@@ -307,7 +307,7 @@ theorem f_matrix (p q : Q n) : |ε q (f n (e p))| = if p ∈ q.adjacent then 1 e
       simp [hp, hq, IH, duality, abs_of_nonneg ite_nonneg, Q.adj_iff_proj_eq,
         Q.adj_iff_proj_adj]
 
-/-- The linear operator $g_m$ corresponding to Knuth's matrix $B_m$. -/
+/-- The linear operator $`g_m` corresponding to Knuth's matrix $`B_m`. -/
 noncomputable def g (m : ℕ) : V m →ₗ[ℝ] V m.succ :=
   LinearMap.prod (f m + √(m + 1) • LinearMap.id) LinearMap.id
 
@@ -399,7 +399,7 @@ theorem exists_eigenvalue (H : Set (Q m.succ)) (hH : Card H ≥ 2 ^ m + 1) :
   linarith
 
 open scoped Classical in
-/-- **Huang sensitivity theorem** also known as the **Huang degree theorem** -/
+/-- *Huang sensitivity theorem* also known as the *Huang degree theorem* -/
 theorem huang_degree_theorem (H : Set (Q m.succ)) (hH : Card H ≥ 2 ^ m + 1) :
     ∃ q, q ∈ H ∧ √(m + 1) ≤ Card H ∩ q.adjacent := by
   rcases exists_eigenvalue H hH with ⟨y, ⟨⟨y_mem_H, y_mem_g⟩, y_ne⟩⟩

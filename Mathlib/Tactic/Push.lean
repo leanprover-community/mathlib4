@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Conv
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Util.AtLocation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `push` and `pull` tactics
 

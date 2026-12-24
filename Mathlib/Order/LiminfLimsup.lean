@@ -11,9 +11,6 @@ public import Mathlib.Order.Hom.CompleteLattice
 
 import Mathlib.Data.Set.Lattice.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # liminfs and limsups of functions and filters
 
