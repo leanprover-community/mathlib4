@@ -13,7 +13,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 # Sylvester's determinant identity
 
 Fix a minor of a matrix `M` over a commutative ring, with rows `r : m → l` and columns `c : m → o`.
-Given further rows `r' : n → l` and columns `c' : n → o`, the *bordered minor* at `(i, j) : n × n`
+Given further rows `r' : n → l` and columns `c' : n → o`, the _bordered minor_ at `(i, j) : n × n`
 is obtained by adjoining the row `r' i` and the column `c' j` to the fixed minor. **Sylvester's
 determinant identity** states that the determinant of the `n × n` matrix of bordered minors is the
 `(card n - 1)`-th power of the fixed minor times the minor obtained by adjoining all the rows `r'`
@@ -40,8 +40,8 @@ then evaluate at `X = 0`.
 
 ## References
 
-* [Bareiss, *Sylvester's identity and multistep integer-preserving Gaussian
-  elimination*][bareiss1968]
+* {cite "bareiss1968"}[E. H. Bareiss, _Sylvester's identity and multistep integer-preserving
+  Gaussian elimination_]
 -/
 
 public section
