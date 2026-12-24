@@ -76,13 +76,8 @@ lemma span_ιMulti_embedding_of_span_eq_top (hg : Submodule.span R (Set.range g)
 lemma span_ιMulti_orderEmbedding_of_span_eq_top [LinearOrder ι]
     (hg : Submodule.span R (Set.range g) = ⊤) (n : ℕ) :
     Submodule.span R (Set.range (fun (x : Fin n ↪o ι) ↦ ιMulti R _ (g ∘ x))) = ⊤ := by
-  rw [← top_le_iff, ← span_ιMulti_embedding_of_span_eq_top hg, Submodule.span_le]
-  rintro _ ⟨x, rfl⟩
-  obtain ⟨σ, f, hf⟩ := Equiv.Perm.exists_orderEmbedding_of_finite x
-  dsimp
-  rw [(ιMulti R n).map_congr_perm (g ∘ x) σ, ← one_smul (M := R) (b := (ιMulti R n _)),
-    ← smul_assoc]
-  exact Submodule.smul_mem _ _ (Submodule.subset_span
-    ⟨f, by simp only [Function.comp_assoc, hf]⟩)
+  convert ιMulti_family_span_of_span R hg
+  unfold ιMulti_family
+  simp [Set.range_comp']
 
 end exteriorPower
