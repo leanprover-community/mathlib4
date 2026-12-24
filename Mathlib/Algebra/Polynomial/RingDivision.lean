@@ -15,7 +15,6 @@ import Mathlib.Tactic.ComputeDegree
 # Theory of univariate polynomials
 
 We prove basic results about univariate polynomials.
-
 -/
 
 @[expose] public section
@@ -115,7 +114,6 @@ theorem trailingDegree_mul : (p * q).trailingDegree = p.trailingDegree + q.trail
     apply WithTop.coe_add
 
 end NoZeroDivisors
-
 
 section CommRing
 

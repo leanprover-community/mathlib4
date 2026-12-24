@@ -23,10 +23,10 @@ results for the Lie algebra of square matrices.
 
 ## Main definitions
 
-  * `skewAdjointLieSubalgebra`
-  * `skewAdjointLieSubalgebraEquiv`
-  * `skewAdjointMatricesLieSubalgebra`
-  * `skewAdjointMatricesLieSubalgebraEquiv`
+* `skewAdjointLieSubalgebra`
+* `skewAdjointLieSubalgebraEquiv`
+* `skewAdjointMatricesLieSubalgebra`
+* `skewAdjointMatricesLieSubalgebraEquiv`
 
 ## Tags
 
@@ -34,7 +34,6 @@ lie algebra, skew-adjoint, bilinear form
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 

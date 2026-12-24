@@ -19,6 +19,9 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Instances.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.flexible true
 set_option linter.unusedVariables false
 
@@ -27,7 +30,6 @@ set_option linter.unusedVariables false
 This file contains tests for the flexible linter which require heavier imports, such as the
 mathlib tactics `norm_num`, `ring`, `group`, `positivity` or `module`.
 In essence, it verifies how certain mathlib tactics are treated.
-
 -/
 
 -- `norm_num` is allowed after `simp`.

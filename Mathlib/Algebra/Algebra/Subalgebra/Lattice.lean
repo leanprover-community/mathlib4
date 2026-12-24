@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complete lattice structure of subalgebras
 
@@ -56,10 +53,10 @@ instance : CompleteLattice (Subalgebra R A) where
   bot_le _S := fun _a ⟨_r, hr⟩ => hr ▸ algebraMap_mem _ _
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(min S₁ S₂) S₁ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_left).toRingHom
+  Algebra ↑(min S₁ S₂) S₁ := (Subalgebra.inclusion inf_le_left).toAlgebra
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(S₁ ⊓ S₂) S₂ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_right).toRingHom
+  Algebra ↑(S₁ ⊓ S₂) S₂ := (Subalgebra.inclusion inf_le_right).toAlgebra
 
 theorem sup_def (S T : Subalgebra R A) : S ⊔ T = adjoin R (S ∪ T : Set A) := rfl
 
@@ -259,8 +256,11 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
-theorem range_id : (AlgHom.id R A).range = ⊤ :=
+theorem _root_.AlgHom.range_id : (AlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.AlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₐ[R] B) : (⊤ : Subalgebra R A).map f = f.range :=
@@ -538,7 +538,7 @@ class CoeAdjoinAux (x : α) (s : Set α) : Prop where mem : x ∈ s
 
 scoped instance (x : α) : CoeAdjoinAux x {x} := ⟨Set.mem_singleton x⟩
 
-scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert x s⟩
+scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert_self x s⟩
 
 scoped instance (x y : α) (s : Set α) [CoeAdjoinAux x s] : CoeAdjoinAux x (insert y s) :=
   ⟨Set.mem_insert_of_mem y CoeAdjoinAux.mem⟩
@@ -859,14 +859,15 @@ theorem adjoin_le_equalizer (φ₁ φ₂ : A →ₐ[R] B) {s : Set A} (h : s.EqO
   adjoin_le h
 
 theorem ext_of_adjoin_eq_top {s : Set A} (h : adjoin R s = ⊤) ⦃φ₁ φ₂ : A →ₐ[R] B⦄
-    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ :=
-  ext fun _x => adjoin_le_equalizer φ₁ φ₂ hs <| h.symm ▸ trivial
+    (hs : s.EqOn φ₁ φ₂) : φ₁ = φ₂ := by
+  rw [← equalizer_eq_top, ← top_le_iff, ← h]
+  exact adjoin_le_equalizer φ₁ φ₂ hs
 
 /-- Two algebra morphisms are equal on `Algebra.span s` iff they are equal on `s`. -/
 theorem eqOn_adjoin_iff {φ ψ : A →ₐ[R] B} {s : Set A} :
     Set.EqOn φ ψ (adjoin R s) ↔ Set.EqOn φ ψ s := by
-  have (S : Set A) : S ≤ equalizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
-  simp only [← this, SetLike.coe_subset_coe, adjoin_le_iff]
+  rw [← le_equalizer, adjoin_le_iff]
+  rfl
 
 theorem adjoin_ext {s : Set A} ⦃φ₁ φ₂ : adjoin R s →ₐ[R] B⦄
     (h : ∀ x hx, φ₁ ⟨x, subset_adjoin hx⟩ = φ₂ ⟨x, subset_adjoin hx⟩) : φ₁ = φ₂ :=
@@ -958,7 +959,7 @@ variable [CommSemiring R] [Semiring A] [Algebra R A]
 def toNonUnitalSubalgebraOrderEmbedding : Subalgebra R A ↪o NonUnitalSubalgebra R A where
   toFun := toNonUnitalSubalgebra
   inj' := toNonUnitalSubalgebra_injective
-  map_rel_iff' := by simp [IsConcreteLE.le_iff]
+  map_rel_iff' := by simp [le_iff_mem_imp_mem]
 
 @[simp]
 lemma toNonUnitalSubalgebra_le_toNonUnitalSubalgebra {S T : Subalgebra R A} :

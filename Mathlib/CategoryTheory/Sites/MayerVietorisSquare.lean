@@ -47,8 +47,8 @@ we introduce a sheaf condition `S.SheafCondition P` and show
 that it is indeed satisfied by sheaves.
 
 ## References
-* https://stacks.math.columbia.edu/tag/08GL
 
+* https://stacks.math.columbia.edu/tag/08GL
 -/
 
 @[expose] public section
@@ -117,14 +117,14 @@ set_option backward.isDefEq.respectTransparency false in
 a pullback square `sq` such that `sq.f₂₄` and `sq.f₃₄` are two monomorphisms
 which form a covering of `S.X₄`. -/
 @[simps! toSquare]
-noncomputable def mk_of_isPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃₄]
+noncomputable def mkOfIsPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃₄]
     (h₁ : sq.IsPullback) (h₂ : Sieve.ofTwoArrows sq.f₂₄ sq.f₃₄ ∈ J sq.X₄) :
     J.MayerVietorisSquare :=
   have : Mono sq.f₁₃ := h₁.mono_f₁₃
   mk' sq (fun F ↦ by
     apply Square.IsPullback.mk
     refine PullbackCone.IsLimit.mk _
-      (fun s ↦ F.2.amalgamateOfArrows _ h₂
+      (fun s ↦ F.property.amalgamateOfArrows _ h₂
         (fun j ↦ WalkingPair.casesOn j s.fst s.snd)
         (fun W ↦ by
           rintro (_ | _) (_ | _) a b fac
@@ -136,14 +136,20 @@ noncomputable def mk_of_isPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f�
             simpa using s.condition.symm =≫ F.obj.map φ.op
           · obtain rfl : a = b := by simpa only [← cancel_mono sq.f₃₄] using fac
             rfl)) (fun _ ↦ ?_) (fun _ ↦ ?_) (fun s m hm₁ hm₂ ↦ ?_)
-    · exact F.2.amalgamateOfArrows_map _ _ _ _ WalkingPair.left
-    · exact F.2.amalgamateOfArrows_map _ _ _ _ WalkingPair.right
-    · apply F.2.hom_ext_ofArrows _ h₂
-      rintro (_ | _)
-      · rw [F.2.amalgamateOfArrows_map _ _ _ _ WalkingPair.left]
+    · exact F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.left
+    · exact F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.right
+    · apply F.property.hom_ext_ofArrows _ h₂
+      rintro (- | -)
+      · rw [F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.left]
         exact hm₁
-      · rw [F.2.amalgamateOfArrows_map _ _ _ _ WalkingPair.right]
+      · rw [F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.right]
         exact hm₂)
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_isPullback := mkOfIsPullback
+
+@[deprecated (since := "2026-12-21")]
+alias mk_of_isPullback_toSquare := mkOfIsPullback_toSquare
 
 variable (S : J.MayerVietorisSquare)
 

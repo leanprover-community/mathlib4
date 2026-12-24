@@ -14,20 +14,20 @@ public import Mathlib.Tactic.ApplyFun
 /-!
 # IMO 2024 Q3
 
-Let $a_1, a_2, a_3, \ldots$ be an infinite sequence of positive integers, and let $N$ be a
-positive integer. Suppose that, for each $n > N$, $a_n$ is equal to the number of times
-$a_{n-1}$ appears in the list $a_1, a_2, \ldots, a_{n-1}$.
+Let $`a_1, a_2, a_3, \ldots` be an infinite sequence of positive integers, and let `N` be a
+positive integer. Suppose that, for each `n > N`, $`a_n` is equal to the number of times
+$`a_{n-1}` appears in the list $`a_1, a_2, \ldots, a_{n-1}`.
 
-Prove that at least one of the sequences $a_1, a_3, a_5, \ldots$ and $a_2, a_4, a_6, \ldots$
+Prove that at least one of the sequences $`a_1, a_3, a_5, \ldots` and $`a_2, a_4, a_6, \ldots`
 is eventually periodic.
 
 We follow Solution 1 from the
 [official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). We show that
-the positive integers up to some positive integer $k$ (referred to as small numbers) all appear
+the positive integers up to some positive integer `k` (referred to as small numbers) all appear
 infinitely often in the given sequence while all larger positive integers appear only finitely
 often and then that the sequence eventually alternates between small numbers and larger integers.
 A further detailed analysis of the eventual behavior of the sequence ends up showing that the
-sequence of small numbers is eventually periodic with period at most $k$ (in fact exactly $k$).
+sequence of small numbers is eventually periodic with period at most `k` (in fact exactly `k`).
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ def Condition (a : ℕ → ℕ) (N : ℕ) : Prop :=
 /-- The property of a sequence being eventually periodic. -/
 def EventuallyPeriodic (b : ℕ → ℕ) : Prop := ∃ p M, 0 < p ∧ ∀ m, M ≤ m → b (m + p) = b m
 
-/-! ### Definitions and lemmas about the sequence that do not actually need the condition of
+/-! ## Definitions and lemmas about the sequence that do not actually need the condition of
 the problem -/
 
 /-- A number greater than any of the initial terms `a 0` through `a N` (otherwise arbitrary). -/
@@ -94,7 +94,7 @@ lemma map_add_one_range (p : ℕ → Prop) [DecidablePred p] (n : ℕ) (h0 : ¬ 
 
 namespace Condition
 
-/-! ### The basic structure of the sequence, eventually alternating small and large numbers -/
+/-! ## The basic structure of the sequence, eventually alternating small and large numbers -/
 
 variable {a : ℕ → ℕ} {N : ℕ} (hc : Condition a N)
 include hc
@@ -237,7 +237,7 @@ lemma empty_consecutive_apply_ge_M : {i | M a N ≤ a i ∧ M a N ≤ a (i + 1)}
   rw [← card_t_eq_card_t'] at ht'
   have ht'inj : Set.InjOn a t := by
     refine (hc.injOn_setOfPred_apply_add_one_eq_of_M_le hi1).mono ?_
-    simp_all [t, t']
+    simp [t]
   have card_image_eq_card_t : #(Finset.image a t) = #t := Finset.card_image_of_injOn ht'inj
   have card_image_lt_M : #(Finset.image a t) < M a N := by
     refine (Finset.card_le_card (t := Finset.Ico 1 (M a N)) ?_).trans_lt ?_
@@ -307,7 +307,7 @@ lemma infinite_setOfPred_apply_eq_anti {j k : ℕ} (hj : 0 < j) (hk : {i | a i =
 @[deprecated (since := "2026-07-09")]
 alias infinite_setOf_apply_eq_anti := infinite_setOfPred_apply_eq_anti
 
-/-! ### The definitions of small, medium and big numbers and the eventual alternation -/
+/-! ## The definitions of small, medium and big numbers and the eventual alternation -/
 
 variable (a)
 
@@ -649,7 +649,7 @@ lemma small_apply_sub_one_of_apply_eq_of_apply_big_of_N'_le {i j : ℕ} (hj : a 
   have hj' : j ∈ {t | a t = a i} := by simpa using hj
   (hc.setOfPred_apply_eq_of_apply_big_of_N'_le h hN' ▸ hj').2.1
 
-/-! ### The main lemmas leading to the required result -/
+/-! ## The main lemmas leading to the required result -/
 
 /-- Lemma 1 from the informal solution. -/
 lemma apply_add_one_eq_card_small_le_card_eq {i : ℕ} (hi : N' a N < i) (hib : Big a (a i)) :

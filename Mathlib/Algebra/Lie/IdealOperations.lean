@@ -17,10 +17,10 @@ define solvability / nilpotency of a Lie algebra via the derived / lower-central
 
 ## Main definitions
 
-  * `LieSubmodule.hasBracket`
-  * `LieSubmodule.lieIdeal_oper_eq_linear_span`
-  * `LieIdeal.map_bracket_le`
-  * `LieIdeal.comap_bracket_le`
+* `LieSubmodule.hasBracket`
+* `LieSubmodule.lieIdeal_oper_eq_linear_span`
+* `LieIdeal.map_bracket_le`
+* `LieIdeal.comap_bracket_le`
 
 ## Notation
 
@@ -34,7 +34,6 @@ lie algebra, ideal operation
 -/
 
 public section
-
 
 universe u v w w₁ w₂
 
@@ -291,8 +290,7 @@ theorem map_comap_bracket_eq {J₁ J₂ : LieIdeal R L'} (h : f.IsIdealMorphism)
 theorem comap_bracket_incl {I₁ I₂ : LieIdeal R L} :
     ⁅comap I.incl I₁, comap I.incl I₂⁆ = comap I.incl ⁅I ⊓ I₁, I ⊓ I₂⁆ := by
   conv_rhs =>
-    congr
-    next => skip
+    enter [2]
     rw [← I.incl_idealRange]
   rw [comap_bracket_eq]
   · simp

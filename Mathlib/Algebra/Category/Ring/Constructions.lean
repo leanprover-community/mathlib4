@@ -20,6 +20,7 @@ import Mathlib.RingTheory.FreeCommRing
 # Constructions of (co)limits in `CommRingCat`
 
 In this file we provide the explicit (co)cones for various (co)limits in `CommRingCat`, including
+
 * tensor product is the pushout
 * tensor product over `ℤ` is the binary coproduct
 * `ℤ` is the initial object
@@ -27,7 +28,6 @@ In this file we provide the explicit (co)cones for various (co)limits in `CommRi
 * Cartesian product is the product
 * arbitrary direct product of a family of rings is the product object (Pi object)
 * `RingHom.eqLocus` is the equalizer
-
 -/
 
 @[expose] public section
@@ -107,8 +107,8 @@ def pushoutCoconeIsColimit : Limits.IsColimit (pushoutCocone R A B) :=
       rw [this]
     apply Algebra.TensorProduct.ext'
     intro a b
-    simp only [f', g', ← eq1, pushoutCocone_pt, ← eq2, AlgHom.toRingHom_eq_coe,
-      Algebra.TensorProduct.productMap_apply_tmul, AlgHom.coe_mk]
+    simp only [f', g', ← eq1, pushoutCocone_pt, ← eq2, Algebra.TensorProduct.productMap_apply_tmul,
+      AlgHom.coe_mk]
     change _ = h (a ⊗ₜ 1) * h (1 ⊗ₜ b)
     rw [← h.hom.map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
     rfl
@@ -147,9 +147,8 @@ lemma isPushout_iff_isPushout {R S : Type u} [CommRing R] [CommRing S] [Algebra 
     congr($((CommRingCat.isPushout_tensorProduct R R' S).inl_isoPushout_hom).hom r)
   have h3 (x : R') := congr($h.inl_isoPushout_inv x)
   dsimp only [hom_comp, RingHom.coe_comp, Function.comp_apply, hom_ofHom] at h3
-  let e' : R' ⊗[R] S ≃ₐ[R'] S' := {
-    __ := e
-    commutes' r := by simp [Iso.commRingCatIsoToRingEquiv, h2, e, h3] }
+  let e' : R' ⊗[R] S ≃ₐ[R'] S' := .ofCommutes e fun r ↦ by
+    simp [Iso.commRingCatIsoToRingEquiv, h2, e, h3]
   refine Algebra.IsPushout.of_equiv e' ?_
   ext s
   have h1 : (CommRingCat.isPushout_tensorProduct R R' S).isoPushout.hom
@@ -178,7 +177,7 @@ lemma closure_range_union_range_eq_top_of_isPushout
   let e := ((isPushout_tensorProduct R A B).isoIsPushout A B H).commRingCatIsoToRingEquiv
   rw [← Subring.comap_map_eq_self_of_injective e.symm.injective (.closure _), RingHom.map_closure,
     ← top_le_iff, ← Subring.map_le_iff_le_comap, Set.image_union]
-  simp only [AlgHom.toRingHom_eq_coe, ← Set.range_comp, ← RingHom.coe_comp]
+  simp only [← Set.range_comp, ← RingHom.coe_comp]
   rw [← hom_comp, ← hom_comp, IsPushout.inl_isoIsPushout_inv, IsPushout.inr_isoIsPushout_inv,
     hom_ofHom, hom_ofHom]
   exact le_top.trans (Algebra.TensorProduct.closure_range_union_range_eq_top R A B).ge
@@ -211,7 +210,7 @@ set_option backward.isDefEq.respectTransparency false in
 def coproductCoconeIsColimit : IsColimit (coproductCocone A B) where
   desc (s : BinaryCofan A B) :=
     ofHom (Algebra.TensorProduct.lift s.inl.hom.toIntAlgHom s.inr.hom.toIntAlgHom
-      (fun _ _ => by apply Commute.all)).toRingHom
+      (fun _ _ => by apply Commute.all))
   fac (s : BinaryCofan A B) := fun ⟨j⟩ => by cases j <;> ext a <;> simp
   uniq (s : BinaryCofan A B) := by
     rintro ⟨m : A ⊗[ℤ] B →+* s.pt⟩ hm
@@ -231,7 +230,6 @@ def coproductColimitCocone : Limits.ColimitCocone (pair A B) :=
   ⟨_, coproductCoconeIsColimit A B⟩
 
 end BinaryCoproduct
-
 
 section Terminal
 
@@ -283,15 +281,13 @@ variable (A B : CommRingCat.{u})
 def prodFan : BinaryFan A B :=
   BinaryFan.mk (CommRingCat.ofHom <| RingHom.fst A B) (CommRingCat.ofHom <| RingHom.snd A B)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The product in `CommRingCat` is the Cartesian product. -/
 def prodFanIsLimit : IsLimit (prodFan A B) where
   lift c := ofHom <| RingHom.prod (c.π.app ⟨WalkingPair.left⟩).hom (c.π.app ⟨WalkingPair.right⟩).hom
   fac c j := by
     ext
-    rcases j with ⟨⟨⟩⟩ <;>
-    simp only [pair_obj_left, prodFan_pt, BinaryFan.π_app_left, BinaryFan.π_app_right] <;> rfl
+    rcases j with ⟨⟨⟩⟩ <;> rfl
   uniq s m h := by
     ext x
     change m x = (BinaryFan.fst s x, BinaryFan.snd s x)
@@ -319,7 +315,7 @@ def piFan : Fan R :=
 The categorical product of rings is the Cartesian product of rings.
 -/
 def piFanIsLimit : IsLimit (piFan R) where
-  lift s := ofHom <| RingHom.pi fun i ↦ (s.π.1 ⟨i⟩).hom
+  lift s := ofHom <| RingHom.pi fun i ↦ (s.π.app ⟨i⟩).hom
   fac s i := by rfl
   uniq _ _ h := hom_ext <| DFunLike.ext _ _ fun x ↦ funext fun i ↦
     congr($(h ⟨i⟩).hom x)
@@ -472,7 +468,7 @@ def pullbackConeIsLimit (f : A ⟶ C) (g : B ⟶ C) :
     rfl
   · intro s m e₁ e₂
     refine hom_ext <| RingHom.ext fun (x : s.pt) => Subtype.ext ?_
-    change (m x).1 = (_, _)
+    change (m x).val = (_, _)
     have eq1 := (congr_arg (fun f : s.pt →+* A => f x) (congrArg Hom.hom e₁) :)
     have eq2 := (congr_arg (fun f : s.pt →+* B => f x) (congrArg Hom.hom e₂) :)
     rw [← eq1, ← eq2]

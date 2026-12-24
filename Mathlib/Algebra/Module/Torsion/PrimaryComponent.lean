@@ -12,15 +12,14 @@ public import Mathlib.RingTheory.DedekindDomain.Factorization
 
 Let `A` be a commutative ring and `I`, an ideal of `A`.
 Given an `A`-Module `M` it's `I`-primary component is defined as
-  $$M(I) := \bigcup_{i : \mathbb{N}} \text{torsionBySet A  M }  I ^ i.$$
+  $$`M(I) := \bigcup_{i : \mathbb{N}} \text{torsionBySet A  M }  I ^ i.`
 
 For `P : HeightOneSpectrum A`, the main result of this file is that
-  $$M \cong \bigoplus_{P} M(P).$$
+  $$`M \cong \bigoplus_{P} M(P).`
 
 ## Main definitions
 
 * `Ideal.primaryComponent` : The `I`-primary component of an `A`-module `M`.
-
 -/
 
 @[expose] public section
@@ -110,7 +109,7 @@ theorem primaryComponent_sup (N₁ N₂ : Submodule A M) (hD : Disjoint N₁ N�
     (primaryComponent ↥(N₁ ⊔ N₂) I).map (N₁ ⊔ N₂).subtype =
     (primaryComponent N₁ I).map N₁.subtype ⊔ (primaryComponent N₂ I).map N₂.subtype := by
   ext x
-  simp_all only [mem_map, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
+  simp only [mem_map, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
     Subtype.forall, subtype_apply, Subtype.exists, SetLike.mk_smul_mk, mk_eq_zero, exists_and_left,
     exists_prop, exists_eq_right_right, Submodule.mem_sup]
   constructor
@@ -145,7 +144,7 @@ theorem iSup_primaryComponent_eq_top (h : IsTorsion A M) :
   have ha0 : span {a} ≠ ⊥ := by simpa using nonZeroDivisors.ne_zero ha
   rw [← iInf_maxPowDividing_eq ha0] at hmem
   let : Fintype (mulSupport fun v : HeightOneSpectrum A => v.maxPowDividing (span {a})) :=
-    Finite.fintype (hasFiniteMulSupport ha0)
+    Finite.fintype (hasFiniteMulSupport (span {a}))
   let S := (mulSupport fun v : HeightOneSpectrum A => v.maxPowDividing (span {a})).toFinset
   have : (⨅ i : HeightOneSpectrum A, i.maxPowDividing (span {a})) =
       (⨅ i ∈ S, i.maxPowDividing (span {a})) := by
@@ -160,13 +159,13 @@ theorem iSup_primaryComponent_eq_top (h : IsTorsion A M) :
     fun r hr s hs hrs ↦ (isCoprime_pow_of_ne _ _ hrs _ _).sup_eq
   rw [this, ← iSup_torsionBySet_ideal_eq_torsionBySet_iInf hPairwise] at hmem
   revert x
-  rw [← IsConcreteLE.le_iff]
+  rw [← le_iff_mem_imp_mem]
   refine iSup_mono (fun P x hxmem ↦ ?_)
   by_cases hPS : P ∈ S
   · simp_all only [mem_nonZeroDivisors_iff_ne_zero, ne_eq, mem_toFinset, mem_mulSupport,
       one_eq_top, primaryComponent_mem, mem_torsionBySet_iff, SetLike.coe_sort_coe,
       Subtype.forall, iSup_pos, S]
-    exact ⟨(Associates.mk P.asIdeal).count (Associates.mk (span {a})).factors, fun _ b ↦ hxmem _ b⟩
+    exact ⟨multiplicity P.asIdeal (span {a}), fun _ b ↦ hxmem _ b⟩
   · simp_all
 
 variable (A M) in

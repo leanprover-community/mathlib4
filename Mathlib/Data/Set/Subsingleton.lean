@@ -15,7 +15,6 @@ Defines the predicate `Subsingleton s : Prop`, saying that `s` has at most one e
 
 Also defines `Nontrivial s : Prop` : the predicate saying that `s` has at least two distinct
 elements.
-
 -/
 
 @[expose] public section
@@ -26,7 +25,7 @@ universe u v
 
 namespace Set
 
-/-! ### Subsingleton -/
+/-! ## Subsingleton -/
 
 section Subsingleton
 
@@ -143,7 +142,7 @@ theorem _root_.ExistsUnique.setSubsingleton {α : Type*} {p : α → Prop} (h : 
 
 end Subsingleton
 
-/-! ### Nontrivial -/
+/-! ## Nontrivial -/
 
 section Nontrivial
 
@@ -176,7 +175,7 @@ theorem Nontrivial.mono (hs : s.Nontrivial) (hst : s ⊆ t) : t.Nontrivial :=
   ⟨x, hst hx, y, hst hy, hxy⟩
 
 theorem nontrivial_pair {x y} (hxy : x ≠ y) : ({x, y} : Set α).Nontrivial :=
-  ⟨x, mem_insert _ _, y, mem_insert_of_mem _ (mem_singleton _), hxy⟩
+  ⟨x, mem_insert_self _ _, y, mem_insert_of_mem _ (mem_singleton _), hxy⟩
 
 theorem nontrivial_of_pair_subset {x y} (hxy : x ≠ y) (h : {x, y} ⊆ s) : s.Nontrivial :=
   (nontrivial_pair hxy).mono h
@@ -328,7 +327,7 @@ theorem univ_set_eq_singleton_empty_iff : @Set.univ (Set α) = {∅} ↔ IsEmpty
 end Nontrivial
 section Monotonicity
 
-/-! ### Monotonicity on singletons -/
+/-! ## Monotonicity on singletons -/
 
 variable {α : Type u} {β : Type v} {a : α} {s : Set α} [Preorder α] [Preorder β] (f : α → β)
 
