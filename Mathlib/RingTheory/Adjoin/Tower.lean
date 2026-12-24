@@ -106,7 +106,7 @@ theorem exists_subalgebra_of_fg (hAC : (⊤ : Subalgebra A C).FG) (hBC : (⊤ : 
     rw [span_mul_span, span_le, coe_insert]
     rintro _ ⟨yi, rfl | hyi, yj, rfl | hyj, rfl⟩ <;> dsimp
     · rw [mul_one]
-      exact subset_span (Set.mem_insert _ _)
+      exact subset_span (Set.mem_insert_self _ _)
     · rw [one_mul]
       exact subset_span (Set.mem_insert_of_mem _ hyj)
     · rw [mul_one]

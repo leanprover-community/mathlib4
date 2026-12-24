@@ -47,23 +47,23 @@ The theorems `fderivWithin_derivWithin` and `fderiv_deriv` show that the
 one-dimensional derivatives coincide with the general Fréchet derivatives.
 
 We also show the existence and compute the derivatives of:
-  * constants
-  * the identity function
-  * linear maps (in `Linear.lean`)
-  * addition (in `Add.lean`)
-  * sum of finitely many functions (in `Add.lean`)
-  * negation (in `Add.lean`)
-  * subtraction (in `Add.lean`)
-  * star (in `Star.lean`)
-  * multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
-  * multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
-  * powers of a function (in `Pow.lean` and `ZPow.lean`)
-  * inverse `x → x⁻¹` (in `Inv.lean`)
-  * division (in `Inv.lean`)
-  * composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
-  * composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
-  * inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
-  * polynomials (in `Polynomial.lean`)
+* constants
+* the identity function
+* linear maps (in `Linear.lean`)
+* addition (in `Add.lean`)
+* sum of finitely many functions (in `Add.lean`)
+* negation (in `Add.lean`)
+* subtraction (in `Add.lean`)
+* star (in `Star.lean`)
+* multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
+* multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
+* powers of a function (in `Pow.lean` and `ZPow.lean`)
+* inverse `x → x⁻¹` (in `Inv.lean`)
+* division (in `Inv.lean`)
+* composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
+* composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
+* inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
+* polynomials (in `Polynomial.lean`)
 
 For most binary operations we also define `const_op` and `op_const` theorems for the cases when
 the first or second argument is a constant. This makes writing chains of `HasDerivAt`'s easier,

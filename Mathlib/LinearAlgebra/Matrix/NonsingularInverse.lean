@@ -45,7 +45,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 
