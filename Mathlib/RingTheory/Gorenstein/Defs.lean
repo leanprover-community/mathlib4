@@ -62,6 +62,8 @@ class IsGorensteinRing : Prop extends IsNoetherianRing R where
   isGorensteinLocalRing_localization (p : Ideal R) [p.IsPrime] :
     IsGorensteinLocalRing (Localization.AtPrime p)
 
+attribute [instance low] IsGorensteinRing.isGorensteinLocalRing_localization
+
 lemma isGorensteinRing_iff [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ (p : Ideal R) [p.IsPrime], IsGorensteinLocalRing (Localization.AtPrime p) :=
   ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
