@@ -1084,14 +1084,24 @@ namespace Manifold
 
 open Bundle PrettyPrinter Delaborator SubExpr
 
-/-- Delaborator for `fun _ => TotalSpace.mk' ..` using the `T%` elaborator. -/
-@[scoped delab lam] meta def delabLamTPercent : Delab := do
+meta def _root_.Lean.Expr.getApp : Expr → Expr
+| .app f _ => f
+| e => e
+
+meta def _root_.Lean.PrettyPrinter.Delaborator.SubExpr.withFn
+    {α : Type} {m : Type → Type} [Monad m] [MonadReaderOf SubExpr m]
+    [MonadWithReaderOf SubExpr m] (x : m α) : m α := do
+  let e ← getExpr
+  let newPos := (← getPos).pushAppFn
+  withTheReader SubExpr (fun cfg => { cfg with expr := e.getApp, pos := newPos }) x
+
+/-- Delaborator for `fun _ ↦ TotalSpace.mk' ..` using the `T%` elaborator.
+Supports parametrised families of sections; is not 100% bug-free yet! -/
+@[delab lam] public meta def delabLamTPercent : Delab := do
   whenPPOption getPPNotation do
   let .lam n _ b _ ← getExpr | failure
   guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-  let σe := b.getAppArgs[4]!.getAppFn
-  guard σe.isFVar
-  let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
+  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
   -- TODO: this always adds parentheses; find a more parsimonious way!
   `((T% $σs)) >>= annotateGoToSyntaxDef
 
