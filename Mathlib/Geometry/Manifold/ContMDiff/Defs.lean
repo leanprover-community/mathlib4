@@ -764,7 +764,7 @@ theorem contMDiffWithinAt_iff_contMDiffOn_nhds
     ContMDiffWithinAt I I' n f s x ↔ ∃ u ∈ 𝓝[insert x s] x, ContMDiffOn I I' n f u := by
   -- WLOG, `x ∈ s`, otherwise we add `x` to `s`
   wlog hxs : x ∈ s generalizing s
-  · rw [← contMDiffWithinAt_insert_self, this (mem_insert _ _), insert_idem]
+  · rw [← contMDiffWithinAt_insert_self, this (mem_insert_self _ _), insert_idem]
   rw [insert_eq_of_mem hxs]
   -- The `←` implication is trivial
   refine ⟨fun h ↦ ?_, fun ⟨u, hmem, hu⟩ ↦
@@ -845,7 +845,7 @@ theorem contMDiffWithinAt_iff_contMDiffWithinAt_nhdsWithin
     [IsManifold I n M] [IsManifold I' n M'] (hn : n ≠ ∞) :
     ContMDiffWithinAt I I' n f s x ↔
       ∀ᶠ x' in 𝓝[insert x s] x, ContMDiffWithinAt I I' n f s x' := by
-  refine ⟨?_, fun h ↦ mem_of_mem_nhdsWithin (mem_insert x s) h⟩
+  refine ⟨?_, fun h ↦ mem_of_mem_nhdsWithin (mem_insert_self x s) h⟩
   rw [contMDiffWithinAt_iff_contMDiffOn_nhds hn]
   rintro ⟨u, hu, h⟩
   filter_upwards [hu, eventually_mem_nhdsWithin_iff.mpr hu] with x' h'x' hx'

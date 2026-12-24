@@ -72,7 +72,7 @@ lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
   rw [← Ideal.mk_ker (I := I.ideal _)]
   change RingHom.ker (Spec.map φ ≫ _).appTop.hom = (RingHom.ker φ.hom).comap _
   rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv, RingHom.comap_ker,
-    Iso.commRingCatIsoToRingEquiv_toRingHom, ← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
+    Iso.toRingHom_commRingCatIsoToRingEquiv, ← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
   congr 2
   simp only [Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Category.assoc,
     Scheme.ΓSpecIso_naturality, Scheme.Opens.topIso_hom]
@@ -429,13 +429,13 @@ private lemma glueDataObjIso_hom_restrict (U : X.affineOpens) :
     (I.glueDataObjIso U).hom ≫ I.gluedTo ∣_ ↑U = I.glueDataObjι U := by
   rw [← cancel_mono U.val.ι]; simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsPreimmersion I.gluedTo := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsPreimmersion)
-    _ (iSup_affineOpens_eq_top X)]
+  rw [← isPreimmersion_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isPreimmersion) _
+      (iSup_affineOpens_eq_top X)]
   intro U
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsPreimmersion (I.glueDataObjIso U).hom,
-    glueDataObjIso_hom_restrict]
+  rw [← MorphismProperty.cancel_left_of_respectsIso isPreimmersion (I.glueDataObjIso U).hom,
+    glueDataObjIso_hom_restrict, isPreimmersion_apply]
   infer_instance
 
 private instance : QuasiCompact I.gluedTo :=
@@ -565,7 +565,7 @@ lemma ker_subschemeι_app (U : X.affineOpens) :
       I.subscheme.presheaf.mapIso (eqToIso (by simp)).op
   change RingHom.ker (e.commRingCatIsoToRingEquiv.toRingHom.comp
     (Ideal.Quotient.mk (I.ideal U))) = _
-  rw [RingEquiv.toRingHom_eq_coe, RingHom.ker_equiv_comp, Ideal.mk_ker]
+  rw [RingHom.ker_equiv_comp, Ideal.mk_ker]
 
 @[simp]
 lemma ker_subschemeι : I.subschemeι.ker = I := by

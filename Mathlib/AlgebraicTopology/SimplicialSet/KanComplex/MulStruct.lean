@@ -51,7 +51,7 @@ def equiv₀ : X.PtSimplex 0 x ≃ X _⦋0⦌ where
 lemma map_eq_const_equiv₀ (s : X.PtSimplex 0 x) :
     s.map = const (equiv₀ _ s) := by
   obtain ⟨y, rfl⟩ := (equiv₀ _).symm.surjective s
-  simp
+  simp [yonedaEquiv_symm_zero]
 
 @[reassoc]
 lemma comp_map_eq_const

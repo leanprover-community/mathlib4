@@ -193,7 +193,7 @@ lemma continuous_prodMk_const : Continuous fun p : X × C(Y, Z) ↦ prodMk (cons
   obtain ⟨V, W, hV, hW, hrV, hKW, hVW⟩ := generalized_tube_lemma (isCompact_singleton (x := r))
     (hK.image f.continuous) hU (by simpa [Set.subset_def])
   refine Filter.eventually_of_mem (prod_mem_nhds (hV.mem_nhds (by simpa using hrV))
-    (ContinuousMap.eventually_mapsTo hK hW (Set.mapsTo_iff_image_subset.mpr hKW))) ?_
+    (ContinuousMap.eventually_mapsTo hK hW (.of_image_subset hKW))) ?_
   rintro ⟨r', f'⟩ ⟨hr'V, hf'⟩ x hxK
   exact hVW (Set.mk_mem_prod hr'V (hf' hxK))
 
@@ -351,7 +351,7 @@ instance [RegularSpace Y] : RegularSpace C(X, Y) :=
     intro K hK U hU hf
     rcases (hK.image f.continuous).exists_isOpen_closure_subset (hU.mem_nhdsSet.2 hf.image_subset)
       with ⟨V, hVo, hKV, hVU⟩
-    filter_upwards [mem_lift' (eventually_mapsTo hK hVo (mapsTo_iff_image_subset.2 hKV))] with g hg
+    filter_upwards [mem_lift' (eventually_mapsTo hK hVo (.of_image_subset hKV))] with g hg
     refine ((isClosed_setOfPred_mapsTo isClosed_closure K).closure_subset ?_).mono_right hVU
     exact closure_mono (s := {f : C(X, Y) | MapsTo f K V})
       (fun _ h ↦ h.mono_right subset_closure) hg

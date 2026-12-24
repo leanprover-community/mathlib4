@@ -469,8 +469,11 @@ theorem isNontrivial_valuation_valuationSubring_iff :
     v.valuationSubring.valuation.IsNontrivial ↔ v.IsNontrivial :=
   (isEquiv_valuation_valuationSubring v).isNontrivial_iff.symm
 
-lemma valuationSubring.integers : v.Integers v.valuationSubring :=
-  Valuation.integer.integers _
+lemma valuationSubring.isIntegers : v.IsIntegers v.valuationSubring :=
+  Valuation.integer.isIntegers _
+
+@[deprecated (since := "2026-12-17")]
+alias valuationSubring.integers := valuationSubring.isIntegers
 
 @[simp]
 theorem valuationSubring_eq_top_iff : v.valuationSubring = ⊤ ↔ ¬ v.IsNontrivial := by

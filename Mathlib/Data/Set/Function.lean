@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Prod
 public import Mathlib.Data.Set.Restrict
+public import Mathlib.Tactic.ToFun
 
 /-!
 # Functions over sets
@@ -113,12 +114,14 @@ section MapsTo
 theorem mapsTo_iff_image_subset : MapsTo f s t ↔ f '' s ⊆ t :=
   image_subset_iff.symm
 
-theorem MapsTo.subset_preimage (hf : MapsTo f s t) : s ⊆ f ⁻¹' t := hf
+alias ⟨MapsTo.image_subset, MapsTo.of_image_subset⟩ := mapsTo_iff_image_subset
 
 theorem mapsTo_iff_subset_preimage : MapsTo f s t ↔ s ⊆ f ⁻¹' t := Iff.rfl
 
+alias ⟨MapsTo.subset_preimage, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
+
 theorem mapsTo_prodMap_diagonal : MapsTo (Prod.map f f) (diagonal α) (diagonal β) :=
-  mapsTo_iff_subset_preimage.mpr <| diagonal_subset_iff.2 fun _ => rfl
+  .of_subset_preimage <| diagonal_subset_iff.2 fun _ => rfl
 
 @[simp]
 theorem mapsTo_singleton {x : α} : MapsTo f {x} t ↔ f x ∈ t :=
@@ -132,10 +135,7 @@ theorem mapsTo_empty (f : α → β) (t : Set β) : MapsTo f ∅ t :=
 
 /-- If `f` maps `s` to `t` and `s` is non-empty, `t` is non-empty. -/
 theorem MapsTo.nonempty (h : MapsTo f s t) (hs : s.Nonempty) : t.Nonempty :=
-  (hs.image f).mono (mapsTo_iff_image_subset.mp h)
-
-theorem MapsTo.image_subset (h : MapsTo f s t) : f '' s ⊆ t :=
-  mapsTo_iff_image_subset.1 h
+  (hs.image f).mono h.image_subset
 
 theorem MapsTo.congr (h₁ : MapsTo f₁ s t) (h : EqOn f₁ f₂ s) : MapsTo f₂ s t := fun _ hx =>
   h hx ▸ h₁ hx
@@ -154,6 +154,31 @@ theorem mapsTo_id (s : Set α) : MapsTo id s s := fun _ => id
 theorem MapsTo.iterate {f : α → α} {s : Set α} (h : MapsTo f s s) : ∀ n, MapsTo f^[n] s s
   | 0 => fun _ => id
   | n + 1 => h.comp (MapsTo.iterate h n)
+
+theorem MapsTo.restrict_comp_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) :
+    hg.restrict g t p ∘ hf.restrict f s t = (hg.comp hf).restrict (g ∘ f) s p := rfl
+
+@[to_fun restrict_fun_comp]
+theorem MapsTo.restrict_comp {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) :
+    (hg.comp hf).restrict (g ∘ f) s s = id := by
+  ext v
+  simp [hfg.left v.property]
+
+@[simp]
+theorem MapsTo.restrict_comp_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) : hg.restrict g t s ∘ hf.restrict f s t = id :=
+  hf.restrict_comp hg hfg
+
+theorem MapsTo.restrict_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) (v : s) :
+    hg.restrict g t p (hf.restrict f s t v) = (hg.comp hf).restrict (g ∘ f) s p v := rfl
+
+@[simp]
+theorem MapsTo.restrict_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) (v : s) :
+    hg.restrict g t s (hf.restrict f s t v) = v := by
+  rw [← (hg.restrict g t s).comp_apply, hf.restrict_comp_restrict_of_invOn hg hfg]
+  rfl
 
 theorem MapsTo.iterate_restrict {f : α → α} {s : Set α} (h : MapsTo f s s) (n : ℕ) :
     (h.restrict f s s)^[n] = (h.iterate n).restrict _ _ _ := by

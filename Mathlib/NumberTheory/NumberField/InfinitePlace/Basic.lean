@@ -237,17 +237,26 @@ theorem disjoint_isReal_isComplex :
   Set.disjoint_iff.2 <| fun _ hw ↦ not_isReal_iff_isComplex.2 hw.2 hw.1
 
 /-- The real embedding associated to a real infinite place. -/
-noncomputable def embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
+noncomputable def embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) : K →+* ℝ :=
   ComplexEmbedding.IsReal.embedding (isReal_iff.mp hw)
 
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal := embeddingOfIsReal
+
 @[simp]
-theorem embedding_of_isReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ((embedding_of_isReal hw) x : ℂ) = (embedding w) x :=
+theorem embeddingOfIsReal_apply {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ((embeddingOfIsReal hw) x : ℂ) = (embedding w) x :=
   ComplexEmbedding.IsReal.coe_embedding_apply (isReal_iff.mp hw) x
 
-theorem norm_embedding_of_isReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
-    ‖embedding_of_isReal hw x‖ = w x := by
-  rw [← norm_embedding_eq, ← embedding_of_isReal_apply hw, Complex.norm_real]
+@[deprecated (since := "2026-12-21")]
+alias embedding_of_isReal_apply := embeddingOfIsReal_apply
+
+theorem norm_embeddingOfIsReal {w : InfinitePlace K} (hw : IsReal w) (x : K) :
+    ‖embeddingOfIsReal hw x‖ = w x := by
+  rw [← norm_embedding_eq, ← embeddingOfIsReal_apply hw, Complex.norm_real]
+
+@[deprecated (since := "2026-12-21")]
+alias norm_embedding_of_isReal := norm_embeddingOfIsReal
 
 @[simp]
 theorem isReal_of_mk_isReal {φ : K →+* ℂ} (h : IsReal (mk φ)) :
@@ -396,7 +405,7 @@ theorem _root_.NumberField.is_primitive_element_of_infinitePlace_lt {x : 𝓞 K}
   rw [Field.primitive_element_iff_algHom_eq_of_eval ℚ ℂ ?_ _ w.embedding.toRatAlgHom]
   · intro ψ hψ
     have h : 1 ≤ w x := one_le_of_lt_one h₁ h₂
-    have main : w = InfinitePlace.mk ψ.toRingHom := by
+    have main : w = InfinitePlace.mk ψ := by
       simp only [RingHom.toRatAlgHom_apply] at hψ
       rw [← norm_embedding_eq, hψ] at h
       contrapose! h
@@ -411,8 +420,7 @@ theorem _root_.NumberField.is_primitive_element_of_infinitePlace_lt {x : 𝓞 K}
       have : (embedding w x).im = 0 := by
         rw [← Complex.conj_eq_iff_im]
         have := congr($h' x)
-        simp only [ComplexEmbedding.conjugate_coe_eq, AlgHom.toRingHom_eq_coe,
-          RingHom.coe_coe] at this
+        simp only [ComplexEmbedding.conjugate_coe_eq] at this
         rw [this]
         exact hψ.symm
       rwa [← norm_embedding_eq, ← Complex.re_add_im (embedding w x), this, Complex.ofReal_zero,

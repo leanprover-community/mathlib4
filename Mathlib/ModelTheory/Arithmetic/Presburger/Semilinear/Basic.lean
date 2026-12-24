@@ -249,7 +249,8 @@ public lemma IsLinearSet.exists_fg_eq_subtypeVal (hs : IsLinearSet s) :
     ∃ (P : AddSubmonoid M) (s' : Set P), IsAddFG P ∧ IsLinearSet s' ∧ s = Subtype.val '' s' := by
   rcases hs with ⟨a, t, ht, rfl⟩
   refine ⟨_, _, (isAddFG_iff_finite).2 ⟨insert a t, ht.insert a, rfl⟩,
-    ⟨⟨_, mem_closure_of_mem (mem_insert a t)⟩, _, ht.preimage Subtype.val_injective.injOn, rfl⟩, ?_⟩
+    ⟨⟨_, mem_closure_of_mem (mem_insert_self a t)⟩, _,
+      ht.preimage Subtype.val_injective.injOn, rfl⟩, ?_⟩
   rw [← coe_subtype, image_vadd_distrib, subtype_apply, ← coe_map, AddMonoidHom.map_mclosure]
   congr
   ext x

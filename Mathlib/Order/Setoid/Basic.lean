@@ -238,9 +238,12 @@ def map_of_le {s t : Setoid α} (h : s ≤ t) : Quotient s → Quotient t :=
 
 /-- The map from the quotient of the infimum of a set of setoids into the quotient
 by an element of this set. -/
-def map_sInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
+def mapSInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
     Quotient (sInf S) → Quotient s :=
   Setoid.map_of_le fun _ _ a ↦ a s h
+
+@[deprecated (since := "2026-12-21")]
+alias map_sInf := mapSInf
 
 /-- The quotient by the trivial equivalence relation is equivalent to the original space. -/
 def quotientTrivialEquiv (s : Setoid α) (h : ∀ ⦃x y⦄, s x y → x = y) : Quotient s ≃ α where
