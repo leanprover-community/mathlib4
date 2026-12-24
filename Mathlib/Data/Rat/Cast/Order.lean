@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Order.Interval.Set.OrderEmbedding
 public import Mathlib.Tactic.Positivity.Core
 
 /-!
@@ -15,7 +16,7 @@ public import Mathlib.Tactic.Positivity.Core
 
 @[expose] public section
 
-variable {F ι α β : Type*}
+variable {α : Type*}
 
 namespace Rat
 variable {p q : ℚ}

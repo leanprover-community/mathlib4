@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Analysis.Normed.Group.Rat
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.Topology.MetricSpace.DilationEquiv
+
 import Mathlib.Analysis.Normed.MulAction
 
 /-!
@@ -17,9 +18,9 @@ import Mathlib.Analysis.Normed.MulAction
 In this file we continue building the theory of normed division rings and fields.
 
 Some useful results that relate the topology of the normed field to the discrete topology include:
+
 * `discreteTopology_or_nontriviallyNormedField`
 * `discreteTopology_of_bddAbove_range_norm`
-
 -/
 
 @[expose] public section
@@ -41,16 +42,16 @@ as a `DilationEquiv` of a normed division ring. -/
 @[simps!]
 def DilationEquiv.mulLeft (a : α) (ha : a ≠ 0) : α ≃ᵈ α where
   toEquiv := Equiv.mulLeft₀ a ha
-  edist_eq' := ⟨‖a‖₊, nnnorm_ne_zero_iff.2 ha, fun x y ↦ by
-    simp [edist_nndist, nndist_eq_nnnorm, ← mul_sub]⟩
+  edist_eq' := ⟨‖a‖₊, nnNorm_ne_zero_iff.2 ha, fun x y ↦ by
+    simp [eDist_nnDist, nnDist_eq_nnNorm, ← mul_sub]⟩
 
 /-- Multiplication by a nonzero element `a` on the right
 as a `DilationEquiv` of a normed division ring. -/
 @[simps!]
 def DilationEquiv.mulRight (a : α) (ha : a ≠ 0) : α ≃ᵈ α where
   toEquiv := Equiv.mulRight₀ a ha
-  edist_eq' := ⟨‖a‖₊, nnnorm_ne_zero_iff.2 ha, fun x y ↦ by
-    simp [edist_nndist, nndist_eq_nnnorm, ← sub_mul, ← mul_comm (‖a‖₊)]⟩
+  edist_eq' := ⟨‖a‖₊, nnNorm_ne_zero_iff.2 ha, fun x y ↦ by
+    simp [eDist_nnDist, nnDist_eq_nnNorm, ← sub_mul, ← mul_comm (‖a‖₊)]⟩
 
 namespace Filter
 
@@ -245,10 +246,12 @@ section Densely
 
 variable (α) [DenselyNormedField α]
 
-theorem denseRange_nnnorm : DenseRange (nnnorm : α → ℝ≥0) :=
+theorem denseRange_nnNorm : DenseRange (nnNorm : α → ℝ≥0) :=
   dense_of_exists_between fun _ _ hr =>
-    let ⟨x, h⟩ := exists_lt_nnnorm_lt α hr
+    let ⟨x, h⟩ := exists_lt_nnNorm_lt α hr
     ⟨‖x‖₊, ⟨x, rfl⟩, h⟩
+
+@[deprecated (since := "2026-10-31")] alias denseRange_nnnorm := denseRange_nnNorm
 
 end Densely
 

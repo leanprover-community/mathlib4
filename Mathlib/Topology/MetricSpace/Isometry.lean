@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Sum
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 /-!
@@ -29,7 +28,7 @@ noncomputable section
 
 universe u v w
 
-variable {F G H I ι : Type*} {X α δ : Type u} {Y β τ : Type v} {Z γ ζ : Type w}
+variable {F G H I ι : Type*} {X X' X'' : Type u} {Y Y' Y'' : Type v} {Z Z' Z'' : Type w}
 
 open Function Set
 
@@ -37,19 +36,21 @@ open scoped Topology ENNReal
 
 /-- An isometry (also known as isometric embedding) is a map preserving the edistance
 between spaces with an extended distance. -/
-def Isometry [EDist α] [EDist β] (f : α → β) : Prop :=
-  ∀ x1 x2 : α, edist (f x1) (f x2) = edist x1 x2
+def Isometry [EDist X'] [EDist Y'] (f : X' → Y') : Prop :=
+  ∀ x1 x2 : X', edist (f x1) (f x2) = edist x1 x2
 
 /-- On pseudometric spaces, a map is an isometry if and only if it preserves nonnegative
 distances. -/
-theorem isometry_iff_nndist_eq [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
-    Isometry f ↔ ∀ x y, nndist (f x) (f y) = nndist x y := by
-  simp only [Isometry, edist_nndist, ENNReal.coe_inj]
+theorem isometry_iff_nnDist_eq [PseudoMetricSpace X'] [PseudoMetricSpace Y'] {f : X' → Y'} :
+    Isometry f ↔ ∀ x y, nnDist (f x) (f y) = nnDist x y := by
+  simp only [Isometry, eDist_nnDist, ENNReal.coe_inj]
+
+@[deprecated (since := "2026-11-07")] alias isometry_iff_nndist_eq := isometry_iff_nnDist_eq
 
 /-- On pseudometric spaces, a map is an isometry if and only if it preserves distances. -/
-theorem isometry_iff_dist_eq [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
+theorem isometry_iff_dist_eq [PseudoMetricSpace X'] [PseudoMetricSpace Y'] {f : X' → Y'} :
     Isometry f ↔ ∀ x y, dist (f x) (f y) = dist x y := by
-  simp only [isometry_iff_nndist_eq, ← coe_nndist, NNReal.coe_inj]
+  simp only [isometry_iff_nnDist_eq, ← coe_nnDist, NNReal.coe_inj]
 
 /-- An isometry preserves distances. -/
 alias ⟨Isometry.dist_eq, _⟩ := isometry_iff_dist_eq
@@ -58,35 +59,43 @@ alias ⟨Isometry.dist_eq, _⟩ := isometry_iff_dist_eq
 alias ⟨_, Isometry.of_dist_eq⟩ := isometry_iff_dist_eq
 
 /-- An isometry preserves non-negative distances. -/
-alias ⟨Isometry.nndist_eq, _⟩ := isometry_iff_nndist_eq
+alias ⟨Isometry.nnDist_eq, _⟩ := isometry_iff_nnDist_eq
+
+@[deprecated (since := "2026-11-07")] alias Isometry.nndist_eq := Isometry.nnDist_eq
 
 /-- A map that preserves non-negative distances is an isometry. -/
-alias ⟨_, Isometry.of_nndist_eq⟩ := isometry_iff_nndist_eq
+alias ⟨_, Isometry.of_nnDist_eq⟩ := isometry_iff_nnDist_eq
+
+@[deprecated (since := "2026-11-07")] alias Isometry.of_nndist_eq := Isometry.of_nnDist_eq
 
 namespace Isometry
 
 section Isometry
 
 variable [EDist X] [EDist Y] [EDist Z]
-  [TopologicalSpace α] [WeakPseudoEMetricSpace α] [TopologicalSpace β]
-  [WeakPseudoEMetricSpace β] [TopologicalSpace γ] [WeakPseudoEMetricSpace γ]
-  [PseudoEMetricSpace δ] [PseudoEMetricSpace τ] [PseudoEMetricSpace ζ]
+  [TopologicalSpace X'] [WeakPseudoEMetricSpace X'] [TopologicalSpace Y']
+  [WeakPseudoEMetricSpace Y'] [TopologicalSpace Z'] [WeakPseudoEMetricSpace Z']
+  [PseudoEMetricSpace X''] [PseudoEMetricSpace Y''] [PseudoEMetricSpace Z'']
 variable {η : Type*} [PseudoEMetricSpace η]
-variable {f : X → Y} {g : α → β} {h : δ → τ} {k : ζ → η} {t : δ → β} {x : X}
+variable {f : X → Y} {g : X' → Y'} {h : X'' → Y''} {k : Z'' → η} {t : X'' → Y'} {x : X}
 
 /-- An isometry preserves edistances. -/
 theorem edist_eq (hf : Isometry f) (x y : X) : edist (f x) (f y) = edist x y :=
   hf x y
 
-theorem lipschitz (h : Isometry f) : LipschitzWith 1 f :=
+theorem lipschitzWith (h : Isometry f) : LipschitzWith 1 f :=
   fun x y => by simpa only [ENNReal.coe_one, one_mul] using (h x y).le
 
-theorem antilipschitz (h : Isometry f) : AntilipschitzWith 1 f := fun x y => by
+@[deprecated (since := "2026-08-16")] alias lipschitz := lipschitzWith
+
+theorem antilipschitzWith (h : Isometry f) : AntilipschitzWith 1 f := fun x y => by
   simp only [h x y, ENNReal.coe_one, one_mul, le_refl]
+
+@[deprecated (since := "2026-08-16")] alias antilipschitz := antilipschitzWith
 
 /-- Any map on a subsingleton is an isometry -/
 @[nontriviality]
-theorem _root_.isometry_subsingleton [Subsingleton α] : Isometry g := fun x y => by
+theorem _root_.isometry_subsingleton [Subsingleton X'] : Isometry g := fun x y => by
   rw [Subsingleton.elim x y]; simp
 
 /-- The identity is an isometry -/
@@ -95,10 +104,16 @@ theorem _root_.isometry_id : Isometry (id : X → X) := fun _ _ => rfl
 theorem prodMap (hh : Isometry h) (hk : Isometry k) : Isometry (Prod.map h k) := fun x y => by
   simp only [Prod.edist_eq, Prod.map_fst, hh.edist_eq, Prod.map_snd, hk.edist_eq]
 
-protected theorem piMap {ι} [Fintype ι] {α β : ι → Type*} [∀ i, EDist (α i)]
-    [∀ i, EDist (β i)] (f : ∀ i, α i → β i) (hf : ∀ i, Isometry (f i)) :
+protected theorem piMap {ι} [Fintype ι] {X' Y' : ι → Type*} [∀ i, EDist (X' i)]
+    [∀ i, EDist (Y' i)] (f : ∀ i, X' i → Y' i) (hf : ∀ i, Isometry (f i)) :
     Isometry (Pi.map f) := fun x y => by
   simp only [edist_pi_def, (hf _).edist_eq, Pi.map_apply]
+
+theorem _root_.isometry_swap {ι κ : Type*} [Fintype ι] [Fintype κ] {α : ι → κ → Type*}
+    [∀ i j, EDist (α i j)] :
+    Isometry (Function.swap : (∀ i j, α i j) → ∀ j i, α i j) := fun f g ↦ by
+  simp only [edist_pi_def, Function.swap]
+  exact Finset.sup_comm _ _ _
 
 protected lemma single [Fintype ι] [DecidableEq ι] {E : ι → Type*}
     [∀ i, TopologicalSpace (E i)] [∀ i, WeakPseudoEMetricSpace (E i)] [∀ i, Zero (E i)] (i : ι) :
@@ -110,12 +125,14 @@ protected lemma single [Fintype ι] [DecidableEq ι] {E : ι → Type*}
   · simp
   · simp [h]
 
-protected lemma inl [AddZeroClass δ] [AddZeroClass τ] : Isometry (AddMonoidHom.inl δ τ) := by
+protected lemma inl [AddZeroClass X''] [AddZeroClass Y''] : Isometry (AddMonoidHom.inl X'' Y'') :=
+    by
   intro x y
   rw [Prod.edist_eq]
   simp
 
-protected lemma inr [AddZeroClass δ] [AddZeroClass τ] : Isometry (AddMonoidHom.inr δ τ) := by
+protected lemma inr [AddZeroClass X''] [AddZeroClass Y''] : Isometry (AddMonoidHom.inr X'' Y'') :=
+    by
   intro x y
   rw [Prod.edist_eq]
   simp
@@ -130,19 +147,19 @@ lemma postcomp_pi [Fintype X] {g : Y → Z} (hg : Isometry g) : Isometry (fun f 
 
 /-- An isometry from a metric space is a uniform continuous map -/
 protected theorem uniformContinuous (hh : Isometry h) : UniformContinuous h :=
-  hh.lipschitz.uniformContinuous
+  hh.lipschitzWith.uniformContinuous
 
 /-- An isometry from a metric space is a uniform inducing map -/
 theorem isUniformInducing (hh : Isometry h) : IsUniformInducing h :=
-  hh.antilipschitz.isUniformInducing hh.uniformContinuous
+  hh.antilipschitzWith.isUniformInducing hh.uniformContinuous
 
-theorem tendsto_nhds_iff {g : ι → δ} {a : Filter ι} {b : δ}
+theorem tendsto_nhds_iff {g : ι → X''} {a : Filter ι} {b : X''}
     (hh : Isometry h) : Filter.Tendsto g a (𝓝 b) ↔ Filter.Tendsto (h ∘ g) a (𝓝 (h b)) :=
   hh.isUniformInducing.isInducing.tendsto_nhds_iff
 
 /-- An isometry is continuous. -/
 protected theorem continuous (ht : Isometry t) : Continuous t :=
-  ht.lipschitz.continuous
+  ht.lipschitzWith.continuous
 
 /-- The right inverse of an isometry is an isometry. -/
 theorem right_inv {f : X → Y} {g : Y → X} (h : Isometry f) (hg : RightInverse g f) : Isometry g :=
@@ -159,10 +176,10 @@ theorem preimage_eball (h : Isometry f) (x : X) (r : ℝ≥0∞) :
   simp [h.edist_eq]
 
 /-- Isometries preserve the diameter in weak pseudoemetric spaces. -/
-theorem ediam_image (hg : Isometry g) (s : Set α) : Metric.ediam (g '' s) = Metric.ediam s :=
+theorem ediam_image (hg : Isometry g) (s : Set X') : Metric.ediam (g '' s) = Metric.ediam s :=
   eq_of_forall_ge_iff fun d => by simp only [Metric.ediam_le_iff, forall_mem_image, hg.edist_eq]
 
-theorem ediam_range (hg : Isometry g) : Metric.ediam (range g) = Metric.ediam (univ : Set α) := by
+theorem ediam_range (hg : Isometry g) : Metric.ediam (range g) = Metric.ediam (univ : Set X') := by
   rw [← image_univ]
   exact hg.ediam_image univ
 
@@ -175,15 +192,18 @@ theorem mapsTo_closedEBall (hf : Isometry f) (x : X) (r : ℝ≥0∞) :
   (hf.preimage_closedEBall x r).ge
 
 /-- The injection from a subtype is an isometry -/
-theorem _root_.isometry_subtype_coe {s : Set X} : Isometry ((↑) : s → X) := fun _ _ => rfl
+theorem _root_.isometry_subtypeVal {s : Set X} : Isometry ((↑) : s → X) := fun _ _ => rfl
+
+@[deprecated (since := "2026-11-10")]
+alias _root_.isometry_subtype_coe := _root_.isometry_subtypeVal
 
 theorem _root_.NNReal.isometry_coe : Isometry ((↑) : NNReal → ℝ) := fun _ _ ↦ rfl
 
-theorem comp_continuousOn_iff {σ} [TopologicalSpace σ] (hh : Isometry h) {g : σ → δ} {s : Set σ} :
+theorem comp_continuousOn_iff {σ} [TopologicalSpace σ] (hh : Isometry h) {g : σ → X''} {s : Set σ} :
     ContinuousOn (h ∘ g) s ↔ ContinuousOn g s :=
   hh.isUniformInducing.isInducing.continuousOn_iff.symm
 
-theorem comp_continuous_iff {σ} [TopologicalSpace σ] (hh : Isometry h) {g : σ → δ} :
+theorem comp_continuous_iff {σ} [TopologicalSpace σ] (hh : Isometry h) {g : σ → X''} :
     Continuous (h ∘ g) ↔ Continuous g :=
   hh.isUniformInducing.isInducing.continuous_iff.symm
 
@@ -192,7 +212,7 @@ end Isometry
 --section
 section EMetricIsometry
 
-variable [EMetricSpace α] [PseudoEMetricSpace β] {f : α → β}
+variable [EMetricSpace X'] [PseudoEMetricSpace Y'] {f : X' → Y'}
 variable [TopologicalSpace X] [WeakEMetricSpace X] [TopologicalSpace Y]
   [WeakPseudoEMetricSpace Y] {g : X → Y}
 
@@ -203,58 +223,58 @@ protected theorem injective (h : Isometry g) : Injective g := fun x y hxy => by
 
 /-- An isometry from an emetric space is a uniform embedding -/
 lemma isUniformEmbedding (hf : Isometry f) : IsUniformEmbedding f :=
-  hf.antilipschitz.isUniformEmbedding hf.lipschitz.uniformContinuous
+  hf.antilipschitzWith.isUniformEmbedding hf.lipschitzWith.uniformContinuous
 
 /-- An isometry from an emetric space is an embedding -/
 theorem isEmbedding (hf : Isometry f) : IsEmbedding f := hf.isUniformEmbedding.isEmbedding
 
 /-- An isometry from a complete emetric space is a closed embedding -/
-theorem isClosedEmbedding [CompleteSpace α] [EMetricSpace γ] {f : α → γ} (hf : Isometry f) :
+theorem isClosedEmbedding [CompleteSpace X'] [EMetricSpace Z'] {f : X' → Z'} (hf : Isometry f) :
     IsClosedEmbedding f :=
-  hf.antilipschitz.isClosedEmbedding hf.lipschitz.uniformContinuous
+  hf.antilipschitzWith.isClosedEmbedding hf.lipschitzWith.uniformContinuous
 
 end EMetricIsometry
 
 --section
 section PseudoMetricIsometry
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β}
+variable [PseudoMetricSpace X'] [PseudoMetricSpace Y'] {f : X' → Y'}
 
 /-- An isometry preserves the diameter in pseudometric spaces. -/
-theorem diam_image (hf : Isometry f) (s : Set α) : Metric.diam (f '' s) = Metric.diam s := by
+theorem diam_image (hf : Isometry f) (s : Set X') : Metric.diam (f '' s) = Metric.diam s := by
   rw [Metric.diam, Metric.diam, hf.ediam_image]
 
-theorem diam_range (hf : Isometry f) : Metric.diam (range f) = Metric.diam (univ : Set α) := by
+theorem diam_range (hf : Isometry f) : Metric.diam (range f) = Metric.diam (univ : Set X') := by
   rw [← image_univ]
   exact hf.diam_image univ
 
-theorem preimage_setOfPred_dist (hf : Isometry f) (x : α) (p : ℝ → Prop) :
+theorem preimage_setOfPred_dist (hf : Isometry f) (x : X') (p : ℝ → Prop) :
     f ⁻¹' { y | p (dist y (f x)) } = { y | p (dist y x) } := by
   simp [hf.dist_eq]
 
 @[deprecated (since := "2026-07-09")] alias preimage_setOf_dist := preimage_setOfPred_dist
 
-theorem preimage_closedBall (hf : Isometry f) (x : α) (r : ℝ) :
+theorem preimage_closedBall (hf : Isometry f) (x : X') (r : ℝ) :
     f ⁻¹' Metric.closedBall (f x) r = Metric.closedBall x r :=
   hf.preimage_setOfPred_dist x (· ≤ r)
 
-theorem preimage_ball (hf : Isometry f) (x : α) (r : ℝ) :
+theorem preimage_ball (hf : Isometry f) (x : X') (r : ℝ) :
     f ⁻¹' Metric.ball (f x) r = Metric.ball x r :=
   hf.preimage_setOfPred_dist x (· < r)
 
-theorem preimage_sphere (hf : Isometry f) (x : α) (r : ℝ) :
+theorem preimage_sphere (hf : Isometry f) (x : X') (r : ℝ) :
     f ⁻¹' Metric.sphere (f x) r = Metric.sphere x r :=
   hf.preimage_setOfPred_dist x (· = r)
 
-theorem mapsTo_ball (hf : Isometry f) (x : α) (r : ℝ) :
+theorem mapsTo_ball (hf : Isometry f) (x : X') (r : ℝ) :
     MapsTo f (Metric.ball x r) (Metric.ball (f x) r) :=
   (hf.preimage_ball x r).ge
 
-theorem mapsTo_sphere (hf : Isometry f) (x : α) (r : ℝ) :
+theorem mapsTo_sphere (hf : Isometry f) (x : X') (r : ℝ) :
     MapsTo f (Metric.sphere x r) (Metric.sphere (f x) r) :=
   (hf.preimage_sphere x r).ge
 
-theorem mapsTo_closedBall (hf : Isometry f) (x : α) (r : ℝ) :
+theorem mapsTo_closedBall (hf : Isometry f) (x : X') (r : ℝ) :
     MapsTo f (Metric.closedBall x r) (Metric.closedBall (f x) r) :=
   (hf.preimage_closedBall x r).ge
 
@@ -266,28 +286,28 @@ end Isometry
 -- namespace
 /-- A uniform embedding from a uniform space to a metric space is an isometry with respect to the
 induced metric space structure on the source space. -/
-theorem IsUniformEmbedding.to_isometry {α β} [UniformSpace α] [MetricSpace β] {f : α → β}
+theorem IsUniformEmbedding.to_isometry {X' Y'} [UniformSpace X'] [MetricSpace Y'] {f : X' → Y'}
     (h : IsUniformEmbedding f) : (letI := h.comapMetricSpace f; Isometry f) :=
   let _ := h.comapMetricSpace f
   Isometry.of_dist_eq fun _ _ => rfl
 
 /-- An embedding from a topological space to a pseudometric space is an isometry with respect to the
 induced pseudometric space structure on the source space. -/
-theorem Topology.IsEmbedding.to_isometry {α β} [TopologicalSpace α] [PseudoMetricSpace β]
-    {f : α → β} (h : IsEmbedding f) : (letI := h.comapPseudoMetricSpace; Isometry f) :=
+theorem Topology.IsEmbedding.to_isometry {X' Y'} [TopologicalSpace X'] [PseudoMetricSpace Y']
+    {f : X' → Y'} (h : IsEmbedding f) : (letI := h.comapPseudoMetricSpace; Isometry f) :=
   let _ := h.comapPseudoMetricSpace
   Isometry.of_dist_eq fun _ _ => rfl
 
-theorem PseudoEMetricSpace.isometry_induced (f : α → β) [m : PseudoEMetricSpace β] :
+theorem PseudoEMetricSpace.isometry_induced (f : X' → Y') [m : PseudoEMetricSpace Y'] :
     letI := m.induced f; Isometry f := fun _ _ ↦ rfl
 
-theorem PseudoMetricSpace.isometry_induced (f : α → β) [m : PseudoMetricSpace β] :
+theorem PseudoMetricSpace.isometry_induced (f : X' → Y') [m : PseudoMetricSpace Y'] :
     letI := m.induced f; Isometry f := fun _ _ ↦ rfl
 
-theorem EMetricSpace.isometry_induced (f : α → β) (hf : f.Injective) [m : EMetricSpace β] :
+theorem EMetricSpace.isometry_induced (f : X' → Y') (hf : f.Injective) [m : EMetricSpace Y'] :
     letI := m.induced f hf; Isometry f := fun _ _ ↦ rfl
 
-theorem MetricSpace.isometry_induced (f : α → β) (hf : f.Injective) [m : MetricSpace β] :
+theorem MetricSpace.isometry_induced (f : X' → Y') (hf : f.Injective) [m : MetricSpace Y'] :
     letI := m.induced f hf; Isometry f := fun _ _ ↦ rfl
 
 /-- `IsometryClass F α β` states that `F` is a type of isometries. -/
@@ -299,10 +319,10 @@ namespace IsometryClass
 
 section IsometryClass
 variable [EDist X] [EDist Y] [FunLike F X Y] [IsometryClass F X Y]
-  [TopologicalSpace α] [WeakPseudoEMetricSpace α] [TopologicalSpace β]
-  [WeakPseudoEMetricSpace β] [FunLike G α β] [IsometryClass G α β]
-  [PseudoEMetricSpace δ] [PseudoEMetricSpace τ] [EquivLike H δ τ] [IsometryClass H δ τ]
-  [FunLike I δ β] [IsometryClass I δ β]
+  [TopologicalSpace X'] [WeakPseudoEMetricSpace X'] [TopologicalSpace Y']
+  [WeakPseudoEMetricSpace Y'] [FunLike G X' Y'] [IsometryClass G X' Y']
+  [PseudoEMetricSpace X''] [PseudoEMetricSpace Y''] [EquivLike H X'' Y''] [IsometryClass H X'' Y'']
+  [FunLike I X'' Y'] [IsometryClass I X'' Y']
 
 section
 variable (f : F) (g : G) (i : I)
@@ -313,42 +333,51 @@ protected theorem edist_eq (x y : X) : edist (f x) (f y) = edist x y :=
 protected theorem continuous : Continuous i :=
   (IsometryClass.isometry i).continuous
 
-protected theorem lipschitz : LipschitzWith 1 f :=
-  (IsometryClass.isometry f).lipschitz
+protected theorem lipschitzWith : LipschitzWith 1 f :=
+  (IsometryClass.isometry f).lipschitzWith
 
-protected theorem antilipschitz : AntilipschitzWith 1 f :=
-  (IsometryClass.isometry f).antilipschitz
+@[deprecated (since := "2026-09-11")]
+protected alias lipschitz := IsometryClass.lipschitzWith
 
-theorem ediam_image (s : Set α) : Metric.ediam (g '' s) = Metric.ediam s :=
+protected theorem antilipschitzWith : AntilipschitzWith 1 f :=
+  (IsometryClass.isometry f).antilipschitzWith
+
+@[deprecated (since := "2026-09-11")]
+protected alias antilipschitz := IsometryClass.antilipschitzWith
+
+theorem ediam_image (s : Set X') : Metric.ediam (g '' s) = Metric.ediam s :=
   (IsometryClass.isometry g).ediam_image s
 
-theorem ediam_range : Metric.ediam (range g) = Metric.ediam (univ : Set α) :=
+theorem ediam_range : Metric.ediam (range g) = Metric.ediam (univ : Set X') :=
   (IsometryClass.isometry g).ediam_range
 
-instance toContinuousMapClass : ContinuousMapClass I δ β where
+instance toContinuousMapClass : ContinuousMapClass I X'' Y' where
   map_continuous := IsometryClass.continuous
 
 end
 
-instance toHomeomorphClass : HomeomorphClass H δ τ where
+instance toHomeomorphClass : HomeomorphClass H X'' Y'' where
   map_continuous := IsometryClass.continuous
   inv_continuous f := ((IsometryClass.isometry f).right_inv (EquivLike.right_inv f)).continuous
 
 end IsometryClass
 
 section PseudoMetricSpace
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] [FunLike F α β] [IsometryClass F α β] (f : F)
+variable [PseudoMetricSpace X'] [PseudoMetricSpace Y'] [FunLike F X' Y'] [IsometryClass F X' Y']
+    (f : F)
 
-protected theorem dist_eq (x y : α) : dist (f x) (f y) = dist x y :=
+protected theorem dist_eq (x y : X') : dist (f x) (f y) = dist x y :=
   (IsometryClass.isometry f).dist_eq x y
 
-protected theorem nndist_eq (x y : α) : nndist (f x) (f y) = nndist x y :=
-  (IsometryClass.isometry f).nndist_eq x y
+protected theorem nnDist_eq (x y : X') : nnDist (f x) (f y) = nnDist x y :=
+  (IsometryClass.isometry f).nnDist_eq x y
 
-theorem diam_image (s : Set α) : Metric.diam (f '' s) = Metric.diam s :=
+@[deprecated (since := "2026-11-07")] protected alias nndist_eq := IsometryClass.nnDist_eq
+
+theorem diam_image (s : Set X') : Metric.diam (f '' s) = Metric.diam s :=
   (IsometryClass.isometry f).diam_image s
 
-theorem diam_range : Metric.diam (range f) = Metric.diam (univ : Set α) :=
+theorem diam_range : Metric.diam (range f) = Metric.diam (univ : Set X') :=
   (IsometryClass.isometry f).diam_range
 
 end PseudoMetricSpace
@@ -356,9 +385,9 @@ end PseudoMetricSpace
 end IsometryClass
 
 -- such a bijection need not exist
-/-- `α` and `β` are isometric if there is an isometric bijection between them. -/
-structure IsometryEquiv (α : Type u) (β : Type v) [EDist α] [EDist β]
-    extends α ≃ β where
+/-- `X'` and `Y'` are isometric if there is an isometric bijection between them. -/
+structure IsometryEquiv (X' : Type u) (Y' : Type v) [EDist X'] [EDist Y']
+    extends X' ≃ Y' where
   isometry_toFun : Isometry toFun
 
 @[inherit_doc]
@@ -369,9 +398,9 @@ namespace IsometryEquiv
 section IsometryEquiv
 
 variable [EDist X] [EDist Y] [EDist Z]
-  [TopologicalSpace α] [WeakPseudoEMetricSpace α] [TopologicalSpace β]
-  [WeakPseudoEMetricSpace β] [TopologicalSpace γ] [WeakPseudoEMetricSpace γ]
-  [PseudoEMetricSpace δ] [PseudoEMetricSpace τ] [PseudoEMetricSpace ζ]
+  [TopologicalSpace X'] [WeakPseudoEMetricSpace X'] [TopologicalSpace Y']
+  [WeakPseudoEMetricSpace Y'] [TopologicalSpace Z'] [WeakPseudoEMetricSpace Z']
+  [PseudoEMetricSpace X''] [PseudoEMetricSpace Y''] [PseudoEMetricSpace Z'']
 
 theorem toEquiv_injective : Injective (toEquiv : (X ≃ᵢ Y) → (X ≃ Y))
   | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
@@ -379,6 +408,7 @@ theorem toEquiv_injective : Injective (toEquiv : (X ≃ᵢ Y) → (X ≃ Y))
 @[simp] theorem toEquiv_inj {e₁ e₂ : X ≃ᵢ Y} : e₁.toEquiv = e₂.toEquiv ↔ e₁ = e₂ :=
   toEquiv_injective.eq_iff
 
+@[macro_inline]
 instance : EquivLike (X ≃ᵢ Y) X Y where
   coe e := e.toEquiv
   inv e := e.toEquiv.symm
@@ -410,19 +440,23 @@ protected theorem surjective (h : X ≃ᵢ Y) : Surjective h :=
 protected theorem edist_eq (h : X ≃ᵢ Y) (x y : X) : edist (h x) (h y) = edist x y :=
   h.isometry.edist_eq x y
 
-protected theorem dist_eq {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] (h : α ≃ᵢ β)
-    (x y : α) : dist (h x) (h y) = dist x y :=
+protected theorem dist_eq {X' Y' : Type*} [PseudoMetricSpace X'] [PseudoMetricSpace Y']
+    (h : X' ≃ᵢ Y')
+    (x y : X') : dist (h x) (h y) = dist x y :=
   h.isometry.dist_eq x y
 
-protected theorem nndist_eq {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] (h : α ≃ᵢ β)
-    (x y : α) : nndist (h x) (h y) = nndist x y :=
-  h.isometry.nndist_eq x y
+protected theorem nnDist_eq {X' Y' : Type*} [PseudoMetricSpace X'] [PseudoMetricSpace Y']
+    (h : X' ≃ᵢ Y')
+    (x y : X') : nnDist (h x) (h y) = nnDist x y :=
+  h.isometry.nnDist_eq x y
 
-protected theorem continuous (h : δ ≃ᵢ β) : Continuous h :=
+@[deprecated (since := "2026-11-07")] protected alias nndist_eq := IsometryEquiv.nnDist_eq
+
+protected theorem continuous (h : X'' ≃ᵢ Y') : Continuous h :=
   h.isometry.continuous
 
 @[simp]
-theorem ediam_image (h : α ≃ᵢ β) (s : Set α) : Metric.ediam (h '' s) = Metric.ediam s :=
+theorem ediam_image (h : X' ≃ᵢ Y') (s : Set X') : Metric.ediam (h '' s) = Metric.ediam s :=
   h.isometry.ediam_image s
 
 @[ext]
@@ -431,9 +465,9 @@ theorem ext ⦃h₁ h₂ : X ≃ᵢ Y⦄ (H : ∀ x, h₁ x = h₂ x) : h₁ = h
 
 /-- Alternative constructor for isometric bijections,
 taking as input an isometry, and a right inverse. -/
-def mk' {α : Type u} {β : Type v} [TopologicalSpace α] [WeakEMetricSpace α]
-    [TopologicalSpace β] [WeakPseudoEMetricSpace β] (f : α → β) (g : β → α)
-    (hfg : ∀ x, f (g x) = x) (hf : Isometry f) : α ≃ᵢ β where
+def mk' {X' : Type u} {Y' : Type v} [TopologicalSpace X'] [WeakEMetricSpace X']
+    [TopologicalSpace Y'] [WeakPseudoEMetricSpace Y'] (f : X' → Y') (g : Y' → X')
+    (hfg : ∀ x, f (g x) = x) (hf : Isometry f) : X' ≃ᵢ Y' where
   toFun := f
   invFun := g
   left_inv _ := hf.injective <| hfg _
@@ -441,8 +475,8 @@ def mk' {α : Type u} {β : Type v} [TopologicalSpace α] [WeakEMetricSpace α]
   isometry_toFun := hf
 
 /-- The identity isometry of a space. -/
-protected def refl (α : Type*) [EDist α] : α ≃ᵢ α :=
-  { Equiv.refl α with isometry_toFun := isometry_id }
+protected def refl (X' : Type*) [EDist X'] : X' ≃ᵢ X' :=
+  { Equiv.refl X' with isometry_toFun := isometry_id }
 
 /-- The composition of two isometric isomorphisms, as an isometric isomorphism. -/
 protected def trans (h₁ : X ≃ᵢ Y) (h₂ : Y ≃ᵢ Z) : X ≃ᵢ Z :=
@@ -458,11 +492,11 @@ protected def symm (h : X ≃ᵢ Y) : Y ≃ᵢ X where
   isometry_toFun := h.isometry.right_inv h.right_inv
   toEquiv := h.toEquiv.symm
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : X ≃ᵢ Y) : X → Y := h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : X ≃ᵢ Y) : Y → X :=
   h.symm
 
@@ -504,26 +538,27 @@ theorem preimage_symm (h : X ≃ᵢ Y) : preimage h.symm = image h :=
   (image_eq_preimage_of_inverse h.toEquiv.left_inv h.toEquiv.right_inv).symm
 
 @[simp]
-theorem symm_trans_apply (h₁ : X ≃ᵢ Y) (h₂ : Y ≃ᵢ Z) (x : Z) :
-    (h₁.trans h₂).symm x = h₁.symm (h₂.symm x) :=
+theorem symm_trans_apply (h₁ : X ≃ᵢ Y) (h₂ : Y ≃ᵢ Z) (z : Z) :
+    (h₁.trans h₂).symm z = h₁.symm (h₂.symm z) :=
   rfl
 
-theorem ediam_univ (h : α ≃ᵢ β) : Metric.ediam (univ : Set α) = Metric.ediam (univ : Set β) := by
+theorem ediam_univ (h : X' ≃ᵢ Y') : Metric.ediam (univ : Set X') = Metric.ediam (univ : Set Y') :=
+    by
   rw [← h.range_eq_univ, h.isometry.ediam_range]
 
 @[simp]
-theorem ediam_preimage (h : α ≃ᵢ β) (s : Set β) : Metric.ediam (h ⁻¹' s) = Metric.ediam s := by
+theorem ediam_preimage (h : X' ≃ᵢ Y') (s : Set Y') : Metric.ediam (h ⁻¹' s) = Metric.ediam s := by
   rw [← image_symm, ediam_image]
 
 @[simp]
-theorem preimage_eball (h : X ≃ᵢ Y) (x : Y) (r : ℝ≥0∞) :
-    h ⁻¹' Metric.eball x r = Metric.eball (h.symm x) r := by
-  rw [← h.isometry.preimage_eball (h.symm x) r, h.apply_symm_apply]
+theorem preimage_eball (h : X ≃ᵢ Y) (y : Y) (r : ℝ≥0∞) :
+    h ⁻¹' Metric.eball y r = Metric.eball (h.symm y) r := by
+  rw [← h.isometry.preimage_eball (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_closedEBall (h : X ≃ᵢ Y) (x : Y) (r : ℝ≥0∞) :
-    h ⁻¹' Metric.closedEBall x r = Metric.closedEBall (h.symm x) r := by
-  rw [← h.isometry.preimage_closedEBall (h.symm x) r, h.apply_symm_apply]
+theorem preimage_closedEBall (h : X ≃ᵢ Y) (y : Y) (r : ℝ≥0∞) :
+    h ⁻¹' Metric.closedEBall y r = Metric.closedEBall (h.symm y) r := by
+  rw [← h.isometry.preimage_closedEBall (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
 theorem image_eball (h : X ≃ᵢ Y) (x : X) (r : ℝ≥0∞) :
@@ -537,31 +572,31 @@ theorem image_closedEBall (h : X ≃ᵢ Y) (x : X) (r : ℝ≥0∞) :
 
 /-- The (bundled) homeomorphism associated to an isometric isomorphism. -/
 @[simps toEquiv]
-protected def toHomeomorph (h : δ ≃ᵢ τ) : δ ≃ₜ τ where
+protected def toHomeomorph (h : X'' ≃ᵢ Y'') : X'' ≃ₜ Y'' where
   continuous_toFun := h.continuous
   continuous_invFun := h.symm.continuous
   toEquiv := h.toEquiv
 
 @[simp]
-theorem coe_toHomeomorph (h : δ ≃ᵢ τ) : ⇑h.toHomeomorph = h :=
+theorem coe_toHomeomorph (h : X'' ≃ᵢ Y'') : ⇑h.toHomeomorph = h :=
   rfl
 
 @[simp]
-theorem coe_toHomeomorph_symm (h : δ ≃ᵢ τ) : ⇑h.toHomeomorph.symm = h.symm :=
+theorem coe_toHomeomorph_symm (h : X'' ≃ᵢ Y'') : ⇑h.toHomeomorph.symm = h.symm :=
   rfl
 
 @[simp]
-theorem comp_continuousOn_iff {σ} [TopologicalSpace σ] (h : δ ≃ᵢ τ) {f : σ → δ} {s : Set σ} :
+theorem comp_continuousOn_iff {σ} [TopologicalSpace σ] (h : X'' ≃ᵢ Y'') {f : σ → X''} {s : Set σ} :
     ContinuousOn (h ∘ f) s ↔ ContinuousOn f s :=
   h.toHomeomorph.comp_continuousOn_iff _ _
 
 @[simp]
-theorem comp_continuous_iff {σ} [TopologicalSpace σ] (h : δ ≃ᵢ τ) {f : σ → δ} :
+theorem comp_continuous_iff {σ} [TopologicalSpace σ] (h : X'' ≃ᵢ Y'') {f : σ → X''} :
     Continuous (h ∘ f) ↔ Continuous f :=
   h.toHomeomorph.comp_continuous_iff
 
 @[simp]
-theorem comp_continuous_iff' {σ} [TopologicalSpace σ] (h : δ ≃ᵢ τ) {f : τ → σ} :
+theorem comp_continuous_iff' {σ} [TopologicalSpace σ] (h : X'' ≃ᵢ Y'') {f : Y'' → σ} :
     Continuous (f ∘ h) ↔ Continuous f :=
   h.toHomeomorph.comp_continuous_iff'
 
@@ -585,11 +620,11 @@ theorem mul_apply (e₁ e₂ : X ≃ᵢ X) (x : X) : (e₁ * e₂) x = e₁ (e�
 
 @[simp] theorem apply_inv_self (e : X ≃ᵢ X) (x : X) : e (e⁻¹ x) = x := e.apply_symm_apply x
 
-theorem completeSpace_iff (e : δ ≃ᵢ τ) : CompleteSpace δ ↔ CompleteSpace τ := by
+theorem completeSpace_iff (e : X'' ≃ᵢ Y'') : CompleteSpace X'' ↔ CompleteSpace Y'' := by
   simp only [completeSpace_iff_isComplete_univ, ← e.range_eq_univ, ← image_univ,
     isComplete_image_iff e.isometry.isUniformInducing]
 
-protected theorem completeSpace [CompleteSpace τ] (e : δ ≃ᵢ τ) : CompleteSpace δ :=
+protected theorem completeSpace [CompleteSpace Y''] (e : X'' ≃ᵢ Y'') : CompleteSpace X'' :=
   e.completeSpace_iff.2 ‹_›
 
 /-- The natural isometry `∀ i, Y i ≃ᵢ ∀ j, Y (e.symm j)` obtained from a bijection `ι ≃ ι'` of
@@ -612,20 +647,21 @@ def piCongrLeft {ι' : Type*} [Fintype ι] [Fintype ι'] {Y : ι' → Type*}
     [∀ j, EDist (Y j)] (e : ι ≃ ι') : (∀ i, Y (e i)) ≃ᵢ ∀ j, Y j :=
   (piCongrLeft' e.symm).symm
 
-/-- The natural isometry `(α ⊕ β → γ) ≃ᵢ (α → γ) × (β → γ)` between the type of maps on a sum of
-fintypes `α ⊕ β` and the pairs of functions on the types `α` and `β`.
+/-- The natural isometry `(X' ⊕ Y' → Z') ≃ᵢ (X' → Z') ×
+    (Y' → Z')` between the type of maps on a sum of
+fintypes `X' ⊕ Y'` and the pairs of functions on the types `X'` and `Y'`.
 `Equiv.sumArrowEquivProdArrow` as an `IsometryEquiv`. -/
 @[simps!]
-def sumArrowIsometryEquivProdArrow {α β γ : Type*} [Fintype α] [Fintype β]
-    [PseudoEMetricSpace γ] : (α ⊕ β → γ) ≃ᵢ (α → γ) × (β → γ) where
+def sumArrowIsometryEquivProdArrow {X' Y' Z' : Type*} [Fintype X'] [Fintype Y']
+    [PseudoEMetricSpace Z'] : (X' ⊕ Y' → Z') ≃ᵢ (X' → Z') × (Y' → Z') where
   toEquiv := Equiv.sumArrowEquivProdArrow _ _ _
   isometry_toFun _ _ := by simp [Prod.edist_eq, edist_pi_def, Finset.sup_univ_eq_iSup, iSup_sum]
 
 @[simp]
-theorem sumArrowIsometryEquivProdArrow_toHomeomorph {α β γ : Type*} [Fintype α]
-    [Fintype β] [PseudoEMetricSpace γ] :
+theorem sumArrowIsometryEquivProdArrow_toHomeomorph {α β Z' : Type*} [Fintype α]
+    [Fintype β] [PseudoEMetricSpace Z'] :
     sumArrowIsometryEquivProdArrow.toHomeomorph
-    = Homeomorph.sumArrowHomeomorphProdArrow (ι := α) (ι' := β) (X := γ) :=
+    = Homeomorph.sumArrowHomeomorphProdArrow (ι := α) (ι' := β) (X := Z') :=
   rfl
 
 theorem _root_.Fin.edist_append_eq_max_edist (m n : ℕ) {x x2 : Fin m → X} {y y2 : Fin n → X} :
@@ -633,16 +669,16 @@ theorem _root_.Fin.edist_append_eq_max_edist (m n : ℕ) {x x2 : Fin m → X} {y
   simp [edist_pi_def, Finset.sup_univ_eq_iSup, ← Equiv.iSup_comp (e := finSumFinEquiv),
     iSup_sum]
 
-/-- The natural `IsometryEquiv` between `(Fin m → α) × (Fin n → α)` and `Fin (m + n) → α`.
+/-- The natural `IsometryEquiv` between `(Fin m → X') × (Fin n → X')` and `Fin (m + n) → X'`.
 `Fin.appendEquiv` as an `IsometryEquiv`. -/
 @[simps!]
-def _root_.Fin.appendIsometry (m n : ℕ) : (Fin m → δ) × (Fin n → δ) ≃ᵢ (Fin (m + n) → δ) where
+def _root_.Fin.appendIsometry (m n : ℕ) : (Fin m → X'') × (Fin n → X'') ≃ᵢ (Fin (m + n) → X'') where
   toEquiv := Fin.appendEquiv _ _
   isometry_toFun _ _ := by simp_rw [Fin.appendEquiv, Fin.edist_append_eq_max_edist, Prod.edist_eq]
 
 @[simp]
 theorem _root_.Fin.appendIsometry_toHomeomorph (m n : ℕ) :
-    (Fin.appendIsometry m n).toHomeomorph = Fin.appendHomeomorph (X := δ) m n :=
+    (Fin.appendIsometry m n).toHomeomorph = Fin.appendHomeomorph (X := X'') m n :=
   rfl
 
 #adaptation_note
@@ -651,8 +687,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The natural `IsometryEquiv` `(Fin m → ℝ) × (Fin l → ℝ) ≃ᵢ (Fin n → ℝ)` when `m + l = n`. -/
 @[simps!]
 def _root_.Fin.appendIsometryOfEq {n m l : ℕ} (hmln : m + l = n) :
-    (Fin m → δ) × (Fin l → δ) ≃ᵢ (Fin n → δ) :=
-  (Fin.appendIsometry m l).trans (IsometryEquiv.piCongrLeft (Y := fun _ ↦ δ) (finCongr hmln))
+    (Fin m → X'') × (Fin l → X'') ≃ᵢ (Fin n → X'') :=
+  (Fin.appendIsometry m l).trans (IsometryEquiv.piCongrLeft (Y := fun _ ↦ X'') (finCongr hmln))
 
 variable (ι X)
 
@@ -664,54 +700,56 @@ def funUnique [Unique ι] [Fintype ι] : (ι → X) ≃ᵢ X where
 
 /-- `piFinTwoEquiv` as an `IsometryEquiv`. -/
 @[simps!]
-def piFinTwo (α : Fin 2 → Type*) [∀ i, PseudoEMetricSpace (α i)] : (∀ i, α i) ≃ᵢ α 0 × α 1 where
-  toEquiv := piFinTwoEquiv α
+def piFinTwo (X' : Fin 2 → Type*) [∀ i, PseudoEMetricSpace (X' i)] :
+    (∀ i, X' i) ≃ᵢ X' 0 × X' 1 where
+  toEquiv := piFinTwoEquiv X'
   isometry_toFun x hx := by simp [edist_pi_def, Fin.univ_succ, Prod.edist_eq]
 
 end IsometryEquiv
 
 section PseudoMetricSpace
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] (h : α ≃ᵢ β)
+variable [PseudoMetricSpace X'] [PseudoMetricSpace Y'] (h : X' ≃ᵢ Y')
 
 @[simp]
-theorem diam_image (s : Set α) : Metric.diam (h '' s) = Metric.diam s :=
+theorem diam_image (s : Set X') : Metric.diam (h '' s) = Metric.diam s :=
   h.isometry.diam_image s
 
 @[simp]
-theorem diam_preimage (s : Set β) : Metric.diam (h ⁻¹' s) = Metric.diam s := by
+theorem diam_preimage (s : Set Y') : Metric.diam (h ⁻¹' s) = Metric.diam s := by
   rw [← image_symm, diam_image]
 
 include h in
-theorem diam_univ : Metric.diam (univ : Set α) = Metric.diam (univ : Set β) :=
-  congr_arg ENNReal.toReal h.ediam_univ
+theorem diam_univ : Metric.diam (univ : Set X') = Metric.diam (univ : Set Y') :=
+  congr($(h.ediam_univ).toReal)
 
 @[simp]
-theorem preimage_ball (h : α ≃ᵢ β) (x : β) (r : ℝ) :
-    h ⁻¹' Metric.ball x r = Metric.ball (h.symm x) r := by
-  rw [← h.isometry.preimage_ball (h.symm x) r, h.apply_symm_apply]
+theorem preimage_ball (h : X' ≃ᵢ Y') (y : Y') (r : ℝ) :
+    h ⁻¹' Metric.ball y r = Metric.ball (h.symm y) r := by
+  rw [← h.isometry.preimage_ball (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_sphere (h : α ≃ᵢ β) (x : β) (r : ℝ) :
-    h ⁻¹' Metric.sphere x r = Metric.sphere (h.symm x) r := by
-  rw [← h.isometry.preimage_sphere (h.symm x) r, h.apply_symm_apply]
+theorem preimage_sphere (h : X' ≃ᵢ Y') (y : Y') (r : ℝ) :
+    h ⁻¹' Metric.sphere y r = Metric.sphere (h.symm y) r := by
+  rw [← h.isometry.preimage_sphere (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem preimage_closedBall (h : α ≃ᵢ β) (x : β) (r : ℝ) :
-    h ⁻¹' Metric.closedBall x r = Metric.closedBall (h.symm x) r := by
-  rw [← h.isometry.preimage_closedBall (h.symm x) r, h.apply_symm_apply]
+theorem preimage_closedBall (h : X' ≃ᵢ Y') (y : Y') (r : ℝ) :
+    h ⁻¹' Metric.closedBall y r = Metric.closedBall (h.symm y) r := by
+  rw [← h.isometry.preimage_closedBall (h.symm y) r, h.apply_symm_apply]
 
 @[simp]
-theorem image_ball (h : α ≃ᵢ β) (x : α) (r : ℝ) : h '' Metric.ball x r = Metric.ball (h x) r := by
+theorem image_ball (h : X' ≃ᵢ Y') (x : X') (r : ℝ) : h '' Metric.ball x r = Metric.ball (h x) r :=
+    by
   rw [← h.preimage_symm, h.symm.preimage_ball, symm_symm]
 
 @[simp]
-theorem image_sphere (h : α ≃ᵢ β) (x : α) (r : ℝ) :
+theorem image_sphere (h : X' ≃ᵢ Y') (x : X') (r : ℝ) :
     h '' Metric.sphere x r = Metric.sphere (h x) r := by
   rw [← h.preimage_symm, h.symm.preimage_sphere, symm_symm]
 
 @[simp]
-theorem image_closedBall (h : α ≃ᵢ β) (x : α) (r : ℝ) :
+theorem image_closedBall (h : X' ≃ᵢ Y') (x : X') (r : ℝ) :
     h '' Metric.closedBall x r = Metric.closedBall (h x) r := by
   rw [← h.preimage_symm, h.symm.preimage_closedBall, symm_symm]
 
@@ -729,32 +767,45 @@ def Isometry.isometryEquivOnRange {f : X → Y} (h : Isometry f) : X ≃ᵢ rang
   isometry_toFun := h
   toEquiv := Equiv.ofInjective f h.injective
 
-variable [EDist α] [EDist β] [EDist γ]
+variable [EDist X'] [EDist Y'] [EDist Z']
 
 open NNReal in
 /-- Post-composition by an isometry does not change the Lipschitz-property of a function. -/
-lemma Isometry.lipschitzWith_iff {f : α → β} {g : β → γ} (K : ℝ≥0) (h : Isometry g) :
+lemma Isometry.lipschitzWith_iff {f : X' → Y'} {g : Y' → Z'} (K : ℝ≥0) (h : Isometry g) :
     LipschitzWith K (g ∘ f) ↔ LipschitzWith K f := by
   simp [LipschitzWith, h.edist_eq]
 
+/-- If `f` is locally Lipschitz on `s` after precomposition with an isometry `g`, then `f` is
+locally Lipschitz on `g '' s`. -/
+lemma Isometry.locallyLipschitzOn_image {X' Y' Z' : Type*} [EMetricSpace X'] [PseudoEMetricSpace Y']
+    [PseudoEMetricSpace Z'] {g : X' → Y'} {h : Y' → Z'} {s : Set X'} (hg : Isometry g)
+    (hL : LocallyLipschitzOn s (h ∘ g)) : LocallyLipschitzOn (g '' s) h := by
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨K, t, ht, hK⟩ := hL hx
+  refine ⟨K, g '' t, ?_, ?_⟩
+  · rw [← hg.isEmbedding.map_nhdsWithin_eq]
+    exact Filter.image_mem_map ht
+  · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+    simpa [hg.edist_eq] using hK ha hb
+
 namespace IsometryClass
 
-variable [EquivLike F α β] [IsometryClass F α β]
+variable [EquivLike F X' Y'] [IsometryClass F X' Y']
 
-/-- Turn an element of a type `F` satisfying `EquivLike F α β` and `IsometryClass F α β` into
-an actual `IsometryEquiv`. This is declared as the default coercion from `F` to `α ≃ᵢ β`. -/
+/-- Turn an element of a type `F` satisfying `EquivLike F X' Y'` and `IsometryClass F X' Y'` into
+an actual `IsometryEquiv`. This is declared as the default coercion from `F` to `X' ≃ᵢ Y'`. -/
 @[coe]
-def toIsometryEquiv (f : F) : α ≃ᵢ β :=
-  { (f : α ≃ β) with
+def toIsometryEquiv (f : F) : X' ≃ᵢ Y' :=
+  { (f : X' ≃ Y') with
     isometry_toFun := IsometryClass.isometry f }
 
 @[simp]
 theorem coe_coe (f : F) : ⇑(toIsometryEquiv f) = ⇑f := rfl
 
-instance : CoeOut F (α ≃ᵢ β) :=
+instance : CoeOut F (X' ≃ᵢ Y') :=
   ⟨toIsometryEquiv⟩
 
-theorem toIsometryEquiv_injective : Function.Injective ((↑) : F → α ≃ᵢ β) :=
-  fun _ _ e ↦ DFunLike.ext _ _ fun a ↦ DFunLike.congr_fun e a
+theorem toIsometryEquiv_injective : Function.Injective ((↑) : F → X' ≃ᵢ Y') :=
+  fun _ _ e ↦ DFunLike.ext _ _ fun a ↦ congr($e a)
 
 end IsometryClass

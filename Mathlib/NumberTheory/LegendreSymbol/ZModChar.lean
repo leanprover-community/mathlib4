@@ -5,9 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
-public import Mathlib.Data.Int.Range
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.NumberTheory.MulChar.Basic
+
+import Mathlib.Data.Int.Range
 
 /-!
 # Quadratic characters on ℤ/nℤ
@@ -16,6 +17,12 @@ This file defines some quadratic characters on the rings ℤ/4ℤ and ℤ/8ℤ.
 
 We set them up to be of type `MulChar (ZMod n) ℤ`, where `n` is `4` or `8`.
 
+## Main definitions
+
+* `ZMod.χ₄`: the nontrivial quadratic character on `ZMod 4`, corresponding to `ℚ(√-1)/ℚ`.
+* `ZMod.χ₈`: the first primitive quadratic character on `ZMod 8`, corresponding to `ℚ(√2)/ℚ`.
+* `ZMod.χ₈'`: the second primitive quadratic character on `ZMod 8`, corresponding to `ℚ(√-2)/ℚ`.
+
 ## Tags
 
 quadratic character, zmod
@@ -23,14 +30,12 @@ quadratic character, zmod
 
 @[expose] public section
 
-
 /-!
 ### Quadratic characters mod 4 and 8
 
 We define the primitive quadratic characters `χ₄` on `ZMod 4`
 and `χ₈`, `χ₈'` on `ZMod 8`.
 -/
-
 
 namespace ZMod
 

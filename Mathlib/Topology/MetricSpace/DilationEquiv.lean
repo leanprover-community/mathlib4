@@ -19,8 +19,8 @@ The definition only requires `EDist`; stronger metric assumptions are added when
 
 ## TODO
 
-- Add missing lemmas (compare to other `*Equiv` structures).
-- [after-port] Add `DilationEquivInstance` for `IsometryEquiv`.
+* Add missing lemmas (compare to other `*Equiv` structures).
+* Add `DilationEquivInstance` for `IsometryEquiv`.
 -/
 
 @[expose] public section
@@ -55,11 +55,12 @@ namespace DilationEquiv
 section PseudoEMetricSpace
 
 variable {X Y Z : Type*} [EDist X] [EDist Y] [EDist Z]
-variable {δ τ : Type*} [PseudoEMetricSpace δ] [PseudoEMetricSpace τ]
+variable {X'' Y'' : Type*} [PseudoEMetricSpace X''] [PseudoEMetricSpace Y'']
 
+@[macro_inline]
 instance : EquivLike (X ≃ᵈ Y) X Y where
-  coe f := f.1
-  inv f := f.1.symm
+  coe f := f.toEquiv
+  inv f := f.toEquiv.symm
   left_inv f := f.left_inv'
   right_inv f := f.right_inv'
   coe_injective' := by rintro ⟨⟩ ⟨⟩ h -; congr; exact DFunLike.ext' h
@@ -75,7 +76,7 @@ protected theorem ext {e e' : X ≃ᵈ Y} (h : ∀ x, e x = e' x) : e = e' :=
 
 /-- Inverse `DilationEquiv`. -/
 def symm (e : X ≃ᵈ Y) : Y ≃ᵈ X where
-  toEquiv := e.1.symm
+  toEquiv := e.toEquiv.symm
   edist_eq' := by
     refine ⟨(ratio e)⁻¹, inv_ne_zero <| ratio_ne_zero e, e.surjective.forall₂.2 fun x y ↦ ?_⟩
     simp_rw [Equiv.toFun_as_coe, Equiv.symm_apply_apply, coe_toEquiv, edist_eq]
@@ -96,7 +97,7 @@ theorem symm_apply_eq (e : X ≃ᵈ Y) {x : X} {y : Y} : e.symm y = x ↔ y = e 
 theorem eq_symm_apply (e : X ≃ᵈ Y) {x : X} {y : Y} : x = e.symm y ↔ e x = y :=
   Equiv.eq_symm_apply _
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.symm_apply (e : X ≃ᵈ Y) : Y → X := e.symm
 
 initialize_simps_projections DilationEquiv (toFun → apply, invFun → symm_apply)
@@ -115,7 +116,7 @@ def refl (X : Type*) [EDist X] : X ≃ᵈ X where
 /-- Composition of `DilationEquiv`s. -/
 @[simps! -fullyApplied apply]
 def trans (e₁ : X ≃ᵈ Y) (e₂ : Y ≃ᵈ Z) : X ≃ᵈ Z where
-  toEquiv := e₁.1.trans e₂.1
+  toEquiv := e₁.toEquiv.trans e₂.toEquiv
   __ := e₂.toDilation.comp e₁.toDilation
 
 @[simp] theorem refl_trans (e : X ≃ᵈ Y) : (refl X).trans e = e := rfl
@@ -127,9 +128,9 @@ def trans (e₁ : X ≃ᵈ Y) (e₂ : Y ≃ᵈ Z) : X ≃ᵈ Z where
 @[simp] theorem self_trans_symm (e : X ≃ᵈ Y) : e.trans e.symm = refl X :=
   DilationEquiv.ext e.symm_apply_apply
 
-protected theorem surjective (e : X ≃ᵈ Y) : Surjective e := e.1.surjective
-protected theorem bijective (e : X ≃ᵈ Y) : Bijective e := e.1.bijective
-protected theorem injective (e : X ≃ᵈ Y) : Injective e := e.1.injective
+protected theorem surjective (e : X ≃ᵈ Y) : Surjective e := e.toEquiv.surjective
+protected theorem bijective (e : X ≃ᵈ Y) : Bijective e := e.toEquiv.bijective
+protected theorem injective (e : X ≃ᵈ Y) : Injective e := e.toEquiv.injective
 
 @[simp]
 theorem ratio_trans (e : X ≃ᵈ Y) (e' : Y ≃ᵈ Z) : ratio (e.trans e') = ratio e * ratio e' := by
@@ -181,7 +182,7 @@ theorem ratio_zpow (e : X ≃ᵈ X) (n : ℤ) : ratio (e ^ n) = ratio e ^ n :=
 /-- `DilationEquiv.toEquiv` as a monoid homomorphism. -/
 @[simps]
 def toPerm : (X ≃ᵈ X) →* Equiv.Perm X where
-  toFun e := e.1
+  toFun e := e.toEquiv
   map_mul' _ _ := rfl
   map_one' := rfl
 
@@ -192,55 +193,55 @@ theorem coe_pow (e : X ≃ᵈ X) (n : ℕ) : ⇑(e ^ n) = e^[n] := by
 -- TODO: Once `IsometryEquiv` follows the `*EquivClass` pattern, replace this with an instance
 -- of `DilationEquivClass` assuming `IsometryEquivClass`.
 /-- Every isometry equivalence is a dilation equivalence of ratio `1`. -/
-def _root_.IsometryEquiv.toDilationEquiv (e : δ ≃ᵢ τ) : δ ≃ᵈ τ where
+def _root_.IsometryEquiv.toDilationEquiv (e : X'' ≃ᵢ Y'') : X'' ≃ᵈ Y'' where
   edist_eq' := ⟨1, one_ne_zero, by simpa using! e.isometry⟩
   __ := e.toEquiv
 
 @[simp]
-lemma _root_.IsometryEquiv.toDilationEquiv_apply (e : δ ≃ᵢ τ) (x : δ) :
+lemma _root_.IsometryEquiv.toDilationEquiv_apply (e : X'' ≃ᵢ Y'') (x : X'') :
     e.toDilationEquiv x = e x :=
   rfl
 
 @[simp]
-lemma _root_.IsometryEquiv.toDilationEquiv_symm (e : δ ≃ᵢ τ) :
+lemma _root_.IsometryEquiv.toDilationEquiv_symm (e : X'' ≃ᵢ Y'') :
     e.symm.toDilationEquiv = e.toDilationEquiv.symm :=
   rfl
 
 @[simp]
-lemma _root_.IsometryEquiv.coe_toDilationEquiv (e : δ ≃ᵢ τ) : ⇑e.toDilationEquiv = e :=
+lemma _root_.IsometryEquiv.coe_toDilationEquiv (e : X'' ≃ᵢ Y'') : ⇑e.toDilationEquiv = e :=
   rfl
 
 @[simp]
-lemma _root_.IsometryEquiv.coe_symm_toDilationEquiv (e : δ ≃ᵢ τ) :
+lemma _root_.IsometryEquiv.coe_symm_toDilationEquiv (e : X'' ≃ᵢ Y'') :
     ⇑e.toDilationEquiv.symm = e.symm :=
   rfl
 
 @[simp]
-lemma _root_.IsometryEquiv.toDilationEquiv_toDilation (e : δ ≃ᵢ τ) :
-    (e.toDilationEquiv.toDilation : δ →ᵈ τ) = e.isometry.toDilation :=
+lemma _root_.IsometryEquiv.toDilationEquiv_toDilation (e : X'' ≃ᵢ Y'') :
+    (e.toDilationEquiv.toDilation : X'' →ᵈ Y'') = e.isometry.toDilation :=
   rfl
 
 @[simp]
-lemma _root_.IsometryEquiv.toDilationEquiv_ratio (e : δ ≃ᵢ τ) :
+lemma _root_.IsometryEquiv.toDilationEquiv_ratio (e : X'' ≃ᵢ Y'') :
     ratio e.toDilationEquiv = 1 := by
   rw [← ratio_toDilation, IsometryEquiv.toDilationEquiv_toDilation, Isometry.toDilation_ratio]
 
 /-- Reinterpret a `DilationEquiv` as a homeomorphism. -/
-def toHomeomorph (e : δ ≃ᵈ τ) : δ ≃ₜ τ where
+def toHomeomorph (e : X'' ≃ᵈ Y'') : X'' ≃ₜ Y'' where
   continuous_toFun := Dilation.toContinuous e
   continuous_invFun := Dilation.toContinuous e.symm
   __ := e.toEquiv
 
 @[simp]
-lemma toHomeomorph_symm (e : δ ≃ᵈ τ) : e.symm.toHomeomorph = e.toHomeomorph.symm :=
+lemma toHomeomorph_symm (e : X'' ≃ᵈ Y'') : e.symm.toHomeomorph = e.toHomeomorph.symm :=
   rfl
 
 @[simp]
-lemma coe_toHomeomorph (e : δ ≃ᵈ τ) : ⇑e.toHomeomorph = e :=
+lemma coe_toHomeomorph (e : X'' ≃ᵈ Y'') : ⇑e.toHomeomorph = e :=
   rfl
 
 @[simp]
-lemma coe_symm_toHomeomorph (e : δ ≃ᵈ τ) : ⇑e.toHomeomorph.symm = e.symm :=
+lemma coe_symm_toHomeomorph (e : X'' ≃ᵈ Y'') : ⇑e.toHomeomorph.symm = e.symm :=
   rfl
 
 end PseudoEMetricSpace
