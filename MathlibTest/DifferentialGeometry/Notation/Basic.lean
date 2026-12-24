@@ -128,16 +128,17 @@ variable {s : ι → ι → (x : M) → V x} {i j : ι} in
 #guard_msgs in
 #check T% (s i j)
 
--- TODO: the delaborated output shown here is bad; this is not what was entered!
-variable {s : ι → ι → (x : M) → V x} {i : ι} in
---/-- info: (T% (s i)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
---#guard_msgs in
-#check T% (fun i ↦ s i i)
-
-variable {s : ι → ι → (x : M) → V x}
-/-- info: fun i ↦ s i i : ι → (x : M) → V x -/
+variable {s : ι → ι → (x : M) → V x} {i : ι}
+/-- info: (T% (s i i)) : M → TotalSpace F V -/
 #guard_msgs in
-#check (fun (i : ι) ↦ s i i)
+#check (T% (s i i))
+
+variable {ι' : Type*}
+
+variable {s : ι → ι' → ι' → (x : M) → V x} {i : ι} {i₀ : ι'}
+/-- info: (T% (s i i₀ i₀)) : M → TotalSpace F V -/
+#guard_msgs in
+#check (T% (s i i₀ i₀))
 
 end
 
