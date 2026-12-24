@@ -15,7 +15,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 This file defines the `r`-th slice of a set family and provides a way to say that a set family is
 made of `r`-sets.
 
-An `r`-set is a finset of cardinality `r` (aka of *size* `r`). The `r`-th slice of a set family is
+An `r`-set is a finset of cardinality `r` (aka of _size_ `r`). The `r`-th slice of a set family is
 the set family made of its `r`-sets.
 
 ## Main declarations
@@ -30,7 +30,6 @@ the set family made of its `r`-sets.
 
 @[expose] public section
 
-
 open Finset Nat
 
 variable {α : Type*} {ι : Sort*} {κ : ι → Sort*}
@@ -40,7 +39,6 @@ namespace Set
 variable {A B : Set (Finset α)} {s : Finset α} {r : ℕ}
 
 /-! ### Families of `r`-sets -/
-
 
 /-- `Sized r A` means that every Finset in `A` has size `r`. -/
 def Sized (r : ℕ) (A : Set (Finset α)) : Prop := ∀ ⦃x⦄, x ∈ A → #x = r
@@ -106,7 +104,6 @@ theorem _root_.Set.Sized.card_le (h𝒜 : (𝒜 : Set (Finset α)).Sized r) :
 end Sized
 
 /-! ### Slices -/
-
 
 section Slice
 

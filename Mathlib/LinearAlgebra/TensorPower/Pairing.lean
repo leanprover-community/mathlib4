@@ -12,7 +12,6 @@ public import Mathlib.LinearAlgebra.TensorPower.Basic
 
 We construct the pairing
 `TensorPower.pairingDual : ⨂[R]^n (Module.Dual R M) →ₗ[R] (Module.Dual R (⨂[R]^n M))`.
-
 -/
 
 @[expose] public section
@@ -23,7 +22,6 @@ namespace TensorPower
 
 variable (R : Type*) (M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
   (n : ℕ)
-
 
 /-- The canonical multilinear map from `n` copies of the dual of the module `M`
 to the dual of `⨂[R]^n M`. -/

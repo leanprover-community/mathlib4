@@ -24,11 +24,9 @@ By passing to the limit, these endomorphisms `P q` shall be used in `PInfty.lean
 in order to define `PInfty : K[X] ⟶ K[X]`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
   CategoryTheory.SimplicialObject Opposite CategoryTheory.Idempotents

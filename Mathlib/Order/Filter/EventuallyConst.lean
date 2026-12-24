@@ -25,6 +25,10 @@ A naive definition of `Filter.EventuallyConst f l` is `∃ y, ∀ᶠ x in l, f x
 However, this proposition is false for empty `α`, `β`.
 Instead, we say that `Filter.map f l` is supported on a subsingleton.
 This allows us to drop `[Nonempty _]` assumptions here and there.
+
+## TODO
+
+Link this to `Function.IsConst` and `Function.IsConstOn`.
 -/
 
 @[expose] public section
@@ -63,6 +67,10 @@ theorem eventuallyConst_iff_exists_eventuallyEq [Nonempty β] :
 
 alias ⟨EventuallyConst.eventuallyEq_const, _⟩ := eventuallyConst_iff_exists_eventuallyEq
 
+theorem EventuallyConst.eventuallyEq {a : α} (h : EventuallyConst f l) (ha : pure a ≤ l) :
+    f =ᶠ[l] Function.const α (f a) :=
+  tendsto_pure.mp (h.eq_pure (map_mono ha)).le
+
 theorem eventuallyConst_pred' {p : α → Prop} :
     EventuallyConst p l ↔ (p =ᶠ[l] fun _ ↦ False) ∨ (p =ᶠ[l] fun _ ↦ True) := by
   simp only [eventuallyConst_iff_exists_eventuallyEq, Prop.exists]
@@ -71,7 +79,7 @@ theorem eventuallyConst_pred {p : α → Prop} :
     EventuallyConst p l ↔ (∀ᶠ x in l, p x) ∨ (∀ᶠ x in l, ¬p x) := by
   simp [eventuallyConst_pred', or_comm, EventuallyEq]
 
-/-- A set `s` is *eventually empty or eventually universal* along a filter `l` if it is eventually
+/-- A set `s` is _eventually empty or eventually universal_ along a filter `l` if it is eventually
 equal to `∅` or to `univ`.
 
 This is the specialization of `Filter.EventuallyConst` to `s : Set α`. -/

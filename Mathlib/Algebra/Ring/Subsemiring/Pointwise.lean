@@ -23,7 +23,6 @@ and `Mathlib/Algebra/Ring/Submonoid/Pointwise.lean`. Where possible, try to keep
 
 @[expose] public section
 
-
 open Set
 
 variable {M R : Type*}
@@ -44,9 +43,11 @@ section Monoid
 
 variable [Monoid M] [Semiring R] [MulSemiringAction M R]
 
-/-- The action on a subsemiring corresponding to applying the action to every element.
+/--
+The action on a subsemiring corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction M (Subsemiring R) where
   smul a S := S.map (MulSemiringAction.toRingHom _ _ a)
@@ -126,7 +127,6 @@ theorem subset_pointwise_smul_iff {a : M} {S T : Subsemiring R} : S ≤ a • T 
   subset_smul_set_iff
 
 /-! TODO: add `equiv_smul` like we have for subgroup. -/
-
 
 end Group
 
