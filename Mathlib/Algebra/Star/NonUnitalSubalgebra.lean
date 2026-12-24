@@ -336,7 +336,7 @@ theorem toSubring_subtype {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [
 
 /-- Transport a non-unital star subalgebra via a non-unital star algebra homomorphism. -/
 def map (f : A →⋆ₙₐ[R] B) (S : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgebra R B where
-  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map (f : A →ₙₐ[R] B)
+  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map f
   star_mem' := by rintro _ ⟨a, ha, rfl⟩; exact ⟨star a, star_mem (s := S) ha, map_star f a⟩
 
 @[gcongr]
@@ -934,8 +934,8 @@ theorem inclusion_injective {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) :
 
 @[simp]
 theorem inclusion_self {S : NonUnitalStarSubalgebra R A} :
-    inclusion (le_refl S) = NonUnitalAlgHom.id R S :=
-  NonUnitalAlgHom.ext fun _x => Subtype.ext rfl
+    inclusion (le_refl S) = .id R S :=
+  NonUnitalStarAlgHom.ext fun _x => Subtype.ext rfl
 
 @[simp]
 theorem inclusion_mk {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) (x : A) (hx : x ∈ S) :
