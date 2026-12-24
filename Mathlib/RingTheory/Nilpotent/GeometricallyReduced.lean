@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Flat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Geometrically reduced algebras
 
@@ -33,7 +30,7 @@ In the case of `R = k` a field, this is equivalent to `AlgebraicClosure k ⊗[k]
 
 ## References
 
-- See {url}`https://stacks.math.columbia.edu/tag/05DS` for some theory of geometrically reduced
+* See {url}`https://stacks.math.columbia.edu/tag/05DS` for some theory of geometrically reduced
   algebras. Note that their definition differs from the one here, we still need a proof that these
   are equivalent (see TODO).
 

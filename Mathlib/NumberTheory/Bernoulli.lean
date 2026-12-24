@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.PowerSeries.Exp
 
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bernoulli numbers
 

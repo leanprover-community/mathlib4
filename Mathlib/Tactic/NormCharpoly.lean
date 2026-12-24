@@ -8,12 +8,8 @@ module
 public meta import Mathlib.Tactic.Ring.RingNF
 public import Mathlib.Tactic.Hessenberg.CoeffList
 public import Mathlib.Tactic.Matrix.Parsing
-public import Mathlib.Tactic.Ring.RingNF
 
 meta import Mathlib.Tactic.Hessenberg.CoeffList
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # `eval_charpoly`: characteristic polynomials of matrix literals
@@ -31,8 +27,8 @@ rings that embed in `ℚ` is a pragmatic choice made to support `ℤ` and `ℚ` 
 
 ## TODO
 
-- Support `ℤ` directly by a fraction-free Hessenberg reduction.
-- Support more general coefficient rings (such as `ZMod p`) by registering computational models
+* Support `ℤ` directly by a fraction-free Hessenberg reduction.
+* Support more general coefficient rings (such as `ZMod p`) by registering computational models
   per ring, as the Bareiss tactics do with `bareiss_ext`.
 -/
 

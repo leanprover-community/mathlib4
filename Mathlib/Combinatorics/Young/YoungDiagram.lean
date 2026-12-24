@@ -11,9 +11,6 @@ public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Young diagrams
 
@@ -32,12 +29,12 @@ to say that `(i, j)` (in matrix coordinates) is in the Young diagram `μ`.
 
 ## Main definitions
 
-- `YoungDiagram` : Young diagrams
-- `YoungDiagram.card` : the number of cells in a Young diagram (its _cardinality_)
-- `YoungDiagram.instDistribLatticeYoungDiagram` : a distributive lattice instance for Young diagrams
+* `YoungDiagram` : Young diagrams
+* `YoungDiagram.card` : the number of cells in a Young diagram (its _cardinality_)
+* `YoungDiagram.instDistribLatticeYoungDiagram` : a distributive lattice instance for Young diagrams
   ordered by containment, with `(⊥ : YoungDiagram)` the empty diagram.
-- `YoungDiagram.row` and `YoungDiagram.rowLen`: rows of a Young diagram and their lengths
-- `YoungDiagram.col` and `YoungDiagram.colLen`: columns of a Young diagram and their lengths
+* `YoungDiagram.row` and `YoungDiagram.rowLen`: rows of a Young diagram and their lengths
+* `YoungDiagram.col` and `YoungDiagram.colLen`: columns of a Young diagram and their lengths
 
 ## Notation
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fin.Tuple.Reflection
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas for concrete matrices `Matrix (Fin m) (Fin n) α`
 

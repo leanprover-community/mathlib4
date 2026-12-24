@@ -9,9 +9,6 @@ public import Mathlib.Analysis.CStarAlgebra.Unitization
 
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplier Algebra of a C⋆-algebra
 
@@ -48,13 +45,13 @@ separately.
 
 ## TODO
 
-+ Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
+* Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
   and show it is complete
-+ Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
-+ Prove the universal property of `𝓜(𝕜, A)`
-+ Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
+* Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
+* Prove the universal property of `𝓜(𝕜, A)`
+* Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
   `L : A → A`, `R : A → A` satisfying the centrality condition `∀ x y, R x * y = x * L y`.
-+ Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
+* Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
 -/
 
 @[expose] public section

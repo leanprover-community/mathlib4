@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `C^n` monoid
 
