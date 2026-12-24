@@ -6,6 +6,7 @@ Authors: Frédéric Dupuis
 module
 
 public import Mathlib.Computability.AkraBazzi.SumTransform
+
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
@@ -52,10 +53,10 @@ prove the version with a sum here, as it is simpler and more relevant for algori
 
 ## References
 
-* Mohamad Akra and Louay Bazzi, On the solution of linear recurrence equations
-* Tom Leighton, Notes on better master theorems for divide-and-conquer recurrences
-* Manuel Eberl, Asymptotic reasoning in a proof assistant
-
+* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
+* {cite "leighton1996"}[T. Leighton, _Notes on better master theorems for divide-and-conquer
+  recurrences_]
+* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
 -/
 
 public section
@@ -68,9 +69,7 @@ namespace AkraBazziRecurrence
 variable {α : Type*} [Fintype α] {T : ℕ → ℝ} {g : ℝ → ℝ} {a b : α → ℝ} {r : α → ℕ → ℕ}
 variable [Nonempty α] (R : AkraBazziRecurrence T g a b r)
 
-
 local notation "ε" => smoothingFn
-
 
 /-!
 ### Technical lemmas
@@ -132,7 +131,7 @@ lemma isEquivalent_deriv_rpow_p_mul_one_sub_smoothingFn {p : ℝ} (hp : p ≠ 0)
           rw [isLittleO_const_left]
           refine Or.inr <| Tendsto.comp tendsto_norm_atTop_atTop ?_
           exact Tendsto.comp (g := fun z => z ^ 2)
-            (tendsto_pow_atTop (by norm_num)) tendsto_log_atTop
+            (tendsto_pow_atTop (by simp)) tendsto_log_atTop
         _ = fun z => z ^ (p - 1) := by ext; simp
         _ =Θ[atTop] fun z => p * z ^ (p - 1) := IsTheta.const_mul_right hp <| isTheta_refl _ _
 
@@ -155,7 +154,7 @@ lemma isEquivalent_deriv_rpow_p_mul_one_add_smoothingFn {p : ℝ} (hp : p ≠ 0)
             rw [isLittleO_const_left]
             refine Or.inr <| Tendsto.comp tendsto_norm_atTop_atTop ?_
             exact Tendsto.comp (g := fun z => z ^ 2)
-              (tendsto_pow_atTop (by norm_num)) tendsto_log_atTop
+              (tendsto_pow_atTop (by simp)) tendsto_log_atTop
         _ = fun z => z ^ (p - 1) := by ext; simp
         _ =Θ[atTop] fun z => p * z ^ (p - 1) := IsTheta.const_mul_right hp <| isTheta_refl _ _
 
@@ -237,7 +236,7 @@ lemma isBigO_apply_r_sub_b (q : ℝ → ℝ) (hq_diff : DifferentiableOn ℝ q (
   rw [norm_mul, ← mul_assoc]
   refine Convex.norm_image_sub_le_of_norm_deriv_le
     (s := Set.Icc (b' * n) n) (fun z hz => ?diff) (fun z hz => (hn z hz).2)
-    (convex_Icc _ _) ?mem_Icc <| ⟨h_bi_le_r i, by exact_mod_cast (le_of_lt (R.r_lt_n i n h_ge_n₀))⟩
+    (convex_Icc _ _) ?mem_Icc ⟨h_bi_le_r i, mod_cast (le_of_lt (R.r_lt_n i n h_ge_n₀))⟩
   case diff =>
     refine hq_diff.differentiableAt (Ioi_mem_nhds ?_)
     calc 1 < b' * n := h_bn
@@ -539,7 +538,7 @@ lemma T_isBigO_smoothingFn_mul_asympBound :
       rw [sub_nonpos]
       calc 1
         _ ≤ 2 * (c₁⁻¹ * c₁) * (1 / 2) := by
-          rw [inv_mul_cancel₀ (by positivity : c₁ ≠ 0)]; norm_num
+          rw [inv_mul_cancel₀ (by positivity : c₁ ≠ 0)]; simp
         _ = (2 * c₁⁻¹) * c₁ * (1 / 2) := by ring
         _ ≤ C * c₁ * (1 - ε n) := by gcongr
     _ = C * ((1 - ε n) * asympBound g a b n) := by ring
@@ -649,7 +648,7 @@ lemma smoothingFn_mul_asympBound_isBigO_T :
       exact mul_nonneg (by grw [sub_nonneg, this, mul_comm, hC]) g_pos
     _ = ((1 + ε n) * asympBound g a b n) := by ring
 
-/-- The **Akra-Bazzi theorem**: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The *Akra-Bazzi theorem*: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
   calc T
     _ =O[atTop] (fun n => (1 - ε n) * asympBound g a b n) := by
@@ -661,7 +660,7 @@ theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
         tendsto_natCast_atTop_atTop
     _ = asympBound g a b := by simp
 
-/-- The **Akra-Bazzi theorem**: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The *Akra-Bazzi theorem*: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
   calc asympBound g a b
     _ = (fun n => 1 * asympBound g a b n) := by simp
@@ -673,7 +672,7 @@ theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
         tendsto_natCast_atTop_atTop
     _ =O[atTop] T := R.smoothingFn_mul_asympBound_isBigO_T
 
-/-- The **Akra-Bazzi theorem**: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The *Akra-Bazzi theorem*: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isTheta_asympBound : T =Θ[atTop] asympBound g a b :=
   ⟨R.isBigO_asympBound, R.isBigO_symm_asympBound⟩
 

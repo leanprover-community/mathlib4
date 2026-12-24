@@ -14,7 +14,6 @@ public import Mathlib.Algebra.Group.Pi.Basic
 
 @[expose] public section
 
-
 universe u u' v w z
 
 /-- `DMatrix m n` is the type of dependently typed matrices
