@@ -5,34 +5,25 @@ Authors: Scott Carnahan
 -/
 module
 
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 
 /-!
-# filtrations in a lattice setting
+# filtrations valued in a complete lattice
 
-In this file, we show that the conventions for filtrations are well-behaved when the filtrations
-takes values in a complete lattice, such as the lattice of `R`-submodules of an `R`-module, for `R`
-a ring.
+When a filtration takes values in a complete lattice, such as the lattice of `R`-submodules of an
+`R`-module, `F_lt i` is determined by `F`: it is `⨆ j < i, F j`.
 
 -/
 
 public section
 
-noncomputable section
-
-universe u v w
-
-variable {ι : Type v} {R : Type w} {A : Type u}
-
 section
+variable {ι σ : Type*} [Preorder ι] [CompleteLattice σ] (F : ι → σ) (F_lt : outParam <| ι → σ)
+  [IsFiltration F F_lt]
 
-variable {ι A σ : Type*} [Preorder ι] [CompleteLattice σ] [SetLike σ A]
-  (F : ι → σ) (F_lt : outParam <| ι → σ) [IsFiltration F F_lt]
-
-lemma IsFiltration.f_lt_eq_sup (i : ι) :
+lemma IsFiltration.right_eq_sup_left (i : ι) :
     F_lt i = ⨆ j < i, F j :=
-  le_antisymm_iff.mpr ⟨IsFiltration.is_sup (F := F) (⨆ j < i, F j) i
-    fun j hj ↦ le_iSup₂_of_le j hj (by simp), iSup₂_le fun _ h ↦ IsFiltration.is_le h⟩
+  le_antisymm (is_sup _ i fun j hj ↦ le_iSup₂_of_le j hj le_rfl) (iSup₂_le fun _ ↦ is_le)
 
 end

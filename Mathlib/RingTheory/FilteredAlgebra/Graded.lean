@@ -15,8 +15,8 @@ import Mathlib.Algebra.Algebra.Operations
 /-!
 # Relations between graded rings and filtered rings
 
-In this file, we introduce the filtered ring attached to a graded ring, when the grading is by an
-ordered additive commutative monoid.
+In this file, we show that a grading by an ordered additive commutative monoid gives a ring
+filtration, with `F_lt i = ⨆ j < i, F j`.
 
 ## TODO
 
@@ -26,8 +26,6 @@ ordered additive commutative monoid.
 -/
 
 public section
-
-noncomputable section
 
 universe u v w
 
