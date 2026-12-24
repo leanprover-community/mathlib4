@@ -976,7 +976,7 @@ jobs:
           CACHE_STAGING_DIR: ${{ runner.temp }}/cache-staging
         run: |
           # The built commit has the same file as this trusted checkout.
-          for file in lakefile.lean lake-manifest.json Cache/unkeyed-inputs.json; do
+          for file in lakefile.lean lean-toolchain lake-manifest.json Cache/unkeyed-inputs.json; do
             if ! gh api -X GET "repos/$REPO/contents/$file" -f ref="$BUILT_REF" \
                 -H "Accept: application/vnd.github.raw" | cmp - "$file"; then
               echo "Commit scope: $file is not the trusted one."
@@ -986,7 +986,7 @@ jobs:
           # The keys are SHA-256 digests.
           for file in "$CACHE_STAGING_DIR"/*.ltar; do
             if ! [[ "${file##*/}" =~ ^[0-9a-f]{64}\.ltar$ ]]; then
-              echo "Commit scope: the keys have 64 bits."
+              echo "Commit scope: ${file##*/} is not a SHA-256 name."
               exit 0
             fi
           done

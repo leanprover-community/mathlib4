@@ -144,9 +144,10 @@ the same repo cannot read them. Uploads to `master` are not commit-scoped:
 `master` receives uploads from a single trust level, so the container boundary
 alone isolates them.
 
-By default a `cache get` reads the fork namespace at the checked-out HEAD: it
-can only serve artifacts built from the commit the reader already has, so it
-adds no trust over the fork container itself and prints no notice. (CI pins
+By default a `cache get` reads the fork namespace at the checked-out HEAD, after
+the shared scope (below). That namespace can only serve artifacts built from the
+commit the reader already has, so it adds no trust over the fork container
+itself and prints no notice. (CI pins
 the same namespace explicitly via `MATHLIB_CACHE_REPO_SCOPE`, set to the build
 SHA.) A reader opts into a *different* commit's namespace with
 `cache get --scope=SHA`, or lets `cache get --unsafe` discover the most recent
@@ -170,9 +171,9 @@ remove the code that did it. The property holds when an artifact depends only on
 the inputs of its key. The upload job runs only trusted code. It selects the
 shared scope when the built commit meets these conditions:
 
-- `lakefile.lean` and `lake-manifest.json` are the same as on the trusted
-  branch. Lake then runs no code of the PR outside the sandbox of a `lean`
-  process (Layer 3).
+- `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` are the same as on
+  the trusted branch. Lake then runs no code of the PR outside the sandbox of a
+  `lean` process (Layer 3).
 - `Cache/unkeyed-inputs.json` is the same as on the trusted branch. That sandbox
   then lets a module read only the files that Layer 3 names.
 - The keys are SHA-256 digests, so a key identifies its inputs.
@@ -181,8 +182,7 @@ The code of a module can still read a source or a build output that the module
 does not import, or a file in `Cache/unkeyed-inputs.json`. The key does not
 cover that data, but the code that reads it is in the tree of the commit.
 
-The shared scope has no commit marker, so `cache query` and
-`cache get --unsafe` do not report the files in it.
+The shared scope has no commit marker, so `cache query` does not find it.
 
 ## Explicitly out of scope
 
