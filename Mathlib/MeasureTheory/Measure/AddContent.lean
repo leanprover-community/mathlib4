@@ -47,7 +47,7 @@ If `C` is a set ring (`MeasureTheory.IsSetRing C`), we have
 
 * `MeasureTheory.addContent_union_le`: for `s, t ∈ C`, `m (s ∪ t) ≤ m s + m t`
 * `MeasureTheory.addContent_le_sdiff`: for `s, t ∈ C`, `m s - m t ≤ m (s \ t)`
-* `IsSetRing.addContent_of_union`: a function on a ring of sets which is additive on pairs of
+* `IsSetRing.addContentOfUnion`: a function on a ring of sets which is additive on pairs of
   disjoint sets defines an additive content
 * `addContent_iUnion_eq_sum_of_tendsto_zero`: if an additive content is continuous at `∅`, then
   its value on a countable disjoint union is the sum of the values
@@ -300,10 +300,10 @@ lemma addContent_le_sum_of_subset_sUnion {m : AddContent G C} (hC : IsSetSemirin
     m t ≤ ∑ u ∈ J, m u := by
   simp_rw +singlePass [← sSup_eq_sUnion, sSup_eq_iSup', SetLike.coe_sort_coe,
     ← J.equivFin.symm.iSup_comp, iSup_eq_iUnion, ← iUnion_disjointed] at htJ
-  set f := disjointed fun j => (J.equivFin.symm j).1
+  set f := disjointed fun j => (J.equivFin.symm j).val
   have h1 : ∀ j, f j ∈ supClosure C :=
     hC.isSetRing_supClosure.disjointed_mem fun j =>
-      subset_supClosure <| h_ss (J.equivFin.symm j).2
+      subset_supClosure <| h_ss (J.equivFin.symm j).property
   have h2 : Pairwise (Disjoint on f) := disjoint_disjointed _
   have h3 : ⋃ i, f i ∈ supClosure C :=
     supClosed_supClosure.iSup_mem (subset_supClosure hC.empty_mem) h1
@@ -311,9 +311,9 @@ lemma addContent_le_sum_of_subset_sUnion {m : AddContent G C} (hC : IsSetSemirin
     addContent_mono hC.isSetRing_supClosure.isSetSemiring (subset_supClosure ht) h3 htJ,
     addContent_iUnion h1 h2 h3, ← J.sum_attach, Finset.attach_eq_univ, ← J.equivFin.symm.sum_comp]
   gcongr with j -
-  rw [← m.supClosure_apply_of_mem hC (h_ss (J.equivFin.symm _).2)]
+  rw [← m.supClosure_apply_of_mem hC (h_ss (J.equivFin.symm _).property)]
   exact addContent_mono hC.isSetRing_supClosure.isSetSemiring (h1 j)
-    (subset_supClosure (h_ss (J.equivFin.symm j).2)) (disjointed_subset _ j)
+    (subset_supClosure (h_ss (J.equivFin.symm j).property)) (disjointed_subset _ j)
 
 /-- An `addContent C` on a `SetSemiring C` is sub-additive. -/
 lemma addContent_sUnion_le_sum {m : AddContent G C} (hC : IsSetSemiring C)
@@ -331,7 +331,7 @@ theorem addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le {m : AddCo
     (hf_disj : Pairwise (Disjoint on f)) :
     m (⋃ i, f i) = ∑' i, m (f i) := by
   refine le_antisymm (m_subadd f hf hf_Union hf_disj) ?_
-  refine ENNReal.summable.tsum_le_of_sum_le fun I ↦ ?_
+  refine CompleteLattice.summable.tsum_le_of_sum_le fun I ↦ ?_
   rw [← Finset.sum_image_of_disjoint addContent_empty (hf_disj.pairwiseDisjoint _)]
   refine sum_addContent_le_of_subset hC (I := I.image f) ?_ ?_ hf_Union ?_
   · simp only [coe_image, Set.image_subset_iff]
@@ -521,7 +521,7 @@ lemma addContent_accumulate (m : AddContent G C) (hC : IsSetRing C)
 
 /-- A function which is additive on disjoint elements in a ring of sets `C` defines an
 additive content on `C`. -/
-def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
+def IsSetRing.addContentOfUnion (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
     (m_add : ∀ {s t : Set α} (_hs : s ∈ C) (_ht : t ∈ C), Disjoint s t → m (s ∪ t) = m s + m t) :
     AddContent G C where
   toFun := m
@@ -543,6 +543,9 @@ def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty
         Finset.sum_insert hsI, h h_ss.2 h_dis.1]
       exact h_sUnion_mem
 
+@[deprecated (since := "2026-12-21")]
+alias IsSetRing.addContent_of_union := IsSetRing.addContentOfUnion
+
 variable [PartialOrder G] [CanonicallyOrderedAdd G]
 
 lemma addContent_union_le (hC : IsSetRing C) (hs : s ∈ C) (ht : t ∈ C) :
@@ -562,7 +565,7 @@ lemma addContent_biUnion_le {ι : Type*} (hC : IsSetRing C) {s : ι → Set α}
     simp_rw [← Finset.mem_coe, Finset.coe_insert, Set.biUnion_insert]
     simp only [Finset.mem_insert, forall_eq_or_imp] at hs
     refine (addContent_union_le hC hs.1 (hC.biUnion_mem S hs.2)).trans ?_
-    exact add_le_add le_rfl (h hs.2)
+    grw [h hs.2]
 
 lemma le_addContent_sdiff (m : AddContent ℝ≥0∞ C) (hC : IsSetRing C) (hs : s ∈ C) (ht : t ∈ C) :
     m s - m t ≤ m (s \ t) := by

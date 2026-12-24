@@ -19,12 +19,12 @@ In this file we define these concepts and provide some related definitions and r
 
 ## Main definitions
 
-  * `LieModule.IsTrivial`
-  * `IsLieAbelian`
-  * `isMulCommutative_iff_isLieAbelian`
-  * `LieModule.ker`
-  * `LieModule.maxTrivSubmodule`
-  * `LieAlgebra.center`
+* `LieModule.IsTrivial`
+* `IsLieAbelian`
+* `isMulCommutative_iff_isLieAbelian`
+* `LieModule.ker`
+* `LieModule.maxTrivSubmodule`
+* `LieAlgebra.center`
 
 ## Tags
 
@@ -32,7 +32,6 @@ lie algebra, abelian, commutative, center
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -192,7 +191,7 @@ theorem le_max_triv_iff_bracket_eq_bot {N : LieSubmodule R L M} :
 theorem trivial_iff_le_maximal_trivial (N : LieSubmodule R L M) :
     IsTrivial L N ↔ N ≤ maxTrivSubmodule R L M :=
   ⟨fun h m hm x => IsTrivial.casesOn h fun h => Subtype.ext_iff.mp (h x ⟨m, hm⟩), fun h =>
-    { trivial := fun x m => Subtype.ext (h m.2 x) }⟩
+    { trivial := fun x m => Subtype.ext (h m.property x) }⟩
 
 theorem isTrivial_iff_max_triv_eq_top : IsTrivial L M ↔ maxTrivSubmodule R L M = ⊤ := by
   constructor
@@ -257,7 +256,6 @@ def maxTrivLinearMapEquivLieModuleHom : maxTrivSubmodule R L (M →ₗ[R] N) ≃
 theorem coe_maxTrivLinearMapEquivLieModuleHom (f : maxTrivSubmodule R L (M →ₗ[R] N)) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) f : M → N) = f := by ext; rfl
 
-@[simp]
 theorem coe_maxTrivLinearMapEquivLieModuleHom_symm (f : M →ₗ⁅R,L⁆ N) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) |>.symm f : M → N) = f :=
   rfl

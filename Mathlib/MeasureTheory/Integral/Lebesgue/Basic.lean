@@ -45,8 +45,10 @@ open SimpleFunc
 variable {m : MeasurableSpace α} {μ ν : Measure α} {s : Set α}
 
 /-- The **lower Lebesgue integral** of a function `f` with respect to a measure `μ`. -/
-noncomputable irreducible_def lintegral (μ : Measure α) (f : α → ℝ≥0∞) : ℝ≥0∞ :=
+@[no_expose] noncomputable def lintegral (μ : Measure α) (f : α → ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (g : α →ₛ ℝ≥0∞) (_ : ⇑g ≤ f), g.lintegral μ
+
+alias lintegral_def := lintegral.eq_def
 
 /-! In the notation for integrals, an expression like `∫⁻ x, g ‖x‖ ∂μ` will not be parsed correctly,
   and needs parentheses. We do not set the binding power of `r` to `0`, because then
@@ -228,12 +230,14 @@ theorem lintegral_mono_ae {f g : α → ℝ≥0∞} (h : ∀ᵐ a ∂μ, f a ≤
   · exact le_of_eq <| SimpleFunc.lintegral_congr <| this.mono fun a hnt => by
       simp [restrict_apply s ht.compl, hnt]
 
-/-- Lebesgue integral over a set is monotone in function.
+/--
+Lebesgue integral over a set is monotone in function.
 
 This version assumes that the upper estimate is an a.e. measurable function
 and the estimate holds a.e. on the set.
 See also `setLIntegral_mono_ae'` for a version that assumes measurability of the set
-but assumes no regularity of either function. -/
+but assumes no regularity of either function.
+-/
 theorem setLIntegral_mono_ae {s : Set α} {f g : α → ℝ≥0∞} (hg : AEMeasurable g (μ.restrict s))
     (hfg : ∀ᵐ x ∂μ, x ∈ s → f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ := by
   rcases exists_measurable_le_lintegral_eq (μ.restrict s) f with ⟨f', hf'm, hle, hf'⟩
@@ -265,12 +269,13 @@ lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : Measur
   _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
   _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
 
-lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s := by
-  calc ∫⁻ x in s, f x ∂μ
-  _ ≤ ∫⁻ y in s, ⨆ x ∈ s, f x ∂μ :=
-    setLIntegral_mono' hs fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
-  _ = (⨆ x ∈ s, f x) * μ s := by simp
+lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} (h : ∀ x ∈ s, f x ≤ c) :
+    ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
+  grw [setLIntegral_mono (by fun_prop) h, setLIntegral_const]
+
+lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) (s : Set α) :
+    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s :=
+  setLIntegral_le_mul le_iSup₂
 
 theorem lintegral_congr_ae {f g : α → ℝ≥0∞} (h : f =ᵐ[μ] g) : ∫⁻ a, f a ∂μ = ∫⁻ a, g a ∂μ :=
   le_antisymm (lintegral_mono_ae h.le) (lintegral_mono_ae h.symm.le)
@@ -299,14 +304,18 @@ theorem setLIntegral_congr_fun {f g : α → ℝ≥0∞} {s : Set α} (hs : Meas
     (hfg : EqOn f g s) : ∫⁻ x in s, f x ∂μ = ∫⁻ x in s, g x ∂μ :=
   setLIntegral_congr_fun₀ hs.nullMeasurableSet hfg
 
-lemma setLIntegral_eq_zero₀ {f : α → ℝ≥0∞} {s : Set α} (hs : NullMeasurableSet s μ)
-    (h's : EqOn f 0 s) :
+lemma setLIntegral_eq_zero_ae {f : α → ℝ≥0∞} {s : Set α} (h's : ∀ᵐ x ∂μ, x ∈ s → f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
-  simp [setLIntegral_congr_fun₀ hs h's]
+  simp only [← nonpos_iff_eq_zero] at h's
+  grw [setLIntegral_mono_ae aemeasurable_const h's]
+  simp
 
-lemma setLIntegral_eq_zero {f : α → ℝ≥0∞} {s : Set α} (hs : MeasurableSet s) (h's : EqOn f 0 s) :
+lemma setLIntegral_eq_zero {f : α → ℝ≥0∞} {s : Set α} (h's : EqOn f 0 s) :
     ∫⁻ x in s, f x ∂μ = 0 :=
-  setLIntegral_eq_zero₀ hs.nullMeasurableSet h's
+  setLIntegral_eq_zero_ae <| .of_forall h's
+
+@[deprecated (since := "2026-12-20")]
+alias setLIntegral_eq_zero₀ := setLIntegral_eq_zero
 
 section
 
@@ -314,10 +323,12 @@ theorem lintegral_eq_zero_of_ae_eq_zero {f : α → ℝ≥0∞} (h : f =ᵐ[μ] 
     ∫⁻ a, f a ∂μ = 0 :=
   (lintegral_congr_ae h).trans lintegral_zero
 
-/-- The Lebesgue integral is zero iff the function is a.e. zero.
+/--
+The Lebesgue integral is zero iff the function is a.e. zero.
 
 The measurability assumption is necessary, otherwise there are counterexamples: for instance, the
-conclusion fails if `f` is the characteristic function of a Vitali set. -/
+conclusion fails if `f` is the characteristic function of a Vitali set.
+-/
 @[simp]
 theorem lintegral_eq_zero_iff' {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     ∫⁻ a, f a ∂μ = 0 ↔ f =ᵐ[μ] 0 := by
@@ -332,7 +343,7 @@ theorem lintegral_eq_zero_iff' {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) 
       _ ≥ ∫⁻ _ in {x | ε ≤ f x}, ε ∂μ :=
         setLIntegral_mono_ae hf.restrict (ae_of_all μ fun _ ↦ id)
       _ = _ := setLIntegral_const _ _
-  obtain ⟨u, -, bu, tu⟩ := exists_seq_strictAnti_tendsto' (α := ℝ≥0∞) zero_lt_one
+  obtain ⟨u, -, bu, tu⟩ := exists_seq_strictAnti_tendsto' (X := ℝ≥0∞) zero_lt_one
   have u_union : {x | f x ≠ 0} = ⋃ n, {x | u n ≤ f x} := by
     ext x
     rw [mem_iUnion, mem_ofPred_eq, ← pos_iff_ne_zero]
@@ -351,14 +362,15 @@ theorem lintegral_eq_zero_iff {f : α → ℝ≥0∞} (hf : Measurable f) : ∫�
 
 /-- The measurability assumption is necessary, otherwise there are counterexamples: for instance,
 the conclusion fails if `s = univ` and `f` is the characteristic function of a Vitali set. -/
-theorem setLIntegral_eq_zero_iff' {s : Set α} (hs : MeasurableSet s)
+theorem setLIntegral_eq_zero_iff' {s : Set α}
     {f : α → ℝ≥0∞} (hf : AEMeasurable f (μ.restrict s)) :
     ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
-  (lintegral_eq_zero_iff' hf).trans (ae_restrict_iff' hs)
+  (lintegral_eq_zero_iff' hf).trans <| ae_restrict_iff₀ <|
+    hf.nullMeasurableSet_preimage (measurableSet_singleton 0)
 
-theorem setLIntegral_eq_zero_iff {s : Set α} (hs : MeasurableSet s) {f : α → ℝ≥0∞}
-    (hf : Measurable f) : ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
-  setLIntegral_eq_zero_iff' hs hf.aemeasurable
+theorem setLIntegral_eq_zero_iff {s : Set α} {f : α → ℝ≥0∞} (hf : Measurable f) :
+    ∫⁻ a in s, f a ∂μ = 0 ↔ ∀ᵐ x ∂μ, x ∈ s → f x = 0 :=
+  setLIntegral_eq_zero_iff' hf.aemeasurable
 
 theorem lintegral_pos_iff_support {f : α → ℝ≥0∞} (hf : Measurable f) :
     (0 < ∫⁻ a, f a ∂μ) ↔ 0 < μ (Function.support f) := by
@@ -429,7 +441,6 @@ theorem lintegral_zero_measure {m : MeasurableSpace α} (f : α → ℝ≥0∞) 
     ∫⁻ a, f a ∂(0 : Measure α) = 0 := by
   simp [lintegral]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem lintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
     ∫⁻ a, f a ∂(μ + ν) = ∫⁻ a, f a ∂μ + ∫⁻ a, f a ∂ν := by
@@ -437,6 +448,7 @@ theorem lintegral_add_measure (f : α → ℝ≥0∞) (μ ν : Measure α) :
   refine (ENNReal.iSup_add_iSup ?_).symm
   rintro ⟨φ, hφ⟩ ⟨ψ, hψ⟩
   refine ⟨⟨φ ⊔ ψ, sup_le hφ hψ⟩, ?_⟩
+  simp only
   gcongr
   exacts [le_sup_left, le_sup_right]
 
@@ -452,15 +464,14 @@ theorem lintegral_finsetSum_measure {ι} (s : Finset ι) (f : α → ℝ≥0∞)
 @[simp]
 theorem lintegral_sum_measure {m : MeasurableSpace α} {ι} (f : α → ℝ≥0∞) (μ : ι → Measure α) :
     ∫⁻ a, f a ∂Measure.sum μ = ∑' i, ∫⁻ a, f a ∂μ i := by
-  simp_rw [ENNReal.tsum_eq_iSup_sum, ← lintegral_finsetSum_measure,
-    lintegral, SimpleFunc.lintegral_sum, ENNReal.tsum_eq_iSup_sum,
+  simp_rw [tsum_eq_iSup_sum, ← lintegral_finsetSum_measure,
+    lintegral, SimpleFunc.lintegral_sum, tsum_eq_iSup_sum,
     SimpleFunc.lintegral_finsetSum, iSup_comm (ι := Finset ι)]
 
 theorem hasSum_lintegral_measure {ι} {_ : MeasurableSpace α} (f : α → ℝ≥0∞) (μ : ι → Measure α) :
     HasSum (fun i => ∫⁻ a, f a ∂μ i) (∫⁻ a, f a ∂Measure.sum μ) :=
-  (lintegral_sum_measure f μ).symm ▸ ENNReal.summable.hasSum
+  (lintegral_sum_measure f μ).symm ▸ CompleteLattice.summable.hasSum
 
-@[simp]
 theorem lintegral_of_isEmpty {α} [MeasurableSpace α] [IsEmpty α] (μ : Measure α) (f : α → ℝ≥0∞) :
     ∫⁻ x, f x ∂μ = 0 := by
   have : Subsingleton (Measure α) := inferInstance
@@ -610,7 +621,8 @@ theorem lintegral_biUnion {t : Set β} {s : β → Set α} (ht : t.Countable)
 theorem lintegral_biUnion_finset₀ {s : Finset β} {t : β → Set α}
     (hd : Set.Pairwise (↑s) (AEDisjoint μ on t)) (hm : ∀ b ∈ s, NullMeasurableSet (t b) μ)
     (f : α → ℝ≥0∞) : ∫⁻ a in ⋃ b ∈ s, t b, f a ∂μ = ∑ b ∈ s, ∫⁻ a in t b, f a ∂μ := by
-  simp only [← Finset.mem_coe, lintegral_biUnion₀ s.countable_toSet hm hd, ← Finset.tsum_subtype']
+  simp only [← Finset.mem_coe, lintegral_biUnion₀ s.countable_toSet hm hd,
+    ← (Finset.tsum_subtype')]
 
 theorem lintegral_biUnion_finset {s : Finset β} {t : β → Set α} (hd : Set.PairwiseDisjoint (↑s) t)
     (hm : ∀ b ∈ s, MeasurableSet (t b)) (f : α → ℝ≥0∞) :
@@ -665,7 +677,7 @@ theorem setLIntegral_compl {f : α → ℝ≥0∞} {s : Set α} (hsm : Measurabl
 theorem setLIntegral_iUnion_of_directed {ι : Type*} [Countable ι]
     (f : α → ℝ≥0∞) {s : ι → Set α} (hd : Directed (· ⊆ ·) s) :
     ∫⁻ x in ⋃ i, s i, f x ∂μ = ⨆ i, ∫⁻ x in s i, f x ∂μ := by
-  simp only [lintegral_def, iSup_comm (ι := ι),
+  simp only [lintegral, iSup_comm (ι := ι),
     SimpleFunc.lintegral_restrict_iUnion_of_directed _ hd]
 
 theorem lintegral_max {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
@@ -692,8 +704,8 @@ Note that this lemma assumes no regularity of either `f` or `s`. -/
 theorem setLIntegral_lt_top_of_le_nnreal {s : Set α} (hs : μ s ≠ ∞) {f : α → ℝ≥0∞}
     (hbdd : ∃ y : ℝ≥0, ∀ x ∈ s, f x ≤ y) : ∫⁻ x in s, f x ∂μ < ∞ := by
   obtain ⟨M, hM⟩ := hbdd
-  refine lt_of_le_of_lt (setLIntegral_mono measurable_const hM) ?_
-  simp [ENNReal.mul_lt_top, hs.lt_top]
+  grw [setLIntegral_le_mul hM]
+  finiteness
 
 /-- Lebesgue integral of a bounded function over a set of finite measure is finite.
 Note that this lemma assumes no regularity of either `f` or `s`. -/

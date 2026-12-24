@@ -39,7 +39,8 @@ variable {ι X : Type*} [TopologicalSpace X]
 namespace ShrinkingLemma
 
 -- the trivial refinement needs `u` to be a covering
-/-- Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
+/--
+Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
 `⋃ i, u i` of a set `s` is a map `v : ι → Set X` and a set `carrier : Set ι` such that
 
 * `s ⊆ ⋃ i, v i`;
@@ -49,7 +50,8 @@ namespace ShrinkingLemma
 
 This type is equipped with the following partial order: `v ≤ v'` if `v.carrier ⊆ v'.carrier`
 and `v i = v' i` for `i ∈ v.carrier`. We will use Zorn's lemma to prove that this type has
-a maximal element, then show that the maximal element must have `carrier = univ`. -/
+a maximal element, then show that the maximal element must have `carrier = univ`.
+-/
 @[ext] structure PartialRefinement (u : ι → Set X) (s : Set X) (p : Set X → Prop) where
   /-- A family of sets that form a partial refinement of `u`. -/
   toFun : ι → Set X
@@ -199,7 +201,7 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
 
 end PartialRefinement
 
@@ -330,7 +332,7 @@ theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closur
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
   · simp only [update_self]
     exact hvi.2.2.2
 

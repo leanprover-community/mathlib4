@@ -5,6 +5,9 @@ public import Mathlib.CategoryTheory.Functor.CurryingFour
 public import Mathlib.CategoryTheory.NatIso
 public import Mathlib.CategoryTheory.Products.Associator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Testing the `@[defeq]` attribute on some important equalities in category theory
 

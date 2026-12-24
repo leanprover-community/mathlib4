@@ -9,6 +9,9 @@ public import ProofWidgets
 public import Qq
 public import Std
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Verify that Mathlib and all its upstream dependencies can be simultaneously imported.
 

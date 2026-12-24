@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 /-!
-
 # Equivalence relations
 
 We define internal equivalence relations (sometimes called congruences) in any category `C`, as a
@@ -22,8 +21,9 @@ In general, kernel pairs in any category are internal equivalence relations.
 
 ## References
 
-* <https://ncatlab.org/nlab/show/congruence>
-
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
+  _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
+* {url}`https://ncatlab.org/nlab/show/congruence`
 -/
 
 @[expose] public section
@@ -293,11 +293,13 @@ class IsUniversallyEffectiveEquivalenceRelation {R A : C} (p₁ p₂ : R ⟶ A) 
     Nonempty (UniversallyEffectiveEquivalenceRelation p₁ p₂)
 
 variable (C) in
-/-- A category `C` is a universally exact category if all equivalence relations in `C` are
-universally effective equivalence relations. -/
-class IsUniversallyEffectiveEquivalenceRelationCategory where
-  isUniversallyEffectiveEquivalenceRelation (p₁ p₂ : R ⟶ A) [IsEquivalenceRelation p₁ p₂] :
-    IsUniversallyEffectiveEquivalenceRelation p₁ p₂
+/-- A category in which every equivalence relation is universally effective. This is condition (c)
+in Giraud's characterisation of Grothendieck toposes,
+{cite "sga-4-tome-1"}[SGA 4], Exposé IV, 1.1.2. -/
+class IsUniversallyEffectiveEquivalenceRelationCategory : Prop where
+  /-- Every equivalence relation `p₁, p₂ : R ⟶ A` is universally effective. -/
+  isUniversallyEffectiveEquivalenceRelation {R A : C} (p₁ p₂ : R ⟶ A)
+    [IsEquivalenceRelation p₁ p₂] : IsUniversallyEffectiveEquivalenceRelation p₁ p₂
 
 end Effective
 

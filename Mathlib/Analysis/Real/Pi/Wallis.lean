@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 This file establishes the Wallis product for `π` (`Real.tendsto_prod_pi_div_two`). Our proof is
 largely about analyzing the behaviour of the sequence `∫ x in 0..π, sin x ^ n` as `n → ∞`.
-See: https://en.wikipedia.org/wiki/Wallis_product
+See {url}`https://en.wikipedia.org/wiki/Wallis_product`.
 
 The proof can be broken down into two pieces. The first step (carried out in
 `Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`) is to use repeated integration by parts to
@@ -33,7 +33,6 @@ algebraic manipulation.
 
 @[expose] public section
 
-
 open scoped Real Topology Nat
 
 open Filter Finset intervalIntegral
@@ -41,7 +40,6 @@ open Filter Finset intervalIntegral
 namespace Real
 
 namespace Wallis
-
 
 /-- The product of the first `k` terms in Wallis' formula for `π`. -/
 noncomputable def W (k : ℕ) : ℝ :=
