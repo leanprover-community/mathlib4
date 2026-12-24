@@ -199,12 +199,12 @@ theorem Polynomial.isSplittingField_C (a : K) : Polynomial.IsSplittingField K K 
   adjoin_rootSet' := by simp
 
 /-- A splitting field admits no proper subfield which is also a splitting field. -/
-theorem Polynomial.IsSplittingField.subfield_eq_top {K L : Type*} [Field K]
-    [Field L] [Algebra K L] {f : Polynomial K} [IsSplittingField K L f]
-    {E : IntermediateField K L} (h1 : IsSplittingField K E f) : E = ⊤ := by
-  refine IntermediateField.ext_iff.mpr (fun x ↦ ⟨fun _ ↦ IntermediateField.mem_top, fun hx ↦ ?_⟩)
-  have := (IsSplittingField.splits_iff L _).mp h1.splits
-  rw [← Subalgebra.finrank_eq_one_iff, subalgebra_top_finrank_eq_submodule_top_finrank,
-    finrank_top, Algebra.finrank_eq_one_iff_bijective_algebraMap] at this
-  have := this.surjective x
-  aesop
+theorem Polynomial.IsSplittingField.eq_top_iff' {K L : Type*} [Field K] [Field L] [Algebra K L]
+    {f : K[X]} [IsSplittingField K L f] {E : IntermediateField K L} :
+    E = ⊤ ↔ IsSplittingField K E f := by
+  refine ⟨fun h ↦ h ▸ of_algEquiv _ f (IntermediateField.topEquiv (E := L)).symm,
+    fun h ↦ eq_top_iff.mpr fun x hx ↦ ?_⟩
+  suffices Function.Bijective (algebraMap E L) by have := this.surjective x; aesop
+  rw [← Algebra.finrank_eq_one_iff_bijective_algebraMap, ← finrank_top,
+    ← subalgebra_top_finrank_eq_submodule_top_finrank, Subalgebra.finrank_eq_one_iff]
+  exact (IsSplittingField.splits_iff L _).mp h.splits
