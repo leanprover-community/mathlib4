@@ -250,6 +250,12 @@ theorem mem_evenCountDistincts {n : ℕ} {p : n.Partition} :
     p ∈ evenCountDistincts n ↔ p.parts.Nodup ∧ Even p.parts.card := by
   simp [evenCountDistincts]
 
+@[simp]
+theorem oddCountDistincts_union_evenCountDistincts (n : ℕ) :
+    oddCountDistincts n ∪ evenCountDistincts n = distincts n := by
+  ext x
+  grind [mem_oddCountDistincts, mem_evenCountDistincts, mem_distincts]
+
 /-- If `1 ≤ a` and `a ≤ n`, partitions of `n` containing `a` as a part are equivalent to
 partitions of `n - a`. The forward map removes one occurrence of `a`, and the inverse adds `a` as
 a part. -/

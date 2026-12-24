@@ -10,6 +10,16 @@ public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 
 /-!
 # Connection between pentagonal numbers and partitions
+
+## Main statements
+
+* `Nat.Partition.card_evenCountDistincts_sub_card_oddCountDistincts`: The difference between
+  `#(evenCountDistincts n)` and `#(oddCountDistincts n)` equals the `n`-th coefficient of
+  `pentagonalSeries R`.
+
+## TODO
+
+Show that partition function has recurrence relations containing pentagonal numbers.
 -/
 
 public section
@@ -17,21 +27,17 @@ public section
 variable (R : Type*) [CommRing R]
 
 namespace Nat.Partition
+
 open PowerSeries PowerSeries.WithPiTopology Finset
 
 /-- The generating function for `#(evenCountDistincts n) - #(oddCountDistincts n)` is
-$`\prod_{n=1}^{\infty} (1 - x^n)`. -/
+$`\prod_{n=1}^{\infty} (1 - X^n)`. -/
 theorem hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts
     [TopologicalSpace R] :
     HasProd (fun i ↦ 1 - X ^ (i + 1))
       (PowerSeries.mk fun n ↦ (#(evenCountDistincts n) - #(oddCountDistincts n) : R)) := by
-  convert hasProd_genFunDistincts (fun i ↦ (-1 : R)) using 1
-  · simp [sub_eq_add_neg]
-  ext n
-  simp only [coeff_mk, coeff_genFunDistincts, Multiset.map_const', Multiset.prod_replicate,
-    evenCountDistincts, oddCountDistincts, natCast_card_filter, ← sum_sub_distrib]
-  refine sum_congr rfl fun p _ ↦ ?_
-  rcases even_or_odd p.parts.card with h | h <;> simp [h, h.neg_one_pow]
+  simpa [genFunDistincts, evenCountDistincts, oddCountDistincts, neg_one_pow_eq_ite, sum_ite,
+    ← sub_eq_add_neg, -CharP.cast_eq_zero] using hasProd_genFunDistincts fun _ ↦ (-1 : R)
 
 /-- The difference between `#(evenCountDistincts n)` and `#(oddCountDistincts n)` equals the `n`-th
 coefficient of `pentagonalSeries R`, which is `(-1)^k` for the `k`-th pentagonal number, and `0`
@@ -41,9 +47,8 @@ theorem card_evenCountDistincts_sub_card_oddCountDistincts (n : ℕ) :
     #(evenCountDistincts n) - #(oddCountDistincts n) = (pentagonalSeries R).coeff n := by
   let : TopologicalSpace R := ⊥
   have : DiscreteTopology R := ⟨rfl⟩
-  have h := (hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts R).unique
-    (hasProd_one_sub_X_pow R)
-  simpa using congr(coeff n $h)
+  rw [← (hasProd_powerSeriesMk_card_evenCountDistincts_sub_card_oddCountDistincts R).unique
+    (hasProd_one_sub_X_pow R), coeff_mk]
 
 /-- `#(evenCountDistincts n)` and `#(oddCountDistincts n)` are equal iff `n` is not a pentagonal
 number. -/
