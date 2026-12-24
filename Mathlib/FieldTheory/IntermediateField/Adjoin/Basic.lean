@@ -14,9 +14,6 @@ import Mathlib.RingTheory.Adjoin.Dimension
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.SetTheory.Cardinal.Subfield
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining Elements to Fields
 
@@ -808,7 +805,7 @@ theorem finiteDimensional_adjoin_pair (hx : IsIntegral K x) (hy : IsIntegral K y
 
 variable (K x y)
 
-theorem mem_adjoin_pair_left : x ∈ K⟮x, y⟯ := subset_adjoin K {x, y} (Set.mem_insert x {y})
+theorem mem_adjoin_pair_left : x ∈ K⟮x, y⟯ := subset_adjoin K {x, y} (Set.mem_insert_self x {y})
 
 theorem mem_adjoin_pair_right : y ∈ K⟮x, y⟯ :=
   subset_adjoin K {x, y} (Set.mem_insert_of_mem x (Set.mem_singleton y))

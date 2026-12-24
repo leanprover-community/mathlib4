@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operations on `Submonoid`s
 
@@ -698,8 +695,8 @@ theorem mrange_eq_map (f : F) : mrange f = (⊤ : Submonoid M).map f :=
   Submonoid.copy_eq _
 
 @[to_additive (attr := simp)]
-theorem mrange_id : mrange (MonoidHom.id M) = ⊤ := by
-  simp [mrange_eq_map]
+theorem mrange_id : mrange (MonoidHom.id M) = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 @[to_additive]
 theorem map_mrange (g : N →* P) (f : M →* N) : (mrange f).map g = mrange (comp g f) := by
@@ -972,11 +969,11 @@ theorem mrange_fst : mrange (fst M N) = ⊤ :=
 theorem mrange_snd : mrange (snd M N) = ⊤ :=
   mrange_eq_top_of_surjective (snd M N) <| @Prod.snd_surjective _ _ ⟨1⟩
 
-@[to_additive prod_eq_bot_iff]
+@[to_additive (attr := simp) prod_eq_bot_iff]
 theorem prod_eq_bot_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊥ ↔ s = ⊥ ∧ t = ⊥ := by
   simp only [eq_bot_iff, prod_le_iff, (gc_map_comap _).le_iff_le, comap_bot', mker_inl, mker_inr]
 
-@[to_additive prod_eq_top_iff]
+@[to_additive (attr := simp) prod_eq_top_iff]
 theorem prod_eq_top_iff {s : Submonoid M} {t : Submonoid N} : s.prod t = ⊤ ↔ s = ⊤ ∧ t = ⊤ := by
   simp only [eq_top_iff, le_prod_iff, ← mrange_eq_map, mrange_fst, mrange_snd]
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Order.BooleanAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric difference and bi-implication
 

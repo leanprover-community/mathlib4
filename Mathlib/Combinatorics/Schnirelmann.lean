@@ -13,9 +13,6 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Tactic.Rify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schnirelmann density
 

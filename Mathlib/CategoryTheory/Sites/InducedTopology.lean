@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induced topologies
 
@@ -29,7 +26,7 @@ In this file we study various topologies induced by a functor. Let `F : C ⥤ D`
 
 ## References
 
-- {cite "sga-4-tome-1"}[SGA4, III, 3]
+* {cite "sga-4-tome-1"}[SGA4, III, 3]
 -/
 
 @[expose] public section

@@ -9,9 +9,6 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conjugation action of a group on itself
 

@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.AddRelatedDecl
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tools to reformulate category-theoretic lemmas in concrete categories
 
@@ -166,9 +163,9 @@ to some value.
 
 Syntax examples:
 
-- `@[elementwise]`
-- `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
-- `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
+* `@[elementwise]`
+* `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
+* `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
   the original lemma.
 
 Example application of `elementwise`:

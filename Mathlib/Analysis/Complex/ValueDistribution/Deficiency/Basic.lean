@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deficiencies of Meromorphic Functions
 
@@ -44,10 +41,12 @@ deficiencies, these hypotheses follow from `ValueDistribution.isBigO_proximity_c
 and `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`, using
 `Asymptotics.div_isBoundedUnder_of_isBigO`.
 
-See Section VII.3 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[lang1987\], Section 2.5
-of \[Hayman, _Meromorphic Functions_\]\[hayman1964\] or Section 2.3 of \[Noguchi-Winkelmann,
-_Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_\]\[noguchiwinkelmann2014\] for a detailed discussion.
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_], Section VII.3
+* {cite "hayman1964"}[W. K. Hayman, _Meromorphic Functions_], Section 2.5
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_], Section 2.3
 -/
 
 @[expose] public section
@@ -57,14 +56,16 @@ open Filter
 
 namespace ValueDistribution
 
-/-! # Definition of the Deficiencies -/
+/-!
+## Definition of the Deficiencies
+-/
 
 section Definitions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /--
-The **deficiency** of a value `a`: the asymptotic proportion of the characteristic function that
+The *deficiency* of a value `a`: the asymptotic proportion of the characteristic function that
 stems from the proximity function, i.e. from radii `r` where `f` is close to `a` on a large portion
 of the circle `‖z‖ = r`. Values with positive deficiency are attained less often than the First Main
 Theorem allows.
@@ -73,7 +74,7 @@ noncomputable def deficiency (f : ℂ → E) (a : WithTop E) : ℝ :=
   liminf (fun r ↦ proximity f a r / characteristic f ⊤ r) atTop
 
 /--
-The **truncated deficiency** of a value `a`, defined through the truncated logarithmic counting
+The *truncated deficiency* of a value `a`, defined through the truncated logarithmic counting
 function `truncatedLogCounting f a`, which counts the solutions of `f = a` without multiplicity. It
 measures both the deficiency of `a` and the asymptotic amount of ramification of `f` over `a`. For
 meromorphic functions with unbounded characteristic function, the truncated deficiency dominates the
