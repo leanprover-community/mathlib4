@@ -32,18 +32,6 @@ theorem ciSup_eq_ciSup_finset [OrderBot α] {a : ι → α} (ha : BddAbove (rang
   · exact ciSup_le fun i => (Finset.le_sup (by simp)).trans (le_ciSup ha.range_finsetSup {i})
   · exact ciSup_le fun F => Finset.sup_le fun i _ => le_ciSup ha i
 
-@[to_dual csInf_le_of_le]
-theorem Set.Finite.le_csSup_of_le (hs : s.Finite) (hb : b ∈ s) (h : a ≤ b) : a ≤ sSup s :=
-  _root_.le_csSup_of_le hs.bddAbove hb h
-
-@[to_dual le_of_le_csInf]
-theorem Set.Finite.le_of_csSup_le (hs : s.Finite) (h : sSup s ≤ a) (hb : b ∈ s) : b ≤ a :=
-  _root_.le_of_csSup_le hs.bddAbove h hb
-
-@[to_dual lt_of_lt_csInf]
-theorem Set.Finite.lt_of_csSup_lt (hs : s.Finite) (h : sSup s < a) (hb : b ∈ s) : b < a :=
-  _root_.lt_of_csSup_lt hs.bddAbove h hb
-
 end ConditionallyCompleteLattice
 
 section ConditionallyCompleteLinearOrder
