@@ -250,7 +250,7 @@ lemma Topology.IsClosedEmbedding.map_tprod {ι α α' G : Type*}
     (hge : Topology.IsClosedEmbedding g) :
     g (∏'[L] i, f i) = ∏'[L] i, g (f i) := by
   rcases L.eq_or_neBot with rfl | hL
-  · simpa [tprod_bot] using
+  · simpa using
       (MonoidHom.ofClass g).map_finprod_of_injective hge.injective _
   · by_cases h : Multipliable f L
     · exact h.map_tprod g hge.continuous
@@ -284,8 +284,8 @@ lemma Topology.IsInducing.multipliable_iff_tprod_comp_mem_range [CommMonoid γ] 
     · exact hf.map g hg.continuous
     · rcases L.eq_or_neBot with rfl | hL
       · by_cases hfs : (mulSupport fun x ↦ g (f x)).Finite
-        · simp [tprod_bot, finprod_eq_prod _ hfs, ← _root_.map_prod]
-        · exact ⟨1, by simp [tprod_bot, finprod_of_infinite_mulSupport hfs]⟩
+        · simp [finprod_eq_prod _ hfs, ← _root_.map_prod]
+        · exact ⟨1, by simp [finprod_of_infinite_mulSupport hfs]⟩
       · exact ⟨_, hf.map_tprod g hg.continuous⟩
   · rintro ⟨hgf, a, ha⟩
     use a

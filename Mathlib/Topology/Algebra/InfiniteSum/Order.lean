@@ -153,7 +153,7 @@ theorem tprod_le_of_prod_le' (ha₂ : 1 ≤ a₂) (h : ∀ s, ∏ i ∈ s, f i �
     ∏'[L] i, f i ≤ a₂ := by
   rcases L.eq_or_neBot with rfl | hL
   · by_cases hf : f.mulSupport.Finite
-    · simpa [tprod_bot, finprod_eq_prod _ hf] using h _
+    · simpa [finprod_eq_prod _ hf] using h _
     · rwa [tprod_bot, finprod_of_infinite_mulSupport hf]
   · by_cases hf : Multipliable f L
     · exact hf.tprod_le_of_prod_le h
@@ -171,7 +171,7 @@ theorem HasProd.le_one [L.NeBot] (h : ∀ i, g i ≤ 1) (ha : HasProd g a L) : a
 theorem one_le_tprod (h : ∀ i, 1 ≤ g i) : 1 ≤ ∏'[L] i, g i := by
   by_cases hg : Multipliable g L
   · rcases L.eq_or_neBot with rfl | hL
-    · simpa [tprod_bot] using one_le_finprod' h
+    · simpa using one_le_finprod' h
     · exact hg.hasProd.one_le h
   · rw [tprod_eq_one_of_not_multipliable hg]
 
@@ -250,7 +250,7 @@ theorem tprod_nonneg {f : ι → α} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ ∏'[L] x, f x := by
   by_cases h : Multipliable f L
   · rcases L.eq_or_neBot with rfl | hbot
-    · simpa [tprod_bot] using finprod_nonneg hf
+    · simpa using finprod_nonneg hf
     · exact h.hasProd.nonneg hf
   · simp [tprod_eq_one_of_not_multipliable h]
 

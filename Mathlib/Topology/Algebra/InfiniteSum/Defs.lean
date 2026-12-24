@@ -167,13 +167,13 @@ notation3 "∏' "(...)", "r:67:(scoped f => tprod f (unconditional _)) => r
 @[inherit_doc tsum]
 notation3 "∑' "(...)", "r:67:(scoped f => tsum f (unconditional _)) => r
 
-@[to_additive]
+@[to_additive (attr := simp)]
 lemma hasProd_bot (f : β → α) (a : α) :
     HasProd f a ⊥ := by
   rw [HasProd, SummationFilter.bot_filter]
   exact tendsto_bot
 
-@[to_additive]
+@[to_additive (attr := simp)]
 lemma multipliable_bot (f : β → α) :
     Multipliable f ⊥ :=
   ⟨1, hasProd_bot ..⟩
@@ -183,8 +183,9 @@ finite product (which is taken to be 1 if the multiplicative support of `f` is i
 
 Note that in this case `HasProd f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tprod` is a question of conventions. -/
-@[to_additive /-- If the summation filter is the trivial filter `⊥`, then the topological sum is
-equal to the finite sum (which is taken to be 1 if the support of `f` is infinite).
+@[to_additive (attr := simp) /-- If the summation filter is the trivial filter `⊥`, then the
+topological sum is equal to the finite sum (which is taken to be 1 if the support of `f` is
+infinite).
 
 Note that in this case `HasSum f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tsum` is a question of conventions. -/]
