@@ -56,7 +56,7 @@ section
 
 lemma isGorensteinRing_iff'' [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ m : Ideal R, ∀ (_ : m.IsMaximal), IsGorensteinLocalRing (Localization.AtPrime m) := by
-  refine ⟨fun ⟨h⟩ ↦ fun m hm ↦ h m (Ideal.IsMaximal.isPrime hm), fun h ↦ ⟨fun p hp ↦  ?_⟩⟩
+  refine ⟨fun ⟨h⟩ ↦ fun m hm ↦ h m, fun h ↦ ⟨fun p hp ↦  ?_⟩⟩
   rcases Ideal.exists_le_maximal p (Ideal.IsPrime.ne_top hp) with ⟨m, hm, le⟩
   have := h m hm
   let Rₘ := Localization.AtPrime m
@@ -89,14 +89,5 @@ lemma IsGorensteinRing.of_isGorensteinLocalRing [IsGorensteinLocalRing R] : IsGo
     (fun x hx ↦ by simpa [IsUnit.mem_submonoid_iff, eq_maximalIdeal hm] using hx)
   let e := (IsLocalization.algEquiv m.primeCompl R (Localization.AtPrime m)).toRingEquiv
   exact IsGorensteinLocalRing.of_ringEquiv e
-
-lemma IsGorensteinLocalRing.of_isLocalRing_of_isGorensteinRing [IsLocalRing R]
-    [IsGorensteinRing R] : IsGorensteinLocalRing R := by
-  have := IsLocalization.of_le_isUnit (S := (maximalIdeal R).primeCompl)
-    (fun x hx ↦ by simpa using! hx)
-  have := (isGorensteinRing_iff R).mp ‹_› (maximalIdeal R) inferInstance
-  let e := (IsLocalization.algEquiv (maximalIdeal R).primeCompl R
-    (Localization.AtPrime (maximalIdeal R))).toRingEquiv
-  exact IsGorensteinLocalRing.of_ringEquiv e.symm
 
 end
