@@ -481,13 +481,13 @@ instance measurableSMul₂_of_mul (M : Type*) [Mul M] [MeasurableSpace M] [Measu
 
 @[to_additive]
 instance SubmonoidClass.instMeasurableConstSMul {M α S : Type*} [MeasurableSpace α] [Monoid M]
-    [MulAction M α] [MeasurableConstSMul M α] [SetLike S M] [SubmonoidClass S M] (s : S) :
+    [MulAction M α] [MeasurableConstSMul M α] [SetLike S M] (s : S) :
     MeasurableConstSMul s α where
   measurable_const_smul c := by simpa only using! measurable_const_smul (c : M)
 
 @[to_additive]
 instance SubmonoidClass.instMeasurableSMul {M α S : Type*} [MeasurableSpace M] [MeasurableSpace α]
-    [Monoid M] [MulAction M α] [MeasurableSMul M α] [SetLike S M] [SubmonoidClass S M] (s : S) :
+    [Monoid M] [MulAction M α] [MeasurableSMul M α] [SetLike S M] (s : S) :
     MeasurableSMul s α where
   measurable_smul_const x := (measurable_smul_const (M := M) x).comp measurable_subtypeVal
 
