@@ -327,6 +327,9 @@ theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
   | empty => simp
   | cons a s ha ih => simp [odd_mul, ih]
 
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
+
 @[simp, norm_cast]
 lemma cast_list_sum [AddMonoidWithOne R] (s : List ℕ) : (↑s.sum : R) = (s.map (↑)).sum :=
   map_list_sum (castAddMonoidHom R) _
@@ -370,6 +373,9 @@ theorem odd_prod_iff : Odd (∏ i ∈ s, f i) ↔ ∀ i ∈ s, Odd (f i) := by
   induction s using Finset.cons_induction with
   | empty => simp
   | cons a s ha ih => simp [odd_mul, ih]
+
+theorem even_prod_iff : Even (∏ i ∈ s, f i) ↔ ∃ i ∈ s, Even (f i) := by
+  simp [← not_odd_iff_even, odd_prod_iff]
 
 @[simp, norm_cast]
 lemma cast_list_sum [AddGroupWithOne R] (s : List ℤ) : (↑s.sum : R) = (s.map (↑)).sum :=
