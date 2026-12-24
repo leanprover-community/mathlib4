@@ -10,6 +10,9 @@ public import Lake.Load.Toml
 
 import Batteries.Tactic.OpenPrivate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 variable {α : Type}
@@ -108,7 +111,7 @@ Suffix for a download still in flight, before it is renamed to `<hash>.ltar`. On
 def PARTSUFFIX :=
   s!".{PROCTAG}.part"
 
-/-- curl version at https://github.com/leanprover-community/static-curl -/
+/-- curl version at [static-curl](https://github.com/leanprover-community/static-curl) -/
 def CURLVERSION :=
   "8.23.0"
 
@@ -150,33 +153,23 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   stdin.putStr <| Lean.Json.compress <| .arr config
   child.wait
 
-/--
-The path of the cache configuration in the Mathlib checkout: a JSON object with two optional
-fields.
+/-- The cache configuration in the Mathlib checkout: a JSON object with two optional fields.
 
-* `rootHashGeneration`: a natural number that the root hash mixes. Bump this number to invalidate
-  the cache, in case the existing hashing inputs are insufficient. A checkout without the field
-  has `defaultRootHashGeneration`.
-* `hash`: the hash function of the cache. The value `"sha256"` selects SHA-256 hashes. A checkout
-  without the field has 64-bit hashes.
+* `hash`: the value `"sha256"` selects SHA-256 for the hashes. Without the field, the hashes have
+  64 bits.
+* `rootHashGeneration`: a number that the root hash mixes, by default `defaultRootHashGeneration`.
+  Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
 
-NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
+The file is in the checkout because CI runs the `cache` of `master` on the checkout of a pull
+request. The hashes of a checkout thus do not depend on which `cache` computes them.
+
+NOTE: making changes to the generated `.ltar` files invalidates them while it _does not_ change
 the file hash! This means any such change needs to be accompanied by a change
-to the root hash affecting *all* files
-(e.g. any modification to `rootHashGeneration`, lakefile, lean-toolchain or manifest).
-
-These values are in the checkout, and not in `cache`, because `cache` can run on a checkout that
-is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of a
-pull request. The hashes of a checkout thus do not depend on which `cache` computes them, and a
-new value changes the hashes of a branch only when the branch merges it.
-
-`cache` rejects a file with a field or a hash function that it does not know, because it cannot
-compute the hashes that a newer `cache` gives to that checkout. A new field therefore needs two
-changes: the first teaches `cache` the field, and the second adds the field to the file.
--/
+to the root hash affecting _all_ files
+(e.g. any modification to `rootHashGeneration`, lakefile, lean-toolchain or manifest). -/
 def CONFIGFILE : FilePath := "Cache" / "config.json"
 
-/-- The generation number of a checkout without `CONFIGFILE`, or without the field. -/
+/-- The generation number of a checkout whose `CONFIGFILE` does not have one. -/
 def defaultRootHashGeneration : UInt64 := 5
 
 /--
@@ -300,7 +293,7 @@ structure CurlMode where
 /-- For uploads, require a system curl of 8.20 or later. For downloads, choose the
 `CurlMode`: the cached static binary or a system curl of 7.84 or later runs in
 parallel, without retries on 8.18 and 8.19. For an older curl, the tool downloads
-a static binary on Linux x86_64 and aarch64, and runs serially elsewhere. -/
+a static binary on Linux `x86_64` and `aarch64`, and runs serially elsewhere. -/
 def validateCurl (upload := false) : IO CurlMode := do
   if !upload && (← CURLBIN.pathExists) then return { parallel := true }
   let version ← curlVersion "curl"
@@ -338,35 +331,29 @@ partial def getFilesWithExtension
     (← fp.readDir).foldlM (fun acc dir => getFilesWithExtension dir.path extension acc) acc
   else return if fp.extension == some extension then acc.push fp else acc
 
-/--
-The hash of a module in the Mathlib cache. `hex` is the name of the module's `.ltar` file
-without the extension: lowercase hexadecimal digits. It has 64 digits for a SHA-256 hash and
-16 digits for a 64-bit hash (see `CONFIGFILE`).
--/
+/-- A hash in lowercase hexadecimal digits: 64 digits for SHA-256, 16 digits for a 64-bit hash.
+The hash of a module is the name of its `.ltar` file. -/
 structure ModuleHash where
   hex : String
   deriving BEq, Hashable, Ord, Inhabited, Repr
 
 namespace ModuleHash
 
-instance : ToString ModuleHash := ⟨(·.hex)⟩
+instance : ToString ModuleHash := ⟨hex⟩
 
 /-- The name of the `.ltar` file of the hash. -/
 def asLTar (hash : ModuleHash) : String :=
   s!"{hash.hex}.ltar"
 
-/-- The 64-bit hash `n`. -/
+/-- The hash with the digits of `n`. -/
 def ofUInt64 (n : UInt64) : ModuleHash :=
   ⟨Nat.toHexDigits n.toNat 8⟩
 
-/-- The hash that the file stem `stem` names, if `stem` is 16 or 64 lowercase hexadecimal
-digits. -/
-def ofFileStem? (stem : String) : Option ModuleHash :=
-  if (stem.length == 16 || stem.length == 64) &&
-      stem.all (fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')) then
-    some ⟨stem⟩
-  else
-    none
+/-- The hash with the digits `hex`, if `hex` has the form of a hash. -/
+def ofHex? (hex : String) : Option ModuleHash := do
+  guard (hex.length == 16 || hex.length == 64)
+  guard (hex.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f'))
+  return ⟨hex⟩
 
 end ModuleHash
 

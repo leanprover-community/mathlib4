@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Module.DedekindDomain
 public import Mathlib.LinearAlgebra.FreeModule.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Structure of finitely generated modules over a PID
 
@@ -69,7 +66,7 @@ theorem Submodule.isSemisimple_torsionBy_of_irreducible {a : R} (h : Irreducible
     IsSemisimpleModule R (torsionBy R M a) :=
   haveI := PrincipalIdealRing.isMaximal_of_irreducible h
   letI := Ideal.Quotient.field (R ∙ a)
-  (isSemisimpleModule_iff ..).mpr (submodule_torsionBy_orderIso a).complementedLattice
+  (isSemisimpleModule_iff ..).mpr (submoduleTorsionByOrderIso a).complementedLattice
 
 variable [IsDomain R]
 

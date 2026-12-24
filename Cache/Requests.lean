@@ -9,6 +9,9 @@ public import Cache.Hashing
 public import Cache.Location
 import Lake.Load.Manifest
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 namespace Cache.Requests
@@ -528,7 +531,7 @@ def hashFromFileName (path : FilePath) : Option IO.ModuleHash :=
   let name := path.fileName.getD path.toString
   -- Peel one extension at a time — `.part`, this process's tag, `.ltar` — and take the first stem
   -- that parses as a hash, so all three shapes above resolve without knowing which one this is.
-  [name, peel name, peel (peel name), peel (peel (peel name))].findSome? IO.ModuleHash.ofFileStem?
+  [name, peel name, peel (peel name), peel (peel (peel name))].findSome? IO.ModuleHash.ofHex?
 
 /-- Decompress a batch of files using a single leantar invocation -/
 def decompressBatch (files : Array (FilePath × Lean.Name))
@@ -1138,24 +1141,16 @@ section Stage
 
 def copyCmd : String := if System.Platform.isWindows then "COPY" else "cp"
 
-/-- Copies `files` into the directory `destination`. One copy process gets at most `batchSize`
-files, because the operating system limits the size of the arguments of a process, and
-Mathlib has thousands of cache files. -/
-def copyFiles (files : Array String) (destination : FilePath) (batchSize := 1000) : IO Unit := do
-  let mut start := 0
-  while start < files.size do
-    let batch := files.extract start (start + batchSize)
-    discard <| IO.runCmd copyCmd (batch.push destination.toString)
-    start := start + batchSize
-
 /-- Copies cached files to a directory, intended for 'staging' -/
 def stageFiles
     (destinationPath : FilePath) (fileNames : Array String) : IO Unit := do
   let size := fileNames.size
   if size > 0 then
     IO.FS.createDirAll destinationPath
+    let paths := fileNames.map (s!"{IO.CACHEDIR / ↑·}")
+    let args := paths.push destinationPath.toString
     IO.println s!"Copying {size} file(s) to {destinationPath}"
-    copyFiles (fileNames.map (s!"{IO.CACHEDIR / ↑·}")) destinationPath
+    discard <| IO.runCmd copyCmd args
   else IO.println "No files to stage"
 
 /-- Copies staged files into the local cache directory. -/
@@ -1176,8 +1171,9 @@ def unstageFiles (stagingDir : FilePath) (overwrite : Bool) : IO Unit := do
 
   if size > 0 then
     IO.FS.createDirAll IO.CACHEDIR
+    let args := files.map (·.toString) ++ #[IO.CACHEDIR.toString]
     IO.println s!"Placing {size} file(s) from {stagingDir} into {IO.CACHEDIR}"
-    copyFiles (files.map (·.toString)) IO.CACHEDIR
+    discard <| IO.runCmd copyCmd args
   else
     IO.println "No files to unstage"
 

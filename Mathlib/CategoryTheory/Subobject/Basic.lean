@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subobjects
 
@@ -594,8 +591,8 @@ theorem pullback_obj {X Y : C} (f : Y ⟶ X) (x : Subobject X) :
     (pullback f).obj x = mk (pullback.snd x.arrow f) := by
   obtain ⟨Z, i, _, rfl⟩ := mk_surjective x
   rw [pullback_obj_mk (IsPullback.of_hasPullback i f)]
-  exact mk_eq_mk_of_comm _ _ (asIso (pullback.map i f (mk i).arrow f
-    (underlyingIso i).inv (𝟙 _) (𝟙 _) (by simp) (by simp))) (by simp)
+  exact mk_eq_mk_of_comm _ _ (pullback.mapIso (underlyingIso i).symm (.refl _) (.refl _)
+    (by simp) (by simp)) (by simp)
 
 instance (f : X ⟶ Y) : (pullback f).Faithful where
 

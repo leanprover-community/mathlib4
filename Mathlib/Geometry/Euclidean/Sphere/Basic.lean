@@ -12,9 +12,6 @@ public import Mathlib.Geometry.Euclidean.Projection
 
 import Mathlib.Analysis.Normed.Affine.Convex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spheres
 
@@ -437,9 +434,7 @@ theorem Cospherical.affineIndependent_of_mem_of_ne {s : Set P} (hs : Cospherical
 /-- The three points of a cospherical set are affinely independent. -/
 theorem Cospherical.affineIndependent_of_ne {p₁ p₂ p₃ : P} (hs : Cospherical ({p₁, p₂, p₃} : Set P))
     (h₁₂ : p₁ ≠ p₂) (h₁₃ : p₁ ≠ p₃) (h₂₃ : p₂ ≠ p₃) : AffineIndependent ℝ ![p₁, p₂, p₃] :=
-  hs.affineIndependent_of_mem_of_ne (Set.mem_insert _ _)
-    (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-    (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) h₁₂ h₁₃ h₂₃
+  hs.affineIndependent_of_mem_of_ne (by simp) (by simp) (by simp) h₁₂ h₁₃ h₂₃
 
 /-- Suppose that `p₁` and `p₂` lie in spheres `s₁` and `s₂`. Then the vector between the centers
 of those spheres is orthogonal to that between `p₁` and `p₂`; this is a version of

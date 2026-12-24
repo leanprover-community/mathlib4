@@ -40,7 +40,7 @@ walkthrough:
 3. Fill in the details. This is where you start talking about chains.
 
 A typical proof using Zorn could look like this
-```lean
+```code lean
 lemma zorny_lemma : zorny_statement := by
   let s : Set α := {x | whatever x}
   suffices ∃ x ∈ s, ∀ y ∈ s, y ⊆ x → y = x by -- or with another operator xxx
@@ -72,7 +72,7 @@ variable {α : Type*} {r : α → α → Prop} {c : Set α}
 /-- Local notation for the relation being considered. -/
 local infixl:50 " ≺ " => r
 
-/-- **Zorn's lemma**
+/-- *Zorn's lemma*
 
 If every chain has an upper bound, then there exists a maximal element. -/
 theorem exists_maximal_of_chains_bounded (h : ∀ c, IsChain r c → ∃ ub, ∀ a ∈ c, a ≺ ub)
@@ -84,7 +84,7 @@ theorem exists_maximal_of_chains_bounded (h : ∀ c, IsChain r c → ∃ ub, ∀
       maxChain_spec.1.insert fun b hb _ => Or.inr <| trans (hub b hb) ha
     hub a <| by
       rw [maxChain_spec.right this (subset_insert _ _)]
-      exact mem_insert _ _⟩
+      exact mem_insert_self _ _⟩
 
 /-- A variant of Zorn's lemma. If every nonempty chain of a nonempty type has an upper bound, then
 there is a maximal element.

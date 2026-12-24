@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.AdjoinRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely presented algebras and finitely presented modules
 
@@ -84,7 +81,7 @@ lemma Module.FinitePresentation.of_finite_of_finitePresentation
     [Module.Finite R S] [Algebra.FinitePresentation R S] :
     Module.FinitePresentation R S := by
   obtain ⟨R', _, _, _, _, _, f, hf⟩ := Module.Finite.exists_free_surjective R S
-  let := f.toRingHom.toAlgebra
+  let := f.toAlgebra
   have : IsScalarTower R R' S := .of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.FinitePresentation R R' :=
     Module.finitePresentation_of_projective R R'

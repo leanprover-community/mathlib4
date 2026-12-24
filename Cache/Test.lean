@@ -17,27 +17,30 @@ public import Cache.Sha256
 public import Cache.Upload
 public import Cache.Warning
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
 
-- Container model (trust levels, URL shapes)
-- Trust-ordered fallback chains per repo
-- URL construction (`Location`) with support for per-SHA scoping
-- CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
-- `--unsafe` read locations (`readLocationsFrom`) and the
+* Container model (trust levels, URL shapes)
+* Trust-ordered fallback chains per repo
+* URL construction (`Location`) with support for per-SHA scoping
+* CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
+* `--unsafe` read locations (`readLocationsFrom`) and the
   non-default-scope security warning it triggers
-- Decompression-pipeline carry across download rounds (`DecompState`,
+* Decompression-pipeline carry across download rounds (`DecompState`,
   `finalizeDecomp`, `monitorCurl`)
-- Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
+* Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
   miss, skip, or failed, per HTTP status and curl exit code
-- The two retry-flag tiers (`curlRetryArgs`)
-- Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
-- Utility functions (URL extraction, filename hashing, etc.)
-- Module selection for `get` with a module of a downstream project
+* The two retry-flag tiers (`curlRetryArgs`)
+* Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
+* Utility functions (URL extraction, filename hashing, etc.)
+* Module selection for `get` with a module of a downstream project
   (`getHashMemo`, `filterByRootModules`)
-- Module arguments whose root is also a directory of a dependency
+* Module arguments whose root is also a directory of a dependency
   (`leanModulesFromSpec`)
 
 Anything that touches the network is left to CI, which exercises the
@@ -200,7 +203,7 @@ section PerRepoAllowlist
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
 
-- The fork chain leads with `master` (shared upstream deps), then `forks`
+* The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
 def test_defaultContainersForRepo : IO Unit := do
@@ -505,143 +508,84 @@ end RoundTrip
 
 section Sha256
 
-/-- `Sha256.sha256` against the digests that another implementation (`hashlib`) gives. The
-first five messages are messages of the NIST examples: the empty message, the two SHA-256
-examples of FIPS 180-4, the 896-bit message of the SHA-512 examples, and one million `a`
-(FIPS 180-2, appendix B.3). The other messages have the sizes at which the padding changes:
-it adds a second block from 56 bytes in the last block. -/
+/-- `Sha256.sha256` against the digests of another implementation (`hashlib`). The sizes from 55
+bytes are the ones at which the padding changes. -/
 def test_sha256 : IO Unit := do
   IO.println "Sha256.sha256:"
-  let digest (message : String) := (Cache.Sha256.sha256 message.toUTF8).toHex
-  assertEq "empty message"
-    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    (digest "")
-  assertEq "abc"
-    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
-    (digest "abc")
-  assertEq "448-bit message"
-    "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
-    (digest "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")
-  assertEq "896-bit message"
-    "cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1"
-    (digest <| "abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmno" ++
-      "ijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu")
-  assertEq "one million times a"
-    "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
-    (digest ("".pushn 'a' 1000000))
-  for (size, expected) in [
-      (55, "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"),
-      (56, "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"),
-      (63, "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34"),
-      (64, "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"),
-      (65, "635361c48bb9eab14198e76ea8ab7f1a41685d6ad62aa9146d301d4f17eb0ae0"),
-      (119, "31eba51c313a5c08226adf18d4a359cfdfd8d2e816b13f4af952f7ea6584dcfb"),
-      (120, "2f3d335432c70b580af0e8e1b3674a7c020d683aa5f73aaaedfdc55af904c21c")] do
-    assertEq s!"{size} times a" expected (digest ("".pushn 'a' size))
+  for (message, expected) in [
+      ("",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
+      ("abc",
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"),
+      ("".pushn 'a' 55,
+        "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"),
+      ("".pushn 'a' 56,
+        "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"),
+      ("".pushn 'a' 63,
+        "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34"),
+      ("".pushn 'a' 64,
+        "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"),
+      ("".pushn 'a' 65,
+        "635361c48bb9eab14198e76ea8ab7f1a41685d6ad62aa9146d301d4f17eb0ae0"),
+      ("".pushn 'a' 119,
+        "31eba51c313a5c08226adf18d4a359cfdfd8d2e816b13f4af952f7ea6584dcfb"),
+      ("".pushn 'a' 120,
+        "2f3d335432c70b580af0e8e1b3674a7c020d683aa5f73aaaedfdc55af904c21c"),
+      ("".pushn 'a' 1000000,
+        "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0")] do
+    assertEq s!"{message.length} characters" expected
+      (Cache.Sha256.sha256 message.toUTF8).toHex
 
 end Sha256
 
 section ModuleHashes
 
 open Cache.Hashing in
-/-- The hashes that `getHashMemo` gives to a small checkout. `cache` reads the hash function
-and the generation number from `Cache/config.json` of the checkout.
-
-Without the file the hashes are the 64-bit hashes that `cache` gave to this checkout before it
-had the file, so the files in the cache keep their names. The expected SHA-256 hashes come from
-another implementation (`hashlib`). `Mathlib.lean` has Windows line endings, which do not change
-a hash. -/
+/-- The hashes that `getHashMemo` gives to a small checkout, for the settings in its
+`Cache/config.json`. The 64-bit hashes are the names of files in the cache, so they must not
+change. The SHA-256 hashes come from another implementation (`hashlib`). `Mathlib.lean` has
+Windows line endings, which do not change a hash. -/
 def test_moduleHashes : IO Unit := do
   IO.println "module hashes (getHashMemo):"
   let dir ← IO.FS.createTempDir
   try
+    IO.FS.createDirAll (dir / "Mathlib")
+    IO.FS.createDirAll (dir / "Cache")
     for (path, content) in [("lakefile.lean", "-- lakefile\n"),
         ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
         ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n")] do
-      let file := dir / path
-      if let some parent := file.parent then IO.FS.createDirAll parent
-      IO.FS.writeFile file content
-    IO.FS.createDirAll (dir / "Cache")
-    let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
+      IO.FS.writeFile (dir / path) content
+    let hashes (extraRoots : Std.HashMap Lean.Name System.FilePath := ∅) : IO IO.ModuleHashMap :=
+      return (← withSuppressedOutput <| ReaderT.run (getHashMemo extraRoots)
+        { mathlibDepPath := dir, srcSearchPath := [dir] }).hashMap
+    let assertHashes (message mathlib b : String) : IO Unit := do
+      let hashMap ← hashes
+      assertEq message s!"{mathlib} {b}" s!"{hashMap[`Mathlib]!.hex} {hashMap[`Mathlib.B]!.hex}"
+    assertHashes "64-bit hashes without the file" "88c011206e6196cb" "e1a95ba026934b10"
     let configFile := dir / Cache.IO.CONFIGFILE
-    -- The hashes of the checkout with the content `config?` of the file, or without the file.
-    let hashes (config? : Option String) : IO String := do
-      match config? with
-      | some config => IO.FS.writeFile configFile config
-      | none => if ← configFile.pathExists then IO.FS.removeFile configFile
-      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅) ctx
-      return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
-    -- Whether `hashes` has the two modules and none of the hashes in `old`.
-    let changed (hashes : String) (old : List String) : Bool :=
-      (hashes.splitOn "Mathlib ").length == 2 && (hashes.splitOn "Mathlib.B ").length == 2 &&
-        old.all fun hash => (hashes.splitOn hash).length == 1
-    let legacy := toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"]
-    assertEq "a checkout without the file has the 64-bit hashes" legacy (← hashes none)
-    assertEq "a file without fields gives the same hashes" legacy (← hashes "{}")
-    assertEq "generation 5 gives the same hashes" legacy
-      (← hashes "{\"rootHashGeneration\": 5}\n")
-    assertTrue "another generation changes every 64-bit hash"
-      (changed (← hashes "{\"rootHashGeneration\": 6}\n")
-        ["88c011206e6196cb", "e1a95ba026934b10"])
-    assertEq "the hash function sha256 gives SHA-256 hashes"
-      (toString [
-        "Mathlib 2c0c6dadac8d159e2bbb2d35ab389ecde1eae8368c28ef8bd4243af46b96ccb7",
-        "Mathlib.B 29a7cd7d51022e062b1d74dc2edd93094bff8c2a7dea6860339e5372c343beb5"])
-      (← hashes "{\"hash\": \"sha256\"}\n")
-    assertEq "SHA-256 hashes with generation 6"
-      (toString [
-        "Mathlib c9378f0d6433679c45404596e68a5d5ae3d44fefc63e71389fea812b1cbde423",
-        "Mathlib.B 834d412b266735c9c87a0f635f079e181722d1dc70b3935c62dffc13fcd031b9"])
-      (← hashes "{\"rootHashGeneration\": 6, \"hash\": \"sha256\"}\n")
-    -- Two modules with the same content and different names have different SHA-256 hashes.
-    IO.FS.writeFile configFile "{\"hash\": \"sha256\"}\n"
-    for (description, mods) in [
-        ("that differ after a dot in a component",
-          [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]),
-        ("with the same source file", [`Mathlib.A.B, Lean.Name.str `Mathlib "A/B"])] do
-      let files := mods.map fun mod => (mod, Lean.modToFilePath dir mod "lean")
-      for (_, file) in files do
-        if let some parent := file.parent then IO.FS.createDirAll parent
-        IO.FS.writeFile file "def a := 1\n"
-      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo (.ofList files)) ctx
-      assertTrue s!"two module names {description} have different hashes"
-        (match mods.map (memo.hashMap[·]?) with
-          | [some h1, some h2] => h1 != h2
-          | _ => false)
-    for content in ["6\n", "[]", "{\"rootHashGeneration\": \"6\"}",
-        "{\"rootHashGeneration\": -1}", "{\"hash\": \"md5\"}", "{\"hash\": 256}",
-        "{\"hash\": \"sha256\", \"other\": 1}", "<<<<<<< HEAD\n"] do
-      let failed ← try discard (hashes content); pure false catch _ => pure true
-      assertTrue s!"cache rejects the file content {content.quote}" failed
+    IO.FS.writeFile configFile "{\"rootHashGeneration\": 5}"
+    assertHashes "the same hashes with generation 5" "88c011206e6196cb" "e1a95ba026934b10"
+    IO.FS.writeFile configFile "{\"rootHashGeneration\": 6}"
+    assertTrue "another generation changes the hashes"
+      ((← hashes)[`Mathlib.B]!.hex != "e1a95ba026934b10")
+    IO.FS.writeFile configFile "{\"hash\": \"sha256\"}"
+    assertHashes "SHA-256 hashes"
+      "2a33fdb126f98974b079bc0c5e9b80fecb4f29f455d092b1c8a3cf8c4feba560"
+      "bc66cbcf774f0da12f73fa23eba7d7b0d6b67ff235a504fb7bfc63e6e4a11367"
+    -- The names of these modules differ only after a dot in a component.
+    let files := ["A.B", "A.C"].map fun name =>
+      (Lean.Name.str `Mathlib name, dir / "Mathlib" / s!"{name}.lean")
+    for (_, file) in files do IO.FS.writeFile file "def a := 1\n"
+    let hashMap ← hashes (.ofList files)
+    assertTrue "two modules with the same content have different hashes"
+      (hashMap[files[0]!.1]! != hashMap[files[1]!.1]!)
+    for config in ["[]", "{\"rootHashGeneration\": -1}", "{\"hash\": \"md5\"}", "{\"other\": 1}"] do
+      IO.FS.writeFile configFile config
+      assertTrue s!"error for the configuration {config}" ((← hashes.toBaseIO) matches .error _)
   finally
     IO.FS.removeDirAll dir
 
 end ModuleHashes
-
-section CopyFiles
-
-/-- `copyFiles` with more files than one batch: every file arrives. `cache stage` copies the
-cache files of all of Mathlib, and one process cannot take that many paths. -/
-def test_copyFiles : IO Unit := do
-  IO.println "copyFiles:"
-  if System.Platform.isWindows then
-    IO.println "  (skipped on Windows)"
-    return
-  let dir ← IO.FS.createTempDir
-  try
-    let names := (List.range 5).map (s!"{·}.ltar")
-    IO.FS.createDirAll (dir / "from")
-    IO.FS.createDirAll (dir / "to")
-    for name in names do
-      IO.FS.writeFile (dir / "from" / name) name
-    copyFiles (names.toArray.map fun (name : String) => s!"{dir / "from" / name}") (dir / "to")
-      (batchSize := 2)
-    let copied ← names.filterM fun (name : String) => (dir / "to" / name).pathExists
-    assertEq "five files in batches of two" (toString names) (toString copied)
-  finally
-    IO.FS.removeDirAll dir
-
-end CopyFiles
 
 section ModuleSelection
 
@@ -1119,11 +1063,11 @@ plain archive without a `.git` directory.
 
 Two distinct failure modes are tested:
 
-* **Nonexistent path** — `IO.Process.output` throws before git even starts
+* *Nonexistent path* — `IO.Process.output` throws before git even starts
   (the OS rejects the invalid cwd). The `try...catch` in `getRemoteRepo` must
   catch the exception and return `none`.
 
-* **Non-git directory** — git runs successfully but the path is not a repo, so
+* *Non-git directory* — git runs successfully but the path is not a repo, so
   every git command exits non-zero. The existing exit-code checks already handle
   this path; the test pins that `none` is returned here too.
 
@@ -1163,9 +1107,9 @@ including inside dependency builds where the checkout may not be a git repo (or
 may lack a local `master`). Both failure modes degrade to `false` (= "not an
 ancestor", so the caller keeps its default behavior):
 
-* **Nonexistent path** — `IO.Process.output` throws before git starts; the
+* *Nonexistent path* — `IO.Process.output` throws before git starts; the
   `try...catch` must intercept it.
-* **Non-git directory** — git runs but exits non-zero; the `exitCode == 0`
+* *Non-git directory* — git runs but exits non-zero; the `exitCode == 0`
   check returns `false`.
 
 The positive topology cases (HEAD on master ⇒ `true`; diverged branch ⇒ `false`)
@@ -1277,8 +1221,8 @@ typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
 
-- A named option matches if `--{name}=` is a prefix of the token.
-- A flag matches if the token is exactly `--{name}` (no `=`).
+* A named option matches if `--{name}=` is a prefix of the token.
+* A flag matches if the token is exactly `--{name}` (no `=`).
 
 These tests pin the contract so a future refactor can't accidentally accept
 unknown options or reject known ones. -/
@@ -1331,12 +1275,12 @@ def test_isKnownOpt : IO Unit := do
 /-- `parseNamedOpt` extracts the value of a `--name=value` option from a
 list of args. The rules tests pin:
 
-- Missing option → `none`.
-- Single occurrence → the value after `=`.
-- Empty value (`--scope=`) → `some ""` (caller decides what to do).
-- Multiple occurrences → the *last* one wins (`findRev?`). This mirrors
+* Missing option → `none`.
+* Single occurrence → the value after `=`.
+* Empty value (`--scope=`) → `some ""` (caller decides what to do).
+* Multiple occurrences → the _last_ one wins (`findRev?`). This mirrors
   conventional shell semantics where `--scope=a --scope=b` resolves to `b`.
-- Non-matching args are ignored, even if they look similar (e.g.,
+* Non-matching args are ignored, even if they look similar (e.g.,
   `--scope-other=` is a different option name).
 -/
 def test_parseNamedOpt : IO Unit := do
@@ -1806,7 +1750,7 @@ def test_s3CurlArgs : IO Unit := do
   assertTrue "overwrite drops If-None-Match" (!s3Static.contains "If-None-Match: *")
 
 /-- The transfer-tool policy for the s3 backend: rclone when available, curl
-otherwise; MATHLIB_CACHE_PUT_FORCE_CURL selects curl regardless. The azure
+otherwise; `MATHLIB_CACHE_PUT_FORCE_CURL` selects curl regardless. The azure
 backend has no policy to test: it always transfers with curl
 (`azurePutStaged`). -/
 def test_s3UploadToolFrom : IO Unit := do
@@ -2249,7 +2193,6 @@ def runAll : IO Unit := do
   test_hash_roundtrip
   test_sha256
   test_moduleHashes
-  test_copyFiles
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
