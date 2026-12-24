@@ -19,11 +19,11 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `Equiv.Perm α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `Equiv.Perm α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the _imprimitive case_.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 

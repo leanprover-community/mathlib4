@@ -25,20 +25,20 @@ into `ℂ`.
 
 ## Main results
 
-- `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
+* `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
   a number field is equal to a `v`-adic absolute value for a unique `v : HeightOneSpectrum (𝓞 K)`
   and a suitable base.
-- `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
+* `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
   on a number field is equivalent to the `v`-adic absolute value `adicAbv K v` for a unique
   `v : HeightOneSpectrum (𝓞 K)`.
-- `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
+* `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
   number field is equivalent to a unique finite place `w : FinitePlace K`.
-- `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
+* `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
-- `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
+* `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
   `t ∈ (0, 1]`.
-- `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
+* `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
   on a number field `K` is equivalent to the absolute value of a unique infinite place or of a
   unique finite place of `K`.
 

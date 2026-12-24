@@ -183,10 +183,10 @@ namespace localCohomology
 
 /-!
 Showing equivalence of different definitions of local cohomology.
-  * `localCohomology.isoSelfLERadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
-  * `localCohomology.isoOfSameRadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
+* `localCohomology.isoSelfLERadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
+* `localCohomology.isoOfSameRadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
 -/
 
 section LocalCohomologyEquiv
