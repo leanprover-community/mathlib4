@@ -29,6 +29,8 @@ public import Mathlib.RingTheory.Regular.InjectiveDimension
 public import Mathlib.RingTheory.Regular.ProjectiveDimension
 public import Mathlib.RingTheory.RingHom.Flat
 
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+
 /-!
 
 # Gorenstein Local Ring is Cohen Macaulay
@@ -131,7 +133,7 @@ noncomputable def extQuotientLengthEquivOfIsRegular [IsLocalRing R] [IsNoetheria
     let rs' := rs.take n
     have mem : ∀ x ∈ rs, x ∈ maximalIdeal R := by
       intro x hx
-      apply IsLocalRing.le_maximalIdeal reg.2.symm
+      apply IsLocalRing.le_maximalIdeal reg.top_ne_smul.symm
       simpa using (Ideal.mem_span x).mpr fun p a ↦ a hx
     have mem' : ∀ x ∈ rs', x ∈ maximalIdeal R := fun x hx ↦ mem x (List.mem_of_mem_take hx)
     have rs'reg : RingTheory.Sequence.IsRegular R rs' := by
@@ -139,11 +141,11 @@ noncomputable def extQuotientLengthEquivOfIsRegular [IsLocalRing R] [IsNoetheria
       · simp only [List.length_take, len, le_add_iff_nonneg_right, zero_le, inf_of_le_left,
           List.getElem_take, rs'] at hi ⊢
         rw [List.take_take, min_eq_left_of_lt hi]
-        exact reg.1.1 i (lt_of_lt_of_eq (Nat.lt_add_right 1 hi) len.symm)
+        exact reg.toIsWeaklyRegular.regular_mod_prev i ((Nat.lt_add_right 1 hi).trans_eq len.symm)
       · simpa using! (ne_top_of_le_ne_top Ideal.IsPrime.ne_top' (Ideal.span_le.mpr (mem' ·))).symm
     have eqapp : rs = rs' ++ [a] := by simp [rs', a, len]
     have reg' : IsSMulRegular (R ⧸ Ideal.ofList rs' • (⊤ : Submodule R R)) a :=
-      reg.1.1 n (lt_of_lt_of_eq (lt_add_one n) len.symm)
+      reg.toIsWeaklyRegular.regular_mod_prev n (lt_of_lt_of_eq (lt_add_one n) len.symm)
     have reg'' : IsSMulRegular (ModuleCat.of R (Shrink.{v} (R ⧸ Ideal.ofList rs'))) a := by
       rw [(Shrink.linearEquiv R _).isSMulRegular_congr, ← Ideal.mul_top (Ideal.ofList rs')]
       simpa using reg'
@@ -187,10 +189,10 @@ noncomputable def isLocalizedModuleMapOfDisjointMap (S : Submonoid R) (A : Type*
     [IsLocalizedModule S f] [Module A MS] [IsScalarTower R A MS] {Mp : Type*} [AddCommGroup Mp]
     [Module R Mp] (g : M →ₗ[R] Mp) [IsLocalizedModule.AtPrime (p.comap (algebraMap R A)) g]
     [Module A Mp] [IsScalarTower R A Mp] : MS →ₗ[A] Mp :=
-  have (s : S) : IsUnit ((algebraMap R (Module.End R Mp)) s.1) :=
-    have : s.1 ∈ (p.comap (algebraMap R A)).primeCompl :=
-      ((IsLocalization.disjoint_under_iff S A p).mpr Ideal.IsPrime.ne_top').le_compl_right s.2
-    IsLocalizedModule.map_units g ⟨s.1, this⟩
+  have (s : S) : IsUnit ((algebraMap R (Module.End R Mp)) s.val) :=
+    have : s.val ∈ (p.comap (algebraMap R A)).primeCompl := ((IsLocalization.disjoint_under_iff
+      S A p).mpr Ideal.IsPrime.ne_top').le_compl_right s.property
+    IsLocalizedModule.map_units g ⟨s.val, this⟩
   (IsLocalizedModule.lift S f g this).extendScalarsOfIsLocalization S A
 
 lemma isLocalizedModule_map_of_disjoint (S : Submonoid R) (A : Type*) [CommRing A] [Algebra R A]
@@ -201,14 +203,14 @@ lemma isLocalizedModule_map_of_disjoint (S : Submonoid R) (A : Type*) [CommRing 
     [Module A Mp] [IsScalarTower R A Mp] :
     IsLocalizedModule.AtPrime p (isLocalizedModuleMapOfDisjointMap S A p f g) where
   map_units x := by
-    rcases IsLocalization.exists_mk'_eq S x.1 with ⟨r, s, hrs⟩
+    rcases IsLocalization.exists_mk'_eq S x.val with ⟨r, s, hrs⟩
     rw [← hrs, IsLocalization.mk'_eq_mul_mk'_one, map_mul, ← IsScalarTower.algebraMap_apply]
     apply IsUnit.mul _ ((isUnit_of_invertible (IsLocalization.mk' A 1 s)).map _)
     have nmem : r ∈ (p.comap (algebraMap R A)).primeCompl := by
       by_contra mem
       simp only [Ideal.mem_primeCompl_iff, Ideal.mem_comap, not_not,
         ← IsLocalization.mk'_mem_iff (y := s), hrs] at mem
-      exact x.2 mem
+      exact x.property mem
     rcases (IsLocalizedModule.map_units g ⟨r, nmem⟩).exists_right_inv with ⟨r', hr'⟩
     rw [isUnit_iff_exists]
     use r'.extendScalarsOfIsLocalization S A
@@ -220,7 +222,7 @@ lemma isLocalizedModule_map_of_disjoint (S : Submonoid R) (A : Type*) [CommRing 
   surj y := by
     rcases IsLocalizedModule.surj (p.comap (algebraMap R A)).primeCompl g y with ⟨⟨m, r⟩, hmr⟩
     have mem : (algebraMap R A) r ∈ p.primeCompl := by
-      simpa [← Ideal.mem_comap] using Ideal.mem_primeCompl_iff.mp r.2
+      simpa [← Ideal.mem_comap] using Ideal.mem_primeCompl_iff.mp r.property
     use ⟨f m, ⟨(algebraMap R A) r, mem⟩⟩
     simpa [isLocalizedModuleMapOfDisjointMap] using! hmr
   exists_of_eq {z1 z2} eq := by
@@ -234,10 +236,10 @@ lemma isLocalizedModule_map_of_disjoint (S : Submonoid R) (A : Type*) [CommRing 
     rw [← LinearMap.map_smul_of_tower, ← LinearMap.map_smul_of_tower] at eq'
     rcases IsLocalizedModule.exists_of_eq (S := (p.comap (algebraMap R A)).primeCompl) eq' with
       ⟨r3, hr3⟩
-    have : (algebraMap R A) (r3 * (r2 * r1).1) ∈ p.primeCompl := by
+    have : (algebraMap R A) (r3 * (r2 * r1).val) ∈ p.primeCompl := by
       rw [map_mul]
       apply mul_mem
-      · simpa [← Ideal.mem_comap] using Ideal.mem_primeCompl_iff.mp r3.2
+      · simpa [← Ideal.mem_comap] using Ideal.mem_primeCompl_iff.mp r3.property
       · simp only [Ideal.mem_primeCompl_iff]
         by_contra mem
         absurd Ideal.eq_top_of_isUnit_mem _ mem (IsLocalization.map_units A (r2 * r1))
@@ -246,7 +248,7 @@ lemma isLocalizedModule_map_of_disjoint (S : Submonoid R) (A : Type*) [CommRing 
     simp only [map_mul, Submonoid.mk_smul]
     nth_rw 2 [mul_comm ((algebraMap R A) r2)]
     simp only [← smul_smul, algebraMap_smul]
-    change r3.1 • r2.1 • r1 • z1 = r3.1 • r1.1 • r2 • z2
+    change r3.val • r2.val • r1 • z1 = r3.val • r1.val • r2 • z2
     rw [hmr1, hmr2, ← map_smul, ← map_smul, ← map_smul, ← map_smul]
     exact LinearMap.congr_arg hr3
 
@@ -264,95 +266,106 @@ instance (M : Type v) [AddCommGroup M] [Module R M] (S : Submonoid R) :
 
 lemma ext_succ_nontrivial_of_eq_of_le [IsNoetherianRing R] (M : ModuleCat.{v} R) [Module.Finite R M]
     {p q : PrimeSpectrum R} (lt : p < q) (eq_of_le : ∀ r : PrimeSpectrum R, p < r → r ≤ q → r = q)
-    (i : ℕ) (ntr : Nontrivial (Ext (ModuleCat.of (Localization p.1.primeCompl)
-      (Shrink.{v} p.1.ResidueField)) (M.localizedModule p.1.primeCompl) i)) :
-    Nontrivial (Ext (ModuleCat.of (Localization q.1.primeCompl)
-      (Shrink.{v} q.1.ResidueField)) (M.localizedModule q.1.primeCompl) (i + 1)) := by
+    (i : ℕ) (ntr : Nontrivial (Ext (ModuleCat.of (Localization p.asIdeal.primeCompl)
+      (Shrink.{v} p.asIdeal.ResidueField)) (M.localizedModule p.asIdeal.primeCompl) i)) :
+    Nontrivial (Ext (ModuleCat.of (Localization q.asIdeal.primeCompl)
+      (Shrink.{v} q.asIdeal.ResidueField)) (M.localizedModule q.asIdeal.primeCompl) (i + 1)) := by
   by_contra! sub
-  have : Module.Finite (Localization q.1.primeCompl) (M.localizedModule q.1.primeCompl) :=
-    Module.Finite.equiv (Shrink.linearEquiv (Localization q.1.primeCompl) _).symm
-  let f := (algebraMap R (Localization q.1.primeCompl))
-  let Rq := (Localization q.1.primeCompl)
-  let Rp := (Localization p.1.primeCompl)
-  have disj : Disjoint (q.1.primeCompl : Set R) p.asIdeal := by
+  have : Module.Finite (Localization q.asIdeal.primeCompl)
+    (M.localizedModule q.asIdeal.primeCompl) :=
+    Module.Finite.equiv (Shrink.linearEquiv (Localization q.asIdeal.primeCompl) _).symm
+  let f := (algebraMap R (Localization q.asIdeal.primeCompl))
+  let Rq := (Localization q.asIdeal.primeCompl)
+  let Rp := (Localization p.asIdeal.primeCompl)
+  have disj : Disjoint (q.asIdeal.primeCompl : Set R) p.asIdeal := by
     rw [← le_compl_iff_disjoint_left]
     intro r hr
     simpa using le_of_lt lt hr
-  have : (p.1.map f).IsPrime :=
-    IsLocalization.isPrime_of_isPrime_disjoint q.1.primeCompl _ _ p.2 disj
-  have ne : p.1.map f ≠ maximalIdeal (Localization q.1.primeCompl) := by
+  have : (p.asIdeal.map f).IsPrime :=
+    IsLocalization.isPrime_of_isPrime_disjoint q.asIdeal.primeCompl _ _ p.isPrime disj
+  have ne : p.asIdeal.map f ≠ maximalIdeal (Localization q.asIdeal.primeCompl) := by
     by_contra eq
     absurd ne_of_lt lt
-    rw [PrimeSpectrum.ext_iff,
-      ← IsLocalization.under_map_of_isPrime_disjoint q.1.primeCompl Rq p.2 disj, eq,
-      Localization.AtPrime.under_maximalIdeal]
-  have sub' : Subsingleton (Ext (ModuleCat.of (Localization q.1.primeCompl) (Shrink.{v}
-    (Localization q.1.primeCompl ⧸ (p.1.map f)))) (M.localizedModule q.1.primeCompl) i) := by
-    apply ext_subsingleton_of_all_gt (M.localizedModule q.1.primeCompl) i (p.1.map f) ne
+    rw [PrimeSpectrum.ext_iff, ← IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl
+      Rq p.isPrime disj, eq, Localization.AtPrime.under_maximalIdeal]
+  have sub' : Subsingleton (Ext (ModuleCat.of (Localization q.asIdeal.primeCompl)
+    (Shrink.{v} (Localization q.asIdeal.primeCompl ⧸ (p.asIdeal.map f))))
+    (M.localizedModule q.asIdeal.primeCompl) i) := by
+    apply ext_subsingleton_of_all_gt (M.localizedModule q.asIdeal.primeCompl) i (p.asIdeal.map f) ne
     intro r rgt hr
-    have gt : r.under R > p.1 := by
-      rw [← IsLocalization.under_map_of_isPrime_disjoint q.1.primeCompl
-        (Localization q.1.primeCompl) p.2 disj]
+    have gt : r.under R > p.asIdeal := by
+      rw [← IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl
+        (Localization q.asIdeal.primeCompl) p.isPrime disj]
       apply lt_of_le_of_ne (Ideal.comap_mono (le_of_lt rgt))
       apply ne_of_apply_ne (Ideal.map f)
-      rw [IsLocalization.map_under q.1.primeCompl, IsLocalization.map_under q.1.primeCompl]
+      rw [IsLocalization.map_under q.asIdeal.primeCompl,
+        IsLocalization.map_under q.asIdeal.primeCompl]
       exact ne_of_lt rgt
-    have le : r.under R ≤ q.1 := le_of_le_of_eq (Ideal.comap_mono (le_maximalIdeal_of_isPrime r))
-      (IsLocalization.AtPrime.under_maximalIdeal (Localization q.1.primeCompl) q.1)
-    have eq : r.under R = q.1 := by simp [f, ← eq_of_le ⟨r.comap f, r.comap_isPrime f⟩ gt le]
-    rw [← IsLocalization.map_under q.1.primeCompl _ r, eq, Localization.AtPrime.map_eq_maximalIdeal]
+    have le : r.under R ≤ q.asIdeal := (Ideal.comap_mono (le_maximalIdeal_of_isPrime r)).trans_eq
+      (IsLocalization.AtPrime.under_maximalIdeal (Localization q.asIdeal.primeCompl) q.asIdeal)
+    have eq : r.under R = q.asIdeal := by simp [f, ← eq_of_le ⟨r.comap f, r.comap_isPrime f⟩ gt le]
+    rw [← IsLocalization.map_under q.asIdeal.primeCompl _ r, eq,
+      Localization.AtPrime.map_eq_maximalIdeal]
     exact sub
-  have le' : q.1.primeCompl ≤ p.1.primeCompl := by simpa [Ideal.primeCompl] using le_of_lt lt
+  have le' : q.asIdeal.primeCompl ≤ p.asIdeal.primeCompl := by
+    simpa [Ideal.primeCompl] using le_of_lt lt
   let : Algebra Rq Rp := IsLocalization.localizationAlgebraOfSubmonoidLe Rq Rp _ _ le'
   have := IsLocalization.localization_isScalarTower_of_submonoid_le Rq Rp _ _ le'
-  have isl0 : IsLocalization.AtPrime Rp (p.1.map f) := by
-    have : IsLocalization.AtPrime (Localization.AtPrime (p.1.map f)) p.1 := by
-      convert IsLocalization.isLocalization_atPrime_localization_atPrime q.1.primeCompl (p.1.map f)
-      exact (IsLocalization.under_map_of_isPrime_disjoint q.1.primeCompl Rq p.2 disj).symm
-    let e := IsLocalization.algEquiv p.1.primeCompl Rp (Localization.AtPrime (p.1.map f))
-    exact IsLocalization.isLocalization_of_algEquiv (p.1.map f).primeCompl (AlgEquiv.ofLinearEquiv
-      (e.toLinearEquiv.extendScalarsOfIsLocalization q.1.primeCompl Rq) (by simp) (by simp)).symm
-  have : IsLocalizedModule.AtPrime (p.1.map f) (Algebra.linearMap Rq Rp) :=
+  have isl0 : IsLocalization.AtPrime Rp (p.asIdeal.map f) := by
+    have : IsLocalization.AtPrime (Localization.AtPrime (p.asIdeal.map f)) p.asIdeal := by
+      convert IsLocalization.isLocalization_atPrime_localization_atPrime q.asIdeal.primeCompl
+        (p.asIdeal.map f)
+      exact (IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl Rq p.isPrime
+        disj).symm
+    let e := IsLocalization.algEquiv p.asIdeal.primeCompl Rp
+      (Localization.AtPrime (p.asIdeal.map f))
+    exact IsLocalization.isLocalization_of_algEquiv (p.asIdeal.map f).primeCompl
+      (AlgEquiv.ofLinearEquiv (e.toLinearEquiv.extendScalarsOfIsLocalization q.asIdeal.primeCompl
+        Rq) (by simp)).symm
+  have : IsLocalizedModule.AtPrime (p.asIdeal.map f) (Algebra.linearMap Rq Rp) :=
     (isLocalizedModule_iff_isLocalization' _ _).mpr isl0
   have : IsScalarTower Rq Rp (Shrink.{v, u} p.asIdeal.ResidueField) :=
     Equiv.isScalarTower Rq Rp (equivShrink p.asIdeal.ResidueField).symm
-  let f1' := Submodule.toLocalizedQuotient' Rp (p.1.map f).primeCompl (Algebra.linearMap Rq Rp)
-    (p.1.map f)
-  have eqm : Submodule.localized' Rp (p.1.map f).primeCompl (Algebra.linearMap Rq Rp)
-    (p.1.map f) = maximalIdeal Rp := by
+  let f1' := Submodule.toLocalizedQuotient' Rp (p.asIdeal.map f).primeCompl
+    (Algebra.linearMap Rq Rp) (p.asIdeal.map f)
+  have eqm : Submodule.localized' Rp (p.asIdeal.map f).primeCompl (Algebra.linearMap Rq Rp)
+    (p.asIdeal.map f) = maximalIdeal Rp := by
     rw [Ideal.localized'_eq_map, Ideal.map_map, ← IsScalarTower.algebraMap_eq,
       Localization.AtPrime.map_eq_maximalIdeal]
   let e := ((Submodule.quotEquivOfEq _ _ eqm).restrictScalars Rq).trans
     (Shrink.linearEquiv.{v} Rq _).symm
-  let f1 : (ModuleCat.of Rq (Shrink.{v} (Rq ⧸ p.1.map f))) →ₗ[Rq]
-      (ModuleCat.of Rp (Shrink.{v} p.1.ResidueField)) :=
+  let f1 : (ModuleCat.of Rq (Shrink.{v} (Rq ⧸ p.asIdeal.map f))) →ₗ[Rq]
+      (ModuleCat.of Rp (Shrink.{v} p.asIdeal.ResidueField)) :=
       e.toLinearMap.comp (f1'.comp (Shrink.linearEquiv.{v} Rq _).toLinearMap)
-  have isl1 : IsLocalizedModule (p.1.map f).primeCompl f1 :=
-    have := IsLocalizedModule.of_linearEquiv_right (p.1.map f).primeCompl f1'
+  have isl1 : IsLocalizedModule (p.asIdeal.map f).primeCompl f1 :=
+    have := IsLocalizedModule.of_linearEquiv_right (p.asIdeal.map f).primeCompl f1'
       (Shrink.linearEquiv.{v} Rq _)
-    IsLocalizedModule.of_linearEquiv (p.1.map f).primeCompl
+    IsLocalizedModule.of_linearEquiv (p.asIdeal.map f).primeCompl
       (f1'.comp (Shrink.linearEquiv.{v} Rq _).toLinearMap) e
-  let : Module Rq (M.localizedModule p.1.primeCompl) :=
+  let : Module Rq (M.localizedModule p.asIdeal.primeCompl) :=
     ModuleCat.Algebra.instModuleCarrier
   have : IsScalarTower Rq Rp (M.localizedModule p.asIdeal.primeCompl) :=
     ModuleCat.Algebra.instIsScalarTowerCarrier
-  have : IsLocalizedModule.AtPrime ((p.1.map f).comap f)
-    (M.localizedModuleMkLinearMap p.1.primeCompl) := by
-    convert M.localizedModule_isLocalizedModule p.1.primeCompl
-    exact IsLocalization.under_map_of_isPrime_disjoint q.1.primeCompl Rq p.2 disj
-  have : IsScalarTower R Rq (M.localizedModule p.1.primeCompl) := {
+  have : IsLocalizedModule.AtPrime ((p.asIdeal.map f).comap f)
+    (M.localizedModuleMkLinearMap p.asIdeal.primeCompl) := by
+    convert M.localizedModule_isLocalizedModule p.asIdeal.primeCompl
+    exact IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl Rq p.isPrime disj
+  have : IsScalarTower R Rq (M.localizedModule p.asIdeal.primeCompl) := {
     smul_assoc r s z := by
       nth_rw 2 [← algebraMap_smul Rp r]
       rw [← algebraMap_smul Rp s, smul_smul, Algebra.smul_def, ← algebraMap_smul Rp, map_mul,
         ← IsScalarTower.algebraMap_apply] }
-  let f2 : (M.localizedModule q.1.primeCompl) →ₗ[Rq] (M.localizedModule p.asIdeal.primeCompl) :=
-    isLocalizedModuleMapOfDisjointMap q.1.primeCompl Rq (p.1.map f)
-    (M.localizedModuleMkLinearMap q.1.primeCompl) (M.localizedModuleMkLinearMap p.1.primeCompl)
-  have isl2 : IsLocalizedModule (p.1.map f).primeCompl f2 :=
-    isLocalizedModule_map_of_disjoint q.1.primeCompl Rq (p.1.map f)
-    (M.localizedModuleMkLinearMap q.1.primeCompl) (M.localizedModuleMkLinearMap p.1.primeCompl)
+  let f2 : (M.localizedModule q.asIdeal.primeCompl) →ₗ[Rq]
+    (M.localizedModule p.asIdeal.primeCompl) :=
+    isLocalizedModuleMapOfDisjointMap q.asIdeal.primeCompl Rq (p.asIdeal.map f)
+    (M.localizedModuleMkLinearMap q.asIdeal.primeCompl)
+    (M.localizedModuleMkLinearMap p.asIdeal.primeCompl)
+  have isl2 : IsLocalizedModule (p.asIdeal.map f).primeCompl f2 :=
+    isLocalizedModule_map_of_disjoint q.asIdeal.primeCompl Rq (p.asIdeal.map f)
+    (M.localizedModuleMkLinearMap q.asIdeal.primeCompl)
+    (M.localizedModuleMkLinearMap p.asIdeal.primeCompl)
   --tech debt
-  have isl := Ext.isLocalizedModule (p.1.map f).primeCompl Rp f1 isl1 f2 isl2 i
+  have isl := Ext.isLocalizedModule (p.asIdeal.map f).primeCompl Rp f1 isl1 f2 isl2 i
   absurd nontrivial_of_islocalizedModule isl ntr
   exact not_nontrivial_iff_subsingleton.mpr sub'
 
@@ -376,16 +389,16 @@ lemma supportDim_le_injectiveDimension [IsLocalRing R] [IsNoetherianRing R] (M :
     ∀ r : PrimeSpectrum R, q i.castSucc < r → r ≤ q i.succ → r = q i.succ := by
     intro r ltr rle
     by_contra ne
-    let q' := q.insertNth i ⟨r, Module.mem_support_mono (le_of_lt ltr) (q i.castSucc).2⟩ ltr
+    let q' := q.insertNth i ⟨r, Module.mem_support_mono (le_of_lt ltr) (q i.castSucc).property⟩ ltr
       (lt_of_le_of_ne rle ne)
     have : q'.length > q.length := by simp [q']
     absurd this
     simp only [gt_iff_lt, not_lt, ← Nat.cast_le (α := WithBot ℕ∞),
       hq, supportDim, Order.krullDim]
     exact le_iSup_iff.mpr fun b a ↦ a q'
-  have tail_eq : q.last.1.1 = maximalIdeal R := by
+  have tail_eq : q.last.val.asIdeal = maximalIdeal R := by
     by_contra! ne
-    have := q.last.1.2
+    have := q.last.val.isPrime
     have lt : q.last < ⟨closedPoint R, closedPoint_mem_support R M⟩ :=
       ne.lt_of_le (le_maximalIdeal_of_isPrime _)
     let q' := q.snoc _ lt
@@ -394,8 +407,9 @@ lemma supportDim_le_injectiveDimension [IsLocalRing R] [IsNoetherianRing R] (M :
     simp only [gt_iff_lt, not_lt, ← Nat.cast_le (α := WithBot ℕ∞),
       hq, supportDim, Order.krullDim]
     exact le_iSup_iff.mpr fun b a ↦ a q'
-  have head_min : (q 0).1.1 ∈ (Module.annihilator R M).minimalPrimes := by
-    rcases Ideal.exists_minimalPrimes_le (annihilator_le_of_mem_support (q 0).2) with ⟨p, min, ple⟩
+  have head_min : (q 0).val.asIdeal ∈ (Module.annihilator R M).minimalPrimes := by
+    rcases Ideal.exists_minimalPrimes_le (annihilator_le_of_mem_support (q 0).property) with
+      ⟨p, min, ple⟩
     rcases lt_or_eq_of_le ple with lt|eq
     · have : ⟨p, min.isPrime⟩ ∈ Module.support R M := by
         simpa [Module.mem_support_iff_of_finite] using min.1.2
@@ -409,15 +423,15 @@ lemma supportDim_le_injectiveDimension [IsLocalRing R] [IsNoetherianRing R] (M :
       exact le_iSup_iff.mpr fun b a ↦ a q'
     · simpa [← eq] using min
   have lem' (i : ℕ) (h : i ≤ q.length) : Nontrivial (Ext.{v}
-    (ModuleCat.of (Localization (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).1.1.primeCompl)
-      (Shrink.{v, u} (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).1.1.ResidueField))
-        (M.localizedModule (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).1.1.primeCompl) i) := by
+    (ModuleCat.of (Localization (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).val.asIdeal.primeCompl)
+      (Shrink.{v, u} (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).val.asIdeal.ResidueField))
+        (M.localizedModule (q.toFun ⟨i, Nat.lt_succ_iff.mpr h⟩).val.asIdeal.primeCompl) i) := by
     induction i with
     | zero =>
       set_option backward.isDefEq.respectTransparency false in
       simp only [Fin.zero_eta, Ext.homEquiv₀.nontrivial_congr, ModuleCat.localizedModule]
       rw [ModuleCat.homAddEquiv.nontrivial_congr, ((Shrink.linearEquiv.{v} _ _).congrLeft _
-        (Localization (q 0).1.1.primeCompl)).nontrivial_congr,
+        (Localization (q 0).val.asIdeal.primeCompl)).nontrivial_congr,
         (Shrink.linearEquiv.{v} _ _).congrRight.nontrivial_congr]
       have ass := minimalPrimes_annihilator_subset_associatedPrimes R M head_min
       simp only [AssociatedPrimes.mem_iff] at ass
@@ -431,39 +445,42 @@ lemma supportDim_le_injectiveDimension [IsLocalRing R] [IsNoetherianRing R] (M :
   have ntr : Nontrivial (Ext.{v} (ModuleCat.of R (Shrink.{v, u} (R ⧸ maximalIdeal R))) M
     q.length) := by
     let qq := q ⟨q.length, Nat.lt_succ_iff.mpr (le_refl q.length)⟩
-    have qqeq : qq.1.1 = maximalIdeal R := tail_eq
-    have ntr' : Nontrivial (Ext.{v} (ModuleCat.of (Localization qq.1.1.primeCompl)
-      (Shrink.{v} qq.1.1.ResidueField)) (M.localizedModule qq.1.1.primeCompl) q.length) :=
-      lem' q.length (le_refl _)
-    have : IsScalarTower R (Localization qq.1.1.primeCompl) (Shrink.{v} qq.1.1.ResidueField) :=
-      Equiv.isScalarTower R (Localization qq.1.1.primeCompl) (equivShrink qq.1.1.ResidueField).symm
-    have : IsLocalization qq.1.1.primeCompl R :=
+    have qqeq : qq.val.asIdeal = maximalIdeal R := tail_eq
+    have ntr' : Nontrivial (Ext.{v} (ModuleCat.of (Localization qq.val.asIdeal.primeCompl)
+      (Shrink.{v} qq.val.asIdeal.ResidueField)) (M.localizedModule qq.val.asIdeal.primeCompl)
+      q.length) := lem' q.length (le_refl _)
+    have : IsScalarTower R (Localization qq.val.asIdeal.primeCompl)
+      (Shrink.{v} qq.val.asIdeal.ResidueField) :=
+      Equiv.isScalarTower R (Localization qq.val.asIdeal.primeCompl)
+      (equivShrink qq.val.asIdeal.ResidueField).symm
+    have : IsLocalization qq.val.asIdeal.primeCompl R :=
       IsLocalization.of_le_isUnit (fun x hx ↦ by simpa [qqeq] using! hx)
-    have surj : Function.Surjective (algebraMap R (Localization qq.1.1.primeCompl)) :=
-      (IsLocalization.bijective qq.1.1.primeCompl
-        (algebraMap R (Localization qq.1.1.primeCompl)) rfl).2
-    have : IsLocalHom (algebraMap R (Localization qq.1.1.primeCompl)) :=
+    have surj : Function.Surjective (algebraMap R (Localization qq.val.asIdeal.primeCompl)) :=
+      (IsLocalization.bijective qq.val.asIdeal.primeCompl
+        (algebraMap R (Localization qq.val.asIdeal.primeCompl)) rfl).2
+    have : IsLocalHom (algebraMap R (Localization qq.val.asIdeal.primeCompl)) :=
       IsLocalHom.of_surjective _ surj
-    let eres := ResidueField.map (algebraMap R (Localization qq.1.1.primeCompl))
+    let eres := ResidueField.map (algebraMap R (Localization qq.val.asIdeal.primeCompl))
     have bij : Function.Bijective eres := ⟨RingHom.injective _,
       Ideal.Quotient.lift_surjective_of_surjective _ _ (Ideal.Quotient.mk_surjective.comp surj)⟩
-    let e' : ResidueField R →ₗ[R] qq.1.1.ResidueField :=
+    let e' : ResidueField R →ₗ[R] qq.val.asIdeal.ResidueField :=
       { __ := eres
-        map_smul' r x := by simp [eres, Algebra.smul_def,
-          IsScalarTower.algebraMap_eq R (Localization qq.1.1.primeCompl) qq.1.1.ResidueField]}
-    let e : (R ⧸ maximalIdeal R) ≃ₗ[R] qq.1.1.ResidueField :=
+        map_smul' r x := by simp [eres, Algebra.smul_def, IsScalarTower.algebraMap_eq R
+          (Localization qq.val.asIdeal.primeCompl) qq.val.asIdeal.ResidueField]}
+    let e : (R ⧸ maximalIdeal R) ≃ₗ[R] qq.val.asIdeal.ResidueField :=
       LinearEquiv.ofBijective e' bij
     let f : ModuleCat.of R (Shrink.{v, u} (R ⧸ maximalIdeal R)) ≃ₗ[R]
-      (ModuleCat.of (Localization qq.1.1.primeCompl) (Shrink.{v, u} qq.1.1.ResidueField)) :=
+      (ModuleCat.of (Localization qq.val.asIdeal.primeCompl)
+      (Shrink.{v, u} qq.val.asIdeal.ResidueField)) :=
       ((Shrink.linearEquiv R (R ⧸ maximalIdeal R)).trans e).trans
-        (Shrink.linearEquiv R qq.1.1.ResidueField).symm
-    have isl1 : IsLocalizedModule qq.1.1.primeCompl f.toLinearMap := by
-      have := isLocalizedModule_id qq.1.1.primeCompl (Shrink.{v} (R ⧸ maximalIdeal R)) R
-      exact IsLocalizedModule.of_linearEquiv qq.1.1.primeCompl LinearMap.id f
-    have isl := Ext.isLocalizedModule qq.1.1.primeCompl
-      (Localization qq.1.1.primeCompl) f.toLinearMap isl1
-      (M.localizedModuleMkLinearMap qq.1.1.primeCompl)
-      (M.localizedModule_isLocalizedModule qq.1.1.primeCompl) q.length
+        (Shrink.linearEquiv R qq.val.asIdeal.ResidueField).symm
+    have isl1 : IsLocalizedModule qq.val.asIdeal.primeCompl f.toLinearMap := by
+      have := isLocalizedModule_id qq.val.asIdeal.primeCompl (Shrink.{v} (R ⧸ maximalIdeal R)) R
+      exact IsLocalizedModule.of_linearEquiv qq.val.asIdeal.primeCompl LinearMap.id f
+    have isl := Ext.isLocalizedModule qq.val.asIdeal.primeCompl
+      (Localization qq.val.asIdeal.primeCompl) f.toLinearMap isl1
+      (M.localizedModuleMkLinearMap qq.val.asIdeal.primeCompl)
+      (M.localizedModule_isLocalizedModule qq.val.asIdeal.primeCompl) q.length
     exact nontrivial_of_islocalizedModule isl ntr'
   simp only [← hq, injectiveDimension_eq_sInf_of_finite.{v} M, le_sInf_iff, Set.mem_ofPred_eq]
   intro b hb
@@ -494,7 +511,7 @@ lemma injectiveDimension_eq_depth [IsLocalRing R] [IsNoetherianRing R]
     have projdim : projectiveDimension (ModuleCat.of R
       ((Shrink.{v} R) ⧸ Ideal.ofList rs • (⊤ : Submodule R (Shrink.{v} R)))) = rs.length := by
       simp [ModuleCat.projectiveDimension_quotient_eq_add_length_of_isWeaklyRegular
-        (ModuleCat.of R (Shrink.{v} R)) rs reg'.1 mem,
+        (ModuleCat.of R (Shrink.{v} R)) rs reg'.toIsWeaklyRegular mem,
         ModuleCat.projectiveDimension_eq_zero_of_projective]
     have ntr : Nontrivial (Ext.{v} (ModuleCat.of R (Shrink.{v} (R ⧸ maximalIdeal R))) M r) := by
       by_contra! sub
@@ -530,7 +547,14 @@ lemma injectiveDimension_eq_depth [IsLocalRing R] [IsNoetherianRing R]
     absurd not_nontrivial_iff_subsingleton.mpr sub
     have depth_zero : IsLocalRing.depth (ModuleCat.of R
       ((Shrink.{v} R) ⧸ Ideal.ofList rs • (⊤ : Submodule R (Shrink.{v} R)))) = 0 := by
-      have := depth_quotient_isRegular_add_length_eq_depth (ModuleCat.of R (Shrink.{v} R)) rs reg'
+      have : ∀ r ∈ rs, r ∈ maximalIdeal R := by
+        intro r hr
+        simp only [mem_maximalIdeal, mem_nonunits_iff]
+        by_contra isu
+        absurd reg.top_ne_smul
+        simp [Ideal.eq_top_of_isUnit_mem (Ideal.ofList rs) (Ideal.subset_span hr) isu]
+      have := IsLocalRing.depth_quotient_isRegular_add_length_eq_depth
+        (ModuleCat.of R (Shrink.{v} R)) rs reg'.toIsWeaklyRegular this
       rw [IsLocalRing.depth_eq_sSup_length_isRegular (ModuleCat.of R (Shrink.{v} R)), ← len] at this
       nth_rw 2 [← zero_add (rs.length : ℕ∞)] at this
       exact (WithTop.add_right_inj (ENat.natCast_ne_top rs.length)).mp this
@@ -582,7 +606,7 @@ end injdim
 
 section
 
-variable (R) [IsNoetherianRing R]
+variable (R)
 
 theorem isCohenMacaulayLocalRing_of_isGorensteinLocalRing [IsGorensteinLocalRing R] :
     IsCohenMacaulayLocalRing R := by
@@ -604,13 +628,13 @@ theorem injectiveDimension_eq_ringKrullDim_of_isGorensteinLocalRing [IsGorenstei
   exact le_antisymm le' le
 
 lemma add_one_eq_top_iff (a : WithBot ℕ∞) : a + 1 = ⊤ ↔ a = ⊤ := by
-  induction a with
+  induction a using ENat.WithBot.recBotTopCoe with
   | top => rfl
   | bot => rfl
   | coe n => simpa [← ENat.WithBot.coe_eq_natCast] using
     WithBot.coe_inj.not.mpr (ENat.natCast_ne_top (n + 1))
 
-variable [IsLocalRing R]
+variable [IsLocalRing R] [IsNoetherianRing R]
 
 lemma injectiveDimension_quotient_span_regular
     (x : R) (reg : IsSMulRegular R x) (mem : x ∈ maximalIdeal R) :
@@ -656,7 +680,7 @@ lemma quotient_regular_isGorenstein_iff_isGorenstein (rs : List R) (reg : IsRegu
         simp only [mem_maximalIdeal, mem_nonunits_iff]
         by_contra uni
         have := Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_span_singleton_self a) uni
-        absurd reg.2.symm
+        absurd reg.top_ne_smul.symm
         simp [this]
       let e : QuotSMulTop a R ≃ₗ[R ⧸ Ideal.span {a}] R ⧸ Ideal.span {a} :=
         (Submodule.quotEquivOfEq _ (Ideal.span {a})
@@ -727,7 +751,7 @@ lemma Module.length_ne_top_of_support_subset (M : Type*) [AddCommGroup M] [Modul
   | quotient N p e =>
     simp only [e.support_eq, support_eq_zeroLocus, Ideal.annihilator_quotient,
       Set.subset_singleton_iff, PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe] at h
-    have : IsSimpleModule R (R ⧸ p.1) := isSimpleModule_iff_isCoatom.mpr (by
+    have : IsSimpleModule R (R ⧸ p.asIdeal) := isSimpleModule_iff_isCoatom.mpr (by
       simpa [p.ext_iff.mp (h p (le_refl _)), closedPoint] using (maximalIdeal.isMaximal R).out)
     simp [e.length_eq]
   | exact N₁ N₂ N₃ f g inj surj exac ih1 ih3 =>
@@ -759,7 +783,7 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
     have injlt : HasInjectiveDimensionLT (ModuleCat.of R R) k := by
       apply ModuleCat.hasInjectiveDimensionLT_of_quotients _ _ (fun I ↦ ?_)
       apply ext_subsingleton_of_support_subset _ _ k (fun p hp ↦ ?_)
-      rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.1]
+      rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.asIdeal]
       exact (((extFunctor k).mapIso (e (maximalIdeal R)).op).app
         (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp h
     exact (isGorensteinLocalRing_iff R).mpr (ne_top_of_lt (injectiveDimension_lt_iff.mpr injlt))
@@ -768,9 +792,9 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
       Module.support R (Ext M (ModuleCat.of R R) k) ⊆ {closedPoint R} := by
       intro p hp
       by_contra ne
-      have ltm : p.1 < maximalIdeal R := lt_of_le_of_ne (le_maximalIdeal_of_isPrime p.1) (by
-        simpa [PrimeSpectrum.ext_iff, closedPoint] using ne)
-      rcases exists_isPrime_no_insert p.1 ltm with ⟨q, qp, ple, qlt, hq⟩
+      have ltm : p.asIdeal < maximalIdeal R := lt_of_le_of_ne (le_maximalIdeal_of_isPrime p.asIdeal)
+        (by simpa [PrimeSpectrum.ext_iff, closedPoint] using ne)
+      rcases exists_isPrime_no_insert p.asIdeal ltm with ⟨q, qp, ple, qlt, hq⟩
       let Rq := Localization.AtPrime q
       obtain ⟨m, hm⟩ := FiniteRingKrullDim.ringKrullDim_eq_nat Rq
       have mle : m ≤ n := by
@@ -814,15 +838,15 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
       have : Subsingleton (Ext (ModuleCat.of R (QuotSMulTop x (R ⧸ p))) (ModuleCat.of R R) k) := by
         apply ext_subsingleton_of_support_subset
         intro q hq
-        have qnin : q.1 ∉ S := by
-          apply (hp q.1).mt
+        have qn : q.asIdeal ∉ S := by
+          apply (hp q.asIdeal).mt
           simp only [support_quotSMulTop, Set.mem_inter_iff, PrimeSpectrum.mem_zeroLocus,
             Set.singleton_subset_iff, SetLike.mem_coe, Module.mem_support_iff_of_finite] at hq
           apply not_not.mpr (lt_of_le_of_ne _ (ne_of_mem_of_not_mem' hq.2 nmem).symm)
           exact le_of_eq_of_le Ideal.annihilator_quotient.symm hq.1
-        simp only [Set.mem_ofPred_eq, q.2, true_and, not_nontrivial_iff_subsingleton, S] at qnin
-        exact (((extFunctor k).mapIso (e q.1).op).app
-          (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp qnin
+        simp only [Set.mem_ofPred_eq, q.isPrime, true_and, not_nontrivial_iff_subsingleton, S] at qn
+        exact (((extFunctor k).mapIso (e q.asIdeal).op).app
+          (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp qn
       let S := (ModuleCat.of R (R ⧸ p)).smulShortComplex x
       have S_exact : S.ShortExact := IsSMulRegular.smulShortComplex_shortExact reg
       have exac := Ext.contravariant_sequence_exact₂' S_exact (ModuleCat.of R R) k
@@ -851,8 +875,8 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
     have injlt : HasInjectiveDimensionLT (ModuleCat.of R R) k := by
       apply ModuleCat.hasInjectiveDimensionLT_of_quotients _ _ (fun I ↦ ?_)
       apply ext_subsingleton_of_support_subset _ _ k (fun p hp ↦ ?_)
-      apply (((extFunctor k).mapIso (e p.1).op).app
-        (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp (ext_zero p.1)
+      apply (((extFunctor k).mapIso (e p.asIdeal).op).app
+        (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp (ext_zero p.asIdeal)
     exact (isGorensteinLocalRing_iff R).mpr (injectiveDimension_lt_iff.mpr injlt).ne_top
 
 end

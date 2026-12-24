@@ -98,7 +98,7 @@ lemma depth_eq_dim_quotient_associated_prime_of_isCohenMacaulay (M : ModuleCat.{
 lemma associated_prime_minimal_of_isCohenMacaulay (M : ModuleCat.{v} R)
     [M.IsCohenMacaulay] [Module.Finite R M] [Nontrivial M]
     (mem : p ∈ associatedPrimes R M) : p ∈ (Module.annihilator R M).minimalPrimes := by
-  have : p.IsPrime := mem.1
+  have : p.IsPrime := mem.toIsPrime
   have ann_le : Module.annihilator R M ≤ p := (le_of_eq_of_le Submodule.annihilator_top.symm
     (AssociatedPrimes.mem_iff.mp mem).annihilator_le)
   rcases Ideal.exists_minimalPrimes_le ann_le with ⟨p', hp', le⟩
@@ -151,9 +151,14 @@ lemma quotient_regular_isCohenMacaulay_iff_isCohenMacaulay
   have ntr1 : Nontrivial M := (Ideal.ofList rs • (⊤ : Submodule R M)).mkQ_surjective.nontrivial
   simp only [isCohenMacaulay_iff, ← not_nontrivial_iff_subsingleton, ntr1, not_true_eq_false,
     false_or, ntr2]
-  rw [← Module.supportDim_add_length_eq_supportDim_of_isRegular rs reg,
-    ← depth_quotient_isRegular_add_length_eq_depth M rs reg, WithBot.coe_add]
-  exact ENat.WithBot.add_natCast_cancel
+  have : ∀ r ∈ rs, r ∈ maximalIdeal R := by
+    intro r hr
+    simp only [mem_maximalIdeal, mem_nonunits_iff]
+    by_contra isu
+    absurd reg.top_ne_smul
+    simp [Ideal.eq_top_of_isUnit_mem (Ideal.ofList rs) (Ideal.subset_span hr) isu]
+  simp [← Module.supportDim_add_length_eq_supportDim_of_isRegular rs reg,
+    ← IsLocalRing.depth_quotient_isRegular_add_length_eq_depth M rs reg.toIsWeaklyRegular this]
 
 variable [p.IsPrime] {Rₚ : Type u'} [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p]
 
@@ -216,7 +221,7 @@ lemma isLocalize_at_prime_dim_eq_prime_depth_of_isCohenMacaulay
         simp [Ideal.Quotient.eq_zero_iff_mem.mpr hr]
       rcases exists_le_isAssociatedPrime_of_isNoetherianRing R (g 1) this with ⟨p', ass, hp'⟩
       let P : PrimeSpectrum R := ⟨p, ‹_›⟩
-      have ntr : Nontrivial (LocalizedModule P.1.primeCompl M) :=
+      have ntr : Nontrivial (LocalizedModule P.asIdeal.primeCompl M) :=
         (IsLocalizedModule.linearEquiv p.primeCompl
           (LocalizedModule.mkLinearMap p.primeCompl M) f).nontrivial
       have mem_supp := Module.mem_support_iff.mpr ntr
@@ -244,7 +249,8 @@ lemma isLocalize_at_prime_dim_eq_prime_depth_of_isCohenMacaulay
           simpa [IsLocalization.minimalPrimes_map p.primeCompl,
             IsLocalization.AtPrime.under_maximalIdeal Rₚ p] using min
         simp only [Ideal.minimalPrimes, Set.mem_ofPred_eq] at this
-        exact PrimeSpectrum.ext (this.eq_of_le ⟨I.2, le.trans hI⟩ (le_maximalIdeal_of_isPrime I.1))
+        exact PrimeSpectrum.ext (this.eq_of_le ⟨I.isPrime, le.trans hI⟩
+          (le_maximalIdeal_of_isPrime I.asIdeal))
       · simpa using IsLocalRing.closedPoint_mem_support Rₚ Mₚ
     have : Unique (Module.support Rₚ Mₚ) := by simpa [this] using Set.uniqueSingleton _
     exact Order.krullDim_eq_zero_of_unique
@@ -357,8 +363,8 @@ lemma isCohenMacaulayRing_def : IsCohenMacaulayRing R ↔
   ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
 
 lemma isCohenMacaulayRing_def' : IsCohenMacaulayRing R ↔
-  ∀ p : PrimeSpectrum R, IsCohenMacaulayLocalRing (Localization.AtPrime p.1) :=
-  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.1 p.2, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
+  ∀ p : PrimeSpectrum R, IsCohenMacaulayLocalRing (Localization.AtPrime p.asIdeal) :=
+  ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal p.isPrime, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
 
 lemma isCohenMacaulayRing_iff [IsNoetherianRing R] : IsCohenMacaulayRing R ↔
     ∀ m : Ideal R, ∀ (_ : m.IsMaximal), IsCohenMacaulayLocalRing (Localization.AtPrime m) := by
@@ -381,7 +387,7 @@ lemma isCohenMacaulayRing_iff [IsNoetherianRing R] : IsCohenMacaulayRing R ↔
   let e' := IsLocalization.algEquiv p.primeCompl Rₚ (Localization.AtPrime (p.map (algebraMap R Rₘ)))
   let e : Rₚ ≃ₐ[Rₘ] Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization m.primeCompl Rₘ e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rₚ (Ideal.map (algebraMap R Rₘ) p) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rₘ) p).primeCompl e.symm
   exact (isCohenMacaulayLocalRing_iff _).mpr
@@ -392,8 +398,8 @@ lemma isCohenMacaulayRing_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R']
     [IsNoetherianRing R] (e : R ≃+* R') [CM : IsCohenMacaulayRing R] :
     IsCohenMacaulayRing R' := by
   apply (isCohenMacaulayRing_def R').mpr (fun p' hp' ↦ ?_)
-  let p := p'.comap e
-  have := (isCohenMacaulayRing_def R).mp ‹_› p (Ideal.comap_isPrime e p')
+  let p := p'.comap (RingHomClass.toRingHom e)
+  have := (isCohenMacaulayRing_def R).mp ‹_› p (Ideal.comap_isPrime p' (RingHomClass.toRingHom e))
   exact isCohenMacaulayLocalRing_of_ringEquiv
     (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) (Localization.AtPrime p') e
       (e.map_primeCompl_comap_eq p'))

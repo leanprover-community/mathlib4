@@ -41,11 +41,11 @@ variable {R} [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R]
 
 omit [IsLocalRing R] in
 lemma ext_subsingleton_of_support_subset (N M : ModuleCat.{v} R) [Nfin : Module.Finite R N] (n : ℕ)
-    (h : support R N ⊆ {p | Subsingleton (Ext ↧(Shrink.{v} (R ⧸ p.1)) M n)}) :
+    (h : support R N ⊆ {p | Subsingleton (Ext ↧(Shrink.{v} (R ⧸ p.asIdeal)) M n)}) :
     Subsingleton (Ext N M n) := by
   refine (IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
     (motive := fun L ↦ (support R L ⊆ {p | Subsingleton
-      (Ext (ModuleCat.of R (Shrink.{v} (R ⧸ p.1))) M n)} →
+      (Ext (ModuleCat.of R (Shrink.{v} (R ⧸ p.asIdeal))) M n)} →
       Subsingleton (Ext ↧L M n))) R Nfin) ?_ ?_ ?_ h
   · intro N _ _ _ sub _
     have : HasProjectiveDimensionLT (ModuleCat.of R N) 0 :=
@@ -78,7 +78,7 @@ lemma ext_subsingleton_of_all_gt (M : ModuleCat.{v} R) [Module.Finite R M] (n : 
   have : Subsingleton (Ext (ModuleCat.of R (QuotSMulTop x (Shrink.{v, u} (R ⧸ p)))) M (n + 1)) := by
     apply ext_subsingleton_of_support_subset
     intro q hq
-    apply h q.1 _ q.2
+    apply h q.asIdeal _ q.isPrime
     simp only [support_quotSMulTop, (Shrink.linearEquiv R (R ⧸ p)).support_eq, Set.mem_inter_iff,
       PrimeSpectrum.mem_zeroLocus, Set.singleton_subset_iff, SetLike.mem_coe] at hq
     have : q.asIdeal ≠ p := ne_of_mem_of_not_mem' hq.2 nmem
@@ -118,34 +118,34 @@ lemma ext_vanish_of_residueField_vanish (M : ModuleCat.{v} R) (n : ℕ) [Module.
   intro p foo
   clear foo
   simp only [Set.mem_ofPred_eq]
-  have (m : ℕ) (j : ℕ) (hj : j ≥ n) : ringKrullDim (R ⧸ p.1) ≤ m →
+  have (m : ℕ) (j : ℕ) (hj : j ≥ n) : ringKrullDim (R ⧸ p.asIdeal) ≤ m →
     Subsingleton (Ext ↧(Shrink.{v} (R ⧸ p.asIdeal)) M j) := by
     induction m generalizing j hj p with
     | zero =>
       intro hp
-      have : p.1 = maximalIdeal R := by
+      have : p.asIdeal = maximalIdeal R := by
         rw [← isMaximal_iff, Ideal.Quotient.maximal_ideal_iff_isField_quotient]
         exact (Ring.krullDimLE_iff.mpr hp).isField_of_isDomain
       exact this ▸ h j hj
     | succ n ih =>
       intro hp
-      by_cases hpm : p.1 = maximalIdeal R
+      by_cases hpm : p.asIdeal = maximalIdeal R
       · exact hpm ▸ h j hj
-      · apply ext_subsingleton_of_all_gt M j p.1 hpm
+      · apply ext_subsingleton_of_all_gt M j p.asIdeal hpm
         intro q hqp hq
         let q : PrimeSpectrum R := ⟨q, hq⟩
-        have : ringKrullDim (R ⧸ q.1) ≤ n := by
+        have : ringKrullDim (R ⧸ q.asIdeal) ≤ n := by
           rw [← ENat.WithBot.add_le_add_natCast_right_iff]
           apply le_trans _ hp
           obtain ⟨r, hrq, hrp⟩ := Set.exists_of_ssubset hqp
-          apply ringKrullDim_succ_le_of_surjective (r := Ideal.Quotient.mk p.1 r)
+          apply ringKrullDim_succ_le_of_surjective (r := Ideal.Quotient.mk p.asIdeal r)
             (Ideal.Quotient.factor hqp.le) (Ideal.Quotient.factor_surjective hqp.le)
           · simpa using Ideal.Quotient.eq_zero_iff_mem.not.mpr hrp
           · simpa using Ideal.Quotient.eq_zero_iff_mem.mpr hrq
         apply ih (j + 1) (Nat.le_add_right_of_le hj) this
   rcases FiniteRingKrullDim.ringKrullDim_eq_nat R with ⟨m, hm⟩
   apply this m n (le_refl n)
-  simpa [← hm] using ringKrullDim_quotient_le p.1
+  simpa [← hm] using ringKrullDim_quotient_le p.asIdeal
 
 lemma injectiveDimension_eq_sInf_of_finite (M : ModuleCat.{v} R) [Module.Finite R M] :
     injectiveDimension M = sInf {n : WithBot ℕ∞ | ∀ (i : ℕ), n < i →
@@ -209,10 +209,11 @@ lemma hasProjectiveDimensionLE_finsupp_quotient_regular [Small.{v} R] (ι : Type
     ((Shrink.linearEquiv R _).symm.toLinearMap.comp
       (Ideal.Quotient.mkₐ R (Ideal.span {x})).toLinearMap).comp (Shrink.linearEquiv R R).toLinearMap
   have inj : Function.Injective f' := by simpa [f'] using! regR
-  have surj : Function.Surjective g' := by simpa [g'] using Ideal.Quotient.mk_surjective
+  have surj : Function.Surjective g' := by
+    simpa [g'] using Submodule.Quotient.mk_surjective (Ideal.span {x})
   have exac : Function.Exact f' g' := by
     intro y
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, AlgHom.coe_toLinearMap,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, AlgHom.coe_toLinearMap,
       Ideal.Quotient.mkₐ_eq_mk, Function.comp_apply, EmbeddingLike.map_eq_zero_iff,
       EquivLike.range_comp, Set.mem_range, LinearMap.smul_apply, LinearMap.id_coe,
       LinearEquiv.symm_apply_eq, id_eq, Ideal.Quotient.eq_zero_iff_mem,
@@ -425,7 +426,7 @@ theorem injectiveDimension_quotSMulTop_succ_eq_injectiveDimension [Small.{v} R] 
       · rw [← ext_residueField_subsingleton_iff regR regM mem i]
         exact h (i + 1) (Nat.add_le_add_right hi 1)
   refine eq_of_forall_ge_iff (fun N ↦ ?_)
-  induction N with
+  induction N using ENat.WithBot.recBotTopCoe with
   | top => simp
   | bot =>
     simp [injectiveDimension_eq_bot_iff, ModuleCat.isZero_of_iff_subsingleton,

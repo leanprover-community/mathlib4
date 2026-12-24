@@ -233,8 +233,8 @@ theorem CategoryTheory.Abelian.Ext.isBaseChange_aux [IsNoetherianRing R] [Module
     rcases (Ext.mk₀_bijective M N).2 x with ⟨y, hy⟩
     simp only [← hy, extendScalars'.mapExtLinearMap_eq_mapExt, mapExactFunctor_mk₀, linearEquiv₀,
       addEquiv₀, homEquiv₀, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe,
-      AddEquiv.coe_mk, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm, AddEquiv.symm_mk,
-      Equiv.symm_symm, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+      AddEquiv.coe_mk, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm, LinearEquiv.coe_toLinearMap,
+      Equiv.symm_symm, LinearMap.coe_comp, LinearMap.coe_restrictScalars, AddEquiv.symm_mk,
       LinearEquiv.coe_symm_mk', LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply,
       Equiv.ofBijective_symm_apply_apply, Equiv.ofBijective_apply]
     congr 1
