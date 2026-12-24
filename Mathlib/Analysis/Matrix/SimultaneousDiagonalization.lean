@@ -119,11 +119,6 @@ theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n
   have hdet : (Pᴴ * (B - (d i : 𝕜) • A) * P).det = 0 := by
     rw [key, det_diagonal]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
-  rw [det_mul, det_mul, det_conjTranspose] at hdet
-  rcases mul_eq_zero.mp hdet with h | h
-  · rcases mul_eq_zero.mp h with h' | h'
-    · exact absurd h' (isUnit_iff_ne_zero.mp hP.star)
-    · exact h'
-  · exact absurd h (isUnit_iff_ne_zero.mp hP)
+  simpa [det_mul, det_conjTranspose, hP.ne_zero, hP.star.ne_zero] using hdet
 
 end Matrix
