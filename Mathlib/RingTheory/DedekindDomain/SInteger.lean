@@ -5,14 +5,15 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.ClassGroup.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
 # `S`-integers and `S`-units of fraction fields of Dedekind domains
 
 Let `K` be the field of fractions of a Dedekind domain `R`, and let `S` be a set of prime ideals in
 the height one spectrum of `R`. An `S`-integer of `K` is defined to have `v`-adic valuation at most
-one for all primes ideals `v` away from `S`, whereas an `S`-unit of `Kˣ` is defined to have `v`-adic
+one for all prime ideals `v` away from `S`, whereas an `S`-unit of `Kˣ` is defined to have `v`-adic
 valuation exactly one for all prime ideals `v` away from `S`.
 
 This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-units of `Kˣ`, where
@@ -22,20 +23,23 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 
 * `Set.integer`: `S`-integers.
 * `Set.unit`: `S`-units.
-* TODO: localised notation for `S`-integers.
+* `Set.integerSubmonoid`: the submonoid of non-zero elements of `R` that are not contained in any
+  prime ideal away from `S`.
 
 ## Main statements
 
+* If every class in the class group of `R` has finite order, then the ring of `S`-integers is the
+  localization of `R` at `Set.integerSubmonoid S`, and it is a Dedekind domain (unnamed instances).
 * `Set.unitEquivUnitsInteger`: `S`-units are units of `S`-integers.
-* `IsDedekindDomain.integer_empty`: `∅`-integers is the usual ring of integers.
+* `Set.integer_empty`: `∅`-integers is the usual ring of integers.
 * TODO: proof that `S`-units is the kernel of a map to a product.
 * TODO: finite generation of `S`-units and Dirichlet's `S`-unit theorem.
 
 ## References
 
-* [D Marcus, *Number Fields*][marcus1977number]
-* [J W S Cassels, A Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "marcus1977number"}[D Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J W S Cassels, A Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -43,7 +47,6 @@ S integer, S-integer, S unit, S-unit
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -53,21 +56,53 @@ open scoped nonZeroDivisors
 
 universe u v
 
-variable {R : Type u} [CommRing R] [IsDedekindDomain R]
-  (S : Set <| HeightOneSpectrum R) (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
+variable {R : Type u} [CommRing R] (S : Set <| HeightOneSpectrum R)
+  (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
+
+namespace Set
 
 /-! ## `S`-integers -/
 
-namespace Set
+/-- The submonoid of non-zero elements of `R` that are not contained in any non-zero prime ideal
+away from `S`. -/
+def integerSubmonoid : Submonoid R := Ideal.sInfPrimeCompl
+  ((fun v : HeightOneSpectrum R ↦ v.asIdeal) '' Sᶜ)
+  (by rintro _ ⟨v, _, rfl⟩; exact v.isPrime) ⊓ R⁰
+
+@[deprecated (since := "2026-12-23")]
+alias _root_.Localization.submonoid := integerSubmonoid
+
+@[simp]
+lemma mem_integerSubmonoid_iff {r : R} :
+    r ∈ S.integerSubmonoid ↔ (∀ v ∉ S, r ∉ v.asIdeal) ∧ r ∈ R⁰ := by
+  simp [integerSubmonoid]
+
+@[deprecated (since := "2026-12-23")]
+alias _root_.Localization.mem_submonoid_iff := mem_integerSubmonoid_iff
+
+@[simp]
+lemma integerSubmonoid_compl_singleton (P : HeightOneSpectrum R) :
+    integerSubmonoid {P}ᶜ = P.asIdeal.primeCompl ⊓ R⁰ := by
+  ext
+  simp
+
+@[deprecated (since := "2026-12-23")]
+alias _root_.Localization.submonoid_eq_primeCompl := integerSubmonoid_compl_singleton
+
+lemma integerSubmonoid_le_nonZeroDivisors : S.integerSubmonoid ≤ R⁰ := inf_le_right
+
+@[deprecated (since := "2026-12-23")]
+alias _root_.Localization.submonoid_le_nonZeroDivisors := integerSubmonoid_le_nonZeroDivisors
+
+variable [IsDedekindDomain R]
 
 /-- The `R`-subalgebra of `S`-integers of `K`. -/
 @[simps!]
 def integer : Subalgebra R K :=
-  {
-    (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
+  { (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
         {x : K | ∀ (v) (_ : v ∉ S), v.valuation K x ≤ 1} <|
-      Set.ext fun _ => by simp [SetLike.mem_coe] with
-    algebraMap_mem' := fun x v _ => v.valuation_le_one x }
+      Set.ext fun _ ↦ by simp [SetLike.mem_coe] with
+    algebraMap_mem' := fun x v _ ↦ v.valuation_le_one x }
 
 theorem integer_eq :
     (S.integer K).toSubring =
@@ -78,30 +113,86 @@ theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv
     v.valuation K x ≤ 1 :=
   x.property v hv
 
-end Set
-
-namespace IsDedekindDomain
-
-variable (R)
-
+variable (R) in
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
-@[simp] lemma integer_univ : (Set.univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
+@[simp] lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
   ext
   tauto
 
+@[deprecated (since := "2026-12-23")]
+alias _root_.IsDedekindDomain.integer_univ := integer_univ
+
+variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
 just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
 @[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ := by
   ext x
-  simp only [Set.integer, Set.mem_empty_iff_false, not_false_eq_true, true_implies]
+  simp only [integer, mem_empty_iff_false, not_false_eq_true, true_implies]
   refine ⟨HeightOneSpectrum.mem_integers_of_valuation_le_one K x, ?_⟩
   rintro ⟨y, rfl⟩ v
   exact v.valuation_le_one y
 
-end IsDedekindDomain
-/-! ## `S`-units -/
+@[deprecated (since := "2026-12-23")]
+alias _root_.IsDedekindDomain.integer_empty := integer_empty
 
-namespace Set
+open Ideal IsDedekindDomain.HeightOneSpectrum in
+lemma exists_mul_algebraMap_eq_algebraMap [Fact (IsMulTorsion (ClassGroup R))]
+    (z : S.integer K) : ∃ x : R × S.integerSubmonoid,
+      z * algebraMap R (S.integer K) x.2 = algebraMap R (S.integer K) x.1 := by
+  -- `D` is the ideal of denominators of `z`.
+  let D : Ideal R := (1 : Submodule R K).colon (Submodule.span R {(z : K)})
+  have hD {r : R} : r ∈ D ↔ ∃ b : R, algebraMap R K b = algebraMap R K r * z := by
+    simp [D, Submodule.mem_colon_singleton, Submodule.mem_one, Algebra.smul_def]
+  have hD_ne_zero : D ≠ 0 := by
+    obtain ⟨⟨a, b⟩, h⟩ := IsLocalization.surj R⁰ (z : K)
+    exact fun h0 ↦ nonZeroDivisors.ne_zero b.property <| by
+      simpa [h0] using hD.2 ⟨a, ((mul_comm _ _).trans h).symm⟩
+  -- `D` is not contained in any prime `v ∉ S`, since `z` is a `v`-integer for such `v`.
+  have hD_not_le {v : HeightOneSpectrum R} (hv : v ∉ S) : ¬ D ≤ v.asIdeal := fun hle ↦ by
+    obtain ⟨n, d, hnd⟩ :=
+      exists_primeCompl_mul_eq_of_integer v (z : K) (S.integer_valuation_le_one K z hv)
+    exact d.property (hle (hD.2 ⟨n, ((mul_comm _ _).trans hnd).symm⟩))
+  -- Since the class group is torsion, `D ^ n = (α)` for some `n ≠ 0` and `α ∈ R`.
+  obtain ⟨n, hn, α, hα⟩ := ClassGroup.exists_pow_isPrincipal Fact.out D
+  have hα_mem : α ∈ D := pow_le_self hn (hα ▸ Submodule.mem_span_singleton_self α)
+  obtain ⟨β, hβ⟩ := hD.1 hα_mem
+  have hα_mem' : α ∈ S.integerSubmonoid := by
+    rw [mem_integerSubmonoid_iff, mem_nonZeroDivisors_iff_ne_zero]
+    refine ⟨?_, ?_⟩
+    · intro v hv hαv
+      exact hD_not_le hv <| IsPrime.le_of_pow_le <|
+        hα.trans_le ((span_singleton_le_iff_mem v.asIdeal).2 hαv)
+    · intro rfl
+      exact hD_ne_zero (pow_eq_zero_iff hn |>.1 (by simp [hα]))
+  exact ⟨(β, ⟨α, hα_mem'⟩), SetLike.coe_eq_coe.mp ((hβ.trans (mul_comm _ _)).symm)⟩
+
+@[deprecated (since := "2026-12-23")]
+alias _root_.IsDedekindDomain.exists_mul_algebraMap_eq_algebraMap :=
+  exists_mul_algebraMap_eq_algebraMap
+
+/-- When every class in the class group has finite order, the ring of `S`-integers is the
+  localization of `R` at `S.integerSubmonoid`, the submonoid of non-zero elements of `R`
+  not contained in any prime ideal away from `S`. -/
+instance [Fact (IsMulTorsion (ClassGroup R))] :
+    IsLocalization S.integerSubmonoid (S.integer K) where
+  map_units := by
+    rintro ⟨r, hr⟩
+    have h₀ : algebraMap R K r ≠ 0 :=
+      IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hr.2
+    refine ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
+        fun _ _ ↦ by simp_all [HeightOneSpectrum.valuation_of_algebraMap,
+          HeightOneSpectrum.intValuation_eq_one_iff.2]⟩,
+      by simp [Subtype.ext_iff, h₀], by simp [Subtype.ext_iff, h₀]⟩, rfl⟩
+  surj := exists_mul_algebraMap_eq_algebraMap S K
+  exists_of_eq := fun h ↦
+    ⟨1, by simpa using (IsFractionRing.injective R K (congrArg Subtype.val h))⟩
+
+/-- The ring of `S`-integers is a Dedekind domain when every element in the class group has finite
+  order. -/
+instance [Fact (IsMulTorsion (ClassGroup R))] : IsDedekindDomain (S.integer K) :=
+  IsLocalization.isDedekindDomain _ S.integerSubmonoid_le_nonZeroDivisors _
+
+/-! ## `S`-units -/
 
 /-- The subgroup of `S`-units of `Kˣ`. -/
 @[simps!]

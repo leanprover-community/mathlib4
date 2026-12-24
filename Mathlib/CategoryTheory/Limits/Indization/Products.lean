@@ -1,12 +1,13 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
 public import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
+
+import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
 
 /-!
 # Ind-objects are closed under products
@@ -16,7 +17,8 @@ products in `Cᵒᵖ ⥤ Type v` indexed by `α`. This will imply that the funct
 creates products indexed by `α` and that the functor `C ⥤ Ind C` preserves them.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Prop. 6.1.16(ii)
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Prop. 6.1.16(ii)
 -/
 
 public section

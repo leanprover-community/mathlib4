@@ -9,7 +9,6 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.RingTheory.Derivation.Basic
 
 /-!
-
 # Derivation bundle
 
 In this file we define the derivations at a point of a manifold on the algebra of smooth functions.
@@ -22,7 +21,6 @@ case of finite-dimensional `C^∞` real manifolds, but not in the general case.
 -/
 
 @[expose] public section
-
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (M : Type*)
