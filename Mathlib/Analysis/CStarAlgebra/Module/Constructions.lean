@@ -59,7 +59,7 @@ We provide a sanity check ensuring that these two instances are definitionally e
 that the `Inner ℂ ℂ` instance from `InnerProductSpace` is definitionally equal to the one inherited
 from the `CStarModule` instances.
 
-Note that `C⋆ᵐᵒᵈ(A, E)` is *already* equipped with a bornology and uniformity whenever `E` is
+Note that `C⋆ᵐᵒᵈ(A, E)` is _already_ equipped with a bornology and uniformity whenever `E` is
 (namely, the pullback of the respective structures through `WithCStarModule.equiv`), so in each of
 the above cases, it is necessary to temporarily instantiate `C⋆ᵐᵒᵈ(A, E)` with
 `CStarModule.normedAddCommGroup`, show the resulting type is bilipschitz equivalent to `E` via

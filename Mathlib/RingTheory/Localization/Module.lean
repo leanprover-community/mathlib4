@@ -160,7 +160,8 @@ theorem span_eq_top_localization_localization {v : Set A} (hv : span R v = ⊤) 
 
 namespace Module.Basis
 
-/-- If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
+/--
+If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
 
 A suitable instance for `[Algebra A Aₛ]` is `localizationAlgebra`.
 -/
@@ -364,5 +365,10 @@ lemma map_bijective_iff_localizedModuleMap_bijective :
     Function.Bijective (IsLocalizedModule.map S g₁ g₂ l) ↔
       Function.Bijective (LocalizedModule.map S l) := by
   simp [LocalizedModule.coe_map_eq g₁ g₂]
+
+lemma map_eq_map_iff_localizedModule {f g : M →ₗ[R] N} :
+    map S g₁ g₂ f = map S g₁ g₂ g ↔ LocalizedModule.map S f = LocalizedModule.map S g := by
+  conv_rhs => rw [← LinearMap.restrictScalars_inj R]
+  simp [LocalizedModule.restrictScalars_map_eq _ g₁ g₂]
 
 end IsLocalizedModule

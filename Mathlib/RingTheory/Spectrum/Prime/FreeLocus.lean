@@ -22,13 +22,13 @@ import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 Let `M` be a finitely presented `R`-module.
 
-- `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
-- `Module.freeLocus_eq_univ_iff`:
+* `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
+* `Module.freeLocus_eq_univ_iff`:
   The free locus is the whole `Spec R` if and only if `M` is projective.
-- `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
+* `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
   `M_f` is projective over `R_f`.
-- `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
-- `Module.isLocallyConstant_rankAtStalk`:
+* `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
+* `Module.isLocallyConstant_rankAtStalk`:
   If `M` is flat over `R`, then `rankAtStalk` is locally constant.
 -/
 
@@ -60,7 +60,7 @@ lemma mem_freeLocus_of_isLocalization (p : PrimeSpectrum R)
     p ∈ freeLocus R M ↔ Module.Free Rₚ Mₚ := by
   set e := (IsLocalization.algEquiv p.asIdeal.primeCompl
       (Localization.AtPrime p.asIdeal) Rₚ).toRingEquiv
-  apply Module.Free.iff_of_equiv (σ := e)
+  apply Module.Free.iff_of_equiv (σ := e.toRingHom)
   refine { __ := IsLocalizedModule.iso p.asIdeal.primeCompl f, map_smul' := ?_ }
   intro r x
   obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq p.asIdeal.primeCompl r

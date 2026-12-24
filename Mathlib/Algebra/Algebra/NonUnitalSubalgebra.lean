@@ -496,9 +496,11 @@ theorem injective_codRestrict
     Function.Injective (NonUnitalAlgHom.codRestrict f S hf) ↔ Function.Injective f :=
   ⟨fun H _x _y hxy => H <| Subtype.ext hxy, fun H _x _y hxy => H congr($(hxy).val)⟩
 
-/-- Restrict the codomain of an `NonUnitalAlgHom` `f` to `f.range`.
+/--
+Restrict the codomain of an `NonUnitalAlgHom` `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict (f : A →ₙₐ[R] B) :
     A →ₙₐ[R] f.range :=
   NonUnitalAlgHom.codRestrict f (NonUnitalAlgHom.range f) (NonUnitalAlgHom.mem_range_self f)
@@ -518,9 +520,11 @@ theorem mem_equalizer (φ ψ : A →ₙₐ[R] B) (x : A) :
     x ∈ NonUnitalAlgHom.equalizer φ ψ ↔ φ x = ψ x :=
   Iff.rfl
 
-/-- The range of a morphism of algebras is a fintype, if the domain is a fintype.
+/--
+The range of a morphism of algebras is a fintype, if the domain is a fintype.
 
-Note that this instance can cause a diamond with `Subtype.fintype` if `B` is also a fintype. -/
+Note that this instance can cause a diamond with `Subtype.fintype` if `B` is also a fintype.
+-/
 instance fintypeRange [Fintype A] [DecidableEq B] (φ : A →ₙₐ[R] B) :
     Fintype φ.range :=
   Set.fintypeRange φ
@@ -835,8 +839,11 @@ theorem eq_top_iff {S : NonUnitalSubalgebra R A} : S = ⊤ ↔ ∀ x : A, x ∈ 
   ⟨fun h x => by rw [h]; exact mem_top, fun h => by ext x; exact ⟨fun _ => mem_top, fun _ => h x⟩⟩
 
 @[simp]
-theorem range_id : NonUnitalAlgHom.range (NonUnitalAlgHom.id R A) = ⊤ :=
+theorem _root_.NonUnitalAlgHom.range_id : (NonUnitalAlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.NonUnitalAlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₙₐ[R] B) : (⊤ : NonUnitalSubalgebra R A).map f = NonUnitalAlgHom.range f :=
@@ -858,9 +865,12 @@ def toTop : A →ₙₐ[R] (⊤ : NonUnitalSubalgebra R A) :=
 
 end IsScalarTower
 
-theorem range_eq_top [IsScalarTower R B B] [SMulCommClass R B B] (f : A →ₙₐ[R] B) :
-    NonUnitalAlgHom.range f = (⊤ : NonUnitalSubalgebra R B) ↔ Function.Surjective f :=
+theorem _root_.NonUnitalAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
+    (f : A →ₙₐ[R] B) : NonUnitalAlgHom.range f = ⊤ ↔ Function.Surjective f :=
   NonUnitalAlgebra.eq_top_iff
+
+@[deprecated (since := "2026-12-18")]
+alias range_eq_top := _root_.NonUnitalAlgHom.range_eq_top
 
 end NonUnitalAlgebra
 
@@ -924,7 +934,8 @@ end Prod
 
 /-- The map `S → T` when `S` is a non-unital subalgebra contained in the non-unital subalgebra `T`.
 
-This is the non-unital subalgebra version of `Submodule.inclusion`, or `Subring.inclusion` -/
+This is the non-unital subalgebra version of `Submodule.inclusion`, or `Subring.inclusion`
+-/
 def inclusion {S T : NonUnitalSubalgebra R A} (h : S ≤ T) : S →ₙₐ[R] T where
   toFun := Set.inclusion h
   map_add' _ _ := rfl

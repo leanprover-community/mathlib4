@@ -150,10 +150,10 @@ sublattice. -/
   infClosed' := L.infClosed.preimage f
   sSupClosed' s hs := by
     simpa only [mem_preimage, map_sSup, SetLike.mem_coe] using sSupClosed
-      <| mapsTo_iff_image_subset.mp hs
+      <| MapsTo.image_subset hs
   sInfClosed' s hs := by
     simpa only [mem_preimage, map_sInf, SetLike.mem_coe] using sInfClosed
-      <| mapsTo_iff_image_subset.mp hs
+      <| MapsTo.image_subset hs
 
 @[simp] theorem mem_comap {L : CompleteSublattice β} {a : α} : a ∈ L.comap f ↔ f a ∈ L := Iff.rfl
 
@@ -197,7 +197,7 @@ namespace CompleteLatticeHom
 
 /-- The range of a `CompleteLatticeHom` is a `CompleteSublattice`.
 
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 protected def range : CompleteSublattice β :=
   (CompleteSublattice.map f ⊤).copy (range f) image_univ.symm
 

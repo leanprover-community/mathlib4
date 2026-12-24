@@ -40,7 +40,7 @@ The above types have corresponding classes:
 ## Notation
 
 We introduce the following notation to code equivariant maps
-(the subscript index `ₑ` is for *equivariant*) :
+(the subscript index `ₑ` is for _equivariant_) :
 * `X →ₑ[φ] Y` is `MulActionHom φ X Y` and `AddActionHom φ X Y`
 * `A →ₑ+[φ] B` is `DistribMulActionHom φ A B`.
 * `R →ₑ+*[φ] S` is `MulSemiringActionHom φ R S`.
@@ -893,10 +893,12 @@ notation:25 (name := «MulSemiringActionHomLocal≺»)
 notation:25 (name := «MulSemiringActionHomIdLocal≺»)
   R " →+*[" M:25 "] " S:0 => MulSemiringActionHom (MonoidHom.id M) R S
 
-/-- `MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
+/--
+`MulSemiringActionHomClass F φ R S` states that `F` is a type of morphisms preserving
 the ring structure and equivariant with respect to `φ`.
 
-You should extend this class when you extend `MulSemiringActionHom`. -/
+You should extend this class when you extend `MulSemiringActionHom`.
+-/
 class MulSemiringActionSemiHomClass (F : Type*)
     {M N : outParam Type*} [Monoid M] [Monoid N]
     (φ : outParam (M → N))
@@ -940,7 +942,7 @@ variable {F : Type*} [FunLike F R S]
 def _root_.MulSemiringActionHomClass.toMulSemiringActionHom
     [MulSemiringActionSemiHomClass F φ R S]
     (f : F) : R →ₑ+*[φ] S :=
-  { (f : R →+* S), (f : R →ₑ+[φ] S) with }
+  { RingHom.ofClass f, (f : R →ₑ+[φ] S) with }
 
 /-- Any type satisfying `MulSemiringActionHomClass` can be cast into `MulSemiringActionHom` via
   `MulSemiringActionHomClass.toMulSemiringActionHom`. -/
@@ -948,8 +950,14 @@ instance [MulSemiringActionSemiHomClass F φ R S] :
     CoeTC F (R →ₑ+*[φ] S) :=
   ⟨MulSemiringActionHomClass.toMulSemiringActionHom⟩
 
-@[norm_cast]
-theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(f : R →+* S) = f :=
+@[simp]
+theorem coe_toDistribMulAction (f : R →ₑ+*[φ] S) : ⇑f.toDistribMulActionHom = f := rfl
+
+-- Already proven by `simp`
+theorem coe_toRingHom (f : R →ₑ+*[φ] S) : ⇑f.toRingHom = f := rfl
+
+@[deprecated RingHom.coe_ofClass +typeChanged (since := "2026-12-09")]
+theorem coe_fn_coe (f : R →ₑ+*[φ] S) : ⇑(RingHom.ofClass f) = f :=
   rfl
 
 @[norm_cast]
@@ -1013,7 +1021,7 @@ variable {φ φ' ψ χ}
 @[instance_reducible]
 def comp (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [κ : MonoidHom.CompTriple φ ψ χ] : R →ₑ+*[χ] T :=
   { DistribMulActionHom.comp (g : S →ₑ+[ψ] T) (f : R →ₑ+[φ] S),
-    RingHom.comp (g : S →+* T) (f : R →+* S) with }
+    g.toRingHom.comp f.toRingHom with }
 
 @[simp]
 theorem comp_apply (g : S →ₑ+*[ψ] T) (f : R →ₑ+*[φ] S) [MonoidHom.CompTriple φ ψ χ] (x : R) :
