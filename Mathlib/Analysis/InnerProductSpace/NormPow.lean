@@ -70,23 +70,23 @@ theorem fderiv_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖x‖ ^ p) x = (p * ‖x‖ ^ (p - 2)) • innerSL ℝ x :=
   hasFDerivAt_norm_rpow x hp |>.fderiv
 
-theorem DifferentiableAt.fderiv_norm_rpow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+theorem DifferentiableAt.fderiv_norm_rPow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
     {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
     (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
   hasFDerivAt_norm_rpow (f x) hp |>.comp x hf.hasFDerivAt |>.fderiv
 
-@[deprecated DifferentiableAt.fderiv_norm_rpow +typeChanged (since := "2026-12-23")]
+@[deprecated DifferentiableAt.fderiv_norm_rPow +typeChanged (since := "2026-12-23")]
 theorem Differentiable.fderiv_norm_rpow {f : F → E} (hf : Differentiable ℝ f)
     {x : F} {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
     (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
-  (hf x).fderiv_norm_rpow hp
+  (hf x).fderiv_norm_rPow hp
 
 theorem norm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
     {p : ℝ} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x‖ ≤ p * ‖f x‖ ^ (p - 1) * ‖fderiv ℝ f x‖ := by
-  rw [hf.fderiv_norm_rpow hp, norm_smul, norm_mul]
+  rw [hf.fderiv_norm_rPow hp, norm_smul, norm_mul]
   simp_rw [norm_rpow_of_nonneg (norm_nonneg _), norm_norm, norm_eq_abs,
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc]
   grw [ContinuousLinearMap.opNorm_comp_le]
@@ -133,7 +133,7 @@ theorem contDiff_norm_rpow {p : ℝ} (hp : 1 < p) : ContDiff ℝ 1 (fun x : E �
   · simp_rw [funext fun x ↦ fderiv_norm_rpow (E := E) (x := x) hp]
     fun_prop (discharger := simp [hx])
 
-theorem ContDiffAt.norm_rpow {f : F → E} {x : F} (hf : ContDiffAt ℝ 1 f x) {p : ℝ} (hp : 1 < p) :
+theorem ContDiffAt.norm_rPow {f : F → E} {x : F} (hf : ContDiffAt ℝ 1 f x) {p : ℝ} (hp : 1 < p) :
     ContDiffAt ℝ 1 (fun x ↦ ‖f x‖ ^ p) x :=
   contDiff_norm_rpow hp |>.contDiffAt |>.comp x hf
 
@@ -141,7 +141,7 @@ theorem ContDiff.norm_rpow {f : F → E} (hf : ContDiff ℝ 1 f) {p : ℝ} (hp :
     ContDiff ℝ 1 (fun x ↦ ‖f x‖ ^ p) :=
   contDiff_norm_rpow hp |>.comp hf
 
-theorem DifferentiableAt.norm_rpow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+theorem DifferentiableAt.norm_rPow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
     {p : ℝ} (hp : 1 < p) : DifferentiableAt ℝ (fun x ↦ ‖f x‖ ^ p) x :=
   differentiable_norm_rpow hp |>.differentiableAt |>.comp x hf
 
