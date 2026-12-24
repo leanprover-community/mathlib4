@@ -20,7 +20,7 @@ and show that bounded above complexes of projective objects are K-projective.
 
 ## References
 
-* [N. Spaltenstein, *Resolutions of unbounded complexes*][spaltenstein1988]
+* {cite "spaltenstein1988"}[N. Spaltenstein, _Resolutions of unbounded complexes_]
 -/
 
 @[expose] public section

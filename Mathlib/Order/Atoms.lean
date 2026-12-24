@@ -6,7 +6,7 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.Order.ModularLattice
-public import Mathlib.Order.SuccPred.Basic
+public import Mathlib.Order.SuccPred.Limit
 public import Mathlib.Tactic.Nontriviality.Core
 
 import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
@@ -20,10 +20,12 @@ which are lattices with only two elements, and related ideas.
 ## Main definitions
 
 ### Atoms and Coatoms
+
 * `IsAtom a` indicates that the only element below `a` is `⊥`.
 * `IsCoatom a` indicates that the only element above `a` is `⊤`.
 
 ### Atomic and Atomistic Lattices
+
 * `IsAtomic` indicates that every element other than `⊥` is above an atom.
 * `IsCoatomic` indicates that every element other than `⊤` is below a coatom.
 * `IsAtomistic` indicates that every element is the `sSup` of a set of atoms.
@@ -32,6 +34,7 @@ which are lattices with only two elements, and related ideas.
 * `IsStronglyCoatomic` indicates that for all `a < b`, there is some `x` with `a ≤ x ⋖ b`.
 
 ### Simple Lattices
+
 * `IsSimpleOrder` indicates that an order has only two unique elements, `⊥` and `⊤`.
 * `IsSimpleOrder.boundedOrder`
 * `IsSimpleOrder.distribLattice`
@@ -378,6 +381,18 @@ instance SuccOrder.toIsStronglyAtomic [SuccOrder α] : IsStronglyAtomic α where
     ⟨_, covBy_succ_of_not_isMax fun ha ↦ ha.not_lt hab, hab.succ_le⟩
 
 @[to_dual]
+theorem IsStronglyAtomic.not_isPredLimit [IsStronglyAtomic α] (a : α) : ¬IsPredLimit a := by
+  intro h
+  have ⟨b, hlt⟩ := not_isMax_iff.mp h.not_isMax
+  have ⟨c, hcov, _⟩ := exists_covBy_le_of_lt _ _ hlt
+  exact h.isPredPrelimit c hcov
+
+@[to_dual]
+theorem IsStronglyAtomic.not_isPredPrelimit [IsStronglyAtomic α] [NoMaxOrder α] (a : α) :
+    ¬IsPredPrelimit a :=
+  (IsStronglyAtomic.not_isPredLimit a ⟨not_isMax a, ·⟩)
+
+@[to_dual]
 instance WellFoundedLT.isStronglyAtomic [WellFoundedLT α] : IsStronglyAtomic α where
   exists_covBy_le_of_lt a b hab := by
     obtain ⟨m, hab, hm⟩ := wellFounded_lt.has_min (.Ioc a b) (Set.nonempty_Ioc.2 hab)
@@ -391,20 +406,20 @@ theorem IsStronglyAtomic.of_wellFounded_lt (h : WellFounded ((· < ·) : α → 
     IsStronglyAtomic α :=
   inferInstance
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated WellFoundedGT.isStronglyCoatomic +typeChanged (since := "2026-08-01")]
 theorem IsStronglyCoatomic.of_wellFounded_gt (h : WellFounded ((· > ·) : α → α → Prop)) :
     IsStronglyCoatomic α :=
   inferInstance
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated IsStronglyAtomic.isAtomic +typeChanged (since := "2026-08-01")]
 theorem isAtomic_of_orderBot_wellFounded_lt [OrderBot α]
     (h : WellFounded ((· < ·) : α → α → Prop)) : IsAtomic α :=
-  (IsStronglyAtomic.of_wellFounded_lt h).isAtomic
+  inferInstance
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated IsStronglyCoatomic.isCoatomic +typeChanged (since := "2026-08-01")]
 theorem isCoatomic_of_orderTop_gt_wellFounded [OrderTop α]
     (h : WellFounded ((· > ·) : α → α → Prop)) : IsCoatomic α :=
-  isAtomic_dual_iff_isCoatomic.1 (@isAtomic_of_orderBot_wellFounded_lt αᵒᵈ _ _ h)
+  inferInstance
 
 namespace BooleanAlgebra
 
@@ -429,9 +444,11 @@ end BooleanAlgebra
 
 namespace CompleteBooleanAlgebra
 
-/-- Every atomic complete Boolean algebra is completely atomic.
+/--
+Every atomic complete Boolean algebra is completely atomic.
 
-This is not made an instance to avoid typeclass loops. -/
+This is not made an instance to avoid typeclass loops.
+-/
 -- See note [reducible non-instances]
 abbrev toCompleteAtomicBooleanAlgebra {α} [CompleteBooleanAlgebra α] [IsAtomic α] :
     CompleteAtomicBooleanAlgebra α where

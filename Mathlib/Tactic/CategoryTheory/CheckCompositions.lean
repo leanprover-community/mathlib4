@@ -74,7 +74,8 @@ def checkCompositionsTac : TacticM Unit := withMainContext do
   let e ← getMainTarget
   checkCompositions e
 
-/-- For each composition `f ≫ g` in the goal,
+/--
+For each composition `f ≫ g` in the goal,
 which internally is represented as `CategoryStruct.comp C inst X Y Z f g`,
 infer the types of `f` and `g` and check whether their sources and targets agree
 with `X`, `Y`, and `Z` at "instances and reducible" transparency,
