@@ -47,7 +47,7 @@ instance [CharZero K] [Algebra.IsAlgebraic ℚ K] [IsAlgClosed A] : Nonempty (K 
   obtain ⟨f⟩ : Nonempty (K →ₐ[ℚ] A) := by
     apply IntermediateField.nonempty_algHom_of_splits
     exact fun x ↦ ⟨Algebra.IsIntegral.isIntegral x, IsAlgClosed.splits _⟩
-  exact ⟨f.toRingHom⟩
+  exact ⟨f⟩
 
 variable [NumberField K]
 

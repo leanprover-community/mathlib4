@@ -101,7 +101,7 @@ theorem discr_emod_four_eq_zero_or_one : discr K % 4 = 0 ∨ discr K % 4 = 1 := 
     Fintype.equivOfCardEq <| by simp [← finrank_eq_card_chooseBasisIndex, RingOfIntegers.rank]
   -- Let `M` be the matrix of the embeddings of `K` applied to an integral basis of `K`.
   let M : Matrix _ _ (𝓞 E) :=
-    .of fun i j ↦ RingOfIntegers.mapRingHom (e j).toRingHom (RingOfIntegers.basis K i)
+    .of fun i j ↦ RingOfIntegers.mapRingHom (e j) (RingOfIntegers.basis K i)
   have hM₀ : M.map (algebraMap (𝓞 E) E) =
       Algebra.embeddingsMatrixReindex ℚ E (fun i ↦ (RingOfIntegers.basis K i : K)) e := by
     ext
