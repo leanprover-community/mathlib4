@@ -60,7 +60,6 @@ lemma span_ιMulti_embedding_of_span_eq_top (hg : Submodule.span R (Set.range g)
     Submodule.span R (Set.range (fun (x : Fin n ↪ ι) ↦ ιMulti R _ (g ∘ x))) = ⊤ := by
   rw [← top_le_iff, ← span_ιMulti_of_span_eq_top hg, Submodule.span_le]
   rintro _ ⟨x, rfl⟩
-  dsimp
   by_cases hx : Function.Injective x
   · exact Submodule.subset_span ⟨⟨x, hx⟩, rfl⟩
   · suffices ιMulti R n (g ∘ x) = 0 by simp [this]

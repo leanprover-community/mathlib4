@@ -71,6 +71,11 @@ lemma ιMulti_family_eq_coe_comp {I : Type*} [LinearOrder I] (v : I → M) :
     (s : powersetCard I n) :
     ιMulti_family R n v s = ExteriorAlgebra.ιMulti_family R n v s := rfl
 
+lemma range_ιMultiFamily_eq_range {I : Type*} [LinearOrder I] (v : I → M) :
+    Set.range (ιMulti_family R n v) = Set.range fun x : Fin n ↪o I ↦ ιMulti R n (v ∘ x) := by
+  unfold ιMulti_family
+  simp [Set.range_comp']
+
 variable (M)
 /-- The image of `ExteriorAlgebra.ιMulti R n` spans the `n`th exterior power. Variant of
 `ExteriorAlgebra.ιMulti_span_fixedDegree`, useful in rewrites. -/
@@ -392,13 +397,6 @@ lemma ιMulti_family_span_of_span {I : Type*} [LinearOrder I]
   apply LinearMap.map_injective (Submodule.ker_subtype (⋀[R]^n M))
   rw [LinearMap.map_span, ← Set.image_univ, Set.image_image]
   simpa using ιMulti_family_span_fixedDegree_of_span R hv
-
-lemma span_ιMulti_orderEmbedding_of_span_eq_top {I : Type*} [LinearOrder I]
-    {v : I → M} (hg : Submodule.span R (Set.range v) = ⊤) (n : ℕ) :
-    Submodule.span R (Set.range (fun (x : Fin n ↪o I) ↦ ιMulti R _ (v ∘ x))) = ⊤ := by
-  rw [← ιMulti_family_span_of_span R hg]
-  unfold ιMulti_family
-  simp [Set.range_comp']
 
 open Set Submodule in
 /-- If `v` is a family of vectors of `M` indexed by a linearly ordered type, then the span of the
