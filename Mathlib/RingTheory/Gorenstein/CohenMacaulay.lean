@@ -29,6 +29,7 @@ public import Mathlib.RingTheory.Regular.InjectiveDimension
 public import Mathlib.RingTheory.Regular.ProjectiveDimension
 public import Mathlib.RingTheory.RingHom.Flat
 
+import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 
 /-!
@@ -1117,7 +1118,8 @@ lemma ext_isPrincipal_iff [IsLocalRing R] (rs : List R) (reg : IsRegular R rs)
       rs.length)).IsPrincipal ↔
     (⊤ : Submodule R ((R ⧸ maximalIdeal R) →ₗ[R] R ⧸ Ideal.ofList rs)).IsPrincipal := by
   let e' := (ExtEquivQuotientRegularSequence (ModuleCat.of R R)
-    (ModuleCat.of R (R ⧸ maximalIdeal R)) reg.1 (by simpa [Ideal.annihilator_quotient] using mem))
+    (ModuleCat.of R (R ⧸ maximalIdeal R)) reg.toIsWeaklyRegular
+    (by simpa [Ideal.annihilator_quotient] using mem))
   let e := e'.trans
     (Submodule.quotEquivOfEq _ (Ideal.ofList rs) (by rw [smul_eq_mul, Ideal.mul_top])).congrRight
   exact ⟨fun h ↦ @Submodule.IsPrincipal.of_comap _ _ _ _ _ _ _ _ e.toLinearMap e.surjective ⊤
@@ -1238,7 +1240,7 @@ lemma injective_of_isPrincipal [IsArtinianRing R]
     induction fin using IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
     · simp
     · rename_i N _ _ _ p e
-      rw [Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.1] at e
+      rw [Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.asIdeal] at e
       rw [(e.congrLeft R R).length_eq, e.length_eq, leneq1, leneq1']
     · rename_i N1 _ _ _ N2 _ _ _ N3 _ _ _ f g inj surj exac len1 len3
       rw [Module.length_eq_add_of_exact f g inj surj exac]
@@ -1292,7 +1294,7 @@ lemma injective_of_isPrincipal [IsArtinianRing R]
   apply ModuleCat.injective_of_subsingleton_ext_quotient_one _ (fun I ↦ ?_)
   apply ext_subsingleton_of_support_subset
   intro p _
-  rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.1]
+  rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.asIdeal]
   apply (((extFunctor _).mapIso (Shrink.linearEquiv.{u} R (R ⧸ maximalIdeal R)).toModuleIso.op).app
     (ModuleCat.of R R)).symm.addCommGroupIsoToAddEquiv.subsingleton_congr.mpr
   have : Subsingleton (Ext.{u} (ModuleCat.of R R) (ModuleCat.of R R) 1) :=
@@ -1303,7 +1305,7 @@ lemma isGorensteinLocalRing_iff_exists [IsNoetherianRing R] :
     IsGorensteinLocalRing R ↔ ∃ n, ∀ i ≥ n, Subsingleton
     (Ext.{u} (ModuleCat.of R (R ⧸ maximalIdeal R)) (ModuleCat.of R R) i) := by
   have (a : WithBot ℕ∞) : a ≠ ⊤ ↔ ∃ (n : ℕ), a < n := by
-    induction a with
+    induction a using ENat.WithBot.recBotTopCoe with
     | top => simp
     | bot => simp
     | coe a => simpa [← ENat.WithBot.coe_eq_natCast] using ⟨a + 1, Nat.cast_lt.mpr (lt_add_one a)⟩
