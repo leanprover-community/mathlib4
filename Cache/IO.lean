@@ -161,7 +161,7 @@ NOTE: making changes to the generated `.ltar` files invalidates them while it _d
 the file hash! This means any such change needs to be accompanied by a change
 to the root hash affecting _all_ files
 (e.g. any modification to lakefile, lean-toolchain or manifest). -/
-def rootHashGeneration : UInt64 := 5
+def rootHashGeneration : UInt64 := 20261224
 
 /--
 `CacheM` stores the following information:
