@@ -49,7 +49,7 @@ lemma isGorensteinLocalRing_iff_exists [IsLocalRing R] [IsNoetherianRing R] :
     IsGorensteinLocalRing R ↔ ∃ n, ∀ i ≥ n, Subsingleton
     (Ext (ModuleCat.of R (R ⧸ maximalIdeal R)) (ModuleCat.of R R) i) := by
   have (a : WithBot ℕ∞) : a ≠ ⊤ ↔ ∃ (n : ℕ), a < n := by
-    induction a with
+    induction a using ENat.WithBot.recBotTopCoe with
     | top => simp
     | bot => simp
     | coe a => simpa [← ENat.WithBot.coe_eq_natCast] using ⟨a + 1, Nat.cast_lt.mpr (lt_add_one a)⟩
@@ -89,7 +89,7 @@ lemma quotientSMulShortComplex_shortExact_of_isSMulRegular (I : Ideal R) {x : R}
     (Submodule.factor_surjective le_sup_left)
 
 lemma Polynomial.localization_at_comap_maximal_isGorensteinLocalRing_of_isGorensteinLocalRing
-    [IsNoetherianRing R] [IsGorensteinLocalRing R] (p : Ideal R[X]) [p.IsPrime]
+    [IsGorensteinLocalRing R] (p : Ideal R[X]) [p.IsPrime]
     (max : p.comap C = maximalIdeal R) : IsGorensteinLocalRing (Localization.AtPrime p) := by
   have : Module.Flat R (Localization.AtPrime p) := Module.Flat.trans R R[X] _
   let f : ModuleCat.of R (R ⧸ maximalIdeal R) →ₗ[R] ModuleCat.of (Localization.AtPrime p)
@@ -153,7 +153,7 @@ lemma Polynomial.localization_at_comap_maximal_isGorensteinLocalRing_of_isGorens
     · exact AddCommGrpCat.isZero_of_iff_subsingleton.mpr (subsing (i - 1) (by omega))
     · exact AddCommGrpCat.isZero_of_iff_subsingleton.mpr (subsing i (Nat.le_of_succ_le hi))
 
-theorem Polynomial.isGorensteinRing_of_isGorensteinRing [IsNoetherianRing R] [IsGorensteinRing R] :
+theorem Polynomial.isGorensteinRing_of_isGorensteinRing [IsGorensteinRing R] :
     IsGorensteinRing R[X] := by
   apply (isGorensteinRing_iff _).mpr (fun p hp ↦ ?_)
   let q := p.comap C
@@ -170,7 +170,7 @@ theorem Polynomial.isGorensteinRing_of_isGorensteinRing [IsNoetherianRing R] [Is
     convert IsLocalization.isLocalization_isLocalization_atPrime_isLocalization pc
       (Localization.AtPrime pS) pS
     exact (IsLocalization.under_map_of_isPrime_disjoint pc _ ‹_› disj).symm
-  have := (isGorensteinRing_iff R).mp ‹_› q (comap_isPrime C p)
+  have := (isGorensteinRing_iff R).mp ‹_› q
   have : comap C pS = maximalIdeal (Localization.AtPrime q) := by
     rw [← IsLocalization.map_under q.primeCompl _ (comap C pS),
       ← IsLocalization.map_under q.primeCompl _ (maximalIdeal (Localization.AtPrime q))]
