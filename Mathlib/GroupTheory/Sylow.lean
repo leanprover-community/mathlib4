@@ -862,13 +862,16 @@ theorem _root_.Group.card_dvd_prod_orderOf [Fintype G] : Nat.card G ∣ ∏ g : 
 
 /-- If `G` has a normal Sylow `p`-subgroup, then it is the only Sylow `p`-subgroup. -/
 @[instance_reducible]
-noncomputable def unique_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
+noncomputable def uniqueOfNormal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : Unique (Sylow p G) := by
   refine { uniq := fun Q ↦ ?_ }
   obtain ⟨x, h1⟩ := exists_smul_eq G P Q
   obtain ⟨x, h2⟩ := exists_smul_eq G P default
   rw [smul_eq_of_normal] at h1 h2
   rw [← h1, ← h2]
+
+@[deprecated (since := "2026-12-21")]
+alias unique_of_normal := uniqueOfNormal
 
 instance characteristic_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p G) :
     P.Characteristic := by
@@ -882,7 +885,7 @@ theorem normal_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p
 
 theorem characteristic_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : P.Characteristic := by
-  have _ := unique_of_normal P h
+  have _ := uniqueOfNormal P h
   exact characteristic_of_subsingleton _
 
 theorem normal_of_normalizer_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
@@ -926,7 +929,7 @@ noncomputable def directProductOfNormal [Finite G]
   letI P (p : ps) : Sylow p G := default
   haveI (p : ps) : Fintype (P p) := Fintype.ofFinite (P p)
   haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.prop⟩
-  letI (p : ps) : Unique (Sylow p G) := unique_of_normal (P p) (hn (P p))
+  letI (p : ps) : Unique (Sylow p G) := uniqueOfNormal (P p) (hn (P p))
   haveI hcomm : Pairwise fun p₁ p₂ : ps ↦ ∀ x y : G, x ∈ P p₁ → y ∈ P p₂ → Commute x y := by
     intro p₁ p₂ hne
     apply commute_of_normal_of_disjoint _ _ (hn (P p₁)) (hn (P p₂))

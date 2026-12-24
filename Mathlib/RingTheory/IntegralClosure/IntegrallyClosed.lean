@@ -283,7 +283,7 @@ lemma of_isIntegrallyClosedIn
   rw [isIntegrallyClosed_iff (K := FractionRing R)]
   intro x hx
   convert! (IsIntegralClosure.isIntegral_iff (A := R)).mp (hx.map f)
-  simp [← f.toRingHom.injective.eq_iff]
+  simp [← f.injective.eq_iff]
 
 lemma _root_.IsIntegralClosure.of_isIntegralClosure_of_isIntegrallyClosedIn
     (R S T U : Type*) [CommRing R] [CommRing S] [CommRing T] [CommRing U]
