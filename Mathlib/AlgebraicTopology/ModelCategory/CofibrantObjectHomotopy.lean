@@ -19,7 +19,7 @@ in `C`, and we define a cofibrant resolution functor
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
 -/
 
 @[expose] public section
