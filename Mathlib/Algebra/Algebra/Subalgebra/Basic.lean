@@ -395,11 +395,11 @@ theorem coe_val : (S.val : S → A) = ((↑) : S → A) := rfl
 theorem val_apply (x : S) : S.val x = (x : A) := rfl
 
 @[simp]
-theorem toSubsemiring_subtype : S.toSubsemiring.subtype = S.val.toRingHom := rfl
+theorem toSubsemiring_subtype : S.toSubsemiring.subtype = S.val := rfl
 
 @[simp]
 theorem toSubring_subtype {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (S : Subalgebra R A) :
-    S.toSubring.subtype = S.val.toRingHom := rfl
+    S.toSubring.subtype = S.val := rfl
 
 @[simp]
 theorem toSubmodule_subtype : S.toSubmodule.subtype = (S.val : S →ₗ[R] A) := rfl
@@ -412,7 +412,7 @@ def toSubmoduleEquiv (S : Subalgebra R A) : toSubmodule S ≃ₗ[R] S :=
 /-- Transport a subalgebra via an algebra homomorphism. -/
 @[simps! coe toSubsemiring]
 def map (f : A →ₐ[R] B) (S : Subalgebra R A) : Subalgebra R B :=
-  { S.toSubsemiring.map f.toRingHom with
+  { S.toSubsemiring.map f with
     algebraMap_mem' := fun r => f.commutes r ▸ Set.mem_image_of_mem _ (S.algebraMap_mem r) }
 
 @[gcongr]
@@ -546,7 +546,7 @@ variable (φ : A →ₐ[R] B)
 /-- Range of an `AlgHom` as a subalgebra. -/
 @[simps! coe toSubsemiring]
 protected def range (φ : A →ₐ[R] B) : Subalgebra R B :=
-  { φ.toRingHom.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
+  { φ.rangeS with algebraMap_mem' := fun r => ⟨algebraMap R A r, φ.commutes r⟩ }
 
 theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x = y :=
   RingHom.mem_rangeS
@@ -650,7 +650,7 @@ theorem ofInjective_apply (f : A →ₐ[R] B) (hf : Function.Injective f) (x : A
 /-- Restrict an algebra homomorphism between fields to an algebra isomorphism -/
 noncomputable def ofInjectiveField {E F : Type*} [DivisionRing E] [Semiring F] [Nontrivial F]
     [Algebra R E] [Algebra R F] (f : E →ₐ[R] F) : E ≃ₐ[R] f.range :=
-  ofInjective f f.toRingHom.injective
+  ofInjective f f.injective
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
@@ -867,7 +867,7 @@ instance toAlgebra {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α]
   Algebra.ofSubsemiring S.toSubsemiring
 
 theorem algebraMap_eq {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α] [Algebra R A]
-    [Algebra A α] (S : Subalgebra R A) : algebraMap S α = (algebraMap A α).comp S.val.toRingHom :=
+    [Algebra A α] (S : Subalgebra R A) : algebraMap S α = (algebraMap A α).comp S.val :=
   rfl
 
 theorem algebraMap_def {R A : Type*} [CommSemiring R] [CommSemiring A] [Semiring α]
