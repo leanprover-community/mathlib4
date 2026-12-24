@@ -5,8 +5,8 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-!
 # Facts about the Gaussian integers relying on quadratic reciprocity.
@@ -15,11 +15,9 @@ public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 `prime_iff_mod_four_eq_three_of_nat_prime`
 A prime natural number is prime in `ℤ[i]` if and only if it is `3` mod `4`
-
 -/
 
 public section
-
 
 open Zsqrtd Complex
 
@@ -33,7 +31,7 @@ open PrincipalIdealRing
 
 theorem mod_four_eq_three_of_nat_prime_of_prime (p : ℕ) [hp : Fact p.Prime]
     (hpi : Prime (p : ℤ[i])) : p % 4 = 3 :=
-  hp.1.eq_two_or_odd.elim
+  hp.out.eq_two_or_odd.elim
     (fun hp2 => by
       have := hpi.irreducible.isUnit_or_isUnit (a := ⟨1, 1⟩) (b := ⟨1, -1⟩)
       simp [hp2, Zsqrtd.ext_iff, ← norm_eq_one_iff, norm_def] at this)
@@ -57,7 +55,7 @@ theorem mod_four_eq_three_of_nat_prime_of_prime (p : ℕ) [hp : Fact p.Prime]
             _ < (norm (p : ℤ[i])).natAbs := by simpa [add_comm, Zsqrtd.norm] using! hkltp
             _ ≤ (norm (p * x : ℤ[i])).natAbs :=
               norm_le_norm_mul_left _ fun hx0 =>
-                show (-1 : ℤ) ≠ 0 by decide <| by simpa [hx0] using! congr_arg Zsqrtd.im hx
+                show (-1 : ℤ) ≠ 0 by decide <| by simpa [hx0] using! congr($(hx).im)
       have hpk₂ : ¬(p : ℤ[i]) ∣ ⟨k, 1⟩ := fun ⟨x, hx⟩ =>
         lt_irrefl (p * x : ℤ[i]).norm.natAbs <|
           calc
@@ -65,7 +63,7 @@ theorem mod_four_eq_three_of_nat_prime_of_prime (p : ℕ) [hp : Fact p.Prime]
             _ < (norm (p : ℤ[i])).natAbs := by simpa [add_comm, Zsqrtd.norm] using! hkltp
             _ ≤ (norm (p * x : ℤ[i])).natAbs :=
               norm_le_norm_mul_left _ fun hx0 =>
-                show (1 : ℤ) ≠ 0 by decide <| by simpa [hx0] using! congr_arg Zsqrtd.im hx
+                show (1 : ℤ) ≠ 0 by decide <| by simpa [hx0] using! congr($(hx).im)
       obtain ⟨y, hy⟩ := hpk
       have := hpi.2.2 ⟨k, 1⟩ ⟨k, -1⟩ ⟨y, by rw [← hkmul, ← Nat.cast_mul p, ← hy]; simp⟩
       tauto

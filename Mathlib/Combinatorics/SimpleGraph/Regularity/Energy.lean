@@ -5,11 +5,11 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.Module.NatInt
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Density
-public import Mathlib.Data.Rat.BigOperators
-public import Mathlib.Data.Rat.Cast.Lemmas
+
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Data.Rat.BigOperators
+import Mathlib.Data.Rat.Cast.Lemmas
 
 /-!
 # Energy of a partition
@@ -22,11 +22,10 @@ has an energy greater than the previous one plus some fixed constant.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finset
 

@@ -5,8 +5,8 @@ Authors: Mario Carneiro
 -/
 module
 
-public meta import Mathlib.Tactic.Ring.Basic
 public meta import Mathlib.Data.PNat.Basic
+public meta import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Tactic.Ring.Basic
 
@@ -31,7 +31,6 @@ instance {n} : CSLiftVal (no_index (OfNat.ofNat (n + 1)) : ℕ+) (n + 1) := ⟨r
 
 instance {n h} : CSLiftVal (Nat.toPNat n h) n := ⟨rfl⟩
 
-
 instance {n} : CSLiftVal (Nat.succPNat n) (n + 1) := ⟨rfl⟩
 
 instance {n} : CSLiftVal (Nat.toPNat' n) (n.pred + 1) := ⟨rfl⟩
@@ -39,13 +38,13 @@ instance {n} : CSLiftVal (Nat.toPNat' n) (n.pred + 1) := ⟨rfl⟩
 instance {n k} : CSLiftVal (PNat.divExact n k) (n.div k + 1) := ⟨rfl⟩
 
 instance {n n' k k'} [h1 : CSLiftVal (n : ℕ+) n'] [h2 : CSLiftVal (k : ℕ+) k'] :
-    CSLiftVal (n + k) (n' + k') := ⟨by simp [h1.1, h2.1, CSLift.lift]⟩
+    CSLiftVal (n + k) (n' + k') := ⟨by simp [h1.eq, h2.eq, CSLift.lift]⟩
 
 instance {n n' k k'} [h1 : CSLiftVal (n : ℕ+) n'] [h2 : CSLiftVal (k : ℕ+) k'] :
-    CSLiftVal (n * k) (n' * k') := ⟨by simp [h1.1, h2.1, CSLift.lift]⟩
+    CSLiftVal (n * k) (n' * k') := ⟨by simp [h1.eq, h2.eq, CSLift.lift]⟩
 
 instance {n n' k} [h1 : CSLiftVal (n : ℕ+) n'] :
-    CSLiftVal (n ^ k) (n' ^ k) := ⟨by simp [h1.1, CSLift.lift]⟩
+    CSLiftVal (n ^ k) (n' ^ k) := ⟨by simp [h1.eq, CSLift.lift]⟩
 
 end Ring
 

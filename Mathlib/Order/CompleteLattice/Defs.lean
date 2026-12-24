@@ -6,7 +6,6 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Order.Bounds.Basic
-public import Mathlib.Order.SetNotation
 
 /-!
 # Definition of complete lattices
@@ -25,6 +24,7 @@ This file contains the definition of complete lattices with suprema/infima of ar
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -52,7 +52,12 @@ variable {α β : Type*} {ι : Sort*}
 instance OrderDual.supSet (α) [h : InfSet α] : SupSet αᵒᵈ :=
   ⟨fun s ↦ h.sInf s⟩
 
-/-- Note that we rarely use `CompleteSemilatticeSup`
+@[to_dual]
+instance OrderDual.orderSupSet (α) [Preorder α] [OrderInfSet α] : OrderSupSet αᵒᵈ where
+  isLUB_sSup_of_isLUB _ _ := IsGLB.isGLB_sInf (α := α)
+
+/--
+Note that we rarely use `CompleteSemilatticeSup`
 (in fact, any such object is always a `CompleteLattice`, so it's usually best to start there).
 
 Nevertheless it is sometimes a useful intermediate step in constructions.
@@ -61,7 +66,8 @@ class CompleteSemilatticeSup (α : Type*) extends PartialOrder α, SupSet α whe
   /-- Every set has a least upper bound. -/
   isLUB_sSup : ∀ s : Set α, IsLUB s (sSup s)
 
-/-- Note that we rarely use `CompleteSemilatticeInf`
+/--
+Note that we rarely use `CompleteSemilatticeInf`
 (in fact, any such object is always a `CompleteLattice`, so it's usually best to start there).
 
 Nevertheless it is sometimes a useful intermediate step in constructions.
@@ -79,6 +85,11 @@ variable [CompleteSemilatticeSup α] {s t : Set α} {a b l : α} {f : ι → α}
 theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
   CompleteSemilatticeSup.isLUB_sSup _
 
+@[to_dual]
+instance (priority := 100) CompleteSemilatticeSup.toOrderSupSet :
+    OrderSupSet α where
+  isLUB_sSup_of_isLUB _ _ _ := isLUB_sSup _
+
 @[to_dual sInf_le]
 theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
   (isLUB_sSup s).1 h
@@ -90,9 +101,6 @@ theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
 @[to_dual]
 lemma isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
   ⟨(isLUB_sSup s).unique, by rintro rfl; exact isLUB_sSup _⟩
-
-@[to_dual]
-alias ⟨IsLUB.sSup_eq, _⟩ := isLUB_iff_sSup_eq
 
 @[to_dual]
 theorem sSup_mem_upperBounds : sSup s ∈ upperBounds s :=
@@ -176,7 +184,7 @@ def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
     apply (isGLB_sInf _).2
     simp [*]
   inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert _ _
+  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert_self _ _
   sup_le a b c hac hbc := (isGLB_sInf _).1 <| by simp [*]
   le_sup_left _ _ := (isGLB_sInf _).2 fun _ => And.left
   le_sup_right _ _ := (isGLB_sInf _).2 fun _ => And.right
@@ -184,7 +192,8 @@ def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
   isGLB_sInf := isGLB_sInf
   isLUB_sSup s := isGLB_upperBounds.mp (isGLB_sInf _)
 
-/-- Any `CompleteSemilatticeInf` is in fact a `CompleteLattice`.
+/--
+Any `CompleteSemilatticeInf` is in fact a `CompleteLattice`.
 
 Note that this construction has bad definitional properties:
 see the doc-string on `completeLatticeOfInf`.
@@ -219,7 +228,7 @@ def completeLatticeOfSup (α : Type*) [H1 : PartialOrder α] [H2 : SupSet α]
   bot_le x := (isLUB_sSup ∅).2 <| by simp
   sup a b := sSup {a, b}
   sup_le a b c hac hbc := (isLUB_sSup _).2 (by simp [*])
-  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert _ _
+  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert_self _ _
   le_sup_right _ _ := (isLUB_sSup _).1 <| mem_insert_of_mem _ <| mem_singleton _
   inf a b := sSup { x | x ≤ a ∧ x ≤ b }
   le_inf a b c hab hac := (isLUB_sSup _).1 <| by simp [*]
@@ -229,7 +238,8 @@ def completeLatticeOfSup (α : Type*) [H1 : PartialOrder α] [H2 : SupSet α]
   isLUB_sSup := isLUB_sSup
   isGLB_sInf s := isLUB_lowerBounds.mp (isLUB_sSup _)
 
-/-- Any `CompleteSemilatticeSup` is in fact a `CompleteLattice`.
+/--
+Any `CompleteSemilatticeSup` is in fact a `CompleteLattice`.
 
 Note that this construction has bad definitional properties:
 see the doc-string on `completeLatticeOfSup`.

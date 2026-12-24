@@ -18,9 +18,7 @@ TODO: merge with parts of `Mathlib/Algebra/Polynomial/AlgebraMap.lean`?
 
 public section
 
-noncomputable section
-
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
 

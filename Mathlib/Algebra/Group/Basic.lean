@@ -5,7 +5,7 @@ Authors: Jeremy Avigad, Leonardo de Moura, Simon Hudon, Mario Carneiro
 -/
 module
 
-public import Aesop
+public meta import Aesop
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Int.Init
@@ -1070,7 +1070,7 @@ lemma hom_coe_pow {F : Type*} [Monoid F] (c : F → M → M) (h1 : c 1 = id)
   | n + 1 => by rw [pow_succ, iterate_succ, hmul, hom_coe_pow c h1 hmul f n]
 
 /-!
-### Instances for `grind`.
+## Instances for `grind`.
 -/
 
 open Lean
