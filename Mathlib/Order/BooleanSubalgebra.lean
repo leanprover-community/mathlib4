@@ -223,18 +223,22 @@ lemma coe_iInf (f : ι → BooleanSubalgebra α) : ⨅ i, f i = ⋂ i, (f i : Se
 @[simp] lemma mem_iInf {f : ι → BooleanSubalgebra α} : a ∈ ⨅ i, f i ↔ ∀ i, a ∈ f i := by
   rw [← SetLike.mem_coe]; simp
 
-/-- BooleanSubalgebras of a lattice form a complete lattice. -/
-instance instCompleteLattice : CompleteLattice (BooleanSubalgebra α) where
-  bot := ⊥
+instance : OrderBot (BooleanSubalgebra α) where
   bot_le _S _a := by aesop
-  top := ⊤
-  le_top _S a _ha := mem_top
-  inf := (· ⊓ ·)
+
+instance : OrderTop (BooleanSubalgebra α) where
+  le_top _S _a _ha := mem_top
+
+instance : SemilatticeInf (BooleanSubalgebra α) where
+  inf := min
   le_inf _L _M _N hM hN _a ha := ⟨hM ha, hN ha⟩
   inf_le_left _L _M _a := And.left
   inf_le_right _L _M _a := And.right
-  __ := completeLatticeOfInf (BooleanSubalgebra α)
-      fun _s ↦ IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
+
+/-- BooleanSubalgebras of a lattice form a complete lattice. -/
+instance instCompleteLattice : CompleteLattice (BooleanSubalgebra α) :=
+  completeLatticeOfInf (BooleanSubalgebra α)
+    fun _s ↦ IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
 
 instance [IsEmpty α] : Subsingleton (BooleanSubalgebra α) := SetLike.coe_injective.subsingleton
 instance [IsEmpty α] : Unique (BooleanSubalgebra α) := uniqueOfSubsingleton ⊤
