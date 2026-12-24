@@ -116,7 +116,7 @@ syntax (name := dischargeConv) "discharge" (" => " tacticSeq)? : conv
   | _ => Elab.throwUnsupportedSyntax
 
 /-- Use `refine` in `conv` mode. -/
-macro (name := refineConv) "refine " e:term : conv => `(conv| tactic => exact $e)
+macro (name := refineConv) "refine " e:term : conv => `(conv| tactic => refine $e)
 
 open Elab Tactic
 /--
