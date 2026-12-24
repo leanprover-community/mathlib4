@@ -71,7 +71,8 @@ lemma isGorensteinRing_iff' [IsNoetherianRing R] : IsGorensteinRing R ↔
     ∀ p : PrimeSpectrum R, IsGorensteinLocalRing (Localization.AtPrime p.asIdeal) :=
   ⟨fun ⟨h⟩ ↦ fun p ↦ h p.asIdeal, fun h ↦ ⟨fun p hp ↦ h ⟨p, hp⟩⟩⟩
 
-lemma isGorensteinRing_of_ringEquiv {R' : Type v} [CommRing R']
+variable {R} in
+lemma IsGorensteinRing.of_ringEquiv {R' : Type v} [CommRing R']
     (e : R ≃+* R') [IsGorensteinRing R] : IsGorensteinRing R' := by
   have := isNoetherianRing_of_ringEquiv _ e
   apply (isGorensteinRing_iff R').mpr (fun p' hp' ↦ ?_)
