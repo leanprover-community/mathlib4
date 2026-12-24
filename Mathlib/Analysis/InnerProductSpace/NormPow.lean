@@ -70,13 +70,20 @@ theorem fderiv_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖x‖ ^ p) x = (p * ‖x‖ ^ (p - 2)) • innerSL ℝ x :=
   hasFDerivAt_norm_rpow x hp |>.fderiv
 
+theorem DifferentiableAt.fderiv_norm_rpow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+    {p : ℝ} (hp : 1 < p) :
+    fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
+    (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
+  hasFDerivAt_norm_rpow (f x) hp |>.comp x hf.hasFDerivAt |>.fderiv
+
+@[deprecated DifferentiableAt.fderiv_norm_rpow +typeChanged (since := "2026-12-23")]
 theorem Differentiable.fderiv_norm_rpow {f : F → E} (hf : Differentiable ℝ f)
     {x : F} {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
     (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
-  hasFDerivAt_norm_rpow (f x) hp |>.comp x (hf x).hasFDerivAt |>.fderiv
+  (hf x).fderiv_norm_rpow hp
 
-theorem norm_fderiv_norm_rpow_le {f : F → E} (hf : Differentiable ℝ f) {x : F}
+theorem norm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
     {p : ℝ} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x‖ ≤ p * ‖f x‖ ^ (p - 1) * ‖fderiv ℝ f x‖ := by
   rw [hf.fderiv_norm_rpow hp, norm_smul, norm_mul]
@@ -95,15 +102,15 @@ theorem norm_fderiv_norm_id_rpow (x : E) {p : ℝ} (hp : 1 < p) :
   rw [← Real.rpow_add_one' (by positivity) (by linarith)]
   ring_nf
 
-theorem nnNorm_fderiv_norm_rPow_le {f : F → E} (hf : Differentiable ℝ f)
-    {x : F} {p : ℝ≥0} (hp : 1 < p) :
+theorem nnNorm_fderiv_norm_rPow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+    {p : ℝ≥0} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖f x‖ ^ (p : ℝ)) x‖₊ ≤ p * ‖f x‖₊ ^ ((p : ℝ) - 1) * ‖fderiv ℝ f x‖₊ :=
   norm_fderiv_norm_rpow_le hf hp
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fderiv_norm_rpow_le := nnNorm_fderiv_norm_rPow_le
 
-lemma eNorm_fderiv_norm_rpow_le {f : F → E} (hf : Differentiable ℝ f)
-    {x : F} {p : ℝ≥0} (hp : 1 < p) :
+lemma eNorm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+    {p : ℝ≥0} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖f x‖ ^ (p : ℝ)) x‖ₑ ≤ p * ‖f x‖ₑ ^ ((p : ℝ) - 1) * ‖fderiv ℝ f x‖ₑ := by
   simpa [eNorm, ← ENNReal.coe_rpow_of_nonneg _ (sub_nonneg.2 <| NNReal.one_le_coe.2 hp.le),
     ← ENNReal.coe_mul] using nnNorm_fderiv_norm_rPow_le hf hp
