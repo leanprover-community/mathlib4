@@ -267,8 +267,7 @@ Q245098:
 
 Q245098X:
   title: Bolzano's theorem
-  decl: intermediate_value_Icc
-  comment: "Bolzano's theorem is a special case of the intermediate value theorem (f(a) and f(b) have opposite signs); linked decl is the general IVT"
+  # variant of the intermediate value theorem above, TODO should exist in mathlib, add decl
 
 Q245902:
   title: Riesz–Thorin theorem
