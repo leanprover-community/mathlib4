@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.LSeries.Convergence
 
 import Mathlib.Algebra.BigOperators.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dirichlet convolution of sequences and products of L-series
 

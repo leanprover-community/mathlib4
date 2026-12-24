@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.Prime
 public import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals over a ring
 
@@ -112,7 +109,7 @@ theorem IsMaximal.exists_inv {I : Ideal α} (hI : I.IsMaximal) {x} (hx : x ∉ I
   obtain ⟨H₁, H₂⟩ := isMaximal_iff.1 hI
   rcases mem_span_insert.1
       (H₂ (span (insert x I)) x (Set.Subset.trans (subset_insert _ _) subset_span) hx
-        (subset_span (mem_insert _ _))) with
+        (subset_span (mem_insert_self _ _))) with
     ⟨y, z, hz, hy⟩
   refine ⟨y, z, ?_, hy.symm⟩
   rwa [← span_eq I]
@@ -157,7 +154,7 @@ theorem IsMaximal.isPrime {I : Ideal α} (H : I.IsMaximal) : I.IsPrime :=
     or_iff_not_imp_left.2 fun hx => by
       let J : Ideal α := Submodule.span α (insert x ↑I)
       have IJ : I ≤ J := Set.Subset.trans (subset_insert _ _) subset_span
-      have xJ : x ∈ J := Ideal.subset_span (Set.mem_insert x I)
+      have xJ : x ∈ J := Ideal.subset_span (mem_insert_self x I)
       obtain ⟨_, oJ⟩ := isMaximal_iff.1 H
       specialize oJ J x IJ hx xJ
       rcases Submodule.mem_span_insert.mp oJ with ⟨a, b, h, oe⟩

@@ -8,7 +8,6 @@ module
 public import Mathlib.Geometry.Euclidean.Projection
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Shift
 
-import Mathlib.Analysis.InnerProductSpace.Affine
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
@@ -25,7 +24,7 @@ This file defines the altitudes of a simplex and their feet.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Altitude_(triangle)>
+* {url}`https://en.wikipedia.org/wiki/Altitude_(triangle)`
 -/
 
 @[expose] public section
@@ -154,11 +153,10 @@ theorem affineSpan_pair_eq_altitude_iff {n : ℕ} [NeZero n] (s : Simplex ℝ P 
       have hd : finrank ℝ (s.altitude i).direction = 0 := by rw [← h, finrank_bot]
       simp at hd
     · rw [← Submodule.mem_inf, _root_.inf_comm, ← direction_altitude, ← h]
-      exact
-        vsub_mem_vectorSpan ℝ (Set.mem_insert _ _) (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+      exact vsub_mem_vectorSpan ℝ (by simp) (by simp)
   · rintro ⟨hne, h⟩
     rw [← Submodule.mem_inf, _root_.inf_comm, ← direction_altitude] at h
-    rw [vectorSpan_eq_span_vsub_set_left_ne ℝ (Set.mem_insert _ _),
+    rw [vectorSpan_eq_span_vsub_set_left_ne ℝ (Set.mem_insert_self _ _),
       Set.insert_sdiff_of_mem _ (Set.mem_singleton _),
       Set.sdiff_singleton_eq_self fun h => hne (Set.mem_singleton_iff.1 h), Set.image_singleton]
     refine Submodule.eq_of_le_of_finrank_eq ?_ ?_

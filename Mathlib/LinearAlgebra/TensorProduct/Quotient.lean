@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interaction between Quotients and Tensor Products
 
@@ -23,15 +20,15 @@ the following isomorphisms:
 
 ## Main results
 
-- `TensorProduct.quotientTensorQuotientEquiv`:
+* `TensorProduct.quotientTensorQuotientEquiv`:
   `(M ⧸ m) ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N ⊔ M ⊗ n)`
-- `TensorProduct.quotientTensorEquiv`:
+* `TensorProduct.quotientTensorEquiv`:
   `(M ⧸ m) ⊗[R] N ≃ₗ[R] (M ⊗[R] N) ⧸ (m ⊗ N)`
-- `TensorProduct.tensorQuotientEquiv`:
+* `TensorProduct.tensorQuotientEquiv`:
   `M ⊗[R] (N ⧸ n) ≃ₗ[R] (M ⊗[R] N) ⧸ (M ⊗ n)`
-- `TensorProduct.quotTensorEquivQuotSMul`:
+* `TensorProduct.quotTensorEquivQuotSMul`:
   `(R ⧸ I) ⊗[R] M ≃ₗ[R] M ⧸ (I • M)`
-- `TensorProduct.tensorQuotEquivQuotSMul`:
+* `TensorProduct.tensorQuotEquivQuotSMul`:
   `M ⊗[R] (R ⧸ I) ≃ₗ[R] M ⧸ (I • M)`
 
 ## Tags
