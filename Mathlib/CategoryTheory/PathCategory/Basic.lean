@@ -9,9 +9,11 @@ public import Mathlib.CategoryTheory.Quotient
 
 /-!
 # The category paths on a quiver.
+
 When `C` is a quiver, `paths C` is the category of paths.
 
 ## When the quiver is itself a category
+
 We provide `path_composition : paths C ⥤ C`.
 
 We check that the quotient of the path category of a category by the canonical relation
@@ -26,8 +28,10 @@ namespace CategoryTheory
 
 section
 
+-- TODO: Make `Paths` a one-field structure
 /-- A type synonym for the category of paths in a quiver.
 -/
+@[implicit_reducible]
 def Paths (V : Type u₁) : Type u₁ := V
 
 instance (V : Type u₁) [Inhabited V] : Inhabited (Paths V) := ⟨(default : V)⟩
@@ -45,7 +49,7 @@ instance categoryPaths : Category.{max u₁ v₁} (Paths V) where
 
 /-- The inclusion of a quiver `V` into its path category, as a prefunctor.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def of : V ⥤q Paths V where
   obj X := X
   map f := f.toPath
@@ -64,7 +68,6 @@ lemma induction_fixed_source {a : Paths V} (P : ∀ {b : Paths V}, (a ⟶ b) →
   | nil => exact id
   | cons _ w h => exact comp _ w h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- To prove a property on morphisms of a path category with given target `b`, it suffices to prove
 it for the identity and prove that the property is preserved under composition on the left
 with length 1 paths. -/
@@ -104,7 +107,6 @@ lemma induction' (P : ∀ {a b : Paths V}, (a ⟶ b) → Prop)
 
 attribute [local ext (iff := false)] Functor.ext
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Any prefunctor from `V` lifts to a functor from `paths V` -/
 def lift {C} [Category* C] (φ : V ⥤q C) : Paths V ⥤ C where
   obj := φ.obj
@@ -173,7 +175,7 @@ theorem lift_unique {C} [Category* C] (φ : V ⥤q C) (Φ : Paths V ⥤ C)
 @[ext (iff := false)]
 theorem ext_functor {C} [Category* C] {F G : Paths V ⥤ C} (h_obj : F.obj = G.obj)
     (h : ∀ (a b : V) (e : a ⟶ b), F.map e.toPath =
-        eqToHom (congr_fun h_obj a) ≫ G.map e.toPath ≫ eqToHom (congr_fun h_obj.symm b)) :
+        eqToHom congr($h_obj a) ≫ G.map e.toPath ≫ eqToHom congr($h_obj.symm b)) :
     F = G := by
   fapply Functor.ext
   · intro X
@@ -190,6 +192,7 @@ end Paths
 variable (W : Type u₂) [Quiver.{v₂} W]
 
 -- A restatement of `Prefunctor.mapPath_comp` using `f ≫ g` instead of `f.comp g`.
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem Prefunctor.mapPath_comp' (F : V ⥤q W) {X Y Z : Paths V} (f : X ⟶ Y) (g : Y ⟶ Z) :
     F.mapPath (f ≫ g) = (F.mapPath f).comp (F.mapPath g) :=
@@ -247,11 +250,9 @@ def pathComposition : Paths C ⥤ C where
 -- the `HomRel` for the kernel of any functor.
 -- Indeed, this should be part of an equivalence between congruence relations on a category `C`
 -- and full, essentially surjective functors out of `C`.
-#adaptation_note /-- As of nightly-2026-04-29, the simpNF linter is failing here.
-Assistance investigating this would be appreciated. -/
 /-- The canonical relation on the path category of a category:
 two paths are related if they compose to the same morphism. -/
-@[simp, nolint simpNF]
+@[simp]
 def pathsHomRel : HomRel (Paths C) := fun _ _ p q =>
   (pathComposition C).map p = (pathComposition C).map q
 
@@ -259,6 +260,7 @@ def pathsHomRel : HomRel (Paths C) := fun _ _ p q =>
 Assistance investigating this would be appreciated. -/
 attribute [nolint simpNF] pathsHomRel.eq_1
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The functor from a category to the canonical quotient of its path category. -/
 @[simps]
 def toQuotientPaths : C ⥤ Quotient (pathsHomRel C) where
@@ -273,6 +275,7 @@ to the original category. -/
 def quotientPathsTo : Quotient (pathsHomRel C) ⥤ C :=
   Quotient.lift _ (pathComposition C) fun _ _ _ _ w => w
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The canonical quotient of the path category of a category
 is equivalent to the original category. -/

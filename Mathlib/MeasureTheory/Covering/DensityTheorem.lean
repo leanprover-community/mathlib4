@@ -5,9 +5,8 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Doubling
-public import Mathlib.MeasureTheory.Covering.Vitali
 public import Mathlib.MeasureTheory.Covering.Differentiation
+public import Mathlib.MeasureTheory.Covering.Vitali
 
 /-!
 # Uniformly locally doubling measures and Lebesgue's density theorem
@@ -22,41 +21,40 @@ doubling measures with results about differentiation along a Vitali family to ob
 form of Lebesgue's density theorem.
 
 ## Main results
+
 * `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`: a version of Lebesgue's density
   theorem for sequences of balls converging on a point but whose centres are not required to be
   fixed.
-
 -/
 
-@[expose] public section
-
+public section
 
 noncomputable section
 
-open Set Filter Metric MeasureTheory TopologicalSpace
+open Set Filter Metric MeasureTheory
 
 open scoped NNReal Topology
 
 namespace IsUnifLocDoublingMeasure
 
-variable {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α] (μ : Measure α)
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
   [IsUnifLocDoublingMeasure μ]
 
 section
 
-variable [SecondCountableTopology α] [BorelSpace α] [IsLocallyFiniteMeasure μ]
+variable [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure μ]
 
 open scoped Topology
 
 /-- A Vitali family in a space with a uniformly locally doubling measure, designed so that the sets
 at `x` contain all `closedBall y r` when `dist x y ≤ K * r`. -/
-irreducible_def vitaliFamily (K : ℝ) : VitaliFamily μ := by
+def vitaliFamily (K : ℝ) : VitaliFamily μ := by
   /- the Vitali covering theorem gives a family that works well at small scales, thanks to the
     doubling property. We enlarge this family to add large sets, to make sure that all balls and not
     only small ones belong to the family, for convenience. -/
   let R := scalingScaleOf μ (max (4 * K + 3) 3)
   have Rpos : 0 < R := scalingScaleOf_pos _ _
-  have A : ∀ x : α, ∃ᶠ r in 𝓝[>] (0 : ℝ),
+  have A : ∀ x : X, ∃ᶠ r in 𝓝[>] (0 : ℝ),
       μ (closedBall x (3 * r)) ≤ scalingConstantOf μ (max (4 * K + 3) 3) * μ (closedBall x r) := by
     intro x
     apply frequently_iff.2 fun {U} hU => ?_
@@ -64,15 +62,15 @@ irreducible_def vitaliFamily (K : ℝ) : VitaliFamily μ := by
     refine ⟨min ε R, hε ⟨lt_min εpos Rpos, min_le_left _ _⟩, ?_⟩
     exact measure_mul_le_scalingConstantOf_mul μ
       ⟨zero_lt_three, le_max_right _ _⟩ (min_le_right _ _)
-  exact (Vitali.vitaliFamily μ (scalingConstantOf μ (max (4 * K + 3) 3)) A).enlarge (R / 4)
+  exact (Vitali.vitaliFamily μ (fun _ ↦ scalingConstantOf μ (max (4 * K + 3) 3)) A).enlarge (R / 4)
     (by linarith)
 
 /-- In the Vitali family `IsUnifLocDoublingMeasure.vitaliFamily K`, the sets based at `x`
 contain all balls `closedBall y r` when `dist x y ≤ K * r`. -/
-theorem closedBall_mem_vitaliFamily_of_dist_le_mul {K : ℝ} {x y : α} {r : ℝ} (h : dist x y ≤ K * r)
+theorem closedBall_mem_vitaliFamily_of_dist_le_mul {K : ℝ} {x y : X} {r : ℝ} (h : dist x y ≤ K * r)
     (rpos : 0 < r) : closedBall y r ∈ (vitaliFamily μ K).setsAt x := by
   let R := scalingScaleOf μ (max (4 * K + 3) 3)
-  simp only [vitaliFamily, VitaliFamily.enlarge, Vitali.vitaliFamily, mem_union, mem_setOf_eq,
+  simp only [vitaliFamily, VitaliFamily.enlarge, Vitali.vitaliFamily, mem_union, mem_ofPred_eq,
     isClosed_closedBall, true_and, (nonempty_ball.2 rpos).mono ball_subset_interior_closedBall,
     measurableSet_closedBall]
   /- The measure is doubling on scales smaller than `R`. Therefore, we treat differently small
@@ -106,7 +104,7 @@ theorem closedBall_mem_vitaliFamily_of_dist_le_mul {K : ℝ} {x y : α} {r : ℝ
     have B := mem_closedBall'.1 (H A)
     linarith
 
-theorem tendsto_closedBall_filterAt {K : ℝ} {x : α} {ι : Type*} {l : Filter ι} (w : ι → α)
+theorem tendsto_closedBall_filterAt {K : ℝ} {x : X} {ι : Type*} {l : Filter ι} (w : ι → X)
     (δ : ι → ℝ) (δlim : Tendsto δ l (𝓝[>] 0)) (xmem : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)) :
     Tendsto (fun j => closedBall (w j) (δ j)) l ((vitaliFamily μ K).filterAt x) := by
   refine (vitaliFamily μ K).tendsto_filterAt_iff.mpr ⟨?_, fun ε hε => ?_⟩
@@ -132,15 +130,15 @@ end
 
 section Applications
 
-variable [SecondCountableTopology α] [BorelSpace α] [IsLocallyFiniteMeasure μ] {E : Type*}
+variable [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure μ] {E : Type*}
   [NormedAddCommGroup E]
 
 /-- A version of **Lebesgue's density theorem** for a sequence of closed balls whose centers are
 not required to be fixed.
 
 See also `Besicovitch.ae_tendsto_measure_inter_div`. -/
-theorem ae_tendsto_measure_inter_div (S : Set α) (K : ℝ) : ∀ᵐ x ∂μ.restrict S,
-    ∀ {ι : Type*} {l : Filter ι} (w : ι → α) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
+theorem ae_tendsto_measure_inter_div (S : Set X) (K : ℝ) : ∀ᵐ x ∂μ.restrict S,
+    ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
       (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
       Tendsto (fun j => μ (S ∩ closedBall (w j) (δ j)) / μ (closedBall (w j) (δ j))) l (𝓝 1) := by
   filter_upwards [(vitaliFamily μ K).ae_tendsto_measure_inter_div S] with x hx ι l w δ δlim
@@ -148,8 +146,8 @@ theorem ae_tendsto_measure_inter_div (S : Set α) (K : ℝ) : ∀ᵐ x ∂μ.res
 
 /-- A version of **Lebesgue differentiation theorem** for a sequence of closed balls whose
 centers are not required to be fixed. -/
-theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ) (K : ℝ) : ∀ᵐ x ∂μ,
-    ∀ {ι : Type*} {l : Filter ι} (w : ι → α) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
+theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) (K : ℝ) : ∀ᵐ x ∂μ,
+    ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
       (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
       Tendsto (fun j => ⨍ y in closedBall (w j) (δ j), ‖f y - f x‖ ∂μ) l (𝓝 0) := by
   filter_upwards [(vitaliFamily μ K).ae_tendsto_average_norm_sub hf] with x hx ι l w δ δlim
@@ -158,8 +156,8 @@ theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ)
 /-- A version of **Lebesgue differentiation theorem** for a sequence of closed balls whose
 centers are not required to be fixed. -/
 theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E]
-    {f : α → E} (hf : LocallyIntegrable f μ) (K : ℝ) : ∀ᵐ x ∂μ,
-      ∀ {ι : Type*} {l : Filter ι} (w : ι → α) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
+    {f : X → E} (hf : LocallyIntegrable f μ) (K : ℝ) : ∀ᵐ x ∂μ,
+      ∀ {ι : Type*} {l : Filter ι} (w : ι → X) (δ : ι → ℝ) (_ : Tendsto δ l (𝓝[>] 0))
         (_ : ∀ᶠ j in l, x ∈ closedBall (w j) (K * δ j)),
         Tendsto (fun j => ⨍ y in closedBall (w j) (δ j), f y ∂μ) l (𝓝 (f x)) := by
   filter_upwards [(vitaliFamily μ K).ae_tendsto_average hf] with x hx ι l w δ δlim xmem using

@@ -5,13 +5,15 @@ Authors: Simon Hudon, Kyle Miller, Damiano Testa
 -/
 module
 
-public meta import Lean.Elab.Term
+public meta import Batteries.Lean.Meta.Inaccessible
 public meta import Lean.Elab.Tactic.ElabTerm
+public meta import Lean.Elab.Term
 public meta import Lean.Meta.Tactic.Cleanup
 public meta import Lean.PrettyPrinter
-public meta import Batteries.Lean.Meta.Inaccessible
-public import Lean.Elab.Command
 public import Mathlib.Tactic.MinImports
+
+meta import Lean.Elab.Command
+meta import Mathlib.Util.VersoRoles
 
 /-!
 # `extract_goal`: Format the current goal as a stand-alone example
@@ -19,7 +21,7 @@ public import Mathlib.Tactic.MinImports
 Useful for testing tactics or creating
 [minimal working examples](https://leanprover-community.github.io/mwe.html).
 
-```lean
+```code lean
 example (i j k : Nat) (h₀ : i ≤ j) (h₁ : j ≤ k) : i ≤ k := by
   extract_goal
 
@@ -32,7 +34,7 @@ theorem extracted_1 (i j k : Nat) (h₀ : i ≤ j) (h₁ : j ≤ k) : i ≤ k :=
 * TODO: Add tactic code actions?
 * Output may produce lines with more than 100 characters
 
-### Caveat
+## Caveat
 
 Tl;dr: sometimes, using `set_option [your pp option] in extract_goal` may work where `extract_goal`
 does not.
@@ -42,7 +44,7 @@ For this reason, the extracted goal may not be equivalent to the given goal.
 However, the tactic responds to pretty printing options.
 For example, calling `set_option pp.all true in extract_goal` in the examples below actually works.
 
-```lean
+```code lean
 -- `theorem int_eq_nat` is the output of the `extract_goal` from the example below
 -- the type ascription is removed and the `↑` is replaced by `Int.ofNat`:
 -- Lean infers the correct (false) statement
@@ -55,7 +57,7 @@ example {z : Int} : ∃ n : Nat, ↑n = z := by
 
 However, importing `Batteries.Classes.Cast`, makes `extract_goal` produce a different theorem
 
-```lean
+```code lean
 import Batteries.Classes.Cast
 
 -- `theorem extracted_1` is the output of the `extract_goal` from the example below
@@ -77,7 +79,7 @@ z: Int
 ```
 
 Similarly, the extracted goal may fail to type-check:
-```lean
+```code lean
 example (a : α) : ∃ f : α → α, f a = a := by
   extract_goal
   exact ⟨id, rfl⟩
@@ -86,7 +88,7 @@ theorem extracted_1.{u_1} {α : Sort u_1} (a : α) : ∃ f, f a = a := sorry
 -- `f` is uninterpreted: `⊢ ∃ f, sorryAx α true = a`
 ```
 and also
-```lean
+```code lean
 import Mathlib.Algebra.Polynomial.Basic
 
 --  The `extract_goal` below produces this statement:
@@ -118,7 +120,7 @@ syntax config := star <|> (colGt ppSpace ident)*
 `extract_goal` formats the current goal as a stand-alone theorem or definition after
 cleaning up the local context of irrelevant variables.
 
-A variable is *relevant* if (1) it occurs in the target type, (2) there is a relevant variable
+A variable is _relevant_ if (1) it occurs in the target type, (2) there is a relevant variable
 that depends on it, or (3) the type of the variable is a proposition that depends on a
 relevant variable.
 If the target is `False`, then for convenience `extract_goal` includes all variables.
@@ -142,6 +144,7 @@ syntax (name := extractGoal) "extract_goal" config (" using " ident)? : tactic
 Example output: `myTheorem (a b : Nat) : a + b = b + a`.
 
 The return values are:
+
 * A formatted piece of `MessageData`, like `m!"myTheorem (a b : Nat) : a + b = b + a"`.
 * The full type of the declaration, like `∀ a b, a + b = b + a`.
 * The imports needed to state this declaration, as an array of module names.

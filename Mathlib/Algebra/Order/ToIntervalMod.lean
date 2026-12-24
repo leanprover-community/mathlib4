@@ -5,20 +5,19 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.Algebra.Group.ModEq
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Ring.Periodic
-public import Mathlib.Data.Int.SuccPred
 public import Mathlib.Order.Circular
+public import Mathlib.Order.SuccPred.Int
+
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.GroupTheory.QuotientGroup.ModEq
 
 /-!
 # Reducing to an interval modulo its length
 
-This file defines operations that reduce a number (in an `Archimedean`
-`LinearOrderedAddCommGroup`) to a number in a given interval, modulo the length of that
-interval.
+This file defines operations that reduce a number (in an archimedean linearly ordered abelian group)
+to a number in a given interval, modulo the length of that interval.
 
 ## Main definitions
 
@@ -83,7 +82,7 @@ theorem toIcoMod_mem_Ico (a b : α) : toIcoMod hp a b ∈ Set.Ico a (a + p) :=
   sub_toIcoDiv_zsmul_mem_Ico hp a b
 
 theorem toIcoMod_mem_Ico' (b : α) : toIcoMod hp 0 b ∈ Set.Ico 0 p := by
-  convert! toIcoMod_mem_Ico hp 0 b
+  convert toIcoMod_mem_Ico hp 0 b
   exact (zero_add p).symm
 
 theorem toIocMod_mem_Ioc (a b : α) : toIocMod hp a b ∈ Set.Ioc a (a + p) :=
@@ -142,12 +141,18 @@ theorem toIocMod_add_toIocDiv_zsmul (a b : α) : toIocMod hp a b + toIocDiv hp a
   rw [toIocMod, sub_add_cancel]
 
 @[simp]
-theorem toIcoDiv_zsmul_sub_toIcoMod (a b : α) : toIcoDiv hp a b • p + toIcoMod hp a b = b := by
+theorem toIcoDiv_zsmul_add_toIcoMod (a b : α) : toIcoDiv hp a b • p + toIcoMod hp a b = b := by
   rw [add_comm, toIcoMod_add_toIcoDiv_zsmul]
 
+@[deprecated (since := "2026-10-11")]
+alias toIcoDiv_zsmul_sub_toIcoMod := toIcoDiv_zsmul_add_toIcoMod
+
 @[simp]
-theorem toIocDiv_zsmul_sub_toIocMod (a b : α) : toIocDiv hp a b • p + toIocMod hp a b = b := by
+theorem toIocDiv_zsmul_add_toIocMod (a b : α) : toIocDiv hp a b • p + toIocMod hp a b = b := by
   rw [add_comm, toIocMod_add_toIocDiv_zsmul]
+
+@[deprecated (since := "2026-10-11")]
+alias toIocDiv_zsmul_sub_toIocMod := toIocDiv_zsmul_add_toIocMod
 
 theorem toIcoMod_eq_iff : toIcoMod hp a b = c ↔ c ∈ Set.Ico a (a + p) ∧ ∃ z : ℤ, b = c + z • p := by
   refine
@@ -249,7 +254,6 @@ theorem toIcoDiv_nsmul_add (a b : α) (m : ℕ) : toIcoDiv hp a (m • p + b) = 
 
 /-! Note we omit `toIcoDiv_zsmul_add'` as `-m + toIcoDiv hp a b` is not very convenient. -/
 
-
 @[simp]
 theorem toIocDiv_zsmul_add (a b : α) (m : ℤ) : toIocDiv hp a (m • p + b) = m + toIocDiv hp a b := by
   rw [add_comm, toIocDiv_add_zsmul, add_comm]
@@ -259,7 +263,6 @@ theorem toIocDiv_nsmul_add (a b : α) (m : ℕ) : toIocDiv hp a (m • p + b) = 
   mod_cast toIocDiv_zsmul_add hp a b m
 
 /-! Note we omit `toIocDiv_zsmul_add'` as `-m + toIocDiv hp a b` is not very convenient. -/
-
 
 @[simp]
 theorem toIcoDiv_sub_zsmul (a b : α) (m : ℤ) : toIcoDiv hp a (b - m • p) = toIcoDiv hp a b - m := by
@@ -589,7 +592,6 @@ theorem toIocMod_eq_toIocMod : toIocMod hp a b = toIocMod hp a c ↔ ∃ n : ℤ
 
 /-! ### Links between the `Ico` and `Ioc` variants applied to the same element -/
 
-
 section IcoIoc
 
 namespace AddCommGroup
@@ -643,14 +645,14 @@ variable {a b}
 
 theorem modEq_iff_forall_notMem_Ioo_mod :
     a ≡ b [PMOD p] ↔ ∀ z : ℤ, b - z • p ∉ Set.Ioo a (a + p) :=
-  (tfae_modEq hp a b).out 0 1
+  (tfae_modEq hp a b).out 1 2
 
 theorem modEq_iff_toIcoMod_ne_toIocMod : a ≡ b [PMOD p] ↔ toIcoMod hp a b ≠ toIocMod hp a b :=
-  (tfae_modEq hp a b).out 0 2
+  (tfae_modEq hp a b).out 1 3
 
 theorem modEq_iff_toIcoMod_add_period_eq_toIocMod :
     a ≡ b [PMOD p] ↔ toIcoMod hp a b + p = toIocMod hp a b :=
-  (tfae_modEq hp a b).out 0 3
+  (tfae_modEq hp a b).out 1 4
 
 theorem not_modEq_iff_toIcoMod_eq_toIocMod : ¬a ≡ b [PMOD p] ↔ toIcoMod hp a b = toIocMod hp a b :=
   (modEq_iff_toIcoMod_ne_toIocMod _).not_left
@@ -679,7 +681,7 @@ alias ⟨_, AddCommGroup.ModEq.toIcoMod_eq_toIcoMod⟩ := toIcoMod_inj
 theorem Ico_eq_locus_Ioc_eq_iUnion_Ioo :
     { b | toIcoMod hp a b = toIocMod hp a b } = ⋃ z : ℤ, Set.Ioo (a + z • p) (a + p + z • p) := by
   ext1
-  simp_rw [Set.mem_setOf, Set.mem_iUnion, ← Set.sub_mem_Ioo_iff_left, ←
+  simp_rw [Set.mem_ofPred, Set.mem_iUnion, ← Set.sub_mem_Ioo_iff_left, ←
     not_modEq_iff_toIcoMod_eq_toIocMod, modEq_iff_forall_notMem_Ioo_mod hp, not_forall,
     Classical.not_not]
 
@@ -815,7 +817,6 @@ end
 ### The circular order structure on `α ⧸ AddSubgroup.zmultiples p`
 -/
 
-
 section Circular
 
 open AddCommGroup
@@ -859,7 +860,7 @@ private theorem toIxxMod_total' (a b c : α) :
   /- an essential ingredient is the lemma saying {a-b} + {b-a} = period if a ≠ b (and = 0 if a = b).
     Thus if a ≠ b and b ≠ c then ({a-b} + {b-c}) + ({c-b} + {b-a}) = 2 * period, so one of
     `{a-b} + {b-c}` and `{c-b} + {b-a}` must be `≤ period` -/
-  have := congr_arg₂ (· + ·) (toIcoMod_add_toIocMod_zero hp a b) (toIcoMod_add_toIocMod_zero hp c b)
+  have := congr($(toIcoMod_add_toIocMod_zero hp a b) + $(toIcoMod_add_toIocMod_zero hp c b))
   simp only [add_add_add_comm] at this
   rw [_root_.add_comm (toIocMod _ _ _), add_add_add_comm, ← two_nsmul] at this
   replace := min_le_of_add_le_two_nsmul this.le
@@ -998,12 +999,18 @@ theorem toIocMod_add_toIocDiv_mul (a b : R) : toIocMod hp a b + toIocDiv hp a b 
   simpa using toIocMod_add_toIocDiv_zsmul hp a b
 
 @[simp]
-theorem toIcoDiv_mul_sub_toIcoMod (a b : R) : toIcoDiv hp a b * p + toIcoMod hp a b = b := by
+theorem toIcoDiv_mul_add_toIcoMod (a b : R) : toIcoDiv hp a b * p + toIcoMod hp a b = b := by
   rw [add_comm, toIcoMod_add_toIcoDiv_mul]
 
+@[deprecated (since := "2026-10-11")]
+alias toIcoDiv_mul_sub_toIcoMod := toIcoDiv_mul_add_toIcoMod
+
 @[simp]
-theorem toIocDiv_mul_sub_toIocMod (a b : R) : toIocDiv hp a b * p + toIocMod hp a b = b := by
+theorem toIocDiv_mul_add_toIocMod (a b : R) : toIocDiv hp a b * p + toIocMod hp a b = b := by
   rw [add_comm, toIocMod_add_toIocDiv_mul]
+
+@[deprecated (since := "2026-10-11")]
+alias toIocDiv_mul_sub_toIocMod := toIocDiv_mul_add_toIocMod
 
 @[simp]
 theorem toIcoDiv_add_intCast_mul (a b : R) (m : ℤ) :
@@ -1345,7 +1352,6 @@ end Ring
 ### Connections to `Int.floor` and `Int.fract`
 -/
 
-
 section LinearOrderedField
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α] [FloorRing α]
@@ -1391,7 +1397,6 @@ end LinearOrderedField
 
 /-! ### Lemmas about unions of translates of intervals -/
 
-
 section Union
 
 open Set Int
@@ -1407,14 +1412,14 @@ theorem iUnion_Ioc_add_zsmul : ⋃ n : ℤ, Ioc (a + n • p) (a + (n + 1) • p
   rcases sub_toIocDiv_zsmul_mem_Ioc hp a b with ⟨hl, hr⟩
   refine ⟨toIocDiv hp a b, ⟨lt_sub_iff_add_lt.mp hl, ?_⟩⟩
   rw [add_smul, one_smul, ← add_assoc]
-  convert! sub_le_iff_le_add.mp hr using 1; abel
+  convert sub_le_iff_le_add.mp hr using 1; abel
 
 theorem iUnion_Ico_add_zsmul : ⋃ n : ℤ, Ico (a + n • p) (a + (n + 1) • p) = univ := by
   refine eq_univ_iff_forall.mpr fun b => mem_iUnion.mpr ?_
   rcases sub_toIcoDiv_zsmul_mem_Ico hp a b with ⟨hl, hr⟩
   refine ⟨toIcoDiv hp a b, ⟨le_sub_iff_add_le.mp hl, ?_⟩⟩
   rw [add_smul, one_smul, ← add_assoc]
-  convert! sub_lt_iff_lt_add.mp hr using 1; abel
+  convert sub_lt_iff_lt_add.mp hr using 1; abel
 
 theorem iUnion_Icc_add_zsmul : ⋃ n : ℤ, Icc (a + n • p) (a + (n + 1) • p) = univ := by
   simpa only [iUnion_Ioc_add_zsmul hp a, univ_subset_iff] using

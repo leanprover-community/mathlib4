@@ -40,7 +40,7 @@ noncomputable section
 
 section LieGroup
 
-open Bundle Filter Function Set
+open Bundle Function
 open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -53,13 +53,13 @@ variable (I G) in
 `GroupLieAlgebra` instead of `LieAlgebra` as the latter is taken as a generic class. -/
 @[to_additive /-- The Lie algebra of an additive Lie group, i.e., its tangent space at zero. We use
 the word `AddGroupLieAlgebra` instead of `LieAlgebra` as the latter is taken as a generic class. -/]
-abbrev GroupLieAlgebra : Type _ := TangentSpace I (1 : G)
+abbrev GroupLieAlgebra : Type _ := TangentSpace% (1 : G)
 
 /-- The invariant vector field associated to a vector `v` in the Lie algebra. At a point `g`, it
 is given by the image of `v` under left-multiplication by `g`. -/
 @[to_additive /-- The invariant vector field associated to a vector `v` in the Lie algebra. At a
 point `g`, it is given by the image of `v` under left-addition by `g`. -/]
-noncomputable def mulInvariantVectorField (v : GroupLieAlgebra I G) (g : G) : TangentSpace I g :=
+noncomputable def mulInvariantVectorField (v : GroupLieAlgebra I G) (g : G) : TangentSpace% g :=
   mfderiv% (g * ·) (1 : G) v
 
 set_option backward.isDefEq.respectTransparency false in
@@ -134,7 +134,7 @@ lemma mpullback_mulInvariantVectorField (g : G) (v : GroupLieAlgebra I G) :
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
-lemma mulInvariantVectorField_eq_mpullback (g : G) (V : Π (g : G), TangentSpace I g) :
+lemma mulInvariantVectorField_eq_mpullback (g : G) (V : Π (g : G), TangentSpace% g) :
     mulInvariantVectorField (V 1) g = mpullback I I (g⁻¹ * ·) V g := by
   have A : 1 = g⁻¹ * g := by simp
   simp only [mulInvariantVectorField, mpullback, inverse_mfderiv_mul_left]
@@ -142,6 +142,7 @@ lemma mulInvariantVectorField_eq_mpullback (g : G) (V : Π (g : G), TangentSpace
   simp
 
 set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 theorem contMDiff_mulInvariantVectorField (v : GroupLieAlgebra I G) :
     CMDiff (minSmoothness 𝕜 2)
@@ -171,7 +172,7 @@ theorem contMDiff_mulInvariantVectorField (v : GroupLieAlgebra I G) :
     (equivTangentBundleProd I G I G).symm
   have S₂ : CMDiff (minSmoothness 𝕜 2) F₂ := contMDiff_equivTangentBundleProd_symm
   let F₃ : TangentBundle (I.prod I) (G × G) → TangentBundle I G :=
-    tangentMap (I.prod I) I (fun (p : G × G) ↦ p.1 * p.2)
+    tangentMap% (fun (p : G × G) ↦ p.1 * p.2)
   have S₃ : CMDiff (minSmoothness 𝕜 2) F₃ := by
     apply ContMDiff.contMDiff_tangentMap _ (m := minSmoothness 𝕜 2) le_rfl
     rw [A]
@@ -201,8 +202,6 @@ theorem mdifferentiableAt_mulInvariantVectorField (v : GroupLieAlgebra I G) {g :
   (contMDiffAt_mulInvariantVectorField v).mdifferentiableAt
     (lt_of_lt_of_le (by simp) le_minSmoothness).ne'
 
-open VectorField
-
 variable [CompleteSpace E]
 
 /-- The invariant vector field associated to the value at the identity of the Lie bracket of
@@ -210,7 +209,7 @@ two invariant vector fields, is everywhere the Lie bracket of the invariant vect
 @[to_additive /-- The invariant vector field associated to the value at zero of the Lie
 bracket of two invariant vector fields, is everywhere the Lie bracket of the invariant vector
 fields. -/]
-lemma mulInvariantVector_mlieBracket (v w : GroupLieAlgebra I G) :
+lemma mulInvariantVectorField_mlieBracket (v w : GroupLieAlgebra I G) :
     mulInvariantVectorField
       (mlieBracket I (mulInvariantVectorField v) (mulInvariantVectorField w) 1) =
     mlieBracket I (mulInvariantVectorField v) (mulInvariantVectorField w) := by
@@ -221,6 +220,9 @@ lemma mulInvariantVector_mlieBracket (v w : GroupLieAlgebra I G) :
   · exact mdifferentiableAt_mulInvariantVectorField _
   · exact contMDiffAt_mul_left
   · exact minSmoothness_monotone (by norm_cast)
+
+@[to_additive (attr := deprecated (since := "2026-12-11"))]
+alias mulInvariantVector_mlieBracket := mulInvariantVectorField_mlieBracket
 
 /-- The tangent space at the identity of a Lie group is a Lie ring, for the bracket
 given by the Lie bracket of invariant vector fields. -/
@@ -239,7 +241,7 @@ noncomputable instance : LieRing (GroupLieAlgebra I G) where
     · exact mdifferentiableAt_mulInvariantVectorField _
   lie_self v := by simp [GroupLieAlgebra.bracket_def]
   leibniz_lie u v w := by
-    simp only [GroupLieAlgebra.bracket_def, mulInvariantVector_mlieBracket]
+    simp only [GroupLieAlgebra.bracket_def, mulInvariantVectorField_mlieBracket]
     apply leibniz_identity_mlieBracket_apply <;>
       exact contMDiff_mulInvariantVectorField _ _
 

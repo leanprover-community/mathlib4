@@ -5,9 +5,8 @@ Authors: Ziyu Wang, Chenyi Li, Sébastien Gouëzel, Penghao Yu, Zhipeng Cao
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # Gradient
@@ -27,6 +26,7 @@ is restricted to `s`. We also have
 ## Main results
 
 This file develops the following aspects of the theory of gradients:
+
 * definitions of gradients, both within a set and on the whole space.
 * translating between `HasGradientAtFilter` and `HasFDerivAtFilter`,
   `HasGradientWithinAt` and `HasFDerivWithinAt`, `HasGradientAt` and `HasFDerivAt`,
@@ -44,7 +44,9 @@ This file develops the following aspects of the theory of gradients:
 
 @[expose] public section
 
-open ComplexConjugate Topology InnerProductSpace Function Set
+open InnerProductSpace Function Set
+
+open scoped ComplexConjugate Topology
 
 noncomputable section
 
@@ -67,18 +69,22 @@ def HasGradientWithinAt (f : F → 𝕜) (f' : F) (s : Set F) (x : F) :=
 def HasGradientAt (f : F → 𝕜) (f' x : F) :=
   HasGradientAtFilter f f' x (𝓝 x)
 
-/-- Gradient of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
+/--
+Gradient of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasGradientWithinAt f f' s x`), then
-`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x` inside `s`. -/
+`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x` inside `s`.
+-/
 def gradientWithin (f : F → 𝕜) (s : Set F) (x : F) : F :=
   (toDual 𝕜 F).symm (fderivWithin 𝕜 f s x)
 
-/-- Gradient of `f` at the point `x`, if it exists.  Zero otherwise.
+/--
+Gradient of `f` at the point `x`, if it exists.  Zero otherwise.
 Denoted as `∇` within the Gradient namespace.
 
 If the derivative exists (i.e., `∃ f', HasGradientAt f f' x`), then
-`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x`. -/
+`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x`.
+-/
 def gradient (f : F → 𝕜) (x : F) : F :=
   (toDual 𝕜 F).symm (fderiv 𝕜 f x)
 
@@ -118,6 +124,24 @@ alias ⟨HasFDerivAt.hasGradientAt, _⟩ := hasFDerivAt_iff_hasGradientAt
 theorem gradient_eq_zero_of_not_differentiableAt (h : ¬DifferentiableAt 𝕜 f x) : ∇ f x = 0 := by
   rw [gradient, fderiv_zero_of_not_differentiableAt h, map_zero]
 
+@[simp]
+lemma toDual_gradientWithin :
+    (toDual 𝕜 F) (gradientWithin f s x) = fderivWithin 𝕜 f s x := by
+  rw [gradientWithin, (toDual 𝕜 F).apply_symm_apply]
+
+@[simp]
+lemma toDual_gradient : (toDual 𝕜 F) (∇ f x) = fderiv 𝕜 f x := by
+  rw [gradient, (toDual 𝕜 F).apply_symm_apply]
+
+@[simp]
+lemma toDual_comp_gradientWithin :
+    (toDual 𝕜 F) ∘ gradientWithin f s = fderivWithin 𝕜 f s :=
+  funext fun _ => toDual_gradientWithin
+
+@[simp]
+lemma toDual_comp_gradient : (toDual 𝕜 F) ∘ ∇ f = fderiv 𝕜 f :=
+  funext fun _ => toDual_gradient
+
 theorem HasGradientAt.unique {gradf gradg : F}
     (hf : HasGradientAt f gradf x) (hg : HasGradientAt f gradg x) :
     gradf = gradg :=
@@ -125,8 +149,7 @@ theorem HasGradientAt.unique {gradf gradg : F}
 
 theorem DifferentiableAt.hasGradientAt (h : DifferentiableAt 𝕜 f x) :
     HasGradientAt f (∇ f x) x := by
-  rw [hasGradientAt_iff_hasFDerivAt, gradient, (toDual 𝕜 F).apply_symm_apply (fderiv 𝕜 f x)]
-  exact h.hasFDerivAt
+  simpa [hasGradientAt_iff_hasFDerivAt] using h.hasFDerivAt
 
 theorem HasGradientAt.differentiableAt (h : HasGradientAt f f' x) :
     DifferentiableAt 𝕜 f x :=
@@ -134,9 +157,7 @@ theorem HasGradientAt.differentiableAt (h : HasGradientAt f f' x) :
 
 theorem DifferentiableWithinAt.hasGradientWithinAt (h : DifferentiableWithinAt 𝕜 f s x) :
     HasGradientWithinAt f (gradientWithin f s x) s x := by
-  rw [hasGradientWithinAt_iff_hasFDerivWithinAt, gradientWithin,
-    (toDual 𝕜 F).apply_symm_apply (fderivWithin 𝕜 f s x)]
-  exact h.hasFDerivWithinAt
+  simpa [hasGradientWithinAt_iff_hasFDerivWithinAt] using h.hasFDerivWithinAt
 
 theorem HasGradientWithinAt.differentiableWithinAt (h : HasGradientWithinAt f f' s x) :
     DifferentiableWithinAt 𝕜 f s x :=
@@ -258,12 +279,13 @@ end GradientProperties
 
 section Inner
 
-lemma HasGradientWithinAt.fderivWithin_apply
+protected lemma HasGradientWithinAt.fderivWithin_apply
     (h : HasGradientWithinAt f f' s x) (hs : UniqueDiffWithinAt 𝕜 s x) :
     fderivWithin 𝕜 f s x y = ⟪f', y⟫ := by
   rw [h.hasFDerivWithinAt.fderivWithin hs, toDual_apply_apply]
 
-lemma HasGradientAt.fderiv_apply (h : HasGradientAt f f' x) : fderiv 𝕜 f x y = ⟪f', y⟫ := by
+protected lemma HasGradientAt.fderiv_apply (h : HasGradientAt f f' x) :
+    fderiv 𝕜 f x y = ⟪f', y⟫ := by
   rw [h.hasFDerivAt.fderiv, toDual_apply_apply]
 
 @[simp]
@@ -349,16 +371,11 @@ theorem hasGradientWithinAt_const : HasGradientWithinAt (fun _ => c) 0 s x :=
 theorem hasGradientAt_const : HasGradientAt (fun _ => c) 0 x :=
   hasGradientAtFilter_const _ _ _
 
-theorem gradient_fun_const : ∇ (fun _ => c) x = 0 := by simp [gradient]
+@[to_fun gradient_fun_const]
+theorem gradient_const : ∇ (const F c) x = 0 := by simp [gradient]
 
-theorem gradient_const : ∇ (const F c) x = 0 := gradient_fun_const x c
-
-@[simp]
-theorem gradient_fun_const' : (∇ fun _ : F => c) = fun _ => 0 :=
-  funext fun x => gradient_const x c
-
-@[simp]
-theorem gradient_const' : ∇ (const F c) = 0 := gradient_fun_const' c
+@[to_fun (attr := simp) gradient_fun_const']
+theorem gradient_const' : ∇ (const F c) = 0 := funext fun x ↦ gradient_const x c
 
 end Const
 
