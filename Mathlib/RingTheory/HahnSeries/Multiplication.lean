@@ -119,35 +119,58 @@ instance [AddCommGroupWithOne R] : AddCommGroupWithOne R⟦Γ⟧ where
 
 end HahnSeries
 
-/-- We introduce a type alias for `HahnSeries` in order to work with scalar multiplication by
-series. If we wrote a `SMul R⟦Γ⟧ V⟦Γ⟧` instance, then when
-`V = R⟦Γ⟧`, we would have two different actions of `R⟦Γ⟧` on `V⟦Γ⟧`.
+/-- We introduce a type synonym for Hahn series in order to work with scalar multiplication by Hahn
+series. If we had a `SMul R⟦Γ⟧ V⟦Γ⟧` instance, then when `V = R⟦Γ⟧`, we would have two different
+actions of `R⟦Γ⟧` on `V⟦Γ⟧`.
 See `Mathlib/Algebra/Polynomial/Module/Basic.lean` for more discussion on this problem. -/
 @[nolint unusedArguments]
 structure HahnModule (Γ R V : Type*) [PartialOrder Γ] [Zero V] [SMul R V] where
+  /-- Converts an element of `V⟦Γ⟧` to an element of `HahnModule Γ R V`. -/
+  ofHahnSeries (R) ::
   /-- The underlying Hahn series. -/
-  carrier : V⟦Γ⟧
+  toHahnSeries (R) : V⟦Γ⟧
+
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prevents `ofHahnSeries R x` being printed as `{ ofHahnSeries := x }` by
+`delabStructureInstance`. -/
+@[app_delab HahnModule.ofHahnSeries]
+meta def HahnModule.delabToLp : Delab := delabApp
+
+end Notation
 
 namespace HahnModule
 
 section
 
+/-- `HahnModule.toHahnSeries` and `HahnModule.ofHahnSeries` as an equivalence. -/
+@[simps apply]
+protected def equiv (Γ R V : Type*) [PartialOrder Γ] [Zero V] [SMul R V] :
+    HahnModule Γ R V ≃ V⟦Γ⟧ where
+  toFun := toHahnSeries R
+  invFun := ofHahnSeries R
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+@[simp]
+lemma equiv_symm_apply (Γ R V : Type*) [PartialOrder Γ] [Zero V] [SMul R V] :
+    ⇑(HahnModule.equiv Γ R V).symm = ofHahnSeries R := rfl
+
 variable [PartialOrder Γ] [Zero V] [SMul R V]
 
-/-- The casting function to the type synonym. -/
-@[reducible] def of (R : Type*) [SMul R V] : V⟦Γ⟧ ≃ HahnModule Γ R V where
-  toFun x := ⟨x⟩
-  invFun x := x.carrier
+@[simp] lemma ofHahnSeries_toHahnSeries (x : HahnModule Γ R V) :
+    ofHahnSeries R x.toHahnSeries = x := rfl
+@[simp] lemma toHahnSeries_ofHahnSeries (x : HahnSeries Γ V) :
+    (ofHahnSeries R x).toHahnSeries = x := rfl
 
-@[simp] lemma of_carrier (x : HahnModule Γ R V) : of R x.carrier = x := rfl
-@[simp] lemma carrier_of (x : HahnSeries Γ V) : (of R x).carrier = x := rfl
-
-lemma eq_of (R : Type*) [SMul R V] (x : V⟦Γ⟧) : {carrier := x} = of R x := rfl
+lemma ext_iff {x y : HahnModule Γ R V} : x = y ↔ x.toHahnSeries = y.toHahnSeries :=
+  (HahnModule.equiv Γ R V).injective.eq_iff.symm
 
 @[ext]
-theorem ext (x y : HahnModule Γ R V) (h : x.carrier.coeff = y.carrier.coeff) :
-    x = y :=
-  (of R).symm.injective <| HahnSeries.coeff_inj.1 h
+theorem ext (x y : HahnModule Γ R V) (h : x.toHahnSeries.coeff = y.toHahnSeries.coeff) : x = y :=
+  ext_iff.mpr <| HahnSeries.ext h
 
 end
 
@@ -159,32 +182,39 @@ section SMul
 
 variable [SMul R V]
 
-instance [Zero V] : Zero (HahnModule Γ R V) where zero := ⟨0⟩
+instance [Zero V] : Zero (HahnModule Γ R V) where zero := ofHahnSeries R (0 : V⟦Γ⟧)
 instance [AddMonoid V] : Add (HahnModule Γ R V) where
-  add x y := of R (x.carrier + y.carrier)
-instance [NegZeroClass V] : Neg (HahnModule Γ R V) where neg x := of R (-(x.carrier))
+  add x y := ofHahnSeries R (x.toHahnSeries + y.toHahnSeries)
+instance [NegZeroClass V] : Neg (HahnModule Γ R V) where
+  neg x := ofHahnSeries R (-(x.toHahnSeries))
 instance [AddGroup V] : Sub (HahnModule Γ R V) where
-  sub x y := of R (x.carrier - y.carrier)
+  sub x y := ofHahnSeries R (x.toHahnSeries - y.toHahnSeries)
 
-@[simp] theorem of_zero [Zero V] : of R (0 : V⟦Γ⟧) = 0 := rfl
-@[simp] theorem of_add [AddCommMonoid V] (x y : V⟦Γ⟧) : of R (x + y) = of R x + of R y := rfl
-@[simp] theorem of_neg {V} [NegZeroClass V] [SMul R V] (x : V⟦Γ⟧) : of R (-x) = - of R x := rfl
-@[simp] theorem of_sub {V} [AddCommGroup V] [SMul R V] (x y : V⟦Γ⟧) :
-    of R (x - y) = of R x - of R y := rfl
+@[simp] theorem ofHahnSeries_zero [Zero V] : ofHahnSeries R (0 : V⟦Γ⟧) = 0 := rfl
+@[simp] theorem ofHahnSeries_add [AddCommMonoid V] (x y : V⟦Γ⟧) :
+    ofHahnSeries R (x + y) = ofHahnSeries R x + ofHahnSeries R y := rfl
+@[simp] theorem of_neg {V} [NegZeroClass V] [SMul R V] (x : V⟦Γ⟧) :
+    ofHahnSeries R (-x) = - ofHahnSeries R x := rfl
+@[simp] theorem ofHahnSeries_sub {V} [AddCommGroup V] [SMul R V] (x y : V⟦Γ⟧) :
+    ofHahnSeries R (x - y) = ofHahnSeries R x - ofHahnSeries R y := rfl
 
-@[simp] theorem of_symm_zero [Zero V] : (0 : HahnModule Γ R V).carrier = 0 := rfl
-@[simp] theorem of_symm_add [AddCommMonoid V] (x y : HahnModule Γ R V) :
-    (x + y).carrier = x.carrier + y.carrier := rfl
-@[simp] theorem of_symm_neg [NegZeroClass V] (x : HahnModule Γ R V) :
-    (- x).carrier = -(x.carrier) := rfl
-@[simp] theorem of_symm_sub [AddCommGroup V] (x y : HahnModule Γ R V) :
-    (x - y).carrier = x.carrier - y.carrier := rfl
+@[simp] theorem toHahnSeries_zero [Zero V] : (0 : HahnModule Γ R V).toHahnSeries = 0 := rfl
+@[simp] theorem toHahnSeries_add [AddCommMonoid V] (x y : HahnModule Γ R V) :
+    (x + y).toHahnSeries = x.toHahnSeries + y.toHahnSeries := rfl
+@[simp] theorem toHahnSeries_neg [NegZeroClass V] (x : HahnModule Γ R V) :
+    (- x).toHahnSeries = -(x.toHahnSeries) := rfl
+@[simp] theorem toHahnSeries_sub [AddCommGroup V] (x y : HahnModule Γ R V) :
+    (x - y).toHahnSeries = x.toHahnSeries - y.toHahnSeries := rfl
+
+@[simp]
+theorem toHahnSeries_eq_zero [Zero V] {x : HahnModule Γ R V} : x.toHahnSeries = 0 ↔ x = 0 :=
+  ⟨fun h ↦ by ext; simp [h], fun h ↦ h ▸ rfl⟩
 
 instance [AddCommMonoid V] : AddCommMonoid (HahnModule Γ R V) where
   add_assoc _ _ _ := by ext; simp [add_assoc]
   zero_add _ := by ext; simp
   add_zero _ := by ext; simp
-  nsmul n a := of R (n • a.carrier)
+  nsmul n x := ofHahnSeries R (n • x.toHahnSeries)
   add_comm _ _ := by ext; simp [add_comm]
   nsmul_zero a := by
     simp only [(· • ·), SMul.smul]
@@ -192,34 +222,35 @@ instance [AddCommMonoid V] : AddCommMonoid (HahnModule Γ R V) where
   nsmul_succ n x := by
     simp only [(· • ·), SMul.smul]
     simp only [nsmul_eq_smul]
-    rw [add_smul, of_add]
+    rw [add_smul, ofHahnSeries_add]
     simp
 
 instance [AddCommGroup V] : AddCommGroup (HahnModule Γ R V) where
-  neg x := ⟨-x.carrier⟩
-  zsmul z x := of R (z • x.carrier)
+  neg x := ofHahnSeries R (-x.toHahnSeries)
+  zsmul z x := ofHahnSeries R (z • x.toHahnSeries)
   neg_add_cancel x := by ext; simp
   sub_eq_add_neg x y := by ext; simp [sub_eq_add_neg]
   zsmul_zero' x := by
     simp only [(· • ·), SMul.smul]
-    simp [← of_zero]
+    simp [← ofHahnSeries_zero]
   zsmul_succ' z x := by
     simp only [(· • ·), SMul.smul]
-    rw [Int.natCast_add_one, zsmul_eq_smul, add_smul, of_add]
+    rw [Int.natCast_add_one, zsmul_eq_smul, add_smul, ofHahnSeries_add]
     simp
   zsmul_neg' n x := by
     simp only [(· • ·), SMul.smul]
-    rw [eq_of, of_neg, of_carrier, of_carrier, eq_of, Int.natCast_add_one, zsmul_eq_smul,
-      negSucc_zsmul, zsmul_eq_smul, of_neg, ← Int.natCast_add_one, natCast_zsmul]
+    rw [of_neg, ofHahnSeries_toHahnSeries, ofHahnSeries_toHahnSeries, Int.natCast_add_one,
+      zsmul_eq_smul, negSucc_zsmul, zsmul_eq_smul, of_neg, ← Int.natCast_add_one,
+      natCast_zsmul]
 
-@[simp] theorem of_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnSeries Γ V) :
-    of R (n • x) = n • of R x := rfl
-@[simp] theorem of_symm_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnModule Γ R V) :
-    (n • x).carrier = n • x.carrier := rfl
-@[simp] theorem of_zsmul [AddCommGroup V] (z : ℤ) (x : HahnSeries Γ V) :
-    of R (z • x) = z • of R x := rfl
-@[simp] theorem of_symm_zsmul [AddCommGroup V] (n : ℤ) (x : HahnModule Γ R V) :
-    (n • x).carrier = n • x.carrier := rfl
+@[simp] theorem ofHahnSeries_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnSeries Γ V) :
+    ofHahnSeries R (n • x) = n • ofHahnSeries R x := rfl
+@[simp] theorem toHahnSeries_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnModule Γ R V) :
+    (n • x).toHahnSeries = n • x.toHahnSeries := rfl
+@[simp] theorem ofHahnSeries_zsmul [AddCommGroup V] (z : ℤ) (x : HahnSeries Γ V) :
+    ofHahnSeries R (z • x) = z • ofHahnSeries R x := rfl
+@[simp] theorem toHahnSeries_zsmul [AddCommGroup V] (n : ℤ) (x : HahnModule Γ R V) :
+    (n • x).toHahnSeries = n • x.toHahnSeries := rfl
 
 end SMul
 
@@ -227,10 +258,13 @@ section SMulZeroClass
 
 variable [Zero V] [SMulZeroClass R V]
 
-instance instBaseSMul : SMul R (HahnModule Γ R V) where smul r x := of R (r • x.carrier)
+instance instBaseSMul : SMul R (HahnModule Γ R V) where
+  smul r x := ofHahnSeries R (r • x.toHahnSeries)
 
-@[simp] lemma of_smul (r : R) (x : V⟦Γ⟧) : of R (r • x) = r • of R x := rfl
-@[simp] theorem of_symm_smul (r : R) (x : HahnModule Γ R V) : (r • x).carrier = r • x.carrier := rfl
+@[simp] lemma ofHahnSeries_smul (r : R) (x : V⟦Γ⟧) :
+    ofHahnSeries R (r • x) = r • ofHahnSeries R x := rfl
+@[simp] theorem toHahnSeries_smul (r : R) (x : HahnModule Γ R V) :
+    (r • x).toHahnSeries = r • x.toHahnSeries := rfl
 
 instance : SMulZeroClass R (HahnModule Γ R V) where smul_zero x := by ext; simp
 
@@ -257,28 +291,28 @@ section HahnSMul
 variable [PartialOrder Γ] [PartialOrder Γ'] [VAdd Γ Γ'] [IsOrderedCancelVAdd Γ Γ'] [AddCommMonoid V]
 
 instance [Zero R] [SMul R V] : SMul R⟦Γ⟧ (HahnModule Γ' R V) where
-  smul x y := of R {
+  smul x y := ofHahnSeries R {
     coeff := fun a =>
       ∑ ij ∈ VAddAntidiagonal a
-        (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.carrier.isPWO_support a),
-        x.coeff ij.fst • y.carrier.coeff ij.snd
+        (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.toHahnSeries.isPWO_support a),
+        x.coeff ij.fst • y.toHahnSeries.coeff ij.snd
     isPWO_support' :=
         have h : { a : Γ' | (∑ ij ∈ VAddAntidiagonal a
-            (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.carrier.isPWO_support a),
-              x.coeff ij.fst • y.carrier.coeff ij.snd) ≠ 0 } ⊆
+            (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.toHahnSeries.isPWO_support a),
+              x.coeff ij.fst • y.toHahnSeries.coeff ij.snd) ≠ 0 } ⊆
             { a : Γ' | (VAddAntidiagonal a (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support
-              y.carrier.isPWO_support a)).Nonempty } := by
+              y.toHahnSeries.isPWO_support a)).Nonempty } := by
           intro a ha
           simp only [Set.mem_ofPred_eq]
           contrapose! ha
           simp [ha]
-        (isPWO_support_vaddAntidiagonal x.isPWO_support y.carrier.isPWO_support).mono h }
+        (isPWO_support_vaddAntidiagonal x.isPWO_support y.toHahnSeries.isPWO_support).mono h }
 
 theorem coeff_smul [Zero R] [SMul R V] (x : R⟦Γ⟧) (y : HahnModule Γ' R V) (a : Γ') :
-    (x • y).carrier.coeff a =
+    (x • y).toHahnSeries.coeff a =
       ∑ ij ∈ VAddAntidiagonal a
-        (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.carrier.isPWO_support a),
-        x.coeff ij.fst • y.carrier.coeff ij.snd :=
+        (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.toHahnSeries.isPWO_support a),
+        x.coeff ij.fst • y.toHahnSeries.coeff ij.snd :=
   rfl
 
 variable [Zero R]
@@ -287,10 +321,10 @@ instance [SMulZeroClass R V] : SMulZeroClass R⟦Γ⟧ (HahnModule Γ' R V) wher
   smul_zero x := by ext; simp [coeff_smul]
 
 theorem coeff_smul_right [SMulZeroClass R V] {x : R⟦Γ⟧} {y : HahnModule Γ' R V} {a : Γ'}
-    {s : Set Γ'} (hs : s.IsPWO) (hys : y.carrier.support ⊆ s) :
-    (x • y).carrier.coeff a =
+    {s : Set Γ'} (hs : s.IsPWO) (hys : y.toHahnSeries.support ⊆ s) :
+    (x • y).toHahnSeries.coeff a =
       ∑ ij ∈ VAddAntidiagonal a (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support hs a),
-        x.coeff ij.fst • y.carrier.coeff ij.snd := by
+        x.coeff ij.fst • y.toHahnSeries.coeff ij.snd := by
   classical
   rw [coeff_smul]
   apply sum_subset_zero_on_sdiff (vaddAntidiagonal_mono_right _ _ _ hys) _ fun _ _ => rfl
@@ -301,10 +335,10 @@ theorem coeff_smul_right [SMulZeroClass R V] {x : R⟦Γ⟧} {y : HahnModule Γ'
 theorem coeff_smul_left [SMulWithZero R V] {x : R⟦Γ⟧}
     {y : HahnModule Γ' R V} {a : Γ'} {s : Set Γ}
     (hs : s.IsPWO) (hxs : x.support ⊆ s) :
-    (x • y).carrier.coeff a =
+    (x • y).toHahnSeries.coeff a =
       ∑ ij ∈ VAddAntidiagonal a
-      (Set.VAddAntidiagonal.finite_of_isPWO hs y.carrier.isPWO_support a),
-      x.coeff ij.fst • y.carrier.coeff ij.snd := by
+      (Set.VAddAntidiagonal.finite_of_isPWO hs y.toHahnSeries.isPWO_support a),
+      x.coeff ij.fst • y.toHahnSeries.coeff ij.snd := by
   classical
   rw [coeff_smul]
   apply sum_subset_zero_on_sdiff (vaddAntidiagonal_mono_left _ hxs _ _) _ fun _ _ => rfl
@@ -321,14 +355,14 @@ variable [PartialOrder Γ] [PartialOrder Γ'] [VAdd Γ Γ'] [IsOrderedCancelVAdd
 theorem smul_add [Zero R] [DistribSMul R V] (x : R⟦Γ⟧) (y z : HahnModule Γ' R V) :
     x • (y + z) = x • y + x • z := by
   ext k
-  have hwf := y.carrier.isPWO_support.union z.carrier.isPWO_support
-  rw [coeff_smul_right hwf, of_symm_add]
-  · simp only [HahnSeries.coeff_add', Pi.add_apply, of_symm_add]
+  have hwf := y.toHahnSeries.isPWO_support.union z.toHahnSeries.isPWO_support
+  rw [coeff_smul_right hwf, toHahnSeries_add, toHahnSeries_add]
+  · simp only [coeff_add', Pi.add_apply, _root_.smul_add]
     rw [coeff_smul_right hwf Set.subset_union_right, coeff_smul_right hwf Set.subset_union_left]
     simp [sum_add_distrib]
   · intro b
-    simp only [of_symm_add,
-      HahnSeries.coeff_add', Pi.add_apply, ne_eq, Set.mem_union, HahnSeries.mem_support]
+    simp only [toHahnSeries_add, HahnSeries.coeff_add', Pi.add_apply, ne_eq, Set.mem_union,
+      HahnSeries.mem_support]
     contrapose!
     intro h
     rw [h.1, h.2, add_zero]
@@ -342,7 +376,7 @@ theorem add_smul [AddCommMonoid R] [SMulWithZero R V] {x y : R⟦Γ⟧}
     (x + y) • z = x • z + y • z := by
   ext a
   have hwf := x.isPWO_support.union y.isPWO_support
-  rw [coeff_smul_left hwf, HahnSeries.coeff_add', of_symm_add]
+  rw [coeff_smul_left hwf, HahnSeries.coeff_add', toHahnSeries_add]
   · simp_all only [Pi.add_apply, HahnSeries.coeff_add']
     rw [coeff_smul_left hwf Set.subset_union_right, coeff_smul_left hwf Set.subset_union_left]
     simp only [sum_add_distrib]
@@ -350,12 +384,12 @@ theorem add_smul [AddCommMonoid R] [SMulWithZero R V] {x y : R⟦Γ⟧}
 
 theorem coeff_single_smul_vadd [MulZeroClass R] [SMulWithZero R V] {r : R} {x : HahnModule Γ' R V}
     {a : Γ'} {b : Γ} :
-    (HahnSeries.single b r • x).carrier.coeff (b +ᵥ a) = r • x.carrier.coeff a := by
+    (HahnSeries.single b r • x).toHahnSeries.coeff (b +ᵥ a) = r • x.toHahnSeries.coeff a := by
   by_cases hr : r = 0
   · simp only [hr, map_zero, zero_smul, coeff_smul, HahnSeries.support_zero, HahnSeries.coeff_zero,
     sum_const_zero]
   simp only [hr, coeff_smul, coeff_smul, HahnSeries.support_single_of_ne, ne_eq, not_false_iff]
-  by_cases hx : x.carrier.coeff a = 0
+  by_cases hx : x.toHahnSeries.coeff a = 0
   · simp only [hx, smul_zero]
     rw [sum_congr _ fun _ _ => rfl, sum_empty]
     ext ⟨a1, a2⟩
@@ -364,7 +398,7 @@ theorem coeff_single_smul_vadd [MulZeroClass R] [SMulWithZero R V] {r : R} {x : 
     rw [IsCancelVAdd.left_cancel a1 a2 a h1] at h2
     exact h2 hx
   trans ∑ ij ∈ {(b, a)},
-    (HahnSeries.single b r).coeff ij.fst • x.carrier.coeff ij.snd
+    (HahnSeries.single b r).coeff ij.fst • x.toHahnSeries.coeff ij.snd
   · apply sum_congr _ fun _ _ => rfl
     ext ⟨a1, a2⟩
     simp only [Set.mem_singleton_iff, Prod.mk_inj, mem_vaddAntidiagonal, mem_singleton]
@@ -378,7 +412,7 @@ theorem coeff_single_smul_vadd [MulZeroClass R] [SMulWithZero R V] {r : R} {x : 
 theorem coeff_single_zero_smul {Γ} [AddCommMonoid Γ] [PartialOrder Γ] [AddAction Γ Γ']
     [IsOrderedCancelVAdd Γ Γ'] [MulZeroClass R] [SMulWithZero R V] {r : R}
     {x : HahnModule Γ' R V} {a : Γ'} :
-    ((HahnSeries.single 0 r : R⟦Γ⟧) • x).carrier.coeff a = r • x.carrier.coeff a := by
+    ((HahnSeries.single 0 r : R⟦Γ⟧) • x).toHahnSeries.coeff a = r • x.toHahnSeries.coeff a := by
   nth_rw 1 [← zero_vadd Γ a]
   exact coeff_single_smul_vadd
 
@@ -398,33 +432,32 @@ theorem zero_smul' [Zero R] [SMulWithZero R V] {x : HahnModule Γ' R V} : (0 : R
 theorem one_smul' {Γ} [AddCommMonoid Γ] [PartialOrder Γ] [AddAction Γ Γ'] [IsOrderedCancelVAdd Γ Γ']
     [MonoidWithZero R] [MulActionWithZero R V] {x : HahnModule Γ' R V} : (1 : R⟦Γ⟧) • x = x := by
   ext g
-  exact coeff_single_zero_smul.trans (one_smul R (x.carrier.coeff g))
+  exact coeff_single_zero_smul.trans (one_smul R (x.toHahnSeries.coeff g))
 
 theorem support_smul_subset_vadd_support' [Zero R] [SMulWithZero R V] {x : R⟦Γ⟧}
     {y : HahnModule Γ' R V} :
-    (x • y).carrier.support ⊆ x.support +ᵥ y.carrier.support := by
+    (x • y).toHahnSeries.support ⊆ x.support +ᵥ y.toHahnSeries.support := by
   refine Set.Subset.trans (fun x hx => ?_) (support_vaddAntidiagonal_subset_vadd
-    fun a ↦ Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.carrier.isPWO_support a)
+    fun a ↦ Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.toHahnSeries.isPWO_support a)
   simp only [Set.mem_ofPred_eq]
   contrapose! hx
   simp [coeff_smul, hx]
 
 theorem support_smul_subset_vadd_support [MulZeroClass R] [SMulWithZero R V] {x : R⟦Γ⟧}
     {y : HahnModule Γ' R V} :
-    (x • y).carrier.support ⊆ x.support +ᵥ y.carrier.support := by
+    (x • y).toHahnSeries.support ⊆ x.support +ᵥ y.toHahnSeries.support := by
   exact support_smul_subset_vadd_support'
 
 theorem orderTop_vAdd_le_orderTop_smul {Γ Γ'} [LinearOrder Γ] [LinearOrder Γ'] [VAdd Γ Γ']
     [IsOrderedCancelVAdd Γ Γ'] [MulZeroClass R] [SMulWithZero R V] {x : R⟦Γ⟧}
     [VAdd (WithTop Γ) (WithTop Γ')] {y : HahnModule Γ' R V}
     (h : ∀ (γ : Γ) (γ' : Γ'), γ +ᵥ γ' = (γ : WithTop Γ) +ᵥ (γ' : WithTop Γ')) :
-    x.orderTop +ᵥ y.carrier.orderTop ≤ (x • y).carrier.orderTop := by
+    x.orderTop +ᵥ y.toHahnSeries.orderTop ≤ (x • y).toHahnSeries.orderTop := by
   by_cases hx : x = 0; · simp_all
   by_cases hy : y = 0; · simp_all
-  have hhy : y.carrier ≠ 0 := fun h ↦ hy (HahnModule.ext_iff.mpr (congrArg coeff h))
-  rw [HahnSeries.orderTop_of_ne_zero hx, HahnSeries.orderTop_of_ne_zero hhy, ← h,
-      ← Set.IsWF.min_vadd]
-  by_cases hxy : (x • y).carrier = 0
+  rw [HahnSeries.orderTop_of_ne_zero hx, HahnSeries.orderTop_of_ne_zero (by simpa using hy), ← h,
+    ← Set.IsWF.min_vadd]
+  by_cases hxy : (x • y).toHahnSeries = 0
   · rw [hxy, HahnSeries.orderTop_zero]
     exact OrderTop.le_top (α := WithTop Γ') _
   · rw [HahnSeries.orderTop_of_ne_zero hxy, WithTop.coe_le_coe]
@@ -433,10 +466,10 @@ theorem orderTop_vAdd_le_orderTop_smul {Γ Γ'} [LinearOrder Γ] [LinearOrder Γ
 theorem coeff_smul_order_add_order {Γ}
     [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [Zero R]
     [SMulWithZero R V] (x : R⟦Γ⟧) (y : HahnModule Γ R V) :
-    (x • y).carrier.coeff (x.order + y.carrier.order) =
-      x.leadingCoeff • y.carrier.leadingCoeff := by
+    (x • y).toHahnSeries.coeff (x.order + y.toHahnSeries.order) =
+      x.leadingCoeff • y.toHahnSeries.leadingCoeff := by
   by_cases hx : x = (0 : R⟦Γ⟧); · simp [HahnSeries.coeff_zero, hx]
-  by_cases hy : y.carrier = 0; · simp [hy, coeff_smul]
+  by_cases hy : y.toHahnSeries = 0; · simp [hy, coeff_smul]
   rw [HahnSeries.order_of_ne hx, HahnSeries.order_of_ne hy, coeff_smul,
     HahnSeries.leadingCoeff_of_ne_zero hx, HahnSeries.leadingCoeff_of_ne_zero hy, ← vadd_eq_add,
     Finset.vaddAntidiagonal_min_vadd_min, Finset.sum_singleton]
@@ -453,10 +486,10 @@ section mul
 variable [AddCommMonoid Γ] [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ]
 
 instance [NonUnitalNonAssocSemiring R] : Mul R⟦Γ⟧ where
-  mul x y := (x • HahnModule.of R y).carrier
+  mul x y := (x • HahnModule.ofHahnSeries R y).toHahnSeries
 
-theorem of_symm_smul_of_eq_mul [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} :
-    (x • HahnModule.of R y).carrier = x * y := rfl
+theorem toHahnSeries_smul_ofHahnSeries_eq_mul [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} :
+    (x • HahnModule.ofHahnSeries R y).toHahnSeries = x * y := rfl
 
 theorem coeff_mul [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} {a : Γ} :
     (x * y).coeff a =
@@ -489,7 +522,7 @@ theorem coeff_mul_right' [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} {a : Γ
   HahnModule.coeff_smul_right hs hys
 
 instance [NonUnitalNonAssocSemiring R] : Distrib R⟦Γ⟧ where
-  left_distrib _ _ _ := by simp [← of_symm_smul_of_eq_mul, HahnModule.smul_add]
+  left_distrib _ _ _ := by simp [← toHahnSeries_smul_ofHahnSeries_eq_mul, HahnModule.smul_add]
   right_distrib x y _ := by
     ext
     rw [coeff_mul_left' (Set.IsPWO.union x.isPWO_support y.isPWO_support) (support_add_subset x y)]
@@ -502,7 +535,7 @@ instance [NonUnitalNonAssocSemiring R] : NonUnitalNonAssocSemiring R⟦Γ⟧ whe
 
 theorem coeff_single_mul_add [NonUnitalNonAssocSemiring R] {r : R} {x : R⟦Γ⟧} {a : Γ}
     {b : Γ} : (single b r * x).coeff (a + b) = r * x.coeff a := by
-  rw [← of_symm_smul_of_eq_mul, add_comm, ← vadd_eq_add]
+  rw [← toHahnSeries_smul_ofHahnSeries_eq_mul, add_comm, ← vadd_eq_add]
   exact HahnModule.coeff_single_smul_vadd
 
 theorem coeff_mul_single_add [NonUnitalNonAssocSemiring R] {r : R} {x : R⟦Γ⟧} {a : Γ}
@@ -555,7 +588,7 @@ theorem single_zero_mul_eq_smul [Semiring R] {r : R} {x : R⟦Γ⟧} : single 0 
 
 theorem support_mul_subset [NonUnitalNonAssocSemiring R] {x y : R⟦Γ⟧} :
     support (x * y) ⊆ support x + support y := by
-  rw [← of_symm_smul_of_eq_mul, ← vadd_eq_add]
+  rw [← toHahnSeries_smul_ofHahnSeries_eq_mul, ← vadd_eq_add]
   exact HahnModule.support_smul_subset_vadd_support
 
 end mul
@@ -567,8 +600,8 @@ variable [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ]
 
 theorem coeff_mul_order_add_order (x y : R⟦Γ⟧) :
     (x * y).coeff (x.order + y.order) = x.leadingCoeff * y.leadingCoeff := by
-  simp only [← of_symm_smul_of_eq_mul]
-  exact HahnModule.coeff_smul_order_add_order x ((HahnModule.of R) y)
+  simp only [← toHahnSeries_smul_ofHahnSeries_eq_mul]
+  exact HahnModule.coeff_smul_order_add_order x ((HahnModule.ofHahnSeries R) y)
 
 theorem orderTop_mul_of_ne_zero {x y : R⟦Γ⟧} (h : x.leadingCoeff * y.leadingCoeff ≠ 0) :
     (x * y).orderTop = x.orderTop + y.orderTop := by
@@ -755,7 +788,7 @@ private theorem mul_smul' [Semiring R] [Module R V] (x y : R⟦Γ⟧)
   ext b
   rw [coeff_smul_left (x.isPWO_support.add y.isPWO_support)
     HahnSeries.support_mul_subset, coeff_smul_right
-    (y.isPWO_support.vadd z.carrier.isPWO_support) support_smul_subset_vadd_support]
+    (y.isPWO_support.vadd z.toHahnSeries.isPWO_support) support_smul_subset_vadd_support]
   simp only [HahnSeries.coeff_mul, coeff_smul, sum_smul, smul_sum, sum_sigma']
   apply Finset.sum_nbij' (fun ⟨⟨_i, j⟩, ⟨k, l⟩⟩ ↦ ⟨(k, l +ᵥ j), (l, j)⟩)
     (fun ⟨⟨i, _j⟩, ⟨k, l⟩⟩ ↦ ⟨(i + k, l), (i, k)⟩) <;>
@@ -775,12 +808,10 @@ instance [Zero R] {S : Type*} [Zero S] [SMul R S] [SMulWithZero R V] [SMulWithZe
     ext
     simp
 
-set_option backward.isDefEq.respectTransparency false in
 instance [Semiring R] [Module R V] : IsScalarTower R R⟦Γ⟧ (HahnModule Γ' R V) where
   smul_assoc r x a := by
     rw [← HahnSeries.single_zero_mul_eq_smul, mul_smul', ← single_zero_smul_eq_smul Γ]
 
-set_option backward.isDefEq.respectTransparency false in
 instance SMulCommClass [CommSemiring R] [Module R V] :
     SMulCommClass R R⟦Γ⟧ (HahnModule Γ' R V) where
   smul_comm r x y := by
@@ -790,11 +821,10 @@ instance instIsTorsionFree {Γ V : Type*} [Ring R] [IsDomain R] [AddCommGroup V]
     [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [Module R V] [Module.IsTorsionFree R V] :
     Module.IsTorsionFree R⟦Γ⟧ (HahnModule Γ R V) :=
   .of_smul_eq_zero fun x y hxy ↦ by
+    rw [HahnModule.ext_iff, HahnSeries.ext_iff] at hxy
     contrapose! hxy
-    rw [ne_eq, HahnModule.ext_iff, funext_iff, not_forall]
-    exact ⟨x.order + y.carrier.order, by
-      have : y.carrier ≠ 0 := fun h ↦ hxy.2 (HahnModule.ext_iff.mpr (congrArg coeff h))
-      simp [coeff_smul_order_add_order, hxy.1, this]⟩
+    rw [ne_eq, funext_iff, not_forall]
+    exact ⟨x.order + y.toHahnSeries.order, by simpa [coeff_smul_order_add_order]⟩
 
 end HahnModule
 

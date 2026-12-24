@@ -70,12 +70,12 @@ theorem coeff_eq_ncoeff (A : VertexOperator R V)
   rw [ncoeff_apply, neg_sub, Int.sub_neg, add_sub_cancel_left]
 
 theorem ncoeff_eq_zero_of_lt_order (A : VertexOperator R V) (n : ℤ) (x : V)
-    (h : -n - 1 < HahnSeries.order (A x).carrier) : (A[[n]]) x = 0 := by
+    (h : -n - 1 < HahnSeries.order (A x).toHahnSeries) : (A[[n]]) x = 0 := by
   simp only [ncoeff, HVertexOperator.coeff, LinearMap.coe_mk, AddHom.coe_mk]
   exact HahnSeries.coeff_eq_zero_of_lt_order h
 
 theorem coeff_eq_zero_of_lt_order (A : VertexOperator R V) (n : ℤ) (x : V)
-    (h : n < HahnSeries.order (A x).carrier) : coeff A n x = 0 := by
+    (h : n < HahnSeries.order (A x).toHahnSeries) : coeff A n x = 0 := by
   rw [coeff_eq_ncoeff, ncoeff_eq_zero_of_lt_order A (-n - 1) x]
   lia
 
@@ -91,7 +91,7 @@ alias of_coeff := ofCoeff
 @[simp]
 theorem ofCoeff_apply_coeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) (x : V) (n : ℤ) :
-    ((ofCoeff f hf) x).carrier.coeff n = (f n) x := by
+    ((ofCoeff f hf) x).toHahnSeries.coeff n = (f n) x := by
   rfl
 
 @[deprecated (since := "2026-12-21")]

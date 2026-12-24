@@ -391,12 +391,13 @@ variable [VAdd Γ Γ'] [IsOrderedCancelVAdd Γ Γ']
 
 open HahnModule
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isPWO_iUnion_support_prod_smul {s : α → R⟦Γ⟧} {t : β → V⟦Γ'⟧}
     (hs : (⋃ a, (s a).support).IsPWO) (ht : (⋃ b, (t b).support).IsPWO) :
-    (⋃ (a : α × β), ((fun a ↦ ((s a.1) • (of R) (t a.2)).carrier) a).support).IsPWO := by
+    (⋃ (a : α × β),
+      ((fun a ↦ ((s a.1) • (ofHahnSeries R) (t a.2)).toHahnSeries) a).support).IsPWO := by
   apply (hs.vadd ht).mono
-  have hsupp : ∀ ab : α × β, support ((fun ab ↦ (s ab.1 • (of R) (t ab.2)).carrier) ab) ⊆
+  have hsupp : ∀ ab : α × β,
+      support ((fun ab ↦ (s ab.1 • (ofHahnSeries R) (t ab.2)).toHahnSeries) ab) ⊆
       (s ab.1).support +ᵥ (t ab.2).support := by
     intro ab
     refine Set.Subset.trans (fun x hx => ?_) (support_vaddAntidiagonal_subset_vadd fun a ↦
@@ -412,7 +413,7 @@ theorem isPWO_iUnion_support_prod_smul {s : α → R⟦Γ⟧} {t : β → V⟦Γ
 theorem finite_co_support_prod_smul (s : SummableFamily Γ R α)
     (t : SummableFamily Γ' V β) (g : Γ') :
     Finite {(ab : α × β) |
-      ((fun (ab : α × β) ↦ (s ab.1 • (of R) (t ab.2)).carrier) ab).coeff g ≠ 0} := by
+      ((fun (ab : α × β) ↦ (s ab.1 • (ofHahnSeries R) (t ab.2)).toHahnSeries) ab).coeff g ≠ 0} := by
   apply ((VAddAntidiagonal g (Set.VAddAntidiagonal.finite_of_isPWO s.isPWO_iUnion_support
     t.isPWO_iUnion_support g)).finite_toSet.biUnion'
     (fun gh _ => hasFiniteSupport_smul s t gh)).subset _
@@ -427,7 +428,7 @@ theorem finite_co_support_prod_smul (s : SummableFamily Γ R α)
 /-- An elementwise scalar multiplication of one summable family on another. -/
 @[simps]
 def smul (s : SummableFamily Γ R α) (t : SummableFamily Γ' V β) : SummableFamily Γ' V (α × β) where
-  toFun ab := (s (ab.1) • ((of R) (t (ab.2)))).carrier
+  toFun ab := (s (ab.1) • ((ofHahnSeries R) (t (ab.2)))).toHahnSeries
   isPWO_iUnion_support' :=
     isPWO_iUnion_support_prod_smul s.isPWO_iUnion_support t.isPWO_iUnion_support
   finite_co_support' g := finite_co_support_prod_smul s t g
@@ -452,7 +453,7 @@ theorem coeff_smul {R} {V} [Semiring R] [AddCommMonoid V] [Module R V]
     ∑ gh ∈ VAddAntidiagonal g (Set.VAddAntidiagonal.finite_of_isPWO s.isPWO_iUnion_support
       t.isPWO_iUnion_support g), (s.hsum.coeff gh.1) • (t.hsum.coeff gh.2) := by
   rw [coeff_hsum]
-  simp only [coeff_hsum_eq_sum, smul_toFun, HahnModule.coeff_smul, Equiv.coe_fn_mk, coeff_support]
+  simp only [coeff_hsum_eq_sum, smul_toFun, HahnModule.coeff_smul, coeff_support]
   simp_rw [sum_vAddAntidiagonal_eq, Finset.smul_sum, Finset.sum_smul]
   rw [← sum_finsum_comm _ _ <| fun gh _ => hasFiniteSupport_smul s t gh]
   refine sum_congr rfl fun gh _ => ?_
@@ -467,7 +468,7 @@ theorem coeff_smul {R} {V} [Semiring R] [AddCommMonoid V] [Module R V]
 set_option backward.isDefEq.respectTransparency false in
 theorem smul_hsum {R} {V} [Semiring R] [AddCommMonoid V] [Module R V]
     (s : SummableFamily Γ R α) (t : SummableFamily Γ' V β) :
-    (smul s t).hsum = (s.hsum • (of R) (t.hsum)).carrier := by
+    (smul s t).hsum = (s.hsum • (ofHahnSeries R) (t.hsum)).toHahnSeries := by
   ext g
   rw [coeff_smul s t g, HahnModule.coeff_smul]
   refine Eq.symm (sum_of_injOn (fun a ↦ a) (fun _ _ _ _ h ↦ h) (fun _ hgh => ?_)
@@ -493,13 +494,13 @@ theorem smul_eq {x : R⟦Γ⟧} {t : SummableFamily Γ' V β} :
 
 @[simp]
 theorem smul_apply {x : R⟦Γ⟧} {s : SummableFamily Γ' V α} {a : α} :
-    (x • s) a = (x • of R (s a)).carrier :=
+    (x • s) a = (x • ofHahnSeries R (s a)).toHahnSeries :=
   rfl
 
 @[simp]
 theorem hsum_smul_module {R} {V} [Semiring R] [AddCommMonoid V] [Module R V] {x : R⟦Γ⟧}
     {s : SummableFamily Γ' V α} :
-    (x • s).hsum = (x • of R s.hsum).carrier := by
+    (x • s).hsum = (x • ofHahnSeries R s.hsum).toHahnSeries := by
   rw [smul_eq, hsum_equiv, smul_hsum, hsum_unique, const_toFun]
 
 end SMul
@@ -512,14 +513,14 @@ variable [AddCommMonoid Γ] [PartialOrder Γ] [IsOrderedCancelAddMonoid Γ]
 instance [AddCommMonoid V] [Module R V] : Module R⟦Γ⟧ (SummableFamily Γ' V α) where
   smul_zero _ := ext fun _ => by simp
   zero_smul _ := ext fun _ => by simp
-  one_smul _ := ext fun _ => by rw [smul_apply, HahnModule.one_smul', HahnModule.carrier_of]
+  one_smul _ := ext fun _ => by simp
   add_smul _ _ _ := ext fun _ => by simp [add_smul]
   smul_add _ _ _ := ext fun _ => by simp
   mul_smul _ _ _ := ext fun _ => by simp [HahnModule.instModule.mul_smul]
 
 theorem hsum_smul {x : R⟦Γ⟧} {s : SummableFamily Γ R α} :
     (x • s).hsum = x * s.hsum := by
-  rw [hsum_smul_module, of_symm_smul_of_eq_mul]
+  rw [hsum_smul_module, toHahnSeries_smul_ofHahnSeries_eq_mul]
 
 /-- The summation of a `summable_family` as a `LinearMap`. -/
 @[simps]
@@ -760,7 +761,8 @@ theorem embDomain_succ_smul_powers :
   apply SummableFamily.ext
   rintro (_ | n)
   · simp [hx]
-  · simp [embDomain_apply, powers_of_orderTop_pos hx, pow_succ', ← of_symm_smul_of_eq_mul]
+  · simp [embDomain_apply, powers_of_orderTop_pos hx, pow_succ',
+      ← toHahnSeries_smul_ofHahnSeries_eq_mul]
 
 include hx in
 theorem one_sub_self_mul_hsum_powers : (1 - x) * (powers x).hsum = 1 := by
