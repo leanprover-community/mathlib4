@@ -31,10 +31,11 @@ open scoped Topology NNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem hasFDerivAt_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
+theorem hasFDerivAt_norm_rpow (x : E) {p : ℝ} (h : x ≠ 0 ∨ 1 < p) :
     HasFDerivAt (fun x : E ↦ ‖x‖ ^ p) ((p * ‖x‖ ^ (p - 2)) • innerSL ℝ x) x := by
   by_cases hx : x = 0
   · simp only [hx, norm_zero, map_zero, smul_zero]
+    have hp : 1 < p := h.resolve_left (not_not_intro hx)
     have h2p : 0 < p - 1 := sub_pos.mpr hp
     refine .of_isLittleO ?_
     calc (fun x : E ↦ ‖x‖ ^ p - ‖(0 : E)‖ ^ p - 0)
@@ -56,37 +57,37 @@ theorem hasFDerivAt_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
 
 theorem differentiable_norm_rpow {p : ℝ} (hp : 1 < p) :
     Differentiable ℝ (fun x : E ↦ ‖x‖ ^ p) :=
-  fun x ↦ hasFDerivAt_norm_rpow x hp |>.differentiableAt
+  fun x ↦ hasFDerivAt_norm_rpow x (.inr hp) |>.differentiableAt
 
-theorem hasDerivAt_norm_rpow (x : ℝ) {p : ℝ} (hp : 1 < p) :
+theorem hasDerivAt_norm_rpow (x : ℝ) {p : ℝ} (h : x ≠ 0 ∨ 1 < p) :
     HasDerivAt (fun x : ℝ ↦ ‖x‖ ^ p) (p * ‖x‖ ^ (p - 2) * x) x := by
-  convert hasFDerivAt_norm_rpow x hp |>.hasDerivAt; simp
+  convert hasFDerivAt_norm_rpow x h |>.hasDerivAt; simp
 
-theorem hasDerivAt_abs_rpow (x : ℝ) {p : ℝ} (hp : 1 < p) :
+theorem hasDerivAt_abs_rpow (x : ℝ) {p : ℝ} (h : x ≠ 0 ∨ 1 < p) :
     HasDerivAt (fun x : ℝ ↦ |x| ^ p) (p * |x| ^ (p - 2) * x) x := by
-  simpa using hasDerivAt_norm_rpow x hp
+  simpa using hasDerivAt_norm_rpow x h
 
-theorem fderiv_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
+theorem fderiv_norm_rpow (x : E) {p : ℝ} (h : x ≠ 0 ∨ 1 < p) :
     fderiv ℝ (fun x ↦ ‖x‖ ^ p) x = (p * ‖x‖ ^ (p - 2)) • innerSL ℝ x :=
-  hasFDerivAt_norm_rpow x hp |>.fderiv
+  hasFDerivAt_norm_rpow x h |>.fderiv
 
 theorem DifferentiableAt.fderiv_norm_rPow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
-    {p : ℝ} (hp : 1 < p) :
+    {p : ℝ} (h : f x ≠ 0 ∨ 1 < p) :
     fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
     (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
-  hasFDerivAt_norm_rpow (f x) hp |>.comp x hf.hasFDerivAt |>.fderiv
+  hasFDerivAt_norm_rpow (f x) h |>.comp x hf.hasFDerivAt |>.fderiv
 
 @[deprecated DifferentiableAt.fderiv_norm_rPow +typeChanged (since := "2026-12-23")]
 theorem Differentiable.fderiv_norm_rpow {f : F → E} (hf : Differentiable ℝ f)
     {x : F} {p : ℝ} (hp : 1 < p) :
     fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x =
     (p * ‖f x‖ ^ (p - 2)) • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
-  (hf x).fderiv_norm_rPow hp
+  (hf x).fderiv_norm_rPow (.inr hp)
 
 theorem norm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
     {p : ℝ} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖f x‖ ^ p) x‖ ≤ p * ‖f x‖ ^ (p - 1) * ‖fderiv ℝ f x‖ := by
-  rw [hf.fderiv_norm_rPow hp, norm_smul, norm_mul]
+  rw [hf.fderiv_norm_rPow (.inr hp), norm_smul, norm_mul]
   simp_rw [norm_rpow_of_nonneg (norm_nonneg _), norm_norm, norm_eq_abs,
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc]
   grw [ContinuousLinearMap.opNorm_comp_le]
@@ -96,7 +97,7 @@ theorem norm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt �
 
 theorem norm_fderiv_norm_id_rpow (x : E) {p : ℝ} (hp : 1 < p) :
     ‖fderiv ℝ (fun x ↦ ‖x‖ ^ p) x‖ = p * ‖x‖ ^ (p - 1) := by
-  rw [fderiv_norm_rpow x hp, norm_smul, norm_mul]
+  rw [fderiv_norm_rpow x (.inr hp), norm_smul, norm_mul]
   simp_rw [norm_rpow_of_nonneg (norm_nonneg _), norm_norm, norm_eq_abs,
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc, innerSL_apply_norm]
   rw [← Real.rpow_add_one' (by positivity) (by linarith)]
@@ -119,31 +120,33 @@ lemma eNorm_fderiv_norm_rpow_le {f : F → E} {x : F} (hf : DifferentiableAt ℝ
 
 theorem contDiff_norm_rpow {p : ℝ} (hp : 1 < p) : ContDiff ℝ 1 (fun x : E ↦ ‖x‖ ^ p) := by
   rw [contDiff_one_iff_fderiv]
-  refine ⟨fun x ↦ hasFDerivAt_norm_rpow x hp |>.differentiableAt, ?_⟩
+  refine ⟨fun x ↦ hasFDerivAt_norm_rpow x (.inr hp) |>.differentiableAt, ?_⟩
   simp_rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x = 0
-  · simp_rw [hx, ContinuousAt, fderiv_norm_rpow (0 : E) hp, norm_zero, map_zero, smul_zero]
+  · simp_rw [hx, ContinuousAt, fderiv_norm_rpow (0 : E) (.inr hp), norm_zero, map_zero, smul_zero]
     rw [tendsto_zero_iff_norm_tendsto_zero]
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le (tendsto_const_nhds) ?_
       (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_fderiv_norm_id_rpow _ hp |>.le)
     suffices ContinuousAt (fun x : E ↦ p * ‖x‖ ^ (p - 1)) 0 by
       simpa [ContinuousAt, sub_ne_zero_of_ne hp.ne'] using this
     fun_prop (discharger := simp [hp.le])
-  · simp_rw [funext fun x ↦ fderiv_norm_rpow (E := E) (x := x) hp]
+  · simp_rw [funext fun x ↦ fderiv_norm_rpow (E := E) (x := x) (.inr hp)]
     fun_prop (discharger := simp [hx])
 
-theorem ContDiffAt.norm_rPow {f : F → E} {x : F} (hf : ContDiffAt ℝ 1 f x) {p : ℝ} (hp : 1 < p) :
-    ContDiffAt ℝ 1 (fun x ↦ ‖f x‖ ^ p) x :=
-  contDiff_norm_rpow hp |>.contDiffAt |>.comp x hf
+theorem ContDiffAt.norm_rPow {f : F → E} {x : F} (hf : ContDiffAt ℝ 1 f x) {p : ℝ}
+    (h : f x ≠ 0 ∨ 1 < p) : ContDiffAt ℝ 1 (fun x ↦ ‖f x‖ ^ p) x := by
+  rcases h with hx | hp
+  · exact (hf.norm ℝ hx).rpow_const_of_ne (norm_ne_zero_iff.2 hx)
+  · exact contDiff_norm_rpow hp |>.contDiffAt |>.comp x hf
 
 theorem ContDiff.norm_rpow {f : F → E} (hf : ContDiff ℝ 1 f) {p : ℝ} (hp : 1 < p) :
     ContDiff ℝ 1 (fun x ↦ ‖f x‖ ^ p) :=
   contDiff_norm_rpow hp |>.comp hf
 
 theorem DifferentiableAt.norm_rPow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
-    {p : ℝ} (hp : 1 < p) : DifferentiableAt ℝ (fun x ↦ ‖f x‖ ^ p) x :=
-  differentiable_norm_rpow hp |>.differentiableAt |>.comp x hf
+    {p : ℝ} (h : f x ≠ 0 ∨ 1 < p) : DifferentiableAt ℝ (fun x ↦ ‖f x‖ ^ p) x :=
+  hasFDerivAt_norm_rpow (f x) h |>.differentiableAt |>.comp x hf
 
 theorem Differentiable.norm_rpow {f : F → E} (hf : Differentiable ℝ f) {p : ℝ} (hp : 1 < p) :
     Differentiable ℝ (fun x ↦ ‖f x‖ ^ p) :=
