@@ -306,7 +306,7 @@ projection provides a means to decompose the space into its submodules.
 
 The projection function is `decompose V x i = (V i).orthogonalProjection x`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev OrthogonalFamily.decomposition
     [DecidableEq ι] [Fintype ι] {V : ι → Submodule 𝕜 E}
     [∀ i, CompleteSpace (V i)] (hV : OrthogonalFamily 𝕜 (fun i => V i) fun i => (V i).subtypeₗᵢ)
@@ -315,9 +315,8 @@ noncomputable abbrev OrthogonalFamily.decomposition
   left_inv x := by
     dsimp only
     let := fun i => Classical.decEq (V i)
-    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply]
-    -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
-    erw [DFinsupp.sumAddHom_apply]; rw [DFinsupp.sum_eq_sum_fintype]
+    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply,
+      DFinsupp.sumAddHom_apply, DFinsupp.sum_eq_sum_fintype]
     · simp_rw [Equiv.apply_symm_apply, AddSubmonoidClass.coe_subtype]
       exact hV.sum_projection_of_mem_iSup _ ((h.ge :) Submodule.mem_top)
     · intro i

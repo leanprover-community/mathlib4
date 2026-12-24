@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Smoothness of group schemes
 
@@ -67,7 +64,7 @@ lemma smooth_of_grpObj [GeometricallyReduced f] : Smooth f := by
   let Ω : Type u := AlgebraicClosure K
   let g : Spec (.of Ω) ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom <| algebraMap K Ω)
   apply MorphismProperty.of_pullback_snd_of_descendsAlong
-    (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (g := g)
+    (Q := surjective ⊓ flat ⊓ quasiCompact) (g := g)
   · exact ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
   · let : GrpObj (Over.mk (Limits.pullback.snd f g)) := Over.grpObjMkPullbackSnd
     exact smooth_of_grpObj_of_isAlgClosed _

@@ -66,7 +66,7 @@ structure StdSimplex (R : Type u) [LE R] [AddCommMonoid R] [One R] (X : Type v) 
   /-- The weights sum to 1. -/
   total : weights.sum (fun _ r => r) = 1
 
-/-- The weights of an element of the standard simplex` as a `Finsupp`. -/
+/-- The weights of an element of the standard simplex as a `Finsupp`. -/
 add_decl_doc StdSimplex.weights
 
 attribute [simp] StdSimplex.total StdSimplex.nonneg

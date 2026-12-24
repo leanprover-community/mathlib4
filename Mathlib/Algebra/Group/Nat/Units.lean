@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Basic.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The unit of the natural numbers
 -/

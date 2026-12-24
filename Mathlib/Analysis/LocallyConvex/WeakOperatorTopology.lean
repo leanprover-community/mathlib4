@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The weak operator topology
 
@@ -333,7 +330,7 @@ lemma continuous_dual_apply (x : E) (y : F⋆) : Continuous fun (A : E →SWOT[�
   refine (continuous_pi_iff.mp continuous_inducingFn) ⟨x, y⟩
 
 @[fun_prop]
-lemma continuous_of_dual_apply_continuous {α : Type*} [TopologicalSpace α] {g : α → E →SWOT[σ] F}
+lemma continuous_of_dual_apply_continuous {X : Type*} [TopologicalSpace X] {g : X → E →SWOT[σ] F}
     (h : ∀ x (y : F⋆), Continuous fun a => y (g a x)) : Continuous g :=
   continuous_induced_rng.2 (continuous_pi_iff.mpr fun p => h p.1 p.2)
 
@@ -502,7 +499,7 @@ lemma continuous_postcomp [RingHomSurjective σ₂₃] [RingHomIsometric σ₂�
   refine continuous_of_dual_apply_continuous fun x z ↦ ?_
   have σ_bij : Function.Bijective σ₂₃ := ⟨σ₂₃.injective, RingHomSurjective.is_surjective⟩
   let σ_equiv : 𝕜₂ ≃+* 𝕜₃ := RingEquiv.ofBijective σ₂₃ σ_bij
-  let invPair : RingHomInvPair σ₂₃ σ_equiv.symm := RingHomInvPair.of_ringEquiv σ_equiv
+  let invPair : RingHomInvPair σ₂₃ σ_equiv.symm.toRingHom := RingHomInvPair.of_ringEquiv σ_equiv
   let invPair_symm := invPair.symm
   let σ_li : 𝕜₂ ≃ₛₗᵢ[σ₂₃] 𝕜₃ :=
     { toLinearEquiv := .ofBijective σ₂₃.toSemilinearMap σ_bij
