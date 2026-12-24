@@ -12,7 +12,7 @@ inputs:
     # This is also updated automatically by .github/workflows/update_dependencies.yml
     # Use mathlib-ci's composite actions from this checkout so that they follow this ref too;
     # see README.md.
-    default: 62cb04fdd06a9abff2ec284ac5bb2e8ed1150363
+    default: 5b0192a6fe305d17685e2c2a603fbb03ca7c7dd4
   path:
     description: Checkout destination path.
     required: false
