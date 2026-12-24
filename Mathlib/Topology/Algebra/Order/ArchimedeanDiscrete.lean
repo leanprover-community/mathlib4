@@ -11,6 +11,8 @@ import Mathlib.GroupTheory.ArchimedeanDensely
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso.suggestions false
+
 /-!
 # Discreteness of subgroups in archimedean ordered groups
 

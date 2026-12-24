@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.RepresentationTheory.Rep.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction of representations
 

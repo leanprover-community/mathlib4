@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Truncated
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Edges and "triangles" in truncated simplicial sets
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Homogeneous subsemirings of a graded semiring
 

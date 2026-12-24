@@ -12,6 +12,8 @@ public import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on continuous multilinear maps
 

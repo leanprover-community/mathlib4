@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Exact sequences
 

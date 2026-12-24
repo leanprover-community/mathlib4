@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of interval integrals depending on parameters
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Jacobson.Polynomial
 
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson Rings
 

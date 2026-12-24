@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bernstein polynomials
 

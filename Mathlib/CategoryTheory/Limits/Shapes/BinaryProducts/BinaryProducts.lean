@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryFan
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Binary (co)products
 

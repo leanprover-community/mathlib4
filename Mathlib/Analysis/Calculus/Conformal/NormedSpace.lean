@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Normed.Operator.Conformal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Conformal Maps
 

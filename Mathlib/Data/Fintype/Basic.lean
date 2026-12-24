@@ -10,6 +10,8 @@ public import Mathlib.Data.List.FinRange
 
 import Mathlib.Data.List.OfFn
 
+set_option doc.verso.suggestions false
+
 /-!
 # Instances for finite types
 

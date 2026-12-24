@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # `ULift` instances for star operations
 

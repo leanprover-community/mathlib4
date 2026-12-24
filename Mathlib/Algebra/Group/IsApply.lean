@@ -13,6 +13,8 @@ public import Mathlib.Logic.Function.Iterate
 
 set_option doc.verso.libraryNote.warnOnMissing false
 
+set_option doc.verso.suggestions false
+
 /-! # Typeclasses for `FunLike` and algebraic operations
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.

@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle
 public import Mathlib.Geometry.Euclidean.Circumcenter
 public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 
+set_option doc.verso.suggestions false
+
 /-!
 # Angles in circles and spheres
 

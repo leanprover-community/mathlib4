@@ -14,6 +14,8 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Algebra.Ring.Ideal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Compact Hausdorff Rings
 

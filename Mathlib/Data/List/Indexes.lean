@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `List.*Idx` functions.
 

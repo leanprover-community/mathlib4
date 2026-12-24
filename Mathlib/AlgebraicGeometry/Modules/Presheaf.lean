@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Scheme
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of presheaves of modules over a scheme
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.CharP.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Frobenius endomorphism
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic polynomial
 

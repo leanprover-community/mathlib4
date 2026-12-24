@@ -9,6 +9,8 @@ public import Mathlib.Order.SuccPred.Basic
 
 import Mathlib.Order.LatticeIntervals
 
+set_option doc.verso.suggestions false
+
 /-!
 # Successors in intervals
 

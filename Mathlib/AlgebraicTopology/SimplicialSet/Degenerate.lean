@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
+set_option doc.verso.suggestions false
+
 /-!
 # Degenerate simplices
 

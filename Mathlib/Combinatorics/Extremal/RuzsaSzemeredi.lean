@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.Additive.AP.Three.Behrend
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Ruzsa-Szemerédi problem
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
+set_option doc.verso.suggestions false
+
 /-!
 # Models of elliptic curves with prescribed j-invariant
 

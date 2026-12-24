@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.MvPolynomial.CommRing
 
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials over finite fields
 -/

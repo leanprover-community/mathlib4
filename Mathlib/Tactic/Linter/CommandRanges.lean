@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init -- `import Lean.Elab.Command` is enough
 
+set_option doc.verso.suggestions false
+
 /-!
 # The "commandRanges" linter
 

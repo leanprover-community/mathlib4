@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.UniqueProds.Basic
 
 import Mathlib.Algebra.Order.Group.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Free monoids have unique products
 -/

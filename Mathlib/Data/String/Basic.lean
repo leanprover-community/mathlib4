@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.Group.Nat
 import all Init.Data.Ord.String  -- for unfolding `String.compare`
 import all Init.Data.String.Iterator  -- for unfolding `Iterator.curr`
 
+set_option doc.verso.suggestions false
+
 /-!
 # Strings
 

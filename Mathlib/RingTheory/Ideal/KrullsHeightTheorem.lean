@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Localization.Submodule
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.Nakayama
 
+set_option doc.verso.suggestions false
+
 /-!
 # Krull's Height Theorem
 

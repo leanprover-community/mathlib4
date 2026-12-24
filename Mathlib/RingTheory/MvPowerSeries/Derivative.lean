@@ -9,6 +9,8 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 
+set_option doc.verso.suggestions false
+
 /-!
 # Formal partial derivatives of multivariate power series
 

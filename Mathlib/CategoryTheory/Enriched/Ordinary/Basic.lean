@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Enriched ordinary categories
 

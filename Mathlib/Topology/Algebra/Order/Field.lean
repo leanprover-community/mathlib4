@@ -12,6 +12,8 @@ public import Mathlib.Topology.Algebra.Order.Group
 import Mathlib.Tactic.NormNum.Basic
 import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topologies on linear ordered fields
 

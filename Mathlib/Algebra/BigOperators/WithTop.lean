@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Order.Ring.WithTop
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sums in `WithTop`
 

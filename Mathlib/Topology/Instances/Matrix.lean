@@ -13,6 +13,8 @@ public import Mathlib.Topology.Algebra.Star
 
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topological properties of matrices
 

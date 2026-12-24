@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 
 import Mathlib.Algebra.Category.Ring.LinearAlgebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Underlying topological space of fibre product of schemes
 

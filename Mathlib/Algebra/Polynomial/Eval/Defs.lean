@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Evaluating a polynomial
 

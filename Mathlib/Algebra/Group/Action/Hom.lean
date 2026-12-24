@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.Algebra.Group.Hom.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Homomorphisms and group actions
 -/

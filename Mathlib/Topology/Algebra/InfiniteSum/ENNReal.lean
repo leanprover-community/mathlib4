@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.Bound
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sums in extended nonnegative reals
 

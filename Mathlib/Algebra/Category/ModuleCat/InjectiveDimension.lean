@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Dimension
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Injective Dimension in ModuleCat
 

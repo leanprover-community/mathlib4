@@ -14,6 +14,8 @@ import Mathlib.Tactic.NormNum
 
 deprecated_module (since := "2026-12-19")
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinal notation
 

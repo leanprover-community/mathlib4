@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso.suggestions false
+
 /-!
 # Locally integrable functions
 

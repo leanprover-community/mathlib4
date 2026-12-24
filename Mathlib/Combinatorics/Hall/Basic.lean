@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 
 import Mathlib.Combinatorics.Hall.Finite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hall's Marriage Theorem
 

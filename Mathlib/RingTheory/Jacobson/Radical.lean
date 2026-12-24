@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson radical of modules and rings
 

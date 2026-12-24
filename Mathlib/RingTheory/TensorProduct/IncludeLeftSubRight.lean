@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Exactness properties of the difference map on tensor products
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Field.TransferInstance
 public import Mathlib.Logic.Small.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Transfer field structures from `α` to `Shrink α`
 -/

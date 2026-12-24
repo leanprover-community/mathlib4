@@ -11,6 +11,8 @@ import Mathlib.Data.Rat.Encodable
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Separation.GDelta
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of irrational numbers
 

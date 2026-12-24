@@ -13,6 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso.suggestions false
+
 /-!
 # Laplacian Matrix
 

@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 import Mathlib.CategoryTheory.Limits.FullSubcategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of objects that are closed under finite limits
 

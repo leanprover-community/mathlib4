@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Types.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The colimit type of a functor to types
 

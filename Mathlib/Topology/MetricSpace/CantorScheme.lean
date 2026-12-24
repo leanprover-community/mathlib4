@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.PiNat
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Topological) Schemes and their induced maps
 

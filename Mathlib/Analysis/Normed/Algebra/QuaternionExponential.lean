@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `NormedSpace.exp` on `Quaternion`s
 

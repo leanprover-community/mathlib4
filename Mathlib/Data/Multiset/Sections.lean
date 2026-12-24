@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Multiset.Bind
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sections of a multiset
 -/

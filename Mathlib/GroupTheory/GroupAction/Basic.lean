@@ -15,6 +15,8 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of group actions
 

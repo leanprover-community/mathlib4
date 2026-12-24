@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Cast.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Transporting `CharZero` across injective `AddMonoidHom`s
 

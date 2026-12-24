@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Hypergraph.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Combinatorial Designs
 

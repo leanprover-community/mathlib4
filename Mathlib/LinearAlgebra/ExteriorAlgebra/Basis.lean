@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basis for `ExteriorAlgebra`
 -/

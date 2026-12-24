@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Idempotent continuous linear maps
 

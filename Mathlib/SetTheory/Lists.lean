@@ -14,6 +14,8 @@ public import Mathlib.Util.CompileInductive
 import Batteries.Linter.TypeClass
 import Batteries.Tactic.SeqFocus
 
+set_option doc.verso.suggestions false
+
 /-!
 # A computable model of ZFA without infinity
 

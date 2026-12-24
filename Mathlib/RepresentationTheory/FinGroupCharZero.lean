@@ -13,6 +13,8 @@ import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RepresentationTheory.Rep.Iso
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Applications of Maschke's theorem
 

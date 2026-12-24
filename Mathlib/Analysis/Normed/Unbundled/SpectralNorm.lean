@@ -13,6 +13,8 @@ public import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso.suggestions false
+
 /-!
 # The spectral norm and the norm extension theorem
 

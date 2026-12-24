@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Ring.Action.Group
 
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of `R`-algebras
 

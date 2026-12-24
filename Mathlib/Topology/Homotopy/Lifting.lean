@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Covering.Quotient
 
+set_option doc.verso.suggestions false
+
 /-!
 # The homotopy lifting property for covering maps
 

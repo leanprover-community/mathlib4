@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Fourier transform on $`L^p`
 

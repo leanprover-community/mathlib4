@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Conditionally complete lattice structure on the type of nonnegative elements
 

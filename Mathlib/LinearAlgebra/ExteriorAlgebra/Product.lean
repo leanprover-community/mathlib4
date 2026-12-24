@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Exterior algebra of product module
 

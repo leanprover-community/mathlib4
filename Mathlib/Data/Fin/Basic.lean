@@ -13,6 +13,8 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Int.DivMod
 
+set_option doc.verso.suggestions false
+
 /-!
 # The finite type with `n` elements
 

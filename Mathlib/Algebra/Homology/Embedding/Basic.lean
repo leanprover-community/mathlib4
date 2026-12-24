@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 import Mathlib.Tactic.Push
 
+set_option doc.verso.suggestions false
+
 /-! # Embeddings of complex shapes
 
 Given two complex shapes `c : ComplexShape ι` and `c' : ComplexShape ι'`,

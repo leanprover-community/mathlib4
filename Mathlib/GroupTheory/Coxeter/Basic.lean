@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Tactic.NormNum.DivMod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Coxeter groups and Coxeter systems
 

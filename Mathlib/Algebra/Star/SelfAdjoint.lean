@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Algebra.Star.Rat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Self-adjoint, skew-adjoint and normal elements of a star additive group
 

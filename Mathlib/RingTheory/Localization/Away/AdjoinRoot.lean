@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.AdjoinRoot
 
+set_option doc.verso.suggestions false
+
 /-!
 # Localization away from `r` and adjoining an inverse
 

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.NumberTheory.NumberField.FractionalIdeal
 public import Mathlib.NumberTheory.NumberField.Units.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Canonical embedding of a number field
 

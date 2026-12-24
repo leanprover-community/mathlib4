@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.DiracProba
 import Mathlib.MeasureTheory.Measure.Prokhorov
 
+set_option doc.verso.suggestions false
+
 /-!
 # Empirical measures and the Krylov–Bogolyubov theorem
 

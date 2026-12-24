@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Expect
 
+set_option doc.verso.suggestions false
+
 /-!
 # Balancing a function
 

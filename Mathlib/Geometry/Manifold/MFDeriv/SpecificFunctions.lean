@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Differentiability of specific functions
 

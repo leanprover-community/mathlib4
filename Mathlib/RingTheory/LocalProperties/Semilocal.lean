@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.KrullDimension.PID
 
 import Mathlib.RingTheory.DedekindDomain.PID
 
+set_option doc.verso.suggestions false
+
 /-!
 # Local properties for semilocal rings
 

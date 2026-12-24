@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Binomial
 
 import Mathlib.Analysis.Complex.OperatorNorm
 
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial Series
 

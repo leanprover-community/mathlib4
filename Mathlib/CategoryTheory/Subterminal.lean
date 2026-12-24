@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subterminal objects
 

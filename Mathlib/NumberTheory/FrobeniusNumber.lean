@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.NatInt
 
+set_option doc.verso.suggestions false
+
 /-!
 # Frobenius Number
 

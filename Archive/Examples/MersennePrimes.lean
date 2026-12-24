@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.LucasLehmer
 
+set_option doc.verso.suggestions false
+
 /-!
 # Explicit Mersenne primes
 

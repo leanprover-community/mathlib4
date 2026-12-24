@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.Ray
 public import Mathlib.Basic.Sign.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Normalized vector
 

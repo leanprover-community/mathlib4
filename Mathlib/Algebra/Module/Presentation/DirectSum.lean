@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Algebra.Module.Presentation.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Presentation of a direct sum
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.HomCongr
 
+set_option doc.verso.suggestions false
+
 /-!
 # Restricting adjunctions
 

@@ -16,6 +16,8 @@ import Mathlib.Algebra.Ring.Subring.Units
 import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.RingTheory.FreeCommRing
 
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions of (co)limits in `CommRingCat`
 

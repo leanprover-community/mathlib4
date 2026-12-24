@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
+set_option doc.verso.suggestions false
+
 /-!
 # The partial order on the complex numbers
 

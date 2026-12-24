@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Swap
 
+set_option doc.verso.suggestions false
+
 /-!
 # Elementary row operations
 

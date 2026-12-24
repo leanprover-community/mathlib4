@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAt
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dense functors
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integrability in `WithLp`
 

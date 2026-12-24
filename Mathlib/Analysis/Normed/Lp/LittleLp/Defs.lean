@@ -9,6 +9,8 @@ public import Mathlib.Analysis.MeanInequalities
 
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso.suggestions false
+
 /-!
 # ℓp space
 

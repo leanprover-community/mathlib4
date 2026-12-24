@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Correctness of Bird's determinant algorithm
 

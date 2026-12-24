@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Bifibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
 public import Mathlib.CategoryTheory.MorphismProperty.Quotient
 
+set_option doc.verso.suggestions false
+
 /-!
 # The homotopy category of fibrant objects
 

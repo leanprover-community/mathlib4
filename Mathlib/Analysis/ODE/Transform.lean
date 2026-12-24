@@ -10,6 +10,8 @@ public import Mathlib.Analysis.ODE.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso.suggestions false
+
 /-!
 # Translation and scaling of integral curves
 

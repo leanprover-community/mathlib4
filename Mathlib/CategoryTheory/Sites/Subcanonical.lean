@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.DisjointCoproduct
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.Continuous
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subcanonical Grothendieck topologies
 

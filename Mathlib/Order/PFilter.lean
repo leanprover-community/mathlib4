@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Ideal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Order filters
 

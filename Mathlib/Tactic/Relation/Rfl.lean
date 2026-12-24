@@ -9,6 +9,8 @@ public meta import Lean.Meta.Tactic.Rfl
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # `Mathlib.Tactic.liftReflToEq`
 

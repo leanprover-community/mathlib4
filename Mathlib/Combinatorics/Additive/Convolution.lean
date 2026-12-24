@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
+set_option doc.verso.suggestions false
+
 /-!
 # Convolution
 

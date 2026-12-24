@@ -13,6 +13,8 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso.suggestions false
+
 /-!
 # Derivative and series expansion of real logarithm
 

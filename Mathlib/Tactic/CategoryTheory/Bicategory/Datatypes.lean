@@ -9,6 +9,8 @@ public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
+set_option doc.verso.suggestions false
+
 /-!
 # Expressions for bicategories
 

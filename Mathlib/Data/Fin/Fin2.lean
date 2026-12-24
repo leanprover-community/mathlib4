@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finset.Image
 
+set_option doc.verso.suggestions false
+
 /-!
 # Inductive type variant of `Fin`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 
+set_option doc.verso.suggestions false
+
 /-!
 # Coproducts in `Type`
 

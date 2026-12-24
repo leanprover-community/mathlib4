@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Circumcenter and circumradius
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.FrobeniusFractionField
 
+set_option doc.verso.suggestions false
+
 /-!
 # F-isocrystals over a perfect field
 

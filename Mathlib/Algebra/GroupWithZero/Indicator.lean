@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Notation.Indicator
 
 import Mathlib.Algebra.Group.Pi.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Indicator functions and support of a function in groups with zero
 -/

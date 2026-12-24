@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.EquivalencePseudoabelian
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Dold-Kan correspondence
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.RingTheory.Derivation.MapCoeffs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Differential Fields
 

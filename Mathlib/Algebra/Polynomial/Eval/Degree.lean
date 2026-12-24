@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
+set_option doc.verso.suggestions false
+
 /-!
 # Evaluation of polynomials and degrees
 

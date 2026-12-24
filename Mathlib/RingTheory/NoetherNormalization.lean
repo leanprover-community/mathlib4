@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.Data.List.Indexes
 
+set_option doc.verso.suggestions false
+
 /-!
 # Noether normalization lemma
 

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of `R`-modules
 

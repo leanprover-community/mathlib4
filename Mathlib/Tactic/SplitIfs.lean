@@ -10,6 +10,8 @@ public meta import Lean.Elab.Tactic.Simp
 public meta import Lean.Meta.Tactic.SplitIf
 public import Mathlib.Tactic.Core
 
+set_option doc.verso.suggestions false
+
 /-!
 # The `split_ifs` tactic
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Nilpotent
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan subalgebras
 

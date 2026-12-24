@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.CompactlyGenerated.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Generators for Boolean algebras
 

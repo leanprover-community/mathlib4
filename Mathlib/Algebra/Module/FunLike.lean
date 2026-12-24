@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Pi
 
+set_option doc.verso.suggestions false
+
 /-! # Module instances for `FunLike` types
 In this file we define various instances related to modules for `FunLike` types.
 

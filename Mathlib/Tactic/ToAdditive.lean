@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Translate.ToAdditive
 
+set_option doc.verso.suggestions false
+
 /-!
 # `@[to_additive]` attributes for basic types
 -/

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of fractional ideals
 

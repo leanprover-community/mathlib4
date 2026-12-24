@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 import Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Filtered colimits in the category of `R`-algebras
 

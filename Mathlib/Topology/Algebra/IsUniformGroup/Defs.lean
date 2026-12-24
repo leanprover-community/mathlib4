@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform structure on topological groups
 

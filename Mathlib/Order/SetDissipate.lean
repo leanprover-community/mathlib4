@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dissipate
 

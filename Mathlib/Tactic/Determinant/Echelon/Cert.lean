@@ -14,6 +14,8 @@ public import Mathlib.Tactic.Determinant.Echelon.Reflection  -- shake: keep (Qq 
 public import Mathlib.Tactic.Echelon.Bareiss
 public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
 
+set_option doc.verso.suggestions false
+
 /-!
 # Determinants of matrix literals by echelon decomposition
 

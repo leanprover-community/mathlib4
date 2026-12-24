@@ -13,6 +13,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hilbert C⋆-modules
 

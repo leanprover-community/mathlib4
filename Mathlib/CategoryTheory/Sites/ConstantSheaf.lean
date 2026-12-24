@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # The constant sheaf
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor products of dual spaces
 

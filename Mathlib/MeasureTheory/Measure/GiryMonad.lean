@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Giry monad
 

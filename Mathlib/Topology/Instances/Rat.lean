@@ -16,6 +16,8 @@ import Mathlib.Algebra.Order.Nonneg.Ring
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.NNRat.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the rational numbers
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 
+set_option doc.verso.suggestions false
+
 /-!
 # Smallness of Ext-groups from the existence of enough injectives
 

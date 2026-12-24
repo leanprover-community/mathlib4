@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dynkin types
 

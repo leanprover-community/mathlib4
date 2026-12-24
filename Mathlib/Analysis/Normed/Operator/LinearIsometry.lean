@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.DFinsupp
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi-)linear isometries
 

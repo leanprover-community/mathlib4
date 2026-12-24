@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE
 public import Mathlib.Order.WithBotTop
 
+set_option doc.verso.suggestions false
+
 /-!
 # Truncations for a t-structure
 

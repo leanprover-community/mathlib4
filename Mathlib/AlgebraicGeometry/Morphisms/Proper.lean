@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Proper morphisms
 

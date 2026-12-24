@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Algebra.Ring.Identities
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 

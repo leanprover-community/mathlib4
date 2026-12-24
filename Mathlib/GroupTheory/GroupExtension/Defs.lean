@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.SemidirectProduct
 
+set_option doc.verso.suggestions false
+
 /-!
 # Group Extensions
 

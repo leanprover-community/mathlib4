@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 
+set_option doc.verso.suggestions false
+
 /-!
 # Walks
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Split
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso.suggestions false
+
 /-!
 # Box additive functions
 

@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth bump functions on a smooth manifold
 

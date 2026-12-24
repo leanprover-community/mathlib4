@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bounded below cochain complexes
 

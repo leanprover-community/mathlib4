@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.PNatPowAssoc
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.Action
 
+set_option doc.verso.suggestions false
+
 /-!
 # Poincaré disc
 

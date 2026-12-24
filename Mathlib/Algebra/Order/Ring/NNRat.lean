@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Data.NNRat.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 -/
 

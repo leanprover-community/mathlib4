@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The properties of a graded Noetherian ring.
 

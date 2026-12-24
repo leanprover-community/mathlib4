@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 
 import Mathlib.Analysis.PSeries
 
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence of `p`-series on lattices
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 public import Mathlib.CategoryTheory.RestrictedYoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise left Kan extension along the Yoneda embedding
 

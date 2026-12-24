@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Regular.Basic
 public import Mathlib.GroupTheory.Congruence.Hom
 public import Mathlib.GroupTheory.OreLocalization.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of commutative monoids
 

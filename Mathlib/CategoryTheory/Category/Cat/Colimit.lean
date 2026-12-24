@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monad.Limits
 
 import Mathlib.AlgebraicTopology.SimplicialSet.NerveAdjunction
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of small categories has all small colimits.
 

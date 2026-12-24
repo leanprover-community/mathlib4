@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.MellinTransform
 
+set_option doc.verso.suggestions false
+
 /-!
 # Abstract functional equations for Mellin transforms
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Topology.Algebra.Group.Quotient
 
+set_option doc.verso.suggestions false
+
 /-!
 # Closed subgroups of a topological group
 

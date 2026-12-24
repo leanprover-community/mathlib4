@@ -11,6 +11,8 @@ public import Mathlib.Analysis.RCLike.Basic
 
 import Mathlib.Analysis.Convex.Topology
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Minkowski functional
 

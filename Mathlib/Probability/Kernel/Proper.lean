@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Kernel.Composition.CompNotation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Proper kernels
 

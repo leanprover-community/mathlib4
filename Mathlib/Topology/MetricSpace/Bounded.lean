@@ -12,6 +12,8 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Bornology
 public import Mathlib.Topology.Order.Compact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Boundedness in (pseudo)-metric spaces
 

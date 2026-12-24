@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Valuation.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # `multiplicity` of a prime in an integral domain as an additive valuation
 -/

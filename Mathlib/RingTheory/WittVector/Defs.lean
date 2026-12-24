@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.WittVector.StructurePolynomial
 
+set_option doc.verso.suggestions false
+
 /-!
 # Witt vectors
 

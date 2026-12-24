@@ -14,6 +14,8 @@ import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 import Mathlib.CategoryTheory.Abelian.Exact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bijections Between Ext
 

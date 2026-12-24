@@ -9,6 +9,8 @@ public import Mathlib.Topology.LocallyFinite
 
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Compact sets and compact spaces and locally finite functions
 -/

@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.ParallelComp
 
+set_option doc.verso.suggestions false
+
 /-!
 # Composition-product of kernels
 

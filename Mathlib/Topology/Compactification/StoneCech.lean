@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.DenseEmbedding
 
+set_option doc.verso.suggestions false
+
 /-! # Stone-Čech compactification
 
 Construction of the Stone-Čech compactification using ultrafilters.

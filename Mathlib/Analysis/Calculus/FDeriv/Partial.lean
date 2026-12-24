@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso.suggestions false
+
 /-!
 # Partial derivatives
 

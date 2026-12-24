@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Polynomial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Liouville's theorem
 

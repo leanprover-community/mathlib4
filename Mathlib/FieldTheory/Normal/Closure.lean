@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Normal.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Normal closures
 

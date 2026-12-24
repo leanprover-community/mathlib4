@@ -11,6 +11,8 @@ public import Mathlib.Order.Interval.Finset.Defs
 
 -- TODO: the `Multiset ℕ` example in the following module docstring fails even with all of Mathlib
 -- imported: there is no `HasAntidiagonal (Multiset ℕ)` instance. This should be looked at.
+set_option doc.verso.suggestions false
+
 /-! # Antidiagonal with values in general types
 
 We define a type class `Finset.HasAntidiagonal A` which contains a function

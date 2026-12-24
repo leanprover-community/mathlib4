@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic structure on ℓ∞
 

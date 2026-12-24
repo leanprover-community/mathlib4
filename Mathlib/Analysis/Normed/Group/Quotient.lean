@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients of seminormed groups
 

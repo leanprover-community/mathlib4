@@ -12,6 +12,8 @@ public import Mathlib.AlgebraicGeometry.Normalization
 
 import Mathlib.RingTheory.Etale.QuasiFinite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Zariski's Main Theorem
 

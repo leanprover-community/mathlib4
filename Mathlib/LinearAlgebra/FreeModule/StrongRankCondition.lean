@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso.suggestions false
+
 /-!
 # Strong rank condition for commutative rings
 

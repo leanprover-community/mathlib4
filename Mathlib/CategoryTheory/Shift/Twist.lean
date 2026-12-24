@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Center.Basic
 public import Mathlib.CategoryTheory.Shift.CommShift
 
+set_option doc.verso.suggestions false
+
 /-!
 # Twisting a shift
 

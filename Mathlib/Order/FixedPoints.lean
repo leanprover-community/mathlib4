@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import Mathlib.Order.Hom.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fixed point construction on complete lattices
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.UnivLE
 public import Mathlib.CategoryTheory.Types.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Universe inequalities and essential surjectivity of `uliftFunctor`.
 

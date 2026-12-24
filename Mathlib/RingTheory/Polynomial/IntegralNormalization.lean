@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of monic polynomials
 

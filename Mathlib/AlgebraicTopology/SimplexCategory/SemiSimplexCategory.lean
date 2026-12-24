@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The semi-simplex category
 

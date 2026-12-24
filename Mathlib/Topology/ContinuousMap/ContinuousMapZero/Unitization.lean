@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Analysis.Normed.Algebra.Unitization
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 
+set_option doc.verso.suggestions false
+
 /-!
 # `C(X, R)` is the unitization of `C(X, R)₀`
 

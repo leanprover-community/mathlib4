@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso.suggestions false
+
 /-! # Germs of functions between topological spaces
 
 In this file, we prove basic properties of germs of functions between topological spaces,

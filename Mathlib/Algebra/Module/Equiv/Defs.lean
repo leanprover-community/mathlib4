@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi)linear equivalences
 

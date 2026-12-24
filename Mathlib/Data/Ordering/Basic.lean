@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Helper definitions and instances for `Ordering`
 -/

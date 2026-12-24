@@ -13,6 +13,8 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Beta function, and further properties of the Gamma function
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.OrderDual
 
+set_option doc.verso.suggestions false
+
 /-!
 # Comparison
 

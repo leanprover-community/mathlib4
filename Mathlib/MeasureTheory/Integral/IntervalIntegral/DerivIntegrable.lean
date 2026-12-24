@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope
 
+set_option doc.verso.suggestions false
+
 /-!
 # `f'` is interval integrable for certain classes of functions `f`
 

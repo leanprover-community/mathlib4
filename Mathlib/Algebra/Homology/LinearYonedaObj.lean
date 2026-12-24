@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexIsStrictlyGE
 public import Mathlib.CategoryTheory.Abelian.Projective.Ext
 public import Mathlib.CategoryTheory.Linear.Yoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # Computing `Ext` groups using a projective resolution
 

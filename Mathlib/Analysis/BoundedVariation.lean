@@ -12,6 +12,8 @@ public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Almost everywhere differentiability of functions with locally bounded variation
 

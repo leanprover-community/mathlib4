@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Functor.EpiMono
 
+set_option doc.verso.suggestions false
+
 /-!
 # Balanced categories and functors reflecting isomorphisms
 

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
+set_option doc.verso.suggestions false
+
 /-! # Positive linear maps in C⋆-algebras
 
 This file develops the API for positive linear maps over C⋆-algebras.

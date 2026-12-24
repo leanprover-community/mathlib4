@@ -9,6 +9,8 @@ public import Lean.Exception
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additional methods for working with `Exception`s
 

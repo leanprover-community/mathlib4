@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Functor.Quadrifunctor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Currying of functors in four variables
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-compact morphisms
 

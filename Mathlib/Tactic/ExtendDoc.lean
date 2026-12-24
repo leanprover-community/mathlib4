@@ -8,6 +8,8 @@ module
 public meta import Lean.DocString
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # `extend_doc` command
 

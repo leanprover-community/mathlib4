@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.Combination
 
+set_option doc.verso.suggestions false
+
 /-!
 # Carathéodory's convexity theorem
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.CategoryTheory.Abelian.EpiWithInjectiveKernel
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions for factorization lemmas
 

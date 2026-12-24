@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Logic.Small.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients by submodules
 

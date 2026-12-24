@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Analytic.Constructions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of analyticity restricted to a set
 

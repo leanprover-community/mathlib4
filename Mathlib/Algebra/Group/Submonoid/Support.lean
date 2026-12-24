@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 
+set_option doc.verso.suggestions false
+
 /-!
 # Supports of submonoids
 

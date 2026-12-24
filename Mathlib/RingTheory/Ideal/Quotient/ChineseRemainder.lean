@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso.suggestions false
+
 /-! # Module version of Chinese remainder theorem
 -/
 

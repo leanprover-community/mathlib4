@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Polynomial.SeparableDegree
 
 import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 
+set_option doc.verso.suggestions false
+
 /-!
 # Separable degree
 

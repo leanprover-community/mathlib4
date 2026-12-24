@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Star.BigOperators
 public import Mathlib.Algebra.Star.StarProjection
 
+set_option doc.verso.suggestions false
+
 /-!
 # Star-orthogonality
 

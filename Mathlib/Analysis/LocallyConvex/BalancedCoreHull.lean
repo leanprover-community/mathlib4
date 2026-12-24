@@ -9,6 +9,8 @@ public import Mathlib.Analysis.LocallyConvex.Basic
 
 import Mathlib.Tactic.Bound
 
+set_option doc.verso.suggestions false
+
 /-!
 # Balanced Core and Balanced Hull
 

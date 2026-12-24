@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Inserter.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)limits of inserters
 

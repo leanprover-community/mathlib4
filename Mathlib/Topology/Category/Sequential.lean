@@ -10,6 +10,8 @@ public import Mathlib.Topology.Sequences
 
 import Mathlib.Topology.Instances.Discrete
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of sequential topological spaces
 

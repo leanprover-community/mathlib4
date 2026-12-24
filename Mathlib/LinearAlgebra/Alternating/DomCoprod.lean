@@ -12,6 +12,8 @@ public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 
+set_option doc.verso.suggestions false
+
 /-!
 # Exterior product of alternating maps
 

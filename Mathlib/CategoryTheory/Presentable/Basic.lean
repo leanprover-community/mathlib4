@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
 import Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 
+set_option doc.verso.suggestions false
+
 /-! # Presentable objects
 
 A functor `F : C ⥤ D` is `κ`-accessible (`Functor.IsCardinalAccessible`)

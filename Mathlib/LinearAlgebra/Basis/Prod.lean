@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Finsupp.SumProd
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bases for the product of modules
 -/

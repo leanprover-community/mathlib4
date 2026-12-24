@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.MeasureTheory.OuterMeasure.Induced
 
+set_option doc.verso.suggestions false
+
 /-!
 # Measure spaces
 

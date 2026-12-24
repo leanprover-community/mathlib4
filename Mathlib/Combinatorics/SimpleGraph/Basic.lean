@@ -11,6 +11,8 @@ public import Mathlib.Data.Sym.Sym2.Card
 
 import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso.suggestions false
+
 /-!
 # Simple graphs
 

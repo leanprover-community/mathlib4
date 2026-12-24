@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Covering.Differentiation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Besicovitch covering theorems
 

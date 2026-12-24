@@ -8,6 +8,8 @@ module
 public import Mathlib.Tactic.Linter.OverlappingInstances
 public import Mathlib.Tactic.Linter.UnusedInstancesInType
 
+set_option doc.verso.suggestions false
+
 /-!
 # Declaration type linters
 

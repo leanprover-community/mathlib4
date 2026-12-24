@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.KummerExtension
 
+set_option doc.verso.suggestions false
+
 /-!
 # More results on primitive roots of unity
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso.suggestions false
+
 /-!
 # Proper cones
 

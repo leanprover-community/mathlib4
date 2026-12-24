@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Ring.Parity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about rings of characteristic two
 

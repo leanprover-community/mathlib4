@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas about division and modulo for integers
 -/

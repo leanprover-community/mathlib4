@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
+set_option doc.verso.suggestions false
+
 /-!
 # Density of smooth compactly supported functions in `Lp`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.SuccPred.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Archimedean successor and predecessor
 

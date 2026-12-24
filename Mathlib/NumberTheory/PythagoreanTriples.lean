@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Field
 
 import Mathlib.Data.Int.NatPrime
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pythagorean Triples
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
 
+set_option doc.verso.suggestions false
+
 /-!
 # Valued fields and their completions
 

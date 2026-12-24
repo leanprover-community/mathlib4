@@ -18,6 +18,8 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.NNRat.Defs
 import Mathlib.GroupTheory.GroupAction.Ring
 
+set_option doc.verso.suggestions false
+
 /-!
 # Binomial rings
 

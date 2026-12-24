@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
+set_option doc.verso.suggestions false
+
 /-!
 # Trigonometric functions as sums of infinite series
 

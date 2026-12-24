@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fibered categories
 

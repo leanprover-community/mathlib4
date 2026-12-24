@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.TypeVec
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functors between the category of tuples of types, and the category Type
 

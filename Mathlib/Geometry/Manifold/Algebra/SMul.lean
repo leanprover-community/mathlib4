@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cⁿ monoid actions
 

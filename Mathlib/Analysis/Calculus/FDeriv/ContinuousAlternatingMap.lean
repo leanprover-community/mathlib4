@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of operations on continuous alternating maps
 

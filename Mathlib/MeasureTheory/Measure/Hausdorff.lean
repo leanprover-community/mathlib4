@@ -12,6 +12,8 @@ public import Mathlib.Topology.MetricSpace.MetricSeparated
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff measure and metric (outer) measures
 

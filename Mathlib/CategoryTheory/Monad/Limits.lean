@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Monad.Adjunction
 
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits and colimits in the category of (co)algebras
 

@@ -12,6 +12,8 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Types
 import Mathlib.CategoryTheory.Generator.Indization
 
+set_option doc.verso.suggestions false
+
 /-!
 # AB axioms in the category of ind-objects
 

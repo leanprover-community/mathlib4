@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.Group.DenselyOrdered
 
+set_option doc.verso.suggestions false
+
 /-!
 # Archimedean classes of a linearly ordered ring
 

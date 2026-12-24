@@ -18,6 +18,8 @@ import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
 
+set_option doc.verso.suggestions false
+
 /-!
 # Elliptic divisibility sequences
 

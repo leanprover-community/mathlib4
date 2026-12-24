@@ -7,6 +7,8 @@ module
 
 public import Mathlib.ModelTheory.ElementarySubstructures
 
+set_option doc.verso.suggestions false
+
 /-!
 # Skolem Functions and Downward Löwenheim–Skolem
 

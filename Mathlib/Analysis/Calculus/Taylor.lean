@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
+set_option doc.verso.suggestions false
+
 /-!
 # Taylor's theorem
 

@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 
 import Mathlib.LinearAlgebra.Matrix.Determinant.Misc
 
+set_option doc.verso.suggestions false
+
 /-!
 # Regulator of a number field
 

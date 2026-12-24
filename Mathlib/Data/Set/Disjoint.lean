@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Theorems about the `Disjoint` relation on `Set`.
 -/

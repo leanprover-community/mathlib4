@@ -10,6 +10,8 @@ public import Mathlib.Init
 
 meta import Lean.Meta.Tactic.Simp
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dischargers for `simp` to tactics
 

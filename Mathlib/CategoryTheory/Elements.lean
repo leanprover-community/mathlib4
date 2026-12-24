@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.ShrinkYoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of elements
 

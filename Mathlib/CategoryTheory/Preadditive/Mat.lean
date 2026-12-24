@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Preadditive.SingleObj
 public import Mathlib.Data.Matrix.DMatrix
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices over a category.
 

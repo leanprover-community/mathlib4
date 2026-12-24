@@ -10,6 +10,8 @@ public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integrating compactly supported continuous functions
 

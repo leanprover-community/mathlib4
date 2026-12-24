@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.List.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # iterate
 

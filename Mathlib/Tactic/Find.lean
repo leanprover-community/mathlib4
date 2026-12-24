@@ -10,6 +10,8 @@ public meta import Lean.Elab.Command
 public meta import Lean.HeadIndex
 public import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # The `#find` command and tactic.
 

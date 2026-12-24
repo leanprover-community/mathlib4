@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 
+set_option doc.verso.suggestions false
+
 /-! # Pointwise instances on `Subgroup` and `AddSubgroup`s
 
 This file provides the actions

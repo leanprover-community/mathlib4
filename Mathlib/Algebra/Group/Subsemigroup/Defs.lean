@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subsemigroups: definition
 

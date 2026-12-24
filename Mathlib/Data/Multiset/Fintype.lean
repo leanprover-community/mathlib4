@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Card
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiset coercion to type
 

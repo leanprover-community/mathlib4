@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Abelian.Exact
 
 import Mathlib.CategoryTheory.Preadditive.LeftExact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Exact functors
 

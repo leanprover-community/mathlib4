@@ -10,6 +10,8 @@ public import Mathlib.Init
 import Lean.Elab.Tactic.Basic
 import Lean.Meta.Tactic.Assert
 
+set_option doc.verso.suggestions false
+
 /-! # Additional utilities in `Lean.MVarId` -/
 
 public section

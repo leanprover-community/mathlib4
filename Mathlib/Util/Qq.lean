@@ -10,6 +10,8 @@ public import Qq
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extra `Qq` helpers
 

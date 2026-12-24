@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.Embedding.Extend
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of degreewise splittings
 -/

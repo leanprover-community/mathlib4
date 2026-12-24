@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Category instances for `Mul`, `Add`, `Semigroup` and `AddSemigroup`
 

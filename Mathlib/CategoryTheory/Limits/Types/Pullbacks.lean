@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pullbacks in the category of types
 

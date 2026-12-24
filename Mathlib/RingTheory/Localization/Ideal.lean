@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Ideal.IsPrimary
 public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ideals in localizations of commutative rings
 

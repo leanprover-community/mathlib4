@@ -11,6 +11,8 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about squarefreeness of natural numbers
 

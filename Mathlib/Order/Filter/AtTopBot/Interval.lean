@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Finset.Defs
 
 import Mathlib.Order.Filter.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of intervals along filters
 

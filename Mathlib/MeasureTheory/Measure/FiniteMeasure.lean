@@ -15,6 +15,8 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.TietzeExtension
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finite measures
 

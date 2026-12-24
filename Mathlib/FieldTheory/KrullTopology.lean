@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.FilterBasis
 
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso.suggestions false
+
 /-!
 # Krull topology
 

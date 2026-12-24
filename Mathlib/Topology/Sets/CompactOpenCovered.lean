@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Spectral.Prespectral
 
+set_option doc.verso.suggestions false
+
 /-!
 # Compact open covered sets
 

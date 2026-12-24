@@ -15,6 +15,8 @@ public import Mathlib.Topology.Algebra.Group.Order
 
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
+set_option doc.verso.suggestions false
+
 /-!
 # Mean value theorem
 

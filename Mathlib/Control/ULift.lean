@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Monadic instances for `ULift` and `PLift`
 

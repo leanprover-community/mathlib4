@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # N-ary images of sets
 

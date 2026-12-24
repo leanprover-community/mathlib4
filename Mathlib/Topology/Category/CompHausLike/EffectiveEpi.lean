@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Coherent.Comparison
 public import Mathlib.Topology.Category.CompHausLike.Limits
 
+set_option doc.verso.suggestions false
+
 /-!
 # Effective epimorphisms in `CompHausLike`
 

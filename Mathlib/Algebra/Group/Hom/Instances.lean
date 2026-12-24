@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Tactic.FastInstance
 
+set_option doc.verso.suggestions false
+
 /-!
 # Instances on spaces of monoid and group morphisms
 

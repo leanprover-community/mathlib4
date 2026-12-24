@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Topology.Constructions
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the nonnegative elements of an ordered type
 

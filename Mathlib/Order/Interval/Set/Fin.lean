@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Set.UnorderedInterval
 
 import Mathlib.Logic.Equiv.Set
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Pre)images of set intervals under `Fin` operations
 

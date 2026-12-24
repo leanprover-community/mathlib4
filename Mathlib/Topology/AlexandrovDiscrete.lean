@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.NhdsKer
 
+set_option doc.verso.suggestions false
+
 /-!
 # Alexandrov-discrete topological spaces
 

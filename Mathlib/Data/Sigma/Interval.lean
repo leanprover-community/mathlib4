@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sigma
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finite intervals in a sigma type
 

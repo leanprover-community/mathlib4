@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
 
+set_option doc.verso.suggestions false
+
 /-!
 # Weak factorization systems
 

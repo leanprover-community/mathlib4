@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dual numbers
 

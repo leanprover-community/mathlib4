@@ -15,6 +15,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso.suggestions false
+
 /-!
 # Analytic part of the Lindemann-Weierstrass theorem
 

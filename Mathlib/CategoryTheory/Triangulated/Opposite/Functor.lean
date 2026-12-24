@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated
 
+set_option doc.verso.suggestions false
+
 /-!
 # Opposites of functors between pretriangulated categories,
 

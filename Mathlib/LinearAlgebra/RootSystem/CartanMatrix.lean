@@ -14,6 +14,8 @@ import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.ZMatrix
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan matrices for root systems
 

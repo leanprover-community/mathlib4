@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Projectivization.Constructions
 
 import Mathlib.Combinatorics.Hall.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Configurations of Points and lines
 

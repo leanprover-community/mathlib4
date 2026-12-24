@@ -11,6 +11,8 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.FoundationalLibraryNote
 public import Mathlib.Data.Nat.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic operations on the natural numbers
 

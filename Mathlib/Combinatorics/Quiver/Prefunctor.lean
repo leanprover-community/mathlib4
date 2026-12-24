@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of quivers
 -/

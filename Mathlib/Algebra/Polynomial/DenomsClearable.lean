@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.EraseLead
 
 import Mathlib.Algebra.Order.Ring.Abs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Denominators of evaluation of polynomials at ratios
 

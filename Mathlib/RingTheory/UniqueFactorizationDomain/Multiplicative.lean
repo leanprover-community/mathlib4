@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative maps on unique factorization domains
 

@@ -9,6 +9,8 @@ public import Batteries.Classes.RatCast
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions around the rational numbers
 

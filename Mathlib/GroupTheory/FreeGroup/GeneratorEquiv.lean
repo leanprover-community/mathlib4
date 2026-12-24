@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms between free groups imply equivalences of their generators
 -/

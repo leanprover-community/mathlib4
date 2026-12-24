@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.GroupWithZero.Bounds
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.MetricSpace.Sequences
 
+set_option doc.verso.suggestions false
+
 /-!
 # smoothingSeminorm
 

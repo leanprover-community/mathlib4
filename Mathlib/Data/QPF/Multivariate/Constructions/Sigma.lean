@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.QPF.Multivariate.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dependent product and sum of QPFs are QPFs
 -/

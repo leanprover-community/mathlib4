@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Convex.EGauge
 import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 import Mathlib.Tactic.Peel
 
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotics in a Topological Vector Space
 

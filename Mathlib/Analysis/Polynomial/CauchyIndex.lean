@@ -10,6 +10,8 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.Analysis.Polynomial.Order
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Cauchy index of a rational function
 

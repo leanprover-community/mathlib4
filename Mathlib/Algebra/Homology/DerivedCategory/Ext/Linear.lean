@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.Linear
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ext-modules in linear categories
 

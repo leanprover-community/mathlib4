@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.CategoryTheory.Shift.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of graded objects
 

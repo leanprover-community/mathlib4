@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Ring.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise operations of sets in a ring
 

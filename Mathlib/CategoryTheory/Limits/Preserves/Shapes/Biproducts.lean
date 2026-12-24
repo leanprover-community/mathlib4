@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
+set_option doc.verso.suggestions false
+
 /-!
 # Preservation of biproducts
 

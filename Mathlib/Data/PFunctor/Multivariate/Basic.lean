@@ -8,6 +8,8 @@ module
 public import Mathlib.Control.Functor.Multivariate
 public import Mathlib.Data.PFunctor.Univariate.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate polynomial functors.
 

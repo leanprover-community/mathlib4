@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Effectively enough objects in the image of a functor
 

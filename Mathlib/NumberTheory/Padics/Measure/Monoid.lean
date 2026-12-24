@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.Padics.Measure.Basic
 
 import Mathlib.Analysis.Normed.Ring.Lemmas
 
+set_option doc.verso.suggestions false
+
 /-!
 # Distributions on a topological monoid
 

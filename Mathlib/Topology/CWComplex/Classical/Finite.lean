@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness notions on CW complexes
 

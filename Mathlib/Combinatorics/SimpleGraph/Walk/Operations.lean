@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on walks
 

@@ -10,6 +10,8 @@ public import Mathlib.Order.Defs.PartialOrder
 import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso.suggestions false
+
 /-!
 # `NeZero` typeclass
 

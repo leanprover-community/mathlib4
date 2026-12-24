@@ -14,6 +14,8 @@ import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Finiteness.Projective
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely Presented Modules
 

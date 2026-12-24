@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sieves attached to subpresheaves
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Quotient
 
+set_option doc.verso.suggestions false
+
 /-!
 # The quotient category is linear
 

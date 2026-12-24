@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sine enclosures for `interval_dyadic_real`
 

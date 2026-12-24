@@ -10,6 +10,8 @@ public import Mathlib.Topology.UniformSpace.Equicontinuity
 
 import Mathlib.Topology.UniformSpace.Compact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Compact separated uniform spaces
 

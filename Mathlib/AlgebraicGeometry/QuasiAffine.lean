@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-affine schemes
 

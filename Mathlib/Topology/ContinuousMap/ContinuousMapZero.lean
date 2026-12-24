@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Star.ZeroHom
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous maps sending zero to zero
 

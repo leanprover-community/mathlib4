@@ -11,6 +11,8 @@ public meta import Qq.MatchImpl
 public import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The `says` tactic combinator.
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Linear.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Linear structure on functor categories
 

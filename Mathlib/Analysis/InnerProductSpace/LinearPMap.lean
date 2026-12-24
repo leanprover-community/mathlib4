@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 
+set_option doc.verso.suggestions false
+
 /-!
 # Partially defined linear operators on Hilbert spaces
 

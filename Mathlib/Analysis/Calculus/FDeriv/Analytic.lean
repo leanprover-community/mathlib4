@@ -15,6 +15,8 @@ public import Mathlib.Analysis.Normed.Module.Completion
 
 import Mathlib.Analysis.Analytic.Within
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fréchet derivatives of analytic functions.
 

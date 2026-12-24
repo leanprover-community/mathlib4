@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.RowCol
 
+set_option doc.verso.suggestions false
+
 /-!
 # Permanent of a matrix
 

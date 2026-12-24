@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 import Mathlib.MeasureTheory.Integral.Asymptotics
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals with exponential decay at ∞
 

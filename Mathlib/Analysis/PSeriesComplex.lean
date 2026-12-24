@@ -10,6 +10,8 @@ public import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence of `p`-series (complex case)
 

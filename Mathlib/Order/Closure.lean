@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.BooleanAlgebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Closure operators between preorders
 

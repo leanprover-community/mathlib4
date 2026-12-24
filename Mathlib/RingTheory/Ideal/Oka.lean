@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso.suggestions false
+
 /-!
 # Oka predicates
 

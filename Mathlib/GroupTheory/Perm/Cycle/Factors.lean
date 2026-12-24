@@ -11,6 +11,8 @@ public import Mathlib.GroupTheory.NoncommPiCoprod
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import Mathlib.Tactic.Group
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cycle factors of a permutation
 

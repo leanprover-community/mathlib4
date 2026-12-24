@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The colon construction on preradicals
 

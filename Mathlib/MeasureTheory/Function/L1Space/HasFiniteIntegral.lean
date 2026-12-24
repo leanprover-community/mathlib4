@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Norm
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Function with finite integral
 

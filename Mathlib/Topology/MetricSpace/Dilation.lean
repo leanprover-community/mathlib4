@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Isometry
 
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dilations
 

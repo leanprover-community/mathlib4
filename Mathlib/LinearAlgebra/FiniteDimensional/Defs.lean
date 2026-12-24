@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Free
 
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional vector spaces
 

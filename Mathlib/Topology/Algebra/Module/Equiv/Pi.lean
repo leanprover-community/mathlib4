@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous linear equivalences on (dependent) product types
 

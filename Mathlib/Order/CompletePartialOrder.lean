@@ -9,6 +9,8 @@ public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Complete Partial Orders
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Geometry.Euclidean.PerpBisector
 
+set_option doc.verso.suggestions false
+
 /-!
 # Orthogonal projection in affine spaces
 

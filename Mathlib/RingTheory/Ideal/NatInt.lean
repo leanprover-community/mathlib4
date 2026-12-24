@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Prime ideals in ℕ and ℤ
 

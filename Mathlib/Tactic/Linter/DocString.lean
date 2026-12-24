@@ -14,6 +14,8 @@ public meta import Std.Data.Iterators.Combinators.Zip
 
 meta import Std.Data.Iterators.Producers.Range
 
+set_option doc.verso.suggestions false
+
 /-!
 # The "DocString" style linter
 

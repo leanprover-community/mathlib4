@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # General-Valued Constraint Satisfaction Problems
 

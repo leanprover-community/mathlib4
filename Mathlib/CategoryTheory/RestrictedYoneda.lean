@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ShrinkYoneda
 
+set_option doc.verso.suggestions false
+
 /-!
 # The restricted Yoneda functor
 

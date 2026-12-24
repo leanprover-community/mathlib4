@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.List.SignVariations
 public import Mathlib.Tactic.Polynomial.CoeffList
 
+set_option doc.verso.suggestions false
+
 /-!
 # A certificate for a Sturm sequence
 

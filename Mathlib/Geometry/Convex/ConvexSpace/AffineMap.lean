@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled affine maps between convex spaces
 

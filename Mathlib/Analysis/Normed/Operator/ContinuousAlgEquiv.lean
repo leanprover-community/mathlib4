@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous (star-)algebra equivalences between continuous endomorphisms are (isometrically) inner
 

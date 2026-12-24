@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Young.YoungDiagram
 
+set_option doc.verso.suggestions false
+
 /-!
 # Semistandard Young tableaux
 

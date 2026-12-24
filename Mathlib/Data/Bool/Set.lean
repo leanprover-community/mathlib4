@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Set.Insert
 
+set_option doc.verso.suggestions false
+
 /-!
 # Booleans and set operations
 

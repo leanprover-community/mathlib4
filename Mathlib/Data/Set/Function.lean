@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Prod
 public import Mathlib.Data.Set.Restrict
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functions over sets
 

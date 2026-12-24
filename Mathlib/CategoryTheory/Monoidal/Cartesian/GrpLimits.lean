@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Monoidal.Internal.Limits
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso.suggestions false
+
 /-!
 # Limits in `Grp C`
 

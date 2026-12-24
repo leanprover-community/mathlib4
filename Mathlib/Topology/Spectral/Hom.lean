@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Spectral maps
 

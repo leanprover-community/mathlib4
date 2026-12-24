@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 
 meta import ProofWidgets.Component.OfRpcMethod
 
+set_option doc.verso.suggestions false
+
 /-! # GCongr widget
 
 This file defines a `gcongr?` tactic that displays a widget panel allowing to generate

@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.Basic
 
 import Mathlib.Tactic.ByContra
 
+set_option doc.verso.suggestions false
+
 /-!
 # Further lemmas about the natural numbers
 

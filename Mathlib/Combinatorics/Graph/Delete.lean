@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Graph.Subgraph
 
+set_option doc.verso.suggestions false
+
 /-!
 # Deletion of edges and vertices
 

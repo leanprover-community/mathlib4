@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate polynomials over fields
 

@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Localization.Ideal
 
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of commutative rings at the complement of a prime ideal
 

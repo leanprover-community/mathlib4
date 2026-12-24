@@ -10,6 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Meromorphicity of `Complex.tan` and `Complex.tanh`
 -/

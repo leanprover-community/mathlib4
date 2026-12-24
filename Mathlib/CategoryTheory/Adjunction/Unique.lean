@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option doc.verso.suggestions false
+
 /-!
 # Uniqueness of adjoints
 

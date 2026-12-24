@@ -14,6 +14,8 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of group actions involving quotient groups
 

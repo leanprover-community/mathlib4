@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence in distribution
 

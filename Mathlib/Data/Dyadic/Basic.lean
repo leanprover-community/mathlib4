@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dyadic rationals form an ordered ring
 

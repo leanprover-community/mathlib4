@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.Perm.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # List Sub-permutations
 

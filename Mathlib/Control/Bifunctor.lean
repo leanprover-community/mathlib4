@@ -9,6 +9,8 @@ public import Mathlib.Control.Basic
 public import Mathlib.Control.Functor
 public import Mathlib.Tactic.Common
 
+set_option doc.verso.suggestions false
+
 /-!
 # Functors with two arguments
 

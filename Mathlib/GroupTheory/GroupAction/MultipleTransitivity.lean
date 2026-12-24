@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 import Mathlib.SetTheory.Cardinal.Embedding
 
+set_option doc.verso.suggestions false
+
 /-! # Multiple transitivity
 
 * `MulAction.IsMultiplyPretransitive`:

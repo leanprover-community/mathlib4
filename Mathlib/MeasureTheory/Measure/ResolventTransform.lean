@@ -14,6 +14,8 @@ public import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
+set_option doc.verso.suggestions false
+
 /-!
 # Resolvent Transform of a Measure
 

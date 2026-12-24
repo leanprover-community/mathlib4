@@ -12,6 +12,8 @@ public import Mathlib.Topology.Category.TopCat.GrothendieckTopology
 
 import Mathlib.CategoryTheory.Sites.Preserves
 
+set_option doc.verso.suggestions false
+
 /-!
 # The big Zariski site of schemes
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Star.Unitary
 
+set_option doc.verso.suggestions false
+
 /-! # Partial isometries on ⋆-rings
 
 In this file we define partial isometries on ⋆-rings.

@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.Probability.Kernel.Composition.CompProd
 
+set_option doc.verso.suggestions false
+
 /-!
 # Composition-Product of a measure and a kernel
 

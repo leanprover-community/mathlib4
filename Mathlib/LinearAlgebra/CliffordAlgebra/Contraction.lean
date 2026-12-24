@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Contraction in Clifford Algebras
 

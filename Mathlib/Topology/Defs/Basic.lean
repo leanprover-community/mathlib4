@@ -12,6 +12,8 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.MkIffOfInductiveProp
 public import Mathlib.Util.DelabNonCanonical
 
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions about topological spaces
 

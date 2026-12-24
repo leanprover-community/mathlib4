@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integration with respect to a finite product of measures
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.Composition
 
+set_option doc.verso.suggestions false
+
 /-!
 
 # Birational maps between schemes

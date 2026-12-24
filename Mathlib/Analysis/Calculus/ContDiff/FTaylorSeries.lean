@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Calculus.FormalMultilinearSeries
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
+set_option doc.verso.suggestions false
+
 /-!
 # Iterated derivatives of a function
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Projection onto a closed interval
 

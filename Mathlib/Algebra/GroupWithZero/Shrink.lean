@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Shrink
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.GroupWithZero.TransferInstance
 
+set_option doc.verso.suggestions false
+
 /-!
 # Transfer group with zero structures from `α` to `Shrink α`
 -/

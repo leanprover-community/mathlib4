@@ -11,6 +11,8 @@ public import Mathlib.FieldTheory.Perfect
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Localization.Integral
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraically Closed Field
 

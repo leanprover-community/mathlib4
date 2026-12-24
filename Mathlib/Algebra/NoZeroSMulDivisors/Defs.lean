@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Free
 
+set_option doc.verso.suggestions false
+
 /-!
 # `NoZeroSMulDivisors`
 

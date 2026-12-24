@@ -9,6 +9,8 @@ public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Util.SynthesizeUsing
 
+set_option doc.verso.suggestions false
+
 /-!
 # Datatypes for `linarith`
 

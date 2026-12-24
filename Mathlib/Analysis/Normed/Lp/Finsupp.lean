@@ -11,6 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso.suggestions false
+
 /-!
 # Direct sum of metric spaces
 

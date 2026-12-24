@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
 public import Mathlib.Probability.Independence.Process.Basic
 public import Mathlib.Probability.Notation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Characterizing independence via bounded continuous functions
 

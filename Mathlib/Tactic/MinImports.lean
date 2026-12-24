@@ -16,6 +16,8 @@ public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Mathlib.Util.VersoRoles
 
+set_option doc.verso.suggestions false
+
 /-! # `#min_imports in` a command to find minimal imports
 
 `#min_imports in stx` scans the syntax `stx` to find a collection of minimal imports that should be

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.RingTheory.Bialgebra.Equiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # The category of commutative bialgebras over a commutative ring
 

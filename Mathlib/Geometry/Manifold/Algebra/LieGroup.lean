@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lie groups
 

@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.LinearAlgebra.Matrix.ZMatrix
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan matrices
 

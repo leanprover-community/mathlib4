@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Additional typeclass for modules over an algebra
 

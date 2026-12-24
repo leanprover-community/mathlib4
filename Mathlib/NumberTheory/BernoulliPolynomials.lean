@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.Bernoulli
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bernoulli polynomials
 

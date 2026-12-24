@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.EReal.Inv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators on extended real numbers
 

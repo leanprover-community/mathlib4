@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Gluing
 
 import Mathlib.Topology.Metrizable.Uniformity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Completely (pseudo)metrizable spaces
 

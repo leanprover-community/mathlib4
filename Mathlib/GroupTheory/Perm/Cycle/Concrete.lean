@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of cyclic permutations constructed from lists/cycles
 

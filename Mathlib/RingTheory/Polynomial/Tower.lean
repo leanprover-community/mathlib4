@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra towers for polynomial
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # The arithmetic function `ζ`
 

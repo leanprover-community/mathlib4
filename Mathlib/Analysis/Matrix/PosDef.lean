@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Matrix.Spectrum
 
+set_option doc.verso.suggestions false
+
 /-!
 # Spectrum of positive (semi)definite matrices
 

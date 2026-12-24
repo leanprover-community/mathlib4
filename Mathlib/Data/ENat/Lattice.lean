@@ -10,6 +10,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Order.SuccPred.ENat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extended natural numbers form a complete linear order
 

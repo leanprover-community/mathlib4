@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Localization.FractionRing
 
 import Mathlib.FieldTheory.Minpoly.Basic
 
+set_option doc.verso.suggestions false
+
 /-! # Almost integral elements -/
 
 @[expose] public section

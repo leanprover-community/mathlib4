@@ -13,6 +13,8 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
 
+set_option doc.verso.suggestions false
+
 /-!
 # Order properties of `Ring.inverse` in C⋆-algebras
 

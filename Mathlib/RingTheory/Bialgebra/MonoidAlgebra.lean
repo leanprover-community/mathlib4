@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
+set_option doc.verso.suggestions false
+
 /-!
 # The bialgebra structure on monoid algebras
 

@@ -12,6 +12,8 @@ public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.MetricSpace.Equicontinuity
 
+set_option doc.verso.suggestions false
+
 /-!
 # Topology induced by a family of seminorms
 

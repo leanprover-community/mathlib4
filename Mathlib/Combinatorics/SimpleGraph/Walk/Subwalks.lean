@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subwalks
 

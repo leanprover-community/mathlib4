@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso.suggestions false
+
 /-!
 # Germ of a function at a filter
 

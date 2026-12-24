@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Data.Set.Piecewise
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extra lemmas about products of monoids and groups
 

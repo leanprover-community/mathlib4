@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
+set_option doc.verso.suggestions false
+
 /-!
 # Integral elements of quadratic algebras
 

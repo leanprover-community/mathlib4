@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Divisibility.Units
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Divisibility in groups with zero.
 

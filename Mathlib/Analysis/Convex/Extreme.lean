@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Analysis.Convex.Hull
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extreme sets
 

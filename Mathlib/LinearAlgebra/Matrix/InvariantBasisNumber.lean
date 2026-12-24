@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso.suggestions false
+
 /-!
 # Invertible matrices over a ring with invariant basis number are square.
 

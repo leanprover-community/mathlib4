@@ -12,6 +12,8 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.KrullDimension.PID
 
+set_option doc.verso.suggestions false
+
 /-!
 # Regular local rings
 

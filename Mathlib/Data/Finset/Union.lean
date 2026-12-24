@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Fold
 public import Mathlib.Data.Multiset.Bind
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Unions of finite sets
 

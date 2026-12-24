@@ -14,6 +14,8 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Probability.CramerWold
 import Mathlib.Probability.Independence.CharacteristicFunction
 
+set_option doc.verso.suggestions false
+
 /-!
 # Central limit theorem
 

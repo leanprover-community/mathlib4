@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Pi
 public import Mathlib.Algebra.Ring.CompTypeclasses
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pi instances for ring
 

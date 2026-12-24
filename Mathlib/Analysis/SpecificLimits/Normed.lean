@@ -18,6 +18,8 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Order.Filter.AtTopBot.ModEq
 
+set_option doc.verso.suggestions false
+
 /-!
 # A collection of specific limit computations
 

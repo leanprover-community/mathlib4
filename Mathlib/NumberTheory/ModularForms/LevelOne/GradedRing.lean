@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
 import Mathlib.RingTheory.MvPolynomial.Groebner
 
+set_option doc.verso.suggestions false
+
 /-!
 # The graded ring of level-1 modular forms
 

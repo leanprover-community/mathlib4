@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 
+set_option doc.verso.suggestions false
+
 /-!
 # Wide equalizers and wide coequalizers
 

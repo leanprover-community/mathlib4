@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Fermat
 
 import Mathlib.RingTheory.Fintype
 
+set_option doc.verso.suggestions false
+
 /-!
 # The Lucas-Lehmer test for Mersenne primes
 

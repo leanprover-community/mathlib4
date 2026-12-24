@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hom orthogonal families.
 

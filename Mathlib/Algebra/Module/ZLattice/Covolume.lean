@@ -10,6 +10,8 @@ public import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso.suggestions false
+
 /-!
 # Covolume of ℤ-lattices
 

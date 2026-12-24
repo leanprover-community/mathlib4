@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.PartrecCode
 
+set_option doc.verso.suggestions false
+
 /-!
 # A simplified basis for partial recursive functions
 

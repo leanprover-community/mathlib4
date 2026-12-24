@@ -10,6 +10,8 @@ public import Mathlib.Logic.Function.Iterate
 
 import Mathlib.Tactic.Inhabit
 
+set_option doc.verso.suggestions false
+
 /-!
 # Extra facts about `Prod`
 

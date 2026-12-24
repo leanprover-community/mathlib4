@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Linear categories
 

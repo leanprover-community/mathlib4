@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
+set_option doc.verso.suggestions false
+
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.

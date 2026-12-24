@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # The upper half plane
 

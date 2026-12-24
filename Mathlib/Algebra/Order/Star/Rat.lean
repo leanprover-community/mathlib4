@@ -13,6 +13,8 @@ import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Data.NNRat.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Star ordered ring structures on `ℚ` and `ℚ≥0`
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.GradedObject.Bifunctor
 
+set_option doc.verso.suggestions false
+
 /-!
 # The action of trifunctors on graded objects
 

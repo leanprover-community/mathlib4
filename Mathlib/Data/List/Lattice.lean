@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structure of lists
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.CountableSeparatingOn
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Countably many infinite intervals separate points
 

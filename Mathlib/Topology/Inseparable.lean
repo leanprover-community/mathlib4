@@ -11,6 +11,8 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Order.UpperLower.Fibration
 
+set_option doc.verso.suggestions false
+
 /-!
 # Inseparable points in a topological space
 

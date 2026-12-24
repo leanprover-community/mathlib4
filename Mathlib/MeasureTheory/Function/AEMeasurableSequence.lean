@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sequence of measurable functions associated to a sequence of a.e.-measurable functions
 

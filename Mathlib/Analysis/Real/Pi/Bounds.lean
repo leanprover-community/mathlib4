@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pi
 

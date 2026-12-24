@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso.suggestions false
+
 /-!
 # Pivots of a matrix
 

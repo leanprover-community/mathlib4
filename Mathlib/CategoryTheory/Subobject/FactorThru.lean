@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Subobject.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Factoring through subobjects
 

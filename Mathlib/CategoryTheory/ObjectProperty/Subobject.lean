@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.Subobject.Lattice
 
+set_option doc.verso.suggestions false
+
 /-!
 # Subobjects satisfying a property of objects
 

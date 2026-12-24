@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Hom.MonoidWithZero
 public import Mathlib.Algebra.Ring.Equiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered ring homomorphisms
 

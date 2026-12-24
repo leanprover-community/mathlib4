@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions about filters
 

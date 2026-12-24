@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.Adjoin.Field
 
+set_option doc.verso.suggestions false
+
 /-!
 # Splitting fields
 

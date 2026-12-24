@@ -12,6 +12,8 @@ import Mathlib.Data.List.Enum
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.List.Perm.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Definition and basic properties of `List.offDiag`
 

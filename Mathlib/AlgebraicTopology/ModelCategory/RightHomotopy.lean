@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.PathObject
 
+set_option doc.verso.suggestions false
+
 /-!
 # Right homotopies in model categories
 

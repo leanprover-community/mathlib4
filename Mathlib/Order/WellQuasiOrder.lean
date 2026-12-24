@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.OrderIsoNat
 
+set_option doc.verso.suggestions false
+
 /-!
 # Well quasi-orders
 

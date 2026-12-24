@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson spaces
 

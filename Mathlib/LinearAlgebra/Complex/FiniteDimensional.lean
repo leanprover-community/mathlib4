@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.Order.Interval.Set.Infinite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Complex number as a finite-dimensional vector space over `ℝ`
 

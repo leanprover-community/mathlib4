@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Minor.Contract
 
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid Minors
 

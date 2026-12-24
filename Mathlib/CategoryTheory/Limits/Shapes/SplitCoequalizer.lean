@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 
+set_option doc.verso.suggestions false
+
 /-!
 # Split coequalizers
 

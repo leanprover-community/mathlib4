@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.OfAdjunction
 import Mathlib.CategoryTheory.Quotient.LocallySmall
 
+set_option doc.verso.suggestions false
+
 /-!
 # The homotopy category of bifibrant objects
 

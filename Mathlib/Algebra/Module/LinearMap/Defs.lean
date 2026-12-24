@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.RingHom
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi)linear maps
 

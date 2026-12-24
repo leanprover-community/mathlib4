@@ -7,6 +7,8 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Monad combinators, as in Haskell's Control.Monad.
 -/

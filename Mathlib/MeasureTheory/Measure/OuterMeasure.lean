@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing a measure from an outer measure
 

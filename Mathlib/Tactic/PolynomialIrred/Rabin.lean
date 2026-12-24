@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Primality
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso.suggestions false
+
 /-!
 # Rabin certificates for the irreducibility of integer polynomials
 

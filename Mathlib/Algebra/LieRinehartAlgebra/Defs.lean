@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Derivation.Lie
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lie-Rinehart algebras
 

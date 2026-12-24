@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Finset.Fin
 
 import Mathlib.Algebra.Order.Interval.Finset.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Sets without arithmetic progressions of length three and Roth numbers
 

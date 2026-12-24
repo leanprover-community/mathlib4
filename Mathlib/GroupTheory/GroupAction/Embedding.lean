@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.FunLike
 public import Mathlib.Algebra.Group.Opposite
 
+set_option doc.verso.suggestions false
+
 /-!
 # Group actions on embeddings
 

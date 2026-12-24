@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import Mathlib.RingTheory.ClassGroup.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental Cone
 

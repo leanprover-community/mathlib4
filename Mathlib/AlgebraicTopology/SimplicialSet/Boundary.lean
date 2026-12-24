@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
 public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
+set_option doc.verso.suggestions false
+
 /-!
 # The boundary of the standard simplex
 

@@ -9,6 +9,8 @@ public import Mathlib.Order.Concept
 
 import Mathlib.Order.UpperLower.CompleteLattice
 
+set_option doc.verso.suggestions false
+
 /-!
 # Dedekind-MacNeille completion
 

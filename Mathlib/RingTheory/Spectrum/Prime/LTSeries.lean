@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about `LTSeries` in the prime spectrum
 

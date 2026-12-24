@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Hom
 
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of non-unital algebras
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.List.AList
 
+set_option doc.verso.suggestions false
+
 /-!
 # Connections between `Finsupp` and `AList`
 

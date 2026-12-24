@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra instances
 

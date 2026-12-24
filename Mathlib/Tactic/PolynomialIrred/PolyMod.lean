@@ -14,6 +14,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Arithmetic modulo a prime and a polynomial
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 
+set_option doc.verso.suggestions false
+
 /-!
 # The distinguished triangle of a short exact sequence in an abelian category
 

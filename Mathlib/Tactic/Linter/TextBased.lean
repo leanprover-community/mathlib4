@@ -16,6 +16,8 @@ set_option linter.style.header false
 
 meta section
 
+set_option doc.verso.suggestions false
+
 /-!
 # Text-based linters
 

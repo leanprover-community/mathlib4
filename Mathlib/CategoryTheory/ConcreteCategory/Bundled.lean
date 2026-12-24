@@ -8,6 +8,8 @@ module
 import Batteries.Linter.Misc
 import Mathlib.Init
 
+set_option doc.verso.suggestions false
+
 /-!
 # Bundled types
 

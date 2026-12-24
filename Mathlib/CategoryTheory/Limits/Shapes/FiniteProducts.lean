@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso.suggestions false
+
 /-!
 # Categories with finite (co)products
 

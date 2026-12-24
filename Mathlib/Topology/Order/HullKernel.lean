@@ -10,6 +10,8 @@ public import Mathlib.Order.Irreducible
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Sets.Closeds
 
+set_option doc.verso.suggestions false
+
 /-!
 # Hull-Kernel Topology
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lie subalgebras
 

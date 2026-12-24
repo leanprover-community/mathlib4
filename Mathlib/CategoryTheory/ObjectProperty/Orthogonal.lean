@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 
+set_option doc.verso.suggestions false
+
 /-!
 # Orthogonal of a property of objects
 

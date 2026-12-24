@@ -9,6 +9,8 @@ public import Std.Data.DTreeMap.Internal.Operations
 
 import Mathlib.Tactic.Attr.Register
 
+set_option doc.verso.suggestions false
+
 /-!
 # Simp tags for core lemmas
 

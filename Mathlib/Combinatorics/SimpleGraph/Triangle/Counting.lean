@@ -11,6 +11,8 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso.suggestions false
+
 /-!
 # Triangle counting lemma
 

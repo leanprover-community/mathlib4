@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Evaluation of polynomials in an algebra
 

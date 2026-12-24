@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Lie.Submodule
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lie algebras of associative algebras
 

@@ -8,6 +8,8 @@ module
 public meta import Mathlib.Data.Int.Init
 public import Mathlib.Tactic.NormNum.Ineq
 
+set_option doc.verso.suggestions false
+
 /-!
 # `norm_num` extension for integer div/mod and divides
 

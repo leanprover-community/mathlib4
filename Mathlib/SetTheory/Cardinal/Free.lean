@@ -14,6 +14,8 @@ import Mathlib.Data.Finsupp.Fintype
 import Mathlib.Data.ZMod.Defs
 import Mathlib.GroupTheory.FreeGroup.Reduce
 
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinalities of free constructions
 

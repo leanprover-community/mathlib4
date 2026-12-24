@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.HomCongr
 
+set_option doc.verso.suggestions false
+
 /-!
 # Colimits of connected index categories
 

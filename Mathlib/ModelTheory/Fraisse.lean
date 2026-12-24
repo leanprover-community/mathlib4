@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.ModelTheory.Bundled
 public import Mathlib.ModelTheory.PartialEquiv
 
+set_option doc.verso.suggestions false
+
 /-!
 # Fraïssé Classes and Fraïssé Limits
 

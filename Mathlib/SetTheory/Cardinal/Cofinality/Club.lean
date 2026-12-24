@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 
+set_option doc.verso.suggestions false
+
 /-!
 # Club sets and stationary sets
 

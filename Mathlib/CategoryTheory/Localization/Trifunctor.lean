@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Localization.Bifunctor
 
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting of trifunctors
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Int.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Squarefree rationals
 

@@ -10,6 +10,8 @@ public import Mathlib.Probability.Kernel.Composition.Prod
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
+set_option doc.verso.suggestions false
+
 /-!
 # Class `IsDeterministic` of deterministic kernels
 

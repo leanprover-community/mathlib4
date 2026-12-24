@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
+set_option doc.verso.suggestions false
+
 /-!
 # Incenters, excenters, and volumes of simplices
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option doc.verso.suggestions false
+
 /-!
 # Equalizers as pullbacks of products
 

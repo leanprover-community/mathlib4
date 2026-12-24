@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso.suggestions false
+
 /-!
 # Scaling Haar measure by a continuous isomorphism
 
