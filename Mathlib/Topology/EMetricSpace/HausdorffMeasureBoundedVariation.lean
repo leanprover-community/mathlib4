@@ -29,12 +29,11 @@ one-dimensional Hausdorff measure of the image `f '' s`.
 
 open ENNReal Set Filter Topology Metric
 
-public section
 
 namespace MeasureTheory.Measure
 variable {α E : Type*} [LinearOrder α] [EMetricSpace E] (f : α → E) (s : Set α) {ε : ℝ}
 
-private lemma eVariationOn_inter_Icc_eq (htop : BoundedVariationOn f s) {x y : α} (hx : x ∈ s)
+lemma eVariationOn_inter_Icc_eq (htop : BoundedVariationOn f s) {x y : α} (hx : x ∈ s)
     (hxy : x ≤ y) :
     eVariationOn f (s ∩ Icc x y) = ENNReal.ofReal
       ((eVariationOn f (s ∩ Iic y)).toReal - (eVariationOn f (s ∩ Iic x)).toReal) := by
@@ -44,17 +43,17 @@ private lemma eVariationOn_inter_Icc_eq (htop : BoundedVariationOn f s) {x y : �
 
 /-- The set of elements `x` where `eVariationOn f (s ∩ Iic x)` sits between `[k * ε, (k + 1) * ε)`.
 This provides coverings of `s` where each piece has variation at most `ε`. -/
-private def slice (ε : ℝ) (k : ℕ) : Set α :=
+def slice (ε : ℝ) (k : ℕ) : Set α :=
   {x ∈ s | k * ε ≤ (eVariationOn f (s ∩ Iic x)).toReal ∧
     (eVariationOn f (s ∩ Iic x)).toReal < (k + 1) * ε}
 
-private lemma subset_iUnion_slice (hε : 0 < ε) : s ⊆ ⋃ k, slice f s ε k := by
+lemma subset_iUnion_slice (hε : 0 < ε) : s ⊆ ⋃ k, slice f s ε k := by
   intro x hx
   refine mem_iUnion.mpr ⟨⌊(eVariationOn f (s ∩ Iic x)).toReal / ε⌋₊, hx, ?_, ?_⟩
   · exact (le_div_iff₀ hε).mp (Nat.floor_le (by positivity))
   · exact (div_lt_iff₀ hε).mp (Nat.lt_floor_add_one _)
 
-private lemma ediam_image_slice_le (htop : BoundedVariationOn f s) (k : ℕ) :
+lemma ediam_image_slice_le (htop : BoundedVariationOn f s) (k : ℕ) :
     ediam (f '' slice f s ε k) ≤ ENNReal.ofReal ε := by
   refine ediam_image_le_iff.mpr fun x hx y hy ↦ ?_
   wlog! hxy : x ≤ y
@@ -63,7 +62,7 @@ private lemma ediam_image_slice_le (htop : BoundedVariationOn f s) (k : ℕ) :
   rw [eVariationOn_inter_Icc_eq f s htop hx.1 hxy]
   exact ENNReal.ofReal_le_ofReal (by linarith [hx.2.1, hy.2.2])
 
-private lemma sum_eVariationOn_slice_le (htop : BoundedVariationOn f s) (hε : 0 ≤ ε) (m : ℕ) :
+lemma sum_eVariationOn_slice_le (htop : BoundedVariationOn f s) (hε : 0 ≤ ε) (m : ℕ) :
     ∑ k ∈ Finset.range m, eVariationOn f (slice f s ε k) ≤ eVariationOn f s := by
   trans eVariationOn f {x ∈ s | (eVariationOn f (s ∩ Iic x)).toReal < m * ε}
   swap
@@ -79,6 +78,7 @@ private lemma sum_eVariationOn_slice_le (htop : BoundedVariationOn f s) (hε : 0
       linarith [hx.2, hy.2.1]
     · exact Set.union_subset (fun x hx ↦ ⟨hx.1, by grind⟩) (fun x hx ↦ ⟨hx.1, mod_cast hx.2.2⟩)
 
+public section Public
 variable [MeasurableSpace E] [BorelSpace E]
 
 /-- For any map `f` and any set `s`, `μH[1] (f '' s)` is at most the variation of `f` on `s`. -/
@@ -153,4 +153,5 @@ theorem hausdorffMeasure_image_eq_eVariationOn_of_monotoneOn [PartialOrder E] (h
   obtain ⟨u, hu, h : s ∩ f ⁻¹' {y} = s ∩ u⟩ := ordConnected_singleton.preimage_monotoneOn hf
   simpa [h] using hs.inter hu
 
+end Public
 end MeasureTheory.Measure
