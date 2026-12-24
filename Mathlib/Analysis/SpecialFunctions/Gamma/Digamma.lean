@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.Meromorphic.Complex
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 
-
 /-!
 # The digamma function
 
