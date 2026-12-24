@@ -5,7 +5,6 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
@@ -39,7 +38,8 @@ variable {R S : Type*} (n : Type*) [CommRing R] [CommRing S] [Fintype n] [Decida
 variable (f : R →+* S)
 
 variable (R) in
-/-- The universal characteristic polynomial for `n × n`-matrices,
+/--
+The universal characteristic polynomial for `n × n`-matrices,
 is the characteristic polynomial of `Matrix.mvPolynomialX n n ℤ` with entries `Xᵢⱼ`.
 
 Its `i`-th coefficient is a homogeneous polynomial of degree `n - i`,
@@ -47,7 +47,8 @@ see `Matrix.charpoly.univ_coeff_isHomogeneous`.
 
 By evaluating the coefficients at the entries of a matrix `M`,
 one obtains the characteristic polynomial of `M`,
-see `Matrix.charpoly.univ_map_eval₂Hom`. -/
+see `Matrix.charpoly.univ_map_eval₂Hom`.
+-/
 noncomputable
 abbrev univ : Polynomial (MvPolynomial (n × n) R) :=
   charpoly <| mvPolynomialX n n R
@@ -78,7 +79,7 @@ lemma univ_natDegree [Nontrivial R] : (univ R n).natDegree = Fintype.card n :=
 
 @[simp]
 lemma univ_coeff_card : (univ R n).coeff (Fintype.card n) = 1 := by
-  suffices Polynomial.coeff (univ ℤ n) (Fintype.card n) = 1 by
+  suffices (univ ℤ n).coeff (Fintype.card n) = 1 by
     rw [← univ_map_map n (Int.castRingHom R), Polynomial.coeff_map, this, map_one]
   rw [← univ_natDegree ℤ n]
   exact (univ_monic ℤ n).leadingCoeff
@@ -89,7 +90,7 @@ lemma optionEquivLeft_symm_univ_isHomogeneous :
   have aux : Fintype.card n = 0 + ∑ i : n, 1 := by
     simp only [zero_add, Finset.sum_const, smul_eq_mul, mul_one, Fintype.card]
   simp only [aux, univ, charpoly, charmatrix, scalar_apply, RingHom.mapMatrix_apply, det_apply',
-    sub_apply, map_apply, of_apply, map_sum, map_mul, map_intCast, map_prod, map_sub,
+    Matrix.sub_apply, map_apply, of_apply, map_sum, map_mul, map_intCast, map_prod, map_sub,
     optionEquivLeft_symm_apply, Polynomial.aevalTower_C, rename_X, diagonal, mvPolynomialX]
   apply IsHomogeneous.sum
   rintro i -

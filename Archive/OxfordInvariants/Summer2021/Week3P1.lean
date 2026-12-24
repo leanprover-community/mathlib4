@@ -3,11 +3,13 @@ Copyright (c) 2021 Yaël Dillies, Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies, Bhavik Mehta
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Cast.Field
-import Mathlib.Data.Nat.Cast.Order.Field
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.Cast.Field
+public import Mathlib.Data.Nat.Cast.Order.Field
+public import Mathlib.Tactic.Positivity
 
 /-!
 # The Oxford Invariants Puzzle Challenges - Summer 2021, Week 3, Problem 1
@@ -15,7 +17,7 @@ import Mathlib.Tactic.Positivity
 ## Original statement
 
 Let `n ≥ 3`, `a₁, ..., aₙ` be strictly positive integers such that `aᵢ ∣ aᵢ₋₁ + aᵢ₊₁` for
-`i = 2, ..., n - 1`. Show that $\sum_{i=1}^{n-1}\dfrac{a_0a_n}{a_ia_{i+1}} ∈ \mathbb N$.
+`i = 2, ..., n - 1`. Show that $`\sum_{i=1}^{n-1}\dfrac{a_0a_n}{a_ia_{i+1}} ∈ \mathbb N`.
 
 ## Comments
 
@@ -42,32 +44,35 @@ Overall, the indexing is a bit of a mess to understand. But, trust Lean, it work
 
 Let `n : ℕ`, `a : ℕ → ℕ`, `∀ i ≤ n, 0 < a i`, `∀ i, i + 2 ≤ n → aᵢ₊₁ ∣ aᵢ + aᵢ₊₂` (read `→` as
 "implies"). Then there exists `b : ℕ` such that `b` as an element of any linearly ordered field
-equals $\sum_{i=0}^{n-1} (a_0 a_n) / (a_i a_{i+1})$.
+equals $`\sum_{i=0}^{n-1} (a_0 a_n) / (a_i a_{i+1})`.
 
 ## Proof outline
 
 The case `n = 0` is trivial.
 
 For `n + 1`, we prove the result by induction but by adding `aₙ₊₁ ∣ aₙ * b - a₀` to the induction
-hypothesis, where `b` is the previous sum, $\sum_{i=0}^{n-1} (a_0 a_n) / (a_i a_{i+1})$, as a
+hypothesis, where `b` is the previous sum, $`\sum_{i=0}^{n-1} (a_0 a_n) / (a_i a_{i+1})`, as a
 natural.
+
 * Base case:
-  * $\sum_{i=0}^0 (a_0 a_{0+1}) / (a_0 a_{0+1})$ is a natural:
-    $\sum_{i=0}^0 (a_0 a_{0+1}) / (a_0 a_{0+1}) = (a_0 a_1) / (a_0 a_1) = 1$.
+  * $`\sum_{i=0}^0 (a_0 a_{0+1}) / (a_0 a_{0+1})` is a natural:
+    $`\sum_{i=0}^0 (a_0 a_{0+1}) / (a_0 a_{0+1}) = (a_0 a_1) / (a_0 a_1) = 1`.
   * Divisibility condition:
     `a₀ * 1 - a₀ = 0` is clearly divisible by `a₁`.
 * Induction step:
-  * $\sum_{i=0}^n (a_0 a_{n+1}) / (a_i a_{i+1})$ is a natural:
-    $$\sum_{i=0}^{n+1} (a_0 a_{n+2}) / (a_i a_{i+1})
+  * $`\sum_{i=0}^n (a_0 a_{n+1}) / (a_i a_{i+1})` is a natural:
+    $$`\sum_{i=0}^{n+1} (a_0 a_{n+2}) / (a_i a_{i+1})
       = \sum_{i=0}^n\ (a_0 a_{n+2}) / (a_i a_{i+1}) + (a_0 a_{n+2}) / (a_{n+1} a_{n+2})
       = a_{n+2} / a_{n+1} × \sum_{i=0}^n (a_0 a_{n+1}) / (a_i a_{i+1}) + a_0 / a_{n+1}
       = a_{n+2} / a_{n+1} × b + a_0 / a_{n+1}
-      = (a_n + a_{n+2}) / a_{n+1} × b - (a_n b - a_0)(a_{n+1})$$
+      = (a_n + a_{n+2}) / a_{n+1} × b - (a_n b - a_0)(a_{n+1})`
     which is a natural because `(aₙ + aₙ₊₂)/aₙ₊₁`, `b` and `(aₙ * b - a₀)/aₙ₊₁` are (plus an
     annoying inequality, or the fact that the original sum is positive because its terms are).
   * Divisibility condition:
     `aₙ₊₁ * ((aₙ + aₙ₊₂)/aₙ₊₁ * b - (aₙ * b - a₀)/aₙ₊₁) - a₀ = aₙ₊₁aₙ₊₂b` is divisible by `aₙ₊₂`.
 -/
+
+public section
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 
