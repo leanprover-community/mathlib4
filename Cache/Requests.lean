@@ -503,7 +503,8 @@ def classifyUpload (httpCode? : Option Nat) (exitCode : Nat)
 
 /-- Calls `curl` to download a single file from `location` to `CACHEDIR`
 (`.cache`). -/
-def downloadFile (location : Location) (hash : UInt64) : IO (TransferVerdict .download) := do
+def downloadFile (location : Location) (hash : IO.ModuleHash) :
+    IO (TransferVerdict .download) := do
   let fileName := hash.asLTar
   let url := location.fileURL fileName
   let path := IO.CACHEDIR / fileName
@@ -522,15 +523,15 @@ def downloadFile (location : Location) (hash : UInt64) : IO (TransferVerdict .do
     IO.FS.removeFile partPath
   return verdict
 
-/-- Extract hash from filename (e.g., "/path/to/.cache/00012345.ltar" → 0x12345).
+/-- Extract hash from filename (e.g., "/path/to/.cache/00012345.ltar" → `00012345`).
     Handles a finished `<hash>.ltar`, an in-flight `<hash>.ltar<PARTSUFFIX>`, and a
     `<hash>.ltar.part` left in the cache by a version that wrote untagged temporaries. -/
-def hashFromFileName (path : FilePath) : Option UInt64 :=
+def hashFromFileName (path : FilePath) : Option IO.ModuleHash :=
   let peel (name : String) := (FilePath.mk name).fileStem.getD name
   let name := path.fileName.getD path.toString
   -- Peel one extension at a time — `.part`, this process's tag, `.ltar` — and take the first stem
   -- that parses as a hash, so all three shapes above resolve without knowing which one this is.
-  [name, peel name, peel (peel name), peel (peel (peel name))].findSome? String.parseHexToUInt64?
+  [name, peel name, peel (peel name), peel (peel (peel name))].findSome? IO.ModuleHash.ofHex?
 
 /-- Decompress a batch of files using a single leantar invocation -/
 def decompressBatch (files : Array (FilePath × Lean.Name))
@@ -556,7 +557,7 @@ def decompressBatch (files : Array (FilePath × Lean.Name))
 
 /-- Configuration for decompression during download -/
 structure DecompConfig where
-  hashToMod : Std.HashMap UInt64 Lean.Name  -- filename hash → module name
+  hashToMod : Std.HashMap IO.ModuleHash Lean.Name  -- filename hash → module name
   force : Bool
   isMathlibRoot : Bool
   mathlibDepPath : FilePath
@@ -585,7 +586,7 @@ structure TransferState where
   speed : Nat := 0
   /-- Failed downloads. When curl reports fewer transfers than requested, every unserved
   file counts as failed. -/
-  failedHashes : Std.HashSet UInt64 := ∅
+  failedHashes : Std.HashSet IO.ModuleHash := ∅
   /-- Decompression pipeline state; used only when a `DecompConfig` is set. -/
   decomp : DecompState := {}
 
@@ -677,11 +678,11 @@ def monitorCurl {dir : TransferDirection} (args : Array String) (size : Nat)
     (caption : String) (speedVar : String)
     (classify : Option Nat → Nat → TransferVerdict dir) (removeOnError := false)
     (decompConfig : Option DecompConfig := none)
-    (decompState : DecompState := {}) : IO (TransferState × Std.HashSet UInt64) := do
+    (decompState : DecompState := {}) : IO (TransferState × Std.HashSet IO.ModuleHash) := do
   let useAnsi := (← IO.getEnv "TERM").isSome
   -- Hashes of the files this pass fetched, used to decide what the next
   -- location still needs to retry.
-  let servedRef ← IO.mkRef (∅ : Std.HashSet UInt64)
+  let servedRef ← IO.mkRef (∅ : Std.HashSet IO.ModuleHash)
   let mkStatus (s : TransferState) : String := Id.run do
     let speedStr :=
       if s.speed != 0 then
@@ -818,7 +819,7 @@ decompression pipeline in `decompState`; serial mode passes it through. -/
 private def downloadFilesFromLocation (location : Location)
     (hashMap : IO.ModuleHashMap)
     (mode : IO.CurlMode) (decompConfig : Option DecompConfig) (decompState : DecompState) :
-    IO (TransferState × Std.HashSet UInt64) := do
+    IO (TransferState × Std.HashSet IO.ModuleHash) := do
   let size := hashMap.size
   if mode.parallel then
     IO.FS.writeFile IO.CURLCFG (← mkGetConfigContent location hashMap)
@@ -845,7 +846,7 @@ private def downloadFilesFromLocation (location : Location)
         downloadFile location hash) :: acc
     -- Anything but a delivery or a 404 miss is a failure, including a task that threw.
     let (served, failedHashes) :=
-      r.foldl (init := ((∅ : Std.HashSet UInt64), (∅ : Std.HashSet UInt64)))
+      r.foldl (init := ((∅ : Std.HashSet IO.ModuleHash), (∅ : Std.HashSet IO.ModuleHash)))
         fun (served, failedHashes) (hash, t) =>
           match t.get with
           | .ok .delivered => (served.insert hash, failedHashes)
@@ -928,8 +929,8 @@ def downloadFiles
   -- Set up one decompression config for all download rounds, with the pipeline
   -- state carried between them via `decompState`.
   let decompConfig ← if decompress then
-    let hashToMod : Std.HashMap UInt64 Lean.Name := hashMap.fold (init := ∅) fun acc mod hash =>
-      acc.insert hash mod
+    let hashToMod : Std.HashMap IO.ModuleHash Lean.Name :=
+      hashMap.fold (init := ∅) fun acc mod hash => acc.insert hash mod
     pure (some { hashToMod, force := forceUnpack, isMathlibRoot, mathlibDepPath : DecompConfig })
   else
     pure none
@@ -945,7 +946,7 @@ def downloadFiles
     if batch.isEmpty then break
     if retry then
       IO.println s!"Retrying {batch.size} failed download(s)"
-    let mut failedHashes : Std.HashSet UInt64 := ∅
+    let mut failedHashes : Std.HashSet IO.ModuleHash := ∅
     for location in locations do
       if batch.isEmpty then break
       let scopeNote := match location.sha? with | some s => s!" (scope {s})" | none => ""
