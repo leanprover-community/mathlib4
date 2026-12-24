@@ -880,7 +880,7 @@ def readLocationsFrom (repo : String) (containerBases : List (Option Container �
       let scopes := if unsafeScopes.isEmpty then [scope? <|> headScope?] else unsafeScopes.map some
       (some sharedScope :: scopes).map location
     else
-      [location (if unsafeScopes.isEmpty then scope? else none)]
+      [location none]
 
 /--
 The locations a read for `repo` tries, most trusted first: the lookup chain of
@@ -893,10 +893,8 @@ def readLocations (repo : String) (unsafeScopes : List String := []) :
     IO.CacheM (List Location) := do
   let containerBases ← effectiveGetBases repo
   let scope? ← getRepoScope
-  -- With no explicit scope, the forks round defaults to HEAD: `cache get` on a
-  -- checked-out commit retrieves what CI built for exactly that commit, fork
-  -- included. This adds no trust over an unscoped forks read — the namespace
-  -- can only hold artifacts built from the commit the reader already has.
+  -- With no explicit scope, the commit scope of the forks round is HEAD: it holds
+  -- only artifacts built from the commit the reader already has.
   let headScope? ← if scope?.isNone && unsafeScopes.isEmpty then
       try pure (some (← getGitCommitHash)) catch _ => pure none
     else pure none
