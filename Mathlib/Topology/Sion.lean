@@ -306,7 +306,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
     generalizing X with
   | empty => simpa using ht _ ne_X.choose_spec
   | @insert b s _ hs hrec =>  -- insert case
-    have hb : (b ∈ Y) := hsY (mem_insert b s)
+    have hb : (b ∈ Y) := hsY (mem_insert_self b s)
     let X' := X ∩ (fun x ↦ f x b) ⁻¹' Iic t
     rcases Set.eq_empty_or_nonempty X' with X'_e | X'_ne
     · -- When `X'` is empty, we may set `y0 := b`

@@ -38,9 +38,9 @@ open OrderDual
 namespace Order
 
 /-- A filter on a preorder `P` is a subset of `P` that is
-  * nonempty
-  * downward directed
-  * upward closed. -/
+* nonempty
+* downward directed
+* upward closed. -/
 structure PFilter (P : Type*) [Preorder P] where
   dual : Ideal Pᵒᵈ
 

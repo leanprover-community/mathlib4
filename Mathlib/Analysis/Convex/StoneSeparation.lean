@@ -103,7 +103,7 @@ theorem exists_convex_convex_compl_subset (hs : Convex 𝕜 s) (ht : Convex 𝕜
   suffices h : Disjoint (convexHull 𝕜 (insert c C)) t by
     rw [hmax.eq_of_subset ⟨convex_convexHull _ _, h⟩ <|
       (subset_insert ..).trans <| subset_convexHull ..] at hc
-    exact hc (subset_convexHull _ _ <| mem_insert _ _)
+    exact hc (subset_convexHull _ _ <| mem_insert_self _ _)
   rw [convexHull_insert ⟨z, hzC⟩, convexJoin_singleton_left]
   refine disjoint_iUnion₂_left.2 fun a ha => disjoint_iff_inter_eq_empty.2 (h a ?_)
   rwa [← hC.1.convexHull_eq]

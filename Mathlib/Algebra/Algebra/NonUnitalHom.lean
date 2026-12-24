@@ -34,8 +34,8 @@ will be a `NonUnitalAlgHom`.
 
 ## Main definitions
 
-  * `NonUnitalAlgHom`
-  * `AlgHom.toNonUnitalAlgHom`
+* `NonUnitalAlgHom`
+* `AlgHom.toNonUnitalAlgHom`
 
 ## Tags
 

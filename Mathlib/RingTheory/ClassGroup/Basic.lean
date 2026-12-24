@@ -462,6 +462,9 @@ theorem card_classGroup_eq_one_iff [IsDedekindDomain R] [Fintype (ClassGroup R)]
   · rw [hI]; exact bot_isPrincipal
   · exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_iff_ne_zero.mpr hI)).mp (eq_one _)
 
+instance [Finite (ClassGroup R)] : Fact (IsMulTorsion (ClassGroup R)) :=
+  ⟨isMulTorsion_of_finite⟩
+
 /-- If the class group is a torsion group, then every ideal has a nonzero power that is
 principal. -/
 theorem ClassGroup.exists_pow_isPrincipal [IsDedekindDomain R] (hR : IsMulTorsion (ClassGroup R))

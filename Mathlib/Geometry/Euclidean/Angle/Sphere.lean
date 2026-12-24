@@ -601,8 +601,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
       rwa [← collinear_iff_of_two_zsmul_oangle_eq h]
     refine Or.inr ?_
     rw [Set.insert_comm p₁ p₂] at hc
-    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (Set.mem_insert _ _)
-      (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) he]
+    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (by simp) (by simp) he]
   · exact Or.inl (cospherical_of_two_zsmul_oangle_eq_of_not_collinear h hc)
 
 /-- Converse of "angles in same segment are equal" and "opposite angles of a cyclic quadrilateral
