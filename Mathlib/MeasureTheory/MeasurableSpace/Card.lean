@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinal of sigma-algebras
 
@@ -33,7 +30,6 @@ indeed generates this sigma-algebra.
 
 @[expose] public section
 
-
 universe u v
 
 variable {α : Type u}
@@ -52,7 +48,7 @@ generated all the sets in the sigma-algebra.
 This construction is very similar to that of the Borel hierarchy. -/
 def generateMeasurableRec (s : Set (Set α)) (i : Ordinal) : Set (Set α) :=
   let S := ⋃ j < i, generateMeasurableRec s j
-  s ∪ {∅} ∪ compl '' S ∪ Set.range fun f : ℕ → S => ⋃ n, (f n).1
+  s ∪ {∅} ∪ compl '' S ∪ Set.range fun f : ℕ → S => ⋃ n, (f n).val
 termination_by i
 
 theorem self_subset_generateMeasurableRec (s : Set (Set α)) (i : Ordinal) :
@@ -106,7 +102,7 @@ theorem generateMeasurableRec_induction {s : Set (Set α)} {i : Ordinal} {t : Se
     exact hc u (IH j hj u hj') ⟨j, hj.trans_le hk, hj'⟩
   · apply hn
     intro n
-    obtain ⟨j, hj, hj'⟩ := mem_iUnion₂.1 (f n).2
+    obtain ⟨j, hj, hj'⟩ := mem_iUnion₂.1 (f n).property
     use IH j hj _ hj', j, hj.trans_le hk
 
 theorem generateMeasurableRec_omega_one (s : Set (Set α)) :

@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Seq.Defs
 public import Mathlib.Tactic.ENatToNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of sequences (possibly infinite lists)
 
@@ -368,7 +365,6 @@ end Map
 
 section Join
 
-
 @[simp]
 theorem join_nil : join nil = (nil : Seq α) :=
   destruct_eq_none rfl
@@ -666,8 +662,8 @@ theorem all_cons {p : α → Prop} {hd : α} {tl : Seq α} (h_hd : p hd) (h_tl :
 
 theorem all_get {p : α → Prop} {s : Seq α} (h : ∀ x ∈ s, p x) {n : ℕ} {x : α}
     (hx : s.get? n = .some x) :
-    p x := by
-  exact h _ (get?_mem hx)
+    p x :=
+  h _ (get?_mem hx)
 
 theorem all_of_get {p : α → Prop} {s : Seq α} (h : ∀ n x, s.get? n = .some x → p x) :
     ∀ x ∈ s, p x := by
@@ -772,7 +768,6 @@ theorem Pairwise.cons_cons_of_trans {R : α → α → Prop} [IsTrans _ R] {hd t
   apply Pairwise.cons _ h_tl
   simp only [mem_cons_iff, forall_eq_or_imp]
   exact ⟨h_hd, fun x hx ↦ Trans.simple h_hd ((cons_elim h_tl).left x hx)⟩
-
 
 /-- Coinductive principle for `Pairwise`. -/
 theorem Pairwise.coind {R : α → α → Prop} {s : Seq α}

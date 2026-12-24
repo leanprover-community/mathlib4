@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in the over category
 
@@ -21,7 +18,6 @@ finite limits, and if `C` has arbitrary wide pullbacks then `Over B` has limits.
 -/
 
 public section
-
 
 universe w v u
 
