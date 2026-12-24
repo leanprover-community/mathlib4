@@ -154,6 +154,39 @@ theorem squarefree_iff_irreducible_sq_not_dvd_of_exists_irreducible {r : R}
 
 end Irreducible
 
+section
+variable [CommMonoid R] [DecompositionMonoid R]
+
+theorem Squarefree.isRelPrime_of_mul_self_dvd_mul {x y z : R} (hx : Squarefree x)
+    (hp : IsRelPrime x y) (hz : z * z ∣ x * y) : IsRelPrime z x := by
+  intro d hdz hdx
+  have hd : d * d ∣ x * y := (mul_dvd_mul hdz hdz).trans hz
+  have hdy := hp.of_dvd_left hdx
+  exact hx d ((hdy.mul_left hdy).dvd_of_dvd_mul_right hd)
+
+/-- `x * y` is square-free iff `x` and `y` have no common factors and are themselves square-free. -/
+theorem squarefree_mul_iff {x y : R} :
+    Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y := by
+  refine ⟨fun h ↦ ⟨.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩, ?_⟩
+  rintro ⟨hp, hx, hy⟩ z hz
+  have hzx := Squarefree.isRelPrime_of_mul_self_dvd_mul hx hp hz
+  exact hy z ((hzx.mul_left hzx).dvd_of_dvd_mul_left hz)
+
+open scoped Function in
+theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
+    {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
+    Squarefree (∏ i ∈ s, f i) := by
+  induction s using Finset.cons_induction with
+  | empty => simp
+  | cons a s ha ih =>
+    rw [Finset.prod_cons, squarefree_mul_iff]
+    rw [Finset.coe_cons, Set.pairwise_insert] at hs
+    refine ⟨.prod_right fun i hi ↦ ?_, hs' a (by simp), ?_⟩
+    · exact (hs.right i (by simp [hi]) fun h ↦ ha (h ▸ hi)).left
+    · exact ih hs.left fun i hi ↦ hs' i <| Finset.mem_cons_of_mem hi
+
+end
+
 section IsRadical
 
 section
@@ -226,25 +259,6 @@ theorem associated_of_isSquare_mul (hx : Squarefree x) (hy : Squarefree y)
 end Squarefree
 
 variable [DecompositionMonoid R]
-
-/-- `x * y` is square-free iff `x` and `y` have no common factors and are themselves square-free. -/
-theorem squarefree_mul_iff : Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y :=
-  ⟨fun h ↦ ⟨IsRelPrime.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩,
-    fun ⟨hp, sqx, sqy⟩ _ dvd ↦ hp (sqy.dvd_of_squarefree_of_mul_dvd_mul_left dvd)
-      (sqx.dvd_of_squarefree_of_mul_dvd_mul_right dvd)⟩
-
-open scoped Function in
-theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
-    {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
-    Squarefree (∏ i ∈ s, f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s ha ih =>
-    rw [Finset.prod_cons, squarefree_mul_iff]
-    rw [Finset.coe_cons, Set.pairwise_insert] at hs
-    refine ⟨.prod_right fun i hi ↦ ?_, hs' a (by simp), ?_⟩
-    · exact (hs.right i (by simp [hi]) fun h ↦ ha (h ▸ hi)).left
-    · exact ih hs.left fun i hi ↦ hs' i <| Finset.mem_cons_of_mem hi
 
 theorem isRadical_iff_squarefree_or_zero : IsRadical x ↔ Squarefree x ∨ x = 0 :=
   ⟨fun hx ↦ (em <| x = 0).elim .inr fun h ↦ .inl <| hx.squarefree h,
