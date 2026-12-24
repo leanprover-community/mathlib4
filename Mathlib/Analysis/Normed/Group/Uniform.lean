@@ -188,7 +188,7 @@ theorem OneHomClass.bound_of_antilipschitz [OneHomClass 𝓕 E F] (f : 𝓕) {K 
 @[to_additive]
 theorem Isometry.nnNorm_map_of_map_one {f : E → F} (hi : Isometry f) (h₁ : f 1 = 1) (x : E) :
     ‖f x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| hi.norm_map_of_map_one h₁ x
+  Nonneg.ext <| hi.norm_map_of_map_one h₁ x
 
 @[to_additive (attr := deprecated (since := "2026-10-31"))]
 alias Isometry.nnnorm_map_of_map_one := Isometry.nnNorm_map_of_map_one
@@ -212,7 +212,7 @@ theorem uniformContinuous_norm' : UniformContinuous (norm : E → ℝ) :=
 
 @[to_additive (attr := fun_prop) uniformContinuous_nnNorm]
 theorem uniformContinuous_nnNorm' : UniformContinuous fun a : E => ‖a‖₊ :=
-  uniformContinuous_norm'.subtype_mk _
+  uniformContinuous_norm'.nonnegMk _
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) uniformContinuous_nnnorm]
 alias uniformContinuous_nnnorm' := uniformContinuous_nnNorm'
@@ -298,20 +298,23 @@ theorem abs_dist_sub_le_dist_mul_mul (a₁ a₂ b₁ b₂ : E) :
 open Finset
 
 @[to_additive]
-theorem nndist_mul_mul_le (a₁ a₂ b₁ b₂ : E) :
-    nndist (a₁ * a₂) (b₁ * b₂) ≤ nndist a₁ b₁ + nndist a₂ b₂ :=
+theorem nnDist_mul_mul_le (a₁ a₂ b₁ b₂ : E) :
+    nnDist (a₁ * a₂) (b₁ * b₂) ≤ nnDist a₁ b₁ + nnDist a₂ b₂ :=
   NNReal.coe_le_coe.1 <| dist_mul_mul_le a₁ a₂ b₁ b₂
+
+@[to_additive (attr := deprecated (since := "2026-11-07"))]
+alias nndist_mul_mul_le := nnDist_mul_mul_le
 
 @[to_additive]
 theorem edist_mul_mul_le (a₁ a₂ b₁ b₂ : E) :
     edist (a₁ * a₂) (b₁ * b₂) ≤ edist a₁ b₁ + edist a₂ b₂ := by
-  simp only [edist_nndist]
+  simp only [eDist_nnDist]
   norm_cast
-  apply nndist_mul_mul_le
+  apply nnDist_mul_mul_le
 
 section PseudoEMetricSpace
-variable {α E : Type*} [SeminormedCommGroup E] [PseudoEMetricSpace α] {K Kf Kg : ℝ≥0}
-  {f g : α → E} {s : Set α}
+variable {X E : Type*} [SeminormedCommGroup E] [PseudoEMetricSpace X] {K Kf Kg : ℝ≥0}
+  {f g : X → E} {s : Set X}
 
 @[to_additive (attr := simp)]
 lemma lipschitzWith_inv_iff : LipschitzWith K f⁻¹ ↔ LipschitzWith K f := by simp [LipschitzWith]
@@ -391,7 +394,7 @@ namespace AntilipschitzWith
 @[to_additive]
 theorem mul_lipschitzWith (hf : AntilipschitzWith Kf f) (hg : LipschitzWith Kg g) (hK : Kg < Kf⁻¹) :
     AntilipschitzWith (Kf⁻¹ - Kg)⁻¹ fun x => f x * g x := by
-  let : PseudoMetricSpace α := PseudoEMetricSpace.toPseudoMetricSpace hf.edist_ne_top
+  let : PseudoMetricSpace X := PseudoEMetricSpace.toPseudoMetricSpace hf.edist_ne_top
   refine AntilipschitzWith.of_le_mul_dist fun x y => ?_
   rw [NNReal.coe_inv, ← _root_.div_eq_inv_mul]
   rw [le_div_iff₀ (NNReal.coe_pos.2 <| tsub_pos_iff_lt.2 hK)]
@@ -432,7 +435,7 @@ instance (priority := 100) SeminormedCommGroup.to_isUniformGroup : IsUniformGrou
 instance (priority := 100) SeminormedCommGroup.toIsTopologicalGroup : IsTopologicalGroup E :=
   inferInstance
 
-/-! ### SeparationQuotient -/
+/-! ## SeparationQuotient -/
 
 namespace SeparationQuotient
 

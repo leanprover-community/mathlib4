@@ -85,12 +85,10 @@ def comapEquiv (e : R ≃+* S) : PrimeSpectrum R ≃o PrimeSpectrum S where
   toFun := comap e.symm.toRingHom
   invFun := comap e.toRingHom
   left_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp]
+    rw [← comap_comp_apply, RingEquiv.symm_comp]
     rfl
   right_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.comp_symm]
+    rw [← comap_comp_apply, RingEquiv.comp_symm]
     rfl
   map_rel_iff' {I J} := Ideal.comap_le_comap_iff_of_surjective _ e.symm.surjective ..
 
@@ -289,7 +287,7 @@ lemma PrimeSpectrum.nontrivial_iff_mem_rangeComap {S : Type*} [CommRing S]
     let f : k ⊗[R] S →ₐ[R] q.asIdeal.ResidueField :=
       Algebra.TensorProduct.lift (Ideal.ResidueField.mapₐ _ _ (Algebra.ofId _ _) rfl)
         (IsScalarTower.toAlgHom _ _ _) (fun _ _ ↦ Commute.all ..)
-    exact RingHom.domain_nontrivial f.toRingHom
+    exact f.domain_nontrivial
 
 lemma RingHom.strictMono_comap_of_surjective {S : Type*} [CommRing S]
     {f : R →+* S} (hf : Function.Surjective f) : StrictMono (comap f) :=

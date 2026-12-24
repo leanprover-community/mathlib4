@@ -21,23 +21,23 @@ schemes `f : X ⟶ Y`. It is locally constant and is characterized by the condit
 
 ## Main definitions
 
-- `AlgebraicGeometry.Scheme.Hom.finrank`: For a morphism `f : X ⟶ Y` of schemes, the function
+* `AlgebraicGeometry.Scheme.Hom.finrank`: For a morphism `f : X ⟶ Y` of schemes, the function
   `Y → ℕ` sending `y` to the rank of `f_* 𝒪_X` over `𝒪_Y` at `y`. Instead of talking about
   sheaves, we define it by choosing an open neighbourhood of `y`.
   This is sometimes also called the degree of a morphism in the literature.
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`: The rank function of a finite flat
+* `AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank`: The rank function of a finite flat
   locally finitely presented morphism is locally constant.
-- `AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective`: The rank function is at least `1`
+* `AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective`: The rank function is at least `1`
   everywhere if and only if the morphism is surjective.
-- `AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq`: A finite flat locally finitely presented
+* `AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq`: A finite flat locally finitely presented
   morphism is an isomorphism if and only if its rank is constant equal to `1`.
 
 ## TODO
 
-- Relate `Hom.finrank f y` to the rank of `f_* 𝒪_X` over `𝒪_Y` at `y` when the API for
+* Relate `Hom.finrank f y` to the rank of `f_* 𝒪_X` over `𝒪_Y` at `y` when the API for
   locally free sheaves of modules is developed.
 -/
 
@@ -202,7 +202,8 @@ function is at least `1` everywhere. -/
 nonrec lemma Scheme.Hom.one_le_finrank_iff_surjective : 1 ≤ finrank f ↔ Surjective f := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ?_⟩
   · wlog hY : ∃ R, Y = Spec R
-    · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @Surjective) Y.affineCover]
+    · rw [← surjective_apply,
+        IsZariskiLocalAtTarget.iff_of_openCover (P := AlgebraicGeometry.surjective) Y.affineCover]
       intro i
       dsimp only [Scheme.Cover.pullbackHom]
       refine this _ (fun y ↦ ?_) ⟨_, rfl⟩
@@ -211,7 +212,8 @@ nonrec lemma Scheme.Hom.one_le_finrank_iff_surjective : 1 ≤ finrank f ↔ Surj
     obtain ⟨R, rfl⟩ := hY
     wlog hX : ∃ S, X = Spec S
     · have _ : IsAffine X := isAffine_of_isAffineHom f
-      rw [← MorphismProperty.cancel_left_of_respectsIso @Surjective X.isoSpec.inv]
+      rw [← surjective_apply,
+        ← MorphismProperty.cancel_left_of_respectsIso AlgebraicGeometry.surjective X.isoSpec.inv]
       refine this _ _ (fun x ↦ ?_) ⟨_, rfl⟩
       rw [finrank_comp_left_of_isIso]
       exact h x

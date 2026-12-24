@@ -15,18 +15,19 @@ import Mathlib.RingTheory.Ideal.IdempotentFG
 # Standard etale maps
 
 ## Main definitions
-- `StandardEtalePair`:
-  A pair `f g : R[X]` such that `f` is monic and `f'` is invertible in `R[X][1/g]`.
-- `StandardEtalePair`: The standard etale algebra corresponding to a `StandardEtalePair`.
-- `StandardEtalePair.equivPolynomialQuotient`   : `P.Ring ≃ R[X][Y]/⟨f, Yg-1⟩`
-- `StandardEtalePair.equivAwayAdjoinRoot`       : `P.Ring ≃ (R[X]/f)[1/g]`
-- `StandardEtalePair.equivAwayQuotient`         : `P.Ring ≃ R[X][1/g]/f`
-- `StandardEtalePair.equivMvPolynomialQuotient` : `P.Ring ≃ R[X, Y]/⟨f, Yg-1⟩`
-- `StandardEtalePair.homEquiv`:
-  Maps out of `P.Ring` corresponds to `x` such that `f(x) = 0` and `g(x)` is invertible.
-- We also provide the instance that `P.Ring` is etale over `R`.
 
-- `Algebra.IsStandardEtale`: The class of standard etale algebras.
+* `StandardEtalePair`:
+  A pair `f g : R[X]` such that `f` is monic and `f'` is invertible in `R[X][1/g]`.
+* `StandardEtalePair`: The standard etale algebra corresponding to a `StandardEtalePair`.
+* `StandardEtalePair.equivPolynomialQuotient`   : `P.Ring ≃ R[X][Y]/⟨f, Yg-1⟩`
+* `StandardEtalePair.equivAwayAdjoinRoot`       : `P.Ring ≃ (R[X]/f)[1/g]`
+* `StandardEtalePair.equivAwayQuotient`         : `P.Ring ≃ R[X][1/g]/f`
+* `StandardEtalePair.equivMvPolynomialQuotient` : `P.Ring ≃ R[X, Y]/⟨f, Yg-1⟩`
+* `StandardEtalePair.homEquiv`:
+  Maps out of `P.Ring` corresponds to `x` such that `f(x) = 0` and `g(x)` is invertible.
+* We also provide the instance that `P.Ring` is etale over `R`.
+
+* `Algebra.IsStandardEtale`: The class of standard etale algebras.
 -/
 
 @[expose] public section
@@ -289,8 +290,7 @@ def StandardEtalePresentation.toPresentation : Algebra.Presentation R S (Fin 2) 
   relation := ![Bivariate.equivMvPolynomial R (C P.f),
     Bivariate.equivMvPolynomial R (.X * C P.g - 1)]
   span_range_relation_eq_ker := by
-    rw [Algebra.Generators.ker_ofAlgHom, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom,
-      AlgHom.comp_toRingHom,
+    rw [Algebra.Generators.ker_ofAlgHom, AlgHom.toRingHom_comp, AlgHom.toRingHom_comp,
       RingHom.ker_comp_of_injective _ (by exact P.lift_bijective.injective),
       RingHom.ker_comp_of_injective _ (by exact P.equivMvPolynomialQuotient.symm.injective)]
     simp [Set.pair_comm]

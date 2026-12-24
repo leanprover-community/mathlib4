@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedVariables false
 
 variable {α : Type _} {a b : α}
@@ -21,7 +24,6 @@ example [AddCommGroup α] (a b : α) : a - 2•b = a - 2•b := by abel1
 example [AddCommGroup α] (a : α) : 0 + a = a := by abel1
 example [AddCommGroup α] (n : ℕ) (a : α) : n • a = n • a := by abel1
 example [AddCommGroup α] (n : ℕ) (a : α) : 0 + n • a = n • a := by abel1
-
 
 example [AddCommMonoid α] (a b c d e : α) :
   a + (b + (a + (c + (a + (d + (a + e)))))) = e + d + c + b + 4 • a := by abel1

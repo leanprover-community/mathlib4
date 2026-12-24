@@ -31,7 +31,8 @@ use depending on the context.
 * show that the heart of `t` is an abelian category
 
 ## References
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982]
+
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_]
 -/
 
 @[expose] public section

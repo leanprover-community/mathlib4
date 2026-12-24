@@ -15,17 +15,18 @@ import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 # Discrete Valuations
 
 Given a linearly ordered commutative group with zero `Γ`, a valuation `v : A → Γ` on a ring `A` is
-*discrete*, if there is an element `γ : Γˣ` that is `< 1` and generated the range of `v`,
+_discrete_, if there is an element `γ : Γˣ` that is `< 1` and generated the range of `v`,
 implemented as `MonoidWithZeroHom.valueGroup v`. When `Γ := ℤₘ₀` (defined in
 `Multiplicative.termℤₘ₀`), `γ = ofAdd (-1)` and the condition of being discrete is
 equivalent to asking that `ofAdd (-1 : ℤ)` belongs to the image, in turn equivalent to asking that
-`1 : ℤ` belongs to the image of the corresponding *additive* valuation.
+`1 : ℤ` belongs to the image of the corresponding _additive_ valuation.
 
 Note that this definition of discrete implies that the valuation is nontrivial and of rank one, as
 is commonly assumed in number theory. To avoid potential confusion with other definitions of
 discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in this setting.
 
 ## Main Definitions
+
 * `Valuation.IsRankOneDiscrete`: We define a `Γ`-valued valuation `v` to be discrete if there is
   an element `γ : Γˣ` that is `< 1` and generates the range of `v`.
 * `Valuation.IsUniformizer`: Given a `Γ`-valued valuation `v` on a ring `R`, an element `π : R` is
@@ -34,6 +35,7 @@ discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in
   uniformizer.
 
 ## Main Results
+
 * `Valuation.IsUniformizer.of_associated`: An element associated to a uniformizer is itself a
   uniformizer.
 * `Valuation.associated_of_isUniformizer`: If two elements are uniformizers, they are associated.
@@ -48,12 +50,16 @@ discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in
 * `Valuation.valuationSubring_isDiscreteValuationRing` : If `v` is a valuation on a field `K`
   whose value group is cyclic and nontrivial, then `v.valuationSubring` is a discrete
   valuation ring. This instance is the formalization of Chapter I, Section 1, Proposition 1 in
-  [serre1968].
-
+  {cite "serre1968"}[Serre 1968].
 
 ## TODO
+
 * Relate discrete valuations and discrete valuation rings (contained in the project
-  <https://github.com/mariainesdff/LocalClassFieldTheory>)
+  {url}`https://github.com/mariainesdff/LocalClassFieldTheory`)
+
+## References
+
+* {cite "serre1968"}[J.-P. Serre, _Corps locaux_]
 -/
 
 @[expose] public section
@@ -69,7 +75,7 @@ section Ring
 variable {A : Type*} [Ring A] (v : Valuation A Γ)
 
 /-- Given a linearly ordered commutative group with zero `Γ` such that `Γˣ` is
-nontrivial cyclic, a valuation `v : A → Γ` on a ring `A` is *discrete*, if
+nontrivial cyclic, a valuation `v : A → Γ` on a ring `A` is _discrete_, if
 `genLTOne Γˣ` belongs to the image. Note that the latter is equivalent to
 asking that `1 : ℤ` belongs to the image of the corresponding additive valuation. -/
 class IsRankOneDiscrete : Prop where
@@ -165,7 +171,7 @@ theorem generator_eq_exp_neg_one_of_mem_range (hπ : exp (-1) ∈ Set.range v) :
   apply Subgroup.genLTOne_unique
   · exact compareOfLessAndEq_eq_lt.mp rfl
   · ext n
-    simp_all only [Int.reduceNeg, exp_neg, Subgroup.mem_zpowers_iff, mem_valueGroup_iff_of_comm,
+    simp only [Int.reduceNeg, exp_neg, Subgroup.mem_zpowers_iff, mem_valueGroup_iff_of_comm,
       ne_eq]
     refine ⟨fun ⟨k, h⟩ ↦ ?_ , fun _ ↦ ⟨-WithZero.log n, by aesop⟩⟩
     rw [← h]
@@ -256,7 +262,7 @@ section CommRing
 variable {R : Type*} [CommRing R] {v : Valuation R Γ} [hv : IsRankOneDiscrete v]
 
 theorem IsUniformizer.not_isUnit {π : v.integer} (hπ : IsUniformizer v π) : ¬ IsUnit π :=
-  fun h ↦ ne_of_gt hπ.val_lt_one (Integers.one_of_isUnit (integer.integers v) h).symm
+  fun h ↦ ne_of_gt hπ.val_lt_one (IsIntegers.one_of_isUnit (integer.isIntegers v) h).symm
 
 end CommRing
 
@@ -314,7 +320,7 @@ theorem IsUniformizer.of_associated {π₁ π₂ : K₀} (h1 : IsUniformizer v �
     (H : Associated π₁ π₂) : IsUniformizer v π₂ := by
   obtain ⟨u, hu⟩ := H
   have : v (u.val : K) = 1 :=
-    (Integers.isUnit_iff_valuation_eq_one <| integer.integers v).mp u.isUnit
+    (IsIntegers.isUnit_iff_valuation_eq_one <| integer.isIntegers v).mp u.isUnit
   rwa [IsUniformizer.iff, ← hu, Subring.coe_mul, map_mul, this, mul_one, ← IsUniformizer.iff]
 
 /-- If two elements of `K₀` are uniformizers, then they are associated. -/
@@ -323,7 +329,7 @@ theorem associated_of_isUniformizer {π₁ π₂ : K₀} (h1 : IsUniformizer v �
   have hval : v ((π₁ : K)⁻¹ * π₂) = 1 := by
     simp [IsUniformizer.iff.mp h1, IsUniformizer.iff.mp h2]
   set p : v.integer := ⟨(π₁.val : K)⁻¹ * π₂.val, (v.mem_integer_iff _).mpr (le_of_eq hval)⟩ with hp
-  use ((Integers.isUnit_iff_valuation_eq_one (x := p) <| integer.integers v).mpr hval).unit
+  use ((IsIntegers.isUnit_iff_valuation_eq_one (x := p) <| integer.isIntegers v).mpr hval).unit
   apply_fun ((↑) : K₀ → K) using Subtype.val_injective
   simp [hp, ← mul_assoc, mul_inv_cancel₀ h1.ne_zero]
 
@@ -356,7 +362,7 @@ theorem exists_pow_Uniformizer {r : K₀} (hr : r ≠ 0) (π : Uniformizer v) :
     rw [hn, zpow_natCast, pow_eq_zero_iff', not_and_or]
     exact Or.inl π.ne_zero
   have h_unit_a : IsUnit a :=
-    Integers.isUnit_of_one (integer.integers v) (isUnit_iff_ne_zero.mpr ha₀) hpow
+    IsIntegers.isUnit_of_one (integer.isIntegers v) (isUnit_iff_ne_zero.mpr ha₀) hpow
   use h_unit_a.unit
   rw [IsUnit.unit_spec, Subring.coe_pow, ha, ← mul_assoc, zpow_neg, hn, zpow_natCast,
     mul_inv_cancel₀ (pow_ne_zero _ π.ne_zero), one_mul]
