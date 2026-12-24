@@ -10,13 +10,12 @@ public meta import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 public meta import Mathlib.Tactic.FunProp.FunctionData
 
 /-!
-## `funProp`
+# `funProp`
 
 this file defines environment extension for `funProp`
 -/
 
 public meta section
-
 
 namespace Mathlib
 open Lean Meta
@@ -27,7 +26,6 @@ namespace Meta.FunProp
 initialize registerTraceClass `Meta.Tactic.fun_prop
 initialize registerTraceClass `Meta.Tactic.fun_prop.attr
 initialize registerTraceClass `Debug.Meta.Tactic.fun_prop
-
 
 /-- Indicated origin of a function or a statement. -/
 inductive Origin where

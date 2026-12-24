@@ -25,7 +25,7 @@ the expression to be rewritten. `nth_rewrite n₁ ... nₖ [eq₁, eq₂,..., eq
 counted beginning with `1` in order of precedence.
 
 For example,
-```lean
+```code lean
 example (h : a = 1) : a + a + a + a + a = 5 := by
   nth_rewrite 2 3 [h]
 /-
@@ -38,7 +38,7 @@ Notice that the second and third occurrences of `a` from the left have been rewr
 `nth_rewrite`.
 
 To understand the importance of order of precedence, consider the example below
-```lean
+```code lean
 example (a b c : Nat) : (a + b) + c = (b + a) + c := by
   nth_rewrite 2 [Nat.add_comm] -- ⊢ (b + a) + c = (b + a) + c
 ```
@@ -49,7 +49,7 @@ The occurrence in `a + b` counts as the second occurrence.
 If a term `t` is introduced by rewriting with `eqᵢ`, then this instance of `t` will be counted as an
 _occurrence_ of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
 illustrated by the example below
-```lean
+```code lean
 example (h : a = a + b) : a + a + a + a + a = 0 := by
   nth_rewrite 3 [h, h]
 /-
@@ -60,7 +60,7 @@ h: a = a + b
 ```
 Here, the first `nth_rewrite` with `h` introduces an additional occurrence of `a` in the goal.
 That is, the goal state after the first rewrite looks like below
-```lean
+```code lean
 /-
 a b: ℕ
 h: a = a + b
@@ -79,7 +79,7 @@ to be rewritten. Like `rw`, and unlike `nth_rewrite`, it will try to close the g
 afterwards. `nth_rw n₁ ... nₖ [eq₁, eq₂,..., eqₘ]` will rewrite the `n₁, ..., nₖ`ᵗʰ _occurrence_ of
 each of the `m` equalities `eqᵢ`in that order. Occurrences are counted beginning with `1` in
 order of precedence. For example,
-```lean
+```code lean
 example (h : a = 1) : a + a + a + a + a = 5 := by
   nth_rw 2 3 [h]
 /-
@@ -95,6 +95,7 @@ To understand the importance of order of precedence, consider the example below
 ```lean
 example (a b c : Nat) : (a + b) + c = (b + a) + c := by
   nth_rewrite 2 [Nat.add_comm] -- ⊢ (b + a) + c = (b + a) + c
+  rfl
 ```
 Here, although the occurrence parameter is `2`, `(a + b)` is rewritten to `(b + a)`. This happens
 because in order of precedence, the first occurrence of `_ + _` is the one that adds `a + b` to `c`.
@@ -103,7 +104,7 @@ The occurrence in `a + b` counts as the second occurrence.
 If a term `t` is introduced by rewriting with `eqᵢ`, then this instance of `t` will be counted as an
 _occurrence_ of `t` for all subsequent rewrites of `t` with `eqⱼ` for `j > i`. This behaviour is
 illustrated by the example below
-```lean
+```code lean
 example (h : a = a + b) : a + a + a + a + a = 0 := by
   nth_rw 3 [h, h]
 /-
@@ -114,7 +115,7 @@ h: a = a + b
 ```
 Here, the first `nth_rw` with `h` introduces an additional occurrence of `a` in the goal. That is,
 the goal state after the first rewrite looks like below
-```lean
+```code lean
 /-
 a b: ℕ
 h: a = a + b
@@ -128,6 +129,5 @@ Further, `nth_rw` will close the remaining goal with `rfl` if possible.
 -/
 macro "nth_rw" c:optConfig ppSpace nums:(num)+ s:rwRuleSeq loc:(location)? : tactic => do
   `(tactic| rw $[$(getConfigItems c)]* (occs := .pos [$[$nums],*]) $s:rwRuleSeq $(loc)?)
-
 
 end Mathlib.Tactic
