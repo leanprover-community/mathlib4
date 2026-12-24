@@ -227,23 +227,20 @@ example : Algebra.id (𝓞 K) = inst_ringOfIntegersAlgebra K K := rfl
 
 namespace RingOfIntegers
 
-#adaptation_note
-/-- This definition should be changed to make `f` an `AlgHom` instead of using `AlgHomClass`. -/
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` given by restricting an algebra homomorphism
   `f : K →ₐ[k] L` to `𝓞 K`. -/
-def mapAlgHom {k K L F : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [FunLike F K L] [AlgHomClass F k K L] (f : F) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
-  toRingHom := mapRingHom (.ofClass f)
-  commutes' x := SetCoe.ext (AlgHomClass.commutes
-    ((AlgHom.ofClass f).restrictScalars (𝓞 k)) x)
+def mapAlgHom {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (f : K →ₐ[k] L) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
+  toRingHom := mapRingHom f.toRingHom
+  commutes' x := SetCoe.ext ((f.restrictScalars (𝓞 k)).commutes x)
 
 /-- The isomorphism of algebras `(𝓞 K) ≃ₐ[𝓞 k] (𝓞 L)` given by restricting
   an isomorphism of algebras `e : K ≃ₐ[k] L` to `𝓞 K`. -/
-def mapAlgEquiv {k K L E : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [EquivLike E K L] [AlgEquivClass E k K L] (e : E) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
-  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom (AlgEquiv.ofClass e).symm)
-    (AlgHom.ext fun x => ext (EquivLike.right_inv e x.val))
-      (AlgHom.ext fun x => ext (EquivLike.left_inv e x.val))
+def mapAlgEquiv {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (e : K ≃ₐ[k] L) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
+  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom e.symm)
+    (AlgHom.ext fun x => ext (e.right_inv x.val))
+    (AlgHom.ext fun x => ext (e.left_inv x.val))
 
 instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra k L] [Algebra K L] [IsScalarTower k K L] :
@@ -355,18 +352,24 @@ def restrict (f : M → K) (h : ∀ x, IsIntegral ℤ (f x)) (x : M) : 𝓞 K :=
 
 /-- Given `f : M →+ K` such that `∀ x, IsIntegral ℤ (f x)`, the corresponding function
 `M →+ 𝓞 K`. -/
-def restrict_addMonoidHom [AddZeroClass M] (f : M →+ K) (h : ∀ x, IsIntegral ℤ (f x)) :
+def restrictAddMonoidHom [AddZeroClass M] (f : M →+ K) (h : ∀ x, IsIntegral ℤ (f x)) :
     M →+ 𝓞 K where
   toFun := restrict f h
   map_zero' := by simp only [restrict, map_zero]; rfl
   map_add' x y := by simp only [restrict, map_add]; rfl
 
+@[deprecated (since := "2026-12-21")]
+alias restrict_addMonoidHom := restrictAddMonoidHom
+
 /-- Given `f : M →* K` such that `∀ x, IsIntegral ℤ (f x)`, the corresponding function
 `M →* 𝓞 K`. -/
-def restrict_monoidHom [MulOneClass M] (f : M →* K) (h : ∀ x, IsIntegral ℤ (f x)) : M →* 𝓞 K where
+def restrictMonoidHom [MulOneClass M] (f : M →* K) (h : ∀ x, IsIntegral ℤ (f x)) : M →* 𝓞 K where
   toFun := restrict f h
   map_one' := by simp only [restrict, map_one]; rfl
   map_mul' x y := by simp only [restrict, map_mul]; rfl
+
+@[deprecated (since := "2026-12-21")]
+alias restrict_monoidHom := restrictMonoidHom
 
 section extension
 

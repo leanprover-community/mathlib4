@@ -48,7 +48,10 @@ variable {R : Type*} [Semiring R] (r : R) (p : R[X]) {S : Type*} [AddCommMonoid 
   [MulActionWithZero R S] (x : S)
 
 /-- Scalar multiplication together with taking a natural number power. -/
-def smul_pow : ℕ → R → S := fun n r => r • x ^ n
+def smulPow : ℕ → R → S := fun n r => r • x ^ n
+
+@[deprecated (since := "2026-12-21")]
+alias smul_pow := smulPow
 
 /-- Evaluate a polynomial `p` in the scalar semiring `R` at an element `x` in the target `S` using
 scalar multiple `R`-action. -/

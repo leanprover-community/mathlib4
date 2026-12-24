@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Set.Prod
 public import Mathlib.Data.Set.Restrict
+public import Mathlib.Tactic.ToFun
 
 /-!
 # Functions over sets
@@ -153,6 +154,31 @@ theorem mapsTo_id (s : Set α) : MapsTo id s s := fun _ => id
 theorem MapsTo.iterate {f : α → α} {s : Set α} (h : MapsTo f s s) : ∀ n, MapsTo f^[n] s s
   | 0 => fun _ => id
   | n + 1 => h.comp (MapsTo.iterate h n)
+
+theorem MapsTo.restrict_comp_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) :
+    hg.restrict g t p ∘ hf.restrict f s t = (hg.comp hf).restrict (g ∘ f) s p := rfl
+
+@[to_fun restrict_fun_comp]
+theorem MapsTo.restrict_comp {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) :
+    (hg.comp hf).restrict (g ∘ f) s s = id := by
+  ext v
+  simp [hfg.left v.property]
+
+@[simp]
+theorem MapsTo.restrict_comp_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) : hg.restrict g t s ∘ hf.restrict f s t = id :=
+  hf.restrict_comp hg hfg
+
+theorem MapsTo.restrict_restrict {g : β → γ} (hf : MapsTo f s t) (hg : MapsTo g t p) (v : s) :
+    hg.restrict g t p (hf.restrict f s t v) = (hg.comp hf).restrict (g ∘ f) s p v := rfl
+
+@[simp]
+theorem MapsTo.restrict_restrict_of_invOn {g : β → α} (hf : MapsTo f s t) (hg : MapsTo g t s)
+    (hfg : InvOn g f s t) (v : s) :
+    hg.restrict g t s (hf.restrict f s t v) = v := by
+  rw [← (hg.restrict g t s).comp_apply, hf.restrict_comp_restrict_of_invOn hg hfg]
+  rfl
 
 theorem MapsTo.iterate_restrict {f : α → α} {s : Set α} (h : MapsTo f s s) (n : ℕ) :
     (h.restrict f s s)^[n] = (h.iterate n).restrict _ _ _ := by
