@@ -190,7 +190,7 @@ theorem isAdicComplete (h : I.FG) : IsAdicComplete I (AdicCompletion I M) where
     simp [L]
 
 lemma ker_evalOneₐ_eq_map (fg : I.FG) :
-    RingHom.ker (evalOneₐ I).toRingHom = I.map (algebraMap R (AdicCompletion I R)) := by
+    (evalOneₐ I).ker = I.map (algebraMap R (AdicCompletion I R)) := by
   ext x
   trans x ∈ (AdicCompletion.eval I R 1).ker
   · have eq : I ^ 1 * ⊤ = I := by simp
@@ -211,8 +211,8 @@ instance {σ : Type*} [Finite σ] :
     simp_rw [Ideal.map_span, ← Set.range_comp]
     congr 2; ext1
     simp [AdicCompletion.algebraMap_apply, ← MvPolynomial.coe_X, toAdicCompletion_coe]
-  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv,
-    ← RingEquiv.toRingHom_eq_coe, this, IsAdicComplete.map_algebraMap_iff]
+  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv, this,
+    IsAdicComplete.map_algebraMap_iff]
   exact AdicCompletion.isAdicComplete (MvPolynomial.fg_idealOfVars σ R)
 
 end MvPowerSeries
