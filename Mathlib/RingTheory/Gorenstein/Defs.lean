@@ -80,3 +80,11 @@ lemma isGorensteinRing_of_ringEquiv {R' : Type v} [CommRing R']
   exact IsGorensteinLocalRing.of_ringEquiv (IsLocalization.ringEquivOfRingEquiv
     (Localization.AtPrime (p'.comap (RingHomClass.toRingHom e)))
       (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
+
+lemma IsGorensteinLocalRing.of_isGorensteinRing_of_isLocalRing [IsLocalRing R]
+    [IsGorensteinRing R] : IsGorensteinLocalRing R := by
+  let e : R ≃ₐ[R] Localization.AtPrime (IsLocalRing.maximalIdeal R) :=
+    IsLocalization.atUnits R (IsLocalRing.maximalIdeal R).primeCompl
+      (fun x ↦ by simpa using! fun a ↦ a)
+  have := (isGorensteinRing_iff R).mp ‹_› (IsLocalRing.maximalIdeal R)
+  exact IsGorensteinLocalRing.of_ringEquiv e.toRingEquiv.symm
