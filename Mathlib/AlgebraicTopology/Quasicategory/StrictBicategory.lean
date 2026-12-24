@@ -5,10 +5,10 @@ Authors: Emily Riehl
 -/
 module
 
-public import Mathlib.CategoryTheory.Bicategory.CatEnriched
 public import Mathlib.AlgebraicTopology.Quasicategory.Basic
 public import Mathlib.AlgebraicTopology.SimplicialCategory.SimplicialObject
 public import Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal
+public import Mathlib.CategoryTheory.Bicategory.CatEnriched
 
 /-!
 # The strict bicategory of quasicategories
@@ -33,9 +33,8 @@ This strict bicategory serves as a setting to develop the formal category theory
 
 ## References
 
-* [Emily Riehl and Dominic Verity, Elements of ∞-Category Theory][RiehlVerity2022]
-* [Emily Riehl and Dominic Verity, The 2-category theory of quasi-categories][RiehlVerity2015]
-
+* {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_]
+* {cite "RiehlVerity2015"}[E. Riehl, D. Verity, _The 2-category theory of quasi-categories_]
 -/
 
 @[expose] public section

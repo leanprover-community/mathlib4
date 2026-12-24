@@ -1,18 +1,18 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Limits.Constructions.Filtered
-public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Indization.Equalizers
 public import Mathlib.CategoryTheory.Limits.Indization.LocallySmall
-public import Mathlib.CategoryTheory.Limits.Indization.Products
-public import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
+
+import Mathlib.CategoryTheory.Limits.Indization.Products
+import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
 
 /-!
 # The category of Ind-objects
@@ -26,9 +26,11 @@ it preserves finite limits and finite colimits.
 This file will mainly collect results about ind-objects (stated in terms of `IsIndObject`) and
 reinterpret them in terms of `Ind C`.
 
-Adopting the theorem numbering of [Kashiwara2006], we show the following properties:
+Adopting the theorem numbering of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006], we show
+the following properties:
 
 Limits:
+
 * If `C` has products indexed by `α`, then `Ind C` has products indexed by `α`, and the functor
   `Ind C ⥤ Cᵒᵖ ⥤ Type v` creates such products (6.1.17),
 * if `C` has equalizers, then `Ind C` has equalizers, and the functor `Ind C ⥤ Cᵒᵖ ⥤ Type v`
@@ -38,6 +40,7 @@ Limits:
 * the functor `C ⥤ Ind C` preserves small limits (6.1.17).
 
 Colimits:
+
 * `Ind C` has filtered colimits (6.1.8), and the functor `Ind C ⥤ Cᵒᵖ ⥤ Type v` preserves filtered
   colimits,
 * if `C` has coproducts indexed by a finite type `α`, then `Ind C` has coproducts indexed by `α`
@@ -48,12 +51,14 @@ Colimits:
 * `C ⥤ Ind C` preserves finite colimits (6.1.6),
 
 Note that:
+
 * the functor `Ind C ⥤ Cᵒᵖ ⥤ Type v` does not preserve any kind of colimit in general except for
   filtered colimits and
 * the functor `C ⥤ Ind C` preserves finite colimits, but not infinite colimits in general.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Chapter 6
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Chapter 6
 -/
 
 @[expose] public section
@@ -178,7 +183,7 @@ instance : PreservesLimits (Ind.yoneda (C := C)) :=
   preservesLimits_of_reflects_of_preserves Ind.yoneda (Ind.inclusion C)
 
 theorem Ind.isIndObject_inclusion_obj (X : Ind C) : IsIndObject ((Ind.inclusion C).obj X) :=
-  X.2
+  X.property
 
 /-- Pick a presentation of an ind-object `X` using choice. -/
 noncomputable def Ind.presentation (X : Ind C) : IndObjectPresentation ((Ind.inclusion C).obj X) :=
@@ -207,7 +212,8 @@ noncomputable instance : PreservesFiniteColimits (Ind.yoneda (C := C)) :=
   preservesFiniteColimits_of_coflat _
 
 /-- This is the functor `(I ⥤ C) ⥤ Ind C` that sends a functor `F` to `colim (Y ∘ F)`, where `Y`
-is the Yoneda embedding. It is known as "ind-lim" and denoted `“colim”` in [Kashiwara2006]. -/
+is the Yoneda embedding. It is known as "ind-lim" and denoted `“colim”` in
+{cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 protected noncomputable def Ind.lim (I : Type v) [SmallCategory I] [IsFiltered I] :
     (I ⥤ C) ⥤ Ind C :=
   (whiskeringRight _ _ _).obj Ind.yoneda ⋙ colim
@@ -277,8 +283,9 @@ noncomputable def IndParallelPairPresentation.parallelPairIsoParallelPairCompInd
 instance [HasColimitsOfShape WalkingParallelPair C] :
     HasColimitsOfShape WalkingParallelPair (Ind C) := by
   refine ⟨fun F => ?_⟩
-  obtain ⟨P⟩ := nonempty_indParallelPairPresentation (F.obj WalkingParallelPair.zero).2
-    (F.obj WalkingParallelPair.one).2 (Ind.inclusion _ |>.map <| F.map WalkingParallelPairHom.left)
+  obtain ⟨P⟩ := nonempty_indParallelPairPresentation (F.obj WalkingParallelPair.zero).property
+    (F.obj WalkingParallelPair.one).property
+    (Ind.inclusion _ |>.map <| F.map WalkingParallelPairHom.left)
     (Ind.inclusion _ |>.map <| F.map WalkingParallelPairHom.right)
   exact hasColimit_of_iso (diagramIsoParallelPair _ ≪≫ P.parallelPairIsoParallelPairCompIndYoneda)
 
@@ -291,7 +298,7 @@ of diagrams. -/
 theorem Ind.exists_nonempty_arrow_mk_iso_ind_lim {A B : Ind C} {f : A ⟶ B} :
     ∃ (I : Type v) (_ : SmallCategory I) (_ : IsFiltered I) (F G : I ⥤ C) (φ : F ⟶ G),
       Nonempty (Arrow.mk f ≅ Arrow.mk ((Ind.lim _).map φ)) := by
-  obtain ⟨P⟩ := nonempty_indParallelPairPresentation A.2 B.2
+  obtain ⟨P⟩ := nonempty_indParallelPairPresentation A.property B.property
     (Ind.inclusion _ |>.map f) (Ind.inclusion _ |>.map f)
   refine ⟨P.I, inferInstance, inferInstance, P.F₁, P.F₂, P.φ, ⟨Arrow.isoMk ?_ ?_ ?_⟩⟩
   · exact P.parallelPairIsoParallelPairCompIndYoneda.app WalkingParallelPair.zero

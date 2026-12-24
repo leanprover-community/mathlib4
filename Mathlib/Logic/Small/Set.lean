@@ -1,12 +1,14 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Timothy Carlin-Burns
+Authors: Julia Himmel, Timothy Carlin-Burns
 -/
 module
 
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.Logic.Small.Basic
+
+import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # Results about `Small` on coerced sets

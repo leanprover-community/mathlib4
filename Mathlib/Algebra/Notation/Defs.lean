@@ -26,9 +26,8 @@ Note `Zero` has already been defined in core Lean.
 
 ## Notation
 
-- `a • b` is used as notation for `HSMul.hSMul a b`.
-- `a +ᵥ b` is used as notation for `HVAdd.hVAdd a b`.
-
+* `a • b` is used as notation for `HSMul.hSMul a b`.
+* `a +ᵥ b` is used as notation for `HVAdd.hVAdd a b`.
 -/
 
 public section
@@ -36,7 +35,6 @@ public section
 assert_not_exists Function.Bijective
 
 universe u v w
-
 
 /--
 The notation typeclass for heterogeneous additive actions.
@@ -83,20 +81,15 @@ recommended_spelling "vadd" for "+ᵥ" in [HVAdd.hVAdd, «term_+ᵥ_»]
 recommended_spelling "vsub" for "-ᵥ" in [VSub.vsub, «term_-ᵥ_»]
 recommended_spelling "sdiv" for "/ₛ" in [SDiv.sdiv, «term_/ₛ_»]
 
-variable {G : Type*}
-
 section Star
 
 /-- Notation typeclass (with no default notation!) for an algebraic structure with a star operation.
 -/
 class Star (R : Type u) where
+  /-- A star operation (e.g. complex conjugate). -/
   star : R → R
 
 export Star (star)
-
-/-- A star operation (e.g. complex conjugate).
--/
-add_decl_doc star
 
 end Star
 

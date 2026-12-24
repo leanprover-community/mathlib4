@@ -1,5 +1,10 @@
-import Mathlib.Util.Delaborators
-import Mathlib.Data.Set.Lattice
+module
+
+public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Util.Delaborators
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 section PiNotation
 variable (P : Nat → Prop) (α : Nat → Type) (s : Set ℕ)

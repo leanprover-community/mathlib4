@@ -5,8 +5,8 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Sigma.Order
 public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Order.Sigma
 
 /-!
 # Finite intervals in a sigma type
@@ -21,7 +21,6 @@ Do the same for the lexicographical order
 
 public section
 
-
 open Finset Function
 
 namespace Sigma
@@ -29,7 +28,6 @@ namespace Sigma
 variable {ι : Type*} {α : ι → Type*}
 
 /-! ### Disjoint sum of orders -/
-
 
 section Disjoint
 
