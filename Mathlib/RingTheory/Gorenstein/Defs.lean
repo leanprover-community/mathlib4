@@ -14,14 +14,17 @@ public import Mathlib.RingTheory.Noetherian.Basic
 /-!
 # Definition of Gorenstein Local Ring
 
-In this file, we define the notion of a Gorenstein (local) ring. A local ring `R` is a
-Gorenstein local ring, if every local ring has finite injective dimension. A ring `R` is
-Gorenstein if every localization is a Gorenstein local ring.
+In this file, we define the notion of a Gorenstein (local) ring. A Noetherian local ring `R` is a
+Gorenstein local ring if `R`, as a module over itself, has finite injective dimension. A Noetherian
+ring `R` is Gorenstein if its localization at every prime ideal is a Gorenstein local ring.
 
-# Main definition and results
-
-* `IsGorensteinLocalRing`: A local ring with finite injective dimension.
-* `IsGorensteinRing`: A ring for which every localization is a Gorenstein local ring.
+## Main definitions
+* `IsGorensteinLocalRing`: A Noetherian local ring `R` such that `R` has finite injective dimension
+  as an `R`-module.
+* `IsGorensteinRing`: A Noetherian ring whose localization at every prime is a Gorenstein local
+  ring.
+## References
+* {cite "brunsHerzog1998"}[W. Bruns, J. Herzog, Cohen–Macaulay rings]
 -/
 
 public section
