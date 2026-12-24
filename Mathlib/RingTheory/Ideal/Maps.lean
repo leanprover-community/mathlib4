@@ -1298,7 +1298,7 @@ lemma coe_ideal_map (I : Ideal A) :
     Ideal.map (.ofClass f) I = Ideal.map (.ofClass f) I := rfl
 
 lemma comap_ker {C : Type*} [Semiring C] [Algebra R C] (f : B →ₐ[R] C) (g : A →ₐ[R] B) :
-    f.toRingHom.ker.comap g.toRingHom = (f.comp g).toRingHom.ker :=
+    f.ker.comap g = (f.comp g).ker :=
   RingHom.comap_ker f.toRingHom g.toRingHom
 
 end AlgHom

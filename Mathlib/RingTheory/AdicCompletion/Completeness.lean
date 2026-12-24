@@ -190,7 +190,7 @@ theorem isAdicComplete (h : I.FG) : IsAdicComplete I (AdicCompletion I M) where
     simp [L]
 
 lemma ker_evalOneₐ_eq_map (fg : I.FG) :
-    RingHom.ker (evalOneₐ I).toRingHom = I.map (algebraMap R (AdicCompletion I R)) := by
+    (evalOneₐ I).ker = I.map (algebraMap R (AdicCompletion I R)) := by
   ext x
   trans x ∈ (AdicCompletion.eval I R 1).ker
   · have eq : I ^ 1 * ⊤ = I := by simp

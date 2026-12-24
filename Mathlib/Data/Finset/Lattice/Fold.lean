@@ -491,7 +491,7 @@ theorem sup_mem_of_nonempty (hs : s.Nonempty) : s.sup f ∈ f '' s := by
       · rw [sup_eq_right.mpr ha]
         exact Set.image_mono (Set.subset_insert a s) (h hs)
       · rw [sup_eq_left.mpr ha]
-        apply Set.mem_image_of_mem _ (Set.mem_insert a ↑s)
+        apply Set.mem_image_of_mem _ (Set.mem_insert_self a ↑s)
 
 end OrderBot
 

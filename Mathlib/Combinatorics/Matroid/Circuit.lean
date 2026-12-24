@@ -227,7 +227,7 @@ lemma fundCircuit_subset_ground (he : e ∈ M.E) (hI : I ⊆ M.E := by aesop_mat
   (M.fundCircuit_subset_insert e I).trans (insert_subset he hI)
 
 lemma mem_fundCircuit (M : Matroid α) (e : α) (I : Set α) : e ∈ fundCircuit M e I :=
-  mem_insert ..
+  mem_insert_self ..
 
 lemma fundCircuit_sdiff_eq_inter (M : Matroid α) (heI : e ∉ I) :
     (M.fundCircuit e I) \ {e} = (M.fundCircuit e I) ∩ I :=
@@ -700,7 +700,7 @@ lemma fundCocircuit_isCocircuit (he : e ∈ B) (hB : M.IsBase B) :
   exact hB.subset_ground he
 
 lemma mem_fundCocircuit (M : Matroid α) (e : α) (B : Set α) : e ∈ M.fundCocircuit e B :=
-  mem_insert _ _
+  mem_insert_self _ _
 
 lemma fundCocircuit_subset_insert_compl (M : Matroid α) (e : α) (B : Set α) :
     M.fundCocircuit e B ⊆ insert e (M.E \ B) :=

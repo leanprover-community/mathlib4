@@ -266,7 +266,7 @@ lemma mem_closure_X_union_C {R : Type*} [Ring R] (p : R[X]) :
     rw [pow_succ, ← mul_assoc]
     apply Subring.mul_mem _ hr
     apply Subring.subset_closure
-    apply Set.mem_insert
+    apply Set.mem_insert_self
 
 variable {R S : Type*} [CommRing R] [CommRing S] [IsDomain S]
 variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]
@@ -615,7 +615,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
     (v : S[X] ≃ₐ[R] T) (P : Ideal T) (hP : P.IsMaximal) :
     RingHom.IsIntegral (algebraMap R (T ⧸ P)) := by
   let Q := P.comap v.toAlgHom.toRingHom
-  have hw : Ideal.map v.toRingHom Q = P := map_comap_of_surjective v.toRingHom v.surjective P
+  have hw : Ideal.map v Q = P := map_comap_of_surjective v.toRingHom v.surjective P
   have hQ : IsMaximal Q := comap_isMaximal_of_surjective _ v.surjective
   let w : (S[X] ⧸ Q) ≃ₐ[R] (T ⧸ P) := Ideal.quotientEquivAlg Q P v hw.symm
   let Q' := Q.comap (Polynomial.C)
@@ -629,7 +629,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   · apply RingHom.IsIntegral.trans
     · apply IH
       apply Polynomial.isMaximal_comap_C_of_isJacobsonRing
-    · suffices w'.toRingHom = Ideal.quotientMap Q (Polynomial.C) le_rfl by
+    · suffices w' = Ideal.quotientMap Q (Polynomial.C) le_rfl by
         rw [this]
         rw [isIntegral_quotientMap_iff _]
         apply Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing

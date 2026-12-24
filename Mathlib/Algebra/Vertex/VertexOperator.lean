@@ -81,21 +81,30 @@ theorem coeff_eq_zero_of_lt_order (A : VertexOperator R V) (n : ℤ) (x : V)
 
 /-- Given an endomorphism-valued function on integers satisfying a pointwise bounded-pole condition,
 we produce a vertex operator. -/
-noncomputable def of_coeff (f : ℤ → Module.End R V)
+noncomputable def ofCoeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) : VertexOperator R V :=
-  HVertexOperator.of_coeff f fun x ↦ (BddBelow.isWF (hf x)).isPWO
+  HVertexOperator.ofCoeff f fun x ↦ (BddBelow.isWF (hf x)).isPWO
+
+@[deprecated (since := "2026-12-21")]
+alias of_coeff := ofCoeff
 
 @[simp]
-theorem of_coeff_apply_coeff (f : ℤ → Module.End R V)
+theorem ofCoeff_apply_coeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) (x : V) (n : ℤ) :
-    ((HahnModule.of R).symm ((of_coeff f hf) x)).coeff n = (f n) x := by
+    ((HahnModule.of R).symm ((ofCoeff f hf) x)).coeff n = (f n) x := by
   rfl
 
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_apply_coeff := ofCoeff_apply_coeff
+
 @[simp]
-theorem ncoeff_of_coeff (f : ℤ → Module.End R V)
+theorem ncoeff_ofCoeff (f : ℤ → Module.End R V)
     (hf : ∀ x, BddBelow (Function.support fun y ↦ f y x)) (n : ℤ) :
-    (of_coeff f hf)[[n]] = f (-n - 1) := by
+    (ofCoeff f hf)[[n]] = f (-n - 1) := by
   ext v
-  rw [ncoeff_apply, coeff_apply_apply, of_coeff_apply_coeff]
+  rw [ncoeff_apply, coeff_apply_apply, ofCoeff_apply_coeff]
+
+@[deprecated (since := "2026-12-21")]
+alias ncoeff_of_coeff := ncoeff_ofCoeff
 
 end VertexOperator
