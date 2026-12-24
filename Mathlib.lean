@@ -4690,6 +4690,7 @@ public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 public import Mathlib.Dynamics.BirkhoffSum.QuasiMeasurePreserving
 public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 public import Mathlib.Dynamics.Ergodic.Action.Basic
+public import Mathlib.Dynamics.Ergodic.Action.HopfDecomposition
 public import Mathlib.Dynamics.Ergodic.Action.OfMinimal
 public import Mathlib.Dynamics.Ergodic.Action.Regular
 public import Mathlib.Dynamics.Ergodic.AddCircle
