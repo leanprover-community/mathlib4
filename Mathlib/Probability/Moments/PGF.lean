@@ -41,12 +41,9 @@ For an `ℕ`-valued random variable `X`, the probability generating function is
 * `ProbabilityTheory.pgf_exp_eq_mgf`: `pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)) μ s`.
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 open MeasureTheory Filter Finset Real
-
-noncomputable section
-
 open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
 
 namespace ProbabilityTheory
@@ -58,19 +55,18 @@ variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℕ} {μ : Measure Ω
 def pgf (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : ℝ :=
   μ[fun ω ↦ t ^ X ω]
 
-lemma pgf_def (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : pgf X μ t = μ[fun ω ↦ t ^ X ω] := rfl
+@[simp]
+lemma pgf_zero_measure : pgf X (0 : Measure Ω) t = 0 := by simp [pgf]
 
 @[simp]
-lemma pgf_zero_measure : pgf X (0 : Measure Ω) t = 0 := by simp [pgf_def]
+lemma pgf_one [IsProbabilityMeasure μ] : pgf X μ 1 = 1 := by simp [pgf]
 
-@[simp]
-lemma pgf_one [IsProbabilityMeasure μ] : pgf X μ 1 = 1 := by simp [pgf_def]
+@[to_fun pgf_fun_const]
+lemma pgf_const [IsProbabilityMeasure μ] (c : ℕ) : pgf (Function.const _ c) μ t = t ^ c := by
+  simp [pgf]
 
-lemma pgf_const [IsProbabilityMeasure μ] (c : ℕ) : pgf (fun _ ↦ c) μ t = t ^ c := by
-  simp [pgf_def]
-
-@[simp]
-lemma pgf_zero_fun [IsProbabilityMeasure μ] : pgf (0 : Ω → ℕ) μ t = 1 := by simp [pgf_def]
+@[to_fun (attr := simp) pgf_fun_zero]
+lemma pgf_zero_fun [IsProbabilityMeasure μ] : pgf (0 : Ω → ℕ) μ t = 1 := by simp [pgf]
 
 lemma pgf_nonneg (ht : 0 ≤ t) : 0 ≤ pgf X μ t :=
   integral_nonneg fun _ ↦ pow_nonneg ht _
@@ -97,7 +93,7 @@ lemma pgf_zero (hX : AEMeasurable X μ) : pgf X μ 0 = μ.real (X ⁻¹' {0}) :=
   have h_eq : (fun n : ℕ ↦ (0 : ℝ) ^ n) = ({0} : Set ℕ).indicator fun _ ↦ (1 : ℝ) := by
     ext n
     by_cases h : n = 0 <;> simp [h]
-  rw [← pgf_id_map hX, pgf_def]
+  rw [← pgf_id_map hX, pgf]
   simp only [id_eq]
   rw [h_eq, integral_indicator_const _ (measurableSet_singleton 0),
     smul_eq_mul, mul_one, Measure.real, Measure.real,
@@ -106,7 +102,7 @@ lemma pgf_zero (hX : AEMeasurable X μ) : pgf X μ 0 = μ.real (X ⁻¹' {0}) :=
 /-- The generating function evaluated at `exp s` is the moment-generating function of `X`
 viewed as a real random variable. -/
 lemma pgf_exp_eq_mgf (s : ℝ) : pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)) μ s := by
-  simp [pgf_def, mgf, ← Real.exp_natCast_mul, mul_comm s]
+  simp [pgf, mgf, ← Real.exp_natCast_mul, mul_comm s]
 
 /-- For `|t| ≤ 1` the integrand defining `pgf` is integrable with respect to any finite
 measure: the generating function of an `ℕ`-valued variable is well-defined on `[-1, 1]`. -/
@@ -132,12 +128,13 @@ lemma pgf_mono [IsFiniteMeasure μ] (hX : AEMeasurable X μ)
 
 lemma abs_pgf_le_one [IsProbabilityMeasure μ] (ht : |t| ≤ 1) :
     |pgf X μ t| ≤ 1 := by
-  rw [pgf_def, ← Real.norm_eq_abs]
+  rw [pgf, ← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le_const (C := 1) ?_).trans_eq (by simp)
   filter_upwards with ω
   rw [Real.norm_eq_abs, abs_pow]
   exact pow_le_one₀ (abs_nonneg t) ht
 
+@[bound]
 lemma pgf_le_one [IsProbabilityMeasure μ] (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     pgf X μ t ≤ 1 :=
   (le_abs_self _).trans (abs_pgf_le_one (by rwa [abs_of_nonneg ht₀]))
@@ -148,7 +145,7 @@ lemma hasSum_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) 
     HasSum (fun n ↦ μ.real (X ⁻¹' {n}) * t ^ n) (pgf X μ t) := by
   have h_int : Integrable (fun n : ℕ ↦ t ^ n) (μ.map X) :=
     integrable_pow_pgf aemeasurable_id ht
-  rw [pgf_def, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
+  rw [pgf, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
   rw [← Measure.sum_smul_dirac (μ.map X)] at h_int ⊢
   refine (hasSum_integral_measure h_int).congr_fun fun n ↦ ?_
   rw [integral_smul_measure, integral_dirac, smul_eq_mul,
@@ -159,7 +156,7 @@ lemma hasSum_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) 
 converge. -/
 lemma pgf_eq_tsum [IsFiniteMeasure μ] (hX : AEMeasurable X μ) :
     pgf X μ t = ∑' n, μ.real (X ⁻¹' {n}) * t ^ n := by
-  rw [pgf_def, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
+  rw [pgf, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
   rw [← Measure.sum_smul_dirac (μ.map X), integral_sum_dirac (fun _ ↦ measure_ne_top _ _)]
   simp [Measure.real, Measure.map_apply_of_aemeasurable hX]
 
@@ -230,18 +227,20 @@ theorem IndepFun.pow_nat {Y : Ω → ℕ} (h_indep : X ⟂ᵢ[μ] Y) (t s : ℝ)
 
 /-- The generating function of a sum of independent variables is the product of the
 generating functions. -/
+@[to_fun pgf_fun_add]
 theorem IndepFun.pgf_add {Y : Ω → ℕ} (h_indep : X ⟂ᵢ[μ] Y)
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
     pgf (X + Y) μ t = pgf X μ t * pgf Y μ t := by
-  simp_rw [pgf_def, Pi.add_apply, pow_add]
+  simp_rw [pgf, Pi.add_apply, pow_add]
   exact h_indep.integral_fun_comp_mul_comp hX hY (by fun_prop) (by fun_prop)
 
 /-- The generating function of a sum of finitely many independent variables is the product of
 the generating functions. -/
+@[to_fun pgf_fun_sum]
 theorem iIndepFun.pgf_sum {ι : Type*} {X : ι → Ω → ℕ}
     (h_indep : iIndepFun X μ) {s : Finset ι} (h_meas : ∀ i ∈ s, AEMeasurable (X i) μ) :
     pgf (∑ i ∈ s, X i) μ t = ∏ i ∈ s, pgf (X i) μ t := by
-  simp_rw [pgf_def, Finset.sum_apply, ← prod_pow_eq_pow_sum, ← prod_coe_sort s]
+  simp_rw [pgf, Finset.sum_apply, ← prod_pow_eq_pow_sum, ← prod_coe_sort s]
   exact (h_indep.restrict s).integral_fun_prod_comp (fun i ↦ h_meas i i.prop) (by fun_prop)
 
 end IndepFun
