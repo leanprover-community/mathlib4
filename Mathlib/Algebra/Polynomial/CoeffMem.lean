@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounding the coefficients of the quotient and remainder of polynomials
 
@@ -23,6 +20,8 @@ of `q`.
 -/
 
 public section
+
+open AddMonoidAlgebra
 
 namespace Polynomial
 variable {ι R S : Type*} [CommRing R] [Ring S] [Algebra R S]

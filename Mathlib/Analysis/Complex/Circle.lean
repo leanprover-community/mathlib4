@@ -22,6 +22,7 @@ We furthermore define `Circle.exp` to be the natural map `fun t ↦ exp (t * I)`
 `Circle`, and show that this map is a group homomorphism.
 
 We define two additive characters onto the circle:
+
 * `Real.fourierChar`: The character `fun x ↦ exp ((2 * π * x) * I)` (for which we introduce the
   notation `𝐞` in the scope `FourierTransform`). This uses the analyst convention that there is a
   `2 * π` in the exponent.
@@ -36,11 +37,9 @@ manifold structure borrowed from `Metric.sphere`, the underlying set is
 for example, the circle is not defeq to `{z : ℂ | abs z = 1}`, which is the kernel of `Complex.abs`
 considered as a homomorphism from `ℂ` to `ℝ`, nor is it defeq to `{z : ℂ | normSq z = 1}`, which
 is the kernel of the homomorphism `Complex.normSq` from `ℂ` to `ℝ`.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -70,9 +69,13 @@ lemma coe_injective : Injective ((↑) : Circle → ℂ) := fun _ _ ↦ ext
 -- Not simp because `SetLike.coe_eq_coe` already proves it
 lemma coe_inj : (x : ℂ) = y ↔ x = y := coe_injective.eq_iff
 
-@[simp] lemma norm_coe (z : Circle) : ‖(z : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.1 z.2
-@[simp] lemma nnnorm_coe (z : Circle) : ‖(z : ℂ)‖₊ = 1 := NNReal.coe_injective z.norm_coe
-@[simp] lemma enorm_coe (z : Circle) : ‖(z : ℂ)‖ₑ = 1 := by simp [enorm_eq_nnnorm]
+@[simp] lemma norm_coe (z : Circle) : ‖(z : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.1 z.property
+@[simp] lemma nnNorm_coe (z : Circle) : ‖(z : ℂ)‖₊ = 1 := NNReal.coe_injective z.norm_coe
+@[simp] lemma eNorm_coe (z : Circle) : ‖(z : ℂ)‖ₑ = 1 := by simp [eNorm_eq_nnNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_coe := eNorm_coe
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_coe := nnNorm_coe
 
 @[simp] lemma normSq_coe (z : Circle) : normSq z = 1 := by simp [normSq_eq_norm_sq]
 @[simp] lemma coe_ne_zero (z : Circle) : (z : ℂ) ≠ 0 := ne_zero_of_mem_unit_sphere z
@@ -136,16 +139,29 @@ theorem exp_add (x y : ℝ) : exp (x + y) = exp x * exp y :=
 
 /-- The map `fun t => exp (t * I)` from `ℝ` to the unit circle in `ℂ`,
 considered as a homomorphism of groups. -/
-@[simps]
+@[deprecated "Use `Circle.exp` directly, or `Real.probChar` for the additive character"
+  (since := "2026-12-10"), simps]
 def expHom : ℝ →+ Additive Circle where
   toFun := Additive.ofMul ∘ exp
   map_zero' := exp_zero
   map_add' := exp_add
 
-@[simp] lemma exp_sub (x y : ℝ) : exp (x - y) = exp x / exp y := expHom.map_sub x y
-@[simp] lemma exp_neg (x : ℝ) : exp (-x) = (exp x)⁻¹ := expHom.map_neg x
-lemma exp_nsmul (x : ℝ) (n : ℕ) : exp (n • x) = exp x ^ n := expHom.map_nsmul n x
-lemma exp_zsmul (x : ℝ) (z : ℤ) : exp (z • x) = exp x ^ z := expHom.map_zsmul z x
+@[simp] lemma exp_neg (x : ℝ) : exp (-x) = (exp x)⁻¹ := by
+  rw [eq_inv_iff_mul_eq_one, ← exp_add, neg_add_cancel, exp_zero]
+
+@[simp] lemma exp_sub (x y : ℝ) : exp (x - y) = exp x / exp y := by
+  rw [sub_eq_add_neg, exp_add, exp_neg, div_eq_mul_inv]
+
+lemma exp_nsmul (x : ℝ) (n : ℕ) : exp (n • x) = exp x ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [succ_nsmul, exp_add, ih, pow_succ]
+
+lemma exp_zsmul (x : ℝ) (z : ℤ) : exp (z • x) = exp x ^ z := by
+  cases z with
+  | ofNat n => rw [Int.ofNat_eq_natCast, natCast_zsmul, exp_nsmul, zpow_natCast]
+  | negSucc n => rw [negSucc_zsmul, exp_neg, exp_nsmul, zpow_negSucc]
+
 @[simp] lemma exp_natCast_mul (x : ℝ) (n : ℕ) : exp (n * x) = exp x ^ n := by
   rw [← nsmul_eq_mul, exp_nsmul]
 @[simp] lemma exp_intCast_mul (x : ℝ) (z : ℤ) : exp (z * x) = exp x ^ z := by
@@ -203,8 +219,11 @@ section Norm
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E] (u : Circle) (v : E)
 
 @[simp] protected lemma norm_smul : ‖u • v‖ = ‖v‖ := by simp [smul_def, norm_smul]
-@[simp] protected lemma nnnorm_smul : ‖u • v‖₊ = ‖v‖₊ := NNReal.coe_injective (u.norm_smul v)
-@[simp] protected lemma enorm_smul : ‖u • v‖ₑ = ‖v‖ₑ := by simp [enorm_eq_nnnorm]
+@[simp] protected lemma nnNorm_smul : ‖u • v‖₊ = ‖v‖₊ := NNReal.coe_injective (u.norm_smul v)
+@[simp] protected lemma eNorm_smul : ‖u • v‖ₑ = ‖v‖ₑ := by simp [eNorm_eq_nnNorm]
+
+@[deprecated (since := "2026-10-31")] protected alias nnnorm_smul := Circle.nnNorm_smul
+@[deprecated (since := "2026-11-06")] protected alias enorm_smul := Circle.eNorm_smul
 
 instance : IsIsometricSMul Circle E :=
   ⟨fun _ ↦ Isometry.of_dist_eq fun _ _ ↦ by simp [dist_eq_norm, ← smul_sub]⟩

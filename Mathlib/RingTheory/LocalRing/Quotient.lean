@@ -15,12 +15,10 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.Nakayama
 
-
 /-!
 # Quotients of local rings
 
 We gather results about the quotients of local rings.
-
 -/
 
 @[expose] public section

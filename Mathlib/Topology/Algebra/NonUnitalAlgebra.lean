@@ -19,7 +19,6 @@ typeclass `ContinuousSMul` to express the latter condition.
 
 Any non-unital subalgebra of a non-unital topological algebra is itself a non-unital
 topological algebra, and its closure is again a non-unital subalgebra.
-
 -/
 
 @[expose] public section
@@ -48,6 +47,19 @@ def topologicalClosure (s : NonUnitalSubalgebra R A) : NonUnitalSubalgebra R A :
   { s.toNonUnitalSubsemiring.topologicalClosure, s.toSubmodule.topologicalClosure with
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
+/-- A non-unital subalgebra of a non-unital topological algebra is dense if and only if its
+topological closure is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top [IsScalarTower R A A] [SMulCommClass R A A]
+    {s : NonUnitalSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem le_topologicalClosure (s : NonUnitalSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
@@ -71,7 +83,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital subalgebra of a non-unital topological algebra is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space A] (s : NonUnitalSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
@@ -123,7 +135,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital subalgebra of a non-unital topological algebra is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space A] (s : NonUnitalSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=

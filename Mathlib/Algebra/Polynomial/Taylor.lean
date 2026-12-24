@@ -20,11 +20,9 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
   `(Polynomial.hasseDeriv k f).eval r`
 * `Polynomial.eq_zero_of_hasseDeriv_eq_zero`:
   the identity principle: a polynomial is 0 iff all its Hasse derivatives are zero
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -117,6 +115,15 @@ theorem eq_zero_of_hasseDeriv_eq_zero (f : R[X]) (r : R)
   ext k
   rw [taylor_coeff, h, coeff_zero]
 
+theorem coeff_taylor_eq_of_natDegree_le {n : ℕ} (h : f.natDegree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  grind [coeff_taylor_natDegree, leadingCoeff, coeff_eq_zero_of_natDegree_lt, natDegree_taylor]
+
+theorem coeff_taylor_eq_of_degree_le {n : ℕ} (h : f.degree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  rw [← natDegree_le_iff_degree_le] at h
+  exact coeff_taylor_eq_of_natDegree_le r f h
+
 @[simp] lemma map_taylor {R S : Type*} [Semiring R] [Semiring S] (p : R[X]) (r : R) (f : R →+* S) :
     (p.taylor r).map f = (p.map f).taylor (f r) := by
   simp [taylor_apply, Polynomial.map_comp]
@@ -126,6 +133,10 @@ end Semiring
 section Ring
 
 variable {R : Type*} [Ring R]
+
+@[simp]
+theorem taylor_X_sub_C (r : R) : taylor r (X - C r) = X := by
+  rw [map_sub, taylor_X, taylor_C, add_sub_cancel_right]
 
 theorem taylor_injective (r : R) : Function.Injective (taylor r) :=
   (injective_iff_map_eq_zero' _).2 (taylor_eq_zero r)
@@ -159,6 +170,12 @@ theorem taylor_taylor (f : R[X]) (r s : R) : taylor r (taylor s f) = taylor (r +
 
 theorem taylor_eval (r : R) (f : R[X]) (s : R) : (taylor r f).eval s = f.eval (s + r) := by
   simp only [taylor_apply, eval_comp, eval_C, eval_X, eval_add]
+
+/-- Taylor expansion commutes with differentiation. -/
+theorem taylor_derivative (r : R) (p : R[X]) :
+    taylor r (derivative p) = derivative (taylor r p) := by
+  rw [taylor_apply, taylor_apply, derivative_comp, derivative_add, derivative_X, derivative_C,
+    add_zero, one_mul]
 
 theorem exists_mul_sq_add_linear_part_eq_eval_add (p : R[X]) (x y : R) :
     ∃ c : R, c * y ^ 2 + p.derivative.eval x * y + p.eval x = p.eval (x + y) := by

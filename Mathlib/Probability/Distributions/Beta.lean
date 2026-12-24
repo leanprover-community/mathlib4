@@ -12,6 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 Define the beta distribution over the reals.
 
 ## Main definitions
+
 * `betaPDFReal`: the function `α β x ↦ (1 / beta α β) * x ^ (α - 1) * (1 - x) ^ (β - 1)`
   for `0 < x ∧ x < 1` or `0` else, which is the probability density function of a beta distribution
   with shape parameters `α` and `β` (when `0 < α` and `0 < β`).
@@ -78,13 +79,12 @@ lemma betaPDF_of_pos_lt_one {α β x : ℝ} (hx_pos : 0 < x) (hx_lt : x < 1) :
 lemma lintegral_betaPDF {α β : ℝ} :
     ∫⁻ x, betaPDF α β x =
       ∫⁻ (x : ℝ) in Ioo 0 1, ENNReal.ofReal (1 / beta α β * x ^ (α - 1) * (1 - x) ^ (β - 1)) := by
-  rw [← lintegral_add_compl _ measurableSet_Iic,
-    setLIntegral_eq_zero measurableSet_Iic (fun x (hx : x ≤ 0) ↦ betaPDF_eq_zero_of_nonpos hx),
-    zero_add, compl_Iic, ← lintegral_add_compl _ measurableSet_Ici,
-    setLIntegral_eq_zero measurableSet_Ici (fun x (hx : 1 ≤ x) ↦ betaPDF_eq_zero_of_one_le hx),
-    zero_add, compl_Ici, Measure.restrict_restrict measurableSet_Iio, Iio_inter_Ioi,
-    setLIntegral_congr_fun measurableSet_Ioo
-      (fun x ⟨hx_pos, hx_lt⟩ ↦ betaPDF_of_pos_lt_one hx_pos hx_lt)]
+  have : ∀ x ∈ (Ioo 0 1)ᶜ, betaPDF α β x = 0 := by
+    grind [betaPDF_eq_zero_of_nonpos, betaPDF_eq_zero_of_one_le]
+  rw [← lintegral_add_compl _ measurableSet_Ioo, setLIntegral_eq_zero this,
+    setLIntegral_congr_fun measurableSet_Ioo fun x ⟨hx_pos, hx_lt⟩ ↦
+      betaPDF_of_pos_lt_one hx_pos hx_lt]
+  simp
 
 /-- The beta pdf is positive for all positive reals with positive parameters. -/
 lemma betaPDFReal_pos {α β x : ℝ} (hx1 : 0 < x) (hx2 : x < 1) (hα : 0 < α) (hβ : 0 < β) :

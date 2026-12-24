@@ -12,7 +12,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Generators of multiple tensor products
@@ -23,7 +22,6 @@ of these elements generate `⨂[R] i, M i`.
 
 In `LinearAlgebra.PiTensorProduct.Finite`, we deduce that if the modules `M i`
 are finitely generated, then so is `⨂[R] i, M i`.
-
 -/
 
 @[expose] public section

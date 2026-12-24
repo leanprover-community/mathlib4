@@ -23,11 +23,9 @@ More precisely, given a presheaf `F : Cᵒᵖ ⥤ Type*`, we have:
 * If `F` satisfies the sheaf condition with respect to the empty sieve on the initial object of `C`,
   then `F` preserves terminal objects.
   See `preservesTerminalOfIsSheafForEmpty`.
-
 * If `F` furthermore satisfies the sheaf condition with respect to the presieve consisting of the
   inclusion arrows in a coproduct in `C`, then `F` preserves the corresponding product.
   See `preservesProductOfIsSheafFor`.
-
 * If `F` preserves a product, then it satisfies the sheaf condition with respect to the
   corresponding presieve of arrows.
   See `isSheafFor_of_preservesProduct`.
@@ -53,10 +51,13 @@ If `F` is a presheaf which satisfies the sheaf condition with respect to the emp
 object, then `F` takes that object to the terminal object.
 -/
 noncomputable
-def isTerminal_of_isSheafFor_empty_presieve : IsTerminal (F.obj (op I)) := by
+def isTerminalOfIsSheafForEmptyPresieve : IsTerminal (F.obj (op I)) := by
   refine @IsTerminal.ofUnique _ _ _ fun Y ↦ ?_
   choose t h using hF (by tauto) (by tauto)
   exact ⟨⟨↾fun _ ↦ t⟩, fun a ↦ by ext; exact h.2 _ (by tauto)⟩
+
+@[deprecated (since := "2026-12-21")]
+alias isTerminal_of_isSheafFor_empty_presieve := isTerminalOfIsSheafForEmptyPresieve
 
 include hF in
 /--
@@ -69,7 +70,7 @@ lemma preservesTerminal_of_isSheaf_for_empty (hI : IsInitial I) :
   (preservesTerminal_of_iso F
     ((F.mapIso (terminalIsoIsTerminal (terminalOpOfInitial initialIsInitial)) ≪≫
     (F.mapIso (initialIsoIsInitial hI).symm.op) ≪≫
-    (terminalIsoIsTerminal (isTerminal_of_isSheafFor_empty_presieve I F hF)).symm)))
+    (terminalIsoIsTerminal (isTerminalOfIsSheafForEmptyPresieve I F hF)).symm)))
 
 end Terminal
 
