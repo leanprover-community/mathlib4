@@ -21,7 +21,7 @@ variable {ι α β : Type*}
 
 section ConditionallyCompleteLattice
 
-variable [ConditionallyCompleteLattice α]
+variable [ConditionallyCompleteLattice α] {s : Set α} {a : α}
 
 /-- Supremum of `a i`, `i : ι`, is equal to the supremum over finite suprema of `a`. -/
 @[to_dual /-- Infimum of `a i`, `i : ι`, is equal to the infimum over finite infima of `a`. -/]
@@ -31,6 +31,14 @@ theorem ciSup_eq_ciSup_finset [OrderBot α] {a : ι → α} (ha : BddAbove (rang
   refine le_antisymm ?_ ?_
   · exact ciSup_le fun i => (Finset.le_sup (by simp)).trans (le_ciSup ha.range_finsetSup {i})
   · exact ciSup_le fun F => Finset.sup_le fun i _ => le_ciSup ha i
+
+@[to_dual csInf_le_of_exists_le]
+theorem Set.Finite.le_csSup_of_exists_le (hs : s.Finite) : (∃ x ∈ s, a ≤ x) → a ≤ sSup s :=
+  fun ⟨_, hxs, hax⟩ ↦ hax.trans (le_csSup hs.bddAbove hxs)
+
+@[to_dual forall_lt_of_lt_csInf]
+theorem Set.Finite.forall_lt_of_csSup_lt (hs : s.Finite) : sSup s < a → ∀ x ∈ s, x < a :=
+  fun h _ hxs ↦ (le_csSup hs.bddAbove hxs).trans_lt h
 
 end ConditionallyCompleteLattice
 
@@ -93,17 +101,6 @@ theorem Set.Finite.csSup_lt_iff_of_ne_bot (hs : s.Finite) (ha : a ≠ ⊥)
   · simp_all [ha.bot_lt, Set.not_nonempty_iff_eq_empty]
 
 end OrderBot
-
-@[to_dual csInf_le_of_exists_le]
-theorem Set.Finite.le_csSup_of_exists_le (hs : s.Finite) : (∃ x ∈ s, a ≤ x) → a ≤ sSup s := by
-  intro ⟨x, hxs, hax⟩
-  exact (hs.le_csSup_iff ⟨x, hxs⟩).2 ⟨x, hxs, hax⟩
-
-@[to_dual forall_lt_of_lt_csInf]
-theorem Set.Finite.forall_lt_of_csSup_lt (hs : s.Finite) : sSup s < a → ∀ x ∈ s, x < a := by
-  by_cases s.Nonempty
-  · simp_all [hs.csSup_lt_iff]
-  · simp_all [Set.not_nonempty_iff_eq_empty]
 
 section ConditionallyCompletePartialOrderSup
 
