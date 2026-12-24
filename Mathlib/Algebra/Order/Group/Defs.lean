@@ -125,7 +125,7 @@ theorem le_inv_self_iff : a ≤ a⁻¹ ↔ a ≤ 1 := by contrapose!; exact inv_
 @[to_additive (attr := simp)]
 theorem lt_inv_self_iff : a < a⁻¹ ↔ a < 1 := by contrapose!; exact inv_le_self_iff
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem div_le_mul_iff : a / b ≤ a * b ↔ 1 ≤ b := by
   simp [div_le_iff_le_mul, mul_assoc]
 
