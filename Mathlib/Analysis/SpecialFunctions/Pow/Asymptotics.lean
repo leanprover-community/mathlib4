@@ -393,21 +393,44 @@ theorem tendsto_log_div_rpow_nhdsGT_zero {r : ℝ} (hr : r < 0) :
     Tendsto (fun x => log x / x ^ r) (𝓝[>] 0) (𝓝 0) :=
   (isLittleO_log_rpow_nhdsGT_zero hr).tendsto_div_nhds_zero
 
+/-- A version of `tendsto_log_div_rpow_nhdsGT_zero` for the full neighborhood of zero.
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`. -/
+theorem tendsto_log_div_rpow_nhds_zero {r : ℝ} (hr : r < 0) :
+    Tendsto (fun x => log x / x ^ r) (𝓝 0) (𝓝 0) := by
+  suffices Tendsto (fun x => log x / x ^ r) (𝓝[<] 0 ⊔ 𝓝[>] 0 ⊔ pure 0) (𝓝 0) by
+    rwa [nhdsLT_sup_nhdsGT, nhdsNE_sup_pure] at this
+  refine .sup (.sup ?_ (tendsto_log_div_rpow_nhdsGT_zero hr)) ?_
+  · have h := ((tendsto_log_div_rpow_nhdsGT_zero hr).comp <|
+      tendsto_abs_nhdsNE_zero.mono_left (nhdsLT_le_nhdsNE 0)).div_const (cos (r * π))
+    rw [zero_div] at h
+    refine h.congr' <| eventually_mem_nhdsWithin.mono fun x (hx : x < 0) => ?_
+    simp only [Function.comp_apply]
+    rw [rpow_def_of_neg hx, rpow_def_of_pos (abs_pos.2 hx.ne), log_abs, div_div]
+  · simpa using tendsto_pure_nhds (fun x => log x / x ^ r) 0
+
 theorem tendsto_log_mul_rpow_nhdsGT_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝[>] 0) (𝓝 0) :=
   (tendsto_log_div_rpow_nhdsGT_zero <| neg_lt_zero.2 hr).congr' <|
     eventually_mem_nhdsWithin.mono fun x hx => by rw [rpow_neg hx.out.le, div_inv_eq_mul]
 
-lemma tendsto_log_mul_self_nhdsLT_zero : Filter.Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) := by
-  have h := tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one
-  simp only [Real.rpow_one] at h
-  have h_eq : ∀ x ∈ Set.Iio 0, (-(fun x ↦ log x * x) ∘ (fun x ↦ |x|)) x = log x * x := by
-    simp only [Set.mem_Iio, Pi.neg_apply, Function.comp_apply, log_abs]
-    intro x hx
-    simp only [abs_of_nonpos hx.le, mul_neg, neg_neg]
-  refine tendsto_nhdsWithin_congr h_eq ?_
-  nth_rewrite 3 [← neg_zero]
-  refine (h.comp (tendsto_abs_nhdsNE_zero.mono_left ?_)).neg
-  refine nhdsWithin_mono 0 (fun x hx ↦ ?_)
-  push _ ∈ _ at hx
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hx.ne, not_false_eq_true]
+/-- A version of `tendsto_log_mul_rpow_nhdsGT_zero` for the full neighborhood of zero.
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`. -/
+theorem tendsto_log_mul_rpow_nhds_zero {r : ℝ} (hr : 0 < r) :
+    Tendsto (fun x => log x * x ^ r) (𝓝 0) (𝓝 0) := by
+  suffices Tendsto (fun x => log x * x ^ r) (𝓝[≠] 0 ⊔ pure 0) (𝓝 0) by
+    rwa [nhdsNE_sup_pure] at this
+  refine .sup ?_ ?_
+  · have h := ((tendsto_log_mul_rpow_nhdsGT_zero hr).comp tendsto_abs_nhdsNE_zero).norm
+    rw [norm_zero] at h
+    refine squeeze_zero_norm (fun x => ?_) h
+    simp only [Function.comp_apply, log_abs, norm_mul, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left ((abs_rpow_le_abs_rpow x r).trans (le_abs_self _))
+      (abs_nonneg _)
+  · simpa using tendsto_pure_nhds (fun x => log x * x ^ r) 0
+
+/-- A version of `tendsto_log_mul_self_nhdsLT_zero` for the full neighborhood of zero. -/
+lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
+  simpa only [Real.rpow_one] using tendsto_log_mul_rpow_nhds_zero one_pos
+
+lemma tendsto_log_mul_self_nhdsLT_zero : Filter.Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) :=
+  tendsto_log_mul_self_nhds_zero.mono_left nhdsWithin_le_nhds

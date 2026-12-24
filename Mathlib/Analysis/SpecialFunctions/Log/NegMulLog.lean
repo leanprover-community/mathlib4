@@ -48,15 +48,7 @@ lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
   obtain hx | rfl := ne_or_eq x 0
   · exact (continuous_id'.continuousAt).mul (continuousAt_log hx)
   rw [ContinuousAt, zero_mul]
-  simp_rw [mul_comm _ (log _)]
-  nth_rewrite 1 [← nhdsWithin_univ]
-  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp
-  rw [this, nhdsWithin_union, nhdsWithin_union]
-  simp only [nhdsWithin_singleton, Filter.tendsto_sup]
-  refine ⟨⟨tendsto_log_mul_self_nhdsLT_zero, ?_⟩, ?_⟩
-  · simpa only [rpow_one] using tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one
-  · convert tendsto_pure_nhds (fun x ↦ log x * x) 0
-    simp
+  simpa only [mul_comm] using tendsto_log_mul_self_nhds_zero
 
 @[fun_prop]
 lemma Continuous.mul_log {X : Type*} [TopologicalSpace X] {f : X → ℝ} (hf : Continuous f) :
