@@ -309,6 +309,8 @@ def toLinearMap : A →ₗ[R] B where
   map_add' := map_add _
   map_smul' := map_smul _
 
+instance : CoeOut (A →ₐ[R] B) (A →ₗ[R] B) := ⟨toLinearMap⟩
+
 theorem toLinearMap_eq_ofClass (f : A →ₐ[R] B) : f.toLinearMap = .ofClass f :=
   rfl
 

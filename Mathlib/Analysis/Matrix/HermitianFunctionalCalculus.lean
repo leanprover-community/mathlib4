@@ -75,7 +75,7 @@ lemma isClosedEmbedding_cfcAux : IsClosedEmbedding hA.cfcAux := by
     FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ C(spectrum ℝ A, ℝ))
     DFunLike.coe_injective
   refine LinearMap.isClosedEmbedding_of_injective (𝕜 := ℝ) (E := C(spectrum ℝ A, ℝ))
-    (F := Matrix n n 𝕜) (f := hA.cfcAux.toLinearMap) <| LinearMap.ker_eq_bot'.mpr fun f hf ↦ ?_
+    (F := Matrix n n 𝕜) (f := hA.cfcAux) <| LinearMap.ker_eq_bot'.mpr fun f hf ↦ ?_
   have h2 :
       diagonal (RCLike.ofReal ∘ f ∘ fun i ↦ ⟨hA.eigenvalues i, hA.eigenvalues_mem_spectrum_real i⟩)
         = (0 : Matrix n n 𝕜) := by

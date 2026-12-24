@@ -161,7 +161,7 @@ instance instSemilinearIsometryClass : SemilinearIsometryClass (E →ₛₗᵢ[�
 
 attribute [coe] toLinearMap
 
--- instance : CoeOut (E →ₛₗᵢ[σ₁₂] E₂) (E →ₛₗ[σ₁₂] E₂) := ⟨toLinearMap⟩
+instance : CoeOut (E →ₛₗᵢ[σ₁₂] E₂) (E →ₛₗ[σ₁₂] E₂) := ⟨toLinearMap⟩
 
 @[simp]
 theorem coe_toLinearMap : ⇑f.toLinearMap = f :=
@@ -229,7 +229,7 @@ theorem isComplete_map_iff [RingHomSurjective σ₁₂] {p : Submodule R E} :
   isComplete_image_iff f
 
 instance completeSpace_map [RingHomSurjective σ₁₂] (p : Submodule R E) [CompleteSpace p] :
-    CompleteSpace (p.map f.toLinearMap) :=
+    CompleteSpace (p.map (f : E →ₛₗ[σ₁₂] E₂)) :=
   ((isComplete_map_iff f).2 <| completeSpace_coe_iff_isComplete.1 ‹_›).completeSpace_coe
 
 @[simp]
@@ -404,7 +404,7 @@ This is a version of `LinearMap.submoduleMap` extended to linear isometries.
 -/
 @[simps!]
 def submoduleMap (p : Submodule R M) (e : M →ₗᵢ[R] M₁) :
-    p →ₗᵢ[R] p.map e.toLinearMap :=
+    p →ₗᵢ[R] p.map (e : M →ₗ[R] M₁) :=
   { e.toLinearMap.submoduleMap p with norm_map' x := e.norm_map' x }
 
 end submoduleMap

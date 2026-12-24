@@ -120,7 +120,7 @@ theorem toGradedRingHom_injective : Function.Injective (toGradedRingHom (𝒜 :=
   fun _ _ h ↦ coe_fn_injective congr($h)
 
 theorem toLinearMap_injective :
-    Function.Injective ((·.toLinearMap) : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
+    Function.Injective ((↑) : (𝒜 →ₐᵍ[R] ℬ) → A →ₗ[R] B) :=
   AlgHom.toLinearMap_injective.comp coe_toAlgHom_injective
 
 @[deprecated toLinearMap_injective +typeChanged (since := "2026-12-23")]
@@ -274,7 +274,7 @@ variable (R₀ : Type*) [CommSemiring R₀] [Algebra R₀ R]
     (f : A →ₐ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
 
 @[simp] lemma restrictScalars_toLinearMap :
-    f.toLinearMap.restrictScalars R₀ = (f.restrictScalars R₀).toLinearMap := rfl
+    (f : A →ₗ[R] B).restrictScalars R₀ = f.restrictScalars R₀ := rfl
 
 @[deprecated restrictScalars_toLinearMap +typeChanged (since := "2026-12-23")]
 lemma restrictScalars_coe_linearMap :

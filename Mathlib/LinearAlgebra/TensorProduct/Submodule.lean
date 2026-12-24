@@ -64,15 +64,15 @@ def mulMap : M ⊗[R] N →ₗ[R] S := TensorProduct.lift ((LinearMap.mul R S).d
 theorem mulMap_tmul (m : M) (n : N) : mulMap M N (m ⊗ₜ[R] n) = m.val * n.val := rfl
 
 theorem mulMap_map_comp_eq {T : Type w} [Semiring T] [Algebra R T] (f : S →ₐ[R] T) :
-    mulMap (M.map f.toLinearMap) (N.map f.toLinearMap) ∘ₗ
-      TensorProduct.map (f.toLinearMap.submoduleMap M) (f.toLinearMap.submoduleMap N)
-        = f.toLinearMap ∘ₗ mulMap M N := by
+    mulMap (M.map (f : S →ₗ[R] T)) (N.map (f : S →ₗ[R] T)) ∘ₗ
+      TensorProduct.map ((f : S →ₗ[R] T).submoduleMap M) ((f : S →ₗ[R] T).submoduleMap N)
+        = (f : S →ₗ[R] T) ∘ₗ mulMap M N := by
   ext
   simp
 
 theorem coe_mulMap_comp_eq {T : Type w} [Semiring T] [Algebra R T] (f : S →ₐ[R] T) :
-    mulMap (M.map f.toLinearMap) (N.map f.toLinearMap) ∘
-      TensorProduct.map (f.toLinearMap.submoduleMap M) (f.toLinearMap.submoduleMap N)
+    mulMap (M.map (f : S →ₗ[R] T)) (N.map (f : S →ₗ[R] T)) ∘
+      TensorProduct.map ((f : S →ₗ[R] T).submoduleMap M) ((f : S →ₗ[R] T).submoduleMap N)
         = f ∘ mulMap M N :=
   congr(⇑($(mulMap_map_comp_eq M N f)))
 

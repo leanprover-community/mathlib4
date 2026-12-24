@@ -626,14 +626,14 @@ instance : LinearMapClass (M →+[R] M₃) R M M₃ where
 @[coe]
 def toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : M →ₛₗ[σ] M₂ := .ofClass f
 
--- instance : CoeOut (M →ₑ+[σ.toMonoidHom] M₂) (M →ₛₗ[σ] M₂) := ⟨toLinearMap⟩
+instance : CoeOut (M →ₑ+[σ.toMonoidHom] M₂) (M →ₛₗ[σ] M₂) := ⟨toLinearMap⟩
 
 @[simp]
 theorem coe_toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : ⇑f.toLinearMap = f :=
   rfl
 
 theorem toLinearMap_injective {f g : M →ₑ+[σ.toMonoidHom] M₂}
-    (h : f.toLinearMap = g.toLinearMap) :
+    (h : (f : M →ₛₗ[σ] M₂) = (g : M →ₛₗ[σ] M₂)) :
     f = g := by
   ext m
   congrm $h m

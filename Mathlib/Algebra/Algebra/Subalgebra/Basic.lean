@@ -402,7 +402,7 @@ theorem toSubring_subtype {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (S :
     S.toSubring.subtype = S.val.toRingHom := rfl
 
 @[simp]
-theorem subtype_toSubmodule : S.toSubmodule.subtype = S.val.toLinearMap := rfl
+theorem subtype_toSubmodule : S.toSubmodule.subtype = S.val := rfl
 
 @[deprecated subtype_toSubmodule +typeChanged (since := "2026-12-22")]
 theorem toSubmodule_subtype : S.toSubmodule.subtype = .ofClass S.val := rfl

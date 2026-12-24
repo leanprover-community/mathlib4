@@ -144,7 +144,7 @@ theorem coe_toCoalgHom : ⇑e.toCoalgHom = e := rfl
 theorem coe_toLinearEquiv : ⇑(e : A ≃ₗ[R] B) = e :=
   rfl
 
-theorem toLinearMap_toCoalgHom : e.toCoalgHom.toLinearMap = ((e : A ≃ₗ[R] B) : A →ₗ[R] B) :=
+theorem toLinearMap_toCoalgHom : e.toCoalgHom = ((e : A ≃ₗ[R] B) : A →ₗ[R] B) :=
   rfl
 
 @[deprecated toLinearMap_toCoalgHom +typeChanged (since := "2026-12-23")]
@@ -217,7 +217,7 @@ theorem coe_symm_toLinearEquiv (e : A ≃ₗc[R] B) :
 
 @[simp]
 theorem toCoalgHom_symm (e : A ≃ₗc[R] B) :
-    e.symm.toCoalgHom.toLinearMap = (e : A ≃ₗ[R] B).symm := rfl
+    (e.symm.toCoalgHom : B →ₗ[R] A) = (e : A ≃ₗ[R] B).symm := rfl
 
 @[deprecated toCoalgHom_symm +typeChanged (since := "2026-12-23")]
 theorem symm_toCoalgHom (e : A ≃ₗc[R] B) :
@@ -299,7 +299,7 @@ variable {f : A →ₗc[R] B} (hf : Function.Bijective f)
 noncomputable def ofBijective : A ≃ₗc[R] B where
   toFun := f
   __ := f
-  __ := LinearEquiv.ofBijective f.toLinearMap hf
+  __ := LinearEquiv.ofBijective (f : A →ₗ[R] B) hf
 
 @[simp] lemma coe_ofBijective : (ofBijective hf : A → B) = f := rfl
 
@@ -328,8 +328,7 @@ structure on `B`. -/
       TensorProduct.map_tmul,
       LinearMap.coe_ofClass, CoalgHom.coe_ofClass, LinearMap.rTensor_tmul, coe_symm_toLinearEquiv,
       symm_apply_apply, LinearMap.lTensor_comp_map, TensorProduct.sum_tmul,
-      TensorProduct.assoc_tmul, TensorProduct.tmul_sum]
-      using (sum_map_tmul_tmul_eq f f f x).symm
+      TensorProduct.assoc_tmul, TensorProduct.tmul_sum] using (sum_map_tmul_tmul_eq f f f x).symm
   rTensor_counit_comp_comul := by
     simp_rw [(f.toLinearEquiv.eq_comp_toLinearMap_symm _ _).2 f.counit_comp,
       ← (f.toLinearEquiv.comp_toLinearMap_symm_eq _ _).2 f.map_comp_comul, ← LinearMap.comp_assoc,

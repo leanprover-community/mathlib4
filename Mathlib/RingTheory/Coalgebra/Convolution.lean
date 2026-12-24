@@ -115,8 +115,8 @@ variable [NonUnitalSemiring A] [Module R A] [SMulCommClass R A A] [IsScalarTower
 lemma nonUnitalAlgHom_comp_convMul_distrib
     [NonUnitalNonAssocSemiring B] [Module R B] [SMulCommClass R B B] [IsScalarTower R B B]
     (h : A →ₙₐ[R] B) (f g : WithConv (C →ₗ[R] A)) :
-    h.toLinearMap.comp (f * g).ofConv =
-      (toConv (h.toLinearMap.comp f.ofConv) * toConv (h.toLinearMap.comp g.ofConv)).ofConv := by
+    (h : A →ₗ[R] B).comp (f * g).ofConv =
+      (toConv ((h : A →ₗ[R] B).comp f.ofConv) * toConv ((h : A →ₗ[R] B).comp g.ofConv)).ofConv := by
   simp [convMul_def, map_comp, ← comp_assoc, NonUnitalAlgHom.comp_mul']
 
 lemma convMul_comp_coalgHom_distrib [AddCommMonoid B] [Module R B] [CoalgebraStruct R B]
@@ -266,7 +266,7 @@ variable [AddCommMonoid B] [Module R B] [Coalgebra R B]
 /-- Pre-composition by a coalgebra homomorphism, as a homomorphism of convolution algebras. -/
 @[expose, simps]
 def convPrecomp (h : B →ₗc[R] C) : WithConv (C →ₗ[R] A) →ₐ[R] WithConv (B →ₗ[R] A) where
-  toFun f := toConv (f.ofConv.comp h.toLinearMap)
+  toFun f := toConv (f.ofConv.comp (h : B →ₗ[R] C))
   map_one' := WithConv.ext (convOne_comp_coalgHom h)
   map_mul' f g := WithConv.ext (convMul_comp_coalgHom_distrib f g h)
   map_zero' := WithConv.ext (by ext; simp)

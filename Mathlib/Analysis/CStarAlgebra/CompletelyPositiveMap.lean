@@ -134,12 +134,14 @@ protected lemma coe_ofClass {F : Type*} [FunLike F A₁ A₂] [LinearMapClass F 
 @[simp]
 lemma coe_toLinearMap (φ : A₁ →CP A₂) : ⇑φ.toLinearMap = φ := rfl
 
+instance : CoeOut (A₁ →CP A₂) (A₁ →ₗ[ℂ] A₂) := ⟨toLinearMap⟩
+
 open CStarMatrix in
 lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M : CStarMatrix n n A₁)
-    (hM : 0 ≤ M) : 0 ≤ M.map φ.toLinearMap := by
+    (hM : 0 ≤ M) : 0 ≤ M.map φ := by
   let k := Fintype.card n
   let e := Fintype.equivFinOfCardEq (rfl : Fintype.card n = k)
-  have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ φ.toLinearMap := by
+  have hmain : 0 ≤ (reindexₐ ℂ A₁ e M).mapₗ (φ : A₁ →ₗ[ℂ] A₂) := by
     simp only [mapₗ, coe_toLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
     exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (map_nonneg _ hM)
   rw [← mapₗ_reindexₐ] at hmain

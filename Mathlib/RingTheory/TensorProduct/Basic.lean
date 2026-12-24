@@ -717,11 +717,10 @@ In categorical terms, this is an adjunction between:
 -/
 def liftEquiv : (A →ₐ[R] B) ≃ (S ⊗[R] A →ₐ[S] B) where
   toFun f :=
-    .ofLinearMap (.liftBaseChange S f.toLinearMap) (by simp [Algebra.TensorProduct.one_def])
-      fun x y ↦ by
-        rw [← LinearMap.mul_apply_apply S, ← LinearMap.compr₂_apply,
-          ← LinearMap.mul_apply_apply S, ← LinearMap.compl₁₂_apply]
-        congr; ext; simp
+   .ofLinearMap (.liftBaseChange S f) (by simp [Algebra.TensorProduct.one_def]) fun x y ↦ by
+      rw [← LinearMap.mul_apply_apply S, ← LinearMap.compr₂_apply,
+        ← LinearMap.mul_apply_apply S, ← LinearMap.compl₁₂_apply]
+      congr; ext; simp
   invFun f := f.restrictScalars R |>.comp Algebra.TensorProduct.includeRight
   left_inv f := by ext; simp
   right_inv f := Algebra.TensorProduct.ext (Subsingleton.elim _ _) <| by ext; simp

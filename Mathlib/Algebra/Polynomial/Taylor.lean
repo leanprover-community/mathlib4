@@ -153,7 +153,7 @@ def taylorAlgHom (r : R) : R[X] →ₐ[R] R[X] :=
 theorem taylor_pow (n : ℕ) : taylor r (f ^ n) = taylor r f ^ n :=
   (taylorAlgHom r).map_pow ..
 
-@[simp, norm_cast] lemma toLinearMap_taylorAlgHom : (taylorAlgHom r).toLinearMap = taylor r :=
+@[simp, norm_cast] lemma toLinearMap_taylorAlgHom : (taylorAlgHom r) = taylor r :=
   rfl
 
 @[deprecated toLinearMap_taylorAlgHom +typeChanged (since := "2026-12-23")]

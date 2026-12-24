@@ -221,7 +221,7 @@ def mulCoalgHom : A ⊗[R] A →ₗc[R] A where
 
 -- TODO: Generate this using `simps` once it gives the right name
 @[simp]
-lemma toLinearMap_mulCoalgHom : (mulCoalgHom R A).toLinearMap = LinearMap.mul' R A := rfl
+lemma toLinearMap_mulCoalgHom : mulCoalgHom R A = LinearMap.mul' R A := rfl
 
 @[simp] lemma coe_mulCoalgHom : ⇑(mulCoalgHom R A) = LinearMap.mul' R A := rfl
 
