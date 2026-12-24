@@ -12,9 +12,6 @@ import Mathlib.Algebra.MonoidAlgebra.Ideal
 import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about ideals of `MvPolynomial`
 
@@ -30,7 +27,6 @@ Notably this contains results about monomial ideals.
 -/
 
 public section
-
 
 variable {σ R : Type*}
 
@@ -65,11 +61,11 @@ theorem mem_ideal_span_X_image {x : MvPolynomial σ R} {s : Set σ} :
 
 theorem span_X_image_eq_ker_aeval_ite_mem (s : Set σ) [DecidablePred (· ∈ s)] :
     Ideal.span (X '' s : Set (MvPolynomial σ R)) =
-      RingHom.ker (aeval (fun x ↦ if x ∈ sᶜ then X (R := R) x else 0)) := by
+      (aeval (fun x ↦ if x ∈ sᶜ then X (R := R) x else 0)).ker := by
   classical
   refine Submodule.span_eq_of_le _ (fun _ ⟨_, hx⟩ ↦ by simp [← hx.2, hx.1]) (fun _ hx ↦ ?_)
   refine mem_ideal_span_X_image.mpr fun y _ ↦ ?_
-  rw [RingHom.mem_ker, aeval_ite_mem_eq, eq_zero_iff] at hx
+  rw [RingHom.mem_ker, AlgHom.coe_toRingHom, aeval_ite_mem_eq, eq_zero_iff] at hx
   specialize hx y
   rw [coeff_sum, Finset.sum_eq_single y] at hx
   all_goals grind [AddMonoidAlgebra.coeff_eq_zero, coeff_monomial]

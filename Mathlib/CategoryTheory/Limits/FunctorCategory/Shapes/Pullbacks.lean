@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Pullbacks in functor categories
@@ -31,7 +28,7 @@ section Pullback
 with a collection of limiting pullback cones for each cospan `F X ⟶ H X, G X ⟶ H X`, we can stitch
 them together to give a pullback cone for the cospan formed by `f` and `g`.
 `combinePullbackConesIsLimit` shows that this pullback cone is limiting. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def PullbackCone.combine (f : F ⟶ H) (g : G ⟶ H) (c : ∀ X, PullbackCone (f.app X) (g.app X))
     (hc : ∀ X, IsLimit (c X)) : PullbackCone f g :=
   PullbackCone.mk (W := {
@@ -43,8 +40,6 @@ def PullbackCone.combine (f : F ⟶ H) (g : G ⟶ H) (c : ∀ X, PullbackCone (f
     { app X := (c X).snd }
     (by ext; simp [(c _).condition])
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /--
 The pullback cone `combinePullbackCones` is limiting.
 -/

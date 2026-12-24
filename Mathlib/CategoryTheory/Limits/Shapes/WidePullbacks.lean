@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Wide pullbacks
 
@@ -113,7 +110,7 @@ instance subsingleton_hom : Quiver.IsThin (WidePullbackShape J) := fun _ _ => by
 
 @[to_dual]
 instance category : SmallCategory (WidePullbackShape J) :=
-  thin_category
+  thinCategory
 
 @[to_dual (attr := simp)]
 theorem hom_id (X : WidePullbackShape J) : Hom.id X = 𝟙 X :=
@@ -154,7 +151,8 @@ def mkCone {F : WidePullbackShape J ⥤ C} {X : C} (f : X ⟶ F.obj none) (π : 
           cases j <;> cases j' <;> cases f <;> simp [w] } }
 
 /-- Wide pullback diagrams of equivalent index types are equivalent. -/
-@[to_dual /-- Wide pushout diagrams of equivalent index types are equivalent. -/]
+@[to_dual (attr := implicit_reducible)
+/-- Wide pushout diagrams of equivalent index types are equivalent. -/]
 def equivalenceOfEquiv (J' : Type w') (h : J ≃ J') :
     WidePullbackShape J ≌ WidePullbackShape J' where
   functor := wideCospan none (fun j => some (h j)) fun j => Hom.term (h j)
@@ -176,7 +174,8 @@ lemma equivalenceOfEquiv_functor_map_term {ι ι' : Type*} (e : ι ≃ ι') (i) 
 
 attribute [local instance] uliftCategory in
 /-- Lifting universe and morphism levels preserves wide pullback diagrams. -/
-@[to_dual /-- Lifting universe and morphism levels preserves wide pushout diagrams. -/]
+@[to_dual (attr := implicit_reducible)
+/-- Lifting universe and morphism levels preserves wide pushout diagrams. -/]
 def uliftEquivalence :
     ULiftHom.{w'} (ULift.{w'} (WidePullbackShape J)) ≌ WidePullbackShape (ULift J) :=
   (ULiftHomULiftCategory.equiv.{w', w', w, w} (WidePullbackShape J)).symm.trans
@@ -232,7 +231,6 @@ variable [HasWidePullback B objs arrows]
 @[to_dual ι /-- The `j`-th inclusion to the pushout. -/]
 noncomputable abbrev π (j : J) : widePullback _ _ arrows ⟶ objs j :=
   limit.π (WidePullbackShape.wideCospan _ _ _) (Option.some j)
-
 
 /-- The unique map to the base from the pullback. -/
 @[to_dual head /-- The unique map from the head to the pushout. -/]
@@ -296,6 +294,7 @@ namespace WidePullbackCone
 variable {ι : Type*} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X}
 
 /-- The projection on the components of a wide pullback cone. -/
+@[implicit_reducible]
 def π (s : WidePullbackCone f) (i : ι) : s.pt ⟶ Y i :=
   (Cone.π s).app (some i)
 
@@ -308,7 +307,7 @@ lemma condition (s : WidePullbackCone f) (i : ι) : s.π i ≫ f i = s.base := b
   simpa using! ((Cone.π s).naturality (.term i)).symm
 
 /-- Construct a wide pullback cone from the projections. -/
-@[simps! pt]
+@[simps! pt, implicit_reducible]
 def mk {W : C} (b : W ⟶ X) (π : ∀ i, W ⟶ Y i) (h : ∀ i, π i ≫ f i = b) :
     WidePullbackCone f :=
   WidePullbackShape.mkCone b π h
@@ -374,7 +373,7 @@ def ext {ι : Type*}
     · exact (π _).symm
 
 /-- Reindex a wide pullback cone. -/
-@[simps! pt]
+@[simps! pt, implicit_reducible]
 def reindex {ι : Type*} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X} (s : WidePullbackCone f)
     {ι' : Type*} (e : ι' ≃ ι) :
     WidePullbackCone (fun i ↦ f (e i)) :=
@@ -390,7 +389,7 @@ lemma reindex_π {ι : Type*} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X} (s :
     {ι' : Type*} (e : ι' ≃ ι) (i : ι') :
     (s.reindex e).π i = s.π (e i) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Reindexing a pullback cone preserves being limiting. -/
 def reindexIsLimitEquiv {ι : Type*} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X}
     (s : WidePullbackCone f) {ι' : Type*} (e : ι' ≃ ι) :

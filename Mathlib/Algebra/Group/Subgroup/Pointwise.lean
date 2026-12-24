@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-
 /-! # Pointwise instances on `Subgroup` and `AddSubgroup`s
 
 This file provides the actions
@@ -421,7 +419,6 @@ theorem smul_opposite_image_mul_preimage {H : Subgroup G} (g : G) (h : H.op) (s 
   smul_opposite_image_mul_preimage' g h s
 
 /-! ### Pointwise action -/
-
 
 section Monoid
 

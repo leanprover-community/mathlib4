@@ -50,6 +50,7 @@ larger space of test functions.
 ## Notation
 
 In the `Distributions` scope, we introduce the following notations:
+
 - `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
   which vanish outside of `K`.
 - `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
@@ -66,8 +67,8 @@ In the `Distributions` scope, we introduce the following notations:
 * Having the parameter `n` (instead of just using smooth functions) is useful because
   it allows us to track the regularity of our operations, which will tell us how the order
   of a distribution behaves under the transpose of said operation. For example, the fact
-  that differentiation of test functions *decreases* regularity by (at most) one will imply that
-  differentiation of distributions *increases* their order by (at most) one. This comes
+  that differentiation of test functions _decreases_ regularity by (at most) one will imply that
+  differentiation of distributions _increases_ their order by (at most) one. This comes
   with the downside of many regularity parameters; we considered specializing all the
   definitions to the (most common) smooth case, but we believe it is better to wait and see
   what is more practical to use later on.
@@ -169,7 +170,7 @@ protected theorem compact_supp (f : 𝓓^{n}_{K}(E, F)) : HasCompactSupport f :=
 theorem toFun_eq_coe {f : 𝓓^{n}_{K}(E, F)} : f.toFun = (f : E → F) :=
   rfl
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (f : 𝓓^{n}_{K}(E, F)) : E → F := f
 
 initialize_simps_projections ContDiffMapSupportedIn (toFun → coe, as_prefix coe)
@@ -281,11 +282,17 @@ protected theorem continuous (f : 𝓓^{n}_{K}(E, F)) : Continuous f :=
 /-- Inclusion of unbundled `n`-times continuously differentiable function with support included
 in a compact `K` into the space `𝓓^{n}_{K}`. -/
 @[simps]
-protected def of_support_subset {f : E → F} (hf : ContDiff ℝ n f) (hsupp : support f ⊆ K) :
+protected def ofSupportSubset {f : E → F} (hf : ContDiff ℝ n f) (hsupp : support f ⊆ K) :
     𝓓^{n}_{K}(E, F) where
   toFun := f
   contDiff' := hf
   zero_on_compl' := support_subset_iff'.mp hsupp
+
+@[deprecated (since := "2026-12-21")]
+protected alias of_support_subset := ContDiffMapSupportedIn.ofSupportSubset
+
+@[deprecated (since := "2026-12-21")]
+alias coe_of_support_subset := coe_ofSupportSubset
 
 protected theorem bounded_iteratedFDeriv (f : 𝓓^{n}_{K}(E, F)) {i : ℕ} (hi : i ≤ n) :
     ∃ C, ∀ x, ‖iteratedFDeriv ℝ i f x‖ ≤ C :=
@@ -343,9 +350,10 @@ open scoped Classical in
 `𝓓^{n₁}_{K₁}(E, F)` inside `𝓓^{n₂}_{K₂}(E, F)`. Otherwise, this is the zero map.
 
 This is in fact continuous (see `monoCLM`). Furthermore:
+
 * it is a topological embedding when `n₁ = n₂` and `K₁ ⊆ K₂` (not in Mathlib as of March 2026).
 * it maps bounded sets to compact sets when `n₁ ≥ n₂ + 1` and `K₁ ⊆ K₂` (not in Mathlib as of
-March 2026).
+  March 2026).
 
 The parameters `n₁, n₂, K₁, K₂` are implicit as they can often be inferred from context, or
 specified by a type ascription.
@@ -354,7 +362,7 @@ noncomputable def monoLM :
     𝓓^{n₁}_{K₁}(E, F) →ₗ[𝕜] 𝓓^{n₂}_{K₂}(E, F) where
   toFun f :=
     if h : n₂ ≤ n₁ ∧ K₁ ≤ K₂ then
-      .of_support_subset (f.contDiff.of_le (mod_cast h.1)) (f.support_subset.trans h.2)
+      .ofSupportSubset (f.contDiff.of_le (mod_cast h.1)) (f.support_subset.trans h.2)
     else 0
   map_add' f g := by split_ifs <;> ext <;> simp
   map_smul' c f := by split_ifs <;> ext <;> simp
@@ -385,7 +393,7 @@ noncomputable def fderivLM :
     𝓓^{n}_{K}(E, F) →ₗ[𝕜] 𝓓^{k}_{K}(E, E →L[ℝ] F) where
   toFun f :=
     if hk : k + 1 ≤ n then
-      .of_support_subset
+      .ofSupportSubset
         (f.contDiff.fderiv_right <| mod_cast hk)
         ((support_fderiv_subset ℝ).trans f.tsupport_subset)
     else 0
@@ -443,7 +451,7 @@ noncomputable def iteratedFDerivLM (i : ℕ) :
   -/
   toFun f :=
     if hi : k + i ≤ n then
-      .of_support_subset
+      .ofSupportSubset
         (f.contDiff.iteratedFDeriv_right <| mod_cast hi)
         ((support_iteratedFDeriv_subset i).trans f.tsupport_subset)
     else 0
@@ -742,7 +750,7 @@ protected noncomputable def mkCLM (A : 𝓓^{n₁}_{K₁}(E, F) → E → F')
       · exact ⟨∅, 0, fun f ↦ by
           simp [ContDiffMapSupportedIn.seminorm_eq_bot_of_gt 𝕜 (not_le.1 hi)]⟩ }
 
-/-- Define a continous `𝕜`-linear map fom `𝓓^{n}_{K}(E, F)` to a normed space. -/
+/-- Define a continuous `𝕜`-linear map from `𝓓^{n}_{K}(E, F)` to a normed space. -/
 protected noncomputable def mkCLMtoNormedSpace {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] (A : 𝓓^{n}_{K}(E, F) → G)
     (hadd : ∀ f g, A (f + g) = A f + A g)
@@ -839,9 +847,10 @@ theorem seminorm_monoLM_eq {i : ℕ} (h₁ : n₁ = n₂) (h₂ : K₁ ≤ K₂)
 `𝓓^{n₁}_{K₁}(E, F)` inside `𝓓^{n₂}_{K₂}(E, F)`. Otherwise, this is the zero map.
 
 Furthermore:
+
 * it is a topological embedding when `n₁ = n₂` and `K₁ ⊆ K₂` (not in Mathlib as of March 2026).
 * it maps bounded sets to compact sets when `n₁ ≥ n₂ + 1` and `K₁ ⊆ K₂` (not in Mathlib as of
-March 2026).
+  March 2026).
 
 The parameters `n₁, n₂, K₁, K₂` are implicit as they can often be inferred from context, or
 specified by a type ascription.
@@ -850,8 +859,8 @@ noncomputable def monoCLM :
     𝓓^{n₁}_{K₁}(E, F) →L[𝕜] 𝓓^{n₂}_{K₂}(E, F) where
   toLinearMap := monoLM 𝕜
   cont := show Continuous (monoLM 𝕜) by
-    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _)
-      (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
+    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms ..)
+      (ContDiffMapSupportedIn.withSeminorms ..) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
     simpa using seminorm_monoLM_le 𝕜 f
 
 open scoped Classical in
@@ -1013,7 +1022,7 @@ lemma norm_integralAgainstBilinLM_le {B : F₁ →L[𝕜] F₂ →L[𝕜] F₃} 
 
 -- TODO: semilinearize
 /-- Given a continuous `𝕜`-bilinear map `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃`, a measure `μ` on `E`,
-and a function `φ : E → F₂` which is integrable on `K`, this is the *continuous* `𝕜`-linear map
+and a function `φ : E → F₂` which is integrable on `K`, this is the _continuous_ `𝕜`-linear map
 `f ↦ ∫ x, B (f x) (φ x) ∂μ` from `𝓓^{n}_{K}(E, F₁)` to `F₃`. Otherwise, this is the zero map. -/
 noncomputable def integralAgainstBilinCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (μ : Measure E) (φ : E → F₂) :
     𝓓^{n}_{K}(E, F₁) →L[𝕜] F₃ :=
@@ -1054,7 +1063,7 @@ variable {𝕜} {F₁ F₂ F₃ G : Type*} [NormedAlgebra ℝ 𝕜]
 
 open ContinuousLinearMap Finset
 
-/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on 𝓓^{n}_{K}(E, F₁),
+/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_{K}(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function.
 
 TODO: Introduce a type of bundled C^k functions. -/
@@ -1065,7 +1074,7 @@ noncomputable def bilinLeftCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {g : E
 where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
-    exact (B.bilinearRestrictScalars ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
+    exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
   case hsupp => simp only [φ.zero_on_compl hx, Pi.zero_apply, map_zero, zero_apply]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
@@ -1082,7 +1091,7 @@ where finally
       ‖iteratedFDeriv ℝ k (fun y ↦ B (φ y) (g y)) x‖
         ≤ ‖B‖ * ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * ‖iteratedFDeriv ℝ i φ x‖ *
             ‖iteratedFDeriv ℝ (k - i) g x‖ := by
-          simpa using (B.bilinearRestrictScalars ℝ).norm_iteratedFDeriv_le_of_bilinear
+          simpa using (B.bilinearRestrictScalars ℝ ℝ).norm_iteratedFDeriv_le_of_bilinear
             φ.contDiff hg x (mod_cast hk)
       _ ≤ ‖B‖ * ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
             ((Finset.Iic k).sup fun m ↦ N[𝕜]_{K, n, m}) φ * ‖C₀‖ := by
