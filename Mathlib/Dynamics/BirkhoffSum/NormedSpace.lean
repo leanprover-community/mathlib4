@@ -8,8 +8,6 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-import Mathlib.Analysis.RCLike.Basic
-
 /-!
 # Birkhoff average in a normed space
 

@@ -225,6 +225,10 @@ theorem mem_range' {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.rang
 
 theorem range_eq_map (f : R →ₙ+* S) : f.range = NonUnitalSubring.map f ⊤ := by ext; simp
 
+@[simp]
+theorem range_id : (NonUnitalRingHom.id R).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 theorem mem_range_self (f : R →ₙ+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩
 
