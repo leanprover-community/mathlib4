@@ -7,10 +7,6 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Continuous functional calculus
 
@@ -138,7 +134,7 @@ variable [CStarAlgebra A]
 theorem IsStarNormal.instContinuousFunctionalCalculus :
     ContinuousFunctionalCalculus ℂ A IsStarNormal where
   predicate_zero := .zero
-  spectrum_nonempty a _ := spectrum.nonempty a
+  spectrum_nonempty a _ := Complex.nonempty_spectrum a
   exists_cfc_of_predicate a ha := by
     have : Isometry ((StarAlgebra.elemental ℂ a).subtype.comp
         (continuousFunctionalCalculus a).toStarAlgHom) :=
@@ -164,10 +160,8 @@ lemma cfcHom_eq_of_isStarNormal (a : A) [ha : IsStarNormal a] :
   · simp [continuousFunctionalCalculus_map_id a]
 
 instance IsStarNormal.instIsometricContinuousFunctionalCalculus :
-    IsometricContinuousFunctionalCalculus ℂ A IsStarNormal where
-  isometric a ha := by
-    rw [cfcHom_eq_of_isStarNormal]
-    exact isometry_subtypeVal.comp <| StarAlgEquiv.isometry (continuousFunctionalCalculus a)
+    IsometricContinuousFunctionalCalculus ℂ A IsStarNormal :=
+  .of_cStarRing
 
 instance IsSelfAdjoint.instIsometricContinuousFunctionalCalculus :
     IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
@@ -193,18 +187,9 @@ lemma inr_comp_cfcₙHom_eq_cfcₙAux (a : A) [ha : IsStarNormal a] :
     (inrNonUnitalStarAlgHom ℂ A).comp (cfcₙHom ha) = cfcₙAux (isStarNormal_inr (R := ℂ)) a ha :=
   inrNonUnitalStarAlgHom_comp_cfcₙHom_eq_cfcₙAux isStarNormal_inr a ha
 
-open ContinuousMapZero in
 instance IsStarNormal.instNonUnitalIsometricContinuousFunctionalCalculus :
-    NonUnitalIsometricContinuousFunctionalCalculus ℂ A IsStarNormal where
-  isometric a ha := by
-    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ ?_
-    rw [← norm_inr (𝕜 := ℂ), ← inrNonUnitalStarAlgHom_apply, ← NonUnitalStarAlgHom.comp_apply,
-      inr_comp_cfcₙHom_eq_cfcₙAux a, cfcₙAux]
-    simp only [NonUnitalStarAlgHom.comp_assoc, NonUnitalStarAlgHom.comp_apply,
-      coe_toContinuousMapHom, StarAlgEquiv.toNonUnitalStarAlgHom_apply,
-      StarAlgHom.coe_toNonUnitalStarAlgHom]
-    rw [norm_cfcHom (a : Unitization ℂ A), StarAlgEquiv.norm_map]
-    rfl
+    NonUnitalIsometricContinuousFunctionalCalculus ℂ A IsStarNormal :=
+  .of_cStarRing
 
 instance IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus :
     NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=

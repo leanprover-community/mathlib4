@@ -7,7 +7,6 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo, Yury Kudryashov, Fréd
 module
 
 public import Mathlib.Algebra.Group.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.Algebra.Module.Submodule.Invariant
@@ -17,9 +16,6 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Algebra.Module.Basic
 
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Continuous linear maps

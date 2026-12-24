@@ -9,11 +9,6 @@ public import Mathlib.Analysis.ODE.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Translation and scaling of integral curves

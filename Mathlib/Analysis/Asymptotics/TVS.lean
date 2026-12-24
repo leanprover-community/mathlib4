@@ -20,14 +20,14 @@ from normed spaces to topological vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `K`,
-we say that $f = o(g)$ (resp., $f = O(g)$)
+we say that `f = o(g)` (resp., `f = O(g)`)
 if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
-such that $\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))$
-(resp., $\operatorname{gauge}_{K, U} (f(x)) = O(\operatorname{gauge}_{K, V} (g(x)))$),
-where $\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}$.
+such that $`\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))`
+(resp., $`\operatorname{gauge}_{K, U} (f(x)) = O(\operatorname{gauge}_{K, V} (g(x)))`),
+where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
 
-We say that $f=Θ(g)$, if both $f=O(g)$ and $g=O(f)$.
+We say that `f=Θ(g)`, if both `f=O(g)` and `g=O(f)`.
 
 In a normed space, we can use balls of positive radius as both `U` and `V`,
 thus reducing the definition to the classical one.
@@ -41,7 +41,7 @@ and this removes the choice of norm being part of the statement.
 These definitions were added to the library in order to migrate Fréchet derivatives
 from normed vector spaces to topological vector spaces.
 The definitions are motivated by
-https://en.wikipedia.org/wiki/Fr%C3%A9chet_derivative#Generalization_to_topological_vector_spaces
+{url}`https://en.wikipedia.org/wiki/Fr%C3%A9chet_derivative#Generalization_to_topological_vector_spaces`
 but the definition there doesn't work for topological vector spaces over general normed fields.
 [This Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/generalizing.20deriv.20to.20TVS)
 led to the current choice of the definition of `Asymptotics.IsLittleOTVS`,
@@ -77,10 +77,10 @@ that works in topological `𝕜`-vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `K`,
-we say that $f = o(g)$ if for any neighborhood of zero `U` in the codomain of `f`
+we say that `f = o(g)` if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
-such that $\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))$,
-where $\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}$.
+such that $`\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))`,
+where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
 
 We use an `ENNReal`-valued function `egauge` for the gauge,
 so we unfold the definition of little o instead of reusing it. -/
@@ -97,10 +97,10 @@ that works in topological `𝕜`-vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `𝕜`,
-we say that $f = O(g)$ if for any neighborhood of zero `U` in the codomain of `f`
+we say that `f = O(g)` if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
-such that $\operatorname{gauge}_{K, U} (f(x)) \le \operatorname{gauge}_{K, V} (g(x))$,
-where $\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}$.
+such that $`\operatorname{gauge}_{K, U} (f(x)) \le \operatorname{gauge}_{K, V} (g(x))`,
+where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
 -/
 @[mk_iff]
 structure IsBigOTVS (l : Filter α) (f : α → E) (g : α → F) : Prop where
@@ -136,7 +136,7 @@ variable {f f₁ f₂ : α → E} {g g₁ g₂ : α → F} {l : Filter α}
 theorem isLittleOTVS_iff_tendsto_div :
     f =o[𝕜; l] g ↔ ∀ U ∈ 𝓝 0, ∃ V ∈ 𝓝 0,
       Tendsto (fun x ↦ egauge 𝕜 U (f x) / egauge 𝕜 V (g x)) l (𝓝 0) := by
-  simp only [isLittleOTVS_iff, ← ENNReal.coe_zero, ENNReal.nhds_coe, ← NNReal.bot_eq_zero,
+  simp only [isLittleOTVS_iff, ← ENNReal.coe_zero, ENNReal.nhds_coe, ← bot_eq_zero (α := ℝ≥0),
     (nhds_bot_basis_Iic.map _).tendsto_right_iff]
   simp +contextual [ENNReal.div_le_iff_le_mul, pos_iff_ne_zero, EventuallyLE]
 
@@ -225,7 +225,7 @@ theorem IsThetaTVS.symm (h : f =Θ[𝕜; l] g) : g =Θ[𝕜; l] f := And.symm h
 theorem isThetaTVS_comm : f =Θ[𝕜; l] g ↔ g =Θ[𝕜; l] f := and_comm
 
 /-!
-### Transitivity lemmas
+## Transitivity lemmas
 -/
 
 section Trans
