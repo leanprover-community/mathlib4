@@ -15,14 +15,14 @@ sides of the equivalence are `Fintype`s.
 
 ## Main definitions
 
-- `Function.Embedding.toEquivRange`: computably turn an embedding of a
+* `Function.Embedding.toEquivRange`: computably turn an embedding of a
   fintype into an `Equiv` of the domain to its range
-- `Equiv.Perm.viaFintypeEmbedding : Perm α → (α ↪ β) → Perm β` extends the domain of
+* `Equiv.Perm.viaFintypeEmbedding : Perm α → (α ↪ β) → Perm β` extends the domain of
   a permutation, fixing everything outside the range of the embedding
 
-## Implementation details
+## Implementation notes
 
-- `Function.Embedding.toEquivRange` uses a computable inverse, but one that has poor
+* `Function.Embedding.toEquivRange` uses a computable inverse, but one that has poor
   computational performance, since it operates by exhaustive search over the input `Fintype`s.
 -/
 
@@ -102,17 +102,19 @@ noncomputable def setDiffEquiv {s t : Set α} [Fintype s] [Fintype t]
   have hst (x : α) : x ∈ fs \ ft ↔ x ∈ s \ t := by simp [hs, ht]
   have hts (x : α) : x ∈ ft \ fs ↔ x ∈ t \ s := by simp [hs, ht]
   have hc : fs.card = ft.card := by
-    rw [← Fintype.subtype_card fs hs, ← Fintype.subtype_card ft ht]; convert! h
+    rw [← Fintype.subtype_card fs hs, ← Fintype.subtype_card ft ht]; convert h
   replace hc := Finset.card_sdiff_comm hc
   rw [← Fintype.subtype_card (fs \ ft) hst, ← Fintype.subtype_card (ft \ fs) hts] at hc
   exact ((Fintype.card_eq (_F := (_)) (_G := (_))).mp hc).some
 
 open scoped Classical in
-/-- If `e` is an equivalence between two subtypes of a type `α`, `e.toCompl`
+/--
+If `e` is an equivalence between two subtypes of a type `α`, `e.toCompl`
 is an equivalence between the complement of those subtypes.
 
 See also `Equiv.compl`, for a computable version when a term of type
-`{e' : α ≃ α // ∀ x : {x // p x}, e' x = e x}` is known. -/
+`{e' : α ≃ α // ∀ x : {x // p x}, e' x = e x}` is known.
+-/
 noncomputable def toCompl {p q : α → Prop} [Finite {x | p x}]
     (e : { x | p x } ≃ { x | q x }) : { x | ¬p x } ≃ { x | ¬q x } :=
   let sp : Set α := {x | p x}
@@ -122,16 +124,18 @@ noncomputable def toCompl {p q : α → Prop} [Finite {x | p x}]
   have h := setDiffEquiv (Fintype.card_congr e)
   have hpc : spᶜ = (sq \ sp) ∪ (sp ∪ sq)ᶜ := by ext; simp; tauto
   have hqc : sqᶜ = (sp \ sq) ∪ (sp ∪ sq)ᶜ := by ext; simp; tauto
-  let epc := (Equiv.setCongr hpc).trans (Equiv.Set.union (by simp [Set.disjoint_left]; tauto))
-  let eqc := (Equiv.setCongr hqc).trans (Equiv.Set.union (by simp [Set.disjoint_left]; tauto))
+  let epc := (Set.equivOfEq hpc).trans (Equiv.Set.union (by simp [Set.disjoint_left]; tauto))
+  let eqc := (Set.equivOfEq hqc).trans (Equiv.Set.union (by simp [Set.disjoint_left]; tauto))
   epc.trans <| .trans (h.symm.sumCongr <| .refl _) eqc.symm
 
 variable {p q : α → Prop} [DecidablePred p] [DecidablePred q] [Finite {x | p x}]
 
-/-- If `e` is an equivalence between two subtypes of a type `α`, `e.extendSubtype`
+/--
+If `e` is an equivalence between two subtypes of a type `α`, `e.extendSubtype`
 is a permutation of `α` acting like `e` on the subtypes and doing something arbitrary outside.
 
-Note that when `p = q`, `Equiv.Perm.subtypeCongr e (Equiv.refl _)` can be used instead. -/
+Note that when `p = q`, `Equiv.Perm.subtypeCongr e (Equiv.refl _)` can be used instead.
+-/
 noncomputable abbrev extendSubtype (e : { x // p x } ≃ { x // q x }) : Perm α :=
   subtypeCongr e e.toCompl
 
@@ -141,17 +145,15 @@ theorem extendSubtype_apply_of_mem (e : { x // p x } ≃ { x // q x }) (x) (hx :
 
 theorem extendSubtype_mem (e : { x // p x } ≃ { x // q x }) (x) (hx : p x) :
     q (e.extendSubtype x) :=
-  (e.extendSubtype_apply_of_mem _ hx).symm ▸ (e ⟨x, hx⟩).2
+  (e.extendSubtype_apply_of_mem _ hx).symm ▸ (e ⟨x, hx⟩).property
 
 theorem extendSubtype_apply_of_not_mem (e : { x // p x } ≃ { x // q x }) (x) (hx : ¬p x) :
     e.extendSubtype x = e.toCompl ⟨x, hx⟩ := by
-  simp only [extendSubtype, subtypeCongr, Equiv.trans_apply,
-    sumCompl_symm_apply_of_neg hx]
-  rfl
+  simp [extendSubtype, subtypeCongr, hx]
 
 theorem extendSubtype_not_mem (e : { x // p x } ≃ { x // q x }) (x) (hx : ¬p x) :
     ¬q (e.extendSubtype x) :=
-  e.extendSubtype_apply_of_not_mem _ hx ▸ (e.toCompl ⟨x, hx⟩).2
+  e.extendSubtype_apply_of_not_mem _ hx ▸ (e.toCompl ⟨x, hx⟩).property
 
 /-- Given two injective functions `f` and `g` from a finite type `α` to any type `β`,
 there exists a permutation of `β` that maps `f` to `g`. -/
@@ -172,6 +174,6 @@ theorem Perm.exists_map_finset_eq
     Subtype.val_injective (Subtype.val_injective.comp (s.equivOfCardEq h).injective)
   refine ⟨σ, Finset.eq_of_subset_of_card_le (fun b hb => ?_) (by simp [h])⟩
   obtain ⟨a, ha, rfl⟩ := Finset.mem_map.mp hb
-  exact (hσ ⟨a, ha⟩) ▸ ((s.equivOfCardEq h) ⟨a, ha⟩).2
+  exact (hσ ⟨a, ha⟩) ▸ ((s.equivOfCardEq h) ⟨a, ha⟩).property
 
 end Equiv

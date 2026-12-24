@@ -5,26 +5,25 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.ElementaryMaps
 public import Mathlib.ModelTheory.Definability
+public import Mathlib.ModelTheory.ElementaryMaps
 
 /-!
 # Elementary Substructures
 
 ## Main Definitions
 
-- A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
+* A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
   formula agrees with the realization in the larger model.
 
 ## Main Results
 
-- The Tarski-Vaught Test for substructures:
+* The Tarski-Vaught Test for substructures:
   `FirstOrder.Language.Substructure.isElementary_of_exists` gives a simple criterion for a
   substructure to be elementary.
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
@@ -63,7 +62,7 @@ instance instSetLike : SetLike (L.ElementarySubstructure M) M :=
   ⟨fun x => x.toSubstructure.carrier, fun ⟨⟨s, hs1⟩, hs2⟩ ⟨⟨t, ht1⟩, _⟩ _ => by
     congr⟩
 
-instance : PartialOrder (L.ElementarySubstructure M) := .ofSetLike (L.ElementarySubstructure M) M
+instance : PartialOrder (L.ElementarySubstructure M) := .ofSetLike (L.ElementarySubstructure M)
 
 instance inducedStructure (S : L.ElementarySubstructure M) : L.Structure S :=
   Substructure.inducedStructure
@@ -225,7 +224,7 @@ theorem meetsDefinable (S : L.ElementarySubstructure M) : L.MeetsDefinable (S : 
     simp only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv,
       ← S.subtype.map_boundedFormula] at hv'
     simp only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv]
-    convert! hv' using 1
+    convert hv' using 1
     funext i
     cases i <;> rfl
   change (Subtype.val ∘ v') ∈ {x | x 0 ∈ D}

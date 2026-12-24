@@ -6,9 +6,9 @@ Authors: Amelia Livingston, Yaël Dillies, Michał Mrugała
 module
 
 public import Mathlib.RingTheory.Bialgebra.Convolution
-public import Mathlib.RingTheory.Bialgebra.Equiv
 public import Mathlib.RingTheory.Bialgebra.GroupLike
 public import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
+public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 
 /-!
 # The bialgebra structure on monoid algebras
@@ -26,6 +26,7 @@ coalgebra structure.
   `A[T;T⁻¹]` when `A` is an `R`-bialgebra.
 * `(Add)MonoidAlgebra.mapDomainBialgHomEquiv`: isomorphism between `R`-bialgebra homs `A[G] → A[H]`
   and groups homs `G → H` when `G` and `H` are an (add) group and `A` is an `R`-bialgebra.
+* `(Add)MonoidAlgebra.tensorBialgEquiv`: the bialgebra isomorphism `R[M] ⊗[R] R[N] ≃ R[M × N]`.
 -/
 
 public noncomputable section
@@ -89,7 +90,7 @@ lemma mapDomainBialgHom_id : mapDomainBialgHom R (.id M) = .id R R[M] := by ext;
 @[to_additive (attr := simp)]
 lemma mapDomainBialgHom_comp (f : N →* O) (g : M →* N) :
     mapDomainBialgHom R (f.comp g) = (mapDomainBialgHom R f).comp (mapDomainBialgHom R g) := by
-  ext; simp [Finsupp.mapDomain_comp]
+  ext; simp [Finsupp.mapDomain_fun_comp]
 
 @[to_additive]
 lemma mapDomainBialgHom_mapDomainBialgHom (f : N →* O) (g : M →* N) (x : R[M]) :
@@ -103,13 +104,13 @@ lemma mapDomainBialgHom_single (f : M →* N) (m : M) (r : R) :
 /-- A `R`-bialgebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `MonoidHom`s because `of` doesn't additivise. -/
 @[to_additive (dont_translate := A) (attr := ext high)
 /-- A `R`-bialgebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `AddMonoidHom`s because `of` doesn't multiplicativise. -/]
 lemma bialgHom_ext ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
   (single_one_right : ∀ (m : M), φ₁ (single m 1) = φ₂ (single m 1))
@@ -153,12 +154,32 @@ def bialgEquivOfSubsingleton [Subsingleton M] : R[M] ≃ₐc[R] R where
     simp [Subsingleton.elim g 1]
   right_inv := (Bialgebra.counitAlgHom R R[M]).commutes
 
+variable (R) in
+/-- The tensor product of two monoid algebras is the monoid algebra of their product,
+as bialgebras. -/
+@[expose, to_additive (dont_translate := R)
+/-- The tensor product of two additive monoid algebras is the additive monoid algebra of their
+product, as bialgebras. -/]
+def tensorBialgEquiv : R[M] ⊗[R] R[N] ≃ₐc[R] R[M × N] :=
+  .ofAlgEquiv (tensorAlgEquiv R) (by ext <;> simp [one_def]) (by ext <;> simp [one_def])
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorBialgEquiv_single_tmul_single (m : M) (r₁ : R) (n : N) (r₂ : R) :
+    tensorBialgEquiv R (single m r₁ ⊗ₜ single n r₂) = single (m, n) (r₁ * r₂) :=
+  tensorEquiv_single_tmul_single ..
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorBialgEquiv_toAlgEquiv :
+    (tensorBialgEquiv R (M := M) (N := N) : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N]) = tensorAlgEquiv R :=
+  rfl
+
 lemma isGroupLikeElem_of (m : M) : IsGroupLikeElem R (of A M m) := isGroupLikeElem_single_one ..
 
 /-- The `R`-bialgebra map from the group algebra on the group-like elements of `A` to `A`. -/
 @[expose, simps!]
 def liftGroupLikeBialgHom : R[GroupLike R A] →ₐc[R] A :=
-  .ofAlgHom (lift R A (GroupLike R A) { toFun g := g.1, map_one' := by simp, map_mul' := by simp })
+  .ofAlgHom
+    (lift R A (GroupLike R A) { toFun g := g.val, map_one' := by simp, map_mul' := by simp })
     (by ext; simp) (by ext; simp)
 
 variable (R A M) in
@@ -187,6 +208,7 @@ variable [Algebra R A] [Monoid M]
 
 variable (R M A) in
 /-- `MonoidAlgebra.lift` as a `MulEquiv`. -/
+@[expose, simps!]
 def liftMulEquiv : (M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
   toEquiv := (lift R A M).trans (WithConv.equiv _).symm
   map_mul' f g := by ext; simp [AlgHom.convMul_apply]
@@ -219,11 +241,11 @@ lemma mapDomainBialgHom_mul (f g : M →* N) :
 lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f) (by simp)
-        (by simp)) (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (by simp)) (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S (MonoidAlgebra S M)).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end CommMonoid
 end CommSemiring
@@ -288,7 +310,7 @@ def mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) : G →* H where
 lemma single_mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) (g : G) (r : R) :
     single (mapDomainOfBialgHom f g) r = f (single g r) := by
   rw [← mul_one r, ← smul_eq_mul, ← smul_single, ← smul_single, map_smul]
-  exact congr(r • $(single_mapDomainOfBialgHomFun_one f g))
+  congrm r • $(single_mapDomainOfBialgHomFun_one f g)
 
 @[to_additive (dont_translate := R) (attr := simp)]
 lemma mapDomainBialgHom_mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) :
@@ -349,7 +371,7 @@ variable [CommSemiring R] [CommSemiring S]
 section Semiring
 variable [Semiring A] [Semiring B] [Bialgebra R A] [Bialgebra R B] [AddMonoid M] [AddMonoid N]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 lemma bialgHom_ext' ⦃φ₁ φ₂ : A[M] →ₐc[R] B⦄
     (single_one_right : (φ₁ : A[M] →* B).comp (of A M) = (φ₂ : A[M] →* B).comp (of A M))
     (single_one_left : (φ₁ : A[M] →ₐ[R] B).comp singleZeroAlgHom =
@@ -381,6 +403,7 @@ variable [CommSemiring A] [Algebra R A] [AddMonoid M]
 
 variable (R M A) in
 /-- `AddMonoidAlgebra.lift` as a `MulEquiv`. -/
+@[expose, simps!]
 def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
   toEquiv := (lift R A M).trans (WithConv.equiv _).symm
   map_mul' f g := by ext; simp [AlgHom.convMul_apply]
@@ -394,11 +417,11 @@ lemma comulAlgHom_comp_mapRingHom (f : R →+* S) :
     (comulAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
       .comp (Algebra.TensorProduct.mapRingHom f (mapRingHom M f) (mapRingHom M f)
         (by ext; simp) (by ext; simp))
-        (comulAlgHom R R[M]).toRingHom := by ext <;> simp
+        (comulAlgHom R R[M]) := by ext <;> simp
 
 lemma counitAlgHom_comp_mapRingHom (f : R →+* S) :
     (counitAlgHom S S[M]).toRingHom.comp (mapRingHom M f) =
-      f.comp (counitAlgHom R R[M]).toRingHom := by ext <;> simp
+      f.comp (counitAlgHom R R[M]) := by ext <;> simp
 
 end AddCommMonoid
 end CommSemiring

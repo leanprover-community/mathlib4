@@ -5,13 +5,12 @@ Authors: Chris Hughes, Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.Maps
-public import Mathlib.RingTheory.Polynomial.Content
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Polynomial.Content
 
 /-! # The Eisenstein criterion
 
-- `Polynomial.generalizedEisenstein` :
+* `Polynomial.generalizedEisenstein` :
   Let `R` be an integral domain
   and let `K` an `R`-algebra which is a field
   Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.
@@ -47,11 +46,9 @@ There are two obstructions, though :
 * Usually, one will only obtain irreducibility in `F[X]`, where `F` is the field
   of fractions of `R`. (If `R` is a UFD, this will be close to what is wanted,
   but not in general.)
-
 * The mod `P ^ 2` hypothesis will have to be rephrased to a condition
   in the second symbolic power of `P`. When `P` is a maximal ideal,
   that symbolic power coincides with `P ^ 2`, but not in general.
-
 -/
 
 public section
@@ -104,13 +101,14 @@ private lemma generalizedEisenstein_aux {q f g : R[X]} {p : ℕ}
     obtain ⟨a, rfl⟩ := Polynomial.natDegree_eq_zero.mp this
     apply IsUnit.map
     apply hf_prim
-    rwa [leadingCoeff_C] at hgP
+    exact hg_div
   by_contra hg'
   apply hgP
   rw [hg, leadingCoeff, coeff_add, ← hg, coeff_C, ite_eq_right hg', zero_add,
     mem_ker, ← coeff_map, hr, coeff_zero]
 
-/-- A generalized Eisenstein criterion
+/--
+A generalized Eisenstein criterion
 
 Let `R` be an integral domain and `K` an `R`-algebra which is a domain.
 Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.
@@ -119,7 +117,8 @@ whose leading coefficient is not zero in `K`
 and such that the image `f` in `K[X]` is a power of `q`.
 Assume moreover that `f.modByMonic q` is not zero in `(R ⧸ (P ^ 2))[X]`,
 where `P` is the kernel of `algebraMap R K`.
-Then `f` is irreducible. -/
+Then `f` is irreducible.
+-/
 theorem generalizedEisenstein {q f : R[X]} {p : ℕ}
     (hq_irr : Irreducible (q.map (algebraMap R K))) (hq_monic : q.Monic)
     (hf_prim : f.IsPrimitive)
@@ -202,10 +201,10 @@ theorem irreducible_of_eisenstein_criterion {f : R[X]} {P : Ideal R} (hP : P.IsP
         · simp [Nat.lt_iff_le_and_ne, ← Nat.not_lt, hn', Ne.symm hn]
   · rw [modByMonic_X, map_C, ne_eq, C_eq_zero, Ideal.Quotient.eq_zero_iff_mem,
       ← coeff_zero_eq_eval_zero]
-    convert! h0
-    · rw [IsScalarTower.algebraMap_eq R (R ⧸ P) (FractionRing (R ⧸ P))]
-      rw [ker_comp_of_injective]
-      · ext a; simp
-      · exact FaithfulSMul.algebraMap_injective (R ⧸ P) (FractionRing (R ⧸ P))
+    convert h0
+    rw [IsScalarTower.algebraMap_eq R (R ⧸ P) (FractionRing (R ⧸ P))]
+    rw [ker_comp_of_injective]
+    · ext a; simp
+    · exact FaithfulSMul.algebraMap_injective (R ⧸ P) (FractionRing (R ⧸ P))
 
 end Polynomial
