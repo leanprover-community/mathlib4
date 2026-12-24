@@ -22,7 +22,6 @@ closed subgroups of the Galois group.
 In `K/k`, for any intermediate field `L` :
 
 * `fixingSubgroup_isClosed` : the subgroup fixing `L` (`Gal(K/L)`) is closed.
-
 * `fixedField_fixingSubgroup` : the field fixed by the
   subgroup fixing `L` is equal to `L` itself.
 
@@ -44,7 +43,6 @@ Special cases :
 
 * `isOpen_iff_finite` : The fixing subgroup of an intermediate field `L` is open if and only if
   `L` is finite-dimensional.
-
 * `normal_iff_isGalois` : The fixing subgroup of an intermediate field `L` is normal if and only if
   `L` is Galois.
 -/
@@ -255,7 +253,8 @@ theorem isOpen_iff_finite (L : IntermediateField k K) [IsGalois k K] :
     apply le_trans _ (IntermediateField.le_normalClosure M)
     rw [← fixedField_fixingSubgroup M, IntermediateField.le_fixedField_iff_le_fixingSubgroup]
     exact sub
-  let _ : Algebra L L'.toIntermediateField := RingHom.toAlgebra (IntermediateField.inclusion this)
+  let _ : Algebra L L'.toIntermediateField := RingHom.toAlgebra
+    (IntermediateField.inclusion this)
   exact FiniteDimensional.left k L L'.toIntermediateField
 
 theorem normal_iff_isGalois (L : IntermediateField k K) [IsGalois k K] :

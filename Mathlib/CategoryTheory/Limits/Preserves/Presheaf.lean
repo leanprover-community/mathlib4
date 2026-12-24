@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -17,7 +17,7 @@ is a presheaf, then `CostructuredArrow yoneda A` is filtered (equivalently, the 
 elements of `A` is cofiltered) if and only if `A` preserves finite limits.
 
 This is one of the keys steps of establishing the equivalence `Ind C ≌ (Cᵒᵖ ⥤ₗ Type u)` (here,
-`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a *small* finitely cocomplete category
+`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a _small_ finitely cocomplete category
 `C`.
 
 ## Implementation notes
@@ -38,8 +38,9 @@ undertaking. Since the application to the category of Ind-objects only require t
 is small, we leave this as a TODO.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.3.13
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Proposition 6.1.2
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 3.3.13
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Proposition 6.1.2
 -/
 
 @[expose] public section
@@ -57,7 +58,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteColimits C] (A : Cᵒᵖ ⥤ Ty
 /-- If `C` is a finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf that preserves
 finite limits, then `CostructuredArrow yoneda A` is filtered.
 
-One direction of Proposition 3.3.13 of [Kashiwara2006].
+One direction of Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isFiltered_costructuredArrow_yoneda_of_preservesFiniteLimits
     [PreservesFiniteLimits A] : IsFiltered (CostructuredArrow yoneda A) := by
@@ -175,7 +176,7 @@ attribute [local instance] PreservesFiniteLimitsOfIsFilteredCostructuredArrowYon
 /-- If `C` is a small finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf such that
 `CostructuredArrow yoneda A` is filtered, then `A` preserves finite limits.
 
-One direction of Proposition 3.3.13 of [Kashiwara2006].
+One direction of Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 lemma preservesFiniteLimits_of_isFiltered_costructuredArrow_yoneda
     [IsFiltered (CostructuredArrow yoneda A)] : PreservesFiniteLimits A where
@@ -184,7 +185,7 @@ lemma preservesFiniteLimits_of_isFiltered_costructuredArrow_yoneda
 /-- If `C` is a small finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf, then
 `CostructuredArrow yoneda A` is filtered if and only if `A` preserves finite limits.
 
-Proposition 3.3.13 of [Kashiwara2006].
+Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isFiltered_costructuredArrow_yoneda_iff_nonempty_preservesFiniteLimits :
     IsFiltered (CostructuredArrow yoneda A) ↔ PreservesFiniteLimits A :=

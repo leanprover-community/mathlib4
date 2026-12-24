@@ -18,12 +18,12 @@ a topology.
 ## Implementation notes
 
 Topology in mathlib heavily uses filters (even more than in Bourbaki). See explanations in
-<https://leanprover-community.github.io/theories/topology.html>.
+{url}`https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html#filters`.
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 ## Tags
 

@@ -6,9 +6,10 @@ Authors: Johannes Hölzl, Mario Carneiro, Alexander Bentkamp, Anne Baanen
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.Regular.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.Logic.Equiv.Fin.Rotate
+
+import Mathlib.Algebra.Regular.Basic
 
 /-!
 # Linear independence
@@ -54,7 +55,6 @@ variable {M : Type*} {M' : Type*}
 
 section Semiring
 
-
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
 variable [Module R M] [Module R M']
@@ -62,13 +62,15 @@ variable (R) (v)
 
 variable {R v}
 
-/-- A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
+/--
+A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
 independent over a subring `R` of `K`.
 
 See also `LinearIndependent.restrict_scalars'` for a version with more convenient typeclass
 assumptions.
 
-TODO : `LinearIndepOn` version. -/
+TODO : `LinearIndepOn` version.
+-/
 theorem LinearIndependent.restrict_scalars [Semiring K] [SMulWithZero R K] [Module K M]
     [IsScalarTower R K M] (hinj : Injective fun r : R ↦ r • (1 : K))
     (li : LinearIndependent K v) : LinearIndependent R v := by
@@ -421,7 +423,6 @@ end Module
 
 /-! ### Properties which require `Ring R` -/
 
-
 section Module
 
 variable {v : ι → M}
@@ -509,7 +510,7 @@ theorem LinearIndepOn.image {s : Set M} {f : M →ₗ[R] M'}
     LinearIndepOn R id (f '' s) :=
   hs.id_imageₛ <| LinearMap.injOn_of_disjoint_ker le_rfl hf_inj
 
--- See, for example, Keith Conrad's note [ConradLinearChar]
+-- See, for example, Keith Conrad's note [conrad2013]
 --  <https://kconrad.math.uconn.edu/blurbs/galoistheory/linearchar.pdf>
 /-- Dedekind's linear independence of characters -/
 @[stacks 0CKL]

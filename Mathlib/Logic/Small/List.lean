@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Vector.Basic
 public import Mathlib.Logic.Small.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Instances for `Small (List α)` and `Small (Vector α)`.
 
@@ -19,7 +16,6 @@ and is used by category theory files which do not need everything imported by `D
 -/
 
 public section
-
 
 universe u v
 
