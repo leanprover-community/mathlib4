@@ -5,6 +5,7 @@ Authors: Nailin Guan
 -/
 module
 
+public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Category.ModuleCat.Ext.Finite
 public import Mathlib.RingTheory.Depth.Finite
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
@@ -75,7 +76,7 @@ theorem depth_ge_depth_sub_dim [IsNoetherianRing R] [IsLocalRing R] (M N : Modul
           simpa only [Module.supportDim_eq_of_equiv e, this, WithBot.unbot_zero,
             ← ENat.natCast_zero, ENat.natCast_inj, eq_comm] using eq0
         let S := (ModuleCat.of R L).smulShortComplex x
-        have reg' : IsSMulRegular (R ⧸ p.asIdeal) (Ideal.Quotient.mk p.1 x) :=
+        have reg' : IsSMulRegular (R ⧸ p.asIdeal) (Ideal.Quotient.mk p.asIdeal x) :=
           (IsRegular.of_ne_zero (Ideal.Quotient.eq_zero_iff_mem.not.mpr hx2)).isSMulRegular
         have reg : IsSMulRegular (ModuleCat.of R L) x := (e.isSMulRegular_congr _).mpr reg'
         have hS := reg.smulShortComplex_shortExact
@@ -168,7 +169,7 @@ theorem depth_le_ringKrullDim_associatedPrime [IsNoetherianRing R] [IsLocalRing 
     (ass : P ∈ associatedPrimes R M) :
     letI := ass.isPrime
     IsLocalRing.depth M ≤ (ringKrullDim (R ⧸ P)).unbot ringKrullDim_ne_bot_of_nontrivial := by
-  have := Quotient.nontrivial_iff.mpr ass.1.ne_top'
+  have := Quotient.nontrivial_iff.mpr ass.toIsPrime.ne_top'
   have dep0 : (of R (Shrink.{v} (R ⧸ P))).depth M = 0 := by
     rw [depth_eq_zero_iff_nontrivial_linearMap,
       ((Shrink.linearEquiv R (R ⧸ P)).congrLeft M R).nontrivial_congr]
