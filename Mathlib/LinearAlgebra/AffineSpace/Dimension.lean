@@ -5,9 +5,12 @@ Authors: Xavier Allamigeon, Arne Kuhrs, Louis Theran, Vlad Tsyrklevich, Juni Vog
 -/
 module
 
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.InvariantBasisNumber
+
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -209,7 +212,7 @@ theorem dim_le_zero_iff_isTorsion [IsDomain R] :
   simp [dim_eq_rank, hs, rank_eq_zero_iff]
 
 @[simp]
-theorem finDim_le_zero_iff_subsingleton [StrongRankCondition R] [IsDomain R]
+theorem finDim_le_zero_iff_isTorsion [StrongRankCondition R] [IsDomain R]
     [Module.Finite R s.direction] :
     finDim s ≤ 0 ↔ Module.IsTorsion R s.direction := by
   by_cases hs : s = ⊥
@@ -221,7 +224,8 @@ theorem dim_eq_zero_iff [IsDomain R] [Module.IsTorsionFree R s.direction] :
   refine ⟨fun h ↦ ?_, fun ⟨_, h⟩ ↦ by simp [h]⟩
   simp_rw [AffineSubspace.ext_iff, coe_singleton, Set.exists_eq_singleton_iff_nonempty_subsingleton]
   refine ⟨dim_ne_bot_iff.mp (by simp [h]), ?_⟩
-  rw [dim_eq_rank, WithBot.coe_eq_zero, rank_zero_iff] at h
+  rw [dim_eq_rank (by simp [← nonempty_iff_ne_bot, ← dim_ne_bot_iff, h]), WithBot.coe_eq_zero,
+    rank_zero_iff] at h
   exact direction_eq_bot_iff.mp <| Submodule.subsingleton_iff_eq_bot.mp h
 
 theorem finDim_eq_zero_iff [StrongRankCondition R] [IsDomain R] [Module.IsTorsionFree R s.direction]
@@ -247,7 +251,7 @@ theorem finDim_strictMono [Module.Finite R t.direction] (h : s < t) : finDim s <
   exact (nonempty_iff_ne_bot _).mpr hs
 
 @[simp]
-theorem _root_.finrank_vectorSpan_pair_eq_one_iff {x y : A} :
+theorem _root_.Module.finrank_vectorSpan_pair_eq_one_iff {x y : A} :
     Module.finrank R (vectorSpan R {x, y}) = 1 ↔ x ≠ y := by
   refine ⟨fun h hcontra ↦ ?_, fun h ↦ ?_⟩
   · rw [hcontra, Set.pair_eq_singleton, vectorSpan_singleton] at h
@@ -255,7 +259,8 @@ theorem _root_.finrank_vectorSpan_pair_eq_one_iff {x y : A} :
   · rw [vectorSpan_pair, finrank_span_singleton]
     simpa
 
-@[simp] alias ⟨_, _root_.finrank_vectorSpan_pair⟩ := finrank_vectorSpan_pair_eq_one_iff
+@[simp] alias ⟨_, _root_.Module.finrank_vectorSpan_pair⟩ :=
+  Module.finrank_vectorSpan_pair_eq_one_iff
 
 @[simp]
 theorem dim_affineSpan_eq_one_iff {x y : A} : line[R, x, y].dim = 1 ↔ x ≠ y := by
@@ -276,12 +281,14 @@ theorem dim_eq_one_iff : dim s = 1 ↔ ∃ x y, x ≠ y ∧ s = line[R, x, y] :=
   rcases eq_or_ne s ⊥ with rfl | hs
   · simp [Ne.symm]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · obtain ⟨x, hx, y, hy, hxy⟩ := dim_pos_iff_nontrivial (s := s) |>.mp (by simp [h])
-    refine ⟨x, y, by simpa, ext_of_direction_eq ?_ ?_⟩
-    · rw [dim_eq_rank hs, WithBot.coe_eq_one, Module.rank_eq_one_iff_finrank_eq_one] at h
-      have := eq_span_singleton_of_mem_of_finrank_eq_one h (vsub_mem_direction hx hy) (by simpa)
-      grind [direction_affineSpan, vectorSpan_pair]
-    · exact ⟨x, by simp_all [left_mem_affineSpan_pair]⟩
+  · have := dim_le_zero_iff_isTorsion (s := s) |>.not.mp (by simp [h])
+    rw [Module.isTorsion_iff_subsingleton, Submodule.subsingleton_iff_eq_bot, direction_eq_bot_iff,
+      Set.not_subsingleton_iff] at this
+    obtain ⟨x, hx, y, hy, hxy⟩ := this
+    refine ⟨x, y, by simpa, ext_of_direction_eq ?_ ⟨x, by simp_all [left_mem_affineSpan_pair]⟩⟩
+    rw [dim_eq_rank hs, WithBot.coe_eq_one, Module.rank_eq_one_iff_finrank_eq_one] at h
+    have := eq_span_singleton_of_mem_of_finrank_eq_one h (vsub_mem_direction hx hy) (by simpa)
+    grind [direction_affineSpan, vectorSpan_pair]
   · obtain ⟨_, _, h₁, h₂⟩ := h
     rw [dim_eq_rank hs, WithBot.coe_eq_one, Module.rank_eq_one_iff_finrank_eq_one, h₂,
       direction_affineSpan]
