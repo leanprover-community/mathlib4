@@ -36,6 +36,7 @@ follow the following simpler diagram:
       ↑ ↓                        ↓
 R-Hopf algebras → Affine group schemes over Spec R
 ```
+
 where the top `⥤` comes from the essentially surjective functor `Cogrp Mod_R ⥤ Grp Sch_{Spec R}`,
 so that in particular we do not easily know that its inverse is given by `Γ`.
 -/
@@ -52,12 +53,12 @@ universe w v u
 variable {R : CommRingCat.{u}}
 
 /-!
-### Left edge: `R`-Hopf algebras correspond to cogroup objects under `R`
+## Left edge: `R`-Hopf algebras correspond to cogroup objects under `R`
 
 Ways to turn an unbundled `R`-Hopf algebra into a bundled cogroup object under `R`, and vice versa,
 are already provided in `Mathlib.Algebra.Category.CommHopfAlgCat`.
 
-### Top edge: `Spec` as a functor on Hopf algebras
+## Top edge: `Spec` as a functor on Hopf algebras
 
 In this section we bundle `Spec` as a functor from `R`-Hopf algebras to affine group schemes over
 `Spec R`.
@@ -114,10 +115,12 @@ lemma prodComparisonIso_algSpec_inv_left (X Y : (CommAlgCat R)ᵒᵖ) :
 
 attribute [local simp] ε_of_cartesianMonoidalCategory μ_of_cartesianMonoidalCategory in
 set_option backward.isDefEq.respectTransparency false in
-/-- `Spec` as a functor from `R`-algebras to schemes over `Spec R` is braided.
+/--
+`Spec` as a functor from `R`-algebras to schemes over `Spec R` is braided.
 
 The monoidal data is copied from `Functor.Braided.ofChosenFiniteProducts` so that `ε`, `η` are
-definitionally `𝟙 (Spec R)` and `μ`, `δ` are definitionally `pullbackSpecIso`. -/
+definitionally `𝟙 (Spec R)` and `μ`, `δ` are definitionally `pullbackSpecIso`.
+-/
 instance braidedAlgSpec : (algSpec R).Braided :=
   .copy (.ofChosenFiniteProducts _)
     (Over.homMk <| 𝟙 <| Spec R)
@@ -201,7 +204,8 @@ instance specOverSpec [Algebra R A] : (Spec A).Over (Spec R) where
 
 instance locallyOfFiniteType_specOverSpec [Algebra R A] [Algebra.FiniteType R A] :
     LocallyOfFiniteType (Spec A ↘ Spec R) := by
-  rw [specOverSpec_over, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [specOverSpec_over, ← locallyOfFiniteType_apply,
+    HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)]
   simpa [RingHom.finiteType_algebraMap]
 
 attribute [local simp] AlgHom.toUnder in
@@ -223,7 +227,8 @@ lemma one_spec_asOver_spec_left [Bialgebra R A] :
 
 lemma mul_spec_asOver_spec_left [Bialgebra R A] :
     μ[(Spec A).asOver (Spec R)].left =
-      (pullbackSpecIso R A A).hom ≫ Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom R A)) := rfl
+      (pullbackSpecIso R A A).hom ≫ Spec.map
+        (CommRingCat.ofHom (Bialgebra.comulAlgHom R A)) := rfl
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -234,12 +239,12 @@ instance isCommMonObj_spec_asOver_spec [Bialgebra R A] [IsCocomm R A] :
     have := congr((pullbackSpecIso R A A).hom ≫ ((bialgSpec R).map <| .op <| CommBialgCat.ofHom <|
       $(Bialgebra.comm_comp_comulBialgHom (R := R) (A := A))).hom.left)
     dsimp [commBialgCatEquivComonCommAlgCat] at this ⊢
-    have h₁ : (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A) =
-      (RingHomClass.toRingHom (Bialgebra.TensorProduct.comm R A A)).comp
+    have h₁ : Algebra.TensorProduct.includeRight.toRingHom =
+      (Bialgebra.TensorProduct.comm R A A).toAlgEquiv.toRingEquiv.toRingHom.comp
         Algebra.TensorProduct.includeLeftRingHom := rfl
-    have h₂ : (Algebra.TensorProduct.includeLeftRingHom) =
-      (RingHomClass.toRingHom (Bialgebra.TensorProduct.comm R A A)).comp
-       (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A) := rfl
+    have h₂ : Algebra.TensorProduct.includeLeftRingHom =
+      (Bialgebra.TensorProduct.comm R A A).toAlgEquiv.toRingEquiv.toRingHom.comp
+       Algebra.TensorProduct.includeRight.toRingHom := rfl
     convert! this using 1
     simp only [mul_spec_asOver_spec_left, ← Category.assoc, algSpec, Equivalence.op_functor,
       comp_obj, op_obj, commAlgCatEquivUnder_functor_obj, Over.opEquivOpUnder_inverse_obj,
@@ -248,8 +253,8 @@ instance isCommMonObj_spec_asOver_spec [Bialgebra R A] [IsCocomm R A] :
     congr 1
     rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq]
     ext
-    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₁]; rfl
-    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₂]; rfl
+    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₁]
+    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₂]
 
 instance instGrpObjSpecAsOverSpec [HopfAlgebra R A] : GrpObj ((Spec A).asOver (Spec R)) where
   __ := instMonObjSpecAsOverSpec
@@ -269,7 +274,7 @@ def Spec.mapMulEquiv {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Bi
     [Algebra R T] :
     WithConv (S →ₐ[R] T) ≃*
       ((Spec ↧T).asOver (Spec ↧R) ⟶ (Spec ↧S).asOver (Spec ↧R)) where
-  toFun f := (Spec.map (CommRingCat.ofHom f.ofConv.toRingHom)).asOver _
+  toFun f := (Spec.map (CommRingCat.ofHom f.ofConv)).asOver _
   invFun f := ⟨{ (Spec.preimage f.left).hom with
     commutes' := by
       suffices CommRingCat.ofHom (algebraMap R S) ≫ Spec.preimage f.left =
@@ -283,14 +288,14 @@ def Spec.mapMulEquiv {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Bi
   right_inv f := by ext1; simp
   map_mul' f g := by
     ext1
-    dsimp [AlgHom.convMul_def, AlgHom.comp_toRingHom, Hom.mul_def]
+    dsimp [AlgHom.convMul_def, AlgHom.toRingHom_comp, Hom.mul_def]
     simp only [← Category.assoc, Spec.map_comp, mul_spec_asOver_spec_left]
     congr 1
     rw [← Iso.comp_inv_eq]
     ext
     all_goals
       simp only [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-      ← AlgHom.comp_toRingHom, Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd,
+      ← AlgHom.toRingHom_comp, Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd,
       limit.lift_π, PullbackCone.mk_pt, PullbackCone.mk_π_app]
       congr 3
       ext; simp
@@ -346,11 +351,13 @@ variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
 open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
 
 variable (R S T) in
-/-- The isomorphism between the fiber product of two schemes `Spec S` and `Spec T`
+/--
+The isomorphism between the fiber product of two schemes `Spec S` and `Spec T`
 over a scheme `Spec R` and the `Spec` of the tensor product `S ⊗[R] T`.
 
 This is a version of `pullbackSpecIso` stated in terms of `specOverSpec`.
-TODO: Unify with `pullbackSpecIso` once `OverClass` is refactored to not bundle the morphism. -/
+TODO: Unify with `pullbackSpecIso` once `OverClass` is refactored to not bundle the morphism.
+-/
 def pullbackSpecIso' [Algebra R T] :
     pullback (Spec ↧S ↘ Spec ↧R) (Spec ↧T ↘ Spec ↧R) ≅
       Spec ↧(S ⊗[R] T) := pullbackSpecIso ..
@@ -359,17 +366,17 @@ set_option backward.defeqAttrib.useBackward true in
 lemma pullbackSpecIso'_symmetry [Algebra R T] :
     (pullbackSymmetry .. ≪≫ pullbackSpecIso' R S T).hom =
       (pullbackSpecIso' ..).hom ≫
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.comm R S T)) := by
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.comm R S T).toRingHom) := by
   simp_rw [Iso.trans_hom, ← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq]
   ext
-  · have : (RingHomClass.toRingHom (Algebra.TensorProduct.comm R S T)).comp
+  · have : (Algebra.TensorProduct.comm R S T).toRingHom.comp
       Algebra.TensorProduct.includeLeftRingHom =
-      RingHomClass.toRingHom Algebra.TensorProduct.includeRight := rfl
+      Algebra.TensorProduct.includeRight.toRingHom := rfl
     rw [Category.assoc, pullbackSymmetry_hom_comp_fst]
     simp only [pullbackSpecIso', specOverSpec_over, pullbackSpecIso_inv_snd, Category.assoc,
       pullbackSpecIso_inv_fst, ← Spec.map_comp, ← CommRingCat.ofHom_comp, this]
-  have : (RingHomClass.toRingHom (Algebra.TensorProduct.comm R S T)).comp
-      (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) =
+  have : (Algebra.TensorProduct.comm R S T).toRingHom.comp
+      Algebra.TensorProduct.includeRight.toRingHom =
       Algebra.TensorProduct.includeLeftRingHom := rfl
   rw [Category.assoc, pullbackSymmetry_hom_comp_snd]
   simp only [pullbackSpecIso', specOverSpec_over, pullbackSpecIso_inv_fst, Category.assoc,
@@ -401,7 +408,7 @@ lemma μ_pullback_left_fst [Algebra R T] :
               (by simp [← IsScalarTower.algebraMap_eq]))) ≫ (pullbackSpecIso R T T).inv := by
   simp only [Over.tensorObj_left, Over.pullback_obj_left, Over.mk_left, Over.mk_hom,
     Over.pullback_obj_hom, Over.tensorObj_hom, OverClass.asOver_left, OverClass.asOver_hom,
-    canonicallyOverPullback_over, Iso.trans_hom, AlgHom.toRingHom_eq_coe]
+    canonicallyOverPullback_over, Iso.trans_hom]
   ext <;> simp only [Category.assoc, Over.μ_pullback_left_fst_fst', Over.mk_left, Over.mk_hom,
     Over.pullback_obj_left, Over.pullback_obj_hom, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp,
@@ -428,13 +435,13 @@ instance [Bialgebra R T] :
     · simp [Scheme.monObjAsOverPullback_one, ε_algSpec_left (R := ↧_),
         pullbackSpecIso', specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         AlgHom.toUnder, Under.homMk_right, Bialgebra.TensorProduct.counitAlgHom_def,
-        AlgHom.comp_toRingHom, RingHom.comp_assoc]
+        AlgHom.toRingHom_comp, RingHom.comp_assoc]
     · simp [Scheme.monObjAsOverPullback_one, ε_algSpec_left (R := ↧_),
         pullbackSpecIso', specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         AlgHom.toUnder, Under.homMk_right,
-        ← AlgHom.coe_restrictScalars R (Bialgebra.counitAlgHom S _), -AlgHom.coe_restrictScalars,
-        ← AlgHom.comp_toRingHom, Bialgebra.counitAlgHom_comp_includeRight]
-      simp [AlgHom.comp_toRingHom, Algebra.toRingHom_ofId]
+        ← AlgHom.toRingHom_restrictScalars R (Bialgebra.counitAlgHom S _),
+        -AlgHom.toRingHom_restrictScalars, Bialgebra.counitAlgHom_comp_includeRight]
+      simp [AlgHom.toRingHom_comp, Algebra.toRingHom_ofId]
   mul_hom := by
     ext
     rw [← cancel_mono (pullbackSpecIso' ..).inv]
@@ -456,7 +463,7 @@ end universe_monomorphic
 end topEdge
 
 /-!
-### Right edge: The essential image of `Spec` on Hopf algebras
+## Right edge: The essential image of `Spec` on Hopf algebras
 
 In this section we show that the essential image of `R`-Hopf algebras under `Spec` is precisely
 affine group schemes over `Spec R`.

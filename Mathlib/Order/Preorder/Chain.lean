@@ -39,7 +39,6 @@ variable {α β F : Type*}
 
 /-! ### Chains -/
 
-
 section Chain
 
 variable (r : α → α → Prop)
@@ -255,10 +254,10 @@ theorem maximal_isChain_iff : Maximal (IsChain r) s ↔ IsMaxChain r s where
 alias ⟨_, IsMaxChain.maximal_isChain⟩ := maximal_isChain_iff
 
 theorem IsMaxChain.bot_mem [LE α] [OrderBot α] (h : IsMaxChain (· ≤ ·) s) : ⊥ ∈ s :=
-  (h.2 (h.1.insert fun _ _ _ => Or.inl bot_le) <| subset_insert _ _).symm ▸ mem_insert _ _
+  (h.2 (h.1.insert fun _ _ _ => Or.inl bot_le) <| subset_insert _ _).symm ▸ mem_insert_self _ _
 
 theorem IsMaxChain.top_mem [LE α] [OrderTop α] (h : IsMaxChain (· ≤ ·) s) : ⊤ ∈ s :=
-  (h.2 (h.1.insert fun _ _ _ => Or.inr le_top) <| subset_insert _ _).symm ▸ mem_insert _ _
+  (h.2 (h.1.insert fun _ _ _ => Or.inr le_top) <| subset_insert _ _).symm ▸ mem_insert_self _ _
 
 lemma IsMaxChain.image {s : β → β → Prop} (e : r ≃r s) {c : Set α} (hc : IsMaxChain r c) :
     IsMaxChain s (e '' c) where
@@ -317,7 +316,6 @@ theorem List.IsChain.isChain_setOfPred_mem [IsTrans α r] {l : List α} (h : l.I
 end Chain
 
 /-! ### Flags -/
-
 
 /-- The type of flags, aka maximal chains, of an order. -/
 structure Flag (α : Type*) [LE α] where

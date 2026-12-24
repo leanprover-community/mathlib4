@@ -45,7 +45,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 
@@ -53,7 +53,6 @@ matrix inverse, cramer, cramer's rule, adjugate
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
@@ -65,7 +64,6 @@ open Matrix Equiv Equiv.Perm Finset
 open scoped Ring
 
 /-! ### Matrices are `Invertible` iff their determinants are -/
-
 
 section Invertible
 
@@ -131,7 +129,6 @@ theorem isUnits_det_units (A : (Matrix n n α)ˣ) : IsUnit (A : Matrix n n α).d
 
 /-! #### Variants of the statements above with `IsUnit` -/
 
-
 theorem isUnit_det_of_invertible [Invertible A] : IsUnit A.det :=
   @isUnit_of_invertible _ _ _ (detInvertibleOfInvertible A)
 
@@ -161,7 +158,6 @@ theorem isUnit_det_transpose (h : IsUnit A.det) : IsUnit Aᵀ.det := by
   exact h
 
 /-! ### A noncomputable `Inv` instance  -/
-
 
 /-- The inverse of a square matrix, when it is invertible (and zero otherwise). -/
 noncomputable instance inv : Inv (Matrix n n α) :=
@@ -298,7 +294,7 @@ lemma IsSymm.inv {A : Matrix n n α} (hA : A.IsSymm) : A⁻¹.IsSymm :=
 end Inv
 
 section InjectiveMul
-variable [Fintype n] [Fintype m] [DecidableEq m] [CommRing α]
+variable [Fintype n] [Fintype m] [DecidableEq m] [Semiring α]
 
 lemma mul_left_injective_of_inv (A : Matrix m n α) (B : Matrix n m α) (h : A * B = 1) :
     Function.Injective (fun x : Matrix l m α => x * A) := fun _ _ g => by
@@ -587,7 +583,8 @@ theorem inv_diagonal (v : n → α) : (diagonal v)⁻¹ = diagonal v⁻¹ʳ := b
 
 end Diagonal
 
-/-- The inverse of a 1×1 or 0×0 matrix is always diagonal.
+/--
+The inverse of a 1×1 or 0×0 matrix is always diagonal.
 
 While we could write this as `of fun _ _ => (A default default)⁻¹ʳ` on the RHS, this is
 less useful because:
@@ -683,7 +680,6 @@ Note that the simp-normal form of `Matrix.reindex` is `Matrix.submatrix`, so we 
 results about only the latter.
 -/
 
-
 section Submatrix
 
 variable [Fintype m]
@@ -771,9 +767,7 @@ theorem inv_kronecker [Fintype m] [DecidableEq m]
   · apply inv_eq_right_inv
     rw [← mul_kronecker_mul, ← one_kronecker_one, mul_nonsing_inv _ hA, mul_nonsing_inv _ hB]
 
-
 /-! ### More results about determinants -/
-
 
 section Det
 
@@ -790,7 +784,6 @@ theorem det_conj' {M : Matrix m m α} (h : IsUnit M) (N : Matrix m m α) :
 end Det
 
 /-! ### More results about traces -/
-
 
 section trace
 

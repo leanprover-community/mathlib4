@@ -16,6 +16,7 @@ import Mathlib.Tactic.ApplyFun
 In this file we define `derangements α`, the set of derangements on a type `α`.
 
 We also define some equivalences involving various subtypes of `Perm α` and `derangements α`:
+
 * `derangementsOptionEquivSigmaAtMostOneFixedPoint`: An equivalence between
   `derangements (Option α)` and the sigma-type `Σ a : α, {f : Perm α // fixedPoints f ⊆ a}`.
 * `derangementsRecursionEquiv`: An equivalence between `derangements (Option α)` and the
@@ -27,7 +28,6 @@ on derangements: `RemoveNone.fiber_none` and `RemoveNone.fiber_some`.
 -/
 
 @[expose] public section
-
 
 open Equiv Function
 
@@ -73,9 +73,9 @@ protected def subtypeEquiv (p : α → Prop) [DecidablePred p] :
 
 universe u
 /-- The set of permutations that fix either `a` or nothing is equivalent to the sum of:
-- derangements on `α`
-- derangements on `α` minus `a`. -/
-def atMostOneFixedPointEquivSum_derangements [DecidableEq α] (a : α) :
+* derangements on `α`
+* derangements on `α` minus `a`. -/
+def atMostOneFixedPointEquivSumDerangements [DecidableEq α] (a : α) :
     { f : Perm α // fixedPoints f ⊆ {a} } ≃ (derangements ({a}ᶜ : Set α)) ⊕ (derangements α) :=
   calc
     { f : Perm α // fixedPoints f ⊆ {a} } ≃
@@ -104,6 +104,9 @@ def atMostOneFixedPointEquivSum_derangements [DecidableEq α] (a : α) :
           (subtypeEquivRight fun f => mem_derangements_iff_fixedPoints_eq_empty.symm)
       rw [eq_comm, Set.ext_iff]
       simp_rw [Set.mem_compl_iff, Classical.not_not]
+
+@[deprecated (since := "2026-12-21")]
+alias atMostOneFixedPointEquivSum_derangements := atMostOneFixedPointEquivSumDerangements
 
 namespace Equiv
 
@@ -187,7 +190,7 @@ def derangementsRecursionEquiv :
     derangements (Option α) ≃
       Σ a : α, derangements (({a}ᶜ : Set α) : Type _) ⊕ derangements α :=
   derangementsOptionEquivSigmaAtMostOneFixedPoint.trans
-    (sigmaCongrRight atMostOneFixedPointEquivSum_derangements)
+    (sigmaCongrRight atMostOneFixedPointEquivSumDerangements)
 
 end Option
 

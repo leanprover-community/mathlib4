@@ -13,9 +13,6 @@ public import Mathlib.Data.Semiquot
 
 import Mathlib.Algebra.Ring.Int.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Implementation of floating-point numbers (experimental).
 -/
@@ -135,7 +132,6 @@ protected def Float.neg : Float → Float
 def divNatLtTwoPow (n d : ℕ) : ℤ → Bool
   | Int.ofNat e => n < d <<< e
   | Int.negSucc e => n <<< e.succ < d
-
 
 -- TODO(Mario): Prove these and drop 'unsafe'
 @[nolint docBlame, deprecated "no replacement" (since := "2026-10-02")]

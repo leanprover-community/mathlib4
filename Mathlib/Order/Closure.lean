@@ -42,7 +42,7 @@ place when using concrete closure operators such as `ConvexHull`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets
+* {url}`https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets`
 -/
 
 @[expose] public section
@@ -50,7 +50,6 @@ place when using concrete closure operators such as `ConvexHull`.
 open Set
 
 /-! ### Closure operator -/
-
 
 variable (α : Type*) {ι : Sort*} {κ : ι → Sort*}
 
@@ -80,13 +79,12 @@ instance [Preorder α] : OrderHomClass (ClosureOperator α) α α where
 
 initialize_simps_projections ClosureOperator (toFun → apply, IsClosed → isClosed)
 
-
 /-- If `c` is a closure operator on `α` and `e` an order-isomorphism
 between `α` and `β` then `e ∘ c ∘ e⁻¹` is a closure operator on `β`. -/
 @[simps apply]
 def conjBy {α β} [Preorder α] [Preorder β] (c : ClosureOperator α)
     (e : α ≃o β) : ClosureOperator β where
-  toFun := e.conj c
+  toFun := e.conj c.toOrderHom
   IsClosed b := c.IsClosed (e.symm b)
   monotone' _ _ h :=
     (map_le_map_iff e).mpr <| c.monotone <| (map_le_map_iff e.symm).mpr h
@@ -318,7 +316,6 @@ def OrderIso.equivClosureOperator {α β} [Preorder α] [Preorder β] (e : α �
                  <| Eq.trans (congrArg _ e.symm_trans_self) c.conjBy_refl
 
 /-! ### Lower adjoint -/
-
 
 variable {α} {β : Type*}
 

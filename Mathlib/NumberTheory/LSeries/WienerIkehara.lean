@@ -34,9 +34,9 @@ for `Re s > 1` (which the bound implies); it is assumed here because it simplifi
 ## Main results
 
 * `WienerIkehara.tendsto_sum_div`, `WienerIkehara.tendsto_sum_range_div`: the Wiener-Ikehara
-Tauberian theorem, summing over reals `n ≤ x` and over naturals `n < N` respectively.
+  Tauberian theorem, summing over reals `n ≤ x` and over naturals `n < N` respectively.
 * `WienerIkehara.tendsto_sum_div_smooth`, `WienerIkehara.tendsto_sum_div_smooth_real`: versions
-for smooth cutoffs.
+  for smooth cutoffs.
 * `IsWienerIkehara.A_nonneg`: the residue `A` is non-negative.
 
 ## Proof outline
@@ -263,7 +263,7 @@ lemma smoothedSum_fourier_eq :
     smoothedSum f σ (𝓕 ψ) x = ∫ t : ℝ, LSeries ↗f (σ + t * I) * ψ t * x ^ (t * I) :=
   calc
     _ = ∑' n, ∫ t, term ↗f σ n * 𝐞 (-((2 * π)⁻¹ * log (n / x) * t)) • ψ t := by
-      simp [smoothedSum, fourier_coe, fourier_eq, integral_const_mul]
+      simp [smoothedSum, ← fourier_coe, fourier_eq, integral_const_mul]
     _ = ∫ t, ∑' n, _ := by
       refine integral_tsum_of_summable_integral_norm (fun n ↦ ?_) ?_
       · exact (ψ.integrable.norm.const_mul ‖term ↗f σ n‖).mono' (by fun_prop)
@@ -296,7 +296,7 @@ lemma poleTerm_fourier_eq :
   calc
     _ = ↑(x ^ (1 - σ)) * ∫ u in Ici (-log x),
         ∫ t, (rexp (-u * (σ - 1)) : ℂ) • 𝐞 (-(t * ((2 * π)⁻¹ * u))) • ψ t := by
-      simp_rw [fourier_coe, fourier_real_eq, ← smul_eq_mul, ← integral_smul]
+      simp_rw [← fourier_coe, fourier_real_eq, ← smul_eq_mul, ← integral_smul]
     _ = ↑(x ^ (1 - σ)) * ∫ t, ∫ u in Ici (-log x), _ :=
       congr(_ * $(integral_integral_swap ((Integrable.mul_prod hint ψ.integrable.norm).mono'
         (by fun_prop) (.of_forall fun ⟨u, t⟩ ↦ by simp [Complex.norm_exp]))))
@@ -517,7 +517,7 @@ lemma exists_fourier_eq : ∃ g : 𝓢(ℝ, ℂ), ∀ y > 0, 𝓕 g ((2 * π)⁻
   simp [exp_log hy]
 
 include h hsmooth hsupp hplus in
-/-- A smoothed *Wiener-Ikehara Tauberian Theorem*: If `f` is a nonnegative arithmetic
+/-- A smoothed _Wiener-Ikehara Tauberian Theorem_: If `f` is a nonnegative arithmetic
 function with `∑ i < n, f i ≤ C * n` whose L-series has a simple pole at `s = 1` with residue `A`
 and otherwise extends continuously to the closed half-plane `re s ≥ 1`, then `f` behaves like `A`
 asymptotically with respect to smooth weights with compact support in `(0, ∞)`. -/
@@ -631,13 +631,13 @@ lemma eventually_sum_range_div_lt {c : ℝ} (hc : A < c) :
     hcs.summable_mul_natCast_div f hN₀.ne']
 
 include h in
-/-- The *Wiener-Ikehara Tauberian Theorem*, summing over naturals `n < N`; see
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n < N`; see
 `WienerIkehara.tendsto_sum_div` for the version summing over reals `n ≤ x`. -/
 public theorem tendsto_sum_range_div : Tendsto (fun N ↦ (∑ i ∈ .range N, f i) / N) atTop (𝓝 A) :=
   tendsto_order.mpr ⟨fun _ ↦ eventually_lt_sum_range_div h, fun _ ↦ eventually_sum_range_div_lt h⟩
 
 include h in
-/-- The *Wiener-Ikehara Tauberian Theorem*, summing over naturals `n ≤ x` for real `x`; see
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n ≤ x` for real `x`; see
 `WienerIkehara.tendsto_sum_range_div` for the version summing over naturals `n < N`. -/
 public theorem tendsto_sum_div : Tendsto (fun x ↦ (∑ n ∈ .Icc 0 ⌊x⌋₊, f n) / x) atTop (𝓝 A) := by
   have : Tendsto (fun x ↦ (∑ i ∈ .range (⌊x⌋₊ + 1), f i) / (⌊x⌋₊ + 1) * ((⌊x⌋₊ + 1) / x)) atTop

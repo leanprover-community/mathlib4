@@ -19,12 +19,12 @@ In this file we define these concepts and provide some related definitions and r
 
 ## Main definitions
 
-  * `LieModule.IsTrivial`
-  * `IsLieAbelian`
-  * `isMulCommutative_iff_isLieAbelian`
-  * `LieModule.ker`
-  * `LieModule.maxTrivSubmodule`
-  * `LieAlgebra.center`
+* `LieModule.IsTrivial`
+* `IsLieAbelian`
+* `isMulCommutative_iff_isLieAbelian`
+* `LieModule.ker`
+* `LieModule.maxTrivSubmodule`
+* `LieAlgebra.center`
 
 ## Tags
 
@@ -32,7 +32,6 @@ lie algebra, abelian, commutative, center
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
