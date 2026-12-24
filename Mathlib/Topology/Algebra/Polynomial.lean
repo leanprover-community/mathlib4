@@ -154,7 +154,7 @@ section Roots
 
 open Polynomial NNReal
 
-variable {F K : Type*} [CommRing F] [NormedField K]
+variable {F K : Type*} [CommRing F] [SeminormedCommRing K] [IsDomain K]
 
 /-- Nonzero polynomials are nonzero away from a codiscrete set. -/
 lemma eventually_eval_ne_zero_codiscrete [IsDomain F] [TopologicalSpace F] [T1Space F]
@@ -172,6 +172,8 @@ theorem eq_one_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (hB : B < 0) (h1
     obtain ⟨z, hz⟩ := card_pos_iff_exists_mem.mp hB.pos
     exact le_trans (norm_nonneg _) (h3 z hz))
 
+variable [NormOneClass K]
+
 theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 : p.Monic)
     (h2 : Splits (p.map f)) (h3 : ∀ z ∈ (map f p).roots, ‖z‖ ≤ B) :
     ‖(map f p).coeff i‖ ≤ B ^ (p.natDegree - i) * p.natDegree.choose i := by
@@ -183,8 +185,8 @@ theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 
   obtain hi | hi := lt_or_ge (map f p).natDegree i
   · rw [coeff_eq_zero_of_natDegree_lt hi, norm_zero]
     positivity
-  rw [coeff_eq_esymm_roots_of_splits h2 hi, (h1.map _).leadingCoeff,
-    one_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+  grw [coeff_eq_esymm_roots_of_splits h2 hi, (h1.map _).leadingCoeff,
+    one_mul, norm_mul_le, norm_pow_le, norm_neg, norm_one, one_pow, one_mul]
   apply ((norm_multiset_sum_le _).trans <| sum_le_card_nsmul _ _ fun r hr => _).trans
   · rw [Multiset.map_map, card_map, card_powersetCard, ← Splits.natDegree_eq_card_roots h2,
       Nat.choose_symm hi, mul_comm, nsmul_eq_mul]
@@ -193,8 +195,7 @@ theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 
   obtain ⟨_, ⟨s, hs, rfl⟩, rfl⟩ := hr
   rw [mem_powersetCard] at hs
   lift B to ℝ≥0 using hB
-  rw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, ← nnNormHom_apply, ← MonoidHom.coe_ofClass,
-    MonoidHom.map_multiset_prod]
+  grw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, Multiset.nnNorm_prod_le]
   refine (prod_le_pow_card _ B fun x hx => ?_).trans_eq (by rw [card_map, hs.2])
   obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hx
   exact h3 z (mem_of_le hs.1 hz)
