@@ -16,21 +16,21 @@ some results about some extension `E` above `p.SplittingField`.
 
 ## Main definitions
 
-- `Polynomial.Gal p`: the Galois group of a polynomial p.
-- `Polynomial.Gal.restrict p E`: the restriction homomorphism `Gal(E/F) → gal p`.
-- `Polynomial.Gal.galAction p E`: the action of `gal p` on the roots of `p` in `E`.
+* `Polynomial.Gal p`: the Galois group of a polynomial p.
+* `Polynomial.Gal.restrict p E`: the restriction homomorphism `Gal(E/F) → gal p`.
+* `Polynomial.Gal.galAction p E`: the action of `gal p` on the roots of `p` in `E`.
 
 ## Main statements
 
-- `Polynomial.Gal.restrict_smul`: `restrict p E` is compatible with `gal_action p E`.
-- `Polynomial.Gal.galActionHom_injective`: `gal p` acting on the roots of `p` in `E` is faithful.
-- `Polynomial.Gal.restrictProd_injective`: `gal (p * q)` embeds as a subgroup of `gal p × gal q`.
-- `Polynomial.Gal.card_of_separable`: For a separable polynomial, its Galois group has cardinality
+* `Polynomial.Gal.restrict_smul`: `restrict p E` is compatible with `gal_action p E`.
+* `Polynomial.Gal.galActionHom_injective`: `gal p` acting on the roots of `p` in `E` is faithful.
+* `Polynomial.Gal.restrictProd_injective`: `gal (p * q)` embeds as a subgroup of `gal p × gal q`.
+* `Polynomial.Gal.card_of_separable`: For a separable polynomial, its Galois group has cardinality
   equal to the dimension of its splitting field over `F`.
-- `Polynomial.Gal.galActionHom_bijective_of_prime_degree`:
+* `Polynomial.Gal.galActionHom_bijective_of_prime_degree`:
   An irreducible polynomial of prime degree with two non-real roots has full Galois group.
 
-- `Polynomial.Gal.card_complex_roots_eq_card_real_add_card_not_gal_inv`: The number of complex roots
+* `Polynomial.Gal.card_complex_roots_eq_card_real_add_card_not_gal_inv`: The number of complex roots
   equals the number of real roots plus the number of roots not fixed by complex conjugation
   (i.e. with some imaginary component).
 -/
@@ -99,7 +99,7 @@ instance uniqueGalXPow (n : ℕ) : Unique (X ^ n : F[X]).Gal :=
   uniqueGalOfSplits _ (Splits.X_pow _)
 
 instance [h : Fact ((p.map (algebraMap F E)).Splits)] : Algebra p.SplittingField E :=
-  (IsSplittingField.lift p.SplittingField p h.out).toRingHom.toAlgebra
+  (IsSplittingField.lift p.SplittingField p h.out).toAlgebra
 
 instance [h : Fact ((p.map (algebraMap F E)).Splits)] : IsScalarTower F p.SplittingField E :=
   IsScalarTower.of_algebraMap_eq fun x =>
@@ -133,7 +133,7 @@ theorem mapRoots_bijective [h : Fact ((p.map (algebraMap F E)).Splits)] :
   · intro y
     -- this is just an equality of two different ways to write the roots of `p` as an `E`-polynomial
     have key := (IsSplittingField.splits p.SplittingField p).roots_map
-      (IsScalarTower.toAlgHom F p.SplittingField E : p.SplittingField →+* E)
+      (IsScalarTower.toAlgHom F p.SplittingField E).toRingHom
     rw [map_map, AlgHom.comp_algebraMap] at key
     have hy := Subtype.mem y
     simp only [rootSet, Finset.mem_coe, Multiset.mem_toFinset, key, Multiset.mem_map] at hy

@@ -13,7 +13,7 @@ public import Mathlib.Data.WSeq.Relation
 Parallel computation of a computable sequence of computations by
 a diagonal enumeration.
 The important theorems of this operation are proven as
-terminates_parallel and exists_of_mem_parallel.
+`terminates_parallel` and `exists_of_mem_parallel`.
 (This operation is nondeterministic in the sense that it does not
 honor sequence equivalence (irrelevance of computation time).)
 -/
