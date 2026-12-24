@@ -136,11 +136,10 @@ the same repo cannot read them. Uploads to `master` are not commit-scoped:
 `master` receives uploads from a single trust level, so the container boundary
 alone isolates them.
 
-A repo in the fork container also has a shared scope, `f/{repo}/shared/`, for
-artifacts that are valid at every commit of the repo. A `cache get` reads it
-before the commit namespace and prints no notice. No CI job writes the shared
-scope. A writer should upload to it only artifacts that depend on nothing
-except the inputs of their own cache key.
+A repo in the fork container also has a shared scope, `f/{repo}/shared/`, which
+a `cache get` reads before the commit namespace. A writer should upload only
+artifacts that depend on nothing except the inputs of their cache key. No CI job
+writes this scope.
 
 By default a `cache get` reads the fork namespace at the checked-out HEAD: it
 can only serve artifacts built from the commit the reader already has, so it

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Topology.Bornology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bornology structure on products and subtypes
 

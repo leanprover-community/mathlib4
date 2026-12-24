@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Order.WithBot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Adjoining top/bottom elements to ordered monoids.
 -/
 
@@ -272,6 +269,10 @@ instance addMonoid : AddMonoid (WithTop α) where
     cases a <;> cases n <;> simp [succ_nsmul, coe_add]
 
 @[simp, norm_cast] lemma coe_nsmul (a : α) (n : ℕ) : ↑(n • a) = n • (a : WithTop α) := rfl
+
+@[simp]
+lemma nsmul_top {n : ℕ} (hn : n ≠ 0) : n • (⊤ : WithTop α) = ⊤ :=
+  match n, hn with | _ + 1, _ => rfl
 
 /-- Coercion from `α` to `WithTop α` as an `AddMonoidHom`. -/
 def addHom : α →+ WithTop α where

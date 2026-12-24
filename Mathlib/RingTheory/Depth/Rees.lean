@@ -13,9 +13,6 @@ import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.RingTheory.Regular.Category
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Rees theorem
 

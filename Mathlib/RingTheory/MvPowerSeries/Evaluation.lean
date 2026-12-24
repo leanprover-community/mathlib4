@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.UniformRing
 
 import Mathlib.RingTheory.Ideal.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Evaluation of multivariate power series
 
 Let `σ`, `R`, `S` be types, with `CommRing R`, `CommRing S`.
@@ -354,8 +351,8 @@ theorem comp_aeval (ha : HasEval a)
     ε.comp (aeval ha) = aeval (ha.map hε) := by
   apply DFunLike.ext'
   simp only [AlgHom.coe_comp, coe_aeval ha]
-  rw [← RingHom.coe_coe,
-    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous (ε : S →+* T) from hε), coe_aeval]
+  rw [← AlgHom.coe_toRingHom,
+    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε from hε), coe_aeval]
   congr!
   simp only [AlgHom.comp_algebraMap_of_tower]
 
