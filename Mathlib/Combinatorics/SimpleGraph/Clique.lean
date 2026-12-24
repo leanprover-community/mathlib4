@@ -72,9 +72,9 @@ instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.Is
 
 variable {G H} {a b : α}
 
-lemma isClique_empty : G.IsClique ∅ := Set.pairwise_empty G.Adj
+lemma isClique_empty : G.IsClique ∅ := by simp
 
-lemma isClique_singleton (a : α) : G.IsClique {a} := Set.pairwise_singleton a G.Adj
+lemma isClique_singleton (a : α) : G.IsClique {a} := by simp
 
 theorem IsClique.of_subsingleton (hs : s.Subsingleton) : G.IsClique s :=
   hs.pairwise G.Adj
