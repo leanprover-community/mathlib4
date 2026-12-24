@@ -89,6 +89,32 @@ lemma mem_integerSubmonoid_iff {r : R} :
 @[deprecated (since := "2026-12-23")]
 alias _root_.Localization.mem_submonoid_iff := mem_integerSubmonoid_iff
 
+variable {S} in
+@[gcongr]
+lemma integerSubmonoid_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) :
+    S.integerSubmonoid ≤ T.integerSubmonoid := by
+  intro x hx
+  grind [mem_integerSubmonoid_iff]
+
+variable (R) in
+lemma integerSubmonoid_univ : (univ : Set (HeightOneSpectrum R)).integerSubmonoid = R⁰ := by
+  ext
+  simp
+
+variable (R) in
+lemma integerSubmonoid_empty :
+    (∅ : Set (HeightOneSpectrum R)).integerSubmonoid = IsUnit.submonoid R := by
+  ext x
+  rw [mem_integerSubmonoid_iff, IsUnit.mem_submonoid_iff]
+  refine ⟨fun ⟨h, hx⟩ ↦ ?_,
+    fun hx ↦ ⟨fun v _ ↦ v.asIdeal.notMem_of_isUnit hx, hx.mem_nonZeroDivisors⟩⟩
+  by_contra hu
+  obtain ⟨m, hm, hxm⟩ := exists_max_ideal_of_mem_nonunits hu
+  have : Nontrivial R := ⟨x, 1, fun h' ↦ hu <| h' ▸ isUnit_one⟩
+  refine h ⟨m, hm.isPrime, ?_⟩ (notMem_empty _) hxm
+  rintro rfl
+  exact nonZeroDivisors.ne_zero hx hxm
+
 @[simp]
 lemma integerSubmonoid_compl_singleton (P : HeightOneSpectrum R) :
     integerSubmonoid {P}ᶜ = P.asIdeal.primeCompl ⊓ R⁰ := by
@@ -117,9 +143,16 @@ theorem integer_eq :
     (S.integer K).toSubring = ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring :=
   SetLike.ext' <| by ext; simp
 
+theorem mem_integers_iff (x : K) : x ∈ S.integer K ↔ ∀ v ∉ S, v.valuation K x ≤ 1 := .rfl
+
 theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K x ≤ 1 :=
   x.property v hv
+
+variable {S} in
+@[gcongr]
+lemma integer_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.integer K ≤ T.integer K :=
+  fun _ hx v ↦ hx v ∘ mt (@h v)
 
 variable (R) in
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
@@ -133,12 +166,8 @@ alias _root_.IsDedekindDomain.integer_univ := integer_univ
 variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
 just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
-@[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ := by
-  ext x
-  simp only [integer, mem_empty_iff_false, not_false_eq_true, true_implies]
-  refine ⟨HeightOneSpectrum.mem_integers_of_valuation_le_one K x, ?_⟩
-  rintro ⟨y, rfl⟩ v
-  exact v.valuation_le_one y
+@[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ :=
+  eq_bot_iff.mpr fun x hx ↦ HeightOneSpectrum.mem_integers_of_valuation_le_one K x (hx · id)
 
 @[deprecated (since := "2026-12-23")]
 alias _root_.IsDedekindDomain.integer_empty := integer_empty
@@ -214,6 +243,8 @@ theorem unit_eq :
     S.unit K = ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.unitGroup :=
   Subgroup.copy_eq _ _ _
 
+theorem mem_unit_iff (x : Kˣ) : x ∈ S.unit K ↔ ∀ v ∉ S, v.valuation K x = 1 := .rfl
+
 theorem unit_valuation_eq_one (x : S.unit K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K (x : Kˣ) = 1 :=
   x.property v hv
@@ -237,6 +268,11 @@ def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
         Eq.ge <| by
           rw [← map_mul, Units.val_mk0, Subtype.mk_eq_mk.mp x.val_inv, map_one]⟩
   map_mul' _ _ := by ext; rfl
+
+variable (R) in
+@[simp] lemma unit_univ : (univ : Set (HeightOneSpectrum R)).unit K = ⊤ := by
+  ext
+  simp [mem_unit_iff]
 
 variable (R) in
 lemma unit_empty :
