@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Martingale.Upcrossing
 public import Mathlib.Probability.Process.LimitProcess
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Martingale convergence theorems
 

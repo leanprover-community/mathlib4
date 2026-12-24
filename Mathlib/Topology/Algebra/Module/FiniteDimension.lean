@@ -15,15 +15,10 @@ public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Maps.Strict.Basic
 
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Finite-dimensional topological vector spaces over complete fields

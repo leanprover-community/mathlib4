@@ -10,9 +10,6 @@ public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Termination of Continued Fraction Computations (`GenContFract.of`)
 
@@ -22,9 +19,9 @@ rational number, that is `↑v = q` for some `q : ℚ`.
 
 ## Main Theorems
 
-- `GenContFract.coe_of_rat_eq` shows that
+* `GenContFract.coe_of_rat_eq` shows that
   `GenContFract.of v = GenContFract.of q` for `v : α` given that `↑v = q` and `q : ℚ`.
-- `GenContFract.terminates_iff_rat` shows that
+* `GenContFract.terminates_iff_rat` shows that
   `GenContFract.of v` terminates if and only if `↑v = q` for some `q : ℚ`.
 
 ## Tags
