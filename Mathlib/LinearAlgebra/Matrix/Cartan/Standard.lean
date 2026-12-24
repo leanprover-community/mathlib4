@@ -485,6 +485,23 @@ theorem not_isSimplyLaced_F₄ : ¬ IsSimplyLaced F₄ := by decide
 
 theorem not_isSimplyLaced_G₂ : ¬ IsSimplyLaced G₂ := by decide
 
+theorem isIndecomposable_A : (A n).IsIndecomposable :=
+  isIndecomposable_of_injective _ Fin.val_injective fun i j hij ↦
+    ⟨⟨i - 1, by lia⟩, by simp only [A, of_apply]; lia⟩
+
+theorem isIndecomposable_B : (B n).IsIndecomposable :=
+  isIndecomposable_of_injective _ Fin.val_injective fun i j hij ↦
+    ⟨⟨i - 1, by lia⟩, by simp only [B, of_apply]; lia⟩
+
+theorem isIndecomposable_C : (C n).IsIndecomposable :=
+  isIndecomposable_of_injective _ Fin.val_injective fun i j hij ↦
+    ⟨⟨i - 1, by lia⟩, by simp only [C, of_apply]; lia⟩
+
+theorem isIndecomposable_D (h : n ≠ 2) : (D n).IsIndecomposable :=
+  isIndecomposable_of_injective (fun i ↦ if i.val = 2 then 0 else i.val + 1)
+    (fun i j ↦ by lia) fun i j hij ↦
+    ⟨⟨if i.val < 2 then 2 else i - 1, by lia⟩, by simp only [D, of_apply]; lia⟩
+
 theorem isIndecomposable_E_six : (E 6).IsIndecomposable := by
   simp only [E_six_eq, reduceIsIndecomposable]
 
