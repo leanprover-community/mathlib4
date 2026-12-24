@@ -371,11 +371,28 @@ theorem List.nnNorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ �
 
 @[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le := List.nnNorm_prod_le
 
+lemma Multiset.norm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le' (by simpa using hm)
+
+lemma Multiset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  (m.norm_prod_le' hm).trans_eq <| by simp [NNReal.coe_multiset_prod]
+
+lemma Multiset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le l
+
+lemma Multiset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  m.norm_prod_le.trans_eq <| by simp [NNReal.coe_multiset_prod]
+
 theorem Finset.norm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  have : l.map f ≠ [] := by simpa using! hs
-  simpa using! List.norm_prod_le' this
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le' (by simpa using hs)
 
 theorem Finset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
@@ -385,8 +402,8 @@ theorem Finset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset 
 
 theorem Finset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  simpa using! (l.map f).norm_prod_le
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le
 
 theorem Finset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=

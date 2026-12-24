@@ -51,7 +51,7 @@ The following may be useful for composing vertex operators, but they seem to tak
 
 ## References
 
-- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

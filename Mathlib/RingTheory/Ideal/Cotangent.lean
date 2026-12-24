@@ -168,7 +168,7 @@ theorem cotangentEquivIdeal_symm_apply (x : R) (hx : x ∈ I) :
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 
 /-- The lift of `f : A →ₐ[R] B` to `A ⧸ J ^ 2 →ₐ[R] B` with `J` being the kernel of `f`. -/
-abbrev _root_.AlgHom.kerSquareLift (f : A →ₐ[R] B) : A ⧸ RingHom.ker f.toRingHom ^ 2 →ₐ[R] B :=
+abbrev _root_.AlgHom.kerSquareLift (f : A →ₐ[R] B) : A ⧸ f.ker ^ 2 →ₐ[R] B :=
   Ideal.Quotient.liftₐ _ f (pow_le_self two_ne_zero)
 
 -- Can't be `simp`, because `RingHom.ker f.toRingHom` in the definition of `AlgHom.kerSquareLift`
@@ -178,7 +178,7 @@ lemma _root_.AlgHom.kerSquareLift_mk (f : A →ₐ[R] B) (x : A) : f.kerSquareLi
   rfl
 
 theorem _root_.AlgHom.ker_kerSquareLift (f : A →ₐ[R] B) :
-    RingHom.ker f.kerSquareLift.toRingHom = (RingHom.ker f.toRingHom).cotangentIdeal := by
+    f.kerSquareLift.ker = f.ker.cotangentIdeal := by
   apply le_antisymm
   · intro x hx; obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x; exact ⟨x, hx, rfl⟩
   · rintro _ ⟨x, hx, rfl⟩; exact hx
@@ -208,9 +208,9 @@ def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁
     rw [Submodule.restrictScalars_mem, Submodule.mem_smul_top_iff,
       Ideal.smul_eq_mul, ← pow_two] at hx
     rw [Submodule.mem_comap, Submodule.restrictScalars_mem,
-      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h,
-      AlgHom.toLinearMap_apply, Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_coe, ← Ideal.mem_comap]
-    exact Ideal.le_comap_pow (f : A →+* B) 2 (Ideal.pow_right_mono h 2 hx)
+      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h, AlgHom.toLinearMap_apply,
+      Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_ofClass, ← Ideal.mem_comap]
+    exact Ideal.le_comap_pow f.toRingHom 2 (Ideal.pow_right_mono h 2 hx)
 
 @[simp]
 lemma mapCotangent_toCotangent

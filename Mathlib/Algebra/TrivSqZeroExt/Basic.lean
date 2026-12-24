@@ -892,7 +892,7 @@ def fstHom : tsze R M →ₐ[S] R where
 /-- `R'` as an algebra over `TrivSqZeroExt R' M`. Not an instance since it creates a different
 `Algebra (TrivSqZeroExt R' M) (TrivSqZeroExt R' M)` instance from `TrivSqZeroExt.algebra'`. -/
 abbrev algebraBase : Algebra (tsze R' M) R' where
-  algebraMap := (fstHom R' R' M).toRingHom
+  algebraMap := fstHom R' R' M
   smul x r := x.fst * r
   commutes' _ _ := mul_comm ..
   smul_def' _ _ := rfl

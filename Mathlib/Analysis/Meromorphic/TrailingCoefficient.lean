@@ -206,14 +206,14 @@ theorem meromorphicTrailingCoeffAt_neg {f : 𝕜 → E} :
   · aesop
   rw [not_not] at h₁
   by_cases h₂ : meromorphicOrderAt f x = ⊤
-  · simp_all [← meromorphicOrderAt_neg]
+  · simp_all
   obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff h₁).1 h₂
   rw [h₁g.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE h₂g h₃g]
   rw [AnalyticAt.meromorphicTrailingCoeffAt_of_eq_nhdsNE (g := -g)]
   · simp
   · fun_prop
   · filter_upwards [h₃g] with a ha
-    simp [ha, ← meromorphicOrderAt_neg]
+    simp [ha]
 
 /--
 If `f₁` and `f₂` have unequal order at `x`, then the trailing coefficient of `f₁ + f₂` at `x` is the
@@ -265,7 +265,7 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_sub_eq_left_of_lt {f₁ f₂ : 
     meromorphicTrailingCoeffAt (f₁ - f₂) x = meromorphicTrailingCoeffAt f₁ x := by
   rw [sub_eq_add_neg]
   apply MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_left_of_lt (by fun_prop)
-  rwa [← meromorphicOrderAt_neg]
+  rwa [meromorphicOrderAt_neg]
 
 /--
 If `f₁` and `f₂` have equal order at `x` and if their trailing coefficients do not cancel, then the
@@ -310,7 +310,7 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_sub_eq_sub {f₁ f₂ : 𝕜 �
       = meromorphicTrailingCoeffAt f₁ x - meromorphicTrailingCoeffAt f₂ x := by
   rw [sub_eq_add_neg, hf₁.meromorphicTrailingCoeffAt_add_eq_add (by fun_prop)]
   · rw [meromorphicTrailingCoeffAt_neg, sub_eq_add_neg]
-  · rwa [← meromorphicOrderAt_neg]
+  · rwa [meromorphicOrderAt_neg]
   · rwa [meromorphicTrailingCoeffAt_neg, ← sub_eq_add_neg]
 
 /--

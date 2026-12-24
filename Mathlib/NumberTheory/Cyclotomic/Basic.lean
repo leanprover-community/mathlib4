@@ -287,7 +287,7 @@ variable (A B)
 protected
 theorem equiv {C : Type*} [CommRing C] [Algebra A C] [h : IsCyclotomicExtension S A B]
     (f : B ≃ₐ[A] C) : IsCyclotomicExtension S A C := by
-  let : Algebra B C := f.toAlgHom.toRingHom.toAlgebra
+  let : Algebra B C := f.toAlgHom.toAlgebra
   have : IsCyclotomicExtension {1} B C := singleton_one_of_algebraMap_bijective f.surjective
   have : IsScalarTower A B C := IsScalarTower.of_algHom f.toAlgHom
   exact (iff_union_singleton_one _ _ _).2 (trans S {1} A B C f.injective)

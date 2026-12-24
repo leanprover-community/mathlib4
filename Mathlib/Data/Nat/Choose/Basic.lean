@@ -305,10 +305,16 @@ lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
 
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
-def fast_choose n k := Nat.descFactorial n k / Nat.factorial k
+def fastChoose n k := Nat.descFactorial n k / Nat.factorial k
 
-@[csimp] lemma choose_eq_fast_choose : Nat.choose = fast_choose :=
+@[deprecated (since := "2026-12-21")]
+alias fast_choose := fastChoose
+
+@[csimp] lemma choose_eq_fastChoose : Nat.choose = fastChoose :=
   funext (fun _ => funext (Nat.choose_eq_descFactorial_div_factorial _))
+
+@[deprecated (since := "2026-12-21")]
+alias choose_eq_fast_choose := choose_eq_fastChoose
 
 /-! ### Inequalities -/
 

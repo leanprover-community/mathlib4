@@ -22,9 +22,9 @@ For the definition of `nilradical`, see `Mathlib/RingTheory/Nilpotent/Lemmas.lea
 
 ## Main definitions
 
-  * `isNilpotent_neg_iff`
-  * `Commute.isNilpotent_add`
-  * `Commute.isNilpotent_sub`
+* `isNilpotent_neg_iff`
+* `Commute.isNilpotent_add`
+* `Commute.isNilpotent_sub`
 -/
 
 public section

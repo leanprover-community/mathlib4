@@ -19,14 +19,14 @@ modules, morphisms and equivalences, as well as various lemmas to make these def
 
 ## Main definitions
 
-  * `LieRing`
-  * `LieAlgebra`
-  * `LieRingModule`
-  * `LieModule`
-  * `LieHom`
-  * `LieEquiv`
-  * `LieModuleHom`
-  * `LieModuleEquiv`
+* `LieRing`
+* `LieAlgebra`
+* `LieRingModule`
+* `LieModule`
+* `LieHom`
+* `LieEquiv`
+* `LieModuleHom`
+* `LieModuleEquiv`
 
 ## Notation
 

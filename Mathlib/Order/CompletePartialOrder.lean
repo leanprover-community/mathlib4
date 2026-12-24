@@ -27,7 +27,7 @@ These are partial orders for which every directed set has a least upper bound.
 
 ## References
 
-- {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
+* {cite "davey_priestley"}[B. A. Davey and H. A. Priestley, Introduction to lattices and order]
 
 ## Tags
 
