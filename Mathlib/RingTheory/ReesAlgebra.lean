@@ -183,8 +183,7 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
         (Ideal.span (Set.range f)).map (reesAlgebraToAssociatedGraded I) =
           J.toAssociatedGraded I := by
   obtain ⟨s, hs⟩ := fg
-  have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ by
-    simpa [← hs] using Ideal.subset_span hx
+  have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ hs ▸ Ideal.subset_span hx
   have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) =
     (reesAlgebraToAssociatedGraded I).ker ⊔ (J.map C).comap (reesAlgebra I).val := by
     rw [Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective, sup_comm]
