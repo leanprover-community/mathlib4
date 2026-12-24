@@ -10,9 +10,6 @@ public import Mathlib.ModelTheory.LanguageMap
 
 import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basics on First-Order Syntax
 
@@ -56,9 +53,9 @@ This file defines first-order terms, formulas, sentences, and theories in a styl
 
 For the Flypitch project:
 
-- {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+* {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
   hypothesis_]
-- {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+* {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
   the continuum hypothesis_]
 -/
 

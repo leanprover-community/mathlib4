@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Ideal.CotangentBaseChange
 import Mathlib.Algebra.FiveLemma
 import Mathlib.RingTheory.Kaehler.TensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change for the naive cotangent complex
 
