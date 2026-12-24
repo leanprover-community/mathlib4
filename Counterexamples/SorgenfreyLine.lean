@@ -26,7 +26,7 @@ second countable.
 
 ## Notation
 
-- `ℝₗ`: Sorgenfrey line.
+* `ℝₗ`: Sorgenfrey line.
 
 ## TODO
 

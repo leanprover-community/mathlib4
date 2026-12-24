@@ -544,7 +544,8 @@ theorem absNorm_span_insert (r : S) (s : Set S) :
   (dvd_gcd_iff _ _ _).mpr
     ⟨absNorm_dvd_absNorm_of_le (span_mono (Set.subset_insert _ _)),
       _root_.trans
-        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))))
+        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr
+          (Set.mem_insert_self _ _))))
         (by rw [absNorm_span_singleton])⟩
 
 /-- The norm of a maximal ideal is a prime power.

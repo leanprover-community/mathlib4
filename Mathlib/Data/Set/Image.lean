@@ -951,7 +951,7 @@ theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x
 
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
-    range f = insert (f ⟨x, mem_insert x s⟩)
+    range f = insert (f ⟨x, mem_insert_self x s⟩)
       (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 

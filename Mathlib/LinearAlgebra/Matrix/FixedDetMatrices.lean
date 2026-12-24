@@ -284,7 +284,7 @@ lemma SpecialLinearGroup.SL2Z_generators : closure {S, T} = ⊤ := by
     rw [reps_one_id A a1 a4 a6]
     exact one_mem _
   | hS B hb =>
-    exact mul_mem (subset_closure (Set.mem_insert S {T})) hb
+    exact mul_mem (subset_closure (Set.mem_insert_self S {T})) hb
   | hT B hb =>
     exact mul_mem (subset_closure (Set.mem_insert_of_mem S rfl)) hb
 
