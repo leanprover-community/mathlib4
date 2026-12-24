@@ -107,10 +107,9 @@ they are being hashed: without it, a malicious build could rewrite a hash input
 (such as the toolchain) between hashing and packing, aligning its keys with a
 target branch's and bypassing the partitioning below.
 
-Inside that sandbox, each `lean` process of the build runs in a nested sandbox of
-its own. It can write one private directory only, and the build installs the
-module's outputs from there. Code that runs while a module elaborates can thus
-change the build outputs of that module only.
+Inside that sandbox, each `lean` process of the build runs in a sandbox of its
+own, so the code that runs while a module elaborates can change the build
+outputs of that module only.
 
 ### 4. Hash partitioning
 

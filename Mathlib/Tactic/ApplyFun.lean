@@ -200,7 +200,7 @@ Apply a function to an equality or inequality in either a local hypothesis or th
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
 
 Typical usage is:
-```lean
+```code lean
 open Function
 
 example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :

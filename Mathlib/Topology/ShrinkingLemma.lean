@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The shrinking lemma
 
@@ -204,7 +201,7 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
 
 end PartialRefinement
 
@@ -335,7 +332,7 @@ theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closur
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
   · simp only [update_self]
     exact hvi.2.2.2
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of `C^n` functions between manifolds
 
