@@ -306,9 +306,7 @@ theorem AlgEquiv.isComplete_fixingSubgroup (E : IntermediateField K L) [FinTrdeg
       | mem c hc =>
         simp [AlgEquiv.eq_symm_apply, suE, τE,
           (hsu c hc).symm.trans (hτ c (Set.mem_union_left _ hc))]
-      | algebraMap c =>
-        rw [RingHom.comp_id, RingHom.comp_apply, algebraMap_apply,
-          ← AlgEquiv.toRingHom_trans, RingHom.coe_coe, AlgEquiv.commutes]
+      | algebraMap c => simpa using ((τE.trans suE.symm).commutes c).symm
       | add _ _ _ _ ihl ihr => simpa using congrArg₂ (· + ·) ihl ihr
       | inv _ _ ih => simpa using congrArg (·⁻¹) ih
       | mul _ _ _ _ ihl ihr => simpa using congrArg₂ (· * ·) ihl ihr
