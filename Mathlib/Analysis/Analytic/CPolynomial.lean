@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Properties of continuously polynomial functions
 
 We expand the API around continuously polynomial functions. Notably, we show that this class is

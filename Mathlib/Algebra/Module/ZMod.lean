@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.GroupTheory.Sylow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `ZMod n`-module structure on Abelian groups whose elements have order dividing `n`
 -/

@@ -4,6 +4,9 @@ import Mathlib.Tactic.ExistsI
 import Mathlib.Algebra.Ring.Nat
 import Mathlib.Data.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option autoImplicit true
 /-- These next few are duplicated from `rcases/obtain` tests, with the goal order swapped. -/
 

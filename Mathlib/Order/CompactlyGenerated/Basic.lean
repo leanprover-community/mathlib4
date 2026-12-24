@@ -17,9 +17,6 @@ public import Mathlib.Tactic.TFAE
 import Mathlib.Order.Interval.Set.OrderIso
 import Mathlib.Order.OrderIsoNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactness properties for complete lattices
 
@@ -55,7 +52,7 @@ We also show well-founded lattices are compactly generated
 
 ## References
 
-- {cite "calugareanu"}[G. Călugăreanu, _Lattice Concepts of Module Theory_]
+* {cite "calugareanu"}[G. Călugăreanu, _Lattice Concepts of Module Theory_]
 
 ## Tags
 
