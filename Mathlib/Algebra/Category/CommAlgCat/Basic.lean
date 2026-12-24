@@ -131,7 +131,7 @@ instance : Algebra R ((forget (CommAlgCat R)).obj A) := inferInstanceAs <| Algeb
 
 instance hasForgetToCommRingCat : HasForget₂ (CommAlgCat.{v} R) CommRingCat.{v} where
   forget₂.obj A := ↧A
-  forget₂.map f := ⇓f.hom.toRingHom
+  forget₂.map f := ⇓f.hom
 
 instance hasForgetToAlgCat : HasForget₂ (CommAlgCat.{v} R) (AlgCat.{v} R) where
   forget₂.obj A := ↧A
@@ -141,7 +141,7 @@ instance hasForgetToAlgCat : HasForget₂ (CommAlgCat.{v} R) (AlgCat.{v} R) wher
     (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).obj A = ↧A := rfl
 
 @[simp] lemma forget₂_commRingCat_map (f : A ⟶ B) :
-    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = ⇓f.hom.toRingHom := rfl
+    (forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).map f = ⇓f.hom := rfl
 
 @[simp] lemma forget₂_algCat_obj (A : CommAlgCat.{v} R) :
     (forget₂ (CommAlgCat.{v} R) (AlgCat.{v} R)).obj A = ↧A := rfl
@@ -155,7 +155,7 @@ variable (A B) in
 @[simps]
 def homEquivCommRingCat :
     (A ⟶ B) ≃ {f : CommRingCat.of A ⟶ ↧B // f.hom.comp (algebraMap R A) = algebraMap R B} where
-  toFun f := ⟨⇓f.hom.toRingHom, congr($f.hom.comp_algebraMap)⟩
+  toFun f := ⟨⇓f.hom, congr($f.hom.comp_algebraMap)⟩
   invFun f := ⇓{ f.val.hom with commutes' r := congr($f.prop r) }
   left_inv _ := rfl
   right_inv _ := rfl

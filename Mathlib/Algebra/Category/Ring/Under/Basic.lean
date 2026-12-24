@@ -71,9 +71,7 @@ namespace AlgHom
 /-- Make a morphism in `Under R` from an algebra map. -/
 def toUnder {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (f : A →ₐ[R] B) : CommRingCat.mkUnder R A ⟶ CommRingCat.mkUnder R B :=
-  Under.homMk ⇓f.toRingHom <| by
-    ext a
-    exact f.commutes' a
+  Under.homMk ⇓f <| by ext a; exact f.commutes' a
 
 @[simp]
 lemma toUnder_right {A B : Type u} [CommRing A] [CommRing B] [Algebra R A]

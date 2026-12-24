@@ -809,8 +809,8 @@ lemma isPullback_SpecMap_pushout {A B C : CommRingCat} (f : A ⟶ B) (g : A ⟶ 
 
 lemma diagonal_SpecMap :
     pullback.diagonal (Spec.map ⇓(algebraMap R S)) =
-      Spec.map ⇓(Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom ≫
-        (pullbackSpecIso R S S).inv := by
+      Spec.map ⇓(Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) ≫
+ (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
     Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (x ⊗ₜ[R] 1); simp

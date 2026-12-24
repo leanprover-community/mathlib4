@@ -204,7 +204,8 @@ instance specOverSpec [Algebra R A] : (Spec A).Over (Spec R) where
 
 instance locallyOfFiniteType_specOverSpec [Algebra R A] [Algebra.FiniteType R A] :
     LocallyOfFiniteType (Spec A ↘ Spec R) := by
-  rw [specOverSpec_over, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [specOverSpec_over, ← locallyOfFiniteType_apply,
+    HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)]
   simpa [RingHom.finiteType_algebraMap]
 
 attribute [local simp] AlgHom.toUnder in
@@ -216,17 +217,16 @@ set_option backward.isDefEq.respectTransparency false in
 lemma one_spec_asOver_spec [Bialgebra R A] :
     η[(Spec A).asOver (Spec R)] = LaxMonoidal.ε (algSpec R) ≫
       Over.homMk (V := (Spec A).asOver (Spec R))
-        (Spec.map ⇓((Bialgebra.counitAlgHom R A).toRingHom))
+        (Spec.map ⇓(Bialgebra.counitAlgHom R A))
         (by simp [specOverSpec_over, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
           CommRingCat.of_carrier]) := rfl
 
 lemma one_spec_asOver_spec_left [Bialgebra R A] :
-    η[(Spec A).asOver (Spec R)].left = Spec.map ⇓((Bialgebra.counitAlgHom R A).toRingHom) := rfl
+    η[(Spec A).asOver (Spec R)].left = Spec.map ⇓(Bialgebra.counitAlgHom R A) := rfl
 
 lemma mul_spec_asOver_spec_left [Bialgebra R A] :
     μ[(Spec A).asOver (Spec R)].left =
-      (pullbackSpecIso R A A).hom ≫ Spec.map
-        ⇓(Bialgebra.comulAlgHom R A).toRingHom := rfl
+      (pullbackSpecIso R A A).hom ≫ Spec.map ⇓(Bialgebra.comulAlgHom R A) := rfl
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -272,7 +272,7 @@ def Spec.mapMulEquiv {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Bi
     [Algebra R T] :
     WithConv (S →ₐ[R] T) ≃*
       ((Spec ↧T).asOver (Spec ↧R) ⟶ (Spec ↧S).asOver (Spec ↧R)) where
-  toFun f := (Spec.map ⇓f.ofConv.toRingHom).asOver _
+  toFun f := (Spec.map ⇓f.ofConv).asOver _
   invFun f := ⟨{ (Spec.preimage f.left).hom with
     commutes' := by
       suffices ⇓(algebraMap R S) ≫ Spec.preimage f.left =
