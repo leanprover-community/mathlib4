@@ -376,7 +376,7 @@ protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField
 protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_insert
     (hV : V₁ =ᶠ[𝓝[insert x s] x] V) (hW : W₁ =ᶠ[𝓝[insert x s] x] W) :
     lieBracketWithin 𝕜 V₁ W₁ s x = lieBracketWithin 𝕜 V W s x := by
-  apply mem_of_mem_nhdsWithin (mem_insert x s) (hV.lieBracketWithin_vectorField' hW
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s) (hV.lieBracketWithin_vectorField' hW
     (subset_insert x s))
 
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_nhds

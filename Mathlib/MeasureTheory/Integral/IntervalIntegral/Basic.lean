@@ -49,6 +49,9 @@ three possible intervals with the same endpoints for two reasons:
 integral
 -/
 
+-- TODO: Consider splitting `IntervalIntegrable` and `intervalIntegral` into separate files
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
@@ -1141,6 +1144,15 @@ theorem sum_integral_adjacent_intervals {a : ℕ → ℝ} {n : ℕ}
     ∑ k ∈ Finset.range n, ∫ x in a k..a <| k + 1, f x ∂μ = ∫ x in (a 0)..(a n), f x ∂μ := by
   rw [← Nat.Ico_zero_eq_range]
   exact sum_integral_adjacent_intervals_Ico zero_le fun k hk => hint k hk.2
+
+theorem sum_fin_integral_adjacent_intervals {n : ℕ} {a : Fin (n + 1) → ℝ}
+    (hint : ∀ k : Fin n, IntervalIntegrable f μ (a k.castSucc) (a k.succ)) :
+    ∑ k : Fin n,
+      ∫ x in a k.castSucc..a k.succ, f x ∂μ = ∫ x in (a 0)..(a <| Fin.last n), f x ∂μ := by
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ → ℝ, a = fun k : Fin (n + 1) ↦ b k :=
+    ⟨fun k ↦ a (.ofNat (n + 1) k), by simp⟩
+  simpa [Finset.sum_range] using
+    sum_integral_adjacent_intervals (f := f) (μ := μ) (a := b) (n := n) fun k hk ↦ hint ⟨k, hk⟩
 
 theorem integral_interval_sub_left (hab : IntervalIntegrable f μ a b)
     (hac : IntervalIntegrable f μ a c) :
