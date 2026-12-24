@@ -28,7 +28,7 @@ on:
         type: string
         required: true
       publish_cache:
-        # On a successful build, publish this run's `.ltar` set as `cache-snapshot`.
+        # Allow this run to publish `cache-snapshot` when MATHLIB_CACHE_SNAPSHOT is true.
         # Set by callers ONLY for the master-`push` build — the single producer.
         type: boolean
         required: false
@@ -43,8 +43,113 @@ env:
   LAKE_NO_CACHE: true
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+  MATHLIB_CACHE_SNAPSHOT: ${{ vars.MATHLIB_CACHE_SNAPSHOT }}
 
 jobs:
+  # Experiment -- predict if this is a large or a small change
+  predict:
+    name: Predict PR runner
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Get changed files
+        id: changes
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          HEAD_SHA: ${{ inputs.pr_branch_ref }}
+        with:
+          script: |
+            const { data: { files } } = await github.request('GET /repos/{owner}/{repo}/compare/{basehead}', {
+              ...context.repo, basehead: 'master...' + process.env.HEAD_SHA, per_page: 1,
+            });
+            const paths = files.flatMap(f => [f.filename, f.previous_filename]).filter(Boolean);
+            const config = paths.find(p => ['lean-toolchain', 'lakefile.lean', 'lake-manifest.json'].includes(p));
+            const modules = paths.filter(p => p.startsWith('Mathlib/') && p.endsWith('.lean'));
+
+            // Skip checkout when the paths suffice.
+            if (files.length >= 300) { // GitHub caps the list at 300 files.
+              core.setOutput('prediction', 'pr-large (300 or more changed files)');
+            } else if (config) {
+              core.setOutput('prediction', `pr-large (${config} changed)`);
+            } else if (!modules.length) {
+              core.setOutput('prediction', 'pr (0 Mathlib modules)');
+            } else {
+              core.setOutput('modules', modules);
+            }
+
+      - name: Check out PR sources
+        id: checkout
+        if: steps.changes.outcome == 'success' && steps.changes.outputs.modules != ''
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.pr_branch_ref }}
+          path: pr-branch
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true # Read the sources as text only.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Mathlib.lean
+            /Mathlib/
+
+      - name: Count affected modules
+        if: >-
+          steps.changes.outcome == 'success' &&
+          (steps.changes.outputs.prediction != '' || steps.checkout.outcome == 'success')
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          MODULES: ${{ steps.changes.outputs.modules }}
+          PREDICTION: ${{ steps.changes.outputs.prediction }}
+        with:
+          script: |
+            let prediction = process.env.PREDICTION;
+            if (!prediction) {
+              const fs = require('node:fs');
+              const importers = new Map();
+              const imports = /^[ \t]*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(Mathlib\.\S+)/gm;
+              function scan(path) {
+                const file = 'pr-branch/' + path;
+                const stat = fs.lstatSync(file); // Don't follow symlinks in PRs.
+                if (stat.isDirectory()) {
+                  for (const name of fs.readdirSync(file)) scan(path + '/' + name);
+                } else if (stat.isFile() && path.endsWith('.lean')) {
+                  // Stop at the first doc comment to skip example imports.
+                  const header = fs.readFileSync(file, 'utf8').split(/\/-[!-]/, 1)[0];
+                  for (const [, dep] of header.matchAll(imports)) {
+                    const source = dep.replaceAll('.', '/') + '.lean';
+                    if (!importers.has(source)) importers.set(source, []);
+                    importers.get(source).push(path);
+                  }
+                }
+              }
+              try {
+                scan('Mathlib.lean');
+                scan('Mathlib');
+              } catch {
+                // File errors can contain PR-controlled paths.
+                core.info('Could not read Mathlib sources. Skipping prediction.');
+                return;
+              }
+
+              // Set iteration also visits modules added during the loop.
+              const seen = new Set(JSON.parse(process.env.MODULES));
+              for (const path of seen) {
+                for (const importer of importers.get(path) ?? []) seen.add(importer);
+              }
+              const runner = seen.size >= 2000 ? 'pr-large' : 'pr';
+              prediction = `${runner} (${seen.size} Mathlib modules)`;
+            }
+            core.info(`Predicted runner: ${prediction}`);
+
   build:
     name: Build
     runs-on: ${{ inputs.runs_on }}
@@ -91,6 +196,10 @@ jobs:
           path: workflow-actions
           persist-credentials: false # no later step needs git credentials
 
+      - name: Get mathlib-ci
+        if: github.repository == 'leanprover-community/mathlib4'
+        uses: ./workflow-actions/.github/actions/get-mathlib-ci
+
       # Validate lake-manifest.json before setup downloads dependencies.
       # Check that dependencies use allowed repositories and references, with full commit hashes.
       # Check pins against their branch or tag, and detect accidental dependency downgrades.
@@ -101,7 +210,7 @@ jobs:
       # and deletes the variable after the revert merges.
       - name: Validate lake-manifest.json
         if: github.repository == 'leanprover-community/mathlib4'
-        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@148e84f892c32013c02434978daefa3c84c769d8
+        uses: ./ci-tools/.github/actions/validate-lake-manifest
         with:
           ref: ${{ inputs.pr_branch_ref }}
           strict: ${{ github.ref_name == 'staging' || github.ref_name == 'trying' }}
@@ -375,7 +484,8 @@ jobs:
       # current cache. The local directory can also hold other `.ltar` files, such as
       # the snapshot this run warmed from or files that the runner image provides.
       - name: prune local cache to this commit's set
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: &publish_snapshot >-
+          ${{ env.MATHLIB_CACHE_SNAPSHOT == 'true' && inputs.publish_cache && steps.build.outcome == 'success' }}
         continue-on-error: true # best-effort; never fail the build
         shell: bash # only master pushes publish the cache, so the checkout is trusted
         run: |
@@ -388,7 +498,7 @@ jobs:
       # from. The files are already zstd-compressed, so the upload skips compression.
       # The retention covers how far back a PR's merge-base can be matched.
       - name: upload cache snapshot warming artifact
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: *publish_snapshot
         continue-on-error: true # best-effort; never fail the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -430,7 +540,7 @@ jobs:
     #
     # It does not depend on `upload_cache`: it reconstitutes this run's oleans
     # from the `cache-staging` artifact `build` produces (this commit's
-    # freshly-built delta) and warms the rest from the master `cache-snapshot`
+    # freshly-built delta) and fetches the rest
     # via the `get-cache` action. The `verify the Mathlib cache is complete`
     # step below fails loudly if that reconstitution is incomplete,
     # rather than silently rebuilding under landrun (which has no network).
@@ -477,9 +587,7 @@ jobs:
           tools_branch_ref: ${{ inputs.tools_branch_ref }}
 
       # Pre-populate the local cache with this commit's freshly-built delta: the
-      # `cache-staging` artifact `build` produces holds its newly-built `.ltar` —
-      # the oleans not already in the master snapshot. `get-cache` below then warms
-      # the unchanged bulk from the master `cache-snapshot` and unpacks everything.
+      # `cache-staging` artifact `build` produces holds its newly-built `.ltar`.
       # Gated on `cache-staging-has-files`: a full cache hit stages nothing (no
       # artifact is uploaded), and `get-cache` alone then covers the commit.
       - name: download cache staging artifact
@@ -489,7 +597,7 @@ jobs:
           name: cache-staging
           path: /home/lean/.cache/mathlib
 
-      # Warm the unchanged bulk from the master `cache-snapshot` and fetch/unpack
+      # Optionally warm from the master `cache-snapshot` and fetch/unpack
       # this commit's oleans. The staged `.ltar` placed above are already local, so
       # `get-cache`'s `cache get` decompresses them and downloads only the missing
       # files.
