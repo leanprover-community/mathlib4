@@ -198,9 +198,7 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
   let f : ι → reesAlgebra I := fun i ↦ ⟨monomial (deg i) (coeff i), monomial_mem i⟩
   use ι, f, deg, coeff
   refine ⟨inferInstance, fun i ↦ rfl, fun ⟨i, j⟩ ↦ ?_, le_antisymm ?_ ?_⟩
-  · have := (g_spec i).1
-    simp only [Ideal.mem_comap, Ideal.mem_map_C_iff] at this
-    exact this j
+  · exact Ideal.mem_map_C_iff.mp (g_spec i).1 j
   · simp only [Ideal.map_span, Ideal.span_le, Set.image_subset_iff]
     rintro x ⟨y, hy⟩
     apply Ideal.mem_map_of_mem
