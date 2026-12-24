@@ -24,7 +24,7 @@ which underlies Dodgson condensation.
 
 ## Main results
 
-* `Matrix.det_smul_sub_mul_adjugate_mul`: a division-free form of the Schur complement formula.
+* `Matrix.det_pow_mul_det_fromBlocks`: a division-free form of the Schur complement formula.
 * `Matrix.det_of_det_submatrix_sumElim`: Sylvester's determinant identity.
 * `Matrix.det_submatrix_mul_det_submatrix_sumElim`: the Desnanot-Jacobi identity for arbitrary rows
   and columns.
@@ -34,7 +34,7 @@ which underlies Dodgson condensation.
 ## Implementation notes
 
 Multiplying `fromBlocks A B C D` by a block triangular matrix built from `A.adjugate` proves
-`Matrix.det_smul_sub_mul_adjugate_mul` up to a factor of `A.det`. To cancel this factor over an
+`Matrix.det_pow_mul_det_fromBlocks` up to a factor of `A.det`. To cancel this factor over an
 arbitrary commutative ring, we replace `A` by `X + A` over `R[X]`, whose determinant is monic, and
 then evaluate at `X = 0`.
 
@@ -50,17 +50,9 @@ namespace Matrix
 
 open Polynomial
 
-variable {l m n o R : Type*}
+variable {l m n o R : Type*} [CommRing R] [Fintype m] [DecidableEq m]
 
-private lemma submatrix_sumElim_sumElim (M : Matrix l o R) (r : m → l) (r' : n → l)
-    (c : m → o) (c' : n → o) :
-    M.submatrix (Sum.elim r r') (Sum.elim c c') =
-      fromBlocks (M.submatrix r c) (M.submatrix r c') (M.submatrix r' c) (M.submatrix r' c') := by
-  ext (i | i) (j | j) <;> rfl
-
-variable [CommRing R] [Fintype m] [DecidableEq m]
-
-/-- `Matrix.det_smul_sub_mul_adjugate_mul` multiplied by `A.det`. -/
+/-- `Matrix.det_pow_mul_det_fromBlocks` multiplied by `A.det`. -/
 private lemma det_fromBlocks_mul_det_pow [Fintype n] [DecidableEq n] (A : Matrix m m R)
     (B : Matrix m n R) (C : Matrix n m R) (D : Matrix n n R) :
     (fromBlocks A B C D).det * A.det ^ Fintype.card n =
@@ -71,10 +63,10 @@ private lemma det_fromBlocks_mul_det_pow [Fintype n] [DecidableEq n] (A : Matrix
   simpa using congr(det $h)
 
 /-- A division-free form of the Schur complement formula `Matrix.det_fromBlocks₁₁`. -/
-theorem det_smul_sub_mul_adjugate_mul [Fintype n] [DecidableEq n] [Nonempty n] (A : Matrix m m R)
+theorem det_pow_mul_det_fromBlocks [Fintype n] [DecidableEq n] [Nonempty n] (A : Matrix m m R)
     (B : Matrix m n R) (C : Matrix n m R) (D : Matrix n n R) :
-    (A.det • D - C * A.adjugate * B).det =
-      A.det ^ (Fintype.card n - 1) * (fromBlocks A B C D).det := by
+    A.det ^ (Fintype.card n - 1) * (fromBlocks A B C D).det =
+      (A.det • D - C * A.adjugate * B).det := by
   -- Lift `A` to a matrix `A'` over `R[X]` whose determinant is monic, hence regular.
   let f : R[X] →+* R := evalRingHom 0
   let A' : Matrix m m R[X] := charmatrix (-A)
@@ -85,10 +77,10 @@ theorem det_smul_sub_mul_adjugate_mul [Fintype n] [DecidableEq n] [Nonempty n] (
   have hdet : f A'.det = A.det := by rw [f.map_det, f.mapMatrix_apply, hA]
   have hadj : A'.adjugate.map f = A.adjugate := by
     rw [← f.mapMatrix_apply, f.map_adjugate, f.mapMatrix_apply, hA]
-  have h : (A'.det • D.map Polynomial.C -
-      C.map Polynomial.C * A'.adjugate * B.map Polynomial.C).det =
-      A'.det ^ (Fintype.card n - 1) *
-        (fromBlocks A' (B.map Polynomial.C) (C.map Polynomial.C) (D.map Polynomial.C)).det := by
+  have h : A'.det ^ (Fintype.card n - 1) *
+        (fromBlocks A' (B.map Polynomial.C) (C.map Polynomial.C) (D.map Polynomial.C)).det =
+      (A'.det • D.map Polynomial.C -
+        C.map Polynomial.C * A'.adjugate * B.map Polynomial.C).det := by
     refine (charpoly_monic (-A)).isRegular.left.eq_iff.mp ?_
     rw [charpoly, ← det_fromBlocks_mul_det_pow, ← mul_assoc, mul_pow_sub_one Fintype.card_ne_zero,
       mul_comm]
@@ -99,7 +91,7 @@ theorem det_smul_sub_mul_adjugate_mul [Fintype n] [DecidableEq n] [Nonempty n] (
 theorem det_fromBlocks_of_unique [Unique n] (A : Matrix m m R) (B : Matrix m n R)
     (C : Matrix n m R) (D : Matrix n n R) :
     (fromBlocks A B C D).det = (A.det • D - C * A.adjugate * B) default default := by
-  simpa using (det_smul_sub_mul_adjugate_mul A B C D).symm
+  simpa using det_pow_mul_det_fromBlocks A B C D
 
 /-- **Sylvester's determinant identity**: the matrix of minors obtained by adjoining a row `r' i`
 and a column `c' j` to the minor of `M` with rows `r` and columns `c` has determinant equal to a
@@ -110,7 +102,7 @@ theorem det_of_det_submatrix_sumElim [Fintype n] [DecidableEq n] [Nonempty n] (M
       (Sum.elim c fun _ : Unit ↦ c' j)).det).det =
       (M.submatrix r c).det ^ (Fintype.card n - 1) *
         (M.submatrix (Sum.elim r r') (Sum.elim c c')).det := by
-  simp only [submatrix_sumElim_sumElim, ← det_smul_sub_mul_adjugate_mul, det_fromBlocks_of_unique]
+  simp only [submatrix_sumElim_sumElim, det_pow_mul_det_fromBlocks, det_fromBlocks_of_unique]
   rfl
 
 /-- The **Desnanot-Jacobi identity** for arbitrary rows and columns. This is the case `n = Fin 2`
