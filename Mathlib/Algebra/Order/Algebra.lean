@@ -15,7 +15,7 @@ public import Mathlib.Tactic.Positivity.Core
 An ordered algebra is an ordered semiring, which is an algebra over an ordered commutative semiring,
 for which scalar multiplication is "compatible" with the two orders.
 
-The prototypical example is 2x2 matrices over the reals or complexes (or indeed any C^* algebra)
+The prototypical example is 2x2 matrices over the reals or complexes (or indeed any C⋆-algebra)
 where the ordering the one determined by the positive cone of positive operators,
 i.e. `A ≤ B` iff `B - A = star R * R` for some `R`.
 (We don't yet have this example in mathlib.)
@@ -91,17 +91,17 @@ end Nontrivial
 end ZeroLEOneClass
 
 namespace Mathlib.Meta.Positivity
-open Lean Meta Qq Function
+open Lean Qq
 
 /-- Extension for `algebraMap`. -/
 @[positivity algebraMap _ _ _]
-meta def evalAlgebraMap : PositivityExt where eval {u β} _zβ _pβ e := do
+meta def evalAlgebraMap : PositivityExt where eval {u β} _zβ pβ? e :=
+  match pβ? with | none => pure .none | some _ => do
   let ~q(@algebraMap $α _ $instα $instβ $instαβ $a) := e | throwError "not `algebraMap`"
-  let pα ← synthInstanceQ q(PartialOrder $α)
-  match ← core q(inferInstance) pα a with
+  let some pα ← try? <| synthInstanceQ q(PartialOrder $α) | pure .none
+  match ← core q(inferInstance) (some pα) a with
   | .positive pa =>
     let _instαSemiring ← synthInstanceQ q(Semiring $α)
-    let _instαPartialOrder ← synthInstanceQ q(PartialOrder $α)
     try
       let _instβSemiring ← synthInstanceQ q(Semiring $β)
       let _instβPartialOrder ← synthInstanceQ q(PartialOrder $β)
@@ -118,7 +118,6 @@ meta def evalAlgebraMap : PositivityExt where eval {u β} _zβ _pβ e := do
       return .nonnegative q(algebraMap_nonneg $β <| le_of_lt $pa)
   | .nonnegative pa =>
     let _instαSemiring ← synthInstanceQ q(CommSemiring $α)
-    let _instαPartialOrder ← synthInstanceQ q(PartialOrder $α)
     let _instβSemiring ← synthInstanceQ q(Semiring $β)
     let _instβPartialOrder ← synthInstanceQ q(PartialOrder $β)
     let _instβIsOrderedRing ← synthInstanceQ q(IsOrderedRing $β)

@@ -26,7 +26,7 @@ This file defines admissible linear change of variables of Weierstrass curves.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -50,7 +50,7 @@ section VariableChange
 
 /-- An admissible linear change of variables of Weierstrass curves defined over a ring `R` given by
 a tuple `(u, r, s, t)` for some `u` in `Rˣ` and some `r, s, t` in `R`. As a matrix, it is
-$$\begin{pmatrix} u^2 & 0 & r \cr u^2s & u^3 & t \cr 0 & 0 & 1 \end{pmatrix}.$$
+$$`\begin{pmatrix} u^2 & 0 & r \cr u^2s & u^3 & t \cr 0 & 0 & 1 \end{pmatrix}.`
 In other words, this is the change of variables `(X, Y) ↦ (u²X + r, u³Y + u²sX + t)`.
 When `R` is a field, any two isomorphic Weierstrass equations are related by this. -/
 @[ext]
@@ -282,7 +282,7 @@ lemma map_map {A : Type v} [CommRing A] (φ : R →+* A) {B : Type w} [CommRing 
 lemma map_baseChange {S : Type s} [CommRing S] [Algebra R S] {A : Type v} [CommRing A] [Algebra R A]
     [Algebra S A] [IsScalarTower R S A] {B : Type w} [CommRing B] [Algebra R B] [Algebra S B]
     [IsScalarTower R S B] (ψ : A →ₐ[S] B) : (C⁄A).map ψ = C⁄B :=
-  congr_arg C.map <| ψ.comp_algebraMap_of_tower R
+  congr(C.map $(ψ.comp_algebraMap_of_tower R))
 
 lemma map_injective {φ : R →+* A} (hφ : Function.Injective φ) :
     Function.Injective <| map (φ := φ) := fun _ _ h => by
@@ -298,13 +298,13 @@ def mapHom : VariableChange R →* VariableChange A where
     ext <;> simp only [map_one, Units.val_one, map_zero]
   map_mul' C C' := by
     simp only [mul_def, map]
-    ext <;> map_simp <;> simp only [Units.coe_map, MonoidHom.coe_coe]
+    ext <;> map_simp <;> simp only [Units.coe_map, MonoidHom.coe_ofClass]
 
 end VariableChange
 
 lemma map_variableChange : (C.map φ) • (W.map φ) = (C • W).map φ := by
   simp only [map, variableChange_def, VariableChange.map]
-  ext <;> map_simp <;> simp only [Units.coe_map_inv, MonoidHom.coe_coe]
+  ext <;> map_simp <;> simp only [Units.coe_map_inv, MonoidHom.coe_ofClass]
 
 end BaseChange
 

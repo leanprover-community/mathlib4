@@ -6,8 +6,8 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Basic.Rel
 public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Rel
 
 /-!
 # Pseudometrics as bundled functions
@@ -24,7 +24,6 @@ something like `{ fuel: ℕ, time: ℕ }` even though there is no linear order.
 
 In most cases, the codomain will be a linear ordered additive monoid like
 `ℝ`, `ℝ≥0`, `ℝ≥0∞`, in which all of the axioms below are satisfied.
-
 -/
 
 public section
@@ -50,9 +49,10 @@ section Basic
 
 variable [Zero R] [Add R] [LE R] (d : PseudoMetric X R)
 
+@[macro_inline]
 instance : FunLike (PseudoMetric X R) X (X → R) where
   coe := PseudoMetric.toFun
-  coe_injective' _ := by aesop
+  coe_injective _ := by aesop
 
 @[simp, norm_cast]
 lemma coe_mk (d : X → X → R) (refl symm triangle) : mk d refl symm triangle = d := rfl
@@ -102,7 +102,7 @@ instance [AddZeroClass R] [SemilatticeSup R] [AddLeftMono R] [AddRightMono R] :
       intro x y z
       simp only [sup_le_iff]
       refine ⟨(d.triangle x y z).trans ?_, (d'.triangle x y z).trans ?_⟩ <;>
-      apply add_le_add <;> simp
+      gcongr <;> simp
   }
 
 @[simp, push_cast]

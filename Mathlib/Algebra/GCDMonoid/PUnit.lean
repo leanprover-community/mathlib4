@@ -20,7 +20,7 @@ public section
 namespace PUnit
 
 -- This is too high-powered and should be split off also
-instance normalizedGCDMonoid : NormalizedGCDMonoid PUnit where
+instance : StrongNormalizedGCDMonoid PUnit where
   gcd _ _ := unit
   lcm _ _ := unit
   normUnit _ := 1
@@ -36,6 +36,8 @@ instance normalizedGCDMonoid : NormalizedGCDMonoid PUnit where
   normalize_gcd := by subsingleton
   normalize_lcm := by subsingleton
 
+instance normalizedGCDMonoid : NormalizedGCDMonoid PUnit := inferInstance
+
 @[simp]
 theorem gcd_eq {x y : PUnit} : gcd x y = unit :=
   rfl
@@ -44,7 +46,7 @@ theorem gcd_eq {x y : PUnit} : gcd x y = unit :=
 theorem lcm_eq {x y : PUnit} : lcm x y = unit :=
   rfl
 
-@[simp]
+@[deprecated normUnit_eq_one +typeChanged (since := "2026-11-23")]
 theorem norm_unit_eq {x : PUnit} : normUnit x = 1 :=
   rfl
 

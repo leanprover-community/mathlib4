@@ -5,10 +5,11 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.Elab.Tactic.Basic
-public import Qq
-public import Qq.Typ
+public meta import Qq
+
+meta import Qq.Typ
+import Mathlib.Init
 
 /-!
 # `SynthesizeUsing`
@@ -53,7 +54,7 @@ def synthesizeUsing' {u : Level} (type : Q(Sort u)) (tac : TacticM Unit) : MetaM
 given tactic syntax.
 
 Example:
-```lean
+```code lean
 let (gs, e) ← synthesizeUsingTactic ty (← `(tactic| congr!))
 ```
 
@@ -69,7 +70,7 @@ def synthesizeUsingTactic {u : Level} (type : Q(Sort u)) (tac : Syntax) :
 given tactic syntax.
 
 Example:
-```lean
+```code lean
 let e ← synthesizeUsingTactic' ty (← `(tactic| norm_num))
 ```
 

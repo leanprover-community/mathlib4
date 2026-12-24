@@ -3,6 +3,9 @@ module
 import MathlibTest.UnusedInstancesInType.Basic
 import Mathlib.Data.Fintype.EquivFin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Test workaround for lean4#11313 -/
 
 namespace decidableTest
@@ -37,6 +40,7 @@ end decidableTest
 
 namespace fintypeTest
 
+set_option linter.concreteInstances false
 set_option linter.unusedFintypeInType true
 
 -- Silenceable

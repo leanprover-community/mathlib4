@@ -25,7 +25,7 @@ namespace AlgebraicGeometry
 lemma Flat.isIso_of_surjective_of_mono {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     [QuasiCompact f] [Surjective f] [Mono f] : IsIso f := by
   apply MorphismProperty.of_pullback_fst_of_descendsAlong
-    (P := isomorphisms Scheme.{u}) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) (f := f) (g := f)
+    (P := isomorphisms Scheme.{u}) (Q := surjective ⊓ flat ⊓ quasiCompact) (f := f) (g := f)
   · tauto
   · exact inferInstanceAs <| IsIso (pullback.fst f f)
 
@@ -43,9 +43,9 @@ theorem IsOpenImmersion.of_flat_of_mono {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f
     let f' := hU.lift U.ι f (by simp [U])
     have heq : f = f' ≫ U.ι := by simp [f']
     have hflat : Flat f' :=
-      of_postcomp (W := @Flat) f' U.ι hU (by rwa [← heq])
+      of_postcomp (W := flat) f' U.ι hU (by rwa [← heq])
     have hfinpres : LocallyOfFinitePresentation f' :=
-      of_postcomp (W := @LocallyOfFinitePresentation) f' U.ι hU (by rwa [← heq])
+      of_postcomp (W := locallyOfFinitePresentation) f' U.ι hU (by rwa [← heq])
     have hmono : Mono f' := mono_of_mono_fac heq.symm
     rw [heq]
     have := this f' ⟨fun ⟨x, ⟨y, hy⟩⟩ ↦
