@@ -324,10 +324,6 @@ lemma isBoundaryPoint_iff_extChartAt (hn : n ≠ 0) {y : M} (hx : x ∈ (chartAt
     I.isInteriorPoint_iff_extChartAt hn hx, mem_interior_iff_notMem_frontier]
   exact (extChartAt I y).mapsTo <| extChartAt_source (I := I) y ▸ hx
 
-section deprecated
-
-set_option linter.deprecated false
-
 @[deprecated mem_interior_extChartAt_target_of_mem_interior +typeChanged (since := "2026-12-23")]
 lemma mem_interior_range_of_mem_interior_range_of_mem_atlas (hn : n ≠ 0)
     (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) (hex : x ∈ e.source) (hex' : x ∈ e'.source)
@@ -357,8 +353,6 @@ lemma isBoundaryPoint_iff_of_mem_atlas (hn : n ≠ 0) (he : e ∈ atlas H M) (hx
     I.IsBoundaryPoint x ↔ e.extend I x ∈ frontier (e.extend I).target := by
   obtain ⟨y, rfl⟩ := he
   exact isBoundaryPoint_iff_extChartAt hn hx
-
-end deprecated
 
 /--
 The interior of any C¹ manifold is open.

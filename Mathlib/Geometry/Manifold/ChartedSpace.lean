@@ -159,7 +159,6 @@ def atlas (H : Type*) [TopologicalSpace H] (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] : Set (OpenPartialHomeomorph M H) :=
   Set.range (chartAt H)
 
-set_option linter.deprecated false in
 @[deprecated "Use the family of charts `chartAt H` instead of `atlas H M`." (since := "2026-12-23"),
   simp, mfld_simps]
 lemma chart_mem_atlas (H : Type*) {M : Type*} [TopologicalSpace H] [TopologicalSpace M]
@@ -201,29 +200,24 @@ theorem ChartedSpace.isOpen_iff (s : Set M) :
   rw [isOpen_iff_of_cover (fun i ↦ (chartAt H i).open_source) (iUnion_source_chartAt H M)]
   simp only [(chartAt H _).isOpen_image_iff_of_subset_source inter_subset_left]
 
-set_option linter.deprecated false in
 /-- `achart H x` is the chart at `x`, considered as an element of the atlas. -/
 @[deprecated "Use `chartAt H x` instead, or index by the point `x` itself."
   (since := "2026-12-23")]
 def achart (x : M) : atlas H M :=
   ⟨chartAt H x, chart_mem_atlas H x⟩
 
-set_option linter.deprecated false in
 @[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23")]
 theorem achart_def (x : M) : achart H x = ⟨chartAt H x, chart_mem_atlas H x⟩ :=
   rfl
 
-set_option linter.deprecated false in
 @[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23"), simp, mfld_simps]
 theorem coe_achart (x : M) : (achart H x : OpenPartialHomeomorph M H) = chartAt H x :=
   rfl
 
-set_option linter.deprecated false in
 @[deprecated "Use `chartAt` instead of `achart`." (since := "2026-12-23")]
 theorem achart_val (x : M) : (achart H x).val = chartAt H x :=
   rfl
 
-set_option linter.deprecated false in
 @[deprecated mem_chart_source +typeChanged (since := "2026-12-23")]
 theorem mem_achart_source (x : M) : x ∈ (achart H x).val.source :=
   mem_chart_source H x
@@ -353,7 +347,6 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
 theorem chartAt_self_eq {H : Type*} [TopologicalSpace H] {x : H} :
     chartAt H x = OpenPartialHomeomorph.refl H := rfl
 
-set_option linter.deprecated false in
 /-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
 the atlas members are just the identity. -/
 @[deprecated chartAt_self_eq +typeChanged (since := "2026-12-23"), simp, mfld_simps]
@@ -552,7 +545,6 @@ lemma ChartedSpace.sum_chartAt_inr (x' : M') :
   rw [ChartedSpace.sum_chartAt_inr]
   exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
-set_option linter.deprecated false in
 @[deprecated "Use `ChartedSpace.sum_chartAt_inl` and `ChartedSpace.sum_chartAt_inr` instead."
   (since := "2026-12-23")]
 lemma ChartedSpace.mem_atlas_sum [h : Nonempty H]

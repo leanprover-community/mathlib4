@@ -35,7 +35,6 @@ class HasGroupoid {H : Type*} [TopologicalSpace H] (M : Type*) [TopologicalSpace
     [ChartedSpace H M] (G : StructureGroupoid H) : Prop where
   chartAt_symm_trans_chartAt_mem : ∀ x y : M, (chartAt H x).symm ≫ₕ chartAt H y ∈ G
 
-set_option linter.deprecated false in
 @[deprecated HasGroupoid.chartAt_symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
 theorem HasGroupoid.compatible {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {G : StructureGroupoid H} [h : HasGroupoid M G]
@@ -53,7 +52,6 @@ theorem StructureGroupoid.chartAt_symm_trans_chartAt_mem {H : Type*} [Topologica
     (x y : M) : (chartAt H x).symm ≫ₕ chartAt H y ∈ G :=
   HasGroupoid.chartAt_symm_trans_chartAt_mem x y
 
-set_option linter.deprecated false in
 @[deprecated StructureGroupoid.chartAt_symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
 theorem StructureGroupoid.compatible {H : Type*} [TopologicalSpace H] (G : StructureGroupoid H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [HasGroupoid M G]
@@ -114,7 +112,6 @@ theorem StructureGroupoid.chart_mem_maximalAtlas [HasGroupoid M G] (x : M) :
     chartAt H x ∈ G.maximalAtlas M :=
   fun y ↦ ⟨G.chartAt_symm_trans_chartAt_mem x y, G.chartAt_symm_trans_chartAt_mem y x⟩
 
-set_option linter.deprecated false in
 /-- The elements of the atlas belong to the maximal atlas for any structure groupoid. -/
 @[deprecated StructureGroupoid.chart_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem StructureGroupoid.subset_maximalAtlas [HasGroupoid M G] : atlas H M ⊆ G.maximalAtlas M :=
@@ -253,7 +250,6 @@ theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : X} :
     (@chartAt H _ X _ (e.singletonChartedSpace h) x).source = Set.univ :=
   h
 
-set_option linter.deprecated false in
 @[deprecated singletonChartedSpace_chartAt_eq +typeChanged (since := "2026-12-23")]
 theorem singletonChartedSpace_mem_atlas_eq (h : e.source = Set.univ)
     (e' : OpenPartialHomeomorph X H) (h' : e' ∈ @atlas H _ X _ (e.singletonChartedSpace h)) :
@@ -313,7 +309,6 @@ protected instance instChartedSpace : ChartedSpace H s where
 
 lemma chartAt_eq {s : Opens M} {x : s} : chartAt H x = (chartAt H x.val).subtypeRestr ⟨x⟩ := rfl
 
-set_option linter.deprecated false in
 /-- If `s` is a non-empty open subset of `M`, every chart of `s` is the restriction
 of some chart on `M`. -/
 @[deprecated chartAt_eq +typeChanged (since := "2026-12-23")]
@@ -322,7 +317,6 @@ lemma chart_eq {s : Opens M} (hs : Nonempty s) {e : OpenPartialHomeomorph s H}
   obtain ⟨x, rfl⟩ := he
   exact ⟨x, rfl⟩
 
-set_option linter.deprecated false in
 /-- If `t` is a non-empty open subset of `H`,
 every chart of `t` is the restriction of some chart on `H`. -/
 @[deprecated chartAt_eq +typeChanged (since := "2026-12-23")]
@@ -392,7 +386,6 @@ structure Structomorph (G : StructureGroupoid H) (M : Type*) (M' : Type*) [Topol
 variable [TopologicalSpace M'] [TopologicalSpace M''] {G : StructureGroupoid H} [ChartedSpace H M']
   [ChartedSpace H M'']
 
-set_option linter.deprecated false in
 @[deprecated Structomorph.symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
 theorem Structomorph.mem_groupoid (e : Structomorph G M M') (c : OpenPartialHomeomorph M H)
     (c' : OpenPartialHomeomorph M' H) (hc : c ∈ atlas H M) (hc' : c' ∈ atlas H M') :

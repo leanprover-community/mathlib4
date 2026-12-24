@@ -124,10 +124,6 @@ theorem mdifferentiableOn_chart_symm (x : M) :
 theorem mdifferentiable_chart (x : M) : (chartAt H x).MDifferentiable I I :=
   ⟨mdifferentiableOn_chart x, mdifferentiableOn_chart_symm x⟩
 
-section deprecated
-
-set_option linter.deprecated false
-
 @[deprecated mdifferentiableAt_chart +typeChanged (since := "2026-12-23")]
 theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x := by
   obtain ⟨y, rfl⟩ := h
@@ -153,8 +149,6 @@ theorem mdifferentiableOn_atlas_symm (h : e ∈ atlas H M) : MDiff[e.target] e.s
 theorem mdifferentiable_of_mem_atlas (h : e ∈ atlas H M) : e.MDifferentiable I I := by
   obtain ⟨y, rfl⟩ := h
   exact mdifferentiable_chart y
-
-end deprecated
 
 end Charts
 

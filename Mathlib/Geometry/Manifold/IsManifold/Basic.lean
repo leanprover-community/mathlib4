@@ -879,7 +879,6 @@ theorem chart_mem_maximalAtlas [IsManifold I n M] (x : M) :
     chartAt H x ∈ maximalAtlas I n M :=
   StructureGroupoid.chart_mem_maximalAtlas _ x
 
-set_option linter.deprecated false in
 @[deprecated IsManifold.chart_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
   StructureGroupoid.subset_maximalAtlas _
