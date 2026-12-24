@@ -25,7 +25,7 @@ whereas we denote subsets of prime spectra with `t`, `t'`, etc...
 
 ## Inspiration/contributors
 
-The contents of this file draw inspiration from <https://github.com/ramonfmir/lean-scheme>
+The contents of this file draw inspiration from {url}`https://github.com/ramonfmir/lean-scheme`
 which has contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau,
 and Chris Hughes (on an earlier repository).
 
@@ -377,8 +377,8 @@ end Comap
 
 /-- Homeomorphism between prime spectra induced by an isomorphism of semirings. -/
 def homeomorphOfRingEquiv (e : R ≃+* S) : PrimeSpectrum R ≃ₜ PrimeSpectrum S where
-  toFun := comap (e.symm : S →+* R)
-  invFun := comap (e : R →+* S)
+  toFun := comap e.symm.toRingHom
+  invFun := comap e.toRingHom
   left_inv _ := (comap_comp_apply ..).symm.trans (by simp)
   right_inv _ := (comap_comp_apply ..).symm.trans (by simp)
 

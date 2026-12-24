@@ -8,13 +8,6 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 
-import Mathlib.Analysis.Asymptotics.Theta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.EReal.Inv
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order at infinity
 
@@ -203,7 +196,7 @@ lemma orderAtInfty_slash_of_upperTriangular (f : ℍ → ℂ) (k : ℤ) (g : GL 
     ext
     simp [slash_def, denom, hg, mul_assoc, mul_comm ‖f _‖]
   rw [← orderAtInfty_norm (f ∣[k] g), hnorm,
-    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero, zpow_ne_zero])]
+    orderAtInfty_const_mul (by simp [hd, g.det_ne_zero])]
   simpa only [Function.comp_def, MulAction.toPerm_apply, orderAtInfty_norm] using
     orderAtInfty_comp_equiv (fun τ ↦ ‖f τ‖) (MulAction.toPerm g) ha him
 

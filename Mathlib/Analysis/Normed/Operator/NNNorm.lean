@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operator norm as an `NNNorm`
 

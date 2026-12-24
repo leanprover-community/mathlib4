@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits and colimits of sheaves
 
@@ -83,9 +80,8 @@ def multiforkEvaluationCone (F : K ⥤ Sheaf J D) (E : Cone (F ⋙ sheafToPreshe
         rw [Category.id_comp]
         apply Presheaf.IsSheaf.hom_ext (F.obj j).property W
         intro ii
-        rw [Presheaf.IsSheaf.amalgamate_map, Category.assoc, ← (F.map f).hom.naturality, ←
-          Category.assoc, Presheaf.IsSheaf.amalgamate_map]
-        erw [Category.assoc, ← E.w f]
+        rw [Presheaf.IsSheaf.amalgamate_map, Category.assoc, ← (F.map f).hom.naturality,
+          ← Category.assoc, Presheaf.IsSheaf.amalgamate_map, Category.assoc, ← E.w f]
         cat_disch }
 
 variable [HasLimitsOfShape K D]
