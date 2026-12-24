@@ -6,8 +6,10 @@ Authors: Attila Gáspár
 module
 
 public import Mathlib.Algebra.Torsor.Basic
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Tactic.Bound.Init
+public import Mathlib.Topology.Algebra.MulAction
+
+import Mathlib.Topology.Algebra.Group.Pointwise
 
 /-!
 # Topological torsors of groups
@@ -18,7 +20,7 @@ This file defines topological torsors of additive and multiplicative groups, tha
 
 @[expose] public section
 
-open Topology
+open scoped Topology
 
 section Torsor
 
@@ -34,7 +36,7 @@ class IsTopologicalTorsor {V : Type*} [Group V] [TopologicalSpace V]
     (P : Type*) [Torsor V P] [TopologicalSpace P] extends ContinuousSMul V P where
   continuous_sdiv : Continuous (fun x : P × P => x.1 /ₛ x.2)
 
-variable {V P α : Type*} [Group V] [TopologicalSpace V] [Torsor V P] [TopologicalSpace P]
+variable {V P X : Type*} [Group V] [TopologicalSpace V] [Torsor V P] [TopologicalSpace P]
 
 export IsTopologicalAddTorsor (continuous_vsub)
 
@@ -45,31 +47,31 @@ attribute [fun_prop] continuous_vsub continuous_sdiv
 variable [IsTopologicalTorsor P]
 
 @[to_additive]
-theorem Filter.Tendsto.sdiv {l : Filter α} {f g : α → P} {x y : P} (hf : Tendsto f l (𝓝 x))
+theorem Filter.Tendsto.sdiv {l : Filter X} {f g : X → P} {x y : P} (hf : Tendsto f l (𝓝 x))
     (hg : Tendsto g l (𝓝 y)) : Tendsto (f /ₛ g) l (𝓝 (x /ₛ y)) :=
   (continuous_sdiv.tendsto (x, y)).comp (hf.prodMk_nhds hg)
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 @[to_additive (attr := fun_prop)]
-theorem Continuous.sdiv {f g : α → P} (hf : Continuous f) (hg : Continuous g) :
+theorem Continuous.sdiv {f g : X → P} (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun x ↦ f x /ₛ g x) :=
   continuous_sdiv.comp₂ hf hg
 
 @[to_additive (attr := fun_prop)]
-nonrec theorem ContinuousAt.sdiv {f g : α → P} {x : α} (hf : ContinuousAt f x)
+nonrec theorem ContinuousAt.sdiv {f g : X → P} {x : X} (hf : ContinuousAt f x)
     (hg : ContinuousAt g x) :
     ContinuousAt (fun x ↦ f x /ₛ g x) x :=
   hf.sdiv hg
 
 @[to_additive (attr := fun_prop)]
-nonrec theorem ContinuousWithinAt.sdiv {f g : α → P} {x : α} {s : Set α}
+nonrec theorem ContinuousWithinAt.sdiv {f g : X → P} {x : X} {s : Set X}
     (hf : ContinuousWithinAt f s x) (hg : ContinuousWithinAt g s x) :
     ContinuousWithinAt (fun x ↦ f x /ₛ g x) s x :=
   hf.sdiv hg
 
 @[to_additive (attr := fun_prop)]
-theorem ContinuousOn.sdiv {f g : α → P} {s : Set α} (hf : ContinuousOn f s)
+theorem ContinuousOn.sdiv {f g : X → P} {s : Set X} (hf : ContinuousOn f s)
     (hg : ContinuousOn g s) : ContinuousOn (fun x ↦ f x /ₛ g x) s := fun x hx ↦
   (hf x hx).sdiv (hg x hx)
 
@@ -98,6 +100,7 @@ theorem IsTopologicalTorsor.to_isTopologicalGroup : IsTopologicalGroup V where
 def Homeomorph.smulConst (p : P) : V ≃ₜ P where
   __ := Equiv.smulConst p
 
+set_option fun_prop.projDefaultTransparency true in
 /-- The map `p' ↦ p /ₛ p'` as a homeomorphism: `Equiv.constSDiv` as a homeomorphism -/
 @[to_additive (attr := simps!)
 /-- The map `p' ↦ p -ᵥ p'` as a homeomorphism: `Equiv.constVSub` as a homeomorphism -/]
@@ -106,6 +109,17 @@ def Homeomorph.constSDiv (p : P) : P ≃ₜ V where
   continuous_invFun := by
     have := IsTopologicalTorsor.to_isTopologicalGroup V P
     fun_prop
+
+@[to_additive]
+instance (priority := 100) IsTopologicalTorsor.t0Space [T0Space V] : T0Space P :=
+  have ⟨p⟩ : Nonempty P := inferInstance
+  (Homeomorph.smulConst p).t0Space
+
+@[to_additive]
+instance (priority := 100) IsTopologicalTorsor.regularSpace : RegularSpace P :=
+  have ⟨p⟩ : Nonempty P := inferInstance
+  have := IsTopologicalTorsor.to_isTopologicalGroup V P
+  (Homeomorph.smulConst p).symm.isInducing.regularSpace
 
 /-- `Equiv.pointReflection` as a homeomorphism -/
 def Homeomorph.pointReflection {V P : Type*} [AddGroup V] [TopologicalSpace V] [AddTorsor V P]

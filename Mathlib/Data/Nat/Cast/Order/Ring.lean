@@ -12,7 +12,6 @@ public import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # Cast of natural numbers: lemmas about bundled ordered semirings
-
 -/
 
 public section
@@ -74,7 +73,7 @@ end AddMonoidWithOne
 /-- A version of `Nat.cast_sub` that works for `ℝ≥0` and `ℚ≥0`. Note that this proof doesn't work
 for `ℕ∞` and `ℝ≥0∞`, so we use type-specific lemmas for these types. -/
 @[simp, norm_cast]
-theorem cast_tsub [CommSemiring α] [PartialOrder α] [IsOrderedRing α] [CanonicallyOrderedAdd α]
+theorem cast_tsub [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α]
     [Sub α] [OrderedSub α] [AddLeftReflectLE α] (m n : ℕ) : ↑(m - n) = (m - n : α) := by
   rcases le_total m n with h | h
   · rw [Nat.sub_eq_zero_of_le h, cast_zero, tsub_eq_zero_of_le]
@@ -106,3 +105,13 @@ variable [Ring R] [PartialOrder R] [IsStrictOrderedRing R] {m n : ℕ}
 end PartialOrderedRing
 
 end Nat
+
+section OrderedRing
+
+variable [Ring R] [PartialOrder R] [IsOrderedRing R] {x : R}
+
+/-- A positive element of an ordered ring is not the negation of a natural number. -/
+theorem ne_neg_natCast_of_pos (hx : 0 < x) (m : ℕ) : x ≠ -m :=
+  ((neg_nonpos.2 m.cast_nonneg).trans_lt hx).ne'
+
+end OrderedRing

@@ -5,18 +5,19 @@ Authors: Etienne Marion
 -/
 module
 
-public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.Probability.Independence.Basic
+
+import Mathlib.MeasureTheory.Constructions.Cylinders
 
 /-!
 # Independence of stochastic processes
 
-We prove that a stochastic process $(X_s)_{s \in S}$ is independent from a random variable $Y$ if
-for all $s_1, ..., s_p \in S$ the family $(X_{s_1}, ..., X_{s_p})$ is independent from $Y$.
+We prove that a stochastic process $`(X_s)_{s \in S}` is independent from a random variable `Y` if
+for all $`s_1, ..., s_p \in S` the family $`(X_{s_1}, ..., X_{s_p})` is independent from `Y`.
 
-We prove that two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S$ and $t_1, ..., t_q \in T$ the two families
-$(X_{s_1}, ..., X_{s_p})$ and $(Y_{t_1}, ..., Y_{t_q})$ are independent.
+We prove that two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S` and $`t_1, ..., t_q \in T` the two families
+$`(X_{s_1}, ..., X_{s_p})` and $`(Y_{t_1}, ..., Y_{t_q})` are independent.
 We prove an analogous condition for a family of stochastic processes.
 
 ## Tags
@@ -85,8 +86,8 @@ lemma IndepFun.process_congr {𝓧 : S → Type*} {𝓨 : T → Type*}
     IndepFun (fun ω i ↦ X' i ω) (fun ω j ↦ Y' j ω) κ P :=
   (hXY.process_congr_right hY).process_congr_left hX
 
-/-- A stochastic process $(X_s)_{s \in S}$ is independent from a random variable $Y$ if
-for all $s_1, ..., s_p \in S$ the family $(X_{s_1}, ..., X_{s_p})$ is independent from $Y$. -/
+/-- A stochastic process $`(X_s)_{s \in S}` is independent from a random variable `Y` if
+for all $`s_1, ..., s_p \in S` the family $`(X_{s_1}, ..., X_{s_p})` is independent from `Y`. -/
 lemma IndepFun.process_indepFun {𝓧 : S → Type*} {𝓨 : Type*}
     [∀ i, MeasurableSpace (𝓧 i)] [MeasurableSpace 𝓨] {X : (i : S) → Ω → 𝓧 i}
     {Y : Ω → 𝓨} (hX : ∀ i, Measurable (X i)) (hY : Measurable Y)
@@ -116,8 +117,8 @@ lemma IndepFun.process_indepFun {𝓧 : S → Type*} {𝓨 : Type*}
   filter_upwards [(h I).measure_inter_preimage_eq_mul _ _ h1 ht] with ω hω
   rw [this, hω]
 
-/-- A stochastic process $(X_s)_{s \in S}$ is independent from a random variable $Y$ if
-for all $s_1, ..., s_p \in S$ the family $(X_{s_1}, ..., X_{s_p})$ is independent from $Y$.
+/-- A stochastic process $`(X_s)_{s \in S}` is independent from a random variable `Y` if
+for all $`s_1, ..., s_p \in S` the family $`(X_{s_1}, ..., X_{s_p})` is independent from `Y`.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.process_indepFun₀ {𝓧 : S → Type*} {𝓨 : Type*}
@@ -133,9 +134,9 @@ lemma IndepFun.process_indepFun₀ {𝓧 : S → Type*} {𝓨 : Type*}
     · exact Measure.ae_ae_of_ae_comp (hX i).ae_eq_mk
   exact fun i ↦ Measure.ae_ae_of_ae_comp (hX i).ae_eq_mk.symm
 
-/-- A random variable $X$ is independent from a stochastic process $(Y_s)_{s \in S}$  if
-for all $s_1, ..., s_p \in S$ the variable $Y$ is independent from the family
-$(X_{s_1}, ..., X_{s_p})$. -/
+/-- A random variable `X` is independent from a stochastic process $`(Y_s)_{s \in S}`  if
+for all $`s_1, ..., s_p \in S` the variable `Y` is independent from the family
+$`(X_{s_1}, ..., X_{s_p})`. -/
 lemma IndepFun.indepFun_process {𝓧 : Type*} {𝓨 : S → Type*}
     [MeasurableSpace 𝓧] [∀ i, MeasurableSpace (𝓨 i)] {X : Ω → 𝓧}
     {Y : (i : S) → Ω → 𝓨 i} (hX : Measurable X) (hY : ∀ i, Measurable (Y i))
@@ -144,9 +145,9 @@ lemma IndepFun.indepFun_process {𝓧 : Type*} {𝓨 : S → Type*}
     IndepFun X (fun ω i ↦ Y i ω) κ P :=
   (IndepFun.process_indepFun hY hX (fun I ↦ (h I).symm)).symm
 
-/-- A random variable $X$ is independent from a stochastic process $(Y_s)_{s \in S}$  if
-for all $s_1, ..., s_p \in S$ the variable $Y$ is independent from the family
-$(X_{s_1}, ..., X_{s_p})$.
+/-- A random variable `X` is independent from a stochastic process $`(Y_s)_{s \in S}`  if
+for all $`s_1, ..., s_p \in S` the variable `Y` is independent from the family
+$`(X_{s_1}, ..., X_{s_p})`.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.indepFun_process₀ {𝓧 : Type*} {𝓨 : S → Type*}
@@ -157,21 +158,21 @@ lemma IndepFun.indepFun_process₀ {𝓧 : Type*} {𝓨 : S → Type*}
     IndepFun X (fun ω i ↦ Y i ω) κ P :=
   (IndepFun.process_indepFun₀ hY hX (fun I ↦ (h I).symm)).symm
 
-/-- Two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S$ and $t_1, ..., t_q \in T$ the two families
-$(X_{s_1}, ..., X_{s_p})$ and $(Y_{t_1}, ..., Y_{t_q})$ are independent. -/
+/-- Two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S` and $`t_1, ..., t_q \in T` the two families
+$`(X_{s_1}, ..., X_{s_p})` and $`(Y_{t_1}, ..., Y_{t_q})` are independent. -/
 lemma IndepFun.process_indepFun_process {T : Type*} {𝓧 : S → Type*} {𝓨 : T → Type*}
     [∀ i, MeasurableSpace (𝓧 i)] [∀ j, MeasurableSpace (𝓨 j)] {X : (i : S) → Ω → 𝓧 i}
     {Y : (j : T) → Ω → 𝓨 j} (hX : ∀ i, Measurable (X i)) (hY : ∀ j, Measurable (Y j))
     (h : ∀ (I : Finset S) (J : Finset T),
       IndepFun (fun ω (i : I) ↦ X i ω) (fun ω (j : J) ↦ Y j ω) κ P) [IsZeroOrMarkovKernel κ] :
     IndepFun (fun ω i ↦ X i ω) (fun ω j ↦ Y j ω) κ P := by
-  refine IndepFun.process_indepFun hX (measurable_pi_lambda _ hY) fun I ↦ ?_
-  exact IndepFun.indepFun_process (measurable_pi_lambda _ fun _ ↦ hX _) hY fun J ↦ h I J
+  refine IndepFun.process_indepFun hX (.of_eval hY) fun I ↦ ?_
+  exact IndepFun.indepFun_process (.of_eval fun _ ↦ hX _) hY fun J ↦ h I J
 
-/-- Two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S$ and $t_1, ..., t_q \in T$ the two families
-$(X_{s_1}, ..., X_{s_p})$ and $(Y_{t_1}, ..., Y_{t_q})$ are independent.
+/-- Two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S` and $`t_1, ..., t_q \in T` the two families
+$`(X_{s_1}, ..., X_{s_p})` and $`(Y_{t_1}, ..., Y_{t_q})` are independent.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.process_indepFun_process₀ {T : Type*} {𝓧 : S → Type*} {𝓨 : T → Type*}
@@ -231,10 +232,10 @@ lemma iIndepFun.process_congr {T : S → Type*} {𝓧 : (i : S) → (j : T i) �
   refine Finset.prod_congr rfl fun i hi ↦ ?_
   rw [measure_congr ((ha2 i hi).preimage _)]
 
-/-- Stochastic processes $((X^s_t)_{t \in T_s})_{s \in S}$ are mutually independent if
-for all $s_1, ..., s_n$ and all $t^{s_i}_1, ..., t^{s_i}_{p_i}$ the families
-$(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
-(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})$ are mutually independent. -/
+/-- Stochastic processes $`((X^s_t)_{t \in T_s})_{s \in S}` are mutually independent if
+for all $`s_1, ..., s_n` and all $`t^{s_i}_1, ..., t^{s_i}_{p_i}` the families
+$`(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
+(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})` are mutually independent. -/
 lemma iIndepFun.iIndepFun_process {T : S → Type*} {𝓧 : (i : S) → (j : T i) → Type*}
     [∀ i j, MeasurableSpace (𝓧 i j)] {X : (i : S) → (j : T i) → Ω → 𝓧 i j}
     (hX : ∀ i j, Measurable (X i j))
@@ -266,17 +267,17 @@ lemma iIndepFun.iIndepFun_process {T : S → Type*} {𝓧 : (i : S) → (j : T i
     ext; simp
   have h' (i : I) (hi : i ∈ Finset.univ) :
       MeasurableSet <| (SetLike.coe Finset.univ).pi fun (j : J i) ↦ t i j :=
-    .pi (Finset.countable_toSet _) (fun _ _ ↦ ht _ i.2 _)
+    .pi (Finset.countable_toSet _) (fun _ _ ↦ ht _ i.property _)
   filter_upwards [(h I (fun i ↦ J i)).measure_inter_preimage_eq_mul _ _ .univ h',
     η_eq] with ω hω hη
   rw [this, ← hη, hω, ← I.prod_coe_sort]
   congrm ∏ _, κ ω ?_
   ext; simp
 
-/-- Stochastic processes $((X^s_t)_{t \in T_s})_{s \in S}$ are mutually independent if
-for all $s_1, ..., s_n$ and all $t^{s_i}_1, ..., t^{s_i}_{p_i}$ the families
-$(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
-(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})$ are mutually independent.
+/-- Stochastic processes $`((X^s_t)_{t \in T_s})_{s \in S}` are mutually independent if
+for all $`s_1, ..., s_n` and all $`t^{s_i}_1, ..., t^{s_i}_{p_i}` the families
+$`(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
+(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})` are mutually independent.
 
 This version only requires a.e.-measurability. -/
 lemma iIndepFun.iIndepFun_process₀ {T : S → Type*} {𝓧 : (i : S) → (j : T i) → Type*}
@@ -288,6 +289,18 @@ lemma iIndepFun.iIndepFun_process₀ {T : S → Type*} {𝓧 : (i : S) → (j : 
   refine process_congr ?_ (fun i j ↦ Measure.ae_ae_of_ae_comp (hX i j).ae_eq_mk.symm)
   refine iIndepFun_process (fun i j ↦ (hX i j).measurable_mk) fun I J ↦ ?_
   exact (h I J).process_congr (fun i j ↦ Measure.ae_ae_of_ae_comp (hX i j).ae_eq_mk)
+
+theorem iIndepFun.indepFun_set₀ {𝓧 : S → Type*} [∀ s, MeasurableSpace (𝓧 s)]
+    {X : (s : S) → Ω → 𝓧 s} {I J : Set S} (hIJ : Disjoint I J) (hX : iIndepFun X κ P)
+    (mX : ∀ s, AEMeasurable (X s) (κ ∘ₘ P)) :
+    IndepFun (fun ω (i : I) ↦ X i ω) (fun ω (j : J) ↦ X j ω) κ P := by
+  have h : IndepFun (fun ω (i : I) ↦ (mX i).mk (X i) ω)
+      (fun ω (j : J) ↦ (mX j).mk (X j) ω) κ P := by
+    refine iIndepFun.indepFun_set I J hIJ ?_ fun i ↦ (mX i).measurable_mk
+    exact hX.congr' fun i ↦ Measure.ae_ae_of_ae_comp (mX i).ae_eq_mk
+  refine IndepFun.process_congr h ?_ ?_
+  · exact fun i ↦ Measure.ae_ae_of_ae_comp (mX i).ae_eq_mk.symm
+  · exact fun j ↦ Measure.ae_ae_of_ae_comp (mX j).ae_eq_mk.symm
 
 end Kernel
 
@@ -325,8 +338,8 @@ lemma IndepFun.process_congr {𝓧 : S → Type*} {𝓨 : T → Type*}
     (fun ω i ↦ X' i ω) ⟂ᵢ[P] (fun ω j ↦ Y' j ω) :=
   Kernel.IndepFun.process_congr hXY (by simpa) (by simpa)
 
-/-- A stochastic process $(X_s)_{s \in S}$ is independent from a random variable $Y$ if
-for all $s_1, ..., s_p \in S$ the family $(X_{s_1}, ..., X_{s_p})$ is independent from $Y$. -/
+/-- A stochastic process $`(X_s)_{s \in S}` is independent from a random variable `Y` if
+for all $`s_1, ..., s_p \in S` the family $`(X_{s_1}, ..., X_{s_p})` is independent from `Y`. -/
 lemma IndepFun.process_indepFun {𝓧 : S → Type*} {𝓨 : Type*}
     [∀ i, MeasurableSpace (𝓧 i)] [MeasurableSpace 𝓨] {X : (i : S) → Ω → 𝓧 i}
     {Y : Ω → 𝓨} (hX : ∀ i, Measurable (X i)) (hY : Measurable Y)
@@ -334,8 +347,8 @@ lemma IndepFun.process_indepFun {𝓧 : S → Type*} {𝓨 : Type*}
     IndepFun (fun ω i ↦ X i ω) Y P :=
   Kernel.IndepFun.process_indepFun hX hY h
 
-/-- A stochastic process $(X_s)_{s \in S}$ is independent from a random variable $Y$ if
-for all $s_1, ..., s_p \in S$ the family $(X_{s_1}, ..., X_{s_p})$ is independent from $Y$.
+/-- A stochastic process $`(X_s)_{s \in S}` is independent from a random variable `Y` if
+for all $`s_1, ..., s_p \in S` the family $`(X_{s_1}, ..., X_{s_p})` is independent from `Y`.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.process_indepFun₀ {𝓧 : S → Type*} {𝓨 : Type*}
@@ -345,9 +358,9 @@ lemma IndepFun.process_indepFun₀ {𝓧 : S → Type*} {𝓨 : Type*}
     IndepFun (fun ω i ↦ X i ω) Y P :=
   Kernel.IndepFun.process_indepFun₀ (by simpa) (by simpa) h
 
-/-- A random variable $X$ is independent from a stochastic process $(Y_s)_{s \in S}$  if
-for all $s_1, ..., s_p \in S$ the variable $Y$ is independent from the family
-$(X_{s_1}, ..., X_{s_p})$. -/
+/-- A random variable `X` is independent from a stochastic process $`(Y_s)_{s \in S}`  if
+for all $`s_1, ..., s_p \in S` the variable `Y` is independent from the family
+$`(X_{s_1}, ..., X_{s_p})`. -/
 lemma IndepFun.indepFun_process {𝓧 : Type*} {𝓨 : S → Type*}
     [MeasurableSpace 𝓧] [∀ i, MeasurableSpace (𝓨 i)] {X : Ω → 𝓧}
     {Y : (i : S) → Ω → 𝓨 i} (hX : Measurable X) (hY : ∀ i, Measurable (Y i))
@@ -355,9 +368,9 @@ lemma IndepFun.indepFun_process {𝓧 : Type*} {𝓨 : S → Type*}
     IndepFun X (fun ω i ↦ Y i ω) P :=
   Kernel.IndepFun.indepFun_process hX hY h
 
-/-- A random variable $X$ is independent from a stochastic process $(Y_s)_{s \in S}$  if
-for all $s_1, ..., s_p \in S$ the variable $Y$ is independent from the family
-$(X_{s_1}, ..., X_{s_p})$.
+/-- A random variable `X` is independent from a stochastic process $`(Y_s)_{s \in S}`  if
+for all $`s_1, ..., s_p \in S` the variable `Y` is independent from the family
+$`(X_{s_1}, ..., X_{s_p})`.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.indepFun_process₀ {𝓧 : Type*} {𝓨 : S → Type*}
@@ -367,9 +380,9 @@ lemma IndepFun.indepFun_process₀ {𝓧 : Type*} {𝓨 : S → Type*}
     IndepFun X (fun ω i ↦ Y i ω) P :=
   Kernel.IndepFun.indepFun_process₀ (by simpa) (by simpa) h
 
-/-- Two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S$ and $t_1, ..., t_q \in T$ the two families
-$(X_{s_1}, ..., X_{s_p})$ and $(Y_{t_1}, ..., Y_{t_q})$ are independent. -/
+/-- Two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S` and $`t_1, ..., t_q \in T` the two families
+$`(X_{s_1}, ..., X_{s_p})` and $`(Y_{t_1}, ..., Y_{t_q})` are independent. -/
 lemma IndepFun.process_indepFun_process {T : Type*} {𝓧 : S → Type*} {𝓨 : T → Type*}
     [∀ i, MeasurableSpace (𝓧 i)] [∀ j, MeasurableSpace (𝓨 j)] {X : (i : S) → Ω → 𝓧 i}
     {Y : (j : T) → Ω → 𝓨 j} (hX : ∀ i, Measurable (X i)) (hY : ∀ j, Measurable (Y j))
@@ -378,9 +391,9 @@ lemma IndepFun.process_indepFun_process {T : Type*} {𝓧 : S → Type*} {𝓨 :
     IndepFun (fun ω i ↦ X i ω) (fun ω j ↦ Y j ω) P :=
   Kernel.IndepFun.process_indepFun_process hX hY h
 
-/-- Two stochastic processes $(X_s)_{s \in S}$ and $(Y_t)_{t \in T}$ are independent if
-for all $s_1, ..., s_p \in S$ and $t_1, ..., t_q \in T$ the two families
-$(X_{s_1}, ..., X_{s_p})$ and $(Y_{t_1}, ..., Y_{t_q})$ are independent.
+/-- Two stochastic processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}` are independent if
+for all $`s_1, ..., s_p \in S` and $`t_1, ..., t_q \in T` the two families
+$`(X_{s_1}, ..., X_{s_p})` and $`(Y_{t_1}, ..., Y_{t_q})` are independent.
 
 This version only requires a.e.-measurability. -/
 lemma IndepFun.process_indepFun_process₀ {T : Type*} {𝓧 : S → Type*} {𝓨 : T → Type*}
@@ -402,10 +415,10 @@ lemma iIndepFun.process_congr {T : S → Type*} {𝓧 : (i : S) → (j : T i) �
     iIndepFun (fun i ω j ↦ X' i j ω) P :=
   Kernel.iIndepFun.process_congr h1 (by simpa)
 
-/-- Stochastic processes $((X^s_t)_{t \in T_s})_{s \in S}$ are mutually independent if
-for all $s_1, ..., s_n$ and all $t^{s_i}_1, ..., t^{s_i}_{p_i}$ the families
-$(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
-(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})$ are mutually independent. -/
+/-- Stochastic processes $`((X^s_t)_{t \in T_s})_{s \in S}` are mutually independent if
+for all $`s_1, ..., s_n` and all $`t^{s_i}_1, ..., t^{s_i}_{p_i}` the families
+$`(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
+(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})` are mutually independent. -/
 lemma iIndepFun.iIndepFun_process {T : S → Type*} {𝓧 : (i : S) → (j : T i) → Type*}
     [∀ i j, MeasurableSpace (𝓧 i j)] {X : (i : S) → (j : T i) → Ω → 𝓧 i j}
     (hX : ∀ i j, Measurable (X i j))
@@ -413,10 +426,10 @@ lemma iIndepFun.iIndepFun_process {T : S → Type*} {𝓧 : (i : S) → (j : T i
     iIndepFun (fun i ω j ↦ X i j ω) P :=
   Kernel.iIndepFun.iIndepFun_process hX h
 
-/-- Stochastic processes $((X^s_t)_{t \in T_s})_{s \in S}$ are mutually independent if
-for all $s_1, ..., s_n$ and all $t^{s_i}_1, ..., t^{s_i}_{p_i}$ the families
-$(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
-(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})$ are mutually independent.
+/-- Stochastic processes $`((X^s_t)_{t \in T_s})_{s \in S}` are mutually independent if
+for all $`s_1, ..., s_n` and all $`t^{s_i}_1, ..., t^{s_i}_{p_i}` the families
+$`(X^{s_1}_{t^{s_1}_1}, ..., X^{s_1}_{t^{s_1}_{p_1}}), ...,
+(X^{s_n}_{t^{s_n}_1}, ..., X^{s_n}_{t^{s_n}_{p_n}})` are mutually independent.
 
 This version only requires a.e.-measurability. -/
 lemma iIndepFun.iIndepFun_process₀ {T : S → Type*} {𝓧 : (i : S) → (j : T i) → Type*}
@@ -425,5 +438,16 @@ lemma iIndepFun.iIndepFun_process₀ {T : S → Type*} {𝓧 : (i : S) → (j : 
     (h : ∀ (I : Finset S) (J : (i : I) → Finset (T i)), iIndepFun (fun i ω (j : J i) ↦ X i j ω) P) :
     iIndepFun (fun i ω j ↦ X i j ω) P :=
   Kernel.iIndepFun.iIndepFun_process₀ (by simpa) h
+
+theorem iIndepFun.indepFun_set₀ {𝓧 : S → Type*} [∀ s, MeasurableSpace (𝓧 s)]
+    {X : (s : S) → Ω → 𝓧 s} {I J : Set S} (hIJ : Disjoint I J) (hX : iIndepFun X P)
+    (mX : ∀ s, AEMeasurable (X s) P) :
+    (fun ω (i : I) ↦ X i ω) ⟂ᵢ[P] (fun ω (j : J) ↦ X j ω) := by
+  have h : (fun ω (i : I) ↦ (mX i).mk (X i) ω) ⟂ᵢ[P] (fun ω (j : J) ↦ (mX j).mk (X j) ω) := by
+    refine iIndepFun.indepFun_set I J hIJ ?_ fun i ↦ (mX i).measurable_mk
+    exact hX.congr fun i ↦ (mX i).ae_eq_mk
+  refine IndepFun.process_congr h ?_ ?_
+  · exact fun i ↦ (mX i).ae_eq_mk.symm
+  · exact fun j ↦ (mX j).ae_eq_mk.symm
 
 end ProbabilityTheory

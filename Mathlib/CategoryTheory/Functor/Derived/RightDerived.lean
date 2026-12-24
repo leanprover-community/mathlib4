@@ -26,14 +26,13 @@ along the localization functor `L`.
 
 ## TODO
 
-- refactor `Functor.rightDerived` (and `Functor.leftDerived`) when the necessary
+* refactor `Functor.rightDerived` (and `Functor.leftDerived`) when the necessary
   material enters mathlib: derived categories, injective/projective derivability
   structures, existence of derived functors from derivability structures.
 
 ## References
 
 * https://ncatlab.org/nlab/show/derived+functor
-
 -/
 
 @[expose] public section
@@ -42,8 +41,7 @@ namespace CategoryTheory
 
 namespace Functor
 
-variable {C C' D D' H H' : Type _} [Category* C] [Category* C']
-  [Category* D] [Category* D'] [Category* H] [Category* H']
+variable {C D H H' : Type _} [Category* C] [Category* D] [Category* H] [Category* H']
   (RF RF' RF'' : D ⥤ H) {F F' F'' : C ⥤ H} (e : F ≅ F') {L : C ⥤ D}
   (α : F ⟶ L ⋙ RF) (α' : F' ⟶ L ⋙ RF') (α'' : F'' ⟶ L ⋙ RF'') (α'₂ : F ⟶ L ⋙ RF')
   (W : MorphismProperty C)

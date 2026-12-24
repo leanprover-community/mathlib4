@@ -5,9 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Ring.Pointwise.Set
-public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Ring.InjSurj
+public import Mathlib.Algebra.Ring.Pointwise.Set
 
 /-!
 # Pointwise operations of sets in a ring
@@ -27,7 +27,7 @@ assert_not_exists MulAction
 open scoped Pointwise
 
 namespace Finset
-variable {α β : Type*}
+variable {α : Type*}
 
 /-- `Finset α` has distributive negation if `α` has. -/
 @[instance_reducible]
@@ -44,11 +44,11 @@ variable [DecidableEq α] [Distrib α] (s t u : Finset α)
 Note that `Finset α` is not a `Distrib` because `s * t + s * u` has cross terms that `s * (t + u)`
 lacks.
 
-```lean
--- {10, 16, 18, 20, 8, 9}
+```code lean
+-- {8, 9, 10, 16, 18, 20}
 #eval {1, 2} * ({3, 4} + {5, 6} : Finset ℕ)
 
--- {10, 11, 12, 13, 14, 15, 16, 18, 20, 8, 9}
+-- {8, 15, 9, 10, 11, 12, 16, 13, 14, 18, 20}
 #eval ({1, 2} : Finset ℕ) * {3, 4} + {1, 2} * {5, 6}
 ```
 -/
