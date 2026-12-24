@@ -297,19 +297,17 @@ theorem AlgEquiv.isComplete_fixingSubgroup (E : IntermediateField K L) [FinTrdeg
     unfold S
     rw [Polynomial.mem_rootSet_of_ne hp0]
     unfold p
-    apply ((suE.symm : L →+* L).comp (τE : L →+* L)).injective
+    apply (suE.symm.toRingHom.comp τE.toRingHom).injective
     have h : (algebraMap Eu L).comp (RingHom.id Eu) =
-        ((suE.symm : L →+* L).comp (τE : L →+* L)).comp (algebraMap Eu L) := by
+        (suE.symm.toRingHom.comp τE.toRingHom).comp (algebraMap Eu L) := by
       refine RingHom.ext fun c => ?_
       obtain ⟨c, hc⟩ := c
-      induction hc using IntermediateField.adjoin_induction with
-      | mem c hc =>
-        simp [AlgEquiv.eq_symm_apply, suE, τE,
-          (hsu c hc).symm.trans (hτ c (Set.mem_union_left _ hc))]
-      | algebraMap c => simpa using ((τE.trans suE.symm).commutes c).symm
-      | add _ _ _ _ ihl ihr => simpa using congrArg₂ (· + ·) ihl ihr
-      | inv _ _ ih => simpa using congrArg (·⁻¹) ih
-      | mul _ _ _ _ ihl ihr => simpa using congrArg₂ (· * ·) ihl ihr
+      suffices h : τE c = suE c by simp [h]
+      rw [← AlgEquiv.toAlgHom_apply, ← AlgEquiv.toAlgHom_apply, ← AlgHom.mem_fieldEqualizer]
+      revert c hc
+      rw [← IsMemLE.le_iff_mem_imp_mem, IntermediateField.adjoin_le_iff]
+      intro c hc
+      exact (hτ c (Set.mem_union_left S hc)).symm.trans (hsu c hc)
     rw [hττE, map_zero, Polynomial.map_aeval_eq_aeval_map h]
     simp
   refine ⟨E.fixingSubgroupEquiv.symm σ, (E.fixingSubgroupEquiv.symm σ).prop, fun U hU => ?_⟩
