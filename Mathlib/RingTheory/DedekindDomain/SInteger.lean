@@ -36,7 +36,7 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * `Set.unitEquivUnitsInteger`: `S`-units are units of `S`-integers.
 * `Set.integer_empty`: `∅`-integers is the usual ring of integers.
 * `Set.unit_empty`: The group of `∅`-units is the usual group of units.
-* `Set.unit_eq_ker'`: The group of `S`-units is the kernel of a map to a product.
+* `Set.unit_eq_ker`: The group of `S`-units is the kernel of a map to a product.
 * A pair of unnamed instances that say that the `S`-units are finitely generated when `S` is finite
   and `Rˣ` is finitely generated.
 
@@ -104,16 +104,12 @@ lemma integerSubmonoid_univ : (univ : Set (HeightOneSpectrum R)).integerSubmonoi
 variable (R) in
 lemma integerSubmonoid_empty :
     (∅ : Set (HeightOneSpectrum R)).integerSubmonoid = IsUnit.submonoid R := by
-  ext x
-  rw [mem_integerSubmonoid_iff, IsUnit.mem_submonoid_iff]
-  refine ⟨fun ⟨h, hx⟩ ↦ ?_,
-    fun hx ↦ ⟨fun v _ ↦ v.asIdeal.notMem_of_isUnit hx, hx.mem_nonZeroDivisors⟩⟩
-  by_contra hu
+  nontriviality R
+  refine Submonoid.ext fun x ↦ mem_integerSubmonoid_iff _ |>.trans <|
+    ⟨fun ⟨h, hx⟩ ↦ of_not_not fun hu ↦ ?_,
+      fun hx ↦ ⟨fun v _ ↦ v.asIdeal.notMem_of_isUnit hx, hx.mem_nonZeroDivisors⟩⟩
   obtain ⟨m, hm, hxm⟩ := exists_max_ideal_of_mem_nonunits hu
-  have : Nontrivial R := ⟨x, 1, fun h' ↦ hu <| h' ▸ isUnit_one⟩
-  refine h ⟨m, hm.isPrime, ?_⟩ (notMem_empty _) hxm
-  rintro rfl
-  exact nonZeroDivisors.ne_zero hx hxm
+  exact h ⟨m, hm.isPrime, m.ne_bot_iff.mpr ⟨x, hxm, nonZeroDivisors.ne_zero hx⟩⟩ id hxm
 
 @[simp]
 lemma integerSubmonoid_compl_singleton (P : HeightOneSpectrum R) :
@@ -143,7 +139,7 @@ theorem integer_eq :
     (S.integer K).toSubring = ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring :=
   SetLike.ext' <| by ext; simp
 
-theorem mem_integers_iff (x : K) : x ∈ S.integer K ↔ ∀ v ∉ S, v.valuation K x ≤ 1 := .rfl
+theorem mem_integer_iff (x : K) : x ∈ S.integer K ↔ ∀ v ∉ S, v.valuation K x ≤ 1 := .rfl
 
 theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K x ≤ 1 :=
@@ -156,7 +152,8 @@ lemma integer_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.integer K �
 
 variable (R) in
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
-@[simp] lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
+@[simp]
+lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
   ext
   tauto
 
@@ -166,7 +163,8 @@ alias _root_.IsDedekindDomain.integer_univ := integer_univ
 variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
 just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
-@[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ :=
+@[simp]
+lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ :=
   eq_bot_iff.mpr fun x hx ↦ HeightOneSpectrum.mem_integers_of_valuation_le_one K x (hx · id)
 
 @[deprecated (since := "2026-12-23")]
@@ -270,7 +268,8 @@ def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
   map_mul' _ _ := by ext; rfl
 
 variable (R) in
-@[simp] lemma unit_univ : (univ : Set (HeightOneSpectrum R)).unit K = ⊤ := by
+@[simp]
+lemma unit_univ : (univ : Set (HeightOneSpectrum R)).unit K = ⊤ := by
   ext
   simp [mem_unit_iff]
 
