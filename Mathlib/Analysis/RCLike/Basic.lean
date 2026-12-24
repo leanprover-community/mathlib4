@@ -267,11 +267,14 @@ instance (priority := 100) charZero_rclike : CharZero K :=
 
 @[rclike_simps, norm_cast]
 lemma ofReal_expect {α : Type*} (s : Finset α) (f : α → ℝ) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : K) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
   map_expect (algebraMap ..) ..
 
 @[norm_cast]
 lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :
-    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i := map_balance (algebraMap ..) ..
+    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
+  map_balance (algebraMap ..) ..
 
 @[simp] lemma ofReal_comp_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     ofReal ∘ balance f = balance (ofReal ∘ f : ι → K) := funext <| ofReal_balance _
@@ -1486,7 +1489,7 @@ instance (priority := 100) (𝕜 : Type*) [h : RCLike 𝕜] : IsRCLikeNormedFiel
 /-- A copy of an `RCLike` field in which the `NormedField` field is adjusted to be become defeq
 to a propeq one. -/
 @[instance_reducible]
-noncomputable def RCLike.copy_of_normedField {𝕜 : Type*} (h : RCLike 𝕜) (hk : NormedField 𝕜)
+noncomputable def RCLike.copyOfNormedField {𝕜 : Type*} (h : RCLike 𝕜) (hk : NormedField 𝕜)
     (h'' : hk = h.toNormedField) : RCLike 𝕜 where
   __ := hk
   toPartialOrder := h.toPartialOrder
@@ -1527,13 +1530,16 @@ noncomputable def RCLike.copy_of_normedField {𝕜 : Type*} (h : RCLike 𝕜) (h
   mul_im_I_ax := by subst h''; exact h.mul_im_I_ax
   le_iff_re_im := by subst h''; exact h.le_iff_re_im
 
+@[deprecated (since := "2026-12-21")]
+alias RCLike.copy_of_normedField := RCLike.copyOfNormedField
+
 /-- Given a normed field `𝕜` satisfying `IsRCLikeNormedField 𝕜`, build an associated `RCLike 𝕜`
 structure on `𝕜` which is definitionally compatible with the given normed field structure. -/
 @[instance_reducible]
 noncomputable def IsRCLikeNormedField.rclike (𝕜 : Type*)
     [hk : NormedField 𝕜] [h : IsRCLikeNormedField 𝕜] : RCLike 𝕜 := by
   choose p hp using h.out
-  exact p.copy_of_normedField hk hp
+  exact p.copyOfNormedField hk hp
 
 end
 

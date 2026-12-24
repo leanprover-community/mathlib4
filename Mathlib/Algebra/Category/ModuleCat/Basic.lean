@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2019 Robert A. Spencer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert A. Spencer, Markus Himmel
+Authors: Robert A. Spencer, Julia Himmel
 -/
 module
 
@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
-
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 /-!
 # The category of `R`-modules
@@ -71,7 +69,7 @@ instance : CoeSort (ModuleCat.{v} R) (Type v) :=
 
 attribute [coe] ModuleCat.carrier
 
-/-- The object in the category of R-algebras associated to a type equipped with the appropriate
+/-- The object in the category of R-modules associated to a type equipped with the appropriate
 typeclasses. This is the preferred way to construct a term of `ModuleCat R`. -/
 abbrev of (X : Type v) [AddCommGroup X] [Module R X] : ModuleCat.{v} R :=
   ⟨X⟩
