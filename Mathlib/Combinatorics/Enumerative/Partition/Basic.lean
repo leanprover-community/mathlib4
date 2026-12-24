@@ -256,6 +256,10 @@ theorem oddCountDistincts_union_evenCountDistincts (n : ℕ) :
   ext x
   grind [mem_oddCountDistincts, mem_evenCountDistincts, mem_distincts]
 
+theorem disjoint_oddCountDistincts_evenCountDistincts (n : ℕ) :
+    Disjoint (oddCountDistincts n) (evenCountDistincts n) := by
+  grind [Finset.disjoint_iff_ne, mem_oddCountDistincts, mem_evenCountDistincts]
+
 /-- If `1 ≤ a` and `a ≤ n`, partitions of `n` containing `a` as a part are equivalent to
 partitions of `n - a`. The forward map removes one occurrence of `a`, and the inverse adds `a` as
 a part. -/
