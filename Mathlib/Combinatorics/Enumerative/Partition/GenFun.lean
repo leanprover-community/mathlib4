@@ -91,8 +91,7 @@ theorem genFunDistincts_eq_genFun (f : ℕ → R) :
   refine sum_of_injOn id (Set.injOn_id _) (by simp) (fun p _ hp ↦ ?_) (fun p hp ↦ ?_)
   · obtain ⟨i, hi⟩ : ∃ i, 1 < p.parts.count i := by
       simpa [Multiset.nodup_iff_count_le_one] using hp
-    refine prod_eq_zero (i := i) ?_ (by simp [hi.ne'])
-    simpa using Multiset.one_le_count_iff_mem.mp hi.le
+    exact prod_eq_zero (i := i) (by simp [← Multiset.count_pos, hi.pos]) (by simp [hi.ne'])
   · simp_all +contextual [Finsupp.prod, prod_eq_multiset_prod, Multiset.Nodup.dedup,
       Multiset.count_eq_one_of_mem]
 
@@ -110,7 +109,7 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   norm_cast
   grind
 
-/--Term for part `i` of the generating function associated with character `f(i, c)` for partition
+/-- Term for part `i` of the generating function associated with character `f(i, c)` for partition
 functions. -/
 def genFunTerm (f : ℕ → ℕ → R) (i : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ if n ≠ 0 ∧ i ∣ n then f i (n / i) else 0

@@ -253,8 +253,7 @@ theorem mem_evenCountDistincts {n : ℕ} {p : n.Partition} :
 @[simp]
 theorem oddCountDistincts_union_evenCountDistincts (n : ℕ) :
     oddCountDistincts n ∪ evenCountDistincts n = distincts n := by
-  ext x
-  grind [mem_oddCountDistincts, mem_evenCountDistincts, mem_distincts]
+  grind [oddCountDistincts, evenCountDistincts]
 
 theorem disjoint_oddCountDistincts_evenCountDistincts (n : ℕ) :
     Disjoint (oddCountDistincts n) (evenCountDistincts n) := by
