@@ -312,13 +312,13 @@ theorem IsCyclic.unique_npow_zmod (ha : ∀ x : α, x ∈ zpowers a) (x : α) :
 alias IsCyclic.unique_zpow_zmod := IsCyclic.unique_npow_zmod
 
 @[to_additive]
-lemma IsCyclic.powers_bijective {g : α} (h : Subgroup.zpowers g = ⊤) :
-    Function.Bijective fun (x : Finset.range (Fintype.card α)) ↦ g ^ (↑x : ℕ) := by
+lemma IsCyclic.powers_bijective {g : α} (h : zpowers g = ⊤) :
+    Function.Bijective fun (x : Fin (Fintype.card α)) ↦ g ^ (↑x : ℕ) := by
   refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun a b h1 ↦ ?_, ?_⟩
   · simp only [pow_inj_mod, orderOf_eq_card_of_zpowers_eq_top h, Nat.card_eq_fintype_card] at h1
     repeat rw [Nat.mod_eq_of_lt (by grind)] at h1
-    exact SetLike.coe_eq_coe.mp h1
-  · rw [Nat.card_eq_finsetCard, Finset.card_range, Fintype.card_eq_nat_card]
+    exact Fin.eq_of_val_eq h1
+  · rw [Nat.card_fin (Fintype.card α), Fintype.card_eq_nat_card]
 
 variable [DecidableEq α]
 
