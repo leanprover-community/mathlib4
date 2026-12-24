@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Topology.UniformSpace.Separation
 
 /-!
 # Uniform approximation
@@ -36,17 +35,17 @@ open Filter SetRel Set Uniform
 
 open scoped Topology Uniformity
 
-variable {α β ι : Type*} [TopologicalSpace α] [UniformSpace β]
-variable {F : ι → α → β} {f : α → β} {s : Set α} {x : α} {p : Filter ι} {g : ι → α}
+variable {X Y ι : Type*} [TopologicalSpace X] [UniformSpace Y]
+variable {F : ι → X → Y} {f : X → Y} {s : Set X} {x : X} {p : Filter ι} {g : ι → X}
 
 /-- A function which can be locally uniformly approximated by functions which are continuous
 within a set at a point is continuous within this set at this point. -/
 theorem continuousWithinAt_of_locally_uniform_approx_of_continuousWithinAt (hx : x ∈ s)
-    (L : ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝[s] x, ∃ F : α → β, ContinuousWithinAt F s x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
+    (L : ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝[s] x, ∃ F : X → Y, ContinuousWithinAt F s x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
     ContinuousWithinAt f s x := by
   refine Uniform.continuousWithinAt_iff'_left.2 fun u₀ hu₀ => ?_
-  obtain ⟨u₁, h₁, u₁₀⟩ : ∃ u ∈ 𝓤 β, u ○ u ⊆ u₀ := comp_mem_uniformity_sets hu₀
-  obtain ⟨u₂, h₂, hsymm, u₂₁⟩ : ∃ u ∈ 𝓤 β, (∀ {a b}, (a, b) ∈ u → (b, a) ∈ u) ∧ u ○ u ⊆ u₁ :=
+  obtain ⟨u₁, h₁, u₁₀⟩ : ∃ u ∈ 𝓤 Y, u ○ u ⊆ u₀ := comp_mem_uniformity_sets hu₀
+  obtain ⟨u₂, h₂, hsymm, u₂₁⟩ : ∃ u ∈ 𝓤 Y, (∀ {a b}, (a, b) ∈ u → (b, a) ∈ u) ∧ u ○ u ⊆ u₁ :=
     comp_symm_of_uniformity h₁
   rcases L u₂ h₂ with ⟨t, tx, F, hFc, hF⟩
   have A : ∀ᶠ y in 𝓝[s] x, (f y, F y) ∈ u₂ := Eventually.mono tx hF
@@ -60,7 +59,7 @@ theorem continuousWithinAt_of_locally_uniform_approx_of_continuousWithinAt (hx :
 /-- A function which can be locally uniformly approximated by functions which are continuous at
 a point is continuous at this point. -/
 theorem continuousAt_of_locally_uniform_approx_of_continuousAt
-    (L : ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝 x, ∃ F, ContinuousAt F x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
+    (L : ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝 x, ∃ F, ContinuousAt F x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
     ContinuousAt f x := by
   rw [← continuousWithinAt_univ]
   apply continuousWithinAt_of_locally_uniform_approx_of_continuousWithinAt (mem_univ _) _
@@ -69,7 +68,7 @@ theorem continuousAt_of_locally_uniform_approx_of_continuousAt
 /-- A function which can be locally uniformly approximated by functions which are continuous
 on a set is continuous on this set. -/
 theorem continuousOn_of_locally_uniform_approx_of_continuousWithinAt
-    (L : ∀ x ∈ s, ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝[s] x, ∃ F,
+    (L : ∀ x ∈ s, ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝[s] x, ∃ F,
       ContinuousWithinAt F s x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
     ContinuousOn f s := fun x hx =>
   continuousWithinAt_of_locally_uniform_approx_of_continuousWithinAt hx (L x hx)
@@ -77,20 +76,20 @@ theorem continuousOn_of_locally_uniform_approx_of_continuousWithinAt
 /-- A function which can be uniformly approximated by functions which are continuous on a set
 is continuous on this set. -/
 theorem continuousOn_of_uniform_approx_of_continuousOn
-    (L : ∀ u ∈ 𝓤 β, ∃ F, ContinuousOn F s ∧ ∀ y ∈ s, (f y, F y) ∈ u) : ContinuousOn f s :=
+    (L : ∀ u ∈ 𝓤 Y, ∃ F, ContinuousOn F s ∧ ∀ y ∈ s, (f y, F y) ∈ u) : ContinuousOn f s :=
   continuousOn_of_locally_uniform_approx_of_continuousWithinAt fun _x hx u hu =>
     ⟨s, self_mem_nhdsWithin, (L u hu).imp fun _F hF => ⟨hF.1.continuousWithinAt hx, hF.2⟩⟩
 
 /-- A function which can be locally uniformly approximated by continuous functions is continuous. -/
 theorem continuous_of_locally_uniform_approx_of_continuousAt
-    (L : ∀ x : α, ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝 x, ∃ F, ContinuousAt F x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
+    (L : ∀ x : X, ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝 x, ∃ F, ContinuousAt F x ∧ ∀ y ∈ t, (f y, F y) ∈ u) :
     Continuous f :=
   continuous_iff_continuousAt.2 fun x =>
     continuousAt_of_locally_uniform_approx_of_continuousAt (L x)
 
 /-- A function which can be uniformly approximated by continuous functions is continuous. -/
 theorem continuous_of_uniform_approx_of_continuous
-    (L : ∀ u ∈ 𝓤 β, ∃ F, Continuous F ∧ ∀ y, (f y, F y) ∈ u) : Continuous f :=
+    (L : ∀ u ∈ 𝓤 Y, ∃ F, Continuous F ∧ ∀ y, (f y, F y) ∈ u) : Continuous f :=
   continuousOn_univ.mp <|
     continuousOn_of_uniform_approx_of_continuousOn <| by
       simpa [continuousOn_univ] using L
@@ -128,6 +127,79 @@ protected theorem TendstoUniformly.continuous (h : TendstoUniformly F f p)
     (hc : ∃ᶠ n in p, Continuous (F n)) : Continuous f :=
   h.tendstoLocallyUniformly.continuous hc
 
+/-- Let `F i` and `G i` be two families of functions
+from a topological space to a separated uniform space.
+Suppose that they converge uniformly on a compact set `s`
+to functions `f` and `g`, respectively.
+
+If `F i` and `G i` are continuous on `s` frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x ∈ s`,
+then eventually along `p`, `F i x ≠ G i x` for all `x ∈ s`.
+
+See also `TendstoUniformlyOn.eventually_forall_ne` for the case of `G i x = g x`. -/
+theorem TendstoUniformlyOn.eventually_forall_ne₂ [T0Space Y] {F G : ι → X → Y} {f g : X → Y}
+    (hs : IsCompact s)
+    (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s)
+    (hFc : ∃ᶠ n in p, ContinuousOn (F n) s) (hGc : ∃ᶠ n in p, ContinuousOn (G n) s)
+    (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x ∈ s, F n x ≠ G n x := by
+  rcases (hF.continuousOn hFc).exists_mem_uniformity_basis_of_forall_ne
+    (basis_sets _).comp_uniformity hs (hG.continuousOn hGc) hne
+    with ⟨U, hU, hfgU⟩
+  filter_upwards [hF U hU, hG _ (symmetrize_mem_uniformity hU)] with i hFi hGi x hx hFG
+  exact hfgU x hx ⟨F i x, hFi x hx, hFG ▸ (hGi x hx).2⟩
+
+/-- Let `F i` be a family of functions from a topological space to a separated uniform space.
+Suppose that this family converges uniformly on a compact set `s` to function `f`.
+
+If `F i` is continuous on `s` frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x ∈ s`,
+then eventually along `p`, `F i x ≠ g x` for all `x ∈ s`.
+
+See also `TendstoUniformlyOn.eventually_forall_ne₂`
+for a version with another family of function that converges to `g`. -/
+theorem TendstoUniformlyOn.eventually_forall_ne [T0Space Y] {g : X → Y}
+    (hs : IsCompact s)
+    (hF : TendstoUniformlyOn F f p s) (hFc : ∃ᶠ n in p, ContinuousOn (F n) s)
+    (hgc : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x ∈ s, F n x ≠ g x :=
+  have := hFc.neBot
+  hF.eventually_forall_ne₂ hs .const_left hFc (.of_forall fun _ ↦ hgc) hne
+
+/-- Let `F i` and `G i` be two families of functions
+from a compact topological space to a separated uniform space.
+Suppose that they converge uniformly to functions `f` and `g`, respectively.
+
+If `F i` and `G i` are continuous frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x`,
+then eventually along `p`, `F i x ≠ G i x` for all `x`.
+
+See also `TendstoUniformly.eventually_forall_ne` for the case of `G i x = g x`. -/
+theorem TendstoUniformly.eventually_forall_ne₂ [CompactSpace X] [T0Space Y]
+    {F G : ι → X → Y} {f g : X → Y}
+    (hF : TendstoUniformly F f p) (hG : TendstoUniformly G g p)
+    (hFc : ∃ᶠ n in p, Continuous (F n)) (hGc : ∃ᶠ n in p, Continuous (G n))
+    (hne : ∀ x, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x, F n x ≠ G n x := by
+  simp only [← tendstoUniformlyOn_univ, ← continuousOn_univ] at *
+  simpa using hF.eventually_forall_ne₂ isCompact_univ hG hFc hGc fun x _ ↦ hne x
+
+/-- Let `F i` be a family of functions
+from a compact topological space to a separated uniform space.
+Suppose that this family converges uniformly to function `f`.
+
+If `F i` is continuous frequently along a filter `p` on the index type and `f x ≠ g x` for all `x`,
+then eventually along `p`, `F i x ≠ g x` for all `x`.
+
+See also `TendstoUniformly.eventually_forall_ne₂`
+for a version with another family of function that converges to `g`. -/
+theorem TendstoUniformly.eventually_forall_ne [CompactSpace X] [T0Space Y] {g : X → Y}
+    (hF : TendstoUniformly F f p) (hFc : ∃ᶠ n in p, Continuous (F n))
+    (hgc : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x, F n x ≠ g x :=
+  have := hFc.neBot
+  hF.eventually_forall_ne₂ .const_left hFc (.of_forall fun _ ↦ hgc) hne
+
 /-!
 ### Composing limits under uniform convergence
 
@@ -141,10 +213,10 @@ which is continuous at `x` within `s`, and `gₙ` tends to `x` within `s`, then 
 to `f x`. -/
 theorem tendsto_comp_of_locally_uniform_limit_within (h : ContinuousWithinAt f s x)
     (hg : Tendsto g p (𝓝[s] x))
-    (hunif : ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝[s] x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u) :
+    (hunif : ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝[s] x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u) :
     Tendsto (fun n => F n (g n)) p (𝓝 (f x)) := by
   refine Uniform.tendsto_nhds_right.2 fun u₀ hu₀ => ?_
-  obtain ⟨u₁, h₁, u₁₀⟩ : ∃ u ∈ 𝓤 β, u ○ u ⊆ u₀ := comp_mem_uniformity_sets hu₀
+  obtain ⟨u₁, h₁, u₁₀⟩ : ∃ u ∈ 𝓤 Y, u ○ u ⊆ u₀ := comp_mem_uniformity_sets hu₀
   rcases hunif u₁ h₁ with ⟨s, sx, hs⟩
   have A : ∀ᶠ n in p, g n ∈ s := hg sx
   have B : ∀ᶠ n in p, (f x, f (g n)) ∈ u₁ := hg (Uniform.continuousWithinAt_iff'_right.1 h h₁)
@@ -153,7 +225,7 @@ theorem tendsto_comp_of_locally_uniform_limit_within (h : ContinuousWithinAt f s
 /-- If `Fₙ` converges locally uniformly on a neighborhood of `x` to a function `f` which is
 continuous at `x`, and `gₙ` tends to `x`, then `Fₙ (gₙ)` tends to `f x`. -/
 theorem tendsto_comp_of_locally_uniform_limit (h : ContinuousAt f x) (hg : Tendsto g p (𝓝 x))
-    (hunif : ∀ u ∈ 𝓤 β, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u) :
+    (hunif : ∀ u ∈ 𝓤 Y, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u) :
     Tendsto (fun n => F n (g n)) p (𝓝 (f x)) := by
   rw [← continuousWithinAt_univ] at h
   rw [← nhdsWithin_univ] at hunif hg
@@ -187,13 +259,13 @@ theorem TendstoUniformly.tendsto_comp (h : TendstoUniformly F f p) (hf : Continu
 ### Uniform approximation and limit of uniformly continuous functions.
 -/
 section UniformContinuous
-variable {α β ι : Type*} [UniformSpace α] [UniformSpace β]
-variable {F : ι → α → β} {f : α → β} {s : Set α} {p : Filter ι}
+variable {X Y ι : Type*} [UniformSpace X] [UniformSpace Y]
+variable {F : ι → X → Y} {f : X → Y} {s : Set X} {p : Filter ι}
 
 /-- A function which can be uniformly approximated by functions which are uniformly continuous on a
 set is uniformly continuous on this set. -/
 theorem uniformContinuousOn_of_uniform_approx_of_uniformContinuousOn
-    (h : ∀ u ∈ 𝓤 β, ∃ F : α → β, UniformContinuousOn F s ∧ ∀ y ∈ s, (f y, F y) ∈ u) :
+    (h : ∀ u ∈ 𝓤 Y, ∃ F : X → Y, UniformContinuousOn F s ∧ ∀ y ∈ s, (f y, F y) ∈ u) :
     UniformContinuousOn f s := by
   simp_rw [uniformContinuousOn_iff_restrict, uniformContinuous_def] at h ⊢
   intro u hu
@@ -206,7 +278,7 @@ theorem uniformContinuousOn_of_uniform_approx_of_uniformContinuousOn
 /-- A function which can be uniformly approximated by uniformly continuous functions is uniformly
 continuous. -/
 theorem uniformContinuous_of_uniform_approx_of_uniformContinuous
-    (h : ∀ u ∈ 𝓤 β, ∃ F : α → β, UniformContinuous F ∧ ∀ y, (f y, F y) ∈ u) :
+    (h : ∀ u ∈ 𝓤 Y, ∃ F : X → Y, UniformContinuous F ∧ ∀ y, (f y, F y) ∈ u) :
     UniformContinuous f :=
   uniformContinuousOn_univ.mp <| uniformContinuousOn_of_uniform_approx_of_uniformContinuousOn
     <| by simpa [uniformContinuousOn_univ] using h
