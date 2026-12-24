@@ -5,7 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Dynamics.Ergodic.MeasurePreserving
+public import Mathlib.Dynamics.Ergodic.Conservative
 public import Mathlib.MeasureTheory.Group.MeasurableEquiv
 
 /-!
@@ -149,6 +149,66 @@ theorem exists_saturation_eq_union {e : α ≃ α}
       ⋃ n : ℤ, (e ^ n) ⁻¹' u = ⋃ n : ℤ, (e ^ n) ⁻¹' (s ∪ t) := by
   rw [union_eq_iUnion]
   apply exists_saturation_eq_iUnion <;> simp [*]
+
+variable (μ) in
+/-- There exists a measurable dissipative set
+with the maximal possible value of the measure of the saturation. -/
+theorem exists_max_measure {e : α ≃ α} (hem : Measurable e) (hem' : Measurable e.symm) :
+    ∃ s : Set α, IsDissipativeSet e μ s ∧ MeasurableSet s ∧
+      ∀ t, IsDissipativeSet e μ t → MeasurableSet t →
+        μ (⋃ n : ℤ, (e ^ n) ⁻¹' t) ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' s) := by
+  set M := ⨆ (s : Set α) (_ : IsDissipativeSet e μ s) (_ : MeasurableSet s),
+    μ (⋃ n : ℤ, (e ^ n) ⁻¹' s)
+  cases eq_zero_or_neZero M with
+  | inl hM => exact ⟨∅, .empty, by simpa [M] using hM⟩
+  | inr _ =>
+    rcases exists_seq_forall_of_frequently (frequently_lt_nhds M) with ⟨m, hm, hlt⟩
+    simp only [M, lt_iSup_iff] at hlt
+    choose s hsd hsm hsμ using hlt
+    rcases exists_saturation_eq_iUnion hsd hsm hem hem' with ⟨S, hSd, hSm, hSeq⟩
+    refine ⟨S, hSd, hSm, fun t htd htm ↦ ?_⟩
+    calc
+      μ (⋃ n : ℤ, (e ^ n) ⁻¹' t) ≤ M := le_iSup₂_of_le t htd (le_iSup (fun _ ↦ μ _) htm)
+      _ ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' ⋃ i, s i) :=
+        le_of_tendsto' hm fun i ↦ calc
+          m i ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' s i) := (hsμ _).le
+          _ ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' ⋃ i, s i) := by gcongr; apply subset_iUnion
+      _ = μ (⋃ n : ℤ, (e ^ n) ⁻¹' S) := by rw [hSeq]
+
+/-- If `s` is a measurable dissipative set with the maximal possible measure of the saturation,
+and this measure is finite, then the saturation of `s` includes, up to a null set,
+the saturation of any other measurable dissipative set. -/
+theorem ae_le_of_max_measure {e : α ≃ α} (hem : Measurable e) (hem' : Measurable e.symm)
+    (hsd : IsDissipativeSet e μ s) (hsm : MeasurableSet s)
+    (hmax : ∀ t, IsDissipativeSet e μ t → MeasurableSet t →
+      μ (⋃ n : ℤ, (e ^ n) ⁻¹' t) ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' s))
+    (hfin : μ (⋃ n : ℤ, (e ^ n) ⁻¹' s) ≠ ∞)
+    (htd : IsDissipativeSet e μ t) (htm : MeasurableSet t) :
+    (⋃ n : ℤ, (e ^ n) ⁻¹' t) ≤ᵐ[μ] (⋃ n : ℤ, (e ^ n) ⁻¹' s) := by
+  rcases exists_saturation_eq_union hsd hsm htd htm hem hem' with ⟨u, hud, hum, hust⟩
+  simp_rw [← union_ae_eq_left_iff_ae_subset, ← iUnion_union_distrib, ← preimage_union]
+  have : μ (⋃ n : ℤ, (e ^ n) ⁻¹' (s ∪ t)) ≤ μ (⋃ n : ℤ, (e ^ n) ⁻¹' s) := hust ▸ hmax _ hud hum
+  refine .symm <| ae_eq_of_subset_of_measure_ge ?_ this ?_ ?_
+  · gcongr; apply subset_union_left
+  · exact (MeasurableSet.iUnion fun n ↦ hem.equivZPow hem' n hsm).nullMeasurableSet
+  · exact ne_top_of_le_ne_top hfin this
+
+/-- If the saturation of `s` includes, up to a null set, the saturation of any measurable
+dissipative set, then the map is conservative on the complement of the saturation of `s`. -/
+theorem conservative_compl_saturation {e : α ≃ α} (hem : QuasiMeasurePreserving e μ μ)
+    (hmax : ∀ t, IsDissipativeSet e μ t → MeasurableSet t →
+      (⋃ n : ℤ, (e ^ n) ⁻¹' t) ≤ᵐ[μ] (⋃ n : ℤ, (e ^ n) ⁻¹' s)) :
+    Conservative e (μ.restrict (⋃ n : ℤ, (e ^ n) ⁻¹' s)ᶜ) where
+  toQuasiMeasurePreserving := hem.restrict <| by
+    simp only [compl_iUnion, mapsTo_iInter]
+    refine fun n ↦ (mapsTo_preimage _ _).mono_left ?_
+    convert iInter_subset _ (n + 1) using 1
+    rw [zpow_add_one, Equiv.Perm.coe_mul, preimage_comp, preimage_compl]
+  exists_mem_iterate_mem' t htm ht₀ := by
+    rw [μ.restrict_apply htm, ← Set.sdiff_eq, ne_eq, ← ae_subset] at ht₀
+    contrapose! ht₀
+    refine .trans (.of_forall fun x hx ↦ mem_iUnion.2 ⟨0, hx⟩) (hmax t ?_ htm)
+    · exact ⟨fun n hn ↦ (disjoint_right.2 fun x hx ↦ ht₀ x hx n hn.ne').aedisjoint⟩
 
 end IsDissipativeSet
 
