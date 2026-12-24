@@ -21,7 +21,7 @@ preserves Krull dimension.
 - `RingHom.IsIntegral.ringKrullDim_quotient_ker_eq`: for an integral extension `f : A →+* B`,
   the Krull dimension of `B` is equal to the Krull dimension of `A ⧸ RingHom.ker f`.
 
-We also prove the analogous results for integral extensions algebras.
+We also prove the analogous results for integral extensions of algebras.
 -/
 
 @[expose] public section
@@ -34,11 +34,19 @@ theorem Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     [Algebra A B] [Algebra.HasGoingUp A B]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap A B))) :
     ringKrullDim A ≤ ringKrullDim B := by
-  refine iSup_le fun l ↦ ?_
-  obtain ⟨P, hP⟩ := hsurj l.head
-  have : P.asIdeal.LiesOver l.head.asIdeal := ⟨by simp [hP.symm]⟩
-  obtain ⟨L, hlen, _, _⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P.asIdeal
-  exact hlen ▸ le_iSup (fun L : LTSeries (PrimeSpectrum B) ↦ (L.length : WithBot ℕ∞)) L
+  let f := PrimeSpectrum.comap (algebraMap A B)
+  refine Order.krullDim_le_of_gt_fibration f ?_ hsurj
+  intro P q hpq
+  obtain ⟨Q, hPQ, hQprime, hQover⟩ := Ideal.exists_ideal_gt_liesOver_of_lt
+    (p := (f P).asIdeal) (q := q.asIdeal) P.asIdeal ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hpq)
+  exact ⟨⟨Q, hQprime⟩, hPQ, PrimeSpectrum.ext_iff.mpr hQover.over.symm⟩
+
+
+  -- refine iSup_le fun l ↦ ?_
+  -- obtain ⟨P, hP⟩ := hsurj l.head
+  -- have : P.asIdeal.LiesOver l.head.asIdeal := ⟨by simp [hP.symm]⟩
+  -- obtain ⟨L, hlen, _, _⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P.asIdeal
+  -- exact hlen ▸ le_iSup (fun L : LTSeries (PrimeSpectrum B) ↦ (L.length : WithBot ℕ∞)) L
 
 namespace RingHom.IsIntegral
 
