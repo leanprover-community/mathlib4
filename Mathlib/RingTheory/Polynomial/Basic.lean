@@ -410,6 +410,12 @@ theorem mem_map_C_iff {I : Ideal R} {f : R[X]} :
     rw [mul_comm]
     exact (I.map C : Ideal R[X]).mul_mem_left _ (mem_map_of_mem _ (hf n))
 
+theorem _root_.Polynomial.monomial_mem_map_C_iff {R : Type*} [CommRing R] {J : Ideal R} {n : ℕ}
+    {r : R} : monomial n r ∈ J.map C ↔ r ∈ J := by
+  rw [Ideal.mem_map_C_iff]
+  refine ⟨fun h ↦ by simpa using h n, fun h m ↦ ?_⟩
+  by_cases hm : n = m <;> simp [coeff_monomial, hm, h]
+
 theorem _root_.Polynomial.ker_mapRingHom (f : R →+* S) :
     RingHom.ker (Polynomial.mapRingHom f) = (RingHom.ker f).map (C : R →+* R[X]) := by
   ext; simp [mem_map_C_iff, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]

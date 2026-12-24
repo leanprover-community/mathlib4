@@ -175,14 +175,6 @@ noncomputable abbrev reesAlgebraToAssociatedGraded (I : Ideal R) :
 noncomputable abbrev Ideal.toAssociatedGraded (J I : Ideal R) : Ideal (associatedGraded I) :=
   ((J.map Polynomial.C).comap (reesAlgebra I).val).map (reesAlgebraToAssociatedGraded I)
 
-lemma Polynomial.monomial_mem_of_mem {J : Ideal R} {f : R[X]} (mem : f ∈ J.map C) (n : ℕ) :
-    monomial n (f.coeff n) ∈ J.map C := by
-  rw [Ideal.mem_map_C_iff]
-  intro m
-  by_cases eq : m = n
-  · simpa [eq] using Ideal.mem_map_C_iff.mp mem n
-  · simp only [coeff_monomial_of_ne _ eq, zero_mem]
-
 variable (I) in
 lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
     (fg : (J.toAssociatedGraded I).FG) :
@@ -206,7 +198,8 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
     | ⟨i, j⟩ => exact reesAlgebra.monomial_mem.mpr ((mem_reesAlgebra_iff I _).mp (g i).property j)
   have monomial_mem' (i : ι) : monomial (deg i) (coeff i) ∈ J.map C := by
     match i with
-    | ⟨i, j⟩ => exact Polynomial.monomial_mem_of_mem (g_spec i).1 _
+    | ⟨i, j⟩ => simpa [Polynomial.monomial_mem_map_C_iff, coeff]
+      using Ideal.mem_map_C_iff.mp (Ideal.mem_comap.mp (g_spec i).1) j
   let f : ι → reesAlgebra I := fun i ↦ ⟨monomial (deg i) (coeff i), monomial_mem i⟩
   use ι, f, deg, coeff
   refine ⟨inferInstance, fun i ↦ rfl, fun ⟨i, j⟩ ↦ ?_, le_antisymm ?_ ?_⟩
