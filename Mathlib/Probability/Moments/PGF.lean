@@ -14,16 +14,23 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.Independence.Integration
 
 /-!
-# Probability generating function
+# Z-transform and probability generating functions
 
-For an `ℕ`-valued random variable `X`, the probability generating function is
-`pgf X μ t = μ[t ^ X]`. It is related to the moment-generating function by
+For a random variable `X` valued in an additive monoid `M`, the Z-transform sends a character
+`χ : AddChar M 𝕜` to `zTransform X μ χ = μ[χ ∘ X]`. The characters `n ↦ t ^ n` of `ℕ` give the
+probability generating function `pgf X μ t = μ[t ^ X]` of an `ℕ`-valued random variable, and the
+characters `n ↦ ∏ i, t i ^ n i` of `ι → ℕ` give the multivariate one.
+
+The probability generating function is related to the moment-generating function by
 `pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)) μ s` (`ProbabilityTheory.pgf_exp_eq_mgf`).
 
 ## Main definitions
 
-* `ProbabilityTheory.pgf X μ t`: probability generating function of `X` with respect to
-  measure `μ`, `μ[t ^ X]`.
+* `ProbabilityTheory.zTransform X μ χ`: Z-transform of `X` with respect to the measure `μ`,
+  `μ[χ ∘ X]`.
+* `ProbabilityTheory.pgf X μ t`: probability generating function of `X : Ω → ℕ`, `μ[t ^ X]`.
+* `ProbabilityTheory.mPGF X μ t`: multivariate probability generating function of
+  `X : Ω → ι → ℕ`, `μ[∏ i, t i ^ X i]`.
 
 ## Main results
 
@@ -35,9 +42,11 @@ For an `ℕ`-valued random variable `X`, the probability generating function is
   the power series whose coefficients are the point masses of `X`.
 * `ProbabilityTheory.map_eq_of_pgf_frequently_eq`: the generating function determines the law —
   if two generating functions agree at points accumulating at `0`, the distributions coincide.
-* `ProbabilityTheory.IndepFun.pgf_add`: if `X` and `Y` are independent then
-  `pgf (X + Y) μ t = pgf X μ t * pgf Y μ t`; `ProbabilityTheory.iIndepFun.pgf_sum` is the
-  version for finitely many independent variables.
+* `ProbabilityTheory.IndepFun.zTransform_add`: if `X` and `Y` are independent then
+  `zTransform (X + Y) μ χ = zTransform X μ χ * zTransform Y μ χ`;
+  `ProbabilityTheory.iIndepFun.zTransform_sum` is the version for finitely many independent
+  variables. `ProbabilityTheory.IndepFun.pgf_add` and `ProbabilityTheory.iIndepFun.pgf_sum` are
+  the special cases for `pgf`.
 * `ProbabilityTheory.pgf_exp_eq_mgf`: `pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)) μ s`.
 -/
 
@@ -48,52 +57,124 @@ open scoped MeasureTheory ProbabilityTheory ENNReal NNReal Topology
 
 namespace ProbabilityTheory
 
-variable {Ω : Type*} {m : MeasurableSpace Ω} {X : Ω → ℕ} {μ : Measure Ω} {t s : ℝ}
+variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- Probability generating function of an `ℕ`-valued random variable `X`:
-`fun t ↦ μ[t ^ X]`. -/
-def pgf (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : ℝ :=
-  μ[fun ω ↦ t ^ X ω]
+section ZTransform
+
+variable {M 𝕜 : Type*} [RCLike 𝕜]
+
+section AddMonoid
+
+variable [AddMonoid M] {X Y : Ω → M} {χ : AddChar M 𝕜}
+
+/-- Z-transform of a random variable `X` valued in an additive monoid `M`: the function
+`χ ↦ μ[χ ∘ X]` on the characters of `M`. -/
+def zTransform (X : Ω → M) (μ : Measure Ω) (χ : AddChar M 𝕜) : 𝕜 :=
+  μ[fun ω ↦ χ (X ω)]
 
 @[simp]
-lemma pgf_zero_measure : pgf X (0 : Measure Ω) t = 0 := by simp [pgf]
+lemma zTransform_zero_measure : zTransform X (0 : Measure Ω) χ = 0 := by simp [zTransform]
 
 @[simp]
-lemma pgf_one [IsProbabilityMeasure μ] : pgf X μ 1 = 1 := by simp [pgf]
+lemma zTransform_one [IsProbabilityMeasure μ] : zTransform X μ (1 : AddChar M 𝕜) = 1 := by
+  simp [zTransform]
+
+@[to_fun zTransform_fun_const]
+lemma zTransform_const [IsProbabilityMeasure μ] (c : M) :
+    zTransform (Function.const _ c) μ χ = χ c := by
+  simp [zTransform]
+
+@[to_fun (attr := simp) zTransform_fun_zero]
+lemma zTransform_zero_fun [IsProbabilityMeasure μ] : zTransform (0 : Ω → M) μ χ = 1 := by
+  simp [zTransform]
+
+lemma zTransform_congr (h : X =ᵐ[μ] Y) : zTransform X μ χ = zTransform Y μ χ :=
+  integral_congr_ae (h.fun_comp χ)
+
+lemma zTransform_map {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {μ : Measure Ω'} {Y : Ω' → Ω}
+    (hY : AEMeasurable Y μ) (hX : AEStronglyMeasurable (fun ω ↦ χ (X ω)) (μ.map Y)) :
+    zTransform X (μ.map Y) χ = zTransform (X ∘ Y) μ χ :=
+  integral_map hY hX
+
+variable [MeasurableSpace M]
+
+lemma zTransform_id_map (hX : AEMeasurable X μ) (hχ : AEStronglyMeasurable χ (μ.map X)) :
+    zTransform id (μ.map X) χ = zTransform X μ χ :=
+  zTransform_map hX hχ
+
+/-- Identically distributed random variables have the same Z-transform. -/
+lemma zTransform_congr_identDistrib {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {μ' : Measure Ω'}
+    {Y : Ω' → M} (h : IdentDistrib X Y μ μ') (hχ : AEStronglyMeasurable χ (μ.map X)) :
+    zTransform X μ χ = zTransform Y μ' χ := by
+  rw [← zTransform_id_map h.aemeasurable_fst hχ,
+    ← zTransform_id_map h.aemeasurable_snd (h.map_eq ▸ hχ), h.map_eq]
+
+/-- The Z-transform of a sum of independent variables is the product of the Z-transforms. -/
+@[to_fun zTransform_fun_add]
+theorem IndepFun.zTransform_add (h_indep : X ⟂ᵢ[μ] Y)
+    (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
+    (hχX : AEStronglyMeasurable χ (μ.map X)) (hχY : AEStronglyMeasurable χ (μ.map Y)) :
+    zTransform (X + Y) μ χ = zTransform X μ χ * zTransform Y μ χ := by
+  simp_rw [zTransform, Pi.add_apply, AddChar.map_add_eq_mul]
+  exact h_indep.integral_fun_comp_mul_comp hX hY hχX hχY
+
+end AddMonoid
+
+/-- The Z-transform of a sum of finitely many independent variables is the product of the
+Z-transforms. -/
+@[to_fun zTransform_fun_sum]
+theorem iIndepFun.zTransform_sum [AddCommMonoid M] [MeasurableSpace M] {χ : AddChar M 𝕜}
+    {ι : Type*} {X : ι → Ω → M} (h_indep : iIndepFun X μ) {s : Finset ι}
+    (h_meas : ∀ i ∈ s, AEMeasurable (X i) μ)
+    (hχ : ∀ i ∈ s, AEStronglyMeasurable χ (μ.map (X i))) :
+    zTransform (∑ i ∈ s, X i) μ χ = ∏ i ∈ s, zTransform (X i) μ χ := by
+  have h_prod (ω : Ω) : χ (∑ i ∈ s, X i ω) = ∏ i ∈ s, χ (X i ω) :=
+    map_prod χ.toMonoidHom (fun i ↦ Multiplicative.ofAdd (X i ω)) s
+  simp_rw [zTransform, Finset.sum_apply, h_prod, ← prod_coe_sort s]
+  exact (h_indep.restrict s).integral_fun_prod_comp (fun i ↦ h_meas i i.prop)
+    fun i ↦ hχ i i.prop
+
+end ZTransform
+
+variable {X : Ω → ℕ} {t s : ℝ}
+
+/-- Probability generating function of an `ℕ`-valued random variable `X`: the function
+`t ↦ μ[t ^ X]`. This is the Z-transform of `X` at the character `n ↦ t ^ n` of `ℕ`. -/
+abbrev pgf (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : ℝ :=
+  zTransform X μ ⟨(t ^ ·), pow_zero t, pow_add t⟩
+
+/-- Multivariate probability generating function of a random variable `X` valued in `ι → ℕ`: the
+function `t ↦ μ[∏ i, t i ^ X i]`. This is the Z-transform of `X` at the character
+`n ↦ ∏ i, t i ^ n i` of `ι → ℕ`. -/
+abbrev mPGF {ι : Type*} [Fintype ι] (X : Ω → ι → ℕ) (μ : Measure Ω) (t : ι → ℝ) : ℝ :=
+  zTransform X μ ⟨fun n ↦ ∏ i, t i ^ n i, by simp, by simp [pow_add, prod_mul_distrib]⟩
+
+lemma pgf_eq_integral : pgf X μ t = μ[fun ω ↦ t ^ X ω] := rfl
+
+lemma mPGF_eq_integral {ι : Type*} [Fintype ι] {X : Ω → ι → ℕ} {t : ι → ℝ} :
+    mPGF X μ t = μ[fun ω ↦ ∏ i, t i ^ X ω i] := rfl
+
+/-- In one variable, the multivariate generating function is the generating function. -/
+lemma mPGF_eq_pgf {ι : Type*} [Fintype ι] [Unique ι] {X : Ω → ι → ℕ} {t : ι → ℝ} :
+    mPGF X μ t = pgf (fun ω ↦ X ω default) μ (t default) := by
+  simp [mPGF_eq_integral, pgf_eq_integral]
+
+@[simp]
+lemma pgf_one [IsProbabilityMeasure μ] : pgf X μ 1 = 1 := by simp [pgf_eq_integral]
 
 @[to_fun pgf_fun_const]
-lemma pgf_const [IsProbabilityMeasure μ] (c : ℕ) : pgf (Function.const _ c) μ t = t ^ c := by
-  simp [pgf]
-
-@[to_fun (attr := simp) pgf_fun_zero]
-lemma pgf_zero_fun [IsProbabilityMeasure μ] : pgf (0 : Ω → ℕ) μ t = 1 := by simp [pgf]
+lemma pgf_const [IsProbabilityMeasure μ] (c : ℕ) : pgf (Function.const _ c) μ t = t ^ c :=
+  zTransform_const c
 
 lemma pgf_nonneg (ht : 0 ≤ t) : 0 ≤ pgf X μ t :=
   integral_nonneg fun _ ↦ pow_nonneg ht _
-
-lemma pgf_congr {Y : Ω → ℕ} (h : X =ᵐ[μ] Y) : pgf X μ t = pgf Y μ t :=
-  integral_congr_ae (h.fun_comp (t ^ ·))
-
-lemma pgf_map {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {μ : Measure Ω'} {Y : Ω' → Ω}
-    (hY : AEMeasurable Y μ) (hX : AEMeasurable X (μ.map Y)) :
-    pgf X (μ.map Y) = pgf (X ∘ Y) μ :=
-  funext fun t ↦ integral_map hY (by fun_prop)
-
-lemma pgf_id_map (hX : AEMeasurable X μ) : pgf id (μ.map X) = pgf X μ :=
-  pgf_map hX Measurable.of_discrete.aemeasurable
-
-/-- Identically distributed random variables have the same generating function. -/
-lemma pgf_congr_identDistrib {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {μ' : Measure Ω'}
-    {Y : Ω' → ℕ} (h : IdentDistrib X Y μ μ') :
-    pgf X μ = pgf Y μ' := by
-  rw [← pgf_id_map h.aemeasurable_fst, ← pgf_id_map h.aemeasurable_snd, h.map_eq]
 
 /-- The value at `0` of the generating function is the mass of `{X = 0}`. -/
 lemma pgf_zero (hX : AEMeasurable X μ) : pgf X μ 0 = μ.real (X ⁻¹' {0}) := by
   have h_eq : (fun n : ℕ ↦ (0 : ℝ) ^ n) = ({0} : Set ℕ).indicator fun _ ↦ (1 : ℝ) := by
     ext n
     by_cases h : n = 0 <;> simp [h]
-  rw [← pgf_id_map hX, pgf]
+  rw [pgf, ← zTransform_id_map hX (by fun_prop), ← pgf, pgf_eq_integral]
   simp only [id_eq]
   rw [h_eq, integral_indicator_const _ (measurableSet_singleton 0),
     smul_eq_mul, mul_one, Measure.real, Measure.real,
@@ -102,7 +183,7 @@ lemma pgf_zero (hX : AEMeasurable X μ) : pgf X μ 0 = μ.real (X ⁻¹' {0}) :=
 /-- The generating function evaluated at `exp s` is the moment-generating function of `X`
 viewed as a real random variable. -/
 lemma pgf_exp_eq_mgf (s : ℝ) : pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)) μ s := by
-  simp [pgf, mgf, ← Real.exp_natCast_mul, mul_comm s]
+  simp [pgf_eq_integral, mgf, ← Real.exp_natCast_mul, mul_comm s]
 
 /-- For `|t| ≤ 1` the integrand defining `pgf` is integrable with respect to any finite
 measure: the generating function of an `ℕ`-valued variable is well-defined on `[-1, 1]`. -/
@@ -128,7 +209,7 @@ lemma pgf_mono [IsFiniteMeasure μ] (hX : AEMeasurable X μ)
 
 lemma abs_pgf_le_one [IsProbabilityMeasure μ] (ht : |t| ≤ 1) :
     |pgf X μ t| ≤ 1 := by
-  rw [pgf, ← Real.norm_eq_abs]
+  rw [pgf_eq_integral, ← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le_const (C := 1) ?_).trans_eq (by simp)
   filter_upwards with ω
   rw [Real.norm_eq_abs, abs_pow]
@@ -145,7 +226,7 @@ lemma hasSum_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) 
     HasSum (fun n ↦ μ.real (X ⁻¹' {n}) * t ^ n) (pgf X μ t) := by
   have h_int : Integrable (fun n : ℕ ↦ t ^ n) (μ.map X) :=
     integrable_pow_pgf aemeasurable_id ht
-  rw [pgf, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
+  rw [pgf_eq_integral, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
   rw [← Measure.sum_smul_dirac (μ.map X)] at h_int ⊢
   refine (hasSum_integral_measure h_int).congr_fun fun n ↦ ?_
   rw [integral_smul_measure, integral_dirac, smul_eq_mul,
@@ -156,7 +237,7 @@ lemma hasSum_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) 
 converge. -/
 lemma pgf_eq_tsum [IsFiniteMeasure μ] (hX : AEMeasurable X μ) :
     pgf X μ t = ∑' n, μ.real (X ⁻¹' {n}) * t ^ n := by
-  rw [pgf, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
+  rw [pgf_eq_integral, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
   rw [← Measure.sum_smul_dirac (μ.map X), integral_sum_dirac (fun _ ↦ measure_ne_top _ _)]
   simp [Measure.real, Measure.map_apply_of_aemeasurable hX]
 
@@ -230,18 +311,16 @@ generating functions. -/
 @[to_fun pgf_fun_add]
 theorem IndepFun.pgf_add {Y : Ω → ℕ} (h_indep : X ⟂ᵢ[μ] Y)
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
-    pgf (X + Y) μ t = pgf X μ t * pgf Y μ t := by
-  simp_rw [pgf, Pi.add_apply, pow_add]
-  exact h_indep.integral_fun_comp_mul_comp hX hY (by fun_prop) (by fun_prop)
+    pgf (X + Y) μ t = pgf X μ t * pgf Y μ t :=
+  h_indep.zTransform_add hX hY (by fun_prop) (by fun_prop)
 
 /-- The generating function of a sum of finitely many independent variables is the product of
 the generating functions. -/
 @[to_fun pgf_fun_sum]
 theorem iIndepFun.pgf_sum {ι : Type*} {X : ι → Ω → ℕ}
     (h_indep : iIndepFun X μ) {s : Finset ι} (h_meas : ∀ i ∈ s, AEMeasurable (X i) μ) :
-    pgf (∑ i ∈ s, X i) μ t = ∏ i ∈ s, pgf (X i) μ t := by
-  simp_rw [pgf, Finset.sum_apply, ← prod_pow_eq_pow_sum, ← prod_coe_sort s]
-  exact (h_indep.restrict s).integral_fun_prod_comp (fun i ↦ h_meas i i.prop) (by fun_prop)
+    pgf (∑ i ∈ s, X i) μ t = ∏ i ∈ s, pgf (X i) μ t :=
+  h_indep.zTransform_sum h_meas fun _ _ ↦ by fun_prop
 
 end IndepFun
 
