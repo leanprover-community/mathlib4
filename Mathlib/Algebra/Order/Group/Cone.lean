@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2017 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Mario Carneiro, Kim Morrison, Artie Khovanov
+Authors: Mario Carneiro, Kim Morrison, Ari Iustus
 -/
 module
 
@@ -9,13 +9,10 @@ public import Mathlib.Algebra.Group.Submonoid.Support
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construct ordered groups from groups with a specified positive cone.
 
-We demonstrate the equivalence between order structures on a group `G` and *positive cones*:
+We demonstrate the equivalence between order structures on a group `G` and _positive cones_:
 submonoids `M` of `G` such that `M ∩ -M = 0`.
 -/
 
@@ -44,9 +41,13 @@ def PartialOrder.ofSubmonoid : PartialOrder G where
     simpa [div_eq_one, eq_comm] using hM.eq_one_of_mem_of_inv_mem nab (by simpa using nba)
 
 variable {hM} in
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem PartialOrder.ofSubmonoid_le_iff {a b : G} :
     (ofSubmonoid hM).le a b ↔ b / a ∈ M := .rfl
+
+/- this is not marked `@[simp]` globally so that downstream users of
+`PartialOrder.ofSubmonoid` don't have it forced upon them. -/
+attribute [local simp] PartialOrder.ofSubmonoid_le_iff
 
 @[to_additive]
 theorem IsOrderedMonoid.ofSubmonoid :
