@@ -104,15 +104,15 @@ are in one-to-one correspondence with its prime spectrum. -/
 @[expose]
 noncomputable
 def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpectrum R where
-  toFun f := ⟨RingHom.ker (f : R →+* k), RingHom.ker_isPrime (f : R →+* k)⟩
+  toFun f := ⟨f.ker, f.ker_isPrime⟩
   invFun p := AlgHom.comp
     (AlgEquiv.ofBijective (Algebra.ofId _ _) (bijective_algebraMap_quotient _ _)).symm.toAlgHom
     (Ideal.Quotient.mkₐ _ p.asIdeal)
   left_inv f := by
     ext
     dsimp
-    have : (RingHom.ker (f : R →+* k)).IsPrime := RingHom.ker_isPrime (f : R →+* k)
-    apply (AlgEquiv.ofBijective (ofId k (R ⧸ RingHom.ker (f : R →+* k)))
+    have : f.ker.IsPrime := f.ker_isPrime
+    apply (AlgEquiv.ofBijective (ofId k (R ⧸ f.ker))
       (bijective_algebraMap_quotient _ _)).injective
     rw [AlgEquiv.apply_symm_apply, AlgEquiv.coe_ofBijective, ofId_apply,
       IsScalarTower.algebraMap_apply k R]
@@ -120,12 +120,12 @@ def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpec
   right_inv p := by
     ext : 1
     dsimp
-    rw [← AlgHom.comap_ker, AlgEquiv.toAlgHom_toRingHom, AlgHom.ker_coe_equiv,
+    rw [← AlgHom.comap_ker, AlgEquiv.toRingHom_toAlgHom, RingEquiv.ker_toRingHom,
       ← RingHom.ker_eq_comap_bot, Ideal.Quotient.mkₐ_ker]
 
 @[simp]
 lemma coe_algHomEquivPrimeSpectrum [IsFiniteSplit k R] (f : R →ₐ[k] k) :
-    algHomEquivPrimeSpectrum k R f = (f : R →+* k).ker :=
+    algHomEquivPrimeSpectrum k R f = f.ker :=
   rfl
 
 instance [IsSepClosed k] [EssFiniteType k R] [FormallyEtale k R] : IsFiniteSplit k R := by
@@ -140,7 +140,7 @@ If `S` is finite étale over `R` of (constant) rank `n`, there exists
 a finite faithfully flat, étale `R`-algebra `T` such that `T ⊗[R] S` is split of rank `n`
 over `T`.
 This is the commutative algebra version of
-[Lenstra, Galois theory for schemes, 5.10][lenstraGSchemes].
+{cite "lenstraGSchemes"}[Lenstra, Galois theory for schemes, 5.10].
 -/
 lemma exists_tensorProduct_of_etale [Etale R S] [Module.Finite R S] {n : ℕ}
     (hn : Module.rankAtStalk (R := R) S = n) :

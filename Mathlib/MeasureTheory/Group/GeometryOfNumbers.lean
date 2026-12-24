@@ -33,7 +33,7 @@ Hermann Minkowski.
 
 ## References
 
-* [Pete L. Clark, _Geometry of Numbers with Applications to Number Theory_][clark_gon] p.28
+* {cite "clark_gon"}[Pete L. Clark, _Geometry of Numbers with Applications to Number Theory_] p.28
 -/
 
 public section

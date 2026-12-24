@@ -177,7 +177,7 @@ lemma lipschitzOnWith_cfc_fun_of_subset (a : A) {s : Set R} (hs : spectrum R a �
     LipschitzOnWith 1 (fun f ↦ cfc (toFun {s} f) a)
       {f | ContinuousOn (toFun {s} f) (s)} := by
   have h₁ := lipschitzOnWith_cfc_fun R a
-  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {spectrum R a}) (𝔗 := {s}) (β := R) (by simpa)
+  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {spectrum R a}) (𝔗 := {s}) (X := R) (by simpa)
   have h₃ := h₂.lipschitzOnWith (s := {f | ContinuousOn (toFun {s} f) (s)})
   simpa using! h₁.comp h₃ (fun f hf ↦ hf.mono hs)
 
@@ -719,7 +719,7 @@ the quasispectrum and map zero to itself. -/
 lemma lipschitzOnWith_cfcₙ_fun_of_subset (a : A) {s : Set R} (hs : quasispectrum R a ⊆ s) :
     LipschitzOnWith 1 (fun f ↦ cfcₙ (toFun {s} f) a)
       {f | ContinuousOn (toFun {s} f) (s) ∧ f 0 = 0} := by
-  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {quasispectrum R a}) (𝔗 := {s}) (β := R)
+  have h₂ := lipschitzWith_one_ofFun_toFun' (𝔖 := {quasispectrum R a}) (𝔗 := {s}) (X := R)
     (by simpa)
   have h₃ := h₂.lipschitzOnWith (s := {f | ContinuousOn (toFun {s} f) (s) ∧ f 0 = 0})
   simpa using! lipschitzOnWith_cfcₙ_fun R a |>.comp h₃ (fun f ↦ .imp_left fun hf ↦ hf.mono hs)

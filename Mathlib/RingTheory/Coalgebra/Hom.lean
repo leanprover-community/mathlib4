@@ -109,7 +109,7 @@ instance coalgHomClass : CoalgHomClass (A →ₗc[R] B) R A B where
   counit_comp := fun f => f.counit_comp
   map_comp_comul := fun f => f.map_comp_comul
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R α β : Type*} [CommSemiring R]
     [AddCommMonoid α] [Module R α] [AddCommMonoid β]
     [Module R β] [CoalgebraStruct R α] [CoalgebraStruct R β]

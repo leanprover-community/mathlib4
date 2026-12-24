@@ -42,8 +42,8 @@ numbers but instead Davis' variant of using solutions to Pell's equation.
 
 ## References
 
-* [M. Carneiro, _A Lean formalization of Matiyasevič's theorem_][carneiro2018matiyasevic]
-* [M. Davis, _Hilbert's tenth problem is unsolvable_][MR317916]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevič's theorem_]
+* {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
 

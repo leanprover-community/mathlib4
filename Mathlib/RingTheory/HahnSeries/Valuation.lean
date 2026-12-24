@@ -26,7 +26,7 @@ admits an additive valuation given by `orderTop`.
 
 ## References
 
-- [J. van der Hoeven, _Operators on Generalized Power Series_][van_der_hoeven]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

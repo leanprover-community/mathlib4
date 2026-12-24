@@ -22,8 +22,8 @@ This file defines `WittVector.teichmuller`, a monoid hom `R →* 𝕎 R`, which 
 
 ## References
 
-* [Hazewinkel, _Witt Vectors_][Haze09]
-* [Commelin and Lewis, _Formalizing the Ring of Witt Vectors_][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

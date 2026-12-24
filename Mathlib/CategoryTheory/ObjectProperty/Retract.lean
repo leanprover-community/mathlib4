@@ -67,11 +67,11 @@ instance (priority := 100) [HasZeroObject C] [P.Nonempty] : P.ContainsZero where
 
 lemma of_binaryBicone_left [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P X :=
-  of_retract c.retract_left h
+  of_retract c.retractLeft h
 
 lemma of_binaryBicone_right [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P Y :=
-  of_retract c.retract_right h
+  of_retract c.retractRight h
 
 lemma of_biprod_left [HasZeroMorphisms C] {X Y : C} [HasBinaryBiproduct X Y] (h : P (X ⊞ Y)) :
     P X :=

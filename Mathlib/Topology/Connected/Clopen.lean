@@ -29,17 +29,17 @@ open Set Function Topology TopologicalSpace
 
 universe u v
 
-variable {α : Type u} {β : Type v} {ι : Type*} {X : ι → Type*} [TopologicalSpace α]
-  {s t u v : Set α}
+variable {X : Type u} {Y : Type v} {ι : Type*} {π : ι → Type*} [TopologicalSpace X]
+  {s t u v : Set X}
 
 section Preconnected
 
 /-- Preconnected sets are either contained in or disjoint to any given clopen set. -/
-theorem IsPreconnected.subset_isClopen {s t : Set α} (hs : IsPreconnected s) (ht : IsClopen t)
+theorem IsPreconnected.subset_isClopen {s t : Set X} (hs : IsPreconnected s) (ht : IsClopen t)
     (hne : (s ∩ t).Nonempty) : s ⊆ t :=
   hs.subset_left_of_subset_union ht.isOpen ht.compl.isOpen disjoint_compl_right (by simp) hne
 
-theorem Sigma.isConnected_iff [∀ i, TopologicalSpace (X i)] {s : Set (Σ i, X i)} :
+theorem Sigma.isConnected_iff [∀ i, TopologicalSpace (π i)] {s : Set (Σ i, π i)} :
     IsConnected s ↔ ∃ i t, IsConnected t ∧ s = Sigma.mk i '' t := by
   refine ⟨fun hs => ?_, ?_⟩
   · obtain ⟨⟨i, x⟩, hx⟩ := hs.nonempty
@@ -50,8 +50,8 @@ theorem Sigma.isConnected_iff [∀ i, TopologicalSpace (X i)] {s : Set (Σ i, X 
   · rintro ⟨i, t, ht, rfl⟩
     exact ht.image _ continuous_sigmaMk.continuousOn
 
-theorem Sigma.isPreconnected_iff [hι : Nonempty ι] [∀ i, TopologicalSpace (X i)]
-    {s : Set (Σ i, X i)} : IsPreconnected s ↔ ∃ i t, IsPreconnected t ∧ s = Sigma.mk i '' t := by
+theorem Sigma.isPreconnected_iff [hι : Nonempty ι] [∀ i, TopologicalSpace (π i)]
+    {s : Set (Σ i, π i)} : IsPreconnected s ↔ ∃ i t, IsPreconnected t ∧ s = Sigma.mk i '' t := by
   refine ⟨fun hs => ?_, ?_⟩
   · obtain rfl | h := s.eq_empty_or_nonempty
     · exact ⟨Classical.choice hι, ∅, isPreconnected_empty, (Set.image_empty _).symm⟩
@@ -60,7 +60,7 @@ theorem Sigma.isPreconnected_iff [hι : Nonempty ι] [∀ i, TopologicalSpace (X
   · rintro ⟨a, t, ht, rfl⟩
     exact ht.image _ continuous_sigmaMk.continuousOn
 
-theorem Sum.isConnected_iff [TopologicalSpace β] {s : Set (α ⊕ β)} :
+theorem Sum.isConnected_iff [TopologicalSpace Y] {s : Set (X ⊕ Y)} :
     IsConnected s ↔
       (∃ t, IsConnected t ∧ s = Sum.inl '' t) ∨ ∃ t, IsConnected t ∧ s = Sum.inr '' t := by
   refine ⟨fun hs => ?_, ?_⟩
@@ -79,7 +79,7 @@ theorem Sum.isConnected_iff [TopologicalSpace β] {s : Set (α ⊕ β)} :
     · exact ht.image _ continuous_inl.continuousOn
     · exact ht.image _ continuous_inr.continuousOn
 
-theorem Sum.isPreconnected_iff [TopologicalSpace β] {s : Set (α ⊕ β)} :
+theorem Sum.isPreconnected_iff [TopologicalSpace Y] {s : Set (X ⊕ Y)} :
     IsPreconnected s ↔
       (∃ t, IsPreconnected t ∧ s = Sum.inl '' t) ∨ ∃ t, IsPreconnected t ∧ s = Sum.inr '' t := by
   refine ⟨fun hs => ?_, ?_⟩
@@ -92,12 +92,12 @@ theorem Sum.isPreconnected_iff [TopologicalSpace β] {s : Set (α ⊕ β)} :
     · exact ht.image _ continuous_inl.continuousOn
     · exact ht.image _ continuous_inr.continuousOn
 
-/-- A continuous map from a connected space to a disjoint union `Σ i, X i` can be lifted to one of
-the components `X i`. See also `ContinuousMap.exists_lift_sigma` for a version with bundled
+/-- A continuous map from a connected space to a disjoint union `Σ i, π i` can be lifted to one of
+the components `π i`. See also `ContinuousMap.exists_lift_sigma` for a version with bundled
 `ContinuousMap`s. -/
-theorem Continuous.exists_lift_sigma [ConnectedSpace α] [∀ i, TopologicalSpace (X i)]
-    {f : α → Σ i, X i} (hf : Continuous f) :
-    ∃ (i : ι) (g : α → X i), Continuous g ∧ f = Sigma.mk i ∘ g := by
+theorem Continuous.exists_lift_sigma [ConnectedSpace X] [∀ i, TopologicalSpace (π i)]
+    {f : X → Σ i, π i} (hf : Continuous f) :
+    ∃ (i : ι) (g : X → π i), Continuous g ∧ f = Sigma.mk i ∘ g := by
   obtain ⟨i, hi⟩ : ∃ i, range f ⊆ range (.mk i) := by
     rcases Sigma.isConnected_iff.1 (isConnected_range hf) with ⟨i, s, -, hs⟩
     exact ⟨i, hs.trans_subset (image_subset_range _ _)⟩
@@ -105,11 +105,11 @@ theorem Continuous.exists_lift_sigma [ConnectedSpace α] [∀ i, TopologicalSpac
   refine ⟨i, g, ?_, rfl⟩
   rwa [← IsEmbedding.sigmaMk.continuous_iff] at hf
 
-theorem nonempty_inter [PreconnectedSpace α] {s t : Set α} :
+theorem nonempty_inter [PreconnectedSpace X] {s t : Set X} :
     IsOpen s → IsOpen t → s ∪ t = univ → s.Nonempty → t.Nonempty → (s ∩ t).Nonempty := by
-  simpa only [univ_inter, univ_subset_iff] using @PreconnectedSpace.isPreconnected_univ α _ _ s t
+  simpa only [univ_inter, univ_subset_iff] using @PreconnectedSpace.isPreconnected_univ X _ _ s t
 
-theorem isClopen_iff [PreconnectedSpace α] {s : Set α} : IsClopen s ↔ s = ∅ ∨ s = univ :=
+theorem isClopen_iff [PreconnectedSpace X] {s : Set X} : IsClopen s ↔ s = ∅ ∨ s = univ :=
   ⟨fun hs =>
     by_contradiction fun h =>
       have h1 : s.Nonempty ∧ sᶜ.Nonempty := by simpa [nonempty_compl] using h
@@ -117,12 +117,12 @@ theorem isClopen_iff [PreconnectedSpace α] {s : Set α} : IsClopen s ↔ s = �
       h3 h2,
     by rintro (rfl | rfl); exacts [isClopen_empty, isClopen_univ]⟩
 
-theorem IsClopen.eq_univ [PreconnectedSpace α] {s : Set α} (h' : IsClopen s) (h : s.Nonempty) :
+theorem IsClopen.eq_univ [PreconnectedSpace X] {s : Set X} (h' : IsClopen s) (h : s.Nonempty) :
     s = univ :=
   (isClopen_iff.mp h').resolve_left h.ne_empty
 
 open Set.Notation in
-lemma isClopen_preimage_val {X : Type*} [TopologicalSpace X] {u v : Set X}
+lemma isClopen_preimage_val {π : Type*} [TopologicalSpace π] {u v : Set π}
     (hu : IsOpen u) (huv : Disjoint (frontier u) v) : IsClopen (v ↓∩ u) := by
   refine ⟨?_, isOpen_induced hu (f := Subtype.val)⟩
   refine isClosed_induced_iff.mpr ⟨closure u, isClosed_closure, ?_⟩
@@ -133,8 +133,8 @@ lemma isClopen_preimage_val {X : Type*} [TopologicalSpace X] {u v : Set X}
 
 section disjoint_subsets
 
-variable [PreconnectedSpace α]
-  {s : ι → Set α} (h_nonempty : ∀ i, (s i).Nonempty) (h_disj : Pairwise (Disjoint on s))
+variable [PreconnectedSpace X]
+  {s : ι → Set X} (h_nonempty : ∀ i, (s i).Nonempty) (h_disj : Pairwise (Disjoint on s))
 include h_nonempty h_disj
 
 /-- In a preconnected space, any disjoint family of non-empty clopen subsets has at most one
@@ -177,19 +177,19 @@ lemma subsingleton_of_disjoint_isClosed_iUnion_eq_univ [Finite ι]
 
 end disjoint_subsets
 
-theorem frontier_eq_empty_iff [PreconnectedSpace α] {s : Set α} :
+theorem frontier_eq_empty_iff [PreconnectedSpace X] {s : Set X} :
     frontier s = ∅ ↔ s = ∅ ∨ s = univ :=
   isClopen_iff_frontier_eq_empty.symm.trans isClopen_iff
 
-theorem nonempty_frontier_iff [PreconnectedSpace α] {s : Set α} :
+theorem nonempty_frontier_iff [PreconnectedSpace X] {s : Set X} :
     (frontier s).Nonempty ↔ s.Nonempty ∧ s ≠ univ := by
   simp [← ne_empty_iff_nonempty, frontier_eq_empty_iff]
 
 /-- In a preconnected space, given a transitive relation `P`, if `P x y` and `P y x` are true
 for `y` close enough to `x`, then `P x y` holds for all `x, y`. This is a version of the fact
 that, if an equivalence relation has open classes, then it has a single equivalence class. -/
-lemma PreconnectedSpace.induction₂' [PreconnectedSpace α] (P : α → α → Prop)
-    (h : ∀ x, ∀ᶠ y in 𝓝 x, P x y ∧ P y x) (h' : IsTrans α P) (x y : α) :
+lemma PreconnectedSpace.induction₂' [PreconnectedSpace X] (P : X → X → Prop)
+    (h : ∀ x, ∀ᶠ y in 𝓝 x, P x y ∧ P y x) (h' : IsTrans X P) (x y : X) :
     P x y := by
   let u := {z | P x z}
   have A : IsClosed u := by
@@ -208,8 +208,8 @@ lemma PreconnectedSpace.induction₂' [PreconnectedSpace α] (P : α → α → 
 /-- In a preconnected space, if a symmetric transitive relation `P x y` is true for `y` close
 enough to `x`, then it holds for all `x, y`. This is a version of the fact that, if an equivalence
 relation has open classes, then it has a single equivalence class. -/
-lemma PreconnectedSpace.induction₂ [PreconnectedSpace α] (P : α → α → Prop) [Std.Symm P]
-    (h : ∀ x, ∀ᶠ y in 𝓝 x, P x y) (h' : IsTrans α P) (x y : α) : P x y := by
+lemma PreconnectedSpace.induction₂ [PreconnectedSpace X] (P : X → X → Prop) [Std.Symm P]
+    (h : ∀ x, ∀ᶠ y in 𝓝 x, P x y) (h' : IsTrans X P) (x y : X) : P x y := by
   refine PreconnectedSpace.induction₂' P (fun z ↦ ?_) h' x y
   filter_upwards [h z] with a ha
   exact ⟨ha, symm ha⟩
@@ -217,10 +217,10 @@ lemma PreconnectedSpace.induction₂ [PreconnectedSpace α] (P : α → α → P
 /-- In a preconnected set, given a transitive relation `P`, if `P x y` and `P y x` are true
 for `y` close enough to `x`, then `P x y` holds for all `x, y`. This is a version of the fact
 that, if an equivalence relation has open classes, then it has a single equivalence class. -/
-lemma IsPreconnected.induction₂' {s : Set α} (hs : IsPreconnected s) (P : α → α → Prop)
+lemma IsPreconnected.induction₂' {s : Set X} (hs : IsPreconnected s) (P : X → X → Prop)
     (h : ∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, P x y ∧ P y x)
     (h' : ∀ x y z, x ∈ s → y ∈ s → z ∈ s → P x y → P y z → P x z)
-    {x y : α} (hx : x ∈ s) (hy : y ∈ s) : P x y := by
+    {x y : X} (hx : x ∈ s) (hy : y ∈ s) : P x y := by
   let Q : s → s → Prop := fun a b ↦ P a b
   change Q ⟨x, hx⟩ ⟨y, hy⟩
   have : PreconnectedSpace s := Subtype.preconnectedSpace hs
@@ -233,18 +233,18 @@ lemma IsPreconnected.induction₂' {s : Set α} (hs : IsPreconnected s) (P : α 
 /-- In a preconnected set, if a symmetric transitive relation `P x y` is true for `y` close
 enough to `x`, then it holds for all `x, y`. This is a version of the fact that, if an equivalence
 relation has open classes, then it has a single equivalence class. -/
-lemma IsPreconnected.induction₂ {s : Set α} (hs : IsPreconnected s) (P : α → α → Prop)
+lemma IsPreconnected.induction₂ {s : Set X} (hs : IsPreconnected s) (P : X → X → Prop)
     (h : ∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, P x y)
     (h' : ∀ x y z, x ∈ s → y ∈ s → z ∈ s → P x y → P y z → P x z)
     (h'' : ∀ x y, x ∈ s → y ∈ s → P x y → P y x)
-    {x y : α} (hx : x ∈ s) (hy : y ∈ s) : P x y := by
+    {x y : X} (hx : x ∈ s) (hy : y ∈ s) : P x y := by
   apply hs.induction₂' P (fun z hz ↦ ?_) h' hx hy
   filter_upwards [h z hz, self_mem_nhdsWithin] with a ha h'a
   exact ⟨ha, h'' z a hz h'a ha⟩
 
 /-- A set `s` is preconnected if and only if for every cover by two open sets that are disjoint on
 `s`, it is contained in one of the two covering sets. -/
-theorem isPreconnected_iff_subset_of_disjoint {s : Set α} :
+theorem isPreconnected_iff_subset_of_disjoint {s : Set X} :
     IsPreconnected s ↔
       ∀ u v, IsOpen u → IsOpen v → s ⊆ u ∪ v → s ∩ (u ∩ v) = ∅ → s ⊆ u ∨ s ⊆ v := by
   constructor <;> intro h
@@ -269,9 +269,9 @@ theorem isPreconnected_iff_subset_of_disjoint {s : Set α} :
 /-- A set `s` is connected if and only if
 for every cover by a finite collection of open sets that are pairwise disjoint on `s`,
 it is contained in one of the members of the collection. -/
-theorem isConnected_iff_sUnion_disjoint_open {s : Set α} :
+theorem isConnected_iff_sUnion_disjoint_open {s : Set X} :
     IsConnected s ↔
-      ∀ U : Finset (Set α), (∀ u v : Set α, u ∈ U → v ∈ U → (s ∩ (u ∩ v)).Nonempty → u = v) →
+      ∀ U : Finset (Set X), (∀ u v : Set X, u ∈ U → v ∈ U → (s ∩ (u ∩ v)).Nonempty → u = v) →
         (∀ u ∈ U, IsOpen u) → (s ⊆ ⋃₀ ↑U) → ∃ u ∈ U, s ⊆ u := by
   rw [IsConnected, isPreconnected_iff_subset_of_disjoint]
   refine ⟨fun ⟨hne, h⟩ U hU hUo hsU => ?_, fun h => ⟨?_, fun u v hu hv hs hsuv => ?_⟩⟩
@@ -290,7 +290,7 @@ theorem isConnected_iff_sUnion_disjoint_open {s : Set α} :
     simpa [*, or_imp, forall_and] using h {u, v}
 
 /-- Preconnected sets are either contained in or disjoint to any given clopen set. -/
-theorem disjoint_or_subset_of_isClopen {s t : Set α} (hs : IsPreconnected s) (ht : IsClopen t) :
+theorem disjoint_or_subset_of_isClopen {s t : Set X} (hs : IsPreconnected s) (ht : IsClopen t) :
     Disjoint s t ∨ s ⊆ t :=
   (disjoint_or_nonempty_inter s t).imp_right <| hs.subset_isClopen ht
 
@@ -323,7 +323,7 @@ theorem isPreconnected_iff_subset_of_disjoint_closed :
 
 /-- A closed set `s` is preconnected if and only if for every cover by two closed sets that are
 disjoint, it is contained in one of the two covering sets. -/
-theorem isPreconnected_iff_subset_of_fully_disjoint_closed {s : Set α} (hs : IsClosed s) :
+theorem isPreconnected_iff_subset_of_fully_disjoint_closed {s : Set X} (hs : IsClosed s) :
     IsPreconnected s ↔
       ∀ u v, IsClosed u → IsClosed v → s ⊆ u ∪ v → Disjoint u v → s ⊆ u ∨ s ⊆ v := by
   refine isPreconnected_iff_subset_of_disjoint_closed.trans ⟨?_, ?_⟩ <;> intro H u v hu hv hss huv
@@ -337,7 +337,7 @@ theorem isPreconnected_iff_subset_of_fully_disjoint_closed {s : Set α} (hs : Is
     exact subset_inter hss Subset.rfl
   · rwa [disjoint_iff_inter_eq_empty, ← inter_inter_distrib_right, inter_comm]
 
-lemma IsClopen.isPreconnected_iff {s : Set α} (hs : IsClopen s) :
+lemma IsClopen.isPreconnected_iff {s : Set X} (hs : IsClopen s) :
     IsPreconnected s ↔
       ∀ a b, IsClopen a → IsClopen b → a.Nonempty → b.Nonempty → Disjoint a b → s ≠ a ∪ b := by
   refine ⟨?_, fun H a b ha hb hsab hsa hsb ↦ ?_⟩
@@ -351,7 +351,7 @@ lemma IsClopen.isPreconnected_iff {s : Set α} (hs : IsClopen s) :
       (isClopen_inter_of_disjoint_cover_clopen' hs (by grind) hb ha (by grind))
       hsa hsb (by grind [Set.disjoint_iff_inter_eq_empty]) (by grind)
 
-lemma IsClopen.not_isPreconnected_iff {s : Set α} (hs : IsClopen s) :
+lemma IsClopen.not_isPreconnected_iff {s : Set X} (hs : IsClopen s) :
     ¬ IsPreconnected s ↔
       ∃ a b, IsClopen a ∧ IsClopen b ∧ a.Nonempty ∧ b.Nonempty ∧ Disjoint a b ∧ s = a ∪ b := by
   simp [hs.isPreconnected_iff]
@@ -362,23 +362,23 @@ theorem IsClopen.connectedComponent_subset {x} (hs : IsClopen s) (hx : x ∈ s) 
 
 /-- The connected component of a point is always a subset of the intersection of all its clopen
 neighbourhoods. -/
-theorem connectedComponent_subset_iInter_isClopen {x : α} :
-    connectedComponent x ⊆ ⋂ Z : { Z : Set α // IsClopen Z ∧ x ∈ Z }, Z :=
+theorem connectedComponent_subset_iInter_isClopen {x : X} :
+    connectedComponent x ⊆ ⋂ Z : { Z : Set X // IsClopen Z ∧ x ∈ Z }, Z :=
   subset_iInter fun Z => Z.property.1.connectedComponent_subset Z.property.2
 
 /-- A clopen set is the union of its connected components. -/
-theorem IsClopen.biUnion_connectedComponent_eq {Z : Set α} (h : IsClopen Z) :
+theorem IsClopen.biUnion_connectedComponent_eq {Z : Set X} (h : IsClopen Z) :
     ⋃ x ∈ Z, connectedComponent x = Z :=
   Subset.antisymm (iUnion₂_subset fun _ => h.connectedComponent_subset) fun _ h =>
     mem_iUnion₂_of_mem h mem_connectedComponent
 
 open Set.Notation in
-/-- If `u v : Set X` and `u ⊆ v` is clopen in `v`, then `u` is the union of the connected
-components of `v` in `X` which intersect `u`. -/
-lemma IsClopen.biUnion_connectedComponentIn {X : Type*} [TopologicalSpace X] {u v : Set X}
+/-- If `u v : Set π` and `u ⊆ v` is clopen in `v`, then `u` is the union of the connected
+components of `v` in `π` which intersect `u`. -/
+lemma IsClopen.biUnion_connectedComponentIn {π : Type*} [TopologicalSpace π] {u v : Set π}
     (hu : IsClopen (v ↓∩ u)) (huv₁ : u ⊆ v) :
     u = ⋃ x ∈ u, connectedComponentIn v x := by
-  have := congr(((↑) : Set v → Set X) $hu.biUnion_connectedComponent_eq.symm)
+  have := congr(((↑) : Set v → Set π) $hu.biUnion_connectedComponent_eq.symm)
   simp only [Subtype.image_preimage_coe, mem_preimage, iUnion_coe_set, image_val_iUnion,
     inter_eq_right.mpr huv₁] at this
   nth_rw 1 [this]
@@ -387,29 +387,29 @@ lemma IsClopen.biUnion_connectedComponentIn {X : Type*} [TopologicalSpace X] {u 
   exact le_antisymm (iUnion_subset fun _ ↦ le_rfl) <|
     iUnion_subset fun hx ↦ subset_iUnion₂_of_subset (huv₁ hx) hx le_rfl
 
-lemma IsClopen.connectedComponentIn_eq {U : Set α} (hU : IsClopen U) {x : α} (hx : x ∈ U) :
+lemma IsClopen.connectedComponentIn_eq {U : Set X} (hU : IsClopen U) {x : X} (hx : x ∈ U) :
     connectedComponentIn U x = connectedComponent x :=
   subset_antisymm ((isPreconnected_connectedComponentIn).subset_connectedComponent
     (mem_connectedComponentIn hx)) <|
     (isPreconnected_connectedComponent).subset_connectedComponentIn (mem_connectedComponent)
     (hU.connectedComponent_subset hx)
 
-variable [TopologicalSpace β] {f : α → β}
+variable [TopologicalSpace Y] {f : X → Y}
 
 /-- The preimage of a connected component is preconnected if the function has connected fibers
 and a subset is closed iff the preimage is. -/
 theorem Topology.IsCoinducing.isConnected_preimage_of_isClosed
-    (connected_fibers : ∀ t : β, IsConnected (f ⁻¹' {t}))
-    (hcl : IsCoinducing f) {t : Set β} (ht : IsClosed t) (ht' : IsConnected t) :
+    (connected_fibers : ∀ t : Y, IsConnected (f ⁻¹' {t}))
+    (hcl : IsCoinducing f) {t : Set Y} (ht : IsClosed t) (ht' : IsConnected t) :
     IsConnected (f ⁻¹' t) := by
   -- The following proof is essentially https://stacks.math.columbia.edu/tag/0377
   -- although the statement is slightly different
-  have hf : Surjective f := Surjective.of_comp fun t : β => (connected_fibers t).1
+  have hf : Surjective f := Surjective.of_comp fun t : Y => (connected_fibers t).1
   refine ⟨Nonempty.preimage ht'.nonempty hf, ?_⟩
   have hT : IsClosed (f ⁻¹' t) :=
     hcl.isClosed_preimage.mpr ht
   -- To show it's preconnected we decompose (f ⁻¹' t) as a subset of two
-  -- closed disjoint sets in α. We want to show that it's a subset of either.
+  -- closed disjoint sets in X. We want to show that it's a subset of either.
   rw [isPreconnected_iff_subset_of_fully_disjoint_closed hT]
   intro u v hu hv huv uv_disj
   -- To do this we decompose t into T₁ and T₂
@@ -473,14 +473,14 @@ theorem Topology.IsCoinducing.isConnected_preimage_of_isClosed
     exact preimage_mono h
 
 theorem Topology.IsCoinducing.preimage_connectedComponent (hf : IsCoinducing f)
-    (h_fibers : ∀ y : β, IsConnected (f ⁻¹' {y})) (a : α) :
+    (h_fibers : ∀ y : Y, IsConnected (f ⁻¹' {y})) (a : X) :
     f ⁻¹' connectedComponent (f a) = connectedComponent a :=
   ((hf.isConnected_preimage_of_isClosed h_fibers isClosed_connectedComponent
     isConnected_connectedComponent).subset_connectedComponent mem_connectedComponent).antisymm
     (hf.continuous.mapsTo_connectedComponent a)
 
-lemma Topology.IsCoinducing.image_connectedComponent {f : α → β} (hf : IsCoinducing f)
-    (h_fibers : ∀ y : β, IsConnected (f ⁻¹' {y})) (a : α) :
+lemma Topology.IsCoinducing.image_connectedComponent {f : X → Y} (hf : IsCoinducing f)
+    (h_fibers : ∀ y : Y, IsConnected (f ⁻¹' {y})) (a : X) :
     f '' connectedComponent a = connectedComponent (f a) := by
   rw [← hf.preimage_connectedComponent h_fibers,
     image_preimage_eq _ fun y ↦ (h_fibers y).nonempty]
@@ -490,63 +490,63 @@ end Preconnected
 section connectedComponentSetoid
 /-- The setoid of connected components of a topological space -/
 @[instance_reducible]
-def connectedComponentSetoid (α : Type*) [TopologicalSpace α] : Setoid α :=
+def connectedComponentSetoid (X : Type*) [TopologicalSpace X] : Setoid X :=
   ⟨fun x y => connectedComponent x = connectedComponent y,
     ⟨fun x => by trivial, fun h1 => h1.symm, fun h1 h2 => h1.trans h2⟩⟩
 
 /-- The quotient of a space by its connected components -/
-def ConnectedComponents (α : Type u) [TopologicalSpace α] :=
-  Quotient (connectedComponentSetoid α)
+def ConnectedComponents (X : Type u) [TopologicalSpace X] :=
+  Quotient (connectedComponentSetoid X)
 
 namespace ConnectedComponents
 
 /-- Coercion from a topological space to the set of connected components of this space. -/
-def mk : α → ConnectedComponents α := Quotient.mk''
+def mk : X → ConnectedComponents X := Quotient.mk''
 
-instance : CoeTC α (ConnectedComponents α) := ⟨mk⟩
+instance : CoeTC X (ConnectedComponents X) := ⟨mk⟩
 
 @[simp]
-theorem coe_eq_coe {x y : α} :
-    (x : ConnectedComponents α) = y ↔ connectedComponent x = connectedComponent y :=
+theorem coe_eq_coe {x y : X} :
+    (x : ConnectedComponents X) = y ↔ connectedComponent x = connectedComponent y :=
   Quotient.eq''
 
-theorem coe_ne_coe {x y : α} :
-    (x : ConnectedComponents α) ≠ y ↔ connectedComponent x ≠ connectedComponent y :=
+theorem coe_ne_coe {x y : X} :
+    (x : ConnectedComponents X) ≠ y ↔ connectedComponent x ≠ connectedComponent y :=
   coe_eq_coe.not
 
-theorem coe_eq_coe' {x y : α} : (x : ConnectedComponents α) = y ↔ x ∈ connectedComponent y :=
+theorem coe_eq_coe' {x y : X} : (x : ConnectedComponents X) = y ↔ x ∈ connectedComponent y :=
   coe_eq_coe.trans connectedComponent_eq_iff_mem
 
-instance [Inhabited α] : Inhabited (ConnectedComponents α) :=
+instance [Inhabited X] : Inhabited (ConnectedComponents X) :=
   ⟨mk default⟩
 
-instance : TopologicalSpace (ConnectedComponents α) :=
+instance : TopologicalSpace (ConnectedComponents X) :=
   inferInstanceAs (TopologicalSpace (Quotient _))
 
-theorem surjective_coe : Surjective (mk : α → ConnectedComponents α) :=
+theorem surjective_coe : Surjective (mk : X → ConnectedComponents X) :=
   Quot.mk_surjective
 
-theorem isQuotientMap_coe : IsQuotientMap (mk : α → ConnectedComponents α) :=
+theorem isQuotientMap_coe : IsQuotientMap (mk : X → ConnectedComponents X) :=
   isQuotientMap_quot_mk
 
 @[continuity]
-theorem continuous_coe : Continuous (mk : α → ConnectedComponents α) :=
+theorem continuous_coe : Continuous (mk : X → ConnectedComponents X) :=
   isQuotientMap_coe.continuous
 
 @[simp]
-theorem range_coe : range (mk : α → ConnectedComponents α) = univ :=
+theorem range_coe : range (mk : X → ConnectedComponents X) = univ :=
   surjective_coe.range_eq
 
-lemma nonempty_iff_nonempty : Nonempty (ConnectedComponents α) ↔ Nonempty α :=
+lemma nonempty_iff_nonempty : Nonempty (ConnectedComponents X) ↔ Nonempty X :=
   ⟨fun _ ↦ ConnectedComponents.surjective_coe.nonempty, fun h ↦ h.map ConnectedComponents.mk⟩
 
-instance [Nonempty α] : Nonempty (ConnectedComponents α) := by
+instance [Nonempty X] : Nonempty (ConnectedComponents X) := by
   rwa [ConnectedComponents.nonempty_iff_nonempty]
 
-lemma isEmpty_iff_isEmpty : IsEmpty (ConnectedComponents α) ↔ IsEmpty α := by
+lemma isEmpty_iff_isEmpty : IsEmpty (ConnectedComponents X) ↔ IsEmpty X := by
   rw [← not_iff_not, not_isEmpty_iff, not_isEmpty_iff, nonempty_iff_nonempty]
 
-instance subsingleton [PreconnectedSpace α] : Subsingleton (ConnectedComponents α) := by
+instance subsingleton [PreconnectedSpace X] : Subsingleton (ConnectedComponents X) := by
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨x, rfl⟩ := surjective_coe x
   obtain ⟨y, rfl⟩ := surjective_coe y
@@ -554,14 +554,14 @@ instance subsingleton [PreconnectedSpace α] : Subsingleton (ConnectedComponents
 
 section
 
-variable {ι : Type*} {U : ι → Set α} (hclopen : ∀ i, IsClopen (U i))
+variable {ι : Type*} {U : ι → Set X} (hclopen : ∀ i, IsClopen (U i))
   (hdisj : Pairwise (Disjoint on U)) (hunion : ⋃ i, U i = Set.univ)
   (hconn : ∀ i, IsPreconnected (U i))
 
 include hclopen hdisj hunion in
 /-- A pairwise disjoint cover by clopens partitions the connected components. -/
-noncomputable def equivOfIsClopen : ConnectedComponents α ≃ Σ i, ConnectedComponents (U i) := by
-  haveI heq {x : α} {i} (hx : x ∈ U i) :
+noncomputable def equivOfIsClopen : ConnectedComponents X ≃ Σ i, ConnectedComponents (U i) := by
+  haveI heq {x : X} {i} (hx : x ∈ U i) :
       Subtype.val '' connectedComponent ⟨x, hx⟩ = connectedComponent x := by
     rw [← connectedComponentIn_eq_image hx, (hclopen i).connectedComponentIn_eq hx]
   refine .symm <| .ofBijective
@@ -591,35 +591,35 @@ noncomputable def equivOfIsClopen : ConnectedComponents α ≃ Σ i, ConnectedCo
 lemma equivOfIsClopen_symm_mk {i : ι} (x : U i) :
     (equivOfIsClopen hclopen hdisj hunion).symm ⟨i, .mk x⟩ = .mk x := rfl
 
-lemma equivOfIsClopen_mk {i : ι} (x : α) (hx : x ∈ U i) :
+lemma equivOfIsClopen_mk {i : ι} (x : X) (hx : x ∈ U i) :
     equivOfIsClopen hclopen hdisj hunion (.mk x) = ⟨i, .mk ⟨x, hx⟩⟩ := by
   apply (equivOfIsClopen hclopen hdisj hunion).symm.injective
   simp
 
 include hclopen hdisj hunion in
-/-- If `ι` indexes a disjoint union decomposition of `α`, it is equivalent to the connected
-components of `α`. -/
+/-- If `ι` indexes a disjoint union decomposition of `X`, it is equivalent to the connected
+components of `X`. -/
 noncomputable def equivOfIsClopenOfIsConnected (hconn : ∀ i, IsConnected (U i)) :
-    ConnectedComponents α ≃ ι :=
+    ConnectedComponents X ≃ ι :=
   have _ (i) : ConnectedSpace (U i) := isConnected_iff_connectedSpace.mp (hconn i)
   letI _ (i) : Unique (ConnectedComponents <| U i) := (nonempty_unique _).some
   (equivOfIsClopen hclopen hdisj hunion).trans (.sigmaUnique _ _)
 
-lemma equivOfIsClopenOfIsConnected_mk (hconn : ∀ i, IsConnected (U i)) {i : ι} (x : α)
+lemma equivOfIsClopenOfIsConnected_mk (hconn : ∀ i, IsConnected (U i)) {i : ι} (x : X)
     (hx : x ∈ U i) :
     equivOfIsClopenOfIsConnected hclopen hdisj hunion hconn (.mk x) = i := by
   simp [equivOfIsClopenOfIsConnected, equivOfIsClopen_mk _ _ _ _ hx]
 
 end
 
-variable (α) in
-/-- If `X` has infinitely many connected components, it admits disjoint union decompositions with
+variable (X) in
+/-- If `π` has infinitely many connected components, it admits disjoint union decompositions with
 arbitrarily many summands. -/
-lemma exists_fun_isClopen_of_infinite [Infinite (ConnectedComponents α)] (n : ℕ) (hn : 0 < n) :
-    ∃ (U : Fin n → Set α), (∀ i, IsClopen (U i)) ∧ (∀ i, (U i).Nonempty) ∧
+lemma exists_fun_isClopen_of_infinite [Infinite (ConnectedComponents X)] (n : ℕ) (hn : 0 < n) :
+    ∃ (U : Fin n → Set X), (∀ i, IsClopen (U i)) ∧ (∀ i, (U i).Nonempty) ∧
       Pairwise (Function.onFun Disjoint U) ∧ ⋃ i, U i = Set.univ := by
-  cases isEmpty_or_nonempty α
-  · exact (not_finite (ConnectedComponents α)).elim
+  cases isEmpty_or_nonempty X
+  · exact (not_finite (ConnectedComponents X)).elim
   obtain (_ | n) := n
   · simp at hn
   clear hn
@@ -630,7 +630,7 @@ lemma exists_fun_isClopen_of_infinite [Infinite (ConnectedComponents α)] (n : �
     obtain ⟨i, hi⟩ : ∃ i, ¬ IsConnected (U i) := by
       simp_rw [isConnected_iff_connectedSpace, ← not_forall]
       exact fun _ ↦ not_finite_iff_infinite.mpr ‹_› (.of_equiv _ (equivOfIsClopen h₁ h₃ h₄).symm)
-    obtain ⟨U, rfl⟩ := (Equiv.piCongrLeft (fun _ ↦ Set α) (Equiv.swap 0 i)).symm.surjective U
+    obtain ⟨U, rfl⟩ := (Equiv.piCongrLeft (fun _ ↦ Set X) (Equiv.swap 0 i)).symm.surjective U
     cases U using Fin.consCases with | cons s U =>
     simp only [Equiv.piCongrLeft_symm_apply, Equiv.swap_apply_right, Fin.cons_zero] at *
     obtain ⟨a, b, ha, hb, ha', hb', hab, rfl⟩ := (show IsClopen s by simpa using h₁ i)
@@ -649,19 +649,19 @@ end ConnectedComponents
 
 /-- The preimage of a singleton in `connectedComponents` is the connected component
 of an element in the equivalence class. -/
-theorem connectedComponents_preimage_singleton {x : α} :
-    (↑) ⁻¹' ({↑x} : Set (ConnectedComponents α)) = connectedComponent x := by
+theorem connectedComponents_preimage_singleton {x : X} :
+    (↑) ⁻¹' ({↑x} : Set (ConnectedComponents X)) = connectedComponent x := by
   ext y
   rw [mem_preimage, mem_singleton_iff, ConnectedComponents.coe_eq_coe']
 
-/-- The preimage of the image of a set under the quotient map to `connectedComponents α`
+/-- The preimage of the image of a set under the quotient map to `connectedComponents X`
 is the union of the connected components of the elements in it. -/
-theorem connectedComponents_preimage_image (U : Set α) :
-    (↑) ⁻¹' ((↑) '' U : Set (ConnectedComponents α)) = ⋃ x ∈ U, connectedComponent x := by
+theorem connectedComponents_preimage_image (U : Set X) :
+    (↑) ⁻¹' ((↑) '' U : Set (ConnectedComponents X)) = ⋃ x ∈ U, connectedComponent x := by
   simp only [connectedComponents_preimage_singleton, preimage_iUnion₂, image_eq_iUnion]
 
 lemma ConnectedComponents.discreteTopology_iff :
-    DiscreteTopology (ConnectedComponents α) ↔ ∀ x : α, IsOpen (connectedComponent x) := by
+    DiscreteTopology (ConnectedComponents X) ↔ ∀ x : X, IsOpen (connectedComponent x) := by
   simp_rw [discreteTopology_iff_isOpen_singleton, ← connectedComponents_preimage_singleton,
     isQuotientMap_coe.isOpen_preimage, surjective_coe.forall]
 
@@ -669,8 +669,8 @@ end connectedComponentSetoid
 
 /-- If every map to `Bool` (a discrete two-element space), that is
 continuous on a set `s`, is constant on s, then s is preconnected -/
-theorem isPreconnected_of_forall_constant {s : Set α}
-    (hs : ∀ f : α → Bool, ContinuousOn f s → ∀ x ∈ s, ∀ y ∈ s, f x = f y) : IsPreconnected s := by
+theorem isPreconnected_of_forall_constant {s : Set X}
+    (hs : ∀ f : X → Bool, ContinuousOn f s → ∀ x ∈ s, ∀ y ∈ s, f x = f y) : IsPreconnected s := by
   unfold IsPreconnected
   by_contra! ⟨u, v, u_op, v_op, hsuv, ⟨x, x_in_s, x_in_u⟩, ⟨y, y_in_s, y_in_v⟩, H⟩
   have hy : y ∉ u := fun y_in_u => eq_empty_iff_forall_notMem.mp H y ⟨y_in_s, ⟨y_in_u, y_in_v⟩⟩
@@ -684,12 +684,12 @@ theorem isPreconnected_of_forall_constant {s : Set α}
 
 /-- A `PreconnectedSpace` version of `isPreconnected_of_forall_constant` -/
 theorem preconnectedSpace_of_forall_constant
-    (hs : ∀ f : α → Bool, Continuous f → ∀ x y, f x = f y) : PreconnectedSpace α :=
+    (hs : ∀ f : X → Bool, Continuous f → ∀ x y, f x = f y) : PreconnectedSpace X :=
   ⟨isPreconnected_of_forall_constant fun f hf x _ y _ =>
       hs f (continuousOn_univ.mp hf) x y⟩
 
 theorem preconnectedSpace_iff_clopen :
-    PreconnectedSpace α ↔ ∀ s : Set α, IsClopen s → s = ∅ ∨ s = Set.univ := by
+    PreconnectedSpace X ↔ ∀ s : Set X, IsClopen s → s = ∅ ∨ s = Set.univ := by
   refine ⟨fun _ _ => isClopen_iff.mp, fun h ↦ ?_⟩
   refine preconnectedSpace_of_forall_constant fun f hf x y ↦ ?_
   have : f ⁻¹' {false} = (f ⁻¹' {true})ᶜ := by
@@ -697,8 +697,8 @@ theorem preconnectedSpace_iff_clopen :
   obtain (h | h) := h _ ((isClopen_discrete {true}).preimage hf) <;> simp_all
 
 theorem connectedSpace_iff_clopen :
-    ConnectedSpace α ↔ Nonempty α ∧ ∀ s : Set α, IsClopen s → s = ∅ ∨ s = Set.univ := by
+    ConnectedSpace X ↔ Nonempty X ∧ ∀ s : Set X, IsClopen s → s = ∅ ∨ s = Set.univ := by
   rw [connectedSpace_iff_univ, IsConnected, ← preconnectedSpace_iff_univ,
     preconnectedSpace_iff_clopen, Set.nonempty_iff_univ_nonempty]
 
-instance [CompactSpace α] : CompactSpace <| ConnectedComponents α := Quotient.compactSpace
+instance [CompactSpace X] : CompactSpace <| ConnectedComponents X := Quotient.compactSpace

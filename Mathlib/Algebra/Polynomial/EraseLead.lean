@@ -79,8 +79,8 @@ theorem self_sub_C_mul_X_pow {R : Type*} [Ring R] (f : R[X]) :
 
 theorem eraseLead_ne_zero (f0 : 2 ≤ #f.support) : eraseLead f ≠ 0 := by
   rw [Ne, ← card_support_eq_zero, eraseLead_support]
-  exact
-    (zero_lt_one.trans_le <| (tsub_le_tsub_right f0 1).trans Finset.pred_card_le_card_erase).ne.symm
+  exact (zero_lt_one.trans_le <| (tsub_le_tsub_right f0 1).trans
+    Finset.card_sub_one_le_card_erase).ne.symm
 
 theorem lt_natDegree_of_mem_eraseLead_support {a : ℕ} (h : a ∈ (eraseLead f).support) :
     a < f.natDegree := by
@@ -257,7 +257,7 @@ theorem nextCoeff_eq_zero_of_eraseLead_eq_zero (h : f.eraseLead = 0) : f.nextCoe
   by_contra h₂
   exact leadingCoeff_ne_zero.mp (leadingCoeff_eraseLead_eq_nextCoeff h₂ ▸ h₂) h
 
-/-- If we erase the leading coefficient of a `Polynomial.coeffList` like [+,0,...], and then
+/-- If we erase the leading coefficient of a `Polynomial.coeffList` like `[+,0,...]`, and then
 multiply by a linear term, it's equivalent to erasing the first two coefficients of the product. -/
 lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZeroDivisors R]
     [Nontrivial R] {x : R} {P : R[X]} (hx : x ≠ 0) (h : P.nextCoeff = 0) :
@@ -296,7 +296,7 @@ lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZ
     have hd₁ : n < ((X - C x) * P).eraseLead.natDegree := by
       linarith [natDegree_eraseLead_add_one h₂]
     rw [← self_sub_monomial_natDegree_leadingCoeff, coeff_sub, coeff_monomial_apply,
-      ite_eq_right hd₁.ne', ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
+      ite_eq_right hd₁.ne, ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
       coeff_monomial_apply, ite_eq_right (by lia)]
     rw [← self_sub_monomial_natDegree_leadingCoeff, mul_sub, coeff_sub,
       sub_zero, sub_zero, eq_sub_iff_add_eq, add_eq_left]
