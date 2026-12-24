@@ -5,6 +5,7 @@ Authors: Jon Eugster, Eric Wieser
 -/
 module
 
+public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.RingTheory.Localization.FractionRing
@@ -50,6 +51,11 @@ theorem CharP.of_ringHom_of_ne_zero [NonAssocSemiring R] [NoZeroDivisors R]
     ((H.isUnit_or_isUnit e).resolve_left (Nat.isUnit_iff.not.mpr (char_ne_one A q)))
   rw [this, mul_one] at e
   exact e ▸ hq
+
+/-- Given `R →+* A`, where `R` has prime characteristic and `A ≠ 0`, then `char A = char R`. -/
+theorem CharP.of_ringHom_of_prime [NonAssocSemiring R] [NonAssocSemiring A] (f : R →+* A)
+    [Nontrivial A] (p : ℕ) [hp : Fact p.Prime] [CharP R p] : CharP A p :=
+  (charP_iff_prime_eq_zero hp.out).mpr (by grind [cast_eq_zero R p, map_natCast f p])
 
 /-- If a ring homomorphism `R →+* A` is injective then `A` has the same characteristic as `R`. -/
 theorem charP_of_injective_ringHom [NonAssocSemiring R] [NonAssocSemiring A]
@@ -173,12 +179,19 @@ lemma RingHom.charP_iff_charP {K L : Type*} [DivisionRing K] [NonAssocSemiring L
     (f : K →+* L) (p : ℕ) : CharP K p ↔ CharP L p := by
   simp only [charP_iff, ← f.injective.eq_iff, map_natCast f, map_zero f]
 
+lemma RingHom.expChar_iff_expChar {K L : Type*} [DivisionRing K] [NonAssocSemiring L] [Nontrivial L]
+    (f : K →+* L) (p : ℕ) : ExpChar K p ↔ ExpChar L p := by
+  rw [expChar_iff f (RingHom.injective f)]
+
 section
 
 variable (K L : Type*) [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L]
 
 protected theorem Algebra.charP_iff (p : ℕ) : CharP K p ↔ CharP L p :=
   (algebraMap K L).charP_iff_charP p
+
+protected theorem Algebra.expChar_iff (p : ℕ) : ExpChar K p ↔ ExpChar L p :=
+  (algebraMap K L).expChar_iff_expChar p
 
 theorem Algebra.ringChar_eq : ringChar K = ringChar L := by
   rw [ringChar.eq_iff, Algebra.charP_iff K L]
