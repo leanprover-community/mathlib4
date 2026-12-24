@@ -71,7 +71,9 @@ lemma isGorensteinRing_of_ringEquiv {R' : Type v} [CommRing R']
     (e : R ≃+* R') [IsGorensteinRing R] : IsGorensteinRing R' := by
   have := isNoetherianRing_of_ringEquiv _ e
   apply (isGorensteinRing_iff R').mpr (fun p' hp' ↦ ?_)
-  have := (isGorensteinRing_iff R).mp ‹_› (p'.comap e) (Ideal.comap_isPrime e p')
+  have := (isGorensteinRing_iff R).mp ‹_› (p'.comap (RingHomClass.toRingHom e))
+    (Ideal.comap_isPrime p' (RingHomClass.toRingHom e))
   exact IsGorensteinLocalRing.of_ringEquiv
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime (p'.comap e))
-      (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
+    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime
+      (p'.comap (RingHomClass.toRingHom e)))
+        (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
