@@ -538,7 +538,7 @@ class CoeAdjoinAux (x : α) (s : Set α) : Prop where mem : x ∈ s
 
 scoped instance (x : α) : CoeAdjoinAux x {x} := ⟨Set.mem_singleton x⟩
 
-scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert x s⟩
+scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert_self x s⟩
 
 scoped instance (x y : α) (s : Set α) [CoeAdjoinAux x s] : CoeAdjoinAux x (insert y s) :=
   ⟨Set.mem_insert_of_mem y CoeAdjoinAux.mem⟩
