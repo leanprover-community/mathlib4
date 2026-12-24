@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Support
 
 import Mathlib.RingTheory.Localization.InvSubmonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unramified locus of an algebra
 
@@ -84,8 +81,7 @@ theorem IsUnramifiedAt.residueField
     (P : Ideal R) [P.IsPrime] (Q : Ideal A) [Q.IsPrime]
     [Algebra.IsUnramifiedAt R Q]
     (Q' : Ideal (P.Fiber A)) [Q'.IsPrime]
-    (hQ' : Q = Q'.comap ((Algebra.TensorProduct.includeRight : A →ₐ[R] P.ResidueField ⊗[R] A) :
-      A →+* P.ResidueField ⊗[R] A)) :
+    (hQ' : Q = Q'.comap Algebra.TensorProduct.includeRight.toRingHom) :
     IsUnramifiedAt P.ResidueField Q' := by
   let f₀ : Localization.AtPrime Q →ₐ[R] Localization.AtPrime Q' :=
     Localization.localAlgHom Q Q' _ hQ'

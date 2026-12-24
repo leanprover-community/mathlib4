@@ -8,9 +8,6 @@ module
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Separation.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Not normal topological spaces
 
@@ -19,7 +16,7 @@ discrete subspace of cardinality continuum is not a normal topological space.
 
 ## References
 
-* {cite "zbMATH02107988"}[Willard's _General Topology_]
+* {cite "willard2004"}[Willard's _General Topology_]
 -/
 
 public section

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Hom
 public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conditionally complete linear ordered fields
 
@@ -287,7 +284,8 @@ def inducedOrderRingIso : β ≃+*o γ :=
       refine ⟨fun h => ?_, fun h => inducedMap_mono _ _ h⟩
       convert inducedMap_mono γ β h
       all_goals
-        rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
+        rw [inducedOrderRingHom, OrderRingHom.coe_mk,
+          AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
         dsimp
         rw [inducedMap_inv_self β γ _] }
 

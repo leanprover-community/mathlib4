@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Algebraic.Integral
 
 import Mathlib.Algebra.CharP.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The field structure of rational functions
 
@@ -648,10 +645,10 @@ theorem coe_mapAlgHom_eq_coe_map (φ : K[X] →ₐ[S] R[X]) (hφ : K[X]⁰ ≤ R
 /-- Lift an injective algebra homomorphism `K[X] →ₐ[S] L` to a `K⟮X⟯ →ₐ[S] L`
 by mapping both the numerator and denominator and quotienting them. -/
 def liftAlgHom : K⟮X⟯ →ₐ[S] L :=
-  { liftRingHom φ.toRingHom hφ with
+  { liftRingHom φ hφ with
     commutes' := fun r => by
-      simp_rw [RingHom.toFun_eq_coe, AlgHom.toRingHom_eq_coe, algebraMap_apply r,
-        liftRingHom_apply_div, AlgHom.coe_toRingHom, map_one, div_one, AlgHom.commutes] }
+      simp_rw [RingHom.toFun_eq_coe, AlgHom.toRingHom_eq_ofClass, algebraMap_apply r,
+        liftRingHom_apply_div, RingHom.coe_ofClass, map_one, div_one, AlgHom.commutes] }
 
 theorem liftAlgHom_apply_ofFractionRing_mk (n : K[X]) (d : K[X]⁰) :
     liftAlgHom φ hφ (ofFractionRing (Localization.mk n d)) = φ n / φ d :=

@@ -12,9 +12,6 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The good products span
 
@@ -102,7 +99,6 @@ theorem list_prod_apply {I} (C : Set (I → Bool)) (x : C) (l : List (LocallyCon
   rw [← map_list_prod (FunLike.evalMonoidHom (LocallyConstant _ _) x) l,
     FunLike.evalMonoidHom_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem factors_prod_eq_basis_of_eq {x y : (π C fun x ↦ x ∈ s)} (h : y = x) :
     (factors C s x).prod y = 1 := by
   rw [list_prod_apply (π C (· ∈ s)) y _]
@@ -238,7 +234,7 @@ theorem fin_comap_jointlySurjective
       continuous_projRestrict _ _⟩ := by
   obtain ⟨J, g, h⟩ := @Profinite.exists_locallyConstant (Finset I)ᵒᵖ _ _ _
     (spanCone hC.isCompact) ℤ
-    (spanCone_isLimit hC.isCompact) f
+    (spanConeIsLimit hC.isCompact) f
   exact ⟨(Opposite.unop J), g, h⟩
 
 /-- The good products span all of `LocallyConstant C ℤ` if `C` is closed. -/

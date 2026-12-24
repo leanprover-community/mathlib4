@@ -86,7 +86,7 @@ theorem t2Space_quotient_collapse_of_separatedNhds
   · exact Disjoint.symm <| this h b a hab.symm (by grind [Quotient.eq, collapse_iff])
   refine ((h a ha b (by grind)).image_mk_collapse (subset_insert b s)).disjoint_nhdsSet.mono ?_ ?_
   · exact (nhds_le_nhdsSet (mem_image_of_mem _ (mem_singleton_of_eq rfl)))
-  · exact (nhds_le_nhdsSet (mem_image_of_mem _ (mem_insert b s)))
+  · exact (nhds_le_nhdsSet (mem_image_of_mem _ (mem_insert_self b s)))
 
 end Setoid
 

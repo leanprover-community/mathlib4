@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Category.LightProfinite.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The light profinite set classifying convergent sequences
 

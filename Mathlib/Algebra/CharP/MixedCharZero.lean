@@ -58,7 +58,7 @@ equivalent conditions.
 
 ## TODO
 
-* Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section
@@ -341,9 +341,9 @@ theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → 
 /--
 In an `IsDomain R`, split any `Prop` over `R` into the three cases:
 
-- _prime_ characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+* _prime_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_domain [IsDomain R]
     (h_pos : ∀ p : ℕ, Nat.Prime p → CharP R p → P)
@@ -356,9 +356,9 @@ theorem split_by_characteristic_domain [IsDomain R]
 /--
 In a local ring `R`, split any predicate over `R` into the three cases:
 
-- _prime power_ characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+* _prime power_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_localRing [IsLocalRing R]
     (h_pos : ∀ p : ℕ, IsPrimePow p → CharP R p → P) (h_equal : Algebra ℚ R → P)
