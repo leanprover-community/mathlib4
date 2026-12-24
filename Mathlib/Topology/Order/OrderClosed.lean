@@ -117,11 +117,11 @@ variable [TopologicalSpace X] [Preorder X] [ClosedIicTopology X] {f : Y → X} {
 theorem isClosed_Iic : IsClosed (Iic a) :=
   ClosedIicTopology.isClosed_Iic a
 
-@[to_dual self (reorder := 4 5, 6 7), closedness .]
+@[to_dual self (reorder := 4 5, a b), closedness .]
 theorem isClosed_Icc [ClosedIciTopology X] {a b : X} : IsClosed (Icc a b) :=
   .inter isClosed_Ici isClosed_Iic
 
-@[to_dual self (reorder := 4 5, 6 7), simp, closedness =]
+@[to_dual self (reorder := 4 5, a b), simp, closedness =]
 theorem closure_Icc [ClosedIciTopology X] (a b : X) : closure (Icc a b) = Icc a b :=
   isClosed_Icc.closure_eq
 
@@ -402,6 +402,51 @@ theorem continuousWithinAt_Ioc_iff_Iic (h : a < b) :
     ContinuousWithinAt f (Ioc a b) b ↔ ContinuousWithinAt f (Iic b) b := by
   simp only [ContinuousWithinAt, nhdsWithin_Ioc_eq_nhdsLE h]
 
+section
+
+variable [ClosedIciTopology X] {a b : X}
+
+@[to_dual self (reorder := 4 5, a b)]
+theorem isOpen_Ioo : IsOpen (Ioo a b) :=
+  IsOpen.inter isOpen_Ioi isOpen_Iio
+
+@[to_dual self (reorder := 4 5, a b), simp]
+theorem interior_Ioo : interior (Ioo a b) = Ioo a b :=
+  isOpen_Ioo.interior_eq
+
+@[to_dual self (reorder := 4 5, a b)]
+theorem Ioo_subset_closure_interior : Ioo a b ⊆ closure (interior (Ioo a b)) := by
+  simp only [interior_Ioo, subset_closure]
+
+@[to_dual self (reorder := 4 5, a b, ha hb)]
+theorem Ioo_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Ioo a b ∈ 𝓝 x :=
+  IsOpen.mem_nhds isOpen_Ioo ⟨ha, hb⟩
+
+@[to_dual (reorder := ha hb)]
+theorem Ioc_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Ioc a b ∈ 𝓝 x :=
+  mem_of_superset (Ioo_mem_nhds ha hb) Ioo_subset_Ioc_self
+
+@[to_dual self (reorder := 4 5, a b, ha hb)]
+theorem Icc_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Icc a b ∈ 𝓝 x :=
+  mem_of_superset (Ioo_mem_nhds ha hb) Ioo_subset_Icc_self
+
+/--
+The only order closed topology on a linear order which is a `PredOrder` and a `SuccOrder`
+is the discrete topology.
+
+This theorem is not an instance,
+because it causes searches for `PredOrder` and `SuccOrder` with their `Preorder` arguments
+and very rarely matches.
+-/
+@[to_dual self (reorder := 4 5, 6 7)]
+theorem DiscreteTopology.of_predOrder_succOrder [PredOrder X] [SuccOrder X] :
+    DiscreteTopology X := by
+  refine discreteTopology_iff_nhds.mpr fun a ↦ ?_
+  rw [← nhdsWithin_univ, ← Iic_union_Ioi, nhdsWithin_union, PredOrder.nhdsLE, SuccOrder.nhdsGT,
+    sup_bot_eq]
+
+end
+
 end LinearOrder
 
 end ClosedIicTopology
@@ -596,52 +641,7 @@ theorem isOpen_lt [TopologicalSpace Y] {f g : Y → X} (hf : Continuous f) (hg :
 theorem isOpen_lt_prod : IsOpen { p : X × X | p.1 < p.2 } :=
   isOpen_lt continuous_fst continuous_snd
 
-variable {a b : X}
-
-@[to_dual self]
-theorem isOpen_Ioo : IsOpen (Ioo a b) :=
-  IsOpen.inter isOpen_Ioi isOpen_Iio
-
-@[to_dual self, simp]
-theorem interior_Ioo : interior (Ioo a b) = Ioo a b :=
-  isOpen_Ioo.interior_eq
-
-@[to_dual self]
-theorem Ioo_subset_closure_interior : Ioo a b ⊆ closure (interior (Ioo a b)) := by
-  simp only [interior_Ioo, subset_closure]
-
-@[to_dual self (reorder := a b, ha hb)]
-theorem Ioo_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Ioo a b ∈ 𝓝 x :=
-  IsOpen.mem_nhds isOpen_Ioo ⟨ha, hb⟩
-
-@[to_dual (reorder := ha hb)]
-theorem Ioc_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Ioc a b ∈ 𝓝 x :=
-  mem_of_superset (Ioo_mem_nhds ha hb) Ioo_subset_Ioc_self
-
-@[to_dual self (reorder := a b, ha hb)]
-theorem Icc_mem_nhds {a b x : X} (ha : a < x) (hb : x < b) : Icc a b ∈ 𝓝 x :=
-  mem_of_superset (Ioo_mem_nhds ha hb) Ioo_subset_Icc_self
-
-/--
-The only order closed topology on a linear order which is a `PredOrder` and a `SuccOrder`
-is the discrete topology.
-
-This theorem is not an instance,
-because it causes searches for `PredOrder` and `SuccOrder` with their `Preorder` arguments
-and very rarely matches.
--/
-@[to_dual self (reorder := 5 6)]
-theorem DiscreteTopology.of_predOrder_succOrder [PredOrder X] [SuccOrder X] :
-    DiscreteTopology X := by
-  refine discreteTopology_iff_nhds.mpr fun a ↦ ?_
-  rw [← nhdsWithin_univ, ← Iic_union_Ioi, nhdsWithin_union, PredOrder.nhdsLE, SuccOrder.nhdsGT,
-    sup_bot_eq]
-
-end LinearOrder
-
-section LinearOrder
-
-variable [TopologicalSpace X] [LinearOrder X] [OrderClosedTopology X] {f g : Y → X}
+variable {f g : Y → X}
 
 section
 
