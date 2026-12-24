@@ -20,11 +20,9 @@ group,
 thereby showing that the forgetful functor `forget₂ GrpCat MonCat` preserves filtered colimits.
 In particular, this implies that `forget GrpCat` preserves filtered colimits.
 Similarly for `AddGrpCat`, `CommGrpCat` and `AddCommGrpCat`.
-
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -69,7 +67,7 @@ theorem colimit_one_eq (j : J) : (1 : G.{v, u} F) = G.mk F ⟨j, 1⟩ :=
 @[to_additive]
 theorem colimit_mul_mk_eq (x y : Σ j, F.obj j) (k : J) (f : x.1 ⟶ k) (g : y.1 ⟶ k) :
     G.mk.{v, u} F x * G.mk F y = G.mk F ⟨k, F.map f x.2 * F.map g y.2⟩ :=
-  MonCat.FilteredColimits.colimit_mul_mk_eq _ _ _ _ _ _
+  MonCat.FilteredColimits.colimit_mul_mk_eq ..
 
 @[to_additive]
 lemma colimit_mul_mk_eq' {j : J} (x y : F.obj j) :
@@ -121,7 +119,7 @@ noncomputable instance colimitGroup : Group (G.{v, u} F) :=
 /-- The bundled group giving the filtered colimit of a diagram. -/
 @[to_additive /-- The bundled additive group giving the filtered colimit of a diagram. -/]
 noncomputable def colimit : GrpCat.{max v u} :=
-  GrpCat.of (G.{v, u} F)
+  ↧(G.{v, u} F)
 
 /-- The cocone over the proposed colimit group. -/
 @[to_additive /-- The cocone over the proposed colimit additive group. -/]
@@ -142,6 +140,7 @@ noncomputable def colimitCoconeIsColimit : IsColimit (colimitCocone.{v, u} F) :=
 noncomputable instance forget₂Mon_preservesFilteredColimits :
     PreservesFilteredColimits.{u} (forget₂ GrpCat.{u} MonCat.{u}) where
       preserves_filtered_colimits x hx1 _ :=
+      letI : Category.{u, u} x := hx1
       ⟨fun {F} => preservesColimit_of_preserves_colimit_cocone (colimitCoconeIsColimit.{u, u} F)
           (MonCat.FilteredColimits.colimitCoconeIsColimit.{u, u} _)⟩
 
@@ -181,7 +180,7 @@ noncomputable instance colimitCommGroup : CommGroup.{max v u} (G.{v, u} F) :=
 @[to_additive
 /-- The bundled additive commutative group giving the filtered colimit of a diagram. -/]
 noncomputable def colimit : CommGrpCat :=
-  CommGrpCat.of (G.{v, u} F)
+  ↧(G.{v, u} F)
 
 /-- The cocone over the proposed colimit commutative group. -/
 @[to_additive /-- The cocone over the proposed colimit additive commutative group. -/]
@@ -202,6 +201,7 @@ noncomputable def colimitCoconeIsColimit : IsColimit (colimitCocone.{v, u} F) :=
 noncomputable instance forget₂Group_preservesFilteredColimits :
     PreservesFilteredColimits (forget₂ CommGrpCat GrpCat.{u}) where
   preserves_filtered_colimits J hJ1 _ :=
+    letI : Category J := hJ1
     { preservesColimit := fun {F} =>
         preservesColimit_of_preserves_colimit_cocone (colimitCoconeIsColimit.{u, u} F)
           (GrpCat.FilteredColimits.colimitCoconeIsColimit.{u, u}

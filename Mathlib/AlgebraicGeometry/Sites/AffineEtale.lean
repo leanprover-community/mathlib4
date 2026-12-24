@@ -5,8 +5,9 @@ Authors: Christian Merten, Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.AB
-public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
+-- these `ModuleCat` instances are only used by the `example` below, which `shake` cannot see
+public import Mathlib.Algebra.Category.ModuleCat.AB  -- shake: keep
+public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits  -- shake: keep
 public import Mathlib.AlgebraicGeometry.Sites.Affine
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
@@ -23,9 +24,9 @@ dense, which allows to show that if `S : Scheme.{u}`, then we can sheafify
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv`: The category of sheaves on the
+* `AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv`: The category of sheaves on the
   small affine étale site is equivalent to the category of schemes on the small étale site.
-- `AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology`: The category of
+* `AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology`: The category of
   sheaves on the étale site with values in a Grothendieck abelian category is Grothendieck abelian.
 -/
 
@@ -42,7 +43,7 @@ variable {S : Scheme.{u}}
 /-- The small affine étale site: The category of affine schemes étale over `S`, whose objects are
 commutative rings `R` with an étale structure morphism `Spec R ⟶ S`. -/
 def AffineEtale (S : Scheme.{u}) : Type (u + 1) :=
-  MorphismProperty.CostructuredArrow @Etale.{u} ⊤ Scheme.Spec.{u} S
+  MorphismProperty.CostructuredArrow etale.{u} ⊤ Scheme.Spec.{u} S
 deriving Category, HasPullbacks
 
 namespace AffineEtale
@@ -77,6 +78,7 @@ instance : Functor.IsDenseSubsite (topology S) S.smallEtaleTopology (AffineEtale
   dsimp [topology]
   infer_instance
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : Functor.IsOneHypercoverDense.{u} (AffineEtale.Spec S)
     (topology S) S.smallEtaleTopology :=
   isOneHypercoverDense_toOver_Spec _
@@ -105,11 +107,6 @@ instance : ((AffineEtale.Spec S).sheafPushforwardContinuous A
 instance : HasSheafify S.smallEtaleTopology A :=
   Functor.IsDenseSubsite.hasSheafify_of_isEquivalence
     (AffineEtale.topology S) S.smallEtaleTopology (AffineEtale.Spec S)
-
-instance :
-    ((AffineEtale.Spec S).sheafPushforwardContinuous A
-      (AffineEtale.topology S) S.smallEtaleTopology).IsEquivalence :=
-  Functor.isEquivalence_of_isOneHypercoverDense _ _ _ _
 
 instance : (AffineEtale.topology S).WEqualsLocallyBijective A :=
   .ofEssentiallySmall (AffineEtale.topology S)

@@ -13,14 +13,15 @@ public import Mathlib.Topology.Maps.Strict.Basic
 /-!
 # Strict Group Homomorphisms
 
-In this file, we study homomorphisms of topological groups which are *strict* in the sense
+In this file, we study homomorphisms of topological groups which are _strict_ in the sense
 of `Topology.IsStrictMap`.
 
 We provide specialized variations of general facts about `IsStrictMap` for convenience.
 But we also show that strict group homomorphisms enjoy some extra properties compared to general
 strict maps. Namely, we provide:
+
 * `isStrictMap_iff_isOpenQuotientMap_rangeRestrict`: `f` is a strict group homomorphism if
-  and only if the `rangeRestrict` of `f` is an *open* quotient map. This ultimately relies
+  and only if the `rangeRestrict` of `f` is an _open_ quotient map. This ultimately relies
   on `MonoidHom.isOpenQuotientMap_of_isQuotientMap`.
 * `isStrictMap_prodMap`: The product (in the sense of `MonoidHom.prodMap`) of strict group
   homomorphisms is strict. Note that this result is false for general maps; what makes things work
@@ -29,7 +30,7 @@ strict maps. Namely, we provide:
 
 @[expose] public section
 
-open Function Set Topology QuotientGroup
+open Topology QuotientGroup
 
 namespace MonoidHom
 
@@ -80,10 +81,10 @@ protected lemma isStrictMap_iff_isOpenQuotientMap_rangeRestrict :
 
 variable [TopologicalSpace G'] [IsTopologicalGroup G'] [TopologicalSpace H']
 
-/-- The product (in the sense of `Prod.map`) of group homomorphisms is strict if and only if each
-of the homomorphisms is strict. -/
-@[to_additive isStrictMap_prodMap_iff /-- The product (in the sense of `Prod.map`) of additive group
-homomorphisms is strict if and only if each of the homomorphisms is strict. -/]
+/-- The product (in the sense of `MonoidHom.prodMap`) of group homomorphisms is strict if and only
+if both homomorphisms are strict. -/
+@[to_additive isStrictMap_prodMap_iff /-- The product (in the sense of `AddMonoidHom.prodMap`) of
+additive group homomorphisms is strict if and only if both homomorphisms are strict. -/]
 protected lemma isStrictMap_prodMap_iff :
     IsStrictMap (f.prodMap g) ↔ IsStrictMap f ∧ IsStrictMap g := by
   simp_rw [MonoidHom.isStrictMap_iff_isOpenQuotientMap_rangeRestrict]
@@ -92,9 +93,9 @@ protected lemma isStrictMap_prodMap_iff :
   have eq : Φ ∘ (f.prodMap g).rangeRestrict = f.rangeRestrict.prodMap g.rangeRestrict := rfl
   rw [← Φ.comp_isOpenQuotientMap_iff, eq, MonoidHom.coe_prodMap, isOpenQuotientMap_prodMap_iff]
 
-/-- The product (in the sense of `Prod.map`) of strict group homomorphisms is strict. -/
-@[to_additive isStrictMap_prodMap /-- The product (in the sense of `Prod.map`) of strict additive
-group homomorphisms is strict. -/]
+/-- The product (in the sense of `MonoidHom.prodMap`) of strict group homomorphisms is strict. -/
+@[to_additive isStrictMap_prodMap /-- The product (in the sense of `AddMonoidHom.prodMap`) of strict
+additive group homomorphisms is strict. -/]
 protected lemma isStrictMap_prodMap (hf : IsStrictMap f)
     (hg : IsStrictMap g) : IsStrictMap (f.prodMap g) :=
   MonoidHom.isStrictMap_prodMap_iff.mpr ⟨hf, hg⟩
