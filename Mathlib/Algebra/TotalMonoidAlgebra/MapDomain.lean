@@ -104,6 +104,44 @@ lemma range_map (f : R →+ S) :
     refine ⟨ofCoeff x, ?_⟩
     ext i; exact hx i
 
+@[to_additive]
+lemma map_injective {f : R →+ S} (hf : Injective f) : Injective (map (M := M) f) := by
+  intro x y h
+  ext m
+  exact hf (congrArg (coeff · m) h)
+
+@[to_additive]
+lemma map_inj {p q} {f : R →+ S} (hf : Injective f) :
+    map (M := M) f p = map f q ↔ p = q := (map_injective hf).eq_iff
+
+@[to_additive]
+lemma map_injective_iff [Nonempty M] (f : R →+ S) :
+    Injective (map (M := M) f) ↔ Injective f := by
+  refine ⟨fun h ↦ ?_, map_injective⟩
+  rw [← injective_comp_left_iff (α := M)]
+  exact coeff_injective.comp (h.comp ofCoeff_injective)
+
+@[to_additive]
+lemma map_eq_zero_iff {f : R →+ S} (hf : Injective f) (x : R⟦M⟧) :
+    map f x = 0 ↔ x = 0 := by
+  rw [← TotalMonoidAlgebra.map_zero f, map_inj hf]
+
+/-- `TotalMonoidAlgebra.map` of a surjective function is surjective. -/
+@[to_additive /-- `TotalAddMonoidAlgebra.map` of an surjective function is surjective. -/]
+lemma map_surjective {f : R →+ S} (he : Surjective f) : Surjective (map (M := M) f) := by
+  rw [← Set.range_eq_univ, range_map]
+  ext y
+  simp only [Set.mem_range, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+  intro m
+  exact he (y.coeff m)
+
+@[to_additive]
+lemma map_surjective_iff [Nonempty M] (f : R →+ S) :
+    Surjective (map (M := M) f) ↔ Surjective f := by
+  refine ⟨fun h ↦ ?_, map_surjective⟩
+  rw [← surjective_comp_left_iff (α := M)]
+  exact coeffEquiv.surjective.comp (h.comp coeffEquiv.symm.surjective)
+
 /-- `TotalMonoidAlgebra.map` of a surjective function is surjective. -/
 @[to_additive /-- `TotalAddMonoidAlgebra.map` of an surjective function is surjective. -/]
 lemma map_surjective (f : R →+ S) (he : Surjective f) : Surjective (map (M := M) f) := by
