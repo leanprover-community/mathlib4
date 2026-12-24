@@ -184,17 +184,13 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
           J.toAssociatedGraded I := by
   obtain ⟨s, hs⟩ := fg
   have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ hs ▸ Ideal.subset_span hx
-  have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) =
-    (reesAlgebraToAssociatedGraded I).ker ⊔ (J.map C).comap (reesAlgebra I).val := by
-    rw [Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective, sup_comm]
   choose g g_spec using fun (x : s) ↦
-    Ideal.exists_of_comap_eq_ker_sup _ Ideal.Quotient.mk_surjective this (smem x.val x.property)
+    (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp (smem x.val x.property)
   let ι := Sigma (fun (x : s) ↦ (g x).val.support)
   let deg : ι → ℕ := fun ⟨i, j⟩ ↦ j
   let coeff : ι → R := fun ⟨i, j⟩ ↦ (g i).val.coeff j.val
-  have monomial_mem (i : ι) : monomial (deg i) (coeff i) ∈ reesAlgebra I := by
-    match i with
-    | ⟨i, j⟩ => exact reesAlgebra.monomial_mem.mpr ((mem_reesAlgebra_iff I _).mp (g i).property j)
+  have monomial_mem (i : ι) : monomial (deg i) (coeff i) ∈ reesAlgebra I :=
+    reesAlgebra.monomial_coeff_mem (g i.1) i.2
   have monomial_mem' (i : ι) : monomial (deg i) (coeff i) ∈ J.map C := by
     match i with
     | ⟨i, j⟩ => simpa [Polynomial.monomial_mem_map_C_iff, coeff]
