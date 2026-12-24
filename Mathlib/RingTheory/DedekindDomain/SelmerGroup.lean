@@ -61,28 +61,22 @@ cohomological definition will be provided when possible.
 class group, selmer group, unit group
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 local notation K "/" n => Units.ModPow K n
 
 namespace IsDedekindDomain
-
-noncomputable section
 
 open WithZero
 
 universe u v
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
-  [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
-
-/-! ## Selmer groups -/
-
-variable {S S' : Set <| HeightOneSpectrum R} {n : ℕ}
+  [Algebra R K] [IsFractionRing R K] {S S' : Set <| HeightOneSpectrum R} {n : ℕ}
 
 /-- The Selmer group `K⟮S, n⟯`. -/
 def selmerGroup : Subgroup <| K/n where
-  carrier := {x : K/n | ∀ (v) (_ : v ∉ S), (v : HeightOneSpectrum R).valuationOfNeZeroMod n x = 1}
+  carrier := {x : K/n | ∀ (v) (_ : v ∉ S), (v : HeightOneSpectrum R).unitValuationMod n x = 1}
   one_mem' _ _ := by rw [map_one]
   mul_mem' hx hy v hv := by rw [map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
@@ -90,12 +84,12 @@ def selmerGroup : Subgroup <| K/n where
 @[inherit_doc selmerGroup]
 scoped notation3:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
 
-theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, v.valuationOfNeZeroMod n x = 1 :=
+theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, v.unitValuationMod n x = 1 :=
   .rfl
 
 theorem mk_mem_selmerGroup_iff {x : Kˣ} :
     (x : K/n) ∈ K⟮S, n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ log (v.valuation K x) :=
-  mem_selmerGroup_iff.trans <| forall₂_congr fun v _ ↦ v.valuationOfNeZeroMod_mk_eq_one_iff
+  mem_selmerGroup_iff.trans <| forall₂_congr fun v _ ↦ v.unitValuationMod_mk_eq_one_iff
 
 namespace selmerGroup
 
@@ -103,7 +97,7 @@ theorem monotone (hS : S ≤ S') : K⟮S, n⟯ ≤ K⟮S', n⟯ := fun _ hx v =>
 
 /-- The multiplicative `v`-adic valuations on `K⟮S, n⟯` for all `v ∈ S`. -/
 def valuation : K⟮S, n⟯ →* S → Multiplicative (ZMod n) where
-  toFun x v := (v : HeightOneSpectrum R).valuationOfNeZeroMod n (x : K/n)
+  toFun x v := (v : HeightOneSpectrum R).unitValuationMod n (x : K/n)
   map_one' := funext fun _ => map_one _
   map_mul' x y := by simp only [Subgroup.coe_mul, map_mul]; rfl
 
@@ -121,7 +115,7 @@ theorem valuation_ker_eq :
 def fromUnit {n : ℕ} : Rˣ →* K⟮(∅ : Set <| HeightOneSpectrum R), n⟯ where
   toFun x :=
     ⟨QuotientGroup.mk <| Units.map (algebraMap R K).toMonoidHom x, fun v _ =>
-      v.valuation_of_unit_mod_eq n x⟩
+      v.unitValuationMod_map_algebraMap n x⟩
   map_one' := by simp only [map_one, QuotientGroup.mk_one, Subgroup.mk_eq_one]
   map_mul' _ _ := by simp only [RingHom.toMonoidHom_eq_coe, map_mul, QuotientGroup.mk_mul,
     MulMemClass.mk_mul_mk]
@@ -164,7 +158,5 @@ theorem fromUnitLift_injective [Fact <| 0 < n] :
   exact Function.Injective.comp (QuotientGroup.kerLift_injective _) (MulEquiv.injective _)
 
 end selmerGroup
-
-end
 
 end IsDedekindDomain
