@@ -209,11 +209,8 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
     rw [← this]
     apply Ideal.mem_map_of_mem
     have : g ⟨x, hx⟩ =
-      ∑ j, ⟨monomial (deg ⟨⟨x, hx⟩, j⟩) (coeff ⟨⟨x, hx⟩, j⟩), monomial_mem ⟨⟨x, hx⟩, j⟩⟩ := by
-      apply SetCoe.ext
-      simp only [Finset.univ_eq_attach, AddSubmonoidClass.coe_finsetSum, deg, coeff]
-      rw [(g ⟨x, hx⟩).val.support.sum_attach (fun n ↦ (monomial n) ((g ⟨x, hx⟩).val.coeff n))]
-      exact (sum_monomial_eq (g ⟨x, hx⟩).val).symm
+      ∑ j, ⟨monomial (deg ⟨⟨x, hx⟩, j⟩) (coeff ⟨⟨x, hx⟩, j⟩), monomial_mem ⟨⟨x, hx⟩, j⟩⟩ :=
+      (reesAlgebra.as_sum_support _).trans (Finset.sum_attach _ _).symm
     rw [this]
     apply sum_mem (fun i hi ↦ Ideal.subset_span ?_)
     exact ⟨⟨⟨x, hx⟩, i⟩, rfl⟩
