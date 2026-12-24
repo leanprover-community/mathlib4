@@ -56,11 +56,6 @@ lemma span_ιMulti_of_span_eq_top (hg : Submodule.span R (Set.range g) = ⊤) (n
   simp only [Set.mem_preimage, fromTensorPower_tprod, SetLike.mem_coe]
   exact Submodule.subset_span ⟨_, rfl⟩
 
-instance finite [Module.Finite R M] : Module.Finite R (⋀[R]^n M) := by
-  obtain ⟨k, g, hg⟩ := Module.Finite.exists_fin (R := R) (M := M)
-  rw [Module.finite_def, ← span_ιMulti_of_span_eq_top hg n]
-  exact Submodule.fg_span (Set.finite_range _)
-
 lemma span_ιMulti_embedding_of_span_eq_top (hg : Submodule.span R (Set.range g) = ⊤) (n : ℕ) :
     Submodule.span R (Set.range (fun (x : Fin n ↪ ι) ↦ ιMulti R _ (g ∘ x))) = ⊤ := by
   rw [← top_le_iff, ← span_ιMulti_of_span_eq_top hg, Submodule.span_le]
@@ -72,12 +67,5 @@ lemma span_ιMulti_embedding_of_span_eq_top (hg : Submodule.span R (Set.range g)
     simp only [Function.Injective, not_forall] at hx
     obtain ⟨i, j, hx, hij⟩ := hx
     exact AlternatingMap.map_eq_zero_of_eq  _ _ (hij := hij) (by simp [hx])
-
-lemma span_ιMulti_orderEmbedding_of_span_eq_top [LinearOrder ι]
-    (hg : Submodule.span R (Set.range g) = ⊤) (n : ℕ) :
-    Submodule.span R (Set.range (fun (x : Fin n ↪o ι) ↦ ιMulti R _ (g ∘ x))) = ⊤ := by
-  convert ιMulti_family_span_of_span R hg
-  unfold ιMulti_family
-  simp [Set.range_comp']
 
 end exteriorPower
