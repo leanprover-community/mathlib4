@@ -692,6 +692,16 @@ def inrNonUnitalAlgHom (R A : Type*) [CommSemiring R] [NonUnitalSemiring A] [Mod
   map_add' := inr_add R
   map_mul' := inr_mul R
 
+theorem inr_mul_left_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((a * ·)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_left_iterate_apply_self] using map_mul_left_iterate (inrNonUnitalAlgHom R A) a a n
+
+theorem inr_mul_right_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((· * a)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_right_iterate_apply_self] using map_mul_right_iterate (inrNonUnitalAlgHom R A) a a n
+
 /-- The coercion from a non-unital `R`-algebra `A` to its unitization `Unitization R A`
 realized as a non-unital star algebra homomorphism. -/
 @[simps! apply]
