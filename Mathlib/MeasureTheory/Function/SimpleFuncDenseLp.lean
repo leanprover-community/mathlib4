@@ -285,8 +285,8 @@ variable {μ : Measure α} {p : ℝ≥0∞}
 
 A simple function `f : α →ₛ E` into a normed group `E` verifies, for a measure `μ`:
 
-- `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
-- for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
+* `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
+* for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
 -/
 
 theorem exists_forall_norm_le (f : α →ₛ F) : ∃ C, ∀ x, ‖f x‖ ≤ C :=
@@ -630,7 +630,7 @@ def indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c 
 
 @[simp]
 theorem coe_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
-    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs hμs c :=
+    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs.nullMeasurableSet hμs c :=
   rfl
 
 theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
