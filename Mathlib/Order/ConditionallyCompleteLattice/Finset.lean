@@ -21,7 +21,7 @@ variable {ι α β : Type*}
 
 section ConditionallyCompleteLattice
 
-variable [ConditionallyCompleteLattice α] {s : Set α} {a b : α}
+variable [ConditionallyCompleteLattice α]
 
 /-- Supremum of `a i`, `i : ι`, is equal to the supremum over finite suprema of `a`. -/
 @[to_dual /-- Infimum of `a i`, `i : ι`, is equal to the infimum over finite infima of `a`. -/]
