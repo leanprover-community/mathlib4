@@ -126,8 +126,7 @@ lemma map_eq_zero_iff {f : R →+ S} (hf : Injective f) (x : R⟦M⟧) :
     map f x = 0 ↔ x = 0 := by
   rw [← TotalMonoidAlgebra.map_zero f, map_inj hf]
 
-/-- `TotalMonoidAlgebra.map` of a surjective function is surjective. -/
-@[to_additive /-- `TotalAddMonoidAlgebra.map` of an surjective function is surjective. -/]
+@[to_additive]
 lemma map_surjective {f : R →+ S} (he : Surjective f) : Surjective (map (M := M) f) := by
   rw [← Set.range_eq_univ, range_map]
   ext y
