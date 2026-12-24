@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.GroupWithZero.Associated
 
 import Mathlib.Algebra.Group.Submonoid.Membership
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of associated, prime, and irreducible elements.
 

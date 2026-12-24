@@ -10,9 +10,6 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rigid (autonomous) monoidal categories
 

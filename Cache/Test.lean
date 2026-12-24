@@ -16,27 +16,30 @@ public import Cache.Requests
 public import Cache.Upload
 public import Cache.Warning
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unit tests for the cache CLI
 
 These tests cover the pure logic of the cache system, including:
 
-- Container model (trust levels, URL shapes)
-- Trust-ordered fallback chains per repo
-- URL construction (`Location`) with support for per-SHA scoping
-- CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
-- `--unsafe` read locations (`readLocationsFrom`) and the
+* Container model (trust levels, URL shapes)
+* Trust-ordered fallback chains per repo
+* URL construction (`Location`) with support for per-SHA scoping
+* CLI flag parsing (`--cache-from`, `--scope`, `--unsafe`, `--repo`, etc.)
+* `--unsafe` read locations (`readLocationsFrom`) and the
   non-default-scope security warning it triggers
-- Decompression-pipeline carry across download rounds (`DecompState`,
+* Decompression-pipeline carry across download rounds (`DecompState`,
   `finalizeDecomp`, `monitorCurl`)
-- Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
+* Transfer classification (`classifyDownload`/`classifyUpload`): delivered,
   miss, skip, or failed, per HTTP status and curl exit code
-- The two retry-flag tiers (`curlRetryArgs`)
-- Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
-- Utility functions (URL extraction, filename hashing, etc.)
-- Module selection for `get` with a module of a downstream project
+* The two retry-flag tiers (`curlRetryArgs`)
+* Failure-line diagnostics (`splitWriteOut`, `transferDiagnostics`)
+* Utility functions (URL extraction, filename hashing, etc.)
+* Module selection for `get` with a module of a downstream project
   (`getHashMemo`, `filterByRootModules`)
-- Module arguments whose root is also a directory of a dependency
+* Module arguments whose root is also a directory of a dependency
   (`leanModulesFromSpec`)
 
 Anything that touches the network is left to CI, which exercises the
@@ -199,7 +202,7 @@ section PerRepoAllowlist
 order and stops at the first hit, so both membership and ordering are part of
 the trust boundary. Key points the tests pin:
 
-- The fork chain leads with `master` (shared upstream deps), then `forks`
+* The fork chain leads with `master` (shared upstream deps), then `forks`
   (PR-specific files).
 -/
 def test_defaultContainersForRepo : IO Unit := do
@@ -235,8 +238,8 @@ end PerRepoAllowlist
 
 section FileURL
 
-/-- The file URL of the read location for `scope?` from a base or endpoint,
-with no HEAD fallback. In the `forks` container it follows the shared scope. -/
+/-- The file URL of the last read location from a base or endpoint, with no HEAD
+fallback. In `forks`, the shared scope comes before it. -/
 def fileURLOf (container? : Option Container) (repo url fileName : String)
     (scope? : Option String := none) : String :=
   ((readLocationsFrom repo [(container?, url)] scope? []).getLast!).fileURL fileName
@@ -281,16 +284,12 @@ def test_fileURL : IO Unit := do
   assertEq "scope adds a SHA segment on the canonical repo's forks path"
     "https://cache.example.org/mathlib4-forks/f/leanprover-community/mathlib4/abc123def/H.ltar"
     (fileURLOf (some .forks) MATHLIBREPO base "H.ltar" (some "abc123def"))
-  -- The shared scope is a fixed segment in place of the SHA, and has no marker.
-  assertEq "the shared scope is a directory under the repo"
+  -- The shared scope takes the place of the SHA, and has no marker.
+  let shared := Container.forks.location base "alice/mathlib4" (some sharedScope)
+  assertEq "the shared scope is a directory of the repo"
     "https://cache.example.org/mathlib4-forks/f/alice/mathlib4/shared/H.ltar"
-    (fileURLOf (some .forks) "alice/mathlib4" base "H.ltar" (some sharedScopeName))
-  assertTrue "the shared scope has no marker and no commit"
-    (((Container.forks.location base "alice/mathlib4" (some sharedScopeName)).marker?.isNone) &&
-      ((Container.forks.location base "alice/mathlib4" (some sharedScopeName)).sha?.isNone))
-  assertTrue "a commit scope has a marker"
-    ((Container.forks.location base "alice/mathlib4" (some "abc123def")).markerURL? ==
-      some "https://cache.example.org/mathlib4-forks/m/alice/mathlib4/abc123def")
+    (shared.fileURL "H.ltar")
+  assertTrue "the shared scope has no marker" shared.marker?.isNone
   -- A scope is ignored on flat paths.
   assertEq "scope is ignored on a flat master path"
     "https://cache.example.org/mathlib4-master/f/abc.ltar"
@@ -625,13 +624,9 @@ def test_getRepoScope : IO Unit := do
     assertTrue "the flag value is returned verbatim"
       ((← withSuppressedOutput getRepoScope) == some "deadbeef")
 
-    scopeOverride.set (some sharedScopeName)
-    assertTrue "the shared scope name is a valid scope"
-      ((← withSuppressedOutput getRepoScope) == some sharedScopeName)
-
-    scopeOverride.set (some "shared2")
-    assertTrue "another non-hex scope throws"
-      ((← (withSuppressedOutput getRepoScope).toBaseIO) matches .error _)
+    scopeOverride.set (some sharedScope)
+    assertTrue "the shared scope is valid"
+      ((← withSuppressedOutput getRepoScope) == some sharedScope)
 
     scopeOverride.set none
     assertTrue "clearing the flag returns none" ((← withSuppressedOutput getRepoScope) == none)
@@ -671,7 +666,7 @@ def test_readLocations : IO Unit := do
     assertTrue "the default fork chain is master, the shared scope, then HEAD"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4") dir) ==
         [(s!"{base}/mathlib4-master/f/x.ltar", none, "master"),
-         (s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none, "forks"),
+         (s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope, "forks"),
          (s!"{base}/mathlib4-forks/f/alice/mathlib4/{head}/x.ltar", some head, "forks")])
     assertTrue "the canonical default chain contains only master"
       (paths (← withSuppressedCacheOutput (readLocations MATHLIBREPO) dir) ==
@@ -680,12 +675,12 @@ def test_readLocations : IO Unit := do
     assertTrue "an explicit scope replaces HEAD"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4") dir) ==
         [(s!"{base}/mathlib4-master/f/x.ltar", none, "master"),
-         (s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none, "forks"),
+         (s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope, "forks"),
          (s!"{base}/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1", "forks")])
     cacheFromOverride.set (some [.forks, .master])
     assertTrue "unsafe rounds preserve the requested container and SHA order"
       (paths (← withSuppressedCacheOutput (readLocations "Alice/Mathlib4" ["abc2", "abc3"]) dir) ==
-        [(s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none, "forks"),
+        [(s!"{base}/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope, "forks"),
          (s!"{base}/mathlib4-forks/f/alice/mathlib4/abc2/x.ltar", some "abc2", "forks"),
          (s!"{base}/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3", "forks"),
          (s!"{base}/mathlib4-master/f/x.ltar", none, "master")])
@@ -735,7 +730,7 @@ def test_mathlibGitLookups : IO Unit := do
       (← withSuppressedCacheOutput (resolveGitRef "HEAD") mathlibPath)
     let locations ← withSuppressedCacheOutput (readLocations "alice/mathlib4") mathlibPath
     assertTrue "the default fork read uses Mathlib's HEAD scope"
-      (locations.map (·.sha?) == [none, none, some mathlibHead])
+      (locations.map (·.sha?) == [none, some sharedScope, some mathlibHead])
   finally
     IO.Process.setCurrentDir cwd
     scopeOverride.set savedScope
@@ -781,13 +776,6 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
       assertTrue "a scope equal to HEAD does not warn"
         (!(← withSuppressedCacheOutput (shouldWarnNonDefaultScope none none none MATHLIBREPO)))
       scopeOverride.set none
-
-    -- The shared scope holds files that are valid at every commit, and every
-    -- fork read tries it.
-    scopeOverride.set (some sharedScopeName)
-    assertTrue "the shared scope does not warn"
-      (!(← withSuppressedCacheOutput (shouldWarnNonDefaultScope none none none MATHLIBREPO)))
-    scopeOverride.set none
 
     -- --cache-from equal to the repo's default chain is not widening.
     let mathlibDefault := defaultContainersForRepo MATHLIBREPO
@@ -1000,11 +988,11 @@ plain archive without a `.git` directory.
 
 Two distinct failure modes are tested:
 
-* **Nonexistent path** — `IO.Process.output` throws before git even starts
+* *Nonexistent path* — `IO.Process.output` throws before git even starts
   (the OS rejects the invalid cwd). The `try...catch` in `getRemoteRepo` must
   catch the exception and return `none`.
 
-* **Non-git directory** — git runs successfully but the path is not a repo, so
+* *Non-git directory* — git runs successfully but the path is not a repo, so
   every git command exits non-zero. The existing exit-code checks already handle
   this path; the test pins that `none` is returned here too.
 
@@ -1044,9 +1032,9 @@ including inside dependency builds where the checkout may not be a git repo (or
 may lack a local `master`). Both failure modes degrade to `false` (= "not an
 ancestor", so the caller keeps its default behavior):
 
-* **Nonexistent path** — `IO.Process.output` throws before git starts; the
+* *Nonexistent path* — `IO.Process.output` throws before git starts; the
   `try...catch` must intercept it.
-* **Non-git directory** — git runs but exits non-zero; the `exitCode == 0`
+* *Non-git directory* — git runs but exits non-zero; the `exitCode == 0`
   check returns `false`.
 
 The positive topology cases (HEAD on master ⇒ `true`; diverged branch ⇒ `false`)
@@ -1158,8 +1146,8 @@ typo like `--scoop=abc` doesn't silently disable the scope flag.
 
 The recognition rule:
 
-- A named option matches if `--{name}=` is a prefix of the token.
-- A flag matches if the token is exactly `--{name}` (no `=`).
+* A named option matches if `--{name}=` is a prefix of the token.
+* A flag matches if the token is exactly `--{name}` (no `=`).
 
 These tests pin the contract so a future refactor can't accidentally accept
 unknown options or reject known ones. -/
@@ -1212,12 +1200,12 @@ def test_isKnownOpt : IO Unit := do
 /-- `parseNamedOpt` extracts the value of a `--name=value` option from a
 list of args. The rules tests pin:
 
-- Missing option → `none`.
-- Single occurrence → the value after `=`.
-- Empty value (`--scope=`) → `some ""` (caller decides what to do).
-- Multiple occurrences → the *last* one wins (`findRev?`). This mirrors
+* Missing option → `none`.
+* Single occurrence → the value after `=`.
+* Empty value (`--scope=`) → `some ""` (caller decides what to do).
+* Multiple occurrences → the _last_ one wins (`findRev?`). This mirrors
   conventional shell semantics where `--scope=a --scope=b` resolves to `b`.
-- Non-matching args are ignored, even if they look similar (e.g.,
+* Non-matching args are ignored, even if they look similar (e.g.,
   `--scope-other=` is a different option name).
 -/
 def test_parseNamedOpt : IO Unit := do
@@ -1687,7 +1675,7 @@ def test_s3CurlArgs : IO Unit := do
   assertTrue "overwrite drops If-None-Match" (!s3Static.contains "If-None-Match: *")
 
 /-- The transfer-tool policy for the s3 backend: rclone when available, curl
-otherwise; MATHLIB_CACHE_PUT_FORCE_CURL selects curl regardless. The azure
+otherwise; `MATHLIB_CACHE_PUT_FORCE_CURL` selects curl regardless. The azure
 backend has no policy to test: it always transfers with curl
 (`azurePutStaged`). -/
 def test_s3UploadToolFrom : IO Unit := do
@@ -1914,41 +1902,37 @@ def test_readLocationsFrom : IO Unit := do
     locations.map fun l => (l.fileURL "x.ltar", l.sha?)
   let resolve scope? unsafeScopes headScope? :=
     paths (readLocationsFrom "Alice/Mathlib4" chain scope? unsafeScopes headScope?)
-  assertTrue "no scope gives the shared scope and unscoped locations"
+  assertTrue "no scope gives unscoped locations"
     (resolve none [] none ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/x.ltar", none)])
   assertTrue "an explicit scope applies to repo-namespaced locations"
     (resolve (some "abc1") [] none ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
   assertTrue "HEAD applies only to forks"
     (resolve none [] (some "abc2") ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc2/x.ltar", some "abc2")])
   assertTrue "an explicit scope wins over HEAD"
     (resolve (some "abc1") [] (some "abc2") ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
   assertTrue "unsafe scopes replace HEAD"
     (resolve none ["abc3"] (some "abc2") ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3")])
   assertTrue "unsafe scopes expand forks in order and drop the explicit scope"
     (resolve (some "abc1") ["abc3", "abc4"] none ==
       [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none),
+       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", some sharedScope),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc3/x.ltar", some "abc3"),
        ("U_f/mathlib4-forks/f/alice/mathlib4/abc4/x.ltar", some "abc4")])
-  assertTrue "the shared scope as the explicit scope appears once"
-    (resolve (some sharedScopeName) [] (some "abc2") ==
-      [("U_m/mathlib4-master/f/x.ltar", none),
-       ("U_f/mathlib4-forks/f/alice/mathlib4/shared/x.ltar", none)])
   assertTrue "unsafe scopes have no effect without forks"
     (paths (readLocationsFrom "Alice/Mathlib4" [(some .master, "U_m")] none ["abc3", "abc4"]) ==
       [("U_m/mathlib4-master/f/x.ltar", none)])

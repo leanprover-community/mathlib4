@@ -112,9 +112,8 @@ order, depending on the repo:
 | any fork (PRs)                          | `master`, `forks`     |
 | downstream with mathlib as a dependency | `master`              |
 
-Inside `forks`, a read tries two scopes of the repo in order: `shared`, for
-files that are valid at every commit of the repo, and then the checked-out
-commit.
+Inside `forks`, a read tries the shared scope of the repo, for files that are
+valid at every commit of the repo, and then the checked-out commit.
 
 Override the read chain with `--cache-from=LIST`:
 
@@ -242,18 +241,7 @@ Each Lean file's cache is identified by a hash computed from:
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 
-### Files outside the Lean sources
-
-The cache key covers the Lean sources of a module and no other file. The build outputs of a
-module should thus not depend on the content of another file. For example, after a change to a
-file that a module reads with `include_str`, `lake exe cache get` gives the old build outputs
-of that module.
-
-`Cache/unkeyed-inputs.json` lists the files outside the Lean sources that modules read while
-they elaborate, for example the data of a linter. Their content changes messages only. In a CI
-build, `lean` can read these files and no other file outside the Lean sources and the build
-outputs (see [SECURITY.md](SECURITY.md)). A module that reads a new file should have that file
-in the list.
+The key covers no other file, so the build outputs of a module should not depend on one. `Cache/unkeyed-inputs.json` lists the other files that modules read while they elaborate, such as the data of a linter. Their content changes messages only. In a CI build, a module can read no file of the repository outside this list, the Lean sources and the build outputs. A module that reads a new file should have that file in the list.
 
 ### Cache File Format
 
@@ -376,8 +364,7 @@ security warning to stderr. This happens when:
 1. **`--unsafe` is passed** — you are letting the tool walk history and trust the
    artifacts of whichever recent fork commit(s) it finds cached.
 2. **`--scope=` is passed** — you are reading from a specific commit's
-   namespace instead of the repo's default trust chain. The checked-out
-   commit and `shared` are the default scopes and print no warning.
+   namespace instead of the repo's default trust chain.
 3. **`--cache-from` selects a list that is not a prefix of the default read chain.**
    On a fork, `--cache-from=master` drops the fallback and stays silent.
    `--cache-from=forks` skips `master` and triggers a warning.

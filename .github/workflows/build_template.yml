@@ -28,15 +28,14 @@ on:
         type: string
         required: true
       publish_cache:
-        # On a successful build, publish this run's `.ltar` set as `cache-snapshot`.
+        # Allow this run to publish `cache-snapshot` when MATHLIB_CACHE_SNAPSHOT is true.
         # Set by callers ONLY for the master-`push` build — the single producer.
         type: boolean
         required: false
         default: false
       shared_cache_scope:
-        # Let a `forks` upload go to the shared scope of its repo when the build is
-        # eligible (see the `upload_cache` job). Set by callers whose cache writer
-        # credentials cover that scope.
+        # Upload an eligible build to the shared cache scope (see "select the shared cache scope").
+        # Set by callers whose cache credentials cover that scope.
         type: boolean
         required: false
         default: false
@@ -50,6 +49,7 @@ env:
   LAKE_NO_CACHE: true
   MATHLIB_CACHE_BASE_URL: ${{ vars.MATHLIB_CACHE_BASE_URL }}
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
+  MATHLIB_CACHE_SNAPSHOT: ${{ vars.MATHLIB_CACHE_SNAPSHOT }}
 
 jobs:
   # Experiment -- predict if this is a large or a small change
@@ -202,6 +202,10 @@ jobs:
           path: workflow-actions
           persist-credentials: false # no later step needs git credentials
 
+      - name: Get mathlib-ci
+        if: github.repository == 'leanprover-community/mathlib4'
+        uses: ./workflow-actions/.github/actions/get-mathlib-ci
+
       # Validate lake-manifest.json before setup downloads dependencies.
       # Check that dependencies use allowed repositories and references, with full commit hashes.
       # Check pins against their branch or tag, and detect accidental dependency downgrades.
@@ -212,7 +216,7 @@ jobs:
       # and deletes the variable after the revert merges.
       - name: Validate lake-manifest.json
         if: github.repository == 'leanprover-community/mathlib4'
-        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@148e84f892c32013c02434978daefa3c84c769d8
+        uses: ./ci-tools/.github/actions/validate-lake-manifest
         with:
           ref: ${{ inputs.pr_branch_ref }}
           strict: ${{ github.ref_name == 'staging' || github.ref_name == 'trying' }}
@@ -262,21 +266,17 @@ jobs:
             exit 1
           fi
 
-      # The module sandbox scripts, `ci-tools/scripts/module_sandbox`. The checkout
-      # is in the workspace, which the landrun sandbox of the later steps can read
-      # and execute but not write.
-      - name: Get mathlib-ci
-        uses: ./workflow-actions/.github/actions/get-mathlib-ci
-
-      # Lake runs each `lean` process through `bin/lean` of this sysroot. That
-      # program confines `lean` so that the code of one module can change the
-      # build outputs of that module only.
-      - name: create the module sandbox sysroot
+      # The builds below use this Lean sysroot. Its `lean` runs in a sandbox of its own, so the
+      # code of a module can change the build outputs of that module only.
+      - name: create the module sandbox
         shell: bash
         run: |
           ci-tools/scripts/module_sandbox/make-sysroot.sh \
-            "${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}" \
-            "$GITHUB_WORKSPACE/module-sandbox-sysroot"
+            "${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}" module-sandbox \
+            pr-branch Mathlib Archive Counterexamples Wanted
+
+      - name: check that the module sandbox works
+        run: ci-tools/scripts/module_sandbox/run-probe.sh module-sandbox pr-branch/.lake/module-sandbox-probe
 
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
@@ -284,18 +284,6 @@ jobs:
         with:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
-
-      # One module of a small Lake project tries to change the build outputs of
-      # another module. The step fails unless the module sandbox denies it, with
-      # the toolchain and the runner of this build.
-      - name: check the module sandbox
-        run: |
-          sandbox="$PWD/ci-tools/scripts/module_sandbox"
-          sysroot="$PWD/module-sandbox-sysroot"
-          cd pr-branch
-          MODULE_SANDBOX_READ_PATHS="$("$sandbox/read-paths.py" "$sysroot" . Mathlib Archive Counterexamples Wanted)"
-          export MODULE_SANDBOX_READ_PATHS
-          "$sandbox/run-probe.sh" "$sysroot" .lake/module-sandbox-probe
 
       - name: begin gh-problem-match-wrap for build step
         uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # 2026-06-25
@@ -316,11 +304,7 @@ jobs:
           fi
           echo "::endgroup::"
 
-          # Lake runs every `lean` process in the module sandbox.
-          MODULE_SANDBOX_READ_PATHS="$(../ci-tools/scripts/module_sandbox/read-paths.py ../module-sandbox-sysroot . Mathlib Archive Counterexamples Wanted)"
-          export MODULE_SANDBOX_READ_PATHS
-          export LAKE_OVERRIDE_LEAN=true
-          export LEAN="$PWD/../module-sandbox-sysroot/bin/lean"
+          export LAKE_OVERRIDE_LEAN=true LEAN="$PWD/../module-sandbox/bin/lean"
           ../tools-branch/scripts/lake-build-with-retry.sh Mathlib
           # results of build at pr-branch/.lake/build_summary_Mathlib.json
       - name: end gh-problem-match-wrap for build step
@@ -375,12 +359,7 @@ jobs:
             continue-on-error: true
             run: |
               cd pr-branch
-              # This build runs while the Mathlib outputs are staged, so it uses
-              # the module sandbox too.
-              MODULE_SANDBOX_READ_PATHS="$(../ci-tools/scripts/module_sandbox/read-paths.py ../module-sandbox-sysroot . Mathlib Archive Counterexamples Wanted)"
-              export MODULE_SANDBOX_READ_PATHS
-              export LAKE_OVERRIDE_LEAN=true
-              export LEAN="$PWD/../module-sandbox-sysroot/bin/lean"
+              export LAKE_OVERRIDE_LEAN=true LEAN="$PWD/../module-sandbox/bin/lean"
               ../tools-branch/scripts/lake-build-with-retry.sh Archive Counterexamples Wanted
               # results of build at pr-branch/.lake/build_summary_Archive_Counterexamples_Wanted.json
 
@@ -512,11 +491,11 @@ jobs:
           # The `.ltar` files are already zstd-compressed; recompressing wastes CPU.
           compression-level: 0
 
-      # `mk_all` is code from the PR and runs with `pr-branch/.lake/` writable
-      # outside the module sandbox, so it runs after the cache files are staged.
+      # `mk_all` is code of the PR that can write all of `pr-branch/.lake/`, so it runs after the
+      # cache files are staged.
       - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
         id: mk_all
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
         continue-on-error: true # Allow workflow to continue, outcome checked later
         # This runs `mk_all --check` from the `pr-branch` inside landrun
         run: |
@@ -528,7 +507,8 @@ jobs:
       # current cache. The local directory can also hold other `.ltar` files, such as
       # the snapshot this run warmed from or files that the runner image provides.
       - name: prune local cache to this commit's set
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: &publish_snapshot >-
+          ${{ env.MATHLIB_CACHE_SNAPSHOT == 'true' && inputs.publish_cache && steps.build.outcome == 'success' }}
         continue-on-error: true # best-effort; never fail the build
         shell: bash # only master pushes publish the cache, so the checkout is trusted
         run: |
@@ -541,7 +521,7 @@ jobs:
       # from. The files are already zstd-compressed, so the upload skips compression.
       # The retention covers how far back a PR's merge-base can be matched.
       - name: upload cache snapshot warming artifact
-        if: ${{ inputs.publish_cache && steps.build.outcome == 'success' }}
+        if: *publish_snapshot
         continue-on-error: true # best-effort; never fail the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -583,7 +563,7 @@ jobs:
     #
     # It does not depend on `upload_cache`: it reconstitutes this run's oleans
     # from the `cache-staging` artifact `build` produces (this commit's
-    # freshly-built delta) and warms the rest from the master `cache-snapshot`
+    # freshly-built delta) and fetches the rest
     # via the `get-cache` action. The `verify the Mathlib cache is complete`
     # step below fails loudly if that reconstitution is incomplete,
     # rather than silently rebuilding under landrun (which has no network).
@@ -630,9 +610,7 @@ jobs:
           tools_branch_ref: ${{ inputs.tools_branch_ref }}
 
       # Pre-populate the local cache with this commit's freshly-built delta: the
-      # `cache-staging` artifact `build` produces holds its newly-built `.ltar` —
-      # the oleans not already in the master snapshot. `get-cache` below then warms
-      # the unchanged bulk from the master `cache-snapshot` and unpacks everything.
+      # `cache-staging` artifact `build` produces holds its newly-built `.ltar`.
       # Gated on `cache-staging-has-files`: a full cache hit stages nothing (no
       # artifact is uploaded), and `get-cache` alone then covers the commit.
       - name: download cache staging artifact
@@ -642,7 +620,7 @@ jobs:
           name: cache-staging
           path: /home/lean/.cache/mathlib
 
-      # Warm the unchanged bulk from the master `cache-snapshot` and fetch/unpack
+      # Optionally warm from the master `cache-snapshot` and fetch/unpack
       # this commit's oleans. The staged `.ltar` placed above are already local, so
       # `get-cache`'s `cache get` decompresses them and downloads only the missing
       # files.
@@ -985,18 +963,10 @@ jobs:
       - name: wait for the artifact download
         wait: download_staging
 
-      # A `forks` upload goes to the per-commit scope that the dispatch set, or to
-      # the shared scope of the repo, which every later commit of the repo reads.
-      # This step selects the shared scope when both of these hold. In every other
-      # case, also when a file cannot be fetched, the upload keeps the per-commit
-      # scope.
-      # * Three files are the same in the built commit and in this trusted
-      #   checkout. `lakefile.lean` and `lake-manifest.json`: Lake ran no code of
-      #   the built commit outside the module sandbox. `Cache/unkeyed-inputs.json`:
-      #   that sandbox let `lean` read only the Lean sources and the trusted list.
-      # * The name of every staged file has 64 digits, so it is a SHA-256 hash.
-      #   A second source with the same 64-bit hash is easy to construct.
-      - name: select the upload scope
+      # The shared scope of a fork serves every commit of the fork, so the files in it must
+      # depend only on the inputs of their keys: see "Shared scope" in `Cache/SECURITY.md`.
+      # Without this step, the upload goes to the scope of the built commit.
+      - name: select the shared cache scope
         if: ${{ inputs.shared_cache_scope && env.MATHLIB_CACHE_PRIMARY == 'forks' }}
         shell: bash
         env:
@@ -1005,22 +975,23 @@ jobs:
           BUILT_REF: ${{ inputs.pr_branch_ref }}
           CACHE_STAGING_DIR: ${{ runner.temp }}/cache-staging
         run: |
-          same_as_trusted() {
-            gh api -X GET "repos/$REPO/contents/$1" -f ref="$BUILT_REF" \
-              -H "Accept: application/vnd.github.raw" | cmp -s - "$1"
-          }
-          sha256_names() {
-            for file in "$CACHE_STAGING_DIR"/*.ltar; do
-              [[ "${file##*/}" =~ ^[0-9a-f]{64}\.ltar$ ]] || return 1
-            done
-          }
-          if same_as_trusted lakefile.lean && same_as_trusted lake-manifest.json &&
-              same_as_trusted Cache/unkeyed-inputs.json && sha256_names; then
-            echo "MATHLIB_CACHE_REPO_SCOPE=shared" >> "$GITHUB_ENV"
-            echo "upload scope: shared"
-          else
-            echo "upload scope: $MATHLIB_CACHE_REPO_SCOPE"
-          fi
+          # The built commit has the same file as this trusted checkout.
+          for file in lakefile.lean lake-manifest.json Cache/unkeyed-inputs.json; do
+            if ! gh api -X GET "repos/$REPO/contents/$file" -f ref="$BUILT_REF" \
+                -H "Accept: application/vnd.github.raw" | cmp - "$file"; then
+              echo "Commit scope: $file is not the trusted one."
+              exit 0
+            fi
+          done
+          # The keys are SHA-256 digests.
+          for file in "$CACHE_STAGING_DIR"/*.ltar; do
+            if ! [[ "${file##*/}" =~ ^[0-9a-f]{64}\.ltar$ ]]; then
+              echo "Commit scope: the keys have 64 bits."
+              exit 0
+            fi
+          done
+          echo "Shared scope"
+          echo "MATHLIB_CACHE_REPO_SCOPE=shared" >> "$GITHUB_ENV"
 
       # Upload the staged set to R2. `master` writes the public cache bucket,
       # flat. `forks` writes the developer cache bucket in the container's
@@ -1052,8 +1023,7 @@ jobs:
           # The developer cache bucket, `https://<endpoint>/<bucket>`. The container
           # write puts `{base}/mathlib4-forks/f/{repo}/{sha}/{hash}.ltar` under it,
           # with the completeness marker `{base}/mathlib4-forks/m/{repo}/{sha}`, for
-          # the per-commit scope the dispatch sets. For the shared scope, the write
-          # puts `{base}/mathlib4-forks/f/{repo}/shared/{hash}.ltar` and no marker.
+          # the per-commit scope the dispatch sets. The shared scope has no marker.
           DEVELOPER_PUT_BASE_URL: ${{ secrets.MATHLIB_CACHE_R2_DEVELOPER_PUT_BASE_URL }}
         run: |
           # $MATHLIB_CACHE_PRIMARY is the container the dispatch selected.

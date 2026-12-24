@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # t-structures on triangulated categories
 
