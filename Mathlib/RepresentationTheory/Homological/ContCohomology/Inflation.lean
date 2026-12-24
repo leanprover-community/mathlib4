@@ -136,35 +136,19 @@ noncomputable section
 
 namespace ContinuousCohomology
 
-/-- The inflation map from the `n`-th continuous cohomology of the `G ⧸ N`-representation on the
-`N`-invariants of `π` to the `n`-th continuous cohomology of `π`. -/
-def inflApp (n : ℕ) (π : TopRep R G) : Hₜ n ((relInvariantsFunctor R N).obj π) ⟶ Hₜ n π :=
-  (resNatTrans R (QuotientTopGroup.mk N) n).app ((relInvariantsFunctor R N).obj π) ≫
-    (HₜFunct R G n).map ((inflι R N).app π)
+/-- The inflation maps in degree `n`, as a natural transformation
+`relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n`: restriction along the quotient
+map `G → G ⧸ N`, followed by the map induced by the inclusion of the `N`-invariants. -/
+def inflNatTrans (n : ℕ) : relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n :=
+  Functor.whiskerLeft _ (resNatTrans R (QuotientTopGroup.mk N) n) ≫
+    (Functor.associator _ _ _).inv ≫ Functor.whiskerRight (inflι R N) _ ≫
+    (Functor.leftUnitor _).hom
 
-/-- Abstract form of `inflApp_naturality`: given `α : K ⟶ L ⋙ H` and `ι : Φ ⋙ L ⟶ 𝟭 A`, the
-maps `α.app (Φ.obj π) ≫ H.map (ι.app π)` are natural in `π`. Stating this for opaque functors
-keeps the elaboration of the concrete instance below cheap. -/
-private lemma inflApp_naturality_aux {A B M : Type*} [Category A] [Category B] [Category M]
-    (Φ : A ⥤ B) (K : B ⥤ M) (L : B ⥤ A) (H : A ⥤ M)
-    (α : K ⟶ L ⋙ H) (ι : Φ ⋙ L ⟶ 𝟭 A) {π₁ π₂ : A} (f : π₁ ⟶ π₂) :
-    (Φ ⋙ K).map f ≫ (α.app (Φ.obj π₂) ≫ H.map (ι.app π₂)) =
-      (α.app (Φ.obj π₁) ≫ H.map (ι.app π₁)) ≫ H.map f := by
-  simpa using (Functor.whiskerLeft Φ α ≫ Functor.whiskerRight ι H).naturality f
-
-/-- The components `inflApp N n` are natural in the representation: they intertwine the
-functorial maps on continuous cohomology. -/
-lemma inflApp_naturality (n : ℕ) {π₁ π₂ : TopRep R G} (f : π₁ ⟶ π₂) :
-    (relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n).map f ≫ inflApp R N n π₂ =
-      inflApp R N n π₁ ≫ (HₜFunct R G n).map f :=
-  inflApp_naturality_aux (relInvariantsFunctor R N) (HₜFunct R (G ⧸ N) n) ..
-
-/-- The inflation maps `inflApp N n` as a natural transformation
-`relInvariantsFunctor N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n`. -/
-noncomputable def inflNatTrans (n : ℕ) :
-    relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n where
-  app := inflApp R N n
-  naturality _ _ f := inflApp_naturality R N n f
+@[simp]
+lemma inflNatTrans_app (n : ℕ) (π : TopRep R G) :
+    (inflNatTrans R N n).app π =
+      (resNatTrans R (QuotientTopGroup.mk N) n).app ((relInvariantsFunctor R N).obj π) ≫
+        (HₜFunct R G n).map ((inflι R N).app π) := rfl
 
 end ContinuousCohomology
 
