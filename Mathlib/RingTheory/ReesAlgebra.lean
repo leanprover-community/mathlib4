@@ -163,6 +163,7 @@ lemma mem_map_algebraMap_reesAlgebra_iff (f : reesAlgebra I) :
     apply this
     simpa [pow_succ'] using h i
 
+/-- The associated ring with respect to an ideal `I`. -/
 abbrev associatedGraded (I : Ideal R) : Type u :=
   (reesAlgebra I) ⧸ I.map (algebraMap R (reesAlgebra I))
 
