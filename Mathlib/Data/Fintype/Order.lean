@@ -392,9 +392,8 @@ end OrderBot
 @[to_dual ciInf_le_of_exists_le]
 theorem le_ciSup_of_exists_le {a : α} {f : ι → α} : (∃ x, a ≤ f x) → a ≤ ⨆ i, f i := by
   intro ⟨x, hx⟩
-  obtain h | _ := isEmpty_or_nonempty ι
-  · exact h.elim x
-  · exact le_ciSup_iff.2 ⟨x, hx⟩
+  have := Nonempty.intro x
+  exact le_ciSup_iff.2 ⟨x, hx⟩
 
 @[to_dual forall_lt_of_lt_ciInf]
 theorem forall_lt_of_ciSup_lt {a : α} {f : ι → α} : ⨆ i, f i < a → ∀ x, f x < a := by
