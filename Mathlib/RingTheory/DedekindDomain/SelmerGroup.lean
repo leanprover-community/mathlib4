@@ -6,7 +6,6 @@ Authors: David Kurniadi Angdinata
 module
 
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
-public import Mathlib.RingTheory.DedekindDomain.SInteger
 
 /-!
 # Selmer groups of fraction fields of Dedekind domains

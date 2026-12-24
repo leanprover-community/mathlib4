@@ -5,7 +5,6 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
@@ -37,7 +36,8 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * `Set.unitEquivUnitsInteger`: `S`-units are units of `S`-integers.
 * `Set.integer_empty`: `∅`-integers is the usual ring of integers.
 * `Set.unit_empty`: The group of `∅`-units is the usual group of units.
-* A pair of unnamed instance that say that the `S`-units are finitely generated when `S` is finite
+* `Set.unit_eq_ker'`: The group of `S`-units is the kernel of a map to a product.
+* A pair of unnamed instances that say that the `S`-units are finitely generated when `S` is finite
   and `Rˣ` is finitely generated.
 
 ## References
@@ -48,7 +48,6 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 
 ## TODO
 
-* Add a proof that the group of `S`-units is the kernel of a map to a product.
 * If `S` is finite and the class group of `R` is torsion, then the range of `Set.unitValuation` has
   finite index, so the rank of the `S`-units is the rank of `Rˣ` plus the cardinality of `S`
   (the rank part of Dirichlet's `S`-unit theorem).
@@ -263,6 +262,11 @@ theorem ker_unitValuation :
   simpa [funext_iff, HeightOneSpectrum.unitValuation_eq_iff] using
     ⟨fun h v _ ↦ (em _).elim (h v) (S.unit_valuation_eq_one K x), fun h v _ ↦ h v id⟩
 
+/-- The `S`-units as the kernel on `Kˣ` of all the valuations outside `S`. -/
+theorem unit_eq_ker : S.unit K = (MonoidHom.pi fun (v : ↑Sᶜ) ↦ v.val.unitValuation).ker := by
+  ext
+  simpa [funext_iff, HeightOneSpectrum.unitValuation_eq_iff] using .rfl
+
 /-! ## Finite generation of `S`-units -/
 
 variable {S K}
@@ -279,7 +283,6 @@ instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
 For the ring of integers of a number field this is the finite generation in
 **Dirichlet's S-unit theorem**. -/
 instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.integer K)ˣ :=
-  let e := unitEquivUnitsInteger S K
-  .of_injective (e.symm : _ →* S.unit K) <| EquivLike.injective e.symm
+  .of_surjective (S.unitEquivUnitsInteger K) (S.unitEquivUnitsInteger K).surjective
 
 end Set
