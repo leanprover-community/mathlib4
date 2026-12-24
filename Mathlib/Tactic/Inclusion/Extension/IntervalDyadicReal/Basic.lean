@@ -8,7 +8,7 @@ module
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit
 
 /-!
-# Basic inclusion extensions for interval_dyadic_real
+# Basic inclusion extensions for `interval_dyadic_real`
 
 This file defines basic operations for the `interval_dyadic_real` inclusion family.
 -/
@@ -31,6 +31,21 @@ meta def mkRealIVar : InclusionExt :=
 @[grind =]
 theorem mem_iff_mem_map {x : ℝ} {I : Interval Dyadic} : x ∈ I ↔ x ∈ I.map Dyadic.toReal :=
   Iff.rfl
+
+@[simp]
+theorem mem_mk_coe (x : ℝ) (a b : Dyadic) :
+    x ∈ (⟨a, b⟩ : Interval Dyadic) ↔ a.toReal ≤ x ∧ x ≤ b.toReal := by
+  simp [mem_iff_mem_map, Interval.map]
+
+@[simp]
+theorem mem_Iic_coe (x : ℝ) (b : Dyadic) :
+    x ∈ Interval.Iic (↑b : WithTop Dyadic) ↔ x ≤ b.toReal := by
+  simp [mem_iff_mem_map, Interval.Iic, Interval.map]
+
+@[simp]
+theorem mem_Ici_coe (x : ℝ) (a : Dyadic) :
+    x ∈ Interval.Ici (↑a : WithBot Dyadic) ↔ a.toReal ≤ x := by
+  simp [mem_iff_mem_map, Interval.Ici, Interval.map]
 
 section Constants
 
@@ -146,11 +161,13 @@ end Props
 
 section Rounding
 
-/-- Round the lower endpoint of `I` down and the upper endpoint up, each to a multiple of
+/--
+Round the lower endpoint of `I` down and the upper endpoint up, each to a multiple of
 `2 ^ (-prec)`. Infinite endpoints are left unchanged, so the result always contains `I`.
 
 This drops surplus bits so that later computations don't have to carry them. For example, a large
-power of an interval (as in `expPoint`) has endpoints with very long binary expansions. -/
+power of an interval (as in `expPoint`) has endpoints with very long binary expansions.
+-/
 def roundOut (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   ⟨I.lb.map (fun l ↦ Dyadic.roundDown l prec), I.ub.map (fun u ↦ Dyadic.roundUp u prec)⟩
 
