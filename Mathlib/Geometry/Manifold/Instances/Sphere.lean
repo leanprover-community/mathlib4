@@ -355,6 +355,12 @@ instance EuclideanSpace.instChartedSpaceSphere {n : ℕ} [Fact (finrank ℝ E = 
   chartAt v := stereographic' n (-v)
   mem_chart_source v := by simpa using ne_neg_of_mem_unit_sphere ℝ v
 
+/-- The preferred chart at a point `v` of the unit sphere is the stereographic projection
+from `-v`. -/
+theorem EuclideanSpace.chartAt_sphere {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : sphere (0 : E) 1) :
+    chartAt (EuclideanSpace ℝ (Fin n)) v = stereographic' n (-v) :=
+  rfl
+
 instance (n : ℕ) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
   have := Fact.mk (@finrank_euclideanSpace_fin ℝ _ (n + 1))
@@ -388,8 +394,7 @@ instance EuclideanSpace.instIsManifoldSphere
   isManifold_of_contDiffOn (𝓡 n) ω (sphere (0 : E) 1)
     (by
       intro w w'
-      simp only [show ∀ w : sphere (0 : E) 1,
-        chartAt (EuclideanSpace ℝ (Fin n)) w = stereographic' n (-w) from fun _ ↦ rfl]
+      rw [EuclideanSpace.chartAt_sphere, EuclideanSpace.chartAt_sphere]
       generalize -w = v
       generalize -w' = v'
       let U :=
@@ -462,7 +467,7 @@ theorem ContMDiff.codRestrict_sphere {n : ℕ} [Fact (finrank ℝ E = n + 1)] {f
     have hfx : ‖f x‖ = 1 := by simpa using hf' x
     rw [inner_eq_one_iff_of_norm_eq_one hfx]
     exact norm_eq_of_mem_sphere (-v)
-  simp [chartAt, ChartedSpace.chartAt, Subtype.ext_iff, hfxv, real_inner_comm]
+  simp [EuclideanSpace.chartAt_sphere, Subtype.ext_iff, hfxv, real_inner_comm]
 
 /-- The antipodal map is analytic. -/
 theorem contMDiff_neg_sphere {m : ℕ∞ω} {n : ℕ} [Fact (finrank ℝ E = n + 1)] :

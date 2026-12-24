@@ -479,7 +479,7 @@ theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype (x : M)
   have hs : Nonempty e.source := ⟨⟨x, mem_chart_source H x⟩⟩
   have : Nonempty t := nonempty_coe_sort.mpr (e.mapsTo.nonempty (nonempty_coe_sort.mp hs))
   -- As H has only one chart, `chartAt H y` is the identity: i.e., `chartAt H y` is the inclusion.
-  rw [show chartAt H y = (chartAt H (y : H)).subtypeRestr this from rfl, chartAt_self_eq]
+  rw [Opens.chartAt_eq, chartAt_self_eq]
   -- Our expression equals this chart, at least on its source.
   rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_refl]
   let goal :=

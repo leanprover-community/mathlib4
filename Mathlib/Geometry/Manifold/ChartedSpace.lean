@@ -576,6 +576,12 @@ def IsLocalHomeomorph.chartedSpaceOfRightInverse
     nth_rw 3 [← hg.eq q]
     simp
 
+theorem IsLocalHomeomorph.chartedSpaceOfRightInverse_chartAt
+    {f : M → M'} (hf : IsLocalHomeomorph f) {g : M' → M} (hg : Function.RightInverse g f) (q : M') :
+    letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
+    chartAt H q = hf.localInverseAt (g q) ≫ₕ chartAt H (g q) :=
+  rfl
+
 /-- Given a surjective local homeomorphism `f : M → M'`, endow `M'` with a `ChartedSpace` structure
 by pushing forward the `ChartedSpace` structure from `M`. -/
 @[instance_reducible]

@@ -109,9 +109,8 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
   let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
   refine { chartAt_symm_trans_chartAt_mem := ?_ }
   intro y y'
-  change (((hf.localInverseAt (g y)).trans (chartAt H (g y))).symm ≫ₕ
-    ((hf.localInverseAt (g y')).trans (chartAt H (g y')))) ∈ _
-  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, (chartAt H (g y)).symm.trans_assoc,
+  rw [hf.chartedSpaceOfRightInverse_chartAt hg, hf.chartedSpaceOfRightInverse_chartAt hg,
+    OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, (chartAt H (g y)).symm.trans_assoc,
     ← (hf.localInverseAt (g y)).symm.trans_assoc]
   exact symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     (IsManifold.chart_mem_maximalAtlas _) (IsManifold.chart_mem_maximalAtlas _)
