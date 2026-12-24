@@ -22,6 +22,12 @@ group homomorphism `φ : H →* G` (acting on morphisms by `TopRep.resMap φ`), 
 `TopRep.invariantsResMap φ f` between invariant submodules induced by a morphism
 `f : res φ X ⟶ Y`, and the natural transformation `TopRep.invariantsResNatTrans φ` given by the
 restriction maps `TopRep.invariantsRes φ`.
+
+For a normal subgroup `N` of a group `G` we define the functor
+`TopRep.relInvariantsFunctor k N : TopRep k G ⥤ TopRep k (G ⧸ N)` taking a representation to its
+`N`-invariants, and the natural transformation `TopRep.inflι k N` whose components are the
+inclusions of the `N`-invariants, regarded as `G`-representations by restriction along the quotient
+map `G → G ⧸ N`.
 -/
 
 @[expose] public section
@@ -376,5 +382,38 @@ lemma invariantsResMap_comp_map_comp {K : Type*} [Group K] (φ : H →* G) (ψ :
       invariantsResMap φ f ≫ invariantsResMap ψ g := rfl
 
 end invariantsResMap
+
+section relInvariants
+
+variable {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
+
+/-- The `G ⧸ N`-representation induced by a `G`-representation `A` on its `N`-invariants. -/
+abbrev relInvariants (A : TopRep k G) : TopRep k (G ⧸ N) := TopRep.of (A.ρ.relInvariantsInfl N)
+
+variable (k) in
+/-- The functor `TopRep k G ⥤ TopRep k (G ⧸ N)` sending a topological representation of `G` to
+the induced representation of `G ⧸ N` on its `N`-invariants. -/
+@[implicit_reducible, simps]
+def relInvariantsFunctor : TopRep k G ⥤ TopRep k (G ⧸ N) where
+  obj A := A.relInvariants N
+  map f := TopRep.ofHom (f.hom.mapRelInvariantsInfl N)
+
+/-- The inclusion into `π` of the `N`-invariants of `π`, regarded as a `G`-representation by
+restriction along the quotient map `G → G ⧸ N`. This is the component at `π` of `inflι`. -/
+def inflιapp (π : TopRep k G) : res (QuotientGroup.mk' N) (π.relInvariants N) ⟶ π :=
+  TopRep.ofHom {__ := Submodule.subtypeL _, isIntertwining' _ := rfl}
+
+variable {N} in
+@[simp] lemma inflιapp_apply {π : TopRep k G} (v : π.relInvariants N) :
+    (inflιapp N π).hom v = v.val := rfl
+
+variable (k) in
+/-- The natural transformation whose component at a topological representation `π` of `G` is the
+inclusion of the `N`-invariants of `π`, regarded as a `G`-representation by restriction along the
+quotient map `G → G ⧸ N`. -/
+def inflι : relInvariantsFunctor k N ⋙ resFunctor (QuotientGroup.mk' N) ⟶ 𝟭 (TopRep k G) where
+  app := inflιapp N
+
+end relInvariants
 
 end TopRep

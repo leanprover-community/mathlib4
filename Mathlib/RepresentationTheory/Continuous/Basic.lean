@@ -44,6 +44,10 @@ related basic results.
   `π.invariants →L[R] π'.invariants` induced by a monoid homomorphism `φ : H →* G` and a
   continuous intertwining map `f : π.restrict φ →ⁱL π'`.
 
+* `ContRepresentation.relInvariants π N` is the submodule of `N`-invariant elements of a continuous
+  representation `π` of a group `G`, for a subgroup `N` of `G`. If `N` is normal, then
+  `π.relInvariantsInfl N` is the continuous representation of `G ⧸ N` on it induced by `π`.
+
 * `ContRepresentation.coind₁ResMap φ f` is the continuous intertwining map
   `π.coind₁.restrict φ →ⁱL π'.coind₁` induced by a continuous group homomorphism `φ : H →ₜ* G`
   and a continuous intertwining map `f : π.restrict φ →ⁱL π'`, given by `F ↦ f ∘ F ∘ φ`.
@@ -562,6 +566,67 @@ lemma _root_.ContIntertwiningMap.mapInvariantsOfRes_apply (φ : H →* G)
 lemma _root_.ContIntertwiningMap.mk_mapInvariantsOfRes_apply (φ : H →* G)
     (f : π.restrict φ →ⁱL π') (v : V) (hv : v ∈ π.invariants) :
     f.mapInvariantsOfRes φ ⟨v, hv⟩ = f v := rfl
+
+section relInvariants
+
+variable {G : Type*} [Group G] (ρ : ContRepresentation R G V) (ρ' : ContRepresentation R G W)
+  (N : Subgroup G)
+
+/--
+For `ρ : ContRepresentation R G V` and a subgroup `N` of `G`,
+`ρ.relInvariants N` is the `R`-submodule of `V` consisting of the `N`-invariant elements.
+-/
+def relInvariants : Submodule R V where
+  carrier := {v : V | ∀ n ∈ N, ρ n v = v}
+  add_mem' := by simp +contextual
+  zero_mem' := by simp
+  smul_mem' := by simp +contextual
+
+@[simp] lemma mem_relInvariants {v : V} : v ∈ ρ.relInvariants N ↔ ∀ n ∈ N, ρ n v = v := Iff.rfl
+
+variable [hN : N.Normal]
+
+lemma rho_mem_relInvariants {v : V} (hv : v ∈ ρ.relInvariants N) (g : G) :
+    ρ g v ∈ ρ.relInvariants N := fun n hn ↦ by
+  rw [← mul_apply_eq_comp, ← map_mul, show n * g = g * (g⁻¹ * n * g) by simp [mul_assoc],
+    map_mul, mul_apply_eq_comp, hv _ (hN.conj_mem' n hn g)]
+
+/-- For a normal subgroup `N` of `G`, `ρ.relInvariantsRho N` is the representation of `G` on
+the `N`-invariants `ρ.relInvariants N` induced by `ρ`. -/
+def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
+  toMonoidHom.toFun g := (ρ g).restrict (fun _ hv ↦ ρ.rho_mem_relInvariants N hv g)
+  toMonoidHom.map_one' := by ext; simp
+  toMonoidHom.map_mul' _ _ := by ext; simp
+
+@[simp] lemma relInvariantsRho_coe_apply (g : G) (v : ρ.relInvariants N) :
+  ρ.relInvariantsRho N g v = ρ g v := rfl
+
+variable {ρ ρ'} in
+/-- A continuous intertwining map `f : ρ →ⁱL ρ'` restricts to a continuous intertwining map
+`ρ.relInvariantsRho N →ⁱL ρ'.relInvariantsRho N` on `N`-invariants. -/
+def _root_.ContIntertwiningMap.mapRelInvariants (f : ρ →ⁱL ρ') :
+    ρ.relInvariantsRho N →ⁱL ρ'.relInvariantsRho N where
+  toContinuousLinearMap := f.toContinuousLinearMap.restrict (fun v ↦ by
+    simp +contextual [← f.isIntertwining _ v])
+  isIntertwining' _ := by ext; simp [f.isIntertwining]
+
+lemma le_relInvariantsRho_ker : N ≤ (ρ.relInvariantsRho N).toMonoidHom.ker := fun n hn ↦ by aesop
+
+/-- The representation of `G ⧸ N` on the `N`-invariants `ρ.relInvariants N`, obtained by
+factoring `ρ.relInvariantsRho N` through the quotient map `G → G ⧸ N`. -/
+def relInvariantsInfl : ContRepresentation R (G ⧸ N) (ρ.relInvariants N) where
+  toMonoidHom := QuotientGroup.lift N (ρ.relInvariantsRho N : _ →* _) (ρ.le_relInvariantsRho_ker N)
+
+variable {ρ ρ'} in
+/-- The continuous intertwining map `ρ.relInvariantsInfl N →ⁱL ρ'.relInvariantsInfl N` of
+`G ⧸ N`-representations induced by a continuous intertwining map `f : ρ →ⁱL ρ'`. -/
+def _root_.ContIntertwiningMap.mapRelInvariantsInfl (f : ρ →ⁱL ρ') :
+    ρ.relInvariantsInfl N →ⁱL ρ'.relInvariantsInfl N where
+  toContinuousLinearMap := (f.mapRelInvariants N).toContinuousLinearMap
+  isIntertwining' g := QuotientGroup.induction_on g
+    fun _ ↦ (f.mapRelInvariants N).isIntertwining' ..
+
+end relInvariants
 
 -- TODO : define `IsTopologicalMonoid` and then replace `Homeomorph.mulLeft g⁻¹` with the
 -- `ContinuousMap.mulRight g` to make `coind₁` work for monoids.
