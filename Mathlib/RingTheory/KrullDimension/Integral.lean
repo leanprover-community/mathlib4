@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Ideal.HasGoingUp
 /-!
 # Integral extensions
 
-In this file we prove that an injective integral extensions of algebras preserves Krull dimension.
+In this file we prove that an injective integral extension of algebras preserves Krull dimension.
 
 ## Main results
 
@@ -73,8 +73,7 @@ theorem ringKrullDim_eq_of_injective
   algebraize [f]
   exact Algebra.IsIntegral.ringKrullDim_eq_of_injective hinj
 
-/-- A generalization of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
-For an integral extension `f : A →+* B`, the Krull dimension of `B`
+/-- For an integral extension `f : A →+* B`, the Krull dimension of `B`
 is equal to the Krull dimension of `A ⧸ RingHom.ker f`. -/
 theorem ringKrullDim_quotient_ker_eq :
     ringKrullDim (A ⧸ RingHom.ker f) = ringKrullDim B := by
