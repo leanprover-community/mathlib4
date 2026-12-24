@@ -35,7 +35,7 @@ theorem hasFDerivAt_norm_rpow (x : E) {p : ℝ} (h : x ≠ 0 ∨ 1 < p) :
     HasFDerivAt (fun x : E ↦ ‖x‖ ^ p) ((p * ‖x‖ ^ (p - 2)) • innerSL ℝ x) x := by
   by_cases hx : x = 0
   · simp only [hx, norm_zero, map_zero, smul_zero]
-    have hp : 1 < p := h.resolve_left (not_not_intro hx)
+    have hp : 1 < p := h.neg_resolve_left hx
     have h2p : 0 < p - 1 := sub_pos.mpr hp
     refine .of_isLittleO ?_
     calc (fun x : E ↦ ‖x‖ ^ p - ‖(0 : E)‖ ^ p - 0)
