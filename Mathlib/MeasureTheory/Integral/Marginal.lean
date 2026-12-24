@@ -26,11 +26,11 @@ space (e.g. `((ι ⊕ ι') → ℝ) ≃ (ι → ℝ) × (ι' → ℝ)`).
   over all variables in `s`. It returns a function that still takes the same variables as `f`,
   but is constant in the variables in `s`. Mathematically, if `s = {i₁, ..., iₖ}`,
   then `lmarginal μ s f` is the expression
-  $$
+  $$`
   \vec{x}\mapsto \int\!\!\cdots\!\!\int f(\vec{x}[\vec{y}])dy_{i_1}\cdots dy_{i_k}.
-  $$
-  where $\vec{x}[\vec{y}]$ is the vector $\vec{x}$ with $x_{i_j}$ replaced by $y_{i_j}$ for all
-  $1 \le j \le k$.
+`
+  where $`\vec{x}[\vec{y}]` is the vector $`\vec{x}` with $`x_{i_j}` replaced by $`y_{i_j}` for all
+  $`1 \le j \le k`.
   If `f` is the distribution of a random variable, this is the marginal distribution of all
   variables not in `s` (but not the most general notion, since we only consider product measures
   here).
@@ -52,14 +52,12 @@ since there is no well-behaved measure on the domain of `f`.
 ## TODO
 
 * Define the marginal function for functions taking values in a Banach space.
-
 -/
 
 @[expose] public section
 
-
 open scoped ENNReal
-open Set Function Equiv Finset
+open Function Equiv Finset
 
 noncomputable section
 

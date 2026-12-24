@@ -5,10 +5,10 @@ Authors: Moritz Doll, Mario Carneiro, Robert Y. Lewis, Patrick Massot
 -/
 module
 
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Tactic.Zify
 public import Mathlib.Tactic.Qify -- shake: keep (for `@[qify_simps]`)
+public import Mathlib.Tactic.Zify
 
 /-!
 # `rify` tactic
@@ -21,6 +21,7 @@ goal or context already involves real numbers.
 In the example below, assumption `hn` is about natural numbers, `hk` is about integers
 and involves casting a natural number to `ℤ`, and the conclusion is about real numbers.
 The proof uses `rify` to lift both assumptions to `ℝ` before calling `linarith`.
+
 ```
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Rify
@@ -63,6 +64,7 @@ variable.
   type `· ≤ ·` or `· ∣ ·` will allow `push_cast` to do more work.
 
 Examples:
+
 ```
 /--
 import Mathlib
@@ -112,7 +114,7 @@ def rifyProof (proof : Expr) (prop : Expr) : MetaM (Expr × Expr) := do
 @[rify_simps] lemma ratCast_lt (a b : ℚ) : a < b ↔ (a : ℝ) < (b : ℝ) := by simp
 @[rify_simps] lemma ratCast_ne (a b : ℚ) : a ≠ b ↔ (a : ℝ) ≠ (b : ℝ) := by simp
 
-/- The following lemmas are included in `Mathlib.Data.NNReal.Basic` (so that they
+/- The following lemmas are included in `Mathlib.Basic.NNReal.Basic` (so that they
 don't need to be imported when using this tactic for `ℕ, ℤ`, or `ℚ`)
 
 `@[rify_simps] lemma toReal_eq (a b : ℝ≥0) : a = b ↔ (a : ℝ) = (b : ℝ) := by simp`
