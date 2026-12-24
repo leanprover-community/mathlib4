@@ -42,8 +42,8 @@ open Lean Meta Qq Mathlib.Tactic.Polynomial
 deriving instance ToExpr for SturmStep
 deriving instance ToExpr for SturmCertificate
 
-/-- Prove the goal `k * f = (ofCoeffList s).map (Int.castRingHom R)` for an explicit polynomial `f`
-over `R` and the coefficient list `s` of `k * f`. -/
+/-- Prove the goal `k • f = (ofCoeffList s).map (Int.castRingHom R)` for an explicit polynomial `f`
+over `R` and the coefficient list `s` of `k • f`. -/
 def proveEq (goal : Q(Prop)) : MetaM Expr := do
   let g ← mkFreshExprMVar goal
   try
@@ -55,19 +55,18 @@ def proveEq (goal : Q(Prop)) : MetaM Expr := do
   catch _ => throwError "could not match the polynomial with its coefficients"
   instantiateMVars g
 
-/-- Compute `k > 0` and the Sturm certificate `d` of `k * f`, for an explicit nonzero polynomial `f`
-over `R`, and construct a proof that `d.p` is the coefficient list of `k * f`. -/
+/-- Compute `k > 0` and the Sturm certificate `d` of `k • f`, for an explicit nonzero polynomial `f`
+over `R`, and construct a proof that `d.p` is the coefficient list of `k • f`. -/
 def certificateOf {u : Level} {R : Q(Type u)} (_ : Q(CommRing $R)) (f : Q(Polynomial $R)) :
     MetaM (SturmCertificate ℤ × ((kE : Q(ℕ)) × (dE : Q(SturmCertificate ℤ)) ×
-      Q(($kE : Polynomial $R) * $f =
-        (Polynomial.ofCoeffList ($dE).p).map (Int.castRingHom $R)))) := do
+      Q($kE • $f = (Polynomial.ofCoeffList ($dE).p).map (Int.castRingHom $R)))) := do
   let p ← try coeffsOf f catch _ => throwError
     "could not parse{indentExpr f}\nas an explicit polynomial with rational coefficients"
   let (k, d) := SturmCertificate.fromCoeffList p
   if d.p.isEmpty then throwError "expected a nonzero polynomial"
   have p : List ℤ := d.p
   return ⟨d, q($k), toExpr d, ← proveEq
-    q(($k : Polynomial $R) * $f = (Polynomial.ofCoeffList $p).map (Int.castRingHom $R))⟩
+    q($k • $f = (Polynomial.ofCoeffList $p).map (Int.castRingHom $R))⟩
 
 /-- Core of the `norm_real_root_count` simproc. -/
 def proveCardRootSet (e : Q(ℕ)) : MetaM (Q(ℕ) × Expr) := do
@@ -127,9 +126,9 @@ def proveCardRootsIoo (e : Q(ℕ)) : MetaM (Q(ℕ) × Expr) := do
   have h : Q(realRootCountIoo? $dE $an $ad $bn $bd = some $n) := (q(Eq.refl (some $n)) : Expr)
   have ha : Q($a = ($an : ℝ) / ($ad : ℝ)) := ← proveNum q($a = ($an : ℝ) / ($ad : ℝ))
   have hb : Q($b = ($bn : ℝ) / ($bd : ℝ)) := ← proveNum q($b = ($bn : ℝ) / ($bd : ℝ))
-  return (q($n), q((congrArg (fun t : Multiset ℝ =>
-      Finset.card (Finset.filter (fun x : ℝ => $a < x ∧ x < $b) (Multiset.toFinset t))) $hs).trans
-    (card_aroots_Ioo_of_realRootCountIoo? $ha $hb $hf $h)))
+  return (q($n), q((congr (congr (congrArg (fun (a b : ℝ) (t : Multiset ℝ) =>
+      Finset.card (Finset.filter (fun x : ℝ => a < x ∧ x < b) (Multiset.toFinset t))) $ha) $hb)
+    $hs).trans (card_aroots_Ioo_of_realRootCountIoo? $hf $h)))
 
 end Mathlib.Tactic.RealRootCount
 
