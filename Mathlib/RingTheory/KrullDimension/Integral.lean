@@ -21,7 +21,7 @@ preserves Krull dimension.
 - `RingHom.IsIntegral.ringKrullDim_quotient_ker_eq`: for an integral extension `f : A →+* B`,
   the Krull dimension of `B` is equal to the Krull dimension of `A ⧸ RingHom.ker f`.
 
-We also prove the analogous results for integral algebras.
+We also prove the analogous results for integral extensions algebras.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem ringKrullDim_eq_of_injective
   exact le_antisymm (Algebra.HasGoingUp.ringKrullDim_le_of_comap_surjective
     (hf.comap_surjective hinj)) hf.ringKrullDim_le
 
-/-- A generalized version of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
+/-- A generalization of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
 For an integral extension `f : A →+* B`, the Krull dimension of `B`
 is equal to the Krull dimension of `A ⧸ RingHom.ker f`. -/
 theorem ringKrullDim_quotient_ker_eq :
@@ -72,18 +72,17 @@ namespace Algebra.IsIntegral
 
 variable [Algebra A B] [hI : Algebra.IsIntegral A B]
 
-/-- An integral ring homomorphism cannot increase Krull dimension. -/
+/-- Integral extensions of algebras cannot increase Krull dimension. -/
 theorem ringKrullDim_le : ringKrullDim B ≤ ringKrullDim A :=
   (algebraMap_isIntegral_iff.mpr hI).ringKrullDim_le
 
-/-- An injective integral ring homomorphism preserves Krull dimension. -/
-theorem ringKrullDim_eq_of_injective
-  (hinj : Function.Injective (algebraMap A B)) : ringKrullDim A = ringKrullDim B :=
-    (algebraMap_isIntegral_iff.mpr hI).ringKrullDim_eq_of_injective hinj
+/-- An injective integral extension of algebras preserves Krull dimension. -/
+theorem ringKrullDim_eq_of_injective (hinj : Function.Injective (algebraMap A B)) :
+    ringKrullDim A = ringKrullDim B :=
+  (algebraMap_isIntegral_iff.mpr hI).ringKrullDim_eq_of_injective hinj
 
-/-- A generalized version of `RingHom.IsIntegral.ringKrullDim_eq_of_injective`.
-For an integral extension `f : A →+* B`, the Krull dimension of `B`
-is equal to the Krull dimension of `A ⧸ RingHom.ker f`. -/
+/-- If `B` is an integral algebra extension of `A`, then the Krull dimension of `B`
+is the Krull dimension of `A ⧸ RingHom.ker (algebraMap A B).` -/
 theorem ringKrullDim_quotient_ker_eq :
     ringKrullDim (A ⧸ RingHom.ker (algebraMap A B)) = ringKrullDim B :=
   (algebraMap_isIntegral_iff.mpr hI).ringKrullDim_quotient_ker_eq
