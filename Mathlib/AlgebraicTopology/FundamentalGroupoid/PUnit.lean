@@ -5,8 +5,8 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.CategoryTheory.PUnit
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+public import Mathlib.CategoryTheory.PUnit
 
 /-!
 # Fundamental groupoid of punit
@@ -15,7 +15,6 @@ The fundamental groupoid of punit is naturally isomorphic to `CategoryTheory.Dis
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -36,8 +35,8 @@ instance {x y : FundamentalGroupoid PUnit} : Subsingleton (x ⟶ y) := by
 
 /-- Equivalence of groupoids between fundamental groupoid of punit and punit -/
 @[simps]
-noncomputable
-def punitEquivDiscretePUnit : FundamentalGroupoid PUnit.{u + 1} ≌ Discrete PUnit.{v + 1} where
+noncomputable def punitEquivDiscretePUnit :
+    FundamentalGroupoid PUnit.{u + 1} ≌ Discrete PUnit.{v + 1} where
   functor := Functor.star _
   inverse := (CategoryTheory.Functor.const _).obj ⟨PUnit.unit⟩
   unitIso := NatIso.ofComponents (fun _ => Iso.refl _)

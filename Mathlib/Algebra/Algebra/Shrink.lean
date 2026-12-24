@@ -19,8 +19,8 @@ variable {R α : Type*} [Small.{v} α] [CommSemiring R]
 
 namespace Shrink
 
-noncomputable
-instance [Semiring α] [Algebra R α] : Algebra R (Shrink.{v} α) := (equivShrink α).symm.algebra _
+noncomputable instance [Semiring α] [Algebra R α] : Algebra R (Shrink.{v} α) :=
+  (equivShrink α).symm.algebra _
 
 variable (R α) in
 /-- Shrinking `α` to a smaller universe preserves algebra structure. -/

@@ -5,9 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Covering.Besicovitch
-public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+import Mathlib.Tactic.AdaptationNote
 
 /-!
 # Satellite configurations for Besicovitch covering lemma in vector spaces
@@ -24,8 +25,8 @@ ensure that in the end one needs at most `N` families of balls, the crucial prop
 underlying metric space is that there should be no satellite configuration of `N + 1` points.
 
 This file is devoted to the study of this property in vector spaces: we prove the main result
-of [Füredi and Loeb, On the best constant for the Besicovitch covering theorem][furedi-loeb1994],
-which shows that the optimal such `N` in a vector space coincides with the maximal number
+of {cite "furedi-loeb1994"}[Füredi and Loeb, On the best constant for the Besicovitch covering
+theorem], which shows that the optimal such `N` in a vector space coincides with the maximal number
 of points one can put inside the unit ball of radius `2` under the condition that their distances
 are bounded below by `1`.
 In particular, this number is bounded by `5 ^ dim` by a straightforward measure argument.
@@ -37,13 +38,12 @@ In particular, this number is bounded by `5 ^ dim` by a straightforward measure 
   are bounded below by `1`.
 * `multiplicity_le E` shows that `multiplicity E ≤ 5 ^ (dim E)`.
 * `good_τ E` is a constant `> 1`, but close enough to `1` that satellite configurations
-  with this parameter `τ` are not worst than for `τ = 1`.
+  with this parameter `τ` are not worse than for `τ = 1`.
 * `isEmpty_satelliteConfig_multiplicity` is the main theorem, saying that there are
   no satellite configurations of `(multiplicity E) + 1` points, for the parameter `goodτ E`.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -90,7 +90,6 @@ end SatelliteConfig
 
 /-! ### Disjoint balls of radius close to `1` in the radius `2` ball. -/
 
-
 /-- The maximum cardinality of a `1`-separated set in the ball of radius `2`. This is also the
 optimal number of families in the Besicovitch covering theorem. -/
 noncomputable def multiplicity (E : Type*) [NormedAddCommGroup E] :=
@@ -119,7 +118,7 @@ theorem card_le_of_separated (s : Finset E) (hs : ∀ c ∈ s, ‖c‖ ≤ 2)
     rintro c hc d hd hcd
     apply ball_disjoint_ball
     rw [dist_eq_norm]
-    convert! h c hc d hd hcd
+    convert h c hc d hd hcd
     norm_num
   have A_subset : A ⊆ ball (0 : E) ρ := by
     refine iUnion₂_subset fun x hx => ?_
@@ -158,7 +157,7 @@ theorem card_le_multiplicity {s : Finset E} (hs : ∀ c ∈ s, ‖c‖ ≤ 2)
   · refine ⟨5 ^ finrank ℝ E, ?_⟩
     rintro _ ⟨s, ⟨rfl, h⟩⟩
     exact Besicovitch.card_le_of_separated s h.1 h.2
-  · simp only [mem_setOf_eq, Ne]
+  · simp only [mem_ofPred_eq, Ne]
     exact ⟨s, rfl, hs, h's⟩
 
 variable (E)
@@ -305,7 +304,6 @@ both `‖c i‖` and `‖c j‖` are `≤ 2`, where one of them is `≤ 2` and t
 where both of them are `> 2`.
 -/
 
-
 theorem exists_normalized_aux1 {N : ℕ} {τ : ℝ} (a : SatelliteConfig E N τ)
     (lastr : a.r (last N) = 1) (hτ : 1 ≤ τ) (δ : ℝ) (hδ1 : τ ≤ 1 + δ / 4) (hδ2 : δ ≤ 1)
     (i j : Fin N.succ) (inej : i ≠ j) : 1 - δ ≤ ‖a.c i - a.c j‖ := by
@@ -407,7 +405,7 @@ theorem exists_normalized_aux3 {N : ℕ} {τ : ℝ} (a : SatelliteConfig E N τ)
       change i = last N at iN
       rw [iN, lastc, norm_zero] at hi
       exact lt_irrefl _ (zero_le_two.trans_lt hi)
-    convert! (a.hlast i this).1 using 1
+    convert (a.hlast i this).1 using 1
     rw [dist_eq_norm, lastc, sub_zero]
   have hj : 2 < ‖a.c j‖ := hi.trans_le hij
   set s := ‖a.c i‖
@@ -461,17 +459,17 @@ theorem exists_normalized {N : ℕ} {τ : ℝ} (a : SatelliteConfig E N τ) (las
   · rw [norm_sub_rev]; exact this j i inej.symm (le_of_not_ge hij)
   rcases le_or_gt ‖a.c j‖ 2 with (Hj | Hj)
   -- case `‖c j‖ ≤ 2` (and therefore also `‖c i‖ ≤ 2`)
-  · simp_rw [c', Hj, hij.trans Hj, if_true]
+  · simp_rw [c', Hj, hij.trans Hj, ite_true]
     exact exists_normalized_aux1 a lastr hτ δ hδ1 hδ2 i j inej
   -- case `2 < ‖c j‖`
   · have H'j : ‖a.c j‖ ≤ 2 ↔ False := by simpa only [not_le, iff_false] using Hj
     rcases le_or_gt ‖a.c i‖ 2 with (Hi | Hi)
     · -- case `‖c i‖ ≤ 2`
-      simp_rw [c', Hi, if_true, H'j, if_false]
+      simp_rw [c', Hi, ite_true, H'j, ite_false]
       exact exists_normalized_aux2 a lastc lastr hτ δ hδ1 hδ2 i j inej Hi Hj
     · -- case `2 < ‖c i‖`
       have H'i : ‖a.c i‖ ≤ 2 ↔ False := by simpa only [not_le, iff_false] using Hi
-      simp_rw [c', H'i, if_false, H'j, if_false]
+      simp_rw [c', H'i, ite_false, H'j, ite_false]
       exact exists_normalized_aux3 a lastc lastr hτ δ hδ1 i j inej Hi hij
 
 end SatelliteConfig

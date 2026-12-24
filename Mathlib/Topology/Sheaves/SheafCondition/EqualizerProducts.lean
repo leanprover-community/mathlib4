@@ -5,8 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
 /-!
@@ -23,7 +21,6 @@ condition.
 -/
 
 @[expose] public section
-
 
 universe v' v u
 
@@ -64,11 +61,11 @@ noncomputable def rightRes : piOpens F U ⟶ piInters.{v'} F U :=
 are given by the restriction maps from `U j` to `U i ⊓ U j`.
 -/
 noncomputable def res : F.obj (op (iSup U)) ⟶ piOpens.{v'} F U :=
-  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leSupr U i).op
+  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leISup U i).op
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, elementwise]
-theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leSupr U i).op := by
+theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leISup U i).op := by
   rw [res, limit.lift_π, Fan.mk_π_app]
 
 /-- Copy of `limit.hom_ext`, specialized to `piOpens` for use by the `ext` tactic. -/
@@ -110,7 +107,6 @@ theorem fork_pt : (fork F U).pt = F.obj (op (iSup U)) :=
 theorem fork_ι : (fork F U).ι = res F U :=
   rfl
 
-@[simp]
 theorem fork_π_app_walkingParallelPair_zero : (fork F U).π.app WalkingParallelPair.zero = res F U :=
   rfl
 
@@ -131,7 +127,6 @@ noncomputable def piOpens.isoOfIso (α : F ≅ G) : piOpens F U ≅ piOpens.{v'}
 noncomputable def piInters.isoOfIso (α : F ≅ G) : piInters F U ≅ piInters.{v'} G U :=
   Pi.mapIso fun _ => α.app _
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Isomorphic presheaves have isomorphic sheaf condition diagrams. -/
 noncomputable def diagram.isoOfIso (α : F ≅ G) : diagram F U ≅ diagram.{v'} G U :=
@@ -150,7 +145,6 @@ noncomputable def diagram.isoOfIso (α : F ≅ G) : diagram F U ≅ diagram.{v'}
         simp [rightRes]
       · simp)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If `F G : Presheaf C X` are isomorphic presheaves,
 then the `fork F U`, the canonical cone of the sheaf condition diagram for `F`,
@@ -181,12 +175,10 @@ The remainder of this file shows that the "equalizer products" sheaf condition i
 to the "pairwise intersections" sheaf condition.
 -/
 
-
 namespace SheafConditionPairwiseIntersections
 
 open CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps]
@@ -229,10 +221,7 @@ noncomputable def coneEquivFunctor :
   map {c c'} f :=
     { hom := f.hom
       w := fun j => by
-        cases j <;>
-          · dsimp
-            ext
-            simp }
+        cases j <;> dsimp <;> ext <;> simp }
 
 end
 
@@ -240,8 +229,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps]
-noncomputable
-def coneEquivInverseObj (c : Limits.Cone (SheafConditionEqualizerProducts.diagram F U)) :
+noncomputable def coneEquivInverseObj
+    (c : Limits.Cone (SheafConditionEqualizerProducts.diagram F U)) :
     Limits.Cone ((diagram U).op ⋙ F) where
   pt := c.pt
   π :=
@@ -316,15 +305,17 @@ noncomputable def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
           simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
   inv :=
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
           simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
 
 set_option backward.defeqAttrib.useBackward true in
@@ -423,8 +414,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- If `F.mapCone (cone U)` is a limit cone,
 then `SheafConditionEqualizerProducts.fork` is an equalizer.
 -/
-noncomputable
-def isLimitSheafConditionForkOfIsLimitMapCone (Q : IsLimit (F.mapCone (cocone U).op)) :
+noncomputable def isLimitSheafConditionForkOfIsLimitMapCone
+    (Q : IsLimit (F.mapCone (cocone U).op)) :
     IsLimit (SheafConditionEqualizerProducts.fork F U) :=
   IsLimit.ofIsoLimit ((IsLimit.ofConeEquiv (coneEquiv F U)).symm Q)
     { hom :=

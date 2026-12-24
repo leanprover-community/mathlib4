@@ -6,7 +6,6 @@ Authors: Fabian Odermatt
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
-public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 /-!
 # Simplicial homotopies of simplicial objects
@@ -28,14 +27,16 @@ satisfying compatibilities involving the faces and degeneracies.
 
 ## References
 
-* [nLab, *Simplicial Homotopy*](https://ncatlab.org/nlab/show/simplicial+homotopy)
+* [nLab, _Simplicial Homotopy_](https://ncatlab.org/nlab/show/simplicial+homotopy)
 -/
 
 @[expose] public section
 
 universe v u v' u'
 
-open SimplexCategory Simplicial Opposite
+open SimplexCategory Opposite
+
+open scoped Simplicial
 
 namespace CategoryTheory.SimplicialObject
 

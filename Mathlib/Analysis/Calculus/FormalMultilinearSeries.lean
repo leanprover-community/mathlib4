@@ -26,8 +26,7 @@ multilinear, formal series
 
 @[expose] public section
 
-
-open Set Fin Topology
+open Set Fin
 
 universe u u' v w x y
 variable {𝕜 : Type u} {𝕜' : Type u'} {E : Type v} {F : Type w} {G : Type x} {H : Type y}
@@ -50,14 +49,18 @@ def FormalMultilinearSeries (𝕜 : Type*) (E : Type*) (F : Type*) [Semiring �
   ∀ n : ℕ, E [×n]→L[𝕜] F
 deriving Inhabited
 
+-- This instance exists to avoid an nsmul diamond.
+instance (𝕜') [Semiring 𝕜'] [Module 𝕜' F] [ContinuousConstSMul 𝕜' F] [SMulCommClass 𝕜 𝕜' F] :
+    SMul 𝕜' (FormalMultilinearSeries 𝕜 E F) where
+  smul k x n := k • x n
+
 section AddCommMonoid
 
 /-- Copy `Pi.addCommMonoid`, ensuring the pointwise operations hold by defeq. -/
-instance : AddCommMonoid (FormalMultilinearSeries 𝕜 E F) where
+instance : AddCommMonoid (FormalMultilinearSeries 𝕜 E F) := fast_instance% {
   __ := Pi.addCommMonoid
   zero _ := 0
-  add x y n := x n + y n
-  nsmul k x n := k • x n
+  add x y n := x n + y n }
 
 end AddCommMonoid
 
@@ -202,8 +205,8 @@ noncomputable def shift : FormalMultilinearSeries 𝕜 E (E →L[𝕜] F) := fun
 /-- Adding a zeroth term to a formal multilinear series taking values in `E →L[𝕜] F`. This
 corresponds to starting from a Taylor series (`HasFTaylorSeriesUpTo`) for the derivative of a
 function, and building a Taylor series for the function itself. -/
-noncomputable
-def unshift (q : FormalMultilinearSeries 𝕜 E (E →L[𝕜] F)) (z : F) : FormalMultilinearSeries 𝕜 E F
+noncomputable def unshift (q : FormalMultilinearSeries 𝕜 E (E →L[𝕜] F)) (z : F) :
+    FormalMultilinearSeries 𝕜 E F
   | 0 => (continuousMultilinearCurryFin0 𝕜 E F).symm z
   | n + 1 => (continuousMultilinearCurryRightEquiv' 𝕜 n E F).symm (q n)
 
@@ -279,7 +282,7 @@ theorem order_zero : (0 : FormalMultilinearSeries 𝕜 E F).order = 0 := by simp
 theorem ne_zero_of_order_ne_zero (hp : p.order ≠ 0) : p ≠ 0 := fun h => by simp [h] at hp
 
 theorem order_eq_find [DecidablePred fun n => p n ≠ 0] (hp : ∃ n, p n ≠ 0) :
-    p.order = Nat.find hp := by convert! Nat.sInf_def hp
+    p.order = Nat.find hp := by convert! Nat.sInf_def (s := {n | p n ≠ 0}) hp
 
 theorem order_eq_find' [DecidablePred fun n => p n ≠ 0] (hp : p ≠ 0) :
     p.order = Nat.find (FormalMultilinearSeries.ne_iff.mp hp) :=
@@ -293,7 +296,7 @@ theorem order_eq_zero_iff (hp : p ≠ 0) : p.order = 0 ↔ p 0 ≠ 0 := by
   simp [order_eq_zero_iff', hp]
 
 theorem apply_order_ne_zero (hp : p ≠ 0) : p p.order ≠ 0 :=
-  Nat.sInf_mem (FormalMultilinearSeries.ne_iff.1 hp)
+  Nat.sInf_mem (s := {n | p n ≠ 0}) (FormalMultilinearSeries.ne_iff.1 hp)
 
 theorem apply_order_ne_zero' (hp : p.order ≠ 0) : p p.order ≠ 0 :=
   apply_order_ne_zero (ne_zero_of_order_ne_zero hp)
@@ -306,7 +309,7 @@ end Order
 section Coef
 
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-  {p : FormalMultilinearSeries 𝕜 𝕜 E} {f : 𝕜 → E} {n : ℕ} {z : 𝕜} {y : Fin n → 𝕜}
+  {p : FormalMultilinearSeries 𝕜 𝕜 E} {n : ℕ} {z : 𝕜} {y : Fin n → 𝕜}
 
 /-- The `n`th coefficient of `p` when seen as a power series. -/
 def coeff (p : FormalMultilinearSeries 𝕜 𝕜 E) (n : ℕ) : E :=
@@ -363,7 +366,7 @@ section Const
 /-- The formal multilinear series where all terms of positive degree are equal to zero, and the term
 of degree zero is `c`. It is the power series expansion of the constant function equal to `c`
 everywhere. -/
-noncomputable def constFormalMultilinearSeries (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
+def constFormalMultilinearSeries (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [ContinuousConstSMul 𝕜 E] [IsTopologicalAddGroup E]
     {F : Type*} [NormedAddCommGroup F] [IsTopologicalAddGroup F] [NormedSpace 𝕜 F]
     [ContinuousConstSMul 𝕜 F] (c : F) : FormalMultilinearSeries 𝕜 E F
@@ -382,10 +385,13 @@ theorem constFormalMultilinearSeries_apply_succ [NontriviallyNormedField 𝕜] [
     constFormalMultilinearSeries 𝕜 E c (n + 1) = 0 :=
   rfl
 
-theorem constFormalMultilinearSeries_apply_of_nonzero [NontriviallyNormedField 𝕜]
+theorem constFormalMultilinearSeries_apply_of_ne_zero [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] {c : F}
     {n : ℕ} (hn : n ≠ 0) : constFormalMultilinearSeries 𝕜 E c n = 0 :=
   Nat.casesOn n (fun hn => (hn rfl).elim) (fun _ _ => rfl) hn
+
+@[deprecated (since := "2026-10-13")]
+alias constFormalMultilinearSeries_apply_of_nonzero := constFormalMultilinearSeries_apply_of_ne_zero
 
 @[simp]
 lemma constFormalMultilinearSeries_zero [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]

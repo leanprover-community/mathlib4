@@ -5,8 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-!
 # Functors from a groupoid into a right/left rigid category form a right/left rigid category.
@@ -15,7 +15,6 @@ public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 -/
 
 public section
-
 
 open CategoryTheory
 
@@ -48,8 +47,8 @@ noncomputable instance functorHasRightDual [RightRigidCategory D] (F : C ⥤ D) 
               coevaluation_comp_rightAdjointMate, Category.assoc, ← comp_whiskerRight,
               IsIso.inv_hom_id, id_whiskerRight, Category.comp_id] } }
 
-noncomputable
-instance rightRigidFunctorCategory [RightRigidCategory D] : RightRigidCategory (C ⥤ D) where
+noncomputable instance rightRigidFunctorCategory [RightRigidCategory D] :
+    RightRigidCategory (C ⥤ D) where
 
 noncomputable instance functorHasLeftDual [LeftRigidCategory D] (F : C ⥤ D) : HasLeftDual F where
   leftDual :=
@@ -66,8 +65,8 @@ noncomputable instance functorHasLeftDual [LeftRigidCategory D] (F : C ⥤ D) : 
           naturality := fun X Y f => by
             simp [tensorHom_def, coevaluation_comp_leftAdjointMate_assoc] } }
 
-noncomputable
-instance leftRigidFunctorCategory [LeftRigidCategory D] : LeftRigidCategory (C ⥤ D) where
+noncomputable instance leftRigidFunctorCategory [LeftRigidCategory D] :
+    LeftRigidCategory (C ⥤ D) where
 
 noncomputable instance rigidFunctorCategory [RigidCategory D] : RigidCategory (C ⥤ D) where
 

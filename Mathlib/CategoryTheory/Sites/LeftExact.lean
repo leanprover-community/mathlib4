@@ -5,10 +5,10 @@ Authors: Adam Topaz
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Limits
-public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
+public import Mathlib.CategoryTheory.Sites.Limits
 
 /-!
 # Left exactness of sheafification
@@ -17,7 +17,6 @@ In this file we show that sheafification commutes with finite limits.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits Opposite
 
@@ -50,8 +49,8 @@ noncomputable def coneCompEvaluationOfConeCompDiagramFunctorCompEvaluation {X : 
         simp only [Multiequalizer.lift_ι, Category.assoc] }
 
 /-- Auxiliary definition for `liftToDiagramLimitObj`. -/
-noncomputable
-def liftToDiagramLimitObjAux {X : C} {K : Type s} [SmallCategory K] [HasLimitsOfShape K D]
+noncomputable def liftToDiagramLimitObjAux {X : C} {K : Type s} [SmallCategory K]
+    [HasLimitsOfShape K D]
     {W : (J.Cover X)ᵒᵖ} (F : K ⥤ Cᵒᵖ ⥤ D)
     (E : Cone (F ⋙ J.diagramFunctor D X ⋙ (evaluation (J.Cover X)ᵒᵖ D).obj W))
     (i : (unop W).Arrow) :
@@ -72,8 +71,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- An auxiliary definition to be used in the proof of the fact that
 `J.diagramFunctor D X` preserves limits. -/
-noncomputable
-abbrev liftToDiagramLimitObj {X : C} {K : Type s} [SmallCategory K] [HasLimitsOfShape K D]
+noncomputable abbrev liftToDiagramLimitObj {X : C} {K : Type s} [SmallCategory K]
+    [HasLimitsOfShape K D]
     {W : (J.Cover X)ᵒᵖ} (F : K ⥤ Cᵒᵖ ⥤ D)
     (E : Cone (F ⋙ J.diagramFunctor D X ⋙ (evaluation (J.Cover X)ᵒᵖ D).obj W)) :
     E.pt ⟶ (J.diagram (limit F) X).obj W :=
@@ -135,7 +134,6 @@ noncomputable def liftToPlusObjLimitObj {K : Type s} [SmallCategory K] [FinCateg
     [ReflectsLimitsOfShape K (forget D)] (F : K ⥤ Cᵒᵖ ⥤ D) (X : C)
     (S : Cone (F ⋙ J.plusFunctor D ⋙ (evaluation Cᵒᵖ D).obj (op X))) :
     S.pt ⟶ (J.plusObj (limit F)).obj (op X) :=
-  let x := (J.Cover X)ᵒᵖ
   let F' := F ⋙ J.diagramFunctor D X
   let e := colimitLimitIso (F ⋙ J.diagramFunctor D X)
   let t : J.diagram (limit F) X ≅ limit (F ⋙ J.diagramFunctor D X) :=
@@ -176,7 +174,7 @@ theorem liftToPlusObjLimitObj_fac {K : Type s} [SmallCategory K] [FinCategory K]
   rw [Category.assoc, Category.assoc, ← Iso.eq_inv_comp, Iso.inv_comp_eq, Iso.inv_comp_eq]
   refine colimit.hom_ext (fun j => ?_)
   dsimp [plusMap]
-  simp only [HasColimit.isoOfNatIso_ι_hom_assoc, ι_colimMap]
+  simp only [HasColimit.ι_isoOfNatIso_hom_assoc, ι_colimMap]
   dsimp [IsLimit.conePointUniqueUpToIso, HasLimit.isoOfNatIso, IsLimit.map]
   rw [limit.lift_π]
   dsimp
@@ -217,7 +215,7 @@ instance preservesLimitsOfShape_plusFunctor
     rw [← Category.assoc, ← NatTrans.comp_app, limit.lift_π]
     rfl
 
-instance preserveFiniteLimits_plusFunctor
+instance preservesFiniteLimits_plusFunctor
     [HasFiniteLimits D] [PreservesFiniteLimits (forget D)] [(forget D).ReflectsIsomorphisms] :
     PreservesFiniteLimits (J.plusFunctor D) := by
   apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize.{t}
@@ -257,9 +255,9 @@ instance preservesLimitsOfShape_presheafToSheaf
     [PreservesLimits (forget D)] [∀ X : C, Small.{t, max u v} (J.Cover X)ᵒᵖ] :
     PreservesLimitsOfShape K (plusPlusSheaf J D) := by
   let e := (FinCategory.equivAsType K).symm.trans (AsSmall.equiv.{0, 0, t})
-  haveI : HasLimitsOfShape (AsSmall.{t} (FinCategory.AsType K)) D :=
+  have : HasLimitsOfShape (AsSmall.{t} (FinCategory.AsType K)) D :=
     Limits.hasLimitsOfShape_of_equivalence e
-  haveI : FinCategory (AsSmall.{t} (FinCategory.AsType K)) := by
+  have : FinCategory (AsSmall.{t} (FinCategory.AsType K)) := by
     constructor
     · change Fintype (ULift _)
       infer_instance

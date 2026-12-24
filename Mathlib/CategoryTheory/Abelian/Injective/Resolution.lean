@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import Mathlib.CategoryTheory.Abelian.Exact
 public import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
-public import Mathlib.Tactic.AdaptationNote
+
+import Mathlib.CategoryTheory.Abelian.Exact
+import Mathlib.Tactic.AdaptationNote
 
 /-!
 # Abelian categories with enough injectives have injective resolutions
 
 ## Main results
+
 When the underlying category is abelian:
+
 * `CategoryTheory.InjectiveResolution.desc`: Given `I : InjectiveResolution X` and
   `J : InjectiveResolution Y`, any morphism `X ⟶ Y` admits a descent to a cochain map
   `J.cocomplex ⟶ I.cocomplex`. It is a descent in the sense that `I.ι` intertwines the descent and
@@ -25,7 +28,6 @@ When the underlying category is abelian:
   object are homotopy equivalent.
 * `CategoryTheory.injectiveResolutions`: If every object admits an injective resolution, we can
   construct a functor `injectiveResolutions C : C ⥤ HomotopyCategory C`.
-
 * `CategoryTheory.exact_f_d`: `f` and `Injective.d f` are exact.
 * `CategoryTheory.InjectiveResolution.of`: Hence, starting from a monomorphism `X ⟶ J`, where `J`
   is injective, we can apply `Injective.d` repeatedly to obtain an injective resolution of `X`.
@@ -49,10 +51,9 @@ section
 
 variable [HasZeroObject C] [HasZeroMorphisms C]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary construction for `desc`. -/
-noncomputable
-def descFZero {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
+noncomputable def descFZero {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y)
+    (J : InjectiveResolution Z) :
     J.cocomplex.X 0 ⟶ I.cocomplex.X 0 :=
   factorThru (f ≫ I.ι.f 0) (J.ι.f 0)
 
@@ -66,10 +67,9 @@ lemma exact₀ {Z : C} (I : InjectiveResolution Z) :
     (ShortComplex.mk _ _ I.ι_f_zero_comp_complex_d).Exact :=
   ShortComplex.exact_of_f_is_kernel _ I.isLimitKernelFork
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary construction for `desc`. -/
-noncomputable
-def descFOne {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
+noncomputable def descFOne {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y)
+    (J : InjectiveResolution Z) :
     J.cocomplex.X 1 ⟶ I.cocomplex.X 1 :=
   J.exact₀.descToInjective (descFZero f I J ≫ I.cocomplex.d 0 1)
     (by dsimp; simp only [← assoc, descFZero]; simp [assoc])
@@ -81,8 +81,8 @@ theorem descFOne_zero_comm {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y)
   apply J.exact₀.comp_descToInjective
 
 /-- Auxiliary construction for `desc`. -/
-noncomputable
-def descFSucc {Y Z : C} (I : InjectiveResolution Y) (J : InjectiveResolution Z) (n : ℕ)
+noncomputable def descFSucc {Y Z : C} (I : InjectiveResolution Y) (J : InjectiveResolution Z)
+    (n : ℕ)
     (g : J.cocomplex.X n ⟶ I.cocomplex.X n) (g' : J.cocomplex.X (n + 1) ⟶ I.cocomplex.X (n + 1))
     (w : J.cocomplex.d n (n + 1) ≫ g' = g ≫ I.cocomplex.d n (n + 1)) :
     Σ' g'' : J.cocomplex.X (n + 2) ⟶ I.cocomplex.X (n + 2),
@@ -92,11 +92,11 @@ def descFSucc {Y Z : C} (I : InjectiveResolution Y) (J : InjectiveResolution Z) 
       (J.exact_succ n).comp_descToInjective _ _⟩
 
 /-- A morphism in `C` descends to a cochain map between injective resolutions. -/
-noncomputable
-def desc {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
+noncomputable def desc {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y)
+    (J : InjectiveResolution Z) :
     J.cocomplex ⟶ I.cocomplex :=
-  CochainComplex.mkHom _ _ (descFZero f _ _) (descFOne f _ _) (descFOne_zero_comm f I J).symm
-    fun n ⟨g, g', w⟩ => ⟨(descFSucc I J n g g' w.symm).1, (descFSucc I J n g g' w.symm).2.symm⟩
+  CochainComplex.mkHom _ _ (descFZero f _ _) (descFOne f _ _) (descFOne_zero_comm f I J)
+    fun n ⟨g, g', w⟩ => ⟨(descFSucc I J n g g' w).1, (descFSucc I J n g g' w).2⟩
 
 /-- The resolution maps intertwine the descent of a morphism and that morphism. -/
 @[reassoc (attr := simp)]
@@ -109,14 +109,14 @@ theorem desc_commutes {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y)
 lemma desc_commutes_zero {Y Z : C} (f : Z ⟶ Y)
     (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
     J.ι.f 0 ≫ (desc f I J).f 0 = f ≫ I.ι.f 0 :=
-  (HomologicalComplex.congr_hom (desc_commutes f I J) 0).trans (by simp)
+  congr($(desc_commutes f I J).f 0).trans (by simp)
 
 -- Now that we've checked this property of the descent, we can seal away the actual definition.
 /-- An auxiliary definition for `descHomotopyZero`. -/
-noncomputable
-def descHomotopyZeroZero {Y Z : C} {I : InjectiveResolution Y} {J : InjectiveResolution Z}
+noncomputable def descHomotopyZeroZero {Y Z : C} {I : InjectiveResolution Y}
+    {J : InjectiveResolution Z}
     (f : I.cocomplex ⟶ J.cocomplex) (comm : I.ι ≫ f = 0) : I.cocomplex.X 1 ⟶ J.cocomplex.X 0 :=
-  I.exact₀.descToInjective (f.f 0) (congr_fun (congr_arg HomologicalComplex.Hom.f comm) 0)
+  I.exact₀.descToInjective (f.f 0) congr($(comm).f 0)
 
 @[reassoc (attr := simp)]
 lemma comp_descHomotopyZeroZero {Y Z : C} {I : InjectiveResolution Y} {J : InjectiveResolution Z}
@@ -125,8 +125,8 @@ lemma comp_descHomotopyZeroZero {Y Z : C} {I : InjectiveResolution Y} {J : Injec
   I.exact₀.comp_descToInjective _ _
 
 /-- An auxiliary definition for `descHomotopyZero`. -/
-noncomputable
-def descHomotopyZeroOne {Y Z : C} {I : InjectiveResolution Y} {J : InjectiveResolution Z}
+noncomputable def descHomotopyZeroOne {Y Z : C} {I : InjectiveResolution Y}
+    {J : InjectiveResolution Z}
     (f : I.cocomplex ⟶ J.cocomplex) (comm : I.ι ≫ f = (0 : _ ⟶ J.cocomplex)) :
     I.cocomplex.X 2 ⟶ J.cocomplex.X 1 :=
   (I.exact_succ 0).descToInjective (f.f 1 - descHomotopyZeroZero f comm ≫ J.cocomplex.d 0 1)
@@ -141,8 +141,8 @@ lemma comp_descHomotopyZeroOne {Y Z : C} {I : InjectiveResolution Y} {J : Inject
   (I.exact_succ 0).comp_descToInjective _ _
 
 /-- An auxiliary definition for `descHomotopyZero`. -/
-noncomputable
-def descHomotopyZeroSucc {Y Z : C} {I : InjectiveResolution Y} {J : InjectiveResolution Z}
+noncomputable def descHomotopyZeroSucc {Y Z : C} {I : InjectiveResolution Y}
+    {J : InjectiveResolution Z}
     (f : I.cocomplex ⟶ J.cocomplex) (n : ℕ) (g : I.cocomplex.X (n + 1) ⟶ J.cocomplex.X n)
     (g' : I.cocomplex.X (n + 2) ⟶ J.cocomplex.X (n + 1))
     (w : f.f (n + 1) = I.cocomplex.d (n + 1) (n + 2) ≫ g' + g ≫ J.cocomplex.d n (n + 1)) :
@@ -170,8 +170,8 @@ noncomputable def descHomotopyZero {Y Z : C} {I : InjectiveResolution Y} {J : In
     ⟨descHomotopyZeroSucc f n g g' (by simp only [w, add_comm]), by simp⟩)
 
 /-- Two descents of the same morphism are homotopic. -/
-noncomputable
-def descHomotopy {Y Z : C} (f : Y ⟶ Z) {I : InjectiveResolution Y} {J : InjectiveResolution Z}
+noncomputable def descHomotopy {Y Z : C} (f : Y ⟶ Z) {I : InjectiveResolution Y}
+    {J : InjectiveResolution Z}
     (g h : I.cocomplex ⟶ J.cocomplex) (g_comm : I.ι ≫ g = (CochainComplex.single₀ C).map f ≫ J.ι)
     (h_comm : I.ι ≫ h = (CochainComplex.single₀ C).map f ≫ J.ι) : Homotopy g h :=
   Homotopy.equivSubZero.invFun (descHomotopyZero _ (by simp [g_comm, h_comm]))
@@ -215,8 +215,8 @@ section
 variable [Abelian C]
 
 /-- An arbitrarily chosen injective resolution of an object. -/
-noncomputable
-abbrev injectiveResolution (Z : C) [HasInjectiveResolution Z] : InjectiveResolution Z :=
+noncomputable abbrev injectiveResolution (Z : C) [HasInjectiveResolution Z] :
+    InjectiveResolution Z :=
   (HasInjectiveResolution.out (Z := Z)).some
 
 variable (C)
@@ -296,12 +296,12 @@ applied to the previously constructed morphism,
 and the map from the `n`-th object as `Injective.d`.
 -/
 
-
 variable [Abelian C] [EnoughInjectives C] (Z : C)
 
 -- The construction of the injective resolution `of` would be very, very slow
 -- if it were not broken into separate definitions and lemmas
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Auxiliary definition for `InjectiveResolution.of`. -/
 noncomputable def ofCocomplex : CochainComplex C ℕ :=
   CochainComplex.mk' (Injective.under Z) (Injective.syzygies (Injective.ι Z))
@@ -311,6 +311,7 @@ lemma ofCocomplex_d_0_1 :
     (ofCocomplex Z).d 0 1 = d (Injective.ι Z) := by
   simp [ofCocomplex]
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma ofCocomplex_exactAt_succ (n : ℕ) :
     (ofCocomplex Z).ExactAt (n + 1) := by
   rw [HomologicalComplex.exactAt_iff' _ n (n + 1) (n + 1 + 1) (by simp) (by simp)]
@@ -322,14 +323,14 @@ lemma ofCocomplex_exactAt_succ (n : ℕ) :
   | n + 1 => apply exact_f_d ((CochainComplex.mkAux _ _ _
       (d (Injective.ι Z)) (d (d (Injective.ι Z))) _ _ (n + 1)).f)
 
-noncomputable instance (n : ℕ) : Injective ((ofCocomplex Z).X n) := by
+instance (n : ℕ) : Injective ((ofCocomplex Z).X n) := by
   obtain (_ | _ | _ | n) := n <;> apply Injective.injective_under
 
 set_option backward.isDefEq.respectTransparency false in
 /-- In any abelian category with enough injectives,
 `InjectiveResolution.of Z` constructs an injective resolution of the object `Z`.
 -/
-noncomputable irreducible_def of : InjectiveResolution Z where
+@[no_expose] noncomputable def of : InjectiveResolution Z where
   cocomplex := ofCocomplex Z
   ι := (CochainComplex.fromSingle₀Equiv _ _).symm ⟨Injective.ι Z,
     by rw [ofCocomplex_d_0_1, cokernel.condition_assoc, zero_comp]⟩

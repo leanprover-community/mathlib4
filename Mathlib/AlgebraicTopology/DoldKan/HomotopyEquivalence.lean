@@ -8,20 +8,19 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.Normalized
 
 /-!
-
 # The normalized Moore complex and the alternating face map complex are homotopy equivalent
 
 In this file, when the category `A` is abelian, we obtain the homotopy equivalence
 `homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex` between the
 normalized Moore complex and the alternating face map complex of a simplicial object in `A`.
-
 -/
 
 @[expose] public section
 
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Preadditive Simplicial DoldKan
+  CategoryTheory.Preadditive
+
+open scoped Simplicial DoldKan
 
 namespace AlgebraicTopology
 
@@ -70,12 +69,11 @@ noncomputable def homotopyPInftyToId : Homotopy (PInfty : K[X] ⟶ _) (𝟙 _) w
           Homotopy.dNext_succ_chainComplex, Homotopy.prevD_chainComplex]
         using (homotopyPToId X (n + 2)).comm (n + 1)
 
-
 /-- The inclusion of the Moore complex in the alternating face map complex
 is a homotopy equivalence -/
 @[simps]
-noncomputable
-def homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex {A : Type*} [Category* A]
+noncomputable def homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex {A : Type*}
+    [Category* A]
     [Abelian A] {Y : SimplicialObject A} :
     HomotopyEquiv ((normalizedMooreComplex A).obj Y) ((alternatingFaceMapComplex A).obj Y) where
   hom := inclusionOfMooreComplexMap Y

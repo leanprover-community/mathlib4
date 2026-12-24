@@ -3,10 +3,12 @@ Copyright (c) 2021 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel
 -/
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.ContinuousMap.Bounded.Star
+module
+
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
 /-!
 # A counterexample on Pettis integrability
@@ -26,15 +28,16 @@ say that a function is Pettis integrable if its Dunford integral belongs to the 
 `B` in `B**`. In this case, we define the Pettis integral as the Dunford integral inside `B`.
 
 This integral is very general, but not really usable to do analysis. This file illustrates this,
-by giving an example of a function with nice properties but which is *not* Pettis-integrable.
+by giving an example of a function with nice properties but which is _not_ Pettis-integrable.
 This function:
-- is defined from `[0, 1]` to a complete Banach space;
-- is weakly measurable;
-- has norm everywhere bounded by `1` (in particular, its norm is integrable);
-- and yet it is not Pettis-integrable with respect to Lebesgue measure.
 
-This construction is due to [Ralph S. Phillips, *Integration in a convex linear
-topological space*][phillips1940], in Example 10.8. It requires the continuum hypothesis. The
+* is defined from `[0, 1]` to a complete Banach space;
+* is weakly measurable;
+* has norm everywhere bounded by `1` (in particular, its norm is integrable);
+* and yet it is not Pettis-integrable with respect to Lebesgue measure.
+
+This construction is due to {cite "phillips1940"}[Ralph S. Phillips, _Integration in a convex linear
+topological space_], in Example 10.8. It requires the continuum hypothesis. The
 example is the following.
 
 Under the continuum hypothesis, one can find a subset of `ℝ²` which,
@@ -72,6 +75,7 @@ on a discrete copy of the original type, as mathlib only contains the space of a
 continuous functions (which is the useful one).
 -/
 
+@[expose] public section
 
 namespace Counterexample
 
@@ -84,8 +88,6 @@ open Set BoundedContinuousFunction MeasureTheory
 open Cardinal (aleph)
 
 open scoped Cardinal BoundedContinuousFunction
-
-section
 
 /-- A copy of a type, endowed with the discrete topology -/
 def DiscreteCopy (α : Type u) : Type u :=
@@ -122,20 +124,20 @@ def boundedIntegrableFunctions [MeasurableSpace α] (μ : Measure α) :
 /-- The integral, as a continuous linear map on the subspace of integrable functions in the space
 of all bounded functions on a type. This is a technical device, that we will extend through
 Hahn-Banach. -/
-noncomputable
-def boundedIntegrableFunctionsIntegralCLM [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ] :
+noncomputable def boundedIntegrableFunctionsIntegralCLM [MeasurableSpace α] (μ : Measure α)
+    [IsFiniteMeasure μ] :
     boundedIntegrableFunctions μ →L[ℝ] ℝ :=
   LinearMap.mkContinuous (E := ↥(boundedIntegrableFunctions μ))
-    { toFun := fun f => ∫ x, f.1 x ∂μ
-      map_add' := fun f g => integral_add f.2 g.2
-      map_smul' := fun c f => integral_smul c f.1 } (μ.real univ)
+    { toFun := fun f => ∫ x, f.val x ∂μ
+      map_add' := fun f g => integral_add f.property g.property
+      map_smul' := fun c f => integral_smul c f.val } (μ.real univ)
     (by
       intro f
       rw [mul_comm]
       apply norm_integral_le_of_norm_le_const
       apply Filter.Eventually.of_forall
       intro x
-      exact BoundedContinuousFunction.norm_coe_le_norm f.1 x)
+      exact BoundedContinuousFunction.norm_coe_le_norm f.val x)
 
 /-- Given a measure, there exists a continuous linear form on the space of all bounded functions
 (not necessarily measurable) that coincides with the integral on bounded measurable functions. -/
@@ -148,8 +150,8 @@ theorem exists_linear_extension_to_boundedFunctions [MeasurableSpace α] (μ : M
 
 /-- An arbitrary extension of the integral to all bounded functions, as a continuous linear map.
 It is not at all canonical, and constructed using Hahn-Banach. -/
-noncomputable
-def _root_.MeasureTheory.Measure.extensionToBoundedFunctions [MeasurableSpace α] (μ : Measure α)
+noncomputable def _root_.MeasureTheory.Measure.extensionToBoundedFunctions [MeasurableSpace α]
+    (μ : Measure α)
     [IsFiniteMeasure μ] : (DiscreteCopy α →ᵇ ℝ) →L[ℝ] ℝ :=
   (exists_linear_extension_to_boundedFunctions μ).choose
 
@@ -165,8 +167,7 @@ We define bounded finitely additive signed measures on the space of all subsets 
 and show that such an object can be split into a discrete part and a continuous part.
 -/
 
-
-/-- A bounded signed finitely additive measure defined on *all* subsets of a type. -/
+/-- A bounded signed finitely additive measure defined on _all_ subsets of a type. -/
 structure BoundedAdditiveMeasure (α : Type u) where
   toFun : Set α → ℝ
   additive' : ∀ s t, Disjoint s t → toFun (s ∪ t) = toFun s + toFun t
@@ -249,7 +250,7 @@ theorem exists_discrete_support_nonpos (f : BoundedAdditiveMeasure α) :
   -- convenient to formalize the inductive construction.
   let A : Set (Set α) := {t | t.Countable}
   let empty : A := ⟨∅, countable_empty⟩
-  haveI : Nonempty A := ⟨empty⟩
+  have : Nonempty A := ⟨empty⟩
   -- given a countable set `s`, one can find a set `t` in its complement with measure close to
   -- maximal.
   have : ∀ s : A, ∃ t : A, ∀ u : A, f (↑u \ ↑s) ≤ 2 * f (↑t \ ↑s) := by
@@ -261,7 +262,7 @@ theorem exists_discrete_support_nonpos (f : BoundedAdditiveMeasure α) :
       exact f.le_bound _
     let S := iSup fun t : A => f (↑t \ ↑s)
     have S_pos : 0 < S := by
-      rcases h s.1 s.2 with ⟨t, t_count, ht⟩
+      rcases h s.val s.property with ⟨t, t_count, ht⟩
       apply ht.trans_le
       let t' : A := ⟨t, t_count⟩
       change f (↑t' \ ↑s) ≤ S
@@ -274,11 +275,11 @@ theorem exists_discrete_support_nonpos (f : BoundedAdditiveMeasure α) :
   choose! F hF using this
   -- iterate the above construction, by adding at each step a set with measure close to maximal in
   -- the complement of already chosen points. This is the set `s n` at step `n`.
-  let G : A → A := fun u => ⟨(↑u : Set α) ∪ ↑(F u), u.2.union (F u).2⟩
+  let G : A → A := fun u => ⟨(↑u : Set α) ∪ ↑(F u), u.property.union (F u).property⟩
   let s : ℕ → A := fun n => G^[n] empty
   -- We will get a contradiction from the fact that there is a countable set `u` with positive
   -- measure in the complement of `⋃ n, s n`.
-  rcases h (⋃ n, ↑(s n)) (countable_iUnion fun n => (s n).2) with ⟨t, t_count, ht⟩
+  rcases h (⋃ n, ↑(s n)) (countable_iUnion fun n => (s n).property) with ⟨t, t_count, ht⟩
   let u : A := ⟨t \ ⋃ n, ↑(s n), t_count.mono sdiff_subset⟩
   set ε := f ↑u with hε
   have ε_pos : 0 < ε := ht
@@ -290,15 +291,15 @@ theorem exists_discrete_support_nonpos (f : BoundedAdditiveMeasure α) :
       simp only [u, not_exists, mem_iUnion, mem_sdiff]
       tauto
     · congr 1
-      simp only [G, s, Function.iterate_succ', Subtype.coe_mk, union_sdiff_left, Function.comp]
+      simp only [G, s, Function.iterate_succ', union_sdiff_left, Function.comp]
   have I2 : ∀ n : ℕ, (n : ℝ) * (ε / 2) ≤ f ↑(s n) := by
     intro n
     induction n with
     | zero =>
       simp only [s, empty, BoundedAdditiveMeasure.empty, id, Nat.cast_zero, zero_mul,
-        Function.iterate_zero, Subtype.coe_mk, le_rfl]
+        Function.iterate_zero, le_rfl]
     | succ n IH =>
-      have : (s (n + 1)).1 = (s (n + 1)).1 \ (s n).1 ∪ (s n).1 := by
+      have : (s (n + 1)).val = (s (n + 1)).val \ (s n).val ∪ (s n).val := by
         simpa only [s, Function.iterate_succ', union_sdiff_self]
           using! (sdiff_union_of_subset subset_union_left).symm
       rw [this, f.additive]
@@ -327,7 +328,7 @@ theorem exists_discrete_support (f : BoundedAdditiveMeasure α) :
 
 /-- A countable set outside of which the measure gives zero mass to countable sets. We are not
 claiming this set is unique, but we make an arbitrary choice of such a set. -/
-def discreteSupport (f : BoundedAdditiveMeasure α) : Set α :=
+noncomputable def discreteSupport (f : BoundedAdditiveMeasure α) : Set α :=
   (exists_discrete_support f).choose
 
 theorem countable_discreteSupport (f : BoundedAdditiveMeasure α) : f.discreteSupport.Countable :=
@@ -339,12 +340,12 @@ theorem apply_countable (f : BoundedAdditiveMeasure α) (t : Set α) (ht : t.Cou
 
 /-- The discrete part of a bounded additive measure, obtained by restricting the measure to its
 countable support. -/
-def discretePart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
+noncomputable def discretePart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
   f.restrict f.discreteSupport
 
 /-- The continuous part of a bounded additive measure, giving zero measure to every countable
 set. -/
-def continuousPart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
+noncomputable def continuousPart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
   f.restrict (univ \ f.discreteSupport)
 
 theorem eq_add_parts (f : BoundedAdditiveMeasure α) (s : Set α) :
@@ -383,14 +384,13 @@ section
 ### Relationship between continuous functionals and finitely additive measures.
 -/
 
-
 theorem norm_indicator_le_one (s : Set α) (x : α) : ‖(indicator s (1 : α → ℝ)) x‖ ≤ 1 := by
   simp only [Set.indicator, Pi.one_apply]; split_ifs <;> norm_num
 
 /-- A functional in the dual space of bounded functions gives rise to a bounded additive measure,
 by applying the functional to the indicator functions. -/
-noncomputable
-def _root_.ContinuousLinearMap.toBoundedAdditiveMeasure [TopologicalSpace α] [DiscreteTopology α]
+noncomputable def _root_.ContinuousLinearMap.toBoundedAdditiveMeasure [TopologicalSpace α]
+    [DiscreteTopology α]
     (f : (α →ᵇ ℝ) →L[ℝ] ℝ) : BoundedAdditiveMeasure α where
   toFun s := f (ofNormedAddCommGroupDiscrete (indicator s 1) 1 (norm_indicator_le_one s))
   additive' s t hst := by
@@ -463,13 +463,13 @@ We need the continuum hypothesis to construct it.
 theorem sierpinski_pathological_family (Hcont : #ℝ = ℵ₁) :
     ∃ f : ℝ → Set ℝ, (∀ x, (univ \ f x).Countable) ∧ ∀ y, {x : ℝ | y ∈ f x}.Countable := by
   obtain ⟨r, hr₁, hr₂⟩ := Cardinal.exists_rel_mk_fibers_lt ℝ
-  refine ⟨fun x ↦ setOf (r x), ?_, ?_⟩
+  refine ⟨fun x ↦ Set.ofPred (r x), ?_, ?_⟩
   · simpa [Hcont, ← Set.compl_eq_univ_sdiff] using! hr₁
   · simpa [Hcont] using hr₂
 
 /-- A family of sets in `ℝ` which only miss countably many points, but such that any point is
 contained in only countably many of them. -/
-def spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : Set ℝ :=
+noncomputable def spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : Set ℝ :=
   (sierpinski_pathological_family Hcont).choose x
 
 theorem countable_compl_spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : (univ \ spf Hcont x).Countable :=
@@ -490,7 +490,6 @@ space of all bounded functions on `ℝ`, with the supremum norm (no measure here
 talking of everywhere defined functions). And `f x` will be the characteristic function of a set
 which is large (it has countable complement), as in the Sierpinski pathological family.
 -/
-
 
 /-- A family of bounded functions `f_x` from `ℝ` (seen with the discrete topology) to `ℝ` (in fact
 taking values in `{0, 1}`), indexed by a real parameter `x`, corresponding to the characteristic
@@ -515,7 +514,7 @@ theorem countable_ne (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ ℝ)
     {x | φ.toBoundedAdditiveMeasure.continuousPart univ ≠ φ (f Hcont x)} ⊆
       {x | (φ.toBoundedAdditiveMeasure.discreteSupport ∩ spf Hcont x).Nonempty} := by
     intro x hx
-    simp only [mem_setOf] at *
+    simp only [mem_ofPred] at *
     contrapose! hx
     exact apply_f_eq_continuousPart Hcont φ x hx |>.symm
   have B :
@@ -523,7 +522,7 @@ theorem countable_ne (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ ℝ)
       ⋃ y ∈ φ.toBoundedAdditiveMeasure.discreteSupport, {x | y ∈ spf Hcont x} := by
     intro x hx
     dsimp at hx
-    simp only [exists_prop, mem_iUnion, mem_setOf_eq]
+    simp only [exists_prop, mem_iUnion, mem_ofPred_eq]
     exact hx
   apply Countable.mono (Subset.trans A B)
   exact Countable.biUnion (countable_discreteSupport _) fun a _ => countable_spf_mem Hcont a
@@ -534,7 +533,7 @@ theorem comp_ae_eq_const (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ 
   apply ae_restrict_of_ae
   refine measure_mono_null ?_ ((countable_ne Hcont φ).measure_zero _)
   intro x
-  simp only [imp_self, mem_setOf_eq, mem_compl_iff]
+  simp only [imp_self, mem_ofPred_eq, mem_compl_iff]
 
 theorem integrable_comp (Hcont : #ℝ = ℵ₁) (φ : (DiscreteCopy ℝ →ᵇ ℝ) →L[ℝ] ℝ) :
     IntegrableOn (fun x => φ (f Hcont x)) (Icc 0 1) := by
@@ -552,7 +551,6 @@ The next few statements show that the function `f Hcont : ℝ → (DiscreteCopy 
 values in a complete space, is scalarly measurable, is everywhere bounded by `1`, and still has
 no Pettis integral.
 -/
-
 
 example : CompleteSpace (DiscreteCopy ℝ →ᵇ ℝ) := by infer_instance
 
@@ -585,7 +583,5 @@ theorem no_pettis_integral (Hcont : #ℝ = ℵ₁) :
   simp at h
 
 end Phillips1940
-
-end
 
 end Counterexample

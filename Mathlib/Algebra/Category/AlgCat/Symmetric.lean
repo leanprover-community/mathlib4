@@ -19,7 +19,6 @@ In this file we show:
 public section
 open CategoryTheory
 
-
 universe v u
 
 variable {R : Type u} [CommRing R]

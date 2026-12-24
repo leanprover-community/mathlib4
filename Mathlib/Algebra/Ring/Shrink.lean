@@ -42,16 +42,16 @@ noncomputable instance [Semiring α] : Semiring (Shrink.{v} α) := (equivShrink 
 noncomputable instance [NonUnitalCommSemiring α] : NonUnitalCommSemiring (Shrink.{v} α) :=
   (equivShrink α).symm.nonUnitalCommSemiring
 
-noncomputable
-instance [CommSemiring α] : CommSemiring (Shrink.{v} α) := (equivShrink α).symm.commSemiring
+noncomputable instance [CommSemiring α] : CommSemiring (Shrink.{v} α) :=
+  (equivShrink α).symm.commSemiring
 
 noncomputable instance [NonUnitalNonAssocRing α] : NonUnitalNonAssocRing (Shrink.{v} α) :=
   (equivShrink α).symm.nonUnitalNonAssocRing
 
-noncomputable
-instance [NonUnitalRing α] : NonUnitalRing (Shrink.{v} α) := (equivShrink α).symm.nonUnitalRing
-noncomputable
-instance [NonAssocRing α] : NonAssocRing (Shrink.{v} α) := (equivShrink α).symm.nonAssocRing
+noncomputable instance [NonUnitalRing α] : NonUnitalRing (Shrink.{v} α) :=
+  (equivShrink α).symm.nonUnitalRing
+noncomputable instance [NonAssocRing α] : NonAssocRing (Shrink.{v} α) :=
+  (equivShrink α).symm.nonAssocRing
 noncomputable instance [Ring α] : Ring (Shrink.{v} α) := (equivShrink α).symm.ring
 
 noncomputable instance [NonUnitalCommRing α] : NonUnitalCommRing (Shrink.{v} α) :=

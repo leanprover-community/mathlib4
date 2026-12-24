@@ -5,21 +5,20 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.PullbackCarrier
-public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
-public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
 /-!
 # Scheme-theoretic fiber
 
-## Main result
-- `AlgebraicGeometry.Scheme.Hom.fiber`: `f.fiber y` is the scheme-theoretic fiber of `f` at `y`.
-- `AlgebraicGeometry.Scheme.Hom.fiberHomeo`: `f.fiber y` is homeomorphic to `f ⁻¹' {y}`.
-- `AlgebraicGeometry.Scheme.Hom.finite_preimage`: Finite morphisms have finite fibers.
-- `AlgebraicGeometry.Scheme.Hom.discrete_fiber`: Finite morphisms have discrete fibers.
+## Main results
 
+* `AlgebraicGeometry.Scheme.Hom.fiber`: `f.fiber y` is the scheme-theoretic fiber of `f` at `y`.
+* `AlgebraicGeometry.Scheme.Hom.fiberHomeo`: `f.fiber y` is homeomorphic to `f ⁻¹' {y}`.
+* `AlgebraicGeometry.Scheme.Hom.finite_preimage`: Finite morphisms have finite fibers.
+* `AlgebraicGeometry.Scheme.Hom.discrete_fiber`: Finite morphisms have discrete fibers.
 -/
 
 @[expose] public section
@@ -33,8 +32,8 @@ namespace AlgebraicGeometry
 variable {X Y : Scheme.{u}}
 
 /-- `f.fiber y` is the scheme-theoretic fiber of `f` at `y`. -/
-noncomputable
-def Scheme.Hom.fiber (f : X ⟶ Y) (y : Y) : Scheme := pullback f (Y.fromSpecResidueField y)
+noncomputable def Scheme.Hom.fiber (f : X ⟶ Y) (y : Y) : Scheme :=
+  pullback f (Y.fromSpecResidueField y)
 
 /-- `f.fiberι y : f.fiber y ⟶ X` is the embedding of the scheme-theoretic fiber into `X`. -/
 noncomputable def Scheme.Hom.fiberι (f : X ⟶ Y) (y : Y) : f.fiber y ⟶ X := pullback.fst _ _
@@ -60,7 +59,6 @@ lemma Scheme.Hom.fiberToSpecResidueField_apply (f : X ⟶ Y) (y : Y) (x : f.fibe
     f.fiberToSpecResidueField y x = IsLocalRing.closedPoint (Y.residueField y) :=
   Subsingleton.elim (α := PrimeSpectrum _) _ _
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isPullback_fiberToSpecResidueField_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X}
     {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (y : Y) :
     IsPullback (pullback.map _ _ _ _ fst (Spec.map (g.residueFieldMap y)) g h.w.symm (by simp))
@@ -84,8 +82,8 @@ noncomputable def Spec.fiberToSpecResidueFieldIso (R S : Type u) [CommRing R] [C
     (pullbackSymmetry _ _ ≪≫ ?_ ≪≫ pullbackSpecIso R p.asIdeal.ResidueField S) ?_ ?_
   · refine pullback.congrHom
       (Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R) p).symm rfl ≪≫ ?_
-    refine asIso <| pullback.map _ _ _ _ (Spec.map <| (Scheme.Spec.residueFieldIso (.of R) _).inv)
-      (𝟙 _) (𝟙 _) (by simp) (by simp)
+    exact pullback.mapIso (Scheme.Spec.mapIso (Scheme.Spec.residueFieldIso (.of R) _).symm.op)
+      (.refl _) (.refl _) (by simp) (by simp)
   · exact Scheme.Spec.mapIso (Scheme.Spec.residueFieldIso (.of R) _).symm.op
   · cat_disch
 
@@ -95,7 +93,7 @@ lemma Scheme.Hom.range_fiberι (f : X ⟶ Y) (y : Y) :
   simp [fiber, fiberι, Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
 
 instance (f : X ⟶ Y) (y : Y) : IsPreimmersion (f.fiberι y) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  isPreimmersion.pullback_fst _ _ inferInstance
 
 /-- The scheme-theoretic fiber of `f` at `y` is homeomorphic to `f ⁻¹' {y}`. -/
 noncomputable def Scheme.Hom.fiberHomeo (f : X ⟶ Y) (y : Y) : f.fiber y ≃ₜ f ⁻¹' {y} :=
@@ -103,12 +101,12 @@ noncomputable def Scheme.Hom.fiberHomeo (f : X ⟶ Y) (y : Y) : f.fiber y ≃ₜ
 
 @[simp]
 lemma Scheme.Hom.fiberHomeo_apply (f : X ⟶ Y) (y : Y) (x : f.fiber y) :
-    (f.fiberHomeo y x).1 = f.fiberι y x := rfl
+    (f.fiberHomeo y x).val = f.fiberι y x := rfl
 
 @[simp]
 lemma Scheme.Hom.fiberι_fiberHomeo_symm (f : X ⟶ Y) (y : Y) (x : f ⁻¹' {y}) :
     f.fiberι y ((f.fiberHomeo y).symm x) = x :=
-  congr($((f.fiberHomeo y).apply_symm_apply x).1)
+  congr($((f.fiberHomeo y).apply_symm_apply x).val)
 
 /-- A point `x` as a point in the fiber of `f` at `f x`. -/
 noncomputable def Scheme.Hom.asFiber (f : X ⟶ Y) (x : X) : f.fiber (f x) :=
@@ -118,32 +116,30 @@ noncomputable def Scheme.Hom.asFiber (f : X ⟶ Y) (x : X) : f.fiber (f x) :=
 lemma Scheme.Hom.fiberι_asFiber (f : X ⟶ Y) (x : X) : f.fiberι _ (f.asFiber x) = x :=
   f.fiberι_fiberHomeo_symm _ _
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) [QuasiCompact f] (y : Y) : CompactSpace (f.fiber y) :=
   haveI : QuasiCompact (f.fiberToSpecResidueField y) :=
       MorphismProperty.pullback_snd _ _ inferInstance
-  HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)
+  HasAffineProperty.iff_of_isAffine (P := quasiCompact)
     (f := f.fiberToSpecResidueField y).mp inferInstance
 
 lemma Scheme.Hom.isCompact_preimage_singleton (f : X ⟶ Y) [QuasiCompact f] (y : Y) :
     IsCompact (f ⁻¹' {y}) :=
   f.range_fiberι y ▸ isCompact_range (f.fiberι y).continuous
 
-@[deprecated (since := "2026-02-05")]
-alias QuasiCompact.isCompact_preimage_singleton := Scheme.Hom.isCompact_preimage_singleton
-
 instance (f : X ⟶ Y) [IsAffineHom f] (y : Y) : IsAffine (f.fiber y) :=
   haveI : IsAffineHom (f.fiberToSpecResidueField y) :=
-    MorphismProperty.pullback_snd _ _ inferInstance
+    isAffineHom.pullback_snd _ _ inferInstance
   isAffine_of_isAffineHom (f.fiberToSpecResidueField y)
 
 instance (f : X ⟶ Y) (y : Y) [LocallyOfFiniteType f] : JacobsonSpace (f.fiber y) :=
   have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
-    MorphismProperty.pullback_snd _ _ inferInstance
+    locallyOfFiniteType.pullback_snd _ _ inferInstance
   LocallyOfFiniteType.jacobsonSpace (f.fiberToSpecResidueField y)
 
 /-- The `κ(x)`-point of `f ⁻¹' {f x}` corresponding to `x`. -/
-noncomputable
-def Scheme.Hom.asFiberHom (f : X ⟶ Y) (x : X) : Spec (X.residueField x) ⟶ f.fiber (f x) :=
+noncomputable def Scheme.Hom.asFiberHom (f : X ⟶ Y) (x : X) :
+    Spec (X.residueField x) ⟶ f.fiber (f x) :=
   pullback.lift (X.fromSpecResidueField x) (Spec.map (f.residueFieldMap _)) (by simp)
 
 @[reassoc (attr := simp)]

@@ -6,13 +6,18 @@ Authors: Yury Kudryashov, Sharvil Kesarwani
 module
 
 public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Complement
+
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2
+import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Complemented subspaces of Banach spaces
 
-A submodule `p` of a topological module `E` over `R` is called *complemented*
+A submodule `p` of a topological module `E` over `R` is called _complemented_
 (`Submodule.ClosedComplemented`) if there exists a continuous linear projection `f : E →ₗ[R] p`,
 `∀ x : p, f x = x`.
 
@@ -37,7 +42,6 @@ complemented subspace, Banach space
 
 @[expose] public section
 
-
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
@@ -50,13 +54,12 @@ variable [CompleteSpace E] [CompleteSpace (F × G)]
 /-- If `f : E →L[R] F` and `g : E →L[R] G` are two surjective linear maps and
 their kernels are complement of each other, then `x ↦ (f x, g x)` defines
 a linear equivalence `E ≃L[R] F × G`. -/
-noncomputable
-nonrec def equivProdOfSurjectiveOfIsCompl (f : E →L[𝕜] F) (g : E →L[𝕜] G) (hf : f.range = ⊤)
+noncomputable nonrec def equivProdOfSurjectiveOfIsCompl (f : E →L[𝕜] F) (g : E →L[𝕜] G)
+    (hf : f.range = ⊤)
     (hg : g.range = ⊤) (hfg : IsCompl f.ker g.ker) : E ≃L[𝕜] F × G :=
   (f.equivProdOfSurjectiveOfIsCompl (g : E →ₗ[𝕜] G) hf hg hfg).toContinuousLinearEquivOfContinuous
     (f.continuous.prodMk g.continuous)
 
-@[simp]
 theorem coe_equivProdOfSurjectiveOfIsCompl {f : E →L[𝕜] F} {g : E →L[𝕜] G} (hf : f.range = ⊤)
     (hg : g.range = ⊤) (hfg : IsCompl f.ker g.ker) :
     (equivProdOfSurjectiveOfIsCompl f g hf hg hfg : E →ₗ[𝕜] F × G) = f.prod g := rfl
@@ -80,7 +83,7 @@ variable [CompleteSpace E] {p q : Subspace 𝕜 E}
 
 theorem IsCompl.isTopCompl_of_isClosed (h : IsCompl p q) (hp : IsClosed (p : Set E))
     (hq : IsClosed (q : Set E)) : IsTopCompl p q := by
-  haveI := hp.completeSpace_coe; haveI := hq.completeSpace_coe
+  have := hp.completeSpace_coe; have := hq.completeSpace_coe
   rw [isTopCompl_iff_continuous_symm_prodEquivOfIsCompl h]
   exact (p.prodEquivOfIsCompl q h).continuous_symm (continuous_prodEquivOfIsCompl h)
 
@@ -93,7 +96,7 @@ variable (p q)
 
 /-- If `q` is a closed complement of a closed subspace `p`, then `p × q` is continuously
 isomorphic to `E`. -/
-@[deprecated prodEquivOfIsTopCompl (since := "2026-06-07")]
+@[deprecated prodEquivOfIsTopCompl +typeChanged (since := "2026-06-07")]
 noncomputable def prodEquivOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
     (hq : IsClosed (q : Set E)) : (p × q) ≃L[𝕜] E := by
   haveI := hp.completeSpace_coe; haveI := hq.completeSpace_coe
@@ -101,7 +104,7 @@ noncomputable def prodEquivOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : S
   exact (p.subtypeL.coprod q.subtypeL).continuous
 
 /-- Projection to a closed submodule along a closed complement. -/
-@[deprecated projectionOntoL (since := "2026-06-07")]
+@[deprecated projectionOntoL +typeChanged (since := "2026-06-07")]
 noncomputable def linearProjOfClosedCompl (h : IsCompl p q) (hp : IsClosed (p : Set E))
     (hq : IsClosed (q : Set E)) : E →L[𝕜] p :=
   ContinuousLinearMap.fst 𝕜 p q ∘L ↑(prodEquivOfClosedCompl p q h hp hq).symm

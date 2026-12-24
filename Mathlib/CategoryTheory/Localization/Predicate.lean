@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Localization.Construction
 
 /-!
-
 # Predicate for localized categories
 
 In this file, a predicate `L.IsLocalization W` is introduced for a functor `L : C ⥤ D`
@@ -29,15 +28,13 @@ that `F'` lifts `F`, and the associated isomorphism `L ⋙ F' ≅ F` is the
 datum that is part of the class `Lifting L W F F'`. The functions
 `liftNatTrans` and `liftNatIso` can be used to lift natural transformations
 and natural isomorphisms between functors.
-
 -/
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
-open Category Functor
+open Category CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] (L : C ⥤ D) (W : MorphismProperty C) (E : Type*)
   [Category* E]
@@ -67,9 +64,9 @@ end Functor
 
 namespace Localization
 
-/-- This universal property states that a functor `L : C ⥤ D` inverts morphisms
-in `W` and that all functors `D ⥤ E` (for a fixed category `E`) uniquely factor
-through `L`. -/
+/-- This universal property states that a functor `L : C ⥤ D` inverts the morphisms
+in `W` and every functor `F : C ⥤ E` (for a fixed category `E`) inverting `W` admits
+a unique factorisation through `L`. -/
 structure StrictUniversalPropertyFixedTarget where
   /-- the functor `L` inverts `W` -/
   inverts : W.IsInvertedBy L
@@ -83,8 +80,8 @@ structure StrictUniversalPropertyFixedTarget where
 /-- The localized category `W.Localization` that was constructed satisfies
 the universal property of the localization. -/
 @[simps]
-noncomputable
-def strictUniversalPropertyFixedTargetQ : StrictUniversalPropertyFixedTarget W.Q W E where
+noncomputable def strictUniversalPropertyFixedTargetQ :
+    StrictUniversalPropertyFixedTarget W.Q W E where
   inverts := W.Q_inverts
   lift := Construction.lift
   fac := Construction.fac
@@ -164,11 +161,11 @@ lemma isoOfHom_id_inv (X : C) (hX : W (𝟙 X)) :
 variable {W}
 
 lemma Construction.wIso_eq_isoOfHom {X Y : C} (f : X ⟶ Y) (hf : W f) :
-    Construction.wIso f hf = isoOfHom W.Q W f hf := by ext; rfl
+    Construction.wIso f hf = isoOfHom W.Q W f hf := by cat_disch
 
 lemma Construction.wInv_eq_isoOfHom_inv {X Y : C} (f : X ⟶ Y) (hf : W f) :
     Construction.wInv f hf = (isoOfHom W.Q W f hf).inv :=
-  congr_arg Iso.inv (wIso_eq_isoOfHom f hf)
+  congr($(wIso_eq_isoOfHom f hf).inv)
 
 instance : (Localization.Construction.lift L (inverts L W)).IsEquivalence :=
   (inferInstance : L.IsLocalization W).isEquivalence
@@ -178,19 +175,20 @@ variable (W)
 /-- A chosen equivalence of categories `W.Localization ≅ D` for a functor
 `L : C ⥤ D` which satisfies `L.IsLocalization W`. This shall be used in
 order to deduce properties of `L` from properties of `W.Q`. -/
+@[local implicit_reducible]
 noncomputable def equivalenceFromModel : W.Localization ≌ D :=
   (Localization.Construction.lift L (inverts L W)).asEquivalence
 
 /-- Via the equivalence of categories `equivalenceFromModel L W : W.Localization ≌ D`,
 one may identify the functors `W.Q` and `L`. -/
-noncomputable
-def qCompEquivalenceFromModelFunctorIso : W.Q ⋙ (equivalenceFromModel L W).functor ≅ L :=
+noncomputable def qCompEquivalenceFromModelFunctorIso :
+    W.Q ⋙ (equivalenceFromModel L W).functor ≅ L :=
   eqToIso (Construction.fac _ _)
 
 /-- Via the equivalence of categories `equivalenceFromModel L W : W.Localization ≌ D`,
 one may identify the functors `L` and `W.Q`. -/
-noncomputable
-def compEquivalenceFromModelInverseIso : L ⋙ (equivalenceFromModel L W).inverse ≅ W.Q :=
+noncomputable def compEquivalenceFromModelInverseIso :
+    L ⋙ (equivalenceFromModel L W).inverse ≅ W.Q :=
   calc
     L ⋙ (equivalenceFromModel L W).inverse ≅ _ :=
       isoWhiskerRight (qCompEquivalenceFromModelFunctorIso L W).symm _
@@ -199,41 +197,41 @@ def compEquivalenceFromModelInverseIso : L ⋙ (equivalenceFromModel L W).invers
     _ ≅ W.Q ⋙ 𝟭 _ := isoWhiskerLeft _ (equivalenceFromModel L W).unitIso.symm
     _ ≅ W.Q := rightUnitor _
 
-theorem essSurj (W) [L.IsLocalization W] : L.EssSurj :=
-  ⟨fun X =>
-    ⟨(Construction.objEquiv W).invFun ((equivalenceFromModel L W).inverse.obj X),
-      Nonempty.intro
-        ((qCompEquivalenceFromModelFunctorIso L W).symm.app _ ≪≫
-          (equivalenceFromModel L W).counitIso.app X)⟩⟩
+theorem essSurj (W) [L.IsLocalization W] : L.EssSurj where
+  mem_essImage X :=
+    ⟨(Construction.objEquiv W).symm ((equivalenceFromModel L W).inverse.obj X),
+      ⟨(qCompEquivalenceFromModelFunctorIso L W).symm.app _ ≪≫
+        eqToIso (by simp [Construction.objEquiv_apply_symm_apply]) ≪≫
+      (equivalenceFromModel L W).counitIso.app X⟩⟩
 
 /-- The functor `(D ⥤ E) ⥤ W.functors_inverting E` induced by the composition
 with a localization functor `L : C ⥤ D` with respect to `W : MorphismProperty C`. -/
+@[implicit_reducible]
 def whiskeringLeftFunctor : (D ⥤ E) ⥤ W.FunctorsInverting E :=
   ObjectProperty.lift _ ((whiskeringLeft _ _ E).obj L)
     (MorphismProperty.IsInvertedBy.of_comp W L (inverts L W))
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance : (whiskeringLeftFunctor L W E).IsEquivalence := by
   let iso : (whiskeringLeft (MorphismProperty.Localization W) D E).obj
     (equivalenceFromModel L W).functor ⋙
       (Construction.whiskeringLeftEquivalence W E).functor ≅ whiskeringLeftFunctor L W E :=
-    NatIso.ofComponents (fun F => eqToIso (by
-      ext
-      change (W.Q ⋙ Localization.Construction.lift L (inverts L W)) ⋙ F = L ⋙ F
-      rw [Construction.fac])) (fun τ => by
+    NatIso.ofComponents
+      (fun F ↦ eqToIso (by
         ext
+        change W.Q ⋙ Localization.Construction.lift L (inverts L W) ⋙ F = L ⋙ F
+        rw [← Functor.assoc, Construction.fac]))
+      (fun τ ↦ by
         dsimp [Construction.whiskeringLeftEquivalence, equivalenceFromModel, whiskerLeft]
-        rw [ObjectProperty.eqToHom_hom, ObjectProperty.eqToHom_hom, eqToHom_app, eqToHom_app,
-          eqToHom_refl, eqToHom_refl]
-        dsimp
-        rw [comp_id, id_comp]
-        rfl)
+        ext X
+        symm
+        simpa [comp_obj, eqToHom_map] using! τ.naturality
+          (eqToHom (Functor.congr_obj (Construction.fac L _) X)))
   exact Functor.isEquivalence_of_iso iso
 
 /-- The equivalence of categories `(D ⥤ E) ≌ (W.FunctorsInverting E)` induced by
 the composition with a localization functor `L : C ⥤ D` with respect to
 `W : MorphismProperty C`. -/
+@[implicit_reducible]
 noncomputable def functorEquivalence : D ⥤ E ≌ W.FunctorsInverting E :=
   (whiskeringLeftFunctor L W E).asEquivalence
 
@@ -276,8 +274,8 @@ lemma faithful_whiskeringLeft (L : C ⥤ D) (W) [L.IsLocalization W] (E : Type*)
 
 /-- The precomposition with a localization functor gives fully faithful functors
 between functor categories. -/
-noncomputable
-def fullyFaithfulWhiskeringLeft (L : C ⥤ D) (W) [L.IsLocalization W] (E : Type*) [Category* E] :
+noncomputable def fullyFaithfulWhiskeringLeft (L : C ⥤ D) (W) [L.IsLocalization W] (E : Type*)
+    [Category* E] :
     ((whiskeringLeft C D E).obj L).FullyFaithful := by
   have := full_whiskeringLeft L W E
   have := faithful_whiskeringLeft L W E
@@ -287,7 +285,7 @@ variable {E}
 
 theorem natTrans_ext (L : C ⥤ D) (W) [L.IsLocalization W] {F₁ F₂ : D ⥤ E} {τ τ' : F₁ ⟶ F₂}
     (h : ∀ X : C, τ.app (L.obj X) = τ'.app (L.obj X)) : τ = τ' := by
-  haveI := essSurj L W
+  have := essSurj L W
   ext Y
   rw [← cancel_epi (F₁.map (L.objObjPreimageIso Y).hom), τ.naturality, τ'.naturality, h]
 
@@ -303,12 +301,12 @@ variable {W}
 /-- Given a localization functor `L : C ⥤ D` for `W : MorphismProperty C` and
 a functor `F : C ⥤ E` which inverts `W`, this is a choice of functor
 `D ⥤ E` which lifts `F`. -/
-noncomputable
-def lift (F : C ⥤ E) (hF : W.IsInvertedBy F) (L : C ⥤ D) [L.IsLocalization W] : D ⥤ E :=
+noncomputable def lift (F : C ⥤ E) (hF : W.IsInvertedBy F) (L : C ⥤ D) [L.IsLocalization W] :
+    D ⥤ E :=
   (functorEquivalence L W E).inverse.obj ⟨F, hF⟩
 
-noncomputable
-instance liftingLift (F : C ⥤ E) (hF : W.IsInvertedBy F) (L : C ⥤ D) [L.IsLocalization W] :
+noncomputable instance liftingLift (F : C ⥤ E) (hF : W.IsInvertedBy F) (L : C ⥤ D)
+    [L.IsLocalization W] :
     Lifting L W F (lift F hF L) :=
   ⟨(inducedFunctor _).mapIso ((functorEquivalence L W E).counitIso.app ⟨F, hF⟩)⟩
 
@@ -327,8 +325,8 @@ variable (W)
 /-- Given a localization functor `L : C ⥤ D` for `W : MorphismProperty C`,
 if `(F₁' F₂' : D ⥤ E)` are functors which lift functors `(F₁ F₂ : C ⥤ E)`,
 a natural transformation `τ : F₁ ⟶ F₂` uniquely lifts to a natural transformation `F₁' ⟶ F₂'`. -/
-noncomputable
-def liftNatTrans (F₁ F₂ : C ⥤ E) (F₁' F₂' : D ⥤ E) [Lifting L W F₁ F₁'] [Lifting L W F₂ F₂']
+noncomputable def liftNatTrans (F₁ F₂ : C ⥤ E) (F₁' F₂' : D ⥤ E) [Lifting L W F₁ F₁']
+    [Lifting L W F₂ F₂']
     (τ : F₁ ⟶ F₂) : F₁' ⟶ F₂' :=
   (whiskeringLeftFunctor' L W E).preimage
     ((Lifting.iso L W F₁ F₁').hom ≫ τ ≫ (Lifting.iso L W F₂ F₂').inv)
@@ -340,7 +338,6 @@ theorem liftNatTrans_app (F₁ F₂ : C ⥤ E) (F₁' F₂' : D ⥤ E) [Lifting 
       (Lifting.iso L W F₁ F₁').hom.app X ≫ τ.app X ≫ (Lifting.iso L W F₂ F₂').inv.app X :=
   congr_app (Functor.map_preimage (whiskeringLeftFunctor' L W E) _) X
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem comp_liftNatTrans (F₁ F₂ F₃ : C ⥤ E) (F₁' F₂' F₃' : D ⥤ E) [h₁ : Lifting L W F₁ F₁']
     [h₂ : Lifting L W F₂ F₂'] [h₃ : Lifting L W F₃ F₃'] (τ : F₁ ⟶ F₂) (τ' : F₂ ⟶ F₃) :
@@ -360,8 +357,8 @@ theorem liftNatTrans_id (F : C ⥤ E) (F' : D ⥤ E) [h : Lifting L W F F'] :
 if `(F₁' F₂' : D ⥤ E)` are functors which lift functors `(F₁ F₂ : C ⥤ E)`,
 a natural isomorphism `τ : F₁ ⟶ F₂` lifts to a natural isomorphism `F₁' ⟶ F₂'`. -/
 @[simps]
-noncomputable
-def liftNatIso (F₁ F₂ : C ⥤ E) (F₁' F₂' : D ⥤ E) [h₁ : Lifting L W F₁ F₁'] [h₂ : Lifting L W F₂ F₂']
+noncomputable def liftNatIso (F₁ F₂ : C ⥤ E) (F₁' F₂' : D ⥤ E) [h₁ : Lifting L W F₁ F₁']
+    [h₂ : Lifting L W F₂ F₂']
     (e : F₁ ≅ F₂) : F₁' ≅ F₂' where
   hom := liftNatTrans L W F₁ F₂ F₁' F₂' e.hom
   inv := liftNatTrans L W F₂ F₁ F₂' F₁' e.inv
@@ -383,7 +380,7 @@ instance compLeft (F : D ⥤ E) : Localization.Lifting L W (L ⋙ F) F := ⟨Iso
 /-- Given a localization functor `L : C ⥤ D` for `W : MorphismProperty C`,
 if `F₁' : D ⥤ E` lifts a functor `F₁ : C ⥤ D`, then a functor `F₂'` which
 is isomorphic to `F₁'` also lifts a functor `F₂` that is isomorphic to `F₁`. -/
-@[simps, implicit_reducible]
+@[simps, instance_reducible]
 def ofIsos {F₁ F₂ : C ⥤ E} {F₁' F₂' : D ⥤ E} (e : F₁ ≅ F₂) (e' : F₁' ≅ F₂') [Lifting L W F₁ F₁'] :
     Lifting L W F₂ F₂' :=
   ⟨isoWhiskerLeft L e'.symm ≪≫ iso L W F₁ F₁' ≪≫ e⟩
@@ -428,7 +425,7 @@ instance (F : D ⥤ E) [F.IsEquivalence] [L.IsLocalization W] :
 lemma of_isEquivalence (L : C ⥤ D) (W : MorphismProperty C)
     (hW : W ≤ MorphismProperty.isomorphisms C) [IsEquivalence L] :
     L.IsLocalization W := by
-  haveI : (𝟭 C).IsLocalization W := for_id W hW
+  have : (𝟭 C).IsLocalization W := for_id W hW
   exact of_equivalence_target (𝟭 C) W L L.asEquivalence L.leftUnitor
 
 end IsLocalization
@@ -474,8 +471,6 @@ noncomputable def isoUniqFunctor (F : D₁ ⥤ D₂) (e : L₁ ⋙ F ≅ L₂) :
   letI : Lifting L₁ W' L₂ F := ⟨e⟩
   liftNatIso L₁ W' L₂ L₂ F (uniq L₁ L₂ W').functor (Iso.refl L₂)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma morphismProperty_eq_top [L.IsLocalization W] (P : MorphismProperty D) [P.RespectsIso]
     [P.IsMultiplicative] (h₁ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), P (L.map f))
     (h₂ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) (hf : W f), P (isoOfHom L W f hf).inv) :

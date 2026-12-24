@@ -14,14 +14,13 @@ These are weak limits for diagrams of shape `WalkingCospan`.
 
 If a category has binary products and weak equalizers, then it has weak pullbacks
 (see `hasWeakPullbacks_of_hasBinaryProducts_of_hasWeakEqualizers`).
-
 -/
 
 @[expose] public section
 
 universe u v w
 
-open CategoryTheory Category Limits
+open CategoryTheory
 
 variable {C : Type*} [Category* C]
 
@@ -56,12 +55,11 @@ noncomputable abbrev weakPullback.snd {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [H
 
 /-- A pair of morphisms `h : W ⟶ X` and `k : W ⟶ Y` satisfying `h ≫ f = k ≫ g` induces a morphism
 `weakPullback.lift : W ⟶ weakPullback f g`. -/
-noncomputable
-abbrev weakPullback.lift {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasWeakPullback f g] (h : W ⟶ X)
+noncomputable abbrev weakPullback.lift {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasWeakPullback f g]
+    (h : W ⟶ X)
     (k : W ⟶ Y) (w : h ≫ f = k ≫ g := by cat_disch) : W ⟶ weakPullback f g :=
   weakLimit.lift _ (PullbackCone.mk h k w)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma weakPullback.exists_lift {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasWeakPullback f g]
     (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g := by cat_disch) :
     ∃ (l : W ⟶ weakPullback f g),
@@ -69,8 +67,8 @@ lemma weakPullback.exists_lift {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasWea
   ⟨weakPullback.lift h k, by simp⟩
 
 /-- The cone associated to a weak pullback is a weak limit cone. -/
-noncomputable
-abbrev weakPullback.isWeakLimit {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasWeakPullback f g] :
+noncomputable abbrev weakPullback.isWeakLimit {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
+    [HasWeakPullback f g] :
     IsWeakLimit (weakPullback.cone f g) :=
   weakLimit.isWeakLimit (cospan f g)
 
@@ -109,7 +107,8 @@ theorem weakPullback.condition {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasWeakP
     weakPullback.fst f g ≫ f = weakPullback.snd f g ≫ g :=
   PullbackCone.condition _
 
-/-- Given such a diagram, then there is a natural morphism from the weak pullback of
+/--
+Given such a diagram, then there is a natural morphism from the weak pullback of
 `W ⟶ S` and `X ⟶ S` to the weak pullback of `Y ⟶ T` and `Z ⟶ T`.
 
 ```
@@ -120,8 +119,8 @@ W ⟶ Y
 X ⟶ Z
 ```
 -/
-noncomputable
-abbrev weakPullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [HasWeakPullback f₁ f₂]
+noncomputable abbrev weakPullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S)
+    [HasWeakPullback f₁ f₂]
     (g₁ : Y ⟶ T) (g₂ : Z ⟶ T) [HasWeakPullback g₁ g₂] (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T)
     (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) :
     weakPullback f₁ f₂ ⟶ weakPullback g₁ g₂ :=
@@ -130,8 +129,8 @@ abbrev weakPullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [Has
 
 /-- A morphism from the weak pullback of `W ⟶ S` and `X ⟶ S` to the weak pullback of
 `Y ⟶ T` and `Z ⟶ T` given `S ⟶ T`. -/
-noncomputable
-abbrev weakPullback.mapDesc {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T) [HasWeakPullback f g]
+noncomputable abbrev weakPullback.mapDesc {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T)
+    [HasWeakPullback f g]
     [HasWeakPullback (f ≫ i) (g ≫ i)] : weakPullback f g ⟶ weakPullback (f ≫ i) (g ≫ i) :=
   weakPullback.map f g (f ≫ i) (g ≫ i) (𝟙 _) (𝟙 _) i (Category.id_comp _).symm
   (Category.id_comp _).symm
@@ -159,8 +158,8 @@ def isWeakLimitAux' (t : PullbackCone f g)
     (create :
       ∀ s : PullbackCone f g, { l // l ≫ t.fst = s.fst ∧ l ≫ t.snd = s.snd}) :
     Limits.IsWeakLimit t :=
-  PullbackCone.isWeakLimitAux t (fun s => (create s).1)
-    (fun s => (create s).2.1) (fun s => (create s).2.2)
+  PullbackCone.isWeakLimitAux t (fun s => (create s).val)
+    (fun s => (create s).property.1) (fun s => (create s).property.2)
 
 /-- This is a more convenient formulation to show that a `PullbackCone` constructed using
 `PullbackCone.mk` is a weak limit cone.
@@ -206,8 +205,8 @@ def mkSelfIsWeakLimit {t : PullbackCone f g} (ht : IsWeakLimit t) :
 end PullbackCone
 
 /-- The weak pullback cone built from the weak pullback projections is a weak pullback. -/
-noncomputable
-def weakPullbackIsWeakPullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasWeakPullback f g] :
+noncomputable def weakPullbackIsWeakPullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
+    [HasWeakPullback f g] :
     IsWeakLimit (PullbackCone.mk (weakPullback.fst f g) (weakPullback.snd f g)
     weakPullback.condition) :=
   PullbackCone.mkSelfIsWeakLimit <| weakPullback.isWeakLimit f g
@@ -224,7 +223,6 @@ instance (priority := 100) HasWeakPullbacksOfHasPullbacks [HasPullbacks C] :
 
 variable (f : X ⟶ Z) (g : Y ⟶ Z)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If the product `X ⨯ Y` and the weak equalizer of `π₁ ≫ f` and `π₂ ≫ g` exist, then the
 weak pullback of `f` and `g` exists: it is given by composing the equalizer with the projections. -/
 theorem hasWeakLimit_cospan_of_hasLimit_pair_of_hasWeakLimit_parallelPair [HasLimit (pair X Y)]

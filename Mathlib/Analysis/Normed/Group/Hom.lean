@@ -29,7 +29,6 @@ theory of `SeminormedAddGroupHom` and we specialize to `NormedAddGroupHom` when 
 
 @[expose] public section
 
-
 open NNReal
 
 -- TODO: migrate to the new morphism / morphism_class style
@@ -46,17 +45,21 @@ structure NormedAddGroupHom (V W : Type*) [SeminormedAddCommGroup V]
 namespace AddMonoidHom
 
 variable {V W : Type*} [SeminormedAddCommGroup V] [SeminormedAddCommGroup W]
-  {f g : NormedAddGroupHom V W}
+  {f : NormedAddGroupHom V W}
 
-/-- Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
+/--
+Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
 
-See `AddMonoidHom.mkNormedAddGroupHom'` for a version that uses `ℝ≥0` for the bound. -/
+See `AddMonoidHom.mkNormedAddGroupHom'` for a version that uses `ℝ≥0` for the bound.
+-/
 def mkNormedAddGroupHom (f : V →+ W) (C : ℝ) (h : ∀ v, ‖f v‖ ≤ C * ‖v‖) : NormedAddGroupHom V W :=
   { f with bound' := ⟨C, h⟩ }
 
-/-- Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
+/--
+Associate to a group homomorphism a bounded group homomorphism under a norm control condition.
 
-See `AddMonoidHom.mkNormedAddGroupHom` for a version that uses `ℝ` for the bound. -/
+See `AddMonoidHom.mkNormedAddGroupHom` for a version that uses `ℝ` for the bound.
+-/
 def mkNormedAddGroupHom' (f : V →+ W) (C : ℝ≥0) (hC : ∀ x, ‖f x‖₊ ≤ C * ‖x‖₊) :
     NormedAddGroupHom V W :=
   { f with bound' := ⟨C, hC⟩ }
@@ -83,6 +86,7 @@ variable {f g : NormedAddGroupHom V₁ V₂}
 def ofLipschitz (f : V₁ →+ V₂) {K : ℝ≥0} (h : LipschitzWith K f) : NormedAddGroupHom V₁ V₂ :=
   f.mkNormedAddGroupHom K fun x ↦ by simpa only [map_zero, dist_zero_right] using h.dist_le_mul x 0
 
+@[macro_inline]
 instance funLike : FunLike (NormedAddGroupHom V₁ V₂) V₁ V₂ where
   coe := toFun
   coe_injective f g h := by cases f; cases g; congr
@@ -174,8 +178,7 @@ theorem SurjectiveOnWith.surjOn {f : NormedAddGroupHom V₁ V₂} {K : AddSubgro
     (h : f.SurjectiveOnWith K C) : Set.SurjOn f Set.univ K := fun x hx =>
   (h x hx).imp fun _a ⟨ha, _⟩ => ⟨Set.mem_univ _, ha⟩
 
-/-! ### The operator norm -/
-
+/-! ## The operator norm -/
 
 /-- The operator norm of a seminormed group homomorphism is the inf of all its bounds. -/
 noncomputable def opNorm (f : NormedAddGroupHom V₁ V₂) :=
@@ -206,7 +209,8 @@ theorem le_opNorm (x : V₁) : ‖f x‖ ≤ ‖f‖ * ‖x‖ := by
   obtain ⟨C, _Cpos, hC⟩ := f.bound
   replace hC := hC x
   by_cases h : ‖x‖ = 0
-  · rwa [h, mul_zero] at hC ⊢
+  · rw [h, mul_zero] at hC ⊢
+    assumption
   have hlt : 0 < ‖x‖ := lt_of_le_of_ne (norm_nonneg x) (Ne.symm h)
   exact
     (div_le_iff₀ hlt).mp
@@ -219,13 +223,16 @@ theorem le_of_opNorm_le {c : ℝ} (h : ‖f‖ ≤ c) (x : V₁) : ‖f x‖ ≤
   (f.le_opNorm x).trans (by gcongr)
 
 /-- continuous linear maps are Lipschitz continuous. -/
-theorem lipschitz : LipschitzWith ⟨‖f‖, opNorm_nonneg f⟩ f :=
+theorem lipschitzWith : LipschitzWith ⟨‖f‖, opNorm_nonneg f⟩ f :=
   LipschitzWith.of_dist_le_mul fun x y => by
     rw [dist_eq_norm, dist_eq_norm, ← map_sub]
     apply le_opNorm
 
+@[deprecated (since := "2026-09-27")]
+alias lipschitz := lipschitzWith
+
 protected theorem uniformContinuous (f : NormedAddGroupHom V₁ V₂) : UniformContinuous f :=
-  f.lipschitz.uniformContinuous
+  f.lipschitzWith.uniformContinuous
 
 @[continuity]
 protected theorem continuous (f : NormedAddGroupHom V₁ V₂) : Continuous f :=
@@ -233,6 +240,17 @@ protected theorem continuous (f : NormedAddGroupHom V₁ V₂) : Continuous f :=
 
 instance : ContinuousMapClass (NormedAddGroupHom V₁ V₂) V₁ V₂ where
   map_continuous := fun f => f.continuous
+
+section toContinuousAddMonoidHom
+
+/-- Reinterpret a `NormedAddGroupHom V₁ V₂` as
+a continuous morphism of additive monoids `V₁ →ₜ+ V₂`. -/
+def toContinuousAddMonoidHom : V₁ →ₜ+ V₂ := .ofClass f
+
+@[simp]
+lemma coe_toContinuousAddMonoidHom : ⇑f.toContinuousAddMonoidHom = f := rfl
+
+end toContinuousAddMonoidHom
 
 theorem ratio_le_opNorm (x : V₁) : ‖f x‖ / ‖x‖ ≤ ‖f‖ :=
   div_le_of_le_mul₀ (norm_nonneg _) f.opNorm_nonneg (le_opNorm _ _)
@@ -249,7 +267,8 @@ theorem opNorm_eq_of_bounds {M : ℝ} (M_nonneg : 0 ≤ M) (h_above : ∀ x, ‖
 
 theorem opNorm_le_of_lipschitz {f : NormedAddGroupHom V₁ V₂} {K : ℝ≥0} (hf : LipschitzWith K f) :
     ‖f‖ ≤ K :=
-  f.opNorm_le_bound K.2 fun x => by simpa only [dist_zero_right, map_zero] using hf.dist_le_mul x 0
+  f.opNorm_le_bound K.val_nonneg fun x => by
+    simpa only [dist_zero_right, map_zero] using hf.dist_le_mul x 0
 
 /-- If a bounded group homomorphism map is constructed from a group homomorphism via the constructor
 `AddMonoidHom.mkNormedAddGroupHom`, then its norm is bounded by the bound given to the constructor
@@ -276,8 +295,7 @@ alias _root_.AddMonoidHom.mkNormedAddGroupHom_norm_le := mkNormedAddGroupHom_nor
 
 alias _root_.AddMonoidHom.mkNormedAddGroupHom_norm_le' := mkNormedAddGroupHom_norm_le'
 
-/-! ### Addition of normed group homs -/
-
+/-! ## Addition of normed group homs -/
 
 /-- Addition of normed group homs. -/
 noncomputable instance add : Add (NormedAddGroupHom V₁ V₂) :=
@@ -302,8 +320,7 @@ theorem add_apply (f g : NormedAddGroupHom V₁ V₂) (v : V₁) :
     (f + g) v = f v + g v :=
   rfl
 
-/-! ### The zero normed group hom -/
-
+/-! ## The zero normed group hom -/
 
 instance zero : Zero (NormedAddGroupHom V₁ V₂) :=
   ⟨(0 : V₁ →+ V₂).mkNormedAddGroupHom 0 (by simp)⟩
@@ -344,8 +361,7 @@ theorem zero_apply (v : V₁) : (0 : NormedAddGroupHom V₁ V₂) v = 0 :=
 
 variable {f g}
 
-/-! ### The identity normed group hom -/
-
+/-! ## The identity normed group hom -/
 
 variable (V)
 
@@ -371,8 +387,7 @@ theorem norm_id [NontrivialTopology V] : ‖id V‖ = 1 :=
 theorem coe_id : (NormedAddGroupHom.id V : V → V) = _root_.id :=
   rfl
 
-/-! ### The negation of a normed group hom -/
-
+/-! ## The negation of a normed group hom -/
 
 /-- Opposite of a normed group hom. -/
 noncomputable instance neg : Neg (NormedAddGroupHom V₁ V₂) :=
@@ -390,8 +405,7 @@ theorem neg_apply (f : NormedAddGroupHom V₁ V₂) (v : V₁) :
 theorem opNorm_neg (f : NormedAddGroupHom V₁ V₂) : ‖-f‖ = ‖f‖ := by
   simp only [norm_def, coe_neg, norm_neg, Pi.neg_apply]
 
-/-! ### Subtraction of normed group homs -/
-
+/-! ## Subtraction of normed group homs -/
 
 /-- Subtraction of normed group homs. -/
 instance sub : Sub (NormedAddGroupHom V₁ V₂) :=
@@ -410,8 +424,7 @@ theorem sub_apply (f g : NormedAddGroupHom V₁ V₂) (v : V₁) :
     (f - g : NormedAddGroupHom V₁ V₂) v = f v - g v :=
   rfl
 
-/-! ### Scalar actions on normed group homs -/
-
+/-! ## Scalar actions on normed group homs -/
 
 section SMul
 
@@ -491,8 +504,7 @@ theorem coe_zsmul (r : ℤ) (f : NormedAddGroupHom V₁ V₂) : ⇑(r • f) = r
 theorem zsmul_apply (r : ℤ) (f : NormedAddGroupHom V₁ V₂) (v : V₁) : (r • f) v = r • f v :=
   rfl
 
-/-! ### Normed group structure on normed group homs -/
-
+/-! ## Normed group structure on normed group homs -/
 
 /-- Homs between two given normed groups form a commutative additive group. -/
 noncomputable instance toAddCommGroup : AddCommGroup (NormedAddGroupHom V₁ V₂) :=
@@ -501,8 +513,8 @@ noncomputable instance toAddCommGroup : AddCommGroup (NormedAddGroupHom V₁ V�
 
 /-- Normed group homomorphisms themselves form a seminormed group with respect to
 the operator norm. -/
-noncomputable
-instance toSeminormedAddCommGroup : SeminormedAddCommGroup (NormedAddGroupHom V₁ V₂) :=
+noncomputable instance toSeminormedAddCommGroup :
+    SeminormedAddCommGroup (NormedAddGroupHom V₁ V₂) :=
   AddGroupSeminorm.toSeminormedAddCommGroup
     { toFun := opNorm
       map_zero' := opNorm_zero
@@ -511,8 +523,8 @@ instance toSeminormedAddCommGroup : SeminormedAddCommGroup (NormedAddGroupHom V�
 
 /-- Normed group homomorphisms themselves form a normed group with respect to
 the operator norm. -/
-noncomputable
-instance toNormedAddCommGroup {V₁ V₂ : Type*} [NormedAddCommGroup V₁] [NormedAddCommGroup V₂] :
+noncomputable instance toNormedAddCommGroup {V₁ V₂ : Type*} [NormedAddCommGroup V₁]
+    [NormedAddCommGroup V₂] :
     NormedAddCommGroup (NormedAddGroupHom V₁ V₂) :=
   AddGroupNorm.toNormedAddCommGroup
     { toFun := opNorm
@@ -536,20 +548,18 @@ theorem coe_sum {ι : Type*} (s : Finset ι) (f : ι → NormedAddGroupHom V₁ 
 theorem sum_apply {ι : Type*} (s : Finset ι) (f : ι → NormedAddGroupHom V₁ V₂) (v : V₁) :
     (∑ i ∈ s, f i) v = ∑ i ∈ s, f i v := by simp only [coe_sum, Finset.sum_apply]
 
-/-! ### Module structure on normed group homs -/
-
+/-! ## Module structure on normed group homs -/
 
 noncomputable instance distribMulAction {R : Type*} [MonoidWithZero R] [DistribMulAction R V₂]
     [PseudoMetricSpace R] [IsBoundedSMul R V₂] : DistribMulAction R (NormedAddGroupHom V₁ V₂) :=
   Function.Injective.distribMulAction coeAddHom coe_injective coe_smul
 
-noncomputable
-instance module {R : Type*} [Semiring R] [Module R V₂] [PseudoMetricSpace R] [IsBoundedSMul R V₂] :
+noncomputable instance module {R : Type*} [Semiring R] [Module R V₂] [PseudoMetricSpace R]
+    [IsBoundedSMul R V₂] :
     Module R (NormedAddGroupHom V₁ V₂) :=
   Function.Injective.module _ coeAddHom coe_injective coe_smul
 
-/-! ### Composition of normed group homs -/
-
+/-! ## Composition of normed group homs -/
 
 /-- The composition of continuous normed group homs. -/
 @[simps!]
@@ -575,8 +585,8 @@ theorem norm_comp_le_of_le' {g : NormedAddGroupHom V₂ V₃} (C₁ C₂ C₃ : 
   exact norm_comp_le_of_le hg hf
 
 /-- Composition of normed groups hom as an additive group morphism. -/
-noncomputable
-def compHom : NormedAddGroupHom V₂ V₃ →+ NormedAddGroupHom V₁ V₂ →+ NormedAddGroupHom V₁ V₃ :=
+noncomputable def compHom : NormedAddGroupHom V₂ V₃ →+ NormedAddGroupHom V₁ V₂ →+ NormedAddGroupHom
+    V₁ V₃ :=
   AddMonoidHom.mk'
     (fun g =>
       AddMonoidHom.mk' (fun f => g.comp f)
@@ -587,8 +597,7 @@ def compHom : NormedAddGroupHom V₂ V₃ →+ NormedAddGroupHom V₁ V₂ →+ 
     (by
       intros
       ext
-      simp only [comp_apply, Pi.add_apply, AddMonoidHom.add_apply,
-        AddMonoidHom.mk'_apply, coe_add])
+      simp)
 
 @[simp]
 theorem comp_zero (f : NormedAddGroupHom V₂ V₃) : f.comp (0 : NormedAddGroupHom V₁ V₂) = 0 := by
@@ -627,8 +636,7 @@ def incl (s : AddSubgroup V) : NormedAddGroupHom s V where
 theorem norm_incl {V' : AddSubgroup V} (x : V') : ‖incl _ x‖ = ‖x‖ :=
   rfl
 
-/-!### Kernel -/
-
+/-!## Kernel -/
 
 section Kernels
 
@@ -669,8 +677,7 @@ theorem isClosed_ker {V₂ : Type*} [NormedAddCommGroup V₂] (f : NormedAddGrou
 
 end Kernels
 
-/-! ### Range -/
-
+/-! ## Range -/
 
 section Range
 
@@ -687,6 +694,10 @@ theorem mem_range (v : V₂) : v ∈ f.range ↔ ∃ w, f w = v := Iff.rfl
 theorem mem_range_self (v : V₁) : f v ∈ f.range :=
   ⟨v, rfl⟩
 
+@[simp]
+theorem range_id : (id V).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 theorem comp_range : (g.comp f).range = AddSubgroup.map g.toAddMonoidHom f.range := by
   unfold range
   rw [AddMonoidHom.map_range]
@@ -698,13 +709,13 @@ theorem incl_range (s : AddSubgroup V₁) : (incl s).range = s := by
 
 @[simp]
 theorem range_comp_incl_top : (f.comp (incl (⊤ : AddSubgroup V₁))).range = f.range := by
-  simp [comp_range, incl_range, ← AddMonoidHom.range_eq_map]; rfl
+  simp [comp_range, incl_range, AddSubgroup.map_top]; rfl
 
 end Range
 
 variable {f : NormedAddGroupHom V W}
 
-/-- A `NormedAddGroupHom` is *norm-nonincreasing* if `‖f v‖ ≤ ‖v‖` for all `v`. -/
+/-- A `NormedAddGroupHom` is _norm-nonincreasing_ if `‖f v‖ ≤ ‖v‖` for all `v`. -/
 def NormNoninc (f : NormedAddGroupHom V W) : Prop :=
   ∀ v, ‖f v‖ ≤ ‖v‖
 
@@ -767,7 +778,7 @@ def ι : NormedAddGroupHom (f.equalizer g) V :=
 theorem comp_ι_eq : f.comp (ι f g) = g.comp (ι f g) := by
   ext x
   rw [comp_apply, comp_apply, ← sub_eq_zero, ← NormedAddGroupHom.sub_apply]
-  exact x.2
+  exact x.property
 
 variable {f g}
 
@@ -805,8 +816,8 @@ noncomputable def liftEquiv :
 /-- Given `φ : NormedAddGroupHom V₁ V₂` and `ψ : NormedAddGroupHom W₁ W₂` such that
 `ψ.comp f₁ = f₂.comp φ` and `ψ.comp g₁ = g₂.comp φ`, the induced morphism
 `NormedAddGroupHom (f₁.equalizer g₁) (f₂.equalizer g₂)`. -/
-noncomputable
-def map (φ : NormedAddGroupHom V₁ V₂) (ψ : NormedAddGroupHom W₁ W₂) (hf : ψ.comp f₁ = f₂.comp φ)
+noncomputable def map (φ : NormedAddGroupHom V₁ V₂) (ψ : NormedAddGroupHom W₁ W₂)
+    (hf : ψ.comp f₁ = f₂.comp φ)
     (hg : ψ.comp g₁ = g₂.comp φ) : NormedAddGroupHom (f₁.equalizer g₁) (f₂.equalizer g₂) :=
   lift (φ.comp <| ι _ _) <| by
     simp only [← comp_assoc, ← hf, ← hg]

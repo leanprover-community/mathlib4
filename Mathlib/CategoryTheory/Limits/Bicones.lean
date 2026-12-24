@@ -5,9 +5,8 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Cones
 public import Mathlib.CategoryTheory.FinCategory.Basic
-public import Mathlib.Data.Finset.Lattice.Lemmas
+public import Mathlib.CategoryTheory.Limits.Cones
 
 /-!
 # Bicones
@@ -24,7 +23,6 @@ This is used in `CategoryTheory.Functor.Flat`.
 -/
 
 @[expose] public section
-
 
 universe v₁ u₁
 
@@ -65,8 +63,8 @@ inductive BiconeHom : Bicone J → Bicone J → Type max u₁ v₁
 instance : Inhabited (BiconeHom J Bicone.left Bicone.left) :=
   ⟨BiconeHom.left_id⟩
 
-noncomputable
-instance BiconeHom.decidableEq {j k : Bicone J} : DecidableEq (BiconeHom J j k) := fun f g => by
+noncomputable instance BiconeHom.decidableEq {j k : Bicone J} : DecidableEq (BiconeHom J j k) :=
+  fun f g => by
   classical cases f <;> cases g <;> simp only [diagram.injEq] <;> infer_instance
 
 @[simps]
@@ -97,7 +95,7 @@ variable (J : Type v₁) [SmallCategory J]
 
 /-- Given a diagram `F : J ⥤ C` and two `Cone F`s, we can join them into a diagram `Bicone J ⥤ C`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def biconeMk {C : Type u₁} [Category.{v₁} C] {F : J ⥤ C} (c₁ c₂ : Cone F) : Bicone J ⥤ C where
   obj X := Bicone.casesOn X c₁.pt c₂.pt fun j => F.obj j
   map f := by

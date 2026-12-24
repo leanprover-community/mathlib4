@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
 /-!
-
 # Transport a symmetric monoidal structure along an equivalence of categories
 -/
 
@@ -34,7 +33,6 @@ instance Transported.instBraidedCategory (e : C ≌ D) [MonoidalCategory C] [Bra
 
 local notation "e'" e => equivalenceTransported e
 
-set_option backward.isDefEq.respectTransparency false in
 instance (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
     (e' e).inverse.Braided where
   braided X Y := by
@@ -48,8 +46,8 @@ This is a def because once we have that both `(e' e).inverse` and `(e' e).functo
 braided, this causes a diamond.
 -/
 @[instance_reducible]
-noncomputable
-def transportedFunctorCompInverseLaxBraided (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
+noncomputable def transportedFunctorCompInverseLaxBraided (e : C ≌ D) [MonoidalCategory C]
+    [BraidedCategory C] :
     ((e' e).functor ⋙ (e' e).inverse).LaxBraided :=
   Functor.LaxBraided.ofNatIso (e' e).unitIso
 
@@ -59,11 +57,10 @@ This is a def because once we have that both `(e' e).inverse` and `(e' e).functo
 braided, this causes a diamond.
 -/
 @[instance_reducible]
-noncomputable
-def transportedFunctorCompInverseBraided (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
+noncomputable def transportedFunctorCompInverseBraided (e : C ≌ D) [MonoidalCategory C]
+    [BraidedCategory C] :
     ((e' e).functor ⋙ (e' e).inverse).Braided where
 
-set_option backward.defeqAttrib.useBackward true in
 attribute [local instance] transportedFunctorCompInverseBraided in
 noncomputable instance (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
     (e' e).functor.Braided where

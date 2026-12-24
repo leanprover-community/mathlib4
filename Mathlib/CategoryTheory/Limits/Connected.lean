@@ -5,11 +5,9 @@ Authors: Bhavik Mehta, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 
 /-!
 # Connected limits
@@ -30,7 +28,6 @@ preserved by the functor `(X × -)`.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -48,20 +45,19 @@ section
 variable (J)
 
 /-- The obvious cone of a constant functor. -/
-@[simps]
+@[simps, implicit_reducible]
 def constCone : Cone ((Functor.const J).obj X) where
   pt := X
   π := 𝟙 _
 
 /-- The obvious cocone of a constant functor. -/
-@[simps]
+@[simps, implicit_reducible]
 def constCocone : Cocone ((Functor.const J).obj X) where
   pt := X
   ι := 𝟙 _
 
 variable [IsConnected J]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `J` is a connected category, the limit of a
 constant functor `J ⥤ C` with value `X : C` identifies to `X`. -/
 noncomputable def isLimitConstCone : IsLimit (constCone J X) where
@@ -73,7 +69,6 @@ noncomputable def isLimitConstCone : IsLimit (constCone J X) where
       (fun _ _ f ↦ by simpa using s.w f) _ _
   uniq s m hm := by simpa using hm (Classical.arbitrary _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `J` is a connected category, the colimit of a
 constant functor `J ⥤ C` with value `X : C` identifies to `X`. -/
 noncomputable def isColimitConstCocone : IsColimit (constCocone J X) where
@@ -97,7 +92,6 @@ section
 
 variable [IsConnected J]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `J` is connected, `F : J ⥤ C` and `c` is a cone on `F`, then to check that `c` is a
 limit it is sufficient to check that `limMap c.π` is an isomorphism. The converse is also
 true, see `Cone.isLimit_iff_isIso_limMap_π`. -/
@@ -111,7 +105,6 @@ noncomputable def Cone.isLimitOfIsIsoLimMapπ {F : J ⥤ C} [HasLimit F] (c : Co
   congr 1
   simp [← Iso.inv_comp_eq_id]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem IsLimit.isIso_limMap_π {F : J ⥤ C} [HasLimit F] {c : Cone F} (hc : IsLimit c) :
     IsIso (limMap c.π) := by
   suffices limMap c.π = ((limit.isLimit _).conePointUniqueUpToIso (isLimitConstCone J c.pt) ≪≫
@@ -127,7 +120,6 @@ theorem Cone.isLimit_iff_isIso_limMap_π {F : J ⥤ C} [HasLimit F] (c : Cone F)
     Nonempty (IsLimit c) ↔ IsIso (limMap c.π) :=
   ⟨fun ⟨h⟩ => IsLimit.isIso_limMap_π h, fun _ => ⟨c.isLimitOfIsIsoLimMapπ⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `J` is connected, `F : J ⥤ C` and `C` is a cocone on `F`, then to check that `c` is a
 colimit it is sufficient to check that `colimMap c.ι` is an isomorphism. The converse is also
 true, see `Cocone.isColimit_iff_isIso_colimMap_ι`. -/
@@ -136,7 +128,6 @@ noncomputable def Cocone.isColimitOfIsIsoColimMapι {F : J ⥤ C} [HasColimit F]
   IsColimit.ofIsoColimit (colimit.isColimit _) (Cocone.ext (asIso (colimMap c.ι) ≪≫
     (colimit.isColimit _).coconePointUniqueUpToIso (isColimitConstCocone J c.pt)) (by simp))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem IsColimit.isIso_colimMap_ι {F : J ⥤ C} [HasColimit F] {c : Cocone F} (hc : IsColimit c) :
     IsIso (colimMap c.ι) := by
   suffices colimMap c.ι = ((colimit.isColimit _).coconePointUniqueUpToIso hc ≪≫
@@ -174,9 +165,6 @@ instance widePushoutShape_connected (J : Type v₁) : IsConnected (WidePushoutSh
     · exact hp
     · rwa [← t (WidePushoutShape.Hom.init _)]
 
-instance parallelPairInhabited : Inhabited WalkingParallelPair :=
-  ⟨WalkingParallelPair.one⟩
-
 instance parallel_pair_connected : IsConnected WalkingParallelPair := by
   apply IsConnected.of_induct
   · introv _ t
@@ -192,12 +180,10 @@ variable {J : Type v₂} [SmallCategory J]
 
 namespace ProdPreservesConnectedLimits
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (Impl). The obvious natural transformation from (X × K -) to K. -/
 @[simps]
 noncomputable def γ₂ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ K where app _ := Limits.prod.snd
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (Impl). The obvious natural transformation from (X × K -) to X -/
 @[simps]
 noncomputable def γ₁ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ (Functor.const J).obj X where
@@ -205,7 +191,7 @@ noncomputable def γ₁ {K : J ⥤ C} (X : C) : K ⋙ prod.functor.obj X ⟶ (Fu
 
 /-- (Impl).
 Given a cone for (X × K -), produce a cone for K using the natural transformation `γ₂` -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def forgetCone {X : C} {K : J ⥤ C} (s : Cone (K ⋙ prod.functor.obj X)) : Cone K where
   pt := s.pt
   π := s.π ≫ γ₂ X
@@ -214,7 +200,6 @@ end ProdPreservesConnectedLimits
 
 open ProdPreservesConnectedLimits
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The functor `(X × -)` preserves any connected limit.
 Note that this functor does not preserve the two most obvious disconnected limits - that is,
 `(X × -)` does not preserve products or terminal object, e.g. `(X ⨯ A) ⨯ (X ⨯ B)` is not isomorphic

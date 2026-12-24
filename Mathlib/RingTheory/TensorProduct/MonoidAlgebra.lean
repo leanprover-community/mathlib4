@@ -130,7 +130,7 @@ instance instIsPushout' [IsPushout R A S B] : IsPushout R A[M] S B[M] :=
 
 omit [CommMonoid M] [CommMonoid N]
 
--- TODO: Generalise to different base rings, strengthen to an `AlgEquiv`
+-- TODO: Generalise to different base rings
 variable (R) in
 /-- The tensor product of two monoid algebras is the monoid algebra of their product. -/
 @[to_additive (dont_translate := R) (attr := simps! apply_coeff)
@@ -152,6 +152,41 @@ lemma tensorEquiv_symm_single_eq_single_one_tmul (mn : M × N) (r : R) :
 lemma tensorEquiv_symm_single_eq_tmul_single_one (mn : M × N) (r : R) :
     (tensorEquiv R).symm (single mn r) = single mn.1 r ⊗ₜ single mn.2 1 := by
   simp [tensorEquiv, finsuppTensorFinsupp'_symm_single_eq_tmul_single_one]
+
+end MonoidAlgebra
+
+namespace MonoidAlgebra
+variable {R M N : Type*} [CommSemiring R] [Monoid M] [Monoid N]
+
+variable (R) in
+/-- The tensor product of two monoid algebras is the monoid algebra of their product,
+as algebras. -/
+@[to_additive (dont_translate := R)
+/-- The tensor product of two additive monoid algebras is the additive monoid algebra of their
+product, as algebras. -/]
+noncomputable def tensorAlgEquiv : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N] :=
+  .symm <| .ofLinearEquiv (tensorEquiv R).symm fun x y ↦ by
+    induction x using induction_linear with
+    | zero => simp
+    | add x₁ x₂ h₁ h₂ => simp [add_mul, h₁, h₂]
+    | single mn r =>
+    induction y using induction_linear with
+    | zero => simp
+    | add y₁ y₂ h₁ h₂ => simp [mul_add, h₁, h₂]
+    | single mn' r' =>
+    simp [single_mul_single, tensorEquiv_symm_single_eq_tmul_single_one,
+      Algebra.TensorProduct.tmul_mul_tmul]
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorAlgEquiv_apply (x : R[M] ⊗[R] R[N]) : tensorAlgEquiv R x = tensorEquiv R x := rfl
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorAlgEquiv_symm_apply (x : R[M × N]) :
+ (tensorAlgEquiv R).symm x = (tensorEquiv R).symm x := rfl
+
+@[to_additive (dont_translate := R) (attr := simp)]
+lemma tensorAlgEquiv_toLinearEquiv :
+    (tensorAlgEquiv R (M := M) (N := N)).toLinearEquiv = tensorEquiv R := rfl
 
 end MonoidAlgebra
 

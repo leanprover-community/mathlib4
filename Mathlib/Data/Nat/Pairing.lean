@@ -5,15 +5,15 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Notation.Prod
-public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Set.Lattice.Image
+
+import Mathlib.Data.Nat.Sqrt
 
 /-!
 # Naturals pairing function
 
 This file defines a pairing function for the naturals as follows:
-```text
+```code text
  0  1  4  9 16
  2  3  5 10 17
  6  7  8 11 18
@@ -140,8 +140,8 @@ theorem pair_lt_max_add_one_sq (m n : ℕ) : pair m n < (max m n + 1) ^ 2 := by
 theorem max_sq_add_min_le_pair (m n : ℕ) : max m n ^ 2 + min m n ≤ pair m n := by
   rw [pair]
   rcases lt_or_ge m n with h | h
-  · rw [if_pos h, max_eq_right h.le, min_eq_left h.le, Nat.pow_two]
-  rw [if_neg h.not_gt, max_eq_left h, min_eq_right h, Nat.pow_two, Nat.add_assoc,
+  · rw [ite_eq_left h, max_eq_right h.le, min_eq_left h.le, Nat.pow_two]
+  rw [ite_eq_right h.not_gt, max_eq_left h, min_eq_right h, Nat.pow_two, Nat.add_assoc,
     Nat.add_le_add_iff_left]
   exact Nat.le_add_left _ _
 

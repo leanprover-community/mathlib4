@@ -5,9 +5,7 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.LocallyDirected
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
-public import Mathlib.AlgebraicGeometry.Gluing
 
 /-!
 # Locally directed covers
@@ -72,7 +70,6 @@ lemma exists_lift_trans_eq {i j : 𝒰.I₀} (x : (pullback (𝒰.f i) (𝒰.f j
       pullback.lift (𝒰.trans hki) (𝒰.trans hkj) (by simp) y = x :=
   LocallyDirected.directed x
 
-set_option backward.isDefEq.respectTransparency false in
 lemma exists_of_f_eq_f {i j : 𝒰.I₀} (xi : 𝒰.X i) (xj : 𝒰.X j) (h : 𝒰.f i xi = 𝒰.f j xj) :
     ∃ (k : 𝒰.I₀) (fi : k ⟶ i) (fj : k ⟶ j) (xk : 𝒰.X k),
       𝒰.trans fi xk = xi ∧ 𝒰.trans fj xk = xj := by
@@ -94,8 +91,8 @@ lemma property_trans {i j : 𝒰.I₀} (hij : i ⟶ j) : P (𝒰.trans hij) :=
 /-- If `𝒰` is a directed cover of `X`, this is the cover of `𝒰ᵢ ×[X] 𝒰ⱼ` by `{𝒰ₖ}` where
 `k ≤ i` and `k ≤ j`. -/
 @[simps f]
-noncomputable
-def intersectionOfLocallyDirected [P.IsStableUnderBaseChange] [P.HasOfPostcompProperty P]
+noncomputable def intersectionOfLocallyDirected [P.IsStableUnderBaseChange]
+    [P.HasOfPostcompProperty P]
     (i j : 𝒰.I₀) : (pullback (𝒰.f i) (𝒰.f j)).Cover (precoverage P) where
   I₀ := Σ (k : 𝒰.I₀), (k ⟶ i) × (k ⟶ j)
   X k := 𝒰.X k.1
@@ -188,7 +185,7 @@ noncomputable instance locallyDirectedPullbackCover : Cover.LocallyDirected (�
     simp only [Precoverage.ZeroHypercover.pullback₁_toPreZeroHypercover,
       PreZeroHypercover.pullback₁_X, Iso.trans_inv, Iso.symm_inv, pullback.congrHom_inv,
       Category.assoc, iso]
-    convert! P.pullback_fst (pullback.snd f (𝒰.f j)) _ (𝒰.property_trans hij)
+    convert P.pullback_fst (pullback.snd f (𝒰.f j)) _ (𝒰.property_trans hij)
     apply pullback.hom_ext <;> simp [pullback.condition]
 
 end BaseChange
@@ -212,8 +209,8 @@ to check compatibility with the transition maps.
 See `OpenCover.isColimitCoconeOfLocallyDirected` for this result stated in the language of
 colimits.
 -/
-noncomputable
-def glueMorphismsOfLocallyDirected (𝒰 : X.OpenCover) [Category* 𝒰.I₀] [𝒰.LocallyDirected]
+noncomputable def glueMorphismsOfLocallyDirected (𝒰 : X.OpenCover) [Category* 𝒰.I₀]
+    [𝒰.LocallyDirected]
     {Y : Scheme.{u}}
     (g : ∀ i, 𝒰.X i ⟶ Y) (h : ∀ {i j : 𝒰.I₀} (hij : i ⟶ j), 𝒰.trans hij ≫ g j = g i) :
     X ⟶ Y :=
@@ -228,6 +225,7 @@ lemma map_glueMorphismsOfLocallyDirected {Y : Scheme.{u}} (g : ∀ i, 𝒰.X i �
     𝒰.f i ≫ 𝒰.glueMorphismsOfLocallyDirected g h = g i := by
   simp [glueMorphismsOfLocallyDirected]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- If `𝒰` is an open cover of `X` that is locally directed, `X` is
 the colimit of the components of `𝒰`. -/
@@ -258,9 +256,10 @@ lemma map_glueMorphismsOverOfLocallyDirected_left {S : Scheme.{u}} {X : Over S}
 
 end OpenCover
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- If `𝒰` is an open cover such that the images of the components form a basis of the topology
 of `X`, `𝒰` is directed by the ordering of subset inclusion of the images. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def Cover.LocallyDirected.ofIsBasisOpensRange {𝒰 : X.OpenCover} [Preorder 𝒰.I₀]
     (hle : ∀ {i j : 𝒰.I₀}, i ≤ j ↔ (𝒰.f i).opensRange ≤ (𝒰.f j).opensRange)
     (H : TopologicalSpace.Opens.IsBasis (Set.range <| fun i ↦ (𝒰.f i).opensRange)) :
@@ -307,7 +306,7 @@ open TopologicalSpace.Opens in
 def directedAffineCover : X.OpenCover where
   I₀ := X.affineOpens
   X U := U
-  f U := U.1.ι
+  f U := U.val.ι
   mem₀ := by
     rw [presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
@@ -317,10 +316,11 @@ def directedAffineCover : X.OpenCover where
 
 instance : Preorder X.directedAffineCover.I₀ := inferInstanceAs <| Preorder X.affineOpens
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 noncomputable instance : Scheme.Cover.LocallyDirected X.directedAffineCover :=
   .ofIsBasisOpensRange (by intros; simp; rfl) <| by
-    convert! X.isBasis_affineOpens
+    convert X.isBasis_affineOpens
     simp
 
 @[simp]

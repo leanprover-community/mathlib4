@@ -6,13 +6,11 @@ Authors: Adam Topaz
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
-public import Mathlib.CategoryTheory.Comma.Arrow
-public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
-public import Mathlib.Tactic.ApplyFun
+
+import Mathlib.Tactic.ApplyFun
 
 /-!
-
 # The Čech Nerve
 
 This file provides a definition of the Čech nerve associated to an arrow, provided
@@ -29,11 +27,9 @@ We end the file with a description of the Čech nerve of an arrow `X ⟶ ⊤_ C`
 object, when `C` has finite products. We call this `cechNerveTerminalFrom`. When `C` is
 `G`-Set this gives us `EG` (the universal cover of the classifying space of `G`) as a simplicial
 `G`-set, which is useful for group cohomology.
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits
 
@@ -48,16 +44,13 @@ namespace CategoryTheory.Arrow
 variable (f : Arrow C)
 variable [∀ n : ℕ, HasWidePullback.{0} f.right (fun _ : Fin (n + 1) => f.left) fun _ => f.hom]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The Čech nerve associated to an arrow. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def cechNerve : SimplicialObject C where
   obj n := widePullback.{0} f.right (fun _ : Fin (n.unop.len + 1) => f.left) fun _ => f.hom
   map g := WidePullback.lift (WidePullback.base _)
     (fun i => WidePullback.π _ (g.unop.toOrderHom i)) (by simp)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The morphism between Čech nerves associated to a morphism of arrows. -/
 @[simps]
 noncomputable def mapCechNerve {f g : Arrow C}
@@ -68,8 +61,6 @@ noncomputable def mapCechNerve {f g : Arrow C}
     WidePullback.lift (WidePullback.base _ ≫ F.right) (fun i => WidePullback.π _ i ≫ F.left)
       fun j => by simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The augmented Čech nerve associated to an arrow. -/
 @[simps]
 noncomputable def augmentedCechNerve : SimplicialObject.Augmented C where
@@ -96,8 +87,6 @@ namespace SimplicialObject
 variable
   [∀ (n : ℕ) (f : Arrow C), HasWidePullback f.right (fun _ : Fin (n + 1) => f.left) fun _ => f.hom]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The Čech nerve construction, as a functor from `Arrow C`. -/
 @[simps]
 noncomputable def cechNerve : Arrow C ⥤ SimplicialObject C where
@@ -105,13 +94,13 @@ noncomputable def cechNerve : Arrow C ⥤ SimplicialObject C where
   map F := Arrow.mapCechNerve F
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The augmented Čech nerve construction, as a functor from `Arrow C`. -/
 @[simps!]
 noncomputable def augmentedCechNerve : Arrow C ⥤ SimplicialObject.Augmented C where
   obj f := f.augmentedCechNerve
   map F := Arrow.mapAugmentedCechNerve F
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- A helper function used in defining the Čech adjunction. -/
 @[simps]
@@ -185,7 +174,6 @@ namespace CategoryTheory.Arrow
 variable (f : Arrow C)
 variable [∀ n : ℕ, HasWidePushout f.left (fun _ : Fin (n + 1) => f.right) fun _ => f.hom]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The Čech conerve associated to an arrow. -/
 @[simps]
 noncomputable def cechConerve : CosimplicialObject C where
@@ -208,7 +196,6 @@ noncomputable def mapCechConerve {f g : Arrow C}
     (fun i => (by rw [← Arrow.w_assoc F, ← WidePushout.arrow_ι]))
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The augmented Čech conerve associated to an arrow. -/
 @[simps]
 noncomputable def augmentedCechConerve : CosimplicialObject.Augmented C where
@@ -237,7 +224,6 @@ variable
   [∀ (n : ℕ) (f : Arrow C), HasWidePushout f.left (fun _ : Fin (n + 1) => f.right) fun _ => f.hom]
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The Čech conerve construction, as a functor from `Arrow C`. -/
 @[simps]
 noncomputable def cechConerve : Arrow C ⥤ CosimplicialObject C where
@@ -245,13 +231,13 @@ noncomputable def cechConerve : Arrow C ⥤ CosimplicialObject C where
   map F := Arrow.mapCechConerve F
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The augmented Čech conerve construction, as a functor from `Arrow C`. -/
 @[simps]
 noncomputable def augmentedCechConerve : Arrow C ⥤ CosimplicialObject.Augmented C where
   obj f := f.augmentedCechConerve
   map F := Arrow.mapAugmentedCechConerve F
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- A helper function used in defining the Čech conerve adjunction. -/
 @[simps!]
@@ -325,16 +311,15 @@ noncomputable def cechConerveEquiv (F : Arrow C) (X : CosimplicialObject.Augment
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The augmented Čech conerve construction is left adjoint to the `toArrow` functor. -/
-noncomputable
-abbrev cechConerveAdjunction : augmentedCechConerve ⊣ (Augmented.toArrow : _ ⥤ Arrow C) :=
+noncomputable abbrev cechConerveAdjunction :
+    augmentedCechConerve ⊣ (Augmented.toArrow : _ ⥤ Arrow C) :=
   Adjunction.mkOfHomEquiv { homEquiv := cechConerveEquiv }
 
 end CosimplicialObject
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given an object `X : C`, the natural simplicial object sending `⦋n⦌` to `Xⁿ⁺¹`. -/
-noncomputable
-def cechNerveTerminalFrom {C : Type u} [Category.{v} C] [HasFiniteProducts C] (X : C) :
+noncomputable def cechNerveTerminalFrom {C : Type u} [Category.{v} C] [HasFiniteProducts C]
+    (X : C) :
     SimplicialObject C where
   obj n := ∏ᶜ fun _ : Fin (n.unop.len + 1) => X
   map f := Limits.Pi.lift fun i => Limits.Pi.π _ (f.unop.toOrderHom i)
@@ -344,19 +329,17 @@ namespace CechNerveTerminalFrom
 variable [HasTerminal C] (ι : Type w)
 
 /-- The diagram `Option ι ⥤ C` sending `none` to the terminal object and `some j` to `X`. -/
+@[implicit_reducible]
 noncomputable def wideCospan (X : C) : WidePullbackShape ι ⥤ C :=
   WidePullbackShape.wideCospan (terminal C) (fun _ : ι => X) fun _ => terminal.from X
 
-set_option backward.defeqAttrib.useBackward true in
-noncomputable
-instance uniqueToWideCospanNone (X Y : C) : Unique (Y ⟶ (wideCospan ι X).obj none) := by
+noncomputable instance uniqueToWideCospanNone (X Y : C) : Unique (Y ⟶ (wideCospan ι X).obj none) :=
+  by
   dsimp [wideCospan]
   infer_instance
 
 variable [HasFiniteProducts C]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The product `Xᶥ` is the vertex of a limit cone on `wideCospan ι X`. -/
 noncomputable def wideCospan.limitCone [Finite ι] (X : C) : LimitCone (wideCospan ι X) where
   cone :=
@@ -399,7 +382,7 @@ instance hasLimit_wideCospan [Finite ι] (X : C) : HasLimit (wideCospan ι X) :=
 noncomputable def wideCospan.limitIsoPi [Finite ι] (X : C) :
     limit (wideCospan ι X) ≅ ∏ᶜ fun _ : ι => X :=
   (IsLimit.conePointUniqueUpToIso (limit.isLimit _)
-    (wideCospan.limitCone ι X).2)
+    (wideCospan.limitCone ι X).isLimit)
 
 @[reassoc (attr := simp)]
 lemma wideCospan.limitIsoPi_inv_comp_pi [Finite ι] (X : C) (j : ι) :
@@ -411,8 +394,6 @@ lemma wideCospan.limitIsoPi_hom_comp_pi [Finite ι] (X : C) (j : ι) :
     (wideCospan.limitIsoPi ι X).hom ≫ Pi.π _ j = WidePullback.π _ j := by
   rw [← wideCospan.limitIsoPi_inv_comp_pi, Iso.hom_inv_id_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given an object `X : C`, the Čech nerve of the hom to the terminal object `X ⟶ ⊤_ C` is
 naturally isomorphic to a simplicial object sending `⦋n⦌` to `Xⁿ⁺¹` (when `C` is `G-Set`, this is
 `EG`, the universal cover of the classifying space of `G`). -/

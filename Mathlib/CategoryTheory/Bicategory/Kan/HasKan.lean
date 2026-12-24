@@ -5,7 +5,6 @@ Authors: Yuma Mizuno
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Bicategory.Kan.IsKan
 
 /-!
@@ -22,13 +21,12 @@ we define the left Kan extension `lan f g` by using the axiom of choice.
 * `lanLift f g` is the left Kan lift of `g` along `f`, and is denoted by `f₊ g`.
 
 These notations are inspired by
-[M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006].
+{cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_].
 
 ## TODO
 
 * `ran f g` is the right Kan extension of `g` along `f`, and is denoted by `f⁺⁺ g`.
 * `ranLift f g` is the right Kan lift of `g` along `f`, and is denoted by `f₊₊ g`.
-
 -/
 
 @[expose] public section
@@ -61,8 +59,8 @@ instance [HasLeftKanExtension f g] : HasInitial <| LeftExtension f g :=
   HasLeftKanExtension.hasInitial
 
 /-- The left Kan extension of `g` along `f` at the level of structured arrows. -/
-noncomputable
-def lanLeftExtension (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f g] : LeftExtension f g :=
+noncomputable def lanLeftExtension (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f g] :
+    LeftExtension f g :=
   ⊥_ (LeftExtension f g)
 
 /-- The left Kan extension of `g` along `f`. -/
@@ -95,8 +93,8 @@ theorem lanLeftExtension_unit (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f
     (lanLeftExtension f g).unit = lanUnit f g := rfl
 
 /-- Evidence that `lanLeftExtension f g` is a Kan extension. -/
-noncomputable
-def lanIsKan (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f g] : (lanLeftExtension f g).IsKan :=
+noncomputable def lanIsKan (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f g] :
+    (lanLeftExtension f g).IsKan :=
   initialIsInitial
 
 variable {f : a ⟶ b} {g : a ⟶ c}
@@ -144,8 +142,8 @@ variable (f : a ⟶ b) (g : a ⟶ c) [HasLeftKanExtension f g]
 variable {x : B} (h : c ⟶ x) [Lan.CommuteWith f g h]
 
 /-- Evidence that `h` commutes with the left Kan extension `f⁺ g`. -/
-noncomputable
-def isKan : IsKan <| (lanLeftExtension f g).whisker h := Classical.choice Lan.CommuteWith.commute
+noncomputable def isKan : IsKan <| (lanLeftExtension f g).whisker h :=
+  Classical.choice Lan.CommuteWith.commute
 
 instance : HasLeftKanExtension f (g ≫ h) := (Lan.CommuteWith.isKan f g h).hasLeftKanExtension
 
@@ -158,8 +156,8 @@ noncomputable def isKanWhisker
     (isKan f g h)
 
 /-- The isomorphism `f⁺ (g ≫ h) ≅ f⁺ g ≫ h` at the level of structured arrows. -/
-noncomputable
-def lanCompIsoWhisker : lanLeftExtension f (g ≫ h) ≅ (lanLeftExtension f g).whisker h :=
+noncomputable def lanCompIsoWhisker :
+    lanLeftExtension f (g ≫ h) ≅ (lanLeftExtension f g).whisker h :=
   IsKan.uniqueUpToIso (lanIsKan f (g ≫ h)) (Lan.CommuteWith.isKan f g h)
 
 @[simp]
@@ -242,8 +240,8 @@ theorem lanLiftLeftLift_unit (f : b ⟶ a) (g : c ⟶ a) [HasLeftKanLift f g] :
     (lanLiftLeftLift f g).unit = lanLiftUnit f g := rfl
 
 /-- Evidence that `lanLiftLeftLift f g` is a Kan lift. -/
-noncomputable
-def lanLiftIsKan (f : b ⟶ a) (g : c ⟶ a) [HasLeftKanLift f g] : (lanLiftLeftLift f g).IsKan :=
+noncomputable def lanLiftIsKan (f : b ⟶ a) (g : c ⟶ a) [HasLeftKanLift f g] :
+    (lanLiftLeftLift f g).IsKan :=
   initialIsInitial
 
 variable {f : b ⟶ a} {g : c ⟶ a}
@@ -321,8 +319,8 @@ theorem lanLiftCompIsoWhisker_inv_right :
 
 /-- The 1-morphism `h` commutes with the left Kan lift `f₊ g`. -/
 @[simps!]
-noncomputable
-def lanLiftCompIso : f₊ (h ≫ g) ≅ h ≫ f₊ g := Comma.rightIso <| lanLiftCompIsoWhisker f g h
+noncomputable def lanLiftCompIso : f₊ (h ≫ g) ≅ h ≫ f₊ g :=
+  Comma.rightIso <| lanLiftCompIsoWhisker f g h
 
 end LanLift.CommuteWith
 

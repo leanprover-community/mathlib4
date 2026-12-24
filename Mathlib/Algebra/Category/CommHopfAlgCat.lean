@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Category.CommBialgCat
 public import Mathlib.CategoryTheory.Monoidal.Grp
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
-public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 /-!
 # The category of commutative Hopf algebras over a commutative ring
@@ -136,11 +135,11 @@ def ofIsoSelf (A : CommHopfAlgCat.{v} R) : of R A ≅ A where
 @[expose, simps]
 def isoMk {X Y : Type v} {_ : CommRing X} {_ : CommRing Y} {_ : HopfAlgebra R X}
     {_ : HopfAlgebra R Y} (e : X ≃ₐc[R] Y) : of R X ≅ of R Y where
-  hom := ofHom (e : X →ₐc[R] Y)
-  inv := ofHom (e.symm : Y →ₐc[R] X)
+  hom := ofHom e.toBialgHom
+  inv := ofHom e.symm.toBialgHom
 
 /-- Build a `BialgEquiv` from an isomorphism in the category `CommHopfAlgCat R`. -/
--- TODO: Make simp once `BialgEquiv.toCoalgEquiv_eq_coe` is gone.
+-- TODO: Make `BialgEquiv.toCoalgEquiv` the simp normal form so that this can be simp
 @[expose, simps -isSimp]
 def ofIso (i : A ≅ B) : A ≃ₐc[R] B where
   __ := i.hom.hom
@@ -196,7 +195,7 @@ open Opposite MonObj
 lemma CommAlgCat.inv_op_of_unop_hom {A : Type u} [CommRing A] [HopfAlgebra R A] :
     ι[op <| CommAlgCat.of R A].unop.hom = antipodeAlgHom R A := rfl
 
-noncomputable instance (A : (CommAlgCat R)ᵒᵖ) [GrpObj A] : HopfAlgebra R A.unop :=
+instance (A : (CommAlgCat R)ᵒᵖ) [GrpObj A] : HopfAlgebra R A.unop :=
   .ofAlgHom ι[A].unop.hom
     congr($(GrpObj.left_inv (X := A)).unop.hom)
     congr($(GrpObj.right_inv (X := A)).unop.hom)
@@ -204,10 +203,10 @@ noncomputable instance (A : (CommAlgCat R)ᵒᵖ) [GrpObj A] : HopfAlgebra R A.u
 variable (R) in
 /-- Commutative Hopf algebras over a commutative ring `R` are the same thing as cogroup
 `R`-algebras. -/
-@[expose, simps! functor_obj_unop_X inverse_obj unitIso_hom_app unitIso_inv_app counitIso_hom_app
-  counitIso_inv_app]
-noncomputable
-def commHopfAlgCatEquivCogrpCommAlgCat : CommHopfAlgCat R ≌ (Grp (CommAlgCat R)ᵒᵖ)ᵒᵖ where
+@[expose, implicit_reducible, simps! functor_obj_unop_X inverse_obj unitIso_hom_app unitIso_inv_app
+  counitIso_hom_app counitIso_inv_app]
+noncomputable def commHopfAlgCatEquivCogrpCommAlgCat :
+    CommHopfAlgCat R ≌ (Grp (CommAlgCat R)ᵒᵖ)ᵒᵖ where
   functor.obj A := op <| .mk <| op <| .of R A
   functor.map {A B} f := op <| .mk <| .mk' <| op <| CommAlgCat.ofHom f.hom
   inverse.obj A := .of R A.unop.X.unop
@@ -222,3 +221,13 @@ def commHopfAlgCatEquivCogrpCommAlgCat : CommHopfAlgCat R ≌ (Grp (CommAlgCat R
 instance {A : CommHopfAlgCat.{u} R} [IsCocomm R A] :
     IsCommMonObj ((commHopfAlgCatEquivCogrpCommAlgCat R).functor.obj A).unop.X :=
   inferInstanceAs <| IsCommMonObj <| op <| CommAlgCat.of R A
+
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `CommHopfAlgCat.of R X` as `↧X`. -/
+@[app_delab CommHopfAlgCat.of]
+meta def CommHopfAlgCat.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation

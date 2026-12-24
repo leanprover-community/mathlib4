@@ -21,8 +21,8 @@ namespace Shrink
 
 noncomputable instance [NNRatCast α] : NNRatCast (Shrink.{v} α) := (equivShrink α).symm.nnratCast
 noncomputable instance [RatCast α] : RatCast (Shrink.{v} α) := (equivShrink α).symm.ratCast
-noncomputable
-instance [DivisionRing α] : DivisionRing (Shrink.{v} α) := (equivShrink _).symm.divisionRing
+noncomputable instance [DivisionRing α] : DivisionRing (Shrink.{v} α) :=
+  (equivShrink _).symm.divisionRing
 noncomputable instance [Field α] : Field (Shrink.{v} α) := (equivShrink _).symm.field
 
 end Shrink

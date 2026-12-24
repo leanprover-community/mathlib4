@@ -5,16 +5,14 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Topology.Sheaves.Sheaf
 public import Mathlib.CategoryTheory.Sites.Limits
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+public import Mathlib.Topology.Sheaves.Sheaf
 
 /-!
 # Presheaves in `C` have limits and colimits when `C` does.
 -/
 
 public section
-
 
 universe v u w t
 
@@ -36,8 +34,8 @@ instance [HasColimitsOfShape J C] (X : TopCat) : HasColimitsOfShape J (Presheaf 
 
 instance [HasColimits.{v, u} C] (X : TopCat.{t}) : HasColimitsOfSize.{v, v} (Presheaf C X) where
 
-noncomputable
-instance [HasLimitsOfShape J C] (X : TopCat.{t}) : CreatesLimitsOfShape J (Sheaf.forget C X) :=
+noncomputable instance [HasLimitsOfShape J C] (X : TopCat.{t}) :
+    CreatesLimitsOfShape J (Sheaf.forget C X) :=
   inferInstanceAs <| CreatesLimitsOfShape J (sheafToPresheaf _ _)
 
 instance [HasLimitsOfShape J C] (X : TopCat.{t}) : HasLimitsOfShape J (Sheaf C X) :=
@@ -56,7 +54,7 @@ theorem isSheaf_of_isLimit [HasLimitsOfShape J C] {X : TopCat.{v}} (F : J ⥤ Pr
   let e : F' ⋙ Sheaf.forget C X ≅ F := NatIso.ofComponents fun _ => Iso.refl _
   exact Presheaf.isSheaf_of_iso
     ((isLimitOfPreserves (Sheaf.forget C X) (limit.isLimit F')).conePointsIsoOfNatIso hc e)
-    (limit F').2
+    (limit F').property
 
 theorem limit_isSheaf [HasLimitsOfShape J C] {X : TopCat.{v}} (F : J ⥤ Presheaf.{v} C X)
     (H : ∀ j, (F.obj j).IsSheaf) : (limit F).IsSheaf :=

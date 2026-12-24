@@ -5,8 +5,8 @@ Authors: Junyan Xu, Andrew Yang
 -/
 module
 
-public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 public import Mathlib.CategoryTheory.Sites.Pullback
+public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 
 /-!
 # functors between categories of sheaves
@@ -17,16 +17,15 @@ on X to that of sheaves on Y, given a continuous map between
 topological spaces X and Y.
 
 ## Main definitions
-- `TopCat.Sheaf.pushforward`:
-    The pushforward functor between sheaf categories over topological spaces.
-- `TopCat.Sheaf.pullback`: The pullback functor between sheaf categories over topological spaces.
-- `TopCat.Sheaf.pullbackPushforwardAdjunction`:
-  The adjunction between pullback and pushforward for sheaves on topological spaces.
 
+* `TopCat.Sheaf.pushforward`:
+    The pushforward functor between sheaf categories over topological spaces.
+* `TopCat.Sheaf.pullback`: The pullback functor between sheaf categories over topological spaces.
+* `TopCat.Sheaf.pullbackPushforwardAdjunction`:
+  The adjunction between pullback and pushforward for sheaves on topological spaces.
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -46,8 +45,6 @@ namespace TopCat
 
 namespace Sheaf
 
-open Presheaf
-
 /-- The pushforward of a sheaf (by a continuous map) is a sheaf.
 -/
 theorem pushforward_sheaf_of_sheaf {F : X.Presheaf C} (h : F.IsSheaf) : (f _* F).IsSheaf :=
@@ -66,16 +63,16 @@ lemma pushforward_forget (f : X ⟶ Y) :
 /--
 Pushforward of sheaves is isomorphic (actually definitionally equal) to pushforward of presheaves.
 -/
-noncomputable def pushforwardForgetIso (f : X ⟶ Y) :
+def pushforwardForgetIso (f : X ⟶ Y) :
     pushforward C f ⋙ forget C Y ≅ forget C X ⋙ Presheaf.pushforward C f := Iso.refl _
 
 variable {C}
 
 @[simp] lemma pushforward_obj_val (f : X ⟶ Y) (F : X.Sheaf C) :
-    ((pushforward C f).obj F).1 = f _* F.1 := rfl
+    ((pushforward C f).obj F).obj = f _* F.obj := rfl
 
 @[simp] lemma pushforward_map (f : X ⟶ Y) {F F' : X.Sheaf C} (α : F ⟶ F') :
-    ((pushforward C f).map α).1 = (Presheaf.pushforward C f).map α.1 := rfl
+    ((pushforward C f).map α).hom = (Presheaf.pushforward C f).map α.hom := rfl
 
 variable (A : Type*) [Category.{w} A] {FA : A → A → Type*} {CA : A → Type w}
 variable [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory.{w} A FA] [HasColimits A]
@@ -111,7 +108,7 @@ end TopCat
 
 namespace Topology.IsOpenEmbedding
 
-open TopCat Sheaf
+open TopCat
 
 variable (A : Type*) [Category.{w} A]
 variable {f : X ⟶ Y} (hf : IsOpenEmbedding f)
@@ -143,7 +140,7 @@ noncomputable def sheafPullbackIso : Sheaf.pullback A f ≅ hf.sheafPullback A :
       (hf.isOpenMap.pullbackIso.app _) ≪≫
       (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology X) A).preimageIso
       (isoSheafify (Opens.grothendieckTopology X)
-      (TopCat.Presheaf.isSheaf_of_isOpenEmbedding hf F.2)).symm
+      (TopCat.Presheaf.isSheaf_of_isOpenEmbedding hf F.property)).symm
   · dsimp
     rw [← Functor.map_comp_assoc, hf.isOpenMap.pullbackIso.hom.naturality, Sheaf.hom_ext_iff]
     simp only [Functor.whiskeringLeft_obj_obj, Functor.whiskeringLeft_obj_map, Functor.map_comp,

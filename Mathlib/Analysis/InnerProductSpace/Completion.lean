@@ -5,8 +5,8 @@ Authors: Zhouhang Zhou, Sébastien Gouëzel, Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Analysis.InnerProductSpace.Continuous
+public import Mathlib.Analysis.Normed.Module.Completion
 
 /-!
 # Completion of an inner product space
@@ -17,7 +17,7 @@ product spaces.
 
 public section
 
-variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable {𝕜 E : Type*} [RCLike 𝕜]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
@@ -56,8 +56,8 @@ namespace UniformSpace.Completion
 
 open RCLike Function
 
-noncomputable
-instance toInner {𝕜' E' : Type*} [TopologicalSpace 𝕜'] [UniformSpace E'] [Inner 𝕜' E'] :
+noncomputable instance toInner {𝕜' E' : Type*} [TopologicalSpace 𝕜'] [UniformSpace E']
+    [Inner 𝕜' E'] :
     Inner 𝕜' (Completion E') where
   inner := curry <| (isDenseInducing_coe.prodMap isDenseInducing_coe).extend (uncurry (inner 𝕜'))
 
@@ -81,8 +81,8 @@ protected theorem continuous_inner :
   exact (isDenseInducing_toCompl E).extend_Z_bilin (isDenseInducing_toCompl E) this
 
 @[fun_prop]
-protected theorem Continuous.inner {α : Type*} [TopologicalSpace α] {f g : α → Completion E}
-    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : α => ⟪f x, g x⟫) :=
+protected theorem Continuous.inner {X : Type*} [TopologicalSpace X] {f g : X → Completion E}
+    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : X => ⟪f x, g x⟫) :=
   UniformSpace.Completion.continuous_inner.comp (hf.prodMk hg :)
 
 noncomputable instance innerProductSpace : InnerProductSpace 𝕜 (Completion E) where

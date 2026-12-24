@@ -5,11 +5,8 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Order.Partition.Finpartition
-public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
@@ -22,6 +19,7 @@ This file defines the number and density of edges of a relation/graph.
 ## Main declarations
 
 Between two finsets of vertices,
+
 * `Rel.interedges`: Finset of edges of a relation.
 * `Rel.edgeDensity`: Edge density of a relation.
 * `SimpleGraph.interedges`: Finset of edges of a graph.
@@ -35,7 +33,6 @@ open Finset
 variable {𝕜 ι κ α β : Type*}
 
 /-! ### Density of a relation -/
-
 
 namespace Rel
 
@@ -179,9 +176,9 @@ theorem edgeDensity_sub_edgeDensity_le_one_sub_mul (hs : s₂ ⊆ s₁) (ht : t�
   refine (sub_le_sub_left (mul_edgeDensity_le_edgeDensity r hs ht hs₂ ht₂) _).trans ?_
   refine le_trans ?_ (mul_le_of_le_one_right ?_ (edgeDensity_le_one r s₂ t₂))
   · rw [sub_mul, one_mul]
-  refine sub_nonneg_of_le (mul_le_one₀ ?_ ?_ ?_)
-  · exact div_le_one_of_le₀ ((@Nat.cast_le ℚ).2 (card_le_card hs)) (Nat.cast_nonneg _)
+  refine sub_nonneg_of_le ((mul_le_of_le_one_left ?_ ?_).trans ?_)
   · apply div_nonneg <;> exact mod_cast Nat.zero_le _
+  · exact div_le_one_of_le₀ ((@Nat.cast_le ℚ).2 (card_le_card hs)) (Nat.cast_nonneg _)
   · exact div_le_one_of_le₀ ((@Nat.cast_le ℚ).2 (card_le_card ht)) (Nat.cast_nonneg _)
 
 theorem abs_edgeDensity_sub_edgeDensity_le_one_sub_mul (hs : s₂ ⊆ s₁) (ht : t₂ ⊆ t₁)
@@ -232,10 +229,11 @@ theorem abs_edgeDensity_sub_edgeDensity_le_two_mul (hs : s₂ ⊆ s₁) (ht : t�
   · exact (abs_edgeDensity_sub_edgeDensity_le_two_mul_sub_sq r hs ht hδ h hscard htcard).trans
       ((sub_le_self_iff _).2 <| sq_nonneg δ)
   rw [two_mul]
-  refine (abs_sub _ _).trans (add_le_add (le_trans ?_ h) (le_trans ?_ h)) <;>
-    · rw [abs_of_nonneg]
-      · exact mod_cast edgeDensity_le_one r _ _
-      · exact mod_cast edgeDensity_nonneg r _ _
+  refine (abs_sub _ _).trans (add_le_add (le_trans ?_ h) (le_trans ?_ h))
+  all_goals
+    rw [abs_of_nonneg]
+    · exact mod_cast edgeDensity_le_one r _ _
+    · exact mod_cast edgeDensity_nonneg r _ _
 
 end Asymmetric
 
@@ -270,7 +268,6 @@ end Rel
 open Rel
 
 /-! ### Density of a graph -/
-
 
 namespace SimpleGraph
 
@@ -328,7 +325,7 @@ theorem interedges_biUnion_right (s : Finset α) (t : Finset ι) (f : ι → Fin
 theorem interedges_biUnion (s : Finset ι) (t : Finset κ) (f : ι → Finset α) (g : κ → Finset α) :
     G.interedges (s.biUnion f) (t.biUnion g) =
       (s ×ˢ t).biUnion fun ab ↦ G.interedges (f ab.1) (g ab.2) :=
-  Rel.interedges_biUnion _ _ _ _ _
+  Rel.interedges_biUnion ..
 
 theorem card_interedges_add_card_interedges_compl (h : Disjoint s t) :
     #(G.interedges s t) + #(Gᶜ.interedges s t) = #s * #t := by

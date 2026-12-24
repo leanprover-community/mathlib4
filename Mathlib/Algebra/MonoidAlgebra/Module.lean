@@ -6,12 +6,10 @@ Authors: Johannes Hölzl, Yury Kudryashov, Kim Morrison
 module
 
 public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.TransferInstance
-public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.Algebra.MonoidAlgebra.Lift
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.LinearAlgebra.Basis.Defs
-public import Mathlib.LinearAlgebra.Finsupp.Supported
 
 import Mathlib.LinearAlgebra.Span.Basic
 
@@ -47,8 +45,8 @@ section DistribMulAction
 variable [Monoid S] [Semiring R] [DistribMulAction S R]
 
 @[to_additive (dont_translate := S) distribMulAction]
-noncomputable
-instance distribMulAction : DistribMulAction S R[M] := fast_instance% coeffEquiv.distribMulAction _
+noncomputable instance distribMulAction : DistribMulAction S R[M] :=
+  fast_instance% coeffAddEquiv.distribMulAction _
 
 @[to_additive (dont_translate := S) (attr := simp)]
 lemma mapDomain_smul (f : M → N) (s : S) (x : R[M]) : mapDomain f (s • x) = s • mapDomain f x := by
@@ -60,17 +58,17 @@ section Module
 variable [Semiring R] [Semiring S] [Module R S] {s t : Set M} {x : S[M]}
 
 @[to_additive (dont_translate := R)]
-noncomputable instance : Module R S[M] := fast_instance% coeffEquiv.module _
+noncomputable instance : Module R S[M] := fast_instance% coeffAddEquiv.module _
 
 @[to_additive]
 instance instIsTorsionFree [IsTorsionFree R S] : IsTorsionFree R S[M] :=
-  coeffEquiv.moduleIsTorsionFree _
+  coeffAddEquiv.moduleIsTorsionFree _
 
 variable (R) in
 /-- `MonoidAlgebra.coeff` as a linear equiv. -/
 @[to_additive (attr := simps! apply symm_apply)
 /-- `MonoidAlgebra.coeff` as a linear equiv. -/]
-noncomputable def coeffLinearEquiv : S[M] ≃ₗ[R] M →₀ S := coeffEquiv.linearEquiv _
+noncomputable def coeffLinearEquiv : S[M] ≃ₗ[R] M →₀ S := coeffAddEquiv.linearEquiv _
 
 variable (R S) in
 /-- `MonoidAlgebra.mapDomain` as a linear map. -/
@@ -90,13 +88,13 @@ lemma mapDomainLinearMap_single (f : M → N) (s : S) (m : M) :
 @[to_additive (attr := simp)]
 lemma mapDomainLinearMap_comp (f : M → N) (g : N → O) :
     mapDomainLinearMap R S (g ∘ f) = mapDomainLinearMap R S g ∘ₗ mapDomainLinearMap R S f := by
-  ext; simp [Finsupp.mapDomain_comp]
+  ext; simp [Finsupp.mapDomain_fun_comp]
 
 variable (R S) in
 /-- `MonoidAlgebra.mapDomain` as a linear equiv. -/
 @[to_additive /-- `AddMonoidAlgebra.mapDomain` as a linear equiv. -/]
 noncomputable def mapDomainLinearEquiv (e : M ≃ N) : S[M] ≃ₗ[R] S[N] :=
-  (coeffLinearEquiv _).trans <| (Finsupp.domLCongr e).trans <| (coeffLinearEquiv _).symm
+  (coeffLinearEquiv _).trans <| (Finsupp.domLCongr e).trans (coeffLinearEquiv _).symm
 
 @[to_additive (attr := simp)]
 lemma coeff_mapDomainLinearEquiv (e : M ≃ N) (x : S[M]) :
@@ -137,8 +135,8 @@ variable (R S s) in
 /-- The `R`-submodule of all elements of `S[M]` supported on a subset `s` of `M`. -/
 @[to_additive
 /-- The `R`-submodule of all elements of `S[M]` supported on a subset `s` of `M`. -/]
-noncomputable
-def supported : Submodule R S[M] := (Finsupp.supported S R s).comap (coeffLinearEquiv R).toLinearMap
+noncomputable def supported : Submodule R S[M] :=
+  (Finsupp.supported S R s).comap (coeffLinearEquiv R).toLinearMap
 
 @[to_additive] lemma mem_supported : x ∈ supported R S s ↔ ↑x.coeff.support ⊆ s := .rfl
 
@@ -152,6 +150,7 @@ lemma supported_eq_map :
     supported R S s = (Finsupp.supported S R s).map (coeffLinearEquiv R).symm.toLinearMap :=
   Submodule.comap_equiv_eq_map_symm ..
 
+set_option backward.isDefEq.respectTransparency false in
 variable (R S s) in
 @[to_additive (dont_translate := R)]
 lemma supported_eq_span_single : supported R R s = .span R ((fun m ↦ single m 1) '' s) := by
@@ -161,14 +160,17 @@ lemma supported_eq_span_single : supported R R s = .span R ((fun m ↦ single m 
 @[to_additive (attr := gcongr)]
 lemma supported_mono (hst : s ⊆ t) : supported R S s ≤ supported R S t := fun _ h ↦ h.trans hst
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Interpret `Finsupp.restrictSupportEquiv` as a linear equivalence between
 `supported M R s` and `s →₀ M`. -/
 @[to_additive (dont_translate := R) (attr := simps!)
 /-- Interpret `Finsupp.restrictSupportEquiv` as a linear equivalence between
 `supported M R s` and `s →₀ M`. -/]
 noncomputable def supportedEquivFinsupp (s : Set M) : supported R S s ≃ₗ[R] s →₀ S :=
-  { toFun x := ⟨x.1.coeff, x.2⟩
-    invFun x := ⟨.ofCoeff x.1, x.2⟩
+  { toFun x := ⟨x.val.coeff, x.property⟩
+    invFun x := ⟨.ofCoeff x.val, x.property⟩
     left_inv _ := rfl
     right_inv _ := rfl
     map_add' _ _ := rfl
@@ -191,7 +193,8 @@ lemma basis_apply (k) [Semiring k] (r : R) :
     MonoidAlgebra.basis R k r = MonoidAlgebra.single r 1 :=
   rfl
 
-/-- This is not an instance as it conflicts with `MonoidAlgebra.distribMulAction` when `M = kˣ`.
+/--
+This is not an instance as it conflicts with `MonoidAlgebra.distribMulAction` when `M = kˣ`.
 
 TODO: Change the type to `DistribMulAction Gᵈᵐᵃ S[M]` and then it can be an instance.
 TODO: Generalise to a group acting on another, instead of just the left multiplication action.
@@ -199,8 +202,9 @@ TODO: Generalise to a group acting on another, instead of just the left multipli
 @[implicit_reducible]
 noncomputable def comapDistribMulActionSelf [Group G] [Semiring S] : DistribMulAction G S[G] :=
   have := Finsupp.comapDistribMulAction (G := G) (α := G) (M := S)
-  fast_instance% coeffEquiv.distribMulAction _
+  fast_instance% coeffAddEquiv.distribMulAction _
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[to_additive (dont_translate := R)]
 lemma single_mem_span_single [Semiring R] [Nontrivial R] {m : M} {s : Set M} :
     single m 1 ∈ Submodule.span R ((single · (1 : R)) '' s) ↔ m ∈ s := by
@@ -218,8 +222,8 @@ variable [Semiring S]
 /-- `MonoidAlgebra.single` as a `DistribMulActionHom`. -/
 @[to_additive (dont_translate := R) singleDistribMulActionHom
 /-- `AddMonoidAlgebra.single` as a `DistribMulActionHom`. -/]
-noncomputable
-def singleDistribMulActionHom [Monoid R] [DistribMulAction R S] (a : M) : S →+[R] S[M] where
+noncomputable def singleDistribMulActionHom [Monoid R] [DistribMulAction R S] (a : M) :
+    S →+[R] S[M] where
   __ := singleAddHom a
   map_smul' S m := by simp
 
@@ -272,7 +276,7 @@ theorem liftNC_smul (f : S →+* R) (g : M →* R) (c : S) (φ : S[M]) :
     liftNC (f : S →+ R) g (c • φ) = f c * liftNC (f : S →+ R) g φ := by
   suffices (liftNC (↑f) g).comp (smulAddHom S S[M] c) =
       (AddMonoidHom.mulLeft (f c)).comp (liftNC (↑f) g) from
-    DFunLike.congr_fun this φ
+    congr($this φ)
   ext
   simp [mul_assoc]
 
@@ -346,13 +350,13 @@ lemma mem_closure_of_mem_span_closure [AddMonoid M] [Nontrivial R] {m : M} {s : 
   let s' := @Submonoid.closure (Multiplicative M) Multiplicative.mulOneClass s
   have h' : Submonoid.map (of R M) s' = Submonoid.closure (of R M '' s) :=
     MonoidHom.map_mclosure _ _
-  rw [Set.image_congr' (show ∀ x, of' R M x = of R M x from fun x => of'_eq_of x), ← h'] at h
+  rw [Set.image_congr' rfl (show ∀ x, of' R M x = of R M x from fun x ↦ of'_eq_of x), ← h'] at h
   simpa using! of'_mem_span.1 h
 
 lemma liftNC_smul [AddZeroClass M] (f : S →+* R) (g : Multiplicative M →* R) (c : S) (φ : S[M]) :
     liftNC (f : S →+ R) g (c • φ) = f c * liftNC (f : S →+ R) g φ := by
   suffices (liftNC (↑f) g).comp (smulAddHom S S[M] c) =
-      (AddMonoidHom.mulLeft (f c)).comp (liftNC f g) from DFunLike.congr_fun this φ
+      (AddMonoidHom.mulLeft (f c)).comp (liftNC f g) from congr($this φ)
   ext
   simp [mul_assoc]
 

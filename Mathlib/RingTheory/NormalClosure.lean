@@ -42,14 +42,13 @@ We register this specific instance as a local instance rather than making
 `FractionRing.liftAlgebra` a local instance because the latter causes timeouts since
 it is too general.
 -/
-noncomputable
-local instance : Algebra (FractionRing R) (FractionRing S) := FractionRing.liftAlgebra _ _
+noncomputable local instance : Algebra (FractionRing R) (FractionRing S) :=
+  FractionRing.liftAlgebra _ _
 
 local notation3 "K" => FractionRing R
 local notation3 "L" => FractionRing S
 local notation3 "E" => IntermediateField.normalClosure (FractionRing R) (FractionRing S)
     (AlgebraicClosure (FractionRing S))
-
 
 /--
 This is a local instance since it is only used in this file to construct `Ring.NormalClosure`.
@@ -112,7 +111,7 @@ local instance : IsFractionRing T E :=
 instance : IsIntegrallyClosed T :=
   integralClosure.isIntegrallyClosedOfFiniteExtension L
 
-variable [PerfectField (FractionRing R)]
+variable [Algebra.IsSeparable (FractionRing R) (FractionRing S)]
 
 local instance : Algebra.IsSeparable L E :=
   Algebra.isSeparable_tower_top_of_isSeparable K L E

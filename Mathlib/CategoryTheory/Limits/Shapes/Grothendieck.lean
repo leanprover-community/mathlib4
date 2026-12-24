@@ -19,7 +19,6 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
   "fibered colimits", i.e. of applying the colimit to each fiber of the functor.
 * Derives `HasColimitsOfShape (Grothendieck F) H` with `F : C ⥤ Cat` from the presence of colimits
   on each fiber shape `F.obj X` and on the base category `C`.
-
 -/
 
 @[expose] public section
@@ -28,7 +27,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
-open Functor
+open CategoryTheory.Functor
 
 namespace Limits
 
@@ -36,7 +35,6 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {F : C ⥤ Cat}
 variable {H : Type u₂} [Category.{v₂} H]
 variable (G : Grothendieck F ⥤ H)
-
 
 section
 
@@ -83,22 +81,19 @@ noncomputable def fiberwiseColimit : C ⥤ H where
       conv_rhs => enter [2, 1]; rw [eqToHom_map (F.map (𝟙 Z)).toFunctor]
       conv_rhs => rw [eqToHom_trans, eqToHom_trans]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
--- TODO: find a good way to fix the linter; simp cannot be combined with the subsequent apply
-set_option linter.flexible false in
 variable (H) (F) in
 /-- Similar to `colimit` and `colim`, taking fiberwise colimits is a functor
 `(Grothendieck F ⥤ H) ⥤ (C ⥤ H)` between functor categories. -/
 @[simps]
-noncomputable
-def fiberwiseColim [∀ c, HasColimitsOfShape (F.obj c) H] : (Grothendieck F ⥤ H) ⥤ (C ⥤ H) where
+noncomputable def fiberwiseColim [∀ c, HasColimitsOfShape (F.obj c) H] :
+    (Grothendieck F ⥤ H) ⥤ (C ⥤ H) where
   obj G := fiberwiseColimit G
   map α :=
     { app := fun c => colim.map (whiskerLeft _ α)
       naturality := fun c₁ c₂ f => by apply colimit.hom_ext; simp }
-  map_id G := by ext; simp; apply Functor.map_id colim
-  map_comp α β := by ext; simp; apply Functor.map_comp colim
+  map_id G := by ext; apply Functor.map_id colim
+  map_comp α β := by ext; simp only [whiskerLeft_comp]; apply Functor.map_comp colim
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -173,10 +168,10 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If a cocone `c` over a functor `G : Grothendieck F ⥤ H` is a colimit, then the induced cocone
 `coconeOfFiberwiseCocone G c` -/
-noncomputable
-def isColimitCoconeOfFiberwiseCocone {c : Cocone (fiberwiseColimit G)} (hc : IsColimit c) :
+noncomputable def isColimitCoconeOfFiberwiseCocone {c : Cocone (fiberwiseColimit G)}
+    (hc : IsColimit c) :
     IsColimit (coconeOfCoconeFiberwiseColimit c) where
-  desc s := hc.desc <| Cocone.mk s.pt <|
+  desc s := hc.desc <| Cocone.mk s.pt
     { app := fun X => colimit.desc (Grothendieck.ι F X ⋙ G) (s.whisker _) }
   uniq s m hm := hc.hom_ext <| fun X => by
     simp only [fiberwiseColimit_obj, IsColimit.fac]

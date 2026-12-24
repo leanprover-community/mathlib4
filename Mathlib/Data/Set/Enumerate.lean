@@ -5,9 +5,11 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.Group.Nat.Defs
-public import Mathlib.Tactic.Common
 public import Mathlib.Data.Set.Insert
+public import Mathlib.Tactic.Attr.Core
+
+import Mathlib.Algebra.Group.Nat.Defs
+import Mathlib.Tactic.Common
 
 /-!
 # Set enumeration
@@ -20,8 +22,6 @@ The definition does not assume `sel` actually is a choice function, i.e. `sel s 
 @[expose] public section
 
 assert_not_exists RelIso
-
-open Function
 
 namespace Set
 

@@ -8,15 +8,12 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!
-
 # Adjunctions involving evaluation
 
 We show that evaluation of functors has adjoints, given the existence of (co)products.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -32,7 +29,6 @@ section
 
 variable [∀ a b : C, HasCoproductsOfShape (a ⟶ b) D]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The left adjoint of evaluation. -/
 @[simps]
 noncomputable def evaluationLeftAdjoint (c : C) : D ⥤ C ⥤ D where
@@ -51,8 +47,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction showing that evaluation is a right adjoint. -/
 @[simps! unit_app counit_app_app]
-noncomputable
-def evaluationAdjunctionRight (c : C) : evaluationLeftAdjoint D c ⊣ (evaluation _ _).obj c :=
+noncomputable def evaluationAdjunctionRight (c : C) :
+    evaluationLeftAdjoint D c ⊣ (evaluation _ _).obj c :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun d F =>
         { toFun := fun f => Sigma.ι (fun _ => d) (𝟙 _) ≫ f.app c
@@ -85,7 +81,6 @@ section
 
 variable [∀ a b : C, HasProductsOfShape (a ⟶ b) D]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The right adjoint of evaluation. -/
 @[simps]
 noncomputable def evaluationRightAdjoint (c : C) : D ⥤ C ⥤ D where
@@ -98,8 +93,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction showing that evaluation is a left adjoint. -/
 @[simps! unit_app_app counit_app]
-noncomputable
-def evaluationAdjunctionLeft (c : C) : (evaluation _ _).obj c ⊣ evaluationRightAdjoint D c :=
+noncomputable def evaluationAdjunctionLeft (c : C) :
+    (evaluation _ _).obj c ⊣ evaluationRightAdjoint D c :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun F d =>
         { toFun := fun f => { app := fun _ => Pi.lift fun g => F.map g ≫ f }

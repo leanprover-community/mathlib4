@@ -6,7 +6,8 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
 
 /-! # `lp ∞ A` as a C⋆-algebra
 
@@ -23,8 +24,8 @@ variable {I : Type*} {A : I → Type*}
 
 noncomputable instance [∀ i, NonUnitalCStarAlgebra (A i)] : NonUnitalCStarAlgebra (lp A ∞) where
 
-noncomputable
-instance [∀ i, NonUnitalCommCStarAlgebra (A i)] : NonUnitalCommCStarAlgebra (lp A ∞) where
+noncomputable instance [∀ i, NonUnitalCommCStarAlgebra (A i)] :
+    NonUnitalCommCStarAlgebra (lp A ∞) where
 
 -- it's slightly weird that we need the `Nontrivial` instance here
 -- it's because we have no way to say that `‖(1 : A i)‖` is uniformly bounded as a type class
@@ -33,7 +34,7 @@ noncomputable instance [∀ i, Nontrivial (A i)] [∀ i, CStarAlgebra (A i)] : N
   dist_eq := dist_eq_norm_neg_add
   norm_mul_le := norm_mul_le
 
-noncomputable
-instance [∀ i, Nontrivial (A i)] [∀ i, CommCStarAlgebra (A i)] : CommCStarAlgebra (lp A ∞) where
+noncomputable instance [∀ i, Nontrivial (A i)] [∀ i, CommCStarAlgebra (A i)] :
+    CommCStarAlgebra (lp A ∞) where
 
 end

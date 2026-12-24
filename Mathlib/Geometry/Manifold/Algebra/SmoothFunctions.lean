@@ -16,7 +16,6 @@ In this file, we define instances of algebraic structures over `C^n` functions.
 
 @[expose] public section
 
-
 open scoped Manifold ContDiff
 
 open TopologicalSpace
@@ -71,7 +70,7 @@ theorem coe_pow {G : Type*} [Monoid G] [TopologicalSpace G] [ChartedSpace H' G]
 section GroupStructure
 
 /-!
-### Group structure
+## Group structure
 
 In this section we show that `C^n` functions valued in a Lie group inherit a group structure
 under pointwise multiplication.
@@ -118,7 +117,7 @@ variable (I') {N}
 `C^n⟮I, V; I', G⟯` to `C^n⟮I, U; I', G⟯`. -/
 @[to_additive /-- For an additive Lie group `G` and open sets `U ⊆ V` in `N`, the 'restriction'
 group homomorphism from `C^n⟮I, V; I', G⟯` to `C^n⟮I, U; I', G⟯`. -/]
-noncomputable def restrictMonoidHom (G : Type*) [Monoid G] [TopologicalSpace G] [ChartedSpace H' G]
+def restrictMonoidHom (G : Type*) [Monoid G] [TopologicalSpace G] [ChartedSpace H' G]
     [ContMDiffMul I' n G] {U V : Opens N} (h : U ≤ V) : C^n⟮I, V; I', G⟯ →* C^n⟮I, U; I', G⟯ where
   toFun f := ⟨f ∘ Set.inclusion h, f.contMDiff.comp (contMDiff_inclusion h)⟩
   map_one' := rfl
@@ -160,12 +159,11 @@ end GroupStructure
 section RingStructure
 
 /-!
-### Ring structure
+## Ring structure
 
 In this section we show that `C^n` functions valued in a `C^n` ring `R` inherit a ring structure
 under pointwise multiplication.
 -/
-
 
 instance semiring {R : Type*} [Semiring R] [TopologicalSpace R] [ChartedSpace H' R]
     [ContMDiffRing I' n R] : Semiring C^n⟮I, N; I', R⟯ :=
@@ -200,7 +198,7 @@ variable (I') {N}
 
 /-- For a "`C^n` ring" `R` and open sets `U ⊆ V` in `N`, the "restriction" ring homomorphism from
 `C^n⟮I, V; I', R⟯` to `C^n⟮I, U; I', R⟯`. -/
-noncomputable def restrictRingHom (R : Type*) [Ring R] [TopologicalSpace R] [ChartedSpace H' R]
+def restrictRingHom (R : Type*) [Ring R] [TopologicalSpace R] [ChartedSpace H' R]
     [ContMDiffRing I' n R] {U V : Opens N} (h : U ≤ V) :
     C^n⟮I, V; I', R⟯ →+* C^n⟮I, U; I', R⟯ :=
   { ContMDiffMap.restrictMonoidHom I I' R h, ContMDiffMap.restrictAddMonoidHom I I' R h with
@@ -225,12 +223,11 @@ end RingStructure
 section ModuleStructure
 
 /-!
-### Semimodule structure
+## Semimodule structure
 
 In this section we show that `C^n` functions valued in a vector space `M` over a normed
 field `𝕜` inherit a vector space structure.
 -/
-
 
 instance instSMul {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] :
     SMul 𝕜 C^n⟮I, N; 𝓘(𝕜, V), V⟯ :=
@@ -263,12 +260,11 @@ end ModuleStructure
 section AlgebraStructure
 
 /-!
-### Algebra structure
+## Algebra structure
 
 In this section we show that `C^n` functions valued in a normed algebra `A` over a normed field `𝕜`
 inherit an algebra structure.
 -/
-
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A]
 
@@ -302,7 +298,7 @@ end AlgebraStructure
 section ModuleOverContinuousFunctions
 
 /-!
-### Structure as module over scalar functions
+## Structure as module over scalar functions
 
 If `V` is a module over `𝕜`, then we show that the space of `C^n` functions from `N` to `V`
 is naturally a vector space over the ring of `C^n` functions from `N` to `𝕜`. -/
@@ -310,7 +306,7 @@ is naturally a vector space over the ring of `C^n` functions from `N` to `𝕜`.
 /-- `C^n` scalar-valued functions act by left-multiplication on `C^n` functions. -/
 instance instSMul' {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] :
     SMul C^n⟮I, N; 𝕜⟯ C^n⟮I, N; 𝓘(𝕜, V), V⟯ :=
-  ⟨fun f g => ⟨fun x => f x • g x, ContMDiff.smul f.2 g.2⟩⟩
+  ⟨fun f g => ⟨fun x => f x • g x, ContMDiff.smul f.property g.property⟩⟩
 
 /-- The left multiplication with a `C^n` scalar function commutes with composition. -/
 @[simp]

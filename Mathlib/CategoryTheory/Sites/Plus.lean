@@ -8,18 +8,15 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
 /-!
-
 # The plus construction for presheaves.
 
 This file contains the construction of `P⁺`, for a presheaf `P : Cᵒᵖ ⥤ D`
 where `C` is endowed with a Grothendieck topology `J`.
 
-See <https://stacks.math.columbia.edu/tag/00W1> for details.
-
+See {url}`https://stacks.math.columbia.edu/tag/00W1` for details.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory.GrothendieckTopology
 
@@ -51,8 +48,8 @@ noncomputable def diagram (X : C) : (J.Cover X)ᵒᵖ ⥤ D where
 set_option backward.isDefEq.respectTransparency false in
 /-- A helper definition used to define the morphisms for `plus`. -/
 @[simps]
-noncomputable
-def diagramPullback {X Y : C} (f : X ⟶ Y) : J.diagram P Y ⟶ (J.pullback f).op ⋙ J.diagram P X where
+noncomputable def diagramPullback {X Y : C} (f : X ⟶ Y) :
+    J.diagram P Y ⟶ (J.pullback f).op ⋙ J.diagram P X where
   app S :=
     Multiequalizer.lift _ _ (fun I => Multiequalizer.ι (S.unop.index P) I.base) fun I =>
       Multiequalizer.condition (S.unop.index P) (Cover.Relation.mk' I.r.base)
@@ -63,8 +60,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A natural transformation `P ⟶ Q` induces a natural transformation
 between diagrams whose colimits define the values of `plus`. -/
 @[simps]
-noncomputable
-def diagramNatTrans {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (X : C) : J.diagram P X ⟶ J.diagram Q X where
+noncomputable def diagramNatTrans {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (X : C) :
+    J.diagram P X ⟶ J.diagram Q X where
   app W :=
     Multiequalizer.lift _ _ (fun _ => Multiequalizer.ι _ _ ≫ η.app _) (fun i => by
       erw [Category.assoc, Category.assoc, ← η.naturality, ← η.naturality,
@@ -277,8 +274,8 @@ theorem isoToPlus_hom (hP : Presheaf.IsSheaf J P) : (J.isoToPlus P hP).hom = J.t
   rfl
 
 /-- Lift a morphism `P ⟶ Q` to `P⁺ ⟶ Q` when `Q` is a sheaf. -/
-noncomputable
-def plusLift {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (hQ : Presheaf.IsSheaf J Q) : J.plusObj P ⟶ Q :=
+noncomputable def plusLift {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) (hQ : Presheaf.IsSheaf J Q) :
+    J.plusObj P ⟶ Q :=
   J.plusMap η ≫ (J.isoToPlus Q hQ).inv
 
 @[reassoc (attr := simp)]

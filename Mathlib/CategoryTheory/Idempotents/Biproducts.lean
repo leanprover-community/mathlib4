@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 
 /-!
-
 # Biproducts in the idempotent completion of a preadditive category
 
 In this file, we define an instance expressing that if `C` is an additive category
@@ -18,11 +17,9 @@ We also obtain that for all `P : Karoubi C` where `C` is a preadditive category 
 is a canonical isomorphism `P ⊞ P.complement ≅ (toKaroubi C).obj P.X` in the category
 `Karoubi C` where `P.complement` is the formal direct factor of `P.X` corresponding to
 the idempotent endomorphism `𝟙 P.X - P.p`.
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory.Category
 
@@ -45,8 +42,8 @@ namespace Biproducts
 /-- The `Bicone` used in order to obtain the existence of
 the biproduct of a functor `J ⥤ Karoubi C` when the category `C` is additive. -/
 @[simps]
-noncomputable
-def bicone [HasFiniteBiproducts C] {J : Type} [Finite J] (F : J → Karoubi C) : Bicone F where
+noncomputable def bicone [HasFiniteBiproducts C] {J : Type} [Finite J] (F : J → Karoubi C) :
+    Bicone F where
   pt :=
     { X := biproduct fun j => (F j).X
       p := biproduct.map fun j => (F j).p

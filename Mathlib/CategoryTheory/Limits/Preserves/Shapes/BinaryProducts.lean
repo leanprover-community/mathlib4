@@ -5,8 +5,8 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 
 /-!
 # Preserving binary products
@@ -19,7 +19,6 @@ the product of `X` and `Y`.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -35,7 +34,6 @@ section
 
 variable {P X Y Z : C} (f : P ⟶ X) (g : P ⟶ Y)
 
-set_option backward.defeqAttrib.useBackward true in
 /--
 The map of a binary fan is a limit iff the fork consisting of the mapped morphisms is a limit. This
 essentially lets us commute `BinaryFan.mk` with `Functor.mapCone`.
@@ -48,8 +46,8 @@ def isLimitMapConeBinaryFanEquiv :
         (by rintro (_ | _) <;> simp)))
 
 /-- The property of preserving products expressed in terms of binary fans. -/
-noncomputable
-def mapIsLimitOfPreservesOfIsLimit [PreservesLimit (pair X Y) G] (l : IsLimit (BinaryFan.mk f g)) :
+noncomputable def mapIsLimitOfPreservesOfIsLimit [PreservesLimit (pair X Y) G]
+    (l : IsLimit (BinaryFan.mk f g)) :
     IsLimit (BinaryFan.mk (G.map f) (G.map g)) :=
   isLimitMapConeBinaryFanEquiv G f g (isLimitOfPreserves G l)
 
@@ -128,9 +126,8 @@ end
 
 section
 
-variable {P X Y Z : C} (f : X ⟶ P) (g : Y ⟶ P)
+variable {P X Y : C} (f : X ⟶ P) (g : Y ⟶ P)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The map of a binary cofan is a colimit iff
 the cofork consisting of the mapped morphisms is a colimit.
 This essentially lets us commute `BinaryCofan.mk` with `Functor.mapCocone`.

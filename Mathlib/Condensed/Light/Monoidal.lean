@@ -7,17 +7,11 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.CategoryTheory.Monoidal.Braided.Reflection
-public import Mathlib.CategoryTheory.Sites.Coherent.SheafComparison
+public import Mathlib.CategoryTheory.Sites.CartesianMonoidal
 public import Mathlib.CategoryTheory.Sites.Monoidal
-public import Mathlib.CategoryTheory.Monoidal.Closed.Types
-public import Mathlib.CategoryTheory.Sites.CartesianClosed
-public import Mathlib.CategoryTheory.Sites.Equivalence
-public import Mathlib.Condensed.Light.Basic
-public import Mathlib.Condensed.Light.Instances
 public import Mathlib.Condensed.Light.Module
 
 /-!
-
 # Closed symmetric monoidal structure on light condensed modules
 
 We define a symmetric monoidal structure on light condensed modules by localizing the symmetric
@@ -44,8 +38,8 @@ instance : (coherentTopology LightProfinite.{u}).W (A := ModuleCat.{u} R) |>.IsM
 noncomputable instance : MonoidalCategory (LightCondMod.{u} R) :=
   monoidalCategory _ _
 
-noncomputable
-instance : MonoidalCategory (Sheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)) :=
+noncomputable instance :
+    MonoidalCategory (Sheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)) :=
   inferInstanceAs (MonoidalCategory (LightCondMod _))
 
 noncomputable instance : SymmetricCategory (LightCondMod.{u} R) :=
@@ -54,15 +48,15 @@ noncomputable instance : SymmetricCategory (LightCondMod.{u} R) :=
 noncomputable instance : MonoidalClosed (LightProfinite.{u}ᵒᵖ ⥤ ModuleCat.{u} R) :=
   .ofEquiv _ (equivSmallModel LightProfinite).op.congrLeft.toAdjunction
 
-noncomputable
-instance : MonoidalClosed (Sheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)) :=
+noncomputable instance :
+    MonoidalClosed (Sheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)) :=
   Reflective.monoidalClosed (sheafificationAdjunction _ _)
 
 noncomputable instance : MonoidalClosed (LightCondMod.{u} R) :=
   inferInstanceAs (MonoidalClosed (Sheaf _ _))
 
-noncomputable
-instance : (presheafToSheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)).Monoidal :=
+noncomputable instance :
+    (presheafToSheaf (coherentTopology LightProfinite.{u}) (ModuleCat.{u} R)).Monoidal :=
   inferInstance
 
 noncomputable instance : (free R).Monoidal := inferInstanceAs (composeAndSheafify _ _).Monoidal

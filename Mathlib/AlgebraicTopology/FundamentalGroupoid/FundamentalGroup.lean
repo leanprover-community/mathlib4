@@ -7,10 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.CategoryTheory.Conj
-public import Mathlib.CategoryTheory.Groupoid
-public import Mathlib.Topology.Category.TopCat.Basic
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Homotopy.Path
 
 /-!
 # Fundamental group of a space
@@ -39,9 +35,9 @@ namespace FundamentalGroup
 
 variable {x : X} {p q : FundamentalGroup X x}
 
-theorem one_def : (1 : FundamentalGroup X x) = .refl x := rfl
-theorem mul_def : p * q = q.trans p := rfl
-theorem inv_def : p⁻¹ = p.symm := rfl
+theorem one_def : (1 : FundamentalGroup X x) = .of (.refl x) := rfl
+theorem mul_def : p * q = .of (q.asHom.trans p.asHom) := rfl
+theorem inv_def : p⁻¹ = .of p.asHom.symm := rfl
 
 /-- Get an isomorphism between the fundamental groups at two points given a path -/
 noncomputable def fundamentalGroupMulEquivOfPath (p : Path x₀ x₁) :
@@ -58,7 +54,7 @@ noncomputable def fundamentalGroupMulEquivOfPathConnected [PathConnectedSpace X]
 /-- An element of the fundamental group as an arrow in the fundamental groupoid. -/
 abbrev toArrow {x : X} (p : FundamentalGroup X x) :
     FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x :=
-  p
+  p.asHom
 
 /-- An element of the fundamental group as a quotient of homotopic paths. -/
 abbrev toPath {x : X} (p : FundamentalGroup X x) : Path.Homotopic.Quotient x x :=
@@ -68,25 +64,26 @@ abbrev toPath {x : X} (p : FundamentalGroup X x) : Path.Homotopic.Quotient x x :
 abbrev fromArrow {x : X}
     (p : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x) :
     FundamentalGroup X x :=
-  p
+  .of p
 
 /-- An element of the fundamental group, constructed from a quotient of homotopic paths. -/
 abbrev fromPath {x : X} (p : Path.Homotopic.Quotient x x) : FundamentalGroup X x :=
   fromArrow p
 
 /-- The homomorphism between fundamental groups induced by a continuous map. -/
-@[simps!] noncomputable
-def map (f : C(X, Y)) (x : X) : FundamentalGroup X x →* FundamentalGroup Y (f x) :=
+@[simps!] noncomputable def map (f : C(X, Y)) (x : X) :
+    FundamentalGroup X x →* FundamentalGroup Y (f x) :=
   (FundamentalGroupoid.map f).mapEnd _
 
 variable (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
 
 /-- The homomorphism from π₁(X, x) to π₁(Y, y) induced by a continuous map `f` with `f x = y`. -/
 noncomputable def mapOfEq : FundamentalGroup X x →* FundamentalGroup Y y :=
-  (eqToIso <| congr_arg FundamentalGroupoid.mk h).conj.toMonoidHom.comp (map f x)
+  (eqToIso <| congr(FundamentalGroupoid.mk $h)).conj.toMonoidHom.comp (map f x)
 
 theorem mapOfEq_apply (p : FundamentalGroup X x) :
-    mapOfEq f h p = (Path.Homotopic.Quotient.map p f).cast h.symm h.symm :=
-  FundamentalGroupoid.conj_eqToHom ..
+    mapOfEq f h p = .of ((Path.Homotopic.Quotient.map p.asHom f).cast h.symm h.symm) := by
+  ext
+  apply FundamentalGroupoid.conj_eqToHom
 
 end FundamentalGroup

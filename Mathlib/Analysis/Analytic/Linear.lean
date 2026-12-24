@@ -5,7 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.CPolynomialDef
 
 /-!
@@ -25,7 +24,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 open scoped Topology NNReal ENNReal
-open Set Filter Asymptotics
+open Set
 
 namespace ContinuousLinearMap
 
@@ -86,8 +85,8 @@ theorem uncurryBilinear_apply (f : E →L[𝕜] F →L[𝕜] G) (m : Fin 2 → E
   rfl
 
 /-- Formal multilinear series expansion of a bilinear function `f : E →L[𝕜] F →L[𝕜] G`. -/
-noncomputable
-def fpowerSeriesBilinear (f : E →L[𝕜] F →L[𝕜] G) (x : E × F) : FormalMultilinearSeries 𝕜 (E × F) G
+noncomputable def fpowerSeriesBilinear (f : E →L[𝕜] F →L[𝕜] G) (x : E × F) :
+    FormalMultilinearSeries 𝕜 (E × F) G
   | 0 => ContinuousMultilinearMap.uncurry0 𝕜 _ (f x.1 x.2)
   | 1 => (continuousMultilinearCurryFin1 𝕜 (E × F) G).symm (f.deriv₂ x)
   | 2 => f.uncurryBilinear
@@ -159,6 +158,7 @@ lemma analyticWithinAt_id : AnalyticWithinAt 𝕜 (id : E → E) s z :=
   analyticAt_id.analyticWithinAt
 
 /-- `id` is entire -/
+@[fun_prop]
 theorem analyticOnNhd_id : AnalyticOnNhd 𝕜 (fun x : E ↦ x) s :=
   fun _ _ ↦ analyticAt_id
 
