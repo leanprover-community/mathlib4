@@ -28,6 +28,7 @@ public import Mathlib.Tactic.ByContra
 public import Mathlib.Tactic.CancelDenoms
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Cases
+public import Mathlib.Tactic.CasesAll
 public import Mathlib.Tactic.CasesM
 public import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
