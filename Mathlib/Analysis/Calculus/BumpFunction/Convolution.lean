@@ -114,8 +114,7 @@ theorem ae_convolution_tendsto_right_of_locallyIntegrable
     tendsto_nhdsWithin_iff.2 ⟨hφ, Eventually.of_forall (fun i ↦ (φ i).rOut_pos)⟩
   have := (h₀.comp (Besicovitch.tendsto_filterAt μ x₀)).comp hφ'
   apply tendsto_integral_smul_of_tendsto_average_norm_sub (K ^ (Module.finrank ℝ G)) this
-  · filter_upwards with i using
-      hg.integrableOn_isCompact (isCompact_closedBall _ _)
+  · filter_upwards; fun_prop (disch := compactness)
   · apply tendsto_const_nhds.congr (fun i ↦ ?_)
     rw [← integral_neg_eq_self]
     simp only [sub_neg_eq_add, integral_add_left_eq_self, integral_normed]

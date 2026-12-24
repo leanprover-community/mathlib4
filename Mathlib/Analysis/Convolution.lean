@@ -621,7 +621,7 @@ theorem continuousOn_convolution_right_with_param {g : P → G → E'} {s : Set 
     simp +contextual [s', MapsTo]
   have B : ContinuousOn (fun a ↦ ∫ x, L (f x) (g' a x) ∂μ) s' := by
     apply continuousOn_integral_bilinear_of_locally_integrable_of_compact_support L k'_comp A _
-      (hf.integrableOn_isCompact k'_comp)
+      (by fun_prop)
     rintro ⟨p, x⟩ y ⟨hp, hx⟩ hy
     apply hgs p _ hp
     contrapose hy
