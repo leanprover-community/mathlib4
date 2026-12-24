@@ -115,7 +115,7 @@ open scoped Pointwise in
 /-- `μ A + μ B ≤ μ (A * B) + μ singleton` for ordered magma. -/
 @[to_additive /-- `μ A + μ B ≤ μ (A + B) + μ singleton` for ordered add magma.
 This is used to prove `Real.volume_add_volume_le` -/]
-theorem _root_.PartialOrder.measure_add_measure_le_measure_mul_add_iSup [Mul α] [MulLeftMono α]
+theorem measure_add_measure_le_measure_mul_add_iSup [Mul α] [MulLeftMono α]
     [MulRightMono α] (hIic : ∀ x : α, MeasurableSet (Iic x))
     (hl : ∀ a s, μ s ≤ μ ((a * ·) '' s)) (hr : ∀ b s, μ s ≤ μ ((· * b) '' s))
     {A B : Set α} [IsDirectedOrder A] [(atTop : Filter A).IsCountablyGenerated]
