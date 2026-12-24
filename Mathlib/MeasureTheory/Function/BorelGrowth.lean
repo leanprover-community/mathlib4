@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # The Borel Growth Lemma
 
-This file proves Émile Borel's **Growth Lemma**: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and
+This file proves Émile Borel's *Growth Lemma*: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and
 satisfies `0 ≤ S a`, then
 
 `∀ᶠ r in volume.cofinite ⊓ atTop, S (r + (S r)⁻¹) ≤ 2 * S r`.
@@ -26,9 +26,9 @@ regularity assumption on `S`.
 
 ## References
 
-- Lemma 2.4 in [Hayman, *Meromorphic functions*][MR164038].
+* Lemma 2.4 in {cite "hayman1964"}[Hayman, _Meromorphic functions_].
 
-- Lemma 3.7 in Section VI.3 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677]
+* Lemma 3.7 in Section VI.3 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section
@@ -122,7 +122,7 @@ private theorem MonotoneOn.eventually_le_two_mul' {S : ℝ → ℝ} {a : ℝ}
   exact h₃r ⟨h₄r, not_le.1 h₅⟩
 
 /--
-**Borel's Growth Lemma**: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and is non-negative at `a`, then
+*Borel's Growth Lemma*: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and is non-negative at `a`, then
 the inequality `S (r + (S r)⁻¹) ≤ 2 * S r` holds for all sufficiently large `r` outside a set of
 finite Lebesgue measure.
 -/

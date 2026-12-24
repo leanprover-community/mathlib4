@@ -13,7 +13,7 @@ public import Mathlib.Init
 # A rudimentary export format
 
 Adapted from
-<https://github.com/leanprover-community/lean/blob/master/doc/export_format.md>
+{url}`https://github.com/leanprover-community/lean/blob/master/doc/export_format.md`
 with support for Lean 4 kernel primitives.
 -/
 
@@ -145,6 +145,7 @@ partial def exportExpr (E : Expr) : ExportM Nat := do
       IO.println s!"{i} #EP {← exportExpr e₁} {← exportExpr e₂} {← exportExpr e₃}"; pure i
     | .lit (.natVal n) => let i ← alloc E; IO.println s!"{i} #EN {n}"; pure i
     | .lit (.strVal s) => let i ← alloc E; IO.println s!"{i} #ET {s}"; pure i
+    | .lit (.byteArrayVal _) => throwError "byte array literals are not supported by this exporter"
     | .mdata _ _ => unreachable!
     | .proj n k e =>
       let i ← alloc E; IO.println s!"{i} #EJ {← exportName n} {k} {← exportExpr e}"; pure i
