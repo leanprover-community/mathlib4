@@ -395,7 +395,7 @@ private theorem isJacobsonRing_polynomial_of_domain (R : Type*) [CommRing R] [Is
     let P' := P.comap (C : R →+* R[X])
     have : P'.IsPrime := comap_isPrime P C
     have hR' : IsJacobsonRing (R ⧸ P') := by infer_instance
-    obtain ⟨p, pP, p0⟩ := exists_ne_zero_mem_of_ne_bot Pb hP
+    obtain ⟨p, pP, p0⟩ := exists_mem_map_mk_comap_C_ne_zero_of_ne_bot Pb hP
     let x := (Polynomial.map (Ideal.Quotient.mk P') p).leadingCoeff
     have hx : x ≠ 0 := by rwa [Ne, leadingCoeff_eq_zero]
     let φ : R ⧸ P' →+* R[X] ⧸ P := Ideal.quotientMap P (C : R →+* R[X]) le_rfl
@@ -432,7 +432,7 @@ theorem isJacobsonRing_polynomial_of_isJacobsonRing (hR : IsJacobsonRing R) :
     refine le_antisymm ?_ le_jacobson
     exact le_trans (le_sup_of_le_left le_rfl) (le_trans (le_of_eq h) (sup_le le_rfl hi'))
   apply isJacobsonRing_polynomial_of_domain R' J
-  exact eq_zero_of_polynomial_mem_map_range I
+  exact eq_zero_of_C_mem_map_mapRingHom_rangeRestrict_mk_comp_C I
 
 theorem isJacobsonRing_polynomial_iff_isJacobsonRing : IsJacobsonRing R[X] ↔ IsJacobsonRing R := by
   refine ⟨?_, isJacobsonRing_polynomial_of_isJacobsonRing⟩
@@ -499,7 +499,7 @@ private theorem quotient_mk_comp_C_isIntegral_of_jacobson' [Nontrivial R] (hR : 
     ((Ideal.Quotient.mk P).comp C : R →+* R[X] ⧸ P).IsIntegral := by
   refine (isIntegral_quotientMap_iff _).mp ?_
   let P' : Ideal R := P.comap C
-  obtain ⟨pX, hpX, hp0⟩ := exists_ne_zero_mem_of_ne_bot
+  obtain ⟨pX, hpX, hp0⟩ := exists_mem_map_mk_comap_C_ne_zero_of_ne_bot
     (ne_of_lt (bot_lt_of_maximal P (Polynomial.not_isField R))).symm hP'
   let a : R ⧸ P' := (pX.map (Ideal.Quotient.mk P')).leadingCoeff
   let M : Submonoid (R ⧸ P') := Submonoid.powers a
@@ -546,8 +546,8 @@ theorem quotient_mk_comp_C_isIntegral_of_isJacobsonRing :
     refine fun p hp => mem_ideal_of_coeff_mem_ideal P p fun n => Quotient.eq_zero_iff_mem.mp ?_
     simpa [f] using congr($(hp).coeff n)
   refine RingHom.IsIntegral.tower_bot
-    (T := (R ⧸ comap C P)[X] ⧸ _) _ _ (injective_quotient_le_comap_map P) ?_
-  rw [← quotient_mk_maps_eq]
+    (T := (R ⧸ comap C P)[X] ⧸ _) _ _ (quotientMap_map_mapRingHom_mk_comap_C_injective P) ?_
+  rw [← Quotient.mk_map_mapRingHom_mk_comap_C_comp_C_comp_mk_comap_C]
   refine ((Ideal.Quotient.mk P').isIntegral_of_surjective Quotient.mk_surjective).trans _ _ ?_
   have : IsMaximal (Ideal.map (mapRingHom (Ideal.Quotient.mk (comap C P))) P) :=
     Or.recOn (map_eq_top_or_isMaximal_of_surjective f hf hP)

@@ -28,6 +28,23 @@ open Polynomial Submodule
 
 open scoped Pointwise
 
+/-- This technical lemma asserts the existence of a polynomial `p` in an ideal `P ⊂ R[x]`
+that is non-zero in the quotient `R / (P ∩ R) [x]`.  The assumptions are equivalent to
+`P ≠ 0` and `P ∩ R = (0)`.
+-/
+theorem Polynomial.exists_mem_map_mk_comap_C_ne_zero_of_ne_bot {R : Type*} [CommRing R]
+    {P : Ideal R[X]} (Pb : P ≠ ⊥) (hP : ∀ x : R, C x ∈ P → x = 0) :
+    ∃ p : R[X], p ∈ P ∧ Polynomial.map (Ideal.Quotient.mk (P.comap (C : R →+* R[X]))) p ≠ 0 := by
+  obtain ⟨m, hm⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr Pb)
+  refine ⟨m, Submodule.coe_mem m, fun pp0 => hm (Submodule.coe_eq_zero.mp ?_)⟩
+  refine
+    (injective_iff_map_eq_zero (Polynomial.mapRingHom (Ideal.Quotient.mk
+      (P.comap (C : R →+* R[X]))))).mp
+      ?_ _ pp0
+  refine map_injective _ ((RingHom.injective_iff_ker_eq_bot (Ideal.Quotient.mk (P.comap C))).mpr ?_)
+  rw [Ideal.mk_ker]
+  exact (Submodule.eq_bot_iff _).mpr fun x hx => hP x (Ideal.mem_comap.mp hx)
+
 namespace Ideal
 
 section
@@ -65,7 +82,7 @@ theorem exists_coeff_ne_zero_mem_comap_of_non_zero_divisor_root_mem {r : S}
 `R[x]/P → (R / (P ∩ R))[x] / (P / (P ∩ R))`
 is injective.
 -/
-theorem injective_quotient_le_comap_map (P : Ideal R[X]) :
+theorem quotientMap_map_mapRingHom_mk_comap_C_injective (P : Ideal R[X]) :
     Function.Injective <|
       Ideal.quotientMap
         (Ideal.map (Polynomial.mapRingHom (Quotient.mk (P.comap (C : R →+* R[X])))) P)
@@ -77,16 +94,20 @@ theorem injective_quotient_le_comap_map (P : Ideal R[X]) :
   refine fun p hp ↦ Polynomial.mem_ideal_of_coeff_mem_ideal P p fun n ↦ ?_
   simpa [Quotient.eq_zero_iff_mem] using congr($(hp).coeff n)
 
+@[deprecated (since := "2026-12-23")]
+alias injective_quotient_le_comap_map := quotientMap_map_mapRingHom_mk_comap_C_injective
+
 /-- The identity in this lemma asserts that the "obvious" square
 ```
     R    → (R / (P ∩ R))
     ↓          ↓
 R[x] / P → (R / (P ∩ R))[x] / (P / (P ∩ R))
 ```
-commutes.  It is used, for instance, in the proof of `quotient_mk_comp_C_is_integral_of_jacobson`,
-in the file `Mathlib/RingTheory/Jacobson/Polynomial.lean`.
+commutes.  It is used, for instance, in the proof of
+`Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing`, in the file
+`Mathlib/RingTheory/Jacobson/Ring.lean`.
 -/
-theorem quotient_mk_maps_eq (P : Ideal R[X]) :
+theorem Quotient.mk_map_mapRingHom_mk_comap_C_comp_C_comp_mk_comap_C (P : Ideal R[X]) :
     ((Quotient.mk (map (mapRingHom (Quotient.mk (P.comap (C : R →+* R[X])))) P)).comp C).comp
         (Quotient.mk (P.comap (C : R →+* R[X]))) =
       (Ideal.quotientMap (map (mapRingHom (Quotient.mk (P.comap (C : R →+* R[X])))) P)
@@ -95,24 +116,14 @@ theorem quotient_mk_maps_eq (P : Ideal R[X]) :
   ext
   simp_rw [RingHom.coe_comp, Function.comp_apply, quotientMap_mk, coe_mapRingHom, map_C]
 
-/-- This technical lemma asserts the existence of a polynomial `p` in an ideal `P ⊂ R[x]`
-that is non-zero in the quotient `R / (P ∩ R) [x]`.  The assumptions are equivalent to
-`P ≠ 0` and `P ∩ R = (0)`.
--/
-theorem exists_ne_zero_mem_of_ne_bot {P : Ideal R[X]} (Pb : P ≠ ⊥) (hP : ∀ x : R, C x ∈ P → x = 0) :
-    ∃ p : R[X], p ∈ P ∧ Polynomial.map (Quotient.mk (P.comap (C : R →+* R[X]))) p ≠ 0 := by
-  obtain ⟨m, hm⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr Pb)
-  refine ⟨m, Submodule.coe_mem m, fun pp0 => hm (Submodule.coe_eq_zero.mp ?_)⟩
-  refine
-    (injective_iff_map_eq_zero (Polynomial.mapRingHom (Ideal.Quotient.mk
-      (P.comap (C : R →+* R[X]))))).mp
-      ?_ _ pp0
-  refine map_injective _ ((RingHom.injective_iff_ker_eq_bot (Ideal.Quotient.mk (P.comap C))).mpr ?_)
-  rw [mk_ker]
-  exact (Submodule.eq_bot_iff _).mpr fun x hx => hP x (mem_comap.mp hx)
+@[deprecated (since := "2026-12-23")]
+alias quotient_mk_maps_eq := Quotient.mk_map_mapRingHom_mk_comap_C_comp_C_comp_mk_comap_C
+
+@[deprecated (since := "2026-12-23")]
+alias exists_ne_zero_mem_of_ne_bot := Polynomial.exists_mem_map_mk_comap_C_ne_zero_of_ne_bot
 
 @[deprecated (since := "2026-10-13")]
-alias exists_nonzero_mem_of_ne_bot := exists_ne_zero_mem_of_ne_bot
+alias exists_nonzero_mem_of_ne_bot := Polynomial.exists_mem_map_mk_comap_C_ne_zero_of_ne_bot
 
 end
 

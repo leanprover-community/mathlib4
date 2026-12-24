@@ -150,10 +150,39 @@ theorem quotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
   apply (quotientEquivQuotientPolynomial I).symm.injective
   rw [RingEquiv.symm_apply_apply, quotientEquivQuotientPolynomial_symm_mk]
 
-/-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
-theorem isDomain_map_C_quotient {P : Ideal R} (_ : P.IsPrime) :
-    IsDomain (R[X] ⧸ (P.map (C : R →+* R[X]) : Ideal R[X])) :=
-  MulEquiv.isDomain (Polynomial (R ⧸ P)) (quotientEquivQuotientPolynomial P).symm
+/-- Given any ring `R` and an ideal `I` of `R[X]`, we get a map `R → R[x] → R[x]/I`.
+  If we let `R` be the image of `R` in `R[x]/I` then we also have a map `R[x] → R'[x]`.
+  In particular we can map `I` across this map, to get `I'` and a new map `R' → R'[x] → R'[x]/I`.
+  This theorem shows `I'` will not contain any non-zero constant polynomials. -/
+theorem eq_zero_of_C_mem_map_mapRingHom_rangeRestrict_mk_comp_C
+    (I : Ideal R[X]) (x : ((Ideal.Quotient.mk I).comp C).range)
+    (hx : C x ∈ I.map (mapRingHom ((Ideal.Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
+  let i := ((Ideal.Quotient.mk I).comp C).rangeRestrict
+  have hi' : RingHom.ker (Polynomial.mapRingHom i) ≤ I := by
+    refine fun f hf => mem_ideal_of_coeff_mem_ideal I f fun n => ?_
+    rw [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
+    rw [RingHom.mem_ker, coe_mapRingHom] at hf
+    replace hf := congr($(hf).coeff n)
+    simp only [coeff_map, coeff_zero] at hf
+    rwa [Subtype.ext_iff, RingHom.coe_rangeRestrict] at hf
+  obtain ⟨x, hx'⟩ := x
+  obtain ⟨y, rfl⟩ := RingHom.mem_range.1 hx'
+  refine Subtype.ext ?_
+  simp only [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem, ZeroMemClass.coe_zero]
+  suffices C (i y) ∈ I.map (mapRingHom i) by
+    obtain ⟨f, hf⟩ := Ideal.mem_image_of_mem_map_of_surjective (Polynomial.mapRingHom i)
+      (Polynomial.map_surjective _
+        (RingHom.rangeRestrict_surjective ((Ideal.Quotient.mk I).comp C))) this
+    refine sub_add_cancel (C y) f ▸ I.add_mem (hi' ?_ : C y - f ∈ I) hf.1
+    rw [RingHom.mem_ker, map_sub, hf.2, sub_eq_zero, coe_mapRingHom, map_C]
+  exact hx
+
+/-- Given a domain `R`, if `R[X]` is a principal ideal ring, then `R` is a field. -/
+lemma isField_of_isPrincipalIdealRing [IsDomain R] [IsPrincipalIdealRing R[X]] :
+    IsField R := by
+  apply (quotientSpanXSubCAlgEquiv 0).symm.toMulEquiv.isField
+  rw [← Ideal.Quotient.maximal_ideal_iff_isField_quotient]
+  exact PrincipalIdealRing.isMaximal_of_irreducible (irreducible_X_sub_C 0)
 
 end Polynomial
 
@@ -179,40 +208,18 @@ alias polynomialQuotientEquivQuotientPolynomial_symm_mk :=
 alias polynomialQuotientEquivQuotientPolynomial_map_mk :=
   Polynomial.quotientEquivQuotientPolynomial_map_mk
 
-@[deprecated (since := "2026-12-17")]
-alias isDomain_map_C_quotient := Polynomial.isDomain_map_C_quotient
+/-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
+@[deprecated "This is now found by instance inference" (since := "2026-12-23")]
+theorem isDomain_map_C_quotient {P : Ideal R} (_ : P.IsPrime) :
+    IsDomain (R[X] ⧸ (P.map (C : R →+* R[X]) : Ideal R[X])) :=
+  MulEquiv.isDomain (Polynomial (R ⧸ P)) (quotientEquivQuotientPolynomial P).symm
 
-/-- Given any ring `R` and an ideal `I` of `R[X]`, we get a map `R → R[x] → R[x]/I`.
-  If we let `R` be the image of `R` in `R[x]/I` then we also have a map `R[x] → R'[x]`.
-  In particular we can map `I` across this map, to get `I'` and a new map `R' → R'[x] → R'[x]/I`.
-  This theorem shows `I'` will not contain any non-zero constant polynomials. -/
-theorem eq_zero_of_polynomial_mem_map_range (I : Ideal R[X]) (x : ((Quotient.mk I).comp C).range)
-    (hx : C x ∈ I.map (Polynomial.mapRingHom ((Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
-  let i := ((Quotient.mk I).comp C).rangeRestrict
-  have hi' : RingHom.ker (Polynomial.mapRingHom i) ≤ I := by
-    refine fun f hf => Polynomial.mem_ideal_of_coeff_mem_ideal I f fun n => ?_
-    rw [mem_comap, ← Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
-    rw [RingHom.mem_ker, coe_mapRingHom] at hf
-    replace hf := congr($(hf).coeff n)
-    simp only [coeff_map, coeff_zero] at hf
-    rwa [Subtype.ext_iff, RingHom.coe_rangeRestrict] at hf
-  obtain ⟨x, hx'⟩ := x
-  obtain ⟨y, rfl⟩ := RingHom.mem_range.1 hx'
-  refine Subtype.ext ?_
-  simp only [RingHom.comp_apply, Quotient.eq_zero_iff_mem, ZeroMemClass.coe_zero]
-  suffices C (i y) ∈ I.map (Polynomial.mapRingHom i) by
-    obtain ⟨f, hf⟩ := mem_image_of_mem_map_of_surjective (Polynomial.mapRingHom i)
-      (Polynomial.map_surjective _ (RingHom.rangeRestrict_surjective ((Quotient.mk I).comp C))) this
-    refine sub_add_cancel (C y) f ▸ I.add_mem (hi' ?_ : C y - f ∈ I) hf.1
-    rw [RingHom.mem_ker, map_sub, hf.2, sub_eq_zero, coe_mapRingHom, map_C]
-  exact hx
+@[deprecated (since := "2026-12-23")]
+alias eq_zero_of_polynomial_mem_map_range :=
+  Polynomial.eq_zero_of_C_mem_map_mapRingHom_rangeRestrict_mk_comp_C
 
-/-- Given a domain `R`, if `R[X]` is a principal ideal ring, then `R` is a field. -/
-lemma IsField.of_isPrincipalIdealRing_polynomial [IsDomain R] [IsPrincipalIdealRing R[X]] :
-    IsField R := by
-  apply (quotientSpanXSubCAlgEquiv 0).symm.toMulEquiv.isField
-  rw [← Quotient.maximal_ideal_iff_isField_quotient]
-  exact PrincipalIdealRing.isMaximal_of_irreducible (irreducible_X_sub_C 0)
+@[deprecated (since := "2026-12-23")]
+alias IsField.of_isPrincipalIdealRing_polynomial := Polynomial.isField_of_isPrincipalIdealRing
 
 end Ideal
 

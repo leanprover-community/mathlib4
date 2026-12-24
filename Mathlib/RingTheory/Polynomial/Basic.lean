@@ -265,6 +265,14 @@ section Ring
 
 variable [Ring R]
 
+/-- The only constant in a maximal ideal over a field is `0`. -/
+theorem eq_zero_of_C_mem_of_isMaximal (hR : IsField R) (I : Ideal R[X]) [hI : I.IsMaximal]
+    (x : R) (hx : C x ∈ I) : x = 0 := by
+  refine Classical.by_contradiction fun hx0 => hI.ne_top ((Ideal.eq_top_iff_one I).2 ?_)
+  obtain ⟨y, hy⟩ := hR.mul_inv_cancel hx0
+  convert I.mul_mem_left (C y) hx
+  rw [← C.map_mul, hR.mul_comm y x, hy, map_one]
+
 /-- Given a polynomial, return the polynomial whose coefficients are in
 the ring closure of the original coefficients. -/
 def restriction (p : R[X]) : Polynomial (Subring.closure (↑p.coeffs : Set R)) :=
@@ -619,13 +627,8 @@ theorem _root_.Polynomial.not_isField : ¬IsField R[X] := by
 @[deprecated (since := "2026-08-01")]
 alias polynomial_not_isField := Polynomial.not_isField
 
-/-- The only constant in a maximal ideal over a field is `0`. -/
-theorem eq_zero_of_constant_mem_of_maximal (hR : IsField R) (I : Ideal R[X]) [hI : I.IsMaximal]
-    (x : R) (hx : C x ∈ I) : x = 0 := by
-  refine Classical.by_contradiction fun hx0 => hI.ne_top ((eq_top_iff_one I).2 ?_)
-  obtain ⟨y, hy⟩ := hR.mul_inv_cancel hx0
-  convert I.mul_mem_left (C y) hx
-  rw [← C.map_mul, hR.mul_comm y x, hy, map_one]
+@[deprecated (since := "2026-12-23")]
+alias eq_zero_of_constant_mem_of_maximal := Polynomial.eq_zero_of_C_mem_of_isMaximal
 
 end Ring
 
