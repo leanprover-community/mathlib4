@@ -24,7 +24,6 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace Polynomial
@@ -115,6 +114,15 @@ theorem eq_zero_of_hasseDeriv_eq_zero (f : R[X]) (r : R)
   rw [← taylor_eq_zero r]
   ext k
   rw [taylor_coeff, h, coeff_zero]
+
+theorem coeff_taylor_eq_of_natDegree_le {n : ℕ} (h : f.natDegree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  grind [coeff_taylor_natDegree, leadingCoeff, coeff_eq_zero_of_natDegree_lt, natDegree_taylor]
+
+theorem coeff_taylor_eq_of_degree_le {n : ℕ} (h : f.degree ≤ n) :
+    ((taylor r) f).coeff n = f.coeff n := by
+  rw [← natDegree_le_iff_degree_le] at h
+  exact coeff_taylor_eq_of_natDegree_le r f h
 
 @[simp] lemma map_taylor {R S : Type*} [Semiring R] [Semiring S] (p : R[X]) (r : R) (f : R →+* S) :
     (p.taylor r).map f = (p.map f).taylor (f r) := by
