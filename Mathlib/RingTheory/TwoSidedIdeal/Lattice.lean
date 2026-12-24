@@ -3,12 +3,15 @@ Copyright (c) 2024 Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jujian Zhang
 -/
+module
 
-import Mathlib.RingTheory.TwoSidedIdeal.Basic
+public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 
 /-!
 # The complete lattice structure on two-sided ideals
 -/
+
+public section
 
 namespace TwoSidedIdeal
 
@@ -16,7 +19,7 @@ variable (R : Type*) [NonUnitalNonAssocRing R]
 
 instance : SemilatticeSup (TwoSidedIdeal R) where
   sup I J := { ringCon := I.ringCon ⊔ J.ringCon }
-  le_sup_left I J :=  by rw [ringCon_le_iff]; exact le_sup_left
+  le_sup_left I J := by rw [ringCon_le_iff]; exact le_sup_left
   le_sup_right I J := by rw [ringCon_le_iff]; exact le_sup_right
   sup_le I J K h1 h2 := by rw [ringCon_le_iff] at h1 h2 ⊢; exact sup_le h1 h2
 
@@ -79,8 +82,7 @@ lemma iSup_ringCon {ι : Type*} (I : ι → TwoSidedIdeal R) :
   simp only [iSup, sSup_ringCon]; congr; ext; simp
 
 instance : CompleteSemilatticeSup (TwoSidedIdeal R) where
-  sSup_le s I h := by simp_rw [ringCon_le_iff] at h ⊢; exact sSup_le <| by aesop
-  le_sSup s I hI := by rw [ringCon_le_iff]; exact le_sSup <| by aesop
+  isLUB_sSup _ := .of_image ringCon_le_iff.symm (isLUB_sSup _)
 
 instance : InfSet (TwoSidedIdeal R) where
   sInf s := { ringCon := sInf <| TwoSidedIdeal.ringCon '' s }
@@ -93,8 +95,7 @@ lemma iInf_ringCon {ι : Type*} (I : ι → TwoSidedIdeal R) :
   simp only [iInf, sInf_ringCon]; congr!; ext; simp
 
 instance : CompleteSemilatticeInf (TwoSidedIdeal R) where
-  le_sInf s I h := by simp_rw [ringCon_le_iff] at h ⊢; exact le_sInf <| by aesop
-  sInf_le s I hI := by rw [ringCon_le_iff]; exact sInf_le <| by aesop
+  isGLB_sInf _ := .of_image ringCon_le_iff.symm (isGLB_sInf _)
 
 lemma mem_iInf {ι : Type*} {I : ι → TwoSidedIdeal R} {x : R} :
     x ∈ iInf I ↔ ∀ i, x ∈ I i :=
@@ -110,7 +111,7 @@ instance : Top (TwoSidedIdeal R) where
 lemma top_ringCon : (⊤ : TwoSidedIdeal R).ringCon = ⊤ := rfl
 
 @[simp]
-lemma mem_top {x : R} : x ∈ (⊤: TwoSidedIdeal R) := trivial
+lemma mem_top {x : R} : x ∈ (⊤ : TwoSidedIdeal R) := trivial
 
 instance : Bot (TwoSidedIdeal R) where
   bot := { ringCon := ⊥ }
@@ -135,10 +136,41 @@ lemma coe_bot : ((⊥ : TwoSidedIdeal R) : Set R) = {0} := rfl
 @[simp]
 lemma coe_top : ((⊤ : TwoSidedIdeal R) : Set R) = Set.univ := rfl
 
+@[simp] lemma ringCon_eq_top {I : TwoSidedIdeal R} : I.ringCon = ⊤ ↔ I = ⊤ := by
+  rw [← top_ringCon, ringCon_inj]
+
+@[simp] lemma ringCon_eq_bot {I : TwoSidedIdeal R} : I.ringCon = ⊥ ↔ I = ⊥ := by
+  rw [← bot_ringCon, ringCon_inj]
+
 lemma one_mem_iff {R : Type*} [NonAssocRing R] (I : TwoSidedIdeal R) :
     (1 : R) ∈ I ↔ I = ⊤ :=
   ⟨fun h => eq_top_iff.2 fun x _ => by simpa using I.mul_mem_left x _ h, fun h ↦ h.symm ▸ trivial⟩
 
 alias ⟨eq_top, one_mem⟩ := one_mem_iff
+
+section NonUnitalNonAssocRing
+variable {R : Type*} [NonUnitalNonAssocRing R] {I : TwoSidedIdeal R}
+
+@[simp] lemma ofRingCon_top : ofRingCon (⊤ : RingCon R) = ⊤ := rfl
+@[simp] lemma ofRingCon_bot : ofRingCon (⊥ : RingCon R) = ⊥ := rfl
+
+@[simp] lemma coe_eq_univ : (I : Set R) = .univ ↔ I = ⊤ := by
+  rw [← coe_top, SetLike.coe_set_eq]
+
+@[simp] lemma op_top : (⊤ : TwoSidedIdeal R).op = ⊤ := by ext; simp
+@[simp] lemma op_bot : (⊥ : TwoSidedIdeal R).op = ⊥ := by ext; simp
+@[simp] lemma unop_top : (⊤ : TwoSidedIdeal Rᵐᵒᵖ).unop = ⊤ := by ext; simp
+@[simp] lemma unop_bot : (⊥ : TwoSidedIdeal Rᵐᵒᵖ).unop = ⊥ := by ext; simp
+
+@[simp] lemma op_eq_top : I.op = ⊤ ↔ I = ⊤ := by rw [← op_top, op_inj]
+@[simp] lemma op_eq_bot : I.op = ⊥ ↔ I = ⊥ := by rw [← op_bot, op_inj]
+
+@[simp] lemma unop_eq_top {I : TwoSidedIdeal Rᵐᵒᵖ} : I.unop = ⊤ ↔ I = ⊤ := by
+  rw [← unop_top, unop_inj]
+
+@[simp] lemma unop_eq_bot {I : TwoSidedIdeal Rᵐᵒᵖ} : I.unop = ⊥ ↔ I = ⊥ := by
+  rw [← unop_bot, unop_inj]
+
+end NonUnitalNonAssocRing
 
 end TwoSidedIdeal

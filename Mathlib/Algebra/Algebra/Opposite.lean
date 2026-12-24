@@ -3,9 +3,9 @@ Copyright (c) 2023 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.Algebra.Algebra.Equiv
-import Mathlib.Algebra.Module.Opposite
-import Mathlib.Algebra.Ring.Opposite
+module
+
+public import Mathlib.Algebra.Algebra.Equiv
 
 /-!
 # Algebra structures on the multiplicative opposite
@@ -24,6 +24,7 @@ import Mathlib.Algebra.Ring.Opposite
 * `AlgEquiv.opComm`: swap which side of an isomorphism lies in the opposite algebra.
 -/
 
+@[expose] public section
 
 variable {R S A B : Type*}
 
@@ -37,11 +38,12 @@ variable [IsScalarTower R S A]
 
 namespace MulOpposite
 
+set_option backward.isDefEq.respectTransparency false in
 instance instAlgebra : Algebra R Aᵐᵒᵖ where
   algebraMap := (algebraMap R A).toOpposite fun _ _ => Algebra.commutes _ _
   smul_def' c x := unop_injective <| by
-    simp only [unop_smul, RingHom.toOpposite_apply, Function.comp_apply, unop_mul, op_mul,
-      Algebra.smul_def, Algebra.commutes, op_unop, unop_op]
+    simp only [unop_smul, RingHom.toOpposite_apply, Function.comp_apply, unop_mul,
+      Algebra.smul_def, Algebra.commutes, unop_op]
   commutes' r := MulOpposite.rec' fun x => by
     simp only [RingHom.toOpposite_apply, Function.comp_apply, ← op_mul, Algebra.commutes]
 
@@ -52,13 +54,13 @@ theorem algebraMap_apply (c : R) : algebraMap R Aᵐᵒᵖ c = op (algebraMap R 
 end MulOpposite
 
 namespace AlgEquiv
-variable (R A)
+variable (R A : Type*) [Add A] [Mul A] [SMul R A]
 
 /-- An algebra is isomorphic to the opposite of its opposite. -/
 @[simps!]
 def opOp : A ≃ₐ[R] Aᵐᵒᵖᵐᵒᵖ where
   __ := RingEquiv.opOp A
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 @[simp] theorem toRingEquiv_opOp : (opOp R A : A ≃+* Aᵐᵒᵖᵐᵒᵖ) = RingEquiv.opOp A := rfl
 
@@ -82,7 +84,7 @@ theorem toLinearMap_fromOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x
 
 @[simp]
 theorem toRingHom_fromOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) (f y)) :
-    (f.fromOpposite hf : Aᵐᵒᵖ →+* B) = (f : A →+* B).fromOpposite hf :=
+    (f.fromOpposite hf).toRingHom = f.toRingHom.fromOpposite hf :=
   rfl
 
 /--
@@ -101,7 +103,7 @@ theorem toLinearMap_toOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) 
 
 @[simp]
 theorem toRingHom_toOpposite (f : A →ₐ[R] B) (hf : ∀ x y, Commute (f x) (f y)) :
-    (f.toOpposite hf : A →+* Bᵐᵒᵖ) = (f : A →+* B).toOpposite hf :=
+    (f.toOpposite hf).toRingHom = f.toRingHom.toOpposite hf :=
   rfl
 
 /-- An algebra hom `A →ₐ[R] B` can equivalently be viewed as an algebra hom `Aᵐᵒᵖ →ₐ[R] Bᵐᵒᵖ`.
@@ -110,8 +112,6 @@ This is the action of the (fully faithful) `ᵐᵒᵖ`-functor on morphisms. -/
 protected def op : (A →ₐ[R] B) ≃ (Aᵐᵒᵖ →ₐ[R] Bᵐᵒᵖ) where
   toFun f := { RingHom.op f.toRingHom with commutes' := fun r => unop_injective <| f.commutes r }
   invFun f := { RingHom.unop f.toRingHom with commutes' := fun r => op_injective <| f.commutes r }
-  left_inv _f := AlgHom.ext fun _a => rfl
-  right_inv _f := AlgHom.ext fun _a => rfl
 
 theorem toRingHom_op (f : A →ₐ[R] B) : f.op.toRingHom = RingHom.op f.toRingHom :=
   rfl
@@ -130,21 +130,24 @@ def opComm : (A →ₐ[R] Bᵐᵒᵖ) ≃ (Aᵐᵒᵖ →ₐ[R] B) :=
 end AlgHom
 
 namespace AlgEquiv
+variable {R A B : Type*} [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- An algebra iso `A ≃ₐ[R] B` can equivalently be viewed as an algebra iso `Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ`.
 This is the action of the (fully faithful) `ᵐᵒᵖ`-functor on morphisms. -/
 @[simps!]
 def op : (A ≃ₐ[R] B) ≃ Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ where
   toFun f :=
-    { RingEquiv.op f.toRingEquiv with
-      commutes' := fun r => MulOpposite.unop_injective <| f.commutes r }
+    { __ := RingEquiv.op f.toRingEquiv
+      map_smul' := by simp }
   invFun f :=
-    { RingEquiv.unop f.toRingEquiv with
-      commutes' := fun r => MulOpposite.op_injective <| f.commutes r }
-  left_inv _f := AlgEquiv.ext fun _a => rfl
-  right_inv _f := AlgEquiv.ext fun _a => rfl
+    { __ := RingEquiv.unop f.toRingEquiv
+      map_smul' := by simp }
 
-theorem toAlgHom_op (f : A ≃ₐ[R] B) :
+theorem toAlgHom_op {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A]
+    [Algebra R B] (f : A ≃ₐ[R] B) :
     (AlgEquiv.op f).toAlgHom = AlgHom.op f.toAlgHom :=
   rfl
 
@@ -155,49 +158,59 @@ theorem toRingEquiv_op (f : A ≃ₐ[R] B) :
 /-- The 'unopposite' of an algebra iso `Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ`. Inverse to `AlgEquiv.op`. -/
 abbrev unop : (Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ) ≃ A ≃ₐ[R] B := AlgEquiv.op.symm
 
-theorem toAlgHom_unop (f : Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ) : f.unop.toAlgHom = AlgHom.unop f.toAlgHom :=
+theorem toAlgHom_unop {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A]
+    [Algebra R B] (f : Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ) : f.unop.toAlgHom = AlgHom.unop f.toAlgHom :=
   rfl
 
 theorem toRingEquiv_unop (f : Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ) :
     (AlgEquiv.unop f).toRingEquiv = RingEquiv.unop f.toRingEquiv :=
   rfl
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Swap the `ᵐᵒᵖ` on an algebra isomorphism to the opposite side. -/
 @[simps!]
 def opComm : (A ≃ₐ[R] Bᵐᵒᵖ) ≃ (Aᵐᵒᵖ ≃ₐ[R] B) :=
   AlgEquiv.op.trans <| AlgEquiv.refl.equivCongr (opOp R B).symm
 
-variable (R S)
+section ModuleEnd
+variable (R : Type*) {A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
 /-- The canonical algebra isomorphism from `Aᵐᵒᵖ` to `Module.End A A` induced by the right
 multiplication. -/
-@[simps!] def moduleEndSelf : Aᵐᵒᵖ ≃ₐ[R] Module.End A A where
-  __ := RingEquiv.moduleEndSelf A
-  commutes' _ := by ext; simp [Algebra.algebraMap_eq_smul_one]
+@[simps!] def moduleEndSelf : Aᵐᵒᵖ ≃ₐ[R] Module.End A A :=
+  .ofCommutes (RingEquiv.moduleEndSelf A)
+    fun _ ↦ by ext; simp [Algebra.algebraMap_eq_smul_one]
 
 /-- The canonical algebra isomorphism from `A` to `Module.End Aᵐᵒᵖ A` induced by the left
 multiplication. -/
-@[simps!] def moduleEndSelfOp : A ≃ₐ[R] Module.End Aᵐᵒᵖ A where
-  __ := RingEquiv.moduleEndSelfOp A
-  commutes' _ := by ext; simp [Algebra.algebraMap_eq_smul_one]
+@[simps!] def moduleEndSelfOp : A ≃ₐ[R] Module.End Aᵐᵒᵖ A :=
+  .ofCommutes (RingEquiv.moduleEndSelfOp A)
+    fun _ ↦ by ext; simp [Algebra.algebraMap_eq_smul_one]
+
+end ModuleEnd
 
 end AlgEquiv
 
 end Semiring
 
 section CommSemiring
-variable (R A) [CommSemiring R] [CommSemiring A] [Algebra R A]
+variable [NonUnitalCommSemiring A] [SMul R A]
 
 namespace AlgEquiv
 
+variable (R A) in
 /-- A commutative algebra is isomorphic to its opposite. -/
 @[simps!]
 def toOpposite : A ≃ₐ[R] Aᵐᵒᵖ where
   __ := RingEquiv.toOpposite A
-  commutes' _r := rfl
+  map_smul' := by simp
 
 @[simp] lemma toRingEquiv_toOpposite : (toOpposite R A : A ≃+* Aᵐᵒᵖ) = RingEquiv.toOpposite A := rfl
-@[simp] lemma toLinearEquiv_toOpposite : toLinearEquiv (toOpposite R A) = opLinearEquiv R := rfl
+
+@[simp] lemma toLinearEquiv_toOpposite {R : Type*} [Semiring R] [Module R A] :
+    toLinearEquiv (toOpposite R A) = opLinearEquiv R := rfl
 
 end AlgEquiv
 

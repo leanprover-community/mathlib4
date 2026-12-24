@@ -3,8 +3,11 @@ Copyright (c) 2024 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
+module
+
+public import Mathlib.NumberTheory.LSeries.Basic
+
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.NumberTheory.LSeries.Basic
 
 /-!
 # Linearity of the L-series of `f` as a function of `f`
@@ -13,8 +16,10 @@ We show that the `LSeries` of `f : ℕ → ℂ` is a linear function of `f` (ass
 of both L-series when adding two functions).
 -/
 
+public section
+
 /-!
-### Addition
+## Addition
 -/
 
 open LSeries
@@ -30,7 +35,7 @@ lemma LSeries.term_add_apply (f g : ℕ → ℂ) (s : ℂ) (n : ℕ) :
 lemma LSeriesHasSum.add {f g : ℕ → ℂ} {s a b : ℂ} (hf : LSeriesHasSum f s a)
     (hg : LSeriesHasSum g s b) :
     LSeriesHasSum (f + g) s (a + b) := by
-  simpa [LSeriesHasSum, term_add] using HasSum.add hf hg
+  simpa [LSeriesHasSum, term_add] using! HasSum.add hf hg
 
 lemma LSeriesSummable.add {f g : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummable f s)
     (hg : LSeriesSummable g s) :
@@ -43,7 +48,7 @@ lemma LSeries_add {f g : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummable f s) (hg :
   simpa [LSeries, term_add] using hf.tsum_add hg
 
 /-!
-### Negation
+## Negation
 -/
 
 lemma LSeries.term_neg (f : ℕ → ℂ) (s : ℂ) : term (-f) s = -term f s := by
@@ -55,11 +60,11 @@ lemma LSeries.term_neg_apply (f : ℕ → ℂ) (s : ℂ) (n : ℕ) : term (-f) s
 
 lemma LSeriesHasSum.neg {f : ℕ → ℂ} {s a : ℂ} (hf : LSeriesHasSum f s a) :
     LSeriesHasSum (-f) s (-a) := by
-  simpa [LSeriesHasSum, term_neg] using HasSum.neg hf
+  simpa [LSeriesHasSum, term_neg] using! HasSum.neg hf
 
 lemma LSeriesSummable.neg {f : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummable f s) :
     LSeriesSummable (-f) s := by
-  simpa [LSeriesSummable, term_neg] using Summable.neg hf
+  simpa [LSeriesSummable, term_neg] using! Summable.neg hf
 
 @[simp]
 lemma LSeriesSummable.neg_iff {f : ℕ → ℂ} {s : ℂ} :
@@ -71,7 +76,7 @@ lemma LSeries_neg (f : ℕ → ℂ) (s : ℂ) : LSeries (-f) s = -LSeries f s :=
   simp [LSeries, term_neg_apply, tsum_neg]
 
 /-!
-### Subtraction
+## Subtraction
 -/
 
 lemma LSeries.term_sub (f g : ℕ → ℂ) (s : ℂ) : term (f - g) s = term f s - term g s := by
@@ -84,7 +89,7 @@ lemma LSeries.term_sub_apply (f g : ℕ → ℂ) (s : ℂ) (n : ℕ) :
 lemma LSeriesHasSum.sub {f g : ℕ → ℂ} {s a b : ℂ} (hf : LSeriesHasSum f s a)
     (hg : LSeriesHasSum g s b) :
     LSeriesHasSum (f - g) s (a - b) := by
-  simpa [LSeriesHasSum, term_sub] using HasSum.sub hf hg
+  simpa [LSeriesHasSum, term_sub] using! HasSum.sub hf hg
 
 lemma LSeriesSummable.sub {f g : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummable f s)
     (hg : LSeriesSummable g s) :
@@ -97,7 +102,7 @@ lemma LSeries_sub {f g : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummable f s) (hg :
   simpa [LSeries, term_sub] using hf.tsum_sub hg
 
 /-!
-### Scalar multiplication
+## Scalar multiplication
 -/
 
 lemma LSeries.term_smul (f : ℕ → ℂ) (c s : ℂ) : term (c • f) s = c • term f s := by
@@ -110,11 +115,11 @@ lemma LSeries.term_smul_apply (f : ℕ → ℂ) (c s : ℂ) (n : ℕ) :
 
 lemma LSeriesHasSum.smul {f : ℕ → ℂ} (c : ℂ) {s a : ℂ} (hf : LSeriesHasSum f s a) :
     LSeriesHasSum (c • f) s (c * a) := by
-  simpa [LSeriesHasSum, term_smul] using hf.const_smul c
+  simpa [LSeriesHasSum, term_smul] using! hf.const_smul c
 
 lemma LSeriesSummable.smul {f : ℕ → ℂ} (c : ℂ) {s : ℂ} (hf : LSeriesSummable f s) :
     LSeriesSummable (c • f) s := by
-  simpa [LSeriesSummable, term_smul] using hf.const_smul c
+  simpa [LSeriesSummable, term_smul] using! hf.const_smul c
 
 lemma LSeriesSummable.of_smul {f : ℕ → ℂ} {c s : ℂ} (hc : c ≠ 0) (hf : LSeriesSummable (c • f) s) :
     LSeriesSummable f s := by
@@ -129,7 +134,7 @@ lemma LSeries_smul (f : ℕ → ℂ) (c s : ℂ) : LSeries (c • f) s = c * LSe
   simp [LSeries, term_smul_apply, tsum_mul_left]
 
 /-!
-### Sums
+## Sums
 -/
 
 section sum
@@ -142,7 +147,7 @@ lemma LSeries.term_sum_apply (n : ℕ) :
   rcases eq_or_ne n 0 with hn | hn <;>
   simp [hn, Finset.sum_div]
 
-lemma LSeries.term_sum : term (∑ i ∈ S, f i) s  = ∑ i ∈ S, term (f i) s :=
+lemma LSeries.term_sum : term (∑ i ∈ S, f i) s = ∑ i ∈ S, term (f i) s :=
   funext fun _ ↦ by simp
 
 variable {f S s}

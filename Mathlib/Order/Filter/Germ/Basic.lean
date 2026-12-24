@@ -3,11 +3,11 @@ Copyright (c) 2020 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov, Abhimanyu Pallavi Sudhir
 -/
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
-import Mathlib.Order.Filter.Tendsto
+module
+
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Order.Filter.Tendsto
 
 /-!
 # Germ of a function at a filter
@@ -51,20 +51,17 @@ For each of the following structures we prove that if `β` has this structure, t
 filter, germ
 -/
 
-assert_not_exists OrderedSemiring
+@[expose] public section
+
+assert_not_exists IsOrderedRing
 
 open scoped Relator
 namespace Filter
 
 variable {α β γ δ : Type*} {l : Filter α} {f g h : α → β}
 
-theorem const_eventuallyEq' [NeBot l] {a b : β} : (∀ᶠ _ in l, a = b) ↔ a = b :=
-  eventually_const
-
-theorem const_eventuallyEq [NeBot l] {a b : β} : ((fun _ => a) =ᶠ[l] fun _ => b) ↔ a = b :=
-  @const_eventuallyEq' _ _ _ _ a b
-
 /-- Setoid used to define the space of germs. -/
+@[instance_reducible]
 def germSetoid (l : Filter α) (β : Type*) : Setoid (α → β) where
   r := EventuallyEq l
   iseqv := ⟨EventuallyEq.refl _, EventuallyEq.symm, EventuallyEq.trans⟩
@@ -75,6 +72,7 @@ def Germ (l : Filter α) (β : Type*) : Type _ :=
 
 /-- Setoid used to define the filter product. This is a dependent version of
   `Filter.germSetoid`. -/
+@[instance_reducible]
 def productSetoid (l : Filter α) (ε : α → Type*) : Setoid ((a : _) → ε a) where
   r f g := ∀ᶠ a in l, f a = g a
   iseqv :=
@@ -100,16 +98,18 @@ end Product
 
 namespace Germ
 
+/-- The germ corresponding to a global function. -/
 @[coe]
-def ofFun : (α → β) → (Germ l β) := @Quotient.mk' _ (germSetoid _ _)
+def ofFun : (α → β) → Germ l β := @Quotient.mk' _ (germSetoid _ _)
 
 instance : CoeTC (α → β) (Germ l β) :=
   ⟨ofFun⟩
 
-@[coe] -- Porting note: removed `HasLiftT` instance
+/-- Germ of the constant function `fun x : α ↦ c` at a filter `l`. -/
+@[coe]
 def const {l : Filter α} (b : β) : (Germ l β) := ofFun fun _ => b
 
-instance coeTC : CoeTC β (Germ l β) :=
+instance coeTail : CoeTail β (Germ l β) :=
   ⟨const⟩
 
 /-- A germ `P` of functions `α → β` is constant w.r.t. `l`. -/
@@ -143,18 +143,18 @@ theorem mk'_eq_coe (l : Filter α) (f : α → β) :
 
 @[elab_as_elim]
 theorem inductionOn (f : Germ l β) {p : Germ l β → Prop} (h : ∀ f : α → β, p f) : p f :=
-  Quotient.inductionOn' f h
+  Quotient.inductionOn f h
 
 @[elab_as_elim]
 theorem inductionOn₂ (f : Germ l β) (g : Germ l γ) {p : Germ l β → Germ l γ → Prop}
     (h : ∀ (f : α → β) (g : α → γ), p f g) : p f g :=
-  Quotient.inductionOn₂' f g h
+  Quotient.inductionOn₂ f g h
 
 @[elab_as_elim]
 theorem inductionOn₃ (f : Germ l β) (g : Germ l γ) (h : Germ l δ)
     {p : Germ l β → Germ l γ → Germ l δ → Prop}
     (H : ∀ (f : α → β) (g : α → γ) (h : α → δ), p f g h) : p f g h :=
-  Quotient.inductionOn₃' f g h H
+  Quotient.inductionOn₃ f g h H
 
 /-- Given a map `F : (α → β) → (γ → δ)` that sends functions eventually equal at `l` to functions
 eventually equal at `lc`, returns a map from `Germ l β` to `Germ lc δ`. -/
@@ -181,7 +181,7 @@ alias ⟨_, _root_.Filter.EventuallyEq.germ_eq⟩ := coe_eq
 
 /-- Lift a function `β → γ` to a function `Germ l β → Germ l γ`. -/
 def map (op : β → γ) : Germ l β → Germ l γ :=
-  map' (op ∘ ·) fun _ _ H => H.mono fun _ H => congr_arg op H
+  map' (op ∘ ·) fun _ _ H => H.mono fun _ H => congr(op $H)
 
 @[simp]
 theorem map_coe (op : β → γ) (f : α → β) : map op (f : Germ l β) = op ∘ f :=
@@ -238,16 +238,13 @@ theorem coe_compTendsto (f : α → β) {lc : Filter γ} {g : γ → α} (hg : T
     (f : Germ l β).compTendsto g hg = f ∘ g :=
   rfl
 
--- Porting note https://github.com/leanprover-community/mathlib4/issues/10959
--- simp can't match the LHS.
--- It seems the side condition `hg` is not applied by `simpNF`.
-@[simp, nolint simpNF]
+@[simp]
 theorem compTendsto'_coe (f : Germ l β) {lc : Filter γ} {g : γ → α} (hg : Tendsto g lc l) :
     f.compTendsto' _ hg.germ_tendsto = f.compTendsto g hg :=
   rfl
 
-theorem Filter.Tendsto.congr_germ {f g : β → γ} {l : Filter α} {l' : Filter β} (h : f =ᶠ[l'] g)
-    {φ : α → β} (hφ : Tendsto φ l l') : (f ∘ φ : Germ l γ) = g ∘ φ :=
+theorem _root_.Filter.Tendsto.congr_germ {f g : β → γ} {l : Filter α} {l' : Filter β}
+    (h : f =ᶠ[l'] g) {φ : α → β} (hφ : Tendsto φ l l') : (f ∘ φ : Germ l γ) = g ∘ φ :=
   EventuallyEq.germ_eq (h.comp_tendsto hφ)
 
 lemma isConstant_comp_tendsto {lc : Filter γ} {g : γ → α}
@@ -341,12 +338,12 @@ theorem coe_one [One M] : ↑(1 : α → M) = (1 : Germ l M) :=
 
 @[to_additive]
 instance instSemigroup [Semigroup M] : Semigroup (Germ l M) :=
-  { mul_assoc := fun a b c => Quotient.inductionOn₃' a b c
+  { mul_assoc := fun a b c => Quotient.inductionOn₃ a b c
       fun _ _ _ => congrArg ofFun <| mul_assoc .. }
 
 @[to_additive]
 instance instCommSemigroup [CommSemigroup M] : CommSemigroup (Germ l M) :=
-  { mul_comm := Quotient.ind₂' fun _ _ => congrArg ofFun <| mul_comm .. }
+  { mul_comm := Quotient.ind₂ fun _ _ => congrArg ofFun <| mul_comm .. }
 
 @[to_additive]
 instance instIsLeftCancelMul [Mul M] [IsLeftCancelMul M] : IsLeftCancelMul (Germ l M) where
@@ -373,13 +370,10 @@ instance instRightCancelSemigroup [RightCancelSemigroup M] : RightCancelSemigrou
 
 @[to_additive]
 instance instMulOneClass [MulOneClass M] : MulOneClass (Germ l M) :=
-  { one_mul := Quotient.ind' fun _ => congrArg ofFun <| one_mul _
-    mul_one := Quotient.ind' fun _ => congrArg ofFun <| mul_one _ }
+  { one_mul := Quotient.ind fun _ => congrArg ofFun <| one_mul _
+    mul_one := Quotient.ind fun _ => congrArg ofFun <| mul_one _ }
 
-@[to_additive]
-instance instSMul [SMul M G] : SMul M (Germ l G) where smul n := map (n • ·)
-
-@[to_additive existing instSMul]
+@[to_additive (attr := to_additive) instSMul]
 instance instPow [Pow G M] : Pow (Germ l G) M where pow f n := map (· ^ n) f
 
 @[to_additive (attr := simp, norm_cast)]
@@ -387,28 +381,26 @@ theorem coe_smul [SMul M G] (n : M) (f : α → G) : ↑(n • f) = n • (f : G
   rfl
 
 @[to_additive (attr := simp, norm_cast)]
-theorem const_smul [SMul M G] (n : M) (a : G) : (↑(n • a) : Germ l G) = n • (↑a : Germ l G) :=
-  rfl
-
-@[to_additive (attr := simp, norm_cast)]
 theorem coe_pow [Pow G M] (f : α → G) (n : M) : ↑(f ^ n) = (f : Germ l G) ^ n :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
+@[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem const_pow [Pow G M] (a : G) (n : M) : (↑(a ^ n) : Germ l G) = (↑a : Germ l G) ^ n :=
   rfl
+
+@[deprecated (since := "2026-11-16")] alias const_nsmul := const_smul
 
 -- TODO: https://github.com/leanprover-community/mathlib4/pull/7432
 @[to_additive]
 instance instMonoid [Monoid M] : Monoid (Germ l M) :=
-  { Function.Surjective.monoid ofFun Quot.mk_surjective (by rfl)
+  { Function.Surjective.monoid ofFun Quot.mk_surjective rfl
       (fun _ _ => by rfl) fun _ _ => by rfl with
     toSemigroup := instSemigroup
     toOne := instOne
     npow := fun n a => a ^ n }
 
 /-- Coercion from functions to germs as a monoid homomorphism. -/
-@[to_additive "Coercion from functions to germs as an additive monoid homomorphism."]
+@[to_additive /-- Coercion from functions to germs as an additive monoid homomorphism. -/]
 def coeMulHom [Monoid M] (l : Filter α) : (α → M) →* Germ l M where
   toFun := ofFun; map_one' := rfl; map_mul' _ _ := rfl
 
@@ -445,7 +437,7 @@ theorem intCast_def [IntCast M] (n : ℤ) : ((fun _ ↦ n : α → M) : Germ l M
 
 instance instAddMonoidWithOne [AddMonoidWithOne M] : AddMonoidWithOne (Germ l M) where
   natCast_zero := congrArg ofFun <| by simp; rfl
-  natCast_succ _ := congrArg ofFun <| by simp [Function.comp]; rfl
+  natCast_succ _ := congrArg ofFun <| by simp; rfl
 
 instance instAddCommMonoidWithOne [AddCommMonoidWithOne M] : AddCommMonoidWithOne (Germ l M) :=
   { add_comm := add_comm }
@@ -472,37 +464,37 @@ theorem const_div [Div M] (a b : M) : (↑(a / b) : Germ l M) = ↑a / ↑b :=
 
 @[to_additive]
 instance instInvolutiveInv [InvolutiveInv G] : InvolutiveInv (Germ l G) :=
-  { inv_inv := Quotient.ind' fun _ => congrArg ofFun<| inv_inv _ }
+  { inv_inv := Quotient.ind fun _ => congrArg ofFun <| inv_inv _ }
 
 instance instHasDistribNeg [Mul G] [HasDistribNeg G] : HasDistribNeg (Germ l G) :=
-  { neg_mul := Quotient.ind₂' fun _ _ => congrArg ofFun <| neg_mul ..
-    mul_neg := Quotient.ind₂' fun _ _ => congrArg ofFun <| mul_neg .. }
+  { neg_mul := Quotient.ind₂ fun _ _ => congrArg ofFun <| neg_mul ..
+    mul_neg := Quotient.ind₂ fun _ _ => congrArg ofFun <| mul_neg .. }
 
 @[to_additive]
 instance instInvOneClass [InvOneClass G] : InvOneClass (Germ l G) :=
-  ⟨congr_arg ofFun inv_one⟩
+  ⟨congr(ofFun $inv_one)⟩
 
-@[to_additive subNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid G] : DivInvMonoid (Germ l G) where
   zpow z f := f ^ z
-  zpow_zero' := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_zero' := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_zero' _
-  zpow_succ' _ := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_succ' _ := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_succ' ..
-  zpow_neg' _ := Quotient.ind' fun _ => congrArg ofFun <|
+  zpow_neg' _ := Quotient.ind fun _ => congrArg ofFun <|
     funext fun _ => DivInvMonoid.zpow_neg' ..
-  div_eq_mul_inv := Quotient.ind₂' fun _ _ ↦ congrArg ofFun <| div_eq_mul_inv ..
+  div_eq_mul_inv := Quotient.ind₂ fun _ _ ↦ congrArg ofFun <| div_eq_mul_inv ..
 
 @[to_additive]
 instance instDivisionMonoid [DivisionMonoid G] : DivisionMonoid (Germ l G) where
   inv_inv := inv_inv
-  mul_inv_rev x y := inductionOn₂ x y fun _ _ ↦ congr_arg ofFun <| mul_inv_rev _ _
+  mul_inv_rev x y := inductionOn₂ x y fun _ _ ↦ congr(ofFun $(mul_inv_rev ..))
   inv_eq_of_mul x y := inductionOn₂ x y fun _ _ h ↦ coe_eq.2 <| (coe_eq.1 h).mono fun _ ↦
     DivisionMonoid.inv_eq_of_mul _ _
 
 @[to_additive]
 instance instGroup [Group G] : Group (Germ l G) :=
-  { inv_mul_cancel := Quotient.ind' fun _ => congrArg ofFun <| inv_mul_cancel _ }
+  { inv_mul_cancel := Quotient.ind fun _ => congrArg ofFun <| inv_mul_cancel _ }
 
 @[to_additive]
 instance instCommGroup [CommGroup G] : CommGroup (Germ l G) :=
@@ -525,8 +517,8 @@ instance instNontrivial [Nontrivial R] [NeBot l] : Nontrivial (Germ l R) :=
   ⟨⟨↑x, ↑y, mt const_inj.1 h⟩⟩
 
 instance instMulZeroClass [MulZeroClass R] : MulZeroClass (Germ l R) :=
-  { zero_mul := Quotient.ind' fun _ => congrArg ofFun <| zero_mul _
-    mul_zero := Quotient.ind' fun _ => congrArg ofFun <| mul_zero _ }
+  { zero_mul := Quotient.ind fun _ => congrArg ofFun <| zero_mul _
+    mul_zero := Quotient.ind fun _ => congrArg ofFun <| mul_zero _ }
 
 instance instMulZeroOneClass [MulZeroOneClass R] : MulZeroOneClass (Germ l R) where
   __ := instMulZeroClass
@@ -537,8 +529,8 @@ instance instMonoidWithZero [MonoidWithZero R] : MonoidWithZero (Germ l R) where
   __ := instMulZeroClass
 
 instance instDistrib [Distrib R] : Distrib (Germ l R) where
-  left_distrib a b c := Quotient.inductionOn₃' a b c fun _ _ _ ↦ congrArg ofFun <| left_distrib ..
-  right_distrib a b c := Quotient.inductionOn₃' a b c fun _ _ _ ↦ congrArg ofFun <| right_distrib ..
+  left_distrib a b c := Quotient.inductionOn₃ a b c fun _ _ _ ↦ congrArg ofFun <| left_distrib ..
+  right_distrib a b c := Quotient.inductionOn₃ a b c fun _ _ _ ↦ congrArg ofFun <| right_distrib ..
 
 instance instNonUnitalNonAssocSemiring [NonUnitalNonAssocSemiring R] :
     NonUnitalNonAssocSemiring (Germ l R) where
@@ -656,7 +648,7 @@ instance instModule [Semiring R] [AddCommMonoid M] [Module R M] : Module R (Germ
   zero_smul f :=
     inductionOn f fun f => by
       norm_cast
-      simp [zero_smul, coe_zero]
+      simp
 
 instance instModule' [Semiring R] [AddCommMonoid M] [Module R M] :
     Module (Germ l R) (Germ l M) where
@@ -688,7 +680,6 @@ theorem const_le_iff [LE β] [NeBot l] {x y : β} : (↑x : Germ l β) ≤ ↑y 
   liftRel_const_iff
 
 instance instPreorder [Preorder β] : Preorder (Germ l β) where
-  le := (· ≤ ·)
   le_refl f := inductionOn f <| EventuallyLE.refl l
   le_trans f₁ f₂ f₃ := inductionOn₃ f₁ f₂ f₃ fun _ _ _ => EventuallyLE.trans
 
@@ -753,7 +744,7 @@ instance instExistsMulOfLE [Mul β] [LE β] [ExistsMulOfLE β] : ExistsMulOfLE (
     choose c hc using fun x (hx : f x ≤ g x) ↦ exists_mul_of_le hx
     refine ⟨ofFun fun x ↦ if hx : f x ≤ g x then c x hx else f x, coe_eq.2 ?_⟩
     filter_upwards [h] with x hx
-    rw [dif_pos hx, hc]
+    rw [dite_eq_left hx, hc]
 
 end Germ
 

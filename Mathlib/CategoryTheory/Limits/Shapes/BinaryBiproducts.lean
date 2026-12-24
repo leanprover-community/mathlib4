@@ -3,8 +3,9 @@ Copyright (c) 2019 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison, Jakob von Raumer
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
-import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 
 /-!
 # Binary biproducts
@@ -24,18 +25,18 @@ and morphisms `fst : X ⟶ P`, `snd : X ⟶ Q`, `inl : P ⟶ X` and `inr : X ⟶
 such that `inl ≫ fst = 𝟙 P`, `inl ≫ snd = 0`, `inr ≫ fst = 0`, and `inr ≫ snd = 𝟙 Q`.
 Such a `BinaryBicone` is a biproduct if the cone is a limit cone, and the cocone is a colimit
 cocone.
-
 -/
+
+@[expose] public section
 
 noncomputable section
 
 universe w w' v u
 
-open CategoryTheory Functor
+open CategoryTheory Opposite
 
 namespace CategoryTheory.Limits
 
-variable {J : Type w}
 universe uC' uC uD' uD
 variable {C : Type uC} [Category.{uC'} C] [HasZeroMorphisms C]
 variable {D : Type uD} [Category.{uD'} D] [HasZeroMorphisms D]
@@ -67,13 +68,13 @@ structure BinaryBiconeMorphism {P Q : C} (A B : BinaryBicone P Q) where
   /-- A morphism between the two vertex objects of the bicones -/
   hom : A.pt ⟶ B.pt
   /-- The triangle consisting of the two natural transformations and `hom` commutes -/
-  wfst : hom ≫ B.fst = A.fst := by aesop_cat
+  wfst : hom ≫ B.fst = A.fst := by cat_disch
   /-- The triangle consisting of the two natural transformations and `hom` commutes -/
-  wsnd : hom ≫ B.snd = A.snd := by aesop_cat
+  wsnd : hom ≫ B.snd = A.snd := by cat_disch
   /-- The triangle consisting of the two natural transformations and `hom` commutes -/
-  winl : A.inl ≫ hom = B.inl := by aesop_cat
+  winl : A.inl ≫ hom = B.inl := by cat_disch
   /-- The triangle consisting of the two natural transformations and `hom` commutes -/
-  winr : A.inr ≫ hom = B.inr := by aesop_cat
+  winr : A.inr ≫ hom = B.inr := by cat_disch
 
 attribute [reassoc (attr := simp)] BinaryBiconeMorphism.wfst BinaryBiconeMorphism.wsnd
 attribute [reassoc (attr := simp)] BinaryBiconeMorphism.winl BinaryBiconeMorphism.winr
@@ -85,9 +86,9 @@ instance BinaryBicone.category {P Q : C} : Category (BinaryBicone P Q) where
   comp f g := { hom := f.hom ≫ g.hom }
   id B := { hom := 𝟙 B.pt }
 
--- Porting note: if we do not have `simps` automatically generate the lemma for simplifying
--- the `hom` field of a category, we need to write the `ext` lemma in terms of the categorical
--- morphism, rather than the underlying structure.
+/-- We do not want `simps` automatically generate the lemma for simplifying the `Hom` field of
+-- a category. So we need to write the `ext` lemma in terms of the categorical morphism, rather than
+the underlying structure. -/
 @[ext]
 theorem BinaryBiconeMorphism.ext {P Q : C} {c c' : BinaryBicone P Q}
     (f g : c ⟶ c') (w : f.hom = g.hom) : f = g := by
@@ -102,10 +103,10 @@ namespace BinaryBicones
   maps. -/
 @[aesop apply safe (rule_sets := [CategoryTheory]), simps]
 def ext {P Q : C} {c c' : BinaryBicone P Q} (φ : c.pt ≅ c'.pt)
-    (winl : c.inl ≫ φ.hom = c'.inl := by aesop_cat)
-    (winr : c.inr ≫ φ.hom = c'.inr := by aesop_cat)
-    (wfst : φ.hom ≫ c'.fst = c.fst := by aesop_cat)
-    (wsnd : φ.hom ≫ c'.snd = c.snd := by aesop_cat) : c ≅ c' where
+    (winl : c.inl ≫ φ.hom = c'.inl := by cat_disch)
+    (winr : c.inr ≫ φ.hom = c'.inr := by cat_disch)
+    (wfst : φ.hom ≫ c'.fst = c.fst := by cat_disch)
+    (wsnd : φ.hom ≫ c'.snd = c.snd := by cat_disch) : c ≅ c' where
   hom := { hom := φ.hom }
   inv :=
     { hom := φ.inv
@@ -118,7 +119,7 @@ variable (P Q : C) (F : C ⥤ D) [Functor.PreservesZeroMorphisms F]
 
 /-- A functor `F : C ⥤ D` sends binary bicones for `P` and `Q`
 to binary bicones for `G.obj P` and `G.obj Q` functorially. -/
-@[simps]
+@[simps, implicit_reducible]
 def functoriality : BinaryBicone P Q ⥤ BinaryBicone (F.obj P) (F.obj Q) where
   obj A :=
     { pt := F.obj A.pt
@@ -140,22 +141,23 @@ def functoriality : BinaryBicone P Q ⥤ BinaryBicone (F.obj P) (F.obj Q) where
 instance functoriality_full [F.Full] [F.Faithful] : (functoriality P Q F).Full where
   map_surjective t :=
    ⟨{ hom := F.preimage t.hom
-      winl := F.map_injective (by simpa using t.winl)
-      winr := F.map_injective (by simpa using t.winr)
-      wfst := F.map_injective (by simpa using t.wfst)
-      wsnd := F.map_injective (by simpa using t.wsnd) }, by aesop_cat⟩
+      winl := F.map_injective (by simpa using! t.winl)
+      winr := F.map_injective (by simpa using! t.winr)
+      wfst := F.map_injective (by simpa using! t.wfst)
+      wsnd := F.map_injective (by simpa using! t.wsnd) }, by cat_disch⟩
 
 instance functoriality_faithful [F.Faithful] : (functoriality P Q F).Faithful where
   map_injective {_X} {_Y} f g h :=
-    BinaryBiconeMorphism.ext f g <| F.map_injective <| congr_arg BinaryBiconeMorphism.hom h
+    BinaryBiconeMorphism.ext f g <| F.map_injective congr(BinaryBiconeMorphism.hom $h)
 
 end BinaryBicones
 
 namespace BinaryBicone
 
-variable {P Q : C}
+variable {P P' Q Q' : C}
 
 /-- Extract the cone from a binary bicone. -/
+@[implicit_reducible]
 def toCone (c : BinaryBicone P Q) : Cone (pair P Q) :=
   BinaryFan.mk c.fst c.snd
 
@@ -170,13 +172,12 @@ theorem toCone_π_app_left (c : BinaryBicone P Q) : c.toCone.π.app ⟨WalkingPa
 theorem toCone_π_app_right (c : BinaryBicone P Q) : c.toCone.π.app ⟨WalkingPair.right⟩ = c.snd :=
   rfl
 
-@[simp]
 theorem binary_fan_fst_toCone (c : BinaryBicone P Q) : BinaryFan.fst c.toCone = c.fst := rfl
 
-@[simp]
 theorem binary_fan_snd_toCone (c : BinaryBicone P Q) : BinaryFan.snd c.toCone = c.snd := rfl
 
 /-- Extract the cocone from a binary bicone. -/
+@[implicit_reducible]
 def toCocone (c : BinaryBicone P Q) : Cocone (pair P Q) := BinaryCofan.mk c.inl c.inr
 
 @[simp]
@@ -190,43 +191,46 @@ theorem toCocone_ι_app_left (c : BinaryBicone P Q) : c.toCocone.ι.app ⟨Walki
 theorem toCocone_ι_app_right (c : BinaryBicone P Q) :
     c.toCocone.ι.app ⟨WalkingPair.right⟩ = c.inr := rfl
 
-@[simp]
 theorem binary_cofan_inl_toCocone (c : BinaryBicone P Q) : BinaryCofan.inl c.toCocone = c.inl :=
   rfl
 
-@[simp]
 theorem binary_cofan_inr_toCocone (c : BinaryBicone P Q) : BinaryCofan.inr c.toCocone = c.inr :=
   rfl
 
-instance (c : BinaryBicone P Q) : IsSplitMono c.inl :=
-  IsSplitMono.mk'
-    { retraction := c.fst
-      id := c.inl_fst }
+/-- The retract of a binary bicone `c` given by `c.inl` and `c.fst`. -/
+@[simps]
+def retractLeft (c : BinaryBicone P Q) : Retract P c.pt where
+  i := c.inl
+  r := c.fst
 
-instance (c : BinaryBicone P Q) : IsSplitMono c.inr :=
-  IsSplitMono.mk'
-    { retraction := c.snd
-      id := c.inr_snd }
+@[deprecated (since := "2026-12-21")]
+alias retract_left := retractLeft
 
-instance (c : BinaryBicone P Q) : IsSplitEpi c.fst :=
-  IsSplitEpi.mk'
-    { section_ := c.inl
-      id := c.inl_fst }
+/-- The retract of a binary bicone `c` given by `c.inr` and `c.snd`. -/
+@[simps]
+def retractRight (c : BinaryBicone P Q) : Retract Q c.pt where
+  i := c.inr
+  r := c.snd
 
-instance (c : BinaryBicone P Q) : IsSplitEpi c.snd :=
-  IsSplitEpi.mk'
-    { section_ := c.inr
-      id := c.inr_snd }
+@[deprecated (since := "2026-12-21")]
+alias retract_right := retractRight
+
+instance (c : BinaryBicone P Q) : IsSplitMono c.inl := c.retractLeft.instIsSplitMonoI
+
+instance (c : BinaryBicone P Q) : IsSplitMono c.inr := c.retractRight.instIsSplitMonoI
+
+instance (c : BinaryBicone P Q) : IsSplitEpi c.fst := c.retractLeft.instIsSplitEpiR
+
+instance (c : BinaryBicone P Q) : IsSplitEpi c.snd := c.retractRight.instIsSplitEpiR
 
 /-- Convert a `BinaryBicone` into a `Bicone` over a pair. -/
-@[simps]
+@[simps, implicit_reducible]
 def toBiconeFunctor {X Y : C} : BinaryBicone X Y ⥤ Bicone (pairFunction X Y) where
   obj b :=
     { pt := b.pt
       π := fun j => WalkingPair.casesOn j b.fst b.snd
       ι := fun j => WalkingPair.casesOn j b.inl b.inr
-      ι_π := fun j j' => by
-        rcases j with ⟨⟩ <;> rcases j' with ⟨⟩ <;> simp }
+      ι_π j j' := by induction j <;> induction j' <;> simp }
   map f := {
     hom := f.hom
     wπ := fun i => WalkingPair.casesOn i f.wfst f.wsnd
@@ -239,20 +243,41 @@ abbrev toBicone {X Y : C} (b : BinaryBicone X Y) : Bicone (pairFunction X Y) :=
 /-- A binary bicone is a limit cone if and only if the corresponding bicone is a limit cone. -/
 def toBiconeIsLimit {X Y : C} (b : BinaryBicone X Y) :
     IsLimit b.toBicone.toCone ≃ IsLimit b.toCone :=
-  IsLimit.equivIsoLimit <| Cones.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
+  IsLimit.equivIsoLimit <| Cone.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
 
 /-- A binary bicone is a colimit cocone if and only if the corresponding bicone is a colimit
-    cocone. -/
+cocone. -/
 def toBiconeIsColimit {X Y : C} (b : BinaryBicone X Y) :
     IsColimit b.toBicone.toCocone ≃ IsColimit b.toCocone :=
-  IsColimit.equivIsoColimit <| Cocones.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
+  IsColimit.equivIsoColimit <| Cocone.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
+
+/-- Transport a binary bicone via isomorphisms. -/
+@[simps, implicit_reducible]
+def ofIso (b : BinaryBicone P Q) (eP : P ≅ P') (eQ : Q ≅ Q') :
+    BinaryBicone P' Q' where
+  pt := b.pt
+  fst := b.fst ≫ eP.hom
+  snd := b.snd ≫ eQ.hom
+  inl := eP.inv ≫ b.inl
+  inr := eQ.inv ≫ b.inr
+
+attribute [local simp←] op_comp in
+/-- The opposite of a binary bicone. -/
+@[simps, implicit_reducible]
+protected def op (b : BinaryBicone P Q) :
+    BinaryBicone (op P) (op Q) where
+  pt := Opposite.op b.pt
+  fst := b.inl.op
+  snd := b.inr.op
+  inl := b.fst.op
+  inr := b.snd.op
 
 end BinaryBicone
 
 namespace Bicone
 
 /-- Convert a `Bicone` over a function on `WalkingPair` to a BinaryBicone. -/
-@[simps]
+@[simps, implicit_reducible]
 def toBinaryBiconeFunctor {X Y : C} : Bicone (pairFunction X Y) ⥤ BinaryBicone X Y where
   obj b :=
     { pt := b.pt
@@ -260,10 +285,10 @@ def toBinaryBiconeFunctor {X Y : C} : Bicone (pairFunction X Y) ⥤ BinaryBicone
       snd := b.π WalkingPair.right
       inl := b.ι WalkingPair.left
       inr := b.ι WalkingPair.right
-      inl_fst := by simp [Bicone.ι_π]
-      inr_fst := by simp [Bicone.ι_π]
-      inl_snd := by simp [Bicone.ι_π]
-      inr_snd := by simp [Bicone.ι_π] }
+      inl_fst := by simp
+      inr_fst := by simp
+      inl_snd := by simp
+      inr_snd := by simp }
   map f :=
     { hom := f.hom }
 
@@ -272,16 +297,16 @@ abbrev toBinaryBicone {X Y : C} (b : Bicone (pairFunction X Y)) : BinaryBicone X
   toBinaryBiconeFunctor.obj b
 
 /-- A bicone over a pair is a limit cone if and only if the corresponding binary bicone is a limit
-    cone. -/
+cone. -/
 def toBinaryBiconeIsLimit {X Y : C} (b : Bicone (pairFunction X Y)) :
     IsLimit b.toBinaryBicone.toCone ≃ IsLimit b.toCone :=
-  IsLimit.equivIsoLimit <| Cones.ext (Iso.refl _) fun j => by rcases j with ⟨⟨⟩⟩ <;> simp
+  IsLimit.equivIsoLimit <| Cone.ext (Iso.refl _) fun j => by rcases j with ⟨⟨⟩⟩ <;> simp
 
 /-- A bicone over a pair is a colimit cocone if and only if the corresponding binary bicone is a
-    colimit cocone. -/
+colimit cocone. -/
 def toBinaryBiconeIsColimit {X Y : C} (b : Bicone (pairFunction X Y)) :
     IsColimit b.toBinaryBicone.toCocone ≃ IsColimit b.toCocone :=
-  IsColimit.equivIsoColimit <| Cocones.ext (Iso.refl _) fun j => by rcases j with ⟨⟨⟩⟩ <;> simp
+  IsColimit.equivIsoColimit <| Cocone.ext (Iso.refl _) fun j => by rcases j with ⟨⟨⟩⟩ <;> simp
 
 end Bicone
 
@@ -293,6 +318,26 @@ structure BinaryBicone.IsBilimit {P Q : C} (b : BinaryBicone P Q) where
 attribute [inherit_doc BinaryBicone.IsBilimit] BinaryBicone.IsBilimit.isLimit
   BinaryBicone.IsBilimit.isColimit
 
+/-- If a binary bicone for `P` and `Q` is bilimit, then the binary bicone for `P'` and `Q'`
+obtained using isomorphisms `P ≅ P'` and `Q ≅ Q'` is also bilimit. -/
+def BinaryBicone.IsBilimit.ofIso {P Q P' Q' : C} {b : BinaryBicone P Q} (hb : b.IsBilimit)
+    (eP : P ≅ P') (eQ : Q ≅ Q') :
+    (b.ofIso eP eQ).IsBilimit where
+  isLimit := by
+    refine (IsLimit.equivOfNatIsoOfIso (mapPairIso eP eQ) _ _ ?_).toFun hb.isLimit
+    exact BinaryFan.ext (Iso.refl _) (by simp [BinaryFan.fst])
+      (by simp [BinaryFan.snd])
+  isColimit := by
+    refine (IsColimit.equivOfNatIsoOfIso (mapPairIso eP eQ) _ _ ?_).toFun hb.isColimit
+    exact BinaryCofan.ext (Iso.refl _) (by simp [BinaryCofan.inl])
+      (by simp [BinaryCofan.inr])
+
+/-- The opposite of a bilimit binary bicone is bilimit. -/
+protected def BinaryBicone.IsBilimit.op {P Q : C} {b : BinaryBicone P Q} (h : b.IsBilimit) :
+    b.op.IsBilimit where
+  isLimit := BinaryCofan.IsColimit.op h.isColimit
+  isColimit := BinaryFan.IsLimit.op h.isLimit
+
 /-- A binary bicone is a bilimit bicone if and only if the corresponding bicone is a bilimit. -/
 def BinaryBicone.toBiconeIsBilimit {X Y : C} (b : BinaryBicone X Y) :
     b.toBicone.IsBilimit ≃ b.IsBilimit where
@@ -302,7 +347,7 @@ def BinaryBicone.toBiconeIsBilimit {X Y : C} (b : BinaryBicone X Y) :
   right_inv := fun ⟨h, h'⟩ => by dsimp only; simp
 
 /-- A bicone over a pair is a bilimit bicone if and only if the corresponding binary bicone is a
-    bilimit. -/
+bilimit. -/
 def Bicone.toBinaryBiconeIsBilimit {X Y : C} (b : Bicone (pairFunction X Y)) :
     b.toBinaryBicone.IsBilimit ≃ b.IsBilimit where
   toFun h := ⟨b.toBinaryBiconeIsLimit h.isLimit, b.toBinaryBiconeIsColimit h.isColimit⟩
@@ -315,8 +360,25 @@ structure BinaryBiproductData (P Q : C) where
   bicone : BinaryBicone P Q
   isBilimit : bicone.IsBilimit
 
+initialize_simps_projections BinaryBiproductData (-isBilimit)
+
 attribute [inherit_doc BinaryBiproductData] BinaryBiproductData.bicone
   BinaryBiproductData.isBilimit
+
+/-- Transport a binary bicone data via isomorphisms. -/
+@[simps, implicit_reducible]
+def BinaryBiproductData.ofIso {P Q P' Q' : C} (d : BinaryBiproductData P Q)
+    (eP : P ≅ P') (eQ : Q ≅ Q') :
+    BinaryBiproductData P' Q' where
+  bicone := d.bicone.ofIso eP eQ
+  isBilimit := d.isBilimit.ofIso _ _
+
+/-- The opposite of a binary biproduct data. -/
+@[simps, implicit_reducible]
+protected def BinaryBiproductData.op {P Q : C} (d : BinaryBiproductData P Q) :
+    BinaryBiproductData (op P) (op Q) where
+  bicone := d.bicone.op
+  isBilimit := d.isBilimit.op
 
 /-- `HasBinaryBiproduct P Q` expresses the mere existence of a bicone which is
 simultaneously a limit and a colimit of the diagram `pair P Q`. -/
@@ -353,6 +415,15 @@ def BinaryBiproduct.isColimit (P Q : C) [HasBinaryBiproduct P Q] :
     IsColimit (BinaryBiproduct.bicone P Q).toCocone :=
   (getBinaryBiproductData P Q).isBilimit.isColimit
 
+lemma hasBinaryBiproduct_of_iso {P Q P' Q' : C} [HasBinaryBiproduct P Q]
+    (eP : P ≅ P') (eQ : Q ≅ Q') :
+    HasBinaryBiproduct P' Q' where
+  exists_binary_biproduct := ⟨(getBinaryBiproductData P Q).ofIso eP eQ⟩
+
+instance {P Q : C} [HasBinaryBiproduct P Q] :
+    HasBinaryBiproduct (op P) (op Q) where
+  exists_binary_biproduct := ⟨(getBinaryBiproductData P Q).op⟩
+
 section
 
 variable (C)
@@ -364,15 +435,21 @@ class HasBinaryBiproducts : Prop where
 
 attribute [instance 100] HasBinaryBiproducts.has_binary_biproduct
 
-/-- A category with finite biproducts has binary biproducts.
+/--
+A category with finite biproducts has binary biproducts.
 
 This is not an instance as typically in concrete categories there will be
-an alternative construction with nicer definitional properties. -/
+an alternative construction with nicer definitional properties.
+-/
 theorem hasBinaryBiproducts_of_finite_biproducts [HasFiniteBiproducts C] : HasBinaryBiproducts C :=
   { has_binary_biproduct := fun P Q =>
       HasBinaryBiproduct.mk
         { bicone := (biproduct.bicone (pairFunction P Q)).toBinaryBicone
           isBilimit := (Bicone.toBinaryBiconeIsBilimit _).symm (biproduct.isBilimit _) } }
+
+instance [HasBinaryBiproducts C] : HasBinaryBiproducts Cᵒᵖ where
+  has_binary_biproduct X Y :=
+    inferInstanceAs (HasBinaryBiproduct (op X.unop) (op Y.unop))
 
 end
 
@@ -458,12 +535,12 @@ theorem biprod.inr_snd {X Y : C} [HasBinaryBiproduct X Y] :
 /-- Given a pair of maps into the summands of a binary biproduct,
 we obtain a map into the binary biproduct. -/
 abbrev biprod.lift {W X Y : C} [HasBinaryBiproduct X Y] (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ X ⊞ Y :=
-  (BinaryBiproduct.isLimit X Y).lift (BinaryFan.mk f g)
+  BinaryFan.IsLimit.lift (BinaryBiproduct.isLimit X Y) f g
 
 /-- Given a pair of maps out of the summands of a binary biproduct,
 we obtain a map out of the binary biproduct. -/
 abbrev biprod.desc {W X Y : C} [HasBinaryBiproduct X Y] (f : X ⟶ W) (g : Y ⟶ W) : X ⊞ Y ⟶ W :=
-  (BinaryBiproduct.isColimit X Y).desc (BinaryCofan.mk f g)
+  BinaryCofan.IsColimit.desc (BinaryBiproduct.isColimit X Y) f g
 
 @[reassoc (attr := simp)]
 theorem biprod.lift_fst {W X Y : C} [HasBinaryBiproduct X Y] (f : W ⟶ X) (g : W ⟶ Y) :
@@ -556,21 +633,21 @@ theorem biprod_isoCoprod_hom {X Y : C} [HasBinaryBiproduct X Y] :
 theorem biprod.map_eq_map' {W X Y Z : C} [HasBinaryBiproduct W X] [HasBinaryBiproduct Y Z]
     (f : W ⟶ Y) (g : X ⟶ Z) : biprod.map f g = biprod.map' f g := by
   ext
-  · simp only [mapPair_left, IsColimit.ι_map, IsLimit.map_π, biprod.inl_fst_assoc,
-      Category.assoc, ← BinaryBicone.toCone_π_app_left, ← BinaryBiproduct.bicone_fst, ←
-      BinaryBicone.toCocone_ι_app_left, ← BinaryBiproduct.bicone_inl]
-    dsimp; simp
-  · simp only [mapPair_left, IsColimit.ι_map, IsLimit.map_π, zero_comp, biprod.inl_snd_assoc,
-      Category.assoc, ← BinaryBicone.toCone_π_app_right, ← BinaryBiproduct.bicone_snd, ←
-      BinaryBicone.toCocone_ι_app_left, ← BinaryBiproduct.bicone_inl]
+  · simp only [mapPair_left, IsColimit.ι_map, IsLimit.map_π,
+      Category.assoc, ← BinaryBicone.toCone_π_app_left, ←
+      BinaryBicone.toCocone_ι_app_left]
     simp
-  · simp only [mapPair_right, biprod.inr_fst_assoc, IsColimit.ι_map, IsLimit.map_π, zero_comp,
-      Category.assoc, ← BinaryBicone.toCone_π_app_left, ← BinaryBiproduct.bicone_fst, ←
-      BinaryBicone.toCocone_ι_app_right, ← BinaryBiproduct.bicone_inr]
+  · simp only [mapPair_left, IsColimit.ι_map, IsLimit.map_π,
+      Category.assoc, ← BinaryBicone.toCone_π_app_right, ←
+      BinaryBicone.toCocone_ι_app_left]
     simp
-  · simp only [mapPair_right, IsColimit.ι_map, IsLimit.map_π, biprod.inr_snd_assoc,
-      Category.assoc, ← BinaryBicone.toCone_π_app_right, ← BinaryBiproduct.bicone_snd, ←
-      BinaryBicone.toCocone_ι_app_right, ← BinaryBiproduct.bicone_inr]
+  · simp only [mapPair_right, IsColimit.ι_map, IsLimit.map_π,
+      Category.assoc, ← BinaryBicone.toCone_π_app_left, ←
+      BinaryBicone.toCocone_ι_app_right]
+    simp
+  · simp only [mapPair_right, IsColimit.ι_map, IsLimit.map_π,
+      Category.assoc, ← BinaryBicone.toCone_π_app_right, ←
+      BinaryBicone.toCocone_ι_app_right]
     simp
 
 instance biprod.inl_mono {X Y : C} [HasBinaryBiproduct X Y] :
@@ -637,9 +714,9 @@ theorem biprod.conePointUniqueUpToIso_inv (X Y : C) [HasBinaryBiproduct X Y] {b 
   all_goals simp
 
 /-- Binary biproducts are unique up to isomorphism. This already follows because bilimits are
-    limits, but in the case of biproducts we can give an isomorphism with particularly nice
-    definitional properties, namely that `biprod.lift b.fst b.snd` and `biprod.desc b.inl b.inr`
-    are inverses of each other. -/
+limits, but in the case of biproducts we can give an isomorphism with particularly nice
+definitional properties, namely that `biprod.lift b.fst b.snd` and `biprod.desc b.inl b.inr`
+are inverses of each other. -/
 @[simps]
 def biprod.uniqueUpToIso (X Y : C) [HasBinaryBiproduct X Y] {b : BinaryBicone X Y}
     (hb : b.IsBilimit) : b.pt ≅ X ⊞ Y where
@@ -698,6 +775,7 @@ variable {X Y : C} (c : BinaryBicone X Y)
 
 /-- A kernel fork for the kernel of `BinaryBicone.fst`. It consists of the morphism
 `BinaryBicone.inr`. -/
+@[implicit_reducible]
 def BinaryBicone.fstKernelFork : KernelFork c.fst :=
   KernelFork.ofι c.inr c.inr_fst
 
@@ -706,6 +784,7 @@ theorem BinaryBicone.fstKernelFork_ι : (BinaryBicone.fstKernelFork c).ι = c.in
 
 /-- A kernel fork for the kernel of `BinaryBicone.snd`. It consists of the morphism
 `BinaryBicone.inl`. -/
+@[implicit_reducible]
 def BinaryBicone.sndKernelFork : KernelFork c.snd :=
   KernelFork.ofι c.inl c.inl_snd
 
@@ -714,6 +793,7 @@ theorem BinaryBicone.sndKernelFork_ι : (BinaryBicone.sndKernelFork c).ι = c.in
 
 /-- A cokernel cofork for the cokernel of `BinaryBicone.inl`. It consists of the morphism
 `BinaryBicone.snd`. -/
+@[implicit_reducible]
 def BinaryBicone.inlCokernelCofork : CokernelCofork c.inl :=
   CokernelCofork.ofπ c.snd c.inl_snd
 
@@ -722,6 +802,7 @@ theorem BinaryBicone.inlCokernelCofork_π : (BinaryBicone.inlCokernelCofork c).�
 
 /-- A cokernel cofork for the cokernel of `BinaryBicone.inr`. It consists of the morphism
 `BinaryBicone.fst`. -/
+@[implicit_reducible]
 def BinaryBicone.inrCokernelCofork : CokernelCofork c.inr :=
   CokernelCofork.ofπ c.fst c.inr_fst
 
@@ -760,6 +841,7 @@ variable (X Y : C) [HasBinaryBiproduct X Y]
 
 /-- A kernel fork for the kernel of `biprod.fst`. It consists of the
 morphism `biprod.inr`. -/
+@[implicit_reducible]
 def biprod.fstKernelFork : KernelFork (biprod.fst : X ⊞ Y ⟶ X) :=
   BinaryBicone.fstKernelFork _
 
@@ -773,6 +855,7 @@ def biprod.isKernelFstKernelFork : IsLimit (biprod.fstKernelFork X Y) :=
 
 /-- A kernel fork for the kernel of `biprod.snd`. It consists of the
 morphism `biprod.inl`. -/
+@[implicit_reducible]
 def biprod.sndKernelFork : KernelFork (biprod.snd : X ⊞ Y ⟶ Y) :=
   BinaryBicone.sndKernelFork _
 
@@ -786,6 +869,7 @@ def biprod.isKernelSndKernelFork : IsLimit (biprod.sndKernelFork X Y) :=
 
 /-- A cokernel cofork for the cokernel of `biprod.inl`. It consists of the
 morphism `biprod.snd`. -/
+@[implicit_reducible]
 def biprod.inlCokernelCofork : CokernelCofork (biprod.inl : X ⟶ X ⊞ Y) :=
   BinaryBicone.inlCokernelCofork _
 
@@ -799,6 +883,7 @@ def biprod.isCokernelInlCokernelFork : IsColimit (biprod.inlCokernelCofork X Y) 
 
 /-- A cokernel cofork for the cokernel of `biprod.inr`. It consists of the
 morphism `biprod.fst`. -/
+@[implicit_reducible]
 def biprod.inrCokernelCofork : CokernelCofork (biprod.inr : Y ⟶ X ⊞ Y) :=
   BinaryBicone.inrCokernelCofork _
 
@@ -809,6 +894,44 @@ theorem biprod.inrCokernelCofork_π : Cofork.π (biprod.inrCokernelCofork X Y) =
 /-- The cofork `biprod.inrCokernelFork` is indeed a colimit. -/
 def biprod.isCokernelInrCokernelFork : IsColimit (biprod.inrCokernelCofork X Y) :=
   BinaryBicone.isColimitInrCokernelCofork (BinaryBiproduct.isColimit _ _)
+
+section
+
+variable (P Q) [HasBinaryBiproduct P Q]
+
+/-- The isomorphism `op (P ⊞ Q) ≅ op P ⊞ op Q`. -/
+def biprod.opIso : op (P ⊞ Q) ≅ op P ⊞ op Q :=
+  biprod.uniqueUpToIso _ _ (getBinaryBiproductData P Q).op.isBilimit
+
+@[reassoc (attr := simp)]
+lemma biprod.opIso_hom_fst : (opIso P Q).hom ≫ fst = inl.op := lift_fst _ _
+
+@[reassoc (attr := simp)]
+lemma biprod.opIso_hom_snd : (opIso P Q).hom ≫ snd = inr.op := lift_snd _ _
+
+@[reassoc (attr := simp)]
+lemma biprod.inl_opIso_inv : inl ≫ (opIso P Q).inv = fst.op := inl_desc _ _
+
+@[reassoc (attr := simp)]
+lemma biprod.inr_opIso_inv : inr ≫ (opIso P Q).inv = snd.op := inr_desc _ _
+
+@[reassoc (attr := simp)]
+lemma biprod.fst_op_opIso_hom : fst.op ≫ (opIso P Q).hom = inl := by
+  ext <;> simp [← op_comp]
+
+@[reassoc (attr := simp)]
+lemma biprod.snd_op_opIso_hom : snd.op ≫ (opIso P Q).hom = inr := by
+  ext <;> simp [← op_comp]
+
+@[reassoc (attr := simp)]
+lemma biprod.opIso_inv_inl_op : (opIso P Q).inv ≫ inl.op = fst := by
+  ext <;> simp [← op_comp]
+
+@[reassoc (attr := simp)]
+lemma biprod.opIso_inv_inr_op : (opIso P Q).inv ≫ inr.op = snd := by
+  ext <;> simp [← op_comp]
+
+end
 
 end HasBinaryBiproduct
 
@@ -907,23 +1030,23 @@ def biprod.braiding' (P Q : C) : P ⊞ Q ≅ Q ⊞ P where
   inv := biprod.desc biprod.inr biprod.inl
 
 theorem biprod.braiding'_eq_braiding {P Q : C} : biprod.braiding' P Q = biprod.braiding P Q := by
-  aesop_cat
+  cat_disch
 
 /-- The braiding isomorphism can be passed through a map by swapping the order. -/
 @[reassoc]
 theorem biprod.braid_natural {W X Y Z : C} (f : X ⟶ Y) (g : Z ⟶ W) :
     biprod.map f g ≫ (biprod.braiding _ _).hom = (biprod.braiding _ _).hom ≫ biprod.map g f := by
-  aesop_cat
+  cat_disch
 
 @[reassoc]
 theorem biprod.braiding_map_braiding {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) :
     (biprod.braiding X W).hom ≫ biprod.map f g ≫ (biprod.braiding Y Z).hom = biprod.map g f := by
-  aesop_cat
+  cat_disch
 
 @[reassoc (attr := simp)]
 theorem biprod.symmetry' (P Q : C) :
     biprod.lift biprod.snd biprod.fst ≫ biprod.lift biprod.snd biprod.fst = 𝟙 (P ⊞ Q) := by
-  aesop_cat
+  cat_disch
 
 /-- The braiding isomorphism is symmetric. -/
 @[reassoc]
@@ -941,20 +1064,22 @@ def biprod.associator (P Q R : C) : (P ⊞ Q) ⊞ R ≅ P ⊞ (Q ⊞ R) where
 theorem biprod.associator_natural {U V W X Y Z : C} (f : U ⟶ X) (g : V ⟶ Y) (h : W ⟶ Z) :
     biprod.map (biprod.map f g) h ≫ (biprod.associator _ _ _).hom
       = (biprod.associator _ _ _).hom ≫ biprod.map f (biprod.map g h) := by
-  aesop_cat
+  cat_disch
 
 /-- The associator isomorphism can be passed through a map by swapping the order. -/
 @[reassoc]
 theorem biprod.associator_inv_natural {U V W X Y Z : C} (f : U ⟶ X) (g : V ⟶ Y) (h : W ⟶ Z) :
     biprod.map f (biprod.map g h) ≫ (biprod.associator _ _ _).inv
       = (biprod.associator _ _ _).inv ≫ biprod.map (biprod.map f g) h := by
-  aesop_cat
+  cat_disch
 
 end
 
 end Limits
 
 open CategoryTheory.Limits
+
+section
 
 -- TODO:
 -- If someone is interested, they could provide the constructions:
@@ -999,5 +1124,7 @@ theorem isIso_right_of_isIso_biprod_map {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z
     rw [← biprod.braiding_map_braiding]
     infer_instance
   isIso_left_of_isIso_biprod_map g f
+
+end
 
 end CategoryTheory

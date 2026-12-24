@@ -3,7 +3,9 @@ Copyright (c) 2020 Mathieu Guay-Paquet. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mathieu Guay-Paquet
 -/
-import Mathlib.Order.Ideal
+module
+
+public import Mathlib.Order.Ideal
 
 /-!
 # Order filters
@@ -13,31 +15,32 @@ import Mathlib.Order.Ideal
 Throughout this file, `P` is at least a preorder, but some sections require more structure,
 such as a bottom element, a top element, or a join-semilattice structure.
 
-- `Order.PFilter P`: The type of nonempty, downward directed, upward closed subsets of `P`.
+* `Order.PFilter P`: The type of nonempty, downward directed, upward closed subsets of `P`.
                This is dual to `Order.Ideal`, so it simply wraps `Order.Ideal Pᵒᵈ`.
-- `Order.IsPFilter P`: a predicate for when a `Set P` is a filter.
+* `Order.IsPFilter P`: a predicate for when a `Set P` is a filter.
 
 Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
 `Filter α` represents the same mathematical object as `PFilter (Set α)`.
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Filter_(mathematics)>
+- {url}`https://en.wikipedia.org/wiki/Filter_(mathematics)`
 
 ## Tags
 
 pfilter, filter, ideal, dual
-
 -/
+
+@[expose] public section
 
 open OrderDual
 
 namespace Order
 
 /-- A filter on a preorder `P` is a subset of `P` that is
-  - nonempty
-  - downward directed
-  - upward closed. -/
+  * nonempty
+  * downward directed
+  * upward closed. -/
 structure PFilter (P : Type*) [Preorder P] where
   dual : Ideal Pᵒᵈ
 
@@ -68,7 +71,9 @@ instance [Inhabited P] : Inhabited (PFilter P) := ⟨⟨default⟩⟩
 /-- A filter on `P` is a subset of `P`. -/
 instance : SetLike (PFilter P) P where
   coe F := toDual ⁻¹' F.dual.carrier
-  coe_injective' := fun ⟨_⟩ ⟨_⟩ h => congr_arg mk <| Ideal.ext h
+  coe_injective := fun ⟨_⟩ ⟨_⟩ h => congr_arg mk <| Ideal.ext h
+
+instance : PartialOrder (PFilter P) := .ofSetLike (PFilter P)
 
 theorem isPFilter : IsPFilter (F : Set P) := F.dual.isIdeal
 
@@ -147,7 +152,8 @@ variable [CompleteSemilatticeInf P]
 
 theorem sInf_gc :
     GaloisConnection (fun x => toDual (principal x)) fun F => sInf (ofDual F : PFilter P) :=
-  fun x F => by simp only [le_sInf_iff, SetLike.mem_coe, toDual_le, SetLike.le_def, mem_principal]
+  fun x F => by
+    simp only [le_sInf_iff, SetLike.mem_coe, toDual_le, le_iff_mem_imp_mem, mem_principal]
 
 /-- If a poset `P` admits arbitrary `Inf`s, then `principal` and `Inf` form a Galois coinsertion. -/
 def infGi :

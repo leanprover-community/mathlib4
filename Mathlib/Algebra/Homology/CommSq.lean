@@ -3,9 +3,11 @@ Copyright (c) 2024 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.Algebra.Homology.ShortComplex.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.CommSq
-import Mathlib.CategoryTheory.Preadditive.Biproducts
+module
+
+public import Mathlib.Algebra.Homology.ShortComplex.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 /-!
 # Relation between pullback/pushout squares and kernel/cokernel sequences
@@ -26,14 +28,15 @@ via the obvious map `X₂ ⊞ X₃ ⟶ X₄`.
 Similarly, it is a pullback square iff the object `X₁`
 identifies to the kernel of the difference map `X₂ ⊞ X₃ ⟶ X₄`
 via the obvious map `X₁ ⟶ X₂ ⊞ X₃`.
-
 -/
+
+@[expose] public section
 
 namespace CategoryTheory
 
 open Category Limits
 
-variable {C : Type*} [Category C] [Preadditive C]
+variable {C : Type*} [Category* C] [Preadditive C]
   {X₁ X₂ X₃ X₄ : C} [HasBinaryBiproduct X₂ X₃]
 
 section Pushout
@@ -45,7 +48,7 @@ noncomputable abbrev CommSq.cokernelCofork (sq : CommSq f g inl inr) :
   CokernelCofork.ofπ (biprod.desc inl inr) (by simp [sq.w])
 
 /-- The short complex attached to the cokernel cofork of a commutative square. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def CommSq.shortComplex (sq : CommSq f g inl inr) : ShortComplex C where
   f := biprod.lift f (-g)
   g := biprod.desc inl inr
@@ -60,7 +63,7 @@ noncomputable def CommSq.isColimitEquivIsColimitCokernelCofork (sq : CommSq f g 
       (fun s ↦ PushoutCocone.IsColimit.desc h
         (biprod.inl ≫ s.π) (biprod.inr ≫ s.π) (by
           rw [← sub_eq_zero, ← assoc, ← assoc, ← Preadditive.sub_comp]
-          convert s.condition <;> aesop_cat))
+          convert s.condition <;> cat_disch))
       (fun s ↦ by
         dsimp
         ext
@@ -94,9 +97,9 @@ noncomputable def CommSq.isColimitEquivIsColimitCokernelCofork (sq : CommSq f g 
                   (by simp [s.condition])) .one)
       (fun s m hm₁ hm₂ ↦ by
         apply Cofork.IsColimit.hom_ext h
-        convert (h.fac (CokernelCofork.ofπ (biprod.desc s.inl s.inr)
-          (by simp [s.condition])) .one).symm
-        aesop_cat)
+        convert!
+          (h.fac (CokernelCofork.ofπ (biprod.desc s.inl s.inr) (by simp [s.condition])) .one).symm
+        cat_disch)
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subsingleton.elim _ _
 
@@ -124,7 +127,7 @@ noncomputable abbrev CommSq.kernelFork (sq : CommSq fst snd f g) :
 
 /-- The short complex attached to the kernel fork of a commutative square.
 (This is similar to `CommSq.shortComplex`, but with different signs.) -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def CommSq.shortComplex' (sq : CommSq fst snd f g) : ShortComplex C where
   f := biprod.lift fst snd
   g := biprod.desc f (-g)
@@ -139,7 +142,7 @@ noncomputable def CommSq.isLimitEquivIsLimitKernelFork (sq : CommSq fst snd f g)
       (fun s ↦ PullbackCone.IsLimit.lift h
         (s.ι ≫ biprod.fst) (s.ι ≫ biprod.snd) (by
           rw [← sub_eq_zero, assoc, assoc, ← Preadditive.comp_sub]
-          convert s.condition <;> aesop_cat))
+          convert s.condition <;> cat_disch))
       (fun s ↦ by
         dsimp
         ext
@@ -171,9 +174,9 @@ noncomputable def CommSq.isLimitEquivIsLimitKernelFork (sq : CommSq fst snd f g)
         (by simp [s.condition])) .zero =≫ biprod.snd)
       (fun s m hm₁ hm₂ ↦ by
         apply Fork.IsLimit.hom_ext h
-        convert (h.fac (KernelFork.ofι (biprod.lift s.fst s.snd)
-          (by simp [s.condition])) .zero).symm
-        aesop_cat)
+        convert!
+          (h.fac (KernelFork.ofι (biprod.lift s.fst s.snd) (by simp [s.condition])) .zero).symm
+        cat_disch)
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subsingleton.elim _ _
 

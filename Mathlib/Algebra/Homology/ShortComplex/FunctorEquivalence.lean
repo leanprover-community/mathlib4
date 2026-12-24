@@ -3,7 +3,9 @@ Copyright (c) 2023 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.Algebra.Homology.ShortComplex.Basic
+module
+
+public import Mathlib.Algebra.Homology.ShortComplex.Basic
 
 /-!
 # Short complexes in functor categories
@@ -11,14 +13,15 @@ import Mathlib.Algebra.Homology.ShortComplex.Basic
 In this file, it is shown that if `J` and `C` are two categories (such
 that `C` has zero morphisms), then there is an equivalence of categories
 `ShortComplex.functorEquivalence J C : ShortComplex (J ⥤ C) ≌ J ⥤ ShortComplex C`.
-
 -/
+
+@[expose] public section
 
 namespace CategoryTheory
 
-open Limits
+open Limits CategoryTheory.Functor
 
-variable (J C : Type*) [Category J] [Category C] [HasZeroMorphisms C]
+variable (J C : Type*) [Category* J] [Category* C] [HasZeroMorphisms C]
 
 namespace ShortComplex
 
@@ -27,7 +30,7 @@ namespace FunctorEquivalence
 attribute [local simp] ShortComplex.Hom.comm₁₂ ShortComplex.Hom.comm₂₃
 
 /-- The obvious functor `ShortComplex (J ⥤ C) ⥤ J ⥤ ShortComplex C`. -/
-@[simps]
+@[simps, implicit_reducible]
 def functor : ShortComplex (J ⥤ C) ⥤ J ⥤ ShortComplex C where
   obj S :=
     { obj := fun j => S.map ((evaluation J C).obj j)
@@ -36,14 +39,14 @@ def functor : ShortComplex (J ⥤ C) ⥤ J ⥤ ShortComplex C where
     { app := fun j => ((evaluation J C).obj j).mapShortComplex.map φ }
 
 /-- The obvious functor `(J ⥤ ShortComplex C) ⥤ ShortComplex (J ⥤ C)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def inverse : (J ⥤ ShortComplex C) ⥤ ShortComplex (J ⥤ C) where
   obj F :=
     { f := whiskerLeft F π₁Toπ₂
       g := whiskerLeft F π₂Toπ₃
-      zero := by aesop_cat }
+      zero := by cat_disch }
   map φ := Hom.mk (whiskerRight φ π₁) (whiskerRight φ π₂) (whiskerRight φ π₃)
-    (by aesop_cat) (by aesop_cat)
+    (by cat_disch) (by cat_disch)
 
 /-- The unit isomorphism of the equivalence
 `ShortComplex.functorEquivalence : ShortComplex (J ⥤ C) ≌ J ⥤ ShortComplex C`. -/
@@ -53,7 +56,7 @@ def unitIso : 𝟭 _ ≅ functor J C ⋙ inverse J C :=
     (NatIso.ofComponents (fun _ => Iso.refl _) (by simp))
     (NatIso.ofComponents (fun _ => Iso.refl _) (by simp))
     (NatIso.ofComponents (fun _ => Iso.refl _) (by simp))
-    (by aesop_cat) (by aesop_cat)) (by aesop_cat)
+    (by cat_disch) (by cat_disch)) (by cat_disch)
 
 /-- The counit isomorphism of the equivalence
 `ShortComplex.functorEquivalence : ShortComplex (J ⥤ C) ≌ J ⥤ ShortComplex C`. -/
@@ -61,12 +64,12 @@ def unitIso : 𝟭 _ ≅ functor J C ⋙ inverse J C :=
 def counitIso : inverse J C ⋙ functor J C ≅ 𝟭 _ :=
   NatIso.ofComponents (fun _ => NatIso.ofComponents
     (fun _ => isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
-      (by simp) (by simp)) (by aesop_cat)) (by aesop_cat)
+      (by simp) (by simp)) (by cat_disch)) (by cat_disch)
 
 end FunctorEquivalence
 
 /-- The obvious equivalence `ShortComplex (J ⥤ C) ≌ J ⥤ ShortComplex C`. -/
-@[simps]
+@[simps, implicit_reducible]
 def functorEquivalence : ShortComplex (J ⥤ C) ≌ J ⥤ ShortComplex C where
   functor := FunctorEquivalence.functor J C
   inverse := FunctorEquivalence.inverse J C

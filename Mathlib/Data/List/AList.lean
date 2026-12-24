@@ -3,7 +3,9 @@ Copyright (c) 2018 Sean Leather. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sean Leather, Mario Carneiro
 -/
-import Mathlib.Data.List.Sigma
+module
+
+public import Mathlib.Data.List.Sigma
 
 /-!
 # Association Lists
@@ -28,10 +30,10 @@ provides ways to access, modify, and combine `AList`s.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Association_list>
-
+* {url}`https://en.wikipedia.org/wiki/Association_list`
 -/
 
+@[expose] public section
 
 universe u v w
 
@@ -65,7 +67,6 @@ instance [DecidableEq α] [∀ a, DecidableEq (β a)] : DecidableEq (AList β) :
 
 /-! ### keys -/
 
-
 /-- The list of keys of an association list. -/
 def keys (s : AList β) : List α :=
   s.entries.keys
@@ -73,8 +74,11 @@ def keys (s : AList β) : List α :=
 theorem keys_nodup (s : AList β) : s.keys.Nodup :=
   s.nodupKeys
 
-/-! ### mem -/
+@[simp]
+theorem keys_mk (l : List (Sigma β)) (h) : (AList.mk l h).keys = l.keys :=
+  rfl
 
+/-! ### mem -/
 
 /-- The predicate `a ∈ s` means that `s` has a value associated to the key `a`. -/
 instance : Membership α (AList β) :=
@@ -86,8 +90,11 @@ theorem mem_keys {a : α} {s : AList β} : a ∈ s ↔ a ∈ s.keys :=
 theorem mem_of_perm {a : α} {s₁ s₂ : AList β} (p : s₁.entries ~ s₂.entries) : a ∈ s₁ ↔ a ∈ s₂ :=
   (p.map Sigma.fst).mem_iff
 
-/-! ### empty -/
+@[simp]
+theorem mem_mk {l : List (Sigma β)} {h} {x : α} : x ∈ AList.mk l h ↔ x ∈ l.keys :=
+  .rfl
 
+/-! ### empty -/
 
 /-- The empty association list. -/
 instance : EmptyCollection (AList β) :=
@@ -97,7 +104,7 @@ instance : Inhabited (AList β) :=
   ⟨∅⟩
 
 @[simp]
-theorem not_mem_empty (a : α) : a ∉ (∅ : AList β) :=
+theorem notMem_empty (a : α) : a ∉ (∅ : AList β) :=
   not_mem_nil
 
 @[simp]
@@ -109,7 +116,6 @@ theorem keys_empty : (∅ : AList β).keys = [] :=
   rfl
 
 /-! ### singleton -/
-
 
 /-- The singleton association list. -/
 def singleton (a : α) (b : β a) : AList β :=
@@ -124,7 +130,6 @@ theorem keys_singleton (a : α) (b : β a) : (singleton a b).keys = [a] :=
   rfl
 
 /-! ### lookup -/
-
 
 section
 
@@ -150,7 +155,7 @@ theorem mem_lookup_iff {a : α} {b : β a} {s : AList β} :
 
 theorem perm_lookup {a : α} {s₁ s₂ : AList β} (p : s₁.entries ~ s₂.entries) :
     s₁.lookup a = s₂.lookup a :=
-  perm_dlookup _ s₁.nodupKeys s₂.nodupKeys p
+  perm_dlookup _ s₁.nodupKeys p
 
 instance (a : α) (s : AList β) : Decidable (a ∈ s) :=
   decidable_of_iff _ lookup_isSome
@@ -160,7 +165,7 @@ end
 theorem keys_subset_keys_of_entries_subset_entries
     {s₁ s₂ : AList β} (h : s₁.entries ⊆ s₂.entries) : s₁.keys ⊆ s₂.keys := by
   intro k hk
-  letI : DecidableEq α := Classical.decEq α
+  let : DecidableEq α := Classical.decEq α
   have := h (mem_lookup_iff.1 (Option.get_mem (lookup_isSome.2 hk)))
   rw [← mem_lookup_iff, Option.mem_def] at this
   rw [← mem_keys, ← lookup_isSome, this]
@@ -196,7 +201,6 @@ def foldl {δ : Type w} (f : δ → ∀ a, β a → δ) (d : δ) (m : AList β) 
 
 /-! ### erase -/
 
-
 section
 
 variable [DecidableEq α]
@@ -226,10 +230,9 @@ theorem lookup_erase_ne {a a'} {s : AList β} (h : a ≠ a') : lookup a (erase a
   dlookup_kerase_ne h
 
 theorem erase_erase (a a' : α) (s : AList β) : (s.erase a).erase a' = (s.erase a').erase a :=
-  ext <| kerase_kerase
+  ext kerase_kerase
 
 /-! ### insert -/
-
 
 /-- Insert a key-value pair into an association list and erase any existing pair
   with the same key. -/
@@ -241,17 +244,12 @@ theorem entries_insert {a} {b : β a} {s : AList β} :
     (insert a b s).entries = Sigma.mk a b :: kerase a s.entries :=
   rfl
 
-@[deprecated (since := "2024-12-17")] alias insert_entries := entries_insert
+theorem entries_insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
+    (insert a b s).entries = ⟨a, b⟩ :: s.entries := by rw [entries_insert, kerase_of_notMem_keys h]
 
-theorem entries_insert_of_not_mem {a} {b : β a} {s : AList β} (h : a ∉ s) :
-    (insert a b s).entries = ⟨a, b⟩ :: s.entries := by rw [entries_insert, kerase_of_not_mem_keys h]
-
-theorem insert_of_not_mem {a} {b : β a} {s : AList β} (h : a ∉ s) :
-    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.2⟩⟩ :=
-  ext <| entries_insert_of_not_mem h
-
-@[deprecated (since := "2024-12-14")] alias insert_entries_of_neg := entries_insert_of_not_mem
-@[deprecated (since := "2024-12-14")] alias insert_of_neg := insert_of_not_mem
+theorem insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
+    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.nodupKeys⟩⟩ :=
+  ext <| entries_insert_of_notMem h
 
 @[simp]
 theorem insert_empty (a) (b : β a) : insert a b ∅ = singleton a b :=
@@ -301,8 +299,7 @@ theorem insert_insert_of_ne {a a'} {b : β a} {b' : β a'} (s : AList β) (h : a
 @[simp]
 theorem insert_singleton_eq {a : α} {b b' : β a} : insert a b (singleton a b') = singleton a b :=
   ext <| by
-    simp only [AList.entries_insert, List.kerase_cons_eq, and_self_iff, AList.singleton_entries,
-      heq_iff_eq, eq_self_iff_true]
+    simp only [AList.entries_insert, List.kerase_cons_eq, AList.singleton_entries]
 
 @[simp]
 theorem entries_toAList (xs : List (Sigma β)) : (List.toAList xs).entries = dedupKeys xs :=
@@ -314,7 +311,7 @@ theorem toAList_cons (a : α) (b : β a) (xs : List (Sigma β)) :
 
 theorem mk_cons_eq_insert (c : Sigma β) (l : List (Sigma β)) (h : (c :: l).NodupKeys) :
     (⟨c :: l, h⟩ : AList β) = insert c.1 c.2 ⟨l, nodupKeys_of_nodupKeys_cons h⟩ := by
-  simpa [insert] using (kerase_of_not_mem_keys <| not_mem_keys_of_nodupKeys_cons h).symm
+  simpa [insert] using (kerase_of_notMem_keys <| notMem_keys_of_nodupKeys_cons h).symm
 
 /-- Recursion on an `AList`, using `insert`. Use as `induction l`. -/
 @[elab_as_elim, induction_eliminator]
@@ -325,7 +322,7 @@ def insertRec {C : AList β → Sort*} (H0 : C ∅)
   | ⟨c :: l, h⟩ => by
     rw [mk_cons_eq_insert]
     refine IH _ _ _ ?_ (insertRec H0 IH _)
-    exact not_mem_keys_of_nodupKeys_cons h
+    exact notMem_keys_of_nodupKeys_cons h
 
 -- Test that the `induction` tactic works on `insertRec`.
 example (l : AList β) : True := by induction l <;> trivial
@@ -342,11 +339,11 @@ theorem insertRec_insert {C : AList β → Sort*} (H0 : C ∅)
     {l : AList β} (h : c.1 ∉ l) :
     @insertRec α β _ C H0 IH (l.insert c.1 c.2) = IH c.1 c.2 l h (@insertRec α β _ C H0 IH l) := by
   obtain ⟨l, hl⟩ := l
-  suffices HEq (@insertRec α β _ C H0 IH ⟨c :: l, nodupKeys_cons.2 ⟨h, hl⟩⟩)
-      (IH c.1 c.2 ⟨l, hl⟩ h (@insertRec α β _ C H0 IH ⟨l, hl⟩)) by
+  suffices @insertRec α β _ C H0 IH ⟨c :: l, nodupKeys_cons.2 ⟨h, hl⟩⟩ ≍
+      IH c.1 c.2 ⟨l, hl⟩ h (@insertRec α β _ C H0 IH ⟨l, hl⟩) by
     cases c
     apply eq_of_heq
-    convert this <;> rw [insert_of_not_mem h]
+    convert! this <;> rw [insert_of_notMem h]
   rw [insertRec]
   apply cast_heq
 
@@ -357,7 +354,6 @@ theorem insertRec_insert_mk {C : AList β → Sort*} (H0 : C ∅)
   @insertRec_insert α β _ C H0 IH ⟨a, b⟩ l h
 
 /-! ### extract -/
-
 
 /-- Erase a key from the map, and return the corresponding value, if found. -/
 def extract (a : α) (s : AList β) : Option (β a) × AList β :=
@@ -371,7 +367,6 @@ theorem extract_eq_lookup_erase (a : α) (s : AList β) : extract a s = (lookup 
   simp [extract]; constructor <;> rfl
 
 /-! ### union -/
-
 
 /-- `s₁ ∪ s₂` is the key-based union of two association lists. It is
 left-biased: if there exists an `a ∈ s₁`, `lookup a (s₁ ∪ s₂) = lookup a s₁`.
@@ -438,10 +433,9 @@ end
 
 /-! ### disjoint -/
 
-
 /-- Two associative lists are disjoint if they have no common keys. -/
 def Disjoint (s₁ s₂ : AList β) : Prop :=
-  ∀ k ∈ s₁.keys, ¬k ∈ s₂.keys
+  ∀ k ∈ s₁.keys, k ∉ s₂.keys
 
 variable [DecidableEq α]
 

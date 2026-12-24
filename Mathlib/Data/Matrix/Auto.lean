@@ -3,14 +3,19 @@ Copyright (c) 2022 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.Algebra.Expr
-import Mathlib.Data.Matrix.Reflection
+module
+
+import Mathlib.Tactic.Bound.Init
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Finiteness.Attr
+import Mathlib.Tactic.SetLike
+import Mathlib.Util.CompileInductive
 
 /-! # Automatically generated lemmas for working with concrete matrices
 
 In Mathlib3, this file contained "magic" lemmas which autogenerate to the correct size of matrix.
 For instance, `Matrix.of_mul_of_fin` could be used as:
-```lean
+```code lean
 example {α} [AddCommMonoid α] [Mul α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁₁ b₁₂ b₂₁ b₂₂ : α) :
   !![a₁₁, a₁₂;
      a₂₁, a₂₂] * !![b₁₁, b₁₂;
@@ -20,6 +25,8 @@ example {α} [AddCommMonoid α] [Mul α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁�
 ```
 
 TODO: These magic lemmas have been skipped for now, though the plumbing lemmas in
-`Mathlib.Data.Matrix.Reflection` are still available.
+`Mathlib/Data/Matrix/Reflection.lean` are still available.
 They should probably be implemented as simprocs.
 -/
+
+public section

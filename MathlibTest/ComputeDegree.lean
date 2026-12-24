@@ -1,4 +1,8 @@
+module
 import Mathlib.Tactic.ComputeDegree
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 open Polynomial
 
@@ -56,13 +60,13 @@ example [Ring R] (g : R[X]) (hg : degree g ≤ 5) : degree (- C (z : R) * X ^ 5 
 
 example {N : WithBot ℕ} (nN : n ≤ N) : degree (- C z * X ^ n) ≤ N := by compute_degree!
 
-example [Ring R] : coeff (1 : R[X]) 0 = 1 := by compute_degree!
+example [Ring R] : (1 : R[X]).coeff 0 = 1 := by compute_degree!
 
-example [Ring R] : coeff (1 : R[X]) 2 = 0 := by compute_degree!
+example [Ring R] : (1 : R[X]).coeff 2 = 0 := by compute_degree!
 
-example [Ring R] : coeff (1 : R[X]) n = if n = 0 then 1 else 0 := by compute_degree!
+example [Ring R] : (1 : R[X]).coeff n = if n = 0 then 1 else 0 := by compute_degree!
 
-example [Ring R] (h : (0 : R) = 6) : coeff (1 : R[X]) 1 = 6 := by compute_degree!
+example [Ring R] (h : (0 : R) = 6) : (1 : R[X]).coeff 1 = 6 := by compute_degree!
 
 /-! Test error messages -/
 
@@ -79,7 +83,7 @@ example : natDegree (X + X ^ 2 : ℕ[X]) = 0 := by compute_degree!
 /--
 error: 'compute_degree' inapplicable. The goal
   X.natDegree ≠ 0
-is expected to be '≤' or '='.
+is expected to be '≤', '<' or '='.
 -/
 #guard_msgs in
 example : natDegree (X : ℕ[X]) ≠ 0 := by compute_degree!
@@ -209,6 +213,8 @@ example :
 
 example {F} [Ring F] : natDegree (X ^ 4 + 3 : F[X]) ≤ 4 := by compute_degree
 
+example {F} [Ring F] : natDegree ((-1) • X ^ 4 + 3 : F[X]) ≤ 4 := by compute_degree
+
 example : natDegree ((5 * X * C 3 : _root_.Rat[X]) ^ 4) ≤ 4 := by compute_degree
 
 example : natDegree ((C a * X) ^ 4) ≤ 4 := by compute_degree
@@ -226,6 +232,9 @@ example : natDegree (7 * X : R[X]) ≤ 1 := by compute_degree
 example {a : R} : natDegree (a • X ^ 5 : R[X]) ≤ 5 := by
   compute_degree
 
+example : natDegree (2 • X ^ 5 : R[X]) ≤ 5 := by
+  compute_degree
+
 example {a : R} (a0 : a ≠ 0) : natDegree (a • X ^ 5 + X : R[X]) = 5 := by
   compute_degree!
 
@@ -233,3 +242,32 @@ example {a : R} (a0 : a ≠ 0) : degree (a • X ^ 5 + X ^ 2 : R[X]) = 5 := by
   compute_degree!; rfl
 
 end tests_from_mathlib3
+
+variable [CommRing R] [Nontrivial R] in
+example : (X ^ 2 + 2 • X + C 1 : R[X]).natDegree = 2 := by
+  compute_degree!
+  simp [coeff_X]
+
+example : (C 1 + X * 3 * (X + 3) ^ 4 : Polynomial ℤ).natDegree < 10 := by
+  compute_degree!
+
+example : (C 1 + X * 3 * (X + 3) ^ 4 : Polynomial ℤ).degree < 10 := by
+  compute_degree!
+
+variable [CommRing R] in
+example : (X ^ 2 + 2 • X + C 1 : R[X]).natDegree < 3 := by
+  compute_degree!
+
+example : natDegree (-1 + X : ℤ[X]) = 1 := by compute_degree!
+
+example : degree (-1 + X : ℤ[X]) = 1 := by compute_degree!
+
+example : natDegree (-1 + 8 * X ^ 7 : ℤ[X]) = 7 := by compute_degree!
+
+example : (-1 + 8 * X ^ 7 : ℤ[X]).coeff 7 = 8 := by compute_degree!
+
+example : natDegree (-X + 8 * X ^ 7 : ℤ[X]) = 7 := by compute_degree!
+
+example : natDegree (-(2 * X) + 8 * X ^ 7 : ℤ[X]) = 7 := by compute_degree!
+
+example : natDegree (-(X ^ 3 - 1) : ℤ[X]) = 3 := by compute_degree!

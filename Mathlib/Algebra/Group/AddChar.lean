@@ -3,15 +3,20 @@ Copyright (c) 2022 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
-import Mathlib.Algebra.Ring.Regular
-import Mathlib.Algebra.Equiv.TransferInstance
+module
+
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Group.TransferInstance
+
 import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Group.Subgroup.Ker
+import Mathlib.Algebra.Group.Units.Equiv
 
 /-!
 # Characters from additive to multiplicative monoids
 
-Let `A` be an additive monoid, and `M` a multiplicative one. An *additive character* of `A` with
+Let `A` be an additive monoid, and `M` a multiplicative one. An _additive character_ of `A` with
 values in `M` is simply a map `A → M` which intertwines the addition operation on `A` with the
 multiplicative operation on `M`.
 
@@ -24,9 +29,9 @@ We also include some constructions specific to the case when `A = R` is a ring; 
 `x ↦ ψ (r * x)`.
 
 For more refined results of a number-theoretic nature (primitive characters, Gauss sums, etc)
-see `Mathlib.NumberTheory.LegendreSymbol.AddCharacter`.
+see `Mathlib/NumberTheory/LegendreSymbol/AddCharacter.lean`.
 
-# Implementation notes
+## Implementation notes
 
 Due to their role as the dual of an additive group, additive characters must themselves be an
 additive group. This contrasts to their pointwise operations which make them a multiplicative group.
@@ -39,6 +44,8 @@ https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Additive.20ch
 
 additive character
 -/
+
+@[expose] public section
 
 /-!
 ### Definitions related to and results on additive characters
@@ -87,9 +94,12 @@ section Basic
 variable {A B M N : Type*} [AddMonoid A] [AddMonoid B] [Monoid M] [Monoid N] {ψ : AddChar A M}
 
 /-- Define coercion to a function. -/
+@[macro_inline]
 instance instFunLike : FunLike (AddChar A M) A M where
   coe := AddChar.toFun
-  coe_injective' φ ψ h := by cases φ; cases ψ; congr
+  coe_injective φ ψ h := by cases φ; cases ψ; congr
+
+initialize_simps_projections AddChar (toFun → apply) -- needs to come after FunLike instance
 
 @[ext] lemma ext (f g : AddChar A M) (h : ∀ x : A, f x = g x) : f = g :=
   DFunLike.ext f g h
@@ -114,7 +124,7 @@ def toMonoidHom (φ : AddChar A M) : Multiplicative A →* M where
 -- this instance was a bad idea and conflicted with `instFunLike` above
 
 @[simp] lemma toMonoidHom_apply (ψ : AddChar A M) (a : Multiplicative A) :
-  ψ.toMonoidHom a = ψ a.toAdd :=
+    ψ.toMonoidHom a = ψ a.toAdd :=
   rfl
 
 /-- An additive character maps multiples by natural numbers to powers. -/
@@ -129,8 +139,6 @@ def toMonoidHomEquiv : AddChar A M ≃ (Multiplicative A →* M) where
   { toFun := f.toFun
     map_zero_eq_one' := f.map_one'
     map_add_eq_mul' := f.map_mul' }
-  left_inv _ := rfl
-  right_inv _ := rfl
 
 @[simp, norm_cast] lemma coe_toMonoidHomEquiv (ψ : AddChar A M) :
     ⇑(toMonoidHomEquiv ψ) = ψ ∘ Multiplicative.toAdd := rfl
@@ -163,8 +171,6 @@ def toAddMonoidHomEquiv : AddChar A M ≃ (A →+ Additive M) where
   { toFun := f.toFun
     map_zero_eq_one' := f.map_zero'
     map_add_eq_mul' := f.map_add' }
-  left_inv _ := rfl
-  right_inv _ := rfl
 
 @[simp, norm_cast]
 lemma coe_toAddMonoidHomEquiv (ψ : AddChar A M) :
@@ -177,22 +183,29 @@ lemma coe_toAddMonoidHomEquiv (ψ : AddChar A M) :
     toAddMonoidHomEquiv ψ a = Additive.ofMul (ψ a) := rfl
 
 @[simp] lemma toAddMonoidHomEquiv_symm_apply (ψ : A →+ Additive M) (a : A) :
-    toAddMonoidHomEquiv.symm ψ a = (ψ a).toMul  := rfl
+    toAddMonoidHomEquiv.symm ψ a = (ψ a).toMul := rfl
 
 /-- The trivial additive character (sending everything to `1`). -/
 instance instOne : One (AddChar A M) := toMonoidHomEquiv.one
 
+instance : IsOneApply (AddChar A M) where
+
 /-- The trivial additive character (sending everything to `1`). -/
 instance instZero : Zero (AddChar A M) := ⟨1⟩
 
-@[simp, norm_cast] lemma coe_one : ⇑(1 : AddChar A M) = 1 := rfl
+@[deprecated FunLike.coe_one +typeChanged (since := "2026-10-26")]
+lemma coe_one : ⇑(1 : AddChar A M) = 1 := rfl
+
 @[simp, norm_cast] lemma coe_zero : ⇑(0 : AddChar A M) = 1 := rfl
-@[simp] lemma one_apply (a : A) : (1 : AddChar A M) a = 1 := rfl
-@[simp] lemma zero_apply (a : A) : (0 : AddChar A M) a = 1 := rfl
+
+@[deprecated one_apply +typeChanged (since := "2026-10-26")]
+protected lemma one_apply (a : A) : (1 : AddChar A M) a = 1 := rfl
+
+@[simp] protected lemma zero_apply (a : A) : (0 : AddChar A M) a = 1 := rfl
 
 lemma one_eq_zero : (1 : AddChar A M) = (0 : AddChar A M) := rfl
 
-@[simp, norm_cast] lemma coe_eq_one : ⇑ψ = 1 ↔ ψ = 0 := by rw [← coe_zero, DFunLike.coe_fn_eq]
+@[norm_cast] lemma coe_eq_one : ⇑ψ = 1 ↔ ψ = 0 := by rw [← coe_zero, DFunLike.coe_fn_eq]
 
 @[simp] lemma toMonoidHomEquiv_zero : toMonoidHomEquiv (0 : AddChar A M) = 1 := rfl
 @[simp] lemma toMonoidHomEquiv_symm_one :
@@ -205,15 +218,15 @@ lemma one_eq_zero : (1 : AddChar A M) = (0 : AddChar A M) := rfl
 instance instInhabited : Inhabited (AddChar A M) := ⟨1⟩
 
 /-- Composing a `MonoidHom` with an `AddChar` yields another `AddChar`. -/
-def _root_.MonoidHom.compAddChar {N : Type*} [Monoid N] (f : M →* N) (φ : AddChar A M) :
+def _root_.MonoidHom.compAddChar (f : M →* N) (φ : AddChar A M) :
     AddChar A N := toMonoidHomEquiv.symm (f.comp φ.toMonoidHom)
 
 @[simp, norm_cast]
-lemma _root_.MonoidHom.coe_compAddChar {N : Type*} [Monoid N] (f : M →* N) (φ : AddChar A M) :
+lemma _root_.MonoidHom.coe_compAddChar (f : M →* N) (φ : AddChar A M) :
     f.compAddChar φ = f ∘ φ :=
   rfl
 
-@[simp, norm_cast]
+@[deprecated MonoidHom.coe_compAddChar (since := "2026-11-26")]
 lemma _root_.MonoidHom.compAddChar_apply (f : M →* N) (φ : AddChar A M) : f.compAddChar φ = f ∘ φ :=
   rfl
 
@@ -258,16 +271,28 @@ section toCommMonoid
 variable {ι A M : Type*} [AddMonoid A] [CommMonoid M]
 
 /-- When `M` is commutative, `AddChar A M` is a commutative monoid. -/
-instance instCommMonoid : CommMonoid (AddChar A M) := toMonoidHomEquiv.commMonoid
-/-- When `M` is commutative, `AddChar A M` is an additive commutative monoid. -/
-instance instAddCommMonoid : AddCommMonoid (AddChar A M) := Additive.addCommMonoid
+instance instCommMonoid : CommMonoid (AddChar A M) :=
+  fast_instance% toMonoidHomEquiv.commMonoid
 
-@[simp, norm_cast] lemma coe_mul (ψ χ : AddChar A M) : ⇑(ψ * χ) = ψ * χ := rfl
+/-- When `M` is commutative, `AddChar A M` is an additive commutative monoid. -/
+instance instAddCommMonoid : AddCommMonoid (AddChar A M) :=
+  inferInstanceAs (AddCommMonoid (Additive (AddChar A M)))
+
+instance : IsMulApply (AddChar A M) where
+
+instance : IsPowApply ℕ (AddChar A M) where
+
+@[deprecated FunLike.coe_mul +typeChanged (since := "2026-10-26")]
+lemma coe_mul (ψ χ : AddChar A M) : ⇑(ψ * χ) = ψ * χ := rfl
+
 @[simp, norm_cast] lemma coe_add (ψ χ : AddChar A M) : ⇑(ψ + χ) = ψ * χ := rfl
-@[simp, norm_cast] lemma coe_pow (ψ : AddChar A M) (n : ℕ) : ⇑(ψ ^ n) = ψ ^ n := rfl
+
+@[deprecated FunLike.coe_pow +typeChanged (since := "2026-10-26")]
+lemma coe_pow (ψ : AddChar A M) (n : ℕ) : ⇑(ψ ^ n) = ψ ^ n := rfl
+
 @[simp, norm_cast] lemma coe_nsmul (n : ℕ) (ψ : AddChar A M) : ⇑(n • ψ) = ψ ^ n := rfl
 
-@[simp, norm_cast]
+@[deprecated FunLike.coe_prod +typeChanged (since := "2026-10-26")]
 lemma coe_prod (s : Finset ι) (ψ : ι → AddChar A M) : ∏ i ∈ s, ψ i = ∏ i ∈ s, ⇑(ψ i) := by
   induction s using Finset.cons_induction <;> simp [*]
 
@@ -275,15 +300,21 @@ lemma coe_prod (s : Finset ι) (ψ : ι → AddChar A M) : ∏ i ∈ s, ψ i = �
 lemma coe_sum (s : Finset ι) (ψ : ι → AddChar A M) : ∑ i ∈ s, ψ i = ∏ i ∈ s, ⇑(ψ i) := by
   induction s using Finset.cons_induction <;> simp [*]
 
-@[simp] lemma mul_apply (ψ φ : AddChar A M) (a : A) : (ψ * φ) a = ψ a * φ a := rfl
-@[simp] lemma add_apply (ψ φ : AddChar A M) (a : A) : (ψ + φ) a = ψ a * φ a := rfl
-@[simp] lemma pow_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (ψ ^ n) a = (ψ a) ^ n := rfl
-@[simp] lemma nsmul_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (n • ψ) a = (ψ a) ^ n := rfl
+@[deprecated mul_apply +typeChanged (since := "2026-10-26")]
+protected lemma mul_apply (ψ φ : AddChar A M) (a : A) : (ψ * φ) a = ψ a * φ a := rfl
 
-lemma prod_apply (s : Finset ι) (ψ : ι → AddChar A M) (a : A) :
+@[simp] protected lemma add_apply (ψ φ : AddChar A M) (a : A) : (ψ + φ) a = ψ a * φ a := rfl
+
+@[deprecated pow_apply +typeChanged (since := "2026-10-26")]
+protected lemma pow_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (ψ ^ n) a = (ψ a) ^ n := rfl
+
+@[simp] protected lemma nsmul_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (n • ψ) a = (ψ a) ^ n := rfl
+
+@[deprecated prod_apply +typeChanged (since := "2026-10-26")]
+protected lemma prod_apply (s : Finset ι) (ψ : ι → AddChar A M) (a : A) :
     (∏ i ∈ s, ψ i) a = ∏ i ∈ s, ψ i a := by rw [coe_prod, Finset.prod_apply]
 
-lemma sum_apply (s : Finset ι) (ψ : ι → AddChar A M) (a : A) :
+protected lemma sum_apply (s : Finset ι) (ψ : ι → AddChar A M) (a : A) :
     (∑ i ∈ s, ψ i) a = ∏ i ∈ s, ψ i a := by rw [coe_sum, Finset.prod_apply]
 
 lemma mul_eq_add (ψ χ : AddChar A M) : ψ * χ = ψ + χ := rfl
@@ -332,7 +363,6 @@ lemma sum_eq_ite (ψ : AddChar A R) [Decidable (ψ = 0)] :
 variable [CharZero R]
 
 lemma sum_eq_zero_iff_ne_zero : ∑ x, ψ x = 0 ↔ ψ ≠ 0 := by
-  classical
   rw [sum_eq_ite, Ne.ite_eq_right_iff]; exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
 
 lemma sum_ne_zero_iff_eq_zero : ∑ x, ψ x ≠ 0 ↔ ψ = 0 := sum_eq_zero_iff_ne_zero.not_left
@@ -350,13 +380,12 @@ variable {A M : Type*} [AddCommGroup A] [CommMonoid M]
 
 Note that the inverse is defined using negation on the domain; we do not assume `M` has an
 inversion operation for the definition (but see `AddChar.map_neg_eq_inv` below). -/
-instance instCommGroup : CommGroup (AddChar A M) :=
-  { instCommMonoid with
-    inv := fun ψ ↦ ψ.compAddMonoidHom negAddMonoidHom
-    inv_mul_cancel := fun ψ ↦ by ext1 x; simp [negAddMonoidHom, ← map_add_eq_mul]}
+instance instCommGroup : CommGroup (AddChar A M) where
+  inv ψ := ψ.compAddMonoidHom negAddMonoidHom
+  inv_mul_cancel ψ := by ext1 x; simp [negAddMonoidHom, ← map_add_eq_mul]
 
 /-- The additive characters on a commutative additive group form a commutative group. -/
-instance : AddCommGroup (AddChar A M) := Additive.addCommGroup
+instance : AddCommGroup (AddChar A M) := inferInstanceAs <| AddCommGroup (Additive (AddChar A M))
 
 @[simp] lemma inv_apply (ψ : AddChar A M) (a : A) : ψ⁻¹ a = ψ (-a) := rfl
 @[simp] lemma neg_apply (ψ : AddChar A M) (a : A) : (-ψ) a = ψ (-a) := rfl
@@ -437,7 +466,7 @@ def mulShift (ψ : AddChar R M) (r : R) : AddChar R M :=
 @[simp] lemma mulShift_apply {ψ : AddChar R M} {r : R} {x : R} : mulShift ψ r x = ψ (r * x) :=
   rfl
 
-/-- `ψ⁻¹ = mulShift ψ (-1))`. -/
+/-- `ψ⁻¹ = mulShift ψ (-1)`. -/
 theorem inv_mulShift (ψ : AddChar R M) : ψ⁻¹ = mulShift ψ (-1) := by
   ext
   rw [inv_apply, mulShift_apply, neg_mul, one_mul]
@@ -476,10 +505,8 @@ lemma mulShift_unit_eq_one_iff (ψ : AddChar R M) {u : R} (hu : IsUnit u) :
   refine ⟨fun h ↦ ?_, ?_⟩
   · ext1 y
     rw [show y = u * (hu.unit⁻¹ * y) by rw [← mul_assoc, IsUnit.mul_val_inv, one_mul]]
-    simpa only [mulShift_apply] using DFunLike.ext_iff.mp h (hu.unit⁻¹ * y)
-  · rintro rfl
-    ext1 y
-    rw [mulShift_apply, one_apply, one_apply]
+    simpa only [mulShift_apply] using! DFunLike.ext_iff.mp h (hu.unit⁻¹ * y)
+  · solve_by_elim
 
 end Ring
 

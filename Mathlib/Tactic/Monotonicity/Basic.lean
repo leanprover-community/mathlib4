@@ -3,8 +3,10 @@ Copyright (c) 2019 Simon Hudon. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Simon Hudon
 -/
-import Lean.Elab.Tactic.SolveByElim
-import Mathlib.Tactic.Monotonicity.Attr
+module
+
+public meta import Lean.Elab.Tactic.SolveByElim
+public import Mathlib.Tactic.Monotonicity.Attr
 
 /-! # Monotonicity tactic
 
@@ -23,6 +25,8 @@ local hypotheses and `rfl` are all applied repeatedly until nothing more is appl
 for this in Lean 3 was `mono*`. Both `mono` and `mono*` implement this behavior for now.
 -/
 
+public meta section
+
 open Lean Elab Tactic Parser Tactic
 open Tactic SolveByElim
 
@@ -30,7 +34,7 @@ namespace Mathlib.Tactic.Monotonicity
 
 /--
 `mono` applies monotonicity rules and local hypotheses repetitively.  For example,
-```lean
+```code lean
 example (x y z k : ℤ)
     (h : 3 ≤ (4 : ℤ))
     (h' : z ≤ y) :

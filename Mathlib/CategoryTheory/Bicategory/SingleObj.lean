@@ -3,8 +3,10 @@ Copyright (c) 2022 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison
 -/
-import Mathlib.CategoryTheory.Bicategory.End
-import Mathlib.CategoryTheory.Monoidal.Functor
+module
+
+public import Mathlib.CategoryTheory.Bicategory.End
+public import Mathlib.CategoryTheory.Monoidal.Functor
 
 /-!
 # Promoting a monoidal category to a single object bicategory.
@@ -20,15 +22,19 @@ We verify that the endomorphisms of that single object recovers the original mon
 One could go much further: the bicategory of monoidal categories
 (equipped with monoidal functors and monoidal natural transformations)
 is equivalent to the bicategory consisting of
+
 * single object bicategories,
 * pseudofunctors, and
-* (oplax) natural transformations `η` such that `η.app PUnit.unit = 𝟙 _`.
+* (oplax) natural transformations `η` such that `η.app Unit.unit = 𝟙 _`.
 -/
 
+@[expose] public section
+
+universe v u
 
 namespace CategoryTheory
 
-variable (C : Type*) [Category C] [MonoidalCategory C]
+variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
 
 /-- Promote a monoidal category to a bicategory with a single object.
 (The objects of the monoidal category become the 1-morphisms,
@@ -36,14 +42,9 @@ with composition given by tensor product,
 and the morphisms of the monoidal category become the 2-morphisms.)
 -/
 @[nolint unusedArguments]
-def MonoidalSingleObj (C : Type*) [Category C] [MonoidalCategory C] :=
-  PUnit
--- The `Inhabited` instance should be constructed by a deriving handler.
--- https://github.com/leanprover-community/mathlib4/issues/380
-
-instance : Inhabited (MonoidalSingleObj C) := by
-  unfold MonoidalSingleObj
-  infer_instance
+def MonoidalSingleObj (C : Type u) [Category.{v} C] [MonoidalCategory C] :=
+  Unit
+deriving Inhabited
 
 open MonoidalCategory
 
@@ -63,9 +64,10 @@ namespace MonoidalSingleObj
 /-- The unique object in the bicategory obtained by "promoting" a monoidal category. -/
 @[nolint unusedArguments]
 protected def star : MonoidalSingleObj C :=
-  PUnit.unit
+  Unit.unit
 
-/-- The monoidal functor from the endomorphisms of the single object
+/--
+The monoidal functor from the endomorphisms of the single object
 when we promote a monoidal category to a single object bicategory,
 to the original monoidal category.
 
@@ -76,11 +78,13 @@ def endMonoidalStarFunctor : (EndMonoidal (MonoidalSingleObj.star C)) ⥤ C wher
   obj X := X
   map f := f
 
+set_option backward.defeqAttrib.useBackward true in
 instance : (endMonoidalStarFunctor C).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
       μIso := fun _ _ ↦ Iso.refl _ }
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence between the endomorphisms of the single object
 when we promote a monoidal category to a single object bicategory,
 and the original monoidal category.

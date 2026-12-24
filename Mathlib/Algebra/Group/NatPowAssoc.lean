@@ -3,9 +3,11 @@ Copyright (c) 2023 Scott Carnahan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Carnahan
 -/
-import Mathlib.Algebra.Ring.Int.Defs
-import Mathlib.Data.Nat.Cast.Basic
-import Mathlib.Algebra.Group.Prod
+module
+
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Ring.Int.Defs
+public import Mathlib.Data.Nat.Cast.Basic
 
 /-!
 # Typeclasses for power-associative structures
@@ -15,24 +17,25 @@ The class is a Prop-valued mixin named `NatPowAssoc`.
 
 ## Results
 
-- `npow_add` a defining property: `x ^ (k + n) = x ^ k * x ^ n`
-- `npow_one` a defining property: `x ^ 1 = x`
-- `npow_assoc` strictly positive powers of an element have associative multiplication.
-- `npow_comm` `x ^ m * x ^ n = x ^ n * x ^ m` for strictly positive `m` and `n`.
-- `npow_mul` `x ^ (m * n) = (x ^ m) ^ n` for strictly positive `m` and `n`.
-- `npow_eq_pow` monoid exponentiation coincides with semigroup exponentiation.
+* `npow_add` a defining property: `x ^ (k + n) = x ^ k * x ^ n`
+* `npow_one` a defining property: `x ^ 1 = x`
+* `npow_assoc` strictly positive powers of an element have associative multiplication.
+* `npow_comm` `x ^ m * x ^ n = x ^ n * x ^ m` for strictly positive `m` and `n`.
+* `npow_mul` `x ^ (m * n) = (x ^ m) ^ n` for strictly positive `m` and `n`.
+* `npow_eq_pow` monoid exponentiation coincides with semigroup exponentiation.
 
 ## Instances
 
 We also produce the following instances:
 
-- `NatPowAssoc` for Monoids, Pi types and products.
+* `NatPowAssoc` for Monoids, Pi types and products.
 
 ## TODO
 
-* to_additive?
-
+* `to_additive`?
 -/
+
+public section
 
 assert_not_exists DenselyOrdered
 
@@ -51,7 +54,7 @@ section MulOneClass
 
 variable [MulOneClass M] [Pow M ℕ] [NatPowAssoc M]
 
-theorem npow_add (k n : ℕ) (x : M) : x ^ (k + n) = x ^ k * x ^ n  :=
+theorem npow_add (k n : ℕ) (x : M) : x ^ (k + n) = x ^ k * x ^ n :=
   NatPowAssoc.npow_add k n x
 
 @[simp]
@@ -71,7 +74,7 @@ theorem npow_mul_comm (m n : ℕ) (x : M) :
 
 theorem npow_mul (x : M) (m n : ℕ) : x ^ (m * n) = (x ^ m) ^ n := by
   induction n with
-  | zero => rw [npow_zero, Nat.mul_zero, npow_zero]
+  | zero => rw [npow_zero, mul_zero, npow_zero]
   | succ n ih => rw [mul_add, npow_add, ih, mul_one, npow_add, npow_one]
 
 theorem npow_mul' (x : M) (m n : ℕ) : x ^ (m * n) = (x ^ n) ^ m := by
@@ -83,7 +86,7 @@ end MulOneClass
 section Neg
 
 theorem neg_npow_assoc {R : Type*} [NonAssocRing R] [Pow R ℕ] [NatPowAssoc R] (a b : R) (k : ℕ) :
-    (-1)^k * a * b = (-1)^k * (a * b) := by
+    (-1) ^ k * a * b = (-1) ^ k * (a * b) := by
   induction k with
   | zero => simp only [npow_zero, one_mul]
   | succ k ih =>
@@ -122,7 +125,7 @@ theorem Nat.cast_npow (R : Type*) [NonAssocSemiring R] [Pow R ℕ] [NatPowAssoc 
 
 @[simp, norm_cast]
 theorem Int.cast_npow (R : Type*) [NonAssocRing R] [Pow R ℕ] [NatPowAssoc R]
-    (n : ℤ) : ∀(m : ℕ), @Int.cast R NonAssocRing.toIntCast (n ^ m) = (n : R) ^ m
+    (n : ℤ) : ∀ (m : ℕ), @Int.cast R NonAssocRing.toIntCast (n ^ m) = (n : R) ^ m
   | 0 => by
     rw [pow_zero, npow_zero, Int.cast_one]
   | m + 1 => by

@@ -3,13 +3,21 @@ Copyright (c) 2024 Matthew Robert Ballard. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Matthew Robert Ballard, Damiano Testa
 -/
+module
 
-import Lean.Elab.Command
-import Mathlib.Init
+public meta import Lean.Elab.Command
+-- Import this linter explicitly to ensure that
+-- this file has a valid copyright header and module docstring.
+public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
+
+meta import Lean.Parser.Term
+meta import Mathlib.Util.VersoRoles
 
 /-!
 # `#parse` -- a command to parse text and log outputs
 -/
+
+public meta section
 
 namespace Mathlib.GuardExceptions
 
@@ -24,8 +32,25 @@ def captureException (env : Environment) (s : ParserFn) (input : String) : Excep
   let s := s.run ictx { env, options := {} } (getTokenTable env) (mkParserState input)
   if !s.allErrors.isEmpty then
     .error (s.toErrorMsg ictx)
-  else if ictx.input.atEnd s.pos then
+  else if ictx.atEnd s.pos then
     .ok s.stxStack.back
+  else
+    .error ((s.mkError "end of input").toErrorMsg ictx)
+
+/--
+Parse a string as a tactic sequence.
+
+This is a slight modification of `Parser.runParserCategory`.
+-/
+def parseAsTacticSeq (env : Environment) (input : String) (fileName := "<input>") :
+    Except String (TSyntax ``Lean.Parser.Tactic.tacticSeq) :=
+  let p := andthenFn whitespace Tactic.tacticSeq.fn
+  let ictx := mkInputContext input fileName
+  let s := p.run ictx { env, options := {} } (getTokenTable env) (mkParserState input)
+  if s.hasError then
+    .error (s.toErrorMsg ictx)
+  else if s.pos.atEnd input then
+    .ok ⟨s.stxStack.back⟩
   else
     .error ((s.mkError "end of input").toErrorMsg ictx)
 
@@ -39,7 +64,7 @@ if the parse is successful, then the output is captured in an exception.
 In either case, `#guard_msgs` can then be used to capture the resulting parsing errors.
 
 For instance, `#parse` can be used as follows
-```lean
+```code lean
 /-- error: <input>:1:3: Stacks tags must be exactly 4 characters -/
 #guard_msgs in #parse Mathlib.Stacks.stacksTagFn => "A05"
 ```

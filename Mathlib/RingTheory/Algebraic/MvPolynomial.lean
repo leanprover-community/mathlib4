@@ -3,9 +3,10 @@ Copyright (c) 2019 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.Algebra.MvPolynomial.Supported
-import Mathlib.RingTheory.Adjoin.Polynomial
-import Mathlib.RingTheory.Algebraic.Basic
+module
+
+public import Mathlib.Algebra.MvPolynomial.Supported
+public import Mathlib.RingTheory.Algebraic.Basic
 
 /-!
 # Transcendental elements in `MvPolynomial`
@@ -13,6 +14,8 @@ import Mathlib.RingTheory.Algebraic.Basic
 This file lists some results on some elements in `MvPolynomial σ R` being transcendental
 over the base ring `R` and subrings `MvPolynomial.supported` of `MvPolynomial σ R`.
 -/
+
+public section
 
 universe u v w
 
@@ -37,10 +40,10 @@ theorem transcendental_supported_polynomial_aeval_X {i : σ} {s : Set σ} (h : i
     ((optionEquivLeft R s).symm.trans (optionEquivRight R s)).toAlgHom
   let v := ((Polynomial.aeval (R := supported R s)
     (Polynomial.aeval (X i : MvPolynomial σ R) f)).restrictScalars R).comp
-      (Polynomial.mapAlgEquiv (supportedEquivMvPolynomial s).symm).toAlgHom
+      (Polynomial.mapAlgEquiv (supportedEquivMvPolynomial (R := R) s).symm).toAlgHom
   replace hf : Function.Injective u := by
-    simp only [AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_comp, Subalgebra.coe_val,
-      AlgHom.coe_coe, AlgEquiv.coe_trans, Function.comp_assoc, u]
+    simp only [AlgHom.coe_comp, Subalgebra.coe_val,
+      AlgEquiv.coe_toAlgHom, AlgEquiv.coe_trans, Function.comp_assoc, u]
     apply Subtype.val_injective.comp
     simp only [EquivLike.comp_injective]
     apply hf.comp
@@ -55,16 +58,17 @@ theorem transcendental_supported_polynomial_aeval_X {i : σ} {s : Set σ} (h : i
     · ext1
       simp [Set.subtypeInsertEquivOption, Subalgebra.algebraMap_eq, optionEquivLeft_symm_apply]
     · simp [Set.subtypeInsertEquivOption, h1, optionEquivLeft_symm_apply]
-  simpa only [h2, v, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_comp, AlgHom.coe_coe,
+  simpa only [h2, v, AlgHom.coe_comp, AlgEquiv.coe_toAlgHom,
     EquivLike.injective_comp, AlgHom.coe_restrictScalars'] using hf
 
 theorem transcendental_polynomial_aeval_X (i : σ) {f : R[X]} (hf : Transcendental R f) :
     Transcendental R (Polynomial.aeval (X i : MvPolynomial σ R) f) := by
-  have := transcendental_supported_polynomial_aeval_X R (Set.not_mem_empty i) hf
+  have := transcendental_supported_polynomial_aeval_X R (Set.notMem_empty i) hf
   let g := (Algebra.botEquivOfInjective (MvPolynomial.C_injective σ R)).symm.trans
     (Subalgebra.equivOfEq _ _ supported_empty).symm
-  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g (RingHom.id (MvPolynomial σ R))
-    Function.injective_id (by ext1; rfl), RingHom.id_apply, ← Transcendental]
+  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g.toRingEquiv
+      (RingHom.id (MvPolynomial σ R)) Function.injective_id (by ext1; rfl), RingHom.id_apply,
+    ← Transcendental]
 
 theorem transcendental_polynomial_aeval_X_iff (i : σ) {f : R[X]} :
     Transcendental R (Polynomial.aeval (X i : MvPolynomial σ R) f) ↔ Transcendental R f := by
@@ -78,14 +82,14 @@ theorem transcendental_supported_polynomial_aeval_X_iff
     i ∉ s ∧ Transcendental R f := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h, hf⟩ ↦ transcendental_supported_polynomial_aeval_X R h hf⟩
   · rw [Transcendental] at h
-    contrapose! h
+    contrapose h
     refine isAlgebraic_algebraMap (⟨Polynomial.aeval (X i) f, ?_⟩ : supported R s)
     exact Algebra.adjoin_mono (Set.singleton_subset_iff.2 (Set.mem_image_of_mem _ h))
       (Polynomial.aeval_mem_adjoin_singleton _ _)
   · rw [← transcendental_polynomial_aeval_X_iff R i]
     refine h.restrictScalars fun _ _ heq ↦ MvPolynomial.C_injective σ R ?_
     simp_rw [← MvPolynomial.algebraMap_eq]
-    exact congr($(heq).1)
+    congrm $(heq).val
 
 theorem transcendental_supported_X {i : σ} {s : Set σ} (h : i ∉ s) :
     Transcendental (supported R s) (X i : MvPolynomial σ R) := by

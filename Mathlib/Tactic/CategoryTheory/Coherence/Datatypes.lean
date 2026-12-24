@@ -3,36 +3,41 @@ Copyright (c) 2024 Yuma Mizuno. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuma Mizuno
 -/
-import Lean.Meta.Basic
-import Mathlib.Init
+module
+
+public meta import Lean.Meta.Basic
+public import Mathlib.Init
 
 /-!
 # Datatypes for bicategory like structures
 
 This file defines the basic datatypes for bicategory like structures. We will use these datatypes
 to write tactics that can be applied to both monoidal categories and bicategories:
-- `Obj`: objects type
-- `Atom₁`: atomic 1-morphisms type
-- `Mor₁`: 1-morphisms type
-- `Atom`: atomic non-structural 2-morphisms type
-- `Mor₂`: 2-morphisms type
-- `AtomIso`: atomic non-structural 2-isomorphisms type
-- `Mor₂Iso`: 2-isomorphisms type
-- `NormalizedHom`: normalized 1-morphisms type
+
+* `Obj`: objects type
+* `Atom₁`: atomic 1-morphisms type
+* `Mor₁`: 1-morphisms type
+* `Atom`: atomic non-structural 2-morphisms type
+* `Mor₂`: 2-morphisms type
+* `AtomIso`: atomic non-structural 2-isomorphisms type
+* `Mor₂Iso`: 2-isomorphisms type
+* `NormalizedHom`: normalized 1-morphisms type
 
 A term of these datatypes wraps the corresponding `Expr` term, which can be extracted by
 e.g. `η.e` for `η : Mor₂`.
 
 The operations of these datatypes are defined in a monad `m` with the corresponding typeclasses:
-- `MonadMor₁`: operations on `Mor₁`
-- `MonadMor₂Iso`: operations on `Mor₂Iso`
-- `MonadMor₂`: operations on `Mor₂`
+
+* `MonadMor₁`: operations on `Mor₁`
+* `MonadMor₂Iso`: operations on `Mor₂Iso`
+* `MonadMor₂`: operations on `Mor₂`
 
 For example, a monad `m` with `[MonadMor₂ m]` provides the operation
 `MonadMor₂.comp₂M : Mor₂Iso → Mor₂Iso → m Mor₂Iso`, which constructs the expression for the
 composition `η ≫ θ` of 2-morphisms `η` and `θ` in the monad `m`.
-
 -/
+
+public meta section
 
 open Lean Meta
 
@@ -162,9 +167,41 @@ inductive Mor₂Iso : Type where
   deriving Inhabited
 
 /-- A monad equipped with the ability to unfold `BicategoricalCoherence.iso`. -/
-class MonadCoherehnceHom (m : Type → Type) where
+class MonadCoherenceHom (m : Type → Type) where
   /-- Unfold a coherence isomorphism. -/
   unfoldM (α : CoherenceHom) : m Mor₂Iso
+
+@[deprecated (since := "2026-09-17")] alias MonadCoherehnceHom := MonadCoherenceHom
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.unfoldM := MonadCoherenceHom.unfoldM
+
+-- The remaining declarations the compiler generates for the class, so that the rename leaves no
+-- name behind. `rec`, `recOn` and `noConfusion` have no executable code, hence `noncomputable`.
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.casesOn := MonadCoherenceHom.casesOn
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.ctorIdx := MonadCoherenceHom.ctorIdx
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.mk := MonadCoherenceHom.mk
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.mk.noConfusion := MonadCoherenceHom.mk.noConfusion
+
+@[deprecated (since := "2026-09-17")]
+alias MonadCoherehnceHom.noConfusionType := MonadCoherenceHom.noConfusionType
+
+@[deprecated (since := "2026-09-17")]
+noncomputable alias MonadCoherehnceHom.noConfusion := MonadCoherenceHom.noConfusion
+
+@[deprecated (since := "2026-09-17")]
+noncomputable alias MonadCoherehnceHom.rec := MonadCoherenceHom.rec
+
+@[deprecated (since := "2026-09-17")]
+noncomputable alias MonadCoherehnceHom.recOn := MonadCoherenceHom.recOn
 
 /-- The underlying lean expression of a 2-isomorphism. -/
 def StructuralAtom.e : StructuralAtom → Expr
@@ -289,9 +326,10 @@ structure Atom where
   deriving Inhabited
 
 /-- `Mor₂` expressions defined below will have the `isoLift? : Option IsoLift` field.
-For `η : Mor₂` such that `η.isoLift? = .some isoLift`, we have the following data:
-- `isoLift.e`: an expression for a 2-isomorphism `η'`, given as a `Mor₂Iso` term,
-- `isoLift.eq`: a lean expression for the proof that `η'.hom = η`.
+For `η : Mor₂` such that `η.isoLift? = some isoLift`, we have the following data:
+
+* `isoLift.e`: an expression for a 2-isomorphism `η'`, given as a `Mor₂Iso` term,
+* `isoLift.eq`: a lean expression for the proof that `η'.hom = η`.
 -/
 structure IsoLift where
   /-- The expression for the 2-isomorphism. -/
@@ -412,7 +450,7 @@ inductive NormalizedHom : Type
 /-- The underlying expression of a normalized 1-morphism. -/
 def NormalizedHom.e : NormalizedHom → Mor₁
   | NormalizedHom.nil e _ => e
-  | NormalizedHom.cons e _ _  => e
+  | NormalizedHom.cons e _ _ => e
 
 /-- The domain of a normalized 1-morphism. -/
 def NormalizedHom.src : NormalizedHom → Obj
@@ -443,7 +481,7 @@ class Context (ρ : Type) where
 export Context (mkContext?)
 
 /-- Construct a context from a lean expression for a 2-morphism. -/
-def mkContext {ρ  : Type} [Context ρ] (e : Expr) : MetaM ρ := do
+def mkContext {ρ : Type} [Context ρ] (e : Expr) : MetaM ρ := do
   match ← mkContext? e with
   | some c => return c
   | none => throwError "failed to construct a monoidal category or bicategory context from {e}"

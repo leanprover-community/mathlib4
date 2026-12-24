@@ -3,10 +3,9 @@ Copyright (c) 2020 Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bhavik Mehta, Andrew Yang
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Terminal
-import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
+module
+
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 
 /-!
 # Constructing binary product from pullbacks and terminal object.
@@ -17,6 +16,7 @@ has pullbacks and a terminal object, then it has binary products.
 We also provide the dual.
 -/
 
+@[expose] public section
 
 universe v v' u u'
 
@@ -42,7 +42,7 @@ def isBinaryProductOfIsTerminalIsPullback (F : Discrete WalkingPair ⥤ C) (c : 
         (hX.hom_ext (_ ≫ f) (_ ≫ g))
     dsimp; rw [← J, ← J]
     apply hc.hom_ext
-    rintro (_ | (_ | _)) <;> simp only [PullbackCone.mk_π_app_one, PullbackCone.mk_π_app]
+    rintro (_ | (_ | _)) <;> simp only [PullbackCone.mk_π_app]
     exacts [(Category.assoc _ _ _).symm.trans (hc.fac_assoc c' WalkingCospan.left f).symm,
       (hc.fac c' WalkingCospan.left).symm, (hc.fac c' WalkingCospan.right).symm]
 
@@ -60,9 +60,9 @@ def isPullbackOfIsTerminalIsProduct {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h
     IsLimit (PullbackCone.mk _ _ (show h ≫ f = k ≫ g from H₁.hom_ext _ _)) := by
   apply PullbackCone.isLimitAux'
   intro s
-  use H₂.lift (BinaryFan.mk s.fst s.snd)
-  use H₂.fac (BinaryFan.mk s.fst s.snd) ⟨WalkingPair.left⟩
-  use H₂.fac (BinaryFan.mk s.fst s.snd) ⟨WalkingPair.right⟩
+  use BinaryFan.IsLimit.lift H₂ s.fst s.snd
+  use BinaryFan.IsLimit.lift_fst _ _ _
+  use BinaryFan.IsLimit.lift_snd _ _ _
   intro m h₁ h₂
   apply H₂.hom_ext
   rintro ⟨⟨⟩⟩
@@ -94,7 +94,7 @@ lemma preservesBinaryProducts_of_preservesTerminal_and_pullbacks [HasTerminal C]
     [HasPullbacks C] [PreservesLimitsOfShape (Discrete.{0} PEmpty) F]
     [PreservesLimitsOfShape WalkingCospan F] : PreservesLimitsOfShape (Discrete WalkingPair) F :=
   ⟨fun {K} =>
-    preservesLimit_of_preserves_limit_cone (limitConeOfTerminalAndPullbacks K).2
+    preservesLimit_of_preserves_limit_cone (limitConeOfTerminalAndPullbacks K).isLimit
       (by
         apply
           isBinaryProductOfIsTerminalIsPullback _ _ (isLimitOfHasTerminalOfPreservesLimit F)
@@ -147,7 +147,7 @@ def isBinaryCoproductOfIsInitialIsPushout (F : Discrete WalkingPair ⥤ C) (c : 
     dsimp; rw [← J, ← J]
     apply hc.hom_ext
     rintro (_ | (_ | _)) <;>
-      simp only [PushoutCocone.mk_ι_app_zero, PushoutCocone.mk_ι_app, Category.assoc]
+      simp only [PushoutCocone.mk_ι_app, Category.assoc]
     on_goal 1 => congr 1
     exacts [(hc.fac c' WalkingSpan.left).symm, (hc.fac c' WalkingSpan.left).symm,
       (hc.fac c' WalkingSpan.right).symm]
@@ -166,9 +166,9 @@ def isPushoutOfIsInitialIsCoproduct {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h
     IsColimit (PushoutCocone.mk _ _ (show h ≫ f = k ≫ g from H₁.hom_ext _ _)) := by
   apply PushoutCocone.isColimitAux'
   intro s
-  use H₂.desc (BinaryCofan.mk s.inl s.inr)
-  use H₂.fac (BinaryCofan.mk s.inl s.inr) ⟨WalkingPair.left⟩
-  use H₂.fac (BinaryCofan.mk s.inl s.inr) ⟨WalkingPair.right⟩
+  use BinaryCofan.IsColimit.desc H₂ s.inl s.inr
+  use BinaryCofan.IsColimit.inl_desc H₂ _ _
+  use BinaryCofan.IsColimit.inr_desc H₂ _ _
   intro m h₁ h₂
   apply H₂.hom_ext
   rintro ⟨⟨⟩⟩
@@ -197,7 +197,7 @@ lemma preservesBinaryCoproducts_of_preservesInitial_and_pushouts [HasInitial C]
     [HasPushouts C] [PreservesColimitsOfShape (Discrete.{0} PEmpty) F]
     [PreservesColimitsOfShape WalkingSpan F] : PreservesColimitsOfShape (Discrete WalkingPair) F :=
   ⟨fun {K} =>
-    preservesColimit_of_preserves_colimit_cocone (colimitCoconeOfInitialAndPushouts K).2 (by
+    preservesColimit_of_preserves_colimit_cocone (colimitCoconeOfInitialAndPushouts K).isColimit (by
       apply
         isBinaryCoproductOfIsInitialIsPushout _ _
           (isColimitOfHasInitialOfPreservesColimit F)

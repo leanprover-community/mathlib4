@@ -3,7 +3,10 @@ Copyright (c) 2024 Google. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Wong
 -/
-import Mathlib.Computability.DFA
+module
+
+public import Mathlib.Computability.DFA
+
 import Mathlib.Data.Set.Finite.Basic
 
 /-!
@@ -11,15 +14,17 @@ import Mathlib.Data.Set.Finite.Basic
 
 This file proves the Myhill–Nerode theorem using left quotients.
 
-Given a language `L` and a word `x`, the *left quotient* of `L` by `x` is the set of suffixes `y`
-such that `x ++ y` is in `L`. The *Myhill–Nerode theorem* shows that each left quotient, in fact,
+Given a language `L` and a word `x`, the _left quotient_ of `L` by `x` is the set of suffixes `y`
+such that `x ++ y` is in `L`. The _Myhill–Nerode theorem_ shows that each left quotient, in fact,
 corresponds to the state of an automaton that matches `L`, and that `L` is regular if and only if
 there are finitely many such states.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem>
+* {url}`https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem`
 -/
+
+@[expose] public section
 
 universe u v
 variable {α : Type u} {σ : Type v} {L : Language α}
@@ -27,13 +32,14 @@ variable {α : Type u} {σ : Type v} {L : Language α}
 namespace Language
 
 variable (L) in
-/-- The *left quotient* of `x` is the set of suffixes `y` such that `x ++ y` is in `L`. -/
+/-- The _left quotient_ of `x` is the set of suffixes `y` such that `x ++ y` is in `L`. -/
 def leftQuotient (x : List α) : Language α := { y | x ++ y ∈ L }
 
 variable (L) in
 @[simp]
 theorem leftQuotient_nil : L.leftQuotient [] = L := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 variable (L) in
 theorem leftQuotient_append (x y : List α) :
     L.leftQuotient (x ++ y) = (L.leftQuotient x).leftQuotient y := by

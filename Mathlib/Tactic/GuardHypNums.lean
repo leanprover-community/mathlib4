@@ -3,12 +3,19 @@ Copyright (c) 2022 Robert Y. Lewis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Y. Lewis
 -/
+module
+
+public meta import Lean.Elab.Tactic.Basic
+
 import Mathlib.Init
-import Lean.Elab.Tactic.Basic
 
 /-!
+# The `guard_hyp_nums` tactic
+
 A tactic stub file for the `guard_hyp_nums` tactic.
 -/
+
+public meta section
 
 open Lean Meta Elab Tactic
 

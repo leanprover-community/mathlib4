@@ -3,8 +3,11 @@ Copyright (c) 2017 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
-import Mathlib.Data.Finset.Filter
-import Mathlib.Data.Finite.Defs
+module
+
+public import Mathlib.Basic.Finite.Defs
+public import Mathlib.Data.Finset.Filter
+public import Mathlib.Order.Lex
 
 /-!
 # Finite types
@@ -24,6 +27,7 @@ the equivalence with `Fin (Fintype.card α)`, and pigeonhole principles.
 ## Instances
 
 Instances for `Fintype` for
+
 * `{x // p x}` are in this file as `Fintype.subtype`
 * `Option α` are in `Data.Fintype.Option`
 * `α × β` are in `Data.Fintype.Prod`
@@ -35,6 +39,8 @@ These files also contain appropriate `Infinite` instances for these types.
 `Infinite` instances for `ℕ`, `ℤ`, `Multiset α`, and `List α` are in `Data.Fintype.Lattice`.
 -/
 
+@[expose] public section
+
 assert_not_exists Monoid
 
 open Function
@@ -43,7 +49,7 @@ open Nat
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 /-- `Fintype α` means that `α` is finite, i.e. there are only
   finitely many distinct elements of type `α`. The evidence of this
@@ -67,7 +73,7 @@ end Finset
 
 namespace List
 
-variable [DecidableEq α] {a : α} {f : α → β} {s : Finset α} {t : Set β} {t' : Finset β}
+variable [DecidableEq α] {f : α → β} {s : Finset α} {t' : Finset β}
 
 instance [DecidableEq β] : Decidable (Set.InjOn f s) :=
   -- Use custom implementation for better performance.
@@ -80,18 +86,18 @@ end List
 
 namespace Finset
 
-variable [Fintype α] {s t : Finset α}
+variable [Fintype α] {s : Finset α}
 
 /-- `univ` is the universal finite set of type `Finset α` implied from
   the assumption `Fintype α`. -/
 def univ : Finset α :=
   @Fintype.elems α _
 
-@[simp]
+@[simp, grind ←]
 theorem mem_univ (x : α) : x ∈ (univ : Finset α) :=
   Fintype.complete x
 
-theorem mem_univ_val : ∀ x, x ∈ (univ : Finset α).1 := by simp
+theorem mem_univ_val : ∀ x, x ∈ (univ : Finset α).val := by simp
 
 theorem eq_univ_iff_forall : s = univ ↔ ∀ x, x ∈ s := by simp [Finset.ext_iff]
 
@@ -107,12 +113,15 @@ theorem coe_eq_univ : (s : Set α) = Set.univ ↔ s = univ := by rw [← coe_uni
 @[simp]
 theorem subset_univ (s : Finset α) : s ⊆ univ := fun a _ => mem_univ a
 
+theorem mem_filter_univ {p : α → Prop} [DecidablePred p] : ∀ x, x ∈ univ.filter p ↔ p x := by simp
+
 end Finset
 
 namespace Mathlib.Meta
 open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Delaborator SubExpr
 
-/-- Elaborate set builder notation for `Finset`.
+/--
+Elaborate set builder notation for `Finset`.
 
 * `{x | p x}` is elaborated as `Finset.filter (fun x ↦ p x) Finset.univ` if the expected type is
   `Finset ?α`.
@@ -124,6 +133,7 @@ open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Dela
   `Finset ?α`.
 
 See also
+
 * `Data.Set.Defs` for the `Set` builder notation elaborator that this elaborator partly overrides.
 * `Data.Finset.Basic` for the `Finset` builder notation elaborator partly overriding this one for
   syntax of the form `{x ∈ s | p x}`.
@@ -133,7 +143,7 @@ See also
   form `{x ≤ a | p x}`, `{x ≥ a | p x}`, `{x < a | p x}`, `{x > a | p x}`.
 -/
 @[term_elab setBuilder]
-def elabFinsetBuilderSetOf : TermElab
+meta def elabFinsetBuilderSetOf : TermElab
   | `({ $x:ident | $p }), expectedType? => do
     -- If the expected type is not known to be `Finset ?α`, give up.
     unless ← knownToBeFinsetNotSet expectedType? do throwUnsupportedSyntax
@@ -162,7 +172,7 @@ def elabFinsetBuilderSetOf : TermElab
 
 /-- Delaborator for `Finset.filter`. The `pp.funBinderTypes` option controls whether
 to show the domain type when the filter is over `Finset.univ`. -/
-@[app_delab Finset.filter] def delabFinsetFilter : Delab :=
+@[app_delab Finset.filter] meta def delabFinsetFilter : Delab :=
   whenPPOption getPPNotation do
   let #[_, p, _, t] := (← getExpr).getAppArgs | failure
   guard p.isLambda
@@ -175,7 +185,7 @@ to show the domain type when the filter is over `Finset.univ`. -/
     else
       `({$i:ident | $p})
   -- check if `t` is of the form `s₀ᶜ`, in which case we display `x ∉ s₀` instead
-  else if t.isAppOfArity ``HasCompl.compl 3 then
+  else if t.isAppOfArity ``Compl.compl 3 then
     let #[_, _, s₀] := t.getAppArgs | failure
     -- if `s₀` is a singleton, we can even use the notation `x ≠ a`
     if s₀.isAppOfArity ``Singleton.singleton 4 then
@@ -190,14 +200,13 @@ to show the domain type when the filter is over `Finset.univ`. -/
 
 end Mathlib.Meta
 
-open Finset Function
+open Finset
 
 namespace Fintype
 
-instance decidablePiFintype {α} {β : α → Type*} [∀ a, DecidableEq (β a)] [Fintype α] :
+instance decidablePiFintype {β : α → Type*} [∀ a, DecidableEq (β a)] [Fintype α] :
     DecidableEq (∀ a, β a) := fun f g =>
-  decidable_of_iff (∀ a ∈ @Fintype.elems α _, f a = g a)
-    (by simp [funext_iff, Fintype.complete])
+  decidable_of_iff (∀ a ∈ @univ α _, f a = g a) (by simp [funext_iff])
 
 instance decidableForallFintype {p : α → Prop} [DecidablePred p] [Fintype α] :
     Decidable (∀ a, p a) :=
@@ -206,6 +215,10 @@ instance decidableForallFintype {p : α → Prop} [DecidablePred p] [Fintype α]
 instance decidableExistsFintype {p : α → Prop} [DecidablePred p] [Fintype α] :
     Decidable (∃ a, p a) :=
   decidable_of_iff (∃ a ∈ @univ α _, p a) (by simp)
+
+instance {β : α → Type*} [∀ a, LE (β a)] [∀ a, DecidableLE (β a)] [Fintype α] :
+    DecidableLE (∀ a, β a) :=
+  fun _ _ ↦ decidable_of_iff _ Pi.le_def.symm
 
 instance decidableMemRangeFintype [Fintype α] [DecidableEq β] (f : α → β) :
     DecidablePred (· ∈ Set.range f) := fun _ => Fintype.decidableExistsFintype
@@ -216,7 +229,7 @@ instance decidableSubsingleton [Fintype α] [DecidableEq α] {s : Set α} [Decid
 section BundledHoms
 
 instance decidableEqEquivFintype [DecidableEq β] [Fintype α] : DecidableEq (α ≃ β) := fun a b =>
-  decidable_of_iff (a.1 = b.1) Equiv.coe_fn_injective.eq_iff
+  decidable_of_iff (a.toFun = b.toFun) Equiv.coe_fn_injective.eq_iff
 
 instance decidableEqEmbeddingFintype [DecidableEq β] [Fintype α] : DecidableEq (α ↪ β) := fun a b =>
   decidable_of_iff ((a : α → β) = b) Function.Embedding.coe_injective.eq_iff
@@ -225,7 +238,7 @@ end BundledHoms
 
 theorem nodup_map_univ_iff_injective [Fintype α] {f : α → β} :
     (Multiset.map f univ.val).Nodup ↔ Function.Injective f := by
-  rw [nodup_map_iff_injOn, coe_univ, Set.injective_iff_injOn_univ]
+  rw [nodup_map_iff_injOn, coe_univ, Set.injOn_univ]
 
 instance decidableInjectiveFintype [DecidableEq β] [Fintype α] :
     DecidablePred (Injective : (α → β) → Prop) :=
@@ -233,18 +246,27 @@ instance decidableInjectiveFintype [DecidableEq β] [Fintype α] :
   fun f => decidable_of_iff ((Multiset.map f univ.val).Nodup) nodup_map_univ_iff_injective
 
 instance decidableSurjectiveFintype [DecidableEq β] [Fintype α] [Fintype β] :
-    DecidablePred (Surjective : (α → β) → Prop) := fun x => by unfold Surjective; infer_instance
+    DecidablePred (Surjective : (α → β) → Prop) :=
+  fun x ↦ inferInstanceAs <| Decidable (∀ b, ∃ a, x a = b)
 
 instance decidableBijectiveFintype [DecidableEq β] [Fintype α] [Fintype β] :
-    DecidablePred (Bijective : (α → β) → Prop) := fun x => by unfold Bijective; infer_instance
+    DecidablePred (Bijective : (α → β) → Prop) :=
+  fun x ↦ inferInstanceAs <| Decidable (Injective x ∧ Surjective x)
 
 instance decidableRightInverseFintype [DecidableEq α] [Fintype α] (f : α → β) (g : β → α) :
     Decidable (Function.RightInverse f g) :=
-  show Decidable (∀ x, g (f x) = x) by infer_instance
+  inferInstanceAs <| Decidable (∀ x, g (f x) = x)
 
 instance decidableLeftInverseFintype [DecidableEq β] [Fintype β] (f : α → β) (g : β → α) :
     Decidable (Function.LeftInverse f g) :=
-  show Decidable (∀ x, f (g x) = x) by infer_instance
+  inferInstanceAs <| Decidable (∀ x, f (g x) = x)
+
+instance [Fintype α] [Preorder α] [DecidableLE α] : DecidableRel (WCovBy : α → α → Prop) :=
+  have := decidableLTOfDecidableLE (α := α)
+  inferInstanceAs <| DecidableRel fun a b ↦ a ≤ b ∧ ∀ ⦃c : α⦄, a < c → ¬c < b
+
+instance [Fintype α] [LT α] [DecidableLT α] : DecidableRel (CovBy : α → α → Prop) :=
+  inferInstanceAs <| DecidableRel fun a b ↦ a < b ∧ ∀ ⦃c : α⦄, a < c → ¬c < b
 
 instance subsingleton (α : Type*) : Subsingleton (Fintype α) :=
   ⟨fun ⟨s₁, h₁⟩ ⟨s₂, h₂⟩ => by congr; simp [Finset.ext_iff, h₁, h₂]⟩
@@ -253,12 +275,14 @@ instance (α : Type*) : Lean.Meta.FastSubsingleton (Fintype α) := {}
 
 /-- Given a predicate that can be represented by a finset, the subtype
 associated to the predicate is a fintype. -/
+@[instance_reducible]
 protected def subtype {p : α → Prop} (s : Finset α) (H : ∀ x : α, x ∈ s ↔ p x) :
     Fintype { x // p x } :=
-  ⟨⟨s.1.pmap Subtype.mk fun x => (H x).1, s.nodup.pmap fun _ _ _ _ => congr_arg Subtype.val⟩,
+  ⟨⟨s.val.pmap Subtype.mk fun x => (H x).1, s.nodup.pmap fun _ _ _ _ => congr_arg Subtype.val⟩,
     fun ⟨x, px⟩ => Multiset.mem_pmap.2 ⟨x, (H x).2 px, rfl⟩⟩
 
 /-- Construct a fintype from a finset with the same elements. -/
+@[instance_reducible]
 def ofFinset {p : Set α} (s : Finset α) (H : ∀ x, x ∈ s ↔ x ∈ p) : Fintype p :=
   Fintype.subtype s H
 

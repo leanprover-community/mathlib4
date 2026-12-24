@@ -3,50 +3,19 @@ Copyright (c) 2018 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro, Kim Morrison
 -/
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Tactic.TryThis
-import Mathlib.Util.AtomM
+module
+
+public meta import Mathlib.Util.AtomM.Recurse
+public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Tactic.TryThis
+public import Mathlib.Util.AtomM.Recurse
 
 /-!
 # The `abel` tactic
 
 Evaluate expressions in the language of additive, commutative monoids and groups.
 
--/
-
--- TODO: assert_not_exists NonUnitalNonAssociativeSemiring
-assert_not_exists OrderedAddCommMonoid TopologicalSpace PseudoMetricSpace
-
-namespace Mathlib.Tactic.Abel
-open Lean Elab Meta Tactic Qq
-
-initialize registerTraceClass `abel
-initialize registerTraceClass `abel.detail
-
-/--
-Tactic for evaluating equations in the language of
-*additive*, commutative monoids and groups.
-
-`abel` and its variants work as both tactics and conv tactics.
-
-* `abel1` fails if the target is not an equality that is provable by the axioms of
-  commutative monoids/groups.
-* `abel_nf` rewrites all group expressions into a normal form.
-  * In tactic mode, `abel_nf at h` can be used to rewrite in a hypothesis.
-  * `abel_nf (config := cfg)` allows for additional configuration:
-    * `red`: the reducibility setting (overridden by `!`)
-    * `zetaDelta`: if true, local let variables can be unfolded (overridden by `!`)
-    * `recursive`: if true, `abel_nf` will also recurse into atoms
-* `abel!`, `abel1!`, `abel_nf!` will use a more aggressive reducibility setting to identify atoms.
-
-For example:
-
-```
-example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
-example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
-```
-
-## Future work
+## TODO
 
 * In mathlib 3, `abel` accepted additional optional arguments:
   ```
@@ -54,9 +23,77 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
   ```
   It is undecided whether these features should be restored eventually.
 -/
+
+public section
+
+-- TODO: assert_not_exists NonUnitalNonAssociativeSemiring
+assert_not_exists IsOrderedMonoid TopologicalSpace PseudoMetricSpace
+
+namespace Mathlib.Tactic.Abel
+
+/-- A type synonym used by `abel` to represent `n • x + a` in an additive commutative monoid. -/
+@[expose] def term {α} [AddCommMonoid α] (n : ℕ) (x a : α) : α := n • x + a
+/-- A type synonym used by `abel` to represent `n • x + a` in an additive commutative group. -/
+@[expose] def termg {α} [AddCommGroup α] (n : ℤ) (x a : α) : α := n • x + a
+
+/-- A synonym for `•`, used internally in `abel`. -/
+@[expose] def smul {α} [AddCommMonoid α] (n : ℕ) (x : α) : α := n • x
+/-- A synonym for `•`, used internally in `abel`. -/
+@[expose] def smulg {α} [AddCommGroup α] (n : ℤ) (x : α) : α := n • x
+
+meta section
+
+open Lean Elab Meta Tactic Qq
+
+initialize registerTraceClass `abel
+initialize registerTraceClass `abel.detail
+
+/-- Set this to `false` to disable warnings about the planned deprecation of the transparency
+controls for `abel`. -/
+register_option warn.abelTransparency : Bool := {
+  defValue := true
+  descr := "warn when transparency controls for 'abel' are used"
+}
+
+private def warnTransparency : TacticM Unit := do
+  if warn.abelTransparency.get (← getOptions) then
+    logWarning "The `!` variants of `abel` and the `red` configuration option for `abel_nf` will \
+be deprecated soon. If you have a genuine use case for either feature, please write in the Zulip \
+discussion: https://leanprover.zulipchat.com/#narrow/with/629213120.\n\
+To disable this warning, use `set_option warn.abelTransparency false`."
+
+/--
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
+
+`abel` and its variants work as both tactics and conv tactics.
+
+* `abel1` fails if the target is not an equality that is provable by the axioms of
+  commutative monoids/groups.
+* `abel_nf` rewrites all group expressions into a normal form.
+  * `abel_nf at h` rewrites in a hypothesis.
+  * `abel_nf (config := cfg)` allows for additional configuration:
+    * `red`: the reducibility setting (overridden by `!`).
+    * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
+    * `contextual`: if true, implication hypotheses are added to the local context of the
+      discharger.
+* `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
+
+The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
+use case for either feature, please write in the
+[Zulip discussion](https://leanprover.zulipchat.com/#narrow/with/629213120). The warning can be
+disabled with `set_option warn.abelTransparency false`.
+
+Examples:
+
+```
+example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
+example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
+```
+-/
 syntax (name := abel) "abel" "!"? : tactic
 
-/-- The `Context` for a call to `abel`.
+/--
+The `Context` for a call to `abel`.
 
 Stores a few options for this call, and caches some common subexpressions
 such as typeclass instances and `0 : α`.
@@ -95,7 +132,8 @@ implicit parameters in the context, and the given list of arguments. -/
 def Context.app (c : Context) (n : Name) (inst : Expr) : Array Expr → Expr :=
   mkAppN (((@Expr.const n [c.univ]).app c.α).app inst)
 
-/-- Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
+/--
+Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
 context, and the given list of arguments.
 
 Compared to `context.app`, this takes the name of the typeclass, rather than an
@@ -104,7 +142,8 @@ inferred typeclass instance.
 def Context.mkApp (c : Context) (n inst : Name) (l : Array Expr) : MetaM Expr := do
   return c.app n (← synthInstance ((Expr.const inst [c.univ]).app c.α)) l
 
-/-- Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
+/--
+Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
 
 This is used to choose between declarations taking `AddCommMonoid` and those
 taking `AddCommGroup` instances.
@@ -113,18 +152,14 @@ def addG : Name → Name
   | .str p s => .str p (s ++ "g")
   | n => n
 
-/-- Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
+/--
+Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
 
 Will use the `AddComm{Monoid,Group}` instance that has been cached in the context.
 -/
 def iapp (n : Name) (xs : Array Expr) : M Expr := do
   let c ← read
   return c.app (if c.isGroup then addG n else n) c.inst xs
-
-/-- A type synonym used by `abel` to represent `n • x + a` in an additive commutative monoid. -/
-def term {α} [AddCommMonoid α] (n : ℕ) (x a : α) : α := n • x + a
-/-- A type synonym used by `abel` to represent `n • x + a` in an additive commutative group. -/
-def termg {α} [AddCommGroup α] (n : ℤ) (x a : α) : α := n • x + a
 
 /-- Evaluate a term with coefficient `n`, atom `x` and successor terms `a`. -/
 def mkTerm (n x a : Expr) : M Expr := iapp ``term #[n, x, a]
@@ -186,7 +221,7 @@ theorem term_add_termg {α} [AddCommGroup α] (n₁ x a₁ n₂ a₂ n' a')
   exact add_add_add_comm (n₁ • x) a₁ (n₂ • x) a₂
 
 theorem zero_term {α} [AddCommMonoid α] (x a) : @term α _ 0 x a = a := by
-  simp [term, zero_nsmul, one_nsmul]
+  simp [term, zero_nsmul]
 
 theorem zero_termg {α} [AddCommGroup α] (x a) : @termg α _ 0 x a = a := by
   simp [termg, zero_zsmul]
@@ -236,11 +271,6 @@ def evalNeg : NormalExpr → M (NormalExpr × Expr)
     return (← term' (n'.expr, -n.2) x a',
       (← read).app ``term_neg (← read).inst #[n.1, x.2, a, n'.expr, a', ← n'.getProof, h₂])
 
-/-- A synonym for `•`, used internally in `abel`. -/
-def smul {α} [AddCommMonoid α] (n : ℕ) (x : α) : α := n • x
-/-- A synonym for `•`, used internally in `abel`. -/
-def smulg {α} [AddCommGroup α] (n : ℤ) (x : α) : α := n • x
-
 theorem zero_smul {α} [AddCommMonoid α] (c) : smul c (0 : α) = 0 := by
   simp [smul, nsmul_zero]
 
@@ -268,10 +298,10 @@ def evalSMul (k : Expr × ℤ) : NormalExpr → M (NormalExpr × Expr)
     return (← term' (n'.expr, k.2 * n.2) x a',
       ← iapp ``term_smul #[k.1, n.1, x.2, a, n'.expr, a', ← n'.getProof, h₂])
 
-theorem term_atom {α} [AddCommMonoid α] (x : α) : x = term 1 x 0 := by simp [term]
+theorem term_atom {α} [AddCommMonoid α] (x : α) : x = term 1 x 0 := by simp [term, one_nsmul]
 theorem term_atomg {α} [AddCommGroup α] (x : α) : x = termg 1 x 0 := by simp [termg]
 theorem term_atom_pf {α} [AddCommMonoid α] (x x' : α) (h : x = x') : x = term 1 x' 0 := by
-  simp [term, h]
+  simp [term, h, one_nsmul]
 theorem term_atom_pfg {α} [AddCommGroup α] (x x' : α) (h : x = x') : x = termg 1 x' 0 := by
   simp [termg, h]
 
@@ -355,13 +385,14 @@ def evalSMul' (eval : Expr → M (NormalExpr × Expr))
 partial def eval (e : Expr) : M (NormalExpr × Expr) := do
   trace[abel.detail] "running eval on {e}"
   trace[abel.detail] "getAppFnArgs: {e.getAppFnArgs}"
+  let e := e.consumeMData
   match e.getAppFnArgs with
   | (``HAdd.hAdd, #[_, _, _, _, e₁, e₂]) => do
     let (e₁', p₁) ← eval e₁
     let (e₂', p₂) ← eval e₂
     let (e', p') ← evalAdd e₁' e₂'
     return (e', ← iapp ``subst_into_add #[e₁, e₂, e₁', e₂', e', p₁, p₂, p'])
-  | (``HSub.hSub, #[_, _, _ ,_, e₁, e₂]) => do
+  | (``HSub.hSub, #[_, _, _, _, e₁, e₂]) => do
     let e₂' ← mkAppM ``Neg.neg #[e₂]
     let e ← mkAppM ``HAdd.hAdd #[e₁, e₂']
     let (e', p) ← eval e
@@ -371,11 +402,11 @@ partial def eval (e : Expr) : M (NormalExpr × Expr) := do
     let (e₁, p₁) ← eval e
     let (e₂, p₂) ← evalNeg e₁
     return (e₂, ← iapp `Mathlib.Tactic.Abel.subst_into_neg #[e, e₁, e₂, p₁, p₂])
-  | (``AddMonoid.nsmul, #[_, _, e₁, e₂]) => do
+  | (``NSMul.nsmul, #[_, _, e₁, e₂]) => do
     let n ← if (← read).isGroup then mkAppM ``Int.ofNat #[e₁] else pure e₁
     let (e', p) ← eval <| ← iapp ``smul #[n, e₂]
     return (e', ← iapp ``unfold_smul #[e₁, e₂, e', p])
-  | (``SubNegMonoid.zsmul, #[_, _, e₁, e₂]) => do
+  | (``ZSMul.zsmul, #[_, _, e₁, e₂]) => do
       if ¬ (← read).isGroup then failure
       let (e', p) ← eval <| ← iapp ``smul #[e₁, e₂]
       return (e', (← read).app ``unfold_zsmul (← read).inst #[e₁, e₂, e', p])
@@ -397,31 +428,56 @@ partial def eval (e : Expr) : M (NormalExpr × Expr) := do
       evalAtom e
   | _ => evalAtom e
 
-open Lean Elab Meta Tactic
+/-- Determine whether `e` will be handled as an atom by the `abel` tactic. The `match` in this
+function should be preserved to be parallel in case-matching to that in the
+`Mathlib.Tactic.Abel.eval` metaprogram. -/
+def isAtom (e : Expr) : Bool :=
+  match e.getAppFnArgs with
+  | (``HAdd.hAdd, #[_, _, _, _, _, _])
+  | (``HSub.hSub, #[_, _, _, _, _, _])
+  | (``Neg.neg, #[_, _, _])
+  | (``NSMul.nsmul, #[_, _, _, _])
+  | (``ZSMul.zsmul, #[_, _, _, _])
+  | (``SMul.smul, #[.const ``Int _, _, _, _, _])
+  | (``SMul.smul, #[.const ``Nat _, _, _, _, _])
+  | (``HSMul.hSMul, #[.const ``Int _, _, _, _, _, _])
+  | (``HSMul.hSMul, #[.const ``Nat _, _, _, _, _, _])
+  | (``smul, #[_, _, _, _])
+  | (``smulg, #[_, _, _, _]) => false
+  /- The `OfNat.ofNat` and `Zero.zero` cases are deliberately omitted here: these two cases are not
+  strictly atoms for `abel`, but they are atom-like in that their handling by
+  `Mathlib.Tactic.Abel.eval` contains no recursive call. -/
+  -- | (``OfNat.ofNat, #[_, .lit (.natVal 0), _])
+  -- | (``Zero.zero, #[_, _])
+  | _ => true
 
 @[tactic_alt abel]
 elab (name := abel1) "abel1" tk:"!"? : tactic => withMainContext do
+  if tk.isSome then warnTransparency
   let tm := if tk.isSome then .default else .reducible
   let some (_, e₁, e₂) := (← whnfR <| ← getMainTarget).eq?
-    | throwError "abel1 requires an equality goal"
+    | throwError "`abel1` requires an equality goal"
   trace[abel] "running on an equality `{e₁} = {e₂}`."
   let c ← mkContext e₁
-  closeMainGoal `abel1 <| ← AtomM.run tm <| ReaderT.run (r := c) do
+  let proof ← AtomM.run tm <| ReaderT.run (r := c) do
     let (e₁', p₁) ← eval e₁
     trace[abel] "found `{p₁}`, a proof that `{e₁} = {e₁'.e}`"
     let (e₂', p₂) ← eval e₂
     trace[abel] "found `{p₂}`, a proof that `{e₂} = {e₂'.e}`"
     unless ← isDefEq e₁' e₂' do
-      throwError "abel1 found that the two sides were not equal"
+      throwError "`abel1` found that the two sides were not equal"
     trace[abel] "verified that the simplified forms are identical"
     mkEqTrans p₁ (← mkEqSymm p₂)
+  let type ← getMainTarget
+  let proof ← Lean.Meta.mkAuxTheorem type proof (zetaDelta := true) (kind? := `_abel)
+  closeMainGoal `abel1 proof
 
 @[tactic_alt abel]
 macro (name := abel1!) "abel1!" : tactic => `(tactic| abel1 !)
 
-theorem term_eq {α : Type*} [AddCommMonoid α] (n : ℕ) (x a : α) : term n x a = n • x + a := rfl
+theorem term_eq {α : Type*} [AddCommMonoid α] (n : ℕ) (x a : α) : term n x a = n • x + a := (rfl)
 /-- A type synonym used by `abel` to represent `n • x + a` in an additive commutative group. -/
-theorem termg_eq {α : Type*} [AddCommGroup α] (n : ℤ) (x a : α) : termg n x a = n • x + a := rfl
+theorem termg_eq {α : Type*} [AddCommGroup α] (n : ℤ) (x a : α) : termg n x a = n • x + a := (rfl)
 
 /-- True if this represents an atomic expression. -/
 def NormalExpr.isAtom : NormalExpr → Bool
@@ -436,100 +492,58 @@ inductive AbelMode where
   | raw
 
 /-- Configuration for `abel_nf`. -/
-structure AbelNF.Config where
-  /-- the reducibility setting to use when comparing atoms for defeq -/
-  red := TransparencyMode.reducible
-  /-- if true, local let variables can be unfolded -/
-  zetaDelta := false
-  /-- if true, atoms inside ring expressions will be reduced recursively -/
-  recursive := true
+structure AbelNF.Config extends AtomM.Recurse.Config where
   /-- The normalization style. -/
   mode := AbelMode.term
 
 /-- Function elaborating `AbelNF.Config`. -/
 declare_config_elab elabAbelNFConfig AbelNF.Config
 
-/--
-The core of `abel_nf`, which rewrites the expression `e` into `abel` normal form.
-
-* `s`: a reference to the mutable state of `abel`, for persisting across calls.
-  This ensures that atom ordering is used consistently.
-* `cfg`: the configuration options
-* `e`: the expression to rewrite
--/
-partial def abelNFCore
-    (s : IO.Ref AtomM.State) (cfg : AbelNF.Config) (e : Expr) : MetaM Simp.Result := do
-  let simp ← match cfg.mode with
-  | .raw => pure pure
+/-- A cleanup routine, which simplifies expressions in `abel` normal form to a more human-friendly
+format. -/
+def cleanup (cfg : AbelNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
+  match cfg.mode with
+  | .raw => pure r
   | .term =>
     let thms := [``term_eq, ``termg_eq, ``add_zero, ``one_nsmul, ``one_zsmul, ``zsmul_zero]
     let ctx ← Simp.mkContext (config := { zetaDelta := cfg.zetaDelta })
       (simpTheorems := #[← thms.foldlM (·.addConst ·) {}])
       (congrTheorems := ← getSimpCongrTheorems)
-    pure fun r' : Simp.Result ↦ do
-      r'.mkEqTrans (← Simp.main r'.expr ctx (methods := ← Lean.Meta.Simp.mkDefaultMethods)).1
-  let ctx ← Simp.mkContext (config := { zetaDelta := cfg.zetaDelta, singlePass := true })
-    (simpTheorems := #[← Elab.Tactic.simpOnlyBuiltins.foldlM (·.addConst ·) {}])
-    (congrTheorems := ← getSimpCongrTheorems)
-  let rec
-    /-- The recursive case of `abelNF`.
-    * `root`: true when the function is called directly from `abelNFCore`
-      and false when called by `evalAtom` in recursive mode.
-    * `parent`: The input expression to simplify. In `pre` we make use of both `parent` and `e`
-      to determine if we are at the top level in order to prevent a loop
-      `go -> eval -> evalAtom -> go` which makes no progress.
-    -/
-    go root parent :=
-      let pre : Simp.Simproc := fun e =>
-        try
-          guard <| root || parent != e -- recursion guard
-          let e ← withReducible <| whnf e
-          guard e.isApp -- all interesting group expressions are applications
-          let (a, pa) ← eval e (← mkContext e) { red := cfg.red, evalAtom } s
-          guard !a.isAtom
-          let r ← liftMetaM <| simp { expr := a, proof? := pa }
-          if ← withReducible <| isDefEq r.expr e then return .done { expr := r.expr }
-          pure (.done r)
-        catch _ => pure <| .continue
-      let post : Simp.Simproc := Simp.postDefault #[]
-      (·.1) <$> Simp.main parent ctx (methods := { pre, post }),
-    /-- The `evalAtom` implementation passed to `eval` calls `go` if `cfg.recursive` is true,
-    and does nothing otherwise. -/
-    evalAtom := if cfg.recursive then go false else fun e ↦ pure { expr := e }
-  withConfig ({ · with zetaDelta := cfg.zetaDelta }) <| go true e
+    pure <| ←
+      r.mkEqTrans (← Simp.main r.expr ctx (methods := ← Lean.Meta.Simp.mkDefaultMethods)).1
 
-open Elab.Tactic Parser.Tactic
-/-- Use `abel_nf` to rewrite the main goal. -/
-def abelNFTarget (s : IO.Ref AtomM.State) (cfg : AbelNF.Config) : TacticM Unit := withMainContext do
-  let goal ← getMainGoal
-  let tgt ← withReducible goal.getType'
-  let r ← abelNFCore s cfg tgt
-  if r.expr.isConstOf ``True then
-    goal.assign (← mkOfEqTrue (← r.getProof))
-    replaceMainGoal []
-  else
-    if r.expr == tgt then throwError "abel_nf made no progress"
-    replaceMainGoal [← applySimpResultToTarget goal tgt r]
+/--
+Evaluate an expression into its `abel` normal form.
 
-/-- Use `abel_nf` to rewrite hypothesis `h`. -/
-def abelNFLocalDecl (s : IO.Ref AtomM.State) (cfg : AbelNF.Config) (fvarId : FVarId) :
-    TacticM Unit := withMainContext do
-  let tgt ← instantiateMVars (← fvarId.getType)
-  let goal ← getMainGoal
-  let myres ← abelNFCore s cfg tgt
-  if myres.expr == tgt then throwError "abel_nf made no progress"
-  match ← applySimpResultToLocalDecl goal fvarId myres false with
-  | none => replaceMainGoal []
-  | some (_, newGoal) => replaceMainGoal [newGoal]
+This is a variant of `Mathlib.Tactic.Abel.eval`, the main driver of the `abel` tactic.
+It differs in
+
+* outputting a `Simp.Result`, rather than a `NormalExpr × Expr`;
+* throwing an error if the expression `e` is an atom for the `abel` tactic.
+-/
+def evalExpr (e : Expr) : AtomM Simp.Result := do
+  let e ← withReducible <| whnf e
+  guard !(isAtom e)
+  let (a, pa) ← eval e (← mkContext e)
+  return { expr := a, proof? := pa }
+
+open Parser.Tactic
+
+private def configSetsRed (cfg : Syntax) : Bool :=
+  (getConfigItems cfg).any fun item ↦
+    match item with
+    | `(configItem| ($option:ident := $_)) => option.getId.eraseMacroScopes == `red
+    | _ => false
 
 @[tactic_alt abel]
-elab (name := abelNF) "abel_nf" tk:"!"? cfg:optConfig loc:(location)? : tactic => do
-  let mut cfg ← elabAbelNFConfig cfg
+elab (name := abelNF) "abel_nf" tk:"!"? cfgStx:optConfig loc:(location)? : tactic => do
+  let mut cfg ← elabAbelNFConfig cfgStx
+  if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
   if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
   let loc := (loc.map expandLocation).getD (.targets #[] true)
   let s ← IO.mkRef {}
-  withLocation loc (abelNFLocalDecl s cfg) (abelNFTarget s cfg)
-    fun _ ↦ throwError "abel_nf made no progress"
+  let m := AtomM.recurse s cfg.toConfig (wellBehavedDischarge := true) evalExpr (cleanup cfg)
+  transformAtLocation (m ·) "abel_nf" loc (ifUnchanged := .error) false
 
 @[tactic_alt abel]
 macro "abel_nf!" cfg:optConfig loc:(location)? : tactic =>
@@ -541,10 +555,14 @@ syntax (name := abelNFConv) "abel_nf" "!"? optConfig : conv
 /-- Elaborator for the `abel_nf` tactic. -/
 @[tactic abelNFConv]
 def elabAbelNFConv : Tactic := fun stx ↦ match stx with
-  | `(conv| abel_nf $[!%$tk]? $cfg:optConfig) => withMainContext do
-    let mut cfg ← elabAbelNFConfig cfg
+  | `(conv| abel_nf $[!%$tk]? $cfgStx:optConfig) => withMainContext do
+    let mut cfg ← elabAbelNFConfig cfgStx
+    if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
     if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
-    Conv.applySimpResult (← abelNFCore (← IO.mkRef {}) cfg (← instantiateMVars (← Conv.getLhs)))
+    let s ← IO.mkRef {}
+    Conv.applySimpResult
+      (← AtomM.recurse s cfg.toConfig (wellBehavedDischarge := true) evalExpr (cleanup cfg)
+        (← instantiateMVars (← Conv.getLhs)))
   | _ => Elab.throwUnsupportedSyntax
 
 @[inherit_doc abel]
@@ -564,4 +582,12 @@ macro (name := abelConv) "abel" : conv =>
 @[inherit_doc abelConv] macro "abel!" : conv =>
   `(conv| first | discharge => abel1! | try_this abel_nf!)
 
+end
+
 end Mathlib.Tactic.Abel
+
+/-!
+We register `abel` with the `hint` tactic.
+-/
+
+register_hint 950 abel

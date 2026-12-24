@@ -3,13 +3,16 @@ Copyright (c) 2017 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # fintype instance for `Set α`, when `α` is a fintype
 -/
 
+public section
 
 variable {α : Type*}
 
@@ -40,7 +43,7 @@ lemma mem_powersetCard_univ : s ∈ powersetCard k (univ : Finset α) ↔ #s = k
 variable (α)
 
 @[simp] lemma univ_filter_card_eq (k : ℕ) :
-   ({s | #s = k} : Finset (Finset α)) = univ.powersetCard k := by ext; simp
+    ({s | #s = k} : Finset (Finset α)) = univ.powersetCard k := by ext; simp
 
 end Finset
 
@@ -50,7 +53,7 @@ theorem Fintype.card_finset_len [Fintype α] (k : ℕ) :
   simp [Fintype.subtype_card, Finset.card_univ]
 
 instance Set.fintype [Fintype α] : Fintype (Set α) :=
-  ⟨(@Finset.univ (Finset α) _).map coeEmb.1, fun s => by
+  ⟨(@Finset.univ (Finset α) _).map coeEmb.toEmbedding, fun s => by
     classical
     refine mem_map.2 ⟨({a | a ∈ s} : Finset _), Finset.mem_univ _, (coe_filter _ _).trans ?_⟩
     simp⟩

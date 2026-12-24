@@ -3,8 +3,11 @@ Copyright (c) 2023 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Algebra.Order.Module.Defs
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Algebra.Order.Module.Field
+
 import Mathlib.Order.Bounds.OrderIso
 import Mathlib.Order.GaloisConnection.Basic
 
@@ -13,6 +16,8 @@ import Mathlib.Order.GaloisConnection.Basic
 
 This file proves order properties of pointwise operations of sets.
 -/
+
+public section
 
 open scoped Pointwise
 
@@ -36,7 +41,6 @@ lemma BddAbove.smul_of_nonneg (hs : BddAbove s) (ha : 0 ≤ a) : BddAbove (a •
   (monotone_smul_left_of_nonneg ha).map_bddAbove hs
 
 end PosSMulMono
-
 
 section
 variable [Preorder α] [Preorder β] [GroupWithZero α] [Zero β] [MulActionWithZero α β]

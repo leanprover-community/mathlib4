@@ -3,9 +3,9 @@ Copyright (c) 2021 Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Floris van Doorn
 -/
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
-import Mathlib.Order.Lattice
+module
+
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 
 /-!
 # Ordered Subtraction
@@ -14,9 +14,9 @@ This file proves lemmas relating (truncated) subtraction with an order. We provi
 `OrderedSub` stating that `a - b ≤ c ↔ a ≤ c + b`.
 
 The subtraction discussed here could both be normal subtraction in an additive group or truncated
-subtraction on a canonically ordered monoid (`ℕ`, `Multiset`, `PartENat`, `ENNReal`, ...)
+subtraction on a canonically ordered monoid (`ℕ`, `Multiset`, `ENNReal`, ...)
 
-## Implementation details
+## Implementation notes
 
 `OrderedSub` is a mixin type-class, so that we can use the results in this file even in cases
 where we don't have a `CanonicallyOrderedAdd` instance
@@ -40,10 +40,12 @@ TODO: generalize `Nat.le_of_le_of_sub_le_sub_right`, `Nat.sub_le_sub_right_iff`,
   `Nat.mul_self_sub_mul_self_eq`
 -/
 
+public section
 
 variable {α : Type*}
 
-/-- `OrderedSub α` means that `α` has a subtraction characterized by `a - b ≤ c ↔ a ≤ c + b`.
+/--
+`OrderedSub α` means that `α` has a subtraction characterized by `a - b ≤ c ↔ a ≤ c + b`.
 In other words, `a - b` is the least `c` such that `a ≤ b + c`.
 
 This is satisfied both by the subtraction in additive ordered groups and by truncated subtraction
@@ -73,7 +75,6 @@ end Add
 
 /-! ### Preorder -/
 
-
 section OrderedAddCommSemigroup
 
 section Preorder
@@ -83,7 +84,8 @@ variable [Preorder α]
 section AddCommSemigroup
 
 variable [AddCommSemigroup α] [Sub α] [OrderedSub α] {a b c d : α}
-/- TODO: Most results can be generalized to [Add α] [@Std.Commutative α (· + ·)] -/
+
+-- TODO: Most results can be generalized to `[Add α] [IsAddCommutative α]`
 
 theorem tsub_le_iff_left : a - b ≤ c ↔ a ≤ b + c := by rw [tsub_le_iff_right, add_comm]
 
@@ -94,7 +96,7 @@ theorem le_add_tsub : a ≤ b + (a - b) :=
 theorem add_tsub_le_left : a + b - a ≤ b :=
   tsub_le_iff_left.mpr le_rfl
 
-@[gcongr] theorem tsub_le_tsub_right (h : a ≤ b) (c : α) : a - c ≤ b - c :=
+theorem tsub_le_tsub_right (h : a ≤ b) (c : α) : a - c ≤ b - c :=
   tsub_le_iff_left.mpr <| h.trans le_add_tsub
 
 theorem tsub_le_iff_tsub_le : a - b ≤ c ↔ a - c ≤ b := by rw [tsub_le_iff_left, tsub_le_iff_right]
@@ -107,8 +109,8 @@ section Cov
 
 variable [AddLeftMono α]
 
-@[gcongr] theorem tsub_le_tsub_left (h : a ≤ b) (c : α) : c - b ≤ c - a :=
-  tsub_le_iff_left.mpr <| le_add_tsub.trans <| add_le_add_right h _
+theorem tsub_le_tsub_left (h : a ≤ b) (c : α) : c - b ≤ c - a := by
+  grw [tsub_le_iff_left, ← h, ← le_add_tsub]
 
 @[gcongr] theorem tsub_le_tsub (hab : a ≤ b) (hcd : c ≤ d) : a - d ≤ b - c :=
   (tsub_le_tsub_right hab _).trans <| tsub_le_tsub_left hcd _
@@ -117,35 +119,30 @@ theorem antitone_const_tsub : Antitone fun x => c - x := fun _ _ hxy => tsub_le_
 
 /-- See `add_tsub_assoc_of_le` for the equality. -/
 theorem add_tsub_le_assoc : a + b - c ≤ a + (b - c) := by
-  rw [tsub_le_iff_left, add_left_comm]
-  exact add_le_add_left le_add_tsub a
+  grw [tsub_le_iff_left, add_left_comm, ← le_add_tsub]
 
 /-- See `tsub_add_eq_add_tsub` for the equality. -/
 theorem add_tsub_le_tsub_add : a + b - c ≤ a - c + b := by
   rw [add_comm, add_comm _ b]
   exact add_tsub_le_assoc
 
-theorem add_le_add_add_tsub : a + b ≤ a + c + (b - c) := by
-  rw [add_assoc]
-  exact add_le_add_left le_add_tsub a
+theorem add_le_add_add_tsub : a + b ≤ a + c + (b - c) := by grw [add_assoc, ← le_add_tsub]
 
 theorem le_tsub_add_add : a + b ≤ a - c + (b + c) := by
   rw [add_comm a, add_comm (a - c)]
   exact add_le_add_add_tsub
 
 theorem tsub_le_tsub_add_tsub : a - c ≤ a - b + (b - c) := by
-  rw [tsub_le_iff_left, ← add_assoc, add_right_comm]
-  exact le_add_tsub.trans (add_le_add_right le_add_tsub _)
+  grw [tsub_le_iff_left, ← add_assoc, add_right_comm, ← le_add_tsub, ← le_add_tsub]
 
 theorem tsub_tsub_tsub_le_tsub : c - a - (c - b) ≤ b - a := by
-  rw [tsub_le_iff_left, tsub_le_iff_left, add_left_comm]
-  exact le_tsub_add.trans (add_le_add_left le_add_tsub _)
+  grw [tsub_le_iff_left, tsub_le_iff_left, add_left_comm, ← le_add_tsub, ← le_tsub_add]
 
 theorem tsub_tsub_le_tsub_add {a b c : α} : a - (b - c) ≤ a - b + c :=
   tsub_le_iff_right.2 <|
     calc
       a ≤ a - b + b := le_tsub_add
-      _ ≤ a - b + (c + (b - c)) := add_le_add_left le_add_tsub _
+      _ ≤ a - b + (c + (b - c)) := by grw [← le_add_tsub]
       _ = a - b + c + (b - c) := (add_assoc _ _ _).symm
 
 /-- See `tsub_add_tsub_comm` for the equality. -/
@@ -157,18 +154,15 @@ theorem add_tsub_add_le_tsub_add_tsub : a + b - (c + d) ≤ a - c + (b - d) := b
 
 /-- See `add_tsub_add_eq_tsub_left` for the equality. -/
 theorem add_tsub_add_le_tsub_left : a + b - (a + c) ≤ b - c := by
-  rw [tsub_le_iff_left, add_assoc]
-  exact add_le_add_left le_add_tsub _
+  grw [tsub_le_iff_left, add_assoc, ← le_add_tsub]
 
 /-- See `add_tsub_add_eq_tsub_right` for the equality. -/
 theorem add_tsub_add_le_tsub_right : a + c - (b + c) ≤ a - b := by
-  rw [tsub_le_iff_left, add_right_comm]
-  exact add_le_add_right le_add_tsub c
+  grw [tsub_le_iff_left, add_right_comm, ← le_add_tsub]
 
 end Cov
 
 /-! #### Lemmas that assume that an element is `AddLECancellable` -/
-
 
 namespace AddLECancellable
 
@@ -188,7 +182,6 @@ protected theorem le_tsub_of_add_le_right (hb : AddLECancellable b) (h : a + b �
 end AddLECancellable
 
 /-! ### Lemmas where addition is order-reflecting -/
-
 
 section Contra
 
@@ -220,7 +213,6 @@ end Preorder
 
 /-! ### Partial order -/
 
-
 variable [PartialOrder α] [AddCommSemigroup α] [Sub α] [OrderedSub α] {a b c d : α}
 
 theorem tsub_tsub (b a c : α) : b - a - c = b - (a + c) := by
@@ -239,7 +231,6 @@ theorem tsub_right_comm : a - b - c = a - c - b := by
   rw [← tsub_add_eq_tsub_tsub, tsub_add_eq_tsub_tsub_swap]
 
 /-! ### Lemmas that assume that an element is `AddLECancellable`. -/
-
 
 namespace AddLECancellable
 
@@ -300,7 +291,7 @@ protected theorem lt_add_of_tsub_lt_right (hc : AddLECancellable c) (h : a - c <
 protected theorem lt_tsub_of_add_lt_right (hc : AddLECancellable c) (h : a + c < b) : a < b - c :=
   (hc.le_tsub_of_add_le_right h.le).lt_of_ne <| by
     rintro rfl
-    exact h.not_le le_tsub_add
+    exact h.not_ge le_tsub_add
 
 protected theorem lt_tsub_of_add_lt_left (ha : AddLECancellable a) (h : a + c < b) : c < b - a :=
   ha.lt_tsub_of_add_lt_right <| by rwa [add_comm]
@@ -308,7 +299,6 @@ protected theorem lt_tsub_of_add_lt_left (ha : AddLECancellable a) (h : a + c < 
 end AddLECancellable
 
 /-! #### Lemmas where addition is order-reflecting. -/
-
 
 section Contra
 
@@ -371,7 +361,6 @@ end Both
 end OrderedAddCommSemigroup
 
 /-! ### Lemmas in a linearly ordered monoid. -/
-
 
 section LinearOrder
 

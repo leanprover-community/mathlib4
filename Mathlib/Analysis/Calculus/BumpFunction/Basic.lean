@@ -3,8 +3,10 @@ Copyright (c) 2020 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel, Yury Kudryashov
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Infinitely smooth "bump" functions
@@ -14,11 +16,11 @@ that is equal to `1` on a ball of smaller radius.
 
 These functions have many uses in real analysis. E.g.,
 
-- they can be used to construct a smooth partition of unity which is a very useful tool;
-- they can be used to approximate a continuous function by infinitely smooth functions.
+* they can be used to construct a smooth partition of unity which is a very useful tool;
+* they can be used to approximate a continuous function by infinitely smooth functions.
 
 There are two classes of spaces where bump functions are guaranteed to exist:
-inner product spaces and finite dimensional spaces.
+inner product spaces and finite-dimensional spaces.
 
 In this file we define a typeclass `HasContDiffBump`
 saying that a normed space has a family of smooth bump functions with certain properties.
@@ -27,25 +29,27 @@ We also define a structure `ContDiffBump` that holds the center and radii of the
 An element `f : ContDiffBump c` can be coerced to a function which is an infinitely smooth function
 such that
 
-- `f` is equal to `1` in `Metric.closedBall c f.rIn`;
-- `support f = Metric.ball c f.rOut`;
-- `0 ≤ f x ≤ 1` for all `x`.
+* `f` is equal to `1` in `Metric.closedBall c f.rIn`;
+* `support f = Metric.ball c f.rOut`;
+* `0 ≤ f x ≤ 1` for all `x`.
 
 ## Main Definitions
 
-- `ContDiffBump (c : E)`: a structure holding data needed to construct
+* `ContDiffBump (c : E)`: a structure holding data needed to construct
   an infinitely smooth bump function.
-- `ContDiffBumpBase (E : Type*)`: a family of infinitely smooth bump functions
+* `ContDiffBumpBase (E : Type*)`: a family of infinitely smooth bump functions
   that can be used to construct coercion of a `ContDiffBump (c : E)`
   to a function.
-- `HasContDiffBump (E : Type*)`: a typeclass saying that `E` has a `ContDiffBumpBase`.
-  Two instances of this typeclass (for inner product spaces and for finite dimensional spaces)
+* `HasContDiffBump (E : Type*)`: a typeclass saying that `E` has a `ContDiffBumpBase`.
+  Two instances of this typeclass (for inner product spaces and for finite-dimensional spaces)
   are provided elsewhere.
 
-## Keywords
+## Tags
 
 smooth function, smooth bump function
 -/
+
+@[expose] public section
 noncomputable section
 
 open Function Set Filter
@@ -56,9 +60,9 @@ variable {E X : Type*}
 /-- `f : ContDiffBump c`, where `c` is a point in a normed vector space, is a
 bundled smooth function such that
 
-- `f` is equal to `1` in `Metric.closedBall c f.rIn`;
-- `support f = Metric.ball c f.rOut`;
-- `0 ≤ f x ≤ 1` for all `x`.
+* `f` is equal to `1` in `Metric.closedBall c f.rIn`;
+* `support f = Metric.ball c f.rOut`;
+* `0 ≤ f x ≤ 1` for all `x`.
 
 The structure `ContDiffBump` contains the data required to construct the function:
 real numbers `rIn`, `rOut`, and proofs of `0 < rIn < rOut`. The function itself is available through
@@ -71,7 +75,7 @@ structure ContDiffBump (c : E) where
 
 /-- The base function from which one will construct a family of bump functions. One could
 add more properties if they are useful and satisfied in the examples of inner product spaces
-and finite dimensional vector spaces, notably derivative norm control in terms of `R - 1`.
+and finite-dimensional vector spaces, notably derivative norm control in terms of `R - 1`.
 
 TODO: do we ever need `f x = 1 ↔ ‖x‖ ≤ 1`? -/
 structure ContDiffBumpBase (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
@@ -153,11 +157,11 @@ theorem support_eq : Function.support f = Metric.ball c f.rOut := by
 theorem tsupport_eq : tsupport f = closedBall c f.rOut := by
   simp_rw [tsupport, f.support_eq, closure_ball _ f.rOut_pos.ne']
 
-theorem pos_of_mem_ball (hx : x ∈ ball c f.rOut) : 0 < f x :=
-  f.nonneg.lt_of_ne' <| by rwa [← support_eq, mem_support] at hx
+theorem pos_of_mem_ball (hx : x ∈ ball c f.rOut) : 0 < f x := by
+  grind [f.nonneg.lt_of_ne', support_eq]
 
 theorem zero_of_le_dist (hx : f.rOut ≤ dist x c) : f x = 0 := by
-  rwa [← nmem_support, support_eq, mem_ball, not_lt]
+  rwa [← notMem_support, support_eq, mem_ball, not_lt]
 
 protected theorem hasCompactSupport [FiniteDimensional ℝ E] : HasCompactSupport f := by
   simp_rw [HasCompactSupport, f.tsupport_eq, isCompact_closedBall]
@@ -196,15 +200,19 @@ theorem _root_.ContDiff.contDiffBump {c g : X → E} {f : ∀ x, ContDiffBump (c
   rw [contDiff_iff_contDiffAt] at *
   exact fun x => (hc x).contDiffBump (hr x) (hR x) (hg x)
 
+@[fun_prop]
 protected theorem contDiff : ContDiff ℝ n f :=
   contDiff_const.contDiffBump contDiff_const contDiff_const contDiff_id
 
+@[fun_prop]
 protected theorem contDiffAt : ContDiffAt ℝ n f x :=
   f.contDiff.contDiffAt
 
+@[fun_prop]
 protected theorem contDiffWithinAt {s : Set E} : ContDiffWithinAt ℝ n f s x :=
   f.contDiffAt.contDiffWithinAt
 
+@[fun_prop]
 protected theorem continuous : Continuous f :=
   contDiff_zero.mp f.contDiff
 

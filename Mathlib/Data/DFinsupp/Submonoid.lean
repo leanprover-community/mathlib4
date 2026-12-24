@@ -3,10 +3,13 @@ Copyright (c) 2018 Kenny Lau. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Kenny Lau
 -/
+module
+
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import Mathlib.Data.DFinsupp.BigOperators
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
 import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.Data.DFinsupp.BigOperators
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # `DFinsupp` and submonoids
@@ -17,14 +20,15 @@ This file mainly concerns the interaction between submonoids and products/sums o
 
 * `AddSubmonoid.mem_iSup_iff_exists_dfinsupp`: elements of the supremum of additive commutative
   monoids can be given by taking finite sums of elements of each monoid.
-* `AddSubmonoid.mem_bsupr_iff_exists_dfinsupp`: elements of the supremum of additive commutative
+* `AddSubmonoid.mem_biSup_iff_exists_dfinsupp`: elements of the supremum of additive commutative
   monoids can be given by taking finite sums of elements of each monoid.
 -/
 
+public section
 
 universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 
-variable {ι : Type u} {γ : Type w} {β : ι → Type v} {β₁ : ι → Type v₁} {β₂ : ι → Type v₂}
+variable {ι : Type u} {γ : Type w} {β : ι → Type v}
 
 open DFinsupp
 
@@ -37,16 +41,12 @@ theorem dfinsuppProd_mem [∀ i, Zero (β i)] [∀ (i) (x : β i), Decidable (x 
     (h : ∀ c, f c ≠ 0 → g c (f c) ∈ s) : f.prod g ∈ s :=
   prod_mem fun _ hi => h _ <| mem_support_iff.1 hi
 
-@[deprecated (since := "2025-04-06")] alias dfinsupp_prod_mem := dfinsuppProd_mem
-
 theorem dfinsuppSumAddHom_mem [∀ i, AddZeroClass (β i)] [AddCommMonoid γ] {S : Type*}
     [SetLike S γ] [AddSubmonoidClass S γ] (s : S) (f : Π₀ i, β i) (g : ∀ i, β i →+ γ)
     (h : ∀ c, f c ≠ 0 → g c (f c) ∈ s) : DFinsupp.sumAddHom g f ∈ s := by
   classical
     rw [DFinsupp.sumAddHom_apply]
     exact dfinsuppSum_mem s f (g ·) h
-
-@[deprecated (since := "2025-04-06")] alias dfinsupp_sumAddHom_mem := dfinsuppSumAddHom_mem
 
 /-- The supremum of a family of commutative additive submonoids is equal to the range of
 `DFinsupp.sumAddHom`; that is, every element in the `iSup` can be produced from taking a finite
@@ -65,7 +65,7 @@ theorem AddSubmonoid.iSup_eq_mrange_dfinsuppSumAddHom
 `DFinsupp.sumAddHom` composed with `DFinsupp.filterAddMonoidHom`; that is, every element in the
 bounded `iSup` can be produced from taking a finite number of non-zero elements from the `S i` that
 satisfy `p i`, coercing them to `γ`, and summing them. -/
-theorem AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom (p : ι → Prop) [DecidablePred p]
+theorem AddSubmonoid.biSup_eq_mrange_dfinsuppSumAddHom (p : ι → Prop) [DecidablePred p]
     [AddCommMonoid γ] (S : ι → AddSubmonoid γ) :
     ⨆ (i) (_ : p i), S i =
       AddMonoidHom.mrange ((sumAddHom fun i => (S i).subtype).comp (filterAddMonoidHom _ p)) := by
@@ -80,9 +80,9 @@ theorem AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom (p : ι → Prop) [Decida
     · simp [hp]
     · simp [hp]
 
-@[deprecated (since := "2025-04-06")]
-alias AddSubmonoid.bsupr_eq_mrange_dfinsupp_sumAddHom :=
-  AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom
+@[deprecated (since := "2026-12-01")]
+alias AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom :=
+  AddSubmonoid.biSup_eq_mrange_dfinsuppSumAddHom
 
 theorem AddSubmonoid.mem_iSup_iff_exists_dfinsupp [AddCommMonoid γ] (S : ι → AddSubmonoid γ)
     (x : γ) : x ∈ iSup S ↔ ∃ f : Π₀ i, S i, DFinsupp.sumAddHom (fun i => (S i).subtype) f = x :=
@@ -96,8 +96,11 @@ theorem AddSubmonoid.mem_iSup_iff_exists_dfinsupp' [AddCommMonoid γ] (S : ι �
   simp_rw [sumAddHom_apply]
   rfl
 
-theorem AddSubmonoid.mem_bsupr_iff_exists_dfinsupp (p : ι → Prop) [DecidablePred p]
+theorem AddSubmonoid.mem_biSup_iff_exists_dfinsupp (p : ι → Prop) [DecidablePred p]
     [AddCommMonoid γ] (S : ι → AddSubmonoid γ) (x : γ) :
     (x ∈ ⨆ (i) (_ : p i), S i) ↔
       ∃ f : Π₀ i, S i, DFinsupp.sumAddHom (fun i => (S i).subtype) (f.filter p) = x :=
-  SetLike.ext_iff.mp (AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom p S) x
+  SetLike.ext_iff.mp (AddSubmonoid.biSup_eq_mrange_dfinsuppSumAddHom p S) x
+
+@[deprecated (since := "2026-12-01")]
+alias AddSubmonoid.mem_bsupr_iff_exists_dfinsupp := AddSubmonoid.mem_biSup_iff_exists_dfinsupp

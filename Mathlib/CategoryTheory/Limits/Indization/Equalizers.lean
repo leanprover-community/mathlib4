@@ -1,20 +1,25 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
+module
+
+public import Mathlib.CategoryTheory.Limits.Indization.ParallelPair
+
 import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
-import Mathlib.CategoryTheory.Limits.FullSubcategory
-import Mathlib.CategoryTheory.Limits.Indization.ParallelPair
 
 /-!
 # Equalizers of ind-objects
 
 We show that if a category `C` has equalizers, then ind-objects are closed under equalizers.
 
-# References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 6.1
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 6.1
 -/
+
+public section
 
 universe v v' u u'
 
@@ -46,12 +51,12 @@ we are taking the limit of comes from a diagram in a functor category `I ⥤ C`.
 that this is the case for any parallel pair of morphisms in `Ind C` and deduce that ind-objects
 are closed under equalizers.
 
-This is Proposition 6.1.16(i) in [Kashiwara2006].
+This is Proposition 6.1.16(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isIndObject_limit_comp_yoneda_comp_colim
     (hF : ∀ i, IsIndObject (limit (F.flip.obj i ⋙ yoneda))) :
-    IsIndObject (limit (F ⋙ (whiskeringRight _ _ _).obj yoneda ⋙ colim)) := by
-  let G : J ⥤ I ⥤ (Cᵒᵖ ⥤ Type v) := F ⋙ (whiskeringRight _ _ _).obj yoneda
+    IsIndObject (limit (F ⋙ (Functor.whiskeringRight _ _ _).obj yoneda ⋙ colim)) := by
+  let G : J ⥤ I ⥤ (Cᵒᵖ ⥤ Type v) := F ⋙ (Functor.whiskeringRight _ _ _).obj yoneda
   apply IsIndObject.map (HasLimit.isoOfNatIso (colimitFlipIsoCompColim G)).hom
   apply IsIndObject.map (colimitLimitIso G).hom
   apply isIndObject_colimit
@@ -61,19 +66,19 @@ end
 
 /-- If `C` has equalizers. then ind-objects are closed under equalizers.
 
-This is Proposition 6.1.17(i) in [Kashiwara2006].
+This is Proposition 6.1.17(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
-theorem closedUnderLimitsOfShape_walkingParallelPair_isIndObject [HasEqualizers C] :
-    ClosedUnderLimitsOfShape WalkingParallelPair (IsIndObject (C := C)) := by
-  apply closedUnderLimitsOfShape_of_limit
-  intro F hF h
-  obtain ⟨P⟩ := nonempty_indParallelPairPresentation (h WalkingParallelPair.zero)
-    (h WalkingParallelPair.one) (F.map WalkingParallelPairHom.left)
-    (F.map WalkingParallelPairHom.right)
-  exact IsIndObject.map
-    (HasLimit.isoOfNatIso (P.parallelPairIsoParallelPairCompYoneda.symm ≪≫
-      (diagramIsoParallelPair _).symm)).hom
-    (isIndObject_limit_comp_yoneda_comp_colim (parallelPair P.φ P.ψ)
-      (fun i => isIndObject_limit_comp_yoneda _))
+instance isClosedUnderLimitsOfShape_isIndObject_walkingParallelPair [HasEqualizers C] :
+    ObjectProperty.IsClosedUnderLimitsOfShape (IsIndObject (C := C)) WalkingParallelPair :=
+  .mk' (by
+    rintro _ ⟨F, h⟩
+    obtain ⟨P⟩ := nonempty_indParallelPairPresentation (h WalkingParallelPair.zero)
+      (h WalkingParallelPair.one) (F.map WalkingParallelPairHom.left)
+      (F.map WalkingParallelPairHom.right)
+    exact IsIndObject.map
+      (HasLimit.isoOfNatIso (P.parallelPairIsoParallelPairCompYoneda.symm ≪≫
+        (diagramIsoParallelPair _).symm)).hom
+      (isIndObject_limit_comp_yoneda_comp_colim (parallelPair P.φ P.ψ)
+        (fun i => isIndObject_limit_comp_yoneda _)))
 
 end CategoryTheory.Limits

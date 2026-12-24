@@ -3,13 +3,17 @@ Copyright (c) 2018 Sean Leather. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sean Leather, Mario Carneiro
 -/
-import Mathlib.Data.List.AList
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Data.Part
+module
+
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Data.List.AList
+public import Mathlib.Data.Part
 
 /-!
 # Finite maps over `Multiset`
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -17,7 +21,7 @@ open List
 
 variable {α : Type u} {β : α → Type v}
 
-/-! ### Multisets of sigma types -/
+/-! ## Multisets of sigma types -/
 
 namespace Multiset
 
@@ -58,7 +62,7 @@ protected lemma NodupKeys.nodup {m : Multiset (Σ a, β a)} (h : m.NodupKeys) : 
 
 end Multiset
 
-/-! ### Finmap -/
+/-! ## Finmap -/
 
 /-- `Finmap β` is the type of finite maps over a multiset. It is effectively
   a quotient of `AList β` by permutation of the underlying list. -/
@@ -72,8 +76,11 @@ structure Finmap (β : α → Type v) : Type max u v where
 def AList.toFinmap (s : AList β) : Finmap β :=
   ⟨s.entries, s.nodupKeys⟩
 
+-- Setting `priority := high` means that Lean will prefer this notation to the identical one
+-- for `Quotient.mk`
 local notation:arg "⟦" a "⟧" => AList.toFinmap a
 
+set_option backward.isDefEq.respectTransparency false in
 theorem AList.toFinmap_eq {s₁ s₂ : AList β} :
     toFinmap s₁ = toFinmap s₂ ↔ s₁.entries ~ s₂.entries := by
   cases s₁
@@ -95,7 +102,7 @@ open AList
 
 lemma nodup_entries (f : Finmap β) : f.entries.Nodup := f.nodupKeys.nodup
 
-/-! ### Lifting from AList -/
+/-! ## Lifting from AList -/
 
 /-- Lift a permutation-respecting function on `AList` to `Finmap`. -/
 def liftOn {γ} (s : Finmap β) (f : AList β → γ)
@@ -125,10 +132,9 @@ def liftOn₂ {γ} (s₁ s₂ : Finmap β) (f : AList β → AList β → γ)
 
 @[simp]
 theorem liftOn₂_toFinmap {γ} (s₁ s₂ : AList β) (f : AList β → AList β → γ) (H) :
-    liftOn₂ ⟦s₁⟧ ⟦s₂⟧ f H = f s₁ s₂ := by
-      cases s₁; cases s₂; rfl
+    liftOn₂ ⟦s₁⟧ ⟦s₂⟧ f H = f s₁ s₂ := rfl
 
-/-! ### Induction -/
+/-! ## Induction -/
 
 @[elab_as_elim]
 theorem induction_on {C : Finmap β → Prop} (s : Finmap β) (H : ∀ a : AList β, C ⟦a⟧) : C s := by
@@ -144,7 +150,7 @@ theorem induction_on₃ {C : Finmap β → Finmap β → Finmap β → Prop} (s�
     (H : ∀ a₁ a₂ a₃ : AList β, C ⟦a₁⟧ ⟦a₂⟧ ⟦a₃⟧) : C s₁ s₂ s₃ :=
   induction_on₂ s₁ s₂ fun l₁ l₂ => induction_on s₃ fun l₃ => H l₁ l₂ l₃
 
-/-! ### extensionality -/
+/-! ## extensionality -/
 
 @[ext]
 theorem ext : ∀ {s t : Finmap β}, s.entries = t.entries → s = t
@@ -154,7 +160,7 @@ theorem ext : ∀ {s t : Finmap β}, s.entries = t.entries → s = t
 theorem ext_iff' {s t : Finmap β} : s.entries = t.entries ↔ s = t :=
   Finmap.ext_iff.symm
 
-/-! ### mem -/
+/-! ## mem -/
 
 /-- The predicate `a ∈ s` means that `s` has a value associated to the key `a`. -/
 instance : Membership α (Finmap β) :=
@@ -167,7 +173,7 @@ theorem mem_def {a : α} {s : Finmap β} : a ∈ s ↔ a ∈ s.entries.keys :=
 theorem mem_toFinmap {a : α} {s : AList β} : a ∈ toFinmap s ↔ a ∈ s :=
   Iff.rfl
 
-/-! ### keys -/
+/-! ## keys -/
 
 /-- The set of keys of a finite map. -/
 def keys (s : Finmap β) : Finset α :=
@@ -184,7 +190,7 @@ theorem keys_ext {s₁ s₂ : AList β} : keys ⟦s₁⟧ = keys ⟦s₂⟧ ↔ 
 theorem mem_keys {a : α} {s : Finmap β} : a ∈ s.keys ↔ a ∈ s :=
   induction_on s fun _ => AList.mem_keys
 
-/-! ### empty -/
+/-! ## empty -/
 
 /-- The empty map. -/
 instance : EmptyCollection (Finmap β) :=
@@ -201,14 +207,14 @@ theorem empty_toFinmap : (⟦∅⟧ : Finmap β) = ∅ :=
 theorem toFinmap_nil [DecidableEq α] : ([].toFinmap : Finmap β) = ∅ :=
   rfl
 
-theorem not_mem_empty {a : α} : a ∉ (∅ : Finmap β) :=
-  Multiset.not_mem_zero a
+theorem notMem_empty {a : α} : a ∉ (∅ : Finmap β) :=
+  Multiset.notMem_zero a
 
 @[simp]
 theorem keys_empty : (∅ : Finmap β).keys = ∅ :=
   rfl
 
-/-! ### singleton -/
+/-! ## singleton -/
 
 /-- The singleton map. -/
 def singleton (a : α) (b : β a) : Finmap β :=
@@ -229,7 +235,7 @@ variable [DecidableEq α]
 instance decidableEq [∀ a, DecidableEq (β a)] : DecidableEq (Finmap β)
   | _, _ => decidable_of_iff _ Finmap.ext_iff.symm
 
-/-! ### lookup -/
+/-! ## lookup -/
 
 /-- Look up the value associated to a key in a map. -/
 def lookup (a : α) (s : Finmap β) : Option (β a) :=
@@ -294,7 +300,7 @@ that `(lookup a).isSome ↔ a ∈ keys`. -/
 def keysLookupEquiv :
     Finmap β ≃ { f : Finset α × (∀ a, Option (β a)) // ∀ i, (f.2 i).isSome ↔ i ∈ f.1 } where
   toFun s := ⟨(s.keys, fun i => s.lookup i), fun _ => lookup_isSome⟩
-  invFun f := mk (f.1.1.sigma fun i => (f.1.2 i).toFinset).val <| by
+  invFun f := mk (f.val.1.sigma fun i => (f.val.2 i).toFinset).val <| by
     refine Multiset.nodup_keys.1 ((Finset.nodup _).map_on ?_)
     simp only [Finset.mem_val, Finset.mem_sigma, Option.mem_toFinset, Option.mem_def]
     rintro ⟨i, x⟩ ⟨_, hx⟩ ⟨j, y⟩ ⟨_, hy⟩ (rfl : i = j)
@@ -308,17 +314,17 @@ def keysLookupEquiv :
 
 @[simp] lemma keysLookupEquiv_symm_apply_keys :
     ∀ f : {f : Finset α × (∀ a, Option (β a)) // ∀ i, (f.2 i).isSome ↔ i ∈ f.1},
-      (keysLookupEquiv.symm f).keys = f.1.1 :=
+      (keysLookupEquiv.symm f).keys = f.val.1 :=
   keysLookupEquiv.surjective.forall.2 fun _ => by
     simp only [Equiv.symm_apply_apply, keysLookupEquiv_apply_coe_fst]
 
 @[simp] lemma keysLookupEquiv_symm_apply_lookup :
     ∀ (f : {f : Finset α × (∀ a, Option (β a)) // ∀ i, (f.2 i).isSome ↔ i ∈ f.1}) a,
-      (keysLookupEquiv.symm f).lookup a = f.1.2 a :=
+      (keysLookupEquiv.symm f).lookup a = f.val.2 a :=
   keysLookupEquiv.surjective.forall.2 fun _ _ => by
     simp only [Equiv.symm_apply_apply, keysLookupEquiv_apply_coe_snd]
 
-/-! ### replace -/
+/-! ## replace -/
 
 /-- Replace a key with a given value in a finite map.
   If the key is not present it does nothing. -/
@@ -341,7 +347,7 @@ theorem mem_replace {a a' : α} {b : β a} {s : Finmap β} : a' ∈ replace a b 
 
 end
 
-/-! ### foldl -/
+/-! ## foldl -/
 
 /-- Fold a commutative function over the key-value pairs in the map -/
 def foldl {δ : Type w} (f : δ → ∀ a, β a → δ)
@@ -359,7 +365,7 @@ def all (f : ∀ x, β x → Bool) (s : Finmap β) : Bool :=
   s.foldl (fun x y z => x && f y z)
     (fun _ _ _ _ => by simp_rw [Bool.and_assoc, Bool.and_comm, imp_true_iff]) true
 
-/-! ### erase -/
+/-! ## erase -/
 
 section
 
@@ -385,7 +391,7 @@ theorem keys_erase (a : α) (s : Finmap β) : (erase a s).keys = s.keys.erase a 
 theorem mem_erase {a a' : α} {s : Finmap β} : a' ∈ erase a s ↔ a' ≠ a ∧ a' ∈ s :=
   induction_on s fun s => by simp
 
-theorem not_mem_erase_self {a : α} {s : Finmap β} : ¬a ∈ erase a s := by
+theorem notMem_erase_self {a : α} {s : Finmap β} : a ∉ erase a s := by
   rw [mem_erase, not_and_or, not_not]
   left
   rfl
@@ -401,7 +407,7 @@ theorem lookup_erase_ne {a a'} {s : Finmap β} (h : a ≠ a') : lookup a (erase 
 theorem erase_erase {a a' : α} {s : Finmap β} : erase a (erase a' s) = erase a' (erase a s) :=
   induction_on s fun s => ext (by simp only [AList.erase_erase, erase_toFinmap])
 
-/-! ### sdiff -/
+/-! ## sdiff -/
 
 /-- `sdiff s s'` consists of all key-value pairs from `s` and `s'` where the keys are in `s` or
 `s'` but not both. -/
@@ -411,7 +417,7 @@ def sdiff (s s' : Finmap β) : Finmap β :=
 instance : SDiff (Finmap β) :=
   ⟨sdiff⟩
 
-/-! ### insert -/
+/-! ## insert -/
 
 /-- Insert a key-value pair into a finite map, replacing any existing pair with
   the same key. -/
@@ -424,12 +430,10 @@ theorem insert_toFinmap (a : α) (b : β a) (s : AList β) :
     insert a b (AList.toFinmap s) = AList.toFinmap (s.insert a b) := by
   simp [insert]
 
-theorem entries_insert_of_not_mem {a : α} {b : β a} {s : Finmap β} :
+theorem entries_insert_of_notMem {a : α} {b : β a} {s : Finmap β} :
     a ∉ s → (insert a b s).entries = ⟨a, b⟩ ::ₘ s.entries :=
   induction_on s fun s h => by
-    simp [AList.entries_insert_of_not_mem (mt mem_toFinmap.1 h), -entries_insert]
-
-@[deprecated (since := "2024-12-14")] alias insert_entries_of_neg := entries_insert_of_not_mem
+    simp [AList.entries_insert_of_notMem (mt mem_toFinmap.1 h), -entries_insert]
 
 @[simp]
 theorem mem_insert {a a' : α} {b' : β a'} {s : Finmap β} : a ∈ insert a' b' s ↔ a = a' ∨ a ∈ s :=
@@ -460,19 +464,20 @@ theorem toFinmap_cons (a : α) (b : β a) (xs : List (Sigma β)) :
 
 theorem mem_list_toFinmap (a : α) (xs : List (Sigma β)) :
     a ∈ xs.toFinmap ↔ ∃ b : β a, Sigma.mk a b ∈ xs := by
-  induction' xs with x xs
-  · simp only [toFinmap_nil, not_mem_empty, find?, not_mem_nil, exists_false]
-  obtain ⟨fst_i, snd_i⟩ := x
-  simp only [toFinmap_cons, *, exists_or, mem_cons, mem_insert, exists_and_left, Sigma.mk.inj_iff]
-  refine (or_congr_left <| and_iff_left_of_imp ?_).symm
-  rintro rfl
-  simp only [exists_eq, heq_iff_eq]
+  induction xs with
+  | nil => simp only [toFinmap_nil, notMem_empty, not_mem_nil, exists_false]
+  | cons x xs =>
+    obtain ⟨fst_i, snd_i⟩ := x
+    simp only [toFinmap_cons, *, exists_or, mem_cons, mem_insert, exists_and_left, Sigma.mk.inj_iff]
+    refine (or_congr_left <| and_iff_left_of_imp ?_).symm
+    rintro rfl
+    simp only [exists_eq, heq_iff_eq]
 
 @[simp]
 theorem insert_singleton_eq {a : α} {b b' : β a} : insert a b (singleton a b') = singleton a b := by
   simp only [singleton, Finmap.insert_toFinmap, AList.insert_singleton_eq]
 
-/-! ### extract -/
+/-! ## extract -/
 
 /-- Erase a key from the map, and return the corresponding value, if found. -/
 def extract (a : α) (s : Finmap β) : Option (β a) × Finmap β :=
@@ -483,7 +488,7 @@ def extract (a : α) (s : Finmap β) : Option (β a) × Finmap β :=
 theorem extract_eq_lookup_erase (a : α) (s : Finmap β) : extract a s = (lookup a s, erase a s) :=
   induction_on s fun s => by simp [extract]
 
-/-! ### union -/
+/-! ## union -/
 
 /-- `s₁ ∪ s₂` is the key-based union of two finite maps. It is left-biased: if
 there exists an `a ∈ s₁`, `lookup a (s₁ ∪ s₂) = lookup a s₁`. -/
@@ -500,7 +505,7 @@ theorem mem_union {a} {s₁ s₂ : Finmap β} : a ∈ s₁ ∪ s₂ ↔ a ∈ s�
 
 @[simp]
 theorem union_toFinmap (s₁ s₂ : AList β) : (toFinmap s₁) ∪ (toFinmap s₂) = toFinmap (s₁ ∪ s₂) := by
-  simp [(· ∪ ·), union]
+  simp [Union.union, union]
 
 theorem keys_union {s₁ s₂ : Finmap β} : (s₁ ∪ s₂).keys = s₁.keys ∪ s₂.keys :=
   induction_on₂ s₁ s₂ fun s₁ s₂ => Finset.ext <| by simp [keys]
@@ -544,30 +549,30 @@ theorem union_assoc {s₁ s₂ s₃ : Finmap β} : s₁ ∪ s₂ ∪ s₃ = s₁
 theorem empty_union {s₁ : Finmap β} : ∅ ∪ s₁ = s₁ :=
   induction_on s₁ fun s₁ => by
     rw [← empty_toFinmap]
-    simp [-empty_toFinmap, AList.toFinmap_eq, union_toFinmap, AList.union_assoc]
+    simp [-empty_toFinmap, union_toFinmap]
 
 @[simp]
 theorem union_empty {s₁ : Finmap β} : s₁ ∪ ∅ = s₁ :=
   induction_on s₁ fun s₁ => by
     rw [← empty_toFinmap]
-    simp [-empty_toFinmap, AList.toFinmap_eq, union_toFinmap, AList.union_assoc]
+    simp [-empty_toFinmap, union_toFinmap]
 
 theorem erase_union_singleton (a : α) (b : β a) (s : Finmap β) (h : s.lookup a = some b) :
     s.erase a ∪ singleton a b = s :=
   ext_lookup fun x => by
     by_cases h' : x = a
     · subst a
-      rw [lookup_union_right not_mem_erase_self, lookup_singleton_eq, h]
+      rw [lookup_union_right notMem_erase_self, lookup_singleton_eq, h]
     · have : x ∉ singleton a b := by rwa [mem_singleton]
       rw [lookup_union_left_of_not_in this, lookup_erase_ne h']
 
 end
 
-/-! ### Disjoint -/
+/-! ## Disjoint -/
 
 /-- `Disjoint s₁ s₂` holds if `s₁` and `s₂` have no keys in common. -/
 def Disjoint (s₁ s₂ : Finmap β) : Prop :=
-  ∀ x ∈ s₁, ¬x ∈ s₂
+  ∀ x ∈ s₁, x ∉ s₂
 
 theorem disjoint_empty (x : Finmap β) : Disjoint ∅ x :=
   nofun
@@ -582,7 +587,8 @@ section
 
 variable [DecidableEq α]
 
-instance : DecidableRel (@Disjoint α β) := fun x y => by dsimp only [Disjoint]; infer_instance
+instance : DecidableRel (@Disjoint α β) :=
+  fun s₁ s₂ ↦ inferInstanceAs <| Decidable (∀ x ∈ s₁, x ∉ s₂)
 
 theorem disjoint_union_left (x y z : Finmap β) :
     Disjoint (x ∪ y) z ↔ Disjoint x z ∧ Disjoint y z := by

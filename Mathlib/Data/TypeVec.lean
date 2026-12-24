@@ -3,12 +3,11 @@ Copyright (c) 2018 Jeremy Avigad. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Avigad, Mario Carneiro, Simon Hudon
 -/
-import Mathlib.Data.Fin.Fin2
-import Mathlib.Logic.Function.Basic
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Data.Fin.Fin2
 
 /-!
-
 # Tuples of types, and their categorical structure.
 
 ## Features
@@ -30,7 +29,9 @@ Since e.g. `append1 α.drop α.last` is propositionally equal to `α` but not de
 to it, we need support functions and lemmas to mediate between constructions.
 -/
 
-universe u v w
+@[expose] public section
+
+universe u v w x
 
 /-- n-tuples of types, as a category -/
 @[pp_with_univ]
@@ -45,15 +46,19 @@ namespace TypeVec
 variable {n : ℕ}
 
 /-- arrow in the category of `TypeVec` -/
-def Arrow (α β : TypeVec n) :=
+def Arrow (α : TypeVec.{u} n) (β : TypeVec.{v} n) :=
   ∀ i : Fin2 n, α i → β i
 
 @[inherit_doc] scoped[MvFunctor] infixl:40 " ⟹ " => TypeVec.Arrow
-open MvFunctor
+open scoped MvFunctor
+
+section
+
+variable {α : TypeVec.{u} n} {β : TypeVec.{v} n} {γ : TypeVec.{w} n} {δ : TypeVec.{x} n}
 
 /-- Extensionality for arrows -/
 @[ext]
-theorem Arrow.ext {α β : TypeVec n} (f g : α ⟹ β) :
+theorem Arrow.ext (f g : α ⟹ β) :
     (∀ i, f i = g i) → f = g := by
   intro h; funext i; apply h
 
@@ -64,21 +69,25 @@ instance Arrow.inhabited (α β : TypeVec n) [∀ i, Inhabited (β i)] : Inhabit
 def id {α : TypeVec n} : α ⟹ α := fun _ x => x
 
 /-- arrow composition in the category of `TypeVec` -/
-def comp {α β γ : TypeVec n} (g : β ⟹ γ) (f : α ⟹ β) : α ⟹ γ := fun i x => g i (f i x)
+def comp (g : β ⟹ γ) (f : α ⟹ β)
+    : α ⟹ γ :=
+  fun i x => g i (f i x)
 
 @[inherit_doc] scoped[MvFunctor] infixr:80 " ⊚ " => TypeVec.comp -- type as \oo
 
 @[simp]
-theorem id_comp {α β : TypeVec n} (f : α ⟹ β) : id ⊚ f = f :=
+theorem id_comp (f : α ⟹ β) : id ⊚ f = f :=
   rfl
 
 @[simp]
-theorem comp_id {α β : TypeVec n} (f : α ⟹ β) : f ⊚ id = f :=
+theorem comp_id (f : α ⟹ β) : f ⊚ id = f :=
   rfl
 
-theorem comp_assoc {α β γ δ : TypeVec n} (h : γ ⟹ δ) (g : β ⟹ γ) (f : α ⟹ β) :
+theorem comp_assoc
+    (h : γ ⟹ δ) (g : β ⟹ γ) (f : α ⟹ β) :
     (h ⊚ g) ⊚ f = h ⊚ g ⊚ f :=
   rfl
+end
 
 /-- Support for extending a `TypeVec` by one element. -/
 def append1 (α : TypeVec n) (β : Type*) : TypeVec (n + 1)
@@ -125,7 +134,8 @@ def splitFun {α α' : TypeVec (n + 1)} (f : drop α ⟹ drop α') (g : last α 
   | Fin2.fs i => f i
   | Fin2.fz => g
 
-/-- append an arrow and a function as well as their respective source and target types / typevecs -/
+/-- Append an arrow and a function as well as their respective source and target types /
+type vectors. -/
 def appendFun {α α' : TypeVec n} {β β' : Type*} (f : α ⟹ α') (g : β → β') :
     append1 α β ⟹ append1 α' β' :=
   splitFun f g
@@ -156,11 +166,11 @@ theorem dropFun_splitFun {α α' : TypeVec (n + 1)} (f : drop α ⟹ drop α') (
 
 /-- turn an equality into an arrow -/
 def Arrow.mp {α β : TypeVec n} (h : α = β) : α ⟹ β
-  | _ => Eq.mp (congr_fun h _)
+  | _ => Eq.mp congr($h _)
 
 /-- turn an equality into an arrow, with reverse direction -/
 def Arrow.mpr {α β : TypeVec n} (h : α = β) : β ⟹ α
-  | _ => Eq.mpr (congr_fun h _)
+  | _ => Eq.mpr congr($h _)
 
 /-- decompose a vector into its prefix appended with its last element -/
 def toAppend1DropLast {α : TypeVec (n + 1)} : α ⟹ (drop α ::: last α) :=
@@ -248,7 +258,7 @@ theorem appendFun_id_id {α : TypeVec n} {β : Type*} :
 instance subsingleton0 : Subsingleton (TypeVec 0) :=
   ⟨fun _ _ => funext Fin2.elim0⟩
 
--- See `Mathlib.Tactic.Attr.Register` for `register_simp_attr typevec`
+-- See `Mathlib/Tactic/Attr/Register.lean` for `register_simp_attr typevec`
 
 /-- cases distinction for 0-length type vector -/
 protected def casesNil {β : TypeVec 0 → Sort*} (f : β Fin2.elim0) : ∀ v, β v :=
@@ -304,7 +314,6 @@ def typevecCasesCons₂ (n : ℕ) (t t' : Type*) (v v' : TypeVec n)
   rw [← split_dropFun_lastFun fs]
   apply F
 
-
 theorem typevecCasesNil₂_appendFun {β : Fin2.elim0 ⟹ Fin2.elim0 → Sort*} (f : β nilFun) :
     typevecCasesNil₂ f nilFun = f :=
   rfl
@@ -334,13 +343,13 @@ section Liftp'
 open Nat
 
 /-- `repeat n t` is a `n-length` type vector that contains `n` occurrences of `t` -/
-def «repeat» : ∀ (n : ℕ), Sort _ → TypeVec n
+def «repeat» : ∀ (n : ℕ), Type u → TypeVec n
   | 0, _ => Fin2.elim0
   | Nat.succ i, t => append1 («repeat» i t) t
 
 /-- `prod α β` is the pointwise product of the components of `α` and `β` -/
 def prod : ∀ {n}, TypeVec.{u} n → TypeVec.{u} n → TypeVec n
-  | 0,     _, _ => Fin2.elim0
+  | 0, _, _ => Fin2.elim0
   | n + 1, α, β => (@prod n (drop α) (drop β)) ::: (last α × last β)
 
 @[inherit_doc] scoped[MvFunctor] infixl:45 " ⊗ " => TypeVec.prod
@@ -349,7 +358,7 @@ def prod : ∀ {n}, TypeVec.{u} n → TypeVec.{u} n → TypeVec n
 contains nothing but `x` -/
 protected def const {β} (x : β) : ∀ {n} (α : TypeVec n), α ⟹ «repeat» _ β
   | succ _, α, Fin2.fs _ => TypeVec.const x (drop α) _
-  | succ _, _, Fin2.fz   => fun _ => x
+  | succ _, _, Fin2.fz => fun _ => x
 
 open Function (uncurry)
 
@@ -396,29 +405,27 @@ def Curry (F : TypeVec.{u} (n + 1) → Type*) (α : Type u) (β : TypeVec.{u} n)
   F (β ::: α)
 
 instance Curry.inhabited (F : TypeVec.{u} (n + 1) → Type*) (α : Type u) (β : TypeVec.{u} n)
-    [I : Inhabited (F <| (β ::: α))] : Inhabited (Curry F α β) :=
+    [I : Inhabited (F (β ::: α))] : Inhabited (Curry F α β) :=
   I
 
 /-- arrow to remove one element of a `repeat` vector -/
 def dropRepeat (α : Type*) : ∀ {n}, drop («repeat» (succ n) α) ⟹ «repeat» n α
   | succ _, Fin2.fs i => dropRepeat α i
-  | succ _, Fin2.fz   => fun (a : α) => a
+  | succ _, Fin2.fz => fun (a : α) => a
 
 /-- projection for a repeat vector -/
 def ofRepeat {α : Sort _} : ∀ {n i}, «repeat» n α i → α
-  | _, Fin2.fz   => fun (a : α) => a
+  | _, Fin2.fz => fun (a : α) => a
   | _, Fin2.fs i => @ofRepeat _ _ i
 
 theorem const_iff_true {α : TypeVec n} {i x p} : ofRepeat (TypeVec.const p α i x) ↔ p := by
   induction i with
-  | fz      => rfl
+  | fz => rfl
   | fs _ ih =>
     rw [TypeVec.const]
     exact ih
 
 section
-variable {α β : TypeVec.{u} n}
-variable (p : α ⟹ «repeat» n Prop)
 
 /-- left projection of a `prod` vector -/
 def prod.fst : ∀ {n} {α β : TypeVec.{u} n}, α ⊗ β ⟹ α
@@ -438,23 +445,22 @@ def prod.diag : ∀ {n} {α : TypeVec.{u} n}, α ⟹ α ⊗ α
 /-- constructor for `prod` -/
 def prod.mk : ∀ {n} {α β : TypeVec.{u} n} (i : Fin2 n), α i → β i → (α ⊗ β) i
   | succ _, α, β, Fin2.fs i => mk (α := fun i => α i.fs) (β := fun i => β i.fs) i
-  | succ _, _, _, Fin2.fz   => Prod.mk
+  | succ _, _, _, Fin2.fz => Prod.mk
 
 end
-
 
 @[simp]
 theorem prod_fst_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.fst i (prod.mk i a b) = a := by
   induction i with
-  | fz => simp_all only [prod.fst, prod.mk]
+  | fz => simp only [prod.fst, prod.mk]
   | fs _ i_ih => apply i_ih
 
 @[simp]
 theorem prod_snd_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.snd i (prod.mk i a b) = b := by
   induction i with
-  | fz => simp_all [prod.snd, prod.mk]
+  | fz => simp [prod.snd, prod.mk]
   | fs _ i_ih => apply i_ih
 
 /-- `prod` is functorial -/
@@ -462,8 +468,6 @@ protected def prod.map : ∀ {n} {α α' β β' : TypeVec.{u} n}, α ⟹ β → 
   | succ _, α, α', β, β', x, y, Fin2.fs _, a =>
     @prod.map _ (drop α) (drop α') (drop β) (drop β') (dropFun x) (dropFun y) _ a
   | succ _, _, _, _, _, x, y, Fin2.fz, a => (x _ a.1, y _ a.2)
-
-
 
 @[inherit_doc] scoped[MvFunctor] infixl:45 " ⊗' " => TypeVec.prod.map
 
@@ -521,7 +525,7 @@ into a subtype of vector -/
 def ofSubtype {n} {α : TypeVec.{u} n} (p : α ⟹ «repeat» n Prop) :
     Subtype_ p ⟹ fun i : Fin2 n => { x // ofRepeat <| p i x }
   | Fin2.fs i, x => ofSubtype _ i x
-  | Fin2.fz,   x => x
+  | Fin2.fz, x => x
 
 /-- similar to `toSubtype` adapted to relations (i.e. predicate on product) -/
 def toSubtype' {n} {α : TypeVec.{u} n} (p : α ⊗ α ⟹ «repeat» n Prop) :
@@ -545,10 +549,12 @@ theorem subtypeVal_nil {α : TypeVec.{u} 0} (ps : α ⟹ «repeat» 0 Prop) :
     TypeVec.subtypeVal ps = nilFun :=
   funext <| by rintro ⟨⟩
 
+set_option backward.isDefEq.respectTransparency false in
+@[simp]
 theorem diag_sub_val {n} {α : TypeVec.{u} n} : subtypeVal (repeatEq α) ⊚ diagSub = prod.diag := by
   ext i x
   induction i with
-  | fz => simp only [comp, subtypeVal, repeatEq.eq_2, diagSub, prod.diag]
+  | fz => simp only [comp, subtypeVal, diagSub, prod.diag]
   | fs _ i_ih => apply @i_ih (drop α)
 
 theorem prod_id : ∀ {n} {α β : TypeVec.{u} n}, (id ⊗' id) = (id : α ⊗ β ⟹ _) := by
@@ -570,9 +576,7 @@ theorem append_prod_appendFun {n} {α α' β β' : TypeVec.{u} n} {φ φ' ψ ψ'
 end Liftp'
 
 @[simp]
-theorem dropFun_diag {α} : dropFun (@prod.diag (n + 1) α) = prod.diag := by
-  ext i : 2
-  induction i <;> simp [dropFun, *] <;> rfl
+theorem dropFun_diag {α} : dropFun (@prod.diag (n + 1) α) = prod.diag := rfl
 
 @[simp]
 theorem dropFun_subtypeVal {α} (p : α ⟹ «repeat» (n + 1) Prop) :
@@ -586,21 +590,15 @@ theorem lastFun_subtypeVal {α} (p : α ⟹ «repeat» (n + 1) Prop) :
 
 @[simp]
 theorem dropFun_toSubtype {α} (p : α ⟹ «repeat» (n + 1) Prop) :
-    dropFun (toSubtype p) = toSubtype _ := by
-  ext i
-  induction i <;> simp [dropFun, *] <;> rfl
+    dropFun (toSubtype p) = toSubtype _ := rfl
 
 @[simp]
 theorem lastFun_toSubtype {α} (p : α ⟹ «repeat» (n + 1) Prop) :
-    lastFun (toSubtype p) = _root_.id := by
-  ext i : 2
-  induction i; simp [dropFun, *]; rfl
+    lastFun (toSubtype p) = _root_.id := rfl
 
 @[simp]
 theorem dropFun_of_subtype {α} (p : α ⟹ «repeat» (n + 1) Prop) :
-    dropFun (ofSubtype p) = ofSubtype _ := by
-  ext i : 2
-  induction i <;> simp [dropFun, *] <;> rfl
+    dropFun (ofSubtype p) = ofSubtype _ := rfl
 
 @[simp]
 theorem lastFun_of_subtype {α} (p : α ⟹ «repeat» (n + 1) Prop) :
@@ -613,19 +611,13 @@ theorem dropFun_RelLast' {α : TypeVec n} {β} (R : β → β → Prop) :
 
 attribute [simp] drop_append1'
 
-open MvFunctor
-
 @[simp]
 theorem dropFun_prod {α α' β β' : TypeVec (n + 1)} (f : α ⟹ β) (f' : α' ⟹ β') :
-    dropFun (f ⊗' f') = (dropFun f ⊗' dropFun f') := by
-  ext i : 2
-  induction i <;> simp [dropFun, *] <;> rfl
+    dropFun (f ⊗' f') = (dropFun f ⊗' dropFun f') := rfl
 
 @[simp]
 theorem lastFun_prod {α α' β β' : TypeVec (n + 1)} (f : α ⟹ β) (f' : α' ⟹ β') :
-    lastFun (f ⊗' f') = Prod.map (lastFun f) (lastFun f') := by
-  ext i : 1
-  induction i; simp [lastFun, *]; rfl
+    lastFun (f ⊗' f') = Prod.map (lastFun f) (lastFun f') := rfl
 
 @[simp]
 theorem dropFun_from_append1_drop_last {α : TypeVec (n + 1)} :
@@ -642,22 +634,9 @@ theorem dropFun_id {α : TypeVec (n + 1)} : dropFun (@TypeVec.id _ α) = id :=
   rfl
 
 @[simp]
-theorem prod_map_id {α β : TypeVec n} : (@TypeVec.id _ α ⊗' @TypeVec.id _ β) = id := by
-  ext i x : 2
-  induction i <;> simp only [TypeVec.prod.map, *, dropFun_id]
-  cases x
-  · rfl
-  · rfl
+theorem prod_map_id {α β : TypeVec n} : (@TypeVec.id _ α ⊗' @TypeVec.id _ β) = id := prod_id
 
-@[simp]
-theorem subtypeVal_diagSub {α : TypeVec n} : subtypeVal (repeatEq α) ⊚ diagSub = prod.diag := by
-  ext i x
-  induction i with
-  | fz => simp [comp, diagSub, subtypeVal, prod.diag]
-  | fs _ i_ih =>
-    simp only [comp, subtypeVal, diagSub, prod.diag] at *
-    apply i_ih
-
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toSubtype_of_subtype {α : TypeVec n} (p : α ⟹ «repeat» n Prop) :
     toSubtype p ⊚ ofSubtype p = id := by
@@ -665,6 +644,7 @@ theorem toSubtype_of_subtype {α : TypeVec n} (p : α ⟹ «repeat» n Prop) :
   induction i <;> simp only [id, toSubtype, comp, ofSubtype] at *
   simp [*]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem subtypeVal_toSubtype {α : TypeVec n} (p : α ⟹ «repeat» n Prop) :
     subtypeVal p ⊚ toSubtype p = fun _ => Subtype.val := by
@@ -672,24 +652,27 @@ theorem subtypeVal_toSubtype {α : TypeVec n} (p : α ⟹ «repeat» n Prop) :
   induction i <;> simp only [toSubtype, comp, subtypeVal] at *
   simp [*]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toSubtype_of_subtype_assoc
     {α β : TypeVec n} (p : α ⟹ «repeat» n Prop) (f : β ⟹ Subtype_ p) :
     @toSubtype n _ p ⊚ ofSubtype _ ⊚ f = f := by
   rw [← comp_assoc, toSubtype_of_subtype]; simp
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toSubtype'_of_subtype' {α : TypeVec n} (r : α ⊗ α ⟹ «repeat» n Prop) :
     toSubtype' r ⊚ ofSubtype' r = id := by
   ext i x
   induction i
   <;> dsimp only [id, toSubtype', comp, ofSubtype'] at *
-  <;> simp [Subtype.eta, *]
+  <;> simp [*]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem subtypeVal_toSubtype' {α : TypeVec n} (r : α ⊗ α ⟹ «repeat» n Prop) :
-    subtypeVal r ⊚ toSubtype' r = fun i x => prod.mk i x.1.fst x.1.snd := by
+    subtypeVal r ⊚ toSubtype' r = fun i x => prod.mk i x.val.fst x.val.snd := by
   ext i x
-  induction i <;> simp only [id, toSubtype', comp, subtypeVal, prod.mk] at *
+  induction i <;> simp only [toSubtype', comp, subtypeVal, prod.mk] at *
   simp [*]
 
 end TypeVec

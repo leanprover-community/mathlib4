@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Avigad, Leonardo de Moura, Floris van Doorn, Amelia Livingston, Yury Kudryashov,
 Neil Strickland, Aaron Anderson
 -/
-import Mathlib.Algebra.Divisibility.Basic
-import Mathlib.Algebra.Group.Units.Basic
+module
+
+public import Mathlib.Algebra.Divisibility.Basic
+public import Mathlib.Algebra.Group.Units.Basic
 
 /-!
 # Divisibility and units
@@ -14,8 +16,9 @@ import Mathlib.Algebra.Group.Units.Basic
 
 * `IsRelPrime x y`: that `x` and `y` are relatively prime, defined to mean that the only common
   divisors of `x` and `y` are the units.
-
 -/
+
+@[expose] public section
 
 variable {α : Type*}
 
@@ -26,12 +29,11 @@ section Monoid
 variable [Monoid α] {a b : α} {u : αˣ}
 
 /-- Elements of the unit group of a monoid represented as elements of the monoid
-    divide any element of the monoid. -/
+divide any element of the monoid. -/
 theorem coe_dvd : ↑u ∣ a :=
   ⟨↑u⁻¹ * a, by simp⟩
 
-/-- In a monoid, an element `a` divides an element `b` iff `a` divides all
-    associates of `b`. -/
+/-- In a monoid, an element `a` divides an element `b` iff `a` divides all associates of `b`. -/
 theorem dvd_mul_right : a ∣ b * u ↔ a ∣ b :=
   Iff.intro (fun ⟨c, eq⟩ ↦ ⟨c * ↑u⁻¹, by rw [← mul_assoc, ← eq, Units.mul_inv_cancel_right]⟩)
     fun ⟨_, eq⟩ ↦ eq.symm ▸ (_root_.dvd_mul_right _ _).mul_right _
@@ -48,7 +50,7 @@ section CommMonoid
 variable [CommMonoid α] {a b : α} {u : αˣ}
 
 /-- In a commutative monoid, an element `a` divides an element `b` iff `a` divides all left
-    associates of `b`. -/
+associates of `b`. -/
 theorem dvd_mul_left : a ∣ u * b ↔ a ∣ b := by
   rw [mul_comm]
   apply dvd_mul_right
@@ -96,7 +98,7 @@ section CommMonoid
 variable [CommMonoid α] {a b u : α}
 
 /-- In a commutative monoid, an element `a` divides an element `b` iff `a` divides all left
-    associates of `b`. -/
+associates of `b`. -/
 @[simp]
 theorem dvd_mul_left (hu : IsUnit u) : a ∣ u * b ↔ a ∣ b := by
   rcases hu with ⟨u, rfl⟩
@@ -132,6 +134,13 @@ theorem isUnit_of_dvd_one {a : α} (h : a ∣ 1) : IsUnit (a : α) :=
 theorem not_isUnit_of_not_isUnit_dvd {a b : α} (ha : ¬IsUnit a) (hb : a ∣ b) : ¬IsUnit b :=
   mt (isUnit_of_dvd_unit hb) ha
 
+@[simp]
+lemma dvd_pow_self_iff {x : α} {n : ℕ} :
+    x ∣ x ^ n ↔ n ≠ 0 ∨ IsUnit x := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp [isUnit_iff_dvd_one]
+  · simp [hn, dvd_pow_self]
+
 end CommMonoid
 
 section RelPrime
@@ -142,6 +151,11 @@ def IsRelPrime [Monoid α] (x y : α) : Prop := ∀ ⦃d⦄, d ∣ x → d ∣ y
 variable [CommMonoid α] {x y z : α}
 
 @[symm] theorem IsRelPrime.symm (H : IsRelPrime x y) : IsRelPrime y x := fun _ hx hy ↦ H hy hx
+
+instance symm_isRelPrime : Std.Symm (IsRelPrime : α → α → Prop) where
+  symm _ _ := .symm
+
+@[deprecated (since := "2026-06-10")] alias symmetric_isRelPrime := symm_isRelPrime
 
 theorem isRelPrime_comm : IsRelPrime x y ↔ IsRelPrime y x :=
   ⟨IsRelPrime.symm, IsRelPrime.symm⟩
@@ -221,7 +235,7 @@ theorem IsRelPrime.mul_dvd_of_left_isPrimal (H : IsRelPrime x y) (H1 : x ∣ z) 
   rw [mul_comm]; exact H.symm.mul_dvd_of_right_isPrimal H2 H1 hx
 
 /-! `IsRelPrime` enjoys desirable properties in a decomposition monoid.
-See Lemma 6.3 in *On properties of square-free elements in commutative cancellative monoids*,
+See Lemma 6.3 in _On properties of square-free elements in commutative cancellative monoids_,
 https://doi.org/10.1007/s00233-019-10022-3. -/
 
 variable [DecompositionMonoid α]

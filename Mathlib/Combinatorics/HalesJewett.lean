@@ -3,11 +3,14 @@ Copyright (c) 2021 David Wärn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Wärn
 -/
+module
+
+public import Mathlib.Data.Fintype.Sum
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Shrink
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Finite.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # The Hales-Jewett theorem
@@ -15,16 +18,16 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 We prove the Hales-Jewett theorem. We deduce Van der Waerden's theorem and the multidimensional
 Hales-Jewett theorem as corollaries.
 
-The Hales-Jewett theorem is a result in Ramsey theory dealing with *combinatorial lines*. Given
+The Hales-Jewett theorem is a result in Ramsey theory dealing with _combinatorial lines_. Given
 an 'alphabet' `α : Type*` and `a b : α`, an example of a combinatorial line in `α^5` is
 `{ (a, x, x, b, x) | x : α }`. See `Combinatorics.Line` for a precise general definition. The
 Hales-Jewett theorem states that for any fixed finite types `α` and `κ`, there exists a (potentially
 huge) finite type `ι` such that whenever `ι → α` is `κ`-colored (i.e. for any coloring
 `C : (ι → α) → κ`), there exists a monochromatic line. We prove the Hales-Jewett theorem using
-the idea of *color focusing* and a *product argument*. See the proof of
+the idea of _color focusing_ and a _product argument_. See the proof of
 `Combinatorics.Line.exists_mono_in_high_dimension'` for details.
 
-*Combinatorial subspaces* are higher-dimensional analogues of combinatorial lines. See
+_Combinatorial subspaces_ are higher-dimensional analogues of combinatorial lines. See
 `Combinatorics.Subspace`. The multidimensional Hales-Jewett theorem generalises the statement above
 from combinatorial lines to combinatorial subspaces of a fixed dimension.
 
@@ -35,11 +38,11 @@ to `∑ i : ι, v i`, which sends a combinatorial line to a homothetic copy of `
 
 ## Main results
 
-- `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
-- `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
-- `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
+* `Combinatorics.Line.exists_mono_in_high_dimension`: The Hales-Jewett theorem.
+* `Combinatorics.Subspace.exists_mono_in_high_dimension`: The multidimensional Hales-Jewett theorem.
+* `Combinatorics.exists_mono_homothetic_copy`: A generalization of Van der Waerden's theorem.
 
-## Implementation details
+## Implementation notes
 
 For convenience, we work directly with finite types instead of natural numbers. That is, we write
 `α, ι, κ` for (finite) types where one might traditionally use natural numbers `n, H, c`. This
@@ -48,11 +51,11 @@ allows us to work directly with `α`, `Option α`, `(ι → α) → κ`, and `ι
 
 ## TODO
 
-- Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
-current proof).
+* Prove a finitary version of Van der Waerden's theorem (either by compactness or by modifying the
+  current proof).
 
-- One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
-coordinates needed.
+* One could reformulate the proof of Hales-Jewett to give explicit upper bounds on the number of
+  coordinates needed.
 
 ## Tags
 
@@ -60,9 +63,10 @@ combinatorial line, Ramsey theory, arithmetic progression
 
 ### References
 
-* https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem
-
+* {url}`https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem`
 -/
+
+@[expose] public section
 
 open Function
 open scoped Finset
@@ -72,7 +76,8 @@ variable {η α ι κ : Type*}
 
 namespace Combinatorics
 
-/-- The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
+/--
+The type of combinatorial subspaces. A subspace `l : Subspace η α ι` in the hypercube `ι → α`
 defines a function `(η → α) → ι → α` from `η → α` to the hypercube, such that for each coordinate
 `i : ι` and direction `e : η`, the function `fun x ↦ l x i` is either `fun x ↦ x e` for some
 direction `e : η` or constant. We require subspaces to be non-degenerate in the sense that, for
@@ -82,7 +87,8 @@ Formally, a subspace is represented by a word `l.idxFun : ι → α ⊕ η` whic
 `fun x ↦ l x i` is `fun x ↦ x e` (corresponding to `l.idxFun i = Sum.inr e`) or constantly `a`
 (corresponding to `l.idxFun i = Sum.inl a`).
 
-When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Subspace η α ι` defining the same function.
+-/
 @[ext]
 structure Subspace (η α ι : Type*) where
   /-- The word representing a combinatorial subspace. `l.idxfun i = Sum.inr e` means that
@@ -140,7 +146,7 @@ variable {η' α' ι' : Type*}
 def reindex (l : Subspace η α ι) (eη : η ≃ η') (eα : α ≃ α') (eι : ι ≃ ι') : Subspace η' α' ι' where
   idxFun i := (l.idxFun <| eι.symm i).map eα eη
   proper e := (eι.exists_congr fun i ↦ by cases h : idxFun l i <;>
-    simp [*, funext_iff, Equiv.eq_symm_apply]).1 <| l.proper <| eη.symm e
+    simp [*, Equiv.eq_symm_apply]).1 <| l.proper <| eη.symm e
 
 @[simp] lemma reindex_apply (l : Subspace η α ι) (eη : η ≃ η') (eα : α ≃ α') (eι : ι ≃ ι') (x i) :
     l.reindex eη eα eι x i = eα (l (eα.symm ∘ x ∘ eη) <| eι.symm i) := by
@@ -157,7 +163,8 @@ protected lemma IsMono.reindex {eη : η ≃ η'} {eα : α ≃ α'} {eι : ι �
 
 end Subspace
 
-/-- The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
+/--
+The type of combinatorial lines. A line `l : Line α ι` in the hypercube `ι → α` defines a
 function `α → ι → α` from `α` to the hypercube, such that for each coordinate `i : ι`, the function
 `fun x ↦ l x i` is either `id` or constant. We require lines to be nontrivial in the sense that
 `fun x ↦ l x i` is `id` for at least one `i`.
@@ -166,7 +173,8 @@ Formally, a line is represented by a word `l.idxFun : ι → Option α` which sa
 `fun x ↦ l x i` is `id` (corresponding to `l.idxFun i = none`) or constantly `y` (corresponding to
 `l.idxFun i = some y`).
 
-When `α` has size `1` there can be many elements of `Line α ι` defining the same function. -/
+When `α` has size `1` there can be many elements of `Line α ι` defining the same function.
+-/
 @[ext]
 structure Line (α ι : Type*) where
   /-- The word representing a combinatorial line. `l.idxfun i = none` means that
@@ -192,7 +200,7 @@ lemma coe_injective [Nontrivial α] : Injective ((⇑) : Line α ι → α → �
   rintro l m hlm
   ext i a
   obtain ⟨b, hba⟩ := exists_ne a
-  simp only [Option.mem_def, funext_iff] at hlm ⊢
+  simp only [funext_iff] at hlm ⊢
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · cases hi : idxFun m i <;> simpa [@eq_comm _ a, hi, h, hba] using hlm b i
   · cases hi : idxFun l i <;> simpa [@eq_comm _ a, hi, h, hba] using hlm b i
@@ -225,7 +233,7 @@ def toSubspace (l : Line (η → α) ι) : Subspace η α (ι × η) where
   cases h : l.idxFun ie.1 <;> simp [toSubspace, h, coe_apply, Subspace.coe_apply]
 
 @[simp] lemma toSubspace_isMono {l : Line (η → α) ι} {C : (ι × η → α) → κ} :
-    l.toSubspace.IsMono C ↔ l.IsMono fun x : ι → η → α  ↦ C fun (i, e) ↦ x i e := by
+    l.toSubspace.IsMono C ↔ l.IsMono fun x : ι → η → α ↦ C fun (i, e) ↦ x i e := by
   simp [Subspace.IsMono, IsMono, funext (toSubspace_apply _ _)]
 
 protected alias ⟨_, IsMono.toSubspace⟩ := toSubspace_isMono
@@ -256,9 +264,10 @@ instance {α ι κ : Type*} [Nonempty ι] [Inhabited κ] :
       has_color := fun _ ↦ rfl}⟩
 
 /-- The type of collections of lines such that
-- each line is only one color except possibly at its endpoint
-- the lines all have the same endpoint
-- the colors of the lines are distinct.
+* each line is only one color except possibly at its endpoint
+* the lines all have the same endpoint
+* the colors of the lines are distinct.
+
 Used in the proof `exists_mono_in_high_dimension`. -/
 structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where
   /-- The underlying multiset of almost monochromatic lines of a color-focused collection. -/
@@ -272,7 +281,7 @@ structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where
 
 instance {α ι κ} (C : (ι → Option α) → κ) : Inhabited (ColorFocused C) := by
   refine ⟨⟨0, fun _ => none, fun h => ?_, Multiset.nodup_zero⟩⟩
-  simp only [Multiset.not_mem_zero, IsEmpty.forall_iff]
+  simp only [Multiset.notMem_zero, IsEmpty.forall_iff]
 
 /-- A function `f : α → α'` determines a function `line α ι → line α' ι`. For a coordinate `i`
 `l.map f` is the identity at `i` if `l` is, and constantly `f y` if `l` is constantly `y` at `i`. -/
@@ -300,7 +309,7 @@ theorem apply_def (l : Line α ι) (x : α) : l x = fun i => (l.idxFun i).getD x
 theorem apply_none {α ι} (l : Line α ι) (x : α) (i : ι) (h : l.idxFun i = none) : l x i = x := by
   simp only [Option.getD_none, h, l.apply_def]
 
-lemma apply_some (h : l.idxFun i = some a) : l x i = a := by simp [l.apply_def, h]
+lemma apply_some (h : l.idxFun i = some a) : l x i = a := by simp [h]
 
 @[simp]
 theorem map_apply {α α' ι} (f : α → α') (l : Line α ι) (x : α) : l.map f (f x) = f ∘ l x := by
@@ -433,7 +442,7 @@ private theorem exists_mono_in_high_dimension' :
       · simp only [prod_apply, s.is_focused q hq]
     -- Our `r+1` lines have distinct colors (this is why we needed to split into cases above).
     · rw [Multiset.map_cons, Multiset.map_map, Multiset.nodup_cons, Multiset.mem_map]
-      exact ⟨fun ⟨q, hq, he⟩ => h ⟨q, hq, he⟩, s.distinct_colors⟩
+      exact ⟨h, s.distinct_colors⟩
     -- Finally, we really do have `r+1` lines!
     · rw [Multiset.card_cons, Multiset.card_map, sr])
 
@@ -442,7 +451,7 @@ such that whenever the hypercube `ι → α` is `κ`-colored, there is a monochr
 line. -/
 theorem exists_mono_in_high_dimension (α : Type u) [Finite α] (κ : Type v) [Finite κ] :
     ∃ (ι : Type) (_ : Fintype ι), ∀ C : (ι → α) → κ, ∃ l : Line α ι, l.IsMono C :=
-  let ⟨ι, ιfin, hι⟩ := exists_mono_in_high_dimension'.{u,v} α (ULift.{u,v} κ)
+  let ⟨ι, ιfin, hι⟩ := exists_mono_in_high_dimension'.{u, v} α (ULift.{u, v} κ)
   ⟨ι, ιfin, fun C =>
     let ⟨l, c, hc⟩ := hι (ULift.up ∘ C)
     ⟨l, c.down, fun x => by rw [← hc x, Function.comp_apply]⟩⟩
@@ -491,7 +500,7 @@ theorem exists_mono_in_high_dimension (α κ η) [Finite α] [Finite κ] [Finite
   refine ⟨ι × Shrink η, inferInstance, fun C ↦ ?_⟩
   obtain ⟨l, hl⟩ := hι fun x ↦ C fun (i, e) ↦ x i e
   refine ⟨l.toSubspace.reindex (equivShrink.{0} η).symm (Equiv.refl _) (Equiv.refl _), ?_⟩
-  convert hl.toSubspace.reindex
+  convert! hl.toSubspace.reindex
   simp
 
 /-- A variant of the **extended Hales-Jewett theorem** `exists_mono_in_high_dimension` where the

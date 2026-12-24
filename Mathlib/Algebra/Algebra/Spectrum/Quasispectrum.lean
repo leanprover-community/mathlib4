@@ -3,16 +3,19 @@ Copyright (c) 2024 Jireh Loreaux. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jireh Loreaux
 -/
-import Mathlib.Algebra.Algebra.Spectrum.Basic
+module
+
+public import Mathlib.Algebra.Algebra.Spectrum.Basic
+public import Mathlib.Algebra.Algebra.Unitization
+
 import Mathlib.Algebra.Algebra.Tower
-import Mathlib.Algebra.Algebra.Unitization
 
 /-!
 # Quasiregularity and quasispectrum
 
-For a non-unital ring `R`, an element `r : R` is *quasiregular* if it is invertible in the monoid
+For a non-unital ring `R`, an element `r : R` is _quasiregular_ if it is invertible in the monoid
 `(R, ∘)` where `x ∘ y := y + x + x * y` with identity `0 : R`. We implement this both as a type
-synonym `PreQuasiregular` which has an associated `Monoid` instance (note: *not* an `AddMonoid`
+synonym `PreQuasiregular` which has an associated `Monoid` instance (note: _not_ an `AddMonoid`
 instance despite the fact that `0 : R` is the identity in this monoid) so that one may access
 the quasiregular elements of `R` as `(PreQuasiregular R)ˣ`, but also as a predicate
 `IsQuasiregular`.
@@ -25,40 +28,41 @@ with multiplicative invertibility, that we choose a `Monoid` (as opposed to an `
 structure on `PreQuasiregular`.  In addition, in unital rings, we even have
 `IsQuasiregular x ↔ IsUnit (1 + x)`.
 
-The *quasispectrum* of `a : A` (with respect to `R`) is defined in terms of quasiregularity, and
+The _quasispectrum_ of `a : A` (with respect to `R`) is defined in terms of quasiregularity, and
 this is the natural analogue of the `spectrum` for non-unital rings. Indeed, it is true that
 `quasispectrum R a = spectrum R a ∪ {0}` when `A` is unital.
 
 In Mathlib, the quasispectrum is the domain of the continuous functions associated to the
-*non-unital* continuous functional calculus.
+_non-unital_ continuous functional calculus.
 
 ## Main definitions
 
-+ `PreQuasiregular R`: a structure wrapping `R` that inherits a distinct `Monoid` instance when `R`
+* `PreQuasiregular R`: a structure wrapping `R` that inherits a distinct `Monoid` instance when `R`
   is a non-unital semiring.
-+ `Unitization.unitsFstOne`: the subgroup with carrier `{ x : (Unitization R A)ˣ | x.fst = 1 }`.
-+ `unitsFstOne_mulEquiv_quasiregular`: the group isomorphism between
+* `Unitization.unitsFstOne`: the subgroup with carrier `{ x : (Unitization R A)ˣ | x.fst = 1 }`.
+* `unitsFstOneMulEquivQuasiregular`: the group isomorphism between
   `Unitization.unitsFstOne` and the units of `PreQuasiregular` (i.e., the quasiregular elements)
   which sends `(1, x) ↦ x`.
-+ `IsQuasiregular x`: the proposition that `x : R` is a unit with respect to the monoid structure on
+* `IsQuasiregular x`: the proposition that `x : R` is a unit with respect to the monoid structure on
   `PreQuasiregular R`, i.e., there is some `u : (PreQuasiregular R)ˣ` such that `u.val` is
   identified with `x` (via the natural equivalence between `R` and `PreQuasiregular R`).
-+ `quasispectrum R a`: in an algebra over the semifield `R`, this is the set
+* `quasispectrum R a`: in an algebra over the semifield `R`, this is the set
   `{r : R | (hr : IsUnit r) → ¬ IsQuasiregular (-(hr.unit⁻¹ • a))}`, which should be thought of
   as a version of the `spectrum` which is applicable in non-unital algebras.
 
 ## Main theorems
 
-+ `isQuasiregular_iff_isUnit`: in a unital ring, `x` is quasiregular if and only if `1 + x` is
+* `isQuasiregular_iff_isUnit`: in a unital ring, `x` is quasiregular if and only if `1 + x` is
   a unit.
-+ `quasispectrum_eq_spectrum_union_zero`: in a unital algebra `A` over a semifield `R`, the
+* `quasispectrum_eq_spectrum_union_zero`: in a unital algebra `A` over a semifield `R`, the
   quasispectrum of `a : A` is the `spectrum` with zero added.
-+ `Unitization.isQuasiregular_inr_iff`: `a : A` is quasiregular if and only if it is quasiregular
+* `Unitization.isQuasiregular_inr_iff`: `a : A` is quasiregular if and only if it is quasiregular
   in `Unitization R A` (via the coercion `Unitization.inr`).
-+ `Unitization.quasispectrum_eq_spectrum_inr`: the quasispectrum of `a` in a non-unital `R`-algebra
-  `A` is precisely the spectrum of `a` in the unitization.
-  in `Unitization R A` (via the coercion `Unitization.inr`).
+* `Unitization.quasispectrum_eq_spectrum_inr`: the quasispectrum of `a` in a non-unital `R`-algebra
+  `A` is precisely the spectrum of `a` in `Unitization R A` (via the coercion `Unitization.inr`).
 -/
+
+@[expose] public section
 
 /-- A type synonym for non-unital rings where an alternative monoid structure is introduced.
 If `R` is a non-unital semiring, then `PreQuasiregular R` is equipped with the monoid structure
@@ -77,8 +81,6 @@ variable {R : Type*} [NonUnitalSemiring R]
 def equiv : R ≃ PreQuasiregular R where
   toFun := .mk
   invFun := PreQuasiregular.val
-  left_inv _ := rfl
-  right_inv _ := rfl
 
 instance instOne : One (PreQuasiregular R) where
   one := equiv 0
@@ -122,9 +124,9 @@ variable (R A) in
 def unitsFstOne : Subgroup (Unitization R A)ˣ where
   carrier := {x | x.val.fst = 1}
   one_mem' := rfl
-  mul_mem' {x} {y} (hx : fst x.val = 1) (hy : fst y.val = 1) := by simp [hx, hy]
-  inv_mem' {x} (hx : fst x.val = 1) := by
-    simpa [-Units.mul_inv, hx] using congr(fstHom R A $(x.mul_inv))
+  mul_mem' {x} {y} (hx : x.val.fst = 1) (hy : y.val.fst = 1) := by simp [hx, hy]
+  inv_mem' {x} (hx : x.val.fst = 1) := by
+    simpa [-Units.mul_inv, hx] using congr(fstHom R A $x.mul_inv)
 
 @[simp]
 lemma mem_unitsFstOne {x : (Unitization R A)ˣ} : x ∈ unitsFstOne R A ↔ x.val.fst = 1 := Iff.rfl
@@ -142,34 +144,52 @@ variable (R) in
 scalar part is `1 : R` (i.e., `Unitization.unitsFstOne`) is isomorphic to the group of units of
 `PreQuasiregular A`. -/
 @[simps]
-def unitsFstOne_mulEquiv_quasiregular : unitsFstOne R A ≃* (PreQuasiregular A)ˣ where
+def unitsFstOneMulEquivQuasiregular : unitsFstOne R A ≃* (PreQuasiregular A)ˣ where
   toFun x :=
-    { val := equiv x.val.val.snd
-      inv := equiv x⁻¹.val.val.snd
-      val_inv := equiv.symm.injective <| by
-        simpa [-Units.mul_inv] using congr(snd $(x.val.mul_inv))
-      inv_val := equiv.symm.injective <| by
-        simpa [-Units.inv_mul] using congr(snd $(x.val.inv_mul)) }
+    { val := PreQuasiregular.equiv x.val.val.snd
+      inv := PreQuasiregular.equiv x⁻¹.val.val.snd
+      val_inv := PreQuasiregular.equiv.symm.injective <| by
+        simpa [-Units.mul_inv] using congr($(x.val.mul_inv).snd)
+      inv_val := PreQuasiregular.equiv.symm.injective <| by
+        simpa [-Units.inv_mul] using congr($(x.val.inv_mul).snd) }
   invFun x :=
     { val :=
-      { val := 1 + equiv.symm x.val
-        inv := 1 + equiv.symm x⁻¹.val
+      { val := 1 + PreQuasiregular.equiv.symm x.val
+        inv := 1 + PreQuasiregular.equiv.symm x⁻¹.val
         val_inv := by
-          convert congr((1 + $(inv_add_add_mul_eq_zero x) : Unitization R A)) using 1
-          · simp only [mul_one, equiv_symm_apply, one_mul, inr_zero, add_zero, mul_add, add_mul,
-              inr_add, inr_mul]
+          convert congr((1 + $(inv_add_add_mul_eq_zero x) : Unitization R A))
+          · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
+              add_mul, inr_add, inr_mul]
             abel
           · simp only [inr_zero, add_zero]
         inv_val := by
-          convert congr((1 + $(add_inv_add_mul_eq_zero x) : Unitization R A)) using 1
-          · simp only [mul_one, equiv_symm_apply, one_mul, inr_zero, add_zero, mul_add, add_mul,
-              inr_add, inr_mul]
+          convert congr((1 + $(add_inv_add_mul_eq_zero x) : Unitization R A))
+          · simp only [mul_one, PreQuasiregular.equiv_symm_apply, one_mul, mul_add,
+              add_mul, inr_add, inr_mul]
             abel
           · simp only [inr_zero, add_zero] }
       property := by simp }
   left_inv x := Subtype.ext <| Units.ext <| by simpa using x.val.val.inl_fst_add_inr_snd_eq
-  right_inv x := Units.ext <| by simp [-equiv_symm_apply]
-  map_mul' x y := Units.ext <| equiv.symm.injective <| by simp
+  right_inv x := Units.ext <| by simp [-PreQuasiregular.equiv_symm_apply]
+  map_mul' x y := Units.ext <| PreQuasiregular.equiv.symm.injective <| by simp
+
+@[deprecated (since := "2026-12-21")]
+alias unitsFstOne_mulEquiv_quasiregular := unitsFstOneMulEquivQuasiregular
+
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_apply :=
+  val_inv_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_inv_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_inv_unitsFstOneMulEquivQuasiregular_symm_apply_coe
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_apply := val_unitsFstOneMulEquivQuasiregular_apply
+
+@[deprecated (since := "2026-12-21")]
+alias val_unitsFstOne_mulEquiv_quasiregular_symm_apply_coe :=
+  val_unitsFstOneMulEquivQuasiregular_symm_apply_coe
 
 end Unitization
 
@@ -185,7 +205,7 @@ def IsQuasiregular (x : R) : Prop :=
   ∃ u : (PreQuasiregular R)ˣ, equiv.symm u.val = x
 
 @[simp]
-lemma isQuasiregular_zero : IsQuasiregular 0 := ⟨1, rfl⟩
+lemma isQuasiregular_zero : IsQuasiregular (0 : R) := ⟨1, rfl⟩
 
 lemma isQuasiregular_iff {x : R} :
     IsQuasiregular x ↔ ∃ y, y + x + x * y = 0 ∧ x + y + y * x = 0 := by
@@ -209,14 +229,40 @@ lemma IsQuasiregular.map {F R S : Type*} [NonUnitalSemiring R] [NonUnitalSemirin
     IsQuasiregular (f x) := by
   rw [isQuasiregular_iff] at hx ⊢
   obtain ⟨y, hy₁, hy₂⟩ := hx
-  exact ⟨f y, by simpa using And.intro congr(f $(hy₁)) congr(f $(hy₂))⟩
+  exact ⟨f y, by simpa using And.intro congr(f $hy₁) congr(f $hy₂)⟩
+
+section IsQuasiregular
+
+variable {R : Type*} [NonUnitalSemiring R]
+
+theorem Commute.isQuasiregular_add_add_mul_iff {x y : R} (h : Commute x y) :
+    IsQuasiregular (x + y + x * y) ↔ IsQuasiregular x ∧ IsQuasiregular y := by
+  have hc : Commute (PreQuasiregular.equiv x) (PreQuasiregular.equiv y) :=
+    congr(PreQuasiregular.mk $(show y + x + x * y = x + y + y * x by rw [add_comm y x, h.eq]))
+  rw [add_comm x y]
+  simp_rw [isQuasiregular_iff']
+  exact hc.isUnit_mul_iff
+
+@[simp]
+theorem MulOpposite.isQuasiregular_op_iff {x : R} :
+    IsQuasiregular (MulOpposite.op x) ↔ IsQuasiregular x := by
+  simp only [isQuasiregular_iff, MulOpposite.exists, ← op_add, ← op_mul, op_eq_zero_iff]
+  congr! 2 with y
+  simp [and_comm, add_comm]
+
+@[simp]
+theorem MulOpposite.isQuasiregular_unop_iff {x : Rᵐᵒᵖ} :
+    IsQuasiregular x.unop ↔ IsQuasiregular x := by
+  rw [← isQuasiregular_op_iff, op_unop]
+
+end IsQuasiregular
 
 lemma IsQuasiregular.isUnit_one_add {R : Type*} [Semiring R] {x : R} (hx : IsQuasiregular x) :
     IsUnit (1 + x) := by
   obtain ⟨y, hy₁, hy₂⟩ := isQuasiregular_iff.mp hx
   refine ⟨⟨1 + x, 1 + y, ?_, ?_⟩, rfl⟩
-  · convert congr(1 + $(hy₁)) using 1 <;> [noncomm_ring; simp]
-  · convert congr(1 + $(hy₂)) using 1 <;> [noncomm_ring; simp]
+  · convert congr(1 + $hy₁) <;> [noncomm_ring; simp]
+  · convert congr(1 + $hy₂) <;> [noncomm_ring; simp]
 
 lemma isQuasiregular_iff_isUnit {R : Type*} [Ring R] {x : R} :
     IsQuasiregular x ↔ IsUnit (1 + x) := by
@@ -224,11 +270,11 @@ lemma isQuasiregular_iff_isUnit {R : Type*} [Ring R] {x : R} :
   rw [isQuasiregular_iff]
   use hx.unit⁻¹ - 1
   constructor
-  case' h.left => have := congr($(hx.mul_val_inv) - 1)
-  case' h.right => have := congr($(hx.val_inv_mul) - 1)
+  case' h.left => have := congr($hx.mul_val_inv - 1)
+  case' h.right => have := congr($hx.val_inv_mul - 1)
   all_goals
     rw [← sub_add_cancel (↑hx.unit⁻¹ : R) 1, sub_self] at this
-    convert this using 1
+    convert this
     noncomm_ring
 
 -- interestingly, this holds even in the semiring case.
@@ -237,23 +283,35 @@ lemma isQuasiregular_iff_isUnit' (R : Type*) {A : Type*} [CommSemiring R] [NonUn
     IsQuasiregular x ↔ IsUnit (1 + x : Unitization R A) := by
   refine ⟨?_, fun hx ↦ ?_⟩
   · rintro ⟨u, rfl⟩
-    exact (Unitization.unitsFstOne_mulEquiv_quasiregular R).symm u |>.val.isUnit
-  · exact ⟨(Unitization.unitsFstOne_mulEquiv_quasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
+    exact (Unitization.unitsFstOneMulEquivQuasiregular R).symm u |>.val.isUnit
+  · exact ⟨(Unitization.unitsFstOneMulEquivQuasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
+
+alias ⟨IsQuasiregular.isUnit', _⟩ := isQuasiregular_iff_isUnit'
 
 variable (R : Type*) {A : Type*} [CommSemiring R] [NonUnitalRing A]
   [Module R A]
 
-/-- If `A` is a non-unital `R`-algebra, the `R`-quasispectrum of `a : A` consists of those `r : R`
+/--
+If `A` is a non-unital `R`-algebra, the `R`-quasispectrum of `a : A` consists of those `r : R`
 such that if `r` is invertible (in `R`), then `-(r⁻¹ • a)` is not quasiregular.
 
 The quasispectrum is precisely the spectrum in the unitization when `R` is a commutative ring.
-See `Unitization.quasispectrum_eq_spectrum_inr`. -/
+See `Unitization.quasispectrum_eq_spectrum_inr`.
+-/
 def quasispectrum (a : A) : Set R :=
   {r : R | (hr : IsUnit r) → ¬ IsQuasiregular (-(hr.unit⁻¹ • a))}
+
+lemma quasispectrum.units_mem_iff (u : Rˣ) (a : A) :
+    (u : R) ∈ quasispectrum R a ↔ ¬ IsQuasiregular (-((u⁻¹ : Rˣ) • a)) := by
+  refine ⟨fun h ↦ by simpa [Units.smul_def] using h u.isUnit, fun h hu ↦ ?_⟩
+  rwa [hu.unit_of_val_units]
 
 variable {R} in
 lemma quasispectrum.not_isUnit_mem (a : A) {r : R} (hr : ¬ IsUnit r) : r ∈ quasispectrum R a :=
   fun hr' ↦ (hr hr').elim
+
+lemma nonunits_subset_quasispectrum (a : A) : nonunits R ⊆ quasispectrum R a :=
+  fun _ ↦ quasispectrum.not_isUnit_mem a
 
 @[simp]
 lemma quasispectrum.zero_mem [Nontrivial R] (a : A) : 0 ∈ quasispectrum R a :=
@@ -265,10 +323,59 @@ theorem quasispectrum.nonempty [Nontrivial R] (a : A) : (quasispectrum R a).None
 instance quasispectrum.instZero [Nontrivial R] (a : A) : Zero (quasispectrum R a) where
   zero := ⟨0, quasispectrum.zero_mem R a⟩
 
+variable {R} in
+open scoped Pointwise in
+theorem quasispectrum_unit_smul (k : Rˣ) (a : A) :
+    quasispectrum R (k • a) = k • quasispectrum R a := by
+  ext r
+  rw [Set.mem_smul_set_iff_inv_smul_mem]
+  by_cases hr : IsUnit r
+  · lift r to Rˣ using hr
+    simp [quasispectrum.units_mem_iff, Units.smul_def, ← Units.val_mul, smul_smul]
+  · simp [quasispectrum.not_isUnit_mem, hr]
+
+lemma quasispectrum.zero_eq_nonunits :
+    quasispectrum R (0 : A) = nonunits R := by
+  simp [quasispectrum, nonunits]
+
 variable {R}
+@[simp]
+lemma quasispectrum.zero_eq {R A : Type*} [Semifield R] [NonUnitalRing A] [Module R A] :
+    quasispectrum R (0 : A) = {0} := by
+  simp [quasispectrum]
+
+@[simp]
+theorem quasispectrum.of_subsingleton {R A : Type*} [Semifield R] [NonUnitalRing A]
+    [Module R A] [Subsingleton A] (a : A) :
+    quasispectrum R a = {0} := by
+  rw [Subsingleton.elim a 0, zero_eq]
+
+open scoped Pointwise in
+theorem quasispectrum_smul {R A : Type*} [Semifield R] [NonUnitalRing A] [Module R A]
+    (k : R) (a : A) : quasispectrum R (k • a) = k • quasispectrum R a := by
+  obtain rfl | hk := eq_or_ne k 0
+  · simp [Set.zero_smul_set (quasispectrum.nonempty R a), Set.singleton_zero]
+  · lift k to Rˣ using hk.isUnit
+    simpa [Units.smul_def] using quasispectrum_unit_smul k a
+
+attribute [local grind .] add_mul add_comm add_right_comm zero_add one_ne_zero in
+theorem NonUnitalAlgHom.apply_mem_quasispectrum {F : Type*} [FunLike F A R]
+    [NonUnitalAlgHomClass F R A R] [Nontrivial R] (φ : F) (a : A) :
+    φ a ∈ quasispectrum R a := by
+  intro ha
+  lift φ a to Rˣ using ha with r hr
+  simp_rw [isQuasiregular_iff, IsUnit.unit_of_val_units]
+  rintro ⟨b, hb, -⟩
+  replace hb := congr(φ $hb)
+  have h1 : φ (r⁻¹ • a) = 1 := by simp [Units.smul_def, hr]
+  have := congr(φ ($(neg_add_cancel (r⁻¹ • a))))
+  replace h1 : φ (-(r⁻¹ • a)) + 1 = 0 := by simp [← h1, ← map_add]
+  grind =>
+    have huv : (φ (-(r⁻¹ • a)) + 1) * φ b = 0
+    have : 1 = 0
 
 /-- A version of `NonUnitalAlgHom.quasispectrum_apply_subset` which allows for `quasispectrum R`,
-where `R` is a *semi*ring, but `φ` must still function over a scalar ring `S`. In this case, we
+where `R` is a _semi_ring, but `φ` must still function over a scalar ring `S`. In this case, we
 need `S` to be explicit. The primary use case is, for instance, `R := ℝ≥0` and `S := ℝ` or
 `S := ℂ`. -/
 lemma NonUnitalAlgHom.quasispectrum_apply_subset' {F R : Type*} (S : Type*) {A B : Type*}
@@ -277,19 +384,28 @@ lemma NonUnitalAlgHom.quasispectrum_apply_subset' {F R : Type*} (S : Type*) {A B
     [FunLike F A B] [NonUnitalAlgHomClass F S A B] (φ : F) (a : A) :
     quasispectrum R (φ a) ⊆ quasispectrum R a := by
   refine Set.compl_subset_compl.mp fun x ↦ ?_
-  simp only [quasispectrum, Set.mem_compl_iff, Set.mem_setOf_eq, not_forall, not_not,
+  simp only [quasispectrum, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall, not_not,
     forall_exists_index]
   refine fun hx this ↦ ⟨hx, ?_⟩
   rw [Units.smul_def, ← smul_one_smul S] at this ⊢
-  simpa [- smul_assoc] using this.map φ
+  simpa [-smul_assoc] using this.map φ
 
 /-- If `φ` is non-unital algebra homomorphism over a scalar ring `R`, then
 `quasispectrum R (φ a) ⊆ quasispectrum R a`. -/
 lemma NonUnitalAlgHom.quasispectrum_apply_subset {F R A B : Type*}
-    [CommRing R] [NonUnitalRing A] [NonUnitalRing B] [Module R A] [Module R B]
+    [CommSemiring R] [NonUnitalRing A] [NonUnitalRing B] [Module R A] [Module R B]
     [FunLike F A B] [NonUnitalAlgHomClass F R A B] (φ : F) (a : A) :
     quasispectrum R (φ a) ⊆ quasispectrum R a :=
   NonUnitalAlgHom.quasispectrum_apply_subset' R φ a
+
+@[simp]
+lemma AlgEquiv.quasispectrum_eq {F R A B : Type*} [CommSemiring R] [NonUnitalRing A]
+    [NonUnitalRing B] [Module R A] [Module R B] [EquivLike F A B] [AlgEquivClass F R A B]
+    (f : F) (a : A) : quasispectrum R (f a) = quasispectrum R a := by
+  let e := AlgEquiv.ofClass f
+  apply subset_antisymm
+  · exact NonUnitalAlgHom.quasispectrum_apply_subset' R e a
+  · simpa using! NonUnitalAlgHom.quasispectrum_apply_subset' R e.symm (e a)
 
 @[simp]
 lemma quasispectrum.coe_zero [Nontrivial R] (a : A) : (0 : quasispectrum R a) = (0 : R) := rfl
@@ -302,7 +418,7 @@ lemma quasispectrum_eq_spectrum_union (R : Type*) {A : Type*} [CommSemiring R]
     [Ring A] [Algebra R A] (a : A) : quasispectrum R a = spectrum R a ∪ {r : R | ¬ IsUnit r} := by
   ext r
   rw [quasispectrum]
-  simp only [Set.mem_setOf_eq, Set.mem_union, ← imp_iff_or_not, spectrum.mem_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_union, ← imp_iff_or_not, spectrum.mem_iff]
   congr! 1 with hr
   rw [not_iff_not, isQuasiregular_iff_isUnit, ← sub_eq_add_neg, Algebra.algebraMap_eq_smul_one]
   exact (IsUnit.smul_sub_iff_sub_inv_smul hr.unit a).symm
@@ -314,7 +430,6 @@ lemma spectrum_subset_quasispectrum (R : Type*) {A : Type*} [CommSemiring R] [Ri
 lemma quasispectrum_eq_spectrum_union_zero (R : Type*) {A : Type*} [Semifield R] [Ring A]
     [Algebra R A] (a : A) : quasispectrum R a = spectrum R a ∪ {0} := by
   convert quasispectrum_eq_spectrum_union R a
-  ext x
   simp
 
 lemma mem_quasispectrum_iff {R A : Type*} [Semifield R] [Ring A]
@@ -330,7 +445,7 @@ lemma isQuasiregular_inr_iff (a : A) :
   refine ⟨fun ha ↦ ?_, IsQuasiregular.map (inrNonUnitalAlgHom R A)⟩
   rw [isQuasiregular_iff] at ha ⊢
   obtain ⟨y, hy₁, hy₂⟩ := ha
-  lift y to A using by simpa using congr(fstHom R A $(hy₁))
+  lift y to A using by simpa using congr(fstHom R A $hy₁)
   refine ⟨y, ?_, ?_⟩ <;> exact inr_injective (R := R) <| by simpa
 
 lemma zero_mem_spectrum_inr (R S : Type*) {A : Type*} [CommSemiring R]
@@ -355,6 +470,26 @@ lemma quasispectrum_eq_spectrum_inr (R : Type*) {A : Type*} [CommRing R] [NonUni
   apply forall_congr' fun hr ↦ ?_
   rw [not_iff_not, Units.smul_def, Units.smul_def, ← inr_smul, ← inr_neg, isQuasiregular_inr_iff]
 
+open Pointwise in
+/-- The spectrum of `x : Unitization R A` is the translate by `x.fst` of the quasispectrum of
+`x.snd`. -/
+lemma spectrum_eq_vadd_quasispectrum (R : Type*) {A : Type*} [CommRing R] [NonUnitalRing A]
+    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] (x : Unitization R A) :
+    spectrum R x = x.fst +ᵥ quasispectrum R x.snd := by
+  rw [quasispectrum_eq_spectrum_inr R, spectrum.vadd_eq, algebraMap_eq_inl,
+    inl_fst_add_inr_snd_eq]
+
+lemma mem_spectrum_iff {R A : Type*} [CommRing R] [NonUnitalRing A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] {x : Unitization R A} {r : R} :
+    r ∈ spectrum R x ↔ r - x.fst ∈ quasispectrum R x.snd := by
+  rw [spectrum_eq_vadd_quasispectrum]
+  simp [Set.mem_vadd_set_iff_neg_vadd_mem, sub_eq_neg_add]
+
+lemma fst_mem_spectrum {R A : Type*} [CommRing R] [Nontrivial R] [NonUnitalRing A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (x : Unitization R A) :
+    x.fst ∈ spectrum R x :=
+  mem_spectrum_iff.mpr <| by simp
+
 lemma quasispectrum_eq_spectrum_inr' (R S : Type*) {A : Type*} [Semifield R]
     [Field S] [NonUnitalRing A] [Algebra R S] [Module S A] [IsScalarTower S A A]
     [SMulCommClass S A A] [Module R A] [IsScalarTower R S A] (a : A) :
@@ -370,7 +505,6 @@ lemma quasispectrum_inr_eq (R S : Type*) {A : Type*} [Semifield R]
     [SMulCommClass S A A] [Module R A] [IsScalarTower R S A] (a : A) :
     quasispectrum R (a : Unitization S A) = quasispectrum R a := by
   rw [quasispectrum_eq_spectrum_union_zero, quasispectrum_eq_spectrum_inr' R S]
-  apply Set.union_eq_self_of_subset_right
   simpa using zero_mem_spectrum_inr _ _ _
 
 end Unitization
@@ -382,7 +516,7 @@ lemma quasispectrum.mul_comm {R A : Type*} [CommRing R] [NonUnitalRing A] [Modul
     ← Set.inter_union_compl (quasispectrum R (b * a)) {r | IsUnit r}]
   congr! 1
   · simpa [Set.inter_comm _ {r | IsUnit r}, Unitization.quasispectrum_eq_spectrum_inr,
-      Unitization.inr_mul] using spectrum.setOf_isUnit_inter_mul_comm _ _
+      Unitization.inr_mul] using spectrum.setOfPred_isUnit_inter_mul_comm _ _
   · rw [Set.inter_eq_right.mpr, Set.inter_eq_right.mpr]
     all_goals exact fun _ ↦ quasispectrum.not_isUnit_mem _
 
@@ -404,6 +538,12 @@ lemma iff_spectrum_nonneg {𝕜 A : Type*} [Semifield 𝕜] [LinearOrder 𝕜] [
 
 alias ⟨_, of_spectrum_nonneg⟩ := iff_spectrum_nonneg
 
+lemma nonneg_of_mem_quasispectrum {𝕜 : Type*} [CommSemiring 𝕜] [PartialOrder 𝕜] [PartialOrder A]
+    [Module 𝕜 A] [NonnegSpectrumClass 𝕜 A] {a : A} (ha : 0 ≤ a) {x : 𝕜}
+    (hx : x ∈ quasispectrum 𝕜 a) : 0 ≤ x := quasispectrum_nonneg_of_nonneg a ha x hx
+
+grind_pattern nonneg_of_mem_quasispectrum => x ∈ quasispectrum 𝕜 a
+
 end NonnegSpectrumClass
 
 lemma spectrum_nonneg_of_nonneg {𝕜 A : Type*} [CommSemiring 𝕜] [PartialOrder 𝕜]
@@ -411,6 +551,8 @@ lemma spectrum_nonneg_of_nonneg {𝕜 A : Type*} [CommSemiring 𝕜] [PartialOrd
     [Algebra 𝕜 A] [NonnegSpectrumClass 𝕜 A] ⦃a : A⦄ (ha : 0 ≤ a) ⦃x : 𝕜⦄ (hx : x ∈ spectrum 𝕜 a) :
     0 ≤ x :=
   NonnegSpectrumClass.quasispectrum_nonneg_of_nonneg a ha x (spectrum_subset_quasispectrum 𝕜 a hx)
+
+grind_pattern spectrum_nonneg_of_nonneg => x ∈ spectrum 𝕜 a
 
 /-! ### Restriction of the spectrum -/
 
@@ -423,7 +565,8 @@ the `ℂ`-spectrum of `a` is contained within `ℝ`. This arises naturally when 
 and `A` is a C⋆-algebra.
 
 This is the property allows us to restrict a continuous functional calculus over `S` to a
-continuous functional calculus over `R`. -/
+continuous functional calculus over `R`.
+-/
 structure QuasispectrumRestricts
     {R S A : Type*} [CommSemiring R] [CommSemiring S] [NonUnitalRing A]
     [Module R A] [Module S A] [Algebra R S] (a : A) (f : S → R) : Prop where
@@ -512,10 +655,10 @@ protected lemma comp {R₁ R₂ R₃ A : Type*} [Semifield R₁] [Field R₂] [F
     QuasispectrumRestricts a e where
   left_inv := by
     convert hfge ▸ hf.left_inv.comp hg.left_inv
-    congrm(⇑$(IsScalarTower.algebraMap_eq R₁ R₂ R₃))
+    congrm (⇑$(IsScalarTower.algebraMap_eq R₁ R₂ R₃))
   rightInvOn := by
     convert hfge ▸ hg.rightInvOn.comp hf.rightInvOn fun _ ↦ hf.apply_mem
-    congrm(⇑$(IsScalarTower.algebraMap_eq R₁ R₂ R₃))
+    congrm (⇑$(IsScalarTower.algebraMap_eq R₁ R₂ R₃))
 
 end NonUnital
 
@@ -565,7 +708,7 @@ theorem of_subset_range_algebraMap (hf : f.LeftInverse (algebraMap R S))
 
 lemma of_spectrum_eq {a b : A} {f : S → R} (ha : SpectrumRestricts a f)
     (h : spectrum S a = spectrum S b) : SpectrumRestricts b f where
-  rightInvOn :=  by
+  rightInvOn := by
     rw [quasispectrum_eq_spectrum_union_zero, ← h, ← quasispectrum_eq_spectrum_union_zero]
     exact QuasispectrumRestricts.rightInvOn ha
   left_inv := ha.left_inv

@@ -3,7 +3,9 @@ Copyright (c) 2021 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 
 /-! # Quadratic form on product and pi types
 
@@ -26,14 +28,13 @@ import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 Many of the lemmas in this file could be generalized into results about sums of positive and
 non-negative elements, and would generalize to any map `Q` where `Q 0 = 0`, not just quadratic
 forms specifically.
-
 -/
 
+@[expose] public section
 
 universe u v w
 
 variable {ι : Type*} {R : Type*} {M₁ M₂ N₁ N₂ P : Type*} {Mᵢ Nᵢ : ι → Type*}
-
 
 namespace QuadraticMap
 
@@ -59,7 +60,7 @@ def IsometryEquiv.prod
     {Q₁' : QuadraticMap R N₁ P} {Q₂' : QuadraticMap R N₂ P}
     (e₁ : Q₁.IsometryEquiv Q₁') (e₂ : Q₂.IsometryEquiv Q₂') :
     (Q₁.prod Q₂).IsometryEquiv (Q₁'.prod Q₂') where
-  map_app' x := congr_arg₂ (· + ·) (e₁.map_app x.1) (e₂.map_app x.2)
+  map_app' x := congr($(e₁.map_app x.1) + $(e₂.map_app x.2))
   toLinearEquiv := LinearEquiv.prodCongr e₁.toLinearEquiv e₂.toLinearEquiv
 
 /-- `LinearMap.inl` as an isometry. -/
@@ -126,7 +127,7 @@ def IsometryEquiv.prodProdProdComm
     (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P)
     (Q₃ : QuadraticMap R N₁ P) (Q₄ : QuadraticMap R N₂ P) :
     ((Q₁.prod Q₂).prod (Q₃.prod Q₄)).IsometryEquiv ((Q₁.prod Q₃).prod (Q₂.prod Q₄)) where
-  toLinearEquiv := LinearEquiv.prodProdProdComm _ _ _ _ _
+  toLinearEquiv := LinearEquiv.prodProdProdComm ..
   map_app' _ := add_add_add_comm _ _ _ _
 
 /-- If a product is anisotropic then its components must be. The converse is not true. -/
@@ -165,7 +166,7 @@ theorem posDef_prod_iff [PartialOrder P] [AddLeftMono P]
   · rintro ⟨⟨hle₁, ha₁⟩, ⟨hle₂, ha₂⟩⟩
     refine ⟨⟨hle₁, hle₂⟩, ?_⟩
     rintro ⟨x₁, x₂⟩ (hx : Q₁ x₁ + Q₂ x₂ = 0)
-    rw [add_eq_zero_iff_of_nonneg (hle₁ x₁) (hle₂ x₂), ha₁.eq_zero_iff, ha₂.eq_zero_iff] at hx
+    rw [add_eq_zero_iff_of_nonneg_left (hle₁ x₁) (hle₂ x₂), ha₁.eq_zero_iff, ha₂.eq_zero_iff] at hx
     rwa [Prod.mk_eq_zero]
 
 theorem PosDef.prod [PartialOrder P] [AddLeftMono P]
@@ -176,7 +177,7 @@ theorem PosDef.prod [PartialOrder P] [AddLeftMono P]
 theorem IsOrtho.prod {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R M₂ P}
     {v w : M₁ × M₂} (h₁ : Q₁.IsOrtho v.1 w.1) (h₂ : Q₂.IsOrtho v.2 w.2) :
     (Q₁.prod Q₂).IsOrtho v w :=
-  (congr_arg₂ HAdd.hAdd h₁ h₂).trans <| add_add_add_comm _ _ _ _
+  congr($h₁ + $h₂).trans <| add_add_add_comm _ _ _ _
 
 @[simp] theorem IsOrtho.inl_inr {Q₁ : QuadraticMap R M₁ P} {Q₂ : QuadraticMap R M₂ P}
     (m₁ : M₁) (m₂ : M₂) :
@@ -205,6 +206,7 @@ variable [CommRing R]
 variable [AddCommGroup M₁] [AddCommGroup M₂] [AddCommGroup P]
 variable [Module R M₁] [Module R M₂] [Module R P]
 
+set_option backward.defeqAttrib.useBackward true in
 @[simp] theorem polar_prod (Q₁ : QuadraticMap R M₁ P) (Q₂ : QuadraticMap R M₂ P) (x y : M₁ × M₂) :
     polar (Q₁.prod Q₂) x y = polar Q₁ x.1 y.1 + polar Q₂ x.2 y.2 := by
   dsimp [polar]
@@ -258,7 +260,7 @@ def IsometryEquiv.pi [Fintype ι]
     {Q : ∀ i, QuadraticMap R (Mᵢ i) P} {Q' : ∀ i, QuadraticMap R (Nᵢ i) P}
     (e : ∀ i, (Q i).IsometryEquiv (Q' i)) : (pi Q).IsometryEquiv (pi Q') where
   map_app' x := by
-    simp only [pi_apply, LinearEquiv.piCongrRight, LinearEquiv.toFun_eq_coe,
+    simp only [pi_apply, LinearEquiv.piCongrRight,
       IsometryEquiv.coe_toLinearEquiv, IsometryEquiv.map_app]
   toLinearEquiv := LinearEquiv.piCongrRight fun i => (e i : Mᵢ i ≃ₗ[R] Nᵢ i)
 

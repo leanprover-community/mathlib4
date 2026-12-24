@@ -3,35 +3,37 @@ Copyright (c) 2021 Jakob Scholbach. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jakob Scholbach
 -/
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.FieldTheory.Separable
+module
+
+public import Mathlib.FieldTheory.Separable
 
 /-!
-
 # Separable degree
 
 This file contains basics about the separable degree of a polynomial.
 
 ## Main results
 
-- `IsSeparableContraction`: is the condition that, for `g` a separable polynomial, we have that
-   `g(x^(q^m)) = f(x)` for some `m : ℕ`.
-- `HasSeparableContraction`: the condition of having a separable contraction
-- `HasSeparableContraction.degree`: the separable degree, defined as the degree of some
+* `IsSeparableContraction`: is the condition that, for `g` a separable polynomial, we have that
+  `g(x^(q^m)) = f(x)` for some `m : ℕ`.
+* `HasSeparableContraction`: the condition of having a separable contraction
+* `HasSeparableContraction.degree`: the separable degree, defined as the degree of some
   separable contraction
-- `Irreducible.hasSeparableContraction`: any irreducible polynomial can be contracted
+* `Irreducible.hasSeparableContraction`: any irreducible polynomial can be contracted
   to a separable polynomial
-- `HasSeparableContraction.dvd_degree'`: the degree of a separable contraction divides the degree,
+* `HasSeparableContraction.dvd_degree'`: the degree of a separable contraction divides the degree,
   in function of the exponential characteristic of the field
-- `HasSeparableContraction.dvd_degree` and `HasSeparableContraction.eq_degree` specialize the
+* `HasSeparableContraction.dvd_degree` and `HasSeparableContraction.eq_degree` specialize the
   statement of `separable_degree_dvd_degree`
-- `IsSeparableContraction.degree_eq`: the separable degree is well-defined, implemented as the
+* `IsSeparableContraction.degree_eq`: the separable degree is well-defined, implemented as the
   statement that the degree of any separable contraction equals `HasSeparableContraction.degree`
 
 ## Tags
 
 separable degree, degree, polynomial
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -109,7 +111,7 @@ theorem contraction_degree_eq_or_insep [hq : NeZero q] [CharP F q] (g g' : F[X])
     (h_expand : expand F (q ^ m) g = expand F (q ^ m') g') (hg : g.Separable) (hg' : g'.Separable) :
     g.natDegree = g'.natDegree := by
   wlog hm : m ≤ m'
-  · exact (this q g' g m' m h_expand.symm hg' hg (le_of_not_le hm)).symm
+  · exact (this q g' g m' m h_expand.symm hg' hg (le_of_not_ge hm)).symm
   obtain ⟨s, rfl⟩ := exists_add_of_le hm
   rw [pow_add, expand_mul, expand_inj (pow_pos (NeZero.pos q) m)] at h_expand
   subst h_expand
@@ -127,7 +129,7 @@ theorem IsSeparableContraction.degree_eq [hF : ExpChar F q] (g : F[X])
   · rcases hg with ⟨hg, m, hm⟩
     let g' := Classical.choose hf
     obtain ⟨hg', m', hm'⟩ := Classical.choose_spec hf
-    haveI : Fact q.Prime := ⟨by assumption⟩
+    have : Fact q.Prime := ⟨by assumption⟩
     refine contraction_degree_eq_or_insep q g g' m m' ?_ hg hg'
     rw [hm, hm']
 

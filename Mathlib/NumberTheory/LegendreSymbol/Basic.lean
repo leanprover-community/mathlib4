@@ -3,14 +3,16 @@ Copyright (c) 2018 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes, Michael Stoll
 -/
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+module
+
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
 # Legendre symbol
 
 This file contains results about Legendre symbols.
 
-We define the Legendre symbol $\Bigl(\frac{a}{p}\Bigr)$ as `legendreSym p a`.
+We define the Legendre symbol $`\Bigl(\frac{a}{p}\Bigr)` as `legendreSym p a`.
 Note the order of arguments! The advantage of this form is that then `legendreSym p`
 is a multiplicative map.
 
@@ -33,6 +35,7 @@ are squares:
 quadratic residue, quadratic nonresidue, Legendre symbol
 -/
 
+@[expose] public section
 
 open Nat
 
@@ -54,7 +57,7 @@ theorem euler_criterion_units (x : (ZMod p)ˣ) : (∃ y : (ZMod p)ˣ, y ^ 2 = x)
     rw [hs]
     rwa [card p] at h₀
 
-/-- Euler's Criterion: a nonzero `a : ZMod p` is a square if and only if `x ^ (p / 2) = 1`. -/
+/-- Euler's Criterion: a nonzero `a : ZMod p` is a square if and only if `a ^ (p / 2) = 1`. -/
 theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ a ^ (p / 2) = 1 := by
   apply (iff_congr _ (by simp [Units.ext_iff])).mp (euler_criterion_units p (Units.mk0 a ha))
   simp only [Units.ext_iff, sq, Units.val_mk0, Units.val_mul]
@@ -63,14 +66,15 @@ theorem euler_criterion {a : ZMod p} (ha : a ≠ 0) : IsSquare (a : ZMod p) ↔ 
   · rintro ⟨y, rfl⟩
     have hy : y ≠ 0 := by
       rintro rfl
-      simp [zero_pow, mul_zero, ne_eq, not_true] at ha
+      simp [mul_zero, ne_eq] at ha
     refine ⟨Units.mk0 y hy, ?_⟩; simp
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `a : ZMod p` is nonzero, then `a^(p/2)` is either `1` or `-1`. -/
 theorem pow_div_two_eq_neg_one_or_one {a : ZMod p} (ha : a ≠ 0) :
     a ^ (p / 2) = 1 ∨ a ^ (p / 2) = -1 := by
-  rcases Prime.eq_two_or_odd (@Fact.out p.Prime _) with hp2 | hp_odd
-  · subst p; revert a ha; intro a; fin_cases a
+  rcases Prime.eq_two_or_odd (@Fact.out p.Prime _) with rfl | hp_odd
+  · revert a ha; intro a; fin_cases a
     · tauto
     · simp
   rw [← mul_self_eq_one_iff, ← pow_add, ← two_mul, two_mul_odd_div_two hp_odd]
@@ -85,7 +89,6 @@ section Legendre
 /-!
 ### Definition of the Legendre symbol and basic properties
 -/
-
 
 open ZMod
 
@@ -106,6 +109,7 @@ def legendreSym (a : ℤ) : ℤ :=
 
 namespace legendreSym
 
+set_option backward.isDefEq.respectTransparency false in
 /-- We have the congruence `legendreSym p a ≡ a ^ (p / 2) mod p`. -/
 theorem eq_pow (a : ℤ) : (legendreSym p a : ZMod p) = (a : ZMod p) ^ (p / 2) := by
   rcases eq_or_ne (ringChar (ZMod p)) 2 with hc | hc
@@ -122,7 +126,7 @@ theorem eq_pow (a : ℤ) : (legendreSym p a : ZMod p) = (a : ZMod p) ^ (p / 2) :
       generalize (a : ZMod 2) = b; fin_cases b
       · tauto
       · simp
-  · convert quadraticChar_eq_pow_of_char_ne_two' hc (a : ZMod p)
+  · convert! quadraticChar_eq_pow_of_char_ne_two' hc (a : ZMod p)
     exact (card p).symm
 
 /-- If `p ∤ a`, then `legendreSym p a` is `1` or `-1`. -/
@@ -146,7 +150,7 @@ theorem at_one : legendreSym p 1 = 1 := by rw [legendreSym, Int.cast_one, MulCha
 
 /-- The Legendre symbol is multiplicative in `a` for `p` fixed. -/
 protected theorem mul (a b : ℤ) : legendreSym p (a * b) = legendreSym p a * legendreSym p b := by
-  simp [legendreSym, Int.cast_mul, map_mul, quadraticCharFun_mul]
+  simp [legendreSym, Int.cast_mul, map_mul]
 
 /-- The Legendre symbol is a homomorphism of monoids with zero. -/
 @[simps]
@@ -202,7 +206,6 @@ section QuadraticForm
 ### Applications to binary quadratic forms
 -/
 
-
 namespace legendreSym
 
 /-- The Legendre symbol `legendreSym p a = 1` if there is a solution in `ℤ/pℤ`
@@ -219,7 +222,7 @@ theorem eq_one_of_sq_sub_mul_sq_eq_zero {p : ℕ} [Fact p.Prime] {a : ℤ} (ha :
 of the equation `x^2 - a*y^2 = 0` with `x ≠ 0`. -/
 theorem eq_one_of_sq_sub_mul_sq_eq_zero' {p : ℕ} [Fact p.Prime] {a : ℤ} (ha : (a : ZMod p) ≠ 0)
     {x y : ZMod p} (hx : x ≠ 0) (hxy : x ^ 2 - a * y ^ 2 = 0) : legendreSym p a = 1 := by
-  haveI hy : y ≠ 0 := by
+  have hy : y ≠ 0 := by
     rintro rfl
     rw [zero_pow two_ne_zero, mul_zero, sub_zero, sq_eq_zero_iff] at hxy
     exact hx hxy
@@ -259,7 +262,6 @@ section Values
 See `jacobiSym.at_neg_one` for the corresponding statement for the Jacobi symbol.
 -/
 
-
 variable {p : ℕ} [Fact p.Prime]
 
 open ZMod
@@ -268,6 +270,10 @@ open ZMod
 theorem legendreSym.at_neg_one (hp : p ≠ 2) : legendreSym p (-1) = χ₄ p := by
   simp only [legendreSym, card p, quadraticChar_neg_one ((ringChar_zmod_n p).substr hp),
     Int.cast_neg, Int.cast_one]
+
+/-- The value of the Legendre symbol at `-a` is `χ₄ p` times the value at `a`. -/
+theorem legendreSym.at_neg (hp : p ≠ 2) (a : ℤ) : legendreSym p (-a) = χ₄ p * legendreSym p a := by
+  rw [neg_eq_neg_one_mul, legendreSym.mul p (-1) a, legendreSym.at_neg_one hp]
 
 namespace ZMod
 

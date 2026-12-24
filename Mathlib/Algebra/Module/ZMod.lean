@@ -3,13 +3,17 @@ Copyright (c) 2023 Lawrence Wu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lawrence Wu
 -/
-import Mathlib.Algebra.Module.LinearMap.Defs
-import Mathlib.Algebra.Module.Submodule.Defs
-import Mathlib.GroupTheory.Sylow
+module
+
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Algebra.Module.Submodule.Defs
+public import Mathlib.GroupTheory.Sylow
 
 /-!
 # The `ZMod n`-module structure on Abelian groups whose elements have order dividing `n`
 -/
+
+@[expose] public section
 
 assert_not_exists TwoSidedIdeal
 
@@ -17,7 +21,7 @@ variable {n : ℕ} {M M₁ : Type*}
 
 /-- The `ZMod n`-module structure on commutative monoids whose elements have order dividing `n ≠ 0`.
 Also implies a group structure via `Module.addCommMonoidToAddCommGroup`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev AddCommMonoid.zmodModule [NeZero n] [AddCommMonoid M] (h : ∀ (x : M), n • x = 0) :
     Module (ZMod n) M := by
   have h_mod (c : ℕ) (x : M) : (c % n) • x = c • x := by
@@ -36,7 +40,7 @@ abbrev AddCommMonoid.zmodModule [NeZero n] [AddCommMonoid M] (h : ∀ (x : M), n
   }
 
 /-- The `ZMod n`-module structure on Abelian groups whose elements have order dividing `n`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev AddCommGroup.zmodModule {G : Type*} [AddCommGroup G] (h : ∀ (x : G), n • x = 0) :
     Module (ZMod n) G :=
   match n with
@@ -70,10 +74,12 @@ variable (n)
 
 namespace AddMonoidHom
 
-/-- Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
+/--
+Reinterpret an additive homomorphism as a `ℤ/nℤ`-linear map.
 
 See also:
-`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap` -/
+`AddMonoidHom.toIntLinearMap`, `AddMonoidHom.toNatLinearMap`, `AddMonoidHom.toRatLinearMap`
+-/
 def toZModLinearMap (f : M →+ M₁) : M →ₗ[ZMod n] M₁ := { f with map_smul' := ZMod.map_smul f }
 
 theorem toZModLinearMap_injective : Function.Injective <| toZModLinearMap n (M := M) (M₁ := M₁) :=
@@ -86,22 +92,20 @@ theorem coe_toZModLinearMap (f : M →+ M₁) : ⇑(f.toZModLinearMap n) = f := 
 def toZModLinearMapEquiv : (M →+ M₁) ≃+ (M →ₗ[ZMod n] M₁) where
   toFun f := f.toZModLinearMap n
   invFun g := g
-  left_inv f := rfl
-  right_inv g := rfl
   map_add' f₁ f₂ := by ext; simp
 
 end AddMonoidHom
 
 namespace AddSubgroup
 
-/-- Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
+/--
+Reinterpret an additive subgroup of a `ℤ/nℤ`-module as a `ℤ/nℤ`-submodule.
 
-See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`. -/
+See also: `AddSubgroup.toIntSubmodule`, `AddSubmonoid.toNatSubmodule`.
+-/
 def toZModSubmodule : AddSubgroup M ≃o Submodule (ZMod n) M where
   toFun S := { S with smul_mem' := fun c _ h ↦ ZMod.smul_mem (K := S) h c }
   invFun := Submodule.toAddSubgroup
-  left_inv _ := rfl
-  right_inv _ := rfl
   map_rel_iff' := Iff.rfl
 
 @[simp]
@@ -134,7 +138,7 @@ lemma exists_submodule_subset_card_le (hp : p.Prime) [Module (ZMod p) G]
     ∃ H' : Submodule (ZMod p) G, Nat.card H' ≤ k ∧ k < p * Nat.card H' ∧ H' ≤ H := by
   obtain ⟨H'm, H'mHm, H'mk, kH'm⟩ := Sylow.exists_subgroup_le_card_le
     (H := AddSubgroup.toSubgroup ((AddSubgroup.toZModSubmodule _).symm H)) hp
-      isPGroup_multiplicative hk h'k
+      (isPGroup_multiplicative p G) hk h'k
   exact ⟨AddSubgroup.toZModSubmodule _ (AddSubgroup.toSubgroup.symm H'm), H'mk, kH'm, H'mHm⟩
 
 end ZModModule

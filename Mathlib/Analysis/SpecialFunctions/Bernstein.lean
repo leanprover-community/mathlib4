@@ -3,12 +3,15 @@ Copyright (c) 2021 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison
 -/
+module
+
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.RingTheory.Polynomial.Bernstein
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.ContinuousMap.Polynomial
+
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Analysis.Normed.Order.Lattice
-import Mathlib.RingTheory.Polynomial.Bernstein
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.ContinuousMap.Polynomial
 
 /-!
 # Bernstein approximations and Weierstrass' theorem
@@ -22,7 +25,7 @@ converge uniformly to `f` as `n` tends to infinity.
 This statement directly applies to the cases when the codomain is a (semi)normed space
 or, more generally, has a topology defined by a family of seminorms.
 
-Our proof follows [Richard Beals' *Analysis, an introduction*][beals-analysis], §7D.
+Our proof follows {cite "beals2004"}[Richard Beals' _Analysis, an introduction_], §7D.
 The original proof, due to [Bernstein](bernstein1912) in 1912, is probabilistic,
 and relies on Bernoulli's theorem,
 which gives bounds for how quickly the observed frequencies in a
@@ -30,6 +33,7 @@ Bernoulli trial approach the underlying probability.
 
 The proof here does not directly rely on Bernoulli's theorem,
 but can also be given a probabilistic account.
+
 * Consider a weighted coin which with probability `x` produces heads,
   and with probability `1-x` produces tails.
 * The value of `bernstein n k x` is the probability that
@@ -47,6 +51,8 @@ but can also be given a probabilistic account.
 This result proves Weierstrass' theorem that polynomials are dense in `C([0,1], ℝ)`,
 although we defer an abstract statement of this until later.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -76,8 +82,9 @@ open Lean Meta Qq Function
 
 /-- Extension of the `positivity` tactic for Bernstein polynomials: they are always non-negative. -/
 @[positivity DFunLike.coe (bernstein _ _) _]
-def evalBernstein : PositivityExt where eval {_ _} _zα _pα e := do
-  let .app (.app _coe (.app (.app _ n) ν)) x ← whnfR e | throwError "not bernstein polynomial"
+meta def evalBernstein : PositivityExt where eval {_ _} _zα pα? e :=
+  match pα? with | none => pure .none | some _ => do
+  let .app (.app _coe (.app (.app _ n) ν)) x ← whnf e | throwError "not bernstein polynomial"
   let p ← mkAppOptM ``bernstein_nonneg #[n, ν, x]
   pure (.nonnegative p)
 
@@ -86,7 +93,6 @@ end Mathlib.Meta.Positivity
 /-!
 We now give a slight reformulation of `bernsteinPolynomial.variance`.
 -/
-
 
 namespace bernstein
 
@@ -104,15 +110,19 @@ local postfix:90 "/ₙ" => z
 theorem probability (n : ℕ) (x : I) : (∑ k : Fin (n + 1), bernstein n k x) = 1 := by
   have := bernsteinPolynomial.sum ℝ n
   apply_fun fun p => Polynomial.aeval (x : ℝ) p at this
-  simp? [map_sum, Finset.sum_range] at this says
-    simp only [Finset.sum_range, map_sum, Polynomial.coe_aeval_eq_eval, Polynomial.eval_one] at this
-  exact this
+  simpa [Finset.sum_range]
 
 theorem variance {n : ℕ} (hn : n ≠ 0) (x : I) :
     (∑ k : Fin (n + 1), (x - k/ₙ : ℝ) ^ 2 * bernstein n k x) = (x : ℝ) * (1 - x) / n := by
-  convert congr(Polynomial.aeval (x : ℝ) $(bernsteinPolynomial.variance ℝ n) / n ^ 2) using 1 <;>
-    field_simp [z, ← Finset.sum_div, bernstein_apply, Finset.sum_range, bernsteinPolynomial] <;>
-      ring_nf
+  convert congr(Polynomial.aeval (x : ℝ) $(bernsteinPolynomial.variance ℝ n) / n ^ 2) using 1
+  · simp only [z, bernstein_apply, nsmul_eq_mul, bernsteinPolynomial, Finset.sum_range, map_sum,
+      Polynomial.coe_aeval_eq_eval, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub,
+      Polynomial.eval_natCast, Polynomial.eval_X, Polynomial.eval_one]
+    field_simp
+    rw [← Finset.sum_div]
+    field
+  · simp
+    field
 
 end bernstein
 
@@ -167,12 +177,12 @@ open bernsteinApproximation
 ```
 for a continuous function `f : C([0,1], ℝ)` converge uniformly to `f` as `n` tends to infinity.
 
-This is the proof given in [Richard Beals' *Analysis, an introduction*][beals-analysis], §7D,
+This is the proof given in {cite "beals2004"}[Richard Beals' _Analysis, an introduction_], §7D,
 and reproduced on wikipedia.
 -/
 theorem bernsteinApproximation_uniform [LocallyConvexSpace ℝ E] (f : C(I, E)) :
     Tendsto (fun n : ℕ => bernsteinApproximation n f) atTop (𝓝 f) := by
-  letI : UniformSpace E := IsTopologicalAddGroup.toUniformSpace E
+  let : UniformSpace E := IsTopologicalAddGroup.rightUniformSpace E
   have : IsUniformAddGroup E := isUniformAddGroup_of_addCommGroup
   /- Topology on a locally convex TVS is given by a family of seminorms `‖x‖_U = gauge U x`,
   where the open symmetric convex sets `U` form a basis of neighborhoods in this topology,
@@ -184,16 +194,17 @@ theorem bernsteinApproximation_uniform [LocallyConvexSpace ℝ E] (f : C(I, E)) 
       |>.compactConvergenceUniformity_of_compact |> nhds_basis_uniformity |>.tendsto_right_iff]
     rintro U ⟨hU₀, hcU⟩
     filter_upwards [this U hU₀ hcU] with n hn x
-    exact gauge_lt_one_subset_self hcU (mem_of_mem_nhds hU₀) (absorbent_nhds_zero hU₀) (hn x)
+    exact setOfPred_gauge_lt_one_subset_self hcU (mem_of_mem_nhds hU₀) (absorbent_nhds_zero hU₀)
+      (hn x)
   intro U hU₀ hUc
   /- Choose a constant `C` such that `‖f x - f y‖_U ≤ C` for all `x`, `y`.
   For a normed space, this would be twice the norm of `f`. -/
   obtain ⟨C, hC⟩ : ∃ C, ∀ x y, gauge U (f x - f y) ≤ C := by
-    have : Continuous fun (x, y) ↦ gauge U (f x - f y) := by fun_prop (disch := assumption)
+    have : Continuous fun (x, y) ↦ gauge U (f x - f y) := by fun_prop
     simpa only [BddAbove, Set.Nonempty, mem_upperBounds, Set.forall_mem_range, Prod.forall]
       using isCompact_range this |>.bddAbove
   have hC₀ : 0 ≤ C := le_trans (gauge_nonneg _) (hC 0 0)
-  /- Use uniform continuity of `f` to hcoose `δ > 0` such that `‖f x - f y‖_U < 1 / 2`
+  /- Use uniform continuity of `f` to choose `δ > 0` such that `‖f x - f y‖_U < 1 / 2`
   whenever `dist x y < δ`. -/
   obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > 0, ∀ x y : I, dist x y < δ → gauge U (f x - f y) < 1 / 2 := by
     have := CompactSpace.uniformContinuous_of_continuous (map_continuous f)
@@ -216,7 +227,7 @@ theorem bernsteinApproximation_uniform [LocallyConvexSpace ℝ E] (f : C(I, E)) 
       gauge_sum_le hUc (absorbent_nhds_zero hU₀) _ _
     _ = ∑ k : Fin (n + 1), bernstein n k x * gauge U (f k/ₙ - f x) := by
       simp only [gauge_smul_of_nonneg, bernstein_nonneg, smul_eq_mul]
-    _ = (∑ k ∈ S,  bernstein n k x * gauge U (f k/ₙ - f x)) +
+    _ = (∑ k ∈ S, bernstein n k x * gauge U (f k/ₙ - f x)) +
           ∑ k ∈ Sᶜ, bernstein n k x * gauge U (f k/ₙ - f x) :=
       (S.sum_add_sum_compl _).symm
     -- We'll now deal with the terms in `S` and the terms in `Sᶜ` in separate calc blocks.
@@ -248,7 +259,7 @@ theorem bernsteinApproximation_uniform [LocallyConvexSpace ℝ E] (f : C(I, E)) 
         conv_lhs => rw [← one_mul (bernstein _ _ _)]
         gcongr
         simpa [one_le_div₀, hδ₀, sq_le_sq, S, abs_of_pos, ← Real.dist_eq, dist_comm (x : ℝ)]
-          using hk
+          using! hk
       -- Again enlarging the sum from `Sᶜ` to all of `Fin (n+1)`
       _ ≤ C * ∑ k : Fin (n + 1), ((x : ℝ) - k/ₙ) ^ 2 / δ ^ 2 * bernstein n k x := by
         gcongr; exact Sᶜ.subset_univ

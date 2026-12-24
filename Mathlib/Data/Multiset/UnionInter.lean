@@ -3,10 +3,11 @@ Copyright (c) 2015 Microsoft Corporation. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
-import Mathlib.Data.List.Perm.Lattice
-import Mathlib.Data.Multiset.Filter
-import Mathlib.Order.MinMax
-import Mathlib.Logic.Pairwise
+module
+
+public import Mathlib.Data.List.Perm.Lattice
+public import Mathlib.Data.Multiset.Filter
+public import Mathlib.Order.MinMax
 
 /-!
 # Distributive lattice structure on multisets
@@ -20,12 +21,14 @@ operators:
   occurrences of `a` in `s` and `t`.
 -/
 
+@[expose] public section
+
 -- No algebra should be required
 assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List Nat Function
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 
@@ -34,7 +37,7 @@ namespace Multiset
 section sub
 variable [DecidableEq α] {s t u : Multiset α} {a : α}
 
-/-! ### Union -/
+/-! ## Union -/
 
 /-- `s ∪ t` is the multiset such that the multiplicity of each `a` in it is the maximum of the
 multiplicity of `a` in `s` and `t`. This is the supremum of multisets. -/
@@ -65,19 +68,19 @@ lemma mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t :=
 lemma map_union [DecidableEq β] {f : α → β} (finj : Function.Injective f) {s t : Multiset α} :
     map f (s ∪ t) = map f s ∪ map f t :=
   Quotient.inductionOn₂ s t fun l₁ l₂ =>
-    congr_arg ofList (by rw [List.map_append, List.map_diff finj])
+    congr(ofList $(by rw [List.map_append, List.map_diff finj]))
 
 @[simp] lemma zero_union : 0 ∪ s = s := by simp [union_def, Multiset.zero_sub]
 @[simp] lemma union_zero : s ∪ 0 = s := by simp [union_def]
 
 @[simp]
 lemma count_union (a : α) (s t : Multiset α) : count a (s ∪ t) = max (count a s) (count a t) := by
-  simp [(· ∪ ·), union, Nat.sub_add_eq_max]
+  simp [union_def, Nat.sub_add_eq_max]
 
 @[simp] lemma filter_union (p : α → Prop) [DecidablePred p] (s t : Multiset α) :
-    filter p (s ∪ t) = filter p s ∪ filter p t := by simp [(· ∪ ·), union]
+    filter p (s ∪ t) = filter p s ∪ filter p t := by simp [union_def]
 
-/-! ### Intersection -/
+/-! ## Intersection -/
 
 /-- `s ∩ t` is the multiset such that the multiplicity of each `a` in it is the minimum of the
 multiplicity of `a` in `s` and `t`. This is the infimum of multisets. -/
@@ -88,21 +91,21 @@ def inter (s t : Multiset α) : Multiset α :=
 instance : Inter (Multiset α) := ⟨inter⟩
 
 @[simp] lemma inter_zero (s : Multiset α) : s ∩ 0 = 0 :=
-  Quot.inductionOn s fun l => congr_arg ofList l.bagInter_nil
+  Quot.inductionOn s fun l => congr(ofList $l.bagInter_nil)
 
 @[simp] lemma zero_inter (s : Multiset α) : 0 ∩ s = 0 :=
-  Quot.inductionOn s fun l => congr_arg ofList l.nil_bagInter
+  Quot.inductionOn s fun l => congr(ofList $l.nil_bagInter)
 
 @[simp]
 lemma cons_inter_of_pos (s : Multiset α) : a ∈ t → (a ::ₘ s) ∩ t = a ::ₘ s ∩ t.erase a :=
-  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr_arg ofList <| cons_bagInter_of_pos _ h
+  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr(ofList $(cons_bagInter_of_mem _ h))
 
 @[simp]
 lemma cons_inter_of_neg (s : Multiset α) : a ∉ t → (a ::ₘ s) ∩ t = s ∩ t :=
-  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr_arg ofList <| cons_bagInter_of_neg _ h
+  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr(ofList $(cons_bagInter_of_notMem _ h))
 
 lemma inter_le_left : s ∩ t ≤ s :=
-  Quotient.inductionOn₂ s t fun _l₁ _l₂ => (bagInter_sublist_left _ _).subperm
+  Quotient.inductionOn₂ s t fun _l₁ _l₂ => bagInter_sublist_left.subperm
 
 lemma inter_le_right : s ∩ t ≤ t := by
   induction s using Multiset.induction_on generalizing t with
@@ -113,13 +116,13 @@ lemma inter_le_right : s ∩ t ≤ t := by
     · simp [h, IH]
 
 lemma le_inter (h₁ : s ≤ t) (h₂ : s ≤ u) : s ≤ t ∩ u := by
-  revert s u; refine @(Multiset.induction_on t ?_ fun a t IH => ?_) <;> intros s u h₁ h₂
+  revert s u; refine @(Multiset.induction_on t ?_ fun a t IH => ?_) <;> intro s u h₁ h₂
   · simpa only [zero_inter] using h₁
   by_cases h : a ∈ u
   · rw [cons_inter_of_pos _ h, ← erase_le_iff_le_cons]
     exact IH (erase_le_iff_le_cons.2 h₁) (erase_le_erase _ h₂)
   · rw [cons_inter_of_neg _ h]
-    exact IH ((le_cons_of_not_mem <| mt (mem_of_le h₂) h).1 h₁) h₂
+    exact IH ((le_cons_of_notMem <| mt (mem_of_le h₂) h).1 h₁) h₂
 
 @[simp]
 lemma mem_inter : a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t :=
@@ -152,7 +155,7 @@ lemma eq_union_right (h : s ≤ t) : s ∪ t = t := by rw [union_comm, eq_union_
 lemma union_le_add (s t : Multiset α) : s ∪ t ≤ s + t := union_le (le_add_right ..) (le_add_left ..)
 
 lemma union_add_distrib (s t u : Multiset α) : s ∪ t + u = s + u ∪ (t + u) := by
-  simpa [(· ∪ ·), union, eq_comm, Multiset.add_assoc, Multiset.add_left_inj] using
+  simpa [union_def, eq_comm, Multiset.add_assoc, Multiset.add_left_inj] using
     show s + u - (t + u) = s - t by
       rw [t.add_comm, Multiset.sub_add_eq_sub_sub, Multiset.add_sub_cancel_right]
 
@@ -167,7 +170,7 @@ lemma inter_add_distrib (s t u : Multiset α) : s ∩ t + u = (s + u) ∩ (t + u
   obtain ⟨a, ha⟩ := lt_iff_cons_le.1 <| h.lt_of_le <| le_inter
     (Multiset.add_le_add_right inter_le_left) (Multiset.add_le_add_right inter_le_right)
   rw [← cons_add] at ha
-  exact (lt_cons_self (s ∩ t) a).not_le <| le_inter
+  exact (lt_cons_self (s ∩ t) a).not_ge <| le_inter
     (Multiset.le_of_add_le_add_right (ha.trans inter_le_left))
     (Multiset.le_of_add_le_add_right (ha.trans inter_le_right))
 
@@ -193,7 +196,7 @@ lemma sub_add_inter (s t : Multiset α) : s - t + s ∩ t = s := by
   revert s; refine Multiset.induction_on t (by simp) fun a t IH s => ?_
   by_cases h : a ∈ s
   · rw [cons_inter_of_pos _ h, sub_cons, add_cons, IH, cons_erase h]
-  · rw [cons_inter_of_neg _ h, sub_cons, erase_of_not_mem h, IH]
+  · rw [cons_inter_of_neg _ h, sub_cons, erase_of_notMem h, IH]
 
 lemma sub_inter (s t : Multiset α) : s - s ∩ t = s - t :=
   (Multiset.eq_sub_of_add_eq <| sub_add_inter ..).symm
@@ -223,8 +226,8 @@ theorem replicate_inter (n : ℕ) (x : α) (s : Multiset α) :
   ext y
   rw [count_inter, count_replicate, count_replicate]
   by_cases h : x = y
-  · simp only [h, if_true]
-  · simp only [h, if_false, Nat.zero_min]
+  · simp only [h, ite_true]
+  · simp only [h, ite_false, Nat.zero_min]
 
 @[simp]
 theorem inter_replicate (s : Multiset α) (n : ℕ) (x : α) :
@@ -239,36 +242,27 @@ theorem inter_add_sub_of_add_eq_add [DecidableEq α] {M N P Q : Multiset α} (h 
   rw [Multiset.count_add, Multiset.count_inter, Multiset.count_sub]
   have h0 : M.count x + N.count x = P.count x + Q.count x := by
     rw [Multiset.ext] at h
-    simp_all only [Multiset.mem_add, Multiset.count_add]
+    simp_all only [Multiset.count_add]
   omega
 
-/-! ### Disjoint multisets -/
-
-
-/-- `Disjoint s t` means that `s` and `t` have no elements in common. -/
-@[deprecated _root_.Disjoint (since := "2024-11-01")]
-protected def Disjoint (s t : Multiset α) : Prop :=
-  ∀ ⦃a⦄, a ∈ s → a ∈ t → False
+/-! ## Disjoint multisets -/
 
 theorem disjoint_left {s t : Multiset α} : Disjoint s t ↔ ∀ {a}, a ∈ s → a ∉ t := by
   refine ⟨fun h a hs ht ↦ ?_, fun h u hs ht ↦ ?_⟩
   · simpa using h (singleton_le.mpr hs) (singleton_le.mpr ht)
-  · rw [le_bot_iff, bot_eq_zero, eq_zero_iff_forall_not_mem]
+  · rw [le_bot_iff, bot_eq_zero, eq_zero_iff_forall_notMem]
     exact fun a ha ↦ h (subset_of_le hs ha) (subset_of_le ht ha)
 
-alias ⟨_root_.Disjoint.not_mem_of_mem_left_multiset, _⟩ := disjoint_left
+alias ⟨_root_.Disjoint.notMem_of_mem_left_multiset, _⟩ := disjoint_left
 
 @[simp, norm_cast]
 theorem coe_disjoint (l₁ l₂ : List α) : Disjoint (l₁ : Multiset α) l₂ ↔ l₁.Disjoint l₂ :=
   disjoint_left
 
-@[deprecated (since := "2024-11-01")] protected alias Disjoint.symm := _root_.Disjoint.symm
-@[deprecated (since := "2024-11-01")] protected alias disjoint_comm := _root_.disjoint_comm
-
 theorem disjoint_right {s t : Multiset α} : Disjoint s t ↔ ∀ {a}, a ∈ t → a ∉ s :=
   disjoint_comm.trans disjoint_left
 
-alias ⟨_root_.Disjoint.not_mem_of_mem_right_multiset, _⟩ := disjoint_right
+alias ⟨_root_.Disjoint.notMem_of_mem_right_multiset, _⟩ := disjoint_right
 
 theorem disjoint_iff_ne {s t : Multiset α} : Disjoint s t ↔ ∀ a ∈ s, ∀ b ∈ t, a ≠ b := by
   simp [disjoint_left, imp_not_comm]
@@ -280,9 +274,6 @@ theorem disjoint_of_subset_left {s t u : Multiset α} (h : s ⊆ u) (d : Disjoin
 theorem disjoint_of_subset_right {s t u : Multiset α} (h : t ⊆ u) (d : Disjoint s u) :
     Disjoint s t :=
   (disjoint_of_subset_left h d.symm).symm
-
-@[deprecated (since := "2024-11-01")] protected alias disjoint_of_le_left := Disjoint.mono_left
-@[deprecated (since := "2024-11-01")] protected alias disjoint_of_le_right := Disjoint.mono_right
 
 @[simp]
 theorem zero_disjoint (l : Multiset α) : Disjoint 0 l := disjoint_bot_left
@@ -319,7 +310,7 @@ theorem inter_eq_zero_iff_disjoint [DecidableEq α] {s t : Multiset α} :
 
 @[simp]
 theorem disjoint_union_left [DecidableEq α] {s t u : Multiset α} :
-    Disjoint (s ∪ t) u ↔ Disjoint s u ∧ Disjoint t u :=  disjoint_sup_left
+    Disjoint (s ∪ t) u ↔ Disjoint s u ∧ Disjoint t u := disjoint_sup_left
 
 @[simp]
 theorem disjoint_union_right [DecidableEq α] {s t u : Multiset α} :
@@ -360,7 +351,7 @@ section Nodup
 variable {s t : Multiset α} {a : α}
 
 theorem nodup_add {s t : Multiset α} : Nodup (s + t) ↔ Nodup s ∧ Nodup t ∧ Disjoint s t :=
-  Quotient.inductionOn₂ s t fun _ _ => by simp [nodup_append]
+  Quotient.inductionOn₂ s t fun _ _ => by simp [nodup_append, disjoint_iff_ne]
 
 theorem disjoint_of_nodup_add {s t : Multiset α} (d : Nodup (s + t)) : Disjoint s t :=
   (nodup_add.1 d).2.2

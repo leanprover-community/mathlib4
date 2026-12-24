@@ -3,9 +3,10 @@ Copyright (c) 2024 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rémy Degenne
 -/
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion
+public import Mathlib.Probability.ConditionalProbability
 
 /-!
 # s-finite measures can be written as `withDensity` of a finite measure
@@ -17,26 +18,25 @@ As a corollary, `μ` can be represented as `μ.toFinite.withDensity (μ.rnDeriv 
 
 Our definition of `MeasureTheory.Measure.toFinite` ensures some extra properties:
 
-- if `μ` is a finite measure, then `μ.toFinite = μ[|univ] = (μ univ)⁻¹ • μ`;
-- in particular, `μ.toFinite = μ` for a probability measure;
-- if `μ ≠ 0`, then `μ.toFinite` is a probability measure.
+* if `μ` is a finite measure, then `μ.toFinite = μ[|univ] = (μ univ)⁻¹ • μ`;
+* in particular, `μ.toFinite = μ` for a probability measure;
+* if `μ ≠ 0`, then `μ.toFinite` is a probability measure.
 
 ## Main definitions
 
-In these definitions and the results below, `μ` is an s-finite measure (`SFinite μ`).
+In this definition and the results below, `μ` is an s-finite measure (`SFinite μ`).
 
 * `MeasureTheory.Measure.toFinite`: a finite measure with `μ ≪ μ.toFinite` and `μ.toFinite ≪ μ`.
   If `μ ≠ 0`, this is a probability measure.
-* `MeasureTheory.Measure.densityToFinite` (deprecated, use `MeasureTheory.Measure.rnDeriv`):
-  the Radon-Nikodym derivative of `μ.toFinite` with respect to `μ`.
 
 ## Main statements
 
 * `absolutelyContinuous_toFinite`: `μ ≪ μ.toFinite`.
 * `toFinite_absolutelyContinuous`: `μ.toFinite ≪ μ`.
 * `ae_toFinite`: `ae μ.toFinite = ae μ`.
-
 -/
+
+@[expose] public section
 
 open Set
 open scoped ENNReal ProbabilityTheory
@@ -51,8 +51,10 @@ noncomputable def Measure.toFiniteAux (μ : Measure α) [SFinite μ] : Measure �
   if IsFiniteMeasure μ then μ else (exists_isFiniteMeasure_absolutelyContinuous μ).choose
 
 /-- A finite measure obtained from an s-finite measure `μ`, such that
-`μ = μ.toFinite.withDensity μ.densityToFinite` (see `withDensity_densitytoFinite`).
-If `μ` is non-zero, this is a probability measure. -/
+`μ = μ.toFinite.withDensity (μ.rnDeriv μ.toFinite)`
+(see `MeasureTheory.Measure.withDensity_rnDeriv_eq` along with
+`MeasureTheory.absolutelyContinuous_toFinite`). If `μ` is non-zero, then `μ.toFinite` is a
+probability measure. -/
 noncomputable def Measure.toFinite (μ : Measure α) [SFinite μ] : Measure α :=
   μ.toFiniteAux[|univ]
 
@@ -87,7 +89,7 @@ lemma toFinite_eq_zero_iff [SFinite μ] : μ.toFinite = 0 ↔ μ = 0 := by
 lemma toFinite_zero : Measure.toFinite (0 : Measure α) = 0 := by simp
 
 lemma toFinite_eq_self [IsProbabilityMeasure μ] : μ.toFinite = μ := by
-  rw [Measure.toFinite, Measure.toFiniteAux, if_pos, ProbabilityTheory.cond_univ]
+  rw [Measure.toFinite, Measure.toFiniteAux, ite_eq_left, ProbabilityTheory.cond_univ]
   infer_instance
 
 instance [SFinite μ] : IsFiniteMeasure μ.toFinite := by
@@ -113,7 +115,7 @@ lemma restrict_compl_sigmaFiniteSet [SFinite μ] :
   rw [Measure.sigmaFiniteSet,
     restrict_compl_sigmaFiniteSetWRT (Measure.AbsolutelyContinuous.refl μ)]
   ext t ht
-  simp only [Measure.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   rw [Measure.restrict_apply ht, Measure.restrict_apply ht]
   by_cases hμt : μ (t ∩ (μ.sigmaFiniteSetWRT μ)ᶜ) = 0
   · rw [hμt, toFinite_absolutelyContinuous μ hμt]

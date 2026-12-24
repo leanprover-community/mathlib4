@@ -3,16 +3,21 @@ Copyright (c) 2018 Johannes Hölzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Jens Wagemaker, Yaël Dillies
 -/
+module
+
+public import Mathlib.Algebra.Group.Even
+public import Mathlib.Algebra.Group.Irreducible.Defs
+public import Mathlib.Algebra.Group.Units.Equiv
+
 import Mathlib.Algebra.Group.Commute.Units
-import Mathlib.Algebra.Group.Even
-import Mathlib.Algebra.Group.Irreducible.Defs
-import Mathlib.Algebra.Group.Units.Equiv
 
 /-!
 # More lemmas about irreducible elements
 -/
 
-assert_not_exists MonoidWithZero OrderedCommMonoid Multiset
+public section
+
+assert_not_exists MonoidWithZero IsOrderedMonoid Multiset
 
 variable {F M N : Type*}
 
@@ -78,13 +83,15 @@ variable [EquivLike F M N] [MulEquivClass F M N] (f : F)
 lemma MulEquiv.irreducible_iff : Irreducible (f x) ↔ Irreducible x := by
   simp [_root_.irreducible_iff, (EquivLike.surjective f).forall, ← map_mul, -isUnit_map_iff]
 
-/-- Irreducibility is preserved by multiplicative equivalences.
+/--
+Irreducibility is preserved by multiplicative equivalences.
 
 Note that surjective + local hom is not enough. Consider the additive monoids `M = ℕ ⊕ ℕ`, `N = ℕ`,
 with x surjective local (additive) hom `f : M →+ N` sending `(m, n)` to `2m + n`.
 It is local because the only add unit in `N` is `0`, with preimage `{(0, 0)}` also an add unit.
-Then `x = (1, 0)` is irreducible in `M`, but `f x = 2 = 1 + 1` is not irreducible in `N`. -/
-@[to_additive "Irreducibility is preserved by additive equivalences."]
+Then `x = (1, 0)` is irreducible in `M`, but `f x = 2 = 1 + 1` is not irreducible in `N`.
+-/
+@[to_additive /-- Irreducibility is preserved by additive equivalences. -/]
 alias ⟨_, Irreducible.map⟩ := MulEquiv.irreducible_iff
 
 end MulEquivClass
@@ -100,10 +107,6 @@ lemma Irreducible.not_isSquare (ha : Irreducible x) : ¬IsSquare x := by
   rw [isSquare_iff_exists_sq]
   rintro ⟨y, rfl⟩
   exact not_irreducible_pow (by decide) ha
-
-set_option linter.existingAttributeWarning false in
-@[deprecated (since := "2025-04-17"), to_additive existing]
-alias Irreducible.not_square := Irreducible.not_isSquare
 
 @[to_additive]
 lemma IsSquare.not_irreducible (ha : IsSquare x) : ¬Irreducible x := fun h => h.not_isSquare ha

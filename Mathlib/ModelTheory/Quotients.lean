@@ -3,8 +3,10 @@ Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
 -/
-import Mathlib.Data.Fintype.Quotient
-import Mathlib.ModelTheory.Semantics
+module
+
+public import Mathlib.Data.Fintype.Quotient
+public import Mathlib.ModelTheory.Semantics
 
 /-!
 # Quotients of First-Order Structures
@@ -13,12 +15,13 @@ This file defines prestructures and quotients of first-order structures.
 
 ## Main Definitions
 
-- If `s` is a setoid (equivalence relation) on `M`, a `FirstOrder.Language.Prestructure s` is the
+* If `s` is a setoid (equivalence relation) on `M`, a `FirstOrder.Language.Prestructure s` is the
   data for a first-order structure on `M` that will still be a structure when modded out by `s`.
-- The structure `FirstOrder.Language.quotientStructure s` is the resulting structure on
+* The structure `FirstOrder.Language.quotientStructure s` is the resulting structure on
   `Quotient s`.
 -/
 
+public section
 
 namespace FirstOrder
 

@@ -3,11 +3,14 @@ Copyright (c) 2022 Heather Macbeth. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Heather Macbeth
 -/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orientation
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Complex.Orientation
+
 import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.Orientation
-import Mathlib.Data.Complex.FiniteDimensional
-import Mathlib.Data.Complex.Orientation
-import Mathlib.Tactic.LinearCombination
+import Mathlib.LinearAlgebra.Alternating.Curry
 
 /-!
 # Oriented two-dimensional real inner product spaces
@@ -21,14 +24,11 @@ product space `E`.
   Morally, when `ω` is evaluated on two vectors, it gives the oriented area of the parallelogram
   they span. (But mathlib does not yet have a construction of oriented area, and in fact the
   construction of oriented area should pass through `ω`.)
-
 * `Orientation.rightAngleRotation`: an isometric automorphism `E ≃ₗᵢ[ℝ] E` (usual notation `J`).
   This automorphism squares to -1. In a later file, rotations (`Orientation.rotation`) are defined,
   in such a way that this automorphism is equal to rotation by 90 degrees.
-
 * `Orientation.basisRightAngleRotation`: for a nonzero vector `x` in `E`, the basis `![x, J x]`
   for `E`.
-
 * `Orientation.kahler`: a complex-valued real-bilinear map `E →ₗ[ℝ] E →ₗ[ℝ] ℂ`. Its real part is the
   inner product and its imaginary part is `Orientation.areaForm`. For vectors `x` and `y` in `E`,
   the complex number `o.kahler x y` has modulus `‖x‖ * ‖y‖`. In a later file, oriented angles
@@ -38,16 +38,12 @@ product space `E`.
 ## Main results
 
 * `Orientation.rightAngleRotation_rightAngleRotation`: the identity `J (J x) = - x`
-
 * `Orientation.nonneg_inner_and_areaForm_eq_zero_iff_sameRay`: `x`, `y` are in the same ray, if
   and only if `0 ≤ ⟪x, y⟫` and `ω x y = 0`
-
 * `Orientation.kahler_mul`: the identity `o.kahler x a * o.kahler a y = ‖a‖ ^ 2 * o.kahler x y`
-
 * `Complex.areaForm`, `Complex.rightAngleRotation`, `Complex.kahler`: the concrete
   interpretations of `areaForm`, `rightAngleRotation`, `kahler` for the oriented real inner
   product space `ℂ`
-
 * `Orientation.areaForm_map_complex`, `Orientation.rightAngleRotation_map_complex`,
   `Orientation.kahler_map_complex`: given an orientation-preserving isometry from `E` to `ℂ`,
   expressions for `areaForm`, `rightAngleRotation`, `kahler` as the pullback of their concrete
@@ -63,19 +59,15 @@ notation which mentions the orientation explicitly (something like `ω[o]`). Wri
 local notation "ω" => o.areaForm
 local notation "J" => o.rightAngleRotation
 ```
-
 -/
 
+@[expose] public section
 
 noncomputable section
 
 open scoped RealInnerProductSpace ComplexConjugate
 
 open Module
-
-lemma FiniteDimensional.of_fact_finrank_eq_two {K V : Type*} [DivisionRing K]
-    [AddCommGroup V] [Module K V] [Fact (finrank K V = 2)] : FiniteDimensional K V :=
-  .of_fact_finrank_eq_succ 1
 
 attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
@@ -87,12 +79,12 @@ namespace Orientation
 /-- An antisymmetric bilinear form on an oriented real inner product space of dimension 2 (usual
 notation `ω`). When evaluated on two vectors, it gives the oriented area of the parallelogram they
 span. -/
-irreducible_def areaForm : E →ₗ[ℝ] E →ₗ[ℝ] ℝ := by
+@[no_expose] def areaForm : E →ₗ[ℝ] E →ₗ[ℝ] ℝ := by
   let z : E [⋀^Fin 0]→ₗ[ℝ] ℝ ≃ₗ[ℝ] ℝ :=
     AlternatingMap.constLinearEquivOfIsEmpty.symm
   let y : E [⋀^Fin 1]→ₗ[ℝ] ℝ →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
     LinearMap.llcomp ℝ E (E [⋀^Fin 0]→ₗ[ℝ] ℝ) ℝ z ∘ₗ AlternatingMap.curryLeftLinearMap
-  exact y ∘ₗ AlternatingMap.curryLeftLinearMap (R' := ℝ) o.volumeForm
+  exact y ∘ₗ AlternatingMap.curryLeftLinearMap o.volumeForm
 
 local notation "ω" => o.areaForm
 
@@ -103,14 +95,14 @@ theorem areaForm_apply_self (x : E) : ω x x = 0 := by
   rw [areaForm_to_volumeForm]
   refine o.volumeForm.map_eq_zero_of_eq ![x, x] ?_ (?_ : (0 : Fin 2) ≠ 1)
   · simp
-  · norm_num
+  · simp
 
 theorem areaForm_swap (x y : E) : ω x y = -ω y x := by
   simp only [areaForm_to_volumeForm]
   convert o.volumeForm.map_swap ![y, x] (_ : (0 : Fin 2) ≠ 1)
   · ext i
     fin_cases i <;> rfl
-  · norm_num
+  · simp
 
 @[simp]
 theorem areaForm_neg_orientation : (-o).areaForm = -o.areaForm := by
@@ -165,16 +157,16 @@ theorem areaForm_comp_linearIsometryEquiv (φ : E ≃ₗᵢ[ℝ] E)
 
 /-- Auxiliary construction for `Orientation.rightAngleRotation`, rotation by 90 degrees in an
 oriented real inner product space of dimension 2. -/
-irreducible_def rightAngleRotationAux₁ : E →ₗ[ℝ] E :=
+@[no_expose] def rightAngleRotationAux₁ : E →ₗ[ℝ] E :=
   let to_dual : E ≃ₗ[ℝ] E →ₗ[ℝ] ℝ :=
     (InnerProductSpace.toDual ℝ E).toLinearEquiv ≪≫ₗ LinearMap.toContinuousLinearMap.symm
   ↑to_dual.symm ∘ₗ ω
 
 @[simp]
 theorem inner_rightAngleRotationAux₁_left (x y : E) : ⟪o.rightAngleRotationAux₁ x, y⟫ = ω x y := by
-  simp only [rightAngleRotationAux₁, LinearEquiv.trans_symm, LinearIsometryEquiv.toLinearEquiv_symm,
-    LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.trans_apply,
-    LinearIsometryEquiv.coe_toLinearEquiv]
+  simp only [rightAngleRotationAux₁, LinearEquiv.trans_symm, LinearEquiv.symm_symm,
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.trans_apply,
+    LinearIsometryEquiv.coe_symm_toLinearEquiv]
   rw [InnerProductSpace.toDual_symm_apply]
   norm_cast
 
@@ -205,9 +197,10 @@ def rightAngleRotationAux₂ : E →ₗᵢ[ℝ] E :=
           have : Finset.card {x} = 1 := Finset.card_singleton x
           have : finrank ℝ K + finrank ℝ Kᗮ = finrank ℝ E := K.finrank_add_finrank_orthogonal
           have : finrank ℝ E = 2 := Fact.out
-          omega
+          lia
         obtain ⟨w, hw₀⟩ : ∃ w : Kᗮ, w ≠ 0 := exists_ne 0
-        have hw' : ⟪x, (w : E)⟫ = 0 := Submodule.mem_orthogonal_singleton_iff_inner_right.mp w.2
+        have hw' : ⟪x, (w : E)⟫ = 0 :=
+          Submodule.mem_orthogonal_singleton_iff_inner_right.mp w.property
         have hw : (w : E) ≠ 0 := fun h => hw₀ (Submodule.coe_eq_zero.mp h)
         refine le_of_mul_le_mul_right ?_ (by rwa [norm_pos_iff] : 0 < ‖(w : E)‖)
         rw [← o.abs_areaForm_of_orthogonal hw']
@@ -227,7 +220,7 @@ theorem rightAngleRotationAux₁_rightAngleRotationAux₁ (x : E) :
 /-- An isometric automorphism of an oriented real inner product space of dimension 2 (usual notation
 `J`). This automorphism squares to -1. We will define rotations in such a way that this
 automorphism is equal to rotation by 90 degrees. -/
-irreducible_def rightAngleRotation : E ≃ₗᵢ[ℝ] E :=
+@[no_expose] def rightAngleRotation : E ≃ₗᵢ[ℝ] E :=
   LinearIsometryEquiv.ofLinearIsometry o.rightAngleRotationAux₂ (-o.rightAngleRotationAux₁)
     (by ext; simp [rightAngleRotationAux₂]) (by ext; simp [rightAngleRotationAux₂])
 
@@ -288,7 +281,7 @@ theorem rightAngleRotation_neg_orientation (x : E) :
 @[simp]
 theorem rightAngleRotation_trans_neg_orientation :
     (-o).rightAngleRotation = o.rightAngleRotation.trans (LinearIsometryEquiv.neg ℝ) :=
-  LinearIsometryEquiv.ext <| o.rightAngleRotation_neg_orientation
+  LinearIsometryEquiv.ext o.rightAngleRotation_neg_orientation
 
 theorem rightAngleRotation_map {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [hF : Fact (finrank ℝ F = 2)] (φ : E ≃ₗᵢ[ℝ] F) (x : F) :
@@ -348,13 +341,13 @@ theorem inner_mul_inner_add_areaForm_mul_areaForm' (a x : E) :
   apply (o.basisRightAngleRotation a ha).ext
   intro i
   fin_cases i
-  · simp [real_inner_self_eq_norm_sq, mul_comm, real_inner_comm]
-  · simp [real_inner_self_eq_norm_sq, mul_comm, o.areaForm_swap a x]
+  · simp [mul_comm, real_inner_comm]
+  · simp [mul_comm, o.areaForm_swap a x]
 
 /-- For vectors `a x y : E`, the identity `⟪a, x⟫ * ⟪a, y⟫ + ω a x * ω a y = ‖a‖ ^ 2 * ⟪x, y⟫`. -/
 theorem inner_mul_inner_add_areaForm_mul_areaForm (a x y : E) :
     ⟪a, x⟫ * ⟪a, y⟫ + ω a x * ω a y = ‖a‖ ^ 2 * ⟪x, y⟫ :=
-  congr_arg (fun f : E →ₗ[ℝ] ℝ => f y) (o.inner_mul_inner_add_areaForm_mul_areaForm' a x)
+  congr($(o.inner_mul_inner_add_areaForm_mul_areaForm' a x) y)
 
 theorem inner_sq_add_areaForm_sq (a b : E) : ⟪a, b⟫ ^ 2 + ω a b ^ 2 = ‖a‖ ^ 2 * ‖b‖ ^ 2 := by
   simpa [sq, real_inner_self_eq_norm_sq] using o.inner_mul_inner_add_areaForm_mul_areaForm a b b
@@ -367,12 +360,12 @@ theorem inner_mul_areaForm_sub' (a x : E) : ⟪a, x⟫ • ω a - ω a x • inn
   apply (o.basisRightAngleRotation a ha).ext
   intro i
   fin_cases i
-  · simp [real_inner_self_eq_norm_sq, mul_comm, o.areaForm_swap a x]
-  · simp [real_inner_self_eq_norm_sq, mul_comm, real_inner_comm]
+  · simp [mul_comm, o.areaForm_swap a x]
+  · simp [mul_comm, real_inner_comm]
 
 /-- For vectors `a x y : E`, the identity `⟪a, x⟫ * ω a y - ω a x * ⟪a, y⟫ = ‖a‖ ^ 2 * ω x y`. -/
 theorem inner_mul_areaForm_sub (a x y : E) : ⟪a, x⟫ * ω a y - ω a x * ⟪a, y⟫ = ‖a‖ ^ 2 * ω x y :=
-  congr_arg (fun f : E →ₗ[ℝ] ℝ => f y) (o.inner_mul_areaForm_sub' a x)
+  congr($(o.inner_mul_areaForm_sub' a x) y)
 
 theorem nonneg_inner_and_areaForm_eq_zero_iff_sameRay (x y : E) :
     0 ≤ ⟪x, y⟫ ∧ ω x y = 0 ↔ SameRay ℝ x y := by
@@ -386,25 +379,23 @@ theorem nonneg_inner_and_areaForm_eq_zero_iff_sameRay (x y : E) :
       simp only [Fin.sum_univ_succ, coe_basisRightAngleRotation, Matrix.cons_val_zero,
         Fin.succ_zero_eq_one', Finset.univ_eq_empty, Finset.sum_empty, areaForm_apply_self,
         map_smul, map_add, real_inner_smul_right, inner_add_right, Matrix.cons_val_one,
-        Matrix.head_cons, Algebra.id.smul_eq_mul, areaForm_rightAngleRotation_right,
+        smul_eq_mul, areaForm_rightAngleRotation_right,
         mul_zero, add_zero, zero_add, neg_zero, inner_rightAngleRotation_right,
-        real_inner_self_eq_norm_sq, zero_smul, one_smul]
+        real_inner_self_eq_norm_sq]
       exact this
-    rintro ⟨ha, hb⟩
-    have hx' : 0 < ‖x‖ := by simpa using hx
-    have ha' : 0 ≤ a := nonneg_of_mul_nonneg_left ha (by positivity)
-    have hb' : b = 0 := eq_zero_of_ne_zero_of_mul_right_eq_zero (pow_ne_zero 2 hx'.ne') hb
-    exact (SameRay.sameRay_nonneg_smul_right x ha').add_right <| by simp [hb']
+    simp_all
   · intro h
     obtain ⟨r, hr, rfl⟩ := h.exists_nonneg_left hx
-    simp only [inner_smul_right, real_inner_self_eq_norm_sq, LinearMap.map_smulₛₗ,
-      areaForm_apply_self, Algebra.id.smul_eq_mul, mul_zero, eq_self_iff_true, and_true]
+    simp only [inner_smul_right, real_inner_self_eq_norm_sq, map_smulₛₗ, areaForm_apply_self,
+      smul_eq_mul, mul_zero, and_true]
     positivity
 
-/-- A complex-valued real-bilinear map on an oriented real inner product space of dimension 2. Its
+/--
+A complex-valued real-bilinear map on an oriented real inner product space of dimension 2. Its
 real part is the inner product and its imaginary part is `Orientation.areaForm`.
 
-On `ℂ` with the standard orientation, `kahler w z = conj w * z`; see `Complex.kahler`. -/
+On `ℂ` with the standard orientation, `kahler w z = conj w * z`; see `Complex.kahler`.
+-/
 def kahler : E →ₗ[ℝ] E →ₗ[ℝ] ℂ :=
   LinearMap.llcomp ℝ E ℝ ℂ Complex.ofRealCLM ∘ₗ innerₛₗ ℝ +
     LinearMap.llcomp ℝ E ℝ ℂ ((LinearMap.lsmul ℝ ℂ).flip Complex.I) ∘ₗ ω
@@ -419,7 +410,7 @@ theorem kahler_swap (x y : E) : o.kahler x y = conj (o.kahler y x) := by
 
 @[simp]
 theorem kahler_apply_self (x : E) : o.kahler x x = ‖x‖ ^ 2 := by
-  simp [kahler_apply_apply, real_inner_self_eq_norm_sq]
+  simp [kahler_apply_apply]
 
 @[simp]
 theorem kahler_rightAngleRotation_left (x y : E) :
@@ -435,7 +426,7 @@ theorem kahler_rightAngleRotation_right (x y : E) :
     o.kahler_apply_apply, Complex.ofReal_neg, Complex.real_smul]
   linear_combination -ω x y * Complex.I_sq
 
--- @[simp] -- Porting note: simp normal form is `kahler_comp_rightAngleRotation'`
+-- `simp` normal form is `kahler_comp_rightAngleRotation'`
 theorem kahler_comp_rightAngleRotation (x y : E) : o.kahler (J x) (J y) = o.kahler x y := by
   simp only [kahler_rightAngleRotation_left, kahler_rightAngleRotation_right]
   linear_combination -o.kahler x y * Complex.I_sq
@@ -469,8 +460,6 @@ theorem norm_kahler (x y : E) : ‖o.kahler x y‖ = ‖x‖ * ‖y‖ := by
   · linear_combination o.normSq_kahler x y
   · positivity
   · positivity
-
-@[deprecated (since := "2025-02-17")] alias abs_kahler := norm_kahler
 
 theorem eq_zero_or_eq_zero_of_kahler_eq_zero {x y : E} (hx : o.kahler x y = 0) : x = 0 ∨ y = 0 := by
   have : ‖x‖ * ‖y‖ = 0 := by simpa [hx] using (o.norm_kahler x y).symm
@@ -518,7 +507,7 @@ protected theorem areaForm (w z : ℂ) : Complex.orientation.areaForm w z = (con
   simp only [o, o.areaForm_to_volumeForm,
     o.volumeForm_robust Complex.orthonormalBasisOneI rfl, Basis.det_apply, Matrix.det_fin_two,
     Basis.toMatrix_apply, toBasis_orthonormalBasisOneI, Matrix.cons_val_zero, coe_basisOneI_repr,
-    Matrix.cons_val_one, Matrix.head_cons, mul_im, conj_re, conj_im]
+    Matrix.cons_val_one, mul_im, conj_re, conj_im]
   ring
 
 @[simp]
@@ -546,17 +535,12 @@ local notation "J" => o.rightAngleRotation
 
 open Complex
 
--- Porting note: The instance `finrank_real_complex_fact` cannot be found by synthesis for
--- `areaForm_map`, `rightAngleRotation_map` and `kahler_map` in the three theorems below,
--- so it has to be provided by unification (i.e. by naming the instance-implicit argument where
--- it belongs and using `(hF := _)`).
-
 /-- The area form on an oriented real inner product space of dimension 2 can be evaluated in terms
 of a complex-number representation of the space. -/
 theorem areaForm_map_complex (f : E ≃ₗᵢ[ℝ] ℂ)
     (hf : Orientation.map (Fin 2) f.toLinearEquiv o = Complex.orientation) (x y : E) :
     ω x y = (conj (f x) * f y).im := by
-  rw [← Complex.areaForm, ← hf, areaForm_map (hF := _)]
+  rw [← Complex.areaForm, ← hf, areaForm_map]
   iterate 2 rw [LinearIsometryEquiv.symm_apply_apply]
 
 /-- The rotation by 90 degrees on an oriented real inner product space of dimension 2 can be
@@ -564,7 +548,7 @@ evaluated in terms of a complex-number representation of the space. -/
 theorem rightAngleRotation_map_complex (f : E ≃ₗᵢ[ℝ] ℂ)
     (hf : Orientation.map (Fin 2) f.toLinearEquiv o = Complex.orientation) (x : E) :
     f (J x) = I * f x := by
-  rw [← Complex.rightAngleRotation, ← hf, rightAngleRotation_map (hF := _),
+  rw [← Complex.rightAngleRotation, ← hf, rightAngleRotation_map,
     LinearIsometryEquiv.symm_apply_apply]
 
 /-- The Kahler form on an oriented real inner product space of dimension 2 can be evaluated in terms
@@ -572,7 +556,7 @@ of a complex-number representation of the space. -/
 theorem kahler_map_complex (f : E ≃ₗᵢ[ℝ] ℂ)
     (hf : Orientation.map (Fin 2) f.toLinearEquiv o = Complex.orientation) (x y : E) :
     o.kahler x y = f y * conj (f x) := by
-  rw [← Complex.kahler, ← hf, kahler_map (hF := _)]
+  rw [← Complex.kahler, ← hf, kahler_map]
   iterate 2 rw [LinearIsometryEquiv.symm_apply_apply]
 
 end Orientation

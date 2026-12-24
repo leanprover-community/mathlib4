@@ -3,9 +3,10 @@ Copyright (c) 2024 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.CategoryTheory.Localization.HomEquiv
-import Mathlib.CategoryTheory.Localization.Opposite
-import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+module
+
+public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+public import Mathlib.CategoryTheory.Localization.HomEquiv
 
 /-!
 # Induction principles for structured and costructured arrows
@@ -19,14 +20,15 @@ and if `P` is stable by post-composition with the inverse of `L.map w` when `W w
 
 We obtain a similar lemma `Localization.induction_costructuredArrow` for
 costructured arrows.
-
 -/
+
+@[expose] public section
 
 namespace CategoryTheory
 
 open Opposite
 
-variable {C D D' : Type*} [Category C] [Category D] [Category D']
+variable {C D D' : Type*} [Category* C] [Category* D] [Category* D']
 
 namespace Localization
 
@@ -66,19 +68,11 @@ private lemma induction_structuredArrow'
     (hP₂ : ∀ ⦃Y₁ Y₂ : C⦄ (w : Y₁ ⟶ Y₂) (hw : W w) (φ : W.Q.obj X ⟶ W.Q.obj Y₂),
       P (StructuredArrow.mk φ) → P (StructuredArrow.mk (φ ≫ (isoOfHom W.Q W w hw).inv)))
     (g : StructuredArrow (W.Q.obj X) W.Q) : P g := by
-  let X₀ : Paths (LocQuiver W) := ⟨X⟩
-  suffices ∀ ⦃Y₀ : Paths (LocQuiver W)⦄ (f : X₀ ⟶ Y₀),
-      P (StructuredArrow.mk ((Quotient.functor (relations W)).map f)) by
-    obtain ⟨Y, g, rfl⟩ := g.mk_surjective
-    obtain ⟨g, rfl⟩ := (Quotient.functor (relations W)).map_surjective g
-    exact this g
-  intro Y₀ f
-  induction f with
-  | nil => exact hP₀
-  | cons f g hf =>
-      obtain (g|⟨w, hw⟩) := g
-      · exact hP₁ g _ hf
-      · simpa only [← Construction.wInv_eq_isoOfHom_inv w hw] using hP₂ w hw _ hf
+  obtain ⟨Y, f, rfl⟩ := g.mk_surjective
+  induction f using hom_induction_fixed_source with
+  | id => exact hP₀
+  | comp_map _ _ h => exact hP₁ _ _ h
+  | comp_wInv w hw f h => simpa [wInv_eq_isoOfHom_inv] using hP₂ w hw f h
 
 end
 
@@ -86,7 +80,6 @@ section
 
 variable (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] {X : C}
   (P : StructuredArrow (L.obj X) L → Prop)
-
 
 @[elab_as_elim]
 lemma induction_structuredArrow
@@ -102,10 +95,10 @@ lemma induction_structuredArrow
   apply induction_structuredArrow' W P'
   · convert hP₀
     simp
-  · intros Y₁ Y₂ f φ hφ
+  · intro Y₁ Y₂ f φ hφ
     convert hP₁ f (homEquiv W W.Q L φ) hφ
     simp [homEquiv_comp]
-  · intros Y₁ Y₂ w hw φ hφ
+  · intro Y₁ Y₂ w hw φ hφ
     convert hP₂ w hw (homEquiv W W.Q L φ) hφ
     simp [homEquiv_comp, homEquiv_isoOfHom_inv]
 
@@ -125,11 +118,11 @@ lemma induction_costructuredArrow
       P (CostructuredArrow.mk φ) → P (CostructuredArrow.mk ((isoOfHom L W w hw).inv ≫ φ)))
     (g : CostructuredArrow L (L.obj Y)) : P g := by
   let g' := StructuredArrow.mk (T := L.op) (Y := op g.left) g.hom.op
-  show P (CostructuredArrow.mk g'.hom.unop)
+  change P (CostructuredArrow.mk g'.hom.unop)
   induction g' using induction_structuredArrow L.op W.op with
   | hP₀ => exact hP₀
   | hP₁ f φ hφ => exact hP₁ f.unop φ.unop hφ
-  | hP₂ w hw φ hφ => simpa [isoOfHom_op_inv L W w hw] using hP₂ w.unop hw φ.unop hφ
+  | hP₂ w hw φ hφ => simpa [isoOfHom_op_inv L W w hw] using! hP₂ w.unop hw φ.unop hφ
 
 end
 

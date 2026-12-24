@@ -3,16 +3,19 @@ Copyright (c) 2023 Dagur Asgeirsson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dagur Asgeirsson
 -/
-import Mathlib.CategoryTheory.EssentiallySmall
-import Mathlib.CategoryTheory.FinCategory.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Countable.Small
+module
+
+public import Mathlib.Basic.Countable.Small
+public import Mathlib.CategoryTheory.EssentiallySmall
+public import Mathlib.CategoryTheory.FinCategory.Basic
+
 /-!
 # Countable categories
 
 A category is countable in this sense if it has countably many objects and countably many morphisms.
-
 -/
+
+@[expose] public section
 
 universe w v u
 
@@ -24,14 +27,17 @@ instance discreteCountable {α : Type*} [Countable α] : Countable (Discrete α)
   Countable.of_equiv α discreteEquiv.symm
 
 /-- A category with countably many objects and morphisms. -/
-class CountableCategory (J : Type*) [Category J] : Prop where
+class CountableCategory (J : Type*) [Category* J] : Prop where
   countableObj : Countable J := by infer_instance
   countableHom : ∀ j j' : J, Countable (j ⟶ j') := by infer_instance
 
 attribute [instance] CountableCategory.countableObj CountableCategory.countableHom
 
-instance countablerCategoryDiscreteOfCountable (J : Type*) [Countable J] :
+instance countableCategoryDiscreteOfCountable (J : Type*) [Countable J] :
     CountableCategory (Discrete J) where
+
+instance {J : Type u} [Countable J] [Category* J] [Quiver.IsThin J] : CountableCategory J :=
+  CountableCategory.mk inferInstance (fun _ _ ↦ ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩)
 
 instance : CountableCategory ℕ where
 
@@ -46,7 +52,7 @@ abbrev ObjAsType : Type :=
 instance : Countable (ObjAsType α) := Countable.of_equiv α (equivShrink.{0} α)
 
 instance {i j : ObjAsType α} : Countable (i ⟶ j) :=
-  CountableCategory.countableHom ((equivShrink.{0} α).symm i) _
+  Countable.of_equiv _ InducedCategory.homEquiv.symm
 
 instance : CountableCategory (ObjAsType α) where
 
@@ -54,7 +60,7 @@ instance : CountableCategory (ObjAsType α) where
 noncomputable def objAsTypeEquiv : ObjAsType α ≌ α :=
   (inducedFunctor (equivShrink.{0} α).symm).asEquivalence
 
-/-- A countable category `α` is equivalent to a *small* category with objects in `Type`. -/
+/-- A countable category `α` is equivalent to a _small_ category with objects in `Type`. -/
 def HomAsType := ShrinkHoms (ObjAsType α)
 
 instance : LocallySmall.{0} (ObjAsType α) where
@@ -77,20 +83,19 @@ noncomputable def homAsTypeEquiv : HomAsType α ≌ α :=
 
 end CountableCategory
 
-instance (α : Type*) [Category α] [FinCategory α] : CountableCategory α where
-
-instance : CountableCategory ℕ where
+instance (α : Type*) [SmallCategory α] [FinCategory α] : CountableCategory α where
 
 open Opposite
 
 /-- The opposite of a countable category is countable. -/
-instance countableCategoryOpposite {J : Type*} [Category J] [CountableCategory J] :
+instance countableCategoryOpposite {J : Type*} [Category* J] [CountableCategory J] :
     CountableCategory Jᵒᵖ where
   countableObj := Countable.of_equiv _ equivToOpposite
   countableHom j j' := Countable.of_equiv _ (opEquiv j j').symm
 
+attribute [local instance] uliftCategory in
 /-- Applying `ULift` to morphisms and objects of a category preserves countability. -/
-instance countableCategoryUlift {J : Type v} [Category J] [CountableCategory J] :
+instance countableCategoryUlift {J : Type v} [Category.{v} J] [CountableCategory J] :
     CountableCategory.{max w v} (ULiftHom.{w, max w v} (ULift.{w, v} J)) where
   countableObj := instCountableULift
   countableHom := fun i j =>

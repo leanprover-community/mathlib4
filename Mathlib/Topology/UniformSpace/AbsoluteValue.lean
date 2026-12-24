@@ -3,9 +3,11 @@ Copyright (c) 2019 Patrick Massot. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Patrick Massot
 -/
-import Mathlib.Algebra.Order.AbsoluteValue.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Topology.UniformSpace.OfFun
+module
+
+public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Topology.UniformSpace.OfFun
 
 /-!
 # Uniform structure induced by an absolute value
@@ -17,14 +19,18 @@ follows exactly the same path.
 
 ## References
 
-* [N. Bourbaki, *Topologie générale*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _Topologie générale_]
 
 ## Tags
 
 absolute value, uniform spaces
 -/
 
-open Set Function Filter Uniformity
+@[expose] public section
+
+open Set Filter
+
+open scoped Uniformity
 
 namespace AbsoluteValue
 
@@ -32,6 +38,7 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 variable {R : Type*} [CommRing R] (abv : AbsoluteValue R 𝕜)
 
 /-- The uniform structure coming from an absolute value. -/
+@[instance_reducible]
 def uniformSpace : UniformSpace R :=
   .ofFun (fun x y => abv (y - x)) (by simp) (fun x y => abv.map_sub y x)
     (fun _ _ _ => (abv.sub_le _ _ _).trans_eq (add_comm _ _))
@@ -39,6 +46,6 @@ def uniformSpace : UniformSpace R :=
 
 theorem hasBasis_uniformity :
     𝓤[abv.uniformSpace].HasBasis ((0 : 𝕜) < ·) fun ε => { p : R × R | abv (p.2 - p.1) < ε } :=
-  UniformSpace.hasBasis_ofFun (exists_gt _) _ _ _ _ _
+  UniformSpace.hasBasis_ofFun (exists_gt _) ..
 
 end AbsoluteValue

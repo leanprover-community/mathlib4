@@ -3,12 +3,14 @@ Copyright (c) 2022 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Ring.Nat
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Ring.Nat
 
 /-!
-# Double countings
+# Double counting
 
 This file gathers a few double counting arguments.
 
@@ -19,9 +21,9 @@ between `s : Finset α` and `t : Finset β` by the minimum/maximum of edges over
 size of `s`. Similarly for `t`. Combining those two yields inequalities between the sizes of `s`
 and `t`.
 
-* `bipartiteBelow`: `s.bipartiteBelow r b` are the elements of `s` below `b` wrt to `r`. Its size
+* `bipartiteBelow`: `s.bipartiteBelow r b` are the elements of `s` below `b` w.r.t. `r`. Its size
   is the number of edges of `b` in `s`.
-* `bipartiteAbove`: `t.bipartite_Above r a` are the elements of `t` above `a` wrt to `r`. Its size
+* `bipartiteAbove`: `t.bipartite_Above r a` are the elements of `t` above `a` w.r.t. `r`. Its size
   is the number of edges of `a` in `t`.
 * `card_mul_le_card_mul`, `card_mul_le_card_mul'`: Double counting the edges of a bipartite graph
   from below and from above.
@@ -30,8 +32,10 @@ and `t`.
 ## Implementation notes
 
 For the formulation of double-counting arguments where a bipartite graph is considered as a
-bipartite simple graph `G : SimpleGraph V`, see `Mathlib.Combinatorics.SimpleGraph.Bipartite`.
+bipartite simple graph `G : SimpleGraph V`, see `Mathlib/Combinatorics/SimpleGraph/Bipartite.lean`.
 -/
+
+@[expose] public section
 
 assert_not_exists Field
 
@@ -40,7 +44,6 @@ open Finset Function Relator
 variable {R α β : Type*}
 
 /-! ### Bipartite graph -/
-
 
 namespace Finset
 
@@ -87,7 +90,7 @@ theorem sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow [∀ a b, Decidable (
 section OrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R] {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -100,7 +103,7 @@ theorem card_nsmul_le_card_nsmul [∀ a b, Decidable (r a b)]
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -115,7 +118,7 @@ section StrictOrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (r : α → β → Prop)
   {s : Finset α} {t : Finset β} (a b) {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -129,7 +132,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le [∀ a b, Decidable (r a b)] (hs : 
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -143,7 +146,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt [∀ a b, Decidable (r a b)] (ht : 
     _ < ∑ _b ∈ t, n := sum_lt_sum_of_nonempty ht hn
     _ = _ := sum_const _
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -152,7 +155,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le' [∀ a b, Decidable (r a b)] (ht :
     (hm : ∀ a ∈ s, #(t.bipartiteAbove r a) ≤ m) : #t • n < #s • m :=
   card_nsmul_lt_card_nsmul_of_lt_of_le (swap r) ht hn hm
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -163,7 +166,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt' [∀ a b, Decidable (r a b)] (hs :
 
 end StrictOrderedSemiring
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -199,11 +202,19 @@ theorem card_le_card_of_forall_subsingleton' (ht : ∀ b ∈ t, ∃ a, a ∈ s �
     (hs : ∀ a ∈ s, ({ b ∈ t | r a b } : Set β).Subsingleton) : #t ≤ #s :=
   card_le_card_of_forall_subsingleton (swap r) ht hs
 
+/-- Given a finite collection of finite subsets $`B_1, \ldots, B_k`
+and, for every $`x \in \bigcup_i B_i`, let $`C_x` be the set of indices
+of the $`B_i`'s that contain `x`.  Then, $`\sum_i |B_i| = \sum_x |C_x|`. -/
+lemma sum_card_eq_sum_biUnion_card [Fintype α] [DecidableEq α] [DecidableEq β]
+    (B : α → Finset β) (s : Finset α) :
+    ∑ j ∈ s, #(B j) = ∑ x ∈ s.biUnion B, #{j | j ∈ s ∧ x ∈ B j} := by
+  convert sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (fun j x => x ∈ B j)
+  · grind [bipartiteAbove]
+  · grind [bipartiteBelow]
+
 end Bipartite
 
 end Finset
-
-open Finset
 
 namespace Fintype
 
@@ -211,10 +222,10 @@ variable [Fintype α] [Fintype β] {r : α → β → Prop}
 
 theorem card_le_card_of_leftTotal_unique (h₁ : LeftTotal r) (h₂ : LeftUnique r) :
     Fintype.card α ≤ Fintype.card β :=
-  card_le_card_of_forall_subsingleton r (by simpa using h₁) fun _ _ _ ha₁ _ ha₂ ↦ h₂ ha₁.2 ha₂.2
+  card_le_card_of_forall_subsingleton r (by simpa using! h₁) fun _ _ _ ha₁ _ ha₂ ↦ h₂ ha₁.2 ha₂.2
 
 theorem card_le_card_of_rightTotal_unique (h₁ : RightTotal r) (h₂ : RightUnique r) :
     Fintype.card β ≤ Fintype.card α :=
-  card_le_card_of_forall_subsingleton' r (by simpa using h₁) fun _ _ _ ha₁ _ ha₂ ↦ h₂ ha₁.2 ha₂.2
+  card_le_card_of_forall_subsingleton' r (by simpa using! h₁) fun _ _ _ ha₁ _ ha₂ ↦ h₂ ha₁.2 ha₂.2
 
 end Fintype

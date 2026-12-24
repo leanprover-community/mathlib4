@@ -3,8 +3,10 @@ Copyright (c) 2019 Kevin Kappelmann. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kevin Kappelmann
 -/
-import Mathlib.Algebra.ContinuedFractions.Basic
-import Mathlib.Algebra.GroupWithZero.Basic
+module
+
+public import Mathlib.Algebra.ContinuedFractions.Basic
+public import Mathlib.Data.Seq.Basic
 
 /-!
 # Basic Translation Lemmas Between Functions Defined for Continued Fractions
@@ -15,6 +17,7 @@ Some simple translation lemmas between the different definitions of functions de
 `Algebra.ContinuedFractions.Basic`.
 -/
 
+public section
 
 namespace GenContFract
 
@@ -26,7 +29,6 @@ section General
 Here we give some basic translations that hold by definition between the various methods that allow
 us to access the numerators and denominators of a continued fraction.
 -/
-
 
 variable {α : Type*} {g : GenContFract α} {n : ℕ}
 
@@ -71,7 +73,6 @@ section WithDivisionRing
 Here we give some basic translations that hold by definition for the computational methods of a
 continued fraction.
 -/
-
 
 variable {K : Type*} {g : GenContFract K} {n : ℕ} [DivisionRing K]
 

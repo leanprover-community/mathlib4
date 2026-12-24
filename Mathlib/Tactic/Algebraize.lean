@@ -3,19 +3,19 @@ Copyright (c) 2024 Calle Sönne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin, Nick Kuhn, Arend Mellendijk, Christian Merten, Calle Sönne, Adam Topaz
 -/
+module
 
-import Mathlib.Algebra.Algebra.Tower
+public meta import Mathlib.Tactic.Attr.Core
+public meta import Mathlib.Tactic.ToAdditive
+public import Mathlib.Algebra.Algebra.Tower
 
 /-!
-
-## Algebraize tactic
+# Algebraize tactic
 
 This file defines the `algebraize` tactic. The basic functionality of this tactic is to
 automatically add `Algebra` instances given `RingHom`s. For example, `algebraize [f, g]` where
 `f : A →+* B` and `g : B →+* C` are `RingHom`s, will add the instances `Algebra A B` and
 `Algebra B C` corresponding to these `RingHom`s.
-
-## Further functionality
 
 When given a composition of `RingHom`s, e.g. `algebraize [g.comp f]`, the tactic will also try to
 add the instance `IsScalarTower A B C` if possible.
@@ -27,7 +27,7 @@ the instance `Algebra A B` and the corresponding property `Algebra.FiniteType A 
 which `RingHom` properties have a corresponding `Algebra` property through the `algebraize`
 attribute.
 
-## Algebraize attribute
+## The `algebraize` attribute
 
 The `algebraize` attribute is used to tag `RingHom` properties that can be converted to `Algebra`
 properties. It assumes that the tagged declaration has a name of the form `RingHom.Property` and
@@ -37,39 +37,47 @@ If not, the `Name` of the corresponding algebra property can be provided as opti
 specified declaration should be one of the following:
 
 1. An inductive type (i.e. the `Algebra` property itself), in this case it is assumed that the
-`RingHom` and the `Algebra` property are definitionally the same, and the tactic will construct the
-`Algebra` property by giving the `RingHom` property as a term. Due to how this is performed, we also
-need to assume that the `Algebra` property can be constructed only from the homomorphism, so it can
-not have any other explicit arguments.
+   `RingHom` and the `Algebra` property are definitionally the same, and the tactic will construct
+   the `Algebra` property by giving the `RingHom` property as a term. Due to how this is performed,
+   we also need to assume that the `Algebra` property can be constructed only from the homomorphism,
+   so it cannot have any other explicit arguments.
 2. A lemma (or constructor) proving the `Algebra` property from the `RingHom` property. In this case
-it is assumed that the `RingHom` property is the final argument, and that no other explicit argument
-is needed. The tactic then constructs the `Algebra` property by applying the lemma or constructor.
+   it is assumed that the `RingHom` property is the final argument, and that no other explicit
+   argument is needed. The tactic then constructs the `Algebra` property by applying the lemma or
+   constructor.
 
 Here are three examples of properties tagged with the `algebraize` attribute:
+
 ```
 @[algebraize]
 def RingHom.FiniteType (f : A →+* B) : Prop :=
   @Algebra.FiniteType A B _ _ f.toAlgebra
 ```
+
 An example when the `Name` is provided (as the `Algebra` does not have the expected name):
+
 ```
 @[algebraize Module.Finite]
 def RingHom.Finite (f : A →+* B) : Prop :=
   letI : Algebra A B := f.toAlgebra
   Module.Finite A B
 ```
-An example with a constructor as parameter (as the two properties are not definitonally the same):
+
+An example with a constructor as parameter (as the two properties are not definitionally the same):
+
 ```
 @[algebraize Algebra.Flat.out]
 class RingHom.Flat {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) : Prop where
   out : f.toAlgebra.Flat := by infer_instance
 ```
 
-## algebraize_only
+## `algebraize_only`
 
 To avoid searching through the local context and adding corresponding `Algebra` properties, use
 `algebraize_only` which only adds `Algebra` and `IsScalarTower` instances.
 -/
+
+public meta section
 
 open Lean Elab Tactic Term Meta
 
@@ -91,22 +99,25 @@ def algebraizeGetParam (thm : Name) (stx : Syntax) : AttrM Name := do
       throwError "theorem name must be of the form `RingHom.Property` if no argument is provided"
   | _ => throwError "unexpected algebraize argument"
 
-/-- A user attribute that is used to tag `RingHom` properties that can be converted to `Algebra`
+/--
+A user attribute that is used to tag `RingHom` properties that can be converted to `Algebra`
 properties. Using an (optional) parameter, it will also generate a `Name` of a declaration which
 will help the `algebraize` tactic access the corresponding `Algebra` property.
 
 There are two cases for what declaration corresponding to this `Name` can be.
 
 1. An inductive type (i.e. the `Algebra` property itself), in this case it is assumed that the
-`RingHom` and the `Algebra` property are definitionally the same, and the tactic will construct the
-`Algebra` property by giving the `RingHom` property as a term.
+   `RingHom` and the `Algebra` property are definitionally the same, and the tactic will construct
+   the `Algebra` property by giving the `RingHom` property as a term.
 2. A lemma (or constructor) proving the `Algebra` property from the `RingHom` property. In this case
-it is assumed that the `RingHom` property is the final argument, and that no other explicit argument
-is needed. The tactic then constructs the `Algebra` property by applying the lemma or constructor.
+   it is assumed that the `RingHom` property is the final argument, and that no other explicit
+   argument is needed. The tactic then constructs the `Algebra` property by applying the lemma or
+   constructor.
 
 Finally, if no argument is provided to the `algebraize` attribute, it is assumed that the tagged
 declaration has name `RingHom.Property` and that the corresponding `Algebra` property has name
-`Algebra.Property`. The attribute then returns `Algebra.Property` (so assume case 1 above). -/
+`Algebra.Property`. The attribute then returns `Algebra.Property` (so assume case 1 above).
+-/
 initialize algebraizeAttr : ParametricAttribute Name ←
   registerParametricAttribute {
     name := `algebraize,
@@ -121,12 +132,14 @@ namespace Mathlib.Tactic
 
 namespace Algebraize
 
-/-- Given an expression `f` of type `RingHom A B` where `A` and `B` are commutative semirings,
+/--
+Given an expression `f` of type `RingHom A B` where `A` and `B` are commutative semirings,
 this function adds the instance `Algebra A B` to the context (if it does not already exist).
 
 This function also requires the type of `f`, given by the parameter `ft`. The reason this is done
 (even though `ft` can be inferred from `f`) is to avoid recomputing `ft` in the `algebraize` tactic,
-as when `algebraize` calls `addAlgebraInstanceFromRingHom` it has already computed `ft`. -/
+as when `algebraize` calls `addAlgebraInstanceFromRingHom` it has already computed `ft`.
+-/
 def addAlgebraInstanceFromRingHom (f ft : Expr) : TacticM Unit := withMainContext do
   let (_, l) := ft.getAppFnArgs
   -- The type of the corresponding algebra instance
@@ -170,44 +183,57 @@ def addProperties (t : Array Expr) : TacticM Unit := withMainContext do
   let ctx ← getLCtx
   ctx.forM fun decl => do
     if decl.isImplementationDetail then return
-    let (nm, args) := decl.type.getAppFnArgs
+    let (nm, args) := (← instantiateMVars decl.type).getAppFnArgs
     -- Check if the type of the current hypothesis has been tagged with the `algebraize` attribute
     match Attr.algebraizeAttr.getParam? (← getEnv) nm with
     -- If it has, `p` will either be the name of the corresponding `Algebra` property, or a
     -- lemma/constructor.
     | some p =>
-      -- The last argument of the `RingHom` property is assumed to be `f`
-      let f := args[args.size - 1]!
-      -- Check that `f` appears in the list of functions given to `algebraize`
-      if ¬ (← t.anyM (Meta.isDefEq · f)) then return
+      let cinfo ← try getConstInfo p catch _ =>
+        logWarning m!"Hypothesis {decl.toExpr} has type{indentD decl.type}.\n\
+          Its head symbol {.ofConstName nm} is (effectively) tagged with `@[algebraize {p}]`, \
+          but no constant{indentD p}\nhas been found.\n\
+          Check for missing imports, missing namespaces or typos."
+        return
+      let p' ← mkConstWithFreshMVarLevels p
+      let (pargs, _, _) ← forallMetaTelescope (← inferType p')
+      let tp' := mkAppN p' pargs
 
-      let cinfo ← getConstInfo p
-      let n ← getExpectedNumArgs cinfo.type
-      let pargs := Array.replicate n (none : Option Expr)
-      /- If the attribute points to the corresponding `Algebra` property itself, we assume that it
-      is definitionally the same as the `RingHom` property. Then, we just need to construct its type
-      and the local declaration will already give a valid term. -/
-      if cinfo.isInductive then
-        let pargs := pargs.set! 0 args[0]!
-        let pargs := pargs.set! 1 args[1]!
-        let tp ← mkAppOptM p pargs -- This should be the type `Algebra.Property A B`
-        unless (← synthInstance? tp).isSome do
-        liftMetaTactic fun mvarid => do
-          let nm ← mkFreshBinderNameForTactic `algebraizeInst
-          let (_, mvar) ← mvarid.note nm decl.toExpr tp
-          return [mvar]
-      /- Otherwise, the attribute points to a lemma or a constructor for the `Algebra` property.
-      In this case, we assume that the `RingHom` property is the last argument of the lemma or
-      constructor (and that this is all we need to supply explicitly). -/
-      else
-        let pargs := pargs.set! (n - 1) decl.toExpr
-        let val ← mkAppOptM p pargs
-        let tp ← inferType val
-        unless (← synthInstance? tp).isSome do
-        liftMetaTactic fun mvarid => do
-          let nm ← mkFreshBinderNameForTactic `algebraizeInst
-          let (_, mvar) ← mvarid.note nm val
-          return [mvar]
+      let getValType : MetaM (Option (Expr × Expr)) := do
+        /- If the attribute points to the corresponding `Algebra` property itself, we assume that it
+        is definitionally the same as the `RingHom` property. Then, we just need to construct its
+        type and the local declaration will already give a valid term. -/
+        if cinfo.isInductive then
+          pargs[0]!.mvarId!.assignIfDefEq args[0]!
+          pargs[1]!.mvarId!.assignIfDefEq args[1]!
+          -- This should be the type `Algebra.Property A B`
+          let tp ← instantiateMVars tp'
+          if ← isDefEqGuarded decl.type tp then return (decl.toExpr, tp)
+          else return none
+        /- Otherwise, the attribute points to a lemma or a constructor for the `Algebra` property.
+        In this case, we assume that the `RingHom` property is the last argument of the lemma or
+        constructor (and that this is all we need to supply explicitly). -/
+        else
+          try pargs.back!.mvarId!.assignIfDefEq decl.toExpr catch _ => return none
+          let val ← instantiateMVars tp'
+          let tp ← inferType val -- This should be the type `Algebra.Property A B`.
+          return (val, tp)
+      let some (val, tp) ← getValType | return
+      /- Find all arguments to `Algebra.Property A B` or `Module.Property A B` which are
+        of the form `RingHom.toAlgebra f`, `RingHom.toModule f`
+        or `Algebra.toModule (RingHom.toAlgebra f)`. -/
+      let ringHom_args ← tp.getAppArgs.filterMapM <| fun x => liftMetaM do
+        let y := (← whnfUntil x ``Algebra.toModule) >>= (·.getAppArgs.back?)
+        return ((← whnfUntil (y.getD x) ``RingHom.toAlgebra) <|> (← whnfUntil x ``RingHom.toModule))
+          >>= (·.getAppArgs.back?)
+      /- Check that we're not reproving a local hypothesis, and that all involved `RingHom`s are
+        indeed arguments to the tactic. -/
+      unless (← synthInstance? tp).isSome || !(← ringHom_args.allM (fun z => t.anyM
+        (withoutModifyingMCtx <| isDefEq z ·))) do
+      liftMetaTactic fun mvarid => do
+        let nm ← mkFreshBinderNameForTactic `algebraizeInst
+        let (_, mvar) ← mvarid.note nm val tp
+        return [mvar]
     | none => return
 
 /-- Configuration for `algebraize`. -/
@@ -227,7 +253,8 @@ open Algebraize Lean.Parser.Tactic
 /-- A list of terms passed to `algebraize` as argument. -/
 syntax algebraizeTermSeq := " [" withoutPosition(term,*,?) "]"
 
-/-- Tactic that, given `RingHom`s, adds the corresponding `Algebra` and (if possible)
+/--
+Tactic that, given `RingHom`s, adds the corresponding `Algebra` and (if possible)
 `IsScalarTower` instances, as well as `Algebra` corresponding to `RingHom` properties available
 as hypotheses.
 
@@ -239,8 +266,9 @@ See the `algebraize` tag for instructions on what properties can be added.
 The tactic also comes with a configuration option `properties`. If set to `true` (default), the
 tactic searches through the local context for `RingHom` properties that can be converted to
 `Algebra` properties. The macro `algebraize_only` calls
-`algebraize (config := {properties := false})`,
-so in other words it only adds `Algebra` and `IsScalarTower` instances. -/
+`algebraize -properties`,
+so in other words it only adds `Algebra` and `IsScalarTower` instances.
+-/
 syntax "algebraize " optConfig (algebraizeTermSeq)? : tactic
 
 elab_rules : tactic

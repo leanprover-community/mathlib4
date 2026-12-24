@@ -3,7 +3,9 @@ Copyright (c) 2023 Yaël Dillies, Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies, Bhavik Mehta
 -/
-import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
 
 /-!
 # Construct a tripartite graph from its triangles
@@ -12,17 +14,20 @@ This file contains the construction of a simple graph on `α ⊕ β ⊕ γ` from
 `(a, b, c)` (with `a` in the first component, `b` in the second, `c` in the third).
 
 We call
-* `t : Finset (α × β × γ)` the set of *triangle indices* (its elements are not triangles within the
+
+* `t : Finset (α × β × γ)` the set of _triangle indices_ (its elements are not triangles within the
   graph but instead index them).
-* *explicit* a triangle of the constructed graph coming from a triangle index.
-* *accidental* a triangle of the constructed graph not coming from a triangle index.
+* _explicit_ a triangle of the constructed graph coming from a triangle index.
+* _accidental_ a triangle of the constructed graph not coming from a triangle index.
 
 The two important properties of this construction are:
+
 * `SimpleGraph.TripartiteFromTriangles.ExplicitDisjoint`: Whether the explicit triangles are
   edge-disjoint.
 * `SimpleGraph.TripartiteFromTriangles.NoAccidental`: Whether all triangles are explicit.
 
 This construction shows up unrelatedly twice in the theory of Roth numbers:
+
 * The lower bound of the Ruzsa-Szemerédi problem: From a set `s` in a finite abelian group `G` of
   odd order, we construct a tripartite graph on `G ⊕ G ⊕ G`. The triangle indices are
   `(x, x + a, x + 2 * a)` for `x` any element and `a ∈ s`. The explicit triangles are always
@@ -35,17 +40,21 @@ This construction shows up unrelatedly twice in the theory of Roth numbers:
   corner-free.
 -/
 
+@[expose] public section
+
 open Finset Function Sum3
 
 variable {α β γ 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-  {t : Finset (α × β × γ)} {a a' : α} {b b' : β} {c c' : γ} {x : α × β × γ}
+  {t : Finset (α × β × γ)}
 
 namespace SimpleGraph
 namespace TripartiteFromTriangles
 
-/-- The underlying relation of the tripartite-from-triangles graph.
+/--
+The underlying relation of the tripartite-from-triangles graph.
 
-Two vertices are related iff there exists a triangle index containing them both. -/
+Two vertices are related iff there exists a triangle index containing them both.
+-/
 @[mk_iff] inductive Rel (t : Finset (α × β × γ)) : α ⊕ β ⊕ γ → α ⊕ β ⊕ γ → Prop
 | in₀₁ ⦃a b c⦄ : (a, b, c) ∈ t → Rel t (in₀ a) (in₁ b)
 | in₁₀ ⦃a b c⦄ : (a, b, c) ∈ t → Rel t (in₁ b) (in₀ a)
@@ -56,12 +65,20 @@ Two vertices are related iff there exists a triangle index containing them both.
 
 open Rel
 
-lemma rel_irrefl : ∀ x, ¬ Rel t x x := fun _x hx ↦ nomatch hx
-lemma rel_symm : Symmetric (Rel t) := fun x y h ↦  by cases h <;> constructor <;> assumption
+instance rel_irrefl : Std.Irrefl (Rel t) where
+  irrefl _x hx := nomatch hx
+
+instance rel_symm : Std.Symm (Rel t) where
+  symm x y h := by cases h <;> constructor <;> assumption
 
 /-- The tripartite-from-triangles graph. Two vertices are related iff there exists a triangle index
 containing them both. -/
-def graph (t : Finset (α × β × γ)) : SimpleGraph (α ⊕ β ⊕ γ) := ⟨Rel t, rel_symm, rel_irrefl⟩
+def graph (t : Finset (α × β × γ)) : SimpleGraph (α ⊕ β ⊕ γ) where
+  Adj := Rel t
+  symm := inferInstance
+  loopless := inferInstance
+
+variable {a a' : α} {b b' : β} {c c' : γ} {x : α × β × γ}
 
 namespace Graph
 
@@ -117,11 +134,13 @@ class ExplicitDisjoint (t : Finset (α × β × γ)) : Prop where
   inj₁ : ∀ ⦃a b c b'⦄, (a, b, c) ∈ t → (a, b', c) ∈ t → b = b'
   inj₂ : ∀ ⦃a b c c'⦄, (a, b, c) ∈ t → (a, b, c') ∈ t → c = c'
 
-/-- Predicate on the triangle indices for there to be no accidental triangle.
+/--
+Predicate on the triangle indices for there to be no accidental triangle.
 
 Note that we cheat a bit, since the exact translation of this informal description would have
 `(a', b', c') ∈ t` as a conclusion rather than `a = a' ∨ b = b' ∨ c = c'`. Those conditions are
-equivalent when the explicit triangles are edge-disjoint (which is the case we care about). -/
+equivalent when the explicit triangles are edge-disjoint (which is the case we care about).
+-/
 class NoAccidental (t : Finset (α × β × γ)) : Prop where
   eq_or_eq_or_eq : ∀ ⦃a a' b b' c c'⦄, (a', b, c) ∈ t → (a, b', c) ∈ t → (a, b, c') ∈ t →
     a = a' ∨ b = b' ∨ c = c'
@@ -142,12 +161,12 @@ instance graph.instDecidableRelAdj : DecidableRel (graph t).Adj
 
 /-- This lemma reorders the elements of a triangle in the tripartite graph. It turns a triangle
 `{x, y, z}` into a triangle `{a, b, c}` where `a : α `, `b : β`, `c : γ`. -/
- lemma graph_triple ⦃x y z⦄ :
-  (graph t).Adj x y → (graph t).Adj x z → (graph t).Adj y z → ∃ a b c,
+lemma graph_triple ⦃x y z⦄ :
+    (graph t).Adj x y → (graph t).Adj x z → (graph t).Adj y z → ∃ a b c,
     ({in₀ a, in₁ b, in₂ c} : Finset (α ⊕ β ⊕ γ)) = {x, y, z} ∧ (graph t).Adj (in₀ a) (in₁ b) ∧
       (graph t).Adj (in₀ a) (in₂ c) ∧ (graph t).Adj (in₁ b) (in₂ c) := by
   rintro (_ | _ | _) (_ | _ | _) (_ | _ | _) <;>
-    refine ⟨_, _, _, by ext; simp only [Finset.mem_insert, Finset.mem_singleton]; try tauto,
+    refine ⟨_, _, _, by ext; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto,
       ?_, ?_, ?_⟩ <;> constructor <;> assumption
 
 /-- The map that turns a triangle index into an explicit triangle. -/
@@ -193,8 +212,8 @@ lemma map_toTriangle_disjoint [ExplicitDisjoint t] :
   have := ne_of_apply_ne _ h'
   simp only [Ne, Prod.mk_inj, not_and] at this
   simp only [toTriangle_apply, in₀, in₁, in₂, Set.mem_inter_iff, mem_insert, mem_singleton,
-    mem_coe, and_imp, Sum.forall, or_false, forall_eq, false_or, eq_self_iff_true, imp_true_iff,
-    true_and, and_true, Set.Subsingleton]
+    mem_coe, and_imp, Sum.forall,
+    Set.Subsingleton]
   suffices ¬ (a = x ∧ b = y) ∧ ¬ (a = x ∧ c = z) ∧ ¬ (b = y ∧ c = z) by aesop
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨rfl, rfl⟩

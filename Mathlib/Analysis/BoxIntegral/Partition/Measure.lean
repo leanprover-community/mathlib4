@@ -3,17 +3,19 @@ Copyright (c) 2021 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Analysis.BoxIntegral.Partition.Additive
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.Analysis.BoxIntegral.Partition.Additive
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # Box-additive functions defined by measures
 
 In this file we prove a few simple facts about rectangular boxes, partitions, and measures:
 
-- given a box `I : Box ι`, its coercion to `Set (ι → ℝ)` and `I.Icc` are measurable sets;
-- if `μ` is a locally finite measure, then `(I : Set (ι → ℝ))` and `I.Icc` have finite measure;
-- if `μ` is a locally finite measure, then `fun J ↦ μ.real J` is a box additive function.
+* given a box `I : Box ι`, its coercion to `Set (ι → ℝ)` and `I.Icc` are measurable sets;
+* if `μ` is a locally finite measure, then `(I : Set (ι → ℝ))` and `I.Icc` have finite measure;
+* if `μ` is a locally finite measure, then `fun J ↦ μ.real J` is a box additive function.
 
 For the last statement, we both prove it as a proposition and define a bundled
 `BoxIntegral.BoxAdditiveMap` function.
@@ -22,6 +24,8 @@ For the last statement, we both prove it as a proposition and define a bundled
 
 rectangular box, measure
 -/
+
+@[expose] public section
 
 open Set
 
@@ -43,7 +47,7 @@ theorem measure_Icc_lt_top (μ : Measure (ι → ℝ)) [IsLocallyFiniteMeasure �
   show μ (Icc I.lower I.upper) < ∞ from I.isCompact_Icc.measure_lt_top
 
 theorem measure_coe_lt_top (μ : Measure (ι → ℝ)) [IsLocallyFiniteMeasure μ] : μ I < ∞ :=
-  (measure_mono <| coe_subset_Icc).trans_lt (I.measure_Icc_lt_top μ)
+  (measure_mono coe_subset_Icc).trans_lt (I.measure_Icc_lt_top μ)
 
 section Countable
 
@@ -108,7 +112,7 @@ namespace Box
 
 variable [Fintype ι]
 
--- This is not a `simp` lemma because the left hand side simplifies already.
+-- This is not a `simp` lemma because the left-hand side simplifies already.
 -- See `volume_apply'` for the relevant `simp` lemma.
 theorem volume_apply (I : Box ι) :
     (volume : Measure (ι → ℝ)).toBoxAdditive I = ∏ i, (I.upper i - I.lower i) := by
@@ -123,7 +127,7 @@ theorem volume_apply' (I : Box ι) :
 theorem volume_face_mul {n} (i : Fin (n + 1)) (I : Box (Fin (n + 1))) :
     (∏ j, ((I.face i).upper j - (I.face i).lower j)) * (I.upper i - I.lower i) =
       ∏ j, (I.upper j - I.lower j) := by
-  simp only [face_lower, face_upper, (· ∘ ·), Fin.prod_univ_succAbove _ i, mul_comm]
+  simp only [face_lower, face_upper, Fin.prod_univ_succAbove _ i, mul_comm]
 
 end Box
 
@@ -139,7 +143,7 @@ protected def volume {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] : ι
 theorem volume_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (I : Box ι) (x : E) :
     BoxAdditiveMap.volume I x = (∏ j, (I.upper j - I.lower j)) • x := by
   rw [BoxAdditiveMap.volume, toSMul_apply]
-  exact congr_arg₂ (· • ·) I.volume_apply rfl
+  congrm $I.volume_apply • _
 
 end BoxAdditiveMap
 

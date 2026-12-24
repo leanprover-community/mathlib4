@@ -1,13 +1,13 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
-import Mathlib.CategoryTheory.Limits.FinallySmall
-import Mathlib.CategoryTheory.Limits.Presheaf
+module
+
+public import Mathlib.CategoryTheory.Limits.FinallySmall
+
 import Mathlib.CategoryTheory.Filtered.Small
-import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
-import Mathlib.CategoryTheory.Limits.Preserves.Finite
 import Mathlib.CategoryTheory.Limits.Preserves.Presheaf
 
 /-!
@@ -22,7 +22,7 @@ and finally small. In this way, `CostructuredArrow yoneda A` can be thought of t
 indexing category for the representation of `A` as a small filtered colimit of representable
 presheaves.
 
-## Future work
+## TODO
 
 There are various useful ways to understand natural transformations between ind-objects in terms
 of their presentations.
@@ -37,8 +37,11 @@ as a property of presheaves `C ⥤ Type max v w`. This comes with significant te
 The recommended alternative is to consider ind-objects over `ULiftHom.{w} C` instead.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Chapter 6
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Chapter 6
 -/
+
+@[expose] public section
 
 universe v v' u u'
 
@@ -49,8 +52,8 @@ section NonSmall
 variable {C : Type u} [Category.{v} C]
 
 /-- The data that witnesses that a presheaf `A` is an ind-object. It consists of a small
-    filtered indexing category `I`, a diagram `F : I ⥤ C` and the data for a colimit cocone on
-    `F ⋙ yoneda : I ⥤ Cᵒᵖ ⥤ Type v` with cocone point `A`. -/
+filtered indexing category `I`, a diagram `F : I ⥤ C` and the data for a colimit cocone on
+`F ⋙ yoneda : I ⥤ Cᵒᵖ ⥤ Type v` with cocone point `A`. -/
 structure IndObjectPresentation (A : Cᵒᵖ ⥤ Type v) where
   /-- The indexing category of the filtered colimit presentation -/
   I : Type v
@@ -67,7 +70,7 @@ structure IndObjectPresentation (A : Cᵒᵖ ⥤ Type v) where
 namespace IndObjectPresentation
 
 /-- Alternative constructor for `IndObjectPresentation` taking a cocone instead of its defining
-    natural transformation. -/
+natural transformation. -/
 @[simps]
 def ofCocone {I : Type v} [SmallCategory I] [IsFiltered I] {F : I ⥤ C}
     (c : Cocone (F ⋙ yoneda)) (hc : IsColimit c) : IndObjectPresentation c.pt where
@@ -91,15 +94,19 @@ def cocone : Cocone (P.F ⋙ yoneda) where
 def coconeIsColimit : IsColimit P.cocone :=
   P.isColimit
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `A` and `B` are isomorphic, then an ind-object presentation of `A` can be extended to an
-    ind-object presentation of `B`. -/
-@[simps!]
-noncomputable def extend {A B : Cᵒᵖ ⥤ Type v} (P : IndObjectPresentation A) (η : A ⟶ B) [IsIso η] :
-    IndObjectPresentation B :=
-  .ofCocone (P.cocone.extend η) (P.coconeIsColimit.extendIso (by exact η))
+ind-object presentation of `B`. -/
+@[simps! +dsimpLhs]
+noncomputable def extend {A B : Cᵒᵖ ⥤ Type v} (P : IndObjectPresentation A) (η : A ⟶ B)
+    [IsIso η] : IndObjectPresentation B :=
+  .ofCocone (P.cocone.extend η) (P.coconeIsColimit.extendIso η)
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The canonical comparison functor between the indexing category of the presentation and the
-    comma category `CostructuredArrow yoneda A`. This functor is always final. -/
+comma category `CostructuredArrow yoneda A`. This functor is always final. -/
 @[simps! obj_left obj_right_as obj_hom map_left]
 def toCostructuredArrow : P.I ⥤ CostructuredArrow yoneda A :=
   P.cocone.toCostructuredArrow ⋙ CostructuredArrow.pre _ _ _
@@ -120,7 +127,7 @@ def yoneda (X : C) : IndObjectPresentation (yoneda.obj X) where
 end IndObjectPresentation
 
 /-- A presheaf is called an ind-object if it can be written as a filtered colimit of representable
-    presheaves. -/
+presheaves. -/
 structure IsIndObject (A : Cᵒᵖ ⥤ Type v) : Prop where
   mk' :: nonempty_presentation : Nonempty (IndObjectPresentation A)
 
@@ -138,7 +145,8 @@ variable {A : Cᵒᵖ ⥤ Type v}
 theorem map {A B : Cᵒᵖ ⥤ Type v} (η : A ⟶ B) [IsIso η] : IsIndObject A → IsIndObject B
   | ⟨⟨P⟩⟩ => ⟨⟨P.extend η⟩⟩
 
-theorem iff_of_iso {A B : Cᵒᵖ ⥤ Type v} (η : A ⟶ B) [IsIso η] : IsIndObject A ↔ IsIndObject B :=
+theorem iff_of_iso {A B : Cᵒᵖ ⥤ Type v} (η : A ⟶ B) [IsIso η] :
+    IsIndObject A ↔ IsIndObject B :=
   ⟨.map η, .map (inv η)⟩
 
 instance : ObjectProperty.IsClosedUnderIsomorphisms (IsIndObject (C := C)) where
@@ -161,23 +169,19 @@ open IsFiltered.SmallFilteredIntermediate
 theorem isIndObject_of_isFiltered_of_finallySmall (A : Cᵒᵖ ⥤ Type v)
     [IsFiltered (CostructuredArrow yoneda A)] [FinallySmall.{v} (CostructuredArrow yoneda A)] :
     IsIndObject A := by
-  have h₁ : (factoring (fromFinalModel (CostructuredArrow yoneda A)) ⋙
+  have : (factoring (fromFinalModel (CostructuredArrow yoneda A)) ⋙
       inclusion (fromFinalModel (CostructuredArrow yoneda A))).Final := Functor.final_of_natIso
     (factoringCompInclusion (fromFinalModel <| CostructuredArrow yoneda A)).symm
-  have h₂ : Functor.Final (inclusion (fromFinalModel (CostructuredArrow yoneda A))) :=
+  have : Functor.Final (inclusion (fromFinalModel (CostructuredArrow yoneda A))) :=
     Functor.final_of_comp_full_faithful' (factoring _) (inclusion _)
-  let c := (Presheaf.tautologicalCocone A).whisker
-    (inclusion (fromFinalModel (CostructuredArrow yoneda A)))
-  let hc : IsColimit c := (Functor.Final.isColimitWhiskerEquiv _ _).symm
-    (Presheaf.isColimitTautologicalCocone A)
-  have hq : Nonempty (FinalModel (CostructuredArrow yoneda A)) := Nonempty.map
+  have : Nonempty (FinalModel (CostructuredArrow yoneda A)) := Nonempty.map
     (Functor.Final.lift (fromFinalModel (CostructuredArrow yoneda A))) IsFiltered.nonempty
-  exact ⟨_, inclusion (fromFinalModel _) ⋙ CostructuredArrow.proj yoneda A, c.ι, hc⟩
+  exact ⟨_, inclusion (fromFinalModel _) ⋙ CostructuredArrow.proj yoneda A, _,
+    (Functor.Final.isColimitWhiskerEquiv _ _).symm (denseAtYoneda A)⟩
 
 /-- The recognition theorem for ind-objects: `A : Cᵒᵖ ⥤ Type v` is an ind-object if and only if
-    `CostructuredArrow yoneda A` is filtered and finally `v`-small.
-
-    Theorem 6.1.5 of [Kashiwara2006] -/
+`CostructuredArrow yoneda A` is filtered and finally `v`-small.
+Theorem 6.1.5 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem isIndObject_iff (A : Cᵒᵖ ⥤ Type v) : IsIndObject A ↔
     (IsFiltered (CostructuredArrow yoneda A) ∧ FinallySmall.{v} (CostructuredArrow yoneda A)) :=
   ⟨fun h => ⟨h.isFiltered, h.finallySmall⟩,

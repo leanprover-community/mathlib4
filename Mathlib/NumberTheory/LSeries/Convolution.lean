@@ -3,15 +3,17 @@ Copyright (c) 2024 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll
 -/
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.NumberTheory.ArithmeticFunction
-import Mathlib.NumberTheory.LSeries.Convergence
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Defs
+public import Mathlib.NumberTheory.LSeries.Convergence
+
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Dirichlet convolution of sequences and products of L-series
 
-We define the *Dirichlet convolution* `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
+We define the _Dirichlet convolution_ `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
 semiring `R` by `(f ⍟ g) n = ∑ (k * m = n), f k * g m` when `n ≠ 0` and `(f ⍟ g) 0 = 0`.
 Technically, this is done by transporting the existing definition for `ArithmeticFunction R`;
 see `LSeries.convolution`. We show that these definitions agree (`LSeries.convolution_def`).
@@ -21,12 +23,14 @@ of convergence of the L-series `L f`  and `L g` of `f` and `g`; see `LSeries_con
 and `LSeries_convolution'`.
 -/
 
+@[expose] public section
+
 open scoped LSeries.notation
 
 open Complex LSeries
 
 /-!
-### Dirichlet convolution of two functions
+## Dirichlet convolution of two functions
 -/
 
 open Nat
@@ -52,9 +56,11 @@ lemma ArithmeticFunction.toArithmeticFunction_eq_self {R : Type*} [Zero R]
   ext n
   simp +contextual [toArithmeticFunction]
 
-/-- Dirichlet convolution of two sequences.
+/--
+Dirichlet convolution of two sequences.
 
-We define this in terms of the already existing definition for arithmetic functions. -/
+We define this in terms of the already existing definition for arithmetic functions.
+-/
 noncomputable def LSeries.convolution {R : Type*} [Semiring R] (f g : ℕ → R) : ℕ → R :=
   ⇑(toArithmeticFunction f * toArithmeticFunction g)
 
@@ -74,6 +80,7 @@ lemma ArithmeticFunction.coe_mul {R : Type*} [Semiring R] (f g : ArithmeticFunct
 
 namespace LSeries
 
+set_option backward.isDefEq.respectTransparency false in
 lemma convolution_def {R : Type*} [Semiring R] (f g : ℕ → R) :
     f ⍟ g = fun n ↦ ∑ p ∈ n.divisorsAntidiagonal, f p.1 * g p.2 := by
   ext n
@@ -84,9 +91,8 @@ lemma convolution_def {R : Type*} [Semiring R] (f g : ℕ → R) :
 lemma convolution_map_zero {R : Type*} [Semiring R] (f g : ℕ → R) : (f ⍟ g) 0 = 0 := by
   simp [convolution_def]
 
-
 /-!
-### Multiplication of L-series
+## Multiplication of L-series
 -/
 
 /-- We give an expression of the `LSeries.term` of the convolution of two functions
@@ -100,7 +106,7 @@ lemma term_convolution (f g : ℕ → ℂ) (s : ℂ) (n : ℕ) :
   refine Finset.sum_congr rfl fun p hp ↦ ?_
   have ⟨hp₁, hp₂⟩ := ne_zero_of_mem_divisorsAntidiagonal hp
   rw [term_of_ne_zero hp₁, term_of_ne_zero hp₂, mul_comm_div, div_div, ← mul_div_assoc,
-    ← natCast_mul_natCast_cpow, ← cast_mul, mul_comm p.2, (mem_divisorsAntidiagonal.mp hp).1]
+    ← natCast_mul_cpow, ← cast_mul, mul_comm p.2, (mem_divisorsAntidiagonal.mp hp).1]
 
 open Set in
 /-- We give an expression of the `LSeries.term` of the convolution of two functions
@@ -114,10 +120,10 @@ lemma term_convolution' (f g : ℕ → ℂ) (s : ℂ) :
   rcases eq_or_ne n 0 with rfl | hn
   · -- show that both sides vanish when `n = 0`; this is the hardest part of the proof!
     refine (term_zero ..).trans ?_
-    -- the right hand sum is over the union below, but in each term, one factor is always zero
+    -- the right-hand sum is over the union below, but in each term, one factor is always zero
     have hS : (fun p ↦ p.1 * p.2) ⁻¹' {0} = {0} ×ˢ univ ∪ univ ×ˢ {0} := by
       ext
-      simp [Nat.mul_eq_zero]
+      simp
     have : ∀ p : (fun p : ℕ × ℕ ↦ p.1 * p.2) ⁻¹' {0}, term f s p.val.1 * term g s p.val.2 = 0 := by
       rintro ⟨⟨_, _⟩, hp⟩
       rcases hS ▸ hp with ⟨rfl, -⟩ | ⟨-, rfl⟩ <;> simp
@@ -170,7 +176,7 @@ lemma LSeries.abscissaOfAbsConv_convolution_le (f g : ℕ → ℂ) :
 namespace ArithmeticFunction
 
 /-!
-### Versions for arithmetic functions
+## Versions for arithmetic functions
 -/
 
 /-- The L-series of the (convolution) product of two `ℂ`-valued arithmetic functions `f` and `g`

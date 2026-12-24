@@ -3,9 +3,12 @@ Copyright (c) 2022 Hanting Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison, Hanting Zhang
 -/
-import Mathlib.Tactic.Core
-import Mathlib.Lean.Expr.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Tactic.Core
+public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Data.Fintype.Defs
 
 /-!
 # The `fin_cases` tactic.
@@ -17,6 +20,8 @@ or a hypothesis of the form `h : A`, where `[Fintype A]` is available,
 separate cases for each possible value.
 -/
 
+public meta section
+
 open Lean.Meta
 
 namespace Lean.Elab.Tactic
@@ -26,7 +31,7 @@ return `some α`, otherwise `none`. -/
 def getMemType {m : Type → Type} [Monad m] [MonadError m] (e : Expr) : m (Option Expr) := do
   match e.getAppFnArgs with
   | (``Membership.mem, #[_, type, _, _, _]) =>
-    match type.getAppFnArgs with
+    match type.cleanupAnnotations.getAppFnArgs with
     | (``List, #[α])     => return α
     | (``Multiset, #[α]) => return α
     | (``Finset, #[α])   => return α
@@ -75,11 +80,13 @@ partial def finCasesAt (g : MVarId) (hyp : FVarId) : MetaM (List MVarId) := g.wi
 `h : a ∈ A`, where `A : Finset X`, `A : Multiset X` or `A : List X`.
 
 As an example, in
+
 ```
 example (f : ℕ → Prop) (p : Fin 3) (h0 : f 0) (h1 : f 1) (h2 : f 2) : f p.val := by
   fin_cases p; simp
   all_goals assumption
 ```
+
 after `fin_cases p; simp`, there are three goals, `f 0`, `f 1`, and `f 2`.
 -/
 syntax (name := finCases) "fin_cases " ("*" <|> term,+) (" with " term,+)? : tactic
@@ -90,8 +97,6 @@ With neither actually used in mathlib, they haven't been re-implemented here.
 
 In case someone finds a need for them, and wants to re-implement, the relevant sections of
 the doc-string are preserved here:
-
----
 
 `fin_cases h with l` takes a list of descriptions for the cases of `h`.
 These should be definitionally equal to and in the same order as the
@@ -110,11 +115,13 @@ and will instead produce hypotheses `this : a = ...`.
 These hypotheses can be given a name using `fin_cases a using ha`.
 
 For example,
+
 ```
 example (f : ℕ → Fin 3) : True := by
   let a := f 3
   fin_cases a using ha
 ```
+
 produces three goals with hypotheses
 `ha : a = 0`, `ha : a = 1`, and `ha : a = 2`.
 -/

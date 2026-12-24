@@ -3,8 +3,15 @@ Copyright (c) 2019 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Polynomial.Subring
+
+import Mathlib.Algebra.Ring.Hom.InjSurj
+import Mathlib.RingTheory.Artinian.Algebra
 
 /-!
 # Algebraic elements and integral elements
@@ -31,7 +38,9 @@ is algebraic and that every algebraic element over a field is integral.
   remains transcendental over any algebraic `R`-subalgebra that has no zero divisors.
 -/
 
-assert_not_exists LocalRing
+@[expose] public section
+
+assert_not_exists IsLocalRing
 
 universe u v w
 
@@ -39,9 +48,8 @@ open Polynomial
 
 section zero_ne_one
 
-variable {R : Type u} {S : Type*} {A : Type v} [CommRing R]
-variable [CommRing S] [Ring A] [Algebra R A] [Algebra R S] [Algebra S A]
-variable [IsScalarTower R S A]
+variable {R : Type u} {A : Type v} [CommRing R]
+variable [Ring A] [Algebra R A]
 
 /-- An integral element of an algebra is algebraic. -/
 theorem IsIntegral.isAlgebraic [Nontrivial R] {x : A} : IsIntegral R x → IsAlgebraic R x :=
@@ -83,6 +91,8 @@ theorem Algebra.IsAlgebraic.of_isIntegralClosure (R B C : Type*) [CommRing R] [N
 
 end Field
 
+open scoped nonZeroDivisors
+
 section
 
 variable (K L R : Type*) {A : Type*}
@@ -107,6 +117,18 @@ section Field
 
 variable {K L} [Field K] [Ring A] [Algebra K A]
 
+theorem Transcendental.of_mem_nonZeroDivisors_of_not_isUnit {a : A} (ha : a ∈ A⁰)
+    (hu : ¬ IsUnit a) : Transcendental K a :=
+  fun h ↦ hu (IsArtinianRing.isUnit_of_isIntegral_of_nonZeroDivisor h.isIntegral ha)
+
+theorem Transcendental.of_not_isUnit [IsDomain A] {a : A} (h0 : a ≠ 0) (hu : ¬ IsUnit a) :
+    Transcendental K a :=
+  .of_mem_nonZeroDivisors_of_not_isUnit (mem_nonZeroDivisors_of_ne_zero h0) hu
+
+theorem Transcendental.of_mem_ne_top [IsDomain A] {I : Ideal A} (hI : I ≠ ⊤) {a : A} (h0 : a ≠ 0)
+    (ha : a ∈ I) : Transcendental K a :=
+  .of_not_isUnit h0 fun hu ↦ hI (I.eq_top_of_isUnit_mem ha hu)
+
 /-- If `K` is a field, `r : A` and `f : K[X]`, then `Polynomial.aeval r f` is
 transcendental over `K` if and only if `r` and `f` are both transcendental over `K`.
 See also `Transcendental.aeval_of_transcendental` and `Transcendental.of_aeval`. -/
@@ -115,14 +137,11 @@ theorem transcendental_aeval_iff {r : A} {f : K[X]} :
     Transcendental K (Polynomial.aeval r f) ↔ Transcendental K r ∧ Transcendental K f := by
   refine ⟨fun h ↦ ⟨?_, h.of_aeval⟩, fun ⟨h1, h2⟩ ↦ h1.aeval_of_transcendental h2⟩
   rw [Transcendental] at h ⊢
-  contrapose! h
+  contrapose h
   rw [isAlgebraic_iff_isIntegral] at h ⊢
   exact .of_mem_of_fg _ h.fg_adjoin_singleton _ (aeval_mem_adjoin_singleton _ _)
 
 variable [Field L] [Algebra K L]
-
-theorem AlgHom.bijective [FiniteDimensional K L] (ϕ : L →ₐ[K] L) : Function.Bijective ϕ :=
-  (Algebra.IsAlgebraic.of_finite K L).algHom_bijective ϕ
 
 variable (K L) in
 /-- Bijection between algebra equivalences and algebra homomorphisms -/
@@ -136,13 +155,13 @@ end
 
 variable {R S A : Type*} [CommRing R] [CommRing S] [Ring A]
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
-variable {z : A} {z' : S}
+variable {z : A}
 
 namespace IsAlgebraic
 
 theorem exists_integral_multiple (hz : IsAlgebraic R z) : ∃ y ≠ (0 : R), IsIntegral R (y • z) := by
   by_cases inj : Function.Injective (algebraMap R A); swap
-  · rw [injective_iff_map_eq_zero] at inj; push_neg at inj
+  · rw [injective_iff_map_eq_zero] at inj; push Not at inj
     have ⟨r, eq, ne⟩ := inj
     exact ⟨r, ne, by simpa [← algebraMap_smul A, eq, zero_smul] using isIntegral_zero⟩
   have ⟨p, p_ne_zero, px⟩ := hz
@@ -153,15 +172,12 @@ theorem exists_integral_multiple (hz : IsAlgebraic R z) : ∃ y ≠ (0 : R), IsI
       integralNormalization_aeval_eq_zero px fun _ ↦ (map_eq_zero_iff _ inj).mp⟩
   exact ⟨_, a_ne_zero, Algebra.smul_def a z ▸ x_integral⟩
 
-@[deprecated (since := "2024-11-30")]
-alias _root_.exists_integral_multiple := exists_integral_multiple
-
 variable (R) in
 theorem _root_.Algebra.IsAlgebraic.exists_integral_multiples [NoZeroDivisors R]
     [alg : Algebra.IsAlgebraic R A] (s : Finset A) :
     ∃ y ≠ (0 : R), ∀ z ∈ s, IsIntegral R (y • z) := by
   have := Algebra.IsAlgebraic.nontrivial R A
-  choose r hr int using fun x ↦ (alg.1 x).exists_integral_multiple
+  choose r hr int using fun x ↦ (alg.isAlgebraic x).exists_integral_multiple
   refine ⟨∏ x ∈ s, r x, Finset.prod_ne_zero_iff.mpr fun _ _ ↦ hr _, fun _ h ↦ ?_⟩
   classical rw [← Finset.prod_erase_mul _ _ h, mul_smul]
   exact (int _).smul _
@@ -169,16 +185,15 @@ theorem _root_.Algebra.IsAlgebraic.exists_integral_multiples [NoZeroDivisors R]
 theorem of_smul_isIntegral {y : R} (hy : ¬ IsNilpotent y)
     (h : IsIntegral R (y • z)) : IsAlgebraic R z := by
   have ⟨p, monic, eval0⟩ := h
-  refine ⟨p.comp (C y * X), fun h ↦ ?_, by simpa [aeval_comp, Algebra.smul_def] using eval0⟩
-  apply_fun (coeff · p.natDegree) at h
+  refine ⟨p.comp (C y * X), fun h ↦ ?_, by simpa [aeval_comp, Algebra.smul_def] using! eval0⟩
+  apply_fun (·.coeff p.natDegree) at h
   have hy0 : y ≠ 0 := by rintro rfl; exact hy .zero
   rw [coeff_zero, ← mul_one p.natDegree, ← natDegree_C_mul_X y hy0,
     coeff_comp_degree_mul_degree, monic, one_mul, leadingCoeff_C_mul_X] at h
   · exact hy ⟨_, h⟩
   · rw [natDegree_C_mul_X _ hy0]; rintro ⟨⟩
 
-theorem of_smul {y : R} (hy : y ∈ nonZeroDivisors R)
-    (h : IsAlgebraic R (y • z)) : IsAlgebraic R z :=
+theorem of_smul {y : R} (hy : y ∈ R⁰) (h : IsAlgebraic R (y • z)) : IsAlgebraic R z :=
   have ⟨p, hp, eval0⟩ := h
   ⟨_, mt (comp_C_mul_X_eq_zero_iff hy).mp hp, by simpa [aeval_comp, Algebra.smul_def] using eval0⟩
 
@@ -186,6 +201,32 @@ theorem iff_exists_smul_integral [IsReduced R] :
     IsAlgebraic R z ↔ ∃ y ≠ (0 : R), IsIntegral R (y • z) :=
   ⟨(exists_integral_multiple ·), fun ⟨_, hy, int⟩ ↦
     of_smul_isIntegral (by rwa [isNilpotent_iff_eq_zero]) int⟩
+
+section integralClosure
+
+variable {K : Type*} [CommRing K] [Algebra S K] [Algebra R K] [IsIntegralClosure S R K]
+
+variable (S)
+
+omit [Algebra R S] in
+/-- If `x : K` is algebraic over some ring `R`, then a nonzero `R`-multiple of it is contained
+in the integral closure of `R` in `K`. -/
+lemma exists_smul_eq {x : K} (hx : IsAlgebraic R x) :
+    ∃ (r : R) (s : S), r ≠ 0 ∧ r • x = algebraMap S K s := by
+  obtain ⟨r, hr, h⟩ := hx.exists_integral_multiple
+  obtain ⟨s, hs⟩ := IsIntegralClosure.isIntegral_iff (A := S) |>.mp h
+  exact ⟨r, s, hr, hs.symm⟩
+
+/-- If `x : K` is algebraic over `ℤ`, then a nonzero `ℕ`-multiple of it is contained in the
+integral closure of `ℤ` in `K`. -/
+lemma exists_nsmul_eq [IsIntegralClosure S ℤ K] {x : K} (hx : IsAlgebraic ℤ x) :
+    ∃ (m : ℕ) (s : S), m ≠ 0 ∧ m • x = algebraMap S K s := by
+  obtain ⟨a, s, ha, h⟩ := hx.exists_smul_eq S
+  obtain ⟨n, rfl | rfl⟩ := a.eq_nat_or_neg
+  · exact ⟨n, s, mod_cast ha, mod_cast h⟩
+  · exact ⟨n, -s, by simpa using ha, by simp [← h]⟩
+
+end integralClosure
 
 section restrictScalars
 
@@ -199,41 +240,45 @@ The next theorem may fail if only `R` is assumed to be a domain but `S` is not: 
 However, `XY` is a transcendental element in `A` over `R`, because `∑ᵢ rᵢ(XY)ⁱ = 0` in `S[Y]`
 implies all `rᵢXⁱ = 0` (i.e., `r₀ = 0` and `rᵢX = 0` for `i > 0`) in `S`,
 which implies `rᵢ = 0` in `R`. This example is inspired by the comment
-https://mathoverflow.net/questions/482944/when-do-algebraic-elements-form-a-subalgebra#comment1257632_482944. -/
+{url}`https://mathoverflow.net/questions/482944/when-do-algebraic-elements-form-a-subalgebra#comment1257632_482944`. -/
 
 theorem restrictScalars_of_isIntegral [int : Algebra.IsIntegral R S]
     {a : A} (h : IsAlgebraic S a) : IsAlgebraic R a := by
   by_cases hRS : Function.Injective (algebraMap R S)
   on_goal 2 => exact (Algebra.isAlgebraic_of_not_injective
-    fun h ↦ hRS <| .of_comp (IsScalarTower.algebraMap_eq R S A ▸ h)).1 _
+    fun h ↦ hRS <| .of_comp (IsScalarTower.algebraMap_eq R S A ▸ h)).isAlgebraic _
   have := hRS.noZeroDivisors _ (map_zero _) (map_mul _)
   have ⟨s, hs, int_s⟩ := h.exists_integral_multiple
   cases subsingleton_or_nontrivial R
   · have := Module.subsingleton R S
     exact (is_transcendental_of_subsingleton _ _ h).elim
-  have ⟨r, hr, _, e⟩ := (int.1 s).isAlgebraic.exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero hs)
+  have ⟨r, hr, _, e⟩ :=
+    (int.isIntegral s).isAlgebraic.exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero hs)
   refine .of_smul_isIntegral (y := r) (by rwa [isNilpotent_iff_eq_zero]) ?_
   rw [Algebra.smul_def, IsScalarTower.algebraMap_apply R S,
     e, ← Algebra.smul_def, mul_comm, mul_smul]
   exact isIntegral_trans _ (int_s.smul _)
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem restrictScalars [Algebra.IsAlgebraic R S]
     {a : A} (h : IsAlgebraic S a) : IsAlgebraic R a := by
   have ⟨p, hp, eval0⟩ := h
   by_cases hRS : Function.Injective (algebraMap R S)
   on_goal 2 => exact (Algebra.isAlgebraic_of_not_injective
-    fun h ↦ hRS <| .of_comp (IsScalarTower.algebraMap_eq R S A ▸ h)).1 _
-  have := hRS.noZeroDivisors _ (map_zero _) (map_mul _)
+    fun h ↦ hRS <| .of_comp (IsScalarTower.algebraMap_eq R S A ▸ h)).isAlgebraic _
+  rw [← faithfulSMul_iff_algebraMap_injective] at hRS
+  have := NoZeroDivisors.of_faithfulSMul R S
+  have := Algebra.nontrivial_of_isAlgebraic R S
+  have : IsDomain R := NoZeroDivisors.to_isDomain _
   classical
-  have ⟨r, hr, int⟩ := Algebra.IsAlgebraic.exists_integral_multiples R (p.support.image (coeff p))
+  have ⟨r, hr, int⟩ := Algebra.IsAlgebraic.exists_integral_multiples R (p.support.image p.coeff)
   let p := (r • p).toSubring (integralClosure R S).toSubring fun s hs ↦ by
     obtain ⟨n, hn, rfl⟩ := mem_coeffs_iff.mp hs
     exact int _ (Finset.mem_image_of_mem _ <| support_smul _ _ hn)
   have : IsAlgebraic (integralClosure R S) a := by
     refine ⟨p, ?_, ?_⟩
-    · have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hRS
-      simpa only [← Polynomial.map_ne_zero_iff (f := Subring.subtype _) Subtype.val_injective,
-        p, map_toSubring, smul_ne_zero_iff] using And.intro hr hp
+    · simpa only [← Polynomial.map_ne_zero_iff (f := Subring.subtype _) (p := p)
+        Subtype.val_injective, p, map_toSubring, smul_ne_zero_iff] using And.intro hr hp
     rw [← eval_map_algebraMap, Subalgebra.algebraMap_eq, ← map_map, ← Subalgebra.toSubring_subtype,
       map_toSubring, eval_map_algebraMap, ← AlgHom.restrictScalars_apply R,
       map_smul, AlgHom.restrictScalars_apply, eval0, smul_zero]
@@ -249,9 +294,10 @@ theorem _root_.IsIntegral.trans_isAlgebraic [alg : Algebra.IsAlgebraic R S]
 
 end restrictScalars
 
-variable [nzd : NoZeroDivisors R] {a b : S} (ha : IsAlgebraic R a) (hb : IsAlgebraic R b)
+section Ring
+
+variable (s : S) {a : A} (ha : IsAlgebraic R a)
 include ha
-omit nzd
 
 protected lemma neg : IsAlgebraic R (-a) :=
   have ⟨p, h, eval0⟩ := ha
@@ -267,7 +313,21 @@ protected lemma nsmul (n : ℕ) : IsAlgebraic R (n • a) :=
 protected lemma zsmul (n : ℤ) : IsAlgebraic R (n • a) :=
   Int.cast_smul_eq_zsmul R n a ▸ ha.smul _
 
-include hb nzd
+omit [Algebra S A] [IsScalarTower R S A] in
+lemma tmul [FaithfulSMul R S] : IsAlgebraic S (s ⊗ₜ[R] a) := by
+  rw [← mul_one s, ← smul_eq_mul, ← TensorProduct.smul_tmul']
+  have ⟨p, h, eval0⟩ := ha
+  refine .smul ⟨p.map (algebraMap R S),
+    (Polynomial.map_ne_zero_iff <| FaithfulSMul.algebraMap_injective ..).mpr h, ?_⟩ _
+  rw [← Algebra.TensorProduct.includeRight_apply, ← AlgHom.coe_toRingHom (A := A),
+    ← map_aeval_eq_aeval_map (by ext; simp), eval0, map_zero]
+
+end Ring
+
+section CommRing
+
+variable [NoZeroDivisors R] {a b : S} (ha : IsAlgebraic R a) (hb : IsAlgebraic R b)
+include ha hb
 
 protected lemma mul : IsAlgebraic R (a * b) := by
   have ⟨ra, a0, int_a⟩ := ha.exists_integral_multiple
@@ -291,6 +351,8 @@ protected lemma pow (n : ℕ) : IsAlgebraic R (a ^ n) :=
   have := ha.nontrivial
   n.rec (pow_zero a ▸ isAlgebraic_one) fun _ h ↦ pow_succ a _ ▸ h.mul ha
 
+end CommRing
+
 end IsAlgebraic
 
 namespace Algebra
@@ -300,17 +362,15 @@ variable (R S A) [NoZeroDivisors S]
 /-- Transitivity of algebraicity for algebras over domains. -/
 @[stacks 09GJ] theorem IsAlgebraic.trans [Algebra.IsAlgebraic R S] [alg : Algebra.IsAlgebraic S A] :
     Algebra.IsAlgebraic R A :=
-  ⟨fun _ ↦ (alg.1 _).restrictScalars _⟩
-
-@[deprecated (since := "2025-02-08")] alias IsAlgebraic.trans' := IsAlgebraic.trans
+  ⟨fun _ ↦ (alg.isAlgebraic _).restrictScalars _⟩
 
 theorem IsIntegral.trans_isAlgebraic [Algebra.IsIntegral R S] [alg : Algebra.IsAlgebraic S A] :
     Algebra.IsAlgebraic R A :=
-  ⟨fun _ ↦ (alg.1 _).restrictScalars_of_isIntegral _⟩
+  ⟨fun _ ↦ (alg.isAlgebraic _).restrictScalars_of_isIntegral _⟩
 
 theorem IsAlgebraic.trans_isIntegral [Algebra.IsAlgebraic R S] [int : Algebra.IsIntegral S A] :
     Algebra.IsAlgebraic R A :=
-  ⟨fun _ ↦ (int.1 _).trans_isAlgebraic _⟩
+  ⟨fun _ ↦ (int.isIntegral _).trans_isAlgebraic _⟩
 
 variable {A}
 
@@ -331,8 +391,8 @@ theorem IsAlgebraic.isAlgebraic_iff_top [Algebra.IsAlgebraic R S]
   simp_rw [Algebra.isAlgebraic_def, Algebra.IsAlgebraic.isAlgebraic_iff R S]
 
 theorem IsAlgebraic.isAlgebraic_iff_bot [Algebra.IsAlgebraic S A] [FaithfulSMul S A] :
-    Algebra.IsAlgebraic R S ↔ Algebra.IsAlgebraic R A :=
-  ⟨fun _ ↦ .trans R S A, fun _ ↦ .tower_bot_of_injective (FaithfulSMul.algebraMap_injective S A)⟩
+    Algebra.IsAlgebraic R A ↔ Algebra.IsAlgebraic R S :=
+  ⟨fun _ ↦ .tower_bot_of_injective (FaithfulSMul.algebraMap_injective S A), fun _ ↦ .trans R S A⟩
 
 end Algebra
 
@@ -340,7 +400,7 @@ variable (R S)
 /-- If `R` is a domain and `S` is an arbitrary `R`-algebra, then the elements of `S`
 that are algebraic over `R` form a subalgebra. -/
 def Subalgebra.algebraicClosure [IsDomain R] : Subalgebra R S where
-  carrier := {s | _root_.IsAlgebraic R s}
+  carrier := {s | IsAlgebraic R s}
   mul_mem' ha hb := ha.mul hb
   add_mem' ha hb := ha.add hb
   algebraMap_mem' := isAlgebraic_algebraMap
@@ -373,15 +433,15 @@ theorem Algebra.isAlgebraic_adjoin_of_nonempty [NoZeroDivisors R] {s : Set S} (h
     isAlgebraic_adjoin_iff.mpr h⟩
 
 /-- In an algebra generated by a single algebraic element over a domain `R`, every element is
-algebraic. This may fail when `R` is not a domain: see https://mathoverflow.net/a/132192/ for
+algebraic. This may fail when `R` is not a domain: see {url}`https://mathoverflow.net/a/132192/` for
 an example. -/
 theorem Algebra.isAlgebraic_adjoin_singleton_iff [NoZeroDivisors R] {s : S} :
     (adjoin R {s}).IsAlgebraic ↔ IsAlgebraic R s :=
   (isAlgebraic_adjoin_of_nonempty <| Set.singleton_nonempty s).trans forall_eq
 
-theorem IsAlgebraic.of_mul [NoZeroDivisors R] {y z : S} (hy : y ∈ nonZeroDivisors S)
+theorem IsAlgebraic.of_mul [NoZeroDivisors R] {y z : S} (hy : y ∈ S⁰)
     (alg_y : IsAlgebraic R y) (alg_yz : IsAlgebraic R (y * z)) : IsAlgebraic R z := by
-  have ⟨t, ht, r, hr, eq⟩ := alg_y.exists_nonzero_eq_adjoin_mul hy
+  have ⟨t, ht, r, hr, eq⟩ := alg_y.exists_ne_zero_eq_adjoin_mul hy
   have := alg_yz.mul (Algebra.isAlgebraic_adjoin_singleton_iff.mpr alg_y _ ht)
   rw [mul_right_comm, eq, ← Algebra.smul_def] at this
   exact this.of_smul (mem_nonZeroDivisors_of_ne_zero hr)
@@ -453,3 +513,209 @@ protected theorem IsAlgebraic.transcendental_iff [Algebra.IsAlgebraic R S] :
   ⟨(·.extendScalars _), (·.restrictScalars (FaithfulSMul.algebraMap_injective R S))⟩
 
 end Algebra
+
+namespace Algebra.IsAlgebraic
+
+section IsFractionRing
+
+variable (R S) (R' S' : Type*) [CommRing S'] [FaithfulSMul R S] [alg : Algebra.IsAlgebraic R S]
+  [NoZeroDivisors S] [Algebra S S'] [IsFractionRing S S']
+
+instance : IsLocalization (algebraMapSubmonoid S R⁰) S' :=
+  have := (FaithfulSMul.algebraMap_injective R S).noZeroDivisors _ (map_zero _) (map_mul _)
+  (IsLocalization.iff_of_le_of_exists_dvd _ S⁰
+    (map_le_nonZeroDivisors_of_injective _ (FaithfulSMul.algebraMap_injective ..) le_rfl)
+    fun s hs ↦ have ⟨r, ne, eq⟩ := (alg.isAlgebraic s).exists_ne_zero_dvd hs
+    ⟨_, ⟨r, mem_nonZeroDivisors_of_ne_zero ne, rfl⟩, eq⟩).mpr inferInstance
+
+variable [Algebra R S'] [IsScalarTower R S S']
+
+instance : IsLocalizedModule R⁰ (IsScalarTower.toAlgHom R S S').toLinearMap :=
+  isLocalizedModule_iff_isLocalization.mpr inferInstance
+
+variable [CommRing R'] [Algebra R R'] [IsFractionRing R R']
+
+theorem isBaseChange_of_isFractionRing [Module R' S'] [IsScalarTower R R' S'] :
+    IsBaseChange R' (IsScalarTower.toAlgHom R S S').toLinearMap :=
+  (isLocalizedModule_iff_isBaseChange R⁰ ..).mp inferInstance
+
+variable [Algebra R' S'] [IsScalarTower R R' S']
+
+instance : IsPushout R R' S S' := (isPushout_iff ..).mpr <| isBaseChange_of_isFractionRing ..
+instance : IsPushout R S R' S' := .symm inferInstance
+
+end IsFractionRing
+
+variable (R) (R' : Type*) (S : Type u) [CommRing R'] [CommRing S] [Algebra R S]
+  [Algebra R R'] [IsFractionRing R R'] [FaithfulSMul R S] [Algebra.IsAlgebraic R S]
+
+section
+
+variable [NoZeroDivisors S] (S' : Type v) [CommRing S'] [Algebra R S'] [Algebra S S'] [Module R' S']
+  [IsScalarTower R R' S'] [IsScalarTower R S S'] [IsFractionRing S S']
+
+theorem lift_rank_of_isFractionRing :
+    Cardinal.lift.{u} (Module.rank R' S') = Cardinal.lift.{v} (Module.rank R S) := by
+  rw [IsLocalization.rank_eq R' R⁰ le_rfl,
+    IsLocalizedModule.lift_rank_eq R⁰ (IsScalarTower.toAlgHom R S S').toLinearMap le_rfl]
+
+@[deprecated (since := "2026-07-13")] alias finrank_of_isFractionRing := IsFractionRing.finrank_eq
+
+theorem rank_of_isFractionRing (S' : Type u) [CommRing S'] [Algebra R S'] [Algebra S S']
+    [Module R' S'] [IsScalarTower R R' S'] [IsScalarTower R S S'] [IsFractionRing S S'] :
+    Module.rank R' S' = Module.rank R S := by
+  simpa using lift_rank_of_isFractionRing R R' S S'
+
+end
+
+attribute [local instance] FractionRing.liftAlgebra in
+theorem rank_fractionRing [IsDomain S] :
+    Module.rank (FractionRing R) (FractionRing S) = Module.rank R S :=
+  rank_of_isFractionRing ..
+
+end Algebra.IsAlgebraic
+
+attribute [local instance] FractionRing.liftAlgebra in
+/-- Tower law for `Module.finrank` in a tower of domains `R → S → T`. This is a variant of
+`Module.finrank_mul_finrank` that assumes the rings are domains instead of the modules being
+free. -/
+@[deprecated
+  "Use the more general theorem `Module.IsTorsionFree.finrank_mul_finrank` instead.
+  (Note that this theorem's hypotheses imply `IsDomain S`, and hence `NoZeroDivisors S`, via
+  `IsDomain.of_faithfulSMul S T`.)"
+  +typeChanged (since := "2026-09-20")]
+theorem Module.finrank_mul_finrank' (T : Type*) [CommRing T] [IsDomain T]
+    [Algebra S T] [Algebra R T] [IsScalarTower R S T] [FaithfulSMul S T] :
+    Module.finrank R S * Module.finrank S T = Module.finrank R T := by
+  by_cases h : FaithfulSMul R S
+  · have : FaithfulSMul R T := .trans R S T
+    have : IsDomain R := (FaithfulSMul.algebraMap_injective R T).isDomain
+    have : IsDomain S := (FaithfulSMul.algebraMap_injective S T).isDomain
+    rw [← IsFractionRing.finrank_eq R (FractionRing R) S (FractionRing S),
+      ← IsFractionRing.finrank_eq S (FractionRing S) T (FractionRing T),
+      ← IsFractionRing.finrank_eq R (FractionRing R) T (FractionRing T),
+      Module.finrank_mul_finrank (FractionRing R) (FractionRing S) (FractionRing T)]
+  · rw [Module.finrank_eq_zero_of_not_faithfulSMul h, zero_mul,
+      Module.finrank_eq_zero_of_not_faithfulSMul]
+    exact fun _ ↦ h (FaithfulSMul.tower_bot R S T)
+
+section Polynomial
+
+attribute [local instance] Polynomial.algebra MvPolynomial.algebraMvPolynomial
+
+section
+
+variable (R S) [NoZeroDivisors R]
+
+-- TODO: `PolynomialModule` version
+theorem rank_polynomial_polynomial : Module.rank R[X] S[X] = Module.rank R S :=
+  ((Algebra.isPushout_iff ..).mp inferInstance).rank_eq
+
+theorem rank_mvPolynomial_mvPolynomial (σ : Type u) :
+    Module.rank (MvPolynomial σ R) (MvPolynomial σ S) = Cardinal.lift.{u} (Module.rank R S) := by
+  have := Algebra.isPushout_iff R (MvPolynomial σ R) S (MvPolynomial σ S)
+    |>.mp inferInstance |>.lift_rank_eq
+  rwa [Cardinal.lift_id', Cardinal.lift_umax] at this
+
+end
+
+variable [alg : Algebra.IsAlgebraic R S]
+
+section Pushout
+
+variable (R S) (R' : Type*) [CommRing R'] [Algebra R R'] [NoZeroDivisors R'] [FaithfulSMul R R']
+
+open TensorProduct in
+instance Algebra.IsAlgebraic.tensorProduct : Algebra.IsAlgebraic R' (R' ⊗[R] S) where
+  isAlgebraic p :=
+    have := IsAlgebraic.nontrivial R S
+    have := (FaithfulSMul.algebraMap_injective R R').nontrivial
+    p.inductionOn (fun _ s ↦ .tmul _ <| alg.isAlgebraic s) (fun _ _ ↦ .add)
+
+variable (S' : Type*) [CommRing S'] [Algebra R S'] [Algebra S S'] [Algebra R' S']
+  [IsScalarTower R R' S'] [IsScalarTower R S S']
+
+theorem Algebra.IsPushout.isAlgebraic' [IsPushout R R' S S'] : Algebra.IsAlgebraic R' S' :=
+  (equiv R R' S S').isAlgebraic
+
+theorem Algebra.IsPushout.isAlgebraic [h : IsPushout R S R' S'] : Algebra.IsAlgebraic R' S' :=
+  have := h.symm; (equiv R R' S S').isAlgebraic
+
+end Pushout
+
+instance [NoZeroDivisors R] : Algebra.IsAlgebraic R[X] S[X] := Algebra.IsPushout.isAlgebraic R S ..
+
+instance [NoZeroDivisors S] : Algebra.IsAlgebraic R[X] S[X] := by
+  by_cases h : Function.Injective (algebraMap R S)
+  · have := h.noZeroDivisors _ (map_zero _) (map_mul _); infer_instance
+  rw [← Polynomial.map_injective_iff] at h
+  exact Algebra.isAlgebraic_of_not_injective h
+
+theorem Polynomial.exists_dvd_map_of_isAlgebraic [NoZeroDivisors S] {f : S[X]} (hf : f ≠ 0) :
+    ∃ g : R[X], g ≠ 0 ∧ f ∣ g.map (algebraMap R S) :=
+  (Algebra.IsAlgebraic.isAlgebraic f).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero hf)
+
+instance {σ} [NoZeroDivisors R] : Algebra.IsAlgebraic (MvPolynomial σ R) (MvPolynomial σ S) :=
+  Algebra.IsPushout.isAlgebraic R S ..
+
+instance {σ} [NoZeroDivisors S] : Algebra.IsAlgebraic (MvPolynomial σ R) (MvPolynomial σ S) := by
+  by_cases h : Function.Injective (algebraMap R S)
+  · have := h.noZeroDivisors _ (map_zero _) (map_mul _); infer_instance
+  rw [← MvPolynomial.map_injective_iff] at h
+  exact Algebra.isAlgebraic_of_not_injective h
+
+theorem MvPolynomial.exists_dvd_map_of_isAlgebraic {σ}
+    [NoZeroDivisors S] {f : MvPolynomial σ S} (hf : f ≠ 0) :
+    ∃ g : MvPolynomial σ R, g ≠ 0 ∧ f ∣ g.map (algebraMap R S) :=
+  (Algebra.IsAlgebraic.isAlgebraic f).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero hf)
+
+variable [IsDomain S] [FaithfulSMul R S]
+
+attribute [local instance] FractionRing.liftAlgebra
+
+instance : Algebra.IsPushout R (FractionRing R[X]) S (FractionRing S[X]) :=
+  (Algebra.IsPushout.comp_iff _ R[X] _ S[X]).mpr inferInstance
+
+instance : Algebra.IsPushout R S (FractionRing R[X]) (FractionRing S[X]) := .symm inferInstance
+
+instance {σ : Type*} :
+    Algebra.IsPushout R (FractionRing (MvPolynomial σ R)) S (FractionRing (MvPolynomial σ S)) :=
+  (Algebra.IsPushout.comp_iff _ (MvPolynomial σ R) _ (MvPolynomial σ S)).mpr inferInstance
+
+instance {σ : Type*} :
+    Algebra.IsPushout R S (FractionRing (MvPolynomial σ R)) (FractionRing (MvPolynomial σ S)) :=
+  .symm inferInstance
+
+namespace Algebra.IsAlgebraic
+
+@[stacks 0G1M] theorem rank_fractionRing_polynomial :
+    Module.rank (FractionRing R[X]) (FractionRing S[X]) = Module.rank R S := by
+  have := IsDomain.of_faithfulSMul R S
+  rw [rank_fractionRing, rank_polynomial_polynomial]
+
+open Cardinal in
+@[stacks 0G1M] theorem rank_fractionRing_mvPolynomial (σ : Type u) :
+    Module.rank (FractionRing (MvPolynomial σ R)) (FractionRing (MvPolynomial σ S)) =
+    lift.{u} (Module.rank R S) := by
+  have := IsDomain.of_faithfulSMul R S
+  rw [rank_fractionRing, rank_mvPolynomial_mvPolynomial]
+
+end Algebra.IsAlgebraic
+
+end Polynomial
+
+section FractionRing
+
+open Algebra Module
+open scoped nonZeroDivisors
+
+attribute [local instance] FractionRing.liftAlgebra
+
+instance [IsDomain R] [IsDomain S] [IsTorsionFree R S] [Module.Finite R S] :
+    FiniteDimensional (FractionRing R) (FractionRing S) := by
+  obtain ⟨_, s, hs⟩ := Module.Finite.exists_fin (R := R) (M := S)
+  exact Module.finite_def.mpr <|
+    (span_eq_top_localization_localization (FractionRing R) R⁰ (FractionRing S) hs) ▸
+      Submodule.fg_span (Set.toFinite _)
+
+end FractionRing

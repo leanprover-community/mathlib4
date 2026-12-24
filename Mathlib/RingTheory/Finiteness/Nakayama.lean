@@ -3,8 +3,10 @@ Copyright (c) 2020 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Ideal.Operations
+module
+
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.RingTheory.Ideal.Operations
 
 /-!
 # Nakayama's lemma
@@ -14,8 +16,9 @@ import Mathlib.RingTheory.Ideal.Operations
 * `exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul` is Nakayama's lemma, in the following form:
   if N is a finitely generated submodule of an ambient R-module M and I is an ideal of R
   such that N ⊆ IN, then there exists r ∈ 1 + I such that rN = 0.
-
 -/
+
+public section
 
 namespace Submodule
 

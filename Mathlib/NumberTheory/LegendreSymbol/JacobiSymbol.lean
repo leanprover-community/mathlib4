@@ -3,7 +3,9 @@ Copyright (c) 2022 Michael Stoll. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Stoll, Thomas Zhu, Mario Carneiro
 -/
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # The Jacobi Symbol
@@ -24,56 +26,50 @@ this implies in particular that `jacobiSym a 0 = 1` for all `a`.
 We prove the main properties of the Jacobi symbol, including the following.
 
 * Multiplicativity in both arguments (`jacobiSym.mul_left`, `jacobiSym.mul_right`)
-
 * The value of the symbol is `1` or `-1` when the arguments are coprime
   (`jacobiSym.eq_one_or_neg_one`)
-
 * The symbol vanishes if and only if `b ≠ 0` and the arguments are not coprime
   (`jacobiSym.eq_zero_iff_not_coprime`)
-
 * If the symbol has the value `-1`, then `a : ZMod b` is not a square
   (`ZMod.nonsquare_of_jacobiSym_eq_neg_one`); the converse holds when `b = p` is a prime
   (`ZMod.nonsquare_iff_jacobiSym_eq_neg_one`); in particular, in this case `a` is a
   square mod `p` when the symbol has the value `1` (`ZMod.isSquare_of_jacobiSym_eq_one`).
-
 * Quadratic reciprocity (`jacobiSym.quadratic_reciprocity`,
   `jacobiSym.quadratic_reciprocity_one_mod_four`,
   `jacobiSym.quadratic_reciprocity_three_mod_four`)
-
 * The supplementary laws for `a = -1`, `a = 2`, `a = -2` (`jacobiSym.at_neg_one`,
   `jacobiSym.at_two`, `jacobiSym.at_neg_two`)
-
 * The symbol depends on `a` only via its residue class mod `b` (`jacobiSym.mod_left`)
   and on `b` only via its residue class mod `4*a` (`jacobiSym.mod_right`)
-
 * A `csimp` rule for `jacobiSym` and `legendreSym` that evaluates `J(a | b)` efficiently by
   reducing to the case `0 ≤ a < b` and `a`, `b` odd, and then swaps `a`, `b` and recurses using
   quadratic reciprocity.
 
-## Notations
+## Notation
 
 We define the notation `J(a | b)` for `jacobiSym a b`, localized to `NumberTheorySymbols`.
 
 ## Tags
+
 Jacobi symbol, quadratic reciprocity
 -/
 
+@[expose] public section
 
 section Jacobi
 
 /-!
 ### Definition of the Jacobi symbol
 
-We define the Jacobi symbol $\Bigl(\frac{a}{b}\Bigr)$ for integers `a` and natural numbers `b`
-as the product of the Legendre symbols $\Bigl(\frac{a}{p}\Bigr)$, where `p` runs through the
+We define the Jacobi symbol $`\Bigl(\frac{a}{b}\Bigr)` for integers `a` and natural numbers `b`
+as the product of the Legendre symbols $`\Bigl(\frac{a}{p}\Bigr)`, where `p` runs through the
 prime divisors (with multiplicity) of `b`, as provided by `b.factors`. This agrees with the
 Jacobi symbol when `b` is odd and gives less meaningful values when it is not (e.g., the symbol
 is `1` when `b = 0`). This is called `jacobiSym a b`.
 
-We define localized notation (locale `NumberTheorySymbols`) `J(a | b)` for the Jacobi
+We define localized notation (scope `NumberTheorySymbols`) `J(a | b)` for the Jacobi
 symbol `jacobiSym a b`.
 -/
-
 
 open Nat ZMod
 
@@ -87,12 +83,11 @@ def jacobiSym (a : ℤ) (b : ℕ) : ℤ :=
 @[inherit_doc]
 scoped[NumberTheorySymbols] notation "J(" a " | " b ")" => jacobiSym a b
 
-open NumberTheorySymbols
+open scoped NumberTheorySymbols
 
 /-!
 ### Properties of the Jacobi symbol
 -/
-
 
 namespace jacobiSym
 
@@ -110,7 +105,7 @@ theorem one_right (a : ℤ) : J(a | 1) = 1 := by
 is the same as the Jacobi symbol `J(a | p)`. -/
 theorem legendreSym.to_jacobiSym (p : ℕ) [fp : Fact p.Prime] (a : ℤ) :
     legendreSym p a = J(a | p) := by
-  simp only [jacobiSym, primeFactorsList_prime fp.1, List.prod_cons, List.prod_nil, mul_one,
+  simp only [jacobiSym, primeFactorsList_prime fp.out, List.prod_cons, List.prod_nil, mul_one,
     List.pmap]
 
 /-- The Jacobi symbol is multiplicative in its second argument. -/
@@ -136,7 +131,7 @@ theorem trichotomy (a : ℤ) (b : ℕ) : J(a | b) = 0 ∨ J(a | b) = 1 ∨ J(a |
       (by
         intro _ ha'
         rcases List.mem_pmap.mp ha' with ⟨p, hp, rfl⟩
-        haveI : Fact p.Prime := ⟨prime_of_mem_primeFactorsList hp⟩
+        have : Fact p.Prime := ⟨prime_of_mem_primeFactorsList hp⟩
         exact quadraticChar_isQuadratic (ZMod p) a)
 
 /-- The symbol `J(1 | b)` has the value `1`. -/
@@ -148,10 +143,10 @@ theorem one_left (b : ℕ) : J(1 | b) = 1 :=
 
 /-- The Jacobi symbol is multiplicative in its first argument. -/
 theorem mul_left (a₁ a₂ : ℤ) (b : ℕ) : J(a₁ * a₂ | b) = J(a₁ | b) * J(a₂ | b) := by
-  simp_rw [jacobiSym, List.pmap_eq_map_attach, legendreSym.mul _ _ _]
-  exact List.prod_map_mul (α := ℤ) (l := (primeFactorsList b).attach)
-    (f := fun x ↦ @legendreSym x {out := prime_of_mem_primeFactorsList x.2} a₁)
-    (g := fun x ↦ @legendreSym x {out := prime_of_mem_primeFactorsList x.2} a₂)
+  simp_rw [jacobiSym, List.pmap_eq_map_attach, legendreSym.mul]
+  exact List.prod_map_mul (l := (primeFactorsList b).attach)
+    (f := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.property } a₁)
+    (g := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.property } a₂)
 
 /-- The symbol `J(a | b)` vanishes iff `a` and `b` are not coprime (assuming `b ≠ 0`). -/
 theorem eq_zero_iff_not_coprime {a : ℤ} {b : ℕ} [NeZero b] : J(a | b) = 0 ↔ a.gcd b ≠ 1 :=
@@ -209,13 +204,11 @@ theorem sq_one' {a : ℤ} {b : ℕ} (h : a.gcd b = 1) : J(a ^ 2 | b) = 1 := by r
 
 /-- The symbol `J(a | b)` depends only on `a` mod `b`. -/
 theorem mod_left (a : ℤ) (b : ℕ) : J(a | b) = J(a % b | b) :=
-  congr_arg List.prod <|
-    List.pmap_congr_left _
-      (by
+  congr(List.prod $(List.pmap_congr_left _ (by
         rintro p hp _ h₂
         conv_rhs =>
           rw [legendreSym.mod, Int.emod_emod_of_dvd _ (Int.natCast_dvd_natCast.2 <|
-            dvd_of_mem_primeFactorsList hp), ← legendreSym.mod])
+            dvd_of_mem_primeFactorsList hp), ← legendreSym.mod])))
 
 /-- The symbol `J(a | b)` depends only on `a` mod `b`. -/
 theorem mod_left' {a₁ a₂ : ℤ} {b : ℕ} (h : a₁ % b = a₂ % b) : J(a₁ | b) = J(a₂ | b) := by
@@ -270,7 +263,7 @@ open jacobiSym
 theorem nonsquare_of_jacobiSym_eq_neg_one {a : ℤ} {b : ℕ} (h : J(a | b) = -1) :
     ¬IsSquare (a : ZMod b) := fun ⟨r, ha⟩ => by
   rw [← r.coe_valMinAbs, ← Int.cast_mul, intCast_eq_intCast_iff', ← sq] at ha
-  apply (by norm_num : ¬(0 : ℤ) ≤ -1)
+  apply (by simp : ¬(0 : ℤ) ≤ -1)
   rw [← h, mod_left, ha, ← mod_left, pow_left]
   apply sq_nonneg
 
@@ -290,7 +283,6 @@ end ZMod
 /-!
 ### Values at `-1`, `2` and `-2`
 -/
-
 
 namespace jacobiSym
 
@@ -332,23 +324,25 @@ theorem div_four_left {a : ℤ} {b : ℕ} (ha4 : a % 4 = 0) (hb2 : b % 2 = 1) :
   rw [Int.mul_ediv_cancel_left _ (by decide), jacobiSym.mul_left,
     (by decide : (4 : ℤ) = (2 : ℕ) ^ 2), jacobiSym.sq_one' this, one_mul]
 
+/-- If `b` is odd, then `J(4 | b) = 1`. -/
+theorem at_four {b : ℕ} (hb : Odd b) : J(4 | b) = 1 := by
+  have : J((4 : ℤ) | b) = J((4 : ℤ) / 4 | b) :=
+    (div_four_left (by decide) (Nat.odd_iff.mp hb)).symm
+  simpa [one_left]
+
 theorem even_odd {a : ℤ} {b : ℕ} (ha2 : a % 2 = 0) (hb2 : b % 2 = 1) :
     (if b % 8 = 3 ∨ b % 8 = 5 then -J(a / 2 | b) else J(a / 2 | b)) = J(a | b) := by
   obtain ⟨a, rfl⟩ := Int.dvd_of_emod_eq_zero ha2
   rw [Int.mul_ediv_cancel_left _ (by decide), jacobiSym.mul_left,
     jacobiSym.at_two (Nat.odd_iff.mpr hb2), ZMod.χ₈_nat_eq_if_mod_eight,
-    if_neg (Nat.mod_two_ne_zero.mpr hb2)]
-  have := Nat.mod_lt b (by decide : 0 < 8)
-  interval_cases h : b % 8 <;> simp_all <;>
-  · have := hb2 ▸ h ▸ Nat.mod_mod_of_dvd b (by decide : 2 ∣ 8)
-    simp_all
+    ite_eq_right (Nat.mod_two_ne_zero.mpr hb2)]
+  grind
 
 end jacobiSym
 
 /-!
 ### Quadratic Reciprocity
 -/
-
 
 /-- The bi-multiplicative map giving the sign in the Law of Quadratic Reciprocity -/
 def qrSign (m n : ℕ) : ℤ :=
@@ -398,7 +392,7 @@ namespace jacobiSym
 /-- The **Law of Quadratic Reciprocity for the Jacobi symbol**, version with `qrSign` -/
 theorem quadratic_reciprocity' {a b : ℕ} (ha : Odd a) (hb : Odd b) :
     J(a | b) = qrSign b a * J(b | a) := by
-  -- define the right hand side for fixed `a` as a `ℕ →* ℤ`
+  -- define the right-hand side for fixed `a` as a `ℕ →* ℤ`
   let rhs : ℕ → ℕ →* ℤ := fun a =>
     { toFun := fun x => qrSign x a * J(x | a)
       map_one' := by convert ← mul_one (M := ℤ) _; (on_goal 1 => symm); all_goals apply one_left
@@ -453,7 +447,7 @@ theorem mod_right' (a : ℕ) {b : ℕ} (hb : Odd b) : J(a | b) = J(a | b % (4 * 
   rcases eq_or_ne a 0 with (rfl | ha₀)
   · rw [mul_zero, mod_zero]
   have hb' : Odd (b % (4 * a)) := hb.mod_even (Even.mul_right (by decide) _)
-  rcases exists_eq_pow_mul_and_not_dvd ha₀ 2 (by norm_num) with ⟨e, a', ha₁', ha₂⟩
+  rcases exists_eq_pow_mul_and_not_dvd ha₀ 2 (by simp) with ⟨e, a', ha₁', ha₂⟩
   have ha₁ := odd_iff.mpr (two_dvd_ne_zero.mp ha₁')
   nth_rw 2 [ha₂]; nth_rw 1 [ha₂]
   rw [Nat.cast_mul, mul_left, mul_left, quadratic_reciprocity' ha₁ hb,
@@ -463,10 +457,10 @@ theorem mod_right' (a : ℕ) {b : ℕ} (hb : Odd b) : J(a | b) = J(a | b % (4 * 
   · congr 1
     · simp_rw [qrSign]
       rw [χ₄_nat_mod_four, χ₄_nat_mod_four (b % (4 * a)), mod_mod_of_dvd b (dvd_mul_right 4 a)]
-    · rw [mod_left ↑(b % _), mod_left b, Int.natCast_mod, Int.emod_emod_of_dvd b]
+    · rw [mod_left ↑(b % _), mod_left b, Int.natCast_emod, Int.emod_emod_of_dvd b]
       simp only [ha₂, Nat.cast_mul, ← mul_assoc]
       apply dvd_mul_left
-  rcases e with - | e; · rfl
+  rcases e with - | e; · simp
   · rw [χ₈_nat_mod_eight, χ₈_nat_mod_eight (b % (4 * a)), mod_mod_of_dvd b]
     use 2 ^ e * a'; rw [ha₂, Nat.pow_succ]; ring
 
@@ -482,16 +476,20 @@ end jacobiSym
 
 end Jacobi
 
-
 section FastJacobi
 
 /-!
 ### Fast computation of the Jacobi symbol
-We follow the implementation as in `Mathlib.Tactic.NormNum.LegendreSymbol`.
+We follow the implementation as in `Mathlib/Tactic/NormNum/LegendreSymbol.lean`.
 -/
 
+-- `fastLegendreSym` is used for computing the Legendre symbol in a `norm_num` extension,
+-- i.e. needs to be used publicly.
+set_option backward.privateInPublic true
 
-open NumberTheorySymbols jacobiSym
+open jacobiSym
+
+open scoped NumberTheorySymbols
 
 /-- Computes `J(a | b)` (or `-J(a | b)` if `flip` is set to `true`) given assumptions, by reducing
 `a` to odd by repeated division and then using quadratic reciprocity to swap `a`, `b`. -/
@@ -533,7 +531,7 @@ private theorem fastJacobiSymAux.eq_jacobiSym {a b : ℕ} {flip : Bool} {ha0 : a
     refine eq_zero_iff.mpr ⟨fun h ↦ absurd (h ▸ hb1) (by decide), ?_⟩
     rwa [Int.gcd_natCast_natCast, Nat.gcd_eq_left (Nat.dvd_of_mod_eq_zero hba)]
   rw [IH (b % a) (b.mod_lt ha0) (Nat.mod_two_ne_zero.mp ha2) (lt_of_le_of_ne ha0 (Ne.symm ha1))]
-  simp only [Int.natCast_mod, ← mod_left]
+  simp only [Int.natCast_emod, ← mod_left]
   rw [← quadratic_reciprocity_if (Nat.mod_two_ne_zero.mp ha2) hb2]
   by_cases h : a % 4 = 3 ∧ b % 4 = 3 <;> simp [h]; cases flip <;> simp
 
@@ -555,6 +553,7 @@ private def fastJacobiSym (a : ℤ) (b : ℕ) : ℤ :=
   else
     fastJacobiSymAux (a % b).natAbs b false (Int.natAbs_pos.mpr hab)
 
+set_option backward.privateInPublic.warn false in
 @[csimp] private theorem fastJacobiSym.eq : jacobiSym = fastJacobiSym := by
   ext a b
   induction b using Nat.strongRecOn with | ind b IH =>
@@ -573,7 +572,7 @@ private def fastJacobiSym (a : ℤ) (b : ℕ) : ℤ :=
       Int.emod_two_ne_zero.mp ha2, one_left, one_mul]
   · rw [hb1, one_right]
   · rw [mod_left, hab, zero_left (lt_of_le_of_ne (Nat.pos_of_ne_zero hb0) (Ne.symm hb1))]
-  · rw [fastJacobiSymAux.eq_jacobiSym, if_neg Bool.false_ne_true, mod_left a b,
+  · rw [fastJacobiSymAux.eq_jacobiSym, ite_eq_right Bool.false_ne_true, mod_left a b,
       Int.natAbs_of_nonneg (a.emod_nonneg (mod_cast hb0))]
     · exact Nat.mod_two_ne_zero.mp hb2
     · exact lt_of_le_of_ne (Nat.one_le_iff_ne_zero.mpr hb0) (Ne.symm hb1)
@@ -582,6 +581,7 @@ private def fastJacobiSym (a : ℤ) (b : ℕ) : ℤ :=
 @[inline, nolint unusedArguments]
 private def fastLegendreSym (p : ℕ) [Fact p.Prime] (a : ℤ) : ℤ := J(a | p)
 
+set_option backward.privateInPublic.warn false in
 @[csimp] private theorem fastLegendreSym.eq : legendreSym = fastLegendreSym := by
   ext p _ a; rw [legendreSym.to_jacobiSym, fastLegendreSym]
 

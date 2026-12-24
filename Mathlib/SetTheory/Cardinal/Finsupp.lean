@@ -3,11 +3,14 @@ Copyright (c) 2022 Violeta Hernández Palacios. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Violeta Hernández Palacios, Junyan Xu
 -/
-import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Data.Finsupp.Multiset
+module
+
+public import Mathlib.Data.Finsupp.Multiset
+public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-! # Results on the cardinality of finitely supported functions and multisets. -/
+
+public section
 
 universe u v
 
@@ -30,7 +33,6 @@ theorem mk_finsupp_lift_of_infinite (α : Type u) (β : Type v) [Infinite α] [Z
       _ = #(α × β) := mk_finset_of_infinite _
       _ = max (lift.{v} #α) (lift.{u} #β) := by
         rw [mk_prod, mul_eq_max_of_aleph0_le_left] <;> simp
-
   · apply max_le <;> rw [← lift_id #(α →₀ β), ← lift_umax]
     · obtain ⟨b, hb⟩ := exists_ne (0 : β)
       exact lift_mk_le.{v}.2 ⟨⟨_, Finsupp.single_left_injective hb⟩⟩
@@ -47,7 +49,7 @@ theorem mk_finsupp_lift_of_infinite' (α : Type u) (β : Type v) [Nonempty α] [
   · rw [mk_finsupp_lift_of_fintype]
     have : ℵ₀ ≤ (#β).lift := aleph0_le_lift.2 (aleph0_le_mk β)
     rw [max_eq_right (le_trans _ this), power_nat_eq this]
-    exacts [Fintype.card_pos, lift_le_aleph0.2 (lt_aleph0_of_finite _).le]
+    exacts [Fintype.card_pos, lift_le_aleph0.2 (mk_lt_aleph0 _).le]
   · apply mk_finsupp_lift_of_infinite
 
 theorem mk_finsupp_of_infinite' (α β : Type u) [Nonempty α] [Zero β] [Infinite β] :
@@ -64,9 +66,5 @@ theorem mk_multiset_of_nonempty (α : Type u) [Nonempty α] : #(Multiset α) = m
   exact Multiset.toFinsupp.toEquiv.cardinal_eq.trans (mk_finsupp_nat α)
 
 theorem mk_multiset_of_infinite (α : Type u) [Infinite α] : #(Multiset α) = #α := by simp
-
-theorem mk_multiset_of_countable (α : Type u) [Countable α] [Nonempty α] : #(Multiset α) = ℵ₀ := by
-  classical
-  exact Multiset.toFinsupp.toEquiv.cardinal_eq.trans (by simp)
 
 end Cardinal

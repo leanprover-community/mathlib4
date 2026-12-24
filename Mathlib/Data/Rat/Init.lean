@@ -3,10 +3,11 @@ Copyright (c) 2019 Johannes Hölzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Mario Carneiro, Yaël Dillies
 -/
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.Lemma
-import Mathlib.Tactic.TypeStar
-import Batteries.Classes.RatCast
+module
+
+public import Batteries.Classes.RatCast
+public import Mathlib.Algebra.Order.Nonneg.Defs
+public import Mathlib.Data.Nat.Notation
 
 /-!
 # Basic definitions around the rational numbers
@@ -16,15 +17,17 @@ This file declares `ℚ` notation for the rationals and defines the nonnegative 
 This file is eligible to upstreaming to Batteries.
 -/
 
+@[expose] public section
+
 @[inherit_doc] notation "ℚ" => Rat
 
 /-- Nonnegative rational numbers. -/
-def NNRat := {q : ℚ // 0 ≤ q}
+abbrev NNRat := Nonneg ℚ
 
 @[inherit_doc] notation "ℚ≥0" => NNRat
 
 /-!
-### Cast from `NNRat`
+## Cast from `NNRat`
 
 This section sets up the typeclasses necessary to declare the canonical embedding `ℚ≥0` to any
 semifield.
@@ -50,14 +53,14 @@ This is just the bare function in order to aid in creating instances of `Divisio
 @[coe, reducible, match_pattern] protected def NNRat.cast : ℚ≥0 → K := NNRatCast.nnratCast
 
 -- See note [coercion into rings]
-instance NNRatCast.toCoeTail [NNRatCast K] : CoeTail ℚ≥0 K where coe := NNRat.cast
+instance NNRatCast.toCoeTail : CoeTail ℚ≥0 K where coe := NNRat.cast
 
 -- See note [coercion into rings]
-instance NNRatCast.toCoeHTCT [NNRatCast K] : CoeHTCT ℚ≥0 K where coe := NNRat.cast
+instance NNRatCast.toCoeHTCT : CoeHTCT ℚ≥0 K where coe := NNRat.cast
 
-instance Rat.instNNRatCast : NNRatCast ℚ := ⟨Subtype.val⟩
+instance Rat.instNNRatCast : NNRatCast ℚ := ⟨Nonneg.val⟩
 
-/-! ### Numerator and denominator of a nonnegative rational -/
+/-! ## Numerator and denominator of a nonnegative rational -/
 
 namespace NNRat
 

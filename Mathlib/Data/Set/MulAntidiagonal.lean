@@ -3,10 +3,13 @@ Copyright (c) 2019 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin, Floris van Doorn
 -/
-import Mathlib.Order.WellFoundedSet
+module
+
+public import Mathlib.Order.WellFoundedSet
 
 /-! # Multiplication antidiagonal -/
 
+@[expose] public section
 
 namespace Set
 
@@ -19,8 +22,8 @@ variable [Mul α] {s s₁ s₂ t t₁ t₂ : Set α} {a : α} {x : α × α}
 /-- `Set.mulAntidiagonal s t a` is the set of all pairs of an element in `s` and an element in `t`
 that multiply to `a`. -/
 @[to_additive
-      "`Set.addAntidiagonal s t a` is the set of all pairs of an element in `s` and an
-      element in `t` that add to `a`."]
+      /-- `Set.addAntidiagonal s t a` is the set of all pairs of an element in `s` and an
+      element in `t` that add to `a`. -/]
 def mulAntidiagonal (s t : Set α) (a : α) : Set (α × α) :=
   { x | x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 * x.2 = a }
 
@@ -38,7 +41,7 @@ theorem mulAntidiagonal_mono_right (h : t₁ ⊆ t₂) :
 
 end Mul
 
--- The left hand side is not in simp normal form, see variant below.
+-- The left-hand side is not in simp normal form, see variant below.
 @[to_additive]
 theorem swap_mem_mulAntidiagonal [CommMagma α] {s t : Set α} {a : α} {x : α × α} :
     x.swap ∈ Set.mulAntidiagonal s t a ↔ x ∈ Set.mulAntidiagonal t s a := by
@@ -49,7 +52,6 @@ theorem swap_mem_mulAntidiagonal_aux [CommMagma α] {s t : Set α} {a : α} {x :
     x.snd ∈ s ∧ x.fst ∈ t ∧ x.snd * x.fst = a
       ↔ x ∈ Set.mulAntidiagonal t s a := by
   simp [mul_comm, and_left_comm]
-
 
 namespace MulAntidiagonal
 
@@ -63,14 +65,14 @@ variable [CommMonoid α] [IsCancelMul α] {s t : Set α} {a : α} {x y : mulAnti
 theorem fst_eq_fst_iff_snd_eq_snd : (x : α × α).1 = (y : α × α).1 ↔ (x : α × α).2 = (y : α × α).2 :=
   ⟨fun h =>
     mul_left_cancel
-      (y.2.2.2.trans <| by
+      (y.property.2.2.trans <| by
           rw [← h]
-          exact x.2.2.2.symm).symm,
+          exact x.property.2.2.symm).symm,
     fun h =>
     mul_right_cancel
-      (y.2.2.2.trans <| by
+      (y.property.2.2.trans <| by
           rw [← h]
-          exact x.2.2.2.symm).symm⟩
+          exact x.property.2.2.symm).symm⟩
 
 @[to_additive Set.AddAntidiagonal.eq_of_fst_eq_fst]
 theorem eq_of_fst_eq_fst (h : (x : α × α).fst = (y : α × α).fst) : x = y :=
@@ -84,7 +86,7 @@ end CancelCommMonoid
 
 section OrderedCancelCommMonoid
 
-variable [CommMonoid α] [PartialOrder α] [IsCancelMul α] [MulLeftMono α] [MulRightStrictMono α]
+variable [CommMonoid α] [PartialOrder α] [IsCancelMul α] [MulLeftMono α]
   (s t : Set α) (a : α) {x y : mulAntidiagonal s t a}
 
 @[to_additive Set.AddAntidiagonal.eq_of_fst_le_fst_of_snd_le_snd]
@@ -93,26 +95,26 @@ theorem eq_of_fst_le_fst_of_snd_le_snd (h₁ : (x : α × α).1 ≤ (y : α × �
   eq_of_fst_eq_fst <|
     h₁.eq_of_not_lt fun hlt =>
       (mul_lt_mul_of_lt_of_le hlt h₂).ne <|
-        (mem_mulAntidiagonal.1 x.2).2.2.trans (mem_mulAntidiagonal.1 y.2).2.2.symm
+        (mem_mulAntidiagonal.1 x.property).2.2.trans (mem_mulAntidiagonal.1 y.property).2.2.symm
 
 variable {s t}
 
 @[to_additive Set.AddAntidiagonal.finite_of_isPWO]
 theorem finite_of_isPWO (hs : s.IsPWO) (ht : t.IsPWO) (a) : (mulAntidiagonal s t a).Finite := by
-  refine not_infinite.1 fun h => ?_
+  by_contra! h
   have h1 : (mulAntidiagonal s t a).PartiallyWellOrderedOn (Prod.fst ⁻¹'o (· ≤ ·)) :=
-    fun f ↦ hs fun n ↦ ⟨_, (mem_mulAntidiagonal.1 (f n).2).1⟩
+    fun f ↦ hs fun n ↦ ⟨_, (mem_mulAntidiagonal.1 (f n).property).1⟩
   have h2 : (mulAntidiagonal s t a).PartiallyWellOrderedOn (Prod.snd ⁻¹'o (· ≤ ·)) :=
-    fun f ↦ ht fun n ↦ ⟨_, (mem_mulAntidiagonal.1 (f n).2).2.1⟩
+    fun f ↦ ht fun n ↦ ⟨_, (mem_mulAntidiagonal.1 (f n).property).2.1⟩
   obtain ⟨g, hg⟩ :=
-    h1.exists_monotone_subseq fun n ↦ (h.natEmbedding _ n).2
+    h1.exists_monotone_subseq fun n ↦ (h.natEmbedding _ n).property
   obtain ⟨m, n, mn, h2'⟩ := h2 fun n ↦ h.natEmbedding _ _
   refine mn.ne (g.injective <| (h.natEmbedding _).injective ?_)
   exact eq_of_fst_le_fst_of_snd_le_snd _ _ _ (hg _ _ mn.le) h2'
 
 end OrderedCancelCommMonoid
 
-variable [CancelCommMonoid α] [LinearOrder α] [MulLeftMono α] [MulRightStrictMono α]
+variable [CancelCommMonoid α] [LinearOrder α] [MulLeftMono α]
 
 @[to_additive Set.AddAntidiagonal.finite_of_isWF]
 theorem finite_of_isWF {s t : Set α} (hs : s.IsWF) (ht : t.IsWF)

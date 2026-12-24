@@ -3,12 +3,12 @@ Copyright (c) 2023 Wrenna Robson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wrenna Robson
 -/
-import Mathlib.Algebra.Group.Submonoid.Operations
-import Mathlib.Algebra.Group.Submonoid.Pointwise
-import Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Algebra.Group.Submonoid.Pointwise
 
 /-!
-
 # Submonoid of units
 
 Given a submonoid `S` of a monoid `M`, we define the subgroup `S.units` as the units of `S` as a
@@ -20,7 +20,8 @@ of `M`. `Submonoid.units` and `Subgroup.ofUnits` form a Galois coinsertion.
 
 We also make the equivalent additive definitions.
 
-# Implementation details
+## Implementation notes
+
 There are a number of other constructions which are multiplicatively equivalent to `S.units` but
 which have a different type.
 
@@ -35,19 +36,22 @@ All of these are distinct from `S.leftInv`, which is the submonoid of `M` which 
 every member of `M` with a right inverse in `S`.
 -/
 
+@[expose] public section
+
 variable {M : Type*} [Monoid M]
 
 open Units
 
-open Pointwise in
+open scoped Pointwise in
 /-- The units of `S`, packaged as a subgroup of `Mˣ`. -/
-@[to_additive "The additive units of `S`, packaged as an additive subgroup of `AddUnits M`."]
+@[to_additive /-- The additive units of `S`, packaged as an additive subgroup of `AddUnits M`. -/]
 def Submonoid.units (S : Submonoid M) : Subgroup Mˣ where
   toSubmonoid := S.comap (coeHom M) ⊓ (S.comap (coeHom M))⁻¹
   inv_mem' ha := ⟨ha.2, ha.1⟩
 
 /-- A subgroup of units represented as a submonoid of `M`. -/
-@[to_additive "A additive subgroup of additive units represented as a additive submonoid of `M`."]
+@[to_additive
+/-- An additive subgroup of additive units represented as an additive submonoid of `M`. -/]
 def Subgroup.ofUnits (S : Subgroup Mˣ) : Submonoid M := S.toSubmonoid.map (coeHom M)
 
 @[to_additive]
@@ -56,7 +60,7 @@ lemma Submonoid.units_mono : Monotone (Submonoid.units (M := M)) :=
 
 @[to_additive (attr := simp)]
 lemma Submonoid.ofUnits_units_le (S : Submonoid M) : S.units.ofUnits ≤ S :=
-  fun  _ ⟨_, hm, he⟩ => he ▸ hm.1
+  fun _ ⟨_, hm, he⟩ => he ▸ hm.1
 
 @[to_additive]
 lemma Subgroup.ofUnits_mono : Monotone (Subgroup.ofUnits (M := M)) :=
@@ -69,20 +73,27 @@ lemma Subgroup.units_ofUnits_eq (S : Subgroup Mˣ) : S.ofUnits.units = S :=
 
 /-- A Galois coinsertion exists between the coercion from a subgroup of units to a submonoid and
 the reduction from a submonoid to its unit group. -/
-@[to_additive "A Galois coinsertion exists between the coercion from a additive subgroup of
-additive units to a additive submonoid and the reduction from a additive submonoid to its unit
-group."]
-def ofUnits_units_gci : GaloisCoinsertion (Subgroup.ofUnits (M := M)) (Submonoid.units) :=
+@[to_additive /-- A Galois coinsertion exists between the coercion from an additive subgroup of
+additive units to an additive submonoid and the reduction from an additive submonoid to its unit
+group. -/]
+def ofUnitsUnitsGci : GaloisCoinsertion (Subgroup.ofUnits (M := M)) (Submonoid.units) :=
   GaloisCoinsertion.monotoneIntro Submonoid.units_mono Subgroup.ofUnits_mono
   Submonoid.ofUnits_units_le Subgroup.units_ofUnits_eq
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofUnits_units_gci := ofUnitsUnitsGci
+
 @[to_additive]
 lemma ofUnits_units_gc : GaloisConnection (Subgroup.ofUnits (M := M)) (Submonoid.units) :=
-ofUnits_units_gci.gc
+ofUnitsUnitsGci.gc
 
 @[to_additive]
 lemma ofUnits_le_iff_le_units (S : Submonoid M) (H : Subgroup Mˣ) :
     H.ofUnits ≤ S ↔ H ≤ S.units := ofUnits_units_gc _ _
+
+@[to_additive]
+theorem IsUnit.coe {S : Type*} [SetLike S M] [SubmonoidClass S M] {N : S} {a : N}
+    (ha : IsUnit a) : IsUnit (a : M) := ha.map (SubmonoidClass.subtype N)
 
 namespace Submonoid
 
@@ -105,11 +116,11 @@ lemma inv_val_mem_of_mem_units (S : Submonoid M) {x : Mˣ} (h : x ∈ S.units) :
 
 @[to_additive]
 lemma coe_inv_val_mul_coe_val (S : Submonoid M) {x : Sˣ} :
-    ((x⁻¹ : Sˣ) : M) * ((x : Sˣ) : M) = 1 := DFunLike.congr_arg S.subtype x.inv_mul
+    ((x⁻¹ : Sˣ) : M) * ((x : Sˣ) : M) = 1 := congr(S.subtype $x.inv_mul)
 
 @[to_additive]
 lemma coe_val_mul_coe_inv_val (S : Submonoid M) {x : Sˣ} :
-    ((x : Sˣ) : M) * ((x⁻¹ : Sˣ) : M) = 1 := DFunLike.congr_arg S.subtype x.mul_inv
+    ((x : Sˣ) : M) * ((x⁻¹ : Sˣ) : M) = 1 := congr(S.subtype $x.mul_inv)
 
 @[to_additive]
 lemma mk_inv_mul_mk_eq_one (S : Submonoid M) {x : Mˣ} (h : x ∈ S.units) :
@@ -130,13 +141,13 @@ lemma inv_mem_units (S : Submonoid M) {x : Mˣ} (h : x ∈ S.units) : x⁻¹ ∈
 lemma inv_mem_units_iff (S : Submonoid M) {x : Mˣ} : x⁻¹ ∈ S.units ↔ x ∈ S.units := inv_mem_iff
 
 /-- The equivalence between the subgroup of units of `S` and the type of units of `S`. -/
-@[to_additive "The equivalence between the additive subgroup of additive units of
-`S` and the type of additive units of `S`."]
+@[to_additive (attr := simps)
+/-- The equivalence between the additive subgroup of additive units of
+`S` and the type of additive units of `S`. -/]
 def unitsEquivUnitsType (S : Submonoid M) : S.units ≃* Sˣ where
   toFun := fun ⟨_, h⟩ => ⟨⟨_, h.1⟩, ⟨_, h.2⟩, S.mk_mul_mk_inv_eq_one h, S.mk_inv_mul_mk_eq_one h⟩
-  invFun := fun x => ⟨⟨_, _, S.coe_val_mul_coe_inv_val, S.coe_inv_val_mul_coe_val⟩, ⟨x.1.2, x.2.2⟩⟩
-  left_inv := fun _ => rfl
-  right_inv := fun _ => rfl
+  invFun := fun x =>
+    ⟨⟨_, _, S.coe_val_mul_coe_inv_val, S.coe_inv_val_mul_coe_val⟩, ⟨x.val.property, x.inv.property⟩⟩
   map_mul' := fun _ _ => rfl
 
 @[to_additive (attr := simp)]
@@ -160,25 +171,28 @@ lemma units_iInf₂ {ι : Sort*} {κ : ι → Sort*} (f : (i : ι) → κ i → 
   ofUnits_units_gc.u_iInf₂
 
 @[to_additive (attr := simp)]
-lemma units_bot : (⊥ : Submonoid M).units = ⊥ := ofUnits_units_gci.u_bot
+lemma units_bot : (⊥ : Submonoid M).units = ⊥ := ofUnitsUnitsGci.u_bot
 
 @[to_additive]
 lemma units_surjective : Function.Surjective (units (M := M)) :=
-  ofUnits_units_gci.u_surjective
+  ofUnitsUnitsGci.u_surjective
 
 @[to_additive]
 lemma units_left_inverse :
     Function.LeftInverse (units (M := M)) (Subgroup.ofUnits (M := M)) :=
-  ofUnits_units_gci.u_l_leftInverse
+  ofUnitsUnitsGci.leftInverse_u_l
 
 /-- The equivalence between the subgroup of units of `S` and the submonoid of unit
 elements of `S`. -/
-@[to_additive "The equivalence between the additive subgroup of additive units of
-`S` and the additive submonoid of additive unit elements of `S`."]
+@[to_additive /-- The equivalence between the additive subgroup of additive units of
+`S` and the additive submonoid of additive unit elements of `S`. -/]
 noncomputable def unitsEquivIsUnitSubmonoid (S : Submonoid M) : S.units ≃* IsUnit.submonoid S :=
-S.unitsEquivUnitsType.trans unitsTypeEquivIsUnitSubmonoid
+  S.unitsEquivUnitsType.trans unitsTypeEquivIsUnitSubmonoid
 
 end Units
+
+instance instSubsingletonUnits [Subsingleton Mˣ] {S : Submonoid M} : Subsingleton Sˣ :=
+  .units_of_isUnit fun _a ha ↦ Subtype.ext (ha.map S.subtype).eq_one
 
 end Submonoid
 
@@ -207,32 +221,47 @@ lemma isUnit_of_mem_ofUnits (S : Subgroup Mˣ) {x : M} (hx : x ∈ S.ofUnits) : 
 
 /-- Given some `x : M` which is a member of the submonoid of unit elements corresponding to a
 subgroup of units, produce a unit of `M` whose coercion is equal to `x`. -/
-@[to_additive "Given some `x : M` which is a member of the additive submonoid of additive unit
+@[to_additive /-- Given some `x : M` which is a member of the additive submonoid of additive unit
 elements corresponding to a subgroup of units, produce a unit of `M` whose coercion is equal to
-`x`."]
-noncomputable def unit_of_mem_ofUnits (S : Subgroup Mˣ) {x : M} (h : x ∈ S.ofUnits) : Mˣ :=
+`x`. -/]
+noncomputable def unitOfMemOfUnits (S : Subgroup Mˣ) {x : M} (h : x ∈ S.ofUnits) : Mˣ :=
   (Classical.choose h).copy x (Classical.choose_spec h).2.symm _ rfl
 
-@[to_additive]
-lemma unit_of_mem_ofUnits_spec_eq_of_val_mem (S : Subgroup Mˣ) {x : Mˣ} (h : (x : M) ∈ S.ofUnits) :
-    S.unit_of_mem_ofUnits h = x := Units.ext rfl
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias unit_of_mem_ofUnits := unitOfMemOfUnits
 
 @[to_additive]
-lemma unit_of_mem_ofUnits_spec_val_eq_of_mem (S : Subgroup Mˣ) {x : M} (h : x ∈ S.ofUnits) :
-    S.unit_of_mem_ofUnits h = x := rfl
+lemma unitOfMemOfUnits_spec_eq_of_val_mem (S : Subgroup Mˣ) {x : Mˣ} (h : (x : M) ∈ S.ofUnits) :
+    S.unitOfMemOfUnits h = x := Units.ext rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias unit_of_mem_ofUnits_spec_eq_of_val_mem := unitOfMemOfUnits_spec_eq_of_val_mem
 
 @[to_additive]
-lemma unit_of_mem_ofUnits_spec_mem (S : Subgroup Mˣ) {x : M} {h : x ∈ S.ofUnits} :
-    S.unit_of_mem_ofUnits h ∈ S := S.mem_of_mem_val_ofUnits h
+lemma unitOfMemOfUnits_spec_val_eq_of_mem (S : Subgroup Mˣ) {x : M} (h : x ∈ S.ofUnits) :
+    S.unitOfMemOfUnits h = x := rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias unit_of_mem_ofUnits_spec_val_eq_of_mem := unitOfMemOfUnits_spec_val_eq_of_mem
 
 @[to_additive]
-lemma unit_eq_unit_of_mem_ofUnits (S : Subgroup Mˣ) {x : M} (h₁ : IsUnit x)
-    (h₂ : x ∈ S.ofUnits) : h₁.unit = S.unit_of_mem_ofUnits h₂ := Units.ext rfl
+lemma unitOfMemOfUnits_spec_mem (S : Subgroup Mˣ) {x : M} {h : x ∈ S.ofUnits} :
+    S.unitOfMemOfUnits h ∈ S := S.mem_of_mem_val_ofUnits h
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias unit_of_mem_ofUnits_spec_mem := unitOfMemOfUnits_spec_mem
+
+@[to_additive]
+lemma unit_eq_unitOfMemOfUnits (S : Subgroup Mˣ) {x : M} (h₁ : IsUnit x)
+    (h₂ : x ∈ S.ofUnits) : h₁.unit = S.unitOfMemOfUnits h₂ := Units.ext rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias unit_eq_unit_of_mem_ofUnits := unit_eq_unitOfMemOfUnits
 
 @[to_additive]
 lemma unit_mem_of_mem_ofUnits (S : Subgroup Mˣ) {x : M} {h₁ : IsUnit x}
     (h₂ : x ∈ S.ofUnits) : h₁.unit ∈ S :=
-  S.unit_eq_unit_of_mem_ofUnits h₁ h₂ ▸ (S.unit_of_mem_ofUnits_spec_mem)
+  S.unit_eq_unitOfMemOfUnits h₁ h₂ ▸ (S.unitOfMemOfUnits_spec_mem)
 
 @[to_additive]
 lemma mem_ofUnits_of_isUnit_of_unit_mem (S : Subgroup Mˣ) {x : M} (h₁ : IsUnit x)
@@ -246,13 +275,11 @@ lemma mem_ofUnits_iff_exists_isUnit (S : Subgroup Mˣ) (x : M) :
 
 /-- The equivalence between the coercion of a subgroup `S` of `Mˣ` to a submonoid of `M` and
 the subgroup itself as a type. -/
-@[to_additive "The equivalence between the coercion of an additive subgroup `S` of
-`Mˣ` to an additive submonoid of `M` and the additive subgroup itself as a type."]
+@[to_additive /-- The equivalence between the coercion of an additive subgroup `S` of
+`Mˣ` to an additive submonoid of `M` and the additive subgroup itself as a type. -/]
 noncomputable def ofUnitsEquivType (S : Subgroup Mˣ) : S.ofUnits ≃* S where
-  toFun := fun x => ⟨S.unit_of_mem_ofUnits x.2, S.unit_of_mem_ofUnits_spec_mem⟩
-  invFun := fun x => ⟨x.1, ⟨x.1, x.2, rfl⟩⟩
-  left_inv := fun _ => rfl
-  right_inv := fun _ => Subtype.ext (Units.ext rfl)
+  toFun := fun x => ⟨S.unitOfMemOfUnits x.property, S.unitOfMemOfUnits_spec_mem⟩
+  invFun := fun x => ⟨x.val, ⟨x.val, x.property, rfl⟩⟩
   map_mul' := fun _ _ => Subtype.ext (Units.ext rfl)
 
 @[to_additive (attr := simp)]
@@ -277,31 +304,31 @@ lemma ofUnits_iSup₂ {ι : Sort*} {κ : ι → Sort*} (f : (i : ι) → κ i �
 
 @[to_additive]
 lemma ofUnits_injective : Function.Injective (ofUnits (M := M)) :=
-  ofUnits_units_gci.l_injective
+  ofUnitsUnitsGci.l_injective
 
 @[to_additive (attr := simp)]
 lemma ofUnits_sup_units (S T : Subgroup Mˣ) : (S.ofUnits ⊔ T.ofUnits).units = S ⊔ T :=
-  ofUnits_units_gci.u_sup_l _ _
+  ofUnitsUnitsGci.u_sup_l _ _
 
 @[to_additive (attr := simp)]
 lemma ofUnits_inf_units (S T : Subgroup Mˣ) : (S.ofUnits ⊓ T.ofUnits).units = S ⊓ T :=
-  ofUnits_units_gci.u_inf_l _ _
+  ofUnitsUnitsGci.u_inf_l _ _
 
 @[to_additive]
 lemma ofUnits_right_inverse :
     Function.RightInverse (ofUnits (M := M)) (Submonoid.units (M := M)) :=
-  ofUnits_units_gci.u_l_leftInverse
+  ofUnitsUnitsGci.leftInverse_u_l
 
 @[to_additive]
-lemma ofUnits_strictMono : StrictMono (ofUnits (M := M)) := ofUnits_units_gci.strictMono_l
+lemma ofUnits_strictMono : StrictMono (ofUnits (M := M)) := ofUnitsUnitsGci.strictMono_l
 
 lemma ofUnits_le_ofUnits_iff {S T : Subgroup Mˣ} : S.ofUnits ≤ T.ofUnits ↔ S ≤ T :=
-  ofUnits_units_gci.l_le_l_iff
+  ofUnitsUnitsGci.l_le_l_iff
 
 /-- The equivalence between the top subgroup of `Mˣ` coerced to a submonoid `M` and the
 units of `M`. -/
-@[to_additive "The equivalence between the additive subgroup of additive units of
-`S` and the additive submonoid of additive unit elements of `S`."]
+@[to_additive /-- The equivalence between the additive subgroup of additive units of
+`S` and the additive submonoid of additive unit elements of `S`. -/]
 noncomputable def ofUnitsTopEquiv : (⊤ : Subgroup Mˣ).ofUnits ≃* Mˣ :=
   (⊤ : Subgroup Mˣ).ofUnitsEquivType.trans topEquiv
 
@@ -324,9 +351,23 @@ lemma val_mem_ofUnits_iff_mem (H : Subgroup Gˣ) (x : Gˣ) : (x : G) ∈ H.ofUni
   simp_rw [mem_ofUnits_iff_toUnits_mem, toUnits_val_apply]
 
 /-- The equivalence between the greatest subgroup of units contained within `T` and `T` itself. -/
-@[to_additive "The equivalence between the greatest subgroup of additive units
-contained within `T` and `T` itself."]
+@[to_additive /-- The equivalence between the greatest subgroup of additive units
+contained within `T` and `T` itself. -/]
 def unitsEquivSelf (H : Subgroup G) : H.units ≃* H :=
   H.unitsEquivUnitsType.trans (toUnits (G := H)).symm
 
 end Subgroup
+
+@[to_additive]
+theorem MonoidHom.isUnit_eqLocusM_mk_iff {N : Type*} [Monoid N] (f g : M →* N) {r : M}
+    (hr : f r = g r) : IsUnit (⟨r, hr⟩ : f.eqLocusM g) ↔ IsUnit r := by
+  refine ⟨fun h ↦ h.map (SubmonoidClass.subtype _), fun h ↦ ?_⟩
+  obtain ⟨s, hs⟩ := isUnit_iff_exists.mp h
+  suffices ∃ a, r * a = 1 ∧ f a = g a ∧ a * r = 1 by
+    simpa [isUnit_iff_exists, ← Subtype.val_inj]
+  refine ⟨s, hs.left, ?_, hs.right⟩
+  rw [← mul_one (f s), ← map_one g, ← hs.left, map_mul, ← mul_assoc, ← hr, ← map_mul,
+    hs.right, map_one, one_mul]
+
+instance {N : Type*} [Monoid N] (f g : M →* N) : IsLocalHom (f.eqLocusM g).subtype where
+  map_nonunit r := f.isUnit_eqLocusM_mk_iff g r.prop |>.2

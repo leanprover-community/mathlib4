@@ -3,11 +3,15 @@ Copyright (c) 2024 Tomáš Skřivan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tomáš Skřivan
 -/
-import Mathlib.Init
+module
+
+public import Mathlib.Init
 
 /-!
-## `funProp` missing function from standard library
+# `funProp` missing function from standard library
 -/
+
+public meta section
 
 namespace Mathlib
 open Lean Meta
@@ -31,19 +35,6 @@ def isOrderedSubsetOf {α} [Inhabited α] [DecidableEq α] (a b : Array α) : Bo
     return true
   else
     return false
-
-private def letTelescopeImpl {α} (e : Expr) (k : Array Expr → Expr → MetaM α) :
-    MetaM α :=
-  lambdaLetTelescope e fun xs b ↦ do
-    if let .some i ← xs.findIdxM? (fun x ↦ do pure !(← x.fvarId!.isLetVar)) then
-      k xs[0:i] (← mkLambdaFVars xs[i:] b)
-    else
-      k xs b
-
-/-- Telescope consuming only let bindings -/
-def letTelescope {α n} [MonadControlT MetaM n] [Monad n] (e : Expr)
-    (k : Array Expr → Expr → n α) : n α :=
-  map2MetaM (fun k => letTelescopeImpl e k) k
 
 /--
 Swaps bvars indices `i` and `j`
@@ -80,8 +71,8 @@ For `(x₀, .., xₙ₋₁)` return `xᵢ` but as a product projection.
 We need to know the total size of the product to be considered.
 
 For example for `xyz : X × Y × Z`
-  - `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
-  - `mkProdProj xyz 1 2` returns `xyz.snd`.
+  * `mkProdProj xyz 1 3` returns `xyz.snd.fst`.
+  * `mkProdProj xyz 1 2` returns `xyz.snd`.
 -/
 def mkProdProj (x : Expr) (i : Nat) (n : Nat) : MetaM Expr := do
   -- let X ← inferType x
@@ -92,7 +83,7 @@ def mkProdProj (x : Expr) (i : Nat) (n : Nat) : MetaM Expr := do
   | 0, _ => mkAppM ``Prod.fst #[x]
   | i'+1, n'+1 => mkProdProj (← withTransparency .all <| mkAppM ``Prod.snd #[x]) i' n'
 
-/-- For an element of a product type(of size`n`) `xs` create an array of all possible projections
+/-- For an element of a product type (of size `n`) `xs` create an array of all possible projections
 i.e. `#[xs.1, xs.2.1, xs.2.2.1, ..., xs.2..2]` -/
 def mkProdSplitElem (xs : Expr) (n : Nat) : MetaM (Array Expr) :=
   (Array.range n)
@@ -110,7 +101,6 @@ def mkUncurryFun (n : Nat) (f : Expr) : MetaM Expr := do
     withLocalDecl (.mkSimple xProdName) default xProdType fun xProd ↦ do
       let xs' ← mkProdSplitElem xProd n
       mkLambdaFVars #[xProd] (← mkAppM' f xs').headBeta
-
 
 /-- Eta expand `f` in only one variable and reduce in others.
 
@@ -134,7 +124,7 @@ private def betaThroughLetAux (f : Expr) (args : List Expr) : Expr :=
   match f, args with
   | f, [] => f
   | .lam _ _ b _, a :: as => (betaThroughLetAux (b.instantiate1 a) as)
-  | .letE n t v b _, args => .letE n t v (betaThroughLetAux b args) false
+  | .letE n t v b nondep, args => .letE n t v (betaThroughLetAux b args) nondep
   | .mdata _ b, args => betaThroughLetAux b args
   | f, args => mkAppN f args.toArray
 
@@ -164,7 +154,6 @@ let y := a * a; a + y + b
 def headBetaThroughLet (e : Expr) : Expr :=
   let f := e.getAppFn
   if f.isHeadBetaTargetFn true then betaThroughLet f e.getAppArgs else e
-
 
 end Meta.FunProp
 

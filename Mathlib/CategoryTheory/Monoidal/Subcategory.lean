@@ -3,12 +3,12 @@ Copyright (c) 2022 Antoine Labelle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antoine Labelle
 -/
-import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.CategoryTheory.Monoidal.Linear
-import Mathlib.CategoryTheory.Monoidal.Transport
-import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-import Mathlib.CategoryTheory.Linear.LinearFunctor
-import Mathlib.CategoryTheory.Closed.Monoidal
+module
+
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.CategoryTheory.Monoidal.Transport
 
 /-!
 # Full monoidal subcategories
@@ -16,15 +16,17 @@ import Mathlib.CategoryTheory.Closed.Monoidal
 Given a monoidal category `C` and a property of objects `P : ObjectProperty C`
 that is monoidal (i.e. it holds for the unit and is stable by `⊗`),
 we can put a monoidal structure on `P.FullSubcategory` (the category
-structure is defined in `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory`).
+structure is defined in `Mathlib/CategoryTheory/ObjectProperty/FullSubcategory.lean`).
 
 When `C` is also braided/symmetric, the full monoidal subcategory also inherits the
 braided/symmetric structure.
 
 ## TODO
+
 * Add monoidal/braided versions of `ObjectProperty.Lift`
 -/
 
+public section
 
 universe u v
 
@@ -63,7 +65,7 @@ class IsMonoidal (P : ObjectProperty C) : Prop extends
 /-- A property of objects is a monoidal closed if it is closed under taking internal homs
 -/
 class IsMonoidalClosed (P : ObjectProperty C) [MonoidalClosed C] : Prop where
-  prop_ihom (X Y : C) : P X → P Y → P ((ihom X).obj Y) := by aesop_cat
+  prop_ihom (X Y : C) : P X → P Y → P ((ihom X).obj Y) := by cat_disch
 
 lemma prop_ihom (P : ObjectProperty C) [MonoidalClosed C] [P.IsMonoidalClosed]
     {X Y : C} (hX : P X) (hY : P Y) : P ((ihom X).obj Y) :=
@@ -73,14 +75,14 @@ variable (P : ObjectProperty C) [P.IsMonoidal]
 
 @[simps]
 instance : MonoidalCategoryStruct P.FullSubcategory where
-  tensorObj X Y := ⟨X.1 ⊗ Y.1, prop_tensor X.2 Y.2⟩
-  whiskerLeft X _ _ f := X.1 ◁ f
-  whiskerRight {X₁ X₂} (f : X₁.1 ⟶ X₂.1) Y := (f ▷ Y.1 :)
-  tensorHom f g := f ⊗ g
+  tensorObj X Y := ⟨X.obj ⊗ Y.obj, prop_tensor X.property Y.property⟩
+  whiskerLeft X _ _ f := ObjectProperty.homMk (X.obj ◁ f.hom)
+  whiskerRight f Y := ObjectProperty.homMk (f.hom ▷ Y.obj)
+  tensorHom f g := ObjectProperty.homMk (f.hom ⊗ₘ g.hom)
   tensorUnit := ⟨𝟙_ C, P.prop_unit⟩
-  associator X Y Z := P.isoMk (α_ X.1 Y.1 Z.1)
-  leftUnitor X :=  P.isoMk (λ_ X.1)
-  rightUnitor X := P.isoMk (ρ_ X.1)
+  associator X Y Z := P.isoMk (α_ X.obj Y.obj Z.obj)
+  leftUnitor X := P.isoMk (λ_ X.obj)
+  rightUnitor X := P.isoMk (ρ_ X.obj)
 
 /--
 When `P : ObjectProperty C` is monoidal, the full subcategory for `P` inherits the
@@ -102,7 +104,7 @@ instance monoidalι : P.ι.Monoidal :=
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 @[simp] lemma ι_ε : ε P.ι = 𝟙 _ := rfl
-@[simp] lemma ι_η : ε P.ι = 𝟙 _ := rfl
+@[simp] lemma ι_η : η P.ι = 𝟙 _ := rfl
 @[simp] lemma ι_μ (X Y : FullSubcategory P) : μ P.ι X Y = 𝟙 _ := rfl
 @[simp] lemma ι_δ (X Y : FullSubcategory P) : δ P.ι X Y = 𝟙 _ := rfl
 
@@ -116,7 +118,7 @@ instance [MonoidalPreadditive C] : MonoidalPreadditive P.FullSubcategory :=
 variable (R : Type*) [Ring R] [Linear R C]
 
 instance [MonoidalPreadditive C] [MonoidalLinear R C] : MonoidalLinear R P.FullSubcategory :=
-  monoidalLinearOfFaithful R P.ι
+  .ofFaithful R P.ι
 
 end
 
@@ -145,7 +147,7 @@ variable [BraidedCategory C]
 /-- The braided structure on a full subcategory inherited by the braided structure on `C`.
 -/
 instance fullBraidedSubcategory : BraidedCategory (FullSubcategory P) :=
-  braidedCategoryOfFaithful P.ι (fun X Y => P.isoMk (β_ X.1 Y.1)) (by aesop_cat)
+  .ofFaithful P.ι fun X Y ↦ P.isoMk (β_ X.obj Y.obj)
 
 /-- The forgetful braided functor from a full braided subcategory into the original category
 ("forgetting" the condition).
@@ -166,7 +168,7 @@ section Symmetric
 variable [SymmetricCategory C]
 
 instance fullSymmetricSubcategory : SymmetricCategory P.FullSubcategory :=
-  symmetricCategoryOfFaithful P.ι
+  .ofFaithful P.ι
 
 end Symmetric
 
@@ -176,19 +178,10 @@ variable [MonoidalClosed C] [P.IsMonoidalClosed]
 
 instance fullMonoidalClosedSubcategory : MonoidalClosed (FullSubcategory P) where
   closed X :=
-    { rightAdj := P.lift (P.ι ⋙ ihom X.1)
-        fun Y => P.prop_ihom X.2 Y.2
+    { rightAdj := P.lift (P.ι ⋙ ihom X.obj) (fun Y => P.prop_ihom X.property Y.property)
       adj :=
-        { unit :=
-          { app := fun Y => (ihom.coev X.1).app Y.1
-            naturality := fun _ _ f => ihom.coev_naturality X.1 f }
-          counit :=
-          { app := fun Y => (ihom.ev X.1).app Y.1
-            naturality := fun _ _ f => ihom.ev_naturality X.1 f }
-          left_triangle_components := fun X ↦
-            by simp [FullSubcategory.comp_def, FullSubcategory.id_def]
-          right_triangle_components := fun Y ↦
-            by simp [FullSubcategory.comp_def, FullSubcategory.id_def] } }
+        { unit := { app Y := ObjectProperty.homMk ((ihom.coev X.obj).app Y.obj) }
+          counit := { app Y := ObjectProperty.homMk ((ihom.ev X.obj).app Y.obj) } } }
 
 @[simp]
 theorem ihom_obj (X Y : P.FullSubcategory) :
@@ -196,15 +189,12 @@ theorem ihom_obj (X Y : P.FullSubcategory) :
   rfl
 
 @[simp]
-theorem ihom_map (X : P.FullSubcategory) {Y Z : P.FullSubcategory}
-    (f : Y ⟶ Z) : (ihom X).map f = (ihom X.obj).map f :=
+theorem ihom_map_hom (X : P.FullSubcategory) {Y Z : P.FullSubcategory}
+    (f : Y ⟶ Z) : ((ihom X).map f).hom = (ihom X.obj).map f.hom :=
   rfl
 
 end Closed
 
 end ObjectProperty
-
-@[deprecated (since := "2025-03-05")]
-alias MonoidalCategory.MonoidalPredicate := ObjectProperty.IsMonoidal
 
 end CategoryTheory

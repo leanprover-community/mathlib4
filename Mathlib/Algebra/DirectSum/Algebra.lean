@@ -3,9 +3,10 @@ Copyright (c) 2021 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.DirectSum.Ring
+module
+
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.DirectSum.Ring
 
 /-! # Additively-graded algebra structures on `⨁ i, A i`
 
@@ -21,9 +22,9 @@ where all `A i` are `R`-modules. This is the extra structure needed to promote `
 
 * `DirectSum.GAlgebra R A`, the typeclass.
 * `DirectSum.toAlgebra` extends `DirectSum.toSemiring` to produce an `AlgHom`.
-
 -/
 
+@[expose] public section
 
 universe uι uR uA uB
 
@@ -67,12 +68,13 @@ instance _root_.GradedMonoid.isScalarTower_right :
 
 variable [DecidableEq ι]
 
+set_option backward.defeqAttrib.useBackward true in
 instance : Algebra R (⨁ i, A i) where
   algebraMap :=
   { toFun := (DirectSum.of A 0).comp GAlgebra.toFun
-    map_zero' := AddMonoidHom.map_zero _
-    map_add' := AddMonoidHom.map_add _
-    map_one' := DFunLike.congr_arg (DirectSum.of A 0) GAlgebra.map_one
+    map_zero' := map_zero _
+    map_add' := map_add _
+    map_one' := congr(DirectSum.of A 0 $GAlgebra.map_one)
     map_mul' a b := by
       simp only [AddMonoidHom.comp_apply]
       rw [of_mul_of]
@@ -85,10 +87,10 @@ instance : Algebra R (⨁ i, A i) where
     rw [of_mul_of, of_mul_of]
     apply DFinsupp.single_eq_of_sigma_eq (GAlgebra.commutes r ⟨i, xi⟩)
   smul_def' r x := by
-    change DistribMulAction.toAddMonoidHom _ r x = AddMonoidHom.mul (DirectSum.of _ _ _) x
+    change DistribSMul.toAddMonoidHom _ r x = AddMonoidHom.mul (DirectSum.of _ _ _) x
     apply DFunLike.congr_fun _ x
     ext i xi : 2
-    dsimp only [AddMonoidHom.comp_apply, DistribMulAction.toAddMonoidHom_apply,
+    dsimp only [AddMonoidHom.comp_apply, DistribSMul.toAddMonoidHom_apply,
       AddMonoidHom.mul_apply]
     rw [DirectSum.of_mul_of, ← of_smul]
     apply DFinsupp.single_eq_of_sigma_eq (GAlgebra.smul_def r ⟨i, xi⟩)
@@ -101,13 +103,15 @@ theorem algebraMap_toAddMonoid_hom :
     ↑(algebraMap R (⨁ i, A i)) = (DirectSum.of A 0).comp (GAlgebra.toFun : R →+ A 0) :=
   rfl
 
-/-- A family of `LinearMap`s preserving `DirectSum.GOne.one` and `DirectSum.GMul.mul`
+/--
+A family of `LinearMap`s preserving `DirectSum.GOne.one` and `DirectSum.GMul.mul`
 describes an `AlgHom` on `⨁ i, A i`. This is a stronger version of `DirectSum.toSemiring`.
 
-Of particular interest is the case when `A i` are bundled subojects, `f` is the family of
+Of particular interest is the case when `A i` are bundled subobjects, `f` is the family of
 coercions such as `Submodule.subtype (A i)`, and the `[GMonoid A]` structure originates from
 `DirectSum.GMonoid.ofAddSubmodules`, in which case the proofs about `GOne` and `GMul`
-can be discharged by `rfl`. -/
+can be discharged by `rfl`.
+-/
 @[simps]
 def toAlgebra (f : ∀ i, A i →ₗ[R] B) (hone : f _ GradedMonoid.GOne.one = 1)
     (hmul : ∀ {i j} (ai : A i) (aj : A j), f _ (GradedMonoid.GMul.mul ai aj) = f _ ai * f _ aj) :
@@ -115,13 +119,13 @@ def toAlgebra (f : ∀ i, A i →ₗ[R] B) (hone : f _ GradedMonoid.GOne.one = 1
   { toSemiring (fun i => (f i).toAddMonoidHom) hone @hmul with
     toFun := toSemiring (fun i => (f i).toAddMonoidHom) hone @hmul
     commutes' := fun r => by
-      show toModule R _ _ f (algebraMap R _ r) = _
+      change toModule R _ _ f (algebraMap R _ r) = _
       rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, map_smul, one_def,
         ← lof_eq_of R, toModule_lof, hone] }
 
 /-- Two `AlgHom`s out of a direct sum are equal if they agree on the generators.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem algHom_ext' ⦃f g : (⨁ i, A i) →ₐ[R] B⦄
     (h : ∀ i, f.toLinearMap.comp (lof _ _ A i) = g.toLinearMap.comp (lof _ _ A i)) : f = g :=
@@ -130,9 +134,11 @@ theorem algHom_ext' ⦃f g : (⨁ i, A i) →ₐ[R] B⦄
 theorem algHom_ext ⦃f g : (⨁ i, A i) →ₐ[R] B⦄ (h : ∀ i x, f (of A i x) = g (of A i x)) : f = g :=
   algHom_ext' R A fun i => LinearMap.ext <| h i
 
-/-- The piecewise multiplication from the `Mul` instance, as a bundled linear map.
+/--
+The piecewise multiplication from the `Mul` instance, as a bundled linear map.
 
-This is the graded version of `LinearMap.mul`, and the linear version of `DirectSum.gMulHom` -/
+This is the graded version of `LinearMap.mul`, and the linear version of `DirectSum.gMulHom`
+-/
 @[simps]
 def gMulLHom {i j} : A i →ₗ[R] A j →ₗ[R] A (i + j) where
   toFun a :=
@@ -147,7 +153,6 @@ def gMulLHom {i j} : A i →ₗ[R] A j →ₗ[R] A (i + j) where
 end DirectSum
 
 /-! ### Concrete instances -/
-
 
 /-- A direct sum of copies of an `Algebra` inherits the algebra structure. -/
 @[simps]

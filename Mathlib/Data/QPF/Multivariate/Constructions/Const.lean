@@ -3,8 +3,9 @@ Copyright (c) 2020 Simon Hudon. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Simon Hudon
 -/
-import Mathlib.Control.Functor.Multivariate
-import Mathlib.Data.QPF.Multivariate.Basic
+module
+
+public import Mathlib.Data.QPF.Multivariate.Basic
 
 /-!
 # Constant functors are QPFs
@@ -16,6 +17,7 @@ that are not actually functorial. For instance `Const n Nat` makes
 specification.
 -/
 
+@[expose] public section
 
 universe u
 
@@ -33,7 +35,7 @@ instance Const.inhabited {A α} [Inhabited A] : Inhabited (Const n A α) := ⟨(
 
 namespace Const
 
-open MvFunctor MvPFunctor
+open MvPFunctor
 
 variable {n} {A : Type u} {α β : TypeVec.{u} n} (f : α ⟹ β)
 

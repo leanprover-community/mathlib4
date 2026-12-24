@@ -3,7 +3,9 @@ Copyright (c) 2022 Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jujian Zhang, Eric Wieser
 -/
-import Mathlib.Algebra.GradedMonoid
+module
+
+public import Mathlib.Algebra.GradedMonoid
 
 /-!
 # Additively-graded multiplicative action structures
@@ -15,7 +17,7 @@ has an additively-graded multiplicative action on `M`. The typeclasses are:
 * `GradedMonoid.GSMul A M`
 * `GradedMonoid.GMulAction A M`
 
-With the `SigmaGraded` locale open, these respectively imbue:
+With the `SigmaGraded` scope open, these respectively imbue:
 
 * `SMul (GradedMonoid A) (GradedMonoid M)`
 * `MulAction (GradedMonoid A) (GradedMonoid M)`
@@ -44,13 +46,13 @@ a `MulAction` instance.
 graded action
 -/
 
+public section
 
 variable {ιA ιB ιM : Type*}
 
 namespace GradedMonoid
 
 /-! ### Typeclasses -/
-
 
 section Defs
 
@@ -96,7 +98,6 @@ end GradedMonoid
 
 /-! ### Shorthands for creating instance of the above typeclasses for collections of subobjects -/
 
-
 section Subobjects
 
 variable {R : Type*}
@@ -110,12 +111,12 @@ class SetLike.GradedSMul {S R N M : Type*} [SetLike S R] [SetLike N M] [SMul R M
 instance SetLike.toGSMul {S R N M : Type*} [SetLike S R] [SetLike N M] [SMul R M] [VAdd ιA ιB]
     (A : ιA → S) (B : ιB → N) [SetLike.GradedSMul A B] :
     GradedMonoid.GSMul (fun i ↦ A i) fun i ↦ B i where
-  smul a b := ⟨a.1 • b.1, SetLike.GradedSMul.smul_mem a.2 b.2⟩
+  smul a b := ⟨a.val • b.val, SetLike.GradedSMul.smul_mem a.property b.property⟩
 
 @[simp]
 theorem SetLike.coe_GSMul {S R N M : Type*} [SetLike S R] [SetLike N M] [SMul R M] [VAdd ιA ιB]
     (A : ιA → S) (B : ιB → N) [SetLike.GradedSMul A B] {i : ιA} {j : ιB} (x : A i) (y : B j) :
-    (@GradedMonoid.GSMul.smul ιA ιB (fun i ↦ A i) (fun i ↦ B i) _ _ i j x y : M) = x.1 • y.1 :=
+    (@GradedMonoid.GSMul.smul ιA ιB (fun i ↦ A i) (fun i ↦ B i) _ _ i j x y : M) = x.val • y.val :=
   rfl
 
 /-- Internally graded version of `Mul.toSMul`. -/
@@ -134,8 +135,5 @@ theorem SetLike.IsHomogeneousElem.graded_smul [VAdd ιA ιB] [SMul R M] {A : ιA
     SetLike.IsHomogeneousElem A a → SetLike.IsHomogeneousElem B b →
     SetLike.IsHomogeneousElem B (a • b)
   | ⟨i, hi⟩, ⟨j, hj⟩ => ⟨i +ᵥ j, SetLike.GradedSMul.smul_mem hi hj⟩
-
-@[deprecated (since := "2025-01-31")] alias SetLike.Homogeneous.graded_smul :=
-  SetLike.IsHomogeneousElem.graded_smul
 
 end HomogeneousElements

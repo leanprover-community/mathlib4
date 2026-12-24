@@ -3,9 +3,12 @@ Copyright (c) 2017 Johannes Hölzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Mario Carneiro, Kyle Miller
 -/
-import Mathlib.Data.Finite.Prod
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Data.Set.Functor
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Set.Functor
+
+import Mathlib.Basic.Finite.Prod
 
 /-!
 # Finiteness of the Set monad operations
@@ -15,13 +18,15 @@ import Mathlib.Data.Set.Functor
 finite sets
 -/
 
-assert_not_exists OrderedRing MonoidWithZero
+@[expose] public section
 
-open Set Function
+assert_not_exists IsOrderedRing MonoidWithZero
+
+open Set
 
 universe u v w x
 
-variable {α : Type u} {β : Type v} {ι : Sort w} {γ : Type x}
+variable {α : Type u} {β : Type v}
 
 namespace Set
 
@@ -37,6 +42,7 @@ attribute [local instance] Set.monad
 
 /-- If `s : Set α` is a set with `Fintype` instance and `f : α → Set β` is a function such that
 each `f a`, `a ∈ s`, has a `Fintype` structure, then `s >>= f` has a `Fintype` structure. -/
+@[instance_reducible]
 def fintypeBind {α β} [DecidableEq β] (s : Set α) [Fintype s] (f : α → Set β)
     (H : ∀ a ∈ s, Fintype (f a)) : Fintype (s >>= f) :=
   Set.fintypeBiUnion s f H
@@ -74,7 +80,6 @@ Some set instances do not appear here since they are consequences of others, for
 `Subtype.Finite` for subsets of a finite type.
 -/
 
-
 namespace Finite.Set
 
 theorem finite_pure (a : α) : (pure a : Set α).Finite :=
@@ -96,7 +101,6 @@ Every constructor here should have a corresponding `Fintype` instance in the pre
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 

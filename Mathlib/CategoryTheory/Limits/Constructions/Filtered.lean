@@ -1,10 +1,13 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
-import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
-import Mathlib.CategoryTheory.Limits.Opposites
+module
+
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Filtered
+public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 
 /-!
 # Constructing colimits from finite colimits and filtered colimits
@@ -19,6 +22,7 @@ diagram of all coproducts of finite subsets of `α`.
 We also deduce the dual statement by invoking the original statement in `Cᵒᵖ`.
 -/
 
+@[expose] public section
 
 universe w v u
 
@@ -35,16 +39,17 @@ namespace CoproductsFromFiniteFiltered
 variable [HasFiniteCoproducts C]
 
 /-- If `C` has finite coproducts, a functor `Discrete α ⥤ C` lifts to a functor
-    `Finset (Discrete α) ⥤ C` by taking coproducts. -/
+`Finset (Discrete α) ⥤ C` by taking coproducts. -/
 @[simps!]
 def liftToFinsetObj (F : Discrete α ⥤ C) : Finset (Discrete α) ⥤ C where
   obj s := ∐ fun x : s => F.obj x
   map {_ Y} h := Sigma.desc fun y =>
-    Sigma.ι (fun (x : { x // x ∈ Y }) => F.obj x) ⟨y, h.down.down y.2⟩
+    Sigma.ι (fun (x : { x // x ∈ Y }) => F.obj x) ⟨y, h.down.down y.property⟩
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- If `C` has finite coproducts and filtered colimits, we can construct arbitrary coproducts by
-    taking the colimit of the diagram formed by the coproducts of finite sets over the indexing
-    type. -/
+taking the colimit of the diagram formed by the coproducts of finite sets over the indexing type. -/
 @[simps!]
 def liftToFinsetColimitCocone [HasColimitsOfShape (Finset (Discrete α)) C]
     (F : Discrete α ⥤ C) : ColimitCocone F where
@@ -65,11 +70,12 @@ def liftToFinsetColimitCocone [HasColimitsOfShape (Finset (Discrete α)) C]
         dsimp [liftToFinsetObj]
         apply colimit.hom_ext
         rintro ⟨⟨j, hj⟩⟩
-        convert h j using 1
+        convert! h j using 1
         · simp [← colimit.w (liftToFinsetObj F) ⟨⟨Finset.singleton_subset_iff.2 hj⟩⟩]
           rfl
         · simp }
 
+set_option backward.defeqAttrib.useBackward true in
 variable (C) (α) in
 /-- The functor taking a functor `Discrete α ⥤ C` to a functor `Finset (Discrete α) ⥤ C` by taking
 coproducts. -/
@@ -78,6 +84,7 @@ def liftToFinset : (Discrete α ⥤ C) ⥤ (Finset (Discrete α) ⥤ C) where
   obj := liftToFinsetObj
   map := fun β => { app := fun _ => Sigma.map (fun x => β.app x.val) }
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The converse of the construction in `liftToFinsetColimitCocone`: we can form a cocone on the
 coproduct of `f` whose legs are the coproducts over the finite subsets of `α`. -/
 @[simps!]
@@ -86,20 +93,23 @@ def finiteSubcoproductsCocone (f : α → C) [HasCoproduct f] :
   pt := ∐ f
   ι := { app S := Sigma.desc fun s => Sigma.ι f _ }
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- The cocone `finiteSubcoproductsCocone` is a colimit cocone. -/
 def isColimitFiniteSubproductsCocone (f : α → C) [HasColimitsOfShape (Finset (Discrete α)) C]
     [HasCoproduct f] : IsColimit (finiteSubcoproductsCocone f) :=
   IsColimit.ofIsoColimit (colimit.isColimit _)
-    (Cocones.ext (IsColimit.coconePointUniqueUpToIso
+    (Cocone.ext (IsColimit.coconePointUniqueUpToIso
       (liftToFinsetColimitCocone (Discrete.functor f)).isColimit (colimit.isColimit _) :) (by
     intro S
     simp only [liftToFinsetObj_obj, Discrete.functor_obj_eq_as, finiteSubcoproductsCocone_pt,
-      colimit.cocone_x, Functor.const_obj_obj, colimit.cocone_ι, finiteSubcoproductsCocone_ι_app]
+      colimit.cocone_x, colimit.cocone_ι, finiteSubcoproductsCocone_ι_app]
     ext j
     rw [← Category.assoc]
-    convert IsColimit.comp_coconePointUniqueUpToIso_hom
-      (liftToFinsetColimitCocone (Discrete.functor f)).isColimit (colimit.isColimit _) j
-    · simp [← colimit.w (liftToFinsetObj _) (homOfLE (x := {j.1}) (y := S) (by simp))]
+    convert!
+      IsColimit.comp_coconePointUniqueUpToIso_hom
+        (liftToFinsetColimitCocone (Discrete.functor f)).isColimit (colimit.isColimit _) j
+    · simp [← colimit.w (liftToFinsetObj _) (homOfLE (x := {j.val}) (y := S) (by simp))]
     · simp))
 
 end CoproductsFromFiniteFiltered
@@ -107,8 +117,8 @@ end CoproductsFromFiniteFiltered
 open CoproductsFromFiniteFiltered
 
 theorem hasCoproducts_of_finite_and_filtered [HasFiniteCoproducts C]
-    [HasFilteredColimitsOfSize.{w, w} C] : HasCoproducts.{w} C := fun α => by
-  classical exact ⟨fun F => HasColimit.mk (liftToFinsetColimitCocone F)⟩
+    [HasFilteredColimitsOfSize.{w, w} C] : HasCoproducts.{w} C := .mk fun α => by
+  exact ⟨fun F => HasColimit.mk (liftToFinsetColimitCocone F)⟩
 
 theorem has_colimits_of_finite_and_filtered [HasFiniteColimits C]
     [HasFilteredColimitsOfSize.{w, w} C] : HasColimitsOfSize.{w, w} C :=
@@ -132,6 +142,7 @@ section
 variable [HasFiniteCoproducts C] [HasColimitsOfShape (Finset (Discrete α)) C]
     [HasColimitsOfShape (Discrete α) C]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Helper construction for `liftToFinsetColimIso`. -/
 @[reassoc]
 theorem liftToFinsetColimIso_aux (F : Discrete α ⥤ C) {J : Finset (Discrete α)} (j : J) :
@@ -140,6 +151,8 @@ theorem liftToFinsetColimIso_aux (F : Discrete α ⥤ C) {J : Finset (Discrete �
     = colimit.ι F j := by
   simp [colimit.isoColimitCocone, IsColimit.coconePointUniqueUpToIso]
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- The `liftToFinset` functor, precomposed with forming a colimit, is a coproduct on the original
 functor. -/
 def liftToFinsetColimIso : liftToFinset C α ⋙ colim ≅ colim :=
@@ -148,19 +161,18 @@ def liftToFinsetColimIso : liftToFinset C α ⋙ colim ≅ colim :=
     (fun β => by
       simp only [Functor.comp_obj, colim_obj, Functor.comp_map, colim_map, Iso.symm_hom]
       ext J
-      simp only [liftToFinset_obj_obj, liftToFinset_map_app]
+      simp only [liftToFinset_obj_obj]
       ext j
-      simp only [liftToFinset, ι_colimMap_assoc, liftToFinsetObj_obj, Discrete.functor_obj_eq_as,
-        Discrete.natTrans_app, liftToFinsetColimIso_aux, liftToFinsetColimIso_aux_assoc,
-        ι_colimMap])
+      simp [liftToFinset, liftToFinsetColimIso_aux, liftToFinsetColimIso_aux_assoc])
 
 end
 
+set_option backward.defeqAttrib.useBackward true in
 /-- `liftToFinset`, when composed with the evaluation functor, results in the whiskering composed
 with `colim`. -/
 def liftToFinsetEvaluationIso [HasFiniteCoproducts C] (I : Finset (Discrete α)) :
     liftToFinset C α ⋙ (evaluation _ _).obj I ≅
-    (whiskeringLeft _ _ _).obj (Discrete.functor (·.val)) ⋙ colim (J := Discrete I) :=
+    (Functor.whiskeringLeft _ _ _).obj (Discrete.functor (·.val)) ⋙ colim (J := Discrete I) :=
   NatIso.ofComponents (fun _ => HasColimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _))
     fun _ => by dsimp; ext; simp
 
@@ -171,17 +183,17 @@ namespace ProductsFromFiniteCofiltered
 variable [HasFiniteProducts C]
 
 /-- If `C` has finite coproducts, a functor `Discrete α ⥤ C` lifts to a functor
-    `Finset (Discrete α) ⥤ C` by taking coproducts. -/
+`Finset (Discrete α) ⥤ C` by taking coproducts. -/
 @[simps!]
 def liftToFinsetObj (F : Discrete α ⥤ C) : (Finset (Discrete α))ᵒᵖ ⥤ C where
   obj s := ∏ᶜ (fun x : s.unop => F.obj x)
   map {Y _} h := Pi.lift fun y =>
-    Pi.π (fun (x : { x // x ∈ Y.unop }) => F.obj x) ⟨y, h.unop.down.down y.2⟩
+    Pi.π (fun (x : { x // x ∈ Y.unop }) => F.obj x) ⟨y, h.unop.down.down y.property⟩
 
-
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- If `C` has finite coproducts and filtered colimits, we can construct arbitrary coproducts by
-    taking the colimit of the diagram formed by the coproducts of finite sets over the indexing
-    type. -/
+taking the colimit of the diagram formed by the coproducts of finite sets over the indexing type. -/
 @[simps!]
 def liftToFinsetLimitCone [HasLimitsOfShape (Finset (Discrete α))ᵒᵖ C]
     (F : Discrete α ⥤ C) : LimitCone F where
@@ -200,11 +212,12 @@ def liftToFinsetLimitCone [HasLimitsOfShape (Finset (Discrete α))ᵒᵖ C]
         dsimp [liftToFinsetObj]
         apply limit.hom_ext
         rintro ⟨⟨j, hj⟩⟩
-        convert h j using 1
+        convert! h j using 1
         · simp [← limit.w (liftToFinsetObj F) ⟨⟨⟨Finset.singleton_subset_iff.2 hj⟩⟩⟩]
           rfl
         · simp }
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The converse of the construction in `liftToFinsetLimitCone`: we can form a cone on the
 product of `f` whose legs are the products over the finite subsets of `α`. -/
 @[simps!]
@@ -213,11 +226,13 @@ def finiteSubproductsCone (f : α → C) [HasProduct f] :
   pt := ∏ᶜ f
   π := { app S := Pi.lift fun s => Pi.π f _ }
 
+set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 /-- The cone `finiteSubproductsCone` is a limit cone. -/
 def isLimitFiniteSubproductsCone (f : α → C) [HasLimitsOfShape (Finset (Discrete α))ᵒᵖ C]
     [HasProduct f] : IsLimit (finiteSubproductsCone f) :=
   IsLimit.ofIsoLimit (limit.isLimit _)
-    (Cones.ext (IsLimit.conePointUniqueUpToIso
+    (Cone.ext (IsLimit.conePointUniqueUpToIso
       (liftToFinsetLimitCone (Discrete.functor f)).isLimit (limit.isLimit _) :) (by
     intro S
     simp only [limit.cone_x, Functor.const_obj_obj, liftToFinsetObj_obj, Discrete.functor_obj_eq_as,
@@ -227,10 +242,11 @@ def isLimitFiniteSubproductsCone (f : α → C) [HasLimitsOfShape (Finset (Discr
       limit.conePointUniqueUpToIso_hom_comp, liftToFinsetLimitCone_cone_pt, Discrete.mk_as,
       liftToFinsetLimitCone_cone_π_app]
     simp [← limit.w (liftToFinsetObj _)
-      (Quiver.Hom.op (homOfLE (x := {j.1}) (y := S.unop) (by simp)))]))
+      (Quiver.Hom.op (homOfLE (x := {j.val}) (y := S.unop) (by simp)))]))
 
 variable (C) (α)
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The functor taking a functor `Discrete α ⥤ C` to a functor `Finset (Discrete α) ⥤ C` by taking
 coproducts. -/
 @[simps!]
@@ -238,6 +254,7 @@ def liftToFinset : (Discrete α ⥤ C) ⥤ ((Finset (Discrete α))ᵒᵖ ⥤ C) 
   obj := liftToFinsetObj
   map := fun β => { app := fun _ => Pi.map (fun x => β.app x.val) }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The `liftToFinset` functor, precomposed with forming a colimit, is a coproduct on the original
 functor. -/
 def liftToFinsetLimIso [HasLimitsOfShape (Finset (Discrete α))ᵒᵖ C]
@@ -249,13 +266,14 @@ def liftToFinsetLimIso [HasLimitsOfShape (Finset (Discrete α))ᵒᵖ C]
       ext J
       simp [liftToFinset])
 
+set_option backward.defeqAttrib.useBackward true in
 /-- `liftToFinset`, when composed with the evaluation functor, results in the whiskering composed
 with `colim`. -/
 def liftToFinsetEvaluationIso (I : Finset (Discrete α)) :
     liftToFinset C α ⋙ (evaluation _ _).obj ⟨I⟩ ≅
-    (whiskeringLeft _ _ _).obj (Discrete.functor (·.val)) ⋙ lim (J := Discrete I) :=
+    (Functor.whiskeringLeft _ _ _).obj (Discrete.functor (·.val)) ⋙ lim (J := Discrete I) :=
   NatIso.ofComponents (fun _ => HasLimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _))
-    fun _ => by dsimp; ext; simp
+    fun _ => by dsimp; ext; simp [Pi.map]
 
 end ProductsFromFiniteCofiltered
 

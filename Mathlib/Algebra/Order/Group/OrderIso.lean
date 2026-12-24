@@ -3,16 +3,17 @@ Copyright (c) 2016 Jeremy Avigad. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Johannes Hölzl
 -/
-import Mathlib.Algebra.Group.Units.Equiv
-import Mathlib.Algebra.Order.Group.Unbundled.Basic
-import Mathlib.Order.Hom.Basic
+module
+
+public import Mathlib.Algebra.Group.Units.Equiv
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+public import Mathlib.Order.Hom.Basic
 
 /-!
 # Inverse and multiplication as order isomorphisms in ordered groups
-
 -/
 
-open Function
+@[expose] public section
 
 universe u
 
@@ -31,27 +32,34 @@ section
 variable (α)
 
 /-- `x ↦ x⁻¹` as an order-reversing equivalence. -/
-@[to_additive (attr := simps!) "`x ↦ -x` as an order-reversing equivalence."]
+@[to_additive (attr := simps!) /-- `x ↦ -x` as an order-reversing equivalence. -/]
 def OrderIso.inv : α ≃o αᵒᵈ where
   toEquiv := (Equiv.inv α).trans OrderDual.toDual
   map_rel_iff' {_ _} := inv_le_inv_iff (α := α)
 
 end
 
-@[to_additive neg_le]
-theorem inv_le' : a⁻¹ ≤ b ↔ b⁻¹ ≤ a :=
+@[to_additive]
+theorem inv_le : a⁻¹ ≤ b ↔ b⁻¹ ≤ a :=
   (OrderIso.inv α).symm_apply_le
 
-alias ⟨inv_le_of_inv_le', _⟩ := inv_le'
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le] alias inv_le' := inv_le
 
-attribute [to_additive neg_le_of_neg_le] inv_le_of_inv_le'
+alias ⟨inv_le_of_inv_le, _⟩ := inv_le
 
-@[to_additive le_neg]
-theorem le_inv' : a ≤ b⁻¹ ↔ b ≤ a⁻¹ :=
+attribute [to_additive] inv_le_of_inv_le
+
+@[deprecated (since := "2026-11-22"), to_additive existing neg_le_of_neg_le]
+alias inv_le_of_inv_le' := inv_le_of_inv_le
+
+@[to_additive]
+theorem le_inv : a ≤ b⁻¹ ↔ b ≤ a⁻¹ :=
   (OrderIso.inv α).le_symm_apply
 
+@[deprecated (since := "2026-11-22"), to_additive existing le_neg] alias le_inv' := le_inv
+
 /-- `x ↦ a / x` as an order-reversing equivalence. -/
-@[to_additive (attr := simps!) "`x ↦ a - x` as an order-reversing equivalence."]
+@[to_additive (attr := simps!) /-- `x ↦ a - x` as an order-reversing equivalence. -/]
 def OrderIso.divLeft (a : α) : α ≃o αᵒᵈ where
   toEquiv := (Equiv.divLeft a).trans OrderDual.toDual
   map_rel_iff' {_ _} := div_le_div_iff_left (α := α) _
@@ -60,7 +68,7 @@ end TypeclassesLeftRightLE
 
 end Group
 
-alias ⟨le_inv_of_le_inv, _⟩ := le_inv'
+alias ⟨le_inv_of_le_inv, _⟩ := le_inv
 
 attribute [to_additive] le_inv_of_le_inv
 
@@ -74,7 +82,7 @@ variable [MulRightMono α] {a : α}
 
 /-- `Equiv.mulRight` as an `OrderIso`. See also `OrderEmbedding.mulRight`. -/
 @[to_additive (attr := simps! +simpRhs toEquiv apply)
-  "`Equiv.addRight` as an `OrderIso`. See also `OrderEmbedding.addRight`."]
+  /-- `Equiv.addRight` as an `OrderIso`. See also `OrderEmbedding.addRight`. -/]
 def OrderIso.mulRight (a : α) : α ≃o α where
   map_rel_iff' {_ _} := mul_le_mul_iff_right a
   toEquiv := Equiv.mulRight a
@@ -85,7 +93,7 @@ theorem OrderIso.mulRight_symm (a : α) : (OrderIso.mulRight a).symm = OrderIso.
   rfl
 
 /-- `x ↦ x / a` as an order isomorphism. -/
-@[to_additive (attr := simps!) "`x ↦ x - a` as an order isomorphism."]
+@[to_additive (attr := simps!) /-- `x ↦ x - a` as an order isomorphism. -/]
 def OrderIso.divRight (a : α) : α ≃o α where
   toEquiv := Equiv.divRight a
   map_rel_iff' {_ _} := div_le_div_iff_right a
@@ -98,7 +106,7 @@ variable [MulLeftMono α]
 
 /-- `Equiv.mulLeft` as an `OrderIso`. See also `OrderEmbedding.mulLeft`. -/
 @[to_additive (attr := simps! +simpRhs toEquiv apply)
-  "`Equiv.addLeft` as an `OrderIso`. See also `OrderEmbedding.addLeft`."]
+  /-- `Equiv.addLeft` as an `OrderIso`. See also `OrderEmbedding.addLeft`. -/]
 def OrderIso.mulLeft (a : α) : α ≃o α where
   map_rel_iff' {_ _} := mul_le_mul_iff_left a
   toEquiv := Equiv.mulLeft a

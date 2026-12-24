@@ -3,8 +3,11 @@ Copyright (c) 2017 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+
 import Mathlib.Data.Finset.Union
-import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Pigeonhole principles in finite types
@@ -12,6 +15,7 @@ import Mathlib.Data.Fintype.EquivFin
 ## Main declarations
 
 We provide the following versions of the pigeonholes principle.
+
 * `Fintype.exists_ne_map_eq_of_card_lt` and `isEmpty_of_card_lt`: Finitely many pigeons and
   pigeonholes. Weak formulation.
 * `Finite.exists_ne_map_eq_of_infinite`: Infinitely many pigeons in finitely many pigeonholes.
@@ -22,15 +26,17 @@ We provide the following versions of the pigeonholes principle.
 Some more pigeonhole-like statements can be found in `Data.Fintype.CardEmbedding`.
 -/
 
+public section
+
 assert_not_exists MonoidWithZero MulAction
 
 open Function
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
-open Finset Function
+open Finset
 
 namespace Fintype
 
@@ -48,10 +54,12 @@ end Fintype
 
 namespace Function.Embedding
 
-/-- If `‖β‖ < ‖α‖` there are no embeddings `α ↪ β`.
+/--
+If `‖β‖ < ‖α‖` there are no embeddings `α ↪ β`.
 This is a formulation of the pigeonhole principle.
 
-Note this cannot be an instance as it needs `h`. -/
+Note this cannot be an instance as it needs `h`.
+-/
 @[simp]
 theorem isEmpty_of_card_lt [Fintype α] [Fintype β] (h : Fintype.card β < Fintype.card α) :
     IsEmpty (α ↪ β) :=
@@ -61,7 +69,8 @@ theorem isEmpty_of_card_lt [Fintype α] [Fintype β] (h : Fintype.card β < Fint
 
 end Function.Embedding
 
-/-- The pigeonhole principle for infinitely many pigeons in finitely many pigeonholes. If there are
+/--
+The pigeonhole principle for infinitely many pigeons in finitely many pigeonholes. If there are
 infinitely many pigeons in finitely many pigeonholes, then there are at least two pigeons in the
 same pigeonhole.
 
@@ -71,7 +80,9 @@ theorem Finite.exists_ne_map_eq_of_infinite {α β} [Infinite α] [Finite β] (f
     ∃ x y : α, x ≠ y ∧ f x = f y := by
   simpa [Injective, and_comm] using not_injective_infinite_finite f
 
-/-- The strong pigeonhole principle for infinitely many pigeons in
+attribute [local instance] Fintype.ofFinite in
+/--
+The strong pigeonhole principle for infinitely many pigeons in
 finitely many pigeonholes.  If there are infinitely many pigeons in
 finitely many pigeonholes, then there is a pigeonhole with infinitely
 many pigeons.
@@ -83,7 +94,6 @@ theorem Finite.exists_infinite_fiber [Infinite α] [Finite β] (f : α → β) :
   classical
     by_contra! hf
     cases nonempty_fintype β
-    haveI := fun y => fintypeOfNotInfinite <| hf y
     let key : Fintype α :=
       { elems := univ.biUnion fun y : β => (f ⁻¹' {y}).toFinset
         complete := by simp }

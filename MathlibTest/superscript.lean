@@ -1,6 +1,14 @@
-import Mathlib.Util.Superscript
-import Mathlib.Tactic.UnsetOption
-import Lean.PrettyPrinter
+module
+
+public meta import Lean.PrettyPrinter
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
+public meta import Mathlib.Util.Superscript
+public import Mathlib.Tactic.UnsetOption
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+@[expose] public section
 
 section
 
@@ -96,23 +104,23 @@ local syntax:arg "testsup(" noWs superscript(term) noWs ")" : term
 local macro_rules | `(testsup($a:superscript)) => `(checkSuperscript $a)
 
 @[app_delab checkSubscript]
-private def delabCheckSubscript : Delab := withOverApp 2 do
+meta def delabCheckSubscript : Delab := withOverApp 2 do
   let sub ← withAppArg delabSubscript
   `(testsub($sub:subscript))
 
 @[app_delab checkSuperscript]
-private def delabCheckSuperscript : Delab := withOverApp 2 do
+meta def delabCheckSuperscript : Delab := withOverApp 2 do
   let sup ← withAppArg delabSuperscript
   `(testsup($sup:superscript))
 
 universe u v
 
-/-- `α` can not be subscripted or superscripted. -/
+/-- `α` cannot be subscripted or superscripted. -/
 private def α {γ : Type u} {δ : Type v} : γ → δ → δ := fun _ ↦ id
 /-- `β` can be both subscripted and superscripted. -/
 private def β {γ : Type u} {δ : Type v} : γ → δ → δ := fun _ ↦ id
 
-/-- `d` can not be subscripted, so we create an alias for `id`. -/
+/-- `d` cannot be subscripted, so we create an alias for `id`. -/
 private abbrev ID {γ : Sort u} := @id γ
 
 variable (n : Nat)
@@ -194,11 +202,10 @@ open Nat' (γ) in
 #guard_msgs in #check testsub(ᵧ ₙ)
 
 /- The delaborator should reject metavariables. -/
-set_option pp.mvars false in
 /-- info: checkSubscript ?_ : Unit -/
 #guard_msgs in #check checkSubscript ?_
 
-/- The delaborator should reject because `n` is shadowed and `✝` can not be
+/- The delaborator should reject because `n` is shadowed and `✝` cannot be
 subscripted. -/
 variable {x} (hx : x = testsub(ₙ)) (n : True) in
 /-- info: hx : x = checkSubscript n✝ -/
@@ -229,11 +236,10 @@ open Nat' (γ) in
 #guard_msgs in #check testsup(ᵞ ⁿ)
 
 /- The delaborator should reject metavariables. -/
-set_option pp.mvars false in
 /-- info: checkSuperscript ?_ : Unit -/
 #guard_msgs in #check checkSuperscript ?_
 
-/- The delaborator should reject because `n` is shadowed and `✝` can not be
+/- The delaborator should reject because `n` is shadowed and `✝` cannot be
 superscripted. -/
 variable {x} (hx : x = testsup(ⁿ)) (n : True) in
 /-- info: hx : x = checkSuperscript n✝ -/

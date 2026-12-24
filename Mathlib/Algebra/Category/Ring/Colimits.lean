@@ -3,8 +3,10 @@ Copyright (c) 2019 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison
 -/
-import Mathlib.Algebra.Category.Ring.Basic
-import Mathlib.CategoryTheory.Limits.HasLimits
+module
+
+public import Mathlib.Algebra.Category.Ring.Basic
+public import Mathlib.CategoryTheory.Limits.HasLimits
 
 /-!
 # The category of commutative rings has all colimits.
@@ -15,11 +17,11 @@ It is a very uniform approach, that conceivably could be synthesised directly
 by a tactic that analyses the shape of `CommRing` and `RingHom`.
 -/
 
+@[expose] public section
 
 universe u v
 
 open CategoryTheory Limits
-
 
 namespace RingCat.Colimits
 
@@ -30,7 +32,6 @@ then taking the quotient by the ring laws within each ring,
 and the identifications given by the morphisms in the diagram.
 -/
 
-
 variable {J : Type v} [SmallCategory J] (F : J ⥤ RingCat.{v})
 
 /-- An inductive type representing all ring expressions (without Relations)
@@ -39,7 +40,6 @@ on a collection of types indexed by the objects of `J`.
 inductive Prequotient
   -- There's always `of`
   | of : ∀ (j : J) (_ : F.obj j), Prequotient
-
   -- Then one generator for each operation
   | zero : Prequotient
   | one : Prequotient
@@ -95,11 +95,9 @@ inductive Relation : Prequotient F → Prequotient F → Prop -- Make it an equi
 
 /-- The setoid corresponding to commutative expressions modulo monoid Relations and identifications.
 -/
-def colimitSetoid : Setoid (Prequotient F) where
+instance colimitSetoid : Setoid (Prequotient F) where
   r := Relation F
   iseqv := ⟨Relation.refl, Relation.symm _ _, Relation.trans _ _ _⟩
-
-attribute [instance] colimitSetoid
 
 /-- The underlying type of the colimit of a diagram in `CommRingCat`.
 -/
@@ -176,7 +174,7 @@ theorem quot_mul (x y) :
 
 /-- The bundled ring giving the colimit of a diagram. -/
 def colimit : RingCat :=
-  RingCat.of (ColimitType F)
+  ↧(ColimitType F)
 
 /-- The function from a given ring in the diagram to the colimit ring. -/
 def coconeFun (j : J) (x : F.obj j) : ColimitType F :=
@@ -228,12 +226,12 @@ def descFun (s : Cocone F) : ColimitType F → s.pt := by
     | refl => rfl
     | symm x y _ ih => exact ih.symm
     | trans x y z _ _ ih1 ih2 => exact ih1.trans ih2
-    | map j j' f x => exact RingHom.congr_fun (congrArg Hom.hom <| s.ι.naturality f) x
-    | zero j => simp
-    | one j => simp
-    | neg j x => simp
-    | add j x y => simp
-    | mul j x y => simp
+    | map j j' f x => congrm $(s.ι.naturality f).hom x
+    | zero j => simp +instances
+    | one j => simp +instances
+    | neg j x => simp +instances
+    | add j x y => simp +instances
+    | mul j x y => simp +instances
     | neg_1 x x' r ih => dsimp; rw [ih]
     | add_1 x x' y r ih => dsimp; rw [ih]
     | add_2 x y y' r ih => dsimp; rw [ih]
@@ -265,6 +263,7 @@ def descMorphism (s : Cocone F) : colimit F ⟶ s.pt := ofHom
       rfl
     map_mul' := fun x y ↦ by exact Quot.induction_on₂ x y fun a b => rfl }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Evidence that the proposed colimit is the colimit. -/
 def colimitIsColimit : IsColimit (colimitCocone F) where
   desc s := descMorphism F s
@@ -276,7 +275,7 @@ def colimitIsColimit : IsColimit (colimitCocone F) where
     | one => simp
     | neg x ih => simp [ih]
     | of j x =>
-      exact congr_fun (congr_arg (fun f : F.obj j ⟶ s.pt => (f : F.obj j → s.pt)) (w j)) x
+      congrm $(w j) x
     | add x y ih_x ih_y => simp [ih_x, ih_y]
     | mul x y ih_x ih_y => simp [ih_x, ih_y]
 
@@ -325,7 +324,6 @@ free commutative ring on the disjoint union of all the commutative rings in the 
 then taking the quotient by the commutative ring laws within each commutative ring,
 and the identifications given by the morphisms in the diagram.
 -/
-
 
 variable {J : Type v} [SmallCategory J] (F : J ⥤ CommRingCat.{v})
 
@@ -389,11 +387,9 @@ inductive Relation : Prequotient F → Prequotient F → Prop -- Make it an equi
 
 /-- The setoid corresponding to commutative expressions modulo monoid Relations and identifications.
 -/
-def colimitSetoid : Setoid (Prequotient F) where
+instance colimitSetoid : Setoid (Prequotient F) where
   r := Relation F
   iseqv := ⟨Relation.refl, Relation.symm _ _, Relation.trans _ _ _⟩
-
-attribute [instance] colimitSetoid
 
 /-- The underlying type of the colimit of a diagram in `CommRingCat`.
 -/
@@ -475,7 +471,7 @@ theorem quot_mul (x y) :
 
 /-- The bundled commutative ring giving the colimit of a diagram. -/
 def colimit : CommRingCat :=
-  CommRingCat.of (ColimitType F)
+  ↧(ColimitType F)
 
 /-- The function from a given commutative ring in the diagram to the colimit commutative ring. -/
 def coconeFun (j : J) (x : F.obj j) : ColimitType F :=
@@ -483,7 +479,7 @@ def coconeFun (j : J) (x : F.obj j) : ColimitType F :=
 
 /-- The ring homomorphism from a given commutative ring in the diagram to the colimit commutative
 ring. -/
-def coconeMorphism (j : J) : F.obj j ⟶ colimit F := ofHom <|
+def coconeMorphism (j : J) : F.obj j ⟶ colimit F := ofHom
   { toFun := coconeFun F j
     map_one' := by apply Quot.sound; apply Relation.one
     map_mul' := by intros; apply Quot.sound; apply Relation.mul
@@ -527,12 +523,12 @@ def descFun (s : Cocone F) : ColimitType F → s.pt := by
     | refl => rfl
     | symm x y _ ih => exact ih.symm
     | trans x y z _ _ ih1 ih2 => exact ih1.trans ih2
-    | map j j' f x => exact RingHom.congr_fun (congrArg Hom.hom <| s.ι.naturality f) x
-    | zero j => simp
-    | one j => simp
-    | neg j x => simp
-    | add j x y => simp
-    | mul j x y => simp
+    | map j j' f x => congrm $(s.ι.naturality f).hom x
+    | zero j => simp +instances
+    | one j => simp +instances
+    | neg j x => simp +instances
+    | add j x y => simp +instances
+    | mul j x y => simp +instances
     | neg_1 x x' r ih => dsimp; rw [ih]
     | add_1 x x' y r ih => dsimp; rw [ih]
     | add_2 x y y' r ih => dsimp; rw [ih]
@@ -565,6 +561,7 @@ def descMorphism (s : Cocone F) : colimit F ⟶ s.pt := ofHom
       rfl
     map_mul' := fun x y ↦ by exact Quot.induction_on₂ x y fun a b => rfl }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Evidence that the proposed colimit is the colimit. -/
 def colimitIsColimit : IsColimit (colimitCocone F) where
   desc := fun s ↦ descMorphism F s
@@ -576,7 +573,7 @@ def colimitIsColimit : IsColimit (colimitCocone F) where
     | one => simp
     | neg x ih => simp [ih]
     | of j x =>
-      exact congr_fun (congr_arg (fun f : F.obj j ⟶ s.pt => (f : F.obj j → s.pt)) (w j)) x
+      congrm $(w j) x
     | add x y ih_x ih_y => simp [ih_x, ih_y]
     | mul x y ih_x ih_y => simp [ih_x, ih_y]
 

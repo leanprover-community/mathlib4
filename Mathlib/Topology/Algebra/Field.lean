@@ -3,37 +3,42 @@ Copyright (c) 2021 Patrick Massot. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Patrick Massot, Kim Morrison
 -/
-import Mathlib.Algebra.Field.Subfield.Defs
-import Mathlib.Algebra.GroupWithZero.Divisibility
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Topology.Order.LocalExtr
+module
+
+public import Mathlib.Algebra.Field.Subfield.Defs
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.Algebra.Order.Nonneg.Field
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.Order.Nonneg
 
 /-!
 # Topological fields
 
 A topological division ring is a topological ring whose inversion function is continuous at every
 non-zero element.
-
 -/
+
+@[expose] public section
 
 variable {K : Type*} [DivisionRing K] [TopologicalSpace K]
 
 /-- Left-multiplication by a nonzero element of a topological division ring is proper, i.e.,
 inverse images of compact sets are compact. -/
-theorem Filter.tendsto_cocompact_mul_left₀ [ContinuousMul K] {a : K} (ha : a ≠ 0) :
+theorem Filter.tendsto_cocompact_mul_left₀ [SeparatelyContinuousMul K] {a : K} (ha : a ≠ 0) :
     Filter.Tendsto (fun x : K => a * x) (Filter.cocompact K) (Filter.cocompact K) :=
   Filter.tendsto_cocompact_mul_left (inv_mul_cancel₀ ha)
 
 /-- Right-multiplication by a nonzero element of a topological division ring is proper, i.e.,
 inverse images of compact sets are compact. -/
-theorem Filter.tendsto_cocompact_mul_right₀ [ContinuousMul K] {a : K} (ha : a ≠ 0) :
+theorem Filter.tendsto_cocompact_mul_right₀ [SeparatelyContinuousMul K] {a : K} (ha : a ≠ 0) :
     Filter.Tendsto (fun x : K => x * a) (Filter.cocompact K) (Filter.cocompact K) :=
   Filter.tendsto_cocompact_mul_right (mul_inv_cancel₀ ha)
 
-/-- Compact hausdorff topological fields are finite. -/
-instance (priority := 100) {K} [DivisionRing K] [TopologicalSpace K]
+/-- Compact Hausdorff topological fields are finite. This is not an instance, as it would apply to
+every `Finite` goal, causing slowly failing typeclass search in some cases. -/
+theorem DivisionRing.finite_of_compactSpace_of_t2Space {K} [DivisionRing K] [TopologicalSpace K]
     [IsTopologicalRing K] [CompactSpace K] [T2Space K] : Finite K := by
   suffices DiscreteTopology K by
     exact finite_of_compact_of_discrete
@@ -43,10 +48,8 @@ instance (priority := 100) {K} [DivisionRing K] [TopologicalSpace K]
 variable (K)
 
 /-- A topological division ring is a division ring with a topology where all operations are
-    continuous, including inversion. -/
-class IsTopologicalDivisionRing : Prop extends IsTopologicalRing K, HasContinuousInv₀ K
-
-@[deprecated (since := "2025-03-25")] alias TopologicalDivisionRing := IsTopologicalDivisionRing
+continuous, including inversion. -/
+class IsTopologicalDivisionRing : Prop extends IsTopologicalRing K, ContinuousInv₀ K
 
 section Subfield
 
@@ -63,6 +66,11 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
 
+@[simp]
+theorem Subfield.coe_topologicalClosure (s : Subfield α) :
+    (s.topologicalClosure : Set α) = _root_.closure (s : Set α) :=
+  rfl
+
 theorem Subfield.le_topologicalClosure (s : Subfield α) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -76,6 +84,36 @@ theorem Subfield.topologicalClosure_minimal (s : Subfield α) {t : Subfield α} 
 
 end Subfield
 
+section Units
+
+set_option fun_prop.projDefaultTransparency true in
+/-- In an ordered field, the units of the nonnegative elements are the positive elements. -/
+@[simps!]
+def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
+    [IsStrictOrderedRing R] [PosMulReflectLT R]
+    [TopologicalSpace R] [ContinuousInv₀ R] :
+    (Nonneg R)ˣ ≃ₜ { r : R // 0 < r } where
+  __ := Nonneg.unitsEquivPos R
+  continuous_toFun := by
+    rw [Topology.IsEmbedding.subtypeVal.continuous_iff]
+    exact Nonneg.continuous_val.comp Units.continuous_val
+  continuous_invFun := by
+    rw [Units.continuous_iff]
+    refine ⟨by fun_prop, ?_⟩
+    suffices Continuous fun (x : { r : R // 0 < r }) ↦ (x⁻¹ : R) by
+      simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def,
+        Nonneg.unitsEquivPos] using this.nonnegMk fun x ↦ inv_nonneg.2 x.property.le
+    rw [continuous_iff_continuousAt]
+    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
+
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_unitsHomeomorphPos_symm_apply_coe := Nonneg.val_unitsHomeomorphPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_inv_unitsHomeomorphPos_symm_apply_coe :=
+  Nonneg.val_inv_unitsHomeomorphPos_symm_apply_val
+
+end Units
+
 section affineHomeomorph
 
 /-!
@@ -83,7 +121,6 @@ This section is about affine homeomorphisms from a topological field `𝕜` to i
 Technically it does not require `𝕜` to be a topological field, a topological ring that
 happens to be a field is enough.
 -/
-
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
 
@@ -128,14 +165,14 @@ end affineHomeomorph
 
 section LocalExtr
 
-variable {α β : Type*} [TopologicalSpace α]
-  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β] {a : α}
+variable {X β : Type*} [TopologicalSpace X]
+  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β] {a : X}
 
-open Topology
+open scoped Topology
 
-theorem IsLocalMin.inv {f : α → β} {a : α} (h1 : IsLocalMin f a) (h2 : ∀ᶠ z in 𝓝 a, 0 < f z) :
+theorem IsLocalMin.inv {f : X → β} {a : X} (h1 : IsLocalMin f a) (h2 : ∀ᶠ z in 𝓝 a, 0 < f z) :
     IsLocalMax f⁻¹ a := by
-  filter_upwards [h1, h2] with z h3 h4 using(inv_le_inv₀ h4 h2.self_of_nhds).mpr h3
+  filter_upwards [h1, h2] with z h3 h4 using (inv_le_inv₀ h4 h2.self_of_nhds).mpr h3
 
 end LocalExtr
 
@@ -145,37 +182,36 @@ section Preconnected
 
 open Set
 
-variable {α 𝕜 : Type*} {f g : α → 𝕜} {S : Set α} [TopologicalSpace α] [TopologicalSpace 𝕜]
+variable {X 𝕜 : Type*} {f g : X → 𝕜} {S : Set X} [TopologicalSpace X] [TopologicalSpace 𝕜]
   [T1Space 𝕜]
 
-/-- If `f` is a function `α → 𝕜` which is continuous on a preconnected set `S`, and
+/-- If `f` is a function `X → 𝕜` which is continuous on a preconnected set `S`, and
 `f ^ 2 = 1` on `S`, then either `f = 1` on `S`, or `f = -1` on `S`. -/
 theorem IsPreconnected.eq_one_or_eq_neg_one_of_sq_eq [Ring 𝕜] [NoZeroDivisors 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hsq : EqOn (f ^ 2) 1 S) :
     EqOn f 1 S ∨ EqOn f (-1) S := by
-  have : DiscreteTopology ({1, -1} : Set 𝕜) := Finite.instDiscreteTopology
   have hmaps : MapsTo f S {1, -1} := by
-    simpa only [EqOn, Pi.one_apply, Pi.pow_apply, sq_eq_one_iff] using hsq
-  simpa using hS.eqOn_const_of_mapsTo hf hmaps
+    simpa only [EqOn, Pi.one_apply, Pi.pow_apply, sq_eq_one_iff] using! hsq
+  simpa using! hS.eqOn_const_of_mapsTo (toFinite _).isDiscrete hf hmaps
 
-/-- If `f, g` are functions `α → 𝕜`, both continuous on a preconnected set `S`, with
+/-- If `f, g` are functions `X → 𝕜`, both continuous on a preconnected set `S`, with
 `f ^ 2 = g ^ 2` on `S`, and `g z ≠ 0` all `z ∈ S`, then either `f = g` or `f = -g` on
 `S`. -/
-theorem IsPreconnected.eq_or_eq_neg_of_sq_eq [Field 𝕜] [HasContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
+theorem IsPreconnected.eq_or_eq_neg_of_sq_eq [Field 𝕜] [ContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hg : ContinuousOn g S)
-    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : α}, x ∈ S → g x ≠ 0) :
+    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : X}, x ∈ S → g x ≠ 0) :
     EqOn f g S ∨ EqOn f (-g) S := by
   have hsq : EqOn ((f / g) ^ 2) 1 S := fun x hx => by
     simpa [div_eq_one_iff_eq (pow_ne_zero _ (hg_ne hx)), div_pow] using hsq hx
   simpa +contextual [EqOn, div_eq_iff (hg_ne _)]
     using hS.eq_one_or_eq_neg_one_of_sq_eq (hf.div hg fun z => hg_ne) hsq
 
-/-- If `f, g` are functions `α → 𝕜`, both continuous on a preconnected set `S`, with
+/-- If `f, g` are functions `X → 𝕜`, both continuous on a preconnected set `S`, with
 `f ^ 2 = g ^ 2` on `S`, and `g z ≠ 0` all `z ∈ S`, then as soon as `f = g` holds at
 one point of `S` it holds for all points. -/
-theorem IsPreconnected.eq_of_sq_eq [Field 𝕜] [HasContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
+theorem IsPreconnected.eq_of_sq_eq [Field 𝕜] [ContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hg : ContinuousOn g S)
-    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : α}, x ∈ S → g x ≠ 0) {y : α} (hy : y ∈ S)
+    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : X}, x ∈ S → g x ≠ 0) {y : X} (hy : y ∈ S)
     (hy' : f y = g y) : EqOn f g S := fun x hx => by
   rcases hS.eq_or_eq_neg_of_sq_eq hf hg @hsq @hg_ne with (h | h)
   · exact h hx

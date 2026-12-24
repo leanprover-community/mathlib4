@@ -3,12 +3,13 @@ Copyright (c) 2024 Kyle Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kyle Miller
 -/
-import Lean.Meta.Transform
-import Lean.Meta.Inductive
-import Lean.Elab.Deriving.Basic
-import Lean.Elab.Deriving.Util
+module
+
+public meta import Lean.Elab.Deriving.Util  -- shake: keep (???)
+public meta import Lean.Meta.Transform
+
+meta import Aesop.BuiltinRules
 import Mathlib.Logic.Encodable.Basic
-import Mathlib.Data.Nat.Pairing
 
 /-!
 # `Encodable` deriving handler
@@ -19,31 +20,33 @@ The resulting `Encodable` instance should be considered to be opaque.
 The specific encoding used is an implementation detail.
 -/
 
+public section
+
 namespace Mathlib.Deriving.Encodable
 open Lean Parser.Term Elab Deriving Meta
 
 /-!
-### Theory
+## Theory
 
 The idea is that every encodable inductive type can be represented as a tree of natural numbers.
 Inspiration for this is s-expressions used in Lisp/Scheme.
-```lean
+```code lean
 inductive S : Type where
   | nat (n : ℕ)
   | cons (a b : S)
 ```
-We start by constructing a equivalence `S ≃ ℕ` using the `Nat.pair` function.
+We start by constructing an equivalence `S ≃ ℕ` using the `Nat.pair` function.
 
 Here is an example of how this module constructs an encoding.
 
 Suppose we are given the following type:
-```lean
+```code lean
 inductive T (α : Type) where
   | a (x : α) (y : Bool) (z : T α)
   | b
 ```
 The deriving handler constructs the following declarations:
-```lean
+```code lean
 def encodableT_toS {α} [Encodable α] (x : T α) : S :=
   match x with
   | T.a a a_1 a_2 =>
@@ -85,7 +88,7 @@ private lemma nat_unpair_lt_2 {n : ℕ} (h : (Nat.unpair n).1 ≠ 0) : (Nat.unpa
   unfold Nat.pair
   have := Nat.le_mul_self a
   have := Nat.le_mul_self b
-  split <;> omega
+  split <;> lia
 
 private def S.decode (n : ℕ) : S :=
   let p := Nat.unpair n
@@ -93,7 +96,7 @@ private def S.decode (n : ℕ) : S :=
     S.nat p.2
   else
     have : p.1 ≤ n := Nat.unpair_left_le n
-    have := Nat.unpair_lt (by omega : 1 ≤ n)
+    have := Nat.unpair_lt (by lia : 1 ≤ n)
     have := nat_unpair_lt_2 h
     S.cons (S.decode (p.1 - 1)) (S.decode p.2)
 
@@ -122,14 +125,16 @@ private def S_equiv : S ≃ ℕ where
       · rwa [Nat.one_le_iff_ne_zero]
       · exact nat_unpair_lt_2 h
       · obtain _ | n' := n
-        · exact False.elim (h rfl)
-        · have := Nat.unpair_lt (by omega : 1 ≤ n' + 1)
-          omega
+        · exact False.elim (h (by simp))
+        · have := Nat.unpair_lt (by lia : 1 ≤ n' + 1)
+          lia
 
-instance : Encodable S := Encodable.ofEquiv ℕ S_equiv
+private instance : Encodable S := Encodable.ofEquiv ℕ S_equiv
+
+public meta section
 
 /-!
-### Implementation
+## Implementation
 -/
 
 /-!
@@ -320,7 +325,7 @@ private def mkEncodableInstanceCmds (ctx : Deriving.Context) (typeNames : Array 
 
 private def mkEncodableCmds (indVal : InductiveVal) (declNames : Array Name) :
     TermElabM (Array Syntax) := do
-  let ctx ← mkContext "encodable" indVal.name
+  let ctx ← mkContext ``Encodable "encodable" indVal.name
   let toSFunNames : Array Name ← ctx.auxFunNames.mapM fun name => do
     let .str n' s := name.eraseMacroScopes | unreachable!
     mkFreshUserName <| .str n' (s ++ "_toS")
@@ -349,7 +354,9 @@ def mkEncodableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive || indVal.numIndices != 0 then
+    if indVal.isNested || indVal.numIndices != 0 then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal
@@ -362,5 +369,7 @@ def mkEncodableInstance (declNames : Array Name) : CommandElabM Bool := do
 initialize
   registerDerivingHandler ``Encodable mkEncodableInstance
   registerTraceClass `Mathlib.Deriving.Encodable
+
+end
 
 end Mathlib.Deriving.Encodable

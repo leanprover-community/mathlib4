@@ -3,21 +3,26 @@ Copyright (c) 2019 Patrick Massot. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keeley Hoek, Patrick Massot, Kim Morrison
 -/
-import Mathlib.Lean.Expr.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Order.Hom.Basic
+module
+
+public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Order.Hom.Basic
 
 /-!
 # The `apply_fun` tactic.
 
 Apply a function to an equality or inequality in either a local hypothesis or the goal.
 
-## Porting notes
-When the `mono` tactic has been ported we can attempt to automatically discharge `Monotone f` goals.
+## TODO
+
+Using the `mono` tactic, we can attempt to automatically discharge `Monotone f` goals.
 -/
 
+public meta section
+
 namespace Mathlib.Tactic
-open Lean Parser Tactic Elab Tactic Meta
+open Lean Parser Elab Tactic Meta
 
 initialize registerTraceClass `apply_fun
 
@@ -30,7 +35,7 @@ def applyFunHyp (f : Term) (using? : Option Term) (h : FVarId) (g : MVarId) :
     | (``Eq, #[_, lhs, rhs]) => do
       let (eq', gs) ←
         withCollectingNewGoalsFrom (parentTag := ← g.getTag) (tagSuffix := `apply_fun) <|
-        withoutRecover <| runTermElab <| do
+        withoutRecover <| runTermElab do
           let f ← Term.elabTerm f none
           let lhs' ← Term.elabAppArgs f #[] #[.expr lhs] none false false
           let rhs' ← Term.elabAppArgs f #[] #[.expr rhs] none false false
@@ -139,7 +144,7 @@ def applyFunTarget (f : Term) (using? : Option Term) (g : MVarId) : TacticM (Lis
     return ng.mvarId! :: gs
   let gty ← whnfR (← instantiateMVars (← g.getType))
   match gty.getAppFnArgs with
-  | (``Not, #[p]) => match p.getAppFnArgs with
+  | (``Not, #[p]) => match p.cleanupAnnotations.getAppFnArgs with
     | (``Eq, #[_, _, _]) => handle ``ne_of_apply_ne
     | _ => applyFunTargetFailure f
   | (``LE.le, _)
@@ -194,14 +199,13 @@ Apply a function to an equality or inequality in either a local hypothesis or th
   `apply_fun f` will replace the goal with `f a ≤ f b`.
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
 
-
 Typical usage is:
-```lean
+```code lean
 open Function
 
 example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :
     Injective f := by
-  intros x x' h
+  intro x x' h
   apply_fun g at h
   exact H h
 ```

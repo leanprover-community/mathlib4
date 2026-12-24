@@ -3,8 +3,10 @@ Copyright (c) 2020 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel, Floris van Doorn
 -/
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 
 /-!
 # The derivative of functions between manifolds
@@ -31,7 +33,7 @@ Let `f` be a map between manifolds. The following definitions follow the `fderiv
   from the tangent space at `x` to the tangent space at `f x`. If the map is not differentiable
   within `s`, this is `0`.
 * `MDifferentiableAt I I' f x` : Prop expressing whether `f` is differentiable at `x`.
-* `MDifferentiableWithinAt 𝕜 f s x` : Prop expressing whether `f` is differentiable within `s`
+* `MDifferentiableWithinAt I I' f s x` : Prop expressing whether `f` is differentiable within `s`
   at `x`.
 * `HasMFDerivAt I I' f s x f'` : Prop expressing whether `f` has `f'` as a derivative at `x`.
 * `HasMFDerivWithinAt I I' f s x f'` : Prop expressing whether `f` has `f'` as a derivative
@@ -42,13 +44,14 @@ Let `f` be a map between manifolds. The following definitions follow the `fderiv
   tangent bundle of `M'`.
 
 Various related results are proven in separate files: see
-- `Basic.lean` for basic properties of the `mfderiv`, mimicking the API of the Fréchet derivative,
-- `FDeriv.lean` for the equivalence of the manifold notions with the usual Fréchet derivative
-for functions between vector spaces,
-- `SpecificFunctions.lean` for results on the differential of the identity, constant functions,
-products and arithmetic operators (like addition or scalar multiplication),
-- `Atlas.lean` for differentiability of charts, models with corners and extended charts,
-- `UniqueDifferential.lean` for various properties of unique differentiability sets in manifolds.
+
+* `Basic.lean` for basic properties of the `mfderiv`, mimicking the API of the Fréchet derivative,
+* `FDeriv.lean` for the equivalence of the manifold notions with the usual Fréchet derivative
+  for functions between vector spaces,
+* `SpecificFunctions.lean` for results on the differential of the identity, constant functions,
+  products and arithmetic operators (like addition or scalar multiplication),
+* `Atlas.lean` for differentiability of charts, models with corners and extended charts,
+* `UniqueDifferential.lean` for various properties of unique differentiability sets in manifolds.
 
 ## Implementation notes
 
@@ -73,10 +76,10 @@ the manifold derivative of `f`, at `x`, is just the usual derivative of
 There is a subtlety with respect to continuity: if the function is not continuous, then the image
 of a small open set around `x` will not be contained in the source of the preferred chart around
 `f x`, which means that when reading `f` in the chart one is losing some information. To avoid this,
-we include continuity in the definition of differentiablity (which is reasonable since with any
+we include continuity in the definition of differentiability (which is reasonable since with any
 definition, differentiability implies continuity).
 
-*Warning*: the derivative (even within a subset) is a linear map on the whole tangent space. Suppose
+_Warning_: the derivative (even within a subset) is a linear map on the whole tangent space. Suppose
 that one is given a smooth submanifold `N`, and a function which is smooth on `N` (i.e., its
 restriction to the subtype `N` is smooth). Then, in the whole manifold `M`, the property
 `MDifferentiableOn I I' f N` holds. However, `mfderivWithin I I' f N` is not uniquely defined
@@ -94,8 +97,11 @@ copy of the vector space, instead of more usual definitions such as the space of
 the space of equivalence classes of smooth curves in the manifold.
 
 ## Tags
+
 derivative, manifold
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -122,7 +128,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [TopologicalSpace M'] [ChartedSpace H' M']
 
 variable (I I') in
-/-- Property in the model space of a model with corners of being differentiable within at set at a
+/-- Property in the model space of a model with corners of being differentiable within a set at a
 point, when read in the model vector space. This property will be lifted to manifolds to define
 differentiable functions between manifolds. -/
 def DifferentiableWithinAtProp (f : H → H') (s : Set H) (x : H) : Prop :=
@@ -167,7 +173,7 @@ theorem differentiableWithinAt_localInvariantProp :
       rw [this] at h
       have : I (e x) ∈ I.symm ⁻¹' e.target ∩ Set.range I := by simp only [hx, mfld_simps]
       have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
-      convert (h.comp' _ (this.differentiableWithinAt le_rfl)).mono_of_mem_nhdsWithin _
+      convert (h.comp' _ (this.differentiableWithinAt one_ne_zero)).mono_of_mem_nhdsWithin _
         using 1
       · ext y; simp only [mfld_simps]
       refine
@@ -188,7 +194,7 @@ theorem differentiableWithinAt_localInvariantProp :
       have A : (I' ∘ f ∘ I.symm) (I x) ∈ I'.symm ⁻¹' e'.source ∩ Set.range I' := by
         simp only [hx, mfld_simps]
       have := (mem_groupoid_of_pregroupoid.2 he').1.contDiffWithinAt A
-      convert (this.differentiableWithinAt le_rfl).comp _ h _
+      convert (this.differentiableWithinAt one_ne_zero).comp _ h _
       · ext y; simp only [mfld_simps]
       · intro y hy; simp only [mfld_simps] at hy; simpa only [hy, mfld_simps] using hs hy.1 }
 
@@ -204,14 +210,16 @@ def UniqueMDiffOn (s : Set M) :=
   ∀ x ∈ s, UniqueMDiffWithinAt I s x
 
 variable (I I') in
-/-- `MDifferentiableWithinAt I I' f s x` indicates that the function `f` between manifolds
-has a derivative at the point `x` within the set `s`.
-This is a generalization of `DifferentiableWithinAt` to manifolds.
+/--
+{lean}`MDifferentiableWithinAt I I' f s x` indicates that the function {lean}`f` between manifolds
+has a derivative at the point {lean}`x` within the set {lean}`s`.
+This is a generalization of {name}`DifferentiableWithinAt` to manifolds.
 
-We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+We require continuity in the definition, as otherwise points close to {lean}`x` in {lean}`s` could
+be sent by `f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to
+the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
+differentiable, while this would not mean anything relevant.
+-/
 def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) :=
   LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x
 
@@ -233,14 +241,16 @@ theorem MDifferentiableWithinAt.differentiableWithinAt_writtenInExtChartAt
   mdifferentiableWithinAt_iff' .. |>.1 hf |>.2
 
 variable (I I') in
-/-- `MDifferentiableAt I I' f x` indicates that the function `f` between manifolds
-has a derivative at the point `x`.
-This is a generalization of `DifferentiableAt` to manifolds.
+/--
+{lean}`MDifferentiableAt I I' f x` indicates that the function {lean}`f` between manifolds
+has a derivative at the point {lean}`x`.
+This is a generalization of {name}`DifferentiableAt` to manifolds.
 
-We require continuity in the definition, as otherwise points close to `x` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+We require continuity in the definition, as otherwise points close to {lean}`x` could be sent by
+{lean}`f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to the
+image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
+differentiable, while this would not mean anything relevant.
+-/
 def MDifferentiableAt (f : M → M') (x : M) :=
   LiftPropAt (DifferentiableWithinAtProp I I') f x
 
@@ -249,7 +259,7 @@ theorem mdifferentiableAt_iff (f : M → M') (x : M) :
     DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) := by
   rw [MDifferentiableAt, liftPropAt_iff]
   congrm _ ∧ ?_
-  simp [DifferentiableWithinAtProp, Set.univ_inter, Function.comp_assoc]
+  simp [DifferentiableWithinAtProp, Function.comp_assoc]
 
 theorem MDifferentiableAt.continuousAt {f : M → M'} {x : M} (hf : MDifferentiableAt I I' f x) :
     ContinuousAt f x :=
@@ -261,85 +271,98 @@ theorem MDifferentiableAt.differentiableWithinAt_writtenInExtChartAt {f : M → 
   mdifferentiableAt_iff .. |>.1 hf |>.2
 
 variable (I I') in
-/-- `MDifferentiableOn I I' f s` indicates that the function `f` between manifolds
-has a derivative within `s` at all points of `s`.
-This is a generalization of `DifferentiableOn` to manifolds. -/
+/-- {lean}`MDifferentiableOn I I' f s` indicates that the function {lean}`f` between manifolds
+has a derivative within {lean}`s` at all points of {lean}`s`.
+This is a generalization of {name}`DifferentiableOn` to manifolds. -/
 def MDifferentiableOn (f : M → M') (s : Set M) :=
   ∀ x ∈ s, MDifferentiableWithinAt I I' f s x
 
 variable (I I') in
-/-- `MDifferentiable I I' f` indicates that the function `f` between manifolds
+/-- {lean}`MDifferentiable I I' f` indicates that the function {lean}`f` between manifolds
 has a derivative everywhere.
-This is a generalization of `Differentiable` to manifolds. -/
+This is a generalization of {name}`Differentiable` to manifolds. -/
 def MDifferentiable (f : M → M') :=
   ∀ x, MDifferentiableAt I I' f x
 
 variable (I I') in
-/-- Prop registering if a partial homeomorphism is a local diffeomorphism on its source -/
-def PartialHomeomorph.MDifferentiable (f : PartialHomeomorph M M') :=
+/-- Prop registering if an open partial homeomorphism is a local diffeomorphism on its source -/
+def OpenPartialHomeomorph.MDifferentiable (f : OpenPartialHomeomorph M M') :=
   MDifferentiableOn I I' f f.source ∧ MDifferentiableOn I' I f.symm f.target
 
 variable (I I') in
-/-- `HasMFDerivWithinAt I I' f s x f'` indicates that the function `f` between manifolds
-has, at the point `x` and within the set `s`, the derivative `f'`. Here, `f'` is a continuous linear
-map from the tangent space at `x` to the tangent space at `f x`.
+/--
+{lean}`HasMFDerivWithinAt I I' f s x f'` indicates that the function {lean}`f` between manifolds
+has, at the point {lean}`x` and within the set {lean}`s`, the derivative {lean}`f'`. Here,
+{lean}`f'` is a continuous linear map from the tangent space at {lean}`x` to the tangent space at
+{lean}`f x`.
 
-This is a generalization of `HasFDerivWithinAt` to manifolds (as indicated by the prefix `m`).
-The order of arguments is changed as the type of the derivative `f'` depends on the choice of `x`.
+This is a generalization of {name}`HasFDerivWithinAt` to manifolds (as indicated by the prefix `m`).
+The order of arguments is changed as the type of the derivative {lean}`f'` depends on the choice of
+{lean}`x`.
 
-We require continuity in the definition, as otherwise points close to `x` in `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+We require continuity in the definition, as otherwise points close to {lean}`x` in {lean}`s` could
+be sent by {lean}`f` outside of the chart domain around {lean}`f x`. Then the chart could do
+anything to the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f`
+could be differentiable, while this would not mean anything relevant.
+-/
 def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
     (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousWithinAt f s x ∧
-    HasFDerivWithinAt (writtenInExtChartAt I I' x f : E → E') f'
+    HasFDerivWithinAt (writtenInExtChartAt I I' x f)
+      ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
       ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x)
 
 variable (I I') in
-/-- `HasMFDerivAt I I' f x f'` indicates that the function `f` between manifolds
-has, at the point `x`, the derivative `f'`. Here, `f'` is a continuous linear
-map from the tangent space at `x` to the tangent space at `f x`.
+/--
+{lean}`HasMFDerivAt I I' f x f'` indicates that the function {lean}`f` between manifolds
+has, at the point {lean}`x`, the derivative {lean}`f'`. Here, {lean}`f'` is a continuous linear
+map from the tangent space at `x` to the tangent space at {lean}`f x`.
 
-We require continuity in the definition, as otherwise points close to `x` `s` could be sent by
-`f` outside of the chart domain around `f x`. Then the chart could do anything to the image points,
-and in particular by coincidence `writtenInExtChartAt I I' x f` could be differentiable, while
-this would not mean anything relevant. -/
+We require continuity in the definition, as otherwise points close to {lean}`x` could be sent by
+`f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to the image
+points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
+differentiable, while this would not mean anything relevant.
+-/
 def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousAt f x ∧
-    HasFDerivWithinAt (writtenInExtChartAt I I' x f : E → E') f' (range I) ((extChartAt I x) x)
+    HasFDerivWithinAt (writtenInExtChartAt I I' x f)
+    ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
+    (range I) ((extChartAt I x) x)
 
-open Classical in
+open scoped Classical in
 variable (I I') in
-/-- Let `f` be a function between two manifolds. Then `mfderivWithin I I' f s x` is the
-derivative of `f` at `x` within `s`, as a continuous linear map from the tangent space at `x` to the
-tangent space at `f x`. -/
+/-- {lean}`mfderivWithin I I' f s x`, given a function {lean}`f` between two manifolds,
+is the derivative of {lean}`f` at {lean}`x` within {lean}`s`, as a continuous linear map
+from the tangent space at {lean}`x` to the tangent space at {lean}`f x`. -/
 def mfderivWithin (f : M → M') (s : Set M) (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableWithinAt I I' f s x then
+    ((tangentSpaceCastModel I' (f x)).symm) ∘L
     (fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
-        ((extChartAt I x) x) :
-      _)
+        ((extChartAt I x) x)) ∘L (tangentSpaceCastModel I x)
   else 0
 
-open Classical in
+open scoped Classical in
 variable (I I') in
-/-- Let `f` be a function between two manifolds. Then `mfderiv I I' f x` is the derivative of
-`f` at `x`, as a continuous linear map from the tangent space at `x` to the tangent space at
-`f x`. -/
+/-- {lean}`mfderiv I I' f x`, given a function {lean}`f` between two manifolds, is the derivative of
+{lean}`f` at {lean}`x`, as a continuous linear map from the tangent space at {lean}`x` to the
+tangent space at {lean}`f x`. -/
 def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableAt I I' f x then
-    (fderivWithin 𝕜 (writtenInExtChartAt I I' x f : E → E') (range I) ((extChartAt I x) x) :)
+    ((tangentSpaceCastModel I' (f x)).symm) ∘L
+    (fderivWithin 𝕜 (writtenInExtChartAt I I' x f : E → E') (range I) ((extChartAt I x) x)) ∘L
+    (tangentSpaceCastModel I x)
   else 0
 
 variable (I I') in
-/-- The derivative within a set, as a map between the tangent bundles -/
+/-- {lean}`tangentMapWithin I I' f s` is the derivative of {lean}`f : M → M'` within a set
+{lean}`s`, as a map between the tangent bundles `TM` and `TM'`. -/
 def tangentMapWithin (f : M → M') (s : Set M) : TangentBundle I M → TangentBundle I' M' := fun p =>
-  ⟨f p.1, (mfderivWithin I I' f s p.1 : TangentSpace I p.1 → TangentSpace I' (f p.1)) p.2⟩
+  ⟨f p.proj, mfderivWithin I I' f s p.proj p.snd⟩
 
 variable (I I') in
-/-- The derivative, as a map between the tangent bundles -/
+/-- {lean}`tangentMap I I' f` is the derivative of {lean}`f : M → M'` as a map between the tangent
+bundles `TM` and `TM'`. -/
 def tangentMap (f : M → M') : TangentBundle I M → TangentBundle I' M' := fun p =>
-  ⟨f p.1, (mfderiv I I' f p.1 : TangentSpace I p.1 → TangentSpace I' (f p.1)) p.2⟩
+  ⟨f p.proj, mfderiv I I' f p.proj p.snd⟩
 
 end DerivativesDefinitions

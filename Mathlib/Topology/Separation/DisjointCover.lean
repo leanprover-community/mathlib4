@@ -3,12 +3,15 @@ Copyright (c) 2024 David Loeffler. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Loeffler
 -/
-import Mathlib.Algebra.Group.Indicator
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Algebra.Notation.Indicator
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Sets.Closeds
+public import Mathlib.Topology.Sets.OpenCover
+
 import Mathlib.Order.Disjointed
-import Mathlib.Topology.Separation.Profinite
-import Mathlib.Topology.Sets.Closeds
-import Mathlib.Topology.Sets.OpenCover
 
 /-!
 # Disjoint covers of profinite spaces
@@ -17,11 +20,12 @@ We prove various results about covering profinite spaces by disjoint clopens, in
 
 * `TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover`: any open cover of a
   profinite space can be refined to a finite cover by pairwise disjoint nonempty clopens.
-
 * `ContinuousMap.exists_finite_approximation_of_mem_nhds_diagonal`: if `f : X → V` is continuous
   with `X` profinite, and `S` is a neighbourhood of the diagonal in `V × V`, then `f` can be
   `S`-approximated by a function factoring through `Fin n` for some `n`.
 -/
+
+public section
 
 open Set TopologicalSpace
 
@@ -30,7 +34,7 @@ open scoped Function Finset Topology
 namespace TopologicalSpace.IsOpenCover
 
 variable {ι X : Type*}
-  [TopologicalSpace X] [TotallyDisconnectedSpace X] [T2Space X] [CompactSpace X] {U : ι → Opens X}
+  [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] {U : ι → Opens X}
 
 /-- Any open cover of a profinite space can be refined to a finite cover by clopens. -/
 lemma exists_finite_clopen_cover (hU : IsOpenCover U) : ∃ (n : ℕ) (V : Fin n → Clopens X),
@@ -38,7 +42,7 @@ lemma exists_finite_clopen_cover (hU : IsOpenCover U) : ∃ (n : ℕ) (V : Fin n
   -- Choose an index `r x` for each point in `X` such that `∀ x, x ∈ U (r x)`.
   choose r hr using hU.exists_mem
   -- Choose a clopen neighbourhood `V x` of each `x` contained in `U (r x)`.
-  choose V hV hVx hVU using fun x ↦ compact_exists_isClopen_in_isOpen (U _).isOpen (hr x)
+  choose V hV hVx hVU using fun x ↦ exists_isClopen_mem_of_isOpen (U _).isOpen (hr x)
   -- Apply compactness to extract a finite subset of the `V`s which covers `X`.
   obtain ⟨t, ht⟩ : ∃ t, univ ⊆ ⋃ i ∈ t, V i :=
     isCompact_univ.elim_finite_subcover V (fun x ↦ (hV x).2) (fun x _ ↦ mem_iUnion.mpr ⟨x, hVx x⟩)
@@ -58,10 +62,10 @@ lemma exists_finite_nonempty_disjoint_clopen_cover (hU : IsOpenCover U) :
   simp only [← SetLike.coe_set_eq, Clopens.coe_finset_sup, Finset.mem_univ, iUnion_true] at hWun
   let t : Finset (Fin n) := {j | W j ≠ ⊥}
   refine ⟨#t, fun k ↦ W (t.equivFin.symm k), fun k ↦ ⟨?_, ?_⟩, fun x hx ↦ ?_, ?_⟩
-  · exact (Finset.mem_filter.mp (t.equivFin.symm k).2).2
+  · exact (Finset.mem_filter.mp (t.equivFin.symm k).property).2
   · exact match hVle (t.equivFin.symm k) with | ⟨i, hi⟩ => ⟨i, subset_trans (hWle _) hi⟩
   · obtain ⟨j, hj⟩ := mem_iUnion.mp <| (hWun ▸ hVun) hx
-    have : W j ≠ ⊥ := by simpa [← SetLike.coe_ne_coe, ← Set.nonempty_iff_ne_empty] using ⟨x, hj⟩
+    have : W j ≠ ⊥ := by simpa [← SetLike.coe_ne_coe] using ⟨x, hj⟩
     exact mem_iUnion.mpr ⟨t.equivFin ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, this⟩⟩, by simpa⟩
   · exact hWd.comp_of_injective <| Subtype.val_injective.comp t.equivFin.symm.injective
 
@@ -80,7 +84,8 @@ lemma exists_open_prod_subset_of_mem_nhds_diagonal (hS : S ∈ nhdsSet (diagonal
 
 variable [CompactSpace X]
 
-/-- If `S` is any neighbourhood of the diagonal in a compact topological space `X`, then there
+/--
+If `S` is any neighbourhood of the diagonal in a compact topological space `X`, then there
 exists a finite cover of `X` by opens `U i` such that `U i ×ˢ U i ⊆ S` for all `i`.
 
 That the indexing set is a finset of `X` is an artifact of the proof; it could be any finite type.
@@ -140,10 +145,10 @@ lemma exists_finite_approximation_of_mem_nhds_diagonal (hS : S ∈ nhdsSet (diag
   have h_uniq (x) : ∃! i, x ∈ E i := by
     refine match mem_iUnion.mp (hEuniv <| mem_univ x) with
       | ⟨i, hi⟩ => ⟨i, hi, fun j hj ↦ hEdis.eq ?_⟩
-    simpa [← Clopens.coe_disjoint, not_disjoint_iff] using ⟨x, hj, hi⟩
+    simpa [← Clopens.coe_disjoint, not_disjoint_iff] using! ⟨x, hj, hi⟩
   choose g hg hg' using h_uniq -- for each `x`, `g x` is the unique `i` such that `x ∈ E i`
   have h_ex (i) : ∃ x, x ∈ E i := by
-    simpa [← SetLike.coe_set_eq, ← nonempty_iff_ne_empty] using hEne i
+    simpa [← SetLike.coe_set_eq] using! hEne i
   choose r hr using h_ex -- for each `i`, choose an `r i ∈ E i`
   refine ⟨n, g, f ∘ r, continuous_discrete_rng.mpr fun j ↦ ?_, fun x ↦ (hES _) _ (hg _) _ (hr _)⟩
   convert (E j).isOpen
@@ -155,11 +160,11 @@ structure, then we can approximate `f` by finite products of indicator functions
 
 (Note no compatibility is assumed between the monoid structure on `V` and the topology.)
 -/
-@[to_additive "If `f` is a continuous map from a profinite space to a topological space with a
+@[to_additive /-- If `f` is a continuous map from a profinite space to a topological space with a
 commutative additive monoid structure, then we can approximate `f` by finite sums of indicator
 functions of clopen sets.
 
-(Note no compatibility is assumed between the monoid structure on `V` and the topology.)"]
+(Note no compatibility is assumed between the monoid structure on `V` and the topology.) -/]
 lemma exists_finite_sum_const_mulIndicator_approximation_of_mem_nhds_diagonal [CommMonoid V]
     (hS : S ∈ nhdsSet (diagonal V)) :
     ∃ (n : ℕ) (U : Fin n → Clopens X) (v : Fin n → V),
@@ -167,7 +172,7 @@ lemma exists_finite_sum_const_mulIndicator_approximation_of_mem_nhds_diagonal [C
   obtain ⟨n, g, h, hg, hgh⟩ := exists_finite_approximation_of_mem_nhds_diagonal f hS
   refine ⟨n, fun i ↦ ⟨_, (isClopen_discrete {i}).preimage hg⟩, h, fun x ↦ ?_⟩
   convert hgh x
-  exact (Fintype.prod_eq_single _ fun i hi ↦ mulIndicator_of_not_mem hi.symm _).trans
+  exact (Fintype.prod_eq_single _ fun i hi ↦ mulIndicator_of_notMem hi.symm _).trans
     (mulIndicator_of_mem rfl _)
 
 end ContinuousMap

@@ -3,9 +3,10 @@ Copyright (c) 2023 Junyan Xu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Junyan Xu
 -/
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+
 /-!
 # Separated maps and locally injective maps out of a topological space.
 
@@ -19,8 +20,8 @@ A function from a topological space `X` is locally injective if every point of `
 has a neighborhood on which `f` is injective.
 A constant function is locally injective if and only if `X` is discrete.
 
-Given `f : X → Y` we can form the pullback $X \times_Y X$; the diagonal map
-$\Delta: X \to X \times_Y X$ is always an embedding. It is a closed embedding
+Given `f : X → Y` we can form the pullback $`X \times_Y X`; the diagonal map
+$`\Delta: X \to X \times_Y X` is always an embedding. It is a closed embedding
 iff `f` is a separated map, iff the equal locus of any two continuous maps
 coequalized by `f` is closed. It is an open embedding iff `f` is locally injective,
 iff any such equal locus is open. Therefore, if `f` is a locally injective separated map,
@@ -30,10 +31,12 @@ agree on a point, then they agree on the whole connected component.
 The analogue of separated maps and locally injective maps in algebraic geometry are
 separated morphisms and unramified morphisms, respectively.
 
-## Reference
+## References
 
 https://stacks.math.columbia.edu/tag/0CY0
 -/
+
+@[expose] public section
 
 open Topology
 
@@ -44,9 +47,6 @@ protected lemma Topology.IsEmbedding.toPullbackDiag (f : X → Y) : IsEmbedding 
     simp [nhds_induced, Filter.comap_comap, nhds_prod_eq, Filter.comap_prod, Function.comp_def,
       Filter.comap_id']
 
-@[deprecated (since := "2024-10-26")]
-alias embedding_toPullbackDiag := IsEmbedding.toPullbackDiag
-
 lemma Continuous.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
     [TopologicalSpace X₁] [TopologicalSpace X₂] [TopologicalSpace Z₁] [TopologicalSpace Z₂]
     {f₁ : X₁ → Y₁} {g₁ : Z₁ → Y₁} {f₂ : X₂ → Y₂} {g₂ : Z₂ → Y₂}
@@ -55,7 +55,7 @@ lemma Continuous.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
     {commX : f₂ ∘ mapX = mapY ∘ f₁} {commZ : g₂ ∘ mapZ = mapY ∘ g₁} :
     Continuous (Function.mapPullback mapX mapY mapZ commX commZ) := by
   refine continuous_induced_rng.mpr (.prodMk ?_ ?_) <;>
-    apply_rules [continuous_fst, continuous_snd, continuous_subtype_val, Continuous.comp]
+    apply_rules [continuous_fst, continuous_snd, continuous_subtypeVal, Continuous.comp]
 
 /-- A function from a topological space `X` to a type `Y` is a separated map if any two distinct
   points in `X` with the same image in `Y` can be separated by open neighborhoods. -/
@@ -73,7 +73,7 @@ lemma Function.Injective.isSeparatedMap {f : X → Y} (inj : f.Injective) : IsSe
 lemma isSeparatedMap_iff_disjoint_nhds {f : X → Y} : IsSeparatedMap f ↔
     ∀ x₁ x₂, f x₁ = f x₂ → x₁ ≠ x₂ → Disjoint (𝓝 x₁) (𝓝 x₂) :=
   forall₃_congr fun x x' _ ↦ by simp only [(nhds_basis_opens x).disjoint_iff (nhds_basis_opens x'),
-    exists_prop, ← exists_and_left, and_assoc, and_comm, and_left_comm]
+    ← exists_and_left, and_assoc, and_comm, and_left_comm]
 
 lemma isSeparatedMap_iff_nhds {f : X → Y} : IsSeparatedMap f ↔
     ∀ x₁ x₂, f x₁ = f x₂ → x₁ ≠ x₂ → ∃ s₁ ∈ 𝓝 x₁, ∃ s₂ ∈ 𝓝 x₂, Disjoint s₁ s₂ := by
@@ -105,9 +105,9 @@ open Function.Pullback in
 theorem IsSeparatedMap.pullback {f : X → Y} (sep : IsSeparatedMap f) (g : A → Y) :
     IsSeparatedMap (@snd X Y A f g) := by
   rw [isSeparatedMap_iff_isClosed_diagonal] at sep ⊢
-  rw [← preimage_map_fst_pullbackDiagonal]
+  rw [← preimage_mapFst_pullbackDiagonal]
   refine sep.preimage (Continuous.mapPullback ?_ ?_) <;>
-  apply_rules [continuous_fst, continuous_subtype_val, Continuous.comp]
+  apply_rules [continuous_fst, continuous_subtypeVal, Continuous.comp]
 
 theorem IsSeparatedMap.comp_left {A} {f : X → Y} (sep : IsSeparatedMap f) {g : Y → A}
     (inj : g.Injective) : IsSeparatedMap (g ∘ f) := fun x₁ x₂ he ↦ sep x₁ x₂ (inj he)
@@ -139,7 +139,7 @@ theorem isLocallyInjective_iff_isOpen_diagonal {f : X → Y} :
   refine ⟨?_, fun h x ↦ ?_⟩
   · rintro h x x' hx (rfl : x = x')
     obtain ⟨U, hn, hi⟩ := h x
-    exact ⟨_, Filter.prod_mem_prod hn hn, fun {p} hp ↦ hi hp.1 hp.2 p.2⟩
+    exact ⟨_, Filter.prod_mem_prod hn hn, fun {p} hp ↦ hi hp.1 hp.2 p.property⟩
   · obtain ⟨t, ht, t_sub⟩ := h x x rfl rfl
     obtain ⟨t₁, h₁, t₂, h₂, prod_sub⟩ := Filter.mem_prod_iff.mp ht
     exact ⟨t₁ ∩ t₂, Filter.inter_mem h₁ h₂,
@@ -180,12 +180,12 @@ include h₁ h₂
 
 theorem IsSeparatedMap.isClosed_eqLocus (sep : IsSeparatedMap f) (he : f ∘ g₁ = f ∘ g₂) :
     IsClosed {a | g₁ a = g₂ a} :=
-  let g : A → f.Pullback f := fun a ↦ ⟨⟨g₁ a, g₂ a⟩, congr_fun he a⟩
+  let g : A → f.Pullback f := fun a ↦ ⟨⟨g₁ a, g₂ a⟩, congr($he a)⟩
   (isSeparatedMap_iff_isClosed_diagonal.mp sep).preimage (by fun_prop : Continuous g)
 
 theorem IsLocallyInjective.isOpen_eqLocus (inj : IsLocallyInjective f) (he : f ∘ g₁ = f ∘ g₂) :
     IsOpen {a | g₁ a = g₂ a} :=
-  let g : A → f.Pullback f := fun a ↦ ⟨⟨g₁ a, g₂ a⟩, congr_fun he a⟩
+  let g : A → f.Pullback f := fun a ↦ ⟨⟨g₁ a, g₂ a⟩, congr($he a)⟩
   (isLocallyInjective_iff_isOpen_diagonal.mp inj).preimage (by fun_prop : Continuous g)
 
 end eqLocus
@@ -207,14 +207,14 @@ theorem eq_of_comp_eq
 
 theorem eqOn_of_comp_eqOn (hs : IsPreconnected s) (h₁ : ContinuousOn g₁ s) (h₂ : ContinuousOn g₂ s)
     (he : s.EqOn (p ∘ g₁) (p ∘ g₂)) {a : A} (has : a ∈ s) (ha : g₁ a = g₂ a) : s.EqOn g₁ g₂ := by
-  rw [← Set.restrict_eq_restrict_iff] at he ⊢
-  rw [continuousOn_iff_continuous_restrict] at h₁ h₂
+  rw [← Set.domRestrict_eq_domRestrict_iff] at he ⊢
+  rw [continuousOn_iff_continuous_domRestrict] at h₁ h₂
   rw [isPreconnected_iff_preconnectedSpace] at hs
   exact sep.eq_of_comp_eq inj h₁ h₂ he ⟨a, has⟩ ha
 
 theorem const_of_comp [PreconnectedSpace A] (cont : Continuous g)
     (he : ∀ a a', p (g a) = p (g a')) (a a') : g a = g a' :=
-  congr_fun (sep.eq_of_comp_eq inj cont continuous_const (funext fun a ↦ he a a') a' rfl) a
+  congr($(sep.eq_of_comp_eq inj cont continuous_const (funext fun a ↦ he a a') a' rfl) a)
 
 theorem constOn_of_comp (hs : IsPreconnected s) (cont : ContinuousOn g s)
     (he : ∀ a ∈ s, ∀ a' ∈ s, p (g a) = p (g a'))

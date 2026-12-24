@@ -3,12 +3,17 @@ Copyright (c) 2025 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Lean.Elab.SyntheticMVars
+module
+
+public meta import Lean.Elab.SyntheticMVars
+
 import Mathlib.Init
 
 /-!
 # The `without_cdot()` elaborator
 -/
+
+public meta section
 
 namespace Lean.Elab.Term
 
@@ -18,10 +23,12 @@ private def withoutCDotContents : Parser :=
   withoutPosition <|
     withoutForbidden (termParser >> optional (" :" >> optional (ppSpace >> termParser)))
 
-/-- A set of parentheses, supporting type ascriptions, which does not process `·`.
+/--
+A set of parentheses, supporting type ascriptions, which does not process `·`.
 
 Primarily, this is useful when quoting user-provided syntax inside parentheses, as it prevents `·`s
-from the caller being interpreted in the context of `()`s from the macro. -/
+from the caller being interpreted in the context of `()`s from the macro.
+-/
 @[term_parser]
 def withoutCDot := leading_parser
   "without_cdot(" >> withoutCDotContents >> ")"

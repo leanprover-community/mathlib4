@@ -3,8 +3,10 @@ Copyright (c) 2022 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Order.Zorn
-import Mathlib.Order.Atoms
+module
+
+public import Mathlib.Order.Atoms
+public import Mathlib.Order.Zorn
 
 /-!
 # Zorn lemma for (co)atoms
@@ -14,6 +16,7 @@ In this file we use Zorn's lemma to prove that a partial order is atomic if ever
 statement.
 -/
 
+public section
 
 open Set
 

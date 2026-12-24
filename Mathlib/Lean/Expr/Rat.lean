@@ -3,9 +3,11 @@ Copyright (c) 2019 Robert Y. Lewis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro, Kim Morrison
 -/
+module
+
+public import Lean.ToExpr
+
 import Mathlib.Init
-import Batteries.Data.Rat.Basic
-import Batteries.Tactic.Alias
 
 /-!
 # Additional operations on Expr and rational numbers
@@ -14,9 +16,11 @@ This file defines some operations involving `Expr` and rational numbers.
 
 ## Main definitions
 
- * `Lean.Expr.isExplicitNumber`: is an expression a number in normal form?
-   This includes natural numbers, integers and rationals.
+* `Lean.Expr.isExplicitNumber`: is an expression a number in normal form?
+  This includes natural numbers, integers and rationals.
 -/
+
+public section
 
 namespace Lean.Expr
 
@@ -40,6 +44,7 @@ def rat? (e : Expr) : Option Rat := do
 
 /--
 Test if an expression represents an explicit number written in normal form:
+
 * A "natural number in normal form" is an expression `OfNat.ofNat n`, even if it is not of type `ℕ`,
   as long as `n` is a literal.
 * An "integer in normal form" is an expression which is either a natural number in number form,

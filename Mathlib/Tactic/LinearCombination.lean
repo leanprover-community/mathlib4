@@ -3,13 +3,14 @@ Copyright (c) 2022 Abby J. Goldberg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Abby J. Goldberg, Mario Carneiro, Heather Macbeth
 -/
-import Mathlib.Tactic.LinearCombination.Lemmas
-import Mathlib.Tactic.Positivity.Core
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Ring.Compare
+module
+
+public import Mathlib.Tactic.LinearCombination.Lemmas
+public import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Tactic.Ring.Compare
 
 /-!
-# linear_combination Tactic
+# `linear_combination` Tactic
 
 In this file, the `linear_combination` tactic is created.  This tactic, which
 works over `CommRing`s, attempts to simplify the target by creating a linear combination
@@ -20,24 +21,25 @@ normalization tactic.
 Over ordered algebraic objects (such as `LinearOrderedCommRing`), taking linear combinations of
 inequalities is also supported.
 
-## Implementation Notes
+## Implementation notes
 
 This tactic works by creating a weighted sum of the given equations with the
 given coefficients.  Then, it subtracts the right side of the weighted sum
 from the left side so that the right side equals 0, and it does the same with
 the target.  Afterwards, it sets the goal to be the equality between the
-lefthand side of the new goal and the lefthand side of the new weighted sum.
+left-hand side of the new goal and the left-hand side of the new weighted sum.
 Lastly, calls a normalization tactic on this target.
 
 ## References
 
-* <https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196>
-
+* {url}`https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196`
 -/
+
+public meta section
 
 namespace Mathlib.Tactic.LinearCombination
 open Lean
-open Elab Meta Term Mathlib Ineq
+open Elab Meta Term Ineq
 
 /-- Result of `expandLinearCombo`, either an equality/inequality proof or a value. -/
 inductive Expanded
@@ -49,6 +51,7 @@ inductive Expanded
 /-- The handling in `linear_combination` of left- and right-multiplication and scalar-multiplication
 and of division all five proceed according to the same logic, specified here: given a proof `p` of
 an (in)equality and a constant `c`,
+
 * if `p` is a proof of an equation, multiply/divide through by `c`;
 * if `p` is a proof of a non-strict inequality, run `positivity` to find a proof that `c` is
   nonnegative, then multiply/divide through by `c`, invoking the nonnegativity of `c` where needed;
@@ -57,7 +60,8 @@ an (in)equality and a constant `c`,
   positivity or nonnegativity of `c` where needed.
 
 This generic logic takes as a parameter the object `lems`: the four lemmas corresponding to the four
-cases. -/
+cases.
+-/
 def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term) :
     Ineq → TermElabM Expanded
   | eq => do
@@ -66,11 +70,11 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
   | le => do
     let i := mkIdent <| lems .le
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let hc₂ ← Meta.Positivity.proveNonneg e₂
+    let hc₂ ← (Meta.Positivity.proveNonneg e₂).run' {}
     .proof le <$> ``($i $p $(← hc₂.toSyntax))
   | lt => do
     let e₂ ← withSynthesizeLight <| Term.elabTerm c ty
-    let (strict, hc₂) ← Meta.Positivity.bestResult e₂
+    let (strict, hc₂) ← (Meta.Positivity.bestResult e₂).run' {}
     let i := mkIdent <| lems (.lt strict)
     let p' : Term ← ``($i $p $(← hc₂.toSyntax))
     if strict then pure (.proof lt p') else pure (.proof le p')
@@ -78,6 +82,7 @@ def rescale (lems : Ineq.WithStrictness → Name) (ty : Option Expr) (p c : Term
 /--
 Performs macro expansion of a linear combination expression,
 using `+`/`-`/`*`/`/` on equations and values.
+
 * `.proof eq p` means that `p` is a syntax corresponding to a proof of an equation.
   For example, if `h : a = b` then `expandLinearCombo (2 * h)` returns `.proof (c_add_pf 2 h)`
   which is a proof of `2 * a = 2 * b`.
@@ -155,7 +160,7 @@ partial def expandLinearCombo (ty : Option Expr) (stx : Syntax.Term) :
 def elabLinearCombination (tk : Syntax)
     (norm? : Option Syntax.Tactic) (exp? : Option Syntax.NumLit) (input : Option Syntax.Term) :
     Tactic.TacticM Unit := Tactic.withMainContext <| Tactic.focus do
-  let eType ← withReducible <| (← Tactic.getMainGoal).getType'
+  let eType ← withReducible (← Tactic.getMainGoal).getType'
   let (goalRel, ty, _) ← eType.ineq?
   -- build the specified linear combination of the hypotheses
   let (hypRel, p) ← match input with
@@ -168,7 +173,7 @@ def elabLinearCombination (tk : Syntax)
       Prod.mk eq <$> `(Eq.refl 0)
     | .proof hypRel p => pure (hypRel, p)
   -- look up the lemma for the central `refine` in `linear_combination`
-  let (reduceLem, newGoalRel) : Name × Ineq := ← do
+  let (reduceLem, newGoalRel) : Name × Ineq ← do
     match Ineq.relImpRelData hypRel goalRel with
     | none => throwError "cannot prove an equality from inequality hypotheses"
     | some n => pure n
@@ -223,6 +228,7 @@ specified linear combination of (in)equality hypotheses, or other (in)equality p
 which by default is ring-normalization.
 
 Example usage:
+
 ```
 example {a b : ℚ} (h1 : a = 1) (h2 : b = 3) : (a + b) / 2 = 2 := by
   linear_combination (h1 + h2) / 2
@@ -272,6 +278,7 @@ call.
 
 The variant `linear_combination (norm := tac) e` specifies explicitly the "normalization tactic"
 `tac` to be run on the subgoal(s) after constructing the linear combination.
+
 * The default normalization tactic is `ring1` (for equalities) or `Mathlib.Tactic.Ring.prove{LE,LT}`
   (for inequalities). These are finishing tactics: they close the goal or fail.
 * When working in algebraic categories other than commutative rings -- for example fields, abelian

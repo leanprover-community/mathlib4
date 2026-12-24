@@ -3,7 +3,9 @@ Copyright (c) 2022 Daniel Roca González. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Daniel Roca González
 -/
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # The Lax-Milgram Theorem
@@ -11,7 +13,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 We consider a Hilbert space `V` over `ℝ`
 equipped with a bounded bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ`.
 
-Recall that a bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ` is *coercive*
+Recall that a bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ` is _coercive_
 iff `∃ C, (0 < C) ∧ ∀ u, C * ‖u‖ * ‖u‖ ≤ B u u`.
 Under the hypothesis that `B` is coercive we prove the Lax-Milgram theorem:
 that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
@@ -20,14 +22,15 @@ that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
 
 ## References
 
-* We follow the notes of Peter Howard's Spring 2020 *M612: Partial Differential Equations* lecture,
-  see[howard]
+* We follow the notes of Peter Howard's Spring 2020 _M612: Partial Differential Equations_ lecture,
+  see {cite "howard"}[P. Howard, _Second Order Elliptic PDE: The Lax-Milgram Theorem_]
 
 ## Tags
 
 dual, Lax-Milgram
 -/
 
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +38,7 @@ open RCLike LinearMap ContinuousLinearMap InnerProductSpace
 
 open LinearMap (ker range)
 
-open RealInnerProductSpace NNReal
+open NNReal
 
 universe u
 
@@ -51,7 +54,7 @@ theorem bounded_below (coercive : IsCoercive B) : ∃ C, 0 < C ∧ ∀ v, C * �
   refine ⟨C, C_ge_0, ?_⟩
   intro v
   by_cases h : 0 < ‖v‖
-  · refine (mul_le_mul_right h).mp ?_
+  · refine (mul_le_mul_iff_left₀ h).mp ?_
     calc
       C * ‖v‖ * ‖v‖ ≤ B v v := coercivity v
       _ = ⟪B♯ v, v⟫_ℝ := (continuousLinearMapOfBilin_apply B v v).symm
@@ -67,19 +70,18 @@ theorem antilipschitz (coercive : IsCoercive B) : ∃ C : ℝ≥0, 0 < C ∧ Ant
     inv_mul_le_iff₀ (inv_pos.mpr C_pos)]
   simpa using below_bound
 
-theorem ker_eq_bot (coercive : IsCoercive B) : ker B♯ = ⊥ := by
-  rw [LinearMapClass.ker_eq_bot]
+theorem ker_eq_bot (coercive : IsCoercive B) : B♯.ker = ⊥ := by
+  rw [LinearMap.ker_eq_bot]
   rcases coercive.antilipschitz with ⟨_, _, antilipschitz⟩
   exact antilipschitz.injective
 
-theorem isClosed_range (coercive : IsCoercive B) : IsClosed (range B♯ : Set V) := by
+theorem isClosed_range (coercive : IsCoercive B) : IsClosed (B♯.range : Set V) := by
   rcases coercive.antilipschitz with ⟨_, _, antilipschitz⟩
   exact antilipschitz.isClosed_range B♯.uniformContinuous
 
-
-theorem range_eq_top (coercive : IsCoercive B) : range B♯ = ⊤ := by
-  haveI := coercive.isClosed_range.completeSpace_coe
-  rw [← (range B♯).orthogonal_orthogonal]
+theorem range_eq_top (coercive : IsCoercive B) : B♯.range = ⊤ := by
+  have := coercive.isClosed_range.completeSpace_coe
+  rw [← B♯.range.orthogonal_orthogonal]
   rw [Submodule.eq_top_iff']
   intro v w mem_w_orthogonal
   rcases coercive with ⟨C, C_pos, coercivity⟩

@@ -3,10 +3,10 @@ Copyright (c) 2020 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Oliver Nash
 -/
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Lie.Ideal
-import Mathlib.Algebra.Lie.Basic
+module
+
+public import Mathlib.Algebra.Lie.Ideal
+public import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
 # Direct sums of Lie algebras and Lie modules
@@ -18,6 +18,7 @@ Direct sums of Lie algebras and Lie modules carry natural algebra and module str
 lie algebra, lie module, direct sum
 -/
 
+@[expose] public section
 
 universe u v w w₁
 
@@ -34,7 +35,6 @@ section Modules
 /-! The direct sum of Lie modules over a fixed Lie algebra carries a natural Lie module
 structure. -/
 
-
 variable {L : Type w₁} {M : ι → Type w}
 variable [LieRing L] [LieAlgebra R L]
 variable [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
@@ -44,13 +44,13 @@ instance : LieRingModule L (⨁ i, M i) where
   bracket x m := m.mapRange (fun _ m' => ⁅x, m'⁆) fun _ => lie_zero x
   add_lie x y m := by
     ext
-    simp only [mapRange_apply, add_apply, add_lie]
+    simp
   lie_add x m n := by
     ext
-    simp only [mapRange_apply, add_apply, lie_add]
+    simp
   leibniz_lie x y m := by
     ext
-    simp only [mapRange_apply, lie_lie, add_apply, sub_add_cancel]
+    simp
 
 @[simp]
 theorem lie_module_bracket_apply (x : L) (m : ⨁ i, M i) (i : ι) : ⁅x, m⁆ i = ⁅x, m i⁆ :=
@@ -59,10 +59,10 @@ theorem lie_module_bracket_apply (x : L) (m : ⨁ i, M i) (i : ι) : ⁅x, m⁆ 
 instance : LieModule R L (⨁ i, M i) where
   smul_lie t x m := by
     ext
-    simp only [smul_lie, lie_module_bracket_apply, smul_apply]
+    simp [DirectSum.smul_apply]
   lie_smul t x m := by
     ext
-    simp only [lie_smul, lie_module_bracket_apply, smul_apply]
+    simp [DirectSum.smul_apply]
 
 variable (R ι L M)
 
@@ -92,7 +92,6 @@ section Algebras
 
 /-! The direct sum of Lie algebras carries a natural Lie algebra structure. -/
 
-
 variable (L : ι → Type w)
 variable [∀ i, LieRing (L i)] [∀ i, LieAlgebra R (L i)]
 
@@ -101,17 +100,16 @@ instance lieRing : LieRing (⨁ i, L i) :=
     bracket := zipWith (fun _ => fun x y => ⁅x, y⁆) fun _ => lie_zero 0
     add_lie := fun x y z => by
       ext
-      simp only [zipWith_apply, add_apply, add_lie]
+      simp
     lie_add := fun x y z => by
       ext
-      simp only [zipWith_apply, add_apply, lie_add]
+      simp
     lie_self := fun x => by
       ext
-      simp only [zipWith_apply, add_apply, lie_self, zero_apply]
+      simp
     leibniz_lie := fun x y z => by
       ext
-      simp only [sub_apply, zipWith_apply, add_apply, zero_apply]
-      apply leibniz_lie }
+      simp }
 
 @[simp]
 theorem bracket_apply (x y : ⨁ i, L i) (i : ι) : ⁅x, y⁆ i = ⁅x i, y i⁆ :=
@@ -125,22 +123,22 @@ theorem lie_of_of_ne [DecidableEq ι] {i j : ι} (hij : i ≠ j) (x : L i) (y : 
     ⁅of L i x, of L j y⁆ = 0 := by
   ext k
   rw [bracket_apply]
-  obtain rfl | hik := Decidable.eq_or_ne i k
-  · rw [of_eq_of_ne _ _ _ hij.symm, lie_zero, zero_apply]
-  · rw [of_eq_of_ne _ _ _ hik, zero_lie, zero_apply]
+  obtain rfl | hik := Decidable.eq_or_ne k i
+  · rw [of_eq_of_ne _ _ _ hij, lie_zero, DirectSum.zero_apply]
+  · rw [of_eq_of_ne _ _ _ hik, zero_lie, DirectSum.zero_apply]
 
 @[simp]
 theorem lie_of [DecidableEq ι] {i j : ι} (x : L i) (y : L j) :
     ⁅of L i x, of L j y⁆ = if hij : i = j then of L i ⁅x, hij.symm.recOn y⁆ else 0 := by
   obtain rfl | hij := Decidable.eq_or_ne i j
-  · simp only [lie_of_same L x y, dif_pos]
-  · simp only [lie_of_of_ne L hij x y, hij, dif_neg, dite_false]
+  · simp only [lie_of_same L x y, dite_eq_left]
+  · simp only [lie_of_of_ne L hij x y, hij, dite_false]
 
 instance lieAlgebra : LieAlgebra R (⨁ i, L i) :=
   { (inferInstance : Module R _) with
     lie_smul := fun c x y => by
       ext
-      simp only [zipWith_apply, smul_apply, bracket_apply, lie_smul] }
+      simp [DirectSum.smul_apply] }
 
 variable (R ι)
 
@@ -192,7 +190,7 @@ def toLieAlgebra [DecidableEq ι] (L' : Type w₁) [LieRing L'] [LieAlgebra R L'
             ⁅toModule R ι L' f' (of L j x), toModule R ι L' f' (of L i y)⁆ by
         intro i y
         rw [← lie_skew x, ← lie_skew (toModule R ι L' f' x)]
-        simp only [LinearMap.map_neg, neg_inj, ← LieAlgebra.ad_apply R]
+        simp only [map_neg, neg_inj, ← LieAlgebra.ad_apply R]
         rw [← LinearMap.comp_apply, ← LinearMap.comp_apply]
         congr; clear x; ext j x; exact this j i x y
       intro i j y x
@@ -201,7 +199,7 @@ def toLieAlgebra [DecidableEq ι] (L' : Type w₁) [LieRing L'] [LieAlgebra R L'
       obtain rfl | hij := Decidable.eq_or_ne i j
       · simp_rw [lie_of_same, toAddMonoid_of, LinearMap.toAddMonoidHom_coe, LieHom.coe_toLinearMap,
           LieHom.map_lie]
-      · simp_rw [lie_of_of_ne _ hij.symm, map_zero,  LinearMap.toAddMonoidHom_coe,
+      · simp_rw [lie_of_of_ne _ hij.symm, map_zero, LinearMap.toAddMonoidHom_coe,
           LieHom.coe_toLinearMap, hf hij.symm x y] }
 
 end Algebras
@@ -211,8 +209,7 @@ section Ideals
 variable {L : Type w} [LieRing L] [LieAlgebra R L] (I : ι → LieIdeal R L)
 
 /-- The fact that this instance is necessary seems to be a bug in typeclass inference. See
-[this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/
-Typeclass.20resolution.20under.20binders/near/245151099). -/
+[this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Typeclass.20resolution.20under.20binders/near/245151099). -/
 instance lieRingOfIdeals : LieRing (⨁ i, I i) :=
   DirectSum.lieRing fun i => ↥(I i)
 

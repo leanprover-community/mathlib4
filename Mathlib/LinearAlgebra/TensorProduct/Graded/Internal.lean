@@ -3,18 +3,21 @@ Copyright (c) 2023 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.LinearAlgebra.TensorProduct.Graded.External
-import Mathlib.RingTheory.GradedAlgebra.Basic
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Graded.External
+public import Mathlib.RingTheory.GradedAlgebra.Basic
+public import Mathlib.Tactic.SuppressCompilation
 
 /-!
 # Graded tensor products over graded algebras
 
-The graded tensor product $A \hat\otimes_R B$ is imbued with a multiplication defined on homogeneous
-tensors by:
+The graded tensor product $`A \hat\otimes_R B` is imbued with a multiplication defined on
+homogeneous tensors by:
 
-$$(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')$$
+$$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 ## Main results
@@ -31,13 +34,13 @@ that satisfies `Module ι (Additive ℤˣ)`).
 
 ## References
 
-* https://math.stackexchange.com/q/202718/1896
-* [*Algebra I*, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* {url}`https://math.stackexchange.com/q/202718/1896`
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
 
 ## Implementation notes
 
 We cannot put the multiplication on `A ⊗[R] B` directly as it would conflict with the existing
-multiplication defined without the $(-1)^{\deg a' \deg b}$ term. Furthermore, the ring `A` may not
+multiplication defined without the $`(-1)^{\deg a' \deg b}` term. Furthermore, the ring `A` may not
 have a unique graduation, and so we need the chosen graduation `𝒜` to appear explicitly in the
 type.
 
@@ -46,6 +49,8 @@ type.
 * Show that the tensor product of graded algebras is itself a graded algebra.
 * Determine if replacing the synonym with a single-field structure improves performance.
 -/
+
+@[expose] public section
 
 suppress_compilation
 
@@ -59,17 +64,19 @@ variable [GradedAlgebra 𝒜] [GradedAlgebra ℬ]
 
 open DirectSum
 
-
 variable (R) in
-/-- A Type synonym for `A ⊗[R] B`, but with multiplication as `TensorProduct.gradedMul`.
+/--
+A Type synonym for `A ⊗[R] B`, but with multiplication as `TensorProduct.gradedMul`.
 
-This has notation `𝒜 ᵍ⊗[R] ℬ`. -/
+This has notation `𝒜 ᵍ⊗[R] ℬ`.
+-/
 @[nolint unusedArguments]
 def GradedTensorProduct
     (𝒜 : ι → Submodule R A) (ℬ : ι → Submodule R B)
     [GradedAlgebra 𝒜] [GradedAlgebra ℬ] :
     Type _ :=
   A ⊗[R] B
+deriving AddCommGroupWithOne, Module R
 
 namespace GradedTensorProduct
 
@@ -77,10 +84,6 @@ open TensorProduct
 
 @[inherit_doc GradedTensorProduct]
 scoped[TensorProduct] notation:100 𝒜 " ᵍ⊗[" R "] " ℬ:100 => GradedTensorProduct R 𝒜 ℬ
-
-instance instAddCommGroupWithOne : AddCommGroupWithOne (𝒜 ᵍ⊗[R] ℬ) :=
-  Algebra.TensorProduct.instAddCommGroupWithOne
-instance : Module R (𝒜 ᵍ⊗[R] ℬ) := TensorProduct.leftModule
 
 variable (R) in
 /-- The casting equivalence to move between regular and graded tensor products. -/
@@ -111,7 +114,7 @@ variable (R) {𝒜 ℬ} in
 abbrev tmul (a : A) (b : B) : 𝒜 ᵍ⊗[R] ℬ := of R 𝒜 ℬ (a ⊗ₜ b)
 
 @[inherit_doc]
-notation:100 x " ᵍ⊗ₜ" y:100 => tmul _ x y
+notation:100 x " ᵍ⊗ₜ " y:100 => tmul _ x y
 
 @[inherit_doc]
 notation:100 x " ᵍ⊗ₜ[" R "] " y:100 => tmul R x y
@@ -149,9 +152,11 @@ theorem mulHom_apply (x y : 𝒜 ᵍ⊗[R] ℬ) :
       = (auxEquiv R 𝒜 ℬ).symm (gradedMul R (𝒜 ·) (ℬ ·) (auxEquiv R 𝒜 ℬ x) (auxEquiv R 𝒜 ℬ y)) :=
   rfl
 
-/-- The multiplication on the graded tensor product.
+/--
+The multiplication on the graded tensor product.
 
-See `GradedTensorProduct.coe_mul_coe` for a characterization on pure tensors. -/
+See `GradedTensorProduct.coe_mul_coe` for a characterization on pure tensors.
+-/
 instance : Mul (𝒜 ᵍ⊗[R] ℬ) where mul x y := mulHom 𝒜 ℬ x y
 
 theorem mul_def (x y : 𝒜 ᵍ⊗[R] ℬ) : x * y = mulHom 𝒜 ℬ x y := rfl
@@ -171,8 +176,6 @@ instance instMonoid : Monoid (𝒜 ᵍ⊗[R] ℬ) where
     rw [gradedMul_assoc]
 
 instance instRing : Ring (𝒜 ᵍ⊗[R] ℬ) where
-  __ := instAddCommGroupWithOne 𝒜 ℬ
-  __ := instMonoid 𝒜 ℬ
   right_distrib x y z := by simp_rw [mul_def, LinearMap.map_add₂]
   left_distrib x y z := by simp_rw [mul_def, map_add]
   mul_zero x := by simp_rw [mul_def, map_zero]
@@ -181,7 +184,7 @@ instance instRing : Ring (𝒜 ᵍ⊗[R] ℬ) where
 /-- The characterization of this multiplication on partially homogeneous elements. -/
 theorem tmul_coe_mul_coe_tmul {j₁ i₂ : ι} (a₁ : A) (b₁ : ℬ j₁) (a₂ : 𝒜 i₂) (b₂ : B) :
     (a₁ ᵍ⊗ₜ[R] (b₁ : B) * (a₂ : A) ᵍ⊗ₜ[R] b₂ : 𝒜 ᵍ⊗[R] ℬ) =
-      (-1 : ℤˣ)^(j₁ * i₂) • ((a₁ * a₂ : A) ᵍ⊗ₜ (b₁ * b₂ : B)) := by
+      (-1 : ℤˣ) ^ (j₁ * i₂) • ((a₁ * a₂ : A) ᵍ⊗ₜ (b₁ * b₂ : B)) := by
   dsimp only [mul_def, mulHom_apply, of_symm_of]
   dsimp [auxEquiv, tmul]
   rw [decompose_coe, decompose_coe]
@@ -191,9 +194,7 @@ theorem tmul_coe_mul_coe_tmul {j₁ i₂ : ι} (a₁ : A) (b₁ : ℬ j₁) (a�
   -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 had to specialize `map_smul` to `LinearEquiv.map_smul`
   rw [@Units.smul_def _ _ (_) (_), ← Int.cast_smul_eq_zsmul R, LinearEquiv.map_smul, map_smul,
     Int.cast_smul_eq_zsmul R, ← @Units.smul_def _ _ (_) (_)]
-  rw [congr_symm_tmul]
-  dsimp
-  simp_rw [decompose_symm_mul, decompose_symm_of, Equiv.symm_apply_apply]
+  simp [decompose_symm_mul, decompose_symm_of, Equiv.symm_apply_apply]
 
 /-- A special case for when `b₁` has grade 0. -/
 theorem tmul_zero_coe_mul_coe_tmul {i₂ : ι} (a₁ : A) (b₁ : ℬ 0) (a₂ : 𝒜 i₂) (b₂ : B) :
@@ -219,8 +220,9 @@ theorem tmul_coe_mul_one_tmul {j₁ : ι} (a₁ : A) (b₁ : ℬ j₁) (b₂ : B
 
 theorem tmul_one_mul_one_tmul (a₁ : A) (b₂ : B) :
     (a₁ ᵍ⊗ₜ[R] (1 : B) * (1 : A) ᵍ⊗ₜ[R] b₂ : 𝒜 ᵍ⊗[R] ℬ) = (a₁ : A) ᵍ⊗ₜ (b₂ : B) := by
-  convert tmul_coe_mul_zero_coe_tmul 𝒜 ℬ
-    a₁ (GradedMonoid.GOne.one (A := (ℬ ·))) (GradedMonoid.GOne.one (A := (𝒜 ·))) b₂
+  convert
+    tmul_coe_mul_zero_coe_tmul 𝒜 ℬ a₁ (GradedMonoid.GOne.one (A := (ℬ ·)))
+      (GradedMonoid.GOne.one (A := (𝒜 ·))) b₂
   · rw [SetLike.coe_gOne, mul_one]
   · rw [SetLike.coe_gOne, one_mul]
 
@@ -240,6 +242,7 @@ def includeLeftRingHom : A →+* 𝒜 ᵍ⊗[R] ℬ where
     rw [← SetLike.coe_gOne ℬ, tmul_coe_mul_coe_tmul, zero_mul, uzpow_zero, one_smul,
       SetLike.coe_gOne, one_mul]
 
+set_option backward.defeqAttrib.useBackward true in
 instance instAlgebra : Algebra R (𝒜 ᵍ⊗[R] ℬ) where
   algebraMap := (includeLeftRingHom 𝒜 ℬ).comp (algebraMap R A)
   commutes' r x := by
@@ -292,6 +295,7 @@ lemma algebraMap_def' (r : R) : algebraMap R (𝒜 ᵍ⊗[R] ℬ) r = 1 ᵍ⊗�
 
 variable {C} [Ring C] [Algebra R C]
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The forwards direction of the universal property; an algebra morphism out of the graded tensor
 product can be assembled from maps on each component that (anti)commute on pure elements of the
 corresponding graded algebras. -/
@@ -328,6 +332,7 @@ theorem lift_tmul (f : A →ₐ[R] C) (g : B →ₐ[R] C)
     lift 𝒜 ℬ f g h_anti_commutes (a ᵍ⊗ₜ b) = f a * g b :=
   rfl
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The universal property of the graded tensor product; every algebra morphism uniquely factors
 as a pair of algebra morphisms that anticommute with respect to the grading. -/
 def liftEquiv :
@@ -354,14 +359,11 @@ lemma algHom_ext ⦃f g : (𝒜 ᵍ⊗[R] ℬ) →ₐ[R] C⦄
     (hb : f.comp (includeRight 𝒜 ℬ) = g.comp (includeRight 𝒜 ℬ)) : f = g :=
   (liftEquiv 𝒜 ℬ).symm.injective <| Subtype.ext <| Prod.ext ha hb
 
-/-- The non-trivial symmetric braiding, sending $a \otimes b$ to
-$(-1)^{\deg a' \deg b} (b \otimes a)$. -/
+/-- The non-trivial symmetric braiding, sending $`a \otimes b` to
+$`(-1)^{\deg a' \deg b} (b \otimes a)`. -/
 def comm : (𝒜 ᵍ⊗[R] ℬ) ≃ₐ[R] (ℬ ᵍ⊗[R] 𝒜) :=
   AlgEquiv.ofLinearEquiv
     (auxEquiv R 𝒜 ℬ ≪≫ₗ gradedComm R _ _ ≪≫ₗ (auxEquiv R ℬ 𝒜).symm)
-    (by
-      dsimp
-      simp_rw [auxEquiv_one, gradedComm_one, auxEquiv_symm_one])
     (fun x y => by
       dsimp
       simp_rw [auxEquiv_mul, gradedComm_gradedMul, LinearEquiv.symm_apply_eq,
@@ -372,7 +374,7 @@ lemma auxEquiv_comm (x : 𝒜 ᵍ⊗[R] ℬ) :
   LinearEquiv.eq_symm_apply _ |>.mp rfl
 
 @[simp] lemma comm_coe_tmul_coe {i j : ι} (a : 𝒜 i) (b : ℬ j) :
-    comm 𝒜 ℬ (a ᵍ⊗ₜ b) = (-1 : ℤˣ)^(j * i) • (b ᵍ⊗ₜ a : ℬ ᵍ⊗[R] 𝒜) :=
+    comm 𝒜 ℬ (a ᵍ⊗ₜ b) = (-1 : ℤˣ) ^ (j * i) • (b ᵍ⊗ₜ a : ℬ ᵍ⊗[R] 𝒜) :=
   (auxEquiv R ℬ 𝒜).injective <| by
     simp_rw [auxEquiv_comm, auxEquiv_tmul, decompose_coe, ← lof_eq_of R, gradedComm_of_tmul_of,
       @Units.smul_def _ _ (_) (_), ← Int.cast_smul_eq_zsmul R]

@@ -3,20 +3,20 @@ Copyright (c) 2024 Jz Pan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jz Pan
 -/
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.Algebra.CharP.Defs
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 
 /-!
-
 # Some normal forms of elliptic curves
 
 This file defines some normal forms of Weierstrass equations of elliptic curves.
 
 ## Main definitions and results
 
-The following normal forms are in [silverman2009], section III.1, page 42.
+The following normal forms are in {cite "silverman2009"}[Silverman 2009], section III.1, page 42.
 
-- `WeierstrassCurve.IsCharNeTwoNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharNeTwoNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₂X² + a₄X + a₆`. It is the normal form of characteristic ≠ 2.
 
   If 2 is invertible in the ring (for example, if it is a field of characteristic ≠ 2),
@@ -24,9 +24,10 @@ The following normal forms are in [silverman2009], section III.1, page 42.
   it into such normal form (`WeierstrassCurve.exists_variableChange_isCharNeTwoNF`).
   See also `WeierstrassCurve.toCharNeTwoNF` and `WeierstrassCurve.toCharNeTwoNF_spec`.
 
-The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
+The following normal forms are in {cite "silverman2009"}[Silverman 2009], Appendix A,
+Proposition 1.1.
 
-- `WeierstrassCurve.IsShortNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsShortNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₄X + a₆`. It is the normal form of characteristic ≠ 2 or 3, and
   also the normal form of characteristic = 3 and j = 0.
 
@@ -40,7 +41,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toShortNFOfCharThree`
   and `WeierstrassCurve.toShortNFOfCharThree_spec`).
 
-- `WeierstrassCurve.IsCharThreeJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharThreeJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₂X² + a₆`. It is the normal form of characteristic = 3 and j ≠ 0.
 
   If the field is of characteristic = 3, then for any `WeierstrassCurve` with `b₂ ≠ 0` (for an
@@ -48,7 +49,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharThreeNF`
   and `WeierstrassCurve.toCharThreeNF_spec_of_b₂_ne_zero`).
 
-- `WeierstrassCurve.IsCharThreeNF` is the combination of the above two, that is, asserts that
+* `WeierstrassCurve.IsCharThreeNF` is the combination of the above two, that is, asserts that
   a `WeierstrassCurve` is of form `Y² = X³ + a₂X² + a₆` or `Y² = X³ + a₄X + a₆`.
   It is the normal form of characteristic = 3.
 
@@ -57,7 +58,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   (`WeierstrassCurve.exists_variableChange_isCharThreeNF`).
   See also `WeierstrassCurve.toCharThreeNF` and `WeierstrassCurve.toCharThreeNF_spec`.
 
-- `WeierstrassCurve.IsCharTwoJEqZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharTwoJEqZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² + a₃Y = X³ + a₄X + a₆`. It is the normal form of characteristic = 2 and j = 0.
 
   If the ring is of characteristic = 2, then for any `WeierstrassCurve` with `a₁ = 0` (for an
@@ -65,7 +66,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharTwoJEqZeroNF`
   and `WeierstrassCurve.toCharTwoJEqZeroNF_spec`).
 
-- `WeierstrassCurve.IsCharTwoJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharTwoJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² + XY = X³ + a₂X² + a₆`. It is the normal form of characteristic = 2 and j ≠ 0.
 
   If the field is of characteristic = 2, then for any `WeierstrassCurve` with `a₁ ≠ 0` (for an
@@ -73,7 +74,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharTwoJNeZeroNF`
   and `WeierstrassCurve.toCharTwoJNeZeroNF_spec`).
 
-- `WeierstrassCurve.IsCharTwoNF` is the combination of the above two, that is, asserts that
+* `WeierstrassCurve.IsCharTwoNF` is the combination of the above two, that is, asserts that
   a `WeierstrassCurve` is of form `Y² + XY = X³ + a₂X² + a₆` or
   `Y² + a₃Y = X³ + a₄X + a₆`. It is the normal form of characteristic = 2.
 
@@ -84,13 +85,14 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
 elliptic curve, weierstrass equation, normal form
-
 -/
+
+@[expose] public section
 
 variable {R : Type*} [CommRing R] {F : Type*} [Field F] (W : WeierstrassCurve R)
 
@@ -163,7 +165,7 @@ a normal form of characteristic ≠ 2, provided that 2 is invertible in the ring
 def toCharNeTwoNF : VariableChange R := ⟨1, 0, ⅟2 * -W.a₁, ⅟2 * -W.a₃⟩
 
 instance toCharNeTwoNF_spec : (W.toCharNeTwoNF • W).IsCharNeTwoNF := by
-  constructor <;> simp
+  constructor <;> simp [variableChange_a₁, variableChange_a₃]
 
 theorem exists_variableChange_isCharNeTwoNF : ∃ C : VariableChange R, (C • W).IsCharNeTwoNF :=
   ⟨_, W.toCharNeTwoNF_spec⟩
@@ -265,7 +267,7 @@ def toShortNF : VariableChange R :=
 
 instance toShortNF_spec : (W.toShortNF • W).IsShortNF := by
   rw [toShortNF, mul_smul]
-  constructor <;> simp
+  constructor <;> simp [variableChange_a₁, variableChange_a₂, variableChange_a₃]
 
 theorem exists_variableChange_isShortNF : ∃ C : VariableChange R, (C • W).IsShortNF :=
   ⟨_, W.toShortNF_spec⟩
@@ -396,7 +398,7 @@ lemma toShortNFOfCharThree_a₂ : (W.toShortNFOfCharThree • W).a₂ = W.b₂ :
 
 theorem toShortNFOfCharThree_spec (hb₂ : W.b₂ = 0) : (W.toShortNFOfCharThree • W).IsShortNF := by
   have h : (2 : R) * 2 = 1 := by linear_combination CharP.cast_eq_zero R 3
-  letI : Invertible (2 : R) := ⟨2, h, h⟩
+  let : Invertible (2 : R) := ⟨2, h, h⟩
   have H := W.toCharNeTwoNF_spec
   exact ⟨H.a₁, hb₂ ▸ W.toShortNFOfCharThree_a₂, H.a₃⟩
 
@@ -415,15 +417,15 @@ def toCharThreeNF : VariableChange F :=
 theorem toCharThreeNF_spec_of_b₂_ne_zero (hb₂ : W.b₂ ≠ 0) :
     (W.toCharThreeNF • W).IsCharThreeJNeZeroNF := by
   have h : (2 : F) * 2 = 1 := by linear_combination CharP.cast_eq_zero F 3
-  letI : Invertible (2 : F) := ⟨2, h, h⟩
+  let : Invertible (2 : F) := ⟨2, h, h⟩
   rw [toCharThreeNF, mul_smul]
   set W' := W.toShortNFOfCharThree • W
-  haveI : W'.IsCharNeTwoNF := W.toCharNeTwoNF_spec
+  have : W'.IsCharNeTwoNF := W.toCharNeTwoNF_spec
   constructor
-  · simp
-  · simp
+  · simp [variableChange_a₁]
+  · simp [variableChange_a₃]
   · have ha₂ : W'.a₂ ≠ 0 := W.toShortNFOfCharThree_a₂ ▸ hb₂
-    field_simp [ha₂]
+    simp [field, variableChange_a₄, -mul_eq_zero]
     linear_combination (W'.a₄ * W'.a₂ ^ 2 + W'.a₄ ^ 2) * CharP.cast_eq_zero F 3
 
 theorem toCharThreeNF_spec_of_b₂_eq_zero (hb₂ : W.b₂ = 0) : (W.toCharThreeNF • W).IsShortNF := by
@@ -432,9 +434,9 @@ theorem toCharThreeNF_spec_of_b₂_eq_zero (hb₂ : W.b₂ = 0) : (W.toCharThree
 
 instance toCharThreeNF_spec : (W.toCharThreeNF • W).IsCharThreeNF := by
   by_cases hb₂ : W.b₂ = 0
-  · haveI := W.toCharThreeNF_spec_of_b₂_eq_zero hb₂
+  · have := W.toCharThreeNF_spec_of_b₂_eq_zero hb₂
     infer_instance
-  · haveI := W.toCharThreeNF_spec_of_b₂_ne_zero hb₂
+  · have := W.toCharThreeNF_spec_of_b₂_ne_zero hb₂
     infer_instance
 
 theorem exists_variableChange_isCharThreeNF : ∃ C : VariableChange F, (C • W).IsCharThreeNF :=
@@ -651,7 +653,7 @@ def toCharTwoJEqZeroNF : VariableChange R := ⟨1, W.a₂, 0, 0⟩
 theorem toCharTwoJEqZeroNF_spec (ha₁ : W.a₁ = 0) :
     (W.toCharTwoJEqZeroNF • W).IsCharTwoJEqZeroNF := by
   constructor
-  · simp [toCharTwoJEqZeroNF, ha₁]
+  · simp [toCharTwoJEqZeroNF, ha₁, variableChange_a₁]
   · simp_rw [toCharTwoJEqZeroNF, variableChange_a₂, inv_one, Units.val_one]
     linear_combination 2 * W.a₂ * CharP.cast_eq_zero R 2
 
@@ -666,11 +668,11 @@ def toCharTwoJNeZeroNF (W : WeierstrassCurve F) (ha₁ : W.a₁ ≠ 0) : Variabl
 theorem toCharTwoJNeZeroNF_spec (ha₁ : W.a₁ ≠ 0) :
     (W.toCharTwoJNeZeroNF ha₁ • W).IsCharTwoJNeZeroNF := by
   constructor
-  · simp [toCharTwoJNeZeroNF, ha₁]
-  · field_simp [toCharTwoJNeZeroNF]
+  · simp [toCharTwoJNeZeroNF, ha₁, variableChange_a₁]
+  · simp [field, toCharTwoJNeZeroNF, variableChange_a₃, -mul_eq_zero]
     linear_combination (W.a₃ * W.a₁ ^ 3 + W.a₁ ^ 2 * W.a₄ + W.a₃ ^ 2) * CharP.cast_eq_zero F 2
-  · field_simp [toCharTwoJNeZeroNF]
-    linear_combination (W.a₁ ^ 4 * W.a₃ ^ 2 + W.a₁ ^ 5 * W.a₃ * W.a₂) * CharP.cast_eq_zero F 2
+  · simp [field, toCharTwoJNeZeroNF, variableChange_a₄, -mul_eq_zero]
+    linear_combination (W.a₃ ^ 2 + W.a₁ * W.a₃ * W.a₂) * CharP.cast_eq_zero F 2
 
 /-- For a `WeierstrassCurve` defined over a field of characteristic = 2,
 there is an explicit change of variables of it to `WeierstrassCurve.IsCharTwoNF`, that is,
@@ -681,11 +683,11 @@ def toCharTwoNF [DecidableEq F] : VariableChange F :=
 
 instance toCharTwoNF_spec [DecidableEq F] : (W.toCharTwoNF • W).IsCharTwoNF := by
   by_cases ha₁ : W.a₁ = 0
-  · rw [toCharTwoNF, dif_pos ha₁]
-    haveI := W.toCharTwoJEqZeroNF_spec ha₁
+  · rw [toCharTwoNF, dite_eq_left ha₁]
+    have := W.toCharTwoJEqZeroNF_spec ha₁
     infer_instance
-  · rw [toCharTwoNF, dif_neg ha₁]
-    haveI := W.toCharTwoJNeZeroNF_spec ha₁
+  · rw [toCharTwoNF, dite_eq_right ha₁]
+    have := W.toCharTwoJNeZeroNF_spec ha₁
     infer_instance
 
 theorem exists_variableChange_isCharTwoNF : ∃ C : VariableChange F, (C • W).IsCharTwoNF := by

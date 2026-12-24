@@ -3,9 +3,12 @@ Copyright (c) 2022 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
+module
+
+public import Mathlib.Algebra.Order.Monoid.OrderDual
+public import Mathlib.Order.Monotone.Union
+
 import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.Algebra.Order.Monoid.OrderDual
-import Mathlib.Order.Monotone.Union
 
 /-!
 # Monotonicity of odd functions
@@ -15,6 +18,7 @@ provided that it is monotone on `Set.Ici 0`, see `monotone_of_odd_of_monotoneOn_
 prove versions of this lemma for `Antitone`, `StrictMono`, and `StrictAnti`.
 -/
 
+public section
 
 open Set
 

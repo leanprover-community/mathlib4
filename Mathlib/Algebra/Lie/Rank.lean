@@ -3,10 +3,11 @@ Copyright (c) 2024 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.Algebra.Lie.EngelSubalgebra
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Module.LinearMap.Polynomial
-import Mathlib.LinearAlgebra.Eigenspace.Zero
+module
+
+public import Mathlib.Algebra.Lie.EngelSubalgebra
+public import Mathlib.Algebra.Module.LinearMap.Polynomial
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 /-!
 # Rank of a Lie algebra and regular elements
@@ -14,9 +15,9 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 Let `L` be a Lie algebra over a nontrivial commutative ring `R`,
 and assume that `L` is finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `ad R L x` are polynomial in `x`.
-The *rank* of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 
-Continuing to write `n` for the rank of `L`, an element `x` of `L` is *regular*
+Continuing to write `n` for the rank of `L`, an element `x` of `L` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero.
 
 ## Main declarations
@@ -26,13 +27,15 @@ if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
-
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
-variable {R A L M ι ιₘ : Type*}
+@[expose] public section
+
+open Module
+
+variable {R L M ι ιₘ : Type*}
 variable [CommRing R]
-variable [CommRing A] [Algebra R A]
 variable [LieRing L] [LieAlgebra R L] [Module.Finite R L] [Module.Free R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 variable [Module.Finite R M] [Module.Free R M]
@@ -43,6 +46,7 @@ variable (b : Basis ι R L) (bₘ : Basis ιₘ R M) (x : L)
 namespace LieModule
 
 open LieAlgebra LinearMap Module.Free
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L M)
 
@@ -52,7 +56,7 @@ local notation "φ" => LieHom.toLinearMap (LieModule.toEnd R L M)
 Let `M` be a representation of a Lie algebra `L` over a nontrivial commutative ring `R`,
 and assume that `L` and `M` are finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `⁅x, ·⁆` are polynomial in `x`.
-The *rank* of `M` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `M` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 -/
 noncomputable
 def rank : ℕ := nilRank φ
@@ -82,7 +86,7 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 def IsRegular (x : L) : Prop := LinearMap.IsNilRegular φ x
 
@@ -118,6 +122,7 @@ end LieModule
 namespace LieAlgebra
 
 open LieAlgebra LinearMap Module.Free
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L)
 
@@ -125,7 +130,7 @@ variable (R L)
 Let `L` be a Lie algebra over a nontrivial commutative ring `R`,
 and assume that `L` is finite free as `R`-module.
 Then the coefficients of the characteristic polynomial of `ad R L x` are polynomial in `x`.
-The *rank* of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
+The _rank_ of `L` is the smallest `n` for which the `n`-th coefficient is not the zero polynomial.
 -/
 noncomputable
 abbrev rank : ℕ := LieModule.rank R L L
@@ -154,12 +159,12 @@ lemma rank_le_natTrailingDegree_charpoly_ad [Nontrivial R] :
   nilRank_le_natTrailingDegree_charpoly _ _
 
 /-- Let `x` be an element of a Lie algebra `L` over `R`, and write `n` for `rank R L`.
-Then `x` is *regular*
+Then `x` is _regular_
 if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-zero. -/
 abbrev IsRegular (x : L) : Prop := LieModule.IsRegular R L x
 
 lemma isRegular_def :
-    IsRegular R x ↔ (Polynomial.coeff (ad R L x).charpoly (rank R L) ≠ 0) := Iff.rfl
+    IsRegular R x ↔ ((ad R L x).charpoly.coeff (rank R L) ≠ 0) := Iff.rfl
 
 lemma isRegular_iff_coeff_polyCharpoly_rank_ne_zero [DecidableEq ι] :
     IsRegular R x ↔
@@ -195,7 +200,7 @@ open Module LieSubalgebra
 
 lemma finrank_engel (x : L) :
     finrank K (engel K x) = (ad K L x).charpoly.natTrailingDegree :=
-  (ad K L x).finrank_maxGenEigenspace
+  (ad K L x).finrank_maxGenEigenspace_zero_eq
 
 lemma rank_le_finrank_engel (x : L) :
     rank K L ≤ finrank K (engel K x) :=

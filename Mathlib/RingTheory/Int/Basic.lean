@@ -3,11 +3,12 @@ Copyright (c) 2018 Johannes Hölzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Jens Wagemaker, Aaron Anderson
 -/
-import Mathlib.Algebra.EuclideanDomain.Basic
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Divisibility over ℤ
@@ -27,18 +28,12 @@ cases of ℤ being examples of structures in ring theory.
 prime, irreducible, integers, normalization monoid, gcd monoid, greatest common divisor
 -/
 
+public section
+
 namespace Int
-
-
-@[deprecated "use `isCoprime_iff_gcd_eq_one.symm` instead" (since := "2025-01-23")]
-theorem gcd_eq_one_iff_coprime {a b : ℤ} : Int.gcd a b = 1 ↔ IsCoprime a b :=
-  isCoprime_iff_gcd_eq_one.symm
-
 
 theorem isCoprime_iff_nat_coprime {a b : ℤ} : IsCoprime a b ↔ Nat.Coprime a.natAbs b.natAbs := by
   rw [isCoprime_iff_gcd_eq_one, Nat.coprime_iff_gcd_eq_one, gcd_eq_natAbs]
-
-@[deprecated (since := "2025-01-23")] alias coprime_iff_nat_coprime := isCoprime_iff_nat_coprime
 
 /-- If `gcd a (m * n) ≠ 1`, then `gcd a m ≠ 1` or `gcd a n ≠ 1`. -/
 theorem gcd_ne_one_iff_gcd_mul_right_ne_one {a : ℤ} {m n : ℕ} :
@@ -53,15 +48,14 @@ theorem sq_of_gcd_eq_one {a b c : ℤ} (h : Int.gcd a b = 1) (heq : a * b = c ^ 
   obtain ⟨d, ⟨u, hu⟩⟩ := exists_associated_pow_of_mul_eq_pow h' heq
   use d
   rw [← hu]
-  rcases Int.units_eq_one_or u with hu' | hu' <;>
-    · rw [hu']
-      simp
+  rcases Int.units_eq_one_or u with hu' | hu'
+  all_goals
+    rw [hu']
+    simp
 
 theorem sq_of_isCoprime {a b c : ℤ} (h : IsCoprime a b) (heq : a * b = c ^ 2) :
     ∃ a0 : ℤ, a = a0 ^ 2 ∨ a = -a0 ^ 2 :=
   sq_of_gcd_eq_one (isCoprime_iff_gcd_eq_one.mp h) heq
-
-@[deprecated (since := "2025-01-23")] alias sq_of_coprime := sq_of_isCoprime
 
 theorem natAbs_euclideanDomain_gcd (a b : ℤ) :
     Int.natAbs (EuclideanDomain.gcd a b) = Int.gcd a b := by
@@ -101,19 +95,32 @@ theorem prime_two_or_dvd_of_dvd_two_mul_pow_self_two {m : ℤ} {p : ℕ} (hp : N
     rw [sq, Int.natAbs_mul] at hpp
     exact or_self_iff.mp ((Nat.Prime.dvd_mul hp).mp hpp)
 
-theorem Int.exists_prime_and_dvd {n : ℤ} (hn : n.natAbs ≠ 1) : ∃ p, Prime p ∧ p ∣ n := by
+namespace Int
+
+theorem exists_prime_and_dvd {n : ℤ} (hn : n.natAbs ≠ 1) : ∃ p, Prime p ∧ p ∣ n := by
   obtain ⟨p, pp, pd⟩ := Nat.exists_prime_and_dvd hn
   exact ⟨p, Nat.prime_iff_prime_int.mp pp, Int.natCast_dvd.mpr pd⟩
 
-
-theorem Int.prime_iff_natAbs_prime {k : ℤ} : Prime k ↔ Nat.Prime k.natAbs :=
+theorem prime_iff_natAbs_prime {k : ℤ} : Prime k ↔ Nat.Prime k.natAbs :=
   (Int.associated_natAbs k).prime_iff.trans Nat.prime_iff_prime_int.symm
 
-namespace Int
+instance instDecidablePredPrime : DecidablePred (Prime : ℤ → Prop) := fun m ↦
+  decidable_of_iff (Nat.Prime m.natAbs) prime_iff_natAbs_prime.symm
+
+instance (priority := 100) : DecidablePred (Irreducible : ℤ → Prop) := fun m ↦
+  decidable_of_iff (Prime m) irreducible_iff_prime.symm
 
 theorem span_natAbs (a : ℤ) : Ideal.span ({(a.natAbs : ℤ)} : Set ℤ) = Ideal.span {a} := by
   rw [Ideal.span_singleton_eq_span_singleton]
   exact (associated_natAbs _).symm
+
+@[simp]
+theorem isCoprime_two_left {m : ℤ} : IsCoprime 2 m ↔ Odd m := by
+  simp [isCoprime_iff_nat_coprime]
+
+@[simp]
+theorem isCoprime_two_right {m : ℤ} : IsCoprime m 2 ↔ Odd m := by
+  simp [isCoprime_iff_nat_coprime]
 
 theorem eq_pow_of_mul_eq_pow_odd_left {a b c : ℤ} (hab : IsCoprime a b) {k : ℕ} (hk : Odd k)
     (h : a * b = c ^ k) : ∃ d, a = d ^ k := by
@@ -129,5 +136,13 @@ theorem eq_pow_of_mul_eq_pow_odd_right {a b c : ℤ} (hab : IsCoprime a b) {k : 
 theorem eq_pow_of_mul_eq_pow_odd {a b c : ℤ} (hab : IsCoprime a b) {k : ℕ} (hk : Odd k)
     (h : a * b = c ^ k) : (∃ d, a = d ^ k) ∧ ∃ e, b = e ^ k :=
   ⟨eq_pow_of_mul_eq_pow_odd_left hab hk h, eq_pow_of_mul_eq_pow_odd_right hab hk h⟩
+
+/-- Two squarefree integers whose product is a square are equal. -/
+theorem eq_of_squarefree_of_isSquare_mul {d₁ d₂ : ℤ} (h₁ : Squarefree d₁)
+    (h₂ : Squarefree d₂) (h : IsSquare (d₁ * d₂)) : d₁ = d₂ := by
+  refine (Int.associated_iff.mp <| h₁.associated_of_isSquare_mul h₂ h).resolve_right fun h' ↦ ?_
+  refine not_isSquare_of_neg (neg_one_lt_zero : -1 < 0) ?_
+  refine IsSquare.of_mul_right (Int.mul_ne_zero h₂.ne_zero h₂.ne_zero) ?_ (IsSquare.mul_self d₂)
+  rwa [Int.neg_one_mul, Int.neg_mul_eq_neg_mul, ← h']
 
 end Int

@@ -3,14 +3,19 @@ Copyright (c) 2021 Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Floris van Doorn
 -/
+module
+
+public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Order.Hom.Basic
+
 import Mathlib.Algebra.Group.Equiv.Defs
-import Mathlib.Algebra.Order.Sub.Defs
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Order.Hom.Basic
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
 
+public section
 
 variable {α β : Type*}
 
@@ -33,6 +38,13 @@ theorem le_tsub_mul {R : Type*} [NonUnitalCommSemiring R] [Preorder R] [Sub R] [
 
 end Add
 
+theorem map_tsub_of_le {F : Type*} [PartialOrder α] [AddCommSemigroup α] [ExistsAddOfLE α]
+    [AddLeftMono α] [Sub α] [OrderedSub α] [PartialOrder β] [AddCommSemigroup β] [Sub β]
+    [OrderedSub β] [AddLeftReflectLE β] [FunLike F α β] [AddHomClass F α β]
+    (f : F) (a b : α) (h : b ≤ a) : f a - f b = f (a - b) := by
+  conv => lhs; rw [← tsub_add_cancel_of_le h]
+  rw [map_add, add_tsub_cancel_right]
+
 /-- An order isomorphism between types with ordered subtraction preserves subtraction provided that
 it preserves addition. -/
 theorem OrderIso.map_tsub {M N : Type*} [Preorder M] [Add M] [Sub M] [OrderedSub M]
@@ -43,8 +55,7 @@ theorem OrderIso.map_tsub {M N : Type*} [Preorder M] [Add M] [Sub M] [OrderedSub
   suffices e (e.symm (e a) - e.symm (e b)) ≤ e (e.symm (e a - e b)) by simpa
   exact e.monotone (e_add.symm.toAddHom.le_map_tsub e.symm.monotone _ _)
 
-/-! ### Preorder -/
-
+/-! ## Preorder -/
 
 section Preorder
 

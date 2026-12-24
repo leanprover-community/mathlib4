@@ -3,7 +3,9 @@ Copyright (c) 2021 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Analysis.BoxIntegral.Partition.Basic
+module
+
+public import Mathlib.Analysis.BoxIntegral.Partition.Basic
 
 /-!
 # Tagged partitions
@@ -13,7 +15,7 @@ A tagged (pre)partition is a (pre)partition `π` enriched with a tagged point fo
 on all boxes `J : Box ι` but use its values only on boxes of the partition. Given
 `π : BoxIntegral.TaggedPrepartition I`, we require that each `BoxIntegral.TaggedPrepartition π J`
 belongs to `BoxIntegral.Box.Icc I`. If for every `J ∈ π`, `π.tag J` belongs to `J.Icc`, then `π` is
-called a *Henstock* partition. We do not include this assumption into the definition of a tagged
+called a _Henstock_ partition. We do not include this assumption into the definition of a tagged
 (pre)partition because McShane integral is defined as a limit along tagged partitions without this
 requirement.
 
@@ -22,10 +24,11 @@ requirement.
 rectangular box, box partition
 -/
 
+@[expose] public section
 
 noncomputable section
 
-open Finset Function ENNReal NNReal Set
+open Finset Function NNReal Set
 
 namespace BoxIntegral
 
@@ -36,14 +39,14 @@ prepartition. For simplicity we require that `tag` is defined for all boxes in `
 we will use only the values of `tag` on the boxes of the partition. -/
 structure TaggedPrepartition (I : Box ι) extends Prepartition I where
   /-- Choice of tagged point of each box in this prepartition:
-    we extend this to a total function, on all boxes in `ι → ℝ`. -/
+  we extend this to a total function, on all boxes in `ι → ℝ`. -/
   tag : Box ι → ι → ℝ
   /-- Each tagged point belongs to `I` -/
   tag_mem_Icc : ∀ J, tag J ∈ Box.Icc I
 
 namespace TaggedPrepartition
 
-variable {I J J₁ J₂ : Box ι} (π : TaggedPrepartition I) {x : ι → ℝ}
+variable {I J : Box ι} (π : TaggedPrepartition I) {x : ι → ℝ}
 
 instance : Membership (Box ι) (TaggedPrepartition I) :=
   ⟨fun π J => J ∈ π.boxes⟩
@@ -66,10 +69,9 @@ theorem iUnion_mk (π : Prepartition I) (f h) : (mk π f h).iUnion = π.iUnion :
 @[simp]
 theorem iUnion_toPrepartition : π.toPrepartition.iUnion = π.iUnion := rfl
 
--- Porting note: Previous proof was `:= Set.mem_iUnion₂`
 @[simp]
 theorem mem_iUnion : x ∈ π.iUnion ↔ ∃ J ∈ π, x ∈ J := by
-  convert Set.mem_iUnion₂
+  convert! Set.mem_iUnion₂
   rw [Box.mem_coe, mem_toPrepartition, exists_prop]
 
 theorem subset_iUnion (h : J ∈ π) : ↑J ⊆ π.iUnion :=
@@ -88,7 +90,7 @@ theorem isPartition_iff_iUnion_eq : IsPartition π ↔ π.iUnion = I :=
 /-- The tagged partition made of boxes of `π` that satisfy predicate `p`. -/
 @[simps! -fullyApplied]
 def filter (p : Box ι → Prop) : TaggedPrepartition I :=
-  ⟨π.1.filter p, π.2, π.3⟩
+  ⟨π.toPrepartition.filter p, π.tag, π.tag_mem_Icc⟩
 
 @[simp]
 theorem mem_filter {p : Box ι → Prop} : J ∈ π.filter p ↔ J ∈ π ∧ p J := by
@@ -151,11 +153,13 @@ namespace TaggedPrepartition
 
 variable {I J : Box ι} {π π₁ π₂ : TaggedPrepartition I} {x : ι → ℝ}
 
-/-- Given a tagged partition `π` of `I` and a (not tagged) partition `πi J hJ` of each `J ∈ π`,
+/--
+Given a tagged partition `π` of `I` and a (not tagged) partition `πi J hJ` of each `J ∈ π`,
 returns the tagged partition of `I` into all the boxes of all `πi J hJ`. The tag of a box `J`
 is defined to be the `π.tag` of the box of the partition `π` that includes `J`.
 
-Note that usually the result is not a Henstock partition. -/
+Note that usually the result is not a Henstock partition.
+-/
 @[simps -fullyApplied tag]
 def biUnionPrepartition (π : TaggedPrepartition I) (πi : ∀ J : Box ι, Prepartition J) :
     TaggedPrepartition I where
@@ -168,10 +172,12 @@ theorem IsPartition.biUnionPrepartition {π : TaggedPrepartition I} (h : IsParti
     (π.biUnionPrepartition πi).IsPartition :=
   h.biUnion hi
 
-/-- Given two partitions `π₁` and `π₁`, one of them tagged and the other is not, returns the tagged
+/--
+Given two partitions `π₁` and `π₁`, one of them tagged and the other is not, returns the tagged
 partition with `toPrepartition = π₁.toPrepartition ⊓ π₂` and tags coming from `π₁`.
 
-Note that usually the result is not a Henstock partition. -/
+Note that usually the result is not a Henstock partition.
+-/
 def infPrepartition (π : TaggedPrepartition I) (π' : Prepartition I) : TaggedPrepartition I :=
   π.biUnionPrepartition fun J => π'.restrict J
 
@@ -245,7 +251,7 @@ theorem IsSubordinate.diam_le [Fintype ι] {π : TaggedPrepartition I} (h : π.I
   calc
     diam (Box.Icc J) ≤ diam (closedBall (π.tag J) (r <| π.tag J)) :=
       diam_mono (h J hJ) isBounded_closedBall
-    _ ≤ 2 * r (π.tag J) := diam_closedBall (le_of_lt (r _).2)
+    _ ≤ 2 * r (π.tag J) := diam_closedBall (le_of_lt (r _).property)
 
 /-- Tagged prepartition with single box and prescribed tag. -/
 @[simps! -fullyApplied]
@@ -314,11 +320,12 @@ theorem iUnion_disjUnion (h : Disjoint π₁.iUnion π₂.iUnion) :
 
 theorem disjUnion_tag_of_mem_left (h : Disjoint π₁.iUnion π₂.iUnion) (hJ : J ∈ π₁) :
     (π₁.disjUnion π₂ h).tag J = π₁.tag J :=
-  dif_pos hJ
+  dite_eq_left hJ
 
 theorem disjUnion_tag_of_mem_right (h : Disjoint π₁.iUnion π₂.iUnion) (hJ : J ∈ π₂) :
     (π₁.disjUnion π₂ h).tag J = π₂.tag J :=
-  dif_neg fun h₁ => h.le_bot ⟨π₁.subset_iUnion h₁ J.upper_mem, π₂.subset_iUnion hJ J.upper_mem⟩
+  dite_eq_right fun h₁ =>
+    h.le_bot ⟨π₁.subset_iUnion h₁ J.upper_mem, π₂.subset_iUnion hJ J.upper_mem⟩
 
 theorem IsSubordinate.disjUnion [Fintype ι] (h₁ : IsSubordinate π₁ r) (h₂ : IsSubordinate π₂ r)
     (h : Disjoint π₁.iUnion π₂.iUnion) : IsSubordinate (π₁.disjUnion π₂ h) r := by

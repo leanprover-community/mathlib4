@@ -3,8 +3,11 @@ Copyright (c) 2025 Jakob von Raumer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jakob von Raumer
 -/
+module
+
+public import Mathlib.CategoryTheory.Functor.Flat
+
 import Mathlib.CategoryTheory.Filtered.CostructuredArrow
-import Mathlib.CategoryTheory.Functor.Flat
 
 /-!
 # Pulling back filteredness along representably flat functors
@@ -13,16 +16,16 @@ We show that if `F : C ⥤ D` is a representably coflat functor between two cate
 filteredness of `D` implies filteredness of `C`. Dually, if `F` is representably flat,
 cofilteredness of `D` implies cofilteredness of `C`.
 
-Transferring (co)filteredness *along* representably (co)flat functors is given by
+Transferring (co)filteredness _along_ representably (co)flat functors is given by
 `IsFiltered.of_final` and its dual, since every representably flat functor is final and every
 representably coflat functor is initial.
 -/
 
+public section
+
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
-
-open Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]

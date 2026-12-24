@@ -3,9 +3,11 @@ Copyright (c) 2022 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Damiano Testa
 -/
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Algebra.Group.Equiv.Opposite
-import Mathlib.Algebra.Group.TypeTags.Basic
+module
+
+public import Mathlib.Algebra.Group.Equiv.Opposite
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Data.Set.Operations
 
 /-!
 # Squares and even elements
@@ -20,7 +22,7 @@ This file defines square and even elements in a monoid.
 ## Note
 
 * Many lemmas about `Even` / `IsSquare`, including important `simp` lemmas,
-  are in `Mathlib.Algebra.Ring.Parity`.
+  are in `Mathlib/Algebra/Ring/Parity.lean`.
 
 ## TODO
 
@@ -32,9 +34,11 @@ This file defines square and even elements in a monoid.
 
 ## See also
 
-`Mathlib.Algebra.Ring.Parity` for the definition of odd elements as well as facts about
+`Mathlib/Algebra/Ring/Parity.lean` for the definition of odd elements as well as facts about
 `Even` / `IsSquare` in rings.
 -/
+
+@[expose] public section
 
 assert_not_exists MonoidWithZero DenselyOrdered
 
@@ -47,11 +51,21 @@ variable [Mul α]
 
 /-- An element `a` of a type `α` with multiplication satisfies `IsSquare a` if `a = r * r`,
 for some root `r : α`. -/
-@[to_additive "An element `a` of a type `α` with addition satisfies `Even a` if `a = r + r`,
-for some `r : α`."]
+@[to_additive /-- An element `a` of a type `α` with addition satisfies `Even a` if `a = r + r`,
+for some `r : α`. -/]
 def IsSquare (a : α) : Prop := ∃ r, a = r * r
 
-@[to_additive (attr := simp)] lemma IsSquare.mul_self (r : α) : IsSquare (r * r) := ⟨r, rfl⟩
+attribute [oeis A000290] IsSquare
+attribute [oeis A005843] Even
+
+@[to_additive]
+lemma isSquare_iff_exists_mul_self (a : α) : IsSquare a ↔ ∃ r, a = r * r := .rfl
+
+alias ⟨IsSquare.exists_mul_self, _⟩ := isSquare_iff_exists_mul_self
+attribute [to_additive (attr := aesop unsafe 5% forward)] IsSquare.exists_mul_self
+
+@[to_additive (attr := simp, aesop safe, grind .)]
+lemma IsSquare.mul_self (r : α) : IsSquare (r * r) := ⟨r, rfl⟩
 
 @[to_additive]
 lemma isSquare_op_iff {a : α} : IsSquare (op a) ↔ IsSquare a :=
@@ -93,15 +107,26 @@ end Add
 @[to_additive (attr := simp)]
 lemma IsSquare.one [MulOneClass α] : IsSquare (1 : α) := ⟨1, (mul_one _).symm⟩
 
-@[deprecated (since := "2024-12-27")] alias isSquare_one := IsSquare.one
-@[deprecated (since := "2024-12-27")] alias even_zero := Even.zero
+grind_pattern IsSquare.one => IsSquare (1 : α)
+grind_pattern Even.zero => Even (0 : α)
 
 section MonoidHom
 variable [MulOneClass α] [MulOneClass β] [FunLike F α β] [MonoidHomClass F α β]
 
-@[to_additive]
+@[to_additive (attr := aesop unsafe 90%, grind .)]
 lemma IsSquare.map {a : α} (f : F) : IsSquare a → IsSquare (f a) :=
-  fun ⟨r, _⟩ => ⟨f r, by simp_all⟩
+  fun ⟨r, _⟩ => ⟨f r, by simp [*]⟩
+
+@[simp]
+theorem IsSquare.map_iff {F : Type*} [EquivLike F α β] [MulEquivClass F α β] {a : α} (f : F) :
+    IsSquare (f a) ↔ IsSquare a :=
+  ⟨fun h ↦ by simpa using h.map (f : α ≃* β).symm, .map f⟩
+
+@[to_additive]
+lemma isSquare_subset_image_isSquare {f : F} (hf : Function.Surjective f) :
+    {b | IsSquare b} ⊆ f '' {a | IsSquare a} := fun b ⟨s, _⟩ => by
+  rcases hf s with ⟨r, rfl⟩
+  exact ⟨r * r, by simp [*]⟩
 
 end MonoidHom
 
@@ -112,50 +137,53 @@ variable [Monoid α] {n : ℕ} {a : α}
 lemma isSquare_iff_exists_sq (a : α) : IsSquare a ↔ ∃ r, a = r ^ 2 := by simp [IsSquare, pow_two]
 
 @[to_additive Even.exists_two_nsmul
-  "Alias of the forwards direction of `even_iff_exists_two_nsmul`."]
+  /-- Alias of the forwards direction of `even_iff_exists_two_nsmul`. -/]
 alias ⟨IsSquare.exists_sq, _⟩ := isSquare_iff_exists_sq
 
+@[to_additive not_even_iff_forall_two_nsmul_ne]
+lemma not_isSquare_iff_forall_sq_ne {a : α} :
+    ¬IsSquare a ↔ ∀ b, b ^ 2 ≠ a := by simp [isSquare_iff_exists_sq, eq_comm]
+
 -- provable by simp in `Algebra.Ring.Parity`
-@[to_additive Even.two_nsmul]
+@[to_additive (attr := aesop safe, grind .) Even.two_nsmul]
 lemma IsSquare.sq (r : α) : IsSquare (r ^ 2) := ⟨r, pow_two _⟩
 
-@[deprecated (since := "2024-12-27")] alias IsSquare_sq := IsSquare.sq
-@[deprecated (since := "2024-12-27")] alias even_two_nsmul := Even.two_nsmul
+@[to_additive (attr := aesop unsafe 80%, grind .) Even.nsmul_right]
+lemma IsSquare.pow (n : ℕ) : IsSquare a → IsSquare (a ^ n) := by
+  rintro ⟨r, rfl⟩
+  simp [Commute.mul_pow]
 
-@[to_additive Even.nsmul_right] lemma IsSquare.pow (n : ℕ) : IsSquare a → IsSquare (a ^ n) := by
-  rintro ⟨r, rfl⟩; exact ⟨r ^ n, (Commute.refl _).mul_pow _⟩
-
-@[deprecated (since := "2025-01-19")] alias Even.nsmul := Even.nsmul_right
-
-@[to_additive (attr := simp) Even.nsmul_left]
+@[to_additive (attr := aesop unsafe 90%, grind .) Even.nsmul_left]
 lemma Even.isSquare_pow : Even n → ∀ a : α, IsSquare (a ^ n) := by
-  rintro ⟨m, rfl⟩ a; exact ⟨a ^ m, pow_add _ _ _⟩
-
-@[deprecated (since := "2025-01-19")] alias Even.nsmul' := Even.nsmul_left
+  rintro ⟨m, rfl⟩
+  simp [pow_add]
 
 end Monoid
 
-@[to_additive]
-lemma IsSquare.mul [CommSemigroup α] {a b : α} : IsSquare a → IsSquare b → IsSquare (a * b) := by
-  rintro ⟨r, rfl⟩ ⟨s, rfl⟩; exact ⟨r * s, mul_mul_mul_comm _ _ _ _⟩
+@[to_additive (attr := aesop unsafe 90%, grind .)]
+lemma IsSquare.mul [CommSemigroup α] {a b : α} : IsSquare a → IsSquare b → IsSquare (a * b) :=
+  fun ⟨r, _⟩ ⟨s, _⟩ => ⟨r * s, by simp_all [mul_mul_mul_comm]⟩
 
 section DivisionMonoid
 variable [DivisionMonoid α] {a : α}
 
-@[to_additive (attr := simp)] lemma isSquare_inv : IsSquare a⁻¹ ↔ IsSquare a := by
+@[to_additive (attr := simp, grind =)] lemma isSquare_inv : IsSquare a⁻¹ ↔ IsSquare a := by
   constructor <;> intro h <;> simpa using (isSquare_op_iff.mpr h).map (MulEquiv.inv' α).symm
 
 @[to_additive] alias ⟨_, IsSquare.inv⟩ := isSquare_inv
 
-@[to_additive Even.zsmul_right] lemma IsSquare.zpow (n : ℤ) : IsSquare a → IsSquare (a ^ n) := by
-  rintro ⟨r, rfl⟩; exact ⟨r ^ n, (Commute.refl _).mul_zpow _⟩
+@[to_additive (attr := aesop unsafe 80%, grind .) Even.zsmul_right]
+lemma IsSquare.zpow (n : ℤ) : IsSquare a → IsSquare (a ^ n) := by
+  rintro ⟨r, rfl⟩
+  simp [Commute.mul_zpow]
 
 end DivisionMonoid
 
-@[to_additive]
+@[to_additive (attr := aesop unsafe 90%, grind .)]
 lemma IsSquare.div [DivisionCommMonoid α] {a b : α} (ha : IsSquare a) (hb : IsSquare b) :
-    IsSquare (a / b) := by rw [div_eq_mul_inv]; exact ha.mul hb.inv
+    IsSquare (a / b) := by grind [div_eq_mul_inv]
 
-@[to_additive (attr := simp) Even.zsmul_left]
+@[to_additive (attr := simp, aesop unsafe 90%, grind .) Even.zsmul_left]
 lemma Even.isSquare_zpow [Group α] {n : ℤ} : Even n → ∀ a : α, IsSquare (a ^ n) := by
-  rintro ⟨m, rfl⟩ a; exact ⟨a ^ m, zpow_add _ _ _⟩
+  rintro ⟨r, rfl⟩
+  simp [zpow_add]

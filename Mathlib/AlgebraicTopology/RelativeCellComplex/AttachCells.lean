@@ -3,7 +3,9 @@ Copyright (c) 2025 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.CategoryTheory.MorphismProperty.Limits
+module
+
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 /-!
 # Attaching cells
@@ -12,19 +14,22 @@ Given a family of morphisms `g a : A a ⟶ B a` and a morphism `f : X₁ ⟶ X�
 we introduce a structure `AttachCells g f` which expresses that `X₂`
 is obtained from `X₁` by attaching cells of the form `g a`. It means that
 there is a pushout diagram of the form
+
 ```
 ⨿ i, A (π i) -----> X₁
   |                 |f
   v                 v
 ⨿ i, B (π i) -----> X₂
 ```
+
 In other words, the morphism `f` is a pushout of coproducts of morphisms
 of the form `g a : A a ⟶ B a`, see `nonempty_attachCells_iff`.
 
-See the file `Mathlib.AlgebraicTopology.RelativeCellComplex.Basic` for transfinite compositions
+See the file `Mathlib/AlgebraicTopology/RelativeCellComplex/Basic.lean` for transfinite compositions
 of morphisms `f` with `AttachCells g f` structures.
-
 -/
+
+@[expose] public section
 
 universe w' w t t' v u
 
@@ -54,7 +59,7 @@ structure AttachCells where
   isColimit₂ : IsColimit cofan₂
   /-- the coproduct of the maps `g (π i) : A (π i) ⟶ B (π i)` for all `i : ι`. -/
   m : cofan₁.pt ⟶ cofan₂.pt
-  hm (i : ι) : cofan₁.inj i ≫ m = g (π i) ≫ cofan₂.inj i := by aesop_cat
+  hm (i : ι) : cofan₁.inj i ≫ m = g (π i) ≫ cofan₂.inj i := by cat_disch
   /-- the top morphism of the pushout square -/
   g₁ : cofan₁.pt ⟶ X₁
   /-- the bottom morphism of the pushout square -/
@@ -147,16 +152,16 @@ def reindexCellTypes : AttachCells g' f where
     let e : Discrete.functor (fun i ↦ A (c.π i)) ≅
         Discrete.functor (fun i ↦ A' (a (c.π i))) :=
       Discrete.natIso (fun ⟨i⟩ ↦ Arrow.leftFunc.mapIso (ha (c.π i)))
-    refine (IsColimit.precomposeHomEquiv e _).1
+    refine (IsColimit.precomposeHomEquiv e _).toFun
       (IsColimit.ofIsoColimit c.isColimit₁ (Cofan.ext (Iso.refl _) (fun i ↦ ?_)))
-    simp [Cocones.precompose, e, Cofan.inj]
+    simp [Cocone.precompose, e, Cofan.inj]
   isColimit₂ := by
     let e : Discrete.functor (fun i ↦ B (c.π i)) ≅
         Discrete.functor (fun i ↦ B' (a (c.π i))) :=
       Discrete.natIso (fun ⟨i⟩ ↦ Arrow.rightFunc.mapIso (ha (c.π i)))
-    refine (IsColimit.precomposeHomEquiv e _).1
+    refine (IsColimit.precomposeHomEquiv e _).toFun
       (IsColimit.ofIsoColimit c.isColimit₂ (Cofan.ext (Iso.refl _) (fun i ↦ ?_)))
-    simp [Cocones.precompose, e, Cofan.inj]
+    simp [Cocone.precompose, e, Cofan.inj]
   m := c.m
   g₁ := c.g₁
   g₂ := c.g₂
@@ -186,11 +191,11 @@ lemma nonempty_attachCells_iff :
       cofan₁ := Cofan.mk c₁.pt (fun i ↦ (e₁ i).inv ≫ c₁.ι.app ⟨i⟩)
       cofan₂ := Cofan.mk c₂.pt (fun i ↦ (e₂ i).inv ≫ c₂.ι.app ⟨i⟩)
       isColimit₁ :=
-        (IsColimit.precomposeHomEquiv (Discrete.natIso (fun ⟨i⟩ ↦ e₁ i)) _).1
-          (IsColimit.ofIsoColimit h₁ (Cocones.ext (Iso.refl _) (by simp)))
+        (IsColimit.precomposeHomEquiv (Discrete.natIso (fun ⟨i⟩ ↦ e₁ i)) _).toFun
+          (IsColimit.ofIsoColimit h₁ (Cocone.ext (Iso.refl _) (by simp)))
       isColimit₂ :=
-        (IsColimit.precomposeHomEquiv (Discrete.natIso (fun ⟨i⟩ ↦ e₂ i)) _).1
-          (IsColimit.ofIsoColimit h₂ (Cocones.ext (Iso.refl _) (by simp)))
+        (IsColimit.precomposeHomEquiv (Discrete.natIso (fun ⟨i⟩ ↦ e₂ i)) _).toFun
+          (IsColimit.ofIsoColimit h₂ (Cocone.ext (Iso.refl _) (by simp)))
       hm i := by simp [e₁, e₂]
       isPushout := sq, .. }⟩
 

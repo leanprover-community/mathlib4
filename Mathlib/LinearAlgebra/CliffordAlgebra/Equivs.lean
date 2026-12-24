@@ -3,12 +3,13 @@ Copyright (c) 2021 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.QuaternionBasis
-import Mathlib.Data.Complex.Module
-import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
-import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-import Mathlib.LinearAlgebra.QuadraticForm.Prod
+module
+
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.QuaternionBasis
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
 /-!
 # Other constructions isomorphic to Clifford Algebras
@@ -54,14 +55,13 @@ and vice-versa:
 
 * `CliffordAlgebraDualNumber.equiv`: `R[ε]` is equivalent as an `R`-algebra to a clifford
   algebra over `R` where `Q = 0`.
-
 -/
 
+@[expose] public section
 
 open CliffordAlgebra
 
 /-! ### The clifford algebra isomorphic to a ring -/
-
 
 namespace CliffordAlgebraRing
 
@@ -74,14 +74,13 @@ theorem ι_eq_zero : ι (0 : QuadraticForm R Unit) = 0 :=
   Subsingleton.elim _ _
 
 /-- Since the vector space is empty the ring is commutative. -/
-instance : CommRing (CliffordAlgebra (0 : QuadraticForm R Unit)) :=
-  { CliffordAlgebra.instRing _ with
-    mul_comm := fun x y => by
-      induction x using CliffordAlgebra.induction with
-      | algebraMap r => apply Algebra.commutes
-      | ι x => simp
-      | add x₁ x₂ hx₁ hx₂ => rw [mul_add, add_mul, hx₁, hx₂]
-      | mul x₁ x₂ hx₁ hx₂ => rw [mul_assoc, hx₂, ← mul_assoc, hx₁, ← mul_assoc] }
+instance : CommRing (CliffordAlgebra (0 : QuadraticForm R Unit)) where
+  mul_comm := fun x y => by
+    induction x using CliffordAlgebra.induction with
+    | algebraMap r => apply Algebra.commutes
+    | ι x => simp
+    | add x₁ x₂ hx₁ hx₂ => rw [mul_add, add_mul, hx₁, hx₂]
+    | mul x₁ x₂ hx₁ hx₂ => rw [mul_assoc, hx₂, ← mul_assoc, hx₁, ← mul_assoc]
 
 theorem reverse_apply (x : CliffordAlgebra (0 : QuadraticForm R Unit)) :
     x.reverse = x := by
@@ -103,7 +102,7 @@ theorem involute_eq_id :
 /-- The clifford algebra over a 0-dimensional vector space is isomorphic to its scalars. -/
 protected def equiv : CliffordAlgebra (0 : QuadraticForm R Unit) ≃ₐ[R] R :=
   AlgEquiv.ofAlgHom
-    (CliffordAlgebra.lift (0 : QuadraticForm R Unit) <|
+    (CliffordAlgebra.lift (0 : QuadraticForm R Unit)
       ⟨0, fun _ : Unit => (zero_mul (0 : R)).trans (algebraMap R _).map_zero.symm⟩)
     (Algebra.ofId R _) (by ext)
     (by ext : 1; rw [ι_eq_zero, LinearMap.comp_zero, LinearMap.comp_zero])
@@ -111,7 +110,6 @@ protected def equiv : CliffordAlgebra (0 : QuadraticForm R Unit) ≃ₐ[R] R :=
 end CliffordAlgebraRing
 
 /-! ### The clifford algebra isomorphic to the complex numbers -/
-
 
 namespace CliffordAlgebraComplex
 
@@ -145,7 +143,7 @@ theorem toComplex_involute (c : CliffordAlgebra Q) :
   have : toComplex (involute (ι Q 1)) = conj (toComplex (ι Q 1)) := by
     simp only [involute_ι, toComplex_ι, map_neg, one_smul, Complex.conj_I]
   suffices toComplex.comp involute = Complex.conjAe.toAlgHom.comp toComplex by
-    exact AlgHom.congr_fun this c
+    congrm $this c
   ext : 2
   exact this
 
@@ -154,7 +152,7 @@ theorem toComplex_involute (c : CliffordAlgebra Q) :
 def ofComplex : ℂ →ₐ[ℝ] CliffordAlgebra Q :=
   Complex.lift
     ⟨CliffordAlgebra.ι Q 1, by
-      rw [CliffordAlgebra.ι_sq_scalar, Q_apply, one_mul, RingHom.map_neg, RingHom.map_one]⟩
+      rw [CliffordAlgebra.ι_sq_scalar, Q_apply, one_mul, map_neg, map_one]⟩
 
 @[simp]
 theorem ofComplex_I : ofComplex Complex.I = ι Q 1 :=
@@ -168,7 +166,7 @@ theorem toComplex_comp_ofComplex : toComplex.comp ofComplex = AlgHom.id ℝ ℂ 
 
 @[simp]
 theorem toComplex_ofComplex (c : ℂ) : toComplex (ofComplex c) = c :=
-  AlgHom.congr_fun toComplex_comp_ofComplex c
+  congr($toComplex_comp_ofComplex c)
 
 @[simp]
 theorem ofComplex_comp_toComplex : ofComplex.comp toComplex = AlgHom.id ℝ (CliffordAlgebra Q) := by
@@ -179,21 +177,22 @@ theorem ofComplex_comp_toComplex : ofComplex.comp toComplex = AlgHom.id ℝ (Cli
 
 @[simp]
 theorem ofComplex_toComplex (c : CliffordAlgebra Q) : ofComplex (toComplex c) = c :=
-  AlgHom.congr_fun ofComplex_comp_toComplex c
+  congr($ofComplex_comp_toComplex c)
 
 /-- The clifford algebras over `CliffordAlgebraComplex.Q` is isomorphic as an `ℝ`-algebra to `ℂ`. -/
 @[simps!]
 protected def equiv : CliffordAlgebra Q ≃ₐ[ℝ] ℂ :=
   AlgEquiv.ofAlgHom toComplex ofComplex toComplex_comp_ofComplex ofComplex_comp_toComplex
 
-/-- The clifford algebra is commutative since it is isomorphic to the complex numbers.
+/--
+The clifford algebra is commutative since it is isomorphic to the complex numbers.
 
-TODO: prove this is true for all `CliffordAlgebra`s over a 1-dimensional vector space. -/
-instance : CommRing (CliffordAlgebra Q) :=
-  { CliffordAlgebra.instRing _ with
-    mul_comm := fun x y =>
-      CliffordAlgebraComplex.equiv.injective <| by
-        rw [map_mul, mul_comm, map_mul] }
+TODO: prove this is true for all `CliffordAlgebra`s over a 1-dimensional vector space.
+-/
+instance : CommRing (CliffordAlgebra Q) where
+  mul_comm := fun x y =>
+    CliffordAlgebraComplex.equiv.injective <| by
+      rw [map_mul, mul_comm, map_mul]
 
 /-- `reverse` is a no-op over `CliffordAlgebraComplex.Q`. -/
 theorem reverse_apply (x : CliffordAlgebra Q) : x.reverse = x := by
@@ -216,7 +215,6 @@ theorem ofComplex_conj (c : ℂ) : ofComplex (conj c) = involute (ofComplex c) :
 end CliffordAlgebraComplex
 
 /-! ### The clifford algebra isomorphic to the quaternions -/
-
 
 namespace CliffordAlgebraQuaternion
 
@@ -294,19 +292,12 @@ theorem ofQuaternion_mk (a₁ a₂ a₃ a₄ : R) :
 @[simp]
 theorem ofQuaternion_comp_toQuaternion :
     ofQuaternion.comp toQuaternion = AlgHom.id R (CliffordAlgebra (Q c₁ c₂)) := by
-  ext : 1
-  dsimp -- before we end up with two goals and have to do this twice
-  ext
-  all_goals
-    dsimp
-    rw [toQuaternion_ι]
-    dsimp
-    simp only [toQuaternion_ι, zero_smul, one_smul, zero_add, add_zero, RingHom.map_zero]
+  ext : 2 <;> (ext; simp)
 
 @[simp]
 theorem ofQuaternion_toQuaternion (c : CliffordAlgebra (Q c₁ c₂)) :
     ofQuaternion (toQuaternion c) = c :=
-  AlgHom.congr_fun ofQuaternion_comp_toQuaternion c
+  congr($ofQuaternion_comp_toQuaternion c)
 
 @[simp]
 theorem toQuaternion_comp_ofQuaternion :
@@ -315,7 +306,7 @@ theorem toQuaternion_comp_ofQuaternion :
 
 @[simp]
 theorem toQuaternion_ofQuaternion (q : ℍ[R,c₁,0,c₂]) : toQuaternion (ofQuaternion q) = q :=
-  AlgHom.congr_fun toQuaternion_comp_ofQuaternion q
+  congr($toQuaternion_comp_ofQuaternion q)
 
 /-- The clifford algebra over `CliffordAlgebraQuaternion.Q c₁ c₂` is isomorphic as an `R`-algebra
 to `ℍ[R,c₁,c₂]`. -/
@@ -335,7 +326,6 @@ end CliffordAlgebraQuaternion
 
 /-! ### The clifford algebra isomorphic to the dual numbers -/
 
-
 namespace CliffordAlgebraDualNumber
 
 open scoped DualNumber
@@ -345,41 +335,28 @@ open DualNumber TrivSqZeroExt
 variable {R : Type*} [CommRing R]
 
 theorem ι_mul_ι (r₁ r₂) : ι (0 : QuadraticForm R R) r₁ * ι (0 : QuadraticForm R R) r₂ = 0 := by
-  rw [← mul_one r₁, ← mul_one r₂, ← smul_eq_mul r₁, ← smul_eq_mul r₂, LinearMap.map_smul,
-    LinearMap.map_smul, smul_mul_smul_comm, ι_sq_scalar, QuadraticMap.zero_apply, RingHom.map_zero,
-    smul_zero]
+  rw [← mul_one r₁, ← mul_one r₂, ← smul_eq_mul r₁, ← smul_eq_mul r₂, map_smul, map_smul,
+    smul_mul_smul_comm, ι_sq_scalar, zero_apply, map_zero, smul_zero]
 
 /-- The clifford algebra over a 1-dimensional vector space with 0 quadratic form is isomorphic to
 the dual numbers. -/
 protected def equiv : CliffordAlgebra (0 : QuadraticForm R R) ≃ₐ[R] R[ε] :=
   AlgEquiv.ofAlgHom
-    (CliffordAlgebra.lift (0 : QuadraticForm R R) ⟨inrHom R _, fun m => inr_mul_inr _ m m⟩)
+    (CliffordAlgebra.lift (0 : QuadraticForm R R) ⟨inrHom R _, fun m => by simp⟩)
     (DualNumber.lift ⟨
       (Algebra.ofId _ _, ι (R := R) _ 1),
       ι_mul_ι (1 : R) 1,
       fun _ => (Algebra.commutes _ _).symm⟩)
-    (by
-      ext : 1
-      -- This used to be a single `simp` before https://github.com/leanprover/lean4/pull/2644
-      simp only [QuadraticMap.zero_apply, AlgHom.coe_comp, Function.comp_apply, lift_apply_eps,
-        AlgHom.coe_id, id_eq]
-      erw [lift_ι_apply]
-      simp)
-    -- This used to be a single `simp` before https://github.com/leanprover/lean4/pull/2644
-    (by
-      ext : 2
-      simp only [QuadraticMap.zero_apply, AlgHom.comp_toLinearMap, LinearMap.coe_comp,
-        Function.comp_apply, AlgHom.toLinearMap_apply, AlgHom.toLinearMap_id, LinearMap.id_comp]
-      erw [lift_ι_apply]
-      simp)
+    (by ext : 1; simp) (by ext : 2; simp)
 
 @[simp]
-theorem equiv_ι (r : R) : CliffordAlgebraDualNumber.equiv (ι (R := R) _ r) = r • ε :=
-  (lift_ι_apply _ _ r).trans (inr_eq_smul_eps _)
+theorem equiv_ι (r : R) : CliffordAlgebraDualNumber.equiv (ι (R := R) _ r) = r • ε := by
+  dsimp [CliffordAlgebraDualNumber.equiv, AlgEquiv.ofAlgHom]
+  exact (lift_ι_apply _ _ r).trans (inr_eq_smul_eps _)
 
 @[simp]
 theorem equiv_symm_eps :
-    CliffordAlgebraDualNumber.equiv.symm (eps : R[ε]) = ι (0 : QuadraticForm R R) 1 :=
-  DualNumber.lift_apply_eps _
+    CliffordAlgebraDualNumber.equiv.symm (eps : R[ε]) = ι (0 : QuadraticForm R R) 1 := by
+  simp [AlgEquiv.symm_apply_eq]
 
 end CliffordAlgebraDualNumber

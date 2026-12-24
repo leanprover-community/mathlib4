@@ -3,8 +3,9 @@ Copyright (c) 2018 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
-import Mathlib.Computability.Partrec
-import Mathlib.Data.Option.Basic
+module
+
+public import Mathlib.Computability.Partrec
 
 /-!
 # Gödel Numbering for Partial Recursive Functions.
@@ -26,20 +27,21 @@ of some code.
 
 ## Main Results
 
-* `Nat.Partrec.Code.rec_prim`: Recursion on `Nat.Partrec.Code` is primitive recursive.
-* `Nat.Partrec.Code.rec_computable`: Recursion on `Nat.Partrec.Code` is computable.
-* `Nat.Partrec.Code.smn`: The $S_n^m$ theorem.
+* `Nat.Partrec.Code.primrec_recOn`: Recursion on `Nat.Partrec.Code` is primitive recursive.
+* `Nat.Partrec.Code.computable_recOn`: Recursion on `Nat.Partrec.Code` is computable.
+* `Nat.Partrec.Code.smn`: The $`S_n^m` theorem.
 * `Nat.Partrec.Code.exists_code`: Partial recursiveness is equivalent to being the eval of a code.
-* `Nat.Partrec.Code.evaln_prim`: `evaln` is primitive recursive.
+* `Nat.Partrec.Code.primrec_evaln`: `evaln` is primitive recursive.
 * `Nat.Partrec.Code.fixed_point`: Roger's fixed point theorem.
 * `Nat.Partrec.Code.fixed_point₂`: Kleene's second recursion theorem.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
-
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
+@[expose] public section
 
 open Encodable Denumerable
 
@@ -140,9 +142,9 @@ def ofNatCode : ℕ → Code
     have _m2 : m.unpair.2 < n + 4 := lt_of_le_of_lt m.unpair_right_le hm
     match n.bodd, n.div2.bodd with
     | false, false => pair (ofNatCode m.unpair.1) (ofNatCode m.unpair.2)
-    | false, true  => comp (ofNatCode m.unpair.1) (ofNatCode m.unpair.2)
-    | true , false => prec (ofNatCode m.unpair.1) (ofNatCode m.unpair.2)
-    | true , true  => rfind' (ofNatCode m)
+    | false, true => comp (ofNatCode m.unpair.1) (ofNatCode m.unpair.2)
+    | true, false => prec (ofNatCode m.unpair.1) (ofNatCode m.unpair.2)
+    | true, true => rfind' (ofNatCode m)
 
 /-- Proof that `Nat.Partrec.Code.ofNatCode` is the inverse of `Nat.Partrec.Code.encodeCode` -/
 private theorem encode_ofNatCode : ∀ n, encodeCode (ofNatCode n) = n
@@ -162,16 +164,17 @@ private theorem encode_ofNatCode : ∀ n, encodeCode (ofNatCode n) = n
     have IH := encode_ofNatCode m
     have IH1 := encode_ofNatCode m.unpair.1
     have IH2 := encode_ofNatCode m.unpair.2
-    conv_rhs => rw [← Nat.bit_decomp n, ← Nat.bit_decomp n.div2]
+    conv_rhs => rw [← Nat.bit_bodd_div2 n, ← Nat.bit_bodd_div2 n.div2]
     simp only [ofNatCode.eq_5]
     cases n.bodd <;> cases n.div2.bodd <;>
-      simp [m, encodeCode, ofNatCode, IH, IH1, IH2, Nat.bit_val]
+      simp [m, encodeCode, IH, IH1, IH2, Nat.bit_val]
 
 instance instDenumerable : Denumerable Code :=
   mk'
-    ⟨encodeCode, ofNatCode, fun c => by
-        induction c <;> simp [encodeCode, ofNatCode, Nat.div2_val, *],
-      encode_ofNatCode⟩
+    { toFun := encodeCode
+      invFun := ofNatCode
+      left_inv c := by induction c <;> simp [encodeCode, ofNatCode, Nat.div2_val, *]
+      right_inv := private encode_ofNatCode }
 
 theorem encodeCode_eq : encode = encodeCode :=
   rfl
@@ -199,7 +202,7 @@ theorem encode_lt_prec (cf cg) :
 
 theorem encode_lt_rfind' (cf) : encode cf < encode (rfind' cf) := by
   simp only [encodeCode_eq, encodeCode]
-  omega
+  lia
 
 end Nat.Partrec.Code
 
@@ -207,7 +210,7 @@ section
 open Primrec
 namespace Nat.Partrec.Code
 
-theorem pair_prim : Primrec₂ pair :=
+theorem primrec₂_pair : Primrec₂ pair :=
   Primrec₂.ofNat_iff.2 <|
     Primrec₂.encode_iff.1 <|
       nat_add.comp
@@ -217,7 +220,7 @@ theorem pair_prim : Primrec₂ pair :=
               (encode_iff.2 <| (Primrec.ofNat Code).comp snd))
         (Primrec₂.const 4)
 
-theorem comp_prim : Primrec₂ comp :=
+theorem primrec₂_comp : Primrec₂ comp :=
   Primrec₂.ofNat_iff.2 <|
     Primrec₂.encode_iff.1 <|
       nat_add.comp
@@ -227,7 +230,7 @@ theorem comp_prim : Primrec₂ comp :=
               (encode_iff.2 <| (Primrec.ofNat Code).comp snd))
         (Primrec₂.const 4)
 
-theorem prec_prim : Primrec₂ prec :=
+theorem primrec₂_prec : Primrec₂ prec :=
   Primrec₂.ofNat_iff.2 <|
     Primrec₂.encode_iff.1 <|
       nat_add.comp
@@ -237,7 +240,7 @@ theorem prec_prim : Primrec₂ prec :=
               (encode_iff.2 <| (Primrec.ofNat Code).comp snd))
         (Primrec₂.const 4)
 
-theorem rfind_prim : Primrec rfind' :=
+theorem primrec_rfind' : Primrec rfind' :=
   ofNat_iff.2 <|
     encode_iff.1 <|
       nat_add.comp
@@ -245,7 +248,8 @@ theorem rfind_prim : Primrec rfind' :=
           encode_iff.2 <| Primrec.ofNat Code)
         (const 4)
 
-theorem rec_prim' {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Primrec c) {z : α → σ}
+theorem primrec_recOn' {α σ}
+    [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Primrec c) {z : α → σ}
     (hz : Primrec z) {s : α → σ} (hs : Primrec s) {l : α → σ} (hl : Primrec l) {r : α → σ}
     (hr : Primrec r) {pr : α → Code × Code × σ × σ → σ} (hpr : Primrec₂ pr)
     {co : α → Code × Code × σ × σ → σ} (hco : Primrec₂ co) {pc : α → Code × Code × σ × σ → σ}
@@ -257,7 +261,7 @@ theorem rec_prim' {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (h
     let F (a : α) (c : Code) : σ :=
       Nat.Partrec.Code.recOn c (z a) (s a) (l a) (r a) (PR a) (CO a) (PC a) (RF a)
     Primrec (fun a => F a (c a) : α → σ) := by
-  intros _ _ _ _ F
+  intro _ _ _ _ F
   let G₁ : (α × List σ) × ℕ × ℕ → Option σ := fun p =>
     letI a := p.1.1; letI IH := p.1.2; letI n := p.2.1; letI m := p.2.2
     IH[m]?.bind fun s =>
@@ -304,14 +308,14 @@ theorem rec_prim' {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (h
     nat_casesOn snd (option_some_iff.2 (hl.comp (fst.comp <| fst.comp fst))) <| .mk <|
     nat_casesOn snd (option_some_iff.2 (hr.comp (fst.comp <| fst.comp <| fst.comp fst))) <| .mk <|
     this.comp <|
-      ((fst.pair snd).comp <| fst.comp <| fst.comp <| fst.comp <| fst).pair <|
+      ((fst.pair snd).comp <| fst.comp <| fst.comp <| fst.comp fst).pair <|
       snd.pair <| nat_div2.comp <| nat_div2.comp snd
   refine (nat_strong_rec (fun a n => F a (ofNat Code n)) this.to₂ fun a n => ?_)
     |>.comp .id (encode_iff.2 hc) |>.of_eq fun a => by simp
   iterate 4 rcases n with - | n; · simp [ofNatCode_eq, ofNatCode]; rfl
   simp only [G]; rw [List.length_map, List.length_range]
   let m := n.div2.div2
-  show G₁ ((a, (List.range (n + 4)).map fun n => F a (ofNat Code n)), n, m)
+  change G₁ ((a, (List.range (n + 4)).map fun n => F a (ofNat Code n)), n, m)
     = some (F a (ofNat Code (n + 4)))
   have hm : m < n + 4 := by
     simp only [m, div2_val]
@@ -320,13 +324,14 @@ theorem rec_prim' {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (h
       (Nat.succ_le_succ (Nat.le_add_right ..))
   have m1 : m.unpair.1 < n + 4 := lt_of_le_of_lt m.unpair_left_le hm
   have m2 : m.unpair.2 < n + 4 := lt_of_le_of_lt m.unpair_right_le hm
-  simp [G₁, m, List.getElem?_map, List.getElem?_range, hm, m1, m2]
+  simp only [List.length_map, List.length_range, getElem?_pos, G₁, m, hm, m1, m2]
   rw [show ofNat Code (n + 4) = ofNatCode (n + 4) from rfl]
   simp [ofNatCode]
   cases n.bodd <;> cases n.div2.bodd <;> rfl
 
 /-- Recursion on `Nat.Partrec.Code` is primitive recursive. -/
-theorem rec_prim {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Primrec c) {z : α → σ}
+theorem primrec_recOn {α σ}
+    [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Primrec c) {z : α → σ}
     (hz : Primrec z) {s : α → σ} (hs : Primrec s) {l : α → σ} (hl : Primrec l) {r : α → σ}
     (hr : Primrec r) {pr : α → Code → Code → σ → σ → σ}
     (hpr : Primrec fun a : α × Code × Code × σ × σ => pr a.1 a.2.1 a.2.2.1 a.2.2.2.1 a.2.2.2.2)
@@ -338,7 +343,7 @@ theorem rec_prim {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (hc
     let F (a : α) (c : Code) : σ :=
       Nat.Partrec.Code.recOn c (z a) (s a) (l a) (r a) (pr a) (co a) (pc a) (rf a)
     Primrec fun a => F a (c a) :=
-  rec_prim' hc hz hs hl hr
+  primrec_recOn' hc hz hs hl hr
     (pr := fun a b => pr a b.1 b.2.1 b.2.2.1 b.2.2.2) (.mk hpr)
     (co := fun a b => co a b.1 b.2.1 b.2.2.1 b.2.2.2) (.mk hco)
     (pc := fun a b => pc a b.1 b.2.1 b.2.2.1 b.2.2.2) (.mk hpc)
@@ -353,7 +358,7 @@ section
 open Computable
 
 /-- Recursion on `Nat.Partrec.Code` is computable. -/
-theorem rec_computable {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Computable c)
+theorem computable_recOn {α σ} [Primcodable α] [Primcodable σ] {c : α → Code} (hc : Computable c)
     {z : α → σ} (hz : Computable z) {s : α → σ} (hs : Computable s) {l : α → σ} (hl : Computable l)
     {r : α → σ} (hr : Computable r) {pr : α → Code × Code × σ × σ → σ} (hpr : Computable₂ pr)
     {co : α → Code × Code × σ × σ → σ} (hco : Computable₂ co) {pc : α → Code × Code × σ × σ → σ}
@@ -366,7 +371,7 @@ theorem rec_computable {α σ} [Primcodable α] [Primcodable σ] {c : α → Cod
       Nat.Partrec.Code.recOn c (z a) (s a) (l a) (r a) (PR a) (CO a) (PC a) (RF a)
     Computable fun a => F a (c a) := by
   -- TODO(Mario): less copy-paste from previous proof
-  intros _ _ _ _ F
+  intro _ _ _ _ F
   let G₁ : (α × List σ) × ℕ × ℕ → Option σ := fun p =>
     letI a := p.1.1; letI IH := p.1.2; letI n := p.2.1; letI m := p.2.2
     IH[m]?.bind fun s =>
@@ -414,14 +419,14 @@ theorem rec_computable {α σ} [Primcodable α] [Primcodable σ] {c : α → Cod
     nat_casesOn snd (option_some_iff.2 (hl.comp (fst.comp <| fst.comp fst))) <| .mk <|
     nat_casesOn snd (option_some_iff.2 (hr.comp (fst.comp <| fst.comp <| fst.comp fst))) <| .mk <|
     this.comp <|
-      ((fst.pair snd).comp <| fst.comp <| fst.comp <| fst.comp <| fst).pair <|
+      ((fst.pair snd).comp <| fst.comp <| fst.comp <| fst.comp fst).pair <|
       snd.pair <| nat_div2.comp <| nat_div2.comp snd
   refine (nat_strong_rec (fun a n => F a (ofNat Code n)) this.to₂ fun a n => ?_)
     |>.comp .id (encode_iff.2 hc) |>.of_eq fun a => by simp
   iterate 4 rcases n with - | n; · simp [ofNatCode_eq, ofNatCode]; rfl
   simp only [G]; rw [List.length_map, List.length_range]
   let m := n.div2.div2
-  show G₁ ((a, (List.range (n + 4)).map fun n => F a (ofNat Code n)), n, m)
+  change G₁ ((a, (List.range (n + 4)).map fun n => F a (ofNat Code n)), n, m)
     = some (F a (ofNat Code (n + 4)))
   have hm : m < n + 4 := by
     simp only [m, div2_val]
@@ -430,7 +435,7 @@ theorem rec_computable {α σ} [Primcodable α] [Primcodable σ] {c : α → Cod
       (Nat.succ_le_succ (Nat.le_add_right ..))
   have m1 : m.unpair.1 < n + 4 := lt_of_le_of_lt m.unpair_left_le hm
   have m2 : m.unpair.2 < n + 4 := lt_of_le_of_lt m.unpair_right_le hm
-  simp [G₁, m, List.getElem?_map, List.getElem?_range, hm, m1, m2]
+  simp only [List.length_map, List.length_range, getElem?_pos, G₁, m, hm, m1, m2]
   rw [show ofNat Code (n + 4) = ofNatCode (n + 4) from rfl]
   simp [ofNatCode]
   cases n.bodd <;> cases n.div2.bodd <;> rfl
@@ -447,9 +452,9 @@ end
 * `Nat.Partrec.Code.prec`: Primitive recursion. Given an argument of the form `Nat.pair a n`:
   * If `n = 0`, returns `eval cf a`.
   * If `n = succ k`, returns `eval cg (pair a (pair k (eval (prec cf cg) (pair a k))))`
-* `Nat.Partrec.Code.rfind'`: Minimization. For `f` an argument of the form `Nat.pair a m`,
-  `rfind' f m` returns the least `a` such that `f a m = 0`, if one exists and `f b m` terminates
-  for `b < a`
+* `Nat.Partrec.Code.rfind'`: Minimization starting at a provided value. Given an argument of the
+  form `Nat.pair a m`, returns the least `n ≥ m` such that `eval cf (pair a n) = 0`, if such an `n`
+  exists and if `eval cf (pair a k)` terminates for all `m ≤ k ≤ n`.
 -/
 def eval : Code → ℕ →. ℕ
   | zero => pure 0
@@ -471,7 +476,6 @@ def eval : Code → ℕ →. ℕ
 @[simp]
 theorem eval_prec_zero (cf cg : Code) (a : ℕ) : eval (prec cf cg) (Nat.pair a 0) = eval cf a := by
   rw [eval, Nat.unpaired, Nat.unpair_pair]
-  simp (config := { Lean.Meta.Simp.neutralConfig with proj := true }) only []
   rw [Nat.rec_zero]
 
 /-- Helper lemma for the evaluation of `prec` in the recursive case. -/
@@ -484,6 +488,7 @@ theorem eval_prec_succ (cf cg : Code) (a k : ℕ) :
 instance : Membership (ℕ →. ℕ) Code :=
   ⟨fun c f => eval c = f⟩
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem eval_const : ∀ n m, eval (Code.const n) m = Part.some n
   | 0, _ => rfl
@@ -492,17 +497,18 @@ theorem eval_const : ∀ n m, eval (Code.const n) m = Part.some n
 @[simp]
 theorem eval_id (n) : eval Code.id n = Part.some n := by simp! [Seq.seq, Code.id]
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem eval_curry (c n x) : eval (curry c n) x = eval c (Nat.pair n x) := by simp! [Seq.seq, curry]
 
-theorem const_prim : Primrec Code.const :=
+theorem primrec_const : Primrec Code.const :=
   (_root_.Primrec.id.nat_iterate (_root_.Primrec.const zero)
-    (comp_prim.comp (_root_.Primrec.const succ) Primrec.snd).to₂).of_eq
+    (primrec₂_comp.comp (_root_.Primrec.const succ) Primrec.snd).to₂).of_eq
     fun n => by simp; induction n <;>
       simp [*, Code.const, Function.iterate_succ', -Function.iterate_succ]
 
-theorem curry_prim : Primrec₂ curry :=
-  comp_prim.comp Primrec.fst <| pair_prim.comp (const_prim.comp Primrec.snd)
+theorem primrec₂_curry : Primrec₂ curry :=
+  primrec₂_comp.comp Primrec.fst <| primrec₂_pair.comp (primrec_const.comp Primrec.snd)
     (_root_.Primrec.const Code.id)
 
 theorem curry_inj {c₁ c₂ n₁ n₂} (h : curry c₁ n₁ = curry c₂ n₂) : c₁ = c₂ ∧ n₁ = n₂ :=
@@ -512,15 +518,16 @@ theorem curry_inj {c₁ c₂ n₁ n₂} (h : curry c₁ n₁ = curry c₂ n₂) 
     exact const_inj h₃⟩
 
 /--
-The $S_n^m$ theorem: There is a computable function, namely `Nat.Partrec.Code.curry`, that takes a
+The $`S_n^m` theorem: There is a computable function, namely `Nat.Partrec.Code.curry`, that takes a
 program and a ℕ `n`, and returns a new program using `n` as the first argument.
 -/
 theorem smn :
     ∃ f : Code → ℕ → Code, Computable₂ f ∧ ∀ c n x, eval (f c n) x = eval c (Nat.pair n x) :=
-  ⟨curry, Primrec₂.to_comp curry_prim, eval_curry⟩
+  ⟨curry, Primrec₂.to_comp primrec₂_curry, eval_curry⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A function is partial recursive if and only if there is a code implementing it. Therefore,
-`eval` is a **universal partial recursive function**. -/
+`eval` is a *universal partial recursive function*. -/
 theorem exists_code {f : ℕ →. ℕ} : Nat.Partrec f ↔ ∃ c : Code, eval c = f := by
   refine ⟨fun h => ?_, ?_⟩
   · induction h with
@@ -613,7 +620,7 @@ theorem evaln_mono : ∀ {k₁ k₂ c n x}, k₁ ≤ k₂ → x ∈ evaln k₁ c
       exact ⟨le_trans h₂ h, h₁ h₃⟩
     simp? at h ⊢ says simp only [Option.mem_def] at h ⊢
     induction c generalizing x n <;> rw [evaln] at h ⊢ <;> refine this hl' (fun h => ?_) h
-    iterate 4 exact h
+    on_goal 1 2 3 4 => exact h
     case pair cf cg hf hg _ =>
       simp? [Seq.seq, Option.bind_eq_some_iff] at h ⊢ says
         simp only [Seq.seq, Option.map_eq_map, Option.mem_def, Option.bind_eq_some_iff,
@@ -626,84 +633,107 @@ theorem evaln_mono : ∀ {k₁ k₂ c n x}, k₁ ≤ k₂ → x ∈ evaln k₁ c
     case prec cf cg hf hg _ =>
       revert h
       simp only [unpaired, bind, Option.mem_def]
-      induction n.unpair.2 <;> simp [Option.bind_eq_some_iff]
-      · apply hf
-      · exact fun y h₁ h₂ => ⟨y, evaln_mono hl' h₁, hg _ _ h₂⟩
+      induction n.unpair.2 with
+      | zero => apply hf
+      | succ _ _ =>
+        simp only [Option.bind_eq_some_iff, forall_exists_index, and_imp]
+        exact fun y h₁ h₂ ↦ ⟨y, evaln_mono hl' h₁, hg _ _ h₂⟩
     case rfind' cf hf _ =>
       simp? [Bind.bind, Option.bind_eq_some_iff] at h ⊢ says
         simp only [unpaired, bind, pair_unpair, Option.pure_def, Option.mem_def,
           Option.bind_eq_some_iff] at h ⊢
       refine h.imp fun x => And.imp (hf _ _) ?_
-      by_cases x0 : x = 0 <;> simp [x0]
+      by_cases x0 : x = 0 <;> simp only [x0, ↓reduceIte, Option.some.injEq, imp_self]
       exact evaln_mono hl'
 
+set_option backward.isDefEq.respectTransparency false in
 theorem evaln_sound : ∀ {k c n x}, x ∈ evaln k c n → x ∈ eval c n
   | 0, _, n, x, h => by simp [evaln] at h
   | k + 1, c, n, x, h => by
-    induction c generalizing x n <;> simp [eval, evaln, Option.bind_eq_some_iff, Seq.seq] at h ⊢ <;>
-      obtain ⟨_, h⟩ := h
-    iterate 4 simpa [pure, PFun.pure, eq_comm] using h
-    case pair cf cg hf hg _ =>
-      rcases h with ⟨y, ef, z, eg, rfl⟩
+    induction c generalizing x n <;>
+    simp only [eval, evaln, Option.bind_eq_bind, Option.mem_def, Option.bind_eq_some_iff,
+      Option.guard_eq_some', exists_const] at h ⊢
+    case zero => simpa [pure, PFun.pure] using h.2.symm
+    case succ => simpa using h.2.symm
+    case left => simpa using h.2.symm
+    case right => simpa using h.2.symm
+    case pair cf cg hf hg =>
+      simp_rw [Seq.seq, Option.bind_eq_some_iff, Option.map_eq_map, Option.map_eq_some_iff,
+        exists_exists_and_eq_and] at h
+      simp_rw [Seq.seq, Part.map_eq_map, Part.bind_map, Part.mem_bind_iff, Part.mem_map_iff]
+      obtain ⟨_, ⟨y, ef, z, eg, rfl⟩⟩ := h
       exact ⟨_, hf _ _ ef, _, hg _ _ eg, rfl⟩
-    case comp cf cg hf hg _ =>
-      rcases h with ⟨y, eg, ef⟩
+    case comp cf cg hf hg =>
+      simp only [Part.bind_eq_bind, Part.mem_bind_iff]
+      obtain ⟨_, ⟨y, eg, ef⟩⟩ := h
       exact ⟨_, hg _ _ eg, hf _ _ ef⟩
-    case prec cf cg hf hg _ =>
+    case prec cf cg hf hg =>
+      simp only [unpaired, Part.bind_eq_bind] at h ⊢
+      obtain ⟨_, h⟩ := h
       revert h
-      induction' n.unpair.2 with m IH generalizing x <;> simp [Option.bind_eq_some_iff]
-      · apply hf
-      · refine fun y h₁ h₂ => ⟨y, IH _ ?_, ?_⟩
-        · have := evaln_mono k.le_succ h₁
-          simp [evaln, Option.bind_eq_some_iff] at this
-          exact this.2
-        · exact hg _ _ h₂
-    case rfind' cf hf _ =>
-      rcases h with ⟨m, h₁, h₂⟩
-      by_cases m0 : m = 0 <;> simp [m0] at h₂
-      · exact
-          ⟨0, ⟨by simpa [m0] using hf _ _ h₁, fun {m} => (Nat.not_lt_zero _).elim⟩, by simp [h₂]⟩
+      induction n.unpair.2 generalizing x with
+      | zero =>
+        simp only [rec_zero]
+        apply hf
+      | succ m IH =>
+        simp only [Option.bind_eq_some_iff, Part.mem_bind_iff, forall_exists_index, and_imp]
+        refine fun y h₁ h₂ ↦ ⟨y, IH _ ?_, hg _ _ h₂⟩
+        have := evaln_mono k.le_succ h₁
+        simp only [evaln, unpaired, unpair_pair, Option.bind_eq_bind, Option.mem_def,
+          Option.bind_eq_some_iff, Option.guard_eq_some', exists_const] at this
+        exact this.2
+    case rfind' cf hf =>
+      simp only [Part.map_eq_map, Part.mem_map_iff, mem_rfind]
+      obtain ⟨_, ⟨m, h₁, h₂⟩⟩ := h
+      split_ifs at h₂ with m0
+      · exact ⟨0, ⟨by simpa [m0] using hf _ _ h₁, fun {m} ↦ (Nat.not_lt_zero _).elim⟩,
+          by simpa using h₂⟩
       · have := evaln_sound h₂
-        simp [eval] at this
+        simp only [eval, Part.map_eq_map, Part.mem_map_iff, mem_rfind] at this
         rcases this with ⟨y, ⟨hy₁, hy₂⟩, rfl⟩
         refine
           ⟨y + 1, ⟨by simpa [add_comm, add_left_comm] using hy₁, fun {i} im => ?_⟩, by
             simp [add_comm, add_left_comm]⟩
         rcases i with - | i
-        · exact ⟨m, by simpa using hf _ _ h₁, m0⟩
+        · exact ⟨m, by simpa using hf _ _ h₁, by simp [m0]⟩
         · rcases hy₂ (Nat.lt_of_succ_lt_succ im) with ⟨z, hz, z0⟩
-          exact ⟨z, by simpa [add_comm, add_left_comm] using hz, z0⟩
+          exact ⟨z, by simpa [add_comm, add_left_comm] using hz, by simp [z0]⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem evaln_complete {c n x} : x ∈ eval c n ↔ ∃ k, x ∈ evaln k c n := by
   refine ⟨fun h => ?_, fun ⟨k, h⟩ => evaln_sound h⟩
   rsuffices ⟨k, h⟩ : ∃ k, x ∈ evaln (k + 1) c n
   · exact ⟨k + 1, h⟩
   induction c generalizing n x with
-      simp [eval, evaln, pure, PFun.pure, Seq.seq, Option.bind_eq_some_iff] at h ⊢
   | pair cf cg hf hg =>
-    rcases h with ⟨x, hx, y, hy, rfl⟩
-    rcases hf hx with ⟨k₁, hk₁⟩; rcases hg hy with ⟨k₂, hk₂⟩
-    refine ⟨max k₁ k₂, ?_⟩
-    refine
-      ⟨le_max_of_le_left <| Nat.le_of_lt_succ <| evaln_bound hk₁, _,
-        evaln_mono (Nat.succ_le_succ <| le_max_left _ _) hk₁, _,
-        evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk₂, rfl⟩
+    simp only [eval, Seq.seq, Part.map_eq_map, Part.mem_bind_iff, Part.mem_map_iff,
+      evaln, Option.map_eq_map, Option.bind_eq_bind, Option.mem_def, Option.bind_eq_some_iff,
+      Option.guard_eq_some', Option.map_eq_some_iff, exists_exists_and_eq_and, exists_const] at h ⊢
+    obtain ⟨x, hx, y, hy, rfl⟩ := h; obtain ⟨k₁, hk₁⟩ := hf hx; obtain ⟨k₂, hk₂⟩ := hg hy
+    exact ⟨max k₁ k₂, ⟨le_max_of_le_left <| Nat.le_of_lt_succ <| evaln_bound hk₁, _,
+      evaln_mono (Nat.succ_le_succ <| le_max_left _ _) hk₁, _,
+      evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk₂, rfl⟩⟩
   | comp cf cg hf hg =>
-    rcases h with ⟨y, hy, hx⟩
-    rcases hg hy with ⟨k₁, hk₁⟩; rcases hf hx with ⟨k₂, hk₂⟩
-    refine ⟨max k₁ k₂, ?_⟩
-    exact
-      ⟨le_max_of_le_left <| Nat.le_of_lt_succ <| evaln_bound hk₁, _,
-        evaln_mono (Nat.succ_le_succ <| le_max_left _ _) hk₁,
-        evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk₂⟩
+    simp only [eval, Part.bind_eq_bind, Part.mem_bind_iff, evaln, Option.bind_eq_bind,
+      Option.mem_def, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const] at h ⊢
+    obtain ⟨y, hy, hx⟩ := h; obtain ⟨k₁, hk₁⟩ := hg hy; obtain ⟨k₂, hk₂⟩ := hf hx
+    exact ⟨max k₁ k₂, ⟨le_max_of_le_left <| Nat.le_of_lt_succ <| evaln_bound hk₁, _,
+      evaln_mono (Nat.succ_le_succ <| le_max_left _ _) hk₁,
+      evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk₂⟩⟩
   | prec cf cg hf hg =>
+    simp only [eval, unpaired, evaln, Option.bind_eq_bind, Option.mem_def,
+      Option.bind_eq_some_iff, Option.guard_eq_some', exists_const] at h ⊢
     revert h
     generalize n.unpair.1 = n₁; generalize n.unpair.2 = n₂
-    induction' n₂ with m IH generalizing x n <;> simp [Option.bind_eq_some_iff]
-    · intro h
-      rcases hf h with ⟨k, hk⟩
+    induction n₂ generalizing x n with
+    | zero =>
+      intro h
+      obtain ⟨k, hk⟩ := hf h
       exact ⟨_, le_max_left _ _, evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk⟩
-    · intro y hy hx
+    | succ m IH =>
+      simp only [Part.bind_eq_bind, Part.mem_bind_iff, forall_exists_index, and_imp,
+        Option.bind_eq_some_iff]
+      intro y hy hx
       rcases IH hy with ⟨k₁, nk₁, hk₁⟩
       rcases hg hx with ⟨k₂, hk₂⟩
       refine
@@ -716,23 +746,26 @@ theorem evaln_complete {c n x} : x ∈ eval c n ↔ ∃ k, x ∈ evaln k c n := 
         Option.guard_eq_some', exists_and_left, exists_const]
       exact ⟨le_trans (le_max_right _ _) nk₁, hk₁⟩
   | rfind' cf hf =>
+    simp only [eval, Part.map_eq_map, Part.mem_map_iff, mem_rfind, decide_eq_false_iff_not] at h ⊢
     rcases h with ⟨y, ⟨hy₁, hy₂⟩, rfl⟩
     suffices ∃ k, y + n.unpair.2 ∈ evaln (k + 1) (rfind' cf) (Nat.pair n.unpair.1 n.unpair.2) by
       simpa [evaln, Option.bind_eq_some_iff]
     revert hy₁ hy₂
     generalize n.unpair.2 = m
     intro hy₁ hy₂
-    induction' y with y IH generalizing m <;> simp [evaln, Option.bind_eq_some_iff]
-    · simp at hy₁
+    induction y generalizing m with simp only [evaln, unpair_pair, Option.bind_eq_bind,
+      Option.mem_def, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
+    | zero =>
+      simp only [zero_add, decide_eq_true_eq, exists_eq_right] at hy₁
       rcases hf hy₁ with ⟨k, hk⟩
       exact ⟨_, Nat.le_of_lt_succ <| evaln_bound hk, _, hk, by simp⟩
-    · rcases hy₂ (Nat.succ_pos _) with ⟨a, ha, a0⟩
+    | succ y IH =>
+      rcases hy₂ (Nat.succ_pos _) with ⟨a, ha, a0⟩
       rcases hf ha with ⟨k₁, hk₁⟩
       rcases IH m.succ (by simpa [Nat.succ_eq_add_one, add_comm, add_left_comm] using hy₁)
-          fun {i} hi => by
+        fun {i} hi ↦ by
           simpa [Nat.succ_eq_add_one, add_comm, add_left_comm] using
-            hy₂ (Nat.succ_lt_succ hi) with
-        ⟨k₂, hk₂⟩
+            hy₂ (Nat.succ_lt_succ hi) with ⟨k₂, hk₂⟩
       use (max k₁ k₂).succ
       rw [zero_add] at hk₁
       use Nat.le_succ_of_le <| le_max_of_le_left <| Nat.le_of_lt_succ <| evaln_bound hk₁
@@ -740,11 +773,13 @@ theorem evaln_complete {c n x} : x ∈ eval c n ↔ ∃ k, x ∈ evaln k c n := 
       use evaln_mono (Nat.succ_le_succ <| Nat.le_succ_of_le <| le_max_left _ _) hk₁
       simpa [a0, add_comm, add_left_comm] using
         evaln_mono (Nat.succ_le_succ <| le_max_right _ _) hk₂
-  | _ => exact ⟨⟨_, le_rfl⟩, h.symm⟩
+  | _ =>
+    simp only [eval, evaln, pure, PFun.pure, PFun.coe_val, Part.mem_some_iff, Option.bind_eq_bind,
+      Option.mem_def, Option.bind_eq_some_iff, Option.guard_eq_some', Option.some.injEq,
+      exists_const, exists_and_right] at h ⊢
+    exact ⟨⟨_, le_rfl⟩, h.symm⟩
 
 section
-
-open Primrec
 
 private def lup (L : List (List (Option ℕ))) (p : ℕ × Code) (n : ℕ) := do
   let l ← L[encode p]?
@@ -800,7 +835,7 @@ private theorem hG : Primrec G := by
   have k' := Primrec.snd (α := List (List (Option ℕ)) × ℕ) (β := ℕ)
   have c := Primrec.snd.comp (a.comp <| (Primrec.fst (β := ℕ)).comp (Primrec.fst (β := ℕ)))
   apply
-    Nat.Partrec.Code.rec_prim c
+    Nat.Partrec.Code.primrec_recOn c
       (_root_.Primrec.const (some 0))
       (Primrec.option_some.comp (_root_.Primrec.succ.comp n))
       (Primrec.option_some.comp (Primrec.fst.comp <| Primrec.unpair.comp n))
@@ -820,7 +855,7 @@ private theorem hG : Primrec G := by
     conv =>
       congr
       · ext p
-        dsimp only []
+        dsimp only
         erw [Option.bind_eq_bind, ← Option.map_eq_bind]
     refine Primrec.option_map ((hlup.comp <| L.pair <| (k.pair cg).pair n).comp Primrec.fst) ?_
     unfold Primrec₂
@@ -901,7 +936,7 @@ private theorem evaln_map (k c n) :
     simpa using kn
 
 /-- The `Nat.Partrec.Code.evaln` function is primitive recursive. -/
-theorem evaln_prim : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a.2 :=
+theorem primrec_evaln : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a.2 :=
   have :
     Primrec₂ fun (_ : Unit) (n : ℕ) =>
       let a := ofNat (ℕ × Code) n
@@ -919,8 +954,8 @@ theorem evaln_prim : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a
       rcases k with - | k'
       · simp [evaln]
       let k := k' + 1
-      simp only [show k'.succ = k from rfl]
-      simp? [Nat.lt_succ_iff] at nk says simp only [List.mem_range, Nat.lt_succ_iff] at nk
+      simp only
+      simp only [List.mem_range, Nat.lt_succ_iff] at nk
       have hg :
         ∀ {k' c' n},
           Nat.pair k' (encode c') < Nat.pair k (encode c) →
@@ -930,7 +965,7 @@ theorem evaln_prim : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a
         intro k₁ c₁ n₁ hl
         simp [lup, List.getElem?_range hl, evaln_map, Bind.bind, Option.bind_map]
       obtain - | - | - | - | ⟨cf, cg⟩ | ⟨cf, cg⟩ | ⟨cf, cg⟩ | cf := c <;>
-        simp [evaln, nk, Bind.bind, Functor.map, Seq.seq, pure]
+        simp only [evaln, bind, nk, guard_true, pure, Option.bind_some, unpaired, pair_unpair]
       · obtain ⟨lf, lg⟩ := encode_lt_pair cf cg
         rw [hg (Nat.pair_lt_pair_right _ lf), hg (Nat.pair_lt_pair_right _ lg)]
         cases evaln k cf n
@@ -945,7 +980,7 @@ theorem evaln_prim : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a
         rw [hg (Nat.pair_lt_pair_right _ lf)]
         cases n.unpair.2
         · rfl
-        simp only [decode_eq_ofNat, Option.some.injEq]
+        simp only
         rw [hg (Nat.pair_lt_pair_left _ k'.lt_succ_self)]
         cases evaln k' _ _
         · rfl
@@ -954,9 +989,10 @@ theorem evaln_prim : Primrec fun a : (ℕ × Code) × ℕ => evaln a.1.1 a.1.2 a
         rw [hg (Nat.pair_lt_pair_right _ lf)]
         rcases evaln k cf n with - | x
         · rfl
-        simp only [decode_eq_ofNat, Option.some.injEq, Option.some_bind]
-        cases x <;> simp [Nat.succ_ne_zero]
-        rw [hg (Nat.pair_lt_pair_left _ k'.lt_succ_self)]
+        simp only [Option.bind_some]
+        cases x with
+        | zero => simp
+        | succ _ => simpa using hg (Nat.pair_lt_pair_left _ k'.lt_succ_self)
   (Primrec.option_bind
     (Primrec.list_getElem?.comp (this.comp (_root_.Primrec.const ())
       (Primrec.encode_iff.2 Primrec.fst)) Primrec.snd) Primrec.snd.to₂).of_eq
@@ -966,7 +1002,7 @@ end
 
 section
 
-open Partrec Computable
+open Computable
 
 theorem eval_eq_rfindOpt (c n) : eval c n = Nat.rfindOpt fun k => evaln k c n :=
   Part.ext fun x => by
@@ -975,10 +1011,11 @@ theorem eval_eq_rfindOpt (c n) : eval c n = Nat.rfindOpt fun k => evaln k c n :=
 
 theorem eval_part : Partrec₂ eval :=
   (Partrec.rfindOpt
-    (evaln_prim.to_comp.comp ((Computable.snd.pair (fst.comp fst)).pair (snd.comp fst))).to₂).of_eq
+    (primrec_evaln.to_comp.comp
+      ((Computable.snd.pair (fst.comp fst)).pair (snd.comp fst))).to₂).of_eq
     fun a => by simp [eval_eq_rfindOpt]
 
-/-- **Roger's fixed-point theorem**: any total, computable `f` has a fixed point.
+/-- *Roger's fixed-point theorem*: any total, computable `f` has a fixed point.
 That is, under the interpretation given by `Nat.Partrec.Code.eval`, there is a code `c`
 such that `c` and `f c` have the same evaluation.
 -/
@@ -991,7 +1028,7 @@ theorem fixed_point {f : Code → Code} (hf : Computable f) : ∃ c : Code, eval
   have eg' : ∀ a n, eval cg (Nat.pair a n) = Part.map encode (g a n) := by simp [eg]
   let F (x : ℕ) : Code := f (curry cg x)
   have : Computable F :=
-    hf.comp (curry_prim.comp (_root_.Primrec.const cg) _root_.Primrec.id).to_comp
+    hf.comp (primrec₂_curry.comp (_root_.Primrec.const cg) _root_.Primrec.id).to_comp
   let ⟨cF, eF⟩ := exists_code.1 this
   have eF' : eval cF (encode cF) = Part.some (encode (F (encode cF))) := by simp [eF]
   ⟨curry cg (encode cF),
@@ -999,23 +1036,24 @@ theorem fixed_point {f : Code → Code} (hf : Computable f) : ∃ c : Code, eval
       show eval (f (curry cg (encode cF))) n = eval (curry cg (encode cF)) n by
         simp [F, g, eg', eF', Part.map_id']⟩
 
-/-- **Kleene's second recursion theorem** -/
+/-- *Kleene's second recursion theorem* -/
 theorem fixed_point₂ {f : Code → ℕ →. ℕ} (hf : Partrec₂ f) : ∃ c : Code, eval c = f c :=
   let ⟨cf, ef⟩ := exists_code.1 hf
-  (fixed_point (curry_prim.comp (_root_.Primrec.const cf) Primrec.encode).to_comp).imp fun c e =>
-    funext fun n => by simp [e.symm, ef, Part.map_id']
+  (fixed_point (primrec₂_curry.comp (_root_.Primrec.const cf) Primrec.encode).to_comp).imp
+    fun c e => funext fun n => by simp [e.symm, ef, Part.map_id']
 
 end
 
 /-- There are only countably many partial recursive partial functions `ℕ →. ℕ`. -/
-instance : Countable {f : ℕ →. ℕ // _root_.Partrec f} := by
+instance : Countable {f : ℕ →. ℕ // Partrec f} := by
   apply Function.Surjective.countable (f := fun c => ⟨eval c, eval_part.comp (.const c) .id⟩)
-  intro ⟨f, hf⟩; simpa using exists_code.1 hf
+  intro ⟨f, hf⟩; simpa using! exists_code.1 hf
 
+set_option backward.isDefEq.respectTransparency false in
 /-- There are only countably many computable functions `ℕ → ℕ`. -/
 instance : Countable {f : ℕ → ℕ // Computable f} :=
-  @Function.Injective.countable {f : ℕ → ℕ // Computable f} {f : ℕ →. ℕ // _root_.Partrec f} _
-    (fun f => ⟨f.val, f.2⟩)
+  @Function.Injective.countable {f : ℕ → ℕ // Computable f} {f : ℕ →. ℕ // Partrec f} _
+    (fun f => ⟨f.val, f.property⟩)
     (fun _ _ h => Subtype.val_inj.1 (PFun.lift_injective (by simpa using h)))
 
 end Nat.Partrec.Code

@@ -3,33 +3,29 @@ Copyright (c) 2017 Johannes Hölzl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johannes Hölzl, Mario Carneiro
 -/
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Topology.UniformSpace.Real
+
 import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Topology.Order.Real
-import Mathlib.Topology.UniformSpace.Real
 
 /-!
 # Second countability of the reals
 
-We prove that `ℝ`, `EReal`, `ℝ≥0` and `ℝ≥0∞` are second countable.
-In the process, we also provide instances `ProperSpace ℝ` and `ProperSpace ℝ≥0`.
+We prove that `EReal`, `ℝ≥0` and `ℝ≥0∞` are second countable.
+In the process, we also provide the instance `ProperSpace ℝ≥0`.
 -/
+
+public section
 
 assert_not_exists IsTopologicalRing UniformContinuousConstSMul UniformOnFun
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-
-instance : ProperSpace ℝ where
-  isCompact_closedBall x r := by
-    rw [Real.closedBall_eq_Icc]
-    apply isCompact_Icc
-
-instance : SecondCountableTopology ℝ := secondCountable_of_proper
 
 namespace EReal
 
@@ -45,8 +41,7 @@ namespace NNReal
 Instances for `ℝ≥0` are inherited from the corresponding structures on the reals.
 -/
 
-instance : SecondCountableTopology ℝ≥0 :=
-  inferInstanceAs (SecondCountableTopology { x : ℝ | 0 ≤ x })
+instance : SecondCountableTopology ℝ≥0 := NNReal.isEmbedding_coe.secondCountableTopology
 
 instance instProperSpace : ProperSpace ℝ≥0 where
   isCompact_closedBall x r := by

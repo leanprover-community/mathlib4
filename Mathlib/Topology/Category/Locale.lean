@@ -3,8 +3,9 @@ Copyright (c) 2022 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Order.Category.Frm
-import Mathlib.Topology.Category.CompHaus.Frm
+module
+
+public import Mathlib.Topology.Category.CompHaus.Frm
 
 /-!
 # The category of locales
@@ -12,11 +13,11 @@ import Mathlib.Topology.Category.CompHaus.Frm
 This file defines `Locale`, the category of locales. This is the opposite of the category of frames.
 -/
 
+@[expose] public section
 
 universe u
 
 open CategoryTheory Opposite Order TopologicalSpace
-
 
 /-- The category of locales. -/
 def Locale :=
@@ -32,7 +33,12 @@ instance (X : Locale) : Frame X :=
 
 /-- Construct a bundled `Locale` from a `Frame`. -/
 def of (α : Type*) [Frame α] : Locale :=
-  op <| Frm.of α
+  op ↧α
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Locale.of X` as `↧X`. -/
+@[app_delab Locale.of]
+meta def delabOf : Delab := CategoryTheory.delabOf
 
 @[simp]
 theorem coe_of (α : Type*) [Frame α] : ↥(of α) = α :=
@@ -53,5 +59,4 @@ def topToLocale : TopCat ⥤ Locale :=
 instance CompHausToLocale.faithful : (compHausToTop ⋙ topToLocale.{u}).Faithful :=
   ⟨fun h => by
     dsimp at h
-    exact ConcreteCategory.ext (Opens.comap_injective (congr_arg Frm.Hom.hom
-      (Quiver.Hom.op_inj h)))⟩
+    exact ConcreteCategory.ext (Opens.comap_injective congr($(Quiver.Hom.op_inj h).hom))⟩

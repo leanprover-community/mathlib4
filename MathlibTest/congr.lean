@@ -1,7 +1,11 @@
+module
 import Mathlib.Tactic.CongrExclamation
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Subtype
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
 set_option autoImplicit true
@@ -36,7 +40,7 @@ theorem ex6 : ((a : Nat) × Fin (a + 1)) = ((a : Nat) × Fin (1 + a)) := by
 theorem ex7 (p : Prop) (h1 h2 : p) : h1 = h2 := by
   congr!
 
-theorem ex8 (p q : Prop) (h1 : p) (h2 : q) : HEq h1 h2 := by
+theorem ex8 (p q : Prop) (h1 : p) (h2 : q) : h1 ≍ h2 := by
   congr!
 
 theorem ex9 (a b : Nat) (h : a = b) : a + 1 ≤ b + 1 := by
@@ -54,13 +58,13 @@ theorem ex12 (p q : Prop) (h : p ↔ q) : p = q := by
 theorem ex13 (x y : α) (h : x = y) (f : α → Nat) : f x = f y := by
   congr!
 
-theorem ex14 {α : Type} (f : Nat → Nat) (h : ∀ x, f x = 0) (z : α) (hz : HEq z 0) :
-    HEq f (fun (_ : α) => z) := by
+theorem ex14 {α : Type} (f : Nat → Nat) (h : ∀ x, f x = 0) (z : α) (hz : z ≍ 0) :
+    f ≍ fun (_ : α) => z := by
   congr!
   · guard_target = Nat = α
     exact type_eq_of_heq hz.symm
   next n x _ =>
-    guard_target = HEq (f n) z
+    guard_target = f n ≍ z
     rw [h]
     exact hz.symm
 
@@ -72,20 +76,20 @@ theorem ex15 (p q : Nat → Prop) :
   exact test_sorry
 
 /- Generating type equalities is OK if it's possible they're the same type. -/
-example (s t : Set α) : (ℕ × Subtype s) = (ℕ × Subtype t) := by
+example {α : Type*} (p q : α → Prop) : (ℕ × Subtype p) = (ℕ × Subtype q) := by
   congr! 1
-  guard_target = Subtype s = Subtype t
+  guard_target = Subtype p = Subtype q
   congr! 1
-  guard_target = s = t
+  guard_target = p = q
   exact test_sorry
 
-/- `Subtype s = Subtype t` is plausible -/
-example (s t : Set α) (f : Subtype s → α) (g : Subtype t → α) :
+/- `Subtype p = Subtype q` is plausible -/
+example (p q : α → Prop) (f : Subtype p → α) (g : Subtype q → α) :
     Set.image f Set.univ = Set.image g Set.univ := by
   congr!
-  · guard_target = s = t
+  · guard_target = p = q
     exact test_sorry
-  · guard_target = HEq f g
+  · guard_target = f ≍ g
     exact test_sorry
 
 set_option linter.unusedTactic false in
@@ -98,24 +102,24 @@ example {ι κ : Type u} (f : ι → α) (g : κ → α) :
     Set.image f Set.univ = Set.image g Set.univ := by
   congr!
   guard_target = Set.image f Set.univ = Set.image g Set.univ
-  congr! (config := {typeEqs := true})
+  congr! +typeEqs
   · guard_target = ι = κ
     exact test_sorry
-  · guard_target = HEq f g
+  · guard_target = f ≍ g
     exact test_sorry
 
 /- Generating type equalities is not OK if they're not likely to be the same type. -/
-example (s : Set α) (t : Set β) : (ℕ × Subtype s) = (ℕ × Subtype t) := by
+example {α β : Type u} (p : α → Prop) (q : β → Prop) : (ℕ × Subtype p) = (ℕ × Subtype q) := by
   congr!
-  guard_target = Subtype s = Subtype t
+  guard_target = Subtype p = Subtype q
   exact test_sorry
 
 /- Congruence here is OK since `Fin m = Fin n` is plausible to prove. -/
-example (m n : Nat) (h : m = n) (x : Fin m) (y : Fin n) : HEq (x + x) (y + y) := by
+example (m n : Nat) (h : m = n) (x : Fin m) (y : Fin n) : x + x ≍ y + y := by
   congr!
-  guard_target = HEq x y
+  guard_target = x ≍ y
   exact test_sorry
-  guard_target = HEq x y
+  guard_target = x ≍ y
   exact test_sorry
 
 /- Props are types, but prop equalities are totally plausible. -/
@@ -126,16 +130,16 @@ example (p q r : Prop) : p ∧ q ↔ p ∧ r := by
 
 set_option linter.unusedTactic false in
 /- Congruence here is not OK by default since `α = β` is not generally plausible. -/
-example (α β) [inst1 : Add α] [inst2 : Add β] (x : α) (y : β) : HEq (x + x) (y + y) := by
+example (α β) [inst1 : Add α] [inst2 : Add β] (x : α) (y : β) : x + x ≍ y + y := by
   congr!
-  guard_target = HEq (x + x) (y + y)
+  guard_target = x + x ≍ y + y
   -- But with typeEqs we can get it to generate the congruence anyway:
   have : α = β := test_sorry
-  have : HEq inst1 inst2 := test_sorry
-  congr! (config := { typeEqs := true })
-  guard_target = HEq x y
+  have : inst1 ≍ inst2 := test_sorry
+  congr! +typeEqs
+  guard_target = x ≍ y
   exact test_sorry
-  guard_target = HEq x y
+  guard_target = x ≍ y
   exact test_sorry
 
 example (prime : Nat → Prop) (n : Nat) :
@@ -148,7 +152,7 @@ example (prime : Nat → Prop) (n : Nat) :
 
 example (prime : Nat → Prop) (n : Nat) :
     prime (2 * n + 1) = prime (n + n + 1) := by
-  congr! (config := {etaExpand := true})
+  congr! +etaExpand
   · guard_target =ₛ (fun (x y : Nat) => x * y) = (fun (x y : Nat) => x + y)
     exact test_sorry
   · guard_target = 2 = n
@@ -180,19 +184,19 @@ def walk.map (f : α → β) (w : walk α x y) : walk β (f x) (f y) :=
   match x, y, w with
   | _, _, .nil n => .nil (f n)
 
-example (w : walk α x y) (w' : walk α x' y') (f : α → β) : HEq (w.map f) (w'.map f) := by
+example (w : walk α x y) (w' : walk α x' y') (f : α → β) : w.map f ≍ w'.map f := by
   congr!
   guard_target = x = x'
   exact test_sorry
   guard_target = y = y'
   exact test_sorry
-  -- get x = y and y = y' in context for `HEq w w'` goal.
+  -- get x = y and y = y' in context for `w ≍ w'` goal.
   have : x = x' := by assumption
   have : y = y' := by assumption
-  guard_target = HEq w w'
+  guard_target = w ≍ w'
   exact test_sorry
 
-example (w : walk α x y) (w' : walk α x' y') (f : α → β) : HEq (w.map f) (w'.map f) := by
+example (w : walk α x y) (w' : walk α x' y') (f : α → β) : w.map f ≍ w'.map f := by
   congr! with rfl rfl
   guard_target = x = x'
   exact test_sorry
@@ -208,7 +212,6 @@ def MySet.image (f : α → β) (s : MySet α) : MySet β := fun y => ∃ x, s x
 example (s t : MySet α) (f g : α → β) (h1 : s = t) (h2 : f = g) :
     MySet.image f s = MySet.image g t := by
   congr!
-
 
 example (c : Prop → Prop → Prop → Prop) (x x' y z z' : Prop)
     (h₀ : x ↔ x') (h₁ : z ↔ z') : c x y z ↔ c x' y z' := by
@@ -266,17 +269,17 @@ example (x y z : Nat) (h : x = z) (hy : y = 2) : 1 + x + y = g z + 2 := by
 
 set_option linter.unusedTactic false in
 example (Fintype : Type → Type)
-    (α β : Type) (inst : Fintype α) (inst' : Fintype β) : HEq inst inst' := by
+    (α β : Type) (inst : Fintype α) (inst' : Fintype β) : inst ≍ inst' := by
   congr!
-  guard_target = HEq inst inst'
+  guard_target = inst ≍ inst'
   exact test_sorry
 
 /- Here, `Fintype` is a subsingleton class so the `HEq` reduces to `Fintype α = Fintype β`.
 Since these are explicit type arguments with no forward dependencies, this reduces to `α = β`.
 Generating a type equality seems like the right thing to do in this context.
-Usually `HEq inst inst'` wouldn't be generated as a subgoal with the default `typeEqs := false`. -/
+Usually `inst ≍ inst'` wouldn't be generated as a subgoal with the default `typeEqs := false`. -/
 example (Fintype : Type → Type) [∀ γ, Subsingleton (Fintype γ)]
-    (α β : Type) (inst : Fintype α) (inst' : Fintype β) : HEq inst inst' := by
+    (α β : Type) (inst : Fintype α) (inst' : Fintype β) : inst ≍ inst' := by
   congr!
   guard_target = α = β
   exact test_sorry
@@ -287,7 +290,7 @@ example : n = m → 3 + n = m + 3 := by
   apply add_comm
 
 example (x y x' y' : Nat) (hx : x = x') (hy : y = y') : x + y = x' + y' := by
-  congr! (config := { closePre := false, closePost := false })
+  congr! -closePre -closePost
   exact hx
   exact hy
 
@@ -295,14 +298,14 @@ example (x y x' : Nat) (hx : id x = id x') : x + y = x' + y := by
   congr!
 
 example (x y x' : Nat) (hx : id x = id x') : x + y = x' + y := by
-  congr! (config := { closePost := false })
+  congr! -closePost
   exact hx
 
 set_option linter.unusedTactic false in
 example : { f : Nat → Nat // f = id } :=
   ⟨?_, by
     -- prevents `rfl` from solving for `?m` in `?m = id`:
-    congr! (config := { closePre := false, closePost := false })
+    congr! -closePre -closePost
     ext x
     exact Nat.zero_add x⟩
 
@@ -329,7 +332,6 @@ example (inst1 : BEq α) [LawfulBEq α] (inst2 : BEq α) [LawfulBEq α] (xs : Li
 
 /--
 error: unsolved goals
-case h.e'_2
 α : Type
 inst1 : BEq α
 inst✝¹ : LawfulBEq α
@@ -343,13 +345,12 @@ x : α
 example
     {α : Type} (inst1 : BEq α) [LawfulBEq α] (inst2 : BEq α) [LawfulBEq α] (xs : List α) (x : α) :
     @List.erase _ inst1 xs x = @List.erase _ inst2 xs x := by
-  congr! (config := { beqEq := false })
-
+  congr! -beqEq
 
 /-!
 Check that congruence theorem generator operates at default transparency.
 Fixes error reported on Zulip:
-https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/congr!.20internal.20error/near/464820779
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/congr!.20internal.20error/near/464820779`
 -/
 
 def F := ∀ x : ℕ, x = 0 → ℕ

@@ -3,18 +3,24 @@ Copyright (c) 2021 Microsoft Corporation. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro, Kyle Miller
 -/
-import Lean.Elab.BuiltinCommand
-import Lean.Elab.MacroArgUtil
-import Mathlib.Lean.Elab.Term
-import Mathlib.Lean.PrettyPrinter.Delaborator
-import Mathlib.Tactic.ScopedNS
-import Batteries.Linter.UnreachableTactic
-import Batteries.Util.ExtendedBinder
-import Batteries.Lean.Syntax
+module
+
+public meta import Batteries.Lean.Syntax
+public meta import Lean.Elab.AuxDef
+public meta import Lean.Elab.MacroArgUtil
+public meta import Lean.PrettyPrinter.Delaborator  -- shake: keep (dependency of elaborator output)
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
+public meta import Mathlib.Lean.PrettyPrinter.Delaborator
+public import Batteries.Linter.UnreachableTactic
+public import Batteries.Util.ExtendedBinder
+public import Mathlib.Lean.Elab.Term
+public import Mathlib.Tactic.ScopedNS
 
 /-!
 # The notation3 macro, simulating Lean 3's notation.
 -/
+
+public meta section
 
 -- To fix upstream:
 -- * bracketedExplicitBinders doesn't support optional types
@@ -25,7 +31,7 @@ open Batteries.ExtendedBinder
 
 initialize registerTraceClass `notation3
 
-/-! ### Syntaxes supporting `notation3` -/
+/-! ## Syntaxes supporting `notation3` -/
 
 /--
 Expands binders into nested combinators.
@@ -83,12 +89,14 @@ syntax foldAction := "(" ident ppSpace strLit "*" (precedence)? " => " foldKind
 /-- `notation3` argument binding a name. -/
 syntax identOptScoped :=
   ident (notFollowedBy(":" "(" "scoped") precedence)? (":" "(" "scoped " ident " => " term ")")?
+/-- `notation3` argument forbidding whitespace before the next item. -/
+syntax noWsItem := atomic("(" &"noWs" ")")
 /-- `notation3` argument. -/
 -- Note: there is deliberately no ppSpace between items
 -- so that the space in the literals themselves stands out
-syntax notation3Item := strLit <|> bindersItem <|> identOptScoped <|> foldAction
+syntax notation3Item := strLit <|> bindersItem <|> noWsItem <|> identOptScoped <|> foldAction
 
-/-! ### Expression matching
+/-! ## Expression matching
 
 A more complicated part of `notation3` is the delaborator generator.
 While `notation` relies on generating app unexpanders, we instead generate a
@@ -112,7 +120,7 @@ structure MatchState where
   foldState : Std.HashMap Name (Array Term)
 
 /-- A matcher is a delaboration function that transforms `MatchState`s. -/
-def Matcher := MatchState → DelabM MatchState
+@[expose] def Matcher := MatchState → DelabM MatchState
   deriving Inhabited
 
 /-- The initial state. -/
@@ -126,7 +134,7 @@ saved context. Fails if the variable has no value. -/
 def MatchState.withVar {α : Type} (s : MatchState) (name : Name)
     (m : DelabM α) : DelabM α := do
   let some (se, lctx, linsts) := s.vars[name]? | failure
-  withLCtx lctx linsts <| withTheReader SubExpr (fun _ => se) <| m
+  withLCtx lctx linsts <| withTheReader SubExpr (fun _ => se) m
 
 /-- Delaborate the given variable's value. Fails if the variable has no value.
 If `checkNot` is provided, then checks that the expression being delaborated is not
@@ -182,14 +190,21 @@ def matchFVar (userName : Name) (matchTy : Matcher) : Matcher := fun s => do
 def matchTypeOf (matchTy : Matcher) : Matcher := fun s => do
   withType (matchTy s)
 
-/-- Matches raw nat lits. -/
+/-- Matches raw `Nat` literals. -/
 def natLitMatcher (n : Nat) : Matcher := fun s => do
   guard <| (← getExpr).rawNatLit? == n
   return s
 
+/-- Matcher for a proof, which is not inspected at all since proofs are irrelevant.
+Since the proof is then not displayed, this fails when `pp.proofs` is set, similarly to how
+proofs are not elided as `⋯` in that case. -/
+def matchProof : Matcher := fun s => do
+  guard !(← getPPOption getPPProofs)
+  return s
+
 /-- Matches applications. -/
 def matchApp (matchFun matchArg : Matcher) : Matcher := fun s => do
-  guard <| (← getExpr).isApp
+  guard (← getExpr).isApp
   let s ← withAppFn <| matchFun s
   let s ← withAppArg <| matchArg s
   return s
@@ -197,14 +212,14 @@ def matchApp (matchFun matchArg : Matcher) : Matcher := fun s => do
 /-- Matches pi types. The name `n` should be unique, and `matchBody` should use `n`
 as the `userName` of its fvar. -/
 def matchForall (matchDom : Matcher) (matchBody : Expr → Matcher) : Matcher := fun s => do
-  guard <| (← getExpr).isForall
+  guard (← getExpr).isForall
   let s ← withBindingDomain <| matchDom s
   let s ← withBindingBodyUnusedName' fun _ arg => matchBody arg s
   return s
 
 /-- Matches lambdas. The `matchBody` takes the fvar introduced when visiting the body. -/
 def matchLambda (matchDom : Matcher) (matchBody : Expr → Matcher) : Matcher := fun s => do
-  guard <| (← getExpr).isLambda
+  guard (← getExpr).isLambda
   let s ← withBindingDomain <| matchDom s
   let s ← withBindingBodyUnusedName' fun _ arg => matchBody arg s
   return s
@@ -316,6 +331,9 @@ partial def exprToMatcher (boundFVars : Std.HashMap FVarId Name)
           -- The type of the instance is already accounted for by the previous arguments
           -- and the type of `f`.
           matcher ← ``(matchApp $matcher pure)
+        else if ← isProof arg then
+          -- By proof irrelevance, there is no need to match proofs.
+          matcher ← ``(matchApp $matcher matchProof)
         else
           let (_, matchArg) ← exprToMatcher boundFVars localFVars arg
           matcher ← ``(matchApp $matcher $matchArg)
@@ -341,12 +359,14 @@ partial def exprToMatcher (boundFVars : Std.HashMap FVarId Name)
     trace[notation3] "can't generate matcher for {e}"
     failure
 
-/-- Returns a `Term` that represents a `Matcher` for the given pattern `stx`.
+/--
+Returns a `Term` that represents a `Matcher` for the given pattern `stx`.
 The `boundNames` set determines which identifiers are variables in the pattern.
 Fails in the `OptionT` sense if it comes across something it's unable to handle.
 
 Also returns constant names that could serve as a key for a delaborator.
-For example, if it's for a function `f`, then `app.f`. -/
+For example, if it's for a function `f`, then `app.f`.
+-/
 partial def mkExprMatcher (stx : Term) (boundNames : Array Name) :
     OptionT TermElabM (List DelabKey × Term) := do
   let (lctx, boundFVars) ← setupLCtx (← getLCtx) boundNames
@@ -355,19 +375,40 @@ partial def mkExprMatcher (stx : Term) (boundNames : Array Name) :
       try
         Term.elabPattern stx none
       catch e =>
-        logException e
-        trace[notation3] "Could not elaborate pattern{indentD stx}\nError: {e.toMessageData}"
-        -- Convert the exception into an `OptionT` failure so that the `(prettyPrint := false)`
-        -- suggestion appears.
-        failure
+        -- Tactic blocks often fail on the pattern, since it contains free variables in place of
+        -- the notation's arguments. They usually produce proofs, which `exprToMatcher` does not
+        -- match anyway, so we try again with all tactic blocks replaced by named holes.
+        let holes ← IO.mkRef #[]
+        let stx' : Term := ⟨← stx.raw.replaceM fun s => do
+          unless s.isOfKind ``Parser.Term.byTactic do return none
+          let n ← mkFreshUserName `h
+          holes.modify (·.push n)
+          return some (← `(?$(mkIdent n)))⟩
+        try
+          if (← holes.get).isEmpty then throw e
+          let patt ← Term.elabPattern stx' none
+          -- The holes are matched by `matchProof` if they are proofs, but they would match
+          -- anything if they were data, so we only accept the result if all holes are proofs.
+          for n in ← holes.get do
+            let some mvarId := (← getMCtx).findUserName? n | continue
+            unless ← isProof (.mvar mvarId) do throw e
+          pure patt
+        catch _ =>
+          logException e
+          trace[notation3] "Could not elaborate pattern{indentD stx}\nError: {e.toMessageData}"
+          -- Convert the exception into an `OptionT` failure so that the `(prettyPrint := false)`
+          -- suggestion appears.
+          failure
     trace[notation3] "Generating matcher for pattern {patt}"
     exprToMatcher boundFVars {} patt
 
-/-- Matcher for processing `scoped` syntax. Assumes the expression to be matched
+/--
+Matcher for processing `scoped` syntax. Assumes the expression to be matched
 against is in the `lit` variable.
 
 Runs `smatcher`, extracts the resulting `scopeId` variable, processes this value
-(which must be a lambda) to produce a binder, and loops. -/
+(which must be a lambda) to produce a binder, and loops.
+-/
 partial def matchScoped (lit scopeId : Name) (smatcher : Matcher) : Matcher := go #[] where
   /-- Variant of `matchScoped` after some number of `binders` have already been captured. -/
   go (binders : Array (TSyntax ``extBinderParenthesized)) : Matcher := fun s => do
@@ -458,19 +499,7 @@ partial def mkFoldrMatcher (lit x y : Name) (scopedTerm init : Term) (boundNames
   -- N.B. by swapping `x` and `y` we can just use the foldl matcher
   return (keys ++ keys', ← ``(matchFoldl $(quote lit) $(quote y) $(quote x) $smatcher $sinit))
 
-/-! ### The `notation3` command -/
-
-/-- Create a name that we can use for the `syntax` definition, using the
-algorithm from `notation`. -/
-def mkNameFromSyntax (name? : Option (TSyntax ``namedName))
-    (syntaxArgs : Array (TSyntax `stx)) (attrKind : TSyntax ``Term.attrKind) :
-    CommandElabM Name := do
-  if let some name := name? then
-    match name with
-    | `(namedName| (name := $n)) => return n.getId
-    | _ => pure ()
-  let name ← liftMacroM <| mkNameFromParserSyntax `term (mkNullNode syntaxArgs)
-  addMacroScopeIfLocal name attrKind
+/-! ## The `notation3` command -/
 
 /-- Used when processing different kinds of variables when building the
 final delaborator. -/
@@ -515,12 +544,17 @@ def withHeadRefIfTagAppFns (d : Delab) : Delab := do
 `notation3` declares notation using Lean-3-style syntax.
 
 Examples:
+
 ```
 notation3 "∀ᶠ " (...) " in " f ", " r:(scoped p => Filter.eventually p f) => r
 notation3 "MyList[" (x", "* => foldr (a b => MyList.cons a b) MyList.nil) "]" => x
 ```
+
 By default notation is unable to mention any variables defined using `variable`, but
 `local notation3` is able to use such local variables.
+
+The item `(noWs)` forbids whitespace before the next item, as in `syntax`. For example,
+`notation3:max μ (noWs) "[|" s "]" => cond μ s` parses `μ[|s]` but not `μ [|s]`.
 
 Use `notation3 (prettyPrint := false)` to keep the command from generating a pretty printer
 for the notation.
@@ -558,11 +592,14 @@ elab (name := notation3) doc:(docComment)? attrs?:(Parser.Term.attributes)? attr
   let mut hasScoped := false
   for item in items do
     match item with
+    | `(notation3Item| (noWs)) =>
+      -- `(noWs)` does not produce a syntax node, so there is nothing to add to the pattern
+      syntaxArgs := syntaxArgs.push (← `(stx| noWs))
     | `(notation3Item| $lit:str) =>
       -- Can't use `pushMacro` since it inserts an extra variable into the pattern for `str`, which
       -- breaks our delaborator
       syntaxArgs := syntaxArgs.push (← `(stx| $lit:str))
-      pattArgs := pattArgs.push <| mkAtomFrom lit lit.1.isStrLit?.get!
+      pattArgs := pattArgs.push <| mkAtomFrom lit lit.raw.isStrLit?.get!
     | `(notation3Item| $_:bindersItem) =>
       if hasBindersItem then
         throwErrorAt item "Cannot have more than one `(...)` item."
@@ -571,7 +608,7 @@ elab (name := notation3) doc:(docComment)? attrs?:(Parser.Term.attributes)? attr
       -- notation3 "∑ "(...)", "r:(scoped f => sum f) => r
       -- but extBinders already has a space before it so we strip the trailing space of "∑ "
       if let `(stx| $lit:str) := syntaxArgs.back! then
-        syntaxArgs := syntaxArgs.pop.push (← `(stx| $(quote lit.getString.trimRight):str))
+        syntaxArgs := syntaxArgs.pop.push (← `(stx| $(quote lit.getString.trimAsciiEnd.copy):str))
       (syntaxArgs, pattArgs) ← pushMacro syntaxArgs pattArgs (← `(macroArg| binders:extBinders))
     | `(notation3Item| ($id:ident $sep:str* $(prec?)? => $kind ($x $y => $scopedTerm) $init)) =>
       (syntaxArgs, pattArgs) ← pushMacro syntaxArgs pattArgs <| ←
@@ -606,36 +643,31 @@ elab (name := notation3) doc:(docComment)? attrs?:(Parser.Term.attributes)? attr
       boundIdents := boundIdents.insert lit.getId lit
       boundValues := boundValues.insert lit.getId <| ←
         `(expand_binders% ($scopedId => $scopedTerm') $$binders:extBinders,
-          $(⟨lit.1.mkAntiquotNode `term⟩):term)
+          $(⟨lit.raw.mkAntiquotNode `term⟩):term)
       boundNames := boundNames.push lit.getId
     | `(notation3Item| $lit:ident $(prec?)?) =>
       (syntaxArgs, pattArgs) ← pushMacro syntaxArgs pattArgs <|←
         `(macroArg| $lit:ident:term $(prec?)?)
       boundIdents := boundIdents.insert lit.getId lit
-      boundValues := boundValues.insert lit.getId <| lit.1.mkAntiquotNode `term
+      boundValues := boundValues.insert lit.getId <| lit.raw.mkAntiquotNode `term
       boundNames := boundNames.push lit.getId
     | _stx => throwUnsupportedSyntax
   if hasScoped && !hasBindersItem then
     throwError "If there is a `scoped` item then there must be a `(...)` item for binders."
 
   -- 1. The `syntax` command
-  let name ← mkNameFromSyntax name? syntaxArgs attrKind
-  elabCommand <| ← `(command|
+  let fullName ← elabSyntax (← `(command|
     $[$doc]? $(attrs?)? $attrKind
-    syntax $(prec?)? (name := $(Lean.mkIdent name)) $(prio?)? $[$syntaxArgs]* : term)
+    syntax $(prec?)? $[$name?:namedName]? $(prio?)? $[$syntaxArgs]* : term))
 
   -- 2. The `macro_rules`
-  let currNamespace : Name ← getCurrNamespace
-  -- The `syntax` command puts definitions into the current namespace; we need this
-  -- to make the syntax `pat`.
-  let fullName := currNamespace ++ name
   trace[notation3] "syntax declaration has name {fullName}"
   let pat : Term := ⟨mkNode fullName pattArgs⟩
   let val' ← val.replaceM fun s => pure boundValues[s.getId]?
-  let mut macroDecl ← `(macro_rules | `($pat) => `($val'))
+  let mut macroDecl ← `($attrKind:attrKind macro_rules | `($pat) => `($val'))
   if isLocalAttrKind attrKind then
     -- For local notation, take section variables into account
-    macroDecl ← `(section set_option quotPrecheck.allowSectionVars true $macroDecl end)
+    macroDecl ← `(command| set_option quotPrecheck.allowSectionVars true in $macroDecl)
   elabCommand macroDecl
 
   -- 3. Create a delaborator
@@ -663,9 +695,10 @@ elab (name := notation3) doc:(docComment)? attrs?:(Parser.Term.attributes)? attr
       if hasBindersItem then
         result ← `(`(extBinders| $$(MatchState.getBinders s)*) >>= fun binders => $result)
       let delabKeys : List DelabKey := ms.foldr (·.1 ++ ·) []
+      let vis ← if let `(attrKind| local) := attrKind then
+        `(visibility| private) else `(visibility| public)
       for key in delabKeys do
         trace[notation3] "Creating delaborator for key {repr key}"
-        let delabName := name ++ Name.mkSimple s!"delab_{key.key}"
         let bodyCore ← `(getExpr >>= fun e => $matcher MatchState.empty >>= fun s => $result)
         let body ←
           match key with
@@ -673,11 +706,9 @@ elab (name := notation3) doc:(docComment)? attrs?:(Parser.Term.attributes)? attr
           | _            => pure bodyCore
         elabCommand <| ← `(
           /-- Pretty printer defined by `notation3` command. -/
-          def $(Lean.mkIdent delabName) : Delab :=
-            whenPPOption getPPNotation <| whenNotPPOption getPPExplicit <| $body
-          -- Avoid scope issues by adding attribute afterwards.
-          attribute [$attrKind delab $(mkIdent key.key)] $(Lean.mkIdent delabName))
-        trace[notation3] "Defined delaborator {currNamespace ++ delabName}"
+          @[$attrKind delab $(mkIdent key.key)]
+          $vis:visibility aux_def delab_app $(mkIdent fullName) : Delab :=
+            whenPPOption getPPNotation <| whenNotPPOption getPPExplicit <| $body)
     else
       logWarning s!"\
         Was not able to generate a pretty printer for this notation. \

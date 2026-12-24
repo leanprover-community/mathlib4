@@ -3,7 +3,9 @@ Copyright (c) 2021 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Oliver Nash
 -/
-import Mathlib.Algebra.Lie.Submodule
+module
+
+public import Mathlib.Algebra.Lie.Submodule
 
 /-!
 # Lie Ideals
@@ -26,12 +28,11 @@ on Lie submodules.
 Lie algebra, ideal, submodule, Lie submodule
 -/
 
-
-universe u v w w₁ w₂
+@[expose] public section
 
 section LieSubmodule
 
-variable (R : Type u) (L : Type v) (M : Type w)
+variable (R L M : Type*)
 variable [CommRing R] [LieRing L] [AddCommGroup M] [Module R M]
 variable [LieRingModule L M]
 
@@ -42,17 +43,22 @@ variable [LieAlgebra R L] [LieModule R L M]
 abbrev LieIdeal :=
   LieSubmodule R L L
 
+@[membership .]
 theorem lie_mem_right (I : LieIdeal R L) (x y : L) (h : y ∈ I) : ⁅x, y⁆ ∈ I :=
   I.lie_mem h
 
+@[membership .]
 theorem lie_mem_left (I : LieIdeal R L) (x y : L) (h : x ∈ I) : ⁅x, y⁆ ∈ I := by
   rw [← lie_skew, ← neg_lie]; apply lie_mem_right; assumption
 
 /-- An ideal of a Lie algebra is a Lie subalgebra. -/
+@[coe]
 def LieIdeal.toLieSubalgebra (I : LieIdeal R L) : LieSubalgebra R L :=
   { I.toSubmodule with lie_mem' := by intro x y _ hy; apply lie_mem_right; exact hy }
 
-@[deprecated (since := "2025-01-02")] alias lieIdealSubalgebra := LieIdeal.toLieSubalgebra
+@[simp] lemma LieIdeal.mem_toLieSubalgebra (I : LieIdeal R L) (x : L) :
+    x ∈ I.toLieSubalgebra ↔ x ∈ I :=
+  Iff.rfl
 
 instance : Coe (LieIdeal R L) (LieSubalgebra R L) :=
   ⟨LieIdeal.toLieSubalgebra R L⟩
@@ -61,32 +67,29 @@ instance : Coe (LieIdeal R L) (LieSubalgebra R L) :=
 theorem LieIdeal.coe_toLieSubalgebra (I : LieIdeal R L) : ((I : LieSubalgebra R L) : Set L) = I :=
   rfl
 
-@[deprecated (since := "2024-12-30")]
-alias LieIdeal.coe_toSubalgebra := LieIdeal.coe_toLieSubalgebra
-
-@[simp]
+@[simp, norm_cast]
 theorem LieIdeal.toLieSubalgebra_toSubmodule (I : LieIdeal R L) :
     ((I : LieSubalgebra R L) : Submodule R L) = LieSubmodule.toSubmodule I :=
   rfl
 
-@[deprecated (since := "2025-01-02")]
-alias LieIdeal.coe_toLieSubalgebra_toSubmodule := LieIdeal.toLieSubalgebra_toSubmodule
+instance LieIdeal.bracket {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
+    (I : LieIdeal R L) [Bracket L M] : Bracket I M where
+  bracket x m := ⁅(x : L), m⁆
 
-@[deprecated (since := "2024-12-30")]
-alias LieIdeal.coe_to_lieSubalgebra_to_submodule := LieIdeal.toLieSubalgebra_toSubmodule
+instance (I : LieIdeal R L) : Bracket I I := inferInstance
 
 /-- An ideal of `L` is a Lie subalgebra of `L`, so it is a Lie ring. -/
 instance LieIdeal.lieRing (I : LieIdeal R L) : LieRing I :=
-  LieSubalgebra.lieRing R L ↑I
+  inferInstanceAs <| LieRing I.toLieSubalgebra
 
 /-- Transfer the `LieAlgebra` instance from the coercion `LieIdeal → LieSubalgebra`. -/
 instance LieIdeal.lieAlgebra (I : LieIdeal R L) : LieAlgebra R I :=
-  LieSubalgebra.lieAlgebra R L ↑I
+  inferInstanceAs <| LieAlgebra R I.toLieSubalgebra
 
 /-- Transfer the `LieRingModule` instance from the coercion `LieIdeal → LieSubalgebra`. -/
 instance LieIdeal.lieRingModule {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
     (I : LieIdeal R L) [LieRingModule L M] : LieRingModule I M :=
-  LieSubalgebra.lieRingModule (I : LieSubalgebra R L)
+  inferInstanceAs <| LieRingModule I.toLieSubalgebra M
 
 @[simp]
 theorem LieIdeal.coe_bracket_of_module {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
@@ -115,8 +118,7 @@ variable (K : LieSubalgebra R L)
 theorem exists_lieIdeal_coe_eq_iff :
     (∃ I : LieIdeal R L, ↑I = K) ↔ ∀ x y : L, y ∈ K → ⁅x, y⁆ ∈ K := by
   simp only [← toSubmodule_inj, LieIdeal.toLieSubalgebra_toSubmodule,
-    Submodule.exists_lieSubmodule_coe_eq_iff L]
-  exact Iff.rfl
+    Submodule.exists_lieSubmodule_coe_eq_iff L, mem_toSubmodule]
 
 theorem exists_nested_lieIdeal_coe_eq_iff {K' : LieSubalgebra R L} (h : K ≤ K') :
     (∃ I : LieIdeal R K', ↑I = ofLe h) ↔ ∀ x y : L, x ∈ K' → y ∈ K → ⁅x, y⁆ ∈ K := by
@@ -131,34 +133,35 @@ end LieSubmodule
 
 section LieSubmoduleMapAndComap
 
-variable {R : Type u} {L : Type v} {L' : Type w₂} {M : Type w} {M' : Type w₁}
-variable [CommRing R] [LieRing L] [LieRing L'] [LieAlgebra R L']
-variable [AddCommGroup M] [Module R M] [LieRingModule L M]
-variable [AddCommGroup M'] [Module R M'] [LieRingModule L M']
+variable {R L L' L'' M : Type*} [CommRing R] [LieRing L]
+variable [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] [LieRing L''] [LieAlgebra R L'']
+variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
 namespace LieIdeal
 
-variable [LieAlgebra R L] [LieModule R L M] [LieModule R L M']
-variable (f : L →ₗ⁅R⁆ L') (I I₂ : LieIdeal R L) (J : LieIdeal R L')
+variable (f : L →ₗ⁅R⁆ L') (g : L' →ₗ⁅R⁆ L'') (e : L ≃ₗ⁅R⁆ L')
+variable (I I₂ : LieIdeal R L) (J : LieIdeal R L')
 
 @[simp]
 theorem top_toLieSubalgebra : ((⊤ : LieIdeal R L) : LieSubalgebra R L) = ⊤ :=
   rfl
 
-@[deprecated (since := "2024-12-30")] alias top_coe_lieSubalgebra := top_toLieSubalgebra
-
-/-- A morphism of Lie algebras `f : L → L'` pushes forward Lie ideals of `L` to Lie ideals of `L'`.
+/--
+A morphism of Lie algebras `f : L → L'` pushes forward Lie ideals of `L` to Lie ideals of `L'`.
 
 Note that unlike `LieSubmodule.map`, we must take the `lieSpan` of the image. Mathematically
 this is because although `f` makes `L'` into a Lie module over `L`, in general the `L` submodules of
-`L'` are not the same as the ideals of `L'`. -/
+`L'` are not the same as the ideals of `L'`.
+-/
 def map : LieIdeal R L' :=
   LieSubmodule.lieSpan R L' <| (I : Submodule R L).map (f : L →ₗ[R] L')
 
-/-- A morphism of Lie algebras `f : L → L'` pulls back Lie ideals of `L'` to Lie ideals of `L`.
+/--
+A morphism of Lie algebras `f : L → L'` pulls back Lie ideals of `L'` to Lie ideals of `L`.
 
 Note that `f` makes `L'` into a Lie module over `L` (turning `f` into a morphism of Lie modules)
-and so this is a special case of `LieSubmodule.comap` but we do not exploit this fact. -/
+and so this is a special case of `LieSubmodule.comap` but we do not exploit this fact.
+-/
 def comap : LieIdeal R L :=
   { (J : Submodule R L').comap (f : L →ₗ[R] L') with
     lie_mem := fun {x y} h ↦ by
@@ -174,14 +177,10 @@ theorem map_toSubmodule (h : ↑(map f I) = f '' I) :
     LieSubmodule.toSubmodule (map f I) = (LieSubmodule.toSubmodule I).map (f : L →ₗ[R] L') := by
   rw [SetLike.ext'_iff, LieSubmodule.coe_toSubmodule, h, Submodule.map_coe]; rfl
 
-@[deprecated (since := "2024-12-30")] alias map_coeSubmodule := map_toSubmodule
-
 @[simp]
 theorem comap_toSubmodule :
     (LieSubmodule.toSubmodule (comap f J)) = (LieSubmodule.toSubmodule J).comap (f : L →ₗ[R] L') :=
   rfl
-
-@[deprecated (since := "2024-12-30")] alias comap_coeSubmodule := comap_toSubmodule
 
 theorem map_le : map f I ≤ J ↔ f '' I ⊆ J :=
   LieSubmodule.lieSpan_le
@@ -204,6 +203,43 @@ theorem map_le_iff_le_comap : map f I ≤ J ↔ I ≤ comap f J := by
 variable (f) in
 theorem gc_map_comap : GaloisConnection (map f) (comap f) := fun _ _ ↦ map_le_iff_le_comap
 
+variable (f I I₂ J)
+
+lemma comap_comp (I : LieIdeal R L'') : comap (g.comp f) I = comap f (comap g I) := by
+  ext; simp
+
+lemma map_comp : map (g.comp f) I = map g (map f I) := by
+  apply eq_of_forall_ge_iff; simp [map_le_iff_le_comap, comap_comp]
+
+@[simp]
+lemma comap_id : comap LieHom.id I = I := by
+  ext; simp
+
+@[simp]
+lemma map_id : map LieHom.id I = I := by
+  apply eq_of_forall_ge_iff; simp [map_le_iff_le_comap]
+
+lemma map_equiv_eq_comap_symm : map e.toLieHom I = comap e.symm.toLieHom I := by
+  apply le_antisymm
+  · simp [map_le, Set.subset_def]
+  simp_rw [le_iff_mem_imp_mem, mem_comap, LieEquiv.coe_coe]
+  intro x hx
+  simpa using mem_map (f := e.toLieHom) hx
+
+lemma comap_equiv_eq_map_symm (I : LieIdeal R L') : comap e.toLieHom I = map e.symm.toLieHom I := by
+  symm; simpa using map_equiv_eq_comap_symm e.symm I
+
+variable {e I} in
+@[simp]
+lemma mem_map_equiv {x} : x ∈ map e I ↔ e.symm x ∈ I := by
+  simp [map_equiv_eq_comap_symm]
+
+@[simp]
+lemma coe_map_equiv : (↑(map e.toLieHom I) : Set L') = e '' I := by
+  simp [Set.ext_iff, e.symm.surjective.exists]
+
+variable {f g e I I₂ J}
+
 @[simp]
 theorem map_sup : (I ⊔ I₂).map f = I.map f ⊔ I₂.map f :=
   (gc_map_comap f).l_sup
@@ -213,12 +249,12 @@ theorem map_comap_le : map f (comap f J) ≤ J := by rw [map_le_iff_le_comap]
 /-- See also `LieIdeal.map_comap_eq`. -/
 theorem comap_map_le : I ≤ comap f (map f I) := by rw [← map_le_iff_le_comap]
 
-@[mono]
+@[gcongr, mono]
 theorem map_mono : Monotone (map f) := fun I₁ I₂ h ↦ by
-  rw [SetLike.le_def] at h
-  apply LieSubmodule.lieSpan_mono (Set.image_subset (⇑f) h)
+  unfold map
+  gcongr; exact h
 
-@[mono]
+@[gcongr, mono]
 theorem comap_mono : Monotone (comap f) := fun J₁ J₂ h ↦ by
   rw [← SetLike.coe_subset_coe] at h ⊢
   dsimp only [SetLike.coe]
@@ -238,24 +274,22 @@ theorem map_of_image (h : f '' I = J) : I.map f = J := by
     erw [h]
   · rw [← SetLike.coe_subset_coe, ← h]; exact LieSubmodule.subset_lieSpan
 
-/-- Note that this is not a special case of `LieSubmodule.subsingleton_of_bot`. Indeed, given
+/--
+Note that this is not a special case of `LieSubmodule.subsingleton_of_bot`. Indeed, given
 `I : LieIdeal R L`, in general the two lattices `LieIdeal R I` and `LieSubmodule R L I` are
 different (though the latter does naturally inject into the former).
 
 In other words, in general, ideals of `I`, regarded as a Lie algebra in its own right, are not the
-same as ideals of `L` contained in `I`. -/
+same as ideals of `L` contained in `I`.
+-/
 instance subsingleton_of_bot : Subsingleton (LieIdeal R (⊥ : LieIdeal R L)) := by
   apply subsingleton_of_bot_eq_top
-  ext ⟨x, hx⟩
-  rw [LieSubmodule.mem_bot] at hx
-  subst hx
-  simp only [LieSubmodule.mk_eq_zero, LieSubmodule.mem_bot, LieSubmodule.mem_top]
+  subsingleton
 
 end LieIdeal
 
 namespace LieHom
-variable [LieAlgebra R L] [LieModule R L M] [LieModule R L M']
-variable (f : L →ₗ⁅R⁆ L') (I : LieIdeal R L) (J : LieIdeal R L')
+variable (f : L →ₗ⁅R⁆ L') (g : L' →ₗ⁅R⁆ L'') (I : LieIdeal R L) (J : LieIdeal R L')
 
 /-- The kernel of a morphism of Lie algebras, as an ideal in the domain. -/
 def ker : LieIdeal R L :=
@@ -277,7 +311,6 @@ theorem idealRange_eq_map : f.idealRange = LieIdeal.map f ⊤ := by
 def IsIdealMorphism : Prop :=
   (f.idealRange : LieSubalgebra R L') = f.range
 
-@[simp]
 theorem isIdealMorphism_def : f.IsIdealMorphism ↔ (f.idealRange : LieSubalgebra R L') = f.range :=
   Iff.rfl
 
@@ -308,13 +341,15 @@ theorem ker_le_comap : f.ker ≤ J.comap f :=
 theorem ker_toSubmodule : LieSubmodule.toSubmodule (ker f) = LinearMap.ker (f : L →ₗ[R] L') :=
   rfl
 
-@[deprecated (since := "2024-12-30")] alias ker_coeSubmodule := ker_toSubmodule
-
 variable {f} in
 @[simp]
 theorem mem_ker {x : L} : x ∈ ker f ↔ f x = 0 :=
   show x ∈ LieSubmodule.toSubmodule (f.ker) ↔ _ by
     simp only [ker_toSubmodule, LinearMap.mem_ker, coe_toLinearMap]
+
+@[simp]
+lemma comap_bot : LieIdeal.comap f ⊥ = ker f :=
+  rfl
 
 theorem mem_idealRange (x : L) : f x ∈ idealRange f := by
   rw [idealRange_eq_map]
@@ -324,7 +359,10 @@ theorem mem_idealRange (x : L) : f x ∈ idealRange f := by
 theorem mem_idealRange_iff (h : IsIdealMorphism f) {y : L'} :
     y ∈ idealRange f ↔ ∃ x : L, f x = y := by
   rw [f.isIdealMorphism_def] at h
-  rw [← LieSubmodule.mem_coe, ← LieIdeal.coe_toLieSubalgebra, h, f.range_coe, Set.mem_range]
+  rw [← LieSubmodule.mem_coe, ← LieIdeal.coe_toLieSubalgebra, h, f.coe_range, Set.mem_range]
+
+lemma ker_comp : ker (g.comp f) = (ker g).comap f := by
+  ext x; simp
 
 theorem le_ker_iff : I ≤ f.ker ↔ ∀ x, x ∈ I → f x = 0 := by
   constructor <;> intro h x hx
@@ -338,8 +376,6 @@ theorem ker_eq_bot : f.ker = ⊥ ↔ Function.Injective f := by
 @[simp]
 theorem range_toSubmodule : (f.range : Submodule R L') = LinearMap.range (f : L →ₗ[R] L') :=
   rfl
-
-@[deprecated (since := "2024-12-30")] alias range_coeSubmodule := range_toSubmodule
 
 theorem range_eq_top : f.range = ⊤ ↔ Function.Surjective f := by
   rw [← LieSubalgebra.toSubmodule_inj, range_toSubmodule, LieSubalgebra.top_toSubmodule]
@@ -360,9 +396,38 @@ theorem isIdealMorphism_of_surjective (h : Function.Surjective f) : f.IsIdealMor
 
 end LieHom
 
+namespace LieEquiv
+
+variable (e : L ≃ₗ⁅R⁆ L')
+
+@[simp]
+lemma toLieHom_refl : (LieEquiv.refl : L ≃ₗ⁅R⁆ L).toLieHom = LieHom.id :=
+  rfl
+
+@[simp]
+lemma coe_mk (f g h h₂) : ⇑(⟨f, g, h, h₂⟩ : L ≃ₗ⁅R⁆ L') = f :=
+  rfl
+
+@[simp]
+lemma coe_symm_mk (f g h h₂) : ⇑(⟨f, g, h, h₂⟩ : L ≃ₗ⁅R⁆ L').symm = g :=
+  rfl
+
+@[simp]
+lemma comp_symm : e.toLieHom.comp e.symm = LieHom.id := by
+  ext; simp
+
+@[simp]
+lemma symm_comp : e.symm.toLieHom.comp e = LieHom.id := by
+  ext; simp
+
+@[simp]
+lemma ker_eq : e.toLieHom.ker = ⊥ := by
+  ext; simp
+
+end LieEquiv
+
 namespace LieIdeal
-variable [LieAlgebra R L] [LieModule R L M] [LieModule R L M']
-variable {f : L →ₗ⁅R⁆ L'} {I : LieIdeal R L} {J : LieIdeal R L'}
+variable {f : L →ₗ⁅R⁆ L'} {I I₂ : LieIdeal R L} {J : LieIdeal R L'}
 
 @[simp]
 theorem map_eq_bot_iff : I.map f = ⊥ ↔ I ≤ f.ker := by
@@ -377,8 +442,8 @@ theorem coe_map_of_surjective (h : Function.Surjective f) :
         have hy' : ∃ x : L, x ∈ I ∧ f x = y := by simpa [hy]
         obtain ⟨z₂, hz₂, rfl⟩ := hy'
         obtain ⟨z₁, rfl⟩ := h x
-        simp only [LieHom.coe_toLinearMap, SetLike.mem_coe, Set.mem_image,
-          LieSubmodule.mem_toSubmodule, Submodule.mem_carrier, Submodule.map_coe]
+        simp only [LieHom.coe_toLinearMap, SetLike.mem_coe, Set.mem_image, Submodule.mem_carrier,
+          Submodule.map_coe]
         use ⁅z₁, z₂⁆
         exact ⟨I.lie_mem hz₂, f.map_lie z₁ z₂⟩ }
   rw [map, toLieSubalgebra_toSubmodule, LieSubmodule.coe_lieSpan_submodule_eq_iff]
@@ -407,7 +472,7 @@ theorem coe_inclusion {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) (x : I₁) 
   rfl
 
 theorem inclusion_apply {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) (x : I₁) :
-    inclusion h x = ⟨x.1, h x.2⟩ :=
+    inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) :
@@ -416,15 +481,14 @@ theorem inclusion_injective {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) :
   simp only [inclusion_apply, imp_self, Subtype.mk_eq_mk, SetLike.coe_eq_coe]
 
 theorem map_sup_ker_eq_map : LieIdeal.map f (I ⊔ f.ker) = LieIdeal.map f I := by
-  suffices LieIdeal.map f (I ⊔ f.ker) ≤ LieIdeal.map f I by
-    exact le_antisymm this (LieIdeal.map_mono le_sup_left)
+  refine le_antisymm ?_ (LieIdeal.map_mono le_sup_left)
   apply LieSubmodule.lieSpan_mono
   rintro x ⟨y, hy₁, hy₂⟩
   rw [← hy₂]
   erw [LieSubmodule.mem_sup] at hy₁
   obtain ⟨z₁, hz₁, z₂, hz₂, hy⟩ := hy₁
   rw [← hy]
-  rw [f.coe_toLinearMap, f.map_add, LieHom.mem_ker.mp hz₂, add_zero]; exact ⟨z₁, hz₁, rfl⟩
+  rw [map_add, f.coe_toLinearMap, LieHom.mem_ker.mp hz₂, add_zero]; exact ⟨z₁, hz₁, rfl⟩
 
 @[simp]
 theorem map_sup_ker_eq_map' :
@@ -436,13 +500,19 @@ theorem map_comap_eq (h : f.IsIdealMorphism) : map f (comap f J) = f.idealRange 
   apply le_antisymm
   · rw [le_inf_iff]; exact ⟨f.map_le_idealRange _, map_comap_le⟩
   · rw [f.isIdealMorphism_def] at h
-    rw [← SetLike.coe_subset_coe, LieSubmodule.inf_coe, ← coe_toLieSubalgebra, h]
+    rw [← SetLike.coe_subset_coe, LieSubmodule.coe_inf, ← coe_toLieSubalgebra, h]
     rintro y ⟨⟨x, h₁⟩, h₂⟩; rw [← h₁] at h₂ ⊢; exact mem_map h₂
 
 @[simp]
 theorem comap_map_eq (h : ↑(map f I) = f '' I) : comap f (map f I) = I ⊔ f.ker := by
   rw [← LieSubmodule.toSubmodule_inj, comap_toSubmodule, I.map_toSubmodule f h,
     LieSubmodule.sup_toSubmodule, f.ker_toSubmodule, Submodule.comap_map_eq]
+
+lemma surjective_map_of_surjective (hf : Function.Surjective f) :
+    Function.Surjective (map f) := by
+  intro I
+  use comap f I
+  simp [f.isIdealMorphism_of_surjective, hf]
 
 variable (f I J)
 
@@ -483,17 +553,29 @@ theorem incl_isIdealMorphism : I.incl.IsIdealMorphism := by
   rw [I.incl.isIdealMorphism_def, incl_idealRange]
   exact (I : LieSubalgebra R L).incl_range.symm
 
+variable {I}
+
+@[simp] theorem comap_incl_eq_top : I₂.comap I.incl = ⊤ ↔ I ≤ I₂ := by
+  rw [← LieSubmodule.toSubmodule_inj, LieIdeal.comap_toSubmodule, LieSubmodule.top_toSubmodule,
+    incl_coe]
+  simp_rw [toLieSubalgebra_toSubmodule]
+  rw [Submodule.comap_subtype_eq_top, LieSubmodule.toSubmodule_le_toSubmodule]
+
+@[simp] theorem comap_incl_eq_bot : I₂.comap I.incl = ⊥ ↔ Disjoint I I₂ := by
+  rw [disjoint_iff, ← LieSubmodule.toSubmodule_inj, LieIdeal.comap_toSubmodule,
+    LieSubmodule.bot_toSubmodule, ← LieSubmodule.toSubmodule_inj, LieSubmodule.inf_toSubmodule,
+    LieSubmodule.bot_toSubmodule, incl_coe]
+  simp_rw [toLieSubalgebra_toSubmodule]
+  rw [← Submodule.disjoint_iff_comap_eq_bot, disjoint_iff]
+
 end LieIdeal
 
 end LieSubmoduleMapAndComap
 
 section TopEquiv
 
-variable (R : Type u) (L : Type v)
-variable [CommRing R] [LieRing L]
-variable (M : Type*) [AddCommGroup M] [Module R M] [LieRingModule L M]
-variable {R L}
-variable [LieAlgebra R L] [LieModule R L M]
+variable {R L : Type*}
+variable [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-- The natural equivalence between the 'top' Lie ideal and the enclosing Lie algebra.
 This is the Lie ideal version of `Submodule.topEquiv`. -/

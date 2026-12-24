@@ -3,16 +3,19 @@ Copyright (c) 2020 Robert Y. Lewis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Robert Y. Lewis
 -/
-import Mathlib.Std.Data.HashMap
-import Batteries.Lean.HashMap
-import Batteries.Data.RBMap.Basic
-import Mathlib.Tactic.Linarith.Datatypes
+module
+
+public meta import Batteries.Lean.HashMap
+public meta import Mathlib.Tactic.Linarith.Datatypes
+public meta import Std.Data.HashMap.AdditionalOperations
+public import Mathlib.Tactic.Linarith.Datatypes
+public import Std.Data.HashMap
 
 /-!
 # The Fourier-Motzkin elimination procedure
 
 The Fourier-Motzkin procedure is a variable elimination method for linear inequalities.
-<https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination>
+{url}`https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination`
 
 Given a set of linear inequalities `comps = {tᵢ Rᵢ 0}`,
 we aim to eliminate a single variable `a` from the set.
@@ -31,35 +34,14 @@ We recursively eliminate all variables from the system. If we derive an empty cl
 we conclude that the original system was unsatisfiable.
 -/
 
-open Batteries
+public meta section
+
 open Std (format ToFormat TreeSet)
 
-namespace Std.TreeSet
-
-variable {α : Type*} {cmp}
-
-/--
-`O(n₂ * log (n₁ + n₂))`. Merges the maps `t₁` and `t₂`.
-If equal keys exist in both, the key from `t₂` is preferred.
--/
-def union (t₁ t₂ : TreeSet α cmp) : TreeSet α cmp :=
-  t₂.foldl .insert t₁
-
-instance : Union (TreeSet α cmp) := ⟨TreeSet.union⟩
-
-/--
-`O(n₁ * (log n₁ + log n₂))`. Constructs the set of all elements of `t₁` that are not in `t₂`.
--/
-def sdiff (t₁ t₂ : TreeSet α cmp) : TreeSet α cmp := t₁.filter (!t₂.contains ·)
-
-instance : SDiff (TreeSet α cmp) := ⟨TreeSet.sdiff⟩
-
-end Std.TreeSet
-
-namespace Linarith
+namespace Mathlib.Tactic.Linarith
 
 /-!
-### Datatypes
+## Datatypes
 
 The `CompSource` and `PComp` datatypes are specific to the FM elimination routine;
 they are not shared with other components of `linarith`.
@@ -89,7 +71,7 @@ def CompSource.flatten : CompSource → Std.HashMap Nat Nat
   | (CompSource.assump n) => (∅ : Std.HashMap Nat Nat).insert n 1
   | (CompSource.add c1 c2) =>
       (CompSource.flatten c1).mergeWith (fun _ b b' => b + b') (CompSource.flatten c2)
-  | (CompSource.scale n c) => (CompSource.flatten c).mapVal (fun _ v => v * n)
+  | (CompSource.scale n c) => (CompSource.flatten c).map (fun _ v => v * n)
 
 /-- Formats a `CompSource` for printing. -/
 def CompSource.toString : CompSource → String
@@ -104,22 +86,23 @@ instance : ToFormat CompSource :=
 A `PComp` stores a linear comparison `Σ cᵢ*xᵢ R 0`,
 along with information about how this comparison was derived.
 The original expressions fed into `linarith` are each assigned a unique natural number label.
-The *historical set* `PComp.history` stores the labels of expressions
+The _historical set_ `PComp.history` stores the labels of expressions
 that were used in deriving the current `PComp`.
 Variables are also indexed by natural numbers. The sets `PComp.effective`, `PComp.implicit`,
 and `PComp.vars` contain variable indices.
+
 * `PComp.vars` contains the variables that appear in any inequality in the historical set.
 * `PComp.effective` contains the variables that have been effectively eliminated from `PComp`.
-  A variable `n` is said to be *effectively eliminated* in `p : PComp` if the elimination of `n`
+  A variable `n` is said to be _effectively eliminated_ in `p : PComp` if the elimination of `n`
   produced at least one of the ancestors of `p` (or `p` itself).
 * `PComp.implicit` contains the variables that have been implicitly eliminated from `PComp`.
-  A variable `n` is said to be *implicitly eliminated* in `p` if it satisfies the following
+  A variable `n` is said to be _implicitly eliminated_ in `p` if it satisfies the following
   properties:
-  - `n` appears in some inequality in the historical set (i.e. in `p.vars`).
-  - `n` does not appear in `p.c.vars` (i.e. it has been eliminated).
-  - `n` was not effectively eliminated.
+  * `n` appears in some inequality in the historical set (i.e. in `p.vars`).
+  * `n` does not appear in `p.c.vars` (i.e. it has been eliminated).
+  * `n` was not effectively eliminated.
 
-We track these sets in order to compute whether the history of a `PComp` is *minimal*.
+We track these sets in order to compute whether the history of a `PComp` is _minimal_.
 Checking this directly is expensive, but effective approximations can be defined in terms of these
 sets. During the variable elimination process, a `PComp` with non-minimal history can be discarded.
 -/
@@ -131,12 +114,12 @@ structure PComp : Type where
   src : CompSource
   /-- The set of original assumptions which have been used in constructing this comparison. -/
   history : TreeSet ℕ Ord.compare
-  /-- The variables which have been *effectively eliminated*,
+  /-- The variables which have been _effectively eliminated_,
   i.e. by running the elimination algorithm on that variable. -/
   effective : TreeSet ℕ Ord.compare
-  /-- The variables which have been *implicitly eliminated*.
+  /-- The variables which have been _implicitly eliminated_.
   These are variables that appear in the historical set,
-  do not appear in `c` itself, and are not in `effective. -/
+  do not appear in `c` itself, and are not in `effective`. -/
   implicit : TreeSet ℕ Ord.compare
   /-- The union of all variables appearing in those original assumptions
   which appear in the `history` set. -/
@@ -152,7 +135,7 @@ This test is an overapproximation to minimality. It gives necessary but not suff
 If the history of `c` is minimal, then `c.maybeMinimal` is true,
 but `c.maybeMinimal` may also be true for some `c` with non-minimal history.
 Thus, if `c.maybeMinimal` is false, `c` is known not to be minimal and must be redundant.
-See https://doi.org/10.1016/B978-0-444-88771-9.50019-2 (Theorem 13).
+See {url}`https://doi.org/10.1016/B978-0-444-88771-9.50019-2` (Theorem 13).
 The condition described there considers only implicitly eliminated variables that have been
 officially eliminated from the system. This is not the case for every implicitly eliminated
 variable. Consider eliminating `z` from `{x + y + z < 0, x - y - z < 0}`. The result is the set
@@ -183,15 +166,17 @@ The computation assumes, but does not enforce, that `elimVar` appears in both `c
 and does not appear in the sum.
 Computing the sum of the two comparisons is easy; the complicated details lie in tracking the
 additional fields of `PComp`.
+
 * The historical set `pcomp.history` of `c1 + c2` is the union of the two historical sets.
 * `vars` is the union of `c1.vars` and `c2.vars`.
 * The effectively eliminated variables of `c1 + c2` are the union of the two effective sets,
   with `elim_var` inserted.
 * The implicitly eliminated variables of `c1 + c2` are those that appear in
   `vars` but not `c.vars` or `effective`.
+
 (Note that the description of the implicitly eliminated variables of `c1 + c2` in the algorithm
-described in Section 6 of https://doi.org/10.1016/B978-0-444-88771-9.50019-2 seems to be wrong:
-that says it should be `(c1.implicit.union c2.implicit).sdiff explicit`.
+described in Section 6 of {url}`https://doi.org/10.1016/B978-0-444-88771-9.50019-2` seems to be wrong:
+that says it should be `(c1.implicit.union' c2.implicit).sdiff explicit`.
 Since the implicitly eliminated sets start off empty for the assumption,
 this formula would leave them always empty.)
 -/
@@ -201,7 +186,7 @@ def PComp.add (c1 c2 : PComp) (elimVar : ℕ) : PComp :=
   let history := c1.history.union c2.history
   let vars := c1.vars.union c2.vars
   let effective := (c1.effective.union c2.effective).insert elimVar
-  let implicit := (vars.sdiff (.ofList c.vars _)).sdiff effective
+  let implicit := (vars.diff (.ofList c.vars _)).diff effective
   ⟨c, src, history, effective, implicit, vars⟩
 
 /--
@@ -225,9 +210,9 @@ instance : ToString PComp :=
   ⟨fun p => toString p.c.coeffs ++ toString p.c.str ++ "0"⟩
 
 /-- A collection of comparisons. -/
-abbrev PCompSet := RBSet PComp PComp.cmp
+abbrev PCompSet := TreeSet PComp PComp.cmp
 
-/-! ### Elimination procedure -/
+/-! ## Elimination procedure -/
 
 /-- If `c1` and `c2` both contain variable `a` with opposite coefficients,
 produces `v1` and `v2` such that `a` has been cancelled in `v1*c1 + v2*c2`. -/
@@ -261,10 +246,11 @@ def elimWithSet (a : ℕ) (p : PComp) (comps : PCompSet) : PCompSet :=
   comps.foldl (fun s pc =>
   match pelimVar p pc a with
   | some pc => if pc.maybeMinimal a then s.insert pc else s
-  | none => s) RBSet.empty
+  | none => s) TreeSet.empty
 
 /--
 The state for the elimination monad.
+
 * `maxVar`: the largest variable index that has not been eliminated.
 * `comps`: a set of comparisons
 
@@ -308,6 +294,7 @@ def update (maxVar : ℕ) (comps : PCompSet) : LinarithM Unit := do
 
 /--
 `splitSetByVarSign a comps` partitions the set `comps` into three parts.
+
 * `pos` contains the elements of `comps` in which `a` has a positive coefficient.
 * `neg` contains the elements of `comps` in which `a` has a negative coefficient.
 * `notPresent` contains the elements of `comps` in which `a` has coefficient 0.
@@ -320,7 +307,7 @@ def splitSetByVarSign (a : ℕ) (comps : PCompSet) : PCompSet × PCompSet × PCo
     if n > 0 then ⟨pos.insert pc, neg, notPresent⟩
     else if n < 0 then ⟨pos, neg.insert pc, notPresent⟩
     else ⟨pos, neg, notPresent.insert pc⟩)
-    ⟨RBSet.empty, RBSet.empty, RBSet.empty⟩
+    ⟨TreeSet.empty, TreeSet.empty, TreeSet.empty⟩
 
 /--
 `elimVarM a` performs one round of Fourier-Motzkin elimination, eliminating the variable `a`
@@ -333,7 +320,9 @@ def elimVarM (a : ℕ) : LinarithM Unit := do
     let ⟨pos, neg, notPresent⟩ := splitSetByVarSign a (← getPCompSet)
     update (vs - 1) (← pos.foldlM (fun s p => do
       Lean.Core.checkSystem decl_name%.toString
-      pure (s.union (elimWithSet a p neg))) notPresent)
+      -- FIXME: `.foldl .insert` should be equivalent to `.union`, but this breaks the test from
+      -- https://github.com/leanprover-community/mathlib4/issues/8875
+      pure ((elimWithSet a p neg).foldl .insert s)) notPresent)
   else
     pure ()
 
@@ -362,4 +351,4 @@ def CertificateOracle.fourierMotzkin : CertificateOracle where
     | (Except.ok _) => failure
     | (Except.error contr) => return contr.src.flatten
 
-end Linarith
+end Mathlib.Tactic.Linarith

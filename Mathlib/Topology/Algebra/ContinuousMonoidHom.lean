@@ -3,11 +3,14 @@ Copyright (c) 2022 Thomas Browning. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Thomas Browning, Nailin Guan
 -/
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Topology.Algebra.Group.Defs
+module
+
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Group.FunLike
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Topology.Algebra.Group.Defs
 
 /-!
-
 # Continuous Monoid Homs
 
 This file defines the space of continuous homomorphisms between two topological groups.
@@ -18,37 +21,43 @@ This file defines the space of continuous homomorphisms between two topological 
 * `ContinuousAddMonoidHom A B`: The continuous additive homomorphisms `A →+ B`.
 -/
 
+@[expose] public section
+
 assert_not_exists ContinuousLinearMap
 assert_not_exists ContinuousLinearEquiv
 
 section
 
-open Function Topology
+open Function
 
 variable (F A B C D E : Type*)
 variable [Monoid A] [Monoid B] [Monoid C] [Monoid D]
 variable [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] [TopologicalSpace D]
 
-/-- The type of continuous additive monoid homomorphisms from `A` to `B`.
+/--
+The type of continuous additive monoid homomorphisms from `A` to `B`.
 
 When possible, instead of parametrizing results over `(f : ContinuousAddMonoidHom A B)`,
 you should parametrize
 over `(F : Type*) [FunLike F A B] [ContinuousMapClass F A B] [AddMonoidHomClass F A B] (f : F)`.
 
 When you extend this structure,
-make sure to extend `ContinuousMapClass` and/or `AddMonoidHomClass`, if needed. -/
+make sure to extend `ContinuousMapClass` and/or `AddMonoidHomClass`, if needed.
+-/
 structure ContinuousAddMonoidHom (A B : Type*) [AddMonoid A] [AddMonoid B] [TopologicalSpace A]
   [TopologicalSpace B] extends A →+ B, C(A, B)
 
-/-- The type of continuous monoid homomorphisms from `A` to `B`.
+/--
+The type of continuous monoid homomorphisms from `A` to `B`.
 
 When possible, instead of parametrizing results over `(f : ContinuousMonoidHom A B)`,
 you should parametrize
 over `(F : Type*) [FunLike F A B] [ContinuousMapClass F A B] [MonoidHomClass F A B] (f : F)`.
 
 When you extend this structure,
-make sure to extend `ContinuousMapClass` and/or `MonoidHomClass`, if needed. -/
-@[to_additive "The type of continuous additive monoid homomorphisms from `A` to `B`."]
+make sure to extend `ContinuousMapClass` and/or `MonoidHomClass`, if needed.
+-/
+@[to_additive]
 structure ContinuousMonoidHom extends A →* B, C(A, B)
 
 /-- Reinterpret a `ContinuousMonoidHom` as a `MonoidHom`. -/
@@ -72,12 +81,12 @@ infixr:25 " →ₜ* " => ContinuousMonoidHom
 
 variable {A B C D E}
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance instFunLike : FunLike (A →ₜ* B) A B where
   coe f := f.toFun
-  coe_injective' f g h := by
-    obtain ⟨⟨⟨ _ , _ ⟩, _⟩, _⟩ := f
-    obtain ⟨⟨⟨ _ , _ ⟩, _⟩, _⟩ := g
+  coe_injective f g h := by
+    obtain ⟨⟨⟨_, _⟩, _⟩, _⟩ := f
+    obtain ⟨⟨⟨_, _⟩, _⟩, _⟩ := g
     congr
 
 @[to_additive]
@@ -93,39 +102,46 @@ instance instContinuousMapClass : ContinuousMapClass (A →ₜ* B) A B where
 lemma coe_toMonoidHom (f : A →ₜ* B) : f.toMonoidHom = f := rfl
 
 @[to_additive (attr := simp)]
-lemma coe_toContinuousMap (f : A →ₜ* B) : f.toContinuousMap = f := rfl
+lemma coe_toContinuousMap (f : A →ₜ* B) : ⇑f.toContinuousMap = f := rfl
+
+@[to_additive]
+lemma toContinuousMap_eq_ofClass (f : A →ₜ* B) : f.toContinuousMap = .ofClass f := rfl
 
 section
 
 variable {F : Type*} [FunLike F A B]
 
 /-- Turn an element of a type `F` satisfying `MonoidHomClass F A B` and `ContinuousMapClass F A B`
-into a`ContinuousMonoidHom`. This is declared as the default coercion from `F` to
-`(A →ₜ* B)`. -/
-@[to_additive (attr := coe) "Turn an element of a type `F` satisfying
-`AddMonoidHomClass F A B` and `ContinuousMapClass F A B` into a`ContinuousAddMonoidHom`.
-This is declared as the default coercion from `F` to `ContinuousAddMonoidHom A B`."]
-def toContinuousMonoidHom [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) : A →ₜ* B :=
-  { MonoidHomClass.toMonoidHom f with }
+into a `ContinuousMonoidHom`. -/
+@[to_additive /-- Turn an element of a type `F` satisfying
+`AddMonoidHomClass F A B` and `ContinuousMapClass F A B` into a `ContinuousAddMonoidHom`. -/]
+protected def ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) : A →ₜ* B :=
+  { MonoidHom.ofClass f with
+    continuous_toFun := by dsimp; fun_prop }
 
-/-- Any type satisfying `MonoidHomClass` and `ContinuousMapClass` can be cast into
-`ContinuousMonoidHom` via `ContinuousMonoidHom.toContinuousMonoidHom`. -/
-@[to_additive "Any type satisfying `AddMonoidHomClass` and `ContinuousMapClass` can be cast into
-`ContinuousAddMonoidHom` via `ContinuousAddMonoidHom.toContinuousAddMonoidHom`."]
-instance [MonoidHomClass F A B] [ContinuousMapClass F A B] : CoeOut F (A →ₜ* B) :=
-  ⟨ContinuousMonoidHom.toContinuousMonoidHom⟩
+@[to_additive (attr := deprecated (since := "2026-11-24"))] alias toContinuousMonoidHom :=
+  ContinuousMonoidHom.ofClass
 
 @[to_additive (attr := simp)]
-lemma coe_coe [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
-    ⇑(f : A →ₜ* B) = f := rfl
+protected lemma coe_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
+    ⇑(ContinuousMonoidHom.ofClass f) = f := rfl
 
-@[to_additive (attr := simp, norm_cast)]
-lemma toMonoidHom_toContinuousMonoidHom [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
-    ((f : A →ₜ* B) : A →* B) = f := rfl
+@[to_additive (attr := deprecated (since := "2026-11-24"))] protected alias coe_coe :=
+  ContinuousMonoidHom.coe_ofClass
 
-@[to_additive (attr := simp, norm_cast)]
-lemma toContinuousMap_toContinuousMonoidHom [MonoidHomClass F A B] [ContinuousMapClass F A B]
-    (f : F) : ((f : A →ₜ* B) : C(A, B)) = f := rfl
+@[to_additive (attr := simp)]
+lemma toMonoidHom_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B] (f : F) :
+    (ContinuousMonoidHom.ofClass f : A →* B) = f := rfl
+
+@[to_additive (attr := deprecated (since := "2026-11-24"))] alias
+    toMonoidHom_toContinuousMonoidHom := toMonoidHom_ofClass
+
+@[to_additive (attr := simp)]
+lemma toContinuousMap_ofClass [MonoidHomClass F A B] [ContinuousMapClass F A B]
+    (f : F) : (ContinuousMonoidHom.ofClass f).toContinuousMap = .ofClass f := rfl
+
+@[to_additive (attr := deprecated (since := "2026-11-24"))] alias
+    toContinuousMap_toContinuousMonoidHom := toContinuousMap_ofClass
 
 end
 
@@ -137,8 +153,12 @@ theorem ext {f g : A →ₜ* B} (h : ∀ x, f x = g x) : f = g :=
 theorem toContinuousMap_injective : Injective (toContinuousMap : _ → C(A, B)) := fun f g h =>
   ext <| by convert DFunLike.ext_iff.1 h
 
+@[to_additive]
+theorem toMonoidHom_injective : Injective (toMonoidHom : _ → A →* B) := fun f g h =>
+  ext <| by convert DFunLike.ext_iff.1 h
+
 /-- Composition of two continuous homomorphisms. -/
-@[to_additive (attr := simps!) "Composition of two continuous homomorphisms."]
+@[to_additive (attr := simps!) /-- Composition of two continuous homomorphisms. -/]
 def comp (g : B →ₜ* C) (f : A →ₜ* B) : A →ₜ* C :=
   ⟨g.toMonoidHom.comp f.toMonoidHom, (map_continuous g).comp (map_continuous f)⟩
 
@@ -146,14 +166,19 @@ def comp (g : B →ₜ* C) (f : A →ₜ* B) : A →ₜ* C :=
 lemma coe_comp (g : ContinuousMonoidHom B C) (f : ContinuousMonoidHom A B) :
     ⇑(g.comp f) = ⇑g ∘ ⇑f := rfl
 
+@[to_additive (attr := simp)]
+lemma toMonoidHom_comp (g : B →ₜ* C) (f : A →ₜ* B) :
+    ((g.comp f : A →ₜ* C) : A →* C) = (g : B →* C).comp (f : A →* B) := rfl
+
 /-- Product of two continuous homomorphisms on the same space. -/
-@[to_additive (attr := simps!) prod "Product of two continuous homomorphisms on the same space."]
+@[to_additive (attr := simps!) prod
+/-- Product of two continuous homomorphisms on the same space. -/]
 def prod (f : A →ₜ* B) (g : A →ₜ* C) : A →ₜ* (B × C) :=
   ⟨f.toMonoidHom.prod g.toMonoidHom, f.continuous_toFun.prodMk g.continuous_toFun⟩
 
 /-- Product of two continuous homomorphisms on different spaces. -/
 @[to_additive (attr := simps!) prodMap
-  "Product of two continuous homomorphisms on different spaces."]
+  /-- Product of two continuous homomorphisms on different spaces. -/]
 def prodMap (f : A →ₜ* C) (g : B →ₜ* D) :
     (A × B) →ₜ* (C × D) :=
   ⟨f.toMonoidHom.prodMap g.toMonoidHom, f.continuous_toFun.prodMap g.continuous_toFun⟩
@@ -161,11 +186,14 @@ def prodMap (f : A →ₜ* C) (g : B →ₜ* D) :
 variable (A B C D E)
 
 /-- The trivial continuous homomorphism. -/
-@[to_additive (attr := simps!) "The trivial continuous homomorphism."]
+@[to_additive /-- The trivial continuous homomorphism. -/]
 instance : One (A →ₜ* B) where
   one := ⟨1, continuous_const⟩
 
-@[to_additive (attr := simp)]
+@[to_additive]
+instance : IsOneApply (A →ₜ* B) where
+
+@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-10-26"))]
 lemma coe_one : ⇑(1 : A →ₜ* B) = 1 :=
   rfl
 
@@ -173,50 +201,52 @@ lemma coe_one : ⇑(1 : A →ₜ* B) = 1 :=
 instance : Inhabited (A →ₜ* B) := ⟨1⟩
 
 /-- The identity continuous homomorphism. -/
-@[to_additive (attr := simps!) "The identity continuous homomorphism."]
+@[to_additive (attr := simps!) /-- The identity continuous homomorphism. -/]
 def id : A →ₜ* A := ⟨.id A, continuous_id⟩
 
 @[to_additive (attr := simp)]
 lemma coe_id : ⇑(ContinuousMonoidHom.id A) = _root_.id :=
   rfl
 
+@[to_additive (attr := simp)]
+lemma toMonoidHom_id : ((ContinuousMonoidHom.id A : A →ₜ* A) : A →* A) = MonoidHom.id A := rfl
+
 /-- The continuous homomorphism given by projection onto the first factor. -/
 @[to_additive (attr := simps!)
-  "The continuous homomorphism given by projection onto the first factor."]
+  /-- The continuous homomorphism given by projection onto the first factor. -/]
 def fst : (A × B) →ₜ* A := ⟨MonoidHom.fst A B, continuous_fst⟩
 
 /-- The continuous homomorphism given by projection onto the second factor. -/
 @[to_additive (attr := simps!)
-  "The continuous homomorphism given by projection onto the second factor."]
+  /-- The continuous homomorphism given by projection onto the second factor. -/]
 def snd : (A × B) →ₜ* B :=
   ⟨MonoidHom.snd A B, continuous_snd⟩
 
 /-- The continuous homomorphism given by inclusion of the first factor. -/
 @[to_additive (attr := simps!)
-  "The continuous homomorphism given by inclusion of the first factor."]
+  /-- The continuous homomorphism given by inclusion of the first factor. -/]
 def inl : A →ₜ* (A × B) :=
   prod (id A) 1
 
 /-- The continuous homomorphism given by inclusion of the second factor. -/
 @[to_additive (attr := simps!)
-  "The continuous homomorphism given by inclusion of the second factor."]
+  /-- The continuous homomorphism given by inclusion of the second factor. -/]
 def inr : B →ₜ* (A × B) :=
   prod 1 (id B)
 
-
 /-- The continuous homomorphism given by the diagonal embedding. -/
-@[to_additive (attr := simps!) "The continuous homomorphism given by the diagonal embedding."]
+@[to_additive (attr := simps!) /-- The continuous homomorphism given by the diagonal embedding. -/]
 def diag : A →ₜ* (A × A) := prod (id A) (id A)
 
 /-- The continuous homomorphism given by swapping components. -/
-@[to_additive (attr := simps!) "The continuous homomorphism given by swapping components."]
+@[to_additive (attr := simps!) /-- The continuous homomorphism given by swapping components. -/]
 def swap : (A × B) →ₜ* (B × A) := prod (snd A B) (fst A B)
 
 section CommMonoid
 variable [CommMonoid E] [TopologicalSpace E] [ContinuousMul E]
 
 /-- The continuous homomorphism given by multiplication. -/
-@[to_additive (attr := simps!) "The continuous homomorphism given by addition."]
+@[to_additive (attr := simps!) /-- The continuous homomorphism given by addition. -/]
 def mul : (E × E) →ₜ* E := ⟨mulMonoidHom, continuous_mul⟩
 
 variable {A B C D E}
@@ -229,8 +259,25 @@ instance : CommMonoid (A →ₜ* E) where
   one_mul f := ext fun x => one_mul (f x)
   mul_one f := ext fun x => mul_one (f x)
 
+@[to_additive]
+instance : IsMulApply (A →ₜ* E) where
+
+@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-10-26"))]
+protected theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a := by
+  rfl
+
+@[to_additive]
+instance : IsPowApply ℕ (A →ₜ* E) where
+  pow_apply f n x := by
+    induction n
+    case zero => simp
+    case succ n ih => rw [pow_succ, pow_succ, mul_apply, ih]
+
+@[to_additive (attr := deprecated pow_apply +typeChanged (since := "2026-10-26"))]
+protected theorem pow_apply (f : A →ₜ* E) (n : ℕ) (a : A) : (f ^ n) a = (f a) ^ n := by simp
+
 /-- Coproduct of two continuous homomorphisms to the same space. -/
-@[to_additive (attr := simps!) "Coproduct of two continuous homomorphisms to the same space."]
+@[to_additive (attr := simps!) /-- Coproduct of two continuous homomorphisms to the same space. -/]
 def coprod (f : ContinuousMonoidHom A E) (g : ContinuousMonoidHom B E) :
     ContinuousMonoidHom (A × B) E :=
   (mul E).comp (f.prodMap g)
@@ -241,7 +288,7 @@ section CommGroup
 
 variable [CommGroup E] [TopologicalSpace E] [IsTopologicalGroup E]
 /-- The continuous homomorphism given by inversion. -/
-@[to_additive (attr := simps!) "The continuous homomorphism given by negation."]
+@[to_additive (attr := simps!) /-- The continuous homomorphism given by negation. -/]
 def inv : ContinuousMonoidHom E E :=
   ⟨invMonoidHom, continuous_inv⟩
 
@@ -253,14 +300,13 @@ instance : CommGroup (ContinuousMonoidHom A E) where
   div f g := .comp ⟨divMonoidHom, continuous_div'⟩ (f.prod g)
   div_eq_mul_inv f g := ext fun x => div_eq_mul_inv (f x) (g x)
 
-end CommGroup
+@[to_additive]
+instance : IsInvApply (A →ₜ* E) where
 
-/-- For `f : F` where `F` is a class of continuous monoid hom, this yields an element
-`ContinuousMonoidHom A B`. -/
-@[to_additive "For `f : F` where `F` is a class of continuous additive monoid hom, this yields
-an element `ContinuousAddMonoidHom A B`."]
-def ofClass (F : Type*) [FunLike F A B] [ContinuousMapClass F A B]
-    [MonoidHomClass F A B] (f : F) : (ContinuousMonoidHom A B) := toContinuousMonoidHom f
+@[to_additive]
+instance : IsDivApply (A →ₜ* E) where
+
+end CommGroup
 
 end ContinuousMonoidHom
 
@@ -269,13 +315,9 @@ end
 section
 
 /-!
-
-# Continuous MulEquiv
+### Continuous MulEquiv
 
 This section defines the space of continuous isomorphisms between two topological groups.
-
-## Main definitions
-
 -/
 
 universe u v
@@ -284,13 +326,12 @@ variable (G : Type u) [TopologicalSpace G] (H : Type v) [TopologicalSpace H]
 
 /-- The structure of two-sided continuous isomorphisms between additive groups.
 Note that both the map and its inverse have to be continuous. -/
-structure ContinuousAddEquiv [Add G] [Add H] extends G ≃+ H , G ≃ₜ H
+structure ContinuousAddEquiv [Add G] [Add H] extends G ≃+ H, G ≃ₜ H
 
 /-- The structure of two-sided continuous isomorphisms between groups.
 Note that both the map and its inverse have to be continuous. -/
-@[to_additive "The structure of two-sided continuous isomorphisms between additive groups.
-Note that both the map and its inverse have to be continuous."]
-structure ContinuousMulEquiv [Mul G] [Mul H] extends G ≃* H , G ≃ₜ H
+@[to_additive]
+structure ContinuousMulEquiv [Mul G] [Mul H] extends G ≃* H, G ≃ₜ H
 
 /-- The homeomorphism induced from a two-sided continuous isomorphism of groups. -/
 add_decl_doc ContinuousMulEquiv.toHomeomorph
@@ -312,7 +353,7 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] [Mul M] [Mul N]
 
 section coe
 
-@[to_additive]
+@[to_additive (attr := macro_inline)]
 instance : EquivLike (M ≃ₜ* N) M N where
   coe f := f.toFun
   inv f := f.invFun
@@ -335,8 +376,8 @@ instance : HomeomorphClass (M ≃ₜ* N) M N where
 
 /-- Two continuous multiplicative isomorphisms agree if they are defined by the
 same underlying function. -/
-@[to_additive (attr := ext)
-  "Two continuous additive isomorphisms agree if they are defined by the same underlying function."]
+@[to_additive (attr := ext) /-- Two continuous additive isomorphisms agree if they are defined by
+the same underlying function. -/]
 theorem ext {f g : M ≃ₜ* N} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
 
@@ -352,19 +393,49 @@ theorem toMulEquiv_eq_coe (f : M ≃ₜ* N) : f.toMulEquiv = f :=
   rfl
 
 @[to_additive]
-theorem toHomeomorph_eq_coe (f : M ≃ₜ* N) : f.toHomeomorph = f :=
+theorem toHomeomorph_eq_ofClass (f : M ≃ₜ* N) : f.toHomeomorph = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-11-24")] alias _root_.ContinuousAddEquiv.toHomeomorph_eq_coe :=
+  ContinuousAddEquiv.toHomeomorph_eq_ofClass
+
+@[to_additive existing, deprecated (since := "2026-11-24")] alias toHomeomorph_eq_coe :=
+  toHomeomorph_eq_ofClass
 
 /-- Makes a continuous multiplicative isomorphism from
 a homeomorphism which preserves multiplication. -/
-@[to_additive "Makes an continuous additive isomorphism from
-a homeomorphism which preserves addition."]
+@[to_additive /-- Makes a continuous additive isomorphism from
+a homeomorphism which preserves addition. -/]
 def mk' (f : M ≃ₜ N) (h : ∀ x y, f (x * y) = f x * f y) : M ≃ₜ* N :=
   ⟨⟨f.toEquiv,h⟩, f.continuous_toFun, f.continuous_invFun⟩
 
 set_option linter.docPrime false in -- This is about `ContinuousMulEquiv.mk'`
 @[simp]
-lemma coe_mk' (f : M ≃ₜ N) (h : ∀ x y, f (x * y) = f x * f y)  : ⇑(mk' f h) = f := rfl
+lemma coe_mk' (f : M ≃ₜ N) (h : ∀ x y, f (x * y) = f x * f y) : ⇑(mk' f h) = f := rfl
+
+section toContinuousMonoidHom
+
+variable {M N : Type*} [Monoid M] [Monoid N] [TopologicalSpace M] [TopologicalSpace N]
+
+/-- Reinterpret a `ContinuousMulEquiv` as a `ContinuousMonoidHom`. -/
+@[to_additive /-- Reinterpret a `ContinuousAddEquiv` as a `ContinuousAddMonoidHom`. -/]
+def toContinuousMonoidHom (e : M ≃ₜ* N) : M →ₜ* N :=
+  { ContinuousMap.ofClass e, MonoidHom.ofClass e with }
+
+@[to_additive (attr := simp)]
+lemma coe_toContinuousMonoidHom (e : M ≃ₜ* N) : ⇑e.toContinuousMonoidHom = e := rfl
+
+@[to_additive]
+lemma toContinuousMonoidHom_injective :
+    Function.Injective (toContinuousMonoidHom : (M ≃ₜ* N) → M →ₜ* N) :=
+  fun _ _ h ↦ by ext; simp [h, ← coe_toContinuousMonoidHom]
+
+@[to_additive (attr := simp)]
+lemma toContinuousMonoidHom_inj {e f : M ≃ₜ* N} :
+    e.toContinuousMonoidHom = f.toContinuousMonoidHom ↔ e = f :=
+  toContinuousMonoidHom_injective.eq_iff
+
+end toContinuousMonoidHom
 
 end coe
 
@@ -393,9 +464,11 @@ section refl
 variable (M)
 
 /-- The identity map is a continuous multiplicative isomorphism. -/
-@[to_additive (attr := refl) "The identity map is a continuous additive isomorphism."]
+@[to_additive (attr := refl) /-- The identity map is a continuous additive isomorphism. -/]
 def refl : M ≃ₜ* M :=
-  { MulEquiv.refl _ with }
+  { MulEquiv.refl _ with
+    continuous_toFun := by dsimp; fun_prop
+    continuous_invFun := by dsimp; fun_prop }
 
 @[to_additive]
 instance : Inhabited (M ≃ₜ* M) := ⟨ContinuousMulEquiv.refl M⟩
@@ -411,18 +484,32 @@ end refl
 section symm
 
 /-- The inverse of a ContinuousMulEquiv. -/
-@[to_additive (attr := symm) "The inverse of a ContinuousAddEquiv."]
+@[to_additive (attr := symm) /-- The inverse of a ContinuousAddEquiv. -/]
 def symm (cme : M ≃ₜ* N) : N ≃ₜ* M :=
   { cme.toMulEquiv.symm with
   continuous_toFun := cme.continuous_invFun
   continuous_invFun := cme.continuous_toFun }
+
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection` -/]
+def Simps.symm_apply [Mul G] [Mul H] (e : G ≃ₜ* H) : H → G :=
+  e.symm
+
 initialize_simps_projections ContinuousMulEquiv (toFun → apply, invFun → symm_apply)
+
+initialize_simps_projections ContinuousAddEquiv (toFun → apply, invFun → symm_apply)
 
 @[to_additive]
 theorem invFun_eq_symm {f : M ≃ₜ* N} : f.invFun = f.symm := rfl
 
 @[to_additive (attr := simp)]
-theorem coe_toHomeomorph_symm (f : M ≃ₜ* N) : (f : M ≃ₜ N).symm = (f.symm : N ≃ₜ M) := rfl
+theorem symm_toHomeomorph (f : M ≃ₜ* N) : f.toHomeomorph.symm = f.symm.toHomeomorph := rfl
+
+@[deprecated (since := "2026-11-24")] alias _root_.ContinuousAddEquiv.coe_toHomeomorph_symm :=
+  ContinuousAddEquiv.symm_toHomeomorph
+
+@[to_additive existing, deprecated (since := "2026-11-24")] alias coe_toHomeomorph_symm :=
+  symm_toHomeomorph
 
 @[to_additive (attr := simp)]
 theorem equivLike_inv_eq_symm (f : M ≃ₜ* N) : EquivLike.inv f = f.symm := rfl
@@ -435,12 +522,14 @@ theorem symm_bijective : Function.Bijective (symm : M ≃ₜ* N → _) :=
   Function.bijective_iff_has_inverse.mpr ⟨_, symm_symm, symm_symm⟩
 
 /-- `e.symm` is a right inverse of `e`, written as `e (e.symm y) = y`. -/
-@[to_additive (attr := simp) "`e.symm` is a right inverse of `e`, written as `e (e.symm y) = y`."]
+@[to_additive (attr := simp)
+/-- `e.symm` is a right inverse of `e`, written as `e (e.symm y) = y`. -/]
 theorem apply_symm_apply (e : M ≃ₜ* N) (y : N) : e (e.symm y) = y :=
   e.toEquiv.apply_symm_apply y
 
 /-- `e.symm` is a left inverse of `e`, written as `e.symm (e y) = y`. -/
-@[to_additive (attr := simp) "`e.symm` is a left inverse of `e`, written as `e.symm (e y) = y`."]
+@[to_additive (attr := simp)
+/-- `e.symm` is a left inverse of `e`, written as `e.symm (e y) = y`. -/]
 theorem symm_apply_apply (e : M ≃ₜ* N) (x : M) : e.symm (e x) = x :=
   e.toEquiv.symm_apply_apply x
 
@@ -453,16 +542,16 @@ theorem self_comp_symm (e : M ≃ₜ* N) : e ∘ e.symm = id :=
   funext e.apply_symm_apply
 
 @[to_additive]
-theorem apply_eq_iff_symm_apply (e : M ≃ₜ* N) {x : M} {y : N} : e x = y ↔ x = e.symm y :=
-  e.toEquiv.apply_eq_iff_eq_symm_apply
-
-@[to_additive]
 theorem symm_apply_eq (e : M ≃ₜ* N) {x y} : e.symm x = y ↔ x = e y :=
   e.toEquiv.symm_apply_eq
 
 @[to_additive]
 theorem eq_symm_apply (e : M ≃ₜ* N) {x y} : y = e.symm x ↔ e y = x :=
   e.toEquiv.eq_symm_apply
+
+@[to_additive (attr := deprecated eq_symm_apply +typeChanged (since := "2026-07-26"))]
+theorem apply_eq_iff_symm_apply (e : M ≃ₜ* N) {x : M} {y : N} : e x = y ↔ x = e.symm y :=
+  e.eq_symm_apply.symm
 
 @[to_additive]
 theorem eq_comp_symm {α : Type*} (e : M ≃ₜ* N) (f : N → α) (g : M → α) :
@@ -491,11 +580,11 @@ section trans
 variable {L : Type*} [Mul L] [TopologicalSpace L]
 
 /-- The composition of two ContinuousMulEquiv. -/
-@[to_additive "The composition of two ContinuousAddEquiv."]
+@[to_additive /-- The composition of two ContinuousAddEquiv. -/]
 def trans (cme1 : M ≃ₜ* N) (cme2 : N ≃ₜ* L) : M ≃ₜ* L where
   __ := cme1.toMulEquiv.trans cme2.toMulEquiv
-  continuous_toFun := by convert Continuous.comp cme2.continuous_toFun cme1.continuous_toFun
-  continuous_invFun := by convert Continuous.comp cme1.continuous_invFun cme2.continuous_invFun
+  continuous_toFun := by convert! Continuous.comp cme2.continuous_toFun cme1.continuous_toFun
+  continuous_invFun := by convert! Continuous.comp cme1.continuous_invFun cme2.continuous_invFun
 
 @[to_additive (attr := simp)]
 theorem coe_trans (e₁ : M ≃ₜ* N) (e₂ : N ≃ₜ* L) : ↑(e₁.trans e₂) = e₂ ∘ e₁ := rfl
@@ -520,16 +609,14 @@ end trans
 section unique
 
 /-- The `MulEquiv` between two monoids with a unique element. -/
-@[to_additive "The `AddEquiv` between two `AddMonoid`s with a unique element."]
+@[to_additive /-- The `AddEquiv` between two `AddMonoid`s with a unique element. -/]
 def ofUnique {M N} [Unique M] [Unique N] [Mul M] [Mul N]
     [TopologicalSpace M] [TopologicalSpace N] : M ≃ₜ* N where
   __ := MulEquiv.ofUnique
-  continuous_toFun := by continuity
-  continuous_invFun := by continuity
 
 /-- There is a unique monoid homomorphism between two monoids with a unique element. -/
-@[to_additive "There is a unique additive monoid homomorphism between two additive monoids with
-  a unique element."]
+@[to_additive /-- There is a unique additive monoid homomorphism between two additive monoids with
+  a unique element. -/]
 instance {M N} [Unique M] [Unique N] [Mul M] [Mul N]
     [TopologicalSpace M] [TopologicalSpace N] : Unique (M ≃ₜ* N) where
   default := ofUnique
@@ -538,6 +625,38 @@ instance {M N} [Unique M] [Unique N] [Mul M] [Mul N]
 end unique
 
 end ContinuousMulEquiv
+
+namespace MulEquiv
+
+variable {G H} [Mul G] [Mul H] (e : G ≃* H) (he : ∀ s, IsOpen (e ⁻¹' s) ↔ IsOpen s)
+include he
+
+/-- A `MulEquiv` that respects open sets is a `ContinuousMulEquiv`. -/
+@[to_additive (attr := simps apply symm_apply)
+/-- An `AddEquiv` that respects open sets is a `ContinuousAddEquiv`. -/]
+def toContinuousMulEquiv : G ≃ₜ* H where
+  toFun := e
+  invFun := e.symm
+  __ := e
+  __ := e.toEquiv.toHomeomorph he
+
+variable {e}
+
+@[to_additive, simp]
+lemma toMulEquiv_toContinuousMulEquiv : (e.toContinuousMulEquiv he : G ≃* H) = e :=
+  rfl
+
+@[to_additive, simp] lemma toHomeomorph_toContinuousMulEquiv :
+    (e.toContinuousMulEquiv he).toHomeomorph = e.toHomeomorph he :=
+  rfl
+
+@[to_additive]
+lemma symm_toContinuousMulEquiv :
+    (e.toContinuousMulEquiv he).symm = e.symm.toContinuousMulEquiv
+      (fun s ↦ by convert (he _).symm; exact (e.preimage_symm_preimage s).symm) :=
+  rfl
+
+end MulEquiv
 
 end
 

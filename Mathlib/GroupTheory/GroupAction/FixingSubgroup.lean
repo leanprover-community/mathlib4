@@ -3,11 +3,12 @@ Copyright (c) 2022 Antoine Chambert-Loir. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antoine Chambert-Loir
 -/
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.GroupTheory.GroupAction.FixedPoints
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.GroupTheory.GroupAction.FixedPoints
 
 /-!
-
 # Fixing submonoid, fixing subgroup of an action
 
 In the presence of an action of a monoid or a group,
@@ -18,26 +19,20 @@ and relates it to the set of fixed points via a Galois connection.
 
 * `fixingSubmonoid M s` : in the presence of `MulAction M α` (with `Monoid M`)
   it is the `Submonoid M` consisting of elements which fix `s : Set α` pointwise.
-
 * `fixingSubmonoid_fixedPoints_gc M α` is the `GaloisConnection`
   that relates `fixingSubmonoid` with `fixedPoints`.
-
 * `fixingSubgroup M s` : in the presence of `MulAction M α` (with `Group M`)
   it is the `Subgroup M` consisting of elements which fix `s : Set α` pointwise.
-
 * `fixingSubgroup_fixedPoints_gc M α` is the `GaloisConnection`
   that relates `fixingSubgroup` with `fixedPoints`.
 
 TODO :
 
 * Maybe other lemmas are useful
-
 * Treat semigroups ?
-
-* add `to_additive` for the various lemmas
-
 -/
 
+@[expose] public section
 
 section Monoid
 
@@ -46,7 +41,7 @@ open MulAction
 variable (M : Type*) {α : Type*} [Monoid M] [MulAction M α]
 
 /-- The submonoid fixing a set under a `MulAction`. -/
-@[to_additive "The additive submonoid fixing a set under an `AddAction`."]
+@[to_additive /-- The additive submonoid fixing a set under an `AddAction`. -/]
 def fixingSubmonoid (s : Set α) : Submonoid M where
   carrier := { ϕ : M | ∀ x : s, ϕ • (x : α) = x }
   one_mem' _ := one_smul _ _
@@ -64,7 +59,7 @@ variable (α)
 theorem fixingSubmonoid_fixedPoints_gc :
     GaloisConnection (OrderDual.toDual ∘ fixingSubmonoid M)
       ((fun P : Submonoid M => fixedPoints P α) ∘ OrderDual.ofDual) :=
-  fun _s _P => ⟨fun h s hs p => h p.2 ⟨s, hs⟩, fun h p hp s => h s.2 ⟨p, hp⟩⟩
+  fun _s _P => ⟨fun h s hs p => h p.property ⟨s, hs⟩, fun h p hp s => h s.property ⟨p, hp⟩⟩
 
 @[to_additive]
 theorem fixingSubmonoid_antitone : Antitone fun s : Set α => fixingSubmonoid M s :=
@@ -107,7 +102,7 @@ open MulAction
 variable (M : Type*) {α : Type*} [Group M] [MulAction M α]
 
 /-- The subgroup fixing a set under a `MulAction`. -/
-@[to_additive "The additive subgroup fixing a set under an `AddAction`."]
+@[to_additive /-- The additive subgroup fixing a set under an `AddAction`. -/]
 def fixingSubgroup (s : Set α) : Subgroup M :=
   { fixingSubmonoid M s with inv_mem' := fun hx z => by rw [inv_smul_eq_iff, hx z] }
 
@@ -132,7 +127,11 @@ variable (α)
 theorem fixingSubgroup_fixedPoints_gc :
     GaloisConnection (OrderDual.toDual ∘ fixingSubgroup M)
       ((fun P : Subgroup M => fixedPoints P α) ∘ OrderDual.ofDual) :=
-  fun _s _P => ⟨fun h s hs p => h p.2 ⟨s, hs⟩, fun h p hp s => h s.2 ⟨p, hp⟩⟩
+  fun _s _P => ⟨fun h s hs p => h p.property ⟨s, hs⟩, fun h p hp s => h s.property ⟨p, hp⟩⟩
+
+@[to_additive (attr := simp)]
+lemma fixingSubgroup_empty : fixingSubgroup M (∅ : Set α) = ⊤ :=
+  GaloisConnection.l_bot (fixingSubgroup_fixedPoints_gc M α)
 
 @[to_additive]
 theorem fixingSubgroup_antitone : Antitone (fixingSubgroup M : Set α → Subgroup M) :=
@@ -166,7 +165,7 @@ theorem fixedPoints_subgroup_iSup {ι : Sort*} {P : ι → Subgroup M} :
     fixedPoints (↥(iSup P)) α = ⋂ i, fixedPoints (P i) α :=
   (fixingSubgroup_fixedPoints_gc M α).u_iInf
 
-/-- The orbit of the fixing subgroup of `sᶜ` (ie. the moving subgroup of `s`) is a subset of `s` -/
+/-- The orbit of the fixing subgroup of `sᶜ` (i.e. the moving subgroup of `s`) is a subset of `s` -/
 @[to_additive]
 theorem orbit_fixingSubgroup_compl_subset {s : Set α} {a : α} (a_in_s : a ∈ s) :
     MulAction.orbit (fixingSubgroup M sᶜ) a ⊆ s := by

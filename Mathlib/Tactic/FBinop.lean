@@ -3,9 +3,11 @@ Copyright (c) 2023 Kyle Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kyle Miller
 -/
-import Lean.Elab.App
-import Lean.Elab.BuiltinNotation
-import Mathlib.Tactic.ToExpr
+module
+
+public meta import Lean.Elab.App
+public meta import Lean.Elab.BuiltinNotation
+public import Mathlib.Tactic.ToExpr
 
 /-! # Elaborator for functorial binary operators
 
@@ -16,6 +18,7 @@ While `binop%` tries to solve for a single minimal type, `fbinop%` tries to solv
 the parameterized problem of solving for a single minimal "functor."
 
 The code is drawn from the Lean 4 core `binop%` elaborator. Two simplifications made were
+
 1. It is assumed that every `f` has a "homogeneous" instance
    (think `Set.prod : Set α → Set β → Set (α × β)`).
 2. It is assumed that there are no "non-homogeneous" default instances.
@@ -26,6 +29,8 @@ with `S _`, which can help certain elaboration problems proceed (like for `{a,b,
 
 The main goal is to support generic set product notation and have it elaborate in a convenient way.
 -/
+
+public meta section
 
 namespace FBinopElab
 open Lean Elab Term Meta
@@ -56,8 +61,8 @@ where
   go (s : Syntax) : TermElabM Tree := do
     match s with
     | `(fbinop% $f $lhs $rhs) => processBinOp s f lhs rhs
-    | `(($e)) =>
-      if hasCDot e then
+    | `(($h:hygieneInfo $e)) =>
+      if hasCDot e h.getHygieneInfo then
         processLeaf s
       else
         go e

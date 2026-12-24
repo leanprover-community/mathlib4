@@ -3,9 +3,10 @@ Copyright (c) 2024 Eric Wieser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Wieser
 -/
+module
 
-import Mathlib.Init
-import Qq.Macro
+public meta import Qq.Macro
+public import Mathlib.Init
 
 /-!
 # The `eval%` term elaborator
@@ -14,6 +15,7 @@ This file provides the `eval% x` term elaborator, which evaluates the constant `
 in the interpreter, and interpolates it into the expression.
 -/
 
+public meta section
 
 open Qq Lean Elab Term
 
@@ -23,7 +25,7 @@ namespace Mathlib.Meta
 `eval% x` evaluates the term `x : X` in the interpreter, and then injects the resulting expression.
 
 As an example:
-```lean
+```lean +warning
 example : 2^10 = eval% 2^10 := by
   -- goal is `2^10 = 1024`
   sorry

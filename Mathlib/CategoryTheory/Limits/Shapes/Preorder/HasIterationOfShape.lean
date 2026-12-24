@@ -3,11 +3,13 @@ Copyright (c) 2024 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Basic
+public import Mathlib.Order.Interval.Set.InitialSeg
+public import Mathlib.Order.SuccPred.Limit
+
 import Mathlib.CategoryTheory.Limits.Comma
-import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Basic
-import Mathlib.Order.SuccPred.Limit
-import Mathlib.Order.Interval.Set.InitialSeg
 
 /-!
 # An assumption for constructions by transfinite induction
@@ -15,8 +17,9 @@ import Mathlib.Order.Interval.Set.InitialSeg
 In this file, we introduce the typeclass `HasIterationOfShape J C` which is
 an assumption in order to do constructions by transfinite induction indexed by
 a well-ordered type `J` in a category `C` (see `CategoryTheory.SmallObject`).
-
 -/
+
+public section
 
 universe w v v' u u'
 
@@ -94,10 +97,8 @@ lemma hasIterationOfShape_of_initialSeg {α : Type*} [LinearOrder α]
     HasIterationOfShape α C where
   hasColimitsOfShape := hasColimitsOfShape_of_initialSeg C h
   hasColimitsOfShape_of_isSuccLimit j hj := by
-    have : Nonempty (Set.Iio j) := by
-      obtain ⟨a, ha⟩ := not_isMin_iff.1 hj.1
-      exact ⟨⟨a, ha⟩⟩
-    exact hasColimitsOfShape_of_initialSeg  _
+    have := hj.nonempty_Iio.to_subtype
+    exact hasColimitsOfShape_of_initialSeg _
       (InitialSeg.trans (Set.principalSegIio j) h)
 
 instance (j : J) : HasIterationOfShape (Set.Iic j) C :=

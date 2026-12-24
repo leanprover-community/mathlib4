@@ -3,8 +3,11 @@ Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
 -/
+module
 
-import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.Defs
+
+import Mathlib.Algebra.HierarchyDesign
 
 /-!
 # Minimal Axioms for a Group
@@ -18,8 +21,9 @@ equalities.
   `∀ a, a⁻¹ * a = 1` and associativity.
 * `Group.ofRightAxioms`: Define a group structure on a Type by proving `∀ a, a * 1 = a` and
   `∀ a, a * a⁻¹ = 1` and associativity.
-
 -/
+
+public section
 
 assert_not_exists MonoidWithZero DenselyOrdered
 
@@ -28,12 +32,12 @@ universe u
 /-- Define a `Group` structure on a Type by proving `∀ a, 1 * a = a` and
 `∀ a, a⁻¹ * a = 1`.
 Note that this uses the default definitions for `npow`, `zpow` and `div`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
-"Define an `AddGroup` structure on a Type by proving `∀ a, 0 + a = a` and
+/-- Define an `AddGroup` structure on a Type by proving `∀ a, 0 + a = a` and
 `∀ a, -a + a = 0`.
 Note that this uses the default definitions for `nsmul`, `zsmul` and `sub`.
-See note [reducible non-instances]."]
+See {library_note}`reducible non-instances`. -/]
 abbrev Group.ofLeftAxioms {G : Type u} [Mul G] [Inv G] [One G]
     (assoc : ∀ a b c : G, (a * b) * c = a * (b * c))
     (one_mul : ∀ a : G, 1 * a = a)
@@ -55,12 +59,12 @@ abbrev Group.ofLeftAxioms {G : Type u} [Mul G] [Inv G] [One G]
 /-- Define a `Group` structure on a Type by proving `∀ a, a * 1 = a` and
 `∀ a, a * a⁻¹ = 1`.
 Note that this uses the default definitions for `npow`, `zpow` and `div`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive
-"Define an `AddGroup` structure on a Type by proving `∀ a, a + 0 = a` and
+/-- Define an `AddGroup` structure on a Type by proving `∀ a, a + 0 = a` and
 `∀ a, a + -a = 0`.
 Note that this uses the default definitions for `nsmul`, `zsmul` and `sub`.
-See note [reducible non-instances]."]
+See {library_note}`reducible non-instances`. -/]
 abbrev Group.ofRightAxioms {G : Type u} [Mul G] [Inv G] [One G]
     (assoc : ∀ a b c : G, (a * b) * c = a * (b * c))
     (mul_one : ∀ a : G, a * 1 = a)

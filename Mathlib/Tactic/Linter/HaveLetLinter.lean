@@ -3,28 +3,32 @@ Copyright (c) 2024 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Damiano Testa
 -/
+module
 
-import Mathlib.Init
-import Lean.Elab.Command
-import Lean.Server.InfoUtils
-import Mathlib.Tactic.DeclarationNames
+public meta import Lean.Elab.Command
+public meta import Lean.Elab.InfoTree.Util
+public import Mathlib.Init
 
 /-!
-#  The `have` vs `let` linter
+# The `have` vs `let` linter
 
 The `have` vs `let` linter flags uses of `have` to introduce a hypothesis whose Type is not `Prop`.
 
 The option for this linter is a natural number, but really there are only 3 settings:
+
 * `0` -- inactive;
 * `1` -- active only on noisy declarations;
 * `2` or more -- always active.
 
 TODO:
+
 * Also lint `let` vs `have`.
 * `haveI` may need to change to `let/letI`?
 * `replace`, `classical!`, `classical`, `tauto` internally use `have`:
   should the linter act on them as well?
 -/
+
+meta section
 
 open Lean Elab Command Meta
 
@@ -33,13 +37,14 @@ namespace Mathlib.Linter
 /-- The `have` vs `let` linter emits a warning on `have`s introducing a hypothesis whose
 Type is not `Prop`.
 There are three settings:
+
 * `0` -- inactive;
 * `1` -- active only on noisy declarations;
 * `2` or more -- always active.
 
 The default value is `1`.
 -/
-register_option linter.haveLet : Nat := {
+public register_option linter.haveLet : Nat := {
   defValue := 0
   descr := "enable the `have` vs `let` linter:\n\
             * 0 -- inactive;\n\
@@ -51,7 +56,7 @@ namespace haveLet
 
 /-- find the `have` syntax. -/
 def isHave? : Syntax → Bool
-  | .node _ ``Lean.Parser.Tactic.tacticHave_ _ => true
+  | .node _ ``Lean.Parser.Tactic.tacticHave__ _ => true
   | _ => false
 
 end haveLet
@@ -60,13 +65,8 @@ end Mathlib.Linter
 
 namespace Mathlib.Linter.haveLet
 
-/-- a monadic version of `Lean.Elab.InfoTree.foldInfo`.
-Used to infer types inside a `CommandElabM`. -/
-def InfoTree.foldInfoM {α m} [Monad m] (f : ContextInfo → Info → α → m α) (init : α) :
-    InfoTree → m α :=
-  InfoTree.foldInfo (fun ctx i ma => do f ctx i (← ma)) (pure init)
-
-/-- given a `ContextInfo`, a `LocalContext` and an `Array` of `Expr`essions `es` with a `Name`,
+/--
+given a `ContextInfo`, a `LocalContext` and an `Array` of `Expr`essions `es` with a `Name`,
 `toFormat_propTypes` creates a `MetaM` context, and returns an array of
 the pretty-printed `Format` of `e`, together with the (unchanged) name
 for each `Expr`ession `e` in `es` whose type is a `Prop`.
@@ -74,7 +74,8 @@ for each `Expr`ession `e` in `es` whose type is a `Prop`.
 Concretely, `toFormat_propTypes` runs `inferType` in `CommandElabM`.
 This is the kind of monadic lift that `nonPropHaves` uses to decide whether the Type of a `have`
 is in `Prop` or not.
-The output `Format` is just so that the linter displays a better message. -/
+The output `Format` is just so that the linter displays a better message.
+-/
 def toFormat_propTypes (ctx : ContextInfo) (lc : LocalContext) (es : Array (Expr × Name)) :
     CommandElabM (Array (Format × Name)) := do
   ctx.runMetaM lc do
@@ -84,9 +85,9 @@ def toFormat_propTypes (ctx : ContextInfo) (lc : LocalContext) (es : Array (Expr
 
 /-- returns the `have` syntax whose corresponding hypothesis does not have Type `Prop` and
 also a `Format`ted version of the corresponding Type. -/
-partial
+public partial
 def nonPropHaves : InfoTree → CommandElabM (Array (Syntax × Format)) :=
-  InfoTree.foldInfoM (init := #[]) fun ctx info args => return args ++ (← do
+  InfoTree.foldInfoM (init := #[]) fun ctx info args => return args ++ (← (do
     let .ofTacticInfo i := info | return #[]
     let stx := i.stx
     let .original .. := stx.getHeadInfo | return #[]
@@ -107,7 +108,7 @@ def nonPropHaves : InfoTree → CommandElabM (Array (Syntax × Format)) :=
     -- Now, we get the `MetaM` state up and running to find the types of each entry of `newDecls`.
     -- For each entry which is a `Type`, we print a warning on `have`.
     let fmts ← toFormat_propTypes ctx lc (newDecls.map (fun e ↦ (e.type, e.userName))).toArray
-    return fmts.map fun (fmt, na) ↦ (stx, f!"{na} : {fmt}"))
+    return fmts.map fun (fmt, na) ↦ (stx, f!"{na} : {fmt}")))
 
 /-- The main implementation of the `have` vs `let` linter. -/
 def haveLetLinter : Linter where run := withSetOptionIn fun _stx => do

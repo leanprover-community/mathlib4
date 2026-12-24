@@ -3,10 +3,10 @@ Copyright (c) 2025 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Merten
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+module
+
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
 /-!
 # Universally open morphism
@@ -16,8 +16,9 @@ for all base change `Y' ⟶ Y`.
 
 We show that being universally open is local at the target, and is stable under compositions and
 base changes.
-
 -/
+
+public section
 
 noncomputable section
 
@@ -36,32 +37,39 @@ along any morphism `Y' ⟶ Y` is (topologically) an open map.
 -/
 @[mk_iff]
 class UniversallyOpen (f : X ⟶ Y) : Prop where
-  out : universally (topologically @IsOpenMap) f
+  universally_isOpenMap : universally (topologically @IsOpenMap) f
 
-lemma Scheme.Hom.isOpenMap {X Y : Scheme} (f : X.Hom Y) [UniversallyOpen f] :
-    IsOpenMap f.base := UniversallyOpen.out _ _ _ IsPullback.of_id_snd
+/-- The morphism property `UniversallyOpen`. -/
+abbrev universallyOpen : MorphismProperty Scheme.{u} := @UniversallyOpen
+
+@[simp]
+lemma universallyOpen_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    universallyOpen f ↔ UniversallyOpen f := Iff.rfl
+
+lemma Scheme.Hom.isOpenMap {X Y : Scheme} (f : X ⟶ Y) [UniversallyOpen f] :
+    IsOpenMap f := UniversallyOpen.universally_isOpenMap _ _ _ IsPullback.of_id_snd
 
 namespace UniversallyOpen
 
-theorem eq : @UniversallyOpen = universally (topologically @IsOpenMap) := by
-  ext X Y f; rw [universallyOpen_iff]
+theorem eq : universallyOpen = universally (topologically @IsOpenMap) := by
+  ext X Y f; rw [universallyOpen_apply, universallyOpen_iff]
 
 instance (priority := 900) [IsOpenImmersion f] : UniversallyOpen f := by
-  rw [eq]
+  rw [← universallyOpen_apply, eq]
   intro X' Y' i₁ i₂ f' hf
   have hf' : IsOpenImmersion f' := MorphismProperty.of_isPullback hf.flip inferInstance
   exact f'.isOpenEmbedding.isOpenMap
 
-instance : RespectsIso @UniversallyOpen :=
+instance : RespectsIso universallyOpen :=
   eq.symm ▸ inferInstance
 
-instance : IsStableUnderBaseChange @UniversallyOpen :=
+instance : IsStableUnderBaseChange universallyOpen :=
   eq.symm ▸ inferInstance
 
 instance : IsStableUnderComposition (topologically @IsOpenMap) where
-  comp_mem f g hf hg := IsOpenMap.comp (f := f.base) (g := g.base) hg hf
+  comp_mem f g hf hg := IsOpenMap.comp (f := f) (g := g) hg hf
 
-instance : IsStableUnderComposition @UniversallyOpen := by
+instance : IsStableUnderComposition universallyOpen := by
   rw [eq]
   infer_instance
 
@@ -69,73 +77,100 @@ instance {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hf : UniversallyOpen f] [hg : UniversallyOpen g] : UniversallyOpen (f ≫ g) :=
   comp_mem _ _ _ hf hg
 
-instance : MorphismProperty.IsMultiplicative @UniversallyOpen where
+instance : MorphismProperty.IsMultiplicative universallyOpen where
   id_mem _ := inferInstance
 
 instance fst {X Y Z : Scheme} (f : X ⟶ Z) (g : Y ⟶ Z) [hg : UniversallyOpen g] :
     UniversallyOpen (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g hg
+  universallyOpen.pullback_fst f g hg
 
 instance snd {X Y Z : Scheme} (f : X ⟶ Z) (g : Y ⟶ Z) [hf : UniversallyOpen f] :
     UniversallyOpen (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g hf
+  universallyOpen.pullback_snd f g hf
 
-instance : IsLocalAtTarget @UniversallyOpen := by
+instance : IsZariskiLocalAtTarget universallyOpen := by
   rw [eq]
-  apply universally_isLocalAtTarget
+  apply universally_isZariskiLocalAtTarget
   intro X Y f ι U hU H
   simp_rw [topologically, morphismRestrict_base] at H
   exact hU.isOpenMap_iff_restrictPreimage.mpr H
 
-instance : IsLocalAtSource @UniversallyOpen := by
+instance : IsZariskiLocalAtSource universallyOpen := by
   rw [eq]
-  exact universally_isLocalAtSource _
+  exact universally_isZariskiLocalAtSource _
 
 end UniversallyOpen
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- A generalizing morphism, locally of finite presentation is open. -/
 @[stacks 01U1]
 lemma isOpenMap_of_generalizingMap [LocallyOfFinitePresentation f]
-    (hf : GeneralizingMap f.base) : IsOpenMap f.base := by
-  show topologically IsOpenMap f
+    (hf : GeneralizingMap f) : IsOpenMap f := by
+  change topologically IsOpenMap f
   wlog hY : ∃ R, Y = Spec R
-  · rw [IsLocalAtTarget.iff_of_openCover (P := topologically IsOpenMap) Y.affineCover]
+  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := topologically IsOpenMap) Y.affineCover]
     intro i
     dsimp only [Scheme.Cover.pullbackHom]
     refine this _ ?_ ⟨_, rfl⟩
-    exact IsLocalAtTarget.of_isPullback (P := topologically GeneralizingMap)
-      (iY := Y.affineCover.map i) (IsPullback.of_hasPullback ..) hf
+    exact IsZariskiLocalAtTarget.of_isPullback (P := topologically GeneralizingMap)
+      (iY := Y.affineCover.f i) (IsPullback.of_hasPullback ..) hf
   obtain ⟨R, rfl⟩ := hY
   wlog hX : ∃ S, X = Spec S
-  · rw [IsLocalAtSource.iff_of_openCover (P := topologically IsOpenMap) X.affineCover]
+  · rw [IsZariskiLocalAtSource.iff_of_openCover (P := topologically IsOpenMap) X.affineCover]
     intro i
     refine this f _ _ ?_ ⟨_, rfl⟩
-    exact IsLocalAtSource.comp (P := topologically GeneralizingMap) hf _
+    exact IsZariskiLocalAtSource.comp (P := topologically GeneralizingMap) hf _
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
   algebraize [φ.hom]
-  convert PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation
+  convert! PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation
   · rwa [Algebra.HasGoingDown.iff_generalizingMap_primeSpectrumComap]
-  · apply (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mp inferInstance
+  · apply (HasRingHomProperty.Spec_iff (P := locallyOfFinitePresentation)).mp inferInstance
 
 /-- Any flat morphism is generalizing. -/
-lemma Flat.generalizingMap [Flat f] : GeneralizingMap f.base := by
-  have := HasRingHomProperty.of_isLocalAtSource_of_isLocalAtTarget.{u}
+lemma Flat.generalizingMap [Flat f] : GeneralizingMap f := by
+  have := HasRingHomProperty.of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget.{u}
     (topologically GeneralizingMap)
-  show topologically GeneralizingMap f
+  change topologically GeneralizingMap f
   rw [HasRingHomProperty.iff_appLE (P := topologically GeneralizingMap)]
   intro U V e
   algebraize [(f.appLE U V e).hom]
   apply Algebra.HasGoingDown.iff_generalizingMap_primeSpectrumComap.mp
   convert Algebra.HasGoingDown.of_flat
-  exact HasRingHomProperty.appLE @Flat f ‹_› U V e
+  exact HasRingHomProperty.appLE flat f ‹_› U V e
 
 /-- A flat morphism, locally of finite presentation is universally open. -/
 @[stacks 01UA]
 instance (priority := low) UniversallyOpen.of_flat [Flat f] [LocallyOfFinitePresentation f] :
     UniversallyOpen f :=
   ⟨universally_mk' _ _ fun _ _ ↦ isOpenMap_of_generalizingMap _ (Flat.generalizingMap _)⟩
+
+nonrec instance (priority := low) [IsIntegral Y] [Subsingleton Y] :
+    UniversallyOpen f := by
+  wlog hX : ∃ S, X = Spec S generalizing X
+  · refine (IsZariskiLocalAtSource.iff_of_openCover X.affineCover).mpr fun i ↦ this _ ⟨_, rfl⟩
+  obtain ⟨S, rfl⟩ := hX
+  wlog hY : ∃ K, Y = Spec K ∧ IsField K generalizing Y
+  · have inst : Subsingleton (Spec Γ(Y, ⊤)) := Y.isoSpec.inv.homeomorph.subsingleton
+    exact (MorphismProperty.cancel_right_of_respectsIso _ _ Y.isoSpec.hom).mp
+      (this _ ⟨_, rfl, isField_of_isIntegral_of_subsingleton _⟩)
+  obtain ⟨K, rfl, hK⟩ := hY
+  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  refine ⟨universally_mk' _ _ fun {T} g _ ↦ ?_⟩
+  wlog hT : ∃ R, T = Spec R generalizing T
+  · refine (IsZariskiLocalAtTarget.iff_of_openCover T.affineCover).mpr fun i ↦ ?_
+    refine (MorphismProperty.cancel_left_of_respectsIso _
+      ((pullbackRightPullbackFstIso ..).inv ≫ (pullbackSymmetry ..).hom) _).mp ?_
+    simpa [Scheme.Cover.pullbackHom] using! this _ _ ⟨_, rfl⟩
+  obtain ⟨R, rfl⟩ := hT
+  obtain ⟨ψ, rfl⟩ := Spec.map_surjective g
+  algebraize [φ.hom, ψ.hom]
+  refine (MorphismProperty.cancel_left_of_respectsIso _ (pullbackSpecIso K R S).inv _).mp ?_
+  convert_to! topologically _ (Spec.map <| CommRingCat.ofHom (algebraMap R (TensorProduct K R S)))
+  · exact pullbackSpecIso_inv_fst ..
+  let := hK.toField
+  exact PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field
 
 end AlgebraicGeometry

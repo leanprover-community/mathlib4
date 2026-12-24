@@ -3,8 +3,10 @@ Copyright (c) 2022 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel
 -/
-import Mathlib.MeasureTheory.Covering.DensityTheorem
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.MeasureTheory.Covering.DensityTheorem
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Covering theorems for Lebesgue measure in one dimension
@@ -14,6 +16,7 @@ in `DensityTheorem.lean`. In this file, we expand the API for this theory in one
 by showing that intervals belong to the relevant Vitali family.
 -/
 
+public section
 
 open Set MeasureTheory IsUnifLocDoublingMeasure Filter
 

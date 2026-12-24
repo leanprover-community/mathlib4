@@ -3,9 +3,11 @@ Copyright (c) 2021 Gabriel Ebner. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gabriel Ebner
 -/
-import Mathlib.Data.Subtype
+module
+
+public import Mathlib.Util.TermReduce
+
 import Mathlib.Tactic.Eqns
-import Mathlib.Util.TermReduce
 
 /-!
 # Irreducible definitions
@@ -25,8 +27,9 @@ irreducible_def frobnicate (a b : Nat) :=
 example : frobnicate a 0 = a := by
   simp [frobnicate_def]
 ```
-
 -/
+
+public meta section
 
 namespace Lean.Elab.Command
 
@@ -42,7 +45,7 @@ local elab "eta_helper " t:term : term => do
     let lhs := (mkAppN lhs xs).headBeta
     mkForallFVars xs <|← mkEq lhs rhs
 
-/-- `val_proj x` elabs to the *primitive projection* `@x.val`. -/
+/-- `val_proj x` elabs to the _primitive projection_ `@x.val`. -/
 local elab "val_proj " e:term : term => do
   let e ← elabTerm (← `(($e : Subtype _))) none
   return mkProj ``Subtype 0 e
@@ -67,6 +70,7 @@ Introduces an irreducible definition.
 a constant `foo : Nat` as well as
 a theorem `foo_def : foo = 42`.
 -/
+@[deprecated "use `@[no_expose] def` instead" (since := "2026-11-23")]
 elab mods:declModifiers "irreducible_def" n_id:declId n_def:(irredDefLemma)?
     declSig:ppIndent(optDeclSig) val:declVal :
     command => do
@@ -82,10 +86,9 @@ elab mods:declModifiers "irreducible_def" n_id:declId n_def:(irredDefLemma)?
       { scopes with name := scopes.name.appendAfter "_def" }
   let `(Parser.Command.declModifiersF|
       $[$doc:docComment]? $[@[$attrs,*]]?
-      $[$vis]? $[$nc:noncomputable]? $[$uns:unsafe]?) := mods
+      $[$vis]? $[$prot:protected]? $[$nc:noncomputable]? $[$uns:unsafe]?) := mods
     | throwError "unsupported modifiers {format mods}"
   let attrs := attrs.getD {}
-  let prot := vis.filter (· matches `(Parser.Command.visibility| protected))
   let priv := vis.filter (· matches `(Parser.Command.visibility| private))
   elabCommand <|<- `(stop_at_first_error
     $[$nc:noncomputable]? $[$uns]? def definition$[.{$us,*}]? $declSig:optDeclSig $val

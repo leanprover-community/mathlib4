@@ -1,17 +1,22 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
+module
+
+public import Mathlib.CategoryTheory.Limits.Filtered
+
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-import Mathlib.CategoryTheory.Limits.Filtered
 
 /-!
 # Functor categories have filtered colimits when the target category does
 
-These declarations cannot be in the file `Mathlib.CategoryTheory.Limits.FunctorCategory` because
-that file shouldn't import `Mathlib.CategoryTheory.Limits.Filtered`.
+These declarations cannot be in `Mathlib/CategoryTheory/Limits/FunctorCategory/Basic.lean` because
+that file shouldn't import `Mathlib/CategoryTheory/Limits/Filtered.lean`.
 -/
+
+public section
 
 universe w' w v₁ v₂ u₁ u₂
 

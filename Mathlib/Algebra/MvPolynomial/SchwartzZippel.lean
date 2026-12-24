@@ -3,10 +3,12 @@ Copyright (c) 2023 Bolton Bailey. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bolton Bailey, Yaël Dillies, Andrew Yang
 -/
+module
+
+public import Mathlib.Algebra.MvPolynomial.Variables
+
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.Variables
-import Mathlib.Algebra.Order.Group.Finset
 import Mathlib.Algebra.Order.GroupWithZero.Finset
 import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.Algebra.Polynomial.Roots
@@ -27,13 +29,13 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## Main results
 
-- `MvPolynomial.schwartz_zippel_sup_sum`:
+* `MvPolynomial.schwartz_zippel_sup_sum`:
   Sharper version of Schwartz-Zippel for a dependent product of sets `S i`, with the RHS being
   the supremum of `∑ i, degᵢ s / #(S i)` ranging over monomials `s` of the polynomial.
-- `MvPolynomial.schwartz_zippel_sum_degreeOf`:
+* `MvPolynomial.schwartz_zippel_sum_degreeOf`:
   Schwartz-Zippel for a dependent product of sets `S i`,
   with the RHS being the sum of `degᵢ p / #(S i)`.
-- `MvPolynomial.schwartz_zippel_totalDegree`:
+* `MvPolynomial.schwartz_zippel_totalDegree`:
   Nondependent version of `schwartz_zippel_sup_sum`, with the RHS being `p.totalDegree / #S`.
 
 ## TODO
@@ -45,10 +47,14 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## References
 
-* [demillo_lipton_1978]
-* [schwartz_1980]
-* [zippel_1979]
+* {cite "demillo_lipton_1978"}[R. A. DeMillo, R. J. Lipton,
+  _A probabilistic remark on algebraic program testing_]
+* {cite "schwartz_1980"}[J. T. Schwartz,
+  _Fast probabilistic algorithms for verification of polynomial identities_]
+* {cite "zippel_1979"}[R. Zippel, _Probabilistic algorithms for sparse polynomials_]
 -/
+
+public section
 
 open Fin Finset Fintype
 
@@ -60,7 +66,7 @@ variable {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
 -- A user should be able to provide `hp` as a named argument
 -- regardless of whether one has used pattern-matching or induction to prove the lemma.
 set_option linter.unusedVariables false in
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from a product of finite subsets `S i` of the integral
@@ -100,7 +106,7 @@ lemma schwartz_zippel_sup_sum :
         calc
           #{x ∈ S ^^ (n + 1) | eval x p = 0 ∧ eval (tail x) pₖ = 0} / ∏ i, (#(S i) : ℚ≥0)
             ≤ #{x ∈ S ^^ (n + 1) | eval (tail x) pₖ = 0} / ∏ i, (#(S i) : ℚ≥0) := by
-            gcongr; exact fun x hx ↦ hx.2
+            gcongr with x; exact And.right
           _ = #(S 0) * #{xₜ ∈ tail S ^^ n | eval xₜ pₖ = 0}
               / (#(S 0) * (∏ i, #(S (.succ i)) : ℚ≥0)) := by
             rw [card_consEquiv_filter_piFinset S fun x ↦ eval x pₖ = 0, prod_univ_succ, tail_def]
@@ -127,7 +133,7 @@ lemma schwartz_zippel_sup_sum :
                 {x₀ ∈ S 0 | eval (cons x₀ xₜ) p = 0}) := by
             rw [← filter_filter, filter_piFinset_eq_map_consEquiv S (fun r ↦ eval r pₖ ≠ 0),
               filter_map, card_map, product_eq_biUnion_right, filter_biUnion]
-            simp [Function.comp_def, filter_image, filter_filter]
+            simp [filter_image]
             rfl
           _ ≤ ∑ xₜ ∈ tail S ^^ n with eval xₜ pₖ ≠ 0,
                 #(image (fun x₀ ↦ (x₀, xₜ)) {x₀ ∈ S 0 | eval (cons x₀ xₜ) p = 0}) :=
@@ -154,7 +160,7 @@ lemma schwartz_zippel_sup_sum :
           _ ≤ p.degreeOf 0 := by
             have :
               (ofLex (AddMonoidAlgebra.supDegree toLex p'.leadingCoeff)).cons k ∈ p.support := by
-              rwa [← support_coeff_finSuccEquiv, mem_support_iff, ← hp', hk,
+              rwa [← mem_support_coeff_finSuccEquiv, mem_support_iff, ← hp', hk,
                 ← Polynomial.leadingCoeff, ← hpₖ, ← leadingCoeff_toLex,
                 AddMonoidAlgebra.leadingCoeff_ne_zero toLex.injective]
             simpa using monomial_le_degreeOf 0 this
@@ -165,9 +171,9 @@ lemma schwartz_zippel_sup_sum :
       rw [Fin.sum_univ_succ, add_comm]
       dsimp
       gcongr
-      simp [k, natDegree_finSuccEquiv, p']
+      simp [natDegree_finSuccEquiv, p']
 
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from a product of finite subsets `S i` of the integral
@@ -180,7 +186,7 @@ lemma schwartz_zippel_sum_degreeOf {n} {p : MvPolynomial (Fin n) R} (hp : p ≠ 
     _ ≤ ∑ i, (p.degreeOf i / #(S i) : ℚ≥0) := Finset.sup_le fun s hs ↦ by
       gcongr with i; exact monomial_le_degreeOf i hs
 
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from some finite subset `S` of the integral domain is
@@ -193,9 +199,8 @@ lemma schwartz_zippel_totalDegree {n} {p : MvPolynomial (Fin n) R} (hp : p ≠ 0
     _ = p.totalDegree / #S := by
       obtain rfl | hs := S.eq_empty_or_nonempty
       · simp
-        simp only [← _root_.bot_eq_zero, sup_bot]
       simp_rw [totalDegree, Nat.cast_finsetSup]
-      rw [sup_div₀ (ha := show 0 < (#S : ℚ≥0) by positivity)]
+      rw [sup_div₀ (by positivity)]
       simp [← sum_div, Finsupp.sum_fintype]
 
 end MvPolynomial

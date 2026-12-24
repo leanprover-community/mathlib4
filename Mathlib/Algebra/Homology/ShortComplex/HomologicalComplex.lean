@@ -3,10 +3,13 @@ Copyright (c) 2023 Joël Riou. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joël Riou
 -/
-import Mathlib.Algebra.Homology.Additive
-import Mathlib.Algebra.Homology.ShortComplex.Exact
-import Mathlib.Algebra.Homology.ShortComplex.Preadditive
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Homology.Additive
+public import Mathlib.Algebra.Homology.ShortComplex.Exact
+public import Mathlib.Tactic.NormNum
+
+import Mathlib.Algebra.Homology.HomologicalComplexLimits
 
 /-!
 # The short complexes attached to homological complexes
@@ -19,18 +22,21 @@ is the short complex `K.X (c.prev i) ⟶ K.X i ⟶ K.X (c.next i)`.
 The homology `K.homology i` of a homological complex `K` in degree `i` is defined as
 the homology of the short complex `(shortComplexFunctor C c i).obj K`, which can be
 abbreviated as `K.sc i`.
-
 -/
+
+@[expose] public section
 
 open CategoryTheory Category Limits
 
+universe w₁ w₂
+
 namespace HomologicalComplex
 
-variable (C : Type*) [Category C] [HasZeroMorphisms C] {ι : Type*} (c : ComplexShape ι)
+variable (C : Type*) [Category* C] [HasZeroMorphisms C] {ι : Type*} (c : ComplexShape ι)
 
 /-- The functor `HomologicalComplex C c ⥤ ShortComplex C` which sends a homological
 complex `K` to the short complex `K.X i ⟶ K.X j ⟶ K.X k` for arbitrary indices `i`, `j` and `k`. -/
-@[simps]
+@[simps, implicit_reducible]
 def shortComplexFunctor' (i j k : ι) : HomologicalComplex C c ⥤ ShortComplex C where
   obj K := ShortComplex.mk (K.d i j) (K.d j k) (K.d_comp_d i j k)
   map f :=
@@ -38,11 +44,43 @@ def shortComplexFunctor' (i j k : ι) : HomologicalComplex C c ⥤ ShortComplex 
       τ₂ := f.f j
       τ₃ := f.f k }
 
+instance (J : Type*) [Category* J] [HasColimitsOfShape J C] (i j k : ι) :
+    PreservesColimitsOfShape J (shortComplexFunctor' C c i j k) where
+  preservesColimit {F} := ⟨fun h ↦ ⟨by
+    apply ShortComplex.isColimitOfIsColimitπ
+    all_goals exact isColimitOfPreserves (HomologicalComplex.eval C _ _) h⟩⟩
+
+instance (J : Type*) [Category* J] [HasLimitsOfShape J C] (i j k : ι) :
+    PreservesLimitsOfShape J (shortComplexFunctor' C c i j k) where
+  preservesLimit {F} := ⟨fun h ↦ ⟨by
+    apply ShortComplex.isLimitOfIsLimitπ
+    all_goals exact isLimitOfPreserves (HomologicalComplex.eval C _ _) h⟩⟩
+
+instance [HasColimitsOfSize.{w₁, w₂} C] (i j k : ι) :
+    PreservesColimitsOfSize.{w₁, w₂} (shortComplexFunctor' C c i j k) where
+
+instance [HasLimitsOfSize.{w₁, w₂} C] (i j k : ι) :
+    PreservesLimitsOfSize.{w₁, w₂} (shortComplexFunctor' C c i j k) where
+
 /-- The functor `HomologicalComplex C c ⥤ ShortComplex C` which sends a homological
 complex `K` to the short complex `K.X (c.prev i) ⟶ K.X i ⟶ K.X (c.next i)`. -/
-@[simps!]
+@[implicit_reducible, simps!]
 noncomputable def shortComplexFunctor (i : ι) :=
   shortComplexFunctor' C c (c.prev i) i (c.next i)
+
+instance (J : Type*) [Category* J] [HasColimitsOfShape J C] (i : ι) :
+    PreservesColimitsOfShape J (shortComplexFunctor C c i) :=
+  inferInstanceAs (PreservesColimitsOfShape J (shortComplexFunctor' C c _ i _))
+
+instance (J : Type*) [Category* J] [HasLimitsOfShape J C] (i : ι) :
+    PreservesLimitsOfShape J (shortComplexFunctor C c i) :=
+  inferInstanceAs (PreservesLimitsOfShape J (shortComplexFunctor' C c _ i _))
+
+instance [HasColimitsOfSize.{w₁, w₂} C] (i : ι) :
+    PreservesColimitsOfSize.{w₁, w₂} (shortComplexFunctor C c i) where
+
+instance [HasLimitsOfSize.{w₁, w₂} C] (i : ι) :
+    PreservesLimitsOfSize.{w₁, w₂} (shortComplexFunctor C c i) where
 
 /-- The natural isomorphism `shortComplexFunctor C c j ≅ shortComplexFunctor' C c i j k`
 when `c.prev j = i` and `c.next j = k`. -/
@@ -50,11 +88,11 @@ when `c.prev j = i` and `c.next j = k`. -/
 noncomputable def natIsoSc' (i j k : ι) (hi : c.prev j = i) (hk : c.next j = k) :
     shortComplexFunctor C c j ≅ shortComplexFunctor' C c i j k :=
   NatIso.ofComponents (fun K => ShortComplex.isoMk (K.XIsoOfEq hi) (Iso.refl _) (K.XIsoOfEq hk)
-    (by simp) (by simp)) (by aesop_cat)
+    (by simp) (by simp)) (by cat_disch)
 
 variable {C c}
 
-variable (K L M : HomologicalComplex C c) (φ : K ⟶ L) (ψ : L ⟶ M) (i j k : ι)
+variable (K L M : HomologicalComplex C c) (φ : K ⟶ L) (iso : K ≅ L) (ψ : L ⟶ M) (i j k : ι)
 
 /-- The short complex `K.X i ⟶ K.X j ⟶ K.X k` for arbitrary indices `i`, `j` and `k`. -/
 abbrev sc' := (shortComplexFunctor' C c i j k).obj K
@@ -70,14 +108,22 @@ noncomputable abbrev isoSc' (hi : c.prev j = i) (hk : c.next j = k) :
 short complex `K.sc i` has. -/
 abbrev HasHomology := (K.sc i).HasHomology
 
+variable {K L} in
+include iso in
+lemma hasHomology_of_iso [K.HasHomology i] : L.HasHomology i :=
+  ShortComplex.hasHomology_of_iso
+    ((shortComplexFunctor _ _ i).mapIso iso : K.sc i ≅ L.sc i)
+
 section
 
 variable [K.HasHomology i]
 
 /-- The homology in degree `i` of a homological complex. -/
+@[implicit_reducible]
 noncomputable def homology := (K.sc i).homology
 
 /-- The cycles in degree `i` of a homological complex. -/
+@[implicit_reducible]
 noncomputable def cycles := (K.sc i).cycles
 
 /-- The inclusion of the cycles of a homological complex. -/
@@ -103,8 +149,7 @@ noncomputable abbrev liftCycles' {A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.Rel 
 @[reassoc (attr := simp)]
 lemma liftCycles_i {A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) : K.liftCycles k j hj hk ≫ K.iCycles i = k := by
-  dsimp [liftCycles, iCycles]
-  simp
+  simp [liftCycles, iCycles, cycles]
 
 variable (i)
 
@@ -131,25 +176,23 @@ end
 @[reassoc (attr := simp)]
 lemma toCycles_i [K.HasHomology j] :
     K.toCycles i j ≫ K.iCycles j = K.d i j :=
-  liftCycles_i _ _ _ _ _
+  liftCycles_i ..
 
 section
 variable [K.HasHomology i]
 
-instance : Mono (K.iCycles i) := by
-  dsimp only [iCycles]
-  infer_instance
+instance : Mono (K.iCycles i) :=
+  inferInstanceAs (Mono (K.sc i).iCycles)
 
-instance : Epi (K.homologyπ i) := by
-  dsimp only [homologyπ]
-  infer_instance
+instance : Epi (K.homologyπ i) :=
+  inferInstanceAs (Epi (K.sc i).homologyπ)
 
 end
 
 @[reassoc (attr := simp)]
 lemma d_toCycles [K.HasHomology k] :
     K.d i j ≫ K.toCycles j k = 0 := by
-  simp only [← cancel_mono (K.iCycles k), assoc, toCycles_i, d_comp_d, zero_comp]
+  simp [← cancel_mono (K.iCycles k)]
 
 variable {i j} in
 lemma toCycles_eq_zero [K.HasHomology j] (hij : ¬ c.Rel i j) :
@@ -199,6 +242,7 @@ section
 variable [K.HasHomology i]
 
 /-- The opcycles in degree `i` of a homological complex. -/
+@[implicit_reducible]
 noncomputable def opcycles := (K.sc i).opcycles
 
 /-- The projection to the opcycles of a homological complex. -/
@@ -224,16 +268,15 @@ noncomputable abbrev descOpcycles' {A : C} (k : K.X i ⟶ A) (j : ι) (hj : c.Re
 @[reassoc (attr := simp)]
 lemma p_descOpcycles {A : C} (k : K.X i ⟶ A) (j : ι) (hj : c.prev i = j)
     (hk : K.d j i ≫ k = 0) : K.pOpcycles i ≫ K.descOpcycles k j hj hk = k := by
-  dsimp [descOpcycles, pOpcycles]
-  simp
+  simp [descOpcycles, pOpcycles, opcycles]
 
 variable (i)
 
 /-- The map `K.opcycles i ⟶ K.X j` induced by the differential `K.d i j`. -/
-noncomputable def fromOpcycles :
-  K.opcycles i ⟶ K.X j  :=
+noncomputable def fromOpcycles : K.opcycles i ⟶ K.X j :=
   K.descOpcycles (K.d i j) (c.prev i) rfl (K.d_comp_d _ _ _)
 
+omit [K.HasHomology i] in
 @[reassoc (attr := simp)]
 lemma d_pOpcycles [K.HasHomology j] : K.d i j ≫ K.pOpcycles j = 0 := by
   by_cases hij : c.Rel i j
@@ -250,15 +293,13 @@ noncomputable def opcyclesIsCokernel (hi : c.prev j = i) [K.HasHomology j] :
 @[reassoc (attr := simp)]
 lemma p_fromOpcycles :
     K.pOpcycles i ≫ K.fromOpcycles i j = K.d i j :=
-  p_descOpcycles _ _ _ _ _
+  p_descOpcycles ..
 
-instance : Epi (K.pOpcycles i) := by
-  dsimp only [pOpcycles]
-  infer_instance
+instance : Epi (K.pOpcycles i) :=
+  inferInstanceAs (Epi (K.sc i).pOpcycles)
 
-instance : Mono (K.homologyι i) := by
-  dsimp only [homologyι]
-  infer_instance
+instance : Mono (K.homologyι i) :=
+  inferInstanceAs (Mono (K.sc i).homologyι)
 
 @[reassoc (attr := simp)]
 lemma fromOpcycles_d :
@@ -350,18 +391,39 @@ variable {K}
 
 @[reassoc]
 lemma homologyMap_comp : homologyMap (φ ≫ ψ) i = homologyMap φ i ≫ homologyMap ψ i := by
-  dsimp [homologyMap]
+  dsimp [homologyMap, homology]
   rw [Functor.map_comp, ShortComplex.homologyMap_comp]
 
 @[reassoc]
 lemma cyclesMap_comp : cyclesMap (φ ≫ ψ) i = cyclesMap φ i ≫ cyclesMap ψ i := by
-  dsimp [cyclesMap]
+  dsimp [cyclesMap, cycles]
   rw [Functor.map_comp, ShortComplex.cyclesMap_comp]
 
 @[reassoc]
 lemma opcyclesMap_comp : opcyclesMap (φ ≫ ψ) i = opcyclesMap φ i ≫ opcyclesMap ψ i := by
-  dsimp [opcyclesMap]
+  dsimp [opcyclesMap, opcycles]
   rw [Functor.map_comp, ShortComplex.opcyclesMap_comp]
+
+instance [IsIso φ] : IsIso (homologyMap φ i) where
+  out := ⟨homologyMap (inv φ) i, by simp [← homologyMap_comp]⟩
+
+instance [IsIso φ] : IsIso (cyclesMap φ i) where
+  out := ⟨cyclesMap (inv φ) i, by simp [← cyclesMap_comp]⟩
+
+instance [IsIso φ] : IsIso (opcyclesMap φ i) where
+  out := ⟨opcyclesMap (inv φ) i, by simp [← opcyclesMap_comp]⟩
+
+@[simp ←, push]
+lemma homologyMap_inv [IsIso φ] : inv (homologyMap φ i) = homologyMap (inv φ) i := by
+  simp [← cancel_epi (homologyMap φ i), ← homologyMap_comp]
+
+@[simp ←, push]
+lemma cyclesMap_inv [IsIso φ] : inv (cyclesMap φ i) = cyclesMap (inv φ) i := by
+  simp [← cancel_epi (cyclesMap φ i), ← cyclesMap_comp]
+
+@[simp ←, push]
+lemma opcyclesMap_inv [IsIso φ] : inv (opcyclesMap φ i) = opcyclesMap (inv φ) i := by
+  simp [← cancel_epi (opcyclesMap φ i), ← opcyclesMap_comp]
 
 variable (K L)
 
@@ -394,6 +456,33 @@ lemma homology_π_ι :
     K.homologyπ i ≫ K.homologyι i = K.iCycles i ≫ K.pOpcycles i :=
   (K.sc i).homology_π_ι
 
+/-- The isomorphism `K.homology i ≅ L.homology i` induced by an isomorphism
+in `HomologicalComplex`. -/
+@[simps]
+noncomputable def homologyMapIso : K.homology i ≅ L.homology i where
+  hom := homologyMap iso.hom i
+  inv := homologyMap iso.inv i
+  hom_inv_id := by simp [← homologyMap_comp]
+  inv_hom_id := by simp [← homologyMap_comp]
+
+/-- The isomorphism `K.cycles i ≅ L.cycles i` induced by an isomorphism
+in `HomologicalComplex`. -/
+@[simps]
+noncomputable def cyclesMapIso : K.cycles i ≅ L.cycles i where
+  hom := cyclesMap iso.hom i
+  inv := cyclesMap iso.inv i
+  hom_inv_id := by simp [← cyclesMap_comp]
+  inv_hom_id := by simp [← cyclesMap_comp]
+
+/-- The isomorphism `K.opcycles i ≅ L.opcycles i` induced by an isomorphism
+in `HomologicalComplex`. -/
+@[simps]
+noncomputable def opcyclesMapIso : K.opcycles i ≅ L.opcycles i where
+  hom := opcyclesMap iso.hom i
+  inv := opcyclesMap iso.inv i
+  hom_inv_id := by simp [← opcyclesMap_comp]
+  inv_hom_id := by simp [← opcyclesMap_comp]
+
 variable {i}
 
 @[reassoc (attr := simp)]
@@ -417,26 +506,26 @@ variable (C c i)
 attribute [local simp] homologyMap_comp cyclesMap_comp opcyclesMap_comp
 
 /-- The `i`th homology functor `HomologicalComplex C c ⥤ C`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def homologyFunctor [CategoryWithHomology C] : HomologicalComplex C c ⥤ C where
   obj K := K.homology i
   map f := homologyMap f i
 
 /-- The homology functor to graded objects. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def gradedHomologyFunctor [CategoryWithHomology C] :
     HomologicalComplex C c ⥤ GradedObject ι C where
   obj K i := K.homology i
   map f i := homologyMap f i
 
 /-- The `i`th cycles functor `HomologicalComplex C c ⥤ C`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def cyclesFunctor [CategoryWithHomology C] : HomologicalComplex C c ⥤ C where
   obj K := K.cycles i
   map f := cyclesMap f i
 
 /-- The `i`th opcycles functor `HomologicalComplex C c ⥤ C`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def opcyclesFunctor [CategoryWithHomology C] : HomologicalComplex C c ⥤ C where
   obj K := K.opcycles i
   map f := opcyclesMap f i
@@ -469,7 +558,7 @@ noncomputable def homologyFunctorIso' [CategoryWithHomology C]
     (hi : c.prev j = i) (hk : c.next j = k) :
     homologyFunctor C c j ≅
       shortComplexFunctor' C c i j k ⋙ ShortComplex.homologyFunctor C :=
-  homologyFunctorIso C c j ≪≫ isoWhiskerRight (natIsoSc' C c i j k hi hk) _
+  homologyFunctorIso C c j ≪≫ Functor.isoWhiskerRight (natIsoSc' C c i j k hi hk) _
 
 instance [CategoryWithHomology C] : (homologyFunctor C c i).PreservesZeroMorphisms where
 instance [CategoryWithHomology C] : (opcyclesFunctor C c i).PreservesZeroMorphisms where
@@ -505,7 +594,7 @@ lemma iCyclesIso_inv_hom_id :
   (K.iCyclesIso i j hj h).inv_hom_id
 
 lemma isIso_homologyι : IsIso (K.homologyι i) :=
-  ShortComplex.isIso_homologyι _ (by aesop_cat)
+  ShortComplex.isIso_homologyι _ (by cat_disch)
 
 /-- The canonical isomorphism `K.homology i ≅ K.opcycles i`
 when the differential from `i` is zero. -/
@@ -552,7 +641,7 @@ lemma pOpcyclesIso_inv_hom_id :
   (K.pOpcyclesIso i j hi h).inv_hom_id
 
 lemma isIso_homologyπ : IsIso (K.homologyπ j) :=
-  ShortComplex.isIso_homologyπ _ (by aesop_cat)
+  ShortComplex.isIso_homologyπ _ (by cat_disch)
 
 /-- The canonical isomorphism `K.cycles j ≅ K.homology j`
 when the differential to `j` is zero. -/
@@ -579,19 +668,19 @@ variable {K L}
 
 lemma epi_homologyMap_of_epi_of_not_rel (φ : K ⟶ L) (i : ι)
     [K.HasHomology i] [L.HasHomology i] [Epi (φ.f i)] (hi : ∀ j, ¬ c.Rel i j) :
-    Epi (homologyMap φ i) :=
-  ((MorphismProperty.epimorphisms C).arrow_mk_iso_iff
-    (Arrow.isoMk (K.isoHomologyι i _ rfl (shape _ _ _ (by tauto)))
-      (L.isoHomologyι i _ rfl (shape _ _ _ (by tauto))))).2
-      (MorphismProperty.epimorphisms.infer_property (opcyclesMap φ i))
+    Epi (homologyMap φ i) := by
+  refine ((MorphismProperty.epimorphisms C).arrow_mk_iso_iff ?_).2
+    (.infer_property (opcyclesMap φ i))
+  exact Arrow.isoMk (K.isoHomologyι i _ rfl (shape _ _ _ (by tauto)))
+    (L.isoHomologyι i _ rfl (shape _ _ _ (by tauto))) (by simp)
 
 lemma mono_homologyMap_of_mono_of_not_rel (φ : K ⟶ L) (j : ι)
     [K.HasHomology j] [L.HasHomology j] [Mono (φ.f j)] (hj : ∀ i, ¬ c.Rel i j) :
-    Mono (homologyMap φ j) :=
-  ((MorphismProperty.monomorphisms C).arrow_mk_iso_iff
-    (Arrow.isoMk (K.isoHomologyπ _ j rfl (shape _ _ _ (by tauto)))
-      (L.isoHomologyπ _ j rfl (shape _ _ _ (by tauto))))).1
-      (MorphismProperty.monomorphisms.infer_property (cyclesMap φ j))
+    Mono (homologyMap φ j) := by
+  refine ((MorphismProperty.monomorphisms C).arrow_mk_iso_iff ?_).1
+    (.infer_property (cyclesMap φ j))
+  exact Arrow.isoMk (K.isoHomologyπ _ j rfl (shape _ _ _ (by tauto)))
+    (L.isoHomologyπ _ j rfl (shape _ _ _ (by tauto))) (by simp)
 
 end
 
@@ -606,6 +695,10 @@ lemma ExactAt.of_iso (hK : K.ExactAt i) {L : HomologicalComplex C c} (e : K ≅ 
     L.ExactAt i := by
   rw [exactAt_iff] at hK ⊢
   exact ShortComplex.exact_of_iso ((shortComplexFunctor C c i).mapIso e) hK
+
+variable {K i} in
+lemma ExactAt.of_isZero (h : IsZero (K.X i)) : K.ExactAt i :=
+  ShortComplex.exact_of_isZero_X₂ _ h
 
 lemma exactAt_iff' (hi : c.prev j = i) (hk : c.next j = k) :
     K.ExactAt j ↔ (K.sc' i j k).Exact :=
@@ -638,8 +731,16 @@ end HomologicalComplex
 
 namespace ChainComplex
 
-variable {C : Type*} [Category C] [HasZeroMorphisms C]
+variable {C : Type*} [Category* C] [HasZeroMorphisms C]
   (K L : ChainComplex C ℕ) (φ : K ⟶ L) [K.HasHomology 0]
+
+instance isIso_iCycles₀ : IsIso (K.iCycles 0) :=
+  K.isIso_iCycles 0 0 (by simp) (by simp)
+
+/-- The canonical isomorphism `K.cycles 0 ≅ K.X 0` for a chain complex `K`
+indexed by `ℕ`. -/
+noncomputable abbrev cycles₀Iso : K.cycles 0 ≅ K.X 0 :=
+  K.iCyclesIso 0 0 (by simp) (by simp)
 
 instance isIso_homologyι₀ :
     IsIso (K.homologyι 0) :=
@@ -647,8 +748,8 @@ instance isIso_homologyι₀ :
 
 /-- The canonical isomorphism `K.homology 0 ≅ K.opcycles 0` for a chain complex `K`
 indexed by `ℕ`. -/
-noncomputable abbrev isoHomologyι₀ :
-  K.homology 0 ≅ K.opcycles 0 := K.isoHomologyι 0 _ rfl (by simp)
+noncomputable abbrev isoHomologyι₀ : K.homology 0 ≅ K.opcycles 0 :=
+  K.isoHomologyι 0 _ rfl (by simp)
 
 variable {K L}
 
@@ -664,8 +765,16 @@ end ChainComplex
 
 namespace CochainComplex
 
-variable {C : Type*} [Category C] [HasZeroMorphisms C]
+variable {C : Type*} [Category* C] [HasZeroMorphisms C]
   (K L : CochainComplex C ℕ) (φ : K ⟶ L) [K.HasHomology 0]
+
+instance isIso_pOpcycles₀ : IsIso (K.pOpcycles 0) :=
+  K.isIso_pOpcycles 0 0 (by simp) (by simp)
+
+/-- The canonical isomorphism `K.X 0 ≅ K.opcycles 0` for a cochain complex `K`
+indexed by `ℕ`. -/
+noncomputable abbrev opcycles₀Iso : K.X 0 ≅ K.opcycles 0 :=
+  K.pOpcyclesIso 0 0 (by simp) (by simp)
 
 instance isIso_homologyπ₀ :
     IsIso (K.homologyπ 0) :=
@@ -673,8 +782,8 @@ instance isIso_homologyπ₀ :
 
 /-- The canonical isomorphism `K.cycles 0 ≅ K.homology 0` for a cochain complex `K`
 indexed by `ℕ`. -/
-noncomputable abbrev isoHomologyπ₀ :
-  K.cycles 0 ≅ K.homology 0 := K.isoHomologyπ _ 0 rfl (by simp)
+noncomputable abbrev isoHomologyπ₀ : K.cycles 0 ≅ K.homology 0 :=
+  K.isoHomologyπ _ 0 rfl (by simp)
 
 variable {K L}
 
@@ -690,8 +799,8 @@ end CochainComplex
 
 namespace HomologicalComplex
 
-variable {C ι : Type*} [Category C] [Preadditive C] {c : ComplexShape ι}
-  {K L : HomologicalComplex C c} {f g : K ⟶ L}
+variable {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι}
+  {K L : HomologicalComplex C c}
 
 variable (φ ψ : K ⟶ L) (i : ι) [K.HasHomology i] [L.HasHomology i]
 
@@ -719,10 +828,10 @@ end HomologicalComplex
 
 namespace CochainComplex
 
-variable {C : Type*} [Category C] [Abelian C]
+variable {C : Type*} [Category* C] [Abelian C]
 
 lemma isIso_liftCycles_iff (K : CochainComplex C ℕ) {X : C} (φ : X ⟶ K.X 0)
-    [K.HasHomology 0] (hφ : φ ≫ K.d 0 1 = 0) :
+    (hφ : φ ≫ K.d 0 1 = 0) :
     IsIso (K.liftCycles φ 1 (by simp) hφ) ↔
       (ShortComplex.mk _ _ hφ).Exact ∧ Mono φ := by
   suffices ∀ (i : ℕ) (hx : (ComplexShape.up ℕ).next 0 = i)
@@ -740,10 +849,10 @@ end CochainComplex
 
 namespace ChainComplex
 
-variable {C : Type*} [Category C] [Abelian C]
+variable {C : Type*} [Category* C] [Abelian C]
 
 lemma isIso_descOpcycles_iff (K : ChainComplex C ℕ) {X : C} (φ : K.X 0 ⟶ X)
-    [K.HasHomology 0] (hφ : K.d 1 0 ≫ φ = 0) :
+    (hφ : K.d 1 0 ≫ φ = 0) :
     IsIso (K.descOpcycles φ 1 (by simp) hφ) ↔
       (ShortComplex.mk _ _ hφ).Exact ∧ Epi φ := by
   suffices ∀ (i : ℕ) (hx : (ComplexShape.down ℕ).prev 0 = i)
@@ -761,7 +870,7 @@ end ChainComplex
 
 namespace HomologicalComplex
 
-variable {C : Type*} [Category C] [HasZeroMorphisms C] {ι : Type*} {c : ComplexShape ι}
+variable {C : Type*} [Category* C] [HasZeroMorphisms C] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex C c)
   (i j k : ι) (hi : c.prev j = i) (hk : c.next j = k)
   [K.HasHomology j] [(K.sc' i j k).HasHomology]
@@ -774,17 +883,12 @@ noncomputable def cyclesIsoSc' : K.cycles j ≅ (K.sc' i j k).cycles :=
 @[reassoc (attr := simp)]
 lemma cyclesIsoSc'_hom_iCycles :
     (K.cyclesIsoSc' i j k hi hk).hom ≫ (K.sc' i j k).iCycles = K.iCycles j := by
-  dsimp [cyclesIsoSc']
-  simp only [ShortComplex.cyclesMap_i, shortComplexFunctor_obj_X₂, shortComplexFunctor'_obj_X₂,
-    natIsoSc'_hom_app_τ₂, comp_id]
-  rfl
+  simp [cyclesIsoSc', iCycles, cycles]
 
 @[reassoc (attr := simp)]
 lemma cyclesIsoSc'_inv_iCycles :
     (K.cyclesIsoSc' i j k hi hk).inv ≫ K.iCycles j = (K.sc' i j k).iCycles := by
-  dsimp [cyclesIsoSc']
-  erw [ShortComplex.cyclesMap_i]
-  apply comp_id
+  simp [cyclesIsoSc', iCycles, cycles]
 
 @[reassoc (attr := simp)]
 lemma toCycles_cyclesIsoSc'_hom :
@@ -800,29 +904,35 @@ noncomputable def opcyclesIsoSc' : K.opcycles j ≅ (K.sc' i j k).opcycles :=
 @[reassoc (attr := simp)]
 lemma pOpcycles_opcyclesIsoSc'_inv :
     (K.sc' i j k).pOpcycles ≫ (K.opcyclesIsoSc' i j k hi hk).inv = K.pOpcycles j := by
-  dsimp [opcyclesIsoSc']
-  simp only [ShortComplex.p_opcyclesMap, shortComplexFunctor'_obj_X₂, shortComplexFunctor_obj_X₂,
-    natIsoSc'_inv_app_τ₂, id_comp]
-  rfl
+  simp [opcyclesIsoSc', opcycles, pOpcycles]
 
 @[reassoc (attr := simp)]
 lemma pOpcycles_opcyclesIsoSc'_hom :
     K.pOpcycles j ≫ (K.opcyclesIsoSc' i j k hi hk).hom = (K.sc' i j k).pOpcycles := by
-  dsimp [opcyclesIsoSc']
-  erw [ShortComplex.p_opcyclesMap]
-  apply id_comp
+  simp [opcyclesIsoSc', opcycles, pOpcycles]
 
 @[reassoc (attr := simp)]
 lemma opcyclesIsoSc'_inv_fromOpcycles :
     (K.opcyclesIsoSc' i j k hi hk).inv ≫ K.fromOpcycles j k =
       (K.sc' i j k).fromOpcycles := by
-  simp only [← cancel_epi (K.sc' i j k).pOpcycles,  pOpcycles_opcyclesIsoSc'_inv_assoc,
+  simp only [← cancel_epi (K.sc' i j k).pOpcycles, pOpcycles_opcyclesIsoSc'_inv_assoc,
     p_fromOpcycles, ShortComplex.p_fromOpcycles, shortComplexFunctor'_obj_g]
 
 /-- The opcycles of a homological complex in degree `j` can be computed
 by specifying a choice of `c.prev j` and `c.next j`. -/
 noncomputable def homologyIsoSc' : K.homology j ≅ (K.sc' i j k).homology :=
   ShortComplex.homologyMapIso (K.isoSc' i j k hi hk)
+
+@[simp]
+lemma homology_sc'_eq_homology [(K.sc' (c.prev j) j (c.next j)).HasHomology] :
+    (K.sc' (c.prev j) j (c.next j)).homology = K.homology j := rfl
+
+@[simp]
+lemma homologyIsoSc'_eq_refl
+    [(K.sc' (c.prev j) j (c.next j)).HasHomology] :
+    dsimp% K.homologyIsoSc' _ j _ rfl rfl = Iso.refl _ := by
+  ext : 1
+  apply ShortComplex.homologyMap_id
 
 @[reassoc (attr := simp)]
 lemma π_homologyIsoSc'_hom :

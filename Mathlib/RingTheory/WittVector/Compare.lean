@@ -3,12 +3,14 @@ Copyright (c) 2020 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin, Robert Y. Lewis
 -/
-import Mathlib.RingTheory.WittVector.Truncated
+module
+
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.RingTheory.WittVector.Truncated
+
 import Mathlib.RingTheory.WittVector.Identities
-import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
-
 # Comparison isomorphism between `WittVector p (ZMod p)` and `ℤ_[p]`
 
 We construct a ring isomorphism between `WittVector p (ZMod p)` and `ℤ_[p]`.
@@ -22,11 +24,11 @@ of the inverse limit of `ZMod (p^n)`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
+@[expose] public section
 
 noncomputable section
 
@@ -43,11 +45,11 @@ theorem eq_of_le_of_cast_pow_eq_zero [CharP R p] (i : ℕ) (hin : i ≤ n)
   contrapose! hpi
   replace hin := lt_of_le_of_ne hin hpi; clear hpi
   have : (p : TruncatedWittVector p n R) ^ i = WittVector.truncate n ((p : 𝕎 R) ^ i) := by
-    rw [RingHom.map_pow, map_natCast]
+    rw [map_pow, map_natCast]
   rw [this, ne_eq, TruncatedWittVector.ext_iff, not_forall]; clear this
   use ⟨i, hin⟩
   rw [WittVector.coeff_truncate, coeff_zero, Fin.val_mk, WittVector.coeff_p_pow]
-  haveI : Nontrivial R := CharP.nontrivial_of_char_ne_one hp.1.ne_one
+  have : Nontrivial R := CharP.nontrivial_of_char_ne_one hp.out.ne_one
   exact one_ne_zero
 
 section Iso
@@ -62,7 +64,8 @@ theorem charP_zmod : CharP (TruncatedWittVector p n (ZMod p)) (p ^ n) :=
 
 attribute [local instance] charP_zmod
 
-/-- The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
+/--
+The unique isomorphism between `ZMod p^n` and `TruncatedWittVector p n (ZMod p)`.
 
 This isomorphism exists, because `TruncatedWittVector p n (ZMod p)` is a finite ring
 with characteristic and cardinality `p^n`.
@@ -76,7 +79,7 @@ theorem zmodEquivTrunc_apply {x : ZMod (p ^ n)} :
   rfl
 
 /-- The following diagram commutes:
-```text
+```code text
           ZMod (p^n) ----------------------------> ZMod (p^m)
             |                                        |
             |                                        |
@@ -104,7 +107,7 @@ theorem commutes_symm' {m : ℕ} (hm : n ≤ m) (x : TruncatedWittVector p m (ZM
   simp
 
 /-- The following diagram commutes:
-```text
+```code text
 TruncatedWittVector p n (ZMod p) ----> TruncatedWittVector p m (ZMod p)
             |                                        |
             |                                        |
@@ -197,7 +200,7 @@ def equiv : 𝕎 (ZMod p) ≃+* ℤ_[p] where
   invFun := fromPadicInt p
   left_inv := fromPadicInt_comp_toPadicInt_ext _
   right_inv := toPadicInt_comp_fromPadicInt_ext _
-  map_mul' := RingHom.map_mul _
-  map_add' := RingHom.map_add _
+  map_mul' := map_mul _
+  map_add' := map_add _
 
 end WittVector

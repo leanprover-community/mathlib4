@@ -3,12 +3,13 @@ Copyright (c) 2021 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Compactness.Paracompact
+module
+
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.ContinuousMap.Ordered
+public import Mathlib.Topology.UrysohnsLemma
+
 import Mathlib.Topology.ShrinkingLemma
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.ContinuousMap.Ordered
 
 /-!
 # Continuous partition of unity
@@ -41,11 +42,11 @@ If `f` is a bump function covering indexed by a linearly ordered type, then
 `BumpCovering.toPartitionOfUnity`. Note that only finitely many terms `1 - f j x` are not equal
 to one, so this product is well-defined.
 
-Note that `g i x = ∏ᶠ j ≤ i, (1 - f j x) - ∏ᶠ j < i, (1 - f j x)`, so most terms in the sum
+Note that `g i x = ∏ᶠ j < i, (1 - f j x) - ∏ᶠ j ≤ i, (1 - f j x)`, so most terms in the sum
 `∑ᶠ i, g i x` cancel, and we get `∑ᶠ i, g i x = 1 - ∏ᶠ i, (1 - f i x)`, and the latter product
 equals zero because one of `f i x` is equal to one.
 
-We say that a partition of unity or a bump function covering `f` is *subordinate* to a family of
+We say that a partition of unity or a bump function covering `f` is _subordinate_ to a family of
 sets `U i`, `i : ι`, if the closure of the support of each `f i` is included in `U i`. We use
 Urysohn's Lemma to prove that a locally finite open covering of a normal topological space admits a
 subordinate bump function covering (hence, a subordinate partition of unity), see
@@ -73,13 +74,18 @@ We use `WellOrderingRel j i` instead of `j < i` in the definition of
 partition of unity, bump function, Urysohn's lemma, normal space, paracompact space
 -/
 
+@[expose] public section
+
 universe u v
 
-open Function Set Filter Topology
+open Function Set Filter
+
+open scoped Topology
 
 noncomputable section
 
-/-- A continuous partition of unity on a set `s : Set X` is a collection of continuous functions
+/--
+A continuous partition of unity on a set `s : Set X` is a collection of continuous functions
 `f i` such that
 
 * the supports of `f i` form a locally finite family of sets, i.e., for every point `x : X` there
@@ -104,7 +110,8 @@ structure PartitionOfUnity (ι X : Type*) [TopologicalSpace X] (s : Set X := uni
   /-- the functions sum up to at most one, globally -/
   sum_le_one' : ∀ x, ∑ᶠ i, toFun i x ≤ 1
 
-/-- A `BumpCovering ι X s` is an indexed family of functions `f i`, `i : ι`, such that
+/--
+A `BumpCovering ι X s` is an indexed family of functions `f i`, `i : ι`, such that
 
 * the supports of `f i` form a locally finite family of sets, i.e., for every point `x : X` there
   exists a neighborhood `U ∋ x` such that all but finitely many functions `f i` are zero on `U`;
@@ -138,9 +145,10 @@ namespace PartitionOfUnity
 variable {E : Type*} [AddCommMonoid E] [SMulWithZero ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
   {s : Set X} (f : PartitionOfUnity ι X s)
 
+@[macro_inline]
 instance : FunLike (PartitionOfUnity ι X s) ι C(X, ℝ) where
   coe := toFun
-  coe_injective' f g h := by cases f; cases g; congr
+  coe_injective f g h := by cases f; cases g; congr
 
 protected theorem locallyFinite : LocallyFinite fun i => support (f i) :=
   f.locallyFinite'
@@ -175,13 +183,13 @@ section finsupport
 variable {s : Set X} (ρ : PartitionOfUnity ι X s) (x₀ : X)
 
 /-- The support of a partition of unity at a point `x₀` as a `Finset`.
-  This is the set of `i : ι` such that `x₀ ∈ support f i`, i.e. `f i ≠ x₀`. -/
+This is the set of `i : ι` such that `x₀ ∈ support f i`, i.e. `f i x₀ ≠ 0`. -/
 def finsupport : Finset ι := (ρ.locallyFinite.point_finite x₀).toFinset
 
 @[simp]
 theorem mem_finsupport (x₀ : X) {i} :
     i ∈ ρ.finsupport x₀ ↔ i ∈ support fun i ↦ ρ i x₀ := by
-  simp only [finsupport, mem_support, Finite.mem_toFinset, mem_setOf_eq]
+  simp only [finsupport, mem_support, Finite.mem_toFinset, mem_ofPred_eq]
 
 @[simp]
 theorem coe_finsupport (x₀ : X) :
@@ -264,6 +272,7 @@ theorem continuous_smul {g : X → E} {i : ι} (hg : ∀ x ∈ tsupport (f i), C
 /-- If `f` is a partition of unity on a set `s : Set X` and `g : ι → X → E` is a family of functions
 such that each `g i` is continuous at every point of the topological support of `f i`, then the sum
 `fun x ↦ ∑ᶠ i, f i x • g i x` is continuous on the whole space. -/
+@[fun_prop]
 theorem continuous_finsum_smul [ContinuousAdd E] {g : ι → X → E}
     (hg : ∀ (i), ∀ x ∈ tsupport (f i), ContinuousAt (g i) x) :
     Continuous fun x => ∑ᶠ i, f i x • g i x :=
@@ -277,7 +286,7 @@ def IsSubordinate (U : ι → Set X) : Prop :=
 
 variable {f}
 
-theorem exists_finset_nhd' {s : Set X} (ρ : PartitionOfUnity ι X s) (x₀ : X) :
+theorem exists_finset_nhds' {s : Set X} (ρ : PartitionOfUnity ι X s) (x₀ : X) :
     ∃ I : Finset ι, (∀ᶠ x in 𝓝[s] x₀, ∑ i ∈ I, ρ i x = 1) ∧
       ∀ᶠ x in 𝓝 x₀, support (ρ · x) ⊆ I := by
   rcases ρ.locallyFinite.exists_finset_support x₀ with ⟨I, hI⟩
@@ -285,16 +294,16 @@ theorem exists_finset_nhd' {s : Set X} (ρ : PartitionOfUnity ι X s) (x₀ : X)
   have : ∑ᶠ i : ι, ρ i x = ∑ i ∈ I, ρ i x := finsum_eq_sum_of_support_subset _ hx
   rwa [eq_comm, ρ.sum_eq_one x_in] at this
 
-theorem exists_finset_nhd (ρ : PartitionOfUnity ι X univ) (x₀ : X) :
+theorem exists_finset_nhds (ρ : PartitionOfUnity ι X univ) (x₀ : X) :
     ∃ I : Finset ι, ∀ᶠ x in 𝓝 x₀, ∑ i ∈ I, ρ i x = 1 ∧ support (ρ · x) ⊆ I := by
-  rcases ρ.exists_finset_nhd' x₀ with ⟨I, H⟩
+  rcases ρ.exists_finset_nhds' x₀ with ⟨I, H⟩
   use I
   rwa [nhdsWithin_univ, ← eventually_and] at H
 
-theorem exists_finset_nhd_support_subset {U : ι → Set X} (hso : f.IsSubordinate U)
+theorem exists_finset_nhds_support_subset {U : ι → Set X} (hso : f.IsSubordinate U)
     (ho : ∀ i, IsOpen (U i)) (x : X) :
     ∃ is : Finset ι, ∃ n ∈ 𝓝 x, n ⊆ ⋂ i ∈ is, U i ∧ ∀ z ∈ n, (support (f · z)) ⊆ is :=
-  f.locallyFinite.exists_finset_nhd_support_subset hso ho x
+  f.locallyFinite.exists_finset_nhds_support_subset hso ho x
 
 /-- If `f` is a partition of unity that is subordinate to a family of open sets `U i` and
 `g : ι → X → E` is a family of functions such that each `g i` is continuous on `U i`, then the sum
@@ -310,9 +319,10 @@ namespace BumpCovering
 
 variable {s : Set X} (f : BumpCovering ι X s)
 
+@[macro_inline]
 instance : FunLike (BumpCovering ι X s) ι C(X, ℝ) where
   coe := toFun
-  coe_injective' f g h := by cases f; cases g; congr
+  coe_injective f g h := by cases f; cases g; congr
 
 @[simp] lemma toFun_eq_coe : f.toFun = f := rfl
 
@@ -331,7 +341,7 @@ theorem nonneg (i : ι) (x : X) : 0 ≤ f i x :=
 theorem le_one (i : ι) (x : X) : f i x ≤ 1 :=
   f.le_one' i x
 
-open Classical in
+open scoped Classical in
 /-- A `BumpCovering` that consists of a single function, uniformly equal to one, defined as an
 example for `Inhabited` instance. -/
 protected def single (i : ι) (s : Set X) : BumpCovering ι X s where
@@ -344,9 +354,9 @@ protected def single (i : ι) (s : Set X) : BumpCovering ι X s where
     simp [hx]
   nonneg' := le_update_iff.2 ⟨fun _ => zero_le_one, fun _ _ => le_rfl⟩
   le_one' := update_le_iff.2 ⟨le_rfl, fun _ _ _ => zero_le_one⟩
-  eventuallyEq_one' x _ := ⟨i, by rw [Pi.single_eq_same, ContinuousMap.coe_one]⟩
+  eventuallyEq_one' x _ := ⟨i, by rw [Pi.single_eq_same, FunLike.coe_one]⟩
 
-open Classical in
+open scoped Classical in
 @[simp]
 theorem coe_single (i : ι) (s : Set X) : ⇑(BumpCovering.single i s) = Pi.single i 1 := by
   rfl
@@ -470,7 +480,7 @@ theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space [Locally
         (exists_continuous_zero_one_of_isCompact' hs ht hd.symm).imp fun _ hf => ⟨trivial, hf⟩)
       hs U ho hf hU
 
-/-- Index of a bump function such that `fs i =ᶠ[𝓝 x] 1`. -/
+/-- Index of a bump function such that `f i =ᶠ[𝓝 x] 1`. -/
 def ind (x : X) (hx : x ∈ s) : ι :=
   (f.eventuallyEq_one' x hx).choose
 
@@ -480,7 +490,8 @@ theorem eventuallyEq_one (x : X) (hx : x ∈ s) : f (f.ind x hx) =ᶠ[𝓝 x] 1 
 theorem ind_apply (x : X) (hx : x ∈ s) : f (f.ind x hx) x = 1 :=
   (f.eventuallyEq_one x hx).eq_of_nhds
 
-/-- Partition of unity defined by a `BumpCovering`. We use this auxiliary definition to prove some
+/--
+Partition of unity defined by a `BumpCovering`. We use this auxiliary definition to prove some
 properties of the new family of functions before bundling it into a `PartitionOfUnity`. Do not use
 this definition, use `BumpCovering.toPartitionOfUnity` instead.
 
@@ -489,7 +500,8 @@ words, `g i x = ∏ᶠ j < i, (1 - f j x) - ∏ᶠ j ≤ i, (1 - f j x)`, so
 `∑ᶠ i, g i x = 1 - ∏ᶠ j, (1 - f j x)`. If `x ∈ s`, then one of `f j x` equals one, hence the product
 of `1 - f j x` vanishes, and `∑ᶠ i, g i x = 1`.
 
-In order to avoid an assumption `LinearOrder ι`, we use `WellOrderingRel` instead of `(<)`. -/
+In order to avoid an assumption `LinearOrder ι`, we use `WellOrderingRel` instead of `(<)`.
+-/
 def toPOUFun (i : ι) (x : X) : ℝ :=
   f i x * ∏ᶠ (j) (_ : WellOrderingRel j i), (1 - f j x)
 
@@ -497,9 +509,9 @@ theorem toPOUFun_zero_of_zero {i : ι} {x : X} (h : f i x = 0) : f.toPOUFun i x 
   rw [toPOUFun, h, zero_mul]
 
 theorem support_toPOUFun_subset (i : ι) : support (f.toPOUFun i) ⊆ support (f i) :=
-  fun _ => mt <| f.toPOUFun_zero_of_zero
+  fun _ => mt f.toPOUFun_zero_of_zero
 
-open Classical in
+open scoped Classical in
 theorem toPOUFun_eq_mul_prod (i : ι) (x : X) (t : Finset ι)
     (ht : ∀ j, WellOrderingRel j i → f j x ≠ 0 → j ∈ t) :
     f.toPOUFun i x = f i x * ∏ j ∈ t with WellOrderingRel j i, (1 - f j x) := by
@@ -518,38 +530,39 @@ theorem sum_toPOUFun_eq (x : X) : ∑ᶠ i, f.toPOUFun i x = 1 - ∏ᶠ i, (1 - 
     rw [hs, mulSupport_one_sub]
     exact fun i => id
   classical
-  letI : LinearOrder ι := linearOrderOfSTO WellOrderingRel
+  let : LinearOrder ι := linearOrderOfSTO WellOrderingRel
   rw [finsum_eq_sum_of_support_subset _ A, finprod_eq_prod_of_mulSupport_subset _ B,
     Finset.prod_one_sub_ordered, sub_sub_cancel]
   refine Finset.sum_congr rfl fun i _ => ?_
   convert f.toPOUFun_eq_mul_prod _ _ _ fun j _ hj => _
   rwa [Finite.mem_toFinset]
 
-open Classical in
+open scoped Classical in
 theorem exists_finset_toPOUFun_eventuallyEq (i : ι) (x : X) : ∃ t : Finset ι,
     f.toPOUFun i =ᶠ[𝓝 x] f i * ∏ j ∈ t with WellOrderingRel j i, (1 - f j) := by
   rcases f.locallyFinite x with ⟨U, hU, hf⟩
   use hf.toFinset
   filter_upwards [hU] with y hyU
-  simp only [ContinuousMap.coe_prod, Pi.mul_apply, Finset.prod_apply]
+  simp only [Pi.mul_apply, _root_.prod_apply, sub_apply, one_apply]
   apply toPOUFun_eq_mul_prod
   intro j _ hj
   exact hf.mem_toFinset.2 ⟨y, ⟨hj, hyU⟩⟩
 
 theorem continuous_toPOUFun (i : ι) : Continuous (f.toPOUFun i) := by
-  refine (f i).continuous.mul <|
-    continuous_finprod_cond (fun j _ => continuous_const.sub (f j).continuous) ?_
+  refine (map_continuous <| f i).mul <| continuous_finprod_cond (fun j _ => by fun_prop) ?_
   simp only [mulSupport_one_sub]
   exact f.locallyFinite
 
-/-- The partition of unity defined by a `BumpCovering`.
+/--
+The partition of unity defined by a `BumpCovering`.
 
 The partition of unity is given by the formula `g i x = f i x * ∏ᶠ j < i, (1 - f j x)`. In other
 words, `g i x = ∏ᶠ j < i, (1 - f j x) - ∏ᶠ j ≤ i, (1 - f j x)`, so
 `∑ᶠ i, g i x = 1 - ∏ᶠ j, (1 - f j x)`. If `x ∈ s`, then one of `f j x` equals one, hence the product
 of `1 - f j x` vanishes, and `∑ᶠ i, g i x = 1`.
 
-In order to avoid an assumption `LinearOrder ι`, we use `WellOrderingRel` instead of `(<)`. -/
+In order to avoid an assumption `LinearOrder ι`, we use `WellOrderingRel` instead of `(<)`.
+-/
 def toPartitionOfUnity : PartitionOfUnity ι X s where
   toFun i := ⟨f.toPOUFun i, f.continuous_toPOUFun i⟩
   locallyFinite' := f.locallyFinite.subset f.support_toPOUFun_subset
@@ -559,7 +572,7 @@ def toPartitionOfUnity : PartitionOfUnity ι X s where
     simp only [ContinuousMap.coe_mk, sum_toPOUFun_eq, sub_eq_self]
     apply finprod_eq_zero (fun i => 1 - f i x) (f.ind x hx)
     · simp only [f.ind_apply x hx, sub_self]
-    · rw [mulSupport_one_sub]
+    · rw [HasFiniteMulSupport, mulSupport_one_sub]
       exact f.point_finite x
   sum_le_one' x := by
     simp only [ContinuousMap.coe_mk, sum_toPOUFun_eq, sub_le_self_iff]
@@ -568,13 +581,13 @@ def toPartitionOfUnity : PartitionOfUnity ι X s where
 theorem toPartitionOfUnity_apply (i : ι) (x : X) :
     f.toPartitionOfUnity i x = f i x * ∏ᶠ (j) (_ : WellOrderingRel j i), (1 - f j x) := rfl
 
-open Classical in
+open scoped Classical in
 theorem toPartitionOfUnity_eq_mul_prod (i : ι) (x : X) (t : Finset ι)
     (ht : ∀ j, WellOrderingRel j i → f j x ≠ 0 → j ∈ t) :
     f.toPartitionOfUnity i x = f i x * ∏ j ∈ t with WellOrderingRel j i, (1 - f j x) :=
   f.toPOUFun_eq_mul_prod i x t ht
 
-open Classical in
+open scoped Classical in
 theorem exists_finset_toPartitionOfUnity_eventuallyEq (i : ι) (x : X) : ∃ t : Finset ι,
     f.toPartitionOfUnity i =ᶠ[𝓝 x] f i * ∏ j ∈ t with WellOrderingRel j i, (1 - f j) :=
   f.exists_finset_toPOUFun_eventuallyEq i x
@@ -653,7 +666,6 @@ theorem exists_continuous_sum_one_of_isOpen_isCompact [T2Space X] [LocallyCompac
   · intro x hx
     simp only [Finset.sum_apply, Pi.one_apply]
     have h := f.sum_eq_one' x hx
-    simp at h
     rw [finsum_eq_sum (fun i => (f.toFun i) x)
       (Finite.subset finite_univ (subset_univ (support fun i ↦ (f.toFun i) x)))] at h
     rwa [Fintype.sum_subset (by simp)] at h

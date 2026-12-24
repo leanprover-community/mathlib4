@@ -3,11 +3,9 @@ Copyright (c) 2024 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Antoine Chambert-Loir, Oliver Nash
 -/
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Identities
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Polynomial.Nilpotent
-import Mathlib.RingTheory.Polynomial.Tower
+module
+
+public import Mathlib.RingTheory.Polynomial.Nilpotent
 
 /-!
 # Newton-Raphson method
@@ -15,23 +13,24 @@ import Mathlib.RingTheory.Polynomial.Tower
 Given a single-variable polynomial `P` with derivative `P'`, Newton's method concerns iteration of
 the rational map: `x ↦ x - P(x) / P'(x)`.
 
-Over a field it can serve as a root-finding algorithm. It is also useful tool in certain proofs
-such as Hensel's lemma and Jordan-Chevalley decomposition.
+Over a field, it can serve as a root-finding algorithm. It is also useful in proving results such
+as Hensel's lemma and the Jordan-Chevalley decomposition.
 
 ## Main definitions / results:
 
- * `Polynomial.newtonMap`: the map `x ↦ x - P(x) / P'(x)`, where `P'` is the derivative of the
-   polynomial `P`.
- * `Polynomial.isFixedPt_newtonMap_of_isUnit_iff`: `x` is a fixed point for Newton iteration iff
-   it is a root of `P` (provided `P'(x)` is a unit).
- * `Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`: if `x` is almost a root of `P` in the
-   sense that `P(x)` is nilpotent (and `P'(x)` is a unit) then we may write `x` as a sum
-   `x = n + r` where `n` is nilpotent and `r` is a root of `P`. This can be used to prove the
-   Jordan-Chevalley decomposition of linear endomorphims.
-
+* `Polynomial.newtonMap`: the map `x ↦ x - P(x) / P'(x)`, where `P'` is the derivative of the
+  polynomial `P`.
+* `Polynomial.isFixedPt_newtonMap_of_isUnit_iff`: `x` is a fixed point for Newton iteration iff
+  it is a root of `P` (provided `P'(x)` is a unit).
+* `Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`: if `x` is almost a root of `P` in the
+  sense that `P(x)` is nilpotent (and `P'(x)` is a unit) then we may write `x` as a sum
+  `x = n + r` where `n` is nilpotent and `r` is a root of `P`. This can be used to prove the
+  Jordan-Chevalley decomposition of linear endomorphisms.
 -/
 
-open Set Function
+@[expose] public section
+
+open Function
 
 noncomputable section
 
@@ -64,7 +63,7 @@ theorem isNilpotent_iterate_newtonMap_sub_of_isNilpotent (h : IsNilpotent <| aev
   | zero => simp
   | succ n ih =>
     rw [iterate_succ', comp_apply, newtonMap_apply, sub_right_comm]
-    refine (Commute.all _ _).isNilpotent_sub ih <| (Commute.all _ _).isNilpotent_mul_right ?_
+    refine (Commute.all _ _).isNilpotent_sub ih <| (Commute.all _ _).isNilpotent_mul_left ?_
     simpa using Commute.isNilpotent_add (Commute.all _ _)
       (isNilpotent_aeval_sub_of_isNilpotent_sub P ih) h
 
@@ -84,7 +83,7 @@ theorem aeval_pow_two_pow_dvd_aeval_iterate_newtonMap
   induction n with
   | zero => simp
   | succ n ih =>
-    have ⟨d, hd⟩ := binomExpansion (P.map (algebraMap R S)) (P.newtonMap^[n] x)
+    have ⟨d, hd⟩ := binom_expansion (P.map (algebraMap R S)) (P.newtonMap^[n] x)
       (-Ring.inverse (aeval (P.newtonMap^[n] x) <| derivative P) * aeval (P.newtonMap^[n] x) P)
     rw [eval_map_algebraMap, eval_map_algebraMap] at hd
     rw [iterate_succ', comp_apply, newtonMap_apply, sub_eq_add_neg, neg_mul_eq_neg_mul, hd]
@@ -98,11 +97,13 @@ theorem aeval_pow_two_pow_dvd_aeval_iterate_newtonMap
     · rw [neg_mul, even_two.neg_pow, mul_pow, pow_succ, pow_mul]
       exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd ih 2) _
 
-/-- If `x` is almost a root of `P` in the sense that `P(x)` is nilpotent (and `P'(x)` is a
+/--
+If `x` is almost a root of `P` in the sense that `P(x)` is nilpotent (and `P'(x)` is a
 unit) then we may write `x` as a sum `x = n + r` where `n` is nilpotent and `r` is a root of `P`.
 Moreover, `n` and `r` are unique.
 
-This can be used to prove the Jordan-Chevalley decomposition of linear endomorphims. -/
+This can be used to prove the Jordan-Chevalley decomposition of linear endomorphisms.
+-/
 theorem existsUnique_nilpotent_sub_and_aeval_eq_zero
     (h : IsNilpotent (aeval x P)) (h' : IsUnit (aeval x <| derivative P)) :
     ∃! r, IsNilpotent (x - r) ∧ aeval r P = 0 := by
@@ -114,7 +115,7 @@ theorem existsUnique_nilpotent_sub_and_aeval_eq_zero
     rw [← zero_dvd_iff, ← pow_eq_zero_of_le (n.lt_two_pow_self).le hn]
     exact aeval_pow_two_pow_dvd_aeval_iterate_newtonMap h h' n
   · -- Uniqueness
-    have ⟨u, hu⟩ := binomExpansion (P.map (algebraMap R S)) r₁ (r₂ - r₁)
+    have ⟨u, hu⟩ := binom_expansion (P.map (algebraMap R S)) r₁ (r₂ - r₁)
     suffices IsUnit (aeval r₁ (derivative P) + u * (r₂ - r₁)) by
       rwa [derivative_map, eval_map_algebraMap, eval_map_algebraMap, eval_map_algebraMap,
         add_sub_cancel, hr₂', hr₁', zero_add, pow_two, ← mul_assoc, ← add_mul, eq_comm,
@@ -123,9 +124,6 @@ theorem existsUnique_nilpotent_sub_and_aeval_eq_zero
       isUnit_aeval_of_isUnit_aeval_of_isNilpotent_sub h' hr₁
     rw [← sub_sub_sub_cancel_right r₂ r₁ x]
     refine IsNilpotent.isUnit_add_left_of_commute ?_ this (Commute.all _ _)
-    exact (Commute.all _ _).isNilpotent_mul_right <| (Commute.all _ _).isNilpotent_sub hr₂ hr₁
-
-@[deprecated (since := "2024-12-17")]
-alias exists_unique_nilpotent_sub_and_aeval_eq_zero := existsUnique_nilpotent_sub_and_aeval_eq_zero
+    exact (Commute.all _ _).isNilpotent_mul_left <| (Commute.all _ _).isNilpotent_sub hr₂ hr₁
 
 end Polynomial

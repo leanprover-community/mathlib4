@@ -3,8 +3,10 @@ Copyright (c) 2020 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.Algebra.GroupWithZero.Defs
-import Mathlib.Algebra.Order.Group.Synonym
+module
+
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.Order.Group.Synonym
 
 /-!
 # Group with zero structure on the order type synonyms
@@ -12,56 +14,70 @@ import Mathlib.Algebra.Order.Group.Synonym
 Transfer algebraic instances from `α` to `αᵒᵈ` and `Lex α`.
 -/
 
-
-open Function
+public section
 
 variable {α : Type*}
 
+/-! ## Order dual -/
 
-/-! ### Order dual -/
+namespace OrderDual
 
+instance [MulZeroClass α] : MulZeroClass αᵒᵈ := inferInstanceAs <| MulZeroClass α
 
-open OrderDual
+instance [MulZeroOneClass α] : MulZeroOneClass αᵒᵈ := inferInstanceAs <| MulZeroOneClass α
 
-instance [h : MulZeroClass α] : MulZeroClass αᵒᵈ := h
+instance [Mul α] [Zero α] [NoZeroDivisors α] : NoZeroDivisors αᵒᵈ :=
+  inferInstanceAs <| NoZeroDivisors α
 
-instance [h : MulZeroOneClass α] : MulZeroOneClass αᵒᵈ := h
+instance [SemigroupWithZero α] : SemigroupWithZero αᵒᵈ := inferInstanceAs <| SemigroupWithZero α
 
-instance [Mul α] [Zero α] [h : NoZeroDivisors α] : NoZeroDivisors αᵒᵈ := h
+instance [MonoidWithZero α] : MonoidWithZero αᵒᵈ := inferInstanceAs <| MonoidWithZero α
 
-instance [h : SemigroupWithZero α] : SemigroupWithZero αᵒᵈ := h
+instance [Mul α] [Zero α] [IsLeftCancelMulZero α] : IsLeftCancelMulZero αᵒᵈ :=
+  inferInstanceAs <| IsLeftCancelMulZero α
 
-instance [h : MonoidWithZero α] : MonoidWithZero αᵒᵈ := h
+instance [Mul α] [Zero α] [IsRightCancelMulZero α] : IsRightCancelMulZero αᵒᵈ :=
+  inferInstanceAs <| IsRightCancelMulZero α
 
-instance [h : CancelMonoidWithZero α] : CancelMonoidWithZero αᵒᵈ := h
+instance [Mul α] [Zero α] [IsCancelMulZero α] : IsCancelMulZero αᵒᵈ where
 
-instance [h : CommMonoidWithZero α] : CommMonoidWithZero αᵒᵈ := h
+instance [CommMonoidWithZero α] : CommMonoidWithZero αᵒᵈ := inferInstanceAs <| CommMonoidWithZero α
 
-instance [h : CancelCommMonoidWithZero α] : CancelCommMonoidWithZero αᵒᵈ := h
+instance [GroupWithZero α] : GroupWithZero αᵒᵈ := inferInstanceAs <| GroupWithZero α
 
-instance [h : GroupWithZero α] : GroupWithZero αᵒᵈ := h
+instance [CommGroupWithZero α] : CommGroupWithZero αᵒᵈ := inferInstanceAs <| CommGroupWithZero α
 
-instance [h : CommGroupWithZero α] : CommGroupWithZero αᵒᵈ := h
+end OrderDual
 
-/-! ### Lexicographic order -/
+/-! ## Lexicographic order -/
 
+namespace Lex
 
-instance [h : MulZeroClass α] : MulZeroClass (Lex α) := h
+instance [MulZeroClass α] : MulZeroClass (Lex α) := inferInstanceAs <| MulZeroClass α
 
-instance [h : MulZeroOneClass α] : MulZeroOneClass (Lex α) := h
+instance [MulZeroOneClass α] : MulZeroOneClass (Lex α) := inferInstanceAs <| MulZeroOneClass α
 
-instance [Mul α] [Zero α] [h : NoZeroDivisors α] : NoZeroDivisors (Lex α) := h
+instance [Mul α] [Zero α] [NoZeroDivisors α] : NoZeroDivisors (Lex α) :=
+  inferInstanceAs <| NoZeroDivisors α
 
-instance [h : SemigroupWithZero α] : SemigroupWithZero (Lex α) := h
+instance [SemigroupWithZero α] : SemigroupWithZero (Lex α) := inferInstanceAs <| SemigroupWithZero α
 
-instance [h : MonoidWithZero α] : MonoidWithZero (Lex α) := h
+instance [MonoidWithZero α] : MonoidWithZero (Lex α) := inferInstanceAs <| MonoidWithZero α
 
-instance [h : CancelMonoidWithZero α] : CancelMonoidWithZero (Lex α) := h
+instance [Mul α] [Zero α] [IsLeftCancelMulZero α] : IsLeftCancelMulZero (Lex α) :=
+  inferInstanceAs <| IsLeftCancelMulZero α
 
-instance [h : CommMonoidWithZero α] : CommMonoidWithZero (Lex α) := h
+instance [Mul α] [Zero α] [IsRightCancelMulZero α] : IsRightCancelMulZero (Lex α) :=
+  inferInstanceAs <| IsRightCancelMulZero α
 
-instance [h : CancelCommMonoidWithZero α] : CancelCommMonoidWithZero (Lex α) := h
+instance [Mul α] [Zero α] [IsCancelMulZero α] : IsCancelMulZero (Lex α) :=
+  inferInstanceAs <| IsCancelMulZero α
 
-instance [h : GroupWithZero α] : GroupWithZero (Lex α) := h
+instance [CommMonoidWithZero α] : CommMonoidWithZero (Lex α) :=
+  inferInstanceAs <| CommMonoidWithZero α
 
-instance [h : CommGroupWithZero α] : CommGroupWithZero (Lex α) := h
+instance [GroupWithZero α] : GroupWithZero (Lex α) := inferInstanceAs <| GroupWithZero α
+
+instance [CommGroupWithZero α] : CommGroupWithZero (Lex α) := inferInstanceAs <| CommGroupWithZero α
+
+end Lex

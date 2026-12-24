@@ -3,7 +3,10 @@ Copyright (c) 2023 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yaël Dillies
 -/
-import Mathlib.Algebra.Group.Action.Pointwise.Finset
+module
+
+public import Mathlib.Algebra.Group.Action.Pointwise.Finset
+
 import Mathlib.Algebra.Ring.Nat
 
 /-!
@@ -28,10 +31,11 @@ as internals of other proofs.
 Prove the invariance property of the Dyson e-transform.
 -/
 
+@[expose] public section
 
 open MulOpposite
 
-open Pointwise
+open scoped Pointwise
 
 variable {α : Type*} [DecidableEq α]
 
@@ -39,15 +43,14 @@ namespace Finset
 
 /-! ### Dyson e-transform -/
 
-
 section CommGroup
 
 variable [CommGroup α] (e : α) (x : Finset α × Finset α)
 
 /-- The **Dyson e-transform**. Turns `(s, t)` into `(s ∪ e • t, t ∩ e⁻¹ • s)`. This reduces the
 product of the two sets. -/
-@[to_additive (attr := simps) "The **Dyson e-transform**.
-Turns `(s, t)` into `(s ∪ e +ᵥ t, t ∩ -e +ᵥ s)`. This reduces the sum of the two sets."]
+@[to_additive (attr := simps) /-- The **Dyson e-transform**.
+Turns `(s, t)` into `(s ∪ e +ᵥ t, t ∩ -e +ᵥ s)`. This reduces the sum of the two sets. -/]
 def mulDysonETransform : Finset α × Finset α :=
   (x.1 ∪ e • x.2, x.2 ∩ e⁻¹ • x.1)
 
@@ -57,6 +60,7 @@ theorem mulDysonETransform.subset :
   refine union_mul_inter_subset_union.trans (union_subset Subset.rfl ?_)
   rw [mul_smul_comm, smul_mul_assoc, inv_smul_smul, mul_comm]
 
+set_option backward.defeqAttrib.useBackward true in
 @[to_additive]
 theorem mulDysonETransform.card :
     (mulDysonETransform e x).1.card + (mulDysonETransform e x).2.card = x.1.card + x.2.card := by
@@ -64,6 +68,7 @@ theorem mulDysonETransform.card :
   rw [← card_smul_finset e (_ ∩ _), smul_finset_inter, smul_inv_smul, inter_comm,
     card_union_add_card_inter, card_smul_finset]
 
+set_option backward.defeqAttrib.useBackward true in
 @[to_additive (attr := simp)]
 theorem mulDysonETransform_idem :
     mulDysonETransform e (mulDysonETransform e x) = mulDysonETransform e x := by
@@ -75,6 +80,7 @@ theorem mulDysonETransform_idem :
 
 variable {e x}
 
+set_option backward.defeqAttrib.useBackward true in
 @[to_additive]
 theorem mulDysonETransform.smul_finset_snd_subset_fst :
     e • (mulDysonETransform e x).2 ⊆ (mulDysonETransform e x).1 := by
@@ -94,22 +100,21 @@ This pair of transforms doesn't seem to be named in the literature. It is used b
 bound on Roth numbers, and by DeVos in his proof of Cauchy-Davenport.
 -/
 
-
 section Group
 
 variable [Group α] (e : α) (x : Finset α × Finset α)
 
 /-- An **e-transform**. Turns `(s, t)` into `(s ∩ s • e, t ∪ e⁻¹ • t)`. This reduces the
 product of the two sets. -/
-@[to_additive (attr := simps) "An **e-transform**.
-Turns `(s, t)` into `(s ∩ s +ᵥ e, t ∪ -e +ᵥ t)`. This reduces the sum of the two sets."]
+@[to_additive (attr := simps) /-- An **e-transform**.
+Turns `(s, t)` into `(s ∩ s +ᵥ e, t ∪ -e +ᵥ t)`. This reduces the sum of the two sets. -/]
 def mulETransformLeft : Finset α × Finset α :=
   (x.1 ∩ op e • x.1, x.2 ∪ e⁻¹ • x.2)
 
 /-- An **e-transform**. Turns `(s, t)` into `(s ∪ s • e, t ∩ e⁻¹ • t)`. This reduces the
 product of the two sets. -/
-@[to_additive (attr := simps) "An **e-transform**.
-Turns `(s, t)` into `(s ∪ s +ᵥ e, t ∩ -e +ᵥ t)`. This reduces the sum of the two sets."]
+@[to_additive (attr := simps) /-- An **e-transform**.
+Turns `(s, t)` into `(s ∪ s +ᵥ e, t ∩ -e +ᵥ t)`. This reduces the sum of the two sets. -/]
 def mulETransformRight : Finset α × Finset α :=
   (x.1 ∪ op e • x.1, x.2 ∩ e⁻¹ • x.2)
 
@@ -142,8 +147,8 @@ theorem mulETransformRight.card :
   (card_union_add_card_inter _ _).trans <| by rw [card_smul_finset, two_mul]
 
 /-- This statement is meant to be combined with `le_or_lt_of_add_le_add` and similar lemmas. -/
-@[to_additive AddETransform.card "This statement is meant to be combined with
-`le_or_lt_of_add_le_add` and similar lemmas."]
+@[to_additive AddETransform.card /-- This statement is meant to be combined with
+`le_or_lt_of_add_le_add` and similar lemmas. -/]
 protected theorem MulETransform.card :
     (mulETransformLeft e x).1.card + (mulETransformLeft e x).2.card +
         ((mulETransformRight e x).1.card + (mulETransformRight e x).2.card) =

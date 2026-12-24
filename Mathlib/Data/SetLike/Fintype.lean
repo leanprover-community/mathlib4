@@ -1,10 +1,11 @@
 /-
-Copyright (c) 2021 . All rights reserved.
+Copyright (c) 2021 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
 -/
-import Mathlib.Data.SetLike.Basic
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Set-like fintype
@@ -13,6 +14,7 @@ This file contains a fintype instance for set-like objects such as subgroups. If
 and `Fintype B` then `Fintype A`.
 -/
 
+public section
 
 namespace SetLike
 

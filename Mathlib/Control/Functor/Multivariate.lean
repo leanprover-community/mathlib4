@@ -3,21 +3,20 @@ Copyright (c) 2018 Jeremy Avigad. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Avigad, Mario Carneiro, Simon Hudon
 -/
-import Mathlib.Data.Fin.Fin2
-import Mathlib.Data.TypeVec
-import Mathlib.Logic.Equiv.Defs
+module
+
+public import Mathlib.Data.TypeVec
 
 /-!
-
 # Functors between the category of tuples of types, and the category Type
 
 Features:
 
 * `MvFunctor n` : the type class of multivariate functors
 * `f <$$> x`    : notation for map
-
 -/
 
+@[expose] public section
 
 universe u v w
 
@@ -36,7 +35,7 @@ variable {n : ℕ}
 
 namespace MvFunctor
 
-variable {α β : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
+variable {α : TypeVec.{u} n} {F : TypeVec.{u} n → Type v} [MvFunctor F]
 
 /-- predicate lifting over multivariate functors -/
 def LiftP {α : TypeVec n} (P : ∀ i, α i → Prop) (x : F α) : Prop :=
@@ -57,8 +56,6 @@ theorem of_mem_supp {α : TypeVec n} {x : F α} {P : ∀ ⦃i⦄, α i → Prop}
     ∀ y ∈ supp x i, P y := fun _y hy => hy h
 
 end MvFunctor
-
-
 
 /-- laws for `MvFunctor` -/
 class LawfulMvFunctor {n : ℕ} (F : TypeVec n → Type*) [MvFunctor F] : Prop where
@@ -83,7 +80,6 @@ variable (P : α ⟹ «repeat» n Prop) (R : α ⊗ α ⟹ «repeat» n Prop)
 /-- adapt `MvFunctor.LiftP` to accept predicates as arrows -/
 def LiftP' : F α → Prop :=
   MvFunctor.LiftP fun i x => ofRepeat <| P i x
-
 
 /-- adapt `MvFunctor.LiftR` to accept relations as arrows -/
 def LiftR' : F α → F α → Prop :=
@@ -117,9 +113,11 @@ theorem exists_iff_exists_of_mono {P : F α → Prop} {q : F β → Prop}
     rw [h₁]
     simp only [MvFunctor.map_map, h₀, LawfulMvFunctor.id_map, h₂]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem LiftP_def (x : F α) : LiftP' P x ↔ ∃ u : F (Subtype_ P), subtypeVal P <$$> u = x :=
   exists_iff_exists_of_mono F _ _ (toSubtype_of_subtype P) (by simp [MvFunctor.map_map])
 
+set_option backward.isDefEq.respectTransparency false in
 theorem LiftR_def (x y : F α) :
     LiftR' R x y ↔
       ∃ u : F (Subtype_ R),
@@ -133,17 +131,11 @@ end LiftP'
 
 end MvFunctor
 
-open Nat
-
 namespace MvFunctor
-
-open TypeVec
 
 section LiftPLastPredIff
 
 variable {F : TypeVec.{u} (n + 1) → Type*} [MvFunctor F] [LawfulMvFunctor F] {α : TypeVec.{u} n}
-
-open MvFunctor
 
 variable {β : Type u}
 variable (pp : β → Prop)
@@ -153,7 +145,7 @@ private def f :
       (fun i : Fin2 (n + 1) => { p_1 // ofRepeat (PredLast' α pp i p_1) }) ⟹ fun i : Fin2 (n + 1) =>
         { p_1 : (α ::: β) i // PredLast α pp p_1 }
   | _, α, Fin2.fs i, x =>
-    ⟨x.val, cast (by simp only [PredLast]; erw [const_iff_true]) x.property⟩
+    ⟨x.val, cast (by grind [PredLast]) x.property⟩
   | _, _, Fin2.fz, x => ⟨x.val, x.property⟩
 
 private def g :
@@ -164,6 +156,7 @@ private def g :
     ⟨x.val, cast (by simp only [PredLast]; erw [const_iff_true]) x.property⟩
   | _, _, Fin2.fz, x => ⟨x.val, x.property⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem LiftP_PredLast_iff {β} (P : β → Prop) (x : F (α ::: β)) :
     LiftP' (PredLast' _ P) x ↔ LiftP (PredLast _ P) x := by
   dsimp only [LiftP, LiftP']
@@ -177,10 +170,9 @@ theorem LiftP_PredLast_iff {β} (P : β → Prop) (x : F (α ::: β)) :
     ext i ⟨x, _⟩
     cases i <;> rfl
 
-open Function
-
 variable (rr : β → β → Prop)
 
+set_option backward.isDefEq.respectTransparency false in
 private def f' :
     ∀ n α,
       (fun i : Fin2 (n + 1) =>
@@ -190,6 +182,7 @@ private def f' :
     ⟨x.val, cast (by simp only [RelLast]; erw [repeatEq_iff_eq]) x.property⟩
   | _, _, Fin2.fz, x => ⟨x.val, x.property⟩
 
+set_option backward.isDefEq.respectTransparency false in
 private def g' :
     ∀ n α,
       (fun i : Fin2 (n + 1) => { p_1 : (α ::: β) i × _ // RelLast α rr p_1.fst p_1.snd }) ⟹
@@ -199,6 +192,7 @@ private def g' :
     ⟨x.val, cast (by simp only [RelLast]; erw [repeatEq_iff_eq]) x.property⟩
   | _, _, Fin2.fz, x => ⟨x.val, x.property⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem LiftR_RelLast_iff (x y : F (α ::: β)) :
     LiftR' (RelLast' _ rr) x y ↔ LiftR (RelLast _ rr) x y := by
   dsimp only [LiftR, LiftR']
@@ -207,17 +201,13 @@ theorem LiftR_RelLast_iff (x y : F (α ::: β)) :
     cases i <;> rfl
   · intros
     simp +unfoldPartialApp only [map_map, TypeVec.comp]
-    -- Porting note: proof was
-    -- rw [MvFunctor.map_map, MvFunctor.map_map, (· ⊚ ·), (· ⊚ ·)]
-    -- congr <;> ext i ⟨x, _⟩ <;> cases i <;> rfl
-    suffices (fun i t => t.val.fst) = ((fun i x => (MvFunctor.f' rr n α i x).val.fst))
-            ∧ (fun i t => t.val.snd) = ((fun i x => (MvFunctor.f' rr n α i x).val.snd)) by
-      rw [this.1, this.2]
-    constructor <;> ext i ⟨x, _⟩ <;> cases i <;> rfl
+    apply iff_of_eq -- Switch to `eq` so we can use `ext`
+    congr <;> ext i ⟨x, _⟩ <;> cases i <;> rfl
 
 end LiftPLastPredIff
 
 /-- Any type function that is (extensionally) equivalent to a functor, is itself a functor -/
+@[instance_reducible]
 def ofEquiv {F F' : TypeVec.{u} n → Type*} [MvFunctor F'] (eqv : ∀ α, F α ≃ F' α) :
     MvFunctor F where
   map f x := (eqv _).symm <| f <$$> eqv _ x

@@ -3,9 +3,11 @@ Copyright (c) 2022 Felix Weilacher. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Felix Weilacher
 -/
+module
 
-import Mathlib.Topology.Perfect
-import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Topology.Perfect
+
 import Mathlib.Topology.MetricSpace.CantorScheme
 import Mathlib.Topology.Metrizable.Real
 
@@ -22,49 +24,50 @@ including a version of the Cantor-Bendixson Theorem.
 
 ## References
 
-* [kechris1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 
 accumulation point, perfect set, cantor-bendixson.
 -/
 
-open Set Filter
+public section
+
+open Set Filter Metric Function
+open scoped ENNReal
 
 section CantorInjMetric
 
-open Function ENNReal
+variable {X : Type*} [MetricSpace X] {C : Set X} {ε : ℝ≥0∞}
 
-variable {α : Type*} [MetricSpace α] {C : Set α} {ε : ℝ≥0∞}
-
-private theorem Perfect.small_diam_aux (hC : Perfect C) (ε_pos : 0 < ε) {x : α} (xC : x ∈ C) :
-    let D := closure (EMetric.ball x (ε / 2) ∩ C)
-    Perfect D ∧ D.Nonempty ∧ D ⊆ C ∧ EMetric.diam D ≤ ε := by
-  have : x ∈ EMetric.ball x (ε / 2) := by
-    apply EMetric.mem_ball_self
+private theorem Perfect.small_diam_aux (hC : Perfect C) (ε_pos : 0 < ε) {x : X} (xC : x ∈ C) :
+    let D := closure (Metric.eball x (ε / 2) ∩ C)
+    Perfect D ∧ D.Nonempty ∧ D ⊆ C ∧ Metric.ediam D ≤ ε := by
+  have : x ∈ Metric.eball x (ε / 2) := by
+    apply Metric.mem_eball_self
     rw [ENNReal.div_pos_iff]
-    exact ⟨ne_of_gt ε_pos, by norm_num⟩
-  have := hC.closure_nhds_inter x xC this EMetric.isOpen_ball
+    exact ⟨ne_of_gt ε_pos, by simp⟩
+  have := hC.closure_nhds_inter x xC this Metric.isOpen_eball
   refine ⟨this.1, this.2, ?_, ?_⟩
-  · rw [IsClosed.closure_subset_iff hC.closed]
+  · rw [IsClosed.closure_subset_iff hC.isClosed]
     apply inter_subset_right
-  rw [EMetric.diam_closure]
-  apply le_trans (EMetric.diam_mono inter_subset_left)
-  convert EMetric.diam_ball (x := x)
-  rw [mul_comm, ENNReal.div_mul_cancel] <;> norm_num
+  rw [Metric.ediam_closure]
+  apply le_trans (Metric.ediam_mono inter_subset_left)
+  convert Metric.ediam_eball_le (x := x)
+  rw [mul_comm, ENNReal.div_mul_cancel] <;> simp
 
 /-- A refinement of `Perfect.splitting` for metric spaces, where we also control
 the diameter of the new perfect sets. -/
 theorem Perfect.small_diam_splitting (hC : Perfect C) (hnonempty : C.Nonempty) (ε_pos : 0 < ε) :
-    ∃ C₀ C₁ : Set α, (Perfect C₀ ∧ C₀.Nonempty ∧ C₀ ⊆ C ∧ EMetric.diam C₀ ≤ ε) ∧
-    (Perfect C₁ ∧ C₁.Nonempty ∧ C₁ ⊆ C ∧ EMetric.diam C₁ ≤ ε) ∧ Disjoint C₀ C₁ := by
+    ∃ C₀ C₁ : Set X, (Perfect C₀ ∧ C₀.Nonempty ∧ C₀ ⊆ C ∧ Metric.ediam C₀ ≤ ε) ∧
+    (Perfect C₁ ∧ C₁.Nonempty ∧ C₁ ⊆ C ∧ Metric.ediam C₁ ≤ ε) ∧ Disjoint C₀ C₁ := by
   rcases hC.splitting hnonempty with ⟨D₀, D₁, ⟨perf0, non0, sub0⟩, ⟨perf1, non1, sub1⟩, hdisj⟩
   obtain ⟨x₀, hx₀⟩ := non0
   obtain ⟨x₁, hx₁⟩ := non1
   rcases perf0.small_diam_aux ε_pos hx₀ with ⟨perf0', non0', sub0', diam0⟩
   rcases perf1.small_diam_aux ε_pos hx₁ with ⟨perf1', non1', sub1', diam1⟩
   refine
-    ⟨closure (EMetric.ball x₀ (ε / 2) ∩ D₀), closure (EMetric.ball x₁ (ε / 2) ∩ D₁),
+    ⟨closure (Metric.eball x₀ (ε / 2) ∩ D₀), closure (Metric.eball x₁ (ε / 2) ∩ D₁),
       ⟨perf0', non0', sub0'.trans sub0, diam0⟩, ⟨perf1', non1', sub1'.trans sub1, diam1⟩, ?_⟩
   apply Disjoint.mono _ _ hdisj <;> assumption
 
@@ -73,13 +76,13 @@ open CantorScheme
 /-- Any nonempty perfect set in a complete metric space admits a continuous injection
 from the Cantor space, `ℕ → Bool`. -/
 theorem Perfect.exists_nat_bool_injection
-    (hC : Perfect C) (hnonempty : C.Nonempty) [CompleteSpace α] :
-    ∃ f : (ℕ → Bool) → α, range f ⊆ C ∧ Continuous f ∧ Injective f := by
+    (hC : Perfect C) (hnonempty : C.Nonempty) [CompleteSpace X] :
+    ∃ f : (ℕ → Bool) → X, range f ⊆ C ∧ Continuous f ∧ Injective f := by
   obtain ⟨u, -, upos', hu⟩ := exists_seq_strictAnti_tendsto' (zero_lt_one' ℝ≥0∞)
   have upos := fun n => (upos' n).1
-  let P := Subtype fun E : Set α => Perfect E ∧ E.Nonempty
+  let P := Subtype fun E : Set X => Perfect E ∧ E.Nonempty
   choose C0 C1 h0 h1 hdisj using
-    fun {C : Set α} (hC : Perfect C) (hnonempty : C.Nonempty) {ε : ℝ≥0∞} (hε : 0 < ε) =>
+    fun {C : Set X} (hC : Perfect C) (hnonempty : C.Nonempty) {ε : ℝ≥0∞} (hε : 0 < ε) =>
     hC.small_diam_splitting hnonempty hε
   let DP : List Bool → P := fun l => by
     induction l with
@@ -90,9 +93,9 @@ theorem Perfect.exists_nat_bool_injection
         exact ⟨(h0 _ _ _).1, (h0 _ _ _).2.1⟩
       use C1 ih.property.1 ih.property.2 (upos (l.length + 1))
       exact ⟨(h1 _ _ _).1, (h1 _ _ _).2.1⟩
-  let D : List Bool → Set α := fun l => (DP l).val
+  let D : List Bool → Set X := fun l => (DP l).val
   have hanti : ClosureAntitone D := by
-    refine Antitone.closureAntitone ?_ fun l => (DP l).property.1.closed
+    refine Antitone.closureAntitone ?_ fun l => (DP l).property.1.isClosed
     intro l a
     cases a
     · exact (h0 _ _ _).2.2.1
@@ -130,10 +133,10 @@ end CantorInjMetric
 
 /-- Any closed uncountable subset of a Polish space admits a continuous injection
 from the Cantor space `ℕ → Bool`. -/
-theorem IsClosed.exists_nat_bool_injection_of_not_countable {α : Type*} [TopologicalSpace α]
-    [PolishSpace α] {C : Set α} (hC : IsClosed C) (hunc : ¬C.Countable) :
-    ∃ f : (ℕ → Bool) → α, range f ⊆ C ∧ Continuous f ∧ Function.Injective f := by
-  letI := TopologicalSpace.upgradeIsCompletelyMetrizable α
+theorem IsClosed.exists_nat_bool_injection_of_not_countable {X : Type*} [TopologicalSpace X]
+    [PolishSpace X] {C : Set X} (hC : IsClosed C) (hunc : ¬C.Countable) :
+    ∃ f : (ℕ → Bool) → X, range f ⊆ C ∧ Continuous f ∧ Function.Injective f := by
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable X
   obtain ⟨D, hD, Dnonempty, hDC⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable hC hunc
   obtain ⟨f, hfD, hf⟩ := hD.exists_nat_bool_injection Dnonempty
   exact ⟨f, hfD.trans hDC, hf⟩

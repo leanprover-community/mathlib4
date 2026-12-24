@@ -3,8 +3,12 @@ Copyright (c) 2014 Parikshit Khanna. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Parikshit Khanna, Jeremy Avigad, Leonardo de Moura, Floris van Doorn, Mario Carneiro
 -/
-import Mathlib.Data.List.Defs
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Data.List.Defs
+public import Mathlib.Tactic.Common
+
+import Mathlib.Tactic.Attr.Core
 
 /-!
 # Map₂ Lemmas
@@ -17,8 +21,9 @@ Lists together. In particular, we include lemmas about:
 * `zipWith`
 * `zipLeft'`
 * `zipRight'`
-
 -/
+
+public section
 
 assert_not_exists GroupWithZero
 assert_not_exists Lattice
@@ -26,17 +31,15 @@ assert_not_exists Prod.swap_eq_iff_eq_swap
 assert_not_exists Ring
 assert_not_exists Set.range
 
-open Function
-
 open Nat hiding one_pos
 
 namespace List
 
 universe u v w
 
-variable {ι : Type*} {α : Type u} {β : Type v} {γ : Type w} {l₁ l₂ : List α}
+variable {α : Type u} {β : Type v} {γ : Type w}
 
-/-! ### map₂Left' -/
+/-! ## map₂Left' -/
 
 section Map₂Left'
 
@@ -48,7 +51,7 @@ theorem map₂Left'_nil_right (f : α → Option β → γ) (as) :
 
 end Map₂Left'
 
-/-! ### map₂Right' -/
+/-! ## map₂Right' -/
 
 section Map₂Right'
 
@@ -74,7 +77,7 @@ theorem map₂Right'_cons_cons :
 
 end Map₂Right'
 
-/-! ### zipWith -/
+/-! ## zipWith -/
 
 theorem nil_zipWith (f : α → β → γ) (l : List β) : zipWith f [] l = [] := by cases l <;> rfl
 
@@ -89,8 +92,7 @@ theorem zipWith_flip (f : α → β → γ) : ∀ as bs, zipWith (flip f) bs as 
     simp! [zipWith_flip]
     rfl
 
-
-/-! ### zipLeft' -/
+/-! ## zipLeft' -/
 
 section ZipLeft'
 
@@ -118,7 +120,7 @@ theorem zipLeft'_cons_cons :
 
 end ZipLeft'
 
-/-! ### zipRight' -/
+/-! ## zipRight' -/
 
 section ZipRight'
 
@@ -146,7 +148,7 @@ theorem zipRight'_cons_cons :
 
 end ZipRight'
 
-/-! ### map₂Left -/
+/-! ## map₂Left -/
 
 section Map₂Left
 
@@ -174,7 +176,7 @@ theorem map₂Left_eq_zipWith :
 
 end Map₂Left
 
-/-! ### map₂Right -/
+/-! ## map₂Right -/
 
 section Map₂Right
 
@@ -206,7 +208,7 @@ theorem map₂Right_eq_zipWith (h : length bs ≤ length as) :
 
 end Map₂Right
 
-/-! ### zipLeft -/
+/-! ## zipLeft -/
 
 section ZipLeft
 
@@ -242,7 +244,7 @@ theorem zipLeft_eq_zipLeft' (as : List α) (bs : List β) : zipLeft as bs = (zip
 
 end ZipLeft
 
-/-! ### zipRight -/
+/-! ## zipRight -/
 
 section ZipRight
 

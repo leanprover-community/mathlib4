@@ -3,7 +3,9 @@ Copyright (c) 2020 Johan Commelin. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Johan Commelin
 -/
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # `comap` operation on `MvPolynomial`
@@ -17,12 +19,12 @@ This file defines the `comap` function on `MvPolynomial`.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 -/
 
+@[expose] public section
 
 namespace MvPolynomial
 
@@ -43,7 +45,7 @@ theorem comap_apply (f : MvPolynomial σ R →ₐ[R] MvPolynomial τ R) (x : τ 
 @[simp]
 theorem comap_id_apply (x : σ → R) : comap (AlgHom.id R (MvPolynomial σ R)) x = x := by
   funext i
-  simp only [comap, AlgHom.id_apply, id, aeval_X]
+  simp only [comap, AlgHom.id_apply, aeval_X]
 
 variable (σ R)
 
@@ -62,7 +64,7 @@ theorem comap_comp_apply (f : MvPolynomial σ R →ₐ[R] MvPolynomial τ R)
     rw [AlgHom.comp_apply]
     suffices g = aeval fun i => g (X i) by rw [← this]
     exact aeval_unique g
-  · simp only [comap, aeval_eq_eval₂Hom, map_eval₂Hom, AlgHom.comp_apply]
+  · simp only [comap, aeval_eq_eval₂Hom, map_eval₂Hom]
     refine eval₂Hom_congr ?_ rfl rfl
     ext r
     apply aeval_C
