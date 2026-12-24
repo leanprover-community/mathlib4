@@ -353,9 +353,10 @@ section Symmetric
 
 variable {T : E →ₗ.[𝕜] E}
 
+variable (T) in
 /-- An operator `T` is symmetric if for all `x` and `y` in the domain of `T`,
 we have that `⟪T x, y⟫ = ⟪x, T y⟫`. -/
-def IsSymmetric (T : E →ₗ.[𝕜] E) : Prop :=
+def IsSymmetric : Prop :=
   T.IsFormalAdjoint T
 
 variable (hT : Dense (T.domain : Set E))
