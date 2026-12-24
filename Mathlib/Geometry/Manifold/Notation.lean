@@ -1104,7 +1104,7 @@ Supports parametrised families of sections; is not 100% bug-free yet! -/
   whenPPOption getPPNotation do
   let .lam n _ b _ ← getExpr | failure
   guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
+  let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab -- TODO wrong!
   -- TODO: this always adds parentheses; find a more parsimonious way!
   `((T% $σs)) >>= annotateGoToSyntaxDef
 
