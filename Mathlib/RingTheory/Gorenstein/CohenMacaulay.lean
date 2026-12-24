@@ -751,7 +751,7 @@ lemma Module.length_ne_top_of_support_subset (M : Type*) [AddCommGroup M] [Modul
   | quotient N p e =>
     simp only [e.support_eq, support_eq_zeroLocus, Ideal.annihilator_quotient,
       Set.subset_singleton_iff, PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe] at h
-    have : IsSimpleModule R (R ⧸ p.1) := isSimpleModule_iff_isCoatom.mpr (by
+    have : IsSimpleModule R (R ⧸ p.asIdeal) := isSimpleModule_iff_isCoatom.mpr (by
       simpa [p.ext_iff.mp (h p (le_refl _)), closedPoint] using (maximalIdeal.isMaximal R).out)
     simp [e.length_eq]
   | exact N₁ N₂ N₃ f g inj surj exac ih1 ih3 =>
@@ -783,7 +783,7 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
     have injlt : HasInjectiveDimensionLT (ModuleCat.of R R) k := by
       apply ModuleCat.hasInjectiveDimensionLT_of_quotients _ _ (fun I ↦ ?_)
       apply ext_subsingleton_of_support_subset _ _ k (fun p hp ↦ ?_)
-      rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.1]
+      rw [Set.mem_ofPred_eq, Ring.KrullDimLE.eq_maximalIdeal_of_isPrime p.asIdeal]
       exact (((extFunctor k).mapIso (e (maximalIdeal R)).op).app
         (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp h
     exact (isGorensteinLocalRing_iff R).mpr (ne_top_of_lt (injectiveDimension_lt_iff.mpr injlt))
@@ -792,9 +792,9 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
       Module.support R (Ext M (ModuleCat.of R R) k) ⊆ {closedPoint R} := by
       intro p hp
       by_contra ne
-      have ltm : p.1 < maximalIdeal R := lt_of_le_of_ne (le_maximalIdeal_of_isPrime p.1) (by
-        simpa [PrimeSpectrum.ext_iff, closedPoint] using ne)
-      rcases exists_isPrime_no_insert p.1 ltm with ⟨q, qp, ple, qlt, hq⟩
+      have ltm : p.asIdeal < maximalIdeal R := lt_of_le_of_ne (le_maximalIdeal_of_isPrime p.asIdeal)
+        (by simpa [PrimeSpectrum.ext_iff, closedPoint] using ne)
+      rcases exists_isPrime_no_insert p.asIdeal ltm with ⟨q, qp, ple, qlt, hq⟩
       let Rq := Localization.AtPrime q
       obtain ⟨m, hm⟩ := FiniteRingKrullDim.ringKrullDim_eq_nat Rq
       have mle : m ≤ n := by
@@ -838,15 +838,15 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
       have : Subsingleton (Ext (ModuleCat.of R (QuotSMulTop x (R ⧸ p))) (ModuleCat.of R R) k) := by
         apply ext_subsingleton_of_support_subset
         intro q hq
-        have qnin : q.1 ∉ S := by
-          apply (hp q.1).mt
+        have qn : q.asIdeal ∉ S := by
+          apply (hp q.asIdeal).mt
           simp only [support_quotSMulTop, Set.mem_inter_iff, PrimeSpectrum.mem_zeroLocus,
             Set.singleton_subset_iff, SetLike.mem_coe, Module.mem_support_iff_of_finite] at hq
           apply not_not.mpr (lt_of_le_of_ne _ (ne_of_mem_of_not_mem' hq.2 nmem).symm)
           exact le_of_eq_of_le Ideal.annihilator_quotient.symm hq.1
-        simp only [Set.mem_ofPred_eq, q.2, true_and, not_nontrivial_iff_subsingleton, S] at qnin
-        exact (((extFunctor k).mapIso (e q.1).op).app
-          (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp qnin
+        simp only [Set.mem_ofPred_eq, q.isPrime, true_and, not_nontrivial_iff_subsingleton, S] at qn
+        exact (((extFunctor k).mapIso (e q.asIdeal).op).app
+          (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp qn
       let S := (ModuleCat.of R (R ⧸ p)).smulShortComplex x
       have S_exact : S.ShortExact := IsSMulRegular.smulShortComplex_shortExact reg
       have exac := Ext.contravariant_sequence_exact₂' S_exact (ModuleCat.of R R) k
@@ -875,8 +875,8 @@ lemma isGorensteinLocalRing_of_exists (k : ℕ) (gt : ringKrullDim R < k)
     have injlt : HasInjectiveDimensionLT (ModuleCat.of R R) k := by
       apply ModuleCat.hasInjectiveDimensionLT_of_quotients _ _ (fun I ↦ ?_)
       apply ext_subsingleton_of_support_subset _ _ k (fun p hp ↦ ?_)
-      apply (((extFunctor k).mapIso (e p.1).op).app
-        (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp (ext_zero p.1)
+      apply (((extFunctor k).mapIso (e p.asIdeal).op).app
+        (ModuleCat.of R R)).addCommGroupIsoToAddEquiv.subsingleton_congr.mp (ext_zero p.asIdeal)
     exact (isGorensteinLocalRing_iff R).mpr (injectiveDimension_lt_iff.mpr injlt).ne_top
 
 end
