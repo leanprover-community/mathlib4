@@ -35,7 +35,7 @@ namespace AlgebraicGeometry
 variable {X Y : Scheme.{u}}
 
 /-- The morphism property of finite étale morphisms of schemes. -/
-abbrev finiteEtale : MorphismProperty Scheme.{u} := @IsFinite ⊓ @Etale
+abbrev finiteEtale : MorphismProperty Scheme.{u} := isFinite ⊓ etale
 
 namespace finiteEtale
 

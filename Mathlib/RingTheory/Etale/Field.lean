@@ -30,7 +30,7 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 ## References
 
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section

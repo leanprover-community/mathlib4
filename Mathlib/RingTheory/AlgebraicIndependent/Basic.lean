@@ -46,7 +46,7 @@ defined to be the maximal cardinality of an `R`-algebraically independent set in
 
 theorem algebraicIndependent_iff_ker_eq_bot :
     AlgebraicIndependent R x ↔
-      RingHom.ker (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom = ⊥ :=
+      (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).ker = ⊥ :=
   RingHom.injective_iff_ker_eq_bot _
 
 @[simp]
@@ -176,7 +176,7 @@ theorem AlgebraicIndependent.restrictScalars {K : Type*} [CommRing K] [Algebra R
     [IsScalarTower R K A] (hinj : Function.Injective (algebraMap R K))
     (ai : AlgebraicIndependent K x) : AlgebraicIndependent R x := by
   have : (aeval x : MvPolynomial ι K →ₐ[K] A).toRingHom.comp (MvPolynomial.map (algebraMap R K)) =
-      (aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom := by
+      (aeval x : MvPolynomial ι R →ₐ[R] A) := by
     ext <;> simp [algebraMap_eq_smul_one]
   change Injective (aeval x).toRingHom
   rw [← this, RingHom.coe_comp]
@@ -188,8 +188,7 @@ variable {S B FRS FAB : Type*} [CommRing S] [CommRing B] [Algebra S B]
 
 section
 
-variable [FunLike FRS R S] [RingHomClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R →+* S) (g : A →+* B)
 
 theorem AlgebraicIndependent.of_ringHom_of_comp_eq (H : AlgebraicIndependent S (g ∘ x))
     (hf : Function.Injective f)
@@ -198,9 +197,9 @@ theorem AlgebraicIndependent.of_ringHom_of_comp_eq (H : AlgebraicIndependent S (
   rw [algebraicIndependent_iff] at H ⊢
   intro p hp
   have := H (p.map f) <| by
-    have : (g : A →+* B) _ = _ := congr(g $hp)
+    have := congr(g $hp)
     rwa [map_zero, map_aeval, ← h, ← eval₂Hom_map_hom, ← aeval_eq_eval₂Hom] at this
-  exact map_injective (f : R →+* S) hf (by rwa [map_zero])
+  exact map_injective f hf (by rwa [map_zero])
 
 theorem AlgebraicIndependent.ringHom_of_comp_eq (H : AlgebraicIndependent R x)
     (hf : Function.Surjective f) (hg : Function.Injective g)
@@ -208,23 +207,22 @@ theorem AlgebraicIndependent.ringHom_of_comp_eq (H : AlgebraicIndependent R x)
     AlgebraicIndependent S (g ∘ x) := by
   rw [algebraicIndependent_iff] at H ⊢
   intro p hp
-  obtain ⟨q, rfl⟩ := map_surjective (f : R →+* S) hf p
-  rw [H q (hg (by rwa [map_zero, ← RingHom.coe_coe g, map_aeval, ← h, ← eval₂Hom_map_hom,
-    ← aeval_eq_eval₂Hom])), map_zero]
+  obtain ⟨q, rfl⟩ := map_surjective f hf p
+  rw [H q (hg (by rwa [map_zero, map_aeval, ← h, ← eval₂Hom_map_hom, ← aeval_eq_eval₂Hom])),
+    map_zero]
 
 end
 
 section
 
-variable [EquivLike FRS R S] [RingEquivClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R ≃+* S) (g : A →+* B)
 
 theorem algebraicIndependent_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) :
     AlgebraicIndependent S (g ∘ x) ↔ AlgebraicIndependent R x :=
-  ⟨fun H ↦ H.of_ringHom_of_comp_eq f g (EquivLike.injective f) h,
-    fun H ↦ H.ringHom_of_comp_eq f g (EquivLike.surjective f) hg h⟩
+  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g f.injective h,
+    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g f.surjective hg h⟩
 
 end
 
@@ -367,7 +365,7 @@ theorem algebraicIndependent_comp_subtype {s : Set ι} :
       ∀ p ∈ MvPolynomial.supported R s, aeval x p = 0 → p = 0 := by
   have : (aeval (x ∘ (↑) : s → A) : _ →ₐ[R] _) = (aeval x).comp (rename (↑)) := by ext; simp
   have : ∀ p : MvPolynomial s R, rename ((↑) : s → ι) p = 0 ↔ p = 0 :=
-    (injective_iff_map_eq_zero' (rename ((↑) : s → ι) : MvPolynomial s R →ₐ[R] _).toRingHom).1
+    (injective_iff_map_eq_zero' (rename ((↑) : s → ι) : MvPolynomial s R →ₐ[R] _)).1
       (rename_injective _ Subtype.val_injective)
   simp [algebraicIndependent_iff, supported_eq_range_rename, *]
 
@@ -424,7 +422,7 @@ theorem exists_maximal_algebraicIndependent (s t : Set A) (hst : s ⊆ t)
   exact fun x ⟨w, hyc, hwy⟩ ↦ (hc hyc).2 hwy
 
 theorem AlgebraicIndependent.repr_ker (hx : AlgebraicIndependent R x) :
-    RingHom.ker (hx.repr : adjoin R (range x) →+* MvPolynomial ι R) = ⊥ :=
+    hx.repr.ker = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1 (AlgEquiv.injective _)
 
 /-- The isomorphism between `MvPolynomial (Option ι) R` and the polynomial ring over
@@ -437,7 +435,7 @@ def AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin (hx : Algebraic
 theorem AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_apply
     (hx : AlgebraicIndependent R x) (y) :
     hx.mvPolynomialOptionEquivPolynomialAdjoin y =
-      Polynomial.map (hx.aevalEquiv : MvPolynomial ι R →+* adjoin R (range x))
+      Polynomial.map hx.aevalEquiv.toRingHom
         (aeval (fun o : Option ι => o.elim Polynomial.X fun s : ι => Polynomial.C (X s)) y) :=
   rfl
 
@@ -466,7 +464,7 @@ theorem AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_X_some
     hx.mvPolynomialOptionEquivPolynomialAdjoin (X (some i)) =
       Polynomial.C (hx.aevalEquiv (X i)) := by
   rw [AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_apply, aeval_X, Option.elim,
-    Polynomial.map_C, RingHom.coe_coe]
+    Polynomial.map_C, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
 
 theorem AlgebraicIndependent.aeval_comp_mvPolynomialOptionEquivPolynomialAdjoin
     (hx : AlgebraicIndependent R x) (a : A) :

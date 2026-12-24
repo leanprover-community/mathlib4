@@ -31,8 +31,8 @@ of unital C⋆-algebras (with `StarAlgHom`s) and of C⋆-algebras (with `NonUnit
 
 ## Main definitions
 
-  * `NonUnitalStarAlgHom`
-  * `StarAlgHom`
+* `NonUnitalStarAlgHom`
+* `StarAlgHom`
 
 ## Tags
 
@@ -62,6 +62,8 @@ structure NonUnitalStarAlgHom (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemir
 by forgetting the interaction with the star operation. -/
 add_decl_doc NonUnitalStarAlgHom.toNonUnitalAlgHom
 
+attribute [coe] NonUnitalStarAlgHom.toNonUnitalAlgHom
+
 namespace NonUnitalStarAlgHomClass
 
 variable {F R A B : Type*} [Monoid R]
@@ -72,7 +74,7 @@ variable [FunLike F A B] [NonUnitalAlgHomClass F R A B]
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` and `StarHomClass F A B`
 into an actual `NonUnitalStarAlgHom`. -/
 protected def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
-  { (f : A →ₙₐ[R] B) with
+  { NonUnitalAlgHom.ofClass f with
     map_star' := map_star f }
 
 @[deprecated (since := "2026-09-02")] alias toNonUnitalStarAlgHom := NonUnitalStarAlgHom.ofClass
@@ -112,6 +114,8 @@ protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass 
     ⇑(NonUnitalStarAlgHom.ofClass f) = f := rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := NonUnitalStarAlgHom.coe_ofClass
+
+instance : CoeOut (A →⋆ₙₐ[R] B) (A →ₙₐ[R] B) := ⟨NonUnitalStarAlgHom.toNonUnitalAlgHom⟩
 
 @[simp]
 theorem coe_toNonUnitalAlgHom {f : A →⋆ₙₐ[R] B} : (f.toNonUnitalAlgHom : A → B) = f :=
