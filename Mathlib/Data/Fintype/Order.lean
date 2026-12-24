@@ -293,13 +293,13 @@ lemma ciInf_mono {f g : ι → α} (H : ∀ (x : ι), f x ≤ g x) : iInf f ≤ 
 lemma le_ciSup (f : ι → α) (i : ι) : f i ≤ ⨆ j, f j :=
   le_ciSup_of_le i le_rfl
 
-@[to_dual ciInf_le_of_exists_le]
-theorem le_ciSup_of_exists_le {a : α} {f : ι → α} : (∃ x, a ≤ f x) → a ≤ ⨆ i, f i :=
-  fun ⟨x, hx⟩ ↦ hx.trans (le_ciSup f x)
+@[to_dual le_of_le_ciInf]
+theorem le_of_ciSup_le {a : α} {f : ι → α} (h : ⨆ i, f i ≤ a) (i : ι) : f i ≤ a :=
+  (le_ciSup f i).trans h
 
-@[to_dual forall_lt_of_lt_ciInf]
-theorem forall_lt_of_ciSup_lt {a : α} {f : ι → α} : ⨆ i, f i < a → ∀ x, f x < a :=
-  fun h x ↦ (le_ciSup f x).trans_lt h
+@[to_dual lt_of_lt_ciInf]
+theorem lt_of_ciSup_lt {a : α} {f : ι → α} (h : ⨆ i, f i < a) (i : ι) : f i < a :=
+  (le_ciSup f i).trans_lt h
 
 @[to_dual]
 lemma ciSup_sup [Nonempty ι] {f : ι → α} {a : α} :

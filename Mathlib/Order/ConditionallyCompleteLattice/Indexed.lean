@@ -79,6 +79,14 @@ theorem le_ciSup {f : ι → α} (H : BddAbove (range f)) (c : ι) : f c ≤ iSu
 theorem le_ciSup_of_le {f : ι → α} (H : BddAbove (range f)) (c : ι) (h : a ≤ f c) : a ≤ iSup f :=
   le_trans h (le_ciSup H c)
 
+@[to_dual le_of_le_ciInf]
+theorem le_of_ciSup_le {f : ι → α} (H : BddAbove (range f)) (h : ⨆ i, f i ≤ a) (i : ι) : f i ≤ a :=
+  (le_ciSup H i).trans h
+
+@[to_dual lt_of_lt_ciInf]
+theorem lt_of_ciSup_lt {f : ι → α} (H : BddAbove (range f)) (h : ⨆ i, f i < a) (i : ι) : f i < a :=
+  (le_ciSup H i).trans_lt h
+
 @[to_dual]
 theorem ciSup_extend_le {f : ι → β} {g : ι → α} (hg : BddAbove (range g)) {j : β → α}
     (hj : BddAbove (range j)) :
