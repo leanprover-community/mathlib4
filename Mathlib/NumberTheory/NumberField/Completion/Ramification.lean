@@ -15,7 +15,7 @@ This file studies the ramification of completions of number fields.
 
 ## Main definitions
 
-- `NumberField.InfinitePlace.inertiaDeg` : the inertia degree of a place `w` of `L` over a
+* `NumberField.InfinitePlace.inertiaDeg` : the inertia degree of a place `w` of `L` over a
   place `v` of `K`, defined as the local degree of the extension of completions at `w` and
   `v` if `w` lies over `v` and zero otherwise. The `v.Completion`-algebra structure on
   `w.Completion` used here is `AbsoluteValue.Completion.algebraOfLiesOver`, which is the unique
@@ -24,7 +24,7 @@ This file studies the ramification of completions of number fields.
 
 ## Main results
 
-- `NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank` : the degree of `L` over `K` is equal to
+* `NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank` : the degree of `L` over `K` is equal to
   the sum of the inertia degrees of the places of `L` over `v`.
 
 ## Tags

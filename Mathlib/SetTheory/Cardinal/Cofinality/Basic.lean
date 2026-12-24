@@ -5,7 +5,6 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
@@ -23,7 +22,7 @@ universe u v w
 
 variable {α γ : Type u} {β : Type v}
 
-/-! ### Cofinality of orders -/
+/-! ## Cofinality of orders -/
 
 namespace Order
 section Preorder

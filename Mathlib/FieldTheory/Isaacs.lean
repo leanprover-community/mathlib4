@@ -24,8 +24,8 @@ in `F[X]` has a root in `E`, then `E` is an algebraic closure of `F`.
 
 ## References
 
-[Isaacs1980] *Roots of Polynomials in Algebraic Extensions of Fields*,
-The American Mathematical Monthly
+* {cite "isaacs1980"}[I. M. Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_],
+  The American Mathematical Monthly
 -/
 
 public section
