@@ -377,13 +377,13 @@ variable [OrderBot α]
 
 @[to_dual ciInf_le_iff_of_ne_top]
 theorem le_ciSup_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
-  obtain _ | _ := isEmpty_or_nonempty ι
+  cases isEmpty_or_nonempty ι
   · simp [ha]
   · simp [le_ciSup_iff]
 
 @[to_dual lt_ciInf_iff_of_ne_top]
 theorem ciSup_lt_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : ⨆ i, f i < a ↔ ∀ x, f x < a := by
-  obtain _ | _ := isEmpty_or_nonempty ι
+  cases isEmpty_or_nonempty ι
   · simp [ha.bot_lt]
   · simp [ciSup_lt_iff]
 
@@ -398,7 +398,7 @@ theorem le_ciSup_of_exists_le {a : α} {f : ι → α} : (∃ x, a ≤ f x) → 
 
 @[to_dual forall_lt_of_lt_ciInf]
 theorem forall_lt_of_ciSup_lt {a : α} {f : ι → α} : ⨆ i, f i < a → ∀ x, f x < a := by
-  obtain _ | _ := isEmpty_or_nonempty ι
+  cases isEmpty_or_nonempty ι
   · simp
   · simp [ciSup_lt_iff]
 
