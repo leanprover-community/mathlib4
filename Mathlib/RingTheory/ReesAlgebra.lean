@@ -163,14 +163,16 @@ lemma mem_map_algebraMap_reesAlgebra_iff (f : reesAlgebra I) :
     apply this
     simpa [pow_succ'] using h i
 
+abbrev associatedGraded (I : Ideal R) : Type u :=
+  (reesAlgebra I) ⧸ I.map (algebraMap R (reesAlgebra I))
+
 /-- The canonical morphism from `reesAlgebra` to associated graded ring. -/
 noncomputable abbrev reesAlgebraToAssociatedGraded (I : Ideal R) :
-    (reesAlgebra I) →+* (reesAlgebra I) ⧸ I.map (algebraMap R (reesAlgebra I)) :=
+    (reesAlgebra I) →+* associatedGraded I :=
   Ideal.Quotient.mk (I.map (algebraMap R (reesAlgebra I)))
 
 /-- The ideal `⨁ i, J ⊓ Iⁱ / J ⊓ Iⁱ⁺¹` corresponding to an ideal `J` of `R`. -/
-noncomputable abbrev Ideal.toAssociatedGraded (J I : Ideal R) :
-    Ideal ((reesAlgebra I) ⧸ (I.map (algebraMap R (reesAlgebra I)))) :=
+noncomputable abbrev Ideal.toAssociatedGraded (J I : Ideal R) : Ideal (associatedGraded I) :=
   ((J.map Polynomial.C).comap (reesAlgebra I).val).map (reesAlgebraToAssociatedGraded I)
 
 lemma Polynomial.monomial_mem_of_mem {J : Ideal R} {f : R[X]} (mem : f ∈ J.map C) (n : ℕ) :
@@ -191,9 +193,9 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
   obtain ⟨s, hs⟩ := fg
   have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ by
     simpa [← hs] using Ideal.subset_span hx
-  have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) = _ :=
-    (Ideal.comap_map_of_surjective' (reesAlgebraToAssociatedGraded I) Ideal.Quotient.mk_surjective
-      ((J.map Polynomial.C).comap (reesAlgebra I).val)).trans (sup_comm _ _)
+  have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) =
+    (reesAlgebraToAssociatedGraded I).ker ⊔ (J.map C).comap (reesAlgebra I).val := by
+    rw [Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective, sup_comm]
   choose g g_spec using fun (x : s) ↦
     Ideal.exists_of_comap_eq_ker_sup _ Ideal.Quotient.mk_surjective this (smem x.val x.property)
   let ι := Sigma (fun (x : s) ↦ (g x).val.support)
@@ -209,7 +211,7 @@ lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
   use ι, f, deg, coeff
   refine ⟨inferInstance, fun i ↦ rfl, fun ⟨i, j⟩ ↦ ?_, le_antisymm ?_ ?_⟩
   · have := (g_spec i).1
-    simp only [Ideal.mem_comap, Subalgebra.coe_val, Ideal.mem_map_C_iff] at this
+    simp only [Ideal.mem_comap, Ideal.mem_map_C_iff] at this
     exact this j
   · simp only [Ideal.map_span, Ideal.span_le, Set.image_subset_iff]
     rintro x ⟨y, hy⟩
