@@ -640,11 +640,13 @@ variable [NonUnitalNonAssocSemiring A₂] [DistribMulAction R A₂]
 variable [NonUnitalNonAssocSemiring A₃] [DistribMulAction R A₃]
 
 /-- Reinterpret an algebra equivalence as a non-unital algebra homomorphism. -/
-@[simps apply]
+@[simps apply, coe]
 def toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : A₁ →ₙₐ[R] A₂ :=
   { e with
     toFun := e
     map_zero' := map_zero e }
+
+instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ →ₙₐ[R] A₂) := ⟨toNonUnitalAlgHom⟩
 
 @[simp]
 theorem coe_toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : ⇑e.toNonUnitalAlgHom = e :=
@@ -668,7 +670,8 @@ theorem toNonUnitalAlgHom_inj {e₁ e₂ : A₁ ≃ₐ[R] A₂} :
     e₁.toNonUnitalAlgHom = e₂.toNonUnitalAlgHom ↔ e₁ = e₂ :=
   toNonUnitalAlgHom_injective.eq_iff
 
-theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) : e.toNonUnitalAlgHom = (e : A₁ →ₙₐ[R] A₂) :=
+theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) :
+    e.toNonUnitalAlgHom = .ofClass e :=
   rfl
 
 end toNonUnitalAlgHom
@@ -680,6 +683,12 @@ variable [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂)
 @[simp]
 lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap := rfl
 
+@[simp]
+theorem toLinearMap_toNonUnitalAlgHom :
+    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
+  rfl
+
+@[simp]
 theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
   rfl
 
