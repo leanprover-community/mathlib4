@@ -335,7 +335,7 @@ partial def getFilesWithExtension
 The hash of a module is the name of its `.ltar` file. -/
 structure ModuleHash where
   hex : String
-  deriving BEq, Hashable, Ord, Inhabited, Repr
+  deriving BEq, Hashable, Inhabited, Repr
 
 namespace ModuleHash
 
@@ -374,9 +374,6 @@ def filterExists (hashMap : ModuleHashMap) (keep : Bool) : BaseIO ModuleHashMap 
     let exist ← (CACHEDIR / hash.asLTar).pathExists
     let add := if keep then exist else !exist
     if add then return acc.insert mod hash else return acc
-
-def hashes (hashMap : ModuleHashMap) : Std.TreeSet ModuleHash compare :=
-  hashMap.fold (init := ∅) fun acc _ hash => acc.insert hash
 
 end ModuleHashMap
 
