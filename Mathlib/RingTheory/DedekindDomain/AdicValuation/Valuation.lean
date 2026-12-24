@@ -711,18 +711,26 @@ end AbsoluteValue
 def unitValuation : Kˣ →* Multiplicative ℤ :=
   unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
 
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero := unitValuation
+
 @[simp]
 theorem coe_unitValuation (x : Kˣ) : (v.unitValuation x : ℤᵐ⁰) = v.valuation K x :=
   coe_unitsWithZeroEquiv_eq_units_val _
+
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq := coe_unitValuation
 
 theorem unitValuation_eq_iff {x : Kˣ} {m : Multiplicative ℤ} :
     v.unitValuation x = m ↔ v.valuation K x = m := by
   rw [← WithZero.coe_inj, coe_unitValuation]
 
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq_iff := unitValuation_eq_iff
+
 @[simp]
-theorem toAdd_unitValuation_eq_log (x : Kˣ) :
+theorem toAdd_unitValuation (x : Kˣ) :
     (v.unitValuation x).toAdd = log (v.valuation K x) :=
   congr(log $(v.coe_unitValuation x))
+
+@[deprecated (since := "2026-12-23")] alias toAdd_valuationOfNeZero_eq_log := toAdd_unitValuation
 
 variable (K) in
 theorem unitValuation_surjective : Function.Surjective (v.unitValuation (K := K)) := by
@@ -730,10 +738,15 @@ theorem unitValuation_surjective : Function.Surjective (v.unitValuation (K := K)
   obtain ⟨x, hx⟩ := v.valuation_surjective K m
   exact ⟨.mk0 x fun h ↦ by simp [h] at hx, v.unitValuation_eq_iff.mpr hx⟩
 
+@[deprecated (since := "2026-12-23")]
+alias valuationOfNeZero_surjective := unitValuation_surjective
+
 @[simp]
 theorem unitValuation_map_algebraMap (x : Rˣ) :
     v.unitValuation (Units.map (algebraMap R K : R →* K) x) = 1 := by
   simp [unitValuation_eq_iff, v.asIdeal.notMem_of_isUnit x.isUnit]
+
+@[deprecated (since := "2026-12-23")] alias valuation_of_unit_eq := unitValuation_map_algebraMap
 
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
 def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
@@ -741,39 +754,25 @@ def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :
     rintro _ ⟨x, rfl⟩
     simp
 
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod := unitValuationMod
+
 @[simp]
 theorem unitValuationMod_mk (n : ℕ) (x : Kˣ) :
     v.unitValuationMod n (x : Units.ModPow K n) = .ofAdd ((v.unitValuation x).toAdd : ZMod n) :=
   rfl
 
+@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod_mk := unitValuationMod_mk
+
 theorem unitValuationMod_mk_eq_one_iff {n : ℕ} {x : Kˣ} :
     v.unitValuationMod n (x : Units.ModPow K n) = 1 ↔ (n : ℤ) ∣ log (v.valuation K x) := by
   simp [ZMod.intCast_zmod_eq_zero_iff_dvd]
 
+@[deprecated (since := "2026-12-23")]
+alias valuationOfNeZeroMod_mk_eq_one_iff := unitValuationMod_mk_eq_one_iff
+
 theorem unitValuationMod_map_algebraMap (n : ℕ) (x : Rˣ) :
     v.unitValuationMod n (Units.map (algebraMap R K : R →* K) x : Units.ModPow K n) = 1 := by
   simp
-
-@[deprecated (since := "2026-12-23")] alias valuationOfNeZero := unitValuation
-
-@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq := coe_unitValuation
-
-@[deprecated (since := "2026-12-23")] alias valuationOfNeZero_eq_iff := unitValuation_eq_iff
-
-@[deprecated (since := "2026-12-23")]
-alias toAdd_valuationOfNeZero_eq_log := toAdd_unitValuation_eq_log
-
-@[deprecated (since := "2026-12-23")]
-alias valuationOfNeZero_surjective := unitValuation_surjective
-
-@[deprecated (since := "2026-12-23")] alias valuation_of_unit_eq := unitValuation_map_algebraMap
-
-@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod := unitValuationMod
-
-@[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod_mk := unitValuationMod_mk
-
-@[deprecated (since := "2026-12-23")]
-alias valuationOfNeZeroMod_mk_eq_one_iff := unitValuationMod_mk_eq_one_iff
 
 @[deprecated (since := "2026-12-23")]
 alias valuation_of_unit_mod_eq := unitValuationMod_map_algebraMap

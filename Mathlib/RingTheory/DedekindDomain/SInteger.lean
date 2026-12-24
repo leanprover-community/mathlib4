@@ -56,8 +56,8 @@ open scoped nonZeroDivisors
 
 universe u v
 
-variable {R : Type u} [CommRing R]
-  (S : Set <| HeightOneSpectrum R) (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
+variable {R : Type u} [CommRing R] (S : Set <| HeightOneSpectrum R)
+  (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
 
 namespace Set
 
@@ -81,13 +81,13 @@ lemma mem_integerSubmonoid_iff {r : R} :
 alias _root_.Localization.mem_submonoid_iff := mem_integerSubmonoid_iff
 
 @[simp]
-lemma integerSubmonoid_eq_primeCompl (P : HeightOneSpectrum R) :
+lemma integerSubmonoid_compl_singleton (P : HeightOneSpectrum R) :
     integerSubmonoid {P}ᶜ = P.asIdeal.primeCompl ⊓ R⁰ := by
   ext
   simp
 
 @[deprecated (since := "2026-12-23")]
-alias _root_.Localization.submonoid_eq_primeCompl := integerSubmonoid_eq_primeCompl
+alias _root_.Localization.submonoid_eq_primeCompl := integerSubmonoid_compl_singleton
 
 lemma integerSubmonoid_le_nonZeroDivisors : S.integerSubmonoid ≤ R⁰ := inf_le_right
 
@@ -99,11 +99,10 @@ variable [IsDedekindDomain R]
 /-- The `R`-subalgebra of `S`-integers of `K`. -/
 @[simps!]
 def integer : Subalgebra R K :=
-  {
-    (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
+  { (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
         {x : K | ∀ (v) (_ : v ∉ S), v.valuation K x ≤ 1} <|
-      Set.ext fun _ => by simp [SetLike.mem_coe] with
-    algebraMap_mem' := fun x v _ => v.valuation_le_one x }
+      Set.ext fun _ ↦ by simp [SetLike.mem_coe] with
+    algebraMap_mem' := fun x v _ ↦ v.valuation_le_one x }
 
 theorem integer_eq :
     (S.integer K).toSubring =
@@ -114,8 +113,7 @@ theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv
     v.valuation K x ≤ 1 :=
   x.property v hv
 
-variable (R)
-
+variable (R) in
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
 @[simp] lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
   ext
@@ -124,6 +122,7 @@ variable (R)
 @[deprecated (since := "2026-12-23")]
 alias _root_.IsDedekindDomain.integer_univ := integer_univ
 
+variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
 just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
 @[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ := by
@@ -172,7 +171,7 @@ alias _root_.IsDedekindDomain.exists_mul_algebraMap_eq_algebraMap :=
   exists_mul_algebraMap_eq_algebraMap
 
 /-- When every class in the class group has finite order, the ring of `S`-integers is the
-  localization of `R` at `Set.integerSubmonoid S`, the submonoid of non-zero elements of `R`
+  localization of `R` at `S.integerSubmonoid`, the submonoid of non-zero elements of `R`
   not contained in any prime ideal away from `S`. -/
 instance [Fact (IsMulTorsion (ClassGroup R))] :
     IsLocalization S.integerSubmonoid (S.integer K) where
@@ -184,7 +183,7 @@ instance [Fact (IsMulTorsion (ClassGroup R))] :
         fun _ _ ↦ by simp_all [HeightOneSpectrum.valuation_of_algebraMap,
           HeightOneSpectrum.intValuation_eq_one_iff.2]⟩,
       by simp [Subtype.ext_iff, h₀], by simp [Subtype.ext_iff, h₀]⟩, rfl⟩
-  surj := exists_mul_algebraMap_eq_algebraMap R S K
+  surj := exists_mul_algebraMap_eq_algebraMap S K
   exists_of_eq := fun h ↦
     ⟨1, by simpa using (IsFractionRing.injective R K (congrArg Subtype.val h))⟩
 
@@ -192,8 +191,6 @@ instance [Fact (IsMulTorsion (ClassGroup R))] :
   order. -/
 instance [Fact (IsMulTorsion (ClassGroup R))] : IsDedekindDomain (S.integer K) :=
   IsLocalization.isDedekindDomain _ S.integerSubmonoid_le_nonZeroDivisors _
-
-variable {R}
 
 /-! ## `S`-units -/
 
