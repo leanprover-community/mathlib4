@@ -6,8 +6,8 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Data.List.Lattice
-public import Mathlib.Data.Bool.Basic
-public import Mathlib.Order.Lattice
+
+import Mathlib.Order.Lattice
 
 /-!
 # Intervals in ℕ
@@ -16,21 +16,22 @@ This file defines intervals of naturals. `List.Ico m n` is the list of integers 
 and strictly less than `n`.
 
 ## TODO
-- Define `Ioo` and `Icc`, state basic lemmas about them.
-- Also do the versions for integers?
-- One could generalise even further, defining 'locally finite partial orders', for which
+
+* Define `Ioo` and `Icc`, state basic lemmas about them.
+* Also do the versions for integers?
+* One could generalise even further, defining 'locally finite partial orders', for which
   `Set.Ico a b` is `[Finite]`, and 'locally finite total orders', for which there is a list model.
-- Once the above is done, get rid of `Int.range` (and maybe `List.range'`?).
+* Once the above is done, get rid of `Int.range` (and maybe `List.range'`?).
 -/
 
 @[expose] public section
-
 
 open Nat
 
 namespace List
 
-/-- `Ico n m` is the list of natural numbers `n ≤ x < m`.
+/--
+`Ico n m` is the list of natural numbers `n ≤ x < m`.
 (Ico stands for "interval, closed-open".)
 
 See also `Mathlib/Order/Interval/Basic.lean` for modelling intervals in general preorders, as well
@@ -83,7 +84,7 @@ theorem eq_empty_iff {n m : ℕ} : Ico n m = [] ↔ m ≤ n :=
 theorem append_consecutive {n m l : ℕ} (hnm : n ≤ m) (hml : m ≤ l) :
     Ico n m ++ Ico m l = Ico n l := by
   dsimp only [Ico]
-  convert! range'_append using 2
+  convert range'_append using 2
   · rw [Nat.one_mul, Nat.add_sub_cancel' hnm]
   · lia
 

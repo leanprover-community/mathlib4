@@ -84,7 +84,7 @@ variable (J C)
 /-- Functorially associated to each functor `J ⥤ C`, we have the `C`-presheaf consisting of
 cones with a given cone point.
 -/
-@[simps! obj_obj obj_map map_app]
+@[simps! obj_obj obj_map map_app, implicit_reducible]
 def cones : (J ⥤ C) ⥤ Cᵒᵖ ⥤ Type (max u₁ v₃) where
   obj := Functor.cones
   map f := whiskerLeft (const J).op (yoneda.map f)
@@ -92,7 +92,7 @@ def cones : (J ⥤ C) ⥤ Cᵒᵖ ⥤ Type (max u₁ v₃) where
 /-- Contravariantly associated to each functor `J ⥤ C`, we have the `C`-copresheaf consisting of
 cocones with a given cocone point.
 -/
-@[simps! obj_obj obj_map map_app]
+@[simps! obj_obj obj_map map_app, implicit_reducible]
 def cocones : (J ⥤ C)ᵒᵖ ⥤ C ⥤ Type (max u₁ v₃) where
   obj F := Functor.cocones (unop F)
   map f := whiskerLeft (const J) (coyoneda.map f)
@@ -174,20 +174,14 @@ variable {F : J ⥤ C}
 namespace Cone
 
 /-- The isomorphism between a cone on `F` and an element of the functor `F.cones`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def equiv (F : J ⥤ C) : dsimp% Cone F ≅ Σ X, F.cones.obj X where
   hom := ↾fun c ↦ ⟨op c.pt, c.π⟩
   inv := ↾fun c ↦
     { pt := c.1.unop
       π := c.2 }
-  hom_inv_id := by
-    ext X
-    cases X
-    rfl
-  inv_hom_id := by
-    ext X
-    cases X
-    all_goals rfl
+  hom_inv_id := rfl
+  inv_hom_id := rfl
 
 /-- A map to the vertex of a cone naturally induces a cone by composition. -/
 @[simps]
@@ -215,19 +209,14 @@ end Cone
 namespace Cocone
 
 /-- The isomorphism between a cocone on `F` and an element of the functor `F.cocones`. -/
+@[simps! +dsimpLhs, implicit_reducible]
 def equiv (F : J ⥤ C) : Cocone F ≅ Σ X, F.cocones.obj X where
   hom := ↾fun c ↦ ⟨c.pt, c.ι⟩
   inv := ↾fun c ↦
     { pt := c.1
       ι := c.2 }
-  hom_inv_id := by
-    ext X
-    cases X
-    rfl
-  inv_hom_id := by
-    ext X
-    cases X
-    all_goals rfl
+  hom_inv_id := rfl
+  inv_hom_id := rfl
 
 /-- A map from the vertex of a cocone naturally induces a cocone by composition. -/
 @[simps]
@@ -299,9 +288,7 @@ namespace Cone
 
 /-- To give an isomorphism between cones, it suffices to give an
 isomorphism between their vertices which commutes with the cone maps. -/
-@[to_dual (attr := simps) extInv
-/-- To give an isomorphism between cocones, it suffices to give an
-isomorphism between their vertices which commutes with the cone maps. -/]
+@[simps]
 def ext {c c' : Cone F} (φ : c.pt ≅ c'.pt)
     (w : ∀ j, c.π.app j = φ.hom ≫ c'.π.app j := by cat_disch) : c ≅ c' where
   hom := { hom := φ.hom }
@@ -309,14 +296,22 @@ def ext {c c' : Cone F} (φ : c.pt ≅ c'.pt)
     { hom := φ.inv
       w := fun j => φ.inv_comp_eq.mpr (w j) }
 
-/-- To give an isomorphism between cones, it suffices to give an
-isomorphism between their vertices which commutes with the cone maps. -/
-@[to_dual (attr := reducible, simps! -isSimp) ext
 /-- To give an isomorphism between cocones, it suffices to give an
-isomorphism between their vertices which commutes with the cocone maps. -/]
-def extInv {c c' : Cone F} (φ : c.pt ≅ c'.pt)
-    (w : ∀ j, φ.inv ≫ c.π.app j = c'.π.app j := by cat_disch) : c ≅ c' :=
-  ext φ fun j ↦ (Iso.inv_comp_eq φ).mp (w j)
+isomorphism between their vertices which commutes with the cocone maps. -/
+@[simps]
+def _root_.CategoryTheory.Limits.Cocone.ext {c c' : Cocone F} (φ : c.pt ≅ c'.pt)
+    (w : ∀ j, dsimp% c.ι.app j ≫ φ.hom = c'.ι.app j := by cat_disch) : c ≅ c' where
+  hom := { hom := φ.hom }
+  inv :=
+    { hom := φ.inv
+      w := fun j => φ.comp_inv_eq.mpr (w j).symm }
+
+to_dual_for ext := Cocone.ext φ
+to_dual_for ext_hom_hom := Cocone.ext_inv_hom φ
+to_dual_for ext_inv_hom := Cocone.ext_hom_hom φ
+to_dual_for Cocone.ext := Cone.ext φ fun j ↦ (Iso.inv_comp_eq φ).mp (w j)
+to_dual_for Cocone.ext_hom_hom := ext_inv_hom φ fun j ↦ (Iso.inv_comp_eq φ).mp (w j)
+to_dual_for Cocone.ext_inv_hom := ext_hom_hom φ fun j ↦ (Iso.inv_comp_eq φ).mp (w j)
 
 attribute [aesop apply safe (rule_sets := [CategoryTheory])] Limits.Cone.ext Limits.Cocone.ext
 
@@ -415,7 +410,7 @@ def whiskering (E : K ⥤ J) : Cone F ⥤ Cone (E ⋙ F) where
 
 /-- Whiskering by an equivalence gives an equivalence between categories of cones.
 -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- Whiskering by an equivalence gives an equivalence between categories of cones.
 -/]
 def whiskeringEquivalence (e : K ≌ J) : Cone F ≌ Cone (e.functor ⋙ F) where
@@ -433,7 +428,7 @@ def whiskeringEquivalence (e : K ≌ J) : Cone F ≌ Cone (e.functor ⋙ F) wher
 /-- The categories of cones over `F` and `G` are equivalent if `F` and `G` are naturally isomorphic
 (possibly after changing the indexing category by an equivalence).
 -/
-@[to_dual (attr := simps! functor inverse unitIso counitIso)
+@[to_dual (attr := simps! functor inverse unitIso counitIso, implicit_reducible)
 /-- The categories of cocones over `F` and `G` are equivalent if `F` and `G` are naturally
 isomorphic (possibly after changing the indexing category by an equivalence).
 -/]
@@ -445,7 +440,8 @@ section
 variable (F)
 
 /-- Forget the cone structure and obtain just the cone point. -/
-@[to_dual (attr := simps) /-- Forget the cocone structure and obtain just the cocone point. -/]
+@[to_dual (attr := simps, implicit_reducible)
+  /-- Forget the cocone structure and obtain just the cocone point. -/]
 def forget : Cone F ⥤ C where
   obj t := t.pt
   map f := f.hom
@@ -480,13 +476,12 @@ instance functoriality_full [G.Full] [G.Faithful] : (functoriality F G).Full whe
 @[to_dual]
 instance functoriality_faithful [G.Faithful] : (functoriality F G).Faithful where
   map_injective {_X} {_Y} f g h :=
-    ConeMorphism.ext f g <| G.map_injective <| congr_arg ConeMorphism.hom h
+    ConeMorphism.ext f g <| G.map_injective congr(ConeMorphism.hom $h)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- If `e : C ≌ D` is an equivalence of categories, then `functoriality F e.functor` induces an
 equivalence between cones over `F` and cones over `F ⋙ e.functor`.
 -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- If `e : C ≌ D` is an equivalence of categories, then `functoriality F e.functor` induces an
 equivalence between cocones over `F` and cocones over `F ⋙ e.functor`.
 -/]
@@ -517,65 +512,6 @@ instance reflects_cone_isomorphism (F : C ⥤ D) [F.ReflectsIsomorphisms] (K : J
 end
 
 end Cone
-
-namespace Cones
-
-@[deprecated (since := "2026-03-06")] alias ext := Cone.ext
-@[deprecated (since := "2026-03-06")] alias eta := Cone.eta
-@[deprecated (since := "2026-03-06")] alias cone_iso_of_hom_iso := Cone.cone_iso_of_hom_iso
-@[deprecated (since := "2026-03-06")] alias extend := Cone.extendHom
-@[deprecated (since := "2026-03-06")] alias extendId := Cone.extendId
-@[deprecated (since := "2026-03-06")] alias extendComp := Cone.extendComp
-@[deprecated (since := "2026-03-06")] alias extendIso := Cone.extendIso
-@[deprecated (since := "2026-03-06")] alias postcompose := Cone.postcompose
-@[deprecated (since := "2026-03-06")] alias postcomposeComp := Cone.postcomposeComp
-@[deprecated (since := "2026-03-06")] alias postcomposeId := Cone.postcomposeId
-@[deprecated (since := "2026-03-06")] alias postcomposeEquivalence := Cone.postcomposeEquivalence
-@[deprecated (since := "2026-03-06")] alias whiskering := Cone.whiskering
-@[deprecated (since := "2026-03-06")] alias whiskeringEquivalence := Cone.whiskeringEquivalence
-@[deprecated (since := "2026-03-06")] alias equivalenceOfReindexing := Cone.equivalenceOfReindexing
-@[deprecated (since := "2026-03-06")] alias forget := Cone.forget
-@[deprecated (since := "2026-03-06")] alias functoriality := Cone.functoriality
-@[deprecated (since := "2026-03-06")]
-alias functorialityCompFunctoriality := Cone.functorialityCompFunctoriality
-@[deprecated (since := "2026-03-06")] alias functoriality_full := Cone.functoriality_full
-@[deprecated (since := "2026-03-06")] alias functoriality_faithful := Cone.functoriality_faithful
-@[deprecated (since := "2026-03-06")]
-alias functorialityEquivalence := Cone.functorialityEquivalence
-@[deprecated (since := "2026-03-06")]
-alias reflects_cone_isomorphism := Cone.reflects_cone_isomorphism
-
-end Cones
-
-namespace Cocones
-
-@[deprecated (since := "2026-03-06")] alias ext := Cocone.ext
-@[deprecated (since := "2026-03-06")] alias eta := Cocone.eta
-@[deprecated (since := "2026-03-06")] alias cone_iso_of_hom_iso := Cocone.cocone_iso_of_hom_iso
-@[deprecated (since := "2026-03-06")] alias extend := Cocone.extendHom
-@[deprecated (since := "2026-03-06")] alias extendId := Cocone.extendId
-@[deprecated (since := "2026-03-06")] alias extendComp := Cocone.extendComp
-@[deprecated (since := "2026-03-06")] alias extendIso := Cocone.extendIso
-@[deprecated (since := "2026-03-06")] alias postcompose := Cocone.precompose
-@[deprecated (since := "2026-03-06")] alias postcomposeComp := Cocone.precomposeComp
-@[deprecated (since := "2026-03-06")] alias postcomposeId := Cocone.precomposeId
-@[deprecated (since := "2026-03-06")] alias postcomposeEquivalence := Cocone.precomposeEquivalence
-@[deprecated (since := "2026-03-06")] alias whiskering := Cocone.whiskering
-@[deprecated (since := "2026-03-06")] alias whiskeringEquivalence := Cocone.whiskeringEquivalence
-@[deprecated (since := "2026-03-06")]
-alias equivalenceOfReindexing := Cocone.equivalenceOfReindexing
-@[deprecated (since := "2026-03-06")] alias forget := Cocone.forget
-@[deprecated (since := "2026-03-06")] alias functoriality := Cocone.functoriality
-@[deprecated (since := "2026-03-06")]
-alias functorialityCompFunctoriality := Cocone.functorialityCompFunctoriality
-@[deprecated (since := "2026-03-06")] alias functoriality_full := Cocone.functoriality_full
-@[deprecated (since := "2026-03-06")] alias functoriality_faithful := Cocone.functoriality_faithful
-@[deprecated (since := "2026-03-06")]
-alias functorialityEquivalence := Cocone.functorialityEquivalence
-@[deprecated (since := "2026-03-06")]
-alias reflects_cone_isomorphism := Cocone.reflects_cocone_isomorphism
-
-end Cocones
 
 end Limits
 
@@ -698,7 +634,7 @@ variable (F)
 /-- The category of cocones on `F` is equivalent to the opposite category of
 the category of cones on the opposite of `F`.
 -/
-@[to_dual (attr := simp)
+@[to_dual (attr := simps, implicit_reducible)
 /-- The category of cones on `F` is equivalent to the opposite category of
 the category of cocones on the opposite of `F`.
 -/]
@@ -724,12 +660,12 @@ def coconeEquivalenceOpConeOp : Cocone F ≌ (Cone F.op)ᵒᵖ where
   counitIso := Iso.refl _
 
 /-- Cones on `F : J ⥤ C` are equivalent to cocones on `F.op : Jᵒᵖ ⥤ Cᵒᵖ`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- Cocones on `F : J ⥤ C` are equivalent to cones on `F.op : Jᵒᵖ ⥤ Cᵒᵖ`. -/]
 def coneOpEquiv {F : J ⥤ C} : (Cone F)ᵒᵖ ≌ Cocone F.op where
   functor.obj c := c.unop.op
   functor.map f := { hom := f.unop.hom.op, w j := congr($(f.unop.w j.unop).op) }
-  inverse.obj c := .op <| c.unop
+  inverse.obj c := .op c.unop
   inverse.map f := ⟨{ hom := f.hom.unop, w j := congr($(f.w (.op j)).unop) }⟩
   unitIso := Iso.refl _
   counitIso := Iso.refl _
@@ -755,7 +691,7 @@ def coconeLeftOpOfCone (c : Cone F) : Cocone F.leftOp where
   ι := NatTrans.leftOp c.π
 
 /-- Cones on `F : J ⥤ Cᵒᵖ` are equivalent to cocones on `F.leftOp : Jᵒᵖ ⥤ C`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- Cocones on `F : J ⥤ Cᵒᵖ` are equivalent to cones on `F.leftOp : Jᵒᵖ ⥤ C`. -/]
 def coconeLeftOpOfConeEquiv {F : J ⥤ Cᵒᵖ} : (Cone F)ᵒᵖ ≌ Cocone F.leftOp where
   functor.obj c := coconeLeftOpOfCone c.unop
@@ -786,7 +722,7 @@ def coconeRightOpOfCone (c : Cone F) : Cocone F.rightOp where
   ι := NatTrans.rightOp c.π
 
 /-- Cones on `F : Jᵒᵖ ⥤ C` are equivalent to cocones on `F.rightOp : J ⥤ Cᵒᵖ`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- Cocones on `F : Jᵒᵖ ⥤ C` are equivalent to cones on `F.rightOp : J ⥤ Cᵒᵖ`. -/]
 def coconeRightOpOfConeEquiv {F : Jᵒᵖ ⥤ C} : (Cone F)ᵒᵖ ≌ Cocone F.rightOp where
   functor.obj c := coconeRightOpOfCone c.unop
@@ -817,7 +753,7 @@ def coconeUnopOfCone (c : Cone F) : Cocone F.unop where
   ι := NatTrans.unop c.π
 
 /-- Cones on `F : Jᵒᵖ ⥤ Cᵒᵖ` are equivalent to cocones on `F.unop : J ⥤ C`. -/
-@[to_dual (attr := simps)
+@[to_dual (attr := simps, implicit_reducible)
 /-- Cocones on `F : Jᵒᵖ ⥤ Cᵒᵖ` are equivalent to cones on `F.unop : J ⥤ C`. -/]
 def coconeUnopOfConeEquiv {F : Jᵒᵖ ⥤ Cᵒᵖ} : (Cone F)ᵒᵖ ≌ Cocone F.unop where
   functor.obj c := coconeUnopOfCone c.unop

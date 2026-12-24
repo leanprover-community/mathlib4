@@ -1,13 +1,11 @@
 /-
-Copyright (c) 2023 Markus Himmel. All rights reserved.
+Copyright (c) 2023 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Filtered.Basic
-public import Mathlib.Tactic.DepRewrite
 
 /-!
 # A functor from a small category to a filtered category factors through a small filtered category
@@ -15,7 +13,11 @@ public import Mathlib.Tactic.DepRewrite
 A consequence of this is that if `C` is filtered and finally small, then `C` is also
 "finally filtered-small", i.e., there is a final functor from a small filtered category to `C`.
 This is occasionally useful, for example in the proof of the recognition theorem for ind-objects
-(Proposition 6.1.5 in [Kashiwara2006]).
+(Proposition 6.1.5 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]).
+
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -43,10 +45,10 @@ inductive filteredClosure : ObjectProperty C
 /-- The full subcategory induced by the filtered closure of a family of objects is filtered. -/
 instance : IsFilteredOrEmpty (filteredClosure f).FullSubcategory where
   cocone_objs j j' :=
-    ⟨⟨max j.1 j'.1, filteredClosure.max j.2 j'.2⟩, ObjectProperty.homMk (leftToMax _ _),
-      ObjectProperty.homMk (rightToMax _ _), trivial⟩
+    ⟨⟨max j.obj j'.obj, filteredClosure.max j.property j'.property⟩,
+      ObjectProperty.homMk (leftToMax _ _), ObjectProperty.homMk (rightToMax _ _), trivial⟩
   cocone_maps {j j'} f f' :=
-    ⟨⟨coeq f.hom f'.hom, filteredClosure.coeq j.2 j'.2 f.hom f'.hom⟩,
+    ⟨⟨coeq f.hom f'.hom, filteredClosure.coeq j.property j'.property f.hom f'.hom⟩,
       ObjectProperty.homMk (coeqHom f.hom f'.hom),
       ObjectProperty.hom_ext _ (coeq_condition _ _)⟩
 
@@ -209,10 +211,10 @@ inductive cofilteredClosure : ObjectProperty C
 /-- The full subcategory induced by the cofiltered closure of a family is cofiltered. -/
 instance : IsCofilteredOrEmpty (cofilteredClosure f).FullSubcategory where
   cone_objs j j' :=
-    ⟨⟨min j.1 j'.1, cofilteredClosure.min j.2 j'.2⟩,
+    ⟨⟨min j.obj j'.obj, cofilteredClosure.min j.property j'.property⟩,
     ObjectProperty.homMk (minToLeft _ _), ObjectProperty.homMk (minToRight _ _), trivial⟩
   cone_maps {j j'} f f' :=
-    ⟨⟨eq f.hom f'.hom, cofilteredClosure.eq j.2 j'.2 f.hom f'.hom⟩,
+    ⟨⟨eq f.hom f'.hom, cofilteredClosure.eq j.property j'.property f.hom f'.hom⟩,
     ObjectProperty.homMk (eqHom f.hom f'.hom), ObjectProperty.hom_ext _ (eq_condition _ _)⟩
 
 namespace CofilteredClosureSmall

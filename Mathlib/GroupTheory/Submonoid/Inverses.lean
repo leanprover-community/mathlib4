@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 
 /-!
-
 # Submonoid of inverses
 
 Given a submonoid `N` of a monoid `M`, we define the submonoid `N.leftInv` as the submonoid of
@@ -32,7 +31,6 @@ implementation.
 
 @[expose] public section
 
-
 variable {M : Type*}
 
 namespace Submonoid
@@ -54,12 +52,6 @@ theorem _root_.IsUnit.submonoid.coe_inv [Monoid M] (x : IsUnit.submonoid M) :
     ↑x⁻¹ = (↑x.prop.unit⁻¹ : M) :=
   rfl
 
-@[deprecated (since := "2026-05-24")]
-alias _root_.AddSubmonoid.IsUnit.Submonoid.coe_neg := IsAddUnit.addSubmonoid.coe_neg
-set_option linter.dupNamespace false in
-@[to_additive existing, deprecated (since := "2026-05-24")]
-alias IsUnit.Submonoid.coe_inv := IsUnit.submonoid.coe_inv
-
 section Monoid
 
 variable [Monoid M] (S : Submonoid M)
@@ -76,7 +68,7 @@ def leftInv : Submonoid M where
 @[to_additive]
 theorem leftInv_leftInv_le : S.leftInv.leftInv ≤ S := by
   rintro x ⟨⟨y, z, h₁⟩, h₂ : x * y = 1⟩
-  convert! z.prop
+  convert z.prop
   rw [← mul_one x, ← h₁, ← mul_assoc, h₂, one_mul]
 
 @[to_additive]
@@ -146,7 +138,7 @@ set_option backward.isDefEq.respectTransparency false in
 is `AddEquiv` to `S`. -/]
 noncomputable def leftInvEquiv : S.leftInv ≃* S :=
   { S.fromCommLeftInv with
-    invFun := fun x ↦ ⟨↑(hS x.2).unit⁻¹, x, by simp⟩
+    invFun := fun x ↦ ⟨↑(hS x.property).unit⁻¹, x, by simp⟩
     left_inv := by
       intro x
       ext
@@ -175,12 +167,12 @@ theorem mul_leftInvEquiv (x : S.leftInv) : (x : M) * S.leftInvEquiv hS x = 1 := 
 
 @[to_additive (attr := simp)]
 theorem leftInvEquiv_symm_mul (x : S) : ((S.leftInvEquiv hS).symm x : M) * x = 1 := by
-  convert! S.mul_leftInvEquiv hS ((S.leftInvEquiv hS).symm x)
+  convert S.mul_leftInvEquiv hS ((S.leftInvEquiv hS).symm x)
   simp
 
 @[to_additive (attr := simp)]
 theorem mul_leftInvEquiv_symm (x : S) : (x : M) * (S.leftInvEquiv hS).symm x = 1 := by
-  convert! S.leftInvEquiv_mul hS ((S.leftInvEquiv hS).symm x)
+  convert S.leftInvEquiv_mul hS ((S.leftInvEquiv hS).symm x)
   simp
 
 end CommMonoid

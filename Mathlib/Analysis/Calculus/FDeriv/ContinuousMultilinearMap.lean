@@ -6,17 +6,18 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
-public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 /-!
 # Derivatives of operations on continuous multilinear maps
 
 In this file,
 
-- `ι` is an index type (`Fin n` in many applications);
-- `E`, `F i`, `G i`, `H`, are normed spaces for each `i : ι`;
-- `f x` is a continuous multilinear map from `Π i, G i` to `H`, depending on a parameter `x : E`;
-- for each `i : ι`, `g i x` is a continuous linear map `F i → G i`,
+* `ι` is an index type (`Fin n` in many applications);
+* `E`, `F i`, `G i`, `H`, are normed spaces for each `i : ι`;
+* `f x` is a continuous multilinear map from `Π i, G i` to `H`, depending on a parameter `x : E`;
+* for each `i : ι`, `g i x` is a continuous linear map `F i → G i`,
   depending on a parameter `x : E`.
 
 Given this data, for each `x` we can define a continuous multilinear map from `Π i, F i` to `H`
@@ -65,7 +66,7 @@ theorem ContinuousMultilinearMap.hasStrictFDerivAt_compContinuousLinearMap
         fg.1.fderivCompContinuousLinearMap fg.2 ∘L .snd _ _ _)
       fg := by
   have := (compContinuousLinearMapContinuousMultilinear 𝕜 F G H).hasStrictFDerivAt fg.2
-  convert! this.comp fg hasStrictFDerivAt_snd |>.clm_apply hasStrictFDerivAt_fst
+  apply (this.comp fg hasStrictFDerivAt_snd |>.clm_apply hasStrictFDerivAt_fst).congr_fderiv
   ext <;> simp [fderivCompContinuousLinearMap]
 
 theorem HasStrictFDerivAt.continuousMultilinearMapCompContinuousLinearMap

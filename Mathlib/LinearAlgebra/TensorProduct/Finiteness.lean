@@ -6,28 +6,27 @@ Authors: Jz Pan
 module
 
 public import Mathlib.LinearAlgebra.DFinsupp
-public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Map
+public import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
-
 # Some finiteness results of tensor product
 
 This file contains some finiteness results of tensor product.
 
-- `TensorProduct.exists_multiset`, `TensorProduct.exists_finsupp_left`,
+* `TensorProduct.exists_multiset`, `TensorProduct.exists_finsupp_left`,
   `TensorProduct.exists_finsupp_right`, `TensorProduct.exists_finset`:
   any element of `M ⊗[R] N` can be written as a finite sum of pure tensors.
   See also `TensorProduct.span_tmul_eq_top`.
 
-- `TensorProduct.exists_finite_submodule_left_of_setFinite`,
+* `TensorProduct.exists_finite_submodule_left_of_setFinite`,
   `TensorProduct.exists_finite_submodule_right_of_setFinite`,
   `TensorProduct.exists_finite_submodule_of_setFinite`:
   any finite subset of `M ⊗[R] N` is contained in `M' ⊗[R] N`,
   resp. `M ⊗[R] N'`, resp. `M' ⊗[R] N'`,
   for some finitely generated submodules `M'` and `N'` of `M` and `N`, respectively.
 
-- `TensorProduct.exists_finite_submodule_left_of_setFinite'`,
+* `TensorProduct.exists_finite_submodule_left_of_setFinite'`,
   `TensorProduct.exists_finite_submodule_right_of_setFinite'`,
   `TensorProduct.exists_finite_submodule_of_setFinite'`:
   variation of the above results where `M` and `N` are already submodules.
@@ -35,7 +34,6 @@ This file contains some finiteness results of tensor product.
 ## Tags
 
 tensor product, finitely generated
-
 -/
 
 public section
@@ -95,12 +93,14 @@ theorem exists_finset (x : M ⊗[R] N) :
   rw [h, Finsupp.sum]
   apply Finset.sum_nbij' (fun m ↦ ⟨m, S m⟩) Prod.fst <;> simp
 
-/-- For a finite subset `s` of `M ⊗[R] N`, there are finitely generated
+/--
+For a finite subset `s` of `M ⊗[R] N`, there are finitely generated
 submodules `M'` and `N'` of `M` and `N`, respectively, such that `s` is contained in the image
 of `M' ⊗[R] N'` in `M ⊗[R] N`.
 
 In particular, every element of a tensor product lies in the tensor product of some finite
-submodules. -/
+submodules.
+-/
 theorem exists_finite_submodule_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Finite) :
     ∃ (M' : Submodule R M) (N' : Submodule R N), Module.Finite R M' ∧ Module.Finite R N' ∧
       s ⊆ LinearMap.range (mapIncl M' N') := by
@@ -118,8 +118,8 @@ theorem exists_finite_submodule_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Fini
   · obtain ⟨M₁', N₁', hM₁', hN₁', h₁⟩ := hx
     obtain ⟨M₂', N₂', hM₂', hN₂', h₂⟩ := hy
     refine ⟨_, _, hM₁'.sup hM₂', hN₁'.sup hN₂', Set.insert_subset (add_mem ?_ ?_) fun z hz ↦ ?_⟩
-    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert x s))
-    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert y s))
+    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert_self x s))
+    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert_self y s))
     · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.subset_insert x s hz))
 
 /-- For a finite subset `s` of `M ⊗[R] N`, there exists a finitely generated
