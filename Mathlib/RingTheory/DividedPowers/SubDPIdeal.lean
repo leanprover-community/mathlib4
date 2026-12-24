@@ -316,7 +316,7 @@ instance : InfSet (SubDPIdeal hI) :=
     { carrier    := ⨅ s ∈ Insert.insert ⊤ S, (s : hI.SubDPIdeal).carrier
       isSubideal := fun x hx ↦ by
         simp only [mem_iInf] at hx
-        exact hx ⊤ (Set.mem_insert ⊤ S)
+        exact hx ⊤ (Set.mem_insert_self ⊤ S)
       dpow_mem   := fun _ hn x hx ↦ by
         simp only [mem_iInf] at hx ⊢
         exact fun s hs ↦ s.dpow_mem _ hn x (hx s hs) }⟩

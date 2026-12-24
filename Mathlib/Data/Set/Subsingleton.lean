@@ -175,7 +175,7 @@ theorem Nontrivial.mono (hs : s.Nontrivial) (hst : s ⊆ t) : t.Nontrivial :=
   ⟨x, hst hx, y, hst hy, hxy⟩
 
 theorem nontrivial_pair {x y} (hxy : x ≠ y) : ({x, y} : Set α).Nontrivial :=
-  ⟨x, mem_insert _ _, y, mem_insert_of_mem _ (mem_singleton _), hxy⟩
+  ⟨x, mem_insert_self _ _, y, mem_insert_of_mem _ (mem_singleton _), hxy⟩
 
 theorem nontrivial_of_pair_subset {x y} (hxy : x ≠ y) (h : {x, y} ⊆ s) : s.Nontrivial :=
   (nontrivial_pair hxy).mono h

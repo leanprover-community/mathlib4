@@ -46,7 +46,7 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     (x : α) :
     closure ({σ, swap x (σ x)} : Set (Perm α)) = ⊤ := by
   let H := closure ({σ, swap x (σ x)} : Set (Perm α))
-  have h3 : σ ∈ H := subset_closure (Set.mem_insert σ _)
+  have h3 : σ ∈ H := subset_closure (Set.mem_insert_self σ _)
   have h4 : swap x (σ x) ∈ H := subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))
   have step1 : ∀ n : ℕ, swap ((σ ^ n) x) ((σ ^ (n + 1) : Perm α) x) ∈ H := by
     intro n
@@ -105,7 +105,7 @@ theorem closure_cycle_coprime_swap {n : ℕ} {σ : Perm α} (h0 : Nat.Coprime n 
     h1'.of_pow (le_trans (supportFinset_pow_subset σ n) (ge_of_eq congr(supportFinset $hm)))
   rw [eq_top_iff, ← closure_cycle_adjacent_swap h1' h2' x, closure_le, Set.insert_subset_iff]
   exact
-    ⟨Subgroup.pow_mem (closure _) (subset_closure (Set.mem_insert σ _)) n,
+    ⟨Subgroup.pow_mem (closure _) (subset_closure (Set.mem_insert_self σ _)) n,
       Set.singleton_subset_iff.mpr (subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _)))⟩
 
 theorem closure_prime_cycle_swap {σ τ : Perm α} (h0 : (Fintype.card α).Prime) (h1 : IsCycle σ)
