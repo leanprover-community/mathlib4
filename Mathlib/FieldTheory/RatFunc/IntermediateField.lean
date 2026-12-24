@@ -85,7 +85,6 @@ theorem natDegree_denom_le_natDegree_minpolyX (hf : ¬∃ c, f = C c) :
     f.denom.natDegree ≤ (f.minpolyX K⟮f⟯).natDegree :=
   le_natDegree_of_ne_zero fun H ↦ hf (f.eq_C_of_minpolyX_coeff_eq_zero congr($(H).val))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem natDegree_num_le_natDegree_minpolyX (hf : ¬∃ c, f = C c) :
     f.num.natDegree ≤ (f.minpolyX K⟮f⟯).natDegree := by
   have f_ne_zero : f ≠ 0 := by
@@ -122,15 +121,13 @@ theorem transcendental_of_ne_C (hf : ¬∃ c, f = C c) : Transcendental K f := b
   rw [Algebra.transcendental_iff_not_isAlgebraic] at tr
   exact tr <| Algebra.IsAlgebraic.trans _ _ _ (alg := f.isAlgebraic_adjoin_simple_X' hf)
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem irreducible_minpolyX' (hf : ¬∃ c, f = C c) : Irreducible (f.minpolyX K[f]) := by
   let e := Polynomial.algEquivOfTranscendental K f (f.transcendental_of_ne_C hf)
   let φ : K[X][X] := f.num.map (algebraMap ..) -
     Polynomial.C Polynomial.X * f.denom.map (algebraMap ..)
   have φ_map : φ.mapEquiv e.toRingEquiv = (f.minpolyX K[f]) := by
-    simp only [algebraMap_eq, map_sub, mapEquiv_apply,
-      AlgEquiv.toRingEquiv_toRingHom, algEquivOfTranscendental_coe, Polynomial.map_map, map_mul,
-      map_C, RingHom.coe_coe, aeval_X, e, φ]
+    simp only [algebraMap_eq, map_sub, mapEquiv_apply, toRingHom_algEquivOfTranscendental,
+      Polynomial.map_map, map_mul, map_C, AlgHom.coe_toRingHom, aeval_X, e, φ]
     congr 2 <;> ext <;> simp
   rw [← φ_map, MulEquiv.irreducible_iff]
   have : φ = Bivariate.swap
@@ -142,7 +139,7 @@ theorem irreducible_minpolyX' (hf : ¬∃ c, f = C c) : Irreducible (f.minpolyX 
     rw [mul_comm]
     rfl
   rw [this, MulEquiv.irreducible_iff]
-  convert!
+  convert
     irreducible_C_mul_X_add_C (neg_ne_zero.mpr f.denom_ne_zero)
       ((IsCoprime.neg_right_iff _ _).mpr f.isCoprime_num_denom).symm.isRelPrime using 1
   rw [add_comm, X_mul_C, map_neg, neg_mul]
@@ -177,7 +174,7 @@ theorem finrank_eq_max_natDegree :
 
 theorem IntermediateField.isAlgebraic_X {E : IntermediateField K K⟮X⟯} (hE : E ≠ ⊥) :
     IsAlgebraic E (X : K⟮X⟯) := by
-  rw [ne_eq, ← le_bot_iff, SetLike.not_le_iff_exists] at hE
+  rw [ne_eq, ← le_bot_iff, not_le_iff_exists_mem_notMem] at hE
   obtain ⟨f, hf₁, hf₂⟩ := hE
   exact IsAlgebraic.tower_top_of_subalgebra_le (adjoin_simple_le_iff.mpr hf₁) <|
     f.isAlgebraic_adjoin_simple_X (by rintro ⟨c, rfl⟩; exact hf₂ ⟨c, rfl⟩)

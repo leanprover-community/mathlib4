@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -25,7 +25,6 @@ variable {C : Type u} [Category.{v} C] (F : C ⥤ Cat)
 
 open IsFiltered
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [IsFilteredOrEmpty C] [∀ c, IsFilteredOrEmpty (F.obj c)] :
     IsFilteredOrEmpty (Grothendieck F) := by
   refine ⟨?_, ?_⟩

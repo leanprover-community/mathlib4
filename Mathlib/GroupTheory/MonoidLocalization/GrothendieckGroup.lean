@@ -17,9 +17,9 @@ any commutative group `H`.
 Note that "Grothendieck group" also refers to the analogous construction in an abelian category
 obtained by formally making the last term of each short exact sequence invertible.
 
-### References
+## References
 
-* [*Grothendieck group*, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group#Grothendieck_group_of_a_commutative_monoid)
+* [_Grothendieck group_, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group#Grothendieck_group_of_a_commutative_monoid)
 -/
 
 @[expose] public section
@@ -65,7 +65,7 @@ instance instCommGroup : CommGroup (GrothendieckGroup M) where
   inv_mul_cancel a := by
     cases a using ind
     rw [inv_mk, mk_eq_monoidOf_mk', ← Submonoid.LocalizationMap.mk'_mul]
-    convert! Submonoid.LocalizationMap.mk'_self' _ _
+    convert Submonoid.LocalizationMap.mk'_self' _ _
     rw [mul_comm, Submonoid.coe_mul]
 
 @[to_additive (attr := simp)]
@@ -84,7 +84,6 @@ noncomputable def lift : (M →* G) ≃ (GrothendieckGroup M →* G) where
   left_inv f := by ext; simp
   right_inv f := by ext; simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 lemma lift_apply (f : M →* G) (x : GrothendieckGroup M) :
     lift f x = f ((monoidOf ⊤).sec x).1 / f ((monoidOf ⊤).sec x).2 := by

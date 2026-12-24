@@ -1,0 +1,103 @@
+/-
+Copyright (c) 2025 Christopher Hoskin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christopher Hoskin, Jireh Loreaux
+-/
+module
+
+public import Mathlib.Analysis.LocallyConvex.AbsConvex
+public import Mathlib.Analysis.LocallyConvex.Polar
+public import Mathlib.Analysis.RCLike.Basic
+
+import Mathlib.Analysis.Normed.Module.Dual
+
+/-!
+# Bipolar Theorem
+
+## Main statements
+
+* `LinearMap.flip_polar_polar`: The Bipolar Theorem: let `E` be a locally convex space over `𝕜` and
+  `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual system, i.e., the continuous linear functionals on `E`
+  are exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E`
+  coincides with its closed absolutely convex hull.
+
+## References
+
+* {cite "conway1990"}[Conway, _A course in functional analysis_]
+
+## Tags
+
+bipolar, locally convex space
+-/
+
+public section
+
+variable {𝕜 E F : Type*}
+
+namespace LinearMap
+
+open scoped ComplexOrder
+
+variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommMonoid F] [Module 𝕜 F]
+variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
+
+variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+  [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
+
+open IsCompatibleDual in
+/-- The **Bipolar Theorem**: let `E` be a locally convex space over `𝕜` and
+`B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual system, i.e., the continuous linear functionals on `E` are
+exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` coincides
+with its closed absolutely convex hull.
+
+{cite "conway1990"}[Conway, _A course in functional analysis_, Chapter V. 1.8] -/
+theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
+    (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
+  have := hs.to_subtype
+  /- The inclusion `closedAbsConvexHull 𝕜 s ⊆ B.flip.polar (B.polar s)` follows from minimality
+  of the closed absolutely convex hull. Indeed, being a polar, the latter is absolutely convex;
+  and since `(B, E, F)` forms a compatible dual system, `B.flip.polar _` is closed; finally,
+  `s ⊆ B.flip.polar (B.polar s)`. We're left to show that every `x` in the bipolar belongs to the
+  closed absolutely convex hull. -/
+  refine subset_antisymm (fun x hx ↦ ?_) <| closedAbsConvexHull_min (subset_bipolar B s)
+    (absConvex_polar _) (isClosed_polar B.flip _)
+  /- We argue by contradiction: assume `x ∈ B.flip.polar (B.polar s)`, but
+  `x ∉ closedAbsConvexHull 𝕜 s`. By the Hahn–Banach separation theorem, there is some
+  `f : StrongDual 𝕜 E` and `u : ℝ` such that `re (f a) < u` for all `a ∈ closedAbsConvexHull 𝕜 s`
+  and `u < re (f x)`. In particular, `0 < u`. Since `(B, E, F)` is a compatible dual system, `f` is
+  represented as `B · y` for some `y : F`. -/
+  by_contra hx'
+  obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
+    (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
+    isClosed_closedAbsConvexHull hx'
+  have hu : 0 < u := by
+    simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
+  obtain ⟨y, rfl⟩ := toStrongDual_surjective B f
+  /- To establish a contradiction, it suffices to show `‖B x y‖ ≤ u`. In turn, it suffices to show
+  that `‖B x (u⁻¹ • y)‖ ≤ 1`. Since `x ∈ B.flip.polar (B.polar s)`, we must show
+  `u⁻¹ • y ∈ B.polar s`, i.e., `‖B a y‖ ≤ u` for all `a ∈ s`, which follows from separation. -/
+  have hu' : (u : 𝕜) ≠ 0 := by simpa using hu.ne'
+  have hyu' : ∀ a ∈ closedAbsConvexHull 𝕜 s, ‖B a y‖ < u := by
+    simpa using (absConvex_convexClosedHull.1.image (toStrongDual B y : E →ₗ[𝕜] 𝕜))
+      |>.forall_ofReal_norm (P := (RCLike.re · < u)) (by simpa using hfu)
+  apply (hux.trans_le (RCLike.re_le_norm _)).not_ge
+  calc
+    ‖toStrongDual B y x‖ = ‖B x ((u : 𝕜) • (u : 𝕜)⁻¹ • y)‖ := by simp [(smul_inv_smul₀ hu' y)]
+    _ = u * ‖B x ((u : 𝕜)⁻¹ • y)‖ := by simp [abs_of_pos hu]
+    _ ≤ u * 1 := by
+      gcongr
+      refine hx _ <| (B.inv_smul_mem_polar_iff hu').mpr fun a ha ↦ ?_
+      simpa [abs_of_pos hu] using (hyu' _ (subset_closedAbsConvexHull ha)).le
+    _ = u := by simp
+
+theorem flip_polar_polar_eq_closedAbsConvexHull_insert_zero [B.IsCompatibleDual] (s : Set E) :
+    B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 (insert 0 s) := by
+  simp [← B.flip_polar_polar]
+
+/-- The equality `B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s` fails for `s = ∅`, see
+`LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
+lemma closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
+    (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
+  B.flip_polar_polar hs
+
+end LinearMap
