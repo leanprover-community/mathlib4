@@ -129,19 +129,24 @@ whose saturation is the union of the saturations of the original sets. -/
 @[to_additive /-- Given countably many measurable sets with pairwise disjoint translates,
 there exists a measurable set with pairwise disjoint translates
 whose saturation is the union of the saturations of the original sets. -/]
-theorem exists_iUnion_smul_eq_iUnion {s : ℕ → Set α} (hsm : ∀ i, MeasurableSet (s i))
+theorem exists_iUnion_smul_eq_iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
+    (hsm : ∀ i, MeasurableSet (s i))
     (hsd : ∀ i, Pairwise (Disjoint on fun g : G ↦ g • s i)) :
     ∃ t : Set α, MeasurableSet t ∧ Pairwise (Disjoint on fun g : G ↦ g • t) ∧
       ⋃ g : G, g • t = ⋃ i, ⋃ g : G, g • s i := by
+  cases isEmpty_or_nonempty ι
+  · exact ⟨∅, .empty, pairwise_disjoint_smul_iff.2 (by simp), by simp⟩
+  rcases exists_surjective_nat ι with ⟨f, hf⟩
+  rw [← hf.iUnion_comp fun i ↦ ⋃ g : G, g • s i]
   simp only [pairwise_disjoint_smul_iff] at hsd ⊢
-  refine ⟨⋃ i, s i \ ⋃ j < i, ⋃ g : G, g • s j, ?_, ?_, ?_⟩
-  · exact .iUnion fun i ↦ (hsm i).diff <| .iUnion fun j ↦ .iUnion fun _ ↦ .iUnion fun g ↦
-      (hsm j).const_smul g
+  refine ⟨⋃ i, s (f i) \ ⋃ j < i, ⋃ g : G, g • s (f j), ?_, ?_, ?_⟩
+  · exact .iUnion fun i ↦ (hsm (f i)).diff <| .iUnion fun j ↦ .iUnion fun _ ↦ .iUnion fun g ↦
+      (hsm (f j)).const_smul g
   · simp only [iUnion_smul_eq_ofPred_exists, mem_iUnion, Set.mem_sdiff, mem_ofPred, not_exists]
     rintro x ⟨i, hxi, hi⟩ g ⟨j, hxj, hj⟩
     rcases lt_trichotomy i j with hlt | rfl | hlt
     · exact absurd (by simpa using hxi) (hj i hlt g⁻¹)
-    · exact hsd i x hxi g hxj
+    · exact hsd (f i) x hxi g hxj
     · exact absurd hxj (hi j hlt g)
   · ext x
     simp only [iUnion_smul_eq_ofPred_exists, mem_iUnion, Set.mem_sdiff, mem_ofPred, not_exists]
@@ -241,12 +246,7 @@ theorem exists_hopf_decomposition [SFinite μ] {e : Equiv.Perm α}
   let _ : MulAction (Multiplicative ℤ) α := .compHom α (zpowersHom (Equiv.Perm α) e)
   have smul_def (n : Multiplicative ℤ) (x : α) : n • x = (e ^ n.toAdd) x := rfl
   have : Countable (Multiplicative ℤ) := inferInstanceAs (Countable ℤ)
-  have : MeasurableConstSMul (Multiplicative ℤ) α := by
-    refine ⟨fun n ↦ ?_⟩
-    change Measurable (e ^ n.toAdd)
-    cases n.toAdd with
-    | ofNat n => exact hem.iterate n
-    | negSucc n => exact hem'.iterate (n + 1)
+  have : MeasurableConstSMul (Multiplicative ℤ) α := ⟨fun n ↦ hem.equivZPow hem' n.toAdd⟩
   rcases exists_hopf_decomposition_smul (Multiplicative ℤ) μ with ⟨s, hsm, hsd, hsc⟩
   refine ⟨s, hsm, hsd, he.restrict ?_, fun t htm ht₀ ↦ ?_⟩
   · intro x hx hx'
