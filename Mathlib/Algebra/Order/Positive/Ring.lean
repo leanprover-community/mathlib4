@@ -142,7 +142,8 @@ variable [SMul R M]
 instance instSMul : SMul { x : R // 0 < x } M where
   smul c x := c.val • x
 
-@[simp, norm_cast]
+-- not `simp` since `{ x : R // 0 < x }` frequently lacks algebraic structure
+@[norm_cast]
 lemma coe_smul (a : { x : R // 0 < x }) (x : M) : (a : R) • x = a • x :=
   rfl
 
