@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.SesquilinearForm.Star
 
 /-!
 # Simultaneous diagonalization of two Hermitian forms
@@ -24,6 +25,9 @@ Hermitian forms, one of which is positive definite, can be diagonalized simultan
   generalized eigenvalue problem `B * P = A * P * D`.
 * `Matrix.det_sub_smul_eq_zero_of_simultaneous_diagonalization`: the diagonal entries are roots
   of `det (B - μ • A)`, that is, they are the generalized eigenvalues of the pencil `(A, B)`.
+* `LinearMap.exists_basis_simultaneous_diagonalization`: the version for two Hermitian
+  sesquilinear forms on a finite-dimensional space: some basis is orthonormal for the positive
+  definite form and orthogonal for the other one.
 
 ## Implementation notes
 
@@ -122,3 +126,43 @@ theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n
   simpa [det_mul, det_conjTranspose, hP.ne_zero, hP.star.ne_zero] using hdet
 
 end Matrix
+
+namespace LinearMap
+
+open Module
+
+variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
+  {E : Type*} [AddCommGroup E] [Module 𝕜 E]
+
+/-- Changing the basis by an invertible matrix `P` acts on the matrix of a sesquilinear form by
+the congruence `Pᴴ * _ * P`. -/
+lemma toMatrix₂_map_toLinearEquiv (b : Basis n 𝕜 E) (A : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜)
+    (P : Matrix n n 𝕜) (hP : IsUnit P.det) :
+    toMatrix₂ (b.map (P.toLinearEquiv b hP)) (b.map (P.toLinearEquiv b hP)) A =
+      Pᴴ * toMatrix₂ b b A * P := by
+  have hc (j : n) : b.repr (b.map (P.toLinearEquiv b hP) j) = fun i ↦ P i j := by
+    ext i
+    simp [Matrix.toLinearEquiv, toLin_self, Finsupp.single_apply]
+  ext i j
+  rw [toMatrix₂_apply, apply_eq_star_dotProduct_toMatrix₂_mulVec b, hc, hc, Matrix.mul_assoc]
+  rfl
+
+/-- **Simultaneous diagonalization of two Hermitian forms**, basis version. If `A` and `B` are
+Hermitian sesquilinear forms and `A` is positive definite, then some basis is orthonormal for `A`
+and orthogonal for `B`. -/
+theorem exists_basis_simultaneous_diagonalization {A B : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜}
+    (b : Basis n 𝕜 E) (hA : A.IsSymm) (hA_pos : ∀ x, x ≠ 0 → 0 < A x x) (hB : B.IsSymm) :
+    ∃ c : Basis n 𝕜 E, toMatrix₂ c c A = 1 ∧
+      ∃ d : n → ℝ, toMatrix₂ c c B = diagonal (RCLike.ofReal ∘ d) := by
+  have hA' : (toMatrix₂ b b A).PosDef := by
+    refine posDef_iff_dotProduct_mulVec.mpr
+      ⟨(A.isSymm_iff_isHermitian_toMatrix b).mp hA, fun x hx ↦ ?_⟩
+    rw [star_dotProduct_toMatrix₂_mulVec]
+    exact hA_pos _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
+  obtain ⟨P, hPA, d, hPB⟩ :=
+    hA'.exists_simultaneous_diagonalization ((B.isSymm_iff_isHermitian_toMatrix b).mp hB)
+  have hP := isUnit_det_of_conjTranspose_mul_mul_eq_one hPA
+  exact ⟨b.map (P.toLinearEquiv b hP), by rw [toMatrix₂_map_toLinearEquiv, hPA], d,
+    by rw [toMatrix₂_map_toLinearEquiv, hPB]⟩
+
+end LinearMap
