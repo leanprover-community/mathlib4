@@ -11,8 +11,7 @@ public import Mathlib.RingTheory.Ideal.HasGoingUp
 /-!
 # Integral extensions
 
-In this file we prove that an injective integral extensions of algebras preserve Krull dimension.
-preserves Krull dimension.
+In this file we prove that an injective integral extensions of algebras preserves Krull dimension.
 
 ## Main results
 

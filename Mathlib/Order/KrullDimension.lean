@@ -323,32 +323,33 @@ lemma height_le_height_apply_of_strictMono (f : α → β) (hf : StrictMono f) (
   intro p hlast
   apply le_iSup₂_of_le (p.map f hf) (by simp [hlast]) (by simp)
 
+@[to_dual existing]
 lemma coheight_le_coheight_apply_of_strictMono (f : α → β) (hf : StrictMono f) (x : α) :
     coheight x ≤ coheight (f x) := by
   apply height_le_height_apply_of_strictMono (α := αᵒᵈ)
   exact fun _ _ h ↦ hf h
 
-lemma coheight_apply_le_of_gt_fibration (f : α → β)
-    (hf : Relation.Fibration (· > ·) (· > ·) f) (a : α) : coheight (f a) ≤ coheight a := by
-  refine coheight_le_iff'.mpr fun p hp ↦ ?_
-  induction p using RelSeries.inductionOn generalizing a with
+lemma height_apply_le_of_lt_fibration (f : α → β) (hf : Relation.Fibration (· < ·) (· < ·) f)
+    (a : α) : height (f a) ≤ height a := by
+  refine height_le_iff'.mpr fun p hp ↦ ?_
+  induction p using RelSeries.inductionOn' generalizing a with
   | singleton => simp
-  | cons p x hx ih =>
-    obtain ⟨a', haa', ha'⟩ := hf (lt_of_eq_of_lt (hp.symm) hx)
-    rw [RelSeries.cons_length, Nat.cast_add, Nat.cast_one]
-    exact add_le_of_add_le_right (coheight_add_one_le haa') (ih a' ha'.symm)
+  | snoc p x hx ih =>
+    rw [RelSeries.last_snoc] at hp
+    obtain ⟨a', ha'a, ha'⟩ := hf (lt_of_lt_of_eq hx hp)
+    rw [RelSeries.snoc_length, Nat.cast_add, Nat.cast_one]
+    exact add_le_of_add_le_right (height_add_one_le ha'a) (ih a' ha'.symm)
 
+@[to_dual existing height_apply_le_of_lt_fibration]
+lemma coheight_apply_le_of_gt_fibration (f : α → β)
+    (hf : Relation.Fibration (· > ·) (· > ·) f) (a : α) : coheight (f a) ≤ coheight a :=
+  height_apply_le_of_lt_fibration (α := αᵒᵈ) (β := βᵒᵈ) f hf a
+
+@[to_dual]
 lemma coheight_eq_of_strictMono (f : α → β) (hf : StrictMono f)
     (h : Relation.Fibration (· > ·) (· > ·) f) (a : α) : coheight a = coheight (f a) :=
   le_antisymm (coheight_le_coheight_apply_of_strictMono f hf a)
     (coheight_apply_le_of_gt_fibration f h a)
-
-lemma height_eq_of_strictMono (f : α → β) (hf : StrictMono f)
-    (h : Relation.Fibration (· < ·) (· < ·) f) (a : α) : height a = height (f a) := by
-  have : coheight (OrderDual.toDual a) = coheight (OrderDual.toDual (f a)) :=
-    coheight_eq_of_strictMono (α := αᵒᵈ) (β := βᵒᵈ) (f := OrderDual.toDual ∘ f ∘ OrderDual.toDual)
-      (strictMono_dual_iff.mp hf) h _
-  simpa [Order.coheight_toDual] using this
 
 @[simp]
 lemma height_orderIso (f : α ≃o β) (x : α) : height (f x) = height x := by
@@ -866,13 +867,14 @@ lemma krullDim_eq_iSup_coheight : krullDim α = ⨆ (a : α), ↑(coheight a) :=
   | inl h => rw [krullDim_eq_bot, ciSup_of_empty]
   | inr h => rw [krullDim_eq_iSup_coheight_of_nonempty, WithBot.coe_iSup (OrderTop.bddAbove _)]
 
-lemma krullDim_le_of_gt_fibration (f : α → β) (hf : Relation.Fibration (· > ·) (· > ·) f)
+@[to_dual krullDim_le_of_gt_fibration]
+lemma krullDim_le_of_lt_fibration (f : α → β) (hf : Relation.Fibration (· < ·) (· < ·) f)
     (hsurj : Function.Surjective f) : krullDim β ≤ krullDim α := by
-  rw [krullDim_eq_iSup_coheight (α := β)]
+  rw [krullDim_eq_iSup_height (α := β)]
   refine iSup_le fun b ↦ ?_
   obtain ⟨a, rfl⟩ := hsurj b
-  exact (WithBot.coe_le_coe.mpr (coheight_apply_le_of_gt_fibration f hf a)).trans
-    (coheight_le_krullDim a)
+  exact (WithBot.coe_le_coe.mpr (height_apply_le_of_lt_fibration f hf a)).trans
+    (height_le_krullDim a)
 
 @[simp] -- not as useful as a simp lemma as it looks, due to the coe on the left
 lemma height_top_eq_krullDim [OrderTop α] : height (⊤ : α) = krullDim α := by

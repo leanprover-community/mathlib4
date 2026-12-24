@@ -111,7 +111,7 @@ lemma iff_specializingMap_primeSpectrumComap :
 is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
 theorem ringKrullDim_le_of_comap_surjective [Algebra.HasGoingUp R S]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S))) :
-      ringKrullDim R ≤ ringKrullDim S := by
+    ringKrullDim R ≤ ringKrullDim S := by
   let f := PrimeSpectrum.comap (algebraMap R S)
   refine Order.krullDim_le_of_gt_fibration f ?_ hsurj
   intro P q hpq
