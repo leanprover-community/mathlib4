@@ -231,8 +231,8 @@ theorem exists_frobenius_solution_fractionRing_aux (m n : ℕ) (r' q' : 𝕎 k) 
     simpa only [Ne, map_zero] using
       (IsFractionRing.injective (𝕎 k) (FractionRing (𝕎 k))).ne hq'''
   simp_rw [zpow_sub₀ (FractionRing.p_ne_zero p k), IsFractionRing.ringEquivOfRingEquiv_apply,
-    IsLocalization.map_eq, RingHom.coe_coe, frobeniusEquiv_apply, FractionRing.mk_eq_div, map_mul,
-    map_pow, map_natCast, zpow_natCast, mul_div_mul_comm, mul_left_comm]
+    IsLocalization.map_eq, RingEquiv.coe_toRingHom, frobeniusEquiv_apply, FractionRing.mk_eq_div,
+    map_mul, map_pow, map_natCast, zpow_natCast, mul_div_mul_comm, mul_left_comm]
   congr
   simp_rw [← mul_div_assoc, div_eq_iff hq'', mul_comm (algebraMap _ _ b), ← map_mul, key]
 

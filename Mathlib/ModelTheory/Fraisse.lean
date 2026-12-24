@@ -58,8 +58,8 @@ Fraïssé limit - the countable ultrahomogeneous structure with that age.
 
 ## References
 
-- {cite "Hodges97"}[W. Hodges, _A Shorter Model Theory_]
-- {cite "Tent_Ziegler"}[K. Tent, M. Ziegler, _A Course in Model Theory_]
+* {cite "Hodges97"}[W. Hodges, _A Shorter Model Theory_]
+* {cite "Tent_Ziegler"}[K. Tent, M. Ziegler, _A Course in Model Theory_]
 
 ## TODO
 
