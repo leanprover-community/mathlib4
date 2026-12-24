@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Notation.Pi.Basic
 public import Mathlib.Basic.Unique
-public import Mathlib.Data.Sum.Basic
 public import Mathlib.Tactic.Spread
+
+import Mathlib.Data.Sum.Basic
 
 /-!
 # Instances and theorems on pi types
@@ -22,7 +23,7 @@ instances are defined in `Algebra.Group.Pi.Lemmas` files elsewhere.
 This file relied on the `pi_instance` tactic, which was not available at the time of porting. The
 comment `--pi_instance` is inserted before all fields which were previously derived by
 `pi_instance`. See this Zulip discussion:
-[https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance]
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance`
 -/
 
 @[expose] public section
@@ -84,7 +85,7 @@ instance monoid [∀ i, Monoid (f i)] : Monoid (∀ i, f i) where
 @[to_additive]
 instance commMonoid [∀ i, CommMonoid (f i)] : CommMonoid (∀ i, f i) where
 
-@[to_additive Pi.subNegMonoid]
+@[to_additive]
 instance divInvMonoid [∀ i, DivInvMonoid (f i)] : DivInvMonoid (∀ i, f i) where
   zpow := fun z x i => x i ^ z
   div_eq_mul_inv := by intros; ext; exact div_eq_mul_inv _ _
@@ -159,9 +160,15 @@ namespace Function
 
 section Extend
 
-@[to_additive]
+@[to_additive (attr := simp)]
 theorem extend_one [One γ] (f : α → β) : Function.extend f (1 : α → γ) (1 : β → γ) = 1 :=
   funext fun _ => by apply ite_self
+
+@[to_additive (attr := simp)]
+theorem Injective.extend_mulSingle [DecidableEq α] [DecidableEq β] [One γ] {f : α → β}
+    (hf : Injective f) (i : α) (a : γ) :
+    extend f (Pi.mulSingle i a) 1 = Pi.mulSingle (f i) a := by
+  simp [Pi.mulSingle, hf.extend_update]
 
 @[to_additive]
 theorem extend_mul [Mul γ] (f : α → β) (g₁ g₂ : α → γ) (e₁ e₂ : β → γ) :

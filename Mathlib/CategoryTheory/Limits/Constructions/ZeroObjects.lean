@@ -5,7 +5,6 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
 /-!
@@ -16,7 +15,6 @@ and pullbacks/pushouts over a zero object are products/coproducts.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
