@@ -18,10 +18,10 @@ This file records basic facts about uniformly locally doubling measures.
 
 ## Main definitions
 
-  * `IsUnifLocDoublingMeasure`: the definition of a uniformly locally doubling measure (as a
-    typeclass).
-  * `IsUnifLocDoublingMeasure.doublingConstant`: a function yielding the doubling constant `C`
-    appearing in the definition of a uniformly locally doubling measure.
+* `IsUnifLocDoublingMeasure`: the definition of a uniformly locally doubling measure (as a
+  typeclass).
+* `IsUnifLocDoublingMeasure.doublingConstant`: a function yielding the doubling constant `C`
+  appearing in the definition of a uniformly locally doubling measure.
 -/
 
 @[expose] public section
@@ -30,9 +30,12 @@ assert_not_exists Real.instPow
 
 noncomputable section
 
-open Set Filter Metric MeasureTheory TopologicalSpace ENNReal NNReal Topology
+open Set Filter Metric MeasureTheory ENNReal NNReal
 
-/-- A measure `μ` is said to be a uniformly locally doubling measure if there exists a constant `C`
+open scoped Topology
+
+/--
+A measure `μ` is said to be a uniformly locally doubling measure if there exists a constant `C`
 such that for all sufficiently small radii `ε`, and for any centre, the measure of a ball of radius
 `2 * ε` is bounded by `C` times the measure of the concentric ball of radius `ε`.
 
@@ -40,33 +43,33 @@ Note: it is important that this definition makes a demand only for sufficiently 
 example we want hyperbolic space to carry the instance `IsUnifLocDoublingMeasure volume` but
 volumes grow exponentially in hyperbolic space. To be really explicit, consider the hyperbolic plane
 of curvature -1, the area of a disc of radius `ε` is `A(ε) = 2π(cosh(ε) - 1)` so
-`A(2ε)/A(ε) ~ exp(ε)`. -/
-class IsUnifLocDoublingMeasure {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
-  (μ : Measure α) : Prop where
+`A(2ε)/A(ε) ~ exp(ε)`.
+-/
+class IsUnifLocDoublingMeasure {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
+  (μ : Measure X) : Prop where
   exists_measure_closedBall_le_mul'' :
     ∃ C : ℝ≥0, ∀ᶠ ε in 𝓝[>] 0, ∀ x, μ (closedBall x (2 * ε)) ≤ C * μ (closedBall x ε)
 
 namespace IsUnifLocDoublingMeasure
 
-variable {α : Type*} [PseudoMetricSpace α] [MeasurableSpace α] (μ : Measure α)
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
   [IsUnifLocDoublingMeasure μ]
 
 theorem exists_measure_closedBall_le_mul :
     ∃ C : ℝ≥0, ∀ᶠ ε in 𝓝[>] 0, ∀ x, μ (closedBall x (2 * ε)) ≤ C * μ (closedBall x ε) :=
   exists_measure_closedBall_le_mul''
 
-/-- A doubling constant for a uniformly locally doubling measure.
+/--
+A doubling constant for a uniformly locally doubling measure.
 
-See also `IsUnifLocDoublingMeasure.scalingConstantOf`. -/
+See also `IsUnifLocDoublingMeasure.scalingConstantOf`.
+-/
 def doublingConstant : ℝ≥0 :=
   Classical.choose <| exists_measure_closedBall_le_mul μ
 
 theorem eventually_measure_le_doublingConstant_mul :
     ∀ᶠ ε in 𝓝[>] 0, ∀ x, μ (closedBall x (2 * ε)) ≤ doublingConstant μ * μ (closedBall x ε) :=
   Classical.choose_spec <| exists_measure_closedBall_le_mul μ
-
-@[deprecated (since := "2025-12-17")]
-alias exists_measure_closedBall_le_mul' := eventually_measure_le_doublingConstant_mul
 
 theorem exists_eventually_forall_measure_closedBall_le_mul (K : ℝ) :
     ∃ C : ℝ≥0, ∀ᶠ ε in 𝓝[>] 0, ∀ x, ∀ t ≤ K, μ (closedBall x (t * ε)) ≤ C * μ (closedBall x ε) := by
@@ -77,7 +80,7 @@ theorem exists_eventually_forall_measure_closedBall_le_mul (K : ℝ) :
     use C ^ n
     filter_upwards [eventually_mem_nhdsWithin, this n] with ε hε₀ hε x t ht
     rw [mem_Ioi] at hε₀
-    grw [ht, hn, ENNReal.coe_pow]
+    grw [ht, hn.le, ENNReal.coe_pow]
     exact hε x
   intro n
   induction n with
@@ -135,7 +138,7 @@ def scalingScaleOf (K : ℝ) : ℝ :=
 theorem scalingScaleOf_pos (K : ℝ) : 0 < scalingScaleOf μ K :=
   (eventually_measure_mul_le_scalingConstantOf_mul μ K).choose_spec.1
 
-theorem measure_mul_le_scalingConstantOf_mul {K : ℝ} {x : α} {t r : ℝ} (ht : t ∈ Ioc 0 K)
+theorem measure_mul_le_scalingConstantOf_mul {K : ℝ} {x : X} {t r : ℝ} (ht : t ∈ Ioc 0 K)
     (hr : r ≤ scalingScaleOf μ K) :
     μ (closedBall x (t * r)) ≤ scalingConstantOf μ K * μ (closedBall x r) :=
   (eventually_measure_mul_le_scalingConstantOf_mul μ K).choose_spec.2 x t r ht hr

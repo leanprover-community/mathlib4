@@ -14,7 +14,7 @@ import Mathlib.Analysis.Convex.Continuous
 # Conditional Jensen's Inequality
 
 This file contains the conditional Jensen's inequality. We follow the proof in
-[Hytonen_VanNeerven_Veraar_Wies_2016].
+{cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen et al. 2016].
 
 ## Main Statement
 
@@ -24,6 +24,10 @@ This file contains the conditional Jensen's inequality. We follow the proof in
   `φ : E → ℝ` is a convex lower-semicontinuous function, then for any `f : α → E` such that `f` and
   `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ 𝔼[φ ∘ f | m]` a.e.
 
+## References
+
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 public section
@@ -109,7 +113,7 @@ private lemma ConvexOn.map_condExp_le_of_hereditarilyLindelofSpace [IsFiniteMeas
     · exact ((L i).integrable_comp hf_int).add (integrable_const (c i))
     · filter_upwards [hf] with a ha using hLc1 i ⟨f a, ha⟩
   filter_upwards [hp, hw, hφ_cvx.1.condExp_mem hm hf_int hs hf] with a hp hw hq
-  rw [show φ (μ[f | m] a) = s.restrict φ ⟨μ[f | m] a, hq⟩ by simp, ← hLc2]
+  rw [show φ (μ[f | m] a) = s.domRestrict φ ⟨μ[f | m] a, hq⟩ by simp, ← hLc2]
   simpa [iSup_congr hp] using! ciSup_le hw
 
 /-- Conditional Jensen's inequality for finite measures. -/
@@ -161,7 +165,7 @@ private theorem ConvexOn.map_condExp_le_of_isFiniteMeasure [IsFiniteMeasure μ] 
       · exact hs.preimage Y.subtypeL.continuous
     _ =ᵐ[μ] μ[φ ∘ f | m] := condExp_congr_ae lem3.symm
 
-/-- **Conditional Jensen's inequality**: in a Banach space `E` with a measure `μ` that is σ-finite
+/-- *Conditional Jensen's inequality*: in a Banach space `E` with a measure `μ` that is σ-finite
 on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex and lower-semicontinuous on a closed set `s`, then
 for any `f : α → E` such that `f` and `φ ∘ f` are integrable, and `f` lies in `s` a.e., we have
 `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
@@ -207,7 +211,7 @@ theorem ConcaveOn.condExp_map_le_trim {mE : MeasurableSpace E} [BorelSpace E]
   rw [StronglyMeasurable.ae_le_trim_iff hm (by fun_prop) (by fun_prop)]
   exact hφ_cvx.condExp_map_le hm hφ_cont hf hs hf_int hφ_int
 
-/-- **Conditional Jensen's inequality**: in a Banach space `E` with a measure `μ` that is σ-finite
+/-- *Conditional Jensen's inequality*: in a Banach space `E` with a measure `μ` that is σ-finite
 on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex and lower-semicontinuous, then for any `f : α → E`
 such that `f` and `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
 theorem ConvexOn.map_condExp_le_univ (hm : m ≤ mα) [SigmaFinite (μ.trim hm)]
@@ -243,7 +247,7 @@ theorem ConcaveOn.condExp_map_le_trim_univ {mE : MeasurableSpace E} [BorelSpace 
 
 /-- In a Banach space `E` with a measure `μ`, then for any `f : α → E`, we have
 `‖𝔼[f | m]‖ ≤ᵐ[μ] 𝔼[‖f‖ | m]`. -/
-theorem norm_condExp_le : (‖μ[f | m] ·‖) ≤ᵐ[μ] μ[(‖f ·‖) | m] := by
+theorem norm_condExp_le (f : α → E) : (‖μ[f | m] ·‖) ≤ᵐ[μ] μ[(‖f ·‖) | m] := by
   by_cases! hm : ¬ m ≤ mα
   · simp [condExp_of_not_le hm]; aesop
   by_cases! hμm : ¬ SigmaFinite (μ.trim hm)
@@ -255,7 +259,25 @@ theorem norm_condExp_le : (‖μ[f | m] ·‖) ≤ᵐ[μ] μ[(‖f ·‖) | m] :
   exact convexOn_univ_norm.map_condExp_le_univ hm continuous_norm.lowerSemicontinuous hf_int
     hf_int.norm
 
-/-- **Conditional Jensen's inequality**: in a finite dimensional Banach space `E` with a measure
+theorem Integrable.norm_condExp_rpow_le {p : ℝ} (hp : 1 ≤ p)
+    (hfint : Integrable (fun x => ‖f x‖ ^ p) μ) :
+    (‖μ[f | m] ·‖ ^ p) ≤ᵐ[μ] μ[(‖f ·‖ ^ p) | m] := by
+  have hp' : 0 < p := by linarith
+  by_cases! hm : ¬ m ≤ mα
+  · simp [condExp_of_not_le hm, Real.zero_rpow hp'.ne.symm]; aesop
+  by_cases! hμm : ¬ SigmaFinite (μ.trim hm)
+  · simp [condExp_of_not_sigmaFinite hm hμm, Real.zero_rpow hp'.ne.symm]; aesop
+  by_cases! hf_int : ¬ Integrable f μ
+  · simp only [condExp_of_not_integrable hf_int, Pi.zero_apply, norm_zero,
+      Real.zero_rpow hp'.ne.symm]
+    apply condExp_nonneg
+    filter_upwards with a; positivity
+  have hl := (Real.continuous_rpow_const hp'.le).lowerSemicontinuous.lowerSemicontinuousOn (Ici 0)
+  have := (convexOn_rpow hp).map_condExp_le hm hl (by simp) isClosed_Ici hf_int.norm hfint
+  filter_upwards [norm_condExp_le f, this] with a ha hb
+  exact (Real.rpow_le_rpow (norm_nonneg _) ha hp'.le).trans hb
+
+/-- *Conditional Jensen's inequality*: in a finite dimensional Banach space `E` with a measure
 `μ` that is σ-finite on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex, then for any `f : α → E` such
 that `f` and `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
 theorem ConvexOn.map_condExp_le_of_finiteDimensional [FiniteDimensional ℝ E] (hm : m ≤ mα)

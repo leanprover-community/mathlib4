@@ -6,7 +6,6 @@ Authors: Amelia Livingston
 module
 
 public import Mathlib.Algebra.Group.Submonoid.Operations
-public import Mathlib.Data.Setoid.Basic
 public import Mathlib.GroupTheory.Congruence.Hom
 
 /-!
@@ -31,7 +30,6 @@ quotient monoid, isomorphism theorems
 -/
 
 @[expose] public section
-
 
 variable (M : Type*) {N : Type*} {P : Type*}
 
@@ -63,17 +61,25 @@ def pi {ι : Type*} {f : ι → Type*} [∀ i, Mul (f i)] (C : ∀ i, Con (f i))
   { @piSetoid _ _ fun i => (C i).toSetoid with
     mul' := fun h1 h2 i => (C i).mul (h1 i) (h2 i) }
 
-/-- Makes an isomorphism of quotients by two congruence relations, given that the relations are
-equal. -/
-@[to_additive /-- Makes an additive isomorphism of quotients by two additive congruence relations,
-given that the relations are equal. -/]
-protected def congr {c d : Con M} (h : c = d) : c.Quotient ≃* d.Quotient :=
-  { Quotient.congr (Equiv.refl M) <| by apply Con.ext_iff.mp h with
-    map_mul' := fun x y => by rcases x with ⟨⟩; rcases y with ⟨⟩; rfl }
+/-- A multiplicative equivalence `e : α ≃* β` generates an equivalence between quotient spaces,
+if it is compatible with the relations. -/
+@[to_additive
+/-- An additive equivalence `e : α ≃+ β` generates an equivalence between quotient spaces,
+if it is compatible with the relations. -/]
+protected def congr {c : Con M} {d : Con N} (e : M ≃* N) (h : c = d.comap e (map_mul e)) :
+    c.Quotient ≃* d.Quotient where
+  __ := Quotient.congr e <| by apply Con.ext_iff.mp h
+  map_mul' := by rintro ⟨x⟩ ⟨y⟩; exact congrArg toQuotient (e.map_mul x y)
 
 @[to_additive (attr := simp)]
-theorem congr_mk {c d : Con M} (h : c = d) (a : M) :
-    Con.congr h (a : c.Quotient) = (a : d.Quotient) := rfl
+theorem congr_mk {c : Con M} {d : Con N} (e : M ≃* N) (h : c = d.comap e (map_mul e)) (a : M) :
+    Con.congr e h (a : c.Quotient) = (e a : d.Quotient) := rfl
+
+@[to_additive (attr := simp)]
+theorem congr_symm {c : Con M} {d : Con N} (e : M ≃* N) (h : c = d.comap e (map_mul e)) :
+    (Con.congr e h).symm =
+      Con.congr e.symm (ext <| e.surjective.forall₂.2 <| by simp [h]) :=
+  rfl
 
 @[to_additive]
 theorem comap_conGen_equiv {M N : Type*} [Mul M] [Mul N] (f : MulEquiv M N) (rel : N → N → Prop) :
@@ -116,7 +122,7 @@ variable [MulOneClass M] [MulOneClass N] [MulOneClass P] (c : Con M)
 relation on an `AddMonoid` `M`. -/]
 protected def submonoid : Submonoid (M × M) where
   carrier := { x | c x.1 x.2 }
-  one_mem' := c.iseqv.1 1
+  one_mem' := c.iseqv.refl 1
   mul_mem' := c.mul
 
 variable {c}
@@ -183,7 +189,7 @@ noncomputable def quotientKerEquivRange (f : M →* P) : (ker f).Quotient ≃* M
   { Equiv.ofBijective
         ((@MulEquiv.toMonoidHom (MonoidHom.mrange (kerLift f)) _ _ _ <|
               MulEquiv.submonoidCongr kerLift_range_eq).comp
-          (kerLift f).mrangeRestrict) <|
+          (kerLift f).mrangeRestrict)
       ((Equiv.bijective (@MulEquiv.toEquiv (MonoidHom.mrange (kerLift f)) _ _ _ <|
           MulEquiv.submonoidCongr kerLift_range_eq)).comp
         ⟨fun x y h =>
@@ -215,12 +221,12 @@ noncomputable def quotientKerEquivOfSurjective (f : M →* P) (hf : Surjective f
     (ker f).Quotient ≃* P :=
   quotientKerEquivOfRightInverse _ _ hf.hasRightInverse.choose_spec
 
-/-- If e : M →* N is surjective then (c.comap e).Quotient ≃* c.Quotient with c : Con N -/
-@[to_additive /-- If e : M →* N is surjective then (c.comap e).Quotient ≃* c.Quotient with c :
-AddCon N -/]
+/-- If `f : N →* M` is surjective, then `(c.comap f).Quotient ≃* c.Quotient` for `c : Con M`. -/
+@[to_additive /-- If `f : N →+ M` is surjective, then `(c.comap f).Quotient ≃+ c.Quotient` for
+`c : AddCon M`. -/]
 noncomputable def comapQuotientEquivOfSurj (c : Con M) (f : N →* M) (hf : Function.Surjective f) :
     (Con.comap f f.map_mul c).Quotient ≃* c.Quotient :=
-  (Con.congr Con.comap_eq).trans <| Con.quotientKerEquivOfSurjective (c.mk'.comp f) <|
+  (Con.congr (.refl _) Con.comap_eq).trans <| Con.quotientKerEquivOfSurjective (c.mk'.comp f) <|
     Con.mk'_surjective.comp hf
 
 @[to_additive (attr := simp)]
@@ -244,7 +250,7 @@ lemma comapQuotientEquivOfSurj_symm_mk' (c : Con M) (f : N ≃* M) (x : N) :
 @[to_additive /-- The second isomorphism theorem for `AddMonoid`s. -/]
 noncomputable def comapQuotientEquiv (f : N →* M) :
     (comap f f.map_mul c).Quotient ≃* MonoidHom.mrange (c.mk'.comp f) :=
-  (Con.congr comap_eq).trans <| quotientKerEquivRange <| c.mk'.comp f
+  (Con.congr (.refl _) comap_eq).trans <| quotientKerEquivRange <| c.mk'.comp f
 
 /-- The **third isomorphism theorem for monoids**. -/
 @[to_additive /-- The third isomorphism theorem for `AddMonoid`s. -/]
@@ -282,28 +288,28 @@ theorem coe_smul {α M : Type*} [MulOneClass M] [SMul α M] [IsScalarTower α M 
 instance instSMulCommClass {α β M : Type*} [MulOneClass M] [SMul α M] [SMul β M]
     [IsScalarTower α M M] [IsScalarTower β M M] [SMulCommClass α β M] (c : Con M) :
     SMulCommClass α β c.Quotient where
-  smul_comm a b := Quotient.ind' fun m => congr_arg Quotient.mk'' <| smul_comm a b m
+  smul_comm a b := Quotient.ind fun m => congr(Quotient.mk'' $(smul_comm a b m))
 
 instance instIsScalarTower {α β M : Type*} [MulOneClass M] [SMul α β] [SMul α M] [SMul β M]
     [IsScalarTower α M M] [IsScalarTower β M M] [IsScalarTower α β M] (c : Con M) :
     IsScalarTower α β c.Quotient where
-  smul_assoc a b := Quotient.ind' fun m => congr_arg Quotient.mk'' <| smul_assoc a b m
+  smul_assoc a b := Quotient.ind fun m => congr(Quotient.mk'' $(smul_assoc a b m))
 
 instance instIsCentralScalar {α M : Type*} [MulOneClass M] [SMul α M] [SMul αᵐᵒᵖ M]
     [IsScalarTower α M M] [IsScalarTower αᵐᵒᵖ M M] [IsCentralScalar α M] (c : Con M) :
     IsCentralScalar α c.Quotient where
-  op_smul_eq_smul a := Quotient.ind' fun m => congr_arg Quotient.mk'' <| op_smul_eq_smul a m
+  op_smul_eq_smul a := Quotient.ind fun m => congr(Quotient.mk'' $(op_smul_eq_smul a m))
 
 @[to_additive]
 instance mulAction {α M : Type*} [Monoid α] [MulOneClass M] [MulAction α M] [IsScalarTower α M M]
     (c : Con M) : MulAction α c.Quotient where
-  one_smul := Quotient.ind' fun _ => congr_arg Quotient.mk'' <| one_smul _ _
-  mul_smul _ _ := Quotient.ind' fun _ => congr_arg Quotient.mk'' <| mul_smul _ _ _
+  one_smul := Quotient.ind fun _ => congr(Quotient.mk'' $(one_smul ..))
+  mul_smul _ _ := Quotient.ind fun _ => congr(Quotient.mk'' $(mul_smul ..))
 
 instance mulDistribMulAction {α M : Type*} [Monoid α] [Monoid M] [MulDistribMulAction α M]
     [IsScalarTower α M M] (c : Con M) : MulDistribMulAction α c.Quotient :=
-  { smul_one := fun _ => congr_arg Quotient.mk'' <| smul_one _
-    smul_mul := fun _ => Quotient.ind₂' fun _ _ => congr_arg Quotient.mk'' <| smul_mul' _ _ _ }
+  { smul_one := fun _ => congr(Quotient.mk'' $(smul_one _))
+    smul_mul := fun _ => Quotient.ind₂ fun _ _ => congr(Quotient.mk'' $(smul_mul' ..)) }
 
 end Actions
 

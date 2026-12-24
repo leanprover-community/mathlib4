@@ -5,7 +5,7 @@ Authors: Kenny Lau
 -/
 module
 
-public import Mathlib.Data.FunLike.Graded
+public import Mathlib.Algebra.GradedFunLike
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
 /-!
@@ -56,20 +56,23 @@ namespace GradedRingHom
 section ofClass
 variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]
 
-/-- Turn an element of a type `F` satisfying
+/--
+Turn an element of a type `F` satisfying
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]` into an actual `GradedRingHom`.
 
 This should not be used directly. In the future, Mathlib will prefer structural projections over
-these general constructions from hom classes. -/
+these general constructions from hom classes.
+-/
 @[coe]
-def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
-  __ := (f : A →+* B)
+protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
+  __ := RingHom.ofClass f
   map_mem := map_mem f
 
 end ofClass
 
 section coe
 
+@[macro_inline]
 instance : FunLike (𝒜 →+*ᵍ ℬ) A B where
   coe f := f.toFun
   coe_injective f g h := by
@@ -93,7 +96,9 @@ initialize_simps_projections GradedRingHom (toFun → apply)
 attribute [coe] GradedRingHom.toRingHom
 
 @[simp]
-theorem toRingHom_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHomClass.toRingHom f = f.toRingHom := rfl
+theorem ringHomOfClass_eq_toRingHom (f : 𝒜 →+*ᵍ ℬ) : RingHom.ofClass f = f.toRingHom := rfl
+
+@[deprecated (since := "2026-12-09")] alias toRingHom_eq_toRingHom := ringHomOfClass_eq_toRingHom
 
 @[simp]
 theorem coe_toRingHom (f : 𝒜 →+*ᵍ ℬ) : ⇑f.toRingHom = f := rfl
@@ -128,10 +133,10 @@ section
 variable (f : 𝒜 →+*ᵍ ℬ)
 
 protected theorem congr_fun {f g : 𝒜 →+*ᵍ ℬ} (h : f = g) (x : A) : f x = g x :=
-  DFunLike.congr_fun h x
+  congr($h x)
 
 protected theorem congr_arg (f : 𝒜 →+*ᵍ ℬ) {x y : A} (h : x = y) : f x = f y :=
-  DFunLike.congr_arg f h
+  congr(f $h)
 
 theorem coe_inj ⦃f g : 𝒜 →+*ᵍ ℬ⦄ (h : (f : A → B) = g) : f = g :=
   DFunLike.coe_injective h
@@ -144,7 +149,7 @@ theorem ext ⦃f g : 𝒜 →+*ᵍ ℬ⦄ : (∀ x, f x = g x) → f = g :=
 theorem mk_coe (f : 𝒜 →+*ᵍ ℬ) (h₁ h₂ h₃ h₄ h₅) : .mk ⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩ h₅ = f :=
   ext fun _ => rfl
 
-theorem coe_ringHom_injective : (fun f : 𝒜 →+*ᵍ ℬ => (f : A →+* B)).Injective := fun _ _ h =>
+theorem toRingHom_injective : (fun f : 𝒜 →+*ᵍ ℬ => (f : A →+* B)).Injective := fun _ _ h =>
   ext <| DFunLike.congr_fun (F := A →+* B) h
 
 /-- Graded ring homomorphisms map zero to zero. -/
@@ -258,7 +263,7 @@ theorem cancel_left {g : ℬ →+*ᵍ 𝒞} {f₁ f₂ : 𝒜 →+*ᵍ ℬ} (hg 
 /-- A graded ring homomorphism descends to an additive homomorphism on each indexed component. -/
 @[simps!] def gradedAddHom [AddSubmonoidClass σ A] [AddSubmonoidClass τ B]
     (f : 𝒜 →+*ᵍ ℬ) (i : ι) : 𝒜 i →+ ℬ i where
-  toFun x := ⟨f x, map_mem f x.2⟩
+  toFun x := ⟨f x, map_mem f x.property⟩
   map_zero' := by ext; simp
   map_add' x y := by ext; simp
 

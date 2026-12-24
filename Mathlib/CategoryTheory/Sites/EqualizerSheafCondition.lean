@@ -14,26 +14,24 @@ public import Mathlib.Tactic.ApplyFun
 # The equalizer diagram sheaf condition for a presieve
 
 In `Mathlib/CategoryTheory/Sites/IsSheafFor.lean` it is defined what it means for a presheaf to be a
-sheaf *for* a particular presieve. In this file we provide equivalent conditions in terms of
+sheaf _for_ a particular presieve. In this file we provide equivalent conditions in terms of
 equalizer diagrams.
 
 * In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
-  equivalent to that of https://stacks.math.columbia.edu/tag/00VM (and combined with
+  equivalent to that of {url}`https://stacks.math.columbia.edu/tag/00VM` (and combined with
   `isSheaf_pretopology`, this shows the notions of `IsSheaf` are exactly equivalent.)
 
 * In `Equalizer.Sieve.equalizer_sheaf_condition`, the sheaf condition at a sieve is shown to be
-  equivalent to that of Equation (3) p. 122 in Maclane-Moerdijk [MM92].
+  equivalent to that of Equation (3) p. 122 in {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992].
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
-* https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
-
+* {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
 -/
 
 @[expose] public section
-
 
 universe t w v u
 
@@ -49,8 +47,9 @@ variable {C : Type u} [Category.{v} C] (P : Cᵒᵖ ⥤ Type (max v u)) {X : C} 
 noncomputable section
 
 /--
-The middle object of the fork diagram given in Equation (3) of [MM92], as well as the fork diagram
-of the Stacks entry.
+The middle object of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry.
 -/
 @[stacks 00VM "This is the middle object of the fork diagram there."]
 abbrev FirstObj : Type (max v u) :=
@@ -68,12 +67,13 @@ lemma FirstObj.ext (z₁ z₂ : FirstObj P R) (h : ∀ (Y : C) (f : Y ⟶ X)
 
 variable (P R)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Show that `FirstObj` is isomorphic to `FamilyOfElements`. -/
 @[simps]
 def firstObjEqFamily : FirstObj P R ≅ (R.FamilyOfElements P) where
   hom := ↾fun t _ _ hf ↦
     Pi.π (fun f : Σ Y, { f : Y ⟶ X // R f } => P.obj (op f.1)) ⟨_, _, hf⟩ t
-  inv := Pi.lift fun f => ↾fun x => x _ f.2.2
+  inv := Pi.lift fun f => ↾fun x => x _ f.2.property
 
 instance : Inhabited (FirstObj P (⊥ : Presieve X)) :=
   (firstObjEqFamily P _).toEquiv.inhabited
@@ -82,23 +82,24 @@ instance : Inhabited (FirstObj P ((⊥ : Sieve X) : Presieve X)) :=
   inferInstanceAs <| Inhabited (FirstObj P (⊥ : Presieve X))
 
 /--
-The left morphism of the fork diagram given in Equation (3) of [MM92], as well as the fork diagram
-of the Stacks entry.
+The left morphism of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry.
 -/
 @[stacks 00VM "This is the left morphism of the fork diagram there."]
 def forkMap : P.obj (op X) ⟶ FirstObj P R :=
-  Pi.lift fun f => P.map f.2.1.op
+  Pi.lift fun f => P.map f.2.val.op
 
 /-!
-This section establishes the equivalence between the sheaf condition of Equation (3) [MM92] and
-the definition of `IsSheafFor`.
+This section establishes the equivalence between the sheaf condition of Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992] and the definition of `IsSheafFor`.
 -/
-
 
 namespace Sieve
 
-/-- The rightmost object of the fork diagram of Equation (3) [MM92], which contains the data used
-to check a family is compatible.
+/-- The rightmost object of the fork diagram of Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], which contains the data used to check
+a family is compatible.
 -/
 abbrev SecondObj : Type (max v u) :=
   ∏ᶜ fun f : Σ (Y Z : _) (_ : Z ⟶ Y), { f' : Y ⟶ X // S f' } => P.obj (op f.2.1)
@@ -115,15 +116,15 @@ lemma SecondObj.ext (z₁ z₂ : SecondObj P S) (h : ∀ (Y Z : C) (g : Z ⟶ Y)
 
 variable (P S)
 
-/-- The map `p` of Equations (3,4) [MM92]. -/
+/-- The map `p` of Equations (3,4) of {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]. -/
 def firstMap : FirstObj P (S : Presieve X) ⟶ SecondObj P S :=
   Pi.lift fun fg =>
-    Pi.π _ (⟨_, _, S.downward_closed fg.2.2.2.2 fg.2.2.1⟩ : Σ Y, { f : Y ⟶ X // S f })
+    Pi.π _ (⟨_, _, S.downward_closed fg.2.2.2.property fg.2.2.1⟩ : Σ Y, { f : Y ⟶ X // S f })
 
 instance : Inhabited (SecondObj P (⊥ : Sieve X)) :=
   ⟨firstMap _ _ default⟩
 
-/-- The map `a` of Equations (3,4) [MM92]. -/
+/-- The map `a` of Equations (3,4) of {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]. -/
 def secondMap : FirstObj P (S : Presieve X) ⟶ SecondObj P S :=
   Pi.lift fun fg => Pi.π _ ⟨_, fg.2.2.2⟩ ≫ P.map fg.2.2.1.op
 
@@ -148,6 +149,7 @@ theorem compatible_iff (x : FirstObj P S.arrows) :
     rw [Types.limit_ext_iff'] at t
     simpa [firstMap, secondMap] using t ⟨⟨Y, Z, g, f, hf⟩⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- `P` is a sheaf for `S`, iff the fork given by `w` is an equalizer. -/
 theorem equalizer_sheaf_condition :
     Presieve.IsSheafFor P (S : Presieve X) ↔ Nonempty (IsLimit (Fork.ofι _ (w P S))) := by
@@ -173,9 +175,8 @@ end Sieve
 
 /-!
 This section establishes the equivalence between the sheaf condition of
-https://stacks.math.columbia.edu/tag/00VM and the definition of `isSheafFor`.
+{url}`https://stacks.math.columbia.edu/tag/00VM` and the definition of `isSheafFor`.
 -/
-
 
 namespace Presieve
 
@@ -188,14 +189,14 @@ contains the data used to check a family of elements for a presieve is compatibl
 @[simp, stacks 00VM "This is the rightmost object of the fork diagram there."]
 def SecondObj : Type (max v u) :=
   ∏ᶜ fun fg : (Σ Y, { f : Y ⟶ X // R f }) × Σ Z, { g : Z ⟶ X // R g } =>
-    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.2 fg.2.2.2
-    P.obj (op (pullback fg.1.2.1 fg.2.2.1))
+    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.property fg.2.2.property
+    P.obj (op (pullback fg.1.2.val fg.2.2.val))
 
 /-- The map `pr₀*` of the Stacks entry. -/
 @[stacks 00VM "This is the map `pr₀*` there."]
 def firstMap : FirstObj P R ⟶ SecondObj P R :=
   Pi.lift fun fg =>
-    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.2 fg.2.2.2
+    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.property fg.2.2.property
     Pi.π _ _ ≫ P.map (pullback.fst _ _).op
 
 instance [HasPullbacks C] : Inhabited (SecondObj P (⊥ : Presieve X)) :=
@@ -205,16 +206,15 @@ instance [HasPullbacks C] : Inhabited (SecondObj P (⊥ : Presieve X)) :=
 @[stacks 00VM "This is the map `pr₁*` there."]
 def secondMap : FirstObj P R ⟶ SecondObj P R :=
   Pi.lift fun fg =>
-    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.2 fg.2.2.2
+    haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.property fg.2.2.property
     Pi.π _ _ ≫ P.map (pullback.snd _ _).op
 
-set_option backward.isDefEq.respectTransparency false in
 theorem w : forkMap P R ≫ firstMap P R = forkMap P R ≫ secondMap P R := by
   dsimp
   ext fg
   simp only [firstMap, secondMap, forkMap]
   simp only [limit.lift_π, limit.lift_π_assoc, assoc, Fan.mk_π_app]
-  haveI := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.2 fg.2.2.2
+  have := Presieve.HasPairwisePullbacks.has_pullbacks fg.1.2.property fg.2.2.property
   rw [← P.map_comp, ← op_comp, pullback.condition]
   simp
 
@@ -235,6 +235,7 @@ theorem compatible_iff (x : FirstObj P R) :
     rw [Types.limit_ext_iff'] at t
     simpa [firstMap, secondMap] using t ⟨⟨⟨Y, f, hf⟩, Z, g, hg⟩⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- `P` is a sheaf for `R`, iff the fork given by `w` is an equalizer. -/
 @[stacks 00VM]
 theorem sheaf_condition : R.IsSheafFor P ↔ Nonempty (IsLimit (Fork.ofι _ (w P R))) := by
@@ -258,7 +259,7 @@ theorem sheaf_condition : R.IsSheafFor P ↔ Nonempty (IsLimit (Fork.ofι _ (w P
 
 namespace Arrows
 
-variable (P : Cᵒᵖ ⥤ Type w) {X : C} (R : Presieve X) (S : Sieve X)
+variable (P : Cᵒᵖ ⥤ Type w) {X : C} (S : Sieve X)
 
 open Presieve
 
@@ -315,7 +316,6 @@ each pullback.
 def secondMap : FirstObj P X ⟶ SecondObj P X π :=
   Pi.lift fun _ => Pi.π _ _ ≫ P.map (pullback.snd _ _).op
 
-set_option backward.isDefEq.respectTransparency false in
 theorem w : forkMap P X π ≫ firstMap P X π = forkMap P X π ≫ secondMap P X π := by
   ext x ij
   dsimp [forkMap, firstMap, secondMap]

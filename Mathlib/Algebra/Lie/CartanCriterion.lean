@@ -5,15 +5,13 @@ Authors: Janos Wolosz
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat
-public import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 public import Mathlib.Algebra.Lie.Killing
-public import Mathlib.Algebra.Lie.TraceForm
-public import Mathlib.LinearAlgebra.Eigenspace.Matrix
-public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.RingTheory.Flat.Localization
+
+import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
+import Mathlib.LinearAlgebra.Eigenspace.Matrix
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
 /-!
 # Cartan's criteria
@@ -42,8 +40,8 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*](bourbaki1975) Chapter I. §5.4
-* [J. Humphreys, *Introduction to Lie Algebras and ...*](humphreys1972) Chapter II 4.3
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_] Chapter I. §5.4
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and ..._] Chapter II 4.3
 -/
 
 variable {R L M : Type*} [CommRing R] [CharZero R] [IsDomain R] [LieRing L] [LieAlgebra R L]
@@ -160,7 +158,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
     obtain ⟨q, hq⟩ : ∃ q : K[X], ∀ i, q.eval (μ i) = fμ i :=
       (Polynomial.exists_eval_eq_iff μ fμ).mpr <| by aesop
     refine ⟨q, v.ext fun i ↦ ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
+    rw [AlgHom.coe_toRingHom, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
   /- By general results we need only prove `trace K M (φ x * y) = ∑ i, fμ i * μ i`. -/
   suffices trace K M (φ x * y) = ∑ i, fμ i * μ i from
     ⟨y, trace_toEnd_mul_eq_zero_of_traceForm_eq_zero h y hy_range x hx, this⟩
@@ -198,12 +196,14 @@ end LieModule
 variable [IsNoetherian R L] [Module.Free R L]
 
 open LieAlgebra in
-/-- A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
+/--
+A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
 working with ideals.
 
 Over a principal ideal domain by `LieIdeal.killingForm_eq` this is just a specialisation of
 `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero` but since it does not require the PID
-assumption, it is a slightly stronger result. -/
+assumption, it is a slightly stronger result.
+-/
 public theorem LieIdeal.isSolvable_of_killingForm_apply_lie_eq_zero (I : LieIdeal R L)
     (h : ∀ x ∈ I, ∀ y ∈ ⁅I, I⁆, killingForm R L x y = 0) :
     IsSolvable I := by

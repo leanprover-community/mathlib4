@@ -8,10 +8,9 @@ module
 public meta import Lean.Elab.ConfigEval
 public meta import Lean.Elab.Tactic.RCases
 public meta import Lean.Meta.Tactic.Assumption
-public meta import Lean.Meta.Tactic.Rfl
-public meta import Mathlib.Lean.Meta.CongrTheorems
-public import Mathlib.Logic.Basic
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Lean.Meta.CongrTheorems
+public import Mathlib.Tactic.Relation.Rfl
 
 /-!
 # The `congr!` tactic
@@ -40,28 +39,28 @@ Here, `n` is a natural number and `x`, `y`, `z` are `rintro` patterns (like `h`,
 The `congr!` tactic is similar to `congr` but is more insistent in trying to equate left-hand sides
 to right-hand sides of goals. Here is an exhaustive list of things it can try:
 
-- If `R` in `⊢ R x y` is a reflexive relation, it will convert the goal to `⊢ x = y` if possible.
+* If `R` in `⊢ R x y` is a reflexive relation, it will convert the goal to `⊢ x = y` if possible.
   The list of reflexive relations is maintained using the `@[refl]` attribute.
   As a special case, `⊢ p ↔ q` is converted to `⊢ p = q` during congruence processing and then
   returned to `⊢ p ↔ q` form at the end.
 
-- If there is a user congruence lemma associated to the goal (for instance, a `@[congr]`-tagged
+* If there is a user congruence lemma associated to the goal (for instance, a `@[congr]`-tagged
   lemma applying to `⊢ List.map f xs = List.map g ys`), then it will use that.
 
-- It uses a congruence lemma generator at least as capable as the one used by `congr` and `simp`.
+* It uses a congruence lemma generator at least as capable as the one used by `congr` and `simp`.
   If there is a subexpression that can be rewritten by `simp`, then `congr!` should be able
   to generate an equality for it.
 
-- It can do congruences of pi types using lemmas like `implies_congr` and `pi_congr`.
+* It can do congruences of pi types using lemmas like `implies_congr` and `pi_congr`.
 
-- Before applying congruences, it will run the `intros` tactic automatically.
+* Before applying congruences, it will run the `intros` tactic automatically.
   The introduced variables can be given names using a `with` clause.
   This helps when congruence lemmas provide additional assumptions in hypotheses.
 
-- When there is an equality between functions, so long as at least one is obviously a lambda, we
+* When there is an equality between functions, so long as at least one is obviously a lambda, we
   apply `funext` or `Function.hfunext`, which allows for congruence of lambda bodies.
 
-- It can try to close goals using a few strategies, including checking
+* It can try to close goals using a few strategies, including checking
   definitional equality, trying to apply `Subsingleton.elim` or `proof_irrel_heq`, and using the
   `assumption` tactic. Discharging is done at default transparency (unless specified otherwise),
   but this will become reducible transparency in the future.
@@ -73,14 +72,14 @@ For example, given `⊢ f (g (x + y)) = f (g (y + x))`,
 while `congr! 2` produces the intended `⊢ x + y = y + x`.
 
 The `congr!` tactic also takes a configuration option, for example
-```lean
+```code lean
 congr! (transparency := .default) 2
 ```
 This overrides the default, which is to apply congruence lemmas at reducible transparency.
 
 The `congr!` tactic is aggressive with equating two sides of everything. There is a predefined
 configuration that uses a different strategy:
-```lean
+```code lean
 congr! (config := .unfoldSameFun)
 ```
 This only allows congruences between functions applications of definitionally equal functions,
@@ -94,7 +93,7 @@ public meta section
 
 universe u v
 
-open Lean Meta Elab Tactic
+open Lean Mathlib Meta Elab Tactic
 
 initialize registerTraceClass `congr!
 initialize registerTraceClass `congr!.synthesize
@@ -130,7 +129,7 @@ structure Congr!.Config where
   This can be used to control which side's definitions are expanded when applying the
   congruence lemma (if `preferLHS = true` then the RHS can be expanded). -/
   preferLHS : Bool := true
-  /-- Allow both sides to be partial applications.
+  /-- Allow both sides to be partial applications, and allow overapplications.
   When false, given an equality `f a b = g x y z` this means we never consider
   proving `f a = g x y`.
 
@@ -159,15 +158,15 @@ structure Congr!.Config where
   should generate equalities even if the types do not look plausibly equal.
 
   We have a heuristic in the main congruence generator that types
-  `α` and `β` are *plausibly equal* according to the following algorithm:
+  `α` and `β` are _plausibly equal_ according to the following algorithm:
 
-  - If the types are both propositions, they are plausibly equal (`Iff`s are plausible).
-  - If the types are from different universes, they are not plausibly equal.
-  - Suppose in whnf we have `α = f a₁ ... aₘ` and `β = g b₁ ... bₘ`. If `f` is not definitionally
+  * If the types are both propositions, they are plausibly equal (`Iff`s are plausible).
+  * If the types are from different universes, they are not plausibly equal.
+  * Suppose in whnf we have `α = f a₁ ... aₘ` and `β = g b₁ ... bₘ`. If `f` is not definitionally
     equal to `g` or `m ≠ n`, then `α` and `β` are not plausibly equal.
-  - If there is some `i` such that `aᵢ` and `bᵢ` are not plausibly equal, then `α` and `β` are
+  * If there is some `i` such that `aᵢ` and `bᵢ` are not plausibly equal, then `α` and `β` are
     not plausibly equal.
-  - Otherwise, `α` and `β` are plausibly equal.
+  * Otherwise, `α` and `β` are plausibly equal.
 
   The purpose of this is to prevent considering equalities like `ℕ = ℤ` while allowing equalities
   such as `Fin n = Fin m` or `Subtype p = Subtype q` (so long as these are subtypes of the
@@ -232,10 +231,10 @@ private def applyCongrThm?
 /-- Returns whether or not it's reasonable to consider an equality between types `ty1` and `ty2`.
 The heuristic is the following:
 
-- If `ty1` and `ty2` are in `Prop`, then yes.
-- If in whnf both `ty1` and `ty2` have the same head and if (recursively) it's reasonable to
+* If `ty1` and `ty2` are in `Prop`, then yes.
+* If in whnf both `ty1` and `ty2` have the same head and if (recursively) it's reasonable to
   consider an equality between corresponding type arguments, then yes.
-- Otherwise, no.
+* Otherwise, no.
 
 This helps keep congr from going too far and generating hypotheses like `ℝ = ℤ`.
 
@@ -589,10 +588,11 @@ that is trivial. If there are any patterns in the current `CongrMetaM` state the
 of `Lean.MVarId.intros` it does `Lean.Elab..Tactic.RCases.rintro`.
 
 Cleaning up includes:
-- deleting hypotheses of the form `x ≍ x`, `x = x`, and `x ↔ x`.
-- deleting Prop hypotheses that are already in the local context.
-- converting `x ≍ y` to `x = y` if possible.
-- converting `x = y` to `x ↔ y` if possible.
+
+* deleting hypotheses of the form `x ≍ x`, `x = x`, and `x ↔ x`.
+* deleting Prop hypotheses that are already in the local context.
+* converting `x ≍ y` to `x = y` if possible.
+* converting `x = y` to `x ↔ y` if possible.
 -/
 partial
 def Lean.MVarId.introsClean (mvarId : MVarId) : CongrMetaM (List MVarId) :=
@@ -608,11 +608,11 @@ where
       return mvarId
   loop (mvarId : MVarId) : CongrMetaM (List MVarId) :=
     mvarId.withContext do
-      let ty ← withReducible <| mvarId.getType'
+      let ty ← withReducible mvarId.getType'
       if ty.isForall then
         let mvarId := (← heqImpOfEqImp mvarId).getD mvarId
         let mvarId := (← eqImpOfIffImp mvarId).getD mvarId
-        let ty ← withReducible <| mvarId.getType'
+        let ty ← withReducible mvarId.getType'
         if ty.isArrow then
           if ← (isTrivialType ty.bindingDomain!
                 <||> (← getLCtx).anyM (fun decl => do
@@ -668,7 +668,7 @@ def Lean.MVarId.congrCore! (config : Congr!.Config) (mvarId : MVarId) :
   let s ← saveState
   /- We do `liftReflToEq` here rather than in `preCongr!` since we don't want to commit to it
      if there are no relevant congr lemmas. -/
-  let mvarId ← mvarId.liftReflToEq
+  let mvarId ← Mathlib.Tactic.liftReflToEq mvarId
   for (passName, pass) in congrPasses! do
     try
       if let some mvarIds ← pass config mvarId then
@@ -700,16 +700,18 @@ def Lean.MVarId.postCongr! (config : Congr!.Config) (mvarId : MVarId) : MetaM (O
       return ← mvarId.change (← mkEq lhs' rhs')
   return mvarId
 
-/-- A more insistent version of `Lean.MVarId.congrN`.
+/--
+A more insistent version of `Lean.MVarId.congrN`.
 See the documentation on the `congr!` syntax.
 
 The `depth?` argument controls the depth of the recursion. If `none`, then it uses a reasonably
-large bound that is linear in the expression depth. -/
+large bound that is linear in the expression depth.
+-/
 def Lean.MVarId.congrN! (mvarId : MVarId)
     (depth? : Option Nat := none) (config : Congr!.Config := {})
     (patterns : List (TSyntax `rintroPat) := []) :
     MetaM (List MVarId) := do
-  let ty ← withReducible <| mvarId.getType'
+  let ty ← withReducible mvarId.getType'
   -- A reasonably large yet practically bounded default recursion depth.
   let defaultDepth := min 1000000 (8 * (1 + ty.approxDepth.toNat))
   let depth := depth?.getD defaultDepth
