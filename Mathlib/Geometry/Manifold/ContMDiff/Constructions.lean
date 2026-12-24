@@ -346,7 +346,7 @@ end prodMap
 section PiSpace
 
 /-!
-### Regularity of functions with codomain `Π i, M i`
+## Regularity of functions with codomain `Π i, M i`
 -/
 
 variable {ι : Type*} [Fintype ι] {Mi Hi Ei : ι → Type*}

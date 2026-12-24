@@ -24,7 +24,7 @@ variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
   {l : Filter β} {f : β → α} {r c : α} {n : ℕ}
 
 /-!
-### Multiplication by constant: iff lemmas
+## Multiplication by constant: iff lemmas
 -/
 
 /-- If `r` is a positive constant, `fun x ↦ r * f x` tends to infinity along a filter

@@ -9,9 +9,6 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.WellFounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimality and Maximality
 
@@ -337,7 +334,7 @@ theorem Minimal.not_ssubset (h : Minimal P s) (ht : P t) : ¬ t ⊂ s :=
   h.not_lt ht
 
 theorem Maximal.mem_of_prop_insert (h : Maximal P s) (hx : P (insert x s)) : x ∈ s :=
-  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert ..
+  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert_self ..
 
 theorem Minimal.notMem_of_prop_sdiff_singleton (h : Minimal P s) (hx : P (s \ {x})) : x ∉ s :=
   fun hxs ↦ ((h.eq_of_superset hx sdiff_subset).subset hxs).2 rfl
