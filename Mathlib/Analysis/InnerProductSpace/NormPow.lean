@@ -133,9 +133,17 @@ theorem contDiff_norm_rpow {p : ℝ} (hp : 1 < p) : ContDiff ℝ 1 (fun x : E �
   · simp_rw [funext fun x ↦ fderiv_norm_rpow (E := E) (x := x) hp]
     fun_prop (discharger := simp [hx])
 
+theorem ContDiffAt.norm_rpow {f : F → E} {x : F} (hf : ContDiffAt ℝ 1 f x) {p : ℝ} (hp : 1 < p) :
+    ContDiffAt ℝ 1 (fun x ↦ ‖f x‖ ^ p) x :=
+  contDiff_norm_rpow hp |>.contDiffAt |>.comp x hf
+
 theorem ContDiff.norm_rpow {f : F → E} (hf : ContDiff ℝ 1 f) {p : ℝ} (hp : 1 < p) :
     ContDiff ℝ 1 (fun x ↦ ‖f x‖ ^ p) :=
   contDiff_norm_rpow hp |>.comp hf
+
+theorem DifferentiableAt.norm_rpow {f : F → E} {x : F} (hf : DifferentiableAt ℝ f x)
+    {p : ℝ} (hp : 1 < p) : DifferentiableAt ℝ (fun x ↦ ‖f x‖ ^ p) x :=
+  differentiable_norm_rpow hp |>.differentiableAt |>.comp x hf
 
 theorem Differentiable.norm_rpow {f : F → E} (hf : Differentiable ℝ f) {p : ℝ} (hp : 1 < p) :
     Differentiable ℝ (fun x ↦ ‖f x‖ ^ p) :=
