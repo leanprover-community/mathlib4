@@ -10,7 +10,6 @@ public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 
 import Mathlib.Analysis.BoundedVariation
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Rademacher's theorem: a Lipschitz function is differentiable almost everywhere
@@ -41,7 +40,7 @@ elementary but maybe the most elegant once necessary prerequisites are set up.
 
 ## References
 
-* [Pertti Mattila, Geometry of sets and measures in Euclidean spaces, Theorem 7.3][Federer1996]
+* {cite "mattila1995"}[P. Mattila, _Geometry of sets and measures in Euclidean spaces_], Theorem 7.3
 -/
 
 public section

@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of conditionally complete lattices
 
@@ -252,6 +249,21 @@ lemma WithTop.le_coe_csInf {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, 
   obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
   simp only [WithTop.coe_le_coe] at h ⊢
   exact le_csInf ⟨b, hb⟩ h
+
+@[to_dual]
+theorem csSup_eq_bot [OrderBot α] {s : Set α} (hs : BddAbove s := by bddDefault) :
+    sSup s = ⊥ ↔ s ⊆ {⊥} where
+  mp hsb x hx := by
+    rw [mem_singleton_iff, ← le_bot_iff, ← hsb]
+    exact le_csSup hs hx
+  mpr hsb := by
+    rw [Set.subset_singleton_iff_eq] at hsb
+    rcases hsb with rfl | rfl <;> simp
+
+@[to_dual]
+theorem ciSup_eq_bot [OrderBot α] {f : ι → α} (hf : BddAbove (.range f) := by bddDefault) :
+    ⨆ i, f i = ⊥ ↔ ∀ i, f i = ⊥ :=
+  (csSup_eq_bot hf).trans (by simp)
 
 end ConditionallyCompleteLattice
 

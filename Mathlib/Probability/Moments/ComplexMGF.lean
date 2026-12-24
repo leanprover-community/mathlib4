@@ -10,11 +10,7 @@ public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The complex-valued moment-generating function

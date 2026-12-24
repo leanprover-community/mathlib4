@@ -1441,7 +1441,7 @@ Q1146791:
 Q1148215:
   title: Mitchell's embedding theorem
   decl: CategoryTheory.Abelian.freyd_mitchell
-  authors: Markus Himmel, Jakob von Raumer, Paul Reichert, Joël Riou
+  authors: Julia Himmel, Jakob von Raumer, Paul Reichert, Joël Riou
 
 Q1149022:
   title: Fubini's theorem
@@ -1834,7 +1834,7 @@ Q1683356:
 Q1687147:
   title: Sprague–Grundy theorem
   url: https://github.com/vihdzp/combinatorial-games/blob/master/CombinatorialGames/Game/Impartial/Grundy.lean
-  authors: Fox Thomson, Julia Markus Himmel, Violeta Hernández Palacios
+  authors: Fox Thomson, Julia Himmel, Violeta Hernández Palacios
   date: 2020
 
 Q1694565:

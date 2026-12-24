@@ -12,9 +12,6 @@ public import Mathlib.Logic.Function.Const
 
 import Mathlib.Data.List.Chain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connected category
 

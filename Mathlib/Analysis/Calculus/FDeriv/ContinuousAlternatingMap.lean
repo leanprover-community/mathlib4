@@ -7,11 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivatives of operations on continuous alternating maps
 

@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Order.Hom.BoundedLattice
 public import Mathlib.Order.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice operations on finsets
 
@@ -494,7 +491,7 @@ theorem sup_mem_of_nonempty (hs : s.Nonempty) : s.sup f ∈ f '' s := by
       · rw [sup_eq_right.mpr ha]
         exact Set.image_mono (Set.subset_insert a s) (h hs)
       · rw [sup_eq_left.mpr ha]
-        apply Set.mem_image_of_mem _ (Set.mem_insert a ↑s)
+        apply Set.mem_image_of_mem _ (Set.mem_insert_self a ↑s)
 
 end OrderBot
 
