@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
+
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
 /-!
 # Normal mono categories with finite products and kernels have all equalizers.
@@ -16,7 +17,6 @@ This, and the dual result, are used in the development of abelian categories.
 -/
 
 public section
-
 
 noncomputable section
 

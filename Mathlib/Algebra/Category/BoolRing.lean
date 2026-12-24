@@ -21,7 +21,6 @@ Finish the equivalence with `BoolAlg`.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory
@@ -88,8 +87,8 @@ instance hasForgetToCommRing : HasForget₂ BoolRing CommRingCat where
 /-- Constructs an isomorphism of Boolean rings from a ring isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : BoolRing.{u}} (e : α ≃+* β) : α ≅ β where
-  hom := ⟨e⟩
-  inv := ⟨e.symm⟩
+  hom := ⟨e.toRingHom⟩
+  inv := ⟨e.symm.toRingHom⟩
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
@@ -122,7 +121,7 @@ instance BoolAlg.hasForgetToBoolRing : HasForget₂ BoolAlg BoolRing where
 def boolRingCatEquivBoolAlg : BoolRing ≌ BoolAlg where
   functor := forget₂ BoolRing BoolAlg
   inverse := forget₂ BoolAlg BoolRing
-  unitIso := NatIso.ofComponents (fun X => BoolRing.Iso.mk <|
+  unitIso := NatIso.ofComponents (fun X => BoolRing.Iso.mk
     (RingEquiv.asBoolRingAsBoolAlg X).symm) fun {_ _} _ => rfl
   counitIso := NatIso.ofComponents (fun X => BoolAlg.Iso.mk <|
     OrderIso.asBoolAlgAsBoolRing X) fun {_ _} _ => rfl

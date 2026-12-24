@@ -17,11 +17,13 @@ This file proves several formulations of Zorn's Lemma.
 
 The primary statement of Zorn's lemma is `exists_maximal_of_chains_bounded`. Then it is specialized
 to particular relations:
+
 * `(≤)` with `zorn_le`
 * `(⊆)` with `zorn_subset`
 * `(⊇)` with `zorn_superset`
 
 Lemma names carry modifiers:
+
 * `₀`: Quantifies over a set, as opposed to over a type.
 * `_nonempty`: Doesn't ask to prove that the empty chain is bounded and lets you give an element
   that will be smaller than the maximal element found (the maximal element is no smaller than any
@@ -38,7 +40,7 @@ walkthrough:
 3. Fill in the details. This is where you start talking about chains.
 
 A typical proof using Zorn could look like this
-```lean
+```code lean
 lemma zorny_lemma : zorny_statement := by
   let s : Set α := {x | whatever x}
   suffices ∃ x ∈ s, ∀ y ∈ s, y ⊆ x → y = x by -- or with another operator xxx
@@ -70,19 +72,19 @@ variable {α : Type*} {r : α → α → Prop} {c : Set α}
 /-- Local notation for the relation being considered. -/
 local infixl:50 " ≺ " => r
 
-/-- **Zorn's lemma**
+/-- *Zorn's lemma*
 
 If every chain has an upper bound, then there exists a maximal element. -/
 theorem exists_maximal_of_chains_bounded (h : ∀ c, IsChain r c → ∃ ub, ∀ a ∈ c, a ≺ ub)
     (trans : ∀ {a b c}, a ≺ b → b ≺ c → a ≺ c) : ∃ m, ∀ a, m ≺ a → a ≺ m :=
-  have : ∃ ub, ∀ a ∈ maxChain r, a ≺ ub := h _ <| maxChain_spec.left
+  have : ∃ ub, ∀ a ∈ maxChain r, a ≺ ub := h _ maxChain_spec.left
   let ⟨ub, (hub : ∀ a ∈ maxChain r, a ≺ ub)⟩ := this
   ⟨ub, fun a ha =>
     have : IsChain r (insert a <| maxChain r) :=
       maxChain_spec.1.insert fun b hb _ => Or.inr <| trans (hub b hb) ha
     hub a <| by
       rw [maxChain_spec.right this (subset_insert _ _)]
-      exact mem_insert _ _⟩
+      exact mem_insert_self _ _⟩
 
 /-- A variant of Zorn's lemma. If every nonempty chain of a nonempty type has an upper bound, then
 there is a maximal element.

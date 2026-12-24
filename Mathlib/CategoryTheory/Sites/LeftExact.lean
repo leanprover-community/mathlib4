@@ -5,10 +5,10 @@ Authors: Adam Topaz
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Limits
-public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
+public import Mathlib.CategoryTheory.Sites.Limits
 
 /-!
 # Left exactness of sheafification
@@ -17,7 +17,6 @@ In this file we show that sheafification commutes with finite limits.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits Opposite
 
