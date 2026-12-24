@@ -5,11 +5,10 @@ Authors: Paul van Wamelen
 -/
 module
 
-public import Mathlib.Data.Nat.Factors
 public import Mathlib.NumberTheory.FLT.Basic
 public import Mathlib.NumberTheory.PythagoreanTriples
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.Tactic.LinearCombination
+
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fermat's Last Theorem for the case n = 4
@@ -66,7 +65,7 @@ theorem exists_minimal {a b c : ℤ} (h : Fermat42 a b c) : ∃ a0 b0 c0, Minima
   let S : Set ℕ := { n | ∃ s : ℤ × ℤ × ℤ, Fermat42 s.1 s.2.1 s.2.2 ∧ n = Int.natAbs s.2.2 }
   have S_nonempty : S.Nonempty := by
     use Int.natAbs c
-    rw [Set.mem_setOf_eq]
+    rw [Set.mem_ofPred_eq]
     use ⟨a, ⟨b, c⟩⟩
   let m : ℕ := Nat.find S_nonempty
   have m_mem : m ∈ S := Nat.find_spec S_nonempty
@@ -261,7 +260,7 @@ theorem not_fermat_42 {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : a ^ 4 + b ^ 
   apply Fermat42.not_minimal hf h2 hp
 
 /--
-Fermat's Last Theorem for $n=4$: if `a b c : ℕ` are all non-zero
+Fermat's Last Theorem for `n = 4`: if `a b c : ℕ` are all non-zero
 then `a ^ 4 + b ^ 4 ≠ c ^ 4`.
 -/
 theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by

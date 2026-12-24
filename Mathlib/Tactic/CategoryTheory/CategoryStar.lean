@@ -12,7 +12,7 @@ public import Mathlib.Init
 
 In the category theory library, it is common to introduce a (universe polymorphic) general category
 as follows:
-```lean
+```code lean
 universe v u
 variable (C : Type u) [Category.{v} C]
 ```
@@ -21,11 +21,11 @@ because it makes it easier to specify explicit universes when needed.
 
 The elaborator `Category*` provides analogous behavior to `Type*` for introducing category
 instances. The term elaborator `Category* C` creates a universe parameter `v`, and places it just
-*before* any universe parameters appearing in `C` and its type. If `C` and its type have no
+_before_ any universe parameters appearing in `C` and its type. If `C` and its type have no
 parameters, `v` becomes the last level parameter. The elaborated term is then `Category.{v} C`.
 
 Basic usage:
-```lean
+```code lean
 variable (C : Type*) [Category* C]
 ```
 -/
