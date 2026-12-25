@@ -608,7 +608,7 @@ lemma subset_insert_iff : s ⊆ insert a t ↔ s ⊆ t ∨ (a ∈ s ∧ s \ {a} 
   grind
 
 lemma pair_sdiff_left (hab : a ≠ b) : ({a, b} : Set α) \ {a} = {b} := by
-  rw [insert_sdiff_of_mem _ (mem_singleton a), sdiff_singleton_eq_self (by simpa)]
+  rw [insert_sdiff_of_mem _ (mem_singleton_self a), sdiff_singleton_eq_self (by simpa)]
 
 @[deprecated (since := "2026-06-03")] alias pair_diff_left := pair_sdiff_left
 
