@@ -121,6 +121,25 @@ theorem sum_degrees_support_eq_twice_card_edges :
   rw [degree_eq_zero_iff_notMem_support]
   rwa [mem_compl, Set.mem_toFinset] at hv
 
+variable {G} {d : ℕ}
+
+/--
+The degree-sum formula for a `d`-regular graph: the number of vertices times `d` is twice
+the number of edges.
+-/
+theorem IsRegularOfDegree.fintypeCard_mul_eq_two_mul_card_edgeFinset
+    (hd : G.IsRegularOfDegree d) : Fintype.card V * d = 2 * #G.edgeFinset := by
+  simp [← sum_degrees_eq_twice_card_edges, hd.degree_eq]
+
+theorem IsRegularOfDegree.even_fintypeCard_mul (hd : G.IsRegularOfDegree d) :
+    Even (Fintype.card V * d) :=
+  hd.fintypeCard_mul_eq_two_mul_card_edgeFinset ▸ even_two_mul _
+
+/-- A regular graph of odd degree has an even number of vertices. -/
+theorem IsRegularOfDegree.even_fintypeCard_of_odd (hd : G.IsRegularOfDegree d) (h : Odd d) :
+    Even (Fintype.card V) :=
+  (Nat.even_mul.mp hd.even_fintypeCard_mul).resolve_right (Nat.not_even_iff_odd.mpr h)
+
 end DegreeSum
 
 /-- The handshaking lemma.  See also `SimpleGraph.sum_degrees_eq_twice_card_edges`. -/
@@ -168,5 +187,66 @@ theorem exists_ne_odd_degree_of_exists_odd_degree [Fintype V] [DecidableRel G.Ad
   rcases card_pos.mp hg' with ⟨w, hw⟩
   rw [mem_filter_univ] at hw
   exact ⟨w, hw⟩
+
+theorem cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet :
+    Cardinal.mk G.Dart = 2 * Cardinal.mk G.edgeSet := by
+  rw [edgeSet, edgeSetEmbedding, OrderEmbedding.coe_ofMapLEIff]
+  have := G.loopless
+  rw [← Sym2.cardinalMk_prod_eq_two_mul_cardinalMk_fromRel G.symm]
+  apply Cardinal.mk_congr
+  exact ⟨fun d ↦ ⟨d.toProd, d.adj⟩, fun z ↦ ⟨z.val, z.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
+
+theorem enatCard_dart_eq_two_mul_encard_edgeSet : ENat.card G.Dart = 2 * G.edgeSet.encard := by
+  simp [← ENat.card_coe_set_eq, ← Cardinal.toENat_mk, cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet]
+
+theorem natCard_dart_eq_two_mul_ncard_edgeSet : Nat.card G.Dart = 2 * G.edgeSet.ncard := by
+  simp [Set.ncard_def, ← ENat.toNat_card, enatCard_dart_eq_two_mul_encard_edgeSet]
+
+section LocallyFinite
+
+variable {G} [G.LocallyFinite] {d : ℕ}
+
+/--
+The degree-sum formula for a `d`-regular graph of any cardinality, proved by counting darts:
+every vertex starts exactly `d` darts and every edge comes from exactly two.
+-/
+theorem IsRegularOfDegree.cardinalMk_mul_eq_two_mul_cardinalMk_edgeSet
+    (hd : G.IsRegularOfDegree d) : Cardinal.mk V * d = 2 * Cardinal.mk G.edgeSet := by
+  rw [← cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet, ← Cardinal.sum_const',
+    Cardinal.mk_congr (α := G.Dart) (β := Σ v, G.neighborSet v) ⟨fun x ↦ ⟨x.fst, x.snd, x.adj⟩,
+      fun s ↦ ⟨(s.fst, s.snd.val), s.snd.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩,
+    Cardinal.mk_sigma]
+  congr! with v
+  rw [Cardinal.mk_fintype, card_neighborSet_eq_degree, hd.degree_eq]
+
+/--
+The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
+times `d` is twice the number of edges, counted in `ℕ∞`.
+-/
+theorem IsRegularOfDegree.enatCard_mul_eq_two_mul_encard_edgeSet (hd : G.IsRegularOfDegree d) :
+    ENat.card V * d = 2 * G.edgeSet.encard := by
+  simpa using congr(Cardinal.toENat $hd.cardinalMk_mul_eq_two_mul_cardinalMk_edgeSet)
+
+/--
+The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
+times `d` is twice the number of edges. Both sides are `0` if the graph is infinite.
+-/
+theorem IsRegularOfDegree.natCard_mul_eq_two_mul_ncard_edgeSet (hd : G.IsRegularOfDegree d) :
+    Nat.card V * d = 2 * G.edgeSet.ncard := by
+  simpa [Set.ncard_def] using congr(ENat.toNat $hd.enatCard_mul_eq_two_mul_encard_edgeSet)
+
+theorem IsRegularOfDegree.even_natCard_mul (hd : G.IsRegularOfDegree d) :
+    Even (Nat.card V * d) :=
+  hd.natCard_mul_eq_two_mul_ncard_edgeSet ▸ even_two_mul _
+
+/--
+A regular graph of odd degree has an even number of vertices. This holds trivially if the graph
+is infinite, since then `Nat.card V = 0`.
+-/
+theorem IsRegularOfDegree.even_natCard_of_odd (hd : G.IsRegularOfDegree d) (h : Odd d) :
+    Even (Nat.card V) :=
+  (Nat.even_mul.mp hd.even_natCard_mul).resolve_right (Nat.not_even_iff_odd.mpr h)
+
+end LocallyFinite
 
 end SimpleGraph
