@@ -183,7 +183,7 @@ theorem hasSubst_of_constantCoeff_nilpotent [Finite σ]
 theorem hasSubst_of_constantCoeff_zero [Finite σ]
     {a : σ → MvPowerSeries τ S} (ha : ∀ s, constantCoeff (a s) = 0) :
     HasSubst a :=
-  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp only [ha s, IsNilpotent.zero])
+  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp [ha s])
 
 lemma HasSubst.X_X {i j : σ} : HasSubst (S := R) ![X i, X j] :=
   hasSubst_of_constantCoeff_zero (by simp)

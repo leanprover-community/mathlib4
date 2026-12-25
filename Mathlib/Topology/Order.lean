@@ -952,11 +952,12 @@ variable {X : Type*}
 
 @[simp]
 theorem isOpen_singleton_true : IsOpen ({True} : Set Prop) :=
-  TopologicalSpace.GenerateOpen.basic _ (mem_singleton _)
+  TopologicalSpace.GenerateOpen.basic _ (mem_singleton_self _)
 
 @[simp]
 theorem nhds_true : 𝓝 True = pure True :=
-  le_antisymm (le_pure_iff.2 <| isOpen_singleton_true.mem_nhds <| mem_singleton _) (pure_le_nhds _)
+  le_antisymm (le_pure_iff.2 <| isOpen_singleton_true.mem_nhds <| mem_singleton_self _)
+    (pure_le_nhds _)
 
 @[simp]
 theorem nhds_false : 𝓝 False = ⊤ :=
