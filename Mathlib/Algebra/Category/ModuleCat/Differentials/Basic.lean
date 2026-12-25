@@ -113,7 +113,11 @@ noncomputable def D : (KaehlerDifferential f).Derivation f :=
 differential map `B → KaehlerDifferential f`. -/
 noncomputable abbrev d (b : B) : KaehlerDifferential f := (D f).d b
 
-set_option backward.isDefEq.respectTransparency false in
+theorem span_range_derivation :
+    Submodule.span B (Set.range (KaehlerDifferential.D f).d) = ⊤ :=
+  letI := f.hom.toAlgebra
+  _root_.KaehlerDifferential.span_range_derivation A B
+
 @[ext]
 lemma ext {M : ModuleCat B} {α β : KaehlerDifferential f ⟶ M}
     (h : ∀ (b : B), α (d b) = β (d b)) : α = β := by
@@ -121,7 +125,7 @@ lemma ext {M : ModuleCat B} {α β : KaehlerDifferential f ⟶ M}
   have : ⊤ ≤ LinearMap.ker (α - β).hom := by
     rw [← KaehlerDifferential.span_range_derivation, Submodule.span_le]
     rintro _ ⟨y, rfl⟩
-    rw [SetLike.mem_coe, LinearMap.mem_ker, ModuleCat.hom_sub, LinearMap.sub_apply, sub_eq_zero]
+    rw [SetLike.mem_coe, LinearMap.mem_ker, ModuleCat.hom_sub, sub_apply, sub_eq_zero]
     apply h
   rw [top_le_iff, LinearMap.ker_eq_top] at this
   ext : 1

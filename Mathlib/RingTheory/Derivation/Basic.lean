@@ -172,7 +172,7 @@ theorem ext_of_adjoin_eq_top (s : Set A) (hs : adjoin R s = ⊤) (h : Set.EqOn D
 instance : Zero (Derivation R A M) :=
   ⟨{  toLinearMap := 0
       map_one_eq_zero' := rfl
-      leibniz' := fun a b => by simp only [add_zero, LinearMap.zero_apply, smul_zero] }⟩
+      leibniz' := fun a b => by simp }⟩
 
 instance : IsZeroApply (Derivation R A M) where
 
@@ -192,8 +192,7 @@ instance : Add (Derivation R A M) :=
   ⟨fun D1 D2 =>
     { toLinearMap := D1 + D2
       map_one_eq_zero' := by simp
-      leibniz' := fun a b => by
-        simp only [leibniz, LinearMap.add_apply, coeFn_coe, smul_add, add_add_add_comm] }⟩
+      leibniz' := fun a b => by simp [smul_add, add_add_add_comm] }⟩
 
 instance : IsAddApply (Derivation R A M) where
 
@@ -221,9 +220,8 @@ variable [Monoid T] [DistribMulAction T M] [SMulCommClass R T M] [SMulCommClass 
 instance : SMul S (Derivation R A M) :=
   ⟨fun r D =>
     { toLinearMap := r • D.toLinearMap
-      map_one_eq_zero' := by rw [LinearMap.smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
-      leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
-        smul_comm r (_ : A) (_ : M)] }⟩
+      map_one_eq_zero' := by rw [smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
+      leibniz' := fun a b => by simp [smul_add, smul_comm r (_ : A) (_ : M)] }⟩
 
 instance : IsSMulApply S (Derivation R A M) where
 
@@ -536,8 +534,7 @@ end Field
 
 instance : Neg (Derivation R A M) :=
   ⟨fun D =>
-    mk' (-D) fun a b => by
-      simp only [LinearMap.neg_apply, smul_neg, neg_add_rev, leibniz, coeFn_coe, add_comm]⟩
+    mk' (-D) fun a b => by simp [add_comm]⟩
 
 instance : IsNegApply (Derivation R A M) where
 
@@ -555,8 +552,7 @@ protected theorem neg_apply : (-D) a = -D a :=
 
 instance : Sub (Derivation R A M) :=
   ⟨fun D1 D2 =>
-    mk' (D1 - D2 : A →ₗ[R] M) fun a b => by
-      simp only [LinearMap.sub_apply, leibniz, coeFn_coe, smul_sub, add_sub_add_comm]⟩
+    mk' (D1 - D2 : A →ₗ[R] M) fun a b => by simp [smul_sub, add_sub_add_comm]⟩
 
 instance : IsSubApply (Derivation R A M) where
 

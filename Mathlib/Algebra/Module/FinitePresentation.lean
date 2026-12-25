@@ -383,8 +383,7 @@ lemma Module.FinitePresentation.exists_lift_of_isLocalizedModule
   have hi : f ∘ₗ Finsupp.linearCombination R i = (s₀ • g) ∘ₗ π := by
     ext j
     simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
-      linearCombination_single, one_smul, LinearMap.map_smul_of_tower, ← hs, LinearMap.smul_apply,
-      i, s₀, π]
+      linearCombination_single, one_smul, LinearMap.map_smul_of_tower, ← hs, smul_apply, i, s₀, π]
     rw [← mul_smul, Finset.prod_erase_mul]
     exact j.prop
   have : ∀ x : τ, ∃ s : S, s • (Finsupp.linearCombination R i x) = 0 := by
@@ -402,7 +401,7 @@ lemma Module.FinitePresentation.exists_lift_of_isLocalizedModule
     rw [← hτ, Submodule.span_le]
     intro x hxσ
     simp only [s₁]
-    rw [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.smul_apply,
+    rw [SetLike.mem_coe, LinearMap.mem_ker, smul_apply,
       ← Finset.prod_erase_mul _ _ (Finset.mem_univ ⟨x, hxσ⟩), mul_smul]
     convert smul_zero _
     exact hs' ⟨x, hxσ⟩
@@ -442,8 +441,7 @@ lemma Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule
   use σ.prod s
   rw [← sub_eq_zero, ← LinearMap.ker_eq_top, ← top_le_iff, ← hσ, Submodule.span_le]
   intro x hx
-  simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.smul_apply,
-    sub_eq_zero, ← Finset.prod_erase_mul σ s hx, mul_smul, hs]
+  simp [← Finset.prod_erase_mul σ s hx, mul_smul, hs]
 
 variable {M' : Type*} [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] M') [IsLocalizedModule S f]
 variable {N' : Type*} [AddCommGroup N'] [Module R N'] (g : N →ₗ[R] N') [IsLocalizedModule S g]
@@ -624,7 +622,7 @@ lemma Module.FinitePresentation.exists_lift_equiv_of_isLocalizedModule
   have : ∀ x, g (l' x) = s.val • (l (f x)) := LinearMap.congr_fun H
   simp only [rs, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, LocalizedModule.mkLinearMap_apply, LinearEquiv.ofBijective_apply,
-    LinearMap.smul_apply, LocalizedModule.map_mk, algebraMap_end_apply]
+    smul_apply, LocalizedModule.map_mk, algebraMap_end_apply]
   rw [← map_smul, ← smul_assoc, Algebra.smul_def s.val, hsu.mul_val_inv, one_smul]
   simp [this]
 
@@ -694,19 +692,21 @@ Let `M` be a finitely presented `R`-module, `N` an `R`-module, `S : Submonoid R`
 The linear equivalence between the `M →ₗ[R] N` localized at `S` and
 `LocalizedModule S M →ₗ[R] LocalizedModule S N`
 -/
-noncomputable def Module.FinitePresentation.linearEquivMap [Module.FinitePresentation R M] :=
+noncomputable def Module.FinitePresentation.linearEquivMap [Module.FinitePresentation R M] :
+    LocalizedModule S (M →ₗ[R] N) ≃ₗ[R] LocalizedModule S M →ₗ[R] LocalizedModule S N :=
   IsLocalizedModule.linearEquiv S (LocalizedModule.mkLinearMap S (M →ₗ[R] N))
   (IsLocalizedModule.map S (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N))
 
 lemma Module.FinitePresentation.linearEquivMap_apply [Module.FinitePresentation R M]
-    (f : M →ₗ[R] N) : Module.FinitePresentation.linearEquivMap S
+    (f : M →ₗ[R] N) : Module.FinitePresentation.linearEquivMap S (M := M) (N := N)
     ((LocalizedModule.mkLinearMap S (M →ₗ[R] N)) f) = (IsLocalizedModule.map S
     (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N)) f :=
   IsLocalizedModule.linearEquiv_apply S _ _ f
 
 @[simp]
 lemma Module.FinitePresentation.linearEquivMap_symm_apply [Module.FinitePresentation R M]
-    (f : M →ₗ[R] N) : (Module.FinitePresentation.linearEquivMap S).symm ((IsLocalizedModule.map S
+    (f : M →ₗ[R] N) : (Module.FinitePresentation.linearEquivMap S (M := M) (N := N)).symm
+    ((IsLocalizedModule.map S
     (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N)) f) =
     (LocalizedModule.mkLinearMap S (M →ₗ[R] N)) f :=
   IsLocalizedModule.linearEquiv_symm_apply S _ _ f
@@ -723,7 +723,7 @@ noncomputable def Module.FinitePresentation.linearEquivMapExtendScalars
     (LocalizedModule.mkLinearMap S N) (Localization S))
 
 lemma Module.FinitePresentation.linearEquivMapExtendScalars_apply [Module.FinitePresentation R M]
-    (f : M →ₗ[R] N) : Module.FinitePresentation.linearEquivMapExtendScalars S
+    (f : M →ₗ[R] N) : Module.FinitePresentation.linearEquivMapExtendScalars S (M := M) (N := N)
     ((LocalizedModule.mkLinearMap S (M →ₗ[R] N)) f) = (IsLocalizedModule.mapExtendScalars S
     (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N) (Localization S)) f :=
   IsLocalizedModule.linearEquiv_apply S _ _ f
@@ -731,7 +731,7 @@ lemma Module.FinitePresentation.linearEquivMapExtendScalars_apply [Module.Finite
 @[simp]
 lemma Module.FinitePresentation.linearEquivMapExtendScalars_symm_apply
     [Module.FinitePresentation R M] (f : M →ₗ[R] N) :
-    (Module.FinitePresentation.linearEquivMapExtendScalars S).symm
+    (Module.FinitePresentation.linearEquivMapExtendScalars S (M := M) (N := N)).symm
     ((IsLocalizedModule.mapExtendScalars S (LocalizedModule.mkLinearMap S M)
     (LocalizedModule.mkLinearMap S N) (Localization S)) f) =
     (LocalizedModule.mkLinearMap S (M →ₗ[R] N)) f :=

@@ -90,12 +90,7 @@ theorem Derivation.tensorProductTo_mul (D : Derivation R S M) (x y : S ⊗[R] S)
   · intro x₁ y₁ h₁ h₂
     rw [mul_add, map_add, map_add, map_add, add_smul, smul_add, h₁, h₂, add_add_add_comm]
   intro x y
-  simp only [TensorProduct.tmul_mul_tmul, Derivation.tensorProductTo,
-    TensorProduct.AlgebraTensorModule.lift_apply,
-    TensorProduct.lmul'_apply_tmul]
-  dsimp
-  rw [D.leibniz]
-  simp [smul_smul, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
+  simp [tensorProductTo, smul_smul, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
 
 variable (R S)
 

@@ -81,7 +81,7 @@ theorem linearIndependent_of_isOrthoᵢ {B : V₁ →ₛₗ[I₁] V₁ →ₛₗ
     (hv₁ : B.IsOrthoᵢ v) (hv₂ : ∀ i, B (v i) (v i) ≠ 0) : LinearIndependent K₁ v := by
   rw [linearIndependent_iff']
   intro s w hs i hi
-  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, LinearMap.zero_apply]
+  have : B (s.sum fun i : n ↦ w i • v i) (v i) = 0 := by rw [hs, map_zero, zero_apply]
   have hsum : (s.sum fun j : n ↦ I₁ (w j) • B (v j) (v i)) = I₁ (w i) • B (v i) (v i) := by
     apply Finset.sum_eq_single_of_mem i hi
     intro j _hj hij
@@ -249,7 +249,7 @@ theorem IsAlt.self_eq_zero (x : M₁) : B x x = 0 :=
 theorem IsAlt.eq_of_add_add_eq_zero [IsCancelAdd M] {a b c : M₁} (hAdd : a + b + c = 0) :
     B a b = B b c := by
   have : B a a + B a b + B a c = B a c + B b c + B c c := by
-    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, LinearMap.zero_apply]
+    simp_rw [← map_add, ← map_add₂, hAdd, map_zero, zero_apply]
   rw [H, H, zero_add, add_zero, add_comm] at this
   exact add_left_cancel this
 
@@ -287,11 +287,11 @@ theorem isAlt_iff_eq_neg_flip [NoZeroDivisors R] [CharZero R] {B : M₁ →ₛ�
     B.IsAlt ↔ B = -B.flip := by
   constructor <;> intro h
   · ext
-    simp_rw [LinearMap.neg_apply, flip_apply]
+    simp_rw [neg_apply, flip_apply]
     exact (h.neg _ _).symm
   intro x
   let h' := congr($h x x)
-  simp only [LinearMap.neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
+  simp only [neg_apply, flip_apply, ← add_eq_zero_iff_eq_neg] at h'
   exact add_self_eq_zero.mp h'
 
 end Semiring
@@ -333,8 +333,7 @@ theorem isAdjointPair_iff_comp_eq_compl₂ : IsAdjointPair B B' f g ↔ B'.comp 
   · intro _ _
     rw [← compl₂_apply, ← comp_apply, h]
 
-theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
-  simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
+theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by simp
 
 theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : M → M) :=
   fun _ _ ↦ rfl
@@ -400,7 +399,7 @@ lemma isOrthogonal_of_forall_apply_same {F : Type*} [FunLike F M M] [LinearMapCl
   intro x y
   suffices 2 * B (f x) (f y) = 2 * B x y from h this
   have := hf (x + y)
-  simp only [map_add, LinearMap.add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
+  simp only [map_add, add_apply, hf x, hf y, show B y x = B x y from hB.eq y x] at this
   rw [show B (f y) (f x) = B (f x) (f y) from hB.eq (f y) (f x)] at this
   simp only [add_assoc, add_right_inj] at this
   simp only [← add_assoc, add_left_inj] at this
@@ -612,10 +611,10 @@ theorem flip_nondegenerate : B.flip.Nondegenerate ↔ B.Nondegenerate :=
 
 theorem separatingLeft_iff_linear_nontrivial : B.SeparatingLeft ↔ ∀ x : M₁, B x = 0 → x = 0 := by
   constructor <;> intro h x hB
-  · simpa only [hB, LinearMap.zero_apply, eq_self_iff_true, forall_const] using h x
+  · simpa [hB] using h x
   have h' : B x = 0 := by
     ext
-    rw [LinearMap.zero_apply]
+    rw [zero_apply]
     exact hB _
   exact h x h'
 
@@ -902,7 +901,7 @@ lemma apply_mul_apply_lt_iff_linearIndependent (hp : ∀ x, x ≠ 0 → 0 < B x 
     by_cases hs : s = 0; · simp_all
     suffices
         (B (r • x) (r • x)) * (B (s • y) (s • y)) = (B (r • x) (s • y)) * (B (s • y) (r • x)) by
-      simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at this
+      simp only [map_smul, smul_apply, smul_eq_mul] at this
       rw [show r * (r * (B x) x) * (s * (s * (B y) y)) = (r * r * s * s) * ((B x) x * (B y) y) by
         ring, show s * (r * (B x) y) * (r * (s * (B y) x)) = (r * r * s * s) * ((B x) y * (B y) x)
         by ring] at this

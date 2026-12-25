@@ -830,8 +830,7 @@ def linearDeriv [DecidableEq ι] [Fintype ι] (f : (Π i, M i) →ₘₛₗ[σ] 
 lemma linearDeriv_apply [DecidableEq ι] [Fintype ι] (f : (Π i, M i) →ₘₛₗ[σ] N)
     (x y : (i : ι) → M i) : f.linearDeriv x y = ∑ i, f (update x i (y i)) := by
   unfold linearDeriv
-  simp only [LinearMap.coe_sum, LinearMap.coe_comp, LinearMap.coe_proj, Finset.sum_apply,
-    Function.comp_apply, Function.eval, toLinearMap_apply]
+  simp
 
 end Semiring
 

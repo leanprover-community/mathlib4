@@ -171,7 +171,7 @@ theorem trans_of_right_eq {f g : Dual R V} {v : V}
   ext; simp [comp_of_right_eq_apply hf]
 
 @[simp]
-theorem of_left_eq_zero (v : V) (hv := LinearMap.zero_apply v) :
+theorem of_left_eq_zero (v : V) (hv := zero_apply v) :
     transvection hv = refl R V := by
   ext; simp [transvection]
 
@@ -471,9 +471,8 @@ theorem mem_transvections_iff_mem_dilatransvections_and_fixedReduce_eq_one
       use f, v, hfv
       rw [← LinearEquiv.toLinearMap_inj,
         ← sub_eq_zero, ← LinearMap.ker_eq_top, eq_top_iff, ← eq_top]
-      simp only [LinearEquiv.transvection.coe_toLinearMap,
-        sup_le_iff, Submodule.span_singleton_le_iff_mem, LinearMap.mem_ker, LinearMap.sub_apply,
-        coe_toLinearMap]
+      simp only [transvection.coe_toLinearMap, sup_le_iff, span_singleton_le_iff_mem, mem_ker,
+        sub_apply, coe_toLinearMap]
       constructor
       · intro x hx
         suffices f x = 0 by
@@ -605,8 +604,8 @@ private theorem det_ofField [FiniteDimensional K V] (f : Dual K V) (v : V) :
     simp only [map_add, Basis.repr_self, map_smul, add_apply, smul_apply, smul_eq_mul,
       Matrix.of_apply]
     rw [hv, Function.update_apply, Basis.repr_self, Pi.one_apply, hf]
-    simp only [LinearMap.smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul,
-      Finsupp.single_eq_same, mul_one]
+    simp only [smul_apply, Basis.coord_apply, Basis.repr_self, smul_eq_mul, Finsupp.single_eq_same,
+      mul_one]
     split_ifs with hxy hxi
     · simp [← hxy, hxi]
     · rw [Finsupp.single_eq_of_ne hxi]; simp [hxy]

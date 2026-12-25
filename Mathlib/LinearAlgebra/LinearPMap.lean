@@ -859,14 +859,13 @@ theorem smul_graph (f : E →ₗ.[R] F) (z : M) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.smul_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.smul_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply,
+      Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.smul_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, smul_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -883,14 +882,13 @@ theorem neg_graph (f : E →ₗ.[R] F) :
     rcases h with ⟨y, hy, h⟩
     rw [LinearPMap.neg_apply] at h
     rw [Submodule.mem_map]
-    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id,
-      LinearMap.neg_apply, Prod.mk_inj, Prod.exists, exists_exists_and_eq_and]
+    simp only [mem_graph_iff, LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj,
+      Prod.exists, exists_exists_and_eq_and]
     use x_fst, y, hy
   rw [Submodule.mem_map] at h
   rcases h with ⟨x', hx', h⟩
   cases x'
-  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, LinearMap.neg_apply,
-    Prod.mk_inj] at h
+  simp only [LinearMap.prodMap_apply, LinearMap.id_coe, id, neg_apply, Prod.mk_inj] at h
   rw [mem_graph_iff] at hx' ⊢
   rcases hx' with ⟨y, hy, hx'⟩
   use y
@@ -1207,7 +1205,7 @@ theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective
     f.inverseLM hf.2 - g.inverseLM hg.2 =
       f.inverseLM hf.2 ∘ₗ ((g - f).compLinearMap (g.inverseLM hg.2)) := by
   ext x
-  simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply]
+  simp only [sub_apply, LinearMap.coe_comp, Function.comp_apply]
   rw [compLinearMap_apply (by simpa [sub_domain, range_inverseLM hg] using hfg),
     LinearPMap.sub_apply]
   grind
