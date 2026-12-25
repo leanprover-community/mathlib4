@@ -181,10 +181,27 @@ theorem equivalent_weightedSumSquares_units_of_nondegenerate' (Q : QuadraticForm
   simp_rw [associated_eq_self_apply] at hv₂
   exact ⟨fun i => Units.mk0 _ (hv₂ i), ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
 
-variable {ι S R : Type*}
-variable [Fintype ι] [CommSemiring R] [Monoid S] [DistribMulAction S R] [SMulCommClass S R R]
-variable [IsScalarTower S R R]
-variable {w : ι → S} {w' : ι → S}
+variable {ι κ S R : Type*}
+variable [Fintype ι] [Fintype κ] [CommSemiring R] [Monoid S] [DistribMulAction S R]
+variable [SMulCommClass S R R]
+variable (w : ι → S)
+
+/-- The isometry between two weighted sum of squares,
+where the weights differ by a reindexing. -/
+def weightedSumSquaresReindex (f : κ ≃ ι) :
+    (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) where
+  __ := LinearEquiv.funCongrLeft R R f
+  map_app' m := by simpa using Finset.sum_equiv f (by simp) (by simp)
+
+@[simp]
+lemma weightedSumSquaresReindex_apply (f : κ ≃ ι) (x : ι → R) :
+    weightedSumSquaresReindex w f x = x ∘ f := rfl
+
+theorem weightedSumSquaresReindex_equivalent (f : κ ≃ ι) :
+    (weightedSumSquares R w).Equivalent (weightedSumSquares R (w ∘ f)) :=
+  ⟨weightedSumSquaresReindex w f⟩
+
+variable {w} {w' : ι → S}
 
 /-- The isometry between two weighted sum of squares of equal weights. -/
 def weightedSumSquaresCongr (h : w = w') :
@@ -194,7 +211,8 @@ def weightedSumSquaresCongr (h : w = w') :
 
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
-def isometryEquivWeightedSumSquaresWeightedSumSquares (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
+def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R] (u : ι → Sˣ)
+    (h : ∀ i, w' i * u i ^ 2 = w i) :
     IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
   toFun x := u • x
   invFun x := u⁻¹ • x
