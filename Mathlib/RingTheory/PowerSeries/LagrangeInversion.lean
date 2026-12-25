@@ -49,7 +49,7 @@ cancel multiplication by positive natural numbers.
 
 ## References
 
-* [Erlang Surya and Lutz Warnke, *Lagrange Inversion Formula by Induction*][surya_warnke_2023]
+* {cite "surya_warnke_2023"}[E. Surya and L. Warnke, _Lagrange Inversion Formula by Induction_]
 -/
 
 @[expose] public section
