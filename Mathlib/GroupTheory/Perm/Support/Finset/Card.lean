@@ -117,7 +117,7 @@ theorem card_supportFinset_eq_two {f : Perm α} : #f.supportFinset = 2 ↔ IsSwa
 
 @[deprecated (since := "2026-11-16")] alias card_support_eq_two := card_supportFinset_eq_two
 
-theorem Disjoint.card_supportFinset_mul (h : Disjoint f g) :
+theorem Disjoint.card_supportFinset_mul (h : f.Disjoint g) :
     #(f * g).supportFinset = #f.supportFinset + #g.supportFinset := by
   rw [← Finset.card_union_of_disjoint]
   · congr
@@ -129,7 +129,7 @@ theorem Disjoint.card_supportFinset_mul (h : Disjoint f g) :
     Disjoint.card_supportFinset_mul
 
 theorem card_supportFinset_prod_list_of_pairwise_disjoint {l : List (Perm α)}
-    (h : l.Pairwise Disjoint) :
+    (h : l.Pairwise Perm.Disjoint) :
     #l.prod.supportFinset = (l.map (card ∘ supportFinset)).sum := by
   induction l with
   | nil => exact card_supportFinset_eq_zero.mpr rfl
