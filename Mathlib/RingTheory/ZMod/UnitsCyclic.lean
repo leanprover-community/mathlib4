@@ -17,10 +17,10 @@ import Mathlib.Data.Nat.Choose.Dvd
 
 `ZMod.isCyclic_units_iff` : `(ZMod n)ˣ` is cyclic iff
 one of the following mutually exclusive cases happens:
-  * `n = 0` (then `ZMod 0 ≃+* ℤ` and the group of units is cyclic of order 2);
-  * `n = 1`, `2` or `4`
-  * `n` is a power `p ^ e` of an odd prime number, or twice such a power
-    (with `1 ≤ e`).
+* `n = 0` (then `ZMod 0 ≃+* ℤ` and the group of units is cyclic of order 2);
+* `n = 1`, `2` or `4`
+* `n` is a power `p ^ e` of an odd prime number, or twice such a power
+  (with `1 ≤ e`).
 
 The individual cases are proved by `inferInstance` and are
 also directly provided by :
@@ -46,8 +46,8 @@ The case of prime numbers is also an instance:
   `(ZMod (2 ^ n))ˣ` by `⟨-1⟩`, which is thus cyclic
   (`ZMod.isCyclic_units_two_pow_quotient_neg_one`).
 
-The proofs mostly follow [Ireland and Rosen,
-  _A classical introduction to modern number theory_, chapter 4][IrelandRosen1990].
+The proofs mostly follow {cite "IrelandRosen1990"}[Ireland and Rosen,
+  _A classical introduction to modern number theory_, chapter 4].
 -/
 
 public section

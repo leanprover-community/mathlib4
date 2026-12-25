@@ -33,7 +33,7 @@ a group presentation as data.
 
 ## References
 
-* [D. F. Holt, S. Rees, C. E. Röver, _Groups, Languages and Automata_][HoltReesRover2017], §1
+* {cite "HoltReesRover2017"}[D. F. Holt, S. Rees, C. E. Röver, _Groups, Languages and Automata_], §1
 
 ## Tags
 

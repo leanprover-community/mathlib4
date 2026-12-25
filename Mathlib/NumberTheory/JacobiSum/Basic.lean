@@ -24,8 +24,8 @@ commutative ring `R` with values in another commutative ring `R'`:
 
 We essentially follow
 
-* [K. Ireland, M. Rosen, _A classical introduction to modern number theory_
-  (Section 8.3)][IrelandRosen1990]
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number theory_
+  (Section 8.3)]
 
 but generalize where appropriate.
 

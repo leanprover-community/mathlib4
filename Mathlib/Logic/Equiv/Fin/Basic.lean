@@ -22,7 +22,7 @@ universe u
 variable {m n : ℕ}
 
 /-!
-### Miscellaneous
+## Miscellaneous
 
 This is currently not very sorted. PRs welcome!
 -/

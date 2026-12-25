@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.MayerVietorisSquare
 public import Mathlib.CategoryTheory.Sites.Spaces
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mayer-Vietoris squares
 
@@ -41,7 +38,7 @@ a Mayer-Vietoris square. -/
 noncomputable def mayerVietorisSquare' (sq : Square (Opens T))
     (h₄ : sq.X₄ = sq.X₂ ⊔ sq.X₃) (h₁ : sq.X₁ = sq.X₂ ⊓ sq.X₃) :
     (Opens.grothendieckTopology T).MayerVietorisSquare :=
-  GrothendieckTopology.MayerVietorisSquare.mk_of_isPullback
+  GrothendieckTopology.MayerVietorisSquare.mkOfIsPullback
     (J := (Opens.grothendieckTopology T)) sq
     (Square.IsPullback.mk _ (by
       refine PullbackCone.IsLimit.mk _ ?_ ?_ ?_ ?_
