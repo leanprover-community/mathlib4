@@ -5,10 +5,7 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
 /-!
 # Dynkin types
@@ -17,14 +14,14 @@ This file defines the types for working with finite-type Cartan matrices up to e
 
 ## Main definitions
 
-* `CartanMatrix.DynkinType`: the types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
+* `DynkinType`: the types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 * `Matrix.IsOfDynkinType`: `M` is, after relabelling, the Cartan matrix of the Dynkin type `t`.
 * `Matrix.HasDynkinType`: `M` is of some Dynkin type.
 -/
 
 public section
 
-namespace CartanMatrix
+open CartanMatrix
 
 /-- The types `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` of the Cartan matrices of finite type.
 
@@ -41,6 +38,9 @@ inductive DynkinType
   | protected F₄
   | protected G₂
 
+@[deprecated (since := "2026-12-24")]
+protected alias CartanMatrix.DynkinType := DynkinType
+
 namespace DynkinType
 
 /-- The rank of a Dynkin type: the size of its Cartan matrix. -/
@@ -51,6 +51,8 @@ namespace DynkinType
   | .E₈ => 8
   | .F₄ => 4
   | .G₂ => 2
+
+instance (t : DynkinType) : NeZero t.rank := ⟨by cases t <;> simp [rank] <;> lia⟩
 
 /-- The Cartan matrix of a Dynkin type. -/
 @[expose] def cartanMatrix : (t : DynkinType) → Matrix (Fin t.rank) (Fin t.rank) ℤ
@@ -63,6 +65,28 @@ namespace DynkinType
   | .E₈ => E 8
   | .F₄ => F₄
   | .G₂ => G₂
+
+theorem isFiniteCartan_cartanMatrix : (t : DynkinType) → t.cartanMatrix.IsFiniteCartan
+  | .A n _ => isFiniteCartan_A n
+  | .B n _ => isFiniteCartan_B n
+  | .C n _ => isFiniteCartan_C n
+  | .D n _ => isFiniteCartan_D n
+  | .E₆ => isFiniteCartan_E_six
+  | .E₇ => isFiniteCartan_E_seven
+  | .E₈ => isFiniteCartan_E_eight
+  | .F₄ => isFiniteCartan_F₄
+  | .G₂ => isFiniteCartan_G₂
+
+theorem isIndecomposable_cartanMatrix : (t : DynkinType) → t.cartanMatrix.IsIndecomposable
+  | .A n _ => isIndecomposable_A n
+  | .B n _ => isIndecomposable_B n
+  | .C n _ => isIndecomposable_C n
+  | .D n _ => isIndecomposable_D n <| by lia
+  | .E₆ => isIndecomposable_E_six
+  | .E₇ => isIndecomposable_E_seven
+  | .E₈ => isIndecomposable_E_eight
+  | .F₄ => isIndecomposable_F₄
+  | .G₂ => isIndecomposable_G₂
 
 /-- The dual of a Dynkin type. It swaps `Bₙ` and `Cₙ` for `n ≥ 3`, and fixes everything else. -/
 protected def dual : DynkinType → DynkinType
@@ -107,11 +131,7 @@ protected def dual : DynkinType → DynkinType
 
 end DynkinType
 
-end CartanMatrix
-
 namespace Matrix
-
-open CartanMatrix
 
 variable {ι κ : Type*} {M : Matrix ι ι ℤ} {t : DynkinType}
 

@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Field
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import Mathlib.Tactic.NoncommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex sets
 
@@ -541,7 +538,7 @@ theorem Convex.exists_mem_add_smul_eq (h : Convex 𝕜 s) {x y : E} {p q : 𝕜}
   · use x, hx
     simp
   · replace hpq : 0 < p + q :=
-      (add_nonneg hp hq).lt_of_ne' (mt (add_eq_zero_iff_of_nonneg hp hq).1 hpq)
+      (add_nonneg hp hq).lt_of_ne' (mt (add_eq_zero_iff_of_nonneg_left hp hq).1 hpq)
     refine ⟨_, convex_iff_div.1 h hx hy hp hq hpq, ?_⟩
     match_scalars <;> field
 
@@ -568,7 +565,7 @@ section
 
 theorem Set.OrdConnected.convex_of_chain [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
     [PartialOrder E] [IsOrderedAddMonoid E] [Module 𝕜 E] [PosSMulMono 𝕜 E] {s : Set E}
-    (hs : s.OrdConnected) (h : IsChain (· ≤ ·) s) : Convex 𝕜 s := by
+    (hs : s.OrdConnected) (h : IsLEChain s) : Convex 𝕜 s := by
   refine convex_iff_segment_subset.mpr fun x hx y hy => ?_
   obtain hxy | hyx := h.total hx hy
   · exact (segment_subset_Icc hxy).trans (hs.out hx hy)

@@ -617,9 +617,9 @@ protected lemma induction_on {motive : FreeGroup α → Prop} (z : FreeGroup α)
 
 /-- Two homomorphisms out of a free group are equal if they are equal on generators.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[to_additive (attr := ext) /-- Two homomorphisms out of a free additive group are equal if they are
-  equal on generators. See note [partially-applied ext lemmas]. -/]
+  equal on generators. See {library_note}`partially-applied ext lemmas`. -/]
 lemma ext_hom {M : Type*} [Monoid M] (f g : FreeGroup α →* M) (h : ∀ a, f (of a) = g (of a)) :
     f = g := by
   ext x
@@ -709,7 +709,7 @@ theorem range_lift_eq_closure : (lift f).range = Subgroup.closure (Set.range f) 
   apply le_antisymm (range_lift_le Subgroup.subset_closure)
   rw [Subgroup.closure_le]
   rintro _ ⟨a, rfl⟩
-  exact ⟨FreeGroup.of a, by simp only [lift_apply_of]⟩
+  exact ⟨FreeGroup.of a, by simp⟩
 
 @[to_additive]
 theorem lift_surjective_iff_closure_range_eq_top :
@@ -979,8 +979,8 @@ def _root_.FreeAddGroup.addEquivIntOfUnique [Unique α] : FreeAddGroup α ≃+ �
   map_add' x y := by simp
 
 /-- A free additive group on `≤ 1` generators is an instance of a cyclic group.
-Note: this instance is named explicitly to match what @[to_additive existing] on the multiplicative
-instance below expects. -/
+Note: this instance is named explicitly to match what `@[to_additive existing]` on the
+multiplicative instance below expects. -/
 instance _root_.FreeAddGroup.instIsAddCyclicOfSubsingleton [Subsingleton α] :
     IsAddCyclic (FreeAddGroup α) := by
   rcases (subsingleton_iff_isEmpty_or_unique _).mp ‹_› with _ | ⟨⟨_⟩⟩

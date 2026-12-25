@@ -13,16 +13,16 @@ import Mathlib.RingTheory.Int.Basic
 # Diophantine Approximation
 
 The first part of this file gives proofs of various versions of
-**Dirichlet's approximation theorem** and its important consequence that when $\xi$ is an
-irrational real number, then there are infinitely many rationals $x/y$ (in lowest terms)
+*Dirichlet's approximation theorem* and its important consequence that when $`\xi` is an
+irrational real number, then there are infinitely many rationals `x/y` (in lowest terms)
 such that
-$$\left|\xi - \frac{x}{y}\right| < \frac{1}{y^2} \,.$$
+$$`\left|\xi - \frac{x}{y}\right| < \frac{1}{y^2} \,.`
 The proof is based on the pigeonhole principle.
 
-The second part of the file gives a proof of **Legendre's Theorem** on rational approximation,
-which states that if $\xi$ is a real number and $x/y$ is a rational number such that
-$$\left|\xi - \frac{x}{y}\right| < \frac{1}{2y^2} \,,$$
-then $x/y$ must be a convergent of the continued fraction expansion of $\xi$.
+The second part of the file gives a proof of *Legendre's Theorem* on rational approximation,
+which states that if $`\xi` is a real number and `x/y` is a rational number such that
+$$`\left|\xi - \frac{x}{y}\right| < \frac{1}{2y^2} \,,`
+then `x/y` must be a convergent of the continued fraction expansion of $`\xi`.
 
 ## Main statements
 
@@ -66,8 +66,8 @@ of Legendre's Theorem. For remarks on the proof of Legendre's Theorem, see below
 
 ## References
 
-<https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem>
-<https://de.wikipedia.org/wiki/Kettenbruch> (The German Wikipedia page on continued
+{url}`https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem`
+{url}`https://de.wikipedia.org/wiki/Kettenbruch` (The German Wikipedia page on continued
 fractions is much more extensive than the English one.)
 
 ## Tags
@@ -107,7 +107,7 @@ theorem exists_int_int_abs_mul_sub_le (ξ : ℝ) {n : ℕ} (n_pos : 0 < n) :
     have hf' : ((n : ℤ) : ℝ) ≤ fract (ξ * m) * (n + 1) := hf ▸ floor_le (fract (ξ * m) * (n + 1))
     have hm₀ : 0 < m := by
       have hf₀ : f 0 = 0 := by
-        simp only [f, cast_zero, mul_zero, fract_zero, zero_mul, floor_zero]
+        simp [f]
       refine Ne.lt_of_le (fun h => n_pos.ne ?_) (mem_Icc.mp hm).1
       exact mod_cast hf₀.symm.trans (h.symm ▸ hf : f 0 = n)
     refine ⟨⌊ξ * m⌋ + 1, m, hm₀, (mem_Icc.mp hm).2, ?_⟩
@@ -313,15 +313,15 @@ theorem Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational (ξ : ℝ) :
 /-!
 ### Legendre's Theorem on Rational Approximation
 
-We prove **Legendre's Theorem** on rational approximation: If $\xi$ is a real number and
-$x/y$ is a rational number such that $|\xi - x/y| < 1/(2y^2)$,
-then $x/y$ is a convergent of the continued fraction expansion of $\xi$.
+We prove *Legendre's Theorem* on rational approximation: If $`\xi` is a real number and
+`x/y` is a rational number such that $`|\xi - x/y| < 1/(2y^2)`,
+then `x/y` is a convergent of the continued fraction expansion of $`\xi`.
 
 The proof is by induction. However, the induction proof does not work with the
 statement as given, since the assumption is too weak to imply the corresponding
 statement for the application of the induction hypothesis. This can be remedied
-by making the statement slightly stronger. Namely, we assume that $|\xi - x/y| < 1/(y(2y-1))$
-when $y \ge 2$ and $-\frac{1}{2} < \xi - x < 1$ when $y = 1$.
+by making the statement slightly stronger. Namely, we assume that $`|\xi - x/y| < 1/(y(2y-1))`
+when $`y \ge 2` and $`-\frac{1}{2} < \xi - x < 1` when `y = 1`.
 -/
 
 section Convergent
@@ -363,15 +363,15 @@ theorem convergent_succ (ξ : ℝ) (n : ℕ) :
 @[simp]
 theorem convergent_of_zero (n : ℕ) : convergent 0 n = 0 := by
   induction n with
-  | zero => simp only [convergent_zero, floor_zero, cast_zero]
+  | zero => simp
   | succ n ih =>
-    simp only [ih, convergent_succ, floor_zero, cast_zero, fract_zero, add_zero, inv_zero]
+    simp [ih]
 
 /-- If `ξ` is an integer, all its convergents equal `ξ`. -/
 @[simp]
 theorem convergent_of_int {ξ : ℤ} (n : ℕ) : convergent ξ n = ξ := by
   cases n
-  · simp only [convergent_zero, floor_intCast]
+  · simp
   · simp only [convergent_succ, floor_intCast, fract_intCast, convergent_of_zero, add_zero,
       inv_zero]
 

@@ -16,9 +16,6 @@ import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass `℘` functions
 
@@ -130,7 +127,7 @@ lemma isClosed_lattice : IsClosed (X := ℂ) L.lattice :=
 
 lemma isClosed_of_subset_lattice {s : Set ℂ} (hs : s ⊆ L.lattice) : IsClosed s := by
   convert
-    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (α := L.lattice) ((↑) ⁻¹' s))
+    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (X := L.lattice) ((↑) ⁻¹' s))
   convert Set.image_preimage_eq_inter_range.symm using 1
   simpa
 
@@ -914,7 +911,6 @@ lemma meromorphic_weierstrassP : Meromorphic ℘[L] := by
   intro x
   by_cases hx : x ∈ L.lattice
   · simp_rw [← funext <| L.weierstrassPExcept_add ⟨x, hx⟩]
-    have := (analyticOnNhd_weierstrassPExcept L x x (by simp)).meromorphicAt
     fun_prop
   · exact (L.analyticOnNhd_weierstrassP x hx).meromorphicAt
 

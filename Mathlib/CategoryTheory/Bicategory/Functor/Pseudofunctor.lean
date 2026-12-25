@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Lax
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pseudofunctors
 
@@ -354,7 +351,7 @@ noncomputable def mkOfOplax' (F : B ⥤ᵒᵖᴸ C) [∀ a, IsIso (F.mapId a)]
     dsimp
     simp only [← assoc]
     rw [IsIso.eq_comp_inv, ← Bicategory.inv_whiskerLeft, IsIso.eq_comp_inv]
-    simp only [assoc, F.map₂_associator]
+    simp [F.map₂_associator]
 
 /-- Construct a pseudofunctor from a lax functor whose `mapId` and `mapComp` are isomorphisms. -/
 @[simps]

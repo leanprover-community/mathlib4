@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Notation
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Positive & negative parts
 

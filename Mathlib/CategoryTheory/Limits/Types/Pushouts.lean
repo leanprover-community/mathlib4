@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pushouts in `Type`
 
@@ -311,10 +308,6 @@ lemma mono_of_isPushout_of_isPullback {k : X₄ ⟶ X₅} (h₁ : IsPushout t l 
       b' x₃ = b' y₃ → x₃ = y₃) :
     Mono k := by
   subst facr facb
-  have : Function.Injective l :=
-    fun x₁ y₁ h ↦ ext_of_isPullback h₂ ((mono_iff_injective _).1 hr'
-      (congr($h₂.w x₁).trans (Eq.trans (by simp [h])
-      congr($h₂.w.symm y₁)))) h
   rw [mono_iff_injective] at hr' ⊢
   have w := ConcreteCategory.congr_hom h₁.w
   simp only [comp_apply] at w
@@ -353,7 +346,7 @@ lemma isPushout_of_isPullback_of_mono {k : X₄ ⟶ X₅}
       b' x₃ = b' y₃ → x₃ = y₃) :
     IsPushout t l r b := by
   obtain ⟨φ, hφ₁, hφ₂⟩ := pushout.exists_desc t l r b
-    (by simp only [← cancel_mono k, Category.assoc, facr, facb, h₁.w])
+    (by simp [← cancel_mono k, facr, facb, h₁.w])
   have := mono_of_isPushout_of_isPullback (IsPushout.of_hasPushout t l) h₁
     (k := φ ≫ k) (by cat_disch) (by cat_disch) H
   have : IsIso φ := by

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of cyclic permutations constructed from lists/cycles
 
@@ -293,7 +290,7 @@ theorem next_toList_eq_apply (p : Perm α) (x y : α) (hy : y ∈ toList p x) :
 theorem toList_pow_apply_eq_rotate (p : Perm α) (x : α) (k : ℕ) :
     p.toList ((p ^ k) x) = (p.toList x).rotate k := by
   apply ext_getElem
-  · simp only [length_toList, cycleOf_self_apply_pow, length_rotate]
+  · simp
   · intro n hn hn'
     rw [getElem_toList, getElem_rotate, getElem_toList, length_toList,
       pow_mod_card_supportFinset_cycleOf_self_apply, pow_add, mul_apply]
@@ -510,8 +507,8 @@ def isoCycle' : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s
 -- mutes `'decide' tactic does nothing [linter.unusedTactic]`
 set_option linter.unusedTactic false in
 @[inherit_doc Cycle.formPerm]
-notation3 (prettyPrint := false) "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
-  Cycle.formPerm (Cycle.ofList l) (Iff.mpr Cycle.nodup_coe_iff (by decide))
+notation3 "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
+  Cycle.formPerm (Cycle.ofList l) (by decide)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Represents a permutation as product of disjoint cycles:

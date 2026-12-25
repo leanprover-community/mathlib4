@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -60,7 +60,7 @@ possible.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], Lemma 1.4.12
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 1.4.12
 
 ## Tags
 
@@ -147,7 +147,7 @@ a morphism `X ⟶ Y`. -/
 lemma map_val {Y : C} {η : yoneda.obj Y ⟶ A} {X : C} {s : yoneda.obj X ⟶ A}
     (p : OverArrows η s) : yoneda.map p.val ≫ η = s := by
   rw [← yonedaEquiv.injective.eq_iff, yonedaEquiv_comp, yonedaEquiv_yoneda_map]
-  simp only [unop_op, p.app_val]
+  simp [unop_op, p.app_val]
 
 /-- Functoriality of `OverArrows η s` in `η`. -/
 def map₁ {F G : Cᵒᵖ ⥤ Type v} {η : F ⟶ A} {μ : G ⟶ A} {X : C} {s : yoneda.obj X ⟶ A}
@@ -321,7 +321,7 @@ lemma map₁_fst {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶
 lemma map₁_yonedaEquivFst {G : (CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v} (η : F ⟶ G)
     (p : YonedaCollection F X) :
     (YonedaCollection.map₁ η p).yonedaEquivFst = p.yonedaEquivFst := by
-  simp only [YonedaCollection.yonedaEquivFst_eq, map₁_fst]
+  simp [YonedaCollection.yonedaEquivFst_eq]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
@@ -343,7 +343,7 @@ lemma map₂_fst {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
 @[simp]
 lemma map₂_yonedaEquivFst {Y : C} (f : X ⟶ Y) (p : YonedaCollection F Y) :
     (YonedaCollection.map₂ F f p).yonedaEquivFst = A.map f.op p.yonedaEquivFst := by
-  simp only [YonedaCollection.yonedaEquivFst_eq, map₂_fst, yonedaEquiv_naturality]
+  simp [YonedaCollection.yonedaEquivFst_eq, yonedaEquiv_naturality]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
@@ -605,7 +605,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then we have an equivalence between p
 triangle involving this equivalence, see
 `CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow`.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def overEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     Over A ≌ ((CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :=
   .mk (restrictedYoneda A) (costructuredArrowPresheafToOver A) (unit A) (counit A)
@@ -615,7 +615,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then the Yoneda embedding for
 `CostructuredArrow yoneda A` factors through `Over A` via a forgetful functor and an
 equivalence.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     CostructuredArrow.toOver yoneda A ⋙ (overEquivPresheafCostructuredArrow A).functor ≅ yoneda :=
   toOverYonedaCompRestrictedYoneda A

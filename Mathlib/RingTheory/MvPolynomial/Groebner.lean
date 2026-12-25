@@ -7,8 +7,6 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
@@ -37,7 +35,7 @@ The proof is done by induction, using two standard constructions
 
 ## References
 
-[Becker-Weispfenning1993]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -215,7 +213,7 @@ decreasing_by
 Module doc as workaround for a parser error that prevents using `set_option`
 after a `decreasing_by` block with focus dots.
 
-See https://github.com/leanprover/lean4/issues/12573
+See {url}`https://github.com/leanprover/lean4/issues/12573`
 -/
 
 /-- Division by a _set_ of multivariate polynomials

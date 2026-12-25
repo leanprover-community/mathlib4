@@ -77,7 +77,7 @@ theorem bind_map (p : PMF α) (f : α → β) (q : β → PMF γ) : (p.map f).bi
 
 @[simp]
 theorem map_const : p.map (Function.const α b) = pure b := by
-  simp only [map, Function.comp_def, bind_const, Function.const]
+  simp [map, Function.comp_def, Function.const]
 
 section Measure
 
@@ -143,8 +143,8 @@ instance : LawfulMonad PMF := LawfulMonad.mk'
 
 /--
 This instance allows `do` notation for `PMF` to be used across universes, for instance as
-```lean4
-example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
+```lean
+noncomputable example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
   let ⟨n⟩ ← ULiftable.up x
   pure n
 ```

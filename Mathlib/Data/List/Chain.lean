@@ -12,9 +12,6 @@ public import Mathlib.Logic.Function.Iterate
 import Mathlib.Data.List.Forall2
 import Mathlib.Data.List.Pairwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation chain
 
@@ -78,7 +75,7 @@ theorem IsChain.iff_mem_mem_tail {l : List α} :
   IsChain.iff_of_mem_tail_imp <| by grind
 
 theorem isChain_pair {x y} : IsChain R [x, y] ↔ R x y := by
-  simp only [IsChain.singleton, isChain_cons_cons, and_true]
+  simp
 
 theorem isChain_isInfix : ∀ l : List α, IsChain (fun x y => [x, y] <:+: l) l
   | [] => .nil

@@ -24,8 +24,8 @@ in `F[X]` has a root in `E`, then `E` is an algebraic closure of `F`.
 
 ## References
 
-[Isaacs1980] _Roots of Polynomials in Algebraic Extensions of Fields_,
-The American Mathematical Monthly
+* {cite "isaacs1980"}[I. M. Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_],
+  The American Mathematical Monthly
 -/
 
 public section
@@ -51,7 +51,6 @@ theorem nonempty_algHom_of_exists_root (h : ∀ x : E, ∃ y : K, aeval y (minpo
   let K₀ := (⊥ : IntermediateField K K').restrictScalars F
   let FS := adjoin F (S : Set E)
   let Ω := FS →ₐ[F] K'
-  have := finiteDimensional_adjoin (S := (S : Set E)) fun _ _ ↦ (alg.isIntegral).isIntegral _
   let M (ω : Ω) := Subalgebra.toSubmodule (K₀.comap ω).toSubalgebra
   have : ⋃ ω : Ω, (M ω : Set FS) = Set.univ :=
     Set.eq_univ_of_forall fun ⟨α, hα⟩ ↦ Set.mem_iUnion.mpr <| by

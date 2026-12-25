@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.Subsingleton
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions that are eventually constant along a filter
 
@@ -69,6 +66,10 @@ theorem eventuallyConst_iff_exists_eventuallyEq [Nonempty β] :
   subsingleton_iff_exists_singleton_mem
 
 alias ⟨EventuallyConst.eventuallyEq_const, _⟩ := eventuallyConst_iff_exists_eventuallyEq
+
+theorem EventuallyConst.eventuallyEq {a : α} (h : EventuallyConst f l) (ha : pure a ≤ l) :
+    f =ᶠ[l] Function.const α (f a) :=
+  tendsto_pure.mp (h.eq_pure (map_mono ha)).le
 
 theorem eventuallyConst_pred' {p : α → Prop} :
     EventuallyConst p l ↔ (p =ᶠ[l] fun _ ↦ False) ∨ (p =ᶠ[l] fun _ ↦ True) := by

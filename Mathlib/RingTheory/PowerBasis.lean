@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.SModEq.Basic
 public import Mathlib.RingTheory.Ideal.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Power basis
 
@@ -429,7 +426,7 @@ theorem linearIndependent_pow [Algebra K S] (x : S) :
     exact (degree_eq_natDegree <| minpoly.ne_zero h).symm ▸ degree_sum_fin_lt _
   · apply_fun lcoeff K i at h0
     simp_rw [map_sum, lcoeff_apply, coeff_monomial, Finsupp.single_apply, Fin.val_eq_val,
-      Finset.sum_ite_eq'] at h0
+      Finset.sum_ite_eq] at h0
     exact (ite_eq_left <| Finset.mem_univ _).symm.trans h0
 
 theorem IsIntegral.mem_span_pow [Nontrivial R] {x y : S} (hx : IsIntegral R x)
@@ -484,7 +481,7 @@ theorem adjoin_gen_eq_top (B : PowerBasis R S) : adjoin R ({B.gen} : Set S) = �
   rw [← toSubmodule_eq_top, _root_.eq_top_iff, ← B.basis.span_eq, Submodule.span_le]
   rintro x ⟨i, rfl⟩
   rw [B.basis_eq_pow i]
-  exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton _)) _
+  exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton_self _)) _
 
 theorem adjoin_eq_top_of_gen_mem_adjoin {B : PowerBasis R S} {x : S}
     (hx : B.gen ∈ adjoin R ({x} : Set S)) : adjoin R ({x} : Set S) = ⊤ := by
