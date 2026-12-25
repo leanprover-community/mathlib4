@@ -386,6 +386,10 @@ instance : Finite rl.idx := by
   rintro - ⟨w, hw, i, rfl⟩
   exact ⟨⟨w, hw, i, rfl⟩, ⟨(w.2, w.1), rl.mem_flip_weyl.mpr hw, i, rfl⟩⟩
 
+instance : Fintype rl.idx := .ofFinite _
+
+instance : DecidableEq rl.idx := Classical.decEq _
+
 /-- The (co)reflection determined by a root / coroot pair. -/
 def reflectionPair {p : M × N} (hp : p ∈ rl.idx) : (M ≃ₗ[R] M) × (N ≃ₗ[R] N) :=
   ⟨Module.reflection (x := p.1) (f := rl.pairing.flip p.2) (by simpa using rl.pairing_fst_snd hp),
