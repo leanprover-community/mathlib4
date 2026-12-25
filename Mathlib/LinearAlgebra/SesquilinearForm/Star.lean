@@ -56,6 +56,17 @@ lemma apply_eq_star_dotProduct_toMatrix₂_mulVec (x y : M) :
     B x y = star (b.repr x) ⬝ᵥ (toMatrix₂ b b B).mulVec (b.repr y) :=
   apply_eq_dotProduct_toMatrix₂_mulVec b b B x y
 
+lemma LinearMap.conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix {m : Type*} [Fintype m]
+    [DecidableEq m] (c : Basis m R M) (B : M →ₗ⋆[R] M →ₗ[R] R) :
+    (b.toMatrix c).conjTranspose * toMatrix₂ b b B * b.toMatrix c = toMatrix₂ c c B :=
+  B.toMatrix₂_mul_basis_toMatrix' b b c c
+
+lemma Module.Basis.toMatrix_map_toLinearEquiv {R M : Type*} [CommRing R] [AddCommGroup M]
+    [Module R M] (b : Basis n R M) (P : Matrix n n R) (hP : IsUnit P.det) :
+    b.toMatrix (b.map (P.toLinearEquiv b hP)) = P := by
+  ext i j
+  simp [Basis.toMatrix_apply, Matrix.toLin_self, Finsupp.single_apply]
+
 /-- Changing the basis by an invertible matrix `P` acts on the matrix of a sesquilinear form by
 the congruence `Pᴴ * _ * P`. -/
 lemma LinearMap.toMatrix₂_map_toLinearEquiv {R M : Type*} [CommRing R] [StarRing R]
@@ -63,9 +74,8 @@ lemma LinearMap.toMatrix₂_map_toLinearEquiv {R M : Type*} [CommRing R] [StarRi
     (P : Matrix n n R) (hP : IsUnit P.det) :
     toMatrix₂ (b.map (P.toLinearEquiv b hP)) (b.map (P.toLinearEquiv b hP)) B =
       P.conjTranspose * toMatrix₂ b b B * P := by
-  ext
-  simp [Matrix.mul_apply, Finset.sum_mul, Finset.mul_sum, mul_assoc,
-    starRingEnd_apply, mul_rotate' (P _ _)]
+  rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
+    b.toMatrix_map_toLinearEquiv]
 
 variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [Module R M]
   {B : M →ₗ⋆[R] M →ₗ[R] R} (b : Basis n R M)
