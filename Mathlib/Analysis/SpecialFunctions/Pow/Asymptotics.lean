@@ -414,15 +414,10 @@ It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
 See also `Real.continuous_log_mul_rPow` for continuity on the whole real line. -/
 theorem tendsto_log_mul_rPow_nhds_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝 0) (𝓝 0) := by
-  suffices Tendsto (fun x ↦ log x * x ^ r) (𝓝[≥] 0) (𝓝 0) by
-    refine squeeze_zero_norm (fun x ↦ ?_) <|
-      (tendsto_abs_nhds_zero_nhdsGE.comp <| this.comp tendsto_abs_nhds_zero_nhdsGE).mono_right
-        nhdsWithin_le_nhds
-    simp only [norm_mul, norm_eq_abs, Function.comp_apply, log_abs, abs_mul]
-    grw [abs_rpow_le_abs_rpow, ← le_abs_self (_ ^ _)]
-  refine tendsto_log_div_rPow_nhds_zero (neg_lt_zero.2 hr) |>.mono_left nhdsWithin_le_nhds
-    |>.congr' ?_
-  simp +contextual [EventuallyEq, eventually_nhdsWithin_iff, Real.rpow_neg]
+  refine IsBigO.trans_tendsto (.of_bound 1 (.of_forall fun x ↦ ?_)) <|
+    (tendsto_log_div_rPow_nhds_zero (neg_lt_zero.2 hr)).comp (continuous_abs.tendsto' 0 0 abs_zero)
+  simpa [Real.rpow_neg, abs_rpow_of_nonneg] using
+    mul_le_mul_of_nonneg_left (abs_rpow_le_abs_rpow x r) (abs_nonneg (log x))
 
 theorem tendsto_log_mul_rpow_nhdsGT_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝[>] 0) (𝓝 0) :=
@@ -433,5 +428,5 @@ See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole re
 lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
   simpa only [Real.rpow_one] using tendsto_log_mul_rPow_nhds_zero one_pos
 
-lemma tendsto_log_mul_self_nhdsLT_zero : Filter.Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) :=
+lemma tendsto_log_mul_self_nhdsLT_zero : Tendsto (fun x ↦ log x * x) (𝓝[<] 0) (𝓝 0) :=
   tendsto_log_mul_self_nhds_zero.mono_left nhdsWithin_le_nhds
