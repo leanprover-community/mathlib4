@@ -45,7 +45,7 @@ lemma self_sub_one_le_mul_log {x : ℝ} (h0 : 0 ≤ x) : x - 1 ≤ x * x.log := 
 
 @[fun_prop]
 lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
-  simpa only [rpow_one, mul_comm] using continuous_log_mul_rPow one_pos
+  simpa [mul_comm] using continuous_log_mul_rPow one_pos
 
 @[fun_prop]
 lemma Continuous.mul_log {X : Type*} [TopologicalSpace X] {f : X → ℝ} (hf : Continuous f) :
