@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Basis.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dimension of modules and vector spaces
 
@@ -335,7 +332,8 @@ theorem lift_rank_eq_of_equiv_equiv (i : R ≃+* R') (j : S ≃+* S')
     lift.{v'} (Module.rank R S) = lift.{v} (Module.rank R' S') := by
   refine _root_.lift_rank_eq_of_equiv_equiv i j i.bijective fun r _ ↦ ?_
   have := congr($hc r)
-  simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, comp_apply] at this
+  simp only [RingEquiv.toRingHom_eq_ofClass, RingHom.coe_comp, RingHom.coe_ofClass, comp_apply]
+    at this
   simp only [smul_def, RingEquiv.coe_toAddEquiv, map_mul, this]
 
 variable {S' : Type v} [Semiring S'] [Algebra R' S']

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Block matrices and their determinant
 
