@@ -35,7 +35,7 @@ namespace Mathlib.Tactic.Group
 
 open Lean Meta Parser Tactic
 
--- The next three lemmas are not general purpose lemmas, they are intended for use only by
+-- The next five lemmas are not general purpose lemmas, they are intended for use only by
 -- the `group` tactic.
 @[to_additive]
 theorem _zpow_trick {G : Type*} [Group G] (a b : G) (n m : ℤ) :
@@ -48,6 +48,16 @@ theorem _zpow_trick_one {G : Type*} [Group G] (a b : G) (m : ℤ) :
 @[to_additive _zsmul_trick_one']
 theorem _zpow_trick_one' {G : Type*} [Group G] (a b : G) (n : ℤ) :
     a * b ^ n * b = a * b ^ (n + 1) := by rw [mul_assoc, mul_zpow_self]
+
+@[to_additive]
+theorem _mul_self_trick {G : Type*} [Group G] (b : G) :
+    b * b = b ^ (2 : ℤ) :=
+  (zpow_two b).symm
+
+@[to_additive]
+theorem _mul_mul_self_trick {G : Type*} [Group G] (a b : G) :
+    a * b * b = a * b ^ (2 : ℤ) := by
+  rw [mul_assoc, _mul_self_trick]
 
 /-- `group` normalizes expressions in multiplicative groups that occur in the goal. `group` does not
 assume commutativity, instead using only the group axioms without any information about which group
@@ -81,6 +91,7 @@ macro_rules
             ← mul_assoc,
             ← zpow_add, ← zpow_add_one, ← zpow_one_add,
             _zpow_trick, _zpow_trick_one, _zpow_trick_one',
+            _mul_self_trick, _mul_mul_self_trick,
             tsub_self, sub_self, add_neg_cancel, neg_add_cancel]
           $[$loc]?
         <;> ring_nf (ifUnchanged := .silent) $[$loc]?)

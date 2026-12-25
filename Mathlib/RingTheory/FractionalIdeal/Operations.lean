@@ -27,11 +27,11 @@ Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fracti
 
 ## Main statement
 
-  * `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
+* `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 

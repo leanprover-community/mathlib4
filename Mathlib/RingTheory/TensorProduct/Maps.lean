@@ -580,7 +580,7 @@ theorem map_comp_includeLeft (f : A →ₐ[S] C) (g : B →ₐ[R] D) :
 
 @[simp] lemma map_comp_includeLeftRingHom (f : A →ₐ[S] C) (g : B →ₐ[R] D) :
     (map f g).toRingHom.comp includeLeftRingHom =
-      includeLeftRingHom.comp f.toRingHom := by ext; simp
+      includeLeftRingHom.comp f := by ext; simp
 
 @[simp]
 theorem map_restrictScalars_comp_includeRight (f : A →ₐ[S] C) (g : B →ₐ[R] D) :

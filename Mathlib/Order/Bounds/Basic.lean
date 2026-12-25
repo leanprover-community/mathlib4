@@ -1178,7 +1178,7 @@ def SemilatticeSup.ofIsLUB [PartialOrder α] (sup : α → α → α)
     (isLUB_pair : ∀ a b, IsLUB {a, b} (sup a b)) :
     SemilatticeSup α where
   sup := sup
-  le_sup_left a b := (isLUB_pair a b).1 (mem_insert _ _)
+  le_sup_left a b := (isLUB_pair a b).1 (mem_insert_self _ _)
   le_sup_right a b := (isLUB_pair a b).1 (mem_insert_of_mem _ (mem_singleton _))
   sup_le a b _ hac hbc := (isLUB_pair a b).2 (forall_insert_of_forall (forall_eq.mpr hbc) hac)
 

@@ -316,7 +316,7 @@ instance : InfSet (SubDPIdeal hI) :=
     { carrier    := ⨅ s ∈ Insert.insert ⊤ S, (s : hI.SubDPIdeal).carrier
       isSubideal := fun x hx ↦ by
         simp only [mem_iInf] at hx
-        exact hx ⊤ (Set.mem_insert ⊤ S)
+        exact hx ⊤ (Set.mem_insert_self ⊤ S)
       dpow_mem   := fun _ hn x hx ↦ by
         simp only [mem_iInf] at hx ⊢
         exact fun s hs ↦ s.dpow_mem _ hn x (hx s hs) }⟩
@@ -519,10 +519,10 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 a dp-morphism, then `J ⊓ I` is a sub-dp-ideal of `I`. -/
 def subDPIdealInfOfQuot {A : Type*} [CommRing A] {I : Ideal A} {hI : DividedPowers I}
     {J : Ideal A} {hJ : DividedPowers (I.map (Ideal.Quotient.mk J))} {φ : DPMorphism hI hJ}
-    (hφ : φ.toRingHom = Ideal.Quotient.mk J) :
+    (hφ : φ = Ideal.Quotient.mk J) :
     SubDPIdeal hI where
   carrier    := J ⊓ I
-  isSubideal := by simp only [inf_le_right]
+  isSubideal := by simp
   dpow_mem   := fun _ hn a ⟨haJ, haI⟩ ↦ by
     refine ⟨?_, hI.dpow_mem hn haI⟩
     rw [SetLike.mem_coe, ← Quotient.eq_zero_iff_mem, ← hφ, ← φ.dpow_comp a haI]
