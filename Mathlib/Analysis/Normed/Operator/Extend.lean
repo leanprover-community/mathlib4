@@ -183,19 +183,15 @@ theorem range_extendOfNorm_le [RingHomSurjective σ₁₂] (h_dense : DenseRange
 theorem range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
     (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
     (f.extendOfNorm e).range = Prod.snd '' closure (Set.range fun x ↦ (e x, f x)) := by
-  apply subset_antisymm
-  · rintro _ ⟨z, rfl⟩
-    refine ⟨(z, f.extendOfNorm e z), ?_, rfl⟩
-    refine h_dense.induction (fun _ ⟨x, hx⟩ ↦ ?_) (isClosed_closure.preimage (by fun_prop)) z
-    rw [← hx, extendOfNorm_eq h_dense h_norm]
-    exact subset_closure ⟨x, rfl⟩
-  · have h_graph :
-        closure (Set.range fun x ↦ (e x, f x)) ⊆ Function.graph (f.extendOfNorm e) := by
-      refine closure_minimal ?_ (f.extendOfNorm e).cont.isClosed_graph
-      rintro _ ⟨x, rfl⟩
-      exact extendOfNorm_eq h_dense h_norm x
-    rintro _ ⟨p, hp, rfl⟩
-    exact ⟨p.1, h_graph hp⟩
+  set g : Eₗ → Eₗ × F := fun z ↦ (z, f.extendOfNorm e z)
+  have h_closed : IsClosed (Set.range g) := by
+    convert (f.extendOfNorm e).cont.isClosed_graph
+    ext ⟨a, b⟩
+    simp [g, eq_comm]
+  have h : (fun x ↦ (e x, f x)) = g ∘ e := by ext x <;> simp [g, extendOfNorm_eq h_dense h_norm]
+  rw [h, Set.range_comp, (closure_minimal (Set.image_subset_range _ _) h_closed).antisymm
+    ((by fun_prop : Continuous g).range_subset_closure_image_dense h_dense), ← Set.range_comp]
+  rfl
 
 theorem range_extendOfNorm_of_lower_bound [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
     (h_dense : DenseRange e) (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖)
@@ -206,10 +202,10 @@ theorem range_extendOfNorm_of_lower_bound [RingHomSurjective σ₁₂] [Complete
     refine h_dense.induction (fun _ ⟨y, hy⟩ ↦ ?_) (isClosed_le (by fun_prop) (by fun_prop)) x
     rw [← hy, extendOfNorm_eq h_dense h_norm]
     exact (hC y).trans (by gcongr; exact C.le_coe_toNNReal)
-  have h : AntilipschitzWith C.toNNReal (f.extendOfNorm e) :=
-    (f.extendOfNorm e).antilipschitz_of_bound h_bound
-  rw [← topologicalClosure_range_extendOfNorm h_dense h_norm]
-  exact (h.isClosed_range (f.extendOfNorm e).uniformContinuous).submodule_topologicalClosure_eq.symm
+  rw [← topologicalClosure_range_extendOfNorm h_dense h_norm,
+    IsClosed.submodule_topologicalClosure_eq]
+  exact ((f.extendOfNorm e).antilipschitz_of_bound h_bound).isClosed_range
+    (f.extendOfNorm e).uniformContinuous
 
 end NormedDivisionRing
 
