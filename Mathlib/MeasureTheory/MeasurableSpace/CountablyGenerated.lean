@@ -74,11 +74,11 @@ lemma generateFrom_countableGeneratingSet [m : MeasurableSpace α] [h : Countabl
   (generateFrom_insert_empty _).trans h.isCountablyGenerated.choose_spec.2.symm
 
 lemma empty_mem_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
-    ∅ ∈ countableGeneratingSet α := mem_insert _ _
+    ∅ ∈ countableGeneratingSet α := mem_insert_self _ _
 
 lemma nonempty_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
     Set.Nonempty (countableGeneratingSet α) :=
-  ⟨∅, mem_insert _ _⟩
+  ⟨∅, mem_insert_self _ _⟩
 
 lemma measurableSet_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α]
     {s : Set α} (hs : s ∈ countableGeneratingSet α) :
@@ -146,10 +146,12 @@ section CountablyGeneratedAtom
 variable {mα : MeasurableSpace α} [CountablyGenerated α]
 
 open scoped Classical in
-/-- The atoms in a countably generated measurable space.
+/--
+The atoms in a countably generated measurable space.
 
 Some of those sets may be empty, but the nonempty ones are the atoms of the measurable space.
-See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`. -/
+See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`.
+-/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable
@@ -512,7 +514,7 @@ lemma measurableSet_generateFrom_memPartition_iff (t : ℕ → Set α) (n : ℕ)
       refine ⟨(⋃ n, (S n : Set (Set α))).toFinset, ?_, ?_⟩
       · simp only [coe_toFinset, iUnion_subset_iff]
         exact hS_subset
-      · simp only [coe_toFinset, sUnion_iUnion, hS_eq]
+      · simp [sUnion_iUnion, hS_eq]
   · rw [hS_eq, sUnion_eq_biUnion]
     refine MeasurableSet.biUnion ?_ (fun t ht ↦ ?_)
     · exact S.countable_toSet

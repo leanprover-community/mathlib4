@@ -9,9 +9,6 @@ public import Batteries.Data.List.Basic
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `List.modifyLast` -/
 
 public section
@@ -51,13 +48,16 @@ private theorem modifyLast.go_concat (f : α → α) (a : α) (tl : List α) (r 
 
 theorem modifyLast_concat (f : α → α) (a : α) (l : List α) :
     modifyLast f (l ++ [a]) = l ++ [f a] := by
-  match l with
-  | [] | [_] => simp
-  | _ :: _ :: _ =>
-    rw [cons_append, cons_append, modifyLast_cons_cons]
-    rw [cons_append, cons_eq_cons]
-    apply And.intro rfl
-    rw [← cons_append, modifyLast_concat]
+  cases l with
+  | nil =>
+    simp [modifyLast, modifyLast.go]
+  | cons _ tl =>
+    simp only [cons_append, modifyLast]
+    rw [modifyLast.go]
+    case x_3 => exact append_ne_nil_of_right_ne_nil tl (cons_ne_nil a [])
+    rw [modifyLast.go_concat, Array.toListAppend_eq, Array.toList_push, List.toList_toArray,
+      nil_append, cons_append, nil_append, cons_inj_right]
+    exact modifyLast_concat _ _ tl
 
 theorem modifyLast_append_of_right_ne_nil (f : α → α) (l₁ l₂ : List α) (_ : l₂ ≠ []) :
     modifyLast f (l₁ ++ l₂) = l₁ ++ modifyLast f l₂ := by

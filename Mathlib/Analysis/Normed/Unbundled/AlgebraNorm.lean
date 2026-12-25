@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra norms
 
@@ -64,12 +61,9 @@ def toRingSeminorm' (f : AlgebraNorm R S) : RingSeminorm S :=
 instance : FunLike (AlgebraNorm R S) S ℝ where
   coe f := f.toFun
   coe_injective f f' h := by
-    simp only [AddGroupSeminorm.toFun_eq_coe, RingSeminorm.toFun_eq_coe] at h
-    cases f; cases f'; congr
-    simp only at h
-    ext s
-    erw [h]
-    rfl
+    rcases f with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    rcases f' with ⟨⟨⟨⟨_⟩⟩⟩⟩
+    congr
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where
@@ -79,6 +73,18 @@ instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where
   map_neg_eq_map f  := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `AlgebraNormClass F R S` into an actual
+`AlgebraNorm` on `S`. -/
+protected def ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
+    AlgebraNorm R S where
+  __ := RingNorm.ofClass f
+  __ := Seminorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
+    ⇑(AlgebraNorm.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe (p : AlgebraNorm R S) : p.toFun = p := rfl
 
@@ -163,6 +169,18 @@ instance mulAlgebraNormClass : MulAlgebraNormClass (MulAlgebraNorm R S) R S wher
   map_neg_eq_map f  := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `MulAlgebraNormClass F R S` into an actual
+`MulAlgebraNorm` on `S`. -/
+protected def ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
+    MulAlgebraNorm R S where
+  __ := MulRingNorm.ofClass f
+  __ := Seminorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
+    ⇑(MulAlgebraNorm.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe (p : MulAlgebraNorm R S) : p.toFun = p := rfl
 

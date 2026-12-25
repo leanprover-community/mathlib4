@@ -80,11 +80,13 @@ theorem tendstoInMeasure_iff_eNorm [SeminormedAddCommGroup E] {l : Filter ι} {f
 
 @[deprecated (since := "2026-11-06")] alias tendstoInMeasure_iff_enorm := tendstoInMeasure_iff_eNorm
 
-/-- `TendstoInMeasure` expressed with the real-valued measure of a set defined with
+/--
+`TendstoInMeasure` expressed with the real-valued measure of a set defined with
 an extended norm.
 
 The `IsFiniteMeasure` hypothesis is necessary, otherwise `μ.real {...}` could be zero because
-the measure of the set is infinite. -/
+the measure of the set is infinite.
+-/
 theorem tendstoInMeasure_iff_measureReal_eNorm [SeminormedAddCommGroup E] [IsFiniteMeasure μ]
     {l : Filter ι} {f : ι → α → E} {g : α → E} :
     TendstoInMeasure μ f l g ↔
@@ -107,10 +109,12 @@ lemma tendstoInMeasure_iff_dist [PseudoMetricSpace E] {f : ι → α → E} {l :
     convert! h ε.toReal (ENNReal.toReal_pos hε.ne' hε_top) with i a
     rw [edist_dist, ENNReal.le_ofReal_iff_toReal_le hε_top (by positivity)]
 
-/-- `TendstoInMeasure` expressed with the real-valued measure of a set defined with a distance.
+/--
+`TendstoInMeasure` expressed with the real-valued measure of a set defined with a distance.
 
 The `IsFiniteMeasure` hypothesis is necessary, otherwise `μ.real {...}` could be zero because
-the measure of the set is infinite. -/
+the measure of the set is infinite.
+-/
 lemma tendstoInMeasure_iff_measureReal_dist [PseudoMetricSpace E] [IsFiniteMeasure μ]
     {f : ι → α → E} {l : Filter ι} {g : α → E} :
     TendstoInMeasure μ f l g ↔
@@ -126,10 +130,12 @@ theorem tendstoInMeasure_iff_norm [SeminormedAddCommGroup E] {l : Filter ι} {f 
       ∀ ε, 0 < ε → Tendsto (fun i => μ { x | ε ≤ ‖f i x - g x‖ }) l (𝓝 0) := by
   simp_rw [tendstoInMeasure_iff_dist, dist_eq_norm_sub]
 
-/-- `TendstoInMeasure` expressed with the real-valued measure of a set defined with a norm.
+/--
+`TendstoInMeasure` expressed with the real-valued measure of a set defined with a norm.
 
 The `IsFiniteMeasure` hypothesis is necessary, otherwise `μ.real {...}` could be zero because
-the measure of the set is infinite. -/
+the measure of the set is infinite.
+-/
 lemma tendstoInMeasure_iff_measureReal_norm [SeminormedAddCommGroup E] [IsFiniteMeasure μ]
     {l : Filter ι} {f : ι → α → E} {g : α → E} :
     TendstoInMeasure μ f l g ↔
@@ -206,7 +212,7 @@ theorem tendstoInMeasure_of_tendsto_ae_of_measurable_edist [IsFiniteMeasure μ]
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) : TendstoInMeasure μ f atTop g := by
   refine fun ε hε => ENNReal.tendsto_atTop_zero.mpr fun δ hδ => ?_
   by_cases hδi : δ = ∞
-  · simp only [hδi, imp_true_iff, le_top, exists_const]
+  · simp [hδi]
   obtain ⟨t, _, ht, hunif⟩ :=
     tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_edist' hf hfg hδ
   rw [EMetric.tendstoUniformlyOn_iff] at hunif

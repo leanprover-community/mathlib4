@@ -56,6 +56,11 @@ lemma isEdgeReachable_comm : G.IsEdgeReachable k u v ↔ G.IsEdgeReachable k v u
 lemma IsEdgeReachable.trans (h1 : G.IsEdgeReachable k u v) (h2 : G.IsEdgeReachable k v w) :
     G.IsEdgeReachable k u w := fun _ hk ↦ (h1 hk).trans (h2 hk)
 
+instance : IsEquiv V (G.IsEdgeReachable k) where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
+
 @[gcongr]
 lemma IsEdgeReachable.mono (hGH : G ≤ H) (h : G.IsEdgeReachable k u v) : H.IsEdgeReachable k u v :=
   fun _ hk ↦ h hk |>.mono <| deleteEdges_mono hGH
@@ -128,10 +133,12 @@ lemma isEdgeConnected_add_one (hk : k ≠ 0) :
 lemma IsBridge.not_isEdgeReachable_two (huv : G.IsBridge s(u, v)) : ¬ G.IsEdgeReachable 2 u v :=
   fun hc ↦ huv <| hc <| Set.encard_singleton _ |>.trans_lt Nat.one_lt_ofNat
 
-/-- An edge is a bridge iff its endpoints are not 2-edge-reachable.
+/--
+An edge is a bridge iff its endpoints are not 2-edge-reachable.
 
 The forward direction of this is true without assuming `u` and `v` are adjacent.
-See `IsBridge.not_isEdgeReachable_two`. -/
+See `IsBridge.not_isEdgeReachable_two`.
+-/
 lemma isBridge_iff_not_isEdgeReachable_two (huv : G.Adj u v) :
     G.IsBridge s(u, v) ↔ ¬G.IsEdgeReachable 2 u v := by
   refine ⟨fun h ↦ h.not_isEdgeReachable_two, fun hc hr ↦ hc fun s hs₂ ↦ ?_⟩

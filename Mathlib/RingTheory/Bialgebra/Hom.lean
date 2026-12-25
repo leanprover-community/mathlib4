@@ -72,10 +72,10 @@ instance (priority := 100) toAlgHomClass : AlgHomClass F R A B where
   map_add := map_add
   map_zero := map_zero
   commutes := fun c r => by
-    simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one]
+    simp [Algebra.algebraMap_eq_smul_one]
 
 /-- Turn an element of a type `F` satisfying `BialgHomClass F R A B` into an actual `BialgHom`. -/
-def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
+protected def _root_.BialgHom.ofClass (f : F) : A →ₐc[R] B :=
   { CoalgHom.ofClass f, AlgHom.ofClass f with
     toFun := f }
 
@@ -125,7 +125,7 @@ instance bialgHomClass : BialgHomClass (A →ₐc[R] B) R A B where
   map_mul := fun f => f.map_mul'
   map_one := fun f => f.map_one'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R α β : Type*} [CommSemiring R]
     [Semiring α] [Algebra R α] [Semiring β]
     [Algebra R β] [CoalgebraStruct R α] [CoalgebraStruct R β]

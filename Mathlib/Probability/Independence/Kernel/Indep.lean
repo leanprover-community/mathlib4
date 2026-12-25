@@ -752,6 +752,7 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t κ μ ↔ ∀ᵐ a ∂μ, κ a (s ∩ t) = κ a s * κ a t`,
 * `IndepSet s t κ μ ↔ IndepSets {s} {t} κ μ`.
 -/
@@ -831,8 +832,8 @@ theorem indep_iff_forall_indepSet (m₁ m₂ : MeasurableSpace Ω) {_m0 : Measur
     (κ : Kernel α Ω) (μ : Measure α) :
     Indep m₁ m₂ κ μ ↔ ∀ s t, MeasurableSet[m₁] s → MeasurableSet[m₂] t → IndepSet s t κ μ :=
   ⟨fun h => fun _s _t hs ht => h.indepSet_of_measurableSet hs ht, fun h s t hs ht =>
-    h s t hs ht s t (measurableSet_generateFrom (Set.mem_singleton s))
-      (measurableSet_generateFrom (Set.mem_singleton t))⟩
+    h s t hs ht s t (measurableSet_generateFrom (mem_singleton_self s))
+      (measurableSet_generateFrom (mem_singleton_self t))⟩
 
 end IndepSet
 

@@ -25,6 +25,7 @@ of norm less than `1`.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Absorbs`: A set `s` absorbs a set `t` if all large scalings of `s` contain `t`.
 * `Absorbent`: A set `s` is absorbent if every point eventually belongs to all large scalings of
   `s`.
@@ -39,7 +40,7 @@ For a module over a normed ring:
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -187,7 +188,7 @@ alias ⟨Absorbs.eventually_nhdsNE_zero, _⟩ := absorbs_iff_eventually_nhdsNE_z
 
 theorem absorbent_iff_eventually_nhdsNE_zero :
     Absorbent 𝕜 s ↔ ∀ x : E, ∀ᶠ c : 𝕜 in 𝓝[≠] 0, c • x ∈ s :=
-  forall_congr' fun x ↦ by simp only [absorbs_iff_eventually_nhdsNE_zero, mapsTo_singleton]
+  forall_congr' fun x ↦ by simp [absorbs_iff_eventually_nhdsNE_zero]
 
 alias ⟨Absorbent.eventually_nhdsNE_zero, _⟩ := absorbent_iff_eventually_nhdsNE_zero
 
@@ -209,7 +210,7 @@ variable [NormedRing 𝕝] [Module 𝕜 𝕝] [NormSMulClass 𝕜 𝕝] [SMulWit
 theorem Balanced.smul_mono (hs : Balanced 𝕝 s) {a : 𝕝} (h : ‖a‖ ≤ ‖b‖) : a • s ⊆ b • s := by
   obtain rfl | hb := eq_or_ne b 0
   · rw [norm_zero, norm_le_zero_iff] at h
-    simp only [h, ← image_smul, zero_smul, Subset.rfl]
+    simp [h, ← image_smul]
   · calc
       a • s = b • (b⁻¹ • a) • s := by rw [smul_assoc, smul_inv_smul₀ hb]
       _ ⊆ b • s := smul_set_mono <| hs _ <| by

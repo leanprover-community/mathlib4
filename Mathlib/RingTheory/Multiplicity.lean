@@ -6,15 +6,11 @@ Authors: Robert Y. Lewis, Chris Hughes, Daniel Weber
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Order.SuccPred.ENat
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Algebra.Ring.Int.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Multiplicity of a divisor
@@ -398,7 +394,7 @@ theorem emultiplicity_le_emultiplicity_iff {c d : β} :
       next h_2 =>
         simp_all only [ENat.natCast_le_natCast, le_find_iff, lt_find_iff, Decidable.not_not, le_rfl,
           not_true_eq_false, not_false_eq_true, implies_true]
-      next h_2 => simp_all only [not_exists, Decidable.not_not, le_top]
+      next h_2 => simp
     next h_1 =>
       simp_all only [not_exists, Decidable.not_not, not_true_eq_false, top_le_iff,
         dite_eq_right_iff, ENat.natCast_ne_top, imp_false, not_false_eq_true, implies_true]

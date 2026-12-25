@@ -45,7 +45,8 @@ variable
 
 section definition
 
-/-- The Fourier transform on a real inner product space, as a continuous linear map on the
+/--
+The Fourier transform on a real inner product space, as a continuous linear map on the
 Schwartz space.
 
 This definition is only to define the Fourier transform, use `FourierTransform.fourierCLM` instead.
@@ -99,7 +100,8 @@ instance instFourierSMul : FourierSMul 𝕜 𝓢(V, E) 𝓢(V, E) where
 instance instContinuousFourier : ContinuousFourier 𝓢(V, E) 𝓢(V, E) where
   continuous_fourier := ContinuousLinearMap.continuous _
 
-lemma fourier_coe (f : 𝓢(V, E)) : 𝓕 f = 𝓕 (f : V → E) := rfl
+@[simp]
+lemma fourier_coe (f : 𝓢(V, E)) : 𝓕 (f : V → E) = 𝓕 f := rfl
 
 @[simp]
 theorem fourierTransformCLM_apply (f : 𝓢(V, E)) :
@@ -119,9 +121,10 @@ instance instFourierInvSMul : FourierInvSMul 𝕜 𝓢(V, E) 𝓢(V, E) where
 instance instContinuousFourierInv : ContinuousFourierInv 𝓢(V, E) 𝓢(V, E) where
   continuous_fourierInv := ContinuousLinearMap.continuous _
 
-lemma fourierInv_coe (f : 𝓢(V, E)) : 𝓕⁻ f = 𝓕⁻ (f : V → E) := by
+@[simp]
+lemma fourierInv_coe (f : 𝓢(V, E)) : 𝓕⁻ (f : V → E) = 𝓕⁻ f := by
   ext x
-  exact (fourierInv_eq_fourier_neg f x).symm
+  exact fourierInv_eq_fourier_neg f x
 
 lemma fourierInv_apply_eq (f : 𝓢(V, E)) :
     𝓕⁻ f = (compCLMOfContinuousLinearEquiv ℂ (LinearIsometryEquiv.neg ℝ (E := V))) (𝓕 f) := by
@@ -133,14 +136,14 @@ instance instFourierPair : FourierPair 𝓢(V, E) 𝓢(V, E) where
   fourierInv_fourier_eq := by
     intro f
     ext x
-    rw [fourierInv_coe, fourier_coe, f.continuous.fourierInv_fourier_eq f.integrable
+    rw [← fourierInv_coe, ← fourier_coe, f.continuous.fourierInv_fourier_eq f.integrable
       (𝓕 f).integrable]
 
 instance instFourierInvPair : FourierInvPair 𝓢(V, E) 𝓢(V, E) where
   fourier_fourierInv_eq := by
     intro f
     ext x
-    rw [fourier_coe, fourierInv_coe, f.continuous.fourier_fourierInv_eq f.integrable
+    rw [← fourier_coe, ← fourierInv_coe, f.continuous.fourier_fourierInv_eq f.integrable
       (𝓕 f).integrable]
 
 end definition
@@ -225,9 +228,11 @@ variable
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
+/--
+The Fourier transform satisfies `∫ 𝓕 f * g = ∫ f * 𝓕 g`, i.e., it is self-adjoint.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_bilin_fourier_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (g ξ) = ∫ x, M (f x) (𝓕 g x) := by
   simpa using! VectorFourier.integral_bilin_fourierIntegral_eq_flip M (L := innerₗ V)
@@ -243,9 +248,11 @@ theorem integral_fourier_mul_eq (f : 𝓢(V, ℂ)) (g : 𝓢(V, ℂ)) :
     ∫ ξ, 𝓕 f ξ * g ξ = ∫ x, f x * 𝓕 g x :=
   integral_bilin_fourier_eq f g (.mul ℂ ℂ)
 
-/-- The inverse Fourier transform satisfies `∫ 𝓕⁻ f * g = ∫ f * 𝓕⁻ g`, i.e., it is self-adjoint.
+/--
+The inverse Fourier transform satisfies `∫ 𝓕⁻ f * g = ∫ f * 𝓕⁻ g`, i.e., it is self-adjoint.
 
-Version where the multiplication is replaced by a general bilinear form `M`. -/
+Version where the multiplication is replaced by a general bilinear form `M`.
+-/
 theorem integral_bilin_fourierInv_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕⁻ f ξ) (g ξ) = ∫ x, M (f x) (𝓕⁻ g x) := by
   convert! (integral_bilin_fourier_eq (𝓕⁻ f) (𝓕⁻ g) M).symm
@@ -264,12 +271,14 @@ theorem integral_fourierInv_mul_eq (f : 𝓢(V, ℂ)) (g : 𝓢(V, ℂ)) :
 
 theorem integral_sesq_fourier_eq (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (g ξ) = ∫ x, M (f x) (𝓕⁻ g x) := by
-  simpa [fourierInv_coe] using! VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip M
+  simpa [← fourierInv_coe] using! VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip M
     (L := innerₗ V) continuous_fourierChar continuous_inner f.integrable g.integrable
 
-/-- Plancherel's theorem for Schwartz functions.
+/--
+Plancherel's theorem for Schwartz functions.
 
-Version where the inner product is replaced by a general sesquilinear form `M`. -/
+Version where the inner product is replaced by a general sesquilinear form `M`.
+-/
 theorem integral_sesq_fourier_fourier (f : 𝓢(V, E)) (g : 𝓢(V, F)) (M : E →L⋆[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (𝓕 g ξ) = ∫ x, M (f x) (g x) := by
   simpa using integral_sesq_fourier_eq f (𝓕 g) M
@@ -290,7 +299,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 theorem norm_fourier_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
     ‖𝓕 f x‖ ≤ ‖f.toLp 1‖ := calc
-  _ = ‖∫ (v : V), 𝐞 (-inner ℝ v x) • f v‖ := by rw [fourier_coe, Real.fourier_eq]
+  _ = ‖∫ (v : V), 𝐞 (-inner ℝ v x) • f v‖ := by rw [← fourier_coe, Real.fourier_eq]
   _ ≤ ∫ (v : V), ‖𝐞 (-inner ℝ v x) • f v‖ := norm_integral_le_integral_norm _
   _ = _ := by simp [norm_toLp_one]
 
@@ -311,7 +320,7 @@ theorem fourierTransform_toLp_one_eq (f : 𝓢(V, F)) :
 
 theorem norm_fourierInv_apply_le_toLp_one (f : 𝓢(V, F)) (x : V) :
     ‖𝓕⁻ f x‖ ≤ ‖f.toLp 1‖ := calc
-  _ = ‖∫ (v : V), 𝐞 (inner ℝ v x) • f v‖ := by rw [fourierInv_coe, Real.fourierInv_eq]
+  _ = ‖∫ (v : V), 𝐞 (inner ℝ v x) • f v‖ := by rw [← fourierInv_coe, Real.fourierInv_eq]
   _ ≤ ∫ (v : V), ‖𝐞 (inner ℝ v x) • f v‖ := norm_integral_le_integral_norm _
   _ = _ := by simp [norm_toLp_one]
 

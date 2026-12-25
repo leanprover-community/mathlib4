@@ -49,8 +49,9 @@ we show that a strong anodyne extension is an anodyne extension.
 
 ## References
 
-* [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*, IV.2][gabriel-zisman-1967]
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman,
+  _Calculus of fractions and homotopy theory_], IV.2
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section

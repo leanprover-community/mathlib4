@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotient category
 
@@ -95,7 +92,7 @@ theorem compClosure_eq_self :
     CompClosure r = r := by
   dsimp [HomRel]
   ext
-  simp only [compClosure_iff_self]
+  simp [compClosure_iff_self]
 
 end
 

@@ -26,6 +26,7 @@ There is a coercion from `Subobject X` back to the ambient category `C`
 `P.arrow : (P : C) ⟶ X` is the inclusion morphism.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : Subobject Y ⥤ Subobject X`
 * `def map (f : X ⟶ Y) [Mono f] : Subobject X ⥤ Subobject Y`
 * `def «exists_» [HasImages C] (f : X ⟶ Y) : Subobject X ⥤ Subobject Y`
@@ -171,7 +172,8 @@ lemma thinSkeleton_mk_representative_eq_self {X : C} (A : Subobject X) :
     ThinSkeleton.mk (representative.obj A) = A :=
   Subobject.skeletal _ ⟨((equivMonoOver X).unitIso.app _).symm⟩
 
-/-- Use choice to pick a representative underlying object in `C` for any `Subobject X`.
+/--
+Use choice to pick a representative underlying object in `C` for any `Subobject X`.
 
 Prefer to use the coercion `P : C` rather than explicitly writing `underlying.obj P`.
 -/
@@ -452,7 +454,7 @@ lemma mk_lt_mk_of_comm {X A₁ A₂ : C} {i₁ : A₁ ⟶ X} {i₂ : A₂ ⟶ X}
 lemma mk_lt_mk_iff_of_comm {X A₁ A₂ : C} {i₁ : A₁ ⟶ X} {i₂ : A₂ ⟶ X} [Mono i₁] [Mono i₂]
     (f : A₁ ⟶ A₂) (fac : f ≫ i₂ = i₁) :
     Subobject.mk i₁ < Subobject.mk i₂ ↔ ¬ IsIso f :=
-  ⟨fun h hf ↦ by simp only [mk_eq_mk_of_comm i₁ i₂ (asIso f) fac, lt_self_iff_false] at h,
+  ⟨fun h hf ↦ by simp [mk_eq_mk_of_comm i₁ i₂ (asIso f) fac] at h,
     mk_lt_mk_of_comm f fac⟩
 
 end Subobject
@@ -589,8 +591,8 @@ theorem pullback_obj {X Y : C} (f : Y ⟶ X) (x : Subobject X) :
     (pullback f).obj x = mk (pullback.snd x.arrow f) := by
   obtain ⟨Z, i, _, rfl⟩ := mk_surjective x
   rw [pullback_obj_mk (IsPullback.of_hasPullback i f)]
-  exact mk_eq_mk_of_comm _ _ (asIso (pullback.map i f (mk i).arrow f
-    (underlyingIso i).inv (𝟙 _) (𝟙 _) (by simp) (by simp))) (by simp)
+  exact mk_eq_mk_of_comm _ _ (pullback.mapIso (underlyingIso i).symm (.refl _) (.refl _)
+    (by simp) (by simp)) (by simp)
 
 instance (f : X ⟶ Y) : (pullback f).Faithful where
 
@@ -723,7 +725,7 @@ section Exists
 variable [HasImages C]
 
 /-- The functor from subobjects of `X` to subobjects of `Y` given by
-sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
+sending the subobject `S` to its "image" under `f`, usually denoted $`\exists_f`.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.
 

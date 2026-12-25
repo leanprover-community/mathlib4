@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel, Bhavik Mehta, Andrew Yang, Emily Riehl, Calle Sönne
+Authors: Kim Morrison, Julia Himmel, Bhavik Mehta, Andrew Yang, Emily Riehl, Calle Sönne
 -/
 module
 
@@ -18,7 +18,6 @@ pullbacks.
 
 * `HasPullback f g`: this is an abbreviation for `HasLimit (cospan f g)`, and is a typeclass used to
   express the fact that a given pair of morphisms has a pullback.
-
 * `HasPullbacks`: expresses the fact that `C` admits all pullbacks, it is implemented as an
   abbreviation for `HasLimitsOfShape WalkingCospan C`
 
@@ -53,13 +52,11 @@ pullbacks.
 
 * The following API is available for using the universal property of `pullback f g`:
   `lift`, `lift_fst`, `lift_snd`, `lift'`, `hom_ext` (for uniqueness).
-
 * `pullback.map` is the induced map between pullbacks `W ×ₛ X ⟶ Y ×ₜ Z` given pointwise
   (compatible) maps `W ⟶ Y`, `X ⟶ Z` and `S ⟶ T`.
 
 * `pullbackComparison`: Given a functor `G`, this is the natural morphism
   `G.obj (pullback f g) ⟶ pullback (G.map f) (G.map g)`
-
 * `pullbackSymmetry` provides the natural isomorphism `pullback f g ≅ pullback g f`
 
 (The dual results for pushouts are also available)
@@ -221,7 +218,7 @@ abbrev pullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [HasPull
     (g₂ : Z ⟶ T) [HasPullback g₁ g₂] (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T)
     (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) : pullback f₁ f₂ ⟶ pullback g₁ g₂ :=
   pullback.lift (pullback.fst f₁ f₂ ≫ i₁) (pullback.snd f₁ f₂ ≫ i₂)
-    (by simp only [Category.assoc, ← eq₁, ← eq₂, pullback.condition_assoc])
+    (by simp [← eq₁, ← eq₂, pullback.condition_assoc])
 
 /-- The canonical map `X ×ₛ Y ⟶ X ×ₜ Y` given `S ⟶ T`. -/
 @[to_dual /-- The canonical map `X ⨿ₜ Y ⟶ X ⨿ₛ Y` given `T ⟶ S`. -/]
@@ -255,6 +252,18 @@ instance pullback.map_isIso {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) 
   · rw [IsIso.comp_inv_eq, Category.assoc, eq₂, IsIso.inv_hom_id_assoc]
   · cat_disch
   · cat_disch
+
+/-- An isomorphism of cospans induces an isomorphism of pullbacks. -/
+@[to_dual (attr := simps)
+/-- An isomorphism of spans induces an isomorphism of pushouts. -/]
+def pullback.mapIso {W X Y Z S T : C} {f₁ : W ⟶ S} {f₂ : X ⟶ S} [HasPullback f₁ f₂]
+    {g₁ : Y ⟶ T} {g₂ : Z ⟶ T} [HasPullback g₁ g₂] (i₁ : W ≅ Y) (i₂ : X ≅ Z) (i₃ : S ≅ T)
+    (eq₁ : f₁ ≫ i₃.hom = i₁.hom ≫ g₁) (eq₂ : f₂ ≫ i₃.hom = i₂.hom ≫ g₂) :
+    pullback f₁ f₂ ≅ pullback g₁ g₂ where
+  hom := pullback.map _ _ _ _ i₁.hom i₂.hom i₃.hom eq₁ eq₂
+  inv := pullback.map _ _ _ _ i₁.inv i₂.inv i₃.inv
+    (by rw [Iso.comp_inv_eq, Category.assoc, eq₁, Iso.inv_hom_id_assoc])
+    (by rw [Iso.comp_inv_eq, Category.assoc, eq₂, Iso.inv_hom_id_assoc])
 
 /-- If `f₁ = f₂` and `g₁ = g₂`, we may construct a canonical
 isomorphism `pullback f₁ g₁ ≅ pullback f₂ g₂` -/

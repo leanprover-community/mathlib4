@@ -230,9 +230,9 @@ def nullHomotopicMap (hom : ∀ i j, C.X i ⟶ D.X j) : C ⟶ D where
   f i := dNext i hom + prevD i hom
   comm' i j hij := by
     have eq1 : prevD i hom ≫ D.d i j = 0 := by
-      simp only [prevD, AddMonoidHom.mk'_apply, assoc, d_comp_d, comp_zero]
+      simp [prevD]
     have eq2 : C.d i j ≫ dNext j hom = 0 := by
-      simp only [dNext, AddMonoidHom.mk'_apply, d_comp_d_assoc, zero_comp]
+      simp [dNext]
     rw [dNext_eq hom hij, prevD_eq hom hij, Preadditive.comp_add, Preadditive.add_comp, eq1, eq2,
       add_zero, zero_add, assoc]
 
@@ -465,7 +465,8 @@ variable (e : P ⟶ Q) (zero : P.X 0 ⟶ Q.X 1) (comm_zero : e.f 0 = zero ≫ Q.
       Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 3),
         e.f (n + 2) = P.d (n + 2) (n + 1) ≫ p.2.1 + f'' ≫ Q.d (n + 3) (n + 2))
 
-/-- An auxiliary construction for `mkInductive`.
+/--
+An auxiliary construction for `mkInductive`.
 
 Here we build by induction a family of diagrams,
 but don't require at the type level that these successive diagrams actually agree.
@@ -515,7 +516,8 @@ theorem mkInductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
   subst j
   rcases i with (_ | _ | i) <;> simp [mkInductiveAux₂]
 
-/-- A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
+/--
+A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
 working by induction.
 
 You need to provide the components of the homotopy in degrees 0 and 1,
@@ -581,7 +583,8 @@ variable (e : P ⟶ Q) (zero : P.X 1 ⟶ Q.X 0) (comm_zero : e.f 0 = P.d 0 1 ≫
       Σ' f'' : P.X (n + 3) ⟶ Q.X (n + 2),
         e.f (n + 2) = p.2.1 ≫ Q.d (n + 1) (n + 2) + P.d (n + 2) (n + 3) ≫ f'')
 
-/-- An auxiliary construction for `mkCoinductive`.
+/--
+An auxiliary construction for `mkCoinductive`.
 
 Here we build by induction a family of diagrams,
 but don't require at the type level that these successive diagrams actually agree.
@@ -631,7 +634,8 @@ theorem mkCoinductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
   subst j
   rcases i with (_ | _ | i) <;> simp [mkCoinductiveAux₂]
 
-/-- A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
+/--
+A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
 working by induction.
 
 You need to provide the components of the homotopy in degrees 0 and 1,
@@ -679,7 +683,8 @@ lemma nullHomotopicMap_f_succ (n : ℕ) :
 
 end ChainComplex
 
-/-- A homotopy equivalence between two chain complexes consists of a chain map each way,
+/--
+A homotopy equivalence between two chain complexes consists of a chain map each way,
 and homotopies from the compositions to the identity chain maps.
 
 Note that this contains data;
@@ -859,7 +864,7 @@ noncomputable def Homotopy.toShortComplex (ho : Homotopy f g) (i : ι) :
   h₀_f := by
     split_ifs with h
     · dsimp
-      simp only [assoc, d_comp_d, comp_zero]
+      simp
     · dsimp
       rw [L.shape _ _ h, comp_zero]
   g_h₃ := by
