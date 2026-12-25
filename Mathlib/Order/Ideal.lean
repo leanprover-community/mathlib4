@@ -599,7 +599,7 @@ variable [Preorder P] (p : P) {ι : Type*} [Encodable ι] (𝒟 : ι → Cofinal
 
 /-- Given a starting point, and a countable family of cofinal sets,
   this is an increasing sequence that intersects each cofinal set. -/
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 noncomputable def sequenceOfCofinals : ℕ → P
   | 0 => p
   | n + 1 =>
@@ -607,7 +607,7 @@ noncomputable def sequenceOfCofinals : ℕ → P
     | none => sequenceOfCofinals n
     | some i => (𝒟 i).above (sequenceOfCofinals n)
 
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 theorem sequenceOfCofinals.monotone : Monotone (sequenceOfCofinals p 𝒟) := by
   apply monotone_nat_of_le_succ
   intro n
@@ -616,7 +616,7 @@ theorem sequenceOfCofinals.monotone : Monotone (sequenceOfCofinals p 𝒟) := by
   · rfl
   · apply Cofinal.le_above
 
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 theorem sequenceOfCofinals.encode_mem (i : ι) :
     sequenceOfCofinals p 𝒟 (Encodable.encode i + 1) ∈ 𝒟 i := by
   dsimp only [sequenceOfCofinals, Nat.add]
@@ -629,7 +629,7 @@ theorem sequenceOfCofinals.encode_mem (i : ι) :
   * intersects every set in `𝒟`, according to `cofinal_meets_idealOfCofinals p 𝒟`.
 
   This proves the Rasiowa–Sikorski lemma. -/
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 def idealOfCofinals : Ideal P where
   carrier := { x : P | ∃ n, x ≤ sequenceOfCofinals p 𝒟 n }
   lower' := fun _ _ hxy ⟨n, hn⟩ ↦ ⟨n, le_trans hxy hn⟩
@@ -638,12 +638,12 @@ def idealOfCofinals : Ideal P where
     ⟨_, ⟨max n m, le_rfl⟩, le_trans hn <| sequenceOfCofinals.monotone p 𝒟 (le_max_left _ _),
       le_trans hm <| sequenceOfCofinals.monotone p 𝒟 (le_max_right _ _)⟩
 
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 theorem mem_idealOfCofinals : p ∈ idealOfCofinals p 𝒟 :=
   ⟨0, le_rfl⟩
 
 /-- `idealOfCofinals p 𝒟` is `𝒟`-generic. -/
-@[deprecated "use `Order.exists_ideal_meets_cofinals`instead" (since := "2026-12-24")]
+@[deprecated "use `Order.exists_ideal_meets_cofinals` instead" (since := "2026-12-24")]
 theorem cofinal_meets_idealOfCofinals (i : ι) : ∃ x : P, x ∈ 𝒟 i ∧ x ∈ idealOfCofinals p 𝒟 :=
   ⟨_, sequenceOfCofinals.encode_mem p 𝒟 i, _, le_rfl⟩
 
