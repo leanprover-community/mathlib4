@@ -24,7 +24,7 @@ normed group
 
 @[expose] public section
 
-variable {𝓕 α ι E F G : Type*}
+variable {𝓕 α ι E F G X : Type*}
 
 open Filter Function Metric Bornology
 open ENNReal Filter NNReal Pointwise
@@ -333,7 +333,7 @@ variable {E}
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_one {f : α → E} {l : Filter α} :
     Tendsto f l (𝓝 1) ↔ ∀ ε > 0, ∀ᶠ x in l, ‖f x‖ < ε :=
-  Metric.tendsto_nhds.trans <| by simp only [dist_one_right]
+  Metric.tendsto_nhds.trans <| by simp
 
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_nhds {f : E → F} {x : E} {y : F} :
@@ -355,7 +355,7 @@ theorem NormedGroup.nhds_one_basis_norm_lt :
 @[to_additive]
 theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
-  convert Metric.uniformity_basis_dist (α := E)
+  convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
 
 open Finset
@@ -1242,7 +1242,7 @@ end NormedGroup
 
 section NormedAddGroup
 
-variable [NormedAddGroup E] [TopologicalSpace α] {f : α → E}
+variable [NormedAddGroup E] [TopologicalSpace X] {f : X → E}
 
 /-! Some relations with `HasCompactSupport` -/
 

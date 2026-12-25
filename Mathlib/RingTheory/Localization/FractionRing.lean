@@ -229,7 +229,7 @@ protected theorem mul_inv_cancel (x : K) (hx : x ≠ 0) : x * IsFractionRing.inv
   exact (mk'_sec _ x).symm
 
 /-- A `CommRing` `K` which is the localization of an integral domain `R` at `R - {0}` is a field.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[stacks 09FJ]
 noncomputable abbrev toField : Field K where
   __ := IsFractionRing.isDomain A
@@ -424,7 +424,7 @@ and an injective ring hom `g : A →+* L` where `L` is a field,
 field hom induced from `K` to `L` maps `f x / f y` to `g x / g y` for all
 `x : A, y ∈ NonZeroDivisors A`. -/
 theorem lift_mk' (hg : Injective g) (x) (y : nonZeroDivisors A) :
-    lift hg (mk' K x y) = g x / g y := by simp only [mk'_eq_div, map_div₀, lift_algebraMap]
+    lift hg (mk' K x y) = g x / g y := by simp
 
 /-- Given commutative rings `A, B` where `B` is an integral domain, with fraction rings `K`, `L`
 and an injective ring hom `j : A →+* B`, we get a ring hom
@@ -499,13 +499,13 @@ section semilinearEquivOfRingEquiv
 variable {A B : Type*} (K L : Type*) [CommRing A] [CommRing B] [CommRing K] [CommRing L]
     [Algebra A K] [IsFractionRing A K] [Algebra B L] [IsFractionRing B L] (f : A ≃+* B)
 
-local instance : RingHomInvPair (f : A →+* B) f.symm :=
+local instance : RingHomInvPair f.toRingHom f.symm.toRingHom :=
   RingHomInvPair.of_ringEquiv f
 
 /-- Given rings `A, B` and localization maps to their fraction rings
 `f : A →+* K, g : B →+* L`, an isomorphism `h : A ≃+* B` induces a semilinear equivalence
 fraction rings `K ≃ₛₗ[f.toRingHom] L`. -/
-noncomputable def semilinearEquivOfRingEquiv : K ≃ₛₗ[(f : A →+* B)] L :=
+noncomputable def semilinearEquivOfRingEquiv : K ≃ₛₗ[f.toRingHom] L :=
 { ringEquivOfRingEquiv f with
   map_smul' r x := by simp [Algebra.smul_def] }
 
@@ -524,10 +524,10 @@ lemma semilinearEquivOfRingEquiv_symm_apply (x : L) :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma semilinearEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C] [CommRing M]
     [Algebra C M] [IsFractionRing C M] (g : B ≃+* C) :
-    let : RingHomCompTriple f (g : B →+* C) (f.trans g : A →+* C) := ⟨rfl⟩
-    let : RingHomCompTriple g.symm (f.symm : B →+* A) ((f.trans g).symm : C →+* A) := ⟨rfl⟩
+    let : RingHomCompTriple f.toRingHom g.toRingHom (f.trans g).toRingHom := ⟨rfl⟩
+    let : RingHomCompTriple g.symm.toRingHom f.symm.toRingHom (f.trans g).symm.toRingHom := ⟨rfl⟩
     (semilinearEquivOfRingEquiv K M (f.trans g)) =
-      LinearEquiv.trans (σ₁₃ := (f.trans g)) (σ₃₁ := (f.trans g).symm)
+      LinearEquiv.trans (σ₁₃ := (f.trans g).toRingHom) (σ₃₁ := (f.trans g).symm.toRingHom)
       (semilinearEquivOfRingEquiv K L f)
       (semilinearEquivOfRingEquiv L M g) := by
   ext a
@@ -780,7 +780,7 @@ variable [Field K] [Algebra R K] [FaithfulSMul R K]
 
 /-- This is not an instance because it creates a diamond when `K = FractionRing R`.
 Should usually be introduced locally along with `isScalarTower_liftAlgebra`
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev liftAlgebra : Algebra (FractionRing R) K :=
   have := IsDomain.of_faithfulSMul R K
   RingHom.toAlgebra (IsFractionRing.lift (FaithfulSMul.algebraMap_injective R K))

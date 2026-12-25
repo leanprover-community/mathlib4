@@ -28,7 +28,7 @@ In this file we use the following type variables:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* {url}`https://en.wikipedia.org/wiki/Bilinear_form`
 
 ## Tags
 
@@ -357,7 +357,7 @@ lemma apply_toDual_symm_apply {B : BilinForm K V} {hB : B.Nondegenerate}
     (f : Module.Dual K V) (v : V) :
     B ((B.toDual hB).symm f) v = f v := by
   change B.toDual hB ((B.toDual hB).symm f) v = f v
-  simp only [LinearEquiv.apply_symm_apply]
+  simp
 
 end FiniteDimensional
 
@@ -387,6 +387,7 @@ theorem apply_dualBasis_left (hB : B.Nondegenerate) (b : Basis ι K V) (i j) :
   have := b.finiteDimensional_of_finite
   rw [dualBasis, Basis.map_apply, Basis.coe_dualBasis, ← toDual_def hB,
     LinearEquiv.apply_symm_apply, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem apply_dualBasis_right (hB : B.Nondegenerate) (sym : B.IsSymm)
     (b : Basis ι K V) (i j) : B (b i) (B.dualBasis hB b j) = if i = j then 1 else 0 := by

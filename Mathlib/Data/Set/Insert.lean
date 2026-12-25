@@ -50,8 +50,10 @@ theorem subset_insert (x : α) (s : Set α) : s ⊆ insert x s := fun _ => Or.in
 -- that Cslib is relying on.
 grind_pattern subset_insert => insert x s
 
-theorem mem_insert (x : α) (s : Set α) : x ∈ insert x s :=
+theorem mem_insert_self (x : α) (s : Set α) : x ∈ insert x s :=
   Or.inl rfl
+
+@[deprecated (since := "2026-12-23")] alias mem_insert := mem_insert_self
 
 theorem mem_insert_of_mem {x : α} {s : Set α} (y : α) : x ∈ s → x ∈ insert y s :=
   Or.inr
@@ -112,7 +114,7 @@ theorem union_insert : s ∪ insert a t = insert a (s ∪ t) := by grind
 
 @[simp]
 theorem insert_nonempty (a : α) (s : Set α) : (insert a s).Nonempty :=
-  ⟨a, mem_insert a s⟩
+  ⟨a, mem_insert_self a s⟩
 
 instance (a : α) (s : Set α) : Nonempty (insert a s : Set α) :=
   (insert_nonempty a s).to_subtype
@@ -141,7 +143,7 @@ def subtypeInsertEquivOption
     [DecidableEq α] {t : Set α} {x : α} (h : x ∉ t) :
     { i // i ∈ insert x t } ≃ Option { i // i ∈ t } where
   toFun y := if h : ↑y = x then none else some ⟨y, by grind⟩
-  invFun y := (y.elim ⟨x, mem_insert _ _⟩) fun z => ⟨z, by grind⟩
+  invFun y := (y.elim ⟨x, mem_insert_self _ _⟩) fun z => ⟨z, by grind⟩
   left_inv y := by grind
   right_inv := by rintro (_ | y) <;> grind
 
@@ -176,8 +178,10 @@ theorem ofPred_eq_eq_singleton' {a : α} : { x | a = x } = {a} :=
 
 -- TODO: again, annotation needed
 -- Not `@[simp]` since `mem_singleton_iff` proves it.
-theorem mem_singleton (a : α) : a ∈ ({a} : Set α) :=
+theorem mem_singleton_self (a : α) : a ∈ ({a} : Set α) :=
   @rfl _ _
+
+@[deprecated (since := "2026-12-24")] alias mem_singleton := mem_singleton_self
 
 theorem eq_of_mem_singleton {x y : α} (h : x ∈ ({y} : Set α)) : x = y :=
   h
@@ -260,7 +264,7 @@ theorem notMem_singleton_empty {s : Set α} : s ∉ ({∅} : Set (Set α)) ↔ s
   ne_empty_iff_nonempty
 
 instance uniqueSingleton (a : α) : Unique (↥({a} : Set α)) :=
-  ⟨⟨⟨a, mem_singleton a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
+  ⟨⟨⟨a, mem_singleton_self a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
 
 theorem eq_singleton_iff_unique_mem : s = {a} ↔ a ∈ s ∧ ∀ x ∈ s, x = a :=
   Subset.antisymm_iff.trans <| and_comm.trans <| and_congr_left' singleton_subset_iff
@@ -350,7 +354,7 @@ theorem disjoint_insert_right : Disjoint s (insert a t) ↔ a ∉ s ∧ Disjoint
   rw [disjoint_comm, disjoint_insert_left, disjoint_comm]
 
 theorem insert_inj (ha : a ∉ s) : insert a s = insert b s ↔ a = b :=
-  ⟨fun h => eq_of_mem_insert_of_notMem (h ▸ mem_insert a s) ha,
+  ⟨fun h => eq_of_mem_insert_of_notMem (h ▸ mem_insert_self a s) ha,
     congr_arg (fun x => insert x s)⟩
 
 @[simp]

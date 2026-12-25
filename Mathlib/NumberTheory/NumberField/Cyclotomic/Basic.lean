@@ -295,7 +295,7 @@ theorem zeta_sub_one_prime_of_two_pow [IsCyclotomicExtension {2 ^ (k + 1)} ℚ K
     simpa only [zero_add, pow_one, AddSubgroupClass.coe_sub, OneMemClass.coe_one,
         pow_zero]
       using! hζ.norm_pow_sub_one_two (cyclotomic.irreducible_rat
-        (by simp only [zero_add, pow_one, Nat.ofNat_pos]))
+        (by simp))
   convert Int.prime_two
   apply RingHom.injective_int (algebraMap ℤ ℚ)
   rw [← Algebra.norm_localization (Sₘ := K) ℤ (nonZeroDivisors ℤ), algebraMap_int_eq]
@@ -461,7 +461,7 @@ theorem not_exists_int_prime_dvd_sub_of_prime_pow_ne_two
   simp only [PowerBasis.coe_basis, pow_one] at this
   rw [← this, show pB.gen = pB.gen ^ (⟨1, hdim⟩ : Fin pB.dim).val by simp, ← pB.basis_eq_pow,
     pB.basis.repr_self_apply] at h
-  simp only [↓reduceIte, map_add, Finsupp.coe_add, Pi.add_apply] at h
+  simp only [↓reduceIte, map_add, add_apply] at h
   rw [show (p : 𝓞 K) * x = (p : ℤ) • x by simp, ← pB.basis.coord_apply,
     map_smul, ← zsmul_one, ← pB.basis.coord_apply, map_smul,
     show 1 = pB.gen ^ (⟨0, by lia⟩ : Fin pB.dim).val by simp, ← pB.basis_eq_pow,

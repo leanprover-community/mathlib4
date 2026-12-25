@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Invariant.Basic
 public import Mathlib.RingTheory.IsGaloisGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois Groups of Rings
 
@@ -147,15 +144,6 @@ attribute [local instance] FractionRing.liftAlgebra in
 
 end IsDomain
 
-variable (H : Subgroup G)
-
-instance (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
-    [MulSemiringAction G S] [hGKL : IsGaloisGroup G R S] :
-    IsGaloisGroup H (FixedPoints.subalgebra R S H) S where
-  faithful := have := hGKL.faithful; inferInstance
-  commutes := inferInstance
-  isInvariant := inferInstance
-
 section Quotient
 
 section Semiring
@@ -239,6 +227,18 @@ theorem smulCommClassQuotient [N.Normal] [Algebra A B] [IsScalarTower A B C] [SM
       simp [algebraMap.smul, algebraMap.smul', smul_comm])⟩
 
 end Semiring
+
+section FixedPoints
+
+variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+  [MulSemiringAction G S] [IsGaloisGroup G R S] (N : Subgroup G)
+
+instance : IsGaloisGroup N (FixedPoints.subalgebra R S N) S where
+  faithful := have := ‹IsGaloisGroup G R S›.faithful; inferInstance
+  commutes := inferInstance
+  isInvariant := inferInstance
+
+end FixedPoints
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [MulSemiringAction G L]
 

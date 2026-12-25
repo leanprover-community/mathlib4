@@ -262,7 +262,7 @@ def inducedOrderRingHom : α →+*o β :=
         · convert this (-x) (neg_pos.2 h) using 1
           · rw [neg_mul, mul_neg, neg_neg]
           · simp_rw [map_neg, neg_mul, mul_neg, neg_neg]
-        · simp only [mul_zero, map_zero]
+        · simp
         · exact this x h
         -- prove that the (Sup of rationals less than x) ^ 2 is the Sup of the set of rationals less
         -- than (x ^ 2) by showing it is an upper bound and any smaller number is not an upper bound
@@ -284,7 +284,8 @@ def inducedOrderRingIso : β ≃+*o γ :=
       refine ⟨fun h => ?_, fun h => inducedMap_mono _ _ h⟩
       convert inducedMap_mono γ β h
       all_goals
-        rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
+        rw [inducedOrderRingHom, OrderRingHom.coe_mk,
+          AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
         dsimp
         rw [inducedMap_inv_self β γ _] }
 
