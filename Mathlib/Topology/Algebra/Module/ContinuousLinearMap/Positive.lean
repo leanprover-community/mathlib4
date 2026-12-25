@@ -181,13 +181,11 @@ instance : Add (E₁ →P[R] E₂) where
 
 @[simp]
 lemma toPositiveLinearMap_add (f g : E₁ →P[R] E₂) :
-    (f + g).toPositiveLinearMap = f.toPositiveLinearMap + g.toPositiveLinearMap := by
-  rfl
+    (f + g).toPositiveLinearMap = f.toPositiveLinearMap + g.toPositiveLinearMap := rfl
 
 @[simp]
 lemma toContinuousLinearMap_add (f g : E₁ →P[R] E₂) :
-    (f + g).toContinuousLinearMap = f.toContinuousLinearMap + g.toContinuousLinearMap := by
-  rfl
+    (f + g).toContinuousLinearMap = f.toContinuousLinearMap + g.toContinuousLinearMap := rfl
 
 instance : IsAddApply (E₁ →P[R] E₂) where
 

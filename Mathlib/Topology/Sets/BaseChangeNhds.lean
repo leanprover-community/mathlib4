@@ -44,7 +44,7 @@ lemma baseChangeCompactsInside_mono {U V : Opens X} (h : U ⟶ V) :
 lemma baseChangeCompactsInside_comp {U V W : Opens X} (h : U ⟶ V) (k : V ⟶ W)
     (K : U.compactsInside) :
     baseChangeCompactsInside (h ≫ k) K = baseChangeCompactsInside k (baseChangeCompactsInside h K)
-  := by rfl
+  := rfl
 
 @[simp]
 lemma baseChangeCompactsInside_id {U : Opens X} (K : U.compactsInside) :

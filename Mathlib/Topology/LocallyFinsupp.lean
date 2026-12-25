@@ -695,7 +695,7 @@ noncomputable def restrictOrderMonoidHom [AddCommGroup Y] [LinearOrder Y] {V : S
 @[simp]
 lemma restrictOrderMonoidHom_apply [AddCommGroup Y] [LinearOrder Y] {V : Set X}
     (D : locallyFinsuppWithin U Y) (h : V ⊆ U) :
-    restrictOrderMonoidHom h D = D.restrict h := by rfl
+    restrictOrderMonoidHom h D = D.restrict h := rfl
 
 /--
 Present a function with finite support as a finsum of singleton indicator functions.
