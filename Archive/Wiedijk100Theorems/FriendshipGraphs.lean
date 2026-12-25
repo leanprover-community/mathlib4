@@ -12,9 +12,10 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 # The friendship theorem
 
 Every finite friendship graph, where every distinct pair of vertices has exactly one
-common neighbor, has a universal vertex adjacent to every other vertex [erdosrenyisos].
-The proof [huneke2002] revolves around the theory of adjacency matrices,
-although some steps could equivalently be phrased in terms of counting walks.
+common neighbor, has a universal vertex adjacent to every other vertex
+{cite "erdosrenyisos"}[Erdős–Rényi–Sós]. The proof ({cite "huneke2002"}[Huneke 2002])
+revolves around the theory of adjacency matrices, although some steps could equivalently be phrased
+in terms of counting walks.
 
 Let `G` be a finite friendship graph. We first show that any two nonadjacent vertices have
 the same degree, so if there is no universal vertex it is `d`-regular for some `d : ℕ`
