@@ -638,7 +638,7 @@ theorem isPrincipal_iff (I : FractionalIdeal S P) :
 
 theorem spanSingleton_eq_zero_iff {y : P} : spanSingleton S y = 0 ↔ y = 0 :=
   ⟨fun h =>
-    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton y),
+    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton_self y),
     fun h => by simp [h]⟩
 
 theorem spanSingleton_ne_zero_iff {y : P} : spanSingleton S y ≠ 0 ↔ y ≠ 0 :=
@@ -945,7 +945,7 @@ theorem coeToSubmodule_adjoinIntegral (hx : IsIntegral R x) :
 @[deprecated (since := "2026-11-10")] alias adjoinIntegral_coe := coeToSubmodule_adjoinIntegral
 
 theorem mem_adjoinIntegral_self (hx : IsIntegral R x) : x ∈ adjoinIntegral S x hx :=
-  Algebra.subset_adjoin (Set.mem_singleton x)
+  Algebra.subset_adjoin (mem_singleton_self x)
 
 end Adjoin
 

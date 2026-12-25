@@ -655,7 +655,7 @@ private theorem isSemilinearSet_setOfFloorNeg : IsSemilinearSet hs.setOfFloorNeg
       refine ⟨i, ((- hs.floor x i).toNat - 1) • i.val, ?_,
         ∑ j ∈ Finset.univ.erase i, (hs.floor x j).toNat • j.val, ?_,
         ∑ j ∈ Finset.univ.erase i, (- hs.floor x j).toNat • j.val, ?_, ?_⟩
-      · exact nsmul_mem (mem_closure_of_mem (mem_singleton i.val)) _
+      · exact nsmul_mem (mem_closure_of_mem (mem_singleton_self i.val)) _
       · refine sum_mem fun j hj => nsmul_mem (mem_closure_of_mem ?_) _
         simpa [Subtype.val_inj] using hj
       · refine sum_mem fun j hj => nsmul_mem (mem_closure_of_mem ?_) _
@@ -679,8 +679,9 @@ private theorem isSemilinearSet_setOfFloorNeg : IsSemilinearSet hs.setOfFloorNeg
       · rw [mem_closure_singleton] at hy
         rcases hy with ⟨n, rfl⟩
         apply congr_arg (hs.floor · i) at heq
-        rw [hs.floor_add_of_mem_closure sdiff_subset (notMem_sdiff_of_mem (mem_singleton i.val)) hz,
-          hs.floor_add_of_mem_closure sdiff_subset (notMem_sdiff_of_mem (mem_singleton i.val)) hz',
+        rw [hs.floor_add_of_mem_closure sdiff_subset
+          (notMem_sdiff_of_mem (mem_singleton_self i.val)) hz, hs.floor_add_of_mem_closure
+          sdiff_subset (notMem_sdiff_of_mem (mem_singleton_self i.val)) hz',
           hs.floor_base, add_assoc x, ← succ_nsmul', hs.floor_add_nsmul_self,
           ← eq_neg_iff_add_eq_zero] at heq
         simpa [heq] using neg_one_lt_zero.trans_le (Nat.cast_nonneg _)
@@ -718,7 +719,7 @@ private theorem isSemilinearSet_setOfFloorPos : IsSemilinearSet hs.setOfFloorPos
       refine ⟨i, hi, ((hs.floor x i).toNat - 1) • i.val, ?_,
           ∑ j ∈ Finset.univ.erase i, (hs.floor x j).toNat • j.val, ?_,
           ∑ j ∈ Finset.univ.erase i, (- hs.floor x j).toNat • j.val, ?_, ?_⟩
-      · exact nsmul_mem (mem_closure_of_mem (mem_singleton i.val)) _
+      · exact nsmul_mem (mem_closure_of_mem (mem_singleton_self i.val)) _
       · refine sum_mem fun j hj => nsmul_mem (mem_closure_of_mem ?_) _
         simpa [Subtype.val_inj] using hj
       · refine sum_mem fun j hj => nsmul_mem (mem_closure_of_mem ?_) _
@@ -741,8 +742,9 @@ private theorem isSemilinearSet_setOfFloorPos : IsSemilinearSet hs.setOfFloorPos
       · rw [mem_closure_singleton] at hy
         rcases hy with ⟨n, rfl⟩
         apply congr_arg (hs.floor · i) at heq
-        rw [hs.floor_add_of_mem_closure sdiff_subset (notMem_sdiff_of_mem (mem_singleton i.val)) hz,
-          hs.floor_add_of_mem_closure sdiff_subset (notMem_sdiff_of_mem (mem_singleton i.val)) hz',
+        rw [hs.floor_add_of_mem_closure sdiff_subset
+          (notMem_sdiff_of_mem (mem_singleton_self i.val)) hz, hs.floor_add_of_mem_closure
+          sdiff_subset (notMem_sdiff_of_mem (mem_singleton_self i.val)) hz',
           add_assoc hs.base, ← succ_nsmul', hs.floor_add_nsmul_self, hs.floor_base, zero_add] at heq
         simp [heq]
   · refine .biUnion (toFinite _) fun i hi => .proj' ?_

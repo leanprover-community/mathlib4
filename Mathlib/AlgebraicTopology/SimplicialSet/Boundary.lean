@@ -214,7 +214,7 @@ lemma hom_ext_tensorLeft {n : ℕ} {X Y : SSet.{u}}
     {f g : Y ⊗ ∂Δ[n + 1] ⟶ X}
     (h : ∀ (i : Fin (n + 2)), Y ◁ ι i ≫ f = Y ◁ ι i ≫ g) :
     f = g :=
-  curry_injective (hom_ext fun i ↦ by simp only [← curry_natural_left, h])
+  curry_injective (hom_ext fun i ↦ by simp [← curry_natural_left, h])
 
 @[ext]
 lemma hom_ext_tensorRight {n : ℕ} {X Y : SSet.{u}}

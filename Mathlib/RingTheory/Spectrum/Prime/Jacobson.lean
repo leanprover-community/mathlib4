@@ -85,7 +85,7 @@ lemma isOpen_singleton_tfae_of_isNoetherian_of_isJacobsonRing
   tfae_have 1 → 2
   | h => by
     obtain ⟨y, rfl : y = x, h'⟩ := exists_isClosed_singleton_of_isJacobsonRing _ h
-      ⟨x, Set.mem_singleton x⟩
+      ⟨x, Set.mem_singleton_self x⟩
     exact ⟨h', h⟩
   tfae_have 2 → 3
   | h => ⟨h.isClosed, h.isOpen.stableUnderGeneralization⟩

@@ -398,7 +398,7 @@ theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X]
         exact hyu.trans_lt hua
     · refine MeasurableSet.biUnion hc fun a ha => MeasurableSet.biUnion hc fun b hb => ?_
       refine MeasurableSet.iUnion fun hab => MeasurableSet.iUnion fun _ => ?_
-      exact .basic _ ⟨a, hts ha, b, hts hb, hab.le, mem_singleton _⟩
+      exact .basic _ ⟨a, hts ha, b, hts hb, hab.le, mem_singleton_self _⟩
   · rcases ha with ⟨b, ba, hb⟩
     have hbs : b ∈ s := hIoo b a ba hb
     convert_to MeasurableSet (⋃ (l ∈ t) (_ : l ≤ b), Icc l b)
@@ -411,7 +411,7 @@ theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X]
       rcases htd.exists_le' (fun b hb => htb _ hb (hbot b hb)) x with ⟨z, hzt, hzx⟩
       exact ⟨z, hzx, by order, hzt, by order⟩
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
-      exact .basic _ ⟨x, hts hx, b, hbs, hlt, mem_singleton _⟩
+      exact .basic _ ⟨x, hts hx, b, hbs, hlt, mem_singleton_self _⟩
 
 theorem Dense.borel_eq_generateFrom_Icc_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}
@@ -459,7 +459,7 @@ theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X]
         exact hyu.trans_le hua
     · refine MeasurableSet.biUnion hc fun a ha => MeasurableSet.biUnion hc fun b hb => ?_
       refine MeasurableSet.iUnion fun hab => MeasurableSet.iUnion fun _ => ?_
-      exact .basic _ ⟨a, hts ha, b, hts hb, hab, mem_singleton _⟩
+      exact .basic _ ⟨a, hts ha, b, hts hb, hab, mem_singleton_self _⟩
   · replace ha : a ∈ s := hIoo ha.choose a ha.choose_spec.1 ha.choose_spec.2
     convert_to MeasurableSet (⋃ (l ∈ t) (_ : l < a), Ico l a)
     · symm
@@ -469,7 +469,7 @@ theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X]
       rcases htd.exists_le' (fun b hb => htb _ hb (hbot b hb)) x with ⟨z, hzt, hzx⟩
       exact ⟨z, hzt, hzx.trans_lt hx, hzx⟩
     · refine .biUnion hc fun x hx => MeasurableSet.iUnion fun hlt => ?_
-      exact .basic _ ⟨x, hts hx, a, ha, hlt, mem_singleton _⟩
+      exact .basic _ ⟨x, hts hx, a, ha, hlt, mem_singleton_self _⟩
 
 theorem Dense.borel_eq_generateFrom_Ico_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMinOrder X] {s : Set X}

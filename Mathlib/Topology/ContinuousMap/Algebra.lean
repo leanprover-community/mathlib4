@@ -748,7 +748,7 @@ instance ContinuousMap.subsingleton_subalgebra (X : Type*) [TopologicalSpace X] 
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
-      simp only [Subalgebra.algebraMap_mem]⟩
+      simp⟩
 
 end AlgebraStructure
 

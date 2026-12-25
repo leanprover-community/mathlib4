@@ -191,7 +191,7 @@ lemma isoMap_bijective : Function.Bijective (isoMap C J) := by
     · congrm $h ⟨i, hi⟩
     · rcases a with ⟨-, c, hc, rfl⟩
       rcases b with ⟨-, d, hd, rfl⟩
-      simp only [Proj, ite_eq_right hi]
+      simp [Proj, ite_eq_right hi]
   · refine ⟨⟨fun i ↦ if hi : J i then a.val ⟨i, hi⟩ else false, ?_⟩, ?_⟩
     · rcases a with ⟨-, y, hy, rfl⟩
       exact ⟨y, hy, rfl⟩

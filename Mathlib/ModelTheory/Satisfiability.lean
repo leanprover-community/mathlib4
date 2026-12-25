@@ -298,7 +298,7 @@ theorem models_iff_not_satisfiable (φ : L.Sentence) : T ⊨ᵇ φ ↔ ¬IsSatis
     ⟨fun h1 h2 =>
       (Sentence.realize_not _).1
         (realize_sentence_of_mem (T ∪ {Formula.not φ})
-          (Set.subset_union_right (Set.mem_singleton _)))
+          (Set.subset_union_right (Set.mem_singleton_self _)))
         (h1 (h2.some.subtheoryModel Set.subset_union_left)),
       fun h M => ?_⟩
   contrapose h
