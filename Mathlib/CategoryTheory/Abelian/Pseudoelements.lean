@@ -1,15 +1,12 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.CategoryTheory.Abelian.Exact
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Pseudoelements in abelian categories
@@ -384,7 +381,7 @@ theorem exact_of_pseudo_exact (S : ShortComplex C)
       -- But then `kernel.ι g` can be expressed using all of the maps of the pullback square, and we
       -- are done.
       rw [(Iso.eq_inv_comp (asIso j)).2 pullback.condition.symm]
-      simp only [Category.assoc, kernel.condition, HasZeroMorphisms.comp_zero])
+      simp)
 
 end
 

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the extended logarithm and exponential
 
@@ -90,7 +87,7 @@ def logOrderIso : ℝ≥0∞ ≃o EReal where
   invFun := exp
   left_inv x := exp_log x
   right_inv x := log_exp x
-  map_rel_iff' := by simp only [Equiv.coe_fn_mk, log_le_log_iff, forall_const]
+  map_rel_iff' := by simp
 
 @[simp] lemma logOrderIso_apply (x : ℝ≥0∞) : logOrderIso x = log x := rfl
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The ideal class group
 
@@ -19,15 +16,15 @@ inside its field of fractions.
 
 ## Main definitions
 
-- `toPrincipalIdeal` sends an invertible `x : K` to an invertible fractional ideal
-- `ClassGroup` is the quotient of invertible fractional ideals modulo `toPrincipalIdeal.range`
-- `ClassGroup.mk0` sends a nonzero integral ideal in a Dedekind domain to its class
+* `toPrincipalIdeal` sends an invertible `x : K` to an invertible fractional ideal
+* `ClassGroup` is the quotient of invertible fractional ideals modulo `toPrincipalIdeal.range`
+* `ClassGroup.mk0` sends a nonzero integral ideal in a Dedekind domain to its class
 
 ## Main results
 
-- `ClassGroup.mk0_eq_mk0_iff` shows the equivalence with the "classical" definition,
+* `ClassGroup.mk0_eq_mk0_iff` shows the equivalence with the "classical" definition,
   where `I ~ J` iff `x I = y J` for `x y ≠ (0 : R)`
-- `ClassGroup.mk0_eq_quotientMk` identifies `ClassGroup.mk0` with the canonical quotient
+* `ClassGroup.mk0_eq_quotientMk` identifies `ClassGroup.mk0` with the canonical quotient
   projection on `(FractionalIdeal R⁰ (FractionRing R))ˣ`
 
 ## Implementation notes
@@ -465,6 +462,9 @@ theorem card_classGroup_eq_one_iff [IsDedekindDomain R] [Fintype (ClassGroup R)]
   · rw [hI]; exact bot_isPrincipal
   · exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_iff_ne_zero.mpr hI)).mp (eq_one _)
 
+instance [Finite (ClassGroup R)] : Fact (IsMulTorsion (ClassGroup R)) :=
+  ⟨isMulTorsion_of_finite⟩
+
 /-- If the class group is a torsion group, then every ideal has a nonzero power that is
 principal. -/
 theorem ClassGroup.exists_pow_isPrincipal [IsDedekindDomain R] (hR : IsMulTorsion (ClassGroup R))
@@ -499,16 +499,16 @@ theorem FractionalIdeal.map_ringEquivOfRingEquiv_toPrincipalIdeal {S L : Type*} 
   · use Units.map (IsFractionRing.ringEquivOfRingEquiv f (K := K)
       (L := L)).toRingHom v
     rw [← hu]
-    simp only [RingEquiv.toRingHom_eq_coe, Units.coe_map, MonoidHom.coe_ofClass, RingHom.coe_coe,
-      Units.coe_mapEquiv, ← huv, RingEquiv.coe_toMulEquiv]
+    simp only [Units.coe_map, MonoidHom.coe_ofClass, RingEquiv.coe_toRingHom, Units.coe_mapEquiv,
+      ← huv, RingEquiv.coe_toMulEquiv]
     rw [FractionalIdeal.ringEquivOfRingEquiv_spanSingleton]
   · use Units.mapEquiv (FractionalIdeal.ringEquivOfRingEquiv _ _ f).symm.toMulEquiv I
     refine ⟨?_, by simp [← Units.val_inj]⟩
     use Units.map (IsFractionRing.ringEquivOfRingEquiv f (K := K)
       (L := L)).symm.toRingHom u
-    simp only [IsFractionRing.ringEquivOfRingEquiv_symm, RingEquiv.toRingHom_eq_coe,
-      Units.coe_map, MonoidHom.coe_ofClass, RingHom.coe_coe, RingEquiv.toMulEquiv_eq_coe,
-      RingEquiv.coe_toMulEquiv_symm, Units.coe_mapEquiv]
+    simp only [IsFractionRing.ringEquivOfRingEquiv_symm, Units.coe_map, MonoidHom.coe_ofClass,
+      RingEquiv.coe_toRingHom, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv_symm,
+      Units.coe_mapEquiv]
     rw [← FractionalIdeal.ringEquivOfRingEquiv_spanSingleton,
       ← FractionalIdeal.ringEquivOfRingEquiv_symm_eq, hu]
     rfl

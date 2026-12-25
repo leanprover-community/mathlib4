@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Height of an Ideal
 
@@ -298,7 +295,7 @@ lemma Ideal.height_le_iff_covBy {p : Ideal R} {n : ℕ} [p.IsPrime] [IsNoetheria
 
 /-- Use `RingEquiv.height_comap` instead, which does not assume `IsPrime`. -/
 private lemma RingEquiv.height_comap_of_isPrime {S : Type*} [CommRing S] (e : R ≃+* S)
-    (p : Ideal S) [p.IsPrime] : (p.comap (e : R →+* S)).height = p.height := by
+    (p : Ideal S) [p.IsPrime] : (p.comap e.toRingHom).height = p.height := by
   rw [height_eq_primeHeight, height_eq_primeHeight, primeHeight, primeHeight,
     ← Order.height_orderIso (PrimeSpectrum.comapEquiv e.symm) ⟨p, ‹_›⟩]
   have := p.map_comap_of_equiv e.symm
@@ -306,17 +303,17 @@ private lemma RingEquiv.height_comap_of_isPrime {S : Type*} [CommRing S] (e : R 
 
 @[simp]
 lemma RingEquiv.height_comap {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal S) :
-    (I.comap (e : R →+* S)).height = I.height := by
+    (I.comap e.toRingHom).height = I.height := by
   refine (Equiv.iInf_congr e.idealComapOrderIso fun J ↦ (Equiv.iInf_congr ?_ fun h ↦ ?_).symm).symm
   · refine .ofIff ?_
-    rw [Ideal.comap_minimalPrimes_eq_of_surjective (f := (↑e : R →+* S)) e.surjective]
+    rw [Ideal.comap_minimalPrimes_eq_of_surjective (f := e.toRingHom) e.surjective]
     exact e.idealComapOrderIso.injective.mem_set_image.symm
   · have : J.IsPrime := h.isPrime
     simp [← Ideal.height_eq_primeHeight, RingEquiv.height_comap_of_isPrime]
 
 @[simp]
 lemma RingEquiv.height_map {S : Type*} [CommRing S] (e : R ≃+* S) (I : Ideal R) :
-    (I.map (e : R →+* S)).height = I.height := by
+    (I.map e.toRingHom).height = I.height := by
   rw [← Ideal.comap_symm e, height_comap]
 
 /-- `dim R ≤ n` if and only if the height of all prime ideals is less than `n`. -/
@@ -504,4 +501,4 @@ lemma Ideal.eq_span_singleton_of_height_eq_one [IsDomain R] {p : Ideal R} [p.IsP
   apply hxp.ne_zero
   rw [← span_singleton_eq_bot, ← height_eq_zero_iff_eq_bot, ← Order.lt_one_iff, ← h1]
   refine height_strict_mono_of_isPrime_of_isPrime (lt_of_le_of_ne ?_ hne.symm)
-  simp only [p.span_singleton_le_iff_mem, hx]
+  simp [p.span_singleton_le_iff_mem, hx]

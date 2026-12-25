@@ -52,7 +52,7 @@ and `ExactPairing X Y` is in bijection with adjunctions compatible with this rig
 
 ## References
 
-* <https://ncatlab.org/nlab/show/rigid+monoidal+category>
+* {url}`https://ncatlab.org/nlab/show/rigid+monoidal+category`
 
 ## Tags
 
@@ -273,9 +273,9 @@ attribute [instance_reducible, instance] HasLeftDual.exact
 
 open ExactPairing HasRightDual HasLeftDual MonoidalCategory
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/4596
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/4596`
 The overlapping notation for `leftDual` and `leftAdjointMate` become more problematic in
-after https://github.com/leanprover/lean4/pull/4596, and we sometimes have to disambiguate with
+after {url}`https://github.com/leanprover/lean4/pull/4596`, and we sometimes have to disambiguate with
 e.g. `(ᘁX : C)` where previously just `ᘁX` was enough. -/
 
 @[inherit_doc] prefix:1024 "ᘁ" => leftDual
@@ -815,12 +815,12 @@ def leftDualIso {X₁ X₂ Y : C} (p₁ : ExactPairing X₁ Y) (p₂ : ExactPair
 @[simp]
 theorem rightDualIso_id {X Y : C} (p : ExactPairing X Y) : rightDualIso p p = Iso.refl Y := by
   ext
-  simp only [rightDualIso, Iso.refl_hom, rightAdjointMate_id, HasRightDual.rightDual]
+  simp [rightDualIso, HasRightDual.rightDual]
 
 @[simp]
 theorem leftDualIso_id {X Y : C} (p : ExactPairing X Y) : leftDualIso p p = Iso.refl X := by
   ext
-  simp only [leftDualIso, Iso.refl_hom, leftAdjointMate_id, HasLeftDual.leftDual]
+  simp [leftDualIso, HasLeftDual.leftDual]
 
 @[reassoc]
 lemma rightDualIso_hom_trans {X Y₁ Y₂ Y₃ : C}

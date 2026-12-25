@@ -8,8 +8,6 @@ module
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Jacobson.Polynomial
 
-import Mathlib.RingTheory.Artinian.Module
-
 /-!
 # Jacobson Rings
 
@@ -21,10 +19,10 @@ The following conditions are equivalent for a ring `R`:
 Any ring satisfying any of these equivalent conditions is said to be Jacobson.
 Some particular examples of Jacobson rings are also proven.
 
-- `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
-- `isJacobsonRing_localization` says the localization of a Jacobson ring
+* `isJacobsonRing_quotient` says that the quotient of a Jacobson ring is Jacobson.
+* `isJacobsonRing_localization` says the localization of a Jacobson ring
   to a single element is Jacobson.
-- `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
+* `isJacobsonRing_polynomial_iff_isJacobsonRing` says polynomials over a Jacobson ring
   form a Jacobson ring.
 
 ## Main definitions
@@ -126,8 +124,8 @@ instance (priority := 100) isJacobsonRing_quotient [IsJacobsonRing R] : IsJacobs
     rfl⟩
 
 theorem isJacobsonRing_iso (e : R ≃+* S) : IsJacobsonRing R ↔ IsJacobsonRing S where
-  mp _ := isJacobsonRing_of_surjective ⟨(e : R →+* S), e.surjective⟩
-  mpr _ := isJacobsonRing_of_surjective ⟨(e.symm : S →+* R), e.symm.surjective⟩
+  mp _ := isJacobsonRing_of_surjective ⟨e.toRingHom, e.surjective⟩
+  mpr _ := isJacobsonRing_of_surjective ⟨e.symm.toRingHom, e.symm.surjective⟩
 
 theorem isJacobsonRing_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] [IsJacobsonRing R] :
     IsJacobsonRing S := by
@@ -268,7 +266,7 @@ lemma mem_closure_X_union_C {R : Type*} [Ring R] (p : R[X]) :
     rw [pow_succ, ← mul_assoc]
     apply Subring.mul_mem _ hr
     apply Subring.subset_closure
-    apply Set.mem_insert
+    apply Set.mem_insert_self
 
 variable {R S : Type*} [CommRing R] [CommRing S] [IsDomain S]
 variable {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ]
@@ -617,7 +615,7 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
     (v : S[X] ≃ₐ[R] T) (P : Ideal T) (hP : P.IsMaximal) :
     RingHom.IsIntegral (algebraMap R (T ⧸ P)) := by
   let Q := P.comap v.toAlgHom.toRingHom
-  have hw : Ideal.map v Q = P := map_comap_of_surjective (v : S[X] →+* T) v.surjective P
+  have hw : Ideal.map v Q = P := map_comap_of_surjective v.toRingHom v.surjective P
   have hQ : IsMaximal Q := comap_isMaximal_of_surjective _ v.surjective
   let w : (S[X] ⧸ Q) ≃ₐ[R] (T ⧸ P) := Ideal.quotientEquivAlg Q P v hw.symm
   let Q' := Q.comap (Polynomial.C)
@@ -625,15 +623,13 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   have h_eq : algebraMap R (T ⧸ P) =
     w.toRingEquiv.toRingHom.comp (w'.toRingHom.comp (algebraMap R (S ⧸ Q'))) := by
     ext r
-    simp only [AlgHom.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, AlgHom.comp_algebraMap_of_tower, coe_comp, coe_coe,
-      AlgEquiv.coe_toRingEquiv, Function.comp_apply, AlgEquiv.commutes]
+    simp
   rw [h_eq]
   apply RingHom.IsIntegral.trans
   · apply RingHom.IsIntegral.trans
     · apply IH
       apply Polynomial.isMaximal_comap_C_of_isJacobsonRing
-    · suffices w'.toRingHom = Ideal.quotientMap Q (Polynomial.C) le_rfl by
+    · suffices w' = Ideal.quotientMap Q (Polynomial.C) le_rfl by
         rw [this]
         rw [isIntegral_quotientMap_iff _]
         apply Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing
@@ -694,7 +690,7 @@ lemma RingHom.FiniteType.isJacobsonRing {A B : Type*} [CommRing A] [CommRing B]
     {f : A →+* B} [IsJacobsonRing A] (H : f.FiniteType) : IsJacobsonRing B :=
   @isJacobsonRing_of_finiteType A B _ _ f.toAlgebra _ H
 
-@[stacks 0CY7 "See also https://en.wikipedia.org/wiki/Zariski%27s_lemma."]
+@[stacks 0CY7 "See also {url}`https://en.wikipedia.org/wiki/Zariski%27s_lemma`."]
 lemma finite_of_finite_type_of_isJacobsonRing (R S : Type*) [CommRing R] [Field S]
     [Algebra R S] [IsJacobsonRing R] [Algebra.FiniteType R S] :
     Module.Finite R S := by

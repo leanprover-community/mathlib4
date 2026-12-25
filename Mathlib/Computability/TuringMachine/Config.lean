@@ -200,7 +200,9 @@ theorem pred_eval (v) : pred.eval v = pure [v.headI.pred] := by
 
 It is implemented as:
 
-    rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
+```code lean
+rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
+```
 
 The idea is that the initial state is `0 :: v`, and the `fix` keeps `n :: v` as its internal state;
 it calls `f (n :: v)` as the exit test and `n+1 :: v` as the next state. At the end we get
@@ -219,10 +221,12 @@ functions. `prec f g` evaluates as:
 
 It is implemented as:
 
-    G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
-    F (0 :: f_v :: v) = (f_v :: v)
-    F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
-    prec f g (a :: v) = [(F (a :: f v :: v)).head]
+```code lean
+G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
+F (0 :: f_v :: v) = (f_v :: v)
+F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
+prec f g (a :: v) = [(F (a :: f v :: v)).head]
+```
 
 Because `fix` always evaluates its body at least once, we must special case the `0` case to avoid
 calling `g` more times than necessary (which could be bad if `g` diverges). If the input is
@@ -552,9 +556,9 @@ theorem stepNormal_then (c) (k k' : Cont) (v) :
   induction c generalizing k v with simp only [stepNormal, *]
   | cons c c' ih _ => rw [← ih, Cont.then]
   | comp c c' _ ih' => rw [← ih', Cont.then]
-  | case => cases v.headI <;> simp only [Nat.rec_zero]
+  | case => cases v.headI <;> simp
   | fix c ih => rw [← ih, Cont.then]
-  | _ => simp only [Cfg.then]
+  | _ => simp [Cfg.then]
 
 /-- The `stepRet` function respects the `then k'` homomorphism. Note that this is an exact
 equality, not a simulation; the original and embedded machines move in lock-step until the
@@ -571,7 +575,7 @@ theorem stepRet_then {k k' : Cont} {v} : stepRet (k.then k') v = (stepRet k v).t
     · rw [← k_ih]
     · rw [← stepNormal_then]
       rfl
-  | _ => simp only [Cfg.then]
+  | _ => simp [Cfg.then]
 
 open StateTransition
 
@@ -697,7 +701,7 @@ theorem code_is_ok (c) : Code.Ok c := by
     simp only [Code.eval]
     cases v.headI <;> simp only [Nat.rec_zero, Part.bind_eq_bind] <;> [apply IHf; apply IHg]
   | fix f IHf => rw [cont_eval_fix IHf]
-  | _ => simp only [Code.eval, pure_bind]
+  | _ => simp [Code.eval]
 
 theorem stepNormal_eval (c v) : eval step (stepNormal c Cont.halt v) = Cfg.halt <$> c.eval v :=
   (code_is_ok c).zero

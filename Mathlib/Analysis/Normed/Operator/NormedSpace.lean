@@ -39,7 +39,7 @@ variable [NontrivialTopology E] [RingHomIsometric σ₁₂]
   f.toContinuousLinearMap.homothety_norm <| by simp
 
 @[simp] lemma nnNorm_toContinuousLinearMap (f : E →ₛₗᵢ[σ₁₂] F) : ‖f.toContinuousLinearMap‖₊ = 1 :=
-  Subtype.ext f.norm_toContinuousLinearMap
+  Nonneg.ext f.norm_toContinuousLinearMap
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_toContinuousLinearMap := nnNorm_toContinuousLinearMap
@@ -333,7 +333,7 @@ end ContinuousLinearEquiv
 
 end Normed
 
-/-- A bounded bilinear form `B` in a real normed space is *coercive*
+/-- A bounded bilinear form `B` in a real normed space is _coercive_
 if there is some positive constant C such that `C * ‖u‖ * ‖u‖ ≤ B u u`.
 -/
 def IsCoercive [SeminormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) : Prop :=

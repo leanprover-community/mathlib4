@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.SuccPred.Limit
 public import Mathlib.Order.UpperLower.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of direct systems, inverse systems, and cardinalities in specific inverse systems
 
@@ -194,8 +191,8 @@ def equivOfIsTop (m : ι) (hm : IsTop m) : DirectLimit F f ≃ F m where
   invFun x := ⟦⟨m, x⟩⟧
   left_inv z := by
     induction z using DirectLimit.induction with
-    | _ i x => simp only [lift_def, mk_apply]
-  right_inv := fun _ ↦ by simp only [lift_def, map_self']
+    | _ i x => simp
+  right_inv := fun _ ↦ by simp [map_self']
 
 section map
 

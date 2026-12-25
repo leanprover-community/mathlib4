@@ -163,14 +163,14 @@ to some value.
 
 Syntax examples:
 
-- `@[elementwise]`
-- `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
-- `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
+* `@[elementwise]`
+* `@[elementwise nosimp]` to not use `simp` on both sides of the generated lemma
+* `@[elementwise (attr := simp)]` to apply the `simp` attribute to both the generated lemma and
   the original lemma.
 
 Example application of `elementwise`:
 
-```lean
+```code lean
 @[elementwise]
 lemma some_lemma {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...) : f ≫ g = h := ...
@@ -178,7 +178,7 @@ lemma some_lemma {C : Type*} [Category* C]
 
 produces
 
-```lean
+```code lean
 lemma some_lemma_apply {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...)
     {CC : ...} {FC : ...} [...] [ConcreteCategory C FC] (x : ToType X) : g (f x) = h x := ...
@@ -228,7 +228,7 @@ produces a proof of equation `∀ (x : X), f x = g x`, but with compositions ful
 right associated and identities removed.
 
 A typical example is using `elementwise_of%` to dynamically generate rewrite lemmas:
-```lean
+```code lean
 example (M N K : MonCat) (f : M ⟶ N) (g : N ⟶ K) (h : M ⟶ K) (w : f ≫ g = h) (m : M) :
     g (f m) = h m := by rw [elementwise_of% w]
 ```
