@@ -149,7 +149,7 @@ is preserved under multiplication, then `motive` holds for all elements of the c
   `motive` holds for all elements of `s`, and is preserved under addition,
   then `motive` holds for all elements of the additive closure of `s`. -/]
 theorem closure_induction {motive : (x : M) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), motive x (subset_closure h))
+    (mem : ∀ x h, motive x (subset_closure h))
     (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
     {x} (hx : x ∈ closure s) : motive x hx :=
   let S : Subsemigroup M :=
@@ -161,7 +161,7 @@ theorem closure_induction {motive : (x : M) → x ∈ closure s → Prop}
 @[to_additive (attr := elab_as_elim) /-- An induction principle for additive closure membership for
   predicates with two arguments. -/]
 theorem closure_induction₂ {motive : (x y : M) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), motive x y (subset_closure hx) (subset_closure hy))
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
     (mul_left : ∀ x y z hx hy hz,
       motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
     (mul_right : ∀ x y z hx hy hz,

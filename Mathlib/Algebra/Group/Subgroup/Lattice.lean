@@ -382,7 +382,7 @@ only require showing `motive` is preserved by multiplication by elements in `k`.
       See also `AddSubgroup.closure_induction_left` and `AddSubgroup.closure_induction_left` for
       versions that only require showing `motive` is preserved by addition by elements in `k`. -/]
 theorem closure_induction {motive : (g : G) → g ∈ closure k → Prop}
-    (mem : ∀ x (hx : x ∈ k), motive x (subset_closure hx)) (one : motive 1 (one_mem _))
+    (mem : ∀ x hx, motive x (subset_closure hx)) (one : motive 1 (one_mem _))
     (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
     (inv : ∀ x hx, motive x hx → motive x⁻¹ (inv_mem hx)) {x} (hx : x ∈ closure k) : motive x hx :=
   let K : Subgroup G :=
@@ -397,7 +397,7 @@ theorem closure_induction {motive : (g : G) → g ∈ closure k → Prop}
       /-- An induction principle for additive closure membership, for
       predicates with two arguments. -/]
 theorem closure_induction₂ {motive : (x y : G) → x ∈ closure k → y ∈ closure k → Prop}
-    (mem : ∀ (x) (y) (hx : x ∈ k) (hy : y ∈ k), motive x y (subset_closure hx) (subset_closure hy))
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
     (one_left : ∀ x hx, motive 1 x (one_mem _) hx) (one_right : ∀ x hx, motive x 1 hx (one_mem _))
     (mul_left : ∀ x y z hx hy hz,
       motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)

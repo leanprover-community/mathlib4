@@ -161,7 +161,7 @@ then `motive` holds for all elements of the closure of `s`. -/
   elements of `s`, and is preserved under addition, then `motive` holds for all elements of the
   additive closure of `s`. -/]
 theorem closure_induction {s : Set M} {motive : (x : M) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), motive x (subset_closure h)) (one : motive 1 (one_mem _))
+    (mem : ∀ x h, motive x (subset_closure h)) (one : motive 1 (one_mem _))
     (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy)) {x}
     (hx : x ∈ closure s) : motive x hx :=
   let S : Submonoid M :=
@@ -174,7 +174,7 @@ theorem closure_induction {s : Set M} {motive : (x : M) → x ∈ closure s → 
 @[to_additive (attr := elab_as_elim)
   /-- An induction principle for additive closure membership for predicates with two arguments. -/]
 theorem closure_induction₂ {motive : (x y : M) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), motive x y (subset_closure hx) (subset_closure hy))
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
     (one_left : ∀ x hx, motive 1 x (one_mem _) hx) (one_right : ∀ x hx, motive x 1 hx (one_mem _))
     (mul_left : ∀ x y z hx hy hz,
       motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
