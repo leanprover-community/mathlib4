@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.UniqueProds.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Variations on non-zero divisors in `AddMonoidAlgebra`s
 

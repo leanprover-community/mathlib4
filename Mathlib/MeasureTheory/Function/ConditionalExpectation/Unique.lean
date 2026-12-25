@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniqueness of the conditional expectation
 

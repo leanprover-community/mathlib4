@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Tactic.BDSimp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed monoidal categories
 
@@ -405,9 +402,9 @@ lemma comp_eq (x y z : C) [Closed x] [Closed y] : comp x y z = curry (compTransp
 
 /-!
 The proofs of associativity and unitality use the following outline:
-  1. Take adjoint transpose on each side of the equality (`uncurry_injective`)
-  2. Do whatever rewrites/simps are necessary to apply `uncurry_curry`
-  3. Conclude with simp
+1. Take adjoint transpose on each side of the equality (`uncurry_injective`)
+2. Do whatever rewrites/simps are necessary to apply `uncurry_curry`
+3. Conclude with simp
 -/
 
 /-- Left unitality of the enriched structure -/
@@ -495,7 +492,7 @@ lemma curry'_id (X : C) [Closed X] : curry' (𝟙 X) = id X := by
 lemma whiskerLeft_curry'_ihom_ev_app {X Y : C} [Closed X] (f : X ⟶ Y) :
     X ◁ curry' f ≫ (ihom.ev X).app Y = (ρ_ _).hom ≫ f := by
   dsimp [curry']
-  simp only [whiskerLeft_curry_ihom_ev_app]
+  simp
 
 @[reassoc]
 lemma curry'_whiskerRight_comp {X Y Z : C} [Closed X] [Closed Y] (f : X ⟶ Y) :
@@ -521,7 +518,7 @@ lemma whiskerLeft_curry'_comp {X Y Z : C} [Closed X] [Closed Y] (f : Y ⟶ Z) :
 
 lemma curry'_ihom_map {X Y Z : C} [Closed X] (f : X ⟶ Y) (g : Y ⟶ Z) :
     curry' f ≫ (ihom X).map g = curry' (f ≫ g) := by
-  simp only [curry', ← curry_natural_right, Category.assoc]
+  simp [curry', ← curry_natural_right]
 
 lemma curry'_comp {X Y Z : C} [Closed X] [Closed Y] (f : X ⟶ Y) (g : Y ⟶ Z) :
     curry' (f ≫ g) = (λ_ (𝟙_ C)).inv ≫ (curry' f ⊗ₘ curry' g) ≫ comp X Y Z := by

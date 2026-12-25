@@ -14,9 +14,6 @@ public import Mathlib.Tactic.FinCases
 
 import Mathlib.Data.Finset.Lattice.Union
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Supremum independence
 
@@ -331,7 +328,7 @@ theorem sSupIndep_pair {a b : α} (hab : a ≠ b) :
     sSupIndep ({a, b} : Set α) ↔ Disjoint a b := by
   constructor
   · intro h
-    exact h.pairwiseDisjoint (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hab
+    exact h.pairwiseDisjoint (mem_insert_self _ _) (mem_insert_of_mem _ (mem_singleton_self _)) hab
   · rintro h c ((rfl : c = a) | (rfl : c = b))
     · convert h using 1
       simp [hab, sSup_singleton]
@@ -343,8 +340,8 @@ include hs in
 subset of the rest. -/
 theorem sSupIndep.disjoint_sSup {x : α} {y : Set α} (hx : x ∈ s) (hy : y ⊆ s) (hxy : x ∉ y) :
     Disjoint x (sSup y) := by
-  have := (hs.mono <| insert_subset_iff.mpr ⟨hx, hy⟩) (mem_insert x _)
-  rw [insert_sdiff_of_mem _ (mem_singleton _), sdiff_singleton_eq_self hxy] at this
+  have := (hs.mono <| insert_subset_iff.mpr ⟨hx, hy⟩) (mem_insert_self x _)
+  rw [insert_sdiff_of_mem _ (mem_singleton_self _), sdiff_singleton_eq_self hxy] at this
   exact this
 
 /-- An independent indexed family of elements in a complete lattice is one in which every element

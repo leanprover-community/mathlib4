@@ -5,11 +5,8 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Formal (multivariate) power series - Inverses
@@ -132,7 +129,7 @@ theorem invOfUnit_mul (φ : MvPowerSeries σ R) (u : Rˣ) (h : constantCoeff φ 
   rw [← mul_cancel_right_mem_nonZeroDivisors (r := φ.invOfUnit u), mul_assoc, one_mul,
     mul_invOfUnit _ _ h, mul_one]
   apply mem_nonZeroDivisors_of_constantCoeff
-  simp only [constantCoeff_invOfUnit, IsUnit.mem_nonZeroDivisors (Units.isUnit u⁻¹)]
+  simp [IsUnit.mem_nonZeroDivisors (Units.isUnit u⁻¹)]
 
 theorem isUnit_iff_constantCoeff {φ : MvPowerSeries σ R} :
     IsUnit φ ↔ IsUnit (constantCoeff φ) := by
@@ -156,6 +153,12 @@ instance [IsLocalRing R] : IsLocalRing (MvPowerSeries σ R) :=
     all_goals
       refine .of_mul_eq_one _ (mul_invOfUnit _ u ?_)
       simpa using h.symm
+
+lemma maximalIdeal_eq_comap_constantCoeff [IsLocalRing R] :
+    IsLocalRing.maximalIdeal (MvPowerSeries σ R) =
+      (IsLocalRing.maximalIdeal R).comap constantCoeff := by
+  ext
+  simp [isUnit_iff_constantCoeff]
 
 -- TODO(jmc): once adic topology lands, show that this is complete
 end CommRing

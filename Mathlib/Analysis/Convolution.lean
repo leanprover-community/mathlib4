@@ -11,9 +11,6 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convolution of functions
 
@@ -582,7 +579,11 @@ protected theorem _root_.HasCompactSupport.convolution [T2Space G] (hcf : HasCom
       ((support_convolution_subset_swap L).trans <| add_subset_add subset_closure subset_closure)
       (hcg.isCompact.add hcf).isClosed
 
-variable [BorelSpace G] [TopologicalSpace P]
+variable [TopologicalSpace P]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace G]
 
 /-- The convolution `f * g` is continuous if `f` is locally integrable and `g` is continuous and
 compactly supported. Version where `g` depends on an additional parameter in a subset `s` of
@@ -655,6 +656,10 @@ theorem _root_.HasCompactSupport.continuous_convolution_right (hcg : HasCompactS
   exact continuousOn_convolution_right_with_param_comp L
     (continuousOn_univ.2 continuous_id) hcg
     (fun p x _ hx => image_eq_zero_of_notMem_tsupport hx) hf this
+
+end OpensMeasurableSpace
+
+variable [BorelSpace G]
 
 /-- The convolution is continuous if one function is integrable and the other is bounded and
 continuous. -/
