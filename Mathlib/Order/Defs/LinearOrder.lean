@@ -80,6 +80,8 @@ class LinearOrder (α : Type*) extends PartialOrder α, Min α, Max α, Ord α w
 
 attribute [to_dual existing] LinearOrder.toMax
 
+to_dual_for LinearOrder.le_total := self.le_total b a
+
 variable [LinearOrder α] {a b c : α}
 
 attribute [instance_reducible, instance 900] LinearOrder.toDecidableLT

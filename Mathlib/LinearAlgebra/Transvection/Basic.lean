@@ -646,7 +646,6 @@ open IsBaseChange
   let S := MvPolynomial (Fin n ⊕ Fin n) ℤ
   let γ : S →+* R :=
     (MvPolynomial.aeval (Sum.elim (fun i ↦ f (b i)) (fun i ↦ b.coord i v))).toRingHom
-  have : IsDomain S := inferInstance
   let _ : Algebra S R := RingHom.toAlgebra γ
   let _ : Module S V := compHom V γ
   have _ : IsScalarTower S R V := IsScalarTower.of_compHom S R V
