@@ -210,7 +210,7 @@ theorem intCast_dvd (z : ℤ) (a : ℤ√d) : ↑z ∣ a ↔ z ∣ a.re ∧ z �
     use ⟨r, i⟩
     simp [QuadraticAlgebra.ext_iff, hr, hi]
 
-@[simp, norm_cast]
+@[norm_cast]
 theorem intCast_dvd_intCast (a b : ℤ) : (a : ℤ√d) ∣ b ↔ a ∣ b := by
   rw [intCast_dvd]
   simp
