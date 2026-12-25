@@ -23,16 +23,16 @@ In this file, we define the notion of quasi-finite algebras and prove basic prop
 
 ## Main definition and results
 
-- `Algebra.QuasiFinite`: The class of quasi-finite algebras.
+* `Algebra.QuasiFinite`: The class of quasi-finite algebras.
   We say that an `R`-algebra `S` is quasi-finite
   if `κ(p) ⊗[R] S` is finite-dimensional over `κ(p)` for all primes `p` of `R`.
-- `Algebra.QuasiFinite.finite_comap_preimage_singleton`:
+* `Algebra.QuasiFinite.finite_comap_preimage_singleton`:
   Quasi-finite algebras have finite fibers.
-- `Algebra.QuasiFinite.iff_of_isArtinianRing`:
+* `Algebra.QuasiFinite.iff_of_isArtinianRing`:
   Over an artinian ring, an algebra is quasi-finite iff it is module-finite.
-- `Algebra.QuasiFinite.iff_finite_comap_preimage_singleton`: For a finite-type `R`-algebra `S`,
+* `Algebra.QuasiFinite.iff_finite_comap_preimage_singleton`: For a finite-type `R`-algebra `S`,
   `S` is quasi-finite if and only if `Spec S → Spec R` has finite fibers.
-- `Algebra.QuasiFiniteAt`: If `S` is an `R`-algebra and `p` a prime of `S`,
+* `Algebra.QuasiFiniteAt`: If `S` is an `R`-algebra and `p` a prime of `S`,
   we say that `S` is `R`-quasi-finite at `p` if `Sₚ` is `R`-quasi-finite.
 -/
 
@@ -197,7 +197,7 @@ lemma trans [QuasiFinite R S] [QuasiFinite S T] : QuasiFinite R T := by
 omit [Algebra S T] in
 lemma of_surjective_algHom [QuasiFinite R S] (f : S →ₐ[R] T) (hf : Function.Surjective f) :
     QuasiFinite R T :=
-  let := f.toRingHom.toAlgebra
+  let := f.toAlgebra
   let := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite S T := .of_surjective (Algebra.linearMap _ _) hf
   trans R S T
@@ -393,7 +393,7 @@ lemma QuasiFiniteAt.baseChange (p : Ideal S) [p.IsPrime] [QuasiFiniteAt R p]
 omit [Algebra S T] in
 lemma QuasiFiniteAt.of_surjectiveOnStalks (p : Ideal S) [p.IsPrime] [QuasiFiniteAt R p]
     (f : S →ₐ[R] T) (hf : f.SurjectiveOnStalks) (q : Ideal T) [q.IsPrime]
-    (hq : p = q.comap f.toRingHom) :
+    (hq : p = q.comap f) :
     QuasiFiniteAt R q := by
   subst hq
   refine .of_surjective_algHom

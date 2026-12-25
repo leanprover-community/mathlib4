@@ -943,11 +943,11 @@ theorem exists_affineIndependent (s : Set P) :
     apply AffineSubspace.ext_of_direction_eq
     · have : Submodule.span k b = Submodule.span k (insert 0 b) := by simp
       simp only [direction_affineSpan, ← hb₂, Equiv.coe_vaddConst, Set.singleton_union,
-        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert p _), this]
+        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert_self p _), this]
       simp [← Set.image_comp]
     · use p
       simp only [Equiv.coe_vaddConst, Set.singleton_union, Set.mem_inter_iff]
-      exact ⟨mem_affineSpan k (Set.mem_insert p _), mem_affineSpan k hp⟩
+      exact ⟨mem_affineSpan k (Set.mem_insert_self p _), mem_affineSpan k hp⟩
 
 theorem exists_affineIndepOn (s : Set P) :
     ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t :=
@@ -989,7 +989,7 @@ theorem AffineIndepOn.notMem_affineSpan_iff {s : Set ι} {x : ι} {p : ι → P}
 
 theorem affineIndepOn_pair_iff {p : ι → P} {i j : ι} (hij : i ≠ j) :
     AffineIndepOn k p {i, j} ↔ p i ≠ p j := by
-  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert i _), ne_comm,
+  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert_self i _), ne_comm,
     Set.insert_sdiff_self_of_notMem (by simpa), linearIndepOn_singleton_iff, vsub_ne_zero]
 
 /-- Two points are affinely independent (as a set, so this is trivial when they are equal). -/
