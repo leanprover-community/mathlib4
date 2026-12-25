@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.Arrow
 public import Mathlib.Order.CompleteBooleanAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of morphisms
 
@@ -66,7 +63,7 @@ lemma ext (W W' : MorphismProperty C) (h : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f 
 
 @[simp]
 lemma top_apply {X Y : C} (f : X ⟶ Y) : (⊤ : MorphismProperty C) f := by
-  simp only [top_eq]
+  simp [top_eq]
 
 lemma of_eq_top {P : MorphismProperty C} (h : P = ⊤) {X Y : C} (f : X ⟶ Y) : P f := by
   simp [h]

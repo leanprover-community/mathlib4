@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.Perm.Support.Finset.Card
 
 import Mathlib.Logic.Equiv.Fintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Permutations on `Fintype`s
 
@@ -272,7 +269,7 @@ lemma supportFinset_closure_subset_union (S : Set (Perm α)) :
     refine (Finset.coe_subset.mpr (supportFinset_mul_subset a b)).trans ?_
     rw [Finset.coe_union, Set.union_subset_iff]
     exact ⟨hc, hd⟩
-  · simp only [supportFinset_inv, imp_self, implies_true]
+  · simp
 
 @[deprecated (since := "2026-11-16")] alias support_closure_subset_union :=
     supportFinset_closure_subset_union

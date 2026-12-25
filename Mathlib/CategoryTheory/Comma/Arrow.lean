@@ -1,14 +1,11 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Comma.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The category of arrows
@@ -260,11 +257,11 @@ theorem inv_left [IsIso sq] : (inv sq).left = inv sq.left :=
 
 @[to_dual none]
 theorem left_hom_inv_right [IsIso sq] : sq.left ≫ g.hom ≫ inv sq.right = f.hom := by
-  simp only [← Category.assoc, IsIso.comp_inv_eq, w]
+  simp
 
 @[to_dual none]
 theorem inv_left_hom_right [IsIso sq] : inv sq.left ≫ f.hom ≫ sq.right = g.hom := by
-  simp only [w, IsIso.inv_comp_eq]
+  simp
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[to_dual epi_right]

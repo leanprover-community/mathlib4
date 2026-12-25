@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Localization.Integer
 
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Numerator and denominator in a localization
 
@@ -118,7 +115,7 @@ theorem isUnit_den_iff (x : K) : IsUnit (den A x : A) ↔ IsLocalization.IsInteg
     apply_fun algebraMap A K
     · simp only [map_mul, h]
       rw [mul_comm, ← div_eq_iff]
-      · simp only [mk'_num_den']
+      · simp
       simp
     exact FaithfulSMul.algebraMap_injective A K
 

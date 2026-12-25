@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.MemPartition
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Order.Filter.CountableSeparatingOn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countably generated measurable spaces
 
@@ -77,11 +74,11 @@ lemma generateFrom_countableGeneratingSet [m : MeasurableSpace α] [h : Countabl
   (generateFrom_insert_empty _).trans h.isCountablyGenerated.choose_spec.2.symm
 
 lemma empty_mem_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
-    ∅ ∈ countableGeneratingSet α := mem_insert _ _
+    ∅ ∈ countableGeneratingSet α := mem_insert_self _ _
 
 lemma nonempty_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
     Set.Nonempty (countableGeneratingSet α) :=
-  ⟨∅, mem_insert _ _⟩
+  ⟨∅, mem_insert_self _ _⟩
 
 lemma measurableSet_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α]
     {s : Set α} (hs : s ∈ countableGeneratingSet α) :
@@ -517,7 +514,7 @@ lemma measurableSet_generateFrom_memPartition_iff (t : ℕ → Set α) (n : ℕ)
       refine ⟨(⋃ n, (S n : Set (Set α))).toFinset, ?_, ?_⟩
       · simp only [coe_toFinset, iUnion_subset_iff]
         exact hS_subset
-      · simp only [coe_toFinset, sUnion_iUnion, hS_eq]
+      · simp [sUnion_iUnion, hS_eq]
   · rw [hS_eq, sUnion_eq_biUnion]
     refine MeasurableSet.biUnion ?_ (fun t ht ↦ ?_)
     · exact S.countable_toSet

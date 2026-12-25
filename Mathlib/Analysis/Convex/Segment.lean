@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Segments in vector spaces
 
@@ -367,7 +364,7 @@ theorem left_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
     rw [hx, ← add_smul, hab, one_smul]
   · rintro rfl
     rw [openSegment_same]
-    exact mem_singleton _
+    exact mem_singleton_self _
 
 @[simp]
 theorem right_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness notions on CW complexes
 
@@ -286,7 +283,7 @@ def CWComplex.mkFinite.{u} {X : Type u} [TopologicalSpace X] (C : Set X)
   (continuousOn := continuousOn)
   (continuousOn_symm := continuousOn_symm)
   (pairwiseDisjoint' := pairwiseDisjoint')
-  (disjointBase' := by simp only [disjoint_empty, implies_true])
+  (disjointBase' := by simp)
   (mapsTo := by simpa only [empty_union])
   (isClosedBase := isClosed_empty)
   (union' := by simpa only [empty_union])).toCWComplex

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Submonoid.Support
 public import Mathlib.Algebra.Ring.SumsOfSquares
 
 import Mathlib.RingTheory.Nilpotent.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Formally real rings
@@ -130,7 +127,8 @@ alias of_eq_zero_of_eq_zero_of_mul_self_add := of_eq_zero_of_mul_self_add
 
 instance [Ring R] [LinearOrder R] [IsStrictOrderedRing R] : IsFormallyReal R :=
   of_eq_zero_of_mul_self_of_eq_zero_of_add mul_self_eq_zero.mp <|
-    fun hs₁ hs₂ h ↦ ((add_eq_zero_iff_of_nonneg (IsSumSq.nonneg hs₁) (IsSumSq.nonneg hs₂)).mp h).1
+    fun hs₁ hs₂ h ↦ ((add_eq_zero_iff_of_nonneg_left (IsSumSq.nonneg hs₁)
+      (IsSumSq.nonneg hs₂)).mp h).1
 
 instance [Ring R] [IsFormallyReal R] : IsReduced R := by
   rw [isReduced_iff_pow_one_lt 2 (by lia)]

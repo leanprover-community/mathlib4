@@ -13,17 +13,14 @@ public import Mathlib.GroupTheory.Complement
 
 import Mathlib.Data.Nat.Choose.Dvd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Cyclicity of the units of `ZMod n`
 
 `ZMod.isCyclic_units_iff` : `(ZMod n)ˣ` is cyclic iff
 one of the following mutually exclusive cases happens:
-  * `n = 0` (then `ZMod 0 ≃+* ℤ` and the group of units is cyclic of order 2);
-  * `n = 1`, `2` or `4`
-  * `n` is a power `p ^ e` of an odd prime number, or twice such a power
-    (with `1 ≤ e`).
+* `n = 0` (then `ZMod 0 ≃+* ℤ` and the group of units is cyclic of order 2);
+* `n = 1`, `2` or `4`
+* `n` is a power `p ^ e` of an odd prime number, or twice such a power
+  (with `1 ≤ e`).
 
 The individual cases are proved by `inferInstance` and are
 also directly provided by :
@@ -211,7 +208,7 @@ theorem isCyclic_units_of_prime_pow (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (n 
   have ha : IsUnit a := by
     rw [ha_def, ← Nat.cast_one (R := ZMod _), ← Nat.cast_add, ZMod.isUnit_iff_coprime]
     apply Nat.Coprime.pow_right
-    simp only [Nat.coprime_add_self_left, Nat.coprime_one_left_eq_true]
+    simp
   have ha' : orderOf ha.unit = p ^ n := by
     rw [← orderOf_injective _ Units.coeHom_injective ha.unit, Units.coeHom_apply, IsUnit.unit_spec]
     exact orderOf_one_add_prime hp hp2 n

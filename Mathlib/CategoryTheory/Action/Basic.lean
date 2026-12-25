@@ -15,9 +15,6 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Action V G`, the category of actions of a monoid `G` inside some category `V`.
 
@@ -114,7 +111,7 @@ def comp {M N K : Action V G} (p : Action.Hom M N) (q : Action.Hom N K) : Action
   hom := p.hom ≫ q.hom
   comm := by
     intro g
-    simp_all only [comm_assoc, comm, Category.assoc]
+    simp
 
 end Hom
 
@@ -322,8 +319,8 @@ def actionPUnitEquivalence : Action V PUnit ≌ V where
       map := fun f => ⟨f, fun ⟨⟩ => by simp⟩ }
   unitIso :=
     NatIso.ofComponents fun X => mkIso (Iso.refl _) fun ⟨⟩ => by
-      simp only [Functor.id_obj, MonoidHom.one_apply, End.one_asHom, Functor.comp_obj,
-        forget_obj, Iso.refl_hom, Category.comp_id]
+      simp only [Functor.id_obj, Functor.comp_obj, forget_obj, Iso.refl_hom, Category.comp_id,
+        one_apply, End.one_asHom]
       exact congr($(ρ_one X).asHom)
   counitIso := NatIso.ofComponents fun _ => Iso.refl _
 
@@ -426,8 +423,8 @@ def mapAction (F : V ⥤ W) (G : Type*) [Monoid G] : Action V G ⥤ Action W G w
   map f :=
     { hom := F.map f.hom
       comm := fun g => by dsimp; rw [← F.map_comp, f.comm, F.map_comp] }
-  map_id M := by ext; simp only [Action.id_hom, F.map_id]
-  map_comp f g := by ext; simp only [Action.comp_hom, F.map_comp]
+  map_id M := by ext; simp [F.map_id]
+  map_comp f g := by ext; simp [F.map_comp]
 
 instance (F : V ⥤ W) (G : Type*) [Monoid G] [F.Faithful] : (F.mapAction G).Faithful where
   map_injective eq := by

@@ -16,9 +16,6 @@ public import Mathlib.Data.List.Rotate
 import Mathlib.Data.List.Dedup
 import Mathlib.Data.List.Flatten
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums and products from lists
 

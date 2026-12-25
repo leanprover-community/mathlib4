@@ -38,7 +38,7 @@ variable [Module F K] [Module K A] [Module F A] [IsScalarTower F K A]
 variable [StrongRankCondition F] [StrongRankCondition K] [Module.Free F K] [Module.Free K A]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 The universe polymorphic version of `rank_mul_rank` below.
 
@@ -54,7 +54,7 @@ theorem lift_rank_mul_lift_rank :
     lift_lift, lift_lift, lift_umax.{v, w}]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 This is a simpler version of `lift_rank_mul_lift_rank` with `K` and `A` in the same universe.
 
@@ -67,7 +67,7 @@ theorem rank_mul_rank (A : Type v) [AddCommMonoid A]
   convert lift_rank_mul_lift_rank F K A <;> rw [lift_id]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 For non-free modules over domains, there are the following variants:
 
@@ -248,7 +248,7 @@ alias LinearEquiv.nonempty_equiv_iff_rank_eq := Module.nonempty_linearEquiv_iff_
 theorem FiniteDimensional.nonempty_linearEquiv_of_finrank_eq
     [Module.Finite R M] [Module.Finite R M'] (cond : finrank R M = finrank R M') :
     Nonempty (M ≃ₗ[R] M') :=
-  nonempty_linearEquiv_of_lift_rank_eq <| by simp only [← finrank_eq_rank, cond, lift_natCast]
+  nonempty_linearEquiv_of_lift_rank_eq <| by simp [← finrank_eq_rank, cond]
 
 /-- Two finite and free modules are isomorphic if and only if they have the same (finite) rank. -/
 theorem FiniteDimensional.nonempty_linearEquiv_iff_finrank_eq [Module.Finite R M]

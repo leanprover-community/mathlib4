@@ -8,13 +8,9 @@ module
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.GroupTheory.GroupAction.Blocks
 
-import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Order.Setoid.Partition.Card
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Primitive actions
@@ -385,7 +381,7 @@ theorem exists_mem_smul_and_notMem_smul [IsPreprimitive G X]
   rcases isTrivialBlock_of_isBlock (G := G) (IsBlock.of_subset a hfA) with hyp | hyp
   · -- B.subsingleton
     apply Set.Subsingleton.eq_singleton_of_mem hyp
-    rw [Set.mem_iInter]; intro g; simp only [Set.mem_iInter, imp_self]
+    rw [Set.mem_iInter]; intro g; simp
   · -- B = Set.univ: contradiction
     change B = Set.univ at hyp
     exfalso; apply hA'
