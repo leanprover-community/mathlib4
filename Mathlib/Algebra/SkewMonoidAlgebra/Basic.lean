@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skew Monoid Algebras
 
@@ -955,7 +952,6 @@ theorem coeff_mul_single_of_not_exists_mul (r : k) {g g' : G} (x : SkewMonoidAlg
 theorem coeff_single_mul_aux (f : SkewMonoidAlgebra k G) {r : k} {x y z : G}
     (H : ∀ a, x * a = y ↔ a = z) : (single x r * f).coeff y = r * x • f.coeff z := by
   classical
-  have : (f.coeff.sum fun a b ↦ ite (x * a = y) (0 * x • b) 0) = 0 := by simp
   calc
     (single x r * f).coeff y =
         f.coeff.sum fun a b ↦ ite (x * a = y) (r * x • b) 0 := by simp [coeff_mul]

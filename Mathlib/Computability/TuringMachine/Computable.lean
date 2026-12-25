@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Computability.Encoding
 public import Mathlib.Computability.TuringMachine.StackTuringMachine
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Computable functions
 
@@ -222,7 +219,7 @@ def idComputableInPolyTime {α αΓ : Type} [Fintype αΓ] (ea : α → List α�
   outputsFun _ :=
     { steps := 1
       evals_in_steps := rfl
-      steps_le_m := by simp only [Polynomial.eval_one, le_refl] }
+      steps_le_m := by simp }
 
 instance inhabitedTM2ComputableInPolyTime :
     Inhabited (TM2ComputableInPolyTime encodeBool encodeBool id) :=

@@ -5,12 +5,8 @@ Authors: Kenny Lau, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Ring.Action.Group
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Isomorphisms of `R`-algebras
@@ -40,7 +36,10 @@ for an `Algebra` structure on the types, thereby allowing this to pertain to non
 as well.
 In certain contexts where the `Algebra` structure is avaiable it is easier to define an `AlgEquiv`
 by providing the `AlgHom.commutes'` field. For this reason a convenience constructor
-`AlgEquiv.ofCommutes` is provided to the user. -/
+`AlgEquiv.ofCommutes` is provided to the user.
+
+To obtain a `RingHom` out of an `AlgEquiv` `e`, the `simp` normal form is
+`e.toRingEquiv.toRingHom`. -/
 structure AlgEquiv (R : Type u) (A : Type v) (B : Type w) [Add A] [Add B]
     [Mul A] [Mul B] [SMul R A] [SMul R B]
     extends A ≃ B, A ≃+ B, A ≃* B, A ≃+* B where
@@ -196,10 +195,14 @@ instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ ≃+* A₂) where coe := toRingEqu
 theorem coe_toEquiv : ((e : A₁ ≃ A₂) : A₁ → A₂) = e :=
   rfl
 
+-- TODO: this should be removed
 @[simp]
-lemma toRingEquiv_toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
-    [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) : ((e : A₁ ≃+* A₂) : A₁ →+* A₂) = e :=
+lemma ringHomOfClass_ringEquivOfClass {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A₁]
+    [NonAssocSemiring A₂] [Module R A₁] [Module R A₂] (e : A₁ ≃ₐ[R] A₂) :
+    RingHom.ofClass (RingEquiv.ofClass e) = .ofClass e :=
   rfl
+
+@[deprecated (since := "2026-12-14")] alias toRingEquiv_toRingHom := ringHomOfClass_ringEquivOfClass
 
 theorem coe_toRingEquiv : ((e : A₁ ≃+* A₂) : A₁ → A₂) = e := rfl
 
@@ -231,7 +234,6 @@ lemma toRingEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
 /-- Interpret an algebra equivalence as an algebra homomorphism.
 
 This definition is included for symmetry with the other `to*Hom` projections.
-The `simp` normal form is to use the coercion of the `AlgHomClass.coeTC` instance.
 -/
 @[coe]
 def toAlgHom : A₁ →ₐ[R] A₂ :=
@@ -252,11 +254,11 @@ theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A�
   fun _ _ h => ext <| AlgHom.congr_fun h
 
 @[simp, norm_cast]
-lemma toAlgHom_toRingHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = e :=
+lemma toRingHom_toAlgHom : e.toAlgHom.toRingHom = e.toRingEquiv.toRingHom :=
   rfl
 
-/-- The two paths coercion can take to a `RingHom` are equivalent -/
-theorem toRingHom_toAlgHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = ((e : A₁ ≃+* A₂) : A₁ →+* A₂) :=
+@[deprecated toRingHom_toAlgHom +typeChanged (since := "2026-12-09")]
+lemma toAlgHom_toRingHom : RingHom.ofClass (AlgHom.ofClass e) = .ofClass e :=
   rfl
 
 end Algebra
@@ -288,8 +290,12 @@ instance : Inhabited (A₁ ≃ₐ[R] A₁) :=
 
 @[simp, norm_cast] lemma refl_toAlgHom {A₁ : Type*} [CommSemiring R] [Semiring A₁]
     [Algebra R A₁] : (refl : A₁ ≃ₐ[R] A₁) = AlgHom.id R A₁ := rfl
-@[simp, norm_cast] lemma refl_toRingHom {A₁ : Type*} [Semiring R] [NonAssocSemiring A₁]
-    [Module R A₁] : (refl : A₁ ≃ₐ[R] A₁) = RingHom.id A₁ := rfl
+@[simp, norm_cast] lemma toRingHom_refl {A₁ : Type*} [Semiring R] [NonAssocSemiring A₁]
+    [Module R A₁] : (refl : A₁ ≃ₐ[R] A₁).toRingHom = RingHom.id A₁ := rfl
+
+@[deprecated toRingHom_refl +typeChanged (since := "2026-12-09")]
+lemma refl_toRingHom {A₁ : Type*} [Semiring R] [NonAssocSemiring A₁]
+    [Module R A₁] : RingHom.ofClass (refl : A₁ ≃ₐ[R] A₁) = RingHom.id A₁ := rfl
 
 @[simp]
 theorem coe_refl : ⇑(refl : A₁ ≃ₐ[R] A₁) = id :=
@@ -456,7 +462,7 @@ theorem symm_trans_apply (e₁ : A₁ ≃ₐ[R] A₂) (e₂ : A₂ ≃ₐ[R] A�
 lemma toRingHom_trans {A₁ A₂ A₃ : Type*} [Semiring R] [NonAssocSemiring A₁] [NonAssocSemiring A₂]
     [NonAssocSemiring A₃] [Module R A₁] [Module R A₂] [Module R A₃]
     (e₁ : A₁ ≃ₐ[R] A₂) (e₂ : A₂ ≃ₐ[R] A₃) :
-    (e₁.trans e₂ : A₁ →+* A₃) = RingHom.comp e₂ (e₁ : A₁ →+* A₂) := rfl
+    (e₁.trans e₂).toRingHom = e₂.toRingHom.comp e₁.toRingHom := rfl
 
 end trans
 
@@ -486,10 +492,10 @@ def arrowCongr (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂') : (A�
   invFun f := (e₂.symm.toAlgHom.comp f).comp e₁.toAlgHom
   left_inv f := by
     simp only [AlgHom.comp_assoc, symm_comp]
-    simp only [← AlgHom.comp_assoc, symm_comp, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
   right_inv f := by
     simp only [AlgHom.comp_assoc, comp_symm]
-    simp only [← AlgHom.comp_assoc, comp_symm, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
 
 theorem arrowCongr_comp (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂')
     (e₃ : A₃ ≃ₐ[R] A₃') (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₃) :
@@ -626,12 +632,65 @@ theorem trans_toLinearMap (f : A₁ ≃ₐ[R] A₂) (g : A₂ ≃ₐ[R] A₃) :
 
 end toLinearEquiv
 
+section toNonUnitalAlgHom
+
+variable {A₁ A₂ A₃ : Type*} [Monoid R]
+variable [NonUnitalNonAssocSemiring A₁] [DistribMulAction R A₁]
+variable [NonUnitalNonAssocSemiring A₂] [DistribMulAction R A₂]
+variable [NonUnitalNonAssocSemiring A₃] [DistribMulAction R A₃]
+
+/-- Reinterpret an algebra equivalence as a non-unital algebra homomorphism. -/
+@[simps apply, coe]
+def toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : A₁ →ₙₐ[R] A₂ :=
+  { e with
+    toFun := e
+    map_zero' := map_zero e }
+
+instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ →ₙₐ[R] A₂) := ⟨toNonUnitalAlgHom⟩
+
+@[simp]
+theorem coe_toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : ⇑e.toNonUnitalAlgHom = e :=
+  rfl
+
+@[simp]
+theorem toNonUnitalAlgHom_refl : (refl : A₁ ≃ₐ[R] A₁).toNonUnitalAlgHom = .id R A₁ :=
+  rfl
+
+@[simp]
+theorem toNonUnitalAlgHom_trans (e₁ : A₁ ≃ₐ[R] A₂) (e₂ : A₂ ≃ₐ[R] A₃) :
+    (e₁.trans e₂).toNonUnitalAlgHom = e₂.toNonUnitalAlgHom.comp e₁.toNonUnitalAlgHom :=
+  rfl
+
+theorem toNonUnitalAlgHom_injective :
+    Function.Injective (toNonUnitalAlgHom : (A₁ ≃ₐ[R] A₂) → A₁ →ₙₐ[R] A₂) :=
+  fun _ _ h ↦ ext fun x ↦ congr($h x)
+
+@[simp]
+theorem toNonUnitalAlgHom_inj {e₁ e₂ : A₁ ≃ₐ[R] A₂} :
+    e₁.toNonUnitalAlgHom = e₂.toNonUnitalAlgHom ↔ e₁ = e₂ :=
+  toNonUnitalAlgHom_injective.eq_iff
+
+theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) :
+    e.toNonUnitalAlgHom = .ofClass e :=
+  rfl
+
+end toNonUnitalAlgHom
+
 section algHom_linearMap_ofBijective
 variable {A₁ A₂ : Type*} [CommSemiring R] [Semiring A₁] [Semiring A₂]
 variable [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂)
 
 @[simp]
 lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap := rfl
+
+@[simp]
+theorem toLinearMap_toNonUnitalAlgHom :
+    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
+  rfl
+
+@[simp]
+theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
+  rfl
 
 theorem toLinearMap_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     (ofAlgHom f g h₁ h₂).toLinearMap = f.toLinearMap :=
@@ -652,7 +711,7 @@ theorem toLinearMap_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁)
 /-- Promotes a bijective algebra homomorphism to an algebra equivalence. -/
 @[simps! toEquiv]
 noncomputable def ofBijective (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective f) : A₁ ≃ₐ[R] A₂ :=
-  { RingEquiv.ofBijective (f : A₁ →+* A₂) hf, f with
+  { RingEquiv.ofBijective f.toRingHom hf, f with
     map_smul' := by simp [RingEquiv.ofBijective] }
 
 @[simp]
@@ -763,7 +822,7 @@ def autCongr (ϕ : A₁ ≃ₐ[R] A₂) : (A₁ ≃ₐ[R] A₁) ≃* A₂ ≃ₐ
   invFun ψ := ϕ.trans (ψ.trans ϕ.symm)
   map_mul' ψ χ := by
     ext
-    simp only [mul_apply, trans_apply, symm_apply_apply]
+    simp
 
 @[simp]
 theorem autCongr_refl : autCongr AlgEquiv.refl = MulEquiv.refl (A₁ ≃ₐ[R] A₁) := rfl
@@ -903,7 +962,7 @@ lemma coe_toNatAlgEquiv [Semiring R] [Semiring S] (f : R ≃+* S) :
     ⇑f.toNatAlgEquiv = ⇑f := rfl
 
 lemma toAlgHom_toNatAlgEquiv [Semiring R] [Semiring S] (f : R ≃+* S) :
-    f.toNatAlgEquiv.toAlgHom = (f : R →+* S).toNatAlgHom := rfl
+    f.toNatAlgEquiv.toAlgHom = f.toRingHom.toNatAlgHom := rfl
 
 @[simp]
 lemma symm_toNatAlgEquiv [Semiring R] [Semiring S] (f : R ≃+* S) :
@@ -931,7 +990,7 @@ lemma coe_toIntAlgEquiv [Ring R] [Ring S] (f : R ≃+* S) :
     ⇑f.toIntAlgEquiv = ⇑f := rfl
 
 lemma toAlgHom_toIntAlgEquiv [Ring R] [Ring S] (f : R ≃+* S) :
-    f.toIntAlgEquiv.toAlgHom = (f : R →+* S).toIntAlgHom := rfl
+    f.toIntAlgEquiv.toAlgHom = f.toRingHom.toIntAlgHom := rfl
 
 @[simp]
 lemma symm_toIntAlgEquiv [Ring R] [Ring S] (f : R ≃+* S) :

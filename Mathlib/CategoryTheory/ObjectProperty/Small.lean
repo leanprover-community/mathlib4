@@ -6,12 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.EssentiallySmall
-public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Smallness of a property of objects
