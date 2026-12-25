@@ -263,7 +263,7 @@ section Algebra
 variable [CommRing K] [IsDomain K]
 
 lemma transcendental_X : Transcendental K (X : K⟮X⟯) := by
-  rw [← RatFunc.algebraMap_X, transcendental_algebraMap_iff (algebraMap_injective K)]
+  rw [← RatFunc.algebraMap_X, transcendental_algebraMap_iff]
   exact Polynomial.transcendental_X K
 
 instance transcendental : Algebra.Transcendental K K⟮X⟯ := ⟨X, transcendental_X⟩

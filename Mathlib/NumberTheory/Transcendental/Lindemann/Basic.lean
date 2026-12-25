@@ -228,9 +228,9 @@ theorem algebraicIndependent_exp (u : ι → integralClosure ℚ ℂ) (hu : Line
 theorem transcendental_exp {a : ℂ} (a0 : a ≠ 0) (ha : IsAlgebraic ℤ a) :
     Transcendental ℤ (exp a) := by
   intro h
-  let expa : integralClosure ℚ ℂ := ⟨_, (h.extendScalars (algebraMap ℤ ℚ).injective_int).isIntegral⟩
+  let expa : integralClosure ℚ ℂ := ⟨_, (h.extendScalars ℚ).isIntegral⟩
   have hli := linearIndependent_exp ![a, 0]
-    (by simp [ha.extendScalars (algebraMap ℤ ℚ).injective_int, isAlgebraic_zero])
+    (by simp [ha.extendScalars ℚ, isAlgebraic_zero])
     (by simpa [Subtype.ext_iff])
   have := Fintype.linearIndependent_iff.mp hli ![1, -expa] (by simp [expa, Algebra.smul_def])
   simp at this

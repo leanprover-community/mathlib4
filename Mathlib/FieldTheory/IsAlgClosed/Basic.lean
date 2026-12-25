@@ -468,8 +468,8 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
   haveI : IsScalarTower R S L := .of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower S R L := .of_algebraMap_eq (by simp [RingHom.algebraMap_toAlgebra])
   have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hSR.symm.injective
-  have : Algebra.IsAlgebraic R L := (IsAlgClosure.isAlgebraic.extendScalars
-    (show Function.Injective (algebraMap S R) from hSR.injective))
+  have : FaithfulSMul S R := (faithfulSMul_iff_algebraMap_injective S R).mpr hSR.injective
+  have : Algebra.IsAlgebraic R L := (IsAlgClosure.isAlgebraic.extendScalars S)
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
   simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]

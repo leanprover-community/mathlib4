@@ -94,7 +94,7 @@ theorem isAlgebraic_cos_rat_mul_pi (q : ℚ) : IsAlgebraic ℤ <| cos <| q * π 
 
 /-- `tan(q * π)` for `q : ℚ` is algebraic over `ℤ`, using the real `tan` function. -/
 theorem isAlgebraic_tan_rat_mul_pi (q : ℚ) : IsAlgebraic ℤ <| tan <| q * π :=
-  isAlgebraic_algebraMap_iff (A := ℂ) RCLike.ofReal_injective |>.mp <| by
+  isAlgebraic_algebraMap_iff (A := ℂ) |>.mp <| by
     simp [Complex.isAlgebraic_tan_rat_mul_pi]
 
 end Real

@@ -175,7 +175,7 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
 
 end Chain
 
-theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
+theorem nonempty_algHom_of_exist_lifts_finset [Algebra.IsAlgebraic F E]
     (h : ∀ S : Finset E, ∃ σ : Lifts F E K, (S : Set E) ⊆ σ.carrier) :
     Nonempty (E →ₐ[F] K) := by
   have : (⊥ : Lifts F E K).IsExtendible := fun S ↦ have ⟨σ, hσ⟩ := h S; ⟨σ, bot_le, hσ⟩

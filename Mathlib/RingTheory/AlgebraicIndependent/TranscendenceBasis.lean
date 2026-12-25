@@ -143,10 +143,11 @@ lemma IsTranscendenceBasis.algebraMap_comp
   set Rx := adjoin R (range x)
   let e := Rx.equivMapOfInjective f (FaithfulSMul.algebraMap_injective S A)
   let := e.toRingHom.toAlgebra
+  have := (faithfulSMul_iff_algebraMap_injective _ _).mpr e.injective
   have : IsScalarTower Rx (Rx.map f) A := .of_algebraMap_eq fun x ↦ rfl
   have : Algebra.IsAlgebraic Rx S := hx.isAlgebraic
   have : Algebra.IsAlgebraic Rx A := .trans _ S _
-  exact .extendScalars e.injective
+  exact .extendScalars Rx
 
 lemma IsTranscendenceBasis.isAlgebraic_iff [IsDomain S] [NoZeroDivisors A]
     {ι : Type*} {v : ι → A} (hv : IsTranscendenceBasis R v) :
@@ -159,10 +160,11 @@ lemma IsTranscendenceBasis.isAlgebraic_iff [IsDomain S] [NoZeroDivisors A]
   have le : Rv ≤ Sv.restrictScalars R := by
     rw [Subalgebra.restrictScalars_adjoin]; exact le_sup_right
   let : Algebra Rv Sv := (Subalgebra.inclusion le).toAlgebra
+  have := (faithfulSMul_iff_algebraMap_injective Rv Sv).mpr (Subalgebra.inclusion_injective le)
   have : IsScalarTower Rv Sv A := .of_algebraMap_eq fun x ↦ rfl
   have := (algebraMap R S).domain_nontrivial
   have := hv.isAlgebraic
-  have : Algebra.IsAlgebraic Sv A := .extendScalars (Subalgebra.inclusion_injective le)
+  have : Algebra.IsAlgebraic Sv A := .extendScalars Rv
   exact .trans _ Sv _
 
 variable (ι R)
@@ -210,10 +212,11 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
   have : IsScalarTower Rxy Sy A := .of_algebraMap_eq fun ⟨a, _⟩ ↦ show a = _ from rfl
   have : IsScalarTower Rx Rxy Sy := .of_algebraMap_eq fun ⟨a, _⟩ ↦ Subtype.ext rfl
   have : Algebra.IsAlgebraic Rxy Sy := by
-    refine ⟨fun ⟨a, ha⟩ ↦ adjoin_induction ?_ (fun _ ↦ .extendScalars (R := Rx) ?_ ?_)
+    have := (faithfulSMul_iff_algebraMap_injective Rx Rxy).mpr
+      fun _ _ ↦ (Subtype.ext <| hy.1.algebraMap_injective <| Subtype.ext_iff.mp ·)
+    refine ⟨fun ⟨a, ha⟩ ↦ adjoin_induction ?_ (fun _ ↦ .extendScalars (R := Rx) _ ?_)
       (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) ha⟩
     · rintro _ ⟨i, rfl⟩; exact isAlgebraic_algebraMap (⟨y i, subset_adjoin ⟨i, rfl⟩⟩ : Rxy)
-    · exact fun _ _ ↦ (Subtype.ext <| hy.1.algebraMap_injective <| Subtype.ext_iff.mp ·)
     · exact (hx.isAlgebraic.isAlgebraic _).algHom (IsScalarTower.toAlgHom Rx S Sy)
   exact .trans _ Sy _
 
@@ -241,9 +244,11 @@ theorem IsTranscendenceBasis.isAlgebraic_field {F E : Type*} {x : ι → E}
   set S := range x
   let : Algebra (adjoin F S) (IntermediateField.adjoin F S) :=
     (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toAlgebra
+  have := (faithfulSMul_iff_algebraMap_injective _ _).mpr
+    (Subalgebra.inclusion_injective (IntermediateField.algebra_adjoin_le_adjoin F S))
   have : IsScalarTower (adjoin F S) (IntermediateField.adjoin F S) E :=
     IsScalarTower.of_algebraMap_eq (congrFun rfl)
-  exact Algebra.IsAlgebraic.extendScalars (R := adjoin F S) (Subalgebra.inclusion_injective _)
+  exact Algebra.IsAlgebraic.extendScalars (adjoin F S)
 
 namespace AlgebraicIndependent
 

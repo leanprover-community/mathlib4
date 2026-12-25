@@ -42,7 +42,7 @@ instance isAlgebraic_tower_bot [Algebra.IsAlgebraic K L] : Algebra.IsAlgebraic K
   Algebra.IsAlgebraic.of_injective S.val S.val.injective
 
 instance isAlgebraic_tower_top [Algebra.IsAlgebraic K L] : Algebra.IsAlgebraic S L :=
-  Algebra.IsAlgebraic.tower_top (K := K) S
+  Algebra.IsAlgebraic.tower_top K
 
 section FiniteDimensional
 
@@ -142,7 +142,7 @@ instance finiteDimensional_map (f : L →ₐ[K] L) [FiniteDimensional K E] :
 end FiniteDimensional
 
 theorem isAlgebraic_iff {x : S} : IsAlgebraic K x ↔ IsAlgebraic K (x : L) :=
-  (isAlgebraic_algebraMap_iff (algebraMap S L).injective).symm
+  isAlgebraic_algebraMap_iff.symm
 
 theorem isIntegral_iff {x : S} : IsIntegral K x ↔ IsIntegral K (x : L) :=
   (isIntegral_algHom_iff S.val S.val.injective).symm
