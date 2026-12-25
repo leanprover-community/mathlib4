@@ -89,31 +89,27 @@ theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA :
 
 /-- The columns of a simultaneous diagonalizer solve the generalized eigenvalue problem: if
 `Pᴴ * A * P = 1` and `Pᴴ * B * P` is the diagonal matrix `D`, then `B * P = A * P * D`. -/
-theorem mul_eq_mul_diagonal_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → ℝ}
-    (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d)) :
-    B * P = A * P * diagonal (RCLike.ofReal ∘ d) := by
+theorem mul_eq_mul_diagonal_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → 𝕜}
+    (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal d) :
+    B * P = A * P * diagonal d := by
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
   have hPh : IsUnit (Pᴴ).det := by rw [det_conjTranspose]; exact hP.star
-  have key : Pᴴ * (B * P) = Pᴴ * (A * P * diagonal (RCLike.ofReal ∘ d)) := by
-    rw [← mul_assoc, hPB, show Pᴴ * (A * P * diagonal (RCLike.ofReal ∘ d))
-      = (Pᴴ * A * P) * diagonal (RCLike.ofReal ∘ d) by simp only [mul_assoc], hPA, one_mul]
-  have h2 : (Pᴴ)⁻¹ * (Pᴴ * (B * P))
-      = (Pᴴ)⁻¹ * (Pᴴ * (A * P * diagonal (RCLike.ofReal ∘ d))) := by rw [key]
+  have key : Pᴴ * (B * P) = Pᴴ * (A * P * diagonal d) := by
+    rw [← mul_assoc, hPB, ← mul_assoc, ← mul_assoc, hPA, one_mul]
+  have h2 : (Pᴴ)⁻¹ * (Pᴴ * (B * P)) = (Pᴴ)⁻¹ * (Pᴴ * (A * P * diagonal d)) := by rw [key]
   simp only [← mul_assoc, nonsing_inv_mul (Pᴴ) hPh, one_mul] at h2
   exact h2
 
 /-- The diagonal entries produced by a simultaneous diagonalization are the generalized
 eigenvalues of the pencil `(A, B)`: each of them is a root of `det (B - μ • A)`. -/
-theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → ℝ}
-    (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d)) (i : n) :
-    (B - (d i : 𝕜) • A).det = 0 := by
+theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → 𝕜}
+    (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal d) (i : n) :
+    (B - d i • A).det = 0 := by
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
-  have key : Pᴴ * (B - (d i : 𝕜) • A) * P
-      = diagonal (fun j ↦ (RCLike.ofReal (d j) : 𝕜) - (RCLike.ofReal (d i) : 𝕜)) := by
+  have key : Pᴴ * (B - d i • A) * P = diagonal (fun j ↦ d j - d i) := by
     rw [mul_sub, sub_mul, hPB, Matrix.mul_smul, Matrix.smul_mul, hPA, smul_one_eq_diagonal,
       ← diagonal_sub]
-    rfl
-  have hdet : (Pᴴ * (B - (d i : 𝕜) • A) * P).det = 0 := by
+  have hdet : (Pᴴ * (B - d i • A) * P).det = 0 := by
     rw [key, det_diagonal]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
   simpa [det_mul, det_conjTranspose, hP.ne_zero, hP.star.ne_zero] using hdet
