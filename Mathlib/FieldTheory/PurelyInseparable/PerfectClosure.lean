@@ -232,7 +232,6 @@ theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable (S : Set E)
     [Algebra.IsSeparable F (adjoin F S)] (q : ℕ) [ExpChar F q] (n : ℕ) :
     adjoin F S = adjoin F ((· ^ q ^ n) '' S) := by
   set M := adjoin F ((· ^ q ^ n) '' S)
-  have := expChar_of_injective_algebraMap (algebraMap F M).injective q
   refine le_antisymm (adjoin_le_iff.2 fun x hx ↦ ?_) (adjoin_le_iff.2 ?_)
   · have : Algebra.IsSeparable M M⟮x⟯ :=
       (isSeparable_adjoin_simple_iff_isSeparable M E).2 <|
