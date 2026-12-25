@@ -20,7 +20,7 @@ with respect to the filtration `ℱ` if `f i` is integrable, `f` is strongly ada
 submartingale with respect to the filtration `ℱ` if `f i` is integrable, `f` is strongly adapted
 with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 
-### Definitions
+## Definitions
 
 * `MeasureTheory.Martingale f ℱ μ`: `f` is a martingale with respect to filtration `ℱ` and
   measure `μ`.
@@ -29,7 +29,7 @@ with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 * `MeasureTheory.Submartingale f ℱ μ`: `f` is a submartingale with respect to filtration `ℱ` and
   measure `μ`.
 
-### Results
+## Results
 
 * `MeasureTheory.martingale_condExp f ℱ μ`: the sequence `fun i => μ[f | ℱ i]` is a
   martingale with respect to `ℱ` and `μ`.
@@ -127,7 +127,7 @@ theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ 
   stronglyAdapted := hf.stronglyAdapted.smul c
   condExp_ae_eq hij := by
     refine (condExp_smul ..).trans ((hf.condExp_ae_eq hij).mono fun x hx => ?_)
-    simp only [Pi.smul_apply, hx]
+    simp [hx]
 
 theorem supermartingale [Preorder E] (hf : Martingale f ℱ μ) : Supermartingale f ℱ μ where
   stronglyAdapted := hf.stronglyAdapted

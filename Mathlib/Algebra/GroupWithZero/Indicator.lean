@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Notation.Indicator
 
 import Mathlib.Algebra.Group.Pi.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Indicator functions and support of a function in groups with zero
 -/
@@ -106,10 +103,10 @@ section MulZeroClass
 variable [MulZeroClass M₀]
 
 lemma support_mul_subset_left (f g : ι → M₀) : support (fun x ↦ f x * g x) ⊆ support f :=
-  fun x hfg hf ↦ hfg <| by simp only [hf, zero_mul]
+  fun x hfg hf ↦ hfg <| by simp [hf]
 
 lemma support_mul_subset_right (f g : ι → M₀) : support (fun x ↦ f x * g x) ⊆ support g :=
-  fun x hfg hg => hfg <| by simp only [hg, mul_zero]
+  fun x hfg hg => hfg <| by simp [hg]
 
 variable [NoZeroDivisors M₀]
 

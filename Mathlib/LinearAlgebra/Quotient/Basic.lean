@@ -161,7 +161,7 @@ theorem comap_map_mkQ : comap p.mkQ (map p.mkQ p') = p ⊔ p' := by simp [comap_
 
 @[simp]
 theorem map_mkQ_eq_top : map p.mkQ p' = ⊤ ↔ p ⊔ p' = ⊤ := by
-  simp only [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm, ker_mkQ]
+  simp [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm]
 
 variable (q : Submodule R₂ M₂)
 
@@ -435,7 +435,7 @@ variable {R M M₂ : Type*} {x y : M} [CommRing R] [AddCommGroup M] [Module R M]
 namespace Submodule
 
 /-- Given modules `M`, `M₂` over a commutative ring, together with submodules `p ⊆ M`, `q ⊆ M₂`,
-the natural map $\{f ∈ Hom(M, M₂) | f(p) ⊆ q \} \to Hom(M/p, M₂/q)$ is linear. -/
+the natural map $`\{f ∈ Hom(M, M₂) | f(p) ⊆ q \} \to Hom(M/p, M₂/q)` is linear. -/
 def mapQLinear : compatibleMaps p q →ₗ[R] M ⧸ p →ₗ[R] M₂ ⧸ q where
   toFun f := mapQ _ _ f.val f.property
   map_add' x y := by

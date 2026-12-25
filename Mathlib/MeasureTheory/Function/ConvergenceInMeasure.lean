@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.Egorov
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convergence in measure
 
@@ -215,7 +212,7 @@ theorem tendstoInMeasure_of_tendsto_ae_of_measurable_edist [IsFiniteMeasure μ]
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) : TendstoInMeasure μ f atTop g := by
   refine fun ε hε => ENNReal.tendsto_atTop_zero.mpr fun δ hδ => ?_
   by_cases hδi : δ = ∞
-  · simp only [hδi, imp_true_iff, le_top, exists_const]
+  · simp [hδi]
   obtain ⟨t, _, ht, hunif⟩ :=
     tendstoUniformlyOn_of_ae_tendsto_of_aemeasurable_edist' hf hfg hδ
   rw [EMetric.tendstoUniformlyOn_iff] at hunif

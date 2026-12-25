@@ -15,7 +15,7 @@ public import Mathlib.Data.Nat.Basic
 
 This file contains the commutative semiring instance on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section

@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Algebra.Order.Interval.Set.Group
 import Mathlib.Tactic.Bound
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Betweenness in affine spaces
 
@@ -252,7 +249,7 @@ alias ⟨_, Wbtw.const_sub⟩ := wbtw_const_sub_iff
 @[simp]
 theorem wbtw_neg_iff {x y z : V} :
     Wbtw R (-x) (-y) (-z) ↔ Wbtw R x y z := by
-  simp only [← zero_sub, wbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Wbtw.neg⟩ := wbtw_neg_iff
 
@@ -318,7 +315,7 @@ alias ⟨_, Sbtw.const_sub⟩ := sbtw_const_sub_iff
 @[simp]
 theorem sbtw_neg_iff {x y z : V} :
     Sbtw R (-x) (-y) (-z) ↔ Sbtw R x y z := by
-  simp only [← zero_sub, sbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Sbtw.neg⟩ := sbtw_neg_iff
 
@@ -1044,7 +1041,7 @@ theorem Wbtw.collinear {x y z : P} (h : Wbtw R x y z) : Collinear R ({x, y, z} :
 
 theorem Collinear.wbtw_or_wbtw_or_wbtw {x y z : P} (h : Collinear R ({x, y, z} : Set P)) :
     Wbtw R x y z ∨ Wbtw R y z x ∨ Wbtw R z x y := by
-  rw [collinear_iff_of_mem (Set.mem_insert _ _)] at h
+  rw [collinear_iff_of_mem (Set.mem_insert_self _ _)] at h
   rcases h with ⟨v, h⟩
   simp_rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h
   have hy := h y (Or.inr (Or.inl rfl))

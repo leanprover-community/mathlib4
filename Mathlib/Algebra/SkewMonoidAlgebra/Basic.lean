@@ -244,8 +244,8 @@ theorem ofCoeff_single (a : G) (b : k) : ⟨Finsupp.single a b⟩ = single a b :
 
 @[deprecated (since := "2026-07-06")] alias ofFinsupp_single := ofCoeff_single
 
-theorem coeff_single_apply {a a' : G} {b : k} [Decidable (a = a')] :
-    coeff (single a b) a' = if a = a' then b else 0 := by
+theorem coeff_single_apply {a a' : G} {b : k} [Decidable (a' = a)] :
+    coeff (single a b) a' = if a' = a then b else 0 := by
   simp [Finsupp.single_apply]
 
 theorem single_zero_right (a : G) : single a (0 : k) = 0 := by
@@ -705,7 +705,7 @@ end DistribSMul
 
 end Mul
 
-/-! #### Semiring structure -/
+/-! ## Semiring structure -/
 
 section Semiring
 
@@ -748,7 +748,7 @@ def liftNCRingHom (f : k →+* R) (g : G →* R) (h_comm : ∀ {x y}, (f (y • 
 
 end Semiring
 
-/-! #### Derived instances -/
+/-! ## Derived instances -/
 
 section DerivedInstances
 
@@ -887,7 +887,7 @@ variable [Mul G] [SMulZeroClass G k]
 theorem coeff_mul [DecidableEq G] (f g : SkewMonoidAlgebra k G) (x : G) :
     (f * g).coeff x = f.coeff.sum fun a₁ b₁ ↦ g.coeff.sum fun a₂ b₂ ↦
       if a₁ * a₂ = x then b₁ * a₁ • b₂ else 0 := by
-  simp [mul_def, coeff_finsuppSum, Finsupp.single_apply]
+  simp [mul_def, coeff_finsuppSum, Finsupp.single_apply, eq_comm]
 
 theorem coeff_mul_antidiagonal_of_finset (f g : SkewMonoidAlgebra k G) (x : G)
     (s : Finset (G × G)) (hs : ∀ {p : G × G}, p ∈ s ↔ p.1 * p.2 = x) :
@@ -952,7 +952,6 @@ theorem coeff_mul_single_of_not_exists_mul (r : k) {g g' : G} (x : SkewMonoidAlg
 theorem coeff_single_mul_aux (f : SkewMonoidAlgebra k G) {r : k} {x y z : G}
     (H : ∀ a, x * a = y ↔ a = z) : (single x r * f).coeff y = r * x • f.coeff z := by
   classical
-  have : (f.coeff.sum fun a b ↦ ite (x * a = y) (0 * x • b) 0) = 0 := by simp
   calc
     (single x r * f).coeff y =
         f.coeff.sum fun a b ↦ ite (x * a = y) (r * x • b) 0 := by simp [coeff_mul]
@@ -1130,7 +1129,7 @@ theorem of_injective [Nontrivial k] :
 /-- If two ring homomorphisms from `SkewMonoidAlgebra k G` are equal on all `single a 1`
 and `single 1 b`, then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ringHom_ext' {f g : SkewMonoidAlgebra k G →+* k}
     (h₁ : f.comp singleOneRingHom = g.comp singleOneRingHom)
@@ -1140,7 +1139,7 @@ theorem ringHom_ext' {f g : SkewMonoidAlgebra k G →+* k}
 
 end of
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ## Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 
@@ -1185,7 +1184,7 @@ theorem distribMulActionHom_ext [DistribMulAction R M] [DistribMulAction R N] {�
     (h : ∀ (a : α) (m : M), f (single a m) = g (single a m)) : f = g :=
   DistribMulActionHom.toAddMonoidHom_injective <| addHom_ext h
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem distribMulActionHom_ext' [DistribMulAction R M] [DistribMulAction R N] {α : Type*}
     {f g : SkewMonoidAlgebra M α →+[R] N}
@@ -1226,7 +1225,7 @@ theorem nonUnitalAlgHom_ext [DistribMulAction k A] {φ₁ φ₂ : SkewMonoidAlge
   ext
   simp [singleAddHom_apply, h]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem nonUnitalAlgHom_ext' [DistribMulAction k A] {φ₁ φ₂ : SkewMonoidAlgebra k G →ₙₐ[k] A}
     (h : φ₁.toMulHom.comp (of k G).toMulHom = φ₂.toMulHom.comp (of k G).toMulHom) : φ₁ = φ₂ :=

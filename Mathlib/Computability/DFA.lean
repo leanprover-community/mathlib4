@@ -12,9 +12,6 @@ import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deterministic Finite Automata
 
@@ -93,7 +90,7 @@ theorem evalFrom_singleton (s : σ) (a : α) : M.evalFrom s [a] = M.step s a :=
 @[simp]
 theorem evalFrom_append_singleton (s : σ) (x : List α) (a : α) :
     M.evalFrom s (x ++ [a]) = M.step (M.evalFrom s x) a := by
-  simp only [evalFrom, List.foldl_append, List.foldl_cons, List.foldl_nil]
+  simp [evalFrom]
 
 /-- `M.eval x` evaluates `M` with input `x` starting from the state `M.start`. -/
 def eval : List α → σ :=

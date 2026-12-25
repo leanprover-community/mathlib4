@@ -8,9 +8,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity of power functions
 
@@ -414,7 +411,7 @@ namespace NNReal
 theorem continuousAt_rpow_const {x : ℝ≥0} {y : ℝ} (h : x ≠ 0 ∨ 0 ≤ y) :
     ContinuousAt (fun z => z ^ y) x :=
   h.elim (fun h => tendsto_id.nnrpow tendsto_const_nhds (Or.inl h)) fun h =>
-    h.eq_or_lt.elim (fun h => h ▸ by simp only [rpow_zero, continuousAt_const]) fun h =>
+    h.eq_or_lt.elim (fun h => h ▸ by simp [continuousAt_const]) fun h =>
       tendsto_id.nnrpow tendsto_const_nhds (Or.inr h)
 
 @[fun_prop]

@@ -13,7 +13,7 @@ public section
 
 namespace Nat
 
-/-! ### `shiftLeft` -/
+/-! ## `shiftLeft` -/
 
 theorem shiftLeft_eq_mul_pow (m) : ∀ n, m <<< n = m * 2 ^ n := shiftLeft_eq _
 
@@ -30,7 +30,7 @@ theorem shiftLeft'_true_ne_zero (m) : ∀ {n}, (n ≠ 0) → shiftLeft' true m n
   | 0, h => absurd rfl h
   | succ _, _ => by simp [shiftLeft', bit]
 
-/-! ### `size` -/
+/-! ## `size` -/
 
 @[simp]
 theorem size_zero : size 0 = 0 := rfl
@@ -62,7 +62,7 @@ theorem size_shiftLeft' {b m n} (h : shiftLeft' b m n ≠ 0) :
 
 @[simp]
 theorem size_shiftLeft {m} (h : m ≠ 0) (n) : size (m <<< n) = size m + n := by
-  simp only [size_shiftLeft' (shiftLeft'_ne_zero_left _ h _), ← shiftLeft'_false]
+  simp [size_shiftLeft' (shiftLeft'_ne_zero_left _ h _), ← shiftLeft'_false]
 
 theorem lt_size_self (n : ℕ) : n < 2 ^ size n := by
   induction n using binaryRec' with

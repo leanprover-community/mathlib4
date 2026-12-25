@@ -23,7 +23,7 @@ sequential notion with modern generalized bases.
 
 ## Overview
 
-A **basis** in a normed space allows every vector to be expanded as a (potentially infinite) linear
+A *basis* in a normed space allows every vector to be expanded as a (potentially infinite) linear
 combination of basis vectors. Historically, this was defined strictly for sequences with convergence
 of partial sums (the "classical Schauder basis").
 
@@ -33,9 +33,9 @@ is defined via nets over finite subsets (unconditional convergence).
 
 This file provides a unified structure `GeneralSchauderBasis` that captures both:
 
-* **Classical Schauder Bases:** Indexed by `ℕ`, using `SummationFilter.conditional`
+* *Classical Schauder Bases:* Indexed by `ℕ`, using `SummationFilter.conditional`
   to enforce sequential convergence of partial sums.
-* **Unconditional/Extended Bases:** Indexed by an arbitrary type `β`, using
+* *Unconditional/Extended Bases:* Indexed by an arbitrary type `β`, using
   `SummationFilter.unconditional` to enforce convergence of the net of all finite subsets.
 
 ## Main Definitions
@@ -72,9 +72,9 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* [Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space Theory][Albiac_Kalton_2016].
-* [Singer, Ivan, Bases in Banach spaces][Singer_1970].
-* [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969].
+* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_].
+* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_].
+* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_].
 -/
 
 @[expose] public section
@@ -128,10 +128,10 @@ An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
 
-* An **Extended Basis** [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969]:
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti 1969]:
   Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** [Singer, Ivan., Bases in Banach spaces][Singer_1970]: On an arbitrary
-  set, convergence is necessarily unconditional.
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer 1970]:
+  On an arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential
 convergence with summability over the directed set of finite subsets.
@@ -520,7 +520,7 @@ def basis : SchauderBasis 𝕜 X :=
     coord := fun n ↦ LinearMap.mkContinuous
       { toFun := coeff n
         map_add' := fun x y ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
-          simp only [add_smul, ← hcoeff, map_add]
+          simp [add_smul, ← hcoeff]
         map_smul' := fun c x ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
           dsimp only [RingHom.id_apply]
           rw [smul_eq_mul, ← smul_smul, ← hcoeff, ← hcoeff, map_smul] }

@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Noetherian.Basic
 
 import Mathlib.Algebra.Ring.GeomSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring-theoretic supplement of Algebra.Polynomial.
 
@@ -283,7 +280,7 @@ def restriction (p : R[X]) : Polynomial (Subring.closure (↑p.coeffs : Set R)) 
 theorem coeff_restriction {p : R[X]} {n : ℕ} : ↑((restriction p).coeff n) = p.coeff n := by
   classical
   simp only [restriction, coeff_monomial, Finsupp.single_apply, finsetSum_coeff, mem_support_iff,
-    Finset.sum_ite_eq', Ne, ite_not]
+    Finset.sum_ite_eq, Ne, ite_not]
   split_ifs with h
   · rw [h]
     rfl
@@ -628,7 +625,7 @@ theorem is_fg_degreeLE [IsNoetherianRing R] (I : Ideal R[X]) (n : ℕ) :
 lemma map_C_comap_of_comap_eq_leadingCoeff (I : Ideal R[X]) (hI : comap C I = I.leadingCoeff) :
     map C (comap C I) = I := by
   refine le_antisymm map_comap_le (fun f hfI ↦ ?_)
-  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | _ _ ih
+  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | ind _ ih
   have h : C f.leadingCoeff * X ^ f.natDegree ∈ map C (comap C I) :=
     (map C (comap C I)).mul_mem_right (X ^ f.natDegree) <| mem_map_of_mem C <| by
       simpa [hI] using (I.mem_leadingCoeff f.leadingCoeff).2 ⟨f, hfI, rfl⟩
@@ -729,7 +726,7 @@ theorem prime_C_iff : Prime (C r : MvPolynomial σ R) ↔ Prime r :=
         · simp
         · simp
       rw [← rename_C ((↑) : s → σ)]
-      let f := (rename (R := R) ((↑) : s → σ)).toRingHom
+      let f := rename (R := R) ((↑) : s → σ)
       exact (((prime_C_iff_of_fintype s).2 hr).2.2 a' b' this).imp (map_dvd f) (map_dvd f)⟩⟩
 
 variable {σ}
@@ -777,7 +774,7 @@ protected theorem Polynomial.isNoetherianRing [inst : IsNoetherianRing R] : IsNo
         rw [this]
         intro p hp
         generalize hn : p.natDegree = k
-        induction k using Nat.strong_induction_on generalizing p with | _ k ih
+        induction k using Nat.strong_induction_on generalizing p with | ind k ih
         rcases le_or_gt k N with h | h
         · subst k
           refine hs2 ⟨Polynomial.mem_degreeLE.2
@@ -972,7 +969,7 @@ theorem mem_map_C_iff {I : Ideal R} {f : MvPolynomial σ R} :
       rw [← hx.right, coeff_C]
       by_cases h : n = 0
       · simpa [h] using hx.left
-      · simp [Ne.symm h]
+      · simp [h]
     · simp
     · exact fun f g _ _ hf hg n => by simp [I.add_mem (hf n) (hg n)]
     · intro f g _ hg n
@@ -998,8 +995,8 @@ theorem ker_map (f : R →+* S) :
 
 lemma ker_mapAlgHom {S₁ S₂ σ : Type*} [CommRing S₁] [CommRing S₂] [Algebra R S₁]
     [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
-    RingHom.ker (RingHomClass.toRingHom <| MvPolynomial.mapAlgHom (σ := σ) f) =
-      Ideal.map MvPolynomial.C (RingHom.ker (f : S₁ →+* S₂)) :=
-  MvPolynomial.ker_map (f.toRingHom : S₁ →+* S₂)
+    (MvPolynomial.mapAlgHom (σ := σ) f).ker =
+      Ideal.map MvPolynomial.C f.ker :=
+  MvPolynomial.ker_map (f : S₁ →+* S₂)
 
 end MvPolynomial
