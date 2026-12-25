@@ -430,7 +430,8 @@ protected theorem of_isDivisibleBy [IsPrincipalIdealRing R] [IsDivisibleBy M R] 
     rw [Submodule.span_zero_singleton] at hn
     subst hn
     exact (map_zero g).symm
-  obtain ⟨d, hd⟩ := IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton_self _)⟩) h0
+  obtain ⟨d, hd⟩ := 
+    IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton_self _)⟩) h0
   refine ⟨LinearMap.toSpanSingleton R M d, fun n hn ↦ ?_⟩
   rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
   rw [map_smul, LinearMap.toSpanSingleton_apply, hd, ← map_smul g, SetLike.mk_smul_mk]
