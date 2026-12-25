@@ -240,8 +240,8 @@ theorem fwdDiff_iter_pow_eq_zero_of_lt {j n : ℕ} (h : R) (hn : j < n) :
       simp [nsmul_eq_mul, fwdDiff, add_pow, sum_range_succ, mul_comm]
     rw [iterate_succ_apply, this, fwdDiff_iter_finsetSum]
     exact sum_eq_zero fun i hi ↦ by
-      rw [fwdDiff_iter_const_smul, fwdDiff_iter_const_smul, ih (by have := mem_range.1 hi; lia)]
-      simp
+      rw [fwdDiff_iter_const_smul, fwdDiff_iter_const_smul, ih (by have := mem_range.1 hi; lia),
+        smul_zero, nsmul_zero]
 
 /--
 The `n`-th forward difference of `x ↦ x^n` with step size `h` is the constant function `n! * h^n`.
