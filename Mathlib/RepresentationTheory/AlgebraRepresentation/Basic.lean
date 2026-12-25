@@ -56,7 +56,7 @@ theorem IsSimpleModule.finrank_eq_one_of_isMulCommutative [IsMulCommutative A] :
   obtain ⟨v, v_nz⟩ := exists_ne (0 : V)
   set U : Submodule A V := { Submodule.span k {v} with
     smul_mem' a w hw := by
-      have ⟨r ,hr⟩:= IsSimpleModule.smul_eq_smul_of_mem_center V k (z := a) (by simp)
+      have ⟨r, hr⟩ := IsSimpleModule.smul_eq_smul_of_mem_center V k (z := a) (by simp)
       simp [hr w, (k ∙ v).smul_mem r hw] }
   obtain hU | hU := eq_bot_or_eq_top U
   · exact (v_nz <| hU.le <| Submodule.mem_span_singleton_self v).elim
