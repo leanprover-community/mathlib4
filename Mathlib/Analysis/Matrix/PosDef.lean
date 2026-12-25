@@ -6,6 +6,7 @@ Authors: Alexander Bentkamp, Mohanad Ahmed
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Gershgorin
 
 /-!
 # Spectrum of positive (semi)definite matrices
@@ -152,5 +153,66 @@ lemma posDef_iff_dotProduct_mulVec_of_complex {A : Matrix n n ℂ} :
     Finsupp.sum_fintype, dotProduct, mulVec, Finset.mul_sum, mul_assoc, Finsupp.ext_iff]
 
 end Complex
+
+/-! ### Diagonal dominance -/
+
+section DiagonalDominance
+
+variable [DecidableEq n]
+
+/-- Every eigenvalue of a Hermitian matrix lies in a Gershgorin closed disk centered at some
+diagonal entry. -/
+lemma IsHermitian.exists_eigenvalue_mem_closedBall (hA : A.IsHermitian) (k : n) :
+    ∃ i, ((hA.eigenvalues k : ℝ) : 𝕜) ∈
+      Metric.closedBall (A i i) (∑ j ∈ Finset.univ.erase i, ‖A i j‖) := by
+  have hEig :
+      Module.End.HasEigenvector A.mulVecLin ((hA.eigenvalues k : ℝ) : 𝕜)
+        ⇑(hA.eigenvectorBasis k) := by
+    constructor
+    · rw [Module.End.mem_eigenspace_iff, mulVecLin_apply]
+      simpa [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis k
+    · exact (WithLp.ofLp_eq_zero 2).ne.2 <| hA.eigenvectorBasis.orthonormal.ne_zero k
+  exact eigenvalue_mem_ball (Module.End.hasEigenvalue_of_hasEigenvector hEig)
+
+/-- A Hermitian matrix over `ℝ` or `ℂ` whose diagonal real parts dominate the sum of
+off-diagonal norms in every row is positive semidefinite. -/
+theorem IsHermitian.posSemidef_of_sum_norm_erase_le (hA : A.IsHermitian)
+    (hRows : ∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ ≤ RCLike.re (A i i)) :
+    A.PosSemidef := by
+  rw [hA.posSemidef_iff_eigenvalues_nonneg]
+  intro k
+  change (0 : ℝ) ≤ hA.eigenvalues k
+  obtain ⟨row, hBall⟩ := hA.exists_eigenvalue_mem_closedBall k
+  rw [Metric.mem_closedBall, dist_eq_norm] at hBall
+  have hRe :
+      RCLike.re (A row row) - hA.eigenvalues k ≤
+        ‖((hA.eigenvalues k : ℝ) : 𝕜) - A row row‖ := by
+    calc
+      RCLike.re (A row row) - hA.eigenvalues k
+          = RCLike.re (A row row - ((hA.eigenvalues k : ℝ) : 𝕜)) := by simp
+      _ ≤ ‖A row row - ((hA.eigenvalues k : ℝ) : 𝕜)‖ := RCLike.re_le_norm _
+      _ = ‖((hA.eigenvalues k : ℝ) : 𝕜) - A row row‖ := norm_sub_rev _ _
+  linarith [hRows row, hRe, hBall]
+
+/-- A Hermitian matrix over `ℝ` or `ℂ` with strictly dominant positive real diagonal
+entries is positive definite. -/
+theorem IsHermitian.posDef_of_sum_norm_erase_lt (hA : A.IsHermitian)
+    (hRows : ∀ i, ∑ j ∈ Finset.univ.erase i, ‖A i j‖ < RCLike.re (A i i)) :
+    A.PosDef := by
+  rw [hA.posDef_iff_eigenvalues_pos]
+  intro k
+  obtain ⟨row, hBall⟩ := hA.exists_eigenvalue_mem_closedBall k
+  rw [Metric.mem_closedBall, dist_eq_norm] at hBall
+  have hRe :
+      RCLike.re (A row row) - hA.eigenvalues k ≤
+        ‖((hA.eigenvalues k : ℝ) : 𝕜) - A row row‖ := by
+    calc
+      RCLike.re (A row row) - hA.eigenvalues k
+          = RCLike.re (A row row - ((hA.eigenvalues k : ℝ) : 𝕜)) := by simp
+      _ ≤ ‖A row row - ((hA.eigenvalues k : ℝ) : 𝕜)‖ := RCLike.re_le_norm _
+      _ = ‖((hA.eigenvalues k : ℝ) : 𝕜) - A row row‖ := norm_sub_rev _ _
+  linarith [hRows row, hRe, hBall]
+
+end DiagonalDominance
 
 end Matrix
