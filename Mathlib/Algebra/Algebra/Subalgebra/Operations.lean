@@ -27,7 +27,7 @@ namespace AlgHom
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
 
 theorem ker_rangeRestrict (f : A →ₐ[R] B) :
-    f.rangeRestrict.toRingHom.ker = f.toRingHom.ker :=
+    f.rangeRestrict.ker = f.ker :=
   Ideal.ext fun _ ↦ Subtype.ext_iff
 
 end AlgHom

@@ -46,8 +46,8 @@ def finEquiv : ∀ (n : ℕ) [NeZero n], Fin n ≃+* ZMod n
 instance charZero : CharZero (ZMod 0) := inferInstanceAs (CharZero ℤ)
 
 /-- `val a` is a natural number defined as:
-  * for `a : ZMod 0` it is the absolute value of `a`
-  * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+* for `a : ZMod 0` it is the absolute value of `a`
+* for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 See `ZMod.valMinAbs` for a variant that takes values in the integers.
 -/
