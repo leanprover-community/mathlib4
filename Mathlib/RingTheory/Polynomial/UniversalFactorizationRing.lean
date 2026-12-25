@@ -18,12 +18,12 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 Let `R` be a commutative ring and `p : R[X]` be monic of degree `n` and let `n = m + k`.
 We construct the universal ring of the following functors on `R-Alg`:
 
-- `S ↦ "monic polynomials over S of degree n"`:
+* `S ↦ "monic polynomials over S of degree n"`:
   Represented by `R[X₁,...,Xₙ]`. See `MvPolynomial.mapEquivMonic`.
-- `S ↦ "factorizations of p into (monic deg m) * (monic deg k) in S"`:
+* `S ↦ "factorizations of p into (monic deg m) * (monic deg k) in S"`:
   Represented by an `R`-algebra (`Polynomial.UniversalFactorizationRing`) that is finitely-presented
   as an `R`-module. See `Polynomial.UniversalFactorizationRing.homEquiv`.
-- `S ↦ "factorizations of p into coprime (monic deg m) * (monic deg k) in S"`:
+* `S ↦ "factorizations of p into coprime (monic deg m) * (monic deg k) in S"`:
   Represented by an etale `R`-algebra (`Polynomial.UniversalCoprimeFactorizationRing`).
   See `Polynomial.UniversalCoprimeFactorizationRing.homEquiv`.
 -/
