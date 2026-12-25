@@ -179,7 +179,7 @@ protected lemma IsLEChain.bot (le_map : ∀ x, x ≤ f x) : IsLEChain (bot x f) 
   · right; exact hz
   · left; exact le_trans (le_map y) hz
 
-@[deprecated (since := "2026-10-04")] alias bot_isChain := IsLEChain.bot
+@[deprecated (since := "2026-12-24")] alias bot_isChain := IsLEChain.bot
 
 end IsExtremePt
 

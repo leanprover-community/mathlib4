@@ -230,7 +230,7 @@ theorem IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT [Preorder α] [WellFo
   let := h.linearOrder
   exact Finite.of_wellFoundedLT_of_wellFoundedGT s
 
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.finite_of_wellFoundedLT_of_wellFoundedGT :=
   IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT
 

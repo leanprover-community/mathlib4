@@ -195,7 +195,7 @@ variable [Preorder α] {c : Set α} {s : Flag α} {a b : α}
 lemma _root_.IsLEChain.exists_subset_flag (hc : IsLEChain c) : ∃ s : Flag α, c ⊆ s :=
   let ⟨s, hs, hcs⟩ := hc.exists_maxChain; ⟨ofIsMaxChain s hs, hcs⟩
 
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias _root_.IsChain.exists_subset_flag := IsLEChain.exists_subset_flag
 
 lemma exists_mem (a : α) : ∃ s : Flag α, a ∈ s :=

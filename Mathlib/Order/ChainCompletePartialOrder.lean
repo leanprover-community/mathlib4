@@ -34,8 +34,8 @@ structure NonemptyChain [LE α] where
   nonempty' : carrier.Nonempty
   isLEChain' : IsLEChain carrier
 
-@[deprecated (since := "2026-12-18")] alias NonemptyChain.Nonempty' := NonemptyChain.nonempty'
-@[deprecated (since := "2026-12-18")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain'
+@[deprecated (since := "2026-12-24")] alias NonemptyChain.Nonempty' := NonemptyChain.nonempty'
+@[deprecated (since := "2026-12-24")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain'
 
 instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier

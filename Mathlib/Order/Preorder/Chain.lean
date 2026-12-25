@@ -140,10 +140,10 @@ theorem Antitone.isLEChain_range [LinearOrder α] [Preorder β] {f : α → β} 
     IsLEChain (range f) :=
   hf.dual_left.isLEChain_range
 
-@[deprecated (since := "2026-10-04")] alias Monotone.isChain_image := Monotone.isLEChain_image
-@[deprecated (since := "2026-10-04")] alias Monotone.isChain_range := Monotone.isLEChain_range
-@[deprecated (since := "2026-10-04")] alias Antitone.isChain_image := Monotone.isLEChain_image
-@[deprecated (since := "2026-10-04")] alias Antitone.isChain_range := Monotone.isLEChain_range
+@[deprecated (since := "2026-12-24")] alias Monotone.isChain_image := Monotone.isLEChain_image
+@[deprecated (since := "2026-12-24")] alias Monotone.isChain_range := Monotone.isLEChain_range
+@[deprecated (since := "2026-12-24")] alias Antitone.isChain_image := Monotone.isLEChain_image
+@[deprecated (since := "2026-12-24")] alias Antitone.isChain_range := Monotone.isLEChain_range
 
 theorem IsLTChain.isLEChain [Preorder α] {s : Set α} (h : IsLTChain s) : IsLEChain s :=
   h.mono_rel fun _ _ => le_of_lt
@@ -151,7 +151,7 @@ theorem IsLTChain.isLEChain [Preorder α] {s : Set α} (h : IsLTChain s) : IsLEC
 theorem IsLEChain.isLTChain [PartialOrder α] {s : Set α} (h : IsLEChain s) : IsLTChain s :=
   fun _ ha _ hb hne ↦ (h ha hb hne).imp hne.lt_of_le hne.lt_of_le'
 
-@[deprecated (since := "2026-10-04")] alias IsChain.lt_of_le := IsLEChain.isLTChain
+@[deprecated (since := "2026-12-24")] alias IsChain.lt_of_le := IsLEChain.isLTChain
 
 theorem isLEChain_iff_isLTChain [PartialOrder α] {s : Set α} : IsLEChain s ↔ IsLTChain s :=
   ⟨IsLEChain.isLTChain, IsLTChain.isLEChain⟩
@@ -208,15 +208,15 @@ theorem IsLEChain.preimage_iso_iff [LE α] [LE β] {t : Set β} {φ : α ≃o β
     IsLEChain (φ ⁻¹' t) ↔ IsLEChain t :=
   ⟨fun h => (φ.image_preimage t).subst (h.image φ), fun h => h.preimage_iso _⟩
 
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.preimage_embedding := IsLEChain.preimage_embedding
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.image_embedding_iff := IsLEChain.image_embedding_iff
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.image_iso_iff := IsLEChain.image_iso_iff
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.preimage_iso := IsLEChain.preimage_iso
-@[deprecated (since := "2026-10-04")]
+@[deprecated (since := "2026-12-24")]
 alias IsChain.preimage_iso_iff := IsLEChain.preimage_iso_iff
 
 end Rel
@@ -277,11 +277,11 @@ lemma IsLEChain.not_le [Preorder α] (hs : IsLEChain s)
     {x y : α} (hx : x ∈ s) (hy : y ∈ s) : ¬ x ≤ y ↔ y < x :=
   ⟨(hs.lt_of_not_ge hx hy ·), fun h h' ↦ h'.not_gt h⟩
 
-@[deprecated (since := "2026-10-04")] alias IsChain.linearOrder := IsLTChain.linearOrder
-@[deprecated (since := "2026-10-04")] alias IsChain.le_of_not_gt := IsLEChain.le_of_not_gt
-@[deprecated (since := "2026-10-04")] alias IsChain.not_lt := IsLEChain.not_lt
-@[deprecated (since := "2026-10-04")] alias IsChain.lt_of_not_ge := IsLEChain.lt_of_not_ge
-@[deprecated (since := "2026-10-04")] alias IsChain.not_le := IsLEChain.not_le
+@[deprecated (since := "2026-12-24")] alias IsChain.linearOrder := IsLTChain.linearOrder
+@[deprecated (since := "2026-12-24")] alias IsChain.le_of_not_gt := IsLEChain.le_of_not_gt
+@[deprecated (since := "2026-12-24")] alias IsChain.not_lt := IsLEChain.not_lt
+@[deprecated (since := "2026-12-24")] alias IsChain.lt_of_not_ge := IsLEChain.lt_of_not_ge
+@[deprecated (since := "2026-12-24")] alias IsChain.not_le := IsLEChain.not_le
 
 theorem IsMaxChain.isChain (h : IsMaxChain r s) : IsChain r s :=
   h.1
@@ -401,7 +401,7 @@ theorem mk_coe (s : Flag α) : mk (s : Set α) s.Chain' s.max_chain' = s :=
 theorem isLEChain (s : Flag α) : IsLEChain (s : Set α) :=
   s.Chain'
 
-@[deprecated (since := "2026-10-04")] alias chain_le := isLEChain
+@[deprecated (since := "2026-12-24")] alias chain_le := isLEChain
 
 protected theorem maxChain (s : Flag α) : IsMaxChain (· ≤ ·) (s : Set α) :=
   ⟨s.isLEChain, s.max_chain'⟩
@@ -461,7 +461,7 @@ variable [PartialOrder α]
 
 theorem isLTChain (s : Flag α) : IsLTChain (s : Set α) := s.isLEChain.isLTChain
 
-@[deprecated (since := "2026-10-04")] alias chain_lt := isLTChain
+@[deprecated (since := "2026-12-24")] alias chain_lt := isLTChain
 
 instance [DecidableLE α] [DecidableLT α] [DecidableEq α] (s : Flag α) : LinearOrder s :=
   { Subtype.partialOrder _ with

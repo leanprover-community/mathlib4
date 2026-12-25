@@ -79,7 +79,7 @@ theorem flag_mono (b : Basis (Fin n) R M) : Monotone b.flag :=
 theorem isLEChain_range_flag (b : Basis (Fin n) R M) : IsLEChain (range b.flag) :=
   b.flag_mono.isLEChain_range
 
-@[deprecated (since := "2026-10-04")] alias isChain_range_flag := isLEChain_range_flag
+@[deprecated (since := "2026-12-24")] alias isChain_range_flag := isLEChain_range_flag
 
 @[gcongr, mono]
 theorem flag_strictMono [Nontrivial R] (b : Basis (Fin n) R M) : StrictMono b.flag :=

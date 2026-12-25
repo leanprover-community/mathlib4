@@ -129,7 +129,7 @@ theorem sInf_isPrime_of_isLEChain {s : Set (Ideal α)} (hs : s.Nonempty) (hs' : 
       · exact h (((H I hI).mem_or_mem (e hI)).resolve_left hI')
       · exact ((H J hJ).mem_or_mem (e hJ)).resolve_left fun x => hI' <| h x⟩
 
-@[deprecated (since := "2026-10-04")] alias sInf_isPrime_of_isChain := sInf_isPrime_of_isLEChain
+@[deprecated (since := "2026-12-24")] alias sInf_isPrime_of_isChain := sInf_isPrime_of_isLEChain
 
 end Ideal
 

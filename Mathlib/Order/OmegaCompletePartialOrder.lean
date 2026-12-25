@@ -105,7 +105,7 @@ instance instLE : LE (Chain α) where le x y := ∀ i, ∃ j, x i ≤ y j
 
 lemma isLEChain_range : IsLEChain (Set.range c) := Monotone.isLEChain_range (OrderHomClass.mono c)
 
-@[deprecated (since := "2026-10-04")] alias isChain_range := isLEChain_range
+@[deprecated (since := "2026-12-24")] alias isChain_range := isLEChain_range
 
 lemma directed : Directed (· ≤ ·) c := directedOn_range.1 c.isLEChain_range.directedOn
 
