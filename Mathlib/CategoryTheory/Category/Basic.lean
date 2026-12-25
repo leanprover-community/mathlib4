@@ -13,10 +13,6 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-set_option doc.verso.module false
-
 /-!
 # Categories
 
@@ -31,7 +27,7 @@ Introduces notations in the `CategoryTheory` scope
 * `f ≫ g` for composition in the 'arrows' convention (type as `\gg`).
 
 Users may like to add `g ⊚ f` for composition in the standard convention, using
-```lean
+```code lean
 local notation:80 g " ⊚ " f:80 => CategoryTheory.CategoryStruct.comp f g    -- type as \oo
 ```
 -/
@@ -347,7 +343,7 @@ theorem cancel_epi (f : X ⟶ Y) [Epi f] {g h : Y ⟶ Z} : f ≫ g = f ≫ h ↔
 @[to_dual]
 theorem cancel_epi_assoc_iff (f : X ⟶ Y) [Epi f] {g h : Y ⟶ Z} {W : C} {k l : Z ⟶ W} :
     (f ≫ g) ≫ k = (f ≫ h) ≫ l ↔ g ≫ k = h ≫ l :=
-  ⟨fun p => (cancel_epi f).1 <| by simpa using p, fun p => by simp only [Category.assoc, p]⟩
+  ⟨fun p => (cancel_epi f).1 <| by simpa using p, fun p => by simp [p]⟩
 
 @[to_dual]
 theorem cancel_epi_id (f : X ⟶ Y) [Epi f] {h : Y ⟶ Y} : f ≫ h = f ↔ h = 𝟙 Y := by
@@ -374,7 +370,7 @@ theorem epi_comp' {f : X ⟶ Y} {g : Y ⟶ Z} (hf : Epi f) (hg : Epi g) : Epi (f
 
 @[to_dual (reorder := f g)]
 theorem epi_of_epi (f : X ⟶ Y) (g : Y ⟶ Z) [Epi (f ≫ g)] : Epi g :=
-  ⟨fun _ _ w => (cancel_epi (f ≫ g)).1 <| by simp only [Category.assoc, w]⟩
+  ⟨fun _ _ w => (cancel_epi (f ≫ g)).1 <| by simp [w]⟩
 
 @[to_dual]
 theorem epi_of_epi_fac {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} [Epi h] (w : f ≫ g = h) : Epi g := by

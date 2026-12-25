@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.Free
 public import Mathlib.Tactic.DeriveFintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Languages
 
@@ -105,7 +102,7 @@ theorem notMem_zero (x : FreeMonoid α) : x ∉ (0 : Language α) :=
 theorem mem_one (x : FreeMonoid α) : x ∈ (1 : Language α) ↔ x = 1 := by rfl
 
 theorem nil_mem_one : 1 ∈ (1 : Language α) :=
-  Set.mem_singleton _
+  mem_singleton_self _
 
 theorem mem_add (l m : Language α) (x : FreeMonoid α) : x ∈ l + m ↔ x ∈ l ∨ x ∈ m :=
   Iff.rfl

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.IsLocalHomeomorph
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Covering Maps
 
@@ -300,7 +297,7 @@ def IsCoveringMap :=
 variable {f}
 
 theorem isCoveringMap_iff_isCoveringMapOn_univ : IsCoveringMap f ↔ IsCoveringMapOn f .univ := by
-  simp only [IsCoveringMap, IsCoveringMapOn, Set.mem_univ, forall_true_left]
+  simp [IsCoveringMap, IsCoveringMapOn]
 
 protected theorem IsCoveringMap.isCoveringMapOn (hf : IsCoveringMap f) : IsCoveringMapOn f .univ :=
   isCoveringMap_iff_isCoveringMapOn_univ.mp hf

@@ -17,12 +17,14 @@ This file proves the Bourbaki-Witt Theorem.
 
 ## Main statements
 
-* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
-  partial order and $f : X → X$ is inflationary (i.e. ∀ x, x ≤ f x), then $f$ has a fixed point
+* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If `X` is a chain complete
+  partial order and `f : X → X` is inflationary (i.e. ∀ x, x ≤ f x), then `f` has a fixed point
 
 ## References
 
-The proof used can be found in [serge_lang_algebra]
+The proof used can be found in {cite "lang2002"}[Lang 2002]
+
+* {cite "lang2002"}[S. Lang, _Algebra_]
 -/
 
 public section
@@ -52,7 +54,7 @@ lemma ici_isAdmissible (le_map : ∀ x, x ≤ f x) : IsAdmissible x f (Ici x) wh
     exact le_trans hy (le_map _)
   cSup_mem := by
     intro c hc
-    have ⟨y, hy⟩ := c.Nonempty'
+    have ⟨y, hy⟩ := c.nonempty'
     exact le_trans (hc hy) (le_cSup _ _ hy)
 
 /-- The bottom admissible set with base point `x` and inflationary function `f` -/
@@ -80,7 +82,7 @@ lemma map_mem_bot {y : α} (le_map : ∀ x, x ≤ f x) (h : y ∈ bot x f) : f y
 
 /-- `y` is an extreme point for `x : α` and `f : α → α` if it is in the bottom admissible set and
 `y` is larger than `f z` for any `z < y` in the bottom admissible set.
-This definition comes from [serge_lang_algebra] -/
+This definition comes from {cite "lang2002"}[Lang 2002] -/
 structure IsExtremePt (x : α) (f : α → α) (y : α) : Prop where
   mem_bot : y ∈ bot x f
   map_le_of_mem_of_lt {z : α} (h : z ∈ bot x f) (h' : z < y) : f z ≤ y
@@ -169,7 +171,7 @@ lemma mem_bot_iff_isExtremePt {y : α} (le_map : ∀ x, x ≤ f x) :
     y ∈ bot x f ↔ IsExtremePt x f y := by
   rw [← setOfPred_isExtremePt_eq_bot le_map, mem_ofPred]
 
-lemma bot_isChain (le_map : ∀ x, x ≤ f x) : IsChain (· ≤ ·) (bot x f) := by
+protected lemma IsLEChain.bot (le_map : ∀ x, x ≤ f x) : IsLEChain (bot x f) := by
   intro y hy z hz _
   rw [mem_bot_iff_isExtremePt le_map] at hy
   rw [← bot_eq_of_le_or_map_le le_map hy] at hz
@@ -177,17 +179,19 @@ lemma bot_isChain (le_map : ∀ x, x ≤ f x) : IsChain (· ≤ ·) (bot x f) :=
   · right; exact hz
   · left; exact le_trans (le_map y) hz
 
+@[deprecated (since := "2026-12-24")] alias bot_isChain := IsLEChain.bot
+
 end IsExtremePt
 
 open Function IsExtremePt
 
-/-- **The Bourbaki-Witt Theorem**: If `α` is a chain complete partial order and `f : α → α` is
+/-- *The Bourbaki-Witt Theorem*: If `α` is a chain complete partial order and `f : α → α` is
 inflationary, then `f` has a fixed point -/
 theorem nonempty_fixedPoints_of_inflationary [Nonempty α] (le_map : ∀ x, x ≤ f x) :
     (fixedPoints f).Nonempty := by
   let x : α := Classical.ofNonempty
-  let y := cSup
-    (NonemptyChain.mk (bot x f) ⟨x, (bot_isAdmissible le_map).base_isLeast.1⟩ (bot_isChain le_map))
+  let y := cSup (NonemptyChain.mk (bot x f)
+    ⟨x, (bot_isAdmissible le_map).base_isLeast.1⟩ (.bot le_map))
   use y
   apply le_antisymm (le_cSup _ _ (_ : f y ∈ bot x f)) (le_map y)
   apply (bot_isAdmissible le_map).image_self_subset_self

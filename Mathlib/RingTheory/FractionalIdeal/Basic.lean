@@ -7,11 +7,6 @@ module
 
 public import Mathlib.RingTheory.Localization.Submodule
 
-import Mathlib.RingTheory.Localization.Integer
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fractional ideals
 
@@ -30,8 +25,8 @@ Let `S` be a submonoid of an integral domain `R` and `P` the localization of `R`
 
 ## Main statements
 
-  * the `MulLeftMono` and `MulRightMono` instances state that ideal multiplication is monotone
-  * `mul_div_self_cancel_iff` states that `1 / I` is the inverse of `I` if one exists
+* the `MulLeftMono` and `MulRightMono` instances state that ideal multiplication is monotone
+* `mul_div_self_cancel_iff` states that `1 / I` is the inverse of `I` if one exists
 
 ## Implementation notes
 
@@ -54,7 +49,7 @@ making the localization a field.
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 
@@ -275,7 +270,7 @@ def coeIdeal (I : Ideal R) : FractionalIdeal S P :=
   ⟨coeSubmodule P I,
    isFractional_of_le_one _ <| by simpa using coeSubmodule_mono P (le_top : I ≤ ⊤)⟩
 
--- Is a `CoeTC` rather than `Coe` to speed up failing inference, see library note [use has_coe_t]
+-- Is a `CoeTC` rather than `Coe` to speed up failing inference
 /--
 Map an ideal `I` to a fractional ideal by forgetting `I` is integral.
 

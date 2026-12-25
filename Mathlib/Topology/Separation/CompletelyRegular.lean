@@ -41,16 +41,16 @@ This file defines `CompletelyRegularSpace` and `T35Space`.
 ## Implementation notes
 
 The present definition `CompletelyRegularSpace` is a slight modification of the one given in
-[walker1974]. There it's assumed that any point `x ∈ Kᶜ` is separated from the closed set `K` by a
-continuous _real_-valued function `f` (as opposed to `f` being unit-interval-valued). This can be
-converted to the present definition by replacing a real-valued `f` by `h ∘ g ∘ f`, with
-`g : x ↦ max(x, 0)` and `h : x ↦ min(x, 1)`. Some sources (e.g. [walker1974]) also assume that a
-completely regular space is T₁. Here a completely regular space that is also T₁ is called a T₃.₅
-space.
+{cite "walker1974"}[Walker 1974]. There it's assumed that any point
+`x ∈ Kᶜ` is separated from the closed set `K` by a continuous _real_-valued function `f` (as opposed
+to `f` being unit-interval-valued). This can be converted to the present definition by replacing a
+real-valued `f` by `h ∘ g ∘ f`, with `g : x ↦ max(x, 0)` and `h : x ↦ min(x, 1)`. Some sources (e.g.
+{cite "walker1974"}[Walker 1974]) also assume that a completely
+regular space is T₁. Here a completely regular space that is also T₁ is called a T₃.₅ space.
 
 ## References
 
-* [Russell C. Walker, _The Stone-Čech Compactification_][walker1974]
+* {cite "walker1974"}[R. C. Walker, _The Stone-Čech Compactification_]
 -/
 
 public section
@@ -103,7 +103,7 @@ instance NormalSpace.instCompletelyRegularSpace [NormalSpace X] [R0Space X] :
   let ⟨⟨f, cf⟩, hfx, hfK, hficc⟩ := exists_continuous_zero_one_of_isClosed cx hK d
   let g : X → I := fun x => ⟨f x, hficc x⟩
   have cg : Continuous g := cf.subtype_mk hficc
-  have hgx : g x = 0 := Subtype.ext (hfx (subset_closure (mem_singleton x)))
+  have hgx : g x = 0 := Subtype.ext (hfx (subset_closure (mem_singleton_self x)))
   have hgK : EqOn g 1 K := fun k hk => Subtype.ext (hfK hk)
   exact ⟨g, cg, hgx, hgK⟩
 

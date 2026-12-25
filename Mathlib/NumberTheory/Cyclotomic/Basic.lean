@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cyclotomic extensions
 
@@ -251,7 +248,7 @@ theorem iff_union_of_dvd (h : ∃ s ∈ S, s ≠ 0 ∧ n ∣ s) :
     simp only [union_singleton, mem_insert_iff, mem_ofPred_eq] at hx ⊢
     obtain ⟨m, rfl | hm, hxpow⟩ := hx
     · obtain ⟨y, ⟨hy, hy', ⟨z, rfl⟩⟩⟩ := h
-      exact ⟨_, ⟨hy, hy', by simp only [pow_mul, hxpow, one_pow]⟩⟩
+      exact ⟨_, ⟨hy, hy', by simp [pow_mul, hxpow]⟩⟩
     · exact ⟨m, ⟨hm, hxpow⟩⟩
 
 variable (n S)
@@ -290,7 +287,7 @@ variable (A B)
 protected
 theorem equiv {C : Type*} [CommRing C] [Algebra A C] [h : IsCyclotomicExtension S A B]
     (f : B ≃ₐ[A] C) : IsCyclotomicExtension S A C := by
-  let : Algebra B C := f.toAlgHom.toRingHom.toAlgebra
+  let : Algebra B C := f.toAlgHom.toAlgebra
   have : IsCyclotomicExtension {1} B C := singleton_one_of_algebraMap_bijective f.surjective
   have : IsScalarTower A B C := IsScalarTower.of_algHom f.toAlgHom
   exact (iff_union_singleton_one _ _ _).2 (trans S {1} A B C f.injective)
@@ -303,11 +300,11 @@ theorem neZero_of_mem' [IsCyclotomicExtension S A B] [IsDomain B] (hn : n ∈ S)
 
 protected
 theorem neZero [IsCyclotomicExtension {n} A B] [IsDomain B] : NeZero (n : B) :=
-  neZero_of_mem n {n} A B (mem_singleton n)
+  neZero_of_mem n {n} A B (mem_singleton_self n)
 
 protected
 theorem neZero' [IsCyclotomicExtension {n} A B] [IsDomain B] : NeZero (n : A) :=
-  neZero_of_mem' n {n} A B (mem_singleton n)
+  neZero_of_mem' n {n} A B (mem_singleton_self n)
 
 /-- A cyclotomic extension is integral. -/
 theorem integral [IsCyclotomicExtension S A B] : Algebra.IsIntegral A B := by
@@ -449,7 +446,7 @@ theorem adjoin_roots_cyclotomic_eq_adjoin_root_cyclotomic {n : ℕ} [NeZero n] [
   refine le_antisymm (adjoin_le fun x hx => ?_) (adjoin_mono fun x hx => ?_)
   · suffices hx : x ^ n = 1 by
       obtain ⟨i, _, rfl⟩ := hζ.eq_pow_of_pow_eq_one hx
-      exact SetLike.mem_coe.2 (Subalgebra.pow_mem _ (subset_adjoin <| mem_singleton ζ) _)
+      exact SetLike.mem_coe.2 (Subalgebra.pow_mem _ (subset_adjoin <| mem_singleton_self ζ) _)
     refine (isRoot_of_unity_iff (NeZero.pos n) B).2 ?_
     refine ⟨n, Nat.mem_divisors_self n (NeZero.ne n), ?_⟩
     rw [mem_rootSet', ← eval_map_algebraMap, map_cyclotomic, ← IsRoot] at hx
@@ -471,7 +468,7 @@ theorem _root_.IsPrimitiveRoot.adjoin_isCyclotomicExtension {ζ : B} {n : ℕ} [
     (h : IsPrimitiveRoot ζ n) : IsCyclotomicExtension {n} A (adjoin A ({ζ} : Set B)) :=
   { exists_isPrimitiveRoot := fun hi hi' => by
       rw [Set.mem_singleton_iff] at hi
-      refine ⟨⟨ζ, subset_adjoin <| Set.mem_singleton ζ⟩, ?_⟩
+      refine ⟨⟨ζ, subset_adjoin <| mem_singleton_self ζ⟩, ?_⟩
       rwa [← IsPrimitiveRoot.coe_submonoidClass_iff, Subtype.coe_mk, hi]
     adjoin_roots := fun ⟨x, hx⟩ => by
       refine
@@ -493,7 +490,7 @@ theorem _root_.IsPrimitiveRoot.intermediateField_adjoin_isCyclotomicExtension
     IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}) := by
   change IsCyclotomicExtension {n} K (IntermediateField.adjoin K {ζ}).toSubalgebra
   rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos n)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos n)).isAlgebraic]
   exact hζ.adjoin_isCyclotomicExtension K
 
 end
@@ -617,7 +614,7 @@ variable [IsCyclotomicExtension {n} K L]
 
 /-- If `IsCyclotomicExtension {n} K L`, then `L` is the splitting field of `X ^ n - 1`. -/
 theorem isSplittingField_X_pow_sub_one : IsSplittingField K L (X ^ n - 1) :=
-  { splits' := splits_X_pow_sub_one K L (mem_singleton n)
+  { splits' := splits_X_pow_sub_one K L (mem_singleton_self n)
     adjoin_rootSet' := by
       rw [← ((iff_adjoin_eq_top {n} K L).1 inferInstance).2]
       congr
@@ -632,12 +629,12 @@ scoped[Cyclotomic] attribute [instance] IsCyclotomicExtension.isSplittingField_X
 
 /-- If `IsCyclotomicExtension {n} K L`, then `L` is the splitting field of `cyclotomic n K`. -/
 theorem splitting_field_cyclotomic : IsSplittingField K L (cyclotomic n K) :=
-  { splits' := splits_cyclotomic K L (mem_singleton n)
+  { splits' := splits_cyclotomic K L (mem_singleton_self n)
     adjoin_rootSet' := by
       rw [← ((iff_adjoin_eq_top {n} K L).1 inferInstance).2]
       let := Classical.decEq L
       obtain ⟨ζ : L, hζ⟩ :=
-        IsCyclotomicExtension.exists_isPrimitiveRoot K L (mem_singleton n) (NeZero.ne _)
+        IsCyclotomicExtension.exists_isPrimitiveRoot K L (mem_singleton_self n) (NeZero.ne _)
       exact adjoin_roots_cyclotomic_eq_adjoin_nth_roots hζ }
 
 scoped[Cyclotomic] attribute [instance] IsCyclotomicExtension.splitting_field_cyclotomic
@@ -774,7 +771,7 @@ instance isCyclotomicExtension [IsDomain A] [IsFractionRing A K] [NeZero ((n : �
     have := NeZero.of_faithfulSMul A K n
     have := NeZero.of_faithfulSMul A (CyclotomicField n K) n
     obtain ⟨μ, hμ⟩ := (CyclotomicField.isCyclotomicExtension n K).exists_isPrimitiveRoot
-      (mem_singleton n) (NeZero.ne n)
+      (mem_singleton_self n) (NeZero.ne n)
     refine ⟨⟨μ, subset_adjoin ?_⟩, ?_⟩
     · apply (isRoot_of_unity_iff (NeZero.pos n) (CyclotomicField n K)).mpr
       refine ⟨n, Nat.mem_divisors_self _ (NeZero.ne n), ?_⟩
@@ -822,12 +819,12 @@ instance [IsFractionRing A K] [IsDomain A] [NeZero (n : A)] :
         mul_mem_nonZeroDivisors.2 ⟨a.2.property, b.2.property⟩⟩, ?_⟩
       rw [map_mul, add_mul, ← mul_assoc, ha,
         mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), ← mul_assoc, hb]
-      simp only [map_add, map_mul]
+      simp
     · rintro y z - - ⟨a, ha⟩ ⟨b, hb⟩
       refine ⟨⟨a.1 * b.1, a.2 * b.2, mul_mem_nonZeroDivisors.2 ⟨a.2.property, b.2.property⟩⟩, ?_⟩
       rw [map_mul, mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), mul_assoc, ←
         mul_assoc z, hb, ← mul_comm ((algebraMap (CyclotomicRing n A K) _) ↑a.2), ← mul_assoc, ha]
-      simp only [map_mul]
+      simp
   exists_of_eq {x y} h := ⟨1, by rw [adjoin_algebra_injective n A K h]⟩
 
 theorem eq_adjoin_primitive_root {μ : CyclotomicField n K} (h : IsPrimitiveRoot μ n) :
@@ -944,7 +941,7 @@ theorem IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin (F : Int
     {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
     IsCyclotomicExtension {n} K F ↔ F = IntermediateField.adjoin K {ζ} := by
   rw [← toSubalgebra_inj, adjoin_simple_toSubalgebra_of_isAlgebraic
-    (hζ.isIntegral (NeZero.pos _)).tower_top.isAlgebraic]
+    (hζ.isIntegral (NeZero.pos _)).isAlgebraic]
   exact _root_.isCyclotomicExtension_singleton_iff_eq_adjoin n F.toSubalgebra hζ
 
 theorem IntermediateField.isCyclotomicExtension_eq (F₁ F₂ : IntermediateField K L)

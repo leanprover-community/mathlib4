@@ -13,9 +13,6 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
@@ -609,7 +606,7 @@ instance (a : X) : BoundedOrder (BlockMem G a) where
   le_top := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, subset_univ]
-  bot := ⟨{a}, Set.mem_singleton a, IsBlock.singleton⟩
+  bot := ⟨{a}, mem_singleton_self a, IsBlock.singleton⟩
   bot_le := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, Set.singleton_subset_iff]

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
 public import Mathlib.CategoryTheory.Subfunctor.Image
 public import Mathlib.CategoryTheory.Subfunctor.Sieves
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subsheaf of types
 
@@ -104,7 +101,7 @@ theorem Subfunctor.sheafify_isSheaf (hF : Presieve.IsSheaf J F) :
     rw [← comp_apply, ← Functor.map_comp, ← comp_apply, Functor.map_comp]
     simpa using!
       congr($(hx (g₁ ≫ i₁ _ _ S₁) (g₂ ≫ i₁ _ _ S₂) (hi₂ _ _ S₁) (hi₂ _ _ S₂)
-        (by simp only [Category.assoc, h₂, e])).val)
+        (by simp [h₂, e])).val)
   obtain ⟨t, ht, ht'⟩ := hF _ (J.bind_covering hS fun V i hi => (x i hi).property) _ this
   refine ⟨⟨t, _⟩, H ⟨t, ?_⟩ ht⟩
   refine J.superset_covering ?_ (J.bind_covering hS fun V i hi => (x i hi).property)

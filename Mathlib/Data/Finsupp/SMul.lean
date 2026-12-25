@@ -10,9 +10,6 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.GroupTheory.GroupAction.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Declarations about scalar multiplication on `Finsupp`
 

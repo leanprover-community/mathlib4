@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on bases of tensor products
 
@@ -97,7 +94,7 @@ lemma _root_.Module.Basis.baseChange_linearMap (b : Basis ι R M) (b' : Basis ι
   intro k
   conv_lhs => simp only [basis_apply, baseChange_tmul]
   simp_rw [Basis.linearMap_apply_apply, basis_apply]
-  split <;> simp only [TensorProduct.tmul_zero]
+  split <;> simp
 
 variable [DecidableEq ι]
 
