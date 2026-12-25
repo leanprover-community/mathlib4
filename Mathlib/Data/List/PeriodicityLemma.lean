@@ -35,9 +35,9 @@ namespace List
 /--
 `HasPeriod w p`, means that the list `w` has the period `p`,
 which can be seen in two equivalent ways:
-· The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
+* The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
   with offset `p`.
-· The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+* The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
 
 The definition is given in terms of the self-overlap.
 -/
@@ -55,8 +55,6 @@ lemma hasPeriod_iff_getElem? {p : ℕ} {w : List α} :
     have i1 : j < w.length := by lia
     have i2 : j + p < w.length := by lia
     have min : p < w.length := by lia
-    have : j + p - (List.take p w).length = j := by
-      simp_all [min_eq_left_of_lt]
     simp_all [getElem_append_right, IsPrefix.getElem pref, min_eq_left_of_lt]
   · intro lhs
     rw [HasPeriod]
