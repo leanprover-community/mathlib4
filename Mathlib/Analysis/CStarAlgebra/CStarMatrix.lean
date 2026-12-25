@@ -215,6 +215,9 @@ theorem zero_apply [Zero A] (i : m) (j : n) : (0 : CStarMatrix m n A) i j = 0 :=
 theorem conjTranspose_zero [AddMonoid A] [StarAddMonoid A] :
     conjTranspose (0 : CStarMatrix m n A) = 0 := by ext; simp
 
+@[simp]
+protected theorem map_zero [Zero B] (M : CStarMatrix m n A) : M.map (0 : A → B) = 0 := by ext; simp
+
 /-! simp-normal form pulls `of` to the outside, to match the `Matrix` API. -/
 
 @[simp] theorem of_zero [Zero A] : ofMatrix (0 : Matrix m n A) = 0 := rfl
@@ -257,6 +260,18 @@ def mapₗ [Semiring R] [Semiring S] {σ : R →+* S} [AddCommMonoid A] [AddComm
   toFun := fun M => M.map f
   map_add' M N := by ext; simp
   map_smul' r M := by ext; simp
+
+@[simp]
+protected theorem map_add [Add B] {M : CStarMatrix m n A} {f g : A → B} : 
+    M.map (f + g) = M.map f + M.map g := by ext; simp
+
+@[simp]
+protected theorem map_sub [Sub B] {M : CStarMatrix m n A} {f g : A → B} : 
+    M.map (f - g) = M.map f - M.map g := by ext; simp
+
+@[simp]
+protected theorem map_smul [SMul R B] {M : CStarMatrix m n A} {r : R} {f : A → B} : 
+    M.map (r • f) = r • M.map f := by ext; simp
 
 section decidable
 
