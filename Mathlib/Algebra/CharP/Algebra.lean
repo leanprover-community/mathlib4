@@ -177,7 +177,7 @@ lemma RingHom.expChar_iff_expChar {K L : Type*} [DivisionRing K] [NonAssocSemiri
 
 section
 
-variable (K L : Type*) [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L]
+variable (K L : Type*) [Field K] [Semiring L] [Nontrivial L] [Algebra K L]
 
 protected theorem Algebra.charP_iff (p : ℕ) : CharP K p ↔ CharP L p :=
   (algebraMap K L).charP_iff_charP p
