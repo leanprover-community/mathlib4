@@ -23,9 +23,9 @@ exists a monomorphism `X ⟶ nerve T` where `T` is a partially ordered type.
 
 ## References
 
-* [Vegard Fjellbo and John Rognes,
-  _Exponentials of non-singular simplicial sets_][fjellbo-rognes-2022]
-* [J. F. Jardine, _Simplicial approximation_][jardine-2004]
+* {cite "fjellbo-rognes-2022"}[Vegard Fjellbo and John Rognes,
+  _Exponentials of non-singular simplicial sets_]
+* {cite "jardine-2004"}[J. F. Jardine, _Simplicial approximation_]
 -/
 
 public section

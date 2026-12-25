@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation of morphism properties with limits
 
@@ -728,7 +725,7 @@ lemma colimitsOfShape_le_coproducts (J : Type w) :
 
 lemma coproducts_iff {X Y : C} (f : X ⟶ Y) :
     coproducts.{w} W f ↔ ∃ (J : Type w), W.colimitsOfShape (Discrete J) f := by
-  simp only [coproducts, iSup_iff]
+  simp [coproducts]
 
 instance (W : MorphismProperty C) : (coproducts.{w} W).RespectsIso :=
   RespectsIso.of_respects_arrow_iso _ (fun f g e hf ↦ by

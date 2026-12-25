@@ -67,7 +67,7 @@ Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` 
 
 ## References
 
-Theorem 1.28 in [O. Kallenberg, Random Measures, Theory and Applications][kallenberg2017].
+Theorem 1.28 in {cite "kallenberg2017"}[O. Kallenberg, Random Measures, Theory and Applications].
 -/
 
 @[expose] public section
@@ -292,9 +292,9 @@ lemma singularPart_compl_mutuallySingularSetSlice (κ η : Kernel α γ) [IsSFin
   simp_rw [rnDeriv]
   rw [← ENNReal.ofReal_div_of_pos, div_eq_inv_mul, ← ENNReal.ofReal_mul, ← mul_assoc,
     mul_inv_cancel₀, one_mul, tsub_self, Pi.zero_apply]
-  · simp only [ne_eq, sub_eq_zero, hx.ne', not_false_eq_true]
-  · simp only [sub_nonneg, hx.le]
-  · simp only [sub_pos, hx]
+  · simp [sub_eq_zero, hx.ne']
+  · simp [hx.le]
+  · simp [hx]
 
 lemma singularPart_of_subset_compl_mutuallySingularSetSlice [IsSFiniteKernel κ]
     [IsFiniteKernel η] {a : α} {s : Set γ} (hs : s ⊆ (mutuallySingularSetSlice κ η a)ᶜ) :

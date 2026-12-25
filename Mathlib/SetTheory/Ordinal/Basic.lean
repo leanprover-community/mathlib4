@@ -617,7 +617,7 @@ theorem lift_type_lt {α : Type u} {β : Type v} {r s} [IsWellOrder α r] [IsWel
   · exact (f.relIsoTrans (RelIso.preimage Equiv.ulift r)).transInitial
       (RelIso.preimage Equiv.ulift s).symm.toInitialSeg
 
-@[simp]
+@[simp, gcongr]
 theorem lift_le {a b : Ordinal} : lift.{u, v} a ≤ lift.{u, v} b ↔ a ≤ b :=
   inductionOn₂ a b fun α r _ β s _ => by
     rw [← lift_umax]
@@ -627,9 +627,11 @@ theorem lift_le {a b : Ordinal} : lift.{u, v} a ≤ lift.{u, v} b ↔ a ≤ b :=
 theorem lift_inj {a b : Ordinal} : lift.{u, v} a = lift.{u, v} b ↔ a = b := by
   simp_rw [le_antisymm_iff, lift_le]
 
-@[simp]
+@[simp, gcongr]
 theorem lift_lt {a b : Ordinal} : lift.{u, v} a < lift.{u, v} b ↔ a < b := by
   simp_rw [lt_iff_le_not_ge, lift_le]
+
+theorem lift_injective : Function.Injective lift := fun _ ↦ by simp
 
 @[simp]
 theorem lift_typein_top {r : α → α → Prop} {s : β → β → Prop}
@@ -698,10 +700,9 @@ theorem typein_lt_self {o : Ordinal} (i : o.ToType) : typein (α := o.ToType) (�
   simp_rw [← type_toType o]
   apply typein_lt_type
 
--- TODO: generalize to other well-orders
 @[simp]
-theorem enum_le_enum' (a : Ordinal) {o₁ o₂ : Iio (type (· < ·))} :
-    enum (· < ·) o₁ ≤ enum (α := a.ToType) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
+theorem enum_le_enum' [LinearOrder α] [WellFoundedLT α] {o₁ o₂ : Iio (typeLT α)} :
+    enum (· < ·) o₁ ≤ enum (α := α) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
   rw [← enum_le_enum, not_lt]
 
 theorem enum_zero_le' {o : Ordinal} (h0 : 0 < o) (a : o.ToType) :
@@ -839,7 +840,7 @@ theorem type_lt_withBot {α : Type u} [LinearOrder α] [WellFoundedLT α] :
 
 @[simp]
 theorem card_nat (n : ℕ) : card.{u} n = n := by
-  induction n <;> [simp; simp only [card_add, card_one, Nat.cast_succ, *]]
+  induction n <;> [simp; simp [Nat.cast_succ, *]]
 
 @[simp]
 theorem card_ofNat (n : ℕ) [n.AtLeastTwo] :
@@ -1247,7 +1248,7 @@ theorem card_le_ofNat {o} {n : ℕ} [n.AtLeastTwo] :
 
 @[simp]
 theorem card_eq_nat {o} {n : ℕ} : card o = n ↔ o = n := by
-  simp only [le_antisymm_iff, card_le_nat, nat_le_card]
+  simp [le_antisymm_iff]
 
 @[simp]
 theorem card_eq_zero {o} : card o = 0 ↔ o = 0 := by

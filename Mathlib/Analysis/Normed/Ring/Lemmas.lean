@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Topology.MetricSpace.Dilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed rings
 
@@ -227,7 +224,7 @@ end NNReal
 instance Int.instNormedCommRing : NormedCommRing ℤ where
   __ := instCommRing
   __ := instNormedAddCommGroup
-  norm_mul_le m n := by simp only [norm, Int.cast_mul, abs_mul, le_rfl]
+  norm_mul_le m n := by simp [norm]
 
 instance Int.instNormOneClass : NormOneClass ℤ :=
   ⟨by simp [← Int.norm_cast_real]⟩

@@ -91,7 +91,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
   simp only [hasEval_iff] at hx ⊢
   exact hx.mul_right _
 
-/-- [Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)][bourbaki1981]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
 theorem HasEval.map (hφ : Continuous φ) {a : R} (ha : HasEval a) :
     HasEval (φ a) := by
   simp only [hasEval_iff] at ha ⊢
@@ -199,7 +199,7 @@ theorem comp_eval₂ (hφ : Continuous φ) (ha : HasEval a)
     [CommRing T] [IsTopologicalRing T] [IsLinearTopology T T] [IsUniformAddGroup T]
     {ε : S →+* T} (hε : Continuous ε) :
     ε ∘ eval₂ φ a = eval₂ (ε.comp φ) (ε a) := by
-  refine eval₂_unique (by simp only [RingHom.coe_comp, hε.comp hφ]) (ha.map hε)
+  refine eval₂_unique (by simp [hε.comp hφ]) (ha.map hε)
     (hε.comp (continuous_eval₂ hφ ha)) (fun p ↦ ?_)
   simpa [Function.comp_apply, eval₂_coe] using p.hom_eval₂ φ ε a
 

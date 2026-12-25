@@ -41,8 +41,8 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* [N. Bourbaki, _Commutative Algebra_][bourbaki1989b] Chapter VI §3, Valuations.
-* <https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations>
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
+* {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
 
 ## Tags
 
@@ -97,7 +97,7 @@ end algebraMap
 
 instance id : vR.HasExtension vR where
   val_isEquiv_comap := by
-    simp only [Algebra.algebraMap_self, comap_id, IsEquiv.refl]
+    simp [IsEquiv.refl]
 
 theorem comp {A B ΓR ΓA ΓB : Type*} [CommRing A] [Ring B]
     [LinearOrderedCommMonoidWithZero ΓR] [LinearOrderedCommMonoidWithZero ΓA]
@@ -169,9 +169,9 @@ theorem instIsLocalHomValuationInteger {S ΓS : Type*} [CommRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] {vS : Valuation S ΓS}
     [vR.HasExtension vS] : IsLocalHom (algebraMap vR.integer vS.integer) where
   map_nonunit r hr := by
-    apply (Valuation.integer.integers (v := vR)).isUnit_of_one
+    apply (Valuation.integer.isIntegers (v := vR)).isUnit_of_one
     · exact (isUnit_map_iff (algebraMap R S) _).mp (hr.map (algebraMap _ S))
-    · apply (Valuation.integer.integers (v := vS)).one_of_isUnit at hr
+    · apply (Valuation.integer.isIntegers (v := vS)).one_of_isUnit at hr
       exact (val_map_eq_one_iff vR vS _).mp hr
 
 end integer
@@ -199,8 +199,9 @@ instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
 lemma coe_algebraMap_valuationSubring_eq (x : K₀) :
     (algebraMap K₀ L₀ x : L) = algebraMap K L (x : K) := rfl
 
-instance instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
-  inferInstanceAs (IsScalarTower vK.integer K L)
+@[deprecated "use infer_instance instead" (since := "2026-11-29")]
+theorem instIsScalarTower_valuationSubring : IsScalarTower K₀ K L :=
+  inferInstance
 
 instance instIsScalarTower_valuationSubring' : IsScalarTower K₀ L₀ L :=
   instIsScalarTowerInteger

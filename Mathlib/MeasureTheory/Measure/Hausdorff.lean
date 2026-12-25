@@ -104,7 +104,7 @@ dimension.
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.10][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.10]
 
 ## Tags
 
@@ -227,7 +227,7 @@ theorem borel_le_caratheodory (hm : IsMetric μ) : borel X ≤ μ.caratheodory :
 
 theorem le_caratheodory [MeasurableSpace X] [BorelSpace X] (hm : IsMetric μ) :
     ‹MeasurableSpace X› ≤ μ.caratheodory := by
-  rw [BorelSpace.measurable_eq (α := X)]
+  rw [BorelSpace.measurable_eq (X := X)]
   exact hm.borel_le_caratheodory
 
 end IsMetric
@@ -639,7 +639,7 @@ theorem hausdorffMeasure_zero_singleton (x : X) : μH[0] ({x} : Set X) = 1 := by
       rfl
     simp only [ENNReal.rpow_zero, le_iInf_iff]
     intro t hst _
-    rcases mem_iUnion.1 (hst (mem_singleton x)) with ⟨m, hm⟩
+    rcases mem_iUnion.1 (hst (mem_singleton_self x)) with ⟨m, hm⟩
     grw [← le_tsum _ m]
     have A : (t m).Nonempty := ⟨x, hm⟩
     simp [A]

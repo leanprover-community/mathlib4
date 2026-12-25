@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.SpreadingOut
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rational maps between schemes
 
@@ -283,7 +280,7 @@ lemma equiv.trans {f g h : X.PartialMap Y} : f.equiv g → g.equiv h → f.equiv
   dsimp at e₁ e₂
   simp only [restrict_domain, restrict_hom, ← X.homOfLE_homOfLE (U := W₁ ⊓ W₂) inf_le_left hW₁l,
     Category.assoc, e₁, ← X.homOfLE_homOfLE (U := W₁ ⊓ W₂) inf_le_right hW₂r, ← e₂]
-  simp only [homOfLE_homOfLE_assoc]
+  simp
 
 lemma equivalence_rel : Equivalence (@Scheme.PartialMap.equiv X Y) where
   refl := equiv.refl

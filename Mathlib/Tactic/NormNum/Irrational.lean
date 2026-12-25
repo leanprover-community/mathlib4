@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
-
 /-! # `norm_num` extension for `Irrational`
 
 This module defines a `norm_num` extension for `Irrational x ^ y` for rational `x` and `y`. It also
@@ -63,7 +61,7 @@ private theorem not_power_nat_pow {n p q : ℕ} (h_coprime : p.Coprime q) (hq : 
     rwa [Nat.factorization_pow, n.factorization_prod_pow_eq_self_of_le_factorization ?_]
     exact hf ▸ le_self_nsmul zero_le (by lia)
   ext z
-  rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.mapRange_apply, Nat.mul_div_cancel']
+  rw [smul_apply, smul_eq_mul, Finsupp.mapRange_apply, Nat.mul_div_cancel']
   simpa using h_coprime.symm.dvd_of_dvd_mul_left ⟨_, by simpa using congr(Nat.factorization $h z)⟩
 
 private theorem not_power_nat_of_bounds {n k d : ℕ}
@@ -96,13 +94,7 @@ private lemma eq_of_mul_eq_mul_of_coprime {a b x y : ℕ} (hab : a.Coprime b) (h
 private theorem not_power_rat_of_num_aux {a b d : ℕ}
     (h_coprime : a.Coprime b) (ha : ∀ x, a ≠ x ^ d) {q : ℚ} (hq : 0 ≤ q) :
     (a / b : ℚ) ≠ q ^ d := by
-  by_cases hb_zero : b = 0
-  · subst hb_zero
-    contrapose! ha
-    simp only [Nat.coprime_zero_right] at h_coprime
-    subst h_coprime
-    use 1
-    simp
+  have hb_zero : b ≠ 0 := h_coprime.ne_zero_of_ne_one (by simpa using ha 1)
   by_contra h
   rw [← Rat.num_div_den q] at h
   set x' := q.num

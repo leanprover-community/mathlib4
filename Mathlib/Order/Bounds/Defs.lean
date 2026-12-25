@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions about upper/lower bounds
 
@@ -41,8 +38,21 @@ variable {α : Type*} [LE α]
 def upperBounds (s : Set α) : Set α :=
   { x | ∀ ⦃a⦄, a ∈ s → a ≤ x }
 
-/-- A set is bounded above if there exists an upper bound. -/
-@[to_dual /-- A set is bounded below if there exists a lower bound. -/]
+/--
+A set is bounded above if there exists an upper bound.
+
+For the property of being unbounded, see also `IsCofinal`, which implies `¬BddAbove` on a linear
+order and is equivalent to it for a linear order with no maximum. See `IsCofinal.not_bddAbove`
+and `not_bddAbove_iff_isCofinal`.
+-/
+@[to_dual
+/--
+A set is bounded below if there exists a lower bound.
+
+For the property of being unbounded, see also `IsInitial`, which implies `¬BddBelow` on a linear
+order and is equivalent to it for a linear order with no maximum. See `IsCofinal.not_bddBelow`
+and `not_bddBelow_iff_isCoinitial`.
+-/]
 def BddAbove (s : Set α) :=
   (upperBounds s).Nonempty
 
@@ -64,8 +74,19 @@ such that `a ≤ b`. -/
 `b ∈ t` such that `b ≤ a`. -/]
 def IsCofinalFor (s t : Set α) := ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, a ≤ b
 
-/-- A set is cofinal when for every `x : α` there exists `y ∈ s` with `x ≤ y`. -/
-@[to_dual /-- A set is coinitial when for every `x : α` there exists `y ∈ s` with `y ≤ x`. -/]
+/--
+A set is cofinal when for every `x : α` there exists `y ∈ s` with `x ≤ y`.
+
+This implies `¬BddAbove` on a linear order and is equivalent to it for a linear order with no
+maximum. See `IsCofinal.not_bddAbove` and `not_bddAbove_iff_isCofinal`.
+-/
+@[to_dual
+/--
+A set is coinitial when for every `x : α` there exists `y ∈ s` with `y ≤ x`.
+
+This implies `¬BddBelow` on a linear order and is equivalent to it for a linear order with no
+maximum. See `IsCofinal.not_bddBelow` and `not_bddBelow_iff_isCoinitial`.
+-/]
 def IsCofinal (s : Set α) : Prop :=
   ∀ x, ∃ y ∈ s, x ≤ y
 

@@ -17,7 +17,8 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section

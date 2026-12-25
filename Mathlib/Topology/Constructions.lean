@@ -195,13 +195,16 @@ theorem DenseRange.quotient [Setoid X] [TopologicalSpace X] {f : Y → X} (hf : 
     DenseRange (Quotient.mk' ∘ f) :=
   Quotient.mk''_surjective.denseRange.comp hf continuous_coinduced_rng
 
-theorem continuous_map_of_le {α : Type*} [TopologicalSpace α]
-    {s t : Setoid α} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
+theorem continuous_map_of_le {X : Type*} [TopologicalSpace X]
+    {s t : Setoid X} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
   continuous_coinduced_rng
 
-theorem continuous_map_sInf {α : Type*} [TopologicalSpace α]
-    {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) : Continuous (Setoid.map_sInf h) :=
+theorem continuous_mapSInf {X : Type*} [TopologicalSpace X]
+    {S : Set (Setoid X)} {s : Setoid X} (h : s ∈ S) : Continuous (Setoid.mapSInf h) :=
   continuous_coinduced_rng
+
+@[deprecated (since := "2026-12-21")]
+alias continuous_map_sInf := continuous_mapSInf
 
 instance {p : X → Prop} [TopologicalSpace X] [DiscreteTopology X] : DiscreteTopology (Subtype p) :=
   ⟨bot_unique fun s _ => ⟨(↑) '' s, isOpen_discrete _, preimage_image_eq _ Subtype.val_injective⟩⟩
@@ -660,7 +663,7 @@ a continuous injective map is also discrete. -/
 theorem DiscreteTopology.preimage_of_continuous_injective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (s : Set Y) [DiscreteTopology s] {f : X → Y} (hc : Continuous f)
     (hinj : Function.Injective f) : DiscreteTopology (f ⁻¹' s) :=
-  DiscreteTopology.of_continuous_injective (β := s) (Continuous.restrict
+  DiscreteTopology.of_continuous_injective (Y := s) (Continuous.restrict
     (by exact fun _ x ↦ x) hc) ((MapsTo.restrict_inj _).mpr hinj.injOn)
 
 lemma Topology.IsCoinducing.restrictPreimage_of_isOpen {f : X → Y} (hf : IsCoinducing f)

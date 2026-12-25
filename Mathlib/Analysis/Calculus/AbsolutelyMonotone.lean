@@ -41,7 +41,7 @@ iterated derivative within `s` nonnegative.
 
 ## References
 
-* [D. V. Widder, _The Laplace Transform_][widder1941]
+* {cite "widder1941"}[D. V. Widder, _The Laplace Transform_]
 -/
 
 public section

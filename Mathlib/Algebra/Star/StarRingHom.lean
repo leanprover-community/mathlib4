@@ -19,7 +19,7 @@ As with `NonUnitalRingHom`, the multiplications are not assumed to be associativ
 
 ## Main definitions
 
-  * `NonUnitalStarRingHom`
+* `NonUnitalStarRingHom`
 
 ## Implementation
 
@@ -103,7 +103,7 @@ instance : NonUnitalRingHomClass (A →⋆ₙ+* B) A B where
 instance : StarHomClass (A →⋆ₙ+* B) A B where
   map_star f := f.map_star'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →⋆ₙ+* B) : A → B := f
 
 initialize_simps_projections NonUnitalStarRingHom (toFun → apply)
@@ -360,10 +360,10 @@ nonrec def symm (e : A ≃⋆+* B) : B ≃⋆+* A :=
 theorem toRingEquiv_symm (e : A ≃⋆+* B) :
     e.symm.toRingEquiv = e.toRingEquiv.symm := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (e : A ≃⋆+* B) : A → B := e
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A ≃⋆+* B) : B → A :=
   e.symm
 

@@ -94,8 +94,7 @@ theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (
   simp only [Pi.basis, LinearEquiv.trans_apply, Finsupp.sigmaFinsuppLEquivPiFinsupp_symm_apply,
     LinearEquiv.piCongrRight]
   dsimp
-  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, Finsupp.zero_apply,
-    Finsupp.single_eq_of_ne]
+  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, zero_apply, Finsupp.single_eq_of_ne]
   rintro ⟨⟩
   contradiction
 
@@ -123,7 +122,7 @@ noncomputable def basisFun : Basis η R (η → R) :=
 @[simp]
 theorem basisFun_apply [DecidableEq η] (i) :
     basisFun R η i = Pi.single i 1 := by
-  simp only [basisFun, Basis.coe_ofEquivFun, LinearEquiv.refl_symm, LinearEquiv.refl_apply]
+  simp [basisFun]
 
 @[simp]
 theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x i := by simp [basisFun]

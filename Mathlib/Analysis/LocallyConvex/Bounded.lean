@@ -33,7 +33,7 @@ This file defines natural or von Neumann bounded sets and proves elementary prop
 
 ## References
 
-* [Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section
@@ -352,7 +352,7 @@ end IsTopologicalAddGroup
 /-- The union of all bounded set is the whole space. -/
 theorem sUnion_isVonNBounded_eq_univ : ⋃₀ Set.ofPred (IsVonNBounded 𝕜) = (Set.univ : Set E) :=
   Set.eq_univ_iff_forall.mpr fun x =>
-    Set.mem_sUnion.mpr ⟨{x}, isVonNBounded_singleton _, Set.mem_singleton _⟩
+    Set.mem_sUnion.mpr ⟨{x}, isVonNBounded_singleton _, mem_singleton_self _⟩
 
 variable (𝕜 E)
 
@@ -578,7 +578,7 @@ variable {𝕜 : Type*} {E : Type*} [Zero E] [UniformSpace E] [SeminormedRing �
 instance [CompleteSpace E] : QuasiCompleteSpace 𝕜 E where
   quasiComplete _ _ := IsClosed.isComplete
 
-/-- [Bourbaki, _Topological Vector Spaces_, III §1.6][bourbaki1987] -/
+/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_, III §1.6] -/
 theorem isCompact_closure_of_totallyBounded_quasiComplete {E : Type*} {𝕜 : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul 𝕜 E]
     [QuasiCompleteSpace 𝕜 E] {s : Set E} (hs : TotallyBounded s) : IsCompact (closure s) :=

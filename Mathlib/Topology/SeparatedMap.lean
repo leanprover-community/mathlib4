@@ -20,8 +20,8 @@ A function from a topological space `X` is locally injective if every point of `
 has a neighborhood on which `f` is injective.
 A constant function is locally injective if and only if `X` is discrete.
 
-Given `f : X → Y` we can form the pullback $X \times_Y X$; the diagonal map
-$\Delta: X \to X \times_Y X$ is always an embedding. It is a closed embedding
+Given `f : X → Y` we can form the pullback $`X \times_Y X`; the diagonal map
+$`\Delta: X \to X \times_Y X` is always an embedding. It is a closed embedding
 iff `f` is a separated map, iff the equal locus of any two continuous maps
 coequalized by `f` is closed. It is an open embedding iff `f` is locally injective,
 iff any such equal locus is open. Therefore, if `f` is a locally injective separated map,
@@ -105,7 +105,7 @@ open Function.Pullback in
 theorem IsSeparatedMap.pullback {f : X → Y} (sep : IsSeparatedMap f) (g : A → Y) :
     IsSeparatedMap (@snd X Y A f g) := by
   rw [isSeparatedMap_iff_isClosed_diagonal] at sep ⊢
-  rw [← preimage_map_fst_pullbackDiagonal]
+  rw [← preimage_mapFst_pullbackDiagonal]
   refine sep.preimage (Continuous.mapPullback ?_ ?_) <;>
   apply_rules [continuous_fst, continuous_subtypeVal, Continuous.comp]
 
