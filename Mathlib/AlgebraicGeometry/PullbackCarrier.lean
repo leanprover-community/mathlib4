@@ -17,10 +17,10 @@ topological space of `pullback f g`, i.e. the fiber product `X ×[S] Y`.
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
+* `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
   of `X ×[S] Y` and pairs `(z, p)` of triples `z = (x, y, s)` with `f x = s = g y` and
   prime ideals `q` of `κ(x) ⊗[κ(s)] κ(y)`.
-- `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
+* `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
   `f x = s = g y`, there exists `z : X ×[S] Y` lying above `x` and `y`.
 
 We also give the ranges of `pullback.fst`, `pullback.snd` and `pullback.map`.
@@ -228,7 +228,7 @@ lemma SpecTensorTo_SpecOfPoint (t : ↑(pullback f g)) :
 lemma tensorCongr_SpecTensorTo {T T' : Triplet f g} (h : T = T') :
     Spec.map (Triplet.tensorCongr h).hom ≫ T.SpecTensorTo = T'.SpecTensorTo := by
   subst h
-  simp only [Triplet.tensorCongr_refl, Iso.refl_hom, Spec.map_id, Category.id_comp]
+  simp
 
 lemma Triplet.Spec_ofPointTensor_SpecTensorTo (T : Triplet f g) (p : Spec T.tensor) :
     Spec.map (Hom.residueFieldMap T.SpecTensorTo p) ≫
@@ -430,20 +430,18 @@ end Scheme
 
 namespace Surjective
 
-instance : MorphismProperty.IsStableUnderBaseChange @Surjective := by
+instance : MorphismProperty.IsStableUnderBaseChange surjective := by
   refine .mk' ?_
   introv hg
   simp only [surjective_iff, ← Set.range_eq_univ, Scheme.Pullback.range_fst] at hg ⊢
   rw [hg, Set.preimage_univ]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective g] :
     Surjective (pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  surjective.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective f] :
     Surjective (pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  surjective.pullback_snd _ _ inferInstance
 
 end AlgebraicGeometry.Surjective

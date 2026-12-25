@@ -33,16 +33,18 @@ charts here are obtained by composing the open partial homeomorphisms `stereogra
 isometries from `(ℝ ∙ v)ᗮ` to Euclidean space.
 
 We prove two lemmas about `C^n` maps:
+
 * `contMDiff_coe_sphere` states that the coercion map from the sphere into `E` is analytic;
-  this is a useful tool for constructing smooth maps *from* the sphere.
+  this is a useful tool for constructing smooth maps _from_ the sphere.
 * `contMDiff.codRestrict_sphere` states that a map from a manifold into the sphere is
   `C^m` if its lift to a map to `E` is `C^m`; this is a useful tool for constructing `C^m` maps
-  *to* the sphere.
+  _to_ the sphere.
 
 As an application we prove `contMDiffNegSphere`, that the antipodal map is analytic.
 
 Finally, we equip the `Circle` (defined in `Analysis.Complex.Circle` to be the sphere in `ℂ`
 centred at `0` of radius `1`) with the following structure:
+
 * a charted space with model space `EuclideanSpace ℝ (Fin 1)` (inherited from `Metric.Sphere`)
 * an analytic Lie group with model with corners `𝓡 1`
 
@@ -107,11 +109,13 @@ theorem continuousOn_stereoToFun :
   (contDiffOn_stereoToFun (n := 0)).continuousOn
 
 variable (v) in
-/-- Auxiliary function for the construction of the reverse direction of the stereographic
+/--
+Auxiliary function for the construction of the reverse direction of the stereographic
 projection.  This is a map from the orthogonal complement of a unit vector `v` in an inner product
 space `E` to `E`; we will later prove that it takes values in the unit sphere.
 
-For most purposes, use `stereoInvFun`, not `stereoInvFunAux`. -/
+For most purposes, use `stereoInvFun`, not `stereoInvFunAux`.
+-/
 def stereoInvFunAux (w : E) : E :=
   (‖w‖ ^ 2 + 4)⁻¹ • ((4 : ℝ) • w + (‖w‖ ^ 2 - 4) • v)
 
@@ -137,7 +141,7 @@ theorem hasFDerivAt_stereoInvFunAux (v : E) :
     HasFDerivAt (stereoInvFunAux v) (ContinuousLinearMap.id ℝ E) 0 := by
   have h₀ : HasFDerivAt (fun w : E => ‖w‖ ^ 2) (0 : StrongDual ℝ E) 0 := by
     convert (hasStrictFDerivAt_norm_sq (0 : E)).hasFDerivAt
-    simp only [map_zero, smul_zero]
+    simp
   have h₁ : HasFDerivAt (fun w : E => (‖w‖ ^ 2 + 4)⁻¹) (0 : StrongDual ℝ E) 0 := by
     convert! (hasFDerivAt_inv _).comp _ (h₀.add (hasFDerivAt_const 4 0)) <;> simp
   have h₂ : HasFDerivAt (fun w => (4 : ℝ) • w + (‖w‖ ^ 2 - 4) • v)
@@ -211,7 +215,7 @@ theorem stereo_left_inv (hv : ‖v‖ = 1) {x : sphere (0 : E) 1} (hx : (x : E) 
     rfl
   have hvy : ⟪v, y⟫_ℝ = 0 := Submodule.mem_orthogonal_singleton_iff_inner_right.mp y.property
   have pythag : 1 = a ^ 2 + ‖y‖ ^ 2 := by
-    have hvy' : ⟪a • v, y⟫_ℝ = 0 := by simp only [inner_smul_left, hvy, mul_zero]
+    have hvy' : ⟪a • v, y⟫_ℝ = 0 := by simp [inner_smul_left, hvy]
     convert norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ hvy' using 2
     · simp [← split]
     · simp [norm_smul, hv, ← sq, sq_abs]

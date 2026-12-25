@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Finset.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Update a function on a set of values
 
@@ -45,7 +42,7 @@ theorem updateFinset_singleton {y} :
   congr with j
   by_cases hj : j = i
   · cases hj
-    simp only [dite_eq_left, Finset.mem_singleton, update_self, updateFinset]
+    simp [updateFinset]
   · simp [hj, updateFinset]
 
 theorem update_eq_updateFinset {y} :

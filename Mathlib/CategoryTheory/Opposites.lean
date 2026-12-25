@@ -128,7 +128,7 @@ theorem op_comp_assoc {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} {Z' : Cᵒᵖ} {h 
 @[to_dual none]
 theorem unop_comp_assoc {X Y Z : Cᵒᵖ} {f : X ⟶ Y} {g : Y ⟶ Z} {Z' : C} {h : unop X ⟶ Z'} :
     (f ≫ g).unop ≫ h = g.unop ≫ f.unop ≫ h := by
-  simp only [unop_comp, Category.assoc]
+  simp
 
 section
 
@@ -590,8 +590,8 @@ attribute [to_dual existing op_inv] op_hom
 def unop {X Y : Cᵒᵖ} (f : X ≅ Y) : Y.unop ≅ X.unop where
   hom := f.hom.unop
   inv := f.inv.unop
-  hom_inv_id := by simp only [← unop_comp, f.inv_hom_id, unop_id]
-  inv_hom_id := by simp only [← unop_comp, f.hom_inv_id, unop_id]
+  hom_inv_id := by simp [← unop_comp, f.inv_hom_id]
+  inv_hom_id := by simp [← unop_comp, f.hom_inv_id]
 
 attribute [to_dual existing unop_inv] unop_hom
 
@@ -839,6 +839,7 @@ instance decidableEqOfUnop (A B : Cᵒᵖ) [DecidableEq (unop B ⟶ unop A)] : D
 /-- The equivalence between isomorphisms of the form `A ≅ B` and `B.unop ≅ A.unop`.
 
 Note this is definitionally the same as the other three variants:
+
 * `(Opposite.op A ≅ B) ≃ (B.unop ≅ A)`
 * `(A ≅ Opposite.op B) ≃ (B ≅ A.unop)`
 * `(Opposite.op A ≅ Opposite.op B) ≃ (B ≅ A)`

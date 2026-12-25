@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.Topology.ContinuousMap.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Character space of a topological algebra
 
@@ -186,11 +183,17 @@ variable [CommRing 𝕜] [NoZeroDivisors 𝕜] [TopologicalSpace 𝕜] [Continuo
 theorem apply_mem_spectrum [Nontrivial 𝕜] (φ : characterSpace 𝕜 A) (a : A) : φ a ∈ spectrum 𝕜 a :=
   AlgHom.apply_mem_spectrum φ a
 
-theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : RingHom.ker φ = RingHom.ker ψ) : φ = ψ := by
+/-- Reinterpret a character as a ring homomorphism. -/
+noncomputable def toRingHom (φ : characterSpace 𝕜 A) : A →+* 𝕜 := .ofClass φ
+
+@[simp]
+lemma coe_toRingHom (φ : characterSpace 𝕜 A) : ⇑(toRingHom φ) = φ := rfl
+
+theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : (toRingHom φ).ker = (toRingHom ψ).ker) : φ = ψ := by
   ext x
-  have : x - algebraMap 𝕜 A (ψ x) ∈ RingHom.ker φ := by
-    simpa only [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes] using! sub_self (ψ x)
-  rwa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] at this
+  have : x - algebraMap 𝕜 A (ψ x) ∈ (toRingHom φ).ker := by
+    simp [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes]
+  simpa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] using this
 
 end Ring
 
@@ -202,8 +205,9 @@ variable [Field 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜] [ContinuousCo
 variable [Ring A] [TopologicalSpace A] [Algebra 𝕜 A]
 
 /-- The `RingHom.ker` of `φ : characterSpace 𝕜 A` is maximal. -/
-instance ker_isMaximal (φ : characterSpace 𝕜 A) : (RingHom.ker φ).IsMaximal :=
-  RingHom.ker_isMaximal_of_surjective φ fun z ↦ ⟨algebraMap 𝕜 A z, by simp [AlgHomClass.commutes]⟩
+instance ker_isMaximal (φ : characterSpace 𝕜 A) : (CharacterSpace.toRingHom φ).ker.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective (CharacterSpace.toRingHom φ)
+    fun z ↦ ⟨algebraMap 𝕜 A z, by simp [AlgHomClass.commutes]⟩
 
 end Kernel
 

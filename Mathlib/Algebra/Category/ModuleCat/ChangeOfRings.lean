@@ -42,6 +42,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 ## Notation
 
 Let `R, S` be rings and `f : R →+* S`
+
 * if `M` is an `R`-module, `s : S` and `m : M`, then `s ⊗ₜ[R, f] m` is the pure tensor
   `s ⊗ m : S ⊗[R, f] M`.
 -/
@@ -295,7 +296,7 @@ end
 def restrictScalarsEquivalenceOfRingEquiv {R S : Type*} [Ring R] [Ring S] (e : R ≃+* S) :
     ModuleCat S ≌ ModuleCat R where
   functor := ModuleCat.restrictScalars e.toRingHom
-  inverse := ModuleCat.restrictScalars e.symm
+  inverse := ModuleCat.restrictScalars e.symm.toRingHom
   unitIso := (restrictScalarsId S).symm ≪≫
     restrictScalarsComp' _ _ _ e.toRingHom_comp_symm_toRingHom.symm
   counitIso := (restrictScalarsComp' _ _ _ e.symm_toRingHom_comp_toRingHom.symm).symm ≪≫
@@ -351,10 +352,12 @@ section ModuleCat.Unbundled
 
 variable (M : Type v) [AddCommMonoid M] [Module R M]
 
-/-- Tensor product of elements along a base change.
+/--
+Tensor product of elements along a base change.
 
 This notation is necessary because we need to reason about `s ⊗ₜ m` where `s : S` and `m : M`;
-without this notation, one needs to work with `s : (restrictScalars f).obj ⟨S⟩`. -/
+without this notation, one needs to work with `s : (restrictScalars f).obj ⟨S⟩`.
+-/
 scoped[ChangeOfRings] notation:100 s:100 " ⊗ₜ[" R "," f "] " m:101 =>
   @TensorProduct.tmul R _ _ _ _ _ (Module.compHom _ f) _ s m
 
@@ -432,7 +435,7 @@ lemma hom_ext {M : ModuleCat R} {N : ModuleCat S}
   change α (s ⊗ₜ m) = β (s ⊗ₜ m)
   have : s ⊗ₜ[R] (m : M) = s • (1 : S) ⊗ₜ[R] m := by
     rw [ExtendScalars.smul_tmul, mul_one]
-  simp only [this, map_smul, h]
+  simp [this, h]
 
 end ExtendScalars
 
@@ -488,7 +491,8 @@ end Unbundled
 
 variable (M : ModuleCat.{v} R)
 
-/-- If `M` is an `R`-module, then the set of `R`-linear maps `S →ₗ[R] M` is an `S`-module with
+/--
+If `M` is an `R`-module, then the set of `R`-linear maps `S →ₗ[R] M` is an `S`-module with
 scalar multiplication defined by `s • l := x ↦ l (x • s)`.
 
 This is an implementation detail: use `(coextendScalars f).obj` instead.

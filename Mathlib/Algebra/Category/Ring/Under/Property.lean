@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Under.Limits
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
@@ -19,9 +19,9 @@ In this file we translate ring theoretic properties of a property of ring homomo
 
 ## Main results
 
-- `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
+* `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
   `P.Under ⊤ R` has finite limits.
-- `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
+* `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
   base change along arbitrary morphisms preserve finite limits.
 -/
 
@@ -131,6 +131,13 @@ lemma Under.hasFiniteLimits (hQi : RingHom.RespectsIso Q)
   have := hQp.hasFiniteProducts hQi
   have := hQe.hasEqualizers hQi
   hasFiniteLimits_of_hasEqualizers_and_finite_products
+
+lemma Under.isClosedUnderFiniteLimits (hQi : RingHom.RespectsIso Q)
+    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) (R : CommRingCat.{u}) :
+    (RingHom.toMorphismProperty Q).underObj (X := R).IsClosedUnderFiniteLimits :=
+  have := hQp.isClosedUnderLimitsOfShape hQi R
+  have := hQe.isClosedUnderLimitsOfShape hQi R
+  .of_finiteProducts_of_equalizers _
 
 end CommRingCat
 

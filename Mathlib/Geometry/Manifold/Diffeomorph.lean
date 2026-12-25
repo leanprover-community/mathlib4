@@ -28,6 +28,7 @@ This file implements diffeomorphisms.
   model `I` and `M` with model `I.transContinuousLinearEquiv e`.
 
 This file also provides diffeomorphisms related to products and disjoint unions.
+
 * `Diffeomorph.prodCongr`: the product of two diffeomorphisms
 * `Diffeomorph.prodComm`: `M × N` is diffeomorphic to `N × M`
 * `Diffeomorph.prodAssoc`: `(M × N) × N'` is diffeomorphic to `M × (N × N')`

@@ -18,7 +18,6 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 
 * `UniqueFactorizationMonoid.iff_forall_isPrincipal_of_height_eq_one` : Let `R` be a
   Noetherian domain. Then `R` is a UFD if and only if every height `1` prime ideal is principal.
-
 * `UniqueFactorizationMonoid.iff_localizationAway_of_prime` : Let `R` be a Noetherian domain,
   `x ∈ R` be a prime element. Then `R` is a UFD if and only if `Rₓ` is a UFD.
 -/
@@ -36,7 +35,6 @@ include hx hxp
 theorem isPrincipal_of_isPrincipal_isLocalizationAway_of_prime
     (S : Type*) [CommRing S] [Algebra R S] [IsLocalization.Away x S]
     (hp : (map (algebraMap R S) p).IsPrincipal) : p.IsPrincipal := by
-  have := (disjoint_powers_iff_notMem_of_isPrime x).mpr hxp
   by_cases hpbot : p = ⊥
   · simp [hpbot, bot_isPrincipal]
   · have hi := IsLocalization.injective S (powers_le_nonZeroDivisors_of_noZeroDivisors hx.ne_zero)

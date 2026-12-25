@@ -24,6 +24,7 @@ We show that right adjoints are examples of final functors, while
 left adjoints are examples of initial functors.
 
 For final functors, we prove that the following three statements are equivalent:
+
 1. `F : C ⥤ D` is final.
 2. Every functor `G : D ⥤ E` has a colimit if and only if `F ⋙ G` does,
    and these colimits are isomorphic via `colimit.pre G F`.
@@ -48,7 +49,7 @@ Grothendieck construction (`Grothendieck.pre` and `Grothendieck.map`).
 ## Naming
 
 There is some discrepancy in the literature about naming; some say 'cofinal' instead of 'final'.
-The explanation for this is that the 'co' prefix here is *not* the usual category-theoretic one
+The explanation for this is that the 'co' prefix here is _not_ the usual category-theoretic one
 indicating duality, but rather indicating the sense of "along with".
 
 ## See also
@@ -64,7 +65,7 @@ Dualise condition 3 above and the implications 2 ⇒ 3 and 3 ⇒ 1 to initial fu
 
 * https://stacks.math.columbia.edu/tag/09WN
 * https://ncatlab.org/nlab/show/final+functor
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Section 2.11.
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.11.
   (Note he reverses the roles of definition and main result relative to here!)
 -/
 
@@ -196,7 +197,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : d ⟶ F.obj X₀` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : d ⟶ F.obj X), Sort*)
     (h₁ :
@@ -366,7 +367,8 @@ def colimitCoconeOfComp (t : ColimitCocone (F ⋙ G)) : ColimitCocone G where
   cocone := extendCocone.obj t.cocone
   isColimit := (isColimitExtendCoconeEquiv F _).symm t.isColimit
 
-/-- When `F` is final, and `F ⋙ G` has a colimit, then `G` has a colimit also.
+/--
+When `F` is final, and `F ⋙ G` has a colimit, then `G` has a colimit also.
 
 We can't make this an instance, because `F` is not determined by the goal.
 (Even if this weren't a problem, it would cause a loop with `comp_hasColimit`.)
@@ -535,7 +537,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : F.obj X₀ ⟶ d` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : F.obj X ⟶ d), Sort*)
     (h₁ :
@@ -700,7 +702,8 @@ def limitConeOfComp (t : LimitCone (F ⋙ G)) : LimitCone G where
   cone := extendCone.obj t.cone
   isLimit := (isLimitExtendConeEquiv F _).symm t.isLimit
 
-/-- When `F` is initial, and `F ⋙ G` has a limit, then `G` has a limit also.
+/--
+When `F` is initial, and `F ⋙ G` has a limit, then `G` has a limit also.
 
 We can't make this an instance, because `F` is not determined by the goal.
 (Even if this weren't a problem, it would cause a loop with `comp_hasLimit`.)
@@ -956,7 +959,8 @@ open CategoryTheory.Functor
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 
-/-- Final functors preserve filteredness.
+/--
+Final functors preserve filteredness.
 
 This can be seen as a generalization of `IsFiltered.of_right_adjoint` (which states that right
 adjoints preserve filteredness), as right adjoints are always final, see `final_of_adjunction`.
@@ -973,7 +977,7 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
     · refine ⟨F.obj (IsFiltered.coeq q₁ q₂),
         Final.homToLift F Y ≫ F.map (q₁ ≫ IsFiltered.coeqHom q₁ q₂), ?_⟩
       conv_lhs => rw [IsFiltered.coeq_condition]
-      simp only [F.map_comp, ← reassoc_of% h, StructuredArrow.mk_hom_eq_self, Category.assoc]
+      simp [F.map_comp, ← reassoc_of% h]
     have h₀ : P (StructuredArrow.mk (f ≫ Final.homToLift F Y)) := ⟨_, 𝟙 _, 𝟙 _, by simp⟩
     refine isPreconnected_induction P ?_ ?_ h₀ _
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
@@ -981,9 +985,10 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
       refine ⟨W, q₄, q₂ ≫ q₃, ?_⟩
       rw [F.map_comp, ← reassoc_of% hq, ← F.map_comp, hq', F.map_comp, StructuredArrow.w_assoc]
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
-      exact ⟨Z, h.right ≫ q₁, q₂, by simp only [F.map_comp, StructuredArrow.w_assoc, hq]⟩
+      exact ⟨Z, h.right ≫ q₁, q₂, by simp [F.map_comp, hq]⟩
 
-/-- Final functors preserve filteredness.
+/--
+Final functors preserve filteredness.
 
 This can be seen as a generalization of `IsFiltered.of_right_adjoint` (which states that right
 adjoints preserve filteredness), as right adjoints are always final, see `final_of_adjunction`.
@@ -992,7 +997,8 @@ theorem IsFiltered.of_final (F : C ⥤ D) [Final F] [IsFiltered C] : IsFiltered 
 { IsFilteredOrEmpty.of_final F with
   nonempty := Nonempty.map F.obj IsFiltered.nonempty }
 
-/-- Initial functors preserve cofilteredness.
+/--
+Initial functors preserve cofilteredness.
 
 This can be seen as a generalization of `IsCofiltered.of_left_adjoint` (which states that left
 adjoints preserve cofilteredness), as right adjoints are always initial,
@@ -1003,7 +1009,8 @@ theorem IsCofilteredOrEmpty.of_initial (F : C ⥤ D) [Initial F] [IsCofilteredOr
   have : IsFilteredOrEmpty Dᵒᵖ := IsFilteredOrEmpty.of_final F.op
   isCofilteredOrEmpty_of_isFilteredOrEmpty_op _
 
-/-- Initial functors preserve cofilteredness.
+/--
+Initial functors preserve cofilteredness.
 
 This can be seen as a generalization of `IsCofiltered.of_left_adjoint` (which states that left
 adjoints preserve cofilteredness), as right adjoints are always initial,

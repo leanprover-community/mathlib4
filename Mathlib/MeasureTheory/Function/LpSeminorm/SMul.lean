@@ -25,7 +25,7 @@ variable {α F : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ 
 section Lp
 
 /-!
-### Bounded actions by normed rings
+## Bounded actions by normed rings
 In this section we show inequalities on the norm.
 -/
 
@@ -109,7 +109,7 @@ theorem MemLp.const_mul' {f : α → 𝕜} (hf : MemLp f p μ) (c : 𝕜) : MemL
 end ENormSMulClass
 
 /-!
-### Bounded actions by normed division rings
+## Bounded actions by normed division rings
 The inequalities in the previous section are now tight.
 
 TODO: do these results hold for any `NormedRing` assuming `NormSMulClass`?
@@ -162,7 +162,7 @@ theorem eLpNorm_const_mul_ennreal {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hf :
   rcases eq_or_ne p 0 with rfl | hp
   · simp [hf, hcf]
   rcases eq_or_ne p ∞ with rfl | hp'
-  · simp only [eLpNorm_exponent_top, hf, hcf, eLpNormEssSup, eNorm_eq_self, c.essSup_const_mul]
+  · simp [hf, hcf, eLpNormEssSup, c.essSup_const_mul]
   simp only [eLpNorm_eq_eLpNorm' hp hp', hf, (hf.aemeasurable.const_mul c).aestronglyMeasurable]
   exact eLpNorm'_const_mul_ennreal (ENNReal.toReal_pos hp hp') hf
 

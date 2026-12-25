@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Sites.CoversTop.Over
 
 import Mathlib.CategoryTheory.Limits.Shapes.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quasicoherent sheaves
 
@@ -344,12 +341,10 @@ lemma isQuasicoherent_pushforward_of_isLeftAdjoint (η : (pushforward φ).obj (u
   apply +allowSynthFailures isQuasicoherent_pushforward G φ η _
   intro X Y f
   let G' := Over.post (X := X) G ⋙ Over.map f
-  have : G'.IsContinuous (K.over X) (J.over Y) := Functor.isContinuous_comp _ _ _ (J.over _) _
   have : G'.IsCocontinuous (K.over X) (J.over Y) := isCocontinuous_comp _ _ _ (J.over _)
   let a : S.over X ⟶
       (G'.sheafPushforwardContinuous RingCat.{u} (K.over X) (J.over Y)).obj (R.over Y) :=
     ((Over.forget X).sheafPushforwardContinuous RingCat.{u} (K.over X) K).map φ
-  have : (pushforward.{u} a).IsLeftAdjoint := isLeftAdjoint_pushforward_of_isIso a
   infer_instance
 
 end map
@@ -432,7 +427,17 @@ noncomputable def QuasicoherentData.bind {R : Sheaf J RingCat.{u}}
   presentation i :=
     letI e := pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv ((D i.1).X i.2))
       (S := (R.over _).over _) (R := R.over _) (𝟙 _) (𝟙 _)
-      (by ext : 2; exact R.obj.map_id _) (by ext : 2; exact R.obj.map_id _)
+      (by
+        ext : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom, pushforwardIdHom_hom,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom, ObjectProperty.ι_obj]
+        exact R.obj.map_id _)
+      (by
+        ext : 3
+        simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.ι_obj,
+          Functor.sheafPushforwardContinuousNatTrans_app_hom, pushforwardIdHom_hom,
+          PresheafOfModules.pushforwardIdHom_app]
+        exact R.obj.map_id _)
     (((D i.1).presentation i.2).map e.inverse (.refl _)).ofIsIso
       (e.fullyFaithfulFunctor.preimageIso
       (by exact e.counitIso.app ((M.over (X i.1)).over ((D i.1).X i.2)))).hom

@@ -26,7 +26,7 @@ second countable.
 
 ## Notation
 
-- `ℝₗ`: Sorgenfrey line.
+* `ℝₗ`: Sorgenfrey line.
 
 ## TODO
 
@@ -110,7 +110,7 @@ theorem isOpen_iff {s : Set ℝₗ} : IsOpen s ↔ ∀ x ∈ s, ∃ y > x, Ico x
   isOpen_iff_mem_nhds.trans <| forall₂_congr fun x _ => (nhds_basis_Ico x).mem_iff
 
 theorem isClosed_iff {s : Set ℝₗ} : IsClosed s ↔ ∀ x, x ∉ s → ∃ y > x, Disjoint (Ico x y) s := by
-  simp only [← isOpen_compl_iff, isOpen_iff, mem_compl_iff, subset_compl_iff_disjoint_right]
+  simp [← isOpen_compl_iff, isOpen_iff, subset_compl_iff_disjoint_right]
 
 theorem exists_Ico_disjoint_closed {a : ℝₗ} {s : Set ℝₗ} (hs : IsClosed s) (ha : a ∉ s) :
     ∃ b > a, Disjoint (Ico a b) s :=
@@ -134,7 +134,7 @@ theorem continuous_toReal : Continuous toReal :=
     exact inf_le_left
 
 instance : OrderClosedTopology ℝₗ :=
-  ⟨(isClosed_le_prod (α := ℝ)).preimage (continuous_toReal.prodMap continuous_toReal)⟩
+  ⟨(isClosed_le_prod (X := ℝ)).preimage (continuous_toReal.prodMap continuous_toReal)⟩
 
 instance : ContinuousAdd ℝₗ := by
   refine ⟨continuous_iff_continuousAt.2 ?_⟩
@@ -307,9 +307,8 @@ theorem not_separatedNhds_rat_irrational_antidiag :
   · exact Ioo_subset_Ico_self hxn
   · exact left_mem_Ico.2 h₀'
   · exact left_mem_Ico.2 h₀'
-  · refine (nhds_antitone_basis_Ico_inv_pnat (-x)).antitone hnN ⟨neg_le_neg hxn.1.le, ?_⟩
-    simp only [add_neg_lt_iff_le_add', lt_neg_add_iff_add_lt]
-    exact hxn.2
+  · exact (nhds_antitone_basis_Ico_inv_pnat (-x)).antitone hnN
+      ⟨neg_le_neg hxn.1.le, by linarith [hxn.2]⟩
 
 /-- Topology on the Sorgenfrey line is not metrizable. -/
 theorem not_metrizableSpace : ¬MetrizableSpace ℝₗ := by

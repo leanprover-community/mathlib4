@@ -22,7 +22,6 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 * `Topology.ClosureCompl.IsObtainable` is the binary inductive predicate saying that a set can be
   obtained from another using the closure and complement operations.
-
 * `Topology.ClosureCompl.theFourteen` is an explicit multiset of fourteen sets obtained from a
   given set using the closure and complement operations.
 
@@ -30,10 +29,9 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 * `Topology.ClosureCompl.mem_theFourteen_iff_isObtainable`:
   a set `t` is obtainable by from `s` if and only if they are in the Multiset `theFourteen s`.
-
 * `Topology.ClosureCompl.ncard_isObtainable_le_fourteen`:
   for an arbitrary set `s`, there are at most 14 distinct sets that can be obtained from `s` using
-  the closure and complement operations (the **Kuratowski closure-complement theorem**).
+  the closure and complement operations (the *Kuratowski closure-complement theorem*).
 
 ## Notation
 
@@ -43,8 +41,8 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 ## References
 
-* https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem
-* https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf
+* {url}`https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem`
+* {url}`https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf`
 -/
 
 @[expose] public section
@@ -102,7 +100,7 @@ theorem mem_theFourteen_iff_isObtainable {s t : Set X} :
       exact IsObtainable.base
   mpr := (·.mem_theFourteen)
 
-/-- **Kuratowski's closure-complement theorem**: the number of obtainable sets via closure and
+/-- *Kuratowski's closure-complement theorem*: the number of obtainable sets via closure and
 complement operations from a single set `s` is at most 14. -/
 theorem ncard_isObtainable_le_fourteen (s : Set X) : {t | IsObtainable s t}.ncard ≤ 14 := by
   convert! Set.ncard_coe_finset _ ▸ (theFourteen s).toFinset_card_le

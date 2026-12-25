@@ -41,7 +41,7 @@ open ENNReal (ofReal)
 open scoped ENNReal NNReal Topology
 
 /-!
-### Definition of the Lebesgue measure and lengths of intervals
+## Definition of the Lebesgue measure and lengths of intervals
 -/
 
 namespace Real
@@ -227,7 +227,7 @@ theorem _root_.Filter.Eventually.volume_pos_of_nhds_real {p : ℝ → Prop} {a :
   simpa [-mem_Ioo] using hx.1.trans hx.2
 
 /-!
-### Volume of a box in `ℝⁿ`
+## Volume of a box in `ℝⁿ`
 -/
 
 theorem volume_Icc_pi {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
@@ -297,7 +297,7 @@ theorem volume_pi_le_diam_pow (s : Set (ι → ℝ)) : volume s ≤ ediam s ^ Fi
       simp only [ENNReal.coe_one, one_mul, Finset.prod_const, Fintype.card]
 
 /-!
-### Images of the Lebesgue measure under multiplication in ℝ
+## Images of the Lebesgue measure under multiplication in ℝ
 -/
 
 theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
@@ -343,7 +343,7 @@ theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
     _ = ENNReal.ofReal (abs a⁻¹) * volume s := by rw [map_volume_mul_right h]; rfl
 
 /-!
-### Images of the Lebesgue measure under translation/linear maps in ℝⁿ
+## Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 -/
 
 open Matrix
@@ -431,6 +431,16 @@ theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℝ) →ₗ[ℝ] 
     rw [A, B]
     apply map_matrix_volume_pi_eq_smul_volume_pi
     rwa [A] at hf
+
+open scoped Pointwise in
+/-- One-dimensional **Brunn–Minkowski theorem**.
+
+See also **Cauchy-Davenport Theorem** at `cauchy_davenport_mul_of_linearOrder_isCancelMul` for a
+similar result for the counting measure. -/
+theorem volume_add_volume_le {A B : Set ℝ} (hA : A.Nonempty) (hB : B.Nonempty) :
+    volume A + volume B ≤ volume (A + B) := by
+  grw [measure_add_measure_le_measure_add_add_iSup (by simp) (by simp) (by simp) hA hB]
+  simp
 
 end Real
 

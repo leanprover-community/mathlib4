@@ -16,11 +16,13 @@ public import Mathlib.Order.Setoid.Basic
 This file develops the basic theory of left and right cosets.
 
 When `G` is a group and `a : G`, `s : Set G`, with  `open scoped Pointwise` we can write:
+
 * the left coset of `s` by `a` as `a • s`
 * the right coset of `s` by `a` as `MulOpposite.op a • s` (or `op a • s` with `open MulOpposite`,
   or `s <• a` with `open scoped Pointwise RightActions`)
 
 If instead `G` is an additive group, we can write (with  `open scoped Pointwise` still)
+
 * the left coset of `s` by `a` as `a +ᵥ s`
 * the right coset of `s` by `a` as `AddOpposite.op a +ᵥ s` (or `op a +ᵥ s` with `open AddOpposite`,
   or `s <+ᵥ a` with `open scoped Pointwise RightActions`)
@@ -306,7 +308,7 @@ lemma orbit_mk_eq_smul (x : α) : MulAction.orbitRel.Quotient.orbit (x : α ⧸ 
 @[to_additive]
 lemma orbit_eq_out_smul (x : α ⧸ s) : MulAction.orbitRel.Quotient.orbit x = x.out • s := by
   induction x using QuotientGroup.induction_on
-  simp only [orbit_mk_eq_smul, ← eq_class_eq_leftCoset, Quotient.out_eq']
+  simp [orbit_mk_eq_smul, ← eq_class_eq_leftCoset]
 
 end QuotientGroup
 

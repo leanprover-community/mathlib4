@@ -13,7 +13,7 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # Dirichlet convolution of sequences and products of L-series
 
-We define the *Dirichlet convolution* `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
+We define the _Dirichlet convolution_ `f ⍟ g` of two sequences `f g : ℕ → R` with values in a
 semiring `R` by `(f ⍟ g) n = ∑ (k * m = n), f k * g m` when `n ≠ 0` and `(f ⍟ g) 0 = 0`.
 Technically, this is done by transporting the existing definition for `ArithmeticFunction R`;
 see `LSeries.convolution`. We show that these definitions agree (`LSeries.convolution_def`).
@@ -30,7 +30,7 @@ open scoped LSeries.notation
 open Complex LSeries
 
 /-!
-### Dirichlet convolution of two functions
+## Dirichlet convolution of two functions
 -/
 
 open Nat
@@ -56,9 +56,11 @@ lemma ArithmeticFunction.toArithmeticFunction_eq_self {R : Type*} [Zero R]
   ext n
   simp +contextual [toArithmeticFunction]
 
-/-- Dirichlet convolution of two sequences.
+/--
+Dirichlet convolution of two sequences.
 
-We define this in terms of the already existing definition for arithmetic functions. -/
+We define this in terms of the already existing definition for arithmetic functions.
+-/
 noncomputable def LSeries.convolution {R : Type*} [Semiring R] (f g : ℕ → R) : ℕ → R :=
   ⇑(toArithmeticFunction f * toArithmeticFunction g)
 
@@ -90,7 +92,7 @@ lemma convolution_map_zero {R : Type*} [Semiring R] (f g : ℕ → R) : (f ⍟ g
   simp [convolution_def]
 
 /-!
-### Multiplication of L-series
+## Multiplication of L-series
 -/
 
 /-- We give an expression of the `LSeries.term` of the convolution of two functions
@@ -174,7 +176,7 @@ lemma LSeries.abscissaOfAbsConv_convolution_le (f g : ℕ → ℂ) :
 namespace ArithmeticFunction
 
 /-!
-### Versions for arithmetic functions
+## Versions for arithmetic functions
 -/
 
 /-- The L-series of the (convolution) product of two `ℂ`-valued arithmetic functions `f` and `g`

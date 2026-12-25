@@ -21,7 +21,7 @@ We first phrase these exact sequences by using the pre- or post-composition with
 the class in `Ext S.X₃ S.X₁ 1` attached to the short exact sequence.
 Our understanding is that for the covariant exact long exact sequence,
 the morphism `Ext X S.X₃ n₀ → Ext X S.X₁ n₁` we obtain in this way is the connecting
-homomorphism from [conrad2000]. However, for the contravariant
+homomorphism from {cite "conrad2000"}[Conrad 2000]. However, for the contravariant
 long exact sequence, the precomposition `Ext S.X₁ Y n₀ → Ext S.X₃ Y n₁` with the class
 in `Ext S.X₃ S.X₁ 1` is the standard connecting homomorphism only up to the multiplication
 with the sign `(-1) ^ n₁`. This is the reason why we introduce a definition `Ext.δ`
@@ -30,7 +30,7 @@ also restated using `Ext.δ` instead of the pre-composition with the class in `E
 
 ## References
 
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section
@@ -55,7 +55,7 @@ lemma hom_comp_singleFunctor_map_shift [HasDerivedCategory.{w'} C]
     {X Y Z : C} {n : ℕ} (x : Ext X Y n) (f : Y ⟶ Z) :
     x.hom ≫ ((DerivedCategory.singleFunctor C 0).map f)⟦(n : ℤ)⟧' =
       (x.comp (mk₀ f) (add_zero n)).hom := by
-  simp only [comp_hom, mk₀_hom, ShiftedHom.comp_mk₀]
+  simp [ShiftedHom.comp_mk₀]
 
 variable {X : C} {S : ShortComplex C} (hS : S.ShortExact)
 
@@ -78,8 +78,8 @@ lemma covariant_sequence_exact₂' (n : ℕ) :
       (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n))) (by
         ext x
         dsimp
-        simp only [bilinearComp_apply_apply, comp_assoc_of_third_deg_zero, mk₀_comp_mk₀,
-          ShortComplex.zero, mk₀_zero, comp_zero])).Exact := by
+        simp only [bilinearComp_apply_apply, comp_assoc_of_second_deg_zero, mk₀_comp_mk₀,
+          ShortComplex.zero, mk₀_zero, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₂ _
     (hS.singleTriangle_distinguished) n
@@ -99,7 +99,7 @@ lemma covariant_sequence_exact₃' :
         ext x
         dsimp
         simp only [bilinearComp_apply_apply, comp_assoc_of_second_deg_zero,
-          ShortComplex.ShortExact.comp_extClass, comp_zero])).Exact := by
+          ShortComplex.ShortExact.comp_extClass, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₃ _
     (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -118,7 +118,7 @@ lemma covariant_sequence_exact₁' :
         ext x
         dsimp
         simp only [bilinearComp_apply_apply, comp_assoc_of_third_deg_zero,
-          ShortComplex.ShortExact.extClass_comp, comp_zero])).Exact := by
+          ShortComplex.ShortExact.extClass_comp, comp_zero, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveCoyoneda.obj (op ((singleFunctor C 0).obj X))).homologySequence_exact₁ _
     (hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -195,7 +195,7 @@ lemma singleFunctor_map_comp_hom [HasDerivedCategory.{w'} C]
     {X Y Z : C} (f : X ⟶ Y) {n : ℕ} (x : Ext Y Z n) :
     (DerivedCategory.singleFunctor C 0).map f ≫ x.hom =
       ((mk₀ f).comp x (zero_add n)).hom := by
-  simp only [comp_hom, mk₀_hom, ShiftedHom.mk₀_comp]
+  simp [ShiftedHom.mk₀_comp]
 
 lemma preadditiveYoneda_homologySequenceδ_singleTriangle_apply
     [HasDerivedCategory.{w'} C] {Y : C} {n₀ : ℕ} (x : Ext S.X₁ Y n₀)
@@ -214,8 +214,8 @@ lemma contravariant_sequence_exact₂' (n : ℕ) :
       (AddCommGrpCat.ofHom ((mk₀ S.f).precomp Y (zero_add n))) (by
         ext
         dsimp
-        simp only [bilinearComp_apply_apply, mk₀_comp_mk₀_assoc, ShortComplex.zero,
-          mk₀_zero, zero_comp])).Exact := by
+        simp only [bilinearComp_apply_apply, mk₀_comp_mk₀_assoc, ShortComplex.zero, mk₀_zero,
+          zero_comp, zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₂ _
     (op_distinguished _ hS.singleTriangle_distinguished) n
@@ -234,8 +234,8 @@ lemma contravariant_sequence_exact₁' :
       (AddCommGrpCat.ofHom (hS.extClass.precomp Y h)) (by
         ext
         dsimp
-        simp only [bilinearComp_apply_apply,
-          ShortComplex.ShortExact.extClass_comp_assoc])).Exact := by
+        simp only [bilinearComp_apply_apply, ShortComplex.ShortExact.extClass_comp_assoc,
+          zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₃ _
     (op_distinguished _ hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -254,8 +254,8 @@ lemma contravariant_sequence_exact₃' :
       (AddCommGrpCat.ofHom (((mk₀ S.g).precomp Y (zero_add n₁)))) (by
         ext
         dsimp
-        simp only [bilinearComp_apply_apply,
-          ShortComplex.ShortExact.comp_extClass_assoc])).Exact := by
+        simp only [bilinearComp_apply_apply, ShortComplex.ShortExact.comp_extClass_assoc,
+          zero_apply])).Exact := by
   let := HasDerivedCategory.standard C
   have := (preadditiveYoneda.obj ((singleFunctor C 0).obj Y)).homologySequence_exact₁ _
     (op_distinguished _ hS.singleTriangle_distinguished) n₀ n₁ (by lia)
@@ -327,7 +327,7 @@ lemma mono_precomp_mk₀_of_epi (L : C) {M N : C} (g : M ⟶ N) [hg : Epi g] :
 variable {Y} in
 /-- The standard connecting homomorphism `Ext S.X₁ Y n₀ →+ Ext S.X₃ Y n₁`
 for the contravariant long sequence of `Ext` when `n₀ + 1 = n₁` and `S` is a
-short exact sequence. This definition should be consistent with [conrad2000].
+short exact sequence. This definition should be consistent with {cite "conrad2000"}[Conrad 2000].
 It is obtained by multiplying by `(-1) ^ n₁` the precomposition
 with `hS.extClass : Ext S.X₃ X₁ 1`. -/
 @[simps -isSimp]

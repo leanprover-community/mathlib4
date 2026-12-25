@@ -40,7 +40,7 @@ three possible intervals with the same endpoints for two reasons:
   `f` is integrable on each interval; in particular, it works even if the measure `μ` has an atom
   at `b`; this rules out `Set.Ioo` and `Set.Icc` intervals;
 * with this definition for a probability measure `μ`, the integral `∫ x in a..b, 1 ∂μ` equals
-  the difference $F_μ(b)-F_μ(a)$, where $F_μ(a)=μ(-∞, a]$ is the
+  the difference $`F_μ(b)-F_μ(a)`, where $`F_μ(a)=μ(-∞, a]` is the
   [cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function)
   of `μ`.
 
@@ -48,6 +48,9 @@ three possible intervals with the same endpoints for two reasons:
 
 integral
 -/
+
+-- TODO: Consider splitting `IntervalIntegrable` and `intervalIntegral` into separate files
+set_option linter.style.longFile 1700
 
 @[expose] public section
 
@@ -64,7 +67,7 @@ variable {ι 𝕜 ε ε' E F A : Type*} [NormedAddCommGroup E]
 ### Integrability on an interval
 -/
 
-/-- A function `f` is called *interval integrable* with respect to a measure `μ` on an unordered
+/-- A function `f` is called _interval integrable_ with respect to a measure `μ` on an unordered
 interval `a..b` if it is integrable on both intervals `(a, b]` and `(b, a]`. One of these
 intervals is always empty, so this property is equivalent to `f` being integrable on
 `(min a b, max a b]`. -/
@@ -181,10 +184,10 @@ end
 
 /-!
 ## Basic properties of interval integrability
-- interval integrability is symmetric, reflexive, transitive
-- monotonicity and strong measurability of the interval integral
-- if `f` is interval integrable, so are its absolute value and norm
-- arithmetic properties
+* interval integrability is symmetric, reflexive, transitive
+* monotonicity and strong measurability of the interval integral
+* if `f` is interval integrable, so are its absolute value and norm
+* arithmetic properties
 -/
 namespace IntervalIntegrable
 
@@ -601,11 +604,13 @@ theorem intervalIntegrable_of_even
   (intervalIntegrable_of_even₀ h₁f h₂f ha).symm.trans (b := 0)
     (intervalIntegrable_of_even₀ h₁f h₂f hb)
 
-/-- An odd function is interval integrable (with respect to the volume measure) on every interval
+/--
+An odd function is interval integrable (with respect to the volume measure) on every interval
 of the form `0..x` if it is interval integrable (with respect to the volume measure) on every
 interval of the form `0..x`, for positive `x`.
 
-See `intervalIntegrable_of_odd` for a stronger result. -/
+See `intervalIntegrable_of_odd` for a stronger result.
+-/
 lemma intervalIntegrable_of_odd₀ (h₁f : ∀ x, -f x = f (-x))
     (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {t : ℝ} :
     IntervalIntegrable f volume 0 t := by
@@ -640,7 +645,8 @@ Suppose that `f : ℝ → E` has a finite limit at `l' ⊓ ae μ`. Then `f` is i
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable_ae` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Measure ℝ}
     {l l' : Filter ℝ} (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l']
     [IsMeasurablyGenerated l'] (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f (l' ⊓ ae μ) (𝓝 c))
@@ -649,7 +655,8 @@ theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Me
   have := (hf.integrableAtFilter_ae hfm hμ).eventually
   ((hu.Ioc hv).eventually this).and <| (hv.Ioc hu).eventually this
 
-/-- Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
+/--
+Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
 eventually includes `Ioc u v` as both `u` and `v` tend to `l`. Let `μ` be a measure finite at `l'`.
 
 Suppose that `f : ℝ → E` has a finite limit at `l`. Then `f` is interval integrable on `u..v`
@@ -657,7 +664,8 @@ provided that both `u` and `v` tend to `l`.
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable {f : ℝ → E} {μ : Measure ℝ} {l l' : Filter ℝ}
     (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l'] [IsMeasurablyGenerated l']
     (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f l' (𝓝 c)) {u v : ι → ℝ} {lt : Filter ι}
@@ -680,12 +688,12 @@ def intervalIntegral (f : ℝ → E) (a b : ℝ) (μ : Measure ℝ) : E :=
   (∫ x in Ioc a b, f x ∂μ) - ∫ x in Ioc b a, f x ∂μ
 
 @[inherit_doc intervalIntegral]
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
 
 /-- The interval integral `∫ x in a..b, f x` is defined
 as `∫ x in Ioc a b, f x - ∫ x in Ioc b a, f x`. If `a ≤ b`, then it equals
 `∫ x in Ioc a b, f x`, otherwise it equals `-∫ x in Ioc b a, f x`. -/
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => intervalIntegral f a b volume) => r
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => intervalIntegral f a b volume) => r
 
 namespace intervalIntegral
 
@@ -1136,6 +1144,15 @@ theorem sum_integral_adjacent_intervals {a : ℕ → ℝ} {n : ℕ}
     ∑ k ∈ Finset.range n, ∫ x in a k..a <| k + 1, f x ∂μ = ∫ x in (a 0)..(a n), f x ∂μ := by
   rw [← Nat.Ico_zero_eq_range]
   exact sum_integral_adjacent_intervals_Ico zero_le fun k hk => hint k hk.2
+
+theorem sum_fin_integral_adjacent_intervals {n : ℕ} {a : Fin (n + 1) → ℝ}
+    (hint : ∀ k : Fin n, IntervalIntegrable f μ (a k.castSucc) (a k.succ)) :
+    ∑ k : Fin n,
+      ∫ x in a k.castSucc..a k.succ, f x ∂μ = ∫ x in (a 0)..(a <| Fin.last n), f x ∂μ := by
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ → ℝ, a = fun k : Fin (n + 1) ↦ b k :=
+    ⟨fun k ↦ a (.ofNat (n + 1) k), by simp⟩
+  simpa [Finset.sum_range] using
+    sum_integral_adjacent_intervals (f := f) (μ := μ) (a := b) (n := n) fun k hk ↦ hint ⟨k, hk⟩
 
 theorem integral_interval_sub_left (hab : IntervalIntegrable f μ a b)
     (hac : IntervalIntegrable f μ a c) :

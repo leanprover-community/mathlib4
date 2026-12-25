@@ -157,7 +157,7 @@ theorem singleton_ne_top [Nontrivial P] (x : P) : ({x} : AffineSubspace k P) ≠
   simp [← SetLike.coe_ne_coe]
 
 instance unique_affineSpan_singleton (p : P) : Unique (affineSpan k {p}) where
-  default := ⟨p, mem_affineSpan _ (Set.mem_singleton _)⟩
+  default := ⟨p, mem_affineSpan _ (mem_singleton_self _)⟩
   uniq := fun x ↦ Subtype.ext ((mem_affineSpan_singleton _ _).1 x.property)
 
 @[simp]
@@ -343,9 +343,9 @@ theorem affineSpan_singleton_union_vadd_eq_top_of_span_eq_top {s : Set V} (p : P
     affineSpan k ({p} ∪ (fun v => v +ᵥ p) '' s) = ⊤ := by
   convert
     ext_of_direction_eq _
-      ⟨p, mem_affineSpan k (Set.mem_union_left _ (Set.mem_singleton _)), mem_top k V p⟩
+      ⟨p, mem_affineSpan k (Set.mem_union_left _ (mem_singleton_self _)), mem_top k V p⟩
   rw [direction_affineSpan, direction_top,
-    vectorSpan_eq_span_vsub_set_right k (Set.mem_union_left _ (Set.mem_singleton _) : p ∈ _),
+    vectorSpan_eq_span_vsub_set_right k (Set.mem_union_left _ (mem_singleton_self _) : p ∈ _),
     eq_top_iff, ← h]
   apply Submodule.span_mono
   rintro v ⟨v', rfl⟩
@@ -356,7 +356,7 @@ variable (k)
 
 /-- The `vectorSpan` of two points is the span of their difference. -/
 theorem vectorSpan_pair (p₁ p₂ : P) : vectorSpan k ({p₁, p₂} : Set P) = k ∙ (p₁ -ᵥ p₂) := by
-  simp_rw [vectorSpan_eq_span_vsub_set_left k (mem_insert p₁ _), image_pair, vsub_self,
+  simp_rw [vectorSpan_eq_span_vsub_set_left k (mem_insert_self p₁ _), image_pair, vsub_self,
     Submodule.span_insert_zero]
 
 /-- The `vectorSpan` of two points is the span of their difference (reversed). -/
@@ -621,9 +621,11 @@ lemma map_mk' (p : P₁) (direction : Submodule k V₁) :
 section inclusion
 variable {S₁ S₂ : AffineSubspace k P₁} [Nonempty S₁]
 
-/-- Affine map from a smaller to a larger subspace of the same space.
+/--
+Affine map from a smaller to a larger subspace of the same space.
 
-This is the affine version of `Submodule.inclusion`. -/
+This is the affine version of `Submodule.inclusion`.
+-/
 @[simps linear]
 def inclusion (h : S₁ ≤ S₂) :
     letI := Nonempty.map (Set.inclusion h) ‹_›
@@ -692,9 +694,11 @@ theorem ext_on {V₂ P₂ : Type*} [AddCommGroup V₂] [Module k V₂] [AddTorso
 section ofEq
 variable (S₁ S₂ : AffineSubspace k P₁) [Nonempty S₁] [Nonempty S₂]
 
-/-- Affine equivalence between two equal affine subspace.
+/--
+Affine equivalence between two equal affine subspace.
 
-This is the affine version of `LinearEquiv.ofEq`. -/
+This is the affine version of `LinearEquiv.ofEq`.
+-/
 @[simps linear]
 def ofEq (h : S₁ = S₂) : S₁ ≃ᵃ[k] S₂ where
   toEquiv := Set.equivOfEq <| congr_arg _ h

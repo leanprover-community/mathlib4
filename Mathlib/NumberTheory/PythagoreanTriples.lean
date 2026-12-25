@@ -52,7 +52,7 @@ theorem pythagoreanTriple_comm {x y z : ℤ} : PythagoreanTriple x y z ↔ Pytha
 
 /-- The zeroth Pythagorean triple is all zeros. -/
 theorem PythagoreanTriple.zero : PythagoreanTriple 0 0 0 := by
-  simp only [PythagoreanTriple, zero_mul, zero_add]
+  simp [PythagoreanTriple]
 
 namespace PythagoreanTriple
 
@@ -85,6 +85,7 @@ theorem mul_iff (k : ℤ) (hk : k ≠ 0) :
 
 /-- A Pythagorean triple `x, y, z` is “classified” if there exist integers `k, m, n` such that
 either
+
 * `x = k * (m ^ 2 - n ^ 2)` and `y = k * (2 * m * n)`, or
 * `x = k * (2 * m * n)` and `y = k * (m ^ 2 - n ^ 2)`. -/
 @[nolint unusedArguments]
@@ -96,6 +97,7 @@ def IsClassified (_ : PythagoreanTriple x y z) :=
 
 /-- A primitive Pythagorean triple `x, y, z` is a Pythagorean triple with `x` and `y` coprime.
 Such a triple is “primitively classified” if there exist coprime integers `m, n` such that either
+
 * `x = m ^ 2 - n ^ 2` and `y = 2 * m * n`, or
 * `x = 2 * m * n` and `y = m ^ 2 - n ^ 2`.
 -/
@@ -230,7 +232,7 @@ end PythagoreanTriple
 section circleEquivGen
 
 /-!
-### A parametrization of the unit circle
+## A parametrization of the unit circle
 
 For the classification of Pythagorean triples, we will use a parametrization of the unit circle.
 -/

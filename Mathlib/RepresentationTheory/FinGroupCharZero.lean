@@ -13,9 +13,6 @@ import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RepresentationTheory.Rep.Iso
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Applications of Maschke's theorem
 
@@ -93,7 +90,6 @@ a `k`-vector space of dimension `1`.
 -/
 lemma simple_iff_end_is_rank_one [NeZero (Nat.card G : k)] (V : FDRep k G) :
     Simple V ↔ Module.finrank k (V ⟶ V) = 1 := by
-  have : Finite G := Nat.finite_of_card_ne_zero fun h ↦ NeZero.ne (Nat.card G : k) (by simp [h])
   refine ⟨fun _ ↦ finrank_endomorphism_simple_eq_one k V, fun h ↦ ?_⟩
   refine { mono_isIso_iff_nonzero {W} f _ := ⟨fun hf habs ↦ ?_, fun hf ↦ ?_⟩ }
   · rw [habs, isIsoZero_iff_source_target_isZero] at hf
