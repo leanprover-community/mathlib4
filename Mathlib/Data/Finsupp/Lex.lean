@@ -120,7 +120,7 @@ theorem Colex.le_iff_of_unique [Unique α] [PartialOrder N] {x y : Colex (α →
 
 theorem Lex.single_strictAnti : StrictAnti fun (a : α) ↦ toLex (single a 1) := by
   refine fun a b h ↦ ⟨a, fun d hd ↦ ?_, ?_⟩
-  · simp only [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
+  · simp [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
   · simp [h.ne']
 
 theorem Colex.single_strictMono : StrictMono fun (a : α) ↦ toColex (single a 1) :=

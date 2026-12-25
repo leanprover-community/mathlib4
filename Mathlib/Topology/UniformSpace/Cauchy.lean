@@ -445,10 +445,14 @@ theorem CauchySeq.tendsto_limUnder [Preorder X] [CompleteSpace α] {u : X → α
     haveI := h.1.nonempty; Tendsto u atTop (𝓝 <| limUnder atTop u) :=
   h.le_nhds_lim
 
+theorem IsComplete.of_isClosed_subset {s t : Set α} (hs : IsComplete s) (ht : IsClosed t)
+    (hts : t ⊆ s) : IsComplete t :=
+  fun _ cf ft ↦
+  let ⟨x, _, hx⟩ := hs _ cf (ft.trans (principal_mono.mpr hts))
+  ⟨x, isClosed_iff_clusterPt.mp ht x (cf.left.mono (le_inf hx ft)), hx⟩
+
 theorem IsClosed.isComplete [CompleteSpace α] {s : Set α} (h : IsClosed s) : IsComplete s :=
-  fun _ cf fs =>
-  let ⟨x, hx⟩ := CompleteSpace.complete cf
-  ⟨x, isClosed_iff_clusterPt.mp h x (cf.left.mono (le_inf hx fs)), hx⟩
+  isComplete_univ.of_isClosed_subset h (subset_univ s)
 
 namespace DiscreteUniformity
 

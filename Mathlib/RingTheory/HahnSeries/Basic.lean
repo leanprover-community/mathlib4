@@ -36,7 +36,7 @@ in the file `Mathlib/RingTheory/LaurentSeries.lean`.
 
 ## References
 
-- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section
@@ -303,7 +303,7 @@ theorem orderTop_single (h : r ≠ 0) : (single a r).orderTop = a :=
 
 theorem orderTop_single_le : a ≤ (single a r).orderTop := by
   by_cases hr : r = 0
-  · simp only [hr, map_zero, orderTop_zero, le_top]
+  · simp [hr]
   · rw [orderTop_single hr]
 
 theorem lt_orderTop_single {g g' : Γ} (hgg' : g < g') : g < (single g' r).orderTop :=

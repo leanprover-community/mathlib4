@@ -120,7 +120,7 @@ theorem einfsep_anti (hst : s ⊆ t) : t.einfsep ≤ s.einfsep :=
 
 theorem einfsep_insert_le : (insert x s).einfsep ≤ ⨅ (y ∈ s) (_ : x ≠ y), edist x y := by
   simp_rw [le_iInf_iff]
-  exact fun _ hy hxy => einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ hy) hxy
+  exact fun _ hy hxy => einfsep_le_edist_of_mem (mem_insert_self _ _) (mem_insert_of_mem _ hy) hxy
 
 theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set X).einfsep := by
   simp_rw [le_einfsep_iff, inf_le_iff, mem_insert_iff, mem_singleton_iff]
@@ -128,7 +128,7 @@ theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set X).einfsep :
     contradiction
 
 theorem einfsep_pair_le_left (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist x y :=
-  einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hxy
+  einfsep_le_edist_of_mem (by simp) (by simp) hxy
 
 theorem einfsep_pair_le_right (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist y x := by
   rw [pair_comm]; exact einfsep_pair_le_left hxy.symm

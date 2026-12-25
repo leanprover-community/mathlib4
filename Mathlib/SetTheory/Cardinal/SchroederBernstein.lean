@@ -133,7 +133,7 @@ theorem min_injective [I : Nonempty ι] : ∃ i, Nonempty (∀ j, β i ↪ β j)
             · subst y
               exact fun e => (hf i x hx e).elim
             · exact hs.prop i hx hy
-          hs.eq_of_subset this (subset_insert _ _) ▸ mem_insert ..
+          hs.eq_of_subset this (subset_insert _ _) ▸ mem_insert_self ..
         let ⟨i⟩ := I
         hf i f this rfl
   ⟨i, ⟨fun j => ⟨s.domRestrict (fun x => x j) ∘ surjInv e,
