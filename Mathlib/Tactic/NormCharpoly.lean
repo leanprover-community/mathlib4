@@ -27,8 +27,8 @@ rings that embed in `ℚ` is a pragmatic choice made to support `ℤ` and `ℚ` 
 
 ## TODO
 
-- Support `ℤ` directly by a fraction-free Hessenberg reduction.
-- Support more general coefficient rings (such as `ZMod p`) by registering computational models
+* Support `ℤ` directly by a fraction-free Hessenberg reduction.
+* Support more general coefficient rings (such as `ZMod p`) by registering computational models
   per ring, as the Bareiss tactics do with `bareiss_ext`.
 -/
 

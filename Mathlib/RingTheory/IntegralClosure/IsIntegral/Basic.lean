@@ -228,7 +228,7 @@ theorem fg_adjoin_of_finite {s : Set A} (hfs : s.Finite) (his : ∀ x ∈ s, IsI
     rw [← Set.union_singleton, Algebra.adjoin_union_coe_submodule]
     exact FG.mul
       (ih fun i hi => his i <| Set.mem_insert_of_mem a hi)
-      (his a <| Set.mem_insert a s).fg_adjoin_singleton
+      (his a <| Set.mem_insert_self a s).fg_adjoin_singleton
 
 theorem Algebra.finite_adjoin_of_finite_of_isIntegral {s : Set A} (hf : s.Finite)
     (hi : ∀ x ∈ s, IsIntegral R x) : Module.Finite R (adjoin R s) :=
