@@ -70,45 +70,45 @@ namespace SingleObj
 variable {X : C} (H : Subgroup (Aut X))
 
 abbrev HasQuotient {X : C} (H : Subgroup (Aut X)) :=
-  HasColimit (SingleObj.functor ((Aut.toEnd X).comp H.subtype))
+  HasColimit (SingleObj.functor (Aut.toEnd.comp H.subtype))
 
 variable [HasQuotient H]
 
 noncomputable def quotient : C :=
-  colimit (SingleObj.functor ((Aut.toEnd X).comp H.subtype))
+  colimit (SingleObj.functor (Aut.toEnd.comp H.subtype))
 
 namespace quotient
 
 noncomputable def π : X ⟶ quotient H :=
-  colimit.ι (SingleObj.functor ((Aut.toEnd X).comp H.subtype))
+  colimit.ι (SingleObj.functor (Aut.toEnd.comp H.subtype))
     (Quiver.SingleObj.star _)
 
 variable {H} in
 @[reassoc (attr := simp)]
-lemma w (h : H) : h.val.hom ≫ π H = π H :=
-  colimit.w (SingleObj.functor ((Aut.toEnd X).comp H.subtype)) (Quiver.SingleObj.toHom h)
+lemma w (h : H) : h.val.asIso.hom ≫ π H = π H :=
+  colimit.w (SingleObj.functor (Aut.toEnd.comp H.subtype)) (Quiver.SingleObj.toHom h)
 
 variable {H} in
 @[reassoc (attr := simp)]
-lemma w' (h : H) : h.val.inv ≫ π H = π H := w (h⁻¹)
+lemma w' (h : H) : h.val.asIso.inv ≫ π H = π H := w (h⁻¹)
 
 set_option backward.isDefEq.respectTransparency false in
 @[implicit_reducible]
 noncomputable def cocone :
-    Cocone (SingleObj.functor ((Aut.toEnd X).comp H.subtype)) where
+    Cocone (SingleObj.functor (Aut.toEnd.comp H.subtype)) where
   pt := SingleObj.quotient H
-  ι := SingleObj.natTrans (SingleObj.quotient.π H) (fun h ↦ by simp [Aut.unitsEndEquivAut])
+  ι := SingleObj.natTrans (SingleObj.quotient.π H) (by simp)
 
 noncomputable def isColimit : IsColimit (cocone H) :=
-  colimit.isColimit (SingleObj.functor ((Aut.toEnd X).comp H.subtype))
+  colimit.isColimit (SingleObj.functor (Aut.toEnd.comp H.subtype))
 
 instance {X : C} (H : Subgroup (Aut X)) [SingleObj.HasQuotient H] :
     Epi (SingleObj.quotient.π H) where
   left_cancellation _ _ h := (isColimit H).hom_ext (fun _ ↦ h)
 
-@[simps]
+@[simps apply]
 noncomputable def autMap : H →* Aut (Over.mk (SingleObj.quotient.π H)) where
-  toFun σ := Over.isoMk σ.val
+  toFun σ := .of (Over.isoMk σ.val.asIso)
   map_one' := rfl
   map_mul' _ _ := rfl
 
@@ -118,16 +118,16 @@ lemma injective_autMap : Function.Injective (autMap H) := by
   simp only [MonoidHom.mem_ker, autMap_apply] at hσ
   simp only [Subgroup.mem_bot]
   ext
-  exact (Over.forget _).congr_map (congr_arg Iso.hom hσ)
+  exact congr($(hσ).asIso.hom.left)
 
 section
 
-variable {Y : C} (f : X ⟶ Y) (hf : ∀ h ∈ H, h.hom ≫ f = f)
+variable {Y : C} (f : X ⟶ Y) (hf : ∀ h ∈ H, h.asIso.hom ≫ f = f)
 
 @[no_expose]
 noncomputable def desc : quotient H ⟶ Y :=
   (SingleObj.quotient.isColimit H).desc
-    (Cocone.mk _ (natTrans f (fun h ↦ by simpa using! hf h h.2)))
+    (Cocone.mk _ (natTrans f (fun h ↦ by simpa using! hf h h.property)))
 
 @[reassoc (attr := simp)]
 lemma fac : π H ≫ desc H f hf = f :=
@@ -149,7 +149,7 @@ noncomputable def fromQuotientAutOverForgetRange :
     SingleObj.quotient (Aut.overForget f).range ⟶ X :=
   quotient.desc _ f (by
     rintro _ ⟨σ, rfl⟩
-    simpa using! σ.hom.w)
+    simpa using! σ.asIso.hom.w)
 
 @[reassoc (attr := simp)]
 lemma π_comp_fromQuotientAutOverForgetRange :
@@ -178,26 +178,26 @@ instance : PreGaloisCategory.IsConnected (SingleObj.quotient H) :=
 
 lemma map_quotientπ_eq_iff (F : C ⥤ FintypeCat.{w}) [FiberFunctor F] (x y : F.obj X) :
     F.map (SingleObj.quotient.π H) x = F.map (SingleObj.quotient.π H) y ↔
-      ∃ σ ∈ H, F.map σ.hom x = y := by
+      ∃ σ ∈ H, F.map σ.asIso.hom x = y := by
   have : PreservesColimitsOfShape (SingleObj H) (forget FintypeCat.{w}) := by
     obtain ⟨G', hg, hf, ⟨e⟩⟩ := Finite.exists_type_univ_nonempty_mulEquiv.{_, 0} H
     exact preservesColimitsOfShape_of_equiv e.toSingleObjEquiv.symm _
-  let iso : SingleObj.functor ((Aut.toEnd X).comp H.subtype) ⋙ F ⋙ forget _ ≅
+  let iso : SingleObj.functor (Aut.toEnd.comp H.subtype) ⋙ F ⋙ forget _ ≅
     SingleObj.functor
       (((MonoidHom.comp (Functor.mapEnd _ (forget _))
-        (Aut.toEnd (F.obj X))).comp (Functor.mapAut X F)).comp H.subtype) :=
+        Aut.toEnd).comp (Functor.mapAut X F)).comp H.subtype) :=
     SingleObj.natIso (Iso.refl _) (by cat_disch)
-  simpa [iso] using! SingleObj.eq_iff_of_isColimit ((IsColimit.precomposeInvEquiv iso _).2
+  simpa [iso] using! SingleObj.eq_iff_of_isColimit ((IsColimit.precomposeInvEquiv iso _).symm
     ((isColimitOfPreserves (F ⋙ forget _) (SingleObj.quotient.isColimit H))))
 
 lemma surjective_quotientAutMap : Function.Surjective (SingleObj.quotient.autMap H) := by
   let F := getFiberFunctor C
   let x : F.obj X := Classical.arbitrary _
   intro σ
-  obtain ⟨h, mem, eq⟩ := (map_quotientπ_eq_iff H F x (F.map σ.hom.left x)).1 (by
-    rw [← ConcreteCategory.comp_apply, ← F.map_comp, dsimp% σ.hom.w])
+  obtain ⟨h, mem, eq⟩ := (map_quotientπ_eq_iff H F x (F.map σ.asIso.hom.left x)).1 (by
+    rw [← ConcreteCategory.comp_apply, ← F.map_comp, dsimp% σ.asIso.hom.w])
   refine ⟨⟨h, mem⟩, ?_⟩
-  ext : 2
+  ext : 3
   have : PreGaloisCategory.IsConnected (Over.mk (SingleObj.quotient.π H)).left := by
     dsimp
     infer_instance
@@ -237,24 +237,23 @@ lemma isGalois_singleObjQuotient_iff_normal
       simp only [MonoidHom.mem_ker, autMapHom_apply]
       let x : F.obj X := Classical.arbitrary _
       let x' := F.map (SingleObj.quotient.π H) x
-      trans F.map (autMap (SingleObj.quotient.π H) σ).hom x' = x'
+      trans F.map (autMap (SingleObj.quotient.π H) σ).asIso.hom x' = x'
       · refine ⟨fun hσ ↦ ?_, fun hσ ↦ ?_⟩
-        · simp [hσ, Aut.one_def]
-        · ext : 1
-          exact hom_ext_of_isConnected F x' (by simpa [Aut.one_def])
+        · simp [hσ, Aut.one_asIso]
+        · ext : 2
+          exact hom_ext_of_isConnected F x' (by simpa [Aut.one_asIso])
       · rw [comp_autMap_apply, map_quotientπ_eq_iff]
         refine ⟨fun h ↦ ?_, fun hσ ↦ ?_⟩
         · obtain ⟨σ', h₁, h₂⟩ := h
           have : σ = σ'⁻¹ := by
             rw [← inv_eq_iff_eq_inv]
-            ext : 1
+            ext : 2
             refine hom_ext_of_isConnected F (σ • x) ?_
-            simp [autMulFiber_def, h₂, ← comp_apply,
-              ← F.map_comp, Aut.Aut_inv_def]
+            simp [autMulFiber_def, h₂, ← comp_apply, ← F.map_comp]
           rw [this]
           exact Subgroup.inv_mem H h₁
         · refine ⟨σ⁻¹, Subgroup.inv_mem H hσ, ?_⟩
-          simp [← comp_apply, ← F.map_comp, Aut.Aut_inv_def]
+          simp [← comp_apply, ← F.map_comp]
     rw [← this]
     infer_instance
   · rw [isGalois_iff_pretransitive F]
@@ -264,15 +263,11 @@ lemma isGalois_singleObjQuotient_iff_normal
     obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq (Aut X) x₁ x₂
     rw [autMulFiber_def] at hσ
     obtain ⟨ψ, hψ⟩ :=
-      SingleObj.quotient.exists_desc H (σ.hom ≫ SingleObj.quotient.π H) (fun h mem ↦ by
-        rw [← cancel_epi σ.inv, σ.inv_hom_id_assoc]
-        have := SingleObj.quotient.w (H := H) ⟨σ * h * σ⁻¹,
-          Subgroup.Normal.conj_mem inferInstance _ mem _⟩
-        dsimp at this
-        rw [Aut.Aut_mul_def, Aut.Aut_mul_def] at this
-        simpa [Iso.trans] using! this)
-    refine ⟨asIso ψ, ?_⟩
-    rw [autMulFiber_def _ (asIso ψ), asIso_hom, ← ConcreteCategory.comp_apply,
+      SingleObj.quotient.exists_desc H (σ.asIso.hom ≫ SingleObj.quotient.π H) (fun h mem ↦ by
+        rw [← cancel_epi σ.asIso.inv, σ.asIso.inv_hom_id_assoc]
+        simpa using SingleObj.quotient.w ⟨σ * h * σ⁻¹, Subgroup.Normal.conj_mem _ mem _⟩)
+    refine ⟨.of (asIso ψ), ?_⟩
+    rw [autMulFiber_def _ (.of (asIso ψ)), asIso_hom, ← ConcreteCategory.comp_apply,
       ← Functor.map_comp, hψ, Functor.map_comp, ConcreteCategory.comp_apply, hσ]
 
 section
@@ -293,7 +288,7 @@ instance : IsIso (SingleObj.fromQuotientAutOverForgetRange f) := by
           SingleObj.π_comp_fromQuotientAutOverForgetRange] using hy
       obtain ⟨σ, rfl⟩ : ∃ (σ : (Aut.overForget f).range), σ.val • y₁ = y₂ := by
         obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq (Aut Y) y₁ y₂
-        refine ⟨⟨σ, ⟨Over.isoMk σ ?_, rfl⟩⟩, hσ⟩
+        refine ⟨⟨σ, ⟨.of (Over.isoMk σ.asIso ?_), rfl⟩⟩, hσ⟩
         rw [autMulFiber_def] at hσ
         have : PreGaloisCategory.IsConnected (Over.mk f).left := by
           dsimp
@@ -355,7 +350,7 @@ lemma range_overMap_overQuotientπ :
   rw [autOverMap_overQuotientπ_eq]
   ext σ
   simp only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.mem_range, MonoidHom.coe_comp,
-    Subgroup.coe_subtype, MonoidHom.coe_coe, Function.comp_apply]
+    Subgroup.coe_subtype, MonoidHom.coe_ofClass, Function.comp_apply]
   refine ⟨?_, fun hσ ↦ ?_⟩
   · rintro ⟨σ, rfl⟩
     simp

@@ -6,27 +6,27 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Action.Continuous
-public import Mathlib.CategoryTheory.Galois.Examples
 public import Mathlib.CategoryTheory.Galois.FullSubcategory
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Category.FinTopCat
+
+import Mathlib.CategoryTheory.Galois.Examples
 
 /-!
 # The Galois category of finite sets with a continuous action of a topological group
 
 Let `G` be a topological group. In this file, we show
 that the category `ContAction FintypeCat G` is a Galois category.
-In order to do this, we show that the correspponding property
+In order to do this, we show that the corresponding property
 `isContinuous FintypeCat G` of objects in `Action FintypeCat G`
 consists of the union over all open subgroups `H` of `G` of the properties
 `trivialOnSet FintypeCat H` (which are satisfied by the representations
 that are trivial on `H`).
-
 -/
 
 @[expose] public section
 
-universe w v u
+universe w
 
 open CategoryTheory Limits FintypeCatDiscrete
 
@@ -50,24 +50,23 @@ variable (G) in
 lemma trivialOnSet_antitone : Antitone (trivialOnSet V (G := G)) :=
   fun _ _ h _ h' g hg ↦ h' g (h hg)
 
-set_option backward.isDefEq.respectTransparency false in
 instance (J : Type*) [Category* J] [HasLimitsOfShape J V] (S : Set G) :
     (trivialOnSet V S).IsClosedUnderLimitsOfShape J where
   limitsOfShape_le := by
     rintro X ⟨p⟩
     intro g hg
+    ext : 1
     exact (isLimitOfPreserves (Action.forget _ _) p.isLimit).hom_ext
-      (fun j ↦ by simp [dsimp% (p.π.app j).comm g, dsimp% p.prop_diag_obj j g hg])
+      (fun j ↦ by simp [dsimp% (p.π.app j).comm g, p.prop_diag_obj j g hg])
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance (J : Type*) [Category* J] [HasColimitsOfShape J V] (S : Set G) :
     (trivialOnSet V S).IsClosedUnderColimitsOfShape J where
   colimitsOfShape_le := by
     rintro X ⟨p⟩
     intro g hg
+    ext : 1
     exact (isColimitOfPreserves (Action.forget _ _) p.isColimit).hom_ext (fun j ↦ by
-      simp [← dsimp% (p.ι.app j).comm g, dsimp% p.prop_diag_obj j g hg])
+      simp [← dsimp% (p.ι.app j).comm g, p.prop_diag_obj j g hg])
 
 instance [HasFiniteLimits V] (S : Set G) :
     (trivialOnSet V S).IsClosedUnderFiniteLimits where
@@ -79,6 +78,7 @@ instance (S : Set G) [HasPullbacks V] :
     (trivialOnSet V S).IsClosedUnderSubobjects where
   prop_of_mono f _ h g hg := by
     have : Mono f.hom := inferInstanceAs (Mono ((Action.forget V G).map f))
+    ext : 1
     simp [← cancel_mono f.hom, f.comm, h g hg]
 
 instance (S : Set G) : (trivialOnSet FintypeCat.{w} S).IsGaloisSubcategory where
@@ -90,7 +90,8 @@ section Group
 variable {G : Type*} [Group G] [HasForget₂ V TopCat] [TopologicalSpace G]
   [IsTopologicalGroup G]
 
-set_option backward.isDefEq.respectTransparency.types false in
+/-- If an action of a topological group on a finite set is trivial on an open subgroup,
+then it is continuous. -/
 lemma trivialOnSet_le_isContinuous (H : OpenSubgroup G) :
     trivialOnSet FintypeCat.{w} H ≤ isContinuous FintypeCat.{w} G := by
   intro R h
@@ -102,25 +103,26 @@ lemma trivialOnSet_le_isContinuous (H : OpenSubgroup G) :
   have : (fun (x : G × ((forget₂ _ TopCat).obj R)) ↦ x.1 • x.2) = fun x ↦ φ ⟨x.1, x.2⟩ := by
     ext ⟨g, v⟩
     obtain ⟨x, eq⟩ := hs g
-    dsimp [φ]
-    rw [eq, ← smul_smul]
-    congr 1
-    exact ConcreteCategory.congr_hom (h _ x.prop).symm v
+    simp [φ, eq, ← R.ρ_apply_eq_smul, h _ x.prop]
   rw [this]
   fun_prop
 
+/-- An action of a topological group on a finite set is continuous if and only if it is trivial
+when restricted to some open subgroup. -/
 lemma isContinuous_eq_iSup :
     isContinuous FintypeCat.{w} G = ⨆ (H : OpenSubgroup G), trivialOnSet _ H := by
   refine le_antisymm (fun R (h : _) ↦ ?_) (by simpa using trivialOnSet_le_isContinuous)
   change ContinuousSMul G R.V.obj at h
   simp only [ObjectProperty.prop_iSup_iff]
   exact ⟨OpenSubgroup.iInfOfFinite (fun (v : R.V) ↦ ⟨_, stabilizer_isOpen G v⟩),
-    fun g hg ↦ ConcreteCategory.hom_ext _ _ (fun v ↦ OpenSubgroup.iInfOfFinite_le _ v hg)⟩
+    fun g hg ↦ by ext v; apply OpenSubgroup.iInfOfFinite_le _ _ hg⟩
 
 instance : (isContinuous FintypeCat.{w} G).IsClosedUnderSubobjects := by
   rw [isContinuous_eq_iSup]
   infer_instance
 
+/-- An action of a topological group on a finite set is continuous if and only if it is trivial
+when restricted to some open subgroup. -/
 lemma exists_openSubgroup_of_isContinuous_of_finite
     {J : Type*} [Finite J] (obj : J → Action FintypeCat.{w} G)
     (property : ∀ j, isContinuous _ _ (obj j)) :

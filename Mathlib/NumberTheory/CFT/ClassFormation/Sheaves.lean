@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.NumberTheory.CFT.ClassFormation.GrothendieckTopology
 public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCover
+public import Mathlib.NumberTheory.CFT.ClassFormation.GrothendieckTopology
 
 /-!
 # Sheaves on the site of connected objects in a Galois category
@@ -65,7 +65,7 @@ lemma exists_pullbackCone_isConnected {X₁ X₂ S : C}
 
 lemma exists_aut_of_isGalois {Z Y : C}
     [PreGaloisCategory.IsConnected Z] [PreGaloisCategory.IsGalois Y] (p₁ p₂ : Z ⟶ Y) :
-    ∃ (g : Aut Y), p₁ ≫ g.hom = p₂ := by
+    ∃ (g : Aut Y), p₁ ≫ g.asIso.hom = p₂ := by
   let F := getFiberFunctor C
   let z : F.obj Z := Classical.arbitrary _
   obtain ⟨g, hg⟩ := (isPretransitive_of_isGalois F Y).exists_smul_eq
@@ -77,11 +77,11 @@ lemma exists_aut_of_isGaloisCover
     [PreGaloisCategory.IsConnected X] (f : Y ⟶ X)
     [IsGaloisCover f] (p₁ : Z ⟶ Y) (p₂ : Z ⟶ Y)
     (fac : p₁ ≫ f = p₂ ≫ f) :
-    ∃ (g : Aut (Over.mk f)), p₁ ≫ g.hom.left = p₂ := by
+    ∃ (g : Aut (Over.mk f)), p₁ ≫ g.asIso.hom.left = p₂ := by
   obtain ⟨g, hg⟩ :=
     exists_aut_of_isGalois (Z := Over.mk (p₁ ≫ f)) (Y := Over.mk f)
       (Over.homMk p₁) (Over.homMk p₂)
-  exact ⟨Over.isoMk ((Over.forget _).mapIso g) (by simpa using! g.hom.w),
+  exact ⟨.of (Over.isoMk ((Over.forget _).mapIso g.asIso) (by simpa using! g.asIso.hom.w)),
     (Over.forget _).congr_map hg⟩
 
 lemma isSheafFor_singleton (P : (isConnected C).FullSubcategoryᵒᵖ ⥤ Type w)
@@ -117,7 +117,7 @@ lemma isSheafFor_singleton_iff_of_isGaloisCover
     Presieve.IsSheafFor P (.singleton (isConnectedHomMk f)) ↔
       Function.Injective (P.map (isConnectedHomMk f).op) ∧
         ∀ (y : P.obj (op (isConnectedMk Y)))
-          (_ : ∀ (g : Aut (Over.mk f)), P.map ((isConnectedHomMk g.hom.left).op) y = y),
+          (_ : ∀ (g : Aut (Over.mk f)), P.map ((isConnectedHomMk g.asIso.hom.left).op) y = y),
             ∃ (x : P.obj (op (isConnectedMk X))), P.map (isConnectedHomMk f).op x = y := by
   refine ⟨fun hz ↦ ⟨?_, fun y hy ↦ ?_⟩, fun ⟨hz₁, hz₂⟩ ↦ ?_⟩
   · simpa only [Presieve.isSeparatedFor_singleton] using hz.isSeparatedFor
@@ -126,14 +126,14 @@ lemma isSheafFor_singleton_iff_of_isGaloisCover
     simp only [ObjectProperty.hom_ext_iff] at fac
     obtain ⟨g, hg⟩ := exists_aut_of_isGaloisCover f p₁.hom p₂.hom
       (by simpa [ObjectProperty.hom_ext_iff] using fac)
-    obtain rfl : p₁ ≫ isConnectedHomMk g.hom.left = p₂ := by
+    obtain rfl : p₁ ≫ isConnectedHomMk g.asIso.hom.left = p₂ := by
       simpa [ObjectProperty.hom_ext_iff]
     simp [hy g]
   · rw [Presieve.isSheafFor_singleton]
     intro y hy
     refine existsUnique_of_exists_of_unique (hz₂ _ (fun g ↦ ?_))
       (fun x₁ x₂ hx₁ hx₂ ↦ hz₁ (by rw [hx₁, hx₂]))
-    simpa using! hy (isConnectedHomMk g.hom.left) (𝟙 _) (by ext; simpa using g.hom.w)
+    simpa using! hy (isConnectedHomMk g.asIso.hom.left) (𝟙 _) (by ext; simpa using g.asIso.hom.w)
 
 section
 
@@ -149,15 +149,16 @@ def singleObjFunctorOfPresheaf :
     SingleObj (Aut (Over.mk f)) ⥤ A :=
   SingleObj.functor (X := P.obj (op (isConnectedMk Y)))
     { toFun g :=
-        P.map ((isConnectedHomMk g.inv.left).op)
-      map_one' := P.map_id _
+        .of (P.map ((isConnectedHomMk g.asIso.inv.left).op))
+      map_one' := by cat_disch
       map_mul' g₁ g₂ := by
+        ext
         simp [← Functor.map_comp, ← op_comp]
         rfl }
 
 /-- If `P` is a presheaf on the category of connected objects of a Galois category `C`,
 and `f : Y ⟶ X` is a morphism in `C`, this is the cone with point `P.obj (op (isConnectedMk X))`
-for the functor `SingleObj (Aut (Over.mk f)) ⥤ A` given by ``P.obj (op (isConnectedMk Y))`. -/
+for the functor `SingleObj (Aut (Over.mk f)) ⥤ A` given by `P.obj (op (isConnectedMk Y))`. -/
 @[implicit_reducible, simps, nolint unusedArguments]
 def coneOfPresheaf [IsGaloisCover f] :
     Cone (singleObjFunctorOfPresheaf P f) where
@@ -167,7 +168,7 @@ def coneOfPresheaf [IsGaloisCover f] :
     simp only [Category.id_comp, ← Functor.map_comp, ← op_comp]
     congr 2
     ext
-    simpa using g.inv.w.symm)
+    simpa using g.asIso.inv.w.symm)
 
 lemma nonempty_isLimit_coneOfPresheaf_iff [IsGaloisCover f] :
     Nonempty (IsLimit (coneOfPresheaf P f)) ↔
@@ -183,7 +184,7 @@ lemma nonempty_isLimit_coneOfPresheaf_iff [IsGaloisCover f] :
   · have H (s : Cone (singleObjFunctorOfPresheaf P f)) :
         ∃ (l : s.pt ⟶ P.obj (op (isConnectedMk X))),
           l ≫ P.map (isConnectedHomMk f).op = s.π.app (SingleObj.star _) :=
-      (h s.pt).2 _ (fun g ↦ by simpa using! s.w (SingleObj.toEnd _ g⁻¹))
+      (h s.pt).2 _ (fun g ↦ by simpa using! s.w (SingleObj.toEnd _ g⁻¹).asHom)
     exact ⟨{
       lift s := (H s).choose
       fac s _ := (H s).choose_spec

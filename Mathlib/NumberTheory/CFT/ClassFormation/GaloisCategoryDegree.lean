@@ -59,7 +59,7 @@ lemma card_fiber_eq_card_hom
     ⟨fun g₁ g₂ h ↦ hom_ext_of_isConnected F y h, fun x ↦ ?_⟩).symm
   obtain ⟨z, rfl⟩ := surjective_of_epi ((forget _).map (F.map f)) x
   obtain ⟨γ, rfl⟩ := (isPretransitive_of_isGalois F Y).exists_smul_eq y z
-  exact ⟨γ.hom ≫ f, by cat_disch⟩
+  exact ⟨γ.asIso.hom ≫ f, by cat_disch⟩
 
 lemma deg_eq_card_fiber (F : C ⥤ FintypeCat.{w}) [FiberFunctor F] (X : C) :
     deg X = Nat.card (F.obj X) := by

@@ -5,12 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.NumberTheory.CFT.ClassFormation.Basic
-public import Mathlib.NumberTheory.CFT.ClassFormation.GroupCohomology
-public import Mathlib.NumberTheory.CFT.ClassFormation.Sheaves
-public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryCorrespondence
-public import Mathlib.GroupTheory.Sylow
 public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.NumberTheory.CFT.ClassFormation.Basic
+public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryCorrespondence
+public import Mathlib.NumberTheory.CFT.ClassFormation.Sheaves
 
 /-!
 # The field formation axiom

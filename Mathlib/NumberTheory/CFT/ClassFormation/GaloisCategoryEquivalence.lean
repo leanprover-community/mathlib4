@@ -55,8 +55,8 @@ lemma of_isEquivalence [PreGaloisCategory D] : PreGaloisCategory C where
     obtain ⟨Z, u, ⟨h⟩⟩ := monoInducesIsoOnDirectSummand (F.map i)
     refine ⟨F.inv.obj Z, F.inv.map u ≫ F.asEquivalence.unitIso.inv.app _,
       ⟨isColimitOfReflects F
-        ((isColimitMapCoconeBinaryCofanEquiv ..).2 ?_)⟩⟩
-    refine (IsColimit.equivOfNatIsoOfIso ?_ _ _ ?_).2 h
+        ((isColimitMapCoconeBinaryCofanEquiv ..).symm ?_)⟩⟩
+    refine (IsColimit.equivOfNatIsoOfIso ?_ _ _ ?_).symm h
     · exact Discrete.natIso (fun ⟨i⟩ ↦ WalkingPair.rec (Iso.refl _)
         (F.asEquivalence.counitIso.app Z) i)
     · refine BinaryCofan.ext (Iso.refl _) ?_ ?_

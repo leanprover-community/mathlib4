@@ -13,39 +13,39 @@ public import Mathlib.MeasureTheory.Covering.DensityTheorem
 This file is a place to collect lemmas about liminf and limsup for subsets of a metric space
 carrying a uniformly locally doubling measure.
 
-## Main results:
+## Main results
 
 * `blimsup_cthickening_mul_ae_eq`: the limsup of the closed thickening of a sequence of subsets
   of a metric space is unchanged almost everywhere for a uniformly locally doubling measure if the
   sequence of distances is multiplied by a positive scale factor. This is a generalisation of a
   result of Cassels, appearing as Lemma 9 on page 217 of
-  [J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*](cassels1950).
+  {cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 * `blimsup_thickening_mul_ae_eq`: a variant of `blimsup_cthickening_mul_ae_eq` for thickenings
   rather than closed thickenings.
-
 -/
 
 public section
-
 
 open Set Filter Metric MeasureTheory TopologicalSpace
 
 open scoped NNReal ENNReal Topology
 
-variable {α : Type*}
-variable [PseudoMetricSpace α] [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α]
-variable (μ : Measure α) [IsLocallyFiniteMeasure μ] [IsUnifLocDoublingMeasure μ]
+variable {X : Type*}
+variable [PseudoMetricSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
+variable (μ : Measure X) [IsLocallyFiniteMeasure μ] [IsUnifLocDoublingMeasure μ]
 
-/-- This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eventually_mul_le`
+/--
+This is really an auxiliary result en route to `blimsup_cthickening_ae_le_of_eventually_mul_le`
 (which is itself an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`).
 
-NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
-theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s : ℕ → Set α}
+NB: The `: Set X` type ascription is present because of
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
+theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s : ℕ → Set X}
     (hs : ∀ i, IsClosed (s i)) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0)) (hrp : 0 ≤ r₁)
     {M : ℝ} (hM : 0 < M) (hM' : M < 1) (hMr : ∀ᶠ i in atTop, M * r₁ i ≤ r₂ i) :
-    (blimsup (fun i => cthickening (r₁ i) (s i)) atTop p : Set α) ≤ᵐ[μ]
-      (blimsup (fun i => cthickening (r₂ i) (s i)) atTop p : Set α) := by
+    (blimsup (fun i => cthickening (r₁ i) (s i)) atTop p : Set X) ≤ᵐ[μ]
+      (blimsup (fun i => cthickening (r₂ i) (s i)) atTop p : Set X) := by
   /- Sketch of proof:
 
   Assume that `p` is identically true for simplicity. Let `Y₁ i = cthickening (r₁ i) (s i)`, define
@@ -69,16 +69,16 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
   since `M * r₁ j ≤ r₂ j` and thus `b j ⊆ Z i ⊆ Wᶜ`. We thus have:
   `μ (b j) + μ (W ∩ (B j)) ≤ μ (B j)`. Combining this with `μ (B j) ≤ C * μ (b j)` we obtain
   the required inequality. -/
-  set Y₁ : ℕ → Set α := fun i => cthickening (r₁ i) (s i)
-  set Y₂ : ℕ → Set α := fun i => cthickening (r₂ i) (s i)
-  let Z : ℕ → Set α := fun i => ⋃ (j) (_ : p j ∧ i ≤ j), Y₂ j
+  set Y₁ : ℕ → Set X := fun i => cthickening (r₁ i) (s i)
+  set Y₂ : ℕ → Set X := fun i => cthickening (r₂ i) (s i)
+  let Z : ℕ → Set X := fun i => ⋃ (j) (_ : p j ∧ i ≤ j), Y₂ j
   suffices ∀ i, μ (atTop.blimsup Y₁ p \ Z i) = 0 by
-    rwa [ae_le_set, @blimsup_eq_iInf_biSup_of_nat _ _ _ Y₂, iInf_eq_iInter, sdiff_iInter,
+    rwa [ae_subset, @blimsup_eq_iInf_biSup_of_nat _ _ _ Y₂, iInf_eq_iInter, sdiff_iInter,
       measure_iUnion_null_iff]
   intro i
   set W := atTop.blimsup Y₁ p \ Z i
   by_contra contra
-  obtain ⟨d, hd, hd'⟩ : ∃ d, d ∈ W ∧ ∀ {ι : Type _} {l : Filter ι} (w : ι → α) (δ : ι → ℝ),
+  obtain ⟨d, hd, hd'⟩ : ∃ d, d ∈ W ∧ ∀ {ι : Type _} {l : Filter ι} (w : ι → X) (δ : ι → ℝ),
       Tendsto δ l (𝓝[>] 0) → (∀ᶠ j in l, d ∈ closedBall (w j) (2 * δ j)) →
         Tendsto (fun j => μ (W ∩ closedBall (w j) (δ j)) / μ (closedBall (w j) (δ j))) l (𝓝 1) :=
     Measure.exists_mem_of_measure_ne_zero_of_ae contra
@@ -114,8 +114,8 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
     exact (lt_self_iff_false _).mp (lt_of_lt_of_le hη hη')
   refine ⟨1 - C⁻¹, tsub_lt_self zero_lt_one (inv_pos.mpr hC), ?_⟩
   replace hC : C ≠ 0 := ne_of_gt hC
-  let b : ℕ → Set α := fun j => closedBall (w j) (M * r₁ (f j))
-  let B : ℕ → Set α := fun j => closedBall (w j) (r₁ (f j))
+  let b : ℕ → Set X := fun j => closedBall (w j) (M * r₁ (f j))
+  let B : ℕ → Set X := fun j => closedBall (w j) (r₁ (f j))
   have h₁ : ∀ j, b j ⊆ B j := fun j =>
     closedBall_subset_closedBall (mul_le_of_le_one_left (hrp (f j)) hM'.le)
   have h₂ : ∀ j, W ∩ B j ⊆ B j := fun j => inter_subset_right
@@ -123,8 +123,8 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
     apply hMr.mp
     rw [eventually_atTop]
     refine
-      ⟨i, fun j hj hj' => Disjoint.inf_right (B j) <| Disjoint.inf_right' (blimsup Y₁ atTop p) ?_⟩
-    change Disjoint (b j) (Z i)ᶜ
+      ⟨i, fun j hj hj' => .inf_right (B j) <| .inf_right' (c := blimsup Y₁ atTop p)
+        (?_ : Disjoint (b j) (Z i)ᶜ)⟩
     rw [disjoint_compl_right_iff_subset]
     refine (closedBall_subset_cthickening (hw j) (M * r₁ (f j))).trans
       ((cthickening_mono hj' _).trans fun a ha => ?_)
@@ -150,15 +150,17 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le_aux (p : ℕ → Prop) {s
   replace hj₃ := tsub_le_tsub_right hj₃ (↑C⁻¹ * μ (B j))
   rwa [ENNReal.add_sub_cancel_left hB] at hj₃
 
-/-- This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
+/--
+This is really an auxiliary result en route to `blimsup_cthickening_mul_ae_eq`.
 
-NB: The `: Set α` type ascription is present because of
-https://github.com/leanprover-community/mathlib/issues/16932. -/
-theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : ℕ → Set α} {M : ℝ}
+NB: The `: Set X` type ascription is present because of
+https://github.com/leanprover-community/mathlib/issues/16932.
+-/
+theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : ℕ → Set X} {M : ℝ}
     (hM : 0 < M) {r₁ r₂ : ℕ → ℝ} (hr : Tendsto r₁ atTop (𝓝[>] 0))
     (hMr : ∀ᶠ i in atTop, M * r₁ i ≤ r₂ i) :
-    (blimsup (fun i => cthickening (r₁ i) (s i)) atTop p : Set α) ≤ᵐ[μ]
-      (blimsup (fun i => cthickening (r₂ i) (s i)) atTop p : Set α) := by
+    (blimsup (fun i => cthickening (r₁ i) (s i)) atTop p : Set X) ≤ᵐ[μ]
+      (blimsup (fun i => cthickening (r₂ i) (s i)) atTop p : Set X) := by
   let R₁ i := max 0 (r₁ i)
   let R₂ i := max 0 (r₂ i)
   have hRp : 0 ≤ R₁ := fun i => le_max_left 0 (r₁ i)
@@ -168,8 +170,7 @@ theorem blimsup_cthickening_ae_le_of_eventually_mul_le (p : ℕ → Prop) {s : �
     exact max_le_max (le_refl 0) hi
   simp_rw [← cthickening_max_zero (r₁ _), ← cthickening_max_zero (r₂ _)]
   rcases le_or_gt 1 M with hM' | hM'
-  · apply LE.le.eventuallyLE
-    refine mono_blimsup' (hMr.mono fun i hi _ => cthickening_mono ?_ (s i))
+  · refine .of_subset <| mono_blimsup' <| hMr.mono fun i hi _ => cthickening_mono ?_ (s i)
     exact (le_mul_of_one_le_left (hRp i) hM').trans hi
   · simp only [← @cthickening_closure _ _ _ (s _)]
     have hs : ∀ i, IsClosed (closure (s i)) := fun i => isClosed_closure
@@ -182,23 +183,23 @@ such that `rᵢ → 0`, the set of points which belong to infinitely many of the
 the `rᵢ` are all scaled by a positive constant.
 
 This lemma is a generalisation of Lemma 9 appearing on page 217 of
-[J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*](cassels1950).
+{cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 
 See also `blimsup_thickening_mul_ae_eq`.
 
-NB: The `: Set α` type ascription is present because of
+NB: The `: Set X` type ascription is present because of
 https://github.com/leanprover-community/mathlib/issues/16932. -/
-theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M : ℝ} (hM : 0 < M)
+theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M)
     (r : ℕ → ℝ) (hr : Tendsto r atTop (𝓝 0)) :
-    (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]
-      (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set α) := by
+    (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
+      (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set X) := by
   have : ∀ (p : ℕ → Prop) {r : ℕ → ℝ} (_ : Tendsto r atTop (𝓝[>] 0)),
-      (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]
-        (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set α) := by
+      (blimsup (fun i => cthickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
+        (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set X) := by
     clear p hr r; intro p r hr
     have hr' : Tendsto (fun i => M * r i) atTop (𝓝[>] 0) := by
-      convert! TendstoNhdsWithinIoi.const_mul hM hr <;> simp only [mul_zero]
-    refine eventuallyLE_antisymm_iff.mpr ⟨?_, ?_⟩
+      convert TendstoNhdsWithinIoi.const_mul hM hr <;> simp
+    refine eventuallySubset_antisymm_iff.mpr ⟨?_, ?_⟩
     · exact blimsup_cthickening_ae_le_of_eventually_mul_le μ p (inv_pos.mpr hM) hr'
         (Eventually.of_forall fun i => by rw [inv_mul_cancel_left₀ hM.ne' (r i)])
     · exact blimsup_cthickening_ae_le_of_eventually_mul_le μ p hM hr
@@ -213,40 +214,37 @@ theorem blimsup_cthickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M
   have h₀ : ∀ i, p i ∧ 0 < r i → cthickening (r i) (s i) = cthickening (r' i) (s i) := by
     grind
   have h₁ : ∀ i, p i ∧ 0 < r i → cthickening (M * r i) (s i) = cthickening (M * r' i) (s i) := by
-    rintro i ⟨-, hi⟩; simp only [r', hi, ite_true]
+    rintro i ⟨-, hi⟩; simp [r', hi]
   have h₂ : ∀ i, p i ∧ r i ≤ 0 → cthickening (M * r i) (s i) = cthickening (r i) (s i) := by
     rintro i ⟨-, hi⟩
     have hi' : M * r i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hM.le hi
     rw [cthickening_of_nonpos hi, cthickening_of_nonpos hi']
   have hp : p = fun i => p i ∧ 0 < r i ∨ p i ∧ r i ≤ 0 := by
     ext i; simp [← and_or_left, lt_or_ge 0 (r i)]
-  rw [hp, blimsup_or_eq_sup, blimsup_or_eq_sup]
-  simp only [sup_eq_union]
-  rw [blimsup_congr (Eventually.of_forall h₀), blimsup_congr (Eventually.of_forall h₁),
+  rw [hp, blimsup_or_eq_sup, blimsup_or_eq_sup,
+    blimsup_congr (Eventually.of_forall h₀), blimsup_congr (Eventually.of_forall h₁),
     blimsup_congr (Eventually.of_forall h₂)]
-  exact ae_eq_set_union (this (fun i => p i ∧ 0 < r i) hr') (ae_eq_refl _)
+  exact ae_eq_set_union (this (fun i => p i ∧ 0 < r i) hr') .rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
-theorem blimsup_cthickening_ae_eq_blimsup_thickening {p : ℕ → Prop} {s : ℕ → Set α} {r : ℕ → ℝ}
+theorem blimsup_cthickening_ae_eq_blimsup_thickening {p : ℕ → Prop} {s : ℕ → Set X} {r : ℕ → ℝ}
     (hr : Tendsto r atTop (𝓝 0)) (hr' : ∀ᶠ i in atTop, p i → 0 < r i) :
-    (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set α) =ᵐ[μ]
-      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set α) := by
-  refine eventuallyLE_antisymm_iff.mpr ⟨?_, LE.le.eventuallyLE ?_⟩
-  · rw [eventuallyLE_congr (blimsup_cthickening_mul_ae_eq μ p s (one_half_pos (α := ℝ)) r hr).symm
-      EventuallyEq.rfl]
-    apply LE.le.eventuallyLE
+    (blimsup (fun i => cthickening (r i) (s i)) atTop p : Set X) =ᵐ[μ]
+      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set X) := by
+  refine eventuallySubset_antisymm_iff.mpr ⟨?_, .of_subset ?_⟩
+  · refine (blimsup_cthickening_mul_ae_eq μ p s (one_half_pos (α := ℝ)) r hr).superset.trans
+      (.of_subset ?_)
     refine mono_blimsup' (hr'.mono fun i hi pi => cthickening_subset_thickening' (hi pi) ?_ (s i))
     nlinarith [hi pi]
   · exact mono_blimsup fun i _ => thickening_subset_cthickening _ _
 
 /-- An auxiliary result en route to `blimsup_thickening_mul_ae_eq`. -/
-theorem blimsup_thickening_mul_ae_eq_aux (p : ℕ → Prop) (s : ℕ → Set α) {M : ℝ} (hM : 0 < M)
+theorem blimsup_thickening_mul_ae_eq_aux (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M)
     (r : ℕ → ℝ) (hr : Tendsto r atTop (𝓝 0)) (hr' : ∀ᶠ i in atTop, p i → 0 < r i) :
-    (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]
-      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set α) := by
+    (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
+      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set X) := by
   have h₁ := blimsup_cthickening_ae_eq_blimsup_thickening (s := s) μ hr hr'
   have h₂ := blimsup_cthickening_mul_ae_eq μ p s hM r hr
-  replace hr : Tendsto (fun i => M * r i) atTop (𝓝 0) := by convert! hr.const_mul M; simp
+  replace hr : Tendsto (fun i => M * r i) atTop (𝓝 0) := by convert hr.const_mul M; simp
   replace hr' : ∀ᶠ i in atTop, p i → 0 < M * r i := hr'.mono fun i hi hip ↦ mul_pos hM (hi hip)
   have h₃ := blimsup_cthickening_ae_eq_blimsup_thickening (s := s) μ hr hr'
   exact h₃.symm.trans (h₂.trans h₁)
@@ -257,21 +255,21 @@ such that `rᵢ → 0`, the set of points which belong to infinitely many of the
 the `rᵢ` are all scaled by a positive constant.
 
 This lemma is a generalisation of Lemma 9 appearing on page 217 of
-[J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*](cassels1950).
+{cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 
 See also `blimsup_cthickening_mul_ae_eq`.
 
-NB: The `: Set α` type ascription is present because of
+NB: The `: Set X` type ascription is present because of
 https://github.com/leanprover-community/mathlib/issues/16932. -/
-theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set α) {M : ℝ} (hM : 0 < M) (r : ℕ → ℝ)
+theorem blimsup_thickening_mul_ae_eq (p : ℕ → Prop) (s : ℕ → Set X) {M : ℝ} (hM : 0 < M) (r : ℕ → ℝ)
     (hr : Tendsto r atTop (𝓝 0)) :
-    (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set α) =ᵐ[μ]
-      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set α) := by
+    (blimsup (fun i => thickening (M * r i) (s i)) atTop p : Set X) =ᵐ[μ]
+      (blimsup (fun i => thickening (r i) (s i)) atTop p : Set X) := by
   let q : ℕ → Prop := fun i => p i ∧ 0 < r i
-  have hq {u : ℕ → Set α} (hu : ∀ i, u i ≠ ∅ → 0 < r i) :
+  have hq {u : ℕ → Set X} (hu : ∀ i, u i ≠ ∅ → 0 < r i) :
       blimsup u atTop p = blimsup u atTop q :=
     blimsup_congr' <| Eventually.of_forall fun i hi ↦ by simp [q, hu i hi]
-  rw [hq fun i hi ↦ (thickening_nonempty_iff.1 <| nonempty_iff_ne_empty.2 hi).1,
-    hq fun i hi ↦ (mul_pos_iff_of_pos_left hM).1 <|
-      (thickening_nonempty_iff.1 <| nonempty_iff_ne_empty.2 hi).1]
+  rw [hq fun i hi ↦ (thickening_nonempty_iff.1 <| ne_empty_iff_nonempty.1 hi).1,
+    hq fun i hi ↦ (mul_pos_iff_of_pos_left hM).1
+      (thickening_nonempty_iff.1 <| ne_empty_iff_nonempty.1 hi).1]
   exact blimsup_thickening_mul_ae_eq_aux μ q s hM r hr (Eventually.of_forall fun i hi => hi.2)

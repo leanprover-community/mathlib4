@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.FintypeCat
 
@@ -47,12 +48,10 @@ def overFiberLeftAdjunction :
   counit.app X := Over.homMk (homMk (fun x ↦ x.val))
     (by ext ⟨_, _⟩; simpa)
 
-
 /-- The right adjoint to `FintypeCat.overFiber`. -/
 @[implicit_reducible, simps]
 def overFiberRightAdjoint : FintypeCat.{w} ⥤ Over S where
-  obj X :=
-    Over.mk (Y := of (Σ (t : S), (Subtype.val (p := (· ∈ Set.singleton s))) ⁻¹' {t} → X))
+  obj X := Over.mk (Y := of (Σ (t : S), (Subtype.val (p := (· ∈ Set.singleton s))) ⁻¹' {t} → X))
       (homMk Sigma.fst)
   map f := Over.homMk (homMk (fun ⟨t, g⟩ ↦ ⟨t, f ∘ g⟩))
 
@@ -73,8 +72,7 @@ private lemma overFiberRightAdjunction_obj_left_ext_iff (X : FintypeCat.{w})
 /-- The functor `FintypeCat.overFiber` has a right adjoint. -/
 def overFiberRightAdjunction :
     overFiber s ⊣ overFiberRightAdjoint s where
-  unit.app X :=
-    Over.homMk (homMk (fun x ↦ ⟨X.hom x, fun h ↦ ⟨x, by aesop⟩⟩)) (by aesop)
+  unit.app X := Over.homMk (homMk (fun x ↦ ⟨X.hom x, fun h ↦ ⟨x, by aesop⟩⟩)) (by aesop)
   unit.naturality X X' f := by
     ext x
     rw [overFiberRightAdjunction_obj_left_ext_iff]

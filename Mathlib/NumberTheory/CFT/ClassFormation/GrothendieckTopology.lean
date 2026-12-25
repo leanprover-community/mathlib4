@@ -5,12 +5,12 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.CategoryTheory.Sites.Coherent.RegularTopology
+public import Mathlib.CategoryTheory.Sites.Point.Basic
 public import Mathlib.NumberTheory.CFT.ClassFormation.FintypeCat
 public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryConnected
 public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryLimits
 public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCover
-public import Mathlib.CategoryTheory.Sites.Coherent.RegularTopology
-public import Mathlib.CategoryTheory.Sites.Point.Basic
 
 /-!
 # The Grothendieck topology on connected objects of a Galois category
@@ -48,7 +48,7 @@ lemma effectiveEpi_of_epi {X Y : C} (f : X ⟶ Y) [Epi f] :
       have : EffectiveEpi (F.map f) := by
         rw [← isRegularEpi_iff_effectiveEpi]
         exact IsRegularEpiCategory.regularEpiOfEpi _
-      exact (isColimitMapCoconeCoforkEquiv _ _).2
+      exact (isColimitMapCoconeCoforkEquiv _ _).symm
         (isColimitCoforkOfEffectiveEpi _
         ((PullbackCone.mk _ _ pullback.condition).map F)
         (isLimitPullbackConeMapOfIsLimit F pullback.condition (pullbackIsPullback _ _))))

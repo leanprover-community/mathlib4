@@ -5,12 +5,13 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.NumberTheory.CFT.ClassFormation.FintypeCat
-public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryLimits
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Limits.Over
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over
+public import Mathlib.NumberTheory.CFT.ClassFormation.FintypeCat
+public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCategoryLimits
 
 /-!
 # The Galois category `Over` of a connected object
@@ -86,7 +87,7 @@ variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F] (S : C)
 variable {S} in
 lemma exists_aut_of_isConnected
     {X : C} (f : X ⟶ S) (x : F.obj X) (s : F.obj S) :
-    ∃ (g : Aut F), F.map f (g.hom.app _ x) = s := by
+    ∃ (g : Aut F), F.map f (g.asIso.hom.app _ x) = s := by
   obtain ⟨g, hg⟩ :=
     (FiberFunctor.isPretransitive_of_isConnected F S).exists_smul_eq (F.map f x) s
   refine ⟨g, ?_⟩
@@ -108,7 +109,7 @@ instance : PreGaloisCategory (Over S) where
     obtain ⟨Z, u, ⟨h⟩⟩ := monoInducesIsoOnDirectSummand i.left
     exact ⟨Over.mk (u ≫ Y.hom), Over.homMk u,
       ⟨isColimitOfReflects (Over.forget _)
-        ((isColimitMapCoconeBinaryCofanEquiv ..).2 h)⟩⟩
+        ((isColimitMapCoconeBinaryCofanEquiv ..).symm h)⟩⟩
 
 instance : PreservesFiniteColimits (Over.post F (X := S)) where
   preservesFiniteColimits J _ _ := by
@@ -134,7 +135,7 @@ instance (s : F.obj S) : FiberFunctor (fiberFunctorOver F S s) where
     refine ⟨fun x₁ x₂ h ↦ ?_, fun y ↦ ?_⟩
     · dsimp at h
       obtain ⟨g, hg⟩ := exists_aut_of_isConnected F X.hom x₁ s
-      refine ConcreteCategory.injective_of_mono_of_preservesPullback (g.hom.app _)
+      refine ConcreteCategory.injective_of_mono_of_preservesPullback (g.asIso.hom.app _)
         (Subtype.ext_iff.1 (hf.injective (a₁ := ⟨_, hg⟩) (a₂ := ⟨_, ?_⟩) ?_))
       · simp only [Over.forget_obj, Set.mem_preimage, Set.mem_singleton_iff]
         rwa [← NatTrans.naturality_apply, ← f.w,
@@ -142,15 +143,15 @@ instance (s : F.obj S) : FiberFunctor (fiberFunctorOver F S s) where
           ← Functor.map_comp_apply, f.w, NatTrans.naturality_apply]
       · dsimp
         ext
-        change F.map f.left (g.hom.app _ x₁) = F.map f.left (g.hom.app _ x₂)
+        change F.map f.left (g.asIso.hom.app _ x₁) = F.map f.left (g.asIso.hom.app _ x₂)
         simp only [← NatTrans.naturality_apply, h]
     · dsimp at y
       obtain ⟨g, hg⟩ := exists_aut_of_isConnected F Y.hom y s
       obtain ⟨x, hx⟩ := hf.surjective ⟨_, hg⟩
-      replace hx : F.map f.left x.val = g.hom.app _ y := by
+      replace hx : F.map f.left x.val = g.asIso.hom.app _ y := by
         simpa [Subtype.ext_iff] using! hx
-      refine ⟨g.inv.app _ x.val,
-        (ConcreteCategory.injective_of_mono_of_preservesPullback (g.hom.app _) ?_)⟩
+      refine ⟨g.asIso.inv.app _ x.val,
+        (ConcreteCategory.injective_of_mono_of_preservesPullback (g.asIso.hom.app _) ?_)⟩
       dsimp
       simp only [← hx, ← ConcreteCategory.comp_apply, Category.assoc,
         NatTrans.naturality, Iso.inv_hom_id_app_assoc]⟩

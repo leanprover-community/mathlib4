@@ -5,8 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.NumberTheory.CFT.ClassFormation.GrothendieckTopology
 public import Mathlib.NumberTheory.CFT.ClassFormation.GaloisCover
+public import Mathlib.NumberTheory.CFT.ClassFormation.GrothendieckTopology
 
 /-!
 # Morphisms between automorphisms in Galois categories
@@ -29,22 +29,22 @@ of `Over.mk f` to the group of automorphism of `Over.mk fg`. -/
 def Aut.overMap {Z Y X : C} (f : Z ⟶ Y) (g : Y ⟶ X) (fg : Z ⟶ X)
     (fac : f ≫ g = fg := by cat_disch) :
     Aut (Over.mk f) →* Aut (Over.mk fg) where
-  toFun σ := Over.isoMk ((Over.forget ..).mapIso σ)
-    (by simp [← fac, Functor.mapIso, dsimp% σ.hom.w_assoc])
+  toFun σ := of (Over.isoMk ((Over.forget ..).mapIso σ.asIso)
+    (by simp [← fac, Functor.mapIso, dsimp% σ.asIso.hom.w_assoc]))
   map_one' := rfl
   map_mul' _ _ := rfl
 
 @[simp]
 lemma Aut.overMap_hom_left {Z Y X : C} (f : Z ⟶ Y) (g : Y ⟶ X) (fg : Z ⟶ X)
     (fac : f ≫ g = fg := by cat_disch) (γ : Aut (Over.mk f)) :
-    (Aut.overMap f g fg fac γ).hom.left = γ.hom.left := rfl
+    (Aut.overMap f g fg fac γ).asIso.hom.left = γ.asIso.hom.left := rfl
 
 lemma Aut.injective_overMap {Z Y X : C} (f : Z ⟶ Y) (g : Y ⟶ X) (fg : Z ⟶ X)
     (fac : f ≫ g = fg := by cat_disch) :
     Function.Injective (overMap f g fg fac) := by
   intro σ₁ σ₂ hσ
   ext
-  exact (Over.forget X).congr_map (congr_arg Iso.hom hσ)
+  exact congr($(hσ).asIso.hom.left)
 
 noncomputable def Aut.overMapEquiv
     {Z Y X : C} (f : Z ⟶ Y) (g : Y ⟶ X) (fg : Z ⟶ X)
@@ -60,13 +60,13 @@ def Aut.overOverEquiv
     (fac : f ≫ g = fg := by cat_disch) :
     Aut (Over.mk (Y := Over.mk fg) (X := Over.mk g) (Over.homMk f)) ≃* Aut (Over.mk f) where
   toFun σ :=
-    Over.isoMk ((Over.forget _ ⋙ Over.forget _).mapIso σ) (by
-      simpa [Functor.mapIso] using (Over.forget _).congr_map σ.hom.w)
+    .of (Over.isoMk ((Over.forget _ ⋙ Over.forget _).mapIso σ.asIso) (by
+      simpa [Functor.mapIso] using (Over.forget _).congr_map σ.asIso.hom.w))
   invFun σ :=
-    Over.isoMk (Over.isoMk ((Over.forget _).mapIso σ) (by
-      simpa [fac, Functor.mapIso] using σ.hom.w =≫ g)) (by
+    of (Over.isoMk (Over.isoMk ((Over.forget _).mapIso σ.asIso) (by
+      simpa [fac, Functor.mapIso] using σ.asIso.hom.w =≫ g)) (by
         ext
-        simpa [Functor.mapIso] using σ.hom.w)
+        simpa [Functor.mapIso] using σ.asIso.hom.w))
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -96,22 +96,22 @@ lemma autMapOfIsGaloisCover_surjective (h : f ≫ g = fg := by cat_disch) :
 @[reassoc (attr := simp)]
 lemma comp_autMapOfIsGaloisCover_hom_left
     (γ : Aut (Over.mk fg)) (h : f ≫ g = fg := by cat_disch) :
-    f ≫ ((autMapOfIsGaloisCover f g fg h) γ).hom.left =
-      γ.hom.left ≫ f :=
+    f ≫ ((autMapOfIsGaloisCover f g fg h) γ).asIso.hom.left =
+      γ.asIso.hom.left ≫ f :=
   (Over.forget _).congr_map
     (comp_autMap (Over.homMk f : Over.mk fg ⟶ Over.mk g) γ)
 
 lemma autMapOfIsGaloisCover_eq
     (γ : Aut (Over.mk fg)) (φ : Aut (Over.mk g)) (h : f ≫ g = fg := by cat_disch)
-    (hφ : f ≫ φ.hom.left = γ.hom.left ≫ f := by cat_disch) :
+    (hφ : f ≫ φ.asIso.hom.left = γ.asIso.hom.left ≫ f := by cat_disch) :
     (autMapOfIsGaloisCover f g fg) γ = φ :=
   autMap_unique _ _ _ (by cat_disch)
 
 @[reassoc (attr := simp)]
 lemma comp_autMapOfIsGaloisCover_inv_left
     (γ : Aut (Over.mk fg)) (h : f ≫ g = fg := by cat_disch) :
-    f ≫ ((autMapOfIsGaloisCover f g fg h) γ).inv.left =
-      γ.inv.left ≫ f := by
+    f ≫ ((autMapOfIsGaloisCover f g fg h) γ).asIso.inv.left =
+      γ.asIso.inv.left ≫ f := by
   simpa using! comp_autMapOfIsGaloisCover_hom_left f g fg γ⁻¹
 
 @[simp]
@@ -119,35 +119,35 @@ lemma autMapOfIsGaloisCover_overMap
     (γ : Aut (Over.mk f)) (h : f ≫ g = fg := by cat_disch) :
     (autMapOfIsGaloisCover f g fg h) ((Aut.overMap f g fg h) γ) = 1 :=
   autMapOfIsGaloisCover_eq _ _ _ _ _ (h := h) (hφ := by
-    simp [Aut.one_def, dsimp% γ.hom.w])
+    simp [Aut.one_asIso, dsimp% γ.asIso.hom.w])
 
 @[simps]
 def kerAutMapOfIsGaloisCoverMulEquiv (h : f ≫ g = fg := by cat_disch) :
     (autMapOfIsGaloisCover f g fg h).ker ≃* Aut (Over.mk f) where
-  toFun σ := Over.isoMk ((Over.forget _).mapIso σ.val) (by
+  toFun σ := .of (Over.isoMk ((Over.forget _).mapIso σ.val.asIso) (by
     obtain ⟨σ, hσ⟩ := σ
     have := hσ
     simp only [MonoidHom.mem_ker] at hσ
-    simpa [hσ, Aut.one_def] using! (comp_autMapOfIsGaloisCover_hom_left f g fg σ).symm)
+    simpa [hσ, Aut.one_asIso] using! (comp_autMapOfIsGaloisCover_hom_left f g fg σ).symm))
   invFun σ := ⟨(Aut.overMap f g fg) σ, by simp⟩
   map_mul' := by aesop
 
 lemma autMapOfIsGaloisCover_eq_one_iff (σ : Aut (Over.mk fg))
     (h : f ≫ g = fg := by cat_disch) :
-    autMapOfIsGaloisCover f g fg h σ = 1 ↔ σ.hom.left ≫ f = f := by
+    autMapOfIsGaloisCover f g fg h σ = 1 ↔ σ.asIso.hom.left ≫ f = f := by
   refine ⟨fun hσ ↦ ?_, fun hσ ↦ autMapOfIsGaloisCover_eq f g fg _ _ h ?_⟩
-  · simpa [hσ, Aut.one_def] using (comp_autMapOfIsGaloisCover_hom_left f g fg σ).symm
-  · simpa [Aut.one_def] using hσ.symm
+  · simpa [hσ, Aut.one_asIso] using (comp_autMapOfIsGaloisCover_hom_left f g fg σ).symm
+  · simpa [Aut.one_asIso] using hσ.symm
 
 lemma autMapOfIsGaloisCover_eq_one_iff' (σ : Aut (Over.mk fg))
     (h : f ≫ g = fg := by cat_disch) :
-    autMapOfIsGaloisCover f g fg h σ = 1 ↔ σ.inv.left ≫ f = f := by
+    autMapOfIsGaloisCover f g fg h σ = 1 ↔ σ.asIso.inv.left ≫ f = f := by
   rw [autMapOfIsGaloisCover_eq_one_iff f g fg]
   refine ⟨fun hσ ↦ ?_, fun hσ ↦ ?_⟩
   · nth_rw 1 [← hσ]
-    simp [← Over.comp_left_assoc, σ.inv_hom_id]
+    simp [← Over.comp_left_assoc, σ.asIso.inv_hom_id]
   · nth_rw 1 [← hσ]
-    simp [← Over.comp_left_assoc, σ.hom_inv_id]
+    simp [← Over.comp_left_assoc, σ.asIso.hom_inv_id]
 
 noncomputable def autQuotientMulEquiv (h : f ≫ g = fg := by cat_disch) :
     Aut (Over.mk fg) ⧸ (autMapOfIsGaloisCover f g fg h).ker ≃* Aut (Over.mk g) :=

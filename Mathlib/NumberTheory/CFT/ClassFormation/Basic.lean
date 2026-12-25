@@ -57,17 +57,14 @@ representation of the group of automorphisms of `Over.mk f`. -/
 def representation [IsGaloisCover f] :
     Representation (ULift.{v} ℤ) (Aut (Over.mk f)) (Φ.sheaf.obj.obj (op (isConnectedMk Y))) where
   toFun g :=
-    { toFun := (Φ.sheaf.obj.map (ObjectProperty.homMk g.inv.left).op).hom.toFun
+    { toFun := (Φ.sheaf.obj.map (ObjectProperty.homMk g.asIso.inv.left).op).hom.toFun
       map_add' := by simp
       map_smul' := by simp }
-  map_one' := by
-    ext : 1
-    dsimp [Aut.one_def]
-    rw [ObjectProperty.homMk_id]
-    simp
+  map_one' := by cat_disch
   map_mul' g h := by
     ext : 1
     dsimp
+    simp only [mul_apply_eq_comp, LinearMap.coe_mk, AddHom.coe_mk]
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
     rfl
 
@@ -76,7 +73,7 @@ variable [IsGaloisCover f]
 @[simp]
 lemma representation_apply (σ : Aut (Over.mk f)) (x : Φ.sheaf.obj.obj (op (isConnectedMk Y))) :
     Φ.representation f σ x =
-      Φ.sheaf.obj.map (ObjectProperty.homMk σ.inv.left).op x := rfl
+      Φ.sheaf.obj.map (ObjectProperty.homMk σ.asIso.inv.left).op x := rfl
 
 /-- If `Φ` is a formation and `f : Y ⟶ X` is a Galois cover, this is the induced
 representation of the group of automorphisms of `Over.mk f`, as an object

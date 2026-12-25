@@ -69,7 +69,7 @@ lemma isGaloisOver_of_isGalois [GaloisCategory C]
   rw [isGalois_iff_pretransitive F, MulAction.isPretransitive_iff] at hY
   intro ⟨x, hx⟩ ⟨y, hy⟩
   obtain ⟨g, rfl⟩ := hY x y
-  exact ⟨Over.isoMk g (hom_ext_of_isConnected F x (by cat_disch)), rfl⟩
+  exact ⟨.of (Over.isoMk g.asIso (hom_ext_of_isConnected F x (by cat_disch))), rfl⟩
 
 lemma isGaloisCover_of_comp [GaloisCategory C]
     {Z Y X : C} (f : Z ⟶ Y) (g : Y ⟶ X) (fg : Z ⟶ X)

@@ -29,6 +29,7 @@ expectation of a real function, but we take a different approach (see the file
   the Radon-Nikodym theorem for signed measures
 
 The file also contains properties of `rnDeriv` that use the Radon-Nikodym theorem, notably
+
 * `MeasureTheory.Measure.rnDeriv_withDensity_left`: the Radon-Nikodym derivative of
   `μ.withDensity f` with respect to `ν` is `f * μ.rnDeriv ν`.
 * `MeasureTheory.Measure.rnDeriv_withDensity_right`: the Radon-Nikodym derivative of
@@ -46,8 +47,6 @@ public section
 
 assert_not_exists InnerProductSpace
 assert_not_exists MeasureTheory.VectorMeasure
-
-noncomputable section
 
 open scoped MeasureTheory NNReal ENNReal
 
@@ -137,8 +136,8 @@ lemma rnDeriv_withDensity_left {μ ν : Measure α} [SigmaFinite μ] [SigmaFinit
   have h := rnDeriv_withDensity_left_of_absolutelyContinuous hμ'ν hfν
   have h1 : μ'.rnDeriv ν =ᵐ[ν] μ.rnDeriv ν :=
     Measure.rnDeriv_withDensity _ (Measure.measurable_rnDeriv _ _)
-  have h2 : (μ'.withDensity f).rnDeriv ν =ᵐ[ν] (μ.withDensity f).rnDeriv ν := by
-    exact rnDeriv_withDensity_withDensity_rnDeriv_left μ ν hf_ne_top
+  have h2 : (μ'.withDensity f).rnDeriv ν =ᵐ[ν] (μ.withDensity f).rnDeriv ν :=
+    rnDeriv_withDensity_withDensity_rnDeriv_left μ ν hf_ne_top
   filter_upwards [h, h1, h2] with x hx hx1 hx2
   rw [← hx2, hx, hx1]
 
@@ -201,7 +200,7 @@ lemma rnDeriv_eq_zero_of_mutuallySingular {ν' : Measure α} [HaveLebesgueDecomp
   exact rnDeriv_zero _
 
 variable (μ ν) in
-lemma rnDeriv_eq_zero_ae_singularPart [SigmaFinite μ] [SigmaFinite ν] :
+lemma rnDeriv_eq_zero_ae_singularPart [SFinite μ] [SigmaFinite ν] :
     ∀ᵐ x ∂(ν.singularPart μ), μ.rnDeriv ν x = 0 := by
   refine rnDeriv_eq_zero_of_mutuallySingular (mutuallySingular_singularPart ν μ).symm ?_
   exact (Measure.singularPart_le _ _).absolutelyContinuous
@@ -366,7 +365,7 @@ lemma setIntegral_toReal_rnDeriv_le [SigmaFinite μ] {s : Set α} (hμs : μ s �
   have hμt : μ t ≠ ∞ := by rwa [ht, measure_toMeasurable s]
   calc ∫ x in s, (μ.rnDeriv ν x).toReal ∂ν
     ≤ ∫ x in t, (μ.rnDeriv ν x).toReal ∂ν := by
-        refine setIntegral_mono_set ?_ ?_ (LE.le.eventuallyLE (subset_toMeasurable _ _))
+        refine setIntegral_mono_set ?_ ?_ (subset_toMeasurable ..).eventuallySubset
         · exact integrableOn_toReal_rnDeriv hμt
         · exact ae_of_all _ (by simp)
   _ = (withDensity ν (rnDeriv μ ν)).real t := setIntegral_toReal_rnDeriv_eq_withDensity' ht_m
@@ -661,7 +660,7 @@ theorem rnDeriv_mconv [SFinite μ] {ν₁ ν₂ : Measure G} [IsFiniteMeasure ν
   exact (lintegral_rnDeriv_lt_top (ν₁ ∗ₘ ν₂) μ).ne
 
 @[to_additive]
-theorem rnDeriv_mconv' [SigmaFinite μ] {ν₁ ν₂ : Measure G} [SigmaFinite ν₁] [SigmaFinite ν₂]
+theorem rnDeriv_mconv' [SigmaFinite μ] {ν₁ ν₂ : Measure G} [SFinite ν₁] [SFinite ν₂]
     (hν₁ : ν₁ ≪ μ) (hν₂ : ν₂ ≪ μ) :
     (ν₁ ∗ₘ ν₂).rnDeriv μ =ᵐ[μ] (ν₁.rnDeriv μ) ⋆ₘₗ[μ] (ν₂.rnDeriv μ) := by
   rw [← withDensity_eq_iff_of_sigmaFinite (by fun_prop) (by fun_prop),

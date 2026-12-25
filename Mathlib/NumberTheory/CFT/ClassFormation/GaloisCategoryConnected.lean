@@ -6,8 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Galois.Decomposition
-public import Mathlib.CategoryTheory.Galois.Prorepresentability
 public import Mathlib.CategoryTheory.Galois.GaloisObjects
+public import Mathlib.CategoryTheory.Galois.Prorepresentability
 
 /-!
 # Connected objects in Galois categories
@@ -90,6 +90,10 @@ abbrev isConnectedHomMk {X Y : C} (f : X ⟶ Y) [PreGaloisCategory.IsConnected X
     isConnectedMk X ⟶ isConnectedMk Y :=
   ObjectProperty.homMk f
 
+@[simp]
+lemma isConnectedHomMk_id (X : C) [PreGaloisCategory.IsConnected X] :
+    isConnectedHomMk (𝟙 X) = 𝟙 _ := rfl
+
 open ConcreteCategory in
 lemma IsGalois.of_iso [GaloisCategory C]
     {X Y : C} [hX : PreGaloisCategory.IsGalois X] (e : X ≅ Y) :
@@ -102,8 +106,7 @@ lemma IsGalois.of_iso [GaloisCategory C]
   obtain ⟨y, rfl⟩ := (bijective_of_isIso (F.map e.hom)).surjective y
   obtain ⟨g, rfl⟩ := hX x y
   refine ⟨Aut.autMulEquivOfIso e g, ?_⟩
-  simp only [autMulFiber_def, Aut.autMulEquivOfIso_apply_hom,
-    ← ConcreteCategory.comp_apply, ← Functor.map_comp, Iso.hom_inv_id_assoc]
+  simp [autMulFiber_def, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
 
 lemma IsGalois.iff_of_iso [GaloisCategory C]
     {X Y : C} (e : X ≅ Y) :

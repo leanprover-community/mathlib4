@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Filtered.Basic
-public import Mathlib.CategoryTheory.Limits.HasLimits
 
 /-!
 # Limits of eventually constant functors
@@ -19,7 +18,6 @@ Under this assumption, it is shown that `F` admits `F.obj j` as a limit
 
 A typeclass `Cofiltered.IsEventuallyConstant` is also introduced, and
 the dual results for filtered categories and colimits are also obtained.
-
 -/
 
 @[expose] public section
@@ -100,7 +98,6 @@ lemma coneπApp_eq (j j' : J) (α : j' ⟶ i₀) (β : j' ⟶ j) :
 lemma coneπApp_eq_id : h.coneπApp i₀ = 𝟙 _ := by
   rw [h.coneπApp_eq i₀ i₀ (𝟙 _) (𝟙 _), h.isoMap_inv_hom_id]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `h : F.IsEventuallyConstantTo i₀`, this is the (limit) cone for `F` whose
 point is `F.obj i₀`. -/
 @[simps]
@@ -125,7 +122,7 @@ noncomputable def isLimitCone : IsLimit h.cone where
     dsimp [coneπApp]
     rw [← s.w (IsCofiltered.minToLeft i₀ j), ← s.w (IsCofiltered.minToRight i₀ j), assoc,
       isoMap_hom_inv_id_assoc]
-  uniq s m hm := by simp only [← hm i₀, cone_π_app, coneπApp_eq_id, cone_pt, comp_id]
+  uniq s m hm := by simp [← hm i₀]
 
 lemma hasLimit : HasLimit F := ⟨_, h.isLimitCone⟩
 
@@ -211,7 +208,6 @@ lemma coconeιApp_eq (j j' : J) (α : j ⟶ j') (β : i₀ ⟶ j') :
 lemma coconeιApp_eq_id : h.coconeιApp i₀ = 𝟙 _ := by
   rw [h.coconeιApp_eq i₀ i₀ (𝟙 _) (𝟙 _), h.isoMap_hom_inv_id]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `h : F.IsEventuallyConstantFrom i₀`, this is the (limit) cocone for `F` whose
 point is `F.obj i₀`. -/
 @[simps]
@@ -236,7 +232,7 @@ noncomputable def isColimitCocone : IsColimit h.cocone where
     dsimp [coconeιApp]
     rw [← s.w (IsFiltered.rightToMax i₀ j), ← s.w (IsFiltered.leftToMax i₀ j), assoc,
       isoMap_inv_hom_id_assoc]
-  uniq s m hm := by simp only [← hm i₀, cocone_ι_app, coconeιApp_eq_id, id_comp]
+  uniq s m hm := by simp [← hm i₀]
 
 lemma hasColimit : HasColimit F := ⟨_, h.isColimitCocone⟩
 

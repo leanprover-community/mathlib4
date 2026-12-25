@@ -109,18 +109,16 @@ def galMulEquiv (S₁ S₂ : Type u) [Field S₁] [Field S₂]
     [Module.Finite K S₂] [Algebra.Etale K S₂] :
     Aut (Over.mk (ofHom K S₁ S₂).op) ≃* Gal(S₂/S₁) where
   toFun g :=
-    { toRingEquiv :=
-        ((ObjectProperty.ι _ ⋙ Under.forget _).mapIso
-          ((Over.forget _).mapIso g.symm).unop).commRingCatIsoToRingEquiv
-      commutes' x₁ :=
-        ConcreteCategory.congr_hom ((ObjectProperty.ι _ ⋙ Under.forget _).congr_map
-          (Quiver.Hom.op_inj g.inv.w)) x₁ }
+    .ofCommutes
+      ((ObjectProperty.ι _ ⋙ Under.forget _).mapIso
+        ((Over.forget _).mapIso g.asIso.symm).unop).commRingCatIsoToRingEquiv
+      (fun x₁ ↦ congr($(g.asIso.inv.w).unop.hom.right.hom x₁))
   invFun g :=
-    Over.isoMk (ObjectProperty.isoMk _ (Under.isoMk
+    .of (Over.isoMk (ObjectProperty.isoMk _ (Under.isoMk
       g.symm.toRingEquiv.toCommRingCatIso (by
         ext x
         simp [IsScalarTower.algebraMap_apply K S₁ S₂ x]))).op
-          (Quiver.Hom.unop_inj (by cat_disch))
+          (Quiver.Hom.unop_inj (by cat_disch)))
   map_mul' _ _ := rfl
 
 /-- When a connected object of `(EtaleAlgCat K)ᵒᵖ` is represented as `op (of K S)`,

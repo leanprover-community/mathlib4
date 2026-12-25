@@ -6,13 +6,14 @@ Authors: Jeremy Avigad
 module
 
 public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 
 /-!
 # The integers form a group
 
 This file contains the additive group and multiplicative monoid instances on the integers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
@@ -23,7 +24,7 @@ open Nat
 
 namespace Int
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance instCommMonoid : CommMonoid ℤ where
   mul_comm := Int.mul_comm
@@ -55,11 +56,11 @@ instance instAddCommGroup : AddCommGroup ℤ where
 -- typeclass search, but it is better practice to not rely on algebraic order theory to prove
 -- purely algebraic results on concrete types. Eg the results can be made available earlier.
 
-instance instIsAddTorsionFree : IsAddTorsionFree ℤ where
+instance : HasUniqueDiv ℤ where
   nsmul_right_injective _n hn _x _y := Int.eq_of_mul_eq_mul_left (by lia)
 
 /-!
-### Extra instances to short-circuit type class resolution
+## Extra instances to short-circuit type class resolution
 
 These also prevent non-computable instances like `Int.instNormedCommRing` being used to construct
 these instances non-computably.
