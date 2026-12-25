@@ -394,7 +394,8 @@ theorem tendsto_log_div_rpow_nhdsGT_zero {r : ℝ} (hr : r < 0) :
   (isLittleO_log_rpow_nhdsGT_zero hr).tendsto_div_nhds_zero
 
 /-- A version of `tendsto_log_div_rpow_nhdsGT_zero` for the full neighborhood of zero.
-It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`. -/
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `Real.continuous_log_div_rPow` for continuity on the whole real line. -/
 theorem tendsto_log_div_rPow_nhds_zero {r : ℝ} (hr : r < 0) :
     Tendsto (fun x => log x / x ^ r) (𝓝 0) (𝓝 0) := by
   suffices Tendsto (fun x => log x / x ^ r) (𝓝[<] 0 ⊔ 𝓝[>] 0 ⊔ pure 0) (𝓝 0) by
@@ -409,7 +410,8 @@ theorem tendsto_log_div_rPow_nhds_zero {r : ℝ} (hr : r < 0) :
   · simpa using tendsto_pure_nhds (fun x => log x / x ^ r) 0
 
 /-- A version of `tendsto_log_mul_rpow_nhdsGT_zero` for the full neighborhood of zero.
-It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`. -/
+It relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `Real.continuous_log_mul_rPow` for continuity on the whole real line. -/
 theorem tendsto_log_mul_rPow_nhds_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝 0) (𝓝 0) := by
   suffices Tendsto (fun x ↦ log x * x ^ r) (𝓝[≥] 0) (𝓝 0) by
@@ -426,7 +428,8 @@ theorem tendsto_log_mul_rpow_nhdsGT_zero {r : ℝ} (hr : 0 < r) :
     Tendsto (fun x => log x * x ^ r) (𝓝[>] 0) (𝓝 0) :=
   tendsto_log_mul_rPow_nhds_zero hr |>.mono_left nhdsWithin_le_nhds
 
-/-- A version of `tendsto_log_mul_self_nhdsLT_zero` for the full neighborhood of zero. -/
+/-- A version of `tendsto_log_mul_self_nhdsLT_zero` for the full neighborhood of zero.
+See also `Real.continuous_mul_log` for continuity of `x * log x` on the whole real line. -/
 lemma tendsto_log_mul_self_nhds_zero : Tendsto (fun x ↦ log x * x) (𝓝 0) (𝓝 0) := by
   simpa only [Real.rpow_one] using tendsto_log_mul_rPow_nhds_zero one_pos
 
