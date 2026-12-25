@@ -468,7 +468,7 @@ theorem valley_mi : Valley cs (cs (mi h v)).shiftUp := by
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h]; exact h ▸ h3w
         · simp only [ite_eq_right h]; exact hp2 j'
-      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; convert! h2w
+      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; exact h2w
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h, side_tail]; exact h ▸ hw
         · simp only [ite_eq_right h]; apply hi.2; apply h2p2
