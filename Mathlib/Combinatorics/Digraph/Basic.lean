@@ -352,9 +352,9 @@ instance : CompleteAtomicBooleanAlgebra G.SpanningSubgraph := fast_instance% by
   · simp only [Injective, SpanningSubgraph, funext_iff, eq_iff_iff, Subtype.forall, Prod.forall,
     Subtype.ext_iff, Digraph.ext_iff]
     grind
-  · simp [Pi.le_def, le_Prop_eq, Subtype.forall, Prod.forall]
+  · simp only [Pi.le_def, le_Prop_eq, Subtype.forall, Prod.forall]
     grind
-  · simp [Pi.le_def, lt_iff_le_not_ge, le_Prop_eq, Subtype.forall, Prod.forall]
+  · simp only [lt_iff_le_not_ge, Pi.le_def, le_Prop_eq, Subtype.forall, Prod.forall, not_forall,]
     grind
   all_goals
     intros; ext h; simp [h.prop, imp_iff_not_or, sdiff_eq]
