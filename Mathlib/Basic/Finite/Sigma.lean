@@ -6,12 +6,9 @@ Authors: Kyle Miller
 module
 
 public import Mathlib.Data.Fintype.Sigma
-public import Mathlib.Logic.Equiv.Sigma
 
 import Mathlib.Data.Fintype.EquivFin
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Logic.Equiv.Sigma
 
 /-!
 # Finiteness of sigma types

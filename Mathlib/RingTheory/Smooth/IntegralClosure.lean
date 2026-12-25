@@ -16,13 +16,14 @@ We define the map
 and show that it is bijective when `S` is `R`-smooth.
 
 ## Main results
-- `TensorProduct.toIntegralClosure_injective_of_flat`:
+
+* `TensorProduct.toIntegralClosure_injective_of_flat`:
   If `S` is `R`-flat, then `TensorProduct.toIntegralClosure` is injective.
-- `TensorProduct.toIntegralClosure_mvPolynomial_bijective`:
+* `TensorProduct.toIntegralClosure_mvPolynomial_bijective`:
   If `S = MvPolynomial σ R`, then `TensorProduct.toIntegralClosure` is bijective.
-- `TensorProduct.toIntegralClosure_bijective_of_isLocalization`:
+* `TensorProduct.toIntegralClosure_bijective_of_isLocalization`:
   If `S = Localization M`, then `TensorProduct.toIntegralClosure` is bijective.
-- `TensorProduct.toIntegralClosure_bijective_of_smooth`:
+* `TensorProduct.toIntegralClosure_bijective_of_smooth`:
   If `S` is `R`-smooth, then `TensorProduct.toIntegralClosure` is bijective.
 -/
 
@@ -134,10 +135,10 @@ lemma TensorProduct.toIntegralClosure_mvPolynomial_bijective {σ : Type*} :
   let e₁ := (Algebra.TensorProduct.comm R (MvPolynomial σ R) (integralClosure R B)).trans
     ((MvPolynomial.algebraTensorAlgEquiv R (integralClosure R B)).restrictScalars R)
   let e : MvPolynomial σ R ⊗[R] B ≃ₐ[MvPolynomial σ R] MvPolynomial σ B :=
-    { toRingEquiv := e₀.toRingEquiv, commutes' r := by
-        change e₀.toRingHom.comp (algebraMap _ _) r = _
-        congr 1
-        ext <;> simp [e₀, MvPolynomial.coeff_X] }
+    .ofCommutes e₀.toRingEquiv fun r ↦ by
+      change e₀.toRingHom.comp (algebraMap _ _) r = _
+      congr 1
+      ext <;> simp [e₀, MvPolynomial.coeff_X]
   have := MvPolynomial.isIntegral_iff_isIntegral_coeff.mp (hx.map e)
   obtain ⟨y, hy⟩ : e x ∈ RingHom.range (MvPolynomial.map (integralClosure R B).val.toRingHom) := by
     refine MvPolynomial.mem_range_map_iff_coeffs_subset.mpr ?_
@@ -195,14 +196,14 @@ Suppose `y` in `B = S[X]/f` is `R`-integral, then `f' * y` is the image of some 
 lemma exists_derivative_mul_eq_and_isIntegral_coeff
     {φ : S[X] →ₐ[R] B} (hφ : Function.Surjective φ) {f : S[X]} (hf : f.Monic)
     (hf' : ∀ i, IsIntegral R (f.coeff i))
-    (hfx : RingHom.ker φ.toRingHom = .span {f}) {y : B} (hy : IsIntegral R y) :
+    (hfx : φ.ker = .span {f}) {y : B} (hy : IsIntegral R y) :
     ∃ (g : S[X]), φ f.derivative * y = φ g ∧ ∀ i, IsIntegral R (g.coeff i) := by
   cases subsingleton_or_nontrivial B
   · exact ⟨0, Subsingleton.elim _ _, by simp [isIntegral_zero]⟩
   have hfd : f.natDegree ≠ 0 := by
     rw [ne_eq, hf.natDegree_eq_zero]
     rintro rfl
-    simpa using (RingHom.ker_ne_top φ.toRingHom).symm.trans_eq hfx
+    simpa using φ.ker_ne_top.symm.trans_eq hfx
   classical
   algebraize [φ.toRingHom.comp C]
   have := (algebraMap S B).domain_nontrivial
@@ -288,7 +289,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
     let e := 𝓟.equivRing.trans 𝓟.equivAwayAdjoinRoot
     algebraize [(e.symm.toAlgHom.comp (IsScalarTower.toAlgHom R (AdjoinRoot 𝓟.f) _)).toRingHom]
     have := IsLocalization.isLocalization_of_algEquiv (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g))
-      { toRingEquiv := e.symm.toRingEquiv, commutes' := by simp [RingHom.algebraMap_toAlgebra] }
+      (.ofCommutes e.symm.toRingEquiv (by simp [RingHom.algebraMap_toAlgebra]))
     obtain ⟨⟨_, m, rfl⟩, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
       (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g)) _ hx
     replace hm := fun k : ℕ ↦ (isIntegral_algebraMap (x := AdjoinRoot.mk 𝓟.f 𝓟.g ^ k)).mul hm

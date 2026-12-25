@@ -26,10 +26,22 @@ This file defines bundled homomorphisms of `R`-algebras.
 
 universe u v w u₁ v₁
 
+lemma map_smul_of_commutes {R : Type u} {A : Type v} {B : Type w}
+    [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
+    (f : A → B) (map_mul : ∀ a b : A, f (a * b) = f a * f b)
+    (commutes : ∀ r : R, f (algebraMap R A r) = algebraMap R B r) :
+    ∀ r : R, ∀ a : A, f (r • a) = r • f a := by
+  intros
+  rw [Algebra.smul_def, Algebra.smul_def, map_mul, commutes]
+
 /-- Defining the homomorphism in the category R-Alg, denoted `A →ₐ[R] B`. -/
 structure AlgHom (R : Type u) (A : Type v) (B : Type w) [CommSemiring R] [Semiring A] [Semiring B]
-  [Algebra R A] [Algebra R B] extends RingHom A B where
+    [Algebra R A] [Algebra R B] extends RingHom A B where
   commutes' : ∀ r : R, toFun (algebraMap R A r) = algebraMap R B r
+  map_smul' : ∀ r : R, ∀ a : A, toFun (r • a) = r • toFun a :=
+    map_smul_of_commutes toFun map_mul' commutes'
+
+attribute [coe] AlgHom.toRingHom
 
 /-- Reinterpret an `AlgHom` as a `RingHom` -/
 add_decl_doc AlgHom.toRingHom
@@ -63,12 +75,10 @@ instance (priority := 100) linearMapClass [AlgHomClass F R A B] : LinearMapClass
     map_smulₛₗ := fun f r x => by
       simp only [Algebra.smul_def, map_mul, commutes, RingHom.id_apply] }
 
-/-- Turn an element of a type `F` satisfying `AlgHomClass F α β` into an actual
-`AlgHom`. This is declared as the default coercion from `F` to `α →+* β`. -/
-@[coe]
-def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
+/-- Turn an element of a type `F` satisfying `AlgHomClass F α β` into an actual `AlgHom`. -/
+protected def _root_.AlgHom.ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
     A →ₐ[R] B where
-  __ := (f : A →+* B)
+  __ := RingHom.ofClass f
   toFun := f
   commutes' := AlgHomClass.commutes f
 
@@ -102,12 +112,12 @@ instance algHomClass : AlgHomClass (A →ₐ[R] B) R A B where
 
 @[simp] lemma _root_.AlgHomClass.linearMapOfClass_ofClass {R A B F : Type*} [CommSemiring R]
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [FunLike F A B] [AlgHomClass F R A B]
-    (f : F) : (ofClass f : A →ₗ[R] B) = f := rfl
+    (f : F) : (AlgHom.ofClass f : A →ₗ[R] B) = f := rfl
 
 @[deprecated (since := "2026-09-08")] alias
 _root_.AlgHomClass.toLinearMap_toAlgHom := AlgHomClass.linearMapOfClass_ofClass
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R : Type u} {α : Type v} {β : Type w} [CommSemiring R]
     [Semiring α] [Semiring β] [Algebra R α] [Algebra R β] (f : α →ₐ[R] β) : α → β := f
 
@@ -115,66 +125,69 @@ initialize_simps_projections AlgHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] alias coe_coe := AlgHom.coe_ofClass
 
-@[simp]
 theorem toFun_eq_coe (f : A →ₐ[R] B) : f.toFun = f :=
   rfl
 
 /-- Turn an algebra homomorphism into the corresponding multiplicative monoid homomorphism. -/
 @[coe]
-def toMonoidHom' (f : A →ₐ[R] B) : A →* B := (f : A →+* B)
+def toMonoidHom' (f : A →ₐ[R] B) : A →* B := f.toRingHom
 
 instance coeOutMonoidHom : CoeOut (A →ₐ[R] B) (A →* B) :=
   ⟨AlgHom.toMonoidHom'⟩
 
 /-- Turn an algebra homomorphism into the corresponding additive monoid homomorphism. -/
 @[coe]
-def toAddMonoidHom' (f : A →ₐ[R] B) : A →+ B := (f : A →+* B)
+def toAddMonoidHom' (f : A →ₐ[R] B) : A →+ B := f.toRingHom
 
 instance coeOutAddMonoidHom : CoeOut (A →ₐ[R] B) (A →+ B) :=
   ⟨AlgHom.toAddMonoidHom'⟩
 
+instance coeOutRingHom : CoeOut (A →ₐ[R] B) (A →+* B) :=
+  ⟨AlgHom.toRingHom⟩
+
 @[simp]
-theorem coe_mk {f : A →+* B} (h) : ((⟨f, h⟩ : A →ₐ[R] B) : A → B) = f :=
-  rfl
-
-@[norm_cast]
-theorem coe_mks {f : A → B} (h₁ h₂ h₃ h₄ h₅) : ⇑(⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅⟩ : A →ₐ[R] B) = f :=
+theorem coe_mk {f : A →+* B} (h₁ h₂) : ((⟨f, h₁, h₂⟩ : A →ₐ[R] B) : A → B) = f :=
   rfl
 
 @[simp, norm_cast]
-theorem toRingHom_mk {f : A →+* B} (h) : ((⟨f, h⟩ : A →ₐ[R] B) : A →+* B) = f :=
+theorem mk_coe {f : A → B} (h₁ h₂ h₃ h₄ h₅ h₆) :
+    ⇑(⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅, h₆⟩ : A →ₐ[R] B) = f :=
   rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_mk := toRingHom_mk
-
--- make the coercion the simp-normal form
-@[simp]
-theorem toRingHom_eq_coe (f : A →ₐ[R] B) : f.toRingHom = f :=
-  rfl
+@[deprecated (since := "2026-11-19")] alias coe_mks := mk_coe
 
 @[simp, norm_cast]
-theorem coe_toRingHom (f : A →ₐ[R] B) : ⇑(f : A →+* B) = f :=
+theorem toRingHom_mk {f : A →+* B} (h₁ h₂) : (⟨f, h₁, h₂⟩ : A →ₐ[R] B).toRingHom = f :=
   rfl
 
+theorem toRingHom_eq_ofClass (f : A →ₐ[R] B) : f.toRingHom = .ofClass f :=
+  rfl
+
+@[deprecated (since := "2026-12-09")] alias toRingHom_eq_coe := toRingHom_eq_ofClass
+
 @[simp, norm_cast]
+theorem coe_toRingHom (f : A →ₐ[R] B) : ⇑f.toRingHom = f :=
+  rfl
+
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `MonoidHom.ofClass`
 theorem coe_toMonoidHom (f : A →ₐ[R] B) : ⇑(f : A →* B) = f :=
   rfl
 
-@[simp, norm_cast]
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `AddMonoidHom.ofClass`
 theorem coe_toAddMonoidHom (f : A →ₐ[R] B) : ⇑(f : A →+ B) = f :=
   rfl
 
 @[simp]
-theorem toRingHom_toMonoidHom (f : A →ₐ[R] B) : ((f : A →+* B) : A →* B) = f :=
+theorem toRingHom_toMonoidHom (f : A →ₐ[R] B) : (f.toRingHom : A →* B) = f :=
   rfl
 
 @[simp]
-theorem toRingHom_toAddMonoidHom (f : A →ₐ[R] B) : ((f : A →+* B) : A →+ B) = f :=
+theorem toRingHom_toAddMonoidHom (f : A →ₐ[R] B) : (f.toRingHom : A →+ B) = f :=
   rfl
 
 variable (φ : A →ₐ[R] B)
@@ -185,10 +198,9 @@ theorem coe_fn_injective : @Function.Injective (A →ₐ[R] B) (A → B) (↑) :
 theorem coe_fn_inj {φ₁ φ₂ : A →ₐ[R] B} : (φ₁ : A → B) = φ₂ ↔ φ₁ = φ₂ :=
   DFunLike.coe_fn_eq
 
-theorem toRingHom_injective : Function.Injective ((↑) : (A →ₐ[R] B) → A →+* B) := fun φ₁ φ₂ H =>
-  coe_fn_injective <| show ((φ₁ : A →+* B) : A → B) = ((φ₂ : A →+* B) : A → B) from congr_arg _ H
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_injective := toRingHom_injective
+theorem toRingHom_injective : Function.Injective (toRingHom : (A →ₐ[R] B) → A →+* B) :=
+  fun φ₁ φ₂ H =>
+    coe_fn_injective <| show (φ₁.toRingHom : A → B) = (φ₂.toRingHom : A → B) from congr_arg _ H
 
 theorem toMonoidHom_injective : Function.Injective ((↑) : (A →ₐ[R] B) → A →* B) :=
   RingHom.toMonoidHom_injective.comp toRingHom_injective
@@ -210,17 +222,13 @@ protected theorem congr_arg (φ : A →ₐ[R] B) {x y : A} (h : x = y) : φ x = 
 theorem ext {φ₁ φ₂ : A →ₐ[R] B} (H : ∀ x, φ₁ x = φ₂ x) : φ₁ = φ₂ :=
   DFunLike.ext _ _ H
 
-@[simp]
-theorem mk_coe {f : A →ₐ[R] B} (h₁ h₂ h₃ h₄ h₅) : (⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅⟩ : A →ₐ[R] B) = f :=
-  rfl
-
 @[simp] lemma addHomMk_coe (f : A →ₐ[R] B) : AddHom.mk f (map_add f) = f := rfl
 
 @[simp]
 theorem commutes (r : R) : φ (algebraMap R A r) = algebraMap R B r :=
   φ.commutes' r
 
-theorem comp_algebraMap : (φ : A →+* B).comp (algebraMap R A) = algebraMap R B :=
+theorem comp_algebraMap : φ.toRingHom.comp (algebraMap R A) = algebraMap R B :=
   RingHom.ext φ.commutes
 
 /-- If a `RingHom` is `R`-linear, then it is an `AlgHom`. -/
@@ -246,7 +254,10 @@ theorem coe_id : ⇑(AlgHom.id R A) = id :=
   rfl
 
 @[simp]
-theorem id_toRingHom : (AlgHom.id R A : A →+* A) = RingHom.id _ :=
+theorem toRingHom_id : (AlgHom.id R A).toRingHom = RingHom.id _ := rfl
+
+@[deprecated toRingHom_id +typeChanged (since := "2026-12-09")]
+theorem id_toRingHom : RingHom.ofClass (AlgHom.id R A) = RingHom.id _ :=
   rfl
 
 end
@@ -259,7 +270,7 @@ domain of `φ₁` equal to the codomain of `φ₂`, then
 `φ₁.comp φ₂` is the algebra homomorphism `x ↦ φ₁ (φ₂ x)`.
 -/
 def comp (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) : A →ₐ[R] C :=
-  { φ₁.toRingHom.comp ↑φ₂ with
+  { φ₁.toRingHom.comp φ₂ with
     commutes' := fun r : R => by rw [← φ₁.commutes, ← φ₂.commutes]; rfl }
 
 @[simp]
@@ -269,8 +280,12 @@ theorem coe_comp (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) : ⇑(φ₁.com
 theorem comp_apply (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) (p : A) : φ₁.comp φ₂ p = φ₁ (φ₂ p) :=
   rfl
 
+theorem toRingHom_comp (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) :
+    (φ₁.comp φ₂).toRingHom = φ₁.toRingHom.comp φ₂.toRingHom := rfl
+
+@[deprecated toRingHom_comp +typeChanged (since := "2026-12-09")]
 theorem comp_toRingHom (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) :
-    (φ₁.comp φ₂ : A →+* C) = (φ₁ : B →+* C).comp ↑φ₂ :=
+    RingHom.ofClass (φ₁.comp φ₂) = (RingHom.ofClass φ₁).comp (.ofClass φ₂) :=
   rfl
 
 @[simp]
@@ -403,7 +418,11 @@ def toAlgHom : S →ₐ[R] A where
 theorem toAlgHom_apply (y : S) : toAlgHom R S A y = algebraMap S A y := rfl
 
 @[simp]
-theorem coe_toAlgHom : ↑(toAlgHom R S A) = algebraMap S A :=
+theorem toRingHom_toAlgHom : (toAlgHom R S A).toRingHom = algebraMap S A :=
+  RingHom.ext fun _ => rfl
+
+@[deprecated toRingHom_toAlgHom +typeChanged (since := "2026-12-09")]
+theorem coe_toAlgHom : RingHom.ofClass (toAlgHom R S A) = algebraMap S A :=
   RingHom.ext fun _ => rfl
 
 @[simp]
@@ -416,15 +435,19 @@ alias Algebra.algHom := IsScalarTower.toAlgHom
 
 alias Algebra.algHom_apply := IsScalarTower.toAlgHom_apply
 
+@[simp]
+lemma AlgHom.ringHomOfClass_ofClass {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
+    [Algebra R A] [Algebra R B] {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
+    RingHom.ofClass (AlgHom.ofClass f) = RingHom.ofClass f := rfl
+
 namespace AlgHomClass
 
--- TODO: rename again when RingHomClass.toRingHom gets renamed
-@[simp]
+@[deprecated AlgHom.ringHomOfClass_ofClass +typeChanged (since := "2026-12-09")]
 lemma toRingHom_ofClass {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A]
     [Algebra R B] {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
     RingHomClass.toRingHom (AlgHom.ofClass f) = RingHomClass.toRingHom f := rfl
 
-@[deprecated (since := "2026-09-08")] alias toRingHom_toAlgHom := toRingHom_ofClass
+@[deprecated (since := "2026-09-08")] alias toRingHom_toAlgHom := AlgHom.ringHomOfClass_ofClass
 
 end AlgHomClass
 
@@ -489,7 +512,7 @@ variable {R}
 
 @[simp] lemma ofId_self : ofId R R = .id R R := rfl
 
-@[simp] lemma toRingHom_ofId : ofId R A = algebraMap R A := rfl
+@[simp] lemma toRingHom_ofId : (ofId R A).toRingHom = algebraMap R A := rfl
 
 @[simp]
 theorem ofId_apply (r) : ofId R A r = algebraMap R A r :=
@@ -550,10 +573,12 @@ namespace MulSemiringAction
 variable {M : Type*} (R A : Type*) [CommSemiring R] [Semiring A] [Algebra R A]
 variable [Monoid M] [MulSemiringAction M A] [SMulCommClass M R A]
 
-/-- Each element of the monoid defines an algebra homomorphism.
+/--
+Each element of the monoid defines an algebra homomorphism.
 
 This is a stronger version of `MulSemiringAction.toRingHom` and
-`DistribSMul.toLinearMap`. -/
+`DistribSMul.toLinearMap`.
+-/
 @[simps]
 def toAlgHom (m : M) : A →ₐ[R] A :=
   { MulSemiringAction.toRingHom _ _ m with

@@ -6,10 +6,8 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Set.Pairwise.List
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Data.Set.Pairwise.List
 
 /-!
 # Relations holding pairwise on finite sets
@@ -20,7 +18,6 @@ as well as the interaction of `List.Pairwise Disjoint` and the condition of
 -/
 
 public section
-
 
 open Finset
 
