@@ -193,13 +193,44 @@ theorem SigmaCompactSpace.of_countable (S : Set (Set X)) (Hc : S.Countable)
     (Hcomp : ∀ s ∈ S, IsCompact s) (HU : ⋃₀ S = univ) : SigmaCompactSpace X :=
   ⟨(exists_seq_cover_iff_countable ⟨_, isCompact_empty⟩).2 ⟨S, Hc, Hcomp, HU⟩⟩
 
--- see Note [lower instance priority]
-instance (priority := 100) sigmaCompactSpace_of_locallyCompact_secondCountable
-    [LocallyCompactSpace X] [SecondCountableTopology X] : SigmaCompactSpace X := by
+/-- A weakly locally compact Lindelöf space is σ-compact.
+
+This is not an instance, because each σ-compact space is a Lindelöf space. -/
+theorem SigmaCompactSpace.of_lindelofSpace [WeaklyLocallyCompactSpace X] [LindelofSpace X] :
+    SigmaCompactSpace X := by
   choose K hKc hxK using fun x : X => exists_compact_mem_nhds x
   rcases LindelofSpace.elim_nhds_subcover K hxK with ⟨s, hsc, hsU⟩
   refine SigmaCompactSpace.of_countable _ (hsc.image K) (forall_mem_image.2 fun x _ => hKc x) ?_
   rwa [sUnion_image]
+
+-- see Note [lower instance priority]
+instance (priority := 100) sigmaCompactSpace_of_locallyCompact_secondCountable
+    [LocallyCompactSpace X] [SecondCountableTopology X] : SigmaCompactSpace X :=
+  .of_lindelofSpace
+
+/-- If `s` is a Lindelöf set and `f : ι → Set X` is a locally finite family of sets,
+then `f i ∩ s` is nonempty only for countably many `i`. -/
+theorem LocallyFinite.countable_nonempty_inter_lindelof {f : ι → Set X} (hf : LocallyFinite f)
+    (hs : IsLindelof s) : {i | (f i ∩ s).Nonempty}.Countable := by
+  choose U hxU hUf using hf
+  rcases hs.elim_nhds_subcover U fun x _ => hxU x with ⟨t, htc, -, hsU⟩
+  refine (htc.biUnion fun x _ => (hUf x).countable).mono ?_
+  rintro i ⟨x, hx⟩
+  rcases mem_iUnion₂.1 (hsU hx.2) with ⟨c, hct, hcx⟩
+  exact mem_biUnion hct ⟨x, hx.1, hcx⟩
+
+/-- If `X` is a Lindelöf space, e.g., a σ-compact space, then a locally finite family
+of nonempty sets of `X` can have only countably many elements, `Set.Countable` version. -/
+protected theorem LocallyFinite.countable_univ [LindelofSpace X] {f : ι → Set X}
+    (hf : LocallyFinite f) (hne : ∀ i, (f i).Nonempty) : (univ : Set ι).Countable := by
+  simpa [hne] using hf.countable_nonempty_inter_lindelof isLindelof_univ
+
+/-- If `f : ι → Set X` is a locally finite covering of a Lindelöf topological space by nonempty
+sets, then the index type `ι` is encodable. -/
+@[instance_reducible]
+protected noncomputable def LocallyFinite.encodable [LindelofSpace X] {ι : Type*} {f : ι → Set X}
+    (hf : LocallyFinite f) (hne : ∀ i, (f i).Nonempty) : Encodable ι :=
+  @Encodable.ofEquiv _ _ (hf.countable_univ hne).toEncodable (Equiv.Set.univ _).symm
 
 section
 
@@ -279,23 +310,6 @@ theorem IsClosed.sigmaCompactSpace {s : Set X} (hs : IsClosed s) : SigmaCompactS
 
 instance [SigmaCompactSpace Y] : SigmaCompactSpace (ULift.{u} Y) :=
   IsClosedEmbedding.uliftDown.sigmaCompactSpace
-
-/-- If `X` is a `σ`-compact space, then a locally finite family of nonempty sets of `X` can have
-only countably many elements, `Set.Countable` version. -/
-protected theorem LocallyFinite.countable_univ {f : ι → Set X} (hf : LocallyFinite f)
-    (hne : ∀ i, (f i).Nonempty) : (univ : Set ι).Countable := by
-  have := fun n => hf.finite_nonempty_inter_compact (isCompact_compactCovering X n)
-  refine (countable_iUnion fun n => (this n).countable).mono fun i _ => ?_
-  rcases hne i with ⟨x, hx⟩
-  rcases iUnion_eq_univ_iff.1 (iUnion_compactCovering X) x with ⟨n, hn⟩
-  exact mem_iUnion.2 ⟨n, x, hx, hn⟩
-
-/-- If `f : ι → Set X` is a locally finite covering of a σ-compact topological space by nonempty
-sets, then the index type `ι` is encodable. -/
-@[instance_reducible]
-protected noncomputable def LocallyFinite.encodable {ι : Type*} {f : ι → Set X}
-    (hf : LocallyFinite f) (hne : ∀ i, (f i).Nonempty) : Encodable ι :=
-  @Encodable.ofEquiv _ _ (hf.countable_univ hne).toEncodable (Equiv.Set.univ _).symm
 
 @[deprecated IsLindelof.elim_nhdsWithin_subcover +typeChanged
   (since := "2026-12-25")]
