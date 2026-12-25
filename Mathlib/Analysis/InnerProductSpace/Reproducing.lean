@@ -441,13 +441,11 @@ instance : CompleteSpace (OfKernel K) :=
 
 set_option linter.unusedVariables false in
 /-- Auxiliary construction for `OfKernel`. -/
-@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead, or on \
-`ofFeatureMap` from #46679."
+@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead."
   (since := "2026-12-14"), nolint unusedArguments]
 abbrev H₀ (K : Matrix X X (V →L[𝕜] V)) := X × V →₀ 𝕜
 
-@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead, or on \
-`ofFeatureMap` from #46679."
+@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead."
   (since := "2026-12-14")]
 instance (priority := low) instPreInnerProductSpaceCoreH₀ : PreInnerProductSpace.Core 𝕜 (H₀ K) where
   inner f g := f.sum fun ⟨y, u⟩ z ↦ g.sum fun ⟨x, v⟩ w ↦ star z * w * ⟪K x y u, v⟫_𝕜
@@ -456,14 +454,12 @@ instance (priority := low) instPreInnerProductSpaceCoreH₀ : PreInnerProductSpa
   smul_left := by exact (instPreInnerProductSpaceCoreOfKernelAux (K := K)).smul_left
   re_inner_nonneg := by exact (instPreInnerProductSpaceCoreOfKernelAux (K := K)).re_inner_nonneg
 
-@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead, or on \
-`ofFeatureMap` from #46679."
+@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead."
   (since := "2026-12-14")]
 instance (priority := low) instSeminormedAddCommGroupH₀ : SeminormedAddCommGroup (H₀ K) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := 𝕜)
 
-@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead, or on \
-`ofFeatureMap` from #46679."
+@[deprecated "Privatized; public constructions should act on `RKHS.OfKernel` instead."
   (since := "2026-12-14")]
 instance (priority := low) instInnerProductSpaceH₀ : InnerProductSpace 𝕜 (H₀ K) := .ofCore _
 
