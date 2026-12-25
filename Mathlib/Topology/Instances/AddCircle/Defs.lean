@@ -249,16 +249,22 @@ def map (f : 𝕜 →+ 𝕜') (h : f p ∈ zmultiples q) : AddCircle p →+ AddC
   QuotientAddGroup.map _ _ f <| zmultiples_le.2 h
 
 @[simp]
+theorem map_id : map p (.id 𝕜) (mem_zmultiples p) = .id (AddCircle p) :=
+  QuotientAddGroup.map_id _
+
+@[simp]
 theorem map_coe (f : 𝕜 →+ 𝕜') (h : f p ∈ zmultiples q) (x : 𝕜) :
     map p f h x = (f x : AddCircle q) :=
   rfl
 
+theorem map_injective_iff {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} :
+    Injective (map p f h) ↔ (zmultiples q).comap f ≤ zmultiples p :=
+  QuotientAddGroup.map_injective_iff ..
+
 theorem map_injective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Injective f)
-    (hq : f p = q) : Injective (map p f h) := by
-  subst hq
-  rw [map, QuotientAddGroup.map_injective_iff]
-  intro x
-  simp [mem_zmultiples_iff, ← map_zsmul, hf.eq_iff]
+    (hq : q ∈ zmultiples (f p)) : Injective (map p f h) := by
+  rw [map_injective_iff]
+  grw [zmultiples_le.2 hq, ← AddMonoidHom.map_zmultiples, comap_map_eq_self_of_injective hf]
 
 theorem map_surjective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Surjective f) :
     Surjective (map p f h) := by
