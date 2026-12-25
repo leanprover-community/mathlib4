@@ -185,8 +185,8 @@ theorem Finset.squarefree_prod_iff {ι : Type*} {s : Finset ι} {f : ι → R} :
 open scoped Function in
 theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
     {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
-    Squarefree (∏ i ∈ s, f i) := by
-  exact squarefree_prod_iff.mpr ⟨hs, hs'⟩
+    Squarefree (∏ i ∈ s, f i) :=
+  squarefree_prod_iff.mpr ⟨hs, hs'⟩
 
 end
 
