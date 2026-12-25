@@ -32,11 +32,11 @@ public section
 open ENNReal Set Filter Topology Metric
 
 namespace MeasureTheory.Measure
-variable {α E : Type*} [LinearOrder α] [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]
-  (f : α → E) (s : Set α) {ε : ℝ}
+variable {α E : Type*} [EMetricSpace E] [MeasurableSpace E] [BorelSpace E]
 
 /-- For any map `f` and any set `s`, `μH[1] (f '' s)` is at most the variation of `f` on `s`. -/
-theorem hausdorffMeasure_image_le_eVariationOn : μH[1] (f '' s) ≤ eVariationOn f s := by
+theorem hausdorffMeasure_image_le_eVariationOn [LinearOrder α] (f : α → E) (s : Set α) :
+    μH[1] (f '' s) ≤ eVariationOn f s := by
   by_cases htop : eVariationOn f s = ∞
   · simp [htop]
   cases isEmpty_or_nonempty α
@@ -60,7 +60,7 @@ theorem hausdorffMeasure_image_le_eVariationOn : μH[1] (f '' s) ≤ eVariationO
     _ ≤ eVariationOn f s := by
       simp [htop]
 
-variable {α : Type*} [ConditionallyCompleteLinearOrder α] [DenselyOrdered α] [TopologicalSpace α]
+variable [ConditionallyCompleteLinearOrder α] [DenselyOrdered α] [TopologicalSpace α]
   [OrderTopology α] {f : α → E} {s : Set α}
 
 /-- For a continuous map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the variation of `f`
