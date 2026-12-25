@@ -65,7 +65,7 @@ variable [ConditionallyCompleteLinearOrder α] [DenselyOrdered α] [TopologicalS
 
 /-- For a continuous map `f` and an interval `s`, `μH[1] (f '' s)` is equal to the variation of `f`
 on `s` as long as the curve does not "trace itself". This means the curve is allowed to cross itself
-at a null-measurable set, and `f` is allowed to stay at a point within an interval. -/
+at a null-measure set, and `f` is allowed to stay at a point within an interval. -/
 theorem hausdorffMeasure_image_eq_eVariationOn (hs : s.OrdConnected) (hcont : ContinuousOn f s)
     (hf : ∀ᵐ y ∂μH[1], (s ∩ f ⁻¹' {y}).OrdConnected) :
     μH[1] (f '' s) = eVariationOn f s := by
