@@ -263,9 +263,7 @@ instance isIso_π_terminal [HasTerminal J] (F : J ⥤ C) [∀ (i j : J) (f : i �
   isIso_π_of_isTerminal terminalIsTerminal F
 
 variable (C) in
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
-/-- If `J` has an initial object, `lim : (J ⥤ C) ⥤ C` is isomorphic to evaluation. -/
+/-- If `J` has an initial object `X`, `lim : (J ⥤ C) ⥤ C` is isomorphic to evaluation at `X`. -/
 noncomputable def limIsoEvaluation [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
     lim ≅ (evaluation J C).obj X :=
   NatIso.ofComponents (fun D ↦ ((limitOfDiagramInitial h _).conePointUniqueUpToIso
@@ -275,8 +273,6 @@ noncomputable def limIsoEvaluation [HasLimitsOfShape J C] {X : J} (h : IsInitial
       apply limit.hom_ext
       simp [Iso.eq_inv_comp]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma limIsoEvaluation_inv_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
     (limIsoEvaluation C h).inv ≫ lim.π X = 𝟙 _ := by
@@ -284,24 +280,18 @@ lemma limIsoEvaluation_inv_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) :
   simp [limIsoEvaluation]
 
 -- TODO: generate this lemma from `limIsoEvaluation_inv_π` using `@[to_app]` once #38815 is merged
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma limIsoEvaluation_inv_app_π [HasLimitsOfShape J C] {X : J} (h : IsInitial X) (D : J ⥤ C) :
     (limIsoEvaluation C h).inv.app D ≫ limit.π _ X = 𝟙 _ :=
   congr($(limIsoEvaluation_inv_π _).app _)
 
 variable (C) in
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
-/-- If `J` has a terminal object, `colim : (J ⥤ C) ⥤ C` is isomorphic to evaluation. -/
+/-- If `J` has a terminal object `X`, `colim : (J ⥤ C) ⥤ C` is isomorphic to evaluation at `X`. -/
 noncomputable def colimIsoEvaluation [HasColimitsOfShape J C] {X : J} (h : IsTerminal X) :
     colim ≅ (evaluation J C).obj X :=
   NatIso.ofComponents fun D ↦ ((colimitOfDiagramTerminal h _).coconePointUniqueUpToIso
     (colimit.isColimit _)).symm
 
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma ι_colimIsoEvaluation_hom [HasColimitsOfShape J C] {X : J} (h : IsTerminal X) :
     colim.ι _ ≫ (colimIsoEvaluation C h).hom = 𝟙 _ := by
