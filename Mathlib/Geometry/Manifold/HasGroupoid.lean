@@ -396,30 +396,22 @@ theorem Structomorph.mem_groupoid (e : Structomorph G M M') (c : OpenPartialHome
 
 /-- The identity is a diffeomorphism of any charted space, for any groupoid. -/
 def Structomorph.refl (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [HasGroupoid M G] :
-    Structomorph G M M :=
-  { Homeomorph.refl M with
-    symm_trans_chartAt_mem := fun x y ↦ by
-      change (chartAt H x).symm ≫ₕ OpenPartialHomeomorph.refl M ≫ₕ chartAt H y ∈ G
-      rw [OpenPartialHomeomorph.refl_trans]
-      exact HasGroupoid.chartAt_symm_trans_chartAt_mem x y }
+    Structomorph G M M where
+  toHomeomorph := Homeomorph.refl M
+  symm_trans_chartAt_mem x y := by simp [G.chartAt_symm_trans_chartAt_mem]
 
 /-- The inverse of a structomorphism is a structomorphism. -/
-def Structomorph.symm (e : Structomorph G M M') : Structomorph G M' M :=
-  { e.toHomeomorph.symm with
-    symm_trans_chartAt_mem := by
-      intro x y
-      have : ((chartAt H y).symm ≫ₕ e.toHomeomorph.toOpenPartialHomeomorph ≫ₕ chartAt H x).symm
-          ∈ G :=
-        G.symm (e.symm_trans_chartAt_mem y x)
-      rwa [trans_symm_eq_symm_trans_symm, trans_symm_eq_symm_trans_symm, symm_symm, trans_assoc]
-        at this }
+def Structomorph.symm (e : Structomorph G M M') : Structomorph G M' M where
+  toHomeomorph := e.toHomeomorph.symm
+  symm_trans_chartAt_mem x y := by
+    simpa [OpenPartialHomeomorph.trans_assoc, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
+      using G.symm <| e.symm_trans_chartAt_mem y x
 
 /-- The composition of structomorphisms is a structomorphism. -/
 def Structomorph.trans (e : Structomorph G M M') (e' : Structomorph G M' M'') :
     Structomorph G M M'' :=
   { Homeomorph.trans e.toHomeomorph e'.toHomeomorph with
-    symm_trans_chartAt_mem := by
-      intro p q
+    symm_trans_chartAt_mem p q := by
       /- Let c and c' be two charts in M and M''. We want to show that e' ∘ e is smooth in these
       charts, around any point x. For this, let y = e (c⁻¹ x), and consider a chart g around y.
       Then g ∘ e ∘ c⁻¹ and c' ∘ e' ∘ g⁻¹ are both smooth as e and e' are structomorphisms, so
