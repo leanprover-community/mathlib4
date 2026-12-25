@@ -31,17 +31,23 @@ variable (α) in
 structure NonemptyChain [LE α] where
   /-- The underlying set of a nonempty chain -/
   carrier : Set α
-  nonempty : carrier.Nonempty
-  isLEChain : IsLEChain carrier
+  nonempty' : carrier.Nonempty
+  isLEChain' : IsLEChain carrier
 
-@[deprecated (since := "2026-12-18")] alias NonemptyChain.Nonempty' := NonemptyChain.nonempty
-@[deprecated (since := "2026-12-18")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain
+@[deprecated (since := "2026-12-18")] alias NonemptyChain.Nonempty' := NonemptyChain.nonempty'
+@[deprecated (since := "2026-12-18")] alias NonemptyChain.isChain' := NonemptyChain.isLEChain'
 
 instance [LE α] : SetLike (NonemptyChain α) α where
   coe := NonemptyChain.carrier
   coe_injective _ _ := NonemptyChain.ext
 
 instance [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
+
+protected theorem NonemptyChain.nonempty [LE α] (c : NonemptyChain α) : (c : Set α).Nonempty :=
+  c.nonempty'
+
+protected theorem NonemptyChain.isLEChain [LE α] (c : NonemptyChain α) : IsLEChain (c : Set α) :=
+  c.isLEChain'
 
 variable (α) in
 /-- A chain complete partial order (CCPO) is a partial order such that every
