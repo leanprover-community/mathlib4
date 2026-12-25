@@ -469,6 +469,16 @@ noncomputable def rpowHomeomorph {y : ℝ} (h : y ≠ 0) : ℝ≥0∞ ≃ₜ ℝ
   continuous_toFun := continuous_rpow_const
   continuous_invFun := continuous_rpow_const
 
+@[simp]
+theorem map_rpow_nhds (x : ℝ≥0∞) {y : ℝ} (h : y ≠ 0) :
+    map (fun x ↦ x ^ y) (𝓝 x) = 𝓝 (x ^ y) :=
+  (rpowHomeomorph h).map_nhds_eq x
+
+@[simp]
+theorem comap_rpow_nhds (x : ℝ≥0∞) {y : ℝ} (h : y ≠ 0) :
+    comap (fun x ↦ x ^ y) (𝓝 (x ^ y)) = 𝓝 x :=
+  ((rpowHomeomorph h).nhds_eq_comap x).symm
+
 theorem tendsto_const_mul_rpow_nhds_zero_of_pos {c : ℝ≥0∞} (hc : c ≠ ∞) {y : ℝ} (hy : 0 < y) :
     Tendsto (fun x : ℝ≥0∞ ↦ c * x ^ y) (𝓝 0) (𝓝 0) := by
   convert Tendsto.const_mul (continuous_rpow_const.tendsto 0) _
@@ -478,9 +488,7 @@ theorem tendsto_const_mul_rpow_nhds_zero_of_pos {c : ℝ≥0∞} (hc : c ≠ ∞
 theorem tendsto_rpow_comp_iff_tendsto {α : Type*} {l : Filter α} {f : α → ℝ≥0∞} {a : ℝ≥0∞}
     {r : ℝ} (hr : r ≠ 0) :
     Tendsto (fun x ↦ f x ^ r) l (𝓝 (a ^ r)) ↔ Tendsto f l (𝓝 a) := by
-  have key := (rpowHomeomorph hr).nhds_eq_comap a
-  rw [rpowHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at key
-  rw [key, tendsto_comap_iff, Function.comp_def]
+  rw [← (fun x : ℝ≥0∞ ↦ x ^ r).comp_def, ← tendsto_comap_iff, comap_rpow_nhds a hr]
 
 end ENNReal
 
