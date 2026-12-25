@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of groupoids
 
@@ -30,10 +27,10 @@ theorem isThin_iff : Quiver.IsThin C ↔ ∀ c : C, Subsingleton (c ⟶ c) := by
   refine ⟨fun h c => h c c, fun h c d => Subsingleton.intro fun f g => ?_⟩
   have := h d
   calc
-    f = f ≫ inv g ≫ g := by simp only [inv_eq_inv, IsIso.inv_hom_id, Category.comp_id]
+    f = f ≫ inv g ≫ g := by simp
     _ = f ≫ inv f ≫ g := by congr 1
-                            simp only [inv_eq_inv, IsIso.inv_hom_id, eq_iff_true_of_subsingleton]
-    _ = g := by simp only [inv_eq_inv, IsIso.hom_inv_id_assoc]
+                            simp [eq_iff_true_of_subsingleton]
+    _ = g := by simp
 
 end Thin
 

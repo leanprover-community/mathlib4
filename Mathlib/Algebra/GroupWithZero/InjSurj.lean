@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.GroupWithZero.NeZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lifting groups with zero along injective/surjective maps
 -/
@@ -32,16 +29,16 @@ See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Injective.mulZeroClass [Mul M₀'] [Zero M₀'] (f : M₀' → M₀)
     (hf : Injective f) (zero : f 0 = 0) (mul : ∀ a b, f (a * b) = f a * f b) :
     MulZeroClass M₀' where
-  zero_mul a := hf <| by simp only [mul, zero, zero_mul]
-  mul_zero a := hf <| by simp only [mul, zero, mul_zero]
+  zero_mul a := hf <| by simp [mul, zero]
+  mul_zero a := hf <| by simp [mul, zero]
 
 /-- Push forward a `MulZeroClass` instance along a surjective function.
 See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Surjective.mulZeroClass [Mul M₀'] [Zero M₀'] (f : M₀ → M₀')
     (hf : Surjective f) (zero : f 0 = 0) (mul : ∀ a b, f (a * b) = f a * f b) :
     MulZeroClass M₀' where
-  mul_zero := hf.forall.2 fun x => by simp only [← zero, ← mul, mul_zero]
-  zero_mul := hf.forall.2 fun x => by simp only [← zero, ← mul, zero_mul]
+  mul_zero := hf.forall.2 fun x => by simp [← zero, ← mul]
+  zero_mul := hf.forall.2 fun x => by simp [← zero, ← mul]
 
 end MulZeroClass
 

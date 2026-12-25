@@ -11,9 +11,6 @@ public import Mathlib.Order.SetDissipate
 
 import Mathlib.Logic.Encodable.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Induction principles for measurable sets, related to π-systems and λ-systems.
 
@@ -398,7 +395,7 @@ theorem piiUnionInter_singleton (π : ι → Set (Set α)) (i : ι) :
         ext1 x
         simp only [Finset.notMem_empty, iff_false]
         exact fun hx => hi (hti x hx ▸ hx)
-      simp [ht_empty, iInter_univ, Set.mem_singleton univ]
+      simp [ht_empty, iInter_univ, mem_singleton_self univ]
   · rcases h with hs | hs
     · refine ⟨{i}, ?_, fun _ => s, ⟨fun x hx => ?_, ?_⟩⟩
       · rw [Finset.coe_singleton]
@@ -428,7 +425,7 @@ theorem generateFrom_piiUnionInter_singleton_left (s : ι → Set α) (S : Set �
     refine ⟨{k}, fun m hm => ?_, s, fun i _ => ?_, ?_⟩
     · rw [Finset.mem_coe, Finset.mem_singleton] at hm
       rwa [hm]
-    · exact Set.mem_singleton _
+    · exact mem_singleton_self _
     · simp only [Finset.mem_singleton, Set.iInter_iInter_eq_left]
 
 /-- If `π` is a family of π-systems, then `piiUnionInter π S` is a π-system. -/

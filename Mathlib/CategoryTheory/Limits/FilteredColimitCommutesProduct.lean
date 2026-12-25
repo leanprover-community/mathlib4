@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Christian Merten
+Authors: Julia Himmel, Christian Merten
 -/
 module
 
@@ -42,7 +42,8 @@ does the category of Ind-objects of `C`.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], 3.1.10, 3.1.11, 3.1.12.
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], 3.1.10, 3.1.11,
+  3.1.12.
 -/
 
 @[expose] public section

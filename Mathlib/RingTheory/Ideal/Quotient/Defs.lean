@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Congruence.Defs
 public import Mathlib.RingTheory.Ideal.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideal quotients
 
@@ -164,7 +161,7 @@ theorem lift_surjective_of_surjective {f : R →+* S} (H : ∀ a : R, a ∈ I �
   intro y
   obtain ⟨x, rfl⟩ := hf y
   use Ideal.Quotient.mk I x
-  simp only [Ideal.Quotient.lift_mk]
+  simp
 
 variable {S T U : Ideal R} [S.IsTwoSided] [T.IsTwoSided] [U.IsTwoSided]
 

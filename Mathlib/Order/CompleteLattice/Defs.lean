@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Bounds.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of complete lattices
 
@@ -186,8 +183,8 @@ def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
   le_inf a b c hab hac := by
     apply (isGLB_sInf _).2
     simp [*]
-  inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert _ _
+  inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton_self _
+  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert_self _ _
   sup_le a b c hac hbc := (isGLB_sInf _).1 <| by simp [*]
   le_sup_left _ _ := (isGLB_sInf _).2 fun _ => And.left
   le_sup_right _ _ := (isGLB_sInf _).2 fun _ => And.right
@@ -231,8 +228,8 @@ def completeLatticeOfSup (α : Type*) [H1 : PartialOrder α] [H2 : SupSet α]
   bot_le x := (isLUB_sSup ∅).2 <| by simp
   sup a b := sSup {a, b}
   sup_le a b c hac hbc := (isLUB_sSup _).2 (by simp [*])
-  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert _ _
-  le_sup_right _ _ := (isLUB_sSup _).1 <| mem_insert_of_mem _ <| mem_singleton _
+  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert_self _ _
+  le_sup_right _ _ := (isLUB_sSup _).1 <| mem_insert_of_mem _ <| mem_singleton_self _
   inf a b := sSup { x | x ≤ a ∧ x ≤ b }
   le_inf a b c hab hac := (isLUB_sSup _).1 <| by simp [*]
   inf_le_left _ _ := (isLUB_sSup _).2 fun _ => And.left

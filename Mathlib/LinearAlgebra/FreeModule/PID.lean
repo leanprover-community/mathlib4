@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Free modules over PID
 
 A free `R`-module `M` is a module with a basis over `R`,
@@ -113,9 +110,9 @@ theorem generator_maximal_submoduleImage_dvd {N O : Submodule R M} (hNO : N ≤ 
     generator (ϕ.submoduleImage N) ∣ ψ ⟨y, hNO yN⟩ := by
   let a : R := generator (ϕ.submoduleImage N)
   let d : R := IsPrincipal.generator (Submodule.span R {a, ψ ⟨y, hNO yN⟩})
-  have d_dvd_left : d ∣ a := (mem_iff_generator_dvd _).mp (subset_span (mem_insert _ _))
+  have d_dvd_left : d ∣ a := (mem_iff_generator_dvd _).mp (subset_span (mem_insert_self _ _))
   have d_dvd_right : d ∣ ψ ⟨y, hNO yN⟩ :=
-    (mem_iff_generator_dvd _).mp (subset_span (mem_insert_of_mem _ (mem_singleton _)))
+    (mem_iff_generator_dvd _).mp (subset_span (mem_insert_of_mem _ (mem_singleton_self _)))
   refine dvd_trans ?_ d_dvd_right
   rw [dvd_generator_iff, Ideal.span, ←
     span_singleton_generator (Submodule.span R {a, ψ ⟨y, hNO yN⟩})]
@@ -136,7 +133,7 @@ theorem generator_maximal_submoduleImage_dvd {N O : Submodule R M} (hNO : N ≤ 
     apply (le_trans _ this).eq_of_not_lt' (hϕ ψ')
     rw [← span_singleton_generator (ϕ.submoduleImage N)]
     exact Ideal.span_singleton_le_span_singleton.mpr d_dvd_left
-  · exact subset_span (mem_insert _ _)
+  · exact subset_span (mem_insert_self _ _)
 
 variable [IsDomain R]
 

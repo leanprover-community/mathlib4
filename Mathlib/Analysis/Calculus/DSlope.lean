@@ -10,11 +10,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Slope of a differentiable function
@@ -86,7 +82,7 @@ theorem dslope_sub_smul [DecidableEq 𝕜] (f : 𝕜 → E) (a : 𝕜) :
 
 @[simp]
 theorem continuousAt_dslope_same : ContinuousAt (dslope f a) a ↔ DifferentiableAt 𝕜 f a := by
-  simp only [dslope, continuousAt_update_same, ← hasDerivAt_deriv_iff, hasDerivAt_iff_tendsto_slope]
+  simp [dslope, ← hasDerivAt_deriv_iff, hasDerivAt_iff_tendsto_slope]
 
 theorem ContinuousWithinAt.of_dslope (h : ContinuousWithinAt (dslope f a) s b) :
     ContinuousWithinAt f s b := by
@@ -109,7 +105,7 @@ theorem continuousWithinAt_dslope_of_ne (h : b ≠ a) :
     (hc.sub continuousWithinAt_const)
 
 theorem continuousAt_dslope_of_ne (h : b ≠ a) : ContinuousAt (dslope f a) b ↔ ContinuousAt f b := by
-  simp only [← continuousWithinAt_univ, continuousWithinAt_dslope_of_ne h]
+  simp [← continuousWithinAt_univ, continuousWithinAt_dslope_of_ne h]
 
 theorem continuousOn_dslope (h : s ∈ 𝓝 a) :
     ContinuousOn (dslope f a) s ↔ ContinuousOn f s ∧ DifferentiableAt 𝕜 f a := by
@@ -146,7 +142,7 @@ theorem differentiableOn_dslope_of_notMem (h : a ∉ s) :
 
 theorem differentiableAt_dslope_of_ne (h : b ≠ a) :
     DifferentiableAt 𝕜 (dslope f a) b ↔ DifferentiableAt 𝕜 f b := by
-  simp only [← differentiableWithinAt_univ, differentiableWithinAt_dslope_of_ne h]
+  simp [← differentiableWithinAt_univ, differentiableWithinAt_dslope_of_ne h]
 
 lemma sub_smul_dslope_of_zero {f : 𝕜 → E} {a : 𝕜} (hf : f a = 0) (b : 𝕜) :
     (b - a) • dslope f a b = f b := by
@@ -204,6 +200,21 @@ theorem AnalyticWithinAt.dslope_of_ne (hf : AnalyticWithinAt 𝕜 f s z) (hz : z
     exact hp.dslope_fslope.analyticAt
   · exact analyticWithinAt_univ.1 (hf.analyticWithinAt.dslope_of_ne hz)
 
+@[simp]
+theorem analyticAt_dslope : AnalyticAt 𝕜 (dslope f a) z ↔ AnalyticAt 𝕜 f z := by
+  refine ⟨fun h ↦ ?_, (·.dslope a)⟩
+  simpa using (analyticAt_id.sub (analyticAt_const (v := a))).fun_smul h
+    |>.fun_add (analyticAt_const (v := f a))
+
+@[simp]
+theorem analyticAt_iterate_dslope (n : ℕ) :
+    AnalyticAt 𝕜 ((dslope · a)^[n] f) z ↔ AnalyticAt 𝕜 f z :=
+  Function.iterate_iff (P := (AnalyticAt 𝕜 · z)) (fun _ ↦ analyticAt_dslope) n f
+
+theorem AnalyticAt.iterate_dslope (h : AnalyticAt 𝕜 f z) (a : 𝕜) (n : ℕ) :
+    AnalyticAt 𝕜 ((dslope · a)^[n] f) z :=
+  analyticAt_iterate_dslope n |>.mpr h
+
 /--
 If `f` is analytic on `s` and the base point `a` does not lie in `s`, then `dslope f a` is analytic
 on `s`.
@@ -226,11 +237,28 @@ protected theorem AnalyticOn.dslope (hf : AnalyticOn 𝕜 f s) (ha : s ∈ 𝓝 
     exact hz' ▸ (hfa.dslope a).analyticWithinAt
   · exact (hf z hz).dslope_of_ne hz'
 
+@[simp]
+theorem analyticOnNhd_dslope : AnalyticOnNhd 𝕜 (dslope f a) s ↔ AnalyticOnNhd 𝕜 f s := by
+  simp [AnalyticOnNhd]
+
 /--
 If `f` is analytic on a neighbourhood of `s`, then so is `dslope f a`, for any base point `a`.
 -/
 @[fun_prop] protected theorem AnalyticOnNhd.dslope (hf : AnalyticOnNhd 𝕜 f s) (a : 𝕜) :
     AnalyticOnNhd 𝕜 (dslope f a) s :=
-  fun z hz ↦ (hf z hz).dslope a
+  analyticOnNhd_dslope.mpr hf
+
+@[simp]
+theorem analyticOnNhd_iterate_dslope (n : ℕ) :
+    AnalyticOnNhd 𝕜 ((dslope · a)^[n] f) s ↔ AnalyticOnNhd 𝕜 f s := by
+  simp [AnalyticOnNhd]
+
+/--
+If `f` is analytic on a neighbourhood of `s`, then so is `dslope f a`, for any base point `a`.
+-/
+@[fun_prop]
+protected theorem AnalyticOnNhd.iterate_dslope (hf : AnalyticOnNhd 𝕜 f s) (a : 𝕜) (n : ℕ) :
+    AnalyticOnNhd 𝕜 ((dslope · a)^[n] f) s :=
+  analyticOnNhd_iterate_dslope n |>.mpr hf
 
 end analytic
