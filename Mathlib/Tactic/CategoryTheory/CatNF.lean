@@ -28,9 +28,9 @@ Definitional unfolding theorems for functors, natural transformations and other 
 structures usually belong to this simp set.
 
 The standard practices for normalizing expressions in category theory are
-- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
-- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
-- Functor-like behaviors are applied. For instance, functorial projections are applied,
+* Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
+* Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
+* Functor-like behaviors are applied. For instance, functorial projections are applied,
   which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
 
 To keep this simp set confluent and predictable, please do not tag commutative diagrams with

@@ -234,7 +234,7 @@ private lemma prop_red_T_pow (hS : ∀ B, C B → C (S • B)) (hT : ∀ B, C B 
      ∀ B (n : ℤ), C (T ^ n • B) ↔ C B := by
   intro B n
   induction n with
-  | zero => simp only [zpow_zero, one_smul]
+  | zero => simp
   | succ n hn =>
     simpa only [add_comm (n : ℤ), zpow_add _ 1, ← smul_eq_mul, zpow_one, smul_assoc,
       prop_red_T hS hT]
@@ -254,7 +254,7 @@ theorem induction_on {C : Δ m → Prop} {A : Δ m} (hm : m ≠ 0)
   · intro A h
     by_cases h1 : 0 < A.val 0 0
     · simp only [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
-    · simp only [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS, imp_self]
+    · simp [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS]
   intro A hc ih hA
   rw [← reduce_reduceStep hc] at hA
   simpa only [reduceStep, prop_red_S hS, prop_red_T_pow hS hT] using ih hA
@@ -284,7 +284,7 @@ lemma SpecialLinearGroup.SL2Z_generators : closure {S, T} = ⊤ := by
     rw [reps_one_id A a1 a4 a6]
     exact one_mem _
   | hS B hb =>
-    exact mul_mem (subset_closure (Set.mem_insert S {T})) hb
+    exact mul_mem (subset_closure (Set.mem_insert_self S {T})) hb
   | hT B hb =>
     exact mul_mem (subset_closure (Set.mem_insert_of_mem S rfl)) hb
 
