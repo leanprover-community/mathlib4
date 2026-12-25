@@ -214,7 +214,7 @@ theorem integrableOn_singleton_iff {f : α → ε'} {x : α}
     IntegrableOn f {x} μ ↔ ‖f x‖ₑ = 0 ∨ μ {x} < ∞ := by
   have : f =ᵐ[μ.restrict {x}] fun _ => f x := by
     filter_upwards [ae_restrict_mem (measurableSet_singleton x)] with _ ha
-    simp only [mem_singleton_iff.1 ha]
+    simp [mem_singleton_iff.1 ha]
   rw [IntegrableOn, integrable_congr this, integrable_const_iff_eNorm, isFiniteMeasure_restrict,
     lt_top_iff_ne_top]
   exact hfx
@@ -315,7 +315,7 @@ theorem integrableOn_iff_comap_subtypeVal (hs : MeasurableSet s) :
 
 theorem integrableOn_map_equiv [MeasurableSpace X] (e : α ≃ᵐ X) {f : X → ε} {μ : Measure α}
     {s : Set X} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
-  simp only [IntegrableOn, e.restrict_map, integrable_map_equiv e]
+  simp [IntegrableOn, e.restrict_map, integrable_map_equiv e]
 
 theorem MeasurePreserving.integrableOn_comp_preimage [MeasurableSpace X] {e : α → X} {ν}
     (h₁ : MeasurePreserving e μ ν) (h₂ : MeasurableEmbedding e) {f : X → ε} {s : Set X} :
@@ -365,9 +365,9 @@ theorem IntegrableOn.indicator (h : IntegrableOn f s μ) (ht : MeasurableSet t) 
   Integrable.indicator h ht
 
 theorem integrable_indicatorConstLp {E} [NormedAddCommGroup E] {p : ℝ≥0∞} {s : Set α}
-    (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
+    (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (c : E) :
     Integrable (indicatorConstLp p hs hμs c) μ := by
-  rw [integrable_congr indicatorConstLp_coeFn, integrable_indicator_iff hs, IntegrableOn,
+  rw [integrable_congr indicatorConstLp_coeFn, integrable_indicator_iff₀ hs, IntegrableOn,
     integrable_const_iff, isFiniteMeasure_restrict]
   exact .inr hμs
 

@@ -53,10 +53,10 @@ instance : CompleteLattice (Subalgebra R A) where
   bot_le _S := fun _a ⟨_r, hr⟩ => hr ▸ algebraMap_mem _ _
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(min S₁ S₂) S₁ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_left).toRingHom
+  Algebra ↑(min S₁ S₂) S₁ := (Subalgebra.inclusion inf_le_left).toAlgebra
 
 instance {C : Type*} [CommSemiring C] [Algebra R C] (S₁ S₂ : Subalgebra R C) :
-  Algebra ↑(S₁ ⊓ S₂) S₂ := RingHom.toAlgebra (Subalgebra.inclusion inf_le_right).toRingHom
+  Algebra ↑(S₁ ⊓ S₂) S₂ := (Subalgebra.inclusion inf_le_right).toAlgebra
 
 theorem sup_def (S T : Subalgebra R A) : S ⊔ T = adjoin R (S ∪ T : Set A) := rfl
 
@@ -256,8 +256,11 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
-theorem range_id : (AlgHom.id R A).range = ⊤ :=
+theorem _root_.AlgHom.range_id : (AlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.AlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₐ[R] B) : (⊤ : Subalgebra R A).map f = f.range :=
@@ -533,9 +536,9 @@ variable {α : Type*}
 /-- Supporting class for coercions `xₖ : R[x₁, ..., xₙ]`. -/
 class CoeAdjoinAux (x : α) (s : Set α) : Prop where mem : x ∈ s
 
-scoped instance (x : α) : CoeAdjoinAux x {x} := ⟨Set.mem_singleton x⟩
+scoped instance (x : α) : CoeAdjoinAux x {x} := ⟨Set.mem_singleton_self x⟩
 
-scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert x s⟩
+scoped instance (x : α) (s : Set α) : CoeAdjoinAux x (insert x s) := ⟨Set.mem_insert_self x s⟩
 
 scoped instance (x y : α) (s : Set α) [CoeAdjoinAux x s] : CoeAdjoinAux x (insert y s) :=
   ⟨Set.mem_insert_of_mem y CoeAdjoinAux.mem⟩
@@ -742,7 +745,7 @@ theorem mem_adjoin_of_map_mul {s} {x : A} {f : A →ₗ[R] B} (hf : ∀ a₁ a�
   | mem a ha => exact subset_adjoin ⟨a, ⟨Set.subset_union_left ha, rfl⟩⟩
   | algebraMap r =>
     have : f 1 ∈ adjoin R (f '' (s ∪ {1})) :=
-      subset_adjoin ⟨1, ⟨Set.subset_union_right <| Set.mem_singleton 1, rfl⟩⟩
+      subset_adjoin ⟨1, ⟨Set.subset_union_right <| Set.mem_singleton_self 1, rfl⟩⟩
     convert Subalgebra.smul_mem (adjoin R (f '' (s ∪ { 1 }))) this r
     rw [algebraMap_eq_smul_one]
     exact f.map_smul _ _

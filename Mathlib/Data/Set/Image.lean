@@ -283,7 +283,7 @@ theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by grind
 @[simp]
 theorem Nonempty.image_const {s : Set α} (hs : s.Nonempty) (a : β) : (fun _ => a) '' s = {a} :=
   ext fun _ =>
-    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton _, fun h =>
+    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton_self _, fun h =>
       (eq_of_mem_singleton h).symm ▸ hs.imp fun _ hy => ⟨hy, rfl⟩⟩
 
 @[simp, mfld_simps]
@@ -946,12 +946,12 @@ theorem range_unique [Unique ι] : range f = {f default} := by
   aesop (add simp [Unique.eq_default])
 
 @[simp]
-theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton x⟩} :=
+theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton_self x⟩} :=
   range_unique
 
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
-    range f = insert (f ⟨x, mem_insert x s⟩)
+    range f = insert (f ⟨x, mem_insert_self x s⟩)
       (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 
@@ -1086,9 +1086,12 @@ theorem InjOn.nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.
 @[deprecated (since := "2026-11-29")] alias image_nontrivial := InjOn.nontrivial_image_iff
 
 @[simp]
-theorem _root_.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
+theorem _root_.Function.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
     (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
+
+@[deprecated (since := "2026-12-20")]
+alias _root_.Bijective.nontrivial_preimage_iff := Function.Bijective.nontrivial_preimage_iff
 
 end Subsingleton
 
@@ -1319,7 +1322,7 @@ variable {α : Type u} {β : Type v} {f : α → β}
 theorem image_surjective : Surjective (image f) ↔ Surjective f := by
   refine ⟨fun h y => ?_, Surjective.image_surjective⟩
   rcases h {y} with ⟨s, hs⟩
-  have := mem_singleton y; rw [← hs] at this; rcases this with ⟨x, _, hx⟩
+  have := mem_singleton_self y; rw [← hs] at this; rcases this with ⟨x, _, hx⟩
   exact ⟨x, hx⟩
 
 @[simp]
