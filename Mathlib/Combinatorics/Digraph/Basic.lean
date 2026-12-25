@@ -309,14 +309,55 @@ instance : HNot G.SpanningSubgraph where
 instance : SDiff G.SpanningSubgraph where
   sdiff H K := H ⊓ Kᶜ
 
+namespace SpanningSubgraph
+variable {G : Digraph V} (H K : G.SpanningSubgraph)
+  (s : Set G.SpanningSubgraph) (v w : V)
+
+@[simp] theorem top_adj :
+    (⊤ : G.SpanningSubgraph).val.Adj v w ↔ G.Adj v w := .rfl
+
+@[simp] theorem bot_adj :
+    (⊥ : G.SpanningSubgraph).val.Adj v w ↔ False := .rfl
+
+@[simp] theorem sup_adj :
+    (H ⊔ K).val.Adj v w ↔ H.val.Adj v w ∨ K.val.Adj v w := .rfl
+
+@[simp] theorem inf_adj :
+    (H ⊓ K).val.Adj v w ↔ H.val.Adj v w ∧ K.val.Adj v w := .rfl
+
+@[simp] theorem compl_adj :
+    Hᶜ.val.Adj v w ↔ G.Adj v w ∧ ¬H.val.Adj v w := .rfl
+
+@[simp] theorem sSup_adj :
+    (sSup s).val.Adj v w ↔ ∃ H ∈ s, H.val.Adj v w := .rfl
+
+@[simp] theorem sInf_adj :
+    (sInf s).val.Adj v w ↔ (∀ H ∈ s, H.val.Adj v w) ∧ G.Adj v w := .rfl
+
+@[simp] theorem himp_adj :
+    (H ⇨ K).val.Adj v w ↔ (G.Adj v w ∧ ¬H.val.Adj v w) ∨ K.val.Adj v w := .rfl
+
+@[simp] theorem hnot_adj :
+    (￢H).val.Adj v w ↔ G.Adj v w ∧ ¬H.val.Adj v w := .rfl
+
+@[simp] theorem sdiff_adj :
+    (H \ K).val.Adj v w ↔ H.val.Adj v w ∧ G.Adj v w ∧ ¬K.val.Adj v w := .rfl
+
+end SpanningSubgraph
+
 instance : CompleteAtomicBooleanAlgebra G.SpanningSubgraph := fast_instance% by
   apply Function.Injective.completeAtomicBooleanAlgebra
     (fun (H : G.SpanningSubgraph) (e : {e : V × V // G.Adj e.1 e.2}) ↦
-      H.val.Adj e.val.1 e.val.2) <;>
-    simp [SpanningSubgraph, Function.Injective, funext_iff, Subtype.ext_iff, Digraph.ext_iff,
-      Pi.le_def, le_Prop_eq, lt_iff_le_not_ge, Subtype.forall, Prod.forall, SupSet.sSup,
-      InfSet.sInf, Top.top, Bot.bot, Compl.compl, HImp.himp, HNot.hnot, SDiff.sdiff, Max.max,
-      Min.min, Lattice.inf, SemilatticeSup.sup, SemilatticeInf.inf, imp_iff_not_or] <;> grind
+      H.val.Adj e.val.1 e.val.2)
+  · simp only [Injective, SpanningSubgraph, funext_iff, eq_iff_iff, Subtype.forall, Prod.forall,
+    Subtype.ext_iff, Digraph.ext_iff]
+    grind
+  · simp [Pi.le_def, le_Prop_eq, Subtype.forall, Prod.forall]
+    grind
+  · simp [Pi.le_def, lt_iff_le_not_ge, le_Prop_eq, Subtype.forall, Prod.forall]
+    grind
+  all_goals
+    intros; ext h; simp [h.prop, imp_iff_not_or, sdiff_eq]
 
 end SpanningSubgraphs
 
