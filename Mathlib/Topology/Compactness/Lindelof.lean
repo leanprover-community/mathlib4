@@ -812,21 +812,14 @@ lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [HereditarilyLindelo
   have A : ∀ x ∈ u, ∃ a ∈ t, x ∈ a ∧ a ⊆ u :=
     fun x hx ↦ ht.exists_subset_of_mem_open hx hu
   choose! a hat xa au using A
-  obtain ⟨T, T_count, hT⟩ : ∃ T : Set u, T.Countable ∧ ⋃ i ∈ T, a i = ⋃ (i : u), a i := by
-    apply exists_countable_biUnion_eq_iUnion_of_isOpen
-    rintro ⟨x, hx⟩
-    exact ht.isOpen (hat x hx)
-  refine ⟨(fun (x : u) ↦ a x) '' T, ?_, T_count.image _, ?_⟩
-  · simp only [image_subset_iff]
-    rintro ⟨x, xu⟩ -
-    exact hat x xu
-  rw [biUnion_image, hT]
-  apply Subset.antisymm
-  · intro x hx
-    simp
-    grind
-  · simp
-    grind
+  obtain ⟨T, hTu, T_count, hT⟩ : ∃ T ⊆ u, T.Countable ∧ ⋃ i ∈ T, a i = ⋃ i ∈ u, a i :=
+    exists_countable_biUnion_eq_biUnion_of_isOpen fun x hx ↦  ht.isOpen (hat x hx)
+  refine ⟨a '' T, ?_, T_count.image _, ?_⟩
+  · rw [← mapsTo_iff_image_subset]
+    exact fun x xT ↦ hat x (hTu xT)
+  · rw [biUnion_image, hT]
+    ext x
+    grind [mem_iUnion]
 
 /-- In a second countable topological space, any topological basis contains a countable subset
 which is also a topological basis. -/
