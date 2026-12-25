@@ -11,8 +11,9 @@ public import Mathlib.Topology.Order.LeftRightLim
 public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+import Mathlib.Analysis.Normed.Group.Uniform
+import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Interval.Set.ProjIcc
 
 /-!
 # Functions of bounded variation
@@ -425,6 +426,17 @@ theorem Iic_add_Ici (f : α → E) {s : Set α} {a : α} (ha : a ∈ s) :
     eVariationOn f (s ∩ Iic a) + eVariationOn f (s ∩ Ici a) = eVariationOn f s := by
   rw [← eVariationOn.union f (s := s ∩ Iic a) (t := s ∩ Ici a) ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩
     ⟨⟨ha, le_rfl⟩, fun _ h ↦ h.2⟩, ← inter_union_distrib_left, Iic_union_Ici, inter_univ]
+
+theorem inter_uIcc_eq {f : α → E} {s : Set α} (htop : BoundedVariationOn f s) {x y : α}
+    (hx : x ∈ s) (hy : y ∈ s) :
+    eVariationOn f (s ∩ uIcc x y) =
+      edist (eVariationOn f (s ∩ Iic x)).toReal (eVariationOn f (s ∩ Iic y)).toReal := by
+  wlog! hle : x ≤ y generalizing x y
+  · simpa [uIcc_comm, edist_comm] using this hy hx hle.le
+  rw [← eVariationOn.Iic_add_Icc f hle hx, uIcc_of_le hle,
+    ENNReal.toReal_add (htop.mono inter_subset_left) (htop.mono inter_subset_left),
+    edist_dist, dist_self_add_right, Real.norm_eq_abs, abs_of_nonneg (by positivity),
+    ENNReal.ofReal_toReal (htop.mono <| by order)]
 
 section SuccOrder
 
