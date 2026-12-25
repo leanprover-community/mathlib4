@@ -16,8 +16,9 @@ When the leading monomials of `f g : MvPolynomial σ R` are coprime, that is whe
 `m.degree f` and `m.degree g` are disjoint, the S-polynomial of `f` and `g` admits a
 `t`-representation with respect to `{f, g}`, with `t` the least common multiple of the
 two leading monomials: a combination `h₁ * f + h₂ * g` in which each
-`m.degree (hᵢ * ·)` stays strictly below `t`. That is what makes the S-polynomial
-reduce to zero, so Buchberger's algorithm may discard such a pair.
+`m.degree (hᵢ * ·)` stays strictly below `t`. This is the algebraic content behind the
+criterion, which lets Buchberger's algorithm discard such a pair. Neither that consequence
+nor the reduction of the S-polynomial to zero is proved here.
 
 ## Main results
 
