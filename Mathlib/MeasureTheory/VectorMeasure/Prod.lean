@@ -210,7 +210,7 @@ instance [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.va
 
 omit [NormedSpace ℝ H] in
 lemma _root_.MeasureTheory.Integrable.prod_vectorMeasure
-    [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.variation]
+    [CompleteSpace G] [IsFiniteMeasure μ.variation] [SFinite ν.variation]
     {f : X × Y → H} (hf : Integrable f (μ.variation.prod ν.variation)) :
     (μ.prod ν B).Integrable f :=
   Integrable.of_measure_le_smul (by simp) variation_prod_le hf
