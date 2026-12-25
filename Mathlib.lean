@@ -4235,6 +4235,7 @@ public import Mathlib.Data.Fintype.Sort
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Fintype.WithTopBot
+public import Mathlib.Data.Fintype.WithZeroOne
 public import Mathlib.Data.FunLike.Basic
 public import Mathlib.Data.FunLike.Embedding
 public import Mathlib.Data.FunLike.Equiv

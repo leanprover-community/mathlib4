@@ -181,12 +181,10 @@ end Option
 
 variable [LinearOrder X] [OrderTopology X]
 
-/-- If `X` has a linear order topology, `some : X → WithTop X` is an open embedding with respect to
-the order topologies. -/
-@[to_dual]
-theorem WithTop.isOpenEmbedding_some : IsOpenEmbedding (some (α := X)) :=
-  ⟨WithTop.coe_strictMono.isEmbedding_of_ordConnected (range_coe (α := X) ▸ ordConnected_Iio),
-   range_coe (α := X) ▸ isOpen_Iio' ⊤⟩
+@[deprecated (since := "2026-11-18")] alias WithTop.isOpenEmbedding_some :=
+  WithTop.isOpenEmbedding_coe
+@[to_dual existing, deprecated (since := "2026-11-18")] alias WithBot.isOpenEmbedding_some :=
+  WithBot.isOpenEmbedding_coe
 
 @[to_dual]
 instance [EDist X] : EDist (WithTop X) where
@@ -201,27 +199,36 @@ so is `WithTop X` -/
 @[to_dual]
 instance instWeakPseudoEMetricSpaceWithTop [m : WeakPseudoEMetricSpace X] :
     WeakPseudoEMetricSpace (WithTop X) :=
-  letI : TopologicalSpace (Option X) := TopologicalSpace.instWithTopOfOrderTopology
-  letI : WeakPseudoEMetricSpace (Option X) :=
-    Option.WeakPseudoEMetricSpace.OfIsOpenEmbedding (inst := instEDistWithTop) rfl
-    WithTop.isOpenEmbedding_some
-  inferInstanceAs <| WeakPseudoEMetricSpace (Option X)
+  letI : TopologicalSpace (WithTop X) := TopologicalSpace.instWithTopOfOrderTopology
+  letI : TopologicalSpace (Option X) := .induced (WithTop.toOption X).symm inferInstance
+  haveI h : IsOpenEmbedding (WithTop.toOption X) := {
+    eq_induced := by rw [induced_compose]; simp [induced_id]
+    injective := Equiv.injective _
+    isOpen_range := by simp
+  }
+  Option.WeakPseudoEMetricSpace.OfIsOpenEmbedding rfl (h.comp WithTop.isOpenEmbedding_coe)
+    |>.IsInducing h.isInducing
 
 /-- If `X` has a topology induced by a linear order and is a weak extended metric space,
 so is `WithTop X` -/
 @[to_dual]
 instance instWeakEMetricSpaceWithTop [m : WeakEMetricSpace X] : WeakEMetricSpace (WithTop X) :=
-  let : TopologicalSpace (Option X) := TopologicalSpace.instWithTopOfOrderTopology
-  let : WeakEMetricSpace (Option X) := Option.WeakEMetricSpace.OfIsOpenEmbedding
-    (inst := instEDistWithTop) rfl WithTop.isOpenEmbedding_some
-  inferInstanceAs <| WeakEMetricSpace (Option X)
+  let : TopologicalSpace (WithTop X) := TopologicalSpace.instWithTopOfOrderTopology
+  letI : TopologicalSpace (Option X) := .induced (WithTop.toOption X).symm inferInstance
+  haveI h : IsOpenEmbedding (WithTop.toOption X) := {
+    eq_induced := by rw [induced_compose]; simp [induced_id]
+    injective := Equiv.injective _
+    isOpen_range := by simp
+  }
+  h.isInducing.weakEMetricSpace h.injective <|
+    Option.WeakEMetricSpace.OfIsOpenEmbedding rfl (h.comp WithTop.isOpenEmbedding_coe)
 
 open scoped OnePoint in
 instance [EDist X] : EDist (OnePoint X) where
   edist
-  | ∞, (x : X) => none
+  | ∞, (x : X) => ⊤
   | ∞, ∞ => 0
-  | (x : X), ∞ => none
+  | (x : X), ∞ => ⊤
   | (x : X), (y : X) => edist x y
 
 /-- The one point compactification of a weak pseudo extended metric space is again a weak pseudo
