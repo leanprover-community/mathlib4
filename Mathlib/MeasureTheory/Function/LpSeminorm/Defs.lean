@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Function.EssSup
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℒp space
 
@@ -347,8 +344,7 @@ theorem memLp_iff_lintegral_rpow_eNorm_lt_top
 lemma memLp_iff_eLpNorm_of_isFiniteMeasure [IsFiniteMeasure μ] {f : α → ε} :
     MemLp f p μ ↔ eLpNorm f p μ < ∞ := by
   rcases eq_or_ne p 0 with rfl | hp
-  · have : μ (Function.support fun x ↦ ‖f x‖ₑ) < ∞ := by finiteness
-    simp only [memLp_iff, inhmgELpNorm, eLpNorm]
+  · simp only [memLp_iff, inhmgELpNorm, eLpNorm]
     split_ifs <;> simp
   · simp [memLp_iff_eLpNorm_of_ne_zero hp]
 

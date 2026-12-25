@@ -11,14 +11,10 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
 import Mathlib.Algebra.CharP.Quotient
-import Mathlib.Data.SetLike.Fintype
 import Mathlib.LinearAlgebra.FreeModule.Determinant
 import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ideal norms
@@ -344,6 +340,16 @@ theorem absNorm_eq_one_iff {I : Ideal S} : absNorm I = 1 ↔ I = ⊤ := by
 theorem absNorm_dvd_absNorm_of_le {I J : Ideal S} (h : J ≤ I) : Ideal.absNorm I ∣ Ideal.absNorm J :=
   map_dvd absNorm (dvd_iff_le.mpr h)
 
+/-- If the ideal `P` lies over the ideal `p` of `A`, then the absolute norm of `p` divides the
+absolute norm of `P`. -/
+theorem absNorm_dvd_absNorm_of_liesOver {A : Type*} [CommRing A] [IsDedekindDomain A]
+    [Infinite A] [Algebra A S] (p : Ideal A) (P : Ideal S) [P.LiesOver p] :
+    absNorm p ∣ absNorm P := by
+  obtain rfl | hP := eq_or_ne P ⊥
+  · simp
+  rw [P.over_def p, absNorm_of_ne_bot hP, absNorm_apply, cardQuot_apply, cardQuot_apply]
+  exact AddSubgroup.card_dvd_of_injective _ quotientMap_injective
+
 theorem irreducible_of_irreducible_absNorm {I : Ideal S} (hI : Irreducible (Ideal.absNorm I)) :
     Irreducible I :=
   irreducible_iff.mpr
@@ -372,7 +378,7 @@ theorem absNorm_mem (I : Ideal S) : ↑(Ideal.absNorm I) ∈ I := by
       Quotient.index_eq_zero]
 
 theorem span_singleton_absNorm_le (I : Ideal S) : Ideal.span {(Ideal.absNorm I : S)} ≤ I := by
-  simp only [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.absNorm_mem I]
+  simp [Ideal.span_le, Ideal.absNorm_mem I]
 
 theorem span_singleton_absNorm {I : Ideal S} (hI : (Ideal.absNorm I).Prime) :
     Ideal.span (singleton (Ideal.absNorm I : ℤ)) = I.comap (algebraMap ℤ S) := by
@@ -430,6 +436,10 @@ theorem absNorm_ne_zero_of_nonZeroDivisors (I : (Ideal S)⁰) : absNorm (I : Ide
 
 @[deprecated (since := "2026-10-23")]
 alias absNorm_ne_zero_of_nonZeroDivisors' := absNorm_ne_zero_of_nonZeroDivisors
+
+/-- The norm of a nonzero proper ideal is `> 1`. -/
+theorem one_lt_absNorm {I : Ideal S} (h₀ : I ≠ ⊥) (h₁ : I ≠ ⊤) : 1 < absNorm I := by
+  simp [Nat.one_lt_iff_ne_zero_and_ne_one, h₀, h₁]
 
 theorem absNorm_pos_of_nonZeroDivisors (I : (Ideal S)⁰) : 0 < absNorm (I : Ideal S) :=
   absNorm_pos_iff_mem_nonZeroDivisors.mpr (SetLike.coe_mem I)
@@ -534,7 +544,8 @@ theorem absNorm_span_insert (r : S) (s : Set S) :
   (dvd_gcd_iff _ _ _).mpr
     ⟨absNorm_dvd_absNorm_of_le (span_mono (Set.subset_insert _ _)),
       _root_.trans
-        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))))
+        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr
+          (Set.mem_insert_self _ _))))
         (by rw [absNorm_span_singleton])⟩
 
 /-- The norm of a maximal ideal is a prime power.

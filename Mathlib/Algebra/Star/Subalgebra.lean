@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star subalgebras
 
@@ -458,7 +455,7 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  Algebra.subset_adjoin <| Set.mem_union_left _ (Set.mem_singleton x)
+  Algebra.subset_adjoin <| Set.mem_union_left _ (Set.mem_singleton_self x)
 
 theorem star_self_mem_adjoin_singleton (x : A) : star x ∈ adjoin R ({x} : Set A) :=
   star_mem <| self_mem_adjoin_singleton R x
@@ -794,6 +791,10 @@ theorem range_eq_map_top (φ : A →⋆ₐ[R] B) : φ.range = (⊤ : StarSubalge
   StarSubalgebra.ext fun x =>
     ⟨by rintro ⟨a, ha⟩; exact ⟨a, by simp, ha⟩, by rintro ⟨a, -, ha⟩; exact ⟨a, ha⟩⟩
 
+@[simp]
+theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 end
 
 variable [StarModule R B]
@@ -863,10 +864,13 @@ variable (R : Type*) {S A B : Type*} [CommSemiring R]
   [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B]
   [Algebra R A] [Algebra R B] [IsScalarTower R S A] [IsScalarTower R S B] [Star A] [Star B]
 
-@[simps!]
 def StarAlgHom.restrictScalars (f : A →⋆ₐ[S] B) : A →⋆ₐ[R] B where
   toAlgHom := f.toAlgHom.restrictScalars R
   map_star' := map_star f
+
+@[simp]
+theorem StarAlgHom.restrictScalars_apply (f : A →⋆ₐ[S] B) (a : A) : f.restrictScalars R a = f a :=
+  rfl
 
 theorem StarAlgHom.restrictScalars_injective :
     Function.Injective (StarAlgHom.restrictScalars R : (A →⋆ₐ[S] B) → A →⋆ₐ[R] B) :=

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators
 
@@ -176,7 +173,7 @@ theorem prod_filter_xor (p q : ι → Prop) [DecidablePred p] [DecidablePred q] 
     (∏ x ∈ s with (Xor (p x) (q x)), f x) =
       (∏ x ∈ s with (p x ∧ ¬ q x), f x) * (∏ x ∈ s with (q x ∧ ¬ p x), f x) := by
   classical rw [← prod_union (disjoint_filter_and_not_filter _ _), ← filter_or]
-  simp only [Xor]
+  simp [Xor]
 
 @[to_additive]
 theorem _root_.IsCompl.prod_mul_prod [Fintype ι] {s t : Finset ι} (h : IsCompl s t) (f : ι → M) :
@@ -568,7 +565,7 @@ theorem prod_range_succ_comm (f : ℕ → M) (n : ℕ) :
 @[to_additive]
 theorem prod_range_succ (f : ℕ → M) (n : ℕ) :
     (∏ x ∈ range (n + 1), f x) = (∏ x ∈ range n, f x) * f n := by
-  simp only [mul_comm, prod_range_succ_comm]
+  simp [mul_comm, prod_range_succ_comm]
 
 @[to_additive]
 theorem prod_range_succ' (f : ℕ → M) :
@@ -602,7 +599,7 @@ open List
 theorem prod_list_map_count [DecidableEq ι] (l : List ι) (f : ι → M) :
     (l.map f).prod = ∏ m ∈ l.toFinset, f m ^ l.count m := by
   induction l with
-  | nil => simp only [map_nil, prod_nil, count_nil, pow_zero, prod_const_one]
+  | nil => simp
   | cons a s IH =>
   simp only [List.map, List.prod_cons, toFinset_cons, IH]
   by_cases has : a ∈ s.toFinset
@@ -1159,8 +1156,8 @@ end Multiset
 lemma IsUnit.multisetProd_iff [CommMonoid M] {s : Multiset M} :
     IsUnit s.prod ↔ ∀ a ∈ s, IsUnit a := by
   induction s using Multiset.induction with
-  | empty => simp
-  | cons a s ih => simpa using fun _ ↦ ih
+  | zero => simp
+  | cons a s ih => simp [ih]
 
 @[to_additive (attr := simp)]
 lemma IsUnit.prod_iff [CommMonoid M] {f : ι → M} :

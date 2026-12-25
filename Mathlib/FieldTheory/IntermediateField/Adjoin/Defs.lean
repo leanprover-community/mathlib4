@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining Elements to Fields
 
@@ -232,7 +229,7 @@ theorem botEquiv_symm (x : F) : (botEquiv F E).symm x = algebraMap F _ x :=
   rfl
 
 noncomputable instance algebraOverBot : Algebra (⊥ : IntermediateField F E) F :=
-  (IntermediateField.botEquiv F E).toAlgHom.toRingHom.toAlgebra
+  (IntermediateField.botEquiv F E).toAlgHom.toAlgebra
 
 theorem coe_algebraMap_over_bot :
     (algebraMap (⊥ : IntermediateField F E) F : (⊥ : IntermediateField F E) → F) =
@@ -604,7 +601,7 @@ section AdjoinSimple
 variable (α : E)
 
 theorem mem_adjoin_simple_self : α ∈ F⟮α⟯ :=
-  subset_adjoin F {α} (Set.mem_singleton α)
+  subset_adjoin F {α} (Set.mem_singleton_self α)
 
 /-- generator of `F⟮α⟯` -/
 def AdjoinSimple.gen : F⟮α⟯ :=
@@ -642,7 +639,8 @@ variable {A B C : Type*} [Field A] [Field B] [Field C] [Algebra A B] [Algebra B 
 
 /-- Ring homomorphism between `A⟮b⟯` and `A⟮↑b⟯`. -/
 def RingHom.adjoinAlgebraMap : A⟮b⟯ →+* A⟮((algebraMap B C) b)⟯ :=
-  RingHom.codRestrict (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
+  RingHom.codRestrict
+    (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
     (fun x ↦ by
       rw [show (algebraMap B C) b = (Algebra.ofId B C).restrictScalars A b by rfl,
         ← Set.image_singleton, ← IntermediateField.adjoin_map A {b}]

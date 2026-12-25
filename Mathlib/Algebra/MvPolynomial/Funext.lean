@@ -8,11 +8,7 @@ module
 public import Mathlib.Algebra.MvPolynomial.Rename
 
 import Mathlib.Algebra.MvPolynomial.Polynomial
-import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.Algebra.Polynomial.Roots
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Function extensionality for multivariate polynomials
@@ -89,6 +85,6 @@ theorem funext {σ : Type*} {p q : MvPolynomial σ R}
 
 theorem funext_iff {σ : Type*} {p q : MvPolynomial σ R} :
     p = q ↔ ∀ x : σ → R, eval x p = eval x q :=
-  ⟨by rintro rfl; simp only [forall_const], funext⟩
+  ⟨by rintro rfl; simp, funext⟩
 
 end MvPolynomial

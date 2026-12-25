@@ -6,14 +6,11 @@ Authors: Anatole Dedecker
 module
 
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
+public import Mathlib.Algebra.Star.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 import Mathlib.Analysis.Matrix.Hermitian
-import Mathlib.LinearAlgebra.Matrix.PosDef
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Positive operators
@@ -458,6 +455,14 @@ lemma isUnit_of_forall_le_norm_inner_map [CompleteSpace E] (f : E →L[𝕜] E) 
     (by positivity)
   aesop
 
+instance instIsSymmetricStarRing [CompleteSpace E] : IsSymmetricStarRing (E →L[𝕜] E) :=
+  isSymmetricStarRing_iff_forall_isUnit.mpr fun T ↦
+    isUnit_of_forall_le_norm_inner_map _ one_pos fun x ↦ calc
+      ‖x‖ ^ 2 * (1 : ℝ≥0) ≤ ‖x‖ ^ 2 + ‖T x‖ ^ 2 := by simp
+      _ = re ⟪(1 + star T * T) x, x⟫ := by
+        simp [inner_add_left, star_eq_adjoint, adjoint_inner_left]
+      _ ≤ ‖⟪(1 + star T * T) x, x⟫‖ := re_le_norm _
+
 section Complex
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E']
 
@@ -561,7 +566,7 @@ theorem Submodule.starProjection_le_starProjection_iff {U V : Submodule 𝕜 E}
 theorem Submodule.starProjection_inj {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] :
     U.starProjection = V.starProjection ↔ U = V := by
-  simp only [le_antisymm_iff, ← starProjection_le_starProjection_iff]
+  simp [le_antisymm_iff, ← starProjection_le_starProjection_iff]
 
 theorem LinearMap.IsPositive.toLinearMap_symm {T : E ≃ₗ[𝕜] E} (hT : T.IsPositive) :
     T.symm.IsPositive := by

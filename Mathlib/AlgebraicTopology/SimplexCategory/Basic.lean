@@ -11,9 +11,6 @@ public import Mathlib.Order.Category.NonemptyFinLinOrd
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Basic properties of the simplex category
 
 In `Mathlib/AlgebraicTopology/SimplexCategory/Defs.lean`, we define the simplex
@@ -380,7 +377,7 @@ theorem σ_comp_σ {n} {i j : Fin (n + 1)} (H : i ≤ j) :
   ext k : 3
   dsimp [σ]
   cases k using Fin.lastCases with
-  | last => simp only [len_mk, Fin.predAbove_right_last]
+  | last => simp [len_mk]
   | cast k =>
     cases k using Fin.cases with
     | zero =>

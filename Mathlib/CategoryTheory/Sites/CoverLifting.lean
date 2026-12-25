@@ -35,9 +35,9 @@ small colimits.
 
 ## References
 
-* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
-* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
-* https://stacks.math.columbia.edu/tag/00XI
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
 
 @[expose] public section
@@ -142,7 +142,7 @@ end IsCocontinuous
 We will now prove that `G.op.ran : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)` maps sheaves
 to sheaves when `G : C ⥤ D` is a cocontinuous functor.
 
-We do not follow the proofs in SGA 4 III 2.2 or <https://stacks.math.columbia.edu/tag/00XK>.
+We do not follow the proofs in SGA 4 III 2.2 or {url}`https://stacks.math.columbia.edu/tag/00XK`.
 Instead, we verify as directly as possible that if `F : Cᵒᵖ ⥤ A` is a sheaf,
 then `G.op.ran.obj F` is a sheaf. In order to do this, we use the "multifork"
 characterization of sheaves which involves limits in the category `A`.
@@ -213,7 +213,7 @@ lemma liftAux_map' {Y Y' : C} (f : G.obj Y ⟶ X) (f' : G.obj Y' ⟶ X) {W : C}
   have eq₂ := liftAux_map hF α s f' (g ≫ b) ⟨_, _, hg⟩ (𝟙 _) (by simp [w])
   dsimp at eq₁ eq₂
   simp only [Functor.map_comp, Functor.map_id] at eq₁ eq₂
-  simp only [Category.assoc, eq₁, eq₂]
+  simp [eq₁, eq₂]
 
 variable {α}
 
@@ -331,7 +331,7 @@ lemma sheafAdjunctionCocontinuous_unit_app_hom (F : Sheaf K A) :
   dsimp
   erw [Functor.map_id]
   change _ ≫ 𝟙 _ ≫ 𝟙 _ = _
-  simp only [Category.comp_id]
+  simp
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

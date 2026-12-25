@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import Mathlib.Algebra.Lie.Weights.Cartan
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases of semisimple Lie algebras
 
@@ -80,7 +77,6 @@ variable {ι R L : Type*} [Finite ι] [CommRing R] [LieRing L] [LieAlgebra R L]
   {H : LieSubalgebra R L} (b : Basis ι H)
 
 @[simp] lemma A_diag_eq_two [HasUniqueDiv L] (i : ι) : b.A i i = 2 := by
-  have : NoZeroSMulDivisors ℤ L := HasUniqueDiv.to_noZeroSMulDivisors_int
   have aux : (b.A i i - 2) • b.e i = 0 := by
     rw [sub_smul, ofNat_smul_eq_nsmul, ← (b.sl2 i).lie_h_e_nsmul, b.lie_h_e i i]; abel
   rwa [IsAddTorsionFree.zsmul_eq_zero_iff_left (b.sl2 i).e_ne_zero, sub_eq_zero] at aux

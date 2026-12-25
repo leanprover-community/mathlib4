@@ -9,7 +9,6 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
@@ -46,8 +45,8 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_][ginsburg1964]
-* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
+* {cite "ginsburg1964"}[S. Ginsburg, E. H. Spanier, _Bounded ALGOL-Like Languages_]
+* {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
 -/
 
 open scoped Finset
@@ -241,7 +240,7 @@ protected lemma IsLinearSet.closure (hs : IsLinearSet s) : IsSemilinearSet (clos
       · simpa
       · rcases ih₂ with rfl | ⟨y, hy, rfl⟩
         · exact Or.inr ⟨x, hx, by simp⟩
-        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert _ _)) (add_mem hx hy), ?_⟩
+        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert_self _ _)) (add_mem hx hy), ?_⟩
           simp_rw [← add_assoc, add_right_comm a a x]
   · rintro (rfl | ⟨x, hx, rfl⟩)
     · simp
@@ -379,7 +378,7 @@ lemma IsLinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsLinearSet s) :
   · exact .biUnion_finset fun j hj => .biUnion_finset fun k hk =>
       ih _ (Finset.card_lt_card (Finset.erase_ssubset (ht' hj))) _ _ rfl
 
-/-- The **proper decomposition** of semilinear sets: every semilinear set is a finite union of
+/-- The *proper decomposition* of semilinear sets: every semilinear set is a finite union of
 proper linear sets. -/
 theorem IsSemilinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsSemilinearSet s) :
     IsProperSemilinearSet s := by

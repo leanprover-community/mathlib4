@@ -10,9 +10,6 @@ public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Termination of Continued Fraction Computations (`GenContFract.of`)
 
@@ -22,9 +19,9 @@ rational number, that is `↑v = q` for some `q : ℚ`.
 
 ## Main Theorems
 
-- `GenContFract.coe_of_rat_eq` shows that
+* `GenContFract.coe_of_rat_eq` shows that
   `GenContFract.of v = GenContFract.of q` for `v : α` given that `↑v = q` and `q : ℚ`.
-- `GenContFract.terminates_iff_rat` shows that
+* `GenContFract.terminates_iff_rat` shows that
   `GenContFract.of v` terminates if and only if `↑v = q` for some `q : ℚ`.
 
 ## Tags
@@ -85,7 +82,7 @@ nonrec theorem exists_gcf_pair_rat_eq_of_nth_contsAux :
         · use pred_conts
           have : g.contsAux (n + 2) = g.contsAux (n + 1) :=
             contsAux_stable_of_terminated (n + 1).le_succ s_ppred_nth_eq
-          simp only [g, this, pred_conts_eq]
+          simp [g, this, pred_conts_eq]
         -- option.some
         · -- invoke the IH a second time
           obtain ⟨ppred_conts, ppred_conts_eq⟩ :=
@@ -286,10 +283,6 @@ theorem exists_nth_stream_eq_none_of_rat (q : ℚ) : ∃ n : ℕ, IntFractPair.s
     -- value is nonnegative.
     have ifp_fr_num_le_q_fr_num_sub_n : ifp.fr.num ≤ fract_q_num - n :=
       stream_nth_fr_num_le_fr_num_sub_n_rat stream_nth_eq
-    have : fract_q_num - n = -1 := by
-      have : 0 ≤ fract_q_num := Rat.num_nonneg.mpr (Int.fract_nonneg q)
-      simp only [n, Nat.cast_add, Int.natAbs_of_nonneg this, Nat.cast_one,
-        sub_add_eq_sub_sub_swap, sub_right_comm, sub_self, zero_sub]
     have : 0 ≤ ifp.fr := (nth_stream_fr_nonneg_lt_one stream_nth_eq).left
     have : 0 ≤ ifp.fr.num := Rat.num_nonneg.mpr this
     lia

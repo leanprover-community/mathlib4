@@ -9,9 +9,6 @@ public import Mathlib.Tactic.TautoSet
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete subsets of topological spaces
 
@@ -176,7 +173,7 @@ lemma IsDiscrete.isLocallyClosed [T1Space X] (hs : IsDiscrete s) :
     IsLocallyClosed s := by
   rw [isLocallyClosed_iff_isLocallyClosedAt]
   intro x hx
-  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton x) |>.congr ?_
+  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton_self x) |>.congr ?_
   simp [← nhdsWithin_eq_iff_eventuallyEqSet, hs.nhdsWithin x hx]
 
 section cofinite_cocompact

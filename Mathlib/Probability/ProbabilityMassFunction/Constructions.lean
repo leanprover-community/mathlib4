@@ -9,9 +9,6 @@ public import Mathlib.Control.ULiftable
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Specific Constructions of Probability Mass Functions
 
@@ -92,7 +89,7 @@ theorem bind_map (p : PMF α) (f : α → β) (q : β → PMF γ) : (p.map f).bi
 
 @[deprecated Measure.map_const +typeChanged (since := "2026-08-17")]
 theorem map_const (p : PMF α) (b : β) : p.map (Function.const α b) = pure b := by
-  simp only [map, Function.comp_def, bind_const, Function.const]
+  simp [map, Function.comp_def, bind_const, Function.const]
 
 section Measure
 

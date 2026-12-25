@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits in the category of types.
 
@@ -48,8 +45,7 @@ theorem isLimit_iff (c : Cone F) :
     exact ⟨t.lift cs ⟨⟩, fun j ↦ congr_hom (t.fac cs j) ⟨⟩,
       fun x hx ↦ congr_hom (CC := fun X ↦ X)
         (t.uniq cs (↾fun _ ↦ x) fun j ↦ by ext; exact hx j) ⟨⟩⟩
-  · have := fun c y ↦ h _ (sectionOfCone c y).property
-    choose x hx using fun c y ↦ h _ (sectionOfCone c y).property
+  · choose x hx using fun c y ↦ h _ (sectionOfCone c y).property
     exact ⟨fun d ↦ ↾(x d), fun c j ↦ by ext y; exact (hx c y).1 j,
       fun c f hf ↦ by ext y; exact (hx c y).2 (f y) (fun j ↦ congr_hom (hf j) y)⟩
 
