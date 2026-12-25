@@ -733,8 +733,8 @@ theorem get_map₂ (v₁ : Vector α n) (v₂ : Vector β n) (f : α → β → 
   | cons ih =>
     rw [map₂_cons]
     cases i using Fin.cases
-    · simp [get_zero, head_cons]
-    · simp [get_cons_succ, ih]
+    · simp
+    · simp [ih]
 
 @[simp]
 theorem mapAccumr_cons {f : α → σ → σ × β} :

@@ -805,7 +805,7 @@ def IsPushout.cancelBaseChange : B ⊗[A] M ≃ₗ[S] S ⊗[R] M :=
   AddEquiv.toLinearEquiv (IsPushout.cancelBaseChangeAux R S A B M).symm <| by
     intro s x
     induction x with
-    | add x y hx hy => simp [smul_add, map_add, hx, hy]
+    | add x y hx hy => simp [map_add, hx, hy]
     | tmul s' m => simp [Algebra.smul_def, TensorProduct.smul_tmul']
 
 @[simp]

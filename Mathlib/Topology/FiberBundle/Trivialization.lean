@@ -795,8 +795,8 @@ protected def coordChangeHomeomorph (e₁ e₂ : Trivialization F proj) {b : B} 
     (h₂ : b ∈ e₂.baseSet) : F ≃ₜ F where
   toFun := e₁.coordChange e₂ b
   invFun := e₂.coordChange e₁ b
-  left_inv x := by simp [*, coordChange_coordChange, coordChange_same_apply]
-  right_inv x := by simp [*, coordChange_coordChange, coordChange_same_apply]
+  left_inv x := by simp [*, coordChange_coordChange]
+  right_inv x := by simp [*, coordChange_coordChange]
   continuous_toFun := e₁.continuous_coordChange e₂ h₁ h₂
   continuous_invFun := e₂.continuous_coordChange e₁ h₂ h₁
 
