@@ -569,11 +569,12 @@ lemma integrable_continuousLinearMap_prod [IsFiniteMeasure μ] [IsFiniteMeasure 
   integrable_continuousLinearMap_prod' (ContinuousLinearMap.integrable_comp _ hμ)
     (ContinuousLinearMap.integrable_comp _ hν)
 
-variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [CompleteSpace G]
+variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
 lemma integral_continuousLinearMap_prod'
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     ∫ p, L p ∂(μ.prod ν) = ∫ x, L.comp (.inl ℝ E F) x ∂μ + ∫ y, L.comp (.inr ℝ E F) y ∂ν := by
+  by_cases hG : CompleteSpace G; swap; · simp [integral_of_not_completeSpace hG]
   simp_rw [← L.comp_inl_add_comp_inr]
   replace hLμ := ((memLp_one_iff_integrable.mpr hLμ).comp_fst ν).integrable le_rfl
   replace hLν := ((memLp_one_iff_integrable.mpr hLν).comp_snd μ).integrable le_rfl
