@@ -148,6 +148,13 @@ theorem norm_extendOfNorm_apply_le (h_dense : DenseRange e) (C : ℝ)
     simpa only [← hxy, extendOfNorm_eq h_dense ⟨C, h_norm⟩ y] using h_norm y
   exact h_dense.induction h_mem (isClosed_le (by fun_prop) (by fun_prop)) x
 
+theorem norm_le_mul_norm_extendOfNorm_apply (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (C : ℝ) (h_lower : ∀ x, ‖e x‖ ≤ C * ‖f x‖)
+    (x : Eₗ) : ‖x‖ ≤ C * ‖f.extendOfNorm e x‖ := by
+  refine h_dense.induction (fun _ ⟨y, hy⟩ ↦ ?_) (isClosed_le (by fun_prop) (by fun_prop)) x
+  rw [← hy, extendOfNorm_eq h_dense h_norm]
+  exact h_lower y
+
 theorem extendOfNorm_unique (h_dense : DenseRange e) (C : ℝ) (h_norm : ∀ (x : E), ‖f x‖ ≤ C * ‖e x‖)
     (g : Eₗ →SL[σ₁₂] F) (H : g.toLinearMap.comp e = f) : extendOfNorm f e = g := by
   apply ContinuousLinearMap.extend_unique
@@ -198,14 +205,11 @@ theorem range_extendOfNorm_of_lower_bound [RingHomSurjective σ₁₂] [Complete
     (h_lower : ∃ C, ∀ x, ‖e x‖ ≤ C * ‖f x‖) :
     (f.extendOfNorm e).range = f.range.topologicalClosure := by
   obtain ⟨C, hC⟩ := h_lower
-  have h_bound (x : Eₗ) : ‖x‖ ≤ C.toNNReal * ‖f.extendOfNorm e x‖ := by
-    refine h_dense.induction (fun _ ⟨y, hy⟩ ↦ ?_) (isClosed_le (by fun_prop) (by fun_prop)) x
-    rw [← hy, extendOfNorm_eq h_dense h_norm]
-    exact (hC y).trans (by gcongr; exact C.le_coe_toNNReal)
   rw [← topologicalClosure_range_extendOfNorm h_dense h_norm,
     IsClosed.submodule_topologicalClosure_eq]
-  exact ((f.extendOfNorm e).antilipschitz_of_bound h_bound).isClosed_range
+  refine ((f.extendOfNorm e).antilipschitz_of_bound (K := C.toNNReal) fun x ↦ ?_).isClosed_range
     (f.extendOfNorm e).uniformContinuous
+  grw [norm_le_mul_norm_extendOfNorm_apply h_dense h_norm C hC x, C.le_coe_toNNReal]
 
 end NormedDivisionRing
 
