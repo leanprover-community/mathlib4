@@ -228,7 +228,7 @@ theorem coe_factor_orderIso_map_eq_one_iff [IsCancelMulZero N]
     {m u : Associates M} {n : Associates N} (hu' : u ≤ m)
     (d : Set.Iic m ≃o Set.Iic n) : (d ⟨u, hu'⟩ : Associates N) = 1 ↔ u = 1 :=
   ⟨fun hu => by
-    rw [show u = (d.symm ⟨d ⟨u, hu'⟩, (d ⟨u, hu'⟩).prop⟩) by
+    rw [show u = (d.symm ⟨d ⟨u, hu'⟩, (d ⟨u, hu'⟩).property⟩) by
         simp only [Subtype.coe_eta, OrderIso.symm_apply_apply, Subtype.coe_mk]]
     conv_rhs => rw [← factor_orderIso_map_one_eq_bot d.symm]
     congr, fun hu => by
@@ -255,7 +255,7 @@ theorem pow_image_of_prime_by_factor_orderIso_dvd
   suffices (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) ^ s =
       (d ⟨p ^ s, hs'⟩) by
     rw [this]
-    apply Subtype.prop (d ⟨p ^ s, hs'⟩)
+    apply Subtype.property (d ⟨p ^ s, hs'⟩)
   obtain ⟨c₁, rfl, hc₁', hc₁''⟩ := exists_chain_of_prime_pow hs (prime_of_normalized_factor p hp)
   let c₂ : Fin (s + 1) → Associates N := fun t => d ⟨c₁ t, le_trans (hc₁''.2 ⟨t, by simp⟩) hs'⟩
   have c₂_def : ∀ t, c₂ t = d ⟨c₁ t, _⟩ := fun t => rfl
@@ -275,19 +275,19 @@ theorem pow_image_of_prime_by_factor_orderIso_dvd
   · rintro ⟨i, hr⟩
     rw [hr, c₂_def, Subtype.coe_le_coe, d.le_iff_le]
     simpa [Subtype.mk_le_mk] using hc₁''.2 ⟨i, rfl⟩
-  exact ne_zero_of_dvd_ne_zero hn (Subtype.prop (d ⟨c₁ 1 ^ s, _⟩))
+  exact ne_zero_of_dvd_ne_zero hn (Subtype.property (d ⟨c₁ 1 ^ s, _⟩))
 
 theorem map_prime_of_factor_orderIso {m p : Associates M} {n : Associates N} (hn : n ≠ 0)
     (hp : p ∈ normalizedFactors m) (d : Set.Iic m ≃o Set.Iic n) :
     Prime (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) := by
   rw [← irreducible_iff_prime]
   refine (Associates.isAtom_iff <|
-    ne_zero_of_dvd_ne_zero hn (d ⟨p, _⟩).prop).mp ⟨?_, fun b hb => ?_⟩
+    ne_zero_of_dvd_ne_zero hn (d ⟨p, _⟩).property).mp ⟨?_, fun b hb => ?_⟩
   · rw [Ne, ← Associates.isUnit_iff_eq_bot, Associates.isUnit_iff_eq_one,
       coe_factor_orderIso_map_eq_one_iff _ d]
     rintro rfl
     exact (prime_of_normalized_factor 1 hp).not_isUnit isUnit_one
-  · have : b ≤ n := le_trans (le_of_lt hb) (d ⟨p, dvd_of_mem_normalizedFactors hp⟩).prop
+  · have : b ≤ n := le_trans (le_of_lt hb) (d ⟨p, dvd_of_mem_normalizedFactors hp⟩).property
     obtain ⟨x, hx⟩ := d.surjective ⟨b, this⟩
     rw [← Subtype.coe_mk (p := (· ≤ n)) b this, ← hx] at hb
     let : OrderBot { l : Associates M // l ≤ m } := Subtype.orderBot bot_le
@@ -309,7 +309,7 @@ theorem mem_normalizedFactors_factor_orderIso_of_mem_normalizedFactors {m p : As
     (d ⟨p, dvd_of_mem_normalizedFactors hp⟩ : Associates N) ∈ normalizedFactors n := by
   obtain ⟨q, hq, hq'⟩ :=
     exists_mem_normalizedFactors_of_dvd hn (map_prime_of_factor_orderIso hn hp d).irreducible
-      (d ⟨p, dvd_of_mem_normalizedFactors hp⟩).prop
+      (d ⟨p, dvd_of_mem_normalizedFactors hp⟩).property
   rw [associated_iff_eq] at hq'
   rwa [hq']
 
@@ -355,7 +355,7 @@ def mkFactorOrderIsoOfFactorDvdEquiv
             obtain ⟨x, hx⟩ := l
             rw [Subtype.coe_mk, associatesEquivOfUniqueUnits_apply, out_dvd_iff]
             exact hx⟩),
-      mk_le_mk_iff_dvd.mpr (Subtype.prop (d ⟨associatesEquivOfUniqueUnits ↑l, _⟩))⟩
+      mk_le_mk_iff_dvd.mpr (Subtype.property (d ⟨associatesEquivOfUniqueUnits ↑l, _⟩))⟩
   invFun l :=
     ⟨Associates.mk
         (d.symm
@@ -363,7 +363,7 @@ def mkFactorOrderIsoOfFactorDvdEquiv
             obtain ⟨x, hx⟩ := l
             rw [Subtype.coe_mk, associatesEquivOfUniqueUnits_apply, out_dvd_iff]
             exact hx⟩),
-      mk_le_mk_iff_dvd.mpr (Subtype.prop (d.symm ⟨associatesEquivOfUniqueUnits ↑l, _⟩))⟩
+      mk_le_mk_iff_dvd.mpr (Subtype.property (d.symm ⟨associatesEquivOfUniqueUnits ↑l, _⟩))⟩
   left_inv := fun ⟨l, hl⟩ => by
     simp only [Subtype.coe_eta, Equiv.symm_apply_apply, Subtype.coe_mk,
       associatesEquivOfUniqueUnits_apply, mk_out, out_mk, normalize_eq]
@@ -390,7 +390,7 @@ theorem mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors {m p : M} 
       associatesEquivOfUniqueUnits_symm_apply] at this
     obtain ⟨q, hq, hq'⟩ :=
       exists_mem_normalizedFactors_of_dvd hn this.irreducible
-        (d ⟨p, by apply dvd_of_mem_normalizedFactors; convert hp⟩).prop
+        (d ⟨p, by apply dvd_of_mem_normalizedFactors; convert hp⟩).property
     rwa [associated_iff_eq.mp hq']
   have :
     Associates.mk

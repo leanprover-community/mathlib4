@@ -36,7 +36,7 @@ set_option backward.isDefEq.respectTransparency false in
 when `I` is linearly ordered. -/
 def ofFinEmbEquiv : (Fin n ↪o I) ≃ powersetCard I n where
   toFun f := ofFinEmb n I f.toEmbedding
-  invFun s := Finset.orderEmbOfFin s.val s.prop
+  invFun s := Finset.orderEmbOfFin s.val s.property
   left_inv f := by symm; apply Finset.orderEmbOfFin_unique'; simp
   right_inv s := by ext; simp
 
@@ -45,7 +45,7 @@ lemma ofFinEmbEquiv_apply (f : Fin n ↪o I) :
   rfl
 
 lemma ofFinEmbEquiv_symm_apply (s : powersetCard I n) :
-    ofFinEmbEquiv.symm s = Finset.orderEmbOfFin s.val s.prop := rfl
+    ofFinEmbEquiv.symm s = Finset.orderEmbOfFin s.val s.property := rfl
 
 @[simp]
 lemma mem_ofFinEmbEquiv_iff_mem_range (f : Fin n ↪o I) (i : I) :
@@ -60,7 +60,7 @@ lemma mem_range_ofFinEmbEquiv_symm_iff_mem (s : powersetCard I n) (i : I) :
 /-- The natural enumeration of the elements of linearly-ordered type. -/
 @[simps!] def orderIsoOfFin {n : ℕ} (s : powersetCard I n) :
     Fin n ≃o s.val :=
-  s.val.orderIsoOfFin s.prop
+  s.val.orderIsoOfFin s.property
 
 /-- The permutation of `Fin (m + n)` corresponding to adjoining a `Finset` of card `m`
 to a `Finset` of card `n` and sorting the resulting set. In other words, given `s₁ < s₂ < ⋯ < sₘ`

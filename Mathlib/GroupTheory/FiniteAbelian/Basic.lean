@@ -75,7 +75,7 @@ private def directSumNeZeroMulEquiv (ι : Type) [DecidableEq ι] (p : ι → ℕ
     | zero => simp
     | of i x =>
       rw [directSumNeZeroMulHom, DirectSum.toAddMonoid_of, DirectSum.toAddMonoid_of,
-        dite_eq_right i.prop]
+        dite_eq_right i.property]
     | add x y hx hy => rw [map_add, map_add, hx, hy]
   right_inv x := by
     induction x using DirectSum.induction_on with

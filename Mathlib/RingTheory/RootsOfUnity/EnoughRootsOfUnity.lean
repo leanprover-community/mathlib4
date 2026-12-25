@@ -59,7 +59,7 @@ instance finite_rootsOfUnity (M : Type*) [CommMonoid M] (n : ℕ) [NeZero n]
     Finite <| rootsOfUnity n M := by
   have := rootsOfUnity_isCyclic M n
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := rootsOfUnity n M)
-  have hg' : g ^ n = 1 := OneMemClass.coe_eq_one.mp g.prop
+  have hg' : g ^ n = 1 := OneMemClass.coe_eq_one.mp g.property
   let f (j : ZMod n) : rootsOfUnity n M := g ^ (j.val : ℤ)
   refine Finite.of_surjective f fun x ↦ ?_
   obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp <| hg x
@@ -74,7 +74,7 @@ lemma natCard_rootsOfUnity (M : Type*) [CommMonoid M] (n : ℕ) [NeZero n]
   obtain ⟨ζ, h⟩ := exists_isPrimitiveRoot M n
   rw [← IsCyclic.exponent_eq_card]
   refine dvd_antisymm ?_ ?_
-  · exact Monoid.exponent_dvd_of_forall_pow_eq_one fun g ↦ OneMemClass.coe_eq_one.mp g.prop
+  · exact Monoid.exponent_dvd_of_forall_pow_eq_one fun g ↦ OneMemClass.coe_eq_one.mp g.property
   · nth_rewrite 1 [h.eq_orderOf]
     rw [← (h.isUnit NeZero.out).unit_spec, orderOf_units]
     let ζ' : rootsOfUnity n M := ⟨(h.isUnit NeZero.out).unit, ?_⟩

@@ -32,7 +32,7 @@ lemma end_componentCompl_infinite (e : G.end) (K : (Finset V)ᵒᵖ) :
     ((e : (j : (Finset V)ᵒᵖ) → G.componentComplFunctor.obj j) K).supp.Infinite := by
   refine (e.val K).infinite_iff_in_all_ranges.mpr (fun L h => ?_)
   change Opposite.unop K ⊆ Opposite.unop (Opposite.op L) at h
-  exact ⟨e.val (Opposite.op L), (e.prop (CategoryTheory.opHomOfLE h))⟩
+  exact ⟨e.val (Opposite.op L), (e.property (CategoryTheory.opHomOfLE h))⟩
 
 instance componentComplFunctor_nonempty_of_infinite [Infinite V] (K : (Finset V)ᵒᵖ) :
     Nonempty (G.componentComplFunctor.obj K) := G.componentCompl_nonempty_of_infinite K.unop

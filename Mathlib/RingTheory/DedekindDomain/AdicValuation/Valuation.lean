@@ -549,7 +549,7 @@ theorem exists_primeCompl_mul_eq_of_integer (x : K) (hv : v.valuation K x ≤ 1)
   · refine ⟨d, ⟨n, ?_⟩, hnd⟩
     rw [← v.intValuation_eq_one_iff_mem_primeCompl]
     apply eq_one_of_one_le_mul_right hv (intValuation_le_one v n)
-    rw [← (v.intValuation_eq_one_iff_mem_primeCompl d).mpr d.prop,
+    rw [← (v.intValuation_eq_one_iff_mem_primeCompl d).mpr d.property,
       ← valuation_of_algebraMap (K := K), ← valuation_of_algebraMap (K := K), ← map_mul, hnd]
 
 /-- Given `a, b ∈ A` and `v b ≤ v a` we can find `y : A` such that `y * a` is close to `b` by

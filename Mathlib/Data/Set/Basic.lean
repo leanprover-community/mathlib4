@@ -170,7 +170,7 @@ end SetCoe
 
 /-- See also `Subtype.prop` -/
 theorem Subtype.mem {α : Type*} {s : Set α} (p : s) : (p : α) ∈ s :=
-  p.prop
+  p.property
 
 namespace Set
 

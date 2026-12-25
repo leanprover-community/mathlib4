@@ -374,11 +374,11 @@ def coeMonoidHom : (Ioc (0 : R) 1) →* R where
 
 instance instIsLeftCancelMul [IsLeftCancelMulZero R] : IsLeftCancelMul (Ioc (0 : R) 1) where
   mul_left_cancel a _ _ h :=
-    Subtype.ext <| mul_left_cancel₀ a.prop.1.ne' (congr_arg Subtype.val h)
+    Subtype.ext <| mul_left_cancel₀ a.property.1.ne' (congr_arg Subtype.val h)
 
 instance instIsRightCancelMul [IsRightCancelMulZero R] : IsRightCancelMul (Ioc (0 : R) 1) where
   mul_right_cancel a _ _ h :=
-    Subtype.ext <| mul_right_cancel₀ a.prop.1.ne' (congr_arg Subtype.val h)
+    Subtype.ext <| mul_right_cancel₀ a.property.1.ne' (congr_arg Subtype.val h)
 
 instance instIsCancelMul [IsCancelMulZero R] : IsCancelMul (Ioc (0 : R) 1) where
 
@@ -455,11 +455,11 @@ def coeMulHom : (Ioo (0 : R) 1) →ₙ* R where
 
 instance instIsLeftCancelMul [IsLeftCancelMulZero R] : IsLeftCancelMul (Ioo (0 : R) 1) where
   mul_left_cancel a _ _ h :=
-    Subtype.ext <| mul_left_cancel₀ a.prop.1.ne' (congr_arg Subtype.val h)
+    Subtype.ext <| mul_left_cancel₀ a.property.1.ne' (congr_arg Subtype.val h)
 
 instance instIsRightCancelMul [IsRightCancelMulZero R] : IsRightCancelMul (Ioo (0 : R) 1) where
   mul_right_cancel a _ _ h :=
-    Subtype.ext <| mul_right_cancel₀ a.prop.1.ne' (congr_arg Subtype.val h)
+    Subtype.ext <| mul_right_cancel₀ a.property.1.ne' (congr_arg Subtype.val h)
 
 instance instIsCancelMul [IsCancelMulZero R] : IsCancelMul (Ioo (0 : R) 1) where
 

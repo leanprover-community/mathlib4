@@ -38,9 +38,9 @@ namespace Submonoid
 @[to_additive]
 noncomputable instance [Monoid M] : Group (IsUnit.submonoid M) :=
   { (inferInstance : Monoid (IsUnit.submonoid M)) with
-    inv := fun x ↦ ⟨x.prop.unit⁻¹.val, x.prop.unit⁻¹.isUnit⟩
+    inv := fun x ↦ ⟨x.property.unit⁻¹.val, x.property.unit⁻¹.isUnit⟩
     inv_mul_cancel := fun x ↦
-      Subtype.ext ((Units.val_mul x.prop.unit⁻¹ _).trans x.prop.unit.inv_val) }
+      Subtype.ext ((Units.val_mul x.property.unit⁻¹ _).trans x.property.unit.inv_val) }
 
 @[to_additive]
 noncomputable instance [CommMonoid M] : CommGroup (IsUnit.submonoid M) :=
@@ -49,7 +49,7 @@ noncomputable instance [CommMonoid M] : CommGroup (IsUnit.submonoid M) :=
 
 @[to_additive]
 theorem _root_.IsUnit.submonoid.coe_inv [Monoid M] (x : IsUnit.submonoid M) :
-    ↑x⁻¹ = (↑x.prop.unit⁻¹ : M) :=
+    ↑x⁻¹ = (↑x.property.unit⁻¹ : M) :=
   rfl
 
 section Monoid
@@ -68,7 +68,7 @@ def leftInv : Submonoid M where
 @[to_additive]
 theorem leftInv_leftInv_le : S.leftInv.leftInv ≤ S := by
   rintro x ⟨⟨y, z, h₁⟩, h₂ : x * y = 1⟩
-  convert z.prop
+  convert z.property
   rw [← mul_one x, ← h₁, ← mul_assoc, h₂, one_mul]
 
 @[to_additive]
@@ -90,11 +90,11 @@ This is a `MonoidHom` when `M` is commutative. -/
 @[to_additive
 /-- The function from `S.leftAdd` to `S` sending an element to its right additive
 inverse in `S`. This is an `AddMonoidHom` when `M` is commutative. -/]
-noncomputable def fromLeftInv : S.leftInv → S := fun x ↦ x.prop.choose
+noncomputable def fromLeftInv : S.leftInv → S := fun x ↦ x.property.choose
 
 @[to_additive (attr := simp)]
 theorem mul_fromLeftInv (x : S.leftInv) : (x : M) * S.fromLeftInv x = 1 :=
-  x.prop.choose_spec
+  x.property.choose_spec
 
 @[to_additive (attr := simp)]
 theorem fromLeftInv_one : S.fromLeftInv 1 = 1 :=
@@ -117,7 +117,7 @@ theorem leftInv_le_isUnit : S.leftInv ≤ IsUnit.submonoid M := fun x ⟨y, hx�
 @[to_additive]
 theorem fromLeftInv_eq_iff (a : S.leftInv) (b : M) :
     (S.fromLeftInv a : M) = b ↔ (a : M) * b = 1 := by
-  rw [← IsUnit.mul_right_inj (leftInv_le_isUnit _ a.prop), S.mul_fromLeftInv, eq_comm]
+  rw [← IsUnit.mul_right_inj (leftInv_le_isUnit _ a.property), S.mul_fromLeftInv, eq_comm]
 
 /-- The `MonoidHom` from `S.leftInv` to `S` sending an element to its right inverse in `S`. -/
 @[to_additive (attr := simps) /-- The `AddMonoidHom` from `S.leftNeg` to `S` sending an element to
@@ -187,7 +187,7 @@ open scoped Pointwise
 theorem leftInv_eq_inv : S.leftInv = S⁻¹ :=
   Submonoid.ext fun _ ↦
     ⟨fun h ↦ Submonoid.mem_inv.mpr ((inv_eq_of_mul_eq_one_right h.choose_spec).symm ▸
-      h.choose.prop),
+      h.choose.property),
       fun h ↦ ⟨⟨_, h⟩, mul_inv_cancel _⟩⟩
 
 @[to_additive (attr := simp)]

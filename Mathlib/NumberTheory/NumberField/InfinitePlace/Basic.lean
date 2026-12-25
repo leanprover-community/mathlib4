@@ -67,7 +67,7 @@ def IsInfinitePlace (w : AbsoluteValue K ℝ) : Prop :=
   ∃ φ : K →+* ℂ, place φ = w
 
 lemma InfinitePlace.isInfinitePlace (v : InfinitePlace K) : IsInfinitePlace v.val := by
-  simp [IsInfinitePlace, v.prop]
+  simp [IsInfinitePlace, v.property]
 
 lemma isInfinitePlace_iff (v : AbsoluteValue K ℝ) :
     IsInfinitePlace v ↔ ∃ w : InfinitePlace K, w.val = v :=
@@ -350,10 +350,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def mkReal :
     { φ : K →+* ℂ // ComplexEmbedding.IsReal φ } ≃ { w : InfinitePlace K // IsReal w } := by
   refine (Equiv.ofBijective (fun φ => ⟨mk φ, ?_⟩) ⟨fun φ ψ h => ?_, fun w => ?_⟩)
-  · exact ⟨φ, φ.prop, rfl⟩
-  · rwa [Subtype.mk.injEq, mk_eq_iff, ComplexEmbedding.isReal_iff.mp φ.prop, or_self,
+  · exact ⟨φ, φ.property, rfl⟩
+  · rwa [Subtype.mk.injEq, mk_eq_iff, ComplexEmbedding.isReal_iff.mp φ.property, or_self,
       ← Subtype.ext_iff] at h
-  · exact ⟨⟨embedding w, isReal_iff.mp w.prop⟩, by simp⟩
+  · exact ⟨⟨embedding w, isReal_iff.mp w.property⟩, by simp⟩
 
 /-- The map from nonreal embeddings to complex infinite places -/
 noncomputable def mkComplex :

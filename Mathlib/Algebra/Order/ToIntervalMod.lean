@@ -772,7 +772,7 @@ def QuotientAddGroup.equivIcoMod (a : α) : α ⧸ AddSubgroup.zmultiples p ≃ 
   toFun b :=
     ⟨(toIcoMod_periodic hp a).lift b, QuotientAddGroup.induction_on b <| toIcoMod_mem_Ico hp a⟩
   invFun := (↑)
-  right_inv b := Subtype.ext <| (toIcoMod_eq_self hp).mpr b.prop
+  right_inv b := Subtype.ext <| (toIcoMod_eq_self hp).mpr b.property
   left_inv b := by
     induction b using QuotientAddGroup.induction_on
     dsimp
@@ -795,7 +795,7 @@ def QuotientAddGroup.equivIocMod (a : α) : α ⧸ AddSubgroup.zmultiples p ≃ 
   toFun b :=
     ⟨(toIocMod_periodic hp a).lift b, QuotientAddGroup.induction_on b <| toIocMod_mem_Ioc hp a⟩
   invFun := (↑)
-  right_inv b := Subtype.ext <| (toIocMod_eq_self hp).mpr b.prop
+  right_inv b := Subtype.ext <| (toIocMod_eq_self hp).mpr b.property
   left_inv b := by
     induction b using QuotientAddGroup.induction_on
     dsimp

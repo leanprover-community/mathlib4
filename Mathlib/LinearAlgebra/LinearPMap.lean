@@ -171,14 +171,14 @@ noncomputable def mkSpanSingleton' (x : E) (y : F) (H : ∀ c : R, c • x = 0 �
       rw [← sub_eq_zero, ← sub_smul] at h ⊢
       rw [← RingHom.map_sub]
       exact H _ h
-    { toFun z := σ (Classical.choose (mem_span_singleton.1 z.prop)) • y
+    { toFun z := σ (Classical.choose (mem_span_singleton.1 z.property)) • y
       map_add' y' z' := by
         rw [← add_smul, ← RingHom.map_add, H]
-        have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.prop)
+        have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.property)
         simp only [add_smul, this, ← coe_add]
       map_smul' c z := by
         rw [smul_smul, ← RingHom.map_mul, H]
-        have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.prop)
+        have (w : R ∙ x) := Classical.choose_spec (mem_span_singleton.1 w.property)
         simp only [mul_smul, this]
         apply coe_smul }
 
@@ -315,7 +315,7 @@ private theorem sup_aux (f g : E →ₛₗ.[σ] F)
     ∃ fg : ↥(f.domain ⊔ g.domain) →ₛₗ[σ] F,
       ∀ (x : f.domain) (y : g.domain) (z : ↥(f.domain ⊔ g.domain)),
         (x : E) + y = ↑z → fg z = f x + g y := by
-  choose x hx y hy hxy using fun z : ↥(f.domain ⊔ g.domain) => mem_sup.1 z.prop
+  choose x hx y hy hxy using fun z : ↥(f.domain ⊔ g.domain) => mem_sup.1 z.property
   set fg := fun z => f ⟨x z, hx z⟩ + g ⟨y z, hy z⟩
   have fg_eq : ∀ (x' : f.domain) (y' : g.domain) (z' : ↥(f.domain ⊔ g.domain))
       (_H : (x' : E) + y' = z'), fg z' = f x' + g y' := by
@@ -481,7 +481,7 @@ instance instAdd : Add (E →ₛₗ.[σ] F) :=
 theorem add_domain (f g : E →ₛₗ.[σ] F) : (f + g).domain = f.domain ⊓ g.domain := rfl
 
 protected theorem add_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
-    (f + g) x = f ⟨x, x.prop.1⟩ + g ⟨x, x.prop.2⟩ := rfl
+    (f + g) x = f ⟨x, x.property.1⟩ + g ⟨x, x.property.2⟩ := rfl
 
 instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
@@ -551,7 +551,7 @@ instance instSub : Sub (E →ₛₗ.[σ] F) :=
 theorem sub_domain (f g : E →ₛₗ.[σ] F) : (f - g).domain = f.domain ⊓ g.domain := rfl
 
 protected theorem sub_apply (f g : E →ₛₗ.[σ] F) (x : (f.domain ⊓ g.domain : Submodule R E)) :
-    (f - g) x = f ⟨x, x.prop.1⟩ - g ⟨x, x.prop.2⟩ := rfl
+    (f - g) x = f ⟨x, x.property.1⟩ - g ⟨x, x.property.2⟩ := rfl
 
 instance instSubtractionCommMonoid : SubtractionCommMonoid (E →ₛₗ.[σ] F) where
   add_comm := add_comm

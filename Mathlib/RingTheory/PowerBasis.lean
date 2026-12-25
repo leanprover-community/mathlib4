@@ -316,7 +316,7 @@ noncomputable def liftEquiv (pb : PowerBasis A S) :
   toFun f := ⟨f pb.gen, by rw [aeval_algHom_apply, minpoly.aeval, map_zero]⟩
   invFun y := pb.lift y y.property
   left_inv _ := pb.algHom_ext <| lift_gen _ _ _
-  right_inv y := Subtype.ext <| lift_gen _ _ y.prop
+  right_inv y := Subtype.ext <| lift_gen _ _ y.property
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/

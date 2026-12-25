@@ -202,10 +202,10 @@ theorem toLp_coeFn (f : Lp E p μ) (hf : MemLp f p μ) : hf.toLp f = f := by
   simp [MemLp.toLp]
 
 theorem inhmgELpNorm_lt_top (f : Lp E p μ) : inhmgELpNorm f p μ < ∞ :=
-  f.prop
+  f.property
 
 theorem eLpNorm_lt_top (f : Lp E p μ) : eLpNorm f p μ < ∞ :=
-  MemLp.eLpNorm_lt_top f.prop
+  MemLp.eLpNorm_lt_top f.property
 
 @[aesop (rule_sets := [finiteness]) safe apply]
 theorem inhmgELpNorm_ne_top (f : Lp E p μ) : inhmgELpNorm f p μ ≠ ∞ :=
@@ -224,7 +224,7 @@ protected theorem aestronglyMeasurable (f : Lp E p μ) : AEStronglyMeasurable f 
   f.val.aestronglyMeasurable
 
 protected theorem memLp (f : Lp E p μ) : MemLp f p μ :=
-  f.prop
+  f.property
 
 variable (E p μ)
 

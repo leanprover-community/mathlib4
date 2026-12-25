@@ -529,7 +529,7 @@ theorem prod_extend_one_of_injective [Fintype ι] {t : Finset κ} {f : ι → κ
 /-- Also see `Finset.prod_ite_mem_eq` -/
 @[to_additive /-- Also see `Finset.sum_ite_mem_eq` -/]
 theorem prod_eq_prod_extend (f : s → M) : ∏ x, f x = ∏ x ∈ s, Subtype.val.extend f 1 x :=
-  (prod_extend_one_of_injective _ Subtype.val_injective fun i ↦ i.prop).symm
+  (prod_extend_one_of_injective _ Subtype.val_injective fun i ↦ i.property).symm
 
 @[to_additive]
 theorem prod_bij_ne_one {s : Finset ι} {t : Finset κ} {f : ι → M} {g : κ → M}

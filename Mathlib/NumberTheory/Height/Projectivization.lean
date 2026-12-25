@@ -31,7 +31,7 @@ private lemma mulHeight_aux (a b : { v : ι → K // v ≠ 0 }) (t : K) (h : a.v
     mulHeight a.val = mulHeight b.val :=
   have ht : t ≠ 0 := by
     contrapose! h
-    simpa [h] using a.prop
+    simpa [h] using a.property
   h ▸ mulHeight_smul_eq_mulHeight _ ht
 
 private lemma logHeight_aux (a b : { v : ι → K // v ≠ 0 }) (t : K) (h : a.val = t • b.val) :

@@ -972,28 +972,28 @@ theorem map_subtype_embedding_Icc (hp : ∀ ⦃a b x⦄, a ≤ x → x ≤ b →
   rw [subtype_Icc_eq]
   refine Finset.subtype_map_of_mem fun x hx => ?_
   rw [mem_Icc] at hx
-  exact hp hx.1 hx.2 a.prop b.prop
+  exact hp hx.1 hx.2 a.property b.property
 
 theorem map_subtype_embedding_Ico (hp : ∀ ⦃a b x⦄, a ≤ x → x ≤ b → p a → p b → p x) :
     (Ico a b).map (Embedding.subtype p) = (Ico a b : Finset α) := by
   rw [subtype_Ico_eq]
   refine Finset.subtype_map_of_mem fun x hx => ?_
   rw [mem_Ico] at hx
-  exact hp hx.1 hx.2.le a.prop b.prop
+  exact hp hx.1 hx.2.le a.property b.property
 
 theorem map_subtype_embedding_Ioc (hp : ∀ ⦃a b x⦄, a ≤ x → x ≤ b → p a → p b → p x) :
     (Ioc a b).map (Embedding.subtype p) = (Ioc a b : Finset α) := by
   rw [subtype_Ioc_eq]
   refine Finset.subtype_map_of_mem fun x hx => ?_
   rw [mem_Ioc] at hx
-  exact hp hx.1.le hx.2 a.prop b.prop
+  exact hp hx.1.le hx.2 a.property b.property
 
 theorem map_subtype_embedding_Ioo (hp : ∀ ⦃a b x⦄, a ≤ x → x ≤ b → p a → p b → p x) :
     (Ioo a b).map (Embedding.subtype p) = (Ioo a b : Finset α) := by
   rw [subtype_Ioo_eq]
   refine Finset.subtype_map_of_mem fun x hx => ?_
   rw [mem_Ioo] at hx
-  exact hp hx.1.le hx.2.le a.prop b.prop
+  exact hp hx.1.le hx.2.le a.property b.property
 
 end LocallyFiniteOrder
 
@@ -1013,13 +1013,13 @@ theorem subtype_Ioi_eq : Ioi a = (Ioi (a : α)).subtype p :=
 theorem map_subtype_embedding_Ici (hp : ∀ ⦃a x⦄, a ≤ x → p a → p x) :
     (Ici a).map (Embedding.subtype p) = (Ici a : Finset α) := by
   rw [subtype_Ici_eq]
-  exact Finset.subtype_map_of_mem fun x hx => hp (mem_Ici.1 hx) a.prop
+  exact Finset.subtype_map_of_mem fun x hx => hp (mem_Ici.1 hx) a.property
 
 @[to_dual]
 theorem map_subtype_embedding_Ioi (hp : ∀ ⦃a x⦄, a ≤ x → p a → p x) :
     (Ioi a).map (Embedding.subtype p) = (Ioi a : Finset α) := by
   rw [subtype_Ioi_eq]
-  exact Finset.subtype_map_of_mem fun x hx => hp (mem_Ioi.1 hx).le a.prop
+  exact Finset.subtype_map_of_mem fun x hx => hp (mem_Ioi.1 hx).le a.property
 
 end LocallyFiniteOrderTop
 

@@ -76,7 +76,7 @@ theorem isNoetherianRing_of_away : IsNoetherianRing R := by
     exact monotone_stabilizes_iff_noetherian.mpr (hN s) f
   let N := Finset.sup S minN
   use N
-  have hN : ∀ s : S, minN s ≤ N := fun s => Finset.le_sup s.prop
+  have hN : ∀ s : S, minN s ≤ N := fun s => Finset.le_sup s.property
   intro n hn
   rw [IsLocalization.ideal_eq_iInf_under_map_away hS (I N),
       IsLocalization.ideal_eq_iInf_under_map_away hS (I n),
@@ -99,13 +99,13 @@ theorem isLocallyNoetherian_of_affine_cover {ι} {S : ι → X.affineOpens}
   refine ⟨fun U => ?_⟩
   induction U using of_affine_open_cover S hS with
   | basicOpen U f hN =>
-    have := U.prop.isLocalization_basicOpen f
+    have := U.property.isLocalization_basicOpen f
     exact IsLocalization.isNoetherianRing (.powers f) Γ(X, X.basicOpen f) hN
   | openCover U s _ hN =>
     apply isNoetherianRing_of_away s ‹_›
     intro ⟨f, hf⟩
     have : IsNoetherianRing Γ(X, X.basicOpen f) := hN ⟨f, hf⟩
-    have := U.prop.isLocalization_basicOpen f
+    have := U.property.isLocalization_basicOpen f
     have hEq := IsLocalization.algEquiv (.powers f) (Localization.Away f) Γ(X, X.basicOpen f)
     exact isNoetherianRing_of_ringEquiv Γ(X, X.basicOpen f) hEq.symm.toRingEquiv
   | hU => exact hS' _

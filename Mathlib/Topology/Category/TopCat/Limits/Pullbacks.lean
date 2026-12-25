@@ -153,7 +153,7 @@ def pullbackHomeoPreimage
     intro x
     ext <;> dsimp
     apply hg.injective
-    convert x.prop
+    convert x.property
     exact Exists.choose_spec (p := fun y ↦ g y = f (↑x : X × Y).1) _
   continuous_toFun := by fun_prop
   continuous_invFun := by

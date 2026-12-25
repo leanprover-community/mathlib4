@@ -125,16 +125,17 @@ variable [hA : IsGaloisGroup G A B] [FaithfulSMul A B]
 noncomputable def ringEquivFixedPoints :
     A ≃+* FixedPoints.subsemiring B G where
   toFun x := ⟨algebraMap A B x, fun _ ↦ by rw [smul_algebraMap]⟩
-  invFun x := (hA.isInvariant.isInvariant x x.prop).choose
+  invFun x := (hA.isInvariant.isInvariant x x.property).choose
   map_mul' _ _ := by simp [Subtype.ext_iff]
   map_add' _ _ := by simp [Subtype.ext_iff]
   left_inv _ := by simp
-  right_inv x := by simpa [Subtype.ext_iff] using (hA.isInvariant.isInvariant x x.prop).choose_spec
+  right_inv x := by
+    simpa [Subtype.ext_iff] using (hA.isInvariant.isInvariant x x.property).choose_spec
 
 @[simp]
 theorem algebraMap_ringEquivFixedPoints_symm_apply (x : FixedPoints.subsemiring B G) :
     algebraMap A B ((ringEquivFixedPoints G A B).symm x) = x :=
- (hA.isInvariant.isInvariant x x.prop).choose_spec
+ (hA.isInvariant.isInvariant x x.property).choose_spec
 
 variable [CommSemiring A'] [Algebra A' B] [FaithfulSMul A' B] [hA' : IsGaloisGroup G A' B]
 

@@ -148,19 +148,19 @@ set_option backward.isDefEq.respectTransparency false in
 and the set of prime powers given by `(p, k) ↦ p^(k+1)`. -/
 def Nat.Primes.prodNatEquiv : Nat.Primes × ℕ ≃ {n : ℕ // IsPrimePow n} where
   toFun pk :=
-    ⟨pk.1 ^ (pk.2 + 1), ⟨pk.1, pk.2 + 1, prime_iff.mp pk.1.prop, pk.2.add_one_pos, rfl⟩⟩
+    ⟨pk.1 ^ (pk.2 + 1), ⟨pk.1, pk.2 + 1, prime_iff.mp pk.1.property, pk.2.add_one_pos, rfl⟩⟩
   invFun n :=
-    (⟨n.val.minFac, minFac_prime n.prop.ne_one⟩, n.val.factorization n.val.minFac - 1)
-  left_inv := fun (p, k) ↦ by simp [p.prop.pow_minFac k.add_one_ne_zero, p.prop]
+    (⟨n.val.minFac, minFac_prime n.property.ne_one⟩, n.val.factorization n.val.minFac - 1)
+  left_inv := fun (p, k) ↦ by simp [p.property.pow_minFac k.add_one_ne_zero, p.property]
   right_inv n := by
     ext1
     dsimp only
-    rw [sub_one_add_one (Nat.factorization_minFac_ne_zero n.prop.one_lt),
-      n.prop.minFac_pow_factorization_eq]
+    rw [sub_one_add_one (Nat.factorization_minFac_ne_zero n.property.one_lt),
+      n.property.minFac_pow_factorization_eq]
 
 @[simp]
 lemma Nat.Primes.prodNatEquiv_apply (p : Nat.Primes) (k : ℕ) :
-    prodNatEquiv (p, k) = ⟨p ^ (k + 1), p, k + 1, prime_iff.mp p.prop, k.add_one_pos, rfl⟩ := by
+    prodNatEquiv (p, k) = ⟨p ^ (k + 1), p, k + 1, prime_iff.mp p.property, k.add_one_pos, rfl⟩ := by
   rfl
 
 @[simp]

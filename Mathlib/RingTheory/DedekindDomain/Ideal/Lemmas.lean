@@ -636,7 +636,7 @@ theorem idealFactorsFunOfQuotHom_id :
       simp only [idealFactorsFunOfQuotHom, map_id,
         comap_map_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective,
         ← RingHom.ker_eq_comap_bot (Ideal.Quotient.mk J), mk_ker, OrderHom.coe_mk,
-        sup_eq_left.mpr (dvd_iff_le.mp X.prop), Subtype.coe_eta, OrderHom.id_coe, id])
+        sup_eq_left.mpr (dvd_iff_le.mp X.property), Subtype.coe_eta, OrderHom.id_coe, id])
 
 variable {B : Type*} [CommRing B] [IsDedekindDomain B] {L : Ideal B}
 
@@ -695,14 +695,14 @@ isomorphism `f : R/I ≅ A/J`. -/
 def normalizedFactorsEquivOfQuotEquiv (hI : I ≠ ⊥) (hJ : J ≠ ⊥) :
     { L : Ideal R | L ∈ normalizedFactors I } ≃ { M : Ideal A | M ∈ normalizedFactors J } where
   toFun j :=
-    ⟨idealFactorsEquivOfQuotEquiv f ⟨↑j, dvd_of_mem_normalizedFactors j.prop⟩,
-      idealFactorsEquivOfQuotEquiv_mem_normalizedFactors_of_mem_normalizedFactors f hJ j.prop⟩
+    ⟨idealFactorsEquivOfQuotEquiv f ⟨↑j, dvd_of_mem_normalizedFactors j.property⟩,
+      idealFactorsEquivOfQuotEquiv_mem_normalizedFactors_of_mem_normalizedFactors f hJ j.property⟩
   invFun j :=
-    ⟨(idealFactorsEquivOfQuotEquiv f).symm ⟨↑j, dvd_of_mem_normalizedFactors j.prop⟩, by
+    ⟨(idealFactorsEquivOfQuotEquiv f).symm ⟨↑j, dvd_of_mem_normalizedFactors j.property⟩, by
       rw [idealFactorsEquivOfQuotEquiv_symm]
       exact
         idealFactorsEquivOfQuotEquiv_mem_normalizedFactors_of_mem_normalizedFactors f.symm hI
-          j.prop⟩
+          j.property⟩
   left_inv := fun ⟨j, hj⟩ => by simp
   right_inv := fun ⟨j, hj⟩ => by simp
 
@@ -872,7 +872,7 @@ where `P i` ranges over the prime factors of `I` and `e i` over the multipliciti
 def quotientEquivPiFactors {I : Ideal R} (hI : I ≠ ⊥) :
     R ⧸ I ≃+* ∀ P : (factors I).toFinset, R ⧸ (P : Ideal R) ^ (Multiset.count ↑P (factors I)) :=
   quotientEquivPiOfProdEq _ _ _
-    (fun P : (factors I).toFinset => prime_of_factor _ (Multiset.mem_toFinset.mp P.prop))
+    (fun P : (factors I).toFinset => prime_of_factor _ (Multiset.mem_toFinset.mp P.property))
     (fun _ _ hij => Subtype.coe_injective.ne hij)
     (calc
       (∏ P : (factors I).toFinset, (P : Ideal R) ^ (factors I).count (P : Ideal R)) =
@@ -996,7 +996,7 @@ noncomputable def normalizedFactorsEquivSpanNormalizedFactors {r : R} (hr : r �
       { I : Ideal R | I ∈ normalizedFactors (span ({r} : Set R)) } := by
   refine Equiv.ofBijective ?_ ?_
   · exact fun d =>
-      ⟨span {↑d}, singleton_span_mem_normalizedFactors_of_mem_normalizedFactors d.prop⟩
+      ⟨span {↑d}, singleton_span_mem_normalizedFactors_of_mem_normalizedFactors d.property⟩
   · refine ⟨?_, ?_⟩
     · rintro ⟨a, ha⟩ ⟨b, hb⟩ h
       rw [Subtype.mk_eq_mk, span_singleton_eq_span_singleton, Subtype.coe_mk,

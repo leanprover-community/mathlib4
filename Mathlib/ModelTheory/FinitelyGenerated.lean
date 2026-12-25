@@ -315,11 +315,11 @@ theorem Substructure.cg_iff_structure_cg (S : L.Substructure M) : S.CG ↔ Struc
 theorem Substructure.countable_fg_substructures_of_countable [Countable M] :
     Countable { S : L.Substructure M // S.FG } := by
   let g : { S : L.Substructure M // S.FG } → Finset M :=
-    fun S ↦ Exists.choose S.prop
+    fun S ↦ Exists.choose S.property
   have g_inj : Function.Injective g := by
     intro S S' h
     apply Subtype.ext
-    rw [(Exists.choose_spec S.prop).symm, (Exists.choose_spec S'.prop).symm]
+    rw [(Exists.choose_spec S.property).symm, (Exists.choose_spec S'.property).symm]
     congrm closure L $h
   exact Function.Embedding.countable ⟨g, g_inj⟩
 

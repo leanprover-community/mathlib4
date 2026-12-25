@@ -281,7 +281,7 @@ theorem closure_induction_left
   | one => exact one
   | of_mul x y ih =>
     simp only [map_mul, FreeMonoid.lift_eval_of]
-    refine mul_left _ x.prop (FreeMonoid.lift Subtype.val y) _ (ih ?_)
+    refine mul_left _ x.property (FreeMonoid.lift Subtype.val y) _ (ih ?_)
     simp only [closure_eq_mrange, mem_mrange, exists_apply_eq_apply]
 
 @[to_additive (attr := elab_as_elim)]
@@ -395,11 +395,11 @@ theorem pow_apply (n : M) (m : ℕ) : Submonoid.pow n m = ⟨n ^ m, m, rfl⟩ :=
 
 /-- Logarithms from powers to natural numbers. -/
 def log [DecidableEq M] {n : M} (p : powers n) : ℕ :=
-  Nat.find <| (mem_powers_iff p.val n).mp p.prop
+  Nat.find <| (mem_powers_iff p.val n).mp p.property
 
 @[simp]
 theorem pow_log_eq_self [DecidableEq M] {n : M} (p : powers n) : pow n (log p) = p :=
-  Subtype.ext <| Nat.find_spec p.prop
+  Subtype.ext <| Nat.find_spec p.property
 
 theorem pow_right_injective_iff_pow_injective {n : M} :
     (Function.Injective fun m : ℕ => n ^ m) ↔ Function.Injective (pow n) :=

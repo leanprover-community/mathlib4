@@ -46,13 +46,13 @@ noncomputable def reorderRestrictProd (S : Set ι) (s : Set (Π j, α j))
 @[simp]
 lemma reorderRestrictProd_of_mem (p : Sᶜ.domRestrict '' s × (Π i : S, α i)) (j : S) :
     reorderRestrictProd S s p j = (p.2 : Π j : ↑(S : Set ι), α j) j := by
-  have hj : ↑j ∈ S := j.prop
+  have hj : ↑j ∈ S := j.property
   simp [reorderRestrictProd, hj]
 
 @[simp]
 lemma reorderRestrictProd_of_compl (p : Sᶜ.domRestrict '' s × (Π i : S, α i)) (j : (Sᶜ : Set ι)) :
     reorderRestrictProd S s p j = (p.1 : Π j : ↑(Sᶜ : Set ι), α j) j := by
-  have hj : ↑j ∉ S := j.prop
+  have hj : ↑j ∉ S := j.property
   simp [reorderRestrictProd, hj]
 
 @[simp]

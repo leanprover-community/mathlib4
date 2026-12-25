@@ -898,7 +898,7 @@ def ofLeftInverseS {g : S → R} {f : R →+* S} (h : Function.LeftInverse g f) 
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <| by
-        let ⟨x', hx'⟩ := RingHom.mem_rangeS.mp x.prop
+        let ⟨x', hx'⟩ := RingHom.mem_rangeS.mp x.property
         simp [← hx', h x'] }
 
 @[simp]

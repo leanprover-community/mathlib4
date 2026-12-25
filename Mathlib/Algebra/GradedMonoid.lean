@@ -508,7 +508,7 @@ theorem SetLike.mul_mem_graded {S : Type*} [SetLike S R] [Mul R] [Add ι] {A : �
 
 instance SetLike.gMul {S : Type*} [SetLike S R] [Mul R] [Add ι] (A : ι → S)
     [SetLike.GradedMul A] : GradedMonoid.GMul fun i => A i where
-  mul := fun a b => ⟨(a * b : R), SetLike.mul_mem_graded a.prop b.prop⟩
+  mul := fun a b => ⟨(a * b : R), SetLike.mul_mem_graded a.property b.property⟩
 
 @[simp]
 theorem SetLike.coe_gMul {S : Type*} [SetLike S R] [Mul R] [Add ι] (A : ι → S)
@@ -590,7 +590,7 @@ instance SetLike.gMonoid {S : Type*} [SetLike S R] [Monoid R] [AddMonoid ι] (A 
   mul_one := fun ⟨_, _, _⟩ => Sigma.subtype_ext (add_zero _) (mul_one _)
   mul_assoc := fun ⟨_, _, _⟩ ⟨_, _, _⟩ ⟨_, _, _⟩ =>
     Sigma.subtype_ext (add_assoc _ _ _) (mul_assoc _ _ _)
-  gnpow := fun n _ a => ⟨(a:R)^n, SetLike.pow_mem_graded n a.prop⟩
+  gnpow := fun n _ a => ⟨(a:R)^n, SetLike.pow_mem_graded n a.property⟩
   gnpow_zero' := fun _ => Sigma.subtype_ext (zero_nsmul _) (pow_zero _)
   gnpow_succ' := fun _ _ => Sigma.subtype_ext (succ_nsmul _ _) (pow_succ _ _)
 
@@ -628,7 +628,7 @@ theorem SetLike.list_dProd_eq (A : ι → S) [SetLike.GradedMonoid A] (fι : α 
     (@List.dProd _ _ (fun i => ↥(A i)) _ _ l fι fA) =
       ⟨List.prod (l.map fun a => fA a),
         (l.dProdIndex_eq_map_sum fι).symm ▸
-          list_prod_map_mem_graded l _ _ fun i _ => (fA i).prop⟩ :=
+          list_prod_map_mem_graded l _ _ fun i _ => (fA i).property⟩ :=
   Subtype.ext <| SetLike.coe_list_dProd _ _ _ _
 
 end DProd
@@ -646,7 +646,7 @@ def SetLike.IsHomogeneousElem (A : ι → S) (a : R) : Prop :=
 @[simp]
 theorem SetLike.isHomogeneousElem_coe {A : ι → S} {i} (x : A i) :
     SetLike.IsHomogeneousElem A (x : R) :=
-  ⟨i, x.prop⟩
+  ⟨i, x.property⟩
 
 theorem SetLike.isHomogeneousElem_one [Zero ι] [One R] (A : ι → S) [SetLike.GradedOne A] :
     SetLike.IsHomogeneousElem A (1 : R) :=

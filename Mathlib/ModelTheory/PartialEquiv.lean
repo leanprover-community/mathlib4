@@ -386,7 +386,7 @@ theorem countable_self_fgequiv_of_countable [Countable M] :
     Countable (L.FGEquiv M M) := by
   let g : L.FGEquiv M M →
       Σ U : { S : L.Substructure M // S.FG }, U.val →[L] M :=
-    fun f ↦ ⟨⟨f.val.dom, f.prop⟩, (subtype _).toHom.comp f.val.toEquiv.toHom⟩
+    fun f ↦ ⟨⟨f.val.dom, f.property⟩, (subtype _).toHom.comp f.val.toEquiv.toHom⟩
   have g_inj : Function.Injective g := by
     intro f f' h
     ext
@@ -396,7 +396,7 @@ theorem countable_self_fgequiv_of_countable [Countable M] :
     simp only [g, Sigma.mk.inj_iff, heq_eq_eq, true_and] at h
     exact fun x hx ↦ congr_fun (congr_arg (↑) h) ⟨x, hx⟩
   have : ∀ U : { S : L.Substructure M // S.FG }, Structure.FG L U.val :=
-    fun U ↦ (U.val.fg_iff_structure_fg.1 U.prop)
+    fun U ↦ (U.val.fg_iff_structure_fg.1 U.property)
   exact Function.Embedding.countable ⟨g, g_inj⟩
 
 instance inhabited_self_FGEquiv : Inhabited (L.FGEquiv M M) :=

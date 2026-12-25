@@ -486,7 +486,7 @@ def nonsingularPointEquivSubtype {p : W'.Point → Prop} (p0 : p .zero) : {P : W
   toFun
     | ⟨.zero, _⟩ => none
     | ⟨.some _ _ h, ph⟩ => .some ⟨⟨_, _⟩, h, ph⟩
-  invFun P := P.casesOn ⟨.zero, p0⟩ fun xy => ⟨.some _ _ xy.prop.choose, xy.prop.choose_spec⟩
+  invFun P := P.casesOn ⟨.zero, p0⟩ fun xy ↦ ⟨.some _ _ xy.property.choose, xy.property.choose_spec⟩
   left_inv := by rintro (_ | _) <;> rfl
   right_inv := by rintro (_ | _) <;> rfl
 

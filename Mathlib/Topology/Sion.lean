@@ -115,7 +115,7 @@ theorem isClosed_sublevelLeft [TopologicalSpace E]
     (hfy : ∀ y ∈ Y, LowerSemicontinuousOn (fun x : E => f x y) X)
     (b : β) (y : Y) :
     IsClosed (sublevelLeft X f b y) := by
-  specialize hfy y.val y.prop
+  specialize hfy y.val y.property
   rw [← lowerSemicontinuous_restrict_iff, lowerSemicontinuous_iff_isClosed_preimage] at hfy
   exact hfy b
 
@@ -126,7 +126,7 @@ theorem isPreconnected_sublevelLeft [TopologicalSpace E]
     (hfy' : ∀ y ∈ Y, QuasiconvexOn ℝ X (fun x ↦ f x y))
     (b : β) (y : Y) :
     IsPreconnected (sublevelLeft X f b y) :=
-  (hfy' y.val y.prop).isPreconnected_preimage_subtype
+  (hfy' y.val y.property).isPreconnected_preimage_subtype
 
 /-- From the quasi-concavity of `f (x, ·)`, deduce an inclusion of `sublevelLeft` sets -/
 theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
@@ -136,7 +136,7 @@ theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
     simp only [Set.mem_union, mem_sublevelLeft_iff, ← inf_le_iff]
     specialize hfx' x x.property (f x y ⊓ f x y')
     rw [convex_iff_segment_subset] at hfx'
-    specialize hfx' ⟨y.prop, inf_le_left⟩ ⟨y'.prop, inf_le_right⟩ z.prop
+    specialize hfx' ⟨y.property, inf_le_left⟩ ⟨y'.property, inf_le_right⟩ z.property
     exact le_trans hfx'.2 hx
 
 /--
@@ -160,7 +160,7 @@ theorem sublevelLeft_subset_or [TopologicalSpace E] [AddCommGroup E]
     sublevelLeft X f b z ⊆ sublevelLeft X f b y ∨
       sublevelLeft X f b z ⊆ sublevelLeft X f b y' := by
   apply isPreconnected_iff_subset_of_disjoint_closed.mp
-    (isPreconnected_sublevelLeft hfy' b ⟨z, cY.segment_subset y.prop y'.prop z.prop⟩)
+    (isPreconnected_sublevelLeft hfy' b ⟨z, cY.segment_subset y.property y'.property z.property⟩)
     _ _ (isClosed_sublevelLeft hfy b y) (isClosed_sublevelLeft hfy b y')
     (sublevelLeft_subset_union hfx' b y y' z)
   simp [(disjoint_sublevelLeft ha hb).inter_eq]
@@ -211,7 +211,7 @@ theorem isClosed_setOfPred_sublevelLeft_subset
        hence `x ∈ sublevelLeft t' y ∩ sublevelLeft t' y' = ∅`, a contradiction. -/
     apply (sublevelLeft_subset_or hfx' hfy hfy' cY a b' y y' ha hb' z').resolve_right
     intro hz'2
-    have hz'Y : (z' : F) ∈ Y := (convex_iff_segment_subset.mp cY) y.prop y'.prop z'.prop
+    have hz'Y : (z' : F) ∈ Y := (convex_iff_segment_subset.mp cY) y.property y'.property z'.property
     apply (nonempty_sublevelLeft ne_X kX hfy ⟨z', hz'Y⟩ hb).not_subset_empty
     rw [← (disjoint_sublevelLeft ha hb').inter_eq]
     apply subset_inter hz'
@@ -222,9 +222,10 @@ theorem isClosed_setOfPred_sublevelLeft_subset
      hence `x ∈ sublevelLeft X f b' (z n)` for `n` large enough. -/
   -- The first step is to rewrite `hfy` (lower semicontinuity of `f (⬝, y)`) into an `∀ᶠ`-form
   simp_rw [upperSemicontinuousOn_iff, upperSemicontinuousWithinAt_iff] at hfx
-  specialize hfx x.val x.prop z (cY.segment_subset y.prop y'.prop z.prop) b' (hx.trans_lt hbb')
+  specialize hfx x.val x.property z (cY.segment_subset y.property y'.property z.property) b'
+    (hx.trans_lt hbb')
   -- We rewrite the assumption that `z` is a cluster point of `J` into an `∃ᶠ`-form
-  rw [clusterPt_principal_subtype_iff_frequently (cY.segment_subset y.prop y'.prop)] at hz
+  rw [clusterPt_principal_subtype_iff_frequently (cY.segment_subset y.property y'.property)] at hz
   suffices ∀ᶠ z' : F in nhdsWithin z Y,
     (∃ hz' : z' ∈ segment ℝ y.val y'.val,
       (⟨z', hz'⟩ : segment ℝ y.val y'.val) ∈ setOfPred_sublevelLeft_subset X Y f b b' y y') →
@@ -260,7 +261,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
       z ∈ J2 ↔ sublevelLeft X f t z ⊆ sublevelLeft X f t' y2 := by
     simp [J2, setOfPred_sublevelLeft_subset, φ, Homeomorph.setCongr]
   have h_mem_Y (z : segment ℝ (y1 : F) y2) : (z : F) ∈ Y :=
-    cY.segment_subset y1.property y2.property z.prop
+    cY.segment_subset y1.property y2.property z.property
   have hJ1J2 : J1 ∩ J2 = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
     simp only [mem_inter_iff, mem_J1_iff, mem_J2_iff]

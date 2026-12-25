@@ -1082,7 +1082,7 @@ noncomputable def ofSurjective (f : α ↪o β) (hf : Function.Surjective f) : �
 noncomputable def equivEmbeddingSurjective :
     α ≃o β ≃ { f : α ↪o β // Function.Surjective f } where
   toFun f := ⟨f, f.surjective⟩
-  invFun f := ofSurjective f f.prop
+  invFun f := ofSurjective f f.property
   left_inv _ := by ext; rfl
   right_inv _ := rfl
 

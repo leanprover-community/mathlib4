@@ -532,7 +532,7 @@ def ofLeftInverse' {g : B → A} {f : A →⋆ₙₐ[R] B} (h : Function.LeftInv
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := (NonUnitalStarAlgHom.mem_range f).mp x.prop
+        let ⟨x', hx'⟩ := (NonUnitalStarAlgHom.mem_range f).mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 @[simp]

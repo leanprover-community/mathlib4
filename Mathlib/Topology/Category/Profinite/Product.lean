@@ -64,7 +64,7 @@ def map (h : ∀ i, J i → K i) : C(obj C K, obj C J) :=
 theorem surjective_πApp :
     Function.Surjective (πApp C J) := by
   intro x
-  obtain ⟨y, hy⟩ := x.prop
+  obtain ⟨y, hy⟩ := x.property
   exact ⟨⟨y, hy.1⟩, Subtype.ext hy.2⟩
 
 @[deprecated (since := "2026-12-21")]
@@ -136,7 +136,7 @@ instance isIso_indexCone_lift :
           intro J K h x hx
           simp only [Set.mem_preimage] at hx ⊢
           rw [← map_comp_πApp C h, Function.comp_apply,
-            hx, ← a.prop (homOfLE h).op]
+            hx, ← a.property (homOfLE h).op]
           rfl
         obtain ⟨x, hx⟩ :
             Set.Nonempty (⋂ (J : Finset ι), πApp C (· ∈ J) ⁻¹' {a.val (op J)}) :=

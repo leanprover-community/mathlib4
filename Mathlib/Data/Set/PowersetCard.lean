@@ -54,11 +54,11 @@ theorem coe_coe {s : powersetCard α n} :
 theorem mem_coe_iff {s : Set.powersetCard α n} {a : α} : a ∈ (s : Finset α) ↔ a ∈ s := .rfl
 
 @[simp]
-theorem card_eq (s : Set.powersetCard α n) : (s : Finset α).card = n := s.prop
+theorem card_eq (s : Set.powersetCard α n) : (s : Finset α).card = n := s.property
 
 @[simp]
 theorem ncard_eq (s : Set.powersetCard α n) : (s : Set α).ncard = n := by
-  rw [← coe_coe, Set.ncard_coe_finset, s.prop]
+  rw [← coe_coe, Set.ncard_coe_finset, s.property]
 
 theorem nonempty_iff : Nonempty (Set.powersetCard α n) ↔ n ≤ ENat.card α := by
   refine ⟨fun ⟨s⟩ ↦ ?_, fun h ↦ ?_⟩
@@ -70,14 +70,14 @@ theorem nonempty_iff : Nonempty (Set.powersetCard α n) ↔ n ≤ ENat.card α :
 
 theorem coe_nonempty_iff {s : Set.powersetCard α n} :
     (s : Set α).Nonempty ↔ 1 ≤ n := by
-  rw [← Set.powersetCard.coe_coe, Finset.coe_nonempty, ← one_le_card, s.prop]
+  rw [← Set.powersetCard.coe_coe, Finset.coe_nonempty, ← one_le_card, s.property]
 
 theorem coe_nontrivial_iff {s : Set.powersetCard α n} :
     (s : Set α).Nontrivial ↔ 1 < n := by
   rw [← coe_coe, Finset.nontrivial_coe, ← one_lt_card_iff_nontrivial, card_eq]
 
 theorem eq_iff_subset {s t : Set.powersetCard α n} : s = t ↔ (s : Finset α) ⊆ (t : Finset α) := by
-  rw [Finset.subset_iff_eq_of_card_le (t.prop.trans_le s.prop.ge), Subtype.ext_iff]
+  rw [Finset.subset_iff_eq_of_card_le (t.property.trans_le s.property.ge), Subtype.ext_iff]
 
 theorem exists_mem_notMem (hn : 1 ≤ n) (hα : n < ENat.card α) {a b : α} (hab : a ≠ b) :
     ∃ s : powersetCard α n, a ∈ s ∧ b ∉ s := by
@@ -102,7 +102,7 @@ variable (n) {β : Type*}
 
 /-- The map `powersetCard α n → powersetCard β n` induced by embedding `f : α ↪ β`. -/
 def map (f : α ↪ β) (s : powersetCard α n) : powersetCard β n :=
-    ⟨Finset.map f s, by rw [mem_iff, card_map, s.prop]⟩
+    ⟨Finset.map f s, by rw [mem_iff, card_map, s.property]⟩
 
 lemma mem_map_iff_mem_range (f : α ↪ β) (s : powersetCard α n) (b : β) :
     b ∈ map n f s ↔ b ∈ f '' s := by
@@ -133,9 +133,9 @@ lemma ofCard_coe {s : powersetCard α n} (h) : ofCard (s := s.val) h = s := rfl
 /-- The equivalence sending `a : α` to the singleton `{a}`. -/
 noncomputable def ofSingleton : α ≃ powersetCard α 1 where
   toFun a := ⟨{a}, Finset.card_singleton a⟩
-  invFun s := (Finset.card_eq_one.mp s.prop).choose
+  invFun s := (Finset.card_eq_one.mp s.property).choose
   left_inv a := by simp
-  right_inv s := by rw [← Subtype.val_inj, (Finset.card_eq_one.mp s.prop).choose_spec]
+  right_inv s := by rw [← Subtype.val_inj, (Finset.card_eq_one.mp s.property).choose_spec]
 
 variable (n) (β : Type*)
 

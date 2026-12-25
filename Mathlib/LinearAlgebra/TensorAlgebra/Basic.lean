@@ -208,7 +208,7 @@ theorem induction {C : TensorAlgebra R M → Prop}
     simp [of_apply]
   -- finding a proof is finding an element of the subalgebra
   rw [← AlgHom.id_apply (R := R) a, of_id]
-  exact Subtype.prop (lift R of a)
+  exact Subtype.property (lift R of a)
 
 @[simp]
 theorem adjoin_range_ι : Algebra.adjoin R (Set.range (ι R (M := M))) = ⊤ := by

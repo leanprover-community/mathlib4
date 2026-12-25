@@ -111,8 +111,8 @@ def changeOriginSeries (k : ℕ) : FormalMultilinearSeries 𝕜 E (E [×k]→L[�
 theorem nnNorm_changeOriginSeries_le_tsum (k l : ℕ) :
     ‖p.changeOriginSeries k l‖₊ ≤
       ∑' _ : { s : Finset (Fin (k + l)) // s.card = l }, ‖p (k + l)‖₊ :=
-  (nnNorm_sum_le _ (fun t => changeOriginSeriesTerm p k l (Subtype.val t) t.prop)).trans_eq <| by
-    simp_rw [tsum_fintype, nnNorm_changeOriginSeriesTerm (p := p) (k := k) (l := l)]
+  (nnNorm_sum_le _ (fun t => changeOriginSeriesTerm p k l (Subtype.val t) t.property)).trans_eq (by
+    simp_rw [tsum_fintype, nnNorm_changeOriginSeriesTerm (p := p) (k := k) (l := l)])
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_changeOriginSeries_le_tsum := nnNorm_changeOriginSeries_le_tsum

@@ -47,7 +47,7 @@ private def operate : (Σ n, Operands s n → closure s) → closure s
   | ⟨.inl 3, f⟩ => (f ())⁻¹
   | ⟨.inl 4, _⟩ => 0
   | ⟨.inl 5, _⟩ => 1
-  | ⟨.inr a, _⟩ => ⟨a, subset_closure a.prop⟩
+  | ⟨.inr a, _⟩ => ⟨a, subset_closure a.property⟩
 
 private def rangeOfWType : Subfield (closure s) where
   carrier := Set.range (WType.elim _ <| operate s)
@@ -61,7 +61,7 @@ private def rangeOfWType : Subfield (closure s) where
 private lemma rangeOfWType_eq_top : rangeOfWType s = ⊤ := top_le_iff.mp fun a _ ↦ by
   rw [← SetLike.mem_coe, ← Subtype.val_injective.mem_set_image]
   change ↑a ∈ map (closure s).subtype _
-  refine closure_le.mpr (fun a ha ↦ ?_) a.prop
+  refine closure_le.mpr (fun a ha ↦ ?_) a.property
   exact ⟨⟨a, subset_closure ha⟩, ⟨WType.mk (.inr ⟨a, ha⟩) Empty.rec, rfl⟩, rfl⟩
 
 private lemma surjective_ofWType : Function.Surjective (WType.elim _ <| operate s) := by

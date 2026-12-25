@@ -260,7 +260,7 @@ theorem eq_smul_self_of_isLocalExtrOn (hT : IsSelfAdjoint T) {x₀ : E}
     (hextr : IsLocalExtrOn T.reApplyInnerSelf (sphere (0 : E) ‖x₀‖) x₀) :
     T x₀ = (T.rayleighQuotient x₀ : 𝕜) • x₀ := by
   let := InnerProductSpace.rclikeToReal 𝕜 E
-  let hSA := hT.isSymmetric.restrictScalars.toSelfAdjoint.prop
+  let hSA := hT.isSymmetric.restrictScalars.toSelfAdjoint.property
   exact hSA.eq_smul_self_of_isLocalExtrOn_real hextr
 
 /-- For a self-adjoint operator `T`, a local extremum of the Rayleigh quotient of `T` on a sphere
@@ -339,7 +339,7 @@ theorem hasEigenvalue_iSup_of_finiteDimensional [Nontrivial E] (hT : T.IsSymmetr
   have hx₀_ne : x₀ ≠ 0 := by
     have : ‖x₀‖ ≠ 0 := by simp only [hx₀, norm_eq_zero, hx, Ne, not_false_iff]
     simpa [← norm_eq_zero, Ne]
-  exact hasEigenvalue_of_hasEigenvector (T'.prop.hasEigenvector_of_isMaxOn hx₀_ne this)
+  exact hasEigenvalue_of_hasEigenvector (T'.property.hasEigenvector_of_isMaxOn hx₀_ne this)
 
 /-- The infimum of the Rayleigh quotient of a symmetric operator `T` on a nontrivial
 finite-dimensional vector space is an eigenvalue for that operator. -/
@@ -358,7 +358,7 @@ theorem hasEigenvalue_iInf_of_finiteDimensional [Nontrivial E] (hT : T.IsSymmetr
   have hx₀_ne : x₀ ≠ 0 := by
     have : ‖x₀‖ ≠ 0 := by simp only [hx₀, norm_eq_zero, hx, Ne, not_false_iff]
     simpa [← norm_eq_zero, Ne]
-  exact hasEigenvalue_of_hasEigenvector (T'.prop.hasEigenvector_of_isMinOn hx₀_ne this)
+  exact hasEigenvalue_of_hasEigenvector (T'.property.hasEigenvector_of_isMinOn hx₀_ne this)
 
 theorem subsingleton_of_no_eigenvalue_finiteDimensional (hT : T.IsSymmetric)
     (hT' : ∀ μ : 𝕜, Module.End.eigenspace (T : E →ₗ[𝕜] E) μ = ⊥) : Subsingleton E :=

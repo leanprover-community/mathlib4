@@ -320,7 +320,7 @@ theorem isMultiplyPreprimitive_congr
     let g : ofFixingSubgroup M s →ₑ[ψ] ofFixingSubgroup N t := {
       toFun x := ⟨f x.val, by
         simp only [mem_ofFixingSubgroup_iff, Set.mem_image, hf.injective.eq_iff, exists_eq_right, t]
-        exact x.prop⟩
+        exact x.property⟩
       map_smul' m x := by simp [subgroup_smul_def, map_smulₛₗ, ψ] }
     rw [isPreprimitive_congr (f := g)]
     · apply H.isPreprimitive_ofFixingSubgroup

@@ -73,16 +73,16 @@ lemma disjiUnion_disjiUnion (s : Finset α) (f : α → Finset β) (g : β → F
     (s.disjiUnion f h1).disjiUnion g h2 =
       s.attach.disjiUnion
         (fun a ↦ ((f a).disjiUnion g) fun _ hb _ hc ↦
-            h2 (mem_disjiUnion.mpr ⟨_, a.prop, hb⟩) (mem_disjiUnion.mpr ⟨_, a.prop, hc⟩))
+            h2 (mem_disjiUnion.mpr ⟨_, a.property, hb⟩) (mem_disjiUnion.mpr ⟨_, a.property, hc⟩))
         fun a _ b _ hab ↦
         disjoint_left.mpr fun x hxa hxb ↦ by
           obtain ⟨xa, hfa, hga⟩ := mem_disjiUnion.mp hxa
           obtain ⟨xb, hfb, hgb⟩ := mem_disjiUnion.mp hxb
-          refine disjoint_left.mp
-            (h2 (mem_disjiUnion.mpr ⟨_, a.prop, hfa⟩) (mem_disjiUnion.mpr ⟨_, b.prop, hfb⟩) ?_) hga
-            hgb
+          refine disjoint_left.mp (h2 (mem_disjiUnion.mpr ⟨_, a.property, hfa⟩)
+            (mem_disjiUnion.mpr ⟨_, b.property, hfb⟩) ?_) hga hgb
           rintro rfl
-          exact disjoint_left.mp (h1 a.prop b.prop <| Subtype.coe_injective.ne hab) hfa hfb :=
+          exact disjoint_left.mp (h1 a.property b.property <| Subtype.coe_injective.ne hab)
+            hfa hfb :=
   eq_of_veq <| Multiset.bind_assoc.trans (Multiset.attach_bind_coe _ _).symm
 
 lemma sUnion_disjiUnion {f : α → Finset (Set β)} (I : Finset α)

@@ -50,7 +50,7 @@ noncomputable def finsuppAntidiagEquivSubtype :
   invFun f := ⟨extendDomain f.val, mem_finsuppAntidiag'.mpr
     ⟨by simpa [sum] using f.property, by simp [map_eq_image, image_subset_iff]⟩⟩
   left_inv f := by
-    obtain ⟨hsum, hs⟩ := mem_finsuppAntidiag.mp f.prop
+    obtain ⟨hsum, hs⟩ := mem_finsuppAntidiag.mp f.property
     ext1
     exact extendDomain_subtypeDomain _ hs
   right_inv f := by simp

@@ -384,7 +384,7 @@ theorem isMultiplyPretransitive [IsPretransitive G α] {n : ℕ} {a : α} :
     rcases Fin.eq_castSucc_or_eq_last i with ⟨i, rfl⟩ | ⟨rfl⟩
     · simp [ofStabilizer.snoc_castSucc, ← hg, SetLike.val_smul, subgroup_smul_def]
     · simp only [ofStabilizer.snoc_last, ← hg]
-      exact g.prop
+      exact g.property
 
 end ofStabilizer
 

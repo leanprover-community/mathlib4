@@ -216,7 +216,7 @@ protected theorem comp {t : ι → Ω → ι} (h : IsProgressive f u) (ht : IsPr
   intro i
   have : (fun p : ↥(Set.Iic i) × Ω => u (t (p.fst : ι) p.snd) p.snd) =
     (fun p : ↥(Set.Iic i) × Ω => u (p.fst : ι) p.snd) ∘ fun p : ↥(Set.Iic i) × Ω =>
-      (⟨t (p.fst : ι) p.snd, Set.mem_Iic.mpr ((ht_le _ _).trans p.fst.prop)⟩, p.snd) := rfl
+      (⟨t (p.fst : ι) p.snd, Set.mem_Iic.mpr ((ht_le _ _).trans p.fst.property)⟩, p.snd) := rfl
   rw [this]
   exact (h i).comp ((ht i).subtype_mk.prodMk measurable_snd)
 
@@ -285,7 +285,7 @@ protected theorem comp {t : ι → Ω → ι} [TopologicalSpace ι] [BorelSpace 
   intro i
   have : (fun p : ↥(Set.Iic i) × Ω => u (t (p.fst : ι) p.snd) p.snd) =
     (fun p : ↥(Set.Iic i) × Ω => u (p.fst : ι) p.snd) ∘ fun p : ↥(Set.Iic i) × Ω =>
-      (⟨t (p.fst : ι) p.snd, Set.mem_Iic.mpr ((ht_le _ _).trans p.fst.prop)⟩, p.snd) := rfl
+      (⟨t (p.fst : ι) p.snd, Set.mem_Iic.mpr ((ht_le _ _).trans p.fst.property)⟩, p.snd) := rfl
   rw [this]
   exact (h i).comp_measurable ((ht i).measurable.subtype_mk.prodMk measurable_snd)
 
@@ -357,7 +357,7 @@ theorem StronglyAdapted.isStronglyProgressive_of_continuous [TopologicalSpace ι
     [PseudoMetrizableSpace β] (h : StronglyAdapted f u) (hu_cont : ∀ ω, Continuous fun i => u i ω) :
     IsStronglyProgressive f u := fun i =>
   @stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable _ _ (Set.Iic i) _ _ _ _ _ _ _
-    (f i) _ (fun ω => (hu_cont ω).comp continuous_induced_dom) fun j => (h j).mono (f.mono j.prop)
+    (f i) _ (fun ω ↦ (hu_cont ω).comp continuous_induced_dom) fun j ↦ (h j).mono (f.mono j.property)
 
 /-- For filtrations indexed by a discrete order, `StronglyAdapted` and `IsStronglyProgressive` are
 equivalent. This lemma provides `StronglyAdapted f u → IsStronglyProgressive f u`.

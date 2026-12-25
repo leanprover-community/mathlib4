@@ -188,12 +188,12 @@ abbrev mixedSpace :=
 
 /-- The mixed embedding of a number field `K` into the mixed space of `K`. -/
 noncomputable def _root_.NumberField.mixedEmbedding : K →+* (mixedSpace K) :=
-  RingHom.prod (RingHom.pi fun w => embeddingOfIsReal w.prop)
+  RingHom.prod (RingHom.pi fun w => embeddingOfIsReal w.property)
     (RingHom.pi fun w => w.val.embedding)
 
 @[simp]
 theorem mixedEmbedding_apply_isReal (x : K) (w : {w // IsReal w}) :
-    (mixedEmbedding K x).1 w = embeddingOfIsReal w.prop x := by
+    (mixedEmbedding K x).1 w = embeddingOfIsReal w.property x := by
   simp_rw [mixedEmbedding, RingHom.prod_apply, RingHom.pi_apply]
 
 @[simp]
@@ -367,8 +367,8 @@ theorem forall_normAtPlace_eq_zero_iff {x : mixedSpace K} :
     (∀ w, normAtPlace w x = 0) ↔ x = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · ext w
-    · exact norm_eq_zero.mp (normAtPlace_apply_of_isReal w.prop _ ▸ h w.val)
-    · exact norm_eq_zero.mp (normAtPlace_apply_of_isComplex w.prop _ ▸ h w.val)
+    · exact norm_eq_zero.mp (normAtPlace_apply_of_isReal w.property _ ▸ h w.val)
+    · exact norm_eq_zero.mp (normAtPlace_apply_of_isComplex w.property _ ▸ h w.val)
   · simp_rw [h, map_zero, implies_true]
 
 @[simp]
@@ -396,9 +396,9 @@ theorem nnNorm_eq_sup_normAtPlace (x : mixedSpace K) :
     Prod.nnNorm_def, Pi.nnNorm_def, Pi.nnNorm_def]
   congr
   · ext w
-    simp [normAtPlace_apply_of_isReal w.prop]
+    simp [normAtPlace_apply_of_isReal w.property]
   · ext w
-    simp [normAtPlace_apply_of_isComplex w.prop]
+    simp [normAtPlace_apply_of_isComplex w.property]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_eq_sup_normAtPlace := nnNorm_eq_sup_normAtPlace
 
@@ -604,7 +604,7 @@ theorem stdBasis_repr_eq_matrixToStdBasis_mul (x : (K →+* ℂ) → ℂ)
       simp_rw [stdBasis_apply_isReal, fromBlocks_apply₁₁, fromBlocks_apply₁₂, Matrix.one_apply,
         Matrix.zero_apply, ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, ite_true,
         add_zero, sum_const_zero, add_zero, ← conj_eq_iff_re, hx (embedding w.val),
-        conjugate_embedding_eq_of_isReal w.prop]
+        conjugate_embedding_eq_of_isReal w.property]
   | inr c =>
     rcases c with ⟨w, j⟩
     fin_cases j
@@ -1159,7 +1159,7 @@ theorem normAtComplexPlaces_apply_isReal {x : mixedSpace K} (w : {w // IsReal w}
 @[simp]
 theorem normAtComplexPlaces_apply_isComplex {x : mixedSpace K} (w : {w // IsComplex w}) :
     normAtComplexPlaces x w = ‖x.2 w‖ := by
-  rw [normAtComplexPlaces, dite_eq_right (not_isReal_iff_isComplex.mpr w.prop),
+  rw [normAtComplexPlaces, dite_eq_right (not_isReal_iff_isComplex.mpr w.property),
     normAtPlace_apply_of_isComplex]
 
 theorem normAtComplexPlaces_mixedSpaceOfRealSpace {x : realSpace K}

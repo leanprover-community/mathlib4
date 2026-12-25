@@ -43,7 +43,7 @@ variable {V : Type*} [TopologicalSpace V] [ENormedAddCommMonoid V] [T2Space V]
 lemma isSigmaSubadditiveSetFun_eNorm (μ : VectorMeasure X V) :
     IsSigmaSubadditiveSetFun (‖μ ·‖ₑ) := by
   intro s hs
-  have hmeas : ∀ i, MeasurableSet (s i).val := fun i => (s i).prop
+  have hmeas : ∀ i, MeasurableSet (s i).val := fun i => (s i).property
   simpa [VectorMeasure.of_disjoint_iUnion hmeas hs] using eNorm_tsum_le_tsum_eNorm
 
 @[deprecated (since := "2026-11-06")]

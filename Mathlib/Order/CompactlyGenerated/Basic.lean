@@ -182,7 +182,7 @@ theorem isCompactElement_iff_exists_le_iSup_of_le_iSup.{u} {α : Type u} [Comple
     constructor
     · intro H ι s hs
       obtain ⟨t, ht, ht'⟩ := H (Set.range s) hs
-      have : ∀ x : t, ∃ i, s i = x := fun x => ht x.prop
+      have : ∀ x : t, ∃ i, s i = x := fun x => ht x.property
       choose f hf using this
       refine ⟨Finset.univ.image f, ht'.trans ?_⟩
       rw [Finset.sup_le_iff]
@@ -253,7 +253,7 @@ protected lemma IsCompactElement.biSup {ι : Type*} {s : Set ι} (hs : s.Finite)
     (h : ∀ i ∈ s, IsCompactElement (f i)) : IsCompactElement (⨆ i ∈ s, f i) := by
   rw [← iSup_subtype'']
   have := hs.to_subtype
-  exact .iSup fun i ↦ h i i.prop
+  exact .iSup fun i ↦ h i i.property
 
 protected lemma IsCompactElement.sSup (hs : s.Finite) (h : ∀ a ∈ s, IsCompactElement a) :
     IsCompactElement (sSup s) := by

@@ -252,7 +252,7 @@ theorem coe_zpow (x : H) (n : ℤ) : ((x ^ n : H) : G) = (x : G) ^ n :=
 @[to_additive
 /-- The inclusion homomorphism from an additive subgroup `H` contained in `K` to `K`. -/]
 def inclusion [LE S] [IsMemLE S G] {H K : S} (h : H ≤ K) : H →* K :=
-  MonoidHom.mk' (fun x => ⟨x, mem_of_le_of_mem h x.prop⟩) fun _ _ => rfl
+  MonoidHom.mk' (fun x => ⟨x, mem_of_le_of_mem h x.property⟩) fun _ _ => rfl
 
 @[to_additive (attr := simp)]
 theorem inclusion_self [Preorder S] [IsMemLE S G] (x : H) : inclusion le_rfl x = x := by

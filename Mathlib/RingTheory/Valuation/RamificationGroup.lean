@@ -32,7 +32,7 @@ abbrev decompositionSubgroup (A : ValuationSubring L) : Subgroup (L ≃ₐ[K] L)
 is stable under the action of the decomposition group. -/
 def subMulAction (A : ValuationSubring L) : SubMulAction (A.decompositionSubgroup K) L where
   carrier := A
-  smul_mem' g _ h := Set.mem_of_mem_of_subset (Set.smul_mem_smul_set h) g.prop.le
+  smul_mem' g _ h := Set.mem_of_mem_of_subset (Set.smul_mem_smul_set h) g.property.le
 
 /-- The multiplicative action of the decomposition subgroup on `A`. -/
 instance decompositionSubgroupMulSemiringAction (A : ValuationSubring L) :

@@ -127,7 +127,7 @@ def toMeasure : ProbabilityMeasure Ω → Measure Ω := Subtype.val
 instance : Coe (ProbabilityMeasure Ω) (MeasureTheory.Measure Ω) := { coe := toMeasure }
 
 instance (μ : ProbabilityMeasure Ω) : IsProbabilityMeasure (μ : Measure Ω) :=
-  μ.prop
+  μ.property
 
 @[simp, norm_cast] lemma coe_mk (μ : Measure Ω) (hμ) : toMeasure ⟨μ, hμ⟩ = μ := rfl
 
@@ -163,7 +163,7 @@ lemma mk_apply (μ : Measure Ω) (hμ) (s : Set Ω) :
 
 @[simp, norm_cast]
 theorem coeFn_univ (ν : ProbabilityMeasure Ω) : ν univ = 1 :=
-  congr($(ν.prop.measure_univ).toNNReal)
+  congr($(ν.property.measure_univ).toNNReal)
 
 @[simp]
 theorem coeFn_empty (ν : ProbabilityMeasure Ω) : ν ∅ = 0 := by simp [coeFn_def]
@@ -543,7 +543,7 @@ def normalize : ProbabilityMeasure Ω :=
         refine ⟨?_⟩
         simp only [smul_apply, Measure.nnreal_smul_coe_apply, ENNReal.coe_inv zero, ennreal_mass]
         rw [← Ne, ← ENNReal.coe_ne_zero, ennreal_mass] at zero
-        exact ENNReal.inv_mul_cancel zero μ.prop.measure_univ_lt_top.ne }
+        exact ENNReal.inv_mul_cancel zero μ.property.measure_univ_lt_top.ne }
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]

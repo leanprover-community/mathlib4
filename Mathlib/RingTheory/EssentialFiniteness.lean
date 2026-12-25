@@ -78,7 +78,7 @@ lemma essFiniteType_cond_iff (σ : Finset S) :
     obtain ⟨⟨⟨x, hx⟩, ⟨t, ht⟩, ht'⟩, h⟩ := hσ.toIsLocalizationMap.surj s
     exact ⟨t, ht, ht', h ▸ hx⟩
   · constructor; constructor
-    · exact fun y ↦ y.prop
+    · exact fun y ↦ y.property
     · intro s
       obtain ⟨t, ht, ht', h⟩ := hσ s
       exact ⟨⟨⟨_, h⟩, ⟨t, ht⟩, ht'⟩, rfl⟩

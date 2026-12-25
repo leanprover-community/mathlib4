@@ -45,7 +45,7 @@ variable {X V : Type*} {mX : MeasurableSpace X}
 lemma sum_finpartition [AddCommMonoid V] [TopologicalSpace V] [T2Space V]
     (μ : VectorMeasure X V) {s : Set X} {hs : MeasurableSet s}
     (P : Finpartition (⟨s, hs⟩ : Subtype MeasurableSet)) : ∑ p ∈ P.parts, μ p.val = μ s := by
-  rw [← μ.of_biUnion_finset (P.pairwiseDisjoint_apply (fun _ _ => rfl) rfl) (fun p _ => p.prop),
+  rw [← μ.of_biUnion_finset (P.pairwiseDisjoint_apply (fun _ _ => rfl) rfl) (fun p _ => p.property),
       ← Finset.sup_set_eq_biUnion, P.sup_parts_apply (fun _ _ => rfl) rfl]
 
 section Basic

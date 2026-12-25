@@ -196,7 +196,7 @@ theorem coe_mk {f : R⟦X⟧} (hf : IsExponential f) : ↑(⟨ofMul f, hf⟩ : E
 noncomputable instance : SMul A (ExponentialModule R) where
   smul r f := ⟨r • (f : Additive R⟦X⟧), by
     simp only [mem_exponentialModule_iff', ofMul_smul_coe']
-    exact f.prop.rescale (algebraMap A R r)⟩
+    exact f.property.rescale (algebraMap A R r)⟩
 
 @[simp]
 lemma coe_zero : ((0 : ExponentialModule R)  : R⟦X⟧) = 1 := by
@@ -210,11 +210,11 @@ lemma coe_add (f g : ExponentialModule R) : (↑(f + g) : R⟦X⟧) = ↑f * ↑
 lemma coe_smul (r : A) (f : ExponentialModule R) :
     ((r • f) : ExponentialModule R) = rescale (algebraMap A R r) f := rfl
 
-lemma isExponential_coe (f : ExponentialModule R) : IsExponential (f : R⟦X⟧) := f.prop
+lemma isExponential_coe (f : ExponentialModule R) : IsExponential (f : R⟦X⟧) := f.property
 
 @[simp]
 lemma constantCoeff_coe (f : ExponentialModule R) : constantCoeff (f : R⟦X⟧) = (1 : R) :=
-   f.prop.constantCoeff
+   f.property.constantCoeff
 
 lemma coe_ofMul (f : R⟦X⟧) (hf : IsExponential f) :
     ↑(⟨ofMul f, hf⟩ : ExponentialModule R) = f := by rfl
@@ -295,7 +295,7 @@ noncomputable instance : AddCommGroup (ExponentialModule R) where
   zsmul_zero'      := by simp
   zsmul_succ'      := by simp [add_smul]
   zsmul_neg'       := by simp [Int.negSucc_eq, ← smul_assoc]
-  neg_add_cancel f := by simp [← coe_inj, ← f.prop.neg_mul_self_eq_one]
+  neg_add_cancel f := by simp [← coe_inj, ← f.property.neg_mul_self_eq_one]
 
 /-- Compatibility of module structures on `ExponentialModule A` in a tower `R S A` of commutative
   rings. -/
@@ -313,7 +313,7 @@ instance (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
 
 lemma subst_add_coe_eq_mul (f : ExponentialModule R) :
     subst (X₀ + X₁) (f : R⟦X⟧) = (subst X₀ (f : R⟦X⟧)) * (subst X₁ (f : R⟦X⟧)) := by
-  have hf := f.prop
+  have hf := f.property
   rw [mem_exponentialModule_iff'] at hf
   exact hf.subst_add_eq_mul
 

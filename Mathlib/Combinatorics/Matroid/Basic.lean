@@ -1041,7 +1041,7 @@ theorem IsBasis.isBasis_sUnion {Xs : Set (Set α)} (hne : Xs.Nonempty)
     (h : ∀ X ∈ Xs, M.IsBasis I X) : M.IsBasis I (⋃₀ Xs) := by
   rw [sUnion_eq_iUnion]
   have := Iff.mpr nonempty_coe_sort hne
-  exact IsBasis.isBasis_iUnion _ fun X ↦ h X X.prop
+  exact IsBasis.isBasis_iUnion _ fun X ↦ h X X.property
 
 theorem Indep.isBasis_setOfPred_insert_isBasis (hI : M.Indep I) :
     M.IsBasis I {x | M.IsBasis I (insert x I)} := by

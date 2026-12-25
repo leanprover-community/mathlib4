@@ -143,7 +143,7 @@ def lift :
       (by
         exact RingCon.ringConGen_le.2 fun x y (h : Rel Q x y) => by
           induction h
-          simp [f.prop])
+          simp [f.property])
   invFun F :=
     ⟨F.toLinearMap.comp (ι Q), fun m => by
       rw [LinearMap.comp_apply, AlgHom.toLinearMap_apply, comp_ι_sq_scalar]⟩
@@ -219,7 +219,7 @@ theorem induction {C : CliffordAlgebra Q → Prop}
       using LinearMap.codRestrict_apply s.toSubmodule (CliffordAlgebra.ι Q) x (h := ι)
   -- finding a proof is finding an element of the subalgebra
   rw [← AlgHom.id_apply (R := R) a, ← of_id]
-  exact (lift Q of a).prop
+  exact (lift Q of a).property
 
 @[simp]
 theorem adjoin_range_ι : Algebra.adjoin R (Set.range (ι Q)) = ⊤ := by

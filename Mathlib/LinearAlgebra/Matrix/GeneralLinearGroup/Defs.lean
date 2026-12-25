@@ -438,7 +438,7 @@ lemma toGL_inj (g g' : SpecialLinearGroup n R) :
 @[simp]
 theorem coeToGL_det (g : SpecialLinearGroup n R) :
     Matrix.GeneralLinearGroup.det (g : GL n R) = 1 :=
-  Units.ext g.prop
+  Units.ext g.property
 
 @[simp]
 lemma coe_GL_coe_matrix (g : SpecialLinearGroup n R) : ((toGL g) : Matrix n n R) = g := rfl
@@ -515,7 +515,7 @@ theorem mem_glpos (A : GL n R) : A ∈ GLPos n R ↔ 0 < (Matrix.GeneralLinearGr
   Iff.rfl
 
 theorem GLPos.det_ne_zero (A : GLPos n R) : ((A : GL n R) : Matrix n n R).det ≠ 0 :=
-  ne_of_gt A.prop
+  ne_of_gt A.property
 
 end
 
@@ -532,7 +532,7 @@ instance : Neg (GLPos n R) :=
     ⟨-g, by
       rw [mem_glpos, GeneralLinearGroup.val_det_apply, Units.val_neg, det_neg,
         (Fact.out (p := Even <| Fintype.card n)).neg_one_pow, one_mul]
-      exact g.prop⟩⟩
+      exact g.property⟩⟩
 
 @[simp]
 theorem GLPos.coe_neg_GL (g : GLPos n R) : ↑(-g) = -(g : GL n R) :=
@@ -557,7 +557,7 @@ variable {n : Type u} [DecidableEq n] [Fintype n]
 
 /-- `Matrix.SpecialLinearGroup n R` embeds into `GL_pos n R` -/
 def toGLPos : SpecialLinearGroup n R →* GLPos n R where
-  toFun A := ⟨(A : GL n R), show 0 < (↑A : Matrix n n R).det from A.prop.symm ▸ zero_lt_one⟩
+  toFun A := ⟨(A : GL n R), show 0 < (↑A : Matrix n n R).det from A.property.symm ▸ zero_lt_one⟩
   map_one' := Subtype.ext <| Units.ext rfl
   map_mul' _ _ := Subtype.ext <| Units.ext rfl
 
@@ -581,7 +581,7 @@ theorem coe_GLPos_coe_GL_coe_matrix (g : SpecialLinearGroup n R) :
 @[simp]
 theorem coe_to_GLPos_to_GL_det (g : SpecialLinearGroup n R) :
     Matrix.GeneralLinearGroup.det ((g : GLPos n R) : GL n R) = 1 :=
-  Units.ext g.prop
+  Units.ext g.property
 
 variable [Fact (Even (Fintype.card n))]
 

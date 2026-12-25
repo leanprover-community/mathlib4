@@ -807,7 +807,7 @@ theorem ι_comp_lift (φ : NormedAddGroupHom V₁ V) (h : f.comp φ = g.comp φ)
 def liftEquiv :
     { φ : NormedAddGroupHom V₁ V // f.comp φ = g.comp φ } ≃
       NormedAddGroupHom V₁ (f.equalizer g) where
-  toFun φ := lift φ φ.prop
+  toFun φ := lift φ φ.property
   invFun ψ := ⟨(ι f g).comp ψ, by rw [← comp_assoc, ← comp_assoc, comp_ι_eq]⟩
   left_inv φ := by simp
 

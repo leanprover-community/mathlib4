@@ -84,7 +84,7 @@ theorem eq_of_edist_zero_on {f f' : α → E} {s : Set α} (h : ∀ ⦃x⦄, x �
   dsimp only [eVariationOn]
   congr 1 with p : 1
   congr 1 with i : 1
-  rw [edist_congr_right (h <| p.snd.prop.2 (i + 1)), edist_congr_left (h <| p.snd.prop.2 i)]
+  rw [edist_congr_right (h <| p.snd.property.2 (i + 1)), edist_congr_left (h <| p.snd.property.2 i)]
 
 theorem eq_of_eqOn {f f' : α → E} {s : Set α} (h : EqOn f f' s) :
     eVariationOn f s = eVariationOn f' s :=

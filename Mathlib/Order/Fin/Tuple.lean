@@ -236,7 +236,7 @@ values are retained. This is the `OrderIso` version of `Fin.castLE`. -/
 @[simps apply symm_apply]
 def Fin.castLEOrderIso {n m : ℕ} (h : n ≤ m) : Fin n ≃o { i : Fin m // (i : ℕ) < n } where
   toFun i := ⟨Fin.castLE h i, by simp⟩
-  invFun i := ⟨i, i.prop⟩
+  invFun i := ⟨i, i.property⟩
   left_inv _ := by simp
   right_inv _ := by simp
   map_rel_iff' := by simp [(strictMono_castLE h).le_iff_le]

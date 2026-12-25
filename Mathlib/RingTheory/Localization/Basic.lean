@@ -285,7 +285,7 @@ lemma of_le_isUnit_of_bijective {M : Submonoid R}
     (hM : Algebra.algebraMapSubmonoid S M ≤ IsUnit.submonoid S)
     (h : Function.Bijective (algebraMap R S)) :
     IsLocalization M S where
-  map_units y := hM ⟨_, y.prop, rfl⟩
+  map_units y := hM ⟨_, y.property, rfl⟩
   surj y := by
     obtain ⟨x, rfl⟩ := h.surjective y
     use ⟨x, 1⟩
@@ -307,11 +307,11 @@ noncomputable def atUnits (H : M ≤ IsUnit.submonoid R) : R ≃ₐ[R] S := by
   refine AlgEquiv.ofBijective (Algebra.ofId R S) ⟨?_, ?_⟩
   · intro x y hxy
     obtain ⟨c, eq⟩ := (IsLocalization.eq_iff_exists M S).mp hxy
-    obtain ⟨u, hu⟩ := H c.prop
+    obtain ⟨u, hu⟩ := H c.property
     rwa [← hu, Units.mul_right_inj] at eq
   · intro y
     obtain ⟨⟨x, s⟩, eq⟩ := IsLocalization.surj M y
-    obtain ⟨u, hu⟩ := H s.prop
+    obtain ⟨u, hu⟩ := H s.property
     use x * u.inv
     dsimp [Algebra.ofId, RingHom.toFun_eq_coe]
     rw [map_mul, ← eq, ← hu, mul_assoc, ← map_mul]

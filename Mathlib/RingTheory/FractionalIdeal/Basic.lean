@@ -114,7 +114,7 @@ instance : CoeOut (FractionalIdeal S P) (Submodule R P) :=
   ⟨coeToSubmodule⟩
 
 protected theorem isFractional (I : FractionalIdeal S P) : IsFractional S (I : Submodule R P) :=
-  I.prop
+  I.property
 
 /-- An element of `S` such that `I.den • I = I.num`, see `FractionalIdeal.num` and
 `FractionalIdeal.den_mul_self_eq_num`. -/

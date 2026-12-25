@@ -169,12 +169,12 @@ theorem swapTrue_mem_C1 (f : π (C1 C ho) (ord I · < o)) :
     exact ⟨hsC, Order.succ_le_of_lt (h'.lt_of_ne' h)⟩
 
 /-- The first way to map `C'` into `C`. -/
-def CC'₀ : C' C ho → C := fun g ↦ ⟨g.val,g.prop.1.1⟩
+def CC'₀ : C' C ho → C := fun g ↦ ⟨g.val,g.property.1.1⟩
 
 /-- The second way to map `C'` into `C`. -/
 noncomputable
 def CC'₁ : C' C ho → C :=
-  fun g ↦ ⟨SwapTrue o g.val, (swapTrue_mem_C1 C hsC ho ⟨g.val,g.prop.2⟩).1⟩
+  fun g ↦ ⟨SwapTrue o g.val, (swapTrue_mem_C1 C hsC ho ⟨g.val,g.property.2⟩).1⟩
 
 theorem continuous_CC'₀ : Continuous (CC'₀ C ho) := Continuous.subtype_mk continuous_subtypeVal _
 
@@ -246,7 +246,7 @@ theorem CC_exact {f : LocallyConstant C ℤ} (hf : Linear_CC' C hsC ho f = 0) :
   classical
   dsimp [Linear_CC', Linear_CC'₀, Linear_CC'₁] at hf
   simp only [sub_eq_zero, ← LocallyConstant.coe_inj] at hf
-  let C₀C : C0 C ho → C := fun x ↦ ⟨x.val, x.prop.1⟩
+  let C₀C : C0 C ho → C := fun x ↦ ⟨x.val, x.property.1⟩
   have h₀ : Continuous C₀C := Continuous.subtype_mk continuous_induced_dom _
   let C₁C : π (C1 C ho) (ord I · < o) → C :=
     fun x ↦ ⟨SwapTrue o x.val, (swapTrue_mem_C1 C hsC ho x).1⟩
@@ -419,7 +419,7 @@ theorem square_commutes : SumEval C ho ∘ Sum.inl =
     ModuleCat.ofHom (πs C o) ∘ eval (π C (ord I · < o)) := by
   ext l
   dsimp [SumEval]
-  rw [← Products.eval_πs C (Products.prop_of_isGood _ _ l.prop)]
+  rw [← Products.eval_πs C (Products.prop_of_isGood _ _ l.property)]
   simp [eval]
 
 end GoodProducts
@@ -433,7 +433,7 @@ theorem mem_C'_eq_false : ∀ x, x ∈ C' C ho → x (term I ho) = false := by
 
 /-- `List.tail` as a `Products`. -/
 def Products.Tail (l : Products I) : Products I :=
-  ⟨l.val.tail, List.IsChain.tail l.prop⟩
+  ⟨l.val.tail, List.IsChain.tail l.property⟩
 
 theorem Products.max_eq_o_cons_tail [Inhabited I] (l : Products I) (hl : l.val ≠ [])
     (hlh : l.val.head! = term I ho) : l.val = term I ho :: l.Tail.val := by
@@ -450,8 +450,8 @@ include hsC in
 theorem GoodProducts.head!_eq_o_of_maxProducts [Inhabited I] (l : ↑(MaxProducts C ho)) :
     l.val.val.head! = term I ho := by
   rw [eq_comm, ← ord_term ho]
-  have hm := l.prop.2
-  have := Products.prop_of_isGood_of_contained C _ l.prop.1 hsC l.val.val.head!
+  have hm := l.property.2
+  have := Products.prop_of_isGood_of_contained C _ l.property.1 hsC l.val.val.head!
     (List.head!_mem_self (List.ne_nil_of_mem hm))
   simp only [Order.lt_succ_iff] at this
   refine eq_of_le_of_not_lt this (not_lt.mpr ?_)
@@ -464,7 +464,7 @@ include hsC in
 theorem GoodProducts.max_eq_o_cons_tail (l : MaxProducts C ho) :
     l.val.val = (term I ho) :: l.val.Tail.val :=
   have : Inhabited I := ⟨term I ho⟩
-  Products.max_eq_o_cons_tail ho l.val (List.ne_nil_of_mem l.prop.2)
+  Products.max_eq_o_cons_tail ho l.val (List.ne_nil_of_mem l.property.2)
     (head!_eq_o_of_maxProducts _ hsC ho l)
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -478,7 +478,7 @@ theorem Products.max_eq_eval [Inhabited I] (l : Products I) (hl : l.val ≠ [])
     (hlh : l.val.head! = term I ho) :
     Linear_CC' C hsC ho (l.eval C) = l.Tail.eval (C' C ho) := by
   have hlc : ((term I ho) :: l.Tail.val).IsChain (· > ·) := by
-    rw [← max_eq_o_cons_tail ho l hl hlh]; exact l.prop
+    rw [← max_eq_o_cons_tail ho l hl hlh]; exact l.property
   rw [max_eq_o_cons_tail' ho l hl hlh hlc, Products.evalCons]
   ext x
   simp only [Linear_CC', Linear_CC'₁, LocallyConstant.comapₗ, Linear_CC'₀, Subtype.coe_eta,
@@ -499,7 +499,7 @@ theorem Products.max_eq_eval [Inhabited I] (l : Products I) (hl : l.val ≠ [])
   split_ifs with h₁ h₂ h₃ <;> dsimp [e]
   · rw [ite_eq_left (swapTrue_eq_true _ _), ite_eq_right]
     · rfl
-    · simp [mem_C'_eq_false C ho x x.prop]
+    · simp [mem_C'_eq_false C ho x x.property]
   · push Not at h₂; obtain ⟨i, hi⟩ := h₂; exfalso; rw [hi' i hi.1] at hi; exact hi.2 (h₁ i hi.1)
   · push Not at h₁; obtain ⟨i, hi⟩ := h₁; exfalso; rw [← hi' i hi.1] at hi; exact hi.2 (h₃ i hi.1)
 
@@ -508,7 +508,7 @@ namespace GoodProducts
 theorem max_eq_eval (l : MaxProducts C ho) :
     Linear_CC' C hsC ho (l.val.eval C) = l.val.Tail.eval (C' C ho) :=
   have : Inhabited I := ⟨term I ho⟩
-  Products.max_eq_eval _ _ _ _ (List.ne_nil_of_mem l.prop.2)
+  Products.max_eq_eval _ _ _ _ (List.ne_nil_of_mem l.property.2)
     (head!_eq_o_of_maxProducts _ hsC ho l)
 
 theorem max_eq_eval_unapply :
@@ -525,12 +525,12 @@ theorem isChain_cons_of_lt (l : MaxProducts C ho)
   rw [List.isChain_iff_pairwise]
   simp only [gt_iff_lt, List.pairwise_cons]
   refine ⟨fun a ha ↦ lt_of_le_of_lt (Products.rel_head!_of_mem ha) ?_,
-    List.isChain_iff_pairwise.mp q.prop⟩
+    List.isChain_iff_pairwise.mp q.property⟩
   refine lt_of_le_of_lt (Products.head!_le_of_lt hq (q.val.ne_nil_of_mem ha)) ?_
   by_cases hM : l.val.Tail.val = []
   · rw [Products.lt_iff_lex_lt, hM] at hq
     simp only [List.not_lex_nil] at hq
-  · have := l.val.prop
+  · have := l.val.property
     rw [max_eq_o_cons_tail C hsC ho l, List.isChain_iff_pairwise] at this
     exact List.rel_of_pairwise_cons this (List.head!_mem_self hM)
 
@@ -545,7 +545,7 @@ theorem good_lt_maxProducts (q : GoodProducts (π C (ord I · < o)))
     apply List.Lex.rel
     rw [← Ordinal.typein_lt_typein (· < ·)]
     simp only [term, Ordinal.typein_enum]
-    exact Products.prop_of_isGood C _ q.prop q.val.val.head! (List.head!_mem_self h)
+    exact Products.prop_of_isGood C _ q.property q.val.val.head! (List.head!_mem_self h)
 
 set_option backward.isDefEq.respectTransparency.types false in
 include hC hsC in
@@ -593,7 +593,7 @@ theorem maxTail_isGood (l : MaxProducts C ho)
   rw [Finsupp.mem_span_range_iff_exists_finsupp] at hn'
   obtain ⟨w, hc⟩ := hn'
   rw [← hc, map_finsuppSum] at hn
-  apply l.prop.1
+  apply l.property.1
   rw [← hn]
   -- Now we just need to prove that a sum of two terms belongs to a span:
   apply Submodule.add_mem
@@ -603,7 +603,7 @@ theorem maxTail_isGood (l : MaxProducts C ho)
     apply Submodule.smul_mem
     apply Submodule.subset_span
     dsimp only [eval]
-    rw [Products.eval_πs C (Products.prop_of_isGood _ _ q.prop)]
+    rw [Products.eval_πs C (Products.prop_of_isGood _ _ q.property)]
     refine ⟨q.val, ⟨?_, rfl⟩⟩
     simp only [Products.lt_iff_lex_lt, Set.mem_ofPred_eq]
     exact good_lt_maxProducts C hsC ho q l

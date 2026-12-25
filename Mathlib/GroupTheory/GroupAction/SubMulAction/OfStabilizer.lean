@@ -58,7 +58,7 @@ def ofStabilizer (a : α) : SubMulAction (stabilizer G a) α where
     intro hgx
     apply symm
     rw [hgx, ← smul_eq_iff_eq_inv_smul]
-    exact g.prop
+    exact g.property
 
 @[to_additive]
 theorem ofStabilizer_carrier (a : α) : (ofStabilizer G a).carrier = {a}ᶜ :=
@@ -72,11 +72,11 @@ theorem mem_ofStabilizer_iff (a : α) {x : α} : x ∈ ofStabilizer G a ↔ x �
 theorem notMem_val_image {a : α} (t : Set (ofStabilizer G a)) :
     a ∉ Subtype.val '' t := by
   rintro ⟨b, hb⟩
-  exact b.prop (by simp [hb])
+  exact b.property (by simp [hb])
 
 @[to_additive]
 theorem neq_of_mem_ofStabilizer (a : α) {x : ofStabilizer G a} : ↑x ≠ a :=
-  x.prop
+  x.property
 
 @[to_additive]
 lemma ENat_card_ofStabilizer_add_one_eq (a : α) :
@@ -109,7 +109,7 @@ the stabilizer of a point and that of its translate. -/
 the stabilizer of a point and that of its translate. -/]
 def ofStabilizer.conjMap {g : G} {a b : α} (hg : b = g • a) :
     MulActionHom (stabilizerEquivStabilizer hg) (ofStabilizer G a) (ofStabilizer G b) where
-  toFun x := ⟨g • x.val, fun hy ↦ x.prop (by simpa [hg] using hy)⟩
+  toFun x := ⟨g • x.val, fun hy ↦ x.property (by simpa [hg] using hy)⟩
   map_smul' := fun ⟨k, hk⟩ ↦ by
     simp [← SetLike.coe_eq_coe, subgroup_smul_def, stabilizerEquivStabilizer, ← smul_assoc]
 
@@ -169,7 +169,7 @@ def ofStabilizer.snoc {n : ℕ} (x : Fin n ↪ ofStabilizer G a) :
     Fin n.succ ↪ α :=
   Fin.Embedding.snoc (x.trans (subtype _)) (a := a) (by
     simp only [Set.mem_range, trans_apply, Function.Embedding.subtype_apply, not_exists]
-    exact fun i ↦ (x i).prop)
+    exact fun i ↦ (x i).property)
 
 @[to_additive]
 theorem ofStabilizer.snoc_castSucc {n : ℕ} (x : Fin n ↪ ofStabilizer G a) (i : Fin n) :
@@ -211,8 +211,8 @@ variable (G : Type*) [Group G] (α : Type*) [MulAction G α]
 instance _root_.SMul.ofStabilizer (s : Set α) :
     SMul (stabilizer G s) s where
   smul g x := ⟨g • ↑x, by
-    convert Set.smul_mem_smul_set x.prop
-    exact (mem_stabilizer_iff.mp g.prop).symm⟩
+    convert Set.smul_mem_smul_set x.property
+    exact (mem_stabilizer_iff.mp g.property).symm⟩
 
 @[simp]
 theorem _root_.SMul.smul_stabilizer_def (s : Set α) (g : stabilizer G s) (x : s) :

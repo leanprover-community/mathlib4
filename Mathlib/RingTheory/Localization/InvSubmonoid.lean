@@ -94,7 +94,7 @@ theorem mem_invSubmonoid_iff_exists_mk' (x : S) :
     x ∈ invSubmonoid M S ↔ ∃ m : M, mk' S 1 m = x := by
   simp_rw [← toInvSubmonoid_eq_mk']
   exact ⟨fun h => ⟨_, congr($((toInvSubmonoid_surjective M S ⟨x, h⟩).choose_spec).val)⟩,
-    fun h => h.choose_spec ▸ (toInvSubmonoid M S h.choose).prop⟩
+    fun h => h.choose_spec ▸ (toInvSubmonoid M S h.choose).property⟩
 
 variable (S)
 
@@ -102,7 +102,7 @@ theorem span_invSubmonoid : Submodule.span R (invSubmonoid M S : Set S) = ⊤ :=
   rw [eq_top_iff]
   rintro x -
   rcases IsLocalization.surj' M x with ⟨r, m, rfl⟩
-  exact Submodule.smul_mem _ _ (Submodule.subset_span (toInvSubmonoid M S m).prop)
+  exact Submodule.smul_mem _ _ (Submodule.subset_span (toInvSubmonoid M S m).property)
 
 theorem finiteType_of_monoid_fg [IsMulFG M] : Algebra.FiniteType R S := by
   have := IsMulFG.of_surjective _ (toInvSubmonoid_surjective M S)

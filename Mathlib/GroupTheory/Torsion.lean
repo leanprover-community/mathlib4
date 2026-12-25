@@ -238,7 +238,7 @@ theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 variable {G} in
 @[to_additive]
 theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
-  g.prop
+  g.property
 
 @[to_additive]
 lemma torsion_prod : torsion (G × H) = (torsion G).prod (torsion H) := by
@@ -394,7 +394,7 @@ theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 
 @[to_additive]
 theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
-  g.prop
+  g.property
 
 @[to_additive]
 lemma torsion_eq_top_iff : torsion G = ⊤ ↔ IsMulTorsion G :=

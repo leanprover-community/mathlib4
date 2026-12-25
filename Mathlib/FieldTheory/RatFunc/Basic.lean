@@ -335,8 +335,8 @@ def map [MonoidHomClass F R[X] S[X]] (φ : F) (hφ : R[X]⁰ ≤ S[X]⁰.comap �
     cases y using Localization.induction_on with | _ p'q'
     obtain ⟨p, q⟩ := pq
     obtain ⟨p', q'⟩ := p'q'
-    have hq : φ q ∈ S[X]⁰ := hφ q.prop
-    have hq' : φ q' ∈ S[X]⁰ := hφ q'.prop
+    have hq : φ q ∈ S[X]⁰ := hφ q.property
+    have hq' : φ q' ∈ S[X]⁰ := hφ q'.property
     have hqq' : φ ↑(q * q') ∈ S[X]⁰ := by simpa using Submonoid.mul_mem _ hq hq'
     simp_rw [← ofFractionRing_mul, Localization.mk_mul, liftOn_ofFractionRing_mk, dite_eq_left hq,
       dite_eq_left hq', dite_eq_left hqq', ← ofFractionRing_mul, Submonoid.coe_mul, map_mul,
@@ -345,7 +345,7 @@ def map [MonoidHomClass F R[X] S[X]] (φ : F) (hφ : R[X]⁰ ≤ S[X]⁰.comap �
 theorem map_apply_ofFractionRing_mk [MonoidHomClass F R[X] S[X]] (φ : F)
     (hφ : R[X]⁰ ≤ S[X]⁰.comap φ) (n : R[X]) (d : R[X]⁰) :
     map φ hφ (ofFractionRing (Localization.mk n d)) =
-      ofFractionRing (Localization.mk (φ n) ⟨φ d, hφ d.prop⟩) := by
+      ofFractionRing (Localization.mk (φ n) ⟨φ d, hφ d.property⟩) := by
   simp only [map, MonoidHom.coe_mk, OneHom.coe_mk, liftOn_ofFractionRing_mk,
     Submonoid.mem_comap.mp (hφ d.property), ↓reduceDIte]
 

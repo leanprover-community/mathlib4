@@ -72,17 +72,17 @@ theorem star_mem_iff {U : R} : star U ∈ unitary R ↔ U ∈ unitary R :=
   ⟨fun h => star_star U ▸ star_mem h, star_mem⟩
 
 instance : Star (unitary R) :=
-  ⟨fun U => ⟨star U, star_mem U.prop⟩⟩
+  ⟨fun U => ⟨star U, star_mem U.property⟩⟩
 
 @[simp, norm_cast]
 theorem coe_star {U : unitary R} : ↑(star U) = (star U : R) :=
   rfl
 
 theorem coe_star_mul_self (U : unitary R) : (star U : R) * U = 1 :=
-  star_mul_self_of_mem U.prop
+  star_mul_self_of_mem U.property
 
 theorem coe_mul_star_self (U : unitary R) : (U : R) * star U = 1 :=
-  mul_star_self_of_mem U.prop
+  mul_star_self_of_mem U.property
 
 @[simp]
 theorem star_mul_self (U : unitary R) : star U * U = 1 :=
@@ -307,10 +307,10 @@ lemma smul_mem_of_mem {r : R} {a : A} (hr : r ∈ unitary R) (ha : a ∈ unitary
 
 lemma smul_mem (r : unitary R) {a : A} (ha : a ∈ unitary A) :
     r • a ∈ unitary A :=
-  smul_mem_of_mem (R := R) r.prop ha
+  smul_mem_of_mem (R := R) r.property ha
 
 instance : SMul (unitary R) (unitary A) where
-  smul r a := ⟨r • a, smul_mem r a.prop⟩
+  smul r a := ⟨r • a, smul_mem r a.property⟩
 
 @[simp, norm_cast]
 lemma coe_smul (r : unitary R) (a : unitary A) : ↑(r • a) = r • (a : A) := rfl
@@ -411,8 +411,9 @@ lemma toMonoidHom_mapEquiv (f : R ≃⋆* S) :
 @[simps!]
 def _root_.unitarySubgroupUnitsEquiv {M : Type*} [Monoid M] [StarMul M] :
     unitarySubgroup Mˣ ≃* unitary M where
-  toFun x := ⟨x.val, congr($(x.prop.1).val), congr($(x.prop.2).val)⟩
-  invFun x := ⟨⟨x, star x, x.prop.2, x.prop.1⟩, Units.ext x.prop.1, Units.ext x.prop.2⟩
+  toFun x := ⟨x.val, congr($(x.property.1).val), congr($(x.property.2).val)⟩
+  invFun x := ⟨⟨x, star x, x.property.2, x.property.1⟩,
+    Units.ext x.property.1, Units.ext x.property.2⟩
   map_mul' _ _ := rfl
   left_inv _ := Subtype.ext <| Units.ext rfl
   right_inv _ := rfl

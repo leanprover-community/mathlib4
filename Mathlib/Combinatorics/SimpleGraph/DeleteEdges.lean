@@ -147,7 +147,7 @@ theorem induce_deleteIncidenceSet_of_notMem (G : SimpleGraph V) {s : Set V} {x :
     (G.deleteIncidenceSet x).induce s = G.induce s := by
   ext v₁ v₂
   simp_rw [comap_adj, Function.Embedding.coe_subtype, deleteIncidenceSet_adj, and_iff_left_iff_imp]
-  exact fun _ ↦ ⟨v₁.prop.ne_of_notMem h, v₂.prop.ne_of_notMem h⟩
+  exact fun _ ↦ ⟨v₁.property.ne_of_notMem h, v₂.property.ne_of_notMem h⟩
 
 variable [Fintype V] [DecidableEq V]
 

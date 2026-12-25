@@ -121,7 +121,7 @@ theorem enum_univ (x : α) : enum univ .univ x = ⟨x, mem_univ x⟩ := by
 theorem enum_anti {hs : IsCofinal s} {t : Set α} {x : α} (h : s ⊆ t) :
     enum t (hs.mono h) x ≤ (enum s hs x).val := by
   induction x using WellFoundedLT.induction with | ind x IH
-  exact enum_le_of_forall_lt (h (Subtype.prop _)) fun y hy ↦
+  exact enum_le_of_forall_lt (h (Subtype.property _)) fun y hy ↦
     (IH y hy).trans_lt ((enum s hs).strictMono hy)
 
 /-- A characterization of `Order.enum s _`: it is the unique strictly monotone function

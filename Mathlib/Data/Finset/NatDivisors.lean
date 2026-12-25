@@ -65,7 +65,7 @@ theorem Nat.Coprime.mul_injOn_divisors {m n : ℕ} (hmn : m.Coprime n) :
 theorem Nat.Coprime.divisors_mul {m n : ℕ} (hmn : m.Coprime n) :
     divisors (m * n) = (divisors m ×ˢ divisors n).attach.map
       ⟨fun p => p.val.1 * p.val.2,
-        fun i j hxy => Subtype.ext <| hmn.mul_injOn_divisors i.prop j.prop hxy⟩ := calc
+        fun i j hxy => Subtype.ext <| hmn.mul_injOn_divisors i.property j.property hxy⟩ := calc
   _ = ((divisors m ×ˢ divisors n).attach.image Subtype.val).image fun p ↦ p.1 * p.2 := by
     rw [Finset.attach_image_val, ← Finset.mul_def, Nat.divisors_mul]
   _ = _ := by rw [Finset.map_eq_image, Finset.image_image]; rfl

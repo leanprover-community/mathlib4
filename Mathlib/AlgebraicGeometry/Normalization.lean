@@ -466,7 +466,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
       simp only [← Scheme.Hom.comp_preimage, hf₂]
     have h₃ : f ⁻¹ᵁ U.val = toNormalization f ⁻¹ᵁ fromNormalization f ⁻¹ᵁ U.val := by
       simp [← Scheme.Hom.comp_preimage]
-    trans Spec.map (f₀.appLE (g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁) ≫ (U.prop.preimage g).fromSpec
+    trans Spec.map (f₀.appLE (g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁) ≫ (U.property.preimage g).fromSpec
     · simp only [comp_appLE, Spec.map_comp, Category.assoc, f₀]
       rw [app_eq_appLE,
         IsAffineOpen.SpecMap_appLE_fromSpec _ _ ((U.property.preimage _).preimage _)]

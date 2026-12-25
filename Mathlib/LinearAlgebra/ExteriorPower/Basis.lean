@@ -78,7 +78,7 @@ lemma ιMultiDual_apply_nondiag (s t : powersetCard I n) (hst : s ≠ t) :
   by_contra h
   apply hit
   rw [h, powersetCard.ofFinEmbEquiv_symm_apply, ← powersetCard.mem_coe_iff]
-  exact Finset.orderEmbOfFin_mem t.val t.prop j
+  exact Finset.orderEmbOfFin_mem t.val t.property j
 
 /-- If `b` is a basis of `M` (indexed by a linearly ordered type), then the family
 `exteriorPower.ιMulti R n b` of the `n`-fold exterior products of its elements is linearly

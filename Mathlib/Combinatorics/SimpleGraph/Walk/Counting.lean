@@ -64,7 +64,7 @@ def walkLengthTwoEquivCommonNeighbors (u v : V) :
     {p : G.Walk u v // p.length = 2} ≃ G.commonNeighbors u v where
   toFun p := ⟨p.val.snd, match p with
     | ⟨.cons _ (.cons _ .nil), _⟩ => ⟨‹G.Adj u _›, ‹G.Adj _ v›.symm⟩⟩
-  invFun w := ⟨w.prop.1.toWalk.concat w.prop.2.symm, rfl⟩
+  invFun w := ⟨w.property.1.toWalk.concat w.property.2.symm, rfl⟩
   left_inv | ⟨.cons _ (.cons _ .nil), hp⟩ => by rfl
 
 section LocallyFinite
@@ -178,10 +178,10 @@ variable [DecidableEq V] [Fintype V] [DecidableRel G.Adj]
 
 instance Path.instFintype {u v : V} : Fintype (G.Path u v) where
   elems := (univ (α := { p : G.Walk u v | p.IsPath ∧ p.length < Fintype.card V })).map
-    ⟨fun p ↦ { val := p.val, property := p.prop.left },
+    ⟨fun p ↦ { val := p.val, property := p.property.left },
      fun _ _ h ↦ SetCoe.ext <| Subtype.mk.injEq .. ▸ h⟩
   complete p := mem_map.mpr ⟨
-    ⟨p.val, ⟨p.prop, p.prop.length_lt⟩⟩,
+    ⟨p.val, ⟨p.property, p.property.length_lt⟩⟩,
     ⟨mem_univ _, rfl⟩⟩
 
 end Fintype

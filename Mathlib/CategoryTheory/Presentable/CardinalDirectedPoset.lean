@@ -371,7 +371,7 @@ cardinality `< κ` and have a terminal object. -/
 def PropSet (S : Set J.obj) : Prop :=
   HasCardinalLT S κ ∧ HasTerminal S
 
-instance (S : Subtype J.PropSet) : HasTerminal S := S.prop.2
+instance (S : Subtype J.PropSet) : HasTerminal S := S.property.2
 
 instance (S : Subtype J.PropSet) : IsCardinalFiltered S κ :=
   isCardinalFiltered_of_hasTerminal _ _
@@ -438,7 +438,7 @@ lemma isCardinalFilteredGenerator_hasCardinalLTWithTerminal :
       diag := _
       ι := _
       isColimit := isColimitCocone J
-      prop_diag_obj j := j.prop }⟩⟩
+      prop_diag_obj j := j.property }⟩⟩
 
 instance : IsCardinalAccessibleCategory (CardinalDirectedPoset κ) κ where
   exists_generator :=
@@ -461,7 +461,7 @@ instance : IsCardinalFiltered (SetCardinalLT κ X) κ :=
   isCardinalFiltered_preorder _ _
     (fun K f hK ↦
       ⟨⟨⋃ (k : K), (f k).val, hasCardinalLT_iUnion _
-        (by rwa [hasCardinalLT_iff_cardinal_mk_lt]) (fun k ↦ (f k).prop)⟩,
+        (by rwa [hasCardinalLT_iff_cardinal_mk_lt]) (fun k ↦ (f k).property)⟩,
       Set.subset_iUnion (fun k ↦ (f k).val)⟩)
 
 /-- Given a regular cardinal `κ` and a type `X`, this is the `κ`-filtered

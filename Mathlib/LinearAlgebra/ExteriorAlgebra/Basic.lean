@@ -354,7 +354,7 @@ lemma ιMulti_span_fixedDegree (n : ℕ) :
   refine ⟨fun i => ιInv (f i).val, ?_⟩
   rw [ιMulti_apply]
   congr with i
-  obtain ⟨v, hv⟩ := (f i).prop
+  obtain ⟨v, hv⟩ := (f i).property
   rw [← hv, ι_leftInverse]
 
 /-- Given a linearly ordered family `v` of vectors of `M` and a natural number `n`, produce the

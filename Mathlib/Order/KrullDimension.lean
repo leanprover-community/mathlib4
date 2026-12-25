@@ -997,7 +997,7 @@ variable {α : Type*} [Preorder α]
     intro ⟨i, hi⟩
     by_cases hzero : i = 0
     · subst i
-      exact (f 1).prop
+      exact (f 1).property
     · suffices f i < f (i + 1) by simp [Fin.ext_iff, hzero, this]
       apply hstrictmono
       lia

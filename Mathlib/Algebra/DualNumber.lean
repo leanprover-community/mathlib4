@@ -152,22 +152,22 @@ def lift :
     toFun := fun fe => ⟨
       (fe.val.1, MulOpposite.op fe.val.2 • fe.val.1.toLinearMap),
       fun x y => show (fe.val.1 x * fe.val.2) * (fe.val.1 y * fe.val.2) = 0 by
-        rw [(fe.prop.2 _).mul_mul_mul_comm, fe.prop.1, mul_zero],
+        rw [(fe.property.2 _).mul_mul_mul_comm, fe.property.1, mul_zero],
       fun r x => show fe.val.1 (r * x) * fe.val.2 = fe.val.1 r * (fe.val.1 x * fe.val.2) by
         rw [map_mul, mul_assoc],
       fun r x => show fe.val.1 (x * r) * fe.val.2 = (fe.val.1 x * fe.val.2) * fe.val.1 r by
-        rw [map_mul, (fe.prop.2 _).right_comm]⟩
+        rw [map_mul, (fe.property.2 _).right_comm]⟩
     invFun := fun fg => ⟨
       (fg.val.1, fg.val.2 1),
-      fg.prop.1 _ _,
+      fg.property.1 _ _,
       fun a => show fg.val.2 1 * fg.val.1 a = fg.val.1 a * fg.val.2 1 by
-        rw [← fg.prop.2.1, ← fg.prop.2.2, smul_eq_mul, op_smul_eq_mul, mul_one, one_mul]⟩
+        rw [← fg.property.2.1, ← fg.property.2.2, smul_eq_mul, op_smul_eq_mul, mul_one, one_mul]⟩
     left_inv := fun fe => Subtype.ext <| Prod.ext rfl <|
       show fe.val.1 1 * fe.val.2 = fe.val.2 by
         rw [map_one, one_mul]
     right_inv := fun fg => Subtype.ext <| Prod.ext rfl <| LinearMap.ext fun x =>
       show fg.val.1 x * fg.val.2 1 = fg.val.2 x by
-        rw [← fg.prop.2.1, smul_eq_mul, mul_one] }
+        rw [← fg.property.2.1, smul_eq_mul, mul_one] }
 
 theorem lift_apply_apply (fe : {_fe : (A →ₐ[R] B) × B // _}) (a : A[ε]) :
     lift fe a = fe.val.1 a.fst + fe.val.1 a.snd * fe.val.2 := rfl

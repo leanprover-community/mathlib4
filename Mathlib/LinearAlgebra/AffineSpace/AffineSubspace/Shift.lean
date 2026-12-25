@@ -81,10 +81,12 @@ theorem shift_eq {s : AffineSubspace k P} (p : s) (c : P) (r : k) :
   simp only [mem_map, AffineEquiv.coe_toAffineMap, AffineEquiv.constVAdd_apply]
   constructor <;> intro ⟨x, hx, heq⟩ <;> rw [← heq]
   · refine ⟨(1 - r) • (p.val -ᵥ h.some.val) +ᵥ x, ?_, ?_⟩
-    · exact vadd_mem_of_mem_direction (smul_mem _ _ (vsub_mem_direction p.prop h.some.prop)) hx
+    · exact vadd_mem_of_mem_direction
+        (smul_mem _ _ (vsub_mem_direction p.property h.some.property)) hx
     · rw [vadd_vadd, ← smul_add, vsub_add_vsub_cancel]
   · refine ⟨(1 - r) • (h.some.val -ᵥ p.val) +ᵥ x, ?_, ?_⟩
-    · exact vadd_mem_of_mem_direction (smul_mem _ _ (vsub_mem_direction h.some.prop p.prop)) hx
+    · exact vadd_mem_of_mem_direction
+        (smul_mem _ _ (vsub_mem_direction h.some.property p.property)) hx
     · rw [vadd_vadd, ← smul_add, vsub_add_vsub_cancel]
 
 @[simp]
@@ -172,14 +174,14 @@ theorem shift_eq_map_homothety (s : AffineSubspace k P) (c : P) {r : k} (hr : Is
     simpa [homothety_def]
   constructor <;> intro ⟨x, hmem, heq⟩ <;> rw [← heq]
   · refine ⟨t • (x -ᵥ h.some.val) +ᵥ h.some.val, ?_, ?_⟩
-    · refine vadd_mem_of_mem_direction ?_ h.some.prop
-      exact smul_mem _ _ <| vsub_mem_direction hmem h.some.prop
+    · refine vadd_mem_of_mem_direction ?_ h.some.property
+      exact smul_mem _ _ <| vsub_mem_direction hmem h.some.property
     · rw [vadd_vsub_assoc, smul_add, smul_smul, ht, sub_eq_add_neg, add_smul, one_smul, one_smul,
         neg_smul, ← smul_neg, neg_vsub_eq_vsub_rev]
       simp_rw [add_comm _ (r • (h.some.val -ᵥ c)), ← vadd_vadd, vsub_vadd_comm x h.some.val c]
   · refine ⟨r • (x -ᵥ h.some.val) +ᵥ h.some.val, ?_, ?_⟩
-    · refine vadd_mem_of_mem_direction ?_ h.some.prop
-      exact smul_mem _ _ <| vsub_mem_direction hmem h.some.prop
+    · refine vadd_mem_of_mem_direction ?_ h.some.property
+      exact smul_mem _ _ <| vsub_mem_direction hmem h.some.property
     · rw [sub_eq_add_neg, add_smul, one_smul, neg_smul, ← smul_neg, neg_vsub_eq_vsub_rev,
         ← vadd_vadd, vadd_vadd _ _ h.some.val, ← smul_add, add_comm, vsub_add_vsub_cancel,
         vadd_vadd, add_comm, ← vadd_vadd, vsub_vadd]

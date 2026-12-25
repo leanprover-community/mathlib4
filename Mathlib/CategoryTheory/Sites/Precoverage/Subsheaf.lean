@@ -145,11 +145,11 @@ lemma small_subsheafify_of_small
         have hu := (hF _ hR) _ hy
         exact hu.unique hu.choose_spec.1 ht⟩
   choose i hi using this
-  have : Function.Injective (fun x : { x // K.SubsheafClosure 𝒮 X x } ↦ i x x.prop) := by
+  have : Function.Injective (fun x : { x // K.SubsheafClosure 𝒮 X x } ↦ i x x.property) := by
     intro x y hxy
     ext
     apply Option.some_injective
-    simp [← hi _ x.prop, ← hi _ y.prop, hxy]
+    simp [← hi _ x.property, ← hi _ y.property, hxy]
   exact small_of_injective this
 
 end Precoverage

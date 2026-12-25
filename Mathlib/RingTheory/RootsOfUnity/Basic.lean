@@ -128,10 +128,10 @@ theorem rootsOfUnity.coe_pow [CommMonoid R] (ζ : rootsOfUnity k R) (m : ℕ) :
 to the `n`th roots of unity in `M`. -/
 def rootsOfUnityUnitsMulEquiv (M : Type*) [CommMonoid M] (n : ℕ) :
     rootsOfUnity n Mˣ ≃* rootsOfUnity n M where
-  toFun ζ := ⟨ζ.val, (mem_rootsOfUnity ..).mpr <| (mem_rootsOfUnity' ..).mp ζ.prop⟩
+  toFun ζ := ⟨ζ.val, (mem_rootsOfUnity ..).mpr <| (mem_rootsOfUnity' ..).mp ζ.property⟩
   invFun ζ := ⟨toUnits ζ.val, by
     simp only [mem_rootsOfUnity, ← map_pow, EmbeddingLike.map_eq_one_iff]
-    exact (mem_rootsOfUnity ..).mp ζ.prop⟩
+    exact (mem_rootsOfUnity ..).mp ζ.property⟩
   left_inv ζ := by simp only [toUnits_val_apply, Subtype.coe_eta]
   right_inv ζ := by simp only [val_toUnits_apply, Subtype.coe_eta]
   map_mul' ζ ζ' := by simp only [Subgroup.coe_mul, Units.val_mul, MulMemClass.mk_mul_mk]
@@ -144,7 +144,7 @@ variable [CommMonoid R] [CommMonoid S] [FunLike F R S]
 def restrictRootsOfUnity [MonoidHomClass F R S] (σ : F) (n : ℕ) :
     rootsOfUnity n R →* rootsOfUnity n S :=
   { toFun := fun ξ ↦ ⟨Units.map σ (ξ : Rˣ), by
-      rw [mem_rootsOfUnity, ← map_pow, Units.ext_iff, Units.coe_map, ξ.prop]
+      rw [mem_rootsOfUnity, ← map_pow, Units.ext_iff, Units.coe_map, ξ.property]
       exact map_one σ⟩
     map_one' := by ext1; simp only [OneMemClass.coe_one, map_one]
     map_mul' := fun ξ₁ ξ₂ ↦ by
@@ -316,7 +316,7 @@ def monoidHomMulEquivRootsOfUnityOfGenerator {G : Type*} [CommGroup G] {g : G}
       ← map_pow, pow_card_eq_one', map_one, Units.val_one]⟩
   invFun ζ := monoidHomOfForallMemZpowers hg (g' := (ζ.val : G')) <| by
     simpa only [orderOf_eq_card_of_forall_mem_zpowers hg, orderOf_dvd_iff_pow_eq_one,
-      ← Units.val_pow_eq_pow_val, Units.val_eq_one] using! ζ.prop
+      ← Units.val_pow_eq_pow_val, Units.val_eq_one] using! ζ.property
   left_inv φ := (MonoidHom.eq_iff_eq_on_generator hg _ φ).mpr <| by
     simp only [IsUnit.unit_spec, monoidHomOfForallMemZpowers_apply_gen]
   right_inv φ := Subtype.ext <| by

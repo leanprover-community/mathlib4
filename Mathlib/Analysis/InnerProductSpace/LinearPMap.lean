@@ -99,7 +99,7 @@ def adjointDomain : Submodule 𝕜 F where
 /-- The operator `fun x ↦ ⟪y, T x⟫` considered as a continuous linear operator
 from `T.adjointDomain` to `𝕜`. -/
 def adjointDomainMkCLM (y : T.adjointDomain) : StrongDual 𝕜 T.domain :=
-  ⟨(innerₛₗ 𝕜 (y : F)).comp T.toFun, y.prop⟩
+  ⟨(innerₛₗ 𝕜 (y : F)).comp T.toFun, y.property⟩
 
 theorem adjointDomainMkCLM_apply (y : T.adjointDomain) (x : T.domain) :
     adjointDomainMkCLM T y x = ⟪(y : F), T x⟫ :=

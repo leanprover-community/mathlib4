@@ -111,13 +111,13 @@ lemma fibres_surjective
 
 def coverToFun {S T X Y : Type*} (i : Y → T) (π : T → S × Option X) :
     T ⊕ {xy : Y × Y // π (i xy.1) = π (i xy.2)} → {xy : T × T // π xy.1 = π xy.2} :=
-  Sum.elim (fun t ↦ ⟨(t, t), rfl⟩) (fun xy ↦ ⟨(i xy.val.1, i xy.val.2), xy.prop⟩)
+  Sum.elim (fun t ↦ ⟨(t, t), rfl⟩) (fun xy ↦ ⟨(i xy.val.1, i xy.val.2), xy.property⟩)
 
 @[grind =]
 lemma coverToFun_apply {S T X Y : Type*} (i : Y → T) (π : T → S × Option X)
     (t : T ⊕ {xy : Y × Y // π (i xy.1) = π (i xy.2)}) :
     coverToFun i π t =
-      Sum.elim (fun t ↦ ⟨(t, t), rfl⟩) (fun xy ↦ ⟨(i xy.val.1, i xy.val.2), xy.prop⟩) t :=
+      Sum.elim (fun t ↦ ⟨(t, t), rfl⟩) (fun xy ↦ ⟨(i xy.val.1, i xy.val.2), xy.property⟩) t :=
   rfl
 
 lemma coverToFun_surjective (π : T → S × Option X) (σ : Option X → S → T)
@@ -269,7 +269,7 @@ lemma aux {S T : LightProfinite} (π : T ⟶ S ⊗ ℕ∪{∞}) [Epi π] :
   let π' := pullback.snd π (y' ▷ ℕ∪{∞})
   let σ' : ℕ∪{∞} → LightProfinite.of (S' π) → pullback π (y' ▷ ℕ∪{∞}) := fun n ↦
     pullback.lift _ _ (S'π n ≫ LightProfinite.fibreIncl _ _) (lift (𝟙 _) (const _ n)) <| by
-      apply CartesianMonoidalCategory.hom_ext<;> ext x; exacts [x.prop n ∞, (x.val n).prop]
+      apply CartesianMonoidalCategory.hom_ext<;> ext x; exacts [x.property n ∞, (x.val n).property]
   have hσ (x : ℕ∪{∞}) (s : LightProfinite.of (S' π)) : (π' (σ' x s)).1 = s := rfl
   have hσ' (x : ℕ∪{∞}) (s : LightProfinite.of (S' π)) : (π' (σ' x s)).2 = x := rfl
   -- The space `T'` is given by the union of the images of the `σ'` together
@@ -355,7 +355,7 @@ public theorem LightCondensed.internallyProjective_free_natUnionInfty :
     have : LightProfinite.fibreIncl ∞ (π' ≫ snd _ _) ≫ π' =
         LightProfinite.fibreIncl ∞ (π' ≫ snd _ _) ≫ π' ≫ fst _ _ ≫
           lift (𝟙 _) (const S' (∞ : ℕ∪{∞})) :=
-      CartesianMonoidalCategory.hom_ext _ _ rfl (by ext a; exact a.prop)
+      CartesianMonoidalCategory.hom_ext _ _ rfl (by ext a; exact a.property)
     rw [reassoc_of% this, reassoc_of% split.id]
   · have h : IsEmpty (S' ⊗ ℕ∪{∞}) := isEmpty_prod.mpr <| Or.inl <| by simpa using hS'
     have : IsIso π' := ⟨ConcreteCategory.ofHom ⟨(h.elim ·), continuous_of_const <| by aesop⟩,

@@ -286,7 +286,7 @@ private theorem right_inverse_aux : ∀ n, toFunAux (ofNat s n) = n
           simp only [h.2, and_true]
           exact Or.symm (lt_or_eq_of_le ((@lt_succ_iff_le _ _ _ ⟨m, h.2⟩ _).1 h.1)),
          fun h =>
-          h.elim (fun h => h.symm ▸ ⟨lt_succ_self _, (ofNat s n).prop⟩) fun h =>
+          h.elim (fun h => h.symm ▸ ⟨lt_succ_self _, (ofNat s n).property⟩) fun h =>
             ⟨h.1.trans (lt_succ_self _), h.2⟩⟩
     simp only [toFunAux_eq, ofNat] at ih ⊢
     conv =>

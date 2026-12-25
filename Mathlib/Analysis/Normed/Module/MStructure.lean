@@ -156,14 +156,14 @@ theorem join [FaithfulSMul M X] {P Q : M} (h₁ : IsLprojection X P) (h₂ : IsL
   noncomm_ring
 
 instance Subtype.instCompl : Compl { f : M // IsLprojection X f } :=
-  ⟨fun P => ⟨1 - P, P.prop.Lcomplement⟩⟩
+  ⟨fun P => ⟨1 - P, P.property.Lcomplement⟩⟩
 
 @[simp]
 theorem coe_compl (P : { P : M // IsLprojection X P }) : ↑Pᶜ = (1 : M) - ↑P :=
   rfl
 
 instance Subtype.inf [FaithfulSMul M X] : Min { P : M // IsLprojection X P } :=
-  ⟨fun P Q => ⟨P * Q, P.prop.mul Q.prop⟩⟩
+  ⟨fun P Q => ⟨P * Q, P.property.mul Q.property⟩⟩
 
 @[simp]
 theorem coe_inf [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
@@ -171,7 +171,7 @@ theorem coe_inf [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
   rfl
 
 instance Subtype.sup [FaithfulSMul M X] : Max { P : M // IsLprojection X P } :=
-  ⟨fun P Q => ⟨P + Q - P * Q, P.prop.join Q.prop⟩⟩
+  ⟨fun P Q => ⟨P + Q - P * Q, P.property.join Q.property⟩⟩
 
 @[simp]
 theorem coe_sup [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
@@ -179,7 +179,7 @@ theorem coe_sup [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
   rfl
 
 instance Subtype.sdiff [FaithfulSMul M X] : SDiff { P : M // IsLprojection X P } :=
-  ⟨fun P Q => ⟨P * (1 - Q), P.prop.mul Q.prop.Lcomplement⟩⟩
+  ⟨fun P Q => ⟨P * (1 - Q), P.property.mul Q.property.Lcomplement⟩⟩
 
 @[simp]
 theorem coe_sdiff [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
@@ -189,11 +189,11 @@ theorem coe_sdiff [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
 instance Subtype.partialOrder [FaithfulSMul M X] :
     PartialOrder { P : M // IsLprojection X P } where
   le P Q := (↑P : M) = ↑(P ⊓ Q)
-  le_refl P := by simpa only [coe_inf, ← sq] using P.prop.proj.eq.symm
+  le_refl P := by simpa only [coe_inf, ← sq] using P.property.proj.eq.symm
   le_trans P Q R h₁ h₂ := by
     simp only [coe_inf] at h₁ h₂ ⊢
     rw [h₁, mul_assoc, ← h₂]
-  le_antisymm P Q h₁ h₂ := Subtype.ext (by convert (P.prop.commute Q.prop).eq)
+  le_antisymm P Q h₁ h₂ := Subtype.ext (by convert (P.property.commute Q.property).eq)
 
 theorem le_def [FaithfulSMul M X] (P Q : { P : M // IsLprojection X P }) :
     P ≤ Q ↔ (P : M) = ↑(P ⊓ Q) :=
@@ -208,7 +208,7 @@ theorem coe_zero : ↑(0 : { P : M // IsLprojection X P }) = (0 : M) :=
   rfl
 
 instance Subtype.one : One { P : M // IsLprojection X P } :=
-  ⟨⟨1, sub_zero (1 : M) ▸ (0 : { P : M // IsLprojection X P }).prop.Lcomplement⟩⟩
+  ⟨⟨1, sub_zero (1 : M) ▸ (0 : { P : M // IsLprojection X P }).property.Lcomplement⟩⟩
 
 @[simp]
 theorem coe_one : ↑(1 : { P : M // IsLprojection X P }) = (1 : M) :=
@@ -235,17 +235,17 @@ theorem compl_mul {P : { P : M // IsLprojection X P }} {Q : M} : ↑Pᶜ * Q = Q
   rw [coe_compl, sub_mul, one_mul]
 
 theorem mul_compl_self {P : { P : M // IsLprojection X P }} : (↑P : M) * ↑Pᶜ = 0 := by
-  rw [coe_compl, P.prop.proj.mul_one_sub_self]
+  rw [coe_compl, P.property.proj.mul_one_sub_self]
 
 theorem distrib_lattice_lemma [FaithfulSMul M X] {P Q R : { P : M // IsLprojection X P }} :
     ((↑P : M) + ↑Pᶜ * R) * (↑P + ↑Q * ↑R * ↑Pᶜ) = ↑P + ↑Q * ↑R * ↑Pᶜ := by
   rw [add_mul, mul_add, mul_add, (mul_assoc _ (R : M) (↑Q * ↑R * ↑Pᶜ)),
-    ← mul_assoc (R : M) (↑Q * ↑R) _, ← coe_inf Q, (Pᶜ.prop.commute R.prop).eq,
-    ((Q ⊓ R).prop.commute Pᶜ.prop).eq, (R.prop.commute (Q ⊓ R).prop).eq, coe_inf Q,
-    mul_assoc (Q : M), ← mul_assoc, mul_assoc (R : M), (Pᶜ.prop.commute P.prop).eq, mul_compl_self,
-    zero_mul, mul_zero, zero_add, add_zero, ← mul_assoc, P.prop.proj.eq,
-    R.prop.proj.eq, ← coe_inf Q, mul_assoc, ((Q ⊓ R).prop.commute Pᶜ.prop).eq, ← mul_assoc,
-    Pᶜ.prop.proj.eq]
+    ← mul_assoc (R : M) (↑Q * ↑R) _, ← coe_inf Q, (Pᶜ.property.commute R.property).eq,
+    ((Q ⊓ R).property.commute Pᶜ.property).eq, (R.property.commute (Q ⊓ R).property).eq, coe_inf Q,
+    mul_assoc (Q : M), ← mul_assoc, mul_assoc (R : M), (Pᶜ.property.commute P.property).eq,
+    mul_compl_self, zero_mul, mul_zero, zero_add, add_zero, ← mul_assoc, P.property.proj.eq,
+    R.property.proj.eq, ← coe_inf Q, mul_assoc, ((Q ⊓ R).property.commute Pᶜ.property).eq,
+    ← mul_assoc, Pᶜ.property.proj.eq]
 
 /-- This instance was created as an auxiliary definition when defining `Subtype.distribLattice`
 all at once would cause a timeout. That is no longer the case. Keeping this as a useful shortcut.
@@ -254,20 +254,20 @@ instance [FaithfulSMul M X] : Lattice { P : M // IsLprojection X P } where
   sup := max
   inf := min
   le_sup_left P Q := by
-    rw [le_def, coe_inf, coe_sup, ← add_sub, mul_add, mul_sub, ← mul_assoc, P.prop.proj.eq,
+    rw [le_def, coe_inf, coe_sup, ← add_sub, mul_add, mul_sub, ← mul_assoc, P.property.proj.eq,
       sub_self, add_zero]
   le_sup_right P Q := by
-    rw [le_def, coe_inf, coe_sup, ← add_sub, mul_add, mul_sub, (P.prop.commute Q.prop).eq,
-      ← mul_assoc, Q.prop.proj.eq, add_sub_cancel]
+    rw [le_def, coe_inf, coe_sup, ← add_sub, mul_add, mul_sub, (P.property.commute Q.property).eq,
+      ← mul_assoc, Q.property.proj.eq, add_sub_cancel]
   sup_le P Q R := by
     rw [le_def, le_def, le_def, coe_inf, coe_inf, coe_sup, coe_inf, coe_sup, ← add_sub, add_mul,
       sub_mul, mul_assoc]
     intro h₁ h₂
     rw [← h₂, ← h₁]
   inf_le_left P Q := by
-    rw [le_def, coe_inf, coe_inf, coe_inf, mul_assoc, (Q.prop.commute P.prop).eq, ← mul_assoc,
-      P.prop.proj.eq]
-  inf_le_right P Q := by rw [le_def, coe_inf, coe_inf, coe_inf, mul_assoc, Q.prop.proj.eq]
+    rw [le_def, coe_inf, coe_inf, coe_inf, mul_assoc, (Q.property.commute P.property).eq,
+      ← mul_assoc, P.property.proj.eq]
+  inf_le_right P Q := by rw [le_def, coe_inf, coe_inf, coe_inf, mul_assoc, Q.property.proj.eq]
   le_inf P Q R := by
     rw [le_def, le_def, le_def, coe_inf, coe_inf, coe_inf, coe_inf, ← mul_assoc]
     intro h₁ h₂
@@ -278,14 +278,14 @@ instance Subtype.distribLattice [FaithfulSMul M X] :
   le_sup_inf P Q R := by
     have e₁ : ↑((P ⊔ Q) ⊓ (P ⊔ R)) = ↑P + ↑Q * (R : M) * ↑Pᶜ := by
       rw [coe_inf, coe_sup, coe_sup, ← add_sub, ← add_sub, ← compl_mul, ← compl_mul, add_mul,
-        mul_add, (Pᶜ.prop.commute Q.prop).eq, mul_add, ← mul_assoc, mul_assoc (Q : M),
-        (Pᶜ.prop.commute P.prop).eq, mul_compl_self, zero_mul, mul_zero,
-        zero_add, add_zero, ← mul_assoc, mul_assoc (Q : M), P.prop.proj.eq, Pᶜ.prop.proj.eq,
-        mul_assoc, (Pᶜ.prop.commute R.prop).eq, ← mul_assoc]
+        mul_add, (Pᶜ.property.commute Q.property).eq, mul_add, ← mul_assoc, mul_assoc (Q : M),
+        (Pᶜ.property.commute P.property).eq, mul_compl_self, zero_mul, mul_zero,
+        zero_add, add_zero, ← mul_assoc, mul_assoc (Q : M), P.property.proj.eq, Pᶜ.property.proj.eq,
+        mul_assoc, (Pᶜ.property.commute R.property).eq, ← mul_assoc]
     have e₂ : ↑((P ⊔ Q) ⊓ (P ⊔ R)) * ↑(P ⊔ Q ⊓ R) = (P : M) + ↑Q * ↑R * ↑Pᶜ := by
       rw [coe_inf, coe_sup, coe_sup, coe_sup, ← add_sub, ← add_sub, ← add_sub, ← compl_mul, ←
-        compl_mul, ← compl_mul, (Pᶜ.prop.commute (Q ⊓ R).prop).eq, coe_inf, mul_assoc,
-        distrib_lattice_lemma, (Q.prop.commute R.prop).eq, distrib_lattice_lemma]
+        compl_mul, ← compl_mul, (Pᶜ.property.commute (Q ⊓ R).property).eq, coe_inf, mul_assoc,
+        distrib_lattice_lemma, (Q.property.commute R.property).eq, distrib_lattice_lemma]
     rw [le_def, e₁, coe_inf, e₂]
 
 instance Subtype.BooleanAlgebra [FaithfulSMul M X] :

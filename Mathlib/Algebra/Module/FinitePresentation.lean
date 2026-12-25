@@ -386,7 +386,7 @@ lemma Module.FinitePresentation.exists_lift_of_isLocalizedModule
       linearCombination_single, one_smul, LinearMap.map_smul_of_tower, ← hs, LinearMap.smul_apply,
       i, s₀, π]
     rw [← mul_smul, Finset.prod_erase_mul]
-    exact j.prop
+    exact j.property
   have : ∀ x : τ, ∃ s : S, s • (Finsupp.linearCombination R i x) = 0 := by
     intro x
     convert_to ∃ s : S, s • (Finsupp.linearCombination R i x) = s • 0
@@ -395,7 +395,7 @@ lemma Module.FinitePresentation.exists_lift_of_isLocalizedModule
     rw [← LinearMap.comp_apply, map_zero, hi, LinearMap.comp_apply]
     convert map_zero (s₀ • g)
     rw [← LinearMap.mem_ker, ← hτ]
-    exact Submodule.subset_span x.prop
+    exact Submodule.subset_span x.property
   choose s' hs' using this
   let s₁ := ∏ i : τ, s' i
   have : LinearMap.ker π ≤ LinearMap.ker (s₁ • Finsupp.linearCombination R i) := by

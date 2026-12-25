@@ -755,7 +755,7 @@ theorem basicOpen_basicOpen_is_basicOpen (g : Γ(X, X.basicOpen f)) :
   exact
     Submonoid.leftInv_le_isUnit _
       (IsLocalization.toInvSubmonoid (Submonoid.powers f) (Γ(X, X.basicOpen f))
-        _).prop
+        _).property
 
 include hU in
 theorem _root_.AlgebraicGeometry.exists_basicOpen_le_affine_inter
@@ -924,7 +924,7 @@ def arrowStalkMapIso (f : X ⟶ Y) {x : X} (U : Y.Opens)
 @[simps]
 def _root_.AlgebraicGeometry.Scheme.affineBasicOpen
     (X : Scheme) {U : X.affineOpens} (f : Γ(X, U)) : X.affineOpens :=
-  ⟨X.basicOpen f, U.prop.basicOpen f⟩
+  ⟨X.basicOpen f, U.property.basicOpen f⟩
 
 lemma _root_.AlgebraicGeometry.Scheme.affineBasicOpen_le
     (X : Scheme) {V : X.affineOpens} (f : Γ(X, V.val)) : X.affineBasicOpen f ≤ V :=
@@ -1052,7 +1052,8 @@ theorem of_affine_open_cover {X : Scheme} {P : X.affineOpens → Prop}
   have : ∀ (x : V.val), ∃ f : Γ(X, V), ↑x ∈ X.basicOpen f ∧ P (X.affineBasicOpen f) := by
     intro x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (iSup_U.ge (Set.mem_univ x))
-    obtain ⟨f, g, e, hf⟩ := exists_basicOpen_le_affine_inter V.prop (U i).prop x ⟨x.prop, hi⟩
+    obtain ⟨f, g, e, hf⟩ :=
+      exists_basicOpen_le_affine_inter V.property (U i).property x ⟨x.property, hi⟩
     refine ⟨f, hf, ?_⟩
     convert basicOpen _ g (hU i) using 1
     ext1
@@ -1064,7 +1065,7 @@ theorem of_affine_open_cover {X : Scheme} {P : X.affineOpens → Prop}
     rintro ⟨i, hi⟩
     obtain ⟨x, rfl⟩ := ht₁ hi
     exact hf₂ x
-  rw [← V.prop.self_le_iSup_basicOpen_iff]
+  rw [← V.property.self_le_iSup_basicOpen_iff]
   intro x hx
   rw [iSup_range', Opens.mem_iSup]
   exact ⟨_, hf₁ ⟨x, hx⟩⟩

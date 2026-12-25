@@ -368,7 +368,7 @@ theorem isCyclic_iff_card_le_three :
 of `alternatingGroup s`, when `s : Finset α`. -/
 def ofSubtype (s : Finset α) : alternatingGroup s →* alternatingGroup α where
   toFun x := ⟨Perm.ofSubtype (x : Perm s), by
-    rw [mem_alternatingGroup, sign_ofSubtype, mem_alternatingGroup.mp x.prop]⟩
+    rw [mem_alternatingGroup, sign_ofSubtype, mem_alternatingGroup.mp x.property]⟩
   map_mul' := by simp
   map_one' := by simp
 

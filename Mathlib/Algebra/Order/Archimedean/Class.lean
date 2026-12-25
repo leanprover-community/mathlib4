@@ -764,7 +764,7 @@ instance [Nontrivial M] : Nonempty (FiniteMulArchimedeanClass M) := by
 /-- Lift a `f : {a : M // a ≠ 1} → α` function to `FiniteMulArchimedeanClass M → α`. -/
 @[to_additive /-- Lift a `f : {a : M // a ≠ 0} → α` function to `FiniteArchimedeanClass M → α`. -/]
 def lift {α : Type*} (f : {a : M // a ≠ 1} → α)
-    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.prop = mk b.val b.prop → f a = f b) :
+    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.property = mk b.val b.property → f a = f b) :
     FiniteMulArchimedeanClass M → α := fun ⟨A, hA⟩ ↦ by
   refine (MulArchimedeanClass.lift
     (fun b ↦ if h : b = 1 then ⊤ else WithTop.some (f ⟨b, h⟩)) (fun a b h' ↦ ?_) A).untop ?_
@@ -778,7 +778,7 @@ def lift {α : Type*} (f : {a : M // a ≠ 1} → α)
 
 @[to_additive (attr := simp)]
 theorem lift_mk {α : Type*} (f : {a : M // a ≠ 1} → α)
-    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.prop = mk b.val b.prop → f a = f b)
+    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.property = mk b.val b.property → f a = f b)
     {a : M} (ha : a ≠ 1) :
     lift f h (mk a ha) = f ⟨a, ha⟩ := by simp [lift, mk, ha]
 
@@ -788,7 +788,7 @@ monotone function `FiniteMulArchimedeanClass M →o α`. -/
 classes to a monotone function `FiniteArchimedeanClass M₁ →o α`. -/]
 def liftOrderHom {α : Type*} [PartialOrder α]
     (f : {a : M // a ≠ 1} → α)
-    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.prop ≤ mk b.val b.prop → f a ≤ f b) :
+    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.property ≤ mk b.val b.property → f a ≤ f b) :
     FiniteMulArchimedeanClass M →o α where
   toFun := lift f fun a b heq ↦ le_antisymm (h a b heq.le) (h b a heq.ge)
   monotone' A B hAB := by
@@ -799,7 +799,7 @@ def liftOrderHom {α : Type*} [PartialOrder α]
 @[to_additive (attr := simp)]
 theorem liftOrderHom_mk {α : Type*} [PartialOrder α]
     (f : {a : M // a ≠ 1} → α)
-    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.prop ≤ mk b.val b.prop → f a ≤ f b)
+    (h : ∀ (a b : {a : M // a ≠ 1}), mk a.val a.property ≤ mk b.val b.property → f a ≤ f b)
     {a : M} (ha : a ≠ 1) : liftOrderHom f h (mk a ha) = f ⟨a, ha⟩ :=
   lift_mk f (fun a b heq ↦ le_antisymm (h a b heq.le) (h b a heq.ge)) ha
 

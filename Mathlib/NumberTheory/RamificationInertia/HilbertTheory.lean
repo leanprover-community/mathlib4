@@ -191,7 +191,7 @@ of `B` above `𝓟` is equal to `P`. -/
 theorem eq_of_liesOver [P.IsPrime] [Finite (stabilizer G P)] (Q : Ideal B) [Q.IsPrime]
     [Q.LiesOver 𝓟] : Q = P := by
   obtain ⟨σ, rfl⟩ := 𝓟.exists_smul_eq_of_isGaloisGroup P Q (stabilizer G P)
-  exact σ.prop
+  exact σ.property
 
 /-- Let `R` be a decomposition ring of `P` and `𝓟` the prime of `R` below `P`. Then `P` is the
 only prime of `B` above `𝓟`. -/

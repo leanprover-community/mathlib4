@@ -183,7 +183,7 @@ protected noncomputable def equivOfSurjective {α β} (f : α ↪ β) (hf : Surj
 @[simps]
 noncomputable def _root_.Equiv.embeddingSurjectiveEquiv {α β} :
     { f : α ↪ β // Surjective f } ≃ (α ≃ β) where
-  toFun f := f.val.equivOfSurjective f.prop
+  toFun f := f.val.equivOfSurjective f.property
   invFun f := ⟨f, f.surjective⟩
   left_inv _ := rfl
   right_inv _ := by ext; rfl
@@ -473,7 +473,7 @@ variable {α : Type*}
 into a sum of subtypes `{x // p x} ⊕ {x // q x}` such that `¬ p x` is sent to the right. -/
 def subtypeOrLeftEmbedding (p q : α → Prop) [DecidablePred p] :
     { x // p x ∨ q x } ↪ { x // p x } ⊕ { x // q x } :=
-  ⟨fun x => if h : p x then Sum.inl ⟨x, h⟩ else Sum.inr ⟨x, x.prop.resolve_left h⟩, by
+  ⟨fun x => if h : p x then Sum.inl ⟨x, h⟩ else Sum.inr ⟨x, x.property.resolve_left h⟩, by
     intro x y
     dsimp only
     split_ifs <;> simp [Subtype.ext_iff]⟩
@@ -487,20 +487,20 @@ theorem subtypeOrLeftEmbedding_apply_left {p q : α → Prop} [DecidablePred p]
 @[simp]
 theorem subtypeOrLeftEmbedding_apply_right {p q : α → Prop} [DecidablePred p]
     (x : { x // p x ∨ q x }) (hx : ¬p x) :
-    subtypeOrLeftEmbedding p q x = Sum.inr ⟨x, x.prop.resolve_left hx⟩ :=
+    subtypeOrLeftEmbedding p q x = Sum.inr ⟨x, x.property.resolve_left hx⟩ :=
   dite_eq_right hx
 
 @[grind =]
 theorem subtypeOrLeftEmbedding_apply {p q : α → Prop} [DecidablePred p]
     (x : { x // p x ∨ q x }) :
     subtypeOrLeftEmbedding p q x =
-      if h : p x then Sum.inl ⟨x, h⟩ else Sum.inr ⟨x, x.prop.resolve_left h⟩ :=
+      if h : p x then Sum.inl ⟨x, h⟩ else Sum.inr ⟨x, x.property.resolve_left h⟩ :=
   rfl
 
 /-- A subtype `{x // p x}` can be injectively sent to into a subtype `{x // q x}`,
 if `p x → q x` for all `x : α`. -/
 @[simps (attr := grind =)]
 def Subtype.impEmbedding (p q : α → Prop) (h : ∀ x, p x → q x) : { x // p x } ↪ { x // q x } :=
-  ⟨fun x => ⟨x, h x x.prop⟩, fun x y => by simp [Subtype.ext_iff]⟩
+  ⟨fun x => ⟨x, h x x.property⟩, fun x y => by simp [Subtype.ext_iff]⟩
 
 end Subtype

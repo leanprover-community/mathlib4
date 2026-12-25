@@ -77,7 +77,7 @@ theorem cotangent_subsingleton_iff : Subsingleton I.Cotangent ↔ IsIdempotentEl
   · exact fun e =>
       ⟨fun x y =>
         Quotient.inductionOn₂ x y fun x y =>
-          I.toCotangent_eq.mpr <| ((pow_two I).trans e).symm ▸ I.sub_mem x.prop y.prop⟩
+          I.toCotangent_eq.mpr <| ((pow_two I).trans e).symm ▸ I.sub_mem x.property y.property⟩
 
 /-- The inclusion map `I ⧸ I ^ 2` to `R ⧸ I ^ 2`. -/
 def cotangentToQuotientSquare : I.Cotangent →ₗ[R] R ⧸ I ^ 2 :=

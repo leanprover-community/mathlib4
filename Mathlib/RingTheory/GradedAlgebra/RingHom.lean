@@ -291,8 +291,8 @@ lemma DirectSum.decompose_map (f : F) {x : A} :
   rw [← DirectSum.sum_support_decompose 𝒜 x, map_sum, DirectSum.decompose_sum,
     DirectSum.decompose_sum, map_sum]
   congr 1
-  simp [DirectSum.decompose_of_mem _ (map_mem f (Subtype.prop _)),
-    DirectSum.decompose_of_mem _ (Subtype.prop _), DirectSum.map_of, GradedRingHom.gradedAddHom]
+  simp [DirectSum.decompose_of_mem _ (map_mem f (Subtype.property _)),
+    DirectSum.decompose_of_mem _ (Subtype.property _), DirectSum.map_of, GradedRingHom.gradedAddHom]
 
 -- not simp because `ℬ` cannot be inferred
 -- for every concrete instance of GradedFunLike, we need one simp lemma

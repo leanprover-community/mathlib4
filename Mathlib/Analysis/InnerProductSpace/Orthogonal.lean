@@ -233,8 +233,8 @@ lemma orthogonal_closure' (K : Submodule 𝕜 E) (x : E) :
 theorem orthogonalFamily_self :
     OrthogonalFamily 𝕜 (fun b => ↥(cond b K Kᗮ)) fun b => (cond b K Kᗮ).subtypeₗᵢ
   | true, true => absurd rfl
-  | true, false => fun _ x y => inner_right_of_mem_orthogonal x.prop y.prop
-  | false, true => fun _ x y => inner_left_of_mem_orthogonal y.prop x.prop
+  | true, false => fun _ x y => inner_right_of_mem_orthogonal x.property y.property
+  | false, true => fun _ x y => inner_left_of_mem_orthogonal y.property x.property
   | false, false => absurd rfl
 
 end Submodule

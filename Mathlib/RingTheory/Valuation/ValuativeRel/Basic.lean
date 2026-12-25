@@ -301,7 +301,7 @@ def posSubmonoid : Submonoid R where
   mul_mem' := zero_vlt_mul
   one_mem' := zero_vlt_one
 
-@[simp] lemma zero_vlt_coe_posSubmonoid (x : posSubmonoid R) : 0 <ᵥ x.val := x.prop
+@[simp] lemma zero_vlt_coe_posSubmonoid (x : posSubmonoid R) : 0 <ᵥ x.val := x.property
 
 @[simp]
 lemma posSubmonoid_def (x : R) : x ∈ posSubmonoid R ↔ 0 <ᵥ x := Iff.rfl
@@ -314,7 +314,7 @@ lemma left_cancel_posSubmonoid (x y : R) (u : posSubmonoid R) :
 
 @[simp]
 lemma val_posSubmonoid_ne_zero (x : posSubmonoid R) : (x : R) ≠ 0 := by
-  have := x.prop
+  have := x.property
   rw [posSubmonoid_def] at this
   contrapose this
   simp [this]
@@ -508,14 +508,14 @@ instance : LE (ValueGroupWithZero R) where
     intro x y z w t s u v h₁ h₂ h₃ h₄
     by_cases hw : w ≤ᵥ 0 <;> by_cases hz : z ≤ᵥ 0
     · refine propext ⟨fun h => vle_trans ?_ (zero_vle _), fun h => vle_trans ?_ (zero_vle _)⟩
-      · apply vle_mul_cancel (s * v).prop
+      · apply vle_mul_cancel (s * v).property
         grw [veq_mul_right_comm, Submonoid.coe_mul, ← mul_assoc]
         apply (mul_vle_mul_left (mul_vle_mul_left h₂ v) u).trans
         grw [veq_mul_right_comm x]
         apply (mul_vle_mul_left (mul_vle_mul_left h t) u).trans
         apply vle_trans (mul_vle_mul_left (mul_vle_mul_left (mul_vle_mul_left hz s) t) u)
         simp
-      · apply vle_mul_cancel (t * u).prop
+      · apply vle_mul_cancel (t * u).property
         grw [veq_mul_right_comm, Submonoid.coe_mul, ← mul_assoc]
         apply (mul_vle_mul_left (mul_vle_mul_left h₁ u) v).trans
         grw [veq_mul_right_comm y]
@@ -523,13 +523,13 @@ instance : LE (ValueGroupWithZero R) where
         apply vle_trans (mul_vle_mul_left (mul_vle_mul_left (mul_vle_mul_left hw t) s) v)
         simp
     · absurd hz
-      apply vle_mul_cancel u.prop
+      apply vle_mul_cancel u.property
       simpa using h₃.trans (mul_vle_mul_left hw v)
     · absurd hw
-      apply vle_mul_cancel v.prop
+      apply vle_mul_cancel v.property
       simpa using h₄.trans (mul_vle_mul_left hz u)
     · refine propext ⟨fun h => ?_, fun h => ?_⟩
-      · apply vle_mul_cancel s.prop
+      · apply vle_mul_cancel s.property
         apply vle_mul_cancel hz
         calc y * u * s * z
           _ =ᵥ y * s * (z * u) := by grw [veq_mul_comm z, veq_mul_mul_mul_comm, mul_assoc]
@@ -537,7 +537,7 @@ instance : LE (ValueGroupWithZero R) where
           _ =ᵥ x * v * (t * w) := by grw [veq_mul_comm w, veq_mul_mul_mul_comm, mul_assoc]
           _ ≤ᵥ z * s * (t * w) := by gcongr
           _ =ᵥ w * t * s * z := by grw [veq_mul_comm, veq_mul_comm _ w, veq_mul_comm z, ← mul_assoc]
-      · apply vle_mul_cancel t.prop
+      · apply vle_mul_cancel t.property
         apply vle_mul_cancel hw
         calc x * v * t * w
           _ =ᵥ x * t * (w * v) := by grw [veq_mul_comm w, veq_mul_mul_mul_comm, mul_assoc]
@@ -557,7 +557,7 @@ instance : LinearOrder (ValueGroupWithZero R) where
     induction b using ValueGroupWithZero.ind with | mk b₁ b₂
     induction c using ValueGroupWithZero.ind with | mk c₁ c₂
     rw [ValueGroupWithZero.mk_le_mk] at hab hbc ⊢
-    apply vle_mul_cancel b₂.prop
+    apply vle_mul_cancel b₂.property
     calc a₁ * c₂ * b₂
       _ =ᵥ a₁ * b₂ * c₂ := by grw [veq_mul_right_comm]
       _ ≤ᵥ b₁ * a₂ * c₂ := mul_vle_mul_left hab _
@@ -611,10 +611,10 @@ instance : Inv (ValueGroupWithZero R) where
     by_cases hx : x ≤ᵥ 0 <;> by_cases hy : y ≤ᵥ 0
     · simp [hx, hy]
     · absurd hy
-      apply vle_mul_cancel s.prop
+      apply vle_mul_cancel s.property
       simpa using vle_trans h₂ (mul_vle_mul_left hx t)
     · absurd hx
-      apply vle_mul_cancel t.prop
+      apply vle_mul_cancel t.property
       simpa using vle_trans h₁ (mul_vle_mul_left hy s)
     · simp only [dite_eq_right hx, dite_eq_right hy]
       apply ValueGroupWithZero.sound
@@ -679,7 +679,7 @@ lemma valuation_eq_zero_iff : valuation R x = 0 ↔ x ≤ᵥ 0 :=
 lemma valuation_posSubmonoid_ne_zero (x : posSubmonoid R) :
     valuation R (x : R) ≠ 0 := by
   rw [ne_eq, valuation_eq_zero_iff]
-  exact x.prop
+  exact x.property
 
 lemma ValueGroupWithZero.mk_eq_div (r : R) (s : posSubmonoid R) :
     ValueGroupWithZero.mk r s = valuation R r / valuation R (s : R) := by
@@ -998,7 +998,7 @@ lemma exists_valuation_div_valuation_eq (γ : ValueGroupWithZero R) :
     ∃ (a : R) (b : posSubmonoid R), valuation _ a / valuation _ (b : R) = γ := by
   induction γ using ValueGroupWithZero.ind with | mk a b
   use a, b
-  simp [valuation, div_eq_mul_inv, ValueGroupWithZero.inv_mk (b : R) 1 b.prop]
+  simp [valuation, div_eq_mul_inv, ValueGroupWithZero.inv_mk (b : R) 1 b.property]
 
 lemma exists_valuation_posSubmonoid_div_valuation_posSubmonoid_eq (γ : (ValueGroupWithZero R)ˣ) :
     ∃ (a b : posSubmonoid R), valuation R a / valuation _ (b : R) = γ := by

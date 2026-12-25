@@ -1009,7 +1009,7 @@ theorem mem_annihilator_span (s : Set M) (r : R) :
   rw [Submodule.mem_annihilator]
   constructor
   · intro h n
-    exact h _ (Submodule.subset_span n.prop)
+    exact h _ (Submodule.subset_span n.property)
   · intro h n hn
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hn
     · intro x hx
