@@ -65,13 +65,12 @@ theorem mulDysonETransform.card :
   rw [← card_smul_finset e (_ ∩ _), smul_finset_inter, smul_inv_smul, inter_comm,
     card_union_add_card_inter, card_smul_finset]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The Dyson e-transform preserves `|s ∩ u| + |t ∩ e⁻¹ • u|`. -/
 @[to_additive /-- The Dyson e-transform preserves `|s ∩ u| + |t ∩ (-e +ᵥ u)|`. -/]
 theorem mulDysonETransform.card_inter_add_card_inter (u : Finset α) :
     ((mulDysonETransform e x).1 ∩ u).card + ((mulDysonETransform e x).2 ∩ e⁻¹ • u).card =
       (x.1 ∩ u).card + (x.2 ∩ e⁻¹ • u).card := by
-  dsimp
+  simp only [mulDysonETransform_fst, mulDysonETransform_snd]
   rw [← card_smul_finset e (_ ∩ _ ∩ _), ← card_smul_finset e (x.2 ∩ _)]
   simp only [smul_finset_inter, smul_inv_smul]
   rw [inter_comm (e • x.2) x.1, union_inter_distrib_right, inter_inter_distrib_right,
