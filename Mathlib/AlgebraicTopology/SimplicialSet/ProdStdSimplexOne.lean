@@ -498,13 +498,8 @@ lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
       ((SimplexCategory.δ_comp_σ_self (i := i.succ)).trans
         (SimplexCategory.δ_comp_σ_succ (i := i.castSucc)).symm) j
   · dsimp
-    by_cases! hk : j < i.succ
-    · rw [Fin.succAbove_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
-    · rw [Fin.succAbove_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind)]
+    grind [Fin.succAbove_of_castSucc_lt, stdSimplex.objMk₁_of_castSucc_lt,
+      Fin.succAbove_of_le_castSucc, stdSimplex.objMk₁_of_le_castSucc]
 
 @[reassoc]
 lemma δ_succ_castSucc_ι_succ (i : Fin p) :
