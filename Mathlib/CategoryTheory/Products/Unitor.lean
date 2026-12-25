@@ -24,41 +24,39 @@ open scoped CategoryTheory.Prod
 variable (C : Type u) [Category.{v} C]
 
 /-- The left unitor functor `1 × C ⥤ C` -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def leftUnitor : Discrete (PUnit : Type w) × C ⥤ C where
   obj X := X.2
   map f := f.2
 
 /-- The right unitor functor `C × 1 ⥤ C` -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def rightUnitor : C × Discrete (PUnit : Type w) ⥤ C where
   obj X := X.1
   map f := f.1
 
 /-- The left inverse unitor `C ⥤ 1 × C` -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def leftInverseUnitor : C ⥤ Discrete (PUnit : Type w) × C where
   obj X := ⟨⟨PUnit.unit⟩, X⟩
   map f := 𝟙 _ ×ₘ f
 
 /-- The right inverse unitor `C ⥤ C × 1` -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def rightInverseUnitor : C ⥤ C × Discrete (PUnit : Type w) where
   obj X := ⟨X, ⟨PUnit.unit⟩⟩
   map f := f ×ₘ 𝟙 _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence of categories expressing left unity of products of categories. -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def leftUnitorEquivalence : Discrete (PUnit : Type w) × C ≌ C where
-  functor := leftUnitor C
-  inverse := leftInverseUnitor C
+  functor := leftUnitor.{w} C
+  inverse := leftInverseUnitor.{w} C
   unitIso := Iso.refl _
   counitIso := Iso.refl _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence of categories expressing right unity of products of categories. -/
-@[simps]
+@[implicit_reducible, cat_nfs]
 def rightUnitorEquivalence : C × Discrete (PUnit : Type w) ≌ C where
   functor := rightUnitor C
   inverse := rightInverseUnitor C

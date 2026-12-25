@@ -328,10 +328,9 @@ theorem adjointify_η_ε (X : C) :
     F.map ((adjointifyη η ε).hom.app X) ≫ ε.hom.app (F.obj X) = 𝟙 (F.obj X) := by
   dsimp [adjointifyη]
   simp only [cat_nf]
-  rw [cat_nf% ε.hom.naturality (F.map (η.inv.app X)),
+  simp [cat_nf% ε.hom.naturality (F.map (η.inv.app X)),
     reassoc_of% cat_nf% ε.hom.naturality (ε.inv.app <| F.obj X),
-    reassoc_of% cat_nf% (ε.app <| F.obj X).hom_inv_id,
-    cat_nf% (F.mapIso <| η.app X).hom_inv_id]
+    Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app_map]
 
 end
 
