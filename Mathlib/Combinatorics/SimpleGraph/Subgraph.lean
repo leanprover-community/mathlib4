@@ -6,6 +6,7 @@ Authors: Hunter Monroe, Kyle Miller, Alena Gusakov
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import Mathlib.Data.Set.Card
 
 /-!
 # Subgraphs of a simple graph
@@ -300,6 +301,22 @@ theorem incidenceSet_subset_incidenceSet (G' : Subgraph G) (v : V) :
 
 theorem incidenceSet_subset (G' : Subgraph G) (v : V) : G'.incidenceSet v ⊆ G'.edgeSet :=
   fun _ h ↦ h.1
+
+/-- The edges at `v` correspond to the neighbors of `v`. -/
+theorem incidenceSet_eq_image_neighborSet (G' : Subgraph G) (v : V) :
+    G'.incidenceSet v = (fun w ↦ s(v, w)) '' G'.neighborSet v := by
+  ext e
+  induction e using Sym2.ind with
+  | mk a b =>
+    simp only [Subgraph.incidenceSet, Subgraph.mem_edgeSet, Set.mem_ofPred_eq, Sym2.mem_iff,
+      Set.mem_image, Subgraph.mem_neighborSet, Sym2.eq_iff]
+    constructor
+    · rintro ⟨hab, rfl | rfl⟩
+      · exact ⟨b, hab, Or.inl ⟨rfl, rfl⟩⟩
+      · exact ⟨a, hab.symm, Or.inr ⟨rfl, rfl⟩⟩
+    · rintro ⟨w, hvw, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+      · exact ⟨hvw, Or.inl rfl⟩
+      · exact ⟨hvw.symm, Or.inr rfl⟩
 
 /-- Give a vertex as an element of the subgraph's vertex type. -/
 abbrev vert (G' : Subgraph G) (v : V) (h : v ∈ G'.verts) : G'.verts := ⟨v, h⟩
@@ -1392,6 +1409,38 @@ theorem deleteVerts_verts : (G'.deleteVerts s).verts = G'.verts \ s :=
 theorem deleteVerts_adj {u v : V} :
     (G'.deleteVerts s).Adj u v ↔ u ∈ G'.verts ∧ u ∉ s ∧ v ∈ G'.verts ∧ v ∉ s ∧ G'.Adj u v := by
   simp [and_assoc]
+
+/-- The edges that survive deleting the vertex set `s` are those with no endpoint in `s`. -/
+theorem edgeSet_deleteVerts (G' : Subgraph G) (s : Set V) :
+    (G'.deleteVerts s).edgeSet = {e ∈ G'.edgeSet | ∀ x ∈ e, x ∉ s} := by
+  ext e
+  induction e using Sym2.ind with
+  | mk a b =>
+    simp only [Subgraph.mem_edgeSet, Subgraph.deleteVerts_adj, Set.mem_ofPred_eq, Sym2.mem_iff]
+    constructor
+    · rintro ⟨_, ha, _, hb, hab⟩
+      refine ⟨hab, ?_⟩
+      rintro x (rfl | rfl) <;> assumption
+    · rintro ⟨hab, hnot⟩
+      exact ⟨G'.edge_vert hab, hnot a (Or.inl rfl),
+        G'.edge_vert hab.symm, hnot b (Or.inr rfl), hab⟩
+
+/-- The number of neighbors of `v` equals the degree of `v`. -/
+theorem degree_eq_ncard_neighborSet (G' : Subgraph G) (v : V) [Fintype (G'.neighborSet v)] :
+    G'.degree v = (G'.neighborSet v).ncard := by
+  rw [degree, Set.ncard_eq_toFinset_card', Set.toFinset_card]
+
+/-- The coerced graph `G'.coe` on `↥G'.verts` has the same number of edges (`ncard`) as the
+subgraph `G'`. -/
+theorem ncard_edgeSet_coe (G' : Subgraph G) : G'.coe.edgeSet.ncard = G'.edgeSet.ncard := by
+  rw [← image_coe_edgeSet_coe G',
+    Set.ncard_image_of_injective _ (Sym2.map.injective Subtype.val_injective)]
+
+/-- Edge-count analogue of `Subgraph.coe_degree`. -/
+theorem card_edgeFinset_coe (G' : Subgraph G) [Fintype G'.coe.edgeSet] :
+    G'.coe.edgeFinset.card = G'.edgeSet.ncard := by
+  rw [← ncard_edgeSet_coe, Set.ncard_eq_toFinset_card']
+  rfl
 
 @[simp]
 theorem deleteVerts_deleteVerts (s s' : Set V) :
