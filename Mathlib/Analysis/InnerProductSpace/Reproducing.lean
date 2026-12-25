@@ -463,10 +463,6 @@ instance (priority := low) instSeminormedAddCommGroupH₀ : SeminormedAddCommGro
   (since := "2026-12-14")]
 instance (priority := low) instInnerProductSpaceH₀ : InnerProductSpace 𝕜 (H₀ K) := .ofCore _
 
-@[deprecated inner_ofKernelAux_def (since := "2026-12-14")]
-private lemma inner_H₀_def (f g : H₀ K) :
-    ⟪f, g⟫_𝕜 = f.sum fun ⟨y, u⟩ z ↦ g.sum fun ⟨x, v⟩ w ↦ star z * w * ⟪K x y u, v⟫_𝕜 := rfl
-
 namespace OfKernel
 
 /-- The embedding of `OfKernelAux K` into its completion `OfKernel K`. -/
