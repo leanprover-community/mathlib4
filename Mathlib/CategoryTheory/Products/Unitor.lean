@@ -50,8 +50,8 @@ def rightInverseUnitor : C ⥤ C × Discrete (PUnit : Type w) where
 /-- The equivalence of categories expressing left unity of products of categories. -/
 @[implicit_reducible, cat_nfs]
 def leftUnitorEquivalence : Discrete (PUnit : Type w) × C ≌ C where
-  functor := leftUnitor.{w} C
-  inverse := leftInverseUnitor.{w} C
+  functor := leftUnitor C
+  inverse := leftInverseUnitor C
   unitIso := Iso.refl _
   counitIso := Iso.refl _
 
