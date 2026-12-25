@@ -742,7 +742,6 @@ theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
     grind
   intro n H hdvd s hchain hcard hle
   classical
-  have : Fact p.Prime := ⟨hp⟩
   induction n generalizing H s with
   | zero => exact ⟨.ofStrictMono ![⊥] (by simp), by simpa using hcard⟩
   | succ n ih =>
