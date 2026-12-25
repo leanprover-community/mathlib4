@@ -420,9 +420,8 @@ lemma δ_ι_last :
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
   · simp [stdSimplex.objEquiv_symm_σ_apply.{u}]
-  · rw [Fin.succAbove_last, prodStdSimplex.objEquiv_apply_snd]
-    dsimp
-    rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
+  · dsimp
+    rw [Fin.succAbove_last, stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
 
 @[reassoc]
 lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
