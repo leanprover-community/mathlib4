@@ -91,7 +91,7 @@ def symm (I : X ≅ Y) : Y ≅ X where
   hom := I.inv
   inv := I.hom
 
-@[to_dual (attr := simp, grind =) symm_inv]
+@[to_dual (attr := simp, cat_nf, grind =) symm_inv]
 theorem symm_hom (α : X ≅ Y) : α.symm.hom = α.inv :=
   rfl
 
@@ -101,7 +101,7 @@ theorem symm_mk {X Y : C} (hom : X ⟶ Y) (inv : Y ⟶ X) (hom_inv_id) (inv_hom_
       { hom := inv, inv := hom, hom_inv_id := inv_hom_id, inv_hom_id := hom_inv_id } :=
   rfl
 
-@[simp, grind =]
+@[simp, cat_nf, grind =]
 theorem symm_symm_eq {X Y : C} (α : X ≅ Y) : α.symm.symm = α := rfl
 
 theorem symm_bijective {X Y : C} : Function.Bijective (symm : (X ≅ Y) → _) :=
@@ -115,7 +115,7 @@ theorem nonempty_iso_symm (X Y : C) : Nonempty (X ≅ Y) ↔ Nonempty (Y ≅ X) 
   ⟨fun h => ⟨h.some.symm⟩, fun h => ⟨h.some.symm⟩⟩
 
 /-- Identity isomorphism. -/
-@[refl, simps (attr := grind =), implicit_reducible]
+@[refl, cat_nfs (attr := grind =), implicit_reducible]
 def refl (X : C) : X ≅ X where
   hom := 𝟙 X
   inv := 𝟙 X
@@ -130,7 +130,7 @@ theorem nonempty_iso_refl (X : C) : Nonempty (X ≅ X) := ⟨default⟩
 theorem refl_symm (X : C) : (Iso.refl X).symm = Iso.refl X := rfl
 
 /-- Composition of two isomorphisms -/
-@[simps (attr := grind =), implicit_reducible]
+@[cat_nfs (attr := grind =), implicit_reducible]
 def trans (α : X ≅ Y) (β : Y ≅ Z) : X ≅ Z where
   hom := α.hom ≫ β.hom
   inv := β.inv ≫ α.inv
@@ -278,11 +278,11 @@ open IsIso
 noncomputable def asIso (f : X ⟶ Y) [IsIso f] : X ≅ Y :=
   ⟨f, inv f, hom_inv_id f, inv_hom_id f⟩
 
-@[to_dual (attr := simp) asIso'_hom]
+@[to_dual (attr := simp, cat_nf) asIso'_hom]
 theorem asIso_hom (f : X ⟶ Y) [IsIso f] : (asIso f).hom = f :=
   rfl
 
-@[to_dual (attr := simp) asIso'_inv]
+@[to_dual (attr := simp, cat_nf) asIso'_inv]
 theorem asIso_inv (f : X ⟶ Y) [IsIso f] : (asIso f).inv = inv f :=
   rfl
 
@@ -324,22 +324,22 @@ explicit, to make this easier to use with the `refine` tactic, for instance.
 @[to_dual self (reorder := X Z, f h, 8 9)]
 lemma comp_isIso' (_ : IsIso f) (_ : IsIso h) : IsIso (f ≫ h) := inferInstance
 
-@[simp]
+@[simp, cat_nf]
 theorem inv_id : inv (𝟙 X) = 𝟙 X := by
   apply inv_eq_of_hom_inv_id
   simp
 
-@[simp, reassoc, push, to_dual self]
+@[simp, cat_nf, reassoc, push, to_dual self]
 theorem inv_comp [IsIso f] [IsIso h] : inv (f ≫ h) = inv h ≫ inv f := by
   apply inv_eq_of_hom_inv_id
   simp
 
-@[simp, push, to_dual self]
+@[simp, cat_nf, push, to_dual self]
 theorem inv_inv [IsIso f] : inv (inv f) = f := by
   apply inv_eq_of_hom_inv_id
   simp
 
-@[to_dual (attr := simp, push) inv_hom]
+@[to_dual (attr := simp, cat_nf, push) inv_hom]
 theorem Iso.inv_inv (f : X ≅ Y) : inv f.inv = f.hom := by
   apply inv_eq_of_hom_inv_id
   simp
@@ -480,7 +480,7 @@ variable {D : Type u₂}
 variable [Category.{v₂} D]
 
 /-- A functor `F : C ⥤ D` sends isomorphisms `i : X ≅ Y` to isomorphisms `F.obj X ≅ F.obj Y` -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def mapIso (F : C ⥤ D) {X Y : C} (i : X ≅ Y) : F.obj X ≅ F.obj Y where
   hom := F.map i.hom
   inv := F.map i.inv
