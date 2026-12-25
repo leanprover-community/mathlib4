@@ -300,7 +300,7 @@ lemma baseChange_polynomial : (W⁄B).polynomial = (W⁄A).polynomial.map (mapRi
 
 variable {W} in
 lemma Equation.baseChange {x y : A} (h : (W⁄A).Equation x y) : (W⁄B).Equation (f x) (f y) := by
-  convert h.map f.toRingHom using 1
+  convert h.map f.toRingHom
   rw [map_baseChange]
 
 variable {f} in
@@ -319,7 +319,7 @@ lemma baseChange_polynomialY :
 variable {W} in
 lemma Nonsingular.baseChange {x y : A} (h : (W⁄A).Nonsingular x y) :
     (W⁄B).Nonsingular (f x) (f y) := by
-  convert h.map f.toRingHom using 1
+  convert h.map f.toRingHom
   rw [map_baseChange]
 
 end CommRing

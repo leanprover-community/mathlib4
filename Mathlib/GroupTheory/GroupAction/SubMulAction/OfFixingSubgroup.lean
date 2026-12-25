@@ -176,7 +176,7 @@ theorem mem_ofFixingSubgroup_insert_iff {a : α} {s : Set (ofStabilizer M a)} {x
 @[to_additive /-- The natural additive group isomorphism between fixing additive subgroups. -/]
 def fixingSubgroupInsertEquiv (a : α) (s : Set (ofStabilizer M a)) :
     fixingSubgroup M (insert a (Subtype.val '' s)) ≃* fixingSubgroup (stabilizer M a) s where
-  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert _ _)⟩,
+  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert_self _ _)⟩,
       fun ⟨x, hx⟩ => by
         simp only [← SetLike.coe_eq_coe]
         refine (mem_fixingSubgroup_iff M).mp m.prop _ (Set.mem_insert_of_mem a ?_)
@@ -416,7 +416,7 @@ and `ofFixingSubgroup M {a}`. -/
 and `ofFixingAddSubgroup M {a}`. -/]
 def ofFixingSubgroupOfSingleton (a : α) :
     let φ : fixingSubgroup M ({a} : Set α) → stabilizer M a := fun ⟨m, hm⟩ =>
-      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton a)⟩
+      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton_self a)⟩
     ofFixingSubgroup M ({a} : Set α) →ₑ[φ] ofStabilizer M a where
   toFun x := ⟨x, by simp⟩
   map_smul' _ _ := rfl

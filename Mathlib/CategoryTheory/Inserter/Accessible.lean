@@ -31,7 +31,7 @@ We follow the proof from this reference.
 
 ## References
 
-- {cite "positselski2024"}[L. Positselski, _Notes On Limits of Accessible Categories_]
+* {cite "positselski2024"}[L. Positselski, _Notes On Limits of Accessible Categories_]
 
 ## TODOs
 
@@ -152,7 +152,7 @@ equipped with a structure map to `E`.
 This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξₖ)` for all
 `j < k ≤ i`, such that
 
-- the square
+* the square
   ```
     F(ξⱼ) --> F(E)
   ψⱼᵢ |        |
@@ -160,7 +160,7 @@ This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξ�
     G(ξᵢ) --> G(E)
   ```
   commutes for all `j < i`;
-- the triangle
+* the triangle
   ```
           ψⱼₖ
     F(ξⱼ) --> G(ξₖ)
@@ -170,7 +170,7 @@ This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξ�
         G(ξₗ)
   ```
   commutes for all `j ≤ k < l ≤ i`;
-- the triangle
+* the triangle
   ```
           ψⱼₖ
     F(ξⱼ) --> G(ξₖ)

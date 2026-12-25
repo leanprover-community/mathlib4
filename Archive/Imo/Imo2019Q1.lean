@@ -15,11 +15,11 @@ Determine all functions `f : ℤ → ℤ` such that, for all integers `a` and `b
 `f(2a) + 2f(b) = f(f(a+b))`.
 
 The desired theorem is that either:
-  - `f = fun _ ↦ 0`
-  - `∃ c, f = fun x ↦ 2 * x + c`
+* `f = fun _ ↦ 0`
+* `∃ c, f = fun x ↦ 2 * x + c`
 
 Note that there is a much more compact proof of this fact in Isabelle/HOL
-  - http://downthetypehole.de/paste/4YbGgqb4
+* http://downthetypehole.de/paste/4YbGgqb4
 -/
 
 public theorem imo2019_q1 (f : ℤ → ℤ) :
