@@ -97,4 +97,5 @@ lemma degree_sub_leadingTerm_mul_lt_sup {f g : MvPolynomial σ R}
     _ < m.toSyn (m.degree f ⊔ m.degree g) := by
         rw [Finsupp.sup_eq_add_iff_disjoint.mpr h, map_add, map_add]
         exact add_lt_add_of_lt_of_le (m.degree_sub_leadingTerm_lt_iff.mpr hdf) le_rfl
+
 end MonomialOrder
