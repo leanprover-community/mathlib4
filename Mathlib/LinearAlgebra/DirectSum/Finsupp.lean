@@ -71,7 +71,7 @@ lemma finsuppLeft_apply_tmul_apply (p : ι →₀ M) (n : N) (i : ι) :
 theorem finsuppLeft_apply (t : (ι →₀ M) ⊗[R] N) (i : ι) :
     finsuppLeft R S M N ι t i = rTensor N (FunLike.evalLinearMap R (ι →₀ M) i) t := by
   induction t with
-  | tmul f n => simp only [finsuppLeft_apply_tmul_apply, rTensor_tmul, FunLike.evalLinearMap_apply]
+  | tmul f n => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
 @[simp]
