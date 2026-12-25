@@ -201,8 +201,8 @@ lemma ofSimplex_codimOneSimplex (j : Fin p) :
       Subcomplex.mem_ofSimplex_obj_iff]
     refine ⟨⟨SimplexCategory.δ j.succ.castSucc, ?_⟩, ⟨SimplexCategory.δ j.succ.castSucc, ?_⟩⟩
     · simp [SimplicialObject.δ, ← δ_succ_nonDegenerateEquiv]
-    · rw [Fin.succ_castSucc, ← δ_castSucc_nonDegenerateEquiv]
-      rfl
+    · rw [Fin.succ_castSucc, ← δ_castSucc_nonDegenerateEquiv,
+        SimplicialObject.δ_def]
   · rintro ⟨⟨k⟩⟩ s hs
     obtain ⟨f, rfl⟩ := prodStdSimplex.objEquiv.symm.surjective s
     simp only [prodStdSimplex.mem_ofSimplex_obj_iff, intersectionNondeg,
@@ -433,10 +433,8 @@ lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
   ext k : 2
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
-  · dsimp
-    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
-      ← stdSimplex.δ_comp_σ_of_le hij]
-    rfl
+  · simp [← stdSimplex.δ_comp_σ_of_le hij, stdSimplex.objEquiv_symm_σ_apply.{u},
+      yonedaEquiv_comp, stdSimplex.σ_app_apply, yonedaEquiv_δ_apply]
   · dsimp
     grind [whiskerRight_snd, ι_snd, Equiv.apply_symm_apply,
       stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
@@ -460,10 +458,8 @@ lemma ι_δ_whiskerRight_of_gt (i : Fin (p + 2)) (j : Fin (p + 1))
   ext k : 2
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
-  · dsimp
-    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
-      ← stdSimplex.δ_comp_σ_of_gt hij]
-    rfl
+  · simp [← stdSimplex.δ_comp_σ_of_gt hij, stdSimplex.objEquiv_symm_σ_apply.{u},
+      yonedaEquiv_comp, stdSimplex.σ_app_apply, yonedaEquiv_δ_apply]
   · dsimp
     grind [whiskerRight_snd, ι_snd, Equiv.apply_symm_apply,
       stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
