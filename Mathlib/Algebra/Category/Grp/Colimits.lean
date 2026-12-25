@@ -209,14 +209,14 @@ lemma Quot.desc_toCocone_desc_app [DecidableEq J] {A : Type w} [AddCommGroup A] 
 If `c` is a cocone of `F` such that `Quot.desc F c` is bijective, then `c` is a colimit
 cocone of `F`.
 -/
-noncomputable def isColimit_of_bijective_desc [DecidableEq J]
+noncomputable def isColimitOfBijectiveDesc [DecidableEq J]
      (h : Function.Bijective (Quot.desc F c)) : IsColimit c where
   desc s := AddCommGrpCat.ofHom ((Quot.desc F s).comp (AddEquiv.ofBijective
     (Quot.desc F c) h).symm.toAddMonoidHom)
   fac s j := by
     ext x
     dsimp
-    conv_lhs => erw [← Quot.ι_desc F c j x]
+    conv_lhs => rw [← Quot.ι_desc F c j x]
     rw [← AddEquiv.ofBijective_apply _ h, AddEquiv.symm_apply_apply]
     simp only [Quot.ι_desc, Functor.const_obj_obj]
   uniq s m hm := by
@@ -227,6 +227,9 @@ noncomputable def isColimit_of_bijective_desc [DecidableEq J]
     suffices eq : m.hom.comp (AddEquiv.ofBijective (Quot.desc F c) h) = Quot.desc F s by
       rw [← eq]; rfl
     exact Quot.addMonoidHom_ext F (by simp [← hm])
+
+@[deprecated (since := "2026-12-21")]
+alias isColimit_of_bijective_desc := isColimitOfBijectiveDesc
 
 /-- (internal implementation) The colimit cocone of a functor `F`, implemented as a quotient of
 `DFinsupp (fun j ↦ F.obj j)`, under the assumption that said quotient is small.
@@ -251,7 +254,7 @@ theorem Quot.desc_colimitCocone [DecidableEq J] (F : J ⥤ AddCommGrpCat.{w}) [S
 -/
 noncomputable def colimitCoconeIsColimit [DecidableEq J] [Small.{w} (Quot F)] :
     IsColimit (colimitCocone F) := by
-  refine isColimit_of_bijective_desc F _ ?_
+  refine isColimitOfBijectiveDesc F _ ?_
   rw [Quot.desc_colimitCocone]
   exact Shrink.addEquiv.symm.bijective
 

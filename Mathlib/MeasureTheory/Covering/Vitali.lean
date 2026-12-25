@@ -144,7 +144,7 @@ theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set X) (t : S
       -- thanks to the good choice of `a'`. This is the desired inequality.
       simp only [← disjoint_iff_inter_eq_empty] at H
       rcases mem_insert_iff.1 ba'u with (rfl | H')
-      · refine ⟨b, mem_insert _ _, hcb, ?_⟩
+      · refine ⟨b, mem_insert_self _ _, hcb, ?_⟩
         calc
           δ c ≤ m := le_csSup bddA (mem_image_of_mem _ ⟨ct, H⟩)
           _ = τ * (m / τ) := by field

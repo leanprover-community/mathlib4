@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 ## Main definition
 
-- `LinearMap.rank`: The rank of a linear map.
+* `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
