@@ -74,11 +74,11 @@ theorem pairwise_fin_succ_iff {n : ℕ} {R : Fin n.succ → Fin n.succ → Prop}
 
 theorem pairwise_fin_succ_iff_of_isSymm {n : ℕ} {R : Fin n.succ → Fin n.succ → Prop} [Std.Symm R] :
     Pairwise R ↔ (∀ j, R 0 (Fin.succ j)) ∧ Pairwise fun i j => R (Fin.succ i) (Fin.succ j) := by
-  simp only [pairwise_fin_succ_iff, comm (b := 0) (r := R), and_self_left]
+  simp [pairwise_fin_succ_iff, comm (b := 0) (r := R)]
 
 namespace Set
 
-/-- The relation `r` holds pairwise on the set `s` if `r x y` for all *distinct* `x y ∈ s`. -/
+/-- The relation `r` holds pairwise on the set `s` if `r x y` for all _distinct_ `x y ∈ s`. -/
 protected def Pairwise (s : Set α) (r : α → α → Prop) :=
   ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y
 

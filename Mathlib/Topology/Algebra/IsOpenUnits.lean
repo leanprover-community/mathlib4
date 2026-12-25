@@ -49,7 +49,7 @@ instance (priority := 900) (M : Type*) [Monoid M] [TopologicalSpace M] [Discrete
 
 instance (priority := 900) {M : Type*} [Group M] [TopologicalSpace M] [ContinuousInv M] :
     IsOpenUnits M where
-  isOpenEmbedding_unitsVal := toUnits_homeomorph.symm.isOpenEmbedding
+  isOpenEmbedding_unitsVal := toUnitsHomeomorph.symm.isOpenEmbedding
 
 instance (priority := 900) {M : Type*} [GroupWithZero M]
     [TopologicalSpace M] [ContinuousInv₀ M] [T1Space M] : IsOpenUnits M where
@@ -98,7 +98,7 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   exact Ideal.mul_mem_left _ _ hx
 
 /-!
-### Units of products
+## Units of products
 
 This section contains the instances that the units in a product of two or finitely many topological
 monoids with open units are open.

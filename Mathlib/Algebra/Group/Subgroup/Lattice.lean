@@ -23,16 +23,14 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G` is a `Group`
+* `G` is a `Group`
 
-- `k` is a set of elements of type `G`
+* `k` is a set of elements of type `G`
 
 Definitions in the file:
 
 * `CompleteLattice (Subgroup G)` : the subgroups of `G` form a complete lattice
-
 * `Subgroup.closure k` : the minimal subgroup that includes the set `k`
-
 * `Subgroup.gi` : `closure` forms a Galois insertion with the coercion to set
 
 ## Implementation notes
@@ -477,7 +475,7 @@ the element. -/
 theorem mem_closure_singleton {x y : G} : y ∈ closure ({x} : Set G) ↔ ∃ n : ℤ, x ^ n = y := by
   refine
     ⟨fun hy => closure_induction ?_ ?_ ?_ ?_ hy, fun ⟨n, hn⟩ =>
-      hn ▸ zpow_mem (subset_closure <| mem_singleton x) n⟩
+      hn ▸ zpow_mem (subset_closure <| mem_singleton_self x) n⟩
   · intro y hy
     rw [eq_of_mem_singleton hy]
     exact ⟨1, zpow_one x⟩

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2022 Jujian Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison, Jakob von Raumer, Joël Riou
+Authors: Julia Himmel, Kim Morrison, Jakob von Raumer, Joël Riou
 -/
 module
 
@@ -25,7 +25,6 @@ When the underlying category is abelian:
   object are homotopy equivalent.
 * `CategoryTheory.projectiveResolutions`: If every object admits a projective resolution, we can
   construct a functor `projectiveResolutions C : C ⥤ HomotopyCategory C (ComplexShape.down ℕ)`.
-
 * `CategoryTheory.exact_d_f`: `Projective.d f` and `f` are exact.
 * `CategoryTheory.ProjectiveResolution.of`: Hence, starting from an epimorphism `P ⟶ X`, where `P`
   is projective, we can apply `Projective.d` repeatedly to obtain a projective resolution of `X`.

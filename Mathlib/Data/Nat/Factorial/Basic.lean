@@ -245,8 +245,8 @@ theorem ascFactorial_mul_ascFactorial (n l k : ℕ) :
   cases n with
   | zero =>
     cases l
-    · simp only [ascFactorial_zero, Nat.add_zero, Nat.one_mul, Nat.zero_add]
-    · simp only [Nat.add_right_comm, zero_ascFactorial, Nat.zero_add, Nat.zero_mul]
+    · simp
+    · simp [Nat.add_right_comm, zero_ascFactorial]
   | succ n' =>
     apply Nat.mul_left_cancel (factorial_pos n')
     simp only [Nat.add_assoc, ← Nat.mul_assoc, factorial_mul_ascFactorial]
@@ -362,7 +362,7 @@ theorem descFactorial_self : ∀ n : ℕ, n.descFactorial n = n !
 
 @[simp]
 theorem descFactorial_eq_zero_iff_lt {n : ℕ} : ∀ {k : ℕ}, n.descFactorial k = 0 ↔ n < k
-  | 0 => by simp only [descFactorial_zero, Nat.one_ne_zero, Nat.not_lt_zero]
+  | 0 => by simp
   | succ k => by
     rw [descFactorial_succ, mul_eq_zero, descFactorial_eq_zero_iff_lt, Nat.lt_succ_iff,
       Nat.sub_eq_zero_iff_le, Nat.lt_iff_le_and_ne, or_iff_left_iff_imp, and_imp]
@@ -498,6 +498,7 @@ We could proceed further, with either Legendre or Luschny methods.
 
 /-!
 This is the highest factorial I can `#eval` using the naive implementation without a stack overflow:
+
 ```
 /-- info: 114716 -/
 #guard_msgs in
@@ -511,10 +512,12 @@ We could implement a tail-recursive version (or just use `Nat.fold`),
 but instead let's jump straight to binary splitting.
 -/
 
-/-- `ascFactorial` implemented using binary splitting.
+/--
+`ascFactorial` implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def ascFactorialBinary (n k : ℕ) : ℕ :=
   match k with
   | 0 => 1
@@ -529,10 +532,12 @@ lemma ascFactorial_eq_ascFactorialBinary : ascFactorial = ascFactorialBinary := 
   | case2 => simp [ascFactorial]
   | case3 n k ih₁ ih₂ => grind [ascFactorial_mul_ascFactorial]
 
-/-- Factorial implemented using binary splitting.
+/--
+Factorial implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def factorialBinarySplitting (n : ℕ) : ℕ :=
   ascFactorialBinary 1 n
 

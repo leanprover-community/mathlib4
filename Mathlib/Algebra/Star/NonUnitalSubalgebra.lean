@@ -336,7 +336,7 @@ theorem toSubring_subtype {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [
 
 /-- Transport a non-unital star subalgebra via a non-unital star algebra homomorphism. -/
 def map (f : A →⋆ₙₐ[R] B) (S : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgebra R B where
-  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map (f : A →ₙₐ[R] B)
+  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map f
   star_mem' := by rintro _ ⟨a, ha, rfl⟩; exact ⟨star a, star_mem (s := S) ha, map_star f a⟩
 
 @[gcongr]
@@ -490,9 +490,11 @@ theorem injective_codRestrict
     Function.Injective (NonUnitalStarAlgHom.codRestrict f S hf) ↔ Function.Injective f :=
   ⟨fun H _x _y hxy => H <| Subtype.ext hxy, fun H _x _y hxy => H congr($(hxy).val)⟩
 
-/-- Restrict the codomain of a non-unital star algebra homomorphism `f` to `f.range`.
+/--
+Restrict the codomain of a non-unital star algebra homomorphism `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict (f : A →⋆ₙₐ[R] B) :
     A →⋆ₙₐ[R] (NonUnitalStarAlgHom.range f : NonUnitalStarSubalgebra R B) :=
   NonUnitalStarAlgHom.codRestrict f (NonUnitalStarAlgHom.range f)
@@ -516,10 +518,12 @@ variable [CommSemiring R]
   [NonUnitalSemiring B] [Module R B] [Star B]
   [NonUnitalSemiring C] [Module R C] [Star C]
 
-/-- Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
+/--
+Restrict a non-unital star algebra homomorphism with a left inverse to an algebra isomorphism
 to its range.
 
-This is a computable alternative to `StarAlgEquiv.ofInjective`. -/
+This is a computable alternative to `StarAlgEquiv.ofInjective`.
+-/
 def ofLeftInverse' {g : B → A} {f : A →⋆ₙₐ[R] B} (h : Function.LeftInverse g f) :
     A ≃⋆ₐ[R] NonUnitalStarAlgHom.range f :=
   { NonUnitalStarAlgHom.rangeRestrict f with
@@ -608,7 +612,7 @@ smallest non-unital subalgebra containing both `S` and `star S`. -/
 def starClosure (S : NonUnitalSubalgebra R A) : NonUnitalStarSubalgebra R A where
   toNonUnitalSubalgebra := S ⊔ star S
   star_mem' {a} ha := by
-    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A _ _ _ _ _).l_sup_u _ _, star_adjoin_comm,
+    simpa [← mem_star_iff _ a, ← (@NonUnitalAlgebra.gi R A ..).l_sup_u _ _, star_adjoin_comm,
       Set.union_comm] using ha
 
 @[simp]
@@ -686,7 +690,7 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton x)
+  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton_self x)
 
 theorem star_self_mem_adjoin_singleton (x : A) : star x ∈ adjoin R ({x} : Set A) :=
   star_mem <| self_mem_adjoin_singleton R x
@@ -866,8 +870,11 @@ theorem eq_top_iff {S : NonUnitalStarSubalgebra R A} : S = ⊤ ↔ ∀ x : A, x 
     fun h => by ext x; exact ⟨fun _ => mem_top, fun _ => h x⟩⟩
 
 @[simp]
-theorem range_id : NonUnitalStarAlgHom.range (NonUnitalStarAlgHom.id R A) = ⊤ :=
+theorem _root_.NonUnitalStarAlgHom.range_id : (NonUnitalStarAlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.NonUnitalStarAlgHom.range_id
 
 @[simp]
 theorem map_bot [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B] (f : A →⋆ₙₐ[R] B) :
@@ -885,10 +892,12 @@ def toTop : A →⋆ₙₐ[R] (⊤ : NonUnitalStarSubalgebra R A) :=
 
 end StarSubAlgebraA
 
-theorem range_eq_top [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
-    (f : A →⋆ₙₐ[R] B) : NonUnitalStarAlgHom.range f = (⊤ : NonUnitalStarSubalgebra R B) ↔
-      Function.Surjective f :=
+theorem _root_.NonUnitalStarAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
+    [StarModule R B] (f : A →⋆ₙₐ[R] B) : f.range = ⊤ ↔ Function.Surjective f :=
   NonUnitalStarAlgebra.eq_top_iff
+
+@[deprecated (since := "2026-12-18")]
+alias range_eq_top := _root_.NonUnitalStarAlgHom.range_eq_top
 
 @[simp]
 theorem map_top [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] (f : A →⋆ₙₐ[R] B) :
@@ -913,7 +922,8 @@ The map `S → T` when `S` is a non-unital star subalgebra contained in the non-
 algebra `T`.
 
 This is the non-unital star subalgebra version of `Submodule.inclusion`, or
-`NonUnitalSubalgebra.inclusion` -/
+`NonUnitalSubalgebra.inclusion`
+-/
 def inclusion {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) : S →⋆ₙₐ[R] T where
   toNonUnitalAlgHom := NonUnitalSubalgebra.inclusion h
   map_star' _ := rfl
@@ -924,8 +934,8 @@ theorem inclusion_injective {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) :
 
 @[simp]
 theorem inclusion_self {S : NonUnitalStarSubalgebra R A} :
-    inclusion (le_refl S) = NonUnitalAlgHom.id R S :=
-  NonUnitalAlgHom.ext fun _x => Subtype.ext rfl
+    inclusion (le_refl S) = .id R S :=
+  NonUnitalStarAlgHom.ext fun _x => Subtype.ext rfl
 
 @[simp]
 theorem inclusion_mk {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) (x : A) (hx : x ∈ S) :

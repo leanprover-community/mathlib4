@@ -15,7 +15,6 @@ in `alternatingGroup α`.
 
 * `AlternatingGroup.card_of_cycleType_mul_eq m` and `AlternatingGroup.card_of_cycleType m`
   compute the number of even permutations of given cycle type.
-
 * `Equiv.Perm.OnCycleFactors.odd_of_centralizer_le_alternatingGroup` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then all members of the `g.cycleType` are odd.
 
@@ -25,7 +24,6 @@ in `alternatingGroup α`.
 
 * `Equiv.Perm.count_le_one_of_centralizer_le_alternating` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then `g.cycleType` has no repetitions.
-
 * `Equiv.Perm.centralizer_le_alternating_iff` :
   the previous three conditions are necessary and sufficient
   for having `Subgroup.centralizer {g} ≤ alternatingGroup α`.
@@ -157,7 +155,7 @@ theorem count_le_one_of_centralizer_le_alternating
   by_contra! ⟨c, hc, d, hd, hm, hm'⟩
   let τ : Equiv.Perm g.cycleFactorsFinset := Equiv.swap ⟨c, hc⟩ ⟨d, hd⟩
   obtain ⟨a⟩ := Equiv.Perm.Basis.nonempty g
-  have hτ : τ ∈ range_toPermHom' g := fun x ↦ by
+  have hτ : τ ∈ rangeToPermHom' g := fun x ↦ by
     by_cases hx : x = ⟨c, hc⟩
     · rw [hx, Equiv.swap_apply_left]; exact hm.symm
     by_cases hx' : x = ⟨d, hd⟩
@@ -193,11 +191,11 @@ theorem count_le_one_of_centralizer_le_alternating
     simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_supportFinset]
     have H : (⟨c, hc⟩ : g.cycleFactorsFinset) ≠ ⟨d, hd⟩ := Subtype.coe_ne_coe.mp hm'
     simp only [τ, supportFinset_swap H]
-    rw [Finset.sum_insert (by simp only [mem_singleton, H, not_false_eq_true]),
+    rw [Finset.sum_insert (by simp [H]),
       Finset.sum_singleton, hm, mul_two]
   rw [that]
   simp only [cycleType_def, Multiset.mem_map]
-  exact ⟨c, hc, by simp only [Function.comp_apply]⟩
+  exact ⟨c, hc, by simp⟩
 
 theorem OnCycleFactors.kerParam_range_eq_centralizer_of_count_le_one
     (h_count : ∀ i, g.cycleType.count i ≤ 1) :

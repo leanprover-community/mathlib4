@@ -20,8 +20,8 @@ primes using `lucas_lehmer_sufficiency`.
 
 ## TODO
 
-- Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
-- Find some bigger primes!
+* Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
+* Find some bigger primes!
 
 ## History
 
@@ -434,7 +434,7 @@ lemma two_mul_ω_pow [Fact q.Prime] (odd : Odd q) (leg3 : legendreSym q 3 = -1) 
     exact Odd.add_one odd
   rw [this, one_add_α_pow_q_succ odd leg3]
 
-/-- If 3 is not a square and 2 is square then $\omega^{(q+1)/2}=-1$. -/
+/-- If 3 is not a square and 2 is square then $`\omega^{(q+1)/2}=-1`. -/
 lemma pow_ω [Fact q.Prime] (odd : Odd q)
     (leg3 : legendreSym q 3 = -1)
     (leg2 : legendreSym q 2 = 1) :
@@ -738,9 +738,11 @@ be useful, so I'm leaving them here.)
 
 There's still low-hanging fruit available to do faster computations
 based on the formula
+
 ```
 n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]
 ```
+
 and the fact that `% 2^p` and `/ 2^p` can be very efficient on the binary representation.
 Someone should do this, too!
 -/

@@ -5,7 +5,7 @@ Authors: Kim Morrison, Eric Wieser
 -/
 module
 
-public import Batteries.Util.LibraryNote
+public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
@@ -56,8 +56,7 @@ Instead it is intended as a developer's guide, for contributors wanting to exten
 and an account of the design choices.
 See https://arxiv.org/abs/1910.09336 for an overview of mathlib as a whole,
 with some attention to the algebraic hierarchy and
-https://leanprover-community.github.io/mathlib-overview.html
-for a summary of what is in mathlib today.)
+https://mathlib.org/mathlib-overview.html for a summary of what is in mathlib today.)
 
 ## Instances
 
@@ -67,30 +66,30 @@ when applicable:
 
 * Instances transferred elementwise to products, like `Prod.Monoid`.
   See `Mathlib/Algebra/Group/Prod.lean` for more examples.
-  ```
+  ```code lean
   instance Prod.Z [Z M] [Z N] : Z (M × N) := ...
   ```
 * Instances transferred elementwise to pi types, like `Pi.Monoid`.
   See `Mathlib/Algebra/Group/Pi/Basic.lean` for more examples.
-  ```
+  ```code lean
   instance Pi.Z [∀ i, Z <| f i] : Z (Π i : I, f i) := ...
   ```
 * Instances transferred to `MulOpposite M`, like `MulOpposite.Monoid`.
   See `Mathlib/Algebra/Opposites.lean` for more examples.
-  ```
+  ```code lean
   instance MulOpposite.Z [Z M] : Z (MulOpposite M) := ...
   ```
 * Instances transferred to `ULift M`, like `ULift.Monoid`.
   See `Mathlib/Algebra/Group/ULift.lean` for more examples.
-  ```
+  ```code lean
   instance ULift.Z [Z M] : Z (ULift M) := ...
   ```
 * Definitions for transferring the proof fields of instances along
   injective or surjective functions that agree on the data fields,
   like `Function.Injective.monoid` and `Function.Surjective.monoid`.
-  We make these definitions `abbrev`, see note [reducible non-instances].
+  We make these definitions `abbrev`, see note "reducible non-instances" below.
   See `Mathlib/Algebra/Group/InjSurj.lean` for more examples.
-  ```
+  ```code lean
   abbrev Function.Injective.Z [Z M₂] (f : M₁ → M₂) (hf : f.Injective)
     (one : f 1 = 1) (mul : ∀ x y, f (x * y) = f x * f y) : Z M₁ := ...
 
@@ -99,18 +98,18 @@ when applicable:
   ```
 * Instances transferred elementwise to `Finsupp`s, like `Finsupp.semigroup`.
   See `Mathlib/Data/Finsupp/Pointwise.lean` for more examples.
-  ```
+  ```code lean
   instance Finsupp.Z [Z β] : Z (α →₀ β) := ...
   ```
 * Instances transferred elementwise to `Set`s, like `Set.monoid`.
   See `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` for more examples.
-  ```
+  ```code lean
   instance Set.Z [Z α] : Z (Set α) := ...
   ```
 * Definitions for transferring the entire structure across an equivalence, like `Equiv.monoid`.
   See `Mathlib/Algebra/Group/TransferInstance.lean` for more examples. See also the `transport`
   tactic.
-  ```
+  ```code lean
   def Equiv.Z (e : α ≃ β) [Z β] : Z α := ...
   /-- When there is a new notion of `Z`-equiv: -/
   def Equiv.ZEquiv (e : α ≃ β) [Z β] : by { letI := Equiv.Z e, exact α ≃Z β } := ...
@@ -132,7 +131,7 @@ When `Z` adds only new proof fields to an existing structure `Y`,
 you should provide instances transferring
 `Z α` to `Z (SubY α)`, like `Submonoid.toCommMonoid`.
 Typically this is done using the `Function.Injective.Z` definition mentioned above.
-```
+```code lean
 instance SubY.toZ [Z α] : Z (SubY α) :=
   coe_injective.Z coe ...
 ```
@@ -197,7 +196,7 @@ Some definitions that define objects of a class cannot be instances, because the
 explicit argument that does not occur in the conclusion. An example is `Preorder.lift` that has a
 function `f : α → β` as an explicit argument to lift a preorder on `β` to a preorder on `α`.
 
-If these definitions are used to define instances of this class *and* this class is an argument to
+If these definitions are used to define instances of this class _and_ this class is an argument to
 some other type-class so that type-class inference will have to unfold these instances to check
 for definitional equality, then these definitions should be marked `@[reducible]`.
 
@@ -262,7 +261,7 @@ value of 1000).
 library_note «instance argument order» /--
 When type class inference applies an instance, it attempts to solve the sub-goals from left to
 right (it used to be from right to left in lean 3). For example in
-```
+```code lean
 instance {p : α → Sort*} [∀ x, IsEmpty (p x)] [Nonempty α] : IsEmpty (∀ x, p x)
 ```
 we make sure to write `[∀ x, IsEmpty (p x)]` on the left of `[Nonempty α]` to avoid an expensive
@@ -272,7 +271,7 @@ This helps to speed up failing type class searches, for example those triggered 
 
 In some situations, we can't reorder type class assumptions because one depends on the other,
 for example in
-```
+```code lean
 instance {G : Type*} [Group G] [IsKleinFour G] : IsAddKleinFour (Additive G)
 ```
 where the `Group G` instance appears in `IsKleinFour G`. Future work may be done to improve the
@@ -286,7 +285,7 @@ etc.
 
 It is often the case that one may desire to work with a commutative subobject inside an
 ambient noncommutative type. In cases like `Subgroup.center` or `Subring.center`, the subobject is
-*always* commutative, and in these cases one should simply imbue those subobjects (coerced to
+_always_ commutative, and in these cases one should simply imbue those subobjects (coerced to
 `Type`) with the appropriate `Comm*` instance. However, in other cases, the commutativity of the
 subobject may be conditional on commutativity of some other object. For example,
 `Subgroup.closure s` is not always commutative, but it is when `s` is a commutative subset.
@@ -295,19 +294,19 @@ commutative.
 
 For such scenarios, users should prefer to use the unbundled `IsMulCommutative` typeclass, and to
 provide theorems such as:
-```
+```code lean
 theorem isMulCommutative_closure {G : Type*} [Group G] {k : Set G}
     (hcomm : k.Pairwise Commute) :
     IsMulCommutative (closure k)
 ```
-or even *instances* such as
-```
+or even _instances_ such as
+```code lean
 instance Subgroup.instIsMulCommutative_closure {S G : Type*} [Group G] [SetLike S G]
     [MulMemClass S G] (s : S) [IsMulCommutative s] :
     IsMulCommutative (closure (s : Set G))
 ```
 and
-```
+```code lean
 instance Subgroup.isMulCommutative_topologicalClosure [T2Space G] (s : Subgroup G)
     [IsMulCommutative s] : IsMulCommutative s.topologicalClosure
 ```

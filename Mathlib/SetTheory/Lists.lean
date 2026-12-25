@@ -12,6 +12,7 @@ public import Mathlib.Data.Sigma.Basic
 public import Mathlib.Util.CompileInductive
 
 import Batteries.Linter.TypeClass
+import Batteries.Tactic.SeqFocus
 
 /-!
 # A computable model of ZFA without infinity
@@ -231,7 +232,7 @@ theorem to_ofList (l : List (Lists α)) : toList (ofList l) = l := by simp [ofLi
 
 set_option backward.isDefEq.respectTransparency false in
 theorem of_toList : ∀ {l : Lists α}, IsList l → ofList (toList l) = l
-  | ⟨true, l⟩, _ => by simp_all [ofList, of']
+  | ⟨true, l⟩, _ => by simp [ofList, of']
 
 instance : Inhabited (Lists α) :=
   ⟨of' Lists'.nil⟩

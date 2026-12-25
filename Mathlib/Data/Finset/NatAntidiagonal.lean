@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Antidiag.Prod
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.Multiset.NatAntidiagonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Antidiagonals in ℕ × ℕ as finsets
 
@@ -56,12 +53,12 @@ lemma antidiagonal_eq_map' (n : ℕ) :
 set_option backward.isDefEq.respectTransparency false in
 lemma antidiagonal_eq_image (n : ℕ) :
     antidiagonal n = (range (n + 1)).image fun i ↦ (i, n - i) := by
-  simp only [antidiagonal_eq_map, map_eq_image, Function.Embedding.coeFn_mk]
+  simp [antidiagonal_eq_map, map_eq_image]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma antidiagonal_eq_image' (n : ℕ) :
     antidiagonal n = (range (n + 1)).image fun i ↦ (n - i, i) := by
-  simp only [antidiagonal_eq_map', map_eq_image, Function.Embedding.coeFn_mk]
+  simp [antidiagonal_eq_map', map_eq_image]
 
 /-- The cardinality of the antidiagonal of `n` is `n + 1`. -/
 @[simp]

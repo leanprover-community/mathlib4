@@ -85,7 +85,7 @@ section DirectSum
 
 variable [DecidableEq ι]
 
-/-! #### From `AddSubmonoid`s and `AddSubgroup`s -/
+/-! ## From `AddSubmonoid`s and `AddSubgroup`s -/
 
 namespace SetLike
 
@@ -137,7 +137,7 @@ def coeRingHom [AddMonoid ι] [SetLike.GradedMonoid A] : (⨁ i, A i) →+* R :=
 @[simp]
 theorem coeRingHom_of [AddMonoid ι] [SetLike.GradedMonoid A] (i : ι) (x : A i) :
     (coeRingHom A : _ →+* R) (of (fun i => A i) i x) = x :=
-  DirectSum.toSemiring_of _ _ _ _ _
+  DirectSum.toSemiring_of ..
 
 theorem coe_mul_apply [AddMonoid ι] [SetLike.GradedMonoid A]
     [∀ (i : ι) (x : A i), Decidable (x ≠ 0)] (r r' : ⨁ i, A i) (n : ι) :
@@ -269,7 +269,7 @@ end CanonicallyOrderedAddCommMonoid
 
 end DirectSum
 
-/-! #### From `Submodule`s -/
+/-! ## From `Submodule`s -/
 
 namespace Submodule
 
@@ -321,7 +321,7 @@ theorem DirectSum.coeAlgHom_of [AddMonoid ι] [CommSemiring S] [Semiring R] [Alg
 
 end DirectSum
 
-/-! ### Facts about grade zero -/
+/-! ## Facts about grade zero -/
 
 namespace SetLike.GradeZero
 
@@ -422,7 +422,7 @@ theorem SetLike.Homogeneous.smul [CommSemiring S] [Semiring R] [Algebra S R] {A 
 
 end HomogeneousElement
 
-/-! ### Gradings by canonically linearly ordered additive monoids -/
+/-! ## Gradings by canonically linearly ordered additive monoids -/
 
 section LinearOrderedAddCommMonoid
 

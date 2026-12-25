@@ -12,9 +12,6 @@ public import Mathlib.Topology.UrysohnsLemma
 
 import Mathlib.Topology.ContinuousMap.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals of continuous functions
 
@@ -312,7 +309,7 @@ theorem setOfIdeal_ofSet_eq_interior (s : Set X) : setOfIdeal (idealOfSet 𝕜 s
   exact
     ⟨⟨fun x => g x, continuous_ofReal.comp (map_continuous g)⟩, by
       simpa only [coe_mk, ofReal_eq_zero] using! fun x hx => hgs (subset_closure hx), by
-      simpa only [coe_mk, hgx (Set.mem_singleton x), Pi.one_apply, RCLike.ofReal_one] using!
+      simpa only [coe_mk, hgx (Set.mem_singleton_self x), Pi.one_apply, RCLike.ofReal_one] using!
         one_ne_zero⟩
 
 theorem setOfIdeal_ofSet_of_isOpen {s : Set X} (hs : IsOpen s) : setOfIdeal (idealOfSet 𝕜 s) = s :=
@@ -410,13 +407,10 @@ theorem continuousMapEval_bijective : Bijective (continuousMapEval X 𝕜) := by
       ⟨f, fx, fy, -⟩
     rw [DFunLike.ne_iff]
     use (⟨fun (x : ℝ) => (x : 𝕜), RCLike.continuous_ofReal⟩ : C(ℝ, 𝕜)).comp f
-    simpa only [continuousMapEval_apply_apply, ContinuousMap.comp_apply, coe_mk, Ne,
-      RCLike.ofReal_inj] using
-      ((fx (Set.mem_singleton x)).symm ▸ (fy (Set.mem_singleton y)).symm ▸ zero_ne_one : f x ≠ f y)
-  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff (RingHom.ker φ)).mp inferInstance
+    simp [fx (Set.mem_singleton_self x), fy (Set.mem_singleton_self y)]
+  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff ((toRingHom φ).ker)).mp inferInstance
     refine ⟨x, CharacterSpace.ext_ker <| Ideal.ext fun f => ?_⟩
-    simpa only [RingHom.mem_ker, continuousMapEval_apply_apply, mem_idealOfSet_compl_singleton,
-      RingHom.mem_ker] using SetLike.ext_iff.mp hx f
+    simpa using SetLike.ext_iff.mp hx f
 
 /-- This is the natural homeomorphism between a compact Hausdorff space `X` and the
 `WeakDual.characterSpace 𝕜 C(X, 𝕜)`. -/

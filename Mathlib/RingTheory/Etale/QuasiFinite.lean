@@ -17,7 +17,7 @@ We construct etale neighborhoods that split fibers of finite algebras.
 
 ## Main results
 
-- `Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq`:
+* `Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq`:
   Let `S` be a module-finite `R`-algebra, and `q` a prime lying over `p`.
   We may construct an etale `R`-algebra `R'` and a prime `P` lying over `p` with `κ(P) = κ(p)`,
   such that `R' ⊗[R] S = A × B` and there exists a unique prime in `A` lying over `P`.
@@ -50,7 +50,7 @@ lemma Ideal.comap_fiberIsoOfBijectiveResidueField_symm
     (H : Function.Bijective (Ideal.ResidueField.mapₐ p q (Algebra.ofId _ _) (q.over_def p)))
     (Q : p.primesOver S) :
     ((Ideal.fiberIsoOfBijectiveResidueField H).symm Q).val.comap
-      (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) = Q.val := by
+      Algebra.TensorProduct.includeRight.toRingHom = Q.val := by
   ext x
   simp [Ideal.fiberIsoOfBijectiveResidueField,
     PrimeSpectrum.primesOverOrderIsoFiber, PrimeSpectrum.preimageOrderIsoFiber,
@@ -61,7 +61,7 @@ lemma Ideal.comap_fiberIsoOfBijectiveResidueField_apply
     (H : Function.Bijective (Ideal.ResidueField.mapₐ p q (Algebra.ofId _ _) (q.over_def p)))
     (Q : q.primesOver (R' ⊗[R] S)) :
     (Ideal.fiberIsoOfBijectiveResidueField H Q).val =
-      Q.val.comap Algebra.TensorProduct.includeRight := by
+      Q.val.comap Algebra.TensorProduct.includeRight.toRingHom := by
   simpa using! (Ideal.comap_fiberIsoOfBijectiveResidueField_symm H
     (Ideal.fiberIsoOfBijectiveResidueField H Q)).symm
 
@@ -108,7 +108,7 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
   refine ⟨r, hpr, RingHom.finite_iff_isIntegral_and_finiteType.mpr ⟨?_, ?_⟩⟩
   · have : IsLocalization.Away (f.toRingHom (algebraMap R S r))
         (Localization.Away (algebraMap R T r)) := by
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes]; infer_instance
+      simp only [AlgHom.coe_toRingHom, AlgHom.commutes]; infer_instance
     have h₁ : (Localization.awayMap (algebraMap R S) r).IsIntegral := isIntegral_localization
     have h₂ : Function.Surjective (IsLocalization.Away.map (Localization.Away (algebraMap R S r))
         (Localization.Away (algebraMap R T r)) f.toRingHom (algebraMap R S r)) := by
@@ -183,10 +183,9 @@ lemma Algebra.exists_notMem_and_isIntegral_forall_mem_of_ne_of_liesOver
   have := hs₁ (q's.comap (e.symm.toAlgHom.comp (IsScalarTower.toAlgHom _ _ _)).toRingHom)
     inferInstance (by
       contrapose hq'q
-      rw [← hq'q, Ideal.under, Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
-        AlgHom.comp_algebraMap, q's.over_def q'])
+      rw [← hq'q, Ideal.under, Ideal.comap_comap, AlgHom.comp_algebraMap, q's.over_def q'])
     (inferInstanceAs ((q's.comap ((e.symm.toAlgHom.comp
-      (IsScalarTower.toAlgHom _ _ _)).restrictScalars R)).LiesOver _))
+      (IsScalarTower.toAlgHom _ _ _)).restrictScalars R).toRingHom).LiesOver _))
   have : e.symm (algebraMap S (Localization.Away
       ((integralClosure R S).val.toRingHom s₂)) s₁) ∈ q's := by
     simpa using! this
@@ -212,7 +211,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
       Function.Bijective (Ideal.ResidueField.mapₐ p P (Algebra.ofId _ _) (P.over_def p)) ∧
       (∀ P'' : Ideal (R' ⊗[R] integralClosure R S),
           P''.IsPrime → P''.LiesOver P → e₀ ∉ P'' → P'' =
-            P'.comap (Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val).toRingHom) ∧
+            P'.comap (Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val)) ∧
       ∀ P'' : Ideal (R' ⊗[R] S), P''.IsPrime → P''.LiesOver P → e ∉ P'' → P'' = P' := by
   obtain ⟨s, hsq, hRs, hs, hs₀⟩ := exists_notMem_and_isIntegral_forall_mem_of_ne_of_liesOver p q
   obtain ⟨m, f, b, hfm, hbm, hab, hfab, hf⟩ : ∃ (m : ℕ) (f : R[X])
@@ -245,7 +244,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     dsimp only [e₀, IsIdempotentElem]
     nth_rw 2 [eq_sub_iff_add_eq.mpr hcd]
     rw [← map_mul, mul_sub, mul_one, mul_mul_mul_comm, ← hfab']
-    simp only [map_mul, map_sub, aeval_map_algebraMap, hs₀'f, mul_zero, sub_zero]
+    simp [hs₀'f]
   let e : R' ⊗[R] S := aeval s' (c * a')
   let φ := Algebra.TensorProduct.map (.id R' R') (integralClosure R S).val
   have he₀e : φ e₀ = e := by
@@ -270,12 +269,12 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     exact Ideal.one_notMem _ this
   refine ⟨_, inferInstance, inferInstance, inferInstance, P, ‹_›, ‹_›, e, he, e₀, he₀, he₀e, P',
     inferInstance, P'.property.2, hP'q, heP', hP, fun P'' _ _ H ↦ ?_, fun P'' _ _ H ↦ ?_⟩
-  · have : (P'.val.comap φ.toRingHom).LiesOver P := inferInstanceAs ((P'.val.comap φ).LiesOver P)
+  · have : (P'.val.comap φ.toRingHom).LiesOver P :=
+      inferInstanceAs ((P'.val.comap φ.toRingHom).LiesOver P)
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
-    simp only [Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
-      ← @AlgHom.coe_restrictScalars R R', ← AlgHom.comp_toRingHom,
-      Algebra.TensorProduct.map_restrictScalars_comp_includeRight]
-    simp_rw [AlgHom.comp_toRingHom, ← Ideal.comap_comap, ← AlgHom.toRingHom_eq_coe, hP'q]
+    simp only [Ideal.comap_comap, ← @AlgHom.toRingHom_restrictScalars R R',
+      ← AlgHom.toRingHom_comp, Algebra.TensorProduct.map_restrictScalars_comp_includeRight]
+    simp_rw [AlgHom.toRingHom_comp, ← Ideal.comap_comap, hP'q]
     contrapose! H
     have : 1 ⊗ₜ s₀ ∈ P'' := hs₀ _ inferInstance H (by simp [Ideal.liesOver_iff, Ideal.under,
       Ideal.comap_comap, Ideal.over_def P p, Ideal.over_def P'' P, ← IsScalarTower.algebraMap_eq])
@@ -305,7 +304,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux₂
     (P' : Ideal (R' ⊗[R] S))
     (hP'q : P'.comap Algebra.TensorProduct.includeRight.toRingHom = q)
     (H : ∀ P'' : Ideal (R' ⊗[R] R''), P''.IsPrime → P''.LiesOver P → e₀ ∉ P'' → P'' =
-      P'.comap (Algebra.TensorProduct.map (.id R' R') (IsScalarTower.toAlgHom R R'' S)).toRingHom)
+      P'.comap (Algebra.TensorProduct.map (.id R' R') (IsScalarTower.toAlgHom R R'' S)))
     (g : R'') (hgq : algebraMap R'' S g ∉ q)
     (hg : Function.Surjective (Localization.awayMap (algebraMap R'' S) g)) :
     ∃ f ∉ P, Module.Finite (Localization.Away f) (Localization.Away
@@ -336,7 +335,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux₂
     have := H (m.comap (Algebra.TensorProduct.includeRight.toRingHom.comp (algebraMap _ _)))
       inferInstance (m.comap_liesOver P (Algebra.TensorProduct.includeRight.comp
         (IsScalarTower.toAlgHom _ _ _)))
-        (Ideal.notMem_of_isUnit (m.comap Algebra.TensorProduct.includeRight)
+        (Ideal.notMem_of_isUnit (m.comap Algebra.TensorProduct.includeRight.toRingHom)
         (IsLocalization.Away.algebraMap_isUnit _))
     rw [← hP'q]
     exact this.le ((Ideal.span_singleton_le_iff_mem _).mp hm :))
@@ -362,8 +361,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux₂
   refine RingHom.finite_algebraMap.mp ?_
   convert equiv.symm.toRingEquiv.finite.comp hf
   apply IsLocalization.ringHom_ext (.powers f)
-  dsimp [-AlgEquiv.symm_toRingEquiv,
-    ← AlgEquiv.toAlgHom_toRingHom, -AlgHomClass.toRingHom_ofClass]
+  dsimp [-AlgEquiv.symm_toRingEquiv, ← AlgEquiv.toRingHom_toAlgHom]
   simp only [← IsScalarTower.algebraMap_eq, RingHom.comp_assoc, AlgHom.comp_algebraMap_of_tower]
 
 /--
@@ -483,13 +481,14 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
   let P'φ := (Ideal.fiberIsoOfBijectiveResidueField hpQ).symm
     (Ideal.fiberIsoOfBijectiveResidueField hpP ⟨P', ‹_›, ‹_›⟩)
   have : P'φ.val.LiesOver P := .trans _ Q _
-  have : (P'φ.val.comap φ.toRingHom).LiesOver P := inferInstanceAs ((P'φ.val.comap φ).LiesOver P)
-  have hP'φ : P'φ.val.comap φ.toRingHom = P' := by
+  have : (P'φ.val.comap φ.toRingHom).LiesOver P :=
+    inferInstanceAs ((P'φ.val.comap φ.toRingHom).LiesOver P)
+  have hP'φ : P'φ.val.comap φ = P' := by
     apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hpP
     rw [Ideal.comap_comap]
     convert Ideal.comap_fiberIsoOfBijectiveResidueField_symm hpQ _
     · ext; simp [φ]
-    · simp; rfl
+    · simp
   refine ⟨R'', inferInstance, _, .comp R R' R'', Q, ‹_›, .trans _ P _, _, _, he', Fin.cons P'φ
     Q', Fin.cases P'φ.property.1 ?_, Fin.cases P'φ.property.2 ?_, hpQ, Fin.cases ?_ ?_, ?_⟩
   · intro P'' _ _
@@ -508,7 +507,7 @@ private theorem Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOv
       have : (φ.restrictScalars _).comp Algebra.TensorProduct.includeRight =
           Algebra.TensorProduct.includeRight := by ext; simp [φ]
       rw [← this]
-      exact congr(($hP'φ).comap Algebra.TensorProduct.includeRight).symm
+      exact congr(($hP'φ).comap Algebra.TensorProduct.includeRight.toRingHom).symm
   · simp only [Fin.cons_succ]; infer_instance
   · simp only [Fin.cons_succ]; infer_instance
   · rw [← hP'φ] at heP'; simpa [he'0]
@@ -537,11 +536,12 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
       have := (Set.ncard_eq_zero hpSfin).mp h
       refine ⟨R, inferInstance, inferInstance, inferInstance, p, inferInstance, ⟨rfl⟩, 0, 1,
         ⟨⟨by simp [IsIdempotentElem],
-          by simp only [Nat.reduceAdd, Pi.one_apply, mul_one, Subsingleton.pairwise]⟩,
+          by simp⟩,
           by simp⟩, nofun, nofun, nofun, ?_, nofun, ?_⟩
       · rw! [ofId_self, Ideal.ResidueField.mapₐ_id]; exact Function.bijective_id
       · exact fun P h₁ h₂ ↦ (this.le
-          ⟨show (P.comap Algebra.TensorProduct.includeRight.toRingHom).IsPrime from inferInstance,
+          ⟨show (P.comap Algebra.TensorProduct.includeRight.toRingHom).IsPrime from
+            inferInstance,
           ⟨by simp [P.over_def p, Ideal.under, Ideal.comap_comap]⟩⟩).elim
     | succ n =>
     obtain ⟨q, hq, hq'⟩ := Set.nonempty_of_ncard_ne_zero (h.trans_ne (by simp))
@@ -580,19 +580,18 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
       rw [← Ideal.under_under (B := R'' ⊗[R] S)]
       simpa [Ideal.under, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,
         ← RingHom.ker_eq_comap_bot, this] using P''.over_def Q⟩
-    have := H' ((P''.map (Ideal.Quotient.mk (.span {φ e}))).comap e₁) inferInstance
+    have := H' ((P''.map (Ideal.Quotient.mk (.span {φ e}))).comap e₁.toRingHom) inferInstance
       (inferInstanceAs <| ((P''.map (Ideal.Quotient.mk (.span {φ e}))).comap
-        e₁.toAlgHom).LiesOver Q)
+        e₁.toAlgHom.toRingHom).LiesOver Q)
     have hP'' : (1 - φ e) ∉ P'' :=
       fun h ↦ ‹P''.IsPrime›.one_notMem (by convert add_mem heP'' h; ring)
-    simp only [Ideal.mem_comap, he''e'',
+    simp only [Ideal.mem_comap, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, he''e'',
       Ideal.mem_map_span_singleton_iff_of_isIdempotentElem (he.map φ),
       Ideal.IsPrime.mul_mem_left_iff hP''] at this
     refine ⟨this.1, fun i hi ↦ (this.2 i hi).symm ▸ ?_⟩
     -- TODO: clean-up when `Ideal.comap` is refactored to take a `RingHom`
     change _ = Ideal.comap (Ideal.Quotient.mk _) (Ideal.comap (e₁.symm.trans e₁).toRingHom _)
-    simp only [AlgEquiv.symm_trans_self, RingEquiv.toRingHom_eq_coe,
-      AlgEquiv.toRingEquiv_toRingHom, AlgEquiv.refl_toRingHom, Ideal.comap_id]
+    simp only [AlgEquiv.symm_trans_self, AlgEquiv.toRingHom_refl, Ideal.comap_id]
     rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
     simpa [left_eq_sup, ← RingHom.ker_eq_comap_bot, Ideal.span_le] using heP''
 
@@ -628,4 +627,5 @@ lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver_eq
     fun P'' _ _ ↦ ?_⟩
   have := H (P''.comap e₁.symm.toAlgHom) inferInstance inferInstance
   refine ⟨by simpa using this.1, fun i hi ↦ ?_⟩
-  simp [← this.2 i (by simpa), Ideal.comap_comapₐ]
+  simp only [← this.2 i (by simpa), Ideal.comap_comapₐ, AlgEquiv.symm_comp, AlgHom.toRingHom_id,
+    Ideal.comap_id]

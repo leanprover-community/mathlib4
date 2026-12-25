@@ -35,7 +35,6 @@ Instances of these typeclasses mostly involving `RingHom.id` are also provided:
 
 * For the typeclass `RingHomInvPair σ₁₂ σ₂₁`, `σ₂₁` is marked as an `outParam`,
   as it must typically be found via the typeclass inference system.
-
 * Likewise, for `RingHomCompTriple σ₁₂ σ₂₃ σ₁₃`, `σ₁₃` is marked as an `outParam`,
   for the same reason.
 
@@ -106,31 +105,33 @@ instance ids : RingHomInvPair (RingHom.id R₁) (RingHom.id R₁) :=
 
 instance triples {σ₂₁ : R₂ →+* R₁} [RingHomInvPair σ₁₂ σ₂₁] :
     RingHomCompTriple σ₁₂ σ₂₁ (RingHom.id R₁) :=
-  ⟨by simp only [comp_eq]⟩
+  ⟨by simp [comp_eq]⟩
 
 instance triples₂ {σ₂₁ : R₂ →+* R₁} [RingHomInvPair σ₁₂ σ₂₁] :
     RingHomCompTriple σ₂₁ σ₁₂ (RingHom.id R₂) :=
-  ⟨by simp only [comp_eq₂]⟩
+  ⟨by simp [comp_eq₂]⟩
 
 variable (σ σ') in
 /-- The ring equivalence defined by a pair of ring homomorphisms satisfying `RingHomInvPair`. -/
 @[simps!]
 def toRingEquiv : R₁ ≃+* R₂ := .ofRingHom σ σ' comp_eq₂ comp_eq
 
-/-- Construct a `RingHomInvPair` from both directions of a ring equiv.
+/--
+Construct a `RingHomInvPair` from both directions of a ring equiv.
 
 This is not an instance, as for equivalences that are involutions, a better instance
 would be `RingHomInvPair e e`.
 -/
-lemma of_ringEquiv (e : R₁ ≃+* R₂) : RingHomInvPair (↑e : R₁ →+* R₂) ↑e.symm :=
+lemma of_ringEquiv (e : R₁ ≃+* R₂) : RingHomInvPair e.toRingHom e.symm.toRingHom :=
   ⟨e.symm_toRingHom_comp_toRingHom, e.symm.symm_toRingHom_comp_toRingHom⟩
 
-/-- Construct a `RingHomInvPair` from both directions of a ring equiv.
+/--
+Construct a `RingHomInvPair` from both directions of a ring equiv.
 
 This is not an instance, as for equivalences that are involutions, a better instance
 would be `RingHomInvPair e e`.
 -/
-theorem of_ringEquiv_symm (e : R₁ ≃+* R₂) : RingHomInvPair (↑e.symm : R₂ →+* R₁) ↑e :=
+theorem of_ringEquiv_symm (e : R₁ ≃+* R₂) : RingHomInvPair e.symm.toRingHom e.toRingHom :=
   of_ringEquiv e.symm
 
 /--
@@ -177,6 +178,6 @@ theorem comp [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomSurjective �
     have := σ₂₃.surjective.comp σ₁₂.surjective
     rwa [← RingHom.coe_comp, RingHomCompTriple.comp_eq] at this
 
-instance (σ : R₁ ≃+* R₂) : RingHomSurjective (σ : R₁ →+* R₂) := ⟨σ.surjective⟩
+instance (σ : R₁ ≃+* R₂) : RingHomSurjective σ.toRingHom := ⟨σ.surjective⟩
 
 end RingHomSurjective
