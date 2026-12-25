@@ -683,6 +683,12 @@ theorem IsCompact.mul [TopologicalSpace N] [Mul N] [ContinuousMul N] {s t : Set 
 
 end Semigroup
 
+@[to_additive]
+lemma IsCompact.pow [TopologicalSpace M] [Monoid M] [ContinuousMul M] {s : Set M}
+    (hs : IsCompact s) : ∀ {n : ℕ}, IsCompact (s ^ n)
+  | 0 => by simp [← singleton_one]
+  | n + 1 => by simpa [pow_succ] using hs.pow.mul hs
+
 variable [TopologicalSpace M] [Monoid M]
 
 section SeparatelyContinuousMul
