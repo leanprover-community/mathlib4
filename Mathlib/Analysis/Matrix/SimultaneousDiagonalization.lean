@@ -45,7 +45,7 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Simultaneous diagonalization of two Hermitian forms.** If `A` is positive definite and `B`
+/-- **Simultaneous diagonalization of two Hermitian forms**. If `A` is positive definite and `B`
 is Hermitian, then some matrix `P` satisfies `Pᴴ * A * P = 1` and takes `B` to a diagonal matrix
 with real entries by congruence. -/
 theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA : A.PosDef)
