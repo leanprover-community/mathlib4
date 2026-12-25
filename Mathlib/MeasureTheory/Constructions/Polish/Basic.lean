@@ -922,9 +922,9 @@ section LinearOrder
 variable {X Y : Type*} {t : Set X} {g : X → Y}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [LinearOrder X] [OrderTopology X]
   [PolishSpace X]
-  [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [LinearOrder Y] [OrderTopology Y]
+  [TopologicalSpace Y] [MeasurableSpace Y] [LinearOrder Y] [OrderTopology Y]
 
-theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
+theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
     MeasurableSet (g '' t) := by
   /- We use that the image of a measurable set by a continuous injective map is measurable.
@@ -954,7 +954,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   · exact hu.mono (by simp [t']) |>.measurableSet
 
 /-- The image of a measurable set under a monotone map is measurable. -/
-theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
+theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace Y] [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
   /- Since there are only countably many discontinuity points, the result follows by reduction to
   the continuous case, which we have already proved. -/
@@ -973,6 +973,8 @@ theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
   intro x hx
   simp only [sdiff_sep_self, not_not, mem_ofPred_eq, t'] at hx
   exact hx.2.mono sdiff_subset
+
+variable [BorelSpace Y]
 
 /-- The image of a measurable set under an antitone map is measurable. -/
 theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology Y]

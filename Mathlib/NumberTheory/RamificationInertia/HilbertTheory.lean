@@ -256,7 +256,6 @@ include G P p in
 /-- The inertia degree of `𝓟` over `A` equals `1`. -/
 theorem inertiaDeg_eq_one : 𝓟.inertiaDeg A = 1 := by
   have := IsGaloisGroup.finite G A B
-  have : Module.Finite R B := Module.Finite.right A R B
   have := 𝓟.inertiaDeg_tower (R := A) P
   rwa [inertiaDeg_eq G P R p, p.inertiaDegIn_eq_inertiaDeg P G,
     right_eq_mul₀ (P.inertiaDeg_pos A).ne'] at this

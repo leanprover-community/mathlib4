@@ -244,7 +244,6 @@ lemma prod_lt_top [Nontrivial L₂] :
   `LieAlgebra.Basis.prodCartanEquiv` tells us it is equivalent to `H₁`. -/
   have := Fintype.ofFinite ι₁
   have := Fintype.ofFinite ι₂
-  have := b₁.isCartanSubalgebra
   have := b₂.isCartanSubalgebra
   have := (basisProd eι b₁ b₂ hA).isCartanSubalgebra
   rw [lt_top_iff_ne_top]
