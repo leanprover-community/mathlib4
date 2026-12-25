@@ -717,6 +717,12 @@ theorem HereditarilyLindelofSpace.isLindelof [HereditarilyLindelofSpace X] (s : 
   apply HereditarilyLindelofSpace.isHereditarilyLindelof_univ
   exact subset_univ s
 
+/-- Any set in a hereditarily Lindelöf space is a Lindelöf set.
+
+This is a version of `HereditarilyLindelofSpace.isLindelof` that can be used with dot notation. -/
+protected theorem Set.isLindelof [HereditarilyLindelofSpace X] (s : Set X) : IsLindelof s :=
+  HereditarilyLindelofSpace.isLindelof s
+
 theorem HereditarilyLindelofSpace.of_forall_isOpen (H : ∀ s : Set X, IsOpen s → IsLindelof s) :
     HereditarilyLindelofSpace X := by
   refine ⟨fun s _ ↦ isLindelof_of_countable_subcover fun U U_open hU ↦ ?_⟩
@@ -745,7 +751,7 @@ the union of a family of open sets is equal to the union of a countable subfamil
 theorem exists_countable_biUnion_eq_iUnion_of_isOpen {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) :
     ∃ t : Set ι, t.Countable ∧ ⋃ i ∈ t, U i = ⋃ i, U i :=
   let ⟨t, htc, ht⟩ :=
-    (HereditarilyLindelofSpace.isLindelof (⋃ i, U i)).elim_countable_subcover U hU Subset.rfl
+    (⋃ i, U i).isLindelof.elim_countable_subcover U hU Subset.rfl
   ⟨t, htc, (iUnion₂_subset_iUnion _ _).antisymm ht⟩
 
 /-- In a hereditarily Lindelöf space, the union of a family of open sets indexed by `i ∈ s`
@@ -909,7 +915,7 @@ theorem TopologicalSpace.countable_cover_nhds [SecondCountableTopology X] {f : X
   (since := "2026-12-25")]
 theorem TopologicalSpace.countable_cover_nhdsWithin [SecondCountableTopology X] {f : X → Set X}
     {s : Set X} (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x :=
-  let ⟨t, htc, hts, ht⟩ := (HereditarilyLindelofSpace.isLindelof s).elim_nhdsWithin_subcover f hf
+  let ⟨t, htc, hts, ht⟩ := s.isLindelof.elim_nhdsWithin_subcover f hf
   ⟨t, hts, htc, ht⟩
 
 @[deprecated exists_countable_biUnion_eq_iUnion_of_isOpen +typeChanged

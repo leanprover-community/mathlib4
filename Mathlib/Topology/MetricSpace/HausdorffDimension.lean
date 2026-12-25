@@ -237,7 +237,7 @@ second countable topology, then there exists a point `x ∈ s` such that every n
 theorem exists_mem_nhdsWithin_lt_dimH_of_lt_dimH {s : Set X} {r : ℝ≥0∞} (h : r < dimH s) :
     ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, r < dimH t := by
   contrapose! h; choose! t htx htr using h
-  rcases (HereditarilyLindelofSpace.isLindelof s).elim_nhdsWithin_subcover t htx
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htx
     with ⟨S, hSc, hSs, hSU⟩
   calc
     dimH s ≤ dimH (⋃ x ∈ S, t x) := dimH_mono hSU
@@ -314,7 +314,7 @@ theorem dimH_image_le_of_locally_holder_on [SecondCountableTopology X] {r : ℝ�
     (hr : 0 < r) {s : Set X} (hf : ∀ x ∈ s, ∃ C : ℝ≥0, ∃ t ∈ 𝓝[s] x, HolderOnWith C r f t) :
     dimH (f '' s) ≤ dimH s / r := by
   choose! C t htn hC using hf
-  rcases (HereditarilyLindelofSpace.isLindelof s).elim_nhdsWithin_subcover t htn
+  rcases s.isLindelof.elim_nhdsWithin_subcover t htn
     with ⟨u, huc, hus, huU⟩
   replace huU := inter_eq_self_of_subset_left huU; rw [inter_iUnion₂] at huU
   rw [← huU, image_iUnion₂, dimH_bUnion huc, dimH_bUnion huc]; simp only [ENNReal.iSup_div]
