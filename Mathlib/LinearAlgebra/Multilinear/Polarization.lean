@@ -5,10 +5,10 @@ Authors: Boris Batenin, Andrei Preece
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.SymmetricMap
-public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.SymmetricMap
 
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Nat.Choose.Sum
