@@ -47,10 +47,10 @@ theorem transcendental_supported_polynomial_aeval_X {i : σ} {s : Set σ} (h : i
     apply Subtype.val_injective.comp
     simp only [EquivLike.comp_injective]
     apply hf.comp
-    simp only [EquivLike.comp_injective, EquivLike.injective]
+    simp [EquivLike.injective]
   have h1 : Polynomial.aeval (X i : MvPolynomial σ R) = ((Subalgebra.val _).comp
       (supportedEquivMvPolynomial _).symm.toAlgHom |>.comp
-      (Polynomial.aeval (X ⟨i, s.mem_insert i⟩ : MvPolynomial ↑(insert i s) R))) := by
+      (Polynomial.aeval (X ⟨i, s.mem_insert_self i⟩ : MvPolynomial ↑(insert i s) R))) := by
     ext1; simp
   have h2 : u = v := by
     simp only [u, v, g]

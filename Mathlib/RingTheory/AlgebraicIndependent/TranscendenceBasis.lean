@@ -318,7 +318,7 @@ theorem matroid_isBasis_iff [IsDomain A] {s t : Set A} : (matroid R A).IsBasis s
     (fun ha ↦ tr (isAlgebraic_algebraMap (⟨a, subset_adjoin ha⟩ : adjoin R s)))
       ⟨.insert h.1 (by rwa [image_id]), insert_subset ha h.2⟩,
     fun alg a ha h ↦ ((AlgebraicIndepOn.insert_iff ha).mp h.1).2 <| by
-      rw [image_id]; exact alg _ <| h.2 <| mem_insert ..⟩
+      rw [image_id]; exact alg _ <| h.2 <| mem_insert_self ..⟩
 
 open Subsingleton in
 theorem matroid_isBasis_iff_of_subsingleton [Subsingleton A] {s t : Set A} :
