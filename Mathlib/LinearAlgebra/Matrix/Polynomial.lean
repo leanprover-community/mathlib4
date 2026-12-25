@@ -18,7 +18,7 @@ In particular, we give results about the polynomial given by
 
 ## References
 
-  * [D. Grinberg, *The trace Cayley-Hamilton theorem*][grinberg2025], Proposition 2.2
+* {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_], Proposition 2.2
 
 ## Tags
 

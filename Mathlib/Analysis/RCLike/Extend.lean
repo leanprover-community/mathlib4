@@ -66,7 +66,7 @@ theorem extendRCLike_apply (fr : Dual ℝ F) (x : F) :
 
 @[simp]
 theorem re_extendRCLike_apply (fr : Dual ℝ F) (x : F) : re (fr.extendRCLike x : 𝕜) = fr x := by
-  simp only [extendRCLike_apply, map_sub, zero_mul, mul_zero, sub_zero, rclike_simps]
+  simp [extendRCLike_apply, rclike_simps]
 
 @[simp]
 lemma im_extendRCLike_apply (g : Dual ℝ F) (x : F) :
@@ -124,7 +124,7 @@ lemma im_extendRCLike_apply (g : StrongDual ℝ F) (x : F) :
 
 /-- The extension `StrongDual.extendRCLike` as a linear equivalence between the algebraic duals.
 
-When `F` is a normed space, this can be upgraded to an *isometric* linear equivalence, see
+When `F` is a normed space, this can be upgraded to an _isometric_ linear equivalence, see
 `StrongDual.extendRCLikeₗᵢ`. -/
 @[simps -isSimp apply symm_apply]
 noncomputable def extendRCLikeₗ : StrongDual ℝ F ≃ₗ[ℝ] StrongDual 𝕜 F where

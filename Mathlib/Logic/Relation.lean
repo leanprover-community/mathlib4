@@ -792,10 +792,10 @@ theorem reflTransGen_swap : ReflTransGen (swap r) a b ↔ ReflTransGen r b a :=
     · exact h.mono (fun _ _ ↦ .single) x y
 
 @[simp, grind =] lemma reflTransGen_reflGen : ReflTransGen (ReflGen r) = ReflTransGen r := by
-  simp only [← transGen_reflGen, reflGen_eq_self]
+  simp [← transGen_reflGen, reflGen_eq_self]
 
 @[simp, grind =] lemma reflTransGen_transGen : ReflTransGen (TransGen r) = ReflTransGen r := by
-  simp only [← reflGen_transGen, transGen_eq_self]
+  simp [← reflGen_transGen, transGen_eq_self]
 
 @[grind =]
 lemma reflTransGen_eq_transGen [Std.Refl r] : ReflTransGen r = TransGen r := by
@@ -933,7 +933,7 @@ end EqvGen
 /-- The join of a relation on a single type is a new relation for which
 pairs of terms are related if there is a third term they are both
 related to.  For example, if `r` is a relation representing rewrites
-in a term rewriting system, then *confluence* is the property that if
+in a term rewriting system, then _confluence_ is the property that if
 `a` rewrites to both `b` and `c`, then `join r` relates `b` and `c`
 (see `Relation.church_rosser`).
 -/

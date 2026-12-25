@@ -44,7 +44,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {V W V₁ W₁ : E → E} {s t : Set E} {x : E}
 
 /-!
-### The Lie bracket of vector fields in a vector space
+## The Lie bracket of vector fields in a vector space
 
 We define the Lie bracket of two vector fields, and call it `lieBracket 𝕜 V W x`. We also define
 a version localized to sets, `lieBracketWithin 𝕜 V W s x`. We copy the relevant API
@@ -350,7 +350,7 @@ theorem _root_.DifferentiableWithinAt.lieBracketWithin_congr_mono
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq
     (hV : V₁ =ᶠ[𝓝[s] x] V) (hxV : V₁ x = V x) (hW : W₁ =ᶠ[𝓝[s] x] W) (hxW : W₁ x = W x) :
     lieBracketWithin 𝕜 V₁ W₁ s x = lieBracketWithin 𝕜 V W s x := by
-  simp only [lieBracketWithin, hV.fderivWithin_eq hxV, hW.fderivWithin_eq hxW, hxV, hxW]
+  simp [lieBracketWithin, hV.fderivWithin_eq hxV, hW.fderivWithin_eq hxW, hxV, hxW]
 
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_mem
     (hV : V₁ =ᶠ[𝓝[s] x] V) (hW : W₁ =ᶠ[𝓝[s] x] W) (hx : x ∈ s) :
@@ -376,7 +376,7 @@ protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField
 protected theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_insert
     (hV : V₁ =ᶠ[𝓝[insert x s] x] V) (hW : W₁ =ᶠ[𝓝[insert x s] x] W) :
     lieBracketWithin 𝕜 V₁ W₁ s x = lieBracketWithin 𝕜 V W s x := by
-  apply mem_of_mem_nhdsWithin (mem_insert x s) (hV.lieBracketWithin_vectorField' hW
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s) (hV.lieBracketWithin_vectorField' hW
     (subset_insert x s))
 
 theorem _root_.Filter.EventuallyEq.lieBracketWithin_vectorField_eq_nhds
@@ -464,7 +464,7 @@ lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E �
   exact leibniz_identity_lieBracketWithin hn uniqueDiffOn_univ (by simp) (mem_univ _) hU hV hW
 
 /-!
-### The pullback of vector fields in a vector space
+## The pullback of vector fields in a vector space
 -/
 
 variable (𝕜) in
@@ -560,7 +560,7 @@ lemma _root_.exists_continuousLinearEquiv_fderivWithin_symm_eq
     have : ContDiffWithinAt 𝕜 1 (ContinuousLinearMap.inverse ∘ (fun y ↦ (N y : E →L[𝕜] F))) s x :=
       (contDiffAt_map_inverse (N x)).comp_contDiffWithinAt x hN
     convert! this with y
-    simp only [Function.comp_apply, ContinuousLinearMap.inverse_equiv]
+    simp
   refine ⟨N, hN, hN', eN, fun v ↦ ?_⟩
   have A' y : ContinuousLinearMap.compL 𝕜 F E F (N y : E →L[𝕜] F) ((N y).symm : F →L[𝕜] E)
       = ContinuousLinearMap.id 𝕜 F := by ext; simp

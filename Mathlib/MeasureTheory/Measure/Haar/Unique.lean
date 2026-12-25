@@ -62,8 +62,8 @@ the measures but discarding the assumption that they are finite on compact sets.
 
 ## References
 
-[Halmos, Measure Theory][halmos1950measure]
-[Fremlin, *Measure Theory* (volume 4)][fremlin_vol4]
+{cite "halmos1950measure"}[Halmos, Measure Theory]
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4)]
 -/
 
 @[expose] public section
@@ -521,7 +521,7 @@ lemma measure_preimage_isMulLeftInvariant_eq_smul_of_hasCompactSupport
     apply h'f.comp_left
     simp only [v, thickenedIndicator_apply, NNReal.coe_eq_zero]
     rw [thickenedIndicatorAux_zero (u_mem n).1]
-    · simp only [ENNReal.toNNReal_zero]
+    · simp
     · simpa using (u_mem n).2.le
   have I1 := I μ' (by infer_instance)
   simp_rw [M] at I1
@@ -1028,13 +1028,13 @@ instance (priority := 100) IsHaarMeasure.isInvInvariant_of_innerRegular
   rw [hc, this, one_smul]
 
 @[to_additive]
-theorem measurePreserving_zpow [CompactSpace G] [RootableBy G ℤ] {n : ℤ} (hn : n ≠ 0) :
+theorem measurePreserving_zpow [CompactSpace G] [IsRootableBy G ℕ] {n : ℤ} (hn : n ≠ 0) :
     MeasurePreserving (fun g : G => g ^ n) μ μ :=
   (zpowGroupHom n).measurePreserving (μ := μ) (continuous_zpow n)
-    (RootableBy.surjective_pow G ℤ hn) rfl
+    (IsRootableBy.surjective_pow G ℤ hn) rfl
 
 @[to_additive]
-theorem MeasurePreserving.zpow [CompactSpace G] [RootableBy G ℤ]
+theorem MeasurePreserving.zpow [CompactSpace G] [IsRootableBy G ℕ]
     {n : ℤ} (hn : n ≠ 0) {X : Type*}
     [MeasurableSpace X] {μ' : Measure X} {f : X → G} (hf : MeasurePreserving f μ' μ) :
     MeasurePreserving (fun x => f x ^ n) μ' μ :=

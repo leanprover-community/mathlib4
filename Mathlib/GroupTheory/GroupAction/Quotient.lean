@@ -14,9 +14,6 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.GroupAction.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of group actions involving quotient groups
 
@@ -100,6 +97,11 @@ theorem Quotient.smul_mk [QuotientAction X H] (b : X) (g : G) :
 @[to_additive]
 theorem Quotient.smul_coe [QuotientAction X H] (b : X) (g : G) :
     b • (g : G ⧸ H) = (↑(b • g) : G ⧸ H) :=
+  rfl
+
+@[to_additive]
+protected theorem _root_.QuotientGroup.smul_eq_mul [H.Normal] (b : G) (g : G ⧸ H) :
+    b • g = b * g :=
   rfl
 
 @[to_additive (attr := simp)]
@@ -278,7 +280,7 @@ instance isPretransitive_quotient (G) [Group G] (H : Subgroup G) : IsPretransiti
   exists_smul_eq := by
     { rintro ⟨x⟩ ⟨y⟩
       refine ⟨y * x⁻¹, QuotientGroup.eq.mpr ?_⟩
-      simp only [smul_eq_mul, H.one_mem, inv_mul_cancel, inv_mul_cancel_right]}
+      simp [H.one_mem]}
 
 variable {G}
 

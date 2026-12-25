@@ -29,20 +29,20 @@ positive semidefinite matrices.
 
 ## Main results
 
-- `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
-- `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
+* `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
+* `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
   `outerKernel 𝕜 (b i)` over any Hilbert basis `b`.
-- `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
+* `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
     lies in the closed span of the kernel sections at the data points.
-- `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
-- `RKHS.continuous_tfae`: The joint continuity of the kernel, the continuity of the evaluation map
+* `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
+* `RKHS.continuous_tfae`: The joint continuity of the kernel, the continuity of the evaluation map
   and continuity of the kernel functions are all equivalent.
-- `RKHS.kernel_ofKernel`: The kernel of the constructed RKHS `OfKernel` is equal to the matrix,
+* `RKHS.kernel_ofKernel`: The kernel of the constructed RKHS `OfKernel` is equal to the matrix,
   this is essentially Moore's theorem.
-- `RKHS.RKHSSubmodule`: a complete submodule of an RKHS is again an RKHS.
-- `RKHS.kerFun_submodule`: the kernel functions of a submodule RKHS are an orthogonal projection of
+* `RKHS.RKHSSubmodule`: a complete submodule of an RKHS is again an RKHS.
+* `RKHS.kerFun_submodule`: the kernel functions of a submodule RKHS are an orthogonal projection of
   the kernel functions of the full RKHS.
-- `RKHS.kernel_submodule`: the kernel of the submodule RKHS is formed by composing the adjoint of
+* `RKHS.kernel_submodule`: the kernel of the submodule RKHS is formed by composing the adjoint of
   the kernel function of the full RKHS with a star projection acting on the kernel function of the
   full RKHS.
 
@@ -52,8 +52,8 @@ positive semidefinite matrices.
 
 ## References
 
-* [Paulsen, Vern I. and Raghupathi, Mrinal,
-  *An introduction to the theory of reproducing kernel Hilbert spaces*][MR3526117]
+* {cite "MR3526117"}[Paulsen, Vern I. and Raghupathi, Mrinal,
+  _An introduction to the theory of reproducing kernel Hilbert spaces_]
 -/
 
 public noncomputable section
@@ -321,7 +321,7 @@ theorem posSemidef_kernel : (kernel H).PosSemidef := by
   refine ⟨isHermitian_kernel H, fun s ↦ (ContinuousLinearMap.isPositive_iff' _).2 ⟨?_, fun v ↦ ?_⟩⟩
   · rw [IsSelfAdjoint, sub_zero, star_finsuppSum, Finsupp.sum_comm]
     simp [← mul_assoc, (isHermitian_kernel H).apply]
-  · simp [Finsupp.sum_apply'', Finsupp.sum_inner, star, adjoint_inner_left,
+  · simp [Finsupp.sum_apply, Finsupp.sum_inner, star, adjoint_inner_left,
       kernel_inner, -inner_kerFun, -kerFun_inner]
     simp [← Finsupp.sum_inner, ← Finsupp.inner_sum, -kerFun_inner, -inner_kerFun]
 
@@ -352,8 +352,8 @@ theorem posSemidef_tfae : List.TFAE [K.PosSemidef, K.IsHermitian ∧ ∀ (f : X 
   refine this fun hHerm ↦ ?_
   simp only [nonneg_iff_isPositive, isPositive_def', isSelfAdjoint_finsuppSum hHerm,
     reApplyInnerSelf_apply, true_and]
-  simp only [star_eq_adjoint, zero_apply, add_apply, implies_true, Finsupp.sum_apply'',
-    FunLike.coe_mul_eq_comp, Function.comp_apply, Finsupp.sum_inner, adjoint_inner_left]
+  simp only [star_eq_adjoint, Finsupp.sum_apply, mul_apply_eq_comp, Finsupp.sum_inner,
+    adjoint_inner_left]
   -- FIXME: nontriviality should work here
   refine (subsingleton_or_nontrivial V).elim (fun h ↦ ?_) fun _ ↦ ?_
   · have : ∀ v : V, v = 0 := fun v ↦ Subsingleton.elim v 0

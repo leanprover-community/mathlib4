@@ -40,8 +40,8 @@ Weyl group.
 
 ## References
 
-* [N. Bourbaki, *Lie groups and Lie algebras. Chapters 4--6*][bourbaki1968]
-* [M. Demazure, *SGA III, Exposé XXI, Données Radicielles*][demazure1970]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_]
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 
 ## TODO
 

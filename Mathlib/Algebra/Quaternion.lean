@@ -20,9 +20,9 @@ algebraic structures on `ℍ[R]`.
 ## Main definitions
 
 * `QuaternionAlgebra R a b c`, `ℍ[R, a, b, c]` :
-  [Bourbaki, *Algebra I*][bourbaki1989] with coefficients `a`, `b`, `c`
-  (Many other references such as Wikipedia assume $\operatorname{char} R ≠ 2$ therefore one can
-  complete the square and WLOG assume $b = 0$.)
+  {cite "bourbaki1989"}[Bourbaki, _Algebra I_] with coefficients `a`, `b`, `c`
+  (Many other references such as Wikipedia assume $`\operatorname{char} R ≠ 2` therefore one can
+  complete the square and WLOG assume `b = 0`.)
 * `Quaternion R`, `ℍ[R]` : the space of quaternions, a.k.a.
   `QuaternionAlgebra R (-1) (0) (-1)`;
 * `Quaternion.normSq` : square of the norm of a quaternion;
@@ -58,7 +58,7 @@ quaternion
 
 open Module
 
-/-- Quaternion algebra over a type with fixed coefficients where $i^2 = a + bi$ and $j^2 = c$,
+/-- Quaternion algebra over a type with fixed coefficients where $`i^2 = a + bi` and $`j^2 = c`,
 denoted as `ℍ[R,a,b]`.
 Implemented as a structure with four fields: `re`, `imI`, `imJ`, and `imK`. -/
 @[ext]
@@ -1060,8 +1060,8 @@ variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a : ℍ[R]}
 @[simp]
 theorem normSq_eq_zero : normSq a = 0 ↔ a = 0 := by
   refine ⟨fun h => ?_, fun h => h.symm ▸ normSq.map_zero⟩
-  rw [normSq_def', add_eq_zero_iff_of_nonneg, add_eq_zero_iff_of_nonneg, add_eq_zero_iff_of_nonneg]
-    at h
+  rw [normSq_def', add_eq_zero_iff_of_nonneg_left, add_eq_zero_iff_of_nonneg_left,
+    add_eq_zero_iff_of_nonneg_left] at h
   · apply ext a 0 <;> apply eq_zero_of_pow_eq_zero
     exacts [h.1.1.1, h.1.1.2, h.1.2, h.2]
   all_goals apply_rules [sq_nonneg, add_nonneg]

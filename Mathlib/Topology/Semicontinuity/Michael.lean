@@ -32,12 +32,12 @@ public section
 open Set Metric
 open scoped Pointwise Topology
 
-variable {α β : Type*} {f : α → Set β} [TopologicalSpace α]
+variable {X β : Type*} {f : X → Set β} [TopologicalSpace X]
 
 section tvs
 
 lemma LowerHemicontinuous.hasOpenCGraph_of_add_hasOpenCGraph [TopologicalSpace β] [AddGroup β]
-    [IsTopologicalAddGroup β] {g : α → Set β} (hf : LowerHemicontinuous f) (hg : HasOpenCGraph g) :
+    [IsTopologicalAddGroup β] {g : X → Set β} (hf : LowerHemicontinuous f) (hg : HasOpenCGraph g) :
     HasOpenCGraph (f + g) := by
   rw [HasOpenCGraph, isOpen_prod_iff]
   rintro a b ⟨y, hy, z, hz, rfl⟩
@@ -55,7 +55,7 @@ lemma LowerHemicontinuous.hasOpenCGraph_of_add_hasOpenCGraph [TopologicalSpace �
 
 end tvs
 
-variable {g : α → β} [NormalSpace α] [ParacompactSpace α] [AddCommGroup β] [Module ℝ β]
+variable {g : X → β} [NormalSpace X] [ParacompactSpace X] [AddCommGroup β] [Module ℝ β]
 
 section approximate
 
@@ -66,7 +66,7 @@ convex, nonempty values admits a continuous selection. This holds in any topolog
 over `ℝ`. -/
 lemma HasOpenLowerSections.exists_continuous_selection [ContinuousAdd β]
     (hf : HasOpenLowerSections f) (hf_nonempty : ∀ x, (f x).Nonempty)
-    (hf_convex : ∀ x, Convex ℝ (f x)) : ∃ h : α → β, Continuous h ∧ ∀ x, h x ∈ f x := by
+    (hf_convex : ∀ x, Convex ℝ (f x)) : ∃ h : X → β, Continuous h ∧ ∀ x, h x ∈ f x := by
   choose F hF using hf_nonempty
   obtain ⟨φ, hφ⟩ := PartitionOfUnity.exists_isSubordinate isClosed_univ
     _ (fun x' ↦ hf.isOpen (F x')) (fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hF x⟩)
@@ -79,20 +79,20 @@ correspondence `f` with open lower sections and convex values can be refined to 
 continuous selection `h` whose values `h x` are both closer to `f x` and are close to `g x`. -/
 private lemma LowerHemicontinuous.exists_continuous_selection_refine [IsTopologicalAddGroup β]
     (hf : LowerHemicontinuous f) (hf_convex : ∀ x, Convex ℝ (f x))
-    {g : α → β} (hg : Continuous g) {W V : Set β} (hW_open : IsOpen W) (hW_convex : Convex ℝ W)
+    {g : X → β} (hg : Continuous g) {W V : Set β} (hW_open : IsOpen W) (hW_convex : Convex ℝ W)
     (hV_open : IsOpen V) (hV_convex : Convex ℝ V) (hW_zero : 0 ∈ W) (hV_symm : V = -V)
     (hgV : ∀ x, g x ∈ f x + V) :
-      ∃ h : α → β, Continuous h ∧ (∀ x, h x ∈ f x + W) ∧ (∀ x, h x ∈ {g x} + V) := by
+      ∃ h : X → β, Continuous h ∧ (∀ x, h x ∈ f x + W) ∧ (∀ x, h x ∈ {g x} + V) := by
   have h₁ : HasOpenLowerSections fun x ↦ (f x + W) ∩ ({g x} + V) := by
     apply hf.hasOpenCGraph_of_add_hasOpenCGraph (.const hW_open) |>.hasOpenLowerSections.inter
     exact hg.lowerHemicontinuous.hasOpenCGraph_of_add_hasOpenCGraph (.const hV_open)
       |>.hasOpenLowerSections
-  have h₂ (x : α) : ((f x + W) ∩ ({g x} + V)).Nonempty := by
+  have h₂ (x : X) : ((f x + W) ∩ ({g x} + V)).Nonempty := by
     obtain ⟨a, ha, b, hb, hab⟩ := hgV x
     refine ⟨g x + (-b), ?_, ?_⟩
     · refine ⟨a, ha, 0, by grind⟩
     · refine ⟨g x, rfl, -b, by rw [hV_symm]; simpa, by simp⟩
-  have h₃ (x : α) : Convex ℝ ((f x + W) ∩ ({g x} + V)) := by
+  have h₃ (x : X) : Convex ℝ ((f x + W) ∩ ({g x} + V)) := by
     apply_rules [Convex.add, Convex.inter, convex_singleton]
   grind [h₁.exists_continuous_selection h₂ h₃]
 
@@ -107,7 +107,7 @@ variable [UniformSpace β] [IsUniformAddGroup β] [ContinuousSMul ℝ β]
 space to a Fréchet space with nonempty convex closed values admits a continuous selection -/
 theorem LowerHemicontinuous.exists_continuous_selection (hf : LowerHemicontinuous f)
     (hf_nonempty : ∀ x, (f x).Nonempty) (hf_convex : ∀ x, Convex ℝ (f x))
-    (hf_isClosed : ∀ x, IsClosed (f x)) : ∃ g : α → β, Continuous g ∧ ∀ x, g x ∈ f x := by
+    (hf_isClosed : ∀ x, IsClosed (f x)) : ∃ g : X → β, Continuous g ∧ ∀ x, g x ∈ f x := by
   obtain ⟨V, hV_anti, hV_open, hV_conv, hV_add, hV_closure⟩ := by
     simpa only [forall_and] using exists_nhds_hasAntitoneBasis_absConvex_open_add_closure_subset ℝ β
   -- Produce a sequence of continuous approximations to a selection
@@ -116,10 +116,10 @@ theorem LowerHemicontinuous.exists_continuous_selection (hf : LowerHemicontinuou
       |>.hasOpenLowerSections.exists_continuous_selection
       (fun x ↦ (hf_nonempty x).add ⟨0, mem_of_mem_nhds (hV_anti.mem 0)⟩)
       (fun x ↦ (hf_convex x).add (hV_conv 0).2)
-  obtain ⟨h, hh_cont, hh_mem, hh_mem_ball⟩ : ∃ h : ℕ → α → β, (∀ n, Continuous (h n)) ∧
+  obtain ⟨h, hh_cont, hh_mem, hh_mem_ball⟩ : ∃ h : ℕ → X → β, (∀ n, Continuous (h n)) ∧
       (∀ n x, h n x ∈ f x + (V n)) ∧
       (∀ n x, h (n + 1) x ∈ {h n x} + V n) := by
-    let P (n : ℕ) (h : α → β) := Continuous h ∧ ∀ x, h x ∈ f x + (V n)
+    let P (n : ℕ) (h : X → β) := Continuous h ∧ ∀ x, h x ∈ f x + (V n)
     choose! F hF using fun n hn (hn_prop : P n hn) =>
       hf.exists_continuous_selection_refine hf_convex hn_prop.1
         (hV_open (n + 1)) (hV_conv (n + 1)).2 (hV_open n) (hV_conv n).2

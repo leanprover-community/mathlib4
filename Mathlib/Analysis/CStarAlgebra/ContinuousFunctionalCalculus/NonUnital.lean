@@ -10,7 +10,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 /-!
 # The continuous functional calculus for non-unital algebras
 
-This file defines a generic API for the *continuous functional calculus* in *non-unital* algebras
+This file defines a generic API for the _continuous functional calculus_ in _non-unital_ algebras
 which is suitable in a wide range of settings. The design is intended to match as closely as
 possible that for unital algebras in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean`.  Changes to either file
@@ -48,7 +48,7 @@ local notation "σₙ" => quasispectrum
 
 open Topology ContinuousMapZero
 
-/-- A non-unital star `R`-algebra `A` has a *continuous functional calculus* for elements
+/-- A non-unital star `R`-algebra `A` has a _continuous functional calculus_ for elements
 satisfying the property `p : A → Prop` if
 
 * for every such element `a : A` there is a non-unital star algebra homomorphism
@@ -203,7 +203,7 @@ end cfcₙL
 section CFCn
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` in a non-unital algebra
+/-- This is the _continuous functional calculus_ of an element `a : A` in a non-unital algebra
 applied to bare functions.  When either `a` does not satisfy the predicate `p` (i.e., `a` is not
 `IsStarNormal`, `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when
 `f : R → R` is not continuous on the quasispectrum of `a` or `f 0 ≠ 0`, then `cfcₙ f a` returns the
@@ -243,7 +243,7 @@ lemma cfcₙ_apply_pi {ι : Type*} (f : ι → R → R) (a : A) (ha := by cfc_ta
     (hf0 : ∀ i, f i 0 = 0 := by cfc_zero_tac) :
     (fun i => cfcₙ (f i) a) = (fun i => cfcₙHom (a := a) ha ⟨⟨_, (hf i).domRestrict⟩, hf0 i⟩) := by
   ext i
-  simp only [cfcₙ_apply (f i) a (hf i) (hf0 i)]
+  simp [cfcₙ_apply (f i) a (hf i) (hf0 i)]
 
 lemma cfcₙ_apply_of_not_and_and {f : R → R} (a : A)
     (ha : ¬ (p a ∧ ContinuousOn f (σₙ R a) ∧ f 0 = 0)) :
@@ -744,7 +744,7 @@ noncomputable def cfcₙHomSuperset {a : A} (ha : p a) {s : Set R} (hs : σₙ R
     haveI : Fact (0 ∈ s) := ⟨hs (quasispectrum.zero_mem R a)⟩
     C(s, R)₀ →⋆ₙₐ[R] A :=
   have : Fact (0 ∈ s) := ⟨hs (quasispectrum.zero_mem R a)⟩
-  cfcₙHom ha (R := R) |>.comp <| ContinuousMapZero.nonUnitalStarAlgHom_precomp R
+  cfcₙHom ha (R := R) |>.comp <| ContinuousMapZero.nonUnitalStarAlgHomPrecomp R
     ⟨⟨_, continuous_id.subtype_map hs⟩, rfl⟩
 
 lemma cfcₙHomSuperset_continuous {a : A} (ha : p a) {s : Set R} (hs : σₙ R a ⊆ s) :

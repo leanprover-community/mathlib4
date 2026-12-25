@@ -352,7 +352,7 @@ def of (P : MorphismProperty Scheme) : AffineTargetMorphismProperty :=
   fun _ _ f _ ↦ P f
 
 /-- An `AffineTargetMorphismProperty` can be extended to a `MorphismProperty` such that it
-*never* holds when the target is not affine -/
+_never_ holds when the target is not affine -/
 def toProperty (P : AffineTargetMorphismProperty) :
     MorphismProperty Scheme := fun _ _ f => ∃ h, @P _ _ f h
 
@@ -634,8 +634,8 @@ theorem isStableUnderBaseChange (hP' : Q.IsStableUnderBaseChange) :
         refine pullbackSymmetry _ _ ≪≫ pullbackRightPullbackFstIso f g _ ≪≫ ?_ ≪≫
           (pullbackRightPullbackFstIso (S.affineCover.f i) g
             (pullback.snd f (S.affineCover.f i))).symm
-        exact asIso
-          (pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (𝟙 _) (by simpa using! pullback.condition) (by simp))
+        exact pullback.mapIso (.refl _) (.refl _) (.refl _)
+          (by simpa using! pullback.condition) (by simp)
       have : e.hom ≫ pullback.fst _ _ =
           pullback.snd (pullback.fst f g) ((S.affineCover.pullback₁ f).f i) := by
         simp [e]

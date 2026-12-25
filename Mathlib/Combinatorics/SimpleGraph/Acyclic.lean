@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Hasse
 /-!
 # Acyclic graphs and trees
 
-This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
+This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 ## Main definitions
 
@@ -32,7 +32,8 @@ This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
 
 The structure of the proofs for `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree`, including
 supporting lemmas about `SimpleGraph.IsBridge`, generally follows the high-level description
-for these theorems for multigraphs from [Chou1994].
+for these theorems for multigraphs from {cite "Chou1994"}[C.-T. Chou,
+_A formal theory of undirected graphs in higher-order logic_].
 
 ## Tags
 
@@ -138,7 +139,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma IsAcyclic.isTree_connectedComponent (h : G.IsAcyclic) (c : G.ConnectedComponent) :
     c.toSimpleGraph.IsTree where
   connected := c.connected_toSimpleGraph
-  isAcyclic := h.comap c.toSimpleGraph_hom <| by simp [ConnectedComponent.toSimpleGraph_hom]
+  isAcyclic := h.comap c.toSimpleGraphHom <| by simp [ConnectedComponent.toSimpleGraphHom]
 
 theorem IsAcyclic.of_card_le_two (h : ENat.card V ≤ 2) : G.IsAcyclic := by
   intro v p hp
@@ -253,7 +254,7 @@ theorem isTree_iff_existsUnique_path :
       obtain ⟨p, _⟩ := h v w
       exact p.reachable
     · rintro v w ⟨p, hp⟩ ⟨q, hq⟩
-      simp only [ExistsUnique.unique (h v w) hp hq]
+      simp [ExistsUnique.unique (h v w) hp hq]
 
 lemma IsTree.existsUnique_path (hG : G.IsTree) : ∀ v w, ∃! p : G.Walk v w, p.IsPath :=
   (isTree_iff_existsUnique_path.1 hG).2

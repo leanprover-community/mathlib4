@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.Tactic.SuppressCompilation
 
-import Mathlib.RingTheory.IsTensorProduct
-
 /-!
 # The module of Kähler differentials
 
@@ -61,7 +59,7 @@ variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`. -/
 abbrev KaehlerDifferential.ideal : Ideal (S ⊗[R] S) :=
-  RingHom.ker ((TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S)
+  (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).ker
 
 variable {S}
 
@@ -97,7 +95,7 @@ theorem Derivation.tensorProductTo_mul (D : Derivation R S M) (x y : S ⊗[R] S)
     TensorProduct.lmul'_apply_tmul]
   dsimp
   rw [D.leibniz]
-  simp only [smul_smul, smul_add, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
+  simp [smul_smul, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
 
 variable (R S)
 
@@ -111,7 +109,7 @@ theorem KaehlerDifferential.submodule_span_range_eq_ideal :
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · rintro x (hx : _ = _)
     have : x - TensorProduct.lmul' (S := S) R x ⊗ₜ[R] (1 : S) = x := by
-      rw [← RingHom.coe_coe, hx, TensorProduct.zero_tmul, sub_zero]
+      rw [← AlgHom.coe_toRingHom, hx, TensorProduct.zero_tmul, sub_zero]
     rw [← this]
     clear this hx
     refine TensorProduct.inductionOn x ?_ ?_
@@ -295,7 +293,7 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, ← RingHom.coe_coe, hx, y.prop, zero_smul, zero_smul,
+      rw [Derivation.tensorProductTo_mul, ← AlgHom.coe_toRingHom, hx, y.prop, zero_smul, zero_smul,
         zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
@@ -367,7 +365,7 @@ def KaehlerDifferential.quotientCotangentIdealRingEquiv :
     (S ⊗ S ⧸ KaehlerDifferential.ideal R S ^ 2) ⧸ (KaehlerDifferential.ideal R S).cotangentIdeal ≃+*
       S := by
   have : Function.RightInverse (TensorProduct.includeLeft (R := R) (S := R) (A := S) (B := S))
-      (↑(TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S) := by
+      (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom := by
     intro x; rw [AlgHom.coe_toRingHom, ← AlgHom.comp_apply, TensorProduct.lmul'_comp_includeLeft]
     rfl
   refine (Ideal.quotCotangent _).trans ?_
@@ -795,7 +793,7 @@ noncomputable
 def KaehlerDifferential.kerToTensor :
     RingHom.ker (algebraMap A B) →ₗ[A] B ⊗[A] Ω[A⁄R] where
   toFun x := 1 ⊗ₜ D R A x
-  map_add' x y := by simp only [Submodule.coe_add, map_add, TensorProduct.tmul_add]
+  map_add' x y := by simp [TensorProduct.tmul_add]
   map_smul' r x := by simp only [SetLike.val_smul, smul_eq_mul, Derivation.leibniz,
     TensorProduct.tmul_add, TensorProduct.tmul_smul, TensorProduct.smul_tmul', ←
     algebraMap_eq_smul_one, RingHom.mem_ker.mp x.prop, TensorProduct.zero_tmul, add_zero,
@@ -848,8 +846,8 @@ theorem KaehlerDifferential.range_kerCotangentToTensor
     simp only [LinearMap.mem_range]
     simp only [map_sum, Finsupp.linearCombination_single]
     have : ∑ i ∈ x.support with algebraMap A B i = c, x i ∈ RingHom.ker (algebraMap A B) := by
-      simpa [Finsupp.mapDomain, Finsupp.sum, Finsupp.finsetSum_apply, RingHom.mem_ker,
-        Finsupp.single_apply, ← Finset.sum_filter] using congr($hx c)
+      simpa [Finsupp.mapDomain, Finsupp.sum, sum_apply, RingHom.mem_ker, Finsupp.single_apply,
+        ← Finset.sum_filter, eq_comm] using congr($hx c)
     obtain ⟨a, ha⟩ := h c
     use ∑ i ∈ {i ∈ x.support | algebraMap A B i = c}.attach, x i • Ideal.toCotangent _ ⟨i - a, ?_⟩
     · simp only [map_sum, LinearMapClass.map_smul, kerCotangentToTensor_toCotangent, map_sub]

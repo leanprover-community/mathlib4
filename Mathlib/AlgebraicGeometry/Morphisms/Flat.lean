@@ -44,21 +44,28 @@ class Flat (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.Flat
 
+/-- The morphism property `Flat`. -/
+abbrev flat : MorphismProperty Scheme.{u} := @Flat
+
+@[simp]
+lemma flat_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    flat f ↔ Flat f := Iff.rfl
+
 alias Scheme.Hom.flat_appLE := Flat.flat_appLE
 
 namespace Flat
 
-instance : HasRingHomProperty @Flat RingHom.Flat where
+instance : HasRingHomProperty flat RingHom.Flat where
   isLocal_ringHomProperty := RingHom.Flat.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [flat_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [flat_apply, flat_iff, affineLocally_iff_forall_isAffineOpen]
 
 instance (priority := 900) [IsOpenImmersion f] : Flat f :=
   HasRingHomProperty.of_isOpenImmersion
     RingHom.Flat.containsIdentities
 
-instance : MorphismProperty.IsStableUnderComposition @Flat :=
+instance : MorphismProperty.IsStableUnderComposition flat :=
   HasRingHomProperty.stableUnderComposition RingHom.Flat.stableUnderComposition
 
 @[simp]
@@ -69,27 +76,23 @@ instance comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hf : Flat f] [hg : Flat g] : Flat (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : MorphismProperty.Respects @Flat @IsOpenImmersion where
+instance : MorphismProperty.Respects flat @IsOpenImmersion where
   postcomp _ _ _ _ := inferInstance
 
-instance : MorphismProperty.IsMultiplicative @Flat where
+instance : MorphismProperty.IsMultiplicative flat where
   id_mem _ := inferInstance
 
-instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @Flat :=
+instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange flat :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.Flat.isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [Flat g] : Flat (pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  flat.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [Flat f] : Flat (pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  flat.pullback_snd _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [Flat f] : Flat (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := flat) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [Flat f] : Flat (f.resLE V U e) := by
   delta Scheme.Hom.resLE; infer_instance
@@ -98,23 +101,22 @@ lemma of_stalkMap (H : ∀ x, (f.stalkMap x).hom.Flat) : Flat f :=
   HasRingHomProperty.of_stalkMap RingHom.Flat.ofLocalizationPrime H
 
 lemma stalkMap [Flat f] (x : X) : (f.stalkMap x).hom.Flat :=
-  HasRingHomProperty.stalkMap (P := @Flat)
+  HasRingHomProperty.stalkMap (P := flat)
     (fun f hf J hJ ↦ hf.localRingHom J (J.comap f) rfl) ‹_› x
 
 lemma iff_flat_stalkMap : Flat f ↔ ∀ x, (f.stalkMap x).hom.Flat :=
   ⟨fun _ ↦ stalkMap f, fun H ↦ of_stalkMap f H⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X : Scheme.{u}} {ι : Type v} [Small.{u} ι] {Y : ι → Scheme.{u}} {f : ∀ i, Y i ⟶ X}
     [∀ i, Flat (f i)] : Flat (Sigma.desc f) :=
-  IsZariskiLocalAtSource.sigmaDesc (fun _ ↦ inferInstance)
+  IsZariskiLocalAtSource.sigmaDesc (P := flat) (fun _ ↦ inferInstance)
 
 set_option backward.isDefEq.respectTransparency false in
 instance (priority := low) [Subsingleton Y] [IsIntegral Y] : Flat f := by
-  refine (MorphismProperty.cancel_right_of_respectsIso @Flat _ Y.isoSpec.hom).mp ?_
+  refine (MorphismProperty.cancel_right_of_respectsIso flat _ Y.isoSpec.hom).mp ?_
   refine (IsZariskiLocalAtSource.iff_of_openCover X.affineCover).mpr fun i ↦ ?_
   rw [← Spec.map_preimage (X.affineCover.f i ≫ f ≫ Y.isoSpec.hom),
-    HasRingHomProperty.Spec_iff (P := @Flat)]
+    HasRingHomProperty.Spec_iff (P := flat)]
   exact .of_isField (isField_of_isIntegral_of_subsingleton _) _
 
 /-- A surjective, quasi-compact, flat morphism is a quotient map. -/
@@ -147,7 +149,7 @@ lemma isQuotientMap_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Qua
   refine ((PrimeSpectrum.isQuotientMap_of_generalizingMap ?_ ?_).isOpen_preimage).mp hs
   · exact (surjective_iff (Spec.map φ)).mp inferInstance
   · apply RingHom.Flat.generalizingMap_comap
-    rwa [← HasRingHomProperty.Spec_iff (P := @Flat)]
+    rwa [← HasRingHomProperty.Spec_iff (P := flat)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- A flat surjective morphism of schemes is an epimorphism in the category of schemes. -/
@@ -164,24 +166,25 @@ lemma epi_of_flat_of_surjective (f : X ⟶ Y) [Flat f] [Surjective f] : Epi f :=
       (Flat.stalkMap f x) (f.toLRSHom.prop x)
   exact ‹RingHom.FaithfullyFlat _›.injective
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma flat_and_surjective_iff_faithfullyFlat_of_isAffine [IsAffine X] [IsAffine Y] :
     Flat f ∧ Surjective f ↔ f.appTop.hom.FaithfullyFlat := by
-  rw [RingHom.FaithfullyFlat.iff_flat_and_comap_surjective,
-    MorphismProperty.arrow_mk_iso_iff @Surjective (arrowIsoSpecΓOfIsAffine f),
-    MorphismProperty.arrow_mk_iso_iff @Flat (arrowIsoSpecΓOfIsAffine f),
-    ← HasRingHomProperty.Spec_iff (P := @Flat), surjective_iff]
+  rw [← flat_apply, ← surjective_apply,
+    RingHom.FaithfullyFlat.iff_flat_and_comap_surjective,
+    MorphismProperty.arrow_mk_iso_iff surjective (arrowIsoSpecΓOfIsAffine f),
+    MorphismProperty.arrow_mk_iso_iff flat (arrowIsoSpecΓOfIsAffine f),
+    ← HasRingHomProperty.Spec_iff (P := flat)]
+  refine and_congr Iff.rfl ((surjective_iff _).trans ?_)
   rfl
 
 end Flat
 
 lemma Scheme.Hom.flat_appTop [IsAffine X] [IsAffine Y] [Flat f] :
     f.appTop.hom.Flat :=
-  HasRingHomProperty.appTop (P := @Flat) _ inferInstance
+  HasRingHomProperty.appTop (P := flat) _ inferInstance
 
 lemma flat_and_surjective_SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
     Flat (Spec.map f) ∧ Surjective (Spec.map f) ↔ f.hom.FaithfullyFlat := by
-  rw [HasRingHomProperty.Spec_iff (P := @Flat),
+  rw [← flat_apply, HasRingHomProperty.Spec_iff (P := flat),
     RingHom.FaithfullyFlat.iff_flat_and_comap_surjective, surjective_iff]
   rfl
 
@@ -226,7 +229,7 @@ variable {X Y S T : Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY :
 This is an isomorphism under various circumstances. -/
 abbrev pushoutSection : pushout (iX.appLE US UX hUSX) (f.appLE US UT hUST) ⟶ Γ(Y, UY) :=
   pushout.desc (g.appLE UX UY (by simp [*])) (iY.appLE UT UY (by simp [*]))
-    (by simp only [Scheme.Hom.appLE_comp_appLE, H.w])
+    (by simp [Scheme.Hom.appLE_comp_appLE, H.w])
 
 lemma isIso_pushoutSection_iff :
     IsIso (pushoutSection H hUST hUSX hUY) ↔ IsPushout (iX.appLE US UX hUSX) (f.appLE US UT hUST)
@@ -275,7 +278,7 @@ lemma mono_pushoutSection_of_iSup_eq {ι : Type*} [Finite ι] (VX : ι → X.Ope
     { (X.presheaf.map (homOfLE (hVU ▸ le_iSup VX i)).op).hom with
       commutes' r := by
         dsimp [RingHom.algebraMap_toAlgebra]
-        simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map] }
+        simp [← CommRingCat.comp_apply] }
   -- ... is injective by the sheaf axiom,
   have hψ : Function.Injective ψ := by
     intro s t est
@@ -305,7 +308,7 @@ lemma mono_pushoutSection_of_iSup_eq {ι : Type*} [Finite ι] (VX : ι → X.Ope
   -- It remains to check that the square indeed commutes, and we may conclude that the map
   -- at the left is also injective.
   suffices (ψY.comp (pushoutSection H hUST hUSX hUY).hom).comp e.inv.hom = φ.comp
-      (Algebra.TensorProduct.map (AlgHom.id Γ(T, UT) Γ(T, UT)) ψ).toRingHom by
+      (Algebra.TensorProduct.map (AlgHom.id Γ(T, UT) Γ(T, UT)) ψ) by
     refine .of_comp (f := ψY) ?_
     convert (hφ.comp hψ').comp e.commRingCatIsoToRingEquiv.injective
     ext1 x; simpa using! congr($this (e.hom x))
@@ -452,7 +455,7 @@ lemma mono_pushoutSection_of_isCompact_of_flat_left [Flat iX]
 
 lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_right [Flat f]
     (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT)
-    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (α := X) UX) :
+    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (X := X) UX) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   obtain ⟨I, hI, e⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hUX
   have hIUX (i : I) : i.val ≤ UX := by rw [e]; intro i; aesop
@@ -467,7 +470,7 @@ lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_right [Flat f]
 
 lemma isIso_pushoutSection_of_isQuasiSeparated_of_flat_left [Flat iX]
     (hUS : IsAffineOpen US) (hUX : IsAffineOpen UX)
-    (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (α := T) UT) :
+    (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (X := T) UT) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   suffices IsIso (pushoutSection H.flip hUSX hUST (hUY.trans (inf_comm _ _))) by
     rw [← isIso_comp_left_iff (pushoutSymmetry _ _).hom]; convert this; cat_disch
@@ -492,8 +495,8 @@ lemma mono_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat [Flat f]
 
 include H in
 lemma isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat [Flat f]
-    (hUS : IsAffineOpen US) (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (α := T) UT)
-    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (α := X) UX)
+    (hUS : IsAffineOpen US) (hUT : IsCompact (X := T) UT) (hUT' : IsQuasiSeparated (X := T) UT)
+    (hUX : IsCompact (X := X) UX) (hUX' : IsQuasiSeparated (X := X) UX)
     (hiX : (iX.appLE US UX hUSX).hom.Flat) :
     IsIso (pushoutSection H hUST hUSX hUY) := by
   suffices IsIso (pushoutSection H.flip hUSX hUST (hUY.trans (inf_comm _ _))) by

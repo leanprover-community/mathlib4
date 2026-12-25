@@ -14,12 +14,12 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 Informally, a "linear recurrence" is an assertion of the form
 `∀ n : ℕ, u (n + d) = a 0 * u n + a 1 * u (n+1) + ... + a (d-1) * u (n+d-1)`,
-where `u` is a sequence, `d` is the *order* of the recurrence and the `a i`
-are its *coefficients*.
+where `u` is a sequence, `d` is the _order_ of the recurrence and the `a i`
+are its _coefficients_.
 
 In this file, we define the structure `LinearRecurrence` so that
 `LinearRecurrence.mk d a` represents the above relation, and we call
-a sequence `u` which verifies it a *solution* of the linear recurrence.
+a sequence `u` which verifies it a _solution_ of the linear recurrence.
 
 We prove a few basic lemmas about this concept, such as :
 
@@ -88,7 +88,7 @@ theorem is_sol_mkSol (init : Fin E.order → R) : E.IsSolution (E.mkSol init) :=
 theorem mkSol_eq_init (init : Fin E.order → R) : ∀ n : Fin E.order, E.mkSol init n = init n := by
   intro n
   rw [mkSol]
-  simp only [n.is_lt, dite_eq_left, Fin.mk_val]
+  simp [n.is_lt]
 
 /-- If `u` is a solution to `E` and `init` designates its first `E.order` values,
   then `∀ n, u n = E.mkSol init n`. -/

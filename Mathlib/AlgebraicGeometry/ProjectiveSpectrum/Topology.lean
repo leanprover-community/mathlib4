@@ -26,7 +26,7 @@ It is naturally endowed with a topology: the Zariski topology.
 
 * `ProjectiveSpectrum 𝒜`: The projective spectrum of a graded ring `A`, or equivalently, the set of
   all homogeneous ideals of `A` that is both prime and relevant i.e. not containing irrelevant
-  ideal. Henceforth, we call elements of projective spectrum *relevant homogeneous prime ideals*.
+  ideal. Henceforth, we call elements of projective spectrum _relevant homogeneous prime ideals_.
 * `ProjectiveSpectrum.zeroLocus 𝒜 s`: The zero locus of a subset `s` of `A`
   is the subset of `ProjectiveSpectrum 𝒜` consisting of all relevant homogeneous prime ideals that
   contain `s`.
@@ -200,7 +200,7 @@ theorem zeroLocus_empty_of_one_mem {s : Set A} (h : (1 : A) ∈ s) : zeroLocus �
 
 @[simp]
 theorem zeroLocus_singleton_one : zeroLocus 𝒜 ({1} : Set A) = ∅ :=
-  zeroLocus_empty_of_one_mem 𝒜 (Set.mem_singleton (1 : A))
+  zeroLocus_empty_of_one_mem 𝒜 (Set.mem_singleton_self (1 : A))
 
 @[simp]
 theorem zeroLocus_univ : zeroLocus 𝒜 (Set.univ : Set A) = ∅ :=

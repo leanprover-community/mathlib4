@@ -40,8 +40,8 @@ import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
 ## References
 
-- https://ncatlab.org/nlab/show/extensive+category
-- [Carboni et al, Introduction to extensive and distributive categories][CARBONI1993145]
+* https://ncatlab.org/nlab/show/extensive+category
+* {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
 -/
 
 @[expose] public section

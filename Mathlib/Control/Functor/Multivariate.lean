@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.TypeVec
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors between the category of tuples of types, and the category Type
 
@@ -114,7 +111,7 @@ theorem exists_iff_exists_of_mono {P : F α → Prop} {q : F β → Prop}
     apply (h₁ u).mp h₂
   · refine ⟨g <$$> u, ?_⟩
     rw [h₁]
-    simp only [MvFunctor.map_map, h₀, LawfulMvFunctor.id_map, h₂]
+    simp [MvFunctor.map_map, h₀, h₂]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem LiftP_def (x : F α) : LiftP' P x ↔ ∃ u : F (Subtype_ P), subtypeVal P <$$> u = x :=
@@ -151,7 +148,6 @@ private def f :
     ⟨x.val, cast (by grind [PredLast]) x.property⟩
   | _, _, Fin2.fz, x => ⟨x.val, x.property⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private def g :
     ∀ n α,
       (fun i : Fin2 (n + 1) => { p_1 : (α ::: β) i // PredLast α pp p_1 }) ⟹ fun i : Fin2 (n + 1) =>

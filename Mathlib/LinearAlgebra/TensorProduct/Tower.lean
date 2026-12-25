@@ -94,7 +94,7 @@ theorem restrictScalars_curry (f : M ⊗[R] N →ₗ[A] P) :
 /-- Just as `TensorProduct.ext` is marked `ext` instead of `TensorProduct.ext'`, this is
 a better `ext` lemma than `TensorProduct.AlgebraTensorModule.ext` below.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 nonrec theorem curry_injective : Function.Injective (curry : (M ⊗ N →ₗ[A] P) → M →ₗ[A] N →ₗ[R] P) :=
   fun _ _ h =>
@@ -488,9 +488,9 @@ lemma cancelBaseChange_self_eq_lid :
   | tmul b y =>
     induction y using TensorProduct.inductionOn with
     | tmul a m =>
-      simp only [cancelBaseChange_tmul, lid_tmul, smul_tmul', smul_eq_mul, mul_comm]
+      simp [smul_tmul', mul_comm]
     | add x y hx hy =>
-      simp only [tmul_add, map_add, lid_tmul, hx, hy]
+      simp [tmul_add, hx, hy]
   | add x y hx hy => simp [hx, hy]
 
 end cancelBaseChange

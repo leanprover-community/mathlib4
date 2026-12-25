@@ -692,6 +692,16 @@ def inrNonUnitalAlgHom (R A : Type*) [CommSemiring R] [NonUnitalSemiring A] [Mod
   map_add' := inr_add R
   map_mul' := inr_mul R
 
+theorem inr_mul_left_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((a * ·)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_left_iterate_apply_self] using map_mul_left_iterate (inrNonUnitalAlgHom R A) a a n
+
+theorem inr_mul_right_iterate {R A : Type*} [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((· * a)^[n] a) : Unitization R A) = a ^ (n + 1) := by
+  simpa [mul_right_iterate_apply_self] using map_mul_right_iterate (inrNonUnitalAlgHom R A) a a n
+
 /-- The coercion from a non-unital `R`-algebra `A` to its unitization `Unitization R A`
 realized as a non-unital star algebra homomorphism. -/
 @[simps! apply]
@@ -731,7 +741,7 @@ lemma algHom_ext'' {F : Type*}
     (h : ∀ a : A, φ a = ψ a) : φ = ψ :=
   algHom_ext h (fun r => by simp only [AlgHomClass.commutes])
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 @[ext 1100]
 theorem algHom_ext' {φ ψ : Unitization R A →ₐ[R] C}
     (h :
@@ -777,8 +787,8 @@ set_option backward.isDefEq.respectTransparency false in
 def lift : (A →ₙₐ[R] C) ≃ (Unitization R A →ₐ[R] C) where
   toFun := NonUnitalAlgHom.toAlgHom
   invFun φ := φ.toNonUnitalAlgHom.comp (inrNonUnitalAlgHom R A)
-  left_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
-  right_inv φ := by ext; simp [NonUnitalAlgHomClass.toNonUnitalAlgHom]
+  left_inv φ := by ext; simp
+  right_inv φ := by ext; simp
 
 theorem lift_symm_apply_apply (φ : Unitization R A →ₐ[R] C) (a : A) :
     Unitization.lift.symm φ a = φ a :=
@@ -798,7 +808,7 @@ variable {R A C : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [St
 variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
 variable [Semiring C] [Algebra R C] [StarRing C]
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 @[ext]
 theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
     (h : φ.toNonUnitalStarAlgHom.comp (Unitization.inrNonUnitalStarAlgHom R A) =
