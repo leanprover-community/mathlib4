@@ -43,6 +43,7 @@ relatively straightforward properties of the derivative.
 
 Deeper properties are defined in other files in the folder `Analysis/Calculus/FDeriv/`, which
 contain the usual formulas (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * bounded linear maps (`Linear.lean`)
 * bounded bilinear maps (`Bilinear.lean`)
@@ -73,7 +74,7 @@ something the simplifier can easily do). This means that one can write
 `example (x : ℝ) : Differentiable ℝ (fun x ↦ sin (exp (3 + x^2)) - 5 * cos x) := by simp`.
 If there are divisions, one needs to supply to the simplifier proofs that the denominators do
 not vanish, as in
-```lean
+```code lean
 example (x : ℝ) (h : 1 + sin x ≠ 0) : DifferentiableAt ℝ (fun x ↦ exp x / (1 + sin x)) x := by
   simp [h]
 ```
@@ -84,7 +85,7 @@ The simplifier is not set up to compute the Fréchet derivative of maps (as thes
 complicated multidimensional linear maps), but it will compute one-dimensional derivatives,
 see `Deriv.lean`.
 
-## Implementation details
+## Implementation notes
 
 For a discussion of the definitions and their rationale, see the file docstring of
 `Mathlib.Analysis.Calculus.FDeriv.Defs`.
@@ -163,7 +164,7 @@ theorem HasFDerivWithinAt.unique_on (hf : HasFDerivWithinAt f f' s x)
 /-- `UniqueDiffWithinAt` achieves its goal: it implies the uniqueness of the derivative. -/
 theorem UniqueDiffWithinAt.eq (H : UniqueDiffWithinAt 𝕜 s x) (hf : HasFDerivWithinAt f f' s x)
     (hg : HasFDerivWithinAt f f₁' s x) : f' = f₁' :=
-  ContinuousLinearMap.ext_on H.1 (hf.unique_on hg)
+  ContinuousLinearMap.ext_on H.dense_tangentConeAt (hf.unique_on hg)
 
 theorem UniqueDiffOn.eq (H : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (h : HasFDerivWithinAt f f' s x)
     (h₁ : HasFDerivWithinAt f f₁' s x) : f' = f₁' :=
@@ -222,13 +223,13 @@ theorem HasFDerivAt.differentiableAt (h : HasFDerivAt f f' x) : DifferentiableAt
 
 @[simp]
 theorem hasFDerivWithinAt_univ : HasFDerivWithinAt f f' univ x ↔ HasFDerivAt f f' x := by
-  simp only [HasFDerivWithinAt, nhdsWithin_univ, HasFDerivAt]
+  simp [HasFDerivWithinAt, HasFDerivAt]
 
 alias ⟨HasFDerivWithinAt.hasFDerivAt_of_univ, _⟩ := hasFDerivWithinAt_univ
 
 theorem differentiableWithinAt_univ :
     DifferentiableWithinAt 𝕜 f univ x ↔ DifferentiableAt 𝕜 f x := by
-  simp only [DifferentiableWithinAt, hasFDerivWithinAt_univ, DifferentiableAt]
+  simp [DifferentiableWithinAt, DifferentiableAt]
 
 theorem fderiv_zero_of_not_differentiableAt (h : ¬DifferentiableAt 𝕜 f x) : fderiv 𝕜 f x = 0 := by
   rw [← fderivWithin_univ, fderivWithin_zero_of_not_differentiableWithinAt]
@@ -247,7 +248,7 @@ theorem hasFDerivWithinAt_insert_self :
     HasFDerivWithinAt f f' (insert x s) x ↔ HasFDerivWithinAt f f' s x := by
   simp_rw [hasFDerivWithinAt_iff_isLittleOTVS]
   apply isLittleOTVS_insert
-  simp only [sub_self, map_zero]
+  simp
 
 protected alias ⟨_, HasFDerivWithinAt.insert⟩ := hasFDerivWithinAt_insert_self
 
@@ -449,11 +450,11 @@ theorem differentiableWithinAt_congr_nhds {t : Set E} (hst : 𝓝[s] x = 𝓝[t]
 
 theorem differentiableWithinAt_inter (ht : t ∈ 𝓝 x) :
     DifferentiableWithinAt 𝕜 f (s ∩ t) x ↔ DifferentiableWithinAt 𝕜 f s x := by
-  simp only [DifferentiableWithinAt, hasFDerivWithinAt_inter ht]
+  simp [DifferentiableWithinAt, hasFDerivWithinAt_inter ht]
 
 theorem differentiableWithinAt_inter' (ht : t ∈ 𝓝[s] x) :
     DifferentiableWithinAt 𝕜 f (s ∩ t) x ↔ DifferentiableWithinAt 𝕜 f s x := by
-  simp only [DifferentiableWithinAt, hasFDerivWithinAt_inter' ht]
+  simp [DifferentiableWithinAt, hasFDerivWithinAt_inter' ht]
 
 theorem differentiableWithinAt_insert_self :
     DifferentiableWithinAt 𝕜 f (insert x s) x ↔ DifferentiableWithinAt 𝕜 f s x :=
@@ -467,7 +468,7 @@ theorem DifferentiableWithinAt.of_insert {y : E} (h : DifferentiableWithinAt �
 
 theorem differentiableWithinAt_insert [T1Space E] {y : E} :
     DifferentiableWithinAt 𝕜 f (insert y s) x ↔ DifferentiableWithinAt 𝕜 f s x := by
-  simp only [DifferentiableWithinAt, hasFDerivWithinAt_insert]
+  simp [DifferentiableWithinAt]
 
 alias ⟨_, DifferentiableWithinAt.insert'⟩ := differentiableWithinAt_insert
 
@@ -702,9 +703,6 @@ theorem differentiableAt_id : DifferentiableAt 𝕜 id x :=
 theorem differentiableWithinAt_id : DifferentiableWithinAt 𝕜 id s x :=
   differentiableAt_id.differentiableWithinAt
 
-@[deprecated (since := "2026-05-17")]
-alias differentiableWithinAt_id' := differentiableWithinAt_fun_id
-
 @[to_fun (attr := simp, fun_prop) differentiable_fun_id]
 theorem differentiable_id : Differentiable 𝕜 (id : E → E) := fun _ => differentiableAt_id
 
@@ -716,15 +714,11 @@ theorem differentiableOn_id : DifferentiableOn 𝕜 id s :=
 theorem fderiv_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E] : fderiv 𝕜 id x = .id 𝕜 E :=
   HasFDerivAt.fderiv (hasFDerivAt_id x)
 
-@[deprecated (since := "2026-05-17")] alias fderiv_id' := fderiv_fun_id
-
 @[to_fun fderivWithin_fun_id]
 theorem fderivWithin_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E]
     (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 id s x = .id 𝕜 E := by
   rw [DifferentiableAt.fderivWithin differentiableAt_id hxs]
   exact fderiv_id
-
-@[deprecated (since := "2026-05-17")] alias fderivWithin_id' := fderivWithin_fun_id
 
 end id
 

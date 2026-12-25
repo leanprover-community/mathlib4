@@ -26,7 +26,9 @@ We also show that if any object in `C` is a colimit of objects in `S`,
 then `S` is a strong generator.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -36,7 +38,6 @@ universe w' w v u
 namespace CategoryTheory
 
 open Limits
-
 
 namespace ObjectProperty
 
@@ -131,8 +132,8 @@ lemma isStrongGenerator_iff_exists_extremalEpi
   have := hasCoproductsOfShape_of_small.{w} C (CostructuredArrow P.ι X)
   have := (coproductIsCoproduct (P.coproductFromFamily X)).whiskerEquivalence
     (Discrete.equivalence (equivShrink.{w} _)).symm
-  refine ⟨_, fun j ↦ ((equivShrink.{w} (CostructuredArrow P.ι X)).symm j).left.1,
-    fun j ↦ ((equivShrink.{w} _).symm j).1.2, _,
+  refine ⟨_, fun j ↦ ((equivShrink.{w} (CostructuredArrow P.ι X)).symm j).left.obj,
+    fun j ↦ ((equivShrink.{w} _).symm j).left.property, _,
     (coproductIsCoproduct (P.coproductFromFamily X)).whiskerEquivalence
     (Discrete.equivalence (equivShrink.{w} _)).symm, _, hP.extremalEpi_coproductFrom X⟩
 

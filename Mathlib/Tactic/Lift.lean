@@ -106,6 +106,7 @@ The `norm_cast` tactic can be used after `lift` to normalize introduced casts.
   in the context.
 
 Examples:
+
 ```
 def P (n : ℤ) : Prop := n = 3
 

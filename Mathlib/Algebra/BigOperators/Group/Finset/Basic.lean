@@ -100,6 +100,12 @@ theorem prod_image [DecidableEq ι] {s : Finset κ} {g : κ → ι} :
 lemma prod_attach (s : Finset ι) (f : ι → M) : ∏ x ∈ s.attach, f x = ∏ x ∈ s, f x := by
   classical rw [← prod_image Subtype.coe_injective.injOn, attach_image_val]
 
+/-- This is a specialization of `prod_attach` which `simp` is better at unifying. -/
+@[to_additive (attr := simp)]
+lemma prod_attach_index {s : Finset ι} (f : ι → κ) {h : ι → κ → M} :
+    ∏ x ∈ s.attach, h x (f x) = ∏ x ∈ s, h x (f x) :=
+  prod_attach _ fun x ↦ h x (f x)
+
 @[to_additive (attr := congr)]
 theorem prod_congr (h : s₁ = s₂) : (∀ x ∈ s₂, f x = g x) → s₁.prod f = s₂.prod g := by
   rw [h]; exact fold_congr
@@ -167,7 +173,7 @@ theorem prod_filter_xor (p q : ι → Prop) [DecidablePred p] [DecidablePred q] 
     (∏ x ∈ s with (Xor (p x) (q x)), f x) =
       (∏ x ∈ s with (p x ∧ ¬ q x), f x) * (∏ x ∈ s with (q x ∧ ¬ p x), f x) := by
   classical rw [← prod_union (disjoint_filter_and_not_filter _ _), ← filter_or]
-  simp only [Xor]
+  simp [Xor]
 
 @[to_additive]
 theorem _root_.IsCompl.prod_mul_prod [Fintype ι] {s t : Finset ι} (h : IsCompl s t) (f : ι → M) :
@@ -559,7 +565,7 @@ theorem prod_range_succ_comm (f : ℕ → M) (n : ℕ) :
 @[to_additive]
 theorem prod_range_succ (f : ℕ → M) (n : ℕ) :
     (∏ x ∈ range (n + 1), f x) = (∏ x ∈ range n, f x) * f n := by
-  simp only [mul_comm, prod_range_succ_comm]
+  simp [mul_comm, prod_range_succ_comm]
 
 @[to_additive]
 theorem prod_range_succ' (f : ℕ → M) :
@@ -593,7 +599,7 @@ open List
 theorem prod_list_map_count [DecidableEq ι] (l : List ι) (f : ι → M) :
     (l.map f).prod = ∏ m ∈ l.toFinset, f m ^ l.count m := by
   induction l with
-  | nil => simp only [map_nil, prod_nil, count_nil, pow_zero, prod_const_one]
+  | nil => simp
   | cons a s IH =>
   simp only [List.map, List.prod_cons, toFinset_cons, IH]
   by_cases has : a ∈ s.toFinset
@@ -636,7 +642,7 @@ theorem prod_multiset_count_of_subset [DecidableEq M] (m : Multiset M) (s : Fins
     (hs : m.toFinset ⊆ s) : m.prod = ∏ i ∈ s, i ^ m.count i := by
   revert hs
   refine Quot.induction_on m fun l => ?_
-  simp only [quot_mk_to_coe'', prod_coe, coe_count]
+  simp only [quot_mk_to_coe', prod_coe, coe_count]
   apply prod_list_count_of_subset l s
 
 /-- For any product along `{0, ..., n - 1}` of a commutative-monoid-valued function, we can verify

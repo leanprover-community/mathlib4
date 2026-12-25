@@ -20,11 +20,10 @@ sheaf condition.
 
 The functor between sheaf categories is called `sheafCompose J F`.
 Given a natural transformation `η : F ⟶ G`, we obtain a natural transformation
-`sheafCompose J F ⟶ sheafCompose J G`, which we call `sheafCompose_map J η`.
+`sheafCompose J F ⟶ sheafCompose J G`, which we call `sheafComposeMap J η`.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -90,15 +89,18 @@ variable {F G}
 If `η : F ⟶ G` is a natural transformation then we obtain a morphism of functors
 `sheafCompose J F ⟶ sheafCompose J G` by whiskering with `η` on the level of presheaves.
 -/
-def sheafCompose_map : sheafCompose J F ⟶ sheafCompose J G where
+def sheafComposeMap : sheafCompose J F ⟶ sheafCompose J G where
   app := fun _ => .mk <| whiskerLeft _ η
 
+@[deprecated (since := "2026-12-21")]
+alias sheafCompose_map := sheafComposeMap
+
 @[simp]
-lemma sheafCompose_id : sheafCompose_map (F := F) J (𝟙 _) = 𝟙 _ := rfl
+lemma sheafCompose_id : sheafComposeMap (F := F) J (𝟙 _) = 𝟙 _ := rfl
 
 @[simp]
 lemma sheafCompose_comp :
-    sheafCompose_map J (η ≫ γ) = sheafCompose_map J η ≫ sheafCompose_map J γ := rfl
+    sheafComposeMap J (η ≫ γ) = sheafComposeMap J η ≫ sheafComposeMap J γ := rfl
 
 namespace GrothendieckTopology.Cover
 
@@ -165,7 +167,7 @@ lemma Sheaf.isSeparated {FA : A → A → Type*} {CA : A → Type*}
     (F : Sheaf J A) : Presheaf.IsSeparated J F.obj := by
   rintro X S hS x y h
   exact (((isSheaf_iff_isSheaf_of_type _ _).1
-    ((sheafCompose J (forget A)).obj F).2).isSeparated S hS).ext (fun _ _ hf => h _ _ hf)
+    ((sheafCompose J (forget A)).obj F).property).isSeparated S hS).ext (fun _ _ hf => h _ _ hf)
 
 lemma Presheaf.IsSheaf.isSeparated {F : Cᵒᵖ ⥤ A} {FA : A → A → Type*} {CA : A → Type*}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]

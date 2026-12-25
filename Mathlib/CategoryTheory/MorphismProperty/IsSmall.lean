@@ -49,14 +49,14 @@ lemma isSmall_iff_eq_ofHoms :
       W = ofHoms f := by
   constructor
   · intro
-    refine ⟨Shrink.{w} W.toSet, _, _, fun i ↦ ((equivShrink _).symm i).1.hom, ?_⟩
+    refine ⟨Shrink.{w} W.toSet, _, _, fun i ↦ ((equivShrink _).symm i).val.hom, ?_⟩
     ext A B f
     rw [ofHoms_iff]
     constructor
     · intro hf
       exact ⟨equivShrink _ ⟨f, hf⟩, by simp⟩
     · rintro ⟨i, hi⟩
-      simp only [← W.arrow_mk_mem_toSet_iff, hi, Arrow.mk_eq, Subtype.coe_prop]
+      simp [← W.arrow_mk_mem_toSet_iff, hi]
   · rintro ⟨_, _, _, _, rfl⟩
     infer_instance
 

@@ -34,21 +34,21 @@ the following three cases:
 
 ## Main definitions
 
-- `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
+* `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
   and there exists an ideal such that the quotient `R ⧸ I` has characteristic `p`.
 
 ## Main results
 
-- `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
+* `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
 
 This main theorem has the following three corollaries which include the positive
 characteristic case for convenience:
 
-- `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
-- `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
-- `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
+* `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
+* `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
+* `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
 
-## Implementation Notes
+## Implementation notes
 
 We use the terms `EqualCharZero` and `AlgebraRat` despite there not being any such definitions
 in mathlib.
@@ -58,7 +58,7 @@ equivalent conditions.
 
 ## TODO
 
-- Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section
@@ -211,7 +211,7 @@ private lemma pnatCast_one [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸
 private lemma pnatCast_eq_natCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] (n : ℕ+) :
     ((n : Rˣ) : R) = ↑n := by
   change ((PNat.isUnit_natCast (R := R) n).unit : R) = ↑n
-  simp only [IsUnit.unit_spec]
+  simp
 
 /-- Equal characteristic implies `ℚ`-algebra. -/
 @[instance_reducible]
@@ -322,9 +322,10 @@ theorem split_equalCharZero_mixedCharZero [CharZero R] (h_equal : Algebra ℚ R 
 
 /--
 Split any `Prop` over `R` into the three cases:
-- positive characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* positive characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → P)
     (h_equal : Algebra ℚ R → P)
@@ -339,9 +340,10 @@ theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → 
 
 /--
 In an `IsDomain R`, split any `Prop` over `R` into the three cases:
-- *prime* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_domain [IsDomain R]
     (h_pos : ∀ p : ℕ, Nat.Prime p → CharP R p → P)
@@ -353,9 +355,10 @@ theorem split_by_characteristic_domain [IsDomain R]
 
 /--
 In a local ring `R`, split any predicate over `R` into the three cases:
-- *prime power* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime power_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_localRing [IsLocalRing R]
     (h_pos : ∀ p : ℕ, IsPrimePow p → CharP R p → P) (h_equal : Algebra ℚ R → P)
