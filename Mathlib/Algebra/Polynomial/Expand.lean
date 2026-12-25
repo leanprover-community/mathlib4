@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.RingTheory.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Expand a polynomial by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
 
@@ -158,7 +155,7 @@ theorem leadingCoeff_expand {p : ℕ} {f : R[X]} (hp : 0 < p) :
   simp_rw [leadingCoeff, natDegree_expand, coeff_expand_mul hp]
 
 theorem monic_expand_iff {p : ℕ} {f : R[X]} (hp : 0 < p) : (expand R p f).Monic ↔ f.Monic := by
-  simp only [Monic, leadingCoeff_expand hp]
+  simp [Monic, leadingCoeff_expand hp]
 
 alias ⟨_, Monic.expand⟩ := monic_expand_iff
 
@@ -168,7 +165,7 @@ theorem map_expand {p : ℕ} {f : R →+* S} {q : R[X]} :
   · simp [hp]
   ext
   rw [coeff_map, coeff_expand (Nat.pos_of_ne_zero hp), coeff_expand (Nat.pos_of_ne_zero hp)]
-  split_ifs <;> simp_all
+  split_ifs <;> simp
 
 @[simp]
 theorem expand_eval (p : ℕ) (P : R[X]) (r : R) : eval r (expand R p P) = eval (r ^ p) P := by

@@ -10,6 +10,9 @@ meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace Inclusion.Tests
 
 example : Real.exp (-100) < 1e-43 := by dyadic_interval [prec := 145]

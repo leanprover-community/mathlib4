@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Artie Khovanov. All rights reserved.
+Copyright (c) 2025 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Ring.Semireal.Defs
 
 import Mathlib.Tactic.LinearCombination
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Real Closed Field
@@ -29,8 +26,8 @@ In this file we define real closed fields and prove some of their properties.
 The real numbers are shown to form a real closed field in
 `Mathlib/Analysis/Polynomial/IsRealClosed.lean`.
 
-TODO (Artie Khovanov) : equivalent conditions for a real field to be real closed
-TODO (Artie Khovanov) : real algebraic numbers, hyperreals form a real closed field
+TODO (Ari Iustus) : equivalent conditions for a real field to be real closed
+TODO (Ari Iustus) : real algebraic numbers, hyperreals form a real closed field
 
 ## Main Definitions
 

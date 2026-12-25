@@ -245,7 +245,7 @@ theorem span_singleton_eq_span_singleton {R M : Type*} [Ring R] [IsDomain R] [Ad
       simpa only [mul_smul, one_smul]
     · rw [← hb] at hy
       apply smul_left_injective R (smul_ne_zero_iff.1 hy).2
-      simp only [mul_smul, one_smul, hb]
+      simp [mul_smul, hb]
   · rintro ⟨u, rfl⟩
     exact (span_singleton_group_smul_eq _ _ _).symm
 
@@ -911,7 +911,7 @@ variable [Ring R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.IsTorsionFr
   (h : x ≠ 0)
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from `R` to the span of `x` given by $r \mapsto r \cdot x$. -/
+isomorphism from `R` to the span of `x` given by $`r \mapsto r \cdot x`. -/
 noncomputable
 def toSpanNonzeroSingleton : R ≃ₗ[R] R ∙ x :=
   LinearEquiv.trans
@@ -934,7 +934,7 @@ theorem toSpanNonzeroSingleton_one :
       (⟨x, Submodule.mem_span_singleton_self x⟩ : R ∙ x) := by simp
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from the span of `x` to `R` given by $r \cdot x \mapsto r$. -/
+isomorphism from the span of `x` to `R` given by $`r \cdot x \mapsto r`. -/
 noncomputable
 abbrev coord : R ∙ x ≃ₗ[R] R :=
   (toSpanNonzeroSingleton R M x h).symm

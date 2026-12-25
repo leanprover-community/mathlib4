@@ -11,9 +11,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Group
 import Mathlib.Algebra.Group.Action.FunLike
 import Mathlib.Algebra.Module.FunLike
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group seminorms
 

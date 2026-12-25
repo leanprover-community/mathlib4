@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Group.IntegralConvolution
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureExt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic Function of a Finite Measure
 
@@ -200,8 +197,8 @@ lemma intervalIntegrable_charFun {μ : Measure ℝ} [IsFiniteMeasure μ] {a b : 
   IntervalIntegrable.mono_fun' (g := fun _ ↦ μ.real Set.univ) (by simp)
     stronglyMeasurable_charFun.aestronglyMeasurable (ae_of_all _ norm_charFun_le)
 
-lemma charFun_map_eq_charFun_map_inner_one {α : Type*} {mα : MeasurableSpace α} [BorelSpace E]
-  {μ : Measure α} {Y : α → E} (hY : AEMeasurable Y μ) (t : E) :
+lemma charFun_map_eq_charFun_map_inner_one {α : Type*} {mα : MeasurableSpace α}
+  [OpensMeasurableSpace E] {μ : Measure α} {Y : α → E} (hY : AEMeasurable Y μ) (t : E) :
   charFun (μ.map Y) t = charFun (μ.map (⟪Y ·, t⟫)) (1 : ℝ) := by
   rw [charFun_apply, charFun_apply_real, integral_map, integral_map]
   · simp
@@ -232,7 +229,7 @@ variable {E : Type*} [MeasurableSpace E] {μ ν : Measure E} {t : E}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 @[simp]
-lemma charFun_dirac [OpensMeasurableSpace E] {x : E} (t : E) :
+lemma charFun_dirac [MeasurableSingletonClass E] {x : E} (t : E) :
     charFun (Measure.dirac x) t = cexp (⟪x, t⟫ * I) := by
   rw [charFun_apply, integral_dirac]
 
@@ -387,7 +384,7 @@ lemma charFunDual_map [OpensMeasurableSpace E] [BorelSpace F] (L : E →L[ℝ] F
     Measure.map_map (by fun_prop) (by fun_prop), ContinuousLinearMap.coe_comp]
 
 @[simp]
-lemma charFunDual_dirac [OpensMeasurableSpace E] {x : E} (L : StrongDual ℝ E) :
+lemma charFunDual_dirac [MeasurableSingletonClass E] {x : E} (L : StrongDual ℝ E) :
     charFunDual (Measure.dirac x) L = cexp (L x * I) := by
   rw [charFunDual_apply, integral_dirac]
 

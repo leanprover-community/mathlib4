@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Artinian rings and modules
 

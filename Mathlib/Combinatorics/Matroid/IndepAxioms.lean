@@ -112,7 +112,7 @@ or one of the several other available constructors for `IndepMatroid`,
 and the `_` represent the proofs that this constructor requires.
 
 After such a definition is made, the facts that `myMatroid.Indep = myIndep` and `myMatroid.E = E`
-are true by either `rfl` or `simp [myMatroid]`, and can be made directly into @[simp] lemmas.
+are true by either `rfl` or `simp [myMatroid]`, and can be made directly into `@[simp]` lemmas.
 -/
 structure IndepMatroid (α : Type*) where
   /-- The ground set -/
@@ -445,7 +445,7 @@ theorem ofFinset_indep' [DecidableEq α] (E : Set α) Indep indep_empty indep_su
     subset_ground {I : Set α} : (IndepMatroid.ofFinset
       E Indep indep_empty indep_subset indep_aug subset_ground).Indep I ↔
         ∀ (J : Finset α), (J : Set α) ⊆ I → Indep J := by
-  simp only [IndepMatroid.ofFinset, ofFinitaryCardAugment_indep]
+  simp [IndepMatroid.ofFinset]
 
 end IndepMatroid
 

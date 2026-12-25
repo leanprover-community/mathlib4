@@ -9,9 +9,6 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The radical of a quadratic form
 
@@ -160,7 +157,7 @@ lemma nondegenerate_iff_radical_eq_bot :
   refine ⟨Nondegenerate.radical_eq_bot, fun h ↦ ⟨h, ?_⟩⟩
   rw [← QuadraticMap.radical_eq_ker_polarBilin, h]
   nontriviality R
-  simp only [rank_subsingleton', zero_le]
+  simp
 
 /-- If `2` is invertible in the coefficient ring,
 a quadratic map is nondegenerate

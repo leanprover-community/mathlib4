@@ -33,7 +33,7 @@ convex, uniformly convex
 
 public section
 
-/-- A *uniformly convex space* is a real normed space where the triangle inequality is strict with a
+/-- A _uniformly convex space_ is a real normed space where the triangle inequality is strict with a
 uniform bound. Namely, over the `x` and `y` of norm `1`, `‖x + y‖` is uniformly bounded above
 by a constant `< 2` when `‖x - y‖` is uniformly bounded below by a positive constant. -/
 class UniformConvexSpace (E : Type*) [SeminormedAddCommGroup E] : Prop where

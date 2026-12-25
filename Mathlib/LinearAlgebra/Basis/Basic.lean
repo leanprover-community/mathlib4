@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on bases
 
@@ -160,8 +157,8 @@ theorem mk_coord_apply_ne {i j : ι} (h : j ≠ i) : (Basis.mk hli hsp).coord i 
 theorem mk_coord_apply [DecidableEq ι] {i j : ι} :
     (Basis.mk hli hsp).coord i (v j) = if j = i then 1 else 0 := by
   rcases eq_or_ne j i with h | h
-  · simp only [h, ite_true, mk_coord_apply_eq i]
-  · simp only [h, ite_false, mk_coord_apply_ne h]
+  · simp [h, mk_coord_apply_eq i]
+  · simp [h, mk_coord_apply_ne h]
 
 end Coord
 

@@ -3,6 +3,9 @@ import Mathlib.Algebra.Group.Subgroup.Defs
 import Mathlib.Order.CompleteLattice.Basic
 import Mathlib.Tactic.DefEqAbuse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 
 /-- info: #defeq_abuse: tactic succeeds with `backward.isDefEq.respectTransparency true`. No abuse detected. -/
@@ -21,7 +24,7 @@ example (n : Nat) : n = n + 1 := by
   #defeq_abuse in rfl
 
 section SetAliasAbuse
-/-! ### Type alias with lattice instance diamond
+/-! # Type alias with lattice instance diamond
 
 In Mathlib, `Set α` is a type alias (`def Set (α) := α → Prop`) whose lattice instances
 go through `Pi`. This caused `rw` failures when matching lemmas against goals where the
@@ -77,7 +80,7 @@ noncomputable example (s : MyPred ℕ) (a : ℕ) (ha : a ∉ s) : Disjoint s {a}
 end SetAliasAbuse
 
 section VirtualParentAbuse
-/-! ### Virtual parent `def` causing synthesis failure
+/-! # Virtual parent `def` causing synthesis failure
 
 In Mathlib, `Submodule.toAddSubgroup` is a plain `def` that acts as a "virtual parent"
 projection. Because it's opaque at instance transparency, synthesis of `Module ℝ ↥l`
@@ -85,7 +88,7 @@ for `l : Submodule ℝ V` failed when the `AddCommMonoid` instances arrived thro
 different paths (`toAddSubgroup` vs `toAddSubmonoid`). Detecting it with `#defeq_abuse`
 looked like:
 
-```lean
+```code lean
 #defeq_abuse in
 instance {V : Type} [AddCommGroup V] [Module ℝ V] {l : Submodule ℝ V} :
     Module.Free ℝ l := Module.Free.of_divisionRing ℝ l
@@ -141,7 +144,7 @@ def testVirtualParentFixed {G : Type} [AddCommGroup G] (s : MySub₂ G) (x : s) 
 end VirtualParentAbuse
 
 section IdenticalSidesAbuse
-/-! ### Identical-sides disambiguation
+/-! # Identical-sides disambiguation
 
 In real Mathlib, instance diamonds sometimes produce isDefEq failures like `⊤ =?= ⊤` or
 `Quiver C =?= Quiver C` where both sides render identically at default pp settings (the
@@ -151,13 +154,13 @@ automatically escalates pp options (`pp.explicit`) to disambiguate these.
 The test below reproduces this pattern. `ZoC` has two fields: `zo` (projected value) and
 `extra` (differentiator). Two `def`-level instances have the same `zo` value but different
 `extra`, so:
-- The instance sub-check `zoDirectC =?= zoFromGrC` fails at ALL transparencies
+* The instance sub-check `zoDirectC =?= zoFromGrC` fails at ALL transparencies
   (structurally different due to `extra`), so it's NOT a transition point.
-- The parent check `@ZoC.zo Int inst₁ =?= @ZoC.zo Int inst₂` fails at instance
+* The parent check `@ZoC.zo Int inst₁ =?= @ZoC.zo Int inst₂` fails at instance
   transparency (defs don't unfold) but succeeds at default transparency (both project
   to `0` via WHNF), making it the deepest transition point.
-- At default pp, both sides render as `ZoC.zo` (identical sides).
-- `disambiguateFailures` detects identical sides and escalates to `pp.explicit`,
+* At default pp, both sides render as `ZoC.zo` (identical sides).
+* `disambiguateFailures` detects identical sides and escalates to `pp.explicit`,
   revealing the different instance arguments. -/
 
 class ZoC (α : Type _) where

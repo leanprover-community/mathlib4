@@ -6,11 +6,9 @@ Authors: Heather Macbeth
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
 public import Mathlib.Analysis.Normed.Lp.LpEquiv
 public import Mathlib.Analysis.Normed.Module.Bases
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Hilbert sum of a family of inner product spaces
@@ -64,10 +62,10 @@ We also define a _predicate_ `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
 ## Main results
 
 * `lp.instInnerProductSpace`: Construction of the inner product space instance on the Hilbert sum
-  `lp G 2`. Note that from the file `Mathlib/Analysis/Normed/Lp/lpSpace.lean`, the space `lp G 2`
-  already held a normed space instance (`lp.normedSpace`), and if each `G i` is a Hilbert space
-  (i.e., complete), then `lp G 2` was already known to be complete (`lp.completeSpace`). So the work
-  here is to define the inner product and show it is compatible.
+  `lp G 2`. Note that from the file `Mathlib/Analysis/Normed/Lp/LittleLp/Basic.lean`, the space
+  `lp G 2` already held a normed space instance (`lp.normedSpace`), and if each `G i` is a Hilbert
+  space (i.e., complete), then `lp G 2` was already known to be complete (`lp.completeSpace`). So
+  the work here is to define the inner product and show it is compatible.
 * `OrthogonalFamily.range_linearIsometry`: Given a family `G` of inner product spaces and a family
   `V : Π i, G i →ₗᵢ[𝕜] E` of isometric embeddings of the `G i` into `E` with mutually-orthogonal
   images, the image of the embedding `OrthogonalFamily.linearIsometry` of the Hilbert sum of `G`
@@ -131,7 +129,7 @@ instance instInnerProductSpace : InnerProductSpace 𝕜 (lp G 2) :=
       calc
         _ = ∑' i, ⟪(f₁ + f₂) i, g i⟫ := ?_
         _ = ∑' i, (⟪f₁ i, g i⟫ + ⟪f₂ i, g i⟫) := by
-          simp only [inner_add_left, Pi.add_apply, FunLike.coe_add]
+          simp [inner_add_left]
         _ = (∑' i, ⟪f₁ i, g i⟫) + ∑' i, ⟪f₂ i, g i⟫ := Summable.tsum_add ?_ ?_
         _ = _ := by congr
       · congr
@@ -143,7 +141,7 @@ instance instInnerProductSpace : InnerProductSpace 𝕜 (lp G 2) :=
         _ = ∑' i, conj c * ⟪f i, g i⟫ := by simp only [inner_smul_left]
         _ = conj c * ∑' i, ⟪f i, g i⟫ := tsum_mul_left
         _ = _ := ?_
-      · simp only [FunLike.coe_smul, Pi.smul_apply]
+      · simp
       · congr }
 
 theorem inner_eq_tsum (f g : lp G 2) : ⟪f, g⟫ = ∑' i, ⟪f i, g i⟫ :=
@@ -325,7 +323,6 @@ protected theorem IsHilbertSum.linearIsometryEquiv_symm_apply_dfinsupp_sum_singl
     hV.linearIsometryEquiv.symm (W₀.sum (lp.single 2)) = W₀.sum fun i => V i := by
   simp only [map_dfinsuppSum, IsHilbertSum.linearIsometryEquiv_symm_apply_single]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In the canonical isometric isomorphism between a Hilbert sum `E` of `G : ι → Type*` and
 `lp G 2`, a finitely-supported vector in `lp G 2` is the image of the associated finite sum of
 elements of `E`. -/

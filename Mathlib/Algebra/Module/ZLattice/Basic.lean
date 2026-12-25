@@ -13,9 +13,6 @@ import Mathlib.LinearAlgebra.Countable
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Localization.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℤ-lattices
 
@@ -470,7 +467,6 @@ theorem ZLattice.FG [hs : IsZLattice K L] : L.FG := by
       (Function.Injective.injOn (Subtype.coe_injective.comp (quotientEquiv b).injective))
     have : ((fundamentalDomain b) ∩ L).Finite := by
       change ((fundamentalDomain b) ∩ L.toAddSubgroup).Finite
-      have : DiscreteTopology L.toAddSubgroup := (inferInstance : DiscreteTopology L)
       exact Metric.finite_isBounded_inter_isClosed
         DiscreteTopology.isDiscrete (fundamentalDomain_isBounded b) inferInstance
     refine Set.Finite.subset this ?_
@@ -590,7 +586,6 @@ theorem ZLattice.rank [hs : IsZLattice K L] : finrank ℤ L = finrank K E := by
       · exact span_mono (by simp [e, ht_inc]) (coe_mem _)
     have h_finite : Set.Finite (Metric.closedBall 0 (∑ i, ‖e i‖) ∩ (L : Set E)) := by
       change ((_ : Set E) ∩ L.toAddSubgroup).Finite
-      have : DiscreteTopology L.toAddSubgroup := (inferInstance : DiscreteTopology L)
       exact Metric.finite_isBounded_inter_isClosed DiscreteTopology.isDiscrete
         Metric.isBounded_closedBall inferInstance
     obtain ⟨n, -, m, -, h_ne, h_eq⟩ := Set.Infinite.exists_ne_map_eq_of_mapsTo
@@ -741,7 +736,7 @@ theorem ZLattice.comap_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace K G]
 
 /-- If `e` is a linear equivalence, it induces a `ℤ`-linear equivalence between
 `L` and `ZLattice.comap K L e`. -/
-def ZLattice.comap_equiv (e : F ≃ₗ[K] E) :
+def ZLattice.comapEquiv (e : F ≃ₗ[K] E) :
     L ≃ₗ[ℤ] (ZLattice.comap K L e.toLinearMap) :=
   LinearEquiv.ofBijective
     ((e.symm.toLinearMap.restrictScalars ℤ).restrict
@@ -750,15 +745,21 @@ def ZLattice.comap_equiv (e : F ≃ₗ[K] E) :
     fun ⟨x, hx⟩ ↦ ⟨⟨e x, by rwa [← SetLike.mem_coe, ZLattice.coe_comap] at hx⟩,
       by simp [Subtype.ext_iff]⟩⟩
 
+@[deprecated (since := "2026-12-21")]
+alias ZLattice.comap_equiv := ZLattice.comapEquiv
+
 @[simp]
-theorem ZLattice.comap_equiv_apply (e : F ≃ₗ[K] E) (x : L) :
-    ZLattice.comap_equiv K L e x = e.symm x := rfl
+theorem ZLattice.comapEquiv_apply (e : F ≃ₗ[K] E) (x : L) :
+    ZLattice.comapEquiv K L e x = e.symm x := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias ZLattice.comap_equiv_apply := ZLattice.comapEquiv_apply
 
 namespace Module.Basis
 
 /-- The basis of `ZLattice.comap K L e` given by the image of a basis `b` of `L` by `e.symm`. -/
 def ofZLatticeComap (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) :
-    Basis ι ℤ (ZLattice.comap K L e.toLinearMap) := b.map (ZLattice.comap_equiv K L e)
+    Basis ι ℤ (ZLattice.comap K L e.toLinearMap) := b.map (ZLattice.comapEquiv K L e)
 
 @[simp]
 theorem ofZLatticeComap_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) (i : ι) :
@@ -766,7 +767,7 @@ theorem ofZLatticeComap_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ
 
 @[simp]
 theorem ofZLatticeComap_repr_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) (x : L) (i : ι) :
-    (b.ofZLatticeComap K L e).repr (ZLattice.comap_equiv K L e x) i = b.repr x i := by
+    (b.ofZLatticeComap K L e).repr (ZLattice.comapEquiv K L e x) i = b.repr x i := by
   simp [Basis.ofZLatticeComap]
 
 end Module.Basis
@@ -796,7 +797,6 @@ lemma IsZLattice.isCompact_range_of_periodic
     [TopologicalSpace F]
     (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] (f : E → F) (hf : Continuous f)
     (hf' : ∀ z w, w ∈ L → f (z + w) = f z) : IsCompact (Set.range f) := by
-  have := ZLattice.module_free ℝ L
   let b := Module.Free.chooseBasis ℤ L
   convert (b.ofZLatticeBasis ℝ).parallelepiped.isCompact.image hf
   refine le_antisymm ?_ (Set.image_subset_range _ _)

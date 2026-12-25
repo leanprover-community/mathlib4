@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Analysis.Convex.Hull
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extreme sets
 
@@ -167,7 +164,8 @@ theorem extremePoints_empty : (∅ : Set E).extremePoints 𝕜 = ∅ :=
 
 @[simp]
 theorem extremePoints_singleton : ({x} : Set E).extremePoints 𝕜 = {x} :=
-  extremePoints_subset.antisymm <| singleton_subset_iff.2 ⟨mem_singleton x, fun _ hx₁ _ _ _ ↦ hx₁⟩
+  extremePoints_subset.antisymm <| singleton_subset_iff.2
+    ⟨mem_singleton_self x, fun _ hx₁ _ _ _ ↦ hx₁⟩
 
 theorem inter_extremePoints_subset_extremePoints_of_subset (hBA : B ⊆ A) :
     B ∩ A.extremePoints 𝕜 ⊆ B.extremePoints 𝕜 :=
@@ -305,6 +303,21 @@ theorem extremePoints_convexHull_subset : (convexHull 𝕜 A).extremePoints 𝕜
     hx.1).2 rfl
 
 end LinearOrderedRing
+
+/-- `x` is an extreme point of a convex set `A` if and only if `x ∈ A` and
+for all `y` if `x ± y` are both in `A` then `y = 0`. -/
+theorem Convex.mem_extremePoints_iff_forall_add_sub [Field 𝕜] [LinearOrder 𝕜]
+    [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] {A : Set E} (hA : Convex 𝕜 A) {x : E} :
+    x ∈ A.extremePoints 𝕜 ↔ x ∈ A ∧ ∀ y, x + y ∈ A → x - y ∈ A → y = 0 := by
+  rw [mem_extremePoints_iff_left, and_congr_right]
+  refine fun hx ↦ ⟨fun h y h1 h2 ↦ ?_, fun h y hy z hz ⟨α, β, hα, hβ, hαβ, hxyz⟩ ↦ ?_⟩
+  · simpa using h _ h1 _ h2 ⟨2⁻¹, 2⁻¹, by grind, by grind, by grind, by module⟩
+  · have := by simpa [sub_eq_zero, min_eq_iff, hα.ne', hβ.ne'] using h (min α β • (y - z))
+    rw [← hxyz, ← this, ← add_smul, hαβ, one_smul]
+    · rw [← hxyz, smul_sub, add_sub_left_comm, ← add_sub, ← add_assoc, ← add_smul, ← sub_smul]
+      apply hA hy hz <;> grind
+    · rw [← hxyz, smul_sub, ← sub_sub_eq_add_sub, sub_sub, ← add_smul, ← sub_add, ← sub_smul]
+      apply hA hy hz <;> grind
 
 section star
 variable {𝕜 E : Type*} [Semiring 𝕜] [StarRing 𝕜] [PartialOrder 𝕜] [StarOrderedRing 𝕜]

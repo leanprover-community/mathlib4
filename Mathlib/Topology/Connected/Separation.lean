@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separation and (dis)connectedness properties of topological spaces.
 
