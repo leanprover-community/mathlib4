@@ -30,8 +30,8 @@ cyclic group, as well as the fact that every finite integral domain is a field
 
 1. `Fintype.card_units`: The unit group of a finite field has cardinality `q - 1`.
 2. `sum_pow_units`: The sum of `x^i`, where `x` ranges over the units of `K`, is
-   - `-1` if `q-1 ∣ i`
-   - `0`   otherwise
+   * `-1` if `q-1 ∣ i`
+   * `0`   otherwise
 3. `FiniteField.card`: The cardinality `q` is a power of the characteristic of `K`.
    See `FiniteField.card'` for a variant.
 
@@ -192,7 +192,7 @@ theorem sum_subgroup_pow_eq_zero [CommRing K] [NoZeroDivisors K]
       (fun x : ↥G => (((x : Kˣ) : K) * ((a : Kˣ) : K)) ^ k)
         = (fun x : ↥G => ((x : Kˣ) : K) ^ k) ∘ fun x : ↥G => x * a := by
       funext x
-      simp only [Function.comp_apply, Subgroup.coe_mul, Units.val_mul]
+      simp
     rw [as_comp, ← Multiset.map_map]
     congr
     rw [eq_comm]

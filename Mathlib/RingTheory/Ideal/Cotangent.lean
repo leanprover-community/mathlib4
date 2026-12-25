@@ -168,7 +168,7 @@ theorem cotangentEquivIdeal_symm_apply (x : R) (hx : x ∈ I) :
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 
 /-- The lift of `f : A →ₐ[R] B` to `A ⧸ J ^ 2 →ₐ[R] B` with `J` being the kernel of `f`. -/
-abbrev _root_.AlgHom.kerSquareLift (f : A →ₐ[R] B) : A ⧸ RingHom.ker f.toRingHom ^ 2 →ₐ[R] B :=
+abbrev _root_.AlgHom.kerSquareLift (f : A →ₐ[R] B) : A ⧸ f.ker ^ 2 →ₐ[R] B :=
   Ideal.Quotient.liftₐ _ f (pow_le_self two_ne_zero)
 
 -- Can't be `simp`, because `RingHom.ker f.toRingHom` in the definition of `AlgHom.kerSquareLift`
@@ -178,7 +178,7 @@ lemma _root_.AlgHom.kerSquareLift_mk (f : A →ₐ[R] B) (x : A) : f.kerSquareLi
   rfl
 
 theorem _root_.AlgHom.ker_kerSquareLift (f : A →ₐ[R] B) :
-    RingHom.ker f.kerSquareLift.toRingHom = (RingHom.ker f.toRingHom).cotangentIdeal := by
+    f.kerSquareLift.ker = f.ker.cotangentIdeal := by
   apply le_antisymm
   · intro x hx; obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x; exact ⟨x, hx, rfl⟩
   · rintro _ ⟨x, hx, rfl⟩; exact hx
@@ -208,9 +208,9 @@ def mapCotangent (I₁ : Ideal A) (I₂ : Ideal B) (f : A →ₐ[R] B) (h : I₁
     rw [Submodule.restrictScalars_mem, Submodule.mem_smul_top_iff,
       Ideal.smul_eq_mul, ← pow_two] at hx
     rw [Submodule.mem_comap, Submodule.restrictScalars_mem,
-      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h,
-      AlgHom.toLinearMap_apply, Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_coe, ← Ideal.mem_comap]
-    exact Ideal.le_comap_pow (f : A →+* B) 2 (Ideal.pow_right_mono h 2 hx)
+      Submodule.mem_smul_top_iff, f.toLinearMap.coe_restrict_apply h, AlgHom.toLinearMap_apply,
+      Ideal.smul_eq_mul, ← pow_two, ← RingHom.coe_ofClass, ← Ideal.mem_comap]
+    exact Ideal.le_comap_pow f.toRingHom 2 (Ideal.pow_right_mono h 2 hx)
 
 @[simp]
 lemma mapCotangent_toCotangent
@@ -232,7 +232,7 @@ def lift (f : I →ₗ[R] M) (hf : ∀ (x y : I), f (x * y) = 0) :
   __ := QuotientAddGroup.lift _ f.toAddMonoidHom <| fun x hx ↦ by
     simp only [Submodule.mem_toAddSubgroup, AddMonoidHom.mem_ker] at hx ⊢
     refine Submodule.smul_induction_on hx (fun r hr y _ ↦ hf ⟨r, hr⟩ y) fun x y hx hy ↦ ?_
-    simp only [map_add, hx, hy, add_zero]
+    simp [map_add, hx, hy]
   map_smul' r x := by
     obtain ⟨x, rfl⟩ := I.toCotangent_surjective x
     exact map_smul f _ _
@@ -399,7 +399,7 @@ theorem finrank_cotangentSpace_le_one_iff [IsNoetherianRing R] :
   simp_rw [← Set.image_singleton, eq_comm (a := ⊤), CotangentSpace.span_image_eq_top_iff,
     ← (map_injective_of_injective (injective_subtype _)).eq_iff, map_span, Set.image_singleton,
     Submodule.map_top, range_subtype, eq_comm (a := maximalIdeal R)]
-  exact ⟨fun ⟨x, h⟩ ↦ ⟨_, h⟩, fun ⟨x, h⟩ ↦ ⟨⟨x, h ▸ subset_span (Set.mem_singleton x)⟩, h⟩⟩
+  exact ⟨fun ⟨x, h⟩ ↦ ⟨_, h⟩, fun ⟨x, h⟩ ↦ ⟨⟨x, h ▸ subset_span (Set.mem_singleton_self x)⟩, h⟩⟩
 
 end IsLocalRing
 

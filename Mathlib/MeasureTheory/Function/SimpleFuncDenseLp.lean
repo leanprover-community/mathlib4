@@ -285,8 +285,8 @@ variable {μ : Measure α} {p : ℝ≥0∞}
 
 A simple function `f : α →ₛ E` into a normed group `E` verifies, for a measure `μ`:
 
-- `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
-- for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
+* `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
+* for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
 -/
 
 theorem exists_forall_norm_le (f : α →ₛ F) : ∃ C, ∀ x, ‖f x‖ ≤ C :=
