@@ -233,7 +233,7 @@ theorem continuous_log_div_rPow {r : ℝ} (hr : r < 0) : Continuous fun x ↦ lo
   rcases lt_trichotomy x 0 with hx | rfl | hx
   · -- We can't use `ContinuousAt.div` here, because `x ^ r = 0` if `cos (r * π) = 0`.
     have : (fun y ↦ log y / y ^ r) =ᶠ[𝓝 x] fun y ↦ log y / exp (log y * r) / cos (r * π) :=
-      (eventually_lt_nhds hx).mono fun y hy ↦ by simp only [rpow_def_of_neg hy, div_div]
+      (eventually_lt_nhds hx).mono fun y hy ↦ by simp [rpow_def_of_neg hy, div_div]
     rw [continuousAt_congr this]
     have hlog := continuousAt_log hx.ne
     exact (hlog.div (hlog.mul_const r).rexp (exp_ne_zero _)).div_const _
