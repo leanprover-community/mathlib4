@@ -951,7 +951,7 @@ theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x
 
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
-    range f = insert (f ⟨x, mem_insert x s⟩)
+    range f = insert (f ⟨x, mem_insert_self x s⟩)
       (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 
@@ -1086,9 +1086,12 @@ theorem InjOn.nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.
 @[deprecated (since := "2026-11-29")] alias image_nontrivial := InjOn.nontrivial_image_iff
 
 @[simp]
-theorem _root_.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
+theorem _root_.Function.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
     (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
+
+@[deprecated (since := "2026-12-20")]
+alias _root_.Bijective.nontrivial_preimage_iff := Function.Bijective.nontrivial_preimage_iff
 
 end Subsingleton
 

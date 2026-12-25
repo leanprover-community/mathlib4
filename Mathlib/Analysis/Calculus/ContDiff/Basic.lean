@@ -61,7 +61,7 @@ theorem ftaylorSeriesWithin_zero :
 @[to_fun (attr := simp) iteratedFDeriv_fun_zero]
 theorem iteratedFDeriv_zero {n : ℕ} :
     iteratedFDeriv 𝕜 n (0 : E → F) = 0 :=
-  funext fun x ↦ by simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_zero]
+  funext fun x ↦ by simp [← iteratedFDerivWithin_univ]
 
 @[to_fun (attr := simp) ftaylorSeries_fun_zero]
 theorem ftaylorSeries_zero :
@@ -113,7 +113,7 @@ theorem iteratedFDerivWithin_const_of_ne {n : ℕ} (hn : n ≠ 0) (c : F) (s : S
 
 theorem iteratedFDeriv_const_of_ne {n : ℕ} (hn : n ≠ 0) (c : F) :
     (iteratedFDeriv 𝕜 n fun _ : E ↦ c) = 0 := by
-  simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_const_of_ne hn]
+  simp [← iteratedFDerivWithin_univ, iteratedFDerivWithin_const_of_ne hn]
 
 theorem iteratedFDeriv_succ_const (n : ℕ) (c : F) :
     (iteratedFDeriv 𝕜 (n + 1) fun _ : E ↦ c) = 0 :=
@@ -312,7 +312,7 @@ theorem ContinuousLinearEquiv.comp_contDiffWithinAt_iff (e : F ≃L[𝕜] G) :
 point. -/
 theorem ContinuousLinearEquiv.comp_contDiffAt_iff (e : F ≃L[𝕜] G) :
     ContDiffAt 𝕜 n (e ∘ f) x ↔ ContDiffAt 𝕜 n f x := by
-  simp only [← contDiffWithinAt_univ, e.comp_contDiffWithinAt_iff]
+  simp [← contDiffWithinAt_univ, e.comp_contDiffWithinAt_iff]
 
 /-- Composition by continuous linear equivs on the left respects higher differentiability on
 domains. -/
@@ -323,7 +323,7 @@ theorem ContinuousLinearEquiv.comp_contDiffOn_iff (e : F ≃L[𝕜] G) :
 /-- Composition by continuous linear equivs on the left respects higher differentiability. -/
 theorem ContinuousLinearEquiv.comp_contDiff_iff (e : F ≃L[𝕜] G) :
     ContDiff 𝕜 n (e ∘ f) ↔ ContDiff 𝕜 n f := by
-  simp only [← contDiffOn_univ, e.comp_contDiffOn_iff]
+  simp [← contDiffOn_univ, e.comp_contDiffOn_iff]
 
 /-- If `f` admits a Taylor series `p` in a set `s`, and `g` is affine, then `f ∘ g` admits a Taylor
 series in `g ⁻¹' s`, whose `k`-th term at `x` is given
