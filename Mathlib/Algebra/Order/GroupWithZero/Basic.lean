@@ -1334,8 +1334,7 @@ alias inv_lt_zero := inv_neg_iff
 
 alias ⟨_, inv_neg_of_neg⟩ := inv_neg_iff
 
-@[simp] lemma inv_nonpos : a⁻¹ ≤ 0 ↔ a ≤ 0 := by
-  simp only [le_iff_eq_or_lt, inv_neg_iff, inv_eq_zero]
+@[simp] lemma inv_nonpos : a⁻¹ ≤ 0 ↔ a ≤ 0 := by simp [le_iff_eq_or_lt]
 
 lemma one_div_neg : 1 / a < 0 ↔ a < 0 := one_div a ▸ inv_neg_iff
 lemma one_div_nonpos : 1 / a ≤ 0 ↔ a ≤ 0 := one_div a ▸ inv_nonpos
