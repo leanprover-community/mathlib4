@@ -26,7 +26,7 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 ## References
 
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -223,7 +223,7 @@ variable {K A} in
 only divides `p` once. -/
 theorem Algebra.IsUnramifiedAt.not_minpoly_sq_dvd
     (Q : Ideal A) [Q.IsPrime] [Algebra.IsUnramifiedAt K Q] (x : A) (p : K[X])
-    (hp₁ : Ideal.span {p} = RingHom.ker (aeval x).toRingHom)
+    (hp₁ : Ideal.span {p} = (aeval x).ker)
     (hp₂ : Function.Surjective (aeval (R := K) x)) :
     ¬ minpoly K (algebraMap A Q.ResidueField x) ^ 2 ∣ p := by
   have : Algebra.FiniteType K A := .of_surjective _ hp₂
