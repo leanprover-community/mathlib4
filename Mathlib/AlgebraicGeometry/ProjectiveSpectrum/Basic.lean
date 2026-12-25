@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of the scheme `Proj A`
 
@@ -212,7 +209,7 @@ lemma awayι_toSpecZero : awayι 𝒜 f f_deg hm ≫ toSpecZero 𝒜 =
   have (U) (e : U = ⊤) : (basicOpen 𝒜 f).ι ≫ (Scheme.topIso _).inv ≫ (Scheme.isoOfEq _ e).inv =
       Scheme.homOfLE _ (le_top.trans_eq e.symm) := by
     simp only [← Category.assoc, Iso.comp_inv_eq]
-    simp only [Scheme.topIso_hom, Category.assoc, Scheme.isoOfEq_hom_ι, Scheme.homOfLE_ι]
+    simp
   rw [reassoc_of% this, ← Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc, basicOpenToSpec,
     Category.assoc, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
   rfl
@@ -464,9 +461,8 @@ lemma fromOfGlobalSections_preimage_basicOpen {r : A} {n : ℕ} (hn : 0 < n) (hr
   apply le_antisymm
   · intro x hx
     obtain ⟨i, x, rfl⟩ := (openCoverOfMapIrrelevantEqTop 𝒜 f hf).exists_eq x
-    rw [← SetLike.mem_coe] at hx -- TODO : mem version of TopologicalSpace.Opens.map_coe
-    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, SetLike.mem_coe,
-      ← Scheme.Hom.comp_apply, fromOfGlobalSections, Scheme.Cover.ι_glueMorphisms] at hx
+    simp only [Scheme.Hom.mem_preimage, ← Scheme.Hom.comp_apply, fromOfGlobalSections,
+      Scheme.Cover.ι_glueMorphisms] at hx
     simp only [openCoverOfMapIrrelevantEqTop,
       toBasicOpenOfGlobalSections, Scheme.isoOfEq_inv, Category.assoc, basicOpenIsoSpec_inv_ι] at hx
     simp only [Scheme.Hom.comp_base, Scheme.homOfLE_base, TopCat.hom_comp, ContinuousMap.comp_assoc,
@@ -489,9 +485,7 @@ lemma fromOfGlobalSections_preimage_basicOpen {r : A} {n : ℕ} (hn : 0 < n) (hr
     let I : (openCoverOfMapIrrelevantEqTop 𝒜 f hf).I₀ := ⟨n, r, hn, hr⟩
     obtain ⟨x, rfl⟩ : x ∈ ((openCoverOfMapIrrelevantEqTop 𝒜 f hf).f I).opensRange := by
       simpa [openCoverOfMapIrrelevantEqTop] using hx
-    rw [← SetLike.mem_coe] -- TODO : mem version of TopologicalSpace.Opens.map_coe
-    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage,
-      ← Scheme.Hom.comp_apply, fromOfGlobalSections]
+    simp only [Scheme.Hom.mem_preimage, ← Scheme.Hom.comp_apply, fromOfGlobalSections]
     simp
 
 set_option backward.isDefEq.respectTransparency.types false in

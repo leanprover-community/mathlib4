@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.Perm.Option
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derangements on types
 
@@ -47,7 +44,7 @@ theorem mem_derangements_iff_fixedPoints_eq_empty {f : Perm α} :
 /-- If `α` is equivalent to `β`, then `derangements α` is equivalent to `derangements β`. -/
 def Equiv.derangementsCongr (e : α ≃ β) : derangements α ≃ derangements β :=
   e.permCongr.subtypeEquiv fun {f} => e.forall_congr <| by
-    intro b; simp only [ne_eq, permCongr_apply, symm_apply_apply, EmbeddingLike.apply_eq_iff_eq]
+    intro b; simp
 
 namespace derangements
 
@@ -78,7 +75,7 @@ universe u
 /-- The set of permutations that fix either `a` or nothing is equivalent to the sum of:
 * derangements on `α`
 * derangements on `α` minus `a`. -/
-def atMostOneFixedPointEquivSum_derangements [DecidableEq α] (a : α) :
+def atMostOneFixedPointEquivSumDerangements [DecidableEq α] (a : α) :
     { f : Perm α // fixedPoints f ⊆ {a} } ≃ (derangements ({a}ᶜ : Set α)) ⊕ (derangements α) :=
   calc
     { f : Perm α // fixedPoints f ⊆ {a} } ≃
@@ -107,6 +104,9 @@ def atMostOneFixedPointEquivSum_derangements [DecidableEq α] (a : α) :
           (subtypeEquivRight fun f => mem_derangements_iff_fixedPoints_eq_empty.symm)
       rw [eq_comm, Set.ext_iff]
       simp_rw [Set.mem_compl_iff, Classical.not_not]
+
+@[deprecated (since := "2026-12-21")]
+alias atMostOneFixedPointEquivSum_derangements := atMostOneFixedPointEquivSumDerangements
 
 namespace Equiv
 
@@ -190,7 +190,7 @@ def derangementsRecursionEquiv :
     derangements (Option α) ≃
       Σ a : α, derangements (({a}ᶜ : Set α) : Type _) ⊕ derangements α :=
   derangementsOptionEquivSigmaAtMostOneFixedPoint.trans
-    (sigmaCongrRight atMostOneFixedPointEquivSum_derangements)
+    (sigmaCongrRight atMostOneFixedPointEquivSumDerangements)
 
 end Option
 

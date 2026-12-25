@@ -15,9 +15,6 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Module.LocalizedModule.Away
 import Mathlib.Data.Fintype.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of M^~
 
@@ -551,8 +548,6 @@ theorem isLocalizing_pushforward_of_isLocalizing {M : (Spec S).Modules}
     IsLocalizing (modulesSpecToSheaf.obj ((Scheme.Modules.pushforward (Spec.map φ)).obj M)) := by
   rw [← Functor.comp_obj,
   isLocalizing_iff_of_iso ((pushforwardCompModulesSpecToSheafIso φ).app M)]
-  have : CommRing ((Spec S).ringCatSheaf.obj.obj ((Opens.map (Spec.map φ).base).op.obj (op ⊤))) :=
-    inferInstanceAs (CommRing Γ(Spec S, ⊤))
   algebraize [φ.hom]
   exact fun f => IsLocalizedModule.restrictScalars_powers f _ (h := h (φ f))
 

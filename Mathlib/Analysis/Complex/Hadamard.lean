@@ -7,11 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hadamard three-lines Theorem
 
@@ -143,7 +138,7 @@ lemma norm_le_sSupNormIm (f : ℂ → E) (z : ℂ) (hD : z ∈ verticalClosedStr
   · gconvert hB
     exact preimage_mono (singleton_subset_iff.mpr hD)
   · apply mem_image_of_mem (norm ∘ f)
-    simp only [mem_preimage, mem_singleton]
+    simp only [mem_preimage, mem_singleton_self]
 
 /-- Alternative version of `norm_le_sSupNormIm` with a strict inequality and a positive `ε`. -/
 lemma norm_lt_sSupNormIm_eps (f : ℂ → E) (ε : ℝ) (hε : ε > 0) (z : ℂ)

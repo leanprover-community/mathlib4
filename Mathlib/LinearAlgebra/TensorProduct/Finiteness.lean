@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RingTheory.Finiteness.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some finiteness results of tensor product
 
@@ -121,8 +118,8 @@ theorem exists_finite_submodule_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Fini
   · obtain ⟨M₁', N₁', hM₁', hN₁', h₁⟩ := hx
     obtain ⟨M₂', N₂', hM₂', hN₂', h₂⟩ := hy
     refine ⟨_, _, hM₁'.sup hM₂', hN₁'.sup hN₂', Set.insert_subset (add_mem ?_ ?_) fun z hz ↦ ?_⟩
-    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert x s))
-    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert y s))
+    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert_self x s))
+    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert_self y s))
     · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.subset_insert x s hz))
 
 /-- For a finite subset `s` of `M ⊗[R] N`, there exists a finitely generated

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Extensive
 public import Mathlib.CategoryTheory.Sites.Coverage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Coherent, Regular and Extensive Grothendieck Topologies
 
@@ -39,8 +36,8 @@ from the coproduct to the target.
 
 ## References
 
-- {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
-- [nLab, _Coherent Coverage_](https://ncatlab.org/nlab/show/coherent+coverage)
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+* [nLab, _Coherent Coverage_](https://ncatlab.org/nlab/show/coherent+coverage)
 -/
 
 @[expose] public section
@@ -146,7 +143,7 @@ def extensiveCoverage [FinitaryPreExtensive C] : Coverage C where
     let π' : (a : α) → Z' a ⟶ Y := fun a ↦ pullback.fst _ _
     refine ⟨@Presieve.ofArrows C _ _ α Z' π', ⟨?_, ?_⟩⟩
     · constructor
-      exact ⟨hα, Z', π', ⟨by simp only,
+      exact ⟨hα, Z', π', ⟨by simp,
         FinitaryPreExtensive.isIso_sigmaDesc_fst (fun x => π x) f h_iso⟩⟩
     · intro W g hg
       rcases hg with ⟨a⟩

@@ -6,14 +6,7 @@ Authors: Simon Hudon, Patrick Massot
 module
 
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Data.Set.Piecewise
-
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Algebra.Group.SelfInv
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Extra lemmas about products of monoids and groups
@@ -84,14 +77,22 @@ section MonoidHom
 /-- Coercion of a `MonoidHom` into a function is itself a `MonoidHom`.
 
 See also `MonoidHom.eval`. -/
-@[to_additive (attr := simps) /-- Coercion of an `AddMonoidHom` into a function is itself
-an `AddMonoidHom`.
+@[to_additive (attr := deprecated FunLike.coeMonoidHom +typeChanged (since := "2026-12-02"))
+/-- Coercion of an `AddMonoidHom` into a function is itself an `AddMonoidHom`.
 
 See also `AddMonoidHom.eval`. -/]
 def MonoidHom.coeFn (α β : Type*) [MulOneClass α] [CommMonoid β] : (α →* β) →* α → β where
   toFun g := g
   map_one' := rfl
   map_mul' _ _ := rfl
+
+@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma AddMonoidHom.coeFn_apply (α β : Type*) [AddZeroClass α] [AddCommMonoid β] (g : α →+ β)
+    (a : α) : coeFn α β g a = g a := rfl
+
+@[to_additive existing, deprecated FunLike.coeMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma MonoidHom.coeFn_apply (α β : Type*) [MulOneClass α] [CommMonoid β] (g : α →* β) (a : α) :
+    coeFn α β g a = g a := rfl
 
 end MonoidHom
 
@@ -368,7 +369,7 @@ theorem uncurry_inv [∀ a b, Inv (γ a b)] (x : ∀ a b, γ a b) :
 theorem curry_mulSingle [DecidableEq α] [∀ a, DecidableEq (β a)] [∀ a b, One (γ a b)]
     (i : Σ a, β a) (x : γ i.1 i.2) :
     Sigma.curry (Pi.mulSingle i x) = Pi.mulSingle i.1 (Pi.mulSingle i.2 x) := by
-  simp only [Pi.mulSingle, Sigma.curry_update, Sigma.curry_one, Pi.one_apply]
+  simp [Pi.mulSingle, Sigma.curry_update]
 
 @[to_additive (attr := simp)]
 theorem uncurry_mulSingle_mulSingle [DecidableEq α] [∀ a, DecidableEq (β a)] [∀ a b, One (γ a b)]

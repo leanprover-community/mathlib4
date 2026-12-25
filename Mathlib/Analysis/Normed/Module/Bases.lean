@@ -15,9 +15,6 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.NormNum.GCD
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schauder Bases and Generalized Bases
 
@@ -523,7 +520,7 @@ def basis : SchauderBasis 𝕜 X :=
     coord := fun n ↦ LinearMap.mkContinuous
       { toFun := coeff n
         map_add' := fun x y ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
-          simp only [add_smul, ← hcoeff, map_add]
+          simp [add_smul, ← hcoeff]
         map_smul' := fun c x ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
           dsimp only [RingHom.id_apply]
           rw [smul_eq_mul, ← smul_smul, ← hcoeff, ← hcoeff, map_smul] }

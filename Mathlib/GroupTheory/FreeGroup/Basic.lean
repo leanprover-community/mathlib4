@@ -13,9 +13,6 @@ public import Mathlib.Data.List.Chain
 
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free groups
 
@@ -712,7 +709,7 @@ theorem range_lift_eq_closure : (lift f).range = Subgroup.closure (Set.range f) 
   apply le_antisymm (range_lift_le Subgroup.subset_closure)
   rw [Subgroup.closure_le]
   rintro _ ⟨a, rfl⟩
-  exact ⟨FreeGroup.of a, by simp only [lift_apply_of]⟩
+  exact ⟨FreeGroup.of a, by simp⟩
 
 @[to_additive]
 theorem lift_surjective_iff_closure_range_eq_top :

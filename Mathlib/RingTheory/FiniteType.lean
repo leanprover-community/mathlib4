@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Adjoin.Tower
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Noetherian.Orzech
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness conditions in commutative algebra
 
@@ -187,8 +184,8 @@ theorem isNoetherianRing (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
   obtain ⟨s, hs⟩ := h.out
   apply
     isNoetherianRing_of_surjective (MvPolynomial s R) S
-      (MvPolynomial.aeval (↑) : MvPolynomial s R →ₐ[R] S).toRingHom
-  rw [← Set.range_eq_univ, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ← AlgHom.coe_range,
+      (MvPolynomial.aeval (↑) : MvPolynomial s R →ₐ[R] S)
+  rw [← Set.range_eq_univ, AlgHom.coe_toRingHom, ← AlgHom.coe_range,
     ← Algebra.adjoin_range_eq_range_aeval, Subtype.range_coe_subtype, Finset.setOfPred_mem, hs]
   rfl
 

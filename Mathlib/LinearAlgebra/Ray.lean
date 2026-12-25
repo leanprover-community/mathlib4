@@ -14,9 +14,6 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.ModuleNF
 public import Mathlib.Tactic.Positivity.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rays in modules
 

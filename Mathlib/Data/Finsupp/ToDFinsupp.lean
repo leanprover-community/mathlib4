@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.Equiv.Defs
 public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Data.Finsupp.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Conversion between `Finsupp` and homogeneous `DFinsupp`
 
@@ -106,7 +103,7 @@ write `(DFinsupp.toFinsupp f : ι →₀ M)` instead of `f.toFinsupp`, as for so
 using dot notation or omitting the type ascription prevents the type being resolved correctly.
 -/
 def DFinsupp.toFinsupp (f : Π₀ _ : ι, M) : ι →₀ M :=
-  ⟨f.support, f, fun i => by simp only [DFinsupp.mem_support_iff]⟩
+  ⟨f.support, f, fun i => by simp⟩
 
 @[simp]
 theorem DFinsupp.toFinsupp_coe (f : Π₀ _ : ι, M) : ⇑f.toFinsupp = f :=
@@ -268,7 +265,7 @@ def sigmaFinsuppEquivDFinsupp [Zero N] : ((Σ i, η i) →₀ N) ≃ Π₀ i, η
     intro h
     dsimp at hg
     rw [h] at hg
-    simp only [zero_apply, not_true_eq_false] at hg
+    simp at hg
   left_inv f := by ext; simp [split]
   right_inv f := by ext; simp [split]
 

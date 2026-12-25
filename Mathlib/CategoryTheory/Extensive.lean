@@ -14,9 +14,6 @@ public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
 
 import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensive categories
 
@@ -43,8 +40,8 @@ set_option doc.verso.suggestions false
 
 ## References
 
-- https://ncatlab.org/nlab/show/extensive+category
-- {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
+* https://ncatlab.org/nlab/show/extensive+category
+* {cite "CARBONI1993145"}[Carboni et al, Introduction to extensive and distributive categories]
 -/
 
 @[expose] public section

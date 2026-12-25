@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Change of variables of Weierstrass curves
 

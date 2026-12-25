@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 public import Mathlib.Order.Copy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Grothendieck topologies
 
@@ -652,7 +649,7 @@ abbrev multifork {D : Type u₁} [Category.{v₁} D] (S : J.Cover X) (P : Cᵒ�
     (by
       intro I
       dsimp
-      simp only [← P.map_comp, ← op_comp, I.r.w])
+      simp [← P.map_comp, ← op_comp, I.r.w])
 
 /-- The canonical map from `P.obj (op X)` to the multiequalizer associated to a covering sieve,
 assuming such a multiequalizer exists. This will be used in `Sheaf.lean` to provide an equivalent
@@ -664,7 +661,7 @@ noncomputable abbrev toMultiequalizer {D : Type u₁} [Category.{v₁} D] (S : J
     (by
       intro I
       dsimp only [shape, index, Relation.fst, Relation.snd]
-      simp only [← P.map_comp, ← op_comp, I.r.w])
+      simp [← P.map_comp, ← op_comp, I.r.w])
 
 end Cover
 

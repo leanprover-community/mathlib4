@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.WittVector.Identities
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt vectors over a domain
 
@@ -78,7 +75,7 @@ theorem eq_iterate_verschiebung {x : 𝕎 R} {n : ℕ} (h : ∀ i < n, x.coeff i
   induction n with
   | zero => cases x; simp [shift]
   | succ k ih =>
-    dsimp; rw [verschiebung_shift]
+    rw [Function.iterate_succ_apply, verschiebung_shift]
     · exact ih fun i hi => h _ (hi.trans (Nat.lt_succ_self _))
     · exact h
 
@@ -89,7 +86,7 @@ theorem verschiebung_nonzero {x : 𝕎 R} (hx : x ≠ 0) :
     by_contra! hall
     apply hx
     ext i
-    simp only [hall, zero_coeff]
+    simp [hall]
   let n := Nat.find hex
   use n, x.shift n
   refine ⟨Nat.find_spec hex, eq_iterate_verschiebung fun i hi => not_not.mp ?_⟩
