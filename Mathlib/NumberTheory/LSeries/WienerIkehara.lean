@@ -174,7 +174,7 @@ lemma integrableOn_mul_weight_div (hc : 0 < c) :
 lemma antitoneOn_inv_mul_weight_div (hx : 0 < x) :
     AntitoneOn (fun t ↦ x⁻¹ * weight (t / x)) (Ioc 0 n) := by
   intro u hu v hv huv
-  dsimp only
+  beta_reduce
   gcongr
   exact antitoneOn_weight (div_pos hu.1 hx) (div_pos hv.1 hx) (by gcongr)
 
