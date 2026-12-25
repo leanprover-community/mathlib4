@@ -58,8 +58,10 @@ more complicated than necessary. See for example the proof of
 We then specialize these lemmas to various use cases involving intervals, which are frequent
 in analysis. In particular,
 
-* `MeasureTheory.hasDerivWithinAt_integral_Ioi` and `MeasureTheory.hasDerivAt_integral_Ioi`
-  give versions of FTC-1 for an integral over `(x, +∞)` as a function of its lower limit.
+* `MeasureTheory.hasDerivWithinAt_integral_Ioi`, `MeasureTheory.hasStrictDerivAt_integral_Ioi`,
+  `MeasureTheory.hasDerivAt_integral_Ioi`, `MeasureTheory.deriv_integral_Ioi`, and
+  `MeasureTheory.differentiableAt_integral_Ioi` (together with their `Ici`, `Iic`, and `Iio`
+  counterparts) give versions of FTC-1 for tail integrals as functions of their finite endpoints.
 * `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
   `(a, +∞)`, giving the formula `∫ x in (a, +∞), g' x = l - g a` if `g'` is integrable and
   `g` tends to `l` at `+∞`.
@@ -79,7 +81,7 @@ the corresponding versions of integration by parts.
 
 public section
 
-set_option linter.style.longFile 1700
+set_option linter.style.longFile 2200
 
 open MeasureTheory Filter Set TopologicalSpace Topology
 open scoped ENNReal NNReal
@@ -735,37 +737,349 @@ open Real
 
 open scoped Interval
 
+section IoiFTC1
+
+open Asymptotics
+
+variable {E : Type*} {f : ℝ → E} [NormedAddCommGroup E]
+
+/-- If `f` is integrable on `(a, +∞)` and `a < x`, then `f` is integrable on `(y, +∞)` for all `y`
+in a neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhds_Ioi {μ : Measure ℝ} {a x : ℝ}
+    (hf : IntegrableOn f (Ioi a) μ) (hax : a < x) :
+    ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y) μ :=
+  eventually_of_mem (Ioi_mem_nhds hax) fun _ hy ↦ hf.mono_set (Ioi_subset_Ioi hy.le)
+
+/-- If `f` is integrable on `[a, +∞)` and `a < x`, then `f` is integrable on `[y, +∞)` for all `y`
+in a neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhds_Ici {μ : Measure ℝ} {a x : ℝ}
+    (hf : IntegrableOn f (Ici a) μ) (hax : a < x) :
+    ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y) μ :=
+  eventually_of_mem (Ioi_mem_nhds hax) fun _ hy ↦ hf.mono_set (Ici_subset_Ici.2 hy.le)
+
+/-- If `f` is integrable on `(x, +∞)`, then `f` is integrable on `(y, +∞)` for all `y` in a
+right-neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhdsGE_Ioi {μ : Measure ℝ} {x : ℝ}
+    (hf : IntegrableOn f (Ioi x) μ) :
+    ∀ᶠ y in 𝓝[≥] x, IntegrableOn f (Ioi y) μ :=
+  eventually_of_mem self_mem_nhdsWithin fun _ hy ↦ hf.mono_set (Ioi_subset_Ioi hy)
+
+/-- If `f` is integrable on `[x, +∞)`, then `f` is integrable on `[y, +∞)` for all `y` in a
+right-neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhdsGE_Ici {μ : Measure ℝ} {x : ℝ}
+    (hf : IntegrableOn f (Ici x) μ) :
+    ∀ᶠ y in 𝓝[≥] x, IntegrableOn f (Ici y) μ :=
+  eventually_of_mem self_mem_nhdsWithin fun _ hy ↦ hf.mono_set (Ici_subset_Ici.2 hy)
+
+private lemma integrableOn_Ioi_iff_of_intervalIntegrable {x y : ℝ}
+    (hxy : IntervalIntegrable f volume x y) :
+    IntegrableOn f (Ioi y) ↔ IntegrableOn f (Ioi x) := by
+  rcases le_total x y with h | h
+  · rw [← Ioc_union_Ioi_eq_Ioi h, integrableOn_union, and_iff_right hxy.1]
+  · rw [← Ioc_union_Ioi_eq_Ioi h, integrableOn_union, and_iff_right hxy.2]
+
+variable [NormedSpace ℝ E]
+
+private lemma integral_Ioi_sub_linear_isLittleO_of_tendsto_ae_aux [CompleteSpace E]
+    {ι : Type*} {x : ℝ} {c : E} {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ}
+    (hftc : intervalIntegral.FTCFilter x l l') (hf : ∀ᶠ y in l, IntegrableOn f (Ioi y))
+    (hmeas : StronglyMeasurableAtFilter f l') (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c))
+    (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Ioi (v i), f t) - ∫ t in Ioi (u i), f t) - (v i - u i) • (-c))
+      =o[lt] (v - u) := by
+  have := hftc
+  refine ((intervalIntegral.integral_sub_linear_isLittleO_of_tendsto_ae hmeas hlim hu hv).neg_left
+    ).congr' ?_ EventuallyEq.rfl
+  filter_upwards [hu.eventually hf, hv.eventually hf] with i hui hvi
+  rw [← intervalIntegral.integral_Ioi_sub_Ioi' hui hvi]
+  simp [smul_neg, sub_eq_add_neg, add_comm]
+
+section Complete
+
+variable [CompleteSpace E]
+
+/-- *Fundamental theorem of calculus-1* for right tail integrals over `(y, +∞)`, filter version.
+If `(l, l')` is an `intervalIntegral.FTCFilter` pair around `x`, `f` is integrable on `(y, +∞)`
+eventually along `l`, and `f` has a finite limit `c` almost surely along `l'`, then
+`(∫ t in Ioi (v i), f t) - (∫ t in Ioi (u i), f t) = (v i - u i) • (-c) + o(v i - u i)`. -/
+theorem integral_Ioi_sub_linear_isLittleO_of_tendsto_ae {ι : Type*} {x : ℝ} {c : E}
+    {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ} [hftc : intervalIntegral.FTCFilter x l l']
+    (hf : ∀ᶠ y in l, IntegrableOn f (Ioi y))
+    (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c)) (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Ioi (v i), f t) - ∫ t in Ioi (u i), f t) - (v i - u i) • (-c))
+      =o[lt] (v - u) := by
+  by_cases hmem : Ici x ∈ l
+  · have hfx : IntegrableOn f (Ioi x) := hf.filter_mono hftc.pure_le
+    have := hftc.meas_gen
+    have := (measurableSet_Ioi : MeasurableSet (Ioi x)).principal_isMeasurablyGenerated
+    have hftc' : intervalIntegral.FTCFilter x l (l' ⊓ 𝓟 (Ioi x)) :=
+      { tendsto_Ixx := by
+          rw [smallSets_inf, tendsto_inf]
+          refine ⟨TendstoIxxClass.tendsto_Ixx, ?_⟩
+          rw [tendsto_smallSets_iff]
+          intro s hs
+          filter_upwards [prod_mem_prod hmem univ_mem] with p hp t ht
+          exact hs (lt_of_le_of_lt hp.1 ht.1)
+        pure_le := hftc.pure_le
+        le_nhds := inf_le_left.trans hftc.le_nhds }
+    exact integral_Ioi_sub_linear_isLittleO_of_tendsto_ae_aux hftc' hf
+      (AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hfx.aestronglyMeasurable
+        (mem_inf_of_right (mem_principal_self _)))
+      (hlim.mono_left (inf_le_inf_right _ inf_le_left)) hu hv
+  · have hlt : ∃ᶠ y in l, y < x := fun h ↦ hmem (h.mono fun _ ↦ not_lt.1)
+    obtain ⟨a, hax, hfa⟩ := (hlt.and_eventually hf).exists
+    exact integral_Ioi_sub_linear_isLittleO_of_tendsto_ae_aux hftc hf
+      (AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hfa.aestronglyMeasurable
+        (hftc.le_nhds (Ioi_mem_nhds hax))) hlim hu hv
+
+/-- *Fundamental theorem of calculus-1* for right tail integrals over `[y, +∞)`, filter version. -/
+theorem integral_Ici_sub_linear_isLittleO_of_tendsto_ae {ι : Type*} {x : ℝ} {c : E}
+    {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ} [intervalIntegral.FTCFilter x l l']
+    (hf : ∀ᶠ y in l, IntegrableOn f (Ici y))
+    (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c)) (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Ici (v i), f t) - ∫ t in Ici (u i), f t) - (v i - u i) • (-c))
+      =o[lt] (v - u) := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact integral_Ioi_sub_linear_isLittleO_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Ici_iff_integrableOn_Ioi eNorm_ne_top).1) hlim hu hv
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Ioi y, f t` assuming an
+almost-everywhere limit along the inner filter `l`. -/
+theorem hasDerivWithinAt_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ioi y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Ioi y, f t) (-c) s x :=
+  .of_isLittleO <| integral_Ioi_sub_linear_isLittleO_of_tendsto_ae hf hlim
+    (tendsto_const_pure.mono_right intervalIntegral.FTCFilter.pure_le) tendsto_id
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Ioi y, f t`. -/
+theorem hasDerivWithinAt_integral_Ioi {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ioi y))
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) s x :=
+  hasDerivWithinAt_integral_Ioi_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Ioi y, f t`
+assuming an almost-everywhere limit along `l`. -/
+theorem derivWithin_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ioi y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Ioi y, f t) s x = -c :=
+  (hasDerivWithinAt_integral_Ioi_of_tendsto_ae hf hlim).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Ioi y, f t`. -/
+theorem derivWithin_integral_Ioi {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ioi y))
+    (hcont : Tendsto f l (𝓝 (f x)))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Ioi y, f t) s x = -f x :=
+  (hasDerivWithinAt_integral_Ioi hf hcont).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Ici y, f t` assuming an
+almost-everywhere limit along the inner filter `l`. -/
+theorem hasDerivWithinAt_integral_Ici_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ici y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Ici y, f t) (-c) s x := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact hasDerivWithinAt_integral_Ioi_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Ici_iff_integrableOn_Ioi eNorm_ne_top).1) hlim
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Ici y, f t`. -/
+theorem hasDerivWithinAt_integral_Ici {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ici y))
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Ici y, f t) (-f x) s x :=
+  hasDerivWithinAt_integral_Ici_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Ici y, f t`
+assuming an almost-everywhere limit along `l`. -/
+theorem derivWithin_integral_Ici_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ici y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Ici y, f t) s x = -c :=
+  (hasDerivWithinAt_integral_Ici_of_tendsto_ae hf hlim).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Ici y, f t`. -/
+theorem derivWithin_integral_Ici {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ici y))
+    (hcont : Tendsto f l (𝓝 (f x)))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Ici y, f t) s x = -f x :=
+  (hasDerivWithinAt_integral_Ici hf hcont).derivWithin hs
+
+/-- The integral over `(y, +∞)` is strictly differentiable at `x` with derivative `-c` when `f` is
+integrable on `(y, +∞)` near `x` and tends to `c` almost surely at `x`. -/
+theorem hasStrictDerivAt_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-c) x :=
+  .of_isLittleO <| integral_Ioi_sub_linear_isLittleO_of_tendsto_ae hf hlim
+    continuousAt_snd continuousAt_fst
+
+/-- The integral over `(y, +∞)` is strictly differentiable at `x` with derivative `-f x` when `f`
+is integrable on `(y, +∞)` near `x` and continuous at `x`. -/
+theorem hasStrictDerivAt_integral_Ioi {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y))
+    (hcont : ContinuousAt f x) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) x :=
+  hasStrictDerivAt_integral_Ioi_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- The integral over `(y, +∞)` has derivative `-c` at `x` when `f` is integrable on `(y, +∞)` near
+`x` and tends to `c` almost surely at `x`. -/
+theorem hasDerivAt_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-c) x :=
+  (hasStrictDerivAt_integral_Ioi_of_tendsto_ae hf hlim).hasDerivAt
+
+/-- The integral over `(y, +∞)` has derivative `-f x` at `x` when `f` is integrable on `(y, +∞)`
+near `x` and continuous at `x`. -/
+theorem hasDerivAt_integral_Ioi {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y))
+    (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) x :=
+  (hasStrictDerivAt_integral_Ioi hf hcont).hasDerivAt
+
+/-- The derivative of `y ↦ ∫ t in Ioi y, f t` at `x` equals `-c` when `f` is integrable on
+`(y, +∞)` near `x` and tends to `c` almost surely at `x`. -/
+theorem deriv_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    deriv (fun y ↦ ∫ t in Ioi y, f t) x = -c :=
+  (hasDerivAt_integral_Ioi_of_tendsto_ae hf hlim).deriv
+
+/-- The derivative of `y ↦ ∫ t in Ioi y, f t` at `x` equals `-f x` when `f` is integrable on
+`(y, +∞)` near `x` and continuous at `x`. -/
+theorem deriv_integral_Ioi {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ioi y))
+    (hcont : ContinuousAt f x) :
+    deriv (fun y ↦ ∫ t in Ioi y, f t) x = -f x :=
+  (hasDerivAt_integral_Ioi hf hcont).deriv
+
+/-- The integral over `[y, +∞)` is strictly differentiable at `x` with derivative `-c` when `f` is
+integrable on `[y, +∞)` near `x` and tends to `c` almost surely at `x`. -/
+theorem hasStrictDerivAt_integral_Ici_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Ici y, f t) (-c) x := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact hasStrictDerivAt_integral_Ioi_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Ici_iff_integrableOn_Ioi eNorm_ne_top).1) hlim
+
+/-- The integral over `[y, +∞)` is strictly differentiable at `x` with derivative `-f x` when `f`
+is integrable on `[y, +∞)` near `x` and continuous at `x`. -/
+theorem hasStrictDerivAt_integral_Ici {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y))
+    (hcont : ContinuousAt f x) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Ici y, f t) (-f x) x :=
+  hasStrictDerivAt_integral_Ici_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- The integral over `[y, +∞)` has derivative `-c` at `x` when `f` is integrable on `[y, +∞)` near
+`x` and tends to `c` almost surely at `x`. -/
+theorem hasDerivAt_integral_Ici_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasDerivAt (fun y ↦ ∫ t in Ici y, f t) (-c) x :=
+  (hasStrictDerivAt_integral_Ici_of_tendsto_ae hf hlim).hasDerivAt
+
+/-- The integral over `[y, +∞)` has derivative `-f x` at `x` when `f` is integrable on `[y, +∞)`
+near `x` and continuous at `x`. -/
+theorem hasDerivAt_integral_Ici {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y))
+    (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Ici y, f t) (-f x) x :=
+  (hasStrictDerivAt_integral_Ici hf hcont).hasDerivAt
+
+/-- The derivative of `y ↦ ∫ t in Ici y, f t` at `x` equals `-c` when `f` is integrable on
+`[y, +∞)` near `x` and tends to `c` almost surely at `x`. -/
+theorem deriv_integral_Ici_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    deriv (fun y ↦ ∫ t in Ici y, f t) x = -c :=
+  (hasDerivAt_integral_Ici_of_tendsto_ae hf hlim).deriv
+
+/-- The derivative of `y ↦ ∫ t in Ici y, f t` at `x` equals `-f x` when `f` is integrable on
+`[y, +∞)` near `x` and continuous at `x`. -/
+theorem deriv_integral_Ici {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Ici y))
+    (hcont : ContinuousAt f x) :
+    deriv (fun y ↦ ∫ t in Ici y, f t) x = -f x :=
+  (hasDerivAt_integral_Ici hf hcont).deriv
+
+end Complete
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Ioi y, f t` without
+assuming `[CompleteSpace E]` or integrability on `(x, +∞)`. -/
+theorem differentiableWithinAt_integral_Ioi_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ}
+    {l : Filter ℝ} [intervalIntegral.FTCFilter x (𝓝[s] x) l]
+    (hmeas : StronglyMeasurableAtFilter f l) (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Ioi y, f t) s x := by
+  by_cases hE : CompleteSpace E; swap
+  · simpa [integral_of_not_completeSpace hE] using differentiableWithinAt_const (0 : E)
+  have := intervalIntegral.FTCFilter.meas_gen (𝓝[s] x)
+  have hint : ∀ᶠ y in 𝓝[s] x, IntervalIntegrable f volume x y :=
+    hlim.eventually_intervalIntegrable_ae hmeas
+      (intervalIntegral.FTCFilter.finiteAt_inner (𝓝[s] x))
+      (tendsto_const_pure.mono_right intervalIntegral.FTCFilter.pure_le) tendsto_id
+  by_cases hx : IntegrableOn f (Ioi x)
+  · have hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Ioi y) :=
+      hint.mono fun _ hxy ↦ (integrableOn_Ioi_iff_of_intervalIntegrable hxy).2 hx
+    exact (hasDerivWithinAt_integral_Ioi_of_tendsto_ae hf hlim).differentiableWithinAt
+  · refine (differentiableWithinAt_const (0 : E)).congr_of_eventuallyEq ?_ (integral_undef hx)
+    exact hint.mono fun _ hxy ↦
+      integral_undef fun hy ↦ hx ((integrableOn_Ioi_iff_of_intervalIntegrable hxy).1 hy)
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Ioi y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Ioi {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hmeas : StronglyMeasurableAtFilter f l)
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Ioi y, f t) s x :=
+  differentiableWithinAt_integral_Ioi_of_tendsto_ae hmeas (hcont.mono_left inf_le_left)
+
+/-- Differentiability of `y ↦ ∫ t in Ioi y, f t` at `x` without `[CompleteSpace E]` or
+integrability assumptions. -/
+theorem differentiableAt_integral_Ioi {x : ℝ} (hmeas : StronglyMeasurableAtFilter f (𝓝 x))
+    (hcont : ContinuousAt f x) :
+    DifferentiableAt ℝ (fun y ↦ ∫ t in Ioi y, f t) x :=
+  differentiableWithinAt_univ.1 <| differentiableWithinAt_integral_Ioi (s := univ) hmeas hcont
+
+/-- For any continuous function `f : ℝ → E`, the right tail integral `y ↦ ∫ t in Ioi y, f t` is
+globally differentiable without completeness or integrability assumptions. -/
+theorem _root_.Continuous.differentiable_integral_Ioi (hcont : Continuous f) :
+    Differentiable ℝ (fun y ↦ ∫ t in Ioi y, f t) := fun _ ↦
+  differentiableAt_integral_Ioi hcont.aestronglyMeasurable.stronglyMeasurableAtFilter
+    hcont.continuousAt
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Ici y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Ici_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ}
+    {l : Filter ℝ} [intervalIntegral.FTCFilter x (𝓝[s] x) l]
+    (hmeas : StronglyMeasurableAtFilter f l) (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Ici y, f t) s x := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact differentiableWithinAt_integral_Ioi_of_tendsto_ae hmeas hlim
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Ici y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Ici {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hmeas : StronglyMeasurableAtFilter f l)
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Ici y, f t) s x :=
+  differentiableWithinAt_integral_Ici_of_tendsto_ae hmeas (hcont.mono_left inf_le_left)
+
+/-- Differentiability of `y ↦ ∫ t in Ici y, f t` at `x` without `[CompleteSpace E]` or
+integrability assumptions. -/
+theorem differentiableAt_integral_Ici {x : ℝ} (hmeas : StronglyMeasurableAtFilter f (𝓝 x))
+    (hcont : ContinuousAt f x) :
+    DifferentiableAt ℝ (fun y ↦ ∫ t in Ici y, f t) x := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact differentiableAt_integral_Ioi hmeas hcont
+
+/-- For any continuous function `f : ℝ → E`, the right tail integral `y ↦ ∫ t in Ici y, f t` is
+globally differentiable without completeness or integrability assumptions. -/
+theorem _root_.Continuous.differentiable_integral_Ici (hcont : Continuous f) :
+    Differentiable ℝ (fun y ↦ ∫ t in Ici y, f t) := by
+  simp_rw [integral_Ici_eq_integral_Ioi]
+  exact hcont.differentiable_integral_Ioi
+
+end IoiFTC1
+
 section IoiFTC
 
 variable {E : Type*} {f f' : ℝ → E} {g g' : ℝ → ℝ} {a l : ℝ} {m : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-
-/-- The integral over `(x, +∞)` as a function of its lower limit has right derivative `-f x`
-when `f` is integrable on `(x, +∞)` and right-continuous at `x`. -/
-theorem hasDerivWithinAt_integral_Ioi [CompleteSpace E] {x : ℝ} (hf : IntegrableOn f (Ioi x))
-    (hcont : ContinuousWithinAt f (Ici x) x) :
-    HasDerivWithinAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) (Ici x) x := by
-  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
-    (self_mem_nhdsWithin (s := Ioi x) (a := x))
-  refine ((intervalIntegral.integral_hasDerivWithinAt_left (b := x)
-    IntervalIntegrable.refl hm (hcont.mono Ioi_subset_Ici_self)).add_const
-      (∫ t in Ioi x, f t)).congr_of_mem ?_ self_mem_Ici
-  intro y hy
-  exact eq_add_of_sub_eq
-    (intervalIntegral.integral_Ioi_sub_Ioi' (hf.mono_set (Ioi_subset_Ioi hy)) hf)
-
-/-- The integral over `(x, +∞)` as a function of its lower limit has derivative `-f x`
-when `f` is continuous at `x` and integrable on `(a, +∞)` for some `a < x`. -/
-theorem hasDerivAt_integral_Ioi [CompleteSpace E] {x : ℝ} (hax : a < x)
-    (hf : IntegrableOn f (Ioi a)) (hcont : ContinuousAt f x) :
-    HasDerivAt (fun y ↦ ∫ t in Ioi y, f t) (-f x) x := by
-  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
-    (Ioi_mem_nhds hax)
-  refine ((intervalIntegral.integral_hasDerivAt_left (b := x) IntervalIntegrable.refl
-    hm hcont).add_const (∫ t in Ioi x, f t)).congr_of_eventuallyEq ?_
-  filter_upwards [Ioi_mem_nhds hax] with y hy
-  exact eq_add_of_sub_eq (intervalIntegral.integral_Ioi_sub_Ioi'
-    (hf.mono_set (Ioi_subset_Ioi hy.le)) (hf.mono_set (Ioi_subset_Ioi hax.le)))
 
 /-- If the derivative of a function defined on the real line is integrable close to `+∞`, then
 the function has a limit at `+∞`. -/
@@ -982,36 +1296,348 @@ theorem integral_Ioi_of_hasDerivAt_of_nonpos' (hderiv : ∀ x ∈ Ici a, HasDeri
 
 end IoiFTC
 
+section IicFTC1
+
+open Asymptotics
+
+variable {E : Type*} {f : ℝ → E} [NormedAddCommGroup E]
+
+/-- If `f` is integrable on `(-∞, a]` and `x < a`, then `f` is integrable on `(-∞, y]` for all `y`
+in a neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhds_Iic {μ : Measure ℝ} {a x : ℝ}
+    (hf : IntegrableOn f (Iic a) μ) (hxa : x < a) :
+    ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y) μ :=
+  eventually_of_mem (Iio_mem_nhds hxa) fun _ hy ↦ hf.mono_set (Iic_subset_Iic.2 hy.le)
+
+/-- If `f` is integrable on `(-∞, a)` and `x < a`, then `f` is integrable on `(-∞, y)` for all `y`
+in a neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhds_Iio {μ : Measure ℝ} {a x : ℝ}
+    (hf : IntegrableOn f (Iio a) μ) (hxa : x < a) :
+    ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y) μ :=
+  eventually_of_mem (Iio_mem_nhds hxa) fun _ hy ↦ hf.mono_set (Iio_subset_Iio hy.le)
+
+/-- If `f` is integrable on `(-∞, x]`, then `f` is integrable on `(-∞, y]` for all `y` in a
+left-neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhdsLE_Iic {μ : Measure ℝ} {x : ℝ}
+    (hf : IntegrableOn f (Iic x) μ) :
+    ∀ᶠ y in 𝓝[≤] x, IntegrableOn f (Iic y) μ :=
+  eventually_of_mem self_mem_nhdsWithin fun _ hy ↦ hf.mono_set (Iic_subset_Iic.2 hy)
+
+/-- If `f` is integrable on `(-∞, x)`, then `f` is integrable on `(-∞, y)` for all `y` in a
+left-neighborhood of `x`. -/
+theorem IntegrableOn.eventually_nhdsLE_Iio {μ : Measure ℝ} {x : ℝ}
+    (hf : IntegrableOn f (Iio x) μ) :
+    ∀ᶠ y in 𝓝[≤] x, IntegrableOn f (Iio y) μ :=
+  eventually_of_mem self_mem_nhdsWithin fun _ hy ↦ hf.mono_set (Iio_subset_Iio hy)
+
+private lemma integrableOn_Iic_iff_of_intervalIntegrable {x y : ℝ}
+    (hxy : IntervalIntegrable f volume x y) :
+    IntegrableOn f (Iic y) ↔ IntegrableOn f (Iic x) := by
+  rcases le_total x y with h | h
+  · rw [← Iic_union_Ioc_eq_Iic h, integrableOn_union, and_iff_left hxy.1]
+  · rw [← Iic_union_Ioc_eq_Iic h, integrableOn_union, and_iff_left hxy.2]
+
+variable [NormedSpace ℝ E]
+
+private lemma integral_Iic_sub_linear_isLittleO_of_tendsto_ae_aux [CompleteSpace E]
+    {ι : Type*} {x : ℝ} {c : E} {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ}
+    (hftc : intervalIntegral.FTCFilter x l l') (hf : ∀ᶠ y in l, IntegrableOn f (Iic y))
+    (hmeas : StronglyMeasurableAtFilter f l') (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c))
+    (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Iic (v i), f t) - ∫ t in Iic (u i), f t) - (v i - u i) • c)
+      =o[lt] (v - u) := by
+  have := hftc
+  refine (intervalIntegral.integral_sub_linear_isLittleO_of_tendsto_ae hmeas hlim hu hv).congr'
+    ?_ EventuallyEq.rfl
+  filter_upwards [hu.eventually hf, hv.eventually hf] with i hui hvi
+  rw [intervalIntegral.integral_Iic_sub_Iic hui hvi]
+
+section Complete
+
+variable [CompleteSpace E]
+
+/-- *Fundamental theorem of calculus-1* for left tail integrals over `(-∞, y]`, filter version.
+If `(l, l')` is an `intervalIntegral.FTCFilter` pair around `x`, `f` is integrable on `(-∞, y]`
+eventually along `l`, and `f` has a finite limit `c` almost surely along `l'`, then
+`(∫ t in Iic (v i), f t) - (∫ t in Iic (u i), f t) = (v i - u i) • c + o(v i - u i)`. -/
+theorem integral_Iic_sub_linear_isLittleO_of_tendsto_ae {ι : Type*} {x : ℝ} {c : E}
+    {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ} [hftc : intervalIntegral.FTCFilter x l l']
+    (hf : ∀ᶠ y in l, IntegrableOn f (Iic y))
+    (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c)) (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Iic (v i), f t) - ∫ t in Iic (u i), f t) - (v i - u i) • c)
+      =o[lt] (v - u) := by
+  by_cases hmem : Iic x ∈ l
+  · have hfx : IntegrableOn f (Iic x) := hf.filter_mono hftc.pure_le
+    have := hftc.meas_gen
+    have := (measurableSet_Iic : MeasurableSet (Iic x)).principal_isMeasurablyGenerated
+    have hftc' : intervalIntegral.FTCFilter x l (l' ⊓ 𝓟 (Iic x)) :=
+      { tendsto_Ixx := by
+          rw [smallSets_inf, tendsto_inf]
+          refine ⟨TendstoIxxClass.tendsto_Ixx, ?_⟩
+          rw [tendsto_smallSets_iff]
+          intro s hs
+          filter_upwards [prod_mem_prod univ_mem hmem] with p hp t ht
+          exact hs (ht.2.trans hp.2)
+        pure_le := hftc.pure_le
+        le_nhds := inf_le_left.trans hftc.le_nhds }
+    exact integral_Iic_sub_linear_isLittleO_of_tendsto_ae_aux hftc' hf
+      (AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hfx.aestronglyMeasurable
+        (mem_inf_of_right (mem_principal_self _)))
+      (hlim.mono_left (inf_le_inf_right _ inf_le_left)) hu hv
+  · have hgt : ∃ᶠ y in l, x < y := fun h ↦ hmem (h.mono fun _ ↦ not_lt.1)
+    obtain ⟨a, hxa, hfa⟩ := (hgt.and_eventually hf).exists
+    exact integral_Iic_sub_linear_isLittleO_of_tendsto_ae_aux hftc hf
+      (AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hfa.aestronglyMeasurable
+        (hftc.le_nhds (Iic_mem_nhds hxa))) hlim hu hv
+
+/-- *Fundamental theorem of calculus-1* for left tail integrals over `(-∞, y)`, filter version. -/
+theorem integral_Iio_sub_linear_isLittleO_of_tendsto_ae {ι : Type*} {x : ℝ} {c : E}
+    {l l' : Filter ℝ} {lt : Filter ι} {u v : ι → ℝ} [intervalIntegral.FTCFilter x l l']
+    (hf : ∀ᶠ y in l, IntegrableOn f (Iio y))
+    (hlim : Tendsto f (l' ⊓ ae volume) (𝓝 c)) (hu : Tendsto u lt l) (hv : Tendsto v lt l) :
+    (fun i ↦ ((∫ t in Iio (v i), f t) - ∫ t in Iio (u i), f t) - (v i - u i) • c)
+      =o[lt] (v - u) := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact integral_Iic_sub_linear_isLittleO_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Iic_iff_integrableOn_Iio eNorm_ne_top).2) hlim hu hv
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Iic y, f t` assuming an
+almost-everywhere limit along the inner filter `l`. -/
+theorem hasDerivWithinAt_integral_Iic_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iic y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Iic y, f t) c s x :=
+  .of_isLittleO <| integral_Iic_sub_linear_isLittleO_of_tendsto_ae hf hlim
+    (tendsto_const_pure.mono_right intervalIntegral.FTCFilter.pure_le) tendsto_id
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Iic y, f t`. -/
+theorem hasDerivWithinAt_integral_Iic {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iic y))
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Iic y, f t) (f x) s x :=
+  hasDerivWithinAt_integral_Iic_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Iic y, f t`
+assuming an almost-everywhere limit along `l`. -/
+theorem derivWithin_integral_Iic_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iic y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Iic y, f t) s x = c :=
+  (hasDerivWithinAt_integral_Iic_of_tendsto_ae hf hlim).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Iic y, f t`. -/
+theorem derivWithin_integral_Iic {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iic y))
+    (hcont : Tendsto f l (𝓝 (f x)))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Iic y, f t) s x = f x :=
+  (hasDerivWithinAt_integral_Iic hf hcont).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Iio y, f t` assuming an
+almost-everywhere limit along the inner filter `l`. -/
+theorem hasDerivWithinAt_integral_Iio_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iio y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Iio y, f t) c s x := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact hasDerivWithinAt_integral_Iic_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Iic_iff_integrableOn_Iio eNorm_ne_top).2) hlim
+
+/-- Unified `intervalIntegral.FTCFilter` version of FTC-1 for `y ↦ ∫ t in Iio y, f t`. -/
+theorem hasDerivWithinAt_integral_Iio {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iio y))
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    HasDerivWithinAt (fun y ↦ ∫ t in Iio y, f t) (f x) s x :=
+  hasDerivWithinAt_integral_Iio_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Iio y, f t`
+assuming an almost-everywhere limit along `l`. -/
+theorem derivWithin_integral_Iio_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iio y))
+    (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Iio y, f t) s x = c :=
+  (hasDerivWithinAt_integral_Iio_of_tendsto_ae hf hlim).derivWithin hs
+
+/-- Unified `intervalIntegral.FTCFilter` formula for `derivWithin` of `y ↦ ∫ t in Iio y, f t`. -/
+theorem derivWithin_integral_Iio {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iio y))
+    (hcont : Tendsto f l (𝓝 (f x)))
+    (hs : UniqueDiffWithinAt ℝ s x := by uniqueDiffWithinAt_Ici_Iic_univ) :
+    derivWithin (fun y ↦ ∫ t in Iio y, f t) s x = f x :=
+  (hasDerivWithinAt_integral_Iio hf hcont).derivWithin hs
+
+/-- The integral over `(-∞, y]` is strictly differentiable at `x` with derivative `c` when `f` is
+integrable on `(-∞, y]` near `x` and tends to `c` almost surely at `x`. -/
+theorem hasStrictDerivAt_integral_Iic_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Iic y, f t) c x :=
+  .of_isLittleO <| integral_Iic_sub_linear_isLittleO_of_tendsto_ae hf hlim
+    continuousAt_snd continuousAt_fst
+
+/-- The integral over `(-∞, y]` is strictly differentiable at `x` with derivative `f x` when `f`
+is integrable on `(-∞, y]` near `x` and continuous at `x`. -/
+theorem hasStrictDerivAt_integral_Iic {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y))
+    (hcont : ContinuousAt f x) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Iic y, f t) (f x) x :=
+  hasStrictDerivAt_integral_Iic_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- The integral over `(-∞, y]` has derivative `c` at `x` when `f` is integrable on `(-∞, y]` near
+`x` and tends to `c` almost surely at `x`. -/
+theorem hasDerivAt_integral_Iic_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasDerivAt (fun y ↦ ∫ t in Iic y, f t) c x :=
+  (hasStrictDerivAt_integral_Iic_of_tendsto_ae hf hlim).hasDerivAt
+
+/-- The integral over `(-∞, y]` has derivative `f x` at `x` when `f` is integrable on `(-∞, y]`
+near `x` and continuous at `x`. -/
+theorem hasDerivAt_integral_Iic {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y))
+    (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Iic y, f t) (f x) x :=
+  (hasStrictDerivAt_integral_Iic hf hcont).hasDerivAt
+
+/-- The derivative of `y ↦ ∫ t in Iic y, f t` at `x` equals `c` when `f` is integrable on
+`(-∞, y]` near `x` and tends to `c` almost surely at `x`. -/
+theorem deriv_integral_Iic_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    deriv (fun y ↦ ∫ t in Iic y, f t) x = c :=
+  (hasDerivAt_integral_Iic_of_tendsto_ae hf hlim).deriv
+
+/-- The derivative of `y ↦ ∫ t in Iic y, f t` at `x` equals `f x` when `f` is integrable on
+`(-∞, y]` near `x` and continuous at `x`. -/
+theorem deriv_integral_Iic {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iic y))
+    (hcont : ContinuousAt f x) :
+    deriv (fun y ↦ ∫ t in Iic y, f t) x = f x :=
+  (hasDerivAt_integral_Iic hf hcont).deriv
+
+/-- The integral over `(-∞, y)` is strictly differentiable at `x` with derivative `c` when `f` is
+integrable on `(-∞, y)` near `x` and tends to `c` almost surely at `x`. -/
+theorem hasStrictDerivAt_integral_Iio_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Iio y, f t) c x := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact hasStrictDerivAt_integral_Iic_of_tendsto_ae
+    (hf.mono fun _ ↦ (integrableOn_Iic_iff_integrableOn_Iio eNorm_ne_top).2) hlim
+
+/-- The integral over `(-∞, y)` is strictly differentiable at `x` with derivative `f x` when `f`
+is integrable on `(-∞, y)` near `x` and continuous at `x`. -/
+theorem hasStrictDerivAt_integral_Iio {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y))
+    (hcont : ContinuousAt f x) :
+    HasStrictDerivAt (fun y ↦ ∫ t in Iio y, f t) (f x) x :=
+  hasStrictDerivAt_integral_Iio_of_tendsto_ae hf (hcont.mono_left inf_le_left)
+
+/-- The integral over `(-∞, y)` has derivative `c` at `x` when `f` is integrable on `(-∞, y)` near
+`x` and tends to `c` almost surely at `x`. -/
+theorem hasDerivAt_integral_Iio_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    HasDerivAt (fun y ↦ ∫ t in Iio y, f t) c x :=
+  (hasStrictDerivAt_integral_Iio_of_tendsto_ae hf hlim).hasDerivAt
+
+/-- The integral over `(-∞, y)` has derivative `f x` at `x` when `f` is integrable on `(-∞, y)`
+near `x` and continuous at `x`. -/
+theorem hasDerivAt_integral_Iio {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y))
+    (hcont : ContinuousAt f x) :
+    HasDerivAt (fun y ↦ ∫ t in Iio y, f t) (f x) x :=
+  (hasStrictDerivAt_integral_Iio hf hcont).hasDerivAt
+
+/-- The derivative of `y ↦ ∫ t in Iio y, f t` at `x` equals `c` when `f` is integrable on
+`(-∞, y)` near `x` and tends to `c` almost surely at `x`. -/
+theorem deriv_integral_Iio_of_tendsto_ae {x : ℝ} {c : E}
+    (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y)) (hlim : Tendsto f (𝓝 x ⊓ ae volume) (𝓝 c)) :
+    deriv (fun y ↦ ∫ t in Iio y, f t) x = c :=
+  (hasDerivAt_integral_Iio_of_tendsto_ae hf hlim).deriv
+
+/-- The derivative of `y ↦ ∫ t in Iio y, f t` at `x` equals `f x` when `f` is integrable on
+`(-∞, y)` near `x` and continuous at `x`. -/
+theorem deriv_integral_Iio {x : ℝ} (hf : ∀ᶠ y in 𝓝 x, IntegrableOn f (Iio y))
+    (hcont : ContinuousAt f x) :
+    deriv (fun y ↦ ∫ t in Iio y, f t) x = f x :=
+  (hasDerivAt_integral_Iio hf hcont).deriv
+
+end Complete
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Iic y, f t` without
+assuming `[CompleteSpace E]` or integrability on `(-∞, x]`. -/
+theorem differentiableWithinAt_integral_Iic_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ}
+    {l : Filter ℝ} [intervalIntegral.FTCFilter x (𝓝[s] x) l]
+    (hmeas : StronglyMeasurableAtFilter f l) (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Iic y, f t) s x := by
+  by_cases hE : CompleteSpace E; swap
+  · simpa [integral_of_not_completeSpace hE] using differentiableWithinAt_const (0 : E)
+  have := intervalIntegral.FTCFilter.meas_gen (𝓝[s] x)
+  have hint : ∀ᶠ y in 𝓝[s] x, IntervalIntegrable f volume x y :=
+    hlim.eventually_intervalIntegrable_ae hmeas
+      (intervalIntegral.FTCFilter.finiteAt_inner (𝓝[s] x))
+      (tendsto_const_pure.mono_right intervalIntegral.FTCFilter.pure_le) tendsto_id
+  by_cases hx : IntegrableOn f (Iic x)
+  · have hf : ∀ᶠ y in 𝓝[s] x, IntegrableOn f (Iic y) :=
+      hint.mono fun _ hxy ↦ (integrableOn_Iic_iff_of_intervalIntegrable hxy).2 hx
+    exact (hasDerivWithinAt_integral_Iic_of_tendsto_ae hf hlim).differentiableWithinAt
+  · refine (differentiableWithinAt_const (0 : E)).congr_of_eventuallyEq ?_ (integral_undef hx)
+    exact hint.mono fun _ hxy ↦
+      integral_undef fun hy ↦ hx ((integrableOn_Iic_iff_of_intervalIntegrable hxy).1 hy)
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Iic y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Iic {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hmeas : StronglyMeasurableAtFilter f l)
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Iic y, f t) s x :=
+  differentiableWithinAt_integral_Iic_of_tendsto_ae hmeas (hcont.mono_left inf_le_left)
+
+/-- Differentiability of `y ↦ ∫ t in Iic y, f t` at `x` without `[CompleteSpace E]` or
+integrability assumptions. -/
+theorem differentiableAt_integral_Iic {x : ℝ} (hmeas : StronglyMeasurableAtFilter f (𝓝 x))
+    (hcont : ContinuousAt f x) :
+    DifferentiableAt ℝ (fun y ↦ ∫ t in Iic y, f t) x :=
+  differentiableWithinAt_univ.1 <| differentiableWithinAt_integral_Iic (s := univ) hmeas hcont
+
+/-- For any continuous function `f : ℝ → E`, the left tail integral `y ↦ ∫ t in Iic y, f t` is
+globally differentiable without completeness or integrability assumptions. -/
+theorem _root_.Continuous.differentiable_integral_Iic (hcont : Continuous f) :
+    Differentiable ℝ (fun y ↦ ∫ t in Iic y, f t) := fun _ ↦
+  differentiableAt_integral_Iic hcont.aestronglyMeasurable.stronglyMeasurableAtFilter
+    hcont.continuousAt
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Iio y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Iio_of_tendsto_ae {x : ℝ} {c : E} {s : Set ℝ}
+    {l : Filter ℝ} [intervalIntegral.FTCFilter x (𝓝[s] x) l]
+    (hmeas : StronglyMeasurableAtFilter f l) (hlim : Tendsto f (l ⊓ ae volume) (𝓝 c)) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Iio y, f t) s x := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact differentiableWithinAt_integral_Iic_of_tendsto_ae hmeas hlim
+
+/-- Unified `intervalIntegral.FTCFilter` differentiability of `y ↦ ∫ t in Iio y, f t` without
+assuming `[CompleteSpace E]` or integrability. -/
+theorem differentiableWithinAt_integral_Iio {x : ℝ} {s : Set ℝ} {l : Filter ℝ}
+    [intervalIntegral.FTCFilter x (𝓝[s] x) l] (hmeas : StronglyMeasurableAtFilter f l)
+    (hcont : Tendsto f l (𝓝 (f x))) :
+    DifferentiableWithinAt ℝ (fun y ↦ ∫ t in Iio y, f t) s x :=
+  differentiableWithinAt_integral_Iio_of_tendsto_ae hmeas (hcont.mono_left inf_le_left)
+
+/-- Differentiability of `y ↦ ∫ t in Iio y, f t` at `x` without `[CompleteSpace E]` or
+integrability assumptions. -/
+theorem differentiableAt_integral_Iio {x : ℝ} (hmeas : StronglyMeasurableAtFilter f (𝓝 x))
+    (hcont : ContinuousAt f x) :
+    DifferentiableAt ℝ (fun y ↦ ∫ t in Iio y, f t) x := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact differentiableAt_integral_Iic hmeas hcont
+
+/-- For any continuous function `f : ℝ → E`, the left tail integral `y ↦ ∫ t in Iio y, f t` is
+globally differentiable without completeness or integrability assumptions. -/
+theorem _root_.Continuous.differentiable_integral_Iio (hcont : Continuous f) :
+    Differentiable ℝ (fun y ↦ ∫ t in Iio y, f t) := by
+  simp_rw [← integral_Iic_eq_integral_Iio]
+  exact hcont.differentiable_integral_Iic
+
+end IicFTC1
+
 section IicFTC
 
 variable {E : Type*} {f f' : ℝ → E} {a : ℝ} {m : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-
-/-- The integral over `(-∞, x]` as a function of its upper limit has left derivative `f x`
-when `f` is integrable on `(-∞, x]` and left-continuous at `x`. -/
-theorem hasDerivWithinAt_integral_Iic [CompleteSpace E] {x : ℝ} (hf : IntegrableOn f (Iic x))
-    (hcont : ContinuousWithinAt f (Iic x) x) :
-    HasDerivWithinAt (fun y ↦ ∫ t in Iic y, f t) (f x) (Iic x) x := by
-  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
-    (self_mem_nhdsWithin (s := Iic x) (a := x))
-  refine ((intervalIntegral.integral_hasDerivWithinAt_right (a := x)
-    IntervalIntegrable.refl hm hcont).add_const (∫ t in Iic x, f t)).congr_of_mem ?_ self_mem_Iic
-  intro y hy
-  exact eq_add_of_sub_eq
-    (intervalIntegral.integral_Iic_sub_Iic hf (hf.mono_set (Iic_subset_Iic.mpr hy)))
-
-/-- The integral over `(-∞, x]` as a function of its upper limit has derivative `f x`
-when `f` is continuous at `x` and integrable on `(-∞, a]` for some `x < a`. -/
-theorem hasDerivAt_integral_Iic [CompleteSpace E] {x : ℝ} (hxa : x < a)
-    (hf : IntegrableOn f (Iic a)) (hcont : ContinuousAt f x) :
-    HasDerivAt (fun y ↦ ∫ t in Iic y, f t) (f x) x := by
-  have hm := AEStronglyMeasurable.stronglyMeasurableAtFilter_of_mem hf.aestronglyMeasurable
-    (Iic_mem_nhds hxa)
-  refine ((intervalIntegral.integral_hasDerivAt_right (a := x) IntervalIntegrable.refl
-    hm hcont).add_const (∫ t in Iic x, f t)).congr_of_eventuallyEq ?_
-  filter_upwards [Iic_mem_nhds hxa] with y hy
-  exact eq_add_of_sub_eq (intervalIntegral.integral_Iic_sub_Iic
-    (hf.mono_set (Iic_subset_Iic.mpr hxa.le)) (hf.mono_set (Iic_subset_Iic.mpr hy)))
 
 /-- If the derivative of a function defined on the real line is integrable close to `-∞`, then
 the function has a limit at `-∞`. -/
