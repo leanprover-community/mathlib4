@@ -89,8 +89,6 @@ lemma coequifibered_normalizationDiagramMap :
     U.property.isLocalization_basicOpen _
   have : IsLocalization.Away ((algebraMap ↑Γ(Y, U.val) ↑Γ(X, f ⁻¹ᵁ U.val)) r)
       Γ(X, f ⁻¹ᵁ Y.basicOpen r) := by
-    let : Algebra Γ(X, f ⁻¹ᵁ U.val) Γ(X, X.basicOpen (f.app _ r)) :=
-      (X.presheaf.map (homOfLE (X.basicOpen_le _)).op).hom.toAlgebra
     dsimp +instances [inst]
     rw! (castMode := .all) [f.preimage_basicOpen r]
     exact isLocalization_basicOpen_of_qcqs (f.isCompact_preimage U.property.isCompact)
@@ -407,7 +405,6 @@ lemma toNormalization_normalizationDesc (H : f = f₁ ≫ f₂) :
     f.toNormalization ≫ f.normalizationDesc f₁ f₂ H = f₁ := by
   refine Scheme.Cover.hom_ext (X.openCoverOfIsOpenCover _
     (.comap (iSup_affineOpens_eq_top Y) f.base.hom)) _ _ fun U ↦ ?_
-  let := (f.app U.val).hom.toAlgebra
   refine (Scheme.Hom.ι_toNormalization_assoc ..).trans ?_
   dsimp [normalizationOpenCover, normalizationDesc]
   simp only [colimit.ι_desc, ← Spec.map_comp_assoc]

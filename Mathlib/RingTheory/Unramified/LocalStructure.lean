@@ -114,7 +114,6 @@ private theorem exists_hasStandardEtaleSurjectionOn_of_exists_adjoin_singleton_e
     ⟨Q, ‹_›, ‹_›⟩).val).symm⟩
   have : Q'.LiesOver P := .trans _ Q _
   let := Localization.AtPrime.algebraOfLiesOver Q Q'
-  let := Localization.AtPrime.algebraOfLiesOver P Q'
   have : IsUnramifiedAt P.ResidueField Q' := .residueField P Q _ (Q'.over_def Q)
   have : Function.Surjective (aeval (R := P.ResidueField) ((1 : P.ResidueField) ⊗ₜ[R] x)) := by
     rw [← AlgHom.range_eq_top, ← adjoin_singleton_eq_range_aeval]

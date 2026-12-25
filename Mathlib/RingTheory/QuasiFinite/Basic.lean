@@ -198,7 +198,6 @@ omit [Algebra S T] in
 lemma of_surjective_algHom [QuasiFinite R S] (f : S →ₐ[R] T) (hf : Function.Surjective f) :
     QuasiFinite R T :=
   let := f.toAlgebra
-  let := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite S T := .of_surjective (Algebra.linearMap _ _) hf
   trans R S T
 
@@ -327,9 +326,6 @@ lemma of_isIntegral_of_finiteType [Algebra.IsIntegral R S] [Algebra.FiniteType R
   let f : Localization.Away sA →+* T := IsLocalization.Away.lift sA (g := algebraMap _ _)
     (IsLocalization.Away.algebraMap_isUnit s)
   let := f.toAlgebra
-  let : Algebra A (Localization.Away sA) := OreLocalization.instAlgebra
-  let : SMul A (Localization.Away sA) := Algebra.toSMul
-  let : MulAction A (Localization.Away sA) := Algebra.toModule.toDistribMulAction.toMulAction
   have : IsScalarTower R A (Localization.Away sA) := OreLocalization.instIsScalarTower
   have : IsScalarTower A (Localization.Away sA) T :=
     .of_algebraMap_eq (by simp [f, RingHom.algebraMap_toAlgebra, A])
