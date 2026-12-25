@@ -173,7 +173,7 @@ theorem isMulRightInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [Measura
   rw [map_map hf (measurable_mul_const _)]
   congr 2
   ext y
-  simp only [comp_apply, map_mul]
+  simp
 
 end MeasurableMul
 

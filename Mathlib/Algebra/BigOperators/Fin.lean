@@ -161,7 +161,7 @@ theorem prod_univ_add {a b : ℕ} (f : Fin (a + b) → M) :
   rw [Fintype.prod_equiv finSumFinEquiv.symm f fun i => f (finSumFinEquiv.toFun i)]
   · apply Fintype.prod_sum_type
   · intro x
-    simp only [Equiv.toFun_as_coe, Equiv.apply_symm_apply]
+    simp
 
 @[to_additive]
 theorem prod_trunc {a b : ℕ} (f : Fin (a + b) → M) (hf : ∀ j : Fin b, f (natAdd a j) = 1) :
@@ -456,7 +456,7 @@ theorem prod_prod_eq_prod_triangle_mul (f : Fin (n + 1) → Fin n → M) :
     apply Finset.prod_comm'
     simp
   _ = ∏ i : Fin n, ∏ j ≥ i, (f i.castSucc j * f j.succ i) := by
-    simp only [Finset.prod_mul_distrib]
+    simp [Finset.prod_mul_distrib]
 
 end CommMonoid
 

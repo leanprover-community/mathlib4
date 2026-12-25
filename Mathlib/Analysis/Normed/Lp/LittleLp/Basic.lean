@@ -138,7 +138,7 @@ theorem eq_zero_iff_coeFn_eq_zero {f : lp E p} : f = 0 ↔ ⇑f = 0 := by
 @[simp]
 theorem norm_neg ⦃f : lp E p⦄ : ‖-f‖ = ‖f‖ := by
   rcases p.trichotomy with (rfl | rfl | hp)
-  · simp only [norm_eq_card_dsupport, neg_apply, ne_eq, neg_eq_zero]
+  · simp [norm_eq_card_dsupport]
   · cases isEmpty_or_nonempty α
     · simp only [lp.eq_zero' f, neg_zero, norm_zero]
     apply (lp.isLUB_norm (-f)).unique

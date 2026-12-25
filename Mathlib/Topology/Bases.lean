@@ -647,7 +647,7 @@ theorem isTopologicalBasis_pi {ι : Type*} {X : ι → Type*} [∀ i, Topologica
 theorem isTopologicalBasis_singletons (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
     IsTopologicalBasis { s | ∃ x : X, (s : Set X) = {x} } :=
   isTopologicalBasis_of_isOpen_of_nhds (fun _ _ => isOpen_discrete _) fun x _ hx _ =>
-    ⟨{x}, ⟨x, rfl⟩, mem_singleton x, singleton_subset_iff.2 hx⟩
+    ⟨{x}, ⟨x, rfl⟩, mem_singleton_self x, singleton_subset_iff.2 hx⟩
 
 theorem isTopologicalBasis_subtype
     {X : Type*} [TopologicalSpace X] {B : Set (Set X)}

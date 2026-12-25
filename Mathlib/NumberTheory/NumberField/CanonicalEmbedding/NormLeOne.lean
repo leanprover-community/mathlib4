@@ -217,8 +217,8 @@ noncomputable def expMapSingle (w : InfinitePlace K) : OpenPartialHomeomorph ℝ
   open_target := isOpen_Ioi
   map_source' _ _ := Real.exp_pos _
   map_target' _ _ := trivial
-  left_inv' _ _ := by simp only [Real.log_exp, mul_inv_cancel_left₀ mult_coe_ne_zero]
-  right_inv' _ h := by simp only [inv_mul_cancel_left₀ mult_coe_ne_zero, Real.exp_log h]
+  left_inv' _ _ := by simp
+  right_inv' _ h := by simp [Real.exp_log h]
   continuousOn_toFun := (continuousOn_const.mul continuousOn_id).rexp
   continuousOn_invFun := continuousOn_const.mul (Real.continuousOn_log.mono (by simp))
 

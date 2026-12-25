@@ -637,7 +637,7 @@ theorem hausdorffMeasure_zero_singleton (x : X) : μH[0] ({x} : Set X) = 1 := by
       rfl
     simp only [ENNReal.rpow_zero, le_iInf_iff]
     intro t hst _
-    rcases mem_iUnion.1 (hst (mem_singleton x)) with ⟨m, hm⟩
+    rcases mem_iUnion.1 (hst (mem_singleton_self x)) with ⟨m, hm⟩
     grw [← le_tsum _ m]
     have A : (t m).Nonempty := ⟨x, hm⟩
     simp [A]
