@@ -310,13 +310,10 @@ theorem incidenceSet_eq_image_neighborSet (G' : Subgraph G) (v : V) :
   | mk a b =>
     simp only [Subgraph.incidenceSet, Subgraph.mem_edgeSet, Set.mem_ofPred_eq, Sym2.mem_iff,
       Set.mem_image, Subgraph.mem_neighborSet, Sym2.eq_iff]
-    constructor
-    · rintro ⟨hab, rfl | rfl⟩
-      · exact ⟨b, hab, Or.inl ⟨rfl, rfl⟩⟩
-      · exact ⟨a, hab.symm, Or.inr ⟨rfl, rfl⟩⟩
-    · rintro ⟨w, hvw, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
-      · exact ⟨hvw, Or.inl rfl⟩
-      · exact ⟨hvw.symm, Or.inr rfl⟩
+    refine ⟨?_, by rintro ⟨w, hvw, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩; exacts [⟨hvw, .inl rfl⟩,
+      ⟨hvw.symm, .inr rfl⟩]⟩
+    rintro ⟨hab, rfl | rfl⟩
+    exacts [⟨b, hab, .inl ⟨rfl, rfl⟩⟩, ⟨a, hab.symm, .inr ⟨rfl, rfl⟩⟩]
 
 /-- Give a vertex as an element of the subgraph's vertex type. -/
 abbrev vert (G' : Subgraph G) (v : V) (h : v ∈ G'.verts) : G'.verts := ⟨v, h⟩
@@ -1417,13 +1414,9 @@ theorem edgeSet_deleteVerts (G' : Subgraph G) (s : Set V) :
   induction e using Sym2.ind with
   | mk a b =>
     simp only [Subgraph.mem_edgeSet, Subgraph.deleteVerts_adj, Set.mem_ofPred_eq, Sym2.mem_iff]
-    constructor
-    · rintro ⟨_, ha, _, hb, hab⟩
-      refine ⟨hab, ?_⟩
-      rintro x (rfl | rfl) <;> assumption
-    · rintro ⟨hab, hnot⟩
-      exact ⟨G'.edge_vert hab, hnot a (Or.inl rfl),
-        G'.edge_vert hab.symm, hnot b (Or.inr rfl), hab⟩
+    refine ⟨fun ⟨_, ha, _, hb, hab⟩ ↦ ⟨hab, fun x hx ↦ hx.elim (· ▸ ha) (· ▸ hb)⟩, ?_⟩
+    rintro ⟨hab, hnot⟩
+    exact ⟨G'.edge_vert hab, hnot a (.inl rfl), G'.edge_vert hab.symm, hnot b (.inr rfl), hab⟩
 
 /-- The number of neighbors of `v` equals the degree of `v`. -/
 theorem degree_eq_ncard_neighborSet (G' : Subgraph G) (v : V) [Fintype (G'.neighborSet v)] :
