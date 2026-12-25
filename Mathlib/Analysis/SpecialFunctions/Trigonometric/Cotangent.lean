@@ -161,7 +161,7 @@ lemma logDeriv_sin_div_eq_cot (hz : x ∈ ℂ_ℤ) :
   have : (fun t ↦ (Complex.sin (π * t) / (π * t))) = fun z ↦
     (Complex.sin ∘ fun t ↦ π * t) z / (π * z) := by simp
   rw [this, logDeriv_fun_div _ (by apply sin_pi_mul_ne_zero hz) ?_
-    (DifferentiableAt.comp _ (Complex.differentiableAt_sin) (by fun_prop)) (by fun_prop),
+    (DifferentiableAt.comp _ Complex.differentiableAt_sin (by fun_prop)) (by fun_prop),
     logDeriv_comp Complex.differentiableAt_sin (by fun_prop), Complex.logDeriv_sin,
     deriv_const_mul_id, logDeriv_const_mul, logDeriv_id']
   · ring

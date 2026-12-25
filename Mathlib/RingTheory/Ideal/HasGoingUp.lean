@@ -71,7 +71,7 @@ lemma exists_ltSeries_of_hasGoingUp [Algebra.HasGoingUp R S]
     ∃ L : LTSeries (PrimeSpectrum S),
       L.length = l.length ∧
       L.head = (⟨P, inferInstance⟩ : PrimeSpectrum S) ∧
-      List.map (PrimeSpectrum.comap (algebraMap R S)) (L.toList) = l.toList := by
+      List.map (PrimeSpectrum.comap (algebraMap R S)) L.toList = l.toList := by
   induction l using RelSeries.inductionOn generalizing P with
   | singleton q =>
     refine ⟨RelSeries.singleton _ ⟨P, inferInstance⟩, rfl, rfl, ?_⟩

@@ -391,7 +391,7 @@ variable [UniformContinuousConstSMul R₂ F]
 def completion : UniformSpace.Completion E →ₛₗᵢ[σ₁₂] UniformSpace.Completion F where
   __ := f.toContinuousLinearMap.completion
   norm_map' e := Completion.induction_on e
-      (isClosed_eq (f.toContinuousLinearMap.completion.continuous.norm) continuous_norm) <| by
+      (isClosed_eq f.toContinuousLinearMap.completion.continuous.norm continuous_norm) <| by
     simp [UniformSpace.Completion.norm_coe]
 
 theorem completion_apply_coe (x : E) : f.completion x = f x :=

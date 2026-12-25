@@ -194,7 +194,7 @@ lemma pushouts_ofLE_le_largerSubobject (A : Subobject X) :
   · refine (MorphismProperty.arrow_mk_iso_iff _ ?_).1
       (exists_larger_subobject hG A hA).choose_spec.choose_spec
     exact Arrow.isoMk (Iso.refl _)
-      (Subobject.isoOfEq _ _ ((by simp [largerSubobject, dite_eq_right hA])))
+      (Subobject.isoOfEq _ _ (by simp [largerSubobject, dite_eq_right hA]))
 
 variable [IsGrothendieckAbelian.{w} C]
 
