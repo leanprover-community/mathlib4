@@ -223,7 +223,7 @@ theorem polar_smul {s : Set E} {c : 𝕜} (hc : c ≠ 0) : B.polar (c • s) = c
 
 theorem inv_smul_mem_polar_iff {s : Set E} {y : F} {c : 𝕜} (hc : c ≠ 0) :
     c⁻¹ • y ∈ B.polar s ↔ ∀ x ∈ s, ‖B x y‖ ≤ ‖c‖ := by
-  simp [polar_mem_iff, norm_inv, inv_mul_le_iff₀ (norm_pos_iff.mpr hc)]
+  simp [polar_mem_iff, inv_mul_le_iff₀ (norm_pos_iff.mpr hc)]
 
 end NontriviallyNormedField
 

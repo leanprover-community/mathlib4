@@ -376,7 +376,7 @@ theorem mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and
         hx.norm_le, max_self]
     · grw [(he.1.1.isStarOrtho_iff_mul_eq_zero hx.isSelfAdjoint).mpr this |>.norm_sub, he.1.2,
         hx.norm_le, max_self]
-    simp [← one_div, smul_add, smul_sub, ← two_smul ℝ, smul_smul, mul_one_div_cancel]
+    simp [← one_div, smul_sub, ← two_smul ℝ, smul_smul, mul_one_div_cancel]
   · refine inter_extremePoints_subset_extremePoints_of_subset inter_subset_right
       ⟨⟨he.1, ?_⟩, by simpa using unitary_subset_extremePoints_unitClosedBall _ he.2⟩
     nontriviality A

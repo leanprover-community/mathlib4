@@ -91,7 +91,7 @@ lemma trim_add {ν : Measure α} (hm : m ≤ m0) : (μ + ν).trim hm = μ.trim h
 lemma trim_sum {ι : Type*} (hm : m ≤ m0) (μ : ι → Measure α) :
     (Measure.sum μ).trim hm = Measure.sum fun i ↦ (μ i).trim hm := by
   refine @Measure.ext _ m _ _ fun s hs ↦ ?_
-  simp [Measure.sum_apply, trim_measurableSet_eq, hs, hm _ hs]
+  simp [trim_measurableSet_eq, hs, hm _ hs]
 
 lemma trim_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     (hm : m ≤ m0) (c : R) : (c • μ).trim hm = c • μ.trim hm :=

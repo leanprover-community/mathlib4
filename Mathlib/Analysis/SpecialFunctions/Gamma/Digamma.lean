@@ -392,7 +392,7 @@ theorem hasSum_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
   · ext N
     have : digamma (x + N + (1 - x)) = harmonic N - eulerMascheroniConstant := by
       convert digamma_nat_add_one N using 2; ring
-    simp [harmonic, Finset.sum_sub_distrib, digamma_apply_add_nat hx, this]
+    simp [harmonic, digamma_apply_add_nat hx, this]
     ring
   · simp
 

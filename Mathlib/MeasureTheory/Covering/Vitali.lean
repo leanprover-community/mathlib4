@@ -294,7 +294,7 @@ theorem exists_disjoint_covering_ae
       grw [iUnion₂_subset huBU]
       exact (U.finite n).ne
     obtain ⟨w, hw⟩ : ∃ w : Finset u, ∑' a : {a // a ∉ w}, μ (B a) < (n : ℝ≥0∞)⁻¹ / n :=
-      (ENNReal.tendsto_tsum_compl_atTop_zero I).eventually_lt_const (by simp [ENNReal.div_pos_iff])
+      (ENNReal.tendsto_tsum_compl_atTop_zero I).eventually_lt_const (by simp)
         |>.exists
     set G := F ∪ (↑) '' (w : Set u)
     have hGfin : G.Finite := hFfin.union ((w.finite_toSet).image _)

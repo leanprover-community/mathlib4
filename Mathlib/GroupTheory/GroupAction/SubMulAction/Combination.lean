@@ -184,7 +184,7 @@ theorem mulActionHomCompl_mulActionHomCompl :
     (mulActionHomCompl G α hm) = .id G := by
   ext s a
   change a ∈ (mulActionHomCompl G α _).comp (mulActionHomCompl G α hm) s ↔ a ∈ s
-  simp [MulActionHom.comp_apply, mem_mulActionHomCompl]
+  simp [mem_mulActionHomCompl]
 
 @[deprecated (since := "2026-12-21")]
 alias mulActionHom_compl_mulActionHom_compl := mulActionHomCompl_mulActionHomCompl

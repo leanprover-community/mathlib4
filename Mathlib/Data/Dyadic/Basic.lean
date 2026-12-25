@@ -219,13 +219,13 @@ theorem add_shiftRight_nat : (x + y) >>> m = x >>> m + y >>> m :=
   add_shiftRight_int x y m
 
 theorem sub_shiftLeft_int : (x - y) <<< a = x <<< a - y <<< a := by
-  simp [sub_eq_add_neg, add_shiftLeft_int, neg_shiftLeft]
+  simp [sub_eq_add_neg, add_shiftLeft_int]
 
 theorem sub_shiftLeft_nat : (x - y) <<< m = x <<< m - y <<< m :=
   sub_shiftLeft_int x y m
 
 theorem sub_shiftRight_int : (x - y) >>> a = x >>> a - y >>> a := by
-  simp [sub_eq_add_neg, add_shiftRight_int, neg_shiftRight]
+  simp [sub_eq_add_neg, add_shiftRight_int]
 
 theorem sub_shiftRight_nat : (x - y) >>> m = x >>> m - y >>> m :=
   sub_shiftRight_int x y m

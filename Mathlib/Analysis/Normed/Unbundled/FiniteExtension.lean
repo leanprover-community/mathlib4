@@ -76,7 +76,7 @@ protected theorem norm_neg (x : L) : B.norm (-x) = B.norm x := by
 
 /-- For any `K`-basis of `L`, and any `x : L`, we have `0 ≤ B.norm x`. -/
 protected theorem norm_nonneg (x : L) : 0 ≤ B.norm x := by
-  simp [norm, le_sup'_iff]
+  simp [norm]
 
 variable {B}
 

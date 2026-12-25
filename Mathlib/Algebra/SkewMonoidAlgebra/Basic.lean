@@ -887,7 +887,7 @@ variable [Mul G] [SMulZeroClass G k]
 theorem coeff_mul [DecidableEq G] (f g : SkewMonoidAlgebra k G) (x : G) :
     (f * g).coeff x = f.coeff.sum fun a₁ b₁ ↦ g.coeff.sum fun a₂ b₂ ↦
       if a₁ * a₂ = x then b₁ * a₁ • b₂ else 0 := by
-  simp [mul_def, coeff_finsuppSum, Finsupp.single_apply, eq_comm]
+  simp [mul_def, Finsupp.single_apply, eq_comm]
 
 theorem coeff_mul_antidiagonal_of_finset (f g : SkewMonoidAlgebra k G) (x : G)
     (s : Finset (G × G)) (hs : ∀ {p : G × G}, p ∈ s ↔ p.1 * p.2 = x) :

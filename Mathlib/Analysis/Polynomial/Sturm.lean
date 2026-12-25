@@ -80,7 +80,7 @@ private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {a 
     have hsign {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
         2 * (if sign x = sign y then 0 else 1 : ℤ) = 1 - sign (x * y) := by
       rcases hx.lt_or_gt with hx | hx <;> rcases hy.lt_or_gt with hy | hy <;>
-        simp [sign_mul, sign_neg, sign_pos, hx, hy]
+        simp [sign_mul, hx, hy]
     have ha := hsign hpa hqa
     have hb := hsign hpb hqb
     simp only [map_cons, eval_mul] at ih' hinv ⊢
@@ -214,7 +214,7 @@ theorem tarskiQueryOn_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (q :
   have h := tarskiQueryOn_Ioi_eq_sturmSignVariations_sub (p := p.comp (-X)) (q := (-q).comp (-X))
     (a := -b) (by simpa using hb)
   have hd : derivative (p.comp (-X)) * (-q).comp (-X) = (derivative p * q).comp (-X) := by
-    simp [derivative_comp, mul_comp]
+    simp [derivative_comp]
   have hT : tarskiQueryOn p (-q) (Iio b) = -tarskiQueryOn p q (Iio b) := by
     simp [tarskiQueryOn, Left.sign_neg]
   rw [hd, tarskiQueryOn_comp_neg_X_Ioi, hT, neg_eq_iff_eq_neg, neg_sub, sturmSignVariations,

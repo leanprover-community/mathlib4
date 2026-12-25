@@ -599,7 +599,7 @@ noncomputable def ofInjectiveRange (f : α → γ) (g : β → γ) (h₁ : Injec
     (h : range f = range g) :
     (ofInjectiveRange f g h₁ h₂ h).symm = ofInjectiveRange g f h₂ h₁ h.symm := by
   ext
-  simp [ofInjectiveRange, ← Equiv.cast_symm, Equiv.cast_apply]
+  simp [ofInjectiveRange, ← Equiv.cast_symm]
 
 @[simp] lemma ofInjectiveRange_self {f : α → γ} (h : Injective f) :
     ofInjectiveRange f f h h rfl = Equiv.refl _ := by
