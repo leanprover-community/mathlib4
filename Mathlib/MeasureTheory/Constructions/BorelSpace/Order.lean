@@ -589,7 +589,7 @@ theorem ext_of_Ioc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
 closed-open intervals. -/
 theorem ext_of_Ico {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
     [SecondCountableTopology X] [ConditionallyCompleteLinearOrder X] [OrderTopology X]
-    [BorelSpace X] [NoMaxOrder X] (μ ν : Measure X) [IsFiniteMeasureOnCompacts μ]
+    [BorelSpace X] [NoMaxOrder X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a < b → μ (Ico a b) = ν (Ico a b)) : μ = ν :=
   μ.ext_of_Ico' ν (fun _ _ _ => measure_Ico_lt_top.ne) h
 
@@ -597,7 +597,7 @@ theorem ext_of_Ico {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
 open-closed intervals. -/
 theorem ext_of_Ioc {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
     [SecondCountableTopology X] [ConditionallyCompleteLinearOrder X] [OrderTopology X]
-    [BorelSpace X] [NoMinOrder X] (μ ν : Measure X) [IsFiniteMeasureOnCompacts μ]
+    [BorelSpace X] [NoMinOrder X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) : μ = ν :=
   μ.ext_of_Ioc' ν (fun _ _ _ => measure_Ioc_lt_top.ne) h
 
@@ -653,7 +653,7 @@ theorem ext_of_Icc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
 closed intervals. -/
 theorem ext_of_Icc {X : Type*} [TopologicalSpace X] {_m : MeasurableSpace X}
     [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [CompactIccSpace X]
-    [BorelSpace X] (μ ν : Measure X) [IsFiniteMeasureOnCompacts μ]
+    [BorelSpace X] (μ ν : Measure X) [IsLocallyFiniteMeasure μ]
     (h : ∀ ⦃a b⦄, a ≤ b → μ (Icc a b) = ν (Icc a b)) : μ = ν :=
   μ.ext_of_Icc' ν (fun _ _ _ => measure_Icc_lt_top.ne) h
 
