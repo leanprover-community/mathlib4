@@ -248,7 +248,7 @@ lemma gaussNorm_of_c_eq_zero (vNonneg : ∀ a, v a ≥ 0) (f : MvPowerSeries σ 
 lemma gaussNorm_map {S : Type*} [Semiring S] (w : S → ℝ) (φ : R →+* S)
     (hφ : ∀ a, w (φ a) = v a) (f : MvPowerSeries σ R) :
     gaussNorm w c (map φ f) = gaussNorm v c f := by
-  simp only [gaussNorm, coeff_map, hφ]
+  simp [gaussNorm, hφ]
 
 end Semiring
 

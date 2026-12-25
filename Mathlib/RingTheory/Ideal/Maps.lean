@@ -668,7 +668,7 @@ protected theorem map_mul {R} [Semiring R]
 def mapHom : Ideal R →+* Ideal S where
   toFun := map f
   map_mul' := Ideal.map_mul f
-  map_one' := by simp only [one_eq_top, Ideal.map_top f]
+  map_one' := by simp [Ideal.map_top f]
   map_add' I J := by simp [Ideal.map_sup]
   map_zero' := Ideal.map_bot
 

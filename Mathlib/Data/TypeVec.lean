@@ -453,7 +453,7 @@ end
 theorem prod_fst_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.fst i (prod.mk i a b) = a := by
   induction i with
-  | fz => simp only [prod.fst, prod.mk]
+  | fz => simp [prod.fst, prod.mk]
   | fs _ i_ih => apply i_ih
 
 @[simp]

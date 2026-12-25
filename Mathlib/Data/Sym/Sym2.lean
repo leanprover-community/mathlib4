@@ -1016,7 +1016,7 @@ lemma lift_smul_lift {α R N} [SMul R N] (f : { f : α → α → R // ∀ a₁ 
     lift f • lift g = lift ⟨f.val • g.val, fun _ _ => by
       rw [Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', f.prop, g.prop]⟩ := by
   ext ⟨i, j⟩
-  simp only [Pi.smul_apply', lift_mk]
+  simp
 
 /--
 Multiplication as a function from `Sym2`.
