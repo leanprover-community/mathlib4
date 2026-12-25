@@ -139,7 +139,7 @@ end
 variable (L) (R)
 
 /-- The functor sending an object `X` in the comma category to `X.left`. -/
-@[to_dual (reorder := L R) (attr := implicit_reducible, simps)
+@[to_dual (reorder := L R) (attr := implicit_reducible, cat_nfs)
 /-- The functor sending an object `X` in the comma category to `X.right`. -/]
 def fst : Comma L R ⥤ A where
   obj X := X.left
@@ -149,7 +149,7 @@ def fst : Comma L R ⥤ A where
 natural transformation between the functors `fst ⋙ L` and `snd ⋙ R` from the comma category
 to `T`, where the components are given by the morphism that constitutes an object of the comma
 category. -/
-@[simps, to_dual self]
+@[cat_nfs, to_dual self]
 def natTrans : fst L R ⋙ L ⟶ snd L R ⋙ R where app X := X.hom
 
 @[simp]
@@ -172,7 +172,7 @@ variable {L R} {X Y : Comma L R} (e : X ⟶ Y)
 instance [IsIso e] : IsIso e.left :=
   (Comma.fst L R).map_isIso e
 
-@[to_dual (attr := simp, push ←)]
+@[to_dual (attr := cat_nf, push ←)]
 lemma inv_left [IsIso e] : (inv e).left = inv e.left := by
   apply IsIso.eq_inv_of_hom_inv_id
   rw [← Comma.comp_left, IsIso.hom_inv_id, id_left]
@@ -188,14 +188,14 @@ section
 variable {L₁ L₂ L₃ : A ⥤ T} {R₁ R₂ R₃ : B ⥤ T}
 
 /-- Extract the isomorphism between the left objects from an isomorphism in the comma category. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := cat_nfs!)
 /-- Extract the isomorphism between the right objects from an isomorphism in the comma category. -/]
 def leftIso {X Y : Comma L₁ R₁} (α : X ≅ Y) : X.left ≅ Y.left := (fst L₁ R₁).mapIso α
 
 /-- Construct an isomorphism in the comma category given isomorphisms of the objects whose forward
 directions give a commutative square.
 -/
-@[to_dual none, simps (attr := to_dual none)]
+@[to_dual none, cat_nfs (attr := to_dual none)]
 def isoMk {X Y : Comma L₁ R₁} (l : X.left ≅ Y.left) (r : X.right ≅ Y.right)
     (h : L₁.map l.hom ≫ Y.hom = X.hom ≫ R₁.map r.hom := by cat_disch) : X ≅ Y where
   hom :=
