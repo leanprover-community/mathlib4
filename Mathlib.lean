@@ -432,6 +432,7 @@ public import Mathlib.Algebra.Group.IsCommutative
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Algebra.Group.ModEq
 public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Algebra.Group.Nat.AddChar
 public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Group.Nat.Even
 public import Mathlib.Algebra.Group.Nat.Hom

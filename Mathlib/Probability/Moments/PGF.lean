@@ -5,6 +5,7 @@ Authors: Moe Tabei
 -/
 module
 
+public import Mathlib.Algebra.Group.Nat.AddChar
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Probability.Moments.Basic
@@ -96,6 +97,17 @@ lemma zTransform_map {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {μ : Measure Ω
     zTransform X (μ.map Y) χ = zTransform (X ∘ Y) μ χ :=
   integral_map hY hX
 
+lemma norm_zTransform_le_one [IsProbabilityMeasure μ] (hχ : ∀ x, ‖χ x‖ ≤ 1) :
+    ‖zTransform X μ χ‖ ≤ 1 :=
+  (norm_integral_le_of_norm_le_const (.of_forall fun ω ↦ hχ (X ω))).trans_eq (by simp)
+
+lemma zTransform_nonneg {χ : AddChar M ℝ} (hχ : ∀ x, 0 ≤ χ x) : 0 ≤ zTransform X μ χ :=
+  integral_nonneg fun ω ↦ hχ (X ω)
+
+lemma zTransform_mono {χ ψ : AddChar M ℝ} (hχ : ∀ x, 0 ≤ χ x) (hχψ : ∀ x, χ x ≤ ψ x)
+    (hψ : Integrable (fun ω ↦ ψ (X ω)) μ) : zTransform X μ χ ≤ zTransform X μ ψ :=
+  integral_mono_of_nonneg (.of_forall fun ω ↦ hχ (X ω)) hψ (.of_forall fun ω ↦ hχψ (X ω))
+
 variable [MeasurableSpace M]
 
 lemma zTransform_id_map (hX : AEMeasurable X μ) (hχ : AEStronglyMeasurable χ (μ.map X)) :
@@ -108,6 +120,33 @@ lemma zTransform_congr_identDistrib {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {
     zTransform X μ χ = zTransform Y μ' χ := by
   rw [← zTransform_id_map h.aemeasurable_fst hχ,
     ← zTransform_id_map h.aemeasurable_snd (h.map_eq ▸ hχ), h.map_eq]
+
+section Countable
+
+variable [Countable M] [MeasurableSingletonClass M]
+
+/-- For `X` valued in a countable monoid, the Z-transform is the sum of the values of the character
+weighted by the point masses of `X`. -/
+lemma hasSum_zTransform (hX : AEMeasurable X μ)
+    (hχ : Integrable (fun ω ↦ χ (X ω)) μ) :
+    HasSum (fun x ↦ μ.real (X ⁻¹' {x}) • χ x) (zTransform X μ χ) := by
+  have hχ' : AEStronglyMeasurable χ (μ.map X) := by fun_prop
+  have h_int : Integrable χ (μ.map X) := (integrable_map_measure hχ' hX).mpr hχ
+  rw [zTransform, ← integral_map hX hχ']
+  rw [← Measure.sum_smul_dirac (μ.map X)] at h_int ⊢
+  refine (hasSum_integral_measure h_int).congr_fun fun x ↦ ?_
+  rw [integral_smul_measure, integral_dirac, Measure.real,
+    Measure.map_apply_of_aemeasurable hX (measurableSet_singleton x)]
+
+/-- For `X` valued in a countable monoid, the Z-transform is the sum of the values of the character
+weighted by the point masses of `X`. Both sides are `0` when the series does not converge. -/
+lemma zTransform_eq_tsum [IsFiniteMeasure μ] (hX : AEMeasurable X μ) :
+    zTransform X μ χ = ∑' x, μ.real (X ⁻¹' {x}) • χ x := by
+  rw [zTransform, ← integral_map hX (by fun_prop)]
+  rw [← Measure.sum_smul_dirac (μ.map X), integral_sum_dirac (fun _ ↦ measure_ne_top _ _)]
+  simp [Measure.real, Measure.map_apply_of_aemeasurable hX]
+
+end Countable
 
 /-- The Z-transform of a sum of independent variables is the product of the Z-transforms. -/
 @[to_fun zTransform_fun_add]
@@ -141,13 +180,13 @@ variable {X : Ω → ℕ} {t s : ℝ}
 /-- Probability generating function of an `ℕ`-valued random variable `X`: the function
 `t ↦ μ[t ^ X]`. This is the Z-transform of `X` at the character `n ↦ t ^ n` of `ℕ`. -/
 abbrev pgf (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : ℝ :=
-  zTransform X μ ⟨(t ^ ·), pow_zero t, pow_add t⟩
+  zTransform X μ (.natPow t)
 
 /-- Multivariate probability generating function of a random variable `X` valued in `ι → ℕ`: the
 function `t ↦ μ[∏ i, t i ^ X i]`. This is the Z-transform of `X` at the character
 `n ↦ ∏ i, t i ^ n i` of `ι → ℕ`. -/
 abbrev mPGF {ι : Type*} [Fintype ι] (X : Ω → ι → ℕ) (μ : Measure Ω) (t : ι → ℝ) : ℝ :=
-  zTransform X μ ⟨fun n ↦ ∏ i, t i ^ n i, by simp, by simp [pow_add, prod_mul_distrib]⟩
+  zTransform X μ (.piNatPow t)
 
 lemma pgf_eq_integral : pgf X μ t = μ[fun ω ↦ t ^ X ω] := rfl
 
@@ -167,7 +206,7 @@ lemma pgf_const [IsProbabilityMeasure μ] (c : ℕ) : pgf (Function.const _ c) �
   zTransform_const c
 
 lemma pgf_nonneg (ht : 0 ≤ t) : 0 ≤ pgf X μ t :=
-  integral_nonneg fun _ ↦ pow_nonneg ht _
+  zTransform_nonneg fun _ ↦ pow_nonneg ht _
 
 /-- The value at `0` of the generating function is the mass of `{X = 0}`. -/
 lemma pgf_zero (hX : AEMeasurable X μ) : pgf X μ 0 = μ.real (X ⁻¹' {0}) := by
@@ -189,31 +228,28 @@ lemma pgf_exp_eq_mgf (s : ℝ) : pgf X μ (exp s) = mgf (fun ω ↦ (X ω : ℝ)
 measure: the generating function of an `ℕ`-valued variable is well-defined on `[-1, 1]`. -/
 lemma integrable_pow_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) :
     Integrable (fun ω ↦ t ^ X ω) μ := by
-  apply Integrable.mono' (integrable_const 1) (by fun_prop)
+  apply (integrable_const 1).mono' (by fun_prop)
   filter_upwards with ω
   rw [Real.norm_eq_abs, abs_pow]
   exact pow_le_one₀ (abs_nonneg t) ht
 
+@[gcongr]
 lemma pgf_mono_of_integrable (ht : 0 ≤ t) (hts : t ≤ s)
-    (hs : Integrable (fun ω ↦ s ^ X ω) μ) : pgf X μ t ≤ pgf X μ s := by
-  refine integral_mono_of_nonneg ?_ hs ?_
-  · filter_upwards with ω using pow_nonneg ht _
-  · filter_upwards with ω using pow_le_pow_left₀ ht hts _
+    (hs : Integrable (fun ω ↦ s ^ X ω) μ) : pgf X μ t ≤ pgf X μ s :=
+  zTransform_mono (fun _ ↦ pow_nonneg ht _) (fun _ ↦ pow_le_pow_left₀ ht hts _) hs
 
 /-- The generating function is monotone on `[0, 1]`. -/
+@[gcongr]
 lemma pgf_mono [IsFiniteMeasure μ] (hX : AEMeasurable X μ)
     (ht : 0 ≤ t) (hts : t ≤ s) (hs : s ≤ 1) : pgf X μ t ≤ pgf X μ s := by
   apply pgf_mono_of_integrable ht hts
   apply integrable_pow_pgf hX
   rwa [abs_of_nonneg (ht.trans hts)]
 
-lemma abs_pgf_le_one [IsProbabilityMeasure μ] (ht : |t| ≤ 1) :
-    |pgf X μ t| ≤ 1 := by
-  rw [pgf_eq_integral, ← Real.norm_eq_abs]
-  refine (norm_integral_le_of_norm_le_const (C := 1) ?_).trans_eq (by simp)
-  filter_upwards with ω
-  rw [Real.norm_eq_abs, abs_pow]
-  exact pow_le_one₀ (abs_nonneg t) ht
+lemma abs_pgf_le_one [IsProbabilityMeasure μ] (ht : |t| ≤ 1) : |pgf X μ t| ≤ 1 := by
+  rw [← Real.norm_eq_abs]
+  refine norm_zTransform_le_one fun n ↦ ?_
+  simpa using pow_le_one₀ (abs_nonneg t) ht
 
 @[bound]
 lemma pgf_le_one [IsProbabilityMeasure μ] (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
@@ -223,23 +259,15 @@ lemma pgf_le_one [IsProbabilityMeasure μ] (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
 /-- Power-series form of the generating function: the point masses of `X` are the
 coefficients of the series summing to `pgf X μ t`. -/
 lemma hasSum_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) :
-    HasSum (fun n ↦ μ.real (X ⁻¹' {n}) * t ^ n) (pgf X μ t) := by
-  have h_int : Integrable (fun n : ℕ ↦ t ^ n) (μ.map X) :=
-    integrable_pow_pgf aemeasurable_id ht
-  rw [pgf_eq_integral, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
-  rw [← Measure.sum_smul_dirac (μ.map X)] at h_int ⊢
-  refine (hasSum_integral_measure h_int).congr_fun fun n ↦ ?_
-  rw [integral_smul_measure, integral_dirac, smul_eq_mul,
-    Measure.real, Measure.map_apply_of_aemeasurable hX (measurableSet_singleton n)]
+    HasSum (fun n ↦ μ.real (X ⁻¹' {n}) * t ^ n) (pgf X μ t) :=
+  hasSum_zTransform hX (integrable_pow_pgf hX ht)
 
 /-- Power-series form of the generating function:
 `pgf X μ t = ∑' n, μ.real (X ⁻¹' {n}) * t ^ n`. Both sides are `0` when the series does not
 converge. -/
 lemma pgf_eq_tsum [IsFiniteMeasure μ] (hX : AEMeasurable X μ) :
-    pgf X μ t = ∑' n, μ.real (X ⁻¹' {n}) * t ^ n := by
-  rw [pgf_eq_integral, ← integral_map hX Measurable.of_discrete.aestronglyMeasurable]
-  rw [← Measure.sum_smul_dirac (μ.map X), integral_sum_dirac (fun _ ↦ measure_ne_top _ _)]
-  simp [Measure.real, Measure.map_apply_of_aemeasurable hX]
+    pgf X μ t = ∑' n, μ.real (X ⁻¹' {n}) * t ^ n :=
+  zTransform_eq_tsum hX
 
 lemma summable_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) (ht : |t| ≤ 1) :
     Summable fun n ↦ μ.real (X ⁻¹' {n}) * t ^ n :=
@@ -267,6 +295,7 @@ lemma hasFPowerSeriesOnBall_pgf [IsFiniteMeasure μ] (hX : AEMeasurable X μ) :
 /-- **The probability generating function determines the law.** If the generating functions
 of two `ℕ`-valued random variables with respect to finite measures agree at points accumulating
 at `0`, then the two distributions agree. -/
+-- TODO: Prove from a general result about `zTransform`. See Hewitt and Zuckerman.
 theorem map_eq_of_pgf_frequently_eq {Ω' : Type*} {m' : MeasurableSpace Ω'} {ν : Measure Ω'}
     {Y : Ω' → ℕ} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y ν)
