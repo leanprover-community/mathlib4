@@ -63,12 +63,9 @@ lemma LinearMap.toMatrix₂_map_toLinearEquiv {R M : Type*} [CommRing R] [StarRi
     (P : Matrix n n R) (hP : IsUnit P.det) :
     toMatrix₂ (b.map (P.toLinearEquiv b hP)) (b.map (P.toLinearEquiv b hP)) B =
       P.conjTranspose * toMatrix₂ b b B * P := by
-  have hc (j : n) : b.repr (b.map (P.toLinearEquiv b hP) j) = fun i ↦ P i j := by
-    ext i
-    simp [Matrix.toLinearEquiv, Matrix.toLin_self, Finsupp.single_apply]
-  ext i j
-  rw [toMatrix₂_apply, apply_eq_star_dotProduct_toMatrix₂_mulVec b, hc, hc, Matrix.mul_assoc]
-  rfl
+  ext
+  simp [Matrix.mul_apply, Finset.sum_mul, Finset.mul_sum, mul_assoc,
+    starRingEnd_apply, mul_rotate' (P _ _)]
 
 variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [Module R M]
   {B : M →ₗ⋆[R] M →ₗ[R] R} (b : Basis n R M)
