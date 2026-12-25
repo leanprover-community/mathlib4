@@ -61,31 +61,29 @@ theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA :
   set W : Matrix n n 𝕜 := S⁻¹ with hWdef
   have hWh : Wᴴ = W := by rw [hWdef, conjTranspose_nonsing_inv, hS.1]
   have hWA : W * A * Wᴴ = 1 := by
-    rw [hWh, hWdef, ← hSS,
-      show S⁻¹ * (S * S) * S⁻¹ = S⁻¹ * S * (S * S⁻¹) by simp only [mul_assoc],
-      nonsing_inv_mul S hdetS, mul_nonsing_inv S hdetS, mul_one]
+    rw [hWh, hWdef, ← hSS]
+    calc S⁻¹ * (S * S) * S⁻¹ = S⁻¹ * S * (S * S⁻¹) := by simp only [mul_assoc]
+      _ = 1 := by rw [nonsing_inv_mul S hdetS, mul_nonsing_inv S hdetS, mul_one]
   -- The congruence of `B` is Hermitian, so the spectral theorem diagonalizes it.
   have hC : (W * B * Wᴴ).IsHermitian := isHermitian_mul_mul_conjTranspose W hB
   have hspec := hC.spectral_theorem
-  rw [conjStarAlgAut_apply] at hspec
-  set V : Matrix n n 𝕜 := ↑(hC.eigenvectorUnitary) with hVdef
-  have hstar : star V = Vᴴ := star_eq_conjTranspose V
-  rw [hstar] at hspec
+  set V : Matrix n n 𝕜 := ↑(hC.eigenvectorUnitary)
+  rw [conjStarAlgAut_apply, star_eq_conjTranspose] at hspec
   have hV1 : Vᴴ * V = 1 := by
-    have h := Unitary.coe_star_mul_self hC.eigenvectorUnitary
-    rwa [← hVdef, hstar] at h
+    rw [← star_eq_conjTranspose]
+    exact Unitary.coe_star_mul_self hC.eigenvectorUnitary
   -- `P = Wᴴ * V` diagonalizes both forms at once.
   refine ⟨Wᴴ * V, ?_, hC.eigenvalues, ?_⟩
-  · rw [conjTranspose_mul, conjTranspose_conjTranspose,
-      show Vᴴ * W * A * (Wᴴ * V) = Vᴴ * (W * A * Wᴴ) * V by simp only [mul_assoc],
-      hWA, mul_one, hV1]
-  · rw [conjTranspose_mul, conjTranspose_conjTranspose,
-      show Vᴴ * W * B * (Wᴴ * V) = Vᴴ * (W * B * Wᴴ) * V by simp only [mul_assoc]]
-    conv_lhs => rw [hspec]
-    rw [show Vᴴ * (V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * Vᴴ) * V
-        = Vᴴ * V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * (Vᴴ * V) by
-          simp only [mul_assoc],
-      hV1, one_mul, mul_one]
+  · calc (Wᴴ * V)ᴴ * A * (Wᴴ * V) = Vᴴ * (W * A * Wᴴ) * V := by
+          simp only [conjTranspose_mul, conjTranspose_conjTranspose, mul_assoc]
+      _ = 1 := by rw [hWA, mul_one, hV1]
+  · calc (Wᴴ * V)ᴴ * B * (Wᴴ * V) = Vᴴ * (W * B * Wᴴ) * V := by
+          simp only [conjTranspose_mul, conjTranspose_conjTranspose, mul_assoc]
+      _ = Vᴴ * (V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * Vᴴ) * V :=
+          congr(Vᴴ * $hspec * V)
+      _ = Vᴴ * V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * (Vᴴ * V) := by
+          simp only [mul_assoc]
+      _ = diagonal (RCLike.ofReal ∘ hC.eigenvalues) := by rw [hV1, one_mul, mul_one]
 
 /-- The columns of a simultaneous diagonalizer solve the generalized eigenvalue problem: if
 `Pᴴ * A * P = 1` and `Pᴴ * B * P` is the diagonal matrix `D`, then `B * P = A * P * D`. -/
@@ -138,7 +136,10 @@ theorem exists_basis_simultaneous_diagonalization {A B : E →ₗ⋆[𝕜] E →
   obtain ⟨P, hPA, d, hPB⟩ :=
     hA'.exists_simultaneous_diagonalization ((B.isSymm_iff_isHermitian_toMatrix b).mp hB)
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
-  exact ⟨b.map (P.toLinearEquiv b hP), by rw [toMatrix₂_map_toLinearEquiv, hPA], d,
-    by rw [toMatrix₂_map_toLinearEquiv, hPB]⟩
+  refine ⟨b.map (P.toLinearEquiv b hP), ?_, d, ?_⟩
+  · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
+      b.toMatrix_map_toLinearEquiv, hPA]
+  · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
+      b.toMatrix_map_toLinearEquiv, hPB]
 
 end LinearMap
