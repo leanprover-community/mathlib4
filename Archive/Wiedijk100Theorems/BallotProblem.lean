@@ -163,7 +163,7 @@ theorem disjoint_bits (p q : ℕ) :
     Disjoint (List.cons 1 '' countedSequence p (q + 1))
       (List.cons (-1) '' countedSequence (p + 1) q) := by
   simp_rw [disjoint_left, mem_image, not_exists, exists_imp]
-  rintro - - ⟨-, rfl⟩ - -
+  rintro - - ⟨-, rfl⟩ - ⟨-, -, -⟩
 
 open MeasureTheory.Measure
 
