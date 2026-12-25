@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pro-Representability of fiber functors
 
@@ -170,8 +167,8 @@ instance : IsCofilteredOrEmpty (PointedGaloisObject F) where
     obtain ⟨Z, f, z, hgal, hfz⟩ := exists_hom_from_galois_of_fiber F (A ⨯ B)
       <| (fiberBinaryProductEquiv F A B).symm (a, b)
     refine ⟨⟨Z, z, hgal⟩, ⟨f ≫ prod.fst, ?_⟩, ⟨f ≫ prod.snd, ?_⟩, trivial⟩
-    · simp only [F.map_comp, hfz, FintypeCat.comp_apply, fiberBinaryProductEquiv_symm_fst_apply]
-    · simp only [F.map_comp, hfz, FintypeCat.comp_apply, fiberBinaryProductEquiv_symm_snd_apply]
+    · simp [F.map_comp, hfz]
+    · simp [F.map_comp, hfz]
   cone_maps := fun ⟨A, a, _⟩ ⟨B, b, _⟩ ⟨f, hf⟩ ⟨g, hg⟩ ↦ by
     obtain ⟨Z, h, z, hgal, hhz⟩ := exists_hom_from_galois_of_fiber F A a
     refine ⟨⟨Z, z, hgal⟩, ⟨h, hhz⟩, hom_ext ?_⟩
@@ -351,7 +348,7 @@ lemma endEquivAutGalois_π (f : End F) (A : PointedGaloisObject F) :
   change F.map ((((sectionsFunctor _).map (autIsoFibers F).inv) _).val A).asIso.hom A.pt = _
   dsimp [autIsoFibers]
   simp only [endEquivSectionsFibers_π]
-  erw [evaluationEquivOfIsGalois_symm_fiber]
+  rw [evaluationEquivOfIsGalois_symm_fiber]
 
 @[simp]
 theorem endEquivAutGalois_mul (f g : End F) :

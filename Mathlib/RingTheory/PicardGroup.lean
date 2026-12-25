@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Picard group of a commutative ring
 
@@ -25,11 +22,11 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 ## Main definition
 
-- `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
+* `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
   To show that `M` is invertible, it suffices to provide an arbitrary `R`-module `N`
   and an isomorphism `N ⊗[R] M ≃ₗ[R] R`, see `Module.Invertible.right`.
 
-- `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
+* `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
 
 ## Main results
 
@@ -59,14 +56,14 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 Show:
 
-- Invertible modules over a commutative ring have the same cardinality as the ring.
+* Invertible modules over a commutative ring have the same cardinality as the ring.
 
-- Establish other characterizations of invertible modules, e.g. they are modules that
+* Establish other characterizations of invertible modules, e.g. they are modules that
   become free of rank one when localized at every prime ideal.
   See [Stacks: Finite projective modules](https://stacks.math.columbia.edu/tag/00NX).
-- Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
+* Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
   constant finite rank to locally free sheaves on `Spec R`.
-- Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
+* Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
 -/
 
 @[expose] public section

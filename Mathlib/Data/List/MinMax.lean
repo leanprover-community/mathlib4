@@ -12,9 +12,6 @@ import Mathlib.Data.List.Induction
 import Mathlib.Order.BoundedOrder.Lattice
 import Mathlib.Order.MinMax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimum and maximum of lists
 
@@ -313,7 +310,7 @@ theorem le_maximum_of_length_pos_iff {b : α} (h : 0 < l.length) :
 theorem maximum_of_length_pos_mem (h : 0 < l.length) :
     maximum_of_length_pos h ∈ l := by
   apply maximum_mem
-  simp only [coe_maximum_of_length_pos]
+  simp
 
 @[to_dual minimum_of_length_pos_le_of_mem]
 theorem le_maximum_of_length_pos_of_mem (h : a ∈ l) (w : 0 < l.length) :

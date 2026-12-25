@@ -15,9 +15,6 @@ import Mathlib.Analysis.Polynomial.CauchyBound
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.SInteger
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ostrowski's Theorem for number fields
 
@@ -28,20 +25,20 @@ into `ℂ`.
 
 ## Main results
 
-- `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
+* `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
   a number field is equal to a `v`-adic absolute value for a unique `v : HeightOneSpectrum (𝓞 K)`
   and a suitable base.
-- `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
+* `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
   on a number field is equivalent to the `v`-adic absolute value `adicAbv K v` for a unique
   `v : HeightOneSpectrum (𝓞 K)`.
-- `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
+* `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
   number field is equivalent to a unique finite place `w : FinitePlace K`.
-- `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
+* `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
-- `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
+* `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
   `t ∈ (0, 1]`.
-- `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
+* `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
   on a number field `K` is equivalent to the absolute value of a unique infinite place or of a
   unique finite place of `K`.
 
@@ -88,7 +85,7 @@ lemma exists_num_denom_of_adicAbv_eq_one {α : K} {v : HeightOneSpectrum (𝓞 K
     ∃ x y : 𝓞 K, α = x / y ∧ v.adicAbv hb (y : K) = 1 := by
   let S : Set (HeightOneSpectrum (𝓞 K)) := {v}ᶜ
   let γ : S.integer K := ⟨α, fun _ _ ↦ by simp_all [S, (toNNReal_le_one_iff hb).mp h_abs]⟩
-  obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj (Localization.submonoid S) γ
+  obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj S.integerSubmonoid γ
   refine ⟨x, y, ?_, by simpa [adicAbv_coe_eq_one_iff, S] using hy_away⟩
   rw [eq_div_iff <| IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hy_nzd]
   exact Subtype.ext_iff.mp h

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matroid IsCircuits
 
@@ -230,7 +227,7 @@ lemma fundCircuit_subset_ground (he : e ∈ M.E) (hI : I ⊆ M.E := by aesop_mat
   (M.fundCircuit_subset_insert e I).trans (insert_subset he hI)
 
 lemma mem_fundCircuit (M : Matroid α) (e : α) (I : Set α) : e ∈ fundCircuit M e I :=
-  mem_insert ..
+  mem_insert_self ..
 
 lemma fundCircuit_sdiff_eq_inter (M : Matroid α) (heI : e ∉ I) :
     (M.fundCircuit e I) \ {e} = (M.fundCircuit e I) ∩ I :=
@@ -304,7 +301,7 @@ lemma fundCircuit_restrict {R : Set α} (hIR : I ⊆ R) (heR : e ∈ R) (hR : R 
   refine closure_subset_closure_of_subset_closure ?_
   rw [restrict_closure_eq _ (hJI.trans hIR) hR] at heJ
   simp only [subset_inter_iff, inter_subset_right, and_true] at heJ
-  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton e) (hR heR)]) heJ
+  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton_self e) (hR heR)]) heJ
 
 @[simp] lemma fundCircuit_restrict_univ (M : Matroid α) :
     (M ↾ univ).fundCircuit e I = M.fundCircuit e I := by
@@ -703,7 +700,7 @@ lemma fundCocircuit_isCocircuit (he : e ∈ B) (hB : M.IsBase B) :
   exact hB.subset_ground he
 
 lemma mem_fundCocircuit (M : Matroid α) (e : α) (B : Set α) : e ∈ M.fundCocircuit e B :=
-  mem_insert _ _
+  mem_insert_self _ _
 
 lemma fundCocircuit_subset_insert_compl (M : Matroid α) (e : α) (B : Set α) :
     M.fundCocircuit e B ⊆ insert e (M.E \ B) :=

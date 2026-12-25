@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Finsupp
 
 import Mathlib.RingTheory.AlgebraTower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank of free modules
 
@@ -251,7 +248,7 @@ alias LinearEquiv.nonempty_equiv_iff_rank_eq := Module.nonempty_linearEquiv_iff_
 theorem FiniteDimensional.nonempty_linearEquiv_of_finrank_eq
     [Module.Finite R M] [Module.Finite R M'] (cond : finrank R M = finrank R M') :
     Nonempty (M ≃ₗ[R] M') :=
-  nonempty_linearEquiv_of_lift_rank_eq <| by simp only [← finrank_eq_rank, cond, lift_natCast]
+  nonempty_linearEquiv_of_lift_rank_eq <| by simp [← finrank_eq_rank, cond]
 
 /-- Two finite and free modules are isomorphic if and only if they have the same (finite) rank. -/
 theorem FiniteDimensional.nonempty_linearEquiv_iff_finrank_eq [Module.Finite R M]

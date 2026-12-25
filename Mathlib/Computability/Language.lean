@@ -10,9 +10,6 @@ public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Tactic.DeriveFintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Languages
 
@@ -171,7 +168,7 @@ theorem notMem_zero (x : List α) : x ∉ (0 : Language α) :=
 theorem mem_one (x : List α) : x ∈ (1 : Language α) ↔ x = [] := by rfl
 
 theorem nil_mem_one : [] ∈ (1 : Language α) :=
-  Set.mem_singleton _
+  mem_singleton_self _
 
 theorem mem_add (l m : Language α) (x : List α) : x ∈ l + m ↔ x ∈ l ∨ x ∈ m :=
   Iff.rfl

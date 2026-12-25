@@ -14,9 +14,6 @@ public import Mathlib.Data.Set.Countable
 public import Mathlib.Logic.Small.Set
 public import Mathlib.SetTheory.Cardinal.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on cardinal numbers
 
@@ -401,7 +398,7 @@ theorem mk_eq_nat_iff {α : Type u} {n : ℕ} : #α = n ↔ Nonempty (α ≃ Fin
   rw [← lift_mk_fin, ← lift_uzero #α, lift_mk_eq']
 
 theorem mk_lt_aleph0_iff {α : Type u} : #α < ℵ₀ ↔ Finite α := by
-  simp only [lt_aleph0, mk_eq_nat_iff, finite_iff_exists_equiv_fin]
+  simp [lt_aleph0, mk_eq_nat_iff, finite_iff_exists_equiv_fin]
 
 @[deprecated (since := "2026-11-10")] alias lt_aleph0_iff_finite := mk_lt_aleph0_iff
 

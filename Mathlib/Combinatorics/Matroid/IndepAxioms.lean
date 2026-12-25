@@ -10,9 +10,6 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 import Mathlib.Order.Interval.Finset.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matroid Independence and Basis axioms
 
@@ -448,7 +445,7 @@ theorem ofFinset_indep' [DecidableEq α] (E : Set α) Indep indep_empty indep_su
     subset_ground {I : Set α} : (IndepMatroid.ofFinset
       E Indep indep_empty indep_subset indep_aug subset_ground).Indep I ↔
         ∀ (J : Finset α), (J : Set α) ⊆ I → Indep J := by
-  simp only [IndepMatroid.ofFinset, ofFinitaryCardAugment_indep]
+  simp [IndepMatroid.ofFinset]
 
 end IndepMatroid
 

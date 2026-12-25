@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Computability.Partrec
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gödel Numbering for Partial Recursive Functions.
 
@@ -104,7 +101,7 @@ theorem const_inj : ∀ {n₁ n₂}, Nat.Partrec.Code.const n₁ = Nat.Partrec.C
   | n₁ + 1, n₂ + 1, h => by
     dsimp [Nat.Partrec.Code.const] at h
     injection h with h₁ h₂
-    simp only [const_inj h₂]
+    simp [const_inj h₂]
 
 /-- A code for the identity function. -/
 protected def id : Code :=

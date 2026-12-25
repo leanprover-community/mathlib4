@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients by submodules
 
@@ -164,7 +161,7 @@ theorem comap_map_mkQ : comap p.mkQ (map p.mkQ p') = p ⊔ p' := by simp [comap_
 
 @[simp]
 theorem map_mkQ_eq_top : map p.mkQ p' = ⊤ ↔ p ⊔ p' = ⊤ := by
-  simp only [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm, ker_mkQ]
+  simp [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm]
 
 variable (q : Submodule R₂ M₂)
 

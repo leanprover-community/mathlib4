@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Order.Interval.Set.Union
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Riesz–Markov–Kakutani representation theorem for real-linear functionals
 
@@ -479,7 +476,7 @@ lemma _root_.MeasureTheory.Measure.integral_eq_of_forall_integral_real_eq
     (f : X →ᵇ E) (hμ : AEStronglyMeasurable f μ) (hν : AEStronglyMeasurable f ν) :
     ∫ x, f x ∂μ = ∫ x, f x ∂ν := by
   by_cases hE : CompleteSpace E; swap
-  · simp only [integral_of_not_completeSpace hE]
+  · simp [integral_of_not_completeSpace hE]
   have hfμ : Integrable f μ :=
     Integrable.of_bound hμ ‖f‖ (Eventually.of_forall fun x ↦ f.norm_coe_le_norm x)
   have hfν : Integrable f ν :=
@@ -509,7 +506,7 @@ lemma _root_.MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
   convert hν' (g.compContinuous ⟨Subtype.val, by fun_prop⟩)
   · simp only [BoundedContinuousFunction.compContinuous_apply, ContinuousMap.coe_mk]
     rw [← integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
-    simp only [map_comap_subtypeVal hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
+    simp [map_comap_subtypeVal hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
   · rw [integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
     simp
 

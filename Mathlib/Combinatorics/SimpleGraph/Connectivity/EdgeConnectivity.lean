@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge Connectivity
 
@@ -58,6 +55,11 @@ lemma isEdgeReachable_comm : G.IsEdgeReachable k u v ↔ G.IsEdgeReachable k v u
 @[trans]
 lemma IsEdgeReachable.trans (h1 : G.IsEdgeReachable k u v) (h2 : G.IsEdgeReachable k v w) :
     G.IsEdgeReachable k u w := fun _ hk ↦ (h1 hk).trans (h2 hk)
+
+instance : IsEquiv V (G.IsEdgeReachable k) where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
 
 @[gcongr]
 lemma IsEdgeReachable.mono (hGH : G ≤ H) (h : G.IsEdgeReachable k u v) : H.IsEdgeReachable k u v :=

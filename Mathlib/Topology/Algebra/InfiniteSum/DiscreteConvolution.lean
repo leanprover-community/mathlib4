@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.MulAntidiagonal
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete Convolution
 
@@ -238,7 +235,7 @@ variable [Monoid M] [Finset.HasMulAntidiagonal M]
 private lemma mulFiber_eq_mulAntidiagonal (x : M) :
     mulFiber x = ↑(Finset.mulAntidiagonal x) := by
   ext ab
-  simp only [Finset.mem_coe, Finset.mem_mulAntidiagonal, mem_mulFiber]
+  simp [mem_mulFiber]
 
 /-- Multiplication fibers are finite when the index monoid has `Finset.HasMulAntidiagonal`. -/
 @[to_additive

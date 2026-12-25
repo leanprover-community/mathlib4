@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Sites.Sieves.Functoriality
 public import Mathlib.CategoryTheory.Sites.Sieves.Shrink
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition for a presieve
 
