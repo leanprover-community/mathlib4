@@ -9,8 +9,6 @@ module
 public import Mathlib.Algebra.Module.Torsion.Pi
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
-import Mathlib.Algebra.Module.LinearMap.Defs
-
 /-!
 # Further results on (semi)linear maps
 -/

@@ -52,7 +52,7 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * `MaxProducts`: the set of good products that contain the ordinal `o` (since we have
   `contained C (o+1)`, these all start with `o`).
-* `GoodProducts.sum_equiv`: the equivalence between `GoodProducts C` and the disjoint union of
+* `GoodProducts.sumEquiv`: the equivalence between `GoodProducts C` and the disjoint union of
   `MaxProducts C` and `GoodProducts (π C (ord I · < o))`.
 
 ## Main results
@@ -325,33 +325,48 @@ theorem union_succ : GoodProducts C = GoodProducts (π C (ord I · < o)) ∪ Max
 
 /-- The inclusion map from the sum of `GoodProducts (π C (ord I · < o))` and
 `(MaxProducts C ho)` to `Products I`. -/
-def sum_to : (GoodProducts (π C (ord I · < o))) ⊕ (MaxProducts C ho) → Products I :=
+def sumTo : (GoodProducts (π C (ord I · < o))) ⊕ (MaxProducts C ho) → Products I :=
   Sum.elim Subtype.val Subtype.val
 
-theorem injective_sum_to : Function.Injective (sum_to C ho) := by
+@[deprecated (since := "2026-12-21")]
+alias sum_to := sumTo
+
+theorem injective_sumTo : Function.Injective (sumTo C ho) := by
   refine Function.Injective.sumElim Subtype.val_injective Subtype.val_injective
     (fun ⟨a,ha⟩ ⟨b,hb⟩ ↦ (fun (hab : a = b) ↦ ?_))
   rw [← hab] at hb
   have ha' := Products.prop_of_isGood C _ ha (term I ho) hb.2
   simp only [ord_term_aux, lt_self_iff_false] at ha'
 
-theorem sum_to_range :
-    Set.range (sum_to C ho) = GoodProducts (π C (ord I · < o)) ∪ MaxProducts C ho := by
-  have : Set.range (sum_to C ho) = _ ∪ _ := Set.Sum.elim_range _ _
+@[deprecated (since := "2026-12-21")]
+alias injective_sum_to := injective_sumTo
+
+theorem sumTo_range :
+    Set.range (sumTo C ho) = GoodProducts (π C (ord I · < o)) ∪ MaxProducts C ho := by
+  have : Set.range (sumTo C ho) = _ ∪ _ := Set.Sum.elim_range _ _
   simp_all
+
+@[deprecated (since := "2026-12-21")]
+alias sum_to_range := sumTo_range
 
 /-- The equivalence from the sum of `GoodProducts (π C (ord I · < o))` and
 `(MaxProducts C ho)` to `GoodProducts C`. -/
 noncomputable
-def sum_equiv (hsC : contained C (Order.succ o)) (ho : o < Ordinal.type (· < · : I → I → Prop)) :
+def sumEquiv (hsC : contained C (Order.succ o)) (ho : o < Ordinal.type (· < · : I → I → Prop)) :
     GoodProducts (π C (ord I · < o)) ⊕ (MaxProducts C ho) ≃ GoodProducts C :=
-  calc _ ≃ Set.range (sum_to C ho) := Equiv.ofInjective (sum_to C ho) (injective_sum_to C ho)
-       _ ≃ _ := Set.equivOfEq <| by rw [sum_to_range C ho, union_succ C hsC ho]
+  calc _ ≃ Set.range (sumTo C ho) := Equiv.ofInjective (sumTo C ho) (injective_sumTo C ho)
+       _ ≃ _ := Set.equivOfEq <| by rw [sumTo_range C ho, union_succ C hsC ho]
 
-theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
+@[deprecated (since := "2026-12-21")]
+alias sum_equiv := sumEquiv
+
+theorem sumEquiv_comp_eval_eq_elim : eval C ∘ (sumEquiv C hsC ho).toFun =
     (Sum.elim (fun (l : GoodProducts (π C (ord I · < o))) ↦ Products.eval C l.val)
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
   ext ⟨_, _⟩ <;> [rfl; rfl]
+
+@[deprecated (since := "2026-12-21")]
+alias sum_equiv_comp_eval_eq_elim := sumEquiv_comp_eval_eq_elim
 
 /--
 Let
@@ -387,8 +402,8 @@ set_option backward.isDefEq.respectTransparency false in
 include hsC in
 theorem linearIndependent_iff_sum :
     LinearIndependent ℤ (eval C) ↔ LinearIndependent ℤ (SumEval C ho) := by
-  rw [← linearIndependent_equiv (sum_equiv C hsC ho), SumEval,
-    ← sum_equiv_comp_eval_eq_elim C hsC ho]
+  rw [← linearIndependent_equiv (sumEquiv C hsC ho), SumEval,
+    ← sumEquiv_comp_eval_eq_elim C hsC ho]
   exact Iff.rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -396,8 +411,8 @@ include hsC in
 theorem span_sum : Set.range (eval C) = Set.range (Sum.elim
     (fun (l : GoodProducts (π C (ord I · < o))) ↦ Products.eval C l.val)
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
-  rw [← sum_equiv_comp_eval_eq_elim C hsC ho, Equiv.toFun_as_coe,
-    EquivLike.range_comp (e := sum_equiv C hsC ho)]
+  rw [← sumEquiv_comp_eval_eq_elim C hsC ho, Equiv.toFun_as_coe,
+    EquivLike.range_comp (e := sumEquiv C hsC ho)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem square_commutes : SumEval C ho ∘ Sum.inl =

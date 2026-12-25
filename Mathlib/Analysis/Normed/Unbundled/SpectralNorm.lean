@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Normed.Unbundled.IsPowMulUnique
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Normal.Closure
 
-import Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
@@ -511,7 +510,7 @@ theorem isPowMul_spectralNorm_of_finiteDimensional_normal [IsUltrametricDist K] 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The spectral norm is a `K`-algebra norm on `L` when `L/K` is finite and normal.
   See also `spectralAlgNorm` for a more general construction. -/
-def spectralAlgNorm_of_finiteDimensional_normal [IsUltrametricDist K] : AlgebraNorm K L where
+def spectralAlgNormOfFiniteDimensionalNormal [IsUltrametricDist K] : AlgebraNorm K L where
   toFun     := spectralNorm K L
   map_zero' := by rw [spectralNorm_eq_invariantExtension K L, map_zero]
   add_le'   := by rw [spectralNorm_eq_invariantExtension]; exact map_add_le_add _
@@ -525,8 +524,15 @@ def spectralAlgNorm_of_finiteDimensional_normal [IsUltrametricDist K] : AlgebraN
     simp only [spectralNorm_eq_invariantExtension]
     exact eq_zero_of_map_eq_zero _
 
-theorem spectralAlgNorm_of_finiteDimensional_normal_def [IsUltrametricDist K] (x : L) :
-    spectralAlgNorm_of_finiteDimensional_normal K L x = spectralNorm K L x := rfl
+@[deprecated (since := "2026-12-21")]
+alias spectralAlgNorm_of_finiteDimensional_normal := spectralAlgNormOfFiniteDimensionalNormal
+
+theorem spectralAlgNormOfFiniteDimensionalNormal_def [IsUltrametricDist K] (x : L) :
+    spectralAlgNormOfFiniteDimensionalNormal K L x = spectralNorm K L x := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias spectralAlgNorm_of_finiteDimensional_normal_def :=
+  spectralAlgNormOfFiniteDimensionalNormal_def
 
 /-- The spectral norm is nonarchimedean when `L/K` is finite and normal.
   See also `isNonarchimedean_spectralNorm` for a more general result. -/
@@ -582,7 +588,7 @@ theorem spectralNorm_neg {y : L} (hy : IsAlgebraic K y) :
   have hy : -y = (algebraMap K⟮y⟯ L) (-g) := rfl
   rw [← spectralNorm.eq_of_normalClosure g (IntermediateField.AdjoinSimple.algebraMap_gen K y), hy,
     ← spectralNorm.eq_of_normalClosure (-g) hy, map_neg,
-    ← spectralAlgNorm_of_finiteDimensional_normal_def]
+    ← spectralAlgNormOfFiniteDimensionalNormal_def]
   exact map_neg_eq_map _ _
 
 /-- The spectral norm is compatible with the action of `K`. -/
@@ -598,7 +604,7 @@ theorem spectralNorm_smul (k : K) {y : L} (hy : IsAlgebraic K y) :
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, smul_assoc]
   rw [← spectralNorm.eq_of_normalClosure g (IntermediateField.AdjoinSimple.algebraMap_gen K y), hgy,
     ← spectralNorm.eq_of_normalClosure (k • g) rfl, h]
-  rw [← spectralAlgNorm_of_finiteDimensional_normal_def]
+  rw [← spectralAlgNormOfFiniteDimensionalNormal_def]
   apply map_smul_eq_mul
 
 /-- The spectral norm is submultiplicative. -/
@@ -613,7 +619,7 @@ theorem spectralNorm_mul {x y : L} (hx : IsAlgebraic K x) (hy : IsAlgebraic K y)
   rw [hxy, ← spectralNorm.eq_of_normalClosure (gx * gy) hxy,
     ← spectralNorm.eq_of_normalClosure gx (IntermediateField.AdjoinPair.algebraMap_gen₁ K x y),
     ← spectralNorm.eq_of_normalClosure gy (IntermediateField.AdjoinPair.algebraMap_gen₂ K x y),
-    map_mul, ← spectralAlgNorm_of_finiteDimensional_normal_def]
+    map_mul, ← spectralAlgNormOfFiniteDimensionalNormal_def]
   exact map_mul_le_mul _ _ _
 
 section IsAlgebraic

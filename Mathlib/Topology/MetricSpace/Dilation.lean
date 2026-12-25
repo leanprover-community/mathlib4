@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.MetricSpace.Isometry
 
-import Mathlib.Algebra.Group.IsApply
 import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
@@ -46,8 +45,8 @@ needed.
 
 ## References
 
-- {url}`https://en.wikipedia.org/wiki/Dilation_(metric_space)`
-- {cite "berger1987"}[M. Berger, _Geometry_]
+* {url}`https://en.wikipedia.org/wiki/Dilation_(metric_space)`
+* {cite "berger1987"}[M. Berger, _Geometry_]
 -/
 
 @[expose] public section

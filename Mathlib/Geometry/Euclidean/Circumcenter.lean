@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
-import Mathlib.Tactic.DeriveFintype
-
 /-!
 # Circumcenter and circumradius
 
@@ -73,7 +71,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
       rw [direction_affineSpan]
       exact
         Submodule.smul_mem _ _
-          (vsub_mem_vectorSpan ℝ (Set.mem_insert _ _)
+          (vsub_mem_vectorSpan ℝ (Set.mem_insert_self _ _)
             (Set.mem_insert_of_mem _ (orthogonalProjection_mem _)))
     · intro p₁ hp₁
       rw [Sphere.mem_coe, mem_sphere, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
@@ -116,7 +114,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
         dist_eq_norm_vsub V p, Real.norm_eq_abs, ← mul_assoc, mul_comm _ |t₃|, ← mul_assoc,
         abs_mul_abs_self]
       ring
-    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert _ _) hcr₃
+    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert_self _ _) hcr₃
     rw [hpo, hcc₃'', hcr₃val, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
       dist_sq_smul_orthogonal_vadd_smul_orthogonal_vadd (orthogonalProjection_mem p) hcc₃' _ _
         (vsub_orthogonalProjection_mem_direction_orthogonal s p),
