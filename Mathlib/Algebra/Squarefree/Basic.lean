@@ -188,13 +188,6 @@ theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι
     Squarefree (∏ i ∈ s, f i) :=
   squarefree_prod_iff.mpr ⟨hs, hs'⟩
 
-end
-
-section IsRadical
-
-section
-variable [CommMonoidWithZero R] [DecompositionMonoid R]
-
 theorem Squarefree.isRadical {x : R} (hx : Squarefree x) : IsRadical x :=
   (isRadical_iff_pow_one_lt 2 one_lt_two).2 fun y hy ↦ by
     obtain ⟨a, b, ha, hb, rfl⟩ := exists_dvd_and_dvd_of_dvd_mul (sq y ▸ hy)
@@ -204,6 +197,8 @@ theorem Squarefree.dvd_pow_iff_dvd {x y : R} {n : ℕ} (hsq : Squarefree x) (h0 
     x ∣ y ^ n ↔ x ∣ y := ⟨hsq.isRadical n y, (·.pow h0)⟩
 
 end
+
+section IsRadical
 
 variable [CommMonoidWithZero R] [IsCancelMulZero R] {x y p d : R}
 
