@@ -222,15 +222,7 @@ theorem exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional (hfd : Finit
       smul' := fun k y ↦ by
         have hk : ∀ y : L, f (algebraMap K L k * y) = f (algebraMap K L k) * f y :=
           seminormFromBounded_of_mul_is_mul hg_nonneg hg_bdd (hg_mul k)
-        have hfk : ‖k‖ = (smoothingSeminorm f hf_1 hf_na) ((algebraMap K L) k) := by
-          rw [← hf_ext k, eq_comm, smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na hk]
-        simp only [hfk, hF']
-        -- TODO: There are missing `simp` lemmas here, that should be able to convert
-        -- `((smoothingSeminorm f hf_1 hf_na).toRingNorm ⋯).toRingSeminorm y` to
-        -- `(smoothingSeminorm f hf_1 hf_na y)`, after which the `erw` would work as a `rw`.
-        erw [← smoothingSeminorm_of_mul f hf_1 hf_na hk y]
-        rw [Algebra.smul_def]
-        rfl }
+        simp [← hF'_ext, hF', ← smoothingSeminorm_of_mul f hf_1 hf_na hk y, Algebra.smul_def] }
   have hF_ext (k : K) : F ((algebraMap K L) k) = ‖k‖ := by
     rw [← hf_ext]
     exact smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na
