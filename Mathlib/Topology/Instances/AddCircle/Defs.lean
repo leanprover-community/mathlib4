@@ -265,6 +265,11 @@ theorem map_surjective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Su
   apply QuotientAddGroup.map_surjective_of_surjective
   exact QuotientAddGroup.mk_surjective.comp hf
 
+@[continuity, fun_prop]
+theorem continuous_map [TopologicalSpace 𝕜] [TopologicalSpace 𝕜'] {f : 𝕜 →+ 𝕜'}
+    {h : f p ∈ zmultiples q} (hf : Continuous f) : Continuous (map p f h) :=
+  QuotientAddGroup.continuous_map hf
+
 end Map
 
 section Torsion
