@@ -451,13 +451,10 @@ theorem eventually_pow_one_div_le {x : ℝ≥0∞} (hx : x ≠ ∞) {y : ℝ≥0
 @[continuity, fun_prop]
 theorem continuous_rpow_const {y : ℝ} : Continuous fun a : ℝ≥0∞ ↦ a ^ y := by
   rcases lt_trichotomy y 0 with h | rfl | h
-  · have : (fun x : ℝ≥0∞ ↦ x ^ y) = Inv.inv ∘ (fun x ↦ x ^ (- y)) := by
-      ext x
-      simp [rpow_neg x y]
-    rw [this]
-    exact continuous_inv.comp (orderIsoRpow (- y) (neg_pos.2 h)).toHomeomorph.continuous
+  · simpa [rpow_neg, Function.comp_def]
+      using continuous_inv.comp (orderIsoRpow (- y) (neg_pos.2 h)).continuous
   · simp [continuous_const]
-  · exact (orderIsoRpow y h).toHomeomorph.continuous
+  · exact (orderIsoRpow y h).continuous
 
 /-- `fun x : ℝ≥0∞ ↦ x ^ y` as a homeomorphism when `y : ℝ` is non-zero. -/
 @[expose, simps!]
@@ -480,15 +477,13 @@ theorem comap_rpow_nhds (x : ℝ≥0∞) {y : ℝ} (h : y ≠ 0) :
   ((rpowHomeomorph h).nhds_eq_comap x).symm
 
 theorem tendsto_const_mul_rpow_nhds_zero_of_pos {c : ℝ≥0∞} (hc : c ≠ ∞) {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ ↦ c * x ^ y) (𝓝 0) (𝓝 0) := by
-  convert Tendsto.const_mul (continuous_rpow_const.tendsto 0) _
-  · simp [hy]
-  · exact Or.inr hc
+    Tendsto (fun x : ℝ≥0∞ ↦ c * x ^ y) (𝓝 0) (𝓝 0) :=
+  Continuous.tendsto' (by fun_prop) _ _ (by simp [hy])
 
 theorem tendsto_rpow_comp_iff_tendsto {α : Type*} {l : Filter α} {f : α → ℝ≥0∞} {a : ℝ≥0∞}
     {r : ℝ} (hr : r ≠ 0) :
     Tendsto (fun x ↦ f x ^ r) l (𝓝 (a ^ r)) ↔ Tendsto f l (𝓝 a) := by
-  rw [← (fun x : ℝ≥0∞ ↦ x ^ r).comp_def, ← tendsto_comap_iff, comap_rpow_nhds a hr]
+  rw [← comap_rpow_nhds a hr, tendsto_comap_iff, Function.comp_def]
 
 end ENNReal
 
