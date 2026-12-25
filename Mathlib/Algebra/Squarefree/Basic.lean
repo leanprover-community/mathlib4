@@ -169,21 +169,24 @@ theorem squarefree_mul_iff {x y : R} :
     Squarefree (x * y) ↔ IsRelPrime x y ∧ Squarefree x ∧ Squarefree y := by
   refine ⟨fun h ↦ ⟨.of_squarefree_mul h, h.of_mul_left, h.of_mul_right⟩, ?_⟩
   rintro ⟨hp, hx, hy⟩ z hz
-  have hzx := Squarefree.isRelPrime_of_mul_self_dvd_mul hx hp hz
+  have hzx := hx.isRelPrime_of_mul_self_dvd_mul hp hz
   exact hy z ((hzx.mul_left hzx).dvd_of_dvd_mul_left hz)
+
+open scoped Function in
+theorem Finset.squarefree_prod_iff {ι : Type*} {s : Finset ι} {f : ι → R} :
+    Squarefree (∏ i ∈ s, f i) ↔
+      (s : Set ι).Pairwise (IsRelPrime on f) ∧ ∀ i ∈ s, Squarefree (f i) := by
+  induction s using cons_induction with
+  | empty => simp
+  | cons a s ha ih =>
+    rw [prod_cons, squarefree_mul_iff, IsRelPrime.prod_right_iff]
+    grind [Set.pairwise_insert_of_symm_of_notMem, coe_cons]
 
 open scoped Function in
 theorem Finset.squarefree_prod_of_pairwise_isCoprime {ι : Type*} {s : Finset ι}
     {f : ι → R} (hs : Set.Pairwise s (IsRelPrime on f)) (hs' : ∀ i ∈ s, Squarefree (f i)) :
     Squarefree (∏ i ∈ s, f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s ha ih =>
-    rw [Finset.prod_cons, squarefree_mul_iff]
-    rw [Finset.coe_cons, Set.pairwise_insert] at hs
-    refine ⟨.prod_right fun i hi ↦ ?_, hs' a (by simp), ?_⟩
-    · exact (hs.right i (by simp [hi]) fun h ↦ ha (h ▸ hi)).left
-    · exact ih hs.left fun i hi ↦ hs' i <| Finset.mem_cons_of_mem hi
+  exact squarefree_prod_iff.mpr ⟨hs, hs'⟩
 
 end
 
