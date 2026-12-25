@@ -55,7 +55,7 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
   connected component when the generators generate the entire group.
 * `SchreierGraph.smulPrefunctor_labelling`, `SchreierGraph.smulPrefunctor_comp_inv` - A
   commuting action induces label-preserving prefunctors of a Schreier graph, which are
-  automorphisms when the acting type is a group.
+  automorphisms when a group acts.
 * `SchreierGraph.exists_smulPrefunctor_obj_eq` - If the commuting action is transitive, these
   prefunctors carry any vertex to any other.
 * `Quiver.CayleyGraph.exists_smulPrefunctor_obj_eq` - Vertex-transitivity of Cayley graphs,
@@ -439,8 +439,11 @@ theorem smulPrefunctor_labelling (a : A) :
 
 variable (A) in
 /-- If a transitive action on the vertices commutes with the action defining the Schreier
-graph, then the label-preserving prefunctors it induces carry any vertex to any other. When `A`
-is a group these are automorphisms, so this is vertex-transitivity. -/
+graph, then the label-preserving prefunctors it induces carry any vertex to any other. When a
+group `A` acts, these are automorphisms (`Quiver.SchreierGraph.smulPrefunctor_comp_inv`), so this
+is vertex-transitivity. See `Quiver.CayleyGraph.exists_smulPrefunctor_obj_eq` for Cayley graphs
+and `Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal` for quotients by a normal
+subgroup. -/
 theorem exists_smulPrefunctor_obj_eq [MulAction.IsPretransitive A V] (x y : SchreierGraph V ι) :
     ∃ a : A, (smulPrefunctor ι a).obj x = y :=
   (MulAction.exists_smul_eq A x.toVertex y.toVertex).imp fun _ h ↦ SchreierGraph.ext h
@@ -454,15 +457,15 @@ variable [Monoid A] [MulAction A V] [SMulCommClass M A V]
 variable (A) in
 /-- Acting by the identity is the identity prefunctor. -/
 theorem smulPrefunctor_one : smulPrefunctor ι (1 : A) = .id (SchreierGraph V ι) := by
-  refine Prefunctor.ext' (fun X ↦ by simp) (fun X Y ⟨s, hs⟩ ↦ ?_)
-  exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
+  refine Prefunctor.ext' (fun x ↦ by simp) (fun x y ⟨s, hs⟩ ↦ ?_)
+  exact Subtype.ext (by rw [homOfEq_val]; rfl)
 
 /-- Acting by a product is the composition of the two prefunctors. The factors appear in the
 opposite order because `⋙q` composes diagrammatically. -/
 theorem smulPrefunctor_mul (a b : A) :
     smulPrefunctor ι (a * b) = smulPrefunctor (V := V) ι b ⋙q smulPrefunctor ι a := by
-  refine Prefunctor.ext' (fun X ↦ by simp [mul_smul]) (fun X Y ⟨s, hs⟩ ↦ ?_)
-  exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
+  refine Prefunctor.ext' (fun x ↦ by simp [mul_smul]) (fun x y ⟨s, hs⟩ ↦ ?_)
+  exact Subtype.ext (by rw [homOfEq_val]; rfl)
 
 end MulAction
 
@@ -476,7 +479,8 @@ theorem smulPrefunctor_comp_inv (a : A) :
     smulPrefunctor ι a ⋙q smulPrefunctor ι a⁻¹ = .id (SchreierGraph V ι) := by
   rw [← smulPrefunctor_mul, inv_mul_cancel, smulPrefunctor_one]
 
-/-- Acting by `a⁻¹` and then by `a` is the identity. -/
+/-- Acting by `a⁻¹` and then by `a` is the identity. See also
+`Quiver.SchreierGraph.smulPrefunctor_comp_inv`. -/
 theorem smulPrefunctor_inv_comp (a : A) :
     smulPrefunctor ι a⁻¹ ⋙q smulPrefunctor ι a = .id (SchreierGraph V ι) := by
   rw [← smulPrefunctor_mul, mul_inv_cancel, smulPrefunctor_one]
@@ -487,14 +491,16 @@ end SchreierGraph
 
 variable {G S : Type*} [Group G] (ι : S → G)
 
-/-- Vertex-transitivity of Cayley graphs: right multiplication carries any vertex to any
-other. -/
+/-- Vertex-transitivity of Cayley graphs: right multiplication, that is the action of `Gᵐᵒᵖ`,
+carries any vertex to any other. This is `Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq` for
+that action. -/
 theorem CayleyGraph.exists_smulPrefunctor_obj_eq (x y : CayleyGraph ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
   SchreierGraph.exists_smulPrefunctor_obj_eq Gᵐᵒᵖ ι x y
 
-/-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication
-carries any coset to any other. -/
+/-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication,
+that is the action of `Gᵐᵒᵖ`, carries any coset to any other. This is
+`Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq` for that action. -/
 theorem SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal (N : Subgroup G) [N.Normal]
     (x y : SchreierGraph (G ⧸ N) ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=

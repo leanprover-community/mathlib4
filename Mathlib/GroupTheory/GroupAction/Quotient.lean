@@ -117,14 +117,14 @@ theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b
 the quotient. -/]
 instance Quotient.smulCommClass {Y : Type*} [Monoid Y] [MulAction Y G] [QuotientAction X H]
     [QuotientAction Y H] [SMulCommClass X Y G] : SMulCommClass X Y (G ⧸ H) where
-  smul_comm b c q := Quotient.inductionOn' q fun a ↦ congr(QuotientGroup.mk $(smul_comm b c a))
+  smul_comm b c q := Quotient.inductionOn q fun a ↦ congr(QuotientGroup.mk $(smul_comm b c a))
 
 /-- A transitive action on `G` that descends to `G ⧸ H` is transitive on the quotient. -/
 @[to_additive /-- A transitive action on `G` that descends to `G ⧸ H` is transitive on the
 quotient. -/]
 instance Quotient.isPretransitive [QuotientAction X H] [IsPretransitive X G] :
     IsPretransitive X (G ⧸ H) where
-  exists_smul_eq q r := Quotient.inductionOn₂' q r fun a b ↦
+  exists_smul_eq q r := Quotient.inductionOn₂ q r fun a b ↦
     (exists_smul_eq X a b).imp fun _ h ↦ congr(QuotientGroup.mk $h)
 
 theorem _root_.QuotientGroup.out_conj_pow_minimalPeriod_mem (g : G) (q : G ⧸ H) :
