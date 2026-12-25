@@ -270,7 +270,7 @@ private lemma iSup_iInf_eq [CompleteLattice α] (minAx : MinimalAxioms α) (f : 
 `CompleteDistribLattice`. -/
 theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α) :
     CompleteDistribLattice.MinimalAxioms α where
-  inf_sSup_le_iSup_inf a s := by
+  inf_sSup_le_iSup_inf a s :=
     calc
       _ = ⨅ i : ULift.{u} Bool, ⨆ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with
@@ -279,7 +279,7 @@ theorem toCompleteDistribLattice [CompleteLattice α] (minAx : MinimalAxioms α)
       _ ≤ _ := by
         simp only [minAx.iInf_iSup_eq, iInf_ulift, iInf_bool_eq, iSup_le_iff]
         exact fun x ↦ le_biSup _ (x (.up false)).property
-  iInf_sup_le_sup_sInf a s := by
+  iInf_sup_le_sup_sInf a s :=
     calc
       _ ≤ ⨆ i : ULift.{u} Bool, ⨅ j : match i with | .up true => PUnit.{u + 1} | .up false => s,
           match i with

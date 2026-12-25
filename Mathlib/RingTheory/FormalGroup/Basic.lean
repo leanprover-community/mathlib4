@@ -220,7 +220,7 @@ lemma coeff_one_Xzero : F.Xzero.coeff 1 = 1 := by
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
-lemma Xzero_subst_Xzero : F.Xzero.subst F.Xzero = F.Xzero := by
+lemma Xzero_subst_Xzero : F.Xzero.subst F.Xzero = F.Xzero :=
   calc
     _ = F.toPowerSeries.subst ![F.toPowerSeries.subst ![PowerSeries.X, 0], 0] := by
       have : PowerSeries.HasSubst (subst ![PowerSeries.X (R := R), 0] F.toPowerSeries) := by
@@ -272,7 +272,7 @@ lemma coeff_one_zeroX : F.zeroX.coeff 1 = 1 := by
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
-lemma zeroX_subst_zeroX : F.zeroX.subst F.zeroX = F.zeroX := by
+lemma zeroX_subst_zeroX : F.zeroX.subst F.zeroX = F.zeroX :=
   calc
     _ = F.toPowerSeries.subst ![0, F.toPowerSeries.subst ![0, PowerSeries.X]] := by
       have : PowerSeries.HasSubst (subst ![0, PowerSeries.X (R := R)] F.toPowerSeries) := by
@@ -302,7 +302,7 @@ lemma zeroX_eq_X : F.zeroX = PowerSeries.X := by
       rw [zeroX_subst_zeroX, F.zeroX.subst_substInv_left F.constantCoeff_zeroX]
 
 theorem add_zero {f : MvPowerSeries σ R} (hf : PowerSeries.HasSubst f) :
-    F.toPowerSeries.subst ![f, 0] = f := by
+    F.toPowerSeries.subst ![f, 0] = f :=
   calc
     _ = PowerSeries.subst f (F.toPowerSeries.subst ![PowerSeries.X (R := R), 0]) := by
       rw [PowerSeries.subst, subst_comp_subst_apply _ hf.const]
@@ -315,7 +315,7 @@ theorem add_zero {f : MvPowerSeries σ R} (hf : PowerSeries.HasSubst f) :
       simp [Xzero_eq_X, PowerSeries.subst_X hf]
 
 theorem zero_add {f : MvPowerSeries σ R} (hf : PowerSeries.HasSubst f) :
-    F.toPowerSeries.subst ![0, f] = f := by
+    F.toPowerSeries.subst ![0, f] = f :=
   calc
     _ = PowerSeries.subst f (F.toPowerSeries.subst ![0, PowerSeries.X (R := R)]) := by
       rw [PowerSeries.subst, subst_comp_subst_apply _ hf.const]

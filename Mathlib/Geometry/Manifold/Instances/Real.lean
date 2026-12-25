@@ -328,7 +328,7 @@ lemma range_modelWithCornersEuclideanQuadrant (n : ℕ) :
     range (𝓡c n) = { y | ∀ i, 0 ≤ y i } := range_euclideanQuadrant n
 
 lemma interior_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
-    interior (range (𝓡c n)) = { y | ∀ i, 0 < y i } := by
+    interior (range (𝓡c n)) = { y | ∀ i, 0 < y i } :=
   calc interior (range (𝓡c n))
     _ = interior ({ y | ∀ i, 0 ≤ y i}) := by
       congr 1
@@ -336,7 +336,7 @@ lemma interior_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
     _ = { y | ∀ i, 0 < y i } := interior_quadrant _ _
 
 lemma frontier_range_modelWithCornersEuclideanQuadrant (n : ℕ) :
-    frontier (range (𝓡c n)) = { y | (∀ i : Fin n, 0 ≤ y i) ∧ ∃ i : Fin n, 0 = y i } := by
+    frontier (range (𝓡c n)) = { y | (∀ i : Fin n, 0 ≤ y i) ∧ ∃ i : Fin n, 0 = y i } :=
   calc frontier (range (𝓡c n))
     _ = frontier ({ y | ∀ i, 0 ≤ y i }) := by
       congr

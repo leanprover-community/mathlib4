@@ -388,7 +388,7 @@ lemma le_smul_of_le_egauge_unitBall_le_mul (ε : ℝ≥0) (hc : 1 < ‖c‖)
       grw [mul_assoc, q.egauge_unitBall_le_of_one_lt_norm hc _]
 
 lemma egauge_unitBall_le_mul_of_le_smul (ε : ℝ≥0) (hc : 1 < ‖c‖)
-    (h : p x ≤ ε • q y) : egauge 𝕜 (p.ball 0 1) x ≤ ε * egauge 𝕜 ((‖c‖₊ • q).ball 0 1) y := by
+    (h : p x ≤ ε • q y) : egauge 𝕜 (p.ball 0 1) x ≤ ε * egauge 𝕜 ((‖c‖₊ • q).ball 0 1) y :=
   calc egauge 𝕜 (p.ball 0 1) x
     _ ≤ ‖c‖ₑ * (p x).toNNReal := p.egauge_unitBall_le_of_one_lt_norm hc _
     _ ≤ ‖c‖ₑ * ((ε • q) y).toNNReal := by gcongr; exact h

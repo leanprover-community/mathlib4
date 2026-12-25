@@ -775,7 +775,7 @@ theorem UniformIntegrable.spec (hp : p ≠ 0) (hp' : p ≠ ∞) (hfu : UniformIn
   obtain ⟨C, hC⟩ : ∃ C : ℝ≥0, ∀ i, μ { x | C ≤ ‖f i x‖₊ } ≤ δ := by
     by_contra! hcon
     choose ℐ hℐ using hcon
-    have (C : ℝ≥0) : C * δ ^ (1 / p.toReal) ≤ eLpNorm (f (ℐ C)) p μ := by
+    have (C : ℝ≥0) : C * δ ^ (1 / p.toReal) ≤ eLpNorm (f (ℐ C)) p μ :=
       calc
         C • δ ^ (1 / p.toReal) ≤ C • μ { x | C ≤ ‖f (ℐ C) x‖₊ } ^ (1 / p.toReal) := by
           gcongr
