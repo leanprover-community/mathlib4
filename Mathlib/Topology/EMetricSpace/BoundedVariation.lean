@@ -433,7 +433,7 @@ theorem inter_uIcc_eq {f : α → E} {s : Set α} (htop : BoundedVariationOn f s
       edist (eVariationOn f (s ∩ Iic x)).toReal (eVariationOn f (s ∩ Iic y)).toReal := by
   wlog! hle : x ≤ y generalizing x y
   · simpa [uIcc_comm, edist_comm] using this hy hx hle.le
-  rw [← eVariationOn.Iic_add_Icc f hle hx, uIcc_of_le hle,
+  rw [← Iic_add_Icc f hle hx, uIcc_of_le hle,
     ENNReal.toReal_add (htop.mono inter_subset_left) (htop.mono inter_subset_left),
     edist_dist, dist_self_add_right, Real.norm_eq_abs, abs_of_nonneg (by positivity),
     ENNReal.ofReal_toReal (htop.mono <| by order)]
