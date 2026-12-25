@@ -168,35 +168,35 @@ def asNatTrans {e f : C ≌ D} (η : e ⟶ f) : e.functor ⟶ f.functor := η
 @[ext, to_dual self]
 lemma hom_ext {e f : C ≌ D} {α β : e ⟶ f} (h : asNatTrans α = asNatTrans β) : α = β := h
 
-@[simp, to_dual self]
+@[simp, cat_nf, to_dual self]
 lemma mkHom_asNatTrans {e f : C ≌ D} (η : e.functor ⟶ f.functor) :
     mkHom (asNatTrans η) = η :=
   rfl
 
-@[simp, to_dual self]
+@[simp, cat_nf, to_dual self]
 lemma asNatTrans_mkHom {e f : C ≌ D} (η : e ⟶ f) :
     asNatTrans (mkHom η) = η :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 lemma id_asNatTrans {e : C ≌ D} : asNatTrans (𝟙 e) = 𝟙 _ := rfl
 
-@[simp, to_dual self, reassoc]
+@[simp, cat_nf, to_dual self, reassoc]
 lemma comp_asNatTrans {e f g : C ≌ D} (α : e ⟶ f) (β : f ⟶ g) :
     asNatTrans (α ≫ β) = asNatTrans α ≫ asNatTrans β :=
   rfl
 
-@[simp]
+@[simp, cat_nf]
 lemma mkHom_id_functor {e : C ≌ D} : mkHom (𝟙 e.functor) = 𝟙 e := rfl
 
-@[simp, to_dual self, reassoc]
+@[simp, cat_nf, to_dual self, reassoc]
 lemma mkHom_comp {e f g : C ≌ D} (α : e.functor ⟶ f.functor) (β : f.functor ⟶ g.functor) :
     mkHom (α ≫ β) = mkHom α ≫ mkHom β :=
   rfl
 
 /-- Construct an isomorphism in `C ≌ D` from a natural isomorphism between the functors
 of the equivalences. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def mkIso {e f : C ≌ D} (η : e.functor ≅ f.functor) : e ≅ f where
   hom := mkHom η.hom
   inv := mkHom η.inv
@@ -205,7 +205,7 @@ attribute [to_dual existing mkIso_inv] mkIso_hom
 
 variable (C D) in
 /-- The `functor` functor that sends an equivalence of categories to its functor. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def functorFunctor : (C ≌ D) ⥤ C ⥤ D where
   obj f := f.functor
   map α := asNatTrans α
@@ -326,13 +326,12 @@ def adjointifyη : 𝟭 C ≅ F ⋙ G := by
 @[reassoc]
 theorem adjointify_η_ε (X : C) :
     F.map ((adjointifyη η ε).hom.app X) ≫ ε.hom.app (F.obj X) = 𝟙 (F.obj X) := by
-  dsimp [adjointifyη, Trans.trans]
-  simp only [comp_id, assoc, map_comp]
-  have := ε.hom.naturality (F.map (η.inv.app X)); dsimp at this; rw [this]; clear this
-  rw [← assoc _ _ (F.map _)]
-  have := ε.hom.naturality (ε.inv.app <| F.obj X); dsimp at this; rw [this]; clear this
-  have := (ε.app <| F.obj X).hom_inv_id; dsimp at this; rw [this]; clear this
-  rw [id_comp]; have := (F.mapIso <| η.app X).hom_inv_id; dsimp at this; rw [this]
+  dsimp [adjointifyη]
+  simp only [cat_nf]
+  rw [cat_nf% ε.hom.naturality (F.map (η.inv.app X)),
+    reassoc_of% cat_nf% ε.hom.naturality (ε.inv.app <| F.obj X),
+    reassoc_of% cat_nf% (ε.app <| F.obj X).hom_inv_id,
+    cat_nf% (F.mapIso <| η.app X).hom_inv_id]
 
 end
 
@@ -344,7 +343,7 @@ protected def mk (F : C ⥤ D) (G : D ⥤ C) (η : 𝟭 C ≅ F ⋙ G) (ε : G �
   ⟨F, G, adjointifyη η ε, ε, adjointify_η_ε η ε⟩
 
 /-- Equivalence of categories is reflexive. -/
-@[implicit_reducible, refl, simps]
+@[implicit_reducible, refl, cat_nfs]
 def refl : C ≌ C :=
   ⟨𝟭 C, 𝟭 C, Iso.refl _, Iso.refl _, fun _ => Category.id_comp _⟩
 
@@ -352,7 +351,7 @@ instance : Inhabited (C ≌ C) :=
   ⟨refl⟩
 
 /-- Equivalence of categories is symmetric. -/
-@[implicit_reducible, symm, simps]
+@[implicit_reducible, symm, cat_nfs]
 def symm (e : C ≌ D) : D ≌ C :=
   ⟨e.inverse, e.functor, e.counitIso.symm, e.unitIso.symm, e.inverse_counitInv_comp⟩
 
@@ -368,7 +367,7 @@ lemma symm_unit (e : C ≌ D) : e.symm.unit = e.counitInv := rfl
 variable {E : Type u₃} [Category.{v₃} E]
 
 /-- Equivalence of categories is transitive. -/
-@[implicit_reducible, trans, simps]
+@[implicit_reducible, trans, cat_nfs]
 def trans (e : C ≌ D) (f : D ≌ E) : C ≌ E where
   functor := e.functor ⋙ f.functor
   inverse := f.inverse ⋙ e.inverse
@@ -383,7 +382,7 @@ functor. -/
 def funInvIdAssoc (e : C ≌ D) (F : C ⥤ E) : e.functor ⋙ e.inverse ⋙ F ≅ F :=
   (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight e.unitIso.symm F ≪≫ F.leftUnitor
 
-@[to_dual (attr := simp) funInvIdAssoc_inv_app]
+@[to_dual (attr := simp, cat_nf) funInvIdAssoc_inv_app]
 theorem funInvIdAssoc_hom_app (e : C ≌ D) (F : C ⥤ E) (X : C) :
     (funInvIdAssoc e F).hom.app X = F.map (e.unitInv.app X) := by
   dsimp [funInvIdAssoc]
@@ -395,7 +394,7 @@ functor. -/
 def invFunIdAssoc (e : C ≌ D) (F : D ⥤ E) : e.inverse ⋙ e.functor ⋙ F ≅ F :=
   (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight e.counitIso F ≪≫ F.leftUnitor
 
-@[to_dual (attr := simp) invFunIdAssoc_inv_app]
+@[to_dual (attr := simp, cat_nf) invFunIdAssoc_inv_app]
 theorem invFunIdAssoc_hom_app (e : C ≌ D) (F : D ⥤ E) (X : D) :
     (invFunIdAssoc e F).hom.app X = F.map (e.counit.app X) := by
   dsimp [invFunIdAssoc]
@@ -403,7 +402,7 @@ theorem invFunIdAssoc_hom_app (e : C ≌ D) (F : D ⥤ E) (X : D) :
 
 /-- If `C` is equivalent to `D`, then `C ⥤ E` is equivalent to `D ⥤ E`. -/
 @[implicit_reducible,
-  simps! functor inverse unitIso_hom_app unitIso_inv_app counitIso_hom_app counitIso_inv_app]
+  cat_nfs! functor inverse unitIso_hom_app unitIso_inv_app counitIso_hom_app counitIso_inv_app]
 def congrLeft (e : C ≌ D) : C ⥤ E ≌ D ⥤ E where
   functor := (whiskeringLeft _ _ _).obj e.inverse
   inverse := (whiskeringLeft _ _ _).obj e.functor
@@ -411,13 +410,11 @@ def congrLeft (e : C ≌ D) : C ⥤ E ≌ D ⥤ E where
   counitIso := (NatIso.ofComponents fun F => e.invFunIdAssoc F)
   functor_unitIso_comp F := by
     ext X
-    dsimp
-    simp only [funInvIdAssoc_inv_app, id_obj, comp_obj, invFunIdAssoc_hom_app,
-      Functor.comp_map, ← F.map_comp, unit_inverse_comp, map_id]
+    simp only [cat_nf, ← F.map_comp, unit_inverse_comp, map_id]
 
 /-- If `C` is equivalent to `D`, then `E ⥤ C` is equivalent to `E ⥤ D`. -/
 @[implicit_reducible,
-  simps! functor inverse unitIso_hom_app unitIso_inv_app counitIso_hom_app counitIso_inv_app]
+  cat_nfs! functor inverse unitIso_hom_app unitIso_inv_app counitIso_hom_app counitIso_inv_app]
 def congrRight (e : C ≌ D) : E ⥤ C ≌ E ⥤ D where
   functor := (whiskeringRight _ _ _).obj e.functor
   inverse := (whiskeringRight _ _ _).obj e.inverse
@@ -428,7 +425,7 @@ def congrRight (e : C ≌ D) : E ⥤ C ≌ E ⥤ D where
 
 variable (E) in
 /-- Promoting `Equivalence.congrRight` to a functor. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def congrRightFunctor : (C ≌ D) ⥤ ((E ⥤ C) ≌ (E ⥤ D)) where
   obj e := e.congrRight
   map {e f} α := mkHom <| (whiskeringRight _ _ _).map <| asNatTrans α
@@ -560,7 +557,7 @@ instance full_inverse (e : C ≌ E) : e.inverse.Full :=
 
 /-- If `e : C ≌ D` is an equivalence of categories, and `iso : e.functor ≅ G` is
 an isomorphism, then there is an equivalence of categories whose functor is `G`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def changeFunctor (e : C ≌ D) {G : C ⥤ D} (iso : e.functor ≅ G) : C ≌ D where
   functor := G
   inverse := e.inverse
@@ -576,7 +573,7 @@ theorem changeFunctor_trans (e : C ≌ D) {G G' : C ⥤ D} (iso₁ : e.functor �
 
 /-- If `e : C ≌ D` is an equivalence of categories, and `iso : e.functor ≅ G` is
 an isomorphism, then there is an equivalence of categories whose inverse is `G`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def changeInverse (e : C ≌ D) {G : D ⥤ C} (iso : e.inverse ≅ G) : C ≌ D where
   functor := e.functor
   inverse := G
@@ -624,7 +621,7 @@ noncomputable def inv (F : C ⥤ D) [F.IsEquivalence] : D ⥤ C where
   map_comp {X Y Z} f g := by apply F.map_injective; simp
 
 /-- Interpret a functor that is an equivalence as an equivalence. -/
-@[implicit_reducible, simps functor, simps -isSimp inverse,
+@[implicit_reducible, cat_nfs functor, simps -isSimp inverse,
   simps! -isSimp unitIso_hom_app unitIso_inv_app
   counitIso_hom_app counitIso_inv_app, stacks 02C3]
 noncomputable def asEquivalence (F : C ⥤ D) [F.IsEquivalence] : C ≌ D where
@@ -716,38 +713,38 @@ namespace Iso
 variable {E : Type u₃} [Category.{v₃} E] {F : C ⥤ E} {G : C ⥤ D} {H : D ⥤ E}
 
 /-- Construct an isomorphism `F ⋙ H.inverse ≅ G` from an isomorphism `F ≅ G ⋙ H.functor`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def compInverseIso {H : D ≌ E} (i : F ≅ G ⋙ H.functor) : F ⋙ H.inverse ≅ G :=
   isoWhiskerRight i H.inverse ≪≫
     associator G _ H.inverse ≪≫ isoWhiskerLeft G H.unitIso.symm ≪≫ G.rightUnitor
 
 /-- Construct an isomorphism `G ≅ F ⋙ H.inverse` from an isomorphism `G ⋙ H.functor ≅ F`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def isoCompInverse {H : D ≌ E} (i : G ⋙ H.functor ≅ F) : G ≅ F ⋙ H.inverse :=
   G.rightUnitor.symm ≪≫ isoWhiskerLeft G H.unitIso ≪≫ (associator _ _ _).symm ≪≫
     isoWhiskerRight i H.inverse
 
 /-- Construct an isomorphism `G.inverse ⋙ F ≅ H` from an isomorphism `F ≅ G.functor ⋙ H`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def inverseCompIso {G : C ≌ D} (i : F ≅ G.functor ⋙ H) : G.inverse ⋙ F ≅ H :=
   isoWhiskerLeft G.inverse i ≪≫ (associator _ _ _).symm ≪≫
     isoWhiskerRight G.counitIso H ≪≫ H.leftUnitor
 
 /-- Construct an isomorphism `H ≅ G.inverse ⋙ F` from an isomorphism `G.functor ⋙ H ≅ F`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def isoInverseComp {G : C ≌ D} (i : G.functor ⋙ H ≅ F) : H ≅ G.inverse ⋙ F :=
   H.leftUnitor.symm ≪≫ isoWhiskerRight G.counitIso.symm H ≪≫ associator _ _ _
     ≪≫ isoWhiskerLeft G.inverse i
 
 /-- As a special case, given two equivalences `G` and `G'` between the same categories,
 construct an isomorphism `G.inverse ≅ G.inverse` from an isomorphism `G.functor ≅ G.functor`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def isoInverseOfIsoFunctor {G G' : C ≌ D} (i : G.functor ≅ G'.functor) : G.inverse ≅ G'.inverse :=
   isoCompInverse ((isoWhiskerLeft G.inverse i).symm ≪≫ G.counitIso) ≪≫ leftUnitor G'.inverse
 
 /-- As a special case, given two equivalences `G` and `G'` between the same categories,
 construct an isomorphism `G.functor ≅ G.functor` from an isomorphism `G.inverse ≅ G.inverse`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def isoFunctorOfIsoInverse {G G' : C ≌ D} (i : G.inverse ≅ G'.inverse) : G.functor ≅ G'.functor :=
   isoInverseOfIsoFunctor (G := G.symm) (G' := G'.symm) i
 
