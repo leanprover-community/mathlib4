@@ -472,13 +472,12 @@ lemma ι_δ_whiskerRight_of_gt (i : Fin (p + 2)) (j : Fin (p + 1))
       stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
       stdSimplex.objMk₁_of_castSucc_lt]
 
+attribute [local grind =>] Fin.castSucc_castPred in
 @[reassoc]
 lemma δ_ι_of_gt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : j.succ < i := by grind) :
     stdSimplex.{u}.δ i ≫ ι j = ι (j.castPred (by grind)) ≫
       stdSimplex.δ (i.pred (by grind)) ▷ Δ[1] := by
-  rw [ι_δ_whiskerRight_of_gt _ _
-    (by rwa [← Fin.succ_lt_succ_iff, Fin.castSucc_castPred, Fin.succ_pred])]
-  simp
+  simp (discharger := grind) [ι_δ_whiskerRight_of_gt]
 
 lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
     (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.succ) =
