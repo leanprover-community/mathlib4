@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Equivalence of real-valued absolute values
 
-Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are *equivalent* if there exists a
+Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are _equivalent_ if there exists a
 positive real number `c` such that `v₁ x ^ c = v₂ x` for all `x : R`.
 -/
 
@@ -24,7 +24,7 @@ section OrderedSemiring
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S]
   (v w : AbsoluteValue R S)
 
-/-- Two absolute values `v` and `w` are *equivalent* if `v x ≤ v y` precisely when
+/-- Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
 `w x ≤ w y`.
 
 Note that for real absolute values this condition is equivalent to the existence of a positive
@@ -94,7 +94,7 @@ variable {R S : Type*} [Field R] [Semifield S] [LinearOrder S] {v w : AbsoluteVa
 
 /-- An absolute value is equivalent to the trivial iff it is trivial itself. -/
 @[simp]
-lemma isEquiv_trivial_iff_eq_trivial [DecidablePred fun x : R ↦ x = 0] [NoZeroDivisors R]
+lemma isEquiv_trivial_iff_eq_trivial [DecidablePred fun x : R ↦ x = 0]
     [IsStrictOrderedRing S] {f : AbsoluteValue R S} :
     f.IsEquiv .trivial ↔ f = .trivial :=
   ⟨fun h ↦ by aesop (add simp [h.eq_one_iff, AbsoluteValue.trivial]), fun h ↦ h ▸ .rfl⟩
@@ -162,10 +162,11 @@ variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue 
 
 /--
 Suppose that
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `w a = 1`.
+
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `w a = 1`.
 
 Then there is a common divergent point `k` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.
@@ -191,10 +192,11 @@ private theorem exists_one_lt_lt_one_pi_of_eq_one (ha : 1 < v i a) (haj : ∀ j 
 
 /--
 Suppose that
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `1 < w a`.
+
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `1 < w a`.
 
 Then there is a common divergent point `k : R` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.
@@ -267,16 +269,22 @@ theorem exists_one_lt_lt_one_pi_of_not_isEquiv (h : ∀ i, (v i).IsNontrivial)
       let ⟨c, hc⟩ := exists_one_lt_lt_one_pi_of_eq_one ha.1 ha.2 ha₁ hb.1 (hb.2 ⟨j, .inr rfl⟩
         (by grind))
       refine ⟨c, hc.1, fun k hk ↦ ?_⟩
-      rcases eq_or_ne k j with (rfl | h); try exact hc.2.2; exact hc.2.1 ⟨k, h⟩ (by grind)
+      rcases eq_or_ne k j with (rfl | h)
+      · exact hc.2.2
+      · exact hc.2.1 ⟨k, h⟩ (by grind)
     rcases ha₁.lt_or_gt with (ha_lt | ha_gt)
     · -- If `v j a < 1` then `a` works as the divergent point.
       refine ⟨a, ha.1, fun k hk ↦ ?_⟩
-      rcases eq_or_ne k j with (rfl | h); try exact ha_lt; exact ha.2 ⟨k, h⟩ (by grind)
+      rcases eq_or_ne k j with (rfl | h)
+      · exact ha_lt
+      · exact ha.2 ⟨k, h⟩ (by grind)
     · -- If `1 < v j a` then take a large enough value from the sequence `b / (1 + a ^ (-n))`.
       let ⟨c, hc⟩ := exists_one_lt_lt_one_pi_of_one_lt ha.1 ha.2 ha_gt hb.1 (hb.2 ⟨j, .inr rfl⟩
         (by grind))
       refine ⟨c, hc.1, fun k hk ↦ ?_⟩
-      rcases eq_or_ne k j with (rfl | h); try exact hc.2.2; exact hc.2.1 ⟨k, h⟩ (by grind)
+      rcases eq_or_ne k j with (rfl | h)
+      · exact hc.2.2
+      · exact hc.2.1 ⟨k, h⟩ (by grind)
 
 end LinearOrderedField
 
@@ -291,12 +299,12 @@ theorem IsEquiv.log_div_log_pos (h : v.IsEquiv w) {a : F} (ha₀ : a ≠ 0) (ha�
   rcases ha₁.lt_or_gt with hwa | hwa
   · simpa using div_pos (neg_pos_of_neg <| log_neg (w.pos ha₀) (hwa))
       (neg_pos_of_neg <| log_neg (v.pos ha₀) (h.lt_one_iff.2 hwa))
-  · exact div_pos (log_pos <| hwa) (log_pos (h.one_lt_iff.2 hwa))
+  · exact div_pos (log_pos hwa) (log_pos (h.one_lt_iff.2 hwa))
 
 /--
-If $v$ and $w$ are two real absolute values on a field $F$, equivalent in the sense that
-$v(x) \leq v(y)$ if and only if $w(x) \leq w(y)$, then $\frac{\log (v(a))}{\log (w(a))}$ is
-constant for all $0 \neq a\in F$ with $v(a) \neq 1$.
+If `v` and `w` are two real absolute values on a field `F`, equivalent in the sense that
+$`v(x) \leq v(y)` if and only if $`w(x) \leq w(y)`, then $`\frac{\log (v(a))}{\log (w(a))}` is
+constant for all $`0 \neq a\in F` with $`v(a) \neq 1`.
 -/
 theorem IsEquiv.log_div_log_eq_log_div_log (h : v.IsEquiv w)
     {a : F} (ha₀ : a ≠ 0) (ha₁ : v a ≠ 1) {b : F} (hb₀ : b ≠ 0) (hb₁ : v b ≠ 1) :
@@ -388,5 +396,52 @@ theorem isEquiv_iff_isHomeomorph (v w : AbsoluteValue F ℝ) :
       continuous_id |>.tendsto 0 |>.comp h ⟩
 
 end Real
+
+section WeakApproximation
+
+open Filter
+open scoped Topology
+
+variable {F : Type*} [Field F]
+
+/--
+If `v : ι → AbsoluteValue F ℝ` is a finite family of nontrivial, pairwise inequivalent
+real absolute values on a field `F`, then the diagonal embedding
+`algebraMap F ((i : ι) → WithAbs (v i))` has dense range.
+
+This is the abstract weak approximation theorem; see
+`NumberField.InfinitePlace.denseRange_algebraMap_pi` for the number-field special case.
+-/
+theorem denseRange_algebraMap_pi {ι : Type*} [Finite ι] {v : ι → AbsoluteValue F ℝ}
+    (h : ∀ i, (v i).IsNontrivial)
+    (hv : Pairwise fun i j ↦ ¬(v i).IsEquiv (v j)) :
+    DenseRange <| algebraMap F ((i : ι) → WithAbs (v i)) := by
+  classical
+  have := Fintype.ofFinite ι
+  refine Metric.denseRange_iff.mpr fun z r hr ↦ ?_
+  choose a hx using exists_one_lt_lt_one_pi_of_not_isEquiv h hv
+  let y := fun n : ℕ ↦ ∑ i, (1 / (1 + (a i)⁻¹ ^ n)) * WithAbs.equiv (v i) (z i)
+  have htend : atTop.Tendsto (fun n i ↦ (WithAbs.equiv (v i)).symm (y n)) (𝓝 z) := by
+    refine tendsto_pi_nhds.mpr fun u ↦ ?_
+    simp_rw [← Fintype.sum_pi_single u z, y, map_sum, map_mul]
+    refine tendsto_finsetSum _ fun w _ ↦ ?_
+    by_cases hw : u = w
+    · rw [← hw, Pi.single_eq_same]
+      have hlt : (v u) (a u)⁻¹ < 1 := by
+        simpa [← inv_pow, inv_lt_one_iff₀] using Or.inr (hx u).1
+      simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one hlt).mul_const (z u)
+    · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (v i)) hw (z w)]
+      have hgt : 1 < (v u) (a w)⁻¹ := by
+        rw [map_inv₀]
+        refine one_lt_inv_iff₀.mpr ⟨(v u).pos_iff.mpr fun ha ↦ ?_, (hx w).2 u hw⟩
+        linarith [map_zero (v w) ▸ ha ▸ (hx w).1]
+      have := (v u).tendsto_div_one_add_pow_nhds_zero hgt
+      simp_rw [← WithAbs.norm_toAbs_eq] at this
+      simpa using (tendsto_zero_iff_norm_tendsto_zero.2 this).mul_const
+        ((WithAbs.equiv (v u)).symm _)
+  let ⟨N, hN⟩ := Metric.tendsto_atTop.1 htend r hr
+  exact ⟨y N, dist_comm z (algebraMap F _ (y N)) ▸ hN N le_rfl⟩
+
+end WeakApproximation
 
 end AbsoluteValue

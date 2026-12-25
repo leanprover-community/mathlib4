@@ -25,12 +25,12 @@ topology" also occur in the literature.
 
 ## Main statements
 
-- `PrimitiveSpectrum.isTopologicalBasis_relativeLower` - the sets `(hull a)ᶜ` form a basis for the
+* `PrimitiveSpectrum.isTopologicalBasis_relativeLower` - the sets `(hull a)ᶜ` form a basis for the
   relative lower topology on `T`.
-- `PrimitiveSpectrum.isOpen_iff` - for a complete lattice, the sets `(hull a)ᶜ` are the relative
+* `PrimitiveSpectrum.isOpen_iff` - for a complete lattice, the sets `(hull a)ᶜ` are the relative
   topology.
-- `PrimitiveSpectrum.gc` - the `kernel` and the `hull` form a Galois connection
-- `PrimitiveSpectrum.gi` - when `T` generates `α`, the Galois connection becomes an insertion.
+* `PrimitiveSpectrum.gc` - the `kernel` and the `hull` form a Galois connection
+* `PrimitiveSpectrum.gi` - when `T` generates `α`, the Galois connection becomes an insertion.
 
 ## Implementation notes
 
@@ -44,13 +44,14 @@ primitive spectrum of the lattice of M-ideals of a Banach space.
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
-* [Henriksen et al, *Joincompact spaces, continuous lattices and C⋆-algebras*][henriksen_et_al1997]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
+  Scott, _A Compendium of Continuous Lattices_]
+* {cite "henriksen_et_al1997"}[M. Henriksen, R. Kopperman, J. Mack, D. W. B. Somerset,
+  _Joincompact spaces, continuous lattices and C⋆-algebras_]
 
 ## Tags
 
 lower topology, hull-kernel topology, Jacobson topology, structure topology, primitive spectrum
-
 -/
 
 @[expose] public section
@@ -111,22 +112,22 @@ Lower topology.
 -/
 lemma isTopologicalBasis_relativeLower (hT : ∀ p ∈ T, InfPrime p) :
     IsTopologicalBasis { S : Set T | ∃ (a : α), (hull T a)ᶜ = S } := by
-  convert! isTopologicalBasis_subtype Topology.IsLower.isTopologicalBasis (· ∈ T)
-  ext R
-  simp only [preimage_compl, mem_setOf_eq, IsLower.lowerBasis, mem_image, exists_exists_and_eq_and]
-  constructor <;> intro ha
-  · obtain ⟨a, ha'⟩ := ha
+  convert isTopologicalBasis_subtype Topology.IsLower.isTopologicalBasis (· ∈ T)
+  simp only [preimage_compl, mem_ofPred_eq, mem_eq_mem, IsLower.lowerBasis, mem_image,
+    exists_exists_and_eq_and]
+  constructor
+  · rintro ⟨a, ha'⟩
     use {a}
-    rw [← (Function.Injective.preimage_image Subtype.val_injective R), ← ha']
+    rw [← ha', ← Subtype.val_injective.preimage_image (hull T a)ᶜ]
     simp only [finite_singleton, upperClosure_singleton, UpperSet.coe_Ici, image_val_compl,
       Subtype.image_preimage_coe, sdiff_self_inter, preimage_sdiff, Subtype.coe_preimage_self,
       true_and]
     exact compl_eq_univ_sdiff (Subtype.val ⁻¹' Ici a)
-  · obtain ⟨F, hF⟩ := ha
-    lift F to Finset α using hF.1
+  · rintro ⟨F, hFfin, hF⟩
+    lift F to Finset α using hFfin
     use Finset.inf F id
     ext
-    simp [hull_finsetInf hT, ← hF.2]
+    simp [hull_finsetInf hT, ← hF]
 
 end PrimitiveSpectrum
 
@@ -181,6 +182,7 @@ def OrderGenerates := ∀ (a : α), ∃ (S : Set T), a = kernel S
 
 variable {T}
 
+set_option backward.isDefEq.respectTransparency false in
 /--
 When `T` is order generating, the `kernel` and the `hull` form a Galois insertion
 -/
@@ -206,12 +208,12 @@ lemma hull_kernel_of_isClosed [TopologicalSpace α] [IsLower α]
 
 lemma closedsGC_closureOperator [TopologicalSpace α] [IsLower α]
     (hT : ∀ p ∈ T, InfPrime p) (hG : OrderGenerates T) (S : Set T) :
-    (TopologicalSpace.Closeds.gc (α := T)).closureOperator S = hull T (kernel S) := by
+    (TopologicalSpace.Closeds.gc (X := T)).closureOperator S = hull T (kernel S) := by
   simp only [GaloisConnection.closureOperator_apply, Closeds.coe_closure, closure, le_antisymm_iff]
   constructor
   · exact fun ⦃a⦄ a ↦ a (hull T (kernel S)) ⟨(isClosed_iff hT).mpr ⟨kernel S, rfl⟩,
       image_subset_iff.mp (fun _ hbS => sInf_le hbS)⟩
-  · simp_rw [le_eq_subset, subset_sInter_iff]
+  · simp_rw [subset_sInter_iff]
     intro R hR
     rw [← (hull_kernel_of_isClosed hT hG hR.1), ← gc_closureOperator]
     exact ClosureOperator.monotone _ hR.2

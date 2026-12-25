@@ -34,7 +34,8 @@ The general theory should be built assuming `[IsContinuousRiemannianBundle F E]`
 the tangent bundle. As instances related to Riemannian bundles are both costly and quite specific,
 they are scoped to the `Bundle` namespace.
 
-## Keywords
+## Tags
+
 Vector bundle, Riemannian metric
 -/
 
@@ -54,7 +55,7 @@ local notation "⟪" x ", " y "⟫" => inner ℝ x y
 
 variable (F E) in
 /-- Consider a real vector bundle in which each fiber is endowed with an inner product.
-We say that the bundle is *Riemannian* if the inner product depends continuously on the base point.
+We say that the bundle is _Riemannian_ if the inner product depends continuously on the base point.
 This assumption is spelled `IsContinuousRiemannianBundle F E` where `F` is the model fiber,
 and `E : B → Type*` is the bundle. -/
 class IsContinuousRiemannianBundle : Prop where
@@ -69,7 +70,6 @@ section Trivial
 
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [InnerProductSpace ℝ F₁]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A trivial vector bundle, in which the model fiber has an inner product,
 is a Riemannian bundle. -/
 instance : IsContinuousRiemannianBundle F₁ (Bundle.Trivial B F₁) := by
@@ -183,7 +183,8 @@ lemma eventually_norm_symmL_trivializationAt_self_comp_lt (x : B) {r : ℝ} (hr 
   let w := (trivializationAt F E x).continuousLinearMapAt ℝ y v
   suffices ‖((trivializationAt F E x).symmL ℝ x) w‖ ^ 2 ≤ r' ^ 2 * ‖v‖ ^ 2 from
     le_of_sq_le_sq (by simpa [mul_pow]) (by positivity)
-  simp only [Trivialization.symmL_apply, ← real_inner_self_eq_norm_sq, hg]
+  simp only [Trivialization.symmL_apply, mem_baseSet_trivializationAt,
+    ← real_inner_self_eq_norm_sq, hg]
   have hgy : g y v v = g' y w w := by
     rw [inCoordinates_apply_eq₂ h'y h'y (Set.mem_univ _)]
     have A : ((trivializationAt F E x).symm y)
@@ -228,8 +229,8 @@ lemma eventually_norm_trivializationAt_lt (x : B) :
       ((trivializationAt F E x).symmL ℝ x) = ContinuousLinearMap.id _ _ := by
     ext v
     have h'x : x ∈ (trivializationAt F E x).baseSet := FiberBundle.mem_baseSet_trivializationAt' x
-    simp only [Trivialization.continuousLinearMapAt_apply, Trivialization.symmL_apply, comp_apply,
-      id_apply]
+    simp only [Trivialization.continuousLinearMapAt_apply, Trivialization.symmL_apply,
+      mem_baseSet_trivializationAt, comp_apply, id_apply]
     convert! ((trivializationAt F E x).continuousLinearEquivAt ℝ _ h'x).apply_symm_apply v
     simp [Trivialization.coe_continuousLinearEquivAt_eq _ h'x]
   have : (trivializationAt F E x).continuousLinearMapAt ℝ y =
@@ -286,7 +287,7 @@ lemma eventually_norm_symmL_trivializationAt_comp_self_lt (x : B) {r : ℝ} (hr 
   let w := (trivializationAt F E x).continuousLinearMapAt ℝ x v
   suffices ‖((trivializationAt F E x).symmL ℝ y) w‖ ^ 2 ≤ r' ^ 2 * ‖v‖ ^ 2 from
     le_of_sq_le_sq (by simpa [mul_pow]) (by positivity)
-  simp only [Trivialization.symmL_apply, ← real_inner_self_eq_norm_sq, hg]
+  simp only [Trivialization.symmL_apply, h'y, ← real_inner_self_eq_norm_sq, hg]
   have hgx : g x v v = g' x w w := by
     rw [inCoordinates_apply_eq₂ h'x h'x (Set.mem_univ _)]
     have A : ((trivializationAt F E x).symm x)
@@ -333,8 +334,8 @@ lemma eventually_norm_symmL_trivializationAt_lt (x : B) :
       ((trivializationAt F E x).symmL ℝ x) = ContinuousLinearMap.id _ _ := by
     ext v
     have h'x : x ∈ (trivializationAt F E x).baseSet := FiberBundle.mem_baseSet_trivializationAt' x
-    simp only [Trivialization.continuousLinearMapAt_apply, Trivialization.symmL_apply, comp_apply,
-      id_apply]
+    simp only [Trivialization.continuousLinearMapAt_apply, Trivialization.symmL_apply,
+      mem_baseSet_trivializationAt, comp_apply, id_apply]
     convert! ((trivializationAt F E x).continuousLinearEquivAt ℝ _ h'x).apply_symm_apply v
     simp [Trivialization.coe_continuousLinearEquivAt_eq _ h'x]
   have : (trivializationAt F E x).symmL ℝ y =
@@ -360,13 +361,15 @@ variable
 open Bornology
 
 variable (E) in
-/-- A family of inner product space structures on the fibers of a fiber bundle, defining the same
+/--
+A family of inner product space structures on the fibers of a fiber bundle, defining the same
 topology as the already existing one. This family is not assumed to be continuous or smooth: to
 guarantee continuity, resp. smoothness, of the inner product as a function of the base point,
 use `ContinuousRiemannianMetric` or `ContMDiffRiemannianMetric`.
 
 This structure is used through `RiemannianBundle` for typeclass inference, to register the inner
-product space structure on the fibers without creating diamonds. -/
+product space structure on the fibers without creating diamonds.
+-/
 structure RiemannianMetric where
   /-- The inner product along the fibers of the bundle. -/
   inner (b : B) : E b →L[ℝ] E b →L[ℝ] ℝ
@@ -377,12 +380,14 @@ structure RiemannianMetric where
   continuousAt (b : B) : ContinuousAt (fun (v : E b) ↦ inner b v v) 0
   isVonNBounded (b : B) : IsVonNBounded ℝ {v : E b | inner b v v < 1}
 
-/-- `Core` structure associated to a family of inner products on the fibers of a fiber bundle. This
+/--
+`Core` structure associated to a family of inner products on the fibers of a fiber bundle. This
 is an auxiliary construction to endow the fibers with an inner product space structure without
 creating diamonds.
 
 Warning: Do not use this `Core` structure if the space you are interested in already has a norm
-instance defined on it, otherwise this will create a second non-defeq norm instance! -/
+instance defined on it, otherwise this will create a second non-defeq norm instance!
+-/
 @[reducible] noncomputable def RiemannianMetric.toCore (g : RiemannianMetric E) (b : B) :
     InnerProductSpace.Core ℝ (E b) where
   inner v w := g.inner b v w
@@ -398,6 +403,7 @@ instance defined on it, otherwise this will create a second non-defeq norm insta
 variable (E) in
 /-- Class used to create an inner product structure space on the fibers of a fiber bundle, without
 creating diamonds. Use as follows:
+
 * `instance : RiemannianBundle E := ⟨g⟩` where `g : RiemannianMetric E` registers the inner product
   space on the fibers;
 * `instance : RiemannianBundle E := ⟨g.toRiemannianMetric⟩` where
@@ -409,7 +415,7 @@ creating diamonds. Use as follows:
   `[IsContinuousRiemannianBundle]` instances.
 
 Note that this is only useful when there is a preexisting topology in the fibers of a vector
-bundle, like for the tangent bundle. This should *not* be used to express theorems for general
+bundle, like for the tangent bundle. This should _not_ be used to express theorems for general
 bundles with a metric. Instead, use
 ```
 variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
@@ -421,13 +427,15 @@ class RiemannianBundle where
   /-- The family of inner products on the fibers -/
   g : RiemannianMetric E
 
-/-- A fiber in a bundle satisfying the `[RiemannianBundle E]` typeclass inherits
+/--
+A fiber in a bundle satisfying the `[RiemannianBundle E]` typeclass inherits
 a `NormedAddCommGroup` structure.
 
 The normal priority for an instance which always applies like this one should be 100.
 We use 80 as this is rather specialized, so we want other paths to be tried first typically.
 As this instance is quite specific and very costly because of higher-order unification, we
-also scope it to the `Bundle` namespace. -/
+also scope it to the `Bundle` namespace.
+-/
 noncomputable scoped instance (priority := 80)
     {B : Type*} {E : B → Type*} [(b : B) → TopologicalSpace (E b)]
     [(b : B) → AddCommGroup (E b)] [(b : B) → Module ℝ (E b)]
@@ -443,13 +451,15 @@ noncomputable scoped instance (priority := 80)
     NormedAddCommGroup (E b) := fast_instance%
   (h.g.toCore b).toNormedAddCommGroupOfTopology (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-/-- A fiber in a bundle satisfying the `[RiemannianBundle E]` typeclass inherits
+/--
+A fiber in a bundle satisfying the `[RiemannianBundle E]` typeclass inherits
 an `InnerProductSpace ℝ` structure.
 
 The normal priority for an instance which always applies like this one should be 100.
 We use 80 as this is rather specialized, so we want other paths to be tried first typically.
 As this instance is quite specific and very costly because of higher-order unification, we
-also scope it to the `Bundle` namespace. -/
+also scope it to the `Bundle` namespace.
+-/
 noncomputable scoped instance (priority := 80)
     {B : Type*} {E : B → Type*} [(b : B) → TopologicalSpace (E b)]
     [(b : B) → AddCommGroup (E b)] [(b : B) → Module ℝ (E b)]
@@ -459,12 +469,14 @@ noncomputable scoped instance (priority := 80)
   .ofCoreOfTopology (h.g.toCore b) (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 variable (F E) in
-/-- A family of inner product space structures on the fibers of a fiber bundle, defining the same
+/--
+A family of inner product space structures on the fibers of a fiber bundle, defining the same
 topology as the already existing one, and varying continuously with the base point. See also
 `ContMDiffRiemannianMetric` for a smooth version.
 
 This structure is used through `RiemannianBundle` for typeclass inference, to register the inner
-product space structure on the fibers without creating diamonds. -/
+product space structure on the fibers without creating diamonds.
+-/
 structure ContinuousRiemannianMetric where
   /-- The inner product along the fibers of the bundle. -/
   inner (b : B) : E b →L[ℝ] E b →L[ℝ] ℝ
@@ -497,7 +509,7 @@ that the bundle is a continuous Riemannian bundle. -/
 instance (g : ContinuousRiemannianMetric F E) :
     letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩;
     IsContinuousRiemannianBundle F E := by
-  letI : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
+  let : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
   exact ⟨⟨g.inner, g.continuous, fun b v w ↦ rfl⟩⟩
 
 end Construction

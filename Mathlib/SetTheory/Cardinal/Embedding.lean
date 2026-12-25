@@ -5,10 +5,10 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Fin.Tuple.Embedding
-public import Mathlib.Data.Set.Card
 public import Mathlib.SetTheory.Cardinal.NatCard
+
+import Mathlib.Data.Set.Finite.Range
 
 /-! # Existence of embeddings from finite types
 
@@ -18,16 +18,13 @@ Let `s : Set α` be a finite set.
   If `s.ncard + n ≤ ENat.card α`,
   then there exists an embedding `Fin n ↪ α`
   whose range is disjoint from `s`.
-
 * `Fin.Embedding.exists_embedding_disjoint_range_of_add_le_Nat_card`
   If `α` is finite and `s.ncard + n ≤ Nat.card α`,
   then there exists an embedding `Fin n ↪ α`
   whose range is disjoint from `s`.
-
 * `Fin.Embedding.restrictSurjective_of_add_le_ENatCard`
   If `m + n ≤ ENat.card α`, then the restriction map
   from `Fin (m + n) ↪ α` to `Fin m ↪ α` is surjective.
-
 * `Fin.Embedding.restrictSurjective_of_add_le_natCard`
   If `α` is finite and `m + n ≤ Nat.card α`, then the restriction
   map from `Fin (m + n) ↪ α` to `Fin m ↪ α` is surjective.
@@ -55,15 +52,19 @@ theorem exists_embedding_disjoint_range_of_add_le_ENat_card
     apply nonempty_of_card_le
     rwa [Fintype.card_fin, ← add_le_add_iff_left s.ncard,
       ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq,
-        ncard_add_ncard_compl, ← ENat.coe_le_coe,
-        ← ENat.card_eq_coe_natCard, ENat.coe_add]
+        ncard_add_ncard_compl, ← ENat.natCast_le_natCast,
+        ← ENat.card_eq_coe_natCard, ENat.natCast_add]
   · exact ⟨valEmbedding.trans s.toFinite.infinite_compl.to_subtype.natEmbedding⟩
 
-theorem exists_embedding_disjoint_range_of_add_le_Nat_card
+theorem exists_embedding_disjoint_range_of_add_le_natCard
     [Finite α] (hs : s.ncard + n ≤ Nat.card α) :
     ∃ y : Fin n ↪ α, Disjoint s (range y) := by
   apply exists_embedding_disjoint_range_of_add_le_ENat_card
-  rwa [← ENat.coe_add, ENat.card_eq_coe_natCard, ENat.coe_le_coe]
+  rwa [← ENat.natCast_add, ENat.card_eq_coe_natCard, ENat.natCast_le_natCast]
+
+@[deprecated (since := "2026-10-27")]
+alias exists_embedding_disjoint_range_of_add_le_Nat_card :=
+  exists_embedding_disjoint_range_of_add_le_natCard
 
 theorem restrictSurjective_of_add_le_ENatCard (hn : m + n ≤ ENat.card α) :
     Surjective (fun (x : Fin (m + n) ↪ α) ↦ (Fin.castAddEmb n).trans x) := by
@@ -83,7 +84,7 @@ theorem restrictSurjective_of_le_ENatCard (hmn : m ≤ n) (hn : n ≤ ENat.card 
 theorem restrictSurjective_of_add_le_natCard [Finite α] (hn : m + n ≤ Nat.card α) :
     Surjective (fun x : Fin (m + n) ↪ α ↦ (castAddEmb n).trans x) := by
   apply restrictSurjective_of_add_le_ENatCard
-  rwa [← ENat.coe_add, ENat.card_eq_coe_natCard, ENat.coe_le_coe]
+  rwa [← ENat.natCast_add, ENat.card_eq_coe_natCard, ENat.natCast_le_natCast]
 
 theorem restrictSurjective_of_le_natCard [Finite α] (hmn : m ≤ n) (hn : n ≤ Nat.card α) :
     Function.Surjective (fun x : Fin n ↪ α ↦ (castLEEmb hmn).trans x) := by

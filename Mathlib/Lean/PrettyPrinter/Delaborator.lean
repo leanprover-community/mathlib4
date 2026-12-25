@@ -5,18 +5,19 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Init
-public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Lean.Meta.Basic
+
+import Lean.PrettyPrinter.Delaborator.Basic
 
 /-!
 # Additions to the delaborator
 -/
 
-@[expose] public section
+public section
 
 namespace Lean.PrettyPrinter.Delaborator
 
-open SubExpr
+open Delaborator.SubExpr
 
 /-- Assuming the current expression in a lambda or pi,
 descend into the body using an unused name generated from the binder's name.
@@ -47,5 +48,13 @@ def annotateGoToDef (stx : Term) (target : Name) : DelabM Term := do
 /-- Annotates `stx` with the go-to-def information of the notation used in `stx`. -/
 def annotateGoToSyntaxDef (stx : Term) : DelabM Term := do
   annotateGoToDef stx stx.raw.getKind
+
+/-- Version of {name}`withNaryFn`, but peeling off one layer of function applications if needed -/
+meta def SubExpr.withFn
+    {α : Type} {m : Type → Type} [Monad m] [MonadReaderOf SubExpr m]
+    [MonadWithReaderOf SubExpr m] (x : m α) : m α := do
+  let e ← getExpr
+  let newPos := (← getPos).pushAppFn
+  withTheReader SubExpr (fun cfg ↦ { cfg with expr := e.getApp, pos := newPos }) x
 
 end Lean.PrettyPrinter.Delaborator

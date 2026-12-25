@@ -14,7 +14,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory
 Given an embedding of complex shapes `e : c.Embedding c'` and a preadditive
 category `C`, we define a fully faithful functor
 `e.extendHomotopyFunctor C : HomotopyCategory C c ⥤ HomotopyCategory C c'`.
-
 -/
 
 @[expose] public section
@@ -158,7 +157,6 @@ lemma ofExtend_extend (h : Homotopy f g) (e : c.Embedding c') [e.IsRelIff] :
     (h.extend e).ofExtend = h := by
   ext i j
   simp [ofExtend_hom, h.extend_hom_eq e rfl rfl]
-
 
 /-- If `e : c.Embedding c'` is an embedding of complex shapes,
 `f` and `g` are morphism between cochain complexes of shape `c`,

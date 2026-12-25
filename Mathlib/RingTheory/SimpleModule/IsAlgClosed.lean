@@ -6,7 +6,8 @@ Authors: Junyan Xu
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 /-!
 # Wedderburn–Artin Theorem over an algebraically closed field

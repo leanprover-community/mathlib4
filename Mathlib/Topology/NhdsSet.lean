@@ -5,6 +5,7 @@ Authors: Floris van Doorn, Patrick Massot
 -/
 module
 
+public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Topology.Neighborhoods
 
 /-!
@@ -16,11 +17,13 @@ In this file we define the filter `𝓝ˢ s` or `nhdsSet s` consisting of all ne
 ## Main Properties
 
 There are a couple different notions equivalent to `s ∈ 𝓝ˢ t`:
+
 * `s ⊆ interior t` using `subset_interior_iff_mem_nhdsSet`
 * `∀ x : X, x ∈ t → s ∈ 𝓝 x` using `mem_nhdsSet_iff_forall`
 * `∃ U : Set X, IsOpen U ∧ t ⊆ U ∧ U ⊆ s` using `mem_nhdsSet_iff_exists`
 
 Furthermore, we have the following results:
+
 * `monotone_nhdsSet`: `𝓝ˢ` is monotone
 * In T₁-spaces, `𝓝ˢ` is strictly monotone and hence injective:
   `strict_mono_nhdsSet`/`injective_nhdsSet`. These results are in
@@ -29,7 +32,9 @@ Furthermore, we have the following results:
 
 public section
 
-open Set Filter Topology
+open Set Filter
+
+open scoped Topology
 
 variable {α X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : Filter X}
   {s t s₁ s₂ t₁ t₂ : Set X} {x : X}
@@ -124,12 +129,12 @@ theorem nhdsSet_empty : 𝓝ˢ (∅ : Set X) = ⊥ := by rw [isOpen_empty.nhdsSe
 theorem mem_nhdsSet_empty : s ∈ 𝓝ˢ (∅ : Set X) := by simp
 
 @[simp]
-lemma nhdsSet_eq_bot_iff {α : Type*} [TopologicalSpace α] {s : Set α} :
+lemma nhdsSet_eq_bot_iff {X : Type*} [TopologicalSpace X] {s : Set X} :
     𝓝ˢ s = ⊥ ↔ s = ∅ where
   mp := by simp [← empty_mem_iff_bot, mem_nhdsSet_iff_forall, eq_empty_iff_forall_notMem]
   mpr := by simp +contextual
 
-lemma nhdsSet_neBot_iff {α : Type*} [TopologicalSpace α] {s : Set α} :
+lemma nhdsSet_neBot_iff {X : Type*} [TopologicalSpace X] {s : Set X} :
     (𝓝ˢ s).NeBot ↔ s.Nonempty :=
   not_iff_not.mp <| by simp [not_nonempty_iff_eq_empty]
 

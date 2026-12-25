@@ -7,15 +7,13 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Gluing
-public import Mathlib.CategoryTheory.Limits.Opposites
-public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
 /-!
 # Fibred products of schemes
 
 In this file we construct the fibred product of schemes via gluing.
-We roughly follow [har77] Theorem 3.3.
+We roughly follow {cite "har77"}[Hartshorne 1977], Theorem 3.3.
 
 In particular, the main construction is to show that for an open cover `{ Uᵢ }` of `X`, if there
 exist fibred products `Uᵢ ×[Z] Y` for each `i`, then there exists a fibred product `X ×[Z] Y`.
@@ -24,10 +22,12 @@ Then, for constructing the fibred product for arbitrary schemes `X, Y, Z`, we ca
 construction to reduce to the case where `X, Y, Z` are all affine, where fibred products are
 constructed via tensor products.
 
+## References
+
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -42,8 +42,8 @@ namespace Pullback
 variable {X Y Z : Scheme.{u}} (𝒰 : OpenCover.{u} X) (f : X ⟶ Z) (g : Y ⟶ Z)
 variable [∀ i, HasPullback (𝒰.f i ≫ f) g]
 
-/-- The intersection of `Uᵢ ×[Z] Y` and `Uⱼ ×[Z] Y` is given by (Uᵢ ×[Z] Y) ×[X] Uⱼ -/
-@[implicit_reducible]
+/-- The intersection of `Uᵢ ×[Z] Y` and `Uⱼ ×[Z] Y` is given by (Uᵢ ×\[Z\] Y) ×\[X\] Uⱼ -/
+@[instance_reducible]
 def v (i j : 𝒰.I₀) : Scheme :=
   pullback ((pullback.fst (𝒰.f i ≫ f) g) ≫ 𝒰.f i) (𝒰.f j)
 
@@ -219,12 +219,14 @@ def gluing : Scheme.GlueData.{u} where
 lemma gluing_ι (j : 𝒰.I₀) :
     (gluing 𝒰 f g).ι j = Multicoequalizer.π (gluing 𝒰 f g).diagram j := rfl
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The first projection from the glued scheme into `X`. -/
 def p1 : (gluing 𝒰 f g).glued ⟶ X := by
   apply Multicoequalizer.desc (gluing 𝒰 f g).diagram _ fun i ↦ pullback.fst _ _ ≫ 𝒰.f i
   simp [t_fst_fst_assoc, ← pullback.condition]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- The second projection from the glued scheme into `Y`. -/
 def p2 : (gluing 𝒰 f g).glued ⟶ Y := by
@@ -239,10 +241,12 @@ theorem p_comm : p1 𝒰 f g ≫ f = p2 𝒰 f g ≫ g := by
 variable (s : PullbackCone f g)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation)
+/--
+(Implementation)
 The canonical map `(s.X ×[X] Uᵢ) ×[s.X] (s.X ×[X] Uⱼ) ⟶ (Uᵢ ×[Z] Y) ×[X] Uⱼ`
 
-This is used in `gluedLift`. -/
+This is used in `gluedLift`.
+-/
 def gluedLiftPullbackMap (i j : 𝒰.I₀) :
     pullback ((𝒰.pullback₁ s.fst).f i) ((𝒰.pullback₁ s.fst).f j) ⟶
       (gluing 𝒰 f g).V ⟨i, j⟩ := by
@@ -271,7 +275,8 @@ theorem gluedLiftPullbackMap_snd (i j : 𝒰.I₀) :
   simp [gluedLiftPullbackMap]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The lifted map `s.X ⟶ (gluing 𝒰 f g).glued` in order to show that `(gluing 𝒰 f g).glued` is
+/--
+The lifted map `s.X ⟶ (gluing 𝒰 f g).glued` in order to show that `(gluing 𝒰 f g).glued` is
 indeed the pullback.
 
 Given a pullback cone `s`, we have the maps `s.fst ⁻¹' Uᵢ ⟶ Uᵢ` and
@@ -318,11 +323,13 @@ theorem gluedLift_p2 : gluedLift 𝒰 f g s ≫ p2 𝒰 f g = s.snd := by
   simp_rw [(Cover.ι_glueMorphisms <| 𝒰.pullback₁ s.fst)]
   simp [p2]
 
-/-- (Implementation)
+/--
+(Implementation)
 The canonical map `(W ×[X] Uᵢ) ×[W] (Uⱼ ×[Z] Y) ⟶ (Uⱼ ×[Z] Y) ×[X] Uᵢ = V j i` where `W` is
 the glued fibred product.
 
-This is used in `lift_comp_ι`. -/
+This is used in `lift_comp_ι`.
+-/
 def pullbackFstιToV (i j : 𝒰.I₀) :
     pullback (pullback.fst (p1 𝒰 f g) (𝒰.f i)) ((gluing 𝒰 f g).ι j) ⟶
       v 𝒰 f g j i :=
@@ -343,11 +350,13 @@ theorem pullbackFstιToV_snd (i j : 𝒰.I₀) :
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- We show that the map `W ×[X] Uᵢ ⟶ Uᵢ ×[Z] Y ⟶ W` is the first projection, where the
+/--
+We show that the map `W ×[X] Uᵢ ⟶ Uᵢ ×[Z] Y ⟶ W` is the first projection, where the
 first map is given by the lift of `W ×[X] Uᵢ ⟶ Uᵢ` and `W ×[X] Uᵢ ⟶ W ⟶ Y`.
 
 It suffices to show that the two map agrees when restricted onto `Uⱼ ×[Z] Y`. In this case,
-both maps factor through `V j i` via `pullback_fst_ι_to_V` -/
+both maps factor through `V j i` via `pullback_fst_ι_to_V`
+-/
 theorem lift_comp_ι (i : 𝒰.I₀) :
     pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ p2 𝒰 f g)
           (by rw [← pullback.condition_assoc, Category.assoc, p_comm]) ≫
@@ -397,11 +406,13 @@ theorem pullbackP1Iso_hom_snd (i : 𝒰.I₀) :
     (pullbackP1Iso 𝒰 f g i).hom ≫ pullback.snd _ _ = pullback.fst _ _ ≫ p2 𝒰 f g := by
   simp_rw [pullbackP1Iso, pullback.lift_snd]
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp, reassoc]
 theorem pullbackP1Iso_inv_fst (i : 𝒰.I₀) :
     (pullbackP1Iso 𝒰 f g i).inv ≫ pullback.fst _ _ = (gluing 𝒰 f g).ι i := by
   simp_rw [pullbackP1Iso, pullback.lift_fst]
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp, reassoc]
 theorem pullbackP1Iso_inv_snd (i : 𝒰.I₀) :
     (pullbackP1Iso 𝒰 f g i).inv ≫ pullback.snd _ _ = pullback.fst _ _ := by
@@ -473,6 +484,7 @@ instance left_affine_comp_pullback_hasPullback {X Y Z : Scheme} (f : X ⟶ Z) (g
   simpa [pullback.condition] using
     hasPullback_assoc_symm f (Z.affineCover.f i) (Z.affineCover.f i) g
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme} (f : X ⟶ Z) (g : Y ⟶ Z) : HasPullback f g :=
   hasPullback_of_cover (Z.affineCover.pullback₁ f) f g
 
@@ -507,7 +519,7 @@ def openCoverOfLeft (𝒰 : OpenCover.{v} X) (f : X ⟶ Z) (g : Y ⟶ Z) :
   mem₀ := by
     rw [ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ ?_⟩
-    · letI 𝒱 := ((gluing 𝒰.ulift f g).openCover.pushforwardIso
+    · let 𝒱 := ((gluing 𝒰.ulift f g).openCover.pushforwardIso
               (limit.isoLimitCone ⟨_, gluedIsLimit 𝒰.ulift f g⟩).inv).copy
           𝒰.ulift.I₀ (fun i => pullback (𝒰.ulift.f i ≫ f) g)
           (fun i => pullback.map _ _ _ _ (𝒰.ulift.f i) (𝟙 _) (𝟙 _) (Category.comp_id _) (by simp))
@@ -591,8 +603,9 @@ def openCoverOfBase (𝒰 : OpenCover.{v} Z) (f : X ⟶ Z) (g : Y ⟶ Z) :
       ((Equiv.prodPUnit 𝒰.I₀).symm.trans (Equiv.sigmaEquivProd 𝒰.I₀ PUnit).symm) fun _ => Iso.refl _
   intro i
   rw [Iso.refl_hom, Category.id_comp, openCoverOfBase'_f]
-  ext : 1 <;>
-  · simp only [limit.lift_π, PullbackCone.mk_π_app, Equiv.trans_apply, Category.assoc,
+  ext : 1
+  all_goals
+    simp only [limit.lift_π, PullbackCone.mk_π_app, Equiv.trans_apply, Category.assoc,
     limit.lift_π_assoc, cospan_left, Category.comp_id,
       limit.isoLimitCone_inv_π_assoc, PullbackCone.π_app_left, IsPullback.cone_fst,
       pullbackSymmetry_hom_comp_snd_assoc, limit.isoLimitCone_inv_π,
@@ -635,6 +648,7 @@ def diagonalCover : (pullback.diagonalObj f).OpenCover :=
   (openCoverOfBase 𝒰 f f).bind
     fun i ↦ openCoverOfLeftRight (𝒱 i) (𝒱 i) (𝒰.pullbackHom _ _) (𝒰.pullbackHom _ _)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The image of `𝒱 i j₁ ×[𝒰 i] 𝒱 i j₂` in `diagonalCover` with `j₁ = j₂` -/
 noncomputable
 def diagonalCoverDiagonalRange : (pullback.diagonalObj f).Opens :=
@@ -650,7 +664,6 @@ lemma diagonalCover_map (I) : (diagonalCover f 𝒰 𝒱).f I =
   cases I
   ext1 <;> simp [diagonalCover, Cover.pullbackHom]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The restriction of the diagonal `X ⟶ X ×ₛ X` to `𝒱 i j ×[𝒰 i] 𝒱 i j` is the diagonal
 `𝒱 i j ⟶ 𝒱 i j ×[𝒰 i] 𝒱 i j`. -/
@@ -748,7 +761,7 @@ the morphism `Spec (S ⊗[R] T) ⟶ Spec T` obtained by applying `Spec.map` to t
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_inv_snd :
     (pullbackSpecIso R S T).inv ≫ pullback.snd _ _ =
-      Spec.map (ofHom (R := T) (S := S ⊗[R] T) (toRingHom includeRight)) :=
+      Spec.map (ofHom (R := T) (S := S ⊗[R] T) includeRight.toRingHom) :=
   limit.isoLimitCone_inv_π _ _
 
 /--
@@ -775,7 +788,7 @@ is the second projection.
 -/
 @[reassoc (attr := simp)]
 lemma pullbackSpecIso_hom_snd :
-    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom (toRingHom includeRight)) = pullback.snd _ _ := by
+    (pullbackSpecIso R S T).hom ≫ Spec.map (ofHom includeRight.toRingHom) = pullback.snd _ _ := by
   rw [← pullbackSpecIso_inv_snd, Iso.hom_inv_id_assoc]
 
 @[reassoc (attr := simp)]
@@ -797,10 +810,10 @@ lemma isPullback_SpecMap_pushout {A B C : CommRingCat} (f : A ⟶ B) (g : A ⟶ 
 
 lemma diagonal_SpecMap :
     pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)) ≫
         (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
-    AlgHom.toRingHom_eq_coe, Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
+    Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (x ⊗ₜ[R] 1); simp
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (1 ⊗ₜ[R] x); simp
 

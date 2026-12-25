@@ -13,7 +13,6 @@ public import Mathlib.Topology.UniformSpace.UniformEmbedding
 
 public section
 
-
 noncomputable section
 
 open scoped Uniformity Topology
@@ -21,7 +20,7 @@ open Filter UniformSpace Function Set
 
 universe u
 
-variable {ι ι' β : Type*} (α : ι → Type u) [U : ∀ i, UniformSpace (α i)] [UniformSpace β]
+variable {ι ι' X : Type*} (α : ι → Type u) [U : ∀ i, UniformSpace (α i)] [UniformSpace X]
 
 instance Pi.uniformSpace : UniformSpace (∀ i, α i) :=
   UniformSpace.ofCoreEq (⨅ i, UniformSpace.comap (eval i) (U i)).toCore
@@ -43,7 +42,7 @@ instance [Countable ι] [∀ i, IsCountablyGenerated (𝓤 (α i))] :
   rw [Pi.uniformity]
   infer_instance
 
-theorem uniformContinuous_pi {β : Type*} [UniformSpace β] {f : β → ∀ i, α i} :
+theorem uniformContinuous_pi {X : Type*} [UniformSpace X] {f : X → ∀ i, α i} :
     UniformContinuous f ↔ ∀ i, UniformContinuous fun x => f x i := by
   simp only [UniformContinuous, Pi.uniformity, tendsto_iInf, tendsto_comap_iff, Function.comp_def]
 
@@ -57,16 +56,16 @@ theorem Pi.uniformContinuous_precomp' (φ : ι' → ι) :
   uniformContinuous_pi.mpr fun j ↦ uniformContinuous_proj α (φ j)
 
 theorem Pi.uniformContinuous_precomp (φ : ι' → ι) :
-    UniformContinuous (· ∘ φ : (ι → β) → (ι' → β)) :=
+    UniformContinuous (· ∘ φ : (ι → X) → (ι' → X)) :=
   Pi.uniformContinuous_precomp' _ φ
 
-theorem Pi.uniformContinuous_postcomp' {β : ι → Type*} [∀ i, UniformSpace (β i)]
-    {g : ∀ i, α i → β i} (hg : ∀ i, UniformContinuous (g i)) :
+theorem Pi.uniformContinuous_postcomp' {X : ι → Type*} [∀ i, UniformSpace (X i)]
+    {g : ∀ i, α i → X i} (hg : ∀ i, UniformContinuous (g i)) :
     UniformContinuous (fun (f : (∀ i, α i)) (i : ι) ↦ g i (f i)) :=
   uniformContinuous_pi.mpr fun i ↦ (hg i).comp <| uniformContinuous_proj α i
 
-theorem Pi.uniformContinuous_postcomp {α : Type*} [UniformSpace α] {g : α → β}
-    (hg : UniformContinuous g) : UniformContinuous (g ∘ · : (ι → α) → (ι → β)) :=
+theorem Pi.uniformContinuous_postcomp {Y : Type*} [UniformSpace Y] {g : Y → X}
+    (hg : UniformContinuous g) : UniformContinuous (g ∘ · : (ι → Y) → (ι → X)) :=
   Pi.uniformContinuous_postcomp' _ fun _ ↦ hg
 
 lemma Pi.uniformSpace_comap_precomp' (φ : ι' → ι) :
@@ -75,19 +74,19 @@ lemma Pi.uniformSpace_comap_precomp' (φ : ι' → ι) :
   simp [Pi.uniformSpace_eq, UniformSpace.comap_iInf, ← UniformSpace.comap_comap, comp_def]
 
 lemma Pi.uniformSpace_comap_precomp (φ : ι' → ι) :
-    UniformSpace.comap (· ∘ φ) (Pi.uniformSpace (fun _ ↦ β)) =
-    ⨅ i', UniformSpace.comap (eval (φ i')) ‹UniformSpace β› :=
-  uniformSpace_comap_precomp' (fun _ ↦ β) φ
+    UniformSpace.comap (· ∘ φ) (Pi.uniformSpace (fun _ ↦ X)) =
+    ⨅ i', UniformSpace.comap (eval (φ i')) ‹UniformSpace X› :=
+  uniformSpace_comap_precomp' (fun _ ↦ X) φ
 
 lemma Pi.uniformContinuous_restrict (S : Set ι) :
-    UniformContinuous (S.restrict : (∀ i : ι, α i) → (∀ i : S, α i)) :=
+    UniformContinuous (S.domRestrict : (∀ i : ι, α i) → (∀ i : S, α i)) :=
   Pi.uniformContinuous_precomp' _ ((↑) : S → ι)
 
 lemma Pi.uniformSpace_comap_restrict (S : Set ι) :
-    UniformSpace.comap (S.restrict) (Pi.uniformSpace (fun i : S ↦ α i)) =
+    UniformSpace.comap (S.domRestrict) (Pi.uniformSpace (fun i : S ↦ α i)) =
     ⨅ i ∈ S, UniformSpace.comap (eval i) (U i) := by
   simp +unfoldPartialApp
-    [← iInf_subtype'', ← uniformSpace_comap_precomp' _ ((↑) : S → ι), Set.restrict]
+    [← iInf_subtype'', ← uniformSpace_comap_precomp' _ ((↑) : S → ι), Set.domRestrict]
 
 lemma cauchy_pi_iff [Nonempty ι] {l : Filter (∀ i, α i)} :
     Cauchy l ↔ ∀ i, Cauchy (map (eval i) l) := by
@@ -111,8 +110,8 @@ instance Pi.complete [∀ i, CompleteSpace (α i)] : CompleteSpace (∀ i, α i)
     rwa [nhds_pi, le_pi]
 
 lemma Pi.uniformSpace_comap_restrict_sUnion (𝔖 : Set (Set ι)) :
-    UniformSpace.comap (⋃₀ 𝔖).restrict (Pi.uniformSpace (fun i : (⋃₀ 𝔖) ↦ α i)) =
-    ⨅ S ∈ 𝔖, UniformSpace.comap S.restrict (Pi.uniformSpace (fun i : S ↦ α i)) := by
+    UniformSpace.comap (⋃₀ 𝔖).domRestrict (Pi.uniformSpace (fun i : (⋃₀ 𝔖) ↦ α i)) =
+    ⨅ S ∈ 𝔖, UniformSpace.comap S.domRestrict (Pi.uniformSpace (fun i : S ↦ α i)) := by
   simp_rw [Pi.uniformSpace_comap_restrict α, iInf_sUnion]
 
 /-- An infimum of complete uniformities is complete,
@@ -130,7 +129,7 @@ protected theorem CompleteSpace.iInf {ι X : Type*} {u : ι → UniformSpace X}
       Filter.comap_comap, comp_def, const, Prod.eta, comap_id']
   -- Hence, it suffices to show that its range, the diagonal, is closed in `Π i, (X, u i)`.
   simp_rw [@completeSpace_iff_isComplete_range _ _ (_) (_) _ this, range_const_eq_diagonal,
-    setOf_forall]
+    ofPred_forall]
   -- The separation of `t` ensures that this is the case in `Π i, (X, t)`, hence the result
   -- since the topology associated to each `u i` is finer than `t`.
   have : Pi.topologicalSpace (t₂ := fun i ↦ (u i).toTopologicalSpace) ≤

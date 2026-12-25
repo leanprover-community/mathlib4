@@ -18,21 +18,26 @@ public import Mathlib.Data.Matrix.Basis
 The scope `Matrix` gives the following notation:
 
 * `ᴴ` for `Matrix.conjTranspose`
-
 -/
 
 @[expose] public section
 
-
 universe u u' v w
 
-variable {l m n o : Type*} {m' : o → Type*} {n' : o → Type*}
-variable {R : Type*} {S : Type*} {α : Type v} {β : Type w} {γ : Type*}
+variable {l m n o : Type*}
+variable {R : Type*} {α : Type v} {β : Type w}
 
 namespace Matrix
 
+/-- The conjugate transpose of a matrix defined in term of `star`.
 
-/-- The conjugate transpose of a matrix defined in term of `star`. -/
+This is available in bundled forms as:
+
+* `Matrix.conjTransposeAddEquiv`
+* `Matrix.conjTransposeLinearEquiv`
+* `Matrix.conjTransposeRingEquiv`
+* `Matrix.conjTransposeAlgEquiv`
+-/
 def conjTranspose [Star α] (M : Matrix m n α) : Matrix n m α :=
   M.transpose.map star
 
@@ -265,6 +270,7 @@ theorem conjTranspose_sub [AddGroup α] [StarAddMonoid α] (M N : Matrix m n α)
 
 /-- Note that `StarModule` is quite a strong requirement; as such we also provide the following
 variants which this lemma would not apply to:
+
 * `Matrix.conjTranspose_smul_non_comm`
 * `Matrix.conjTranspose_nsmul`
 * `Matrix.conjTranspose_zsmul`
@@ -341,7 +347,7 @@ theorem conjTranspose_rat_smul [AddCommGroup α] [StarAddMonoid α] [Module ℚ 
 @[simp]
 theorem conjTranspose_mul [Fintype n] [NonUnitalNonAssocSemiring α] [StarRing α] (M : Matrix m n α)
     (N : Matrix n l α) : (M * N)ᴴ = Nᴴ * Mᴴ :=
-  Matrix.ext <| by simp [mul_apply]
+  Matrix.ext <| by simp [Matrix.mul_apply]
 
 @[simp]
 theorem conjTranspose_neg [AddGroup α] [StarAddMonoid α] (M : Matrix m n α) : (-M)ᴴ = -Mᴴ :=
@@ -353,7 +359,6 @@ theorem conjTranspose_map [Star α] [Star β] {A : Matrix m n α} (f : α → β
 
 /-- When `star x = x` on the coefficients (such as the real numbers) `conjTranspose` and `transpose`
 are the same operation. -/
-@[simp]
 theorem conjTranspose_eq_transpose_of_trivial [Star α] [TrivialStar α] (A : Matrix m n α) :
     Aᴴ = Aᵀ := Matrix.ext fun _ _ => star_trivial _
 
@@ -432,8 +437,6 @@ instance [Fintype n] [NonUnitalNonAssocSemiring α] [StarRing α] : StarRing (Ma
   star_add := conjTranspose_add
   star_mul := conjTranspose_mul
 
-@[deprecated (since := "2026-04-20")] protected alias star_mul := StarMul.star_mul
-
 end Star
 
 @[simp]
@@ -466,11 +469,10 @@ theorem conjTranspose_list_prod [Semiring α] [StarRing α] [Fintype m] [Decidab
 variable (n α) in
 /-- `Matrix.conjTranspose` as a `StarAlgEquiv` to the opposite ring -/
 @[simps!]
-def conjTransposeAlgEquiv [Fintype n] [CommSemiring R] [StarRing R] [TrivialStar R] [Semiring α]
-    [StarRing α] [Algebra R α] [StarModule R α] : Matrix n n α ≃⋆ₐ[R] (Matrix n n α)ᵐᵒᵖ where
+def conjTransposeAlgEquiv [Fintype n] [Star R] [TrivialStar R] [NonUnitalNonAssocSemiring α]
+    [StarRing α] [SMul R α] [StarModule R α] :
+    Matrix n n α ≃⋆ₐ[R] (Matrix n n α)ᵐᵒᵖ where
   __ := conjTransposeRingEquiv n α
-  map_smul' r M := by
-    change conjTransposeRingEquiv n α (r • M) = r • conjTransposeRingEquiv n α M
-    simp
+  map_smul' r M := by simp
 
 end Matrix

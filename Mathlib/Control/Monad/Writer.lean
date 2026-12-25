@@ -5,7 +5,7 @@ Authors: Simon Hudon, Edward Ayers, Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.Monoid
 public import Mathlib.Logic.Equiv.Defs
 
 /-!
@@ -16,9 +16,9 @@ Common applications are logging monads where the monad logs messages as the
 computation progresses.
 
 ## References
-- https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
-- [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
 
+* https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html
+* [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
 -/
 
 @[expose] public section
@@ -73,7 +73,8 @@ protected theorem ext {ω : Type u} (x x' : WriterT ω M α) (h : x.run = x'.run
 
 variable [Monad M]
 
-/-- Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
+/--
+Creates an instance of `Monad`, with explicitly given `empty` and `append` operations.
 
 Previously, this would have used an instance of `[Monoid ω]` as input.
 In practice, however, `WriterT` is used for logging and creating lists so restricting to
@@ -110,7 +111,7 @@ theorem run_bind (empty : ω) (append : ω → ω → ω)
   rfl
 
 /-- Lift an `M` to a `WriterT ω M`, using the given `empty` as the monoid unit. -/
-@[inline, implicit_reducible]
+@[inline, instance_reducible]
 protected def liftTell (empty : ω) : MonadLift M (WriterT ω M) where
   monadLift := fun cmd ↦ WriterT.mk <| (fun a ↦ (a, empty)) <$> cmd
 
@@ -193,7 +194,7 @@ export MonadWriterAdapter (adaptWriter)
 variable {m : Type u → Type*}
 /-- Transitivity.
 
-see Note [lower instance priority] -/
+see {library_note}`lower instance priority` -/
 instance (priority := 100) monadWriterAdapterTrans {n : Type u → Type v}
     [MonadWriterAdapter ω m] [MonadFunctor m n] : MonadWriterAdapter ω n where
   adaptWriter f := monadMap (fun {α} ↦ (adaptWriter f : m α → m α))

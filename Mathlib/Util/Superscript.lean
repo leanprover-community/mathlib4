@@ -36,7 +36,7 @@ open Lean Parser PrettyPrinter Delaborator Std
 
 namespace Superscript
 
-instance : Hashable Char := ⟨fun c => hash c.1⟩
+instance : Hashable Char := ⟨fun c => hash c.val⟩
 
 /-- A bidirectional character mapping. -/
 structure Mapping where
@@ -109,7 +109,8 @@ def partitionPoint (lo := 0) (hi := as.size) : Nat :=
       partitionPoint lo m
   else lo
 
-/-- The core function for super/subscript parsing. It consists of three stages:
+/--
+The core function for super/subscript parsing. It consists of three stages:
 
 1. Parse a run of superscripted characters, skipping whitespace and stopping when we hit a
    non-superscript character.
@@ -137,7 +138,7 @@ partial def scriptFnNoAntiquot (m : Mapping) (errorMsg : String) (p : ParserFn)
         if ch.utf8Size != ch'.utf8Size then
           aligns := aligns.push (newStr.rawEndPos, pos)
       newStr := newStr.push ' '
-      if stopWs.1 - stopTk.1 != 1 then
+      if stopWs.byteIdx - stopTk.byteIdx != 1 then
         aligns := aligns.push (newStr.rawEndPos, stopWs)
     let ictx := mkInputContext newStr "<superscript>"
     let s' := p.run ictx c.toParserModuleContext c.tokens (mkParserState newStr)
@@ -174,7 +175,8 @@ partial def scriptFnNoAntiquot (m : Mapping) (errorMsg : String) (p : ParserFn)
     s.pushSyntax (alignSyntax s'.stxStack.back)
   )
 
-/-- The super/subscript parser.
+/--
+The super/subscript parser.
 
 * `m`: the character mapping
 * `antiquotName`: the name to use for antiquotation bindings `$a:antiquotName`.
@@ -193,7 +195,7 @@ def scriptParser (m : Mapping) (antiquotName errorMsg : String) (p : Parser)
   node kind {
     info.firstTokens := .tokens tokens
     info.collectTokens := (tokens ++ ·)
-    fn := withAntiquotFn antiquotP.fn p (isCatAntiquot := true)
+    fn := withAntiquotFn antiquotP.fn p (antiquotBehavior := .acceptLhs)
   }
 
 /-- Parenthesizer for the script parser. -/
@@ -231,14 +233,17 @@ end Superscript
 
 /--
 The parser `superscript(term)` parses a superscript. Basic usage is:
+
 ```
 local syntax:arg term:max superscript(term) : term
 local macro_rules | `($a:term $b:superscript) => `($a ^ $b)
 ```
+
 Given a notation like this, the expression `2⁶⁴` parses and expands to `2 ^ 64`.
 
 Note that because of Unicode limitations, not many characters can actually be typed inside the
 superscript, so this should not be used for complex expressions. Legal superscript characters:
+
 ```
 ⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ𐞥ʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾꟴᴿᵀᵁⱽᵂᵝᵞᵟᵋᶿᶥᶹᵠᵡ⁺⁻⁼⁽⁾
 ```
@@ -267,15 +272,18 @@ initialize register_parser_alias superscript
 
 /--
 The parser `subscript(term)` parses a subscript. Basic usage is:
+
 ```
 local syntax:arg term:max subscript(term) : term
 local macro_rules | `($a:term $i:subscript) => `($a $i)
 ```
+
 Given a notation like this, the expression `(a)ᵢ` parses and expands to `a i`. (Either parentheses
 or a whitespace as in `a ᵢ` is required, because `aᵢ` is considered as an identifier.)
 
 Note that because of Unicode limitations, not many characters can actually be typed inside the
 subscript, so this should not be used for complex expressions. Legal subscript characters:
+
 ```
 ₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡʏᴢᵦᵧᵨᵩᵪ₊₋₌₍₎
 ```
@@ -314,16 +322,20 @@ where
   scripted : SyntaxNodeKind → Bool :=
     #[``subscript, ``superscript].contains
 
-/-- Successfully delaborates only if the resulting expression can be superscripted.
+/--
+Successfully delaborates only if the resulting expression can be superscripted.
 
-See `Mapping.superscript` in this file for legal superscript characters. -/
+See `Mapping.superscript` in this file for legal superscript characters.
+-/
 def delabSuperscript : Delab := do
   let stx ← delab
   if Superscript.isValid .superscript stx.raw then pure stx else failure
 
-/-- Successfully delaborates only if the resulting expression can be subscripted.
+/--
+Successfully delaborates only if the resulting expression can be subscripted.
 
-See `Mapping.subscript` in this file for legal subscript characters. -/
+See `Mapping.subscript` in this file for legal subscript characters.
+-/
 def delabSubscript : Delab := do
   let stx ← delab
   if Superscript.isValid .subscript stx.raw then pure stx else failure

@@ -6,7 +6,6 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
@@ -22,7 +21,6 @@ matrix determinant, multivariate polynomial
 -/
 
 @[expose] public section
-
 
 variable {m n R S : Type*}
 
@@ -42,11 +40,13 @@ theorem mvPolynomialX_apply [CommSemiring R] (i j) :
 
 variable {m n R}
 
-/-- Any matrix `A` can be expressed as the evaluation of `Matrix.mvPolynomialX`.
+/--
+Any matrix `A` can be expressed as the evaluation of `Matrix.mvPolynomialX`.
 
 This is of particular use when `MvPolynomial (m × n) R` is an integral domain but `S` is
 not, as if the `MvPolynomial.eval₂` can be pulled to the outside of a goal, it can be solved in
-under cancellative assumptions. -/
+under cancellative assumptions.
+-/
 theorem mvPolynomialX_map_eval₂ [CommSemiring R] [CommSemiring S] (f : R →+* S) (A : Matrix m n S) :
     (mvPolynomialX m n R).map (MvPolynomial.eval₂ f fun p : m × n => A p.1 p.2) = A :=
   ext fun i j => MvPolynomial.eval₂_X _ (fun p : m × n => A p.1 p.2) (i, j)
@@ -71,7 +71,7 @@ variable (m)
 theorem det_mvPolynomialX_ne_zero [DecidableEq m] [Fintype m] [CommRing R] [Nontrivial R] :
     det (mvPolynomialX m m R) ≠ 0 := by
   intro h_det
-  have := congr_arg Matrix.det (mvPolynomialX_mapMatrix_eval (1 : Matrix m m R))
+  have := congr($(mvPolynomialX_mapMatrix_eval (1 : Matrix m m R)).det)
   rw [det_one, ← RingHom.map_det, h_det, map_zero] at this
   exact zero_ne_one this
 

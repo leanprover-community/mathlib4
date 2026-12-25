@@ -6,15 +6,13 @@ Authors: Johannes Hölzl, Jeremy Avigad, Yury Kudryashov
 module
 
 public import Mathlib.Algebra.FiniteSupport.Defs
-public import Mathlib.Data.Finite.Prod
-public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Set.Finite.Lemmas
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.CountablyGenerated
 public import Mathlib.Order.Filter.Ker
 public import Mathlib.Order.Filter.Pi
 public import Mathlib.Order.Filter.Prod
-public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Heyting.Boundary
 
 /-!
@@ -157,7 +155,8 @@ theorem univ_pi_mem_pi {α : ι → Type*} {s : ∀ i, Set (α i)} {l : ∀ i, F
   else
     exact ha i hi
 
-/-- Given a family of maps `f i : α i → β i` and a family of filters `l i : Filter (α i)`,
+/--
+Given a family of maps `f i : α i → β i` and a family of filters `l i : Filter (α i)`,
 if all but finitely many of `f i` are surjective,
 then the indexed product of `f i`s maps the indexed product of the filters `l i`
 to the indexed products of their pushforwards under individual `f i`s.
@@ -179,7 +178,8 @@ theorem map_piMap_pi {α β : ι → Type*} {f : ∀ i, α i → β i}
   · filter_upwards [hf, hI.compl_mem_cofinite] with i hsurj (hiI : i ∉ I)
     simp [hiI, hsurj.range_eq]
 
-/-- Given finite families of maps `f i : α i → β i` and of filters `l i : Filter (α i)`,
+/--
+Given finite families of maps `f i : α i → β i` and of filters `l i : Filter (α i)`,
 the indexed product of `f i`s maps the indexed product of the filters `l i`
 to the indexed products of their pushforwards under individual `f i`s.
 
@@ -216,7 +216,7 @@ theorem Nat.frequently_atTop_iff_infinite {p : ℕ → Prop} :
   rw [← Nat.cofinite_eq_atTop, frequently_cofinite_iff_infinite]
 
 lemma Nat.eventually_pos : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < k :=
-  Filter.eventually_of_mem (Filter.mem_atTop_sets.mpr ⟨1, fun _ hx ↦ hx⟩) (fun _ hx ↦ hx)
+  Filter.eventually_atTop.2 ⟨1, fun _ hx ↦ hx⟩
 
 theorem Filter.Tendsto.exists_within_forall_le {α β : Type*} [LinearOrder β] {s : Set α}
     (hs : s.Nonempty) {f : α → β} (hf : Filter.Tendsto f Filter.cofinite Filter.atTop) :

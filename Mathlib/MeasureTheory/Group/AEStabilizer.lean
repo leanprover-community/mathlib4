@@ -6,7 +6,6 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.Group.Action
-public import Mathlib.Order.Filter.EventuallyConst
 
 /-!
 # A.e. stabilizer of a set
@@ -25,7 +24,7 @@ The converse is true for an ergodic action and a null-measurable set.
 We define the a.e. stabilizer as a bundled `Subgroup`,
 thus we do not deal with monoid actions.
 
-Also, many lemmas in this file are true for a *quasi-measure-preserving* action,
+Also, many lemmas in this file are true for a _quasi-measure-preserving_ action,
 but we don't have the corresponding typeclass.
 -/
 
@@ -70,9 +69,10 @@ lemma aestabilizer_congr (h : s =ᵐ[μ] t) : aestabilizer G μ s = aestabilizer
   ext g
   rw [mem_aestabilizer, mem_aestabilizer, h.congr_right, ((smul_set_ae_eq g).2 h).congr_left]
 
-lemma aestabilizer_of_aeconst (hs : EventuallyConst s (ae μ)) : aestabilizer G μ s = ⊤ := by
+lemma aestabilizer_of_eventuallyEmptyOrUniv (hs : EventuallyEmptyOrUniv s (ae μ)) :
+    aestabilizer G μ s = ⊤ := by
   refine top_unique fun g _ ↦ ?_
-  cases eventuallyConst_set'.mp hs with
+  cases eventuallyEmptyOrUniv_iff'.mp hs with
   | inl h => simp [aestabilizer_congr h]
   | inr h => simp [aestabilizer_congr h]
 

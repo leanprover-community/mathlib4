@@ -11,6 +11,9 @@
 # 2. Ensure workflow files do not check out `leanprover-community/mathlib-ci`
 #    directly and instead use the local `get-mathlib-ci` action.
 #
+# 3. Ensure workflow files use `mathlib-ci` composite actions from the
+#    `get-mathlib-ci` checkout, except for a short list of actions pinned by hand.
+#
 # The logic is fairly naive and the point is to prevent mistakes rather than a bulletproof validation of all possible dynamic path constructions, but it should catch common typos and missing files in mathlib-ci.
 name: Validate mathlib-ci script paths
 
@@ -29,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkout local actions
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -237,3 +240,65 @@ jobs:
             sys.exit(1)
 
           print("Validated that workflow files use the local get-mathlib-ci action.")
+
+      # `update_dependencies.yml` bumps only the ref in the get-mathlib-ci action: its app can't
+      # push changes to workflow files. A `leanprover-community/mathlib-ci/.github/actions/<name>@<sha>`
+      # pin would fall behind mathlib-ci, as the validate-lake-manifest pin once did. So use
+      # mathlib-ci actions from the get-mathlib-ci checkout (`uses: ./ci-tools/.github/actions/<name>`).
+      # The actions below mint credentials. They are pinned in the workflow files and bumped by
+      # hand after review, so they must not be used from the checkout either, and each is pinned to
+      # one SHA everywhere, so that a bump can't miss a workflow.
+      - name: Validate mathlib-ci action pins
+        shell: python
+        run: |
+          import re
+          import sys
+          from collections import defaultdict
+          from pathlib import Path
+
+          PINNED_BY_HAND = {
+            "azure-create-github-app-token",
+            "mint-s3-credentials",
+          }
+
+          workflows_dir = Path(".github/workflows")
+          pinned = re.compile(
+            r"""^\s*(?:-\s+)?uses:\s*['"]?leanprover-community/mathlib-ci/\.github/actions/([^@'"\s]+)@([^'"\s]+)"""
+          )
+          # A local action path, such as `./ci-tools/.github/actions/<name>`.
+          local = re.compile(r"""^\s*(?:-\s+)?uses:\s*['"]?\./(?:[^'"\s]+/)?\.github/actions/([^/'"\s]+)""")
+
+          workflow_files = sorted(workflows_dir.glob("*.yml")) + sorted(workflows_dir.glob("*.yaml"))
+          errors = []
+          refs = defaultdict(lambda: defaultdict(list))
+          for workflow in workflow_files:
+            for line_number, line in enumerate(workflow.read_text().splitlines(), start=1):
+              match = pinned.match(line)
+              if match and match.group(1) in PINNED_BY_HAND:
+                refs[match.group(1)][match.group(2)].append(f"{workflow}:{line_number}")
+              elif match:
+                errors.append(
+                  f"{workflow}:{line_number} pins the mathlib-ci action `{match.group(1)}`; "
+                  f"use `./ci-tools/.github/actions/{match.group(1)}` after the get-mathlib-ci step instead."
+                )
+              match = local.match(line)
+              if match and match.group(1) in PINNED_BY_HAND:
+                errors.append(
+                  f"{workflow}:{line_number} uses `{match.group(1)}` from a checkout; "
+                  "use `leanprover-community/mathlib-ci/.github/actions/"
+                  f"{match.group(1)}@<sha>` at the SHA the other workflows pin instead."
+                )
+
+          for action, by_ref in sorted(refs.items()):
+            if len(by_ref) > 1:
+              errors.append(f"`{action}` is pinned to {len(by_ref)} different refs; bump every use together:")
+              for ref, locations in sorted(by_ref.items()):
+                errors.append(f"  {ref}: {', '.join(locations)}")
+
+          if errors:
+            print("Validation failures:")
+            for error in errors:
+              print(error)
+            sys.exit(1)
+
+          print("Validated that only the listed mathlib-ci actions are pinned, each to one SHA, and not used from a checkout.")

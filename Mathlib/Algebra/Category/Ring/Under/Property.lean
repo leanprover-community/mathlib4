@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Under.Limits
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
+
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
 /-!
 # Properties of `P.Under ⊤ R` for `R : CommRingCat`
@@ -18,9 +19,9 @@ In this file we translate ring theoretic properties of a property of ring homomo
 
 ## Main results
 
-- `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
+* `CommRingCat.Under.hasFiniteLimits`: If `P` is stable under finite products and equalizers,
   `P.Under ⊤ R` has finite limits.
-- `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
+* `RingHom.HasStableEqualizers.preservesFiniteLimits_pushout`: If `P` has stable equalizers,
   base change along arbitrary morphisms preserve finite limits.
 -/
 
@@ -67,7 +68,7 @@ lemma RingHom.HasEqualizers.isClosedUnderLimitsOfShape (hQi : RespectsIso Q)
 
 /-- If `Q` is stable under finite products, the inclusion from the subcategory of `Under R` defined
 by `Q` creates finite products. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def RingHom.HasFiniteProducts.createsFiniteProductsForget
     (hQi : RespectsIso Q) (hQp : HasFiniteProducts Q) (R : CommRingCat.{u}) :
     CreatesFiniteProducts (MorphismProperty.Under.forget (toMorphismProperty Q) ⊤ R) := by
@@ -97,7 +98,7 @@ lemma RingHom.HasFiniteProducts.preservesFiniteProducts_pushout (hQi : RingHom.R
 
 /-- If `Q` is stable under equalizers, the inclusion from the subcategory of `Under R` defined
 by `Q` creates equalizers. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def RingHom.HasEqualizers.createsLimitsWalkingParallelPair (hQi : RespectsIso Q)
     (hQe : HasEqualizers Q) (R : CommRingCat.{u}) :
     CreatesLimitsOfShape WalkingParallelPair
@@ -116,7 +117,7 @@ namespace CommRingCat
 
 /-- If `Q` is stable under finite products and equalizers, the inclusion from the subcategory of
 `Under R` defined by `Q` creates finite limits. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def Under.createsFiniteLimitsForget (hQi : RingHom.RespectsIso Q)
     (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) (R : CommRingCat.{u}) :
     CreatesFiniteLimits (Under.forget (RingHom.toMorphismProperty Q) ⊤ R) :=
@@ -131,6 +132,13 @@ lemma Under.hasFiniteLimits (hQi : RingHom.RespectsIso Q)
   have := hQe.hasEqualizers hQi
   hasFiniteLimits_of_hasEqualizers_and_finite_products
 
+lemma Under.isClosedUnderFiniteLimits (hQi : RingHom.RespectsIso Q)
+    (hQp : RingHom.HasFiniteProducts Q) (hQe : RingHom.HasEqualizers Q) (R : CommRingCat.{u}) :
+    (RingHom.toMorphismProperty Q).underObj (X := R).IsClosedUnderFiniteLimits :=
+  have := hQp.isClosedUnderLimitsOfShape hQi R
+  have := hQe.isClosedUnderLimitsOfShape hQi R
+  .of_finiteProducts_of_equalizers _
+
 end CommRingCat
 
 variable (P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop)
@@ -139,6 +147,7 @@ open RingHom
 
 variable {P}
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 lemma CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bijective
     {R S : CommRingCat.{u}} [Algebra R S] {A B : Under R} {f g : A ⟶ B} :

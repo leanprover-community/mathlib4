@@ -5,10 +5,8 @@ Authors: Kevin H. Wilson
 -/
 module
 
-public import Mathlib.RingTheory.Polynomial.GaussNorm
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
-public import Mathlib.Algebra.Order.Hom.Basic
-
+public import Mathlib.RingTheory.Polynomial.GaussNorm
 
 /-!
 # Sup Norm of Polynomials
@@ -22,7 +20,7 @@ The sup norm is related to the Mahler measure of the polynomial. See
 
 ## Main definitions
 
-- `Polynomial.supNorm p`: the sup norm of the coefficients of the polynomial, equal to the
+* `Polynomial.supNorm p`: the sup norm of the coefficients of the polynomial, equal to the
   maximum of the norm of its coefficients (or zero for the zero polynomial)
 
 ## A Note on Naming
@@ -31,7 +29,7 @@ In the literature, the sup norm is often called the _(naive) height_ of a polyno
 `l^1` norm is often called the _length_ of the polynomial. Unfortunately, these terms are
 extremely overloaded and Mathlib defines _height_ differently.
 
-### TODOs
+### TODO
 
 All other `l^p` norms can be defined on Polynomials as well. In the literature, the `l^1` norm is
 sometimes called the polynomial's _length_. The `l^2` norm sometimes arises due to Parseval's
@@ -39,17 +37,18 @@ theorem implying that the squared `l^2` norm of a complex polynomial is the inte
 the polynomial's value on the unit circle.
 -/
 
-
 @[expose] public section supnorm_seminorm
 
 variable {A : Type*} [SeminormedRing A] (p : Polynomial A)
 
 namespace Polynomial
 
-/-- The sup norm of a polynomial on a semi-normed ring, defined as the maximum of its coefficients.
+/--
+The sup norm of a polynomial on a semi-normed ring, defined as the maximum of its coefficients.
 Often called the _(naive) height_ of the polynomial.
 
-This is defined in terms of `Polynomial.gaussNorm`. -/
+This is defined in terms of `Polynomial.gaussNorm`.
+-/
 noncomputable def supNorm : ℝ := p.gaussNorm (SeminormedRing.toRingSeminorm A) 1
 
 /-- The direct definition of the supNorm -/
@@ -65,7 +64,7 @@ lemma supNorm_zero : (0 : A[X]).supNorm = 0 := gaussNorm_zero ..
 
 lemma supNorm_nonneg : 0 ≤ p.supNorm := by
   apply gaussNorm_nonneg
-  norm_num
+  simp
 
 @[simp]
 lemma supNorm_C {a : A} : (C a).supNorm = ‖a‖ := gaussNorm_C ..
@@ -81,7 +80,7 @@ lemma supNorm_X [NormOneClass A] : (X : A[X]).supNorm = 1 := by
   rw [← monomial_one_one_eq_X, supNorm_monomial, norm_one]
 
 lemma le_supNorm (i : ℕ) : ‖p.coeff i‖ ≤ p.supNorm := by
-  simpa using! le_gaussNorm (SeminormedRing.toRingSeminorm A) p (by norm_num : (0 : ℝ) ≤ 1) i
+  simpa using! le_gaussNorm (SeminormedRing.toRingSeminorm A) p (by simp : (0 : ℝ) ≤ 1) i
 
 lemma exists_eq_supNorm : ∃ i : ℕ, p.supNorm = ‖p.coeff i‖ := by
   simpa using! p.exists_eq_gaussNorm (SeminormedRing.toRingSeminorm A) 1
@@ -96,7 +95,7 @@ lemma supNorm_eq_iSup : p.supNorm = ⨆ i, ‖p.coeff i‖ := p.isGreatest_supNo
 end Polynomial
 end supnorm_seminorm
 
-@[expose] public section supnorm_norm
+public section supnorm_norm
 
 namespace Polynomial
 

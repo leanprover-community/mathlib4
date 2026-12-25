@@ -5,25 +5,24 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Topology.Constructions
-public import Mathlib.Order.Filter.ListTraverse
-public import Mathlib.Tactic.AdaptationNote
-public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Data.Vector.Basic
+public import Mathlib.Topology.Algebra.Monoid.Defs
+
+import Mathlib.Order.Filter.ListTraverse
+import Mathlib.Tactic.AdaptationNote
+import Mathlib.Topology.Constructions
 
 /-!
 # Topology on lists and vectors
-
 -/
 
 @[expose] public section
 
-
 open TopologicalSpace Set Filter
 
-open Topology
+open scoped Topology
 
-variable {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+variable {α : Type*} {X : Type*} [TopologicalSpace α] [TopologicalSpace X]
 
 instance : TopologicalSpace (List α) :=
   TopologicalSpace.mkOfNhds (traverse nhds)
@@ -53,9 +52,9 @@ theorem nhds_list (as : List α) : 𝓝 as = traverse 𝓝 as := by
           ⟨u::v, List.Forall₂.cons hu hv,
             Subset.trans (Set.seq_mono (Set.image_mono hut) hvss) hus⟩
     rcases this with ⟨v, hv, hvs⟩
-    have : sequence v ∈ traverse 𝓝 l :=
+    have : ∀ᶠ y in traverse 𝓝 l, y ∈ sequence v :=
       mem_traverse _ _ <| hv.imp fun a s ⟨hs, ha⟩ => IsOpen.mem_nhds hs ha
-    refine mem_of_superset this fun u hu ↦ ?_
+    refine Eventually.mono this fun u hu ↦ ?_
     have hu := (List.mem_traverse _ _).1 hu
     have : List.Forall₂ (fun a s => IsOpen s ∧ a ∈ s) u v := by
       refine List.Forall₂.flip ?_
@@ -76,8 +75,8 @@ theorem List.tendsto_cons {a : α} {l : List α} :
     Tendsto (fun p : α × List α => List.cons p.1 p.2) (𝓝 a ×ˢ 𝓝 l) (𝓝 (a::l)) := by
   rw [nhds_cons, Tendsto, Filter.map_prod]; exact le_rfl
 
-theorem Filter.Tendsto.cons {α : Type*} {f : α → β} {g : α → List β} {a : Filter α} {b : β}
-    {l : List β} (hf : Tendsto f a (𝓝 b)) (hg : Tendsto g a (𝓝 l)) :
+theorem Filter.Tendsto.cons {α : Type*} {f : α → X} {g : α → List X} {a : Filter α} {b : X}
+    {l : List X} (hf : Tendsto f a (𝓝 b)) (hg : Tendsto g a (𝓝 l)) :
     Tendsto (fun a => List.cons (f a) (g a)) a (𝓝 (b::l)) :=
   List.tendsto_cons.comp (Tendsto.prodMk hf hg)
 
@@ -133,9 +132,9 @@ theorem tendsto_insertIdx' {a : α} :
       (tendsto_fst.comp tendsto_snd).cons
         ((@tendsto_insertIdx' _ n l).comp <| tendsto_fst.prodMk <| tendsto_snd.comp tendsto_snd)
 
-theorem tendsto_insertIdx {β} {n : ℕ} {a : α} {l : List α} {f : β → α} {g : β → List α}
-    {b : Filter β} (hf : Tendsto f b (𝓝 a)) (hg : Tendsto g b (𝓝 l)) :
-    Tendsto (fun b : β => (g b).insertIdx n (f b)) b (𝓝 (l.insertIdx n a)) :=
+theorem tendsto_insertIdx {X} {n : ℕ} {a : α} {l : List α} {f : X → α} {g : X → List α}
+    {b : Filter X} (hf : Tendsto f b (𝓝 a)) (hg : Tendsto g b (𝓝 l)) :
+    Tendsto (fun b : X => (g b).insertIdx n (f b)) b (𝓝 (l.insertIdx n a)) :=
   tendsto_insertIdx'.comp (hf.prodMk hg)
 
 theorem continuous_insertIdx {n : ℕ} : Continuous fun p : α × List α => p.2.insertIdx n p.1 :=
@@ -180,7 +179,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem tendsto_cons {n : ℕ} {a : α} {l : Vector α n} :
     Tendsto (fun p : α × Vector α n => p.1 ::ᵥ p.2) (𝓝 a ×ˢ 𝓝 l) (𝓝 (a ::ᵥ l)) := by
   rw [tendsto_subtype_rng, Vector.cons_val]
-  exact tendsto_fst.cons (Tendsto.comp continuousAt_subtype_val tendsto_snd)
+  exact tendsto_fst.cons (Tendsto.comp continuousAt_subtypeVal tendsto_snd)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tendsto_insertIdx {n : ℕ} {i : Fin (n + 1)} {a : α} :
@@ -190,7 +189,7 @@ theorem tendsto_insertIdx {n : ℕ} {i : Fin (n + 1)} {a : α} :
   | ⟨l, hl⟩ => by
     rw [insertIdx, tendsto_subtype_rng]
     simp only [insertIdx_val]
-    exact List.tendsto_insertIdx tendsto_fst (Tendsto.comp continuousAt_subtype_val tendsto_snd : _)
+    exact List.tendsto_insertIdx tendsto_fst (Tendsto.comp continuousAt_subtypeVal tendsto_snd : _)
 
 /-- Continuity of `Vector.insertIdx`. -/
 theorem continuous_insertIdx' {n : ℕ} {i : Fin (n + 1)} :
@@ -198,7 +197,7 @@ theorem continuous_insertIdx' {n : ℕ} {i : Fin (n + 1)} :
   continuous_iff_continuousAt.mpr fun ⟨a, l⟩ => by
     rw [ContinuousAt, nhds_prod_eq]; exact tendsto_insertIdx
 
-theorem continuous_insertIdx {n : ℕ} {i : Fin (n + 1)} {f : β → α} {g : β → Vector α n}
+theorem continuous_insertIdx {n : ℕ} {i : Fin (n + 1)} {f : X → α} {g : X → Vector α n}
     (hf : Continuous f) (hg : Continuous g) : Continuous fun b => Vector.insertIdx (f b) i (g b) :=
   continuous_insertIdx'.comp (hf.prodMk hg)
 
@@ -208,7 +207,7 @@ theorem continuousAt_eraseIdx {n : ℕ} {i : Fin (n + 1)} :
   | ⟨l, hl⟩ => by
     rw [ContinuousAt, Vector.eraseIdx, tendsto_subtype_rng]
     simp only [Vector.eraseIdx_val]
-    exact Tendsto.comp List.tendsto_eraseIdx continuousAt_subtype_val
+    exact Tendsto.comp List.tendsto_eraseIdx continuousAt_subtypeVal
 
 theorem continuous_eraseIdx {n : ℕ} {i : Fin (n + 1)} :
     Continuous (Vector.eraseIdx i : Vector α (n + 1) → Vector α n) :=

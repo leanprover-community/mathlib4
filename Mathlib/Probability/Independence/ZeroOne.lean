@@ -110,6 +110,7 @@ variable {β : Type*} {p : Set ι → Prop} {f : Filter ι} {ns : β → Set ι}
 
 /-! We prove a version of Kolmogorov's 0-1 law for the σ-algebra `limsup s f` where `f` is a filter
 for which we can define the following two functions:
+
 * `p : Set ι → Prop` such that for a set `t`, `p t → tᶜ ∈ f`,
 * `ns : α → Set ι` a directed sequence of sets which all verify `p` and such that
   `⋃ a, ns a = Set.univ`.
@@ -181,7 +182,7 @@ theorem Kernel.indep_iSup_limsup (h_le : ∀ n, s n ≤ m0) (h_indep : iIndep s 
   rw [iSup_comm]
   refine iSup_congr fun n => ?_
   have h : ⨆ (i : β) (_ : n ∈ ns i), s n = ⨆ _ : ∃ i, n ∈ ns i, s n := by rw [iSup_exists]
-  haveI : Nonempty (∃ i : β, n ∈ ns i) := ⟨hns_univ n⟩
+  have : Nonempty (∃ i : β, n ∈ ns i) := ⟨hns_univ n⟩
   rw [h, iSup_const]
 
 theorem indep_iSup_limsup

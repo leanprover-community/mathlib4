@@ -5,8 +5,8 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.Satisfiability
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.ModelTheory.Satisfiability
 
 /-!
 # First-Order Structures in Graph Theory
@@ -15,11 +15,11 @@ This file defines first-order languages, structures, and theories in graph theor
 
 ## Main Definitions
 
-- `FirstOrder.Language.graph` is the language consisting of a single relation representing
+* `FirstOrder.Language.graph` is the language consisting of a single relation representing
   adjacency.
-- `SimpleGraph.structure` is the first-order structure corresponding to a given simple graph.
-- `FirstOrder.Language.Theory.simpleGraph` is the theory of simple graphs.
-- `FirstOrder.Language.simpleGraphOfStructure` gives the simple graph corresponding to a model
+* `SimpleGraph.structure` is the first-order structure corresponding to a given simple graph.
+* `FirstOrder.Language.Theory.simpleGraph` is the theory of simple graphs.
+* `FirstOrder.Language.simpleGraphOfStructure` gives the simple graph corresponding to a model
   of the theory of simple graphs.
 -/
 
@@ -53,7 +53,7 @@ protected def graph : Language := ⟨fun _ => Empty, graphRel⟩
 abbrev adj : Language.graph.Relations 2 := .adj
 
 /-- Any simple graph can be thought of as a structure in the language of graphs. -/
-@[implicit_reducible]
+@[instance_reducible]
 def _root_.SimpleGraph.structure (G : SimpleGraph V) : Language.graph.Structure V where
   RelMap | .adj => (fun x => G.Adj (x 0) (x 1))
 
@@ -77,7 +77,7 @@ theorem Theory.simpleGraph_model_iff [Language.graph.Structure V] :
 
 instance simpleGraph_model (G : SimpleGraph V) :
     @Theory.Model _ V G.structure Theory.simpleGraph := by
-  letI := G.structure
+  let := G.structure
   rw [Theory.simpleGraph_model_iff]
   exact ⟨G.loopless, G.symm⟩
 

@@ -9,13 +9,13 @@ public import Mathlib.Data.Nat.BinaryRec
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Tactic.Bound.Attribute
-public import Mathlib.Tactic.Contrapose
 public import Mathlib.Tactic.Monotonicity.Attr
 
 /-!
 # Natural number logarithms
 
 This file defines two `ℕ`-valued analogs of the logarithm of `n` with base `b`:
+
 * `log b n`: Lower logarithm, or floor **log**. Greatest `k` such that `b^k ≤ n`.
 * `clog b n`: Upper logarithm, or **c**eil **log**. Least `k` such that `n ≤ b^k`.
 
@@ -40,7 +40,9 @@ def logTR (b n : ℕ) : ℕ :=
     decreasing_trivial
   go n 0
 ```
+
 but performs worse for large numbers than `Nat.log`:
+
 ```
 #eval Nat.logTR 2 (2 ^ 1000000)
 #eval Nat.log 2 (2 ^ 1000000)
@@ -55,15 +57,16 @@ namespace Nat
 
 /-! ### Floor logarithm -/
 
-
 /-- `log b n`, is the logarithm of natural number `n` in base `b`. It returns the largest `k : ℕ`
 such that `b^k ≤ n`, so if `b^k = n`, it returns exactly `k`. -/
 @[pp_nodot]
 def log (b n : ℕ) : ℕ :=
   if b ≤ 1 then 0 else (go b n).2 where
-  /-- An auxiliary definition for `Nat.log`.
+  /--
+  An auxiliary definition for `Nat.log`.
 
-  For `b > 1`, `n ≠ 0`, `n < b ^ fuel`, `Nat.log.go n b fuel = (n / b ^ b.log n, b.log n)`. -/
+  For `b > 1`, `n ≠ 0`, `n < b ^ fuel`, `Nat.log.go n b fuel = (n / b ^ b.log n, b.log n)`.
+  -/
   go : ℕ → ℕ → ℕ × ℕ
   | _, 0 => (n, 0)
   | b, fuel + 1 =>
@@ -74,14 +77,14 @@ def log (b n : ℕ) : ℕ :=
       if q < b then (q, 2 * e) else (q / b, 2 * e + 1)
 
 theorem log_of_left_le_one {b : ℕ} (hb : b ≤ 1) (n) : log b n = 0 := by
-  rw [log, if_pos hb]
+  rw [log, ite_eq_left hb]
 
 theorem log_of_lt {b n : ℕ} (hb : n < b) : log b n = 0 := by
   fun_cases log with
   | case1 => rfl
   | case2 => fun_cases log.go with grind
 
-private theorem log.go_aux {n b fuel : ℕ} (hb : 1 < b) (hfuel : n < b ^ (fuel + 1)) (hbn : b ≤ n) :
+private theorem log.go_aux {n b fuel : ℕ} (hfuel : n < b ^ (fuel + 1)) (hbn : b ≤ n) :
     n < (b * b) ^ fuel := by
   obtain hfuel₀ : fuel ≠ 0 := by rintro rfl; simp [Nat.not_lt_of_le hbn] at hfuel
   rw [← Nat.pow_two, ← Nat.pow_mul]
@@ -97,9 +100,9 @@ lemma log.go_spec {b n fuel : ℕ} (hb : 1 < b) (hn : n ≠ 0) (hfuel : n < b ^ 
     | inl hnb =>
       simp [go, hnb, one_le_iff_ne_zero, hn]
     | inr hnb =>
-      rcases ih (Nat.one_mul 1 ▸ Nat.mul_lt_mul_of_lt_of_lt hb hb) (go_aux hb hfuel hnb)
+      rcases ih (Nat.one_mul 1 ▸ Nat.mul_lt_mul_of_lt_of_lt hb hb) (go_aux hfuel hnb)
         with ⟨ih₁, ih₂, ih₃⟩
-      simp_all only [go, if_neg (Nat.not_lt_of_le hnb), ← Nat.pow_two, ← Nat.pow_mul,
+      simp_all only [go, ite_eq_right (Nat.not_lt_of_le hnb), ← Nat.pow_two, ← Nat.pow_mul,
         Nat.div_lt_iff_lt_mul, Nat.pow_pos (Nat.zero_lt_of_lt hb), Nat.div_div_eq_div_mul,
         ← Nat.pow_add_one, ← Nat.pow_add_one', Nat.mul_add_one]
       split <;> simp_all
@@ -107,7 +110,7 @@ lemma log.go_spec {b n fuel : ℕ} (hb : 1 < b) (hn : n ≠ 0) (hfuel : n < b ^ 
 theorem log_lt_iff_lt_pow {b : ℕ} (hb : 1 < b) {x y : ℕ} (hy : y ≠ 0) :
     log b y < x ↔ y < b ^ x := by
   rcases log.go_spec hb hy (Nat.lt_pow_self hb) with ⟨-, H₁, H₂⟩
-  rw [log, if_neg (Nat.not_le_of_lt hb)]
+  rw [log, ite_eq_right (Nat.not_le_of_lt hb)]
   cases Nat.lt_or_ge (log.go y b y).snd x with
   | inl h =>
     exact iff_of_true h <| Nat.lt_of_lt_of_le H₂ <| Nat.pow_le_pow_right (Nat.zero_lt_of_lt hb) h
@@ -247,17 +250,19 @@ theorem log_monotone {b : ℕ} : Monotone (log b) := by
 theorem log_mono_right {b n m : ℕ} (h : n ≤ m) : log b n ≤ log b m :=
   log_monotone h
 
-theorem log_lt_log_succ_iff {b n : ℕ} (hb : 1 < b) (hn : n ≠ 0) :
+theorem log_lt_log_succ_iff (b : ℕ) {n : ℕ} (hn : n ≠ 0) :
     log b n < log b (n + 1) ↔ b ^ log b (n + 1) = n + 1 := by
+  rcases le_or_gt b 1 with hb | hb
+  · simp [log_of_left_le_one hb, hn]
   refine ⟨fun H ↦ ?_, fun H ↦ ?_⟩
   · apply le_antisymm _ (Nat.lt_pow_of_log_lt hb H)
     exact Nat.pow_log_le_self b (Ne.symm (Nat.zero_ne_add_one n))
   · apply Nat.log_lt_of_lt_pow hn
     simp [H]
 
-theorem log_eq_log_succ_iff {b n : ℕ} (hb : 1 < b) (hn : n ≠ 0) :
+theorem log_eq_log_succ_iff (b : ℕ) {n : ℕ} (hn : n ≠ 0) :
     log b n = log b (n + 1) ↔ b ^ log b (n + 1) ≠ n + 1 := by
-  rw [ne_eq, ← log_lt_log_succ_iff hb hn, not_lt]
+  rw [ne_eq, ← log_lt_log_succ_iff b hn, not_lt]
   simp only [le_antisymm_iff, and_iff_right_iff_imp]
   exact fun _ ↦ log_monotone (le_add_right n 1)
 
@@ -328,13 +333,13 @@ lemma log_pow_left (b k n : ℕ) : log (b ^ k) n = log b n / k := by
 
 /-! ### Ceil logarithm -/
 
-
 /-- `clog b n`, is the upper logarithm of natural number `n` in base `b`. It returns the smallest
 `k : ℕ` such that `n ≤ b^k`, so if `b^k = n`, it returns exactly `k`. -/
 @[pp_nodot]
 def clog (b n : ℕ) : ℕ :=
   if 1 < b ∧ 1 < n then (go b n).2 + 1 else 0 where
-  /-- An auxiliary definition for `Nat.clog`.
+  /--
+  An auxiliary definition for `Nat.clog`.
 
   For `n > 1`, `b > 1`, `n ≤ b ^ fuel`, returns `(b ^ clog b n / n, clog b n - 1)`.
   -/
@@ -374,16 +379,18 @@ theorem clog.go_spec {n b fuel} (hn : 1 < n) (hb : 1 < b) (hfuel : n < b ^ fuel)
     | inr hbn => simp_all [go]
     | inl hbn =>
       rcases ih (Nat.one_mul 1 ▸ Nat.mul_lt_mul_of_lt_of_lt hb hb)
-        (log.go_aux hb hfuel (Nat.le_of_lt hbn)) with ⟨ih₁, ih₂, ih₃⟩
-      simp_all only [go, if_neg (Nat.not_le_of_gt hbn), ← Nat.pow_two, ← Nat.pow_mul,
+        (log.go_aux hfuel (Nat.le_of_lt hbn)) with ⟨ih₁, ih₂, ih₃⟩
+      simp_all only [go, ite_eq_right (Nat.not_le_of_gt hbn), ← Nat.pow_two, ← Nat.pow_mul,
         Nat.div_lt_iff_lt_mul (Nat.zero_lt_of_lt hbn), Nat.div_div_eq_div_mul,
         Nat.mul_comm n b, Nat.mul_add_one, @Nat.pow_add_one' _ (2 * _ + 1),
         Nat.mul_lt_mul_left, Nat.mul_div_mul_left, Nat.zero_lt_of_lt hb]
       split <;> simp_all [Nat.mul_add_one, Nat.pow_add_one']
 
-/-- For `b > 1`, `clog b` and `(b ^ ·)` form a Galois connection.
+/--
+For `b > 1`, `clog b` and `(b ^ ·)` form a Galois connection.
 
-See also `clog_le_of_le_pow` for the implication that does not require `1 < b`. -/
+See also `clog_le_of_le_pow` for the implication that does not require `1 < b`.
+-/
 theorem clog_le_iff_le_pow {b : ℕ} (hb : 1 < b) {x y : ℕ} : clog b x ≤ y ↔ x ≤ b ^ y := by
   fun_cases clog with
   | case1 h =>
@@ -398,7 +405,7 @@ theorem clog_le_iff_le_pow {b : ℕ} (hb : 1 < b) {x y : ℕ} : clog b x ≤ y �
   | case2 h => grind [Nat.one_le_pow]
 
 theorem clog_pos {b n : ℕ} (hb : 1 < b) (hn : 1 < n) : 0 < clog b n := by
-  rw [clog, if_pos]
+  rw [clog, ite_eq_left]
   exacts [Nat.succ_pos _, ⟨hb, hn⟩]
 
 theorem clog_of_one_lt {b n : ℕ} (hb : 1 < b) (hn : 1 < n) :
@@ -433,8 +440,10 @@ theorem pow_lt_of_lt_clog {b x y : ℕ} (h : y < clog b x) : b ^ y < x :=
 theorem clog_pow (b x : ℕ) (hb : 1 < b) : clog b (b ^ x) = x :=
   eq_of_forall_ge_iff fun z ↦ by rw [clog_le_iff_le_pow hb, Nat.pow_le_pow_iff_right hb]
 
-theorem pow_pred_clog_lt_self {b : ℕ} (hb : 1 < b) {x : ℕ} (hx : 1 < x) :
+theorem pow_pred_clog_lt_self (b : ℕ) {x : ℕ} (hx : 1 < x) :
     b ^ (clog b x).pred < x := by
+  rcases le_or_gt b 1 with hb | hb
+  · simpa [clog_of_left_le_one hb] using hx
   rw [← lt_clog_iff_pow_lt hb]
   exact pred_lt (clog_pos hb hx).ne'
 
@@ -493,11 +502,13 @@ theorem clog_eq_clog_succ_iff {b n : ℕ} (hb : 1 < b) :
   simp only [le_antisymm_iff, and_iff_right_iff_imp]
   exact fun _ ↦ clog_monotone b (le_add_right n 1)
 
-/-- This lemma says that `⌈log (b ^ k) n⌉ = ⌈(⌈log b n⌉ / k)⌉`, using operations on natural numbers
+/--
+This lemma says that `⌈log (b ^ k) n⌉ = ⌈(⌈log b n⌉ / k)⌉`, using operations on natural numbers
 to express this equality.
 
 Since Lean has no dedicated function for the ceiling division,
-we use `(a + (b - 1)) / b` for `⌈a / b⌉`. -/
+we use `(a + (b - 1)) / b` for `⌈a / b⌉`.
+-/
 theorem clog_pow_left (b k n : ℕ) : clog (b ^ k) n = (clog b n + (k - 1)) / k := by
   rcases k.eq_zero_or_pos with rfl | hk
   · simp

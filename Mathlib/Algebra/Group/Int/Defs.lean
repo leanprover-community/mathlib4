@@ -6,13 +6,14 @@ Authors: Jeremy Avigad
 module
 
 public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 
 /-!
 # The integers form a group
 
 This file contains the additive group and multiplicative monoid instances on the integers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
@@ -23,7 +24,7 @@ open Nat
 
 namespace Int
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance instCommMonoid : CommMonoid ℤ where
   mul_comm := Int.mul_comm
@@ -47,19 +48,19 @@ instance instAddCommGroup : AddCommGroup ℤ where
   zsmul := (· * ·)
   zsmul_zero' := Int.zero_mul
   zsmul_succ' m n := by
-    simp only [natCast_succ, Int.add_mul, Int.add_comm, Int.one_mul]
-  zsmul_neg' m n := by simp only [negSucc_eq, natCast_succ, Int.neg_mul]
+    simp only [HSMul.hSMul, SMul.smul, natCast_succ, Int.add_mul, Int.add_comm, Int.one_mul]
+  zsmul_neg' m n := by simp only [HSMul.hSMul, SMul.smul, negSucc_eq, natCast_succ, Int.neg_mul]
   sub_eq_add_neg _ _ := Int.sub_eq_add_neg
 
 -- This instance can also be found from the `LinearOrderedCommMonoidWithZero ℤ` instance by
 -- typeclass search, but it is better practice to not rely on algebraic order theory to prove
 -- purely algebraic results on concrete types. Eg the results can be made available earlier.
 
-instance instIsAddTorsionFree : IsAddTorsionFree ℤ where
+instance : HasUniqueDiv ℤ where
   nsmul_right_injective _n hn _x _y := Int.eq_of_mul_eq_mul_left (by lia)
 
 /-!
-### Extra instances to short-circuit type class resolution
+## Extra instances to short-circuit type class resolution
 
 These also prevent non-computable instances like `Int.instNormedCommRing` being used to construct
 these instances non-computably.
@@ -86,9 +87,3 @@ end
 @[simp high] protected lemma zsmul_eq_mul (n a : ℤ) : n • a = n * a := rfl
 
 end Int
-
-@[deprecated "use `zsmul_eq_mul`" (since := "2026-01-05")]
-lemma zsmul_int_int (a b : ℤ) : a • b = a * b := rfl
-
-@[deprecated "use `zsmul_one`" (since := "2026-01-05")]
-lemma zsmul_int_one (n : ℤ) : n • (1 : ℤ) = n := mul_one _
