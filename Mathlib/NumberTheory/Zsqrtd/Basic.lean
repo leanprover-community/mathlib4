@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Int
 public import Mathlib.Algebra.Star.Unitary
+public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
 import Mathlib.Algebra.EuclideanDomain.Int
@@ -210,10 +211,8 @@ theorem intCast_dvd (z : ℤ) (a : ℤ√d) : ↑z ∣ a ↔ z ∣ a.re ∧ z �
     use ⟨r, i⟩
     simp [QuadraticAlgebra.ext_iff, hr, hi]
 
-@[norm_cast]
-theorem intCast_dvd_intCast (a b : ℤ) : (a : ℤ√d) ∣ b ↔ a ∣ b := by
-  rw [intCast_dvd]
-  simp
+@[deprecated Int.cast_dvd_cast_iff +typeChanged (since := "2026-12-10")]
+theorem intCast_dvd_intCast (a b : ℤ) : (a : ℤ√d) ∣ b ↔ a ∣ b := Int.cast_dvd_cast_iff
 
 protected theorem eq_of_smul_eq_smul_left {a : ℤ} {b c : ℤ√d} (ha : a ≠ 0) (h : ↑a * b = a * c) :
     b = c := by
