@@ -438,12 +438,9 @@ lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
       ← stdSimplex.δ_comp_σ_of_le hij]
     rfl
   · dsimp
-    simp only [Category.assoc, whiskerRight_snd, ι_snd, Equiv.apply_symm_apply]
-    by_cases! hjk : j.castSucc < k
-    · rw [stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind [Fin.succAbove])]
-    · rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind [Fin.succAbove])]
+    grind [whiskerRight_snd, ι_snd, Equiv.apply_symm_apply,
+      stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
+      stdSimplex.objMk₁_of_castSucc_lt]
 
 @[reassoc]
 lemma δ_ι_of_lt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : i < j.castSucc := by grind) :
