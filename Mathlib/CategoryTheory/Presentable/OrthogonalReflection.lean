@@ -62,7 +62,8 @@ errata to this book, the implication (ii) → (i) is wrong when `κ = ℵ₀`).
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -193,7 +194,7 @@ variable [HasPushouts C]
 
 /-- The intermediate object in the definition of the morphism `toSucc W Z : Z ⟶ succ W Z`.
 It is the pushout of the following square:
-```lean
+```
 ∐ D₁.obj₁ ⟶ ∐ D₁.obj₂
    |           |
    v           v
@@ -296,7 +297,7 @@ lemma isLocal_isLocal_toSucc :
     dsimp
     ext d
     · apply (hT d.1.val.hom d.1.property).1
-      simp only [← D₁.ι_comp_t_assoc, pushout.condition_assoc, h]
+      simp [← D₁.ι_comp_t_assoc, pushout.condition_assoc, h]
     · exact h
   · choose f hf using fun (d : D₁ W Z) ↦ (hT d.1.val.hom d.1.property).2 (d.2 ≫ g)
     exact ⟨Multicoequalizer.desc _ _ (fun ⟨⟩ ↦ pushout.desc (Sigma.desc f) g)

@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rees algebra
 
@@ -135,7 +132,6 @@ open TensorProduct in
 lemma tensorProduct_reesAlgebra_isNoetherian_of_fg [IsNoetherianRing (R ⧸ I)] (fg : I.FG) :
     IsNoetherianRing ((R ⧸ I) ⊗[R] (reesAlgebra I)) := by
   have : Algebra.FiniteType R (reesAlgebra I) := ⟨(reesAlgebra I).fg_top.mpr (reesAlgebra.fg fg)⟩
-  have := this.baseChange (R ⧸ I)
   exact Algebra.FiniteType.isNoetherianRing (R ⧸ I) _
 
 lemma isNoetherianRing_reesAlgebra_quotient [IsNoetherianRing (R ⧸ I)] (fg : I.FG) :

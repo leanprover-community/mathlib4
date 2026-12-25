@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.Algebra.Field.Equiv
 import Mathlib.RingTheory.PrincipalIdealDomain
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of polynomial rings
 -/
@@ -281,6 +278,18 @@ def quotientEquivQuotientMvPolynomial (I : Ideal R) :
       (eval₂Hom (C.comp (Ideal.Quotient.mk I)) X) fun _ ha => eval₂_C_mk_eq_zero ha
     left_inv := quotientEquivQuotientMvPolynomial_rightInverse I
     right_inv := quotientEquivQuotientMvPolynomial_leftInverse I }
+
+@[simp]
+theorem isPrime_map_C_iff_isPrime (I : Ideal R) :
+    (I.map (C : R →+* MvPolynomial σ R)).IsPrime ↔ I.IsPrime := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
+  · convert (I.map C).comap_isPrime (C : R →+* MvPolynomial σ R)
+    exact Ideal.ext fun x ↦ ⟨I.mem_map_of_mem _, (by simpa using mem_map_C_iff.1 · 0)⟩
+  · rw [← I.mk_ker, ← ker_map]
+    exact RingHom.ker_isPrime _
+
+instance {I : Ideal R} [I.IsPrime] : (I.map (C : R →+* MvPolynomial σ R)).IsPrime :=
+  (isPrime_map_C_iff_isPrime I).mpr ‹_›
 
 end MvPolynomial
 

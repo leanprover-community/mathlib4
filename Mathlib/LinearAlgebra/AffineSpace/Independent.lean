@@ -9,9 +9,6 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine independence
 
@@ -211,7 +208,7 @@ theorem linearIndependent_set_iff_affineIndependent_vadd_union_singleton {s : Se
     (hs : ∀ v ∈ s, v ≠ (0 : V)) (p₁ : P) : LinearIndependent k (fun v => v : s → V) ↔
     AffineIndependent k (fun p => p : ({p₁} ∪ (fun v => v +ᵥ p₁) '' s : Set P) → P) := by
   rw [affineIndependent_set_iff_linearIndependent_vsub k
-      (Set.mem_union_left _ (Set.mem_singleton p₁))]
+      (Set.mem_union_left _ (Set.mem_singleton_self p₁))]
   have h : (fun p => (p -ᵥ p₁ : V)) '' (({p₁} ∪ (fun v => v +ᵥ p₁) '' s) \ {p₁}) = s := by
     simp_rw [Set.union_sdiff_left, Set.image_sdiff (vsub_left_injective p₁), Set.image_image,
       Set.image_singleton, vsub_self, vadd_vsub, Set.image_id']
@@ -686,7 +683,7 @@ protected theorem AffineIndependent.mem_affineSpan_iff [Nontrivial k] {p : ι �
   · intro hs
     have h :=
       AffineIndependent.exists_mem_inter_of_exists_mem_inter_affineSpan ha hs
-        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton _)))
+        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton_self _)))
     rwa [← Set.nonempty_def, Set.inter_singleton_nonempty] at h
   · exact fun h => mem_affineSpan k (Set.mem_image_of_mem p h)
 
@@ -767,11 +764,11 @@ lemma AffineIndependent.vectorSpan_image_eq_iff [Nontrivial k] {p : ι → P}
     by_cases h₁ : s₁.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₁.image _), eq_comm, vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨h₁, Set.subsingleton_of_image ha.injective s₂ h⟩
+      exact ⟨h₁, Set.subsingleton_of_image ha.injective.injOn h⟩
     by_cases h₂ : s₂.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₂.image _), vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨Set.subsingleton_of_image ha.injective s₁ h, h₂⟩
+      exact ⟨Set.subsingleton_of_image ha.injective.injOn h, h₂⟩
     simp only [h₁, h₂, false_and]
     have hi : (∃ i ∈ s₁, i ∉ s₂) ∨ ∃ i ∈ s₂, i ∉ s₁ := by grind
     rcases hi with ⟨i, his₁, his₂⟩ | ⟨i, his₂, his₁⟩
@@ -946,11 +943,11 @@ theorem exists_affineIndependent (s : Set P) :
     apply AffineSubspace.ext_of_direction_eq
     · have : Submodule.span k b = Submodule.span k (insert 0 b) := by simp
       simp only [direction_affineSpan, ← hb₂, Equiv.coe_vaddConst, Set.singleton_union,
-        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert p _), this]
+        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert_self p _), this]
       simp [← Set.image_comp]
     · use p
       simp only [Equiv.coe_vaddConst, Set.singleton_union, Set.mem_inter_iff]
-      exact ⟨mem_affineSpan k (Set.mem_insert p _), mem_affineSpan k hp⟩
+      exact ⟨mem_affineSpan k (Set.mem_insert_self p _), mem_affineSpan k hp⟩
 
 theorem exists_affineIndepOn (s : Set P) :
     ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t :=
@@ -992,7 +989,7 @@ theorem AffineIndepOn.notMem_affineSpan_iff {s : Set ι} {x : ι} {p : ι → P}
 
 theorem affineIndepOn_pair_iff {p : ι → P} {i j : ι} (hij : i ≠ j) :
     AffineIndepOn k p {i, j} ↔ p i ≠ p j := by
-  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert i _), ne_comm,
+  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert_self i _), ne_comm,
     Set.insert_sdiff_self_of_notMem (by simpa), linearIndepOn_singleton_iff, vsub_ne_zero]
 
 /-- Two points are affinely independent (as a set, so this is trivial when they are equal). -/

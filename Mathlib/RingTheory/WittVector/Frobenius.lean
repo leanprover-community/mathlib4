@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.FieldTheory.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Frobenius operator
 
@@ -140,8 +137,7 @@ theorem map_frobeniusPoly (n : ℕ) :
     MvPolynomial.map (Int.castRingHom ℚ) (frobeniusPoly p n) = frobeniusPolyRat p n := by
   rw [frobeniusPoly, map_add, map_mul, map_pow, map_C, map_X, eq_intCast, Int.cast_natCast,
     frobeniusPolyRat]
-  refine Nat.strong_induction_on n ?_; clear n
-  intro n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rw [xInTermsOfW_eq]
   simp only [map_sum, map_sub, map_mul, map_pow (aeval _), aeval_C, algebraMap_eq]
   have h1 : (p : ℚ) ^ n * ⅟(p : ℚ) ^ n = 1 := by rw [← mul_pow, mul_invOf_self, one_pow]
@@ -299,7 +295,7 @@ variable (R)
 def frobeniusEquiv [PerfectRing R p] : WittVector p R ≃+* WittVector p R :=
   { (WittVector.frobenius : WittVector p R →+* WittVector p R) with
     toFun := WittVector.frobenius
-    invFun := map (_root_.frobeniusEquiv R p).symm
+    invFun := map (_root_.frobeniusEquiv R p).symm.toRingHom
     left_inv := fun f => ext fun n => by
       rw [frobenius_eq_map_frobenius]
       exact frobeniusEquiv_symm_apply_frobenius R p _

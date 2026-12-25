@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Multiset.Replicate
 public import Mathlib.Data.Set.List
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mapping and folding multisets
 
@@ -83,7 +80,7 @@ theorem map_singleton (f : α → β) (a : α) : ({a} : Multiset α).map f = {f 
 
 @[simp]
 theorem map_replicate (f : α → β) (k : ℕ) (a : α) : (replicate k a).map f = replicate k (f a) := by
-  simp only [← coe_replicate, map_coe, List.map_replicate]
+  simp [← coe_replicate]
 
 @[simp]
 theorem map_add (f : α → β) (s t) : map f (s + t) = map f s + map f t :=
@@ -192,7 +189,7 @@ theorem map_subset_map {f : α → β} {s t : Multiset α} (H : s ⊆ t) : map f
 
 theorem map_erase [DecidableEq α] [DecidableEq β] (f : α → β) (hf : Function.Injective f) (x : α)
     (s : Multiset α) : (s.erase x).map f = (s.map f).erase (f x) := by
-  induction s using Multiset.induction_on with | empty => simp | cons y s ih => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons y s ih
   by_cases hxy : y = x
   · cases hxy
     simp
@@ -200,7 +197,7 @@ theorem map_erase [DecidableEq α] [DecidableEq β] (f : α → β) (hf : Functi
 
 theorem map_erase_of_mem [DecidableEq α] [DecidableEq β] (f : α → β)
     (s : Multiset α) {x : α} (h : x ∈ s) : (s.erase x).map f = (s.map f).erase (f x) := by
-  induction s using Multiset.induction_on with | empty => simp | cons y s ih => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons y s ih
   rcases eq_or_ne y x with rfl | hxy
   · simp
   replace h : x ∈ s := by simpa [hxy.symm] using h
@@ -210,7 +207,7 @@ theorem map_surjective_of_surjective {f : α → β} (hf : Function.Surjective f
     Function.Surjective (map f) := by
   intro s
   induction s using Multiset.induction_on with
-  | empty => exact ⟨0, map_zero _⟩
+  | zero => exact ⟨0, map_zero _⟩
   | cons x s ih =>
     obtain ⟨y, rfl⟩ := hf x
     obtain ⟨t, rfl⟩ := ih
@@ -296,7 +293,7 @@ theorem foldr_induction' (f : α → β → β) [LeftCommutative f] (x : β) (q 
     (p : β → Prop) (s : Multiset α) (hpqf : ∀ a b, q a → p b → p (f a b)) (px : p x)
     (q_s : ∀ a ∈ s, q a) : p (foldr f x s) := by
   induction s using Multiset.induction with
-  | empty => simpa
+  | zero => simpa
   | cons a s ihs =>
     simp only [forall_mem_cons, foldr_cons] at q_s ⊢
     exact hpqf _ _ q_s.1 (ihs q_s.2)
@@ -402,7 +399,7 @@ section Map
 theorem map_eq_map {f : α → β} (hf : Function.Injective f) {s t : Multiset α} :
     s.map f = t.map f ↔ s = t := by
   rw [← rel_eq, ← rel_eq, rel_map]
-  simp only [hf.eq_iff]
+  simp [hf.eq_iff]
 
 theorem map_injective {f : α → β} (hf : Function.Injective f) :
     Function.Injective (Multiset.map f) := fun _x _y => (map_eq_map hf).1

@@ -9,9 +9,6 @@ public import Mathlib.Topology.DiscreteSubset
 
 import Mathlib.Topology.WithTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility in topological spaces
 
@@ -162,7 +159,7 @@ theorem isClosed_irreducibleComponent {x : X} : IsClosed (irreducibleComponent x
   isClosed_of_mem_irreducibleComponents _ (irreducibleComponent_mem_irreducibleComponents x)
 
 /-- A preirreducible space is one where there is no non-trivial pair of disjoint opens. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000039]
 class PreirreducibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a preirreducible space, `Set.univ` is a preirreducible set. -/
   isPreirreducible_univ : IsPreirreducible (univ : Set X)
@@ -376,7 +373,7 @@ theorem closure_sUnion_irreducibleComponents_sdiff_singleton
       exact hX.sdiff.isClosed_biUnion fun W hW ↦ isClosed_of_mem_irreducibleComponents W hW.1
     · rw [Set.inter_compl_nonempty_iff]
       exact mt (mem_of_subset_sUnion_irreducibleComponents Z hZ _ hX.sdiff Set.sdiff_subset)
-        (Set.notMem_sdiff_of_mem (Set.mem_singleton Z))
+        (Set.notMem_sdiff_of_mem (mem_singleton_self Z))
 
 /-- If `∅ ≠ U ⊆ S ⊆ t` such that `U` is open and `t` is preirreducible, then `S` is irreducible. -/
 theorem IsPreirreducible.subset_irreducible {S U : Set X} (ht : IsPreirreducible t)

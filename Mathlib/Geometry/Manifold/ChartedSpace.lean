@@ -344,7 +344,7 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
   atlas := {OpenPartialHomeomorph.refl H}
   chartAt _ := OpenPartialHomeomorph.refl H
   mem_chart_source x := mem_univ x
-  chart_mem_atlas _ := mem_singleton _
+  chart_mem_atlas _ := mem_singleton_self _
 
 /-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
 the atlas members are just the identity. -/
@@ -402,13 +402,13 @@ of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient 
 solves this problem. -/
 
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
 /-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i

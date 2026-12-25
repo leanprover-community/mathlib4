@@ -12,7 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Hilbert C⋆-modules
@@ -59,15 +58,15 @@ then an `InnerProductSpace` over `ℂ`.
 
 ## References
 
-+ [E. Wittlich, *Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
-  Assistant*][wittlich2022]
+* {cite "wittlich2022"}[E. Wittlich, _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
+  Assistant_]
 -/
 
 @[expose] public section
 
 open scoped ComplexOrder RightActions
 
-/-- A *Hilbert C⋆-module* is a complex module `E` endowed with a left `A`-module structure
+/-- A _Hilbert C⋆-module_ is a complex module `E` endowed with a left `A`-module structure
 (where `A` is typically a C⋆-algebra) and an inner product `⟪x, y⟫_A` which satisfies the
 following properties. -/
 class CStarModule (A E : Type*) [NonUnitalSemiring A] [StarRing A]
@@ -96,7 +95,7 @@ local notation "⟪" x ", " y "⟫" => inner A x y
 @[simp]
 lemma inner_add_left {x y z : E} : ⟪x + y, z⟫ = ⟪x, z⟫ + ⟪y, z⟫ := by
   rw [← star_star (r := ⟪x + y, z⟫)]
-  simp only [inner_add_right, star_add, star_inner]
+  simp
 
 @[simp]
 lemma inner_smul_left {a : A} {x y : E} : ⟪a • x, y⟫ = ⟪x, y⟫ * star a := by
@@ -242,8 +241,8 @@ lemma norm_inner_le {x y : E} : ‖⟪x, y⟫‖ ≤ ‖x‖ * ‖y‖ := by
                 exact mul_star_self_nonneg ⟪x, y⟫_A
     _ = ‖x‖ ^ 2 * ‖⟪y, y⟫‖ := by simp [norm_smul]
     _ = ‖x‖ ^ 2 * ‖y‖ ^ 2 := by
-                simp only [norm_eq_sqrt_norm_inner_self (A := A), norm_nonneg, Real.sq_sqrt]
-    _ = (‖x‖ * ‖y‖) ^ 2 := by simp only [mul_pow]
+                simp [norm_eq_sqrt_norm_inner_self (A := A)]
+    _ = (‖x‖ * ‖y‖) ^ 2 := by simp [mul_pow]
   refine (pow_le_pow_iff_left₀ (norm_nonneg ⟪x, y⟫_A) ?_ (by simp)).mp this
   exact mul_nonneg (CStarModule.norm_nonneg A) (CStarModule.norm_nonneg A)
 

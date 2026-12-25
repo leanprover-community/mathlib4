@@ -10,9 +10,6 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rigid (autonomous) monoidal categories
 
@@ -690,12 +687,12 @@ def leftDualIso {X₁ X₂ Y : C} (p₁ : ExactPairing X₁ Y) (p₂ : ExactPair
 @[simp]
 theorem rightDualIso_id {X Y : C} (p : ExactPairing X Y) : rightDualIso p p = Iso.refl Y := by
   ext
-  simp only [rightDualIso, Iso.refl_hom, @rightAdjointMate_id]
+  simp [rightDualIso]
 
 @[simp]
 theorem leftDualIso_id {X Y : C} (p : ExactPairing X Y) : leftDualIso p p = Iso.refl X := by
   ext
-  simp only [leftDualIso, Iso.refl_hom, @leftAdjointMate_id]
+  simp [leftDualIso]
 
 /-- The right dual of a tensor product is isomorphic to the reversed tensor product of
 the right duals. -/

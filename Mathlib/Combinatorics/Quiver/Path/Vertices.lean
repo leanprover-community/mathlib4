@@ -12,9 +12,6 @@ import Mathlib.Algebra.NeZero
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Set.Insert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Path Vertices
 
@@ -53,7 +50,7 @@ lemma mem_vertices_cons {a b c : V} (p : Path a b)
     (e : b ⟶ c) {x : V} :
     x ∈ (p.cons e).vertices ↔ x ∈ p.vertices ∨ x = c := by
   simp only [vertices_cons]
-  simp only [concat_eq_append, mem_append, mem_cons, not_mem_nil, or_false]
+  simp
 
 lemma verticesSet_nil {a : V} : {v | v ∈ (nil : Path a a).vertices} = {a} := by
   simp only [vertices_nil, mem_singleton, Set.ext_iff, Set.mem_singleton_iff]
@@ -83,7 +80,7 @@ lemma start_mem_vertices {a b : V} (p : Path a b) : a ∈ p.vertices := by
 @[simp]
 lemma vertices_head? {a b : V} (p : Path a b) : p.vertices.head? = some a := by
   induction p with
-  | nil => simp only [vertices_nil, head?_cons]
+  | nil => simp
   | cons p' e ih => simp [ih]
 
 /-- The head of the vertices list is the start vertex. -/
@@ -91,7 +88,7 @@ lemma vertices_head? {a b : V} (p : Path a b) : p.vertices.head? = some a := by
 lemma vertices_head_eq {a b : V} (p : Path a b) (h : p.vertices ≠ [] := p.vertices_ne_nil) :
     p.vertices.head h = a := by
   induction p with
-  | nil => simp only [vertices_nil, head_cons]
+  | nil => simp
   | cons p' _ ih => simp [head_append_of_ne_nil (vertices_ne_nil p'), ih]
 
 @[simp]
@@ -104,7 +101,7 @@ lemma getElem_vertices_zero {a b : V} (p : Path a b) : p.vertices[0] = a := by
 lemma vertices_getLast {a b : V} (p : Path a b) (h : p.vertices ≠ [] := p.vertices_ne_nil) :
     p.vertices.getLast h = b := by
   induction p with
-  | nil => simp only [vertices_nil, getLast_singleton]
+  | nil => simp
   | cons p' e ih => simp
 
 @[simp]
@@ -223,8 +220,8 @@ theorem exists_eq_comp_and_notMem_tail_of_mem_vertices {v : V} (hv : v ∈ p.ver
     have hxa : v = a := by
       simpa [vertices_nil, List.mem_singleton] using hv
     subst hxa
-    exact ⟨Path.nil, Path.nil, by simp only [comp_nil],
-      by simp only [vertices_nil, tail_cons, not_mem_nil, not_false_eq_true]⟩
+    exact ⟨Path.nil, Path.nil, by simp,
+      by simp⟩
   | cons pPrev e ih =>
     have hv' : v ∈ pPrev.vertices ∨ v = (pPrev.cons e).end := by
       simpa using (mem_vertices_cons pPrev e).1 hv

@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank of various constructions
 
@@ -466,7 +463,7 @@ theorem finrank_span_eq_card {ι : Type*} [Fintype ι] {b : ι → M}
     (by
       have : Module.rank R (span R (Set.range b)) = #(Set.range b) := rank_span hb
       rwa [← lift_inj, mk_range_eq_of_injective hb.injective, Cardinal.mk_fintype, lift_natCast,
-        lift_eq_nat_iff] at this)
+        lift_eq_natCast_iff] at this)
 
 theorem finrank_span_set_eq_ncard {s : Set M} (hs : LinearIndepOn R id s) :
     finrank R (span R s) = s.ncard := by
@@ -562,7 +559,6 @@ variable [StrongRankCondition F] [IsTorsionFree F E] [Nontrivial E]
 theorem Subalgebra.rank_bot : Module.rank F (⊥ : Subalgebra F E) = 1 :=
   (Subalgebra.toSubmoduleEquiv (⊥ : Subalgebra F E)).symm.rank_eq.trans <| by
     rw [Algebra.toSubmodule_bot, one_eq_span, rank_span_set, mk_singleton _]
-    have := Module.nontrivial F E
     exact .singleton one_ne_zero
 
 @[simp]

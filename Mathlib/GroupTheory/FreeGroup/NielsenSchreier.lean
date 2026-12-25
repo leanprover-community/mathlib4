@@ -10,9 +10,6 @@ public import Mathlib.Combinatorics.Quiver.Arborescence
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Nielsen-Schreier theorem
 
@@ -212,7 +209,7 @@ theorem loopOfHom_eq_id {a b : Generators G} (e) (H : e ∈ wideSubquiverSymmetr
   · rw [treeHom_eq T (Path.cons default ⟨Sum.inl e, H⟩), homOfPath]
     rfl
   · rw [treeHom_eq T (Path.cons default ⟨Sum.inr e, H⟩), homOfPath]
-    simp only [IsIso.inv_hom_id, Category.comp_id, Category.assoc, treeHom]
+    simp [treeHom]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in

@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.LocalProperties.Submodule
 
 import Mathlib.RingTheory.Localization.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local properties about linear maps
 
@@ -302,7 +299,6 @@ lemma injective_of_isLocalization_of_span_eq_top
   algebraize [f]
   let (r : s) : Algebra R (Sᵣ r) := (algebraMap S (Sᵣ r)).comp f |>.toAlgebra
   have (r : s) : IsScalarTower R S (Sᵣ r) := IsScalarTower.of_algebraMap_eq' rfl
-  have : ∀ r, IsLocalization.Away (algebraMap R S r.val) (Sᵣ r) := ‹_›
   let (r : s) : Algebra (Rᵣ r) (Sᵣ r) := localizationAlgebra (.powers r.val) S
   have (r : s) : IsScalarTower R (Rᵣ r) (Sᵣ r) :=
     .of_algebraMap_eq <| by simp [RingHom.algebraMap_toAlgebra]
@@ -316,7 +312,6 @@ lemma surjective_of_isLocalization_of_span_eq_top
   algebraize [f]
   let (r : s) : Algebra R (Sᵣ r) := (algebraMap S (Sᵣ r)).comp f |>.toAlgebra
   have (r : s) : IsScalarTower R S (Sᵣ r) := IsScalarTower.of_algebraMap_eq' rfl
-  have : ∀ r, IsLocalization.Away (algebraMap R S r.val) (Sᵣ r) := ‹_›
   let (r : s) : Algebra (Rᵣ r) (Sᵣ r) := localizationAlgebra (.powers r.val) S
   have (r : s) : IsScalarTower R (Rᵣ r) (Sᵣ r) :=
     .of_algebraMap_eq <| by simp [RingHom.algebraMap_toAlgebra]
