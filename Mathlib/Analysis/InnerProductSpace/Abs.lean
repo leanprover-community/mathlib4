@@ -194,18 +194,14 @@ theorem abs_linearIsometry_comp (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
 
 theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E) :
     (T ∘L (U : G →L[ℂ] E)).abs = U.symm.conjStarAlgEquiv T.abs := by
-  rw [ContinuousLinearMap.abs_def, CFC.sqrt_eq_iff _ _
-    (T ∘L (U : G →L[ℂ] E)).isPositive_adjoint_comp_self.nonneg
-    (map_nonneg U.symm.conjStarAlgEquiv T.isPositive_abs.nonneg)]
-  ext x
-  simp [mul_def, adjoint_comp, ← comp_apply T.abs T.abs]
+  rw [ContinuousLinearMap.abs_def, ContinuousLinearMap.abs_def,
+    CFC.map_sqrt _ _ T.isPositive_adjoint_comp_self.nonneg,
+    LinearIsometryEquiv.symm_conjStarAlgEquiv_adjoint_comp]
 
-/-- The absolute value commutes with conjugation by a linear isometry equivalence. -/
 theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : E ≃ₗᵢ[ℂ] G) :
     (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs := by
-  rw [LinearIsometryEquiv.conjStarAlgEquiv_apply, LinearIsometryEquiv.conjStarAlgEquiv_apply]
-  exact (abs_linearIsometry_comp U.toLinearIsometry _).trans
-    (abs_comp_linearIsometryEquiv T U.symm)
+  simp_rw [abs_eq_cfcAbs]
+  exact (CFC.map_abs _ _).symm
 
 end
 

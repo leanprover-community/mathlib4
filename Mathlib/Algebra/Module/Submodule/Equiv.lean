@@ -6,6 +6,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Buzzard, Yury Kudryashov, Fréd�
 -/
 module
 
+public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.Range
 
 /-! # Linear equivalences involving submodules -/
@@ -131,6 +132,22 @@ theorem eq_bot_of_equiv [Module R₂ M₂] (e : p ≃ₛₗ[σ₁₂] (⊥ : Sub
 theorem range_comp [RingHomSurjective σ₂₃] [RingHomSurjective σ₁₃] :
     LinearMap.range (h.comp (e : M →ₛₗ[σ₁₂] M₂) : M →ₛₗ[σ₁₃] M₃) = LinearMap.range h :=
   LinearMap.range_comp_of_range_eq_top _ e.range
+
+section conj
+
+variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
+  [Module R N] (e : M ≃ₗ[R] N) (f : Module.End R M)
+
+@[simp]
+theorem range_conj : LinearMap.range (e.conj f) = (LinearMap.range f).map (e : M →ₗ[R] N) := by
+  rw [conj_apply, LinearMap.range_comp_of_range_eq_top _ e.symm.range, LinearMap.range_comp]
+
+@[simp]
+theorem ker_conj : LinearMap.ker (e.conj f) = (LinearMap.ker f).map (e : M →ₗ[R] N) := by
+  ext
+  simp [Submodule.mem_map_equiv]
+
+end conj
 
 variable {f g}
 

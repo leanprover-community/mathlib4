@@ -667,6 +667,9 @@ theorem symm_conjContinuousAlgEquiv_apply_apply (e : G ≃L[𝕜] H) (f : H →L
 theorem conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
     e.conjContinuousAlgEquiv f = e ∘L f ∘L e.symm := rfl
 
+@[simp] theorem coe_conjContinuousAlgEquiv_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) :
+    (e.conjContinuousAlgEquiv f : H →ₗ[𝕜] H) = e.toLinearEquiv.conj f := rfl
+
 @[simp] theorem symm_conjContinuousAlgEquiv (e : G ≃L[𝕜] H) :
     e.conjContinuousAlgEquiv.symm = e.symm.conjContinuousAlgEquiv := rfl
 
