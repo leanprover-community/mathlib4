@@ -16,6 +16,7 @@ import Mathlib.Algebra.CharP.Defs
 # Ternary Cantor Set
 
 This file defines the Cantor ternary set and proves a few properties.
+(Test edit for the shared cache scope.)
 
 ## Main Definitions
 
