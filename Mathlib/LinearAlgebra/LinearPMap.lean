@@ -468,7 +468,7 @@ instance instInvolutiveNeg : InvolutiveNeg (E →ₛₗ.[σ] F) :=
   ⟨fun f => by
     ext x y hxy
     · rfl
-    · simp only [LinearPMap.neg_apply, neg_neg]⟩
+    · simp⟩
 
 section Add
 
@@ -487,7 +487,7 @@ instance instAddSemigroup : AddSemigroup (E →ₛₗ.[σ] F) :=
   ⟨fun f g h => by
     ext x y hxy
     · simp only [add_domain, inf_assoc]
-    · simp only [LinearPMap.add_apply, add_assoc]⟩
+    · simp [LinearPMap.add_apply, add_assoc]⟩
 
 instance instAddZeroClass : AddZeroClass (E →ₛₗ.[σ] F) where
   zero_add := fun f => by
@@ -510,7 +510,7 @@ instance instAddCommMonoid : AddCommMonoid (E →ₛₗ.[σ] F) :=
   ⟨fun f g => by
     ext x y hxy
     · simp only [add_domain, inf_comm]
-    · simp only [LinearPMap.add_apply, add_comm]⟩
+    · simp [LinearPMap.add_apply, add_comm]⟩
 
 end Add
 

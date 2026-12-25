@@ -290,7 +290,7 @@ theorem next_toList_eq_apply (p : Perm α) (x y : α) (hy : y ∈ toList p x) :
 theorem toList_pow_apply_eq_rotate (p : Perm α) (x : α) (k : ℕ) :
     p.toList ((p ^ k) x) = (p.toList x).rotate k := by
   apply ext_getElem
-  · simp only [length_toList, cycleOf_self_apply_pow, length_rotate]
+  · simp
   · intro n hn hn'
     rw [getElem_toList, getElem_rotate, getElem_toList, length_toList,
       pow_mod_card_supportFinset_cycleOf_self_apply, pow_add, mul_apply]
