@@ -538,9 +538,11 @@ theorem upcrossingsBefore_lt_of_exists_upcrossing (hab : a < b) {N₁ N₂ : ℕ
   · rw [Nat.le_zero] at hN
     rw [hN, upcrossingsBefore_zero, upperCrossingTime_zero, Pi.bot_apply, bot_eq_zero']
 
-theorem lowerCrossingTime_lt_of_lt_upcrossingsBefore (hN : 0 < N) (hab : a < b)
-    (hn : n < upcrossingsBefore a b f N ω) : lowerCrossingTime a b f N n ω < N :=
-  lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ
+theorem lowerCrossingTime_lt_of_lt_upcrossingsBefore (hab : a < b)
+    (hn : n < upcrossingsBefore a b f N ω) : lowerCrossingTime a b f N n ω < N := by
+  rcases N.eq_zero_or_pos with rfl | hN
+  · simp at hn
+  exact lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ
     (upperCrossingTime_lt_of_le_upcrossingsBefore hN hab hn)
 
 theorem le_sub_of_le_upcrossingsBefore (𝓕 : Filtration ℕ m0) (μ : Measure Ω)

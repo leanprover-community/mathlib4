@@ -10,7 +10,6 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Prod.Lex.Basic
 
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Order.Interval.Finset.Fin
 
 /-!
 # Sorting tuples by their values

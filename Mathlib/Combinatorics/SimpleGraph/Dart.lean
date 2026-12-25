@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 
-import Mathlib.Data.Fintype.Sigma
-
 /-!
 # Darts in graphs
 

@@ -87,8 +87,7 @@ lemma of_algHom_localization (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   rw [weaklyQuasiFiniteAt_iff] at *
   have H : (p.under R).map (algebraMap R _) ≤
       ((q.under R).map (algebraMap R _)).comap f.toRingHom := by
-    rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap, AlgHom.toRingHom_eq_coe,
-      AlgHom.comp_algebraMap_of_tower]
+    rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap, AlgHom.comp_algebraMap_of_tower]
     grw [← Ideal.le_comap_map]
     intro x hx
     by_contra hx'
@@ -177,12 +176,11 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have hφ₁ : Function.Surjective φ :=
     Algebra.TensorProduct.map_surjective _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective
-  have hφ₂ : RingHom.ker φ.toRingHom = (q.under A).map (algebraMap _ _) := by
+  have hφ₂ : φ.ker = (q.under A).map (algebraMap _ _) := by
     refine (Algebra.TensorProduct.map_ker _ _
       Ideal.Quotient.mk_surjective Ideal.Quotient.mk_surjective).trans ?_
-    rw [show TensorProduct.includeRightRingHom =
-        RingHomClass.toRingHom TensorProduct.includeRight by ext; simp]
-    simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, AlgHom.toRingHom_eq_coe, Ideal.comap_comap,
+    rw [show TensorProduct.includeRightRingHom = TensorProduct.includeRight.toRingHom by ext; simp]
+    simp only [Ideal.under, Ideal.Quotient.mkₐ_ker, hq, Ideal.comap_comap,
       AlgHom.comp_algebraMap_of_tower, Ideal.map_map]
     refine sup_eq_left.mpr ?_
     simp_rw [← TensorProduct.includeLeft.comp_algebraMap, ← Ideal.map_map, ← Ideal.comap_comap]
@@ -192,7 +190,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have : (Ideal.map φ.toRingHom q).IsPrime :=
     Ideal.map_isPrime_of_surjective ‹_› <| hφ₂.trans_le Ideal.map_comap_le
   have := QuasiFiniteAt.baseChange (R := R) (S := _) (A := A ⧸ q.under A)
-    (p.map (Ideal.Quotient.mk ((p.under R).map (algebraMap R S)))) (q.map φ.toRingHom) (by
+    (p.map (Ideal.Quotient.mk ((p.under R).map (algebraMap R S)))) (q.map φ) (by
     apply Ideal.comap_injective_of_surjective _ Ideal.Quotient.mk_surjective
     rwa [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, Ideal.comap_comap,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.mpr Ideal.map_comap_le,
@@ -201,7 +199,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
   have : QuasiFiniteAt A (q.map φ.toRingHom) := .trans _ (A ⧸ q.under A) _
   let e := (Ideal.quotientEquivAlg ((q.under A).map (algebraMap _ _)) _ (.refl) (by simpa)).trans
     (Ideal.quotientKerAlgEquivOfSurjective hφ₁)
-  refine .of_surjectiveOnStalks (q.map φ.toRingHom) e.symm.toAlgHom
+  refine .of_surjectiveOnStalks (q.map φ) e.symm.toAlgHom
     e.symm.toRingEquiv.surjectiveOnStalks _ ?_
   rw [AlgEquiv.toRingHom_toAlgHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map]
   rfl
