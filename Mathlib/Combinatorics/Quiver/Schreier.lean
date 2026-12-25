@@ -440,10 +440,7 @@ theorem smulPrefunctor_labelling (a : A) :
 variable (A) in
 /-- If a transitive action on the vertices commutes with the action defining the Schreier
 graph, then the label-preserving prefunctors it induces carry any vertex to any other. When a
-group `A` acts, these are automorphisms (`Quiver.SchreierGraph.smulPrefunctor_comp_inv`), so this
-is vertex-transitivity. See `Quiver.CayleyGraph.exists_smulPrefunctor_obj_eq` for Cayley graphs
-and `Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal` for quotients by a normal
-subgroup. -/
+group `A` acts, these are automorphisms, so this is vertex-transitivity. -/
 theorem exists_smulPrefunctor_obj_eq [MulAction.IsPretransitive A V] (x y : SchreierGraph V ι) :
     ∃ a : A, (smulPrefunctor ι a).obj x = y :=
   (MulAction.exists_smul_eq A x.toVertex y.toVertex).imp fun _ h ↦ SchreierGraph.ext h
@@ -479,8 +476,7 @@ theorem smulPrefunctor_comp_inv (a : A) :
     smulPrefunctor ι a ⋙q smulPrefunctor ι a⁻¹ = .id (SchreierGraph V ι) := by
   rw [← smulPrefunctor_mul, inv_mul_cancel, smulPrefunctor_one]
 
-/-- Acting by `a⁻¹` and then by `a` is the identity. See also
-`Quiver.SchreierGraph.smulPrefunctor_comp_inv`. -/
+/-- Acting by `a⁻¹` and then by `a` is the identity. -/
 theorem smulPrefunctor_inv_comp (a : A) :
     smulPrefunctor ι a⁻¹ ⋙q smulPrefunctor ι a = .id (SchreierGraph V ι) := by
   rw [← smulPrefunctor_mul, mul_inv_cancel, smulPrefunctor_one]
@@ -491,16 +487,14 @@ end SchreierGraph
 
 variable {G S : Type*} [Group G] (ι : S → G)
 
-/-- Vertex-transitivity of Cayley graphs: right multiplication, that is the action of `Gᵐᵒᵖ`,
-carries any vertex to any other. This is `Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq` for
-that action. -/
+/-- Vertex-transitivity of Cayley graphs: right multiplication carries any vertex to any
+other. -/
 theorem CayleyGraph.exists_smulPrefunctor_obj_eq (x y : CayleyGraph ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
   SchreierGraph.exists_smulPrefunctor_obj_eq Gᵐᵒᵖ ι x y
 
-/-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication,
-that is the action of `Gᵐᵒᵖ`, carries any coset to any other. This is
-`Quiver.SchreierGraph.exists_smulPrefunctor_obj_eq` for that action. -/
+/-- Vertex-transitivity of the Schreier coset graph of a normal subgroup: right multiplication
+carries any coset to any other. -/
 theorem SchreierGraph.exists_smulPrefunctor_obj_eq_of_normal (N : Subgroup G) [N.Normal]
     (x y : SchreierGraph (G ⧸ N) ι) :
     ∃ g : Gᵐᵒᵖ, (SchreierGraph.smulPrefunctor ι g).obj x = y :=
