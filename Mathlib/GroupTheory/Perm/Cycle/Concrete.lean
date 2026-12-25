@@ -169,7 +169,7 @@ theorem formPerm_apply_mem_eq_next (s : Cycle α) (h : Nodup s) (x : α) (hx : x
   simpa using! List.formPerm_apply_mem_eq_next h _ (by simp_all)
 
 set_option backward.isDefEq.respectTransparency.types false in
-nonrec theorem formPerm_reverse (s : Cycle α) (h : Nodup s) :
+theorem formPerm_reverse (s : Cycle α) (h : Nodup s) :
     s.reverse.formPerm (nodup_reverse_iff.mpr h) = (s.formPerm h)⁻¹ := by
   induction s using Quot.inductionOn
   simpa using List.formPerm_reverse _
