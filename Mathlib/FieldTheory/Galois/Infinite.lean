@@ -163,7 +163,7 @@ lemma fixingSubgroup_fixedField (H : ClosedSubgroup Gal(K/k)) [IsGalois k K] :
       rw [eq]
     rw [restrictNormalHom_apply L'.toIntermediateField h ⟨y, hy⟩,
       restrictNormalHom_apply L'.toIntermediateField σ ⟨y, hy⟩] at this
-    simp only [this, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
+    simp [this, ← AlgEquiv.mul_apply]
   absurd compl
   apply Set.not_subset.mpr
   use h

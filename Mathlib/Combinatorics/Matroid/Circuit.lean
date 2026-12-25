@@ -301,7 +301,7 @@ lemma fundCircuit_restrict {R : Set α} (hIR : I ⊆ R) (heR : e ∈ R) (hR : R 
   refine closure_subset_closure_of_subset_closure ?_
   rw [restrict_closure_eq _ (hJI.trans hIR) hR] at heJ
   simp only [subset_inter_iff, inter_subset_right, and_true] at heJ
-  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton e) (hR heR)]) heJ
+  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton_self e) (hR heR)]) heJ
 
 @[simp] lemma fundCircuit_restrict_univ (M : Matroid α) :
     (M ↾ univ).fundCircuit e I = M.fundCircuit e I := by
