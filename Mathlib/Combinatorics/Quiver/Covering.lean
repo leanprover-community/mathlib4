@@ -46,7 +46,6 @@ Cover, covering, quiver, path, lift
 
 @[expose] public section
 
-
 open Function Quiver
 
 universe u v w
@@ -234,7 +233,7 @@ theorem Prefunctor.pathStar_surjective (hφ : ∀ u, Surjective (φ.star u)) (u 
   induction p with
   | nil =>
     use ⟨u, Path.nil⟩
-    simp only [Prefunctor.mapPath_nil]
+    simp
   | cons p' ev ih =>
     obtain ⟨⟨u', q'⟩, h⟩ := ih
     simp only at h
@@ -246,7 +245,7 @@ theorem Prefunctor.pathStar_surjective (hφ : ∀ u, Surjective (φ.star u)) (u 
     simp only [heq_eq_eq] at k
     subst k
     use ⟨_, q'.cons eu⟩
-    simp only [Prefunctor.mapPath_cons]
+    simp
 
 theorem Prefunctor.pathStar_bijective (hφ : ∀ u, Bijective (φ.star u)) (u : U) :
     Bijective (φ.pathStar u) :=
@@ -257,7 +256,7 @@ namespace Prefunctor.IsCovering
 variable {φ}
 
 protected theorem pathStar_bijective (hφ : φ.IsCovering) (u : U) : Bijective (φ.pathStar u) :=
-  φ.pathStar_bijective hφ.1 u
+  φ.pathStar_bijective hφ.star_bijective u
 
 end Prefunctor.IsCovering
 

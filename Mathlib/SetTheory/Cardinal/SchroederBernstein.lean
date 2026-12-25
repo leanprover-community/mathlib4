@@ -5,9 +5,10 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Set.Piecewise
 public import Mathlib.Order.FixedPoints
 public import Mathlib.Order.Zorn
+
+import Mathlib.Data.Set.Piecewise
 
 /-!
 # Schröder-Bernstein theorem, well-ordering of cardinals
@@ -18,6 +19,7 @@ cardinals (see `min_injective`) and the totality of their order (see `total`).
 ## Notes
 
 Cardinals are naturally ordered by `α ≤ β ↔ ∃ f : a → β, Injective f`:
+
 * `schroeder_bernstein` states that, given injections `α → β` and `β → α`, one can get a
   bijection `α → β`. This corresponds to the antisymmetry of the order.
 * The order is also well-founded: any nonempty set of cardinals has a minimal element.
@@ -28,7 +30,6 @@ Cardinals are defined and further developed in the folder `SetTheory.Cardinal`.
 -/
 
 public section
-
 
 open Set Function
 
@@ -132,7 +133,7 @@ theorem min_injective [I : Nonempty ι] : ∃ i, Nonempty (∀ j, β i ↪ β j)
             · subst y
               exact fun e => (hf i x hx e).elim
             · exact hs.prop i hx hy
-          hs.eq_of_subset this (subset_insert _ _) ▸ mem_insert ..
+          hs.eq_of_subset this (subset_insert _ _) ▸ mem_insert_self ..
         let ⟨i⟩ := I
         hf i f this rfl
   ⟨i, ⟨fun j => ⟨s.domRestrict (fun x => x j) ∘ surjInv e,

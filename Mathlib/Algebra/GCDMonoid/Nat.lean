@@ -22,6 +22,7 @@ public import Mathlib.Algebra.Ring.Int.Units
 * ℤ is a `StrongNormalizedGCDMonoid`
 
 ## Tags
+
 natural numbers, integers, normalization monoid, gcd monoid, greatest common divisor
 -/
 
@@ -147,7 +148,7 @@ theorem exists_unit_of_abs (a : ℤ) : ∃ (u : ℤ) (_ : IsUnit u), (Int.natAbs
     rw [← h, one_mul]
   · use -1, isUnit_one.neg
     rw [← neg_eq_iff_eq_neg.mpr h]
-    simp only [neg_mul, one_mul]
+    simp
 
 theorem gcd_eq_natAbs {a b : ℤ} : Int.gcd a b = Nat.gcd a.natAbs b.natAbs :=
   rfl

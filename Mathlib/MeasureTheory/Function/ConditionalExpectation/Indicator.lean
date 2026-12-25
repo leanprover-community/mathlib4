@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
 /-!
-
 # Conditional expectation of indicator functions
 
 This file proves some results about the conditional expectation of an indicator function and
@@ -20,11 +19,9 @@ a restricted measure.
 * `MeasureTheory.condExp_indicator`: If `s` is an `m`-measurable set, then the conditional
   expectation of the indicator function of `s` is almost everywhere equal to the indicator
   of `s` of the conditional expectation. Namely, `𝔼[s.indicator f | m] = s.indicator 𝔼[f | m]` a.e.
-
 -/
 
 public section
-
 
 open MeasureTheory.Lp Filter
 
@@ -100,7 +97,7 @@ theorem condExp_indicator (hf_int : Integrable f μ) (hs : MeasurableSet[m] s) :
       filter_upwards [this] with x hx
       by_cases hxs : x ∈ s
       · simp only [hx, hxs, Set.indicator_of_mem]
-      · simp only [hxs, Set.indicator_of_notMem, not_false_iff]
+      · simp [hxs]
     _ =ᵐ[μ] s.indicator (μ[s.indicator f | m]) := by
       rw [Set.indicator_indicator, Set.inter_compl_self, Set.indicator_empty', add_zero]
     _ =ᵐ[μ] μ[s.indicator f | m] := by

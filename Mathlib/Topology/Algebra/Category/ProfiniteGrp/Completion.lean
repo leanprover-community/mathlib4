@@ -44,6 +44,12 @@ theorem toFiniteIndexNormalSubgroup_injective [CompactSpace G] [ContinuousMul G]
   apply toSubgroup_injective
   exact congrArg (fun L : FiniteIndexNormalSubgroup G ↦ (L : Subgroup G)) h
 
+@[to_additive (attr := simp)]
+theorem toFiniteIndexNormalSubgroup_inj [CompactSpace G] [ContinuousMul G]
+    {H K : OpenNormalSubgroup G} :
+    H.toFiniteIndexNormalSubgroup = K.toFiniteIndexNormalSubgroup ↔ H = K :=
+  toFiniteIndexNormalSubgroup_injective.eq_iff
+
 end OpenNormalSubgroup
 
 namespace ProfiniteGrp
@@ -165,7 +171,6 @@ noncomputable def lift (f : G ⟶ ↧P) : completion G ⟶ P :=
   }⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[to_additive (attr := reassoc (attr := simp))]
 lemma lift_eta (f : G ⟶ ↧P) : eta G ≫ (forget₂ _ _).map (lift f) = f := by
   let e := isoLimittoFiniteQuotientFunctor P

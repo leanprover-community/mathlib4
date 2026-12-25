@@ -24,7 +24,6 @@ Moreover, this equivalence is compatible with the forgetful functors to `ModuleC
 
 suppress_compilation
 
-
 universe v u
 
 open CategoryTheory
@@ -154,7 +153,7 @@ def inverseObj (A : AlgCat.{u} R) : MonObj (ModuleCat.of R A) where
     erw [LinearMap.mul'_apply, LinearMap.mul'_apply]
     dsimp only [id_coe, id_eq]
     erw [TensorProduct.mk_apply, TensorProduct.mk_apply, mul'_apply, LinearMap.id_apply, mul'_apply]
-    simp only [_root_.mul_assoc]
+    simp [_root_.mul_assoc]
 
 attribute [local instance] inverseObj
 

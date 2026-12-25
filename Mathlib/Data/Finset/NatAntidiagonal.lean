@@ -16,7 +16,7 @@ This file defines the antidiagonals of ℕ × ℕ as finsets: the `n`-th antidia
 pairs `(i, j)` such that `i + j = n`. This is useful for polynomial multiplication and more
 generally for sums going from `0` to `n`.
 
-## Notes
+## Implementation notes
 
 This refines files `Data.List.NatAntidiagonal` and `Data.Multiset.NatAntidiagonal`, providing an
 instance enabling `Finset.antidiagonal` on `Nat`.
@@ -53,12 +53,12 @@ lemma antidiagonal_eq_map' (n : ℕ) :
 set_option backward.isDefEq.respectTransparency false in
 lemma antidiagonal_eq_image (n : ℕ) :
     antidiagonal n = (range (n + 1)).image fun i ↦ (i, n - i) := by
-  simp only [antidiagonal_eq_map, map_eq_image, Function.Embedding.coeFn_mk]
+  simp [antidiagonal_eq_map, map_eq_image]
 
 set_option backward.isDefEq.respectTransparency false in
 lemma antidiagonal_eq_image' (n : ℕ) :
     antidiagonal n = (range (n + 1)).image fun i ↦ (n - i, i) := by
-  simp only [antidiagonal_eq_map', map_eq_image, Function.Embedding.coeFn_mk]
+  simp [antidiagonal_eq_map', map_eq_image]
 
 /-- The cardinality of the antidiagonal of `n` is `n + 1`. -/
 @[simp]

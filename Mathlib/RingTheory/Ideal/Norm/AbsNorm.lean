@@ -5,20 +5,18 @@ Authors: Anne Baanen, Alex J. Best
 -/
 module
 
-public import Mathlib.Algebra.CharP.Quotient
-public import Mathlib.Data.SetLike.Fintype
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.LinearAlgebra.FreeModule.Determinant
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Mathlib.RingTheory.Ideal.Basis
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
+import Mathlib.Algebra.CharP.Quotient
+import Mathlib.LinearAlgebra.FreeModule.Determinant
+import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
 /-!
-
 # Ideal norms
 
 This file defines the absolute ideal norm `Ideal.absNorm (I : Ideal R) : ℕ` as the cardinality of
@@ -43,8 +41,12 @@ the quotient `R ⧸ I`, with the junk value `0` at `I = ⊥`.
   of the basis change matrix
 * `Ideal.absNorm_span_singleton`: the ideal norm of a principal ideal is the
   norm of its generator
-* `Ring.HasFiniteQuotients.finite_absNorm_le`: a ring with finite quotients has only finitely
-  many ideals of bounded norm
+* `Ring.HasFiniteQuotients.finite_cardQuot_le`: a ring with finite quotients has only finitely
+  many ideals whose quotient has bounded cardinality
+
+## References
+
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -106,7 +108,7 @@ theorem cardQuot_mul_of_coprime
 
 /-- If the `d` from `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`,
 then so are the `c`s, up to `P ^ (i + 1)`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_inj (P : Ideal S) {i : ℕ} (a d d' e e' : S) (a_mem : a ∈ P ^ i)
     (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1)) (h : d - d' ∈ P) :
     a * d + e - (a * d' + e') ∈ P ^ (i + 1) := by
@@ -122,7 +124,7 @@ variable {P : Ideal S} [P_prime : P.IsPrime]
 
 /-- If `a ∈ P^i \ P^(i+1)` and `c ∈ P^i`, then `a * d + e = c` for `e ∈ P^(i+1)`.
 `Ideal.mul_add_mem_pow_succ_unique` shows the choice of `d` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.exists_mul_add_mem_pow_succ [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a c : S) (a_mem : a ∈ P ^ i)
     (a_notMem : a ∉ P ^ (i + 1)) (c_mem : c ∈ P ^ i) :
@@ -146,7 +148,7 @@ theorem Ideal.mem_prime_of_mul_mem_pow [IsDedekindDomain S] {P : Ideal S} [P_pri
   exact (prime_pow_succ_dvd_mul (Ideal.prime_of_isPrime hP P_prime) ab_mem).resolve_left a_notMem
 
 /-- The choice of `d` in `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_unique [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a d d' e e' : S)
     (a_notMem : a ∉ P ^ (i + 1)) (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1))
@@ -167,7 +169,7 @@ theorem cardQuot_pow_of_prime [IsDedekindDomain S] (hP : P ≠ ⊥) {i : ℕ} :
     rw [pow_succ' (cardQuot P), ← ih, cardQuot_apply (P ^ i.succ), ←
       card_quotient_mul_card_quotient (P ^ i) (P ^ i.succ) this.le, cardQuot_apply (P ^ i),
       cardQuot_apply P, Nat.card_congr hquot]
-  choose a a_mem a_notMem using IsConcreteLE.exists_of_lt this
+  choose a a_mem a_notMem using exists_mem_notMem_of_lt this
   choose f g hg hf using fun c (hc : c ∈ P ^ i) =>
     Ideal.exists_mul_add_mem_pow_succ hP a c a_mem a_notMem hc
   choose k hk_mem hk_eq using fun c' (hc' : c' ∈ map (mkQ (P ^ i.succ)) (P ^ i)) =>
@@ -338,6 +340,16 @@ theorem absNorm_eq_one_iff {I : Ideal S} : absNorm I = 1 ↔ I = ⊤ := by
 theorem absNorm_dvd_absNorm_of_le {I J : Ideal S} (h : J ≤ I) : Ideal.absNorm I ∣ Ideal.absNorm J :=
   map_dvd absNorm (dvd_iff_le.mpr h)
 
+/-- If the ideal `P` lies over the ideal `p` of `A`, then the absolute norm of `p` divides the
+absolute norm of `P`. -/
+theorem absNorm_dvd_absNorm_of_liesOver {A : Type*} [CommRing A] [IsDedekindDomain A]
+    [Infinite A] [Algebra A S] (p : Ideal A) (P : Ideal S) [P.LiesOver p] :
+    absNorm p ∣ absNorm P := by
+  obtain rfl | hP := eq_or_ne P ⊥
+  · simp
+  rw [P.over_def p, absNorm_of_ne_bot hP, absNorm_apply, cardQuot_apply, cardQuot_apply]
+  exact AddSubgroup.card_dvd_of_injective _ quotientMap_injective
+
 theorem irreducible_of_irreducible_absNorm {I : Ideal S} (hI : Irreducible (Ideal.absNorm I)) :
     Irreducible I :=
   irreducible_iff.mpr
@@ -353,9 +365,11 @@ theorem isPrime_of_irreducible_absNorm {I : Ideal S} (hI : Irreducible (Ideal.ab
   isPrime_of_prime
     (UniqueFactorizationMonoid.irreducible_iff_prime.mp (irreducible_of_irreducible_absNorm hI))
 
-theorem prime_of_irreducible_absNorm_span {a : S} (ha : a ≠ 0)
-    (hI : Irreducible (Ideal.absNorm (Ideal.span ({a} : Set S)))) : Prime a :=
-  (Ideal.span_singleton_prime ha).mp (isPrime_of_irreducible_absNorm hI)
+theorem prime_of_irreducible_absNorm_span {a : S}
+    (hI : Irreducible (Ideal.absNorm (Ideal.span ({a} : Set S)))) : Prime a := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp at hI
+  exact (Ideal.span_singleton_prime ha).mp (isPrime_of_irreducible_absNorm hI)
 
 theorem absNorm_mem (I : Ideal S) : ↑(Ideal.absNorm I) ∈ I := by
   obtain rfl | hI := eq_or_ne I ⊥
@@ -364,7 +378,7 @@ theorem absNorm_mem (I : Ideal S) : ↑(Ideal.absNorm I) ∈ I := by
       Quotient.index_eq_zero]
 
 theorem span_singleton_absNorm_le (I : Ideal S) : Ideal.span {(Ideal.absNorm I : S)} ≤ I := by
-  simp only [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.absNorm_mem I]
+  simp [Ideal.span_le, Ideal.absNorm_mem I]
 
 theorem span_singleton_absNorm {I : Ideal S} (hI : (Ideal.absNorm I).Prime) :
     Ideal.span (singleton (Ideal.absNorm I : ℤ)) = I.comap (algebraMap ℤ S) := by
@@ -394,34 +408,46 @@ section HasFiniteQuotients
 
 variable [Ring.HasFiniteQuotients S]
 
-/-- A version of `absNorm_eq_zero_iff` for a ring with finite quotients. -/
 @[simp]
-theorem absNorm_eq_zero_iff' {I : Ideal S} : Ideal.absNorm I = 0 ↔ I = ⊥ := by
+theorem absNorm_eq_zero_iff {I : Ideal S} : Ideal.absNorm I = 0 ↔ I = ⊥ := by
   obtain rfl | hI := eq_or_ne I ⊥
   · simp
   · have := Ring.HasFiniteQuotients.finiteQuotient hI
     simpa [hI, absNorm_of_ne_bot hI, Submodule.cardQuot_apply] using Nat.card_pos.ne'
 
-/-- A version of `absNorm_ne_zero_iff_mem_nonZeroDivisors` for a ring with finite quotients. -/
-theorem absNorm_ne_zero_iff_mem_nonZeroDivisors' {I : Ideal S} :
+@[deprecated (since := "2026-10-23")] alias absNorm_eq_zero_iff' := absNorm_eq_zero_iff
+
+theorem absNorm_ne_zero_iff_mem_nonZeroDivisors {I : Ideal S} :
     absNorm I ≠ 0 ↔ I ∈ (Ideal S)⁰ := by
-  simp_rw [ne_eq, absNorm_eq_zero_iff', mem_nonZeroDivisors_iff_ne_zero, Submodule.zero_eq_bot]
+  simp_rw [ne_eq, absNorm_eq_zero_iff, mem_nonZeroDivisors_iff_ne_zero, Submodule.zero_eq_bot]
 
-/-- A version of `absNorm_pos_iff_mem_nonZeroDivisors` for a ring with finite quotients. -/
-theorem absNorm_pos_iff_mem_nonZeroDivisors' {I : Ideal S} :
+@[deprecated (since := "2026-10-23")]
+alias absNorm_ne_zero_iff_mem_nonZeroDivisors' := absNorm_ne_zero_iff_mem_nonZeroDivisors
+
+theorem absNorm_pos_iff_mem_nonZeroDivisors {I : Ideal S} :
     0 < absNorm I ↔ I ∈ (Ideal S)⁰ := by
-  rw [← absNorm_ne_zero_iff_mem_nonZeroDivisors', Nat.pos_iff_ne_zero]
+  rw [← absNorm_ne_zero_iff_mem_nonZeroDivisors, Nat.pos_iff_ne_zero]
 
-/-- A version of `absNorm_ne_zero_of_nonZeroDivisors` for a ring with finite quotients. -/
-theorem absNorm_ne_zero_of_nonZeroDivisors' (I : (Ideal S)⁰) : absNorm (I : Ideal S) ≠ 0 :=
-  absNorm_ne_zero_iff_mem_nonZeroDivisors'.mpr (SetLike.coe_mem I)
+@[deprecated (since := "2026-10-23")]
+alias absNorm_pos_iff_mem_nonZeroDivisors' := absNorm_pos_iff_mem_nonZeroDivisors
 
-/-- A version of `absNorm_pos_of_nonZeroDivisors` for a ring with finite quotients. -/
-theorem absNorm_pos_of_nonZeroDivisors' (I : (Ideal S)⁰) : 0 < absNorm (I : Ideal S) :=
-  absNorm_pos_iff_mem_nonZeroDivisors'.mpr (SetLike.coe_mem I)
+theorem absNorm_ne_zero_of_nonZeroDivisors (I : (Ideal S)⁰) : absNorm (I : Ideal S) ≠ 0 :=
+  absNorm_ne_zero_iff_mem_nonZeroDivisors.mpr (SetLike.coe_mem I)
 
-/-- A version of `card_norm_le_eq_card_norm_le_add_one` for a ring with finite quotients. -/
-theorem card_norm_le_eq_card_norm_le_add_one' (n : ℕ) :
+@[deprecated (since := "2026-10-23")]
+alias absNorm_ne_zero_of_nonZeroDivisors' := absNorm_ne_zero_of_nonZeroDivisors
+
+/-- The norm of a nonzero proper ideal is `> 1`. -/
+theorem one_lt_absNorm {I : Ideal S} (h₀ : I ≠ ⊥) (h₁ : I ≠ ⊤) : 1 < absNorm I := by
+  simp [Nat.one_lt_iff_ne_zero_and_ne_one, h₀, h₁]
+
+theorem absNorm_pos_of_nonZeroDivisors (I : (Ideal S)⁰) : 0 < absNorm (I : Ideal S) :=
+  absNorm_pos_iff_mem_nonZeroDivisors.mpr (SetLike.coe_mem I)
+
+@[deprecated (since := "2026-10-23")]
+alias absNorm_pos_of_nonZeroDivisors' := absNorm_pos_of_nonZeroDivisors
+
+theorem card_norm_le_eq_card_norm_le_add_one (n : ℕ) :
     Nat.card {I : Ideal S // absNorm I ≤ n} =
       Nat.card {I : (Ideal S)⁰ // absNorm (I : Ideal S) ≤ n} + 1 := by
   rw [← Set.coe_ofPred, ← Set.coe_ofPred, Nat.card_coe_set_eq, Nat.card_coe_set_eq,
@@ -432,63 +458,32 @@ theorem card_norm_le_eq_card_norm_le_add_one' (n : ℕ) :
   ext
   simp
 
+@[deprecated (since := "2026-10-23")]
+alias card_norm_le_eq_card_norm_le_add_one' := card_norm_le_eq_card_norm_le_add_one
+
 end HasFiniteQuotients
 
 section Finite
 
 variable [Module.Finite ℤ S]
 
--- A module-finite ℤ-algebra has finite quotients; local to this section, where it lets the
--- unprimed results below be deduced from the primed ones.
-local instance : Ring.HasFiniteQuotients S := .of_module_finite ℤ S
-
-theorem absNorm_eq_zero_iff {I : Ideal S} : Ideal.absNorm I = 0 ↔ I = ⊥ :=
-  absNorm_eq_zero_iff'
-
-theorem absNorm_ne_zero_iff_mem_nonZeroDivisors {I : Ideal S} :
-    absNorm I ≠ 0 ↔ I ∈ (Ideal S)⁰ :=
-  absNorm_ne_zero_iff_mem_nonZeroDivisors'
-
-theorem absNorm_pos_iff_mem_nonZeroDivisors {I : Ideal S} :
-    0 < absNorm I ↔ I ∈ (Ideal S)⁰ :=
-  absNorm_pos_iff_mem_nonZeroDivisors'
-
-theorem absNorm_ne_zero_of_nonZeroDivisors (I : (Ideal S)⁰) : absNorm (I : Ideal S) ≠ 0 :=
-  absNorm_ne_zero_of_nonZeroDivisors' I
-
-theorem absNorm_pos_of_nonZeroDivisors (I : (Ideal S)⁰) : 0 < absNorm (I : Ideal S) :=
-  absNorm_pos_of_nonZeroDivisors' I
-
-lemma finiteIndex {I : Ideal S} (hI : I ≠ ⊥) : I.toAddSubgroup.FiniteIndex :=
-  finiteIndex' hI
-
-lemma isFiniteRelIndex {I : Ideal S} (hI : I ≠ ⊥) (J : Ideal S) :
-    I.toAddSubgroup.IsFiniteRelIndex J.toAddSubgroup :=
-  isFiniteRelIndex' hI J
-
-theorem finite_setOfPred_absNorm_le (n : ℕ) :
-    {I : Ideal S | Ideal.absNorm I ≤ n}.Finite :=
-  Ring.HasFiniteQuotients.finite_absNorm_le n
-
-@[deprecated (since := "2026-07-09")] alias finite_setOf_absNorm_le := finite_setOfPred_absNorm_le
-
-theorem finite_setOfPred_absNorm_eq (n : ℕ) :
-    {I : Ideal S | Ideal.absNorm I = n}.Finite :=
-  Ring.HasFiniteQuotients.finite_absNorm_eq n
-
-@[deprecated (since := "2026-07-09")] alias finite_setOf_absNorm_eq := finite_setOfPred_absNorm_eq
-
-theorem finite_setOfPred_absNorm_le₀ (n : ℕ) :
-    {I : (Ideal S)⁰ | Ideal.absNorm (I : Ideal S) ≤ n}.Finite :=
-  Ring.HasFiniteQuotients.finite_absNorm_le₀ n
+@[deprecated (since := "2026-10-26")]
+alias finite_setOfPred_absNorm_le := Ring.HasFiniteQuotients.finite_absNorm_le
 
 @[deprecated (since := "2026-07-09")]
-alias finite_setOf_absNorm_le₀ := finite_setOfPred_absNorm_le₀
+alias finite_setOf_absNorm_le := Ring.HasFiniteQuotients.finite_absNorm_le
 
-theorem card_norm_le_eq_card_norm_le_add_one (n : ℕ) :
-    Nat.card {I : Ideal S // absNorm I ≤ n} =
-      Nat.card {I : (Ideal S)⁰ // absNorm (I : Ideal S) ≤ n} + 1 :=
-  card_norm_le_eq_card_norm_le_add_one' n
+@[deprecated (since := "2026-10-26")]
+alias finite_setOfPred_absNorm_eq := Ring.HasFiniteQuotients.finite_absNorm_eq
+
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_absNorm_eq := Ring.HasFiniteQuotients.finite_absNorm_eq
+
+@[deprecated (since := "2026-10-26")]
+alias finite_setOfPred_absNorm_le₀ := Ring.HasFiniteQuotients.finite_absNorm_le₀
+
+@[deprecated (since := "2026-07-09")]
+alias finite_setOf_absNorm_le₀ := Ring.HasFiniteQuotients.finite_absNorm_le₀
 
 section Free
 
@@ -549,7 +544,8 @@ theorem absNorm_span_insert (r : S) (s : Set S) :
   (dvd_gcd_iff _ _ _).mpr
     ⟨absNorm_dvd_absNorm_of_le (span_mono (Set.subset_insert _ _)),
       _root_.trans
-        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))))
+        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr
+          (Set.mem_insert_self _ _))))
         (by rw [absNorm_span_singleton])⟩
 
 /-- The norm of a maximal ideal is a prime power.
@@ -569,7 +565,7 @@ lemma exists_prime_and_absNorm_eq_pow (P : Ideal S) [P.IsMaximal] :
   have hP : P.absNorm = p ^ (n : ℕ) := by
     rw [Ideal.absNorm_eq_natCard]
     exact Nat.card_eq_fintype_card.trans e
-  refine ⟨p, n, n.2, ?_, hp, hP⟩
+  refine ⟨p, n, n.property, ?_, hp, hP⟩
   rw [← Ideal.IsPrime.pow_mem_iff_mem (I := P) inferInstance _ n.pos, ← Nat.cast_pow, ← hP]
   exact P.absNorm_mem
 
@@ -609,7 +605,7 @@ lemma exists_isMaximal_dvd_of_dvd_absNorm'
     {p : ℕ} (hp : p.Prime) (I : Ideal S) (hI : p ∣ I.absNorm) :
     ∃ P : Ideal S, P.IsMaximal ∧ P.under ℤ = .span {(p : ℤ)} ∧ P ∣ I :=
   exists_isMaximal_dvd_of_dvd_absNorm (Int.prime_iff_natAbs_prime.mpr (by simpa)) _
-    (by exact_mod_cast hI)
+    (mod_cast hI)
 
 theorem norm_dvd_iff {x : S} (hx : Prime (Algebra.norm ℤ x)) {y : ℤ} :
     Algebra.norm ℤ x ∣ y ↔ x ∣ y := by

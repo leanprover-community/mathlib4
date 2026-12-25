@@ -10,7 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
 /-!
-
 # Immersions of schemes
 
 A morphism of schemes `f : X ⟶ Y` is an immersion if the underlying map of topological spaces
@@ -18,13 +17,13 @@ is a locally closed embedding, and the induced morphisms of stalks are all surje
 if and only if it can be factored into a closed immersion followed by an open immersion.
 
 ## Main results
-- `isImmersion_iff_exists`:
+
+* `isImmersion_iff_exists`:
   A morphism is a (locally-closed) immersion if and only if it can be factored into
   a closed immersion followed by a (dominant) open immersion.
-- `isImmersion_iff_exists_of_quasiCompact`:
+* `isImmersion_iff_exists_of_quasiCompact`:
   A quasicompact morphism is a (locally-closed) immersion if and only if it can be factored into
   an open immersion followed by a closed immersion.
-
 -/
 
 @[expose] public section
@@ -44,6 +43,13 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 @[mk_iff]
 class IsImmersion (f : X ⟶ Y) : Prop extends IsPreimmersion f where
   isLocallyClosed_range : IsLocallyClosed (Set.range f)
+
+/-- The morphism property `IsImmersion`. -/
+abbrev isImmersion : MorphismProperty Scheme.{u} := @IsImmersion
+
+@[simp]
+lemma isImmersion_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    isImmersion f ↔ IsImmersion f := Iff.rfl
 
 lemma Scheme.Hom.isLocallyClosed_range (f : X ⟶ Y) [IsImmersion f] :
     IsLocallyClosed (Set.range f) :=
@@ -101,14 +107,13 @@ instance [IsImmersion f] : IsDominant f.coborderRange.ι := by
   rw [isDominant_iff, DenseRange, Scheme.Opens.range_ι]
   exact dense_coborder
 
-lemma isImmersion_eq_inf : @IsImmersion = (@IsPreimmersion ⊓
+lemma isImmersion_eq_inf : isImmersion = (isPreimmersion ⊓
     topologically fun {_ _} _ _ f ↦ IsLocallyClosed (Set.range f) : MorphismProperty Scheme) := by
   ext; exact isImmersion_iff _
 
 namespace IsImmersion
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : IsZariskiLocalAtTarget @IsImmersion := by
+instance : IsZariskiLocalAtTarget isImmersion := by
   suffices IsZariskiLocalAtTarget
       (topologically fun {X Y} _ _ f ↦ IsLocallyClosed (Set.range f)) from
     isImmersion_eq_inf ▸ inferInstance
@@ -130,22 +135,21 @@ instance : IsZariskiLocalAtTarget @IsImmersion := by
     exact fun _ _ _ hU _ ↦ hU.isLocallyClosed_iff_coe_preimage
 
 instance (priority := 900) (f : X ⟶ Y) [IsOpenImmersion f] : IsImmersion f where
-  isLocallyClosed_range := f.isOpenEmbedding.2.isLocallyClosed
+  isLocallyClosed_range := f.isOpenEmbedding.isOpen_range.isLocallyClosed
 
 instance (priority := 900) (f : X ⟶ Y) [IsClosedImmersion f] : IsImmersion f where
-  isLocallyClosed_range := f.isClosedEmbedding.2.isLocallyClosed
+  isLocallyClosed_range := f.isClosedEmbedding.isClosed_range.isLocallyClosed
 
-instance : MorphismProperty.IsMultiplicative @IsImmersion where
+instance : MorphismProperty.IsMultiplicative isImmersion where
   id_mem _ := inferInstance
   comp_mem {X Y Z} f g hf hg := by
     refine { __ := (inferInstance : IsPreimmersion (f ≫ g)), isLocallyClosed_range := ?_ }
     simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
     exact f.isLocallyClosed_range.image g.isEmbedding.isInducing g.isLocallyClosed_range
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) [IsImmersion f]
     [IsImmersion g] : IsImmersion (f ≫ g) :=
-  MorphismProperty.IsStableUnderComposition.comp_mem f g inferInstance inferInstance
+  isImmersion.comp_mem f g inferInstance inferInstance
 
 variable {f} in
 /--
@@ -157,7 +161,7 @@ lemma isImmersion_iff_exists : IsImmersion f ↔ ∃ (Z : Scheme) (g₁ : X ⟶ 
   ⟨fun _ ↦ ⟨_, f.liftCoborder, f.coborderRange.ι, inferInstance, inferInstance, f.liftCoborder_ι⟩,
     fun ⟨_, _, _, _, _, e⟩ ↦ e ▸ inferInstance⟩
 
-instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @IsImmersion where
+instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange isImmersion where
   of_isPullback := by
     intro X Y Y' S f g f' g' H hg
     let Z := Limits.pullback f g.coborderRange.ι
@@ -171,13 +175,11 @@ instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @IsI
       (by simpa using H.w.symm)]
     infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsImmersion g] : IsImmersion (Limits.pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ ‹_›
+  isImmersion.pullback_fst _ _ ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsImmersion f] : IsImmersion (Limits.pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ ‹_›
+  isImmersion.pullback_snd _ _ ‹_›
 
 instance (f : X ⟶ Y) (V : Y.Opens) [IsImmersion f] : IsImmersion (f ∣_ V) :=
   IsZariskiLocalAtTarget.restrict ‹_› V
@@ -190,7 +192,6 @@ instance (priority := 900) (f : X ⟶ Y) [IsImmersion f] : LocallyOfFiniteType f
   rw [← f.liftCoborder_ι]
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 open Limits Scheme.Pullback in
 /-- The diagonal morphism is always an immersion. -/
 @[stacks 01KJ]
@@ -200,17 +201,17 @@ instance : IsImmersion (pullback.diagonal f) := by
   have H : pullback.diagonal f ⁻¹ᵁ diagonalCoverDiagonalRange f 𝒰 𝒱 = ⊤ :=
     top_le_iff.mp fun _ _ ↦ range_diagonal_subset_diagonalCoverDiagonalRange _ _ _ ⟨_, rfl⟩
   have := isClosedImmersion_diagonal_restrict_diagonalCoverDiagonalRange f 𝒰 𝒱
-  have : IsImmersion ((pullback.diagonal f ∣_
-    diagonalCoverDiagonalRange f 𝒰 𝒱) ≫ Scheme.Opens.ι _) := inferInstance
+  have : isImmersion ((pullback.diagonal f ∣_
+    diagonalCoverDiagonalRange f 𝒰 𝒱) ≫ Scheme.Opens.ι _) := inferInstanceAs (IsImmersion _)
   rwa [morphismRestrict_ι, H, ← Scheme.topIso_hom,
-    MorphismProperty.cancel_left_of_respectsIso (P := @IsImmersion)] at this
+    MorphismProperty.cancel_left_of_respectsIso (P := isImmersion)] at this
 
 /-- The map `X ×[S] Y ⟶ X ×[T] Y` induced by any `S ⟶ T` is always an immersion. -/
 instance {S T : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T) :
     IsImmersion (pullback.mapDesc f g i) :=
   MorphismProperty.of_isPullback (pullback_map_diagonal_isPullback f g i) inferInstance
 
-instance : MorphismProperty.HasOfPostcompProperty @IsImmersion ⊤ :=
+instance : MorphismProperty.HasOfPostcompProperty isImmersion ⊤ :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     fun _ _ _ _ ↦ inferInstanceAs (IsImmersion _)
 
@@ -222,14 +223,14 @@ theorem comp_iff {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) [IsImmersion g] :
     IsImmersion (f ≫ g) ↔ IsImmersion f :=
   ⟨fun _ ↦ of_comp f g, fun _ ↦ inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsImmersion (prod.lift (𝟙 X) (𝟙 X)) := by
-  rw [← MorphismProperty.cancel_right_of_respectsIso @IsImmersion _ (prodIsoPullback X X).hom]
+  rw [← isImmersion_apply,
+    ← MorphismProperty.cancel_right_of_respectsIso isImmersion _ (prodIsoPullback X X).hom]
   convert (inferInstance : IsImmersion (pullback.diagonal (terminal.from X)))
   ext : 1 <;> simp
 
 instance (f g : X ⟶ Y) : IsImmersion (equalizer.ι f g) :=
-  MorphismProperty.of_isPullback (P := @IsImmersion)
+  MorphismProperty.of_isPullback (P := isImmersion)
     (isPullback_equalizer_prod f g).flip inferInstance
 
 instance [IsImmersion f] : IsImmersion f.toImage :=

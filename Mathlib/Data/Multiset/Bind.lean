@@ -103,7 +103,6 @@ theorem filterMap_join (S : Multiset (Multiset α)) (f : α → Option β) :
 
 /-! ### Bind -/
 
-
 section Bind
 
 variable (a : α) (s t : Multiset α) (f g : α → Multiset β)
@@ -154,9 +153,12 @@ theorem mem_bind {b s} {f : α → Multiset β} : b ∈ bind s f ↔ ∃ a ∈ s
 @[simp]
 theorem card_bind : card (s.bind f) = (s.map (card ∘ f)).sum := by simp [bind]
 
-@[congr]
 theorem bind_congr {f g : α → Multiset β} {m : Multiset α} :
     (∀ a ∈ m, f a = g a) → bind m f = bind m g := by simp +contextual [bind]
+
+@[congr]
+theorem bind_congr' {f g : α → Multiset β} {m m' : Multiset α} (hm : m = m') :
+    (∀ a ∈ m, f a = g a) → bind m f = bind m' g := by subst hm; exact bind_congr
 
 theorem bind_hcongr {β' : Type v} {m : Multiset α} {f : α → Multiset β} {f' : α → Multiset β'}
     (h : β = β') (hf : ∀ a ∈ m, f a ≍ f' a) : bind m f ≍ bind m f' := by
@@ -255,13 +257,10 @@ variable {f s t}
 open scoped Function in -- required for scoped `on` notation
 @[simp] lemma nodup_bind :
     Nodup (bind s f) ↔ (∀ a ∈ s, Nodup (f a)) ∧ s.Pairwise (Disjoint on f) := by
-  have : ∀ a, ∃ l : List β, f a = l := fun a => Quot.induction_on (f a) fun l => ⟨l, rfl⟩
-  choose f' h' using this
-  have : f = fun a ↦ ofList (f' a) := funext h'
-  have _ : Std.Symm fun a b : List β ↦ List.Disjoint a b := { symm a b h := h.symm }
-  exact Quot.induction_on s <| by
-    unfold Function.onFun
-    simp [this, List.nodup_flatMap, pairwise_coe_iff_pairwise]
+  choose f' h' using show ∀ a, ∃ l : List β, l = f a from Quot.exists_rep ∘' f
+  refine Quot.induction_on s ?_
+  unfold Function.onFun
+  simp [← h', List.nodup_flatMap, pairwise_coe_iff_pairwise]
 
 @[simp]
 lemma dedup_bind_dedup [DecidableEq α] [DecidableEq β] (s : Multiset α) (f : α → Multiset β) :
@@ -284,7 +283,6 @@ theorem fold_bind {ι : Type*} (s : Multiset ι) (t : ι → Multiset α) (b : �
 end Bind
 
 /-! ### Product of two multisets -/
-
 
 section Product
 
@@ -321,7 +319,7 @@ theorem product_cons : s ×ˢ (b ::ₘ t) = (s.map fun a => (a, b)) + s ×ˢ t :
 
 @[simp]
 theorem product_singleton : ({a} : Multiset α) ×ˢ ({b} : Multiset β) = {(a, b)} := by
-  simp only [SProd.sprod, product, bind_singleton, map_singleton]
+  simp [SProd.sprod, product]
 
 @[simp]
 theorem add_product (s t : Multiset α) (u : Multiset β) : (s + t) ×ˢ u = s ×ˢ u + t ×ˢ u := by
@@ -356,7 +354,6 @@ lemma prod_map_product_eq_prod_prod {M : Type*} [CommMonoid M]
 end Product
 
 /-! ### Disjoint sum of multisets -/
-
 
 section Sigma
 

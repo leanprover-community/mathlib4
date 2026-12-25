@@ -2,6 +2,9 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace CategoryTheory.Functor
 
 variable {C₁ C₂ C₃ C₄ : Type*}
@@ -29,7 +32,6 @@ for these two "identical" functors, we must not make `Functor.comp`
 more reducible: in particular, if `Functor.comp` had the attribute
 `instance_reducible`, an instance for `(F ⋙ G) ⋙ H` would be found
 when there is an instance for `F ⋙ (G ⋙ H)` (which would be bad).
-
 -/
 
 /-! The two following tests ensure that for the typeclass `Foo`,
