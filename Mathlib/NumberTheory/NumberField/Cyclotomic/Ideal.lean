@@ -90,7 +90,6 @@ instance liesOver_span_zeta_sub_one : (span {hζ.toInteger - 1}).LiesOver 𝒑 :
   exact p_mem_span_zeta_sub_one p k hζ
 
 theorem inertiaDeg_span_zeta_sub_one : inertiaDeg (span {hζ.toInteger - 1}) ℤ = 1 := by
-  have : IsMaximal (span {hζ.toInteger - 1}) := .of_liesOver_isMaximal _ 𝒑
   rw [← Nat.pow_right_inj hp.out.one_lt, pow_one, pow_inertiaDeg,
     absNorm_span_zeta_sub_one]
 
@@ -135,7 +134,6 @@ theorem ncard_primesOver_of_prime_pow :
   have : IsGalois ℚ K := isGalois {p ^ (k + 1)} ℚ K
   have h_main := ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn 𝒑 (𝓞 K) Gal(K/ℚ)
   have hζ := hK.zeta_spec
-  have := liesOver_span_zeta_sub_one p k hζ
   rwa [ramificationIdxIn_eq_ramificationIdx 𝒑 (span {hζ.toInteger - 1}) Gal(K/ℚ),
     inertiaDegIn_eq_inertiaDeg 𝒑 (span {hζ.toInteger - 1}) Gal(K/ℚ),
     inertiaDeg_span_zeta_sub_one,
