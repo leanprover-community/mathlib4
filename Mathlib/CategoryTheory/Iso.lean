@@ -67,7 +67,7 @@ structure Iso {C : Type u} [Category.{v} C] (X Y : C) where
 attribute [to_dual existing inv] Iso.hom
 attribute [to_dual self] Iso.mk Iso.casesOn
 
-attribute [reassoc +to_dual (attr := simp), grind =] Iso.hom_inv_id Iso.inv_hom_id
+attribute [reassoc +to_dual (attr := simp, cat_nf), grind =] Iso.hom_inv_id Iso.inv_hom_id
 
 /-- Notation for an isomorphism in a category. -/
 infixr:10 " ≅ " => Iso -- type as \cong or \iso
@@ -258,7 +258,7 @@ namespace IsIso
 theorem hom_inv_id (f : X ⟶ Y) [I : IsIso f] : f ≫ inv f = 𝟙 X :=
   (Classical.choose_spec I.out).left
 
-@[to_dual existing (attr := reassoc (attr := simp), map, grind =) hom_inv_id]
+@[to_dual existing (attr := reassoc (attr := simp, cat_nf), map, grind =) hom_inv_id]
 theorem inv_hom_id (f : X ⟶ Y) [I : IsIso f] : inv f ≫ f = 𝟙 Y :=
   (Classical.choose_spec I.out).right
 
