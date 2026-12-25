@@ -391,37 +391,20 @@ modelled on the Euclidean space of dimension `n`. -/
 instance EuclideanSpace.instIsManifoldSphere
     {n : ℕ} [Fact (finrank ℝ E = n + 1)] :
     IsManifold (𝓡 n) ω (sphere (0 : E) 1) :=
-  isManifold_of_contDiffOn (𝓡 n) ω (sphere (0 : E) 1)
-    (by
-      intro w w'
-      rw [EuclideanSpace.chartAt_sphere, EuclideanSpace.chartAt_sphere]
-      generalize -w = v
-      generalize -w' = v'
-      let U :=
-        (-- Removed type ascription, and this helped for some reason with timeout issues?
-            OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ)
-            n (ne_zero_of_mem_unit_sphere v)).repr
-      let U' :=
-        (-- Removed type ascription, and this helped for some reason with timeout issues?
-            OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ)
-            n (ne_zero_of_mem_unit_sphere v')).repr
-      have H₁ := U'.contDiff.comp_contDiffOn (contDiffOn_stereoToFun (n := ω))
-      -- Porting note: need to help with implicit variables again
-      have H₂ := (contDiff_stereoInvFunAux (m := ω) (v := v.val) |>.comp
-        (ℝ ∙ (v : E))ᗮ.subtypeL.contDiff).comp U.symm.contDiff
-      convert! H₁.comp_inter (H₂.contDiffOn : ContDiffOn ℝ ω _ Set.univ) using 1
-        -- -- squeezed from `ext, simp [sphere_ext_iff, stereographic'_symm_apply, real_inner_comm]`
-
-      -- -- squeezed from `ext, simp [sphere_ext_iff, stereographic'_symm_apply, real_inner_comm]`
-      simp only [OpenPartialHomeomorph.trans_toPartialEquiv,
-        OpenPartialHomeomorph.symm_toPartialEquiv, PartialEquiv.trans_source,
-        PartialEquiv.symm_source, stereographic'_target, stereographic'_source]
-      simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-        Set.range_id, Set.inter_univ, Set.univ_inter, Set.compl_singleton_eq,
-        Set.preimage_ofPred_eq]
-      simp only [id, comp_apply, OpenPartialHomeomorph.coe_toPartialEquiv_symm,
-        innerSL_apply_apply, Ne, sphere_ext_iff, real_inner_comm (v' : E)]
-      rfl)
+  isManifold_of_contDiffOn (𝓡 n) ω (sphere (0 : E) 1) <| by
+    intro v v'
+    rw [EuclideanSpace.chartAt_sphere, EuclideanSpace.chartAt_sphere]
+    let U := (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ)
+      n (ne_zero_of_mem_unit_sphere (-v))).repr
+    let U' := (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ)
+      n (ne_zero_of_mem_unit_sphere (-v'))).repr
+    have H₁ := U'.contDiff.comp_contDiffOn (contDiffOn_stereoToFun (n := ω))
+    -- Porting note: need to help with implicit variables again
+    have H₂ := (contDiff_stereoInvFunAux (m := ω) (v := (-v).val) |>.comp
+      (ℝ ∙ (-v).val)ᗮ.subtypeL.contDiff).comp U.symm.contDiff
+    convert! H₁.comp_inter (H₂.contDiffOn : ContDiffOn ℝ ω _ Set.univ) using 1
+    ext
+    simp [sphere_ext_iff, stereographic'_symm_apply, U, real_inner_comm]
 
 instance (n : ℕ) : IsManifold (𝓡 n) ω (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
   haveI := Fact.mk (@finrank_euclideanSpace_fin ℝ _ (n + 1))
