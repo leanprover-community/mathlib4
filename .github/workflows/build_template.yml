@@ -971,15 +971,20 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           BUILT_REF: ${{ inputs.pr_branch_ref }}
           CACHE_STAGING_DIR: ${{ runner.temp }}/cache-staging
         run: |
-          # The built commit has the same file as this trusted checkout.
+          # These files are the same as at the merge base with `master`.
+          if ! base=$(gh api "repos/$GITHUB_REPOSITORY/compare/master...$BUILT_REF?per_page=1" \
+              --jq .merge_base_commit.sha); then
+            echo "Commit scope: the merge base with master is unknown."
+            exit 0
+          fi
+          show() { gh api "repos/$GITHUB_REPOSITORY/contents/$2?ref=$1" -H "Accept: application/vnd.github.raw"; }
           for file in lakefile.lean lean-toolchain lake-manifest.json Cache/unkeyed-inputs.json; do
-            if ! gh api -X GET "repos/$REPO/contents/$file" -f ref="$BUILT_REF" \
-                -H "Accept: application/vnd.github.raw" | cmp - "$file"; then
-              echo "Commit scope: $file is not the trusted one."
+            if ! show "$base" "$file" > "$RUNNER_TEMP/base-file" ||
+                ! show "$BUILT_REF" "$file" | cmp - "$RUNNER_TEMP/base-file"; then
+              echo "Commit scope: $file is not the same as at the merge base $base."
               exit 0
             fi
           done

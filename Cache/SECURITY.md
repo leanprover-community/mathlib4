@@ -171,16 +171,20 @@ remove the code that did it. The property holds when an artifact depends only on
 the inputs of its key. The upload job runs only trusted code. It selects the
 shared scope when the built commit meets these conditions:
 
-- `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` are the same as on
-  the trusted branch. Lake then runs no code of the PR outside the sandbox of a
-  `lean` process (Layer 3).
-- `Cache/unkeyed-inputs.json` is the same as on the trusted branch. That sandbox
-  then lets a module read only the files that Layer 3 names.
+- `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` are the same as at
+  the merge base with `master`, which is a reviewed commit. Lake then runs no
+  code of the PR outside the sandbox of a `lean` process (Layer 3).
+- `Cache/unkeyed-inputs.json` exists at the merge base and is the same there.
+  That sandbox then lets a module read only the files that Layer 3 names.
 - The keys are SHA-256 digests, so a key identifies its inputs.
 
 The code of a module can still read a source or a build output that the module
 does not import, or a file in `Cache/unkeyed-inputs.json`. The key does not
 cover that data, but the code that reads it is in the tree of the commit.
+
+The author of a PR selects its merge base, so an old version of these four files
+stays eligible after `master` changes it. A security fix in one of them must
+also exclude the merge bases before the fix.
 
 The shared scope has no commit marker, so `cache query` does not find it.
 
