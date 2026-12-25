@@ -639,7 +639,7 @@ lemma disjoint_verts_iff_disjoint {H H' : Subgraph G} :
   · intro hdisj S h₀ h₁ v hvS
     let M' : Subgraph G := { verts := {v}, Adj := ⊥, adj_sub := by simp, edge_vert := by simp }
     have hle {M : Subgraph G} (h : v ∈ M.verts) : M' ≤ M := by constructor <;> simp [h, M']
-    exact hdisj (hle <| h₀ hvS) (hle <| h₁ hvS) |>.left <| Set.mem_singleton v
+    exact hdisj (hle <| h₀ hvS) (hle <| h₁ hvS) |>.left <| Set.mem_singleton_self v
 
 section map
 variable {G' : SimpleGraph W} {f : G →g G'}
@@ -933,7 +933,7 @@ instance (v : V) : Unique (G.singletonSubgraph v).verts :=
 @[simp]
 theorem singletonSubgraph_le_iff (v : V) (H : G.Subgraph) :
     G.singletonSubgraph v ≤ H ↔ v ∈ H.verts := by
-  refine ⟨fun h ↦ h.1 (Set.mem_singleton v), ?_⟩
+  refine ⟨fun h ↦ h.1 (Set.mem_singleton_self v), ?_⟩
   intro h
   constructor
   · rwa [singletonSubgraph_verts, Set.singleton_subset_iff]
