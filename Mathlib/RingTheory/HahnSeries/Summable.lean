@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Ring.Action.Rat
 public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Summable families of Hahn Series
 
@@ -49,7 +46,7 @@ commutative domain.
 
 ## References
 
-- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

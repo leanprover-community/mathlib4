@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A counterexample on Pettis integrability
 
@@ -34,10 +31,10 @@ This integral is very general, but not really usable to do analysis. This file i
 by giving an example of a function with nice properties but which is _not_ Pettis-integrable.
 This function:
 
-- is defined from `[0, 1]` to a complete Banach space;
-- is weakly measurable;
-- has norm everywhere bounded by `1` (in particular, its norm is integrable);
-- and yet it is not Pettis-integrable with respect to Lebesgue measure.
+* is defined from `[0, 1]` to a complete Banach space;
+* is weakly measurable;
+* has norm everywhere bounded by `1` (in particular, its norm is integrable);
+* and yet it is not Pettis-integrable with respect to Lebesgue measure.
 
 This construction is due to {cite "phillips1940"}[Ralph S. Phillips, _Integration in a convex linear
 topological space_], in Example 10.8. It requires the continuum hypothesis. The

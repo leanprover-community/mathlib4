@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.MetricSpace.Dilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dilation equivalence
 
@@ -20,8 +17,8 @@ We also develop basic API about these equivalences.
 
 ## TODO
 
-- Add missing lemmas (compare to other `*Equiv` structures).
-- Add `DilationEquivInstance` for `IsometryEquiv`.
+* Add missing lemmas (compare to other `*Equiv` structures).
+* Add `DilationEquivInstance` for `IsometryEquiv`.
 -/
 
 @[expose] public section

@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind rings and domains
 
@@ -103,7 +100,7 @@ theorem of_ringEquiv [hA : Ring.DimensionLEOne A] (e : R ≃+* A) : Ring.Dimensi
   maximalOfPrime {P} hP_ne hP_prime := by
     rw [← Ideal.map_comap_eq_self_of_equiv e.symm P,
       Ideal.isMaximal_map_iff_of_bijective _ e.symm.bijective]
-    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime (e.symm : A →+* R))
+    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime e.symm.toRingHom)
     rwa [comap_symm, ne_eq, Ideal.map_eq_bot_iff_of_injective]
     exact e.injective
 

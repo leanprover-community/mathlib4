@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Birational.Composition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 
 # Birational maps between schemes
@@ -20,16 +17,16 @@ maps that are mutually inverse. For schemes over a base `S`, the predicate
 
 ## Main results
 
-- The birational automorphisms of a scheme `X` form a group, see the group instance on
+* The birational automorphisms of a scheme `X` form a group, see the group instance on
   `BirationalMap X X`. Those defined over a base scheme `S` form a subgroup, see
   `birationalAutOver`.
-- A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`
+* A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`
   (Stacks 0BAA 'if' part).
 
 ## Future work
 
-- Show the 'only if' part of Stacks 0BAA: A birational map yields a partial isomorphism.
-- Show that over a field `S = Spec K`, birational maps over `Spec K` between `X` and `Y`
+* Show the 'only if' part of Stacks 0BAA: A birational map yields a partial isomorphism.
+* Show that over a field `S = Spec K`, birational maps over `Spec K` between `X` and `Y`
   correspond to algebra isomorphisms between their function fields.
 
 -/

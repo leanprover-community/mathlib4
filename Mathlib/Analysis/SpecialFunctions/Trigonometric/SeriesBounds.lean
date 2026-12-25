@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Taylor series bounds for trigonometric functions
 

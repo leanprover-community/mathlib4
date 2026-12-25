@@ -8,11 +8,7 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.Range
 public import Mathlib.RingTheory.Ideal.Maps
 
-import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Ring.Torsion
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The basics of valuation theory.

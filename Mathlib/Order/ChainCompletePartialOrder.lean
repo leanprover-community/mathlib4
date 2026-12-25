@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.OmegaCompletePartialOrder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chain complete partial orders
 
@@ -21,7 +18,7 @@ supremum.
 
 ## Main definitions
 
-- `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
+* `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
 -/
 
 public section

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The tensor product of R-algebras
 
@@ -445,7 +442,7 @@ variable [CommSemiring B] [Algebra R B]
 /-- `S ⊗[R] T` has a `T`-algebra structure. This is not a global instance or else the action of
 `S` on `S ⊗[R] S` would be ambiguous. -/
 abbrev rightAlgebra : Algebra B (A ⊗[R] B) :=
-  includeRight.toRingHom.toAlgebra' fun b x => by
+  includeRight.toAlgebra' fun b x => by
     suffices LinearMap.mulLeft R (includeRight b) = LinearMap.mulRight R (includeRight b) from
       congr($this x)
     ext xa xb

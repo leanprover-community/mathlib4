@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Maximal subgroups of the symmetric groups
 
 * `Equiv.Perm.isCoatom_stabilizer`:
@@ -22,11 +19,11 @@ set_option doc.verso.suggestions false
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `Equiv.Perm α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `Equiv.Perm α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the _imprimitive case_.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 
@@ -378,7 +375,8 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
   have hB_not_le_sc (B : Set α) (hB : IsBlock G B) (hBsc : B ⊆ sᶜ) :
       B.Subsingleton :=
     -- uses Step 1
-    hB.subsingleton_of_ssubset_of_stabilizer_Perm_le (hBsc.ssubset_of_ne (by lia)) hG'.le
+    hB.subsingleton_of_ssubset_of_stabilizer_Perm_le
+      (hBsc.ssubset_of_ne (by lia -filterFacts)) hG'.le
   -- Step 3 : A block contained in `s` is a subsingleton
   have hB_not_le_s (B : Set α) (hB : IsBlock G B) (hBs : B ⊆ s) : B.Subsingleton :=
     have := isPreprimitive_stabilizer_subgroup hG.le

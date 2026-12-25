@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Substitutions in power series
 
 A (possibly multivariate) power series can be substituted into
@@ -426,7 +423,12 @@ lemma rescale_eq_subst (r : R) (f : PowerSeries R) :
 noncomputable abbrev rescaleAlgHom (r : R) : R⟦X⟧ →ₐ[R] R⟦X⟧ :=
   MvPowerSeries.rescaleAlgHom (fun _ ↦ r)
 
-theorem coe_rescaleAlgHom (r : R) : rescaleAlgHom r = rescale r := by
+theorem toRingHom_rescaleAlgHom (r : R) : (rescaleAlgHom r).toRingHom = rescale r := by
+  ext f
+  rw [rescale_eq, AlgHom.coe_toRingHom, MvPowerSeries.rescaleAlgHom_apply]
+
+@[deprecated toRingHom_rescaleAlgHom +typeChanged (since := "2026-12-09")]
+theorem coe_rescaleAlgHom (r : R) : RingHom.ofClass (rescaleAlgHom r) = rescale r := by
   ext f
   rw [rescale_eq, RingHom.coe_coe, MvPowerSeries.rescaleAlgHom_apply]
 

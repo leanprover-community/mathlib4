@@ -7,6 +7,9 @@ module
 
 public import Cache.Env
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cache backend infrastructure
 
@@ -100,9 +103,9 @@ artifacts from several writers whose `repo` need not match the container's
 trust level, and a stable per-container layout is what keeps readers and
 writers in sync.
 
-- `master` is flat: RBAC admits only master CI, whose writes all carry
+* `master` is flat: RBAC admits only master CI, whose writes all carry
   `repo == MATHLIBREPO`, so a single hash never collides.
-- `forks` always namespaces by repo. It collects artifacts from many writers —
+* `forks` always namespaces by repo. It collects artifacts from many writers —
   different forks and canonical-repo builds whose
   trust is fork-equivalent (`ci-dev/*`, `bors trying`) — so identical hashes
   from different writers must stay on distinct paths.
