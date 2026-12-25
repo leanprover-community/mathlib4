@@ -647,8 +647,8 @@ theorem Monoid.fg_iff_submonoid_fg (N : Submonoid M) : Monoid.FG N ↔ N.FG := b
 
 @[to_additive]
 theorem Monoid.fg_of_surjective {M' : Type*} [Monoid M'] [Monoid.FG M] (f : M →* M')
-    (hf : Function.Surjective f) : Monoid.FG M' := by
-  exact IsMulFG.of_surjective f hf
+    (hf : Function.Surjective f) : Monoid.FG M' :=
+  IsMulFG.of_surjective f hf
 
 open FreeMonoid in
 @[to_additive]

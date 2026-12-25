@@ -53,7 +53,7 @@ noncomputable def withDensity (κ : Kernel α β) [IsSFiniteKernel κ] (f : α �
         exact hf.setLIntegral_kernel_prod_right hs⟩ : Kernel α β)) fun _ => 0
 
 theorem withDensity_of_not_measurable (κ : Kernel α β) [IsSFiniteKernel κ]
-    (hf : ¬Measurable (Function.uncurry f)) : withDensity κ f = 0 := by exact dite_eq_right hf
+    (hf : ¬Measurable (Function.uncurry f)) : withDensity κ f = 0 := dite_eq_right hf
 
 protected theorem withDensity_apply (κ : Kernel α β) [IsSFiniteKernel κ]
     (hf : Measurable (Function.uncurry f)) (a : α) :

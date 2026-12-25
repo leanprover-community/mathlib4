@@ -138,7 +138,7 @@ divisibleByOfSMulRightSurj
 noncomputable def rootableByOfPowLeftSurj
     (H : ∀ {n : α}, n ≠ 0 → Function.Surjective (fun a => a ^ n : A → A)) : RootableBy A α where
   root a n := @dite _ (n = 0) (Classical.dec _) (fun _ => (1 : A)) fun hn => (H hn a).choose
-  root_zero _ := by exact dite_eq_left rfl
+  root_zero _ := dite_eq_left rfl
   root_cancel a hn := by
     dsimp only
     rw [dite_eq_right hn]

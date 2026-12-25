@@ -172,7 +172,7 @@ theorem convexBodyLT'_mem {x : K} :
   · exact h₁ w (ne_of_isReal_isComplex hw w₀.prop)
   · by_cases h_ne : w = w₀
     · simpa [h_ne]
-    · rw [ite_eq_right (by exact Subtype.coe_ne_coe.1 h_ne)]
+    · rw [ite_eq_right (Subtype.coe_ne_coe.1 h_ne)]
       rw [mem_ball_zero_iff, norm_embedding_eq]
       exact h₁ w h_ne
 
