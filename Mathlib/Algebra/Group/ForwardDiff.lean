@@ -249,19 +249,17 @@ The `n`-th forward difference of `x ↦ x^n` with step size `h` is the constant 
 theorem fwdDiff_iter_eq_factorial {n : ℕ} (h : R) :
     Δ_[h]^[n] (fun (r : R) ↦ r ^ n) = fun _ ↦ n ! * h ^ n := by
   induction n with
-  | zero => aesop
+  | zero => simp
   | succ n IH =>
     have : (Δ_[h] fun (r : R) ↦ r ^ (n + 1)) =
-      ∑ i ∈ range (n + 1), (n + 1).choose i • h ^ (n + 1 - i) • fun r ↦ r ^ i := by
+        ∑ i ∈ range (n + 1), (n + 1).choose i • h ^ (n + 1 - i) • fun r ↦ r ^ i := by
       ext x
-      simp [nsmul_eq_mul, fwdDiff, add_pow, sum_range_succ, mul_comm]
-    rw [iterate_succ_apply, this, fwdDiff_iter_finsetSum, sum_range_succ,
-      sum_eq_zero fun i hi ↦ ?_, zero_add, fwdDiff_iter_const_smul, fwdDiff_iter_const_smul, IH]
-    · ext x
-      simp [factorial_succ]
-      ring
-    · rw [fwdDiff_iter_const_smul, fwdDiff_iter_const_smul,
-        fwdDiff_iter_pow_eq_zero_of_lt h (mem_range.mp hi), smul_zero, smul_zero]
+      simp [fwdDiff, add_pow, sum_range_succ, mul_comm]
+    simp_rw [iterate_succ_apply, this, fwdDiff_iter_finsetSum, fwdDiff_iter_const_smul,
+      sum_range_succ, IH]
+    rw [sum_eq_zero fun i hi ↦ by simp [fwdDiff_iter_pow_eq_zero_of_lt h (mem_range.mp hi)]]
+    ext x
+    simp [factorial_succ, _root_.pow_succ', mul_left_comm, mul_assoc]
 
 theorem Polynomial.fwdDiff_iter_degree_eq_factorial (P : R[X]) (h : R) :
     Δ_[h]^[P.natDegree] P.eval =
