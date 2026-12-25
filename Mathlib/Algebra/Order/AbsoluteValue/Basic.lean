@@ -57,10 +57,10 @@ instance funLike : FunLike (AbsoluteValue R S) R S where
   coe f := f.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; obtain ⟨⟨_, _⟩, _⟩ := g; congr
 
-instance zeroHomClass : ZeroHomClass (AbsoluteValue R S) R S where
+instance zeroHomClass : ZeroHomClass (AbsoluteValue R S) where
   map_zero f := (f.eq_zero' _).2 rfl
 
-instance mulHomClass : MulHomClass (AbsoluteValue R S) R S :=
+instance mulHomClass : MulHomClass (AbsoluteValue R S) :=
   { AbsoluteValue.zeroHomClass (R := R) (S := S) with map_mul := fun f => f.map_mul' }
 
 instance nonnegHomClass : NonnegHomClass (AbsoluteValue R S) R S :=
@@ -279,7 +279,7 @@ instance [Ring R] [AddLeftMono S] : RingNormClass (AbsoluteValue R S) R S where
   map_mul_le_mul v a b := (v.map_mul a b).le
   eq_zero_of_map_eq_zero v := v.eq_zero.mp
 
-instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) where
   map_one v :=
     v.map_one_of_isLeftRegular (fun _ _ ↦ (mul_left_cancel_iff_of_pos (v.pos one_ne_zero)).mp)
 
