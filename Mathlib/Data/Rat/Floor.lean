@@ -46,8 +46,7 @@ This variant of `ceil_def` uses the `Int.ceil` (for any `FloorRing`) rather than
 -/
 protected theorem ceil_def' (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
   change -⌊-q⌋ = _
-  rw [Rat.floor_def', num_neg_eq_neg_num, den_neg_eq_den]
-
+  rw [Rat.floor_def', neg_num, neg_den]
 
 @[norm_cast]
 theorem floor_intCast_div_natCast (n : ℤ) (d : ℕ) : ⌊(↑n / ↑d : ℚ)⌋ = n / (↑d : ℤ) := by
@@ -227,7 +226,7 @@ theorem isNNRat_intFract_of_isNNRat (r : α) (n d : ℕ) :
     IsNNRat r n d → IsNNRat (Int.fract r) (n % d) d := by
   rintro ⟨inv, rfl⟩
   refine ⟨inv, ?_⟩
-  simp only [invOf_eq_inv, ← div_eq_mul_inv, fract_div_natCast_eq_div_natCast_mod]
+  simp [← div_eq_mul_inv, fract_div_natCast_eq_div_natCast_mod]
 
 theorem isRat_intFract_of_isRat_negOfNat (r : α) (n d : ℕ) :
     IsRat r (negOfNat n) d → IsRat (Int.fract r) (-n % d) d := by

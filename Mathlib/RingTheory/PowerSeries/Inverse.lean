@@ -27,7 +27,6 @@ field of `k⟦X⟧` and `k`, when `k` is a field.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial
@@ -39,7 +38,6 @@ namespace PowerSeries
 open Finsupp (single)
 
 variable {R : Type*}
-
 
 section Ring
 
@@ -219,15 +217,15 @@ def Unit_of_divided_by_X_pow_order (f : k⟦X⟧) : k⟦X⟧ˣ :=
 theorem isUnit_divided_by_X_pow_order {f : k⟦X⟧} (hf : f ≠ 0) :
     IsUnit (divXPowOrder f) :=
   ⟨Unit_of_divided_by_X_pow_order f,
-    by simp only [Unit_of_divided_by_X_pow_order, dite_eq_right hf, Units.val_mk]⟩
+    by simp [Unit_of_divided_by_X_pow_order, dite_eq_right hf, Units.val_mk]⟩
 
 theorem Unit_of_divided_by_X_pow_order_nonzero {f : k⟦X⟧} (hf : f ≠ 0) :
     ↑(Unit_of_divided_by_X_pow_order f) = divXPowOrder f := by
-  simp only [Unit_of_divided_by_X_pow_order, dite_eq_right hf, Units.val_mk]
+  simp [Unit_of_divided_by_X_pow_order, dite_eq_right hf, Units.val_mk]
 
 @[simp]
 theorem Unit_of_divided_by_X_pow_order_zero : Unit_of_divided_by_X_pow_order (0 : k⟦X⟧) = 1 := by
-  simp only [Unit_of_divided_by_X_pow_order, dite_eq_left]
+  simp [Unit_of_divided_by_X_pow_order]
 
 theorem eq_divided_by_X_pow_order_Iff_Unit {f : k⟦X⟧} (hf : f ≠ 0) :
     f = divXPowOrder f ↔ IsUnit f :=
@@ -290,14 +288,14 @@ theorem maximalIdeal_eq_span_X : IsLocalRing.maximalIdeal (k⟦X⟧) = Ideal.spa
 
 instance : StrongNormalizationMonoid k⟦X⟧ where
   normUnit f := (Unit_of_divided_by_X_pow_order f)⁻¹
-  normUnit_zero := by simp only [Unit_of_divided_by_X_pow_order_zero, inv_one]
+  normUnit_zero := by simp
   normUnit_mul hf hg := by
     simp only [← mul_inv, inv_inj]
     simp only [Unit_of_divided_by_X_pow_order_nonzero (mul_ne_zero hf hg),
       Unit_of_divided_by_X_pow_order_nonzero hf, Unit_of_divided_by_X_pow_order_nonzero hg,
       Units.ext_iff, Units.val_mul, ← divXPowOrder_mul]
   normUnit_coe_units u := by
-    set u₀ := u.1 with hu
+    set u₀ := u.val with hu
     have h₀ : IsUnit u₀ := ⟨u, hu.symm⟩
     rw [inv_inj, Units.ext_iff, ← hu, Unit_of_divided_by_X_pow_order_nonzero h₀.ne_zero]
     exact ((eq_divided_by_X_pow_order_Iff_Unit h₀.ne_zero).mpr h₀).symm
@@ -306,7 +304,7 @@ theorem normUnit_X : normUnit (X : k⟦X⟧) = 1 := by
   simp [normUnit, ← Units.val_eq_one, Unit_of_divided_by_X_pow_order_nonzero]
 
 theorem X_eq_normalizeX : (X : k⟦X⟧) = normalize X := by
-  simp only [normalize_apply, normUnit_X, Units.val_one, mul_one]
+  simp [normalize_apply, normUnit_X]
 
 open UniqueFactorizationMonoid
 
@@ -337,7 +335,6 @@ def residueFieldOfPowerSeries : ResidueField k⟦X⟧ ≃+* k :=
     (RingHom.quotientKerEquivOfSurjective constantCoeff_surj)
 
 end IsDiscreteValuationRing
-
 
 end PowerSeries
 

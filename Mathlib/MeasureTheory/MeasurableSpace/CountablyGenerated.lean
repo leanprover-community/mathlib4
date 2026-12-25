@@ -74,11 +74,11 @@ lemma generateFrom_countableGeneratingSet [m : MeasurableSpace α] [h : Countabl
   (generateFrom_insert_empty _).trans h.isCountablyGenerated.choose_spec.2.symm
 
 lemma empty_mem_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
-    ∅ ∈ countableGeneratingSet α := mem_insert _ _
+    ∅ ∈ countableGeneratingSet α := mem_insert_self _ _
 
 lemma nonempty_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α] :
     Set.Nonempty (countableGeneratingSet α) :=
-  ⟨∅, mem_insert _ _⟩
+  ⟨∅, mem_insert_self _ _⟩
 
 lemma measurableSet_countableGeneratingSet [MeasurableSpace α] [CountablyGenerated α]
     {s : Set α} (hs : s ∈ countableGeneratingSet α) :
@@ -146,10 +146,12 @@ section CountablyGeneratedAtom
 variable {mα : MeasurableSpace α} [CountablyGenerated α]
 
 open scoped Classical in
-/-- The atoms in a countably generated measurable space.
+/--
+The atoms in a countably generated measurable space.
 
 Some of those sets may be empty, but the nonempty ones are the atoms of the measurable space.
-See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`. -/
+See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`.
+-/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable
@@ -345,7 +347,8 @@ theorem CountablySeparated.subtype_iff [MeasurableSpace α] {s : Set α} :
 
 instance (priority := 100) Subtype.separatesPoints [MeasurableSpace α] [h : SeparatesPoints α]
     {s : Set α} : SeparatesPoints s :=
-  ⟨fun _ _ hxy ↦ Subtype.val_injective <| h.1 _ _ fun _ ht ↦ hxy _ <| measurable_subtype_coe ht⟩
+  ⟨fun _ _ hxy ↦ Subtype.val_injective <| h.separates _ _ fun _ ht ↦
+    hxy _ <| measurable_subtypeVal ht⟩
 
 instance (priority := 100) Subtype.countablySeparated [MeasurableSpace α]
     [h : CountablySeparated α] {s : Set α} : CountablySeparated s := by
@@ -471,10 +474,11 @@ lemma measurableSet_succ_memPartition (t : ℕ → Set α) (n : ℕ) {s : Set α
     (hs : s ∈ memPartition t n) :
     MeasurableSet[generateFrom (memPartition t (n + 1))] s := by
   rw [← sdiff_union_inter s (t n)]
-  refine MeasurableSet.union ?_ ?_ <;>
-    · refine measurableSet_generateFrom ?_
-      rw [memPartition_succ]
-      exact ⟨s, hs, by simp⟩
+  refine MeasurableSet.union ?_ ?_
+  all_goals
+    refine measurableSet_generateFrom ?_
+    rw [memPartition_succ]
+    exact ⟨s, hs, by simp⟩
 
 lemma generateFrom_memPartition_le_succ (t : ℕ → Set α) (n : ℕ) :
     generateFrom (memPartition t n) ≤ generateFrom (memPartition t (n + 1)) :=
@@ -510,7 +514,7 @@ lemma measurableSet_generateFrom_memPartition_iff (t : ℕ → Set α) (n : ℕ)
       refine ⟨(⋃ n, (S n : Set (Set α))).toFinset, ?_, ?_⟩
       · simp only [coe_toFinset, iUnion_subset_iff]
         exact hS_subset
-      · simp only [coe_toFinset, sUnion_iUnion, hS_eq]
+      · simp [sUnion_iUnion, hS_eq]
   · rw [hS_eq, sUnion_eq_biUnion]
     refine MeasurableSet.biUnion ?_ (fun t ht ↦ ?_)
     · exact S.countable_toSet

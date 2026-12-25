@@ -26,7 +26,6 @@ This file defines notions of a point in an affine space being between two given 
 
 @[expose] public section
 
-
 variable (R : Type*) {V V' P P' : Type*}
 
 open AffineEquiv AffineMap Module
@@ -108,11 +107,12 @@ theorem affineSegment_eq_segment (x y : V) : affineSegment R x y = segment R x y
 
 theorem affineSegment_comm (x y : P) : affineSegment R x y = affineSegment R y x := by
   refine Set.ext fun z => ?_
-  constructor <;>
-    · rintro ⟨t, ht, hxy⟩
-      refine ⟨1 - t, ?_, ?_⟩
-      · rwa [Set.sub_mem_Icc_iff_right, sub_self, sub_zero]
-      · rwa [lineMap_apply_one_sub]
+  constructor
+  all_goals
+    rintro ⟨t, ht, hxy⟩
+    refine ⟨1 - t, ?_, ?_⟩
+    · rwa [Set.sub_mem_Icc_iff_right, sub_self, sub_zero]
+    · rwa [lineMap_apply_one_sub]
 
 theorem left_mem_affineSegment (x y : P) : x ∈ affineSegment R x y :=
   ⟨0, Set.left_mem_Icc.2 zero_le_one, lineMap_apply_zero _ _⟩
@@ -249,7 +249,7 @@ alias ⟨_, Wbtw.const_sub⟩ := wbtw_const_sub_iff
 @[simp]
 theorem wbtw_neg_iff {x y z : V} :
     Wbtw R (-x) (-y) (-z) ↔ Wbtw R x y z := by
-  simp only [← zero_sub, wbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Wbtw.neg⟩ := wbtw_neg_iff
 
@@ -315,7 +315,7 @@ alias ⟨_, Sbtw.const_sub⟩ := sbtw_const_sub_iff
 @[simp]
 theorem sbtw_neg_iff {x y z : V} :
     Sbtw R (-x) (-y) (-z) ↔ Sbtw R x y z := by
-  simp only [← zero_sub, sbtw_const_sub_iff]
+  simp [← zero_sub]
 
 alias ⟨_, Sbtw.neg⟩ := sbtw_neg_iff
 
@@ -1041,7 +1041,7 @@ theorem Wbtw.collinear {x y z : P} (h : Wbtw R x y z) : Collinear R ({x, y, z} :
 
 theorem Collinear.wbtw_or_wbtw_or_wbtw {x y z : P} (h : Collinear R ({x, y, z} : Set P)) :
     Wbtw R x y z ∨ Wbtw R y z x ∨ Wbtw R z x y := by
-  rw [collinear_iff_of_mem (Set.mem_insert _ _)] at h
+  rw [collinear_iff_of_mem (Set.mem_insert_self _ _)] at h
   rcases h with ⟨v, h⟩
   simp_rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h
   have hy := h y (Or.inr (Or.inl rfl))

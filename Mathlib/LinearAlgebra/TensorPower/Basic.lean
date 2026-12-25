@@ -17,7 +17,7 @@ We define the `n`th tensor power of `M` as the n-ary tensor product indexed by `
 This file introduces the notation `⨂[R]^n M` for `TensorPower R n M`, which in turn is an
 abbreviation for `⨂[R] i : Fin n, M`.
 
-## Main definitions:
+## Main definitions
 
 * `TensorPower.gsemiring`: the tensor powers form a graded semiring.
 * `TensorPower.galgebra`: the tensor powers form a graded algebra.
@@ -32,7 +32,7 @@ tensor powers. Elsewhere, using `1` and `*` on `GradedMonoid` should be preferre
 
 open scoped TensorProduct
 
-/-- Homogeneous tensor powers $M^{\otimes n}$. `⨂[R]^n M` is a shorthand for
+/-- Homogeneous tensor powers $`M^{\otimes n}`. `⨂[R]^n M` is a shorthand for
 `⨂[R] (i : Fin n), M`. -/
 abbrev TensorPower (R : Type*) (n : ℕ) (M : Type*) [CommSemiring R] [AddCommMonoid M]
     [Module R M] : Type _ :=
@@ -229,15 +229,17 @@ instance gsemiring : DirectSum.GSemiring fun i => ⨂[R]^i M :=
     mul_add := fun _ _ _ => map_add _ _ _
     add_mul := fun _ _ _ => LinearMap.map_add₂ _ _ _ _
     natCast := fun n => algebraMap₀ (n : R)
-    natCast_zero := by simp only [Nat.cast_zero, map_zero]
-    natCast_succ := fun n => by simp only [Nat.cast_succ, map_add, algebraMap₀_one] }
+    natCast_zero := by simp
+    natCast_succ := fun n => by simp [Nat.cast_succ, algebraMap₀_one] }
 
 example : Semiring (⨁ n : ℕ, ⨂[R]^n M) := by infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The tensor powers form a graded algebra.
+/--
+The tensor powers form a graded algebra.
 
-Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`. -/
+Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`.
+-/
 instance galgebra : DirectSum.GAlgebra R fun i => ⨂[R]^i M where
   toFun := (algebraMap₀ : R ≃ₗ[R] (⨂[R]^0) M).toLinearMap.toAddMonoidHom
   map_one := algebraMap₀_one

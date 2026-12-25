@@ -19,11 +19,11 @@ the number of primes less than or equal to its input.
 
 The main definitions for this file are
 
-- `Nat.primeCounting`: The prime counting function π
-- `Nat.primeCounting'`: π(n - 1)
-- `Nat.primesBelow`: The finset of primes less than n
+* `Nat.primeCounting`: The prime counting function π
+* `Nat.primeCounting'`: π(n - 1)
+* `Nat.primesBelow`: The finset of primes less than n
   (this was previously in `Mathlib.NumberTheory.SmoothNumbers`)
-- `Nat.primesLE`: The finset of primes less than or equal to n
+* `Nat.primesLE`: The finset of primes less than or equal to n
 
 We then prove that these are monotone in `Nat.monotone_primeCounting` and
 `Nat.monotone_primeCounting'`. The last main theorem `Nat.primeCounting'_add_le` is an upper
@@ -38,13 +38,12 @@ function (and `π'` to represent the reindexed version).
 
 @[expose] public section
 
-
 namespace Nat
 
 open Finset
 
 /-- A variant of the traditional prime counting function which gives the number of primes
-*strictly* less than the input. More convenient for avoiding off-by-one errors.
+_strictly_ less than the input. More convenient for avoiding off-by-one errors.
 
 With `open scoped Nat.Prime`, this has notation `π'`. -/
 def primeCounting' : ℕ → ℕ :=
@@ -259,7 +258,7 @@ theorem primesBelow_card_eq_primeCounting' (n : ℕ) : #n.primesBelow = π' n :=
 `primeCounting` at `n`. -/
 @[simp]
 theorem primesLE_card_eq_primeCounting (n : ℕ) : #(primesLE n) = π n := by
-  simp only [primesLE, primeCounting, primesBelow_card_eq_primeCounting']
+  simp [primesLE, primeCounting, primesBelow_card_eq_primeCounting']
 
 /-- A linear upper bound on the size of the `primeCounting'` function -/
 theorem primeCounting'_add_le {a k : ℕ} (h0 : a ≠ 0) (h1 : a < k) (n : ℕ) :

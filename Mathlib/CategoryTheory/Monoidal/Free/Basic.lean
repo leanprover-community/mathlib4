@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -24,7 +24,6 @@ theorem. Both of these properties are proved in the file `Coherence.lean`.
 -/
 
 @[expose] public section
-
 
 universe v' u u'
 
@@ -285,7 +284,6 @@ def projectObj : F C → D
   | FreeMonoidalCategory.tensor X Y => projectObj X ⊗ projectObj Y
 
 section
-
 
 open Hom
 

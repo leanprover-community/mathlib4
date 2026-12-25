@@ -22,7 +22,6 @@ condition.
 
 @[expose] public section
 
-
 universe v' v u
 
 noncomputable section
@@ -64,11 +63,11 @@ def rightRes : piOpens F U ⟶ piInters.{v'} F U :=
 are given by the restriction maps from `U j` to `U i ⊓ U j`.
 -/
 def res : F.obj (op (iSup U)) ⟶ piOpens.{v'} F U :=
-  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leSupr U i).op
+  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leISup U i).op
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, elementwise]
-theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leSupr U i).op := by
+theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leISup U i).op := by
   rw [res, limit.lift_π, Fan.mk_π_app]
 
 /-- Copy of `limit.hom_ext`, specialized to `piOpens` for use by the `ext` tactic. -/
@@ -110,7 +109,6 @@ theorem fork_pt : (fork F U).pt = F.obj (op (iSup U)) :=
 theorem fork_ι : (fork F U).ι = res F U :=
   rfl
 
-@[simp]
 theorem fork_π_app_walkingParallelPair_zero : (fork F U).π.app WalkingParallelPair.zero = res F U :=
   rfl
 
@@ -179,7 +177,6 @@ The remainder of this file shows that the "equalizer products" sheaf condition i
 to the "pairwise intersections" sheaf condition.
 -/
 
-
 namespace SheafConditionPairwiseIntersections
 
 open CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom
@@ -226,10 +223,7 @@ def coneEquivFunctor :
   map {c c'} f :=
     { hom := f.hom
       w := fun j => by
-        cases j <;>
-          · dsimp
-            ext
-            simp }
+        cases j <;> dsimp <;> ext <;> simp }
 
 end
 
@@ -312,16 +306,18 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
+          simp }
   inv :=
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
+          simp }
 
 set_option backward.defeqAttrib.useBackward true in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
@@ -362,7 +358,7 @@ def coneEquivCounitIso :
     fun {c d} f => by
     ext
     dsimp
-    simp only [Category.comp_id, Category.id_comp]
+    simp
 
 set_option backward.defeqAttrib.useBackward true in
 /--

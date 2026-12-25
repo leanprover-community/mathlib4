@@ -36,15 +36,14 @@ integrable
 
 @[expose] public section
 
-
 noncomputable section
 
 open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
 
 open scoped Topology
 
-variable {α β γ δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [MeasurableSpace δ]
-variable [NormedAddCommGroup β] [NormedAddCommGroup γ]
+variable {α β E δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [MeasurableSpace δ]
+variable [NormedAddCommGroup β] [NormedAddCommGroup E]
   [TopologicalSpace ε] [ContinuousENorm ε] [TopologicalSpace ε'] [ContinuousENorm ε']
 
 namespace MeasureTheory
@@ -64,9 +63,9 @@ scoped notation "Integrable[" mα "]" => @Integrable _ _ _ _ mα
 theorem memLp_one_iff_integrable {f : α → ε} : MemLp f 1 μ ↔ Integrable f μ := by
   refine ⟨fun hf ↦ ⟨hf.aestronglyMeasurable, ?_⟩, fun ⟨hfm, hfi⟩ ↦ ?_⟩
   · rw [hasFiniteIntegral_iff_eNorm, ← eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
-    exact hf
-  · rw [MemLp, eLpNorm_one_eq_lintegral_eNorm hfm, ← hasFiniteIntegral_iff_eNorm]
-    exact hfi
+    rwa [memLp_iff_eLpNorm_of_pos (by simp)] at hf
+  · rwa [memLp_iff_eLpNorm_of_pos (by simp), eLpNorm_one_eq_lintegral_eNorm hfm,
+      ← hasFiniteIntegral_iff_eNorm]
 
 @[fun_prop]
 theorem Integrable.aestronglyMeasurable {f : α → ε} (hf : Integrable f μ) :
@@ -88,7 +87,7 @@ theorem Integrable.mono_eNorm {f : α → ε} {g : α → ε'} (hg : Integrable 
 
 @[deprecated (since := "2026-11-06")] alias Integrable.mono_enorm := Integrable.mono_eNorm
 
-theorem Integrable.mono {f : α → β} {g : α → γ} (hg : Integrable g μ)
+theorem Integrable.mono {f : α → β} {g : α → E} (hg : Integrable g μ)
     (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ a ∂μ, ‖f a‖ ≤ ‖g a‖) : Integrable f μ :=
   ⟨hf, hg.hasFiniteIntegral.mono h⟩
 
@@ -114,7 +113,7 @@ theorem Integrable.congr'_eNorm {f : α → ε} {g : α → ε'} (hf : Integrabl
 
 @[deprecated (since := "2026-11-06")] alias Integrable.congr'_enorm := Integrable.congr'_eNorm
 
-theorem Integrable.congr' {f : α → β} {g : α → γ} (hf : Integrable f μ)
+theorem Integrable.congr' {f : α → β} {g : α → E} (hf : Integrable f μ)
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) : Integrable g μ :=
   ⟨hg, hf.hasFiniteIntegral.congr' h⟩
 
@@ -125,7 +124,7 @@ theorem integrable_congr'_eNorm {f : α → ε} {g : α → ε'}
 
 @[deprecated (since := "2026-11-06")] alias integrable_congr'_enorm := integrable_congr'_eNorm
 
-theorem integrable_congr' {f : α → β} {g : α → γ} (hf : AEStronglyMeasurable f μ)
+theorem integrable_congr' {f : α → β} {g : α → E} (hf : AEStronglyMeasurable f μ)
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ a ∂μ, ‖f a‖ = ‖g a‖) :
     Integrable f μ ↔ Integrable g μ :=
   integrable_congr'_eNorm hf hg <| h.mono fun _x hx ↦ eNorm_eq_iff_norm_eq.mpr hx
@@ -291,7 +290,7 @@ theorem Integrable.of_measure_le_smul {ε} [TopologicalSpace ε] [ESeminormedAdd
 theorem Integrable.add_measure [PseudoMetrizableSpace ε]
     {f : α → ε} (hμ : Integrable f μ) (hν : Integrable f ν) :
     Integrable f (μ + ν) := by
-  simp_rw [← memLp_one_iff_integrable, memLp_iff] at hμ hν ⊢
+  simp_rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at hμ hν ⊢
   rw [eLpNorm_one_add_measure, ENNReal.add_lt_top]
   simp [hμ, hν]
 
@@ -608,7 +607,7 @@ theorem Integrable.essSup_smul {R : Type*} [NormedRing R] [Module R β] [IsBound
     {f : α → β} (hf : Integrable f μ) {g : α → R}
     (g_aestronglyMeasurable : AEStronglyMeasurable g μ) (ess_sup_g : essSup (‖g ·‖ₑ) μ ≠ ∞) :
     Integrable (fun x : α => g x • f x) μ := by
-  rw [← memLp_one_iff_integrable] at *
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at *
   have hg' : eLpNorm g ∞ μ ≠ ∞ := by rwa [eLpNorm_exponent_top g_aestronglyMeasurable]
   calc
     eLpNorm (fun x : α => g x • f x) 1 μ ≤ _ := by
@@ -621,7 +620,7 @@ theorem Integrable.smul_essSup {𝕜 : Type*} [NormedRing 𝕜] [MulActionWithZe
     [IsBoundedSMul 𝕜 β] {f : α → 𝕜} (hf : Integrable f μ) {g : α → β}
     (g_aestronglyMeasurable : AEStronglyMeasurable g μ) (ess_sup_g : essSup (‖g ·‖ₑ) μ ≠ ∞) :
     Integrable (fun x : α => f x • g x) μ := by
-  rw [← memLp_one_iff_integrable] at *
+  rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_pos zero_lt_one] at *
   have hg' : eLpNorm g ∞ μ ≠ ∞ := by rwa [eLpNorm_exponent_top g_aestronglyMeasurable]
   calc
     eLpNorm (fun x : α => f x • g x) 1 μ ≤ _ := by
@@ -668,7 +667,7 @@ lemma integrable_of_le_of_le {f g₁ g₂ : α → ℝ} (hf : AEStronglyMeasurab
 
 -- TODO: generalising this to enorms requires defining a product instance for enormed monoids first
 @[fun_prop]
-theorem Integrable.prodMk {f : α → β} {g : α → γ} (hf : Integrable f μ) (hg : Integrable g μ) :
+theorem Integrable.prodMk {f : α → β} {g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) :
     Integrable (fun x => (f x, g x)) μ :=
   ⟨by fun_prop,
     (hf.norm.add' hg.norm).mono <|
@@ -754,7 +753,7 @@ lemma Integrable.measure_lt_lt_top {f : α → β} [Lattice β] [HasSolidNorm β
   lt_of_le_of_lt (measure_mono (fun _ hx ↦ (Set.mem_ofPred_eq ▸ hx).le))
     (Integrable.measure_le_lt_top hf c_neg)
 
-theorem LipschitzWith.integrable_comp_iff_of_antilipschitz {K K'} {f : α → β} {g : β → γ}
+theorem LipschitzWith.integrable_comp_iff_of_antilipschitz {K K'} {f : α → β} {g : β → E}
     (hg : LipschitzWith K g) (hg' : AntilipschitzWith K' g) (g0 : g 0 = 0) :
     Integrable (g ∘ f) μ ↔ Integrable f μ := by
   simp [← memLp_one_iff_integrable, hg.memLp_comp_iff_of_antilipschitz hg' g0]
@@ -773,13 +772,13 @@ theorem ofReal_toReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < 
     (fun x => ENNReal.ofReal (f x).toReal) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp only [hx.ne, ofReal_toReal, Ne, not_false_iff]
+  simp [hx.ne, Ne]
 
 theorem coe_toNNReal_ae_eq {f : α → ℝ≥0∞} (hf : ∀ᵐ x ∂μ, f x < ∞) :
     (fun x => ((f x).toNNReal : ℝ≥0∞)) =ᵐ[μ] f := by
   filter_upwards [hf]
   intro x hx
-  simp only [hx.ne, Ne, not_false_iff, coe_toNNReal]
+  simp [hx.ne, Ne]
 
 section count
 
@@ -821,7 +820,7 @@ theorem integrable_withDensity_iff_integrable_coe_smul {f : α → ℝ≥0} (hf 
     rw [lintegral_withDensity_eq_lintegral_mul₀' hf.coe_nnreal_ennreal.aemeasurable]
     · simp [eNorm_smul]
     · simpa [aemeasurable_withDensity_ennreal_iff hf, eNorm_smul] using H.eNorm
-  · simp only [Integrable, aestronglyMeasurable_withDensity_iff hf, H, false_and]
+  · simp [Integrable, aestronglyMeasurable_withDensity_iff hf, H]
 
 theorem integrable_withDensity_iff_integrable_smul {f : α → ℝ≥0} (hf : Measurable f) {g : α → E} :
     Integrable g (μ.withDensity fun x => f x) ↔ Integrable (fun x => f x • g x) μ :=
@@ -899,7 +898,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     intro x hu hv huv h' h''
     rw [huv, h', Pi.add_apply, hu, hv]
     rcases eq_or_ne (f x) 0 with (hx | hx)
-    · simp only [hx, zero_smul, add_zero]
+    · simp [hx]
     · rw [h'' _, Pi.add_apply, smul_add]
       simpa
   map_smul' := by
@@ -912,7 +911,7 @@ noncomputable def withDensitySMulLI {f : α → ℝ≥0} (f_meas : Measurable f)
     intro x h h' h'' h'''
     rw [RingHom.id_apply, h', h'', Pi.smul_apply, h''']
     rcases eq_or_ne (f x) 0 with (hx | hx)
-    · simp only [hx, zero_smul, smul_zero]
+    · simp [hx]
     · rw [h _, smul_comm, Pi.smul_apply]
       simpa
   norm_map' := by
@@ -944,7 +943,7 @@ theorem mem_L1_toReal_of_lintegral_ne_top {f : α → ℝ≥0∞} (hfm : AEMeasu
     (hfi : ∫⁻ x, f x ∂μ ≠ ∞) : MemLp (fun x ↦ (f x).toReal) 1 μ := by
   have hfm' : AEStronglyMeasurable (fun x ↦ (f x).toReal) μ :=
     (AEMeasurable.ennreal_toReal hfm).aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_one_eq_lintegral_eNorm hfm']
+  rw [memLp_iff_eLpNorm_of_pos zero_lt_one, eLpNorm_one_eq_lintegral_eNorm hfm']
   exact hasFiniteIntegral_toReal_of_lintegral_ne_top hfi
 
 theorem integrable_toReal_of_lintegral_ne_top {f : α → ℝ≥0∞} (hfm : AEMeasurable f μ)
@@ -965,7 +964,6 @@ end ENNReal
 section PosPart
 
 /-! ### Lemmas used for defining the positive part of an `L¹` function -/
-
 
 @[fun_prop]
 theorem Integrable.pos_part {f : α → ℝ} (hf : Integrable f μ) :

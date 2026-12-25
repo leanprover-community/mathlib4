@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Algebra.Prime.Defs
-public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Order.Basic
+
+import Mathlib.Data.Nat.Sqrt
 
 /-!
 # Prime numbers
@@ -18,11 +19,11 @@ This file deals with prime numbers: natural numbers `p ≥ 2` whose only divisor
 
 ## Important declarations
 
-- `Nat.Prime`: the predicate that expresses that a natural number `p` is prime
-- `Nat.Primes`: the subtype of natural numbers that are prime
-- `Nat.minFac n`: the minimal prime factor of a natural number `n ≠ 1`
-- `Nat.prime_iff`: `Nat.Prime` coincides with the general definition of `Prime`
-- `Nat.irreducible_iff_nat_prime`: a non-unit natural number is
+* `Nat.Prime`: the predicate that expresses that a natural number `p` is prime
+* `Nat.Primes`: the subtype of natural numbers that are prime
+* `Nat.minFac n`: the minimal prime factor of a natural number `n ≠ 1`
+* `Nat.prime_iff`: `Nat.Prime` coincides with the general definition of `Prime`
+* `Nat.irreducible_iff_nat_prime`: a non-unit natural number is
                                   only divisible by `1` iff it is prime
 -/
 
@@ -47,18 +48,22 @@ theorem irreducible_iff_nat_prime (a : ℕ) : Irreducible a ↔ Nat.Prime a :=
 theorem not_prime_zero : ¬ Prime 0
   | h => h.ne_zero rfl
 
-/-- A copy of `not_prime_zero` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_zero` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_zero_false : Prime 0 → False :=
   not_prime_zero
 
 theorem not_prime_one : ¬ Prime 1
   | h => h.ne_one rfl
 
-/-- A copy of `not_prime_one` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_one` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_one_false : Prime 1 → False :=
   not_prime_one
 
@@ -79,7 +84,7 @@ theorem Prime.one_lt {p : ℕ} : Prime p → 1 < p :=
 lemma Prime.one_le {p : ℕ} (hp : p.Prime) : 1 ≤ p := hp.one_lt.le
 
 instance Prime.one_lt' (p : ℕ) [hp : Fact p.Prime] : Fact (1 < p) :=
-  ⟨hp.1.one_lt⟩
+  ⟨hp.out.one_lt⟩
 
 theorem Prime.ne_one {p : ℕ} (hp : p.Prime) : p ≠ 1 :=
   hp.one_lt.ne'
@@ -290,7 +295,7 @@ theorem minFac_prime {n : ℕ} (n1 : n ≠ 1) : Prime (minFac n) :=
 theorem minFac_prime_iff {n : ℕ} : Prime (minFac n) ↔ n ≠ 1 := by
   refine ⟨?_, minFac_prime⟩
   rintro h rfl
-  simp only [minFac_one, not_prime_one] at h
+  simp [not_prime_one] at h
 
 theorem minFac_le_of_dvd {n : ℕ} : ∀ {m : ℕ}, 2 ≤ m → m ∣ n → minFac n ≤ m := by
   by_cases n1 : n = 1
