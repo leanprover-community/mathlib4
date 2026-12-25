@@ -51,18 +51,22 @@ that this result has not previously been established at this level of generality
 
 The second part of the traditional statement of Engel's theorem concerns nilpotency of the Lie
 algebra and a proof of this for general coefficients appeared in the literature as long ago
-[as 1937][zorn1937]. This also follows trivially from `LieModule.isNilpotent_iff_forall` simply by
-taking `M = L`.
+as {cite "zorn1937"}[Zorn 1937]. This also follows trivially from `LieModule.isNilpotent_iff_forall`
+simply by taking `M = L`.
 
 It is pleasing that the two parts of the traditional statements of Engel's theorem are thus unified
 into a single statement about nilpotency of Lie modules. This is not usually emphasised.
 
 ## Main definitions
 
-  * `LieAlgebra.IsEngelian`
-  * `LieAlgebra.isEngelian_of_isNoetherian`
-  * `LieModule.isNilpotent_iff_forall`
-  * `LieAlgebra.isNilpotent_iff_forall`
+* `LieAlgebra.IsEngelian`
+* `LieAlgebra.isEngelian_of_isNoetherian`
+* `LieModule.isNilpotent_iff_forall`
+* `LieAlgebra.isNilpotent_iff_forall`
+
+## References
+
+* {cite "zorn1937"}[M. Zorn, _On a theorem of Engel_]
 -/
 
 @[expose] public section
@@ -213,7 +217,7 @@ theorem LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer {K : LieSubalg
 attribute [local instance] LieSubalgebra.subsingleton_bot
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- *Engel's theorem*.
+/-- _Engel's theorem_.
 
 Note that this implies all traditional forms of Engel's theorem via
 `LieModule.nontrivial_max_triv_of_isNilpotent`, `LieModule.isNilpotent_iff_forall`,

@@ -13,10 +13,10 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 Let `W` be a Weierstrass curve over a field `F` with coefficients `aᵢ`. The nonsingular affine
 points on `W` can be given negation and addition operations defined by a secant-and-tangent process.
 
-* Given a nonsingular affine point `P`, its *negation* `-P` is defined to be the unique third
+* Given a nonsingular affine point `P`, its _negation_ `-P` is defined to be the unique third
   nonsingular point of intersection between `W` and the vertical line through `P`.
   Explicitly, if `P` is `(x, y)`, then `-P` is `(x, -y - a₁x - a₃)`.
-* Given two nonsingular affine points `P` and `Q`, their *addition* `P + Q` is defined to be the
+* Given two nonsingular affine points `P` and `Q`, their _addition_ `P + Q` is defined to be the
   negation of the unique third nonsingular point of intersection between `W` and the line `L`
   through `P` and `Q`. Explicitly, let `P` be `(x₁, y₁)` and let `Q` be `(x₂, y₂)`.
     * If `x₁ = x₂` and `y₁ = -y₂ - a₁x₂ - a₃`, then `L` is vertical.
@@ -51,7 +51,7 @@ coordinates will be defined in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/P
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+{cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -404,7 +404,7 @@ lemma addX_of_X_ne {x₁ y₁ x₂ y₂ : F} (hn : x₁ ≠ x₂) :
   grind only [addX, slope]
 
 /-!
-### Some statements about the numerator and denominator of the x-coordinate of 2*P
+### Some statements about the numerator and denominator of the x-coordinate of `2*P`
 
 We add the explicit formula for the duplication map on the `x`-coordinate here
 (see `WeierstrassCurve.Affine.addX_self_of_Y_ne` below)
@@ -523,27 +523,27 @@ lemma baseChange_negPolynomial :
   rw [← map_negPolynomial, map_baseChange]
 
 lemma baseChange_negY : (W'⁄B).negY (f x) (f y) = f ((W'⁄A).negY x y) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_addPolynomial :
     (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f := by
-  rw [← RingHom.coe_coe, ← map_addPolynomial, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addPolynomial, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f x₁) (f x₂) (f ℓ) = f ((W'⁄A).addX x₁ x₂ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY :
     (W'⁄B).negAddY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).negAddY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).addY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_slope [DecidableEq F] [DecidableEq K] [Algebra R F] [Algebra S F]
     [IsScalarTower R S F] [Algebra R K] [Algebra S K] [IsScalarTower R S K] (f : F →ₐ[S] K)
     (x₁ x₂ y₁ y₂ : F) :
     (W'⁄K).slope (f x₁) (f x₂) (f y₁) (f y₂) = f ((W'⁄F).slope x₁ x₂ y₁ y₂) := by
-  rw [← RingHom.coe_coe, ← map_slope, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_slope, map_baseChange]
 
 end Affine
 

@@ -35,7 +35,7 @@ equalities.
 
 ## References
 
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 -/
 
 @[expose] public section

@@ -25,18 +25,18 @@ parallelogram identity. The parallelogram identity is a way to express the inner
 
 We define `inner_`
 
-$$\langle x, y \rangle := \frac{1}{4} (‖x + y‖^2 - ‖x - y‖^2 + i ‖ix + y‖ ^ 2 - i ‖ix - y‖^2)$$
+$$`\langle x, y \rangle := \frac{1}{4} (‖x + y‖^2 - ‖x - y‖^2 + i ‖ix + y‖ ^ 2 - i ‖ix - y‖^2)`
 
 and use the parallelogram identity
 
-$$‖x + y‖^2 + ‖x - y‖^2 = 2 (‖x‖^2 + ‖y‖^2)$$
+$$`‖x + y‖^2 + ‖x - y‖^2 = 2 (‖x‖^2 + ‖y‖^2)`
 
 to prove it is an inner product, i.e., that it is conjugate-symmetric (`inner_.conj_symm`) and
 linear in the first argument. `add_left` is proved by judicious application of the parallelogram
 identity followed by tedious arithmetic. `smul_left` is proved step by step, first noting that
-$\langle λ x, y \rangle = λ \langle x, y \rangle$ for $λ ∈ ℕ$, $λ = -1$, hence $λ ∈ ℤ$ and $λ ∈ ℚ$
-by arithmetic. Then by continuity and the fact that ℚ is dense in ℝ, the same is true for ℝ.
-The case of ℂ then follows by applying the result for ℝ and more arithmetic.
+$`\langle λ x, y \rangle = λ \langle x, y \rangle` for `λ ∈ ℕ`, `λ = -1`, hence `λ ∈ ℤ` and
+`λ ∈ ℚ` by arithmetic. Then by continuity and the fact that ℚ is dense in ℝ, the same is true for
+ℝ. The case of ℂ then follows by applying the result for ℝ and more arithmetic.
 
 ## TODO
 
@@ -44,9 +44,9 @@ Move upstream to `Analysis.InnerProductSpace.Basic`.
 
 ## References
 
-- [Jordan, P. and von Neumann, J., *On inner products in linear, metric spaces*][Jordan1935]
-- https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law
-- https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf
+* {cite "Jordan1935"}[P. Jordan, J. von Neumann, _On inner products in linear, metric spaces_]
+* {url}`https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law`
+* {url}`https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf`
 
 ## Tags
 
@@ -199,7 +199,7 @@ open InnerProductSpaceable
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. -/
 @[instance_reducible]
 noncomputable def InnerProductSpace.ofNorm
@@ -215,7 +215,7 @@ noncomputable def InnerProductSpace.ofNorm
 variable (E)
 variable [InnerProductSpaceable E]
 
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. Do
 `casesI nonempty_innerProductSpace 𝕜 E` to locally upgrade `InnerProductSpaceable E` to
 `InnerProductSpace 𝕜 E`. -/

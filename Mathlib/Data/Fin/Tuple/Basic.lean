@@ -123,7 +123,7 @@ theorem cons_succ : cons x p i.succ = p i := by simp [cons]
 @[simp]
 theorem cons_comp_succ {α : Sort*} (x : α) (p : Fin n → α) :
     cons x p ∘ Fin.succ = p :=
-  funext fun _ ↦ Fin.cons_succ ..
+  rfl
 
 @[simp]
 theorem cons_zero : cons x p 0 = x := by simp [cons]
@@ -640,9 +640,7 @@ theorem init_update_castSucc : init (update q i.castSucc y) = update (init q) i 
 /-- `tail` and `init` commute. We state this lemma in a non-dependent setting, as otherwise it
 would involve a cast to convince Lean that the two types are equal, making it harder to use. -/
 theorem tail_init_eq_init_tail {β : Sort*} (q : Fin (n + 2) → β) :
-    tail (init q) = init (tail q) := by
-  ext i
-  simp [tail, init]
+    tail (init q) = init (tail q) := rfl
 
 /-- `cons` and `snoc` commute. We state this lemma in a non-dependent setting, as otherwise it
 would involve a cast to convince Lean that the two types are equal, making it harder to use. -/

@@ -49,8 +49,8 @@ theorem adjoin_res_eq_adjoin_res (C D E F : Type*) [CommSemiring C] [CommSemirin
       (Algebra.adjoin D (algebraMap E F '' T)).restrictScalars C := by
   rw [adjoin_restrictScalars C E, adjoin_restrictScalars C D, ← hS, ← hT, ← Algebra.adjoin_image,
     ← Algebra.adjoin_image, ← AlgHom.coe_toRingHom, ← AlgHom.coe_toRingHom,
-    IsScalarTower.coe_toAlgHom, IsScalarTower.coe_toAlgHom, ← adjoin_union_eq_adjoin_adjoin, ←
-    adjoin_union_eq_adjoin_adjoin, Set.union_comm]
+    IsScalarTower.toRingHom_toAlgHom, IsScalarTower.toRingHom_toAlgHom,
+    ← adjoin_union_eq_adjoin_adjoin, ← adjoin_union_eq_adjoin_adjoin, Set.union_comm]
 
 end Algebra
 
@@ -106,7 +106,7 @@ theorem exists_subalgebra_of_fg (hAC : (⊤ : Subalgebra A C).FG) (hBC : (⊤ : 
     rw [span_mul_span, span_le, coe_insert]
     rintro _ ⟨yi, rfl | hyi, yj, rfl | hyj, rfl⟩ <;> dsimp
     · rw [mul_one]
-      exact subset_span (Set.mem_insert _ _)
+      exact subset_span (Set.mem_insert_self _ _)
     · rw [one_mul]
       exact subset_span (Set.mem_insert_of_mem _ hyj)
     · rw [mul_one]
