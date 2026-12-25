@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Algebra.NonUnitalHom
+public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.LinearAlgebra.Span.Basic
 
@@ -579,7 +579,7 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  NonUnitalAlgebra.subset_adjoin R (Set.mem_singleton x)
+  NonUnitalAlgebra.subset_adjoin R (Set.mem_singleton_self x)
 
 variable {R}
 
@@ -1157,11 +1157,9 @@ theorem comap_center_le_center {B} [NonUnitalNonAssocSemiring B] [Module R B]
   Set.preimage_center_subset hf
 
 @[simp]
--- TODO: change hypothesis to `AlgEquivClass` when `AlgEquiv` becomes non-unital.
-theorem map_center_eq {B F} [NonUnitalNonAssocSemiring B] [Module R B] [IsScalarTower R B B]
-    [SMulCommClass R B B] [EquivLike F A B] [NonUnitalAlgHomClass F R A B] (f : F) :
-    map f (center R A) = center R B :=
-  let : MulEquivClass F A B := { map_mul := MulHomClass.map_mul }
+theorem map_center_eq {B} [NonUnitalNonAssocSemiring B] [Module R B] [IsScalarTower R B B]
+    [SMulCommClass R B B] (f : A ≃ₐ[R] B) :
+    map f.toNonUnitalAlgHom (center R A) = center R B :=
   SetLike.coe_injective (Set.image_center_eq f)
 
 end Center

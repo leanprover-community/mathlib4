@@ -378,7 +378,7 @@ theorem absNorm_mem (I : Ideal S) : ↑(Ideal.absNorm I) ∈ I := by
       Quotient.index_eq_zero]
 
 theorem span_singleton_absNorm_le (I : Ideal S) : Ideal.span {(Ideal.absNorm I : S)} ≤ I := by
-  simp only [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.absNorm_mem I]
+  simp [Ideal.span_le, Ideal.absNorm_mem I]
 
 theorem span_singleton_absNorm {I : Ideal S} (hI : (Ideal.absNorm I).Prime) :
     Ideal.span (singleton (Ideal.absNorm I : ℤ)) = I.comap (algebraMap ℤ S) := by
@@ -544,7 +544,8 @@ theorem absNorm_span_insert (r : S) (s : Set S) :
   (dvd_gcd_iff _ _ _).mpr
     ⟨absNorm_dvd_absNorm_of_le (span_mono (Set.subset_insert _ _)),
       _root_.trans
-        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))))
+        (absNorm_dvd_absNorm_of_le (span_mono (Set.singleton_subset_iff.mpr
+          (Set.mem_insert_self _ _))))
         (by rw [absNorm_span_singleton])⟩
 
 /-- The norm of a maximal ideal is a prime power.

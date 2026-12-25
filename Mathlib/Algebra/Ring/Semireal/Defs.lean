@@ -17,7 +17,7 @@ not.
 
 ## Main declaration
 
-- `IsSemireal`: typeclass stating that a ring is semireal.
+* `IsSemireal`: typeclass stating that a ring is semireal.
 
 ## References
 

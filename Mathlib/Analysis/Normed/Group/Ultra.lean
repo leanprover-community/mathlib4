@@ -191,7 +191,7 @@ def ballOpenSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
     simp only [Metric.mem_ball, dist_eq_norm_inv_mul', inv_one, one_mul] at hx hy ⊢
     exact (norm_mul_le_max x y).trans_lt (max_lt hx hy)
   one_mem' := Metric.mem_ball_self hr
-  inv_mem' := by simp only [Metric.mem_ball, dist_one_right, norm_inv', imp_self, implies_true]
+  inv_mem' := by simp
   isOpen' := Metric.isOpen_ball
 
 @[to_additive (attr := deprecated (since := "2026-12-21"))]
@@ -208,7 +208,7 @@ def closedBallOpenSubgroup {r : ℝ} (hr : 0 < r) : OpenSubgroup S where
     simp only [Metric.mem_closedBall, dist_eq_norm_inv_mul', inv_one, one_mul] at hx hy ⊢
     exact (norm_mul_le_max x y).trans (max_le hx hy)
   one_mem' := Metric.mem_closedBall_self hr.le
-  inv_mem' := by simp only [mem_closedBall, dist_one_right, norm_inv', imp_self, implies_true]
+  inv_mem' := by simp
   isOpen' := IsUltrametricDist.isOpen_closedBall _ hr.ne'
 
 @[to_additive (attr := deprecated (since := "2026-12-21"))]
