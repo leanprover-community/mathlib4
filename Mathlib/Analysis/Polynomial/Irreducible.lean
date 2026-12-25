@@ -19,7 +19,7 @@ This criterion is due to Abbott, who states it over `ℤ[X]`. We prove it in gre
 
 ## References
 
-* [J. Abbott, *Certifying irreducibility in $\mathbb{Z}[x]$*][abbott2020]
+* {cite "abbott2020"}[J. Abbott, _Certifying irreducibility in `ℤ[x]`_]
 -/
 
 public section
@@ -78,7 +78,7 @@ complex roots of `f`, and `d` a known degree lower bound for the nonunit factors
 `f`. If `(f.eval m).natAbs = s * p` with `p` a prime number and `s < (|m| - ρ) ^ d` for some
 integer `m` with `ρ < |m|`, then `f` is irreducible.
 
-This is Proposition 1 of [abbott2020] and a special case of
+This is Proposition 1 of {cite "abbott2020"}[Abbott 2020] and a special case of
 `Polynomial.irreducible_of_eval_eq_mul_prime` above. -/
 theorem irreducible_of_natAbs_eval_eq_mul_prime {f : ℤ[X]} {m : ℤ} {s p d : ℕ} {ρ : ℝ}
     (hp : Nat.Prime p) (hf : f ≠ 0) (hroots : ∀ x ∈ f.aroots ℂ, ‖x‖ ≤ ρ)
