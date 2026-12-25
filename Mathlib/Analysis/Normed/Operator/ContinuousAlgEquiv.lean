@@ -125,7 +125,7 @@ public theorem StarAlgEquiv.eq_linearIsometryEquivConjStarAlgEquiv
   /- Now we construct a linear map `T` such that `x ↦ f (rankOne 𝕜 x v) z`.
   It is clear that `f A (T x) = T (A x)` for all `A` and `x`.
   It is also clear that `T` is an isometry and surjective, which means it is also a linear isometry
-  equivalence. -/
+  equivalence. And so we are done. -/
   let T : V →ₗ[𝕜] W :=
     { toFun x := f (rankOne 𝕜 x v) z
       map_add' := by simp
