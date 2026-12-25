@@ -337,7 +337,7 @@ variable {G : Digraph V} (H K : G.SpanningSubgraph)
 @[simp] theorem himp_adj :
     (H ⇨ K).val.Adj v w ↔ (G.Adj v w ∧ ¬H.val.Adj v w) ∨ K.val.Adj v w := .rfl
 
-@[simp] theorem hnot_adj :
+theorem hnot_adj :
     (￢H).val.Adj v w ↔ G.Adj v w ∧ ¬H.val.Adj v w := .rfl
 
 @[simp] theorem sdiff_adj :
@@ -357,7 +357,8 @@ instance : CompleteAtomicBooleanAlgebra G.SpanningSubgraph := fast_instance% by
   · simp only [lt_iff_le_not_ge, Pi.le_def, le_Prop_eq, Subtype.forall, Prod.forall, not_forall,]
     grind
   all_goals
-    intros; ext h; simp [h.prop, imp_iff_not_or, sdiff_eq]
+    intros; ext h; simp [h.prop, imp_iff_not_or, sdiff_eq,
+      SpanningSubgraph.hnot_adj]
 
 end SpanningSubgraphs
 
@@ -417,3 +418,4 @@ end Decidable
 end Order
 
 end Digraph
+#lint
