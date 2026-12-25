@@ -19,12 +19,12 @@ In this file we define these concepts and provide some related definitions and r
 
 ## Main definitions
 
-  * `LieModule.IsTrivial`
-  * `IsLieAbelian`
-  * `isMulCommutative_iff_isLieAbelian`
-  * `LieModule.ker`
-  * `LieModule.maxTrivSubmodule`
-  * `LieAlgebra.center`
+* `LieModule.IsTrivial`
+* `IsLieAbelian`
+* `isMulCommutative_iff_isLieAbelian`
+* `LieModule.ker`
+* `LieModule.maxTrivSubmodule`
+* `LieAlgebra.center`
 
 ## Tags
 
@@ -32,7 +32,6 @@ lie algebra, abelian, commutative, center
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -257,7 +256,6 @@ def maxTrivLinearMapEquivLieModuleHom : maxTrivSubmodule R L (M →ₗ[R] N) ≃
 theorem coe_maxTrivLinearMapEquivLieModuleHom (f : maxTrivSubmodule R L (M →ₗ[R] N)) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) f : M → N) = f := by ext; rfl
 
-@[simp]
 theorem coe_maxTrivLinearMapEquivLieModuleHom_symm (f : M →ₗ⁅R,L⁆ N) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) |>.symm f : M → N) = f :=
   rfl

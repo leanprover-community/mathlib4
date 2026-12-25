@@ -18,17 +18,16 @@ This file constructs the direct limit of a directed system of first-order embedd
 
 ## Main Definitions
 
-- `FirstOrder.Language.DirectLimit G f` is the direct limit of the directed system `f` of
+* `FirstOrder.Language.DirectLimit G f` is the direct limit of the directed system `f` of
   first-order embeddings between the structures indexed by `G`.
-- `FirstOrder.Language.DirectLimit.lift` is the universal property of the direct limit: maps
+* `FirstOrder.Language.DirectLimit.lift` is the universal property of the direct limit: maps
   from the components to another module that respect the directed system structure give rise to
   a unique map out of the direct limit.
-- `FirstOrder.Language.DirectLimit.equiv_lift` is the equivalence between limits of
+* `FirstOrder.Language.DirectLimit.equiv_lift` is the equivalence between limits of
   isomorphic direct systems.
 -/
 
 @[expose] public section
-
 
 universe v w w' u₁ u₂
 
@@ -74,7 +73,8 @@ instance natLERec.directedSystem : DirectedSystem G' fun i j h => natLERec f' i 
 end DirectedSystem
 
 set_option linter.unusedVariables false in
-/-- Alias for `Σ i, G i`.
+/--
+Alias for `Σ i, G i`.
 
 Instead of `Σ i, G i`, we use the alias `Language.Structure.Sigma` which depends on `f`.
 This way, Lean can infer what `L` and `f` are in the `Setoid` instance.
@@ -258,7 +258,7 @@ theorem exists_quotient_mk'_sigma_mk'_eq {α : Type*} [Finite α] (x : α → Di
   have : (.mk f i (f (Quotient.out (x a)).fst i r (Quotient.out (x a)).snd) : Σˣ f).fst ≤ i :=
     le_rfl
   rw [equiv_iff G f (i := i) (hi _) this]
-  · simp only [DirectedSystem.map_self]
+  · simp [DirectedSystem.map_self]
   exact ⟨a, rfl⟩
 
 variable (L ι)
@@ -277,9 +277,7 @@ noncomputable def of (i : ι) : G i ↪[L] DirectLimit G f where
   map_rel' := by
     intro n R x
     change RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) ↔ _
-    simp only [relMap_quotient_mk'_sigma_mk']
-
-
+    simp
 
 variable {L ι G f}
 
@@ -293,7 +291,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem of_f {i j : ι} {hij : i ≤ j} {x : G i} : of L ι G f j (f i j hij x) = of L ι G f i x := by
   rw [of_apply, of_apply, Quotient.eq]
   refine Setoid.symm ⟨j, hij, refl j, ?_⟩
-  simp only [DirectedSystem.map_self]
+  simp [DirectedSystem.map_self]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Every element of the direct limit corresponds to some element in
@@ -423,7 +421,7 @@ theorem cg {ι : Type*} [Countable ι] [Preorder ι] [IsDirectedOrder ι] [Nonem
     refine hS (out x).1 ⟨(out x).2, ?_, ?_⟩
     · rw [(Classical.choose_spec (h (out x).1).out).2]
       trivial
-    · simp only [out, Embedding.coe_toHom, DirectLimit.of_apply, Sigma.eta, Quotient.out_eq]
+    · simp [out]
 
 instance cg' {ι : Type*} [Countable ι] [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {G : ι → Type w} [∀ i, L.Structure (G i)] (f : ∀ i j, i ≤ j → G i ↪[L] G j)

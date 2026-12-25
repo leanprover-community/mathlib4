@@ -38,7 +38,6 @@ namespace Multiset
 
 /-! ### `Multiset.map` -/
 
-
 /-- `map f s` is the lift of the list `map` operation. The multiplicity
   of `b` in `map f s` is the number of `a ∈ s` (counting multiplicity)
   such that `f a = b`. -/
@@ -59,7 +58,7 @@ theorem map_hcongr {β' : Type v} {m : Multiset α} {f : α → β} {f' : α →
 
 theorem forall_mem_map_iff {f : α → β} {p : β → Prop} {s : Multiset α} :
     (∀ y ∈ s.map f, p y) ↔ ∀ x ∈ s, p (f x) :=
-  Quotient.inductionOn' s fun _L => List.forall_mem_map
+  Quotient.inductionOn s fun _L => List.forall_mem_map
 
 @[simp, norm_cast] lemma map_coe (f : α → β) (l : List α) : map f l = l.map f := rfl
 
@@ -81,7 +80,7 @@ theorem map_singleton (f : α → β) (a : α) : ({a} : Multiset α).map f = {f 
 
 @[simp]
 theorem map_replicate (f : α → β) (k : ℕ) (a : α) : (replicate k a).map f = replicate k (f a) := by
-  simp only [← coe_replicate, map_coe, List.map_replicate]
+  simp [← coe_replicate]
 
 @[simp]
 theorem map_add (f : α → β) (s t) : map f (s + t) = map f s + map f t :=
@@ -215,7 +214,6 @@ theorem map_surjective_of_surjective {f : α → β} (hf : Function.Surjective f
     exact ⟨y ::ₘ t, map_cons _ _ _⟩
 
 /-! ### `Multiset.fold` -/
-
 
 section foldl
 
@@ -378,7 +376,6 @@ end sub
 
 /-! ### Lift a relation to `Multiset`s -/
 
-
 section Rel
 
 variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
@@ -402,7 +399,7 @@ section Map
 theorem map_eq_map {f : α → β} (hf : Function.Injective f) {s t : Multiset α} :
     s.map f = t.map f ↔ s = t := by
   rw [← rel_eq, ← rel_eq, rel_map]
-  simp only [hf.eq_iff]
+  simp [hf.eq_iff]
 
 theorem map_injective {f : α → β} (hf : Function.Injective f) :
     Function.Injective (Multiset.map f) := fun _x _y => (map_eq_map hf).1

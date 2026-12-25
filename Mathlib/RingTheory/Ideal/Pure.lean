@@ -21,11 +21,11 @@ some properties of such ideals.
 
 ## Main results and definitions
 
-- `Ideal.Pure`: An ideal `I` of `R` is pure if `R ⧸ I` is `R`-flat.
-- `Ideal.inf_eq_mul_of_pure`: If `I` is pure, `I ⊓ J = I * J` for every ideal `J`.
-- `Ideal.Pure.of_inf_eq_mul`: If for any f.g. ideal `J`, the equality `I ⊓ J = I * J` holds, then
+* `Ideal.Pure`: An ideal `I` of `R` is pure if `R ⧸ I` is `R`-flat.
+* `Ideal.inf_eq_mul_of_pure`: If `I` is pure, `I ⊓ J = I * J` for every ideal `J`.
+* `Ideal.Pure.of_inf_eq_mul`: If for any f.g. ideal `J`, the equality `I ⊓ J = I * J` holds, then
   `I` is pure.
-- `Ideal.zeroLocus_inj_of_pure`: If `I` and `J` are pure ideals such that `V(I) = V(J)`, then
+* `Ideal.zeroLocus_inj_of_pure`: If `I` and `J` are pure ideals such that `V(I) = V(J)`, then
   `I = J`.
 -/
 
@@ -50,7 +50,7 @@ lemma injective_lTensor_quotient_iff_inf_eq_mul (I J : Ideal R) :
     ext
     simp [f, ← Ideal.Quotient.algebraMap_eq, Algebra.TensorProduct.tmul_one_eq_one_tmul]
   rw [this]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EmbeddingLike.comp_injective,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EmbeddingLike.comp_injective,
     EquivLike.injective_comp, ← LinearMap.ker_eq_bot, f, Submodule.ker_mapQ,
     ← LinearMap.le_ker_iff_map, Submodule.ker_mkQ,
     ← (Submodule.map_le_map_iff_of_injective J.injective_subtype)]

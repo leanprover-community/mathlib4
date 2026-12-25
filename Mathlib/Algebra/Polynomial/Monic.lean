@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of monic polynomials
 
@@ -18,7 +15,6 @@ We give several tools for proving that polynomials are monic, e.g.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -79,7 +75,7 @@ theorem monic_X_pow_add {n : ℕ} (H : degree p < n) : Monic (X ^ n + p) :=
 variable (a) in
 theorem monic_X_pow_add_C {n : ℕ} (h : n ≠ 0) : (X ^ n + C a).Monic :=
   monic_X_pow_add (lt_of_le_of_lt degree_C_le
-    (by simp only [Nat.cast_pos, Nat.pos_iff_ne_zero, ne_eq, h, not_false_eq_true]))
+    (by simp [Nat.pos_iff_ne_zero, h]))
 
 theorem monic_X_add_C (x : R) : Monic (X + C x) :=
   pow_one (X : R[X]) ▸ monic_X_pow_add_C x one_ne_zero
@@ -335,7 +331,6 @@ lemma irreducible_of_monic (hp : p.Monic) (hp1 : p ≠ 1) :
   · rwa [Monic, leadingCoeff_mul, leadingCoeff_C, ← leadingCoeff_mul, ← hfg, ← Monic]
   · rw [mul_mul_mul_comm, ← C_mul, ← leadingCoeff_mul, ← hfg, hp.leadingCoeff, C_1, mul_one,
       mul_comm, ← hfg]
-
 
 lemma Monic.irreducible_iff_natDegree (hp : p.Monic) :
     Irreducible p ↔

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Mon (ModuleCat R) ≌ AlgCat R`
 
@@ -26,7 +23,6 @@ Moreover, this equivalence is compatible with the forgetful functors to `ModuleC
 @[expose] public section
 
 suppress_compilation
-
 
 universe v u
 
@@ -157,7 +153,7 @@ def inverseObj (A : AlgCat.{u} R) : MonObj (ModuleCat.of R A) where
     erw [LinearMap.mul'_apply, LinearMap.mul'_apply]
     dsimp only [id_coe, id_eq]
     erw [TensorProduct.mk_apply, TensorProduct.mk_apply, mul'_apply, LinearMap.id_apply, mul'_apply]
-    simp only [_root_.mul_assoc]
+    simp [_root_.mul_assoc]
 
 attribute [local instance] inverseObj
 

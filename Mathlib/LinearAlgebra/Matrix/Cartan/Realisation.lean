@@ -5,11 +5,7 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
-public import Mathlib.LinearAlgebra.RootSystem.Irreducible
-public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
 import Mathlib.LinearAlgebra.Matrix.Dual
 
@@ -19,6 +15,7 @@ import Mathlib.LinearAlgebra.Matrix.Dual
 Let `R` be an integral domain of characteristic zero, and let `M` and `N` be `R`-modules in perfect
 pairing. Then, given vectors `r₁, r₂, …, rₗ` in `M` and `c₁, c₂, …, cₗ` in `N`, the following two
 propositions are equivalent:
+
 1. The vectors `rᵢ`, `cᵢ` are the simple roots and coroots of a finite, reduced, crystallographic
    root pairing (i.e., a reduced root datum except we do not require `R = ℤ`).
 2. The matrix `Aᵢⱼ = ⟨cⱼ, rᵢ⟩` is a finite-type Cartan matrix.
@@ -26,13 +23,14 @@ propositions are equivalent:
 The definition `RootPairing` formalises item 1 above. Here we introduce `CartanMatrix.Realisation`
 to formalise item 2.
 
-## Main definitions / results:
- * `CartanMatrix.Realisation`: the definition of a realisation of a Cartan matrix.
- * `CartanMatrix.Realisation.toRootPairing`: the root pairing defined by a realisation of a Cartan
-   matrix.
- * `Matrix.IsFiniteCartan.toRealisation`: a realisation associated to an invertible Cartan matrix.
- * `Matrix.IsFiniteCartan.toRootPairing`: a reduced, irreducible, crystallographic root system
-   associated to a Cartan matrix, with coefficients in any field of characteristic zero.
+## Main definitions and statements
+
+* `CartanMatrix.Realisation`: the definition of a realisation of a Cartan matrix.
+* `CartanMatrix.Realisation.toRootPairing`: the root pairing defined by a realisation of a Cartan
+  matrix.
+* `Matrix.IsFiniteCartan.toRealisation`: a realisation associated to an invertible Cartan matrix.
+* `Matrix.IsFiniteCartan.toRootPairing`: a reduced, irreducible, crystallographic root system
+  associated to a Cartan matrix, with coefficients in any field of characteristic zero.
 -/
 
 public noncomputable section
@@ -388,6 +386,10 @@ instance : Finite rl.idx := by
     rl.flip.finite_setOf_mem_weylGroup_apply_sRoot).subset ?_).to_subtype
   rintro - ⟨w, hw, i, rfl⟩
   exact ⟨⟨w, hw, i, rfl⟩, ⟨(w.2, w.1), rl.mem_flip_weyl.mpr hw, i, rfl⟩⟩
+
+instance : Fintype rl.idx := .ofFinite _
+
+instance : DecidableEq rl.idx := Classical.decEq _
 
 /-- The (co)reflection determined by a root / coroot pair. -/
 def reflectionPair {p : M × N} (hp : p ∈ rl.idx) : (M ≃ₗ[R] M) × (N ≃ₗ[R] N) :=

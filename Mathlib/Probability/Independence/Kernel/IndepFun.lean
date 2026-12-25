@@ -12,9 +12,6 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.MeasureTheory.Constructions.Cylinders
 import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of random variables with respect to a kernel and a measure
 
@@ -326,7 +323,6 @@ theorem indepFun_iff_compProd_map_prod_eq_compProd_prod_map_map
 
 section iIndepFun
 variable {β : ι → Type*} {m : ∀ i, MeasurableSpace (β i)} {f : ∀ i, Ω → β i}
-
 
 /-- If `f` is a family of mutually independent random variables (`iIndepFun m f μ`) and `S, T` are
 two disjoint index sets, then the tuple formed by `f i` for `i ∈ S` is independent of the
@@ -687,7 +683,7 @@ theorem iIndepSet.iIndepFun_indicator [Zero β] [One β] {m : MeasurableSpace β
   simp_rw [Set.indicator_const_preimage_eq_union]
   apply hs _ fun i _hi ↦ ?_
   have hsi : MeasurableSet[generateFrom {s i}] (s i) :=
-    measurableSet_generateFrom (Set.mem_singleton _)
+    measurableSet_generateFrom (mem_singleton_self _)
   refine
     MeasurableSet.union (MeasurableSet.ite' (fun _ => hsi) fun _ => ?_)
       (MeasurableSet.ite' (fun _ => hsi.compl) fun _ => ?_)

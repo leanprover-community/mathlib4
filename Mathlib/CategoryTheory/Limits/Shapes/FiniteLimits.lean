@@ -7,11 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.FinCategory.AsType
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback  -- shake: keep (`example`)
 public import Mathlib.Data.Fintype.Option
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback  -- shake: keep (`example`)
 
 /-!
 # Categories with finite limits.
@@ -20,7 +18,6 @@ A typeclass for categories with all finite (co)limits.
 -/
 
 public section
-
 
 universe w' w v' u' v u
 

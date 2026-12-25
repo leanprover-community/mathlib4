@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Defs
 public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.Nat.Defs
@@ -508,7 +507,6 @@ lemma drop_sum_flatten (L : List (List α)) (i : ℕ) :
   · cases i <;> simp [*]
 
 end List
-
 
 namespace List
 

@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
 /-!
-# The Special Linear group $SL(n, R)$
+# The Special Linear group `SL(n, R)`
 
 This file defines the elements of the Special Linear group `SpecialLinearGroup n R`, consisting
 of all square `R`-matrices with determinant `1` on the fintype `n` by `n`.  In addition, we define
@@ -32,6 +32,7 @@ For `m : ℕ`, we introduce the notation `SL(m,R)` for the special linear group 
 `n = Fin m`, in the scope `MatrixGroups`.
 
 ## Implementation notes
+
 The inverse operation in the `SpecialLinearGroup` is defined to be the adjugate
 matrix, so that `SpecialLinearGroup n R` has a group structure for all `CommRing R`.
 
@@ -45,7 +46,7 @@ of a regular `↑` coercion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Special_linear_group
+* {url}`https://en.wikipedia.org/wiki/Special_linear_group`
 
 ## Tags
 
@@ -53,7 +54,6 @@ matrix group, group, matrix inverse
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
@@ -112,7 +112,7 @@ instance subsingleton_of_subsingleton [Subsingleton n] : Subsingleton (SpecialLi
   ext i j
   rcases isEmpty_or_nonempty n with hn | hn; · exfalso; exact IsEmpty.false i
   rw [det_eq_elem_of_subsingleton _ i] at hA hB
-  simp only [Subsingleton.elim j i, hA, hB]
+  simp [Subsingleton.elim j i, hA, hB]
 
 instance hasInv : Inv (SpecialLinearGroup n R) :=
   ⟨fun A => ⟨adjugate A, by rw [det_adjugate, A.prop, one_pow]⟩⟩
@@ -202,34 +202,33 @@ instance : Group (SpecialLinearGroup n R) :=
       ext1
       simp [adjugate_mul] }
 
-/-- A version of `Matrix.toLin' A` that produces linear equivalences. -/
+/-- A version of `Matrix.mulVecLin A` that produces linear equivalences. -/
 def toLin' : SpecialLinearGroup n R →* (n → R) ≃ₗ[R] n → R where
-  toFun A :=
-    LinearEquiv.ofLinearMap (Matrix.toLin' ↑ₘA) (Matrix.toLin' ↑ₘA⁻¹)
-      (by rw [← toLin'_mul, ← coe_mul, mul_inv_cancel, coe_one, toLin'_one])
-      (by rw [← toLin'_mul, ← coe_mul, inv_mul_cancel, coe_one, toLin'_one])
-  map_one' := LinearEquiv.toLinearMap_injective Matrix.toLin'_one
-  map_mul' A B := LinearEquiv.toLinearMap_injective <| Matrix.toLin'_mul ↑ₘA ↑ₘB
+  toFun A := Matrix.toLin'OfInv (M := ↑ₘA⁻¹) (M' := ↑ₘA)
+    (by rw [← coe_mul, inv_mul_cancel, coe_one]) (by rw [← coe_mul, mul_inv_cancel, coe_one])
+  map_one' := LinearEquiv.toLinearMap_injective Matrix.mulVecLin_one
+  map_mul' A B := LinearEquiv.toLinearMap_injective <| Matrix.mulVecLin_mul ↑ₘA ↑ₘB
 
 theorem toLin'_apply (A : SpecialLinearGroup n R) (v : n → R) :
-    SpecialLinearGroup.toLin' A v = Matrix.toLin' (↑ₘA) v :=
+    SpecialLinearGroup.toLin' A v = ↑ₘA *ᵥ v :=
   rfl
 
 theorem toLin'_to_linearMap (A : SpecialLinearGroup n R) :
-    ↑(SpecialLinearGroup.toLin' A) = Matrix.toLin' ↑ₘA :=
+    ↑(SpecialLinearGroup.toLin' A) = (↑ₘA).mulVecLin :=
   rfl
 
 theorem toLin'_symm_apply (A : SpecialLinearGroup n R) (v : n → R) :
-    A.toLin'.symm v = Matrix.toLin' (↑ₘA⁻¹) v :=
+    A.toLin'.symm v = ↑ₘA⁻¹ *ᵥ v :=
   rfl
 
 theorem toLin'_symm_to_linearMap (A : SpecialLinearGroup n R) :
-    ↑A.toLin'.symm = Matrix.toLin' ↑ₘA⁻¹ :=
+    ↑A.toLin'.symm = (↑ₘA⁻¹).mulVecLin :=
   rfl
 
 theorem toLin'_injective :
     Function.Injective ↑(toLin' : SpecialLinearGroup n R →* (n → R) ≃ₗ[R] n → R) := fun _ _ h =>
-  Subtype.coe_injective <| Matrix.toLin'.injective <| LinearEquiv.toLinearMap_injective.eq_iff.mpr h
+  Subtype.coe_injective <| Matrix.mulVecLin_injective <|
+    LinearEquiv.toLinearMap_injective.eq_iff.mpr h
 
 variable {S T : Type*} [CommRing S] [CommRing T]
 
@@ -253,8 +252,8 @@ variable (n) (e : R ≃+* S) (g : S ≃+* T)
 
 /-- The equivalence between `SL n R` and `SL n S` given by `f : R ≃+* S`. -/
 def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
-  toFun := map e
-  invFun := map e.symm
+  toFun := map e.toRingHom
+  invFun := map e.symm.toRingHom
   left_inv A := by ext; simp
   right_inv A := by ext; simp
   map_mul' := map_mul _
@@ -271,7 +270,7 @@ def mapEquiv : SpecialLinearGroup n R ≃* SpecialLinearGroup n S where
     .trans (mapEquiv n e) (mapEquiv n g) = mapEquiv n (e.trans g) := rfl
 
 @[simp] lemma toMonoidHom_mapEquiv :
-    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e := rfl
+    (mapEquiv n e : SpecialLinearGroup n R →* SpecialLinearGroup n S) = map e.toRingHom := rfl
 
 end Equiv
 
@@ -384,8 +383,8 @@ def center_equiv_rootsOfUnity' (i : n) :
     haveI : Nonempty n := ⟨i⟩
     rootsOfUnity.mkOfPowEq (↑ₘA i i) <| by
       obtain ⟨r, hr, hr'⟩ := mem_center_iff.mp A.property
-      replace hr' : A.val i i = r := by simp only [← hr', scalar_apply, diagonal_apply_eq]
-      simp only [hr', hr]
+      replace hr' : A.val i i = r := by simp [← hr']
+      simp [hr', hr]
   invFun a := ⟨⟨a • (1 : Matrix n n R), by aesop⟩,
     Subgroup.mem_center_iff.mpr fun _ ↦ Subtype.val_injective <|
       ((coe_mul ..).trans (by simp)).trans (coe_mul ..).symm⟩
@@ -405,9 +404,11 @@ def center_equiv_rootsOfUnity' (i : n) :
     simp
 
 open scoped Classical in
-/-- An equivalence of groups, from the center of the special linear group to the roots of unity.
+/--
+An equivalence of groups, from the center of the special linear group to the roots of unity.
 
-See also `center_equiv_rootsOfUnity'`. -/
+See also `center_equiv_rootsOfUnity'`.
+-/
 noncomputable def center_equiv_rootsOfUnity :
     center (SpecialLinearGroup n R) ≃* rootsOfUnity (max (Fintype.card n) 1) R :=
   (isEmpty_or_nonempty n).by_cases
@@ -513,16 +514,18 @@ theorem fin_two_exists_eq_mk_of_apply_zero_one_eq_zero {R : Type*} [Field R] (g 
 
 lemma isCoprime_row (A : SL(2, R)) (i : Fin 2) : IsCoprime (A i 0) (A i 1) := by
   refine match i with
-  | 0 => ⟨A 1 1, -(A 1 0), ?_⟩
-  | 1 => ⟨-(A 0 1), A 0 0, ?_⟩ <;>
-  · simp_rw [det_coe A ▸ det_fin_two A.val]
+    | 0 => ⟨A 1 1, -(A 1 0), ?_⟩
+    | 1 => ⟨-(A 0 1), A 0 0, ?_⟩
+  all_goals
+    simp_rw [det_coe A ▸ det_fin_two A.val]
     ring
 
 lemma isCoprime_col (A : SL(2, R)) (j : Fin 2) : IsCoprime (A 0 j) (A 1 j) := by
   refine match j with
-  | 0 => ⟨A 1 1, -(A 0 1), ?_⟩
-  | 1 => ⟨-(A 1 0), A 0 0, ?_⟩ <;>
-  · simp_rw [det_coe A ▸ det_fin_two A.val]
+    | 0 => ⟨A 1 1, -(A 0 1), ?_⟩
+    | 1 => ⟨-(A 1 0), A 0 0, ?_⟩
+  all_goals
+    simp_rw [det_coe A ▸ det_fin_two A.val]
     ring
 
 end SpecialCases
@@ -545,9 +548,10 @@ lemma exists_SL2_col {a b : R} (hab : IsCoprime a b) (j : Fin 2) :
     ∃ g : SL(2, R), g 0 j = a ∧ g 1 j = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match j with
-  | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, rfl, rfl⟩
-  | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, rfl, rfl⟩ <;>
-  · rw [Matrix.det_fin_two_of, ← h]
+    | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, rfl, rfl⟩
+  all_goals
+    rw [Matrix.det_fin_two_of, ← h]
     ring
 
 /-- Given any pair of coprime elements of `R`, there exists a matrix in `SL(2, R)` having those
@@ -556,9 +560,10 @@ lemma exists_SL2_row {a b : R} (hab : IsCoprime a b) (i : Fin 2) :
     ∃ g : SL(2, R), g i 0 = a ∧ g i 1 = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match i with
-  | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, rfl, rfl⟩
-  | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, rfl, rfl⟩ <;>
-  · rw [Matrix.det_fin_two_of, ← h]
+    | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, rfl, rfl⟩
+  all_goals
+    rw [Matrix.det_fin_two_of, ← h]
     ring
 
 /-- A vector with coprime entries, right-multiplied by a matrix in `SL(2, R)`, has
@@ -923,12 +928,14 @@ open scoped MatrixGroups
 
 open Matrix Matrix.SpecialLinearGroup
 
-/-- The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
+/--
+The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
 
 This element acts naturally on the Euclidean plane as a rotation about the origin by `π / 2`.
 
 This element also acts naturally on the hyperbolic plane as rotation about `i` by `π`. It
-represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry. -/
+represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry.
+-/
 def S : SL(2, ℤ) := .mk !![0, -1; 1, 0] (by simp [det_fin_two_of])
 
 /-- The matrix `T = [[1, 1], [0, 1]]` as an element of `SL(2, ℤ)`. -/

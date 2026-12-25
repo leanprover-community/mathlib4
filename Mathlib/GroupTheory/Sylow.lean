@@ -43,7 +43,6 @@ The Sylow theorems are the following results for every finite group `G` and ever
 
 @[expose] public section
 
-
 open MulAction Subgroup
 
 section InfiniteSylow
@@ -331,7 +330,7 @@ end Sylow
 
 theorem Subgroup.sylow_mem_fixedPoints_iff (H : Subgroup G) {P : Sylow p G} :
     P ∈ fixedPoints H (Sylow p G) ↔ H ≤ normalizer P := by
-  simp_rw [IsConcreteLE.le_iff, ← Sylow.smul_eq_iff_mem_normalizer]; exact Subtype.forall
+  simp_rw [le_iff_mem_imp_mem, ← Sylow.smul_eq_iff_mem_normalizer]; exact Subtype.forall
 
 theorem IsPGroup.inf_normalizer_sylow {P : Subgroup G} (hP : IsPGroup p P) (Q : Sylow p G) :
     P ⊓ normalizer Q = P ⊓ Q := by
@@ -481,7 +480,7 @@ private theorem not_dvd_index_aux [hp : Fact p.Prime] (P : Sylow p G) [P.Normal]
     QuotientGroup.ker_mk'] at hp
   exact hp.ne' (P.maximal_isPGroup.eq_of_ge hQ hp.le)
 
-/-- A Sylow p-subgroup has index indivisible by `p`, assuming [N(P) : P] < ∞. -/
+/-- A Sylow `p`-subgroup has index indivisible by `p`, assuming `[N(P) : P] < ∞`. -/
 theorem not_dvd_index' [hp : Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (hP : P.relIndex (normalizer P) ≠ 0) : ¬ p ∣ P.index := by
   rw [← relIndex_mul_index le_normalizer, P.coe_coe, ← card_eq_index_normalizer]
@@ -582,7 +581,7 @@ theorem mem_fixedPoints_mul_left_cosets_iff_mem_normalizer {H : Subgroup G} [Fin
           rw [inv_inv]),
     fun hx : ∀ n : G, n ∈ H ↔ x * n * x⁻¹ ∈ H =>
     mem_fixedPoints'.2 fun y =>
-      Quotient.inductionOn' y fun y hy =>
+      Quotient.inductionOn y fun y hy =>
         QuotientGroup.eq.2
           (let ⟨⟨b, hb₁⟩, hb₂⟩ := hy
           have hb₂ : (b * x)⁻¹ * y ∈ H := QuotientGroup.eq.1 hb₂
@@ -732,11 +731,11 @@ theorem exists_subgroup_card_pow_prime [Finite G] (p : ℕ) {n : ℕ} [Fact p.Pr
 of subgroups whose orders divide `p ^ n` can be completed to a tower of subgroups of orders
 `p ^ 0, …, p ^ n`. -/
 theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
-    (hdvd : p ^ n ∣ Nat.card G) {s : Set (Subgroup G)} (hchain : IsChain (· ≤ ·) s)
+    (hdvd : p ^ n ∣ Nat.card G) {s : Set (Subgroup G)} (hchain : IsLEChain s)
     (hcard : ∀ H ∈ s, Nat.card H ∣ p ^ n) :
     ∃ f : Fin (n + 1) ↪o Subgroup G, s ⊆ Set.range f ∧ ∀ k, Nat.card (f k) = p ^ k.val := by
   suffices ∀ (n : ℕ) (H : Subgroup G) (hdvd : p ^ n ∣ Nat.card H) (s : Set (Subgroup G))
-      (hchain : IsChain (· ≤ ·) s) (hcard : ∀ K ∈ s, Nat.card K ∣ p ^ n) (hle : ∀ K ∈ s, K ≤ H),
+      (hchain : IsLEChain s) (hcard : ∀ K ∈ s, Nat.card K ∣ p ^ n) (hle : ∀ K ∈ s, K ≤ H),
       ∃ f : Fin (n + 1) ↪o Subgroup G, s ⊆ Set.range f ∧
         ∀ k, Nat.card (f k) = p ^ k.val ∧ f k ≤ H by
     obtain ⟨f, hf⟩ := this n ⊤ (by simpa) s hchain hcard (by simp)
@@ -748,7 +747,7 @@ theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
   | zero => exact ⟨.ofStrictMono ![⊥] (by simp), by simpa using hcard⟩
   | succ n ih =>
     have h : ∃ T ≤ H, Nat.card T ∣ p ^ (n + 1) ∧ ∀ K ∈ s, K ≤ T := by
-      let : LinearOrder s := hchain.lt_of_le.linearOrder
+      let : LinearOrder s := hchain.isLTChain.linearOrder
       by_cases! h : Nonempty s
       · obtain ⟨⟨t, hts⟩, ht⟩ := Finite.exists_max (fun x : s ↦ x)
         exact ⟨t, hle t hts, hcard t hts, fun g hg ↦ ht ⟨g, hg⟩⟩
@@ -863,13 +862,16 @@ theorem _root_.Group.card_dvd_prod_orderOf [Fintype G] : Nat.card G ∣ ∏ g : 
 
 /-- If `G` has a normal Sylow `p`-subgroup, then it is the only Sylow `p`-subgroup. -/
 @[instance_reducible]
-noncomputable def unique_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
+noncomputable def uniqueOfNormal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : Unique (Sylow p G) := by
   refine { uniq := fun Q ↦ ?_ }
   obtain ⟨x, h1⟩ := exists_smul_eq G P Q
   obtain ⟨x, h2⟩ := exists_smul_eq G P default
   rw [smul_eq_of_normal] at h1 h2
   rw [← h1, ← h2]
+
+@[deprecated (since := "2026-12-21")]
+alias unique_of_normal := uniqueOfNormal
 
 instance characteristic_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p G) :
     P.Characteristic := by
@@ -883,7 +885,7 @@ theorem normal_of_subsingleton {p : ℕ} [Subsingleton (Sylow p G)] (P : Sylow p
 
 theorem characteristic_of_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (h : P.Normal) : P.Characteristic := by
-  have _ := unique_of_normal P h
+  have _ := uniqueOfNormal P h
   exact characteristic_of_subsingleton _
 
 theorem normal_of_normalizer_normal {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
@@ -927,7 +929,7 @@ noncomputable def directProductOfNormal [Finite G]
   letI P (p : ps) : Sylow p G := default
   haveI (p : ps) : Fintype (P p) := Fintype.ofFinite (P p)
   haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.prop⟩
-  letI (p : ps) : Unique (Sylow p G) := unique_of_normal (P p) (hn (P p))
+  letI (p : ps) : Unique (Sylow p G) := uniqueOfNormal (P p) (hn (P p))
   haveI hcomm : Pairwise fun p₁ p₂ : ps ↦ ∀ x y : G, x ∈ P p₁ → y ∈ P p₂ → Commute x y := by
     intro p₁ p₂ hne
     apply commute_of_normal_of_disjoint _ _ (hn (P p₁)) (hn (P p₂))

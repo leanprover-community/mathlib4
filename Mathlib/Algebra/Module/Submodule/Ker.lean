@@ -24,6 +24,7 @@ This file defines the kernel of a linear map.
   (resp. linear) maps from `M` to `M₂` over the ring homomorphism `σ` (resp. over the ring `R`).
 
 ## Tags
+
 linear algebra, vector space, module
 -/
 
@@ -38,7 +39,6 @@ variable {M : Type*} {M₂ : Type*} {M₃ : Type*}
 variable {V : Type*} {V₂ : Type*}
 
 /-! ### Properties of linear maps -/
-
 
 namespace LinearMap
 
@@ -75,7 +75,7 @@ theorem ker_toAddSubmonoid (f : M →ₛₗ[τ₁₂] M₂) : (ker f).toAddSubmo
 
 theorem le_ker_iff_comp_subtype_eq_zero {N : Submodule R M} {f : M →ₛₗ[τ₁₂] M₂} :
     N ≤ ker f ↔ f ∘ₛₗ N.subtype = 0 := by
-  rw [IsConcreteLE.le_iff, LinearMap.ext_iff, Subtype.forall]; rfl
+  rw [le_iff_mem_imp_mem, LinearMap.ext_iff, Subtype.forall]; rfl
 
 theorem comp_ker_subtype (f : M →ₛₗ[τ₁₂] M₂) : f.comp (ker f).subtype = 0 :=
   LinearMap.ext fun x => mem_ker.1 x.property
@@ -119,7 +119,6 @@ theorem ker_codRestrict (p : Submodule R₂ M₂) (f : M →ₛₗ[τ₁₂] M�
 lemma ker_domRestrict (p : Submodule R M) (f : M →ₛₗ[τ₁₂] M₂) :
     ker (domRestrict f p) = (ker f).comap p.subtype := ker_comp ..
 
-set_option backward.isDefEq.respectTransparency false in
 theorem ker_restrict {p : Submodule R M} {q : Submodule R₂ M₂} {f : M →ₛₗ[τ₁₂] M₂}
     (hf : ∀ x : M, x ∈ p → f x ∈ q) :
     ker (f.restrict hf) = (ker f).comap p.subtype := by
@@ -305,7 +304,6 @@ end RestrictScalars
 end LinearMap
 
 /-! ### Linear equivalences -/
-
 
 namespace LinearEquiv
 

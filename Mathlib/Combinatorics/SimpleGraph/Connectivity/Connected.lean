@@ -9,18 +9,18 @@ public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
 /-!
+# Connectivity of simple graphs
+
 ## Main definitions
 
 * `SimpleGraph.Reachable` for the relation of whether there exists
   a walk between a given pair of vertices
-
 * `SimpleGraph.Preconnected` and `SimpleGraph.Connected` are predicates
   on simple graphs for whether every vertex can be reached from every other,
   and in the latter case, whether the vertex type is nonempty.
 
 * `SimpleGraph.ConnectedComponent` is the type of connected components of
   a given graph.
-
 * `SimpleGraph.IsBridge` for whether an edge is a bridge edge
 
 ## Main statements
@@ -29,6 +29,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Paths
   contained in any cycle.
 
 ## Tags
+
 trails, paths, cycles, bridge edges
 -/
 
@@ -45,7 +46,7 @@ variable (G : SimpleGraph V) (G' : SimpleGraph V') (G'' : SimpleGraph V'')
 
 /-! ## `Reachable` and `Connected` -/
 
-/-- Two vertices are *reachable* if there is a walk between them.
+/-- Two vertices are _reachable_ if there is a walk between them.
 This is equivalent to `Relation.ReflTransGen` of `G.Adj`.
 See `SimpleGraph.reachable_iff_reflTransGen`. -/
 def Reachable (u v : V) : Prop := Nonempty (G.Walk u v)
@@ -119,6 +120,15 @@ theorem reachable_fromEdgeSet_fromRel_eq_reflTransGen {r : V → V → Prop} (sy
     (fromEdgeSet <| Sym2.fromRel sym).Reachable = Relation.ReflTransGen r :=
   reachable_fromEdgeSet_eq_reflTransGen_toRel
 
+theorem reachable_fromRel_eq_reflTransGen {r : V → V → Prop} [Std.Symm r] :
+    (fromRel r).Reachable = Relation.ReflTransGen r := by
+  rw [reachable_eq_reflTransGen, ← Relation.reflTransGen_reflGen,
+    ← Relation.reflTransGen_reflGen (r := r)]
+  congr 1
+  ext a b
+  simp only [Relation.reflGen_iff, fromRel_adj, Std.Symm.iff (r := r) b a]
+  tauto
+
 protected theorem Reachable.map {u v : V} {G : SimpleGraph V} {G' : SimpleGraph V'} (f : G →g G')
     (h : G.Reachable u v) : G'.Reachable (f u) (f v) :=
   h.elim fun p => ⟨p.map f⟩
@@ -167,8 +177,14 @@ lemma Walk.reachable_of_mem_support {u v x y} {w : G.Walk u v} (hx : x ∈ w.sup
 
 variable (G)
 
+instance : IsEquiv V G.Reachable where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
+
+@[deprecated Equivalence.of_isEquiv +typeChanged (since := "2026-09-09")]
 theorem reachable_is_equivalence : Equivalence G.Reachable :=
-  Equivalence.mk (@Reachable.refl _ G) (@Reachable.symm _ G) (@Reachable.trans _ G)
+  .of_isEquiv G.Reachable
 
 /-- Distinct vertices are not reachable in the empty graph. -/
 @[simp]
@@ -228,7 +244,7 @@ lemma not_reachable_of_right_degree_zero {G : SimpleGraph V} {u v : V} [Fintype 
 
 /-- The equivalence relation on vertices given by `SimpleGraph.Reachable`. -/
 @[instance_reducible]
-def reachableSetoid : Setoid V := Setoid.mk _ G.reachable_is_equivalence
+def reachableSetoid : Setoid V := Setoid.mk _ <| .of_isEquiv G.Reachable
 
 /-- A graph is preconnected if every pair of vertices is reachable from one another. -/
 def Preconnected : Prop := ∀ u v : V, G.Reachable u v
@@ -349,11 +365,13 @@ theorem Preconnected.infinite_edgeSet_iff_infinite (h : G.Preconnected) :
   contrapose!
   exact h.finite_edgeSet_iff_finite
 
-/-- A graph is connected if it's preconnected and contains at least one vertex.
+/--
+A graph is connected if it's preconnected and contains at least one vertex.
 This follows the convention observed by mathlib that something is connected iff it has
 exactly one connected component.
 
-There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`. -/
+There is a `CoeFun` instance so that `h u v` can be used instead of `h.Preconnected u v`.
+-/
 @[mk_iff]
 structure Connected : Prop where
   protected preconnected : G.Preconnected
@@ -708,18 +726,24 @@ lemma mem_supp_of_adj_mem_supp {G : SimpleGraph V} (C : G.ConnectedComponent) {u
 
 /--
 Given a connected component `C` of a simple graph `G`, produce the induced graph on `C`.
-The declaration `connected_toSimpleGraph` shows it is connected, and `toSimpleGraph_hom`
+The declaration `connected_toSimpleGraph` shows it is connected, and `toSimpleGraphHom`
 provides the homomorphism back to `G`.
 -/
 def toSimpleGraph {G : SimpleGraph V} (C : G.ConnectedComponent) : SimpleGraph C := G.induce C.supp
 
 /-- Homomorphism from a connected component graph to the original graph. -/
-def toSimpleGraph_hom {G : SimpleGraph V} (C : G.ConnectedComponent) : C.toSimpleGraph →g G where
+def toSimpleGraphHom {G : SimpleGraph V} (C : G.ConnectedComponent) : C.toSimpleGraph →g G where
   toFun u := u.val
   map_rel' := id
 
-lemma toSimpleGraph_hom_apply {G : SimpleGraph V} (C : G.ConnectedComponent) (u : C) :
-    C.toSimpleGraph_hom u = u.val := rfl
+@[deprecated (since := "2026-12-21")]
+alias toSimpleGraph_hom := toSimpleGraphHom
+
+lemma toSimpleGraphHom_apply {G : SimpleGraph V} (C : G.ConnectedComponent) (u : C) :
+    C.toSimpleGraphHom u = u.val := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias toSimpleGraph_hom_apply := toSimpleGraphHom_apply
 
 lemma toSimpleGraph_adj {G : SimpleGraph V} (C : G.ConnectedComponent) {u v : V} (hu : u ∈ C)
     (hv : v ∈ C) : C.toSimpleGraph.Adj ⟨u, hu⟩ ⟨v, hv⟩ ↔ G.Adj u v := by
@@ -848,7 +872,7 @@ lemma Preconnected.exists_adj_of_nontrivial [Nontrivial V] {G : SimpleGraph V} (
 section BridgeEdges
 variable {u v : V} {e : Sym2 V}
 
-/-- An edge of a graph is a *bridge* if without it, its incident vertices
+/-- An edge of a graph is a _bridge_ if without it, its incident vertices
 are not reachable from one another. -/
 def IsBridge (G : SimpleGraph V) (e : Sym2 V) : Prop :=
   Sym2.lift ⟨fun v w ↦ ¬ (G.deleteEdges {e}).Reachable v w, by simp [reachable_comm]⟩ e
@@ -865,7 +889,7 @@ theorem IsBridge.reachable_iff_adj (h : G.IsBridge s(u, v)) : G.Reachable u v �
   grind [edgeSet_strict_mono this, edgeSet_deleteEdges]
 
 lemma IsBridge.nontrivial {e : Sym2 V} (he : G.IsBridge e) : Nontrivial V := by
-  cases e with | h u v; exact ⟨u, v, by rintro rfl; simp [IsBridge] at he⟩
+  cases e with | mk u v => exact ⟨u, v, by rintro rfl; simp [IsBridge] at he⟩
 
 theorem reachable_deleteEdges_iff_exists_walk {v w v' w' : V} :
     (G.deleteEdges {s(v, w)}).Reachable v' w' ↔ ∃ p : G.Walk v' w', s(v, w) ∉ p.edges := by
@@ -976,14 +1000,12 @@ alias Connected.connected_delete_edge_of_not_isBridge :=
 theorem IsBridge.anti {G' : SimpleGraph V} {e : Sym2 V} (hG : G ≤ G') (h : G'.IsBridge e) :
     G.IsBridge e := by obtain ⟨a, b⟩ := e; rw [isBridge_iff] at ⊢ h; grw [hG]; assumption
 
-@[deprecated (since := "2026-05-16")] alias IsBridge.anti_of_mem_edgeSet := IsBridge.anti
-
 @[simp] lemma isBridge_sup_edge : (G ⊔ edge u v).IsBridge s(u, v) ↔ G.IsBridge s(u, v) := by
   simp [isBridge_iff, deleteEdges_sup]
 
 @[simp] lemma isBridge_deleteEdges_singleton {e : Sym2 V} :
     (G.deleteEdges {e}).IsBridge e ↔ G.IsBridge e := by
-  induction e with | h u v; simp [isBridge_iff]
+  induction e with | mk u v => simp [isBridge_iff]
 
 @[deprecated "Use `isBridge_sup_edge` and `IsBridge.of_not_reachable`" (since := "2026-06-04")]
 theorem IsBridge.sup_edge_of_not_reachable {u v : V} (h : ¬G.Reachable u v) :
@@ -1051,8 +1073,9 @@ lemma IsTrail.notMem_support_of_subsingleton_neighborSet (hw : w.IsTrail) (hxu :
     (hxv : x ≠ v) (hx : (G.neighborSet x).Subsingleton) : x ∉ w.support := by
   rintro hxw
   obtain ⟨y, -, hxy⟩ := adj_of_mem_walk_support w (by rintro ⟨⟩; simp_all) hxw
-  refine hw.notMem_support_of_not_reachable (x := y) ?_ ?_ hxw <;>
-  · rintro ⟨p⟩
+  refine hw.notMem_support_of_not_reachable (x := y) ?_ ?_ hxw
+  all_goals
+    rintro ⟨p⟩
     obtain ⟨hx₂, -, hy₂⟩ : G.Adj x p.penultimate ∧ _ ∧ ¬p.penultimate = y := by
       simpa using p.reverse.adj_snd (not_nil_of_ne ‹_›)
     exact hy₂ <| hx hx₂ hxy

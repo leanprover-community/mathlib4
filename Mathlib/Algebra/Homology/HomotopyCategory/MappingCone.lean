@@ -14,10 +14,11 @@ public import Mathlib.Tactic.Linarith
 In this file, we study the homotopy cofiber `HomologicalComplex.homotopyCofiber`
 of a morphism `φ : F ⟶ G` of cochain complexes indexed by `ℤ`. In this case,
 we redefine it as `CochainComplex.mappingCone φ`. The API involves definitions
-- `mappingCone.inl φ : Cochain F (mappingCone φ) (-1)`,
-- `mappingCone.inr φ : G ⟶ mappingCone φ`,
-- `mappingCone.fst φ : Cocycle (mappingCone φ) F 1` and
-- `mappingCone.snd φ : Cochain (mappingCone φ) G 0`.
+
+* `mappingCone.inl φ : Cochain F (mappingCone φ) (-1)`,
+* `mappingCone.inr φ : G ⟶ mappingCone φ`,
+* `mappingCone.fst φ : Cocycle (mappingCone φ) F 1` and
+* `mappingCone.snd φ : Cochain (mappingCone φ) G 0`.
 -/
 
 @[expose] public section
@@ -158,7 +159,7 @@ lemma inr_fst_assoc {K : CochainComplex C ℤ} {d e f : ℤ} (γ : Cochain F K d
 
 @[simp]
 lemma inr_snd_assoc {K : CochainComplex C ℤ} {d e : ℤ} (γ : Cochain G K d) (he : 0 + d = e) :
-    (Cochain.ofHom (inr φ)).comp ((snd φ).comp γ he) (by simp only [← he, zero_add]) = γ := by
+    (Cochain.ofHom (inr φ)).comp ((snd φ).comp γ he) (by simp [← he]) = γ := by
   obtain rfl : d = e := by lia
   rw [← Cochain.comp_assoc_of_first_is_zero_cochain, inr_snd, Cochain.id_comp]
 
@@ -494,7 +495,7 @@ noncomputable def lift :
 @[simp]
 lemma ofHom_lift :
     Cochain.ofHom (lift φ α β eq) = liftCochain φ α β (zero_add 1) := by
-  simp only [lift, Cocycle.cochain_ofHom_homOf_eq_coe, liftCocycle_coe]
+  simp [lift]
 
 @[reassoc (attr := simp)]
 lemma lift_f_fst_v (p q : ℤ) (hpq : p + 1 = q) :
@@ -564,7 +565,6 @@ lemma lift_desc_f {K L : CochainComplex C ℤ} (α : Cocycle K F 1) (β : Cochai
   simp only [lift, desc, Cocycle.homOf_f, liftCocycle_coe, descCocycle_coe, Cocycle.ofHom_coe,
     liftCochain_v_descCochain_v φ α.val β α' (Cochain.ofHom β') (zero_add 1) (neg_add_cancel 1) 0
     (add_zero 0) n n n (add_zero n) (add_zero n) n' hnn', Cochain.ofHom_v]
-
 
 section
 

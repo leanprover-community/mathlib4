@@ -18,7 +18,6 @@ import Mathlib.Algebra.Order.Group.Unbundled.Int
 
 public section
 
-
 variable {R : Type*} [DivisionRing R] [CharZero R] {p : R}
 
 namespace AddSubgroup

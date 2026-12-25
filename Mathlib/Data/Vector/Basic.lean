@@ -6,16 +6,13 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
-public import Mathlib.Control.Applicative
 public import Mathlib.Control.Traversable.Basic
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Vector.Defs
 
 import Batteries.Data.Fin.Lemmas
+import Mathlib.Control.Applicative
 import Mathlib.Data.List.Nodup
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Additional theorems and definitions about the `Vector` type
@@ -74,7 +71,6 @@ theorem toList_ofFn : ∀ {n} (f : Fin n → α), toList (ofFn f) = List.ofFn f
 theorem mk_toList : ∀ (v : Vector α n) (h), (⟨toList v, h⟩ : Vector α n) = v
   | ⟨_, _⟩, _ => rfl
 
-
 @[simp] theorem length_val (v : Vector α n) : v.val.length = n := v.property
 
 @[simp]
@@ -110,7 +106,7 @@ theorem tail_map {β : Type*} (v : Vector α (n + 1)) (f : α → β) :
 @[simp]
 theorem getElem_map {β : Type*} (v : Vector α n) (f : α → β) {i : ℕ} (hi : i < n) :
     (v.map f)[i] = f v[i] := by
-  simp only [getElem_def, toList_map, List.getElem_map]
+  simp [getElem_def]
 
 @[simp]
 theorem toList_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector α n)
@@ -121,7 +117,7 @@ theorem toList_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector 
 theorem getElem_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector α n)
     (hp : ∀ x ∈ v.toList, p x) {i : ℕ} (hi : i < n) :
     (v.pmap f hp)[i] = f v[i] (hp _ (by simp [getElem_def, List.getElem_mem])) := by
-  simp only [getElem_def, toList_pmap, List.getElem_pmap]
+  simp [getElem_def]
 
 theorem get_eq_get_toList (v : Vector α n) (i : Fin n) :
     v.get i = v.toList.get (Fin.cast v.toList_length.symm i) :=
@@ -205,7 +201,7 @@ retrieved via `toList`, is equal to the list of that single element. -/
 @[simp]
 theorem toList_singleton (v : Vector α 1) : v.toList = [v.head] := by
   rw [← v.cons_head_tail]
-  simp only [toList_cons, toList_nil, head_cons, singleton_tail]
+  simp
 
 @[simp]
 theorem empty_toList_eq_ff (v : Vector α (n + 1)) : v.toList.isEmpty = false :=
@@ -218,7 +214,7 @@ theorem not_empty_toList (v : Vector α (n + 1)) : ¬v.toList.isEmpty := by
 /-- Mapping under `id` does not change a vector. -/
 @[simp]
 theorem map_id {n : ℕ} (v : Vector α n) : Vector.map id v = v :=
-  Vector.eq _ _ (by simp only [List.map_id, Vector.toList_map])
+  Vector.eq _ _ (by simp [List.map_id])
 
 theorem nodup_iff_injective_get {v : Vector α n} : v.toList.Nodup ↔ Function.Injective v.get := by
   obtain ⟨l, rfl⟩ := v
@@ -326,7 +322,7 @@ and the mapped `f b x : β` as the last value.
 @[simp]
 theorem scanl_singleton (v : Vector α 1) : scanl f b v = b ::ᵥ f b v.head ::ᵥ nil := by
   rw [← cons_head_tail v]
-  simp only [scanl_cons, scanl_nil, head_cons, singleton_tail]
+  simp
 
 /-- The first element of `scanl` of a vector `v : Vector α n`,
 retrieved via `head`, is the starting value `b : β`.
@@ -334,8 +330,8 @@ retrieved via `head`, is the starting value `b : β`.
 @[simp]
 theorem scanl_head : (scanl f b v).head = b := by
   cases n
-  · have : v = nil := by simp only [eq_iff_true_of_subsingleton]
-    simp only [this, scanl_nil, head_cons]
+  · have : v = nil := by simp [eq_iff_true_of_subsingleton]
+    simp [this]
   · rw [← cons_head_tail v]
     simp [← get_zero, get_eq_get_toList]
 
@@ -361,7 +357,7 @@ theorem scanl_get (i : Fin n) :
     refine Fin.cases ?_ ?_ i
     · simp
     · intro i'
-      simp only [hn, Fin.castSucc_succ, get_cons_succ]
+      simp [hn]
 
 end Scan
 
@@ -597,7 +593,7 @@ theorem get_set_eq_if {v : Vector α n} {i j : Fin n} (a : α) :
 theorem prod_set [Monoid α] (v : Vector α n) (i : Fin n) (a : α) :
     (v.set i a).toList.prod = (v.take i).toList.prod * a * (v.drop (i + 1)).toList.prod := by
   refine (List.prod_set v.toList i a).trans ?_
-  simp_all
+  simp
 
 /-- Variant of `List.Vector.prod_set` that multiplies by the inverse of the replaced element -/
 @[to_additive
@@ -737,8 +733,8 @@ theorem get_map₂ (v₁ : Vector α n) (v₂ : Vector β n) (f : α → β → 
   | cons ih =>
     rw [map₂_cons]
     cases i using Fin.cases
-    · simp only [get_zero, head_cons]
-    · simp only [get_cons_succ, ih]
+    · simp
+    · simp [ih]
 
 @[simp]
 theorem mapAccumr_cons {f : α → σ → σ × β} :

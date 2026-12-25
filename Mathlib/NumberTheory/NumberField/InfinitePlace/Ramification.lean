@@ -80,7 +80,7 @@ lemma IsComplex.of_comap (f : k →+* K) {w : InfinitePlace K} (hf : IsComplex (
   exact (IsReal.comap f).mt hf
 
 lemma isReal_comap_iff (f : k ≃+* K) {w : InfinitePlace K} :
-    IsReal (w.comap (f : k →+* K)) ↔ IsReal w := by
+    IsReal (w.comap f.toRingHom) ↔ IsReal w := by
   rw [← mk_embedding w, comap_mk, isReal_mk_iff, isReal_mk_iff, ComplexEmbedding.isReal_comp_iff]
 
 lemma comap_surjective [Algebra k K] [Algebra.IsAlgebraic k K] :
@@ -112,17 +112,17 @@ variable {k K}
 /-- The action of the Galois group on infinite places. -/
 @[simps! smul_coe_apply]
 instance : MulAction Gal(K/k) (InfinitePlace K) where
-  smul := fun σ w ↦ w.comap σ.symm
+  smul := fun σ w ↦ w.comap σ.symm.toRingHom
   one_smul := fun _ ↦ rfl
   mul_smul := fun _ _ _ ↦ rfl
 
-lemma smul_eq_comap : σ • w = w.comap σ.symm := rfl
+lemma smul_eq_comap : σ • w = w.comap σ.symm.toRingHom := rfl
 
 @[simp] lemma smul_apply (x) : (σ • w) x = w (σ.symm x) := rfl
 
-@[simp] lemma smul_mk (φ : K →+* ℂ) : σ • mk φ = mk (φ.comp σ.symm) := rfl
+@[simp] lemma smul_mk (φ : K →+* ℂ) : σ • mk φ = mk (φ.comp σ.symm.toRingHom) := rfl
 
-lemma comap_smul {f : F →+* K} : (σ • w).comap f = w.comap (RingHom.comp σ.symm f) := rfl
+lemma comap_smul {f : F →+* K} : (σ • w).comap f = w.comap (σ.symm.toRingHom.comp f) := rfl
 
 variable {σ w}
 
@@ -133,7 +133,7 @@ lemma isComplex_smul_iff : IsComplex (σ • w) ↔ IsComplex w := by
 
 lemma ComplexEmbedding.exists_comp_symm_eq_of_comp_eq [IsGalois k K] (φ ψ : K →+* ℂ)
     (h : φ.comp (algebraMap k K) = ψ.comp (algebraMap k K)) :
-    ∃ σ : Gal(K/k), φ.comp σ.symm = ψ :=
+    ∃ σ : Gal(K/k), φ.comp σ.symm.toRingHom = ψ :=
   NumberField.ComplexEmbedding.exists_comp_symm_eq_of_comp_eq φ ψ h
 
 lemma exists_smul_eq_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
@@ -150,6 +150,16 @@ lemma exists_smul_eq_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
     use σ
     rw [← mk_embedding w, ← mk_embedding w', smul_mk, mk_eq_iff]
     exact Or.inr hσ
+
+lemma isReal_iff_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
+    (h : w.comap (algebraMap k K) = w'.comap (algebraMap k K)) : w.IsReal ↔ w'.IsReal := by
+  obtain ⟨σ, rfl⟩ := exists_smul_eq_of_comap_eq h
+  exact isReal_smul_iff.symm
+
+lemma isComplex_iff_of_comap_eq [IsGalois k K] {w w' : InfinitePlace K}
+    (h : w.comap (algebraMap k K) = w'.comap (algebraMap k K)) : w.IsComplex ↔ w'.IsComplex := by
+  obtain ⟨σ, rfl⟩ := exists_smul_eq_of_comap_eq h
+  exact isComplex_smul_iff.symm
 
 lemma mem_orbit_iff [IsGalois k K] {w w' : InfinitePlace K} :
     w' ∈ MulAction.orbit Gal(K/k) w ↔ w.comap (algebraMap k K) = w'.comap (algebraMap k K) := by
@@ -205,7 +215,7 @@ lemma isUnramified_iff_mult_le :
 variable [Algebra k F]
 
 lemma IsUnramified.comap_algHom {w : InfinitePlace F} (h : IsUnramified k w) (f : K →ₐ[k] F) :
-    IsUnramified k (w.comap (f : K →+* F)) := by
+    IsUnramified k (w.comap f.toRingHom) := by
   rw [InfinitePlace.isUnramified_iff_mult_le, ← InfinitePlace.comap_comp, f.comp_algebraMap, h.eq]
   exact InfinitePlace.mult_comap_le _ _
 
@@ -351,7 +361,7 @@ lemma mem_stabilizer_mk_iff (φ : K →+* ℂ) (σ : Gal(K/k)) :
   congrm AlgEquiv.symm $(AlgEquiv.ext (g := AlgEquiv.refl) fun x ↦ φ.injective congr($H x))
 
 lemma IsUnramified.stabilizer_eq_bot (h : IsUnramified k w) : Stab w = ⊥ := by
-  rw [eq_bot_iff, ← mk_embedding w, IsConcreteLE.le_iff]
+  rw [eq_bot_iff, ← mk_embedding w, le_iff_mem_imp_mem]
   simp only [mem_stabilizer_mk_iff, Subgroup.mem_bot, forall_eq_or_imp, true_and]
   exact fun σ hσ ↦ hσ.isUnramified_mk_iff.mp ((mk_embedding w).symm ▸ h)
 
@@ -383,7 +393,7 @@ variable {k w}
 
 lemma isUnramified_iff_stabilizer_eq_bot [IsGalois k K] : IsUnramified k w ↔ Stab w = ⊥ := by
   rw [← mk_embedding w, isUnramified_mk_iff_forall_isConj]
-  simp only [eq_bot_iff, IsConcreteLE.le_iff, mem_stabilizer_mk_iff,
+  simp only [eq_bot_iff, le_iff_mem_imp_mem, mem_stabilizer_mk_iff,
     Subgroup.mem_bot, forall_eq_or_imp, true_and]
 
 lemma isUnramified_iff_card_stabilizer_eq_one [IsGalois k K] :
@@ -436,7 +446,7 @@ lemma even_finrank_of_not_isUnramified [IsGalois k K]
 lemma isUnramified_smul_iff :
     IsUnramified k (σ • w) ↔ IsUnramified k w := by
   rw [isUnramified_iff, isUnramified_iff, isReal_smul_iff, comap_smul,
-    ← AlgEquiv.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
+    ← AlgEquiv.toRingHom_toAlgHom, AlgHom.comp_algebraMap]
 
 variable (K) in
 /-- An infinite place of the base field is unramified in a field extension if every

@@ -26,19 +26,18 @@ Note that for principal ideal domains, one should use
 `[IsDomain R] [IsPrincipalIdealRing R]`. There is no explicit definition of a PID.
 Theorems about PID's are in the `PrincipalIdealRing` namespace.
 
-- `IsBezout`: the predicate saying that every finitely generated left ideal is principal.
-- `generator`: a generator of a principal ideal (or more generally submodule)
-- `to_uniqueFactorizationMonoid`: a PID is a unique factorization domain
+* `IsBezout`: the predicate saying that every finitely generated left ideal is principal.
+* `generator`: a generator of a principal ideal (or more generally submodule)
+* `to_uniqueFactorizationMonoid`: a PID is a unique factorization domain
 
 ## Main results
 
-- `Ideal.IsPrime.to_maximal_ideal`: a non-zero prime ideal in a PID is maximal.
-- `EuclideanDomain.instIsPrincipalIdealRing`: a Euclidean domain is a PID.
-- `IsBezout.nonemptyGCDMonoid`: Every Bézout domain is a GCD domain.
+* `Ideal.IsPrime.to_maximal_ideal`: a non-zero prime ideal in a PID is maximal.
+* `EuclideanDomain.instIsPrincipalIdealRing`: a Euclidean domain is a PID.
+* `IsBezout.nonemptyGCDMonoid`: Every Bézout domain is a GCD domain.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -92,7 +91,7 @@ theorem _root_.Ideal.span_singleton_generator (I : Ideal R) [I.IsPrincipal] :
 
 @[simp]
 theorem generator_mem (S : Submodule R M) [S.IsPrincipal] : generator S ∈ S := by
-  have : generator S ∈ span R {generator S} := subset_span (mem_singleton _)
+  have : generator S ∈ span R {generator S} := subset_span (mem_singleton_self _)
   convert this
   exact span_singleton_generator S |>.symm
 
@@ -108,7 +107,7 @@ theorem generator_bot : generator (⊥ : Submodule R M) = 0 :=
   (eq_bot_iff_generator_eq_zero ⊥).mp rfl
 
 protected lemma fg {S : Submodule R M} (h : S.IsPrincipal) : S.FG :=
-  ⟨{h.generator}, by simp only [Finset.coe_singleton, span_singleton_generator]⟩
+  ⟨{h.generator}, by simp [span_singleton_generator]⟩
 
 -- See note [lower instance priority]
 instance (priority := 100) _root_.PrincipalIdealRing.isNoetherianRing [IsPrincipalIdealRing R] :
@@ -132,7 +131,7 @@ theorem associated_generator_span_self [IsDomain R] (r : R) :
   exact Ideal.span_singleton_generator _
 
 theorem mem_iff_generator_dvd (S : Ideal R) [S.IsPrincipal] {x : R} : x ∈ S ↔ generator S ∣ x :=
-  (mem_iff_eq_smul_generator S).trans (exists_congr fun a => by simp only [mul_comm, smul_eq_mul])
+  (mem_iff_eq_smul_generator S).trans (exists_congr fun a => by simp [mul_comm])
 
 theorem prime_generator_of_isPrime (S : Ideal R) [S.IsPrincipal] [is_prime : S.IsPrime]
     (ne_bot : S ≠ ⊥) : Prime (generator S) :=
@@ -175,9 +174,11 @@ instance span_pair_isPrincipal [IsBezout R] (x y : R) : (Ideal.span {x, y}).IsPr
 
 variable (x y : R) [(Ideal.span {x, y}).IsPrincipal]
 
-/-- A choice of gcd of two elements in a Bézout domain.
+/--
+A choice of gcd of two elements in a Bézout domain.
 
-Note that the choice is usually not unique. -/
+Note that the choice is usually not unique.
+-/
 noncomputable def gcd : R := Submodule.IsPrincipal.generator (Ideal.span {x, y})
 
 theorem span_gcd : Ideal.span {gcd x y} = Ideal.span {x, y} :=
@@ -378,7 +379,7 @@ section Surjective
 open Submodule
 
 variable {S N F : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Semiring S]
-variable [Module R M] [Module R N] [FunLike F R S] [RingHomClass F R S]
+variable [Module R M] [Module R N]
 
 theorem Submodule.IsPrincipal.map (f : M →ₗ[R] N) {S : Submodule R M}
     (hI : IsPrincipal S) : IsPrincipal (map f S) :=
@@ -390,21 +391,22 @@ theorem Submodule.IsPrincipal.of_comap (f : M →ₗ[R] N) (hf : Function.Surjec
   rw [← Submodule.map_comap_eq_of_surjective hf S]
   exact hI.map f
 
-theorem Submodule.IsPrincipal.map_ringHom (f : F) {I : Ideal R}
-    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) :=
-  ⟨⟨f (IsPrincipal.generator I), by
-      rw [Ideal.submodule_span_eq, ← Set.image_singleton, ← Ideal.map_span,
-      Ideal.span_singleton_generator]⟩⟩
+theorem Submodule.IsPrincipal.map_ringHom (f : R →+* S) {I : Ideal R}
+    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) := by
+  use f (IsPrincipal.generator I)
+  rw [Ideal.submodule_span_eq, ← Set.image_singleton, ← Ideal.map_span,
+    Ideal.span_singleton_generator]
 
-theorem Ideal.IsPrincipal.of_comap (f : F) (hf : Function.Surjective f) (I : Ideal S)
+theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) (I : Ideal S)
     [hI : IsPrincipal (I.comap f)] : IsPrincipal I := by
   rw [← map_comap_of_surjective f hf I]
   exact hI.map_ringHom f
 
 /-- The surjective image of a principal ideal ring is again a principal ideal ring. -/
-theorem IsPrincipalIdealRing.of_surjective [IsPrincipalIdealRing R] (f : F)
+theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F R S]
+    [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
-  ⟨fun I => Ideal.IsPrincipal.of_comap f hf I⟩
+  ⟨fun I => Ideal.IsPrincipal.of_comap (.ofClass f) hf I⟩
 
 theorem isPrincipalIdealRing_prod_iff :
     IsPrincipalIdealRing (R × S) ↔ IsPrincipalIdealRing R ∧ IsPrincipalIdealRing S where
@@ -521,13 +523,15 @@ variable {R}
 theorem nonPrincipals_eq_empty_iff : nonPrincipals R = ∅ ↔ IsPrincipalIdealRing R := by
   simp [Set.eq_empty_iff_forall_notMem, isPrincipalIdealRing_iff]
 
-/-- Any chain in the set of non-principal ideals has an upper bound which is non-principal.
+/--
+Any chain in the set of non-principal ideals has an upper bound which is non-principal.
 (Namely, the union of the chain is such an upper bound.)
 
 If you want the existence of a maximal non-principal ideal see
-`Ideal.exists_maximal_not_isPrincipal`. -/
+`Ideal.exists_maximal_not_isPrincipal`.
+-/
 theorem nonPrincipals_zorn (hR : ¬IsPrincipalIdealRing R) (c : Set (Ideal R))
-    (hs : c ⊆ nonPrincipals R) (hchain : IsChain (· ≤ ·) c) :
+    (hs : c ⊆ nonPrincipals R) (hchain : IsLEChain c) :
     ∃ I ∈ nonPrincipals R, ∀ J ∈ c, J ≤ I := by
   by_cases H : c.Nonempty
   · obtain ⟨K, hKmem⟩ := Set.nonempty_def.1 H

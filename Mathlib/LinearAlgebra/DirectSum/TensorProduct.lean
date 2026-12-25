@@ -138,7 +138,7 @@ theorem directSumRight_tmul_lof (x : M₁') (i : ι₂) (y : M₂ i) :
     directSumRight R S M₁' M₂ (x ⊗ₜ[R] DirectSum.lof R _ _ i y) =
     DirectSum.lof S _ _ i (x ⊗ₜ[R] y) := by
   #adaptation_note /-- Before 2026-10-22, this proof used to be:
-  ```lean4
+  ```lean
   simpa [directSumRight] using! lequivCongrLeft_lof S (by simp) _ _ rfl
   ```
   -/

@@ -24,6 +24,7 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 
 In several cases, there is no information in the data about the parameter and the Bayes risk takes
 its maximal value.
+
 * `bayesRisk_const`: if the data generating kernel is constant, then the Bayes risk is equal to
   `⨅ y, ∫⁻ θ, ℓ θ y ∂π`.
 * `bayesRisk_of_subsingleton`: if the observation space is a subsingleton, then the Bayes risk is
@@ -208,7 +209,7 @@ lemma bayesRisk_eq_iInf_measure_of_subsingleton :
   let e : {κ : Kernel 𝓧 𝓨 // IsMarkovKernel κ} ≃ {μ : Measure 𝓨 // IsProbabilityMeasure μ} :=
     { toFun κ := ⟨κ.val x, κ.property.isProbabilityMeasure x⟩
       invFun μ := ⟨Kernel.const 𝓧 μ, ⟨fun _ ↦ μ.property⟩⟩
-      left_inv κ := by ext y; simp only [Kernel.const_apply, Subsingleton.elim x y]
+      left_inv κ := by ext y; simp [Subsingleton.elim x y]
       right_inv μ := by simp }
   rw [← Equiv.iInf_comp e.symm]
   rfl

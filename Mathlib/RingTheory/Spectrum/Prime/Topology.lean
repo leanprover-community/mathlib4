@@ -25,7 +25,7 @@ whereas we denote subsets of prime spectra with `t`, `t'`, etc...
 
 ## Inspiration/contributors
 
-The contents of this file draw inspiration from <https://github.com/ramonfmir/lean-scheme>
+The contents of this file draw inspiration from {url}`https://github.com/ramonfmir/lean-scheme`
 which has contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau,
 and Chris Hughes (on an earlier repository).
 
@@ -33,13 +33,11 @@ and Chris Hughes (on an earlier repository).
 
 * `PrimeSpectrum.zariskiTopology`: the Zariski topology on the prime spectrum, whose closed sets
   are zero loci (`zeroLocus`).
-
 * `PrimeSpectrum.basicOpen`: the complement of the zero locus of a single element.
   The `basicOpen`s form a topological basis of the Zariski topology:
   `PrimeSpectrum.isTopologicalBasis_basic_opens`.
 
 * `PrimeSpectrum.comap`: the continuous map between prime spectra induced by a ring homomorphism.
-
 * `IsLocalRing.closedPoint`: the maximal ideal of a local ring is the unique closed point in its
   prime spectrum.
 
@@ -48,36 +46,26 @@ and Chris Hughes (on an earlier repository).
 * `PrimeSpectrum.instSpectralSpace`: every prime spectrum is a spectral space, i.e. it is
   quasi-compact, sober (in particular T0), quasi-separated, and its compact open subsets form
   a topological basis.
-
 * `PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero`: the prime spectrum of a
   commutative semiring is discrete iff it is finite and the semiring has zero Krull dimension
   or is trivial.
-
 * `PrimeSpectrum.localization_comap_range`, `PrimeSpectrum.localization_comap_isEmbedding`:
   localization at a submonoid of a commutative semiring induces an embedding between the prime
   spectra, with range consisting of prime ideals disjoint from the submonoid.
-
 * `PrimeSpectrum.localization_away_comap_range`: for localization away from an element, the
   range of the embedding is the `basicOpen` associated to the element.
-
 * `PrimeSpectrum.comap_isEmbedding_of_surjective`: a surjective ring homomorphism between
   commutative semirings induces an embedding between the prime spectra.
-
 * `PrimeSpectrum.isClosedEmbedding_comap_of_surjective`: a surjective ring homomorphism between
   commutative rings induces a closed embedding between the prime spectra.
-
 * `PrimeSpectrum.primeSpectrumProdHomeo`: the prime spectrum of a product semiring is homeomorphic
   to the disjoint union of the prime spectra.
-
 * `PrimeSpectrum.stableUnderSpecialization_range_iff`: the range of `PrimeSpectrum.comap _` is
   closed iff it is stable under specialization.
-
 * `PrimeSpectrum.denseRange_comap_iff_minimalPrimes`,
   `PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical`: the range of `comap f` is dense
   iff it contains all minimal primes, iff the kernel of `f` is contained in the nilradical.
-
 * `PrimeSpectrum.isClosedMap_comap_of_isIntegral`: `comap f` is a closed map if `f` is integral.
-
 * `PrimeSpectrum.isIntegral_of_isClosedMap_comap_mapRingHom`: `f : R →+* S` is integral if
   `comap (Polynomial.mapRingHom f : R[X] →+* S[X])` is a closed map.
 
@@ -86,17 +74,12 @@ In the prime spectrum of a commutative semiring:
 * `PrimeSpectrum.isClosed_iff_zeroLocus_radical_ideal`, `PrimeSpectrum.isRadical_vanishingIdeal`,
   `PrimeSpectrum.zeroLocus_eq_iff`, `PrimeSpectrum.vanishingIdeal_anti_mono_iff`:
   closed subsets correspond to radical ideals.
-
 * `PrimeSpectrum.isClosed_singleton_iff_isMaximal`: closed points correspond to maximal ideals.
-
 * `PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime`: irreducible closed subsets correspond
   to prime ideals.
-
 * `minimalPrimes.equivIrreducibleComponents`: irreducible components correspond to minimal primes.
-
 * `PrimeSpectrum.mulZeroAddOneEquivClopens`: clopen subsets correspond to pairs of elements
   that add up to 1 and multiply to 0 in the semiring.
-
 * `PrimeSpectrum.isIdempotentElemEquivClopens`: (if the semiring is a ring) clopen subsets
   correspond to idempotents in the ring.
 -/
@@ -244,7 +227,7 @@ theorem isIrreducible_zeroLocus_iff_of_radical (I : Ideal R) (hI : I.IsRadical) 
         refine fun h x y h' => h _ _ ?_
         rw [← hI.radical_le_iff] at h' ⊢
         simpa only [Ideal.radical_inf, Ideal.radical_mul] using h'
-      · simp_rw [or_iff_not_imp_left, IsConcreteLE.not_le_iff_exists]
+      · simp_rw [or_iff_not_imp_left, not_le_iff_exists_mem_notMem]
         rintro h s t h' ⟨x, hx, hx'⟩ y hy
         exact h (h' ⟨Ideal.mul_mem_right _ _ hx, Ideal.mul_mem_left _ _ hy⟩) hx'
 
@@ -394,8 +377,8 @@ end Comap
 
 /-- Homeomorphism between prime spectra induced by an isomorphism of semirings. -/
 def homeomorphOfRingEquiv (e : R ≃+* S) : PrimeSpectrum R ≃ₜ PrimeSpectrum S where
-  toFun := comap (e.symm : S →+* R)
-  invFun := comap (e : R →+* S)
+  toFun := comap e.symm.toRingHom
+  invFun := comap e.toRingHom
   left_inv _ := (comap_comp_apply ..).symm.trans (by simp)
   right_inv _ := (comap_comp_apply ..).symm.trans (by simp)
 
@@ -407,7 +390,6 @@ end CommSemiring
 section SpecOfSurjective
 
 /-! The comap of a surjective ring homomorphism is a closed embedding between the prime spectra. -/
-
 
 open Function RingHom
 
@@ -618,7 +600,7 @@ lemma iSup_basicOpen_eq_top_iff {ι : Type*} {f : ι → R} :
   simp only [PrimeSpectrum.basicOpen_eq_zeroLocus_compl, Opens.coe_top, ← Set.compl_iInter,
     ← PrimeSpectrum.zeroLocus_iUnion]
   rw [← PrimeSpectrum.zeroLocus_empty_iff_eq_top, compl_involutive.eq_iff]
-  simp only [Set.iUnion_singleton_eq_range, Set.compl_univ, PrimeSpectrum.zeroLocus_span]
+  simp
 
 lemma iSup_basicOpen_eq_top_iff' {s : Set R} :
     (⨆ i ∈ s, PrimeSpectrum.basicOpen i) = ⊤ ↔ Ideal.span s = ⊤ := by
@@ -630,7 +612,7 @@ theorem isLocalization_away_iff_atPrime_of_basicOpen_eq_singleton [Algebra R S]
     IsLocalization.Away f S ↔ IsLocalization.AtPrime S p.asIdeal :=
   have : IsLocalization.AtPrime (Localization.Away f) p.asIdeal := by
     refine .of_le_of_exists_dvd (.powers f) _
-      (Submonoid.powers_le.mpr <| by apply h ▸ Set.mem_singleton p) fun r hr ↦ ?_
+      (Submonoid.powers_le.mpr <| by apply h ▸ Set.mem_singleton_self p) fun r hr ↦ ?_
     contrapose! hr
     simp_rw [← Ideal.mem_span_singleton] at hr
     have ⟨q, prime, le, disj⟩ := Ideal.exists_le_prime_disjoint (Ideal.span {r})
@@ -1016,7 +998,7 @@ lemma basicOpen_eq_zeroLocus_of_mul_add (e f : R) (mul : e * f = 0) (add : e + f
 
 lemma zeroLocus_eq_basicOpen_of_mul_add (e f : R) (mul : e * f = 0) (add : e + f = 1) :
     zeroLocus {e} = basicOpen f := by
-  rw [basicOpen_eq_zeroLocus_of_mul_add f e] <;> simp only [mul, add, mul_comm, add_comm]
+  rw [basicOpen_eq_zeroLocus_of_mul_add f e] <;> simp [mul, add, mul_comm, add_comm]
 
 lemma isClopen_basicOpen_of_mul_add (e f : R) (mul : e * f = 0) (add : e + f = 1) :
     IsClopen (basicOpen e : Set (PrimeSpectrum R)) :=
@@ -1087,7 +1069,7 @@ lemma isClopen_iff_mul_add {s : Set (PrimeSpectrum R)} :
     IsClopen s ↔ ∃ e f : R, e * f = 0 ∧ e + f = 1 ∧ s = basicOpen e := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · have ⟨e, f, h⟩ := exists_mul_eq_zero_add_eq_one_basicOpen_eq_of_isClopen h
-    exact ⟨e, f, by simp only [h, and_self]⟩
+    exact ⟨e, f, by simp [h]⟩
   rintro ⟨e, f, mul, add, rfl⟩
   exact isClopen_basicOpen_of_mul_add e f mul add
 

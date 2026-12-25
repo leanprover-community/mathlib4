@@ -13,8 +13,8 @@ public import Mathlib.MeasureTheory.Measure.AEMeasurable
 In this file we define classes `MeasurableMul` etc. and prove dot-style lemmas
 (`Measurable.mul`, `AEMeasurable.mul` etc). For binary operations we define two typeclasses:
 
-- `MeasurableMul` says that both left and right multiplication are measurable;
-- `MeasurableMul₂` says that `fun p : α × α => p.1 * p.2` is measurable,
+* `MeasurableMul` says that both left and right multiplication are measurable;
+* `MeasurableMul₂` says that `fun p : α × α => p.1 * p.2` is measurable,
 
 and similarly for other binary operations. The reason for introducing these classes is that in case
 of topological space `α` equipped with the Borel `σ`-algebra, instances for `MeasurableMul₂`
@@ -55,7 +55,6 @@ variable {α : Type*}
 /-!
 ### Binary operations: `(· + ·)`, `(· * ·)`, `(· - ·)`, `(· / ·)`
 -/
-
 
 /-- We say that a type has `MeasurableAdd` if `(c + ·)` and `(· + c)` are measurable functions.
 For a typeclass assuming measurability of `uncurry (· + ·)` see `MeasurableAdd₂`. -/
@@ -169,7 +168,7 @@ instance Monoid.measurablePow (M : Type*) [Monoid M] [MeasurableSpace M] [Measur
     MeasurablePow M ℕ :=
   ⟨measurable_from_prod_countable_left fun n => by
       induction n with
-      | zero => simp only [pow_zero, ← Pi.one_def, measurable_one]
+      | zero => simp [← Pi.one_def, measurable_one]
       | succ n ih =>
         simp only [pow_succ]
         exact ih.mul measurable_id⟩
@@ -576,7 +575,7 @@ instance AddMonoid.measurableSMul_nat₂ (M : Type*) [AddMonoid M] [MeasurableSp
     suffices Measurable fun p : M × ℕ => p.2 • p.1 by apply this.comp measurable_swap
     refine measurable_from_prod_countable_left fun n => ?_
     induction n with
-    | zero => simp only [zero_smul, ← Pi.zero_def, measurable_zero]
+    | zero => simp [← Pi.zero_def, measurable_zero]
     | succ n ih =>
       simp only [succ_nsmul]
       exact ih.add measurable_id⟩
@@ -693,7 +692,6 @@ end MulAction
 ### Opposite monoid
 -/
 
-
 section Opposite
 
 open MulOpposite
@@ -754,7 +752,6 @@ end Opposite
 /-!
 ### Big operators: `∏` and `∑`
 -/
-
 
 section Monoid
 

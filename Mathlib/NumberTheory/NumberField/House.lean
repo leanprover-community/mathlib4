@@ -15,10 +15,12 @@ This file defines the house of an algebraic number `α`, which is
 the largest of the modulus of its conjugates.
 
 ## References
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [Hua, L.-K., *Introduction to number theory*][hua1982house]
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "hua1982house"}[Hua, L.-K., _Introduction to number theory_]
 
 ## Tags
+
 number field, algebraic number, house
 -/
 

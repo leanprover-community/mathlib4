@@ -6,7 +6,6 @@ Authors: Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston, Anne Baan
 module
 
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # Localizations of localizations
@@ -16,13 +15,12 @@ public import Mathlib.RingTheory.Localization.FractionRing
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
-
 
 open Function
 
@@ -32,7 +30,6 @@ section LocalizationLocalization
 
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) {S : Type*} [CommSemiring S] [Algebra R S]
 variable (N : Submonoid S) (T : Type*) [CommSemiring T] [Algebra R T]
-
 
 section
 
@@ -243,7 +240,7 @@ theorem isLocalization_of_is_exists_mul_mem (M N : Submonoid R) [IsLocalization 
 theorem mk'_eq_algebraMap_mk'_of_submonoid_le {M N : Submonoid R} (h : M ≤ N) [IsLocalization M S]
     [IsLocalization N T] [Algebra S T] [IsScalarTower R S T] (x : R) (y : {a : R // a ∈ M}) :
     mk' T x ⟨y.val, h y.property⟩ = algebraMap S T (mk' S x y) :=
-  mk'_eq_iff_eq_mul.mpr (by simp only [IsScalarTower.algebraMap_apply R S T, ← map_mul, mk'_spec])
+  mk'_eq_iff_eq_mul.mpr (by simp [IsScalarTower.algebraMap_apply R S T, ← map_mul])
 
 end LocalizationLocalization
 

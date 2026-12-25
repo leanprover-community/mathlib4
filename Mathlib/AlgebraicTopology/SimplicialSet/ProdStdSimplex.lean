@@ -117,10 +117,16 @@ lemma ofSimplex_le_ofSimplex_iff
     range_isoNerve_hom_app_obj]
   exact ⟨Set.preimage_mono (f := ULift.up), Set.preimage_mono⟩
 
+lemma mem_ofSimplex_obj_iff
+    {n m : ℕ} (s : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋n⦌) (t : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋m⦌) :
+    s ∈ (Subcomplex.ofSimplex t).obj _ ↔
+      Set.range (objEquiv s) ⊆ Set.range (objEquiv t) := by
+  rw [← Subcomplex.ofSimplex_le_iff, ofSimplex_le_ofSimplex_iff]
+
 /-- Given a `n`-simplex `x` in `Δ[p] ⊗ Δ[q]`, this is the order preserving
 map `Fin (n + 1) →o Fin (m + 1)` (with `p + q = m`) which corresponds to the
 sum of the two components of `objEquiv x : Fin (n + 1) →o Fin (p + 1) × Fin (q + 1)`. -/
-@[simps coe]
+@[simps coe, implicit_reducible]
 def orderHomOfSimplex {n : ℕ} (x : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋n⦌) {m : ℕ} (hm : p + q = m) :
     Fin (n + 1) →o Fin (m + 1) where
   toFun i := ⟨(x.1 i : ℕ) + x.2 i, by lia⟩
@@ -181,7 +187,7 @@ lemma nonDegenerate_max_dim_iff {n : ℕ} (z : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋
     simp only [DFunLike.ext_iff, orderHomOfSimplex_coe, OrderHom.id_coe, id_eq] at h
     rw [← h a, ← h b, Fin.ext_iff]
     change ((objEquiv z a).1 : ℕ) + (objEquiv z a).2 = (objEquiv z b).1 + (objEquiv z b).2
-    simp only [hab]
+    simp [hab]
 
 lemma nonDegenerate_ext₁ {n : ℕ} {z₁ z₂ : (Δ[p] ⊗ Δ[q] : SSet.{u}).nonDegenerate n}
     (h : z₁.val.1 = z₂.val.1) (hn : p + q = n := by lia) :

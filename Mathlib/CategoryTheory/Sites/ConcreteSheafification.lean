@@ -20,7 +20,6 @@ We generally follow the approach of https://stacks.math.columbia.edu/tag/00W1
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 open CategoryTheory.Limits Opposite
@@ -95,7 +94,7 @@ theorem pullback_refine {Y X : C} {P : Cᵒᵖ ⥤ D} {S T : J.Cover X} (h : S �
 /-- Make a term of `Meq P S`. -/
 def mk {X : C} {P : Cᵒᵖ ⥤ D} (S : J.Cover X) (x : ToType (P.obj (op X))) : Meq P S :=
   ⟨fun I => P.map I.f.op x, fun I => by
-    simp only [← ConcreteCategory.comp_apply, ← P.map_comp, ← op_comp, I.r.w]⟩
+    simp [← ConcreteCategory.comp_apply, ← P.map_comp, ← op_comp, I.r.w]⟩
 
 theorem mk_apply {X : C} {P : Cᵒᵖ ⥤ D} (S : J.Cover X) (x : ToType (P.obj (op X))) (I : S.Arrow) :
     mk S x I = P.map I.f.op x :=
@@ -435,7 +434,7 @@ variable [∀ (P : Cᵒᵖ ⥤ D) (X : C) (S : J.Cover X), HasMultiequalizer (S.
   [∀ X : C, HasColimitsOfShape (J.Cover X)ᵒᵖ D]
 
 /-- The sheafification of a presheaf `P`.
-*NOTE:* Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
+_NOTE:_ Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
 noncomputable def sheafify (P : Cᵒᵖ ⥤ D) : Cᵒᵖ ⥤ D :=
   J.plusObj (J.plusObj P)
 
@@ -467,7 +466,7 @@ theorem toSheafify_naturality {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) :
 variable (D)
 
 /-- The sheafification of a presheaf `P`, as a functor.
-*NOTE:* Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
+_NOTE:_ Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
 noncomputable def sheafification : (Cᵒᵖ ⥤ D) ⥤ Cᵒᵖ ⥤ D :=
   J.plusFunctor D ⋙ J.plusFunctor D
 
@@ -481,7 +480,7 @@ theorem sheafification_map {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) :
   rfl
 
 /-- The canonical map from `P` to its sheafification, as a natural transformation.
-*Note:* We only show this is a sheaf under additional hypotheses on `D`. -/
+_Note:_ We only show this is a sheaf under additional hypotheses on `D`. -/
 noncomputable def toSheafification : 𝟭 _ ⟶ sheafification J D :=
   J.toPlusNatTrans D ≫ Functor.whiskerRight (J.toPlusNatTrans D) (J.plusFunctor D)
 

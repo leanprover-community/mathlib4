@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about different kinds of "lifts" to `SkewMonoidAlgebra`.
 -/
@@ -33,7 +30,7 @@ variable {A B : Type*} [Semiring A] [Algebra k A] [Semiring B] [Algebra k B]
 def liftNCAlgHom [MulSemiringAction G A] [SMulCommClass G k A] (f : A →ₐ[k] B)
     (g : G →* B) (h_comm : ∀ {x y}, (f (y • x)) * g y = (g y) * (f x)) :
     SkewMonoidAlgebra A G →ₐ[k] B where
-  __ := liftNCRingHom (f : A →+* B) g h_comm
+  __ := liftNCRingHom f g h_comm
   commutes' := by simp [liftNCRingHom]
 
 /- Hypotheses needed for `k`-algebra homomorphism from `SkewMonoidAlgebra k G`-/
@@ -168,7 +165,7 @@ def domLCongr [Semiring k] [AddCommMonoid A] [Module k A] (e : G ≃ H) :
 variable (k A)
 
 variable [Monoid G] [Monoid H] [Semiring A] [CommSemiring k] [Algebra k A] [MulSemiringAction G A]
-  [MulSemiringAction H A] [SMulCommClass G k A] [SMulCommClass H k A]
+  [MulSemiringAction H A]
 
 /-- If `e : G ≃* H` is a multiplicative equivalence between two monoids and
 ` ∀ (a : G) (x : A), a • x = (e a) • x`, then `SkewMonoidAlgebra.domCongr e` is an
@@ -177,11 +174,11 @@ def domCongrAlg {e : G ≃* H} (he : ∀ (a : G) (x : A), a • x = (e a) • x)
     SkewMonoidAlgebra A G ≃ₐ[k] SkewMonoidAlgebra A H :=
   AlgEquiv.ofLinearEquiv
     (domLCongr e : SkewMonoidAlgebra A G ≃ₗ[k] SkewMonoidAlgebra A H)
-    ((equivMapDomain_eq_mapDomain _ _).trans <| mapDomain_one e)
     (fun f g ↦ (equivMapDomain_eq_mapDomain _ _).trans <| (mapDomain_mul f g he).trans <|
         congr_arg₂ _ (equivMapDomain_eq_mapDomain _ _).symm (equivMapDomain_eq_mapDomain _ _).symm)
 
-theorem domCongrAlg_toAlgHom {e : G ≃* H} (he : ∀ (a : G) (x : A), a • x = (e a) • x) :
+theorem domCongrAlg_toAlgHom [SMulCommClass G k A] [SMulCommClass H k A]
+    {e : G ≃* H} (he : ∀ (a : G) (x : A), a • x = (e a) • x) :
     (domCongrAlg k A he).toAlgHom = mapDomainAlgHom k A he :=
   AlgHom.ext <| fun _ ↦ equivMapDomain_eq_mapDomain _ _
 

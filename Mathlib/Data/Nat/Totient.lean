@@ -6,13 +6,14 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-!
 # Euler's totient function
@@ -33,7 +34,8 @@ open Finset
 namespace Nat
 
 /-- Euler's totient function. This counts the number of naturals strictly less than `n` which are
-coprime with `n`. -/
+coprime with `n`. See `ArithmeticFunction.totient` for the bundled version, as an arithmetic
+function. -/
 @[oeis A000010 "the sequence skips `n = 0`"]
 def totient (n : ℕ) : ℕ := #{a ∈ range n | n.Coprime a}
 
@@ -54,8 +56,8 @@ theorem totient_eq_card_lt_and_coprime (n : ℕ) : φ n = Nat.card { m | m < n �
   let e : { m | m < n ∧ n.Coprime m } ≃ {x ∈ range n | n.Coprime x} :=
     { toFun := fun m => ⟨m, by simpa only [Finset.mem_filter, Finset.mem_range] using! m.property⟩
       invFun := fun m => ⟨m, by simpa only [Finset.mem_filter, Finset.mem_range] using! m.property⟩
-      left_inv := fun m => by simp only [Subtype.coe_eta]
-      right_inv := fun m => by simp only }
+      left_inv := fun m => by simp
+      right_inv := fun m => by simp }
   rw [totient_eq_card_coprime, card_congr e, card_eq_fintype_card, Fintype.card_coe]
 
 theorem totient_le (n : ℕ) : φ n ≤ n :=
@@ -131,7 +133,7 @@ theorem totient_even {n : ℕ} (hn : 2 < n) : Even n.totient := by
 theorem totient_mul {m n : ℕ} (h : m.Coprime n) : φ (m * n) = φ m * φ n :=
   if hmn0 : m * n = 0 then by
     rcases Nat.mul_eq_zero.1 hmn0 with h | h <;>
-      simp only [totient_zero, mul_zero, zero_mul, h]
+      simp [h]
   else by
     have : NeZero (m * n) := ⟨hmn0⟩
     have : NeZero m := ⟨left_ne_zero_of_mul hmn0⟩
@@ -277,10 +279,9 @@ theorem totient_coprime_totient_iff (m n : ℕ) :
     rintro (h | h) <;> rw [h]
     exacts [Nat.coprime_one_left _, Nat.coprime_one_right _]
 
-/-! ### Euler's product formula for the totient function
+/-! ## Euler's product formula for the totient function
 
 We prove several different statements of this formula. -/
-
 
 /-- Euler's product formula for the totient function. -/
 theorem totient_eq_prod_factorization {n : ℕ} (hn : n ≠ 0) :
@@ -361,12 +362,12 @@ theorem totient_dvd_of_dvd {a b : ℕ} (h : a ∣ b) : φ a ∣ φ b := by
   refine Finsupp.prod_dvd_prod_of_subset_of_dvd hab' fun p _ => mul_dvd_mul ?_ dvd_rfl
   exact pow_dvd_pow p (tsub_le_tsub_right ((factorization_le_iff_dvd ha0 hb0).2 h p) 1)
 
-theorem totient_mul_of_dvd {p n : ℕ} (h : p ∣ n) :
-    (p * n).totient = p * n.totient := by
+theorem totient_mul_of_dvd {m n : ℕ} (h : m ∣ n) :
+    (m * n).totient = m * n.totient := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
-  apply mul_left_cancel₀ (a := φ p) (by simp [ne_zero_of_dvd_ne_zero hn h])
-  grind [gcd_eq_left, totient_gcd_mul_totient_mul p n]
+  apply mul_left_cancel₀ (a := φ m) (by simp [ne_zero_of_dvd_ne_zero hn h])
+  grind [gcd_eq_left, totient_gcd_mul_totient_mul m n]
 
 @[deprecated (since := "2026-11-04")] alias totient_mul_of_prime_of_dvd := totient_mul_of_dvd
 
@@ -450,14 +451,13 @@ open Lean Meta Qq
 
 /-- Extension for `Nat.totient`. -/
 @[positivity Nat.totient _]
-meta def evalNatTotient : PositivityExt where eval {u α} z p e :=
-  match p with | none => pure .none | some p => do
+meta def evalNatTotient : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.totient $n) =>
-    match ← core z p n with
-    | .positive pa =>
-      assumeInstancesCommute
-      return .positive q(Nat.totient_pos.mpr $pa)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assumeInstancesCommute
+    match (← core z (some p) n).toNonzero z with
+    | some nn => return .nonzero q((Nat.totient_pos.mpr (Nat.pos_of_ne_zero $nn)).ne')
     | _ => failure
   | _, _, _ => throwError "not Nat.totient"
 
