@@ -75,7 +75,7 @@ theorem PowerBasis.norm_gen_eq_prod_roots [Algebra R F] (pb : PowerBasis R S)
     ← coeff_map,
     hf.coeff_zero_eq_prod_roots_of_monic (this.map _),
     this.natDegree_map, map_pow, ← mul_assoc, ← mul_pow]
-  simp only [map_neg, map_one, neg_mul, neg_neg, one_pow, one_mul]
+  simp
 
 end EqProdRoots
 
@@ -162,7 +162,7 @@ theorem _root_.IntermediateField.AdjoinSimple.norm_gen_eq_prod_roots (x : L)
   · simp [minpoly.eq_zero hx, IntermediateField.AdjoinSimple.norm_gen_eq_one hx, aroots_def]
   rw [← adjoin.powerBasis_gen hx, PowerBasis.norm_gen_eq_prod_roots] <;>
     rw [adjoin.powerBasis_gen hx, ← minpoly.algebraMap_eq injKxL] <;>
-    simp only [AdjoinSimple.algebraMap_gen _ _, hf]
+    simp [AdjoinSimple.algebraMap_gen _ _, hf]
 
 end IntermediateField
 
@@ -184,7 +184,7 @@ theorem norm_eq_prod_embeddings_gen [Algebra R F] (pb : PowerBasis R S)
       Multiset.dedup_eq_self.mpr, Multiset.map_id]
     · exact nodup_roots (.map hfx)
     · intro x; rfl
-  · intro σ; simp only [PowerBasis.liftEquiv'_apply_coe]
+  · intro σ; simp
 
 theorem prod_embeddings_eq_finrank_pow [Algebra L F] [IsScalarTower K L F] [IsAlgClosed E]
     [Algebra.IsSeparable K F] [FiniteDimensional K F] (pb : PowerBasis K L) :
