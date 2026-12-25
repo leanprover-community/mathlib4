@@ -305,9 +305,6 @@ protected lemma mul_apply (ψ φ : AddChar A M) (a : A) : (ψ * φ) a = ψ a * �
 
 @[simp] protected lemma add_apply (ψ φ : AddChar A M) (a : A) : (ψ + φ) a = ψ a * φ a := rfl
 
-@[deprecated pow_apply +typeChanged (since := "2026-10-26")]
-protected lemma pow_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (ψ ^ n) a = (ψ a) ^ n := rfl
-
 @[simp] protected lemma nsmul_apply (ψ : AddChar A M) (n : ℕ) (a : A) : (n • ψ) a = (ψ a) ^ n := rfl
 
 @[deprecated prod_apply +typeChanged (since := "2026-10-26")]

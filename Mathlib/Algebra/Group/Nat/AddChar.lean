@@ -28,6 +28,6 @@ protected def pow [Monoid M] (a : M) : AddChar ℕ M where
   map_add_eq_mul' := pow_add a
 
 @[simp]
-lemma pow_apply' [Monoid M] (a : M) (n : ℕ) : AddChar.pow a n = a ^ n := rfl
+protected lemma pow_apply [Monoid M] (a : M) (n : ℕ) : AddChar.pow a n = a ^ n := rfl
 
 end AddChar
