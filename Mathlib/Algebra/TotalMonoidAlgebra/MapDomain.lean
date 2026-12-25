@@ -141,15 +141,6 @@ lemma map_surjective_iff [Nonempty M] (f : R →+ S) :
   rw [← surjective_comp_left_iff (α := M)]
   exact coeffEquiv.surjective.comp (h.comp coeffEquiv.symm.surjective)
 
-/-- `TotalMonoidAlgebra.map` of a surjective function is surjective. -/
-@[to_additive /-- `TotalAddMonoidAlgebra.map` of an surjective function is surjective. -/]
-lemma map_surjective (f : R →+ S) (he : Surjective f) : Surjective (map (M := M) f) := by
-  rw [← Set.range_eq_univ, range_map]
-  ext y
-  simp only [Set.mem_range, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
-  intro m
-  exact he (y.coeff m)
-
 @[to_additive (attr := simp) (dont_translate := R S) map_one]
 protected lemma map_one [DecidableEq M] [One M] (f : R →+* S) :
     map f (1 : R⟦M⟧) = (1 : S⟦M⟧) := by ext; simp [one_def]
