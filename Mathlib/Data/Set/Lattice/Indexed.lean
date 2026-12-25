@@ -537,23 +537,23 @@ theorem iUnion_nonempty_index (s : Set α) (t : s.Nonempty → Set β) :
 end
 
 @[simp]
-theorem iInter_iInter_eq_left {b : β} {s : ∀ x : β, x = b → Set α} :
-    ⋂ (x) (h : x = b), s x h = s b rfl :=
+theorem iInter_iInter_eq_left {i : ι} {s : ∀ j : ι, j = i → Set α} :
+    ⋂ (x) (h : x = i), s x h = s i rfl :=
   iInf_iInf_eq_left
 
 @[simp]
-theorem iInter_iInter_eq_right {b : β} {s : ∀ x : β, b = x → Set α} :
-    ⋂ (x) (h : b = x), s x h = s b rfl :=
+theorem iInter_iInter_eq_right {i : ι} {s : ∀ j : ι, i = j → Set α} :
+    ⋂ (x) (h : i = x), s x h = s i rfl :=
   iInf_iInf_eq_right
 
 @[simp]
-theorem iUnion_iUnion_eq_left {b : β} {s : ∀ x : β, x = b → Set α} :
-    ⋃ (x) (h : x = b), s x h = s b rfl :=
+theorem iUnion_iUnion_eq_left {i : ι} {s : ∀ j : ι, j = i → Set α} :
+    ⋃ (x) (h : x = i), s x h = s i rfl :=
   iSup_iSup_eq_left
 
 @[simp]
-theorem iUnion_iUnion_eq_right {b : β} {s : ∀ x : β, b = x → Set α} :
-    ⋃ (x) (h : b = x), s x h = s b rfl :=
+theorem iUnion_iUnion_eq_right {i : ι} {s : ∀ j : ι, i = j → Set α} :
+    ⋃ (x) (h : i = x), s x h = s i rfl :=
   iSup_iSup_eq_right
 
 theorem iInter_or {p q : Prop} (s : p ∨ q → Set α) :
@@ -623,33 +623,33 @@ theorem biInter_and' (p : ι' → Prop) (q : ι → ι' → Prop) (s : ∀ x y, 
   simp only [iInter_and, @iInter_comm _ ι]
 
 @[simp]
-theorem iUnion_iUnion_eq_or_left {b : β} {p : β → Prop} {s : ∀ x : β, x = b ∨ p x → Set α} :
-    ⋃ (x) (h), s x h = s b (Or.inl rfl) ∪ ⋃ (x) (h : p x), s x (Or.inr h) := by
+theorem iUnion_iUnion_eq_or_left {i : ι} {p : ι → Prop} {s : ∀ j : ι, j = i ∨ p j → Set α} :
+    ⋃ (x) (h), s x h = s i (Or.inl rfl) ∪ ⋃ (x) (h : p x), s x (Or.inr h) := by
   simp only [iUnion_or, iUnion_union_distrib, iUnion_iUnion_eq_left]
 
 @[simp]
-theorem iInter_iInter_eq_or_left {b : β} {p : β → Prop} {s : ∀ x : β, x = b ∨ p x → Set α} :
-    ⋂ (x) (h), s x h = s b (Or.inl rfl) ∩ ⋂ (x) (h : p x), s x (Or.inr h) := by
+theorem iInter_iInter_eq_or_left {i : ι} {p : ι → Prop} {s : ∀ j : ι, j = i ∨ p j → Set α} :
+    ⋂ (x) (h), s x h = s i (Or.inl rfl) ∩ ⋂ (x) (h : p x), s x (Or.inr h) := by
   simp only [iInter_or, iInter_inter_distrib, iInter_iInter_eq_left]
 
 lemma iUnion_sum {s : α ⊕ β → Set γ} : ⋃ x, s x = (⋃ x, s (.inl x)) ∪ ⋃ x, s (.inr x) := iSup_sum
 
 lemma iInter_sum {s : α ⊕ β → Set γ} : ⋂ x, s x = (⋂ x, s (.inl x)) ∩ ⋂ x, s (.inr x) := iInf_sum
 
-theorem iUnion_psigma {γ : α → Type*} (s : PSigma γ → Set β) : ⋃ ia, s ia = ⋃ i, ⋃ a, s ⟨i, a⟩ :=
+theorem iUnion_psigma (s : PSigma κ → Set β) : ⋃ ia, s ia = ⋃ i, ⋃ a, s ⟨i, a⟩ :=
   iSup_psigma _
 
 /-- A reversed version of `iUnion_psigma` with a curried map. -/
-theorem iUnion_psigma' {γ : α → Type*} (s : ∀ i, γ i → Set β) :
-    ⋃ i, ⋃ a, s i a = ⋃ ia : PSigma γ, s ia.1 ia.2 :=
+theorem iUnion_psigma' (s : ∀ i, κ i → Set β) :
+    ⋃ i, ⋃ a, s i a = ⋃ ia : PSigma κ, s ia.1 ia.2 :=
   iSup_psigma' _
 
-theorem iInter_psigma {γ : α → Type*} (s : PSigma γ → Set β) : ⋂ ia, s ia = ⋂ i, ⋂ a, s ⟨i, a⟩ :=
+theorem iInter_psigma (s : PSigma κ → Set β) : ⋂ ia, s ia = ⋂ i, ⋂ a, s ⟨i, a⟩ :=
   iInf_psigma _
 
 /-- A reversed version of `iInter_psigma` with a curried map. -/
-theorem iInter_psigma' {γ : α → Type*} (s : ∀ i, γ i → Set β) :
-    ⋂ i, ⋂ a, s i a = ⋂ ia : PSigma γ, s ia.1 ia.2 :=
+theorem iInter_psigma' (s : ∀ i, κ i → Set β) :
+    ⋂ i, ⋂ a, s i a = ⋂ ia : PSigma κ, s ia.1 ia.2 :=
   iInf_psigma' _
 
 end Set
