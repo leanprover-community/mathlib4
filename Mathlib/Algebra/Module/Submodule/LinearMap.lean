@@ -148,10 +148,12 @@ theorem domRestrict_apply (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) (
 lemma coe_domRestrict (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) :
     ⇑(f.domRestrict p) = Set.domRestrict p f := rfl
 
-/-- A linear map `f : M₂ → M` whose values lie in a submodule `p ⊆ M` can be restricted to a
+/--
+A linear map `f : M₂ → M` whose values lie in a submodule `p ⊆ M` can be restricted to a
 linear map M₂ → p.
 
-See also `LinearMap.codLift`. -/
+See also `LinearMap.codLift`.
+-/
 def codRestrict (p : Submodule R₂ M₂) (f : M →ₛₗ[σ₁₂] M₂) (h : ∀ c, f c ∈ p) : M →ₛₗ[σ₁₂] p where
   toFun c := ⟨f c, h c⟩
   map_add' _ _ := by simp
@@ -217,7 +219,6 @@ theorem restrict_apply {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {q :
     (hf : ∀ x ∈ p, f x ∈ q) (x : p) : f.restrict hf x = ⟨f x, hf x.val x.property⟩ :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 lemma restrict_sub {R R₂ M M₂ : Type*}
     [Ring R] [Ring R₂] {σ₁₂ : R →+* R₂} [AddCommGroup M] [AddCommGroup M₂]
     [Module R M] [Module R₂ M₂] {p : Submodule R M} {q : Submodule R₂ M₂} {f g : M →ₛₗ[σ₁₂] M₂}
@@ -251,7 +252,7 @@ theorem subtype_comp_restrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R 
 
 theorem restrict_eq_codRestrict_domRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
     {q : Submodule R₂ M₂} (hf : ∀ x ∈ p, f x ∈ q) :
-    f.restrict hf = (f.domRestrict p).codRestrict q fun x => hf x.val x.property :=
+    f.restrict hf = (f.domRestrict p).codRestrict q (SetLike.forall.mpr hf) :=
   rfl
 
 theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}

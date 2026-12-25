@@ -2,6 +2,9 @@ module
 
 import all Mathlib.Tactic.Linter.TextBased
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unit tests for the module name compatibility checks in the text-based linter
 -/

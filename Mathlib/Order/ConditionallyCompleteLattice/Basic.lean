@@ -242,6 +242,29 @@ theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub 
     (h_b_le_ub : ∀ ub, (∀ a ∈ s, a ≤ ub) → b ≤ ub) : sSup s = b :=
   (csSup_le hs h_is_ub).antisymm ((h_b_le_ub _) fun _ => le_csSup ⟨b, h_is_ub⟩)
 
+@[to_dual WithBot.coe_csSup_le]
+lemma WithTop.le_coe_csInf {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, a ≤ (b : WithTop α)) :
+    a ≤ (sInf s : α) := by
+  obtain ⟨b, hb⟩ := hs
+  obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
+  simp only [WithTop.coe_le_coe] at h ⊢
+  exact le_csInf ⟨b, hb⟩ h
+
+@[to_dual]
+theorem csSup_eq_bot [OrderBot α] {s : Set α} (hs : BddAbove s := by bddDefault) :
+    sSup s = ⊥ ↔ s ⊆ {⊥} where
+  mp hsb x hx := by
+    rw [mem_singleton_iff, ← le_bot_iff, ← hsb]
+    exact le_csSup hs hx
+  mpr hsb := by
+    rw [Set.subset_singleton_iff_eq] at hsb
+    rcases hsb with rfl | rfl <;> simp
+
+@[to_dual]
+theorem ciSup_eq_bot [OrderBot α] {f : ι → α} (hf : BddAbove (.range f) := by bddDefault) :
+    ⨆ i, f i = ⊥ ↔ ∀ i, f i = ⊥ :=
+  (csSup_eq_bot hf).trans (by simp)
+
 end ConditionallyCompleteLattice
 
 instance Pi.conditionallyCompleteLattice {ι : Type*} {α : ι → Type*}
@@ -387,7 +410,7 @@ theorem Monotone.map_csInf {β : Type*} [ConditionallyCompleteLattice β] {f : �
 end ConditionallyCompleteLinearOrder
 
 /-!
-### Lemmas about a conditionally complete linear order with bottom element
+## Lemmas about a conditionally complete linear order with bottom element
 
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
@@ -551,7 +574,7 @@ theorem AntitoneOn.sInf_image_Icc [Preorder α] [PartialOrder β] [OrderInfSet �
   exact h'.dual_left.sInf_image_Icc (α := αᵒᵈ) hab
 
 /-!
-### Supremum/infimum of `Set.image2`
+## Supremum/infimum of `Set.image2`
 
 A collection of lemmas showing what happens to the suprema/infima of `s` and `t` when mapped under
 a binary function whose partial evaluations are lower/upper adjoints of Galois connections.

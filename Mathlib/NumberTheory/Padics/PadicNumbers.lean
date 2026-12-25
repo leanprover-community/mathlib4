@@ -38,7 +38,7 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 We use the same concrete Cauchy sequence construction that is used to construct `ℝ`.
 `ℚ_[p]` inherits a field structure from this construction.
-The extension of the norm on `ℚ` to `ℚ_[p]` is *not* analogous to extending the absolute value to
+The extension of the norm on `ℚ` to `ℚ_[p]` is _not_ analogous to extending the absolute value to
 `ℝ` and hence the proof that `ℚ_[p]` is complete is different from the proof that ℝ is complete.
 
 `padicNormE` is the rational-valued `p`-adic norm on `ℚ_[p]`.
@@ -53,9 +53,9 @@ Coercions from `ℚ` to `ℚ_[p]` are set up to work with the `norm_cast` tactic
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 
@@ -118,7 +118,7 @@ lemma Int.padicValuation_le_one (p : ℕ) [Fact p.Prime] (x : ℤ) :
   split_ifs
   · simp
   · rw [← le_log_iff_exp_le] <;>
-    simp_all
+    simp
 
 lemma Int.padicValuation_eq_one_iff {p : ℕ} [Fact p.Prime] {x : ℤ} :
     Int.padicValuation p x = 1 ↔ ¬ (p : ℤ) ∣ x := by
@@ -901,9 +901,11 @@ protected theorem padicNormE.is_rat (q : ℚ_[p]) : ∃ q' : ℚ, ‖q‖ = q' :
     let ⟨n, hn⟩ := padicNormE.image h
     ⟨_, hn⟩
 
-/-- `ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
+/--
+`ratNorm q`, for a `p`-adic number `q` is the `p`-adic norm of `q`, as rational number.
 
-The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`. -/
+The lemma `padicNormE.eq_ratNorm` asserts `‖q‖ = ratNorm q`.
+-/
 def ratNorm (q : ℚ_[p]) : ℚ :=
   Classical.choose (padicNormE.is_rat q)
 
@@ -1228,6 +1230,11 @@ lemma norm_lt_norm_iff_mulValuation_lt {x y : ℚ_[p]} :
   · simp [hy]
   rw [norm_eq_zpow_log_mulValuation hy, norm_lt_zpow_iff_mulValuation_lt_exp,
     exp_log (mulValuation.ne_zero_iff.mpr hy)]
+
+lemma mulValuation_le_one_iff_norm_le_one {x : ℚ_[p]} :
+    mulValuation x ≤ 1 ↔ ‖x‖ ≤ 1 := by
+  simpa using
+    le_iff_le_iff_lt_iff_lt.mpr (norm_lt_norm_iff_mulValuation_lt (x := 1) (y := x)).symm
 
 /-- The additive `p`-adic valuation on `ℚ_[p]`, as an `addValuation`. -/
 def addValuation : AddValuation ℚ_[p] (WithTop ℤ) :=
