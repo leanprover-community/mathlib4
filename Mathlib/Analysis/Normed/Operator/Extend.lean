@@ -190,15 +190,16 @@ theorem range_extendOfNorm_le [RingHomSurjective σ₁₂] (h_dense : DenseRange
 theorem range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
     (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
     (f.extendOfNorm e).range = Prod.snd '' closure (Set.range fun x ↦ (e x, f x)) := by
-  set g : Eₗ → Eₗ × F := fun z ↦ (z, f.extendOfNorm e z)
-  have h_closed : IsClosed (Set.range g) := by
-    convert (f.extendOfNorm e).cont.isClosed_graph
+  convert Set.range_comp Prod.snd (fun z : Eₗ ↦ (z, f.extendOfNorm e z))
+  · rfl
+  refine Set.Subset.antisymm (closure_minimal ?_ ?_) ?_
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨e x, by simp [extendOfNorm_eq h_dense h_norm]⟩
+  · convert (f.extendOfNorm e).cont.isClosed_graph
     ext ⟨a, b⟩
-    simp [g, eq_comm]
-  have h : (fun x ↦ (e x, f x)) = g ∘ e := by ext x <;> simp [g, extendOfNorm_eq h_dense h_norm]
-  rw [h, Set.range_comp, (closure_minimal (Set.image_subset_range _ _) h_closed).antisymm
-    ((by fun_prop : Continuous g).range_subset_closure_image_dense h_dense), ← Set.range_comp]
-  rfl
+    simp
+  · refine (Continuous.range_subset_closure_image_dense (by fun_prop) h_dense).trans_eq ?_
+    simp [← Set.range_comp, Function.comp_def, extendOfNorm_eq h_dense h_norm]
 
 theorem range_extendOfNorm_of_lower_bound [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
     (h_dense : DenseRange e) (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖)
