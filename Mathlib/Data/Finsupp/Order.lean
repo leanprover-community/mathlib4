@@ -333,6 +333,24 @@ nonrec theorem disjoint_iff {f g : ι →₀ α} : Disjoint f g ↔ Disjoint f.s
 
 end LinearOrder
 
+section Disjoint
+
+variable [AddCommMonoid α] [LinearOrder α] [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α]
+
+/-- If `f` and `g` are disjoint, truncated subtraction by `g` does nothing. -/
+theorem tsub_eq_self_of_disjoint {f g : ι →₀ α} (h : Disjoint f g) : f - g = f := by
+  have h0 : f ⊓ g = 0 := _root_.disjoint_iff.mp h
+  ext s
+  have hs : min (f s) (g s) = 0 := by
+    have := congrArg (fun x => x s) h0
+    simpa using this
+  rw [tsub_apply]
+  rcases le_total (f s) (g s) with hle | hle
+  · rw [min_eq_left hle] at hs; simp [hs]
+  · rw [min_eq_right hle] at hs; simp [hs]
+
+end Disjoint
+
 /-! ### Some lemmas about `ℕ` -/
 
 section Nat
@@ -357,6 +375,20 @@ theorem isLowerSet_range_embDomain (f : α ↪ β) :
   trans ↑(y + w).support
   · exact fun _ ↦ by simp; grind
   · simp [← hw]
+
+/-- Two finitely supported functions into `ℕ` are disjoint exactly when their join is
+their sum. Read multiplicatively on monomial exponents: the least common multiple of
+two monomials is their product exactly when the monomials are coprime.
+
+The forward direction needs additive cancellation, so this is stated for `ℕ`: over
+`ℕ∞` it fails at `f = g = ⊤`, where the join is `⊤ = f + g` but the meet is `⊤ ≠ 0`.
+The reverse direction holds in general, via `Finsupp.tsub_eq_self_of_disjoint`. -/
+theorem sup_eq_add_iff_disjoint {f g : ι →₀ ℕ} : f ⊔ g = f + g ↔ Disjoint f g := by
+  rw [_root_.disjoint_iff, show (⊥ : ι →₀ ℕ) = 0 from rfl]
+  constructor <;> intro h <;> ext s <;>
+    · have := congrArg (fun x => x s) h
+      simp only [sup_apply, inf_apply, add_apply, FunLike.coe_zero, Pi.zero_apply] at this ⊢
+      omega
 
 end Nat
 
