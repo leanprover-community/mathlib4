@@ -46,7 +46,7 @@ defined to be the maximal cardinality of an `R`-algebraically independent set in
 
 theorem algebraicIndependent_iff_ker_eq_bot :
     AlgebraicIndependent R x ↔
-      RingHom.ker (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom = ⊥ :=
+      (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).ker = ⊥ :=
   RingHom.injective_iff_ker_eq_bot _
 
 @[simp]
@@ -176,7 +176,7 @@ theorem AlgebraicIndependent.restrictScalars {K : Type*} [CommRing K] [Algebra R
     [IsScalarTower R K A] (hinj : Function.Injective (algebraMap R K))
     (ai : AlgebraicIndependent K x) : AlgebraicIndependent R x := by
   have : (aeval x : MvPolynomial ι K →ₐ[K] A).toRingHom.comp (MvPolynomial.map (algebraMap R K)) =
-      (aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom := by
+      (aeval x : MvPolynomial ι R →ₐ[R] A) := by
     ext <;> simp [algebraMap_eq_smul_one]
   change Injective (aeval x).toRingHom
   rw [← this, RingHom.coe_comp]
@@ -364,9 +364,6 @@ theorem algebraicIndependent_comp_subtype {s : Set ι} :
     AlgebraicIndependent R (x ∘ (↑) : s → A) ↔
       ∀ p ∈ MvPolynomial.supported R s, aeval x p = 0 → p = 0 := by
   have : (aeval (x ∘ (↑) : s → A) : _ →ₐ[R] _) = (aeval x).comp (rename (↑)) := by ext; simp
-  have : ∀ p : MvPolynomial s R, rename ((↑) : s → ι) p = 0 ↔ p = 0 :=
-    (injective_iff_map_eq_zero' (rename ((↑) : s → ι) : MvPolynomial s R →ₐ[R] _).toRingHom).1
-      (rename_injective _ Subtype.val_injective)
   simp [algebraicIndependent_iff, supported_eq_range_rename, *]
 
 theorem algebraicIndependent_subtype {s : Set A} :
@@ -422,7 +419,7 @@ theorem exists_maximal_algebraicIndependent (s t : Set A) (hst : s ⊆ t)
   exact fun x ⟨w, hyc, hwy⟩ ↦ (hc hyc).2 hwy
 
 theorem AlgebraicIndependent.repr_ker (hx : AlgebraicIndependent R x) :
-    hx.repr.toRingHom.ker = ⊥ :=
+    hx.repr.ker = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1 (AlgEquiv.injective _)
 
 /-- The isomorphism between `MvPolynomial (Option ι) R` and the polynomial ring over

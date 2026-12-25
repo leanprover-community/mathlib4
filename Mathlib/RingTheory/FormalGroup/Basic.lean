@@ -13,8 +13,8 @@ import Mathlib.Tactic.Ring.NamePowerVars
 
 Let `R` be a commutative ring, a one dimensional formal group law is a formal power series
 `F(X,Y) ∈ R⟦X,Y⟧` such that
-  * `F(X,Y) = X + Y + higher order terms`.
-  * `F(F(X,Y),Z) = F(X,F(Y,Z))`.
+* `F(X,Y) = X + Y + higher order terms`.
+* `F(F(X,Y),Z) = F(X,F(Y,Z))`.
 
 Under this definition, we can prove that `F(X,0) = X` and `F(0,X) = X`. Moreover, there is a
 unique power series `i(X)` such that `F(X, i(X)) = 0`, which is considered to be the inverse
@@ -27,8 +27,8 @@ of the formal group law `F(X,Y)`.
 * Additive formal group laws `𝔾ₐ` and multiplicative formal group laws `𝔾ₘ`.
 * `F.Point σ` taking values in the formal power series ring `MvPowerSeries σ R` with the property
   that constant coefficient is nilpotent. We have the following typeclasses:
-  - `AddMonoid (F.Point σ)`
-  - `AddCommMonoid (F.Point σ)`, when `F` is a commutative formal group law
+  * `AddMonoid (F.Point σ)`
+  * `AddCommMonoid (F.Point σ)`, when `F` is a commutative formal group law
 
 ## References
 

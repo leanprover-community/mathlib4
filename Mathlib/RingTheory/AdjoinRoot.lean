@@ -320,14 +320,14 @@ variable [CommRing T] [Algebra S R] [Algebra S T] (p : R[X])
 
 /-- Produce an algebra homomorphism `AdjoinRoot f →ₐ[R] S` sending `root f` to
 a root of `f` in `S`. -/
-def liftAlgHom (i : R →ₐ[S] T) (x : T) (h : p.eval₂ i.toRingHom x = 0) : AdjoinRoot p →ₐ[S] T where
-  __ := lift i.toRingHom _ h
+def liftAlgHom (i : R →ₐ[S] T) (x : T) (h : p.eval₂ i x = 0) : AdjoinRoot p →ₐ[S] T where
+  __ := lift i _ h
   commutes' r := by simp [lift_of h, AdjoinRoot.algebraMap_eq']
 
 @[simp] lemma toRingHom_liftAlgHom (i : R →ₐ[S] T) (x : T) (h) :
     (liftAlgHom p i x h).toRingHom = lift i.toRingHom _ h := rfl
 
-lemma coe_liftAlgHom (i : R →ₐ[S] T) (x : T) (h) : ⇑(liftAlgHom p i x h) = lift i.toRingHom _ h :=
+lemma coe_liftAlgHom (i : R →ₐ[S] T) (x : T) (h) : ⇑(liftAlgHom p i x h) = lift i _ h :=
   rfl
 
 @[simp]
@@ -336,7 +336,7 @@ lemma liftAlgHom_of (i : R →ₐ[S] T) (x : T) (h) (r : R) : liftAlgHom p i x h
 
 @[simp]
 lemma liftAlgHom_mk (i : R →ₐ[S] T) (x : T) (h) (f : R[X]) :
-    liftAlgHom p i x h (mk p f) = eval₂ i.toRingHom x f := rfl
+    liftAlgHom p i x h (mk p f) = eval₂ i x f := rfl
 
 @[simp]
 lemma liftAlgHom_root (i : R →ₐ[S] T) (x : T) (h) : liftAlgHom p i x h (root p) = x := by
@@ -437,13 +437,13 @@ def mapRingEquiv (f : R ≃+* S) (p : R[X]) (q : S[X]) (h : Associated (p.map f.
 variable [CommRing U] [Algebra R S] [Algebra R T] [Algebra R U]
 
 /-- `AdjoinRoot.map` as an `AlgHom`. -/
-def mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h : q ∣ p.map f.toRingHom) :
+def mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h : q ∣ p.map f) :
     AdjoinRoot p →ₐ[R] AdjoinRoot q where
-  __ := map f.toRingHom p q h
+  __ := map f p q h
   commutes' r := by simp [map, AdjoinRoot.algebraMap_eq']
 
 @[simp] lemma coe_mapAlgHom (f : S →ₐ[R] T) (p : S[X]) (q : T[X]) (h) :
-    ⇑(mapAlgHom f p q h) = map f.toRingHom p q h := rfl
+    ⇑(mapAlgHom f p q h) = map f p q h := rfl
 
 lemma mapAlgHom_comp_mapAlgHom (f : S →ₐ[R] T) (g : T →ₐ[R] U) (p : S[X]) (q : T[X]) (r : U[X])
     (hf hg) :

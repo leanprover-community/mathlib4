@@ -254,7 +254,7 @@ theorem Set.Subsingleton.directedOn [Std.Refl r] {s : Set α} (h : s.Subsingleto
 protected theorem DirectedOn.insert [Std.Refl r] (a : α) {s : Set α} (hd : DirectedOn r s)
     (ha : ∀ b ∈ s, ∃ c ∈ s, a ≼ c ∧ b ≼ c) : DirectedOn r (insert a s) := by
   rintro x (rfl | hx) y (rfl | hy)
-  · exact ⟨y, Set.mem_insert _ _, refl _, refl _⟩
+  · exact ⟨y, Set.mem_insert_self _ _, refl _, refl _⟩
   · obtain ⟨w, hws, hwr⟩ := ha y hy
     exact ⟨w, Set.mem_insert_of_mem _ hws, hwr⟩
   · obtain ⟨w, hws, hwr⟩ := ha x hx
