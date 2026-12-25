@@ -162,6 +162,8 @@ for the more fine-grained definitions above as they apply more generally.
   a measurable set of finite measure can be approximated by a compact subset (stated as
   `r < μ K` and `μ s < μ K + ε`, respectively).
 * These lemmas also have versions for null-measurable sets, in the `NullMeasurableSet` namespace.
+* `MeasureTheory.exists_isCompact_isClosed_continuousOn` is **Lusin's theorem**: a null-measurable
+  function to a second countable space is continuous on compact sets of almost full measure.
 
 ## Implementation notes
 
@@ -1069,6 +1071,17 @@ protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
   · rintro s ⟨hs, -⟩
     exact hs
 
+open Topology in
+/-- Inner regularity on finite measure sets passes to the comap under an open embedding. -/
+protected theorem comap' [BorelSpace X] {mβ : MeasurableSpace Y} [TopologicalSpace Y]
+    [BorelSpace Y] (μ : Measure Y)
+    [H : μ.InnerRegularCompactLTTop] {f : X → Y} (hf : IsOpenEmbedding f) :
+    (μ.comap f).InnerRegularCompactLTTop where
+  innerRegular := H.innerRegular.comap hf.measurableEmbedding
+    (fun _ hU ↦ ⟨hf.measurableEmbedding.measurableSet_image' hU.1, by
+      rw [← hf.measurableEmbedding.comap_apply]; exact hU.2⟩)
+    (fun _ hKrange hK ↦ hf.isInducing.isCompact_preimage' hK hKrange)
+
 end InnerRegularCompactLTTop
 
 -- Generalized and moved to another file
@@ -1265,5 +1278,58 @@ instance (priority := 100) {X : Type*}
   exact WeaklyRegular.innerRegular_measurable.trans InnerRegularWRT.of_sigmaFinite
 
 end Measure
+
+/-- **Lusin's theorem**: a null-measurable function to a second countable space is continuous on
+compact sets of almost full measure. -/
+theorem exists_isCompact_isClosed_continuousOn {X Y : Type*} [TopologicalSpace X] [R1Space X]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [μ.InnerRegularCompactLTTop] {E : Set X}
+    [TopologicalSpace Y] [SecondCountableTopology Y]
+    (hE : NullMeasurableSet E μ) (hE' : μ E ≠ ∞) {F : X → Y}
+    (hF : ∀ O, IsOpen O → NullMeasurableSet (E ∩ F ⁻¹' O) μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ C ⊆ E, IsCompact C ∧ IsClosed C ∧ μ (E \ C) < ε ∧ ContinuousOn F C := by
+  have hε2 : ε / 2 ≠ 0 := by simpa using hε
+  obtain ⟨K₀, hK₀E, hK₀, hK₀', hμK₀⟩ := hE.exists_isCompact_isClosed_sdiff_lt hE' hε2
+  obtain ⟨δ, hδ, hδε⟩ := ENNReal.exists_pos_sum_of_countable' hε2 (countableBasis Y × Bool)
+  have hopen (B : countableBasis Y) : IsOpen (B : Set Y) := isOpen_of_mem_countableBasis B.property
+  have hF' (B : countableBasis Y) : NullMeasurableSet (E ∩ F ⁻¹' (B : Set Y)ᶜ) μ := by
+    convert hE.diff (hF B (hopen B)) using 1
+    ext; simp
+  choose K hKE hK hK' hμK using fun B : countableBasis Y ↦
+    (hF B (hopen B)).exists_isCompact_isClosed_sdiff_lt
+      (measure_ne_top_of_subset inter_subset_left hE') (hδ (B, true)).ne'
+  choose L hLE hL hL' hμL using fun B : countableBasis Y ↦
+    (hF' B).exists_isCompact_isClosed_sdiff_lt
+      (measure_ne_top_of_subset inter_subset_left hE') (hδ (B, false)).ne'
+  have hclosed : IsClosed (⋂ B, (K B ∪ L B)) := isClosed_iInter fun B ↦ (hK' B).union (hL' B)
+  refine ⟨K₀ ∩ ⋂ B, (K B ∪ L B), inter_subset_left.trans hK₀E, hK₀.inter_right hclosed,
+    hK₀'.inter hclosed, ?_, fun x hx ↦ ?_⟩
+  · let R (i : countableBasis Y × Bool) : Set X :=
+      if i.2 then (E ∩ F ⁻¹' i.1) \ K i.1 else (E ∩ F ⁻¹' (i.1 : Set Y)ᶜ) \ L i.1
+    have hR (i) : μ (R i) ≤ δ i := by
+      obtain ⟨B, _ | _⟩ := i
+      · simpa [R] using (hμL B).le
+      · simpa [R] using (hμK B).le
+    have hsub : E \ (K₀ ∩ ⋂ B, (K B ∪ L B)) ⊆ (E \ K₀) ∪ ⋃ i, R i := by
+      rintro x ⟨hxE, hx⟩
+      by_cases hx₀ : x ∈ K₀
+      · simp only [mem_inter_iff, hx₀, true_and, mem_iInter, not_forall, mem_union, not_or] at hx
+        obtain ⟨B, hxK, hxL⟩ := hx
+        refine .inr <| mem_iUnion.2 ?_
+        by_cases hxB : F x ∈ (B : Set Y)
+        · exact ⟨(B, true), by simp [R, hxE, hxB, hxK]⟩
+        · exact ⟨(B, false), by simp [R, hxE, hxB, hxL]⟩
+      · exact .inl ⟨hxE, hx₀⟩
+    calc μ (E \ (K₀ ∩ ⋂ B, (K B ∪ L B))) ≤ μ (E \ K₀) + ∑' i, μ (R i) :=
+          (measure_mono hsub).trans <| (measure_union_le _ _).trans <| by
+            gcongr; exact measure_iUnion_le _
+      _ ≤ μ (E \ K₀) + ∑' i, δ i := by gcongr with i; exact hR i
+      _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hμK₀ hδε
+      _ = ε := ENNReal.add_halves ε
+  · refine ((isBasis_countableBasis Y).nhds_hasBasis).tendsto_right_iff.2 ?_
+    rintro B ⟨hB, hxB⟩
+    have hxL : x ∈ (L ⟨B, hB⟩)ᶜ := fun h ↦ (hLE _ h).2 hxB
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds <|
+      (hL' ⟨B, hB⟩).isOpen_compl.mem_nhds hxL] with y hy hyL
+    exact (hKE _ <| (mem_iInter.1 hy.2 ⟨B, hB⟩).resolve_right hyL).2
 
 end MeasureTheory
