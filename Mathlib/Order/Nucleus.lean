@@ -246,17 +246,14 @@ lemma mem_range : x ∈ range n ↔ n x = x where
   mp := by rintro ⟨x, rfl⟩; exact idempotent _
   mpr h := ⟨x, h⟩
 
-set_option backward.privateInPublic true in
 /-- See `Nucleus.giRestrict` for the public-facing version. -/
-private def giAux (n : Nucleus X) : GaloisInsertion (rangeFactorization n) Subtype.val where
+@[no_expose] def giAux (n : Nucleus X) : GaloisInsertion (rangeFactorization n) Subtype.val where
   choice x hx := ⟨x, mem_range.2 <| hx.antisymm n.le_apply⟩
   gc x y := ClosureOperator.IsClosed.closure_le_iff (c := n.toClosureOperator) <|
     mem_range.1 y.property
   le_l_u x := le_apply
   choice_eq x hx := by ext; exact le_apply.antisymm hx
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance : CompleteLattice (range n) := n.giAux.liftCompleteLattice
 
 instance : Frame (range n) := .ofMinimalAxioms {
@@ -274,8 +271,6 @@ instance : Frame (range n) := .ofMinimalAxioms {
   map_top' := by ext; exact map_top n
   map_sSup' s := by rw [n.giAux.gc.l_sSup, sSup_image]
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- The restriction of a nucleus to its range forms a Galois insertion with the forgetful map from
 the range to the original frame. -/
 def giRestrict (n : Nucleus X) : GaloisInsertion n.restrict Subtype.val := n.giAux
