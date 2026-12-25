@@ -35,7 +35,8 @@ class HasGroupoid {H : Type*} [TopologicalSpace H] (M : Type*) [TopologicalSpace
     [ChartedSpace H M] (G : StructureGroupoid H) : Prop where
   chartAt_symm_trans_chartAt_mem : ∀ x y : M, (chartAt H x).symm ≫ₕ chartAt H y ∈ G
 
-@[deprecated HasGroupoid.chartAt_symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
+@[deprecated "Use `HasGroupoid.chartAt_symm_trans_chartAt_mem` or
+  `StructureGroupoid.compatible_of_mem_maximalAtlas` instead." (since := "2026-12-23")]
 theorem HasGroupoid.compatible {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {G : StructureGroupoid H} [h : HasGroupoid M G]
     {e e' : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) :
@@ -52,7 +53,8 @@ theorem StructureGroupoid.chartAt_symm_trans_chartAt_mem {H : Type*} [Topologica
     (x y : M) : (chartAt H x).symm ≫ₕ chartAt H y ∈ G :=
   HasGroupoid.chartAt_symm_trans_chartAt_mem x y
 
-@[deprecated StructureGroupoid.chartAt_symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
+@[deprecated "Use `StructureGroupoid.chartAt_symm_trans_chartAt_mem` or
+  `StructureGroupoid.compatible_of_mem_maximalAtlas` instead." (since := "2026-12-23")]
 theorem StructureGroupoid.compatible {H : Type*} [TopologicalSpace H] (G : StructureGroupoid H)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [HasGroupoid M G]
     {e e' : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) (he' : e' ∈ atlas H M) :
@@ -86,15 +88,6 @@ instance hasGroupoid_continuousGroupoid : HasGroupoid M (continuousGroupoid H) :
   refine ⟨fun _ _ ↦ ?_⟩
   rw [continuousGroupoid, mem_groupoid_of_pregroupoid]
   simp only [and_self_iff]
-
-/-- If `G` is closed under restriction, the transition function between the restrictions of the
-preferred charts at `x` and `y` lies in `G`. -/
-theorem StructureGroupoid.trans_restricted {G : StructureGroupoid H} (x y : M)
-    [HasGroupoid M G] [ClosedUnderRestriction G] {s : Opens M} (hs : Nonempty s) :
-    ((chartAt H x).subtypeRestr hs).symm ≫ₕ (chartAt H y).subtypeRestr hs ∈ G :=
-  G.mem_of_eqOnSource (closedUnderRestriction' (G.chartAt_symm_trans_chartAt_mem x y)
-    ((chartAt H x).isOpen_inter_preimage_symm s.is_open'))
-    ((chartAt H x).subtypeRestr_symm_trans_subtypeRestr hs (chartAt H y))
 
 section MaximalAtlas
 
@@ -222,6 +215,15 @@ theorem restr_mem_maximalAtlas [ClosedUnderRestriction G]
   fun x ↦ ⟨restr_mem_maximalAtlas_aux1 G (he x).1 hs,
     restr_mem_maximalAtlas_aux2 G (he x).2 hs⟩
 
+/-- If `G` is closed under restriction, the transition function between the restrictions of two
+charts `e` and `e'` in the maximal atlas lies in `G`. -/
+theorem StructureGroupoid.trans_restricted {e e' : OpenPartialHomeomorph M H}
+    {G : StructureGroupoid H} (he : e ∈ G.maximalAtlas M) (he' : e' ∈ G.maximalAtlas M)
+    [ClosedUnderRestriction G] {s : Opens M} (hs : Nonempty s) :
+    (e.subtypeRestr hs).symm ≫ₕ e'.subtypeRestr hs ∈ G :=
+  G.mem_of_eqOnSource (closedUnderRestriction' (G.compatible_of_mem_maximalAtlas he he')
+    (e.isOpen_inter_preimage_symm s.is_open')) (e.subtypeRestr_symm_trans_subtypeRestr hs e')
+
 end MaximalAtlas
 
 section Singleton
@@ -253,8 +255,9 @@ theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : X} :
 @[deprecated singletonChartedSpace_chartAt_eq +typeChanged (since := "2026-12-23")]
 theorem singletonChartedSpace_mem_atlas_eq (h : e.source = Set.univ)
     (e' : OpenPartialHomeomorph X H) (h' : e' ∈ @atlas H _ X _ (e.singletonChartedSpace h)) :
-    e' = e :=
-  by obtain ⟨_, rfl⟩ := h'; rfl
+    e' = e := by
+  obtain ⟨_, rfl⟩ := h'
+  rfl
 
 /-- Given an open partial homeomorphism `e` from a space `X` into `H`, if its source covers the
 whole space `X`, then the induced charted space structure on `X` is `HasGroupoid G` for any
@@ -359,19 +362,20 @@ theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x :
 end TopologicalSpace.Opens
 
 /--
-Restricting a preferred chart of `M` to an open subset `s` yields a chart in the maximal atlas
-of `s`.
+Restricting a chart in the maximal atlas of `M` to an open subset `s` yields a chart in the maximal
+atlas of `s`.
 
-NB. This restriction need not be a preferred chart of `s`: by definition, these are precisely the
-restrictions of the preferred charts at `x ∈ s`, whereas here `x : M` is arbitrary.
+NB. Even if we start with a preferred chart of `M`, the restriction need not be a preferred chart
+of `s`: by definition, these are precisely the restrictions of the preferred charts at `x ∈ s`.
 -/
-lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas (x : M) {s : Opens M} (hs : Nonempty s)
-    {G : StructureGroupoid H} [HasGroupoid M G] [ClosedUnderRestriction G] :
-    (chartAt H x).subtypeRestr hs ∈ G.maximalAtlas s :=
+lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
+    {G : StructureGroupoid H} (he : e ∈ G.maximalAtlas M) {s : Opens M} (hs : Nonempty s)
+    [HasGroupoid M G] [ClosedUnderRestriction G] : e.subtypeRestr hs ∈ G.maximalAtlas s :=
   -- `chartAt H y` is the restriction of the chart of `M` at `y`; the transition functions between
   -- the unrestricted charts lie in the groupoid, and the transition functions of the restrictions
   -- are the restrictions of the transition functions.
-  fun y ↦ ⟨G.trans_restricted x (y : M) hs, G.trans_restricted (y : M) x hs⟩
+  fun y ↦ ⟨G.trans_restricted he (G.chart_mem_maximalAtlas (y : M)) hs,
+    G.trans_restricted (G.chart_mem_maximalAtlas (y : M)) he hs⟩
 
 /-! ## Structomorphisms -/
 
@@ -380,38 +384,38 @@ charts, belongs to `G`. We avoid the word diffeomorph as it is too related to th
 and use structomorph instead. -/
 structure Structomorph (G : StructureGroupoid H) (M : Type*) (M' : Type*) [TopologicalSpace M]
   [TopologicalSpace M'] [ChartedSpace H M] [ChartedSpace H M'] extends Homeomorph M M' where
-  symm_trans_chartAt_mem : ∀ (x : M) (y : M'),
+  chartAt_symm_trans_chartAt_mem : ∀ (x : M) (y : M'),
     (chartAt H x).symm ≫ₕ toHomeomorph.toOpenPartialHomeomorph ≫ₕ chartAt H y ∈ G
 
 variable [TopologicalSpace M'] [TopologicalSpace M''] {G : StructureGroupoid H} [ChartedSpace H M']
   [ChartedSpace H M'']
 
-@[deprecated Structomorph.symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
+@[deprecated Structomorph.chartAt_symm_trans_chartAt_mem +typeChanged (since := "2026-12-23")]
 theorem Structomorph.mem_groupoid (e : Structomorph G M M') (c : OpenPartialHomeomorph M H)
     (c' : OpenPartialHomeomorph M' H) (hc : c ∈ atlas H M) (hc' : c' ∈ atlas H M') :
     c.symm ≫ₕ e.toHomeomorph.toOpenPartialHomeomorph ≫ₕ c' ∈ G := by
   obtain ⟨x, rfl⟩ := hc
   obtain ⟨y, rfl⟩ := hc'
-  exact e.symm_trans_chartAt_mem x y
+  exact e.chartAt_symm_trans_chartAt_mem x y
 
 /-- The identity is a diffeomorphism of any charted space, for any groupoid. -/
 def Structomorph.refl (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [HasGroupoid M G] :
     Structomorph G M M where
   toHomeomorph := Homeomorph.refl M
-  symm_trans_chartAt_mem x y := by simp [G.chartAt_symm_trans_chartAt_mem]
+  chartAt_symm_trans_chartAt_mem x y := by simp [G.chartAt_symm_trans_chartAt_mem]
 
 /-- The inverse of a structomorphism is a structomorphism. -/
 def Structomorph.symm (e : Structomorph G M M') : Structomorph G M' M where
   toHomeomorph := e.toHomeomorph.symm
-  symm_trans_chartAt_mem x y := by
+  chartAt_symm_trans_chartAt_mem x y := by
     simpa [OpenPartialHomeomorph.trans_assoc, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
-      using G.symm <| e.symm_trans_chartAt_mem y x
+      using G.symm <| e.chartAt_symm_trans_chartAt_mem y x
 
 /-- The composition of structomorphisms is a structomorphism. -/
 def Structomorph.trans (e : Structomorph G M M') (e' : Structomorph G M' M'') :
     Structomorph G M M'' :=
   { Homeomorph.trans e.toHomeomorph e'.toHomeomorph with
-    symm_trans_chartAt_mem p q := by
+    chartAt_symm_trans_chartAt_mem p q := by
       /- Let c and c' be two charts in M and M''. We want to show that e' ∘ e is smooth in these
       charts, around any point x. For this, let y = e (c⁻¹ x), and consider a chart g around y.
       Then g ∘ e ∘ c⁻¹ and c' ∘ e' ∘ g⁻¹ are both smooth as e and e' are structomorphisms, so
@@ -439,7 +443,8 @@ def Structomorph.trans (e : Structomorph G M M') (e' : Structomorph G M' M'') :
         · exact hg₂
       refine ⟨s, open_s, this, ?_⟩
       let F₁ := (c.symm ≫ₕ f₁ ≫ₕ g) ≫ₕ g.symm ≫ₕ f₂ ≫ₕ c'
-      have A : F₁ ∈ G := G.trans (e.symm_trans_chartAt_mem p y) (e'.symm_trans_chartAt_mem y q)
+      have A : F₁ ∈ G :=
+        G.trans (e.chartAt_symm_trans_chartAt_mem p y) (e'.chartAt_symm_trans_chartAt_mem y q)
       let F₂ := (c.symm ≫ₕ f ≫ₕ c').restr s
       have : F₁ ≈ F₂ := calc
         F₁ ≈ c.symm ≫ₕ f₁ ≫ₕ (g ≫ₕ g.symm) ≫ₕ f₂ ≫ₕ c' := by
@@ -457,19 +462,19 @@ def Structomorph.trans (e : Structomorph G M M') (e' : Structomorph G M' M'') :
       have : F₂ ∈ G := G.mem_of_eqOnSource A (Setoid.symm this)
       exact this }
 
-/-- Restricting a preferred chart to its source `s ⊆ M` yields a chart in the maximal atlas
-of `s`. -/
-theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype (x : M)
+/-- Restricting a chart in the maximal atlas to its source `s ⊆ M` yields a chart in the maximal
+atlas of `s`. -/
+theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype
+    {e : OpenPartialHomeomorph M H} (he : e ∈ G.maximalAtlas M)
     [HasGroupoid M G] [ClosedUnderRestriction G] :
-    let e := chartAt H x
     let s := { carrier := e.source, is_open' := e.open_source : Opens M }
     let t := { carrier := e.target, is_open' := e.open_target : Opens H }
     ∀ y : t,
       e.toHomeomorphSourceTarget.toOpenPartialHomeomorph ≫ₕ chartAt (M := t) H y ∈
         G.maximalAtlas s := by
-  intro e s t y
-  have hs : Nonempty e.source := ⟨⟨x, mem_chart_source H x⟩⟩
-  have : Nonempty t := nonempty_coe_sort.mpr (e.mapsTo.nonempty (nonempty_coe_sort.mp hs))
+  intro s t y
+  have hs : Nonempty e.source := ⟨⟨e.symm y, e.map_target y.property⟩⟩
+  have : Nonempty t := ⟨y⟩
   -- As H has only one chart, `chartAt H y` is the identity: i.e., `chartAt H y` is the inclusion.
   rw [Opens.chartAt_eq, chartAt_self_eq]
   -- Our expression equals this chart, at least on its source.
@@ -484,22 +489,22 @@ theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype (x : M)
           Homeomorph.toOpenPartialHomeomorph_apply, Opens.openPartialHomeomorphSubtypeCoe_source,
           preimage_univ, inter_self, subtypeRestr_source, goal, s]
         exact Subtype.coe_preimage_self _ |>.symm, by intro _ _; rfl⟩
-  exact G.mem_maximalAtlas_of_eqOnSource (M := s) this (G.subtypeRestr_mem_maximalAtlas x hs)
+  exact G.mem_maximalAtlas_of_eqOnSource (M := s) this (G.subtypeRestr_mem_maximalAtlas he hs)
 
-/-- Each preferred chart of a charted space is a structomorphism between its source and target. -/
-def OpenPartialHomeomorph.toStructomorph (x : M) [HasGroupoid M G] [ClosedUnderRestriction G] :
-    let e := chartAt H x
+/-- Each chart in the maximal atlas of a charted space is a structomorphism between its source and
+target. -/
+def OpenPartialHomeomorph.toStructomorph {e : OpenPartialHomeomorph M H}
+    (he : e ∈ G.maximalAtlas M) [HasGroupoid M G] [ClosedUnderRestriction G] :
     let s : Opens M := { carrier := e.source, is_open' := e.open_source }
     let t : Opens H := { carrier := e.target, is_open' := e.open_target }
     Structomorph G s t :=
-  { (chartAt H x).toHomeomorphSourceTarget with
-    symm_trans_chartAt_mem := fun y z ↦
+  { e.toHomeomorphSourceTarget with
+    chartAt_symm_trans_chartAt_mem := fun y z ↦
       -- The model space `H` has only one chart, hence `chartAt H z` is the inclusion.
-      -- Then, compatibility of `G` *almost* yields our claim --- except that `chartAt H x` is a
-      -- chart on `M` and `chartAt H y` is one on `s`: we need to show that restricting
-      -- `chartAt H x` to `s` and composing with `chartAt H z` yields a chart in the maximal atlas
-      -- of `s`.
+      -- Then, compatibility of `G` *almost* yields our claim --- except that `e` is a chart on `M`
+      -- and `chartAt H y` is one on `s`: we need to show that restricting `e` to `s` and composing
+      -- with `chartAt H z` yields a chart in the maximal atlas of `s`.
       G.compatible_of_mem_maximalAtlas (G.chart_mem_maximalAtlas y)
-        (G.restriction_mem_maximalAtlas_subtype x z) }
+        (G.restriction_mem_maximalAtlas_subtype he z) }
 
 end HasGroupoid

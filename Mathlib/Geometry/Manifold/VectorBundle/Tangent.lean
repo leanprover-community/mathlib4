@@ -18,14 +18,15 @@ already been defined as a type synonym for `E`, and the tangent bundle `TangentB
 abbrev of `Bundle.TotalSpace E (TangentSpace I : M → Type _)`.
 
 In this file, when `M` is `C^1`, we construct a vector bundle structure
-on `TangentBundle I M` using the `VectorBundleCore` construction indexed by the charts of `M`
-with fibers `E`. Given two charts `i, j : OpenPartialHomeomorph M H`, the coordinate change
-between `i` and `j` at a point `x : M` is the derivative of the composite
+on `TangentBundle I M` using the `VectorBundleCore` construction indexed by the points of `M`
+with fibers `E`. Given two points `i j : M` with preferred charts `e = chartAt H i` and
+`e' = chartAt H j`, the coordinate change between `i` and `j` at a point `x : M` is the derivative
+of the composite
 ```
-  I.symm   i.symm    j     I
+  I.symm   e.symm    e'    I
 E -----> H -----> M --> H --> E
 ```
-within the set `range I ⊆ E` at `I (i x) : E`.
+within the set `range I ⊆ E` at `I (e x) : E`.
 This defines a vector bundle `TangentBundle` with fibers `TangentSpace`.
 
 ## Main definitions and results
@@ -53,20 +54,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω} {E : Type*
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Auxiliary lemma for tangent spaces: the derivative of a coordinate change between two charts is
-  `C^n` on its source. -/
-theorem contDiffOn_fderiv_coord_change [IsManifold I (n + 1) M]
-    (i j : M) :
-    ContDiffOn 𝕜 n
-      (fderivWithin 𝕜 ((chartAt H j).extend I ∘ ((chartAt H i).extend I).symm) (range I))
-      (((chartAt H i).extend I).symm ≫ (chartAt H j).extend I).source := by
-  have h : (((chartAt H i).extend I).symm ≫ (chartAt H j).extend I).source ⊆ range I := by
+/-- Auxiliary lemma for tangent spaces: the derivative of a coordinate change between two charts in
+the maximal atlas is `C^n` on its source. -/
+theorem contDiffOn_fderiv_coord_change {e e' : OpenPartialHomeomorph M H}
+    (he : e ∈ maximalAtlas I (n + 1) M) (he' : e' ∈ maximalAtlas I (n + 1) M) :
+    ContDiffOn 𝕜 n (fderivWithin 𝕜 (e'.extend I ∘ (e.extend I).symm) (range I))
+      ((e.extend I).symm ≫ e'.extend I).source := by
+  have h : ((e.extend I).symm ≫ e'.extend I).source ⊆ range I := by
     refine I.extendCoordChange_source.trans_subset ?_; apply image_subset_range
   intro x hx
   refine (ContDiffWithinAt.fderivWithin_right ?_ I.uniqueDiffOn le_rfl
     <| h hx).mono h
-  refine (I.contDiffOn_extendCoordChange (chart_mem_maximalAtlas i)
-    (chart_mem_maximalAtlas j) x hx).mono_of_mem_nhdsWithin ?_
+  refine (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin ?_
   exact I.extendCoordChange_source_mem_nhdsWithin hx
 
 open IsManifold
@@ -76,19 +75,19 @@ variable [IsManifold I 1 M] [IsManifold I' 1 M']
 variable (I M) in
 /-- Let `M` be a `C^1` manifold with model `I` on `(E, H)`.
 Then `tangentBundleCore I M` is the vector bundle core for the tangent bundle over `M`.
-It is indexed by `M` itself (the index `i` stands for the preferred chart `chartAt H i`), with fiber
-`E` and its change of coordinates from the chart `i`
-to the chart `j` at point `x : M` is the derivative of the composite
+It is indexed by the points of `M`, with fiber `E`. Given two points `i j : M` with preferred charts
+`e = chartAt H i` and `e' = chartAt H j`, the change of coordinates from `i` to `j` at a point
+`x : M` is the derivative of the composite
 ```
-  I.symm   i.symm    j     I
+  I.symm   e.symm    e'    I
 E -----> H -----> M --> H --> E
 ```
-within the set `range I ⊆ E` at `I (i x) : E`. -/
+within the set `range I ⊆ E` at `I (e x) : E`. -/
 @[simps indexAt coordChange]
 def tangentBundleCore : VectorBundleCore 𝕜 M E M where
   baseSet i := (chartAt H i).source
   isOpen_baseSet i := (chartAt H i).open_source
-  indexAt := id
+  indexAt x := x
   mem_baseSet_at := mem_chart_source H
   coordChange i j x :=
     fderivWithin 𝕜 ((chartAt H j).extend I ∘ ((chartAt H i).extend I).symm) (range I)
@@ -101,7 +100,8 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
     · simp_rw [Function.comp_apply, (chartAt H i).extend_left_inv hx]
   continuousOn_coordChange i j := by
     have : IsManifold I (0 + 1) M := by simpa
-    refine (contDiffOn_fderiv_coord_change (n := 0) i j).continuousOn.comp
+    refine (contDiffOn_fderiv_coord_change (n := 0) (chart_mem_maximalAtlas i)
+      (chart_mem_maximalAtlas j)).continuousOn.comp
       ((chartAt H i).continuousOn_extend.mono ?_) ?_
     · rw [(chartAt H i).extend_source]; exact inter_subset_left
     exact .of_image_subset ((chartAt H i).extend_image_source_inter (chartAt H j)).subset
@@ -131,14 +131,6 @@ theorem tangentBundleCore_baseSet (i) :
 theorem tangentBundleCore_localTriv_baseSet (i) :
     ((tangentBundleCore I M).localTriv i).baseSet = (chartAt H i).source := rfl
 
-theorem tangentBundleCore_coordChange_eq (x x' z : M) :
-    (tangentBundleCore I M).coordChange x x' z =
-      fderivWithin 𝕜 (extChartAt I x' ∘ (extChartAt I x).symm) (range I) (extChartAt I x z) :=
-  rfl
-
-@[deprecated (since := "2026-12-23")]
-alias tangentBundleCore_coordChange_achart := tangentBundleCore_coordChange_eq
-
 section tangentCoordChange
 
 variable (I) in
@@ -155,6 +147,9 @@ abbrev tangentCoordChange (x y : M) : M → E →L[𝕜] E :=
 
 lemma tangentCoordChange_def {x y z : M} : tangentCoordChange I x y z =
     fderivWithin 𝕜 (extChartAt I y ∘ (extChartAt I x).symm) (range I) (extChartAt I x z) := rfl
+
+@[deprecated (since := "2026-12-23")]
+alias tangentBundleCore_coordChange_achart := tangentCoordChange_def
 
 lemma tangentCoordChange_self {x z : M} {v : E} (h : z ∈ (extChartAt I x).source) :
     tangentCoordChange I x x z v = v := by
@@ -326,7 +321,8 @@ lemma tangentBundleCore.isContMDiff [h : IsManifold I (n + 1) M] :
   refine ⟨fun i j => ?_⟩
   rw [contMDiffOn_iff_source_of_mem_maximalAtlas (chart_mem_maximalAtlas i),
     contMDiffOn_iff_contDiffOn]
-  · refine ((contDiffOn_fderiv_coord_change (I := I) i j).congr fun x hx => ?_).mono ?_
+  · refine ((contDiffOn_fderiv_coord_change (I := I) (chart_mem_maximalAtlas i)
+      (chart_mem_maximalAtlas j)).congr fun x hx => ?_).mono ?_
     · rw [PartialEquiv.trans_source'] at hx
       simp_rw [Function.comp_apply, tangentBundleCore_coordChange,
         ((chartAt H i).extend I).right_inv hx.1]
