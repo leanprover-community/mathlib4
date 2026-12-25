@@ -67,7 +67,7 @@ theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X 
     simp [U, isGLB_lt_iff (h𝓕 x)]
   have (d : E) : ∃ A ⊆ 𝓕, A.Countable ∧ {x | s x < d} = ⋃ f ∈ A, U f d := by
     simp_rw [this d]
-    rcases eq_open_union_countable (fun f : 𝓕 ↦ U f d) (fun f ↦ U_open f.property d) with
+    rcases exists_countable_biUnion_eq_iUnion_of_isOpen (fun f : 𝓕 ↦ U_open f.property d) with
       ⟨t, t_count, ht⟩
     use (↑) '' t, image_val_subset, t_count.image _
     rw [← ht, biUnion_image]
