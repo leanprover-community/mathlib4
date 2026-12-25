@@ -17,11 +17,9 @@ of categories `Karoubi (HomologicalComplex C c) ≌ HomologicalComplex (Karoubi 
 
 When the category `C` is idempotent complete, it is shown that
 `HomologicalComplex (Karoubi C) c` is also idempotent complete.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -147,7 +145,7 @@ def unitIso : 𝟭 (Karoubi (HomologicalComplex C c)) ≅ functor ⋙ inverse wh
           comm := by
             ext n
             dsimp
-            simp only [HomologicalComplex.p_idem] }
+            simp }
       naturality := fun P Q φ => by
         ext
         dsimp
@@ -159,23 +157,23 @@ def unitIso : 𝟭 (Karoubi (HomologicalComplex C c)) ≅ functor ⋙ inverse wh
             { f := fun n => P.p.f n
               comm' := fun i j _ => by
                 dsimp
-                simp only [HomologicalComplex.Hom.comm, assoc, HomologicalComplex.p_idem] }
+                simp }
           comm := by
             ext n
             dsimp
-            simp only [HomologicalComplex.p_idem] }
+            simp }
       naturality := fun P Q φ => by
         ext
         dsimp
-        simp only [HomologicalComplex.comp_p_d, HomologicalComplex.p_comp_d] }
+        simp }
   hom_inv_id := by
     ext
     dsimp
-    simp only [HomologicalComplex.p_idem]
+    simp
   inv_hom_id := by
     ext
     dsimp
-    simp only [HomologicalComplex.p_idem]
+    simp
 
 end KaroubiHomologicalComplexEquivalence
 

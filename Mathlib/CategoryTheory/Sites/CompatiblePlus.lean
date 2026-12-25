@@ -16,7 +16,6 @@ preserve the correct limits and colimits.
 
 See `CategoryTheory/Sites/CompatibleSheafification` for the compatibility
 of sheafification, which follows easily from the content in this file.
-
 -/
 
 @[expose] public section
@@ -194,7 +193,7 @@ theorem whiskerRight_toPlus_comp_plusCompIso_hom :
   dsimp only [diagram] -- Need to unfold `diagram` before `ext` applies.
   ext a
   rw [Category.assoc, diagramCompIso_hom_ι, ← F.map_comp]
-  simp only [unop_op, limit.lift_π, Multifork.ofι_π_app, Functor.comp_obj, Functor.comp_map]
+  simp [unop_op]
 
 @[simp]
 theorem toPlus_comp_plusCompIso_inv :

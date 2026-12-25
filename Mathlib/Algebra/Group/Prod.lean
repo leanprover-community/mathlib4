@@ -111,7 +111,7 @@ instance [Monoid M] [Monoid N] [HasUniqueRoots M] [HasUniqueRoots N] :
   pow_left_injective n hn a b hab := by
     ext <;> apply pow_left_injective hn; exacts [congr(($hab).1), congr(($hab).2)]
 
-@[to_additive Prod.subNegMonoid]
+@[to_additive]
 instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
   div_eq_mul_inv _ _ := by ext <;> exact div_eq_mul_inv ..
   zpow z a := ⟨ZPow.zpow z a.1, ZPow.zpow z a.2⟩
@@ -166,7 +166,7 @@ instance [RightCancelMonoid M] [RightCancelMonoid N] : RightCancelMonoid (M × N
 
 @[to_additive]
 instance [CancelMonoid M] [CancelMonoid N] : CancelMonoid (M × N) :=
-  { mul_right_cancel _ _ := by simp only [mul_left_inj, imp_self, forall_const] }
+  { mul_right_cancel _ _ := by simp }
 
 @[to_additive]
 instance instCommMonoid [CommMonoid M] [CommMonoid N] : CommMonoid (M × N) :=
@@ -262,7 +262,7 @@ theorem snd_comp_prod (f : M →ₙ* N) (g : M →ₙ* P) : (snd N P).comp (f.pr
 
 @[to_additive (attr := simp) prod_unique]
 theorem prod_unique (f : M →ₙ* N × P) : ((fst N P).comp f).prod ((snd N P).comp f) = f :=
-  ext fun x => by simp only [prod_apply, coe_fst, coe_snd, comp_apply]
+  ext fun x => by simp [comp_apply]
 
 end Prod
 
@@ -323,7 +323,7 @@ namespace MonoidHom
 variable (M N) [MulOneClass M] [MulOneClass N]
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `M`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `A` -/]
 def fst : M × N →* M :=
@@ -332,7 +332,7 @@ def fst : M × N →* M :=
     map_mul' := fun _ _ => rfl }
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `N`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `B` -/]
 def snd : M × N →* N :=
@@ -416,7 +416,7 @@ theorem coe_prod (f : M →* N) (g : M →* P) : ⇑(f.prod g) = Function.prod f
   rfl
 
 @[to_additive (attr := simp) prod_apply]
-theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
+protected theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
   rfl
 
 @[to_additive (attr := simp) fst_comp_prod]
@@ -670,8 +670,8 @@ Used mainly to define the natural topology of `αˣ`. -/
 def embedProduct (α : Type*) [Monoid α] : αˣ →* α × αᵐᵒᵖ where
   toFun x := ⟨x, op ↑x⁻¹⟩
   map_one' := by
-    simp only [inv_one, Units.val_one, op_one, Prod.mk_eq_one, and_self_iff]
-  map_mul' x y := by simp only [mul_inv_rev, op_mul, Units.val_mul, Prod.mk_mul_mk]
+    simp
+  map_mul' x y := by simp
 
 @[to_additive]
 theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (embedProduct α) :=
@@ -680,7 +680,6 @@ theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (em
 end Units
 
 /-! ### Multiplication and division as homomorphisms -/
-
 
 section BundledMulDiv
 

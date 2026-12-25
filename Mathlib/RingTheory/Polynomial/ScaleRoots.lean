@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Splits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scaling the roots of a polynomial
 
@@ -18,7 +15,6 @@ be the polynomial with root `r * s` for each root `r` of `p` and proves some bas
 -/
 
 @[expose] public section
-
 
 variable {R S A K : Type*}
 

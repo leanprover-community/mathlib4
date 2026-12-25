@@ -34,7 +34,6 @@ import Mathlib.Algebra.Order.Ring.Abs
 ## Tags
 
 arithmetic functions, dirichlet convolution, divisors
-
 -/
 
 @[expose] public section
@@ -91,19 +90,19 @@ theorem moebius_sq_eq_one_of_squarefree {l : ℕ} (hl : Squarefree l) : μ l ^ 2
   rw [moebius_apply_of_squarefree hl, ← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
 
 theorem abs_moebius_eq_one_of_squarefree {l : ℕ} (hl : Squarefree l) : |μ l| = 1 := by
-  simp only [moebius_apply_of_squarefree hl, abs_pow, abs_neg, abs_one, one_pow]
+  simp [moebius_apply_of_squarefree hl]
 
 theorem moebius_sq {n : ℕ} :
     μ n ^ 2 = if Squarefree n then 1 else 0 := by
   split_ifs with h
   · exact moebius_sq_eq_one_of_squarefree h
-  · simp only [moebius_eq_zero_of_not_squarefree h, zero_pow (show 2 ≠ 0 by simp)]
+  · simp [moebius_eq_zero_of_not_squarefree h, zero_pow (show 2 ≠ 0 by simp)]
 
 theorem abs_moebius {n : ℕ} :
     |μ n| = if Squarefree n then 1 else 0 := by
   split_ifs with h
   · exact abs_moebius_eq_one_of_squarefree h
-  · simp only [moebius_eq_zero_of_not_squarefree h, abs_zero]
+  · simp [moebius_eq_zero_of_not_squarefree h]
 
 theorem abs_moebius_le_one {n : ℕ} : |μ n| ≤ 1 := by
   rw [abs_moebius, apply_ite (· ≤ 1)]
@@ -199,6 +198,12 @@ theorem coe_moebius_mul_coe_zeta [Ring R] : (μ * ζ : ArithmeticFunction R) = 1
 theorem coe_zeta_mul_coe_moebius [Ring R] : (ζ * μ : ArithmeticFunction R) = 1 := by
   rw [← coe_coe, ← intCoe_mul, coe_zeta_mul_moebius, intCoe_one]
 
+theorem sum_Ioc_moebius_mul_div_eq_one [Ring R] {N : ℕ} (hN : N ≠ 0) :
+    ∑ n ∈ Ioc 0 N, (μ n : R) * (N / n : ℕ) = 1 := by
+  simp_rw [← intCoe_apply, ← sum_Ioc_mul_zeta_eq_sum, coe_moebius_mul_coe_zeta]
+  rw [sum_eq_single_of_mem 1 (by simp [one_le_iff_ne_zero, hN]) fun n _ ↦ one_apply_ne,
+    one_one]
+
 section CommRing
 
 variable [CommRing R]
@@ -241,7 +246,7 @@ theorem sum_eq_iff_sum_smul_moebius_eq [AddCommGroup R] {f g : ℕ → R} :
       rw [sum_congr rfl fun x hx => ite_eq_right (pos_of_mem_divisors hx).ne']
   trans μ • g' = f'
   · constructor <;> intro h <;>
-      simp only [← h, ← mul_smul, moebius_mul_coe_zeta, coe_zeta_mul_moebius, one_smul]
+      simp [← h, ← mul_smul]
   · rw [ArithmeticFunction.ext_iff]
     apply forall_congr'
     intro n

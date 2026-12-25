@@ -157,8 +157,8 @@ theorem mk_coord_apply_ne {i j : ι} (h : j ≠ i) : (Basis.mk hli hsp).coord i 
 theorem mk_coord_apply [DecidableEq ι] {i j : ι} :
     (Basis.mk hli hsp).coord i (v j) = if j = i then 1 else 0 := by
   rcases eq_or_ne j i with h | h
-  · simp only [h, ite_true, mk_coord_apply_eq i]
-  · simp only [h, ite_false, mk_coord_apply_ne h]
+  · simp [h, mk_coord_apply_eq i]
+  · simp [h, mk_coord_apply_ne h]
 
 end Coord
 
@@ -311,8 +311,8 @@ theorem basis_singleton_iff {R M : Type*} [Ring R] [IsDomain R] [AddCommGroup M]
         right_inv := fun y => ?_
         map_add' := fun y z => ?_
         map_smul' := fun c y => ?_ }⟩
-    · simp [Finsupp.add_apply, add_smul]
-    · simp only [Finsupp.coe_smul, Pi.smul_apply, RingHom.id_apply]
+    · simp [add_smul]
+    · simp only [smul_apply, RingHom.id_apply]
       rw [← smul_assoc]
     · refine smul_left_injective _ nz ?_
       simp only [Finsupp.single_eq_same]

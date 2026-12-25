@@ -22,7 +22,6 @@ given by the colimit API. We also show that when an inductive system
 involves only monomorphisms, then the "inclusion" morphism
 into the colimit is also a monomorphism (assuming `J`
 is filtered and `C` satisfies AB5).
-
 -/
 
 @[expose] public section
@@ -82,7 +81,7 @@ lemma IsColimit.mono_ι_app_of_isFiltered
     { app j := X.map j.hom
       naturality _ _ g := by
         dsimp
-        simp only [Category.id_comp, ← X.map_comp, Under.w] }
+        simp [← X.map_comp] }
   have := NatTrans.mono_of_mono_app f
   exact colim.map_mono' f (isColimitConstCocone _ _)
     ((Functor.Final.isColimitWhiskerEquiv _ _).symm hc) (c.ι.app j₀) (by cat_disch)

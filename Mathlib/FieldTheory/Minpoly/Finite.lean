@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -15,7 +15,6 @@ import Mathlib.RingTheory.FiniteType
 
 This file proves the bound on the degree of a minimal polynomial on an algebra
 that is finite as a module.
-
 -/
 
 public section

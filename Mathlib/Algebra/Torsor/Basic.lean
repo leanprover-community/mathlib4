@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Torsor.Defs
 
 import Mathlib.Algebra.Group.Action.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsors of group actions
 
@@ -25,7 +22,6 @@ increasing imports there.
 @[expose] public section
 
 open scoped Pointwise
-
 
 section General
 
@@ -278,7 +274,7 @@ abbrev Function.Injective.torsor {G P Q : Type*}
     (smul : ∀ (c : G) (x : Q), f (c • x) = c • f x)
     (sdiv : ∀ (x y : Q), x /ₛ y = f x /ₛ f y) : Torsor G Q where
   __ := hf.mulAction f smul
-  sdiv_smul' x y := hf <| by simp only [sdiv, smul, sdiv_smul]
+  sdiv_smul' x y := hf <| by simp [sdiv, smul]
   smul_sdiv' c x := by simp [sdiv, smul]
 
 /-- Pushforward of a torsor along a surjective map. -/

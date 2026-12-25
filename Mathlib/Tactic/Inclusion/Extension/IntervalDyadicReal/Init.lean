@@ -6,11 +6,8 @@ Authors: David Ledvinka
 module
 
 public meta import Mathlib.Tactic.Inclusion.Core.Extensions
-public import Mathlib.Data.Dyadic
-public import Mathlib.Tactic.Inclusion.Extension.Interval
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Tactic.Inclusion.Extension.Interval.Basic
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Dyadic
 
 /-!
 # Initialization for the dyadic real interval extension family

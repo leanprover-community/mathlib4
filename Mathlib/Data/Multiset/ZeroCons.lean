@@ -48,7 +48,6 @@ namespace Multiset
 
 /-! ### Empty multiset -/
 
-
 /-- `0 : Multiset α` is the empty set -/
 protected def zero : Multiset α :=
   @nil α
@@ -130,7 +129,7 @@ section Rec
 variable {motive : Multiset α → Sort*}
 
 /-- Dependent recursor on multisets.
-TODO: should be @[recursor 6], but then the definition of `Multiset.pi` fails with a stack
+TODO: should be `@[recursor 6]`, but then the definition of `Multiset.pi` fails with a stack
 overflow in `whnf`.
 -/
 @[elab_as_elim]
@@ -182,7 +181,7 @@ theorem mem_cons_self (a : α) (s : Multiset α) : a ∈ a ::ₘ s :=
 
 theorem forall_mem_cons {p : α → Prop} {a : α} {s : Multiset α} :
     (∀ x ∈ a ::ₘ s, p x) ↔ p a ∧ ∀ x ∈ s, p x :=
-  Quotient.inductionOn' s fun _ => List.forall_mem_cons
+  Quotient.inductionOn s fun _ => List.forall_mem_cons
 
 theorem exists_cons_of_mem {s : Multiset α} {a : α} : a ∈ s → ∃ t, s = a ::ₘ t :=
   Quot.inductionOn s fun l (h : a ∈ l) =>
@@ -242,7 +241,6 @@ end Mem
 
 /-! ### Singleton -/
 
-
 instance : Singleton α (Multiset α) :=
   ⟨fun a => a ::ₘ 0⟩
 
@@ -259,7 +257,7 @@ theorem coe_singleton (a : α) : ([a] : Multiset α) = {a} :=
 
 @[simp]
 theorem mem_singleton {a b : α} : b ∈ ({a} : Multiset α) ↔ b = a := by
-  simp only [← cons_zero, mem_cons, iff_self, or_false, notMem_zero]
+  simp [← cons_zero]
 
 theorem mem_singleton_self (a : α) : a ∈ ({a} : Multiset α) := by
   rw [← cons_zero]
@@ -283,7 +281,6 @@ theorem pair_comm (x y : α) : ({x, y} : Multiset α) = {y, x} :=
   cons_swap x y 0
 
 /-! ### `Multiset.Subset` -/
-
 
 section Subset
 variable {s : Multiset α} {a : α}
@@ -398,7 +395,7 @@ theorem singleton_le {a : α} {s : Multiset α} : {a} ≤ s ↔ a ∈ s :=
     e.symm ▸ cons_le_cons _ (zero_le _)⟩
 
 @[simp] lemma le_singleton : s ≤ {a} ↔ s = 0 ∨ s = {a} :=
-  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe'', coe_le,
+  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe', coe_le,
     coe_eq_zero, coe_eq_coe, perm_singleton, subperm_singleton_iff]
 
 @[simp] lemma lt_singleton : s < {a} ↔ s = 0 := by
@@ -428,7 +425,7 @@ theorem card_cons (a : α) (s : Multiset α) : card (a ::ₘ s) = card s + 1 :=
 
 @[simp]
 theorem card_singleton (a : α) : card ({a} : Multiset α) = 1 := by
-  simp only [← cons_zero, card_zero, card_cons]
+  simp [← cons_zero]
 
 theorem card_pair (a b : α) : card {a, b} = 2 := by
   rw [insert_eq_cons, card_cons, card_singleton]

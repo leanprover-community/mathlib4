@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -17,17 +17,19 @@ as predicates on `Subsemiring R`.
 ## Definitions
 
 * `IsOrdering`: an ordering is a subsemiring `O` such that `O ∪ -O = R` and
-the support `O ∩ -O` of `O` forms a prime ideal.
+  the support `O ∩ -O` of `O` forms a prime ideal.
 * `IsPreordering`: a preordering is a subsemiring that contains all squares, but not `-1`.
 
 All orderings are preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, T.Y. Lam][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section
+
+open scoped Pointwise
 
 namespace Subsemiring
 
@@ -69,7 +71,7 @@ namespace IsPreordering
 
 @[simp, membership =>]
 protected theorem mul_self_mem (hS : IsPreordering S) (x : R) : x * x ∈ S := by
-  grind [mem_of_isSquare, IsSquare.mul_self]
+  grind [mem_of_isSquare]
 
 @[simp, membership =>]
 protected theorem pow_two_mem (hS : IsPreordering S) (x : R) : x ^ 2 ∈ S := by
@@ -80,12 +82,12 @@ theorem sumSq_le (hS : IsPreordering S) : .sumSq R ≤ S := by
   exact fun _ ↦ hS.mem_of_isSquare
 
 protected theorem mem_of_isSumSq (hS : IsPreordering S) {x : R} (hx : IsSumSq x) : x ∈ S := by
-   grind [membership, hS.sumSq_le, mem_sumSq]
+   grind [membership, hS.sumSq_le]
 
 grind_pattern [membership] IsPreordering.mem_of_isSumSq => S.IsPreordering, x ∈ S
 
 theorem of_sumSq_le (hS : .sumSq R ≤ S) (h : -1 ∉ S) : IsPreordering S where
-  mem_of_isSquare := by grind [membership, mem_sumSq, IsSquare.isSumSq]
+  mem_of_isSquare := by grind [membership]
 
 theorem of_isSpanning (hS : S.IsSpanning) (h : S ≠ ⊤) : S.IsPreordering :=
   .of_sumSq_le hS.sumSq_le <| by
@@ -205,7 +207,7 @@ theorem copy_eq (P : RingPreordering R) (S : Set R) (hS : S = P) : P.copy S hS =
 end copy
 
 /-!
-#### Support
+## Support
 -/
 
 section supportAddSubgroup
@@ -280,6 +282,7 @@ end support
 
 /--
 An ordering `O` on a ring `R` is a preordering such that
+
 1. `O` contains either `x` or `-x` for each `x` in `R` and
 2. the support of `O` is a prime ideal.
 -/

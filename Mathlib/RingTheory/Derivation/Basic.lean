@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
 
+import Mathlib.Algebra.Group.Action.FunLike
+
 /-!
 # Derivations
 
@@ -17,21 +19,22 @@ This file defines derivation. A derivation `D` from the `R`-algebra `A` to the `
 
 ## Main results
 
-- `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
-- `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
+* `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
+* `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
   and the composition is bilinear.
 
 See `Mathlib/RingTheory/Derivation/Lie.lean` for
-- `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
+
+* `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
 
 and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
-- `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
+
+* `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
   of `B` corresponds to the lifts `A →ₐ[R] B` of the map `A →ₐ[R] B ⧸ I`.
 
 ## Future project
 
-- Generalize derivations into bimodules.
-
+* Generalize derivations into bimodules.
 -/
 
 @[expose] public section
@@ -61,7 +64,6 @@ variable [CommSemiring R] [CommSemiring A] [CommSemiring B] [AddCommMonoid M]
 variable [Algebra R A] [Algebra R B]
 variable [Module A M] [Module B M] [Module R M]
 
-
 variable (D : Derivation R A M) {D1 D2 : Derivation R A M} (r : R) (a b : A)
 
 @[macro_inline]
@@ -77,7 +79,7 @@ instance : AddMonoidHomClass (Derivation R A M) A M where
 theorem toFun_eq_coe : D.toFun = ⇑D :=
   rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (D : Derivation R A M) : A → M := D
 
 initialize_simps_projections Derivation (toFun → apply)
@@ -218,7 +220,7 @@ variable [Monoid T] [DistribMulAction T M] [SMulCommClass R T M] [SMulCommClass 
 
 instance : SMul S (Derivation R A M) :=
   ⟨fun r D =>
-    { toLinearMap := r • D.1
+    { toLinearMap := r • D.toLinearMap
       map_one_eq_zero' := by rw [LinearMap.smul_apply, coeFn_coe, D.map_one_eq_zero, smul_zero]
       leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, leibniz, smul_add,
         smul_comm r (_ : A) (_ : M)] }⟩
@@ -384,7 +386,8 @@ variable {F : Type*} [FunLike F A M] [AlgHomClass F R A M]
 /--
 Lift a derivation via an algebra homomorphism `f` with a right inverse such that
 `f(x) = 0 → f(d(x)) = 0`. This gives the derivation `f ∘ d ∘ f⁻¹`.
-This is needed for an argument in [Rosenlicht, M. Integration in finite terms][Rosenlicht_1972].
+This is needed for an argument in {cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite
+terms].
 -/
 def liftOfRightInverse {f : F} {f_inv : M → A} (hf : Function.RightInverse f_inv f)
     ⦃d : Derivation R A A⦄ (hd : ∀ x, f x = 0 → f (d x) = 0) : Derivation R M M where
