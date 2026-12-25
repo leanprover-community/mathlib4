@@ -443,6 +443,7 @@ public import Mathlib.Algebra.Group.NatPowAssoc
 public import Mathlib.Algebra.Group.Opposite
 public import Mathlib.Algebra.Group.PNatPowAssoc
 public import Mathlib.Algebra.Group.PUnit
+public import Mathlib.Algebra.Group.Pi.AddChar
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Algebra.Group.Pi.Lemmas

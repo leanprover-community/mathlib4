@@ -6,6 +6,7 @@ Authors: Moe Tabei
 module
 
 public import Mathlib.Algebra.Group.Nat.AddChar
+public import Mathlib.Algebra.Group.Pi.AddChar
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Probability.Moments.Basic
@@ -180,13 +181,13 @@ variable {X : Ω → ℕ} {t s : ℝ}
 /-- Probability generating function of an `ℕ`-valued random variable `X`: the function
 `t ↦ μ[t ^ X]`. This is the Z-transform of `X` at the character `n ↦ t ^ n` of `ℕ`. -/
 abbrev pgf (X : Ω → ℕ) (μ : Measure Ω) (t : ℝ) : ℝ :=
-  zTransform X μ (.natPow t)
+  zTransform X μ (.pow t)
 
 /-- Multivariate probability generating function of a random variable `X` valued in `ι → ℕ`: the
 function `t ↦ μ[∏ i, t i ^ X i]`. This is the Z-transform of `X` at the character
 `n ↦ ∏ i, t i ^ n i` of `ι → ℕ`. -/
 abbrev mPGF {ι : Type*} [Fintype ι] (X : Ω → ι → ℕ) (μ : Measure Ω) (t : ι → ℝ) : ℝ :=
-  zTransform X μ (.piNatPow t)
+  zTransform X μ (.pi fun i ↦ .pow (t i))
 
 lemma pgf_eq_integral : pgf X μ t = μ[fun ω ↦ t ^ X ω] := rfl
 
@@ -328,12 +329,6 @@ theorem map_eq_of_pgf_eq {Ω' : Type*} {m' : MeasurableSpace Ω'} {ν : Measure 
 end Uniqueness
 
 section IndepFun
-
-/-- This is a trivial application of `IndepFun.comp` but it will come up frequently: if `X`
-and `Y` are independent, so are `t ^ X` and `s ^ Y`. -/
-theorem IndepFun.pow_nat {Y : Ω → ℕ} (h_indep : X ⟂ᵢ[μ] Y) (t s : ℝ) :
-    (fun ω ↦ t ^ X ω) ⟂ᵢ[μ] fun ω ↦ s ^ Y ω :=
-  h_indep.comp Measurable.of_discrete Measurable.of_discrete
 
 /-- The generating function of a sum of independent variables is the product of the
 generating functions. -/
