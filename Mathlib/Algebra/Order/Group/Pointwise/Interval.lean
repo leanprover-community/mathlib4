@@ -210,7 +210,7 @@ lemma inv_Ioo (a b : α) : (Ioo a b)⁻¹ = Ioo b⁻¹ a⁻¹ := by simp [← Io
 
 @[to_additive]
 lemma Icc_div_Icc_subset (a b c d : α) : Icc a b / Icc c d ⊆ Icc (a / d) (b / c) := by
-  simp only [div_eq_mul_inv, inv_Icc, Icc_mul_Icc_subset]
+  simp [div_eq_mul_inv, Icc_mul_Icc_subset]
 
 @[deprecated (since := "2026-11-22"), to_additive existing Icc_sub_Icc_subset]
 alias Icc_div_Icc_subset' := Set.Icc_div_Icc_subset

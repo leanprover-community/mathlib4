@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Functor.Quadrifunctor
 
-import Mathlib.CategoryTheory.Products.Associator
-
 /-!
 # Currying of functors in four variables
 

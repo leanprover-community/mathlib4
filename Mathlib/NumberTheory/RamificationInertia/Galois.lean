@@ -92,9 +92,9 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
 
 noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
   smul σ Q :=
-    have : (map (galRestrict A K L B σ : B →+* B) Q).IsPrime :=
+    have : (map (galRestrict A K L B σ).toRingHom Q).IsPrime :=
       map_isPrime_of_surjective (AlgEquiv.surjective _) (by simp)
-    primesOver.mk p (map (galRestrict A K L B σ : B →+* B) Q)
+    primesOver.mk p (map (galRestrict A K L B σ).toRingHom Q)
   one_smul Q := by
     apply Subtype.val_inj.mp
     change map _ Q.val = Q.val
@@ -107,11 +107,11 @@ noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
       ((galRestrict A K L B) σ).toRingHom).symm
 
 theorem coe_smul_primesOver_eq_map_galRestrict (σ : Gal(L/K)) (P : primesOver p B) :
-    (σ • P).val = map (galRestrict A K L B σ : B →+* B) P :=
+    (σ • P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 theorem coe_smul_primesOver_mk_eq_map_galRestrict (σ : Gal(L/K)) (P : Ideal B) [P.IsPrime]
-    [P.LiesOver p] : (σ • primesOver.mk p P).val = map (galRestrict A K L B σ) P :=
+    [P.LiesOver p] : (σ • primesOver.mk p P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 end MulAction
@@ -316,7 +316,7 @@ end tower
 
 section inertia
 
-variable {R S G : Type*} [CommRing R] [CommRing S] [Algebra R S] [Group G]
+variable {R S : Type*} (G : Type*) [CommRing R] [CommRing S] [Algebra R S] [Group G]
   [MulSemiringAction G S] [IsGaloisGroup G R S] [Finite G]
 
 open scoped Pointwise
@@ -349,7 +349,7 @@ theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]
 lemma ncard_primesOver_mul_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]
     (P : Ideal S) [P.LiesOver p] [P.IsPrime] [Algebra.HasSeparableResidueFieldsAt R S p] :
     (p.primesOver S).ncard * Nat.card (P.inertia G) * P.inertiaDeg R = Nat.card G := by
-  rw [mul_assoc, ← card_stabilizer_eq_card_inertia_mul_finrank p P,
+  rw [mul_assoc, ← card_stabilizer_eq_card_inertia_mul_finrank G p P,
     ← IsInvariant.orbit_eq_primesOver R S G p P]
   simpa using Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup G P)
 
@@ -358,12 +358,18 @@ lemma card_inertia_eq_ramificationIdxIn [IsDomain R] [IsDomain S] [Module.Finite
     (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
     [Algebra.HasSeparableResidueFieldsAt R S p] :
     Nat.card (P.inertia G) = Ideal.ramificationIdxIn p S := by
-  have H := ncard_primesOver_mul_card_inertia_mul_finrank (G := G) p P
+  have H := ncard_primesOver_mul_card_inertia_mul_finrank G p P
   rw [← inertiaDegIn_eq_inertiaDeg p P G] at H
   have h1 : (p.primesOver S).ncard ≠ 0 := by grind [Nat.card_pos]
   have h2 : p.inertiaDegIn S ≠ 0 := by grind [Nat.card_pos]
   rwa [← ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p S G,
     mul_assoc, mul_right_inj' h1, mul_left_inj' h2] at H
+
+theorem isUnramifiedAt_iff_inertia_eq_bot [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]
+    (q : Ideal S) [q.IsPrime] [Algebra.HasSeparableResidueFieldsAt R S (q.under R)] :
+    Algebra.IsUnramifiedAt R q ↔ q.inertia G = ⊥ := by
+  rw [← ramificationIdx_eq_one_iff, ← ramificationIdxIn_eq_ramificationIdx (q.under R) q G,
+    ← card_inertia_eq_ramificationIdxIn G (q.under R) q, Subgroup.card_eq_one]
 
 /-- The cardinality of the decomposition group is equal to the ramification index times the
 inertia degree. -/
@@ -371,7 +377,7 @@ lemma card_stabilizer_eq [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S
     (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
     [Algebra.HasSeparableResidueFieldsAt R S p] :
     Nat.card (MulAction.stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
-  rw [card_stabilizer_eq_card_inertia_mul_finrank p P, card_inertia_eq_ramificationIdxIn p,
+  rw [card_stabilizer_eq_card_inertia_mul_finrank G p P, card_inertia_eq_ramificationIdxIn G p,
     inertiaDegIn_eq_inertiaDeg p P G]
 
 end inertia
@@ -385,10 +391,9 @@ variable (R K L S : Type*) [CommRing R] [CommRing S] [Algebra R S] [Field K] [Fi
 
 lemma exists_comap_galRestrict_eq [IsDedekindDomain R] [IsGalois K L] {p : Ideal R}
     {P₁ P₂ : Ideal S} (hP₁ : P₁ ∈ primesOver p S) (hP₂ : P₂ ∈ primesOver p S) :
-    ∃ σ, P₁.comap (galRestrict R K L S σ) = P₂ := by
+    ∃ σ, P₁.comap (galRestrict R K L S σ).toRingHom = P₂ := by
   have : IsDomain S :=
     (IsIntegralClosure.equiv R S L (integralClosure R L)).toMulEquiv.isDomain (integralClosure R L)
-  have := IsIntegralClosure.isDedekindDomain R K L S
   have : Module.Finite R S := IsIntegralClosure.finite R K L S
   have := hP₁.1
   have := hP₁.2

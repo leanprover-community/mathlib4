@@ -299,7 +299,7 @@ end Multiplication
 lemma _root_.ContinuousLinearMap.hasTemperateGrowth (f : E →L[ℝ] F) :
     Function.HasTemperateGrowth f := by
   apply Function.HasTemperateGrowth.of_fderiv ?_ f.differentiable (k := 1) (C := ‖f‖) (fun x ↦ ?_)
-  · have : fderiv ℝ f = fun _ ↦ f := by ext1 v; simp only [ContinuousLinearMap.fderiv]
+  · have : fderiv ℝ f = fun _ ↦ f := by ext1 v; simp
     simp [this]
   · exact (f.le_opNorm x).trans (by simp [mul_add])
 
@@ -538,7 +538,7 @@ lemma _root_.pow_mul_le_of_le_of_pow_mul_le {C₁ C₂ : ℝ} {k l : ℕ} {x f :
 
 variable [NormedAddCommGroup F]
 
-variable [BorelSpace E] [SecondCountableTopology E] in
+variable [OpensMeasurableSpace E] [SecondCountableTopology E] in
 /-- Given a function such that `f` and `x ^ (k + l) * f` are bounded for a suitable `l`, then
 `x ^ k * f` is integrable. The bounds are not relevant for the integrability conclusion, but they
 are relevant for bounding the integral in `integral_pow_mul_le_of_le_of_pow_mul_le`. We formulate
