@@ -23,6 +23,7 @@ f * g = f g
          δ
          |
 ```
+
 diagrammatically, where `μ` stands for multiplication and `δ` for comultiplication.
 -/
 
@@ -74,7 +75,7 @@ lemma toLinearMap_convMul (f g : WithConv <| C →ₐ[R] A) :
 lemma toLinearMap_convPow (f : WithConv <| C →ₐ[R] A) :
     ∀ n : ℕ, toConv (f ^ n).ofConv.toLinearMap = toConv f.ofConv.toLinearMap ^ n
   | 0 => rfl
-  | n + 1 => by simp only [convPow_succ, toLinearMap_convMul, toLinearMap_convPow, pow_succ]
+  | n + 1 => by simp [convPow_succ, toLinearMap_convMul, toLinearMap_convPow, pow_succ]
 
 lemma convMul_comp_bialgHom_distrib [Bialgebra R B] (f g : WithConv <| C →ₐ[R] A) (h : B →ₐc[R] C) :
     AlgHom.comp (f * g).ofConv (h : B →ₐ[R] C) =
@@ -101,6 +102,17 @@ instance : CommMonoid (WithConv <| C →ₐ[R] A) := fast_instance%
 end AlgHom
 
 namespace BialgHom
+
+section AlgebraCoalgebra
+variable [Semiring A] [Algebra R A] [Coalgebra R A] [Semiring C] [Algebra R C] [Coalgebra R C]
+  (f : A →ₐc[R] C) {g : C →ₗ[R] C} {g' : A →ₗ[R] A}
+
+lemma convPrecomp_eq_convPostcomp (h : Function.Semiconj f g' g) :
+    f.toCoalgHom.convPrecomp (toConv g) = f.toAlgHom.convPostcomp (toConv g') :=
+  WithConv.ext <| LinearMap.ext fun a ↦ by simpa [BialgHom.toCoalgHom_apply] using (h a).symm
+
+end AlgebraCoalgebra
+
 variable [CommSemiring A] [Semiring C] [Bialgebra R A] [Bialgebra R C]
 
 instance : One (WithConv <| C →ₐc[R] A) where
@@ -153,7 +165,7 @@ lemma toLinearMap_convPow (f : WithConv <| C →ₐc[R] A) :
 lemma toAlgHom_convPow (f : WithConv <| C →ₐc[R] A) :
     ∀ n, toConv (f ^ n).ofConv.toAlgHom = toConv f.ofConv.toAlgHom ^ n
   | 0 => rfl
-  | n + 1 => by simp only [convPow_succ, pow_succ, toAlgHom_convMul, toAlgHom_convPow]
+  | n + 1 => by simp [convPow_succ, pow_succ, toAlgHom_convMul, toAlgHom_convPow]
 
 instance : CommMonoid (WithConv <| C →ₐc[R] A) := fast_instance%
   (toConv_injective.comp <| coe_linearMap_injective.comp ofConv_injective).commMonoid _

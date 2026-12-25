@@ -10,19 +10,19 @@ public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 /-!
 # Sequence of measurable functions associated to a sequence of a.e.-measurable functions
 
-We define here tools to prove statements about limits (infi, supr...) of sequences of
+We define here tools to prove statements about limits (`iInf`, `iSup`...) of sequences of
 `AEMeasurable` functions.
 Given a sequence of a.e.-measurable functions `f : ι → α → β` with hypothesis
 `hf : ∀ i, AEMeasurable (f i) μ`, and a pointwise property `p : α → (ι → β) → Prop` such that we
 have `hp : ∀ᵐ x ∂μ, p x (fun n ↦ f n x)`, we define a sequence of measurable functions `aeSeq hf p`
 and a measurable set `aeSeqSet hf p`, such that
+
 * `μ (aeSeqSet hf p)ᶜ = 0`
 * `x ∈ aeSeqSet hf p → ∀ i : ι, aeSeq hf hp i x = f i x`
 * `x ∈ aeSeqSet hf p → p x (fun n ↦ f n x)`
 -/
 
 @[expose] public noncomputable section
-
 
 open MeasureTheory
 
@@ -55,11 +55,11 @@ theorem mk_eq_fun_of_mem_aeSeqSet (hf : ∀ i, AEMeasurable (f i) μ) {x : α} (
 
 theorem aeSeq_eq_mk_of_mem_aeSeqSet (hf : ∀ i, AEMeasurable (f i) μ) {x : α}
     (hx : x ∈ aeSeqSet hf p) (i : ι) : aeSeq hf p i x = (hf i).mk (f i) x := by
-  simp only [aeSeq, hx, ite_true]
+  simp [aeSeq, hx]
 
 theorem aeSeq_eq_fun_of_mem_aeSeqSet (hf : ∀ i, AEMeasurable (f i) μ) {x : α}
     (hx : x ∈ aeSeqSet hf p) (i : ι) : aeSeq hf p i x = f i x := by
-  simp only [aeSeq_eq_mk_of_mem_aeSeqSet hf hx i, mk_eq_fun_of_mem_aeSeqSet hf hx i]
+  simp [aeSeq_eq_mk_of_mem_aeSeqSet hf hx i, mk_eq_fun_of_mem_aeSeqSet hf hx i]
 
 theorem prop_of_mem_aeSeqSet (hf : ∀ i, AEMeasurable (f i) μ) {x : α} (hx : x ∈ aeSeqSet hf p) :
     p x fun n => aeSeq hf p n x := by
@@ -98,7 +98,7 @@ theorem measure_compl_aeSeqSet_eq_zero [Countable ι] (hf : ∀ i, AEMeasurable 
 theorem aeSeq_eq_mk_ae [Countable ι] (hf : ∀ i, AEMeasurable (f i) μ)
     (hp : ∀ᵐ x ∂μ, p x fun n => f n x) : ∀ᵐ a : α ∂μ, ∀ i : ι, aeSeq hf p i a = (hf i).mk (f i) a :=
   have h_ss : aeSeqSet hf p ⊆ { a : α | ∀ i, aeSeq hf p i a = (hf i).mk (f i) a } := fun x hx i =>
-    by simp only [aeSeq, hx, ite_true]
+    by simp [aeSeq, hx]
   (ae_iff.2 (measure_compl_aeSeqSet_eq_zero hf hp)).mono h_ss
 
 theorem aeSeq_eq_fun_ae [Countable ι] (hf : ∀ i, AEMeasurable (f i) μ)

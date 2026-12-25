@@ -33,20 +33,19 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dual_number
+* {url}`https://en.wikipedia.org/wiki/Dual_number`
 -/
 
 @[expose] public section
 
-
 variable {R A B : Type*}
 
-/-- The type of dual numbers, numbers of the form $a + bε$ where $ε^2 = 0$.
+/-- The type of dual numbers, numbers of the form `a + bε` where $`ε^2 = 0`.
 `R[ε]` is notation for `DualNumber R`. -/
 abbrev DualNumber (R : Type*) : Type _ :=
   TrivSqZeroExt R R
 
-/-- The unit element $ε$ that squares to zero, with notation `ε`. -/
+/-- The unit element `ε` that squares to zero, with notation `ε`. -/
 def DualNumber.eps [Zero R] [One R] : DualNumber R :=
   TrivSqZeroExt.inr 1
 
@@ -71,7 +70,6 @@ theorem snd_eps [Zero R] [One R] : snd ε = (1 : R) :=
   rfl
 
 /-- A version of `TrivSqZeroExt.snd_mul` with `*` instead of `•`. -/
-@[simp]
 theorem snd_mul [Semiring R] (x y : R[ε]) : snd (x * y) = fst x * snd y + snd x * fst y :=
   rfl
 
@@ -111,7 +109,7 @@ nonrec theorem algHom_ext' ⦃f g : A[ε] →ₐ[R] B⦄
   algHom_ext' hinl (by
     ext a
     change f (inr a) = g (inr a)
-    simpa only [inr_eq_smul_eps] using! DFunLike.congr_fun hinr a)
+    simpa only [inr_eq_smul_eps] using! congr($hinr a))
 
 set_option backward.defeqAttrib.useBackward true in
 /-- For two `R`-algebra morphisms out of `R[ε]` to agree, it suffices for them to agree on `ε`. -/
@@ -119,7 +117,7 @@ set_option backward.defeqAttrib.useBackward true in
 theorem algHom_ext ⦃f g : R[ε] →ₐ[R] A⦄ (hε : f ε = g ε) : f = g := by
   ext
   dsimp
-  simp only [one_smul, hε]
+  simp [hε]
 
 /-- A ring morphism `R[ε] →+* R'` is determined by its restriction
 on `R` and its value on `ε`. -/
@@ -135,16 +133,18 @@ lemma ringHom_ext {R' : Type*} [CommSemiring R'] {f g : R[ε] →+* R'}
       commutes' _ := rfl }
   let g' : R[ε] →ₐ[R] R' :=
     { toRingHom := g
-      commutes' r := (DFunLike.congr_fun h₀ r).symm }
-  exact congr_arg AlgHom.toRingHom (show f' = g' from algHom_ext hε)
+      commutes' r := congr($h₀ r).symm }
+  congrm $(show f' = g' from algHom_ext hε).toRingHom
 
-/-- A universal property of the dual numbers, providing a unique `A[ε] →ₐ[R] B` for every map
+/--
+A universal property of the dual numbers, providing a unique `A[ε] →ₐ[R] B` for every map
 `f : A →ₐ[R] B` and a choice of element `e : B` which squares to `0` and commutes with the range of
 `f`.
 
 This isomorphism is named to match the similar `Complex.lift`.
 Note that when `f : R →ₐ[R] B := Algebra.ofId R B`, the commutativity assumption is automatic, and
-we are free to choose any element `e : B`. -/
+we are free to choose any element `e : B`.
+-/
 def lift :
     {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)} ≃ (A[ε] →ₐ[R] B) := by
   refine Equiv.trans ?_ TrivSqZeroExt.liftEquiv
@@ -198,7 +198,7 @@ theorem lift_apply_apply (fe : {_fe : (A →ₐ[R] B) × B // _}) (a : A[ε]) :
 @[simp] theorem lift_apply_eps
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
     lift fe (ε : A[ε]) = fe.val.2 := by
-  simp only [lift_apply_apply, fst_eps, map_zero, snd_eps, map_one, one_mul, zero_add]
+  simp [lift_apply_apply]
 
 /-- Lifting `DualNumber.eps` itself gives the identity. -/
 @[simp]
@@ -214,12 +214,12 @@ theorem range_inlAlgHom_sup_adjoin_eps :
   refine add_mem ?_ (mul_mem ?_ ?_)
   · exact le_sup_left (α := Subalgebra R _) <| Set.mem_range_self x.fst
   · exact le_sup_left (α := Subalgebra R _) <| Set.mem_range_self x.snd
-  · refine le_sup_right (α := Subalgebra R _) <| subset_adjoin <| Set.mem_singleton ε
+  · exact le_sup_right (α := Subalgebra R _) <| subset_adjoin <| Set.mem_singleton_self ε
 
 @[simp]
 theorem range_lift
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
-    (lift fe).range = fe.1.1.range ⊔ R[fe.1.2] := by
+    (lift fe).range = fe.val.1.range ⊔ R[fe.val.2] := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_eps, Algebra.map_sup,
     AlgHom.map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
     Algebra.map_top]

@@ -6,10 +6,7 @@ Authors: Antoine Chambert-Loir
 module
 
 public import Mathlib.Algebra.Group.Commute.Hom
-public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Subgroup.Ker
-public import Mathlib.Algebra.Group.Subgroup.Lattice
-public import Mathlib.Order.Disjoint
 
 /-!
 # Canonical homomorphism from a pair of monoids
@@ -85,7 +82,7 @@ variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [Monoid P]
     (Noncommutative case; in the commutative case, use `AddHom.coprod`.) -/]
 def noncommCoprod : M × N →* P where
   toFun := fun mn ↦ (f mn.fst) * (g mn.snd)
-  map_one' := by simp only [Prod.fst_one, Prod.snd_one, map_one, mul_one]
+  map_one' := by simp
   __ := f.toMulHom.noncommCoprod g.toMulHom comm
 
 /-- Variant of `MonoidHom.noncommCoprod_apply` with the product written in the other direction. -/

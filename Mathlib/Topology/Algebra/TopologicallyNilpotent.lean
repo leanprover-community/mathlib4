@@ -5,16 +5,15 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.Topology.Algebra.LinearTopology
 
 /-! # Topologically nilpotent elements
 
 Let `M` be a monoid with zero `M`, endowed with a topology.
 
-* `IsTopologicallyNilpotent a` says that `a : M` is *topologically nilpotent*,
+* `IsTopologicallyNilpotent a` says that `a : M` is _topologically nilpotent_,
   i.e., its powers converge to zero.
-
 * `IsTopologicallyNilpotent.map`:
   The image of a topologically nilpotent element under a continuous morphism of
   monoids with zero endowed with a topology is topologically nilpotent.
@@ -25,7 +24,6 @@ Let `R` be a commutative ring with a linear topology.
 
 * `IsTopologicallyNilpotent.mul_left`: if `a : R` is topologically nilpotent,
   then `a*b` is topologically nilpotent.
-
 * `IsTopologicallyNilpotent.mul_right`: if `a : R` is topologically nilpotent,
   then `a * b` is topologically nilpotent.
 
@@ -33,7 +31,6 @@ Let `R` be a commutative ring with a linear topology.
   then `a + b` is topologically nilpotent.
 
 These lemmas are actually deduced from their analogues for commuting elements of rings.
-
 -/
 
 @[expose] public section

@@ -5,11 +5,7 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Init
-public import Mathlib.Algebra.Ring.InjSurj
-public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Data.BitVec
-
 
 /-!
 # Adds Mathlib specific instances to the `UIntX` data types.

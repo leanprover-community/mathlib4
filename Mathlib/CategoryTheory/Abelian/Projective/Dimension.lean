@@ -5,10 +5,11 @@ Authors: Joël Riou, Nailin Guan
 -/
 module
 
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
 public import Mathlib.CategoryTheory.Abelian.Exact
 public import Mathlib.Data.ENat.Lattice
+
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
 
 /-!
 # Projective dimension
@@ -24,7 +25,6 @@ if all `Ext X Y i` vanish when `n ≤ i`. This defines a type class
 
 We also define the projective dimension in `WithBot ℕ∞` as `projectiveDimension`,
 `projectiveDimension X = ⊥` iff `X` is zero and behaves as expected on non-negative values.
-
 -/
 
 @[expose] public section
@@ -66,7 +66,7 @@ variable {X n} in
 lemma mk (hX : ∀ (i : ℕ) (_ : n ≤ i) ⦃Y : C⦄, ∀ (e : Ext X Y i), e = 0) :
     HasProjectiveDimensionLT X n where
   subsingleton' i hi Y := by
-    have : Subsingleton (Ext X Y i) := ⟨fun e₁ e₂ ↦ by simp only [hX i hi]⟩
+    have : Subsingleton (Ext X Y i) := ⟨fun e₁ e₂ ↦ by simp [hX i hi]⟩
     let := HasExt.standard C
     exact Ext.chgUniv.{max u v, w}.symm.subsingleton
 

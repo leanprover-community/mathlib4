@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 
 /-!
 # Forgetful functors that reflect isomorphisms
@@ -16,7 +15,6 @@ whose forgetful functors both reflect isomorphisms, itself reflects isomorphisms
 -/
 
 public section
-
 
 universe t₁ t₂ w
 

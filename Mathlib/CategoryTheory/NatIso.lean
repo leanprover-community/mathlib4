@@ -13,9 +13,11 @@ public import Mathlib.CategoryTheory.Functor.Category
 For the most part, natural isomorphisms are just another sort of isomorphism.
 
 We provide some special support for extracting components:
+
 * if `α : F ≅ G`, then `α.app X : F.obj X ≅ G.obj X`,
 
 and building natural isomorphisms from components:
+
 * ```
   NatIso.ofComponents
     (app : ∀ X : C, F.obj X ≅ G.obj X)
@@ -55,11 +57,11 @@ def app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
 
 attribute [to_dual existing app_inv] app_hom
 
-@[reassoc +to_dual (attr := simp), grind =]
+@[map (attr := reassoc +to_dual (attr := simp)), grind =]
 theorem hom_inv_id_app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
     α.hom.app X ≫ α.inv.app X = 𝟙 (F.obj X) := by cat_disch
 
-@[reassoc +to_dual (attr := simp), grind =]
+@[map (attr := reassoc +to_dual (attr := simp)), grind =]
 theorem inv_hom_id_app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
     α.inv.app X ≫ α.hom.app X = 𝟙 (G.obj X) := by cat_disch
 
@@ -111,28 +113,27 @@ In the future, we should consider a redesign that changes this simp normal form,
 but for now it breaks too many proofs.
 -/
 
-
 variable (α : F ≅ G)
 
 @[to_dual (attr := simp) cancel_natIso_inv_right]
 theorem cancel_natIso_hom_left {X : C} {Y : D} (g g' : G.obj X ⟶ Y) :
-    α.hom.app X ≫ g = α.hom.app X ≫ g' ↔ g = g' := by simp only [cancel_epi, refl]
+    α.hom.app X ≫ g = α.hom.app X ≫ g' ↔ g = g' := by simp [cancel_epi, refl]
 
 @[to_dual (attr := simp) cancel_natIso_hom_right]
 theorem cancel_natIso_inv_left {X : C} {Y : D} (g g' : F.obj X ⟶ Y) :
-    α.inv.app X ≫ g = α.inv.app X ≫ g' ↔ g = g' := by simp only [cancel_epi, refl]
+    α.inv.app X ≫ g = α.inv.app X ≫ g' ↔ g = g' := by simp [cancel_epi, refl]
 
 @[simp, to_dual none]
 theorem cancel_natIso_hom_right_assoc {W X X' : D} {Y : C} (f : W ⟶ X) (g : X ⟶ F.obj Y)
     (f' : W ⟶ X') (g' : X' ⟶ F.obj Y) :
     f ≫ g ≫ α.hom.app Y = f' ≫ g' ≫ α.hom.app Y ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono, refl]
+  simp [← Category.assoc, cancel_mono, refl]
 
 @[simp, to_dual none]
 theorem cancel_natIso_inv_right_assoc {W X X' : D} {Y : C} (f : W ⟶ X) (g : X ⟶ G.obj Y)
     (f' : W ⟶ X') (g' : X' ⟶ G.obj Y) :
     f ≫ g ≫ α.inv.app Y = f' ≫ g' ≫ α.inv.app Y ↔ f ≫ g = f' ≫ g' := by
-  simp only [← Category.assoc, cancel_mono, refl]
+  simp [← Category.assoc, cancel_mono, refl]
 
 @[to_dual (attr := simp) inv_hom_app]
 theorem inv_inv_app {F G : C ⥤ D} (e : F ≅ G) (X : C) : inv (e.inv.app X) = e.hom.app X := by
@@ -183,7 +184,7 @@ def ofComponents (app : ∀ X : C, F.obj X ≅ G.obj X)
   inv :=
     { app := fun X => (app X).inv,
       naturality := fun X Y f => by
-        have h := congr_arg (fun f => (app X).inv ≫ f ≫ (app Y).inv) (naturality f).symm
+        have h := congr((app X).inv ≫ $((naturality f).symm) ≫ (app Y).inv)
         simp only [Iso.inv_hom_id_assoc, Iso.hom_inv_id, assoc, comp_id] at h
         exact h }
 
@@ -194,6 +195,7 @@ theorem ofComponents.app (app' : ∀ X : C, F.obj X ≅ G.obj X) (naturality) (X
 -- Making this an instance would cause a typeclass inference loop with `isIso_app_of_isIso`.
 /-- A natural transformation is an isomorphism if all its components are isomorphisms.
 -/
+@[to_dual self]
 theorem isIso_of_isIso_app (α : F ⟶ G) [∀ X : C, IsIso (α.app X)] : IsIso α :=
   (ofComponents (fun X => asIso (α.app X)) (by simp)).isIso_hom
 
