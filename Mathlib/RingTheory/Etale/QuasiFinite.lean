@@ -100,7 +100,6 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
   obtain ⟨_, ⟨_, ⟨r, rfl⟩, rfl⟩, hpr, hrg⟩ := PrimeSpectrum.isBasis_basic_opens
     |>.exists_subset_of_mem_open (a := ⟨p, ‹_›⟩) (ou := this.isOpen_compl) <| by
     rintro ⟨q, hq, e⟩
-    have : q.asIdeal.LiesOver p := ⟨congr(($e).asIdeal).symm⟩
     have : 1 ⊗ₜ g ∉ (PrimeSpectrum.preimageEquivFiber R S ⟨p, ‹_›⟩ ⟨q, e⟩).asIdeal :=
       fun h ↦ Ideal.IsPrime.ne_top' (Ideal.eq_top_of_isUnit_mem _ h hgp)
     rw [PrimeSpectrum.preimageEquivFiber_apply_asIdeal] at this
@@ -135,8 +134,6 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
     refine IsLocalization.ringHom_ext (.powers r) (RingHom.ext fun x ↦ ?_)
     simp [Localization.awayMap, IsLocalization.Away.map, ← IsScalarTower.algebraMap_apply R T]
   · algebraize [(Localization.awayMapₐ (Algebra.ofId R T) r).toRingHom]
-    have := IsScalarTower.of_algebraMap_eq'
-      (Localization.awayMapₐ (Algebra.ofId R T) r).comp_algebraMap.symm
     refine RingHom.finiteType_algebraMap.mpr ?_
     exact .of_restrictScalars_finiteType R _ _
 
@@ -269,9 +266,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     exact Ideal.one_notMem _ this
   refine ⟨_, inferInstance, inferInstance, inferInstance, P, ‹_›, ‹_›, e, he, e₀, he₀, he₀e, P',
     inferInstance, P'.property.2, hP'q, heP', hP, fun P'' _ _ H ↦ ?_, fun P'' _ _ H ↦ ?_⟩
-  · have : (P'.val.comap φ.toRingHom).LiesOver P :=
-      inferInstanceAs ((P'.val.comap φ.toRingHom).LiesOver P)
-    apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
+  · apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
     simp only [Ideal.comap_comap, ← @AlgHom.toRingHom_restrictScalars R R',
       ← AlgHom.toRingHom_comp, Algebra.TensorProduct.map_restrictScalars_comp_includeRight]
     simp_rw [AlgHom.toRingHom_comp, ← Ideal.comap_comap, hP'q]

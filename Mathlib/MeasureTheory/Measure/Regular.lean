@@ -737,13 +737,13 @@ theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set X�
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
   InnerRegular.innerRegular hA _ hr
 
-protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
-    [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
+protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
+    [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
     InnerRegular (Measure.map f μ) :=
   ⟨InnerRegularWRT.map h.innerRegular hf.aemeasurable (fun _s hs ↦ hf.measurable hs)
     (fun _K hK ↦ hK.image hf) (fun _s hs ↦ hs)⟩
 
-protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+protected theorem map [OpensMeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] [InnerRegular μ] (f : X ≃ₜ Y) : (Measure.map f μ).InnerRegular :=
   InnerRegular.map_of_continuous f.continuous
 
@@ -994,8 +994,9 @@ instance smul_nnreal [InnerRegularCompactLTTop μ] (c : ℝ≥0) :
 instance (priority := 80) [InnerRegularCompactLTTop μ] [SigmaFinite μ] : InnerRegular μ :=
   ⟨InnerRegularCompactLTTop.innerRegular.trans InnerRegularWRT.of_sigmaFinite⟩
 
-protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
-    [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y} (hf : Continuous f) :
+protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
+    [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y}
+    (hf : Continuous f) :
     InnerRegularCompactLTTop (Measure.map f μ) := by
   constructor
   refine InnerRegularWRT.map h.innerRegular hf.aemeasurable ?_ (fun K hK ↦ hK.image hf) ?_
