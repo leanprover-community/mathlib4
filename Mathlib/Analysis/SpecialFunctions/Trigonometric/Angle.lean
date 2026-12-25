@@ -866,7 +866,6 @@ theorem two_zsmul_eq_iff_eq {a b : Real.Angle} (ha : a.sign ≠ 0) (h : a.sign =
     · exact h1
     · have : a.sign = (b + π).sign := by aesop
       rw [Real.Angle.sign_add_pi] at this
-      have := congr($this = b.sign)
       aesop
   · intro h
     aesop

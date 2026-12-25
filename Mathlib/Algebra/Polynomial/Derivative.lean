@@ -409,8 +409,7 @@ theorem degree_derivative_of_isSMulRegular [Nontrivial R] (hp : IsSMulRegular R 
     grw [degree_C_mul_X_pow_le]
     simp_rw [← WithBot.coe_natCast, WithBot.coe_le_coe, Nat.cast_id]
     exact fun _ hn ↦ tsub_le_tsub_right (le_natDegree_of_mem_supp _ hn) _
-  · have : 1 ≤ p.natDegree := by grind [Order.one_le_iff_ne_zero, IsSMulRegular.not_zero]
-    apply le_sup
+  · apply le_sup
     grind [mem_support_derivative_of_isSMulRegular, coeff_natDegree, leadingCoeff_ne_zero,
       IsSMulRegular.not_zero]
 
