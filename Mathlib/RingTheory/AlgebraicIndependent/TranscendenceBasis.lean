@@ -240,7 +240,7 @@ theorem IsTranscendenceBasis.isAlgebraic_field {F E : Type*} {x : ι → E}
   have := hx.isAlgebraic
   set S := range x
   let : Algebra (adjoin F S) (IntermediateField.adjoin F S) :=
-    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toRingHom.toAlgebra
+    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toAlgebra
   have : IsScalarTower (adjoin F S) (IntermediateField.adjoin F S) E :=
     IsScalarTower.of_algebraMap_eq (congrFun rfl)
   exact Algebra.IsAlgebraic.extendScalars (R := adjoin F S) (Subalgebra.inclusion_injective _)
@@ -313,7 +313,7 @@ theorem matroid_isBasis_iff [IsDomain A] {s t : Set A} : (matroid R A).IsBasis s
     (fun ha ↦ tr (isAlgebraic_algebraMap (⟨a, subset_adjoin ha⟩ : adjoin R s)))
       ⟨.insert h.1 (by rwa [image_id]), insert_subset ha h.2⟩,
     fun alg a ha h ↦ ((AlgebraicIndepOn.insert_iff ha).mp h.1).2 <| by
-      rw [image_id]; exact alg _ <| h.2 <| mem_insert ..⟩
+      rw [image_id]; exact alg _ <| h.2 <| mem_insert_self ..⟩
 
 open Subsingleton in
 theorem matroid_isBasis_iff_of_subsingleton [Subsingleton A] {s t : Set A} :
