@@ -75,13 +75,16 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 * Prove associativity for finite fibers (`Finset.HasMulAntidiagonal`), with no summability
   or continuity assumptions. Reuse `TotalMonoidAlgebra` for semiring multiplication.
-* Relate discrete convolution to multiplication in `MonoidAlgebra`, `TotalMonoidAlgebra`,
-  `PowerSeries` and `HahnSeries`, to Dirichlet convolution of `ArithmeticFunction`, and to
-  `MeasureTheory.convolution` for the counting measure.
 * Extend the Cauchy product formula for infinite sums to arbitrary index monoids
   under suitable summability assumptions.
 * Build convolution algebras on weighted `ℓ^p` spaces for `1 ≤ p < ∞`,
   starting with `ℓ¹` and submultiplicative weights.
+
+## TODO?
+
+* Relate discrete convolution to multiplication in `MonoidAlgebra`, `TotalMonoidAlgebra`,
+  `PowerSeries` and `HahnSeries`, to Dirichlet convolution of `ArithmeticFunction`, and to
+  `MeasureTheory.convolution` for the counting measure.
 -/
 
 @[expose] public section
