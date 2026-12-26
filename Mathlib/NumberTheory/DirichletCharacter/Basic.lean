@@ -512,7 +512,6 @@ noncomputable def subgroupOfPrimitiveMapToOne [NeZero n] (p : ℕ) [hp : Fact p.
 @[simp]
 theorem mem_subgroupOfPrimitiveMapToOne_iff [NeZero n] [Nontrivial R] (p : ℕ) [hp : Fact p.Prime] :
     χ ∈ subgroupOfPrimitiveMapToOne R n p ↔ χ.primitiveCharacter p = 1 := by
-  have : NeZero (n / p ^ n.factorization p) := ⟨(Nat.ordCompl_pos p (NeZero.ne n)).ne'⟩
   have hcop := Nat.coprime_ordCompl hp.out (NeZero.ne n)
   simp only [subgroupOfPrimitiveMapToOne, Subgroup.mem_map, mem_annihilator_iff,
     Set.mem_singleton_iff, forall_eq, ZMod.coe_unitOfCoprime]
@@ -548,7 +547,7 @@ def Odd : Prop := ψ (-1) = -1
 def Even : Prop := ψ (-1) = 1
 
 lemma even_or_odd [NoZeroDivisors S] : ψ.Even ∨ ψ.Odd := by
-  suffices ψ (-1) ^ 2 = 1 by convert! sq_eq_one_iff.mp this
+  suffices ψ (-1) ^ 2 = 1 from sq_eq_one_iff.mp this
   rw [← map_pow _, neg_one_sq, map_one]
 
 /-- The trivial Dirichlet character is even. -/
@@ -556,7 +555,7 @@ lemma even_or_odd [NoZeroDivisors S] : ψ.Even ∨ ψ.Odd := by
 
 lemma not_even_and_odd [NeZero (2 : S)] : ¬(ψ.Even ∧ ψ.Odd) := by
   rintro ⟨(h : _ = 1), (h' : _ = -1)⟩
-  simp only [h', neg_eq_iff_add_eq_zero, one_add_one_eq_two, two_ne_zero] at h
+  simp [h', neg_eq_iff_add_eq_zero, one_add_one_eq_two, two_ne_zero] at h
 
 lemma Even.not_odd [NeZero (2 : S)] (hψ : Even ψ) : ¬Odd ψ :=
   not_and.mp ψ.not_even_and_odd hψ
