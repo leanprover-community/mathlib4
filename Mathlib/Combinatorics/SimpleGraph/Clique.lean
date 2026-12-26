@@ -65,7 +65,7 @@ theorem IsClique.top_isIndContained {s : Set α} (h : G.IsClique s) : completeGr
   induce_eq_top.mpr h ▸ Embedding.induce s |>.isIndContained
 
 theorem isClique_iff_isChain_adj : G.IsClique s ↔ IsChain G.Adj s := by
-  simp [IsChain, G.symm.iff]
+  simp [IsChain, G.adj_comm]
 
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsClique s) :=
   decidable_of_iff' _ G.isClique_iff
@@ -80,22 +80,18 @@ theorem IsClique.of_subsingleton {G : SimpleGraph α} (hs : s.Subsingleton) : G.
   hs.pairwise G.Adj
 
 lemma isClique_pair : G.IsClique {a, b} ↔ a ≠ b → G.Adj a b :=
-  have := G.symm
   Set.pairwise_pair_of_symm
 
 @[simp]
 lemma isClique_insert : G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, a ≠ b → G.Adj a b :=
-  have := G.symm
   Set.pairwise_insert_of_symm
 
 lemma isClique_insert_of_notMem (ha : a ∉ s) :
     G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, G.Adj a b :=
-  have := G.symm
   Set.pairwise_insert_of_symm_of_notMem ha
 
 lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a b) :
     G.IsClique (insert a s) :=
-  have := G.symm
   hs.insert_of_symm h
 
 @[gcongr]
