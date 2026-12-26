@@ -92,6 +92,9 @@ class OrderClosedTopology (X : Type*) [TopologicalSpace X] [Preorder X] : Prop w
 
 instance [TopologicalSpace X] [h : FirstCountableTopology X] : FirstCountableTopology Xᵒᵈ := h
 instance [TopologicalSpace X] [h : SecondCountableTopology X] : SecondCountableTopology Xᵒᵈ := h
+instance [TopologicalSpace X] [h : LindelofSpace X] : LindelofSpace Xᵒᵈ := h
+instance [TopologicalSpace X] [h : HereditarilyLindelofSpace X] :
+    HereditarilyLindelofSpace Xᵒᵈ := h
 instance [TopologicalSpace X] [h : SeparableSpace X] : SeparableSpace Xᵒᵈ := h
 
 theorem Dense.orderDual [TopologicalSpace X] {s : Set X} (hs : Dense s) :

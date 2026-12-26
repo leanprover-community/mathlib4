@@ -51,7 +51,7 @@ variable {X Y Z δ : Type*} {ι : Sort y} {s t u : Set X}
 section OrderTopology
 
 variable (X)
-variable [TopologicalSpace X] [SecondCountableTopology X] [LinearOrder X] [OrderTopology X]
+variable [TopologicalSpace X] [HereditarilyLindelofSpace X] [LinearOrder X] [OrderTopology X]
 
 theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
   refine le_antisymm ?_ (generateFrom_le ?_)
@@ -63,7 +63,8 @@ theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
     · rcases em (∃ b, a ⋖ b) with ⟨b, hb⟩ | hcovBy
       · rw [hb.Ioi_eq, ← compl_Iio]
         exact (H _).compl
-      · rcases isOpen_biUnion_countable (Ioi a) Ioi fun _ _ ↦ isOpen_Ioi with ⟨t, hat, htc, htU⟩
+      · rcases exists_countable_biUnion_eq_biUnion_of_isOpen (s := Ioi a) (U := Ioi)
+          fun _ _ ↦ isOpen_Ioi with ⟨t, hat, htc, htU⟩
         have : Ioi a = ⋃ b ∈ t, Ici b := by
           refine Subset.antisymm ?_ <| iUnion₂_subset fun b hb ↦ Ici_subset_Ioi.2 (hat hb)
           refine Subset.trans ?_ <| iUnion₂_mono fun _ _ ↦ Ioi_subset_Ici_self
@@ -76,7 +77,7 @@ theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
     exact GenerateMeasurable.basic _ isOpen_Iio
 
 theorem borel_eq_generateFrom_Ioi : borel X = .generateFrom (range Ioi) :=
-  @borel_eq_generateFrom_Iio Xᵒᵈ _ (by infer_instance : SecondCountableTopology X) _ _
+  @borel_eq_generateFrom_Iio Xᵒᵈ _ _ _ _
 
 theorem borel_eq_generateFrom_Iic :
     borel X = MeasurableSpace.generateFrom (range Iic) := by
@@ -724,7 +725,7 @@ variable {mδ : MeasurableSpace δ}
 
 section LinearOrder
 
-variable [LinearOrder X] [OrderTopology X] [SecondCountableTopology X]
+variable [LinearOrder X] [OrderTopology X] [HereditarilyLindelofSpace X]
 
 theorem measurable_of_Iio {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Iio x)) : Measurable f := by
   convert measurable_generateFrom (α := δ) _
@@ -751,7 +752,7 @@ theorem nullMeasurable_of_Ioi {μ : Measure δ} {f : δ → X}
 section CompleteLinearOrder
 
 variable [TopologicalSpace Y] {mβ : MeasurableSpace Y} [BorelSpace Y] [CompleteLinearOrder Y]
-  [OrderTopology Y] [SecondCountableTopology Y]
+  [OrderTopology Y] [HereditarilyLindelofSpace Y]
 
 lemma measurable_iSup_of_lowerSemicontinuous {ι : Type*} [TopologicalSpace ι] [SeparableSpace ι]
     {f : ι → δ → Y} (mf : ∀ t, Measurable (f t))
@@ -761,7 +762,7 @@ lemma measurable_iSup_of_lowerSemicontinuous {ι : Type*} [TopologicalSpace ι] 
   obtain ⟨J, cJ, dJ⟩ := TopologicalSpace.exists_countable_dense ι
   suffices (⨆ i, f i) ⁻¹' Ioi c = ⋃ j ∈ J, {x | c < f j x} by
     rw [this]
-    exact .biUnion cJ fun j _ ↦ by measurability
+    exact .biUnion cJ fun j _ ↦ mf j measurableSet_Ioi
   ext x
   push _ ∈ _
   simp_rw [iSup_apply, lt_iSup_iff]
@@ -918,7 +919,9 @@ theorem aemeasurable_restrict_of_antitoneOn {μ : Measure Y}
 
 end Monotone
 
-lemma measurableSet_bddBelow_range {ι} [Countable ι] {f : ι → δ → X} (hf : ∀ i, Measurable (f i)) :
+omit [HereditarilyLindelofSpace X] in
+lemma measurableSet_bddBelow_range [SecondCountableTopology X] {ι} [Countable ι] {f : ι → δ → X}
+    (hf : ∀ i, Measurable (f i)) :
     MeasurableSet {b | BddBelow (range (fun i ↦ f i b))} :=
   measurableSet_bddAbove_range (X := Xᵒᵈ) hf
 
