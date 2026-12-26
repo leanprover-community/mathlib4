@@ -5,6 +5,7 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
+public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Basic
@@ -74,6 +75,22 @@ theorem weightedTotalDegree'_zero (w : σ → M) :
     weightedTotalDegree' w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree', support_zero, Finset.sup_empty]
 
+theorem weightedTotalDegree'_toMvPolynomial [IsOrderedAddMonoid M] (p : Polynomial R) {i : σ}
+    {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) := by
+  classical
+  have hmono : Monotone (WithBot.map (· • w i : ℕ → M)) := (nsmul_left_monotone hw).withBot_map
+  rw [Polynomial.degree, Finset.max_eq_sup_withBot,
+    Finset.apply_sup_eq_sup_comp_of_linearOrder _ hmono (WithBot.map_bot _)]
+  simp [weightedTotalDegree', Polynomial.support_toMvPolynomial, Function.comp_def,
+    Finsupp.weight_single]
+
+@[simp]
+theorem weightedTotalDegree'_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree' w = p.degree.map (· • w i) :=
+  weightedTotalDegree'_toMvPolynomial p zero_le
+
 section OrderBot
 
 variable [OrderBot M]
@@ -97,10 +114,27 @@ theorem weightedTotalDegree_coe (w : σ → M) (p : MvPolynomial σ R) (hp : p �
     rw [← hm]
     simpa [weightedTotalDegree'] using hm'
 
+theorem weightedTotalDegree_toMvPolynomial [IsOrderedAddMonoid M] {p : Polynomial R} (hp : p ≠ 0)
+    {i : σ} {w : σ → M} (hw : 0 ≤ w i) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  have hp' : p.toMvPolynomial i ≠ 0 :=
+    (map_ne_zero_iff _ (Polynomial.toMvPolynomial_injective i)).mpr hp
+  rw [← WithBot.coe_inj, ← weightedTotalDegree_coe w _ hp',
+    weightedTotalDegree'_toMvPolynomial p hw, Polynomial.degree_eq_natDegree hp]
+  simp
+
 /-- The `weightedTotalDegree` of the zero polynomial is `⊥`. -/
 theorem weightedTotalDegree_zero (w : σ → M) :
     weightedTotalDegree w (0 : MvPolynomial σ R) = ⊥ := by
   simp only [weightedTotalDegree, support_zero, Finset.sup_empty]
+
+@[simp]
+theorem weightedTotalDegree_toMvPolynomial_of_isBotZeroClass [IsOrderedAddMonoid M]
+    [IsBotZeroClass M] (p : Polynomial R) (i : σ) (w : σ → M) :
+    (p.toMvPolynomial i).weightedTotalDegree w = p.natDegree • w i := by
+  by_cases hp : p = 0
+  · simp [hp, weightedTotalDegree_zero, bot_eq_zero]
+  exact weightedTotalDegree_toMvPolynomial hp zero_le
 
 theorem le_weightedTotalDegree (w : σ → M) {φ : MvPolynomial σ R} {d : σ →₀ ℕ}
     (hd : d ∈ φ.support) : weight w d ≤ φ.weightedTotalDegree w :=
