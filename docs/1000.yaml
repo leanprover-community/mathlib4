@@ -2635,6 +2635,11 @@ Q3893473:
 
 Q3915398:
   title: Brunn–Minkowski theorem
+  decls:
+   - MeasureTheory.measure_rpow_add_measure_rpow_le
+   - MeasureTheory.measure_rpow_mul_measure_rpow_le
+  authors: Weiyi Wang, Jonathan Ho
+  date: 2026
 
 Q3983968:
   title: Sturm–Picone comparison theorem
