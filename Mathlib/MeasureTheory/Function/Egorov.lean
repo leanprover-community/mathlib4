@@ -87,7 +87,7 @@ theorem measure_notConvergentSeq_tendsto_zero [SemilatticeSup ι] [Countable ι]
   rcases isEmpty_or_nonempty ι with h | h
   · exact tendsto_of_isEmpty
   rw [← measure_inter_notConvergentSeq_eq_zero hfg n, Set.inter_iInter]
-  refine tendsto_measure_iInter_atTop
+  exact tendsto_measure_iInter_atTop
     (fun n ↦ hsm.inter (nullMeasurableSet_notConvergentSeq hf))
     (fun k l hkl => Set.inter_subset_inter_right _ <| notConvergentSeq_antitone hkl)
     ⟨h.some, ne_top_of_le_ne_top hs (measure_mono Set.inter_subset_left)⟩

@@ -90,8 +90,8 @@ private lemma LowerHemicontinuous.exists_continuous_selection_refine [IsTopologi
   have h₂ (x : X) : ((f x + W) ∩ ({g x} + V)).Nonempty := by
     obtain ⟨a, ha, b, hb, hab⟩ := hgV x
     refine ⟨g x + (-b), ?_, ?_⟩
-    · refine ⟨a, ha, 0, by grind⟩
-    · refine ⟨g x, rfl, -b, by rw [hV_symm]; simpa, by simp⟩
+    · exact ⟨a, ha, 0, by grind⟩
+    · exact ⟨g x, rfl, -b, by rw [hV_symm]; simpa, by simp⟩
   have h₃ (x : X) : Convex ℝ ((f x + W) ∩ ({g x} + V)) := by
     apply_rules [Convex.add, Convex.inter, convex_singleton]
   grind [h₁.exists_continuous_selection h₂ h₃]
