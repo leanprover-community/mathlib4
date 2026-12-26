@@ -347,6 +347,51 @@ lemma IsDiameter.ofDiameter_eq (h : s.IsDiameter p₁ p₂) : .ofDiameter p₁ p
 lemma isDiameter_iff_ofDiameter_eq : s.IsDiameter p₁ p₂ ↔ .ofDiameter p₁ p₂ = s :=
   ⟨IsDiameter.ofDiameter_eq, by rintro rfl; exact isDiameter_ofDiameter _ _⟩
 
+/-- Let `q` be the projection of `p` onto the sphere with center `c` and radius `r`, then
+`dist q p = |dist c p - r|`. -/
+theorem dist_homothety_center_eq {s : Sphere P} {p : P} (hp : s.center ≠ p) :
+    dist (AffineMap.homothety s.center (s.radius / dist s.center p) p) p =
+      |dist s.center p - s.radius| := by
+  have hd : dist s.center p ≠ 0 := dist_ne_zero.mpr hp
+  rw [dist_homothety_self, one_sub_div hd, norm_div, Real.norm_of_nonneg dist_nonneg,
+    div_mul_cancel₀ _ hd, Real.norm_eq_abs]
+
+/-- Let `q` be the opposite projection of `p` onto the sphere with center `c` and radius `r`, then
+`dist q p = dist c p + r`. -/
+theorem dist_homothety_center_neg_eq {s : Sphere P} (hs : 0 ≤ s.radius) {p : P}
+    (hp : s.center ≠ p) :
+    dist (AffineMap.homothety s.center (-s.radius / dist s.center p) p) p =
+      dist s.center p + s.radius := by
+  have hd : dist s.center p ≠ 0 := dist_ne_zero.mpr hp
+  rw [dist_homothety_self, one_sub_div hd, sub_neg_eq_add, Real.norm_eq_abs,
+    abs_of_nonneg (by positivity), div_mul_cancel₀ _ hd]
+
+/-- For any point `p`, there is a point `q` on the sphere with center `c` and radius `r` such that
+`dist q p = |dist c p - r|`. This is the projection of `p` onto the sphere, but may be arbitrary if
+`p` happens to be the center. -/
+theorem exists_dist_eq_abs_sub [Nontrivial V] {s : Sphere P} (hs : 0 ≤ s.radius) (p : P) :
+    ∃ q ∈ s, dist q p = |dist s.center p - s.radius| := by
+  rcases eq_or_ne s.center p with rfl | hp
+  · obtain ⟨q, hq⟩ := Sphere.nonempty_iff.mpr hs
+    exact ⟨q, hq, by simpa [abs_of_nonneg hs] using hq⟩
+  · have hd : dist s.center p ≠ 0 := dist_ne_zero.mpr hp
+    refine ⟨AffineMap.homothety s.center (s.radius / dist s.center p) p, ?_, ?_⟩
+    · simp [mem_sphere, abs_of_nonneg hs, field]
+    · exact dist_homothety_center_eq hp
+
+/-- For any point `p`, there is a point `q` on the sphere with center `c` and radius `r` such that
+`dist q p = dist c p + r`. This is the opposite projection of `p` onto the sphere, but may be
+arbitrary if `p` happens to be the center. -/
+theorem exists_dist_eq_add [Nontrivial V] {s : Sphere P} (hs : 0 ≤ s.radius) (p : P) :
+    ∃ q ∈ s, dist q p = dist s.center p + s.radius := by
+  rcases eq_or_ne s.center p with rfl | hp
+  · obtain ⟨q, hq⟩ := Sphere.nonempty_iff.mpr hs
+    exact ⟨q, hq, by simpa [abs_of_nonneg hs] using hq⟩
+  · have hd : dist s.center p ≠ 0 := dist_ne_zero.mpr hp
+    refine ⟨AffineMap.homothety s.center (-s.radius / dist s.center p) p, ?_, ?_⟩
+    · simp [mem_sphere, abs_of_nonneg hs, field]
+    · exact dist_homothety_center_neg_eq hs hp
+
 end Sphere
 
 end NormedSpace
