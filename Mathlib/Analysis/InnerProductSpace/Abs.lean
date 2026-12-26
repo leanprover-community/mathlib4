@@ -189,19 +189,15 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteS
 @[simp]
 theorem abs_linearIsometry_comp (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
     (U.toContinuousLinearMap ∘L T).abs = T.abs := by
-  simp [ContinuousLinearMap.abs_def, comp_assoc, ← comp_assoc (U.toContinuousLinearMap†),
-    (isometry_iff_adjoint_comp_self U.toContinuousLinearMap).mp U.isometry, one_def]
+  simp [ContinuousLinearMap.abs_def, comp_assoc, ← comp_assoc _ _ T, one_def]
 
 theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E) :
     (T ∘L (U : G →L[ℂ] E)).abs = U.symm.conjStarAlgEquiv T.abs := by
-  rw [ContinuousLinearMap.abs_def, ContinuousLinearMap.abs_def,
-    CFC.map_sqrt _ _ T.isPositive_adjoint_comp_self.nonneg,
-    LinearIsometryEquiv.symm_conjStarAlgEquiv_adjoint_comp]
+  rw [T.abs_def, CFC.map_sqrt .., U.symm_conjStarAlgEquiv_adjoint_comp, ContinuousLinearMap.abs_def]
 
 theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : E ≃ₗᵢ[ℂ] G) :
-    (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs := by
-  simp_rw [abs_eq_cfcAbs]
-  exact (CFC.map_abs _ _).symm
+    (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs :=
+  (CFC.map_abs _ _).symm
 
 end
 
