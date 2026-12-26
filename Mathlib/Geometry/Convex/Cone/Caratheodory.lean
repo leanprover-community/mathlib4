@@ -57,8 +57,9 @@ theorem mem_hull_erase [DecidableEq E] {t : Finset E} (h : ¬LinearIndepOn 𝕜 
     positivity [fpos i₀]
 
 /-- **Carathéodory's theorem** for cones. -/
-theorem hull_eq_union : (hull 𝕜 s : Set E) =
-    ⋃ (t : Finset E) (_ : ↑t ⊆ s) (_ : LinearIndepOn 𝕜 id (t : Set E)), hull 𝕜 (t : Set E) := by
+theorem hull_eq_union :
+    (hull 𝕜 s : Set E) =
+      ⋃ (t : Finset E) (_ : ↑t ⊆ s) (_ : LinearIndepOn 𝕜 id (t : Set E)), hull 𝕜 (t : Set E) := by
   classical
   apply Set.Subset.antisymm
   · intro x hx
