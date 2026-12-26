@@ -662,9 +662,9 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     (h : ∀ (s : Finset T), ∃ (S : Subalgebra R T),
       (s : Set T) ⊆ S ∧ Subsingleton (H1Cotangent R S)) :
     Subsingleton (H1Cotangent R T) := by
-  by_contra! ntr
-  obtain ⟨x, hx, ne0⟩ : ∃ x ∈ (Generators.self R T).toExtension.cotangentComplex.ker, x ≠ 0 :=
-    (AddSubmonoid.nontrivial_iff_exists_ne_zero _).mp ntr
+    Subsingleton (H1Cotangent R T) := by
+  refine subsingleton_of_forall_eq 0 ?_
+  rintro ⟨x, hx⟩
   rcases Extension.Cotangent.mk_surjective x with ⟨y, hy⟩
   rcases MvPolynomial.exists_finset_rename y.val with ⟨s, ⟨y', hy'⟩⟩
   rcases h s with ⟨S, sub, hS⟩
@@ -672,11 +672,9 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     use MvPolynomial.rename (Set.inclusion sub) y'
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
-  have eqcomap : (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val).toRingHom :=
-    Extension.ker_eq_comap_rename_of_injective S.val Subtype.val_injective
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
-    simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.property)
+    simpa [Algebra.Extension.ker_eq_comap_of_subalgebra S] using!
+      Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
   have mapeq : Extension.Cotangent.map ((Algebra.Generators.self R S).defaultHom
     (Algebra.Generators.self R T)).toExtensionHom z' = x := by
@@ -689,9 +687,7 @@ lemma h1Cotangent_subsingleton_of_subalgebra
   have z'mem : z' ∈ (Generators.self R S).toExtension.cotangentComplex.ker := by
     simpa [h1Cotangent_eq_comap_of_algebraMap_injective R S T Subtype.val_injective,
       Submodule.mem_comap, mapeq] using hx
-  absurd hS
-  have : (⟨z', z'mem⟩ : H1Cotangent R S) ≠ 0 := by
-    simpa [ne_eq, Submodule.mk_eq_zero] using ne_zero_of_map (mapeq.trans_ne ne0)
-  exact not_subsingleton_iff_nontrivial.mpr (nontrivial_of_ne _ _ this)
+  have : z' = 0 := congr_arg Subtype.val (hS.elim ⟨z', z'mem⟩ 0)
+  exact Subtype.ext (by simp [← mapeq, this])
 
 end Algebra
