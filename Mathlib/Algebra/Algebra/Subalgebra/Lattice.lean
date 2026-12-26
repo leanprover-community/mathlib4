@@ -253,6 +253,10 @@ theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
   Algebra.eq_top_iff
 
 @[simp]
+theorem _root_.AlgEquiv.range_eq_top (e : A ≃ₐ[R] B) : (e : A →ₐ[R] B).range = ⊤ :=
+  (AlgHom.range_eq_top _).mpr e.surjective
+
+@[simp]
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
 
 @[simp]
