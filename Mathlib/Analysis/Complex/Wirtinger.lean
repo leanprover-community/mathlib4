@@ -40,6 +40,9 @@ point where `f` is not real-differentiable both return the junk value `0`.
 * `Complex.wirtingerDeriv_star`, `Complex.wirtingerDerivBar_star`: when `E` has a `star`
   operation, taking `star` of `f` swaps the two derivatives and applies `star` to them, e.g.
   `wirtingerDeriv (star f) z = star (wirtingerDerivBar f z)`.
+* `Complex.wirtingerDeriv_comp_conj`, `Complex.wirtingerDerivBar_comp_conj`: precomposing `f`
+  with complex conjugation swaps the two derivatives, e.g.
+  `wirtingerDeriv (f ∘ conj) z = wirtingerDerivBar f (conj z)`.
 * `Complex.wirtingerDeriv_scomp`, `Complex.wirtingerDerivBar_scomp`: the Wirtinger chain rules
   for `g ∘ f` with `f : ℂ → ℂ` and `g : ℂ → E`, e.g.
   `wirtingerDeriv (g ∘ f) z = wirtingerDeriv f z • wirtingerDeriv g (f z) +
@@ -208,6 +211,26 @@ theorem wirtingerDerivBar_star [StarAddMonoid E] [StarModule ℂ E] [ContinuousS
     (f : ℂ → E) (z : ℂ) : wirtingerDerivBar (star f) z = star (wirtingerDeriv f z) := by
   simp only [wirtingerDeriv, wirtingerDerivBar, Pi.star_def, fderiv_star_apply, star_smul,
     star_sub, star_def, map_div₀, map_one, map_ofNat, conj_I, neg_smul, sub_neg_eq_add]
+
+/-- Precomposing with complex conjugation swaps the Wirtinger derivatives:
+`wirtingerDeriv (f ∘ conj) z = wirtingerDerivBar f (conj z)`. -/
+@[to_fun wirtingerDeriv_fun_comp_conj]
+theorem wirtingerDeriv_comp_conj (f : ℂ → E) (z : ℂ) :
+    wirtingerDeriv (f ∘ conj) z = wirtingerDerivBar f (conj z) := by
+  have heq : f ∘ conj = f ∘ ⇑conjCLE := rfl
+  simp only [wirtingerDeriv, wirtingerDerivBar, heq, ContinuousLinearEquiv.comp_right_fderiv,
+    ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, conjCLE_apply, map_one, conj_I,
+    map_neg, smul_neg, sub_neg_eq_add]
+
+/-- Precomposing with complex conjugation swaps the Wirtinger derivatives:
+`wirtingerDerivBar (f ∘ conj) z = wirtingerDeriv f (conj z)`. -/
+@[to_fun wirtingerDerivBar_fun_comp_conj]
+theorem wirtingerDerivBar_comp_conj (f : ℂ → E) (z : ℂ) :
+    wirtingerDerivBar (f ∘ conj) z = wirtingerDeriv f (conj z) := by
+  have heq : f ∘ conj = f ∘ ⇑conjCLE := rfl
+  simp only [wirtingerDeriv, wirtingerDerivBar, heq, ContinuousLinearEquiv.comp_right_fderiv,
+    ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, conjCLE_apply, map_one, conj_I,
+    map_neg, smul_neg, sub_eq_add_neg]
 
 /-- **Holomorphic characterization, pointwise.** A real-differentiable function is
 complex-differentiable at `z` iff its antiholomorphic Wirtinger derivative vanishes there. -/
