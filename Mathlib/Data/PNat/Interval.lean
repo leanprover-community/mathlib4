@@ -78,27 +78,22 @@ theorem uIcc_eq_finset_preimage :
 @[deprecated (since := "2026-12-16")] alias Ioo_eq_finset_subtype := Ioo_eq_finset_preimage
 @[deprecated (since := "2026-12-16")] alias uIcc_eq_finset_subtype := uIcc_eq_finset_preimage
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Icc : #(Icc a b) = b + 1 - a := by
   rw [← Nat.card_Icc, ← map_val_Icc, card_map]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ico : #(Ico a b) = b - a := by
   rw [← Nat.card_Ico, ← map_val_Ico, card_map]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioc : #(Ioc a b) = b - a := by
   rw [← Nat.card_Ioc, ← map_val_Ioc, card_map]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioo : #(Ioo a b) = b - a - 1 := by
   rw [← Nat.card_Ioo, ← map_val_Ioo, card_map]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_uIcc : #(uIcc a b) = (b - a : ℤ).natAbs + 1 := by
   rw [← Nat.card_uIcc, ← map_val_uIcc, card_map]
