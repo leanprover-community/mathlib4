@@ -230,7 +230,7 @@ theorem prod_eq_one_iff_of_one_le {ι : Type u_1} {N : Type u_5} [CommMonoid N] 
     refine Finset.induction_on s
       (fun _ ↦ ⟨fun _ _ h ↦ False.elim (Finset.notMem_empty _ h), fun _ ↦ rfl⟩) ?_
     intro a s ha ih H
-    have : ∀ i ∈ s, 1 ≤ f i := fun _ ↦ H _ ∘ mem_insert_of_mem
+    have : ∀ i ∈ s, 1 ≤ f i := fun _ ↦ H _ ∘ mem_insert_of_mem a
     rw [prod_insert ha,
       mul_eq_one_iff_of_one_le_left (H _ <| mem_insert_self _ _) (one_le_prod this),
       forall_mem_insert, ih this]
@@ -634,11 +634,11 @@ theorem prod_eq_prod_iff_of_le {ι M : Type*} [CommMonoid M] [PartialOrder M]
     revert h
     refine Finset.induction_on s (fun _ ↦ ⟨fun _ _ h ↦ False.elim (Finset.notMem_empty _ h),
       fun _ ↦ rfl⟩) fun a s ha ih H ↦ ?_
-    specialize ih fun i ↦ H i ∘ Finset.mem_insert_of_mem
+    specialize ih fun i ↦ H i ∘ mem_insert_of_mem a
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Finset.forall_mem_insert, ← ih]
     exact
       mul_eq_mul_iff_eq_and_eq (H a (s.mem_insert_self a))
-        (Finset.prod_le_prod fun i ↦ H i ∘ Finset.mem_insert_of_mem)
+        (Finset.prod_le_prod fun i ↦ H i ∘ mem_insert_of_mem a)
 
 @[to_additive] lemma prod_sdiff_le_prod_sdiff [DecidableEq ι] :
     ∏ i ∈ s \ t, f i ≤ ∏ i ∈ t \ s, f i ↔ ∏ i ∈ s, f i ≤ ∏ i ∈ t, f i := by

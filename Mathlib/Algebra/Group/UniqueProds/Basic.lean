@@ -349,7 +349,7 @@ theorem of_mulOpposite (h : UniqueProds Gᵐᵒᵖ) : UniqueProds G where
     cases mem_singleton.mp ha
     simp_rw [mem_insert, mem_singleton] at hb
     obtain rfl | rfl := hb
-    · exact (hu ha (mem_insert_of_mem <| mem_singleton_self b2) he.symm).2.symm
+    · exact (hu ha (by simp) he.symm).2.symm
     · exact (hu ha this he).2
 
 open MulOpposite in

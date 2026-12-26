@@ -140,10 +140,10 @@ lemma ord_prod {ι : Type*} (z : X) (T : Finset ι) (F : ι → X.functionField)
   | empty => simp
   | insert a T haT ih =>
     have hprod : (∏ i ∈ T, F i) ≠ 0 :=
-      Finset.prod_ne_zero_iff.mpr fun i hi => hF i (Finset.mem_insert_of_mem hi)
+      Finset.prod_ne_zero_iff.mpr fun i hi => hF i (Finset.mem_insert_of_mem a hi)
     rw [Finset.prod_insert haT, Finset.sum_insert haT,
       ord_mul (hF a (Finset.mem_insert_self a T)) hprod,
-      ih fun i hi => hF i (Finset.mem_insert_of_mem hi)]
+      ih fun i hi => hF i (Finset.mem_insert_of_mem a hi)]
 
 @[simp]
 lemma ord_of_isUnit {U : X.Opens} [Nonempty U] {f : Γ(X, U)} (hf : IsUnit f) {x : X}

@@ -147,7 +147,7 @@ theorem sInter [IsOrderedRing 𝕜] [ContinuousAdd 𝕜] {F : Finset (Set E)} (h
     · rw [Finset.coe_empty, sInter_empty, inter_univ]
       exact hAF C (Finset.mem_singleton_self C)
     · exact (hAF C (Finset.mem_insert_self C F)).inter
-        (hF' hFnemp fun B hB => hAF B (Finset.mem_insert_of_mem hB))
+        (hF' hFnemp fun B hB => hAF B (Finset.mem_insert_of_mem C hB))
 
 theorem inter_left (hC : IsExposed 𝕜 A C) (hCB : C ⊆ B) : IsExposed 𝕜 (A ∩ B) C := by
   rintro ⟨w, hw⟩

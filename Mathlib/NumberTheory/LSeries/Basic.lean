@@ -381,7 +381,7 @@ lemma LSeriesSummable_of_isBigO_rpow {f : ℕ → ℂ} {x : ℝ} {s : ℂ} (hs :
     rw [Real.norm_eq_abs, abs_rpow_of_nonneg hn₀, abs_of_nonneg hn₀]
   · have hn' : 0 < n := Nat.pos_of_ne_zero hn₀
     refine (div_le_iff₀ <| rpow_pos_of_pos (cast_pos.mpr hn') _).mp ?_
-    refine (le_max' _ _ <| mem_insert_of_mem ?_).trans <| le_max_right ..
+    refine (le_max' _ _ <| mem_insert_of_mem 0 ?_).trans <| le_max_right ..
     exact mem_image.mpr ⟨n, mem_range.mpr hn, rfl⟩
 
 /-- If `f` is bounded, then its `LSeries` is summable at `s` when `re s > 1`. -/

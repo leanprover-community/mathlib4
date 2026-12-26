@@ -158,7 +158,7 @@ lemma ContMDiffWithinAt.sum_section {s : Finset ι}
   | insert i s hi h =>
     simp only [Finset.sum_insert hi]
     apply (hs _ (s.mem_insert_self i)).add_section
-    exact h fun i a ↦ hs _ (s.mem_insert_of_mem a)
+    exact h fun i a ↦ hs _ (s.mem_insert_of_mem _ a)
 
 lemma ContMDiffAt.sum_section {s : Finset ι}
     (hs : ∀ i ∈ s, CMDiffAt n (T% (t i ·)) x₀) :

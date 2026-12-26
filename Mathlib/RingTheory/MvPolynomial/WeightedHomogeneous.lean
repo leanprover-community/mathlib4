@@ -308,7 +308,7 @@ theorem prod {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : �
     simp only [his, Finset.prod_insert, Finset.sum_insert, not_false_iff]
     apply (h i (Finset.mem_insert_self _ _)).mul (IH _)
     intro j hjs
-    exact h j (Finset.mem_insert_of_mem hjs)
+    exact h j (mem_insert_of_mem i hjs)
 
 /-- A nonzero weighted-homogeneous polynomial of weighted degree `n` has weighted total degree
   `n`. -/

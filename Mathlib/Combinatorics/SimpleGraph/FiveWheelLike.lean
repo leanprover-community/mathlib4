@@ -104,14 +104,15 @@ private lemma IsNClique.insert_insert (h1 : G.IsNClique r (insert a s))
   apply h1.insert (fun b hb ↦ ?_)
   obtain (rfl | h) := mem_insert.1 hb
   · exact ha.symm
-  · exact h2.isClique (mem_insert_self _ s) (mem_insert_of_mem h) <| fun h' ↦ (h3 (h' ▸ h)).elim
+  · exact h2.isClique (mem_insert_self _ s) (mem_insert_of_mem _ h) <| fun h' ↦ (h3 (h' ▸ h)).elim
 
 private lemma IsNClique.insert_insert_erase (hs : G.IsNClique r (insert a s)) (hc : c ∈ s)
     (ha : a ∉ s) (hd : ∀ w ∈ insert a s, w ≠ c → G.Adj w b) :
     G.IsNClique r (insert a (insert b (erase s c))) := by
   rw [insert_comm, ← erase_insert_of_ne (fun h : a = c ↦ ha (h ▸ hc) |>.elim)]
   simp_rw [adj_comm, ← notMem_singleton] at hd
-  exact hs.insert_erase (fun _ h ↦ hd _ (mem_sdiff.1 h).1 (mem_sdiff.1 h).2) (mem_insert_of_mem hc)
+  exact hs.insert_erase (fun _ h ↦ hd _ (mem_sdiff.1 h).1 (mem_sdiff.1 h).2)
+    (mem_insert_of_mem a hc)
 
 /--
 An `IsFiveWheelLike r k v w₁ w₂ s t` structure in `G` consists of vertices `v w₁ w₂` and `r`-sets
@@ -161,7 +162,7 @@ include hw
 @[grind →]
 lemma fst_notMem_right : w₁ ∉ t :=
   fun h ↦ hw.isPathGraph3Compl.not_adj_fst <| hw.isNClique_right.isClique (mem_insert_self ..)
-    (mem_insert_of_mem h) hw.isPathGraph3Compl.ne_fst
+    (mem_insert_of_mem v h) hw.isPathGraph3Compl.ne_fst
 
 @[grind →]
 lemma snd_notMem_left : w₂ ∉ s := hw.symm.fst_notMem_right
@@ -316,14 +317,15 @@ lemma exists_isFiveWheelLike_succ_of_not_adj_le_two (hW : ∀ ⦃y⦄, y ∈ s �
     refine ⟨?_, ?_, ?_⟩
     · by_cases hax : x = a <;> rintro rfl
       · grind
-      · exact haj <| hw.isNClique_left.isClique (mem_insert_self ..) (mem_insert_of_mem has) hax
+      · exact haj <| hw.isNClique_left.isClique (mem_insert_self ..) (mem_insert_of_mem v has) hax
     · by_cases hax : x = a <;> rintro rfl
       · grind
-      · exact haj <| hw.isNClique_fst_left.isClique (mem_insert_self ..) (mem_insert_of_mem has) hax
+      · exact haj <| hw.isNClique_fst_left.isClique (mem_insert_self ..) (mem_insert_of_mem w₁ has)
+          hax
     · by_cases hbx : x = b <;> rintro rfl
       · grind
       · exact hbj <| hw.isNClique_snd_right.isClique (mem_insert_self ..)
-          (mem_insert_of_mem hbt) hbx
+          (mem_insert_of_mem w₂ hbt) hbx
   -- Since `x` is not adjacent to `a` and `b` but is adjacent to all but at most two vertices
   -- from `W` we have `∀ w ∈ W, w ≠ a → w ≠ b → G.Adj w x`
   have wa : ∀ ⦃w⦄, w ∈ W → w ≠ a → w ≠ b → G.Adj w x := by

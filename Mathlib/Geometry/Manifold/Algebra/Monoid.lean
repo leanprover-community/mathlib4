@@ -334,7 +334,8 @@ theorem ContMDiffWithinAt.prod (h : ∀ i ∈ t, CMDiffAt[s] n (f i) x₀) :
   | empty => simp [contMDiffWithinAt_const]
   | insert i K iK IH =>
     simp only [iK, Finset.prod_insert, not_false_iff]
-    exact (h _ (Finset.mem_insert_self i K)).mul (IH fun j hj ↦ h _ <| Finset.mem_insert_of_mem hj)
+    exact (h _ (Finset.mem_insert_self i K)).mul (IH fun j hj ↦ h _ <|
+      Finset.mem_insert_of_mem i hj)
 
 @[to_additive]
 theorem contMDiffWithinAt_finprod (lf : LocallyFinite fun i ↦ mulSupport <| f i) {x₀ : M}

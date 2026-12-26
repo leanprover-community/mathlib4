@@ -47,7 +47,7 @@ theorem mem_supportFinset_of_mem_noncommProd_supportFinset {α β : Type*} [Deci
     rw [Finset.noncommProd_insert_of_notMem s a f comm ha]
     apply mt (Finset.mem_of_subset (supportFinset_mul_subset _ _))
     rw [Finset.notMem_union]
-    exact ⟨hs a (s.mem_insert_self a), ih (fun a ha ↦ hs a (Finset.mem_insert_of_mem ha))⟩
+    exact ⟨hs a (s.mem_insert_self a), ih (fun a ha ↦ hs a (mem_insert_of_mem _ ha))⟩
 
 @[deprecated (since := "2026-11-16")] alias mem_support_of_mem_noncommProd_support :=
     mem_supportFinset_of_mem_noncommProd_supportFinset

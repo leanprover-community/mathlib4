@@ -110,7 +110,7 @@ theorem Finset.prod_dvd_of_coprime
     · refine IsCoprime.prod_right fun i hir ↦ ?_
       exact Hs (by simp) (by simp [hir]) (ne_of_mem_of_not_mem hir har).symm
     · exact Hs1 a (Finset.mem_insert_self a r)
-    · refine ih (Hs.mono ?_) fun i hi ↦ Hs1 i <| Finset.mem_insert_of_mem hi
+    · refine ih (Hs.mono ?_) fun i hi ↦ Hs1 i <| mem_insert_of_mem a hi
       simp only [Finset.coe_insert, Set.subset_insert]
 
 theorem Fintype.prod_dvd_of_coprime [Fintype I] (Hs : Pairwise (IsCoprime on s))
@@ -255,10 +255,10 @@ theorem Finset.prod_dvd_of_isRelPrime :
       have aux1 : a ∈ (↑(insert a r) : Set I) := Finset.mem_insert_self a r
       refine
         (IsRelPrime.prod_right fun i hir ↦
-              Hs aux1 (Finset.mem_insert_of_mem hir) <| by
+              Hs aux1 (mem_insert_of_mem a hir) <| by
                 rintro rfl
                 exact har hir).mul_dvd
-          (Hs1 a aux1) (ih (Hs.mono ?_) fun i hi ↦ Hs1 i <| Finset.mem_insert_of_mem hi)
+          (Hs1 a aux1) (ih (Hs.mono ?_) fun i hi ↦ Hs1 i <| mem_insert_of_mem a hi)
       simp only [Finset.coe_insert, Set.subset_insert])
 
 theorem Fintype.prod_dvd_of_isRelPrime [Fintype I] (Hs : Pairwise (IsRelPrime on s))

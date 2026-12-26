@@ -46,7 +46,7 @@ theorem prime_pow_coprime_prod_of_coprime_insert [DecidableEq α] {s : Finset α
   have : p ∣ q := dvd_trans (hd.irreducible.dvd_symm hp.irreducible hdp) hdq
   convert q_mem using 0
   rw [Finset.mem_val,
-    is_coprime _ (Finset.mem_insert_self p s) _ (Finset.mem_insert_of_mem q_mem) this]
+    is_coprime _ (Finset.mem_insert_self p s) _ (Finset.mem_insert_of_mem p q_mem) this]
 
 /-- If `P` holds for units and powers of primes,
 and `P x ∧ P y` for coprime `x, y` implies `P (x * y)`,
@@ -65,8 +65,8 @@ theorem induction_on_prime_power {P : α → Prop} (s : Finset α) (i : α → �
     exact
       hcp (prime_pow_coprime_prod_of_coprime_insert i p hpf' is_prime is_coprime)
         (hpr (i p) (is_prime _ (Finset.mem_insert_self _ _)))
-        (ih (fun q hq => is_prime _ (Finset.mem_insert_of_mem hq)) fun q hq q' hq' =>
-          is_coprime _ (Finset.mem_insert_of_mem hq) _ (Finset.mem_insert_of_mem hq'))
+        (ih (fun q hq => is_prime _ (Finset.mem_insert_of_mem p hq)) fun q hq q' hq' =>
+          is_coprime _ (Finset.mem_insert_of_mem p hq) _ (Finset.mem_insert_of_mem p hq'))
 
 /-- If `P` holds for `0`, units and powers of primes,
 and `P x ∧ P y` for coprime `x, y` implies `P (x * y)`,
@@ -102,10 +102,10 @@ theorem multiplicative_prime_power {f : α → β} (s : Finset α) (i j : α →
   | empty => simpa using h1 isUnit_one
   | insert p s hps ih =>
     have hpr_p := is_prime _ (Finset.mem_insert_self _ _)
-    have hpr_s : ∀ p ∈ s, Prime p := fun p hp => is_prime _ (Finset.mem_insert_of_mem hp)
+    have hpr_s : ∀ p ∈ s, Prime p := fun p hp => is_prime _ (Finset.mem_insert_of_mem _ hp)
     have hcp_p := fun i => prime_pow_coprime_prod_of_coprime_insert i p hps is_prime is_coprime
     have hcp_s : ∀ p ∈ s, ∀ q ∈ s, p ∣ q → p = q := fun p hp q hq =>
-      is_coprime p (Finset.mem_insert_of_mem hp) q (Finset.mem_insert_of_mem hq)
+      is_coprime p (Finset.mem_insert_of_mem _ hp) q (Finset.mem_insert_of_mem _ hq)
     rw [Finset.prod_insert hps, Finset.prod_insert hps, Finset.prod_insert hps, hcp (hcp_p _),
       hpr _ hpr_p, hcp (hcp_p _), hpr _ hpr_p, hcp (hcp_p (fun p => i p + j p)), hpr _ hpr_p,
       ih hpr_s hcp_s, pow_add, mul_assoc, mul_left_comm (f p ^ j p), mul_assoc]

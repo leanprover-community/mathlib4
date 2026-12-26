@@ -140,7 +140,7 @@ lemma factoredNumbers_insert (s : Finset ℕ) {N : ℕ} (hN : ¬ N.Prime) :
     factoredNumbers (insert N s) = factoredNumbers s := by
   ext m
   refine ⟨fun hm ↦ ⟨hm.1, fun p hp ↦ ?_⟩,
-          fun hm ↦ ⟨hm.1, fun p hp ↦ Finset.mem_insert_of_mem <| hm.2 p hp⟩⟩
+          fun hm ↦ ⟨hm.1, fun p hp ↦ Finset.mem_insert_of_mem N <| hm.2 p hp⟩⟩
   exact Finset.mem_of_mem_insert_of_ne (hm.2 p hp)
     fun h ↦ hN <| h ▸ prime_of_mem_primeFactorsList hp
 
@@ -172,7 +172,7 @@ lemma pow_mul_mem_factoredNumbers {s : Finset ℕ} {p n : ℕ} (hp : p.Prime) (e
   · rw [mem_primeFactorsList hp'] at H
     rw [(prime_dvd_prime_iff_eq H.1 hp).mp <| H.1.dvd_of_dvd_pow H.2]
     exact Finset.mem_insert_self p s
-  · exact Finset.mem_insert_of_mem <| hn.2 _ H
+  · exact Finset.mem_insert_of_mem p <| hn.2 _ H
 
 /-- If `p ∉ s` is a prime and `n` is `s`-factored, then `p` and `n` are coprime. -/
 lemma Prime.factoredNumbers_coprime {s : Finset ℕ} {p n : ℕ} (hp : p.Prime) (hs : p ∉ s)

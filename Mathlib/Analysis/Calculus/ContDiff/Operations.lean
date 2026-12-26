@@ -482,7 +482,7 @@ theorem ContDiffWithinAt.sum {ι : Type*} {f : ι → E → F} {s : Finset ι} {
   | insert i s is IH =>
     simp only [is, Finset.sum_insert, not_false_iff]
     exact (h _ (Finset.mem_insert_self i s)).add
-      (IH fun j hj => h _ (Finset.mem_insert_of_mem hj))
+      (IH fun j hj => h _ (Finset.mem_insert_of_mem i hj))
 
 @[fun_prop]
 theorem ContDiffAt.sum {ι : Type*} {f : ι → E → F} {s : Finset ι} {x : E}

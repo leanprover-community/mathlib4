@@ -297,7 +297,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem noncommProd_insert_of_notMem [DecidableEq α] (s : Finset α) (a : α) (f : α → β) (comm)
     (ha : a ∉ s) :
     noncommProd (insert a s) f comm =
-      f a * noncommProd s f (comm.mono fun _ => mem_insert_of_mem) := by
+      f a * noncommProd s f (comm.mono fun _ => mem_insert_of_mem a) := by
   simp only [← cons_eq_insert _ _ ha, noncommProd_cons]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -305,7 +305,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem noncommProd_insert_of_notMem' [DecidableEq α] (s : Finset α) (a : α) (f : α → β) (comm)
     (ha : a ∉ s) :
     noncommProd (insert a s) f comm =
-      noncommProd s f (comm.mono fun _ => mem_insert_of_mem) * f a := by
+      noncommProd s f (comm.mono fun _ => mem_insert_of_mem a) * f a := by
   simp only [← cons_eq_insert _ _ ha, noncommProd_cons']
 
 @[to_additive (attr := simp)]

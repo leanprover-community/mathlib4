@@ -164,8 +164,8 @@ theorem setToFun_finsetSum' (hT : DominatedFinMeasAdditive μ T C) {ι} (s : Fin
   · intro i s his ih hf
     simp only [his, Finset.sum_insert, not_false_iff]
     rw [setToFun_add hT (hf i (Finset.mem_insert_self i s)) _]
-    · rw [ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-    · convert! integrable_finsetSum s fun i hi => hf i (Finset.mem_insert_of_mem hi) with x
+    · rw [ih fun i hi => hf i (Finset.mem_insert_of_mem _ hi)]
+    · convert! integrable_finsetSum s fun i hi => hf i (Finset.mem_insert_of_mem _ hi) with x
       simp
 
 theorem setToFun_finsetSum (hT : DominatedFinMeasAdditive μ T C) {ι} (s : Finset ι) {f : ι → α → E}

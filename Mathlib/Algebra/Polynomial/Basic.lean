@@ -694,9 +694,8 @@ theorem support_binomial_subset (k m : ℕ) (x y : R) :
     Polynomial.support (C x * X ^ k + C y * X ^ m) ⊆ {k, m} :=
   support_add.trans
     (union_subset
-      ((support_C_mul_X_pow_subset k x).trans (singleton_subset_iff.mpr (mem_insert_self k {m})))
-      ((support_C_mul_X_pow_subset m y).trans
-        (singleton_subset_iff.mpr (mem_insert_of_mem (mem_singleton_self m)))))
+      ((support_C_mul_X_pow_subset k x).trans (by simp))
+      ((support_C_mul_X_pow_subset m y).trans (by simp)))
 
 @[deprecated (since := "2026-06-09")] alias support_binomial' := support_binomial_subset
 
@@ -706,12 +705,9 @@ theorem support_trinomial_subset (k m n : ℕ) (x y z : R) :
     (union_subset
       (support_add.trans
         (union_subset
-          ((support_C_mul_X_pow_subset k x).trans
-            (singleton_subset_iff.mpr (mem_insert_self k {m, n})))
-          ((support_C_mul_X_pow_subset m y).trans
-            (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_self m {n}))))))
-      ((support_C_mul_X_pow_subset n z).trans
-        (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n))))))
+          ((support_C_mul_X_pow_subset k x).trans (by simp))
+          ((support_C_mul_X_pow_subset m y).trans (by simp))))
+      ((support_C_mul_X_pow_subset n z).trans (by simp)))
 
 @[deprecated (since := "2026-06-09")] alias support_trinomial' := support_trinomial_subset
 
