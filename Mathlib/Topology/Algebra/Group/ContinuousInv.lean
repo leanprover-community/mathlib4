@@ -106,9 +106,9 @@ instance (priority := 100) continuousInv_of_discreteTopology [TopologicalSpace H
   ⟨continuous_of_discreteTopology⟩
 
 @[to_additive]
-instance (priority := 100) continuousInv_of_indiscreteTopology [TopologicalSpace H] [Inv H]
-    [IndiscreteTopology H] : ContinuousInv H :=
-  ⟨continuous_of_indiscreteTopology⟩
+instance (priority := 100) continuousInv_of_hasIndiscreteTopology [TopologicalSpace H] [Inv H]
+    [HasIndiscreteTopology H] : ContinuousInv H :=
+  ⟨continuous_of_hasIndiscreteTopology⟩
 
 @[to_additive]
 instance (priority := 100) continuousDiv_of_discreteTopology [TopologicalSpace H] [Div H]
@@ -116,9 +116,9 @@ instance (priority := 100) continuousDiv_of_discreteTopology [TopologicalSpace H
   ⟨continuous_of_discreteTopology⟩
 
 @[to_additive]
-instance (priority := 100) continuousDiv_of_indiscreteTopology [TopologicalSpace H] [Div H]
-    [IndiscreteTopology H] : ContinuousDiv H :=
-  ⟨continuous_of_indiscreteTopology⟩
+instance (priority := 100) continuousDiv_of_hasIndiscreteTopology [TopologicalSpace H] [Div H]
+    [HasIndiscreteTopology H] : ContinuousDiv H :=
+  ⟨continuous_of_hasIndiscreteTopology⟩
 
 @[to_additive]
 instance (priority := 100) isTopologicalGroup_of_discreteTopology
@@ -128,11 +128,11 @@ instance (priority := 100) isTopologicalGroup_of_discreteTopology
 alias topologicalGroup_of_discreteTopology := isTopologicalGroup_of_discreteTopology
 
 @[to_additive]
-instance (priority := 100) isTopologicalGroup_of_indiscreteTopology
-    [TopologicalSpace H] [Group H] [IndiscreteTopology H] : IsTopologicalGroup H := ⟨⟩
+instance (priority := 100) isTopologicalGroup_of_hasIndiscreteTopology
+    [TopologicalSpace H] [Group H] [HasIndiscreteTopology H] : IsTopologicalGroup H := ⟨⟩
 
 @[to_additive (attr := deprecated (since := "2026-08-21"))]
-alias topologicalGroup_of_indiscreteTopology := isTopologicalGroup_of_indiscreteTopology
+alias topologicalGroup_of_indiscreteTopology := isTopologicalGroup_of_hasIndiscreteTopology
 
 section PointwiseLimits
 

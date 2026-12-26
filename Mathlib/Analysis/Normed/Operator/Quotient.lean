@@ -48,9 +48,9 @@ theorem norm_mkQL_le : ‖S.mkQL‖ ≤ 1 :=
     simpa using Quotient.norm_mk_le S x
 
 /-- The quotient map has norm `0` when the quotient is indiscrete, i.e., when `S` is dense. -/
-theorem norm_mkQL_eq_zero [IndiscreteTopology (E ⧸ S)] : ‖S.mkQL‖ = 0 :=
+theorem norm_mkQL_eq_zero [HasIndiscreteTopology (E ⧸ S)] : ‖S.mkQL‖ = 0 :=
   le_antisymm (ContinuousLinearMap.opNorm_le_bound _ le_rfl fun x ↦ by
-    simp [IndiscreteTopology.norm_eq_zero]) (norm_nonneg _)
+    simp [HasIndiscreteTopology.norm_eq_zero]) (norm_nonneg _)
 
 end Submodule
 

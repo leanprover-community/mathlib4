@@ -151,8 +151,8 @@ theorem NoetherianSpace.finite [NoetherianSpace X] [T2Space X] : Finite X :=
 instance (priority := 100) Finite.to_noetherianSpace [Finite X] : NoetherianSpace X :=
   Finite.wellFounded_of_trans_of_irrefl _
 
-instance (priority := 100) [IndiscreteTopology X] : NoetherianSpace X :=
-  noetherianSpace_of_surjective CofiniteTopology.of.symm continuous_of_indiscreteTopology
+instance (priority := 100) [HasIndiscreteTopology X] : NoetherianSpace X :=
+  noetherianSpace_of_surjective CofiniteTopology.of.symm continuous_of_hasIndiscreteTopology
     CofiniteTopology.of.symm.surjective
 
 /-- In a Noetherian space, every closed set is a finite union of irreducible closed sets. -/

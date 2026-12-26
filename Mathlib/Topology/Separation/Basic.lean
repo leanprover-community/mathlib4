@@ -260,16 +260,19 @@ instance [T0Space X] [Nontrivial X] : NontrivialTopology X := by
   obtain ⟨a, b, hab⟩ := exists_pair_ne X
   exact nontrivial_iff_exists_not_inseparable.mpr ⟨a, b, mt Inseparable.eq hab⟩
 
-theorem subsingleton_iff_indiscreteTopology [T0Space X] :
-    Subsingleton X ↔ IndiscreteTopology X := by
+theorem subsingleton_iff_hasIndiscreteTopology [T0Space X] :
+    Subsingleton X ↔ HasIndiscreteTopology X := by
   refine ⟨?_, Function.mtr ?_⟩
   · intro; infer_instance
   · rw [not_subsingleton_iff_nontrivial, not_indiscrete_iff]
     intro; infer_instance
 
+@[deprecated (since := "2026-12-24")]
+alias subsingleton_iff_indiscreteTopology := subsingleton_iff_hasIndiscreteTopology
+
 theorem nontrivial_iff_nontrivialTopology [T0Space X] : Nontrivial X ↔ NontrivialTopology X := by
   rw [← not_subsingleton_iff_nontrivial, ← not_indiscrete_iff, not_iff_not]
-  exact subsingleton_iff_indiscreteTopology
+  exact subsingleton_iff_hasIndiscreteTopology
 
 /--
 A topological space is called an R₀ space, if `Specializes` relation is symmetric.
@@ -852,8 +855,9 @@ lemma Set.Finite.isDiscrete [T1Space X] {s : Set X} (hs : s.Finite) : IsDiscrete
   ⟨@Finite.instDiscreteTopology _ _ _ hs.to_subtype⟩
 
 theorem subsingleton_iff_discrete_and_indiscrete :
-    Subsingleton X ↔ DiscreteTopology X ∧ IndiscreteTopology X :=
-  ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩, fun ⟨_, _⟩ ↦ subsingleton_iff_indiscreteTopology.2 ‹_›⟩
+    Subsingleton X ↔ DiscreteTopology X ∧ HasIndiscreteTopology X :=
+  ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩,
+    fun ⟨_, _⟩ ↦ subsingleton_iff_hasIndiscreteTopology.2 ‹_›⟩
 
 theorem Set.Finite.continuousOn [T1Space X] [TopologicalSpace Y] {s : Set X} (hs : s.Finite)
     (f : X → Y) : ContinuousOn f s := by

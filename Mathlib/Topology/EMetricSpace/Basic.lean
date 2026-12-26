@@ -156,7 +156,7 @@ alias ⟨_root_.Inseparable.edist_eq_zero, _⟩ := EMetric.inseparable_iff
 alias nontrivial_iff_nontrivialTopology := nontrivial_iff_nontrivialTopology
 
 @[deprecated (since := "2026-07-31")]
-alias subsingleton_iff_indiscreteTopology := subsingleton_iff_indiscreteTopology
+alias subsingleton_iff_indiscreteTopology := subsingleton_iff_hasIndiscreteTopology
 
 /-- In a pseudoemetric space, Cauchy sequences are characterized by the fact that, eventually,
 the pseudoedistance between its elements is arbitrarily small -/

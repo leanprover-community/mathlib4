@@ -175,9 +175,9 @@ instance [DiscreteTopology X] : ZeroDimensionalSpace X := by
   rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
   simpa using isTopologicalBasis_opens (X := X)
 
-instance [IndiscreteTopology X] : ZeroDimensionalSpace X := by
+instance [HasIndiscreteTopology X] : ZeroDimensionalSpace X := by
   refine ZeroDimensionalSpace.of_hasBasis fun x ↦ ?_
-  rw [IndiscreteTopology.nhds_eq]
+  rw [HasIndiscreteTopology.nhds_eq]
   exact ⟨_, _, _, fun _ _ ↦ isClopen_univ, Filter.hasBasis_top⟩
 
 section CompactSpace

@@ -627,14 +627,19 @@ theorem nontrivialTopology_iff_exists_nnNorm_ne_zero' :
 nontrivialTopology_iff_exists_nnnorm_ne_zero]
 alias nontrivialTopology_iff_exists_nnnorm_ne_zero' := nontrivialTopology_iff_exists_nnNorm_ne_zero'
 
-@[to_additive indiscreteTopology_iff_forall_nnNorm_eq_zero]
-theorem indiscreteTopology_iff_forall_nnNorm_eq_zero' :
-    IndiscreteTopology E ↔ ∀ x : E, ‖x‖₊ = 0 := by
+@[to_additive hasIndiscreteTopology_iff_forall_nnNorm_eq_zero]
+theorem hasIndiscreteTopology_iff_forall_nnNorm_eq_zero' :
+    HasIndiscreteTopology E ↔ ∀ x : E, ‖x‖₊ = 0 := by
   simpa using nontrivialTopology_iff_exists_nnNorm_ne_zero' (E := E).not
+
+@[deprecated (since := "2026-12-24")]
+alias indiscreteTopology_iff_forall_nnNorm_eq_zero' :=
+  hasIndiscreteTopology_iff_forall_nnNorm_eq_zero'
 
 @[to_additive (attr := deprecated (since := "2026-10-31"))
 indiscreteTopology_iff_forall_nnnorm_eq_zero]
-alias indiscreteTopology_iff_forall_nnnorm_eq_zero' := indiscreteTopology_iff_forall_nnNorm_eq_zero'
+alias indiscreteTopology_iff_forall_nnnorm_eq_zero' :=
+    hasIndiscreteTopology_iff_forall_nnNorm_eq_zero'
 
 variable (E) in
 @[to_additive exists_nnNorm_ne_zero]
@@ -645,11 +650,14 @@ theorem exists_nnNorm_ne_zero' [NontrivialTopology E] : ∃ x : E, ‖x‖₊ �
 alias exists_nnnorm_ne_zero' := exists_nnNorm_ne_zero'
 
 @[to_additive (attr := nontriviality) nnNorm_eq_zero]
-theorem IndiscreteTopology.nnNorm_eq_zero' [IndiscreteTopology E] : ∀ x : E, ‖x‖₊ = 0 :=
-  indiscreteTopology_iff_forall_nnNorm_eq_zero'.1 ‹_›
+theorem HasIndiscreteTopology.nnNorm_eq_zero' [HasIndiscreteTopology E] : ∀ x : E, ‖x‖₊ = 0 :=
+  hasIndiscreteTopology_iff_forall_nnNorm_eq_zero'.1 ‹_›
+
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.nnNorm_eq_zero' := HasIndiscreteTopology.nnNorm_eq_zero'
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm_eq_zero]
-alias IndiscreteTopology.nnnorm_eq_zero' := IndiscreteTopology.nnNorm_eq_zero'
+alias IndiscreteTopology.nnnorm_eq_zero' := HasIndiscreteTopology.nnNorm_eq_zero'
 
 @[to_additive of_exists_nnNorm_ne_zero]
 alias ⟨_, NontrivialTopology.of_exists_nnNorm_ne_zero'⟩ :=
@@ -659,38 +667,45 @@ alias ⟨_, NontrivialTopology.of_exists_nnNorm_ne_zero'⟩ :=
 alias NontrivialTopology.of_exists_nnnorm_ne_zero' := NontrivialTopology.of_exists_nnNorm_ne_zero'
 
 @[to_additive of_forall_nnNorm_eq_zero]
-alias ⟨_, IndiscreteTopology.of_forall_nnNorm_eq_zero'⟩ :=
-  indiscreteTopology_iff_forall_nnNorm_eq_zero'
+alias ⟨_, HasIndiscreteTopology.of_forall_nnNorm_eq_zero'⟩ :=
+  hasIndiscreteTopology_iff_forall_nnNorm_eq_zero'
 
 @[to_additive (attr := deprecated (since := "2026-11-01")) of_forall_nnnorm_eq_zero]
-alias IndiscreteTopology.of_forall_nnnorm_eq_zero' := IndiscreteTopology.of_forall_nnNorm_eq_zero'
+alias IndiscreteTopology.of_forall_nnnorm_eq_zero' :=
+    HasIndiscreteTopology.of_forall_nnNorm_eq_zero'
 
 @[to_additive nontrivialTopology_iff_exists_norm_ne_zero]
 theorem nontrivialTopology_iff_exists_norm_ne_zero' :
     NontrivialTopology E ↔ ∃ x : E, ‖x‖ ≠ 0 := by
   simp [nontrivialTopology_iff_exists_nnNorm_ne_zero', ← NNReal.ne_iff]
 
-@[to_additive indiscreteTopology_iff_forall_norm_eq_zero]
-theorem indiscreteTopology_iff_forall_norm_eq_zero' :
-    IndiscreteTopology E ↔ ∀ x : E, ‖x‖ = 0 := by
+@[to_additive hasIndiscreteTopology_iff_forall_norm_eq_zero]
+theorem hasIndiscreteTopology_iff_forall_norm_eq_zero' :
+    HasIndiscreteTopology E ↔ ∀ x : E, ‖x‖ = 0 := by
   simpa using nontrivialTopology_iff_exists_norm_ne_zero' (E := E).not
+
+@[deprecated (since := "2026-12-24")]
+alias indiscreteTopology_iff_forall_norm_eq_zero' := hasIndiscreteTopology_iff_forall_norm_eq_zero'
 
 variable (E) in
 @[to_additive exists_norm_ne_zero]
 theorem exists_norm_ne_zero' [NontrivialTopology E] : ∃ x : E, ‖x‖ ≠ 0 :=
   nontrivialTopology_iff_exists_norm_ne_zero'.1 ‹_›
 
-@[to_additive (attr := nontriviality) IndiscreteTopology.norm_eq_zero]
-theorem IndiscreteTopology.norm_eq_zero' [IndiscreteTopology E] : ∀ x : E, ‖x‖ = 0 :=
-  indiscreteTopology_iff_forall_norm_eq_zero'.1 ‹_›
+@[to_additive (attr := nontriviality) HasIndiscreteTopology.norm_eq_zero]
+theorem HasIndiscreteTopology.norm_eq_zero' [HasIndiscreteTopology E] : ∀ x : E, ‖x‖ = 0 :=
+  hasIndiscreteTopology_iff_forall_norm_eq_zero'.1 ‹_›
+
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.norm_eq_zero' := HasIndiscreteTopology.norm_eq_zero'
 
 @[to_additive of_exists_norm_ne_zero]
 alias ⟨_, NontrivialTopology.of_exists_norm_ne_zero'⟩ :=
   nontrivialTopology_iff_exists_norm_ne_zero'
 
 @[to_additive of_forall_norm_eq_zero]
-alias ⟨_, IndiscreteTopology.of_forall_norm_eq_zero'⟩ :=
-  indiscreteTopology_iff_forall_norm_eq_zero'
+alias ⟨_, HasIndiscreteTopology.of_forall_norm_eq_zero'⟩ :=
+  hasIndiscreteTopology_iff_forall_norm_eq_zero'
 
 end NNNorm
 

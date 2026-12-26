@@ -246,10 +246,12 @@ that is that its topology equals the indiscrete topology `⊤`.
 This can also go by the name "trivial topology" or "codiscrete topology".
 -/
 @[mk_iff, pibase topology P000129]
-class IndiscreteTopology (X) [TopologicalSpace X] where
+class HasIndiscreteTopology (X) [TopologicalSpace X] where
   eq_top (X) : ‹TopologicalSpace X› = ⊤
 
-instance : @IndiscreteTopology X ⊤ := @IndiscreteTopology.mk _ ⊤ rfl
+@[deprecated (since := "2026-12-24")] alias IndiscreteTopology := HasIndiscreteTopology
+
+instance : @HasIndiscreteTopology X ⊤ := @HasIndiscreteTopology.mk _ ⊤ rfl
 
 /-- A topological space is nontrivial if it is not the indiscrete topology. -/
 @[mk_iff]
@@ -257,25 +259,25 @@ class NontrivialTopology (X) [TopologicalSpace X] where
   ne_top (X) : ‹TopologicalSpace X› ≠ ⊤
 
 theorem TopologicalSpace.indiscrete_or_nontrivial (X) [TopologicalSpace X] :
-    IndiscreteTopology X ∨ NontrivialTopology X :=
+    HasIndiscreteTopology X ∨ NontrivialTopology X :=
   (eq_or_ne ‹TopologicalSpace X› ⊤).imp .mk .mk
 
 @[simp, push]
 theorem TopologicalSpace.not_indiscrete_iff [TopologicalSpace X] :
-    ¬IndiscreteTopology X ↔ NontrivialTopology X :=
+    ¬HasIndiscreteTopology X ↔ NontrivialTopology X :=
   ⟨fun h => ⟨fun x => h ⟨x⟩⟩, fun h x => h.ne_top x.eq_top⟩
 
 @[simp, push]
 theorem TopologicalSpace.not_nontrivial_iff [TopologicalSpace X] :
-    ¬NontrivialTopology X ↔ IndiscreteTopology X :=
+    ¬NontrivialTopology X ↔ HasIndiscreteTopology X :=
   TopologicalSpace.not_indiscrete_iff.not_right.symm
 
 end nontriviality
 
 /-- The only open sets in the indiscrete topology are the empty set and the whole space. -/
-theorem IndiscreteTopology.isOpen_iff [IndiscreteTopology X] (U : Set X) :
+theorem HasIndiscreteTopology.isOpen_iff [HasIndiscreteTopology X] (U : Set X) :
     IsOpen U ↔ U = ∅ ∨ U = univ := by
-  cases IndiscreteTopology.eq_top X
+  cases HasIndiscreteTopology.eq_top X
   refine ⟨fun h => ?_, ?_⟩
   · induction h with
     | basic _ h => exact False.elim h
@@ -286,24 +288,33 @@ theorem IndiscreteTopology.isOpen_iff [IndiscreteTopology X] (U : Set X) :
   · rintro (rfl | rfl)
     exacts [@isOpen_empty _ ⊤, @isOpen_univ _ ⊤]
 
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.isOpen_iff := HasIndiscreteTopology.isOpen_iff
+
 theorem TopologicalSpace.isOpen_top_iff {X} (U : Set X) : IsOpen[⊤] U ↔ U = ∅ ∨ U = univ :=
-  letI : TopologicalSpace X := ⊤; IndiscreteTopology.isOpen_iff _
+  letI : TopologicalSpace X := ⊤; HasIndiscreteTopology.isOpen_iff _
 
-theorem IndiscreteTopology.isClosed_iff [IndiscreteTopology X] (C : Set X) :
+theorem HasIndiscreteTopology.isClosed_iff [HasIndiscreteTopology X] (C : Set X) :
     IsClosed C ↔ C = ∅ ∨ C = Set.univ := by
-  simp [← isOpen_compl_iff, IndiscreteTopology.isOpen_iff, Or.comm]
+  simp [← isOpen_compl_iff, HasIndiscreteTopology.isOpen_iff, Or.comm]
 
-theorem dense_indiscrete [IndiscreteTopology X] {s : Set X} (h : s.Nonempty) : Dense s := by
-  simp [dense_iff_inter_open, IndiscreteTopology.isOpen_iff, h]
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.isClosed_iff := HasIndiscreteTopology.isClosed_iff
 
-theorem closure_indiscrete [IndiscreteTopology X] {s : Set X} (h : s.Nonempty) :
+theorem dense_indiscrete [HasIndiscreteTopology X] {s : Set X} (h : s.Nonempty) : Dense s := by
+  simp [dense_iff_inter_open, HasIndiscreteTopology.isOpen_iff, h]
+
+theorem closure_indiscrete [HasIndiscreteTopology X] {s : Set X} (h : s.Nonempty) :
     closure s = Set.univ := Dense.closure_eq (dense_indiscrete h)
 
 /-- Every function to the indiscrete topology is continuous -/
 @[fun_prop]
-theorem continuous_of_indiscreteTopology {β} [TopologicalSpace β] [IndiscreteTopology β]
+theorem continuous_of_hasIndiscreteTopology {β} [TopologicalSpace β] [HasIndiscreteTopology β]
     {f : X → β} : Continuous f where
-  isOpen_preimage := by simp [IndiscreteTopology.isOpen_iff]
+  isOpen_preimage := by simp [HasIndiscreteTopology.isOpen_iff]
+
+@[deprecated (since := "2026-12-24")]
+alias continuous_of_indiscreteTopology := continuous_of_hasIndiscreteTopology
 
 /-- A topological space is discrete if every set is open, that is,
   its topology equals the discrete topology `⊥`. -/
@@ -557,7 +568,7 @@ instance (priority := 100) Subsingleton.discreteTopology [t : TopologicalSpace X
     DiscreteTopology X :=
   ⟨Unique.eq_default t⟩
 
-instance [TopologicalSpace X] [Subsingleton X] : IndiscreteTopology X where
+instance [TopologicalSpace X] [Subsingleton X] : HasIndiscreteTopology X where
   eq_top := Subsingleton.elim _ _
 
 variable (X) in
@@ -566,15 +577,15 @@ lemma Nontrivial.of_nontrivialTopology [TopologicalSpace X] [h : NontrivialTopol
 
 instance : TopologicalSpace Empty := ⊥
 instance : DiscreteTopology Empty := ⟨rfl⟩
-instance : IndiscreteTopology Empty := inferInstance
+instance : HasIndiscreteTopology Empty := inferInstance
 
 instance : TopologicalSpace PEmpty := ⊥
 instance : DiscreteTopology PEmpty := ⟨rfl⟩
-instance : IndiscreteTopology PEmpty := inferInstance
+instance : HasIndiscreteTopology PEmpty := inferInstance
 
 instance : TopologicalSpace PUnit := ⊥
 instance : DiscreteTopology PUnit := ⟨rfl⟩
-instance : IndiscreteTopology PUnit := inferInstance
+instance : HasIndiscreteTopology PUnit := inferInstance
 
 instance : TopologicalSpace Bool := ⊥
 instance : DiscreteTopology Bool := ⟨rfl⟩
@@ -594,7 +605,7 @@ abbrev WithDiscreteTopology (α : Type*) := WithTopology α ⊥
 instance : DiscreteTopology (WithDiscreteTopology X) where
   eq_bot := coinduced_bot
 
-instance : IndiscreteTopology (WithTopology X ⊤) where
+instance : HasIndiscreteTopology (WithTopology X ⊤) where
   eq_top := by rw [WithTopology.topology_eq_induced, induced_top]
 
 protected theorem WithTopology.nontrivialTopology_iff {t : TopologicalSpace X} :
@@ -727,14 +738,20 @@ theorem isOpen_sup {t₁ t₂ : TopologicalSpace X} {s : Set X} :
     IsOpen[t₁ ⊔ t₂] s ↔ IsOpen[t₁] s ∧ IsOpen[t₂] s :=
   Iff.rfl
 
-theorem IndiscreteTopology.nhds_eq [TopologicalSpace X] [IndiscreteTopology X] (a : X) :
+theorem HasIndiscreteTopology.nhds_eq [TopologicalSpace X] [HasIndiscreteTopology X] (a : X) :
     nhds a = ⊤ := by
-  cases IndiscreteTopology.eq_top X
+  cases HasIndiscreteTopology.eq_top X
   exact nhds_top
 
-theorem clusterPt_of_indiscreteTopology [TopologicalSpace X] [IndiscreteTopology X]
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.nhds_eq := HasIndiscreteTopology.nhds_eq
+
+theorem clusterPt_of_hasIndiscreteTopology [TopologicalSpace X] [HasIndiscreteTopology X]
     {x : X} {f : Filter X} [f.NeBot] : ClusterPt x f := by
-  simpa [ClusterPt, IndiscreteTopology.nhds_eq]
+  simpa [ClusterPt, HasIndiscreteTopology.nhds_eq]
+
+@[deprecated (since := "2026-12-24")]
+alias clusterPt_of_indiscreteTopology := clusterPt_of_hasIndiscreteTopology
 
 /--
 In the indiscrete topology no points are separable.
@@ -742,16 +759,19 @@ In the indiscrete topology no points are separable.
 The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`.
 -/
 @[simp]
-theorem Inseparable.all [TopologicalSpace X] [IndiscreteTopology X] (x y : X) :
+theorem Inseparable.all [TopologicalSpace X] [HasIndiscreteTopology X] (x y : X) :
     Inseparable x y :=
-  (IndiscreteTopology.nhds_eq _).trans (IndiscreteTopology.nhds_eq _).symm
+  (HasIndiscreteTopology.nhds_eq _).trans (HasIndiscreteTopology.nhds_eq _).symm
 
-theorem IndiscreteTopology.of_forall_inseparable [TopologicalSpace X]
-    (h : ∀ x y : X, Inseparable x y) : IndiscreteTopology X where
+theorem HasIndiscreteTopology.of_forall_inseparable [TopologicalSpace X]
+    (h : ∀ x y : X, Inseparable x y) : HasIndiscreteTopology X where
   eq_top := ext_nhds fun x => nhds_top ▸ top_unique fun _ hs a => mem_of_mem_nhds <| h x a ▸ hs
 
+@[deprecated (since := "2026-12-24")]
+alias IndiscreteTopology.of_forall_inseparable := HasIndiscreteTopology.of_forall_inseparable
+
 theorem TopologicalSpace.indiscrete_iff_forall_inseparable {t : TopologicalSpace X} :
-    IndiscreteTopology X ↔ (∀ x y : X, Inseparable x y) where
+    HasIndiscreteTopology X ↔ (∀ x y : X, Inseparable x y) where
   mp _ := Inseparable.all
   mpr := .of_forall_inseparable
 
