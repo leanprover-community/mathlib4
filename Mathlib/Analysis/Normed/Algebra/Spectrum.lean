@@ -575,7 +575,8 @@ open scoped Topology
 section NormedField
 
 variable [NormedField 𝕜] [NormedAlgebra 𝕜 A] [instSMulMem : SMulMemClass SA 𝕜 A]
-variable (S : SA) [hS : IsClosed (S : Set A)] (x : S)
+variable (S : SA) (x : S) (hS : IsClosed (S : Set A))
+include hS
 
 open SubalgebraClass in
 include instSMulMem in
@@ -603,6 +604,7 @@ lemma _root_.Subalgebra.isUnit_of_isUnit_val_of_eventually {l : Filter S} {a : S
 `x : S`, the boundary of the spectrum of `x` relative to `S` is a subset of the spectrum of
 `↑x : A` relative to `A`. -/
 lemma Subalgebra.frontier_spectrum_subset_spectrum : frontier (σ 𝕜 x) ⊆ σ 𝕜 (x : A) := by
+  have : Fact (IsClosed (S : Set A)) := ⟨hS⟩
   intro μ hμ
   by_contra h
   rw [spectrum.notMem_iff] at h
@@ -611,7 +613,8 @@ lemma Subalgebra.frontier_spectrum_subset_spectrum : frontier (σ 𝕜 x) ⊆ σ
   rw [mem_closure_iff_clusterPt] at hμ₁
   apply hμ₂
   rw [mem_compl_iff, spectrum.notMem_iff]
-  refine Subalgebra.isUnit_of_isUnit_val_of_eventually S h ?_ ?_ <| .map hμ₁ (algebraMap 𝕜 S · - x)
+  refine Subalgebra.isUnit_of_isUnit_val_of_eventually S hS h ?_ ?_ <|
+    .map hμ₁ (algebraMap 𝕜 S · - x)
   · calc
       _ ≤ Filter.map _ (𝓝 μ) := Filter.map_mono (by simp)
       _ ≤ _ := by rw [← Filter.Tendsto, ← ContinuousAt]; fun_prop
@@ -629,7 +632,7 @@ lemma Subalgebra.frontier_spectrum_subset_frontier :
     frontier (σ 𝕜 x) ⊆ frontier (σ 𝕜 (x : A)) := by
   rw [frontier_eq_closure_inter_closure (s := σ 𝕜 (x : A)),
     (spectrum.isClosed 𝕜 (x : A)).closure_eq]
-  apply subset_inter (frontier_spectrum_subset_spectrum S x)
+  apply subset_inter (frontier_spectrum_subset_spectrum S x hS)
   rw [frontier_eq_closure_inter_closure]
   grw [inter_subset_right, spectrum.subset_subalgebra]
 
@@ -641,12 +644,13 @@ is the spectrum of `↑x : A` along with the connected components of the complem
 `↑x : A` which contain an element of the spectrum of `x : S`. -/
 lemma Subalgebra.spectrum_eq_union_sUnion_connectedComponentIn :
     σ 𝕜 x = σ 𝕜 (x : A) ∪ (⋃ z ∈ (σ 𝕜 x \ σ 𝕜 (x : A)), connectedComponentIn (σ 𝕜 (x : A))ᶜ z) := by
+  have : Fact (IsClosed (S : Set A)) := ⟨hS⟩
   suffices IsClopen ((σ 𝕜 (x : A))ᶜ ↓∩ (σ 𝕜 x \ σ 𝕜 (x : A))) by
     rw [← this.biUnion_connectedComponentIn (sdiff_subset_compl _ _),
       union_sdiff_cancel (spectrum.subset_subalgebra x)]
   have h_open : IsOpen (σ 𝕜 x \ σ 𝕜 (x : A)) := by
     rw [← (spectrum.isClosed (𝕜 := 𝕜) x).closure_eq, closure_eq_interior_union_frontier,
-      union_sdiff_distrib, sdiff_eq_empty.mpr (frontier_spectrum_subset_spectrum S x),
+      union_sdiff_distrib, sdiff_eq_empty.mpr (frontier_spectrum_subset_spectrum S x hS),
       sdiff_eq_compl_inter, union_empty]
     exact (spectrum.isClosed _ _).isOpen_compl.inter isOpen_interior
   apply isClopen_preimage_val h_open
@@ -654,7 +658,7 @@ lemma Subalgebra.spectrum_eq_union_sUnion_connectedComponentIn :
     disjoint_of_subset_left h_frontier <| disjoint_compl_right.frontier_left
       (spectrum.isClosed _ _).isOpen_compl
   grw [sdiff_eq_compl_inter, frontier_inter_subset, inter_subset_left, inter_subset_right,
-    frontier_compl, frontier_spectrum_subset_frontier, union_self]
+    frontier_compl, frontier_spectrum_subset_frontier S x hS, union_self]
 
 @[deprecated (since := "2026-11-10")]
 alias Subalgebra.spectrum_sUnion_connectedComponentIn :=
@@ -665,11 +669,12 @@ spectrum of `x`, then the connected component of `z` in the complement of the sp
 is bounded (or else `z` actually belongs to the spectrum of `↑x : A`). -/
 lemma Subalgebra.isBounded_connectedComponentIn_spectrum_compl {z : 𝕜} (hz : z ∈ σ 𝕜 x) :
     Bornology.IsBounded (connectedComponentIn (σ 𝕜 (x : A))ᶜ z) := by
+  have : Fact (IsClosed (S : Set A)) := ⟨hS⟩
   by_cases hz' : z ∈ σ 𝕜 (x : A)
   · simp [connectedComponentIn_eq_empty (show z ∉ (σ 𝕜 (x : A))ᶜ from not_not.mpr hz')]
   · suffices connectedComponentIn (σ 𝕜 (x : A))ᶜ z ⊆ σ 𝕜 x
       from spectrum.isBounded _ x |>.subset this
-    rw [spectrum_eq_union_sUnion_connectedComponentIn S]
+    rw [spectrum_eq_union_sUnion_connectedComponentIn S x hS]
     exact subset_biUnion_of_mem (mem_sdiff_of_mem hz hz') |>.trans subset_union_right
 
 @[deprecated (since := "2026-11-10")]
@@ -679,19 +684,20 @@ alias Subalgebra.spectrum_isBounded_connectedComponentIn :=
 end NormedField
 
 variable [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 A] [SMulMemClass SA 𝕜 A]
-variable (S : SA) [hS : IsClosed (S : Set A)] (x : S)
+variable (S : SA) (x : S) (hS : IsClosed (S : Set A))
+include hS
 
 /-- Let `S` be a closed subalgebra of a Banach algebra `A`. If for `x : S` the complement of the
 spectrum of `↑x : A` is connected, then `spectrum 𝕜 x = spectrum 𝕜 (x : A)`. -/
 lemma Subalgebra.spectrum_eq_of_isPreconnected_compl (h : IsPreconnected (σ 𝕜 (x : A))ᶜ) :
     σ 𝕜 x = σ 𝕜 (x : A) := by
   suffices σ 𝕜 x \ σ 𝕜 (x : A) = ∅ by
-    rw [spectrum_eq_union_sUnion_connectedComponentIn, this]
+    rw [spectrum_eq_union_sUnion_connectedComponentIn S x hS, this]
     simp
   refine eq_empty_of_forall_notMem fun z hz ↦ NormedSpace.unbounded_univ 𝕜 𝕜 ?_
   obtain ⟨hz, hz'⟩ := mem_sdiff _ |>.mp hz
   have := (spectrum.isBounded 𝕜 (x : A)).union <|
-    h.connectedComponentIn hz' ▸ isBounded_connectedComponentIn_spectrum_compl S x hz
+    h.connectedComponentIn hz' ▸ isBounded_connectedComponentIn_spectrum_compl S x hS hz
   simpa
 
 end BoundarySpectrum

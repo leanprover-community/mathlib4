@@ -216,7 +216,7 @@ private protected lemma IsStarNormal.norm_add_eq_max_aux (ha : IsStarNormal a) (
   commutative, and the conclusion follows from the corresponding result for
   commutative C⋆-algebras. -/
   let S : NonUnitalStarSubalgebra ℂ A := (adjoin ℂ {a, b}).topologicalClosure
-  have := (adjoin ℂ {a, b}).isClosed_topologicalClosure
+  have : Fact (IsClosed (S : Set A)) := ⟨(adjoin ℂ {a, b}).isClosed_topologicalClosure⟩
   have := CStarAlgebra.isMulCommutative_nonUnital_adjoin_pair hcomm ha hb
   refine norm_add_eq_max_aux (A := S) (a := ⟨a, ?_⟩) (b := ⟨b, ?_⟩)
     (by ext; simpa)
