@@ -106,7 +106,7 @@ theorem setIntegral_eq [SigmaFiniteFiltration μ ℱ] (hf : Martingale f ℱ μ)
 lemma congr (hf : Martingale f ℱ μ) (hg : StronglyAdapted ℱ g) (h_eq : ∀ t, f t =ᵐ[μ] g t) :
     Martingale g ℱ μ where
   stronglyAdapted := hg
-  condExp_ae_eq {i j} hij := by
+  condExp_ae_eq {i j} hij :=
     calc μ[g j | ℱ i] =ᵐ[μ] μ[f j | ℱ i] := (condExp_congr_ae (h_eq j)).symm
       _ =ᵐ[μ] g i := (hf.condExp_ae_eq hij).trans (h_eq i)
 

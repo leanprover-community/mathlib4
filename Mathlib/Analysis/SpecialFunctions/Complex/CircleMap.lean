@@ -75,7 +75,7 @@ theorem exists_ball_forall_le_norm_circleMap_sub {R : ℝ} {c w : ℂ} (hw : w �
   refine ⟨abs (dist w c - |R|) / 2, by positivity, fun x hx θ ↦ ?_⟩
   rw [mem_ball] at hx
   have h₁ : dist (circleMap c R θ) c = |R| := mem_sphere.1 (circleMap_mem_sphere' c R θ)
-  have h₂ : abs (dist w c - |R|) ≤ dist (circleMap c R θ) w := by
+  have h₂ : abs (dist w c - |R|) ≤ dist (circleMap c R θ) w :=
     calc abs (dist w c - |R|) = |dist (circleMap c R θ) c - dist w c| := by rw [h₁, abs_sub_comm]
       _ ≤ dist (circleMap c R θ) w := abs_dist_sub_le _ _ _
   have h₃ := dist_triangle (circleMap c R θ) x w

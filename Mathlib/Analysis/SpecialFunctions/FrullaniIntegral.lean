@@ -186,7 +186,7 @@ theorem tendsto_intervalIntegral (hf : LocallyIntegrableOn f (Ioi 0)) (ha : 0 < 
     intervalIntegrable_inv_smul hf hp hq
   have hsplit {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) :
       ∫ x in ε..r, x⁻¹ • (f (a * x) - f (b * x)) =
-      (∫ x in (a * ε)..(b * ε), u x) - ∫ x in (a * r)..(b * r), u x := by
+      (∫ x in (a * ε)..(b * ε), u x) - ∫ x in (a * r)..(b * r), u x :=
     calc ∫ x in ε..r, x⁻¹ • (f (a * x) - f (b * x))
       _ = (∫ x in ε..r, x⁻¹ • f (a * x)) - ∫ x in ε..r, x⁻¹ • f (b * x) := by
         simp_rw [smul_sub]

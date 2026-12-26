@@ -556,7 +556,7 @@ lemma multiplicity_add_le_self {a : ℕ} [hp : Fact p.Prime] (ha : p < a) :
     multiplicity p a + p ≤ a := by
   by_cases dvd : p ∣ a
   · rcases dvd with ⟨k, hk⟩
-    have : multiplicity p k < k := by calc
+    have : multiplicity p k < k := calc
       _ ≤ log p k := multiplicity_le_nat_log k
       _ < _ := log_lt_self p (by lia)
     rw [hk, Nat.multiplicity_mul (by lia) (by lia), Nat.Prime.multiplicity_self]
