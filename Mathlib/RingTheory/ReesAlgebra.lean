@@ -16,7 +16,7 @@ import Mathlib.Algebra.DirectSum.Internal
 # Rees algebra
 
 Given an algebra `A` and a filtration `F` on `A` parametrized by an additive monoid `ι`, the Rees
-algebra is the subalgebra of `R[ι]` whose degree `ι` part is contained in `F i`. When the filtration
+algebra is the subalgebra of `R[ι]` whose degree `i` part is contained in `F i`. When the filtration
 is given by natural-number powers of a two-sided ideal `I`, the Rees algebra is the subalgebra
 `R[It]` of `R[t]` defined as `R[It] = ⨁ₙ Iⁿ tⁿ`.
 This is used to prove the Artin-Rees lemma, and will potentially enable us to calculate some
