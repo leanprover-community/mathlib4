@@ -231,7 +231,7 @@ lemma Xzero_subst_Xzero : F.Xzero.subst F.Xzero = F.Xzero := by
       · congr! 2 with d
         fin_cases d
         · simp [← PowerSeries.subst_def, PowerSeries.subst_X this]
-        · simp [← PowerSeries.subst_def, ← PowerSeries.coe_substAlgHom this]
+        · simp
       · exact HasSubst.X_zero
     _ = _ := by
       have : ![0, 0] = (0 : Fin 2 → PowerSeries R) := by
@@ -282,7 +282,7 @@ lemma zeroX_subst_zeroX : F.zeroX.subst F.zeroX = F.zeroX := by
       rw [PowerSeries.subst, subst_comp_subst_apply _ this.const]
       · congr! 2 with d
         fin_cases d
-        · simp [← PowerSeries.subst_def, ← PowerSeries.coe_substAlgHom this]
+        · simp
         · simp [← PowerSeries.subst_def, PowerSeries.subst_X this]
       · exact HasSubst.zero_X
     _ = _ := by
