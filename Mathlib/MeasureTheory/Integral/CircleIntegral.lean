@@ -74,100 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 noncomputable section
 
-open scoped Real NNReal Interval Pointwise Topology
+open scoped Real NNReal Interval Topology
 
-open Complex MeasureTheory TopologicalSpace Metric Function Set Filter Asymptotics
-
-/-!
-### Facts about `circleMap`
--/
-
-/-- The range of `circleMap c R` is the circle with center `c` and radius `|R|`. -/
-@[simp]
-theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| :=
-  calc
-    range (circleMap c R) = c +ᵥ R • range fun θ : ℝ => exp (θ * I) := by
-      simp +unfoldPartialApp only [← image_vadd, ← image_smul, ← range_comp,
-        vadd_eq_add, circleMap, comp_def, real_smul]
-    _ = sphere c |R| := by
-      rw [range_exp_mul_I, smul_sphere R 0 zero_le_one]
-      simp
-
-/-- The image of `(0, 2π]` under `circleMap c R` is the circle with center `c` and radius `|R|`. -/
-@[simp]
-theorem image_circleMap_Ioc (c : ℂ) (R : ℝ) : circleMap c R '' Ioc 0 (2 * π) = sphere c |R| := by
-  rw [← range_circleMap, ← (periodic_circleMap c R).image_Ioc Real.two_pi_pos 0, zero_add]
-
-theorem hasDerivAt_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) :
-    HasDerivAt (circleMap c R) (circleMap 0 R θ * I) θ := by
-  simpa only [mul_assoc, one_mul, ofRealCLM_apply, circleMap, ofReal_one, zero_add]
-    using! (((ofRealCLM.hasDerivAt (x := θ)).mul_const I).cexp.const_mul (R : ℂ)).const_add c
-
-@[fun_prop]
-theorem differentiable_circleMap (c : ℂ) (R : ℝ) : Differentiable ℝ (circleMap c R) := fun θ =>
-  (hasDerivAt_circleMap c R θ).differentiableAt
-
-/-- The circleMap is real analytic. -/
-@[fun_prop]
-theorem analyticOnNhd_circleMap (c : ℂ) (R : ℝ) {u : Set ℝ} :
-    AnalyticOnNhd ℝ (circleMap c R) u := by
-  intro z hz
-  apply analyticAt_const.add
-  apply analyticAt_const.mul
-  rw [← Function.comp_def]
-  apply analyticAt_cexp.restrictScalars.comp ((ofRealCLM.analyticAt z).mul (by fun_prop))
-
-/-- The circleMap is continuously differentiable. -/
-@[fun_prop]
-theorem contDiff_circleMap (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
-    ContDiff ℝ n (circleMap c R) :=
-  (analyticOnNhd_circleMap c R).contDiff
-
-@[continuity, fun_prop]
-theorem continuous_circleMap (c : ℂ) (R : ℝ) : Continuous (circleMap c R) :=
-  (differentiable_circleMap c R).continuous
-
-@[fun_prop]
-theorem measurable_circleMap (c : ℂ) (R : ℝ) : Measurable (circleMap c R) :=
-  (continuous_circleMap c R).measurable
-
-@[simp]
-theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) θ = circleMap 0 R θ * I :=
-  (hasDerivAt_circleMap _ _ _).deriv
-
-theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
-    deriv (circleMap c R) θ = 0 ↔ R = 0 := by simp [I_ne_zero]
-
-theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
-    deriv (circleMap c R) θ ≠ 0 :=
-  mt deriv_circleMap_eq_zero_iff.1 hR
-
-theorem lipschitzWith_circleMap (c : ℂ) (R : ℝ) : LipschitzWith (Real.nnabs R) (circleMap c R) :=
-  lipschitzWith_of_nnNorm_deriv_le (differentiable_circleMap _ _) fun θ =>
-    NNReal.coe_le_coe.1 <| by simp
-
-theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
-    Continuous fun θ => (circleMap z R θ - w)⁻¹ := by
-  have : ∀ θ, circleMap z R θ - w ≠ 0 := by
-    simp_rw [sub_ne_zero]
-    exact fun θ => circleMap_ne_mem_ball hw θ
-  -- Porting note: was `continuity`
-  exact Continuous.inv₀ (by fun_prop) this
-
-theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
-    map (circleMap c R) (codiscrete ℝ) ≤ codiscreteWithin (sphere c |R|) := by
-  intro s hs
-  apply (analyticOnNhd_circleMap c R).preimage_mem_codiscreteWithin
-  · intro x hx
-    by_contra hCon
-    obtain ⟨a, ha⟩ := eventuallyConst_iff_exists_eventuallyEq.1 hCon
-    have := ha.deriv.eq_of_nhds
-    simp [hR] at this
-  · rwa [Set.image_univ, range_circleMap]
-
-theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
-    circleMap c (-r) x = circleMap c r (x + π) := by
-  simp [circleMap, add_mul, Complex.exp_add]
+open Complex MeasureTheory Metric Function Set Filter Asymptotics
 
 /-!
 ### Integrability of a function on a circle
@@ -360,7 +269,8 @@ theorem CircleIntegrable.congr_codiscreteWithin {c : ℂ} {R : ℝ} {f₁ f₂ :
   apply (intervalIntegrable_congr_codiscreteWithin _).1 hf₁
   rw [eventuallyEq_iff_exists_mem]
   exact ⟨(circleMap c R)⁻¹' {z | f₁ z = f₂ z},
-    codiscreteWithin_mono (by simp only [Set.subset_univ]) (circleMap_preimage_codiscrete hR hf),
+    codiscreteWithin_mono (by simp only [Set.subset_univ])
+      (tendsto_circleMap_codiscrete_codiscreteWithin hR hf),
     by tauto⟩
 
 /-- Circle integrability is invariant when functions change along discrete sets. -/
@@ -496,7 +406,7 @@ theorem circleIntegral_congr_codiscreteWithin {c : ℂ} {R : ℝ} {f₁ f₂ : �
   apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
   simp only [deriv_circleMap, smul_eq_mul, mul_eq_mul_left_iff, mul_eq_zero,
     circleMap_eq_center_iff, hR, Complex.I_ne_zero, or_self, or_false]
-  exact codiscreteWithin_mono (by tauto) (circleMap_preimage_codiscrete hR hf)
+  exact codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
 
 theorem integral_sub_inv_smul_sub_smul (f : ℂ → E) (c w : ℂ) (R : ℝ) :
     (∮ z in C(c, R), (z - w)⁻¹ • (z - w) • f z) = ∮ z in C(c, R), f z := by
