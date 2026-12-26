@@ -3216,6 +3216,11 @@ Q5454965:
 
 Q5455495:
   title: Fitting's theorem
+  decls:
+    - Subgroup.isNilpotent_sup_of_normal
+    - Subgroup.nilpotencyClass_sup_le
+  authors: Kim Morrison
+  date: 2026
 
 Q5456213:
   title: Five circles theorem
