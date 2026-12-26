@@ -40,6 +40,15 @@ The definition of `Nat.Partition.genFun` ignores the value of `f(0, c)` and `f(i
 can be interpreted as assuming `f(i, 0) = 1` and `f(0, c) = 0` for $`c \ne 0`. In theory we could
 respect the actual value of `f(0, c)` and `f(i, 0)`, but it makes the otherwise finite sum and
 product potentially infinite.
+
+We also introduce `Nat.Partition.genFunDistincts` for the case where only partitions with
+distinct parts are considered. In this case, the generating function is
+$$`
+G_f(X) = \sum_{n = 0}^{\infty} \left(\sum_{p \in P_n'} \prod_{i \in p} f(i)\right) X^n
+= \prod_{i = 1}^{\infty}\left(1 + f(i) X^{i}\right)
+`
+where $`P_n'` is all partitions of $`n` with distinct parts. We give the definition using the first
+equation, and prove the second equation in `Nat.Partition.hasProd_genFunDistincts`.
 -/
 
 @[expose] public section
@@ -59,10 +68,32 @@ See the module docstring of `Combinatorics.Enumerative.Partition.GenFun` for mor
 def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p : n.Partition, p.parts.toFinsupp.prod f
 
+/-- Generating function associated with character `f(i)` for partitions with distinct parts. This is
+equivalent to `Nat.Partition.genFun` with a character `f(i, c)` where only `f(i, 1)` are non-zero
+and are equal to `f(i)`. (See `Nat.Partition.genFunDistincts_eq_genFun`) -/
+def genFunDistincts (f : ℕ → R) : R⟦X⟧ :=
+  PowerSeries.mk fun n ↦ ∑ p ∈ distincts n, (p.parts.map f).prod
+
 @[simp]
 lemma coeff_genFun (f : ℕ → ℕ → R) (n : ℕ) :
     (genFun f).coeff n = ∑ p : n.Partition, p.parts.toFinsupp.prod f :=
   PowerSeries.coeff_mk _ _
+
+@[simp]
+lemma coeff_genFunDistincts (f : ℕ → R) (n : ℕ) :
+    (genFunDistincts f).coeff n = ∑ p ∈ distincts n, (p.parts.map f).prod :=
+  PowerSeries.coeff_mk _ _
+
+theorem genFunDistincts_eq_genFun (f : ℕ → R) :
+    genFunDistincts f = genFun (fun i c ↦ Pi.single 1 (f i) c) := by
+  ext n
+  rw [coeff_genFunDistincts, coeff_genFun]
+  refine sum_of_injOn id (Set.injOn_id _) (by simp) (fun p _ hp ↦ ?_) (fun p hp ↦ ?_)
+  · obtain ⟨i, hi⟩ : ∃ i, 1 < p.parts.count i := by
+      simpa [Multiset.nodup_iff_count_le_one] using hp
+    exact prod_eq_zero (i := i) (by simp [← Multiset.count_pos, hi.pos]) (by simp [hi.ne'])
+  · simp_all +contextual [Finsupp.prod, prod_eq_multiset_prod, Multiset.Nodup.dedup,
+      Multiset.count_eq_one_of_mem]
 
 -- TODO: this was an intermediate lemma in this file but is no longer in use. Generalize this
 -- and move this to a better place.
@@ -78,7 +109,7 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   norm_cast
   grind
 
-/-- Term for part $i$ of the generating function associated with character $f(i, c)$ for partition
+/-- Term for part `i` of the generating function associated with character `f(i, c)` for partition
 functions. -/
 def genFunTerm (f : ℕ → ℕ → R) (i : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ if n ≠ 0 ∧ i ∣ n then f i (n / i) else 0
@@ -197,6 +228,13 @@ theorem multipliable_one_add_genFunTerm (f : ℕ → ℕ → R) :
 
 @[deprecated (since := "2026-08-30")] alias multipliable_genFun := multipliable_one_add_genFunTerm
 
+theorem hasProd_genFunDistincts (f : ℕ → R) :
+    HasProd (fun i ↦ 1 + f (i + 1) • X ^ (i + 1)) (genFunDistincts f) := by
+  rw [genFunDistincts_eq_genFun]
+  convert hasProd_genFun _ with i
+  ext n
+  by_cases hn : n = i + 1 <;> simp_all [genFunTerm, Pi.single_apply, dvd_def]
+
 variable [T2Space R]
 
 theorem genFunTerm_eq_tsum (f : ℕ → ℕ → R) {i : ℕ} (hi : i ≠ 0) :
@@ -213,5 +251,9 @@ theorem hasProd_genFun' (f : ℕ → ℕ → R) :
 theorem genFun_eq_tprod (f : ℕ → ℕ → R) :
     genFun f = ∏' i, (1 + genFunTerm f (i + 1)) :=
   (hasProd_genFun f).tprod_eq.symm
+
+theorem genFunDistincts_eq_tprod (f : ℕ → R) :
+    genFunDistincts f = ∏' i, (1 + f (i + 1) • X ^ (i + 1)) :=
+  (hasProd_genFunDistincts f).tprod_eq.symm
 
 end Nat.Partition
