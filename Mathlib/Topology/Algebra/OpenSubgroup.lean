@@ -184,6 +184,9 @@ end
 instance instInfOpenSubgroup : Min (OpenSubgroup G) :=
   ⟨fun U V ↦ ⟨U ⊓ V, U.isOpen.inter V.isOpen⟩⟩
 
+@[to_additive]
+instance : IsMemInf (OpenSubgroup G) G where
+
 @[to_additive (attr := simp, norm_cast)]
 theorem coe_inf : (↑(U ⊓ V) : Set G) = (U : Set G) ∩ V :=
   rfl
@@ -535,6 +538,9 @@ instance instPartialOrderOpenNormalSubgroup : PartialOrder (OpenNormalSubgroup G
 instance instInfOpenNormalSubgroup : Min (OpenNormalSubgroup G) :=
   ⟨fun U V ↦ ⟨U.toOpenSubgroup ⊓ V.toOpenSubgroup,
     Subgroup.normal_inf_normal U.toSubgroup V.toSubgroup⟩⟩
+
+@[to_additive]
+instance : IsMemInf (OpenNormalSubgroup G) G where
 
 @[to_additive]
 instance instSemilatticeInfOpenNormalSubgroup : SemilatticeInf (OpenNormalSubgroup G) :=

@@ -319,6 +319,8 @@ theorem coe_inf (p p' : NonUnitalSubsemiring R) :
 theorem mem_inf {p p' : NonUnitalSubsemiring R} {x : R} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
+instance : IsMemInf (NonUnitalSubsemiring R) R where
+
 end NonUnitalSubsemiring
 
 namespace NonUnitalRingHom

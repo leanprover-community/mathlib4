@@ -154,6 +154,9 @@ instance : Min (SaturatedSubmonoid M) where
   min s₁ s₂ :=
     { s₁.toSubmonoid ⊓ s₂.toSubmonoid with mulSaturated := .inf s₁.mulSaturated s₂.mulSaturated }
 
+@[to_additive]
+instance : IsMemInf (SaturatedSubmonoid M) M where
+
 variable (M) in
 @[to_additive]
 instance : InfSet (SaturatedSubmonoid M) where

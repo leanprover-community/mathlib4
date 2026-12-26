@@ -813,6 +813,8 @@ theorem coe_inf (s₁ s₂ : AffineSubspace k P) : ↑(s₁ ⊓ s₂) = (s₁ : 
 theorem mem_inf_iff (p : P) (s₁ s₂ : AffineSubspace k P) : p ∈ s₁ ⊓ s₂ ↔ p ∈ s₁ ∧ p ∈ s₂ :=
   Iff.rfl
 
+instance : IsMemInf (AffineSubspace k P) P where
+
 /-- The direction of the inf of two affine subspaces is less than or equal to the inf of their
 directions. -/
 theorem direction_inf (s₁ s₂ : AffineSubspace k P) :

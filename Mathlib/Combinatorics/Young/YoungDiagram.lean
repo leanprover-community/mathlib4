@@ -125,6 +125,9 @@ theorem coe_sup (μ ν : YoungDiagram) : ↑(μ ⊔ ν) = (μ ∪ ν : Set (ℕ 
 theorem mem_sup {μ ν : YoungDiagram} {x : ℕ × ℕ} : x ∈ μ ⊔ ν ↔ x ∈ μ ∨ x ∈ ν :=
   Finset.mem_union
 
+instance : IsMemSup YoungDiagram (ℕ × ℕ) where
+  mem_sup := mem_sup
+
 instance : Min YoungDiagram where
   min μ ν :=
     { cells := μ.cells ∩ ν.cells
@@ -143,6 +146,9 @@ theorem coe_inf (μ ν : YoungDiagram) : ↑(μ ⊓ ν) = (μ ∩ ν : Set (ℕ 
 @[simp]
 theorem mem_inf {μ ν : YoungDiagram} {x : ℕ × ℕ} : x ∈ μ ⊓ ν ↔ x ∈ μ ∧ x ∈ ν :=
   Finset.mem_inter
+
+instance : IsMemInf YoungDiagram (ℕ × ℕ) where
+  mem_inf := mem_inf
 
 /-- The empty Young diagram is `(⊥ : YoungDiagram)`. -/
 instance : OrderBot YoungDiagram where

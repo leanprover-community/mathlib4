@@ -154,6 +154,8 @@ lemma toSubmodule_inf (s t : ClosedSubmodule R M) :
 
 @[simp] lemma mem_inf : x ∈ s ⊓ t ↔ x ∈ s ∧ x ∈ t := .rfl
 
+instance : IsMemInf (ClosedSubmodule R M) M where
+
 instance : CompleteSemilatticeInf (ClosedSubmodule R M) where
   isGLB_sInf _ := .of_image toSubmodule_le_toSubmodule isGLB_biInf
 

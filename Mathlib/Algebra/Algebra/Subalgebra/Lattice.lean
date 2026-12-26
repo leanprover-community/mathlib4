@@ -112,6 +112,8 @@ theorem coe_inf (S T : Subalgebra R A) : (↑(S ⊓ T) : Set A) = (S ∩ T : Set
 @[simp]
 theorem mem_inf {S T : Subalgebra R A} {x : A} : x ∈ S ⊓ T ↔ x ∈ S ∧ x ∈ T := Iff.rfl
 
+instance : IsMemInf (Subalgebra R A) A where
+
 open Subalgebra in
 @[simp]
 theorem inf_toSubmodule (S T : Subalgebra R A) :

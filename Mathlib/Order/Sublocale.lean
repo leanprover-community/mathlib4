@@ -236,6 +236,20 @@ lemma nucleusIsoSublocale.symm_eq_toNucleus :
 instance Sublocale.instCompleteLattice : CompleteLattice (Sublocale X) :=
   nucleusIsoSublocale.toGaloisInsertion.liftCompleteLattice
 
+instance Sublocale.instIsMemInf : IsMemInf (Sublocale X) X where
+  mem_inf {S T} {x} := by
+    constructor
+    · exact fun hx => ⟨(show S ⊓ T ≤ S from inf_le_left) hx,
+        (show S ⊓ T ≤ T from inf_le_right) hx⟩
+    · intro hx
+      let U : Sublocale X :=
+        { carrier := S ∩ T
+          sInf_mem' := fun s hs =>
+            ⟨S.sInf_mem (fun _ ha => (hs ha).1), T.sInf_mem (fun _ ha => (hs ha).2)⟩
+          himp_mem' := fun _ _ hb => ⟨S.himp_mem hb.1, T.himp_mem hb.2⟩ }
+      have hU : U ≤ S ⊓ T := le_inf (fun _ h => h.1) (fun _ h => h.2)
+      exact hU hx
+
 set_option backward.isDefEq.respectTransparency false in
 instance Sublocale.instCoframe : Order.Coframe (Sublocale X) := .ofMinimalAxioms {
   iInf_sup_le_sup_sInf a s := by simp [← toNucleus_le_toNucleus,

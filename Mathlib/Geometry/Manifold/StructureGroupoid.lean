@@ -133,6 +133,8 @@ instance : Min (StructureGroupoid H) :=
     (mem_of_eqOnSource' := fun e e' he hee' =>
       ⟨G.mem_of_eqOnSource' e e' he.left hee', G'.mem_of_eqOnSource' e e' he.right hee'⟩)⟩
 
+instance : IsMemInf (StructureGroupoid H) (OpenPartialHomeomorph H H) where
+
 instance : InfSet (StructureGroupoid H) :=
   ⟨fun S => StructureGroupoid.mk
     (members := ⋂ s ∈ S, s.members)

@@ -204,6 +204,8 @@ instance : Min (Subgroupoid C) :=
       inv := fun hp ↦ ⟨S.inv hp.1, T.inv hp.2⟩
       mul := fun hp _ hq ↦ ⟨S.mul hp.1 hq.1, T.mul hp.2 hq.2⟩ }⟩
 
+instance : IsMemInf (Subgroupoid C) (Σ c d : C, c ⟶ d) where
+
 instance : InfSet (Subgroupoid C) :=
   ⟨fun s =>
     { arrows := fun c d => ⋂ S ∈ s, Subgroupoid.arrows S c d

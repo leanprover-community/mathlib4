@@ -553,6 +553,12 @@ theorem coe_inf : ∀ s t : Interval α, (↑(s ⊓ t) : Set α) = ↑s ∩ ↑t
       exact fun h ↦ ⟨le_sup_left.trans <| h.trans inf_le_right,
         le_sup_right.trans <| h.trans inf_le_left⟩
 
+instance : IsMemInf (Interval α) α where
+  mem_inf {s t} {x} := by
+    change x ∈ (↑(s ⊓ t) : Set α) ↔ _
+    rw [coe_inf]
+    rfl
+
 end Decidable
 
 @[simp, norm_cast]

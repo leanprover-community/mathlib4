@@ -258,8 +258,14 @@ instance : Max (SubMulAction R M) :=
   ⟨fun s t => ⟨s ∪ t, by aesop⟩⟩
 
 @[to_additive]
+instance : IsMemSup (SubMulAction R M) M where
+
+@[to_additive]
 instance : Min (SubMulAction R M) :=
   ⟨fun s t => ⟨s ∩ t, by aesop⟩⟩
+
+@[to_additive]
+instance : IsMemInf (SubMulAction R M) M where
 
 @[to_additive]
 instance : SupSet (SubMulAction R M) :=
