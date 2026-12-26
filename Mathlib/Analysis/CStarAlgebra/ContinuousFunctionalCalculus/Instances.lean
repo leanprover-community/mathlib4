@@ -514,7 +514,7 @@ instance Nonneg.instNonUnitalContinuousFunctionalCalculus :
 lemma Commute.mul_nonneg {a b : A} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Commute a b) :
     0 ≤ a * b := by
   rw [nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts]
-  refine ⟨ha.isSelfAdjoint.commute_iff hb.isSelfAdjoint |>.mp h, ?_⟩
+  refine ⟨ha.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hb.isSelfAdjoint |>.mpr h, ?_⟩
   rw [nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts] at hb
   obtain ⟨x, hx₁, hx₂, rfl⟩ := CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts hb.1 hb.2
   have hx := nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts.mpr ⟨hx₁, hx₂⟩
@@ -525,7 +525,7 @@ lemma Commute.mul_nonneg {a b : A} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Commute a 
 lemma commute_iff_mul_nonneg {a b : A} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Commute a b ↔ 0 ≤ a * b :=
   ⟨Commute.mul_nonneg ha hb,
-  fun h => ha.isSelfAdjoint.commute_iff hb.isSelfAdjoint |>.mpr h.isSelfAdjoint⟩
+  fun h => ha.isSelfAdjoint.isSelfAdjoint_mul_iff_commute hb.isSelfAdjoint |>.mp h.isSelfAdjoint⟩
 
 end Nonneg
 
