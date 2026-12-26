@@ -52,9 +52,8 @@ convergence theorems.
 
 ## References
 
-We mostly follow the proof from {cite "kallenberg2021"}[Kallenberg 2021].
-
-* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
+We mostly follow the proof from
+{cite "kallenberg2021"}[Kallenberg, _Foundations of modern probability_]
 -/
 
 @[expose] public section

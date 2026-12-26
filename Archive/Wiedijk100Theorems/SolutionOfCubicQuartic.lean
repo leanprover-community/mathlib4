@@ -63,9 +63,7 @@ The cubic formula was originally ported from Isabelle/HOL. The
 [original file](https://isabelle.in.tum.de/dist/library/HOL/HOL-ex/Cubic_Quartic.html) was written by Amine Chaieb.
 
 The proof of the quartic formula is similar in structure to the cubic, and uses the formulation in
-{cite "zwillinger2003"}[Zwillinger 2003].
-
-* {cite "zwillinger2003"}[D. Zwillinger, _CRC Standard Mathematical Tables and Formulae_]
+{cite "zwillinger2003"}[Zwillinger, _CRC Standard Mathematical Tables and Formulae_].
 
 ## Tags
 

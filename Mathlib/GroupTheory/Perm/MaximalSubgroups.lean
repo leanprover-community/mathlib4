@@ -27,10 +27,9 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
 
 ## References
 
-The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[Liebeck–Praeger–Saxl 1987].
-
-* {cite "LiebeckPraegerSaxl-1987"}[M. W. Liebeck, C. E. Praeger, J. Saxl,
-  _A classification of the maximal subgroups of the finite alternating and symmetric groups_]
+The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
+_A classification of the maximal subgroups of the finite
+alternating and symmetric groups_, 1987].
 -/
 
 public section

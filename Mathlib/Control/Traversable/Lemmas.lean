@@ -18,9 +18,7 @@ This file proves basic properties of traversable and applicative functors and de
 
 ## References
 
-Inspired by {cite "gibbons2009"}[Gibbons–Oliveira 2009].
-
-* {cite "gibbons2009"}[J. Gibbons, B. C. d. S. Oliveira, _The Essence of the Iterator Pattern_]
+Inspired by {cite "gibbons2009"}[The Essence of the Iterator Pattern].
 -/
 
 @[expose] public section
