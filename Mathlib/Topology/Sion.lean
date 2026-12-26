@@ -459,7 +459,7 @@ public theorem minimax' : (⨅ x ∈ X, ⨆ y ∈ Y, f x y) = ⨆ y ∈ Y, ⨅ x
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' in
 /-- The Sion-von Neumann minimax theorem (saddle point form),
 case of complete linear orders. -/
-public theorem exists_saddlePointOn' :
+public theorem exists_saddlePointOn :
     ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   have hlsc : LowerSemicontinuousOn (fun x => ⨆ y ∈ Y, f x y) X := fun x hx ↦ by
     apply lowerSemicontinuousWithinAt_iSup
@@ -477,6 +477,9 @@ public theorem exists_saddlePointOn' :
   refine le_trans (le_iInf₂ ha') ?_
   refine le_trans ?_ (iSup₂_le_iff.mpr hb')
   rw [minimax' ne_X cX kX hfy hfy' cY hfx hfx']
+
+@[deprecated (since := "2026-11-23")]
+public alias exists_saddlePointOn' := Sion.exists_saddlePointOn
 
 end CompleteLinearOrder
 
@@ -513,13 +516,13 @@ public theorem DMCompletion.exists_isSaddlePointOn :
   let φ : E → F → W := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (φ x) Y := by
-    convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
+    exact Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
   have hφx' (x) (hx : x ∈ X) : QuasiconcaveOn ℝ Y fun y ↦ φ x y := by
-    convert! (hfx' x hx).monotone_comp ι.monotone
+    exact (hfx' x hx).monotone_comp ι.monotone
   have hφy (y) (hy : y ∈ Y) : LowerSemicontinuousOn (fun x ↦ φ x y) X := by
-    convert! Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
+    exact Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
   have hφy' (y) (hy : y ∈ Y) : QuasiconvexOn ℝ X fun x ↦ φ x y := by
-    convert! (hfy' y hy).monotone_comp ι.monotone
+    exact (hfy' y hy).monotone_comp ι.monotone
   obtain ⟨a, ha, b, hb, hab⟩ :=
     exists_isSaddlePointOn' ne_X kX hφy hφy' cY kY hφx hφx' cX ne_Y
   use a, ha, b, hb
