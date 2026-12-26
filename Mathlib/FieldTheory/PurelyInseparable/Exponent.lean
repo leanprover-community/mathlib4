@@ -95,6 +95,7 @@ variable [Field K] [Ring L] [IsDomain L] [Algebra K L]
 
 instance [HasExponent K L] : IsPurelyInseparable K L :=
   let ⟨n, h⟩ := ‹HasExponent K L›.has_exponent
+  have := ringExpChar.expChar K
   (isPurelyInseparable_iff_pow_mem K (ringExpChar K)).mpr fun x ↦ ⟨n, h x⟩
 
 end IsDomain
@@ -110,6 +111,7 @@ open scoped Classical in
 /-- The exponent of an element `a ∈ L` of a purely inseparable field extension `L / K`
 is the smallest natural number `e` such that `a ^ ringExpChar K ^ e ∈ K`. -/
 noncomputable def elemExponent (a : L) : ℕ :=
+  have := ringExpChar.expChar K
   Nat.find <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 variable {K} in
@@ -130,11 +132,13 @@ open scoped Classical in
 `a ^ ringExpChar K ^ elemExponent K a = algebraMap K L y`.
 See `IsPurelyInseparable.algebraMap_elemReduct_eq`. -/
 noncomputable def elemReduct (a : L) : K :=
+  have := ringExpChar.expChar K
   Classical.choose <| Nat.find_spec <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 theorem minpoly_eq (a : L) :
     minpoly K a = X ^ ringExpChar K ^ elemExponent K a - C (elemReduct K a) := by
   classical
+  have := ringExpChar.expChar K
   exact Classical.choose_spec <| Nat.find_spec <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 /-- Version of `minpoly_eq` using `ExpChar`. -/
@@ -181,7 +185,9 @@ theorem elemExponent_le_of_pow_mem {a : L} {n : ℕ}
   · obtain ⟨y, hy⟩ := RingHom.mem_range.mp h
     let f := X ^ ringExpChar K ^ n - C y
     have hf₁ : f.aeval a = 0 := by rwa [map_sub, aeval_C, aeval_X_pow, sub_eq_zero, eq_comm]
-    have hf₂ : f.Monic := monic_X_pow_sub_C y <| Nat.pos_iff_ne_zero.mp <| expChar_pow_pos K _ _
+    have hf₂ : f.Monic := by
+      simp_rw [f, ringExpChar.eq K p]
+      exact monic_X_pow_sub_C y <| Nat.pos_iff_ne_zero.mp <| Nat.pow_pos hp.pos
     have hf₃ : f.natDegree = ringExpChar K ^ n := by
       rw [natDegree_sub_C, natDegree_pow, natDegree_X, mul_one]
     exact (Nat.pow_le_pow_iff_right <| Nat.Prime.one_lt hp).mp <|
