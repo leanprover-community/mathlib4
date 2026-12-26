@@ -160,10 +160,8 @@ lemma cfcHom_eq_of_isStarNormal (a : A) [ha : IsStarNormal a] :
   · simp [continuousFunctionalCalculus_map_id a]
 
 instance IsStarNormal.instIsometricContinuousFunctionalCalculus :
-    IsometricContinuousFunctionalCalculus ℂ A IsStarNormal where
-  isometric a ha := by
-    rw [cfcHom_eq_of_isStarNormal]
-    exact isometry_subtypeVal.comp <| StarAlgEquiv.isometry (continuousFunctionalCalculus a)
+    IsometricContinuousFunctionalCalculus ℂ A IsStarNormal :=
+  .of_cStarRing
 
 instance IsSelfAdjoint.instIsometricContinuousFunctionalCalculus :
     IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
@@ -189,18 +187,9 @@ lemma inr_comp_cfcₙHom_eq_cfcₙAux (a : A) [ha : IsStarNormal a] :
     (inrNonUnitalStarAlgHom ℂ A).comp (cfcₙHom ha) = cfcₙAux (isStarNormal_inr (R := ℂ)) a ha :=
   inrNonUnitalStarAlgHom_comp_cfcₙHom_eq_cfcₙAux isStarNormal_inr a ha
 
-open ContinuousMapZero in
 instance IsStarNormal.instNonUnitalIsometricContinuousFunctionalCalculus :
-    NonUnitalIsometricContinuousFunctionalCalculus ℂ A IsStarNormal where
-  isometric a ha := by
-    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ ?_
-    rw [← norm_inr (𝕜 := ℂ), ← inrNonUnitalStarAlgHom_apply, ← NonUnitalStarAlgHom.comp_apply,
-      inr_comp_cfcₙHom_eq_cfcₙAux a, cfcₙAux]
-    simp only [NonUnitalStarAlgHom.comp_assoc, NonUnitalStarAlgHom.comp_apply,
-      coe_toContinuousMapHom, StarAlgEquiv.toNonUnitalStarAlgHom_apply,
-      StarAlgHom.coe_toNonUnitalStarAlgHom]
-    rw [norm_cfcHom (a : Unitization ℂ A), StarAlgEquiv.norm_map]
-    rfl
+    NonUnitalIsometricContinuousFunctionalCalculus ℂ A IsStarNormal :=
+  .of_cStarRing
 
 instance IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus :
     NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint :=
@@ -307,7 +296,7 @@ lemma spectrum_star_mul_self_nonneg {b : A} : ∀ x ∈ spectrum ℝ (star b * b
     · exact .smul (star_trivial _) <| ((ℜ c).prop.pow 2).add ((ℑ c).prop.pow 2)
     · exact .neg <| .star_mul_self c
     · rw [← Nat.cast_smul_eq_nsmul ℝ]
-      refine (ℜ c).property.sq_spectrumRestricts.nnreal_add ((ℜ c).property.pow 2)
+      exact (ℜ c).property.sq_spectrumRestricts.nnreal_add ((ℜ c).property.pow 2)
         ((ℑ c).property.pow 2) (ℑ c).property.sq_spectrumRestricts |>.smul_of_nonneg <| by simp
   -- therefore `- (star c * c) = 0` and so `a⁻ ^ 3 = 0`. By properties of the continuous functional
   -- calculus, `fun x ↦ x⁻ ^ 3` is zero on the spectrum of `a`, `0 ≤ x` for `x ∈ spectrum ℝ a`.
@@ -380,7 +369,7 @@ lemma CStarAlgebra.spectralOrderedRing : @StarOrderedRing A _ (CStarAlgebra.spec
       intro x y
       constructor
       · intro h
-        obtain ⟨s, hs₁, _, hs₂⟩ :=
+        obtain ⟨s, hs₁, -, hs₂⟩ :=
           CFC.exists_sqrt_of_isSelfAdjoint_of_quasispectrumRestricts h.1 h.2
         refine ⟨s * s, ?_, by rwa [eq_sub_iff_add_eq', eq_comm] at hs₂⟩
         exact AddSubmonoid.subset_closure ⟨s, by simp [hs₁.star_eq]⟩

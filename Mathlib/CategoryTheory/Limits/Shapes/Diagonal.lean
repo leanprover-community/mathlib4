@@ -229,17 +229,12 @@ def pullbackDiagonalMapIdIso :
       pullback f g := by
   refine ?_ ≪≫
     pullbackDiagonalMapIso i (𝟙 _) (f ≫ inv (pullback.fst _ _)) (g ≫ inv (pullback.fst _ _)) ≪≫ ?_
-  · refine @asIso _ _ _ _ (pullback.map _ _ _ _ (𝟙 T) ((pullback.congrHom ?_ ?_).hom) (𝟙 _) ?_ ?_)
-      ?_
+  · refine pullback.mapIso (.refl T) (pullback.congrHom ?_ ?_) (.refl _) ?_ ?_
     · rw [← Category.comp_id (pullback.snd ..), ← condition, Category.assoc, IsIso.inv_hom_id_assoc]
     · rw [← Category.comp_id (pullback.snd ..), ← condition, Category.assoc, IsIso.inv_hom_id_assoc]
-    · rw [Category.comp_id, Category.id_comp]
+    · simp
     · ext <;> simp
-    · infer_instance
-  · refine @asIso _ _ _ _ (pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (pullback.fst _ _) ?_ ?_) ?_
-    · rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id, Category.id_comp]
-    · rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id, Category.id_comp]
-    · infer_instance
+  · exact pullback.mapIso (.refl _) (.refl _) (asIso (pullback.fst _ _)) (by simp) (by simp)
 
 @[reassoc (attr := simp)]
 theorem pullbackDiagonalMapIdIso_hom_fst :

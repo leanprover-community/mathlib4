@@ -148,7 +148,7 @@ theorem ascPochhammer_succ_succ (r : R) (k : ℕ) :
   simp only [smeval_one, npow_one, npow_zero, one_smul]
   rw [← C_eq_natCast, smeval_C, npow_zero, add_assoc, add_mul, add_comm 1, @nsmul_one, add_mul]
   rw [← @nsmul_eq_mul, @add_rotate', @succ_nsmul, add_assoc]
-  simp only [Nat.cast_id, nsmul_eq_mul, one_mul]
+  simp
 
 theorem multichoose_succ_succ (r : R) (k : ℕ) :
     multichoose (r + 1) (k + 1) = multichoose r (k + 1) + multichoose (r + 1) k := by
@@ -178,7 +178,7 @@ lemma map_multichoose {R S F : Type*} [Ring R] [Ring S] [BinomialRing R] [Binomi
     f (Ring.multichoose a n) = Ring.multichoose (f a) n := by
   apply nsmul_right_injective n.factorial_ne_zero
   simp only [← map_nsmul, Ring.factorial_nsmul_multichoose_eq_ascPochhammer,
-    ← Polynomial.eval₂_smulOneHom_eq_smeval, Polynomial.hom_eval₂, ← RingHom.coe_coe f]
+    ← Polynomial.eval₂_smulOneHom_eq_smeval, Polynomial.hom_eval₂, ← RingHom.coe_ofClass f]
   congr
   exact Subsingleton.elim _ _
 

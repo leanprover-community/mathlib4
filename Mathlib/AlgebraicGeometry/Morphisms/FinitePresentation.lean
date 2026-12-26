@@ -45,20 +45,29 @@ class LocallyOfFinitePresentation (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.FinitePresentation
 
+/-- The morphism property `LocallyOfFinitePresentation`. -/
+abbrev locallyOfFinitePresentation :
+    MorphismProperty Scheme.{u} := @LocallyOfFinitePresentation
+
+@[simp]
+lemma locallyOfFinitePresentation_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    locallyOfFinitePresentation f ↔ LocallyOfFinitePresentation f := Iff.rfl
+
 alias Scheme.Hom.finitePresentation_appLE := LocallyOfFinitePresentation.finitePresentation_appLE
 
-instance : HasRingHomProperty @LocallyOfFinitePresentation RingHom.FinitePresentation where
+instance : HasRingHomProperty locallyOfFinitePresentation RingHom.FinitePresentation where
   isLocal_ringHomProperty := RingHom.finitePresentation_isLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [locallyOfFinitePresentation_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [locallyOfFinitePresentation_apply, locallyOfFinitePresentation_iff,
+      affineLocally_iff_forall_isAffineOpen]
 
 instance (priority := 900) locallyOfFinitePresentation_of_isOpenImmersion [IsOpenImmersion f] :
     LocallyOfFinitePresentation f :=
   HasRingHomProperty.of_isOpenImmersion
     RingHom.finitePresentation_holdsForLocalizationAway.containsIdentities
 
-instance : MorphismProperty.IsStableUnderComposition @LocallyOfFinitePresentation :=
+instance : MorphismProperty.IsStableUnderComposition locallyOfFinitePresentation :=
   HasRingHomProperty.stableUnderComposition RingHom.finitePresentation_stableUnderComposition
 
 @[simp]
@@ -69,7 +78,7 @@ lemma LocallyOfFinitePresentation.SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶
 lemma Scheme.Hom.finitePresentation_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] [IsAffine Y]
     [LocallyOfFinitePresentation f] :
     f.appTop.hom.FinitePresentation :=
-  HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) _ inferInstance
+  HasRingHomProperty.appTop (P := locallyOfFinitePresentation) _ inferInstance
 
 instance locallyOfFinitePresentation_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hf : LocallyOfFinitePresentation f] [hg : LocallyOfFinitePresentation g] :
@@ -77,23 +86,20 @@ instance locallyOfFinitePresentation_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
   MorphismProperty.comp_mem _ f g hf hg
 
 instance locallyOfFinitePresentation_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @LocallyOfFinitePresentation :=
+    MorphismProperty.IsStableUnderBaseChange locallyOfFinitePresentation :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.finitePresentation_isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFinitePresentation g] :
     LocallyOfFinitePresentation (Limits.pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  locallyOfFinitePresentation.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFinitePresentation f] :
     LocallyOfFinitePresentation (Limits.pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  locallyOfFinitePresentation.pullback_snd _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [LocallyOfFinitePresentation f] :
     LocallyOfFinitePresentation (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := locallyOfFinitePresentation) ‹_› V
 
 instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [LocallyOfFinitePresentation f] :
     LocallyOfFinitePresentation (f.resLE V U e) := by
@@ -101,8 +107,10 @@ instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [LocallyOfFinitePresentat
 
 instance {X Y : Scheme.{u}} (f : X ⟶ Y) [hf : LocallyOfFinitePresentation f] :
     LocallyOfFiniteType f := by
-  rw [HasRingHomProperty.eq_affineLocally @LocallyOfFinitePresentation] at hf
-  rw [HasRingHomProperty.eq_affineLocally @LocallyOfFiniteType]
+  rw [← locallyOfFinitePresentation_apply,
+    HasRingHomProperty.eq_affineLocally locallyOfFinitePresentation] at hf
+  rw [← locallyOfFiniteType_apply,
+    HasRingHomProperty.eq_affineLocally locallyOfFiniteType]
   refine affineLocally_le (fun hf ↦ ?_) f hf
   exact RingHom.FiniteType.of_finitePresentation hf
 
@@ -150,7 +158,8 @@ nonrec lemma Scheme.Hom.isLocallyConstructible_image (f : X ⟶ Y)
       ContinuousMap.coe_comp, Set.image_comp, Set.image_preimage_eq_inter_range, coe_opensRange]
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)] at hf
+  rw [← locallyOfFinitePresentation_apply,
+    HasRingHomProperty.Spec_iff (P := locallyOfFinitePresentation)] at hf
   exact (PrimeSpectrum.isConstructible_comap_image hf hs.isConstructible).isLocallyConstructible
 
 /-- **Chevalley's Theorem**: The image of a constructible set under a
@@ -167,7 +176,7 @@ lemma Scheme.Hom.isConstructible_preimage (f : X ⟶ Y) {s : Set Y} (hs : IsCons
     IsConstructible (f ⁻¹' s) :=
   hs.preimage f.continuous fun t ht ht' ↦ IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr
     (quasiCompact_iff_isSpectralMap.mp
-    (MorphismProperty.of_isPullback (P := @QuasiCompact)
+    (MorphismProperty.of_isPullback (P := quasiCompact)
     (isPullback_morphismRestrict f ⟨t, ht⟩)
     (quasiCompact_iff_isSpectralMap.mpr (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp ht'))))
 

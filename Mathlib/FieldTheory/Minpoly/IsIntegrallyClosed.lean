@@ -91,8 +91,8 @@ theorem ker_eval {s : S} (hs : IsIntegral R s) :
     RingHom.ker ((Polynomial.aeval s).toRingHom : R[X] →+* S) =
     Ideal.span ({minpoly R s} : Set R[X]) := by
   ext p
-  simp_rw [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-    isIntegrallyClosed_dvd_iff hs, ← Ideal.mem_span_singleton]
+  simp_rw [RingHom.mem_ker, AlgHom.coe_toRingHom, isIntegrallyClosed_dvd_iff hs,
+    ← Ideal.mem_span_singleton]
 
 /-- If an element `x` is a root of a nonzero polynomial `p`, then the degree of `p` is at least the
 degree of the minimal polynomial of `x`. See also `minpoly.degree_le_of_ne_zero` which relaxes the
@@ -228,7 +228,8 @@ theorem _root_.Algebra.adjoin.powerBasis'_dim (hx : IsIntegral R x) :
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem _root_.Algebra.adjoin.powerBasis'_gen (hx : IsIntegral R x) :
-    (adjoin.powerBasis' hx).gen = ⟨x, SetLike.mem_coe.1 <| subset_adjoin <| mem_singleton x⟩ := by
+    (adjoin.powerBasis' hx).gen =
+      ⟨x, SetLike.mem_coe.1 <| subset_adjoin <| mem_singleton_self x⟩ := by
   rw [Algebra.adjoin.powerBasis', PowerBasis.map_gen, AdjoinRoot.powerBasis'_gen, equivAdjoin,
     AlgEquiv.ofBijective_apply, Minpoly.toAdjoin, liftAlgHom_root]
 

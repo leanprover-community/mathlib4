@@ -118,8 +118,8 @@ theorem _root_.Polynomial.coeff_eq_esymm_roots_of_card [IsDomain R] {p : R[X]}
   have : k ≤ card (roots p) := by rw [hroots]; exact h
   convert p.roots.prod_X_sub_C_coeff this using 3 <;> rw [hroots]
 
-/-- Vieta's formula for split polynomials over a field. -/
-theorem _root_.Polynomial.coeff_eq_esymm_roots_of_splits {F} [Field F] {p : F[X]}
+/-- Vieta's formula for split polynomials over a domain. -/
+theorem _root_.Polynomial.coeff_eq_esymm_roots_of_splits [IsDomain R] {p : R[X]}
     (hsplit : p.Splits) {k : ℕ} (h : k ≤ p.natDegree) :
     p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k) :=
   Polynomial.coeff_eq_esymm_roots_of_card (splits_iff_card_roots.1 hsplit) h

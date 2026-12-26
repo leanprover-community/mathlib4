@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Johan Commelin, Kim Morrison
+Authors: Julia Himmel, Johan Commelin, Kim Morrison
 -/
 module
 
@@ -447,7 +447,7 @@ abbrev imageIsoImage : Abelian.image f ≅ image f :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_hom_comp_image_ι : (imageIsoImage f).hom ≫ Limits.image.ι _ = kernel.ι _ := by
-  simp only [IsImage.isoExt_hom, IsImage.lift_ι, imageStrongEpiMonoFactorisation_m]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem imageIsoImage_inv :

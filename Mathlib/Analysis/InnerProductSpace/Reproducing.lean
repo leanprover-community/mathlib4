@@ -29,20 +29,20 @@ positive semidefinite matrices.
 
 ## Main results
 
-- `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
-- `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
+* `RKHS.kerFun_dense`: the kernel functions are dense in the Hilbert space.
+* `RKHS.hasSum_outerKernel_apply`: the kernel is the (pointwise) sum of the outer kernels
   `outerKernel 𝕜 (b i)` over any Hilbert basis `b`.
-- `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
+* `RKHS.mem_topologicalClosure_span_kerFun`: the representer theorem -- a regularized minimizer
     lies in the closed span of the kernel sections at the data points.
-- `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
-- `RKHS.continuous_tfae`: The joint continuity of the kernel, the continuity of the evaluation map
+* `RKHS.posSemidef_kernel`: The kernel is positive semidefinite.
+* `RKHS.continuous_tfae`: The joint continuity of the kernel, the continuity of the evaluation map
   and continuity of the kernel functions are all equivalent.
-- `RKHS.kernel_ofKernel`: The kernel of the constructed RKHS `OfKernel` is equal to the matrix,
+* `RKHS.kernel_ofKernel`: The kernel of the constructed RKHS `OfKernel` is equal to the matrix,
   this is essentially Moore's theorem.
-- `RKHS.RKHSSubmodule`: a complete submodule of an RKHS is again an RKHS.
-- `RKHS.kerFun_submodule`: the kernel functions of a submodule RKHS are an orthogonal projection of
+* `RKHS.RKHSSubmodule`: a complete submodule of an RKHS is again an RKHS.
+* `RKHS.kerFun_submodule`: the kernel functions of a submodule RKHS are an orthogonal projection of
   the kernel functions of the full RKHS.
-- `RKHS.kernel_submodule`: the kernel of the submodule RKHS is formed by composing the adjoint of
+* `RKHS.kernel_submodule`: the kernel of the submodule RKHS is formed by composing the adjoint of
   the kernel function of the full RKHS with a star projection acting on the kernel function of the
   full RKHS.
 

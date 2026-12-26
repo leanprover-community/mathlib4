@@ -250,24 +250,36 @@ instance instNormOneClass : NormOneClass (Unitization 𝕜 A) where
   norm_one := by simpa only [norm_eq_sup, fst_one, norm_one, snd_one, map_one, map_zero,
       add_zero, sup_eq_left] using opNorm_le_bound _ zero_le_one fun x => by simp
 
+@[simp]
 lemma norm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ = ‖a‖ := by
   simp [norm_eq_sup]
 
+@[simp]
 lemma nnNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖₊ = ‖a‖₊ :=
   NNReal.eq <| norm_inr a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_inr := nnNorm_inr
 
+@[simp]
+lemma eNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ₑ = ‖a‖ₑ := by
+  simp [eNorm_eq_nnNorm, nnNorm_inr]
+
 lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm (inrNonUnitalAlgHom 𝕜 A) norm_inr
 
+@[simp]
 lemma dist_inr (a b : A) : dist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = dist a b :=
   isometry_inr.dist_eq a b
 
+@[simp]
 lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nnDist a b :=
   isometry_inr.nnDist_eq a b
 
 @[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
+
+@[simp]
+lemma eDist_inr (a b : A) : edist (a : Unitization 𝕜 A) b = edist a b :=
+  isometry_inr a b
 
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/

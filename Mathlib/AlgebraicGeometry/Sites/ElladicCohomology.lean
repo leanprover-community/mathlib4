@@ -36,7 +36,7 @@ definition using étale cohomology. This will show that the groups defined here 
 
 ## References
 
-- {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
+* {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
 -/
 
 @[expose] public section
