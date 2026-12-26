@@ -89,3 +89,11 @@ lemma Etale.iff_flat_and_formallyUnramified {f : R →+* S} :
     fun ⟨_, _, _⟩ ↦ .of_formallyUnramified_of_flat⟩
 
 end RingHom
+
+open TensorProduct in
+lemma Algebra.Etale.of_exists_of_isPrime {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    (H : ∀ (p : Ideal R) [p.IsPrime], ∃ r ∉ p,
+      Algebra.Etale (Localization.Away r) (Localization.Away r ⊗[R] S)) :
+    Algebra.Etale R S := by
+  simp_rw [← RingHom.etale_algebraMap] at H ⊢
+  exact RingHom.Etale.ofLocalizationSpan.of_tensorProduct_of_isPrime RingHom.Etale.respectsIso H
