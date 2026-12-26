@@ -45,47 +45,47 @@ instance instAddCommSemigroup [AddCommSemigroup α] : AddCommSemigroup αᵐᵒ�
 instance instAddZero [AddZero α] : AddZero αᵐᵒᵖ where
 
 instance instAddZeroClass [AddZeroClass α] : AddZeroClass αᵐᵒᵖ :=
-  unop_injective.addZeroClass _ (by exact rfl) fun _ _ => rfl
+  unop_injective.addZeroClass _ rfl fun _ _ => rfl
 
 instance instAddMonoid [AddMonoid α] : AddMonoid αᵐᵒᵖ :=
-  unop_injective.addMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.addMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddLeftCancelMonoid [AddLeftCancelMonoid α] : AddLeftCancelMonoid αᵐᵒᵖ :=
-  unop_injective.addLeftCancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.addLeftCancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddRightCancelMonoid [AddRightCancelMonoid α] : AddRightCancelMonoid αᵐᵒᵖ :=
-  unop_injective.addRightCancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.addRightCancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddCancelMonoid [AddCancelMonoid α] : AddCancelMonoid αᵐᵒᵖ :=
-  unop_injective.addCancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.addCancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddCommMonoid [AddCommMonoid α] : AddCommMonoid αᵐᵒᵖ :=
   unop_injective.addCommMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddCancelCommMonoid [AddCancelCommMonoid α] : AddCancelCommMonoid αᵐᵒᵖ :=
-  unop_injective.addCancelCommMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.addCancelCommMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instNegZeroClass [NegZeroClass α] : NegZeroClass αᵐᵒᵖ :=
-  unop_injective.negZeroClass _ (by exact rfl) fun _ => rfl
+  unop_injective.negZeroClass _ rfl fun _ => rfl
 
 instance instSubNegMonoid [SubNegMonoid α] : SubNegMonoid αᵐᵒᵖ :=
-  unop_injective.subNegMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.subNegMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instSubNegZeroMonoid [SubNegZeroMonoid α] : SubNegZeroMonoid αᵐᵒᵖ :=
-  unop_injective.subNegZeroMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.subNegZeroMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instSubtractionMonoid [SubtractionMonoid α] : SubtractionMonoid αᵐᵒᵖ :=
-  unop_injective.subtractionMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.subtractionMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instSubtractionCommMonoid [SubtractionCommMonoid α] : SubtractionCommMonoid αᵐᵒᵖ :=
-  unop_injective.subtractionCommMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl)
+  unop_injective.subtractionCommMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddGroup [AddGroup α] : AddGroup αᵐᵒᵖ :=
-  unop_injective.addGroup _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.addGroup _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
   (fun _ _ => rfl) fun _ _ => rfl
 
 instance instAddCommGroup [AddCommGroup α] : AddCommGroup αᵐᵒᵖ :=
@@ -350,7 +350,7 @@ instance instCommSemigroup [CommSemigroup α] : CommSemigroup αᵃᵒᵖ :=
 instance instMulOne [MulOne α] : MulOne αᵃᵒᵖ where
 
 instance instMulOneClass [MulOneClass α] : MulOneClass αᵃᵒᵖ :=
-  unop_injective.mulOneClass _ (by exact rfl) fun _ _ => rfl
+  unop_injective.mulOneClass _ rfl fun _ _ => rfl
 
 instance pow {β} [Pow α β] : Pow αᵃᵒᵖ β where pow a b := op (unop a ^ b)
 
@@ -363,48 +363,48 @@ theorem unop_pow {β} [Pow α β] (a : αᵃᵒᵖ) (b : β) : unop (a ^ b) = un
   rfl
 
 instance instMonoid [Monoid α] : Monoid αᵃᵒᵖ :=
-  unop_injective.monoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.monoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instLeftCancelMonoid [LeftCancelMonoid α] : LeftCancelMonoid αᵃᵒᵖ :=
-  unop_injective.leftCancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.leftCancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instRightCancelMonoid [RightCancelMonoid α] : RightCancelMonoid αᵃᵒᵖ :=
-  unop_injective.rightCancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.rightCancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instCancelMonoid [CancelMonoid α] : CancelMonoid αᵃᵒᵖ :=
-  unop_injective.cancelMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.cancelMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instCommMonoid [CommMonoid α] : CommMonoid αᵃᵒᵖ :=
-  unop_injective.commMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.commMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instCancelCommMonoid [CancelCommMonoid α] : CancelCommMonoid αᵃᵒᵖ :=
-  unop_injective.cancelCommMonoid _ (by exact rfl) (fun _ _ => rfl) fun _ _ => rfl
+  unop_injective.cancelCommMonoid _ rfl (fun _ _ => rfl) fun _ _ => rfl
 
 instance instInvOneClass [InvOneClass α] : InvOneClass αᵃᵒᵖ :=
-  unop_injective.invOneClass _ (by exact rfl) fun _ => rfl
+  unop_injective.invOneClass _ rfl fun _ => rfl
 
 instance instDivInvMonoid [DivInvMonoid α] : DivInvMonoid αᵃᵒᵖ :=
-  unop_injective.divInvMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.divInvMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instDivInvOneMonoid [DivInvOneMonoid α] : DivInvOneMonoid αᵃᵒᵖ :=
-  unop_injective.divInvOneMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.divInvOneMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instDivisionMonoid [DivisionMonoid α] : DivisionMonoid αᵃᵒᵖ :=
-  unop_injective.divisionMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.divisionMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instDivisionCommMonoid [DivisionCommMonoid α] : DivisionCommMonoid αᵃᵒᵖ :=
-  unop_injective.divisionCommMonoid _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl)
+  unop_injective.divisionCommMonoid _ rfl (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
 instance instGroup [Group α] : Group αᵃᵒᵖ :=
-  unop_injective.group _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.group _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance instCommGroup [CommGroup α] : CommGroup αᵃᵒᵖ :=
-  unop_injective.commGroup _ (by exact rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+  unop_injective.commGroup _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) fun _ _ => rfl
 
 instance [Monoid α] [IsMulTorsionFree α] : IsMulTorsionFree αᵃᵒᵖ where

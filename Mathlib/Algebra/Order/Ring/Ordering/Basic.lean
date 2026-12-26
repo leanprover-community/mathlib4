@@ -250,8 +250,8 @@ instance (P : RingPreordering F) : P.HasIdealSupport where
   smul_mem_support := by simp [supportAddSubgroup_eq_bot]
 
 @[deprecated Subsemiring.IsPreordering.isPointed +typeChanged (since := "2026-10-28"), simp]
-theorem support_eq_bot (P : RingPreordering F) : P.support = ⊥ := by
-  exact Submodule.toAddSubgroup_eq_bot.mp (supportAddSubgroup_eq_bot P)
+theorem support_eq_bot (P : RingPreordering F) : P.support = ⊥ :=
+  Submodule.toAddSubgroup_eq_bot.mp (supportAddSubgroup_eq_bot P)
 
 @[deprecated "no replacement" (since := "2026-10-28")]
 instance (P : RingPreordering F) : P.support.IsPrime := by simpa using Ideal.isPrime_bot

@@ -280,8 +280,8 @@ lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
 @[deprecated (since := "2026-10-31")] alias nnnorm_apply_le := nnNorm_apply_le
 
 /-- A non-unital star algebra homomorphism of complex C⋆-algebras is norm contractive. -/
-lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
-  exact mod_cast nnNorm_apply_le φ a
+lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ :=
+  mod_cast nnNorm_apply_le φ a
 
 /-- Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
 See {library_note}`lower instance priority` -/

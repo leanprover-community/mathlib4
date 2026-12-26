@@ -1272,7 +1272,7 @@ def RingEquiv.idealComapOrderIso {R S : Type*} [Semiring R] [Semiring S] (e : R 
     Ideal S ≃o Ideal R where
   toFun I := I.comap e.toRingHom
   invFun I := I.map e.toRingHom
-  left_inv I := by exact I.map_comap_of_surjective e.toRingHom e.surjective
+  left_inv I := I.map_comap_of_surjective e.toRingHom e.surjective
   right_inv I := I.comap_map_of_bijective e.toRingHom e.bijective
   map_rel_iff' := by
     intro I J

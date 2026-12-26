@@ -272,8 +272,8 @@ lemma integral_zero_to_arcsin_min :
     intro θ ⟨hθ₁, hθ₂⟩
     have : 0 ≤ (d / l).arcsin := Real.arcsin_nonneg.mpr (div_nonneg hd.le hl.le)
     simp only [min_eq_left this, max_eq_right this] at hθ₁ hθ₂
-    have hθ_mem : θ ∈ Set.Ioc (-(π / 2)) (π / 2) := by
-      exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr (div_pos Real.pi_pos two_pos)) hθ₁,
+    have hθ_mem : θ ∈ Set.Ioc (-(π / 2)) (π / 2) :=
+      ⟨lt_of_lt_of_le (neg_lt_zero.mpr (div_pos Real.pi_pos two_pos)) hθ₁,
         le_trans hθ₂ (d / l).arcsin_mem_Icc.right⟩
     simp_rw [min_eq_right ((le_div_iff₀ hl).mp ((Real.le_arcsin_iff_sin_le' hθ_mem).mp hθ₂))]
   rw [intervalIntegral.integral_congr this, intervalIntegral.integral_mul_const, integral_sin,

@@ -54,8 +54,8 @@ variable [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [IsPrope
   [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal]
 
 /-- If `a` is normal and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`. -/
-lemma cfcₙ_complex_left (f : ℂ → ℂ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b := by
-  exact h.cfcₙ_left_aux f fun ha ↦ h.star_left_of_isStarNormal ha
+lemma cfcₙ_complex_left (f : ℂ → ℂ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b :=
+  h.cfcₙ_left_aux f fun ha ↦ h.star_left_of_isStarNormal ha
 
 /-- If `b` is normal and `a ⋆⟂ b`, then `a ⋆⟂ cfcₙ f b`. -/
 lemma cfcₙ_complex_right (f : ℂ → ℂ) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=
@@ -69,8 +69,8 @@ variable [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 /-- If `a` is selfadjoint and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`. -/
-lemma cfcₙ_real_left (f : ℝ → ℝ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b := by
-  exact h.cfcₙ_left_aux f fun ha ↦ by rwa [ha.star_eq]
+lemma cfcₙ_real_left (f : ℝ → ℝ) (h : a ⋆⟂ b) : cfcₙ f a ⋆⟂ b :=
+  h.cfcₙ_left_aux f fun ha ↦ by rwa [ha.star_eq]
 
 /-- If `b` is selfadjoint and `a ⋆⟂ b`, then `a ⋆⟂ cfcₙ f b`. -/
 lemma cfcₙ_real_right (f : ℝ → ℝ) (h : a ⋆⟂ b) : a ⋆⟂ cfcₙ f b :=

@@ -122,7 +122,7 @@ protected theorem map_zero (f : α → β) : (0 : Measure α).map f = 0 := by
 @[simp]
 theorem map_of_not_aemeasurable_of_ne_zero {f : α → β} {μ : Measure α} (hf : ¬AEMeasurable f μ)
     (hμ : μ ≠ 0) :
-    haveI : Nonempty β := by exact nonempty_of_not_aemeasurable hf
+    haveI : Nonempty β := nonempty_of_not_aemeasurable hf
     μ.map f = dirac Classical.ofNonempty := by simp [map, hf, hμ]
 
 theorem map_congr {f g : α → β} (h : f =ᵐ[μ] g) : Measure.map f μ = Measure.map g μ := by

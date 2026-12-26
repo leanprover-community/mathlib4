@@ -539,13 +539,13 @@ theorem Submonoid.FG.finset_sup {ι : Type*} (s : Finset ι) (P : ι → Submono
 
 @[to_additive]
 theorem Submonoid.FG.biSup_finset {ι : Type*} (s : Finset ι) (P : ι → Submonoid M)
-    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  exact isMulFG_biSup_finset s P hP
+    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG :=
+  isMulFG_biSup_finset s P hP
 
 @[to_additive]
 theorem Submonoid.FG.biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (P : ι → Submonoid M)
-    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  exact isMulFG_biSup hs P hP
+    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG :=
+  isMulFG_biSup hs P hP
 
 @[to_additive]
 theorem Submonoid.FG.iSup {ι : Sort*} [Finite ι] (P : ι → Submonoid M) (hP : ∀ i, (P i).FG) :
@@ -647,8 +647,8 @@ theorem Monoid.fg_iff_submonoid_fg (N : Submonoid M) : Monoid.FG N ↔ N.FG := b
 
 @[to_additive]
 theorem Monoid.fg_of_surjective {M' : Type*} [Monoid M'] [Monoid.FG M] (f : M →* M')
-    (hf : Function.Surjective f) : Monoid.FG M' := by
-  exact IsMulFG.of_surjective f hf
+    (hf : Function.Surjective f) : Monoid.FG M' :=
+  IsMulFG.of_surjective f hf
 
 open FreeMonoid in
 @[to_additive]
@@ -735,13 +735,13 @@ theorem Subgroup.FG.finset_sup {ι : Type*} (s : Finset ι) (P : ι → Subgroup
 
 @[to_additive]
 theorem Subgroup.FG.biSup_finset {ι : Type*} (s : Finset ι) (P : ι → Subgroup G)
-    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  exact isMulFG_biSup_finset s P hP
+    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG :=
+  isMulFG_biSup_finset s P hP
 
 @[to_additive]
 theorem Subgroup.FG.biSup {ι : Type*} {s : Set ι} (hs : s.Finite) (P : ι → Subgroup G)
-    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG := by
-  exact isMulFG_biSup hs P hP
+    (hP : ∀ i ∈ s, (P i).FG) : (⨆ i ∈ s, P i).FG :=
+  isMulFG_biSup hs P hP
 
 @[to_additive]
 theorem Subgroup.FG.iSup {ι : Sort*} [Finite ι] (P : ι → Subgroup G) (hP : ∀ i, (P i).FG) :

@@ -62,7 +62,7 @@ instance {R : Type*} [PartialOrder R] [NonUnitalSemiring R] [StarRing R]
   · rw [ContinuousMap.le_def]
     intro h
     use (mk _ ContinuousSqrt.continuousOn_sqrt.domRestrict).comp
-      ⟨_, map_continuous (f.prodMk g) |>.codRestrict (s := {x | x.1 ≤ x.2}) (by exact h)⟩
+      ⟨_, map_continuous (f.prodMk g) |>.codRestrict (s := {x | x.1 ≤ x.2}) h⟩
     ext x
     simpa [IsSelfAdjoint.star_eq <| .of_nonneg (ContinuousSqrt.sqrt_nonneg (f x, g x) (h x))]
       using ContinuousSqrt.sqrt_mul_sqrt (f x, g x) (h x)

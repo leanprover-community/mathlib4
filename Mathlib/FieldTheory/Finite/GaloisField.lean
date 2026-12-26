@@ -118,8 +118,8 @@ theorem card (h : n ≠ 0) : Nat.card (GaloisField p n) = p ^ n := by
     ZMod.card, finrank p h]
 
 @[deprecated splits_X_pow_char_sub_X +typeChanged (since := "2026-11-15")]
-theorem splits_zmod_X_pow_sub_X : Splits (X ^ p - X : (ZMod p)[X]) := by
-  exact splits_X_pow_char_sub_X _ p
+theorem splits_zmod_X_pow_sub_X : Splits (X ^ p - X : (ZMod p)[X]) :=
+  splits_X_pow_char_sub_X _ p
 
 /-- A Galois field with exponent 1 is equivalent to `ZMod` -/
 def equivZmodP : GaloisField p 1 ≃ₐ[ZMod p] ZMod p :=

@@ -100,8 +100,8 @@ theorem prod_le_hasProd [L.NeBot] [L.LeAtTop] (s : Finset ι) (hs : ∀ i, i ∉
 
 @[to_additive]
 theorem isLUB_hasProd (h : ∀ i, 1 ≤ f i) (hf : HasProd f a) :
-    IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) a := by
-  exact isLUB_of_tendsto_atTop (Finset.prod_mono_set_of_one_le h) hf
+    IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) a :=
+  isLUB_of_tendsto_atTop (Finset.prod_mono_set_of_one_le h) hf
 
 @[to_additive]
 theorem le_hasProd [L.NeBot] [L.LeAtTop] (hf : HasProd f a L) (i : ι) (hb : ∀ j, j ≠ i → 1 ≤ f j) :
@@ -297,8 +297,8 @@ protected theorem Multipliable.tprod_ne_one_iff (hf : Multipliable f) :
 
 omit [IsOrderedMonoid α] in
 @[to_additive]
-theorem isLUB_hasProd' (hf : HasProd f a) : IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) a := by
-  exact isLUB_of_tendsto_atTop (Finset.prod_mono_set f) hf
+theorem isLUB_hasProd' (hf : HasProd f a) : IsLUB (Set.range fun s ↦ ∏ i ∈ s, f i) a :=
+  isLUB_of_tendsto_atTop (Finset.prod_mono_set f) hf
 
 end CanonicallyOrderedMul
 
