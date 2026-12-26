@@ -21,15 +21,6 @@ public section
 
 variable {α : Type*} [Preorder α]
 
-/-- A nonempty preorder with no maximal element is infinite. -/
-instance NoMaxOrder.infinite [Nonempty α] [NoMaxOrder α] : Infinite α :=
-  let ⟨f, hf⟩ := Nat.exists_strictMono α
-  Infinite.of_injective f hf.injective
-
-/-- A nonempty preorder with no minimal element is infinite. -/
-instance NoMinOrder.infinite [Nonempty α] [NoMinOrder α] : Infinite α :=
-  @NoMaxOrder.infinite αᵒᵈ _ _ _
-
 namespace Set
 
 section DenselyOrdered

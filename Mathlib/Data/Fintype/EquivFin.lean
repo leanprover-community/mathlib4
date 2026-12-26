@@ -511,6 +511,15 @@ instance [Infinite α] : Infinite (Finset α) :=
 instance [Infinite α] : Infinite (Option α) :=
   Infinite.of_injective some (Option.some_injective α)
 
+/-- A nonempty preorder with no maximal element is infinite. -/
+instance NoMaxOrder.infinite [Preorder α] [Nonempty α] [NoMaxOrder α] : Infinite α :=
+  let ⟨f, hf⟩ := Nat.exists_strictMono α
+  .of_injective f hf.injective
+
+/-- A nonempty preorder with no minimal element is infinite. -/
+instance NoMinOrder.infinite [Preorder α] [Nonempty α] [NoMinOrder α] : Infinite α :=
+  @NoMaxOrder.infinite αᵒᵈ _ _ _
+
 instance Sum.infinite_of_left [Infinite α] : Infinite (α ⊕ β) :=
   Infinite.of_injective Sum.inl Sum.inl_injective
 

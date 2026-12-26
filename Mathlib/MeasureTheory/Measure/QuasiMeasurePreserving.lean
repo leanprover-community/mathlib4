@@ -35,7 +35,8 @@ variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : Measurable
   {μ ν : Measure α} {s : Set α}
 
 /-- A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. -/
+`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. Using
+`MeasureTheory.Measure.AbsolutelyContinuous.mk`, only measurable sets `s` may be considered. -/
 @[fun_prop]
 structure QuasiMeasurePreserving {m0 : MeasurableSpace α} (f : α → β)
   (μa : Measure α := by volume_tac)
@@ -79,6 +80,23 @@ theorem mono_right (h : QuasiMeasurePreserving f μa μb) (ha : μb ≪ μb') :
 theorem mono (ha : μa' ≪ μa) (hb : μb ≪ μb') (h : QuasiMeasurePreserving f μa μb) :
     QuasiMeasurePreserving f μa' μb' :=
   (h.mono_left ha).mono_right hb
+
+theorem of_eq_ae {μ' ν' : Measure α} {f : α → α} (hf : QuasiMeasurePreserving f μ ν)
+    (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ' ν' :=
+  hf.mono hμ.ge.absolutelyContinuous_of_ae hν.le.absolutelyContinuous_of_ae
+
+theorem congr_ae {μ' ν' : Measure α} {f : α → α} (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ ν ↔ QuasiMeasurePreserving f μ' ν' :=
+  ⟨fun h ↦ h.of_eq_ae hμ hν, fun h ↦ h.of_eq_ae hμ.symm hν.symm⟩
+
+theorem congr_ae' {f : α → α} (h : ae μ = ae ν) :
+    QuasiMeasurePreserving f μ μ ↔ QuasiMeasurePreserving f ν ν :=
+  QuasiMeasurePreserving.congr_ae h h
+
+theorem of_eq_ae' {f : α → α} (hf : QuasiMeasurePreserving f μ μ) (h : ae μ = ae ν) :
+    QuasiMeasurePreserving f ν ν :=
+  (QuasiMeasurePreserving.congr_ae' h).1 hf
 
 @[fun_prop]
 protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserving g μb μc)
