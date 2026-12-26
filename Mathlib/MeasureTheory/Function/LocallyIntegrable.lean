@@ -129,11 +129,11 @@ theorem LocallyIntegrableOn.integrableOn_compact_subset [PseudoMetrizableSpace �
     IntegrableOn f t μ :=
   (hf.mono_set hst).integrableOn_isCompact ht
 
-/-- If a function `f` is locally integrable on a set `s` in a second countable topological space,
+/-- If a function `f` is locally integrable on a Lindelöf set `s`,
 then there exist countably many open sets `u` covering `s` such that `f` is integrable on each
 set `u ∩ s`. -/
-theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopology X]
-    (hf : LocallyIntegrableOn f s μ) : ∃ T : Set (Set X), T.Countable ∧
+theorem LocallyIntegrableOn.exists_countable_integrableOn_of_isLindelof
+    (hf : LocallyIntegrableOn f s μ) (hs : IsLindelof s) : ∃ T : Set (Set X), T.Countable ∧
     (∀ u ∈ T, IsOpen u) ∧ (s ⊆ ⋃ u ∈ T, u) ∧ (∀ u ∈ T, IntegrableOn f (u ∩ s) μ) := by
   have : ∀ x : s, ∃ u, IsOpen u ∧ x.val ∈ u ∧ IntegrableOn f (u ∩ s) μ := by
     rintro ⟨x, hx⟩
@@ -141,23 +141,30 @@ theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopolo
     rcases mem_nhdsWithin.1 ht with ⟨u, u_open, x_mem, u_sub⟩
     exact ⟨u, u_open, x_mem, h't.mono_set u_sub⟩
   choose u u_open xu hu using this
-  obtain ⟨T, T_count, hT⟩ : ∃ T : Set s, T.Countable ∧ s ⊆ ⋃ i ∈ T, u i := by
-    have : s ⊆ ⋃ x : s, u x := fun y hy => mem_iUnion_of_mem ⟨y, hy⟩ (xu ⟨y, hy⟩)
-    obtain ⟨T, hT_count, hT_un⟩ := isOpen_iUnion_countable u u_open
-    exact ⟨T, hT_count, by rwa [hT_un]⟩
+  obtain ⟨T, T_count, hT⟩ : ∃ T : Set s, T.Countable ∧ s ⊆ ⋃ i ∈ T, u i :=
+    hs.elim_countable_subcover u u_open fun y hy ↦ mem_iUnion_of_mem ⟨y, hy⟩ (xu ⟨y, hy⟩)
   refine ⟨u '' T, T_count.image _, ?_, by rwa [biUnion_image], ?_⟩
   · rintro v ⟨w, -, rfl⟩
     exact u_open _
   · rintro v ⟨w, -, rfl⟩
     exact hu _
 
-/-- If a function `f` is locally integrable on a set `s` in a second countable topological space,
+/-- If a function `f` is locally integrable on a set `s` in a hereditarily Lindelöf space,
+e.g., in a second countable topological space,
+then there exist countably many open sets `u` covering `s` such that `f` is integrable on each
+set `u ∩ s`. -/
+theorem LocallyIntegrableOn.exists_countable_integrableOn [HereditarilyLindelofSpace X]
+    (hf : LocallyIntegrableOn f s μ) : ∃ T : Set (Set X), T.Countable ∧
+    (∀ u ∈ T, IsOpen u) ∧ (s ⊆ ⋃ u ∈ T, u) ∧ (∀ u ∈ T, IntegrableOn f (u ∩ s) μ) :=
+  hf.exists_countable_integrableOn_of_isLindelof (HereditarilyLindelofSpace.isLindelof s)
+
+/-- If a function `f` is locally integrable on a Lindelöf set `s`,
 then there exists a sequence of open sets `u n` covering `s` such that `f` is integrable on each
 set `u n ∩ s`. -/
-theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
-    (hf : LocallyIntegrableOn f s μ) : ∃ u : ℕ → Set X,
+theorem LocallyIntegrableOn.exists_nat_integrableOn_of_isLindelof
+    (hf : LocallyIntegrableOn f s μ) (hs : IsLindelof s) : ∃ u : ℕ → Set X,
     (∀ n, IsOpen (u n)) ∧ (s ⊆ ⋃ n, u n) ∧ (∀ n, IntegrableOn f (u n ∩ s) μ) := by
-  rcases hf.exists_countable_integrableOn with ⟨T, T_count, T_open, sT, hT⟩
+  rcases hf.exists_countable_integrableOn_of_isLindelof hs with ⟨T, T_count, T_open, sT, hT⟩
   let T' : Set (Set X) := insert ∅ T
   have T'_count : T'.Countable := Countable.insert ∅ T_count
   have T'_ne : T'.Nonempty := by simp [T']
@@ -180,13 +187,27 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
     · simp [h]
     · exact hT _ h
 
-theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]
-    [SecondCountableTopology X] (hf : LocallyIntegrableOn f s μ) :
+/-- If a function `f` is locally integrable on a set `s` in a hereditarily Lindelöf space,
+e.g., in a second countable topological space,
+then there exists a sequence of open sets `u n` covering `s` such that `f` is integrable on each
+set `u n ∩ s`. -/
+theorem LocallyIntegrableOn.exists_nat_integrableOn [HereditarilyLindelofSpace X]
+    (hf : LocallyIntegrableOn f s μ) : ∃ u : ℕ → Set X,
+    (∀ n, IsOpen (u n)) ∧ (s ⊆ ⋃ n, u n) ∧ (∀ n, IntegrableOn f (u n ∩ s) μ) :=
+  hf.exists_nat_integrableOn_of_isLindelof (HereditarilyLindelofSpace.isLindelof s)
+
+theorem LocallyIntegrableOn.aestronglyMeasurable_of_isLindelof [PseudoMetrizableSpace ε]
+    (hf : LocallyIntegrableOn f s μ) (hs : IsLindelof s) :
     AEStronglyMeasurable f (μ.restrict s) := by
-  rcases hf.exists_nat_integrableOn with ⟨u, -, su, hu⟩
+  rcases hf.exists_nat_integrableOn_of_isLindelof hs with ⟨u, -, su, hu⟩
   have : s = ⋃ n, u n ∩ s := by rw [← iUnion_inter]; exact (inter_eq_right.mpr su).symm
   rw [this, aestronglyMeasurable_iUnion_iff]
   exact fun i : ℕ => (hu i).aestronglyMeasurable
+
+theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]
+    [HereditarilyLindelofSpace X] (hf : LocallyIntegrableOn f s μ) :
+    AEStronglyMeasurable f (μ.restrict s) :=
+  hf.aestronglyMeasurable_of_isLindelof (HereditarilyLindelofSpace.isLindelof s)
 
 /-- If `s` is locally closed (e.g. open or closed), then `f` is locally integrable on `s` iff it is
 integrable on every compact subset contained in `s`. -/
@@ -343,16 +364,19 @@ theorem locallyIntegrable_iff [PseudoMetrizableSpace ε] [LocallyCompactSpace X]
     let ⟨K, hK, h2K⟩ := exists_compact_mem_nhds x
     ⟨K, h2K, hf K hK⟩⟩
 
-theorem LocallyIntegrable.aestronglyMeasurable [PseudoMetrizableSpace ε] [SecondCountableTopology X]
+theorem LocallyIntegrable.aestronglyMeasurable [PseudoMetrizableSpace ε] [LindelofSpace X]
     (hf : LocallyIntegrable f μ) : AEStronglyMeasurable f μ := by
-  simpa only [restrict_univ] using (locallyIntegrableOn_univ.mpr hf).aestronglyMeasurable
+  simpa only [restrict_univ] using
+    (locallyIntegrableOn_univ.mpr hf).aestronglyMeasurable_of_isLindelof isLindelof_univ
 
-/-- If a function is locally integrable in a second countable topological space,
-then there exists a sequence of open sets covering the space on which it is integrable. -/
-theorem LocallyIntegrable.exists_nat_integrableOn [SecondCountableTopology X]
+/-- If a function is locally integrable in a Lindelöf space (e.g., in a second countable topological
+space or in a σ-compact space), then there exists a sequence of open sets covering the space
+on which it is integrable. -/
+theorem LocallyIntegrable.exists_nat_integrableOn [LindelofSpace X]
     (hf : LocallyIntegrable f μ) : ∃ u : ℕ → Set X,
     (∀ n, IsOpen (u n)) ∧ ((⋃ n, u n) = univ) ∧ (∀ n, IntegrableOn f (u n) μ) := by
-  rcases (hf.locallyIntegrableOn univ).exists_nat_integrableOn with ⟨u, u_open, u_union, hu⟩
+  rcases (hf.locallyIntegrableOn univ).exists_nat_integrableOn_of_isLindelof isLindelof_univ with
+    ⟨u, u_open, u_union, hu⟩
   refine ⟨u, u_open, eq_univ_of_univ_subset u_union, fun n ↦ ?_⟩
   simpa only [inter_univ] using hu n
 

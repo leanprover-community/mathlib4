@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
@@ -176,6 +176,15 @@ lemma isSigmaCompact_iff_sigmaCompactSpace {s : Set X} :
     IsSigmaCompact s ↔ SigmaCompactSpace s :=
   isSigmaCompact_iff_isSigmaCompact_univ.trans isSigmaCompact_univ_iff
 
+/-- A σ-compact set `s` is Lindelöf. -/
+theorem IsSigmaCompact.isLindelof (hs : IsSigmaCompact s) : IsLindelof s := by
+  rcases hs with ⟨K, hc, rfl⟩
+  exact isLindelof_iUnion fun n ↦ (hc n).isLindelof
+
+/-- A σ-compact space `X` is Lindelöf. -/
+instance (priority := 100) [SigmaCompactSpace X] : LindelofSpace X where
+  isLindelof_univ := isSigmaCompact_univ.isLindelof
+
 -- see Note [lower instance priority]
 instance (priority := 200) CompactSpace.sigmaCompact [CompactSpace X] : SigmaCompactSpace X :=
   ⟨⟨fun _ => univ, fun _ => isCompact_univ, iUnion_const _⟩⟩
@@ -188,7 +197,7 @@ theorem SigmaCompactSpace.of_countable (S : Set (Set X)) (Hc : S.Countable)
 instance (priority := 100) sigmaCompactSpace_of_locallyCompact_secondCountable
     [LocallyCompactSpace X] [SecondCountableTopology X] : SigmaCompactSpace X := by
   choose K hKc hxK using fun x : X => exists_compact_mem_nhds x
-  rcases countable_cover_nhds hxK with ⟨s, hsc, hsU⟩
+  rcases LindelofSpace.elim_nhds_subcover K hxK with ⟨s, hsc, hsU⟩
   refine SigmaCompactSpace.of_countable _ (hsc.image K) (forall_mem_image.2 fun x _ => hKc x) ?_
   rwa [sUnion_image]
 
@@ -288,30 +297,19 @@ protected noncomputable def LocallyFinite.encodable {ι : Type*} {f : ι → Set
     (hf : LocallyFinite f) (hne : ∀ i, (f i).Nonempty) : Encodable ι :=
   @Encodable.ofEquiv _ _ (hf.countable_univ hne).toEncodable (Equiv.Set.univ _).symm
 
-/-- In a topological space with sigma compact topology, if `f` is a function that sends each point
-`x` of a closed set `s` to a neighborhood of `x` within `s`, then for some countable set `t ⊆ s`,
-the neighborhoods `f x`, `x ∈ t`, cover the whole set `s`. -/
+@[deprecated IsLindelof.elim_nhdsWithin_subcover +typeChanged
+  (since := "2026-12-25")]
 theorem countable_cover_nhdsWithin_of_sigmaCompact {f : X → Set X} {s : Set X} (hs : IsClosed s)
-    (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x := by
-  simp only [nhdsWithin, mem_inf_principal] at hf
-  choose t ht hsub using fun n =>
-    ((isCompact_compactCovering X n).inter_right hs).elim_nhds_subcover _ fun x hx => hf x hx.right
-  refine
-    ⟨⋃ n, (t n : Set X), iUnion_subset fun n x hx => (ht n x hx).2,
-      countable_iUnion fun n => (t n).countable_toSet, fun x hx => mem_iUnion₂.2 ?_⟩
-  rcases exists_mem_compactCovering x with ⟨n, hn⟩
-  rcases mem_iUnion₂.1 (hsub n ⟨hn, hx⟩) with ⟨y, hyt : y ∈ t n, hyf : x ∈ s → x ∈ f y⟩
-  exact ⟨y, mem_iUnion.2 ⟨n, hyt⟩, hyf hx⟩
+    (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x :=
+  let ⟨t, htc, hts, ht⟩ := hs.isLindelof.elim_nhdsWithin_subcover f hf
+  ⟨t, hts, htc, ht⟩
 
-/-- In a topological space with sigma compact topology, if `f` is a function that sends each
-point `x` to a neighborhood of `x`, then for some countable set `s`, the neighborhoods `f x`,
-`x ∈ s`, cover the whole space. -/
+@[deprecated LindelofSpace.elim_nhds_subcover +typeChanged
+  (since := "2026-12-25")]
 theorem countable_cover_nhds_of_sigmaCompact {f : X → Set X} (hf : ∀ x, f x ∈ 𝓝 x) :
-    ∃ s : Set X, s.Countable ∧ ⋃ x ∈ s, f x = univ := by
-  simp only [← nhdsWithin_univ] at hf
-  rcases countable_cover_nhdsWithin_of_sigmaCompact isClosed_univ fun x _ => hf x with
-    ⟨s, -, hsc, hsU⟩
-  exact ⟨s, hsc, univ_subset_iff.1 hsU⟩
+    ∃ s : Set X, s.Countable ∧ ⋃ x ∈ s, f x = univ :=
+  LindelofSpace.elim_nhds_subcover f hf
+
 end
 
 /--
