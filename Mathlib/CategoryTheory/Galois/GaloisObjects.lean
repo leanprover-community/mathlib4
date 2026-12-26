@@ -58,6 +58,10 @@ instance autMulFiber (F : C ⥤ FintypeCat.{w}) (X : C) : MulAction (Aut X) (F.o
   one_smul a := by simp [smul_def]
   mul_smul g h a := by simp [smul_def]
 
+lemma autMulFiber_def
+    (F : C ⥤ FintypeCat.{w}) {X : C} (g : Aut X) (x : F.obj X) :
+    g • x = F.map g.asIso.hom x := rfl
+
 variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F]
 
 /-- For a connected object `X` of `C`, the quotient `X / Aut X` is terminal if and only if
