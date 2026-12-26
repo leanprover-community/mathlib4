@@ -322,7 +322,7 @@ theorem _root_.MeasurableSet.analyticSet {X : Type*} [t : TopologicalSpace X] [P
   /- For a short proof (avoiding measurable induction), one sees `s` as a closed set for a finer
     topology `t'`. It is analytic for this topology. As the identity from `t'` to `t` is continuous
     and the image of an analytic set is analytic, it follows that `s` is also analytic for `t`. -/
-  obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
+  obtain ⟨t', t't, t'_polish, s_closed, -⟩ :
       ∃ t' : TopologicalSpace X, t' ≤ t ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
   have A := @IsClosed.analyticSet X t' t'_polish s s_closed
@@ -824,7 +824,7 @@ theorem MeasurableSet.image_of_continuousOn_injOn [OpensMeasurableSpace Y]
     [tγ : TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     (hs : MeasurableSet s)
     (f_cont : ContinuousOn f s) (f_inj : InjOn f s) : MeasurableSet (f '' s) := by
-  obtain ⟨t', t't, t'_polish, s_closed, _⟩ :
+  obtain ⟨t', t't, t'_polish, s_closed, -⟩ :
       ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s :=
     hs.isClopenable
   exact
@@ -909,7 +909,7 @@ theorem MeasureTheory.isClopenable_iff_measurableSet
   refine ⟨fun hs => ?_, fun hs => hs.isClopenable⟩
   borelize X
   -- consider a finer topology `t'` in which `s` is open and closed.
-  obtain ⟨t', t't, t'_polish, _, s_open⟩ :
+  obtain ⟨t', t't, t'_polish, -, s_open⟩ :
     ∃ t' : TopologicalSpace X, t' ≤ tγ ∧ @PolishSpace X t' ∧ IsClosed[t'] s ∧ IsOpen[t'] s := hs
   rw [← borel_eq_borel_of_le t'_polish _ t't]
   · exact MeasurableSpace.measurableSet_generateFrom s_open
@@ -922,9 +922,9 @@ section LinearOrder
 variable {X Y : Type*} {t : Set X} {g : X → Y}
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [LinearOrder X] [OrderTopology X]
   [PolishSpace X]
-  [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [LinearOrder Y] [OrderTopology Y]
+  [TopologicalSpace Y] [MeasurableSpace Y] [LinearOrder Y] [OrderTopology Y]
 
-theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
+theorem MeasurableSet.image_of_monotoneOn_of_continuousOn [OpensMeasurableSpace Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) (h'g : ContinuousOn g t) :
     MeasurableSet (g '' t) := by
   /- We use that the image of a measurable set by a continuous injective map is measurable.
@@ -954,7 +954,7 @@ theorem MeasurableSet.image_of_monotoneOn_of_continuousOn
   · exact hu.mono (by simp [t']) |>.measurableSet
 
 /-- The image of a measurable set under a monotone map is measurable. -/
-theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
+theorem MeasurableSet.image_of_monotoneOn [OpensMeasurableSpace Y] [SecondCountableTopology Y]
     (ht : MeasurableSet t) (hg : MonotoneOn g t) : MeasurableSet (g '' t) := by
   /- Since there are only countably many discontinuity points, the result follows by reduction to
   the continuous case, which we have already proved. -/
@@ -973,6 +973,8 @@ theorem MeasurableSet.image_of_monotoneOn [SecondCountableTopology Y]
   intro x hx
   simp only [sdiff_sep_self, not_not, mem_ofPred_eq, t'] at hx
   exact hx.2.mono sdiff_subset
+
+variable [BorelSpace Y]
 
 /-- The image of a measurable set under an antitone map is measurable. -/
 theorem MeasurableSet.image_of_antitoneOn [SecondCountableTopology Y]
@@ -1111,7 +1113,7 @@ theorem MeasurableSet.isClopenable' {s : Set α} (hs : MeasurableSet s) :
 /-- A measurable subspace of a standard Borel space is standard Borel. -/
 theorem MeasurableSet.standardBorel {s : Set α} (hs : MeasurableSet s) :
     StandardBorelSpace s := by
-  obtain ⟨_, _, _, s_closed, _⟩ := hs.isClopenable'
+  obtain ⟨_, _, _, s_closed, -⟩ := hs.isClopenable'
   have := s_closed.polishSpace
   infer_instance
 

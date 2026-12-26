@@ -192,7 +192,7 @@ theorem fastFibAux_bit_true (n : ℕ) :
 theorem fastFibAux_eq (n : ℕ) : fastFibAux n = (fib n, fib (n + 1)) := by
   refine Nat.binaryRec ?_ ?_ n
   · simp [fastFibAux]
-  · rintro (_ | _) n' ih <;>
+  · rintro (- | -) n' ih <;>
       simp only [fastFibAux_bit_false, fastFibAux_bit_true, congr($(ih).fst),
         congr($(ih).snd), Prod.mk_inj] <;>
       simp [bit, fib_two_mul, fib_two_mul_add_one, fib_two_mul_add_two]
@@ -242,7 +242,7 @@ alias fib_dvd := isDvdSequence_fib
 theorem fib_succ_eq_sum_choose :
     ∀ n : ℕ, fib (n + 1) = ∑ p ∈ Finset.antidiagonal n, choose p.1 p.2 :=
   twoStepInduction rfl rfl fun n h1 h2 => by
-    rw [fib_add_two, h1, h2, Finset.Nat.antidiagonal_succ_succ', Finset.Nat.antidiagonal_succ']
+    rw [fib_add_two, h1, h2, Finset.Nat.antidiagonal_succ_succ, Finset.Nat.antidiagonal_succ']
     simp [choose_succ_succ, Finset.sum_add_distrib, add_left_comm]
 
 theorem fib_succ_eq_succ_sum (n : ℕ) : fib (n + 1) = (∑ k ∈ Finset.range n, fib k) + 1 := by

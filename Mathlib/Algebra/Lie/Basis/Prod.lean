@@ -76,7 +76,7 @@ lemma prodCartanEquiv_aux :
       ext; simp
     simp_rw [← LinearMap.disjoint_ker_iff_injOn, LinearMap.disjoint_ker, aux,
       mem_span_image_iff_linearCombination]
-    rintro ⟨_, y⟩ ⟨a, _⟩ rfl
+    rintro ⟨-, y⟩ ⟨a, _⟩ rfl
     specialize this y a
     simp [*]
   intro y f hf
@@ -244,7 +244,6 @@ lemma prod_lt_top [Nontrivial L₂] :
   `LieAlgebra.Basis.prodCartanEquiv` tells us it is equivalent to `H₁`. -/
   have := Fintype.ofFinite ι₁
   have := Fintype.ofFinite ι₂
-  have := b₁.isCartanSubalgebra
   have := b₂.isCartanSubalgebra
   have := (basisProd eι b₁ b₂ hA).isCartanSubalgebra
   rw [lt_top_iff_ne_top]

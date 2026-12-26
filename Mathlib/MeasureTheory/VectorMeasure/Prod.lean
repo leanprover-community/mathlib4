@@ -172,7 +172,6 @@ lemma prod_eq_of_forall_apply_prod {ρ : VectorMeasure (X × Y) G} (hρ : ∀ (s
     (μ.prod ν B).map Prod.swap = ν.prod μ B.flip := by
   by_cases h : HasProd μ ν B; swap
   · simp [prod_eq_zero_of_not_hasProd, h, hasProd_flip_iff]
-  have : HasProd ν μ B.flip := h.flip
   apply (prod_eq_of_forall_apply_prod (fun s t hs ht ↦ ?_)).symm
   rw [map_apply _ measurable_swap (hs.prod ht)]
   simp
