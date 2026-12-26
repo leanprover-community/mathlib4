@@ -264,6 +264,14 @@ lemma ne_zero_iff : ψ ≠ 0 ↔ ∃ x, ψ x ≠ 1 := DFunLike.ne_iff
 
 noncomputable instance : DecidableEq (AddChar A M) := Classical.decEq _
 
+/-- The additive character `n ↦ a ^ n` of `ℕ`. -/
+protected def pow (a : M) : AddChar ℕ M where
+  toFun n := a ^ n
+  map_zero_eq_one' := pow_zero a
+  map_add_eq_mul' := pow_add a
+
+@[simp] protected lemma pow_apply (a : M) (n : ℕ) : AddChar.pow a n = a ^ n := rfl
+
 end Basic
 
 section toCommMonoid
@@ -341,6 +349,18 @@ def doubleDualEmb : A →+ AddChar (AddChar A M) M where
   map_add' _ _ := by ext; simp [map_add_eq_mul]
 
 @[simp] lemma doubleDualEmb_apply (a : A) (ψ : AddChar A M) : doubleDualEmb a ψ = ψ a := rfl
+
+/-- A family of additive characters `χ i` of `A i` defines the additive character
+`x ↦ ∏ i, χ i (x i)` of `∀ i, A i`. -/
+protected def pi [Fintype ι] {A : ι → Type*} [∀ i, AddMonoid (A i)] (χ : ∀ i, AddChar (A i) M) :
+    AddChar (∀ i, A i) M where
+  toFun x := ∏ i, χ i (x i)
+  map_zero_eq_one' := by simp
+  map_add_eq_mul' := by simp [map_add_eq_mul, Finset.prod_mul_distrib]
+
+@[simp]
+lemma pi_apply [Fintype ι] {A : ι → Type*} [∀ i, AddMonoid (A i)] (χ : ∀ i, AddChar (A i) M)
+    (x : ∀ i, A i) : AddChar.pi χ x = ∏ i, χ i (x i) := rfl
 
 end toCommMonoid
 

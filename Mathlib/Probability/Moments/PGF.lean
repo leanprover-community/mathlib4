@@ -5,8 +5,7 @@ Authors: Moe Tabei
 -/
 module
 
-public import Mathlib.Algebra.Group.Nat.AddChar
-public import Mathlib.Algebra.Group.Pi.AddChar
+public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Probability.Moments.Basic
