@@ -8,9 +8,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Zero-one measures
 
@@ -34,7 +31,7 @@ lemma Measure.zero_one (μ : Measure α) [IsZeroOneMeasure μ] :
   intro s
   by_cases hs : MeasurableSet s
   · exact IsZeroOneMeasure.zero_one₀ hs
-  · obtain ⟨t, _, mt, ht⟩ := exists_measurable_superset μ s
+  · obtain ⟨t, -, mt, ht⟩ := exists_measurable_superset μ s
     rw [← ht]
     exact IsZeroOneMeasure.zero_one₀ mt
 
@@ -61,7 +58,6 @@ lemma measure_univ {s : Set α} (hμs : μ s = 1) : μ univ = 1 :=
 
 lemma measure_inter_eq_one {s t : Set α} (hs : MeasurableSet s) (ht : MeasurableSet t)
     (hμs : μ s = 1) (hμt : μ t = 1) : μ (s ∩ t) = 1 := by
-  have : μ (s ∩ t) ≤ μ s := measure_mono inter_subset_left
   have : μ (s ∩ t) ≤ μ t := measure_mono inter_subset_right
   rcases μ.zero_one s with (_ | hμs)
     <;> rcases μ.zero_one t with (_ | hμt)

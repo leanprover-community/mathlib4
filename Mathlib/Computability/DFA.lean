@@ -12,9 +12,6 @@ import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deterministic Finite Automata
 
@@ -93,7 +90,7 @@ theorem evalFrom_singleton (s : σ) (a : α) : M.evalFrom s [a] = M.step s a :=
 @[simp]
 theorem evalFrom_append_singleton (s : σ) (x : List α) (a : α) :
     M.evalFrom s (x ++ [a]) = M.step (M.evalFrom s x) a := by
-  simp only [evalFrom, List.foldl_append, List.foldl_cons, List.foldl_nil]
+  simp [evalFrom]
 
 /-- `M.eval x` evaluates `M` with input `x` starting from the state `M.start`. -/
 def eval : List α → σ :=
@@ -170,7 +167,7 @@ theorem pumping_lemma [Fintype σ] {x : List α} (hx : x ∈ M.accepts)
     ∃ a b c,
       x = a ++ b ++ c ∧
         a.length + b.length ≤ Fintype.card σ ∧ b ≠ [] ∧ {a} * {b}∗ * {c} ≤ M.accepts := by
-  obtain ⟨_, a, b, c, hx, hlen, hnil, rfl, hb, hc⟩ := M.evalFrom_split (s := M.start) hlen rfl
+  obtain ⟨-, a, b, c, hx, hlen, hnil, rfl, hb, hc⟩ := M.evalFrom_split (s := M.start) hlen rfl
   use a, b, c, hx, hlen, hnil
   intro y hy
   rw [Language.mem_mul] at hy

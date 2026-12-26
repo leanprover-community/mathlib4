@@ -9,9 +9,6 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonal projections in finite-dimensional spaces
 
@@ -234,10 +231,10 @@ theorem LinearIsometryEquiv.reflections_generate [FiniteDimensional ℝ F] :
     Subgroup.closure (Set.range fun v : F => reflection (ℝ ∙ v)ᗮ) = ⊤ := by
   rw [Subgroup.eq_top_iff']
   intro φ
-  rcases φ.reflections_generate_dim with ⟨l, _, rfl⟩
+  rcases φ.reflections_generate_dim with ⟨l, -, rfl⟩
   apply (Subgroup.closure _).list_prod_mem
   intro x hx
-  rcases List.mem_map.mp hx with ⟨a, _, hax⟩
+  rcases List.mem_map.mp hx with ⟨a, -, hax⟩
   exact Subgroup.subset_closure ⟨a, hax⟩
 
 section OrthogonalFamily
@@ -318,9 +315,8 @@ noncomputable abbrev OrthogonalFamily.decomposition
   left_inv x := by
     dsimp only
     let := fun i => Classical.decEq (V i)
-    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply]
-    -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
-    erw [DFinsupp.sumAddHom_apply]; rw [DFinsupp.sum_eq_sum_fintype]
+    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply,
+      DFinsupp.sumAddHom_apply, DFinsupp.sum_eq_sum_fintype]
     · simp_rw [Equiv.apply_symm_apply, AddSubmonoidClass.coe_subtype]
       exact hV.sum_projection_of_mem_iSup _ ((h.ge :) Submodule.mem_top)
     · intro i

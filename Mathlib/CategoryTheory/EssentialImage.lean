@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Order.BooleanAlgebra.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Essential image of a functor
 
@@ -233,7 +230,7 @@ lemma ObjectProperty.map_top (F : C ⥤ D) :
     (⊤ : ObjectProperty C).map F = F.essImage := by
   ext Y
   refine ⟨?_, ?_⟩
-  · rintro ⟨X, _, ⟨e⟩⟩
+  · rintro ⟨X, -, ⟨e⟩⟩
     exact ⟨X, ⟨e⟩⟩
   · rintro ⟨X, ⟨e⟩⟩
     exact ⟨X, by simp, ⟨e⟩⟩

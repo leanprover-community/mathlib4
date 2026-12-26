@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Basis.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dimension of modules and vector spaces
 
@@ -138,7 +135,7 @@ theorem le_rank_iff_exists_finset {n : ℕ} :
     n ≤ Module.rank R M ↔ ∃ s : Finset M, s.card = n ∧ LinearIndepOn R id (s : Set M) where
   mp le := by
     contrapose! le
-    obtain _ | n := n; · simp at le
+    obtain - | n := n; · simp at le
     rw [Module.rank, Nat.cast_add_one, lt_natCast_add_one_iff, ciSup_le_iff bddAbove_of_small]
     intro s
     contrapose! le
@@ -325,7 +322,7 @@ theorem lift_rank_le_of_surjective_injective
   refine _root_.lift_rank_le_of_surjective_injective i j hi hj fun r _ ↦ ?_
   have := congr($hc r)
   simp only [RingHom.coe_comp, comp_apply] at this
-  simp only [smul_def, AddMonoidHom.coe_ofClass, map_mul, this]
+  simp [smul_def, this]
 
 /-- If `S / R` and `S' / R'` are algebras, `i : R ≃+* R'` and `j : S ≃+* S'` are
 ring isomorphisms, such that `R → R' → S'` and `R → S → S'` commute,
@@ -335,8 +332,9 @@ theorem lift_rank_eq_of_equiv_equiv (i : R ≃+* R') (j : S ≃+* S')
     lift.{v'} (Module.rank R S) = lift.{v} (Module.rank R' S') := by
   refine _root_.lift_rank_eq_of_equiv_equiv i j i.bijective fun r _ ↦ ?_
   have := congr($hc r)
-  simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, comp_apply] at this
-  simp only [smul_def, RingEquiv.coe_toAddEquiv, map_mul, this]
+  simp only [RingEquiv.toRingHom_eq_ofClass, RingHom.coe_comp, RingHom.coe_ofClass, comp_apply]
+    at this
+  simp [smul_def, this]
 
 variable {S' : Type v} [Semiring S'] [Algebra R' S']
 

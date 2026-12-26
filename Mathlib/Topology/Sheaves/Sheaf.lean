@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sheaves.Presheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves
 
@@ -160,6 +157,6 @@ lemma Presheaf.IsSheaf.section_ext {X : TopCat.{u}}
   choose V hV hxV H using fun x : U.unop ↦ hst x.val x.property
   refine (this.isSheafFor (.ofArrows V fun x ↦ homOfLE (hV x)) ?_).isSeparatedFor.ext ?_
   · exact fun x hx ↦ ⟨V ⟨x, hx⟩, homOfLE (hV _), Sieve.ofArrows_mk _ _ _, hxV _⟩
-  · rintro _ _ ⟨x⟩; exact H x
+  · rintro - - ⟨x⟩; exact H x
 
 end TopCat

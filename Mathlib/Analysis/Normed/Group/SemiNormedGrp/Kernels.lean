@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Group.SemiNormedGrp
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kernels and cokernels in SemiNormedGrp₁ and SemiNormedGrp
 
@@ -56,7 +53,7 @@ def cokernelLift {X Y : SemiNormedGrp₁.{u}} (f : X ⟶ Y) (s : CokernelCofork 
   fconstructor
   -- The lift itself:
   · apply NormedAddGroupHom.lift _ s.π.hom'
-    rintro _ ⟨b, rfl⟩
+    rintro - ⟨b, rfl⟩
     change (f ≫ s.π) b = 0
     simp
   -- The lift has norm at most one:
@@ -71,7 +68,7 @@ instance : HasCokernels SemiNormedGrp₁.{u} where
             (fun s => by
               ext
               apply NormedAddGroupHom.lift_mk f.hom'.range
-              rintro _ ⟨b, rfl⟩
+              rintro - ⟨b, rfl⟩
               change (f ≫ s.π) b = 0
               simp)
             fun _ _ w =>
@@ -110,7 +107,7 @@ instance hasLimit_parallelPair {V W : SemiNormedGrp.{u}} (f g : V ⟶ W) :
         isLimit :=
           have := fun (c : Fork f g) =>
             show NormedAddGroupHom.compHom (f - g).hom c.ι.hom = 0 by
-              rw [hom_sub, map_sub, AddMonoidHom.sub_apply, sub_eq_zero]
+              rw [hom_sub, map_sub, sub_apply, sub_eq_zero]
               congrm $(c.condition).hom
           Fork.IsLimit.mk _
             (fun c => ofHom <|
@@ -217,7 +214,7 @@ theorem explicitCokernelDesc_unique {X Y Z : SemiNormedGrp.{u}} {f : X ⟶ Y} {g
     (w : f ≫ g = 0) (e : explicitCokernel f ⟶ Z) (he : explicitCokernelπ f ≫ e = g) :
     e = explicitCokernelDesc w := by
   apply (isColimitCokernelCocone f).uniq (Cofork.ofπ g (by simp [w]))
-  rintro (_ | _)
+  rintro (- | -)
   · convert! w.symm
     simp
   · exact he

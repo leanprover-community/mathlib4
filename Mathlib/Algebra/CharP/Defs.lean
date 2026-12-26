@@ -12,9 +12,6 @@ import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.Nat.Find
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic of semirings
 
@@ -415,7 +412,7 @@ variable [NonAssocSemiring R]
 noncomputable def ringExpChar : ℕ := max (ringChar R) 1
 
 lemma ringExpChar.eq (q : ℕ) [h : ExpChar R q] : ringExpChar R = q := by
-  rcases h with _ | h
+  rcases h with - | h
   · have := CharP.ofCharZero R
     rw [ringExpChar, ringChar.eq R 0]; rfl
   rw [ringExpChar, ringChar.eq R q]

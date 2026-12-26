@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.LocalProperties.Submodule
 
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Being projective is a local property
 
@@ -140,7 +137,7 @@ theorem Module.projective_of_localization_maximal (H : ∀ (I : Ideal R) (_ : I.
   let f : N →ₗ[R] M := Finsupp.linearCombination R (Subtype.val : s → M)
   have hf : Function.Surjective f := by
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination, Subtype.range_coe_subtype]
-    convert hs
+    exact hs
   have (I : Ideal R) (hI : I.IsMaximal) :=
     letI := H I hI
     Module.projective_lifting_property (LocalizedModule.map I.primeCompl f) LinearMap.id
@@ -174,7 +171,7 @@ theorem Module.projective_of_localization_maximal'
   intro P hP
   set e := (IsLocalization.algEquiv P.primeCompl (Rₚ P) (Localization.AtPrime P)).toRingEquiv
   refine Module.Projective.of_equiv (M := Mₚ P) (R := Rₚ P)
-    (σ := e)
+    (σ := e.toRingHom)
     { __ := IsLocalizedModule.linearEquiv P.primeCompl (f P)
         (LocalizedModule.mkLinearMap P.primeCompl M)
       map_smul' := ?_ }

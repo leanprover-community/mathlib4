@@ -13,9 +13,6 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.RingTheory.SimpleRing.Matrix
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Determinant of families of vectors
 
@@ -278,7 +275,7 @@ theorem det_zero [Module.Free A M] :
   simp only [← zero_smul A (1 : M →ₗ[A] M), det_smul, mul_one, map_one]
 
 theorem det_eq_one_of_not_module_finite (h : ¬Module.Finite R M) (f : M →ₗ[R] M) : f.det = 1 := by
-  rw [LinearMap.det, dite_eq_right, MonoidHom.one_apply]
+  rw [LinearMap.det, dite_eq_right, one_apply]
   exact fun ⟨_, ⟨b⟩⟩ ↦ h (Module.Finite.of_basis b)
 
 @[nontriviality]
@@ -316,7 +313,7 @@ theorem det_conj {N : Type*} [AddCommGroup N] [Module A N] (f : M →ₗ[A] M) (
         contrapose H
         rcases H with ⟨s, ⟨b⟩⟩
         exact ⟨_, ⟨(b.map e.symm).reindexFinsetRange⟩⟩
-      simp only [coe_det, H, H', MonoidHom.one_apply, dite_eq_right, not_false_eq_true]
+      simp [coe_det, H, H']
 
 /-- If a linear map is invertible, so is its determinant. -/
 theorem isUnit_det {A : Type*} [CommRing A] [Module A M] (f : M →ₗ[A] M) (hf : IsUnit f) :
@@ -360,7 +357,7 @@ theorem det_eq_zero_iff_ker_ne_bot [IsDomain R] [Free R M] [Module.Finite R M] {
   · let b := Module.finBasis R M
     obtain ⟨v, ⟨_, hv_ne_zero⟩⟩ := (ker f).ne_bot_iff.mp h
     rw [← det_toMatrix b, ← Matrix.exists_mulVec_eq_zero_iff]
-    refine ⟨fun i => b.repr v i, by simpa, by simpa [toMatrix_mulVec_repr]⟩
+    exact ⟨fun i => b.repr v i, by simpa, by simpa [toMatrix_mulVec_repr]⟩
 
 /-- If the determinant of a map vanishes, then the map is not onto. -/
 theorem range_lt_top_of_det_eq_zero [IsDomain R] [Free R M] {f : M →ₗ[R] M}
@@ -798,8 +795,6 @@ theorem _root_.LinearMap.det_dualMap
     [Module.Free R M] [Module.Finite R M] (f : M →ₗ[R] M) :
     f.dualMap.det = f.det := by
   set b := Module.Free.chooseBasis R M
-  have : Fintype (Module.Free.ChooseBasisIndex R M) :=
-    Module.Free.ChooseBasisIndex.fintype R M
   rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix b.dualBasis]
   simp [LinearMap.dualMap_def, LinearMap.toMatrix_transpose]
 

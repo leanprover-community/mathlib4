@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measure spaces
 
@@ -317,7 +314,7 @@ lemma measure_inter_conull (ht : μ tᶜ = 0) : μ (s ∩ t) = μ s := by
 @[simp]
 theorem union_ae_eq_left_iff_ae_subset : s ∪ t =ᵐ[μ] s ↔ t ≤ᵐ[μ] s := by
   rw [ae_subset]
-  refine
+  exact
     ⟨fun h => by simpa only [union_sdiff_left] using (ae_eq_set.mp h).1, fun h =>
       eventuallySubset_antisymm_iff.mpr
         ⟨by rwa [ae_subset, union_sdiff_left],

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for finite measures
 
@@ -24,7 +21,7 @@ We introduce the following typeclasses for measures:
 open scoped NNReal Topology
 open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
 
-variable {α β δ ι : Type*}
+variable {α β X ι : Type*}
 
 namespace MeasureTheory
 
@@ -202,14 +199,14 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
     apply subset_antisymm _ (empty_subset _)
     intro x hx
     simp only [mem_iInter, mem_iUnion, exists_prop] at hx
-    obtain ⟨j, _, x_in_Es_j⟩ := hx 0
+    obtain ⟨j, -, x_in_Es_j⟩ := hx 0
     obtain ⟨k, k_gt_j, x_in_Es_k⟩ := hx (j + 1)
     have oops := (Es_disj (Nat.ne_of_lt k_gt_j)).ne_of_mem x_in_Es_j x_in_Es_k
     contradiction
   have key := tendsto_measure_iInter_atTop (μ := μ) (fun n ↦ by measurability)
     decr ⟨0, measure_ne_top _ _⟩
   simp only [nothing, measure_empty] at key
-  convert key
+  exact key
 
 open scoped symmDiff
 
@@ -278,7 +275,7 @@ theorem FiniteAtFilter.exists_mem_basis {f : Filter α} (hμ : FiniteAtFilter μ
   (hf.exists_iff fun {_s _t} hst ht => (measure_mono hst).trans_lt ht).1 hμ
 
 theorem finiteAtBot {m0 : MeasurableSpace α} (μ : Measure α) : μ.FiniteAtFilter ⊥ :=
-  ⟨∅, mem_bot, by simp only [measure_empty, zero_lt_top]⟩
+  ⟨∅, mem_bot, by simp⟩
 
 /-- `μ` has finite spanning sets in `C` if there is a countable sequence of sets in `C` that have
   finite measures. This structure is a type, which is useful if we want to record extra properties
@@ -414,7 +411,7 @@ theorem exists_pos_measure_of_cover [Countable ι] {U : ι → Set α} (hU : ⋃
   rw [← measure_univ_eq_zero, ← hU]
   exact measure_iUnion_null fun i => nonpos_iff_eq_zero.1 (H i)
 
-theorem exists_pos_preimage_ball [PseudoMetricSpace δ] (f : α → δ) (x : δ) (hμ : μ ≠ 0) :
+theorem exists_pos_preimage_ball [PseudoMetricSpace X] (f : α → X) (x : X) (hμ : μ ≠ 0) :
     ∃ n : ℕ, 0 < μ (f ⁻¹' Metric.ball x n) :=
   exists_pos_measure_of_cover (by rw [← preimage_iUnion, Metric.iUnion_ball_nat, preimage_univ]) hμ
 
@@ -538,7 +535,7 @@ theorem exists_open_superset_measure_lt_top' (h : IsCompact s)
   · rintro s t hst ⟨U, htU, hUo, hU⟩
     exact ⟨U, hst.trans htU, hUo, hU⟩
   · rintro s t ⟨U, hsU, hUo, hU⟩ ⟨V, htV, hVo, hV⟩
-    refine
+    exact
       ⟨U ∪ V, union_subset_union hsU htV, hUo.union hVo,
         (measure_union_le _ _).trans_lt <| ENNReal.add_lt_top.2 ⟨hU, hV⟩⟩
   · intro x hx
@@ -630,7 +627,7 @@ alias MeasureTheory.Measure.finiteSpanningSetsInOpen' :=
 section MeasureIxx
 
 variable [Preorder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
-  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+  {μ : Measure α} [IsFiniteMeasureOnCompacts μ] {a b : α}
 
 @[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Icc_lt_top : μ (Icc a b) < ∞ :=

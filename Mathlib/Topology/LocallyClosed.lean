@@ -9,9 +9,6 @@ public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Tactic.TFAE
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally closed sets
 
@@ -309,7 +306,7 @@ lemma IsLocallyClosed.inter (hs : IsLocallyClosed s) (ht : IsLocallyClosed t) :
     IsLocallyClosed (s ∩ t) := by
   obtain ⟨U₁, Z₁, hU₁, hZ₁, rfl⟩ := hs
   obtain ⟨U₂, Z₂, hU₂, hZ₂, rfl⟩ := ht
-  refine ⟨_, _, hU₁.inter hU₂, hZ₁.inter hZ₂, inter_inter_inter_comm U₁ Z₁ U₂ Z₂⟩
+  exact ⟨_, _, hU₁.inter hU₂, hZ₁.inter hZ₂, inter_inter_inter_comm U₁ Z₁ U₂ Z₂⟩
 
 lemma IsLocallyClosed.preimage {s : Set Y} (hs : IsLocallyClosed s)
     {f : X → Y} (hf : Continuous f) :
@@ -322,9 +319,9 @@ lemma Topology.IsInducing.isLocallyClosed_iff {s : Set X}
     IsLocallyClosed s ↔ ∃ s' : Set Y, IsLocallyClosed s' ∧ f ⁻¹' s' = s := by
   simp_rw [IsLocallyClosed, hf.isOpen_iff, hf.isClosed_iff]
   constructor
-  · rintro ⟨_, _, ⟨U, hU, rfl⟩, ⟨Z, hZ, rfl⟩, rfl⟩
+  · rintro ⟨-, -, ⟨U, hU, rfl⟩, ⟨Z, hZ, rfl⟩, rfl⟩
     exact ⟨_, ⟨U, Z, hU, hZ, rfl⟩, rfl⟩
-  · rintro ⟨_, ⟨U, Z, hU, hZ, rfl⟩, rfl⟩
+  · rintro ⟨-, ⟨U, Z, hU, hZ, rfl⟩, rfl⟩
     exact ⟨_, _, ⟨U, hU, rfl⟩, ⟨Z, hZ, rfl⟩, rfl⟩
 
 lemma Topology.IsEmbedding.isLocallyClosed_iff {s : Set X}

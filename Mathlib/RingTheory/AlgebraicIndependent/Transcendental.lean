@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Algebraic.MvPolynomial
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic Independence
 
@@ -164,7 +161,7 @@ theorem algebraicIndependent_of_finite' (s : Set A)
       ∀ a ∈ s, a ∉ t → Transcendental (adjoin R t) a) :
     AlgebraicIndependent R ((↑) : s → A) :=
   algebraicIndependent_of_finite_type' hinj fun t hfin h i hi ↦ H _
-    (by rintro _ ⟨x, _, rfl⟩; exact x.property) (hfin.image _) h.image _ i.property
+    (by rintro - ⟨x, -, rfl⟩; exact x.property) (hfin.image _) h.image _ i.property
     (mt Subtype.val_injective.mem_set_image.mp hi)
 
 namespace AlgebraicIndependent

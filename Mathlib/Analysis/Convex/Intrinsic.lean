@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intrinsic frontier and interior
 
@@ -396,7 +393,7 @@ theorem intrinsicClosure_eq_closure : intrinsicClosure 𝕜 s = closure s := by
   · rintro ⟨x, h, rfl⟩ t ht hx
     obtain ⟨z, hz₁, hz₂⟩ := h _ (continuous_induced_dom.isOpen_preimage t ht) hx
     exact ⟨z, hz₁, hz₂⟩
-  · rintro _ ⟨t, ht, rfl⟩ hx
+  · rintro - ⟨t, ht, rfl⟩ hx
     obtain ⟨y, hyt, hys⟩ := h _ ht hx
     exact ⟨⟨_, subset_affineSpan 𝕜 s hys⟩, hyt, hys⟩
   · by_contra hc
@@ -461,8 +458,8 @@ theorem Convex.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicIn
 
 end IntrinsicClosure
 
-private theorem aux {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] (φ : α ≃ₜ β)
-    (s : Set β) : (interior s).Nonempty ↔ (interior (φ ⁻¹' s)).Nonempty := by
+private theorem aux {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (φ : X ≃ₜ Y)
+    (s : Set Y) : (interior s).Nonempty ↔ (interior (φ ⁻¹' s)).Nonempty := by
   rw [← φ.image_symm, ← φ.symm.image_interior, image_nonempty]
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {s : Set V}

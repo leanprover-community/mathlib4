@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Quiver.Prefunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pushing a quiver structure along a map
 
@@ -85,7 +82,7 @@ theorem lift_unique (Φ : Push σ ⥤q W') (Φ₀ : Φ.obj = τ) (Φcomp : (of �
   · intro X
     simp only
     rw [Φ₀]
-  · rintro _ _ ⟨⟩
+  · rintro - - ⟨⟩
     subst_vars
     simp only [Prefunctor.comp_map]
     rfl

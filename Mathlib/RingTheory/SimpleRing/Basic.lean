@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.SimpleRing.Defs
 
 import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Basic Properties of Simple rings
 
 A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
@@ -34,7 +31,7 @@ namespace IsSimpleRing
 variable {R}
 
 instance [IsSimpleRing R] : Nontrivial R := by
-  obtain ⟨x, _, hx⟩ := exists_mem_notMem_of_lt (bot_lt_top : (⊥ : TwoSidedIdeal R) < ⊤)
+  obtain ⟨x, -, hx⟩ := exists_mem_notMem_of_lt (bot_lt_top : (⊥ : TwoSidedIdeal R) < ⊤)
   use x, 0, hx
 
 attribute [instance 200] IsSimpleRing.instNontrivial

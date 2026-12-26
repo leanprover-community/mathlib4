@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Equivalence of manifold differentiability with the basic definition for functions between
 vector spaces
 
@@ -662,7 +659,7 @@ end Manifold
 
 lemma mvfderivWithin_zero_of_not_mdifferentiableWithinAt {f : M → F} (hf : ¬MDiffAt[s] f x) :
     d[s] f x = 0 := by
-  convert! mfderivWithin_zero_of_not_mdifferentiableWithinAt hf
+  exact mfderivWithin_zero_of_not_mdifferentiableWithinAt hf
 
 lemma mvfderiv_zero_of_not_mdifferentiableAt {f : M → F} (hf : ¬MDiffAt f x) :
     d% f x = 0 := by
@@ -774,11 +771,11 @@ lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
 protected theorem MDifferentiableWithinAt.mvfderivWithin {f : M → E'} (h : MDiffAt[s] f x) :
     d[s] f x = fderivWithin 𝕜 (writtenInExtChartAt I 𝓘(𝕜, E') x f)
       ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  convert! h.mfderivWithin
+  exact h.mfderivWithin
 
 protected theorem MDifferentiableAt.mvfderiv {f : M → E'} (h : MDiffAt f x) :
     d% f x = fderivWithin 𝕜 (writtenInExtChartAt I 𝓘(𝕜, E') x f) (range I) (extChartAt I x x) := by
-  convert! h.mfderiv
+  exact h.mfderiv
 
 section
 

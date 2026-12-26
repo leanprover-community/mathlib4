@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.ClopenNhdofOne
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A profinite group is the projective limit of finite groups
 
@@ -83,7 +80,7 @@ lemma toLimitFun_continuous (P : ProfiniteGrp.{u}) : Continuous (toLimitFun P) :
   convert IsOpen.leftCoset H.toOpenSubgroup.isOpen' (Quotient.out i)
   ext x
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
-  nth_rw 1 [← QuotientGroup.out_eq' i, eq_comm, QuotientGroup.eq]
+  nth_rw 1 [← QuotientGroup.out_eq i, eq_comm, QuotientGroup.eq]
   exact Iff.symm (Set.mem_smul_set_iff_inv_smul_mem)
 
 /-- The morphism in the category of `ProfiniteGrp` from a profinite group `P` to

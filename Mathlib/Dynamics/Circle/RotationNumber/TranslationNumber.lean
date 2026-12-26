@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.SemiconjSup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Translation number of a monotone real map that commutes with `x ↦ x + 1`
 
@@ -69,8 +66,7 @@ We prove the following properties of `CircleDeg1Lift.translationNumber`.
   two actions of a group `G` on the circle by degree 1 maps (formally, `f₁` and `f₂` are two
   homomorphisms from `G →* CircleDeg1Lift`). If the translation numbers of `f₁ g` and `f₂ g` are
   equal to each other for all `g : G`, then these two actions are semiconjugate by some
-  `F : CircleDeg1Lift`. This is a version of Proposition 5.4 from
-  {cite "ghys87:groupes"}[Étienne Ghys, Groupes d'homéomorphismes du cercle et cohomologie bornée].
+  `F : CircleDeg1Lift`. This is a version of Proposition 5.4 from {cite "ghys1987"}[Ghys 1987].
 
 ## Notation
 
@@ -92,7 +88,7 @@ preserving circle homeomorphisms for two reasons:
 
 ## References
 
-* {cite "ghys87:groupes"}[É. Ghys, _Groupes d'homéomorphismes du cercle et cohomologie bornée_]
+* {cite "ghys1987"}[É. Ghys, _Groupes d'homéomorphismes du cercle et cohomologie bornée_]
 
 ## TODO
 
@@ -671,7 +667,7 @@ theorem tendsto_translation_number₀' :
         ((tendsto_const_div_atTop_nhds_zero_nat 1).comp (tendsto_add_atTop_nat 1))
   dsimp
   have : (0 : ℝ) < n + 1 := n.cast_add_one_pos
-  rw [Real.dist_eq, div_sub' (ne_of_gt this), abs_div, ← Real.dist_eq, abs_of_pos this,
+  rw [Real.dist_eq, div_sub (ne_of_gt this), abs_div, ← Real.dist_eq, abs_of_pos this,
     Nat.cast_add_one, div_le_div_iff_of_pos_right this, ← Nat.cast_add_one]
   apply dist_pow_map_zero_mul_translationNumber_le
 
@@ -825,8 +821,7 @@ orientation-preserving circle homeomorphisms. Suppose that for each `g : G` the 
 `f₁ g` and `f₂ g` have equal rotation numbers. Then there exists `F : CircleDeg1Lift` such that
 `F * f₁ g = f₂ g * F` for all `g : G`.
 
-This is a version of Proposition 5.4 from {cite "ghys87:groupes"}[Étienne Ghys, Groupes
-d'homéomorphismes du cercle et cohomologie bornée]. -/
+This is a version of Proposition 5.4 from {cite "ghys1987"}[Ghys 1987]. -/
 theorem semiconj_of_group_action_of_forall_translationNumber_eq {G : Type*} [Group G]
     (f₁ f₂ : G →* CircleDeg1Lift) (h : ∀ g, τ (f₁ g) = τ (f₂ g)) :
     ∃ F : CircleDeg1Lift, ∀ g, Semiconj F (f₁ g) (f₂ g) := by
@@ -834,7 +829,7 @@ theorem semiconj_of_group_action_of_forall_translationNumber_eq {G : Type*} [Gro
   -- the set `{f₂ g⁻¹ (f₁ g x) | g : G}` is bounded above.
   have : ∀ x, BddAbove (range fun g => f₂ g⁻¹ (f₁ g x)) := by
     refine fun x => ⟨x + 2, ?_⟩
-    rintro _ ⟨g, rfl⟩
+    rintro - ⟨g, rfl⟩
     have : τ (f₂ g⁻¹) = -τ (f₂ g) := by
       rw [← MonoidHom.coe_toHomUnits, map_inv, translationNumber_units_inv,
         MonoidHom.coe_toHomUnits]

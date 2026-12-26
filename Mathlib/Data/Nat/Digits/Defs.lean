@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Ring
 
 import all Init.Data.Repr  -- for exposing `toDigitsCore`
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Digits of a natural number
 
@@ -84,7 +81,7 @@ def digits : ℕ → ℕ → List ℕ
 
 @[simp]
 theorem digits_zero (b : ℕ) : digits b 0 = [] := by
-  rcases b with (_ | ⟨_ | ⟨_⟩⟩) <;> simp [digits, digitsAux0, digitsAux1]
+  rcases b with (- | ⟨- | ⟨-⟩⟩) <;> simp [digits, digitsAux0, digitsAux1]
 
 theorem digits_zero_zero : digits 0 0 = [] :=
   rfl
@@ -114,11 +111,13 @@ lemma digits_of_two_le_of_pos {b : ℕ} (hb : 2 ≤ b) (hn : 0 < n) :
     Nat.digits b n = n % b :: Nat.digits b (n / b) := by
   rw [Nat.eq_add_of_sub_eq hb rfl, Nat.eq_add_of_sub_eq hn rfl, Nat.digits_add_two_add_one]
 
-theorem digits_def' :
+theorem digits_def :
     ∀ {b : ℕ} (_ : 1 < b) {n : ℕ} (_ : 0 < n), digits b n = (n % b) :: digits b (n / b)
   | 0, h => absurd h (by decide)
   | 1, h => absurd h (by decide)
   | b + 2, _ => digitsAux_def _ (by simp) _
+
+@[deprecated (since := "2026-11-23")] alias digits_def' := Nat.digits_def
 
 @[simp]
 theorem digits_of_lt (b x : ℕ) (hx : x ≠ 0) (hxb : x < b) : digits b x = [x] := by
@@ -229,7 +228,7 @@ theorem digits_ofDigits (b : ℕ) (h : 1 < b) (L : List ℕ) (w₁ : ∀ l ∈ L
         exact List.mem_cons_of_mem _ m
       · intro h
         rw [List.getLast_cons h] at w₂
-        convert w₂
+        exact w₂
     · exact w₁ d List.mem_cons_self
     · by_cases h' : L = []
       · rcases h' with rfl
@@ -286,7 +285,7 @@ theorem digits_ne_nil_iff_ne_zero {b n : ℕ} : digits b n ≠ [] ↔ n ≠ 0 :=
 
 theorem digits_eq_cons_digits_div {b n : ℕ} (h : 1 < b) (w : n ≠ 0) :
     digits b n = (n % b) :: digits b (n / b) :=
-  digits_def' h (Nat.pos_of_ne_zero w)
+  digits_def h (Nat.pos_of_ne_zero w)
 
 theorem digits_getLast {b : ℕ} (m : ℕ) (h : 1 < b) (p q) :
     (digits b m).getLast p = (digits b (m / b)).getLast q := by
@@ -362,7 +361,7 @@ theorem digits_lt_base' {b m : ℕ} : ∀ {d}, d ∈ digits (b + 2) m → d < b 
 
 /-- The digits in the base b expansion of n are all less than b, if b ≥ 2 -/
 theorem digits_lt_base {b m d : ℕ} (hb : 1 < b) (hd : d ∈ digits b m) : d < b := by
-  rcases b with (_ | _ | b) <;> simp_all [@digits_lt_base' _ m d]
+  rcases b with (- | - | b) <;> simp_all [@digits_lt_base' _ m d]
 
 /-- an n-digit number in base b + 2 is less than (b + 2)^n -/
 theorem ofDigits_lt_base_pow_length' {b : ℕ} {l : List ℕ} (hl : ∀ x ∈ l, x < b + 2) :
@@ -380,7 +379,7 @@ theorem ofDigits_lt_base_pow_length' {b : ℕ} {l : List ℕ} (hl : ∀ x ∈ l,
 /-- an n-digit number in base b is less than b^n if b > 1 -/
 theorem ofDigits_lt_base_pow_length {b : ℕ} {l : List ℕ} (hb : 1 < b) (hl : ∀ x ∈ l, x < b) :
     ofDigits b l < b ^ l.length := by
-  rcases b with (_ | _ | b) <;> simp_all [ofDigits_lt_base_pow_length']
+  rcases b with (- | - | b) <;> simp_all [ofDigits_lt_base_pow_length']
 
 /-- Any number m is less than (b+2)^(number of digits in the base b + 2 representation of m) -/
 theorem lt_base_pow_length_digits' {b m : ℕ} : m < (b + 2) ^ (digits (b + 2) m).length := by
@@ -389,11 +388,11 @@ theorem lt_base_pow_length_digits' {b m : ℕ} : m < (b + 2) ^ (digits (b + 2) m
 
 /-- Any number m is less than b^(number of digits in the base b representation of m) -/
 theorem lt_base_pow_length_digits {b m : ℕ} (hb : 1 < b) : m < b ^ (digits b m).length := by
-  rcases b with (_ | _ | b) <;> simp_all [lt_base_pow_length_digits']
+  rcases b with (- | - | b) <;> simp_all [lt_base_pow_length_digits']
 
 theorem digits_base_mul {b m : ℕ} (hb : 1 < b) (hm : 0 < m) :
     b.digits (b * m) = 0 :: b.digits m := by
-  rw [digits_def' hb (by positivity)]
+  rw [digits_def hb (by positivity)]
   simp [mul_div_right m (by positivity)]
 
 theorem digits_base_pow_mul {b k m : ℕ} (hb : 1 < b) (hm : 0 < m) :

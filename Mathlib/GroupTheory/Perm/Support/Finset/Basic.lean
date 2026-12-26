@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.GroupTheory.Perm.Support.Disjoint
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The support of a permutation as a `Finset`
 
@@ -293,7 +290,7 @@ theorem supportFinset_swap_mul_swap {x y z : α} (h : List.Nodup [x, y, z]) :
     simp [-Finset.union_singleton]
   · intro
     simp only [mem_insert, mem_singleton]
-    rintro (rfl | rfl | rfl | _) <;>
+    rintro (rfl | rfl | rfl | -) <;>
       simp [swap_apply_of_ne_of_ne, h.left.left, h.left.left.symm, h.left.right.symm,
         h.left.right.left.symm, h.right.left.symm]
 
@@ -396,7 +393,7 @@ theorem supportFinset_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
     grind [asEmbedding_apply]
   · rw [extendDomain_apply_not_subtype _ _ pb]
     simp only [not_exists, false_iff, not_and, not_true]
-    rintro a _ rfl
+    rintro a - rfl
     exact pb (Subtype.prop _)
 
 @[deprecated (since := "2026-11-16")] alias support_extend_domain := supportFinset_extend_domain

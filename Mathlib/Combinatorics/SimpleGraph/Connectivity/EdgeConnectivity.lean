@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge Connectivity
 
@@ -59,6 +56,11 @@ lemma isEdgeReachable_comm : G.IsEdgeReachable k u v ↔ G.IsEdgeReachable k v u
 lemma IsEdgeReachable.trans (h1 : G.IsEdgeReachable k u v) (h2 : G.IsEdgeReachable k v w) :
     G.IsEdgeReachable k u w := fun _ hk ↦ (h1 hk).trans (h2 hk)
 
+instance : IsEquiv V (G.IsEdgeReachable k) where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
+
 @[gcongr]
 lemma IsEdgeReachable.mono (hGH : G ≤ H) (h : G.IsEdgeReachable k u v) : H.IsEdgeReachable k u v :=
   fun _ hk ↦ h hk |>.mono <| deleteEdges_mono hGH
@@ -103,7 +105,7 @@ lemma IsEdgeReachable.le_degree [Fintype (G.neighborSet u)] (h : G.IsEdgeReachab
   classical
   by_contra! hh
   rw [← card_incidenceSet_eq_degree, Set.coe_fintypeCard] at hh
-  obtain ⟨w, _⟩ := h hh |>.exists_isPath
+  obtain ⟨w, -⟩ := h hh |>.exists_isPath
   simpa using w.adj_snd <| mt Walk.Nil.eq huv
 
 lemma IsEdgeConnected.le_degree [Fintype (G.neighborSet u)] [Nontrivial V]

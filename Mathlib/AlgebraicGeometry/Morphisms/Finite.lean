@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.RingHom.Finite
 import Mathlib.Algebra.Category.Ring.Epi
 import Mathlib.RingTheory.Finiteness.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite morphisms of schemes
 
@@ -42,57 +39,55 @@ hom is finite. -/
 class IsFinite {X Y : Scheme} (f : X ⟶ Y) : Prop extends IsAffineHom f where
   finite_app (f) (U : Y.Opens) (hU : IsAffineOpen U) : (f.app U).hom.Finite
 
+/-- The morphism property `IsFinite`. -/
+abbrev isFinite : MorphismProperty Scheme.{u} := @IsFinite
+
+@[simp]
+lemma isFinite_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    isFinite f ↔ IsFinite f := Iff.rfl
+
 alias Scheme.Hom.finite_app := IsFinite.finite_app
 
 namespace IsFinite
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : HasAffineProperty @IsFinite
-    (fun X _ f _ ↦ IsAffine X ∧ RingHom.Finite (f.appTop).hom) := by
-  change HasAffineProperty @IsFinite (affineAnd RingHom.Finite)
+instance : HasAffineProperty isFinite (affineAnd RingHom.Finite) := by
   rw [HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
     RingHom.finite_localizationPreserves.away RingHom.finite_ofLocalizationSpan]
   simp [isFinite_iff]
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : IsStableUnderComposition @IsFinite :=
+instance : IsStableUnderComposition isFinite :=
   HasAffineProperty.affineAnd_isStableUnderComposition inferInstance
     RingHom.finite_stableUnderComposition
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : IsStableUnderBaseChange @IsFinite :=
+instance : IsStableUnderBaseChange isFinite :=
   HasAffineProperty.affineAnd_isStableUnderBaseChange inferInstance
     RingHom.finite_respectsIso RingHom.finite_isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : ContainsIdentities @IsFinite :=
+instance : ContainsIdentities isFinite :=
   HasAffineProperty.affineAnd_containsIdentities inferInstance
     RingHom.finite_respectsIso RingHom.finite_containsIdentities
 
-instance : IsMultiplicative @IsFinite where
+instance : IsMultiplicative isFinite where
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
     IsFinite (Spec.map f) ↔ f.hom.Finite := by
-  rw [HasAffineProperty.iff_of_isAffine (P := @IsFinite), and_iff_right (by infer_instance),
+  rw [← isFinite_apply, HasAffineProperty.iff_of_isAffine (P := isFinite), affineAnd_apply,
+    and_iff_right (by infer_instance),
     RingHom.finite_respectsIso.arrow_mk_iso_iff (arrowIsoΓSpecOfIsAffine f)]
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance (priority := 900) [IsIso f] : IsFinite f := of_isIso @IsFinite f
+instance (priority := 900) [IsIso f] : IsFinite f := of_isIso isFinite f
 
 instance {Z : Scheme.{u}} (g : Y ⟶ Z) [IsFinite f] [IsFinite g] : IsFinite (f ≫ g) :=
   IsStableUnderComposition.comp_mem f g ‹IsFinite f› ‹IsFinite g›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite g] : IsFinite (Limits.pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  isFinite.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFinite f] : IsFinite (Limits.pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  isFinite.pullback_snd _ _ inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance (f : X ⟶ Y) (V : Y.Opens) [IsFinite f] : IsFinite (f ∣_ V) :=
@@ -102,18 +97,21 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma iff_isIntegralHom_and_locallyOfFiniteType :
     IsFinite f ↔ IsIntegralHom f ∧ LocallyOfFiniteType f := by
   wlog hY : IsAffine Y
-  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @IsFinite) Y.affineCover,
-      IsZariskiLocalAtTarget.iff_of_openCover (P := @IsIntegralHom) Y.affineCover,
-      IsZariskiLocalAtTarget.iff_of_openCover (P := @LocallyOfFiniteType) Y.affineCover]
+  · rw [← isFinite_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := isFinite) Y.affineCover,
+      ← isIntegralHom_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := isIntegralHom) Y.affineCover,
+      ← locallyOfFiniteType_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := locallyOfFiniteType) Y.affineCover]
     simp_rw [this, forall_and]
-  rw [HasAffineProperty.iff_of_isAffine (P := @IsFinite),
-    HasAffineProperty.iff_of_isAffine (P := @IsIntegralHom),
+  rw [← isFinite_apply, HasAffineProperty.iff_of_isAffine (P := isFinite), affineAnd_apply,
+    ← isIntegralHom_apply, HasAffineProperty.iff_of_isAffine (P := isIntegralHom), affineAnd_apply,
     RingHom.finite_iff_isIntegral_and_finiteType, ← and_assoc]
-  refine and_congr_right fun ⟨_, _⟩ ↦
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).symm
+  exact and_congr_right fun ⟨_, _⟩ ↦
+    (HasRingHomProperty.iff_of_isAffine (P := locallyOfFiniteType)).symm
 
 lemma eq_inf :
-    @IsFinite = (@IsIntegralHom ⊓ @LocallyOfFiniteType : MorphismProperty Scheme) := by
+    isFinite = isIntegralHom ⊓ locallyOfFiniteType := by
   ext; exact IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _
 
 instance (priority := 900) [IsFinite f] : IsIntegralHom f :=
@@ -126,12 +124,15 @@ set_option backward.isDefEq.respectTransparency false in
 lemma _root_.AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono :
     IsClosedImmersion f ↔ IsFinite f ∧ Mono f := by
   wlog hY : IsAffine Y
-  · rw [← monomorphisms.iff, IsZariskiLocalAtTarget.iff_of_openCover (P := @IsFinite) Y.affineCover,
-      IsZariskiLocalAtTarget.iff_of_openCover (P := @IsClosedImmersion) Y.affineCover,
+  · rw [← monomorphisms.iff, ← isFinite_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := isFinite) Y.affineCover,
+      ← isClosedImmersion_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := isClosedImmersion) Y.affineCover,
       IsZariskiLocalAtTarget.iff_of_openCover (P := monomorphisms _) Y.affineCover]
     simp_rw [this, forall_and]
-  rw [HasAffineProperty.iff_of_isAffine (P := @IsClosedImmersion),
-    HasAffineProperty.iff_of_isAffine (P := @IsFinite),
+  rw [← isClosedImmersion_apply,
+    HasAffineProperty.iff_of_isAffine (P := isClosedImmersion), affineAnd_apply,
+    ← isFinite_apply, HasAffineProperty.iff_of_isAffine (P := isFinite), affineAnd_apply,
     RingHom.surjective_iff_epi_and_finite, @and_comm (Epi _), ← and_assoc]
   refine and_congr_right fun ⟨_, _⟩ ↦
     Iff.trans ?_ (arrow_mk_iso_iff (monomorphisms _) (arrowIsoSpecΓOfIsAffine f).symm)
@@ -140,13 +141,13 @@ lemma _root_.AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono :
   exact (Functor.mono_map_iff_mono Scheme.Spec _).symm
 
 lemma _root_.AlgebraicGeometry.IsClosedImmersion.eq_isFinite_inf_mono :
-    @IsClosedImmersion = (@IsFinite ⊓ monomorphisms Scheme : MorphismProperty _) := by
+    isClosedImmersion = (isFinite ⊓ monomorphisms Scheme : MorphismProperty _) := by
   ext; exact IsClosedImmersion.iff_isFinite_and_mono _
 
 instance (priority := 900) (f : X ⟶ Y) [IsClosedImmersion f] : IsFinite f :=
   ((IsClosedImmersion.iff_isFinite_and_mono f).mp ‹_›).1
 
-instance : MorphismProperty.HasOfPostcompProperty @IsFinite @IsSeparated :=
+instance : MorphismProperty.HasOfPostcompProperty isFinite isSeparated :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
     fun _ _ _ _ ↦ inferInstanceAs (IsFinite _)
 
@@ -157,21 +158,19 @@ lemma comp_iff {f : X ⟶ Y} {g : Y ⟶ Z} [IsFinite g] :
     IsFinite (f ≫ g) ↔ IsFinite f :=
   ⟨fun _ ↦ .of_comp f g, fun _ ↦ inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {U V X : Scheme.{u}} (f : U ⟶ X) (g : V ⟶ X) [IsFinite f] [IsFinite g] :
     IsFinite (Limits.coprod.desc f g) := by
   refine HasAffineProperty.coprodDesc_affineAnd inferInstance RingHom.finite_respectsIso
     ?_ _ _ ‹_› ‹_›
   intros R S T _ _ _ f g _ _
   algebraize [f, g]
-  refine RingHom.finite_algebraMap.mpr inferInstance
+  exact RingHom.finite_algebraMap.mpr inferInstance
 
 end IsFinite
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma Scheme.Hom.finite_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [IsFinite f] :
     f.appTop.hom.Finite :=
-  (HasAffineProperty.iff_of_isAffine (P := @IsFinite).mp inferInstance).2
+  (HasAffineProperty.iff_of_isAffine (P := isFinite).mp inferInstance).2
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If `X` is a Jacobson scheme and `k` is a field,
@@ -181,25 +180,30 @@ lemma isFinite_iff_locallyOfFiniteType_of_jacobsonSpace
     {X Y : Scheme.{u}} {f : X ⟶ Y} [Subsingleton X] [IsReduced X] [JacobsonSpace Y] :
     IsFinite f ↔ LocallyOfFiniteType f := by
   wlog hY : ∃ S, Y = Spec S generalizing X Y
-  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @IsFinite) Y.affineCover,
-      IsZariskiLocalAtTarget.iff_of_openCover (P := @LocallyOfFiniteType) Y.affineCover]
+  · rw [← isFinite_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := isFinite) Y.affineCover,
+      ← locallyOfFiniteType_apply,
+      IsZariskiLocalAtTarget.iff_of_openCover (P := locallyOfFiniteType) Y.affineCover]
     have inst (i) := ((Y.affineCover.pullback₁ f).f i).isOpenEmbedding.injective.subsingleton
     have inst (i) := isReduced_of_isOpenImmersion ((Y.affineCover.pullback₁ f).f i)
     have inst (i) := JacobsonSpace.of_isOpenEmbedding (Y.affineCover.f i).isOpenEmbedding
     exact forall_congr' fun i ↦ this ⟨_, rfl⟩
   obtain ⟨S, rfl⟩ := hY
   wlog hX : ∃ R, X = Spec R generalizing X
-  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) X.isoSpec.inv,
-      ← MorphismProperty.cancel_left_of_respectsIso (P := @LocallyOfFiniteType) X.isoSpec.inv]
+  · rw [← isFinite_apply,
+      ← MorphismProperty.cancel_left_of_respectsIso (P := isFinite) X.isoSpec.inv,
+      ← locallyOfFiniteType_apply,
+      ← MorphismProperty.cancel_left_of_respectsIso (P := locallyOfFiniteType) X.isoSpec.inv]
     have inst := X.isoSpec.inv.isOpenEmbedding.injective.subsingleton
-    refine this ⟨_, rfl⟩
+    exact this ⟨_, rfl⟩
   cases isEmpty_or_nonempty X
   · exact ⟨inferInstance, inferInstance⟩
   have : IrreducibleSpace X := ⟨‹_›⟩
   obtain ⟨R, rfl⟩ := hX
   have : IsDomain R := (affine_isIntegral_iff R).mp (isIntegral_of_irreducibleSpace_of_isReduced _)
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  rw [IsFinite.SpecMap_iff, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [IsFinite.SpecMap_iff, ← locallyOfFiniteType_apply,
+    HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)]
   have := (PrimeSpectrum.t1Space_iff_isField (R := R)).mp (show T1Space (Spec R) by infer_instance)
   let := this.toField
   let := φ.hom.toAlgebra

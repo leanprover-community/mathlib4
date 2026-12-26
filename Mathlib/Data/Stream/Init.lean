@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Nat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Streams a.k.a. infinite lists a.k.a. infinite sequences
 -/
@@ -457,7 +454,7 @@ lemma get_append_left (h : n < x.length) : (x ++ₛ a).get n = x[n] := by
   induction x generalizing n with
   | nil => simp at h
   | cons b x ih =>
-    rcases n with (_ | n)
+    rcases n with (- | n)
     · simp
     · simp [ih n (by simpa using h), cons_append_stream]
 

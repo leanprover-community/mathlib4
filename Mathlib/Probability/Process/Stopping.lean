@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 public import Mathlib.Probability.Process.Adapted
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stopping times, stopped processes and stopped values
 
@@ -301,7 +298,7 @@ lemma isStoppingTime_of_measurableSet_lt_of_isRightContinuous' [hf : f.IsRightCo
       Eventually.frequently <| eventually_nhdsWithin_of_forall fun _ hx ↦ hx
     have := exists_seq_forall_of_frequently h_freq
     simp_rw [tendsto_nhdsWithin_iff] at this
-    obtain ⟨s, ⟨hs_tendsto, _⟩, hs_gt⟩ := this
+    obtain ⟨s, ⟨hs_tendsto, -⟩, hs_gt⟩ := this
     exact ⟨s, hs_gt, hs_tendsto⟩
   have h_exists_lt (u : ι) (hu : t < u) : ∃ i, s i < u :=
     Eventually.exists (f := atTop) (hs_tendsto.eventually_lt_const hu)

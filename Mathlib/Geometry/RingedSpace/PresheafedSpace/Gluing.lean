@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.HasColimits
 public import Mathlib.Topology.Gluing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gluing structured spaces
 
@@ -138,7 +135,7 @@ theorem pullback_base (i j k : D.J) (S : Set (D.V (i, j)).carrier) :
   have eq₂ : _ = (π₂ i, j, k).base := PreservesPullback.iso_hom_snd (forget C) _ _
   rw [← eq₁, ← eq₂, TopCat.coe_comp, Set.image_comp, TopCat.coe_comp, Set.preimage_comp,
     Set.image_preimage_eq]
-  · simp only [forget_obj, forget_map, TopCat.pullback_snd_image_fst_preimage]
+  · simp [TopCat.pullback_snd_image_fst_preimage]
   rw [← TopCat.epi_iff_surjective]
   infer_instance
 
@@ -446,7 +443,7 @@ theorem π_ιInvApp_π (i j : D.J) (U : Opens (D.U i).carrier) :
     iterate 3 rw [← Functor.map_comp_assoc]
     rw [NatTrans.naturality_assoc]
     erw [← (D.V (i, j)).presheaf.map_comp]
-    convert!
+    exact
       limit.w (componentwiseDiagram 𝖣.diagram.multispan _)
         (Quiver.Hom.op (WalkingMultispan.Hom.fst (i, j)))
   · rw [Category.comp_id]

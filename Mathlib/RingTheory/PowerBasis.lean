@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.SModEq.Basic
 public import Mathlib.RingTheory.Ideal.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Power basis
 
@@ -128,7 +125,7 @@ theorem exists_eq_aeval [Nontrivial S] (pb : PowerBasis R S) (y : S) :
 
 theorem exists_eq_aeval' (pb : PowerBasis R S) (y : S) : ∃ f : R[X], y = aeval pb.gen f := by
   nontriviality S
-  obtain ⟨f, _, hf⟩ := exists_eq_aeval pb y
+  obtain ⟨f, -, hf⟩ := exists_eq_aeval pb y
   exact ⟨f, hf⟩
 
 theorem algHom_ext {S' : Type*} [Semiring S'] [Algebra R S'] (pb : PowerBasis R S)
@@ -153,7 +150,7 @@ theorem exists_smodEq (pb : PowerBasis A B) (b : B) :
   · rw [Quotient.mk_zero, Quotient.mk_eq_zero, coe_basis]
     refine sum_mem _ (fun i hi ↦ ?_)
     rw [Algebra.smul_def']
-    refine Ideal.mul_mem_left _ _ <| Ideal.pow_mem_of_mem _ (Ideal.subset_span (by simp)) _ <|
+    exact Ideal.mul_mem_left _ _ <| Ideal.pow_mem_of_mem _ (Ideal.subset_span (by simp)) _ <|
       Nat.pos_of_ne_zero <| fun h ↦ notMem_erase i univ <| Fin.eq_mk_iff_val_eq.2 h ▸ hi
 
 open Submodule.Quotient in
@@ -484,7 +481,7 @@ theorem adjoin_gen_eq_top (B : PowerBasis R S) : adjoin R ({B.gen} : Set S) = �
   rw [← toSubmodule_eq_top, _root_.eq_top_iff, ← B.basis.span_eq, Submodule.span_le]
   rintro x ⟨i, rfl⟩
   rw [B.basis_eq_pow i]
-  exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton _)) _
+  exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton_self _)) _
 
 theorem adjoin_eq_top_of_gen_mem_adjoin {B : PowerBasis R S} {x : S}
     (hx : B.gen ∈ adjoin R ({x} : Set S)) : adjoin R ({x} : Set S) = ⊤ := by

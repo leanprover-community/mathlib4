@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of cyclic permutations constructed from lists/cycles
 
@@ -293,7 +290,7 @@ theorem next_toList_eq_apply (p : Perm α) (x y : α) (hy : y ∈ toList p x) :
 theorem toList_pow_apply_eq_rotate (p : Perm α) (x : α) (k : ℕ) :
     p.toList ((p ^ k) x) = (p.toList x).rotate k := by
   apply ext_getElem
-  · simp only [length_toList, cycleOf_self_apply_pow, length_rotate]
+  · simp
   · intro n hn hn'
     rw [getElem_toList, getElem_rotate, getElem_toList, length_toList,
       pow_mod_card_supportFinset_cycleOf_self_apply, pow_add, mul_apply]
@@ -301,7 +298,7 @@ theorem toList_pow_apply_eq_rotate (p : Perm α) (x : α) (k : ℕ) :
 theorem SameCycle.toList_isRotated {f : Perm α} {x y : α} (h : SameCycle f x y) :
     toList f x ~r toList f y := by
   by_cases hx : x ∈ f.supportFinset
-  · obtain ⟨_ | k, _, hy⟩ := h.exists_pow_eq_of_mem_supportFinset hx
+  · obtain ⟨- | k, -, hy⟩ := h.exists_pow_eq_of_mem_supportFinset hx
     · simp only [coe_one, id, pow_zero] at hy
       -- Porting note: added `IsRotated.refl`
       simp [hy, IsRotated.refl]
@@ -354,7 +351,7 @@ theorem formPerm_toList (f : Perm α) (x : α) : formPerm (toList f x) = f.cycle
       formPerm_nil]
   ext y
   by_cases hy : SameCycle f x y
-  · obtain ⟨k, _, rfl⟩ := hy.exists_pow_eq_of_mem_supportFinset (mem_supportFinset_iff.mpr hx)
+  · obtain ⟨k, -, rfl⟩ := hy.exists_pow_eq_of_mem_supportFinset (mem_supportFinset_iff.mpr hx)
     rw [cycleOf_apply_apply_pow_self, List.formPerm_apply_mem_eq_next (nodup_toList f x),
       next_toList_eq_apply, pow_succ', mul_apply]
     rw [mem_toList_iff]
@@ -510,8 +507,8 @@ def isoCycle' : { f : Perm α // IsCycle f } ≃ { s : Cycle α // s.Nodup ∧ s
 -- mutes `'decide' tactic does nothing [linter.unusedTactic]`
 set_option linter.unusedTactic false in
 @[inherit_doc Cycle.formPerm]
-notation3 (prettyPrint := false) "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
-  Cycle.formPerm (Cycle.ofList l) (Iff.mpr Cycle.nodup_coe_iff (by decide))
+notation3 "c[" (l", "* => foldr (h t => List.cons h t) List.nil) "]" =>
+  Cycle.formPerm (Cycle.ofList l) (by decide)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Represents a permutation as product of disjoint cycles:

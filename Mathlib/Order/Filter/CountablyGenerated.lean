@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Filter.Bases.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countably generated filters
 
@@ -128,7 +125,7 @@ theorem HasBasis.exists_antitone_subbasis {f : Filter α} [h : f.IsCountablyGene
   have x_anti : Antitone fun i => s (x i).val :=
     antitone_nat_of_succ_le fun i => (hs.set_index_subset _).trans inter_subset_right
   have x_subset : ∀ i, s (x i).val ⊆ x' i := by
-    rintro (_ | i)
+    rintro (- | i)
     exacts [hs.set_index_subset _, (hs.set_index_subset _).trans inter_subset_left]
   refine ⟨fun i => (x i).val, fun i => (x i).property, ?_⟩
   have : (⨅ i, 𝓟 (s (x i).val)).HasAntitoneBasis fun i => s (x i).val := .iInf_principal x_anti

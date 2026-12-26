@@ -10,10 +10,6 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Prod.Lex.Basic
 
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Order.Interval.Finset.Fin
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Sorting tuples by their values
@@ -72,8 +68,10 @@ def graphEquiv₁ (f : Fin n → α) : Fin n ≃ graph f where
     simpa [graph, eq_comm, eqComm] using h
 
 @[simp]
-theorem proj_equiv₁' (f : Fin n → α) : graph.proj ∘ graphEquiv₁ f = f :=
+theorem proj_equiv₁ (f : Fin n → α) : graph.proj ∘ graphEquiv₁ f = f :=
   rfl
+
+@[deprecated (since := "2026-11-23")] alias proj_equiv₁' := Tuple.proj_equiv₁
 
 /-- `graphEquiv₂ f` is an equivalence between `Fin n` and `graph f` that respects the order.
 -/
@@ -94,7 +92,7 @@ theorem self_comp_sort (f : Fin n → α) : f ∘ sort f = graph.proj ∘ graphE
 theorem monotone_proj (f : Fin n → α) : Monotone (graph.proj : graph f → α) := by
   rintro ⟨⟨x, i⟩, hx⟩ ⟨⟨y, j⟩, hy⟩ (_ | h)
   · exact le_of_lt ‹_›
-  · simp [graph.proj]
+  · simpa [graph.proj] using h.1.le
 
 theorem monotone_sort (f : Fin n → α) : Monotone (f ∘ sort f) := by
   rw [self_comp_sort]

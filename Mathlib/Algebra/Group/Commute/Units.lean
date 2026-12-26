@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Semiconj.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about commuting pairs of elements involving units.
 -/
@@ -114,7 +111,7 @@ lemma exists_unit_eq_pow_iff {a : Mˣ} : (∃ x, a = x ^ n) ↔ ∃ (x : M), a =
 
 lemma isUnit_pow_iff_of_not_isUnit (hx : ¬ IsUnit a) {n : ℕ} :
     IsUnit (a ^ n) ↔ n = 0 := by
-  rcases n with (_ | n) <;>
+  rcases n with (- | n) <;>
   simp [hx]
 
 /-- If `a ^ n = 1`, `n ≠ 0`, then `a` is a unit. -/

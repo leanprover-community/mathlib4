@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Limits.Cones
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Limits and colimits
 
@@ -474,8 +471,8 @@ theorem homIso_hom (h : IsLimit t) {W : C} :
 
 /-- The limit of `F` represents the functor taking `W` to
   the set of cones on `F` with cone point `W`. -/
-def natIso (h : IsLimit t) : yoneda.obj t.pt ⋙ uliftFunctor.{u₁} ≅ F.cones := by
-  refine NatIso.ofComponents (fun W => IsLimit.homIso h (unop W))
+def natIso (h : IsLimit t) : yoneda.obj t.pt ⋙ uliftFunctor.{u₁} ≅ F.cones :=
+  NatIso.ofComponents (fun W => IsLimit.homIso h (unop W))
 
 /-- Another, more explicit, formulation of the universal property of a limit cone.
 See also `homIso`. -/

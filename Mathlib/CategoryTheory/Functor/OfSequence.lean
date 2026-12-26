@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Category.Preorder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functors from the category of the ordered set `ℕ`
 
@@ -78,16 +75,16 @@ lemma map_comp (i j k : ℕ) (hij : i ≤ j) (hjk : j ≤ k) :
       | zero =>
           rw [map_id, id_comp]
       | succ j hj =>
-          obtain (_ | _ | k) := k
+          obtain (- | - | k) := k
           · lia
           · obtain rfl : j = 0 := by lia
             rw [map_id, comp_id]
           · simp only [map, Nat.reduceAdd]
             rw [hj (fun n ↦ f (n + 1)) (k + 1) (by lia) (by lia)]
-            obtain _ | j := j
+            obtain - | j := j
             all_goals simp [map]
   | succ i hi =>
-      rcases j, k with ⟨(_ | j), (_ | k)⟩
+      rcases j, k with ⟨(- | j), (- | k)⟩
       · lia
       · lia
       · lia
@@ -152,7 +149,7 @@ variable {X : ℕ → C} (f : ∀ n, X (n + 1) ⟶ X n)
 
 /-- The functor `ℕᵒᵖ ⥤ C` constructed from a sequence of
 morphisms `f : X (n + 1) ⟶ X n` for all `n : ℕ`. -/
-@[simps! obj]
+@[simps! obj, implicit_reducible]
 def ofOpSequence : ℕᵒᵖ ⥤ C := (ofSequence (fun n ↦ (f n).op)).leftOp
 
 -- `ofOpSequence` has good definitional properties when applied to explicit natural numbers

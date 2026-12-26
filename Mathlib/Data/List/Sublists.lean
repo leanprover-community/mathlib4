@@ -14,9 +14,6 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Prod.Basic
 import Mathlib.Tactic.Finiteness.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # sublists
 
 `List.Sublists` gives a list of all (not necessarily contiguous) sublists of a list.
@@ -310,7 +307,7 @@ theorem Pairwise.sublists' {R} :
     simp only [sublists'_cons, pairwise_append, pairwise_map, mem_sublists', mem_map, exists_imp,
       and_imp]
     refine ⟨H₂.sublists', H₂.sublists'.imp fun l₁ => Lex.cons l₁, ?_⟩
-    rintro l₁ sl₁ x l₂ _ rfl
+    rintro l₁ sl₁ x l₂ - rfl
     rcases l₁ with - | ⟨b, l₁⟩; · constructor
     exact Lex.rel (H₁ _ <| sl₁.subset mem_cons_self)
 

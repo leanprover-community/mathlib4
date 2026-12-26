@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Probability.Independence.Integrable
 public import Mathlib.Probability.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integration in Probability Theory
 
@@ -61,7 +58,7 @@ theorem lintegral_mul_indicator_eq_lintegral_mul_lintegral_indicator {Mf mΩ : M
     simp only [lintegral_const, univ_inter,
       MeasurableSet.univ, Measure.restrict_apply]
     rw [IndepSets_iff] at h_ind
-    rw [mul_mul_mul_comm, h_ind s' T h_meas_s' (Set.mem_singleton _)]
+    rw [mul_mul_mul_comm, h_ind s' T h_meas_s' (mem_singleton_self _)]
   · intro f' g _ h_meas_f' _ h_ind_f' h_ind_g
     have h_measM_f' : Measurable f' := h_meas_f'.mono hMf le_rfl
     simp_rw [Pi.add_apply, right_distrib]
@@ -443,7 +440,7 @@ theorem indepFun_iff_integral_comp_mul [IsFiniteMeasure μ] {β β' : Type*} {m�
   refine ⟨fun hfg _ _ hφ hψ _ _ => hfg.integral_comp_mul_comp
       hfm.aemeasurable hgm.aemeasurable hφ.aestronglyMeasurable hψ.aestronglyMeasurable, ?_⟩
   rw [IndepFun_iff]
-  rintro h _ _ ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
+  rintro h - - ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
   specialize
     h (measurable_one.indicator hA) (measurable_one.indicator hB)
       ((integrable_const 1).indicator (hfm.comp measurable_id hA))

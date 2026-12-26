@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.Covering.AddCircle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maps on the unit circle
 
@@ -131,7 +128,7 @@ theorem bijOn_exp_Ioo_centeredArc {r : ℝ} (hr : r ≤ π) :
   grind
 
 theorem centeredArc_mono {r s : ℝ} (h : r ≤ s) : centeredArc r ⊆ centeredArc s := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   exact ⟨x, hx.trans_le h, rfl⟩
 
 theorem mem_centeredArc {r : ℝ} (hr : r ≤ π) {z : Circle} :

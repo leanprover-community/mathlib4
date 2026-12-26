@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dirichlet theorem on the group of units of a number field
 
@@ -186,7 +183,7 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
   · suffices {x : (𝓞 K)ˣ | IsIntegral ℤ (x : K) ∧
         ∀ (φ : K →+* ℂ), ‖φ x‖ ≤ Real.exp ((Fintype.card (InfinitePlace K)) * r)}.Finite by
       refine (Set.Finite.image (logEmbedding K) this).subset ?_
-      rintro _ ⟨⟨x, ⟨_, rfl⟩⟩, hx⟩
+      rintro - ⟨⟨x, ⟨-, rfl⟩⟩, hx⟩
       refine ⟨x, ⟨x.val.prop, (le_iff_le _ _).mp (fun w ↦ (Real.log_le_iff_le_exp ?_).mp ?_)⟩, rfl⟩
       · exact pos_iff.mpr (coe_ne_zero x)
       · rw [mem_closedBall_zero_iff] at hx
@@ -194,7 +191,7 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
     refine Set.Finite.of_finite_image ?_ (coe_injective K).injOn
     refine (Embeddings.finite_of_norm_le K ℂ
         (Real.exp ((Fintype.card (InfinitePlace K)) * r))).subset ?_
-    rintro _ ⟨x, ⟨⟨h_int, h_le⟩, rfl⟩⟩
+    rintro - ⟨x, ⟨⟨h_int, h_le⟩, rfl⟩⟩
     exact ⟨h_int, h_le⟩
 
 section span_top
@@ -247,9 +244,9 @@ theorem seq_next {x : 𝓞 K} (hx : x ≠ 0) :
   exact ⟨hx', by simp⟩
 
 /-- An infinite sequence of nonzero algebraic integers of `K` satisfying the following properties:
-• `seq n` is nonzero;
-• for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
-• `∣norm (seq n)∣ ≤ B`. -/
+* `seq n` is nonzero;
+* for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
+* `∣norm (seq n)∣ ≤ B`. -/
 def seq : ℕ → { x : 𝓞 K // x ≠ 0 }
   | 0 => ⟨1, by simp⟩
   | n + 1 =>
@@ -329,7 +326,7 @@ theorem unitLattice_span_eq_top :
   suffices B.det v ≠ 0 by
     rw [← isUnit_iff_ne_zero, ← Basis.is_basis_iff_det] at this
     rw [← this.2]
-    refine Submodule.span_monotone fun _ ⟨w, hw⟩ ↦ ⟨(exists_unit K w).choose, trivial, hw⟩
+    exact Submodule.span_monotone fun _ ⟨w, hw⟩ ↦ ⟨(exists_unit K w).choose, trivial, hw⟩
   rw [Basis.det_apply]
   -- We use a specific lemma to prove that this determinant is nonzero
   refine det_ne_zero_of_sum_col_lt_diag (fun w ↦ ?_)
@@ -485,7 +482,7 @@ theorem fun_eq_repr {x ζ : (𝓞 K)ˣ} {f : Fin (rank K) → ℤ} (hζ : ζ ∈
           rw [h, QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr hζ, one_mul,
             QuotientGroup.mk_prod, ofMul_prod]; rfl
     _ = ∑ i, (f i) • (basisModTorsion K i) := by
-          simp_rw [fundSystem, QuotientGroup.out_eq', ofMul_toMul]
+          simp_rw [fundSystem, QuotientGroup.out_eq, ofMul_toMul]
 
 /-- **Dirichlet Unit Theorem**. Any unit `x` of `𝓞 K` can be written uniquely as the product of
 a root of unity and powers of the units of the fundamental system `fundSystem`. -/
@@ -495,7 +492,7 @@ theorem exist_unique_eq_mul_prod (x : (𝓞 K)ˣ) : ∃! ζe : torsion K × (Fin
   have h_tors : ζ ∈ torsion K := by
     rw [← QuotientGroup.eq_one_iff, QuotientGroup.mk_mul, QuotientGroup.mk_inv, ← ofMul_eq_zero,
       ofMul_mul, ofMul_inv, QuotientGroup.mk_prod, ofMul_prod]
-    simp_rw [QuotientGroup.mk_zpow, ofMul_zpow, fundSystem, QuotientGroup.out_eq']
+    simp_rw [QuotientGroup.mk_zpow, ofMul_zpow, fundSystem, QuotientGroup.out_eq]
     rw [add_eq_zero_iff_eq_neg, neg_neg]
     exact ((basisModTorsion K).sum_repr (Additive.ofMul ↑x)).symm
   refine ⟨⟨⟨ζ, h_tors⟩, ((basisModTorsion K).repr (Additive.ofMul ↑x) : Fin (rank K) → ℤ)⟩, ?_, ?_⟩
@@ -512,7 +509,7 @@ theorem closure_fundSystem_sup_torsion_eq_top :
     Subgroup.closure (Set.range (fundSystem K)) ⊔ torsion K = ⊤ := by
   rw [Subgroup.eq_top_iff', sup_comm]
   intro x
-  obtain ⟨c, rfl, _⟩ := exist_unique_eq_mul_prod K x
+  obtain ⟨c, rfl, -⟩ := exist_unique_eq_mul_prod K x
   exact Subgroup.mul_mem_sup (SetLike.coe_mem c.1) <| Subgroup.prod_mem _
     fun i _ ↦ Subgroup.zpow_mem _ (Subgroup.subset_closure (Set.mem_range_self i)) _
 

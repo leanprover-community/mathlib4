@@ -13,9 +13,6 @@ import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.Metrizable.Uniformity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic API for vector measures
 
@@ -66,7 +63,7 @@ theorem m_iUnion (v : VectorMeasure α M) {f : ℕ → Set α} (hf₁ : ∀ i, M
 
 theorem ext_iff (v w : VectorMeasure α M) : v = w ↔ ∀ i : Set α, MeasurableSet i → v i = w i := by
   constructor
-  · rintro rfl _ _
+  · rintro rfl - -
     rfl
   · rw [DFunLike.ext_iff]
     intro h i

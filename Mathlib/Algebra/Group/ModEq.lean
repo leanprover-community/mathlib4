@@ -11,9 +11,6 @@ import Mathlib.Algebra.Group.Torsion
 import Mathlib.Tactic.TermCongr
 import Mathlib.Tactic.Use
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equality modulo an element
 
@@ -347,7 +344,7 @@ theorem modEq_nsmul_cases (n : ℕ) (hn : n ≠ 0) :
     · refine Int.emod_lt_of_pos _ ?_
       lia
     · rw [hk, Int.ediv_mul_add_emod]
-  · rintro ⟨k, _, j, hj⟩
+  · rintro ⟨k, -, j, hj⟩
     rw [hj]
     exact ⟨_, rfl⟩
 

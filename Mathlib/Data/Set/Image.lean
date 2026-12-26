@@ -13,9 +13,6 @@ public import Mathlib.Data.Set.SymmDiff
 
 import Batteries.Tactic.SeqFocus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Images and preimages of sets
 
@@ -286,7 +283,7 @@ theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by grind
 @[simp]
 theorem Nonempty.image_const {s : Set α} (hs : s.Nonempty) (a : β) : (fun _ => a) '' s = {a} :=
   ext fun _ =>
-    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton _, fun h =>
+    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton_self _, fun h =>
       (eq_of_mem_singleton h).symm ▸ hs.imp fun _ hy => ⟨hy, rfl⟩⟩
 
 @[simp, mfld_simps]
@@ -575,7 +572,7 @@ theorem powerset_insert (s : Set α) (a : α) : 𝒫 insert a s = 𝒫 s ∪ ins
   · intro h
     by_cases hs : a ∈ t
     · right
-      refine ⟨t \ {a}, by grind⟩
+      exact ⟨t \ {a}, by grind⟩
     · grind
   · grind
 
@@ -949,12 +946,12 @@ theorem range_unique [Unique ι] : range f = {f default} := by
   aesop (add simp [Unique.eq_default])
 
 @[simp]
-theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton x⟩} :=
+theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton_self x⟩} :=
   range_unique
 
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
-    range f = insert (f ⟨x, mem_insert x s⟩)
+    range f = insert (f ⟨x, mem_insert_self x s⟩)
       (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 
@@ -1089,9 +1086,12 @@ theorem InjOn.nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.
 @[deprecated (since := "2026-11-29")] alias image_nontrivial := InjOn.nontrivial_image_iff
 
 @[simp]
-theorem _root_.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
+theorem _root_.Function.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
     (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
   ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
+
+@[deprecated (since := "2026-12-20")]
+alias _root_.Bijective.nontrivial_preimage_iff := Function.Bijective.nontrivial_preimage_iff
 
 end Subsingleton
 
@@ -1290,7 +1290,7 @@ theorem injective_iff {α β} {f : Option α → β} :
   simp only [mem_range, not_exists, (· ∘ ·)]
   refine
     ⟨fun hf => ⟨hf.comp (Option.some_injective _), fun x => hf.ne <| Option.some_ne_none _⟩, ?_⟩
-  rintro ⟨h_some, h_none⟩ (_ | a) (_ | b) hab
+  rintro ⟨h_some, h_none⟩ (- | a) (- | b) hab
   exacts [rfl, (h_none _ hab.symm).elim, (h_none _ hab).elim, congr_arg some (h_some hab)]
 
 theorem range_eq {α β} (f : Option α → β) : range f = insert (f none) (range (f ∘ some)) :=
@@ -1322,7 +1322,7 @@ variable {α : Type u} {β : Type v} {f : α → β}
 theorem image_surjective : Surjective (image f) ↔ Surjective f := by
   refine ⟨fun h y => ?_, Surjective.image_surjective⟩
   rcases h {y} with ⟨s, hs⟩
-  have := mem_singleton y; rw [← hs] at this; rcases this with ⟨x, _, hx⟩
+  have := mem_singleton_self y; rw [← hs] at this; rcases this with ⟨x, -, hx⟩
   exact ⟨x, hx⟩
 
 @[simp]
@@ -1420,8 +1420,10 @@ section Sigma
 
 variable {α : Type*} {β : α → Type*} {i j : α} {s : Set (β i)}
 
-lemma sigma_mk_preimage_image' (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
+lemma sigma_mk_preimage_image (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
   simp [image, h]
+
+@[deprecated (since := "2026-11-23")] alias sigma_mk_preimage_image' := sigma_mk_preimage_image
 
 lemma sigma_mk_preimage_image_eq_self : Sigma.mk i ⁻¹' Sigma.mk i '' s = s := by
   simp [image]

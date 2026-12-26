@@ -8,18 +8,18 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.Range
 public import Mathlib.RingTheory.Ideal.Maps
 
-import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Ring.Torsion
 
 /-!
 # The basics of valuation theory.
 
 The basic theory of valuations (non-archimedean norms) on a commutative ring,
-following T. Wedhorn's unpublished notes “Adic Spaces” ([wedhorn_adic]).
+following T. Wedhorn's unpublished notes {cite "wedhorn2019"}[_Adic Spaces_].
 
-The definition of a valuation we use here is Definition 1.22 of [wedhorn_adic].
-A valuation on a ring `R` is a monoid homomorphism `v` to a linearly ordered
-commutative monoid with zero, that in addition satisfies the following two axioms:
+The definition of a valuation we use here is Definition 1.22 of
+{cite "wedhorn2019"}[Wedhorn 2019]. A valuation on a ring `R` is a monoid homomorphism
+`v` to a linearly ordered commutative monoid with zero, that in addition satisfies the following two
+axioms:
 
 * `v 0 = 0`
 * `∀ x y, v (x + y) ≤ max (v x) (v y)`
@@ -28,12 +28,13 @@ commutative monoid with zero, that in addition satisfies the following two axiom
 function. If `v` is a valuation from `R` to `Γ₀` then the induced group
 homomorphism `Units(R) → Γ₀` is called `unit_map v`.
 
-The equivalence "relation" `IsEquiv v₁ v₂ : Prop` defined in 1.27 of [wedhorn_adic] is not strictly
-speaking a relation, because `v₁ : Valuation R Γ₁` and `v₂ : Valuation R Γ₂` might
-not have the same type. This corresponds in ZFC to the set-theoretic difficulty
-that the class of all valuations (as `Γ₀` varies) on a ring `R` is not a set.
-The "relation" is however reflexive, symmetric and transitive in the obvious
-sense. Note that we use 1.27(iii) of [wedhorn_adic] as the definition of equivalence.
+The equivalence "relation" `IsEquiv v₁ v₂ : Prop` defined in 1.27 of
+{cite "wedhorn2019"}[Wedhorn 2019] is not strictly speaking a relation, because
+`v₁ : Valuation R Γ₁` and `v₂ : Valuation R Γ₂` might not have the same type. This corresponds in
+ZFC to the set-theoretic difficulty that the class of all valuations (as `Γ₀` varies) on a ring `R`
+is not a set. The "relation" is however reflexive, symmetric and transitive in the obvious
+sense. Note that we use 1.27(iii) of {cite "wedhorn2019"}[Wedhorn 2019] as the
+definition of equivalence.
 
 ## Main definitions
 
@@ -61,6 +62,10 @@ In the `WithZero` locale, `Mᵐ⁰` is a shorthand for `WithZero (Multiplicative
 
 If ever someone extends `Valuation`, we should fully comply with `DFunLike` by migrating the
 boilerplate lemmas to `ValuationClass`.
+
+## References
+
+* {cite "wedhorn2019"}[T. Wedhorn, _Adic Spaces_]
 -/
 
 @[expose] public section
@@ -231,7 +236,7 @@ theorem unit_map_eq (u : Rˣ) : (Units.map (v : R →* Γ₀) u : Γ₀) = v u :
   rfl
 
 theorem ne_zero_of_unit [Nontrivial Γ₀] (v : Valuation K Γ₀) (x : Kˣ) : v x ≠ (0 : Γ₀) := by
-  simp only [ne_eq, Valuation.zero_iff, Units.ne_zero x, not_false_iff]
+  simp [Units.ne_zero x]
 
 theorem ne_zero_of_isUnit [Nontrivial Γ₀] (v : Valuation K Γ₀) (x : K) (hx : IsUnit x) :
     v x ≠ (0 : Γ₀) := by
@@ -469,7 +474,7 @@ in `x` and `x⁻¹`.
 -/
 theorem val_le_one_or_val_inv_le_one (v : Valuation K Γ₀) (x : K) : v x ≤ 1 ∨ v x⁻¹ ≤ 1 := by
   by_cases h : x = 0
-  · simp only [h, map_zero, zero_le, inv_zero, or_self]
+  · simp [h]
   · simp only [← one_le_val_iff v h, le_total]
 
 /-- The subgroup of elements whose valuation is less than or equal to a certain value. -/
@@ -901,7 +906,7 @@ theorem orderMonoidIso₀_symm (h : v.IsEquiv w) (h' : w.IsEquiv v) :
 theorem orderMonoidIso₀_eq_refl (h : v.IsEquiv v) :
     h.orderMonoidIso₀ = .refl _ := by
   ext x
-  obtain (rfl | ⟨x, y, _, _, rfl⟩) := x.zero_or_exists_mk
+  obtain (rfl | ⟨x, y, -, -, rfl⟩) := x.zero_or_exists_mk
   · simp
   · simp [orderMonoidIso₀, orderMonoidIso_spec h]
 
@@ -909,7 +914,7 @@ theorem orderMonoidIso₀_eq_refl (h : v.IsEquiv v) :
 theorem orderMonoidIso₀_trans (h : v.IsEquiv w) (h' : w.IsEquiv u) :
     h.orderMonoidIso₀.trans h'.orderMonoidIso₀ = (h.trans h').orderMonoidIso₀ := by
   ext x
-  obtain (rfl | ⟨x, y, _, _, rfl⟩) := x.zero_or_exists_mk
+  obtain (rfl | ⟨x, y, -, -, rfl⟩) := x.zero_or_exists_mk
   · simp
   · simp [orderMonoidIso₀, orderMonoidIso_spec h, orderMonoidIso_spec h',
       orderMonoidIso_spec (trans h h')]
@@ -978,7 +983,7 @@ theorem isEquiv_iff_val_lt_one : v.IsEquiv v' ↔ ∀ {x}, v x < 1 ↔ v' x < 1 
   · rw [isEquiv_iff_val_eq_one]
     intro h x
     by_cases hx : x = 0
-    · simp only [(zero_iff _).2 hx, zero_ne_one]
+    · simp [(zero_iff _).2 hx]
     constructor
     · intro hh
       by_contra h_1

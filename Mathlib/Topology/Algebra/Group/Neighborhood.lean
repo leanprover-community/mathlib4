@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Neighborhoods in topological groups
 
@@ -24,17 +21,11 @@ open Set Filter Function Topology Pointwise
 
 variable {G : Type*}
 
-section IsTopologicalGroup
+section Group
+variable [TopologicalSpace G] [Group G]
 
-variable [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-
-@[to_additive exists_nhds_half_neg]
-theorem exists_nhds_split_inv {s : Set G} (hs : s ∈ 𝓝 (1 : G)) :
-    ∃ V ∈ 𝓝 (1 : G), ∀ v ∈ V, ∀ w ∈ V, v / w ∈ s := by
-  have : (fun p : G × G => p.1 * p.2⁻¹) ⁻¹' s ∈ 𝓝 ((1, 1) : G × G) :=
-    continuousAt_fst.mul continuousAt_snd.inv (by simpa)
-  simpa only [div_eq_mul_inv, nhds_prod_eq, mem_prod_self_iff, prod_subset_iff, mem_preimage] using
-    this
+section SeparatelyContinuousMul
+variable [SeparatelyContinuousMul G]
 
 @[to_additive]
 theorem nhds_translation_mul_inv (x : G) : comap (· * x⁻¹) (𝓝 1) = 𝓝 x :=
@@ -74,18 +65,13 @@ theorem Filter.HasBasis.nhds_of_one' {ι : Sort*} {p : ι → Prop} {s : ι → 
   exact hb.map (x * ·)
 
 @[to_additive]
-theorem Filter.HasBasis.nhds_one_inv {ι : Sort*} {p : ι → Prop} {U : ι → Set G}
-    (hU : (𝓝 1).HasBasis p U) : (𝓝 1).HasBasis p fun i ↦ (U i)⁻¹ := by
-  simpa [← nhds_inv] using hU.inv
-
-@[to_additive]
 theorem mem_closure_iff_nhds_one {x : G} {s : Set G} :
     x ∈ closure s ↔ ∀ U ∈ (𝓝 1 : Filter G), ∃ y ∈ s, y / x ∈ U := by
   rw [mem_closure_iff_nhds_basis ((𝓝 1 : Filter G).basis_sets.nhds_of_one x)]
   simp_rw [Set.mem_ofPred, id]
 
 /-- A monoid homomorphism (a bundled morphism of a type that implements `MonoidHomClass`)
-from a topological group to a topological monoid is continuous
+from a topological group to a monoid with continuous left translations is continuous
 provided that it is continuous at one.
 
 This version assumes that `f x → 1` as `x → 1`,
@@ -93,30 +79,30 @@ saving a rewrite of `f 1 = 1` compared to `continuous_of_continuousAt_one` in so
 See also `uniformContinuous_of_continuousAt_one`. -/
 @[to_additive
   /-- An additive monoid homomorphism (a bundled morphism of a type that implements
-  `AddMonoidHomClass`) from an additive topological group to an additive topological monoid is
-  continuous provided that it is continuous at zero.
+  `AddMonoidHomClass`) from an additive topological group to an additive monoid with continuous
+  left translations is continuous provided that it is continuous at zero.
 
   This version assumes that `f x → 0` as `x → 0`,
   saving a rewrite of `f 0 = 0` compared to `continuous_of_continuousAt_zero` in some cases.
   See also `uniformContinuous_of_continuousAt_zero`. -/]
 theorem continuous_of_tendsto_nhds_one {M hom : Type*} [MulOneClass M] [TopologicalSpace M]
-    [ContinuousMul M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
+    [ContinuousConstSMul M M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
     (hf : Tendsto f (𝓝 1) (𝓝 1)) :
     Continuous f :=
   continuous_iff_continuousAt.2 fun x ↦ by
     simpa only [ContinuousAt, ← map_mul_left_nhds_one x, tendsto_map'_iff, Function.comp_def,
-      map_mul, mul_one] using hf.const_mul (f x)
+      smul_eq_mul, map_mul, mul_one] using hf.const_smul (f x)
 
-/-- A monoid homomorphism (a bundled morphism of a type that implements `MonoidHomClass`) from a
-topological group to a topological monoid is continuous provided that it is continuous at one. See
-also `uniformContinuous_of_continuousAt_one`. -/
+/-- A monoid homomorphism (a bundled morphism of a type that implements `MonoidHomClass`)
+from a topological group to a monoid with continuous left translations is continuous
+provided that it is continuous at one. See also `uniformContinuous_of_continuousAt_one`. -/
 @[to_additive
   /-- An additive monoid homomorphism (a bundled morphism of a type that implements
-  `AddMonoidHomClass`) from an additive topological group to an additive topological monoid is
-  continuous provided that it is continuous at zero. See also
+  `AddMonoidHomClass`) from an additive topological group to an additive monoid with continuous
+  left translations is continuous provided that it is continuous at zero. See also
   `uniformContinuous_of_continuousAt_zero`. -/]
 theorem continuous_of_continuousAt_one {M hom : Type*} [MulOneClass M] [TopologicalSpace M]
-    [ContinuousMul M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
+    [ContinuousConstSMul M M] [FunLike hom G M] [MonoidHomClass hom G M] (f : hom)
     (hf : ContinuousAt f 1) :
     Continuous f :=
   continuous_of_tendsto_nhds_one f <| by simpa using hf.tendsto
@@ -128,10 +114,10 @@ theorem continuous_of_continuousAt_one₂ {H M : Type*} [CommMonoid M] [Topologi
     (hl : ∀ x, ContinuousAt (f x) 1) (hr : ∀ y, ContinuousAt (f · y) 1) :
     Continuous (fun x : G × H ↦ f x.1 x.2) := continuous_iff_continuousAt.2 fun (x, y) => by
   simp only [ContinuousAt, nhds_prod_eq, ← map_mul_left_nhds_one x, ← map_mul_left_nhds_one y,
-    prod_map_map_eq, tendsto_map'_iff, Function.comp_def, map_mul, MonoidHom.mul_apply] at *
+    prod_map_map_eq, tendsto_map'_iff, Function.comp_def, map_mul, mul_apply] at *
   refine ((tendsto_const_nhds.mul ((hr y).comp tendsto_fst)).mul
     (((hl x).comp tendsto_snd).mul hf)).mono_right (le_of_eq ?_)
-  simp only [map_one, mul_one, MonoidHom.one_apply]
+  simp
 
 @[to_additive]
 lemma IsTopologicalGroup.isInducing_iff_nhds_one
@@ -188,7 +174,7 @@ lemma MonoidHom.isOpenQuotientMap_of_isQuotientMap {A : Type*} [Group A]
       · rintro ⟨y, hyU, hyx⟩
         apply Set.mem_iUnion_of_mem (x⁻¹ * y)
         simp_all
-      · rintro ⟨_, ⟨k, rfl⟩, _, ⟨(hk : φ k = 1), rfl⟩, hx⟩
+      · rintro ⟨-, ⟨k, rfl⟩, -, ⟨(hk : φ k = 1), rfl⟩, hx⟩
         use x * k, hx
         rw [map_mul, hk, mul_one]
 
@@ -257,6 +243,24 @@ theorem IsTopologicalGroup.of_comm_of_nhds_one {G : Type*} [CommGroup G] [Topolo
     (hleft : ∀ x₀ : G, 𝓝 x₀ = map (x₀ * ·) (𝓝 1)) : IsTopologicalGroup G :=
   IsTopologicalGroup.of_nhds_one hmul hinv hleft (by simpa using! tendsto_id)
 
+end SeparatelyContinuousMul
+
+section IsTopologicalGroup
+variable [IsTopologicalGroup G]
+
+@[to_additive exists_nhds_half_neg]
+theorem exists_nhds_split_inv {s : Set G} (hs : s ∈ 𝓝 (1 : G)) :
+    ∃ V ∈ 𝓝 (1 : G), ∀ v ∈ V, ∀ w ∈ V, v / w ∈ s := by
+  have : (fun p : G × G => p.1 * p.2⁻¹) ⁻¹' s ∈ 𝓝 ((1, 1) : G × G) :=
+    continuousAt_fst.mul continuousAt_snd.inv (by simpa)
+  simpa only [div_eq_mul_inv, nhds_prod_eq, mem_prod_self_iff, prod_subset_iff, mem_preimage] using
+    this
+
+@[to_additive]
+theorem Filter.HasBasis.nhds_one_inv {ι : Sort*} {p : ι → Prop} {U : ι → Set G}
+    (hU : (𝓝 1).HasBasis p U) : (𝓝 1).HasBasis p fun i ↦ (U i)⁻¹ := by
+  simpa [← nhds_inv] using hU.inv
+
 variable (G) in
 /-- Any first countable topological group has an antitone neighborhood basis `u : ℕ → Set G` for
 which `(u (n + 1)) ^ 2 ⊆ u n`. The existence of such a neighborhood basis is a key tool for
@@ -283,14 +287,6 @@ theorem IsTopologicalGroup.exists_antitone_basis_nhds_one [FirstCountableTopolog
   obtain ⟨φ, -, hφ, φ_anti_basis⟩ := HasAntitoneBasis.subbasis_with_rel ⟨hu, u_anti⟩ event_mul
   exact ⟨u ∘ φ, φ_anti_basis, fun n => hφ n.lt_succ_self⟩
 
-end IsTopologicalGroup
-
-section NhdsMul
-
-section
-
-variable [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-
 @[to_additive]
 theorem nhds_mul (x y : G) : 𝓝 (x * y) = 𝓝 x * 𝓝 y :=
   calc
@@ -308,6 +304,6 @@ def nhdsMulHom : G →ₙ* Filter G where
   toFun := 𝓝
   map_mul' _ _ := nhds_mul _ _
 
-end
+end IsTopologicalGroup
 
-end NhdsMul
+end Group

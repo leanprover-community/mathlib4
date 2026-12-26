@@ -11,9 +11,6 @@ public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properness of `Proj A`
 
@@ -88,7 +85,7 @@ instance isSeparated : IsSeparated (toSpecZero 𝒜) := by
     (affineOpenCover 𝒜).openCover (affineOpenCover 𝒜).openCover _ _) ?_⟩
   intro ⟨i, j⟩
   dsimp [Scheme, Cover.pullbackHom]
-  refine (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
+  refine (MorphismProperty.cancel_left_of_respectsIso (P := isClosedImmersion)
     (f := (pullbackDiagonalMapIdIso ..).inv) _).mp ?_
   let e₁ : pullback ((affineOpenCover 𝒜).f i ≫ toSpecZero 𝒜)
         ((affineOpenCover 𝒜).f j ≫ toSpecZero 𝒜) ≅
@@ -99,11 +96,11 @@ instance isSeparated : IsSeparated (toSpecZero 𝒜) := by
   let e₂ : pullback ((affineOpenCover 𝒜).f i) ((affineOpenCover 𝒜).f j) ≅
         Spec (.of <| Away 𝒜 (i.2 * j.2 : A)) :=
     pullbackAwayιIso 𝒜 _ _ _ _ rfl
-  rw [← MorphismProperty.cancel_right_of_respectsIso (P := @IsClosedImmersion) _ e₁.hom,
-    ← MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion) e₂.inv]
+  rw [← MorphismProperty.cancel_right_of_respectsIso (P := isClosedImmersion) _ e₁.hom,
+    ← MorphismProperty.cancel_left_of_respectsIso (P := isClosedImmersion) e₂.inv]
   let F : Away 𝒜 i.2.val ⊗[𝒜 0] Away 𝒜 j.2.val →+* Away 𝒜 (i.2.val * j.2.val) :=
-    (Algebra.TensorProduct.lift (awayMapₐ 𝒜 j.2.property rfl)
-      (awayMapₐ 𝒜 i.2.property (mul_comm _ _)) (fun _ _ ↦ .all _ _)).toRingHom
+    Algebra.TensorProduct.lift (awayMapₐ 𝒜 j.2.property rfl)
+      (awayMapₐ 𝒜 i.2.property (mul_comm _ _)) (fun _ _ ↦ .all _ _)
   have : Function.Surjective F :=
     lift_awayMapₐ_awayMapₐ_surjective 𝒜 i.2.property j.2.property rfl i.1.property
   convert
@@ -135,24 +132,24 @@ instance isSeparated : IsSeparated (toSpecZero 𝒜) := by
 set_option backward.isDefEq.respectTransparency.types false in
 @[stacks 01MC]
 instance : Scheme.IsSeparated (Proj 𝒜) :=
-  (HasAffineProperty.iff_of_isAffine (P := @IsSeparated)).mp (isSeparated 𝒜)
+  (HasAffineProperty.iff_of_isAffine (P := AlgebraicGeometry.isSeparated)).mp (isSeparated 𝒜)
 
 end IsSeparated
 
 section LocallyOfFiniteType
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.FiniteType (𝒜 0) A] : LocallyOfFiniteType (Proj.toSpecZero 𝒜) := by
+  rw [← locallyOfFiniteType_apply]
   obtain ⟨x, hx, hx'⟩ := GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero 𝒜
   choose d hd hxd using hx'
-  rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @LocallyOfFiniteType) _
+  rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := locallyOfFiniteType) _
     (Proj.iSup_basicOpen_eq_top' 𝒜 (ι := x) (↑) (fun i ↦ ⟨_, hxd _ i.property⟩)
       (by simpa using hx))]
   intro i
-  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @LocallyOfFiniteType)
+  rw [← MorphismProperty.cancel_left_of_respectsIso (P := locallyOfFiniteType)
     (Proj.basicOpenIsoSpec 𝒜 (i : A) (hxd _ i.property) (hd _ i.property).bot_lt).inv,
     ← Category.assoc, ← Proj.awayι, Proj.awayι_toSpecZero,
-    HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)]
   exact HomogeneousLocalization.Away.finiteType _ _ (hxd _ i.property)
 
 end LocallyOfFiniteType
@@ -161,7 +158,7 @@ section QuasiCompact
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.FiniteType (𝒜 0) A] : QuasiCompact (Proj.toSpecZero 𝒜) := by
-  rw [HasAffineProperty.iff_of_isAffine (P := @QuasiCompact)]
+  rw [← quasiCompact_apply, HasAffineProperty.iff_of_isAffine (P := quasiCompact)]
   obtain ⟨x, hx, hx'⟩ := GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero 𝒜
   choose d hd hxd using hx'
   have H (i : x) : IsCompact (Proj.basicOpen 𝒜 (i : A)).carrier := by
@@ -241,7 +238,7 @@ theorem valuativeCriterion_existence_aux
   let φ' := IsLocalization.Away.lift (S := Away 𝒜 (x j * x i₀)) _ hunit
   have hφ'1 (s) : φ' (awayMap 𝒜 (hxdi i₀) rfl s) = φ s := IsLocalization.Away.lift_eq _ hunit s
   use i₀, φ', IsLocalization.Away.lift_comp ..
-  rintro _ ⟨sx, rfl⟩
+  rintro - ⟨sx, rfl⟩
   rw [RingHom.mem_range, ← ValuationRing.mem_integer_iff, Valuation.mem_integer_iff]
   have := (Away.span_mk_prod_pow_eq_top (hxdi i₀) x h2 d hxdi).ge (Submodule.mem_top (x := sx))
   induction this using Submodule.span_induction with
@@ -339,7 +336,7 @@ lemma valuativeCriterion_existence [Algebra.FiniteType (𝒜 0) A] :
   have : Set.range i₁ ⊆
       (Proj.awayι 𝒜 _ (hxd i i.property) (hd i i.property).bot_lt).opensRange := by
     rw [Proj.opensRange_awayι]
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     obtain rfl := Subsingleton.elim x (IsLocalRing.closedPoint K)
     exact hi
   let φ : Spec (.of K) ⟶ _ := IsOpenImmersion.lift _ _ this
@@ -380,7 +377,7 @@ lemma valuativeCriterion_existence [Algebra.FiniteType (𝒜 0) A] :
     congrm $H.symm x
 
 instance [Algebra.FiniteType (𝒜 0) A] : UniversallyClosed (Proj.toSpecZero 𝒜) := by
-  rw [UniversallyClosed.eq_valuativeCriterion]
+  rw [← universallyClosed_apply, UniversallyClosed.eq_valuativeCriterion]
   exact ⟨valuativeCriterion_existence 𝒜, inferInstance⟩
 
 end UniversallyClosed

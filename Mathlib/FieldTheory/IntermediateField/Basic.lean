@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.LocalRing.Basic
 
 import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intermediate fields
 
@@ -563,14 +560,14 @@ variable (f : L →ₐ[K] L')
 /-- The range of an algebra homomorphism, as an intermediate field. -/
 @[simps toSubalgebra]
 def fieldRange : IntermediateField K L' :=
-  { f.range, (f : L →+* L').fieldRange with }
+  { f.range, f.toRingHom.fieldRange with }
 
 @[simp]
 theorem coe_fieldRange : ↑f.fieldRange = Set.range f :=
   rfl
 
 @[simp]
-theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').fieldRange :=
+theorem fieldRange_toSubfield : f.fieldRange.toSubfield = f.toRingHom.fieldRange :=
   rfl
 
 variable {f} in
@@ -733,7 +730,7 @@ theorem lift_inj {F : IntermediateField K L} (E E' : IntermediateField K F) :
   (lift_injective F).eq_iff
 
 theorem lift_le {F : IntermediateField K L} (E : IntermediateField K F) : lift E ≤ F := by
-  rintro _ ⟨x, _, rfl⟩
+  rintro - ⟨x, -, rfl⟩
   exact x.property
 
 theorem mem_lift {F : IntermediateField K L} {E : IntermediateField K F} (x : F) :

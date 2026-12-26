@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.FiberBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vector bundles
 
@@ -491,7 +488,7 @@ theorem apply_eq_prod_continuousLinearEquivAt (e : Trivialization F (π F E)) [e
   · refine e.coe_fst ?_
     rw [e.source_eq]
     exact hb
-  · simp only [continuousLinearEquivAt_apply]
+  · simp
 
 protected theorem zeroSection (e : Trivialization F (π F E)) [e.IsLinear R] {x : B}
     (hx : x ∈ e.baseSet) : e (zeroSection F E x) = (x, 0) := by
@@ -680,8 +677,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The standard local trivializations of a vector bundle constructed from core are linear. -/
 instance localTriv.isLinear (i : ι) : (Z.localTriv i).IsLinear R where
   linear x _ :=
-    { map_add := fun _ _ => by simp only [map_add, localTriv_apply, mfld_simps]
-      map_smul := fun _ _ => by simp only [map_smul, localTriv_apply, mfld_simps] }
+    { map_add := fun _ _ => by simp [mfld_simps]
+      map_smul := fun _ _ => by simp [mfld_simps] }
 
 variable (i j : ι)
 
@@ -937,10 +934,10 @@ establishes that for the topology constructed on the sigma-type using
 theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle
   { trivialization_linear' := by
-      rintro _ ⟨e, he, rfl⟩
+      rintro - ⟨e, he, rfl⟩
       apply linear_trivializationOfMemPretrivializationAtlas
     continuousOn_coordChange' := by
-      rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+      rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
       refine (a.continuousOn_coordChange he he').congr fun b hb ↦ ?_
       ext v
       have h₁ := a.linear_trivializationOfMemPretrivializationAtlas he

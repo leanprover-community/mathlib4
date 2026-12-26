@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Instances.ENat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Product topology on multivariate power series
 
 Let `R` be with `Semiring R` and `TopologicalSpace R`
@@ -141,7 +138,7 @@ theorem tendsto_trunc_atTop [DecidableEq σ] [CommSemiring R] [Nonempty σ] (f :
     Tendsto (fun d ↦ (trunc R d f : MvPowerSeries σ R)) atTop (𝓝 f) := by
   rw [tendsto_iff_coeff_tendsto]
   intro d
-  obtain ⟨s, _⟩ := (exists_const σ).mpr trivial
+  obtain ⟨s, -⟩ := (exists_const σ).mpr trivial
   apply tendsto_atTop_of_eventually_const (i₀ := d + Finsupp.single s 1)
   intro n hn
   rw [MvPolynomial.coeff_coe, coeff_trunc, ite_eq_left]

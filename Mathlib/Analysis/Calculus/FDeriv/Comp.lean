@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of a composition (chain rule)
 
@@ -121,9 +118,11 @@ theorem DifferentiableWithinAt.comp' {g : F → G} {t : Set F}
   hg.comp x (hf.mono inter_subset_left) inter_subset_right
 
 @[fun_prop]
-theorem DifferentiableAt.fun_comp' {f : E → F} {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
+theorem DifferentiableAt.fun_comp {f : E → F} {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
     (hf : DifferentiableAt 𝕜 f x) : DifferentiableAt 𝕜 (fun x ↦ g (f x)) x :=
   (hg.hasFDerivAt.comp x hf.hasFDerivAt).differentiableAt
+
+@[deprecated (since := "2026-11-23")] alias DifferentiableAt.fun_comp' := DifferentiableAt.fun_comp
 
 @[fun_prop]
 theorem DifferentiableAt.comp {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
@@ -243,12 +242,12 @@ variable (x)
 @[fun_prop]
 protected theorem Differentiable.iterate (hf : Differentiable 𝕜 f) (n : ℕ) :
     Differentiable 𝕜 f^[n] :=
-  Nat.recOn n differentiable_id fun _ ihn => ihn.comp hf
+  Nat.recOn n differentiable_id fun _ ihn => hf.comp ihn
 
 @[fun_prop]
 protected theorem DifferentiableOn.iterate (hf : DifferentiableOn 𝕜 f s) (hs : MapsTo f s s)
     (n : ℕ) : DifferentiableOn 𝕜 f^[n] s :=
-  Nat.recOn n differentiableOn_id fun _ ihn => ihn.comp hf hs
+  Nat.recOn n differentiableOn_id fun n ihn => hf.comp ihn (hs.iterate n)
 
 variable {x}
 

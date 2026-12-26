@@ -15,9 +15,6 @@ import Mathlib.Analysis.Polynomial.CauchyBound
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.SInteger
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ostrowski's Theorem for number fields
 
@@ -28,20 +25,20 @@ into `ℂ`.
 
 ## Main results
 
-- `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
+* `NumberField.exists_heightOneSpectrum_eq_adicAbv`: A nontrivial non-archimedean absolute value on
   a number field is equal to a `v`-adic absolute value for a unique `v : HeightOneSpectrum (𝓞 K)`
   and a suitable base.
-- `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
+* `NumberField.exists_heightOneSpectrum_equiv_adicAbv`: A nontrivial non-archimedean absolute value
   on a number field is equivalent to the `v`-adic absolute value `adicAbv K v` for a unique
   `v : HeightOneSpectrum (𝓞 K)`.
-- `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
+* `NumberField.existsUnique_finitePlace_isEquiv`: A nontrivial non-archimedean absolute value on a
   number field is equivalent to a unique finite place `w : FinitePlace K`.
-- `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
+* `NumberField.existsUnique_infinitePlace_isEquiv`: every archimedean absolute value on a number
   field `K` is equivalent to the absolute value of a unique infinite place of `K`.
-- `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
+* `NumberField.exists_complexEmbedding_rpow_eq`: every archimedean absolute value `v` on a number
   field `K` is of the form `v x = ‖σ x‖ ^ t` for some embedding `σ : K →+* ℂ` and some
   `t ∈ (0, 1]`.
-- `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
+* `NumberField.existsUnique_infinitePlace_or_finitePlace_isEquiv`: every nontrivial absolute value
   on a number field `K` is equivalent to the absolute value of a unique infinite place or of a
   unique finite place of `K`.
 
@@ -88,7 +85,7 @@ lemma exists_num_denom_of_adicAbv_eq_one {α : K} {v : HeightOneSpectrum (𝓞 K
     ∃ x y : 𝓞 K, α = x / y ∧ v.adicAbv hb (y : K) = 1 := by
   let S : Set (HeightOneSpectrum (𝓞 K)) := {v}ᶜ
   let γ : S.integer K := ⟨α, fun _ _ ↦ by simp_all [S, (toNNReal_le_one_iff hb).mp h_abs]⟩
-  obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj (Localization.submonoid S) γ
+  obtain ⟨⟨x, y, hy_away, hy_nzd⟩, h⟩ := IsLocalization.surj S.integerSubmonoid γ
   refine ⟨x, y, ?_, by simpa [adicAbv_coe_eq_one_iff, S] using hy_away⟩
   rw [eq_div_iff <| IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hy_nzd]
   exact Subtype.ext_iff.mp h
@@ -157,7 +154,7 @@ theorem exists_heightOneSpectrum_eq_adicAbv :
       ← intValuation_lt_one_iff_mem, hπ]
   refine ⟨P, ⟨b, hb, P.eq_adicAbv_of_apply_uniformizer hb
     (fun _ ↦ apply_eq_one_of_adicAbv_eq_one hfna hf_nontriv hb) hπ (inv_inv _).symm⟩, ?_⟩
-  rintro Q ⟨_, hc, rfl⟩
+  rintro Q ⟨-, hc, rfl⟩
   ext x
   exact (adicAbv_coe_lt_one_iff Q hc x).symm
 
@@ -166,7 +163,7 @@ number field is equivalent to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)`. -/
 theorem exists_heightOneSpectrum_equiv_adicAbv :
     ∃! P : HeightOneSpectrum (𝓞 K), f ≈ adicAbv K P := by
-  obtain ⟨P, ⟨_, hb, rfl⟩, -⟩ := exists_heightOneSpectrum_eq_adicAbv hfna hf_nontriv
+  obtain ⟨P, ⟨-, hb, rfl⟩, -⟩ := exists_heightOneSpectrum_eq_adicAbv hfna hf_nontriv
   refine ⟨P, AbsoluteValue.isEquiv_iff_lt_one_iff.mpr fun _ ↦ ?_, fun Q hQ ↦ ?_⟩
   · exact (adicAbv_lt_one_iff P hb _).trans (adicAbv_lt_one_iff P _ _).symm
   · ext x
@@ -235,7 +232,7 @@ theorem exists_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarc
   let u (o : Option (InfinitePlace K)) : AbsoluteValue K ℝ := o.elim v (·.val)
   have hu (o : Option (InfinitePlace K)) : (u o).IsNontrivial := o.rec hv' (·.isNontrivial)
   have hp : Pairwise fun o o' ↦ ¬ (u o).IsEquiv (u o') := by
-    rintro (_ | w) (_ | w') hne he
+    rintro (- | w) (- | w') hne he
     exacts [hne rfl, h w' he, h w he.symm, hne congr(some $(InfinitePlace.eq_iff_isEquiv.mpr he))]
   -- `a` is large at `v` and small at all infinite places, so its powers contradict the bound `B`.
   obtain ⟨a, ha, hall⟩ := AbsoluteValue.exists_one_lt_lt_one_pi_of_not_isEquiv hu hp none

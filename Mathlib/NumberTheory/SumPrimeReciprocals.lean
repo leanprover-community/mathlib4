@@ -22,8 +22,10 @@ converges if and only if `r < -1`; see `Nat.Primes.summable_rpow`.
 
 ## References
 
-See the sixth proof for the infinity of primes in Chapter 1 of [aigner1999proofs].
-The proof is due to Erdős.
+See the sixth proof for the infinity of primes in Chapter 1 of
+{cite "aigner1999proofs"}[Aigner–Ziegler 1998]. The proof is due to Erdős.
+
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
 -/
 
 open scoped Finset
@@ -122,6 +124,7 @@ theorem not_summable_one_div_on_primes :
 set_option backward.isDefEq.respectTransparency false in
 /-- The sum over the reciprocals of the primes diverges. -/
 theorem Nat.Primes.not_summable_one_div : ¬ Summable (fun p : Nat.Primes ↦ (1 / p : ℝ)) := by
+  -- faster than `exact`
   convert! summable_subtype_iff_indicator.mp.mt not_summable_one_div_on_primes
 
 /-- The series over `p^r` for primes `p` converges if and only if `r < -1`. -/

@@ -13,9 +13,6 @@ public import Mathlib.Topology.Sets.Opens
 import Mathlib.CategoryTheory.Limits.Preorder
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of open sets in a topological space.
 
@@ -397,7 +394,7 @@ lemma map_functorObj {X Y : TopCat.{u}} {f : X ⟶ Y} (hf : IsInducing f)
     (U : Opens X) :
     (Opens.map f).obj (hf.functorObj U) = U := by
   apply le_antisymm
-  · rintro x ⟨_, ⟨s, rfl⟩, _, ⟨rfl : _ = U, rfl⟩, hx : f x ∈ s⟩; exact hx
+  · rintro x ⟨-, ⟨s, rfl⟩, -, ⟨rfl : _ = U, rfl⟩, hx : f x ∈ s⟩; exact hx
   · intro x hx
     obtain ⟨U, hU⟩ := U
     obtain ⟨t, ht, rfl⟩ := hf.isOpen_iff.mp hU

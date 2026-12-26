@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar multiplication on ℒp space
 -/
@@ -92,7 +89,7 @@ variable {𝕜 : Type*} [NormedRing 𝕜]
 theorem eLpNorm_const_smul_le' [ContinuousConstSMul 𝕜 ε] :
     eLpNorm (c • f) p μ ≤ ‖c‖ₑ * eLpNorm f p μ := by
   by_cases hf : AEStronglyMeasurable f μ
-  · refine eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul' (hf.const_smul c)
+  · exact eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul' (hf.const_smul c)
       (Eventually.of_forall fun _ => le_of_eq (eNorm_smul ..)) _
   rw [eLpNorm_of_not_aestronglyMeasurable hf]
   rcases eq_or_ne c 0 with rfl | hc
@@ -165,7 +162,7 @@ theorem eLpNorm_const_mul_ennreal {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hf :
   rcases eq_or_ne p 0 with rfl | hp
   · simp [hf, hcf]
   rcases eq_or_ne p ∞ with rfl | hp'
-  · simp only [eLpNorm_exponent_top, hf, hcf, eLpNormEssSup, eNorm_eq_self, c.essSup_const_mul]
+  · simp [hf, hcf, eLpNormEssSup, c.essSup_const_mul]
   simp only [eLpNorm_eq_eLpNorm' hp hp', hf, (hf.aemeasurable.const_mul c).aestronglyMeasurable]
   exact eLpNorm'_const_mul_ennreal (ENNReal.toReal_pos hp hp') hf
 

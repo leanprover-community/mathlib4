@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Basic.Rel
 public import Mathlib.Data.Finset.Lattice.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pseudometrics as bundled functions
 
@@ -134,7 +131,7 @@ protected lemma nonneg (d : PseudoMetric X R) (x y : X) : 0 ≤ d x y := by
   by_contra! H
   have : d x x < 0 := by
     calc d x x ≤ d x y + d y x := d.triangle' x y x
-      _ < 0 + 0 := by refine add_lt_add H (d.symm x y ▸ H)
+      _ < 0 + 0 := add_lt_add H (d.symm x y ▸ H)
       _ = 0 := by simp
   exact this.ne (d.refl x)
 

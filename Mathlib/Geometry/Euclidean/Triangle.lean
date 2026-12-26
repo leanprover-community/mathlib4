@@ -11,9 +11,6 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangles
 
@@ -160,7 +157,7 @@ theorem angle_eq_angle_add_add_angle_add (x : V) {y : V} (hy : y ≠ 0) :
     (cos_angle_eq_cos_angle_add_add_angle_add hx hy)
     (sin_angle_eq_sin_angle_add_add_angle_add hx hy)
   rw [add_comm y x] at h
-  obtain ⟨_, ⟨n, rfl⟩, h⟩ := (QuotientAddGroup.mk'_eq_mk' _).mp h
+  obtain ⟨-, ⟨n, rfl⟩, h⟩ := (QuotientAddGroup.mk'_eq_mk' _).mp h
   simp only at h
   have : -1 < n := by
     replace h := h.ge

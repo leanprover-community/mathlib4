@@ -11,9 +11,6 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Order.UpperLower.Fibration
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inseparable points in a topological space
 
@@ -62,7 +59,7 @@ theorem specializes_tfae (x y : X) :
   tfae_have 1 → 2 := (pure_le_nhds _).trans
   tfae_have 2 → 3 := fun h s hso hy => h (hso.mem_nhds hy)
   tfae_have 3 → 4 := fun h s hsc hx => of_not_not fun hy => h sᶜ hsc.isOpen_compl hy hx
-  tfae_have 4 → 5 := fun h => h _ isClosed_closure (subset_closure <| mem_singleton _)
+  tfae_have 4 → 5 := fun h => h _ isClosed_closure (subset_closure <| mem_singleton_self _)
   tfae_have 6 ↔ 5 := isClosed_closure.closure_subset_iff.trans singleton_subset_iff
   tfae_have 5 ↔ 7 := by
     rw [mem_closure_iff_clusterPt, principal_singleton]
@@ -333,7 +330,7 @@ lemma stableUnderSpecialization_iff_exists_sUnion_eq {s : Set X} :
     StableUnderSpecialization s ↔ ∃ (S : Set (Set X)), (∀ s ∈ S, IsClosed s) ∧ ⋃₀ S = s := by
   refine ⟨fun H ↦ ⟨(fun x : X ↦ closure {x}) '' s, ?_, ?_⟩, fun ⟨S, hS, e⟩ ↦ e ▸
     stableUnderSpecialization_sUnion S (fun x hx ↦ (hS x hx).stableUnderSpecialization)⟩
-  · rintro _ ⟨_, _, rfl⟩; exact isClosed_closure
+  · rintro - ⟨-, -, rfl⟩; exact isClosed_closure
   · conv_rhs => rw [← H.Union_eq]
     simp
 

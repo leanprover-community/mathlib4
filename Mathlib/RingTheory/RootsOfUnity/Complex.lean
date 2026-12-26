@@ -10,11 +10,6 @@ public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complex roots of unity
 
@@ -123,7 +118,7 @@ nonrec theorem mem_rootsOfUnity (n : ℕ) [NeZero n] (x : Units ℂ) :
     rw [← H, ← exp_natCast_mul]
     congr 1
     ring
-  · rintro ⟨i, _, H⟩
+  · rintro ⟨i, -, H⟩
     rw [← H, ← exp_natCast_mul, exp_eq_one_iff]
     use i
     simp [field]

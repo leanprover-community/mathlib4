@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Ring
 
 import Mathlib.Data.Nat.GCD.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Central binomial coefficients
 
@@ -122,7 +119,7 @@ theorem four_pow_le_two_mul_self_mul_centralBinom :
       4 ^ (n + 4) ≤ (n + 4) * centralBinom (n + 4) :=
         (four_pow_lt_mul_centralBinom _ le_add_self).le
       _ ≤ 2 * (n + 4) * centralBinom (n + 4) := by
-        rw [mul_assoc]; refine Nat.le_mul_of_pos_left _ zero_lt_two
+        rw [mul_assoc]; exact Nat.le_mul_of_pos_left _ zero_lt_two
 
 theorem four_pow_le_two_mul_add_one_mul_centralBinom (n : ℕ) :
     4 ^ n ≤ (2 * n + 1) * centralBinom n := by

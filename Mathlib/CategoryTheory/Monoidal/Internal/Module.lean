@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 
 import Mathlib.Tactic.SuppressCompilation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Mon (ModuleCat R) ≌ AlgCat R`
 
@@ -58,7 +55,7 @@ def MonObj.toRing (A : ModuleCat.{u} R) [MonObj A] : Ring A :=
       convert! congr($(ModuleCat.hom_ext_iff.mp (mul_one A)) (x ⊗ₜ (1 : R)))
       rw [MonoidalCategory.rightUnitor_hom_apply, one_smul]
     mul_assoc := fun x y z => by
-      convert! congr($(ModuleCat.hom_ext_iff.mp (mul_assoc A)) (x ⊗ₜ y ⊗ₜ z))
+      exact congr($(ModuleCat.hom_ext_iff.mp (mul_assoc A)) (x ⊗ₜ y ⊗ₜ z))
     left_distrib := fun x y z => by
       convert μ[A].hom.map_add (x ⊗ₜ y) (x ⊗ₜ z)
       rw [← TensorProduct.tmul_add]
@@ -156,7 +153,7 @@ def inverseObj (A : AlgCat.{u} R) : MonObj (ModuleCat.of R A) where
     erw [LinearMap.mul'_apply, LinearMap.mul'_apply]
     dsimp only [id_coe, id_eq]
     erw [TensorProduct.mk_apply, TensorProduct.mk_apply, mul'_apply, LinearMap.id_apply, mul'_apply]
-    simp only [_root_.mul_assoc]
+    simp [_root_.mul_assoc]
 
 attribute [local instance] inverseObj
 

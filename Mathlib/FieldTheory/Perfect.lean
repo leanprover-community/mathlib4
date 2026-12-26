@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.FieldTheory.Separable
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Perfect fields and rings
 
@@ -194,12 +191,12 @@ theorem frobenius_apply_frobeniusEquiv_symm (x : R) :
 
 @[simp]
 theorem frobenius_comp_frobeniusEquiv_symm :
-    (frobenius R p).comp (frobeniusEquiv R p).symm = RingHom.id R := by
+    (frobenius R p).comp (frobeniusEquiv R p).symm.toRingHom = RingHom.id R := by
   ext; simp
 
 @[simp]
 theorem frobeniusEquiv_symm_comp_frobenius :
-    ((frobeniusEquiv R p).symm : R →+* R).comp (frobenius R p) = RingHom.id R := by
+    (frobeniusEquiv R p).symm.toRingHom.comp (frobenius R p) = RingHom.id R := by
   ext; simp
 
 @[simp]
@@ -269,9 +266,9 @@ end commute
 theorem injective_pow_p {x y : R} (h : x ^ p = y ^ p) : x = y := (frobeniusEquiv R p).injective h
 
 lemma polynomial_expand_eq (f : R[X]) :
-    expand R p f = (f.map (frobeniusEquiv R p).symm) ^ p := by
-  rw [← (f.map (S := R) (frobeniusEquiv R p).symm).map_frobenius_expand p, map_expand, map_map,
-    frobenius_comp_frobeniusEquiv_symm, map_id]
+    expand R p f = (f.map (frobeniusEquiv R p).symm.toRingHom) ^ p := by
+  rw [← (f.map (S := R) (frobeniusEquiv R p).symm.toRingHom).map_frobenius_expand p, map_expand,
+    map_map, frobenius_comp_frobeniusEquiv_symm, map_id]
 
 @[simp]
 theorem not_irreducible_expand (R p) [CommSemiring R] [Fact p.Prime] [CharP R p] [PerfectRing R p]
@@ -349,7 +346,7 @@ instance Algebra.IsAlgebraic.isSeparable_of_perfectField {K L : Type*} [Field K]
 /-- If `L / K` is an algebraic extension, `K` is a perfect field, then so is `L`. -/
 theorem Algebra.IsAlgebraic.perfectField (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] [PerfectField K] : PerfectField L := ⟨fun {f} hf ↦ by
-  obtain ⟨_, _, hi, h⟩ := hf.exists_dvd_monic_irreducible_of_isIntegral (K := K)
+  obtain ⟨_, -, hi, h⟩ := hf.exists_dvd_monic_irreducible_of_isIntegral (K := K)
   exact (PerfectField.separable_of_irreducible hi).map |>.of_dvd h⟩
 
 theorem PerfectField.of_ringEquiv {K L : Type*} [Field K] [Field L] (h : K ≃+* L) [PerfectField K] :

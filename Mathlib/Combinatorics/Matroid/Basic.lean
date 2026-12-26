@@ -68,7 +68,8 @@ There are a few design decisions worth discussing.
   and that all lack nice properties.
   Many different competing notions of infinite matroid were studied through the years;
   in fact, the problem of which definition is the best was only really solved in 2013,
-  when Bruhn et al. [2] showed that there is a unique 'reasonable' notion of an infinite matroid
+  when {cite "bruhnDiestelKriesellPendavinghWollan2013"}[Bruhn et al. 2013] showed that there is
+  a unique 'reasonable' notion of an infinite matroid
   (these objects had previously defined by Higgs under the name 'B-matroid').
   These are defined by adding one carefully chosen axiom to the standard set,
   and adapting existing axioms to not mention set cardinalities;
@@ -89,7 +90,8 @@ There are a few design decisions worth discussing.
   all bases of a finite matroid `M` are finite and have the same cardinality;
   this cardinality is an important invariant known as the 'rank' of `M`.
   For infinite matroids, bases are not in general equicardinal;
-  in fact the equicardinality of bases of infinite matroids is independent of ZFC [3].
+  in fact the equicardinality of bases of infinite matroids is independent of ZFC
+  ({cite "bowlerGeschke2015"}[Bowler–Geschke 2015]).
   What is still true is that either all bases are finite and equicardinal,
   or all bases are infinite. This means that the natural notion of 'size'
   for a set in matroid theory is given by the function `Set.encard`, which
@@ -154,11 +156,10 @@ There are a few design decisions worth discussing.
 
 ## References
 
-* [J. Oxley, Matroid Theory][oxley2011]
-* [H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
-  Adv. Math 239 (2013), 18-46][bruhnDiestelKriesellPendavinghWollan2013]
-* [N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
-  Proc. Amer. Math. Soc. 144 (2016), 459-471][bowlerGeschke2015]
+* {cite "oxley2011"}[J. Oxley, _Matroid Theory_]
+* {cite "bruhnDiestelKriesellPendavinghWollan2013"}[H. Bruhn, R. Diestel, M. Kriesell, R.
+  Pendavingh, P. Wollan, _Axioms for infinite matroids_]
+* {cite "bowlerGeschke2015"}[N. Bowler, S. Geschke, _Self-dual uniform matroids on infinite sets_]
 -/
 
 @[expose] public section
@@ -167,7 +168,7 @@ assert_not_exists Field
 
 open Set
 
-/-- A predicate `P` on sets satisfies the **exchange property** if,
+/-- A predicate `P` on sets satisfies the *exchange property* if,
 for all `X` and `Y` satisfying `P` and all `a ∈ X \ Y`, there exists `b ∈ Y \ X` so that
 swapping `a` for `b` in `X` maintains `P`. -/
 def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=
@@ -642,13 +643,13 @@ theorem IsBase.dep_of_insert (hB : M.IsBase B) (heB : e ∉ B) (he : e ∈ M.E :
     M.Dep (insert e B) := hB.dep_of_ssubset (ssubset_insert heB) (insert_subset he hB.subset_ground)
 
 theorem IsBase.mem_of_insert_indep (hB : M.IsBase B) (heB : M.Indep (insert e B)) : e ∈ B :=
-  by_contra fun he ↦ (hB.dep_of_insert he (heB.subset_ground (mem_insert _ _))).not_indep heB
+  by_contra fun he ↦ (hB.dep_of_insert he (heB.subset_ground (mem_insert_self _ _))).not_indep heB
 
 /-- If the difference of two IsBases is a singleton, then they differ by an insertion/removal -/
 theorem IsBase.eq_exchange_of_sdiff_eq_singleton (hB : M.IsBase B) (hB' : M.IsBase B')
     (h : B \ B' = {e}) : ∃ f ∈ B' \ B, B' = (insert f B) \ {e} := by
-  obtain ⟨f, hf, hb⟩ := hB.exchange hB' (h.symm.subset (mem_singleton e))
-  have hne : f ≠ e := by rintro rfl; exact hf.2 (h.symm.subset (mem_singleton f)).1
+  obtain ⟨f, hf, hb⟩ := hB.exchange hB' (h.symm.subset (mem_singleton_self e))
+  have hne : f ≠ e := by rintro rfl; exact hf.2 (h.symm.subset (mem_singleton_self f)).1
   rw [insert_sdiff_singleton_comm hne] at hb
   refine ⟨f, hf, (hb.eq_of_subset_isBase hB' ?_).symm⟩
   rw [sdiff_subset_iff, insert_subset_iff, union_comm, ← sdiff_subset_iff, h,
@@ -940,7 +941,7 @@ theorem IsBasis.mem_of_insert_indep (hI : M.IsBasis I X) (he : e ∈ X) (hIe : M
 
 theorem IsBasis'.mem_of_insert_indep (hI : M.IsBasis' I X) (he : e ∈ X)
     (hIe : M.Indep (insert e I)) : e ∈ I :=
-  hI.isBasis_inter_ground.mem_of_insert_indep ⟨he, hIe.subset_ground (mem_insert _ _)⟩ hIe
+  hI.isBasis_inter_ground.mem_of_insert_indep ⟨he, hIe.subset_ground (mem_insert_self _ _)⟩ hIe
 
 theorem IsBasis.not_isBasis_of_ssubset (hI : M.IsBasis I X) (hJI : J ⊂ I) : ¬ M.IsBasis J X :=
   fun h ↦ hJI.ne (h.eq_of_subset_indep hI.indep hJI.subset hI.subset)
@@ -1025,7 +1026,7 @@ theorem IsBasis.iUnion_isBasis_iUnion {ι : Type _} (X I : ι → Set α)
     M.IsBasis (⋃ i, I i) (⋃ i, X i) := by
   refine h_ind.isBasis_of_forall_insert
     (iUnion_subset (fun i ↦ (hI i).subset.trans (subset_iUnion _ _))) ?_
-  rintro e ⟨⟨_, ⟨⟨i, hi, rfl⟩, (hes : e ∈ X i)⟩⟩, he'⟩
+  rintro e ⟨⟨-, ⟨⟨i, hi, rfl⟩, (hes : e ∈ X i)⟩⟩, he'⟩
   rw [mem_iUnion, not_exists] at he'
   refine ((hI i).insert_dep ⟨hes, he' _⟩).superset (insert_subset_insert (subset_iUnion _ _)) ?_
   rw [insert_subset_iff, iUnion_subset_iff, and_iff_left (fun i ↦ (hI i).indep.subset_ground)]
@@ -1122,7 +1123,7 @@ theorem finite_setOfPred_matroid {E : Set α} (hE : E.Finite) :
     exact ext_isBase hMM'.1 (fun B _ ↦ hMM'.2 B)
   rw [← Set.finite_image_iff hf.injOn]
   refine (hE.finite_subsets.prod hE.finite_subsets.finite_subsets).subset ?_
-  rintro _ ⟨M, hE : M.E ⊆ E, rfl⟩
+  rintro - ⟨M, hE : M.E ⊆ E, rfl⟩
   simp only [Set.mem_prod, Set.mem_ofPred_eq]
   exact ⟨hE, fun B hB ↦ hB.subset_ground.trans hE⟩
 

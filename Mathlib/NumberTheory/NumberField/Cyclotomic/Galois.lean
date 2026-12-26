@@ -10,11 +10,7 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.NumberTheory.MulChar.Duality
 
 import Mathlib.FieldTheory.Finite.Extension
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Galois theory for cyclotomic fields
@@ -139,13 +135,13 @@ theorem galEquivZMod_stabilizer :
   have : IsGalois ℚ K := IsCyclotomicExtension.isGalois {n} ℚ K
   apply SetLike.ext'
   refine Set.eq_of_subset_of_card_le ?_ ?_
-  · rintro _ ⟨σ, hσ, rfl⟩
+  · rintro - ⟨σ, hσ, rfl⟩
     exact mem_zpowers_galEquivZMod_of_mem_stabilizer n K p P hn hσ
   · replace hn : ¬ p ∣ n := (Nat.Prime.coprime_iff_not_dvd hp.out).mp hn
     rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card, SetLike.coe_sort_coe, Nat.card_zpowers,
       MulEquiv.mapSubgroup_apply, Subgroup.coe_map]
     change _ ≤ Nat.card ((galEquivZMod n K).toEquiv '' _)
-    rw [Nat.card_image_equiv, SetLike.coe_sort_coe, Ideal.card_stabilizer_eq (span {(p : ℤ)}),
+    rw [Nat.card_image_equiv, SetLike.coe_sort_coe, card_stabilizer_eq Gal(K/ℚ) (span {(p : ℤ)}),
       ramificationIdxIn_eq_of_not_dvd p K hn, one_mul, ← orderOf_injective _ Units.coeHom_injective,
       Units.coeHom_apply, ZMod.coe_unitOfCoprime, inertiaDegIn_eq_of_not_dvd p K hn]
 

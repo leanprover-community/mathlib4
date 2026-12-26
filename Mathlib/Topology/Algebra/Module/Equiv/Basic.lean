@@ -9,9 +9,6 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous linear equivalences
 
@@ -175,7 +172,7 @@ theorem coe_coe (e : M₁ ≃SL[σ₁₂] M₂) : ⇑(e : M₁ →SL[σ₁₂] M
 
 theorem toLinearEquiv_injective :
     Function.Injective (toLinearEquiv : (M₁ ≃SL[σ₁₂] M₂) → M₁ ≃ₛₗ[σ₁₂] M₂) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]
@@ -246,11 +243,11 @@ protected theorem continuousWithinAt (e : M₁ ≃SL[σ₁₂] M₂) {s : Set M�
     ContinuousWithinAt (e : M₁ → M₂) s x :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuousOn_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁}
-    {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁}
+    {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.toHomeomorph.comp_continuousOn_iff _ _
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 
@@ -583,10 +580,10 @@ def arrowCongrEquiv (e₁₂ : M₁ ≃SL[σ₁₂] M₂) (e₄₃ : M₄ ≃SL[
   invFun f := (e₄₃.symm : M₃ →SL[σ₃₄] M₄).comp (f.comp (e₁₂ : M₁ →SL[σ₁₂] M₂))
   left_inv f :=
     ContinuousLinearMap.ext fun x => by
-      simp only [ContinuousLinearMap.comp_apply, symm_apply_apply, coe_coe]
+      simp
   right_inv f :=
     ContinuousLinearMap.ext fun x => by
-      simp only [ContinuousLinearMap.comp_apply, apply_symm_apply, coe_coe]
+      simp
 
 /-- A pair of continuous (semi)linear equivalences generates a linear equivalence between the spaces
 of continuous linear maps. See also `ContinuousLinearEquiv.arrowCongr`. -/

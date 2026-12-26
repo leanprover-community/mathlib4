@@ -15,12 +15,6 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Order.Setoid.Basic
 
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Algebra.Group.Subgroup.Map
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of group actions
 
@@ -85,8 +79,8 @@ theorem subsingleton_orbit_iff_mem_fixedPoints {a : α} :
   rw [mem_fixedPoints]
   constructor
   · exact fun h m ↦ h (mem_orbit a m) (mem_orbit_self a)
-  · rintro h _ ⟨m, rfl⟩ y ⟨p, rfl⟩
-    simp only [h]
+  · rintro h - ⟨m, rfl⟩ y ⟨p, rfl⟩
+    simp [h]
 
 @[to_additive mem_fixedPoints_iff_card_orbit_eq_one]
 theorem mem_fixedPoints_iff_card_orbit_eq_one {a : α} [Fintype (orbit M a)] :
@@ -350,8 +344,8 @@ theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     use g⁻¹ • x
     constructor
     · apply hyp g⁻¹ (inv_mem hg)
-      simp only [Set.smul_mem_smul_set_iff, hx]
-    · simp only [smul_inv_smul]
+      simp [hx]
+    · simp
 
 @[to_additive (attr := simp)]
 theorem stabilizer_subgroupOf (H : Subgroup G) (a : α) :

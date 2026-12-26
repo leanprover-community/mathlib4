@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Covering.VitaliFamily
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vitali covering theorems
 
@@ -40,7 +37,7 @@ This version is given in `Vitali.vitaliFamily`.
 
 @[expose] public section
 
-variable {α ι : Type*}
+variable {X ι : Type*}
 
 open Set Metric MeasureTheory TopologicalSpace Filter
 open scoped NNReal ENNReal Topology
@@ -59,7 +56,7 @@ element `b` of `u` of size larger than that of `a` up to `τ`, i.e., `δ b ≥ �
 We state the lemma slightly more generally, with an indexed family of sets `B a` for `a ∈ t`, for
 wider applicability.
 -/
-theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set α) (t : Set ι) (δ : ι → ℝ)
+theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set X) (t : Set ι) (δ : ι → ℝ)
     (τ : ℝ) (hτ : 1 < τ) (δnonneg : ∀ a ∈ t, 0 ≤ δ a) (R : ℝ) (δle : ∀ a ∈ t, δ a ≤ R)
     (hne : ∀ a ∈ t, (B a).Nonempty) :
     ∃ u ⊆ t,
@@ -147,7 +144,7 @@ theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set α) (t : 
       -- thanks to the good choice of `a'`. This is the desired inequality.
       simp only [← disjoint_iff_inter_eq_empty] at H
       rcases mem_insert_iff.1 ba'u with (rfl | H')
-      · refine ⟨b, mem_insert _ _, hcb, ?_⟩
+      · refine ⟨b, mem_insert_self _ _, hcb, ?_⟩
         calc
           δ c ≤ m := le_csSup bddA (mem_image_of_mem _ ⟨ct, H⟩)
           _ = τ * (m / τ) := by field
@@ -159,17 +156,17 @@ theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set α) (t : 
 extract a disjoint subfamily `u ⊆ t` so that all balls in `t` are covered by the τ-times
 dilations of balls in `u`, for some `τ > 3`. -/
 theorem exists_disjoint_subfamily_covering_enlargement_closedBall
-    [PseudoMetricSpace α] (t : Set ι)
-    (x : ι → α) (r : ι → ℝ) (R : ℝ) (hr : ∀ a ∈ t, r a ≤ R) (τ : ℝ) (hτ : 3 < τ) :
+    [PseudoMetricSpace X] (t : Set ι)
+    (x : ι → X) (r : ι → ℝ) (R : ℝ) (hr : ∀ a ∈ t, r a ≤ R) (τ : ℝ) (hτ : 3 < τ) :
     ∃ u ⊆ t,
       (u.PairwiseDisjoint fun a => closedBall (x a) (r a)) ∧
         ∀ a ∈ t, ∃ b ∈ u, closedBall (x a) (r a) ⊆ closedBall (x b) (τ * r b) := by
-  rcases eq_empty_or_nonempty t with (rfl | _)
+  rcases eq_empty_or_nonempty t with (rfl | -)
   · exact ⟨∅, Subset.refl _, pairwiseDisjoint_empty, by simp⟩
   by_cases! ht : ∀ a ∈ t, r a < 0
   · exact ⟨t, Subset.rfl, fun a ha b _ _ => by
-      simp only [closedBall_eq_empty.2 (ht a ha), empty_disjoint, Function.onFun],
-      fun a ha => ⟨a, ha, by simp only [closedBall_eq_empty.2 (ht a ha), empty_subset]⟩⟩
+      simp [closedBall_eq_empty.2 (ht a ha), Function.onFun],
+      fun a ha => ⟨a, ha, by simp [closedBall_eq_empty.2 (ht a ha)]⟩⟩
   let t' := { a ∈ t | 0 ≤ r a }
   rcases exists_disjoint_subfamily_covering_enlargement (fun a => closedBall (x a) (r a)) t' r
       ((τ - 1) / 2) (by linarith) (fun a ha => ha.2) R (fun a ha => hr a ha.1) fun a ha =>
@@ -186,8 +183,8 @@ theorem exists_disjoint_subfamily_covering_enlargement_closedBall
   rcases le_or_gt 0 (r a) with (h'a | h'a)
   · exact A a ⟨ha, h'a⟩
   · rcases ht with ⟨b, rb⟩
-    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, _⟩
-    exact ⟨c, cu, by simp only [closedBall_eq_empty.2 h'a, empty_subset]⟩
+    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, -⟩
+    exact ⟨c, cu, by simp [closedBall_eq_empty.2 h'a]⟩
 
 /- Note: it seems easier to do the analogous proof again than to apply the previous one, because the
 interior of a closed ball may not equal the open ball. -/
@@ -196,17 +193,17 @@ interior of a closed ball may not equal the open ball. -/
 extract a disjoint subfamily `u ⊆ t` so that all balls in `t` are covered by the τ-times
 dilations of balls in `u`, for some `τ > 3`. -/
 theorem exists_disjoint_subfamily_covering_enlargement_ball
-    [PseudoMetricSpace α] (t : Set ι)
-    (x : ι → α) (r : ι → ℝ) (R : ℝ) (hr : ∀ a ∈ t, r a ≤ R) (τ : ℝ) (hτ : 3 < τ) :
+    [PseudoMetricSpace X] (t : Set ι)
+    (x : ι → X) (r : ι → ℝ) (R : ℝ) (hr : ∀ a ∈ t, r a ≤ R) (τ : ℝ) (hτ : 3 < τ) :
     ∃ u ⊆ t,
       (u.PairwiseDisjoint fun a => ball (x a) (r a)) ∧
         ∀ a ∈ t, ∃ b ∈ u, ball (x a) (r a) ⊆ ball (x b) (τ * r b) := by
-  rcases eq_empty_or_nonempty t with (rfl | _)
+  rcases eq_empty_or_nonempty t with (rfl | -)
   · exact ⟨∅, Subset.refl _, pairwiseDisjoint_empty, by simp⟩
   by_cases! ht : ∀ a ∈ t, r a ≤ 0
   · exact ⟨t, Subset.rfl, fun a ha b _ _ => by
-      simp only [ball_eq_empty.2 (ht a ha), empty_disjoint, Function.onFun],
-      fun a ha => ⟨a, ha, by simp only [ball_eq_empty.2 (ht a ha), empty_subset]⟩⟩
+      simp [ball_eq_empty.2 (ht a ha), Function.onFun],
+      fun a ha => ⟨a, ha, by simp [ball_eq_empty.2 (ht a ha)]⟩⟩
   let t' := { a ∈ t | 0 < r a }
   rcases exists_disjoint_subfamily_covering_enlargement (fun a => ball (x a) (r a)) t' r
       ((τ - 1) / 2) (by linarith) (fun a ha => ha.2.le) R (fun a ha => hr a ha.1) fun a ha =>
@@ -223,8 +220,8 @@ theorem exists_disjoint_subfamily_covering_enlargement_ball
   rcases lt_or_ge 0 (r a) with (h'a | h'a)
   · exact A a ⟨ha, h'a⟩
   · rcases ht with ⟨b, rb⟩
-    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, _⟩
-    exact ⟨c, cu, by simp only [ball_eq_empty.2 h'a, empty_subset]⟩
+    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, -⟩
+    exact ⟨c, cu, by simp [ball_eq_empty.2 h'a]⟩
 
 /-- The measurable **Vitali covering theorem**.
 
@@ -239,9 +236,9 @@ that covers almost all `s`.
 For more flexibility, we give a statement with a parameterized family of sets.
 -/
 theorem exists_disjoint_covering_ae
-    [PseudoMetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
-    [SecondCountableTopology α] (μ : Measure α) [IsLocallyFiniteMeasure μ] (s : Set α) (t : Set ι)
-    (C : α → ℝ≥0) (r : ι → ℝ) (c : ι → α) (B : ι → Set α)
+    [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [SecondCountableTopology X] (μ : Measure X) [IsLocallyFiniteMeasure μ] (s : Set X) (t : Set ι)
+    (C : X → ℝ≥0) (r : ι → ℝ) (c : ι → X) (B : ι → Set X)
     (hB : ∀ a ∈ t, B a ⊆ closedBall (c a) (r a))
     (μB : ∀ a ∈ t, μ (closedBall (c a) (3 * r a)) ≤ C (c a) * μ (B a))
     (ht : ∀ a ∈ t, (interior (B a)).Nonempty) (h't : ∀ a ∈ t, IsClosed (B a))
@@ -361,7 +358,7 @@ theorem exists_disjoint_covering_ae
     intro x ⟨hxs, hx⟩
     obtain ⟨n, hn⟩ := exists_nat_ge (C x)
     obtain ⟨k, hk⟩ : ∃ k, x ∈ U.set k := by simpa [← U.spanning] using mem_univ x
-    refine mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
+    exact mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
       (le_max_right _ _) hk⟩, hn.trans (Nat.cast_le.2 (le_max_left _ _))⟩, hx⟩
   refine measure_mono_null this (measure_iUnion_null fun n ↦ ?_)
   -- the measure of the uncovered part of `s n` is at most `1 / m` for any `m ≥ n`.
@@ -385,9 +382,9 @@ that covers almost all `s`.
 For more flexibility, we give a statement with a parameterized family of sets.
 -/
 theorem exists_disjoint_covering_ae'
-    [PseudoMetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
-    [SecondCountableTopology α] (μ : Measure α) [IsLocallyFiniteMeasure μ] (s : Set α) (t : Set ι)
-    (C : α → ℝ≥0) (r : ι → ℝ) (c : ι → α) (B : ι → Set α)
+    [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [SecondCountableTopology X] (μ : Measure X) [IsLocallyFiniteMeasure μ] (s : Set X) (t : Set ι)
+    (C : X → ℝ≥0) (r : ι → ℝ) (c : ι → X) (B : ι → Set X)
     (hB : ∀ a ∈ t, B a ⊆ closedBall (c a) (r a))
     (μB : ∀ a ∈ t, μ (closedBall (c a) (3 * r a)) ≤ C (c a) * μ (B a))
     (ht : ∀ a ∈ t, (interior (B a)).Nonempty) (h't : ∀ a ∈ t, IsClosed (B a))
@@ -398,7 +395,7 @@ theorem exists_disjoint_covering_ae'
   intro x hx ε hε
   specialize hf x hx
   rw [frequently_nhdsWithin_iff, frequently_nhds_iff] at hf
-  obtain ⟨_, _, ⟨a, ha₁, ha₂, ha₃⟩, _⟩ := hf (Ioo (-ε) ε) (by grind) isOpen_Ioo
+  obtain ⟨_, _, ⟨a, ha₁, ha₂, ha₃⟩, -⟩ := hf (Ioo (-ε) ε) (by grind) isOpen_Ioo
   exact ⟨a, ha₁, by grind, ha₃⟩
 
 /-- Assume that around every point `x` there are arbitrarily small scales at which the measure is
@@ -406,8 +403,8 @@ doubling, with a doubling constant `C x` that may depend on `x`. Then the set of
 with nonempty interior contained in `closedBall x r` and covering a proportion `1 / C x` of the ball
 `closedBall x (3 * r)` forms a Vitali family.
 This is essentially a restatement of the measurable Vitali theorem. -/
-protected def vitaliFamily [PseudoMetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
-    [SecondCountableTopology α] (μ : Measure α) [IsLocallyFiniteMeasure μ] (C : α → ℝ≥0)
+protected def vitaliFamily [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [SecondCountableTopology X] (μ : Measure X) [IsLocallyFiniteMeasure μ] (C : X → ℝ≥0)
     (h : ∀ x, ∃ᶠ r in 𝓝[>] 0, μ (closedBall x (3 * r)) ≤ C x * μ (closedBall x r)) :
     VitaliFamily μ where
   setsAt x := { a | IsClosed a ∧ (interior a).Nonempty ∧
@@ -422,7 +419,7 @@ protected def vitaliFamily [PseudoMetricSpace α] [MeasurableSpace α] [OpensMea
     exact (nonempty_ball.2 rpos).mono ball_subset_interior_closedBall
   covering := by
     intro s f fsubset ffine
-    let t : Set (ℝ × α × Set α) :=
+    let t : Set (ℝ × X × Set X) :=
       { p | p.2.2 ⊆ closedBall p.2.1 p.1 ∧ μ (closedBall p.2.1 (3 * p.1)) ≤ C p.2.1 * μ p.2.2 ∧
             (interior p.2.2).Nonempty ∧ IsClosed p.2.2 ∧ p.2.2 ∈ f p.2.1 ∧ p.2.1 ∈ s }
     have A : ∀ x ∈ s, ∀ ε : ℝ, ε > 0 → ∃ p, p ∈ t ∧ p.1 ≤ ε ∧ p.2.1 = x := by
@@ -437,7 +434,7 @@ protected def vitaliFamily [PseudoMetricSpace α] [MeasurableSpace α] [OpensMea
     rcases exists_disjoint_covering_ae μ s t C (fun p => p.1) (fun p => p.2.1) (fun p => p.2.2)
         (fun p hp => hp.1) (fun p hp => hp.2.1) (fun p hp => hp.2.2.1) (fun p hp => hp.2.2.2.1) A
       with ⟨t', t't, _, t'_disj, μt'⟩
-    refine ⟨(fun p : ℝ × α × Set α => p.2) '' t', ?_, ?_, ?_, ?_⟩
+    refine ⟨(fun p : ℝ × X × Set X => p.2) '' t', ?_, ?_, ?_, ?_⟩
     · rintro - ⟨q, hq, rfl⟩
       exact (t't hq).2.2.2.2.2
     · rintro p ⟨q, hq, rfl⟩ p' ⟨q', hq', rfl⟩ hqq'

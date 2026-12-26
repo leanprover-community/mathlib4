@@ -30,7 +30,8 @@ cardinality `< κ'`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -430,7 +431,7 @@ variable (κ) in
 lemma isCardinalFilteredGenerator_hasCardinalLTWithTerminal :
     (hasCardinalLTWithTerminal κ).IsCardinalFilteredGenerator κ where
   le_isCardinalPresentable := by
-    rintro J ⟨_, _⟩
+    rintro J ⟨_, -⟩
     rwa [isCardinalPresentable_iff, J.isCardinalPresentable_iff']
   exists_colimitsOfShape J :=
     ⟨_, inferInstance, inferInstance, ⟨{

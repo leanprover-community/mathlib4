@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Girth of a simple graph
 
@@ -63,7 +60,7 @@ lemma egirth_anti : Antitone (egirth : SimpleGraph α → ℕ∞) :=
 lemma exists_egirth_eq_length :
     (∃ (a : α) (w : G.Walk a a), w.IsCycle ∧ G.egirth = w.length) ↔ ¬ G.IsAcyclic := by
   refine ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨a, w, hw, _⟩ hG
+  · rintro ⟨a, w, hw, -⟩ hG
     exact hG _ hw
   · simp_rw [← egirth_eq_top, ← Ne.eq_def, egirth, iInf_subtype', iInf_sigma',
       ENat.iInf_natCast_ne_top, ← exists_prop, Subtype.exists', Sigma.exists', eq_comm] at h ⊢
@@ -91,6 +88,18 @@ lemma egirth_le_two_mul_ediam_add_one (h : ¬ G.IsAcyclic) : G.egirth ≤ 2 * G.
     grind [ENat.natCast_le_natCast, take_length, IsCycle.egirth_le_length]
   have h2 : (w.length : ℕ∞) ≤ 2 * (w.length / 2 :) + 1 := by norm_cast; lia
   grw [hwl, h2, half_g_le_edist, natCast_dist_le_edist, edist_le_ediam]
+
+lemma Walk.IsCycle.of_length_le_egirth {a} {w : G.Walk a a} (hw : w.IsCircuit)
+    (hwg : w.length ≤ G.egirth) : w.IsCycle := by
+  classical
+  refine hw.cycleBypass_eq_self_iff_isCycle_or_nil.mp ?_ |>.resolve_right hw.not_nil
+  rw [w.cycleBypass_eq_self_iff_length_le.mpr]
+  simpa using hwg.trans hw.isCycle_cycleBypass.egirth_le_length
+
+lemma Walk.IsCycle.of_length_eq_egirth {a} {w : G.Walk a a} (hw : w.IsTrail)
+    (hwg : w.length = G.egirth) : w.IsCycle :=
+  have : 3 ≤ w.length := by simpa [← hwg] using G.three_le_egirth
+  .of_length_le_egirth ⟨hw, by grind⟩ hwg.le
 
 @[gcongr only]
 lemma IsContained.egirth_le (h : G ⊑ G') : G'.egirth ≤ G.egirth := by
@@ -188,6 +197,16 @@ lemma girth_le_two_mul_diam_add_one (h : G.ediam ≠ ⊤) : G.girth ≤ 2 * G.di
 
 theorem girth_top (h : 3 ≤ ENat.card α) : girth (⊤ : SimpleGraph α) = 3 := by
   simp [girth, egirth_top h]
+
+lemma Walk.IsCircuit.isCycle_of_length_le_girth {a} {w : G.Walk a a} (hw : w.IsCircuit)
+    (hwg : w.length ≤ G.girth) : w.IsCycle :=
+  .of_length_le_egirth hw <| by grw [hwg, natCast_girth_le_egirth]
+
+lemma Walk.IsTrail.isCycle_of_length_eq_girth {a} {w : G.Walk a a} (hw : w.IsTrail)
+    (hg : ¬ G.IsAcyclic) (hwg : w.length = G.girth) : w.IsCycle := by
+  apply IsCycle.of_length_eq_egirth hw
+  rw [hwg]
+  exact ENat.natCast_toNat <| egirth_eq_top.not.mpr hg
 
 lemma IsContained.girth_le (h : G ⊑ G') (hG : ¬G.IsAcyclic) : G'.girth ≤ G.girth :=
   ENat.toNat_le_toNat h.egirth_le <| egirth_eq_top.not.mpr hG

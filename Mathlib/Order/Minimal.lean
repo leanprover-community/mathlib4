@@ -9,9 +9,6 @@ public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.WellFounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimality and Maximality
 
@@ -337,7 +334,7 @@ theorem Minimal.not_ssubset (h : Minimal P s) (ht : P t) : ¬ t ⊂ s :=
   h.not_lt ht
 
 theorem Maximal.mem_of_prop_insert (h : Maximal P s) (hx : P (insert x s)) : x ∈ s :=
-  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert ..
+  h.eq_of_subset hx (subset_insert _ _) ▸ mem_insert_self ..
 
 theorem Minimal.notMem_of_prop_sdiff_singleton (h : Minimal P s) (hx : P (s \ {x})) : x ∉ s :=
   fun hxs ↦ ((h.eq_of_superset hx sdiff_subset).subset hxs).2 rfl
@@ -433,7 +430,7 @@ variable {f : α → β}
 theorem minimal_mem_image_monotone (hf : ∀ ⦃x y⦄, x ∈ s → y ∈ s → (f x ≤ f y ↔ x ≤ y))
     (hx : Minimal (· ∈ s) x) : Minimal (· ∈ f '' s) (f x) := by
   refine ⟨mem_image_of_mem f hx.prop, ?_⟩
-  rintro _ ⟨y, hy, rfl⟩
+  rintro - ⟨y, hy, rfl⟩
   rw [hf hx.prop hy, hf hy hx.prop]
   exact hx.le_of_le hy
 
@@ -524,7 +521,7 @@ theorem minimal_apply_mem_inter_range_iff :
   refine ⟨fun h ↦ ⟨h.prop.1, fun y hy ↦ ?_⟩, fun h ↦ ⟨⟨h.prop, mem_range_self x⟩, ?_⟩⟩
   · rw [← f.le_iff_le, ← f.le_iff_le]
     exact h.le_of_le ⟨hy, mem_range_self y⟩
-  rintro _ ⟨hyt, ⟨y, rfl⟩⟩
+  rintro - ⟨hyt, ⟨y, rfl⟩⟩
   simp_rw [f.le_iff_le]
   exact h.le_of_le hyt
 
