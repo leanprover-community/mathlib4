@@ -5,6 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Order.Nonneg.Lattice
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Order.Interval.Finset.Nat
 
@@ -24,61 +25,83 @@ namespace PNat
 variable (a b : ℕ+)
 
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ+ :=
-  inferInstanceAs <| LocallyFiniteOrder (Subtype _)
+  (Pos.orderIsoIoi (α := ℕ)).locallyFiniteOrder
 
-theorem Icc_eq_finset_subtype : Icc a b = (Icc (a : ℕ) b).subtype fun n : ℕ => 0 < n :=
-  rfl
+theorem map_val_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
+  ext n
+  simp only [mem_map, mem_Icc, Embedding.coeFn_mk]
+  refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem Ico_eq_finset_subtype : Ico a b = (Ico (a : ℕ) b).subtype fun n : ℕ => 0 < n :=
-  rfl
+theorem map_val_Ico : (Ico a b).map ⟨(↑), coe_injective⟩ = Ico (a : ℕ) b := by
+  ext n
+  simp only [mem_map, mem_Ico, Embedding.coeFn_mk]
+  refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem Ioc_eq_finset_subtype : Ioc a b = (Ioc (a : ℕ) b).subtype fun n : ℕ => 0 < n :=
-  rfl
+theorem map_val_Ioc : (Ioc a b).map ⟨(↑), coe_injective⟩ = Ioc (a : ℕ) b := by
+  ext n
+  simp only [mem_map, mem_Ioc, Embedding.coeFn_mk]
+  refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem Ioo_eq_finset_subtype : Ioo a b = (Ioo (a : ℕ) b).subtype fun n : ℕ => 0 < n :=
-  rfl
+theorem map_val_Ioo : (Ioo a b).map ⟨(↑), coe_injective⟩ = Ioo (a : ℕ) b := by
+  ext n
+  simp only [mem_map, mem_Ioo, Embedding.coeFn_mk]
+  refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem uIcc_eq_finset_subtype : uIcc a b = (uIcc (a : ℕ) b).subtype fun n : ℕ => 0 < n := rfl
+theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ) b :=
+  map_val_Icc _ _
 
-theorem map_subtype_embedding_Icc : (Icc a b).map (Embedding.subtype _) = Icc ↑a ↑b :=
-  Finset.map_subtype_embedding_Icc _ _ _ fun _c _ _x hx _ hc _ => hc.trans_le hx
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Icc := map_val_Icc
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ico := map_val_Ico
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_val_Ioc
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
 
-theorem map_subtype_embedding_Ico : (Ico a b).map (Embedding.subtype _) = Ico ↑a ↑b :=
-  Finset.map_subtype_embedding_Ico _ _ _ fun _c _ _x hx _ hc _ => hc.trans_le hx
+theorem Icc_eq_finset_preimage : Icc a b = (Icc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
 
-theorem map_subtype_embedding_Ioc : (Ioc a b).map (Embedding.subtype _) = Ioc ↑a ↑b :=
-  Finset.map_subtype_embedding_Ioc _ _ _ fun _c _ _x hx _ hc _ => hc.trans_le hx
+theorem Ico_eq_finset_preimage : Ico a b = (Ico (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
 
-theorem map_subtype_embedding_Ioo : (Ioo a b).map (Embedding.subtype _) = Ioo ↑a ↑b :=
-  Finset.map_subtype_embedding_Ioo _ _ _ fun _c _ _x hx _ hc _ => hc.trans_le hx
+theorem Ioc_eq_finset_preimage : Ioc a b = (Ioc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
 
-theorem map_subtype_embedding_uIcc : (uIcc a b).map (Embedding.subtype _) = uIcc ↑a ↑b :=
-  map_subtype_embedding_Icc _ _
+theorem Ioo_eq_finset_preimage : Ioo a b = (Ioo (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+theorem uIcc_eq_finset_preimage :
+    uIcc a b = (uIcc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+@[deprecated (since := "2026-12-16")] alias Icc_eq_finset_subtype := Icc_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ico_eq_finset_subtype := Ico_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ioc_eq_finset_subtype := Ioc_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ioo_eq_finset_subtype := Ioo_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias uIcc_eq_finset_subtype := uIcc_eq_finset_preimage
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Icc : #(Icc a b) = b + 1 - a := by
-  rw [← Nat.card_Icc, ← map_subtype_embedding_Icc, card_map]
+  rw [← Nat.card_Icc, ← map_val_Icc, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ico : #(Ico a b) = b - a := by
-  rw [← Nat.card_Ico, ← map_subtype_embedding_Ico, card_map]
+  rw [← Nat.card_Ico, ← map_val_Ico, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioc : #(Ioc a b) = b - a := by
-  rw [← Nat.card_Ioc, ← map_subtype_embedding_Ioc, card_map]
+  rw [← Nat.card_Ioc, ← map_val_Ioc, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioo : #(Ioo a b) = b - a - 1 := by
-  rw [← Nat.card_Ioo, ← map_subtype_embedding_Ioo, card_map]
+  rw [← Nat.card_Ioo, ← map_val_Ioo, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_uIcc : #(uIcc a b) = (b - a : ℤ).natAbs + 1 := by
-  rw [← Nat.card_uIcc, ← map_subtype_embedding_uIcc, card_map]
+  rw [← Nat.card_uIcc, ← map_val_uIcc, card_map]
 
 theorem card_fintype_Icc : Fintype.card (Set.Icc a b) = b + 1 - a := by
   rw [← card_Icc, Fintype.card_ofFinset]

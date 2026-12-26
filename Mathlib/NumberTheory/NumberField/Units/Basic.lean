@@ -199,7 +199,7 @@ theorem rootsOfUnity_eq_one {k : ℕ+} (hc : Nat.Coprime k (torsionOrder K))
   · exact orderOf_dvd_of_pow_eq_one h
   · have hζ : ζ ∈ torsion K := by
       rw [torsion, CommGroup.mem_torsion, isOfFinOrder_iff_pow_eq_one]
-      exact ⟨k, k.prop, h⟩
+      exact ⟨k, k.pos, h⟩
     rw [orderOf_submonoid (⟨ζ, hζ⟩ : torsion K)]
     apply orderOf_dvd_natCard
 

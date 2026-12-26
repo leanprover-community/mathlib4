@@ -102,7 +102,7 @@ instance isSeparated : IsSeparated (toSpecZero 𝒜) := by
     Algebra.TensorProduct.lift (awayMapₐ 𝒜 j.2.property rfl)
       (awayMapₐ 𝒜 i.2.property (mul_comm _ _)) (fun _ _ ↦ .all _ _)
   have : Function.Surjective F :=
-    lift_awayMapₐ_awayMapₐ_surjective 𝒜 i.2.property j.2.property rfl i.1.property
+    lift_awayMapₐ_awayMapₐ_surjective 𝒜 i.snd.property j.snd.property rfl i.fst.pos
   convert
     IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (R := Away 𝒜 i.2.val ⊗[𝒜 0] Away 𝒜 j.2.val) F) this using 1

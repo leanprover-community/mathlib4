@@ -339,7 +339,7 @@ theorem coe_pnatDen (x : ℚ) : (x.pnatDen : ℕ) = x.den :=
   rfl
 
 theorem pnatDen_eq_iff_den_eq {x : ℚ} {n : ℕ+} : x.pnatDen = n ↔ x.den = ↑n :=
-  Subtype.ext_iff
+  PNat.coe_injective.eq_iff.symm
 
 @[simp]
 theorem pnatDen_one : (1 : ℚ).pnatDen = 1 :=

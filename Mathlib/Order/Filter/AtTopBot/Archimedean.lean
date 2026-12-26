@@ -10,6 +10,7 @@ public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Order.Filter.CountablyGenerated
 
 import Mathlib.Algebra.Order.Group.Basic
+import Mathlib.Order.Filter.AtTopBot.Map
 
 /-!
 # `Filter.atTop` filter and archimedean (semi)rings/fields
@@ -37,8 +38,10 @@ theorem tendsto_natCast_atTop_iff [Semiring R] [PartialOrder R] [IsStrictOrdered
   tendsto_atTop_embedding (fun _ _ => Nat.cast_le) exists_nat_ge
 
 theorem PNat.tendsto_comp_val_iff {β : Type*} {f : ℕ → β} {l : Filter β} :
-    Tendsto (fun x : ℕ+ => f x) atTop l ↔ Tendsto f atTop l :=
-  tendsto_comp_val_Ioi_atTop
+    Tendsto (fun x : ℕ+ => f x) atTop l ↔ Tendsto f atTop l := by
+  rw [← tendsto_comp_val_Ioi_atTop (a := (0 : ℕ)), ← (Pos.orderIsoIoi (α := ℕ)).map_atTop,
+    tendsto_map'_iff]
+  rfl
 
 theorem tendsto_natCast_atTop_atTop [Semiring R] [PartialOrder R] [IsOrderedRing R]
     [Archimedean R] :
