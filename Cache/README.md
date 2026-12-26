@@ -112,6 +112,9 @@ order, depending on the repo:
 | any fork (PRs)                          | `master`, `forks`     |
 | downstream with mathlib as a dependency | `master`              |
 
+Inside `forks`, a read tries the shared scope of the repo, for files that are
+valid at every commit of the repo, and then the checked-out commit.
+
 Override the read chain with `--cache-from=LIST`:
 
 ```bash
@@ -237,6 +240,8 @@ Each Lean file's cache is identified by a hash computed from:
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
+
+The key covers no other file, so the build outputs of a module should not depend on one. `Cache/unkeyed-inputs.json` lists the other files that modules read while they elaborate, such as the data of a linter. Their content changes messages only. In a CI build, a module can read no file of the repository outside this list, `.lake/` and the directories of the cached libraries. A module that reads a new file should have that file in the list.
 
 ### Cache File Format
 

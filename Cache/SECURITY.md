@@ -80,7 +80,7 @@ one container's namespace, and the cache tool signs each request with it
 (SigV4).
 
 The `forks` credential covers the whole container. Inside it, the trusted upload
-tool selects the repo and commit namespace from GitHub's event data (Layer 2),
+tool selects the repo and scope from GitHub's event data (Layer 2),
 so a fork PR cannot choose where its artifacts land.
 
 This is the boundary's anchor: a compromised cache binary, a tampered workflow,
@@ -106,6 +106,14 @@ the source tree read-only. This keeps the inputs to the cache key honest while
 they are being hashed: without it, a malicious build could rewrite a hash input
 (such as the toolchain) between hashing and packing, aligning its keys with a
 target branch's and bypassing the partitioning below.
+
+Inside that sandbox, each `lean` process of the build runs in a sandbox of its
+own, so the code that runs while a module elaborates can change the build
+outputs of that module only. In the checkout, that code can read only `.lake/`,
+the directories of the cached libraries and the files in
+`Cache/unkeyed-inputs.json`. A module outside these directories, such as one in
+`Cache/`, does not build there, so the key of a module covers all its imports
+from the checkout. A checkout without the list is readable as a whole.
 
 ### 4. Hash partitioning
 
@@ -136,9 +144,10 @@ the same repo cannot read them. Uploads to `master` are not commit-scoped:
 `master` receives uploads from a single trust level, so the container boundary
 alone isolates them.
 
-By default a `cache get` reads the fork namespace at the checked-out HEAD: it
-can only serve artifacts built from the commit the reader already has, so it
-adds no trust over the fork container itself and prints no notice. (CI pins
+By default a `cache get` reads the fork namespace at the checked-out HEAD, after
+the shared scope (below). That namespace can only serve artifacts built from the
+commit the reader already has, so it adds no trust over the fork container
+itself and prints no notice. (CI pins
 the same namespace explicitly via `MATHLIB_CACHE_REPO_SCOPE`, set to the build
 SHA.) A reader opts into a *different* commit's namespace with
 `cache get --scope=SHA`, or lets `cache get --unsafe` discover the most recent
@@ -148,6 +157,36 @@ produced those fork artifacts — the per-commit namespace bounds *replay*, not
 the trust decision itself — so both forms print the non-default-scope security
 notice before reading. Neither runs in CI; CI routing (above) is loaded from
 the trusted branch.
+
+### Shared scope
+
+A repo in the fork container also has a shared scope, `f/{repo}/shared/`, which
+a `cache get` reads before the commit namespace. Every commit of the repo reads
+the same files there, so a build reuses the artifacts of earlier commits.
+
+The shared scope must keep the property that the commit namespace has by
+construction: the tree at a commit explains the artifacts that the commit gets.
+Otherwise a PR could poison the artifact of a module in one commit, and then
+remove the code that did it. The property holds when an artifact depends only on
+the inputs of its key. The upload job runs only trusted code. It selects the
+shared scope when the built commit meets these conditions:
+
+- `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` are the same as at
+  the merge base with `master`, which is a reviewed commit. Lake then runs no
+  code of the PR outside the sandbox of a `lean` process (Layer 3).
+- `Cache/unkeyed-inputs.json` exists at the merge base and is the same there.
+  That sandbox then lets a module read only the files that Layer 3 names.
+- The keys are SHA-256 digests, so a key identifies its inputs.
+
+The code of a module can still read a source or a build output that the module
+does not import, or a file in `Cache/unkeyed-inputs.json`. The key does not
+cover that data, but the code that reads it is in the tree of the commit.
+
+The author of a PR selects its merge base, so an old version of these four files
+stays eligible after `master` changes it. A security fix in one of them must
+also exclude the merge bases before the fix.
+
+The shared scope has no commit marker, so `cache query` does not find it.
 
 ## Explicitly out of scope
 
