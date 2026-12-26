@@ -151,6 +151,15 @@ theorem setLIntegral_strict_mono {f g : α → ℝ≥0∞} {s : Set α} (hsm : M
     (h : ∀ᵐ x ∂μ, x ∈ s → f x < g x) : ∫⁻ x in s, f x ∂μ < ∫⁻ x in s, g x ∂μ :=
   lintegral_strict_mono (by simp [hs]) hg.aemeasurable hfi ((ae_restrict_iff' hsm).mpr h)
 
+/-- If `f < g` almost everywhere on `s` and `∫⁻ x in s, g x ∂μ ≤ ∫⁻ x in s, f x ∂μ < ∞`,
+then `s` is a null set. -/
+theorem measure_eq_zero_of_setLIntegral_le_of_ae_lt {f g : α → ℝ≥0∞} {s : Set α}
+    (hg : AEMeasurable g (μ.restrict s)) (hfi : ∫⁻ x in s, f x ∂μ ≠ ∞)
+    (hlt : ∀ᵐ x ∂μ.restrict s, f x < g x) (hle : ∫⁻ x in s, g x ∂μ ≤ ∫⁻ x in s, f x ∂μ) :
+    μ s = 0 := by
+  by_contra hs
+  exact (lintegral_strict_mono (by simpa) hg hfi hlt).not_ge hle
+
 theorem ae_lt_top' {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (h2f : ∫⁻ x, f x ∂μ ≠ ∞) :
     ∀ᵐ x ∂μ, f x < ∞ := by
   simp_rw [ae_iff, ENNReal.not_lt_top]

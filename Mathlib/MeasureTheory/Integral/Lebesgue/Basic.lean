@@ -251,23 +251,31 @@ theorem setLIntegral_mono {s : Set α} {f g : α → ℝ≥0∞} (hg : Measurabl
     (hfg : ∀ x ∈ s, f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
   setLIntegral_mono_ae hg.aemeasurable (ae_of_all _ hfg)
 
-theorem setLIntegral_mono_ae' {s : Set α} {f g : α → ℝ≥0∞} (hs : MeasurableSet s)
+theorem setLIntegral_mono_ae' {s : Set α} {f g : α → ℝ≥0∞} (hs : NullMeasurableSet s μ)
     (hfg : ∀ᵐ x ∂μ, x ∈ s → f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
-  lintegral_mono_ae <| (ae_restrict_iff' hs).2 hfg
+  lintegral_mono_ae <| (ae_restrict_iff'₀ hs).2 hfg
 
 theorem setLIntegral_mono' {s : Set α} {f g : α → ℝ≥0∞} (hs : MeasurableSet s)
     (hfg : ∀ x ∈ s, f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
-  setLIntegral_mono_ae' hs (ae_of_all _ hfg)
+  setLIntegral_mono_ae' hs.nullMeasurableSet (ae_of_all _ hfg)
 
 theorem setLIntegral_le_lintegral (s : Set α) (f : α → ℝ≥0∞) :
     ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x, f x ∂μ :=
   lintegral_mono' Measure.restrict_le_self le_rfl
 
+lemma mul_le_setLIntegral_ae {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hf : AEMeasurable f (μ.restrict s))
+    (hc : ∀ᵐ x ∂μ, x ∈ s → c ≤ f x) :
+    c * μ s ≤ ∫⁻ x in s, f x ∂μ := by
+  simpa using setLIntegral_mono_ae hf hc
+
+lemma mul_le_setLIntegral_ae' {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hs : NullMeasurableSet s μ)
+    (hc : ∀ᵐ x ∂μ, x ∈ s → c ≤ f x) :
+    c * μ s ≤ ∫⁻ x in s, f x ∂μ := by
+  simpa using setLIntegral_mono_ae' hs hc
+
 lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ := by
-  calc (⨅ x ∈ s, f x) * μ s
-  _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
-  _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
+    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ :=
+  mul_le_setLIntegral_ae' hs.nullMeasurableSet <| .of_forall fun x hx ↦ iInf₂_le x hx
 
 lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} (h : ∀ x ∈ s, f x ≤ c) :
     ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
@@ -606,6 +614,36 @@ theorem lintegral_iUnion [Countable β] {s : β → Set α} (hm : ∀ i, Measura
     (hd : Pairwise (Disjoint on s)) (f : α → ℝ≥0∞) :
     ∫⁻ a in ⋃ i, s i, f a ∂μ = ∑' i, ∫⁻ a in s i, f a ∂μ :=
   lintegral_iUnion₀ (fun i => (hm i).nullMeasurableSet) hd.aedisjoint f
+
+/-- To prove `ρ s ≤ ∫⁻ x in s, f x ∂μ` for all sets `s`, where `ρ` is an outer measure,
+it suffices to do so for measurable sets of finite measure `ν`,
+where `ν` is any σ-additive measure (most commonly, `ν = μ`). -/
+theorem outerMeasure_le_lintegral_of_measurable_of_measure_ne_top [SFinite μ] [SigmaFinite ν]
+    {ρ : OuterMeasure α} {f : α → ℝ≥0∞}
+    (h : ∀ s, MeasurableSet s → ν s ≠ ∞ → ρ s ≤ ∫⁻ x in s, f x ∂μ) (s : Set α) :
+    ρ s ≤ ∫⁻ x in s, f x ∂μ := by
+  -- WLOG, `s` is a measurable set
+  wlog hs : MeasurableSet s generalizing s
+  · grw [← restrict_toMeasurable_of_sfinite, ← this _ (by measurability), ← subset_toMeasurable]
+  -- Intersect with a disjointed spanning set
+  set S := ν.toFiniteSpanningSetsIn.disjointed
+  have hDm n : MeasurableSet (S.set n) := S.set_mem n
+  have hS : ⋃ n, s ∩ S.set n = s := by simp [← inter_iUnion]
+  grw [← hS, lintegral_iUnion, measure_iUnion_le, h]
+  · measurability
+  · finiteness
+  · measurability
+  · refine disjoint_disjointed ν.toFiniteSpanningSetsIn.set |>.mono fun _ _ h ↦ h.mono ?_ ?_ <;>
+      exact inter_subset_right
+
+/-- To prove `μ s ≤ ∫⁻ x in s, f x ∂ν` for all sets `s`,
+it suffices to do so for measurable sets of finite measure `ν'`,
+where `ν'` is any σ-additive measure (most commonly, `ν' = μ` or `ν' = ν`). -/
+theorem measure_le_lintegral_of_measurable_of_measure_ne_top [SFinite ν] {ν' : Measure α}
+    [SigmaFinite ν'] {f : α → ℝ≥0∞}
+    (h : ∀ s, MeasurableSet s → ν' s ≠ ∞ → μ s ≤ ∫⁻ x in s, f x ∂ν) (s : Set α) :
+    μ s ≤ ∫⁻ x in s, f x ∂ν :=
+  outerMeasure_le_lintegral_of_measurable_of_measure_ne_top h s
 
 theorem lintegral_biUnion₀ {t : Set β} {s : β → Set α} (ht : t.Countable)
     (hm : ∀ i ∈ t, NullMeasurableSet (s i) μ) (hd : t.Pairwise (AEDisjoint μ on s)) (f : α → ℝ≥0∞) :
