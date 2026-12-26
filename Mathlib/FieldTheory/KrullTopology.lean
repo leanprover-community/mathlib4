@@ -65,7 +65,6 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
 variable (K L) in
 /-- For a field extension `L/K`, we equip `Gal(L/K)` with the left uniform structure. -/
-@[no_expose]
 instance : UniformSpace Gal(L/K) := .ofCore
   { uniformity := ⨅ x : L, 𝓟 {p | p.1 x = p.2 x}
     refl := le_iInf fun _ => principal_mono.2 (SetRel.id_subset_iff.2 ⟨fun _ => rfl⟩)
