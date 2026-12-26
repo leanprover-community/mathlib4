@@ -572,6 +572,18 @@ theorem cliqueFree_two : G.CliqueFree 2 ↔ G = ⊥ := by
   · rintro rfl
     exact cliqueFree_bot le_rfl
 
+/-- A graph is triangle-free iff adjacent vertices have no common neighbor. -/
+theorem cliqueFree_three_iff_commonNeighbors_eq_empty :
+    G.CliqueFree 3 ↔ ∀ ⦃u v⦄, G.Adj u v → G.commonNeighbors u v = ∅ := by
+  classical
+  simp_rw [Set.eq_empty_iff_forall_notMem]
+  constructor
+  · intro h u v huv w hw
+    exact h {u, v, w} (is3Clique_triple_iff.mpr ⟨huv, hw.1, hw.2⟩)
+  · intro h s hs
+    obtain ⟨u, v, w, huv, huw, hvw, -⟩ := is3Clique_iff.mp hs
+    exact h huv w ⟨huw, hvw⟩
+
 lemma CliqueFree.mem_of_sup_edge_isNClique {x y : α} {t : Finset α} {n : ℕ} (h : G.CliqueFree n)
     (hc : (G ⊔ edge x y).IsNClique n t) : x ∈ t := by
   by_contra hf
@@ -1021,16 +1033,22 @@ lemma IsIndepSet.nonempty_mem_compl_mem_edge {s : Set α} (indA : G.IsIndepSet s
   · exact Set.not_notMem.mp <| not_and'.mp (c ▸ Set.notMem_empty v) <| Sym2.mem_mk_left ..
   · exact Set.not_notMem.mp <| not_and'.mp (c ▸ Set.notMem_empty w) <| Sym2.mem_mk_right ..
 
-/-- The neighbors of a vertex `v` form an independent set in a triangle free graph `G`. -/
+variable {G} in
+/-- A graph is triangle-free iff every neighborhood is independent. -/
+theorem cliqueFree_three_iff_isIndepSet_neighborSet :
+    G.CliqueFree 3 ↔ ∀ v, G.IsIndepSet (G.neighborSet v) := by
+  rw [cliqueFree_three_iff_commonNeighbors_eq_empty]
+  simp_rw [Set.eq_empty_iff_forall_notMem]
+  constructor
+  · intro h u v huv w huw _ hvw
+    exact h huv w ⟨huw, hvw⟩
+  · intro h u v huv w hw
+    exact h u huv hw.1 hw.2.ne hw.2
+
+/-- The neighbors of a vertex `v` form an independent set in a triangle-free graph `G`. -/
 theorem isIndepSet_neighborSet_of_triangleFree (h : G.CliqueFree 3) (v : α) :
-    G.IsIndepSet (G.neighborSet v) := by
-  classical
-  by_contra nind
-  rw [IsIndepSet, Set.Pairwise] at nind
-  push Not at nind
-  simp_rw [mem_neighborSet] at nind
-  obtain ⟨j, avj, k, avk, -, ajk⟩ := nind
-  exact h {v, j, k} (is3Clique_triple_iff.mpr (by simp [avj, avk, ajk]))
+    G.IsIndepSet (G.neighborSet v) :=
+  cliqueFree_three_iff_isIndepSet_neighborSet.mp h v
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
@@ -1140,6 +1158,16 @@ theorem IsIndepSet.card_le_indepNum
   rw [← isClique_compl] at tc
   simp_rw [indepNum, ← isNClique_compl]
   exact tc.card_le_cliqueNum
+
+theorem CliqueFree.degree_le_indepNum [Finite α] (h : G.CliqueFree 3) (v : α)
+    [Fintype (G.neighborSet v)] : G.degree v ≤ G.indepNum := by
+  apply IsIndepSet.card_le_indepNum (t := G.neighborFinset v)
+  rw [coe_neighborFinset]
+  exact G.isIndepSet_neighborSet_of_triangleFree h v
+
+theorem CliqueFree.maxDegree_le_indepNum [Fintype α] [DecidableRel G.Adj] (h : G.CliqueFree 3) :
+    G.maxDegree ≤ G.indepNum :=
+  G.maxDegree_le_of_forall_degree_le _ fun v ↦ h.degree_le_indepNum v
 
 lemma exists_isNIndepSet_indepNum : ∃ s, G.IsNIndepSet G.indepNum s := by
   simp_rw [indepNum, ← isNClique_compl]
