@@ -40,9 +40,7 @@ convex hull, caratheodory
 
 open Set Finset
 
-universe u
-
-variable {𝕜 : Type*} {E : Type u} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {𝕜 : Type*} {E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup E] [Module 𝕜 E]
 
 namespace Caratheodory
@@ -120,28 +118,26 @@ theorem convexHull_eq_union : convexHull 𝕜 s =
 
 /-- A more explicit version of `convexHull_eq_union`. -/
 theorem eq_pos_convex_span_of_mem_convexHull {x : E} (hx : x ∈ convexHull 𝕜 s) :
-    ∃ (ι : Type u) (_ : Fintype ι),
-      ∃ (z : ι → E) (w : ι → 𝕜), Set.range z ⊆ s ∧ AffineIndependent 𝕜 z ∧ (∀ i, 0 < w i) ∧
-        ∑ i, w i = 1 ∧ ∑ i, w i • z i = x := by
+    ∃ (n : ℕ) (z : Fin n → E) (w : Fin n → 𝕜), Set.range z ⊆ s ∧ AffineIndependent 𝕜 z ∧
+      (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧ ∑ i, w i • z i = x := by
   rw [convexHull_eq_union] at hx
   simp only [exists_prop, Set.mem_iUnion] at hx
   obtain ⟨t, ht₁, ht₂, ht₃⟩ := hx
   simp only [t.convexHull_eq, Set.mem_ofPred_eq] at ht₃
   obtain ⟨w, hw₁, hw₂, hw₃⟩ := ht₃
   let t' := {i ∈ t | w i ≠ 0}
-  refine ⟨t', t'.fintypeCoeSort, ((↑) : t' → E), fun i ↦ w i, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [Subtype.range_coe_subtype]
+  let e := t'.equivFin.symm
+  refine ⟨#t', (↑) ∘ e, fun i ↦ w (e i), ?_, ?_, ?_, ?_, ?_⟩
+  · rw [range_comp, e.range_eq_univ, image_univ, Subtype.range_coe_subtype]
     exact Subset.trans (Finset.filter_subset _ t) ht₁
-  · exact ht₂.comp_embedding ⟨_, inclusion_injective (Finset.filter_subset (fun i => w i ≠ 0) t)⟩
-  · exact fun i =>
-      (hw₁ _ (Finset.mem_filter.mp i.property).1).lt_of_ne (Finset.mem_filter.mp i.property).2.symm
-  · rw [sum_coe_sort t' w, sum_filter_ne_zero, hw₂]
-  · rw [sum_coe_sort t' fun e ↦ w e • e, sum_filter_of_ne]
-    · rw [t.centerMass_eq_of_sum_1 id hw₂] at hw₃
-      exact hw₃
-    · intro e _ hwe contra
-      apply hwe
-      rw [contra, zero_smul]
+  · exact ht₂.comp_embedding
+      (e.toEmbedding.trans ⟨_, inclusion_injective (Finset.filter_subset (w · ≠ 0) t)⟩)
+  · exact fun i ↦ (hw₁ _ (Finset.mem_filter.mp (e i).property).1).lt_of_ne
+      (Finset.mem_filter.mp (e i).property).2.symm
+  · rw [e.sum_comp fun i ↦ w i, sum_coe_sort t' w, sum_filter_ne_zero, hw₂]
+  · refine (e.sum_comp fun i ↦ w i • i.val).trans ?_
+    rw [t.centerMass_eq_of_sum_1 id hw₂] at hw₃
+    rwa [sum_coe_sort t' fun e ↦ w e • e, sum_filter_of_ne fun e _ ↦ (smul_eq_zero_of_left · e).mt]
 
 -- the rest of this file is deprecated as of 2026-10-14
 namespace Caratheodory
