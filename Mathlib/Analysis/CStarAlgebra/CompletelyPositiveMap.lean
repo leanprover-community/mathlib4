@@ -123,8 +123,8 @@ instance : FunLike (A₁ →CP A₂) A₁ A₂ where
 
 initialize_simps_projections CompletelyPositiveMap (toFun → apply, as_prefix toLinearMap)
 
---@[ext]
---protected lemma ext {f g : A₁ →CP A₂} (h : ∀ a, f a = g a) : f = g := DFunLike.ext f g h
+@[ext]
+protected lemma ext {f g : A₁ →CP A₂} (h : ∀ a, f a = g a) : f = g := DFunLike.ext f g h
 
 instance : LinearMapClass (A₁ →CP A₂) ℂ A₁ A₂ where
   map_add f := map_add f.toLinearMap
@@ -187,21 +187,13 @@ instance : Zero (A₁ →CP A₂) where
 
 instance : IsZeroApply (A₁ →CP A₂) where
 
-@[simp]
-protected lemma coe_zero : ((0 : A₁ →CP A₂) : A₁ → A₂) = 0 := rfl
-
 instance : Add (A₁ →CP A₂) where
   add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_add,
         CStarMatrix.map_add]
       exact add_nonneg (map_cstarMatrix_nonneg _ _ hM) (map_cstarMatrix_nonneg _ _ hM)
 
--- TODO: AddHom.coe_zero
-
-noncomputable instance : SMul ℝ≥0 (A₁ →CP A₂) where
-  smul r f := .mk (r • f.toLinearMap) fun k M h => by
-    simp
-    sorry
+-- TODO: LinearMap.coe_zero
 
 instance : SMul ℕ (A₁ →CP A₂) where
   smul n f := .mk (n • f.toLinearMap) fun k M h => by
