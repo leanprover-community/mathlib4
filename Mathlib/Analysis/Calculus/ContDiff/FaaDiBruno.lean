@@ -308,9 +308,8 @@ def extendLeft (c : OrderedFinpartition n) : OrderedFinpartition (n + 1) where
         simp only [cons_succ, cases_succ, comp_apply, succ_lt_succ_iff]
         exact c.parts_strictMono (by simpa using hij)
   disjoint i hi j hj hij := by
-    wlog! h : j < i generalizing i j
-    · exact .symm
-        (this j (mem_univ j) i (mem_univ i) hij.symm (lt_of_le_of_ne h hij))
+    wlog! h : j < i generalizing i j replacing hij
+    · exact .symm (this j (mem_univ j) i (mem_univ i) (lt_of_le_of_ne h hij))
     induction i using Fin.induction with
     | zero => simp at h
     | succ i =>
@@ -327,7 +326,7 @@ def extendLeft (c : OrderedFinpartition n) : OrderedFinpartition (n + 1) where
         simp only [mem_range, comp_apply, ne_eq, forall_exists_index, forall_apply_eq_imp_iff,
           succ_inj]
         intro a b
-        apply c.emb_ne_emb_of_ne (by simpa using hij)
+        apply c.emb_ne_emb_of_ne (by simpa using h.ne')
   cover := by
     refine Fin.cases ?_ (fun i ↦ ?_)
     · simp only [mem_range]
