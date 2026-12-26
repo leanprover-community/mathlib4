@@ -173,7 +173,7 @@ private lemma F_differentiable (B : BadChar N) : Differentiable ℂ B.F := by
   rcases ne_or_eq s 1 with hs | rfl
   · exact B.F_differentiableAt_of_ne hs
   -- now need to deal with `s = 1`
-  refine (analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt ?_ ?_).differentiableAt
+  refine (analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt ?_ ?_).differentiableAt
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact B.F_differentiableAt_of_ne ht
   -- now reduced to showing *continuity* at s = 1
@@ -327,7 +327,7 @@ lemma LFunctionTrivChar_isBigO_near_one_horizontal :
       convert (LFunctionTrivChar_residue_one (N := N)).comp (f := fun w ↦ 1 + w) ?_ using 1
       · simp only [Function.comp_def, add_sub_cancel_left]
       · simpa only [tendsto_iff_comap, Homeomorph.coe_addLeft, add_zero, map_le_iff_le_comap] using
-          ((Homeomorph.addLeft (1 : ℂ)).map_punctured_nhds_eq 0).le
+          ((Homeomorph.addLeft (1 : ℂ)).map_nhdsNE_eq 0).le
     exact (isBigO_mul_iff_isBigO_div eventually_mem_nhdsWithin).mp <| H.isBigO_one ℂ
   exact (isBigO_comp_ofReal_nhds_ne this).mono <| nhdsGT_le_nhdsNE 0
 

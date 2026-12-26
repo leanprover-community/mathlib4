@@ -393,7 +393,7 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
   have hg : MeromorphicNFOn g U := by apply meromorphicNFOn_toMeromorphicNFOn
   refine ⟨g, ?_, ?_, ?_⟩
   · -- AnalyticOnNhd 𝕜 g U
-    rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_of_toMeromorphicNFOn (hφ.inv.smul h₁f),
+    rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_toMeromorphicNFOn,
       divisor_smul hφ.inv h₁f _ (fun z hz ↦ h₂f ⟨z, hz⟩), divisor_inv,
       Function.FactorizedRational.divisor h₃f, neg_add_cancel]
     intro z hz
