@@ -86,7 +86,7 @@ theorem map_fst_conditionalProduct (μ : Measure α) (ν : Measure β)
 
 /-- The second marginal of the conditional product is the original right measure. -/
 theorem map_snd_conditionalProduct (μ : Measure α) (ν : Measure β)
-    [IsFiniteMeasure μ] [IsFiniteMeasure ν] {f : α → γ} {g : β → γ}
+    [IsFiniteMeasure ν] {f : α → γ} {g : β → γ}
     (hf : Measurable f) (hg : Measurable g) (h : μ.map f = ν.map g) :
     (conditionalProduct μ ν f g).map Prod.snd = ν := by
   rw [conditionalProduct, map_sum measurable_snd.aemeasurable]
@@ -101,7 +101,7 @@ theorem map_snd_conditionalProduct (μ : Measure α) (ν : Measure β)
 
 /-- The conditional product is concentrated on pairs with matching separator images. -/
 theorem ae_eq_conditionalProduct (μ : Measure α) (ν : Measure β)
-    [IsFiniteMeasure μ] [IsFiniteMeasure ν] {f : α → γ} {g : β → γ}
+    [IsFiniteMeasure ν] {f : α → γ} {g : β → γ}
     (hf : Measurable f) (hg : Measurable g) :
     (fun z : α × β => f z.1) =ᵐ[conditionalProduct μ ν f g] (fun z => g z.2) := by
   have hm : MeasurableSet {z : α × β | f z.1 = g z.2} := by

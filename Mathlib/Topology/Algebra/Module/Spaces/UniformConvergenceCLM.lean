@@ -417,7 +417,7 @@ theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h 
 variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {σ : 𝕜₁ →+* 𝕜₂} [Module 𝕜₁ E] in
 variable {F} in
 /-- Let `𝔖` be a family of bounded subsets of `F`, and `B : E × F → G` a bilinear map.
-If `B` is (jointly) continuous, then it is `𝔖`-**hypocontinuous**:
+If `B` is (jointly) continuous, then it is `𝔖`-*hypocontinuous*:
 in curried form, it defines a continuous linear map `E →L[𝕜] (F →Lᵤ[𝕜, 𝔖] G)`.
 
 Note that, in full generality, the converse is not true.
