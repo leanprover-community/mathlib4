@@ -5,9 +5,9 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public import Mathlib.Basic.Rel
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Irreducible
-public import Mathlib.Topology.Separation.Basic
 
 /-!
 # T₂ and T₂.₅ spaces.
@@ -62,9 +62,8 @@ If the space is also compact:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's *General Topology*][zbMATH02107988]
-
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 @[expose] public section
@@ -80,7 +79,7 @@ section Separation
 /-- A T₂ space, also known as a Hausdorff space, is one in which for every
   `x ≠ y` there exists disjoint open sets around `x` and `y`. This is
   the most widely used of the separation axioms. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000003]
 class T2Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- Every two points in a Hausdorff space admit disjoint open neighbourhoods. -/
   t2 : Pairwise fun x y => ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ x ∈ u ∧ y ∈ v ∧ Disjoint u v
@@ -174,7 +173,7 @@ theorem t2Space_iff_of_isOpenQuotientMap [TopologicalSpace Y] {π : X → Y}
   replace h := IsOpenQuotientMap.prodMap h h
   refine ⟨fun H ↦ H.preimage h.continuous, fun H ↦ ?_⟩
   simp_rw [← isOpen_compl_iff] at H ⊢
-  convert! h.isOpenMap _ H
+  convert h.isOpenMap _ H
   exact (h.surjective.image_preimage _).symm
 
 theorem tendsto_nhds_unique [T2Space X] {f : Y → X} {l : Filter Y} {a b : X} [NeBot l]
@@ -194,10 +193,16 @@ theorem tendsto_nhds_unique_of_frequently_eq [T2Space X] {f g : Y → X} {l : Fi
   have : ∃ᶠ z : X × X in 𝓝 (a, b), z.1 = z.2 := (ha.prodMk_nhds hb).frequently hfg
   not_not.1 fun hne => this (isClosed_diagonal.isOpen_compl.mem_nhds hne)
 
-/-- If `s` and `t` are compact sets in a T₂ space, then the set neighborhoods filter of `s ∩ t`
+theorem tendsto_nhds_unique_of_forall [T2Space X] {f g : Y → X} {l : Filter Y} {a b : X}
+    [NeBot l] (ha : Tendsto f l (𝓝 a)) (hb : Tendsto g l (𝓝 b)) (hfg : ∀ y, f y = g y) : a = b :=
+  tendsto_nhds_unique_of_eventuallyEq ha hb (Eventually.of_forall hfg)
+
+/--
+If `s` and `t` are compact sets in a T₂ space, then the set neighborhoods filter of `s ∩ t`
 is the infimum of set neighborhoods filters for `s` and `t`.
 
-For general sets, only the `≤` inequality holds, see `nhdsSet_inter_le`. -/
+For general sets, only the `≤` inequality holds, see `nhdsSet_inter_le`.
+-/
 theorem IsCompact.nhdsSet_inter_eq [T2Space X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
     𝓝ˢ (s ∩ t) = 𝓝ˢ s ⊓ 𝓝ˢ t := by
   refine le_antisymm (nhdsSet_inter_le _ _) ?_
@@ -225,9 +230,9 @@ lemma IsCompact.disjoint_nhdsSet_nhds {X : Type u_1} [TopologicalSpace X] [T2Spa
 
 /-- If a function `f` is
 
-- injective on a compact set `s`;
-- continuous at every point of this set;
-- injective on a neighborhood of each point of this set,
+* injective on a compact set `s`;
+* continuous at every point of this set;
+* injective on a neighborhood of each point of this set,
 
 then it is injective on a neighborhood of this set. -/
 theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -246,9 +251,9 @@ theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [Topolog
 
 /-- If a function `f` is
 
-- injective on a compact set `s`;
-- continuous at every point of this set;
-- injective on a neighborhood of each point of this set,
+* injective on a compact set `s`;
+* continuous at every point of this set;
+* injective on a neighborhood of each point of this set,
 
 then it is injective on an open neighborhood of this set. -/
 theorem Set.InjOn.exists_isOpen_superset {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -270,7 +275,6 @@ In this section we use explicit `Nonempty X` instances for `lim` and `limUnder`.
 are useful without a `Nonempty X` instance.
 -/
 
-
 theorem lim_eq {x : X} [NeBot f] (h : f ≤ 𝓝 x) : @lim _ _ ⟨x⟩ f = x :=
   tendsto_nhds_unique (le_nhds_lim ⟨x, h⟩) h
 
@@ -282,7 +286,7 @@ theorem Ultrafilter.lim_eq_iff_le_nhds [CompactSpace X] {x : X} {F : Ultrafilter
   ⟨fun h => h ▸ F.le_nhds_lim, lim_eq⟩
 
 theorem isOpen_iff_ultrafilter' [CompactSpace X] (U : Set X) :
-    IsOpen U ↔ ∀ F : Ultrafilter X, F.lim ∈ U → U ∈ F.1 := by
+    IsOpen U ↔ ∀ F : Ultrafilter X, F.lim ∈ U → U ∈ F.toFilter := by
   rw [isOpen_iff_ultrafilter]
   refine ⟨fun h F hF => h F.lim hF F F.le_nhds_lim, ?_⟩
   intro cond x hx f h
@@ -331,7 +335,6 @@ Hausdorff spaces:
   provided that there exists a continuous map `f : X → Y` with a Hausdorff codomain such that
   `f x ≠ f y`. We use this lemma to prove that topological spaces defined using `induced` are
   Hausdorff spaces.
-
 * `separated_by_isOpenEmbedding` says that for an open embedding `f : X → Y` of a Hausdorff space
   `X`, the images of two distinct points `x y : X`, `x ≠ y` can be separated by open neighborhoods.
   We use this lemma to prove that topological spaces defined using `coinduced` are Hausdorff spaces.
@@ -448,7 +451,7 @@ instance : T2Space (T2Quotient X) := by
   rintro ⟨x⟩ ⟨y⟩ (h : ¬ T2Quotient.mk x = T2Quotient.mk y)
   obtain ⟨s, hs, hsxy⟩ : ∃ s, T2Space (Quotient s) ∧ Quotient.mk s x ≠ Quotient.mk s y := by
     simpa [T2Quotient.mk_eq, Quotient.eq] using h
-  exact separated_by_continuous (continuous_map_sInf (by exact hs)) hsxy
+  exact separated_by_continuous (continuous_mapSInf (by exact hs)) hsxy
 
 lemma compatible {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
     {f : X → Y} (hf : Continuous f) : letI _ := t2Setoid X
@@ -500,6 +503,10 @@ theorem isOpen_ne_fun [T2Space X] {f g : Y → X} (hf : Continuous f) (hg : Cont
     IsOpen { y : Y | f y ≠ g y } :=
   isOpen_compl_iff.mpr <| isClosed_eq hf hg
 
+/-- The graph of a continuous function into a Hausdorff space is closed. -/
+theorem Continuous.isClosed_graph [T2Space X] {f : Y → X} (hf : Continuous f) : IsClosed f.graph :=
+  isClosed_eq (hf.comp continuous_fst) continuous_snd
+
 /-- If two continuous maps are equal on `s`, then they are equal on the closure of `s`. See also
 `Set.EqOn.of_subset_closure` for a more general version. -/
 protected theorem Set.EqOn.closure [T2Space X] {s : Set Y} {f g : Y → X} (h : EqOn f g s)
@@ -516,7 +523,7 @@ theorem eqOn_closure₂' [T2Space Z] {s : Set X} {t : Set Y} {f g : X → Y → 
     (hf₂ : ∀ y, Continuous fun x => f x y) (hg₁ : ∀ x, Continuous (g x))
     (hg₂ : ∀ y, Continuous fun x => g x y) : ∀ x ∈ closure s, ∀ y ∈ closure t, f x y = g x y :=
   suffices closure s ⊆ ⋂ y ∈ closure t, { x | f x y = g x y } by simpa only [subset_def, mem_iInter]
-  (closure_minimal fun x hx => mem_iInter₂.2 <| Set.EqOn.closure (h x hx) (hf₁ _) (hg₁ _)) <|
+  (closure_minimal fun x hx => by simpa [EqOn] using Set.EqOn.closure (h x hx) (hf₁ _) (hg₁ _)) <|
     isClosed_biInter fun _ _ => isClosed_eq (hf₂ _) (hg₂ _)
 
 theorem eqOn_closure₂ [T2Space Z] {s : Set X} {t : Set Y} {f g : X → Y → Z}
@@ -617,7 +624,7 @@ don't need to assume each `V i` closed because it follows from compactness since
 assumed to be Hausdorff. -/
 theorem exists_subset_nhds_of_isCompact [T2Space X] {ι : Type*} [Nonempty ι] {V : ι → Set X}
     (hV : Directed (· ⊇ ·) V) (hV_cpct : ∀ i, IsCompact (V i)) {U : Set X}
-    (hU : ∀ x ∈ ⋂ i, V i, U ∈ 𝓝 x) : ∃ i, V i ⊆ U :=
+    (hU : U ∈ 𝓝ˢ (⋂ i, V i)) : ∃ i, V i ⊆ U :=
   exists_subset_nhds_of_isCompact' hV hV_cpct (fun i => (hV_cpct i).isClosed) hU
 
 theorem CompactExhaustion.isClosed [T2Space X] (K : CompactExhaustion X) (n : ℕ) : IsClosed (K n) :=
@@ -626,7 +633,7 @@ theorem CompactExhaustion.isClosed [T2Space X] (K : CompactExhaustion X) (n : �
 @[compactness .]
 theorem IsCompact.inter [T2Space X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
     IsCompact (s ∩ t) :=
-  hs.inter_right <| ht.isClosed
+  hs.inter_right ht.isClosed
 
 theorem image_closure_of_isCompact [T2Space Y] {s : Set X} (hs : IsCompact (closure s)) {f : X → Y}
     (hf : ContinuousOn f (closure s)) : f '' closure s = closure (f '' s) :=
@@ -653,7 +660,7 @@ theorem ContinuousAt.ne_iff_eventually_ne [T2Space Y] {x : X} {f g : X → Y}
   · obtain ⟨t, h₁t, h₂t, h₃t⟩ := eventually_nhds_iff.1 hfg
     exact h₁t x h₃t
 
-/-- **Local identity principle** for continuous maps: Two continuous maps into a Hausdorff space
+/-- *Local identity principle* for continuous maps: Two continuous maps into a Hausdorff space
 agree in a punctured neighborhood of a non-isolated point iff they agree in a neighborhood. -/
 theorem ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE [T2Space Y] {x : X} {f g : X → Y}
     (hf : ContinuousAt f x) (hg : ContinuousAt g x) [(𝓝[≠] x).NeBot] :

@@ -30,16 +30,16 @@ When `M i` are all groups, `Monoid.CoprodI M` is also a group
 
 ## Main definitions
 
-- `Monoid.CoprodI M`: the free product, defined as a quotient of a free monoid.
-- `Monoid.CoprodI.of {i} : M i →* Monoid.CoprodI M`.
-- `Monoid.CoprodI.lift : (∀ {i}, M i →* N) ≃ (Monoid.CoprodI M →* N)`: the universal property.
-- `Monoid.CoprodI.Word M`: the type of reduced words.
-- `Monoid.CoprodI.Word.equiv M : Monoid.CoprodI M ≃ word M`.
-- `Monoid.CoprodI.NeWord M i j`: an inductive description of non-empty words
+* `Monoid.CoprodI M`: the free product, defined as a quotient of a free monoid.
+* `Monoid.CoprodI.of {i} : M i →* Monoid.CoprodI M`.
+* `Monoid.CoprodI.lift : (∀ {i}, M i →* N) ≃ (Monoid.CoprodI M →* N)`: the universal property.
+* `Monoid.CoprodI.Word M`: the type of reduced words.
+* `Monoid.CoprodI.Word.equiv M : Monoid.CoprodI M ≃ word M`.
+* `Monoid.CoprodI.NeWord M i j`: an inductive description of non-empty words
   with first letter from `M i` and last letter from `M j`,
   together with an API (`singleton`, `append`, `head`, `tail`, `to_word`, `Prod`, `inv`).
   Used in the proof of the Ping-Pong-lemma.
-- `Monoid.CoprodI.lift_injective_of_ping_pong`: The Ping-Pong-lemma,
+* `Monoid.CoprodI.lift_injective_of_ping_pong`: The Ping-Pong-lemma,
   proving injectivity of the `lift`. See the documentation of that theorem for more information.
 
 ## Remarks
@@ -76,12 +76,10 @@ could be obtained by showing that `Monoid.CoprodI.Rel` is confluent.
 
 ## References
 
-[van der Waerden, *Free products of groups*][MR25465]
-
+{cite "vanderwaerden1948"}[van der Waerden, _Free products of groups_]
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -126,7 +124,7 @@ theorem of_apply {i} (m : M i) : of m = Con.mk' _ (FreeMonoid.of <| Sigma.mk i m
 variable {N : Type*} [Monoid N]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100] -- This needs a higher `ext` priority
 theorem ext_hom (f g : CoprodI M →* N) (h : ∀ i, f.comp (of : M i →* _) = g.comp of) : f = g :=
   (MonoidHom.cancel_right Con.mk'_surjective).mp <|
@@ -156,11 +154,11 @@ def lift : (∀ i, M i →* N) ≃ (CoprodI M →* N) where
 
 @[simp]
 theorem lift_comp_of {N} [Monoid N] (fi : ∀ i, M i →* N) i : (lift fi).comp of = fi i :=
-  congr_fun (lift.symm_apply_apply fi) i
+  congr($(lift.symm_apply_apply fi) i)
 
 @[simp]
 theorem lift_of {N} [Monoid N] (fi : ∀ i, M i →* N) {i} (m : M i) : lift fi (of m) = fi i m :=
-  DFunLike.congr_fun (lift_comp_of ..) m
+  congr($(lift_comp_of ..) m)
 
 @[simp]
 theorem lift_comp_of' {N} [Monoid N] (f : CoprodI M →* N) :
@@ -242,7 +240,7 @@ instance : Group (CoprodI G) :=
 
 theorem lift_range_le {N} [Group N] (f : ∀ i, G i →* N) {s : Subgroup N}
     (h : ∀ i, (f i).range ≤ s) : (lift f).range ≤ s := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   induction x using CoprodI.induction_on with
   | one => exact s.one_mem
   | of i x =>
@@ -255,7 +253,7 @@ theorem lift_range_le {N} [Group N] (f : ∀ i, G i →* N) {s : Subgroup N}
 theorem range_eq_iSup {N} [Group N] (f : ∀ i, G i →* N) : (lift f).range = ⨆ i, (f i).range := by
   apply le_antisymm (lift_range_le _ f fun i => le_iSup (fun i => MonoidHom.range (f i)) i)
   apply iSup_le _
-  rintro i _ ⟨x, rfl⟩
+  rintro i - ⟨x, rfl⟩
   exact ⟨of x, by simp only [lift_of]⟩
 
 end Group
@@ -539,7 +537,7 @@ theorem mem_smul_iff {i j : ι} {m₁ : M i} {m₂ : M j} {w : Word M} :
         cases w.toList
         · simp
         · simp +contextual [Sigma.ext_iff]
-  · rcases w with ⟨_ | _, _, _⟩ <;>
+  · rcases w with ⟨- | -, -, -⟩ <;>
     simp [or_comm, hij, Ne.symm hij, eq_comm]
 
 theorem mem_smul_iff_of_ne {i j : ι} (hij : i ≠ j) {m₁ : M i} {m₂ : M j} {w : Word M} :
@@ -886,9 +884,8 @@ theorem empty_of_word_prod_eq_one {w : Word H} (h : lift f w.prod = 1) :
   obtain ⟨i, j, w, rfl⟩ := NeWord.of_word w hnotempty
   exact lift_word_prod_nontrivial_of_not_empty f hcard X hXnonempty hXdisj hpp w h
 
-set_option backward.isDefEq.respectTransparency false in
 include hcard in
-/-- The **Ping-Pong-Lemma**.
+/-- The *Ping-Pong-Lemma*.
 
 Given a group action of `G` on `X` so that the `H i` acts in a specific way on disjoint subsets
 `X i` we can prove that `lift f` is injective, and thus the image of `lift f` is isomorphic to the
@@ -959,9 +956,9 @@ variable (hXYdisj : ∀ i j, Disjoint (X i) (Y j))
 variable (hX : ∀ i, a i • (Y i)ᶜ ⊆ X i)
 variable (hY : ∀ i, a⁻¹ i • (X i)ᶜ ⊆ Y i)
 
-set_option backward.isDefEq.respectTransparency false in
 include hXnonempty hXdisj hYdisj hXYdisj hX hY in
-/-- The Ping-Pong-Lemma.
+/--
+The Ping-Pong-Lemma.
 
 Given a group action of `G` on `X` so that the generators of the free groups act in specific
 ways on disjoint subsets `X i` and `Y i` we can prove that `lift f` is injective, and thus the image

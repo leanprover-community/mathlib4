@@ -5,8 +5,8 @@ Authors: Kim Morrison, Jack McKoen
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Opposite
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-!
 # Dual Functors for Rigid Categories
@@ -24,7 +24,7 @@ dual endofunctor for a right rigid monoidal category.
 * `doubleRightDualFunctor C`: The functor `C ⥤ C` on a right rigid category sending
   `X` to `Xᘁᘁ` and `f` to `fᘁᘁ`.
 
-## Future work
+## TODO
 
 * Show that in a `RigidCategory`, these functors are monoidal equivalences.
 -/
@@ -63,62 +63,92 @@ public def rightDualFunctor : C ⥤ (Cᵒᵖ)ᴹᵒᵖ where
   map_id X := by simp [rightAdjointMate_id]
   map_comp f g := by simp [comp_rightAdjointMate]
 
-/-- The core monoidal structure on the right dual functor. -/
-@[expose]
-public def rightDualFunctorCoreMonoidal : (rightDualFunctor C).CoreMonoidal where
-  εIso := (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit).op.mop
-  μIso X Y := (rightDualTensorIso X Y).op.mop
-  μIso_hom_natural_left f Z := by
-    refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
-    simpa [rightDualFunctor] using (rightDualTensorIso_hom_naturality f (𝟙 Z)).symm
-  μIso_hom_natural_right Z f := by
-    refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
-    simpa [rightDualFunctor] using (rightDualTensorIso_hom_naturality (𝟙 Z) f).symm
-  associativity X Y Z := by
-    refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
-    dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
-    rw [← id_tensorHom, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
-      rightDualIso_hom_trans, rightDualIso_hom_naturality, ← tensorHom_id, ← Iso.refl_hom,
-      ← rightDualIso_id, ← rightDualIso_tensor, rightDualIso_hom_trans, Iso.cancel_iso_hom_left]
-    exact ExactPairing.rightMate_associator _ _ _
-  left_unitality X := by
-    refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
-    dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
-    rw [← id_tensorHom, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
-      rightDualIso_hom_trans, rightDualIso_hom_naturality, rightDualIso_id, Iso.refl_hom, id_comp]
-    exact (ExactPairing.rightMate_leftUnitor
-      (RightRigidCategory.rightDual X).exact).symm
-  right_unitality X := by
-    refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
-    dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
-    rw [← tensorHom_id, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
-      rightDualIso_hom_trans, rightDualIso_hom_naturality, rightDualIso_id, Iso.refl_hom, id_comp]
-    exact (ExactPairing.rightMate_rightUnitor
-      (RightRigidCategory.rightDual X).exact).symm
-
-/-- The monoidal structure on the right dual functor. -/
+/-- The monoidal structure on the right dual functor -/
 public instance rightDualFunctorMonoidal : (rightDualFunctor C).Monoidal :=
-  (rightDualFunctorCoreMonoidal C).toMonoidal
+  Functor.CoreMonoidal.toMonoidal <| {
+    εIso := (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit).op.mop
+    μIso X Y := (rightDualTensorIso X Y).op.mop
+    μIso_hom_natural_left f Z := by
+      refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
+      simpa [rightDualFunctor] using (rightDualTensorIso_hom_naturality f (𝟙 Z)).symm
+    μIso_hom_natural_right Z f := by
+      refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
+      simpa [rightDualFunctor] using (rightDualTensorIso_hom_naturality (𝟙 Z) f).symm
+    associativity X Y Z := by
+      refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
+      dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
+      rw [← id_tensorHom, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
+        rightDualIso_hom_trans, rightDualIso_hom_naturality, ← tensorHom_id, ← Iso.refl_hom,
+        ← rightDualIso_id, ← rightDualIso_tensor, rightDualIso_hom_trans, Iso.cancel_iso_hom_left]
+      exact ExactPairing.rightMate_associator _ _ _
+    left_unitality X := by
+      refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
+      dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
+      rw [← id_tensorHom, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
+        rightDualIso_hom_trans, rightDualIso_hom_naturality, rightDualIso_id, Iso.refl_hom, id_comp]
+      exact (ExactPairing.rightMate_leftUnitor
+        (RightRigidCategory.rightDual X).exact).symm
+    right_unitality X := by
+      refine MonoidalOpposite.hom_ext (Quiver.Hom.unop_inj ?_)
+      dsimp [rightDualFunctor, Iso.mop, Iso.op, Functor.mapIso, mopFunctor, rightDualTensorIso]
+      rw [← tensorHom_id, ← Iso.refl_hom, ← rightDualIso_id, ← rightDualIso_tensor, assoc,
+        rightDualIso_hom_trans, rightDualIso_hom_naturality, rightDualIso_id, Iso.refl_hom, id_comp]
+      exact (ExactPairing.rightMate_rightUnitor
+        (RightRigidCategory.rightDual X).exact).symm }
+
+@[reassoc (attr := simp)]
+public lemma rightDualFunctor_ε :
+    Functor.LaxMonoidal.ε (rightDualFunctor C) =
+      (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
+        exactPairingUnit).hom.op.mop := rfl
+
+@[reassoc (attr := simp)]
+public lemma rightDualFunctor_η :
+    Functor.OplaxMonoidal.η (rightDualFunctor C) =
+      (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
+        exactPairingUnit).inv.op.mop := rfl
+
+@[reassoc (attr := simp)]
+public lemma rightDualFunctor_μ (X Y : C) :
+    Functor.LaxMonoidal.μ (rightDualFunctor C) X Y =
+      (rightDualTensorIso X Y).hom.op.mop := rfl
+
+@[reassoc (attr := simp)]
+public lemma rightDualFunctor_δ (X Y : C) :
+    Functor.OplaxMonoidal.δ (rightDualFunctor C) X Y =
+      (rightDualTensorIso X Y).inv.op.mop := rfl
 
 /-- The double (right) dual endofunctor `X ↦ Xᘁᘁ`. -/
-@[simps!, expose]
+@[implicit_reducible, simps!, expose]
 public def doubleRightDualFunctor : C ⥤ C :=
   rightDualFunctor C ⋙ (rightDualFunctor C).opMop
   deriving Functor.Monoidal
 
 @[reassoc]
 public lemma doubleRightDualFunctor_ε :
-    letI : HasRightDual (𝟙_ C) := RightRigidCategory.rightDual _
     Functor.LaxMonoidal.ε (doubleRightDualFunctor C) =
       (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
         exactPairingUnit).inv ≫
-      ((rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
-        exactPairingUnit).homᘁ) := rfl
+      (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
+        exactPairingUnit).homᘁ := rfl
+
+@[reassoc]
+public lemma doubleRightDualFunctor_η :
+    Functor.OplaxMonoidal.η (doubleRightDualFunctor C) =
+      (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
+        exactPairingUnit).invᘁ ≫
+      (rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact
+        exactPairingUnit).hom := rfl
 
 @[reassoc]
 public lemma doubleRightDualFunctor_μ (X Y : C) :
     Functor.LaxMonoidal.μ (doubleRightDualFunctor C) X Y =
-      (rightDualTensorIso Yᘁ Xᘁ).inv ≫ ((rightDualTensorIso X Y).homᘁ) := rfl
+      (rightDualTensorIso Yᘁ Xᘁ).inv ≫ (rightDualTensorIso X Y).homᘁ := rfl
+
+@[reassoc]
+public lemma doubleRightDualFunctor_δ (X Y : C) :
+    Functor.OplaxMonoidal.δ (doubleRightDualFunctor C) X Y =
+      (rightDualTensorIso X Y).invᘁ ≫ (rightDualTensorIso Yᘁ Xᘁ).hom := rfl
 
 end RightRigid
 

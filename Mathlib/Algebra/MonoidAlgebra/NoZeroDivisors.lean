@@ -14,7 +14,7 @@ public import Mathlib.Algebra.MonoidAlgebra.Opposite
 This file studies the interaction between typeclass assumptions on two Types `R` and `A` and
 whether `R[A]` has non-zero zero-divisors.  For some background on related
 questions, see [Kaplansky's Conjectures](https://en.wikipedia.org/wiki/Kaplansky%27s_conjectures),
-especially the *zero divisor conjecture*.
+especially the _zero divisor conjecture_.
 
 _Conjecture._
 Let `K` be a field, and `G` a torsion-free group. The group ring `K[G]` does not contain
@@ -41,6 +41,7 @@ The actual assumptions on `R` are weaker.
   `NoZeroDivisors R[A]`.
 
 TODO: move the rest of the docs to UniqueProds?
+
 * `NoZeroDivisors.of_left_ordered` shows that if `R` is a semiring with no non-zero
   zero-divisors, `A` is a linearly ordered, add right cancel semigroup with strictly monotone
   left addition, then `R[A]` has no non-zero zero-divisors.
@@ -53,7 +54,7 @@ The conditions on `A` imposed in `NoZeroDivisors.of_left_ordered` are sometimes 
 The conditions on `A` imposed in `NoZeroDivisors.of_right_ordered` are sometimes referred to as
 `right-ordered`.
 
-These conditions are sufficient, but not necessary.  As mentioned above, *Kaplansky's Conjecture*
+These conditions are sufficient, but not necessary.  As mentioned above, _Kaplansky's Conjecture_
 asserts that `A` being torsion-free may be enough.
 -/
 
@@ -87,7 +88,6 @@ theorem coeff_mul_mul_of_uniqueMul [Mul A] {f g : R[A]} {a0 b0 : A}
 @[deprecated (since := "2026-06-18")]
 alias mul_apply_mul_eq_mul_of_uniqueMul := coeff_mul_mul_of_uniqueMul
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive (dont_translate := R)]
 instance [NoZeroDivisors R] [Mul A] [UniqueProds A] : NoZeroDivisors R[A] where
   eq_zero_or_eq_zero_of_mul_eq_zero {a b} hab := by

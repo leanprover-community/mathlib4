@@ -6,9 +6,9 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Instances.Irrational
+
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Instances.Irrational
 
 /-!
 # Density of Liouville numbers
@@ -18,7 +18,6 @@ similar statement about irrational numbers.
 -/
 
 public section
-
 
 open scoped Filter
 
@@ -68,11 +67,11 @@ theorem eventually_residual_liouville : ∀ᶠ x in residual ℝ, Liouville x :=
   refine residual_of_dense_Gδ ?_ (Rat.isDenseEmbedding_coe_real.dense.mono ?_)
   · exact .iInter fun n => IsOpen.isGδ <|
           isOpen_iUnion fun a => isOpen_iUnion fun b => isOpen_iUnion fun _hb => isOpen_ball
-  · rintro _ ⟨r, rfl⟩
+  · rintro - ⟨r, rfl⟩
     simp only [mem_iInter, mem_iUnion]
     refine fun n => ⟨r.num * 2, r.den * 2, ?_, ?_⟩
     · have := r.pos; lia
-    · convert! @mem_ball_self ℝ _ (r : ℝ) _ _
+    · convert @mem_ball_self ℝ _ (r : ℝ) _ _
       · push_cast
         -- Workaround for https://github.com/leanprover/lean4/pull/6438; this eliminates an
         -- `Expr.mdata` that would cause `norm_cast` to skip a numeral.

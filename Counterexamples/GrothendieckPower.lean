@@ -100,10 +100,10 @@ AI assistants Codex (OpenAI) and Claude (Anthropic).
 
 ## References
 
-* [F. Oort, J. Tate, *Group schemes of prime order*][oorttate1970]: Deligne's proof that a
+* {cite "oorttate1970"}[F. Oort, J. Tate, _Group schemes of prime order_]: Deligne's proof that a
   commutative finite locally free group scheme is killed by its order is reproduced in §1,
   and the question for possibly non-commutative group schemes is raised on p. 5.
-* [J. Tate, *Finite flat group schemes*][tate1997]: records the question as open in §3.8.
+* {cite "tate1997"}[J. Tate, _Finite flat group schemes_]: records the question as open in §3.8.
 
 ## Tags
 
@@ -117,8 +117,7 @@ namespace Counterexample.GrothendieckPower
 private theorem quadratic_lift_omega {C S : Type*} [CommSemiring C] [Ring S]
     {c l : C} [Algebra C S] (x : S) (hx : x * x = c • 1 + l • x) :
     QuadraticAlgebra.lift (R := C) ⟨x, hx⟩ QuadraticAlgebra.omega = x :=
-  congr_arg Subtype.val
-    (QuadraticAlgebra.lift.symm_apply_apply ⟨x, hx⟩)
+  congr($(QuadraticAlgebra.lift.symm_apply_apply ⟨x, hx⟩).val)
 
 /-!
 ### An explicit faithful model of the base ring
@@ -188,14 +187,14 @@ def WitnessRing := Subring.closure ({aEnd, bEnd} : Set (AddMonoid.End M))
 open scoped IsMulCommutative
 
 instance : IsMulCommutative WitnessRing :=
-  Subring.isMulCommutative_closure fun _ hx _ hy ↦ generators_commute hx hy
+  Subring.isMulCommutative_closure fun _ hx _ hy _ ↦ generators_commute hx hy
 
 /-- The element `aEnd`, as an element of `WitnessRing`. -/
-def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert _ _)⟩
+def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert_self _ _)⟩
 
 /-- The element `bEnd`, as an element of `WitnessRing`. -/
 def bw : WitnessRing :=
-  ⟨bEnd, Subring.subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))⟩
+  ⟨bEnd, Subring.subset_closure (by simp)⟩
 
 @[simp] theorem aw_cube : aw ^ 3 = 0 := Subtype.ext aEnd_cube
 
@@ -205,7 +204,7 @@ def bw : WitnessRing :=
   Subtype.ext aEnd_sq_mul_bEnd
 
 theorem two_bw_ne_zero : (2 : WitnessRing) * bw ≠ 0 := fun h ↦
-  two_mul_bEnd_ne_zero (congr_arg Subtype.val h)
+  two_mul_bEnd_ne_zero congr($(h).val)
 
 instance : Nontrivial WitnessRing := ⟨⟨(2 : WitnessRing) * bw, 0, two_bw_ne_zero⟩⟩
 
@@ -268,7 +267,7 @@ def witnessHom : R →+* WitnessRing :=
 theorem two_b_ne_zero : (2 : R) * b ≠ 0 := by
   intro h
   apply two_bw_ne_zero
-  simpa [map_ofNat] using congr_arg witnessHom h
+  simpa [map_ofNat] using congr(witnessHom $h)
 
 instance : Nontrivial R := ⟨⟨(2 : R) * b, 0, two_b_ne_zero⟩⟩
 
@@ -370,7 +369,7 @@ equations `v²=a²v` and `u²=abu-b²v`. -/
 def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     A →ₐ[R] S :=
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   have : IsScalarTower R B S :=
     .of_algebraMap_eq fun r ↦ ((mkAlgHomB v hv).commutes r).symm
   AlgHom.restrictScalars R (QuadraticAlgebra.lift
@@ -383,13 +382,13 @@ def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
 theorem mkAlgHom_U {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu U = u := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact quadratic_lift_omega u _
 
 theorem mkAlgHom_V {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu V = v := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact ((QuadraticAlgebra.lift _ : A →ₐ[B] S).commutes VB).trans (mkAlgHomB_VB v hv)
 
 end UniversalProperty
@@ -418,7 +417,7 @@ private theorem law_lambda_generic {S : Type*} [CommRing S]
     {a b u₁ v₁ u₂ v₂ : S}
     (ha : a ^ 3 = 0) (hb : b ^ 3 = 0) (hab : a ^ 2 * b + 2 = 0)
     (hv₁ : v₁ ^ 2 = a ^ 2 * v₁)
-    (hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
+    (_hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
     letI l₁ := (1 + a * u₁) * (1 + b * v₁)
     letI l₂ := (1 + a * u₂) * (1 + b * v₂)
     letI dv := v₁ * l₂ + v₂
@@ -449,7 +448,7 @@ private theorem mapped_relations {S : Type*} [CommRing S] [Algebra R S]
     simp [aA, ← map_pow]
   · have h : U ^ 2 = aA * bA * U - bA ^ 2 * V := by
       simp [aA, bA, map_pow, map_mul]
-    simpa only [map_pow, map_sub, map_mul] using congr_arg f h
+    simpa only [map_pow, map_sub, map_mul] using congr(f $h)
 
 open scoped TensorProduct
 
@@ -506,7 +505,7 @@ private theorem delta_relations :
     deltaV ^ 2 = a₁ ^ 2 * deltaV ∧
       deltaU ^ 2 = a₁ * b₁ * deltaU - b₁ ^ 2 * deltaV := by
   obtain ⟨ha₁, hb₁, hab₁, hv₁', hu₁'⟩ := mapped_relations (S := A ⊗[R] A) left
-  obtain ⟨_, _, _, hv₂', hu₂'⟩ := mapped_relations (S := A ⊗[R] A) right
+  obtain ⟨-, -, -, hv₂', hu₂'⟩ := mapped_relations (S := A ⊗[R] A) right
   simp only [right_aA, right_bA] at hv₂' hu₂'
   exact law_relations_generic ha₁ hb₁ hab₁ hv₁' hu₁' hv₂' hu₂'
 
@@ -692,7 +691,7 @@ def powerMap (n : ℕ) : A →ₐ[R] A :=
   rfl
 
 @[simp] theorem powerMap_one_apply (x : A) : powerMap 1 x = x :=
-  congr_arg (fun f : WithConv (A →ₐ[R] A) ↦ f.ofConv x) (pow_one universalPoint)
+  congr($(pow_one universalPoint).ofConv x)
 
 theorem powerMap_succ_U (n : ℕ) :
     powerMap (n + 1) U = powerMap n U + powerMap n lambda * U := by
@@ -716,7 +715,7 @@ theorem powerMap_succ_lambda (n : ℕ) :
   simp [universalPoint, powerMap]
 
 theorem four_eq_zero : (4 : A) = 0 := by
-  obtain ⟨ha, _, hab, _, _⟩ := mapped_relations (AlgHom.id R A)
+  obtain ⟨ha, -, hab, -, -⟩ := mapped_relations (AlgHom.id R A)
   change aA ^ 3 = 0 at ha
   change aA ^ 2 * bA + 2 = 0 at hab
   linear_combination -(aA ^ 2 * bA - 2) * hab + aA * bA ^ 2 * ha
@@ -757,8 +756,8 @@ theorem powerMap_four_U : powerMap 4 U = 2 * bA * U * V := by
 
 theorem two_b_U_V_ne_zero : 2 * bA * U * V ≠ 0 := by
   intro h
-  have hOuter := congr_arg (fun x : A ↦ x.im) h
-  have hInner := congr_arg (fun x : B ↦ x.im) hOuter
+  have hOuter := congr($(h).im)
+  have hInner := congr($(hOuter).im)
   apply two_b_ne_zero
   simpa [bA, U, V, VB, IsScalarTower.algebraMap_apply R B A] using hInner
 
@@ -771,7 +770,7 @@ theorem powerMap_four_V : powerMap 4 V = 0 := by
   have hv : V ^ 2 = aA ^ 2 * V := by
     simp [aA, map_pow]
   have hab : aA ^ 2 * bA + 2 = 0 := by
-    obtain ⟨_, _, hab, _, _⟩ := mapped_relations (AlgHom.id R A)
+    obtain ⟨-, -, hab, -, -⟩ := mapped_relations (AlgHom.id R A)
     simpa using hab
   rw [show V * (2 * bA * V) = 2 * bA * V ^ 2 by ring, hv]
   linear_combination 2 * V * hab - V * four_eq_zero
@@ -799,8 +798,8 @@ theorem universalPoint_pow_eight : universalPoint ^ 8 = 1 :=
 
 theorem universalPoint_pow_four_ne_one : universalPoint ^ 4 ≠ 1 := by
   intro h
-  have h' : powerMap 4 = powerMap 0 := congr_arg WithConv.ofConv h
-  exact powerMap_four_U_ne_zero (by simpa using DFunLike.congr_fun h' U)
+  have h' : powerMap 4 = powerMap 0 := congr($(h).ofConv)
+  exact powerMap_four_U_ne_zero (by simpa using congr($h' U))
 
 /-- In the group of `A`-valued points of the group scheme, the universal point has order
 exactly eight: an element of order eight on a group scheme of order four. -/
@@ -827,7 +826,7 @@ theorem antipode_right_identity :
     ((Algebra.TensorProduct.lift (powerMap 7) (.id R A) fun _ ↦ Commute.all _).comp
       (Bialgebra.comulAlgHom R A)) =
         (Algebra.ofId R A).comp (Bialgebra.counitAlgHom R A) := by
-  have h := congr_arg WithConv.ofConv powerMap_seven_mul_universalPoint
+  have h := congr($(powerMap_seven_mul_universalPoint).ofConv)
   change
     (Algebra.TensorProduct.lmul' R).comp
         ((Algebra.TensorProduct.map (powerMap 7) (.id R A)).comp
@@ -840,7 +839,7 @@ theorem antipode_left_identity :
     ((Algebra.TensorProduct.lift (.id R A) (powerMap 7) fun _ _ ↦ Commute.all _ _).comp
       (Bialgebra.comulAlgHom R A)) =
         (Algebra.ofId R A).comp (Bialgebra.counitAlgHom R A) := by
-  have h := congr_arg WithConv.ofConv universalPoint_mul_powerMap_seven
+  have h := congr($(universalPoint_mul_powerMap_seven).ofConv)
   change
     (Algebra.TensorProduct.lmul' R).comp
         ((Algebra.TensorProduct.map (.id R A) (powerMap 7)).comp
@@ -917,14 +916,14 @@ represents is noncommutative.  This is forced by Deligne's theorem, which affirm
 Grothendieck's question for commutative group schemes. -/
 theorem not_isCocomm : ¬Coalgebra.IsCocomm R A := by
   intro h
-  have hU := DFunLike.congr_fun h.comm_comp_comul U
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  have hU := congr($h.comm_comp_comul U)
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     ← Bialgebra.comulAlgHom_apply (R := R), bialgebra_comulAlgHom] at hU
   rw [comul_U_formula] at hU
   simp only [map_add, Algebra.TensorProduct.includeLeft_apply,
     Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
     mul_one, TensorProduct.comm_tmul] at hU
-  have h2 := congr_arg (fun z ↦ TensorProduct.lid R R (TensorProduct.map coeffU coeffV z)) hU
+  have h2 := congr(TensorProduct.lid R R (TensorProduct.map coeffU coeffV $hU))
   have hV1 : coeffV 1 = 0 := rfl
   have hVU : coeffV U = 0 := rfl
   have hU1 : coeffU 1 = 0 := rfl
@@ -978,7 +977,7 @@ theorem id_pow_op_four_ne_one : 𝟙 (op (CommAlgCat.of R A)) ^ 4 ≠ 1 := by
   intro h
   have h' : powerMap 4 = powerMap 0 := by
     rw [← id_pow_op_unop_hom, ← id_pow_op_unop_hom, pow_zero, h]
-  exact powerMap_four_U_ne_zero (by simpa using DFunLike.congr_fun h' U)
+  exact powerMap_four_U_ne_zero (by simpa using congr($h' U))
 
 /-- The rank-four counterexample as an affine group scheme: the group object in the opposite
 of the category of commutative `R`-algebras corresponding to `coordinateHopfAlgebra` under

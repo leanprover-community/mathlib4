@@ -1,8 +1,13 @@
-import Lean.Elab.Tactic.ElabTerm
-import Lean.Elab.Tactic.Rfl
-import Mathlib.Lean.Expr.Basic
-import Mathlib.Lean.Meta.Basic
-import Mathlib.Tactic.Relation.Rfl
+module
+
+public meta import Mathlib.Lean.Meta.Basic
+public import Lean.Elab.Tactic.ElabTerm
+public import Lean.Elab.Tactic.Rfl
+public import Mathlib.Lean.Expr.Basic
+public import Mathlib.Tactic.Relation.Rfl
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Tests for mathlib extensions to `Lean.Expr` and `Lean.Meta` -/
 
@@ -20,14 +25,14 @@ def eNat := Expr.const ``Nat []
 def eNatZero := Expr.const ``Nat.zero []
 def eNatOne := mkApp (Expr.const ``Nat.succ []) eNatZero
 
-/-! ### `Lean.Expr.getAppApps` -/
+/-! ## `Lean.Expr.getAppApps` -/
 
 #guard Expr.getAppApps (.const `f []) == #[]
 #guard Expr.getAppApps (mkAppN (.const `f []) #[eTrue]) == #[.app (.const `f []) eTrue]
 #guard Expr.getAppApps (mkAppN (.const `f []) #[eTrue, eFalse]) ==
         #[.app (.const `f []) eTrue, .app (.app (.const `f []) eTrue) eFalse]
 
-/-! ### `Lean.Expr.reduceProjStruct?` -/
+/-! ## `Lean.Expr.reduceProjStruct?` -/
 
 /-- info: none -/
 #guard_msgs in #eval Expr.reduceProjStruct? eTrue
@@ -49,7 +54,7 @@ but Prod.mk does not have enough arguments
   mkAppN (.const ``Prod.fst [.one, .one])
     #[eNat, eNat, mkAppN (.const ``Prod.mk [.one, .one]) #[eNat, eNat]]
 
-/-! ### `Lean.Expr.forallNot_of_notExists` -/
+/-! ## `Lean.Expr.forallNot_of_notExists` -/
 
 open Elab Tactic in
 elab "test_forallNot_of_notExists" t:term : tactic => do
@@ -80,7 +85,7 @@ example (h : ¬ ∃ x y : Nat, y < x) : False := by
 example (h : ¬ 0 < 1) : False := by
   test_forallNot_of_notExists h
 
-/-! ### `Lean.Meta.mkRel` -/
+/-! ## `Lean.Meta.mkRel` -/
 
 /-- info: true -/
 #guard_msgs in
@@ -98,7 +103,7 @@ example (h : ¬ 0 < 1) : False := by
 #guard_msgs in
 #eval do return (← mkRel ``LT.lt eNatZero eNatOne) == (← mkAppM ``LT.lt #[eNatZero, eNatOne])
 
-/-! ### `Lean.Expr.relSidesIfRefl?` -/
+/-! ## `Lean.Expr.relSidesIfRefl?` -/
 
 /--
 info: some (`Eq, Lean.Expr.const `Nat.zero [],

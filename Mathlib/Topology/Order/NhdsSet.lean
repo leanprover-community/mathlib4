@@ -21,16 +21,15 @@ Finally, we prove a few lemmas about filter bases of `𝓝ˢ (Iic a)` and `𝓝�
 
 public section
 
-
 open Set Filter OrderDual
 open scoped Topology
 
 section OrderClosedTopology
 
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] {a b c d : α}
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X] {a b c d : X}
 
 /-!
-### Formulae for `𝓝ˢ` of intervals
+## Formulae for `𝓝ˢ` of intervals
 -/
 
 @[simp] theorem nhdsSet_Ioi : 𝓝ˢ (Ioi a) = 𝓟 (Ioi a) := isOpen_Ioi.nhdsSet_eq
@@ -38,23 +37,23 @@ variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopolog
 @[simp] theorem nhdsSet_Ioo : 𝓝ˢ (Ioo a b) = 𝓟 (Ioo a b) := isOpen_Ioo.nhdsSet_eq
 
 theorem nhdsSet_Ici : 𝓝ˢ (Ici a) = 𝓝 a ⊔ 𝓟 (Ioi a) := by
-  rw [← Ioi_insert, nhdsSet_insert, nhdsSet_Ioi]
+  rw [← insert_Ioi, nhdsSet_insert, nhdsSet_Ioi]
 
-theorem nhdsSet_Iic : 𝓝ˢ (Iic a) = 𝓝 a ⊔ 𝓟 (Iio a) := nhdsSet_Ici (α := αᵒᵈ)
+theorem nhdsSet_Iic : 𝓝ˢ (Iic a) = 𝓝 a ⊔ 𝓟 (Iio a) := nhdsSet_Ici (X := Xᵒᵈ)
 
 theorem nhdsSet_Ico (h : a < b) : 𝓝ˢ (Ico a b) = 𝓝 a ⊔ 𝓟 (Ioo a b) := by
-  rw [← Ioo_insert_left h, nhdsSet_insert, nhdsSet_Ioo]
+  rw [← insert_left_Ioo h, nhdsSet_insert, nhdsSet_Ioo]
 
 theorem nhdsSet_Ioc (h : a < b) : 𝓝ˢ (Ioc a b) = 𝓝 b ⊔ 𝓟 (Ioo a b) := by
-  rw [← Ioo_insert_right h, nhdsSet_insert, nhdsSet_Ioo]
+  rw [← insert_right_Ioo h, nhdsSet_insert, nhdsSet_Ioo]
 
 theorem nhdsSet_Icc (h : a ≤ b) : 𝓝ˢ (Icc a b) = 𝓝 a ⊔ 𝓝 b ⊔ 𝓟 (Ioo a b) := by
   rcases h.eq_or_lt with rfl | hlt
   · simp
-  · rw [← Ioc_insert_left h, nhdsSet_insert, nhdsSet_Ioc hlt, sup_assoc]
+  · rw [← insert_left_Ioc h, nhdsSet_insert, nhdsSet_Ioc hlt, sup_assoc]
 
 /-!
-### Lemmas about `Ixi _ ∈ 𝓝ˢ (Set.Ici _)`
+## Lemmas about `Ixi _ ∈ 𝓝ˢ (Set.Ici _)`
 -/
 
 @[simp]
@@ -67,19 +66,19 @@ theorem Ici_mem_nhdsSet_Ici (h : a < b) : Ici a ∈ 𝓝ˢ (Ici b) :=
   mem_of_superset (Ioi_mem_nhdsSet_Ici h) Ioi_subset_Ici_self
 
 /-!
-### Lemmas about `Iix _ ∈ 𝓝ˢ (Set.Iic _)`
+## Lemmas about `Iix _ ∈ 𝓝ˢ (Set.Iic _)`
 -/
 
 theorem Iio_mem_nhdsSet_Iic_iff : Iio b ∈ 𝓝ˢ (Iic a) ↔ a < b :=
-  Ioi_mem_nhdsSet_Ici_iff (α := αᵒᵈ)
+  Ioi_mem_nhdsSet_Ici_iff (X := Xᵒᵈ)
 
 alias ⟨_, Iio_mem_nhdsSet_Iic⟩ := Iio_mem_nhdsSet_Iic_iff
 
 theorem Iic_mem_nhdsSet_Iic (h : a < b) : Iic b ∈ 𝓝ˢ (Iic a) :=
-  Ici_mem_nhdsSet_Ici (α := αᵒᵈ) h
+  Ici_mem_nhdsSet_Ici (X := Xᵒᵈ) h
 
 /-!
-### Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Icc _ _)`
+## Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Icc _ _)`
 -/
 
 theorem Ioi_mem_nhdsSet_Icc (h : a < b) : Ioi a ∈ 𝓝ˢ (Icc b c) :=
@@ -107,7 +106,7 @@ theorem Icc_mem_nhdsSet_Icc (h : a < b) (h' : c < d) : Icc a d ∈ 𝓝ˢ (Icc b
   inter_mem (Ici_mem_nhdsSet_Icc h) (Iic_mem_nhdsSet_Icc h')
 
 /-!
-### Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Ico _ _)`
+## Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Ico _ _)`
 -/
 
 theorem Ici_mem_nhdsSet_Ico (h : a < b) : Ici a ∈ 𝓝ˢ (Ico b c) :=
@@ -135,7 +134,7 @@ theorem Ico_mem_nhdsSet_Ico (h : a < b) (h' : c ≤ d) : Ico a d ∈ 𝓝ˢ (Ico
   inter_mem (Ici_mem_nhdsSet_Ico h) (Iio_mem_nhdsSet_Ico h')
 
 /-!
-### Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Ioc _ _)`
+## Lemmas about `Ixx _ ?_ ∈ 𝓝ˢ (Set.Ioc _ _)`
 -/
 
 theorem Ioi_mem_nhdsSet_Ioc (h : a ≤ b) : Ioi a ∈ 𝓝ˢ (Ioc b c) :=
@@ -165,19 +164,19 @@ theorem Ico_mem_nhdsSet_Ioc (h : a ≤ b) (h' : c < d) : Ico a d ∈ 𝓝ˢ (Ioc
 end OrderClosedTopology
 
 /-!
-### Filter bases of `𝓝ˢ (Iic a)` and `𝓝ˢ (Ici a)`
+## Filter bases of `𝓝ˢ (Iic a)` and `𝓝ˢ (Ici a)`
 -/
 
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
 
-theorem hasBasis_nhdsSet_Iic_Iio (a : α) [h : Nonempty (Ioi a)] :
+theorem hasBasis_nhdsSet_Iic_Iio (a : X) [h : Nonempty (Ioi a)] :
     HasBasis (𝓝ˢ (Iic a)) (a < ·) Iio := by
   refine ⟨fun s ↦ ⟨fun hs ↦ ?_, fun ⟨b, hab, hb⟩ ↦ mem_of_superset (Iio_mem_nhdsSet_Iic hab) hb⟩⟩
   rw [nhdsSet_Iic, mem_sup, mem_principal] at hs
   rcases exists_Ico_subset_of_mem_nhds hs.1 (Set.nonempty_coe_sort.1 h) with ⟨b, hab, hbs⟩
   exact ⟨b, hab, Iio_subset_Iio_union_Ico.trans (union_subset hs.2 hbs)⟩
 
-theorem hasBasis_nhdsSet_Iic_Iic (a : α) [NeBot (𝓝[>] a)] :
+theorem hasBasis_nhdsSet_Iic_Iic (a : X) [NeBot (𝓝[>] a)] :
     HasBasis (𝓝ˢ (Iic a)) (a < ·) Iic := by
   have : Nonempty (Ioi a) :=
     (Filter.nonempty_of_mem (self_mem_nhdsWithin : Ioi a ∈ 𝓝[>] a)).to_subtype
@@ -186,18 +185,18 @@ theorem hasBasis_nhdsSet_Iic_Iic (a : α) [NeBot (𝓝[>] a)] :
   simpa only [Iic_subset_Iio] using! Filter.nonempty_of_mem (Ioo_mem_nhdsGT hc)
 
 @[simp]
-theorem Iic_mem_nhdsSet_Iic_iff {a b : α} [NeBot (𝓝[>] b)] : Iic a ∈ 𝓝ˢ (Iic b) ↔ b < a :=
+theorem Iic_mem_nhdsSet_Iic_iff {a b : X} [NeBot (𝓝[>] b)] : Iic a ∈ 𝓝ˢ (Iic b) ↔ b < a :=
   (hasBasis_nhdsSet_Iic_Iic b).mem_iff.trans
     ⟨fun ⟨_c, hbc, hca⟩ ↦ hbc.trans_le (Iic_subset_Iic.1 hca), fun h ↦ ⟨_, h, Subset.rfl⟩⟩
 
-theorem hasBasis_nhdsSet_Ici_Ioi (a : α) [Nonempty (Iio a)] :
+theorem hasBasis_nhdsSet_Ici_Ioi (a : X) [Nonempty (Iio a)] :
     HasBasis (𝓝ˢ (Ici a)) (· < a) Ioi :=
   have : Nonempty (Ioi (toDual a)) := ‹_›; hasBasis_nhdsSet_Iic_Iio (toDual a)
 
-theorem hasBasis_nhdsSet_Ici_Ici (a : α) [NeBot (𝓝[<] a)] :
+theorem hasBasis_nhdsSet_Ici_Ici (a : X) [NeBot (𝓝[<] a)] :
     HasBasis (𝓝ˢ (Ici a)) (· < a) Ici :=
   have : NeBot (𝓝[>] (toDual a)) := ‹_›; hasBasis_nhdsSet_Iic_Iic (toDual a)
 
 @[simp]
-theorem Ici_mem_nhdsSet_Ici_iff {a b : α} [NeBot (𝓝[<] b)] : Ici a ∈ 𝓝ˢ (Ici b) ↔ a < b :=
+theorem Ici_mem_nhdsSet_Ici_iff {a b : X} [NeBot (𝓝[<] b)] : Ici a ∈ 𝓝ˢ (Ici b) ↔ a < b :=
   have : NeBot (𝓝[>] (toDual b)) := ‹_›; Iic_mem_nhdsSet_Iic_iff (a := toDual a) (b := toDual b)

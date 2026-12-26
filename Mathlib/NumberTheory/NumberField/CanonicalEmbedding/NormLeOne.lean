@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, *Number Fields*][marcus1977number].
+The proof is loosely based on the strategy given in {cite "marcus1977number"}[Marcus 1977].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -93,33 +93,29 @@ identify `realSpace K` with its image in `mixedSpace K`).
 
 * `mixedSpace`: the set `({w // IsReal w} → ℝ) × (w // IsComplex w → ℂ)` where `w` denote the
   infinite places of `K`.
-
 * `realSpace`: the set `w → ℝ` where `w` denote the infinite places of `K`
-
 * `logSpace`: the set `{w // w ≠ w₀} → ℝ` where `w₀` is a distinguished place of `K`. It is the set
   used in the proof of Dirichlet Unit Theorem.
-
 * `mixedEmbedding : K → mixedSpace K`: the map that sends `x : K` to `φ_w(x)` where, for all
   infinite place `w`, `φ_w : K → ℝ` or `ℂ`, resp. if `w` is real or if `w` is complex, denote a
   complex embedding associated to `w`.
-
 * `logEmbedding : (𝓞 K)ˣ → logSpace K`: the map that sends the unit `u : (𝓞 K)ˣ` to
   `(mult w * log (w u))_w` for `w ≠ w₀`. Its image is `unitLattice K`, a `ℤ`-lattice of
   `logSpace K`, that admits `basisUnitLattice K` as a basis.
-
 * `logMap : mixedSpace K → logSpace K`: this map is defined such that it factors `logEmbedding`,
   that is, for `u : (𝓞 K)ˣ`, `logMap (mixedEmbedding x) = logEmbedding x`, and that
   `logMap (c • x) = logMap x` for `c ≠ 0` and `norm x ≠ 0`. The inverse image of the fundamental
   domain of `basisUnitLattice K` by `logMap` (minus the elements of norm zero) is
   `fundamentalCone K`.
-
 * `expMap : realSpace K → realSpace K`: the right inverse of `logMap` in the sense that
   `logMap (expMap x) = (x_w)_{w ≠ w₀}`.
-
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.
 
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section
@@ -212,7 +208,7 @@ variable {K}
 The component of `expMap` at the place `w`.
 -/
 @[simps]
-def expMap_single (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
+def expMapSingle (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
   toFun := fun x ↦ Real.exp ((w.mult : ℝ)⁻¹ * x)
   invFun := fun x ↦ w.mult * Real.log x
   source := Set.univ
@@ -221,43 +217,63 @@ def expMap_single (w : InfinitePlace K) : OpenPartialHomeomorph ℝ ℝ where
   open_target := isOpen_Ioi
   map_source' _ _ := Real.exp_pos _
   map_target' _ _ := trivial
-  left_inv' _ _ := by simp only [Real.log_exp, mul_inv_cancel_left₀ mult_coe_ne_zero]
-  right_inv' _ h := by simp only [inv_mul_cancel_left₀ mult_coe_ne_zero, Real.exp_log h]
+  left_inv' _ _ := by simp
+  right_inv' _ h := by simp [Real.exp_log h]
   continuousOn_toFun := (continuousOn_const.mul continuousOn_id).rexp
   continuousOn_invFun := continuousOn_const.mul (Real.continuousOn_log.mono (by simp))
 
-/--
-The derivative of `expMap_single`, see `hasDerivAt_expMap_single`.
--/
-abbrev deriv_expMap_single (w : InfinitePlace K) (x : ℝ) : ℝ :=
-  (expMap_single w x) * (w.mult : ℝ)⁻¹
+@[deprecated (since := "2026-12-21")]
+alias expMap_single := expMapSingle
 
-theorem hasDerivAt_expMap_single (w : InfinitePlace K) (x : ℝ) :
-    HasDerivAt (expMap_single w) (deriv_expMap_single w x) x := by
-  simpa [expMap_single, mul_comm] using!
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_apply := expMapSingle_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_source := expMapSingle_source
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_symm_apply := expMapSingle_symm_apply
+
+@[deprecated (since := "2026-12-21")]
+alias expMap_single_target := expMapSingle_target
+
+/--
+The derivative of `expMapSingle`, see `hasDerivAt_expMapSingle`.
+-/
+abbrev derivExpMapSingle (w : InfinitePlace K) (x : ℝ) : ℝ :=
+  (expMapSingle w x) * (w.mult : ℝ)⁻¹
+
+@[deprecated (since := "2026-12-21")]
+alias deriv_expMap_single := derivExpMapSingle
+
+theorem hasDerivAt_expMapSingle (w : InfinitePlace K) (x : ℝ) :
+    HasDerivAt (expMapSingle w) (derivExpMapSingle w x) x := by
+  simpa [expMapSingle, mul_comm] using!
     (HasDerivAt.comp x (Real.hasDerivAt_exp _) (hasDerivAt_mul_const (w.mult : ℝ)⁻¹))
 
+@[deprecated (since := "2026-12-21")]
+alias hasDerivAt_expMap_single := hasDerivAt_expMapSingle
 
 variable [NumberField K]
 
 /--
-The map from `realSpace K → realSpace K` whose components is given by `expMap_single`. It is, in
+The map from `realSpace K → realSpace K` whose components is given by `expMapSingle`. It is, in
 some respect, a right inverse of `logMap`, see `logMap_expMap`.
 -/
 def expMap : OpenPartialHomeomorph (realSpace K) (realSpace K) :=
-  OpenPartialHomeomorph.pi fun w ↦ expMap_single w
+  OpenPartialHomeomorph.pi fun w ↦ expMapSingle w
 
 variable (K)
 
 theorem expMap_source :
     expMap.source = (Set.univ : Set (realSpace K)) := by
   simp_rw [expMap, OpenPartialHomeomorph.pi_toPartialHomeomorph,
-    PartialEquiv.pi_source, expMap_single, Set.pi_univ Set.univ]
+    PartialEquiv.pi_source, expMapSingle, Set.pi_univ Set.univ]
 
 theorem expMap_target :
     expMap.target = Set.univ.pi fun (_ : InfinitePlace K) ↦ Set.Ioi 0 := by
   simp_rw [expMap, OpenPartialHomeomorph.pi_toPartialHomeomorph,
-    PartialEquiv.pi_target, expMap_single]
+    PartialEquiv.pi_target, expMapSingle]
 
 theorem injective_expMap :
     Function.Injective (expMap : realSpace K → realSpace K) :=
@@ -297,7 +313,7 @@ theorem expMap_symm_apply (x : realSpace K) (w : InfinitePlace K) :
 
 theorem logMap_expMap {x : realSpace K}
     (hx : mixedEmbedding.norm (mixedSpaceOfRealSpace (expMap x)) = 1) :
-    logMap (mixedSpaceOfRealSpace (expMap x)) = fun w ↦ x w.1 := by
+    logMap (mixedSpaceOfRealSpace (expMap x)) = fun w ↦ x w.val := by
   ext
   rw [logMap, normAtPlace_mixedSpaceOfRealSpace (Real.exp_nonneg _), expMap_apply, Real.log_exp,
     mul_sub, mul_inv_cancel_left₀ mult_coe_ne_zero, hx, Real.log_one, zero_mul, mul_zero, sub_zero]
@@ -312,13 +328,13 @@ theorem sum_expMap_symm_apply {x : K} (hx : x ≠ 0) :
 The derivative of `expMap`, see `hasFDerivAt_expMap`.
 -/
 abbrev fderiv_expMap (x : realSpace K) : realSpace K →L[ℝ] realSpace K :=
-  .pi fun w ↦ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (deriv_expMap_single w (x w))).comp
+  .pi fun w ↦ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (derivExpMapSingle w (x w))).comp
     (.proj w)
 
 theorem hasFDerivAt_expMap (x : realSpace K) : HasFDerivAt expMap (fderiv_expMap x) x := by
   simpa [expMap, fderiv_expMap, hasFDerivAt_pi', OpenPartialHomeomorph.pi_apply,
     ContinuousLinearMap.proj_pi] using!
-    fun w ↦ (hasDerivAt_expMap_single w _).hasFDerivAt.comp x (hasFDerivAt_apply w x)
+    fun w ↦ (hasDerivAt_expMapSingle w _).hasFDerivAt.comp x (hasFDerivAt_apply w x)
 
 end expMap
 
@@ -328,14 +344,11 @@ variable [NumberField K]
 
 variable {K}
 
-set_option backward.isDefEq.respectTransparency false in
-open scoped Classical in
 /--
 A fixed equiv between `Fin (rank K)` and `{w : InfinitePlace K // w ≠ w₀}`.
 -/
-def equivFinRank : Fin (rank K) ≃ {w : InfinitePlace K // w ≠ w₀} :=
-  Fintype.equivOfCardEq <| by
-    rw [Fintype.card_subtype_compl, Fintype.card_ofSubsingleton, Fintype.card_fin, rank]
+@[deprecated NumberField.Units.equivFinRank (since := "2026-11-02")]
+abbrev equivFinRank : Fin (rank K) ≃ {w : InfinitePlace K // w ≠ w₀} := Units.equivFinRank K
 
 open scoped Classical in
 variable (K) in
@@ -345,19 +358,20 @@ and the vector `(mult w)_w`. This family is in fact a basis of `realSpace K`, se
 -/
 def completeFamily : InfinitePlace K → realSpace K :=
   fun i ↦ if hi : i = w₀ then fun w ↦ mult w else
-    expMap.symm <| normAtAllPlaces <| mixedEmbedding K <| fundSystem K <| equivFinRank.symm ⟨i, hi⟩
+    expMap.symm <| normAtAllPlaces <| mixedEmbedding K <| fundSystem K <|
+      (Units.equivFinRank K).symm ⟨i, hi⟩
 
 /--
 An auxiliary map from `realSpace K` to `logSpace K` used to prove that `completeFamily` is
 linearly independent, see `linearIndependent_completeFamily`.
 -/
 def realSpaceToLogSpace : realSpace K →ₗ[ℝ] {w : InfinitePlace K // w ≠ w₀} → ℝ where
-  toFun := fun x w ↦ x w.1 - w.1.mult * (∑ w', x w') * (Module.finrank ℚ K : ℝ)⁻¹
+  toFun := fun x w ↦ x w.val - w.val.mult * (∑ w', x w') * (Module.finrank ℚ K : ℝ)⁻¹
   map_add' := fun _ _ ↦ funext fun _ ↦ by simp [sum_add_distrib]; ring
   map_smul' := fun _ _ ↦ funext fun _ ↦ by simp [← mul_sum]; ring
 
 theorem realSpaceToLogSpace_apply (x : realSpace K) (w : {w : InfinitePlace K // w ≠ w₀}) :
-    realSpaceToLogSpace x w = x w - w.1.mult * (∑ w', x w') * (Module.finrank ℚ K : ℝ)⁻¹ := rfl
+    realSpaceToLogSpace x w = x w - w.val.mult * (∑ w', x w') * (Module.finrank ℚ K : ℝ)⁻¹ := rfl
 
 theorem realSpaceToLogSpace_expMap_symm {x : K} (hx : x ≠ 0) :
     realSpaceToLogSpace (expMap.symm (normAtAllPlaces (mixedEmbedding K x))) =
@@ -373,14 +387,15 @@ theorem realSpaceToLogSpace_completeFamily_of_eq :
     mul_inv_cancel_right₀ (Nat.cast_ne_zero.mpr Module.finrank_pos.ne'), sub_self, Pi.zero_apply]
 
 theorem realSpaceToLogSpace_completeFamily_of_ne (i : {w : InfinitePlace K // w ≠ w₀}) :
-    realSpaceToLogSpace (completeFamily K i) = basisUnitLattice K (equivFinRank.symm i) := by
+    realSpaceToLogSpace (completeFamily K i) =
+      basisUnitLattice K ((Units.equivFinRank K).symm i) := by
   ext
   rw [← logEmbedding_fundSystem, ← logMap_eq_logEmbedding, completeFamily, dite_eq_right,
     realSpaceToLogSpace_expMap_symm]
   exact coe_ne_zero _
 
 theorem sum_eq_zero_of_mem_span_completeFamily {x : realSpace K}
-    (hx : x ∈ Submodule.span ℝ (Set.range fun w : {w // w ≠ w₀} ↦ completeFamily K w.1)) :
+    (hx : x ∈ Submodule.span ℝ (Set.range fun w : {w // w ≠ w₀} ↦ completeFamily K w.val)) :
     ∑ w, x w = 0 := by
   induction hx using Submodule.span_induction with
   | mem _ h =>
@@ -396,13 +411,14 @@ variable (K)
 theorem linearIndependent_completeFamily :
     LinearIndependent ℝ (completeFamily K) := by
   classical
-  have h₁ : LinearIndependent ℝ (fun w : {w // w ≠ w₀} ↦ completeFamily K w.1) := by
+  have h₁ : LinearIndependent ℝ (fun w : {w // w ≠ w₀} ↦ completeFamily K w.val) := by
     refine LinearIndependent.of_comp realSpaceToLogSpace ?_
     simp_rw [Function.comp_def, realSpaceToLogSpace_completeFamily_of_ne]
-    convert! (((basisUnitLattice K).ofZLatticeBasis ℝ _).reindex equivFinRank).linearIndependent
+    convert! (((basisUnitLattice K).ofZLatticeBasis ℝ _).reindex
+      (Units.equivFinRank K)).linearIndependent
     simp
   have h₂ : completeFamily K w₀ ∉ Submodule.span ℝ
-      (Set.range (fun w : {w // w ≠ w₀} ↦ completeFamily K w.1)) := by
+      (Set.range (fun w : {w // w ≠ w₀} ↦ completeFamily K w.val)) := by
     intro h
     have := sum_eq_zero_of_mem_span_completeFamily h
     rw [completeFamily, dite_eq_left rfl, ← Nat.cast_sum, sum_mult_eq, Nat.cast_eq_zero] at this
@@ -425,8 +441,8 @@ theorem completeBasis_apply_of_eq :
   rw [completeBasis, coe_basisOfLinearIndependentOfCardEqFinrank, completeFamily, dite_eq_left rfl]
 
 theorem completeBasis_apply_of_ne (i : {w : InfinitePlace K // w ≠ w₀}) :
-    completeBasis K i =
-      expMap.symm (normAtAllPlaces (mixedEmbedding K (fundSystem K (equivFinRank.symm i)))) := by
+    completeBasis K i = expMap.symm
+      (normAtAllPlaces (mixedEmbedding K (fundSystem K ((Units.equivFinRank K).symm i)))) := by
   rw [completeBasis, coe_basisOfLinearIndependentOfCardEqFinrank, completeFamily, dite_eq_right]
 
 theorem expMap_basis_of_eq :
@@ -436,7 +452,7 @@ theorem expMap_basis_of_eq :
 
 theorem expMap_basis_of_ne (i : {w : InfinitePlace K // w ≠ w₀}) :
     expMap (completeBasis K i) =
-      normAtAllPlaces (mixedEmbedding K (fundSystem K (equivFinRank.symm i))) := by
+      normAtAllPlaces (mixedEmbedding K (fundSystem K ((Units.equivFinRank K).symm i))) := by
   rw [completeBasis_apply_of_ne, expMap.right_inv (by simp [expMap_target, pos_at_place])]
 
 theorem abs_det_completeBasis_equivFunL_symm :
@@ -444,7 +460,8 @@ theorem abs_det_completeBasis_equivFunL_symm :
       Module.finrank ℚ K * regulator K := by
   classical
   rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix (completeBasis K), ← Matrix.det_transpose,
-    regulator_eq_regOfFamily_fundSystem, finrank_mul_regOfFamily_eq_det _ w₀ equivFinRank.symm]
+    regulator_eq_regOfFamily_fundSystem,
+    finrank_mul_regOfFamily_eq_det _ w₀ (Units.equivFinRank K).symm]
   congr 2 with w i
   rw [Matrix.transpose_apply, LinearMap.toMatrix_apply, Matrix.of_apply, ← Basis.equivFunL_apply,
     ContinuousLinearMap.coe_coe, ContinuousLinearEquiv.coe_apply,
@@ -498,11 +515,11 @@ open scoped Classical in
 theorem expMapBasis_apply' (x : realSpace K) :
     expMapBasis x = Real.exp (x w₀) •
       fun w : InfinitePlace K ↦
-         ∏ i : {w // w ≠ w₀}, w (fundSystem K (equivFinRank.symm i)) ^ x i := by
+         ∏ i : {w // w ≠ w₀}, w (fundSystem K ((Units.equivFinRank K).symm i)) ^ x i := by
   simp_rw [expMapBasis_apply, Basis.equivFun_symm_apply, Fintype.sum_eq_add_sum_subtype_ne _ w₀,
     expMap_add, expMap_smul, expMap_basis_of_eq, Pi.pow_def, Real.exp_one_rpow, Pi.mul_def,
-    expMap_sum, expMap_smul, expMap_basis_of_ne, Pi.smul_def, smul_eq_mul, prod_apply, Pi.pow_apply,
-    normAtAllPlaces_mixedEmbedding]
+    expMap_sum, expMap_smul, expMap_basis_of_ne, Pi.smul_def, smul_eq_mul, Finset.prod_apply,
+    Pi.pow_apply, normAtAllPlaces_mixedEmbedding]
 
 open scoped Classical in
 theorem expMapBasis_apply'' (x : realSpace K) :
@@ -536,7 +553,7 @@ theorem logMap_expMapBasis (x : realSpace K) :
     logMap (mixedSpaceOfRealSpace (expMapBasis x)) ∈
         ZSpan.fundamentalDomain ((basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K))
       ↔ ∀ w, w ≠ w₀ → x w ∈ Set.Ico 0 1 := by
-  simp_rw [ZSpan.mem_fundamentalDomain, equivFinRank.forall_congr_left, Subtype.forall]
+  simp_rw [ZSpan.mem_fundamentalDomain, (Units.equivFinRank K).forall_congr_left, Subtype.forall]
   refine forall₂_congr fun w hw ↦ ?_
   rw [expMapBasis_apply'', map_smul, logMap_real_smul (norm_expMapBasis_ne_zero _)
     (Real.exp_ne_zero _), expMapBasis_apply, logMap_expMap (by rw [← expMapBasis_apply,
@@ -547,29 +564,32 @@ theorem logMap_expMapBasis (x : realSpace K) :
     rw [ite_eq_right i.prop]
   simp_rw [Finset.sum_apply, ← sum_fn, map_sum, Pi.smul_apply, ← Pi.smul_def, map_smul,
     completeBasis_apply_of_ne, expMap_symm_apply, normAtAllPlaces_mixedEmbedding,
-    ← logEmbedding_component, logEmbedding_fundSystem, Finsupp.coe_finsetSum, Finsupp.coe_smul,
+    ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, Basis.ofZLatticeBasis_repr_apply, Basis.repr_self,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Int.cast_ite, Int.cast_one, Int.cast_zero,
-    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq']
+    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq]
 
 theorem normAtAllPlaces_image_preimage_expMapBasis (s : Set (realSpace K)) :
     normAtAllPlaces '' normAtAllPlaces ⁻¹' expMapBasis '' s = expMapBasis '' s := by
   apply normAtAllPlaces_image_preimage_of_nonneg
-  rintro _ ⟨x, _, rfl⟩ w
+  rintro - ⟨x, -, rfl⟩ w
   exact (expMapBasis_pos _ _).le
 
 open scoped Classical in
-theorem prod_deriv_expMap_single (x : realSpace K) :
-    ∏ w, deriv_expMap_single w ((completeBasis K).equivFun.symm x w) =
-      Real.exp (x w₀) ^ Module.finrank ℚ K * (∏ w : {w // IsComplex w}, expMapBasis x w.1)⁻¹ *
+theorem prod_derivExpMapSingle (x : realSpace K) :
+    ∏ w, derivExpMapSingle w ((completeBasis K).equivFun.symm x w) =
+      Real.exp (x w₀) ^ Module.finrank ℚ K * (∏ w : {w // IsComplex w}, expMapBasis x w.val)⁻¹ *
         (2⁻¹) ^ nrComplexPlaces K := by
-  simp only [deriv_expMap_single, expMap_single_apply]
+  simp only [derivExpMapSingle, expMapSingle_apply]
   rw [Finset.prod_mul_distrib]
   congr 1
   · simp_rw [← prod_expMapBasis_pow, prod_eq_prod_mul_prod, expMapBasis_apply, expMap_apply,
       mult_isReal, mult_isComplex, pow_one, Finset.prod_pow, pow_two, mul_assoc, mul_inv_cancel₀
       (Finset.prod_ne_zero_iff.mpr <| fun _ _ ↦ Real.exp_ne_zero _), mul_one]
   · simp [prod_eq_prod_mul_prod, mult_isReal, mult_isComplex]
+
+@[deprecated (since := "2026-12-21")]
+alias prod_deriv_expMap_single := prod_derivExpMapSingle
 
 variable (K)
 
@@ -589,12 +609,12 @@ open Classical ContinuousLinearMap in
 theorem abs_det_fderiv_expMapBasis (x : realSpace K) :
     |(fderiv_expMapBasis K x).det| =
       Real.exp (x w₀ * Module.finrank ℚ K) *
-      (∏ w : {w // IsComplex w}, expMapBasis x w.1)⁻¹ * 2⁻¹ ^ nrComplexPlaces K *
+      (∏ w : {w // IsComplex w}, expMapBasis x w.val)⁻¹ * 2⁻¹ ^ nrComplexPlaces K *
         (Module.finrank ℚ K) * regulator K := by
   simp_rw [fderiv_expMapBasis, det, toLinearMap_comp, LinearMap.det_comp, fderiv_expMap, coe_pi,
     toLinearMap_comp, coe_proj, LinearMap.det_pi, LinearMap.det_ring, ContinuousLinearMap.coe_coe,
     smulRight_apply, one_apply_eq_self, one_smul, abs_mul, abs_det_completeBasis_equivFunL_symm,
-    prod_deriv_expMap_single]
+    prod_derivExpMapSingle]
   simp_rw [abs_mul, Real.exp_mul, abs_pow, Real.rpow_natCast, abs_of_nonneg (Real.exp_nonneg _),
     abs_inv, abs_prod, abs_of_nonneg (expMapBasis_nonneg _ _), Nat.abs_ofNat]
   ring
@@ -617,7 +637,7 @@ theorem setLIntegral_expMapBasis_image {s : Set (realSpace K)} (hs : MeasurableS
   have : Measurable expMapBasis := (continuous_expMapBasis K).measurable
   rw [← lintegral_const_mul _ (by fun_prop)]
   congr with x
-  have : 0 ≤ (∏ w : {w // IsComplex w}, expMapBasis x w.1)⁻¹ :=
+  have : 0 ≤ (∏ w : {w // IsComplex w}, expMapBasis x w.val)⁻¹ :=
     inv_nonneg.mpr <| Finset.prod_nonneg fun _ _ ↦ (expMapBasis_pos _ _).le
   rw [ofReal_mul (by positivity), ofReal_mul (by positivity), ofReal_mul (by positivity),
     ofReal_mul (by positivity), ofReal_pow (by positivity), ofReal_inv_of_pos (Finset.prod_pos
@@ -668,13 +688,13 @@ theorem normAtAllPlaces_normLeOne_eq_image :
       pow_le_one_iff_of_nonneg (Real.exp_nonneg _) Module.finrank_pos.ne', Real.exp_le_one_iff,
       ne_eq, pow_eq_zero_iff', Real.exp_ne_zero, false_and, not_false_eq_true, Set.mem_univ_pi]
     refine ⟨fun ⟨h₁, h₂⟩ w ↦ ?_, fun h ↦ ⟨fun w hw ↦ by simpa [hw] using h w, by simpa using h w₀⟩⟩
-    · split_ifs with hw
-      · exact hw ▸ h₂
-      · exact h₁ w hw
+    split_ifs with hw
+    · exact hw ▸ h₂
+    · exact h₁ w hw
   · refine ⟨?_, ?_⟩
-    · rintro ⟨a, ⟨ha, _⟩, rfl⟩
+    · rintro ⟨a, ⟨ha, -⟩, rfl⟩
       exact (hx fun w ↦ fundamentalCone.normAtPlace_pos_of_mem ha w).elim
-    · rintro ⟨a, _, rfl⟩
+    · rintro ⟨a, -, rfl⟩
       exact (hx fun w ↦ expMapBasis_pos a w).elim
 
 theorem normLeOne_eq_preimage :
@@ -745,7 +765,7 @@ theorem zero_mem_compactSet :
 
 theorem nonneg_of_mem_compactSet {x : realSpace K} (hx : x ∈ compactSet K) (w : InfinitePlace K) :
     0 ≤ x w := by
-  obtain ⟨c, hc, ⟨_, ⟨⟨a, ha, rfl⟩, _, rfl⟩⟩⟩ := hx
+  obtain ⟨c, hc, ⟨-, ⟨⟨a, ha, rfl⟩, -, rfl⟩⟩⟩ := hx
   exact mul_nonneg hc.1 (expMapBasis_pos _ _).le
 
 variable {K} in
@@ -753,7 +773,7 @@ theorem compactSet_eq_union_aux₁ {x : realSpace K} (hx₀ : x ≠ 0)
     (hx₁ : x ∈ compactSet K) :
     x ∈ expMapBasis '' closure (paramSet K) := by
   classical
-  obtain ⟨c, hc, ⟨_, ⟨y, hy, rfl⟩, rfl⟩⟩ := hx₁
+  obtain ⟨c, hc, ⟨-, ⟨y, hy, rfl⟩, rfl⟩⟩ := hx₁
   refine ⟨fun w ↦ if w = w₀ then Real.log c else y w, ?_, ?_⟩
   · rw [closure_paramSet, Set.mem_univ_pi]
     intro w
@@ -770,12 +790,12 @@ theorem compactSet_eq_union_aux₁ {x : realSpace K} (hx₀ : x ≠ 0)
     · rfl
 
 variable {K} in
-theorem compactSet_eq_union_aux₂ {x : realSpace K} (hx₀ : x ≠ 0)
-    (hx₁ : x ∈ expMapBasis '' closure (paramSet K)) :
+theorem compactSet_eq_union_aux₂ {x : realSpace K}
+    (hx : x ∈ expMapBasis '' closure (paramSet K)) :
     x ∈ compactSet K := by
   classical
-  simp only [closure_paramSet, Set.mem_image, Set.mem_smul, exists_exists_and_eq_and] at hx₁ ⊢
-  obtain ⟨y, hy, rfl⟩ := hx₁
+  simp only [closure_paramSet, Set.mem_image, Set.mem_smul, exists_exists_and_eq_and] at hx ⊢
+  obtain ⟨y, hy, rfl⟩ := hx
   refine ⟨Real.exp (y w₀), ⟨Real.exp_nonneg _, ?_⟩,
         fun i ↦ if i = w₀ then 0 else y i, Set.mem_univ_pi.mpr fun w ↦ ?_,
         by rw [expMapBasis_apply'' y]⟩
@@ -791,7 +811,7 @@ theorem compactSet_eq_union :
   · simpa [hx₀] using zero_mem_compactSet K
   · refine ⟨fun hx ↦ Set.mem_union_left _ (compactSet_eq_union_aux₁ hx₀ hx), fun hx ↦ ?_⟩
     simp only [Set.union_singleton, Set.mem_insert_iff, hx₀, false_or] at hx
-    exact compactSet_eq_union_aux₂ hx₀ hx
+    exact compactSet_eq_union_aux₂ hx
 
 theorem expMapBasis_closure_subset_compactSet :
     expMapBasis '' closure (paramSet K) ⊆ compactSet K := by

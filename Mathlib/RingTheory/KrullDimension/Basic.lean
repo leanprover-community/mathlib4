@@ -5,9 +5,6 @@ Authors: Fangming Li, Jujian Zhang
 -/
 module
 
-public import Mathlib.Order.KrullDimension
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
-public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
@@ -38,13 +35,20 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 lemma Ring.krullDimLE_iff {n : ℕ} :
     KrullDimLE n R ↔ ringKrullDim R ≤ n := Order.krullDimLE_iff n (PrimeSpectrum R)
 
+lemma ringKrullDim_eq_bot_iff_subsingleton : ringKrullDim R = ⊥ ↔ Subsingleton R := by
+  refine ⟨fun h ↦ ?_, fun h ↦ krullDim_eq_bot⟩
+  contrapose! h
+  exact WithBot.coe_bot_le.mp krullDim_nonneg
+
 @[nontriviality]
-lemma ringKrullDim_eq_bot_of_subsingleton [Subsingleton R] :
-    ringKrullDim R = ⊥ :=
+lemma ringKrullDim_eq_bot_of_subsingleton [Subsingleton R] : ringKrullDim R = ⊥ :=
   krullDim_eq_bot
 
-lemma ringKrullDim_nonneg_of_nontrivial [Nontrivial R] :
-    0 ≤ ringKrullDim R :=
+lemma zero_le_ringKrullDim_iff_nontrivial : 0 ≤ ringKrullDim R ↔ Nontrivial R := by
+  contrapose!
+  rw [WithBot.lt_zero_iff_eq_bot, ringKrullDim_eq_bot_iff_subsingleton]
+
+lemma ringKrullDim_nonneg_of_nontrivial [Nontrivial R] : 0 ≤ ringKrullDim R :=
   krullDim_nonneg
 
 /-- If `f : R →+* S` is surjective, then `ringKrullDim S ≤ ringKrullDim R`. -/
@@ -63,8 +67,8 @@ theorem ringKrullDim_quotient_le {R : Type*} [CommRing R] (I : Ideal R) :
 /-- If `R` and `S` are isomorphic, then `ringKrullDim R = ringKrullDim S`. -/
 theorem ringKrullDim_eq_of_ringEquiv (e : R ≃+* S) :
     ringKrullDim R = ringKrullDim S :=
-  le_antisymm (ringKrullDim_le_of_surjective e.symm e.symm.surjective)
-    (ringKrullDim_le_of_surjective e e.surjective)
+  le_antisymm (ringKrullDim_le_of_surjective e.symm.toRingHom e.symm.surjective)
+    (ringKrullDim_le_of_surjective e.toRingHom e.surjective)
 
 alias RingEquiv.ringKrullDim := ringKrullDim_eq_of_ringEquiv
 
@@ -159,7 +163,7 @@ lemma Ring.KrullDimLE.mk₁ (H : ∀ I : Ideal R, I.IsPrime → I ∈ minimalPri
 
 lemma Ring.krullDimLE_one_iff_of_isPrime_bot [(⊥ : Ideal R).IsPrime] :
     Ring.KrullDimLE 1 R ↔ ∀ I : Ideal R, I ≠ ⊥ → I.IsPrime → I.IsMaximal := by
-  let : OrderBot (PrimeSpectrum R) := { bot := ⟨⊥, ‹_›⟩, bot_le I := bot_le (a := I.1) }
+  let : OrderBot (PrimeSpectrum R) := { bot := ⟨⊥, ‹_›⟩, bot_le I := bot_le (a := I.asIdeal) }
   simp_rw [Ring.KrullDimLE, Order.krullDimLE_iff, Nat.cast_one,
     Order.krullDim_le_one_iff_forall_isMax, (PrimeSpectrum.equivSubtype R).forall_congr_left,
     Subtype.forall, PrimeSpectrum.isMax_iff, forall_comm (α := _ ≠ ⊥),

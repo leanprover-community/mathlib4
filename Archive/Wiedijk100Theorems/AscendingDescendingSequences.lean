@@ -3,11 +3,13 @@ Copyright (c) 2020 Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bhavik Mehta
 -/
-import Mathlib.Algebra.Order.Group.Nat
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Set.Monotone
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Algebra.Order.Group.Nat
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Set.Monotone
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Erdős–Szekeres theorem
@@ -18,12 +20,14 @@ values, there is an increasing sequence of length longer than `r` or a decreasin
 longer than `s`.
 
 We use the proof outlined at
-https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle.
+{url}`https://en.wikipedia.org/wiki/Erdos-Szekeres_theorem#Pigeonhole_principle`.
 
 ## Tags
 
 sequences, increasing, decreasing, Ramsey, Erdos-Szekeres, Erdős–Szekeres, Erdős-Szekeres
 -/
+
+@[expose] public section
 
 open Function Finset
 
@@ -125,7 +129,7 @@ private lemma paired_injective (hf : Injective f) : Injective (paired f) := by
   case inl h => exact (maxIncSequencesTo_lt hij h).ne congr($q.1)
   case inr h => exact (maxDecSequencesTo_gt hij h).ne congr($q.2)
 
-/-- **Erdős–Szekeres Theorem**: Given a sequence of more than `r * s` distinct values, there is an
+/-- *Erdős–Szekeres Theorem*: Given a sequence of more than `r * s` distinct values, there is an
 increasing sequence of length longer than `r` or a decreasing sequence of length longer than `s`.
 
 Proof idea:

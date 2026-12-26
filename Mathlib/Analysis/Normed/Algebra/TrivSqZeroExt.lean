@@ -14,8 +14,8 @@ public import Mathlib.Topology.Instances.TrivSqZeroExt
 
 This file contains results about `NormedSpace.exp` for `TrivSqZeroExt`.
 
-It also contains a definition of the $ℓ^1$ norm,
-which defines $\|r + m\| \coloneqq \|r\| + \|m\|$.
+It also contains a definition of the $`ℓ^1` norm,
+which defines $`\|r + m\| \coloneqq \|r\| + \|m\|`.
 This is not a particularly canonical choice of definition,
 but it is sufficient to provide a `NormedAlgebra` instance,
 and thus enables `NormedSpace.exp_add_of_commute` to be used on `TrivSqZeroExt`.
@@ -28,7 +28,7 @@ we could keep the collection of instances behind an `open scoped`.
 * `TrivSqZeroExt.snd_exp`
 * `TrivSqZeroExt.exp_inl`
 * `TrivSqZeroExt.exp_inr`
-* The $ℓ^1$ norm on `TrivSqZeroExt`:
+* The $`ℓ^1` norm on `TrivSqZeroExt`:
   * `TrivSqZeroExt.instL1SeminormedAddCommGroup`
   * `TrivSqZeroExt.instL1SeminormedRing`
   * `TrivSqZeroExt.instL1SeminormedCommRing`
@@ -45,12 +45,10 @@ we could keep the collection of instances behind an `open scoped`.
   we should expect
   `(exp x).snd = ∫ t in 0..1, exp (t • x.fst) • op (exp ((1 - t) • x.fst)) • x.snd`
   ([Physics.SE](https://physics.stackexchange.com/a/41671/185147), and
-  https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2).
-
+  {url}`https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2`).
 -/
 
-@[expose] public section
-
+public section
 
 variable (𝕜 : Type*) {S R M : Type*}
 
@@ -112,7 +110,7 @@ theorem hasSum_expSeries_of_smul_comm
   have : HasSum (fun n => fst (expSeries 𝕜 (tsze R M) n fun _ => x)) e := by
     simpa [fst_expSeries] using h
   simpa only [inl_fst_add_inr_snd_eq] using
-    (hasSum_inl _ <| this).add (hasSum_inr _ <| hasSum_snd_expSeries_of_smul_comm 𝕜 x hx h)
+    (hasSum_inl _ this).add (hasSum_inr _ <| hasSum_snd_expSeries_of_smul_comm 𝕜 x hx h)
 
 variable [Algebra ℚ R] [Module ℚ M]
 variable [T2Space R] [T2Space M]
@@ -145,7 +143,7 @@ section CommRing
 variable [CommRing R] [AddCommGroup M] [Algebra ℚ R] [Module ℚ M] [Module R M] [Module Rᵐᵒᵖ M]
   [IsCentralScalar R M]
   [TopologicalSpace R] [TopologicalSpace M]
-  [IsTopologicalRing R] [IsTopologicalAddGroup M] [ContinuousSMul R M] [ContinuousSMul Rᵐᵒᵖ M]
+  [IsTopologicalRing R] [IsTopologicalAddGroup M] [ContinuousSMul R M]
 
 variable [T2Space R] [T2Space M]
 
@@ -173,7 +171,7 @@ variable [Field R] [AddCommGroup M]
   [Algebra ℚ R] [Module ℚ M] [Module R M] [Module Rᵐᵒᵖ M]
   [IsCentralScalar R M]
   [TopologicalSpace R] [TopologicalSpace M]
-  [IsTopologicalRing R] [IsTopologicalAddGroup M] [ContinuousSMul R M] [ContinuousSMul Rᵐᵒᵖ M]
+  [IsTopologicalRing R] [IsTopologicalAddGroup M] [ContinuousSMul R M]
 
 variable [T2Space R] [T2Space M]
 
@@ -189,7 +187,7 @@ end Field
 end Topology
 
 /-!
-### The $ℓ^1$ norm on the trivial square zero extension
+## The $`ℓ^1` norm on the trivial square zero extension
 -/
 
 noncomputable section Seminormed
@@ -210,20 +208,25 @@ example :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem norm_def (x : tsze R M) : ‖x‖ = ‖fst x‖ + ‖snd x‖ := by
-  erw [WithLp.norm_seminormedAddCommGroupToProd]
-  rw [WithLp.prod_norm_eq_add (by norm_num)]
+  rw [WithLp.norm_seminormedAddCommGroupToProd, WithLp.prod_norm_eq_add (by simp)]
   simp only [WithLp.toLp_fst, ENNReal.toReal_one, Real.rpow_one, WithLp.toLp_snd, ne_eq,
     one_ne_zero, not_false_eq_true, div_self, fst, snd]
 
-theorem nnnorm_def (x : tsze R M) : ‖x‖₊ = ‖fst x‖₊ + ‖snd x‖₊ := by
+theorem nnNorm_def (x : tsze R M) : ‖x‖₊ = ‖fst x‖₊ + ‖snd x‖₊ := by
   ext; simp [norm_def]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_def := nnNorm_def
 
 @[simp] theorem norm_inl (r : R) : ‖(inl r : tsze R M)‖ = ‖r‖ := by simp [norm_def]
 @[simp] theorem norm_inr (m : M) : ‖(inr m : tsze R M)‖ = ‖m‖ := by simp [norm_def]
 
-@[simp] theorem nnnorm_inl (r : R) : ‖(inl r : tsze R M)‖₊ = ‖r‖₊ := by simp [nnnorm_def]
+@[simp] theorem nnNorm_inl (r : R) : ‖(inl r : tsze R M)‖₊ = ‖r‖₊ := by simp [nnNorm_def]
 
-@[simp] theorem nnnorm_inr (m : M) : ‖(inr m : tsze R M)‖₊ = ‖m‖₊ := by simp [nnnorm_def]
+@[deprecated (since := "2026-10-31")] alias nnnorm_inl := nnNorm_inl
+
+@[simp] theorem nnNorm_inr (m : M) : ‖(inr m : tsze R M)‖₊ = ‖m‖₊ := by simp [nnNorm_def]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_inr := nnNorm_inr
 
 variable [Module R M] [IsBoundedSMul R M] [Module Rᵐᵒᵖ M] [IsBoundedSMul Rᵐᵒᵖ M]
   [SMulCommClass R Rᵐᵒᵖ M]
@@ -310,7 +313,6 @@ instance instL1NormedAlgebra : NormedAlgebra 𝕜 (tsze R M) where
   norm_smul_le := _root_.norm_smul_le
 
 end Algebra
-
 
 end Normed
 

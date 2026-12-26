@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.FormalMultilinearSeries
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Topology.Algebra.InfiniteSum.Module
+
+import Mathlib.Topology.Algebra.InfiniteSum.Module
 
 /-!
 # Radius of convergence of a power series
@@ -24,14 +25,14 @@ for `n : ℕ`.
   is bounded above, then `r ≤ p.radius`;
 * `p.isLittleO_of_lt_radius`, `p.norm_mul_pow_le_mul_pow_of_lt_radius`,
   `p.isLittleO_one_of_lt_radius`,
-  `p.norm_mul_pow_le_of_lt_radius`, `p.nnnorm_mul_pow_le_of_lt_radius`: if `r < p.radius`, then
+  `p.norm_mul_pow_le_of_lt_radius`, `p.nnNorm_mul_pow_le_of_lt_radius`: if `r < p.radius`, then
   `‖p n‖ * r ^ n` tends to zero exponentially;
 * `p.lt_radius_of_isBigO`: if `r ≠ 0` and `‖p n‖ * r ^ n = O(a ^ n)` for some `-1 < a < 1`, then
   `r < p.radius`;
 * `p.partialSum n x`: the sum `∑_{i = 0}^{n-1} pᵢ xⁱ`.
 * `p.sum x`: the sum `∑'_{i = 0}^{∞} pᵢ xⁱ`.
 
-## Implementation details
+## Implementation notes
 
 We only introduce the radius of convergence of a power series, as `p.radius`.
 For a power series in finitely many dimensions, there is a finer (directional, coordinate-dependent)
@@ -45,8 +46,9 @@ noncomputable section
 
 variable {𝕜 𝕜' E F G : Type*}
 
-open Topology NNReal Filter ENNReal Set Asymptotics
-open scoped Pointwise
+open NNReal Filter ENNReal Set Asymptotics
+
+open scoped Topology Pointwise
 
 namespace FormalMultilinearSeries
 
@@ -103,7 +105,7 @@ variable (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
 
 /-- The radius of a formal multilinear series is the largest `r` such that the sum `Σ ‖pₙ‖ ‖y‖ⁿ`
 converges for all `‖y‖ < r`. This implies that `Σ pₙ yⁿ` converges for all `‖y‖ < r`, but these
-definitions are *not* equivalent in general. -/
+definitions are _not_ equivalent in general. -/
 def radius (p : FormalMultilinearSeries 𝕜 E F) : ℝ≥0∞ :=
   ⨆ (r : ℝ≥0) (C : ℝ) (_ : ∀ n, ‖p n‖ * (r : ℝ) ^ n ≤ C), (r : ℝ≥0∞)
 
@@ -127,12 +129,15 @@ theorem le_radius_of_eventually_le (C) (h : ∀ᶠ n in atTop, ‖p n‖ * (r : 
     ↑r ≤ p.radius :=
   p.le_radius_of_isBigO <| IsBigO.of_bound C <| h.mono fun n hn => by simpa
 
-theorem le_radius_of_summable_nnnorm (h : Summable fun n => ‖p n‖₊ * r ^ n) : ↑r ≤ p.radius :=
+theorem le_radius_of_summable_nnNorm (h : Summable fun n => ‖p n‖₊ * r ^ n) : ↑r ≤ p.radius :=
   p.le_radius_of_bound_nnreal (∑' n, ‖p n‖₊ * r ^ n) fun _ => h.le_tsum' _
 
+@[deprecated (since := "2026-10-31")]
+alias le_radius_of_summable_nnnorm := le_radius_of_summable_nnNorm
+
 theorem le_radius_of_summable (h : Summable fun n => ‖p n‖ * (r : ℝ) ^ n) : ↑r ≤ p.radius :=
-  p.le_radius_of_summable_nnnorm <| by
-    simp only [← coe_nnnorm] at h
+  p.le_radius_of_summable_nnNorm <| by
+    simp only [← coe_nnNorm] at h
     exact mod_cast h
 
 theorem radius_eq_top_of_forall_nnreal_isBigO
@@ -147,6 +152,14 @@ theorem radius_eq_top_of_forall_image_add_eq_zero (n : ℕ) (hn : ∀ m, p (m + 
     p.radius = ∞ :=
   p.radius_eq_top_of_eventually_eq_zero <|
     mem_atTop_sets.2 ⟨n, fun _ hk => tsub_add_cancel_of_le hk ▸ hn _⟩
+
+@[nontriviality]
+theorem radius_of_subsingleton_cod [Subsingleton F] : p.radius = ∞ :=
+  p.radius_eq_top_of_eventually_eq_zero <| .of_forall fun _ ↦ Subsingleton.elim _ _
+
+@[nontriviality]
+theorem radius_of_subsingleton_dom [Subsingleton E] : p.radius = ∞ :=
+  p.radius_eq_top_of_forall_image_add_eq_zero 1 fun _ ↦ Subsingleton.elim _ _
 
 @[simp]
 theorem constFormalMultilinearSeries_radius {v : F} :
@@ -163,10 +176,10 @@ theorem constFormalMultilinearSeries_radius {v : F} :
 for some `0 < a < 1`, `‖p n‖ rⁿ = o(aⁿ)`. -/
 theorem isLittleO_of_lt_radius (h : ↑r < p.radius) :
     ∃ a ∈ Ioo (0 : ℝ) 1, (fun n => ‖p n‖ * (r : ℝ) ^ n) =o[atTop] (a ^ ·) := by
-  have := (TFAE_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 1 4
+  have := (tfae_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 2 5
   rw [this]
   -- Porting note: was
-  -- rw [(TFAE_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 1 4]
+  -- rw [(tfae_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 2 5]
   simp only [radius, lt_iSup_iff] at h
   rcases h with ⟨t, C, hC, rt⟩
   rw [ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe] at rt
@@ -188,7 +201,7 @@ theorem isLittleO_one_of_lt_radius (h : ↑r < p.radius) :
 for some `0 < a < 1` and `C > 0`, `‖p n‖ * r ^ n ≤ C * a ^ n`. -/
 theorem norm_mul_pow_le_mul_pow_of_lt_radius (h : ↑r < p.radius) :
     ∃ a ∈ Ioo (0 : ℝ) 1, ∃ C > 0, ∀ n, ‖p n‖ * (r : ℝ) ^ n ≤ C * a ^ n := by
-  have := ((TFAE_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 1 5).mp
+  have := ((tfae_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 2 6).mp
     (p.isLittleO_of_lt_radius h)
   rcases this with ⟨a, ha, C, hC, H⟩
   exact ⟨a, ha, C, hC, fun n => (le_abs_self _).trans (H n)⟩
@@ -196,7 +209,7 @@ theorem norm_mul_pow_le_mul_pow_of_lt_radius (h : ↑r < p.radius) :
 /-- If `r ≠ 0` and `‖pₙ‖ rⁿ = O(aⁿ)` for some `-1 < a < 1`, then `r < p.radius`. -/
 theorem lt_radius_of_isBigO (h₀ : r ≠ 0) {a : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1)
     (hp : (fun n => ‖p n‖ * (r : ℝ) ^ n) =O[atTop] (a ^ ·)) : ↑r < p.radius := by
-  have := ((TFAE_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 2 5)
+  have := ((tfae_exists_lt_isLittleO_pow (fun n => ‖p n‖ * (r : ℝ) ^ n) 1).out 3 6)
   rcases this.mp ⟨a, ha, hp⟩ with ⟨a, ha, C, hC, hp⟩
   rw [← pos_iff_ne_zero, ← NNReal.coe_pos] at h₀
   lift a to ℝ≥0 using ha.1.le
@@ -221,10 +234,13 @@ theorem norm_le_div_pow_of_pos_of_lt_radius (p : FormalMultilinearSeries 𝕜 E 
   ⟨C, hC, fun n => Iff.mpr (le_div_iff₀ (pow_pos h0 _)) (hp n)⟩
 
 /-- For `r` strictly smaller than the radius of `p`, then `‖pₙ‖ rⁿ` is bounded. -/
-theorem nnnorm_mul_pow_le_of_lt_radius (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
+theorem nnNorm_mul_pow_le_of_lt_radius (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
     (h : (r : ℝ≥0∞) < p.radius) : ∃ C > 0, ∀ n, ‖p n‖₊ * r ^ n ≤ C :=
   let ⟨C, hC, hp⟩ := p.norm_mul_pow_le_of_lt_radius h
   ⟨⟨C, hC.lt.le⟩, hC, mod_cast hp⟩
+
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_mul_pow_le_of_lt_radius := nnNorm_mul_pow_le_of_lt_radius
 
 theorem le_radius_of_tendsto (p : FormalMultilinearSeries 𝕜 E F) {l : ℝ}
     (h : Tendsto (fun n => ‖p n‖ * (r : ℝ) ^ n) atTop (𝓝 l)) : ↑r ≤ p.radius :=
@@ -234,9 +250,12 @@ theorem le_radius_of_summable_norm (p : FormalMultilinearSeries 𝕜 E F)
     (hs : Summable fun n => ‖p n‖ * (r : ℝ) ^ n) : ↑r ≤ p.radius :=
   p.le_radius_of_tendsto hs.tendsto_atTop_zero
 
-theorem not_summable_norm_of_radius_lt_nnnorm (p : FormalMultilinearSeries 𝕜 E F) {x : E}
+theorem not_summable_norm_of_radius_lt_nnNorm (p : FormalMultilinearSeries 𝕜 E F) {x : E}
     (h : p.radius < ‖x‖₊) : ¬Summable fun n => ‖p n‖ * ‖x‖ ^ n :=
   fun hs => not_le_of_gt h (p.le_radius_of_summable_norm hs)
+
+@[deprecated (since := "2026-10-31")]
+alias not_summable_norm_of_radius_lt_nnnorm := not_summable_norm_of_radius_lt_nnNorm
 
 theorem summable_norm_mul_pow (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0} (h : ↑r < p.radius) :
     Summable fun n : ℕ => ‖p n‖ * (r : ℝ) ^ n := by
@@ -251,11 +270,13 @@ theorem summable_norm_apply (p : FormalMultilinearSeries 𝕜 E F) {x : E}
     (fun _ ↦ norm_nonneg _) (fun n ↦ ((p n).le_opNorm _).trans_eq ?_) (p.summable_norm_mul_pow hx)
   simp
 
-theorem summable_nnnorm_mul_pow (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0} (h : ↑r < p.radius) :
+theorem summable_nnNorm_mul_pow (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0} (h : ↑r < p.radius) :
     Summable fun n : ℕ => ‖p n‖₊ * r ^ n := by
   rw [← NNReal.summable_coe]
   push_cast
   exact p.summable_norm_mul_pow h
+
+@[deprecated (since := "2026-10-31")] alias summable_nnnorm_mul_pow := summable_nnNorm_mul_pow
 
 protected theorem summable [CompleteSpace F] (p : FormalMultilinearSeries 𝕜 E F) {x : E}
     (hx : x ∈ Metric.eball (0 : E) p.radius) : Summable fun n : ℕ => p n fun _ => x :=
@@ -337,34 +358,40 @@ lemma norm_compContinuousLinearMap_le (p : FormalMultilinearSeries 𝕜 F G) (u 
   apply le_trans (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _)
   simp
 
-lemma enorm_compContinuousLinearMap_le (p : FormalMultilinearSeries 𝕜 F G)
+lemma eNorm_compContinuousLinearMap_le (p : FormalMultilinearSeries 𝕜 F G)
     (u : E →L[𝕜] F) (n : ℕ) : ‖p.compContinuousLinearMap u n‖ₑ ≤ ‖p n‖ₑ * ‖u‖ₑ ^ n := by
   rw [← ofReal_norm, ← ofReal_norm, ← ofReal_norm,
     ← ENNReal.ofReal_pow (by simp), ← ENNReal.ofReal_mul (by simp)]
   gcongr
   apply norm_compContinuousLinearMap_le
 
-lemma nnnorm_compContinuousLinearMap_le (p : FormalMultilinearSeries 𝕜 F G)
+@[deprecated (since := "2026-11-06")]
+alias enorm_compContinuousLinearMap_le := eNorm_compContinuousLinearMap_le
+
+lemma nnNorm_compContinuousLinearMap_le (p : FormalMultilinearSeries 𝕜 F G)
     (u : E →L[𝕜] F) (n : ℕ) : ‖p.compContinuousLinearMap u n‖₊ ≤ ‖p n‖₊ * ‖u‖₊ ^ n :=
   norm_compContinuousLinearMap_le p u n
 
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_compContinuousLinearMap_le := nnNorm_compContinuousLinearMap_le
+
 theorem div_le_radius_compContinuousLinearMap (p : FormalMultilinearSeries 𝕜 F G) (u : E →L[𝕜] F) :
     p.radius / ‖u‖ₑ ≤ (p.compContinuousLinearMap u).radius := by
-  obtain (rfl | h_zero) := eq_zero_or_nnnorm_pos u
+  obtain (rfl | h_zero) := eq_zero_or_nnNorm_pos u
   · simp
   rw [ENNReal.div_le_iff (by simpa using h_zero) (by simp)]
   refine le_of_forall_nnreal_lt fun r hr ↦ ?_
-  rw [← ENNReal.div_le_iff (by simpa using h_zero) (by simp), enorm_eq_nnnorm, ← coe_div h_zero.ne']
+  rw [← ENNReal.div_le_iff (by simpa using h_zero) (by simp), eNorm_eq_nnNorm, ← coe_div h_zero.ne']
   obtain ⟨C, hC_pos, hC⟩ := p.norm_mul_pow_le_of_lt_radius hr
   refine le_radius_of_bound _ C fun n ↦ ?_
   calc
     ‖p.compContinuousLinearMap u n‖ * ↑(r / ‖u‖₊) ^ n ≤ ‖p n‖ * ‖u‖ ^ n * ↑(r / ‖u‖₊) ^ n := by
       gcongr
-      exact nnnorm_compContinuousLinearMap_le p u n
+      exact nnNorm_compContinuousLinearMap_le p u n
     _ = ‖p n‖ * r ^ n := by
-      simp only [NNReal.coe_div, coe_nnnorm, div_pow, mul_assoc]
+      simp only [NNReal.coe_div, coe_nnNorm, div_pow, mul_assoc]
       rw [mul_div_cancel₀]
-      rw [← NNReal.coe_pos] at h_zero
+      rw [← NNReal.coe_pos, coe_nnNorm] at h_zero
       positivity
     _ ≤ C := hC n
 
@@ -386,11 +413,13 @@ theorem radius_compContinuousLinearMap_le [Nontrivial F]
   rwa [ENNReal.div_le_iff' (by simpa [DFunLike.ext_iff] using exists_ne 0) (by simp)] at this
 
 @[simp]
-theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq [Nontrivial E]
+theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq
     (p : FormalMultilinearSeries 𝕜 F G) (u : E ≃ₗᵢ[𝕜] F) :
     (p.compContinuousLinearMap u.toLinearIsometry.toContinuousLinearMap).radius = p.radius := by
+  cases subsingleton_or_nontrivial F
+  · have := u.subsingleton
+    simp [nontriviality]
   refine le_antisymm ?_ <| le_radius_compContinuousLinearMap _ _
-  have _ : Nontrivial F := u.symm.toEquiv.nontrivial
   convert! radius_compContinuousLinearMap_le p u.toContinuousLinearEquiv
   have : u.toContinuousLinearEquiv.symm.toContinuousLinearMap =
     u.symm.toLinearIsometry.toContinuousLinearMap := rfl
@@ -398,7 +427,7 @@ theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq [Nontrivial E]
 
 /-- This is a version of `radius_compContinuousLinearMap_linearIsometryEquiv_eq` with better
 opportunity for unification, at the cost of manually supplying some hypotheses. -/
-theorem radius_compContinuousLinearMap_eq [Nontrivial E]
+theorem radius_compContinuousLinearMap_eq
     (p : FormalMultilinearSeries 𝕜 F G) (u : E →L[𝕜] F) (hu_iso : Isometry u)
     (hu_surj : Function.Surjective u) :
     (p.compContinuousLinearMap u).radius = p.radius :=
@@ -408,7 +437,7 @@ theorem radius_compContinuousLinearMap_eq [Nontrivial E]
   radius_compContinuousLinearMap_linearIsometryEquiv_eq p v
 
 @[simp]
-theorem radius_compNeg [Nontrivial E] (p : FormalMultilinearSeries 𝕜 E F) :
+theorem radius_compNeg (p : FormalMultilinearSeries 𝕜 E F) :
     (p.compContinuousLinearMap (-(.id _ _))).radius = p.radius :=
   radius_compContinuousLinearMap_linearIsometryEquiv_eq _ (.neg 𝕜)
 

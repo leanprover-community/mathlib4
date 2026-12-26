@@ -7,9 +7,8 @@ module
 
 public import Mathlib.Control.Traversable.Lemmas
 public import Mathlib.Logic.Equiv.Defs
-public import Batteries.Tactic.SeqFocus
 
-import Mathlib.Tactic.Attr.Register
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Transferring `Traversable` instances along isomorphisms
@@ -28,7 +27,6 @@ This file allows to transfer `Traversable` instances along isomorphisms.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -134,11 +132,11 @@ protected theorem comp_traverse (f : β → F γ) (g : α → G β) (x : t' α) 
     Equiv.traverse eqv (Comp.mk ∘ Functor.map f ∘ g) x =
       Comp.mk (Equiv.traverse eqv f <$> Equiv.traverse eqv g x) := by
   rw [traverse_def, comp_traverse, Comp.map_mk]
-  simp only [map_map, traverse_def, symm_apply_apply]
+  simp [traverse_def]
 
 protected theorem naturality (f : α → F β) (x : t' α) :
     η (Equiv.traverse eqv f x) = Equiv.traverse eqv (@η _ ∘ f) x := by
-  simp only [Equiv.traverse, functor_norm]
+  simp [Equiv.traverse, functor_norm]
 
 /-- The fact that `t` is a lawful traversable functor carries over the
 equivalences to `t'`, with the traversable functor structure given by

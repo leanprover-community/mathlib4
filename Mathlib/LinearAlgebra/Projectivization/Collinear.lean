@@ -6,12 +6,10 @@ Authors: Edison Xie, Bhavik Mehta
 module
 
 public import Mathlib.LinearAlgebra.Projectivization.Subspace
-public import Mathlib.LinearAlgebra.Projectivization.Independence
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+import Mathlib.LinearAlgebra.Projectivization.Independence
 
 /-!
-
 # Collinearity in Projective Space
 
 This file defines collinearity of points in projective space and proves
@@ -25,8 +23,8 @@ the uniqueness of the line through two distinct points.
   line (submodule of dimension 2) containing both points.
 
 ## Tags
-Projective space, collinearity, projective geometry
 
+Projective space, collinearity, projective geometry
 -/
 
 @[expose] public section
@@ -51,7 +49,7 @@ lemma IsCollinear_iff_rank :
   rw [IsCollinear_iff]
   refine ⟨fun ⟨M, hM1, hM2, hM3⟩ ↦ ⟨M, ?_, hM3⟩, fun ⟨M, hM1, hM2⟩ ↦ ⟨M, ?_, ?_, hM2⟩⟩
   · exact FiniteDimensional.finrank_le_iff_rank_le (K := K) (V := M.submodule) (n := 2)|>.1 hM2
-  · exact Module.rank_lt_aleph0_iff.1 (hM1.trans_lt (by norm_num))
+  · exact Module.rank_lt_aleph0_iff.1 (hM1.trans_lt (by simp))
   · exact Module.finrank_le_of_rank_le hM1
 
 @[simp]
@@ -68,7 +66,7 @@ lemma isCollinear_subset (s t : Set (ℙ K V)) (hst : s ⊆ t) (h : IsCollinear 
   exact ⟨M, hMfin, hM1, hst.trans hM2⟩
 
 @[simp]
-lemma isCollinear_singleton' (a : ℙ K V) : IsCollinear {a} := by
+lemma isCollinear_singleton (a : ℙ K V) : IsCollinear {a} := by
   induction a using ind with | h v hv =>
   refine ⟨(Submodule.span K {v}).projectivization, ?_, ?_, ?_⟩
   · rw [Subspace.submodule.apply_symm_apply]
@@ -76,6 +74,9 @@ lemma isCollinear_singleton' (a : ℙ K V) : IsCollinear {a} := by
   · rw [Subspace.submodule.apply_symm_apply, finrank_span_singleton hv]
     omega
   · simp [Submodule.mem_span_of_mem]
+
+@[deprecated (since := "2026-11-23")]
+alias isCollinear_singleton' := Projectivization.isCollinear_singleton
 
 lemma isCollinear_subsingleton (hS : S.Subsingleton) :
     IsCollinear S := by
@@ -94,7 +95,7 @@ lemma isCollinear_pair (a b : ℙ K V) : IsCollinear {a, b} := by
   all_goals rintro rfl; simp [Submodule.mem_span_of_mem]
 
 lemma isCollinear_of_card_eq_two (hS : S.ncard = 2) : IsCollinear S := by
-  obtain ⟨x, y, _, rfl⟩ := Set.ncard_eq_two.1 hS
+  obtain ⟨x, y, -, rfl⟩ := Set.ncard_eq_two.1 hS
   exact isCollinear_pair x y
 
 lemma line_unique' {u v : V} (hu : u ≠ 0) (hv : v ≠ 0) (huv : LinearIndependent K ![u, v])

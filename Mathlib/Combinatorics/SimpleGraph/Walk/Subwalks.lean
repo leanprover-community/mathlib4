@@ -6,8 +6,6 @@ Authors: Rida Hamadani
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
-public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 /-!
 # Subwalks
@@ -20,6 +18,7 @@ We define a relation on walks stating that one walk is the subwalk of another.
   subwalk of the second walk.
 
 ## Tags
+
 walks, subwalks
 -/
 
@@ -81,13 +80,13 @@ lemma isSubwalk_nil_iff {u v u'} (p : G.Walk u v) :
   cases p with
   | nil =>
     constructor
-    · rintro ⟨_ | _, _, ⟨⟩⟩
+    · rintro ⟨- | -, -, ⟨⟩⟩
       simp
-    · rintro ⟨rfl, _, _⟩
+    · rintro ⟨rfl, -, -⟩
       simp
   | cons h p =>
     constructor
-    · rintro ⟨_ | _, _, h⟩ <;> simp at h
+    · rintro ⟨- | _, _, h⟩ <;> simp at h
     · rintro ⟨rfl, rfl, ⟨⟩⟩
 
 lemma nil_isSubwalk_iff_exists {u' u v} (q : G.Walk u v) :
@@ -163,7 +162,7 @@ theorem isSubwalk_toWalk_iff_mem_edges {p : G.Walk u v} (h : G.Adj u' v') :
   have ⟨d, hd, h⟩ := h
   rw [Dart.edge, Sym2.eq, Sym2.rel_iff'] at h
   refine h.imp (fun h ↦ ?_) (fun h ↦ ?_)
-    <;> convert! hd using 2
+    <;> convert hd using 2
     <;> exact h.symm
 
 theorem infix_support_iff_mem_edges {p : G.Walk u v} :
@@ -178,6 +177,11 @@ lemma isSubwalk_antisymm {u v} {p₁ p₂ : G.Walk u v} (h₁ : p₁.IsSubwalk p
     p₁ = p₂ := by
   rw [isSubwalk_iff_support_isInfix] at h₁ h₂
   exact ext_support <| List.infix_antisymm h₁ h₂
+
+instance : IsPartialOrder (G.Walk u v) IsSubwalk where
+  refl := isSubwalk_rfl
+  trans _ _ _ := .trans
+  antisymm _ _ := isSubwalk_antisymm
 
 @[simp]
 theorem IsSubwalk.support_subset {u v u' v' : V} {p₁ : G.Walk u v} {p₂ : G.Walk u' v'}
@@ -210,6 +214,16 @@ protected lemma IsSubwalk.copy {u v u' v' x y x' y'} {p : G.Walk x y} {q : G.Wal
     (h : p.IsSubwalk q) (hx : x = x') (hy : y = y') (hu : u = u') (hv : v = v') :
     (p.copy hx hy).IsSubwalk (q.copy hu hv) := by
   simp [isSubwalk_iff_support_isInfix, isSubwalk_iff_support_isInfix.mp h]
+
+protected lemma IsSubwalk.reverse {p : G.Walk u v} {q : G.Walk u' v'} (h : p.IsSubwalk q) :
+    p.reverse.IsSubwalk q.reverse := by
+  obtain ⟨ru, rv, rfl⟩ := h
+  exact ⟨rv.reverse, ru.reverse, by simp [append_assoc]⟩
+
+@[simp]
+lemma isSubwalk_reverse_iff {p : G.Walk u v} {q : G.Walk u' v'} :
+    p.reverse.IsSubwalk q.reverse ↔ p.IsSubwalk q :=
+  ⟨(by simpa using ·.reverse), .reverse⟩
 
 protected lemma IsSubwalk.dropLast {u v u' v'} {p : G.Walk u v} {q : G.Walk u' v'}
     (hpq : p.IsSubwalk q) : p.dropLast.IsSubwalk q :=

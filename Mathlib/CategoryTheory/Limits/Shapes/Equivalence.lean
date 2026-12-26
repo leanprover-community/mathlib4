@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -16,7 +16,6 @@ added in the future.
 -/
 
 public section
-
 
 open CategoryTheory CategoryTheory.Limits
 

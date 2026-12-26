@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Preorder.Chain
+
+import Mathlib.Order.Bounds.Basic
 
 /-!
 # Antichains
@@ -86,7 +87,7 @@ theorem swap (hs : IsAntichain r s) : IsAntichain (swap r) s :=
 
 theorem image (hs : IsAntichain r s) (f : α → β) (h : ∀ ⦃a b⦄, r' (f a) (f b) → r a b) :
     IsAntichain r' (f '' s) := by
-  rintro _ ⟨b, hb, rfl⟩ _ ⟨c, hc, rfl⟩ hbc hr
+  rintro - ⟨b, hb, rfl⟩ - ⟨c, hc, rfl⟩ hbc hr
   exact hs hb hc (ne_of_apply_ne _ hbc) (h hr)
 
 theorem preimage (hs : IsAntichain r s) {f : β → α} (hf : Injective f)
@@ -264,7 +265,7 @@ theorem IsAntichain.maximal_mem_iff (hs : IsAntichain (· ≤ ·) s) : Maximal (
   hs.to_dual.minimal_mem_iff
 
 /-- If `t` is an antichain shadowing and including the set of maximal elements of `s`,
-then `t` *is* the set of maximal elements of `s`. -/
+then `t` _is_ the set of maximal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Maximal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, b ≤ a ∧ Maximal (· ∈ s) b) :
     {x | Maximal (· ∈ s) x} = t := by
@@ -276,7 +277,7 @@ theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
 alias IsAntichain.eq_setOf_maximal := IsAntichain.eq_setOfPred_maximal
 
 /-- If `t` is an antichain shadowed by and including the set of minimal elements of `s`,
-then `t` *is* the set of minimal elements of `s`. -/
+then `t` _is_ the set of minimal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_minimal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Minimal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, a ≤ b ∧ Minimal (· ∈ s) b) :
     {x | Minimal (· ∈ s) x} = t :=
@@ -289,7 +290,7 @@ end Preorder
 
 section PartialOrder
 
-variable [PartialOrder α] [PartialOrder β] {f : α → β} {s : Set α}
+variable [PartialOrder α] [Preorder β] {f : α → β} {s : Set α}
 
 lemma IsAntichain.of_strictMonoOn_antitoneOn (hf : StrictMonoOn f s) (hf' : AntitoneOn f s) :
     IsAntichain (· ≤ ·) s :=
@@ -317,7 +318,6 @@ theorem setOfPred_minimal_antichain (P : α → Prop) : IsAntichain (· ≤ ·) 
 end PartialOrder
 
 /-! ### Strong antichains -/
-
 
 /-- A strong (upward) antichain is a set such that no two distinct elements are related to a common
 element. -/
@@ -353,7 +353,7 @@ theorem swap [Std.Symm r] (hs : IsStrongAntichain r s) : IsStrongAntichain (swap
 
 theorem image (hs : IsStrongAntichain r s) {f : α → β} (hf : Surjective f)
     (h : ∀ a b, r' (f a) (f b) → r a b) : IsStrongAntichain r' (f '' s) := by
-  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab c
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hab c
   obtain ⟨c, rfl⟩ := hf c
   exact (hs ha hb (ne_of_apply_ne _ hab) _).imp (mt <| h _ _) (mt <| h _ _)
 
@@ -402,7 +402,7 @@ protected theorem isEmpty_iff (h : IsMaxAntichain r s) : IsEmpty α ↔ s = ∅ 
   constructor
   intro x
   simp only [IsMaxAntichain, h', IsAntichain.empty, empty_subset, forall_const, true_and] at h
-  exact singleton_ne_empty x (h IsAntichain.singleton).symm
+  exact (singleton_nonempty x).ne_empty (h IsAntichain.singleton).symm
 
 protected theorem nonempty_iff (h : IsMaxAntichain r s) : Nonempty α ↔ s.Nonempty :=
   not_iff_not.mp <| by simpa [Set.not_nonempty_iff_eq_empty] using h.isEmpty_iff
@@ -412,16 +412,20 @@ protected theorem symm (h : IsMaxAntichain r s) : IsMaxAntichain (flip r) s :=
 
 end IsMaxAntichain
 
+theorem maximal_isAntichain_iff : Maximal (IsAntichain r) s ↔ IsMaxAntichain r s where
+  mp h := ⟨h.prop, fun _ ht hst ↦ hst.antisymm <| h.le_of_ge ht hst⟩
+  mpr h := ⟨h.isAntichain, fun _ ht hst ↦ h.right ht hst |>.ge⟩
+
+alias ⟨_, IsMaxAntichain.maximal_isAntichain⟩ := maximal_isAntichain_iff
+
 end General
 
 /-! ### Weak antichains -/
-
 
 section Pi
 
 variable {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)] {s t : Set (∀ i, α i)}
   {a b : ∀ i, α i}
-
 
 @[inherit_doc]
 local infixl:50 " ≺ " => StrongLT

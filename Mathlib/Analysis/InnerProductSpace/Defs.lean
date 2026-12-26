@@ -5,10 +5,11 @@ Authors: Zhouhang Zhou, Sébastien Gouëzel, Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Data.Complex.Basic
+
+import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Basic.Complex.Basic
 
 /-!
 # Inner product spaces
@@ -38,7 +39,7 @@ structure on `n → 𝕜` for `𝕜 = ℝ` or `ℂ`, see `EuclideanSpace` in
 
 ## Main results
 
-- We define the class `InnerProductSpace 𝕜 E` extending `NormedSpace 𝕜 E` with a number of basic
+* We define the class `InnerProductSpace 𝕜 E` extending `NormedSpace 𝕜 E` with a number of basic
   properties, most notably the Cauchy-Schwarz inequality. Here `𝕜` is understood to be either `ℝ`
   or `ℂ`, through the `RCLike` typeclass.
 
@@ -58,18 +59,23 @@ in the second.
 inner product space, Hilbert space, norm
 
 ## References
-* [Clément & Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in Coq*]
-* [Clément & Martin, *A Coq formal proof of the Lax–Milgram theorem*]
 
-The Coq code is available at the following address: <http://www.lri.fr/~sboldo/elfic/index.html>
+* {cite "clementmartin2016"}[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be
+  formalized in Coq_]
+* {cite "boldoetal2017"}[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal
+  proof of the Lax–Milgram theorem_]
+
+The Coq code is available at the following address:
+{url}`http://www.lri.fr/~sboldo/elfic/index.html`
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
-open RCLike Real Filter Topology ComplexConjugate Finsupp Bornology
+open RCLike Real Filter Bornology
+
+open scoped Topology ComplexConjugate
 
 open LinearMap (BilinForm)
 
@@ -95,7 +101,8 @@ scoped[ComplexInnerProductSpace] notation "⟪" x ", " y "⟫" => inner ℂ x y
 
 end Notations
 
-/-- A (pre) inner product space is a vector space with an additional operation called inner product.
+/--
+A (pre) inner product space is a vector space with an additional operation called inner product.
 The (semi)norm could be derived from the inner product, instead we require the existence of a
 seminorm and the fact that `‖x‖^2 = re ⟪x, x⟫` to be able to put instances on `𝕂` or product spaces.
 
@@ -108,7 +115,7 @@ class InnerProductSpace (𝕜 : Type*) (E : Type*) [RCLike 𝕜] [SeminormedAddC
     NormedSpace 𝕜 E, Inner 𝕜 E where
   /-- The inner product induces the norm. -/
   norm_sq_eq_re_inner : ∀ x : E, ‖x‖ ^ 2 = re (inner x x)
-  /-- The inner product is *Hermitian*, taking the `conj` swaps the arguments. -/
+  /-- The inner product is _Hermitian_, taking the `conj` swaps the arguments. -/
   conj_inner_symm : ∀ x y, conj (inner y x) = inner x y
   /-- The inner product is additive in the first coordinate. -/
   add_left : ∀ x y z, inner (x + y) z = inner x z + inner y z
@@ -136,7 +143,7 @@ instance defined on it, otherwise this will create a second non-defeq norm insta
 /-- A structure requiring that a scalar product is positive semidefinite and symmetric. -/
 structure PreInnerProductSpace.Core (𝕜 : Type*) (F : Type*) [RCLike 𝕜] [AddCommGroup F]
     [Module 𝕜 F] extends Inner 𝕜 F where
-  /-- The inner product is *Hermitian*, taking the `conj` swaps the arguments. -/
+  /-- The inner product is _Hermitian_, taking the `conj` swaps the arguments. -/
   conj_inner_symm x y : conj (inner y x) = inner x y
   /-- The inner product is positive (semi)definite. -/
   re_inner_nonneg x : 0 ≤ re (inner x x)
@@ -272,7 +279,7 @@ theorem ne_zero_of_inner_self_ne_zero {x : F} : ⟪x, x⟫ ≠ 0 → x ≠ 0 :=
   mt inner_self_of_eq_zero
 
 theorem inner_self_ofReal_re (x : F) : (re ⟪x, x⟫ : 𝕜) = ⟪x, x⟫ := by
-  norm_num [ext_iff, inner_self_im]
+  simp [ext_iff, inner_self_im]
 
 theorem norm_inner_symm (x y : F) : ‖⟪x, y⟫‖ = ‖⟪y, x⟫‖ := by rw [← inner_conj_symm, norm_conj]
 
@@ -311,7 +318,7 @@ theorem re_inner_smul_ofReal_smul_self (x : F) {t : ℝ} :
     re ⟪(t : 𝕜) • x, (t : 𝕜) • x⟫ = normSqF x * t * t := by
   simp [inner_smul_ofReal_left, inner_smul_ofReal_right, normSq]
 
-/-- An auxiliary equality useful to prove the **Cauchy–Schwarz inequality**. Here we use the
+/-- An auxiliary equality useful to prove the *Cauchy–Schwarz inequality*. Here we use the
 standard argument involving the discriminant of quadratic form. -/
 lemma cauchy_schwarz_aux' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re ⟪x, y⟫ * t
     + normSqF y := by
@@ -329,7 +336,7 @@ lemma cauchy_schwarz_aux' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re
   _ = normSq x * t * t + re ⟪x, y⟫ * t + re ⟪x, y⟫ * t + normSq y := by rw [inner_re_symm]
   _ = normSq x * t * t + 2 * re ⟪x, y⟫ * t + normSq y := by ring
 
-/-- Another auxiliary equality related with the **Cauchy–Schwarz inequality**: the square of the
+/-- Another auxiliary equality related with the *Cauchy–Schwarz inequality*: the square of the
 seminorm of `⟪x, y⟫ • x - ⟪x, x⟫ • y` is equal to `‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2)`.
 We use `InnerProductSpace.ofCore.normSq x` etc. (defeq to `is_R_or_C.re ⟪x, x⟫`) instead of
 `‖x‖ ^ 2` etc. to avoid extra rewrites when applying it to an `InnerProductSpace`. -/
@@ -342,7 +349,7 @@ theorem cauchy_schwarz_aux (x y : F) : normSqF (⟪x, y⟫ • x - ⟪x, x⟫ �
   push_cast
   ring
 
-/-- **Cauchy–Schwarz inequality**.
+/-- *Cauchy–Schwarz inequality*.
 We need this for the `PreInnerProductSpace.Core` structure to prove the triangle inequality below
 when showing the core is a normed group and to take the quotient.
 
@@ -360,7 +367,7 @@ theorem inner_mul_inner_self_le (x y : F) : ‖⟪x, y⟫‖ * ‖⟪y, x⟫‖ 
     obtain ⟨hx, hy⟩ : (0 ≤ normSqF x ∧ 0 ≤ normSqF y) := ⟨inner_self_nonneg, inner_self_nonneg⟩
     positivity
   · have hzero' : ‖⟪x, y⟫‖ ≠ 0 := norm_ne_zero_iff.2 hzero
-    convert! cauchy_schwarz_aux' (𝕜 := 𝕜) (⟪x, y⟫ • x) y (t / ‖⟪x, y⟫‖) using 3
+    convert cauchy_schwarz_aux' (𝕜 := 𝕜) (⟪x, y⟫ • x) y (t / ‖⟪x, y⟫‖) using 3
     · field_simp
       rw [normSq, normSq, inner_smul_right, inner_smul_left, ← mul_assoc _ _ ⟪x, x⟫,
         mul_conj]
@@ -510,7 +517,7 @@ lemma topology_eq
     tF = cd.toNormedAddCommGroup.toMetricSpace.toUniformSpace.toTopologicalSpace := by
   let p : Seminorm 𝕜 F := @normSeminorm 𝕜 F _ cd.toNormedAddCommGroup.toSeminormedAddCommGroup
     InnerProductSpace.Core.toNormedSpace
-  suffices WithSeminorms (fun (i : Fin 1) ↦ p) by
+  suffices WithSeminorms (fun (i : Unit) ↦ p) by
     rw [(SeminormFamily.withSeminorms_iff_topologicalSpace_eq_iInf _).1 this]
     simp
   have : p.ball 0 1 = {v | re (cd.inner v v) < 1} := by

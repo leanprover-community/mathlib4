@@ -19,11 +19,9 @@ We use this to prove some results on scalar multiplication by integers.
 
 assert_not_exists RelIso Multiset Set.indicator Pi.single_smul₀ Field
 
-open Function Set
-
 universe u v
 
-variable {R S M M₂ : Type*}
+variable {R S M : Type*}
 
 section AddCommMonoid
 
@@ -44,7 +42,7 @@ def Module.toAddMonoidEnd : R →+* AddMonoid.End M :=
   { DistribMulAction.toAddMonoidEnd R M with
     map_zero' := AddMonoidHom.ext fun r => by simp
     map_add' x y :=
-      AddMonoidHom.ext fun r => by simp [(AddMonoidHom.add_apply), add_smul] }
+      AddMonoidHom.ext fun r => by simp [add_smul] }
 
 /-- A convenience alias for `Module.toAddMonoidEnd` as an `AddMonoidHom`, usually to allow the
 use of `AddMonoidHom.flip`. -/

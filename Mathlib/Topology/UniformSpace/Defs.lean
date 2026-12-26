@@ -5,7 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Patrick Massot
 -/
 module
 
-public import Mathlib.Data.Rel.Cover
+public import Mathlib.Basic.Rel.Cover
 public import Mathlib.Topology.Order
 
 /-!
@@ -40,8 +40,9 @@ where `Prod.mk x : X → X × X := (fun y ↦ (x, y))` is the partial evaluation
 constructor.
 
 The dictionary with metric spaces includes:
+
 * an upper bound for `dist x y` translates into `(x, y) ∈ V` for some `V ∈ 𝓤 X`
-* a ball `ball x r` roughly corresponds to `UniformSpace.ball x V := {y | (x, y) ∈ V}`
+* a ball `ball x r` roughly corresponds to `SetRel.ball V x := {y | (y, x) ∈ V}`
   for some `V ∈ 𝓤 X`, but the later is more general (it includes in
   particular both open and closed balls for suitable `V`).
   In particular we have:
@@ -60,6 +61,7 @@ Note that this discussion does not depend on any axiom imposed on the uniformity
 it is simply captured by the definition of composition.
 
 The uniform space axioms ask the filter `𝓤 X` to satisfy the following:
+
 * every `V ∈ 𝓤 X` contains the diagonal `idRel = { p | p.1 = p.2 }`. This abstracts the fact
   that `dist x x ≤ r` for every non-negative radius `r` in the metric space case and also that
   `x - x` belongs to every neighborhood of zero in the topological group case.
@@ -75,61 +77,62 @@ operations on filters, without directly manipulating entourages.
 ## Main definitions
 
 * `UniformSpace X` is a uniform space structure on a type `X`
-* `UniformContinuous f` is a predicate saying a function `f : α → β` between uniform spaces
-  is uniformly continuous : `∀ r ∈ 𝓤 β, ∀ᶠ (x : α × α) in 𝓤 α, (f x.1, f x.2) ∈ r`
+* `UniformContinuous f` is a predicate saying a function `f : X → Y` between uniform spaces
+  is uniformly continuous : `∀ r ∈ 𝓤 Y, ∀ᶠ (x : X × X) in 𝓤 X, (f x.1, f x.2) ∈ r`
 
 ## Notation
 
 Localized in `Uniformity`, we have the notation `𝓤 X` for the uniformity on a uniform space `X`.
 This file also uses a lot the notation `○` for composition of relations, seen as terms with
-type `SetRel X X`. This notation (defined in the file `Mathlib/Data/Rel.lean`) is
+type `SetRel X X`. This notation (defined in the file `Mathlib/Basic/Rel.lean`) is
 localized in `SetRel`.
 
 ## Implementation notes
 
-We use the theory of relations as sets developed in `Mathlib/Data/Rel.lean`.
+We use the theory of relations as sets developed in `Mathlib/Basic/Rel.lean`.
 The relevant definition is `SetRel X X := Set (X × X)`, which is the type of elements of
 the uniformity filter `𝓤 X : Filter (X × X)`.
 
 The structure `UniformSpace X` bundles a uniform structure on `X`, a topology on `X` and
 an assumption saying those are compatible. This may not seem mathematically reasonable at first,
-but is in fact an instance of the forgetful inheritance pattern. See Note [forgetful inheritance]
-below.
+but is in fact an instance of the {library_note}`forgetful inheritance` pattern.
 
 ## References
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 But it makes a more systematic use of the filter library.
 -/
 
 @[expose] public section
 
-open Set Filter Topology
+open Set Filter
+
+open scoped Topology
 
 universe u v ua ub uc ud
 
 /-!
-### Relations, seen as `SetRel α α`
+### Relations, seen as `SetRel X X`
 -/
 
-variable {α : Type ua} {β : Type ub} {γ : Type uc} {δ : Type ud} {ι : Sort*}
+variable {X : Type ua} {Y : Type ub} {Z : Type uc} {ι : Sort*}
 
 open scoped SetRel
 
-lemma SetRel.mem_filter_prod_comm (R : SetRel α α) {f g : Filter α} [R.IsSymm] :
+lemma SetRel.mem_filter_prod_comm (R : SetRel X X) {f g : Filter X} [R.IsSymm] :
     R ∈ f ×ˢ g ↔ R ∈ g ×ˢ f := by
   rw [← R.inv_eq_self, SetRel.inv, ← mem_map, ← prod_comm, ← SetRel.inv, R.inv_eq_self]
 
 /-- This core description of a uniform space is outside of the type class hierarchy. It is useful
   for constructions of uniform spaces, when the topology is derived from the uniform space. -/
-structure UniformSpace.Core (α : Type u) where
-  /-- The uniformity filter. Once `UniformSpace` is defined, `𝓤 α` (`_root_.uniformity`) becomes the
+structure UniformSpace.Core (X : Type u) where
+  /-- The uniformity filter. Once `UniformSpace` is defined, `𝓤 X` (`_root_.uniformity`) becomes the
   normal form. -/
-  uniformity : Filter (α × α)
+  uniformity : Filter (X × X)
   /-- Every set in the uniformity filter includes the diagonal. -/
   refl : 𝓟 SetRel.id ≤ uniformity
   /-- If `s ∈ uniformity`, then `Prod.swap ⁻¹' s ∈ uniformity`. -/
@@ -137,24 +140,24 @@ structure UniformSpace.Core (α : Type u) where
   /-- For every set `u ∈ uniformity`, there exists `v ∈ uniformity` such that `v ○ v ⊆ u`. -/
   comp : (uniformity.lift' fun s => s ○ s) ≤ uniformity
 
-protected theorem UniformSpace.Core.comp_mem_uniformity_sets {c : Core α} {s : SetRel α α}
+protected theorem UniformSpace.Core.comp_mem_uniformity_sets {c : Core X} {s : SetRel X X}
     (hs : s ∈ c.uniformity) : ∃ t ∈ c.uniformity, t ○ t ⊆ s :=
   (mem_lift'_sets <| monotone_id.relComp monotone_id).mp <| c.comp hs
 
 /-- An alternative constructor for `UniformSpace.Core`. This version unfolds various
 `Filter`-related definitions. -/
-def UniformSpace.Core.mk' {α : Type u} (U : Filter (α × α)) (refl : ∀ r ∈ U, ∀ (x), (x, x) ∈ r)
+def UniformSpace.Core.mk' {X : Type u} (U : Filter (X × X)) (refl : ∀ r ∈ U, ∀ (x), (x, x) ∈ r)
     (symm : ∀ r ∈ U, Prod.swap ⁻¹' r ∈ U) (comp : ∀ r ∈ U, ∃ t ∈ U, t ○ t ⊆ r) :
-    UniformSpace.Core α where
+    UniformSpace.Core X where
   uniformity := U
   refl _r ru := SetRel.id_subset_iff.2 ⟨refl _ ru⟩
   symm
   comp _r ru := let ⟨_s, hs, hsr⟩ := comp _ ru; mem_of_superset (mem_lift' hs) hsr
 
 /-- Defining a `UniformSpace.Core` from a filter basis satisfying some uniformity-like axioms. -/
-def UniformSpace.Core.mkOfBasis {α : Type u} (B : FilterBasis (α × α))
+def UniformSpace.Core.mkOfBasis {X : Type u} (B : FilterBasis (X × X))
     (refl : ∀ r ∈ B, ∀ (x), (x, x) ∈ r) (symm : ∀ r ∈ B, ∃ t ∈ B, t ⊆ Prod.swap ⁻¹' r)
-    (comp : ∀ r ∈ B, ∃ t ∈ B, t ○ t ⊆ r) : UniformSpace.Core α where
+    (comp : ∀ r ∈ B, ∃ t ∈ B, t ○ t ⊆ r) : UniformSpace.Core X where
   uniformity := B.filter
   refl := B.hasBasis.ge_iff.mpr fun _r ru => SetRel.id_subset_iff.2 ⟨refl _ ru⟩
   symm := (B.hasBasis.tendsto_iff B.hasBasis).mpr symm
@@ -162,16 +165,16 @@ def UniformSpace.Core.mkOfBasis {α : Type u} (B : FilterBasis (α × α))
 
 /-- A uniform space generates a topological space -/
 @[instance_reducible]
-def UniformSpace.Core.toTopologicalSpace {α : Type u} (u : UniformSpace.Core α) :
-    TopologicalSpace α :=
+def UniformSpace.Core.toTopologicalSpace {X : Type u} (u : UniformSpace.Core X) :
+    TopologicalSpace X :=
   .mkOfNhds fun x ↦ .comap (Prod.mk x) u.uniformity
 
 theorem UniformSpace.Core.ext :
-    ∀ {u₁ u₂ : UniformSpace.Core α}, u₁.uniformity = u₂.uniformity → u₁ = u₂
+    ∀ {u₁ u₂ : UniformSpace.Core X}, u₁.uniformity = u₂.uniformity → u₁ = u₂
   | ⟨_, _, _, _⟩, ⟨_, _, _, _⟩, rfl => rfl
 
-theorem UniformSpace.Core.nhds_toTopologicalSpace {α : Type u} (u : Core α) (x : α) :
-    @nhds α u.toTopologicalSpace x = comap (Prod.mk x) u.uniformity := by
+theorem UniformSpace.Core.nhds_toTopologicalSpace {X : Type u} (u : Core X) (x : X) :
+    @nhds X u.toTopologicalSpace x = comap (Prod.mk x) u.uniformity := by
   apply TopologicalSpace.nhds_mkOfNhds_of_hasBasis (fun _ ↦ (basis_sets _).comap _)
   · exact fun a U hU ↦ u.refl hU rfl
   · intro a U hU
@@ -181,30 +184,30 @@ theorem UniformSpace.Core.nhds_toTopologicalSpace {α : Type u} (u : Core α) (x
     exact hVU ⟨b, hb, hc⟩
 
 -- the topological structure is embedded in the uniform structure
--- to avoid instance diamond issues. See Note [forgetful inheritance].
+-- to avoid instance diamond issues. See note [forgetful inheritance].
 /-- A uniform space is a generalization of the "uniform" topological aspects of a
-  metric space. It consists of a filter on `α × α` called the "uniformity", which
+  metric space. It consists of a filter on `X × X` called the "uniformity", which
   satisfies properties analogous to the reflexivity, symmetry, and triangle properties
   of a metric.
 
   A metric space has a natural uniformity, and a uniform space has a natural topology.
   A topological group also has a natural uniformity, even when it is not metrizable. -/
 @[wikidata Q652446]
-class UniformSpace (α : Type u) extends TopologicalSpace α where
+class UniformSpace (X : Type u) extends TopologicalSpace X where
   /-- The uniformity filter. -/
-  protected uniformity : Filter (α × α)
+  protected uniformity : Filter (X × X)
   /-- If `s ∈ uniformity`, then `Prod.swap ⁻¹' s ∈ uniformity`. -/
   protected symm : Tendsto Prod.swap uniformity uniformity
   /-- For every set `u ∈ uniformity`, there exists `v ∈ uniformity` such that `v ○ v ⊆ u`. -/
   protected comp : (uniformity.lift' fun s => s ○ s) ≤ uniformity
   /-- The uniformity agrees with the topology: the neighborhoods filter of each point `x`
-  is equal to `Filter.comap (Prod.mk x) (𝓤 α)`. -/
-  protected nhds_eq_comap_uniformity (x : α) : 𝓝 x = comap (Prod.mk x) uniformity
+  is equal to `Filter.comap (Prod.mk x) (𝓤 X)`. -/
+  protected nhds_eq_comap_uniformity (x : X) : 𝓝 x = comap (Prod.mk x) uniformity
 
-/-- The uniformity is a filter on α × α (inferred from an ambient uniform space
-  structure on α). -/
-def uniformity (α : Type u) [UniformSpace α] : Filter (α × α) :=
-  @UniformSpace.uniformity α _
+/-- The uniformity is a filter on X × X (inferred from an ambient uniform space
+  structure on X). -/
+def uniformity (X : Type u) [UniformSpace X] : Filter (X × X) :=
+  @UniformSpace.uniformity X _
 
 /-- Notation for the uniformity filter with respect to a non-standard `UniformSpace` instance. -/
 scoped[Uniformity] notation "𝓤[" u "]" => @uniformity _ u
@@ -216,18 +219,18 @@ open scoped Uniformity
 
 /-- Construct a `UniformSpace` from a `u : UniformSpace.Core` and a `TopologicalSpace` structure
 that is equal to `u.toTopologicalSpace`. -/
-abbrev UniformSpace.ofCoreEq {α : Type u} (u : UniformSpace.Core α) (t : TopologicalSpace α)
-    (h : t = u.toTopologicalSpace) : UniformSpace α where
+abbrev UniformSpace.ofCoreEq {X : Type u} (u : UniformSpace.Core X) (t : TopologicalSpace X)
+    (h : t = u.toTopologicalSpace) : UniformSpace X where
   __ := u
   toTopologicalSpace := t
   nhds_eq_comap_uniformity x := by rw [h, u.nhds_toTopologicalSpace]
 
 /-- Construct a `UniformSpace` from a `UniformSpace.Core`. -/
-abbrev UniformSpace.ofCore {α : Type u} (u : UniformSpace.Core α) : UniformSpace α :=
+abbrev UniformSpace.ofCore {X : Type u} (u : UniformSpace.Core X) : UniformSpace X :=
   .ofCoreEq u _ rfl
 
 /-- Construct a `UniformSpace.Core` from a `UniformSpace`. -/
-abbrev UniformSpace.toCore (u : UniformSpace α) : UniformSpace.Core α where
+abbrev UniformSpace.toCore (u : UniformSpace X) : UniformSpace.Core X where
   __ := u
   refl := by
     rintro U hU ⟨x, y⟩ (rfl : x = y)
@@ -236,180 +239,185 @@ abbrev UniformSpace.toCore (u : UniformSpace α) : UniformSpace.Core α where
       exact preimage_mem_comap hU
     convert! mem_of_mem_nhds this
 
-theorem UniformSpace.toCore_toTopologicalSpace (u : UniformSpace α) :
+theorem UniformSpace.toCore_toTopologicalSpace (u : UniformSpace X) :
     u.toCore.toTopologicalSpace = u.toTopologicalSpace :=
   TopologicalSpace.ext_nhds fun a ↦ by
     rw [u.nhds_eq_comap_uniformity, u.toCore.nhds_toTopologicalSpace]
 
-lemma UniformSpace.mem_uniformity_ofCore_iff {u : UniformSpace.Core α} {s : SetRel α α} :
+lemma UniformSpace.mem_uniformity_ofCore_iff {u : UniformSpace.Core X} {s : SetRel X X} :
     s ∈ 𝓤[.ofCore u] ↔ s ∈ u.uniformity :=
   Iff.rfl
 
 @[ext (iff := false)]
-protected theorem UniformSpace.ext {u₁ u₂ : UniformSpace α} (h : 𝓤[u₁] = 𝓤[u₂]) : u₁ = u₂ := by
+protected theorem UniformSpace.ext {u₁ u₂ : UniformSpace X} (h : 𝓤[u₁] = 𝓤[u₂]) : u₁ = u₂ := by
   have : u₁.toTopologicalSpace = u₂.toTopologicalSpace := TopologicalSpace.ext_nhds fun x ↦ by
     rw [u₁.nhds_eq_comap_uniformity, u₂.nhds_eq_comap_uniformity]
-    exact congr_arg (comap _) h
+    congrm comap _ $h
   cases u₁; cases u₂; congr
 
-protected theorem UniformSpace.ext_iff {u₁ u₂ : UniformSpace α} :
+protected theorem UniformSpace.ext_iff {u₁ u₂ : UniformSpace X} :
     u₁ = u₂ ↔ ∀ s, s ∈ 𝓤[u₁] ↔ s ∈ 𝓤[u₂] :=
   ⟨fun h _ => h ▸ Iff.rfl, fun h => by ext; exact h _⟩
 
-theorem UniformSpace.ofCoreEq_toCore (u : UniformSpace α) (t : TopologicalSpace α)
+theorem UniformSpace.ofCoreEq_toCore (u : UniformSpace X) (t : TopologicalSpace X)
     (h : t = u.toCore.toTopologicalSpace) : .ofCoreEq u.toCore t h = u :=
   UniformSpace.ext rfl
 
 /-- Replace topology in a `UniformSpace` instance with a propositionally (but possibly not
 definitionally) equal one. -/
-abbrev UniformSpace.replaceTopology {α : Type*} [i : TopologicalSpace α] (u : UniformSpace α)
-    (h : i = u.toTopologicalSpace) : UniformSpace α where
+abbrev UniformSpace.replaceTopology {X : Type*} [i : TopologicalSpace X] (u : UniformSpace X)
+    (h : i = u.toTopologicalSpace) : UniformSpace X where
   __ := u
   toTopologicalSpace := i
   nhds_eq_comap_uniformity x := by rw [h, u.nhds_eq_comap_uniformity]
 
-theorem UniformSpace.replaceTopology_eq {α : Type*} [i : TopologicalSpace α] (u : UniformSpace α)
+theorem UniformSpace.replaceTopology_eq {X : Type*} [i : TopologicalSpace X] (u : UniformSpace X)
     (h : i = u.toTopologicalSpace) : u.replaceTopology h = u :=
   UniformSpace.ext rfl
 
 section UniformSpace
 
-variable [UniformSpace α]
+variable [UniformSpace X]
 
-theorem nhds_eq_comap_uniformity {x : α} : 𝓝 x = (𝓤 α).comap (Prod.mk x) :=
+theorem nhds_eq_comap_uniformity {x : X} : 𝓝 x = (𝓤 X).comap (Prod.mk x) :=
   UniformSpace.nhds_eq_comap_uniformity x
 
-theorem isOpen_uniformity {s : Set α} :
-    IsOpen s ↔ ∀ x ∈ s, { p : α × α | p.1 = x → p.2 ∈ s } ∈ 𝓤 α := by
+theorem isOpen_uniformity {s : Set X} :
+    IsOpen s ↔ ∀ x ∈ s, { p : X × X | p.1 = x → p.2 ∈ s } ∈ 𝓤 X := by
   simp only [isOpen_iff_mem_nhds, nhds_eq_comap_uniformity, mem_comap_prodMk]
 
-theorem refl_le_uniformity : 𝓟 SetRel.id ≤ 𝓤 α :=
-  (@UniformSpace.toCore α _).refl
+theorem refl_le_uniformity : 𝓟 SetRel.id ≤ 𝓤 X :=
+  (@UniformSpace.toCore X _).refl
 
-instance uniformity.neBot [Nonempty α] : NeBot (𝓤 α) :=
+instance uniformity.neBot [Nonempty X] : NeBot (𝓤 X) :=
   diagonal_nonempty.principal_neBot.mono refl_le_uniformity
 
-theorem refl_mem_uniformity {x : α} {s : SetRel α α} (h : s ∈ 𝓤 α) : (x, x) ∈ s :=
+theorem refl_mem_uniformity {x : X} {s : SetRel X X} (h : s ∈ 𝓤 X) : (x, x) ∈ s :=
   refl_le_uniformity h rfl
 
-theorem isRefl_of_mem_uniformity {s : SetRel α α} (h : s ∈ 𝓤 α) : s.IsRefl :=
+theorem isRefl_of_mem_uniformity {s : SetRel X X} (h : s ∈ 𝓤 X) : s.IsRefl :=
   ⟨fun _ => refl_mem_uniformity h⟩
 
-theorem mem_uniformity_of_eq {x y : α} {s : SetRel α α} (h : s ∈ 𝓤 α) (hx : x = y) : (x, y) ∈ s :=
+theorem mem_uniformity_of_eq {x y : X} {s : SetRel X X} (h : s ∈ 𝓤 X) (hx : x = y) : (x, y) ∈ s :=
   refl_le_uniformity h hx
 
-theorem symm_le_uniformity : map (@Prod.swap α α) (𝓤 _) ≤ 𝓤 _ :=
+theorem symm_le_uniformity : map (@Prod.swap X X) (𝓤 _) ≤ 𝓤 _ :=
   UniformSpace.symm
 
-theorem comp_le_uniformity : ((𝓤 α).lift' fun s : SetRel α α => s ○ s) ≤ 𝓤 α :=
+theorem comp_le_uniformity : ((𝓤 X).lift' fun s : SetRel X X => s ○ s) ≤ 𝓤 X :=
   UniformSpace.comp
 
-theorem lift'_comp_uniformity : ((𝓤 α).lift' fun s : SetRel α α => s ○ s) = 𝓤 α :=
+theorem lift'_comp_uniformity : ((𝓤 X).lift' fun s : SetRel X X => s ○ s) = 𝓤 X :=
   comp_le_uniformity.antisymm <| le_lift'.2 fun _s hs ↦ mem_of_superset hs <|
     have := isRefl_of_mem_uniformity hs; SetRel.left_subset_comp
 
-theorem tendsto_swap_uniformity : Tendsto (@Prod.swap α α) (𝓤 α) (𝓤 α) :=
+protected theorem Filter.HasBasis.comp_uniformity {ι : Sort*} {p : ι → Prop}
+    {s : ι → SetRel X X} (hs : (𝓤 X).HasBasis p s) : (𝓤 X).HasBasis p (fun i ↦ s i ○ s i) := by
+  rw [← lift'_comp_uniformity]
+  exact hs.lift' <| monotone_id.relComp monotone_id
+
+theorem tendsto_swap_uniformity : Tendsto (@Prod.swap X X) (𝓤 X) (𝓤 X) :=
   symm_le_uniformity
 
-theorem comp_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) : ∃ t ∈ 𝓤 α, t ○ t ⊆ s :=
-  (mem_lift'_sets <| monotone_id.relComp monotone_id).mp <| comp_le_uniformity hs
+theorem comp_mem_uniformity_sets {s : SetRel X X} (hs : s ∈ 𝓤 X) : ∃ t ∈ 𝓤 X, t ○ t ⊆ s :=
+  (𝓤 X).basis_sets.comp_uniformity.mem_iff.mp hs
 
-/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is transitive. -/
-theorem Filter.Tendsto.uniformity_trans {l : Filter β} {f₁ f₂ f₃ : β → α}
-    (h₁₂ : Tendsto (fun x => (f₁ x, f₂ x)) l (𝓤 α))
-    (h₂₃ : Tendsto (fun x => (f₂ x, f₃ x)) l (𝓤 α)) : Tendsto (fun x => (f₁ x, f₃ x)) l (𝓤 α) := by
+/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 X)` is transitive. -/
+theorem Filter.Tendsto.uniformity_trans {l : Filter Y} {f₁ f₂ f₃ : Y → X}
+    (h₁₂ : Tendsto (fun x => (f₁ x, f₂ x)) l (𝓤 X))
+    (h₂₃ : Tendsto (fun x => (f₂ x, f₃ x)) l (𝓤 X)) : Tendsto (fun x => (f₁ x, f₃ x)) l (𝓤 X) := by
   refine le_trans (le_lift'.2 fun s hs => mem_map.2 ?_) comp_le_uniformity
   filter_upwards [mem_map.1 (h₁₂ hs), mem_map.1 (h₂₃ hs)] with x hx₁₂ hx₂₃ using ⟨_, hx₁₂, hx₂₃⟩
 
-/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is symmetric. -/
-theorem Filter.Tendsto.uniformity_symm {l : Filter β} {f : β → α × α} (h : Tendsto f l (𝓤 α)) :
-    Tendsto (fun x => ((f x).2, (f x).1)) l (𝓤 α) :=
+/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 X)` is symmetric. -/
+theorem Filter.Tendsto.uniformity_symm {l : Filter Y} {f : Y → X × X} (h : Tendsto f l (𝓤 X)) :
+    Tendsto (fun x => ((f x).2, (f x).1)) l (𝓤 X) :=
   tendsto_swap_uniformity.comp h
 
-/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is reflexive. -/
-theorem tendsto_diag_uniformity (f : β → α) (l : Filter β) :
-    Tendsto (fun x => (f x, f x)) l (𝓤 α) := fun _s hs =>
+/-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 X)` is reflexive. -/
+theorem tendsto_diag_uniformity (f : Y → X) (l : Filter Y) :
+    Tendsto (fun x => (f x, f x)) l (𝓤 X) := fun _s hs =>
   mem_map.2 <| univ_mem' fun _ => refl_mem_uniformity hs
 
-theorem tendsto_const_uniformity {a : α} {f : Filter β} : Tendsto (fun _ => (a, a)) f (𝓤 α) :=
+theorem tendsto_const_uniformity {a : X} {f : Filter Y} : Tendsto (fun _ => (a, a)) f (𝓤 X) :=
   tendsto_diag_uniformity (fun _ => a) f
 
-theorem symm_of_uniformity {s : SetRel α α} (hs : s ∈ 𝓤 α) :
-    ∃ t ∈ 𝓤 α, SetRel.IsSymm t ∧ t ⊆ s :=
-  have : preimage Prod.swap s ∈ 𝓤 α := symm_le_uniformity hs
+theorem symm_of_uniformity {s : SetRel X X} (hs : s ∈ 𝓤 X) :
+    ∃ t ∈ 𝓤 X, SetRel.IsSymm t ∧ t ⊆ s :=
+  have : preimage Prod.swap s ∈ 𝓤 X := symm_le_uniformity hs
   ⟨s ∩ preimage Prod.swap s, inter_mem hs this, ⟨fun _ _ ⟨h₁, h₂⟩ => ⟨h₂, h₁⟩⟩, inter_subset_left⟩
 
-theorem comp_symm_of_uniformity {s : SetRel α α} (hs : s ∈ 𝓤 α) :
-    ∃ t ∈ 𝓤 α, (∀ {a b}, (a, b) ∈ t → (b, a) ∈ t) ∧ t ○ t ⊆ s :=
+theorem comp_symm_of_uniformity {s : SetRel X X} (hs : s ∈ 𝓤 X) :
+    ∃ t ∈ 𝓤 X, (∀ {a b}, (a, b) ∈ t → (b, a) ∈ t) ∧ t ○ t ⊆ s :=
   let ⟨_t, ht₁, ht₂⟩ := comp_mem_uniformity_sets hs
   let ⟨t', ht', _, ht'₂⟩ := symm_of_uniformity ht₁
   ⟨t', ht', SetRel.symm _, Subset.trans (monotone_id.relComp monotone_id ht'₂) ht₂⟩
 
-theorem uniformity_le_symm : 𝓤 α ≤ map Prod.swap (𝓤 α) := by
+theorem uniformity_le_symm : 𝓤 X ≤ map Prod.swap (𝓤 X) := by
   rw [map_swap_eq_comap_swap]; exact tendsto_swap_uniformity.le_comap
 
-theorem uniformity_eq_symm : 𝓤 α = map Prod.swap (𝓤 α) :=
+theorem uniformity_eq_symm : 𝓤 X = map Prod.swap (𝓤 X) :=
   le_antisymm uniformity_le_symm symm_le_uniformity
 
 @[simp]
-theorem comap_swap_uniformity : comap (@Prod.swap α α) (𝓤 α) = 𝓤 α :=
+theorem comap_swap_uniformity : comap (@Prod.swap X X) (𝓤 X) = 𝓤 X :=
   (congr_arg _ uniformity_eq_symm).trans <| comap_map Prod.swap_injective
 
-theorem symmetrize_mem_uniformity {V : SetRel α α} (h : V ∈ 𝓤 α) : SetRel.symmetrize V ∈ 𝓤 α := by
-  apply (𝓤 α).inter_sets h
+theorem symmetrize_mem_uniformity {V : SetRel X X} (h : V ∈ 𝓤 X) : SetRel.symmetrize V ∈ 𝓤 X := by
+  apply (𝓤 X).inter_sets h
   rw [← comap_swap_uniformity]
   exact preimage_mem_comap h
 
-/-- Symmetric entourages form a basis of `𝓤 α` -/
+/-- Symmetric entourages form a basis of `𝓤 X` -/
 theorem UniformSpace.hasBasis_symmetric :
-    (𝓤 α).HasBasis (fun s : SetRel α α => s ∈ 𝓤 α ∧ SetRel.IsSymm s) id :=
+    (𝓤 X).HasBasis (fun s : SetRel X X => s ∈ 𝓤 X ∧ SetRel.IsSymm s) id :=
   hasBasis_self.2 fun t t_in =>
     ⟨SetRel.symmetrize t, symmetrize_mem_uniformity t_in, inferInstance,
       SetRel.symmetrize_subset_self⟩
 
-theorem uniformity_lift_le_swap {g : SetRel α α → Filter β} {f : Filter β} (hg : Monotone g)
-    (h : ((𝓤 α).lift fun s => g (preimage Prod.swap s)) ≤ f) : (𝓤 α).lift g ≤ f :=
+theorem uniformity_lift_le_swap {g : SetRel X X → Filter Y} {f : Filter Y} (hg : Monotone g)
+    (h : ((𝓤 X).lift fun s => g (preimage Prod.swap s)) ≤ f) : (𝓤 X).lift g ≤ f :=
   calc
-    (𝓤 α).lift g ≤ (Filter.map (@Prod.swap α α) <| 𝓤 α).lift g :=
+    (𝓤 X).lift g ≤ (Filter.map (@Prod.swap X X) <| 𝓤 X).lift g :=
       lift_mono uniformity_le_symm le_rfl
     _ ≤ _ := by rw [map_lift_eq2 hg, image_swap_eq_preimage_swap]; exact h
 
-theorem uniformity_lift_le_comp {f : SetRel α α → Filter β} (h : Monotone f) :
-    ((𝓤 α).lift fun s => f (s ○ s)) ≤ (𝓤 α).lift f :=
+theorem uniformity_lift_le_comp {f : SetRel X X → Filter Y} (h : Monotone f) :
+    ((𝓤 X).lift fun s => f (s ○ s)) ≤ (𝓤 X).lift f :=
   calc
-    ((𝓤 α).lift fun s => f (s ○ s)) = ((𝓤 α).lift' fun s : SetRel α α => s ○ s).lift f := by
+    ((𝓤 X).lift fun s => f (s ○ s)) = ((𝓤 X).lift' fun s : SetRel X X => s ○ s).lift f := by
       rw [lift_lift'_assoc]
       · exact monotone_id.relComp monotone_id
       · exact h
-    _ ≤ (𝓤 α).lift f := lift_mono comp_le_uniformity le_rfl
+    _ ≤ (𝓤 X).lift f := lift_mono comp_le_uniformity le_rfl
 
-theorem comp3_mem_uniformity {s : SetRel α α} (hs : s ∈ 𝓤 α) : ∃ t ∈ 𝓤 α, t ○ (t ○ t) ⊆ s :=
+theorem comp3_mem_uniformity {s : SetRel X X} (hs : s ∈ 𝓤 X) : ∃ t ∈ 𝓤 X, t ○ (t ○ t) ⊆ s :=
   let ⟨_t', ht', ht's⟩ := comp_mem_uniformity_sets hs
   let ⟨t, ht, htt'⟩ := comp_mem_uniformity_sets ht'
   have := isRefl_of_mem_uniformity ht
   ⟨t, ht, (SetRel.comp_subset_comp (SetRel.left_subset_comp.trans htt') htt').trans ht's⟩
 
 /-- See also `comp3_mem_uniformity`. -/
-theorem comp_le_uniformity3 : ((𝓤 α).lift' fun s : SetRel α α => s ○ (s ○ s)) ≤ 𝓤 α := fun _ h =>
+theorem comp_le_uniformity3 : ((𝓤 X).lift' fun s : SetRel X X => s ○ (s ○ s)) ≤ 𝓤 X := fun _ h =>
   let ⟨_t, htU, ht⟩ := comp3_mem_uniformity h
   mem_of_superset (mem_lift' htU) ht
 
 /-- See also `comp_open_symm_mem_uniformity_sets`. -/
-theorem comp_symm_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) :
-    ∃ t ∈ 𝓤 α, SetRel.IsSymm t ∧ t ○ t ⊆ s := by
-  obtain ⟨w, w_in, w_sub⟩ : ∃ w ∈ 𝓤 α, w ○ w ⊆ s := comp_mem_uniformity_sets hs
+theorem comp_symm_mem_uniformity_sets {s : SetRel X X} (hs : s ∈ 𝓤 X) :
+    ∃ t ∈ 𝓤 X, SetRel.IsSymm t ∧ t ○ t ⊆ s := by
+  obtain ⟨w, w_in, w_sub⟩ : ∃ w ∈ 𝓤 X, w ○ w ⊆ s := comp_mem_uniformity_sets hs
   use SetRel.symmetrize w, symmetrize_mem_uniformity w_in, inferInstance
   have : SetRel.symmetrize w ⊆ w := SetRel.symmetrize_subset_self
   calc SetRel.symmetrize w ○ SetRel.symmetrize w
     _ ⊆ w ○ w := by gcongr
     _ ⊆ s := w_sub
 
-theorem subset_comp_self_of_mem_uniformity {s : SetRel α α} (h : s ∈ 𝓤 α) : s ⊆ s ○ s :=
+theorem subset_comp_self_of_mem_uniformity {s : SetRel X X} (h : s ∈ 𝓤 X) : s ⊆ s ○ s :=
   have := isRefl_of_mem_uniformity h; SetRel.left_subset_comp
 
-theorem comp_comp_symm_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) :
-    ∃ t ∈ 𝓤 α, SetRel.IsSymm t ∧ t ○ t ○ t ⊆ s := by
-  rcases comp_symm_mem_uniformity_sets hs with ⟨w, w_in, _, w_sub⟩
+theorem comp_comp_symm_mem_uniformity_sets {s : SetRel X X} (hs : s ∈ 𝓤 X) :
+    ∃ t ∈ 𝓤 X, SetRel.IsSymm t ∧ t ○ t ○ t ⊆ s := by
+  rcases comp_symm_mem_uniformity_sets hs with ⟨w, w_in, -, w_sub⟩
   rcases comp_symm_mem_uniformity_sets w_in with ⟨t, t_in, t_symm, t_sub⟩
   use t, t_in, t_symm
   have : t ⊆ t ○ t := subset_comp_self_of_mem_uniformity t_in
@@ -424,51 +432,62 @@ theorem comp_comp_symm_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 �
 
 namespace UniformSpace
 
-/-- The ball around `(x : β)` with respect to `(V : Set (β × β))`. Intended to be
-used for `V ∈ 𝓤 β`, but this is not needed for the definition. Recovers the
+/-- The ball around `(x : Y)` with respect to `(V : Set (Y × Y))`. Intended to be
+used for `V ∈ 𝓤 Y`, but this is not needed for the definition. Recovers the
 notions of metric space ball when `V = {p | dist p.1 p.2 < r }`. -/
-def ball (x : β) (V : Set (β × β)) : Set β := Prod.mk x ⁻¹' V
+@[deprecated SetRel.ball +typeChanged (since := "2026-09-01")]
+def ball (x : Y) (V : Set (Y × Y)) : Set Y := SetRel.ball (SetRel.inv V) x
 
-open UniformSpace (ball)
-
-lemma mem_ball_self (x : α) {V : SetRel α α} : V ∈ 𝓤 α → x ∈ ball x V := refl_mem_uniformity
+@[deprecated SetRel.refl +typeChanged (since := "2026-09-01")]
+lemma mem_ball_self (x : X) {V : SetRel X X} : V ∈ 𝓤 X → x ∈ ball x V := refl_mem_uniformity
 
 /-- The triangle inequality for `UniformSpace.ball` -/
-theorem mem_ball_comp {V W : Set (β × β)} {x y z} (h : y ∈ ball x V) (h' : z ∈ ball y W) :
+@[deprecated SetRel.prodMk_mem_comp +typeChanged (since := "2026-09-01")]
+theorem mem_ball_comp {V W : Set (Y × Y)} {x y z} (h : y ∈ ball x V) (h' : z ∈ ball y W) :
     z ∈ ball x (V ○ W) :=
   SetRel.prodMk_mem_comp h h'
 
-theorem ball_subset_of_comp_subset {V W : Set (β × β)} {x y} (h : x ∈ ball y W) (h' : W ○ W ⊆ V) :
+@[deprecated SetRel.ball_subset_ball_of_comp_subset +typeChanged (since := "2026-09-01")]
+theorem ball_subset_of_comp_subset {V W : Set (Y × Y)} {x y} (h : x ∈ ball y W) (h' : W ○ W ⊆ V) :
     ball x W ⊆ ball y V := fun _z z_in => h' (mem_ball_comp h z_in)
 
-theorem ball_mono {V W : Set (β × β)} (h : V ⊆ W) (x : β) : ball x V ⊆ ball x W :=
-  preimage_mono h
+@[deprecated SetRel.ball_mono +typeChanged (since := "2026-09-01")]
+theorem ball_mono {V W : Set (Y × Y)} (h : V ⊆ W) (x : Y) : ball x V ⊆ ball x W :=
+  fun _ hy ↦ h hy
 
-theorem ball_inter (x : β) (V W : Set (β × β)) : ball x (V ∩ W) = ball x V ∩ ball x W :=
+@[deprecated SetRel.ball_inter +typeChanged (since := "2026-09-01")]
+theorem ball_inter (x : Y) (V W : Set (Y × Y)) : ball x (V ∩ W) = ball x V ∩ ball x W :=
   preimage_inter
 
-theorem ball_inter_left (x : β) (V W : Set (β × β)) : ball x (V ∩ W) ⊆ ball x V :=
+@[deprecated SetRel.ball_mono +typeChanged (since := "2026-09-01")]
+theorem ball_inter_left (x : Y) (V W : Set (Y × Y)) : ball x (V ∩ W) ⊆ ball x V :=
   ball_mono inter_subset_left x
 
-theorem ball_inter_right (x : β) (V W : Set (β × β)) : ball x (V ∩ W) ⊆ ball x W :=
+@[deprecated SetRel.ball_mono +typeChanged (since := "2026-09-01")]
+theorem ball_inter_right (x : Y) (V W : Set (Y × Y)) : ball x (V ∩ W) ⊆ ball x W :=
   ball_mono inter_subset_right x
 
-theorem ball_iInter {x : β} {V : ι → Set (β × β)} : ball x (⋂ i, V i) = ⋂ i, ball x (V i) :=
+@[deprecated SetRel.ball_iInter +typeChanged (since := "2026-09-01")]
+theorem ball_iInter {x : Y} {V : ι → Set (Y × Y)} : ball x (⋂ i, V i) = ⋂ i, ball x (V i) :=
   preimage_iInter
 
-theorem mem_ball_symmetry {V : SetRel β β} [V.IsSymm] {x y} : x ∈ ball y V ↔ y ∈ ball x V := V.comm
+@[deprecated SetRel.symm +typeChanged (since := "2026-09-01")]
+theorem mem_ball_symmetry {V : SetRel Y Y} [V.IsSymm] {x y} : x ∈ ball y V ↔ y ∈ ball x V := V.comm
 
-theorem ball_eq_of_symmetry {V : SetRel β β} [V.IsSymm] {x} : ball x V = { y | (y, x) ∈ V } := by
+@[deprecated SetRel.inv_eq_self +typeChanged (since := "2026-09-01")]
+theorem ball_eq_of_symmetry {V : SetRel Y Y} [V.IsSymm] {x} : ball x V = { y | (y, x) ∈ V } := by
   ext y
   rw [mem_ball_symmetry]
   exact Iff.rfl
 
-theorem mem_comp_of_mem_ball {V W : SetRel β β} {x y z : β} [V.IsSymm] (hx : x ∈ ball z V)
+@[deprecated SetRel.prodMk_mem_comp +typeChanged (since := "2026-09-01")]
+theorem mem_comp_of_mem_ball {V W : SetRel Y Y} {x y z : Y} [V.IsSymm] (hx : x ∈ ball z V)
     (hy : y ∈ ball z W) : (x, y) ∈ V ○ W := by
   rw [mem_ball_symmetry] at hx
   exact ⟨z, hx, hy⟩
 
-theorem mem_comp_comp {V W M : SetRel β β} [W.IsSymm] {p : β × β} :
+@[deprecated SetRel.mem_comp_comp +typeChanged (since := "2026-09-01")]
+theorem mem_comp_comp {V W M : SetRel Y Y} [W.IsSymm] {p : Y × Y} :
     p ∈ V ○ M ○ W ↔ (ball p.1 V ×ˢ ball p.2 W ∩ M).Nonempty := by
   obtain ⟨x, y⟩ := p
   constructor
@@ -478,12 +497,10 @@ theorem mem_comp_comp {V W M : SetRel β β} [W.IsSymm] {p : β × β} :
     rw [mem_ball_symmetry] at z_in
     exact ⟨z, ⟨w, w_in, hwz⟩, z_in⟩
 
-lemma isCover_iff_subset_iUnion_ball {U : SetRel β β} [U.IsSymm] {s N : Set β} :
+@[deprecated SetRel.isCover_iff_subset_iUnion_ball +typeChanged (since := "2026-09-01")]
+lemma isCover_iff_subset_iUnion_ball {U : SetRel Y Y} [U.IsSymm] {s N : Set Y} :
     U.IsCover s N ↔ s ⊆ ⋃ y ∈ N, ball y U := by
-  simp [SetRel.IsCover, subset_def, ball, U.comm]
-
-alias ⟨_root_.SetRel.IsCover.subset_iUnion_ball, _root_.SetRel.IsCover.of_subset_iUnion_ball⟩ :=
-  isCover_iff_subset_iUnion_ball
+  simp [SetRel.IsCover, subset_def, ball]
 
 end UniformSpace
 
@@ -491,227 +508,248 @@ end UniformSpace
 ### Neighborhoods in uniform spaces
 -/
 
-open UniformSpace
+open SetRel
 
-theorem mem_nhds_uniformity_iff_right {x : α} {s : Set α} :
-    s ∈ 𝓝 x ↔ { p : α × α | p.1 = x → p.2 ∈ s } ∈ 𝓤 α := by
+theorem mem_nhds_uniformity_iff_right {x : X} {s : Set X} :
+    s ∈ 𝓝 x ↔ { p : X × X | p.1 = x → p.2 ∈ s } ∈ 𝓤 X := by
   simp only [nhds_eq_comap_uniformity, mem_comap_prodMk]
 
-theorem mem_nhds_uniformity_iff_left {x : α} {s : Set α} :
-    s ∈ 𝓝 x ↔ { p : α × α | p.2 = x → p.1 ∈ s } ∈ 𝓤 α := by
+theorem mem_nhds_uniformity_iff_left {x : X} {s : Set X} :
+    s ∈ 𝓝 x ↔ { p : X × X | p.2 = x → p.1 ∈ s } ∈ 𝓤 X := by
   rw [uniformity_eq_symm, mem_nhds_uniformity_iff_right]
   simp only [mem_map, preimage_ofPred_eq, Prod.snd_swap, Prod.fst_swap]
 
-theorem nhdsWithin_eq_comap_uniformity_of_mem {x : α} {T : Set α} (hx : x ∈ T) (S : Set α) :
-    𝓝[S] x = (𝓤 α ⊓ 𝓟 (T ×ˢ S)).comap (Prod.mk x) := by
+theorem nhdsWithin_eq_comap_uniformity_of_mem {x : X} {T : Set X} (hx : x ∈ T) (S : Set X) :
+    𝓝[S] x = (𝓤 X ⊓ 𝓟 (T ×ˢ S)).comap (Prod.mk x) := by
   simp [nhdsWithin, nhds_eq_comap_uniformity, hx]
 
-theorem nhdsWithin_eq_comap_uniformity {x : α} (S : Set α) :
-    𝓝[S] x = (𝓤 α ⊓ 𝓟 (univ ×ˢ S)).comap (Prod.mk x) :=
+theorem nhdsWithin_eq_comap_uniformity {x : X} (S : Set X) :
+    𝓝[S] x = (𝓤 X ⊓ 𝓟 (univ ×ˢ S)).comap (Prod.mk x) :=
   nhdsWithin_eq_comap_uniformity_of_mem (mem_univ _) S
 
-/-- See also `isOpen_iff_isOpen_ball_subset`. -/
-theorem isOpen_iff_ball_subset {s : Set α} : IsOpen s ↔ ∀ x ∈ s, ∃ V ∈ 𝓤 α, ball x V ⊆ s := by
-  simp_rw [isOpen_iff_mem_nhds, nhds_eq_comap_uniformity, mem_comap, ball]
-
-theorem nhds_basis_uniformity' {p : ι → Prop} {s : ι → SetRel α α} (h : (𝓤 α).HasBasis p s)
-    {x : α} : (𝓝 x).HasBasis p fun i => ball x (s i) := by
+theorem nhds_basis_uniformity' {p : ι → Prop} {s : ι → SetRel X X} (h : (𝓤 X).HasBasis p s)
+    {x : X} : (𝓝 x).HasBasis p fun i => (s i).inv.ball x := by
   rw [nhds_eq_comap_uniformity]
   exact h.comap (Prod.mk x)
 
-theorem nhds_basis_uniformity {p : ι → Prop} {s : ι → SetRel α α} (h : (𝓤 α).HasBasis p s)
-    {x : α} : (𝓝 x).HasBasis p fun i => { y | (y, x) ∈ s i } := by
+theorem nhds_basis_uniformity {p : ι → Prop} {s : ι → SetRel X X} (h : (𝓤 X).HasBasis p s)
+    {x : X} : (𝓝 x).HasBasis p fun i => (s i).ball x := by
   replace h := h.comap Prod.swap
   rw [comap_swap_uniformity] at h
   exact nhds_basis_uniformity' h
 
-theorem nhds_eq_comap_uniformity' {x : α} : 𝓝 x = (𝓤 α).comap fun y => (y, x) :=
-  (nhds_basis_uniformity (𝓤 α).basis_sets).eq_of_same_basis <| (𝓤 α).basis_sets.comap _
+theorem nhds_eq_comap_uniformity' {x : X} : 𝓝 x = (𝓤 X).comap fun y => (y, x) :=
+  (nhds_basis_uniformity (𝓤 X).basis_sets).eq_of_same_basis <| (𝓤 X).basis_sets.comap _
 
-theorem UniformSpace.mem_nhds_iff {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ V ∈ 𝓤 α, ball x V ⊆ s := by
-  rw [nhds_eq_comap_uniformity, mem_comap]
-  simp_rw [ball]
+theorem nhdsWithin_eq_comap_uniformity_of_mem' {x : X} {T : Set X} (hx : x ∈ T) (S : Set X) :
+    𝓝[S] x = (𝓤 X ⊓ 𝓟 (S ×ˢ T)).comap fun y => (y, x) := by
+  simp [nhdsWithin, nhds_eq_comap_uniformity', hx]
 
-theorem UniformSpace.ball_mem_nhds (x : α) ⦃V : SetRel α α⦄ (V_in : V ∈ 𝓤 α) : ball x V ∈ 𝓝 x := by
+theorem UniformSpace.mem_nhds_iff {x : X} {s : Set X} :
+    s ∈ 𝓝 x ↔ ∃ V ∈ 𝓤 X, SetRel.ball V x ⊆ s := by
+  simp [nhds_eq_comap_uniformity', SetRel.ball, Set.preimage]
+
+/-- See also `isOpen_iff_isOpen_ball_subset`. -/
+lemma isOpen_iff_ball_subset {s : Set X} :
+    IsOpen s ↔ ∀ x ∈ s, ∃ V ∈ 𝓤 X, SetRel.ball V x ⊆ s := by
+  simp_rw [isOpen_iff_mem_nhds, UniformSpace.mem_nhds_iff]
+
+theorem SetRel.ball_mem_nhds (x : X) ⦃V : SetRel X X⦄ (V_in : V ∈ 𝓤 X) : V.ball x ∈ 𝓝 x := by
   rw [UniformSpace.mem_nhds_iff]
   exact ⟨V, V_in, Subset.rfl⟩
 
-theorem UniformSpace.ball_mem_nhdsWithin {x : α} {S : Set α} ⦃V : SetRel α α⦄ (x_in : x ∈ S)
-    (V_in : V ∈ 𝓤 α ⊓ 𝓟 (S ×ˢ S)) : ball x V ∈ 𝓝[S] x := by
+lemma SetRel.ball_mem_nhdsWithin {x : X} {S : Set X} ⦃V : SetRel X X⦄ (x_in : x ∈ S)
+    (V_in : V ∈ 𝓤 X ⊓ 𝓟 (S ×ˢ S)) : V.ball x ∈ 𝓝[S] x := by
+  rw [nhdsWithin_eq_comap_uniformity_of_mem' x_in, mem_comap]
+  exact ⟨V, V_in, Subset.rfl⟩
+
+lemma SetRel.inv_ball_mem_nhdsWithin {x : X} {S : Set X} ⦃V : SetRel X X⦄ (x_in : x ∈ S)
+    (V_in : V ∈ 𝓤 X ⊓ 𝓟 (S ×ˢ S)) : V.inv.ball x ∈ 𝓝[S] x := by
   rw [nhdsWithin_eq_comap_uniformity_of_mem x_in, mem_comap]
   exact ⟨V, V_in, Subset.rfl⟩
 
-theorem UniformSpace.mem_nhds_iff_symm {x : α} {s : Set α} :
-    s ∈ 𝓝 x ↔ ∃ V ∈ 𝓤 α, SetRel.IsSymm V ∧ ball x V ⊆ s := by
+@[deprecated SetRel.ball_mem_nhds +typeChanged (since := "2026-09-01")]
+lemma UniformSpace.ball_mem_nhds (x : X) ⦃V : SetRel X X⦄ (V_in : V ∈ 𝓤 X) :
+    UniformSpace.ball x V ∈ 𝓝 x := by
+  rw [nhds_eq_comap_uniformity]
+  exact preimage_mem_comap V_in
+
+@[deprecated SetRel.inv_ball_mem_nhdsWithin +typeChanged (since := "2026-09-01")]
+theorem UniformSpace.ball_mem_nhdsWithin {x : X} {S : Set X} ⦃V : SetRel X X⦄ (x_in : x ∈ S)
+    (V_in : V ∈ 𝓤 X ⊓ 𝓟 (S ×ˢ S)) : UniformSpace.ball x V ∈ 𝓝[S] x := by
+  rw [nhdsWithin_eq_comap_uniformity_of_mem x_in, mem_comap]
+  exact ⟨V, V_in, Subset.rfl⟩
+
+theorem UniformSpace.mem_nhds_iff_symm {x : X} {s : Set X} :
+    s ∈ 𝓝 x ↔ ∃ V ∈ 𝓤 X, SetRel.IsSymm V ∧ SetRel.ball V x ⊆ s := by
   rw [UniformSpace.mem_nhds_iff]
   constructor
   · rintro ⟨V, V_in, V_sub⟩
     use SetRel.symmetrize V, symmetrize_mem_uniformity V_in, inferInstance
-    exact Subset.trans (ball_mono SetRel.symmetrize_subset_self x) V_sub
-  · rintro ⟨V, V_in, _, V_sub⟩
+    exact Subset.trans (SetRel.ball_mono SetRel.symmetrize_subset_self x) V_sub
+  · rintro ⟨V, V_in, -, V_sub⟩
     exact ⟨V, V_in, V_sub⟩
 
-theorem UniformSpace.hasBasis_nhds (x : α) :
-    HasBasis (𝓝 x) (fun s : SetRel α α => s ∈ 𝓤 α ∧ SetRel.IsSymm s) fun s => ball x s :=
+theorem UniformSpace.hasBasis_nhds (x : X) :
+    HasBasis (𝓝 x) (fun s : SetRel X X => s ∈ 𝓤 X ∧ s.IsSymm) fun s => s.ball x :=
   ⟨fun t => by simp [UniformSpace.mem_nhds_iff_symm, and_assoc]⟩
 
 open UniformSpace
 
-theorem UniformSpace.mem_closure_iff_symm_ball {s : Set α} {x} :
-    x ∈ closure s ↔ ∀ {V}, V ∈ 𝓤 α → SetRel.IsSymm V → (s ∩ ball x V).Nonempty := by
+theorem UniformSpace.mem_closure_iff_symm_ball {s : Set X} {x} :
+    x ∈ closure s ↔ ∀ {V : SetRel X X}, V ∈ 𝓤 X → V.IsSymm → (s ∩ V.ball x).Nonempty := by
   simp [mem_closure_iff_nhds_basis (hasBasis_nhds x), Set.Nonempty]
 
-theorem UniformSpace.mem_closure_iff_ball {s : Set α} {x} :
-    x ∈ closure s ↔ ∀ {V}, V ∈ 𝓤 α → (ball x V ∩ s).Nonempty := by
-  simp [mem_closure_iff_nhds_basis' (nhds_basis_uniformity' (𝓤 α).basis_sets)]
-
-theorem UniformSpace.closure_subset_preimage
-    {U : SetRel α α} (hU : U ∈ 𝓤 α) (s : Set α) : closure s ⊆ U.preimage s := by
-  intro x hx
-  obtain ⟨y, hxy, hy⟩ := mem_closure_iff_ball.mp hx hU
-  exact ⟨y, hy, hxy⟩
+theorem UniformSpace.mem_closure_iff_ball {s : Set X} {x} :
+    x ∈ closure s ↔ ∀ {V : SetRel X X}, V ∈ 𝓤 X → (V.ball x ∩ s).Nonempty := by
+  simp [mem_closure_iff_nhds_basis' (nhds_basis_uniformity (𝓤 X).basis_sets)]
 
 theorem UniformSpace.closure_subset_image
-    {U : SetRel α α} (hU : U ∈ 𝓤 α) (s : Set α) : closure s ⊆ U.image s :=
-  closure_subset_preimage (symm_le_uniformity hU) s
+    {U : SetRel X X} (hU : U ∈ 𝓤 X) (s : Set X) : closure s ⊆ U.image s := by
+  intro x hx
+  obtain ⟨y, hyx, hy⟩ := mem_closure_iff_ball.mp hx hU
+  exact ⟨y, hy, hyx⟩
 
-theorem nhds_eq_uniformity {x : α} : 𝓝 x = (𝓤 α).lift' (ball x) :=
-  (nhds_basis_uniformity' (𝓤 α).basis_sets).eq_biInf
+theorem UniformSpace.closure_subset_preimage
+    {U : SetRel X X} (hU : U ∈ 𝓤 X) (s : Set X) : closure s ⊆ U.preimage s :=
+  closure_subset_image (symm_le_uniformity hU) s
 
-theorem nhds_eq_uniformity' {x : α} : 𝓝 x = (𝓤 α).lift' fun s => { y | (y, x) ∈ s } :=
-  (nhds_basis_uniformity (𝓤 α).basis_sets).eq_biInf
+theorem nhds_eq_uniformity {x : X} : 𝓝 x = (𝓤 X).lift' fun s : SetRel X X => s.inv.ball x :=
+  (nhds_basis_uniformity' (𝓤 X).basis_sets).eq_biInf
 
-theorem mem_nhds_left (x : α) {s : SetRel α α} (h : s ∈ 𝓤 α) : { y : α | (x, y) ∈ s } ∈ 𝓝 x :=
-  ball_mem_nhds x h
+theorem nhds_eq_uniformity' {x : X} : 𝓝 x = (𝓤 X).lift' fun s : SetRel X X => s.ball x :=
+  (nhds_basis_uniformity (𝓤 X).basis_sets).eq_biInf
 
-theorem mem_nhds_right (y : α) {s : SetRel α α} (h : s ∈ 𝓤 α) : { x : α | (x, y) ∈ s } ∈ 𝓝 y :=
-  mem_nhds_left _ (symm_le_uniformity h)
+theorem mem_nhds_right (y : X) {s : SetRel X X} (h : s ∈ 𝓤 X) : { x : X | (x, y) ∈ s } ∈ 𝓝 y :=
+  ball_mem_nhds y h
 
-theorem exists_mem_nhds_ball_subset_of_mem_nhds {a : α} {U : Set α} (h : U ∈ 𝓝 a) :
-    ∃ V ∈ 𝓝 a, ∃ t ∈ 𝓤 α, ∀ a' ∈ V, UniformSpace.ball a' t ⊆ U :=
-  let ⟨t, ht, htU⟩ := comp_mem_uniformity_sets (mem_nhds_uniformity_iff_right.1 h)
-  ⟨_, mem_nhds_left a ht, t, ht, fun a₁ h₁ a₂ h₂ => @htU (a, a₂) ⟨a₁, h₁, h₂⟩ rfl⟩
+lemma mem_nhds_left (x : X) {s : SetRel X X} (h : s ∈ 𝓤 X) : { y : X | (x, y) ∈ s } ∈ 𝓝 x :=
+  mem_nhds_right _ (symm_le_uniformity h)
 
-theorem tendsto_right_nhds_uniformity {a : α} : Tendsto (fun a' => (a', a)) (𝓝 a) (𝓤 α) := fun _ =>
+theorem exists_mem_nhds_ball_subset_of_mem_nhds {a : X} {U : Set X} (h : U ∈ 𝓝 a) :
+    ∃ V ∈ 𝓝 a, ∃ t ∈ 𝓤 X, ∀ a' ∈ V, SetRel.ball t a' ⊆ U :=
+  let ⟨t, ht, htU⟩ := comp_mem_uniformity_sets (mem_nhds_uniformity_iff_left.1 h)
+  ⟨_, mem_nhds_right a ht, t, ht, fun a₁ h₁ a₂ h₂ => @htU (a₂, a) ⟨a₁, h₂, h₁⟩ rfl⟩
+
+theorem tendsto_right_nhds_uniformity {a : X} : Tendsto (fun a' => (a', a)) (𝓝 a) (𝓤 X) := fun _ =>
   mem_nhds_right a
 
-theorem tendsto_left_nhds_uniformity {a : α} : Tendsto (fun a' => (a, a')) (𝓝 a) (𝓤 α) := fun _ =>
+theorem tendsto_left_nhds_uniformity {a : X} : Tendsto (fun a' => (a, a')) (𝓝 a) (𝓤 X) := fun _ =>
   mem_nhds_left a
 
-theorem lift_nhds_left {x : α} {g : Set α → Filter β} (hg : Monotone g) :
-    (𝓝 x).lift g = (𝓤 α).lift fun s : SetRel α α => g (ball x s) := by
-  rw [nhds_eq_comap_uniformity, comap_lift_eq2 hg]
-  simp_rw [ball, Function.comp_def]
+theorem lift_nhds_left {x : X} {g : Set X → Filter Y} (hg : Monotone g) :
+    (𝓝 x).lift g = (𝓤 X).lift fun s : SetRel X X => g (s.inv.ball x) := by
+  simp [nhds_eq_comap_uniformity, comap_lift_eq2 hg, SetRel.ball, Function.comp_def, Set.preimage]
 
-theorem lift_nhds_right {x : α} {g : Set α → Filter β} (hg : Monotone g) :
-    (𝓝 x).lift g = (𝓤 α).lift fun s : SetRel α α => g { y | (y, x) ∈ s } := by
+theorem lift_nhds_right {x : X} {g : Set X → Filter Y} (hg : Monotone g) :
+    (𝓝 x).lift g = (𝓤 X).lift fun s : SetRel X X => g (s.ball x) := by
   rw [nhds_eq_comap_uniformity', comap_lift_eq2 hg]
-  simp_rw [Function.comp_def, preimage]
+  rfl
 
-theorem nhds_nhds_eq_uniformity_uniformity_prod {a b : α} :
-    𝓝 a ×ˢ 𝓝 b = (𝓤 α).lift fun s : SetRel α α =>
-      (𝓤 α).lift' fun t => { y : α | (y, a) ∈ s } ×ˢ { y : α | (b, y) ∈ t } := by
+theorem nhds_nhds_eq_uniformity_uniformity_prod {a b : X} :
+    𝓝 a ×ˢ 𝓝 b = (𝓤 X).lift fun s : SetRel X X =>
+      (𝓤 X).lift' fun t : SetRel X X => s.ball a ×ˢ t.inv.ball b := by
   rw [nhds_eq_uniformity', nhds_eq_uniformity, prod_lift'_lift']
-  exacts [rfl, monotone_preimage, monotone_preimage]
+  exacts [fun _ _ h ↦ SetRel.ball_mono h a, fun _ _ h ↦ SetRel.ball_mono (SetRel.inv_mono h) b]
 
-theorem Filter.HasBasis.biInter_biUnion_ball {p : ι → Prop} {U : ι → SetRel α α}
-    (h : HasBasis (𝓤 α) p U) (s : Set α) :
-    (⋂ (i) (_ : p i), ⋃ x ∈ s, ball x (U i)) = closure s := by
+theorem Filter.HasBasis.biInter_biUnion_ball {p : ι → Prop} {U : ι → SetRel X X}
+    (h : HasBasis (𝓤 X) p U) (s : Set X) :
+    (⋂ (i) (_ : p i), ⋃ x ∈ s, (U i).ball x) = closure s := by
   ext x
-  simp [mem_closure_iff_nhds_basis (nhds_basis_uniformity h), ball]
+  simp [mem_closure_iff_nhds_basis (nhds_basis_uniformity' h), SetRel.ball]
 
 /-! ### Uniform continuity -/
 
-variable [UniformSpace β]
+variable [UniformSpace Y]
 
-/-- A function `f : α → β` is *uniformly continuous* if `(f x, f y)` tends to the diagonal
+/-- A function `f : X → Y` is _uniformly continuous_ if `(f x, f y)` tends to the diagonal
 as `(x, y)` tends to the diagonal. In other words, if `x` is sufficiently close to `y`, then
-`f x` is close to `f y` no matter where `x` and `y` are located in `α`. -/
+`f x` is close to `f y` no matter where `x` and `y` are located in `X`. -/
 @[fun_prop]
-def UniformContinuous (f : α → β) :=
-  Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α) (𝓤 β)
+def UniformContinuous (f : X → Y) :=
+  Tendsto (fun x : X × X => (f x.1, f x.2)) (𝓤 X) (𝓤 Y)
 
 /-- Notation for uniform continuity with respect to non-standard `UniformSpace` instances. -/
 scoped[Uniformity] notation "UniformContinuous[" u₁ ", " u₂ "]" => @UniformContinuous _ _ u₁ u₂
 
-/-- A function `f : α → β` is *uniformly continuous* on `s : Set α` if `(f x, f y)` tends to
+/-- A function `f : X → Y` is _uniformly continuous_ on `s : Set X` if `(f x, f y)` tends to
 the diagonal as `(x, y)` tends to the diagonal while remaining in `s ×ˢ s`.
 In other words, if `x` is sufficiently close to `y`, then `f x` is close to
 `f y` no matter where `x` and `y` are located in `s`. -/
 @[fun_prop]
-def UniformContinuousOn (f : α → β) (s : Set α) : Prop :=
-  Tendsto (fun x : α × α => (f x.1, f x.2)) (𝓤 α ⊓ 𝓟 (s ×ˢ s)) (𝓤 β)
+def UniformContinuousOn (f : X → Y) (s : Set X) : Prop :=
+  Tendsto (fun x : X × X => (f x.1, f x.2)) (𝓤 X ⊓ 𝓟 (s ×ˢ s)) (𝓤 Y)
 
-theorem uniformContinuous_def {f : α → β} :
-    UniformContinuous f ↔ ∀ r ∈ 𝓤 β, { x : α × α | (f x.1, f x.2) ∈ r } ∈ 𝓤 α :=
+theorem uniformContinuous_def {f : X → Y} :
+    UniformContinuous f ↔ ∀ r ∈ 𝓤 Y, { x : X × X | (f x.1, f x.2) ∈ r } ∈ 𝓤 X :=
   Iff.rfl
 
-theorem uniformContinuous_iff_eventually {f : α → β} :
-    UniformContinuous f ↔ ∀ r ∈ 𝓤 β, ∀ᶠ x : α × α in 𝓤 α, (f x.1, f x.2) ∈ r :=
+theorem uniformContinuous_iff_eventually {f : X → Y} :
+    UniformContinuous f ↔ ∀ r ∈ 𝓤 Y, ∀ᶠ x : X × X in 𝓤 X, (f x.1, f x.2) ∈ r :=
   Iff.rfl
 
-theorem uniformContinuousOn_univ {f : α → β} :
+theorem uniformContinuousOn_univ {f : X → Y} :
     UniformContinuousOn f univ ↔ UniformContinuous f := by
   rw [UniformContinuousOn, UniformContinuous, univ_prod_univ, principal_univ, inf_top_eq]
 
-theorem uniformContinuous_of_const {c : α → β} (h : ∀ a b, c a = c b) :
+theorem uniformContinuous_of_const {c : X → Y} (h : ∀ a b, c a = c b) :
     UniformContinuous c :=
-  have : (fun x : α × α => (c x.fst, c x.snd)) ⁻¹' SetRel.id = univ :=
+  have : (fun x : X × X => (c x.fst, c x.snd)) ⁻¹' SetRel.id = univ :=
     eq_univ_iff_forall.2 fun ⟨a, b⟩ => h a b
   le_trans (map_le_iff_le_comap.2 <| by simp [comap_principal, this]) refl_le_uniformity
 
 @[fun_prop]
-theorem uniformContinuous_id : UniformContinuous (@id α) := tendsto_id
+theorem uniformContinuous_id : UniformContinuous (@id X) := tendsto_id
 
 @[fun_prop]
-theorem uniformContinuous_const {b : β} : UniformContinuous fun _ : α => b :=
+theorem uniformContinuous_const {b : Y} : UniformContinuous fun _ : X => b :=
   uniformContinuous_of_const fun _ _ => rfl
 
 @[fun_prop]
-nonrec theorem UniformContinuous.comp [UniformSpace γ] {g : β → γ} {f : α → β}
+nonrec theorem UniformContinuous.comp [UniformSpace Z] {g : Y → Z} {f : X → Y}
     (hg : UniformContinuous g) (hf : UniformContinuous f) : UniformContinuous (g ∘ f) :=
   hg.comp hf
 
-/-- If a function `T` is uniformly continuous in a uniform space `β`,
+/-- If a function `T` is uniformly continuous in a uniform space `Y`,
 then its `n`-th iterate `T^[n]` is also uniformly continuous. -/
 @[fun_prop]
-theorem UniformContinuous.iterate (T : β → β) (n : ℕ) (h : UniformContinuous T) :
+theorem UniformContinuous.iterate (T : Y → Y) (n : ℕ) (h : UniformContinuous T) :
     UniformContinuous T^[n] := by
   induction n with
   | zero => exact uniformContinuous_id
   | succ n hn => exact Function.iterate_succ _ _ ▸ UniformContinuous.comp hn h
 
 theorem Filter.HasBasis.uniformContinuous_iff {ι'} {p : ι → Prop}
-    {s : ι → SetRel α α} (ha : (𝓤 α).HasBasis p s) {q : ι' → Prop} {t : ι' → Set (β × β)}
-    (hb : (𝓤 β).HasBasis q t) {f : α → β} :
+    {s : ι → SetRel X X} (ha : (𝓤 X).HasBasis p s) {q : ι' → Prop} {t : ι' → Set (Y × Y)}
+    (hb : (𝓤 Y).HasBasis q t) {f : X → Y} :
     UniformContinuous f ↔ ∀ i, q i → ∃ j, p j ∧ ∀ x y, (x, y) ∈ s j → (f x, f y) ∈ t i :=
   (ha.tendsto_iff hb).trans <| by simp only [Prod.forall]
 
 theorem Filter.HasBasis.uniformContinuousOn_iff {ι'} {p : ι → Prop}
-    {s : ι → SetRel α α} (ha : (𝓤 α).HasBasis p s) {q : ι' → Prop} {t : ι' → Set (β × β)}
-    (hb : (𝓤 β).HasBasis q t) {f : α → β} {S : Set α} :
+    {s : ι → SetRel X X} (ha : (𝓤 X).HasBasis p s) {q : ι' → Prop} {t : ι' → Set (Y × Y)}
+    (hb : (𝓤 Y).HasBasis q t) {f : X → Y} {S : Set X} :
     UniformContinuousOn f S ↔
       ∀ i, q i → ∃ j, p j ∧ ∀ x, x ∈ S → ∀ y, y ∈ S → (x, y) ∈ s j → (f x, f y) ∈ t i :=
   ((ha.inf_principal (S ×ˢ S)).tendsto_iff hb).trans <| by
     simp_rw [Prod.forall, Set.inter_comm (s _), forall_mem_comm, mem_inter_iff, mem_prod, and_imp]
 
-/-- A map `f : α → β` between uniform spaces is called *uniform inducing* if the uniformity filter
-on `α` is the pullback of the uniformity filter on `β` under `Prod.map f f`. If `α` is a separated
+/-- A map `f : X → Y` between uniform spaces is called _uniform inducing_ if the uniformity filter
+on `X` is the pullback of the uniformity filter on `Y` under `Prod.map f f`. If `X` is a separated
 space, then this implies that `f` is injective, hence it is a `IsUniformEmbedding`. -/
 @[mk_iff, fun_prop]
-structure IsUniformInducing (f : α → β) : Prop where
+structure IsUniformInducing (f : X → Y) : Prop where
   /-- The uniformity filter on the domain is the pullback of the uniformity filter on the codomain
   under `Prod.map f f`. -/
-  comap_uniformity : comap (fun x : α × α ↦ (f x.1, f x.2)) (𝓤 β) = 𝓤 α
+  comap_uniformity : comap (fun x : X × X ↦ (f x.1, f x.2)) (𝓤 Y) = 𝓤 X
 
-/-- A map `f : α → β` between uniform spaces is a *uniform embedding* if it is uniform inducing and
-injective. If `α` is a separated space, then the latter assumption follows from the former. -/
+/-- A map `f : X → Y` between uniform spaces is a _uniform embedding_ if it is uniform inducing and
+injective. If `X` is a separated space, then the latter assumption follows from the former. -/
 @[mk_iff, fun_prop]
-structure IsUniformEmbedding (f : α → β) : Prop extends IsUniformInducing f where
+structure IsUniformEmbedding (f : X → Y) : Prop extends IsUniformInducing f where
   /-- A uniform embedding is injective. -/
   injective : Function.Injective f
 
-lemma IsUniformEmbedding.isUniformInducing {f : α → β} (hf : IsUniformEmbedding f) :
+lemma IsUniformEmbedding.isUniformInducing {f : X → Y} (hf : IsUniformEmbedding f) :
     IsUniformInducing f :=
   hf.toIsUniformInducing
 

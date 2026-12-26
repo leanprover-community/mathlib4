@@ -6,20 +6,17 @@ Authors: Alexander Bentkamp
 module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
-public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.RingTheory.Nilpotent.Defs
-public import Mathlib.RingTheory.Nilpotent.Lemmas
-public import Mathlib.Tactic.Peel
+
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.Tactic.Peel
 
 /-!
 # Eigenvectors and eigenvalues
 
 This file defines eigenspaces, eigenvalues, and eigenvectors, as well as their generalized
-counterparts. We follow Axler's approach [axler2024] because it allows us to derive many properties
-without choosing a basis and without using matrices.
+counterparts. We follow Axler's approach in {cite "axler2024"}[Axler 2024] because
+it allows us to derive many properties without choosing a basis and without using matrices.
 
 An eigenspace of a linear map `f` for a scalar `μ` is the kernel of the map `(f - μ • id)`. The
 nonzero elements of an eigenspace are eigenvectors `x`. They have the property `f x = μ • x`. If
@@ -43,8 +40,8 @@ The existence of eigenvalues over an algebraically closed field
 
 ## References
 
-* [Sheldon Axler, *Linear Algebra Done Right*][axler2024]
-* https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
+* {url}`https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors`
 
 ## Tags
 
@@ -52,7 +49,6 @@ eigenspace, eigenvector, eigenvalue, eigen
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -67,21 +63,22 @@ variable {K R : Type v} {V M : Type w} [CommRing R] [AddCommGroup M] [Module R M
 
 /-- The submodule `genEigenspace f μ k` for a linear map `f`, a scalar `μ`,
 and a number `k : ℕ∞` is the kernel of `(f - μ • id) ^ k` if `k` is a natural number,
-or the union of all these kernels if `k = ∞`. (`k = ∞` corresponds to Def 8.19 of [axler2024].)
-A generalized eigenspace for some exponent `k` is contained in
-the generalized eigenspace for exponents larger than `k`. -/
+or the union of all these kernels if `k = ∞`. (`k = ∞` corresponds to Def 8.19 of
+{cite "axler2024"}[Axler 2024].) A generalized eigenspace for some exponent
+`k` is contained in the generalized eigenspace for exponents larger than `k`. -/
 def genEigenspace (f : End R M) (μ : R) : ℕ∞ →o Submodule R M where
   toFun k := ⨆ l : ℕ, ⨆ _ : l ≤ k, LinearMap.ker ((f - μ • 1) ^ l)
-  monotone' _ _ hkl := biSup_mono fun _ hi ↦ hi.trans hkl
+  monotone' := id fun _ _ hkl ↦ biSup_mono fun _ hi ↦ hi.trans hkl
 
-set_option backward.isDefEq.respectTransparency false in
+lemma genEigenspace_apply {f : End R M} {μ : R} {k : ℕ∞} :
+    genEigenspace f μ k = ⨆ l : ℕ, ⨆ _ : l ≤ k, LinearMap.ker ((f - μ • 1) ^ l) := rfl
+
 lemma mem_genEigenspace {f : End R M} {μ : R} {k : ℕ∞} {x : M} :
     x ∈ f.genEigenspace μ k ↔ ∃ l : ℕ, l ≤ k ∧ x ∈ LinearMap.ker ((f - μ • 1) ^ l) := by
   have : Nonempty {l : ℕ // l ≤ k} := ⟨⟨0, zero_le⟩⟩
   have : Directed (ι := { i : ℕ // i ≤ k }) (· ≤ ·) fun i ↦ LinearMap.ker ((f - μ • 1) ^ (i : ℕ)) :=
     Monotone.directed_le fun m n h ↦ by simpa using (f - μ • 1).iterateKer.monotone h
-  simp_rw [genEigenspace, OrderHom.coe_mk, LinearMap.mem_ker, iSup_subtype',
-    Submodule.mem_iSup_of_directed _ this, LinearMap.mem_ker, Subtype.exists, exists_prop]
+  simp [genEigenspace_apply, iSup_subtype', Submodule.mem_iSup_of_directed, this]
 
 lemma genEigenspace_directed {f : End R M} {μ : R} {k : ℕ∞} :
     Directed (· ≤ ·) (fun l : {l : ℕ // l ≤ k} ↦ f.genEigenspace μ l) := by
@@ -98,6 +95,25 @@ lemma mem_genEigenspace_nat {f : End R M} {μ : R} {k : ℕ} {x : M} :
   · intro hx
     exact ⟨k, le_rfl, hx⟩
 
+/-- `(f.genEigenspace μ k).map φ ≤ g.genEigenspace μ k` if `g ∘ₗ φ = φ ∘ₗ f`. -/
+lemma map_genEigenspace_le {N : Type*} [AddCommGroup N] [Module R N]
+    {f : End R M} {g : End R N} (φ : M →ₗ[R] N) (hφ : g.comp φ = φ.comp f)
+    (μ : R) (k : ℕ∞) :
+    (f.genEigenspace μ k).map φ ≤ g.genEigenspace μ k := by
+  rintro y ⟨x, hx, rfl⟩
+  obtain ⟨l, hl, hx⟩ := mem_genEigenspace.mp hx
+  refine mem_genEigenspace.mpr ⟨l, hl, ?_⟩
+  simp only [LinearMap.mem_ker, pow_apply_eq_iterate] at hx ⊢
+  suffices (⇑φ).Semiconj ⇑(f - μ • 1) ⇑(g - μ • 1) by rw [← this.iterate_right, hx, map_zero]
+  intro; simpa using congr($hφ _).symm
+
+/-- `map_genEigenspace_le` as `MapsTo`. -/
+lemma mapsTo_genEigenspace_of_comp {N : Type*} [AddCommGroup N] [Module R N]
+    {f : End R M} {g : End R N} (φ : M →ₗ[R] N) (hφ : g.comp φ = φ.comp f) (μ : R) (k : ℕ∞) :
+    MapsTo φ (f.genEigenspace μ k) (g.genEigenspace μ k) := by
+  intro x hx
+  exact mem_of_le_of_mem (map_genEigenspace_le (φ := φ) hφ μ k) (Submodule.mem_map_of_mem hx)
+
 lemma mem_genEigenspace_top {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ ⊤ ↔ ∃ k : ℕ, x ∈ LinearMap.ker ((f - μ • 1) ^ k) := by
   simp [mem_genEigenspace]
@@ -106,10 +122,9 @@ lemma genEigenspace_nat {f : End R M} {μ : R} {k : ℕ} :
     f.genEigenspace μ k = LinearMap.ker ((f - μ • 1) ^ k) := by
   ext; simp [mem_genEigenspace_nat]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma genEigenspace_eq_iSup_genEigenspace_nat (f : End R M) (μ : R) (k : ℕ∞) :
     f.genEigenspace μ k = ⨆ l : {l : ℕ // l ≤ k}, f.genEigenspace μ l := by
-  simp_rw [genEigenspace_nat, genEigenspace, OrderHom.coe_mk, iSup_subtype]
+  simp_rw [genEigenspace_nat, genEigenspace_apply, iSup_subtype]
 
 lemma genEigenspace_top (f : End R M) (μ : R) :
     f.genEigenspace μ ⊤ = ⨆ k : ℕ, f.genEigenspace μ k := by
@@ -124,12 +139,12 @@ lemma genEigenspace_one {f : End R M} {μ : R} :
 lemma mem_genEigenspace_one {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ 1 ↔ f x = μ • x := by
   rw [genEigenspace_one, LinearMap.mem_ker, LinearMap.sub_apply,
-    sub_eq_zero, LinearMap.smul_apply, Module.End.one_apply]
+    sub_eq_zero, LinearMap.smul_apply, one_apply_eq_self]
 
 -- `simp` can prove this using `genEigenspace_zero`
 lemma mem_genEigenspace_zero {f : End R M} {μ : R} {x : M} :
     x ∈ f.genEigenspace μ 0 ↔ x = 0 := by
-  rw [← Nat.cast_zero, mem_genEigenspace_nat, pow_zero, LinearMap.mem_ker, Module.End.one_apply]
+  rw [← Nat.cast_zero, mem_genEigenspace_nat, pow_zero, LinearMap.mem_ker, one_apply_eq_self]
 
 @[simp]
 lemma genEigenspace_zero {f : End R M} {μ : R} :
@@ -141,28 +156,34 @@ lemma genEigenspace_zero_nat (f : End R M) (k : ℕ) :
     f.genEigenspace 0 k = LinearMap.ker (f ^ k) := by
   ext; simp [mem_genEigenspace_nat]
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`,
 and let `μ : R` and `k : ℕ∞` be given.
 Then `x : M` satisfies `HasUnifEigenvector f μ k x` if
 `x ∈ f.genEigenspace μ k` and `x ≠ 0`.
 
-For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`. -/
+For `k = 1`, this means that `x` is an eigenvector of `f` with eigenvalue `μ`.
+-/
 def HasUnifEigenvector (f : End R M) (μ : R) (k : ℕ∞) (x : M) : Prop :=
   x ∈ f.genEigenspace μ k ∧ x ≠ 0
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 Then `μ : R` and `k : ℕ∞` satisfy `HasUnifEigenvalue f μ k` if
 `f.genEigenspace μ k ≠ ⊥`.
 
-For `k = 1`, this means that `μ` is an eigenvalue of `f`. -/
+For `k = 1`, this means that `μ` is an eigenvalue of `f`.
+-/
 def HasUnifEigenvalue (f : End R M) (μ : R) (k : ℕ∞) : Prop :=
   f.genEigenspace μ k ≠ ⊥
 
-/-- Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
+/--
+Let `M` be an `R`-module, and `f` an `R`-linear endomorphism of `M`.
 For `k : ℕ∞`, we define `UnifEigenvalues f k` to be the type of all
 `μ : R` that satisfy `f.HasUnifEigenvalue μ k`.
 
-For `k = 1` this is the type of all eigenvalues of `f`. -/
+For `k = 1` this is the type of all eigenvalues of `f`.
+-/
 def UnifEigenvalues (f : End R M) (k : ℕ∞) : Type _ :=
   { μ : R // f.HasUnifEigenvalue μ k }
 
@@ -210,9 +231,11 @@ lemma HasUnifEigenvalue.pow {f : End R M} {μ : R} (h : f.HasUnifEigenvalue μ 1
   obtain ⟨m : M, hm⟩ := h.exists_hasUnifEigenvector
   exact ⟨m, by simpa [mem_genEigenspace_one] using hm.pow_apply n, hm.2⟩
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 lemma HasUnifEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasUnifEigenvalue μ 1) :
     IsNilpotent μ := by
@@ -268,27 +291,20 @@ lemma genEigenrange_nat {f : End R M} {μ : R} {k : ℕ} :
 lemma HasUnifEigenvalue.exp_ne_zero {f : End R M} {μ : R} {k : ℕ}
     (h : f.HasUnifEigenvalue μ k) : k ≠ 0 := by
   rintro rfl
-  simp [HasUnifEigenvalue, Nat.cast_zero, genEigenspace_zero] at h
+  simp [HasUnifEigenvalue, genEigenspace_zero] at h
 
 /-- If there exists a natural number `k` such that the kernel of `(f - μ • id) ^ k` is the
 maximal generalized eigenspace, then this value is the least such `k`. If not, this value is not
 meaningful. -/
 noncomputable def maxUnifEigenspaceIndex (f : End R M) (μ : R) :=
-  monotonicSequenceLimitIndex <| (f.genEigenspace μ).comp <| WithTop.coeOrderHom.toOrderHom
+  monotonicSequenceLimitIndex <| (f.genEigenspace μ).comp Nat.castOrderEmbedding.toOrderHom
 
-set_option backward.isDefEq.respectTransparency false in
 /-- For an endomorphism of a Noetherian module, the maximal eigenspace is always of the form kernel
 `(f - μ • id) ^ k` for some `k`. -/
 lemma genEigenspace_top_eq_maxUnifEigenspaceIndex [IsNoetherian R M] (f : End R M) (μ : R) :
     genEigenspace f μ ⊤ = f.genEigenspace μ (maxUnifEigenspaceIndex f μ) := by
-  have := WellFoundedGT.iSup_eq_monotonicSequenceLimit <|
-    (f.genEigenspace μ).comp <| WithTop.coeOrderHom.toOrderHom
-  convert! this using 1
-  simp only [genEigenspace, OrderHom.coe_mk, le_top, iSup_pos, OrderHom.comp_coe,
-    Function.comp_def]
-  rw [iSup_prod', iSup_subtype', ← sSup_range, ← sSup_range]
-  congr 1
-  aesop
+  simpa [genEigenspace_top] using! WellFoundedGT.iSup_eq_monotonicSequenceLimit <|
+    (f.genEigenspace μ).comp Nat.castOrderEmbedding.toOrderHom
 
 lemma genEigenspace_le_genEigenspace_maxUnifEigenspaceIndex [IsNoetherian R M] (f : End R M)
     (μ : R) (k : ℕ∞) :
@@ -327,7 +343,7 @@ lemma HasUnifEigenvalue.lt {f : End R M} {μ : R} {k m : ℕ∞}
   rw [mem_genEigenspace] at hx
   rcases hx with ⟨l, -, hx⟩
   rwa [LinearMap.ker_eq_bot.mpr] at hx
-  rw [Module.End.coe_pow (f - μ • 1) l]
+  rw [FunLike.coe_pow_eq_iterate]
   exact Function.Injective.iterate contra l
 
 /-- Generalized eigenvalues are actually just eigenvalues. -/
@@ -341,13 +357,13 @@ lemma maxUnifEigenspaceIndex_le_finrank [FiniteDimensional K V] (f : End K V) (�
   apply Nat.sInf_le
   intro n hn
   apply le_antisymm
-  · exact (f.genEigenspace μ).monotone <| WithTop.coeOrderHom.monotone hn
+  · exact (f.genEigenspace μ).monotone <| Nat.mono_cast hn
   · change (f.genEigenspace μ) n ≤ (f.genEigenspace μ) (finrank K V)
     rw [genEigenspace_nat, genEigenspace_nat]
     apply ker_pow_le_ker_pow_finrank
 
 /-- Every generalized eigenvector is a generalized eigenvector for exponent `finrank K V`.
-(Lemma 8.20 of [axler2024]) -/
+(Lemma 8.20 of {cite "axler2024"}[Axler 2024]) -/
 lemma genEigenspace_le_genEigenspace_finrank [FiniteDimensional K V] (f : End K V)
     (μ : K) (k : ℕ∞) : f.genEigenspace μ k ≤ f.genEigenspace μ (finrank K V) := by
   calc f.genEigenspace μ k
@@ -375,7 +391,6 @@ lemma mapsTo_genEigenspace_of_comm {f g : End R M} (h : Commute f g) (μ : R) (k
   rw [← LinearMap.comp_apply, ← Module.End.mul_eq_comp, h.eq, Module.End.mul_eq_comp,
     LinearMap.comp_apply, hx, map_zero]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The restriction of `f - μ • 1` to the `k`-fold generalized `μ`-eigenspace is nilpotent. -/
 lemma isNilpotent_restrict_genEigenspace_nat (f : End R M) (μ : R) (k : ℕ)
     (h : MapsTo (f - μ • (1 : End R M))
@@ -387,7 +402,6 @@ lemma isNilpotent_restrict_genEigenspace_nat (f : End R M) (μ : R) (k : ℕ)
   rw [mem_genEigenspace_nat] at hx
   rw [LinearMap.zero_apply, ZeroMemClass.coe_zero, ZeroMemClass.coe_eq_zero,
     Module.End.pow_restrict, LinearMap.restrict_apply]
-  ext
   simpa
 
 /-- The restriction of `f - μ • 1` to the generalized `μ`-eigenspace is nilpotent. -/
@@ -401,7 +415,7 @@ lemma isNilpotent_restrict_genEigenspace_top [IsNoetherian R M] (f : End R M) (�
   rw [genEigenspace_top_eq_maxUnifEigenspaceIndex]
 
 /-- The submodule `eigenspace f μ` for a linear map `f` and a scalar `μ` consists of all vectors `x`
-such that `f x = μ • x`. (Def 5.52 of [axler2024]). -/
+such that `f x = μ • x`. (Def 5.52 of {cite "axler2024"}[Axler 2024]). -/
 abbrev eigenspace (f : End R M) (μ : R) : Submodule R M :=
   f.genEigenspace μ 1
 
@@ -413,7 +427,8 @@ lemma eigenspace_def {f : End R M} {μ : R} :
 theorem eigenspace_zero (f : End R M) : f.eigenspace 0 = LinearMap.ker f := by
   simp only [eigenspace, ← Nat.cast_one (R := ℕ∞), genEigenspace_zero_nat, pow_one]
 
-/-- A nonzero element of an eigenspace is an eigenvector. (Def 5.8 of [axler2024]) -/
+/-- A nonzero element of an eigenspace is an eigenvector. (Def 5.8 of
+{cite "axler2024"}[Axler 2024]) -/
 abbrev HasEigenvector (f : End R M) (μ : R) (x : M) : Prop :=
   HasUnifEigenvector f μ 1 x
 
@@ -421,7 +436,7 @@ lemma hasEigenvector_iff {f : End R M} {μ : R} {x : M} :
     f.HasEigenvector μ x ↔ x ∈ f.eigenspace μ ∧ x ≠ 0 := Iff.rfl
 
 /-- A scalar `μ` is an eigenvalue for a linear map `f` if there are nonzero vectors `x`
-such that `f x = μ • x`. (Def 5.5 of [axler2024]). -/
+such that `f x = μ • x`. (Def 5.5 of {cite "axler2024"}[Axler 2024]). -/
 abbrev HasEigenvalue (f : End R M) (a : R) : Prop :=
   HasUnifEigenvalue f a 1
 
@@ -435,11 +450,9 @@ abbrev Eigenvalues (f : End R M) : Type _ :=
 @[coe]
 abbrev Eigenvalues.val (f : Module.End R M) : Eigenvalues f → R := UnifEigenvalues.val f 1
 
-@[simp]
 lemma Eigenvalues.val_mk {f : End R M} {μ : R} (h : f.HasEigenvalue μ) :
     Eigenvalues.val f ⟨μ, h⟩ = μ := rfl
 
-@[simp]
 lemma Eigenvalues.mk_val {f : End R M} (μ : Eigenvalues f) : ⟨μ.val, μ.property⟩ = μ := rfl
 
 theorem hasEigenvalue_of_hasEigenvector {f : End R M} {μ : R} {x : M} (h : HasEigenvector f μ x) :
@@ -477,7 +490,7 @@ theorem genEigenspace_mem_invtSubmodule (f : End R M) (μ : R) (n : ℕ∞) :
   induction k generalizing x
   case zero => simp_all
   case succ k ih =>
-    rw [pow_succ, mul_apply] at hx ⊢
+    rw [pow_succ, mul_apply_eq_comp] at hx ⊢
     simpa using ih (le_trans (by simp) hk) hx
 
 theorem eigenspace_mem_invtSubmodule (f : End R M) (μ : R) :
@@ -488,11 +501,13 @@ theorem restrict_eigenspace (f : End R M) (μ : R) :
     f.restrict (f.mem_invtSubmodule_iff_forall_mem_of_mem.mp
       (eigenspace_mem_invtSubmodule f μ)) = μ • LinearMap.id := by
   ext x
-  exact mem_eigenspace_iff.mp x.2
+  exact mem_eigenspace_iff.mp x.property
 
-/-- A nilpotent endomorphism has nilpotent eigenvalues.
+/--
+A nilpotent endomorphism has nilpotent eigenvalues.
 
-See also `LinearMap.isNilpotent_trace_of_isNilpotent`. -/
+See also `LinearMap.isNilpotent_trace_of_isNilpotent`.
+-/
 nonrec
 lemma HasEigenvalue.isNilpotent_of_isNilpotent [IsDomain R] [IsTorsionFree R M] {f : End R M}
     (hfn : IsNilpotent f) {μ : R} (hf : f.HasEigenvalue μ) :
@@ -515,7 +530,7 @@ theorem eigenspace_div (f : End K V) (a b : K) (hb : b ≠ 0) :
   genEigenspace_div f a b hb
 
 /-- A nonzero element of a generalized eigenspace is a generalized eigenvector.
-(Def 8.8 of [axler2024]) -/
+(Def 8.8 of {cite "axler2024"}[Axler 2024]) -/
 abbrev HasGenEigenvector (f : End R M) (μ : R) (k : ℕ) (x : M) : Prop :=
   HasUnifEigenvector f μ k x
 
@@ -628,7 +643,6 @@ lemma isNilpotent_restrict_maxGenEigenspace_sub_algebraMap [IsNoetherian R M] (f
     _ (isNilpotent_restrict_genEigenspace_nat f μ (maxUnifEigenspaceIndex f μ))
   rw [maxGenEigenspace_eq]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma disjoint_genEigenspace [IsDomain R] [IsTorsionFree R M]
     (f : End R M) {μ₁ μ₂ : R} (hμ : μ₁ ≠ μ₂) (k l : ℕ∞) :
     Disjoint (f.genEigenspace μ₁ k) (f.genEigenspace μ₂ l) := by
@@ -662,7 +676,7 @@ lemma disjoint_genEigenspace [IsDomain R] [IsTorsionFree R M]
 
 lemma injOn_genEigenspace [IsDomain R] [IsTorsionFree R M] (f : End R M) (k : ℕ∞) :
     InjOn (f.genEigenspace · k) {μ | f.genEigenspace μ k ≠ ⊥} := by
-  rintro μ₁ _ μ₂ hμ₂ hμ₁₂
+  rintro μ₁ - μ₂ hμ₂ hμ₁₂
   by_contra contra
   apply hμ₂
   simpa only [hμ₁₂, disjoint_self] using f.disjoint_genEigenspace contra k k
@@ -695,7 +709,7 @@ theorem independent_genEigenspace [IsDomain R] [IsTorsionFree R M] (f : End R M)
   obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx'; clear hx'
   let g := f - μ₂ • 1
   simp_rw [mem_genEigenspace, ← exists_prop] at hy ⊢
-  peel hy with l hlk hl
+  gconvert hy with l hlk hl
   simp only [LinearMap.mem_ker] at hl
   have hyz : (g ^ l) (y + z) ∈
       (f.genEigenspace μ₁ k) ⊓ s.sup fun μ ↦ f.genEigenspace μ k := by
@@ -730,7 +744,7 @@ theorem eigenvectors_linearIndependent' {ι : Type*} [IsDomain R] [IsTorsionFree
     (fun i ↦ h_eigenvec i |>.left) (fun i ↦ h_eigenvec i |>.right)
 
 /-- Eigenvectors corresponding to distinct eigenvalues of a linear operator are linearly
-independent. (Lemma 5.11 of [axler2024])
+independent. (Lemma 5.11 of {cite "axler2024"}[Axler 2024])
 
 We use the eigenvalues as indexing set to ensure that there is only one eigenvector for each
 eigenvalue in the image of `xs`.
@@ -740,7 +754,6 @@ theorem eigenvectors_linearIndependent [IsDomain R] [IsTorsionFree R M]
     (h_eigenvec : ∀ μ : μs, f.HasEigenvector μ (xs μ)) : LinearIndependent R xs :=
   f.eigenvectors_linearIndependent' (fun μ : μs ↦ μ) Subtype.coe_injective _ h_eigenvec
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- If `f` maps a subspace `p` into itself, then the generalized eigenspace of the restriction
 of `f` to `p` is the part of the generalized eigenspace of `f` that lies in `p`. -/
 theorem genEigenspace_restrict (f : End R M) (p : Submodule R M) (k : ℕ∞) (μ : R)
@@ -764,7 +777,6 @@ lemma _root_.Submodule.inf_genEigenspace (f : End R M) (p : Submodule R M) {k : 
       (genEigenspace (LinearMap.restrict f hfp) μ k).map p.subtype := by
   rw [f.genEigenspace_restrict _ _ _ hfp, Submodule.map_comap_eq, Submodule.range_subtype]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma mapsTo_restrict_maxGenEigenspace_restrict_of_mapsTo
     {p : Submodule R M} (f g : End R M) (hf : MapsTo f p p) (hg : MapsTo g p p) {μ₁ μ₂ : R}
     (h : MapsTo f (g.maxGenEigenspace μ₁) (g.maxGenEigenspace μ₂)) :
@@ -783,7 +795,7 @@ theorem eigenspace_restrict_le_eigenspace (f : End R M) {p : Submodule R M} (hfp
     (μ : R) : (eigenspace (f.restrict hfp) μ).map p.subtype ≤ f.eigenspace μ := by
   rintro a ⟨x, hx, rfl⟩
   simp only [SetLike.mem_coe, mem_eigenspace_iff, LinearMap.restrict_apply] at hx ⊢
-  exact congr_arg Subtype.val hx
+  congrm $(hx).val
 
 /-- Generalized eigenrange and generalized eigenspace for exponent `finrank K V` are disjoint. -/
 theorem generalized_eigenvec_disjoint_range_ker [FiniteDimensional K V] (f : End K V) (μ : K) :
@@ -838,7 +850,7 @@ lemma genEigenspace_le_smul (f : Module.End R M) (μ t : R) (k : ℕ∞) :
     (f.genEigenspace μ k) ≤ (t • f).genEigenspace (t * μ) k := by
   intro m hm
   simp_rw [mem_genEigenspace, ← exists_prop, LinearMap.mem_ker] at hm ⊢
-  peel hm with l hlk hl
+  gconvert hm using 2 with l hlk hl
   rw [mul_smul, ← smul_sub, smul_pow, LinearMap.smul_apply, hl, smul_zero]
 
 lemma genEigenspace_inf_le_add
@@ -862,8 +874,8 @@ lemma genEigenspace_inf_le_add
     rw [LinearMap.smul_apply, this, smul_zero]
   rw [Finset.mem_antidiagonal] at hij
   obtain hi | hj : l₁ ≤ i ∨ l₂ ≤ j := by lia
-  · rw [(h.pow_pow i j).eq, Module.End.mul_apply, Module.End.pow_map_zero_of_le hi hl₁, map_zero]
-  · rw [Module.End.mul_apply, Module.End.pow_map_zero_of_le hj hl₂, map_zero]
+  · rw [(h.pow_pow i j).eq, mul_apply_eq_comp, Module.End.pow_map_zero_of_le hi hl₁, map_zero]
+  · rw [mul_apply_eq_comp, Module.End.pow_map_zero_of_le hj hl₂, map_zero]
 
 lemma map_smul_of_iInf_genEigenspace_ne_bot [IsDomain R] [IsTorsionFree R M]
     {L F : Type*} [SMul R L] [FunLike F L (End R M)] [MulActionHomClass F R L (End R M)] (f : F)

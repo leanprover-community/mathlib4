@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -15,11 +15,9 @@ A category is called balanced if any morphism that is both monic and epic is an 
 Balanced categories arise frequently. For example, categories in which every monomorphism
 (or epimorphism) is strong are balanced. Examples of this are abelian categories and toposes, such
 as the category of types.
-
 -/
 
 public section
-
 
 universe v u
 

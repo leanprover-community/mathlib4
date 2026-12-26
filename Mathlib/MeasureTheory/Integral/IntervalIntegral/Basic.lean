@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Topology
+
 import Mathlib.Algebra.Order.Interval.Set.Group
 
 /-!
@@ -39,7 +40,7 @@ three possible intervals with the same endpoints for two reasons:
   `f` is integrable on each interval; in particular, it works even if the measure `μ` has an atom
   at `b`; this rules out `Set.Ioo` and `Set.Icc` intervals;
 * with this definition for a probability measure `μ`, the integral `∫ x in a..b, 1 ∂μ` equals
-  the difference $F_μ(b)-F_μ(a)$, where $F_μ(a)=μ(-∞, a]$ is the
+  the difference $`F_μ(b)-F_μ(a)`, where $`F_μ(a)=μ(-∞, a]` is the
   [cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function)
   of `μ`.
 
@@ -48,8 +49,10 @@ three possible intervals with the same endpoints for two reasons:
 integral
 -/
 
-@[expose] public section
+-- TODO: Consider splitting `IntervalIntegrable` and `intervalIntegral` into separate files
+set_option linter.style.longFile 1700
 
+@[expose] public section
 
 noncomputable section
 
@@ -64,8 +67,7 @@ variable {ι 𝕜 ε ε' E F A : Type*} [NormedAddCommGroup E]
 ### Integrability on an interval
 -/
 
-
-/-- A function `f` is called *interval integrable* with respect to a measure `μ` on an unordered
+/-- A function `f` is called _interval integrable_ with respect to a measure `μ` on an unordered
 interval `a..b` if it is integrable on both intervals `(a, b]` and `(b, a]`. One of these
 intervals is always empty, so this property is equivalent to `f` being integrable on
 `(min a b, max a b]`. -/
@@ -87,8 +89,10 @@ theorem intervalIntegrable_iff : IntervalIntegrable f μ a b ↔ IntegrableOn f 
 
 /-- If a function is interval integrable with respect to a given measure `μ` on `a..b` then
   it is integrable on `uIoc a b` with respect to `μ`. -/
-theorem IntervalIntegrable.def' (h : IntervalIntegrable f μ a b) : IntegrableOn f (Ι a b) μ :=
+theorem IntervalIntegrable.def (h : IntervalIntegrable f μ a b) : IntegrableOn f (Ι a b) μ :=
   intervalIntegrable_iff.mp h
+
+@[deprecated (since := "2026-11-23")] alias IntervalIntegrable.def' := IntervalIntegrable.def
 
 theorem intervalIntegrable_congr_ae {g : ℝ → ε} (h : f =ᵐ[μ.restrict (Ι a b)] g) :
     IntervalIntegrable f μ a b ↔ IntervalIntegrable g μ a b := by
@@ -182,10 +186,10 @@ end
 
 /-!
 ## Basic properties of interval integrability
-- interval integrability is symmetric, reflexive, transitive
-- monotonicity and strong measurability of the interval integral
-- if `f` is interval integrable, so are its absolute value and norm
-- arithmetic properties
+* interval integrability is symmetric, reflexive, transitive
+* monotonicity and strong measurability of the interval integral
+* if `f` is interval integrable, so are its absolute value and norm
+* arithmetic properties
 -/
 namespace IntervalIntegrable
 
@@ -232,16 +236,21 @@ theorem neg {f : ℝ → E} (h : IntervalIntegrable f μ a b) : IntervalIntegrab
   ⟨h.1.neg, h.2.neg⟩
 
 omit [PseudoMetrizableSpace ε] in
-theorem enorm (h : IntervalIntegrable f μ a b) : IntervalIntegrable (‖f ·‖ₑ) μ a b :=
-  ⟨h.1.enorm, h.2.enorm⟩
+theorem eNorm (h : IntervalIntegrable f μ a b) : IntervalIntegrable (‖f ·‖ₑ) μ a b :=
+  ⟨h.1.eNorm, h.2.eNorm⟩
+
+@[deprecated (since := "2026-11-06")] protected alias enorm := IntervalIntegrable.eNorm
 
 theorem norm {f : ℝ → E} (h : IntervalIntegrable f μ a b) : IntervalIntegrable (‖f ·‖) μ a b :=
   ⟨h.1.norm, h.2.norm⟩
 
-theorem intervalIntegrable_enorm_iff {μ : Measure ℝ} {a b : ℝ}
+theorem intervalIntegrable_eNorm_iff {μ : Measure ℝ} {a b : ℝ}
     (hf : AEStronglyMeasurable f (μ.restrict (Ι a b))) :
     IntervalIntegrable (fun t => ‖f t‖ₑ) μ a b ↔ IntervalIntegrable f μ a b := by
-  simp_rw [intervalIntegrable_iff, IntegrableOn, integrable_enorm_iff hf]
+  simp_rw [intervalIntegrable_iff, IntegrableOn, integrable_eNorm_iff hf]
+
+@[deprecated (since := "2026-11-06")]
+alias intervalIntegrable_enorm_iff := intervalIntegrable_eNorm_iff
 
 theorem intervalIntegrable_norm_iff {f : ℝ → E} {μ : Measure ℝ} {a b : ℝ}
     (hf : AEStronglyMeasurable f (μ.restrict (Ι a b))) :
@@ -254,7 +263,7 @@ theorem abs {f : ℝ → ℝ} (h : IntervalIntegrable f μ a b) :
 
 theorem mono (hf : IntervalIntegrable f ν a b) (h1 : [[c, d]] ⊆ [[a, b]]) (h2 : μ ≤ ν) :
     IntervalIntegrable f μ c d :=
-  intervalIntegrable_iff.mpr <| hf.def'.mono (uIoc_subset_uIoc_of_uIcc_subset_uIcc h1) h2
+  intervalIntegrable_iff.mpr <| hf.def.mono (uIoc_subset_uIoc_of_uIcc_subset_uIcc h1) h2
 
 theorem mono_measure (hf : IntervalIntegrable f ν a b) (h : μ ≤ ν) : IntervalIntegrable f μ a b :=
   hf.mono Subset.rfl h
@@ -265,32 +274,36 @@ theorem mono_set (hf : IntervalIntegrable f μ a b) (h : [[c, d]] ⊆ [[a, b]]) 
 
 theorem mono_set_ae (hf : IntervalIntegrable f μ a b) (h : Ι c d ≤ᵐ[μ] Ι a b) :
     IntervalIntegrable f μ c d :=
-  intervalIntegrable_iff.mpr <| hf.def'.mono_set_ae h
+  intervalIntegrable_iff.mpr <| hf.def.mono_set_ae h
 
 theorem mono_set' (hf : IntervalIntegrable f μ a b) (hsub : Ι c d ⊆ Ι a b) :
     IntervalIntegrable f μ c d :=
   hf.mono_set_ae <| Eventually.of_forall hsub
 
-theorem mono_fun_enorm [PseudoMetrizableSpace ε'] {g : ℝ → ε'}
+theorem mono_fun_eNorm [PseudoMetrizableSpace ε'] {g : ℝ → ε'}
     (hf : IntervalIntegrable f μ a b) (hgm : AEStronglyMeasurable g (μ.restrict (Ι a b)))
     (hle : (‖g ·‖ₑ) ≤ᵐ[μ.restrict (Ι a b)] (‖f ·‖ₑ)) : IntervalIntegrable g μ a b :=
-  intervalIntegrable_iff.2 <| hf.def'.integrable.mono_enorm hgm hle
+  intervalIntegrable_iff.2 <| hf.def.integrable.mono_eNorm hgm hle
+
+@[deprecated (since := "2026-11-06")] alias mono_fun_enorm := mono_fun_eNorm
 
 theorem mono_fun {f : ℝ → E} [NormedAddCommGroup F] {g : ℝ → F} (hf : IntervalIntegrable f μ a b)
     (hgm : AEStronglyMeasurable g (μ.restrict (Ι a b)))
     (hle : (fun x => ‖g x‖) ≤ᵐ[μ.restrict (Ι a b)] fun x => ‖f x‖) : IntervalIntegrable g μ a b :=
-  intervalIntegrable_iff.2 <| hf.def'.integrable.mono hgm hle
+  intervalIntegrable_iff.2 <| hf.def.integrable.mono hgm hle
 
 -- XXX: the best spelling of this lemma may look slightly different (e.gl, with different domain)
-theorem mono_fun_enorm' {f : ℝ → ε} {g : ℝ → ℝ≥0∞} (hg : IntervalIntegrable g μ a b)
+theorem mono_fun_eNorm' {f : ℝ → ε} {g : ℝ → ℝ≥0∞} (hg : IntervalIntegrable g μ a b)
     (hfm : AEStronglyMeasurable f (μ.restrict (Ι a b)))
     (hle : (fun x => ‖f x‖ₑ) ≤ᵐ[μ.restrict (Ι a b)] g) : IntervalIntegrable f μ a b :=
-  intervalIntegrable_iff.2 <| hg.def'.integrable.mono_enorm hfm hle
+  intervalIntegrable_iff.2 <| hg.def.integrable.mono_eNorm hfm hle
+
+@[deprecated (since := "2026-11-06")] alias mono_fun_enorm' := mono_fun_eNorm'
 
 theorem mono_fun' {f : ℝ → E} {g : ℝ → ℝ} (hg : IntervalIntegrable g μ a b)
     (hfm : AEStronglyMeasurable f (μ.restrict (Ι a b)))
     (hle : (fun x => ‖f x‖) ≤ᵐ[μ.restrict (Ι a b)] g) : IntervalIntegrable f μ a b :=
-  intervalIntegrable_iff.2 <| hg.def'.integrable.mono' hfm hle
+  intervalIntegrable_iff.2 <| hg.def.integrable.mono' hfm hle
 
 omit [PseudoMetrizableSpace ε] in
 protected theorem aestronglyMeasurable (h : IntervalIntegrable f μ a b) :
@@ -313,10 +326,27 @@ end
 
 variable [NormedRing A] {f g : ℝ → ε} {a b : ℝ} {μ : Measure ℝ}
 
+@[to_fun]
 theorem smul {R : Type*} [NormedAddCommGroup R] [SMulZeroClass R E] [IsBoundedSMul R E] {f : ℝ → E}
     (h : IntervalIntegrable f μ a b) (r : R) :
     IntervalIntegrable (r • f) μ a b :=
   ⟨h.1.smul r, h.2.smul r⟩
+
+@[simp]
+theorem _root_.intervalIntegrable_smul_iff {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
+    {f : ℝ → E} {c : 𝕜} :
+    IntervalIntegrable (c • f) μ a b ↔ c = 0 ∨ IntervalIntegrable f μ a b := by
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp [IntervalIntegrable.zero]
+  · simp only [hc, false_or]
+    refine ⟨fun h ↦ ?_, (.smul · c)⟩
+    simpa [hc] using h.smul c⁻¹
+
+@[simp]
+theorem _root_.intervalIntegrable_fun_smul_iff {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
+    {f : ℝ → E} {c : 𝕜} :
+    IntervalIntegrable (c • f ·) μ a b ↔ c = 0 ∨ IntervalIntegrable f μ a b :=
+  intervalIntegrable_smul_iff
 
 @[simp]
 theorem add [ContinuousAdd ε] (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
@@ -404,7 +434,7 @@ theorem comp_mul_left (hf : IntervalIntegrable f volume a b) {c : ℝ}
   rw [← Real.smul_map_volume_mul_right (inv_ne_zero hc), IntegrableOn, Measure.restrict_smul,
     integrable_smul_measure (by simpa : ENNReal.ofReal |c⁻¹| ≠ 0) ENNReal.ofReal_ne_top,
     ← IntegrableOn, MeasurableEmbedding.integrableOn_map_iff A]
-  convert! hf using 1
+  convert hf using 1
   · ext; simp only [comp_apply]; congr 1; field
   · rw [preimage_mul_const_uIcc (inv_ne_zero hc)]; field_simp
 
@@ -413,8 +443,8 @@ theorem comp_mul_left (hf : IntervalIntegrable f volume a b) {c : ℝ}
 theorem comp_mul_left_iff {f : ℝ → E} {c : ℝ} (hc : c ≠ 0) (h : ‖f (min a b)‖ₑ ≠ ∞ := by finiteness)
     (h' : ‖f (c * min (a / c) (b / c))‖ₑ ≠ ∞ := by finiteness) :
     IntervalIntegrable (fun x ↦ f (c * x)) volume (a / c) (b / c) ↔
-      IntervalIntegrable f volume a b := by
-  exact ⟨fun h ↦ by simpa [hc] using h.comp_mul_left (c := c⁻¹) h' (by simp),
+      IntervalIntegrable f volume a b :=
+  ⟨fun h ↦ by simpa [hc] using h.comp_mul_left (c := c⁻¹) h' (by simp),
     (comp_mul_left · h h')⟩
 
 theorem comp_mul_right (hf : IntervalIntegrable f volume a b) {c : ℝ}
@@ -528,7 +558,6 @@ theorem MonotoneOn.intervalIntegrable {u : ℝ → E} {a b : ℝ} (hu : Monotone
   rw [intervalIntegrable_iff]
   exact (hu.integrableOn_isCompact isCompact_uIcc).mono_set Ioc_subset_Icc_self
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem AntitoneOn.intervalIntegrable {u : ℝ → E} {a b : ℝ} (hu : AntitoneOn u (uIcc a b)) :
     IntervalIntegrable u μ a b :=
   hu.dual_right.intervalIntegrable
@@ -577,14 +606,15 @@ theorem intervalIntegrable_of_even
   (intervalIntegrable_of_even₀ h₁f h₂f ha).symm.trans (b := 0)
     (intervalIntegrable_of_even₀ h₁f h₂f hb)
 
-/-- An odd function is interval integrable (with respect to the volume measure) on every interval
+/--
+An odd function is interval integrable (with respect to the volume measure) on every interval
 of the form `0..x` if it is interval integrable (with respect to the volume measure) on every
 interval of the form `0..x`, for positive `x`.
 
-See `intervalIntegrable_of_odd` for a stronger result. -/
+See `intervalIntegrable_of_odd` for a stronger result.
+-/
 lemma intervalIntegrable_of_odd₀ (h₁f : ∀ x, -f x = f (-x))
-    (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {t : ℝ}
-    (ht : ‖f (min 0 t)‖ₑ ≠ ∞ := by finiteness) :
+    (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {t : ℝ} :
     IntervalIntegrable f volume 0 t := by
   rcases lt_trichotomy t 0 with h | h | h
   · rw [IntervalIntegrable.iff_comp_neg]
@@ -598,11 +628,10 @@ lemma intervalIntegrable_of_odd₀ (h₁f : ∀ x, -f x = f (-x))
 iff it is interval integrable (with respect to the volume measure) on every interval of the form
 `0..x`, for positive `x`. -/
 theorem intervalIntegrable_of_odd
-    (h₁f : ∀ x, -f x = f (-x)) (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {a b : ℝ}
-    (ha : ‖f (min 0 a)‖ₑ ≠ ∞ := by finiteness) (hb : ‖f (min 0 b)‖ₑ ≠ ∞ := by finiteness) :
+    (h₁f : ∀ x, -f x = f (-x)) (h₂f : ∀ x, 0 < x → IntervalIntegrable f volume 0 x) {a b : ℝ} :
     IntervalIntegrable f volume a b :=
   -- Split integral and apply lemma
-  (intervalIntegrable_of_odd₀ h₁f h₂f ha).symm.trans (intervalIntegrable_of_odd₀ h₁f h₂f hb)
+  (intervalIntegrable_of_odd₀ h₁f h₂f).symm.trans (intervalIntegrable_of_odd₀ h₁f h₂f)
 
 end
 
@@ -618,7 +647,8 @@ Suppose that `f : ℝ → E` has a finite limit at `l' ⊓ ae μ`. Then `f` is i
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable_ae` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Measure ℝ}
     {l l' : Filter ℝ} (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l']
     [IsMeasurablyGenerated l'] (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f (l' ⊓ ae μ) (𝓝 c))
@@ -627,7 +657,8 @@ theorem Filter.Tendsto.eventually_intervalIntegrable_ae {f : ℝ → E} {μ : Me
   have := (hf.integrableAtFilter_ae hfm hμ).eventually
   ((hu.Ioc hv).eventually this).and <| (hv.Ioc hu).eventually this
 
-/-- Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
+/--
+Let `l'` be a measurably generated filter; let `l` be a of filter such that each `s ∈ l'`
 eventually includes `Ioc u v` as both `u` and `v` tend to `l`. Let `μ` be a measure finite at `l'`.
 
 Suppose that `f : ℝ → E` has a finite limit at `l`. Then `f` is interval integrable on `u..v`
@@ -635,7 +666,8 @@ provided that both `u` and `v` tend to `l`.
 
 Typeclass instances allow Lean to find `l'` based on `l` but not vice versa, so
 `apply Tendsto.eventually_intervalIntegrable` will generate goals `Filter ℝ` and
-`TendstoIxxClass Ioc ?m_1 l'`. -/
+`TendstoIxxClass Ioc ?m_1 l'`.
+-/
 theorem Filter.Tendsto.eventually_intervalIntegrable {f : ℝ → E} {μ : Measure ℝ} {l l' : Filter ℝ}
     (hfm : StronglyMeasurableAtFilter f l' μ) [TendstoIxxClass Ioc l l'] [IsMeasurablyGenerated l']
     (hμ : μ.FiniteAtFilter l') {c : E} (hf : Tendsto f l' (𝓝 c)) {u v : ι → ℝ} {lt : Filter ι}
@@ -658,12 +690,12 @@ def intervalIntegral (f : ℝ → E) (a b : ℝ) (μ : Measure ℝ) : E :=
   (∫ x in Ioc a b, f x ∂μ) - ∫ x in Ioc b a, f x ∂μ
 
 @[inherit_doc intervalIntegral]
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => f)" ∂"μ:70 => intervalIntegral r a b μ
 
 /-- The interval integral `∫ x in a..b, f x` is defined
 as `∫ x in Ioc a b, f x - ∫ x in Ioc b a, f x`. If `a ≤ b`, then it equals
 `∫ x in Ioc a b, f x`, otherwise it equals `-∫ x in Ioc b a, f x`. -/
-notation3"∫ "(...)" in "a".."b", "r:60:(scoped f => intervalIntegral f a b volume) => r
+notation3"∫ "(...)" in "a".." b ", "r:60:(scoped f => intervalIntegral f a b volume) => r
 
 namespace intervalIntegral
 
@@ -751,7 +783,7 @@ theorem norm_integral_le_integral_norm (h : a ≤ b) :
 theorem norm_integral_le_abs_of_norm_le {g : ℝ → ℝ} (h : ∀ᵐ t ∂μ.restrict <| Ι a b, ‖f t‖ ≤ g t)
     (hbound : IntervalIntegrable g μ a b) : ‖∫ t in a..b, f t ∂μ‖ ≤ |∫ t in a..b, g t ∂μ| := by
   rw [norm_intervalIntegral_eq, abs_intervalIntegral_eq]
-  exact (norm_integral_le_of_norm_le hbound.def' h).trans (le_abs_self _)
+  exact (norm_integral_le_of_norm_le hbound.def h).trans (le_abs_self _)
 
 theorem norm_integral_le_of_norm_le {g : ℝ → ℝ} (hab : a ≤ b)
     (h : ∀ᵐ t ∂μ, t ∈ Set.Ioc a b → ‖f t‖ ≤ g t) (hbound : IntervalIntegrable g μ a b) :
@@ -762,7 +794,7 @@ theorem norm_integral_le_of_norm_le {g : ℝ → ℝ} (hab : a ≤ b)
 theorem norm_integral_le_of_norm_le_const_ae {a b C : ℝ} {f : ℝ → E}
     (h : ∀ᵐ x, x ∈ Ι a b → ‖f x‖ ≤ C) : ‖∫ x in a..b, f x‖ ≤ C * |b - a| := by
   rw [norm_integral_eq_norm_integral_uIoc]
-  convert! norm_setIntegral_le_of_norm_le_const_ae' _ h using 1
+  convert norm_setIntegral_le_of_norm_le_const_ae' _ h using 1
   · rw [uIoc, Real.volume_real_Ioc_of_le inf_le_sup, max_sub_min_eq_abs]
   · simp [uIoc, Real.volume_Ioc]
 
@@ -773,15 +805,13 @@ theorem norm_integral_le_of_norm_le_const {a b C : ℝ} {f : ℝ → E} (h : ∀
 @[simp]
 nonrec theorem integral_add (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
     ∫ x in a..b, f x + g x ∂μ = (∫ x in a..b, f x ∂μ) + ∫ x in a..b, g x ∂μ := by
-  simp only [intervalIntegral_eq_integral_uIoc, integral_add hf.def' hg.def', smul_add]
+  simp only [intervalIntegral_eq_integral_uIoc, integral_add hf.def hg.def, smul_add]
 
 nonrec theorem integral_finsetSum {ι} {s : Finset ι} {f : ι → ℝ → E}
     (h : ∀ i ∈ s, IntervalIntegrable (f i) μ a b) :
     ∫ x in a..b, ∑ i ∈ s, f i x ∂μ = ∑ i ∈ s, ∫ x in a..b, f i x ∂μ := by
-  simp only [intervalIntegral_eq_integral_uIoc, integral_finsetSum s fun i hi => (h i hi).def',
+  simp only [intervalIntegral_eq_integral_uIoc, integral_finsetSum s fun i hi => (h i hi).def,
     Finset.smul_sum]
-
-@[deprecated (since := "2026-04-08")] alias integral_finset_sum := integral_finsetSum
 
 @[simp]
 nonrec theorem integral_neg : ∫ x in a..b, -f x ∂μ = -∫ x in a..b, f x ∂μ := by
@@ -863,7 +893,7 @@ open ContinuousLinearMap
 theorem _root_.ContinuousLinearMap.intervalIntegral_apply {a b : ℝ} {φ : ℝ → F →L[𝕜] E}
     (hφ : IntervalIntegrable φ μ a b) (v : F) :
     (∫ x in a..b, φ x ∂μ) v = ∫ x in a..b, φ x v ∂μ := by
-  simp_rw [intervalIntegral_eq_integral_uIoc, ← integral_apply hφ.def' v, smul_apply]
+  simp_rw [intervalIntegral_eq_integral_uIoc, ← integral_apply hφ.def v, smul_apply]
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
 
@@ -1066,7 +1096,6 @@ end Comp
 In this section we prove that `∫ x in a..b, f x ∂μ + ∫ x in b..c, f x ∂μ = ∫ x in a..c, f x ∂μ`
 as well as a few other identities trivially equivalent to this one. We also prove that
 `∫ x in a..b, f x ∂μ = ∫ x, f x ∂μ` provided that `support f ⊆ Ioc a b`.
-
 -/
 
 section OrderClosedTopology
@@ -1117,6 +1146,15 @@ theorem sum_integral_adjacent_intervals {a : ℕ → ℝ} {n : ℕ}
     ∑ k ∈ Finset.range n, ∫ x in a k..a <| k + 1, f x ∂μ = ∫ x in (a 0)..(a n), f x ∂μ := by
   rw [← Nat.Ico_zero_eq_range]
   exact sum_integral_adjacent_intervals_Ico zero_le fun k hk => hint k hk.2
+
+theorem sum_fin_integral_adjacent_intervals {n : ℕ} {a : Fin (n + 1) → ℝ}
+    (hint : ∀ k : Fin n, IntervalIntegrable f μ (a k.castSucc) (a k.succ)) :
+    ∑ k : Fin n,
+      ∫ x in a k.castSucc..a k.succ, f x ∂μ = ∫ x in (a 0)..(a <| Fin.last n), f x ∂μ := by
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ → ℝ, a = fun k : Fin (n + 1) ↦ b k :=
+    ⟨fun k ↦ a (.ofNat (n + 1) k), by simp⟩
+  simpa [Finset.sum_range] using
+    sum_integral_adjacent_intervals (f := f) (μ := μ) (a := b) (n := n) fun k hk ↦ hint ⟨k, hk⟩
 
 theorem integral_interval_sub_left (hab : IntervalIntegrable f μ a b)
     (hac : IntervalIntegrable f μ a c) :
@@ -1212,13 +1250,13 @@ theorem integral_Ici_sub_Ici' [NullSingletonClass μ] (hf : IntegrableOn f (Ici 
 theorem integral_Iic_add_Ioi (h_left : IntegrableOn f (Iic b) μ)
     (h_right : IntegrableOn f (Ioi b) μ) :
     (∫ x in Iic b, f x ∂μ) + (∫ x in Ioi b, f x ∂μ) = ∫ (x : ℝ), f x ∂μ := by
-  convert! (setIntegral_union (Iic_disjoint_Ioi <| Eq.le rfl) measurableSet_Ioi h_left h_right).symm
+  convert (setIntegral_union (Iic_disjoint_Ioi <| Eq.le rfl) measurableSet_Ioi h_left h_right).symm
   rw [Iic_union_Ioi, Measure.restrict_univ]
 
 theorem integral_Iio_add_Ici (h_left : IntegrableOn f (Iio b) μ)
     (h_right : IntegrableOn f (Ici b) μ) :
     (∫ x in Iio b, f x ∂μ) + (∫ x in Ici b, f x ∂μ) = ∫ (x : ℝ), f x ∂μ := by
-  convert! (setIntegral_union (Iio_disjoint_Ici <| Eq.le rfl) measurableSet_Ici h_left h_right).symm
+  convert (setIntegral_union (Iio_disjoint_Ici <| Eq.le rfl) measurableSet_Ici h_left h_right).symm
   rw [Iio_union_Ici, Measure.restrict_univ]
 
 /-- If `μ` is a finite measure then `∫ x in a..b, c ∂μ = (μ (Iic b) - μ (Iic a)) • c`. -/
@@ -1275,8 +1313,7 @@ nonrec theorem integral_indicator {a₁ a₂ a₃ : ℝ} (h : a₂ ∈ Icc a₁ 
   have : {x | x ≤ a₂} ∩ Ioc a₁ a₃ = Ioc a₁ a₂ := Iic_inter_Ioc_of_le h.2
   rw [integral_of_le h.1, integral_of_le (h.1.trans h.2), integral_indicator,
     Measure.restrict_restrict, this]
-  · exact measurableSet_Iic
-  all_goals apply measurableSet_Iic
+  all_goals exact measurableSet_Iic
 
 end OrderClosedTopology
 
@@ -1406,7 +1443,7 @@ theorem integral_mono_interval {c d} (hca : c ≤ a) (hab : a ≤ b) (hbd : b �
     (hf : 0 ≤ᵐ[μ.restrict (Ioc c d)] f) (hfi : IntervalIntegrable f μ c d) :
     (∫ x in a..b, f x ∂μ) ≤ ∫ x in c..d, f x ∂μ := by
   rw [integral_of_le hab, integral_of_le (hca.trans (hab.trans hbd))]
-  exact setIntegral_mono_set hfi.1 hf (Ioc_subset_Ioc hca hbd).eventuallyLE
+  exact setIntegral_mono_set hfi.1 hf (Ioc_subset_Ioc hca hbd).eventuallySubset
 
 theorem abs_integral_mono_interval {c d} (h : Ι a b ⊆ Ι c d) (hf : 0 ≤ᵐ[μ.restrict (Ι c d)] f)
     (hfi : IntervalIntegrable f μ c d) : |∫ x in a..b, f x ∂μ| ≤ |∫ x in c..d, f x ∂μ| :=
@@ -1414,7 +1451,7 @@ theorem abs_integral_mono_interval {c d} (h : Ι a b ⊆ Ι c d) (hf : 0 ≤ᵐ[
   calc
     |∫ x in a..b, f x ∂μ| = |∫ x in Ι a b, f x ∂μ| := abs_integral_eq_abs_integral_uIoc f
     _ = ∫ x in Ι a b, f x ∂μ := abs_of_nonneg (MeasureTheory.integral_nonneg_of_ae hf')
-    _ ≤ ∫ x in Ι c d, f x ∂μ := setIntegral_mono_set hfi.def' hf h.eventuallyLE
+    _ ≤ ∫ x in Ι c d, f x ∂μ := setIntegral_mono_set hfi.def hf h.eventuallySubset
     _ ≤ |∫ x in Ι c d, f x ∂μ| := le_abs_self _
     _ = |∫ x in c..d, f x ∂μ| := (abs_integral_eq_abs_integral_uIoc f).symm
 

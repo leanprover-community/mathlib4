@@ -7,34 +7,32 @@ module
 
 public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.Algebra.Lie.Subalgebra
 public import Mathlib.RingTheory.Nilpotent.Exp
-public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
 # Lie derivations
 
-This file defines *Lie derivations* and establishes some basic properties.
+This file defines _Lie derivations_ and establishes some basic properties.
 
 ## Main definitions
 
-- `LieDerivation`: A Lie derivation `D` from the Lie `R`-algebra `L` to the `L`-module `M` is an
+* `LieDerivation`: A Lie derivation `D` from the Lie `R`-algebra `L` to the `L`-module `M` is an
   `R`-linear map that satisfies the Leibniz rule `D [a, b] = [a, D b] - [b, D a]`.
-- `LieDerivation.inner`: The natural map from a Lie module to the derivations taking values in it.
+* `LieDerivation.inner`: The natural map from a Lie module to the derivations taking values in it.
 
 ## Main statements
 
-- `LieDerivation.eqOn_lieSpan`: two Lie derivations equal on a set are equal on its Lie span.
-- `LieDerivation.instLieAlgebra`: the set of Lie derivations from a Lie algebra to itself is a Lie
+* `LieDerivation.eqOn_lieSpan`: two Lie derivations equal on a set are equal on its Lie span.
+* `LieDerivation.instLieAlgebra`: the set of Lie derivations from a Lie algebra to itself is a Lie
   algebra.
 
 ## Implementation notes
 
-- Mathematically, a Lie derivation is just a derivation on a Lie algebra. However, the current
+* Mathematically, a Lie derivation is just a derivation on a Lie algebra. However, the current
   implementation of `RingTheory.Derivation` requires a commutative associative algebra, so is
   incompatible with the setting of Lie algebras. Initially, this file is a copy-pasted adaptation of
   the `RingTheory.Derivation.Basic.lean` file.
-- Since we don't have right actions of Lie algebras, the second term in the Leibniz rule is written
+* Since we don't have right actions of Lie algebras, the second term in the Leibniz rule is written
   as `- [b, D a]`. Within Lie algebras, skew symmetry restores the expected definition `[D a, b]`.
 -/
 
@@ -59,6 +57,7 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 variable (D : LieDerivation R L M) {D1 D2 : LieDerivation R L M} (a b : L)
 
+@[macro_inline]
 instance : FunLike (LieDerivation R L M) L M where
   coe D := D.toFun
   coe_injective D1 D2 h := by cases D1; cases D2; congr; exact DFunLike.coe_injective h
@@ -69,7 +68,7 @@ instance instLinearMapClass : LinearMapClass (LieDerivation R L M) R L M where
 
 theorem toFun_eq_coe : D.toFun = ⇑D := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (D : LieDerivation R L M) : L → M := D
 
 initialize_simps_projections LieDerivation (toFun → apply)
@@ -95,7 +94,7 @@ theorem ext (H : ∀ a, D1 a = D2 a) : D1 = D2 :=
   DFunLike.ext _ _ H
 
 theorem congr_fun (h : D1 = D2) (a : L) : D1 a = D2 a :=
-  DFunLike.congr_fun h a
+  congr($h a)
 
 @[simp]
 lemma apply_lie_eq_sub (D : LieDerivation R L M) (a b : L) :
@@ -107,7 +106,6 @@ lemma apply_lie_eq_add (D : LieDerivation R L L) (a b : L) :
     D ⁅a, b⁆ = ⁅a, D b⁆ + ⁅D a, b⁆ := by
   rw [LieDerivation.apply_lie_eq_sub, sub_eq_add_neg, lie_skew]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Two Lie derivations equal on a set are equal on its Lie span. -/
 theorem eqOn_lieSpan {s : Set L} (h : Set.EqOn D1 D2 s) :
     Set.EqOn D1 D2 (LieSubalgebra.lieSpan R L s) := by
@@ -154,7 +152,9 @@ instance instZero : Zero (LieDerivation R L M) where
     { toLinearMap := 0
       leibniz' := fun a b => by simp only [LinearMap.zero_apply, lie_zero, sub_self] }
 
-@[simp]
+instance : IsZeroApply (LieDerivation R L M) where
+
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-12-21")]
 theorem coe_zero : ⇑(0 : LieDerivation R L M) = 0 :=
   rfl
 
@@ -162,7 +162,8 @@ theorem coe_zero : ⇑(0 : LieDerivation R L M) = 0 :=
 theorem coe_zero_linearMap : ↑(0 : LieDerivation R L M) = (0 : L →ₗ[R] M) :=
   rfl
 
-theorem zero_apply (a : L) : (0 : LieDerivation R L M) a = 0 :=
+@[deprecated zero_apply +typeChanged (since := "2026-12-21")]
+protected theorem zero_apply (a : L) : (0 : LieDerivation R L M) a = 0 :=
   rfl
 
 instance : Inhabited (LieDerivation R L M) :=
@@ -174,7 +175,9 @@ instance instAdd : Add (LieDerivation R L M) where
       leibniz' := fun a b ↦ by
         simp only [LinearMap.add_apply, coeFn_coe, apply_lie_eq_sub, lie_add, add_sub_add_comm] }
 
-@[simp]
+instance : IsAddApply (LieDerivation R L M) where
+
+@[deprecated FunLike.coe_add +typeChanged (since := "2026-12-21")]
 theorem coe_add (D1 D2 : LieDerivation R L M) : ⇑(D1 + D2) = D1 + D2 :=
   rfl
 
@@ -182,7 +185,8 @@ theorem coe_add (D1 D2 : LieDerivation R L M) : ⇑(D1 + D2) = D1 + D2 :=
 theorem coe_add_linearMap (D1 D2 : LieDerivation R L M) : ↑(D1 + D2) = (D1 + D2 : L →ₗ[R] M) :=
   rfl
 
-theorem add_apply : (D1 + D2) a = D1 a + D2 a :=
+@[deprecated add_apply +typeChanged (since := "2026-12-21")]
+protected theorem add_apply : (D1 + D2) a = D1 a + D2 a :=
   rfl
 
 protected theorem map_neg : D (-a) = -D a :=
@@ -197,7 +201,9 @@ instance instNeg : Neg (LieDerivation R L M) :=
       simp only [LinearMap.neg_apply, coeFn_coe, apply_lie_eq_sub,
         neg_sub, lie_neg, sub_neg_eq_add, add_comm, ← sub_eq_add_neg] ⟩
 
-@[simp]
+instance : IsNegApply (LieDerivation R L M) where
+
+@[deprecated FunLike.coe_neg +typeChanged (since := "2026-12-21")]
 theorem coe_neg (D : LieDerivation R L M) : ⇑(-D) = -D :=
   rfl
 
@@ -205,7 +211,8 @@ theorem coe_neg (D : LieDerivation R L M) : ⇑(-D) = -D :=
 theorem coe_neg_linearMap (D : LieDerivation R L M) : ↑(-D) = (-D : L →ₗ[R] M) :=
   rfl
 
-theorem neg_apply : (-D) a = -D a :=
+@[deprecated neg_apply +typeChanged (since := "2026-12-21")]
+protected theorem neg_apply : (-D) a = -D a :=
   rfl
 
 instance instSub : Sub (LieDerivation R L M) :=
@@ -213,7 +220,9 @@ instance instSub : Sub (LieDerivation R L M) :=
     mk (D1 - D2 : L →ₗ[R] M) fun a b => by
       simp only [LinearMap.sub_apply, coeFn_coe, apply_lie_eq_sub, lie_sub, sub_sub_sub_comm]⟩
 
-@[simp]
+instance : IsSubApply (LieDerivation R L M) where
+
+@[deprecated FunLike.coe_sub +typeChanged (since := "2026-12-21")]
 theorem coe_sub (D1 D2 : LieDerivation R L M) : ⇑(D1 - D2) = D1 - D2 :=
   rfl
 
@@ -221,7 +230,8 @@ theorem coe_sub (D1 D2 : LieDerivation R L M) : ⇑(D1 - D2) = D1 - D2 :=
 theorem coe_sub_linearMap (D1 D2 : LieDerivation R L M) : ↑(D1 - D2) = (D1 - D2 : L →ₗ[R] M) :=
   rfl
 
-theorem sub_apply {D1 D2 : LieDerivation R L M} : (D1 - D2) a = D1 a - D2 a :=
+@[deprecated sub_apply +typeChanged (since := "2026-12-21")]
+protected theorem sub_apply {D1 D2 : LieDerivation R L M} : (D1 - D2) a = D1 a - D2 a :=
   rfl
 
 section Scalar
@@ -242,7 +252,9 @@ instance instSMul : SMul S (LieDerivation R L M) where
       leibniz' := fun a b => by simp only [LinearMap.smul_apply, coeFn_coe, apply_lie_eq_sub,
         smul_sub, SMulBracketCommClass.smul_bracket_comm] }
 
-@[simp]
+instance : IsSMulApply S (LieDerivation R L M) where
+
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-12-21")]
 theorem coe_smul (r : S) (D : LieDerivation R L M) : ⇑(r • D) = r • ⇑D :=
   rfl
 
@@ -250,7 +262,8 @@ theorem coe_smul (r : S) (D : LieDerivation R L M) : ⇑(r • D) = r • ⇑D :
 theorem coe_smul_linearMap (r : S) (D : LieDerivation R L M) : ↑(r • D) = r • (D : L →ₗ[R] M) :=
   rfl
 
-theorem smul_apply (r : S) (D : LieDerivation R L M) : (r • D) a = r • D a :=
+@[deprecated smul_apply +typeChanged (since := "2026-12-21")]
+protected theorem smul_apply (r : S) (D : LieDerivation R L M) : (r • D) a = r • D a :=
   rfl
 
 instance instSMulBase : SMulBracketCommClass R L M := ⟨fun s l a ↦ (lie_smul s l a).symm⟩
@@ -260,31 +273,32 @@ instance instSMulNat : SMulBracketCommClass ℕ L M := ⟨fun s l a => (lie_nsmu
 instance instSMulInt : SMulBracketCommClass ℤ L M := ⟨fun s l a => (lie_zsmul l a s).symm⟩
 
 instance instAddCommGroup : AddCommGroup (LieDerivation R L M) :=
-  coe_injective.addCommGroup _ coe_zero coe_add coe_neg coe_sub (fun _ _ => rfl) fun _ _ => rfl
+  fast_instance% FunLike.addCommGroup
 
 /-- `coe_fn` as an `AddMonoidHom`. -/
+@[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-12-21")]
 def coeFnAddMonoidHom : LieDerivation R L M →+ L → M where
   toFun := (↑)
   map_zero' := coe_zero
   map_add' := coe_add
 
-@[simp]
+@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-12-21")]
 lemma coeFnAddMonoidHom_apply (D : LieDerivation R L M) : coeFnAddMonoidHom D = D := rfl
 
 instance : DistribMulAction S (LieDerivation R L M) :=
-  Function.Injective.distribMulAction coeFnAddMonoidHom coe_injective coe_smul
+  fast_instance% FunLike.distribMulAction
 
 instance [SMul S T] [IsScalarTower S T M] : IsScalarTower S T (LieDerivation R L M) :=
-  ⟨fun _ _ _ => ext fun _ => smul_assoc _ _ _⟩
+  FunLike.isScalarTower
 
 instance [SMulCommClass S T M] : SMulCommClass S T (LieDerivation R L M) :=
-  ⟨fun _ _ _ => ext fun _ => smul_comm _ _ _⟩
+  FunLike.smulCommClass
 
 end Scalar
 
 instance instModule {S : Type*} [Semiring S] [Module S M] [SMulCommClass R S M]
     [SMulBracketCommClass S L M] : Module S (LieDerivation R L M) :=
-  Function.Injective.module S coeFnAddMonoidHom coe_injective coe_smul
+  fast_instance% FunLike.module
 
 end
 
@@ -296,7 +310,7 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 instance instBracket : Bracket (LieDerivation R L L) (LieDerivation R L L) where
   bracket D1 D2 := LieDerivation.mk ⁅(D1 : Module.End R L), (D2 : Module.End R L)⁆ (fun a b => by
     simp only [Ring.lie_def, apply_lie_eq_add, coeFn_coe,
-      LinearMap.sub_apply, Module.End.mul_apply, map_add, sub_lie, lie_sub, ← lie_skew b]
+      LinearMap.sub_apply, mul_apply_eq_comp, map_add, sub_lie, lie_sub, ← lie_skew b]
     abel)
 
 variable {D1 D2 : LieDerivation R L L}
@@ -318,7 +332,6 @@ instance : LieRing (LieDerivation R L L) where
   leibniz_lie d e f := by
     ext a; simp only [commutator_apply, add_apply, map_sub]; abel
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The set of Lie derivations from a Lie algebra `L` to itself is a Lie algebra. -/
 instance instLieAlgebra : LieAlgebra R (LieDerivation R L L) where
   lie_smul := fun r d e => by ext a; simp only [commutator_apply, map_smul, smul_sub, smul_apply]
@@ -335,7 +348,6 @@ variable (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The Lie algebra morphism from Lie derivations into linear endomorphisms. -/
 def toLinearMapLieHom : LieDerivation R L L →ₗ⁅R⁆ L →ₗ[R] L where
   toFun := toLinearMap
@@ -347,7 +359,6 @@ def toLinearMapLieHom : LieDerivation R L L →ₗ⁅R⁆ L →ₗ[R] L where
 lemma toLinearMapLieHom_injective : Function.Injective (toLinearMapLieHom R L) :=
   fun _ _ h ↦ ext fun a ↦ congrFun (congrArg DFunLike.coe h) a
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lie derivations over a Noetherian Lie algebra form a Noetherian module. -/
 instance instNoetherian [IsNoetherian R L] : IsNoetherian R (LieDerivation R L L) :=
   isNoetherian_of_linearEquiv (LinearEquiv.ofInjective _ (toLinearMapLieHom_injective R L)).symm
@@ -359,7 +370,6 @@ section Inner
 variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
     [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural map from a Lie module to the derivations taking values in it. -/
 @[simps!]
 def inner : M →ₗ[R] LieDerivation R L M where
@@ -383,7 +393,6 @@ instance instLieRingModule : LieRingModule L (LieDerivation R L M) where
     ⁅x, (D : L →ₗ[R] M)⁆ = ⁅x, D⁆ := by
   ext; simp
 
-set_option backward.isDefEq.respectTransparency false in
 instance instLieModule : LieModule R L (LieDerivation R L M) where
   smul_lie t x D := by ext; simp
   lie_smul t x D := by ext; simp
@@ -397,7 +406,7 @@ end Inner
 
 section ExpNilpotent
 
-variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L]
+variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [Module ℚ L]
   (D : LieDerivation R L L)
 
 /-- In characteristic zero, the exponential of a nilpotent derivation is a Lie algebra
@@ -413,10 +422,10 @@ noncomputable def exp (h : IsNilpotent D.toLinearMap) :
     invFun x := IsNilpotent.exp (- D.toLinearMap) x
     left_inv x := by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, ← LinearMap.comp_apply,
-        ← Module.End.mul_eq_comp, h.exp_neg_mul_exp_self, Module.End.one_apply]
+        ← Module.End.mul_eq_comp, h.exp_neg_mul_exp_self, one_apply_eq_self]
     right_inv x := by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, ← LinearMap.comp_apply,
-        ← Module.End.mul_eq_comp, h.exp_mul_exp_neg_self, Module.End.one_apply] }
+        ← Module.End.mul_eq_comp, h.exp_mul_exp_neg_self, one_apply_eq_self] }
 
 lemma exp_apply (h : IsNilpotent D.toLinearMap) :
     exp D h = IsNilpotent.exp D.toLinearMap :=
@@ -424,7 +433,7 @@ lemma exp_apply (h : IsNilpotent D.toLinearMap) :
 
 lemma exp_map_apply (h : IsNilpotent D.toLinearMap) (l : L) :
     exp D h l = IsNilpotent.exp D.toLinearMap l :=
-  DFunLike.congr_fun (exp_apply D h) l
+  congr($(exp_apply D h) l)
 
 end ExpNilpotent
 

@@ -3,10 +3,12 @@ Copyright (c) 2019 Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Floris van Doorn
 -/
-import Mathlib.Algebra.Order.Interval.Set.Group
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Order.Interval.Set.Disjoint
+module
+
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Order.Interval.Set.Disjoint
 
 /-!
 # Dissection of Cubes
@@ -19,6 +21,7 @@ We follow the proof described here:
 http://www.alaricstephen.com/main-featured/2017/9/28/cubing-a-cube-proof
 -/
 
+@[expose] public section
 
 open Real Set Function Fin
 
@@ -77,7 +80,7 @@ theorem toSet_subset {c c' : Cube n} : c.toSet ⊆ c'.toSet ↔ ∀ j, c.side j 
 
 theorem toSet_disjoint {c c' : Cube n} :
     Disjoint c.toSet c'.toSet ↔ ∃ j, Disjoint (c.side j) (c'.side j) := by
-  simp only [← univ_pi_side, disjoint_univ_pi]
+  simp [← univ_pi_side]
 
 theorem b_mem_toSet (c : Cube n) : c.b ∈ c.toSet := by simp [toSet]
 
@@ -190,10 +193,10 @@ theorem shiftUp_bottom_subset_bottoms (hc : (cs i).xm ≠ 1) :
       · apply (cs i).hw'
     · exact lt_of_le_of_ne (b_add_w_le_one h) hc
     intro j; exact side_subset h (hps j)
-  rw [← h.2, mem_iUnion] at this; rcases this with ⟨i', hi'⟩
+  rw [← h.iUnion_eq, mem_iUnion] at this; rcases this with ⟨i', hi'⟩
   rw [mem_iUnion]; use i'; refine ⟨?_, fun j => hi' j.succ⟩
   have : i ≠ i' := by rintro rfl; apply not_le_of_gt (hi' 0).2; rw [hp0]; rfl
-  have := h.1 this
+  have := h.PairwiseDisjoint this
   rw [onFun, comp_apply, comp_apply, toSet_disjoint, exists_fin_succ] at this
   rcases this with (h0 | ⟨j, hj⟩)
   · rw [hp0]; symm; apply eq_of_Ico_disjoint h0 (by simp [hw]) _
@@ -230,7 +233,7 @@ theorem valley_unitCube [Nontrivial ι] (h : Correct cs) : Valley cs unitCube :=
       rw [forall_iff_succ, h0]; constructor
       · norm_num [side, unitCube]
       · exact hv
-    rw [← h.2, mem_iUnion] at this; rcases this with ⟨i, hi⟩
+    rw [← h.iUnion_eq, mem_iUnion] at this; rcases this with ⟨i, hi⟩
     use i
     constructor
     · apply le_antisymm
@@ -275,7 +278,7 @@ theorem w_lt_w (hi : i ∈ bcubes cs c) : (cs i).w < c.w := by
 
 /-- There are at least two cubes in a valley -/
 theorem nontrivial_bcubes : (bcubes cs c).Nontrivial := by
-  rcases v.1 c.b_mem_bottom with ⟨_, ⟨i, rfl⟩, hi⟩
+  rcases v.1 c.b_mem_bottom with ⟨-, ⟨i, rfl⟩, hi⟩
   have h2i : i ∈ bcubes cs c :=
     ⟨hi.1.symm, v.2.1 i hi.1.symm ⟨tail c.b, hi.2, fun j => c.b_mem_side j.succ⟩⟩
   let j : Fin (n + 1) := ⟨2, h.three_le⟩
@@ -283,12 +286,12 @@ theorem nontrivial_bcubes : (bcubes cs c).Nontrivial := by
   let p : Fin (n + 1) → ℝ := fun j' => if j' = j then c.b j + (cs i).w else c.b j'
   have hp : p ∈ c.bottom := by
     constructor
-    · simp only [p, ite_eq_right hj]
+    · simp [p, ite_eq_right hj]
     intro j'; simp only [tail, side_tail]
     by_cases hj' : j'.succ = j
     · simp [p, ite_eq_left, side, hj', hw', w_lt_w h v h2i]
     · simp [p, ite_eq_right hj']
-  rcases v.1 hp with ⟨_, ⟨i', rfl⟩, hi'⟩
+  rcases v.1 hp with ⟨-, ⟨i', rfl⟩, hi'⟩
   have h2i' : i' ∈ bcubes cs c := ⟨hi'.1.symm, v.2.1 i' hi'.1.symm ⟨tail p, hi'.2, hp.2⟩⟩
   refine ⟨i, h2i, i', h2i', ?_⟩
   rintro rfl
@@ -328,11 +331,11 @@ theorem mi_strict_minimal (hii' : mi h v ≠ i) (hi : i ∈ bcubes cs c) :
 /-- The top of `mi` cannot be 1, since there is a larger cube in the valley -/
 theorem mi_xm_ne_one : (cs <| mi h v).xm ≠ 1 := by
   apply ne_of_lt; rcases (nontrivial_bcubes h v).exists_ne (mi h v) with ⟨i, hi, h2i⟩
-  · apply lt_of_lt_of_le _ h.b_add_w_le_one
-    · exact i
-    · exact 0
-    rw [xm, mi_mem_bcubes.1, hi.1, add_lt_add_iff_left]
-    exact mi_strict_minimal h2i.symm hi
+  apply lt_of_lt_of_le _ h.b_add_w_le_one
+  · exact i
+  · exact 0
+  rw [xm, mi_mem_bcubes.1, hi.1, add_lt_add_iff_left]
+  exact mi_strict_minimal h2i.symm hi
 
 /-- If `mi` lies on the boundary of the valley in dimension j, then this lemma expresses that all
   other cubes on the same boundary extend further from the boundary.
@@ -390,7 +393,7 @@ theorem mi_not_onBoundary (j : Fin n) : ¬OnBoundary (mi_mem_bcubes : mi h v ∈
     by_cases hj₂ : j₂ = j
     · simp [hj₂, hx]
     simp only [hj₂, ite_false]; apply tail_sub hi; apply b_mem_side
-  rcases v.1 hp with ⟨_, ⟨i', rfl⟩, hi'⟩
+  rcases v.1 hp with ⟨-, ⟨i', rfl⟩, hi'⟩
   have h2i' : i' ∈ bcubes cs c := ⟨hi'.1.symm, v.2.1 i' hi'.1.symm ⟨tail p, hi'.2, hp.2⟩⟩
   have i_i' : i ≠ i' := by rintro rfl; simpa [i, p, side_tail, h2x] using hi'.2 j
   have : Nonempty (↥((cs i').tail.side j' \ (cs i).tail.side j')) := by
@@ -405,7 +408,7 @@ theorem mi_not_onBoundary (j : Fin n) : ¬OnBoundary (mi_mem_bcubes : mi h v ∈
     intro j₂
     by_cases hj₂ : j₂ = j'; · simpa [hj₂] using! tail_sub h2i' _ hx'.1
     simp only [ite_false, hj₂]; apply tail_sub hi; apply b_mem_side
-  rcases v.1 hp' with ⟨_, ⟨i'', rfl⟩, hi''⟩
+  rcases v.1 hp' with ⟨-, ⟨i'', rfl⟩, hi''⟩
   have h2i'' : i'' ∈ bcubes cs c := ⟨hi''.1.symm, v.2.1 i'' hi''.1.symm ⟨tail p', hi''.2, hp'.2⟩⟩
   have i'_i'' : i' ≠ i'' := by
     rintro ⟨⟩
@@ -414,9 +417,9 @@ theorem mi_not_onBoundary (j : Fin n) : ¬OnBoundary (mi_mem_bcubes : mi h v ∈
       intro j₂; by_cases hj₂ : j₂ = j
       · simpa [p', side_tail, hj'.symm, hj₂] using hi''.2 j
       · simpa [p, hj₂] using! hi'.2 j₂
-    apply not_disjoint_iff.mpr ⟨(cs i).b, (cs i).b_mem_toSet, this⟩ (h.1 i_i')
+    apply not_disjoint_iff.mpr ⟨(cs i).b, (cs i).b_mem_toSet, this⟩ (h.PairwiseDisjoint i_i')
   have i_i'' : i ≠ i'' := by intro h; induction h; simpa [p', hx'.2] using hi''.2 j'
-  apply Not.elim _ (h.1 i'_i'')
+  apply Not.elim _ (h.PairwiseDisjoint i'_i'')
   simp_rw [onFun, comp, toSet_disjoint, not_exists, not_disjoint_iff, forall_iff_succ]
   refine ⟨⟨c.b 0, bottom_mem_side h2i', bottom_mem_side h2i''⟩, ?_⟩
   intro j₂
@@ -465,14 +468,14 @@ theorem valley_mi : Valley cs (cs (mi h v)).shiftUp := by
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h]; exact h ▸ h3w
         · simp only [ite_eq_right h]; exact hp2 j'
-      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; convert! h2w
+      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; exact h2w
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h, side_tail]; exact h ▸ hw
         · simp only [ite_eq_right h]; apply hi.2; apply h2p2
     rcases this with ⟨p3, h1p3, h2p3, h3p3⟩
     let p := @cons n (fun _ => ℝ) (c.b 0) p3
     have hp : p ∈ c.bottom := by refine ⟨rfl, ?_⟩; rwa [tail_cons]
-    rcases v.1 hp with ⟨_, ⟨i'', rfl⟩, hi''⟩
+    rcases v.1 hp with ⟨-, ⟨i'', rfl⟩, hi''⟩
     have h2i'' : i'' ∈ bcubes cs c := by
       use hi''.1.symm; apply v.2.1 i'' hi''.1.symm
       use tail p; constructor
@@ -488,7 +491,7 @@ theorem valley_mi : Valley cs (cs (mi h v)).shiftUp := by
       have : (cs i).b 0 = (cs i'').b 0 := by rw [hi.1, h2i''.1]
       simp [side, hw', xm, this, h3i'']
     apply not_disjoint_iff.mpr ⟨p', hp', h2p'⟩
-    apply h.1
+    apply h.PairwiseDisjoint
     rintro rfl
     apply (cs i).b_ne_xm
     rw [← hi', ← hi''.1, hi.1]
@@ -507,11 +510,11 @@ noncomputable def sequenceOfCubes : ℕ → { i : ι // Valley cs (cs i).shiftUp
     let v := valley_unitCube h
     ⟨mi h v, valley_mi⟩
   | k + 1 =>
-    let v := (sequenceOfCubes k).2
+    let v := (sequenceOfCubes k).property
     ⟨mi h v, valley_mi⟩
 
 def decreasingSequence (k : ℕ) : ℝ :=
-  (cs (sequenceOfCubes h k).1).w
+  (cs (sequenceOfCubes h k).val).w
 
 end
 
@@ -520,11 +523,11 @@ variable [Finite ι] [Nontrivial ι]
 include h in
 theorem strictAnti_sequenceOfCubes : StrictAnti <| decreasingSequence h :=
   strictAnti_nat_of_succ_lt fun k => by
-    let v := (sequenceOfCubes h k).2; dsimp only [decreasingSequence, sequenceOfCubes]
+    let v := (sequenceOfCubes h k).property; dsimp only [decreasingSequence, sequenceOfCubes]
     apply w_lt_w h v (mi_mem_bcubes : mi h v ∈ _)
 
 theorem injective_sequenceOfCubes : Injective (sequenceOfCubes h) :=
-  @Injective.of_comp _ _ _ (fun x : { _i : ι // _ } => (cs x.1).w) _
+  @Injective.of_comp _ _ _ (fun x : { _i : ι // _ } => (cs x.val).w) _
     (strictAnti_sequenceOfCubes h).injective
 
 /-- The infinite sequence of cubes contradicts the finiteness of the family. -/

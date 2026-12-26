@@ -6,13 +6,8 @@ Authors: Johannes Hölzl, Mario Carneiro, Mitchell Lee
 module
 
 public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.BigOperators.Pi
-public import Mathlib.Algebra.Group.Submonoid.Basic
-public import Mathlib.Algebra.Group.ULift
-public import Mathlib.Order.Filter.Pointwise
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.Algebra.Monoid.Defs
 
 /-!
 # Theory of topological monoids
@@ -102,13 +97,6 @@ theorem ContinuousMul.induced {α : Type*} {β : Type*} {F : Type*} [FunLike F �
   simp only [Function.comp_def, map_mul]
   fun_prop
 
-@[deprecated (since := "2026-02-20")] alias continuous_add_left := continuous_const_add
-@[deprecated (since := "2026-02-20")] alias continuous_add_right := continuous_add_const
-@[to_additive existing, deprecated (since := "2026-02-20")]
-alias continuous_mul_left := continuous_const_mul
-@[to_additive existing, deprecated (since := "2026-02-20")]
-alias continuous_mul_right := continuous_mul_const
-
 @[to_additive]
 theorem tendsto_mul {a b : M} : Tendsto (fun p : M × M => p.fst * p.snd) (𝓝 (a, b)) (𝓝 (a * b)) :=
   continuous_iff_continuousAt.mp ContinuousMul.continuous_mul (a, b)
@@ -181,7 +169,7 @@ protected theorem Inseparable.mul {a b c d : M} (hab : Inseparable a b) (hcd : I
 @[to_additive]
 protected theorem Specializes.pow {M : Type*} [Monoid M] [TopologicalSpace M] [ContinuousMul M]
     {a b : M} (h : a ⤳ b) (n : ℕ) : (a ^ n) ⤳ (b ^ n) :=
-  Nat.recOn n (by simp only [pow_zero, specializes_rfl]) fun _ ihn ↦ by
+  Nat.recOn n (by simp [specializes_rfl]) fun _ ihn ↦ by
     simpa only [pow_succ] using ihn.mul h
 
 @[to_additive]
@@ -387,7 +375,7 @@ end PointwiseLimits
 theorem Topology.IsInducing.continuousMul {M N F : Type*} [Mul M] [Mul N] [FunLike F M N]
     [MulHomClass F M N] [TopologicalSpace M] [TopologicalSpace N] [ContinuousMul N] (f : F)
     (hf : IsInducing f) : ContinuousMul M :=
-  ⟨(hf.continuousSMul hf.continuous (map_mul f _ _)).1⟩
+  ⟨(hf.continuousSMul hf.continuous (map_mul f _ _)).continuous_smul⟩
 
 @[to_additive]
 theorem continuousMul_induced {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
@@ -410,10 +398,10 @@ open MulOpposite in
 theorem Topology.IsInducing.separatelyContinuousMul {M N F : Type*} [Mul M] [Mul N] [FunLike F M N]
     [MulHomClass F M N] [TopologicalSpace M] [TopologicalSpace N] [SeparatelyContinuousMul N]
     (f : F) (hf : IsInducing f) : SeparatelyContinuousMul M where
-  continuous_const_mul := (hf.continuousConstSMul f (map_mul f _ _)).1 _
+  continuous_const_mul := (hf.continuousConstSMul f (map_mul f _ _)).continuous_const_smul _
   continuous_mul_const {m} :=
     have := ((opHomeomorph.isInducing.comp hf).comp (opHomeomorph.symm.isInducing)
-      |>.continuousConstSMul (fun x ↦ op (f (unop x))) (by simp)).1 (op m)
+      |>.continuousConstSMul (fun x ↦ op (f (unop x))) (by simp)).continuous_const_smul (op m)
     continuous_unop.comp <| this.comp continuous_op
 
 @[to_additive]
@@ -437,7 +425,7 @@ section MulZeroClass
 
 open Filter
 
-variable {α β : Type*}
+variable {X Y : Type*}
 variable [TopologicalSpace M] [MulZeroClass M] [ContinuousMul M]
 
 theorem exists_mem_nhds_zero_mul_subset
@@ -508,30 +496,30 @@ theorem tendsto_mul_nhds_zero_of_disjoint_cocompact {l : Filter (M × M)}
   simpa [inf_eq_right.mpr h'l] using tendsto_mul_coprod_nhds_zero_inf_of_disjoint_cocompact hl
 
 /-- Let `M` be a topological space with a continuous multiplication operation and a `0`.
-Let `f : α → M` and `g : α → M` be functions. If `f` tends to zero on a filter `l`
+Let `f : X → M` and `g : X → M` be functions. If `f` tends to zero on a filter `l`
 and the image of `l` under `g` is disjoint from the cocompact filter on `M`, then
-`fun x : α ↦ f x * g x` also tends to zero on `l`. -/
-theorem Tendsto.tendsto_mul_zero_of_disjoint_cocompact_right {f g : α → M} {l : Filter α}
+`fun x : X ↦ f x * g x` also tends to zero on `l`. -/
+theorem Tendsto.tendsto_mul_zero_of_disjoint_cocompact_right {f g : X → M} {l : Filter X}
     (hf : Tendsto f l (𝓝 0)) (hg : Disjoint (map g l) (cocompact M)) :
     Tendsto (fun x ↦ f x * g x) l (𝓝 0) :=
   tendsto_mul_nhds_zero_prod_of_disjoint_cocompact hg |>.comp (hf.prodMk tendsto_map)
 
 /-- Let `M` be a topological space with a continuous multiplication operation and a `0`.
-Let `f : α → M` and `g : α → M` be functions. If `g` tends to zero on a filter `l`
+Let `f : X → M` and `g : X → M` be functions. If `g` tends to zero on a filter `l`
 and the image of `l` under `f` is disjoint from the cocompact filter on `M`, then
-`fun x : α ↦ f x * g x` also tends to zero on `l`. -/
-theorem Tendsto.tendsto_mul_zero_of_disjoint_cocompact_left {f g : α → M} {l : Filter α}
+`fun x : X ↦ f x * g x` also tends to zero on `l`. -/
+theorem Tendsto.tendsto_mul_zero_of_disjoint_cocompact_left {f g : X → M} {l : Filter X}
     (hf : Disjoint (map f l) (cocompact M)) (hg : Tendsto g l (𝓝 0)) :
     Tendsto (fun x ↦ f x * g x) l (𝓝 0) :=
   tendsto_mul_prod_nhds_zero_of_disjoint_cocompact hf |>.comp (tendsto_map.prodMk hg)
 
-/-- If `f : α → M` and `g : β → M` are continuous and both tend to zero on the cocompact filter,
-then `fun i : α × β ↦ f i.1 * g i.2` also tends to zero on the cocompact filter. -/
-theorem tendsto_mul_cocompact_nhds_zero [TopologicalSpace α] [TopologicalSpace β]
-    {f : α → M} {g : β → M} (f_cont : Continuous f) (g_cont : Continuous g)
-    (hf : Tendsto f (cocompact α) (𝓝 0)) (hg : Tendsto g (cocompact β) (𝓝 0)) :
-    Tendsto (fun i : α × β ↦ f i.1 * g i.2) (cocompact (α × β)) (𝓝 0) := by
-  set l : Filter (M × M) := map (Prod.map f g) (cocompact (α × β)) with l_def
+/-- If `f : X → M` and `g : Y → M` are continuous and both tend to zero on the cocompact filter,
+then `fun i : X × Y ↦ f i.1 * g i.2` also tends to zero on the cocompact filter. -/
+theorem tendsto_mul_cocompact_nhds_zero [TopologicalSpace X] [TopologicalSpace Y]
+    {f : X → M} {g : Y → M} (f_cont : Continuous f) (g_cont : Continuous g)
+    (hf : Tendsto f (cocompact X) (𝓝 0)) (hg : Tendsto g (cocompact Y) (𝓝 0)) :
+    Tendsto (fun i : X × Y ↦ f i.1 * g i.2) (cocompact (X × Y)) (𝓝 0) := by
+  set l : Filter (M × M) := map (Prod.map f g) (cocompact (X × Y)) with l_def
   set K : Set (M × M) := (insert 0 (range f)) ×ˢ (insert 0 (range g))
   have K_compact : IsCompact K := .prod (hf.isCompact_insert_range_of_cocompact f_cont)
     (hg.isCompact_insert_range_of_cocompact g_cont)
@@ -545,15 +533,15 @@ theorem tendsto_mul_cocompact_nhds_zero [TopologicalSpace α] [TopologicalSpace 
     exact hf.prodMap_coprod hg
   exact tendsto_mul_nhds_zero_of_disjoint_cocompact l_compact l_le_coprod |>.comp tendsto_map
 
-/-- If `f : α → M` and `g : β → M` both tend to zero on the cofinite filter, then so does
-`fun i : α × β ↦ f i.1 * g i.2`. -/
-theorem tendsto_mul_cofinite_nhds_zero {f : α → M} {g : β → M}
+/-- If `f : X → M` and `g : Y → M` both tend to zero on the cofinite filter, then so does
+`fun i : X × Y ↦ f i.1 * g i.2`. -/
+theorem tendsto_mul_cofinite_nhds_zero {f : X → M} {g : Y → M}
     (hf : Tendsto f cofinite (𝓝 0)) (hg : Tendsto g cofinite (𝓝 0)) :
-    Tendsto (fun i : α × β ↦ f i.1 * g i.2) cofinite (𝓝 0) := by
-  let : TopologicalSpace α := ⊥
-  have : DiscreteTopology α := discreteTopology_bot α
-  let : TopologicalSpace β := ⊥
-  have : DiscreteTopology β := discreteTopology_bot β
+    Tendsto (fun i : X × Y ↦ f i.1 * g i.2) cofinite (𝓝 0) := by
+  let : TopologicalSpace X := ⊥
+  have : DiscreteTopology X := discreteTopology_bot X
+  let : TopologicalSpace Y := ⊥
+  have : DiscreteTopology Y := discreteTopology_bot Y
   rw [← cocompact_eq_cofinite] at *
   exact tendsto_mul_cocompact_nhds_zero
     continuous_of_discreteTopology continuous_of_discreteTopology hf hg
@@ -634,6 +622,15 @@ def Subsemigroup.topologicalClosure (s : Subsemigroup M) : Subsemigroup M where
 theorem Subsemigroup.coe_topologicalClosure (s : Subsemigroup M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
 
+/-- A subsemigroup of a topological semigroup is dense if and only if its topological closure is the
+entire semigroup. -/
+@[to_additive /-- An additive subsemigroup of a topological semigroup is dense if and only if its
+topological closure is the entire semigroup. -/]
+theorem Subsemigroup.dense_iff_topologicalClosure_eq_top {s : Subsemigroup M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
+
 @[to_additive]
 theorem Subsemigroup.le_topologicalClosure (s : Subsemigroup M) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -652,23 +649,31 @@ theorem Subsemigroup.topologicalClosure_mono {s t : Subsemigroup M} (h : s ≤ t
   _root_.closure_mono h
 
 /-- If a subsemigroup of a topological semigroup is commutative, then so is its topological
+closure. -/
+@[to_additive
+/-- If a subsemigroup of an additive topological semigroup is commutative, then so is its
+topological closure. -/]
+instance Subsemigroup.isMulCommutative_topologicalClosure [T2Space M] (s : Subsemigroup M)
+    [IsMulCommutative s] : IsMulCommutative s.topologicalClosure := by
+  refine .of_setLike_mul_comm fun _ h₁ _ h₂ ↦ ?_
+  refine eqOn_closure₂' (fun _ ha _ hb ↦ setLike_mul_comm ha hb) ?_ ?_ ?_ ?_ _ h₁ _ h₂
+  all_goals fun_prop
+
+open scoped IsMulCommutative in
+/-- If a subsemigroup of a topological semigroup is commutative, then so is its topological
 closure.
 
-See note [reducible non-instances] -/
-@[to_additive /-- If a submonoid of an additive topological monoid is commutative, then so is its
+See {library_note}`reducible non-instances` -/
+@[to_additive (attr := deprecated Subsemigroup.isMulCommutative_topologicalClosure
+  +typeChanged (since := "2026-07-29"))
+/-- If a subsemigroup of an additive topological semigroup is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/]
+See {library_note}`reducible non-instances` -/]
 abbrev Subsemigroup.commSemigroupTopologicalClosure [T2Space M] (s : Subsemigroup M)
     (hs : ∀ x y : s, x * y = y * x) : CommSemigroup s.topologicalClosure :=
-  { MulMemClass.toSemigroup s.topologicalClosure with
-    mul_comm :=
-      have : ∀ x ∈ s, ∀ y ∈ s, x * y = y * x := fun x hx y hy =>
-        congr_arg Subtype.val (hs ⟨x, hx⟩ ⟨y, hy⟩)
-      fun ⟨x, hx⟩ ⟨y, hy⟩ =>
-      Subtype.ext <| by
-        refine eqOn_closure₂' this ?_ ?_ ?_ ?_ x hx y hy
-        all_goals fun_prop }
+  haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 @[to_additive]
 theorem IsCompact.mul [TopologicalSpace N] [Mul N] [ContinuousMul N] {s t : Set N}
@@ -710,6 +715,15 @@ def Submonoid.topologicalClosure (s : Submonoid M) : Submonoid M where
 theorem Submonoid.coe_topologicalClosure (s : Submonoid M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
 
+/-- A submonoid of a topological monoid is dense if and only if its topological closure is the
+entire monoid. -/
+@[to_additive /-- An additive submonoid of a topological monoid is dense if and only if its
+topological closure is the entire monoid. -/]
+theorem Submonoid.dense_iff_topologicalClosure_eq_top {s : Submonoid M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
+
 @[to_additive]
 theorem Submonoid.le_topologicalClosure (s : Submonoid M) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -729,19 +743,30 @@ theorem Submonoid.topologicalClosure_mono {s t : Submonoid M} (h : s ≤ t) :
 
 /-- If a submonoid of a topological monoid is commutative, then so is its topological closure. -/
 @[to_additive /-- If a submonoid of an additive topological monoid is commutative, then so is its
+topological closure. -/]
+instance Submonoid.isMulCommutative_topologicalClosure [T2Space M] (s : Submonoid M)
+    [IsMulCommutative s] : IsMulCommutative s.topologicalClosure :=
+  s.toSubsemigroup.isMulCommutative_topologicalClosure
+
+open scoped IsMulCommutative in
+/-- If a submonoid of a topological monoid is commutative, then so is its topological closure. -/
+@[to_additive (attr := deprecated Submonoid.isMulCommutative_topologicalClosure
+  +typeChanged (since := "2026-07-29"))
+/-- If a submonoid of an additive topological monoid is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/]
+See {library_note}`reducible non-instances`. -/]
 abbrev Submonoid.commMonoidTopologicalClosure [T2Space M] (s : Submonoid M)
     (hs : ∀ x y : s, x * y = y * x) : CommMonoid s.topologicalClosure :=
-  { s.topologicalClosure.toMonoid, s.toSubsemigroup.commSemigroupTopologicalClosure hs with }
+  haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
+  inferInstance
 
 /-- Left-multiplication by a left-invertible element of a topological monoid is proper, i.e.,
 inverse images of compact sets are compact. -/
 theorem Filter.tendsto_cocompact_mul_left {a b : M} (ha : b * a = 1) :
     Filter.Tendsto (fun x : M => a * x) (Filter.cocompact M) (Filter.cocompact M) := by
   refine Filter.Tendsto.of_tendsto_comp ?_ (Filter.comap_cocompact_le (continuous_const_mul b))
-  convert! Filter.tendsto_id
+  convert Filter.tendsto_id
   ext x
   simp [← mul_assoc, ha]
 
@@ -850,18 +875,26 @@ theorem ContinuousAt.pow {f : X → M} {x : X} (hf : ContinuousAt f x) (n : ℕ)
 theorem ContinuousOn.pow {f : X → M} {s : Set X} (hf : ContinuousOn f s) (n : ℕ) :
     ContinuousOn (f ^ n) s := fun x hx => (hf x hx).pow n
 
-/-- If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
+@[to_additive]
+theorem IsScalarTower.continuousConstSMul (R S M : Type*) [Monoid S] [MulAction S M] [SMul R M]
+    [SMul R S] [IsScalarTower R S M] [TopologicalSpace M] [ContinuousConstSMul S M] :
+    ContinuousConstSMul R M where
+  continuous_const_smul q := by
+    simp +singlePass only [← smul_one_smul S]
+    fun_prop
+
+/--
+If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
 multiplication by constants.
 
-Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available. -/
+Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available.
+-/
 @[to_additive /-- If `R` acts on `A` via `A`, then continuous addition implies
 continuous affine addition by constants. -/]
-instance (priority := 100) IsScalarTower.continuousConstSMul {R A : Type*} [Monoid A] [SMul R A]
+instance (priority := 100) IsScalarTower.continuousConstSMul' {R A : Type*} [Monoid A] [SMul R A]
     [IsScalarTower R A A] [TopologicalSpace A] [SeparatelyContinuousMul A] :
-    ContinuousConstSMul R A where
-  continuous_const_smul q := by
-    simp +singlePass only [← smul_one_mul q (_ : A)]
-    fun_prop
+    ContinuousConstSMul R A :=
+  IsScalarTower.continuousConstSMul R A A
 
 /-- If the action of `R` on `A` commutes with left-multiplication, then continuous multiplication
 implies continuous scalar multiplication by constants.
@@ -929,11 +962,6 @@ theorem tendsto_finsetProd {f : ι → α → M} {x : Filter α} {a : ι → M} 
       Tendsto (fun b => ∏ c ∈ s, f c b) x (𝓝 (∏ c ∈ s, a c)) :=
   tendsto_multiset_prod _
 
-@[deprecated (since := "2026-04-08")] alias tendsto_finset_sum := tendsto_finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias tendsto_finset_prod := tendsto_finsetProd
-
 @[to_additive (attr := continuity, fun_prop)]
 theorem continuous_multiset_prod {f : ι → X → M} (s : Multiset ι) :
     (∀ i ∈ s, Continuous (f i)) → Continuous fun a => (s.map fun i => f i a).prod := by
@@ -951,27 +979,17 @@ theorem continuous_finsetProd {f : ι → X → M} (s : Finset ι) :
     (∀ i ∈ s, Continuous (f i)) → Continuous fun a => ∏ i ∈ s, f i a :=
   continuous_multiset_prod _
 
-@[deprecated (since := "2026-04-08")] alias continuous_finset_sum := continuous_finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias continuous_finset_prod := continuous_finsetProd
-
 @[to_additive]
 theorem continuousOn_finsetProd {f : ι → X → M} (s : Finset ι) {t : Set X} :
     (∀ i ∈ s, ContinuousOn (f i) t) → ContinuousOn (fun a => ∏ i ∈ s, f i a) t :=
   continuousOn_multiset_prod _
-
-@[deprecated (since := "2026-04-08")] alias continuousOn_finset_sum := continuousOn_finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias continuousOn_finset_prod := continuousOn_finsetProd
 
 @[to_additive]
 theorem eventuallyEq_prod {X M : Type*} [CommMonoid M] {s : Finset ι} {l : Filter X}
     {f g : ι → X → M} (hs : ∀ i ∈ s, f i =ᶠ[l] g i) : ∏ i ∈ s, f i =ᶠ[l] ∏ i ∈ s, g i := by
   replace hs : ∀ᶠ x in l, ∀ i ∈ s, f i x = g i x := by rwa [eventually_all_finset]
   filter_upwards [hs] with x hx
-  simp only [Finset.prod_apply, Finset.prod_congr rfl hx]
+  simp [Finset.prod_congr rfl hx]
 
 open Function
 
@@ -1004,7 +1022,7 @@ theorem continuous_finprod_cond {f : ι → X → M} {p : ι → Prop} (hc : ∀
     (hf : LocallyFinite fun i => mulSupport (f i)) :
     Continuous fun x => ∏ᶠ (i) (_ : p i), f i x := by
   simp only [← finprod_subtype_eq_finprod_cond]
-  exact continuous_finprod (fun i => hc i i.2) (hf.comp_injective Subtype.coe_injective)
+  exact continuous_finprod (fun i => hc i i.property) (hf.comp_injective Subtype.coe_injective)
 
 end
 

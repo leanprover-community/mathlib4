@@ -22,19 +22,15 @@ section Finset
 
 variable [Encodable α]
 
-set_option backward.privateInPublic true in
 private def enle : α → α → Prop :=
   encode ⁻¹'o (· ≤ ·)
 deriving DecidableRel
 
-set_option backward.privateInPublic true in
 private local instance enle.isLinearOrder : IsLinearOrder α enle :=
   (RelEmbedding.preimage ⟨encode, encode_injective⟩ (· ≤ ·)).isLinearOrder
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- Explicit encoding function for `Multiset α` -/
-def encodeMultiset (s : Multiset α) : ℕ :=
+@[no_expose] def encodeMultiset (s : Multiset α) : ℕ :=
   encode (s.sort enle)
 
 /-- Explicit decoding function for `Multiset α` -/
@@ -85,7 +81,7 @@ theorem isChain_cons_raise (l n) : List.IsChain (· ≤ ·) (n :: raise l n) :=
 /-- `raise l n` is a non-decreasing sequence. -/
 theorem raise_sorted (l n) : List.SortedLE (raise l n) := (isChain_raise _ _).sortedLE
 
-/-- If `α` is denumerable, then so is `Multiset α`. Warning: this is *not* the same encoding as used
+/-- If `α` is denumerable, then so is `Multiset α`. Warning: this is _not_ the same encoding as used
 in `Multiset.encodable`. -/
 instance multiset : Denumerable (Multiset α) :=
   mk'

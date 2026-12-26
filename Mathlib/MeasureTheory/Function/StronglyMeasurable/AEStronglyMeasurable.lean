@@ -5,7 +5,9 @@ Authors: Rémy Degenne, Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
 /-!
 # Strongly measurable and finitely strongly measurable functions
@@ -19,10 +21,10 @@ Almost everywhere strongly measurable functions form the largest class of functi
 integrated using the Bochner integral.
 
 ## Main definitions
+
 * `AEStronglyMeasurable f μ`: `f` is almost everywhere equal to a `StronglyMeasurable` function.
 * `AEFinStronglyMeasurable f μ`: `f` is almost everywhere equal to a `FinStronglyMeasurable`
   function.
-
 * `AEFinStronglyMeasurable.sigmaFiniteSet`: a measurable set `t` such that
   `f =ᵐ[μ.restrict tᶜ] 0` and `μ.restrict t` is sigma-finite.
 
@@ -36,9 +38,8 @@ measurable functions, as a basis for the Bochner integral.
 
 ## References
 
-* [Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
-  Springer, 2016.][Hytonen_VanNeerven_Veraar_Wies_2016]
-
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 @[expose] public section
@@ -47,7 +48,7 @@ open MeasureTheory Filter TopologicalSpace Function Set MeasureTheory.Measure
 
 open ENNReal Topology MeasureTheory NNReal
 
-variable {α β γ ι : Type*} [Countable ι]
+variable {α β X ι : Type*} [Countable ι]
 
 namespace MeasureTheory
 
@@ -57,11 +58,13 @@ section Definitions
 
 variable [TopologicalSpace β]
 
-/-- A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
+/--
+A function is `AEStronglyMeasurable` with respect to a measure `μ` if it is almost everywhere
 equal to the limit of a sequence of simple functions.
 
 One can specify the sigma-algebra according to which simple functions are taken using the
-`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope. -/
+`AEStronglyMeasurable[m]` notation in the `MeasureTheory` scope.
+-/
 @[fun_prop]
 def AEStronglyMeasurable [m : MeasurableSpace α] {m₀ : MeasurableSpace α} (f : α → β)
     (μ : Measure[m₀] α := by volume_tac) : Prop :=
@@ -86,7 +89,7 @@ end Definitions
 
 namespace FinStronglyMeasurable
 
-variable {m0 : MeasurableSpace α} {μ : Measure α} {f g : α → β}
+variable {m0 : MeasurableSpace α} {μ : Measure α} {f : α → β}
 
 theorem aefinStronglyMeasurable [Zero β] [TopologicalSpace β] (hf : FinStronglyMeasurable f μ) :
     AEFinStronglyMeasurable f μ :=
@@ -101,7 +104,7 @@ theorem aefinStronglyMeasurable_zero {α β} {_ : MeasurableSpace α} (μ : Meas
 /-! ## Almost everywhere strongly measurable functions -/
 
 section AEStronglyMeasurable
-variable [TopologicalSpace β] [TopologicalSpace γ] {m m₀ : MeasurableSpace α} {μ ν : Measure[m₀] α}
+variable [TopologicalSpace β] [TopologicalSpace X] {m m₀ : MeasurableSpace α} {μ ν : Measure[m₀] α}
   {f g : α → β}
 
 @[fun_prop]
@@ -148,7 +151,7 @@ lemma aestronglyMeasurable_id_of_isSeparable [TopologicalSpace α]
     Filter.mem_of_superset h2 (fun x hx ↦ by simp [subset_closure hx])⟩
   have h : StronglyMeasurable ((↑) : closure s → α) := by
     have := h1.closure.secondCountableTopology
-    exact continuous_subtype_val.stronglyMeasurable
+    exact continuous_subtypeVal.stronglyMeasurable
   have : (closure s).piecewise id (fun _ ↦ a) =
       ((↑) : closure s → α).extend ((↑) : closure s → α) (fun _ ↦ a) := by
     ext x
@@ -156,7 +159,7 @@ lemma aestronglyMeasurable_id_of_isSeparable [TopologicalSpace α]
     · simp [Function.extend_val_apply, hx]
     · simp [hx]
   rw [this]
-  exact (MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet).stronglyMeasurable_extend
+  exact (MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet).stronglyMeasurable_extend
     h stronglyMeasurable_const
 
 namespace AEStronglyMeasurable
@@ -229,7 +232,7 @@ theorem ae_mem_imp_eq_mk {s} (h : AEStronglyMeasurable[m] f (μ.restrict s)) :
 /-- The composition of a continuous function and an ae strongly measurable function is ae strongly
 measurable. -/
 @[fun_prop]
-theorem _root_.Continuous.comp_aestronglyMeasurable {g : β → γ} {f : α → β} (hg : Continuous g)
+theorem _root_.Continuous.comp_aestronglyMeasurable {g : β → X} {f : α → β} (hg : Continuous g)
     (hf : AEStronglyMeasurable[m] f μ) : AEStronglyMeasurable[m] (fun x => g (f x)) μ :=
   ⟨_, hg.comp_stronglyMeasurable hf.stronglyMeasurable_mk, EventuallyEq.fun_comp hf.ae_eq_mk g⟩
 
@@ -241,18 +244,23 @@ theorem _root_.Continuous.aestronglyMeasurable [TopologicalSpace α] [OpensMeasu
     AEStronglyMeasurable f μ :=
   hf.stronglyMeasurable.aestronglyMeasurable
 
+protected theorem eval {δ : Type*} {π : δ → Type*} [∀ i, TopologicalSpace (π i)]
+    {i : δ} {f : α → ∀ i, π i} (hf : AEStronglyMeasurable[m] f μ) :
+    AEStronglyMeasurable[m] (fun x ↦ f x i) μ :=
+  (continuous_apply i).comp_aestronglyMeasurable hf
+
 @[fun_prop]
-protected theorem fst {f : α → β × γ} (hf : AEStronglyMeasurable[m] f μ) :
+protected theorem fst {f : α → β × X} (hf : AEStronglyMeasurable[m] f μ) :
     AEStronglyMeasurable[m] (fun x ↦ (f x).1) μ :=
   continuous_fst.comp_aestronglyMeasurable hf
 
 @[fun_prop]
-protected theorem snd {f : α → β × γ} (hf : AEStronglyMeasurable[m] f μ) :
+protected theorem snd {f : α → β × X} (hf : AEStronglyMeasurable[m] f μ) :
     AEStronglyMeasurable[m] (fun x ↦ (f x).2) μ :=
   continuous_snd.comp_aestronglyMeasurable hf
 
 @[fun_prop]
-protected theorem prodMk {f : α → β} {g : α → γ} (hf : AEStronglyMeasurable[m] f μ)
+protected theorem prodMk {f : α → β} {g : α → X} (hf : AEStronglyMeasurable[m] f μ)
     (hg : AEStronglyMeasurable[m] g μ) : AEStronglyMeasurable[m] (fun x => (f x, g x)) μ :=
   ⟨fun x => (hf.mk f x, hg.mk g x), hf.stronglyMeasurable_mk.prodMk hg.stronglyMeasurable_mk,
     hf.ae_eq_mk.prodMk hg.ae_eq_mk⟩
@@ -261,7 +269,7 @@ protected theorem prodMk {f : α → β} {g : α → γ} (hf : AEStronglyMeasura
 functions is ae strongly measurable. -/
 theorem _root_.Continuous.comp_aestronglyMeasurable₂
     {β' : Type*} [TopologicalSpace β']
-    {g : β → β' → γ} {f : α → β} {f' : α → β'} (hg : Continuous g.uncurry)
+    {g : β → β' → X} {f : α → β} {f' : α → β'} (hg : Continuous g.uncurry)
     (hf : AEStronglyMeasurable[m] f μ) (h'f : AEStronglyMeasurable[m] f' μ) :
     AEStronglyMeasurable[m] (fun x => g (f x) (f' x)) μ :=
   hg.comp_aestronglyMeasurable (hf.prodMk h'f)
@@ -316,10 +324,21 @@ protected theorem inv [Inv β] [ContinuousInv β] (hf : AEStronglyMeasurable[m] 
     AEStronglyMeasurable[m] f⁻¹ μ :=
   ⟨(hf.mk f)⁻¹, hf.stronglyMeasurable_mk.inv, hf.ae_eq_mk.inv⟩
 
+@[to_fun (attr := to_additive)]
+theorem _root_.MeasureTheory.aestronglyMeasurable_inv_iff [InvolutiveInv β] [ContinuousInv β] :
+    AEStronglyMeasurable[m] f⁻¹ μ ↔ AEStronglyMeasurable[m] f μ :=
+  ⟨fun h ↦ by simpa using h.inv, fun h ↦ h.inv⟩
+
 @[to_fun (attr := fun_prop)]
 theorem inv₀ [GroupWithZero β] [ContinuousInv₀ β] [MetrizableSpace β]
     (hf : AEStronglyMeasurable[m] f μ) : AEStronglyMeasurable[m] f⁻¹ μ :=
   ⟨(hf.mk f)⁻¹, hf.stronglyMeasurable_mk.inv₀, hf.ae_eq_mk.inv⟩
+
+@[to_fun]
+theorem _root_.MeasureTheory.aestronglyMeasurable_inv_iff₀
+    [GroupWithZero β] [ContinuousInv₀ β] [MetrizableSpace β] :
+    AEStronglyMeasurable[m] f⁻¹ μ ↔ AEStronglyMeasurable[m] f μ :=
+  ⟨fun h ↦ by simpa using h.inv₀, fun h ↦ h.inv₀⟩
 
 @[to_fun (attr := to_additive (attr := fun_prop))]
 protected theorem div [Group β] [IsTopologicalGroup β] (hf : AEStronglyMeasurable[m] f μ)
@@ -381,6 +400,11 @@ protected theorem star {R : Type*} [TopologicalSpace R] [Star R] [ContinuousStar
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurable (star f) μ :=
   ⟨star (hf.mk f), hf.stronglyMeasurable_mk.star, hf.ae_eq_mk.star⟩
 
+@[simp] protected theorem star_iff
+    {R : Type*} [TopologicalSpace R] [InvolutiveStar R] [ContinuousStar R] {f : α → R} :
+    AEStronglyMeasurable (star f) μ ↔ AEStronglyMeasurable f μ :=
+  ⟨fun h ↦ by simpa using h.star, fun h ↦ h.star⟩
+
 end Star
 
 section Order
@@ -414,7 +438,6 @@ end Order
 /-!
 ### Big operators: `∏` and `∑`
 -/
-
 
 section Monoid
 
@@ -481,9 +504,9 @@ theorem _root_.AEMeasurable.aestronglyMeasurable [PseudoMetrizableSpace β] [Ope
   ⟨hf.mk f, hf.measurable_mk.stronglyMeasurable, hf.ae_eq_mk⟩
 
 @[fun_prop]
-theorem _root_.aestronglyMeasurable_id {α : Type*} [TopologicalSpace α] [PseudoMetrizableSpace α]
-    {_ : MeasurableSpace α} [OpensMeasurableSpace α] [SecondCountableTopology α] {μ : Measure α} :
-    AEStronglyMeasurable (id : α → α) μ :=
+theorem _root_.aestronglyMeasurable_id {X : Type*} [TopologicalSpace X] [PseudoMetrizableSpace X]
+    {_ : MeasurableSpace X} [OpensMeasurableSpace X] [SecondCountableTopology X] {μ : Measure X} :
+    AEStronglyMeasurable (id : X → X) μ :=
   aemeasurable_id.aestronglyMeasurable
 
 /-- In a space with second countable topology, strongly measurable and measurable are equivalent. -/
@@ -494,39 +517,43 @@ theorem _root_.aestronglyMeasurable_iff_aemeasurable [PseudoMetrizableSpace β] 
 end SecondCountableAEStronglyMeasurable
 
 @[fun_prop]
-protected theorem dist {β : Type*} [PseudoMetricSpace β] {f g : α → β}
+protected theorem dist {X : Type*} [PseudoMetricSpace X] {f g : α → X}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     AEStronglyMeasurable (fun x => dist (f x) (g x)) μ :=
   continuous_dist.comp_aestronglyMeasurable (hf.prodMk hg)
 
 @[fun_prop]
-protected theorem norm {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
+protected theorem norm {E : Type*} [SeminormedAddCommGroup E] {f : α → E}
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurable (fun x => ‖f x‖) μ :=
   continuous_norm.comp_aestronglyMeasurable hf
 
 @[fun_prop]
-protected theorem nnnorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β}
+protected theorem nnNorm {E : Type*} [SeminormedAddCommGroup E] {f : α → E}
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurable (fun x => ‖f x‖₊) μ :=
-  continuous_nnnorm.comp_aestronglyMeasurable hf
+  continuous_nnNorm.comp_aestronglyMeasurable hf
 
-/-- The `enorm` of a strongly a.e. measurable function is a.e. measurable.
+@[deprecated (since := "2026-10-31")] protected alias nnnorm := AEStronglyMeasurable.nnNorm
 
-Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnnorm`, this lemma proves
-a.e. measurability, **not** a.e. strong measurability. This is an intentional decision:
+/-- The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
+
+Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnNorm`, this lemma proves
+a.e. measurability, *not* a.e. strong measurability. This is an intentional decision:
 for functions taking values in `ℝ≥0∞`, a.e. measurability is much more useful than
 a.e. strong measurability. -/
 @[fun_prop]
-protected theorem enorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
+protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEMeasurable (‖f ·‖ₑ) μ :=
-  (continuous_enorm.comp_aestronglyMeasurable hf).aemeasurable
+  (continuous_eNorm.comp_aestronglyMeasurable hf).aemeasurable
+
+@[deprecated (since := "2026-11-06")] protected alias enorm := AEStronglyMeasurable.eNorm
 
 /-- Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
 
-Note that this lemma proves a.e. measurability, **not** a.e. strong measurability.
+Note that this lemma proves a.e. measurability, *not* a.e. strong measurability.
 This is an intentional decision: for functions taking values in ℝ≥0∞,
 a.e. measurability is much more useful than a.e. strong measurability. -/
 @[fun_prop]
-protected theorem edist {β : Type*} [PseudoMetricSpace β] {f g : α → β}
+protected theorem edist {X : Type*} [PseudoEMetricSpace X] {f g : α → X}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     AEMeasurable (fun a => edist (f a) (g a)) μ :=
   (continuous_edist.comp_aestronglyMeasurable (hf.prodMk hg)).aemeasurable
@@ -538,15 +565,15 @@ protected theorem real_toNNReal {f : α → ℝ} (hf : AEStronglyMeasurable f μ
 
 theorem _root_.aestronglyMeasurable_indicator_iff [Zero β] {s : Set α} (hs : MeasurableSet s) :
     AEStronglyMeasurable (indicator s f) μ ↔ AEStronglyMeasurable f (μ.restrict s) := by
-  constructor
-  · intro h
-    exact (h.mono_measure Measure.restrict_le_self).congr (indicator_ae_eq_restrict hs)
-  · intro h
-    refine ⟨indicator s (h.mk f), h.stronglyMeasurable_mk.indicator hs, ?_⟩
+  constructor <;> intro h
+  · exact h.restrict.congr (indicator_ae_eq_restrict hs.nullMeasurableSet)
+  · refine ⟨indicator s (h.mk f), h.stronglyMeasurable_mk.indicator hs, ?_⟩
     have A : s.indicator f =ᵐ[μ.restrict s] s.indicator (h.mk f) :=
-      (indicator_ae_eq_restrict hs).trans (h.ae_eq_mk.trans <| (indicator_ae_eq_restrict hs).symm)
+      (indicator_ae_eq_restrict hs.nullMeasurableSet).trans
+        (h.ae_eq_mk.trans (indicator_ae_eq_restrict hs.nullMeasurableSet).symm)
     have B : s.indicator f =ᵐ[μ.restrict sᶜ] s.indicator (h.mk f) :=
-      (indicator_ae_eq_restrict_compl hs).trans (indicator_ae_eq_restrict_compl hs).symm
+      (indicator_ae_eq_restrict_compl hs.nullMeasurableSet).trans
+        (indicator_ae_eq_restrict_compl hs.nullMeasurableSet).symm
     exact ae_of_ae_restrict_of_ae_restrict_compl _ A B
 
 theorem _root_.aestronglyMeasurable_indicator_iff₀
@@ -573,8 +600,7 @@ theorem nullMeasurableSet_eq_fun {E} [TopologicalSpace E] [MetrizableSpace E] {f
     (hf.stronglyMeasurable_mk.measurableSet_eq_fun
           hg.stronglyMeasurable_mk).nullMeasurableSet.congr
   filter_upwards [hf.ae_eq_mk, hg.ae_eq_mk] with x hfx hgx
-  change (hf.mk f x = hg.mk g x) = (f x = g x)
-  simp only [hfx, hgx]
+  simp [hfx, hgx]
 
 @[to_additive]
 lemma nullMeasurableSet_mulSupport {E} [TopologicalSpace E] [MetrizableSpace E] [One E] {f : α → E}
@@ -587,8 +613,7 @@ theorem nullMeasurableSet_lt [Preorder β] [OrderClosedTopology β] [PseudoMetri
   apply
     (hf.stronglyMeasurable_mk.measurableSet_lt hg.stronglyMeasurable_mk).nullMeasurableSet.congr
   filter_upwards [hf.ae_eq_mk, hg.ae_eq_mk] with x hfx hgx
-  change (hf.mk f x < hg.mk g x) = (f x < g x)
-  simp only [hfx, hgx]
+  simp [hfx, hgx]
 
 theorem nullMeasurableSet_le [Preorder β] [OrderClosedTopology β] [PseudoMetrizableSpace β]
     {f g : α → β} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
@@ -596,8 +621,7 @@ theorem nullMeasurableSet_le [Preorder β] [OrderClosedTopology β] [PseudoMetri
   apply
     (hf.stronglyMeasurable_mk.measurableSet_le hg.stronglyMeasurable_mk).nullMeasurableSet.congr
   filter_upwards [hf.ae_eq_mk, hg.ae_eq_mk] with x hfx hgx
-  change (hf.mk f x ≤ hg.mk g x) = (f x ≤ g x)
-  simp only [hfx, hgx]
+  simp [hfx, hgx]
 
 theorem _root_.aestronglyMeasurable_of_aestronglyMeasurable_trim {α} {m m0 : MeasurableSpace α}
     {μ : Measure α} (hm : m ≤ m0) {f : α → β} (hf : AEStronglyMeasurable[m] f (μ.trim hm)) :
@@ -618,7 +642,7 @@ theorem comp_measurable {γ : Type*} {_ : MeasurableSpace γ} {_ : MeasurableSpa
 theorem comp_quasiMeasurePreserving {γ : Type*} {_ : MeasurableSpace γ} {_ : MeasurableSpace α}
     {f : γ → α} {μ : Measure γ} {ν : Measure α} (hg : AEStronglyMeasurable g ν)
     (hf : QuasiMeasurePreserving f μ ν) : AEStronglyMeasurable (g ∘ f) μ :=
-  (hg.mono_ac hf.absolutelyContinuous).comp_measurable hf.measurable
+  (hg.mono_ac hf.absolutelyContinuous).comp_aemeasurable hf.aemeasurable
 
 theorem isSeparable_ae_range (hf : AEStronglyMeasurable f μ) :
     ∃ t : Set β, IsSeparable t ∧ ∀ᵐ x ∂μ, f x ∈ t := by
@@ -672,10 +696,10 @@ theorem _root_.MeasurableEmbedding.aestronglyMeasurable_map_iff {γ : Type*}
   exact ⟨g₂, hgm₂, hf.ae_map_iff.2 heq⟩
 
 theorem _root_.Topology.IsEmbedding.aestronglyMeasurable_comp_iff [PseudoMetrizableSpace β]
-    [PseudoMetrizableSpace γ] {g : β → γ} {f : α → β} (hg : IsEmbedding g) :
+    [PseudoMetrizableSpace X] {g : β → X} {f : α → β} (hg : IsEmbedding g) :
     AEStronglyMeasurable (fun x => g (f x)) μ ↔ AEStronglyMeasurable f μ := by
-  let := pseudoMetrizableSpacePseudoMetric γ
-  borelize β γ
+  let := pseudoMetrizableSpacePseudoMetric X
+  borelize β X
   refine
     ⟨fun H => aestronglyMeasurable_iff_aemeasurable_separable.2 ⟨?_, ?_⟩, fun H =>
       hg.continuous.comp_aestronglyMeasurable H⟩
@@ -714,7 +738,7 @@ theorem _root_.exists_stronglyMeasurable_limit_of_tendsto_ae [PseudoMetrizableSp
     ∃ f_lim : α → β, StronglyMeasurable f_lim ∧
       ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (f_lim x)) := by
   borelize β
-  obtain ⟨g, _, hg⟩ :
+  obtain ⟨g, -, hg⟩ :
     ∃ g : α → β, Measurable g ∧ ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
     measurable_limit_of_tendsto_metrizable_ae (fun n => (hf n).aemeasurable) h_ae_tendsto
   have Hg : AEStronglyMeasurable g μ := aestronglyMeasurable_of_tendsto_ae _ hf hg
@@ -725,11 +749,11 @@ theorem _root_.exists_stronglyMeasurable_limit_of_tendsto_ae [PseudoMetrizableSp
 /-- If `f` is almost everywhere strongly measurable and its range is almost everywhere contained
 in a nonempty measurable set `s`, then there is a strongly measurable representative `g` of `f`
 whose range is contained in `s`. -/
-lemma exists_stronglyMeasurable_range_subset {α β : Type*}
-    [TopologicalSpace β] [PseudoMetrizableSpace β] [mb : MeasurableSpace β] [BorelSpace β]
-    [m : MeasurableSpace α] {μ : Measure α} {f : α → β} (hf : AEStronglyMeasurable f μ)
-    {s : Set β} (hs : MeasurableSet s) (h_nonempty : s.Nonempty) (h_mem : ∀ᵐ x ∂μ, f x ∈ s) :
-    ∃ g : α → β, StronglyMeasurable g ∧ (∀ x, g x ∈ s) ∧ f =ᵐ[μ] g := by
+lemma exists_stronglyMeasurable_range_subset {α X : Type*}
+    [TopologicalSpace X] [PseudoMetrizableSpace X] [mb : MeasurableSpace X] [BorelSpace X]
+    [m : MeasurableSpace α] {μ : Measure α} {f : α → X} (hf : AEStronglyMeasurable f μ)
+    {s : Set X} (hs : MeasurableSet s) (h_nonempty : s.Nonempty) (h_mem : ∀ᵐ x ∂μ, f x ∈ s) :
+    ∃ g : α → X, StronglyMeasurable g ∧ (∀ x, g x ∈ s) ∧ f =ᵐ[μ] g := by
   obtain ⟨f', hf', hff'⟩ := hf
   classical
   refine ⟨(f' ⁻¹' s).piecewise f' (fun _ ↦ h_nonempty.some), ?meas, ?subset, ?ae_eq⟩
@@ -742,26 +766,31 @@ lemma exists_stronglyMeasurable_range_subset {α β : Type*}
     filter_upwards [h_mem, hff'] with x hx hx'
     exact Eq.symm <| (f' ⁻¹' s).piecewise_eq_of_mem f' _ (by simpa [hx'] using! hx)
 
-theorem piecewise {s : Set α} [DecidablePred (· ∈ s)]
-    (hs : MeasurableSet s) (hf : AEStronglyMeasurable f (μ.restrict s))
-    (hg : AEStronglyMeasurable g (μ.restrict sᶜ)) :
+theorem piecewise {s : Set α} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ)
+    (hf : AEStronglyMeasurable f (μ.restrict s)) (hg : AEStronglyMeasurable g (μ.restrict sᶜ)) :
     AEStronglyMeasurable (s.piecewise f g) μ := by
-  refine ⟨s.piecewise (hf.mk f) (hg.mk g),
-    StronglyMeasurable.piecewise hs hf.stronglyMeasurable_mk hg.stronglyMeasurable_mk, ?_⟩
+  classical
+  have ⟨t, ht, hst⟩ := hs
+  refine ⟨t.piecewise (hf.mk f) (hg.mk g),
+    StronglyMeasurable.piecewise ht hf.stronglyMeasurable_mk hg.stronglyMeasurable_mk, ?_⟩
+  suffices h : s.piecewise f g =ᵐ[μ] s.piecewise (hf.mk f) (hg.mk g) by
+    filter_upwards [h, eventuallyEqSet_iff.1 hst] with x hxf hxt
+    rw [hxf]
+    by_cases hx : x ∈ s
+    · simp [hx, hxt.1 hx]
+    · simp [hx, (not_iff_not.2 hxt).1 hx]
   refine ae_of_ae_restrict_of_ae_restrict_compl s ?_ ?_
-  · have h := hf.ae_eq_mk
-    rw [Filter.EventuallyEq, ae_restrict_iff' hs] at h
-    rw [ae_restrict_iff' hs]
-    filter_upwards [h] with x hx
-    intro hx_mem
-    simp only [hx_mem, Set.piecewise_eq_of_mem, hx hx_mem]
-  · have h := hg.ae_eq_mk
-    rw [Filter.EventuallyEq, ae_restrict_iff' hs.compl] at h
-    rw [ae_restrict_iff' hs.compl]
-    filter_upwards [h] with x hx
-    intro hx_mem
-    rw [Set.mem_compl_iff] at hx_mem
-    simp only [hx_mem, not_false_eq_true, Set.piecewise_eq_of_notMem, hx hx_mem]
+  · filter_upwards [hf.ae_eq_mk, ae_restrict_mem₀ hs] with x hxf hxs
+    simpa [hxs]
+  · filter_upwards [hg.ae_eq_mk, ae_restrict_mem₀ hs.compl] with x hxg hxs
+    simpa [notMem_of_mem_compl hxs]
+
+theorem piecewise_iff {s : Set α} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ) :
+    AEStronglyMeasurable (s.piecewise f g) μ ↔
+      AEStronglyMeasurable f (μ.restrict s) ∧ AEStronglyMeasurable g (μ.restrict sᶜ) := by
+  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨hf, hg⟩ ↦ hf.piecewise hs hg⟩
+  · exact h.restrict.congr (piecewise_ae_eq_restrict hs)
+  · exact h.restrict.congr (piecewise_ae_eq_restrict_compl hs)
 
 @[fun_prop]
 theorem sum_measure [PseudoMetrizableSpace β] {m : MeasurableSpace α} {μ : ι → Measure α}
@@ -801,7 +830,7 @@ theorem add_measure [PseudoMetrizableSpace β] {ν : Measure α} {f : α → β}
 protected theorem iUnion [PseudoMetrizableSpace β] {s : ι → Set α}
     (h : ∀ i, AEStronglyMeasurable f (μ.restrict (s i))) :
     AEStronglyMeasurable f (μ.restrict (⋃ i, s i)) :=
-  (sum_measure h).mono_measure <| restrict_iUnion_le
+  (sum_measure h).mono_measure restrict_iUnion_le
 
 @[simp]
 theorem _root_.aestronglyMeasurable_iUnion_iff [PseudoMetrizableSpace β] {s : ι → Set α} :
@@ -814,7 +843,7 @@ theorem _root_.aestronglyMeasurable_iUnion_iff [PseudoMetrizableSpace β] {s : �
 theorem _root_.aestronglyMeasurable_union_iff [PseudoMetrizableSpace β] {s t : Set α} :
     AEStronglyMeasurable f (μ.restrict (s ∪ t)) ↔
       AEStronglyMeasurable f (μ.restrict s) ∧ AEStronglyMeasurable f (μ.restrict t) := by
-  simp only [union_eq_iUnion, aestronglyMeasurable_iUnion_iff, Bool.forall_bool, cond, and_comm]
+  simp [union_eq_iUnion, cond, and_comm]
 
 theorem aestronglyMeasurable_uIoc_iff [LinearOrder α] [PseudoMetrizableSpace β] {f : α → β}
     {a b : α} :
@@ -839,31 +868,35 @@ theorem _root_.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul G β] (c
     AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h => by simpa only [inv_smul_smul] using h.fun_const_smul c⁻¹, fun h => h.const_smul c⟩
 
-/-- Multiplying by an a.e. strongly measurable scalar *function* with values in a group preserves
+/-- Multiplying by an a.e. strongly measurable scalar _function_ with values in a group preserves
 a.e. strong measurability. This is the varying-scalar analogue of
 `aestronglyMeasurable_const_smul_iff`. -/
+@[to_fun _root_.aestronglyMeasurable_fun_smul_iff]
 theorem _root_.aestronglyMeasurable_smul_iff [TopologicalSpace G] [ContinuousInv G]
     [ContinuousSMul G β] {c : α → G} (hc : AEStronglyMeasurable c μ) :
-    AEStronglyMeasurable (fun x => c x • f x) μ ↔ AEStronglyMeasurable f μ :=
+    AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h => (hc.fun_inv.fun_smul h).congr (by simp), fun h => hc.fun_smul h⟩
 
+@[to_fun _root_.IsUnit.aestronglyMeasurable_fun_const_smul_iff]
 nonrec theorem _root_.IsUnit.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul M β] {c : M}
     (hc : IsUnit c) :
-    AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
+    AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   let ⟨u, hu⟩ := hc
   hu ▸ aestronglyMeasurable_const_smul_iff u
 
+@[to_fun _root_.aestronglyMeasurable_fun_const_smul_iff₀]
 theorem _root_.aestronglyMeasurable_const_smul_iff₀ [ContinuousConstSMul G₀ β] {c : G₀}
     (hc : c ≠ 0) :
-    AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
+    AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   (IsUnit.mk0 _ hc).aestronglyMeasurable_const_smul_iff
 
-/-- Multiplying by an almost-everywhere nonzero scalar *function* preserves a.e. strong
+/-- Multiplying by an almost-everywhere nonzero scalar _function_ preserves a.e. strong
 measurability. This is the varying-scalar analogue of `aestronglyMeasurable_const_smul_iff₀`. -/
+@[to_fun _root_.aestronglyMeasurable_fun_smul_iff₀]
 theorem _root_.aestronglyMeasurable_smul_iff₀ [TopologicalSpace G₀] [ContinuousInv₀ G₀]
     [MetrizableSpace G₀] [ContinuousSMul G₀ β] {c : α → G₀}
     (hc : AEStronglyMeasurable c μ) (hc0 : ∀ᵐ x ∂μ, c x ≠ 0) :
-    AEStronglyMeasurable (fun x => c x • f x) μ ↔ AEStronglyMeasurable f μ := by
+    AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ := by
   refine ⟨fun h => (hc.fun_inv₀.fun_smul h).congr ?_, fun h => hc.fun_smul h⟩
   filter_upwards [hc0] with x hx
   simp [hx]
@@ -874,7 +907,6 @@ end AEStronglyMeasurable
 end AEStronglyMeasurable
 
 /-! ## Almost everywhere finitely strongly measurable functions -/
-
 
 namespace AEFinStronglyMeasurable
 

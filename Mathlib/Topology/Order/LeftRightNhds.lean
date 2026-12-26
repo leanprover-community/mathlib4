@@ -18,11 +18,13 @@ intervals to the right or to the left of `a`. We give now these characterization
 
 public section
 
-open Set Filter TopologicalSpace Topology Function
+open Set Filter TopologicalSpace Function
+
+open scoped Topology
 
 open OrderDual (toDual ofDual)
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 section LinearOrder
 
@@ -33,15 +35,23 @@ section OrderTopology
 variable [OrderTopology α]
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `(a, +∞)`;
-1. `s` is a neighborhood of `a` within `(a, b]`;
-2. `s` is a neighborhood of `a` within `(a, b)`;
-3. `s` includes `(a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `(a, u)` for some `u > a`.
+1. `s` is a neighborhood of `a` within `(a, +∞)`;
+2. `s` is a neighborhood of `a` within `(a, b]`;
+3. `s` is a neighborhood of `a` within `(a, b)`;
+4. `s` includes `(a, u)` for some `u ∈ (a, b]`;
+5. `s` includes `(a, u)` for some `u > a`.
 -/
-theorem TFAE_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
+@[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
+
+1. `s` is a neighborhood of `b` within `(-∞, b)`
+2. `s` is a neighborhood of `b` within `[a, b)`
+3. `s` is a neighborhood of `b` within `(a, b)`
+4. `s` includes `(u, b)` for some `u ∈ [a, b)`
+5. `s` includes `(u, b)` for some `u < b` -/]
+theorem tfae_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[>] a,
       s ∈ 𝓝[Ioc a b] a,
       s ∈ 𝓝[Ioo a b] a,
@@ -61,23 +71,32 @@ theorem TFAE_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
     exact ⟨u, au, fun x hx => hv ⟨hu ⟨le_of_lt hx.1, hx.2⟩, hx.1⟩⟩
   tfae_finish
 
+@[to_dual (attr := deprecated (since := "2026-10-27"))]
+alias TFAE_mem_nhdsGT := tfae_mem_nhdsGT
+
+@[to_dual]
 theorem mem_nhdsGT_iff_exists_mem_Ioc_Ioo_subset {a u' : α} {s : Set α} (hu' : a < u') :
     s ∈ 𝓝[>] a ↔ ∃ u ∈ Ioc a u', Ioo a u ⊆ s :=
-  (TFAE_mem_nhdsGT hu' s).out 0 3
+  (tfae_mem_nhdsGT hu' s).out 1 4
 
 /-- A set is a neighborhood of `a` within `(a, +∞)` if and only if it contains an interval `(a, u)`
 with `a < u < u'`, provided `a` is not a top element. -/
+@[to_dual (rename := u' → l') /-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it
+contains an interval `(u, a)` with `l' < u < a`, provided `a` is not a bottom element. -/]
 theorem mem_nhdsGT_iff_exists_Ioo_subset' {a u' : α} {s : Set α} (hu' : a < u') :
     s ∈ 𝓝[>] a ↔ ∃ u ∈ Ioi a, Ioo a u ⊆ s :=
-  (TFAE_mem_nhdsGT hu' s).out 0 4
+  (tfae_mem_nhdsGT hu' s).out 1 5
 
+@[to_dual nhdsLT_basis_of_exists_lt]
 theorem nhdsGT_basis_of_exists_gt {a : α} (h : ∃ b, a < b) : (𝓝[>] a).HasBasis (a < ·) (Ioo a) :=
   let ⟨_, h⟩ := h
   ⟨fun _ => mem_nhdsGT_iff_exists_Ioo_subset' h⟩
 
+@[to_dual]
 lemma nhdsGT_basis [NoMaxOrder α] (a : α) : (𝓝[>] a).HasBasis (a < ·) (Ioo a) :=
   nhdsGT_basis_of_exists_gt <| exists_gt a
 
+@[to_dual nhdsLT_basis_Ico_of_exists_lt]
 lemma nhdsGT_basis_Ioc_of_exists_gt [DenselyOrdered α] {a : α} (h : ∃ b, a < b) :
     (𝓝[>] a).HasBasis (fun x ↦ a < x) (Ioc a) :=
   nhdsGT_basis_of_exists_gt h |>.to_hasBasis'
@@ -86,10 +105,12 @@ lemma nhdsGT_basis_Ioc_of_exists_gt [DenselyOrdered α] {a : α} (h : ∃ b, a <
       ⟨b, hab, Ioc_subset_Ioo_right hbc⟩)
     fun _ hac ↦ mem_of_superset ((nhdsGT_basis_of_exists_gt h).mem_of_mem hac) Ioo_subset_Ioc_self
 
+@[to_dual]
 lemma nhdsGT_basis_Ioc [DenselyOrdered α] [NoMaxOrder α] (a : α) :
     (𝓝[>] a).HasBasis (fun x ↦ a < x) (Ioc a) :=
   nhdsGT_basis_Ioc_of_exists_gt <| exists_gt a
 
+@[to_dual nhdsLT_eq_bot_iff]
 theorem nhdsGT_eq_bot_iff {a : α} : 𝓝[>] a = ⊥ ↔ IsTop a ∨ ∃ b, a ⋖ b := by
   by_cases ha : IsTop a
   · simp [ha, ha.isMax.Ioi_eq]
@@ -99,6 +120,8 @@ theorem nhdsGT_eq_bot_iff {a : α} : 𝓝[>] a = ⊥ ↔ IsTop a ∨ ∃ b, a �
 
 /-- A set is a neighborhood of `a` within `(a, +∞)` if and only if it contains an interval `(a, u)`
 with `a < u`. -/
+@[to_dual /-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval
+`(u, a)` with `u < a`. -/]
 theorem mem_nhdsGT_iff_exists_Ioo_subset [NoMaxOrder α] {a : α} {s : Set α} :
     s ∈ 𝓝[>] a ↔ ∃ u ∈ Ioi a, Ioo a u ⊆ s :=
   let ⟨_u', hu'⟩ := exists_gt a
@@ -106,6 +129,8 @@ theorem mem_nhdsGT_iff_exists_Ioo_subset [NoMaxOrder α] {a : α} {s : Set α} :
 
 /-- The set of points which are isolated on the right is countable when the space is
 second-countable. -/
+@[to_dual countable_setOfPred_isolated_left /-- The set of points which are isolated on the left is
+countable when the space is second-countable. -/]
 theorem countable_setOfPred_isolated_right [SecondCountableTopology α] :
     { x : α | 𝓝[>] x = ⊥ }.Countable := by
   simp only [nhdsGT_eq_bot_iff, ofPred_or]
@@ -114,17 +139,13 @@ theorem countable_setOfPred_isolated_right [SecondCountableTopology α] :
 @[deprecated (since := "2026-07-09")]
 alias countable_setOf_isolated_right := countable_setOfPred_isolated_right
 
-/-- The set of points which are isolated on the left is countable when the space is
-second-countable. -/
-theorem countable_setOfPred_isolated_left [SecondCountableTopology α] :
-    { x : α | 𝓝[<] x = ⊥ }.Countable :=
-  countable_setOfPred_isolated_right (α := αᵒᵈ)
-
 @[deprecated (since := "2026-07-09")]
 alias countable_setOf_isolated_left := countable_setOfPred_isolated_left
 
 /-- The set of points in a set which are isolated on the right in this set is countable when the
 space is second-countable. -/
+@[to_dual countable_setOfPred_isolated_left_within /-- The set of points in a set which are isolated
+on the left in this set is countable when the space is second-countable. -/]
 theorem countable_setOfPred_isolated_right_within [SecondCountableTopology α] {s : Set α} :
     { x ∈ s | 𝓝[s ∩ Ioi x] x = ⊥ }.Countable := by
   /- This does not follow from `countable_setOfPred_isolated_right`, which gives the result when `s`
@@ -166,17 +187,27 @@ theorem countable_setOfPred_isolated_right_within [SecondCountableTopology α] {
 @[deprecated (since := "2026-07-09")]
 alias countable_setOf_isolated_right_within := countable_setOfPred_isolated_right_within
 
-/-- The set of points in a set which are isolated on the left in this set is countable when the
-space is second-countable. -/
-theorem countable_setOfPred_isolated_left_within [SecondCountableTopology α] {s : Set α} :
-    { x ∈ s | 𝓝[s ∩ Iio x] x = ⊥ }.Countable :=
-  countable_setOfPred_isolated_right_within (α := αᵒᵈ)
-
 @[deprecated (since := "2026-07-09")]
 alias countable_setOf_isolated_left_within := countable_setOfPred_isolated_left_within
 
+@[to_dual]
+theorem exists_countable_subset_mem_closure_inter_Ici [SecondCountableTopology α] (s : Set α) :
+    ∃ d ⊆ s, d.Countable ∧ ∀ x ∈ s, x ∈ closure (d ∩ Ici x) := by
+  obtain ⟨d, hdc, hd⟩ := exists_countable_dense s
+  refine ⟨(↑) '' d ∪ {x ∈ s | 𝓝[s ∩ Ioi x] x = ⊥}, by grind, ?_, fun x hxs ↦ ?_⟩
+  · exact (hdc.image _).union countable_setOfPred_isolated_right_within
+  refine mem_closure_iff.2 fun u hu hxu ↦ ?_
+  rcases (u ∩ (s ∩ Ioi x)).eq_empty_or_nonempty with h | ⟨y, hyu, hys, hyx⟩
+  · exact ⟨x, hxu, .inr ⟨hxs, empty_mem_iff_bot.1 <| h ▸ inter_mem
+      (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hxu)) self_mem_nhdsWithin⟩, le_rfl⟩
+  · obtain ⟨z, hzd, hz⟩ := hd.exists_mem_open
+      ((hu.inter isOpen_Ioi).preimage continuous_subtypeVal) ⟨⟨y, hys⟩, hyu, hyx⟩
+    exact ⟨z, hz.1, .inl ⟨z, hzd, rfl⟩, hz.2.le⟩
+
 /-- A set is a neighborhood of `a` within `(a, +∞)` if and only if it contains an interval `(a, u]`
 with `a < u`. -/
+@[to_dual /-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval
+`[u, a)` with `u < a`. -/]
 theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a : α} {s : Set α} :
     s ∈ 𝓝[>] a ↔ ∃ u ∈ Ioi a, Ioc a u ⊆ s := by
   rw [mem_nhdsGT_iff_exists_Ioo_subset]
@@ -188,79 +219,23 @@ theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a 
     exact ⟨u, au, Subset.trans Ioo_subset_Ioc_self as⟩
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b)`
-1. `s` is a neighborhood of `b` within `[a, b)`
-2. `s` is a neighborhood of `b` within `(a, b)`
-3. `s` includes `(l, b)` for some `l ∈ [a, b)`
-4. `s` includes `(l, b)` for some `l < b` -/
-theorem TFAE_mem_nhdsLT {a b : α} (h : a < b) (s : Set α) :
-    TFAE [s ∈ 𝓝[<] b, -- 0 : `s` is a neighborhood of `b` within `(-∞, b)`
-        s ∈ 𝓝[Ico a b] b, -- 1 : `s` is a neighborhood of `b` within `[a, b)`
-        s ∈ 𝓝[Ioo a b] b, -- 2 : `s` is a neighborhood of `b` within `(a, b)`
-        ∃ l ∈ Ico a b, Ioo l b ⊆ s, -- 3 : `s` includes `(l, b)` for some `l ∈ [a, b)`
-        ∃ l ∈ Iio b, Ioo l b ⊆ s] := by -- 4 : `s` includes `(l, b)` for some `l < b`
-  simpa using! TFAE_mem_nhdsGT h.dual (ofDual ⁻¹' s)
-
-theorem mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset {a l' : α} {s : Set α} (hl' : l' < a) :
-    s ∈ 𝓝[<] a ↔ ∃ l ∈ Ico l' a, Ioo l a ⊆ s :=
-  (TFAE_mem_nhdsLT hl' s).out 0 3
-
-/-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval `(l, a)`
-with `l < a`, provided `a` is not a bottom element. -/
-theorem mem_nhdsLT_iff_exists_Ioo_subset' {a l' : α} {s : Set α} (hl' : l' < a) :
-    s ∈ 𝓝[<] a ↔ ∃ l ∈ Iio a, Ioo l a ⊆ s :=
-  (TFAE_mem_nhdsLT hl' s).out 0 4
-
-/-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval `(l, a)`
-with `l < a`. -/
-theorem mem_nhdsLT_iff_exists_Ioo_subset [NoMinOrder α] {a : α} {s : Set α} :
-    s ∈ 𝓝[<] a ↔ ∃ l ∈ Iio a, Ioo l a ⊆ s :=
-  let ⟨_, h⟩ := exists_lt a
-  mem_nhdsLT_iff_exists_Ioo_subset' h
-
-/-- A set is a neighborhood of `a` within `(-∞, a)` if and only if it contains an interval `[l, a)`
-with `l < a`. -/
-theorem mem_nhdsLT_iff_exists_Ico_subset [NoMinOrder α] [DenselyOrdered α] {a : α} {s : Set α} :
-    s ∈ 𝓝[<] a ↔ ∃ l ∈ Iio a, Ico l a ⊆ s := by
-  have : ofDual ⁻¹' s ∈ 𝓝[>] toDual a ↔ _ := mem_nhdsGT_iff_exists_Ioc_subset
-  simpa using! this
-
-theorem nhdsLT_basis_of_exists_lt {a : α} (h : ∃ b, b < a) : (𝓝[<] a).HasBasis (· < a) (Ioo · a) :=
-  let ⟨_, h⟩ := h
-  ⟨fun _ => mem_nhdsLT_iff_exists_Ioo_subset' h⟩
-
-theorem nhdsLT_basis [NoMinOrder α] (a : α) : (𝓝[<] a).HasBasis (· < a) (Ioo · a) :=
-  nhdsLT_basis_of_exists_lt <| exists_lt a
-
-lemma nhdsLT_basis_Ico_of_exists_lt [DenselyOrdered α] {a : α} (h : ∃ b, b < a) :
-    (𝓝[<] a).HasBasis (· < a) (Ico · a) :=
-  nhdsLT_basis_of_exists_lt h |>.to_hasBasis'
-    (fun _ hac ↦
-      have ⟨b, hab, hbc⟩ := exists_between hac
-      ⟨b, hbc, Ico_subset_Ioo_left hab⟩)
-      fun _ hac ↦ mem_of_superset ((nhdsLT_basis_of_exists_lt h).mem_of_mem hac) Ioo_subset_Ico_self
-
-lemma nhdsLT_basis_Ico [DenselyOrdered α] [NoMinOrder α] (a : α) :
-    (𝓝[<] a).HasBasis (· < a) (Ico · a) :=
-  nhdsLT_basis_Ico_of_exists_lt <| exists_lt a
-
-theorem nhdsLT_eq_bot_iff {a : α} : 𝓝[<] a = ⊥ ↔ IsBot a ∨ ∃ b, b ⋖ a := by
-  convert! (config := { preTransparency := .default })
-    nhdsGT_eq_bot_iff (a := OrderDual.toDual a) using 4
-  exact ofDual_covBy_ofDual_iff
-
-open List in
-/-- The following statements are equivalent:
-
-0. `s` is a neighborhood of `a` within `[a, +∞)`;
-1. `s` is a neighborhood of `a` within `[a, b]`;
-2. `s` is a neighborhood of `a` within `[a, b)`;
-3. `s` includes `[a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `[a, u)` for some `u > a`.
+1. `s` is a neighborhood of `a` within `[a, +∞)`;
+2. `s` is a neighborhood of `a` within `[a, b]`;
+3. `s` is a neighborhood of `a` within `[a, b)`;
+4. `s` includes `[a, u)` for some `u ∈ (a, b]`;
+5. `s` includes `[a, u)` for some `u > a`.
 -/
-theorem TFAE_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
+@[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
+
+1. `s` is a neighborhood of `b` within `(-∞, b]`
+2. `s` is a neighborhood of `b` within `[a, b]`
+3. `s` is a neighborhood of `b` within `(a, b]`
+4. `s` includes `(u, b]` for some `u ∈ [a, b)`
+5. `s` includes `(u, b]` for some `u < b` -/]
+theorem tfae_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[≥] a,
       s ∈ 𝓝[Icc a b] a,
       s ∈ 𝓝[Ico a b] a,
@@ -271,33 +246,41 @@ theorem TFAE_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
   tfae_have 1 ↔ 3 := by
     rw [nhdsWithin_Ico_eq_nhdsGE hab]
   tfae_have 1 ↔ 5 := (nhdsGE_basis_of_exists_gt ⟨b, hab⟩).mem_iff
-  tfae_have 4 → 5 := fun ⟨u, umem, hu⟩ => ⟨u, umem.1, hu⟩
+  tfae_have 4 → 5 := fun ⟨u, umem, hu⟩ => ⟨u, (mem_Ioc.1 umem).1, hu⟩
   tfae_have 5 → 4
-  | ⟨u, hua, hus⟩ => ⟨min u b, ⟨lt_min hua hab, min_le_right _ _⟩,
+  | ⟨u, hua, hus⟩ => ⟨min u b, mem_Ioc.2 ⟨lt_min hua hab, min_le_right _ _⟩,
       (Ico_subset_Ico_right <| min_le_left _ _).trans hus⟩
   tfae_finish
 
+@[to_dual (attr := deprecated (since := "2026-10-27"))]
+alias TFAE_mem_nhdsGE := tfae_mem_nhdsGE
+
+@[to_dual]
 theorem mem_nhdsGE_iff_exists_mem_Ioc_Ico_subset {a u' : α} {s : Set α} (hu' : a < u') :
     s ∈ 𝓝[≥] a ↔ ∃ u ∈ Ioc a u', Ico a u ⊆ s :=
-  (TFAE_mem_nhdsGE hu' s).out 0 3 (by simp) (by simp)
+  (tfae_mem_nhdsGE hu' s).out 1 4 (by simp) (by simp)
 
 /-- A set is a neighborhood of `a` within `[a, +∞)` if and only if it contains an interval `[a, u)`
 with `a < u < u'`, provided `a` is not a top element. -/
+@[to_dual /-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval
+`(u, a]` with `u' < u < a`, provided `a` is not a top element. -/]
 theorem mem_nhdsGE_iff_exists_Ico_subset' {a u' : α} {s : Set α} (hu' : a < u') :
     s ∈ 𝓝[≥] a ↔ ∃ u ∈ Ioi a, Ico a u ⊆ s :=
-  (TFAE_mem_nhdsGE hu' s).out 0 4 (by simp) (by simp)
+  (tfae_mem_nhdsGE hu' s).out 1 5 (by simp) (by simp)
 
 /-- A set is a neighborhood of `a` within `[a, +∞)` if and only if it contains an interval `[a, u)`
 with `a < u`. -/
+@[to_dual /-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval
+`(u, a]` with `u.< a`. -/]
 theorem mem_nhdsGE_iff_exists_Ico_subset [NoMaxOrder α] {a : α} {s : Set α} :
     s ∈ 𝓝[≥] a ↔ ∃ u ∈ Ioi a, Ico a u ⊆ s :=
   let ⟨_, hu'⟩ := exists_gt a
   mem_nhdsGE_iff_exists_Ico_subset' hu'
 
-theorem nhdsGE_basis_Ico [NoMaxOrder α] (a : α) : (𝓝[≥] a).HasBasis (fun u => a < u) (Ico a) :=
-  ⟨fun _ => mem_nhdsGE_iff_exists_Ico_subset⟩
+@[to_dual (attr := deprecated (since := "2026-10-07"))] alias nhdsGE_basis_Ico := nhdsGE_basis
 
 /-- The filter of right neighborhoods has a basis of closed intervals. -/
+@[to_dual /-- The filter of left neighborhoods has a basis of closed intervals. -/]
 theorem nhdsGE_basis_Icc [NoMaxOrder α] [DenselyOrdered α] {a : α} :
     (𝓝[≥] a).HasBasis (a < ·) (Icc a) :=
   (nhdsGE_basis _).to_hasBasis
@@ -306,56 +289,11 @@ theorem nhdsGE_basis_Icc [NoMaxOrder α] [DenselyOrdered α] {a : α} :
 
 /-- A set is a neighborhood of `a` within `[a, +∞)` if and only if it contains an interval `[a, u]`
 with `a < u`. -/
+@[to_dual /-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval
+`[u, a]` with `u < a`. -/]
 theorem mem_nhdsGE_iff_exists_Icc_subset [NoMaxOrder α] [DenselyOrdered α] {a : α} {s : Set α} :
     s ∈ 𝓝[≥] a ↔ ∃ u, a < u ∧ Icc a u ⊆ s :=
   nhdsGE_basis_Icc.mem_iff
-
-open List in
-/-- The following statements are equivalent:
-
-0. `s` is a neighborhood of `b` within `(-∞, b]`
-1. `s` is a neighborhood of `b` within `[a, b]`
-2. `s` is a neighborhood of `b` within `(a, b]`
-3. `s` includes `(l, b]` for some `l ∈ [a, b)`
-4. `s` includes `(l, b]` for some `l < b` -/
-theorem TFAE_mem_nhdsLE {a b : α} (h : a < b) (s : Set α) :
-    TFAE [s ∈ 𝓝[≤] b, -- 0 : `s` is a neighborhood of `b` within `(-∞, b]`
-      s ∈ 𝓝[Icc a b] b, -- 1 : `s` is a neighborhood of `b` within `[a, b]`
-      s ∈ 𝓝[Ioc a b] b, -- 2 : `s` is a neighborhood of `b` within `(a, b]`
-      ∃ l ∈ Ico a b, Ioc l b ⊆ s, -- 3 : `s` includes `(l, b]` for some `l ∈ [a, b)`
-      ∃ l ∈ Iio b, Ioc l b ⊆ s] := by -- 4 : `s` includes `(l, b]` for some `l < b`
-  simpa using! TFAE_mem_nhdsGE h.dual (ofDual ⁻¹' s)
-
-theorem mem_nhdsLE_iff_exists_mem_Ico_Ioc_subset {a l' : α} {s : Set α} (hl' : l' < a) :
-    s ∈ 𝓝[≤] a ↔ ∃ l ∈ Ico l' a, Ioc l a ⊆ s :=
-  (TFAE_mem_nhdsLE hl' s).out 0 3 (by simp) (by simp)
-
-/-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval `(l, a]`
-with `l < a`, provided `a` is not a bottom element. -/
-theorem mem_nhdsLE_iff_exists_Ioc_subset' {a l' : α} {s : Set α} (hl' : l' < a) :
-    s ∈ 𝓝[≤] a ↔ ∃ l ∈ Iio a, Ioc l a ⊆ s :=
-  (TFAE_mem_nhdsLE hl' s).out 0 4 (by simp) (by simp)
-
-/-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval `(l, a]`
-with `l < a`. -/
-theorem mem_nhdsLE_iff_exists_Ioc_subset [NoMinOrder α] {a : α} {s : Set α} :
-    s ∈ 𝓝[≤] a ↔ ∃ l ∈ Iio a, Ioc l a ⊆ s :=
-  let ⟨_, hl'⟩ := exists_lt a
-  mem_nhdsLE_iff_exists_Ioc_subset' hl'
-
-/-- A set is a neighborhood of `a` within `(-∞, a]` if and only if it contains an interval `[l, a]`
-with `l < a`. -/
-theorem mem_nhdsLE_iff_exists_Icc_subset [NoMinOrder α] [DenselyOrdered α] {a : α}
-    {s : Set α} : s ∈ 𝓝[≤] a ↔ ∃ l, l < a ∧ Icc l a ⊆ s :=
-  calc s ∈ 𝓝[≤] a ↔ ofDual ⁻¹' s ∈ 𝓝[≥] (toDual a) := Iff.rfl
-  _ ↔ ∃ u : α, toDual a < toDual u ∧ Icc (toDual a) (toDual u) ⊆ ofDual ⁻¹' s :=
-    mem_nhdsGE_iff_exists_Icc_subset
-  _ ↔ ∃ l, l < a ∧ Icc l a ⊆ s := by simp
-
-/-- The filter of left neighborhoods has a basis of closed intervals. -/
-theorem nhdsLE_basis_Icc [NoMinOrder α] [DenselyOrdered α] {a : α} :
-    (𝓝[≤] a).HasBasis (· < a) (Icc · a) :=
-  ⟨fun _ ↦ mem_nhdsLE_iff_exists_Icc_subset⟩
 
 end OrderTopology
 
@@ -395,40 +333,52 @@ theorem eventually_mabs_div_lt (a : α) {ε : α} (hε : 1 < ε) : ∀ᶠ x in �
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `C` and `g` tends to `atTop` then `f * g` tends to `atTop`. -/
-@[to_additive add_atTop /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `C` and `g` tends to `atTop` then `f + g` tends to `atTop`. -/]
-theorem Filter.Tendsto.mul_atTop' {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atTop) :
+theorem Filter.Tendsto.mul_atTop {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atTop) :
     Tendsto (fun x => f x * g x) l atTop := by
   nontriviality α
   obtain ⟨C', hC'⟩ : ∃ C', C' < C := exists_lt C
   refine tendsto_atTop_mul_left_of_le' _ C' ?_ hg
   exact (hf.eventually (lt_mem_nhds hC')).mono fun x => le_of_lt
 
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.add_atTop]
+alias Filter.Tendsto.mul_atTop' := Filter.Tendsto.mul_atTop
+
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `C` and `g` tends to `atBot` then `f * g` tends to `atBot`. -/
-@[to_additive add_atBot /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `C` and `g` tends to `atBot` then `f + g` tends to `atBot`. -/]
-theorem Filter.Tendsto.mul_atBot' {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atBot) :
+theorem Filter.Tendsto.mul_atBot {C : α} (hf : Tendsto f l (𝓝 C)) (hg : Tendsto g l atBot) :
     Tendsto (fun x => f x * g x) l atBot :=
-  Filter.Tendsto.mul_atTop' (α := αᵒᵈ) hf hg
+  Filter.Tendsto.mul_atTop (α := αᵒᵈ) hf hg
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.add_atBot]
+alias Filter.Tendsto.mul_atBot' := Filter.Tendsto.mul_atBot
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `atTop` and `g` tends to `C` then `f * g` tends to `atTop`. -/
-@[to_additive atTop_add /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `atTop` and `g` tends to `C` then `f + g` tends to `atTop`. -/]
-theorem Filter.Tendsto.atTop_mul' {C : α} (hf : Tendsto f l atTop) (hg : Tendsto g l (𝓝 C)) :
+theorem Filter.Tendsto.atTop_mul {C : α} (hf : Tendsto f l atTop) (hg : Tendsto g l (𝓝 C)) :
     Tendsto (fun x => f x * g x) l atTop := by
   conv in _ * _ => rw [mul_comm]
-  exact hg.mul_atTop' hf
+  exact hg.mul_atTop hf
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.atTop_add]
+alias Filter.Tendsto.atTop_mul' := Filter.Tendsto.atTop_mul
 
 /-- In a linearly ordered commutative group with the order topology,
 if `f` tends to `atBot` and `g` tends to `C` then `f * g` tends to `atBot`. -/
-@[to_additive atBot_add /-- In a linearly ordered additive commutative group with the order
+@[to_additive /-- In a linearly ordered additive commutative group with the order
 topology, if `f` tends to `atBot` and `g` tends to `C` then `f + g` tends to `atBot`. -/]
-theorem Filter.Tendsto.atBot_mul' {C : α} (hf : Tendsto f l atBot) (hg : Tendsto g l (𝓝 C)) :
+theorem Filter.Tendsto.atBot_mul {C : α} (hf : Tendsto f l atBot) (hg : Tendsto g l (𝓝 C)) :
     Tendsto (fun x => f x * g x) l atBot := by
   conv in _ * _ => rw [mul_comm]
-  exact hg.mul_atBot' hf
+  exact hg.mul_atBot hf
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.Filter.Tendsto.atBot_add]
+alias Filter.Tendsto.atBot_mul' := Filter.Tendsto.atBot_mul
 
 @[to_additive]
 theorem nhds_basis_mabs_div_lt [NoMaxOrder α] (a : α) :
@@ -441,8 +391,10 @@ theorem nhds_basis_mabs_div_lt [NoMaxOrder α] (a : α) :
 @[to_additive]
 theorem nhds_basis_Ioo_one_lt [NoMaxOrder α] (a : α) :
     (𝓝 a).HasBasis (fun ε : α => (1 : α) < ε) fun ε => Ioo (a / ε) (a * ε) := by
-  convert! nhds_basis_mabs_div_lt a
-  simp only [Ioo, mabs_lt, ← div_lt_iff_lt_mul, inv_lt_div_iff_lt_mul, div_lt_comm]
+  refine (nhds_basis_mabs_div_lt a).congr (fun _ => Iff.rfl) fun ε _ => ?_
+  ext b
+  simp only [mem_ofPred_eq, mem_Ioo, mabs_lt, ← div_lt_iff_lt_mul, inv_lt_div_iff_lt_mul,
+    div_lt_comm]
 
 @[to_additive]
 theorem nhds_basis_Icc_one_lt [NoMaxOrder α] [DenselyOrdered α] (a : α) :

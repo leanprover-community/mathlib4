@@ -5,8 +5,8 @@ Authors: Jovan Gerbscheid
 -/
 module
 
+public meta import Lean.Meta.Tactic.Simp
 public import Mathlib.Init
-public import Lean.Meta.Tactic.Simp
 
 /-!
 # The `@[push]` attribute for the `push` and `pull` tactics
@@ -87,7 +87,7 @@ initialize pullExt : SimpleScopedEnvExtension PullTheorem (DiscrTree PullTheorem
 The `push` attribute is used to tag lemmas that "push" a constant into an expression.
 
 For example:
-```lean
+```code lean
 @[push] theorem log_mul (hx : x ≠ 0) (hy : y ≠ 0) : log (x * y) = log x + log y
 @[push] theorem log_abs : log |x| = log x
 

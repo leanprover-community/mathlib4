@@ -1,0 +1,366 @@
+/-
+Copyright (c) 2021 Oliver Nash. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Oliver Nash, Jonathan Reich, Rida Hamadani
+-/
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
+
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.LinearAlgebra.Matrix.ZMatrix
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# Cartan matrices
+
+This file defines the predicate that a matrix is a finite-type Cartan matrix
+`Matrix.IsFiniteCartan`, and shows that two distinct indices of such a matrix are joined by at most
+a triple bond (`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
+
+## Main definitions
+
+* `Matrix.IsSimplyLaced` : The proposition that a matrix off-diagonal entries are all `0` or `-1`
+* `Matrix.IsGeneralizedCartan` : The proposition that a matrix is a generalized Cartan matrix.
+* `Matrix.IsFiniteCartan` : The proposition that a matrix is a finite-type Cartan matrix.
+
+## References
+
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
+  Chapter 11
+
+## Tags
+
+kac-moody matrix, cartan matrix, lie algebra
+-/
+
+open Function Matrix Set
+
+@[expose] public section
+
+namespace CartanMatrix
+
+/-! ### Simply laced matrices -/
+
+/-- A Cartan matrix is simply laced if its off-diagonal entries are all `0` or `-1`. -/
+def _root_.Matrix.IsSimplyLaced {ι : Type*} (A : Matrix ι ι ℤ) : Prop :=
+  Pairwise fun i j ↦ A i j = 0 ∨ A i j = -1
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance {ι : Type*} [Fintype ι] [DecidableEq ι] : DecidablePred (Matrix.IsSimplyLaced (ι := ι)) :=
+  inferInstanceAs <|
+    DecidablePred fun A : Matrix ι ι ℤ ↦ ∀ ⦃i j : ι⦄, i ≠ j → (fun i j ↦ A i j = 0 ∨ A i j = -1) i j
+
+lemma _root_.Matrix.isSimplyLaced_iff_of_linearOrder
+    {ι : Type*} [LinearOrder ι] (A : Matrix ι ι ℤ) (hA : A.IsSymm) :
+    A.IsSimplyLaced ↔ ∀ ⦃i j : ι⦄, j < i → (A i j = 0 ∨ A i j = -1) := by
+  constructor
+  · intro h i j hij
+    exact h hij.ne'
+  · intro h i j hij
+    obtain hij | hij := hij.lt_or_gt
+    · simpa only [hA.apply i j] using h hij
+    · exact h hij
+
+@[simp] theorem _root_.Matrix.isSimplyLaced_transpose {ι : Type*} (A : Matrix ι ι ℤ) :
+    A.transpose.IsSimplyLaced ↔ A.IsSimplyLaced := by
+  rw [IsSimplyLaced, IsSimplyLaced, Pairwise, Pairwise, forall_comm]
+  aesop
+
+end CartanMatrix
+
+/-- The proposition that a matrix is a generalized Cartan matrix. -/
+structure Matrix.IsGeneralizedCartan {ι : Type*}
+    (M : Matrix ι ι ℤ) : Prop where
+  diag (i : ι) : M i i = 2
+  offDiag_nonpos (i j : ι) : i ≠ j → M i j ≤ 0
+  zero_comm (i j : ι) : M i j = 0 ↔ M j i = 0
+
+/-- The proposition that a matrix is a finite-type Cartan matrix. -/
+structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℤ)
+    extends IsGeneralizedCartan M where
+  exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
+
+variable {ι : Type*} {M : Matrix ι ι ℤ}
+
+namespace Matrix.IsGeneralizedCartan
+
+variable (hM : M.IsGeneralizedCartan)
+include hM
+
+protected lemma transpose : Mᵀ.IsGeneralizedCartan where
+  diag i := hM.diag i
+  offDiag_nonpos i j hij := hM.offDiag_nonpos j i hij.symm
+  zero_comm i j := hM.zero_comm j i
+
+omit hM in
+@[simp] protected lemma transpose_iff :
+    Mᵀ.IsGeneralizedCartan ↔ M.IsGeneralizedCartan :=
+  ⟨fun h ↦ by simpa using h.transpose, IsGeneralizedCartan.transpose⟩
+
+lemma lt_zero_comm {i j : ι} : M i j < 0 ↔ M j i < 0 := by
+  rcases eq_or_ne i j with rfl | hij; · rfl
+  grind [hM.zero_comm i j, hM.offDiag_nonpos i j hij, hM.offDiag_nonpos j i hij.symm]
+
+lemma mul_nonneg_of_ne (i j : ι) : 0 ≤ M i j * M j i := by
+  rcases eq_or_ne i j with rfl | h
+  · simp [hM.diag]
+  · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
+
+lemma mul_eq_one_iff {i j : ι} :
+    M i j * M j i = 1 ↔ M i j = -1 ∧ M j i = -1 := by
+  refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ by simp [h₁, h₂]⟩
+  have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
+  have := hM.offDiag_nonpos i j hij
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
+
+lemma eq_neg_one_and_eq_neg_one_or_two_le_mul {i j : ι} (h : M i j ≠ 0) :
+    M i j = -1 ∧ M j i = -1 ∨ 2 ≤ M i j * M j i := by
+  rw [← hM.mul_eq_one_iff]
+  have := mul_ne_zero h <| (hM.zero_comm i j).not.mp h
+  have := hM.mul_nonneg_of_ne i j
+  lia
+
+section Submatrix
+
+variable {κ : Type*}
+
+protected lemma submatrix {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).IsGeneralizedCartan where
+  diag i := hM.diag (f i)
+  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
+  zero_comm i j := hM.zero_comm (f i) (f j)
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsGeneralizedCartan ↔ M.IsGeneralizedCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
+
+end Matrix.IsGeneralizedCartan
+
+variable [Fintype ι] [DecidableEq ι]
+
+namespace Matrix.IsFiniteCartan
+
+lemma mk_of_exists_posDef (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i ≠ j → M i j ≤ 0)
+   (exists_posDef : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ (diagonal d * M).PosDef) :
+    M.IsFiniteCartan where
+  diag := diag
+  offDiag_nonpos := offDiag_nonpos
+  zero_comm i j := by
+    obtain ⟨_, _, h⟩ := exists_posDef
+    grind [h.isHermitian.apply i j, diagonal_mul, star_trivial, mul_eq_zero]
+  exists_posDef' := by
+    obtain ⟨d, hd, hd'⟩ := exists_posDef
+    exact ⟨d, hd, fun x hx ↦ by simpa using hd'.dotProduct_mulVec_pos hx⟩
+
+/-- To show that a symmetrizable matrix `M`, with diagonal entries `2` and non-positive off-diagonal
+entries, is a finite-type Cartan matrix, it suffices to find a positive vector `u` such that
+`M *ᵥ u` is positive.
+
+If `M` is the Cartan matrix of a root system, one can take the entries of `u` to be the coefficients
+of the sum of the positive coroots with respect to the simple coroots: every entry of `M *ᵥ u` is
+then `2`. -/
+lemma mk_of_mulVec_pos (diag : ∀ i, M i i = 2) (offDiag_nonpos : ∀ i j, i ≠ j → M i j ≤ 0)
+    (d : ι → ℤ) (hd : ∀ i, 0 < d i) (hsymm : ∀ i j, d i * M i j = d j * M j i)
+    (u : ι → ℤ) (hu : ∀ i, 0 < u i) (hMu : ∀ i, 0 < (M *ᵥ u) i) :
+    M.IsFiniteCartan :=
+  mk_of_exists_posDef diag offDiag_nonpos ⟨d, hd,
+    posDef_diagonal_mul_of_mulVec_pos offDiag_nonpos hd (isSymm_diagonal_mul_iff.mpr hsymm) hu hMu⟩
+
+variable (hM : M.IsFiniteCartan)
+include hM
+
+lemma eq_zero_iff_forall {x : ι → ℤ} :
+    x = 0 ↔ ∀ i, x i * (M *ᵥ x) i ≤ 0 := by
+  refine ⟨by rintro rfl; simp, fun h ↦ ?_⟩
+  obtain ⟨d, hd, hd'⟩ := hM.exists_posDef'
+  by_contra hx
+  refine (hd' x hx).not_ge ?_
+  simp_rw [dotProduct_diagonal_mul_mulVec]
+  exact Finset.sum_nonpos fun i _ ↦ mul_nonpos_of_nonneg_of_nonpos (hd i).le (h i)
+
+lemma eq_zero_iff_forall' {x : ι → ℤ} :
+    x = 0 ↔ ∀ i, x i * (M *ᵥ x) i = 0 :=
+  ⟨by rintro rfl; simp, fun h ↦ hM.eq_zero_iff_forall.mpr fun i ↦ (h i).le⟩
+
+lemma exists_mul_mulVec_pos {x : ι → ℤ} (hx : x ≠ 0) :
+    ∃ i, 0 < x i * (M *ᵥ x) i := by
+  by_contra! hc
+  exact hx <| hM.eq_zero_iff_forall.mpr hc
+
+lemma mulVec_eq_zero_iff {x : ι → ℤ} : M *ᵥ x = 0 ↔ x = 0 :=
+  ⟨fun h ↦ hM.eq_zero_iff_forall'.mpr (by simp [h]), by rintro rfl; simp⟩
+
+lemma det_ne_zero : M.det ≠ 0 := by
+  by_contra h
+  obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
+  simpa [hMv] using hM.exists_mul_mulVec_pos hv
+
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+protected theorem submatrix {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).IsFiniteCartan where
+  toIsGeneralizedCartan := hM.toIsGeneralizedCartan.submatrix hf
+  exists_posDef' := by
+    obtain ⟨d, hd, h⟩ := hM.exists_posDef'
+    refine ⟨d ∘ f, fun i ↦ hd (f i), fun x hx ↦ ?_⟩
+    let y := extend f x 0
+    have hy : y ∘ f = x := extend_comp hf x 0
+    have hy₀ (i) (hi : i ∉ range f) : y i = 0 := extend_apply' _ _ _ hi
+    have hmul : M.submatrix f f *ᵥ x = (M *ᵥ y) ∘ f :=
+      funext fun k ↦ Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+    convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
+    simp only [dotProduct_diagonal_mul_mulVec, hmul]
+    exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+
+/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
+protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
+  hM.submatrix e.symm.injective
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
+
+lemma exists_apply_ne_zero_and [Nonempty ι] :
+    ∃ i j, M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
+  by_contra! h
+  obtain ⟨i, hi⟩ := hM.exists_mul_mulVec_pos zero_ne_one.symm
+  obtain ⟨j, hji, hij, -⟩ := h i i (by simp [hM.diag])
+  obtain ⟨k, hki, _, hkj⟩ := h i j hij
+  have hsum := Finset.sum_le_sum_of_subset_of_nonpos (s := {i, j, k}) (t := Finset.univ) (by simp)
+    <| fun l _ _ ↦ hM.offDiag_nonpos i l (by grind)
+  rw [Finset.sum_insert (by simp [hji.symm, hki.symm]), Finset.sum_pair hkj.symm] at hsum
+  have : 0 < ∑ l ∈ Finset.univ, M i l := by simpa [mulVec, dotProduct] using hi
+  grind [hM.offDiag_nonpos i j hji.symm, hM.offDiag_nonpos i k hki.symm, hM.diag i]
+
+lemma exists_ne_and_apply_ne_zero_and [Nontrivial ι] (hM' : M.IsIndecomposable) :
+    ∃ i j, i ≠ j ∧ M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
+  obtain ⟨i, j, hij, h⟩ := hM.exists_apply_ne_zero_and
+  obtain ⟨k, hk⟩ := exists_ne i
+  obtain ⟨l, hl, hil⟩ : ∃ l ≠ i, M i l ≠ 0 := by
+    induction (isIndecomposable_iff_reflTransGen M).mp hM' i k with
+    | refl => contradiction
+    | @tail b c _ hbc ih => by_cases hb : b = i <;> grind
+  exact ⟨i, j, by aesop, hij, h⟩
+
+protected theorem isPosSymmetrizable : M.IsPosSymmetrizable := by
+  induction hcard : Fintype.card ι using Nat.strong_induction_on generalizing ι with | ind n ih =>
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · exact .of_isEmpty
+  obtain ⟨v, w, hvw, hv⟩ := hM.exists_apply_ne_zero_and
+  obtain ⟨e, he, hsub⟩ := isPosSymmetrizable_iff.mp <| ih _
+    ((Fintype.card_subtype_lt (p := (· ≠ v)) (x := v) (by simp)).trans_eq hcard)
+    (hM.submatrix Subtype.val_injective) rfl
+  let e' (i : ι) : ℤ := if hi : i = v then 1 else e ⟨i, hi⟩
+  have he' i : 0 < e' i := by by_cases hi : i = v <;> simp [e', hi, he]
+  have aux (j) (hj : j ≠ v) : |M w v| * e' w * M v j = |M v w| * e' j * M j v := by
+    grind [hM.zero_comm, hM.offDiag_nonpos v j hj.symm, hM.offDiag_nonpos j v hj]
+  have aux' (i : ι) (hi : i ≠ v) (j) (hj : j ≠ v) : e' i * M i j = e' j * M j i := by
+    simpa [e', hi, hj, diagonal_mul] using hsub.apply ⟨j, hj⟩ ⟨i, hi⟩
+  exact .mk_of_forall_ne (k := v) e' he' aux' ⟨|M v w|, abs_pos.mpr hvw, |M w v| * e' w,
+    mul_pos (abs_pos.mpr <| (hM.zero_comm v w).not.mp hvw) (he' w), aux⟩
+
+lemma nonneg_of_mulVec_nonneg {u : ι → ℤ} (hMu : 0 ≤ M *ᵥ u) : 0 ≤ u := by
+  suffices u ⊓ 0 = 0 from inf_eq_right.mp this
+  have h₁ : u ⊓ 0 ≤ u := inf_le_left
+  have h₂ : u ⊓ 0 ≤ 0 := inf_le_right
+  refine hM.eq_zero_iff_forall.mpr fun i ↦
+    (mul_nonpos_of_nonpos_of_nonneg (h₂ i) (hMu i)).trans' ?_
+  simp_rw [mulVec, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_sum fun j _ ↦ ?_
+  rcases eq_or_ne i j with rfl | hij
+  · rcases le_total (u i) 0 with h | h <;> simp [h]
+  · exact mul_le_mul_of_nonpos_left
+      (mul_le_mul_of_nonpos_left (h₁ j) (hM.offDiag_nonpos i j hij)) (h₂ i)
+
+lemma exists_pos_and_mulVec_pos : ∃ u : ι → ℤ, (∀ i, 0 < u i) ∧ (∀ i, 0 < (M *ᵥ u) i) := by
+  obtain ⟨u, hMu⟩ : ∃ u, ∀ i, 0 < (M *ᵥ u) i :=
+    ⟨M.adjugate *ᵥ M.det, by simp [mul_adjugate, mul_self_pos.mpr hM.det_ne_zero]⟩
+  have hu : 0 ≤ u := hM.nonneg_of_mulVec_nonneg fun i ↦ (hMu i).le
+  refine ⟨u, fun i ↦ ?_, hMu⟩
+  suffices 0 < ∑ j ∈ {i}, M i j * u j by simpa [hM.diag] using this
+  exact (hMu i).trans_le <| Finset.sum_le_sum_of_subset_of_nonpos (Finset.subset_univ _)
+    fun j _ hj ↦ mul_nonpos_of_nonpos_of_nonneg (hM.offDiag_nonpos i j <| by aesop) (hu j)
+
+theorem exists_posDef : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ (diagonal d * M).PosDef :=
+  let ⟨_, hu, hMu⟩ := hM.exists_pos_and_mulVec_pos
+  exists_posDef_diagonal_mul_of_isPosSymmetrizable hM.offDiag_nonpos hM.isPosSymmetrizable hu hMu
+
+lemma det_pos :
+    0 < M.det := by
+  obtain ⟨d, hd, hd'⟩ := hM.exists_posDef
+  replace hd : 0 < (diagonal d).det := by simpa using Finset.prod_pos fun i a ↦ hd i
+  replace hd' : 0 < (diagonal d).det * M.det := by simpa only [← det_mul] using hd'.det_pos
+  nlinarith
+
+protected lemma isUnit_map (k : Type*) [Field k] [CharZero k] :
+    IsUnit <| M.map (Int.cast : ℤ → k) := by
+  suffices IsUnit <| (Int.castRingHom k).mapMatrix M by simpa
+  rw [Matrix.isUnit_iff_isUnit_det, ← RingHom.map_det]
+  simpa using hM.det_pos.ne'
+
+protected lemma transpose :
+    Mᵀ.IsFiniteCartan := by
+  obtain ⟨d, hd_pos, hdM⟩ := hM.exists_posDef
+  set d' : ι → ℤ := fun i ↦ ∏ j ∈ Finset.univ.erase i, d j with hd'
+  have hd'_pos (i : ι) : 0 < d' i := Finset.prod_pos fun j _ ↦ hd_pos j
+  suffices ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d' * Mᵀ) *ᵥ x) from
+    ⟨hM.toIsGeneralizedCartan.transpose, d', hd'_pos, this⟩
+  set C : ℤ := ∏ j, d j with hC
+  have hCd (i : ι) : d i * d' i = C := Finset.mul_prod_erase _ _ (Finset.mem_univ i)
+  have hsymm (i j : ι) : d' i * M j i = d' j * M i j := by
+    apply mul_left_cancel₀ (a := d i * d j) (by simp [(hd_pos _).ne'])
+    have aux : d i * M i j = d j * M j i := by simpa using hdM.isHermitian.apply j i
+    linear_combination (d j * M j i) * hCd i - (d i * M i j) * hCd j - C * aux
+  intro v hv
+  have key : (d' * v) ⬝ᵥ (diagonal d * M) *ᵥ (d' * v) = C * (v ⬝ᵥ (diagonal d' * Mᵀ) *ᵥ v) := by
+    simp only [dotProduct, mulVec, diagonal_mul, transpose_apply, Finset.mul_sum, Pi.mul_apply]
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+    linear_combination (M i j * d' j * v i * v j) * hCd i - (C * v i * v j) * hsymm i j
+  have hpos := hdM.dotProduct_mulVec_pos (x := d' * v) <|
+    fun h ↦ hv (funext fun i ↦ by simpa [(hd'_pos i).ne'] using congr_fun h i)
+  rw [star_trivial, key] at hpos
+  have hCpos : 0 < C := Finset.prod_pos fun j _ ↦ hd_pos j
+  rwa [← mul_pos_iff_of_pos_left hCpos]
+
+omit hM in
+@[simp] protected lemma transpose_iff :
+    Mᵀ.IsFiniteCartan ↔ M.IsFiniteCartan :=
+  ⟨fun h ↦ by simpa using h.transpose, IsFiniteCartan.transpose⟩
+
+/-- Two distinct indices are joined by at most three bonds: the `2 × 2` principal minor
+`4 - Mᵢⱼ Mⱼᵢ` is positive. -/
+lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
+  have h := (hM.submatrix (injective_pair_iff_ne.mpr hij)).det_pos
+  rw [det_fin_two] at h
+  simp [hM.diag] at h
+  linarith
+
+lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
+    (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
+  have h₁ := hM.offDiag_nonpos i j hij
+  have h₂ := hM.offDiag_nonpos j i hij.symm
+  have h₃ := hM.mul_lt_four hij
+  obtain h | h := eq_or_ne (M i j) 0
+  · simp [h, (hM.zero_comm i j).mp h]
+  have h' : M j i ≠ 0 := by simpa [hM.zero_comm] using h
+  have : -3 ≤ M i j := by nlinarith [show M j i ≤ -1 by lia]
+  have : -3 ≤ M j i := by nlinarith [show M i j ≤ -1 by lia]
+  interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
+
+end Matrix.IsFiniteCartan
+
+end

@@ -10,13 +10,11 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-!
 # Fundamental domain of a group action
 
-A set `s` is said to be a *fundamental domain* of an action of a group `G` on a measurable space `α`
+A set `s` is said to be a _fundamental domain_ of an action of a group `G` on a measurable space `α`
 with respect to a measure `μ` if
 
 * `s` is a measurable set;
-
 * the sets `g • s` over all `g : G` cover almost all points of the whole space;
-
 * the sets `g • s`, are pairwise a.e. disjoint, i.e., `μ (g₁ • s ∩ g₂ • s) = 0` whenever `g₁ ≠ g₂`;
   we require this for `g₂ = 1` in the definition, then deduce it for any two `g₁ ≠ g₂`.
 
@@ -29,7 +27,6 @@ We also generate additive versions of all theorems in this file using the `to_ad
 * We define the `HasFundamentalDomain` typeclass, in particular to be able to define the `covolume`
   of a quotient of `α` by a group `G`, which under reasonable conditions does not depend on the
   choice of fundamental domain.
-
 * We define the `QuotientMeasureEqMeasurePreimage` typeclass to describe a situation in which a
   measure `μ` on `α ⧸ G` can be computed by taking a measure `ν` on `α` of the intersection of the
   pullback with a fundamental domain.
@@ -46,23 +43,22 @@ We also generate additive versions of all theorems in this file using the `to_ad
 
 @[expose] public section
 
-
 open scoped ENNReal Pointwise Topology NNReal ENNReal MeasureTheory
 
 open MeasureTheory MeasureTheory.Measure Set Function TopologicalSpace Filter
 
 namespace MeasureTheory
 
-/-- A measurable set `s` is a *fundamental domain* for an additive action of an additive group `G`
+/-- A measurable set `s` is a _fundamental domain_ for an additive action of an additive group `G`
 on a measurable space `α` with respect to a measure `μ` if the sets `g +ᵥ s`, `g : G`, are pairwise
 a.e. disjoint and cover the whole space. -/
 structure IsAddFundamentalDomain (G : Type*) {α : Type*} [Zero G] [VAdd G α] [MeasurableSpace α]
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where
   protected nullMeasurableSet : NullMeasurableSet s μ
   protected ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g +ᵥ x ∈ s
-  protected aedisjoint : Pairwise <| (AEDisjoint μ on fun g : G => g +ᵥ s)
+  protected aedisjoint : Pairwise (AEDisjoint μ on fun g : G => g +ᵥ s)
 
-/-- A measurable set `s` is a *fundamental domain* for an action of a group `G` on a measurable
+/-- A measurable set `s` is a _fundamental domain_ for an action of a group `G` on a measurable
 space `α` with respect to a measure `μ` if the sets `g • s`, `g : G`, are pairwise a.e. disjoint and
 cover the whole space. -/
 @[to_additive IsAddFundamentalDomain]
@@ -70,7 +66,7 @@ structure IsFundamentalDomain (G : Type*) {α : Type*} [One G] [SMul G α] [Meas
     (s : Set α) (μ : Measure α := by volume_tac) : Prop where
   protected nullMeasurableSet : NullMeasurableSet s μ
   protected ae_covers : ∀ᵐ x ∂μ, ∃ g : G, g • x ∈ s
-  protected aedisjoint : Pairwise <| (AEDisjoint μ on fun g : G => g • s)
+  protected aedisjoint : Pairwise (AEDisjoint μ on fun g : G => g • s)
 
 variable {G H α β E : Type*}
 
@@ -132,7 +128,7 @@ theorem mk_of_measure_univ_le [IsFiniteMeasure μ] [Countable G] (h_meas : NullM
 
 @[to_additive]
 theorem iUnion_smul_ae_eq (h : IsFundamentalDomain G s μ) : ⋃ g : G, g • s =ᵐ[μ] univ :=
-  eventuallyEq_univ.2 <| h.ae_covers.mono fun _ ⟨g, hg⟩ =>
+  eventuallyEqSet_univ.2 <| h.ae_covers.mono fun _ ⟨g, hg⟩ =>
     mem_iUnion.2 ⟨g⁻¹, _, hg, inv_smul_smul _ _⟩
 
 @[to_additive]
@@ -147,7 +143,7 @@ theorem measure_ne_zero [Countable G] [SMulInvariantMeasure G α μ]
 @[to_additive]
 theorem mono (h : IsFundamentalDomain G s μ) {ν : Measure α} (hle : ν ≪ μ) :
     IsFundamentalDomain G s ν :=
-  ⟨h.1.mono_ac hle, hle h.2, h.aedisjoint.mono fun _ _ h => hle h⟩
+  ⟨h.nullMeasurableSet.mono_ac hle, hle h.ae_covers, h.aedisjoint.mono fun _ _ h => hle h⟩
 
 @[to_additive]
 theorem preimage_of_equiv {ν : Measure β} (h : IsFundamentalDomain G s μ) {f : β → α}
@@ -286,11 +282,10 @@ is determined by the measure of its intersection with a fundamental domain for t
   finite additive group `G`, the measure of any `G`-invariant set is determined by the measure of
   its intersection with a fundamental domain for the action of `G`. -/]
 theorem measure_eq_card_smul_of_smul_ae_eq_self [Finite G] (h : IsFundamentalDomain G s μ)
-    (t : Set α) (ht : ∀ g : G, (g • t : Set α) =ᵐ[μ] t) : μ t = Nat.card G • μ (t ∩ s) := by
+    (t : Set α) (ht : ∀ g : G, g • t =ᵐ[μ] t) : μ t = Nat.card G • μ (t ∩ s) := by
   have : Fintype G := Fintype.ofFinite G
   rw [h.measure_eq_tsum]
-  replace ht : ∀ g : G, (g • t ∩ s : Set α) =ᵐ[μ] (t ∩ s : Set α) := fun g =>
-    ae_eq_set_inter (ht g) (ae_eq_refl s)
+  replace ht (g : G) : g • t ∩ s =ᵐ[μ] t ∩ s := .inter (ht _) .rfl
   simp_rw [measure_congr (ht _), tsum_fintype, Finset.sum_const, Nat.card_eq_fintype_card,
     Finset.card_univ]
 
@@ -320,9 +315,9 @@ protected theorem measure_eq (hs : IsFundamentalDomain G s μ) (ht : IsFundament
   simpa only [setLIntegral_one] using hs.setLIntegral_eq ht (fun _ => 1) fun _ _ => rfl
 
 @[to_additive]
-protected theorem aestronglyMeasurable_on_iff {β : Type*} [TopologicalSpace β]
-    [PseudoMetrizableSpace β] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
-    {f : α → β} (hf : ∀ (g : G) (x), f (g • x) = f x) :
+protected theorem aestronglyMeasurable_on_iff {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
+    {f : α → X} (hf : ∀ (g : G) (x), f (g • x) = f x) :
     AEStronglyMeasurable f (μ.restrict s) ↔ AEStronglyMeasurable f (μ.restrict t) :=
   calc
     AEStronglyMeasurable f (μ.restrict s) ↔
@@ -444,7 +439,7 @@ theorem exists_ne_one_smul_eq (hs : IsFundamentalDomain G s μ) (htm : NullMeasu
   dsimp [Function.onFun]
   refine (Disjoint.inf_left _ ?_).inf_right _
   rw [Set.disjoint_left]
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
   refine ht x hx y hy (g₂⁻¹ * g₁) (mt inv_mul_eq_one.1 hne.symm) ?_
   rw [mul_smul, ← hxy, inv_smul_smul]
 
@@ -547,7 +542,7 @@ theorem fundamentalInterior_smul [Group H] [MulAction H α] [SMulCommClass H G �
 theorem pairwise_disjoint_fundamentalInterior :
     Pairwise (Disjoint on fun g : G => g • fundamentalInterior G s) := by
   refine fun a b hab => disjoint_left.2 ?_
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   rw [mem_fundamentalInterior] at hx hy
   refine hx.2 (a⁻¹ * b) ?_ ?_
   · rwa [Ne, inv_mul_eq_iff_eq_mul, mul_one, eq_comm]
@@ -576,7 +571,6 @@ include hs
 
 section Group
 
-
 @[to_additive MeasureTheory.IsAddFundamentalDomain.measure_addFundamentalFrontier]
 theorem measure_fundamentalFrontier : μ (fundamentalFrontier G s) = 0 := by
   simpa only [fundamentalFrontier, iUnion₂_inter, one_smul, measure_iUnion_null_iff, inter_comm s,
@@ -601,8 +595,7 @@ protected theorem fundamentalInterior : IsFundamentalDomain G (fundamentalInteri
       simp_rw [sdiff_subset_iff, ← iUnion_union_distrib, ← smul_set_union (α := G) (β := α),
         fundamentalFrontier_union_fundamentalInterior]; rfl
     refine eq_bot_mono (μ.mono <| compl_subset_compl.2 this) ?_
-    simp only [iUnion_inv_smul, compl_sdiff, ENNReal.bot_eq_zero,
-      @iUnion_smul_eq_ofPred_exists _ _ _ _ s]
+    simp only [iUnion_inv_smul, compl_sdiff, bot_eq_zero, iUnion_smul_eq_ofPred_exists (s := s)]
     exact measure_union_null
       (measure_iUnion_null fun _ => measure_smul_null hs.measure_fundamentalFrontier _) hs.ae_covers
   aedisjoint := (pairwise_disjoint_fundamentalInterior _ _).mono fun _ _ => Disjoint.aedisjoint
@@ -653,7 +646,6 @@ domain. Even though any "sensible" action should have a fundamental domain, this
 delicate question which was recently addressed by Misha Kapovich: https://arxiv.org/abs/2301.05325
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
-
 -/
 
 section HasFundamentalDomain
@@ -713,7 +705,6 @@ be pulled back. And yet here, we are describing a situation involving measures i
 
 Another viewpoint is that if a set is small enough to fit in a single fundamental domain, then its
 `ν` measure in `α` is the same as the `μ` measure of its pushforward in `α ⧸ G`.
-
 -/
 
 section QuotientMeasureEqMeasurePreimage
@@ -813,7 +804,6 @@ lemma IsFundamentalDomain.quotientMeasureEqMeasurePreimage {μ : Measure (Quotie
     QuotientMeasureEqMeasurePreimage ν μ := by
   simpa [h] using fund_dom_s.quotientMeasureEqMeasurePreimage_quotientMeasure
 
-
 /-- If a fundamental domain has volume 0, then `QuotientMeasureEqMeasurePreimage` holds. -/
 @[to_additive /-- If an additive fundamental domain has volume 0, then
 `AddQuotientMeasureEqMeasurePreimage` holds. -/]
@@ -823,8 +813,8 @@ theorem IsFundamentalDomain.quotientMeasureEqMeasurePreimage_of_zero
     QuotientMeasureEqMeasurePreimage ν (0 : Measure (Quotient α_mod_G)) := by
   apply fund_dom_s.quotientMeasureEqMeasurePreimage
   ext U meas_U
-  simp only [Measure.coe_zero, Pi.zero_apply]
-  convert! (measure_inter_null_of_null_right (h := vol_s) (Quotient.mk α_mod_G ⁻¹' U)).symm
+  simp only [zero_apply]
+  convert (measure_inter_null_of_null_right (h := vol_s) (Quotient.mk α_mod_G ⁻¹' U)).symm
   rw [measure_map_restrict_apply (meas_U := meas_U)]
 
 /-- If a measure `μ` on a quotient satisfies `QuotientMeasureEqMeasurePreimage` with respect to a
@@ -850,7 +840,7 @@ lemma QuotientMeasureEqMeasurePreimage.sigmaFiniteQuotient
     rw [fund_dom_s.measure_eq_tsum (A n)]
     exact measure_iUnion_le _
   · rw [← image_iUnion, hA']
-    refine image_univ_of_surjective (by convert! Quotient.mk'_surjective)
+    exact image_univ_of_surjective (by convert! Quotient.mk'_surjective)
 
 /-- A measure `μ` on `α ⧸ G` satisfying `QuotientMeasureEqMeasurePreimage` and having finite
 covolume is a finite measure. -/
@@ -864,7 +854,7 @@ theorem QuotientMeasureEqMeasurePreimage.isFiniteMeasure_quotient
   rw [h𝓕.projection_respects_measure (μ := μ)]
   have : Fact (ν 𝓕 < ∞) := by
     apply Fact.mk
-    convert! Ne.lt_top h
+    convert Ne.lt_top h
     exact (h𝓕.covolume_eq_volume ν).symm
   infer_instance
 
@@ -885,7 +875,6 @@ theorem QuotientMeasureEqMeasurePreimage.covolume_ne_top
 end QuotientMeasureEqMeasurePreimage
 
 section QuotientMeasureEqMeasurePreimage
-
 
 variable [Group G] [MulAction G α] [MeasureSpace α] [Countable G]
   [SMulInvariantMeasure G α volume] [MeasurableConstSMul G α]

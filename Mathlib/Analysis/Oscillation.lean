@@ -5,9 +5,9 @@ Authors: James Sundstrom
 -/
 module
 
-public import Mathlib.Data.ENNReal.Real
-public import Mathlib.Order.WellFoundedSet
 public import Mathlib.Topology.EMetricSpace.Diam
+
+import Mathlib.Order.WellFoundedSet
 
 /-!
 # Oscillation
@@ -28,7 +28,9 @@ oscillation, oscillationWithin
 
 @[expose] public section
 
-open Topology Metric Set ENNReal
+open Metric Set ENNReal
+
+open scoped Topology
 
 universe u v
 
@@ -130,13 +132,13 @@ theorem uniform_oscillationWithin (comp : IsCompact K) (hK : ∀ x ∈ K, oscill
       intro r' hr'
       grw [← hn₂, ← image_subset_iff.2 hr, hr']
     by_cases r_top : r = ⊤
-    · exact ⟨1, one_pos, 2, by simp, this 2 (by simp only [r_top, le_top])⟩
+    · exact ⟨1, one_pos, 2, by simp, this 2 (by simp [r_top])⟩
     · obtain ⟨r', hr'⟩ := exists_between (toReal_pos (ne_of_gt r0) r_top)
       use r', hr'.1, r.toReal, hr'.2, this r.toReal ofReal_toReal_le
   have S_antitone : ∀ (r₁ r₂ : ℝ), r₁ ≤ r₂ → S r₂ ⊆ S r₁ :=
     fun r₁ r₂ hr x ⟨a, ar₂, ha⟩ ↦ ⟨a, lt_of_le_of_lt hr ar₂, ha⟩
   obtain ⟨δ, δ0, hδ⟩ : ∃ r > 0, K ⊆ S r := by
-    obtain ⟨T, Tb, Tfin, hT⟩ := comp.elim_finite_subcover_image S_open S_cover
+    obtain ⟨T, Tb, Tfin, hT⟩ := comp.elim_finite_subcover_image (b := Ioi 0) S_open S_cover
     by_cases T_nonempty : T.Nonempty
     · use Tfin.isWF.min T_nonempty, Tb (Tfin.isWF.min_mem T_nonempty)
       intro x hx

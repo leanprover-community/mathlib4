@@ -6,7 +6,8 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Set.Pairwise.List
+
+import Mathlib.Data.Set.Pairwise.List
 
 /-!
 # Relations holding pairwise on finite sets
@@ -18,7 +19,6 @@ as well as the interaction of `List.Pairwise Disjoint` and the condition of
 
 public section
 
-
 open Finset
 
 variable {α ι ι' : Type*}
@@ -29,7 +29,7 @@ instance [DecidableEq α] {r : α → α → Prop} [DecidableRel r] {s : Finset 
 
 theorem Finset.pairwiseDisjoint_range_singleton :
     (Set.range (singleton : α → Finset α)).PairwiseDisjoint id := by
-  rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ h
+  rintro - ⟨a, rfl⟩ - ⟨b, rfl⟩ h
   exact disjoint_singleton.2 (ne_of_apply_ne _ h)
 
 namespace Set
@@ -38,9 +38,9 @@ theorem PairwiseDisjoint.elim_finset {s : Set ι} {f : ι → Finset α} (hs : s
     {i j : ι} (hi : i ∈ s) (hj : j ∈ s) (a : α) (hai : a ∈ f i) (haj : a ∈ f j) : i = j :=
   hs.elim hi hj (Finset.not_disjoint_iff.2 ⟨a, hai, haj⟩)
 
-section SemilatticeInf
+section PartialOrder
 
-variable [SemilatticeInf α] [OrderBot α] {s : Finset ι} {f : ι → α}
+variable [PartialOrder α] [OrderBot α] {s : Finset ι} {f : ι → α}
 
 theorem PairwiseDisjoint.image_finset_of_le [DecidableEq ι] {s : Finset ι} {f : ι → α}
     (hs : (s : Set ι).PairwiseDisjoint f) {g : ι → ι} (hf : ∀ a, f (g a) ≤ f a) :
@@ -50,9 +50,9 @@ theorem PairwiseDisjoint.image_finset_of_le [DecidableEq ι] {s : Finset ι} {f 
 
 theorem PairwiseDisjoint.attach (hs : (s : Set ι).PairwiseDisjoint f) :
     (s.attach : Set { x // x ∈ s }).PairwiseDisjoint (f ∘ Subtype.val) := fun i _ j _ hij =>
-  hs i.2 j.2 <| mt Subtype.ext hij
+  hs i.property j.property <| mt Subtype.ext hij
 
-end SemilatticeInf
+end PartialOrder
 
 variable [Lattice α] [OrderBot α]
 
@@ -73,7 +73,7 @@ end Set
 
 namespace List
 
-variable {β : Type*} [DecidableEq α] {r : α → α → Prop} {l : List α}
+variable [DecidableEq α] {r : α → α → Prop} {l : List α}
 
 theorem pairwise_of_coe_toFinset_pairwise (hl : (l.toFinset : Set α).Pairwise r) (hn : l.Nodup) :
     l.Pairwise r := by

@@ -6,6 +6,7 @@ Authors: Mario Carneiro, Rudy Peterson
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
+public import Mathlib.Data.Multiset.Fold
 
 /-!
 # Bind operation for multisets
@@ -73,14 +74,14 @@ theorem card_join (S) : card (@join α S) = sum (map card S) :=
 theorem map_join (f : α → β) (S : Multiset (Multiset α)) :
     map f (join S) = join (map (map f) S) := by
   induction S using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih]
 
 @[to_additive (attr := simp)]
 theorem prod_join [CommMonoid α] {S : Multiset (Multiset α)} :
     prod (join S) = prod (map prod S) := by
   induction S using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih]
 
 theorem rel_join {r : α → β → Prop} {s t} (h : Rel (Rel r) s t) : Rel r s.join t.join := by
@@ -91,17 +92,16 @@ theorem rel_join {r : α → β → Prop} {s t} (h : Rel (Rel r) s t) : Rel r s.
 theorem filter_join (S : Multiset (Multiset α)) (p : α → Prop) [DecidablePred p] :
     filter p (join S) = join (map (filter p) S) := by
   induction S using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih]
 
 theorem filterMap_join (S : Multiset (Multiset α)) (f : α → Option β) :
     filterMap f (join S) = join (map (filterMap f) S) := by
   induction S using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih]
 
 /-! ### Bind -/
-
 
 section Bind
 
@@ -153,9 +153,12 @@ theorem mem_bind {b s} {f : α → Multiset β} : b ∈ bind s f ↔ ∃ a ∈ s
 @[simp]
 theorem card_bind : card (s.bind f) = (s.map (card ∘ f)).sum := by simp [bind]
 
-@[congr]
 theorem bind_congr {f g : α → Multiset β} {m : Multiset α} :
     (∀ a ∈ m, f a = g a) → bind m f = bind m g := by simp +contextual [bind]
+
+@[congr]
+theorem bind_congr' {f g : α → Multiset β} {m m' : Multiset α} (hm : m = m') :
+    (∀ a ∈ m, f a = g a) → bind m f = bind m' g := by subst hm; exact bind_congr
 
 theorem bind_hcongr {β' : Type v} {m : Multiset α} {f : α → Multiset β} {f' : α → Multiset β'}
     (h : β = β') (hf : ∀ a ∈ m, f a ≍ f' a) : bind m f ≍ bind m f' := by
@@ -185,7 +188,7 @@ theorem bind_map_comm (m : Multiset α) (n : Multiset β) {f : α → β → γ}
 theorem filter_eq_bind (m : Multiset α) (p : α → Prop) [DecidablePred p] :
     filter p m = bind m (fun a => if p a then {a} else 0) := by
   induction m using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons a m ih => simp [filter_cons, ih]
 
 theorem bind_filter (m : Multiset α) (p : α → Prop) (f : α → Multiset β) [DecidablePred p] :
@@ -201,7 +204,7 @@ theorem filter_bind (m : Multiset α) (f : α → Multiset β) (p : β → Prop)
 theorem filterMap_eq_bind (m : Multiset α) (f : α → Option β) :
     filterMap f m = bind m (fun a => ((f a).map singleton).getD 0) := by
   induction m using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons a m ih => simp [filterMap_cons, ih]
 
 theorem bind_filterMap (m : Multiset α) (f : α → Option β) (g : β → Multiset γ) :
@@ -247,20 +250,17 @@ theorem le_bind {α β : Type*} {f : α → Multiset β} (S : Multiset α) {x : 
 @[simp]
 theorem attach_bind_coe (s : Multiset α) (f : α → Multiset β) :
     (s.attach.bind fun i => f i) = s.bind f :=
-  congr_arg join <| attach_map_val' _ _
+  congr(join $(attach_map_val' ..))
 
 variable {f s t}
 
 open scoped Function in -- required for scoped `on` notation
 @[simp] lemma nodup_bind :
     Nodup (bind s f) ↔ (∀ a ∈ s, Nodup (f a)) ∧ s.Pairwise (Disjoint on f) := by
-  have : ∀ a, ∃ l : List β, f a = l := fun a => Quot.induction_on (f a) fun l => ⟨l, rfl⟩
-  choose f' h' using this
-  have : f = fun a ↦ ofList (f' a) := funext h'
-  have _ : Std.Symm fun a b : List β ↦ List.Disjoint a b := { symm a b h := h.symm }
-  exact Quot.induction_on s <| by
-    unfold Function.onFun
-    simp [this, List.nodup_flatMap, pairwise_coe_iff_pairwise]
+  choose f' h' using show ∀ a, ∃ l : List β, l = f a from Quot.exists_rep ∘' f
+  refine Quot.induction_on s ?_
+  unfold Function.onFun
+  simp [← h', List.nodup_flatMap, pairwise_coe_iff_pairwise]
 
 @[simp]
 lemma dedup_bind_dedup [DecidableEq α] [DecidableEq β] (s : Multiset α) (f : α → Multiset β) :
@@ -277,13 +277,12 @@ theorem fold_bind {ι : Type*} (s : Multiset ι) (t : ι → Multiset α) (b : �
     (s.bind t).fold op ((s.map b).fold op b₀) =
     (s.map fun i => (t i).fold op (b i)).fold op b₀ := by
   induction s using Multiset.induction_on with
-  | empty => rw [zero_bind, map_zero, map_zero, fold_zero]
+  | zero => rw [zero_bind, map_zero, map_zero, fold_zero]
   | cons a ha ih => rw [cons_bind, map_cons, map_cons, fold_cons_left, fold_cons_left, fold_add, ih]
 
 end Bind
 
 /-! ### Product of two multisets -/
-
 
 section Product
 
@@ -320,7 +319,7 @@ theorem product_cons : s ×ˢ (b ::ₘ t) = (s.map fun a => (a, b)) + s ×ˢ t :
 
 @[simp]
 theorem product_singleton : ({a} : Multiset α) ×ˢ ({b} : Multiset β) = {(a, b)} := by
-  simp only [SProd.sprod, product, bind_singleton, map_singleton]
+  simp [SProd.sprod, product]
 
 @[simp]
 theorem add_product (s t : Multiset α) (u : Multiset β) : (s + t) ×ˢ u = s ×ˢ u + t ×ˢ u := by
@@ -343,7 +342,6 @@ variable {s t}
 protected theorem Nodup.product : Nodup s → Nodup t → Nodup (s ×ˢ t) :=
   Quotient.inductionOn₂ s t fun l₁ l₂ d₁ d₂ => by simp [List.Nodup.product d₁ d₂]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma map_swap_product (s : Multiset α) (t : Multiset β) :
     (s ×ˢ t).map Prod.swap = t ×ˢ s := by
   induction s using Multiset.induction <;> simp_all
@@ -356,7 +354,6 @@ lemma prod_map_product_eq_prod_prod {M : Type*} [CommMonoid M]
 end Product
 
 /-! ### Disjoint sum of multisets -/
-
 
 section Sigma
 

@@ -6,14 +6,10 @@ Authors: Anatole Dedecker, Yury Kudryashov
 module
 
 public import Mathlib.Analysis.LocallyConvex.Bounded
-public import Mathlib.Analysis.Normed.Field.Basic
-public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Hom.ContinuousEvalConst
-public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
-import Mathlib.Topology.Algebra.Module.Equiv
-import Mathlib.Topology.Algebra.SeparationQuotient.Section
 import Mathlib.Topology.Algebra.Module.UniformConvergence
+import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
 /-!
 # Topologies of uniform convergence on the space of continuous linear maps
@@ -28,14 +24,15 @@ vector space topology if the continuous linear image of any element of `𝔖` is
 of `Bornology.IsVonNBounded`).
 
 The most important examples for such topologies are:
-- the topology of bounded convergence (also called the "strong topology" on the dual space),
+
+* the topology of bounded convergence (also called the "strong topology" on the dual space),
   when `𝔖` is the set of `IsVonNBounded` subsets.
   This coincides with the operator norm topology in the case of `NormedSpace`s,
   and is declared as an instance on `E →L[𝕜] F`
-- the topology of pointwise convergence (also called "weak-\* topology"
+* the topology of pointwise convergence (also called "weak-\* topology"
   or "strong-operator topology" depending on the context), when `𝔖` is the set of finite
   sets or the set of singletons. This is declared as an instance on `PointwiseConvergenceCLM`.
-- the topology of compact convergence, when `𝔖` is the set of compact
+* the topology of compact convergence, when `𝔖` is the set of compact
   sets. This is declared as an instance on `CompactConvergenceCLM`.
 
 ## Main definitions
@@ -57,7 +54,7 @@ The most important examples for such topologies are:
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -77,12 +74,14 @@ variable {𝕜₁ 𝕜₂ : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] (
   [AddCommGroup F] [Module 𝕜₂ F]
 variable (F)
 
-/-- Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
+/--
+Given `E` and `F` two topological vector spaces and `𝔖 : Set (Set E)`, then
 `UniformConvergenceCLM σ F 𝔖` (denoted `E →SLᵤ[σ, 𝔖] F`) is a type synonym of `E →SL[σ] F` equipped
 with the "topology of uniform convergence on the elements of `𝔖`".
 
 If the continuous linear image of any element of `𝔖` is bounded, this makes `E →SL[σ] F` a
-topological vector space. -/
+topological vector space.
+-/
 @[nolint unusedArguments]
 def UniformConvergenceCLM [TopologicalSpace F] (_ : Set (Set E)) := E →SL[σ] F
 
@@ -105,6 +104,7 @@ namespace UniformConvergenceCLM
 def ofFun [TopologicalSpace F] (𝔖 : Set (Set E)) : (E →SL[σ] F) ≃ (E →SLᵤ[σ, 𝔖] F) :=
   ⟨fun x => x, fun x => x, fun _ => rfl, fun _ => rfl⟩
 
+@[macro_inline]
 instance instFunLike [TopologicalSpace F] (𝔖 : Set (Set E)) :
     FunLike (E →SLᵤ[σ, 𝔖] F) E F :=
   inferInstanceAs <| FunLike (E →SL[σ] F) E F
@@ -152,11 +152,11 @@ theorem uniformity_toTopologicalSpace_eq [UniformSpace F] [IsUniformAddGroup F] 
   rfl
 
 theorem isUniformInducing_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
-    IsUniformInducing (α := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
+    IsUniformInducing (X := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
   ⟨rfl⟩
 
 theorem isUniformEmbedding_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
-    IsUniformEmbedding (α := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
+    IsUniformEmbedding (X := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
   ⟨isUniformInducing_coeFn .., DFunLike.coe_injective⟩
 
 theorem isEmbedding_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
@@ -175,28 +175,24 @@ instance instAddCommGroup [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 :
   inferInstanceAs <| AddCommGroup (E →SL[σ] F)
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsNegApply (E →SLᵤ[σ, 𝔖] F) E F where
-  neg_apply _ _ := rfl
+    IsNegApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias neg_apply := neg_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsAddApply (E →SLᵤ[σ, 𝔖] F) E F where
-  add_apply _ _ _ := rfl
+    IsAddApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias add_apply := add_apply
 
 @[deprecated (since := "2026-06-10")] protected alias sum_apply := sum_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsSubApply (E →SLᵤ[σ, 𝔖] F) E F where
-  sub_apply _ _ _ := rfl
+    IsSubApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias sub_apply := sub_apply
 
 instance [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
-    IsZeroApply (E →SLᵤ[σ, 𝔖] F) E F where
-  zero_apply _ := rfl
+    IsZeroApply (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias coe_zero := FunLike.coe_zero
 
@@ -235,8 +231,7 @@ instance instDistribMulAction (M : Type*) [Monoid M] [DistribMulAction M F] [SMu
 
 instance {M : Type*} [Monoid M] [DistribMulAction M F] [SMulCommClass 𝕜₂ M F]
     [TopologicalSpace F] [ContinuousConstSMul M F] (𝔖 : Set (Set E)) :
-    IsSMulApply M (E →SLᵤ[σ, 𝔖] F) E F where
-  smul_apply _ _ _ := rfl
+    IsSMulApply M (E →SLᵤ[σ, 𝔖] F) where
 
 @[deprecated (since := "2026-06-10")] protected alias smul_apply := smul_apply
 
@@ -373,7 +368,7 @@ theorem isUniformInducing_postcomp
     {𝕜₃ : Type*} [NormedField 𝕜₃] [Module 𝕜₃ G]
     {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ] [UniformSpace F] [IsUniformAddGroup F]
     (g : F →SL[τ] G) (hg : IsUniformInducing g) (𝔖 : Set (Set E)) :
-    IsUniformInducing (α := E →SLᵤ[σ, 𝔖] F) (β := E →SLᵤ[ρ, 𝔖] G)
+    IsUniformInducing (X := E →SLᵤ[σ, 𝔖] F) (Y := E →SLᵤ[ρ, 𝔖] G)
       g.comp := by
   rw [← (isUniformInducing_coeFn _ _ _).of_comp_iff]
   exact (UniformOnFun.postcomp_isUniformInducing hg).comp (isUniformInducing_coeFn _ _ _)
@@ -384,7 +379,7 @@ theorem isUniformEmbedding_postcomp
     {𝕜₃ : Type*} [NormedField 𝕜₃] [Module 𝕜₃ G]
     {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ] [UniformSpace F] [IsUniformAddGroup F]
     (g : F →SL[τ] G) (hg : IsUniformEmbedding g) (𝔖 : Set (Set E)) :
-    IsUniformEmbedding (α := E →SLᵤ[σ, 𝔖] F) (β := E →SLᵤ[ρ, 𝔖] G)
+    IsUniformEmbedding (X := E →SLᵤ[σ, 𝔖] F) (Y := E →SLᵤ[ρ, 𝔖] G)
       g.comp :=
   .mk (isUniformInducing_postcomp _ g hg.isUniformInducing _) fun _ _ ↦ g.cancel_left hg.injective
 
@@ -399,7 +394,7 @@ theorem completeSpace [UniformSpace F] [IsUniformAddGroup F] [ContinuousSMul �
   apply IsClosed.isComplete
   have H₁ : IsClosed {f : E →ᵤ[𝔖] F | Continuous ((UniformOnFun.toFun 𝔖) f)} :=
     UniformOnFun.isClosed_setOfPred_continuous h𝔖
-  convert!
+  convert
     H₁.inter <|
       (LinearMap.isClosed_range_coe E F σ).preimage
         (UniformOnFun.uniformContinuous_toFun h𝔖U).continuous
@@ -410,7 +405,7 @@ variable {𝔖₁ 𝔖₂ : Set (Set E)}
 theorem uniformSpace_mono [UniformSpace F] [IsUniformAddGroup F] (h : 𝔖₂ ⊆ 𝔖₁) :
     instUniformSpace σ F 𝔖₁ ≤ instUniformSpace σ F 𝔖₂ := by
   simp_rw [uniformSpace_eq]
-  exact UniformSpace.comap_mono (UniformOnFun.mono (le_refl _) h)
+  exact UniformSpace.comap_monotone (UniformOnFun.mono (le_refl _) h)
 
 theorem topologicalSpace_mono [TopologicalSpace F] [IsTopologicalAddGroup F] (h : 𝔖₂ ⊆ 𝔖₁) :
     instTopologicalSpace σ F 𝔖₁ ≤ instTopologicalSpace σ F 𝔖₂ := by
@@ -447,7 +442,7 @@ protected theorem continuous_of_continuous_uncurry [AddCommGroup G]
   rcases RingHom.surjective τ (σ c) with ⟨d, hd⟩
   have d_ne : d ≠ 0 := by rwa [← map_ne_zero τ, hd, map_ne_zero σ]
   filter_upwards [(set_smul_mem_nhds_zero_iff d_ne).mpr hV]
-  rintro _ ⟨a, ha, rfl⟩ x hx
+  rintro - ⟨a, ha, rfl⟩ x hx
   rw [map_smulₛₗ, hd, smul_apply, ← map_smulₛₗ]
   exact @hVW ⟨_, _⟩ ⟨ha, hc hx⟩
 
@@ -489,7 +484,7 @@ variable (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
 
 set_option backward.isDefEq.respectTransparency false in
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
@@ -506,7 +501,7 @@ def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 
         (UniformConvergenceCLM.isEmbedding_coeFn _ _ _).continuous
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def postcompUniformConvergenceCLM [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]

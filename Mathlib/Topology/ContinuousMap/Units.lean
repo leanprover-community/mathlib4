@@ -6,7 +6,7 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.Normed.Ring.Units
-public import Mathlib.Algebra.Algebra.Spectrum.Basic
+public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.ContinuousMap.Algebra
 
 /-!
@@ -17,7 +17,6 @@ and `M` has some monoid structure compatible with its topology.
 -/
 
 @[expose] public section
-
 
 variable {X M R 𝕜 : Type*} [TopologicalSpace X]
 
@@ -42,8 +41,7 @@ def unitsLift : C(X, Mˣ) ≃ C(X, M)ˣ where
       inv_val := ext fun _ => Units.inv_mul _ }
   invFun f :=
     { toFun := fun x =>
-        ⟨(f : C(X, M)) x, (↑f⁻¹ : C(X, M)) x,
-          ContinuousMap.congr_fun f.mul_inv x, ContinuousMap.congr_fun f.inv_mul x⟩
+        ⟨(f : C(X, M)) x, (↑f⁻¹ : C(X, M)) x, congr($f.mul_inv x), congr($f.inv_mul x)⟩
       continuous_toFun := continuous_induced_rng.2 <|
         (f : C(X, M)).continuous.prodMk <|
         MulOpposite.continuous_op.comp (↑f⁻¹ : C(X, M)).continuous }
@@ -54,9 +52,12 @@ lemma unitsLift_apply_inv_apply (f : C(X, Mˣ)) (x : X) :
   rfl
 
 @[to_additive (attr := simp)]
-lemma unitsLift_symm_apply_apply_inv' (f : C(X, M)ˣ) (x : X) :
+lemma unitsLift_symm_apply_apply_inv (f : C(X, M)ˣ) (x : X) :
     (ContinuousMap.unitsLift.symm f x)⁻¹ = (↑f⁻¹ : C(X, M)) x := by
   rfl
+
+@[to_additive (attr := deprecated (since := "2026-11-23"))]
+alias unitsLift_symm_apply_apply_inv' := ContinuousMap.unitsLift_symm_apply_apply_inv
 
 end Monoid
 

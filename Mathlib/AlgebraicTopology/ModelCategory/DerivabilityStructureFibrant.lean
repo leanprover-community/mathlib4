@@ -13,12 +13,11 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Construc
 
 We show that the inclusion of the full subcategory of fibrant objects
 in a model category is a right derivability structure. This is
-Corollaire 10.10 in [the paper by Kahn and Maltsiniotis][KahnMaltsiniotis2008].
+Corollaire 10.10 in {cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis].
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
-
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 universe v u

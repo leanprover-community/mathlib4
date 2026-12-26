@@ -6,8 +6,7 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 module
 
 public import Mathlib.Algebra.GroupWithZero.Divisibility
-public import Mathlib.Data.Nat.SuccPred
-public import Mathlib.Order.SuccPred.InitialSeg
+public import Mathlib.Order.SuccPred.Nat
 public import Mathlib.SetTheory.Ordinal.Basic
 
 /-!
@@ -68,7 +67,7 @@ theorem lift_add (a b : Ordinal.{v}) : lift.{u} (a + b) = lift.{u} a + lift.{u} 
 theorem lift_add_one (a : Ordinal.{v}) : lift.{u} (a + 1) = lift.{u} a + 1 := by
   simp
 
--- TODO: deprecate
+@[deprecated lift_add_one +typeChanged (since := "2026-06-17")]
 theorem lift_succ (a : Ordinal.{v}) : lift.{u} (succ a) = succ (lift.{u} a) :=
   lift_add_one a
 
@@ -109,17 +108,14 @@ theorem add_le_add_iff_right {a b : Ordinal} : ∀ n : ℕ, a + n ≤ b + n ↔ 
 theorem add_right_cancel {a b : Ordinal} (n : ℕ) : a + n = b + n ↔ a = b := by
   simp only [le_antisymm_iff, add_le_add_iff_right]
 
-@[simp]
-theorem add_eq_zero_iff {a b : Ordinal} : a + b = 0 ↔ a = 0 ∧ b = 0 :=
-  inductionOn₂ a b fun α r _ β s _ => by
-    simp_rw [← type_sum_lex, type_eq_zero_iff_isEmpty]
-    exact isEmpty_sum
+@[deprecated (since := "2026-07-07")]
+alias left_eq_zero_of_add_eq_zero := eq_zero_of_add_right
 
-theorem left_eq_zero_of_add_eq_zero {a b : Ordinal} (h : a + b = 0) : a = 0 :=
-  (add_eq_zero_iff.1 h).1
+@[deprecated (since := "2026-07-07")]
+alias right_eq_zero_of_add_eq_zero := eq_zero_of_add_left
 
-theorem right_eq_zero_of_add_eq_zero {a b : Ordinal} (h : a + b = 0) : b = 0 :=
-  (add_eq_zero_iff.1 h).2
+@[deprecated (since := "2026-07-07")]
+alias add_eq_zero_iff := add_eq_zero
 
 /-! ### Limit ordinals -/
 
@@ -149,11 +145,13 @@ theorem one_lt_of_isSuccLimit {o : Ordinal} (h : IsSuccLimit o) : 1 < o :=
 theorem zero_or_succ_or_isSuccLimit (o : Ordinal) : o = 0 ∨ o ∈ range succ ∨ IsSuccLimit o := by
   simpa using isMin_or_mem_range_succ_or_isSuccLimit o
 
-/-- Limit induction on ordinals: if one can prove a property by induction at successor ordinals and
+/--
+Limit induction on ordinals: if one can prove a property by induction at successor ordinals and
 at limit ordinals, then it holds for all ordinals.
 
 Note that this is just a special (though sometimes convenient) case of the more general
-well-founded recursion `WellFoundedLT.fix`. -/
+well-founded recursion `WellFoundedLT.fix`.
+-/
 @[elab_as_elim]
 def limitRecOn {motive : Ordinal → Sort*} (o : Ordinal)
     (zero : motive 0) (add_one : ∀ o, motive o → motive (o + 1))
@@ -169,11 +167,6 @@ theorem limitRecOn_add_one {motive} (o H₁ H₂ H₃) :
     @limitRecOn motive (o + 1) H₁ H₂ H₃ = H₂ o (@limitRecOn motive o H₁ H₂ H₃) :=
   SuccOrder.limitRecOn_succ ..
 
-@[deprecated limitRecOn_add_one (since := "2026-05-21")]
-theorem limitRecOn_succ {motive} (o H₁ H₂ H₃) :
-    @limitRecOn motive (succ o) H₁ H₂ H₃ = H₂ o (@limitRecOn motive o H₁ H₂ H₃) :=
-  limitRecOn_add_one ..
-
 @[simp]
 theorem limitRecOn_limit {motive} (o H₁ H₂ H₃ h) :
     @limitRecOn motive o H₁ H₂ H₃ = H₃ o h fun x _h => @limitRecOn motive x H₁ H₂ H₃ :=
@@ -186,20 +179,6 @@ theorem enum_succ_eq_top {o : Ordinal} :
     enum (α := (succ o).ToType) (· < ·) ⟨o, type_toType _ ▸ lt_succ o⟩ = ⊤ :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
-@[deprecated isSuccPrelimit_type_lt_iff (since := "2026-04-12")]
-theorem has_succ_of_type_succ_lt {α} {r : α → α → Prop} [wo : IsWellOrder α r]
-    (h : ∀ a < type r, succ a < type r) (x : α) : ∃ y, r x y := by
-  use enum r ⟨succ (typein r x), h _ (typein_lt_type r x)⟩
-  convert! enum_lt_enum.mpr _
-  · rw [enum_typein]
-  · rw [Subtype.mk_lt_mk, lt_succ_iff]
-
-@[deprecated isSuccPrelimit_type_lt_iff (since := "2026-04-12")]
-theorem toType_noMax_of_succ_lt {o : Ordinal} (ho : ∀ a < o, succ a < o) : NoMaxOrder o.ToType :=
-  ⟨has_succ_of_type_succ_lt (type_toType _ ▸ ho)⟩
-
-set_option backward.isDefEq.respectTransparency false in
 theorem bounded_singleton {r : α → α → Prop} [IsWellOrder α r] (hr : IsSuccLimit (type r)) (x) :
     Bounded r {x} := by
   refine ⟨enum r ⟨succ (typein r x), hr.succ_lt (typein_lt_type r x)⟩, ?_⟩
@@ -218,10 +197,6 @@ def pred (o : Ordinal) : Ordinal :=
 @[simp]
 theorem pred_add_one (o) : pred (o + 1) = o :=
   isSuccPrelimitRecOn_succ ..
-
-@[deprecated pred_add_one (since := "2026-05-25")]
-theorem pred_succ (o) : pred (succ o) = o :=
-  pred_add_one o
 
 theorem pred_eq_of_isSuccPrelimit {o} : IsSuccPrelimit o → pred o = o :=
   isSuccPrelimitRecOn_of_isSuccPrelimit _ _
@@ -249,14 +224,16 @@ theorem pred_le_self (o) : pred o ≤ o := by
   simp
 
 /-- `Ordinal.pred` and `Order.succ` form a Galois insertion. -/
-def pred_succ_gi : GaloisInsertion pred succ :=
+def predSuccGi : GaloisInsertion pred succ :=
   GaloisConnection.toGaloisInsertion @pred_le_iff_le_succ (by simp)
 
+@[deprecated (since := "2026-10-09")] alias pred_succ_gi := predSuccGi
+
 theorem pred_surjective : Function.Surjective pred :=
-  pred_succ_gi.l_surjective
+  predSuccGi.l_surjective
 
 theorem self_le_succ_pred (o) : o ≤ succ (pred o) :=
-  pred_succ_gi.gc.le_u_l o
+  predSuccGi.gc.le_u_l o
 
 theorem pred_eq_iff_isSuccPrelimit {o} : pred o = o ↔ IsSuccPrelimit o := by
   obtain ⟨a, rfl⟩ | ho := mem_range_succ_or_isSuccPrelimit o
@@ -396,12 +373,18 @@ instance monoid : Monoid Ordinal.{u} where
   mul_assoc a b c :=
     Quotient.inductionOn₃ a b c fun _ _ _ ↦
       .symm <| Quotient.sound ⟨⟨prodAssoc .., by grind [Prod.mk.injEq]⟩⟩
-  mul_one a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_def]⟩⟩
-  one_mul a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨prodPUnit α, by simp [Prod.lex_def]⟩⟩
+  mul_one a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_iff]⟩⟩
+  one_mul a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨prodPUnit α, by simp [Prod.lex_iff]⟩⟩
 
 @[simp]
 theorem type_prod_lex {α β : Type u} (r : α → α → Prop) (s : β → β → Prop) [IsWellOrder α r]
     [IsWellOrder β s] : type (Prod.Lex s r) = type r * type s :=
+  rfl
+
+-- TODO: fix precedence of `typeLT` so that `typeLT β * typeLT α` parses correctly
+@[simp]
+theorem type_lt_prod_lex {α β : Type u} [LinearOrder α] [LinearOrder β]
+    [WellFoundedLT α] [WellFoundedLT β] : typeLT (α ×ₗ β) = (typeLT β) * (typeLT α) :=
   rfl
 
 private theorem mul_eq_zero' {a b : Ordinal} : a * b = 0 ↔ a = 0 ∨ b = 0 := by
@@ -429,7 +412,7 @@ theorem card_mul (a b) : card (a * b) = card a * card b :=
 
 instance leftDistribClass : LeftDistribClass Ordinal where
   left_distrib a b c := Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ↦
-    Quotient.sound ⟨⟨sumProdDistrib .., by simp [Prod.lex_def]⟩⟩
+    Quotient.sound ⟨⟨sumProdDistrib .., by simp [Prod.lex_iff]⟩⟩
 
 theorem mul_succ (a b : Ordinal) : a * succ b = a * b + a :=
   mul_add_one a b
@@ -439,25 +422,25 @@ instance mulLeftMono : MulLeftMono Ordinal.{u} :=
     Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ⟨f⟩ => by
       refine
         (RelEmbedding.ofMonotone (fun a : α × γ => (f a.1, a.2)) fun a b h => ?_).ordinal_type_le
-      obtain ⟨-, -, h'⟩ | ⟨-, h'⟩ := h
+      obtain h' | ⟨he, h'⟩ := h
       · exact Prod.Lex.left _ _ (f.toRelEmbedding.map_rel_iff.2 h')
-      · exact Prod.Lex.right _ h'⟩
+      · exact Prod.lex_iff.mpr (.inr ⟨by simp [he], h'⟩)⟩
 
 instance mulRightMono : MulRightMono Ordinal.{u} :=
   ⟨fun c a b =>
     Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ⟨f⟩ => by
       refine
         (RelEmbedding.ofMonotone (fun a : γ × α => (a.1, f a.2)) fun a b h => ?_).ordinal_type_le
-      obtain ⟨-, -, h'⟩ | ⟨-, h'⟩ := h
+      obtain h' | ⟨he, h'⟩ := h
       · exact Prod.Lex.left _ _ h'
-      · exact Prod.Lex.right _ (f.toRelEmbedding.map_rel_iff.2 h')⟩
+      · exact Prod.lex_iff.mpr (.inr ⟨he, f.toRelEmbedding.map_rel_iff.2 h'⟩)⟩
 
 theorem le_mul_left (a : Ordinal) {b : Ordinal} (hb : 0 < b) : a ≤ a * b := by
-  convert! mul_le_mul_right (one_le_iff_pos.2 hb) a
+  convert mul_le_mul_right (one_le_iff_pos.2 hb) a
   rw [mul_one a]
 
 theorem le_mul_right (a : Ordinal) {b : Ordinal} (hb : 0 < b) : a ≤ b * a := by
-  convert! mul_le_mul_left (one_le_iff_pos.2 hb) a
+  convert mul_le_mul_left (one_le_iff_pos.2 hb) a
   rw [one_mul a]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -508,9 +491,6 @@ theorem isSuccLimit_mul_right {a b : Ordinal} (a0 : 0 < a) (l : IsSuccLimit b) :
     IsSuccLimit (a * b) :=
   (isNormal_mul_right a0).map_isSuccLimit l
 
-@[deprecated (since := "2026-02-01")]
-alias isSuccLimit_mul := isSuccLimit_mul_right
-
 theorem isSuccPrelimit_mul_right {a b : Ordinal} (hb : IsSuccLimit b) : IsSuccPrelimit (a * b) := by
   obtain rfl | ha := eq_zero_or_pos a
   · rw [zero_mul]
@@ -536,8 +516,6 @@ theorem nsmul_eq_mul : ∀ (n : ℕ) (a : Ordinal), n • a = a * n
   | 0, a => by rw [zero_nsmul, Nat.cast_zero, mul_zero]
   | n + 1, a => by rw [succ_nsmul, nsmul_eq_mul, Nat.cast_add_one, mul_add_one]
 
-@[deprecated (since := "2026-03-14")] alias smul_eq_mul := nsmul_eq_mul
-
 private theorem add_mul_limit_aux {a b c : Ordinal} (ba : b + a = a) (l : IsSuccLimit c)
     (IH : ∀ c' < c, (a + b) * succ c' = a * succ c' + b) : (a + b) * c = a * c :=
   le_antisymm
@@ -552,13 +530,13 @@ theorem add_mul_add_one {a b : Ordinal} (c) (ba : b + a = a) :
   | add_one c IH => rw [mul_add_one, IH, ← add_assoc, add_assoc _ b, ba, ← mul_add_one]
   | limit c l IH => rw [mul_add_one, add_mul_limit_aux ba l IH, mul_add_one, add_assoc]
 
--- TODO: deprecate
+@[deprecated add_mul_add_one +typeChanged (since := "2026-06-17")]
 theorem add_mul_succ {a b : Ordinal} (c) (ba : b + a = a) : (a + b) * succ c = a * succ c + b :=
   add_mul_add_one c ba
 
 theorem add_mul_of_isSuccLimit {a b c : Ordinal} (ba : b + a = a) (l : IsSuccLimit c) :
     (a + b) * c = a * c :=
-  add_mul_limit_aux ba l fun c' _ => add_mul_succ c' ba
+  add_mul_limit_aux ba l fun c' _ => add_mul_add_one c' ba
 
 protected theorem mul_two (o : Ordinal) : o * 2 = o + o := by
   rw [← one_add_one_eq_two, mul_add, mul_one]
@@ -598,14 +576,6 @@ theorem lt_div {a b c : Ordinal} (h : c ≠ 0) : a < b / c ↔ c * succ a ≤ b 
   rw [← not_le, div_le h, not_lt]
 
 theorem div_pos {b c : Ordinal} (h : c ≠ 0) : 0 < b / c ↔ c ≤ b := by simp [lt_div h]
-
-@[deprecated mul_le_iff_le_div (since := "2026-02-27")]
-theorem le_div {a b c : Ordinal} (c0 : c ≠ 0) : a ≤ b / c ↔ c * a ≤ b :=
-  (mul_le_iff_le_div c0).symm
-
-@[deprecated lt_mul_iff_div_lt (since := "2026-02-27")]
-theorem div_lt {a b c : Ordinal} (b0 : b ≠ 0) : a / b < c ↔ a < b * c :=
-  (lt_mul_iff_div_lt b0).symm
 
 theorem div_le_of_le_mul {a b c : Ordinal} (h : a ≤ b * c) : a / b ≤ c := by
   obtain rfl | b0 := eq_or_ne b 0
@@ -650,14 +620,14 @@ theorem mul_add_div_mul {a c : Ordinal} (hc : c < a) (b d : Ordinal) :
   · have H := mul_ne_zero hc.ne_zero hd
     apply le_antisymm
     · rw [← lt_succ_iff, ← lt_mul_iff_div_lt H, mul_assoc]
-      · grw [hc, ← mul_succ]
-        gcongr
-        rw [succ_le_iff]
-        exact lt_mul_succ_div b hd
+      grw [hc, ← mul_succ]
+      gcongr
+      rw [succ_le_iff]
+      exact lt_mul_succ_div b hd
     · grw [← mul_le_iff_le_div H, mul_assoc, mul_div_le b d, ← le_self_add]
 
 theorem mul_div_mul_cancel {a : Ordinal} (ha : a ≠ 0) (b c) : a * b / (a * c) = b / c := by
-  convert! mul_add_div_mul (pos_iff_ne_zero.2 ha) b c using 1
+  convert mul_add_div_mul (pos_iff_ne_zero.2 ha) b c using 1
   rw [add_zero]
 
 theorem div_eq {a b c : Ordinal} (hle : b * c ≤ a) (hlt : a < b * (c + 1)) : a / b = c := by
@@ -799,7 +769,7 @@ theorem mul_add_mod_mul {w x : Ordinal} (hw : w < x) (y z : Ordinal) :
 theorem mul_mod_mul (x y z : Ordinal) : (x * y) % (x * z) = x * (y % z) := by
   obtain rfl | hx := eq_zero_or_pos x
   · simp
-  · convert! mul_add_mod_mul hx y z using 1 <;>
+  · convert mul_add_mod_mul hx y z using 1 <;>
     rw [add_zero]
 
 theorem mod_mod_of_dvd (a : Ordinal) {b c : Ordinal} (h : c ∣ b) : a % b % c = a % c := by
@@ -830,15 +800,6 @@ theorem exists_lt_mul {b c : Ordinal} {P : Ordinal → Prop} :
 instance instCharZero : CharZero Ordinal := by
   refine ⟨fun a b h ↦ ?_⟩
   rwa [← Cardinal.ord_natCast, ← Cardinal.ord_natCast, Cardinal.ord_inj, Nat.cast_inj] at h
-
-@[deprecated Nat.cast_add_one_comm (since := "2026-05-10")]
-theorem one_add_natCast (m : ℕ) : 1 + (m : Ordinal) = succ m :=
-  m.cast_add_one_comm.symm
-
-@[deprecated Nat.cast_add_one_comm (since := "2026-05-10")]
-theorem one_add_ofNat (m : ℕ) [m.AtLeastTwo] :
-    1 + (ofNat(m) : Ordinal) = Order.succ (OfNat.ofNat m : Ordinal) :=
-  m.cast_add_one_comm.symm
 
 @[simp, norm_cast]
 theorem natCast_mul (m : ℕ) : ∀ n : ℕ, ((m * n : ℕ) : Ordinal) = m * n
@@ -876,8 +837,130 @@ theorem lift_natCast : ∀ n : ℕ, lift.{u, v} n = n
 
 @[simp]
 theorem lift_ofNat (n : ℕ) [n.AtLeastTwo] :
-    lift.{u, v} ofNat(n) = OfNat.ofNat n :=
+    lift.{u, v} ofNat(n) = ofNat(n) :=
   lift_natCast n
+
+@[simp]
+theorem lift_eq_natCast_iff {a : Ordinal.{u}} {n : ℕ} : lift.{v} a = n ↔ a = n :=
+  lift_injective.eq_iff' (lift_natCast n)
+
+@[simp]
+theorem lift_eq_ofNat_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    lift.{v} a = ofNat(n) ↔ a = ofNat(n) :=
+  lift_eq_natCast_iff
+
+@[simp]
+theorem lift_eq_zero {a : Ordinal.{v}} : lift.{u} a = 0 ↔ a = 0 :=
+  lift_injective.eq_iff' lift_zero
+
+@[simp]
+theorem lift_eq_one {a : Ordinal.{v}} : lift.{u} a = 1 ↔ a = 1 :=
+  lift_injective.eq_iff' lift_one
+
+@[simp]
+theorem lift_eq_omega0 {a : Ordinal.{v}} : lift.{u} a = ω ↔ a = ω :=
+  lift_injective.eq_iff' lift_omega0
+
+@[simp]
+theorem natCast_eq_lift_iff {n : ℕ} {a : Ordinal.{u}} :
+    (n : Ordinal) = lift.{v} a ↔ (n : Ordinal) = a := by
+  rw [← lift_natCast.{v, u} n, lift_inj]
+
+@[simp]
+theorem ofNat_eq_lift_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    ofNat(n) = lift.{v} a ↔ ofNat(n) = a :=
+  natCast_eq_lift_iff
+
+@[simp]
+theorem zero_eq_lift_iff {a : Ordinal.{u}} :
+    0 = lift.{v} a ↔ 0 = a := by
+  simp [eqComm]
+
+@[simp]
+theorem one_eq_lift_iff {a : Ordinal.{u}} :
+    1 = lift.{v} a ↔ 1 = a := by
+  simp [eqComm]
+
+@[simp]
+theorem omega0_eq_lift_iff {a : Ordinal.{u}} :
+    ω = lift.{v} a ↔ ω = a := by
+  simp [eqComm]
+
+@[simp]
+theorem lift_le_natCast_iff {a : Ordinal.{u}} {n : ℕ} : lift.{v} a ≤ n ↔ a ≤ n := by
+  rw [← lift_natCast.{v, u}, lift_le]
+
+@[simp]
+theorem lift_le_ofNat_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    lift.{v} a ≤ ofNat(n) ↔ a ≤ ofNat(n) :=
+  lift_le_natCast_iff
+
+@[simp]
+theorem lift_le_one_iff {a : Ordinal.{u}} :
+    lift.{v} a ≤ 1 ↔ a ≤ 1 := by
+  simpa using lift_le_natCast_iff (n := 1)
+
+@[simp]
+theorem lift_le_omega0_iff {a : Ordinal.{u}} :
+    lift.{v} a ≤ ω ↔ a ≤ ω := by
+  simpa using lift_le (b := ω)
+
+@[simp]
+theorem natCast_le_lift_iff {n : ℕ} {a : Ordinal.{u}} : n ≤ lift.{v} a ↔ n ≤ a := by
+  rw [← lift_natCast.{v, u}, lift_le]
+
+@[simp]
+theorem ofNat_le_lift_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    ofNat(n) ≤ lift.{v} a ↔ ofNat(n) ≤ a :=
+  natCast_le_lift_iff
+
+@[simp]
+theorem one_le_lift_iff {a : Ordinal.{u}} :
+    1 ≤ lift.{v} a ↔ 1 ≤ a := by
+  simpa using natCast_le_lift_iff (n := 1)
+
+@[simp]
+theorem omega0_le_lift_iff {a : Ordinal.{u}} :
+    ω ≤ lift.{v} a ↔ ω ≤ a := by
+  simpa using lift_le (a := ω)
+
+@[simp]
+theorem lift_lt_natCast_iff {a : Ordinal.{u}} {n : ℕ} : lift.{v} a < n ↔ a < n := by
+  rw [← lift_natCast.{v, u}, lift_lt]
+
+@[simp]
+theorem lift_lt_ofNat_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    lift.{v} a < ofNat(n) ↔ a < ofNat(n) :=
+  lift_lt_natCast_iff
+
+@[simp]
+theorem lift_lt_omega0_iff {a : Ordinal.{u}} :
+    lift.{v} a < ω ↔ a < ω := by
+  simpa using lift_lt (b := ω)
+
+@[simp]
+theorem natCast_lt_lift_iff {n : ℕ} {a : Ordinal.{u}} : n < lift.{v} a ↔ n < a := by
+  rw [← lift_natCast.{v, u}, lift_lt]
+
+@[simp]
+theorem ofNat_lt_lift_iff {a : Ordinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    ofNat(n) < lift.{v} a ↔ ofNat(n) < a :=
+  natCast_lt_lift_iff
+
+@[simp]
+theorem zero_lt_lift_iff {a : Ordinal.{u}} :
+    0 < lift.{v} a ↔ 0 < a := by
+  simpa using natCast_lt_lift_iff (n := 0)
+
+@[simp]
+theorem one_lt_lift_iff {a : Ordinal.{u}} :
+    1 < lift.{v} a ↔ 1 < a := by
+  simpa using natCast_lt_lift_iff (n := 1)
+
+@[simp]
+theorem omega0_lt_lift_iff {a : Ordinal.{u}} :
+    ω < lift.{v} a ↔ ω < a := by
+  simpa using lift_lt (a := ω)
 
 @[simp]
 theorem typein_lt_nat (x : ℕ) : typein LT.lt x = x := by
@@ -891,7 +974,6 @@ theorem typein_lt_fin {n : ℕ} (x : Fin n) : typein LT.lt x = x := by
   rw [← type_Iio_lt, type_fintype, Nat.cast_inj]
   exact Fintype.card_fin_lt_of_le x.is_le'
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem enum_lt_fin {n : ℕ} (x : Fin n) : enum LT.lt ⟨x, by simp⟩ = x := by
   simp [← typein_inj LT.lt]
@@ -905,9 +987,10 @@ theorem lt_omega0 {o : Ordinal} : o < ω ↔ ∃ n : ℕ, o = n := by
 theorem natCast_lt_omega0 (n : ℕ) : ↑n < ω :=
   lt_omega0.2 ⟨_, rfl⟩
 
-@[deprecated (since := "2026-03-08")] alias nat_lt_omega0 := natCast_lt_omega0
+@[simp]
+theorem ofNat_lt_omega0 (n : ℕ) [n.AtLeastTwo] : ofNat(n) < ω :=
+  natCast_lt_omega0 n
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem enum_lt_nat (x : ℕ) : enum LT.lt ⟨x, by simp⟩ = x := by
   simp [← typein_inj LT.lt]
@@ -919,8 +1002,6 @@ theorem eq_natCast_or_omega0_le (o : Ordinal) : (∃ n : ℕ, o = n) ∨ ω ≤ 
   obtain ho | ho := lt_or_ge o ω
   · exact Or.inl <| lt_omega0.1 ho
   · exact Or.inr ho
-
-@[deprecated (since := "2026-03-12")] alias eq_nat_or_omega0_le := eq_natCast_or_omega0_le
 
 @[simp]
 theorem natCast_image_Iio (n : ℕ) : Nat.cast '' Set.Iio n = Set.Iio (n : Ordinal) := by
@@ -960,7 +1041,7 @@ theorem natCast_add_omega0 (n : ℕ) : n + ω = ω := by
   obtain ⟨b, hb', hb⟩ := (lt_add_iff omega0_ne_zero).1 ha
   obtain ⟨m, rfl⟩ := lt_omega0.1 hb'
   apply hb.trans_lt
-  exact_mod_cast natCast_lt_omega0 (n + m)
+  exact mod_cast natCast_lt_omega0 (n + m)
 
 theorem one_add_omega0 : 1 + ω = ω :=
   mod_cast natCast_add_omega0 1
@@ -990,10 +1071,6 @@ theorem isSuccPrelimit_iff_omega0_dvd {a : Ordinal} : IsSuccPrelimit a ↔ ω �
     exact (lt_sub.1 <| natCast_lt_of_isSuccLimit (isSuccLimit_sub l hx) _).le
   · rcases h with ⟨a0, b, rfl⟩
     exact isSuccPrelimit_mul_left isSuccLimit_omega0
-
-@[deprecated isSuccPrelimit_iff_omega0_dvd (since := "2026-02-01")]
-theorem isSuccLimit_iff_omega0_dvd {a : Ordinal} : IsSuccLimit a ↔ a ≠ 0 ∧ ω ∣ a := by
-  rw [isSuccLimit_iff, isSuccPrelimit_iff_omega0_dvd]
 
 @[simp]
 theorem natCast_mod_omega0 (n : ℕ) : n % ω = n :=

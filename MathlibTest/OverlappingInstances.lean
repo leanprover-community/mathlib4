@@ -3,7 +3,12 @@ module
 import Mathlib.Tactic.Linter.OverlappingInstances
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
+
+set_option linter.concreteInstances false
 
 class SubBar (α : Type) where
   a' : α

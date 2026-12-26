@@ -5,10 +5,11 @@ Authors: Frédéric Dupuis
 -/
 module
 
+public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Algebra.Order.ToIntervalMod
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
 import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
 # Akra-Bazzi theorem: the polynomial growth condition
@@ -24,12 +25,11 @@ Our definition requires that the condition hold for any `b ∈ (0,1)`. This is e
 it only for `b = 1 / 2` (or any other particular value in `(0, 1)`). While this could, in principle,
 make it harder to prove that a particular function grows polynomially, this issue does not seem to
 arise in practice.
-
 -/
 
 @[expose] public section
 
-open Finset Real Filter Asymptotics
+open Real Filter Asymptotics
 open scoped Topology
 
 namespace AkraBazziRecurrence
@@ -63,7 +63,7 @@ variable {f : ℝ → ℝ}
 
 lemma eventually_atTop_le {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, f u ≤ c * f x := by
-  obtain ⟨c₁, _, c₂, hc₂, h⟩ := hf b hb
+  obtain ⟨c₁, -, c₂, hc₂, h⟩ := hf b hb
   refine ⟨c₂, hc₂, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).2
@@ -75,7 +75,7 @@ lemma eventually_atTop_le_nat {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPoly
 
 lemma eventually_atTop_ge {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, c * f x ≤ f u := by
-  obtain ⟨c₁, hc₁, c₂, _, h⟩ := hf b hb
+  obtain ⟨c₁, hc₁, c₂, -, h⟩ := hf b hb
   refine ⟨c₁, hc₁, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).1
@@ -92,7 +92,7 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
   filter_upwards [eventually_forall_ge_atTop.mpr hf, eventually_gt_atTop 0] with x hx hx_pos
   obtain ⟨x₀, hx₀_ge, hx₀⟩ := hf' (max x 1)
   have x₀_pos := calc
-    0 < 1 := by norm_num
+    0 < 1 := by simp
     _ ≤ x₀ := le_of_max_le_right hx₀_ge
   have hmain : ∀ (m : ℕ) (z : ℝ), x ≤ z →
       z ∈ Set.Icc ((2 : ℝ) ^ (-(m : ℤ) - 1) * x₀) ((2 : ℝ) ^ (-(m : ℤ)) * x₀) → f z = 0 := by
@@ -116,12 +116,12 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
       case ineq =>
         rw [Set.left_mem_Icc]
         gcongr
-        · norm_num
+        · simp
         · lia
       simp only [ih, mul_zero, Set.Icc_self, Set.mem_singleton_iff] at hx
       refine hx ⟨?lb₁, ?ub₁⟩
       case lb₁ =>
-        rw [one_div, ← zpow_neg_one, ← mul_assoc, ← zpow_add₀ (by norm_num)]
+        rw [one_div, ← zpow_neg_one, ← mul_assoc, ← zpow_add₀ (by simp)]
         have h₁ : (-1 : ℤ) + (-k - 1) = -k - 2 := by ring
         have h₂ : -(k + (1 : ℤ)) - 1 = -k - 2 := by ring
         rw [h₁]
@@ -134,28 +134,28 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
   refine hmain ⌊-logb 2 (x / x₀)⌋₊ x le_rfl ⟨?lb, ?ub⟩
   case lb =>
     rw [← le_div_iff₀ x₀_pos]
-    refine (logb_le_logb (b := 2) (by norm_num) (zpow_pos (by norm_num) _)
+    refine (logb_le_logb (b := 2) (by simp) (zpow_pos (by simp) _)
       (by positivity)).mp ?_
-    rw [← rpow_intCast, logb_rpow (by norm_num) (by norm_num), ← neg_le_neg_iff]
+    rw [← rpow_intCast, logb_rpow (by simp) (by simp), ← neg_le_neg_iff]
     simp only [Int.cast_sub, Int.cast_neg, Int.cast_natCast, Int.cast_one, neg_sub, sub_neg_eq_add]
     calc -logb 2 (x / x₀) ≤ ⌈-logb 2 (x / x₀)⌉₊ := Nat.le_ceil (-logb 2 (x / x₀))
-         _ ≤ _ := by rw [add_comm]; exact_mod_cast Nat.ceil_le_floor_add_one _
+         _ ≤ _ := by rw [add_comm]; exact mod_cast Nat.ceil_le_floor_add_one _
   case ub =>
     rw [← div_le_iff₀ x₀_pos]
-    refine (logb_le_logb (b := 2) (by norm_num) (by positivity)
-      (zpow_pos (by norm_num) _)).mp ?_
-    rw [← rpow_intCast, logb_rpow (by norm_num) (by norm_num), ← neg_le_neg_iff]
+    refine (logb_le_logb (b := 2) (by simp) (by positivity)
+      (zpow_pos (by simp) _)).mp ?_
+    rw [← rpow_intCast, logb_rpow (by simp) (by simp), ← neg_le_neg_iff]
     simp only [Int.cast_neg, Int.cast_natCast, neg_neg]
     have : 0 ≤ -logb 2 (x / x₀) := by
       rw [neg_nonneg]
-      refine logb_nonpos (by norm_num) (by positivity) ?_
+      refine logb_nonpos (by simp) (by positivity) ?_
       rw [div_le_one x₀_pos]
       exact le_of_max_le_left hx₀_ge
-    exact_mod_cast Nat.floor_le this
+    exact mod_cast Nat.floor_le this
 
 lemma eventually_atTop_nonneg_or_nonpos (hf : GrowsPolynomially f) :
     (∀ᶠ x in atTop, 0 ≤ f x) ∨ (∀ᶠ x in atTop, f x ≤ 0) := by
-  obtain ⟨c₁, _, c₂, _, h⟩ := hf (1 / 2) (by norm_num)
+  obtain ⟨c₁, -, c₂, -, h⟩ := hf (1 / 2) (by norm_num)
   match lt_trichotomy c₁ c₂ with
   | .inl hlt => -- c₁ < c₂
     left
@@ -187,7 +187,7 @@ lemma eventually_atTop_nonneg_or_nonpos (hf : GrowsPolynomially f) :
       refine ⟨f (max n₀ 2), ?_⟩
       rw [eventually_atTop]
       refine ⟨max n₀ 2, ?_⟩
-      refine Real.induction_Ico_mul _ 2 (by norm_num) (by positivity) ?base ?step
+      refine Real.induction_Ico_mul _ 2 (by simp) (by positivity) ?base ?step
       case base => grind
       case step =>
         intro n _ _ z _
@@ -257,14 +257,14 @@ end GrowsPolynomially
 variable {f : ℝ → ℝ}
 
 lemma growsPolynomially_const {c : ℝ} : GrowsPolynomially (fun _ => c) := by
-  refine fun _ _ => ⟨1, by norm_num, 1, by norm_num, ?_⟩
+  refine fun _ _ => ⟨1, by simp, 1, by simp, ?_⟩
   filter_upwards [] with x
   simp
 
 lemma growsPolynomially_id : GrowsPolynomially (fun x => x) := by
   intro b hb
   refine ⟨b, hb.1, ?_⟩
-  refine ⟨1, by norm_num, ?_⟩
+  refine ⟨1, by simp, ?_⟩
   filter_upwards with x u hu
   simp only [one_mul, Set.mem_Icc]
   exact ⟨hu.1, hu.2⟩
@@ -334,7 +334,7 @@ protected lemma GrowsPolynomially.add {f g : ℝ → ℝ} (hf : GrowsPolynomiall
   have hf := hf b hb
   have hg := hg b hb
   obtain ⟨c₁, hc₁_mem, c₂, hc₂_mem, hf⟩ := hf
-  obtain ⟨c₃, hc₃_mem, c₄, _, hg⟩ := hg
+  obtain ⟨c₃, hc₃_mem, c₄, -, hg⟩ := hg
   refine ⟨min c₁ c₃, by change 0 < min c₁ c₃; positivity, ?_⟩
   refine ⟨max c₂ c₄, by change 0 < max c₂ c₄; positivity, ?_⟩
   filter_upwards [hf, hg,
@@ -376,7 +376,7 @@ lemma GrowsPolynomially.add_isLittleO {f g : ℝ → ℝ} (hf : GrowsPolynomiall
   | inl hf' => -- f is eventually non-negative
     have hf := hf b hb
     obtain ⟨c₁, hc₁_mem : 0 < c₁, c₂, hc₂_mem : 0 < c₂, hf⟩ := hf
-    specialize hfg (c := 1 / 2) (by norm_num)
+    specialize hfg (c := 1 / 2) (by simp)
     refine ⟨c₁ / 3, by positivity, 3*c₂, by positivity, ?_⟩
     filter_upwards [hf,
                     (tendsto_id.const_mul_atTop hb.1).eventually_forall_ge_atTop hfg,
@@ -419,7 +419,7 @@ lemma GrowsPolynomially.add_isLittleO {f g : ℝ → ℝ} (hf : GrowsPolynomiall
   | inr hf' => -- f is eventually nonpos
     have hf := hf b hb
     obtain ⟨c₁, hc₁_mem : 0 < c₁, c₂, hc₂_mem : 0 < c₂, hf⟩ := hf
-    specialize hfg (c := 1 / 2) (by norm_num)
+    specialize hfg (c := 1 / 2) (by simp)
     refine ⟨3*c₁, by positivity, c₂/3, by positivity, ?_⟩
     filter_upwards [hf,
                     (tendsto_id.const_mul_atTop hb.1).eventually_forall_ge_atTop hfg,
@@ -553,7 +553,7 @@ protected lemma GrowsPolynomially.rpow (p : ℝ) (hf : GrowsPolynomially f)
   | inr hp => -- p < 0
     match hf.eventually_atTop_zero_or_pos_or_neg with
     | .inl hzero => -- eventually zero
-      refine ⟨1, by norm_num, 1, by norm_num, ?_⟩
+      refine ⟨1, by simp, 1, by simp, ?_⟩
       filter_upwards [hzero, hfnew] with x hx hx'
       intro u hu
       simp only [hx, zero_rpow (ne_of_lt hp), mul_zero,
@@ -603,10 +603,10 @@ lemma growsPolynomially_zpow (p : ℤ) : GrowsPolynomially fun x => x ^ p :=
 lemma growsPolynomially_log : GrowsPolynomially Real.log := by
   intro b hb
   have hb₀ : 0 < b := hb.1
-  refine ⟨1 / 2, by norm_num, ?_⟩
-  refine ⟨1, by norm_num, ?_⟩
+  refine ⟨1 / 2, by simp, ?_⟩
+  refine ⟨1, by simp, ?_⟩
   have h_tendsto : Tendsto (fun x => 1 / 2 * Real.log x) atTop atTop :=
-    Tendsto.const_mul_atTop (by norm_num) Real.tendsto_log_atTop
+    Tendsto.const_mul_atTop (by simp) Real.tendsto_log_atTop
   filter_upwards [eventually_gt_atTop 1,
                   (tendsto_id.const_mul_atTop hb.1).eventually_forall_ge_atTop
                     <| h_tendsto.eventually (eventually_gt_atTop (-Real.log b))] with x hx_pos hx

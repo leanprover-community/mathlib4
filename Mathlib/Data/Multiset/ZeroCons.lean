@@ -40,14 +40,13 @@ assert_not_exists Monoid OrderHom
 
 universe v
 
-open List Subtype Nat Function
+open List Subtype Nat
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 
 namespace Multiset
 
 /-! ### Empty multiset -/
-
 
 /-- `0 : Multiset α` is the empty set -/
 protected def zero : Multiset α :=
@@ -113,56 +112,57 @@ theorem cons_inj_right (a : α) : ∀ {s t : Multiset α}, a ::ₘ s = a ::ₘ t
   rintro ⟨l₁⟩ ⟨l₂⟩; simp
 
 @[elab_as_elim]
-protected theorem induction {p : Multiset α → Prop} (empty : p 0)
-    (cons : ∀ (a : α) (s : Multiset α), p s → p (a ::ₘ s)) : ∀ s, p s := by
-  rintro ⟨l⟩; induction l with | nil => exact empty | cons _ _ ih => exact cons _ _ ih
+protected theorem induction {motive : Multiset α → Prop} (zero : motive 0)
+    (cons : ∀ (a : α) (s : Multiset α), motive s → motive (a ::ₘ s)) : ∀ s, motive s := by
+  rintro ⟨l⟩; induction l with | nil => exact zero | cons _ _ ih => exact cons _ _ ih
 
 @[elab_as_elim]
-protected theorem induction_on {p : Multiset α → Prop} (s : Multiset α) (empty : p 0)
-    (cons : ∀ (a : α) (s : Multiset α), p s → p (a ::ₘ s)) : p s :=
-  Multiset.induction empty cons s
+protected theorem induction_on {motive : Multiset α → Prop} (s : Multiset α) (zero : motive 0)
+    (cons : ∀ (a : α) (s : Multiset α), motive s → motive (a ::ₘ s)) : motive s :=
+  Multiset.induction zero cons s
 
 theorem cons_swap (a b : α) (s : Multiset α) : a ::ₘ b ::ₘ s = b ::ₘ a ::ₘ s :=
   Quot.inductionOn s fun _ => Quotient.sound <| Perm.swap _ _ _
 
 section Rec
 
-variable {C : Multiset α → Sort*}
+variable {motive : Multiset α → Sort*}
 
 /-- Dependent recursor on multisets.
-TODO: should be @[recursor 6], but then the definition of `Multiset.pi` fails with a stack
+TODO: should be `@[recursor 6]`, but then the definition of `Multiset.pi` fails with a stack
 overflow in `whnf`.
 -/
+@[elab_as_elim]
 protected
-def rec (C_0 : C 0) (C_cons : ∀ a m, C m → C (a ::ₘ m))
-    (C_cons_heq :
-      ∀ a a' m b, C_cons a (a' ::ₘ m) (C_cons a' m b) ≍ C_cons a' (a ::ₘ m) (C_cons a m b))
-    (m : Multiset α) : C m :=
-  Quotient.hrecOn m (@List.rec α (fun l => C ⟦l⟧) C_0 fun a l b => C_cons a ⟦l⟧ b) fun _ _ h =>
+def rec (zero : motive 0) (cons : ∀ a m, motive m → motive (a ::ₘ m))
+    (cons_swap : ∀ a a' m b, cons a (a' ::ₘ m) (cons a' m b) ≍ cons a' (a ::ₘ m) (cons a m b))
+    (m : Multiset α) : motive m :=
+  Quotient.hrecOn m (@List.rec α (fun l => motive ⟦l⟧) zero fun a l b => cons a ⟦l⟧ b) fun _ _ h =>
     h.rec_heq
       (fun hl _ ↦ by congr 1; exact Quot.sound hl)
-      (C_cons_heq _ _ ⟦_⟧ _)
+      (cons_swap _ _ ⟦_⟧ _)
 
 /-- Companion to `Multiset.rec` with more convenient argument order. -/
 @[elab_as_elim]
 protected
-def recOn (m : Multiset α) (C_0 : C 0) (C_cons : ∀ a m, C m → C (a ::ₘ m))
-    (C_cons_heq :
-      ∀ a a' m b, C_cons a (a' ::ₘ m) (C_cons a' m b) ≍ C_cons a' (a ::ₘ m) (C_cons a m b)) :
-    C m :=
-  Multiset.rec C_0 C_cons C_cons_heq m
+def recOn (m : Multiset α) (zero : motive 0) (cons : ∀ a m, motive m → motive (a ::ₘ m))
+    (cons_swap : ∀ a a' m b, cons a (a' ::ₘ m) (cons a' m b) ≍ cons a' (a ::ₘ m) (cons a m b)) :
+    motive m :=
+  Multiset.rec zero cons cons_swap m
 
-variable {C_0 : C 0} {C_cons : ∀ a m, C m → C (a ::ₘ m)}
-  {C_cons_heq :
-    ∀ a a' m b, C_cons a (a' ::ₘ m) (C_cons a' m b) ≍ C_cons a' (a ::ₘ m) (C_cons a m b)}
+variable {zero : motive 0} {cons : ∀ a m, motive m → motive (a ::ₘ m)}
+  {cons_swap : ∀ a a' m b, cons a (a' ::ₘ m) (cons a' m b) ≍ cons a' (a ::ₘ m) (cons a m b)}
 
 @[simp]
-theorem recOn_0 : @Multiset.recOn α C (0 : Multiset α) C_0 C_cons C_cons_heq = C_0 :=
+theorem recOn_zero : @Multiset.recOn α motive (0 : Multiset α) zero cons cons_swap = zero :=
   rfl
+
+@[deprecated (since := "2026-11-04")]
+alias recOn_0 := recOn_zero
 
 @[simp]
 theorem recOn_cons (a : α) (m : Multiset α) :
-    (a ::ₘ m).recOn C_0 C_cons C_cons_heq = C_cons a m (m.recOn C_0 C_cons C_cons_heq) :=
+    (a ::ₘ m).recOn zero cons cons_swap = cons a m (m.recOn zero cons cons_swap) :=
   Quotient.inductionOn m fun _ => rfl
 
 end Rec
@@ -181,7 +181,7 @@ theorem mem_cons_self (a : α) (s : Multiset α) : a ∈ a ::ₘ s :=
 
 theorem forall_mem_cons {p : α → Prop} {a : α} {s : Multiset α} :
     (∀ x ∈ a ::ₘ s, p x) ↔ p a ∧ ∀ x ∈ s, p x :=
-  Quotient.inductionOn' s fun _ => List.forall_mem_cons
+  Quotient.inductionOn s fun _ => List.forall_mem_cons
 
 theorem exists_cons_of_mem {s : Multiset α} {a : α} : a ∈ s → ∃ t, s = a ::ₘ t :=
   Quot.inductionOn s fun l (h : a ∈ l) =>
@@ -198,11 +198,11 @@ theorem eq_zero_of_forall_notMem {s : Multiset α} : (∀ x, x ∉ s) → s = 0 
 theorem eq_zero_iff_forall_notMem {s : Multiset α} : s = 0 ↔ ∀ a, a ∉ s :=
   ⟨fun h => h.symm ▸ fun _ => notMem_zero _, eq_zero_of_forall_notMem⟩
 
-theorem exists_mem_of_ne_zero {s : Multiset α} : s ≠ 0 → ∃ a : α, a ∈ s :=
-  Quot.inductionOn s fun l hl =>
-    match l, hl with
-    | [], h => False.elim <| h rfl
-    | a :: l, _ => ⟨a, by simp⟩
+theorem ne_zero_iff_exists_mem {s : Multiset α} : s ≠ 0 ↔ ∃ a, a ∈ s := by
+  contrapose!
+  exact eq_zero_iff_forall_notMem
+
+alias ⟨exists_mem_of_ne_zero, _⟩ := ne_zero_iff_exists_mem
 
 theorem empty_or_exists_mem (s : Multiset α) : s = 0 ∨ ∃ a, a ∈ s :=
   or_iff_not_imp_left.mpr Multiset.exists_mem_of_ne_zero
@@ -233,14 +233,13 @@ theorem cons_eq_cons {a b : α} {as bs : Multiset α} :
       have : a ::ₘ as = a ::ₘ b ::ₘ cs := by rwa [cons_swap]
       simpa using this
   · intro h
-    rcases h with (⟨eq₁, eq₂⟩ | ⟨_, cs, eq₁, eq₂⟩)
+    rcases h with (⟨eq₁, eq₂⟩ | ⟨-, cs, eq₁, eq₂⟩)
     · simp [*]
     · simp [*, cons_swap a b]
 
 end Mem
 
 /-! ### Singleton -/
-
 
 instance : Singleton α (Multiset α) :=
   ⟨fun a => a ::ₘ 0⟩
@@ -258,7 +257,7 @@ theorem coe_singleton (a : α) : ([a] : Multiset α) = {a} :=
 
 @[simp]
 theorem mem_singleton {a b : α} : b ∈ ({a} : Multiset α) ↔ b = a := by
-  simp only [← cons_zero, mem_cons, iff_self, or_false, notMem_zero]
+  simp [← cons_zero]
 
 theorem mem_singleton_self (a : α) : a ∈ ({a} : Multiset α) := by
   rw [← cons_zero]
@@ -282,7 +281,6 @@ theorem pair_comm (x y : α) : ({x, y} : Multiset α) = {y, x} :=
   cons_swap x y 0
 
 /-! ### `Multiset.Subset` -/
-
 
 section Subset
 variable {s : Multiset α} {a : α}
@@ -313,12 +311,13 @@ theorem eq_zero_of_subset_zero {s : Multiset α} (h : s ⊆ 0) : s = 0 :=
 
 @[simp] lemma singleton_subset : {a} ⊆ s ↔ a ∈ s := by simp [subset_iff]
 
-theorem induction_on' {p : Multiset α → Prop} (S : Multiset α) (h₁ : p 0)
-    (h₂ : ∀ {a s}, a ∈ S → s ⊆ S → p s → p (insert a s)) : p S :=
-  @Multiset.induction_on α (fun T => T ⊆ S → p T) S (fun _ => h₁)
+@[elab_as_elim]
+theorem induction_on' {motive : Multiset α → Prop} (S : Multiset α) (zero : motive 0)
+    (insert : ∀ {a s}, a ∈ S → s ⊆ S → motive s → motive (insert a s)) : motive S :=
+  @Multiset.induction_on α (fun T => T ⊆ S → motive T) S (fun _ => zero)
     (fun _ _ hps hs =>
       let ⟨hS, sS⟩ := cons_subset.1 hs
-      h₂ hS sS (hps sS))
+      insert hS sS (hps sS))
     (Subset.refl S)
 
 end Subset
@@ -375,7 +374,7 @@ theorem le_cons_of_notMem (m : a ∉ s) : s ≤ a ::ₘ t ↔ s ≤ t := by
   rcases append_of_mem m₂ with ⟨r₁, r₂, rfl⟩
   exact
     perm_middle.subperm_left.2
-      ((subperm_cons _).2 <| ((sublist_or_mem_of_sublist s).resolve_right m₁).subperm)
+      ((subperm_cons _).2 ((sublist_or_mem_of_sublist s).resolve_right m₁).subperm)
 
 theorem cons_le_of_notMem (hs : a ∉ s) : a ::ₘ s ≤ t ↔ a ∈ t ∧ s ≤ t := by
   apply Iff.intro (fun h ↦ ⟨subset_of_le h (mem_cons_self a s), le_trans (le_cons_self s a) h⟩)
@@ -396,7 +395,7 @@ theorem singleton_le {a : α} {s : Multiset α} : {a} ≤ s ↔ a ∈ s :=
     e.symm ▸ cons_le_cons _ (zero_le _)⟩
 
 @[simp] lemma le_singleton : s ≤ {a} ↔ s = 0 ∨ s = {a} :=
-  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe'', coe_le,
+  Quot.induction_on s fun l ↦ by simp only [← coe_singleton, quot_mk_to_coe', coe_le,
     coe_eq_zero, coe_eq_coe, perm_singleton, subperm_singleton_iff]
 
 @[simp] lemma lt_singleton : s < {a} ↔ s = 0 := by
@@ -426,7 +425,7 @@ theorem card_cons (a : α) (s : Multiset α) : card (a ::ₘ s) = card s + 1 :=
 
 @[simp]
 theorem card_singleton (a : α) : card ({a} : Multiset α) = 1 := by
-  simp only [← cons_zero, card_zero, card_cons]
+  simp [← cons_zero]
 
 theorem card_pair (a b : α) : card {a, b} = 2 := by
   rw [insert_eq_cons, card_cons, card_singleton]
@@ -595,7 +594,7 @@ protected nonrec
 theorem Rel.trans (r : α → α → Prop) [IsTrans α r] {s t u : Multiset α} (r1 : Rel r s t)
     (r2 : Rel r t u) : Rel r s u := by
   induction t using Multiset.induction_on generalizing s u with
-  | empty => rw [rel_zero_right.mp r1, rel_zero_left.mp r2, rel_zero_left]
+  | zero => rw [rel_zero_right.mp r1, rel_zero_left.mp r2, rel_zero_left]
   | cons x t ih =>
     obtain ⟨a, as, ha1, ha2, rfl⟩ := rel_cons_right.mp r1
     obtain ⟨b, bs, hb1, hb2, rfl⟩ := rel_cons_left.mp r2

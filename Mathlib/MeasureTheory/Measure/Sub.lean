@@ -18,7 +18,7 @@ Specifically, note that if you have `α = {1,2}`, and `μ {1} = 2`, `μ {2} = 0`
 `ν univ ≠ ∞`, then `(μ - ν) + ν = μ`.
 -/
 
-@[expose] public section
+public section
 
 open Set
 
@@ -60,7 +60,6 @@ protected theorem zero_sub : 0 - μ = 0 :=
 protected theorem sub_self : μ - μ = 0 :=
   sub_eq_zero_of_le le_rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 protected theorem sub_zero : μ - 0 = μ := by
   rw [sub_def]
@@ -83,7 +82,7 @@ theorem sub_apply [IsFiniteMeasure ν] (h₁ : MeasurableSet s) (h₂ : ν ≤ �
   -- Now, we demonstrate `μ - ν = measure_sub`, and apply it.
   have h_measure_sub_add : ν + measure_sub = μ := by
     ext1 t h_t_measurable_set
-    simp only [Pi.add_apply, coe_add]
+    simp only [add_apply]
     rw [MeasureTheory.Measure.ofMeasurable_apply _ h_t_measurable_set, add_comm,
       tsub_add_cancel_of_le (h₂ t)]
   have h_measure_sub_eq : μ - ν = measure_sub := by
@@ -122,7 +121,7 @@ theorem restrict_sub_eq_restrict_sub_restrict (h_meas_s : MeasurableSet s) :
     · rw [mem_ofPred_eq, add_right_comm, Measure.le_iff]
       intro t h_meas_t
       repeat rw [← measure_inter_add_sdiff t h_meas_s]
-      refine add_le_add ?_ ?_
+      gcongr ?_ + ?_
       · rw [add_apply, add_apply]
         apply le_add_right _
         rw [← restrict_eq_self μ inter_subset_right,
@@ -130,7 +129,7 @@ theorem restrict_sub_eq_restrict_sub_restrict (h_meas_s : MeasurableSet s) :
         apply h_ν'_in
       · rw [add_apply, restrict_apply (h_meas_t.diff h_meas_s), sdiff_eq, inter_assoc, inter_self,
           ← add_apply]
-        have h_mu_le_add_top : μ ≤ ν' + ν + ⊤ := by simp only [add_top, le_top]
+        have h_mu_le_add_top : μ ≤ ν' + ν + ⊤ := by simp
         exact Measure.le_iff'.1 h_mu_le_add_top _
     · ext1 t h_meas_t
       simp [restrict_apply h_meas_t, restrict_apply (h_meas_t.inter h_meas_s), inter_assoc]

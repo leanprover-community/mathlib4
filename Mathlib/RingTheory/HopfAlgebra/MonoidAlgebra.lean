@@ -36,12 +36,10 @@ variable {R A : Type*} [CommSemiring R] [Semiring A] [HopfAlgebra R A]
 variable {G : Type*} [Group G]
 
 variable (R A G) in
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive (dont_translate := R)]
 instance instHopfAlgebraStruct : HopfAlgebraStruct R A[G] where
   antipode := Finsupp.lsum R (fun g ↦ lsingle g⁻¹ ∘ₗ antipode R) ∘ₗ (coeffLinearEquiv _).toLinearMap
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive (attr := simp)]
 lemma antipode_single (g : G) (a : A) : antipode R (single g a) = single g⁻¹ (antipode R a) := by
   simp [antipode]
@@ -62,8 +60,6 @@ end MonoidAlgebra
 
 namespace LaurentPolynomial
 
-open Finsupp
-
 variable (R A : Type*) [CommSemiring R] [Semiring A] [HopfAlgebra R A]
 
 instance instHopfAlgebra : HopfAlgebra R A[T;T⁻¹] :=
@@ -82,7 +78,7 @@ theorem antipode_T (n : ℤ) :
     HopfAlgebra.antipode R (T n : A[T;T⁻¹]) = T (-n) := by
   unfold T
   rw [AddMonoidAlgebra.antipode_single]
-  simp only [HopfAlgebra.antipode_one, single_eq_C_mul_T, map_one, one_mul]
+  simp
 
 @[simp]
 theorem antipode_C_mul_T (a : A) (n : ℤ) :

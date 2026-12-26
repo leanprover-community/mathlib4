@@ -5,10 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Complex.Basic
-
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Shift
@@ -39,9 +35,9 @@ namespace Complex
 If `U` is an open simply connected subset of `ℂ` that is not the whole `ℂ`,
 then there exists a function `f : ℂ → ℂ` such that
 
-- `f` is injective;
-- the image `f '' U` isn't dense in `ℂ`;
-- `f` is complex differentiable on `U` with nonzero derivative.
+* `f` is injective;
+* the image `f '' U` isn't dense in `ℂ`;
+* `f` is complex differentiable on `U` with nonzero derivative.
 
 E.g., one can choose `a ∉ U`, then take `f z` to be the square root of `z - a`.
 -/
@@ -94,7 +90,7 @@ theorem exists_injective_not_dense_image_deriv_ne_zero {U : Set ℂ} (hUo : IsOp
     -- because `f a = - f b` implies `a = (f a) ^ 2 = (- f b) ^ 2 = b`, hence `f a = f b = 0`,
     -- which is impossible.
     filter_upwards [this]
-    rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
+    rintro - ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
     obtain rfl : a = b := by
       rw [← hf_inv b, hab]
       simp [hf_inv a]
@@ -107,9 +103,9 @@ theorem exists_injective_not_dense_image_deriv_ne_zero {U : Set ℂ} (hUo : IsOp
 If `U` is an open simply connected subset of `ℂ` which is not the whole field,
 then there exists a map `f : ℂ → ℂ` such that
 
-- `f` maps `U` to the unit disk;
-- `f` is injective on `U`;
-- `f` is differentiable on `U` with nonzero derivative.
+* `f` maps `U` to the unit disk;
+* `f` is injective on `U`;
+* `f` is differentiable on `U` with nonzero derivative.
 
 Once the proof of the Riemann Mapping Theorem gets merged into Mathlib,
 this lemma will be made private.

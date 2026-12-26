@@ -6,13 +6,12 @@ Authors: Leonardo de Moura
 module
 
 public import Batteries.Classes.Order
-public import Batteries.Tactic.Trans
+public import Batteries.Tactic.Init
 public import Mathlib.Data.Ordering.Basic
-public import Mathlib.Tactic.ExtendDoc
+public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.SplitIfs
-public import Mathlib.Order.Defs.PartialOrder
 
 /-!
 # Orders
@@ -30,7 +29,7 @@ variable {α : Type*}
 section LinearOrder
 
 /-!
-### Definition of `LinearOrder` and lemmas about types with a linear order
+## Definition of `LinearOrder` and lemmas about types with a linear order
 -/
 
 /-- Default definition of `max`. -/
@@ -41,7 +40,8 @@ def maxDefault [LE α] [DecidableLE α] (a b : α) :=
 def minDefault [LE α] [DecidableLE α] (a b : α) :=
   if a ≤ b then a else b
 
-/-- This attempts to prove that a given instance of `compare` is equal to `compareOfLessAndEq` by
+/--
+This attempts to prove that a given instance of `compare` is equal to `compareOfLessAndEq` by
 introducing the arguments and trying the following approaches in order:
 
 1. seeing if `rfl` works
@@ -79,6 +79,8 @@ class LinearOrder (α : Type*) extends PartialOrder α, Min α, Max α, Ord α w
     compareOfLessAndEq_rfl
 
 attribute [to_dual existing] LinearOrder.toMax
+
+to_dual_for LinearOrder.le_total := self.le_total b a
 
 variable [LinearOrder α] {a b c : α}
 
@@ -143,28 +145,30 @@ theorem max_ind {motive : α → Prop} (ha : b ≤ a → motive a) (hb : a ≤ b
   rw [max_def]; split_ifs with h
   exacts [hb h, ha (le_of_not_ge h)]
 
-@[to_dual existing max_def]
-theorem min_def' (a b : α) : min a b = if b ≤ a then b else a := by
-  obtain h | h | h := lt_trichotomy a b <;> simp [le_of_lt, not_le_of_gt, h, min_def]
+@[to_dual le_min_iff]
+theorem max_le_iff : max a b ≤ c ↔ a ≤ c ∧ b ≤ c :=
+  max_ind (iff_self_and.mpr <| le_trans ·) (iff_and_self.mpr <| le_trans ·)
 
-@[to_dual existing min_def]
-theorem max_def' (a b : α) : max a b = if b ≤ a then a else b := by
-  obtain h | h | h := lt_trichotomy a b <;> simp [le_of_lt, not_le_of_gt, h, max_def]
+@[to_dual (attr := simp low) le_max_iff]
+theorem min_le_iff : min a b ≤ c ↔ a ≤ c ∨ b ≤ c :=
+  min_ind (iff_self_or.mpr <| le_trans ·) (iff_or_self.mpr <| le_trans ·)
+
+@[to_dual (attr := simp) lt_min_iff]
+theorem max_lt_iff : max a b < c ↔ a < c ∧ b < c :=
+  max_ind (iff_self_and.mpr <| lt_of_le_of_lt ·) (iff_and_self.mpr <| lt_of_le_of_lt ·)
+
+@[to_dual (attr := simp) lt_max_iff]
+theorem min_lt_iff : min a b < c ↔ a < c ∨ b < c :=
+  min_ind (iff_self_or.mpr <| lt_of_le_of_lt ·) (iff_or_self.mpr <| lt_of_le_of_lt ·)
 
 @[to_dual le_max_left]
-lemma min_le_left (a b : α) : min a b ≤ a := by
-  rw [min_def]
-  split_ifs with h <;> simp [h, le_of_not_ge]
+lemma min_le_left (a b : α) : min a b ≤ a := min_le_iff.mpr (.inl le_rfl)
 
 @[to_dual le_max_right]
-lemma min_le_right (a b : α) : min a b ≤ b := by
-  rw [min_def]
-  split_ifs with h <;> simp [h]
+lemma min_le_right (a b : α) : min a b ≤ b := min_le_iff.mpr (.inr le_rfl)
 
 @[to_dual max_le]
-lemma le_min (h₁ : c ≤ a) (h₂ : c ≤ b) : c ≤ min a b := by
-  rw [min_def]
-  split_ifs <;> assumption
+lemma le_min (h₁ : c ≤ a) (h₂ : c ≤ b) : c ≤ min a b := le_min_iff.mpr ⟨h₁, h₂⟩
 
 @[to_dual]
 lemma eq_min (h₁ : c ≤ a) (h₂ : c ≤ b) (h₃ : ∀ {d}, d ≤ a → d ≤ b → d ≤ c) : c = min a b :=
@@ -174,13 +178,15 @@ lemma eq_min (h₁ : c ≤ a) (h₂ : c ≤ b) (h₃ : ∀ {d}, d ≤ a → d �
 lemma min_comm (a b : α) : min a b = min b a :=
   eq_min (min_le_right a b) (min_le_left a b) fun h₁ h₂ => le_min h₂ h₁
 
+@[to_dual existing max_def]
+theorem min_def' (a b : α) : min a b = if b ≤ a then b else a := by rw [min_comm, min_def]
+
+@[to_dual existing min_def]
+theorem max_def' (a b : α) : max a b = if b ≤ a then a else b := by rw [max_comm, max_def]
+
 @[to_dual]
-lemma min_assoc (a b c : α) : min (min a b) c = min a (min b c) :=
-  eq_min
-    (le_trans (min_le_left ..) (min_le_left ..))
-    (le_min (le_trans (min_le_left ..) (min_le_right ..)) (min_le_right ..))
-    (fun h₁ h₂ ↦
-      le_min (le_min h₁ (le_trans h₂ (min_le_left ..))) (le_trans h₂ (min_le_right ..)))
+lemma min_assoc (a b c : α) : min (min a b) c = min a (min b c) := by
+  apply le_antisymm <;> simp [min_le_iff, le_min_iff]
 
 @[to_dual]
 lemma min_left_comm (a b c : α) : min a (min b c) = min b (min a c) := by
@@ -198,8 +204,7 @@ lemma min_eq_right (h : b ≤ a) : min a b = b := min_comm b a ▸ min_eq_left h
 @[to_dual] lemma min_eq_right_of_lt (h : b < a) : min a b = b := min_eq_right (le_of_lt h)
 
 @[to_dual max_lt]
-lemma lt_min (h₁ : a < b) (h₂ : a < c) : a < min b c := by
-  cases le_total b c <;> simp [min_eq_left, min_eq_right, *]
+lemma lt_min (h₁ : a < b) (h₂ : a < c) : a < min b c := lt_min_iff.mpr ⟨h₁, h₂⟩
 
 section Ord
 
@@ -241,22 +246,23 @@ theorem cmp_eq_compare (a b : α) : cmp a b = compare a b := by
 theorem cmp_eq_compareOfLessAndEq (a b : α) : cmp a b = compareOfLessAndEq a b :=
   (cmp_eq_compare ..).trans (LinearOrder.compare_eq_compareOfLessAndEq ..)
 
-instance : Std.LawfulBCmp (compare (α := α)) where
-  eq_swap {a b} := by
-    cases _ : compare b a <;>
-      simp_all [Ordering.swap, compare_eq_iff_eq, compare_lt_iff_lt, compare_gt_iff_gt]
-  isLE_trans h₁ h₂ := by
-    simp only [← Ordering.ne_gt_iff_isLE, compare_le_iff_le] at *
-    exact le_trans h₁ h₂
-  compare_eq_iff_beq := by simp [compare_eq_iff_eq]
-  eq_lt_iff_lt := by simp [compare_lt_iff_lt]
-  isLE_iff_le := by simp [← Ordering.ne_gt_iff_isLE, compare_le_iff_le]
+instance : Std.LawfulOrderOrd α where
+  isLE_compare _ _ := Ordering.ne_gt_iff_isLE.symm.trans compare_le_iff_le
+  isGE_compare _ _ := Ordering.ne_lt_iff_isGE.symm.trans compare_ge_iff_ge
+
+instance : Std.LawfulBOrd α where
+  eq_lt_iff_lt := compare_lt_iff_lt
+  isLE_iff_le := Std.LawfulOrderOrd.isLE_compare _ _
+
+@[deprecated (since := "2026-12-10")] alias instLawfulBCmpCompare_mathlib := instLawfulBOrd_mathlib
 
 end Ord
 
-/-- The category of linear orders.
+/--
+The category of linear orders.
 
-This will get reused to define `OrderType`. -/
+This will get reused to define `OrderType`.
+-/
 structure LinOrd where
   /-- Construct a bundled `LinOrd` from the underlying type and typeclass. -/
   of ::

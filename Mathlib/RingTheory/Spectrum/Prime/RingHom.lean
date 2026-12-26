@@ -5,9 +5,8 @@ Authors: Johan Commelin, Filippo A. E. Nuccio, Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-public import Mathlib.RingTheory.TensorProduct.Maps
+public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
 /-!
 # Functoriality of the prime spectrum
@@ -18,7 +17,6 @@ In this file we define the induced map on prime spectra induced by a ring homomo
 
 * `PrimeSpectrum.comap`: The induced map on prime spectra by a ring homomorphism. The proof that
   it is continuous is in `Mathlib/RingTheory/Spectrum/Prime/Topology.lean`.
-
 -/
 
 @[expose] public section
@@ -75,7 +73,7 @@ theorem comap_injective_of_surjective (f : R →+* S) (hf : Function.Surjective 
     Function.Injective (comap f) := fun x y h =>
   PrimeSpectrum.ext
     (Ideal.comap_injective_of_surjective f hf
-      (congr_arg PrimeSpectrum.asIdeal h : (comap f x).asIdeal = (comap f y).asIdeal))
+      (congr(PrimeSpectrum.asIdeal $h) : (comap f x).asIdeal = (comap f y).asIdeal))
 
 instance [Algebra R S] (p : PrimeSpectrum S) :
     p.asIdeal.LiesOver (p.comap <| algebraMap R S).asIdeal where
@@ -87,12 +85,10 @@ def comapEquiv (e : R ≃+* S) : PrimeSpectrum R ≃o PrimeSpectrum S where
   toFun := comap e.symm.toRingHom
   invFun := comap e.toRingHom
   left_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp]
+    rw [← comap_comp_apply, RingEquiv.symm_comp]
     rfl
   right_inv x := by
-    rw [← comap_comp_apply, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.toRingHom_eq_coe, RingEquiv.comp_symm]
+    rw [← comap_comp_apply, RingEquiv.comp_symm]
     rfl
   map_rel_iff' {I J} := Ideal.comap_le_comap_iff_of_surjective _ e.symm.surjective ..
 
@@ -116,15 +112,12 @@ lemma sigmaToPi_apply (i : ι) (p : PrimeSpectrum (R i)) :
     sigmaToPi R ⟨i, p⟩ = comap (Pi.evalRingHom R i) p :=
   rfl
 
-@[deprecated (since := "2026-04-17")]
-alias coe_sigmaToPi_asIdeal := sigmaToPi_apply
-
 theorem sigmaToPi_injective : (sigmaToPi R).Injective := fun ⟨i, p⟩ ⟨j, q⟩ eq ↦ by
   classical
   obtain rfl | ne := eq_or_ne i j
   · congr; ext x
-    simpa using congr_arg (Function.update (0 : ∀ i, R i) i x ∈ ·.asIdeal) eq
-  · refine (p.1.ne_top_iff_one.mp p.2.ne_top ?_).elim
+    simpa using congr(Function.update (0 : ∀ i, R i) i x ∈ $(eq).asIdeal)
+  · refine (p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top ?_).elim
     have : Function.update (1 : ∀ i, R i) j 0 ∈ (sigmaToPi R ⟨j, q⟩).asIdeal := by simp
     simpa [← eq, Function.update_of_ne ne]
 
@@ -140,7 +133,7 @@ theorem exists_maximal_notMem_range_sigmaToPi_of_infinite :
   let J : Ideal (Π i, R i) := -- `J := Π₀ i, R i` is an ideal in `Π i, R i`
   { __ := AddMonoidHom.mrange DFinsupp.coeFnAddMonoidHom
     smul_mem' := by
-      rintro r _ ⟨x, rfl⟩
+      rintro r - ⟨x, rfl⟩
       refine ⟨.mk x.support fun i ↦ r i * x i, funext fun i ↦ show dite _ _ _ = _ from ?_⟩
       simp_rw +instances [DFinsupp.coeFnAddMonoidHom]
       refine dite_eq_left_iff.mpr fun h ↦ ?_
@@ -149,11 +142,11 @@ theorem exists_maximal_notMem_range_sigmaToPi_of_infinite :
     -- take a maximal ideal I containing J
     rintro ⟨x, hx⟩
     have ⟨i, hi⟩ := x.support.exists_notMem
-    simpa [DFinsupp.coeFnAddMonoidHom, DFinsupp.notMem_support_iff.mp hi] using congr_fun hx i
+    simpa [DFinsupp.coeFnAddMonoidHom, DFinsupp.notMem_support_iff.mp hi] using congr($hx i)
   refine ⟨I, max, fun ⟨⟨i, p⟩, eq⟩ ↦ ?_⟩
   -- then I is not in the range of `sigmaToPi`
   have : ⇑(DFinsupp.single i 1) ∉ (sigmaToPi R ⟨i, p⟩).asIdeal := by
-    simpa using p.1.ne_top_iff_one.mp p.2.ne_top
+    simpa using p.asIdeal.ne_top_iff_one.mp p.isPrime.ne_top
   rw [eq] at this
   exact this (le ⟨.single i 1, rfl⟩)
 
@@ -177,7 +170,7 @@ lemma exists_comap_evalRingHom_eq
   let h₁ : Function.Surjective (Pi.evalRingHom R i) := RingHomSurjective.is_surjective
   have h₂ : RingHom.ker (Pi.evalRingHom R i) ≤ p.asIdeal := by
     intro x hx
-    convert! p.asIdeal.mul_mem_left x hi
+    convert p.asIdeal.mul_mem_left x hi
     ext j
     by_cases hj : i = j
     · subst hj; simpa [e]
@@ -200,7 +193,7 @@ lemma iUnion_range_comap_comp_evalRingHom
   simp_rw [comap_comp]
   apply subset_antisymm
   · exact Set.iUnion_subset fun _ ↦ Set.range_comp_subset_range _ _
-  · rintro _ ⟨p, rfl⟩
+  · rintro - ⟨p, rfl⟩
     obtain ⟨i, p, rfl⟩ := exists_comap_evalRingHom_eq p
     exact Set.mem_iUnion_of_mem i ⟨p, rfl⟩
 
@@ -294,7 +287,7 @@ lemma PrimeSpectrum.nontrivial_iff_mem_rangeComap {S : Type*} [CommRing S]
     let f : k ⊗[R] S →ₐ[R] q.asIdeal.ResidueField :=
       Algebra.TensorProduct.lift (Ideal.ResidueField.mapₐ _ _ (Algebra.ofId _ _) rfl)
         (IsScalarTower.toAlgHom _ _ _) (fun _ _ ↦ Commute.all ..)
-    exact RingHom.domain_nontrivial f.toRingHom
+    exact f.domain_nontrivial
 
 lemma RingHom.strictMono_comap_of_surjective {S : Type*} [CommRing S]
     {f : R →+* S} (hf : Function.Surjective f) : StrictMono (comap f) :=

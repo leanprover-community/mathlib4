@@ -14,19 +14,19 @@ This file defines functions for evaluating multivariate polynomials.
 These include generically evaluating a polynomial given a valuation of all its variables,
 and more advanced evaluations that allow one to map the coefficients to different rings.
 
-### Notation
+## Notation
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
-### Definitions
+## Definitions
 
 * `eval₂ (f : R → S₁) (g : σ → S₁) p` : given a semiring homomorphism from `R` to another
   semiring `S₁`, and a map `σ → S₁`, evaluates `p` at this valuation, returning a term of type `S₁`.
@@ -38,7 +38,6 @@ In the definitions below, we use the following notation:
   coefficient semiring corresponding to `f`
 * `aeval (g : σ → S₁) p` : evaluates the multivariate polynomial obtained from `p` by the change
   of coefficient semiring corresponding to `g` (`a` stands for `Algebra`)
-
 -/
 
 @[expose] public section
@@ -211,10 +210,10 @@ theorem eval₂Hom_smul (f : R →+* S₁) (g : σ → S₁) (r : R) (P : MvPoly
 
 section
 
+-- TODO: deduplicate
 theorem eval₂_comp_left {S₂} [CommSemiring S₂] (k : S₁ →+* S₂) (f : R →+* S₁) (g : σ → S₁) (p) :
-    k (eval₂ f g p) = eval₂ (k.comp f) (k ∘ g) p := by
-  apply MvPolynomial.induction_on p <;>
-    simp +contextual [eval₂_add, k.map_add, eval₂_mul, k.map_mul]
+    k (eval₂ f g p) = eval₂ (k.comp f) (k ∘ g) p :=
+  hom_eval₂ p f k g
 
 end
 
@@ -223,9 +222,8 @@ theorem eval₂_eta (p : MvPolynomial σ R) : eval₂ C X p = p := by
   apply MvPolynomial.induction_on p <;>
     simp +contextual [eval₂_add, eval₂_mul]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem eval₂_congr (g₁ g₂ : σ → S₁)
-    (h : ∀ {i : σ} {c : σ →₀ ℕ}, i ∈ c.support → coeff c p ≠ 0 → g₁ i = g₂ i) :
+    (h : ∀ {i : σ} {c : σ →₀ ℕ}, i ∈ c.support → p.coeff c ≠ 0 → g₁ i = g₂ i) :
     p.eval₂ f g₁ = p.eval₂ f g₂ := by
   apply Finset.sum_congr rfl
   intro C hc; dsimp; congr 1
@@ -382,13 +380,13 @@ lemma map_eval {S₂ : Type*} [CommSemiring S₂] (q : S₁ →+* S₂) (g : σ 
     q (eval g p) = eval (q ∘ g) (map q p) := by
   rw [← eval₂_eq_eval_map, ← eval₂_id, eval₂_comp_right, map_id]
 
-theorem coeff_map (p : MvPolynomial σ R) : ∀ m : σ →₀ ℕ, coeff m (map f p) = f (coeff m p) := by
+theorem coeff_map (p : MvPolynomial σ R) : ∀ m : σ →₀ ℕ, (map f p).coeff m = f (p.coeff m) := by
   classical
   apply MvPolynomial.induction_on p <;> clear p
   · intro r m
     simp_rw [map_C, coeff_C, apply_ite f, f.map_zero]
   · intro p q hp hq m
-    simp only [hp, hq, (map f).map_add, coeff_add, f.map_add]
+    simp [hp, hq, (map f).map_add, f.map_add]
   · intro p i hp m
     simp only [(map f).map_mul, map_X, hp, coeff_mul_X', f.map_zero, apply_ite f]
 
@@ -416,7 +414,7 @@ theorem map_surjective (hf : Function.Surjective f) :
     exact ⟨a + b, map_add _ _ _⟩
 
 theorem map_surjective_iff : Function.Surjective (map (σ := σ) f) ↔ Function.Surjective f :=
-  ⟨fun h s ↦ let ⟨p, h⟩ := h (C s); ⟨p.coeff 0, by simpa [coeff_map] using congr(coeff 0 $h)⟩,
+  ⟨fun h s ↦ let ⟨p, h⟩ := h (C s); ⟨p.coeff 0, by simpa [coeff_map] using congr(($h).coeff 0)⟩,
     map_surjective f⟩
 
 /-- If `f` is a left-inverse of `g` then `map f` is a left-inverse of `map g`. -/
@@ -432,7 +430,12 @@ theorem map_rightInverse {f : R →+* S₁} {g : S₁ →+* R} (hf : Function.Ri
 @[simp]
 theorem eval_map (f : R →+* S₁) (g : σ → S₁) (p : MvPolynomial σ R) :
     eval g (map f p) = eval₂ f g p := by
-  apply MvPolynomial.induction_on p <;> · simp +contextual
+  apply MvPolynomial.induction_on p <;> simp +contextual
+
+@[simp]
+theorem eval_comp_map (f : R →+* S₁) (g : σ → S₁) :
+    (eval g).comp (map f) = eval₂Hom f g :=
+  RingHom.ext (by simp)
 
 theorem eval₂_comp (f : R →+* S₁) (g : σ → R) (p : MvPolynomial σ R) :
     f (eval g p) = eval₂ f (f ∘ g) p := by
@@ -477,12 +480,11 @@ theorem support_map_of_injective (p : MvPolynomial σ R) {f : R →+* S₁} (hf 
 theorem C_dvd_iff_map_hom_eq_zero (q : R →+* S₁) (r : R) (hr : ∀ r' : R, q r' = 0 ↔ r ∣ r')
     (φ : MvPolynomial σ R) : C r ∣ φ ↔ map q φ = 0 := by
   rw [C_dvd_iff_dvd_coeff, MvPolynomial.ext_iff]
-  simp only [coeff_map, coeff_zero, hr]
+  simp [coeff_map, hr]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem map_mapRange_eq_iff (f : R →+* S₁) (g : S₁ → R) (hg : g 0 = 0) (φ : MvPolynomial σ S₁) :
     map f (.ofCoeff <| Finsupp.mapRange g hg <| AddMonoidAlgebra.coeff φ) = φ ↔
-      ∀ d, f (g (coeff d φ)) = coeff d φ := by
+      ∀ d, f (g (φ.coeff d)) = φ.coeff d := by
   simp_rw [MvPolynomial.ext_iff, coeff_map]; rfl
 
 lemma coeffs_map (f : R →+* S₁) (p : MvPolynomial σ R) [DecidableEq S₁] :
@@ -530,28 +532,6 @@ lemma mem_range_map_iff_coeffs_subset {f : R →+* S₁} {x : MvPolynomial σ S�
       obtain ⟨u, hu⟩ := hp hx.2
       exact ⟨q + u, by simp [hq, hu]⟩
 
-section Algebra
-
-variable [Algebra R S₁] (g : σ → S₁)
-
-variable (R) in
-/-- `MvPolynomial.eval₂ (algebraMap R S) g` as an `R`-algebra homomorphism. -/
-def eval₂AlgHom : MvPolynomial σ R →ₐ[R] S₁ :=
-  { eval₂Hom (algebraMap R S₁) g with
-    commutes' r := by simp }
-
-theorem eval₂AlgHom_apply (P : MvPolynomial σ R) :
-    eval₂AlgHom R g P = eval₂Hom (algebraMap R S₁) g P := rfl
-
-@[simp]
-theorem coe_eval₂AlgHom : ⇑(eval₂AlgHom R g) = eval₂ (algebraMap R S₁) g := rfl
-
-@[simp]
-theorem eval₂AlgHom_X (i : σ) :
-    eval₂AlgHom R g (X i : MvPolynomial σ R) = g i := eval₂_X (algebraMap R S₁) g i
-
-end Algebra
-
 /-- If `f : S₁ →ₐ[R] S₂` is a morphism of `R`-algebras, then so is `MvPolynomial.map f`. -/
 def mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
     MvPolynomial σ S₁ →ₐ[R] MvPolynomial σ S₂ := AddMonoidAlgebra.mapAlgHom _ f
@@ -566,10 +546,9 @@ theorem mapAlgHom_id [Algebra R S₁] :
   AlgHom.ext map_id
 
 @[simp]
-theorem mapAlgHom_coe_ringHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
-    ↑(mapAlgHom f : _ →ₐ[R] MvPolynomial σ S₂) =
-      (map ↑f : MvPolynomial σ S₁ →+* MvPolynomial σ S₂) :=
-  RingHom.mk_coe _ _ _ _ _
+theorem toRingHom_mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
+    (mapAlgHom f).toRingHom = map f.toRingHom (σ := σ) :=
+  rfl
 
 lemma range_mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
     (mapAlgHom f).range.toSubmodule = coeffsIn σ f.range.toSubmodule := by
@@ -582,8 +561,7 @@ end Map
 
 section Aeval
 
-/-! ### The algebra of multivariate polynomials -/
-
+/-! ## The algebra of multivariate polynomials -/
 
 variable [Algebra R S₁] [CommSemiring S₂]
 variable (f : σ → S₁)
@@ -599,7 +577,19 @@ theorem aeval_def (p : MvPolynomial σ R) : aeval f p = eval₂ (algebraMap R S�
 theorem aeval_eq_eval₂Hom (p : MvPolynomial σ R) : aeval f p = eval₂Hom (algebraMap R S₁) f p :=
   rfl
 
+theorem toRingHom_aeval_eq_eval₂Hom : (aeval f).toRingHom = eval₂Hom (algebraMap R S₁) f :=
+  rfl
+
+@[deprecated toRingHom_aeval_eq_eval₂Hom +typeChanged (since := "2026-12-09")]
+theorem coe_aeval_eq_eval₂Hom : RingHomClass.toRingHom (aeval f) = eval₂Hom (algebraMap R S₁) f :=
+  rfl
+
 @[simp]
+lemma toRingHom_aeval_eq_eval :
+    (aeval f).toRingHom = eval f :=
+  rfl
+
+@[deprecated toRingHom_aeval_eq_eval +typeChanged (since := "2026-12-09")]
 lemma coe_aeval_eq_eval :
     RingHomClass.toRingHom (aeval f : MvPolynomial σ S₁ →ₐ[S₁] S₁) = eval f :=
   rfl
@@ -626,7 +616,7 @@ theorem aeval_X_left : aeval X = AlgHom.id R (MvPolynomial σ R) :=
   (aeval_unique (AlgHom.id R _)).symm
 
 theorem aeval_X_left_apply (p : MvPolynomial σ R) : aeval X p = p :=
-  AlgHom.congr_fun aeval_X_left p
+  congr($aeval_X_left p)
 
 theorem comp_aeval {B : Type*} [CommSemiring B] [Algebra R B] (φ : S₁ →ₐ[R] B) :
     φ.comp (aeval f) = aeval fun i => φ (f i) := by
@@ -638,16 +628,21 @@ lemma comp_aeval_apply {B : Type*} [CommSemiring B] [Algebra R B] (φ : S₁ →
     φ (aeval f p) = aeval (fun i ↦ φ (f i)) p := by
   rw [← comp_aeval, AlgHom.coe_comp, comp_apply]
 
-@[simp]
 theorem map_aeval {B : Type*} [CommSemiring B] (g : σ → S₁) (φ : S₁ →+* B) (p : MvPolynomial σ R) :
     φ (aeval g p) = eval₂Hom (φ.comp (algebraMap R S₁)) (fun i => φ (g i)) p := by
   rw [← comp_eval₂Hom]
   rfl
 
+theorem map_aeval_eq_aeval_map {R₂ : Type*} [CommSemiring R₂] [Algebra R₂ S₂]
+    (φ : R →+* R₂) (ψ : S₁ →+* S₂) (h : (algebraMap R₂ S₂).comp φ = ψ.comp (algebraMap R S₁))
+    (p : MvPolynomial σ R) (f : σ → S₁) :
+    ψ (aeval f p) = aeval (fun i => ψ (f i)) (p.map φ) := by
+  rw [map_aeval, aeval_def, eval₂_map, coe_eval₂Hom, h]
+
 theorem aeval_range : (aeval f).range = Algebra.adjoin R (Set.range f) := by
   apply le_antisymm
   · rintro x ⟨p, rfl⟩
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [AlgHom.coe_toRingHom]
     induction p using induction_on with
     | C a => exact aeval_C f a ▸ Subsemiring.subset_closure (Or.inl (Set.mem_range_self a))
     | add p q hp hq => rw [map_add]; exact Subalgebra.add_mem _ hp hq
@@ -668,7 +663,7 @@ theorem eval₂Hom_zero' (f : R →+* S₂) : eval₂Hom f (fun _ => 0 : σ → 
 
 theorem eval₂Hom_zero_apply (f : R →+* S₂) (p : MvPolynomial σ R) :
     eval₂Hom f (0 : σ → S₂) p = f (constantCoeff p) :=
-  RingHom.congr_fun (eval₂Hom_zero f) p
+  congr($(eval₂Hom_zero f) p)
 
 theorem eval₂Hom_zero'_apply (f : R →+* S₂) (p : MvPolynomial σ R) :
     eval₂Hom f (fun _ => 0 : σ → S₂) p = f (constantCoeff p) :=
@@ -727,6 +722,28 @@ theorem aeval_prod {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) 
     aeval f (∏ i ∈ s, φ i) = ∏ i ∈ s, aeval f (φ i) :=
   map_prod (MvPolynomial.aeval f) _ _
 
+variable (p) in
+theorem dvd_aeval_sub_of_forall_dvd_sub {S : Type*} [CommRing S] [Algebra R S] {f g : σ → S} {a : S}
+    (ha : ∀ i : σ, a ∣ f i - g i) : a ∣ p.aeval f - p.aeval g := by
+  induction p using MvPolynomial.induction_on with
+  | C => simp
+  | add p q ihp ihq =>
+    rw [map_add, map_add, add_sub_add_comm]
+    exact dvd_add ihp ihq
+  | mul_X p i ih =>
+    rw [map_mul, map_mul, aeval_X, aeval_X]
+    obtain ⟨b, hb⟩ := ih
+    obtain ⟨c, hc⟩ := ha i
+    refine ⟨p.aeval f * c + g i * b, ?_⟩
+    rw [mul_add, mul_left_comm, ← hc, ← mul_assoc, mul_right_comm, ← hb, mul_sub, sub_mul,
+      sub_add_sub_cancel]
+
+theorem dvd_eval_sub_of_forall_dvd_sub {R : Type*} [CommRing R] (p : MvPolynomial σ R)
+    {f g : σ → R} {a : R} (ha : ∀ i : σ, a ∣ f i - g i) :
+    a ∣ p.eval f - p.eval g := by
+  rw [← aeval_eq_eval, ← aeval_eq_eval]
+  exact dvd_aeval_sub_of_forall_dvd_sub p ha
+
 variable (R)
 
 theorem _root_.Algebra.adjoin_range_eq_range_aeval :
@@ -740,15 +757,39 @@ theorem _root_.Algebra.adjoin_eq_range (s : Set S₁) :
 
 end Aeval
 
+section Algebra
+
+variable [Algebra R S₁] (g : σ → S₁)
+
+variable (R) in
+/-- `MvPolynomial.eval₂ (algebraMap R S) g` as an `R`-algebra homomorphism. -/
+@[deprecated aeval (since := "2026-07-22")]
+def eval₂AlgHom : MvPolynomial σ R →ₐ[R] S₁ :=
+  { eval₂Hom (algebraMap R S₁) g with
+    commutes' r := by simp }
+
+@[deprecated aeval_def +typeChanged (since := "2026-07-22")]
+theorem eval₂AlgHom_apply (P : MvPolynomial σ R) :
+    eval₂AlgHom R g P = eval₂Hom (algebraMap R S₁) g P := rfl
+
+@[simp, deprecated aeval_eq_eval₂Hom +typeChanged (since := "2026-07-22")]
+theorem coe_eval₂AlgHom : ⇑(eval₂AlgHom R g) = eval₂ (algebraMap R S₁) g := rfl
+
+@[simp, deprecated aeval_X +typeChanged (since := "2026-07-22")]
+theorem eval₂AlgHom_X (i : σ) :
+    eval₂AlgHom R g (X i : MvPolynomial σ R) = g i := eval₂_X (algebraMap R S₁) g i
+
+end Algebra
+
 section AevalTower
 
-variable {S A B : Type*} [CommSemiring S] [CommSemiring A] [CommSemiring B]
-variable [Algebra S R] [Algebra S A] [Algebra S B]
+variable {S A : Type*} [CommSemiring S] [CommSemiring A]
+variable [Algebra S R] [Algebra S A]
 
 /-- Version of `aeval` for defining algebra homs out of `MvPolynomial σ R` over a smaller base ring
   than `R`. -/
 def aevalTower (f : R →ₐ[S] A) (X : σ → A) : MvPolynomial σ R →ₐ[S] A :=
-  { eval₂Hom (↑f) X with
+  { eval₂Hom f X with
     commutes' := fun r => by
       simp [IsScalarTower.algebraMap_eq S R (MvPolynomial σ R), algebraMap_eq] }
 
@@ -768,14 +809,14 @@ theorem aevalTower_ofNat (n : Nat) [n.AtLeastTwo] :
   _root_.map_ofNat _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y : MvPolynomial σ R →+* A).comp C = g :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R (MvPolynomial σ R) x) = g x :=
   eval₂_C _ _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y : MvPolynomial σ R →+* A).comp (algebraMap R (MvPolynomial σ R)) = g :=
+    (aevalTower g y).toRingHom.comp (algebraMap R (MvPolynomial σ R)) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) :
@@ -785,7 +826,7 @@ theorem aevalTower_toAlgHom (x : R) :
 @[simp]
 theorem aevalTower_comp_toAlgHom :
     (aevalTower g y).comp (IsScalarTower.toAlgHom S R (MvPolynomial σ R)) = g :=
-  AlgHom.coe_ringHom_injective <| aevalTower_comp_algebraMap _ _
+  AlgHom.toRingHom_injective <| aevalTower_comp_algebraMap _ _
 
 @[simp]
 theorem aevalTower_id :
@@ -823,7 +864,7 @@ theorem eval₂_mem {f : R →+* S} {p : MvPolynomial σ R} {s : subS}
     refine add_mem (mul_mem ?_ <| prod_mem fun i _ => pow_mem (hv _) _) (ih fun i => ?_)
     · simpa [MvPolynomial.notMem_support_iff.1 ha] using hs a
     have := hs i
-    rw [coeff_add, coeff_monomial] at this
+    rw [coeff_add, add_apply, coeff_monomial] at this
     split_ifs at this with h
     · subst h
       rw [MvPolynomial.notMem_support_iff.1 ha, map_zero]

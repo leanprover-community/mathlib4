@@ -21,7 +21,9 @@ universe u
 
 variable {H : Type u} {H' : Type*} {M : Type*} {M' : Type*} {M'' : Type*}
 
-open Set OpenPartialHomeomorph Manifold
+open Set OpenPartialHomeomorph
+
+open scoped Manifold
 
 section HasGroupoid
 
@@ -69,7 +71,7 @@ homeomorphisms. -/
 instance hasGroupoid_continuousGroupoid : HasGroupoid M (continuousGroupoid H) := by
   refine ⟨fun _ _ ↦ ?_⟩
   rw [continuousGroupoid, mem_groupoid_of_pregroupoid]
-  simp only [and_self_iff]
+  simp
 
 /-- If `G` is closed under restriction, the transition function between the restriction of two
 charts `e` and `e'` lies in `G`. -/
@@ -78,7 +80,7 @@ theorem StructureGroupoid.trans_restricted {e e' : OpenPartialHomeomorph M H}
     [HasGroupoid M G] [ClosedUnderRestriction G] {s : Opens M} (hs : Nonempty s) :
     (e.subtypeRestr hs).symm ≫ₕ e'.subtypeRestr hs ∈ G :=
   G.mem_of_eqOnSource (closedUnderRestriction' (G.compatible he he')
-    (e.isOpen_inter_preimage_symm s.2)) (e.subtypeRestr_symm_trans_subtypeRestr hs e')
+    (e.isOpen_inter_preimage_symm s.is_open')) (e.subtypeRestr_symm_trans_subtypeRestr hs e')
 
 section MaximalAtlas
 
@@ -132,7 +134,7 @@ theorem StructureGroupoid.compatible_of_mem_maximalAtlas {e e' : OpenPartialHome
   have B : f.symm ≫ₕ e' ∈ G := (mem_maximalAtlas_iff.1 he' f (chart_mem_atlas _ _)).2
   have C : (e.symm ≫ₕ f) ≫ₕ f.symm ≫ₕ e' ∈ G := G.trans A B
   have D : (e.symm ≫ₕ f) ≫ₕ f.symm ≫ₕ e' ≈ (e.symm ≫ₕ e').restr s := calc
-    (e.symm ≫ₕ f) ≫ₕ f.symm ≫ₕ e' = e.symm ≫ₕ (f ≫ₕ f.symm) ≫ₕ e' := by simp only [trans_assoc]
+    (e.symm ≫ₕ f) ≫ₕ f.symm ≫ₕ e' = e.symm ≫ₕ (f ≫ₕ f.symm) ≫ₕ e' := by simp [trans_assoc]
     _ ≈ e.symm ≫ₕ ofSet f.source f.open_source ≫ₕ e' :=
       EqOnSource.trans' (refl _) (EqOnSource.trans' (self_trans_symm _) (refl _))
     _ ≈ (e.symm ≫ₕ ofSet f.source f.open_source) ≫ₕ e' := by rw [trans_assoc]
@@ -201,43 +203,43 @@ end MaximalAtlas
 
 section Singleton
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 namespace OpenPartialHomeomorph
 
-variable (e : OpenPartialHomeomorph α H)
+variable (e : OpenPartialHomeomorph X H)
 
-/-- If a single open partial homeomorphism `e` from a space `α` into `H` has source covering the
-whole space `α`, then that open partial homeomorphism induces an `H`-charted space structure on `α`.
-(This condition is equivalent to `e` being an open embedding of `α` into `H`; see
+/-- If a single open partial homeomorphism `e` from a space `X` into `H` has source covering the
+whole space `X`, then that open partial homeomorphism induces an `H`-charted space structure on `X`.
+(This condition is equivalent to `e` being an open embedding of `X` into `H`; see
 `IsOpenEmbedding.singletonChartedSpace`.) -/
 @[instance_reducible]
-def singletonChartedSpace (h : e.source = Set.univ) : ChartedSpace H α where
+def singletonChartedSpace (h : e.source = Set.univ) : ChartedSpace H X where
   atlas := {e}
   chartAt _ := e
   mem_chart_source _ := by rw [h]; apply mem_univ
   chart_mem_atlas _ := by tauto
 
 @[simp, mfld_simps]
-theorem singletonChartedSpace_chartAt_eq (h : e.source = Set.univ) {x : α} :
-    @chartAt H _ α _ (e.singletonChartedSpace h) x = e :=
+theorem singletonChartedSpace_chartAt_eq (h : e.source = Set.univ) {x : X} :
+    @chartAt H _ X _ (e.singletonChartedSpace h) x = e :=
   rfl
 
-theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : α} :
-    (@chartAt H _ α _ (e.singletonChartedSpace h) x).source = Set.univ :=
+theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : X} :
+    (@chartAt H _ X _ (e.singletonChartedSpace h) x).source = Set.univ :=
   h
 
 theorem singletonChartedSpace_mem_atlas_eq (h : e.source = Set.univ)
-    (e' : OpenPartialHomeomorph α H) (h' : e' ∈ (e.singletonChartedSpace h).atlas) : e' = e :=
+    (e' : OpenPartialHomeomorph X H) (h' : e' ∈ (e.singletonChartedSpace h).atlas) : e' = e :=
   h'
 
-/-- Given an open partial homeomorphism `e` from a space `α` into `H`, if its source covers the
-whole space `α`, then the induced charted space structure on `α` is `HasGroupoid G` for any
+/-- Given an open partial homeomorphism `e` from a space `X` into `H`, if its source covers the
+whole space `X`, then the induced charted space structure on `X` is `HasGroupoid G` for any
 structure groupoid `G` which is closed under restrictions. -/
 theorem singleton_hasGroupoid (h : e.source = Set.univ) (G : StructureGroupoid H)
     [ClosedUnderRestriction G] :
     letI := e.singletonChartedSpace h
-    HasGroupoid α G :=
+    HasGroupoid X G :=
   { __ := e.singletonChartedSpace h
     compatible := by
       intro e' e'' he' he''
@@ -251,19 +253,19 @@ end OpenPartialHomeomorph
 
 namespace Topology.IsOpenEmbedding
 
-variable [Nonempty α]
+variable [Nonempty X]
 
-/-- An open embedding of `α` into `H` induces an `H`-charted space structure on `α`.
+/-- An open embedding of `X` into `H` induces an `H`-charted space structure on `X`.
 See `OpenPartialHomeomorph.singletonChartedSpace`. -/
 @[instance_reducible]
-def singletonChartedSpace {f : α → H} (h : IsOpenEmbedding f) : ChartedSpace H α :=
+def singletonChartedSpace {f : X → H} (h : IsOpenEmbedding f) : ChartedSpace H X :=
   (h.toOpenPartialHomeomorph f).singletonChartedSpace (toOpenPartialHomeomorph_source _ _)
 
-theorem singletonChartedSpace_chartAt_eq {f : α → H} (h : IsOpenEmbedding f) {x : α} :
-    ⇑(@chartAt H _ α _ h.singletonChartedSpace x) = f :=
+theorem singletonChartedSpace_chartAt_eq {f : X → H} (h : IsOpenEmbedding f) {x : X} :
+    ⇑(@chartAt H _ X _ h.singletonChartedSpace x) = f :=
   rfl
 
-theorem singleton_hasGroupoid {f : α → H} (h : IsOpenEmbedding f) (G : StructureGroupoid H)
+theorem singleton_hasGroupoid {f : X → H} (h : IsOpenEmbedding f) (G : StructureGroupoid H)
     [ClosedUnderRestriction G] : @HasGroupoid _ _ _ _ h.singletonChartedSpace G :=
   (h.toOpenPartialHomeomorph f).singleton_hasGroupoid (toOpenPartialHomeomorph_source _ _) G
 
@@ -280,21 +282,21 @@ variable (s : Opens M)
 
 /-- An open subset of a charted space is naturally a charted space. -/
 protected instance instChartedSpace : ChartedSpace H s where
-  atlas := ⋃ x : s, {(chartAt H x.1).subtypeRestr ⟨x⟩}
-  chartAt x := (chartAt H x.1).subtypeRestr ⟨x⟩
-  mem_chart_source x := ⟨trivial, mem_chart_source H x.1⟩
+  atlas := ⋃ x : s, {(chartAt H x.val).subtypeRestr ⟨x⟩}
+  chartAt x := (chartAt H x.val).subtypeRestr ⟨x⟩
+  mem_chart_source x := ⟨trivial, mem_chart_source H x.val⟩
   chart_mem_atlas x := by
     simp only [mem_iUnion, mem_singleton_iff]
     use x
 
-lemma chartAt_eq {s : Opens M} {x : s} : chartAt H x = (chartAt H x.1).subtypeRestr ⟨x⟩ := rfl
+lemma chartAt_eq {s : Opens M} {x : s} : chartAt H x = (chartAt H x.val).subtypeRestr ⟨x⟩ := rfl
 
 /-- If `s` is a non-empty open subset of `M`, every chart of `s` is the restriction
 of some chart on `M`. -/
 lemma chart_eq {s : Opens M} (hs : Nonempty s) {e : OpenPartialHomeomorph s H}
     (he : e ∈ atlas H s) : ∃ x : s, e = (chartAt H (x : M)).subtypeRestr hs := by
   rcases he with ⟨xset, ⟨x, hx⟩, he⟩
-  exact ⟨x, mem_singleton_iff.mp (by convert! he)⟩
+  exact ⟨x, mem_singleton_iff.mp (by convert he)⟩
 
 /-- If `t` is a non-empty open subset of `H`,
 every chart of `t` is the restriction of some chart on `H`. -/
@@ -315,15 +317,18 @@ protected instance instHasGroupoid [ClosedUnderRestriction G] : HasGroupoid s G 
       (subtypeRestr_symm_trans_subtypeRestr (s := s) _ (chartAt H x) (chartAt H x'))
     apply closedUnderRestriction'
     · exact G.compatible (chart_mem_atlas _ _) (chart_mem_atlas _ _)
-    · exact isOpen_inter_preimage_symm (chartAt _ _) s.2
+    · exact isOpen_inter_preimage_symm (chartAt _ _) s.is_open'
 
-theorem chartAt_subtype_val_symm_eventuallyEq (U : Opens M) {x : U} :
+theorem chartAt_subtypeVal_symm_eventuallyEq (U : Opens M) {x : U} :
     (chartAt H x.val).symm =ᶠ[𝓝 (chartAt H x.val x.val)] Subtype.val ∘ (chartAt H x).symm := by
   set e := chartAt H x.val
   have heUx_nhds : (e.subtypeRestr ⟨x⟩).target ∈ 𝓝 (e x) := by
     apply (e.subtypeRestr ⟨x⟩).open_target.mem_nhds
     exact e.map_subtype_source ⟨x⟩ (mem_chart_source _ _)
   exact Filter.eventuallyEq_of_mem heUx_nhds (e.subtypeRestr_symm_eqOn ⟨x⟩)
+
+@[deprecated (since := "2026-11-10")]
+alias chartAt_subtype_val_symm_eventuallyEq := chartAt_subtypeVal_symm_eventuallyEq
 
 theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x : U} :
     (chartAt H (Opens.inclusion hUV x)).symm
@@ -337,11 +342,13 @@ theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x :
     ⟨Opens.inclusion hUV x⟩ hUV
 end TopologicalSpace.Opens
 
-/-- Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
+/--
+Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
 
 NB. We cannot deduce membership in `atlas H s` in general: by definition, this atlas contains
 precisely the restriction of each preferred chart at `x ∈ s` --- whereas `atlas H M`
-can contain more charts than these. -/
+can contain more charts than these.
+-/
 lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
     (he : e ∈ atlas H M) {s : Opens M} (hs : Nonempty s) {G : StructureGroupoid H} [HasGroupoid M G]
     [ClosedUnderRestriction G] : e.subtypeRestr hs ∈ G.maximalAtlas s := by
@@ -354,7 +361,7 @@ lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph
   exact ⟨G.trans_restricted he (chart_mem_atlas H (x : M)) hs,
          G.trans_restricted (chart_mem_atlas H (x : M)) he hs⟩
 
-/-! ### Structomorphisms -/
+/-! ## Structomorphisms -/
 
 /-- A `G`-diffeomorphism between two charted spaces is a homeomorphism which, when read in the
 charts, belongs to `G`. We avoid the word diffeomorph as it is too related to the smooth category,
@@ -422,17 +429,17 @@ def Structomorph.trans (e : Structomorph G M M') (e' : Structomorph G M' M'') :
       let F₂ := (c.symm ≫ₕ f ≫ₕ c').restr s
       have : F₁ ≈ F₂ := calc
         F₁ ≈ c.symm ≫ₕ f₁ ≫ₕ (g ≫ₕ g.symm) ≫ₕ f₂ ≫ₕ c' := by
-            simp only [F₁, trans_assoc, _root_.refl]
+            simp [F₁, trans_assoc, _root_.refl]
         _ ≈ c.symm ≫ₕ f₁ ≫ₕ ofSet g.source g.open_source ≫ₕ f₂ ≫ₕ c' :=
           EqOnSource.trans' (_root_.refl _) (EqOnSource.trans' (_root_.refl _)
             (EqOnSource.trans' (self_trans_symm g) (_root_.refl _)))
         _ ≈ ((c.symm ≫ₕ f₁) ≫ₕ ofSet g.source g.open_source) ≫ₕ f₂ ≫ₕ c' := by
-          simp only [trans_assoc, _root_.refl]
+          simp [trans_assoc, _root_.refl]
         _ ≈ (c.symm ≫ₕ f₁).restr s ≫ₕ f₂ ≫ₕ c' := by rw [trans_of_set']
         _ ≈ ((c.symm ≫ₕ f₁) ≫ₕ f₂ ≫ₕ c').restr s := by rw [restr_trans]
         _ ≈ (c.symm ≫ₕ (f₁ ≫ₕ f₂) ≫ₕ c').restr s := by
-          simp only [trans_assoc, _root_.refl]
-        _ ≈ F₂ := by simp only [F₂, feq, _root_.refl]
+          simp [trans_assoc, _root_.refl]
+        _ ≈ F₂ := by simp [F₂, feq, _root_.refl]
       have : F₂ ∈ G := G.mem_of_eqOnSource A (Setoid.symm this)
       exact this }
 
@@ -448,7 +455,7 @@ theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype
   have : Nonempty t := nonempty_coe_sort.mpr (e.mapsTo.nonempty (nonempty_coe_sort.mp hs))
   obtain ⟨x, hc'⟩ := Opens.chart_eq this hc'
   -- As H has only one chart, `chartAt H x` is the identity: i.e., `c'` is the inclusion.
-  rw [hc', (chartAt_self_eq)]
+  rw [hc', chartAt_self_eq]
   -- Our expression equals this chart, at least on its source.
   rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_refl]
   let goal :=
@@ -480,7 +487,7 @@ def OpenPartialHomeomorph.toStructomorph {e : OpenPartialHomeomorph M H} (he : e
         fun c c' hc hc' ↦ G.compatible_of_mem_maximalAtlas (G.subset_maximalAtlas hc)
           (G.restriction_mem_maximalAtlas_subtype he h c' hc') }
   · have : IsEmpty t := isEmpty_coe_sort.mpr
-      (by convert! e.image_source_eq_target ▸ image_eq_empty.mpr (isEmpty_coe_sort.mp h))
+      (by convert e.image_source_eq_target ▸ image_eq_empty.mpr (isEmpty_coe_sort.mp h))
     exact { Homeomorph.empty with
       -- `c'` cannot exist: it would be the restriction of `chartAt H x` at some `x ∈ t`.
       mem_groupoid := fun _ c' _ ⟨_, ⟨x, _⟩, _⟩ ↦ (this.false x).elim }

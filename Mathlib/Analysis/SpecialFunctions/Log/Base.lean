@@ -5,9 +5,10 @@ Authors: Bolton Bailey, Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle S
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Int.Log
+
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Real logarithm base `b`
@@ -26,10 +27,9 @@ logarithm, continuity
 
 @[expose] public section
 
-
 open Set Filter Function
 
-open Topology
+open scoped Topology
 
 noncomputable section
 
@@ -116,7 +116,7 @@ theorem mul_logb {a b c : ℝ} (h₁ : b ≠ 0) (h₂ : b ≠ 1) (h₃ : b ≠ -
 
 theorem div_logb {a b c : ℝ} (h₁ : c ≠ 0) (h₂ : c ≠ 1) (h₃ : c ≠ -1) :
     logb a c / logb b c = logb a b :=
-  div_div_div_cancel_left' _ _ <| log_ne_zero.mpr ⟨h₁, h₂, h₃⟩
+  div_div_div_cancel_left₀ _ _ <| log_ne_zero.mpr ⟨h₁, h₂, h₃⟩
 
 theorem logb_rpow_eq_mul_logb_of_pos (hx : 0 < x) : logb b (x ^ y) = y * logb b x := by
   rw [logb, log_rpow hx, logb, mul_div_assoc]
@@ -398,7 +398,7 @@ theorem ceil_logb_natCast {b : ℕ} {r : ℝ} (hr : 0 ≤ r) :
 
 @[norm_cast]
 theorem natFloor_logb_natCast (b : ℕ) (n : ℕ) : ⌊logb b n⌋₊ = Nat.log b n := by
-  obtain _ | _ | b := b
+  obtain - | - | b := b
   · simp [Real.logb]
   · simp [Real.logb]
   obtain rfl | hn := eq_or_ne n 0
@@ -409,7 +409,7 @@ theorem natFloor_logb_natCast (b : ℕ) (n : ℕ) : ⌊logb b n⌋₊ = Nat.log 
 
 @[norm_cast]
 theorem natCeil_logb_natCast (b : ℕ) (n : ℕ) : ⌈logb b n⌉₊ = Nat.clog b n := by
-  obtain _ | _ | b := b
+  obtain - | - | b := b
   · simp [Real.logb]
   · simp [Real.logb]
   obtain rfl | hn := eq_or_ne n 0

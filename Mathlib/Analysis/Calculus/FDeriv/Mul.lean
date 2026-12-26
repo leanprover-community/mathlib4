@@ -5,9 +5,10 @@ Authors: Jeremy Avigad, Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
-public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 
 /-!
 # Multiplicative operations on derivatives
@@ -24,15 +25,15 @@ This file contains the usual formulas (and existence assertions) for the derivat
 
 public section
 
-open scoped Ring
-open Asymptotics ContinuousLinearMap Topology
+open Asymptotics ContinuousLinearMap
+
+open scoped Ring Topology
 
 section
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 variable {f : E → F}
 variable {f' : E →L[𝕜] F}
 variable {x : E}
@@ -40,7 +41,7 @@ variable {s : Set E}
 
 section SMul
 
-/-! ### Derivative of the product of a scalar-valued function and a vector-valued function
+/-! ## Derivative of the product of a scalar-valued function and a vector-valued function
 
 If `c` is a differentiable scalar-valued function and `f` is a differentiable vector-valued
 function, then `fun x ↦ c x • f x` is differentiable as well. Lemmas in this section work for
@@ -48,7 +49,6 @@ functions `c` taking values in the base field, as well as in a normed algebra ov
 field: e.g., they work for `c : E → ℂ` and `f : E → F` provided that `F` is a complex
 normed vector space.
 -/
-
 
 variable {𝕜' : Type*} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F]
   [IsScalarTower 𝕜 𝕜' F]
@@ -92,22 +92,14 @@ theorem DifferentiableOn.smul (hc : DifferentiableOn 𝕜 c s) (hf : Differentia
 theorem Differentiable.smul (hc : Differentiable 𝕜 c) (hf : Differentiable 𝕜 f) :
     Differentiable 𝕜 (c • f) := fun x => (hc x).smul (hf x)
 
-theorem fderivWithin_fun_smul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hf : DifferentiableWithinAt 𝕜 f s x) :
-    fderivWithin 𝕜 (fun y => c y • f y) s x =
-      c x • fderivWithin 𝕜 f s x + (fderivWithin 𝕜 c s x).smulRight (f x) :=
-  (hc.hasFDerivWithinAt.smul hf.hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_smul]
 theorem fderivWithin_smul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
     (hf : DifferentiableWithinAt 𝕜 f s x) :
     fderivWithin 𝕜 (c • f) s x =
       c x • fderivWithin 𝕜 f s x + (fderivWithin 𝕜 c s x).smulRight (f x) :=
   (hc.hasFDerivWithinAt.smul hf.hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderiv_fun_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
-    fderiv 𝕜 (fun y => c y • f y) x = c x • fderiv 𝕜 f x + (fderiv 𝕜 c x).smulRight (f x) :=
-  (hc.hasFDerivAt.smul hf.hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_smul]
 theorem fderiv_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
     fderiv 𝕜 (c • f) x = c x • fderiv 𝕜 f x + (fderiv 𝕜 c x).smulRight (f x) :=
   (hc.hasFDerivAt.smul hf.hasFDerivAt).fderiv
@@ -158,10 +150,9 @@ end SMul
 
 section Mul
 
-/-! ### Derivative of the product of two functions -/
+/-! ## Derivative of the product of two functions -/
 
 open scoped RightActions
-
 
 variable {𝔸 𝔸' : Type*} [NormedRing 𝔸] [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸] [NormedAlgebra 𝕜 𝔸']
   {a b : E → 𝔸} {a' b' : E →L[𝕜] 𝔸} {c d : E → 𝔸'} {c' d' : E →L[𝕜] 𝔸'}
@@ -226,42 +217,26 @@ theorem DifferentiableOn.mul (ha : DifferentiableOn 𝕜 a s) (hb : Differentiab
 theorem Differentiable.mul (ha : Differentiable 𝕜 a) (hb : Differentiable 𝕜 b) :
     Differentiable 𝕜 (a * b) := fun x => (ha x).mul (hb x)
 
-theorem fderivWithin_fun_mul' (hxs : UniqueDiffWithinAt 𝕜 s x) (ha : DifferentiableWithinAt 𝕜 a s x)
-    (hb : DifferentiableWithinAt 𝕜 b s x) :
-    fderivWithin 𝕜 (fun y => a y * b y) s x =
-      a x • fderivWithin 𝕜 b s x + fderivWithin 𝕜 a s x <• b x :=
-  (ha.hasFDerivWithinAt.mul' hb.hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_mul']
 theorem fderivWithin_mul' (hxs : UniqueDiffWithinAt 𝕜 s x) (ha : DifferentiableWithinAt 𝕜 a s x)
     (hb : DifferentiableWithinAt 𝕜 b s x) :
     fderivWithin 𝕜 (a * b) s x =
       a x • fderivWithin 𝕜 b s x + fderivWithin 𝕜 a s x <• b x :=
   (ha.hasFDerivWithinAt.mul' hb.hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderivWithin_fun_mul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hd : DifferentiableWithinAt 𝕜 d s x) :
-    fderivWithin 𝕜 (fun y => c y * d y) s x =
-      c x • fderivWithin 𝕜 d s x + d x • fderivWithin 𝕜 c s x :=
-  (hc.hasFDerivWithinAt.mul hd.hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_mul]
 theorem fderivWithin_mul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
     (hd : DifferentiableWithinAt 𝕜 d s x) :
     fderivWithin 𝕜 (c * d) s x =
       c x • fderivWithin 𝕜 d s x + d x • fderivWithin 𝕜 c s x :=
   (hc.hasFDerivWithinAt.mul hd.hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderiv_fun_mul' (ha : DifferentiableAt 𝕜 a x) (hb : DifferentiableAt 𝕜 b x) :
-    fderiv 𝕜 (fun y => a y * b y) x = a x • fderiv 𝕜 b x + fderiv 𝕜 a x <• b x :=
-  (ha.hasFDerivAt.mul' hb.hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_mul']
 theorem fderiv_mul' (ha : DifferentiableAt 𝕜 a x) (hb : DifferentiableAt 𝕜 b x) :
     fderiv 𝕜 (a * b) x = a x • fderiv 𝕜 b x + fderiv 𝕜 a x <• b x :=
   (ha.hasFDerivAt.mul' hb.hasFDerivAt).fderiv
 
-theorem fderiv_fun_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
-    fderiv 𝕜 (fun y => c y * d y) x = c x • fderiv 𝕜 d x + d x • fderiv 𝕜 c x :=
-  (hc.hasFDerivAt.mul hd.hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_mul]
 theorem fderiv_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
     fderiv 𝕜 (c * d) x = c x • fderiv 𝕜 d x + d x • fderiv 𝕜 c x :=
   (hc.hasFDerivAt.mul hd.hasFDerivAt).fderiv
@@ -385,7 +360,7 @@ end Mul
 section Prod
 open scoped RightActions
 
-/-! ### Derivative of a finite product of functions -/
+/-! ## Derivative of a finite product of functions -/
 
 variable {ι : Type*} {𝔸 𝔸' : Type*} [NormedRing 𝔸] [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸]
   [NormedAlgebra 𝕜 𝔸'] {u : Finset ι} {f : ι → E → 𝔸} {f' : ι → E →L[𝕜] 𝔸} {g : ι → E → 𝔸'}
@@ -426,7 +401,6 @@ theorem hasFDerivAt_list_prod' [Finite ι] {l : List ι} {x : ι → 𝔸'} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.map x).prod)
       (∑ i : Fin l.length, ((l.take i).map x).prod •
         proj l[i] <• ((l.drop (.succ i)).map x).prod) x :=
-  have := Fintype.ofFinite ι
   hasStrictFDerivAt_list_prod'.hasFDerivAt
 
 @[fun_prop]
@@ -441,8 +415,8 @@ theorem hasFDerivAt_list_prod_attach' {l : List ι} {x : {i // i ∈ l} → 𝔸
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.attach.map x).prod)
       (∑ i : Fin l.length, ((l.attach.take i).map x).prod •
         (proj l.attach[i.cast List.length_attach.symm]) <•
-          ((l.attach.drop (.succ i)).map x).prod) x := by
-  exact hasStrictFDerivAt_list_prod_attach'.hasFDerivAt
+          ((l.attach.drop (.succ i)).map x).prod) x :=
+  hasStrictFDerivAt_list_prod_attach'.hasFDerivAt
 
 /--
 Auxiliary lemma for `hasStrictFDerivAt_multiset_prod`.
@@ -453,7 +427,6 @@ For `NormedCommRing 𝔸'`, can rewrite as `Multiset` using `Multiset.prod_coe`.
 theorem hasStrictFDerivAt_list_prod [DecidableEq ι] [Finite ι] {l : List ι} {x : ι → 𝔸'} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.map x).prod)
       (l.map fun i ↦ ((l.erase i).map x).prod • proj i).sum x := by
-  have := Fintype.ofFinite ι
   refine hasStrictFDerivAt_list_prod'.congr_fderiv ?_
   conv_rhs => arg 1; arg 2; rw [← List.map_get_finRange l]
   simp only [List.map_map, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange,
@@ -466,14 +439,12 @@ theorem hasStrictFDerivAt_list_prod [DecidableEq ι] [Finite ι] {l : List ι} {
 theorem hasStrictFDerivAt_multiset_prod [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (u.map x).prod)
       (u.map (fun i ↦ ((u.erase i).map x).prod • proj i)).sum x :=
-  have := Fintype.ofFinite ι
   u.inductionOn fun l ↦ by simpa using hasStrictFDerivAt_list_prod
 
 @[fun_prop]
 theorem hasFDerivAt_multiset_prod [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (u.map x).prod)
       (Multiset.sum (u.map (fun i ↦ ((u.erase i).map x).prod • proj i))) x :=
-  have := Fintype.ofFinite ι
   hasStrictFDerivAt_multiset_prod.hasFDerivAt
 
 theorem hasStrictFDerivAt_finsetProd [DecidableEq ι] [Finite ι] {x : ι → 𝔸'} :
@@ -481,15 +452,9 @@ theorem hasStrictFDerivAt_finsetProd [DecidableEq ι] [Finite ι] {x : ι → �
   simp only [Finset.sum_eq_multiset_sum, Finset.prod_eq_multiset_prod]
   exact hasStrictFDerivAt_multiset_prod
 
-@[deprecated (since := "2026-04-08")]
-alias hasStrictFDerivAt_finset_prod := hasStrictFDerivAt_finsetProd
-
 theorem hasFDerivAt_finsetProd [DecidableEq ι] [Finite ι] {x : ι → 𝔸'} :
     HasFDerivAt (𝕜 := 𝕜) (∏ i ∈ u, · i) (∑ i ∈ u, (∏ j ∈ u.erase i, x j) • proj i) x :=
-  have := Fintype.ofFinite ι
   hasStrictFDerivAt_finsetProd.hasFDerivAt
-
-@[deprecated (since := "2026-04-08")] alias hasFDerivAt_finset_prod := hasFDerivAt_finsetProd
 
 section Comp
 
@@ -500,13 +465,11 @@ theorem HasStrictFDerivAt.list_prod' {l : List ι} {x : E}
       (∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
         f' l[i] <• ((l.drop (.succ i)).map (f · x)).prod) x := by
   simp_rw [Fin.getElem_fin, ← l.get_eq_getElem, ← List.map_get_finRange l, List.map_map]
-  -- After https://github.com/leanprover-community/mathlib4/issues/19108, we have to be optimistic with `:)`s; otherwise Lean decides it need to find
-  -- `NormedAddCommGroup (List 𝔸)` which is nonsense.
   refine .congr_fderiv (hasStrictFDerivAt_list_prod_finRange'.comp x
-    (hasStrictFDerivAt_pi.mpr fun i ↦ h (l.get i) (List.getElem_mem ..)) :) ?_
+    (hasStrictFDerivAt_pi.mpr fun i ↦ h (l.get i) (List.getElem_mem ..))) ?_
   ext m
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
-    proj_apply, pi_apply, Function.comp_def]
+    proj_apply, pi_apply]
 
 /--
 Unlike `HasFDerivAt.finsetProd`, supports non-commutative multiply and duplicate elements.
@@ -519,10 +482,10 @@ theorem HasFDerivAt.list_prod' {l : List ι} {x : E}
         f' l[i] <• ((l.drop (.succ i)).map (f · x)).prod) x := by
   simp_rw [Fin.getElem_fin, ← l.get_eq_getElem, ← List.map_get_finRange l, List.map_map]
   refine .congr_fderiv (hasFDerivAt_list_prod_finRange'.comp x
-    (hasFDerivAt_pi.mpr fun i ↦ h (l.get i) (l.get_mem i)) :) ?_
+    (hasFDerivAt_pi.mpr fun i ↦ h (l.get i) (l.get_mem i))) ?_
   ext m
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
-    proj_apply, pi_apply, Function.comp_def]
+    proj_apply, pi_apply]
 
 @[fun_prop]
 theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
@@ -532,10 +495,10 @@ theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
         f' l[i] <• ((l.drop (.succ i)).map (f · x)).prod) s x := by
   simp_rw [Fin.getElem_fin, ← l.get_eq_getElem, ← List.map_get_finRange l, List.map_map]
   refine .congr_fderiv (hasFDerivAt_list_prod_finRange'.comp_hasFDerivWithinAt x
-    (hasFDerivWithinAt_pi.mpr fun i ↦ h (l.get i) (l.get_mem i)) :) ?_
+    (hasFDerivWithinAt_pi.mpr fun i ↦ h (l.get i) (l.get_mem i))) ?_
   ext m
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
-    proj_apply, pi_apply, Function.comp_def]
+    proj_apply, pi_apply]
 
 theorem fderiv_list_prod' {l : List ι} {x : E}
     (h : ∀ i ∈ l, DifferentiableAt 𝕜 (f i ·) x) :
@@ -559,7 +522,7 @@ theorem HasStrictFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
   simp only [← Multiset.attach_map_val u, Multiset.map_map]
   exact .congr_fderiv
     (hasStrictFDerivAt_multiset_prod.comp x <|
-      hasStrictFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop :)
+      hasStrictFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
 /--
@@ -572,7 +535,7 @@ theorem HasFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • g' i).sum x := by
   simp only [← Multiset.attach_map_val u, Multiset.map_map]
   exact .congr_fderiv
-    (hasFDerivAt_multiset_prod.comp x <| hasFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop :)
+    (hasFDerivAt_multiset_prod.comp x <| hasFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
 @[fun_prop]
@@ -583,7 +546,7 @@ theorem HasFDerivWithinAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
   simp only [← Multiset.attach_map_val u, Multiset.map_map]
   exact .congr_fderiv
     (hasFDerivAt_multiset_prod.comp_hasFDerivWithinAt x <|
-      hasFDerivWithinAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop :)
+      hasFDerivWithinAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
 theorem fderiv_multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
@@ -605,42 +568,30 @@ theorem HasStrictFDerivAt.finsetProd [DecidableEq ι] {x : E}
     (hasStrictFDerivAt_finsetProd.comp x <| hasStrictFDerivAt_pi.mpr fun i ↦ hg i i.prop)
     (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
 
-@[deprecated (since := "2026-04-08")]
-alias HasStrictFDerivAt.finset_prod := HasStrictFDerivAt.finsetProd
-
 theorem HasFDerivAt.finsetProd [DecidableEq ι] {x : E}
     (hg : ∀ i ∈ u, HasFDerivAt (g i) (g' i) x) :
     HasFDerivAt (∏ i ∈ u, g i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • g' i) x := by
   simpa [← Finset.prod_attach u] using .congr_fderiv
-    (hasFDerivAt_finsetProd.comp x <| hasFDerivAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop :)
+    (hasFDerivAt_finsetProd.comp x <| hasFDerivAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop)
     (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
-
-@[deprecated (since := "2026-04-08")] alias HasFDerivAt.finset_prod := HasFDerivAt.finsetProd
 
 theorem HasFDerivWithinAt.finsetProd [DecidableEq ι] {x : E}
     (hg : ∀ i ∈ u, HasFDerivWithinAt (g i) (g' i) s x) :
     HasFDerivWithinAt (∏ i ∈ u, g i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • g' i) s x := by
   simpa [← Finset.prod_attach u] using .congr_fderiv
     (hasFDerivAt_finsetProd.comp_hasFDerivWithinAt x <|
-      hasFDerivWithinAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop :)
+      hasFDerivWithinAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop)
     (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
-
-@[deprecated (since := "2026-04-08")]
-alias HasFDerivWithinAt.finset_prod := HasFDerivWithinAt.finsetProd
 
 theorem fderiv_finsetProd [DecidableEq ι] {x : E} (hg : ∀ i ∈ u, DifferentiableAt 𝕜 (g i) x) :
     fderiv 𝕜 (∏ i ∈ u, g i ·) x = ∑ i ∈ u, (∏ j ∈ u.erase i, (g j x)) • fderiv 𝕜 (g i) x :=
   (HasFDerivAt.finsetProd fun i hi ↦ (hg i hi).hasFDerivAt).fderiv
-
-@[deprecated (since := "2026-04-08")] alias fderiv_finset_prod := fderiv_finsetProd
 
 theorem fderivWithin_finsetProd [DecidableEq ι] {x : E} (hxs : UniqueDiffWithinAt 𝕜 s x)
     (hg : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (g i) s x) :
     fderivWithin 𝕜 (∏ i ∈ u, g i ·) s x =
       ∑ i ∈ u, (∏ j ∈ u.erase i, (g j x)) • fderivWithin 𝕜 (g i) s x :=
   (HasFDerivWithinAt.finsetProd fun i hi ↦ (hg i hi).hasFDerivWithinAt).fderivWithin hxs
-
-@[deprecated (since := "2026-04-08")] alias fderivWithin_finset_prod := fderivWithin_finsetProd
 
 end Comp
 
@@ -652,11 +603,13 @@ variable {R : Type*} [NormedRing R] [HasSummableGeomSeries R] [NormedAlgebra �
 
 open NormedRing ContinuousLinearMap Ring
 
-/-- At an invertible element `x` of a normed algebra `R`, the Fréchet derivative of the inversion
+/--
+At an invertible element `x` of a normed algebra `R`, the Fréchet derivative of the inversion
 operation is the linear map `fun t ↦ - x⁻¹ * t * x⁻¹`.
 
 TODO (low prio): prove a version without assumption `[HasSummableGeomSeries R]` but within the set
-of units. -/
+of units.
+-/
 @[fun_prop]
 theorem hasFDerivAt_ringInverse (x : Rˣ) :
     HasFDerivAt Ring.inverse (-mulLeftRight 𝕜 R ↑x⁻¹ ↑x⁻¹) x := by
@@ -708,7 +661,7 @@ theorem Differentiable.inverse (hf : Differentiable 𝕜 h) (hz : ∀ x, IsUnit 
 
 end AlgebraInverse
 
-/-! ### Derivative of the inverse in a division ring
+/-! ## Derivative of the inverse in a division ring
 
 Note that some lemmas are primed as they are expressed without commutativity, whereas their
 counterparts in commutative fields involve simpler expressions, and are given in

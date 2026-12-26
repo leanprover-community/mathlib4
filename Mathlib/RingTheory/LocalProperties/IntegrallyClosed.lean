@@ -52,15 +52,15 @@ theorem IsIntegrallyClosed.of_localization_submonoid [IsDomain R] {ι : Type*} (
   IsIntegrallyClosed.of_iInf_eq_bot (fun i ↦ Localization.subalgebra (FractionRing R) (S i) (h i))
     (fun i ↦ (hi i).of_equiv (IsLocalization.algEquiv (S i) (Localization (S i)) _).toRingEquiv) hs
 
-/-- An integral domain $R$ is integrally closed if there exists a set of prime ideals $S$ such that
-  $\bigcap_{\mathfrak{p} \in S} R_{\mathfrak{p}} = R$ and for every $\mathfrak{p} \in S$,
-  $R_{\mathfrak{p}}$ is integrally closed. -/
+/-- An integral domain `R` is integrally closed if there exists a set of prime ideals `S` such that
+  $`\bigcap_{\mathfrak{p} \in S} R_{\mathfrak{p}} = R` and for every $`\mathfrak{p} \in S`,
+  $`R_{\mathfrak{p}}` is integrally closed. -/
 theorem IsIntegrallyClosed.of_localization [IsDomain R] (S : Set (PrimeSpectrum R))
-    (h : ∀ p ∈ S, IsIntegrallyClosed (Localization.AtPrime p.1))
-    (hs : ⨅ p ∈ S, (Localization.subalgebra (FractionRing R) p.1.primeCompl
-      p.1.primeCompl_le_nonZeroDivisors) = ⊥) : IsIntegrallyClosed R := by
-  apply IsIntegrallyClosed.of_localization_submonoid (fun p : S ↦ p.1.1.primeCompl)
-    (fun p ↦ p.1.1.primeCompl_le_nonZeroDivisors) (fun p ↦ h p.1 p.2)
+    (h : ∀ p ∈ S, IsIntegrallyClosed (Localization.AtPrime p.asIdeal))
+    (hs : ⨅ p ∈ S, (Localization.subalgebra (FractionRing R) p.asIdeal.primeCompl
+      p.asIdeal.primeCompl_le_nonZeroDivisors) = ⊥) : IsIntegrallyClosed R := by
+  apply IsIntegrallyClosed.of_localization_submonoid (fun p : S ↦ p.val.asIdeal.primeCompl)
+    (fun p ↦ p.val.asIdeal.primeCompl_le_nonZeroDivisors) (fun p ↦ h p.val p.property)
   ext x
   simp only [← hs, Algebra.mem_iInf, Subtype.forall]
 

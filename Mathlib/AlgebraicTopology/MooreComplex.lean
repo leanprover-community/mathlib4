@@ -34,7 +34,6 @@ See `Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean`.
 
 @[expose] public section
 
-
 universe v u
 
 noncomputable section
@@ -53,7 +52,6 @@ attribute [local instance] Abelian.hasPullbacks
 
 /-! The definitions in this namespace are all auxiliary definitions for `NormalizedMooreComplex`
 and should usually only be accessed via that. -/
-
 
 namespace NormalizedMooreComplex
 
@@ -101,7 +99,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem d_squared (n : ℕ) : objD X (n + 1) ≫ objD X n = 0 := by
   -- It's a pity we need to do a case split here;
     -- after the first rw the proofs are almost identical
-  rcases n with _ | n <;> dsimp [objD]
+  rcases n with - | n <;> dsimp [objD]
   · rw [Subobject.factorThru_arrow_assoc, Category.assoc, ← Fin.castSucc_zero,
       ← X.δ_comp_δ_assoc (Fin.zero_le (0 : Fin 2)),
       ← factorThru_arrow _ _ (finset_inf_arrow_factors Finset.univ _ (0 : Fin 2) (by simp)),
@@ -146,7 +144,8 @@ open NormalizedMooreComplex
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 variable (C) in
-/-- The (normalized) Moore complex of a simplicial object `X` in an abelian category `C`.
+/--
+The (normalized) Moore complex of a simplicial object `X` in an abelian category `C`.
 
 The `n`-th object is the intersection of
 the kernels of `X.δ i : X.obj n ⟶ X.obj (n-1)`, for `i = 1, ..., n`.

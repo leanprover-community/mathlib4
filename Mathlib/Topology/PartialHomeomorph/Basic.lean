@@ -11,7 +11,6 @@ public import Mathlib.Topology.PartialHomeomorph.Defs
 /-!
 # Partial homeomorphisms: basic theory
 
-
 ## Main definitions
 
 * `PartialHomeomorph.refl`: the identity partial homeomorphism
@@ -21,11 +20,9 @@ public import Mathlib.Topology.PartialHomeomorph.Defs
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Function Set Topology
 
-variable {X X' : Type*} {Y Y' : Type*} {Z Z' : Type*}
-  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
-  [TopologicalSpace Z] [TopologicalSpace Z']
+variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace PartialHomeomorph
 
@@ -128,14 +125,14 @@ theorem coe_ofContinuousOpen_symm (e : PartialEquiv X Y) (hc : ContinuousOn e e.
 @[simps]
 def homeomorphOfImageSubsetSource {s : Set X} {t : Set Y} (hs : s ⊆ e.source) (ht : e '' s = t) :
     s ≃ₜ t :=
-  have h₁ : MapsTo e s t := mapsTo_iff_image_subset.2 ht.subset
+  have h₁ : MapsTo e s t := .of_image_subset ht.subset
   have h₂ : t ⊆ e.target := ht ▸ e.image_source_eq_target ▸ image_mono hs
   have h₃ : MapsTo e.symm t s := ht ▸ forall_mem_image.2 fun _x hx =>
       (e.left_inv (hs hx)).symm ▸ hx
   { toFun := MapsTo.restrict e s t h₁
     invFun := MapsTo.restrict e.symm t s h₃
-    left_inv := fun a => Subtype.ext (e.left_inv (hs a.2))
-    right_inv := fun b => Subtype.ext <| e.right_inv (h₂ b.2)
+    left_inv := fun a => Subtype.ext (e.left_inv (hs a.property))
+    right_inv := fun b => Subtype.ext <| e.right_inv (h₂ b.property)
     continuous_toFun := (e.continuousOn.mono hs).mapsToRestrict h₁
     continuous_invFun := (e.continuousOn_symm.mono h₂).mapsToRestrict h₃ }
 

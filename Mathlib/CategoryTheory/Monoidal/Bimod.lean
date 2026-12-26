@@ -5,16 +5,14 @@ Authors: Kim Morrison, Oleksandr Manzyuk
 -/
 module
 
-public import Mathlib.CategoryTheory.Bicategory.Basic
-public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
+public import Mathlib.CategoryTheory.Monoidal.Mon
 
 /-!
 # The category of bimodule objects over a pair of monoid objects.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -133,8 +131,10 @@ lemma hom_ext {M N : Bimod A B} (f g : M ⟶ N) (h : f.hom = g.hom) : f = g :=
   Hom.ext h
 
 @[simp]
-theorem id_hom' (M : Bimod A B) : (𝟙 M : Hom M M).hom = 𝟙 M.X :=
+theorem id_hom (M : Bimod A B) : (𝟙 M : Hom M M).hom = 𝟙 M.X :=
   rfl
+
+@[deprecated (since := "2026-11-23")] alias id_hom' := Bimod.id_hom
 
 @[simp]
 theorem comp_hom' {M N K : Bimod A B} (f : M ⟶ N) (g : N ⟶ K) :
@@ -189,6 +189,7 @@ namespace TensorBimod
 variable {R S T : Mon C} (P : Bimod R S) (Q : Bimod S T)
 
 /-- The underlying object of the tensor product of two bimodules. -/
+@[implicit_reducible]
 noncomputable def X : C :=
   coequalizer (P.actRight ▷ Q.X) ((α_ _ _ _).hom ≫ (P.X ◁ Q.actLeft))
 
@@ -196,7 +197,6 @@ section
 
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Left action for the tensor product of two bimodules. -/
 noncomputable def actLeft : R.X ⊗ X P Q ⟶ X P Q :=
   (PreservesCoequalizer.iso (tensorLeft R.X) _ _).inv ≫
@@ -217,16 +217,13 @@ noncomputable def actLeft : R.X ⊗ X P Q ⟶ X P Q :=
           slice_lhs 3 4 => rw [whisker_exchange]
           simp))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem whiskerLeft_π_actLeft :
     (R.X ◁ coequalizer.π _ _) ≫ actLeft P Q =
       (α_ _ _ _).inv ≫ (P.actLeft ▷ Q.X) ≫ coequalizer.π _ _ := by
   erw [map_π_preserves_coequalizer_inv_colimMap (tensorLeft _)]
-  simp only [Category.assoc]
+  simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-theorem one_act_left' : (η ▷ _) ≫ actLeft P Q = (λ_ _).hom := by
+theorem one_act_left : (η ▷ _) ≫ actLeft P Q = (λ_ _).hom := by
   refine (cancel_epi ((tensorLeft _).map (coequalizer.π _ _))).1 ?_
   dsimp [X]
   slice_lhs 1 2 => rw [whisker_exchange]
@@ -236,8 +233,8 @@ theorem one_act_left' : (η ▷ _) ≫ actLeft P Q = (λ_ _).hom := by
   slice_rhs 1 2 => rw [leftUnitor_naturality]
   monoidal
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+@[deprecated (since := "2026-11-23")] alias one_act_left' := Bimod.TensorBimod.one_act_left
+
 theorem left_assoc' :
     (μ ▷ _) ≫ actLeft P Q = (α_ R.X R.X _).hom ≫ (R.X ◁ actLeft P Q) ≫ actLeft P Q := by
   refine (cancel_epi ((tensorLeft _).map (coequalizer.π _ _))).1 ?_
@@ -260,7 +257,6 @@ section
 
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Right action for the tensor product of two bimodules. -/
 noncomputable def actRight : X P Q ⊗ T.X ⟶ X P Q :=
   (PreservesCoequalizer.iso (tensorRight T.X) _ _).inv ≫
@@ -280,15 +276,12 @@ noncomputable def actRight : X P Q ⊗ T.X ⟶ X P Q :=
             rw [← whiskerLeft_comp, middle_assoc, whiskerLeft_comp]
           simp))
 
-set_option backward.isDefEq.respectTransparency false in
 theorem π_tensor_id_actRight :
     (coequalizer.π _ _ ▷ T.X) ≫ actRight P Q =
       (α_ _ _ _).hom ≫ (P.X ◁ Q.actRight) ≫ coequalizer.π _ _ := by
   erw [map_π_preserves_coequalizer_inv_colimMap (tensorRight _)]
-  simp only [Category.assoc]
+  simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem actRight_one' : (_ ◁ η) ≫ actRight P Q = (ρ_ _).hom := by
   refine (cancel_epi ((tensorRight _).map (coequalizer.π _ _))).1 ?_
   dsimp [X]
@@ -298,8 +291,6 @@ theorem actRight_one' : (_ ◁ η) ≫ actRight P Q = (ρ_ _).hom := by
   slice_lhs 2 3 => rw [← whiskerLeft_comp, actRight_one]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem right_assoc' :
     (_ ◁ μ) ≫ actRight P Q =
       (α_ _ T.X T.X).inv ≫ (actRight P Q ▷ T.X) ≫ actRight P Q := by
@@ -323,8 +314,6 @@ section
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem middle_assoc' :
     (actLeft P Q ▷ T.X) ≫ actRight P Q =
       (α_ R.X _ T.X).hom ≫ (R.X ◁ actRight P Q) ≫ actLeft P Q := by
@@ -352,19 +341,17 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- Tensor product of two bimodule objects as a bimodule object. -/
-@[simps]
+@[implicit_reducible, simps]
 noncomputable def tensorBimod {X Y Z : Mon C} (M : Bimod X Y) (N : Bimod Y Z) : Bimod X Z where
   X := TensorBimod.X M N
   actLeft := TensorBimod.actLeft M N
   actRight := TensorBimod.actRight M N
-  one_actLeft := TensorBimod.one_act_left' M N
+  one_actLeft := TensorBimod.one_act_left M N
   actRight_one := TensorBimod.actRight_one' M N
   left_assoc := TensorBimod.left_assoc' M N
   right_assoc := TensorBimod.right_assoc' M N
   middle_assoc := TensorBimod.middle_assoc' M N
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Left whiskering for morphisms of bimodule objects. -/
 @[simps]
 noncomputable def whiskerLeft {X Y Z : Mon C} (M : Bimod X Y) {N₁ N₂ : Bimod Y Z} (f : N₁ ⟶ N₂) :
@@ -400,8 +387,6 @@ noncomputable def whiskerLeft {X Y Z : Mon C} (M : Bimod X Y) {N₁ N₂ : Bimod
     slice_rhs 2 3 => rw [TensorBimod.π_tensor_id_actRight]
     simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Right whiskering for morphisms of bimodule objects. -/
 @[simps]
 noncomputable def whiskerRight {X Y Z : Mon C} {M₁ M₂ : Bimod X Y} (f : M₁ ⟶ M₂) (N : Bimod Y Z) :
@@ -442,8 +427,6 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 variable {R S T U : Mon C} (P : Bimod R S) (Q : Bimod S T) (L : Bimod T U)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- An auxiliary morphism for the definition of the underlying morphism of the forward component of
 the associator isomorphism. -/
 noncomputable def homAux : (P.tensorBimod Q).X ⊗ L.X ⟶ (P.tensorBimod (Q.tensorBimod L)).X :=
@@ -459,8 +442,6 @@ noncomputable def homAux : (P.tensorBimod Q).X ⊗ L.X ⟶ (P.tensorBimod (Q.ten
           rw [← whiskerLeft_comp, TensorBimod.whiskerLeft_π_actLeft, whiskerLeft_comp]
         simp)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The underlying morphism of the forward component of the associator isomorphism. -/
 noncomputable def hom :
     ((P.tensorBimod Q).tensorBimod L).X ⟶ (P.tensorBimod (Q.tensorBimod L)).X :=
@@ -481,9 +462,8 @@ noncomputable def hom :
       slice_rhs 3 5 => rw [π_tensor_id_preserves_coequalizer_inv_desc]
       simp)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_left_act_hom' :
+theorem hom_left_act_hom :
     ((P.tensorBimod Q).tensorBimod L).actLeft ≫ hom P Q L =
       (R.X ◁ hom P Q L) ≫ (P.tensorBimod (Q.tensorBimod L)).actLeft := by
   dsimp; dsimp [hom, homAux]
@@ -508,9 +488,11 @@ theorem hom_left_act_hom' :
   slice_rhs 3 4 => erw [whisker_exchange]
   monoidal
 
-set_option backward.defeqAttrib.useBackward true in
+@[deprecated (since := "2026-11-23")]
+alias hom_left_act_hom' := Bimod.AssociatorBimod.hom_left_act_hom
+
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_right_act_hom' :
+theorem hom_right_act_hom :
     ((P.tensorBimod Q).tensorBimod L).actRight ≫ hom P Q L =
       (hom P Q L ▷ U.X) ≫ (P.tensorBimod (Q.tensorBimod L)).actRight := by
   dsimp; dsimp [hom, homAux]
@@ -535,8 +517,9 @@ theorem hom_right_act_hom' :
     rw [← whiskerLeft_comp, TensorBimod.π_tensor_id_actRight, whiskerLeft_comp, whiskerLeft_comp]
   monoidal
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+@[deprecated (since := "2026-11-23")]
+alias hom_right_act_hom' := Bimod.AssociatorBimod.hom_right_act_hom
+
 /-- An auxiliary morphism for the definition of the underlying morphism of the inverse component of
 the associator isomorphism. -/
 noncomputable def invAux : P.X ⊗ (Q.tensorBimod L).X ⟶ ((P.tensorBimod Q).tensorBimod L).X :=
@@ -556,8 +539,6 @@ noncomputable def invAux : P.X ⊗ (Q.tensorBimod L).X ⟶ ((P.tensorBimod Q).te
         slice_rhs 3 4 => rw [whisker_exchange]
         simp)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The underlying morphism of the inverse component of the associator isomorphism. -/
 noncomputable def inv :
     (P.tensorBimod (Q.tensorBimod L)).X ⟶ ((P.tensorBimod Q).tensorBimod L).X :=
@@ -579,7 +560,6 @@ noncomputable def inv :
       slice_rhs 3 4 => rw [associator_inv_naturality_middle]
       monoidal)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem hom_inv_id : hom P Q L ≫ inv P Q L = 𝟙 _ := by
   dsimp [hom, homAux, inv, invAux]
@@ -595,7 +575,6 @@ theorem hom_inv_id : hom P Q L ≫ inv P Q L = 𝟙 _ := by
   slice_rhs 2 3 => rw [Category.comp_id]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem inv_hom_id : inv P Q L ≫ hom P Q L = 𝟙 _ := by
   dsimp [hom, homAux, inv, invAux]
@@ -650,9 +629,8 @@ theorem inv_hom_id : inv P ≫ hom P = 𝟙 _ := by
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_left_act_hom' :
+theorem hom_left_act_hom :
     ((regular R).tensorBimod P).actLeft ≫ hom P = (R.X ◁ hom P) ≫ P.actLeft := by
   dsimp; dsimp [hom, TensorBimod.actLeft, regular]
   refine (cancel_epi ((tensorLeft _).map (coequalizer.π _ _))).1 ?_
@@ -662,9 +640,11 @@ theorem hom_left_act_hom' :
   slice_rhs 1 2 => rw [← whiskerLeft_comp, coequalizer.π_desc]
   rw [Iso.inv_hom_id_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
+@[deprecated (since := "2026-11-23")]
+alias hom_left_act_hom' := Bimod.LeftUnitorBimod.hom_left_act_hom
+
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_right_act_hom' :
+theorem hom_right_act_hom :
     ((regular R).tensorBimod P).actRight ≫ hom P = (hom P ▷ S.X) ≫ P.actRight := by
   dsimp; dsimp [hom, TensorBimod.actRight, regular]
   refine (cancel_epi ((tensorRight _).map (coequalizer.π _ _))).1 ?_
@@ -672,7 +652,10 @@ theorem hom_right_act_hom' :
   slice_lhs 1 4 => rw [π_tensor_id_preserves_coequalizer_inv_colimMap_desc]
   slice_rhs 1 2 => rw [← comp_whiskerRight, coequalizer.π_desc]
   slice_rhs 1 2 => rw [middle_assoc]
-  simp only [Category.assoc]
+  simp
+
+@[deprecated (since := "2026-11-23")]
+alias hom_right_act_hom' := Bimod.LeftUnitorBimod.hom_right_act_hom
 
 end LeftUnitorBimod
 
@@ -712,9 +695,8 @@ theorem inv_hom_id : inv P ≫ hom P = 𝟙 _ := by
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_left_act_hom' :
+theorem hom_left_act_hom :
     (P.tensorBimod (regular S)).actLeft ≫ hom P = (R.X ◁ hom P) ≫ P.actLeft := by
   dsimp; dsimp [hom, TensorBimod.actLeft, regular]
   refine (cancel_epi ((tensorLeft _).map (coequalizer.π _ _))).1 ?_
@@ -724,9 +706,11 @@ theorem hom_left_act_hom' :
   slice_rhs 1 2 => rw [← whiskerLeft_comp, coequalizer.π_desc]
   rw [Iso.inv_hom_id_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
+@[deprecated (since := "2026-11-23")]
+alias hom_left_act_hom' := Bimod.RightUnitorBimod.hom_left_act_hom
+
 set_option backward.isDefEq.respectTransparency false in
-theorem hom_right_act_hom' :
+theorem hom_right_act_hom :
     (P.tensorBimod (regular S)).actRight ≫ hom P = (hom P ▷ S.X) ≫ P.actRight := by
   dsimp; dsimp [hom, TensorBimod.actRight, regular]
   refine (cancel_epi ((tensorRight _).map (coequalizer.π _ _))).1 ?_
@@ -735,6 +719,9 @@ theorem hom_right_act_hom' :
   slice_lhs 2 3 => rw [right_assoc]
   slice_rhs 1 2 => rw [← comp_whiskerRight, coequalizer.π_desc]
   rw [Iso.hom_inv_id_assoc]
+
+@[deprecated (since := "2026-11-23")]
+alias hom_right_act_hom' := Bimod.RightUnitorBimod.hom_right_act_hom
 
 end RightUnitorBimod
 
@@ -748,8 +735,8 @@ noncomputable def associatorBimod {W X Y Z : Mon C} (L : Bimod W X) (M : Bimod X
     { hom := AssociatorBimod.hom L M N
       inv := AssociatorBimod.inv L M N
       hom_inv_id := AssociatorBimod.hom_inv_id L M N
-      inv_hom_id := AssociatorBimod.inv_hom_id L M N } (AssociatorBimod.hom_left_act_hom' L M N)
-    (AssociatorBimod.hom_right_act_hom' L M N)
+      inv_hom_id := AssociatorBimod.inv_hom_id L M N } (AssociatorBimod.hom_left_act_hom L M N)
+    (AssociatorBimod.hom_right_act_hom L M N)
 
 /-- The left unitor as a bimodule isomorphism. -/
 noncomputable def leftUnitorBimod {X Y : Mon C} (M : Bimod X Y) : (regular X).tensorBimod M ≅ M :=
@@ -757,8 +744,8 @@ noncomputable def leftUnitorBimod {X Y : Mon C} (M : Bimod X Y) : (regular X).te
     { hom := LeftUnitorBimod.hom M
       inv := LeftUnitorBimod.inv M
       hom_inv_id := LeftUnitorBimod.hom_inv_id M
-      inv_hom_id := LeftUnitorBimod.inv_hom_id M } (LeftUnitorBimod.hom_left_act_hom' M)
-    (LeftUnitorBimod.hom_right_act_hom' M)
+      inv_hom_id := LeftUnitorBimod.inv_hom_id M } (LeftUnitorBimod.hom_left_act_hom M)
+    (LeftUnitorBimod.hom_right_act_hom M)
 
 /-- The right unitor as a bimodule isomorphism. -/
 noncomputable def rightUnitorBimod {X Y : Mon C} (M : Bimod X Y) : M.tensorBimod (regular Y) ≅ M :=
@@ -766,26 +753,21 @@ noncomputable def rightUnitorBimod {X Y : Mon C} (M : Bimod X Y) : M.tensorBimod
     { hom := RightUnitorBimod.hom M
       inv := RightUnitorBimod.inv M
       hom_inv_id := RightUnitorBimod.hom_inv_id M
-      inv_hom_id := RightUnitorBimod.inv_hom_id M } (RightUnitorBimod.hom_left_act_hom' M)
-    (RightUnitorBimod.hom_right_act_hom' M)
+      inv_hom_id := RightUnitorBimod.inv_hom_id M } (RightUnitorBimod.hom_left_act_hom M)
+    (RightUnitorBimod.hom_right_act_hom M)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem whiskerLeft_id_bimod {X Y Z : Mon C} {M : Bimod X Y} {N : Bimod Y Z} :
     whiskerLeft M (𝟙 N) = 𝟙 (M.tensorBimod N) := by
   ext
   apply Limits.coequalizer.hom_ext
   simp [TensorBimod.X]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem id_whiskerRight_bimod {X Y Z : Mon C} {M : Bimod X Y} {N : Bimod Y Z} :
     whiskerRight (𝟙 M) N = 𝟙 (M.tensorBimod N) := by
   ext
   apply Limits.coequalizer.hom_ext
   simp [TensorBimod.X]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem whiskerLeft_comp_bimod {X Y Z : Mon C} (M : Bimod X Y) {N P Q : Bimod Y Z} (f : N ⟶ P)
     (g : P ⟶ Q) : whiskerLeft M (f ≫ g) = whiskerLeft M f ≫ whiskerLeft M g := by
   ext
@@ -852,7 +834,6 @@ theorem comp_whiskerLeft_bimod {W X Y Z : Mon C} (M : Bimod W X) (N : Bimod X Y)
   slice_lhs 1 2 => rw [← whisker_exchange]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem comp_whiskerRight_bimod {X Y Z : Mon C} {M N P : Bimod X Y} (f : M ⟶ N) (g : N ⟶ P)
     (Q : Bimod Y Z) : whiskerRight (f ≫ g) Q = whiskerRight f Q ≫ whiskerRight g Q := by
   ext
@@ -937,7 +918,6 @@ theorem whisker_assoc_bimod {W X Y Z : Mon C} (M : Bimod W X) {N N' : Bimod X Y}
   simp
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 theorem whisker_exchange_bimod {X Y Z : Mon C} {M N : Bimod X Y} {P Q : Bimod Y Z} (f : M ⟶ N)
     (g : P ⟶ Q) : whiskerLeft M g ≫ whiskerRight f Q =
       whiskerRight f P ≫ whiskerLeft N g := by
@@ -1013,7 +993,7 @@ theorem triangle_bimod {X Y Z : Mon C} (M : Bimod X Y) (N : Bimod Y Z) :
   slice_lhs 2 3 => rw [← whiskerLeft_comp, coequalizer.π_desc]
   slice_rhs 1 2 => rw [← comp_whiskerRight, coequalizer.π_desc]
   slice_rhs 1 2 => rw [coequalizer.condition]
-  simp only [Category.assoc]
+  simp
 
 /-- The bicategory of algebras (monoids) and bimodules, all internal to some monoidal category. -/
 @[instance_reducible]

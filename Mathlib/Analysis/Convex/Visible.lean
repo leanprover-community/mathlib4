@@ -5,13 +5,14 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Algebra.Group.Pointwise.Set.Card
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Order.Monotone
+
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+import Mathlib.Topology.Order.Monotone
 
 /-!
 # Points in sight
@@ -57,7 +58,6 @@ omit [IsOrderedRing 𝕜] in
 lemma IsVisible.mono (hst : s ⊆ t) (ht : IsVisible 𝕜 t x y) : IsVisible 𝕜 s x y :=
   fun _z hz ↦ ht <| hst hz
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isVisible_iff_lineMap (hxy : x ≠ y) :
     IsVisible 𝕜 s x y ↔ ∀ δ ∈ Set.Ioo (0 : 𝕜) 1, lineMap x y δ ∉ s := by
   simp [IsVisible, sbtw_iff_mem_image_Ioo_and_ne, hxy]
@@ -69,7 +69,6 @@ section Module
 variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] {s : Set V} {x y z : V}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If a point `x` sees a convex combination of points of a set `s` through `convexHull ℝ s ∌ x`,
 then it sees all terms of that combination.
 
@@ -80,13 +79,13 @@ lemma IsVisible.of_convexHull_of_pos {ι : Type*} {t : Finset ι} {a : ι → V}
     (hi : i ∈ t) (hwi : 0 < w i) : IsVisible 𝕜 (convexHull 𝕜 s) x (a i) := by
   classical
   obtain hwi | hwi : w i = 1 ∨ w i < 1 := eq_or_lt_of_le <| (single_le_sum hw₀ hi).trans_eq hw₁
-  · convert! hw
+  · convert hw
     rw [← one_smul 𝕜 (a i), ← hwi, eq_comm]
     rw [← hwi, ← sub_eq_zero, ← sum_erase_eq_sub hi,
       sum_eq_zero_iff_of_nonneg fun j hj ↦ hw₀ _ <| erase_subset _ _ hj] at hw₁
     refine sum_eq_single _ (fun j hj hji ↦ ?_) (by simp [hi])
     rw [hw₁ _ <| mem_erase.2 ⟨hji, hj⟩, zero_smul]
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
   replace hε₀ : 0 < ε := hε₀.lt_of_ne <| by rintro rfl; simp at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   have : 0 < 1 - ε := by linarith
@@ -121,12 +120,11 @@ lemma IsVisible.of_convexHull_of_pos {ι : Type*} {t : Finset ι} {a : ι → V}
 variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [TopologicalSpace V] [IsTopologicalAddGroup V]
   [ContinuousSMul 𝕜 V]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- One cannot see any point in the interior of a set. -/
 lemma IsVisible.eq_of_mem_interior (hsxy : IsVisible 𝕜 s x y) (hy : y ∈ interior s) :
     x = y := by
   by_contra! hxy
-  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨_, ⟨⟩⟩ := h.exists
+  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨-, ⟨⟩⟩ := h.exists
   have hmem : ∀ᶠ (δ : 𝕜) in 𝓝[>] 0, lineMap y x δ ∈ s :=
     lineMap_continuous.continuousWithinAt.eventually_mem
       (by simpa using mem_interior_iff_mem_nhds.1 hy)
@@ -158,7 +156,6 @@ lemma IsVisible.mem_convexHull_isVisible (hx : x ∉ convexHull ℝ s) (hy : y �
 
 variable [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `s` is a closed set, then any point `x` sees some point of `s` in any direction where there
 is something to see. -/
 lemma IsClosed.exists_wbtw_isVisible (hs : IsClosed s) (hy : y ∈ s) (x : V) :
@@ -171,7 +168,7 @@ lemma IsClosed.exists_wbtw_isVisible (hs : IsClosed s) (hy : y ∈ s) (x : V) :
   obtain ⟨hδ₀, hδ⟩ : 0 ≤ δ ∧ lineMap x y δ ∈ s :=
     (isClosed_Ici.inter <| hs.preimage lineMap_continuous).csInf_mem ⟨1, ht₁⟩ ht
   refine ⟨lineMap x y δ, hδ, wbtw_lineMap_iff.2 <| .inr ⟨hδ₀, hδ₁⟩, ?_⟩
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
   replace hδ₀ : 0 < δ := hδ₀.lt_of_ne' <| by rintro hδ₀; simp [hδ₀] at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   rw [lineMap_lineMap_right] at hε

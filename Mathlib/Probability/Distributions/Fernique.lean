@@ -6,8 +6,9 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Analysis.SpecificLimits.ArithmeticGeometric
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+
+import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 
 /-!
 # Fernique's theorem for rotation-invariant measures
@@ -63,15 +64,14 @@ Summing over all annuli (over `n`) gives a finite value for the integral.
 
 ## References
 
-* [Xavier Fernique, *Intégrabilité des vecteurs gaussiens*][fernique1970integrabilite]
-* [Martin Hairer, *An introduction to stochastic PDEs*][hairer2009introduction]
+* {cite "fernique1970integrabilite"}[Xavier Fernique, _Intégrabilité des vecteurs gaussiens_]
+* {cite "hairer2009introduction"}[Martin Hairer, _An introduction to stochastic PDEs_]
 
 ## TODO
 
 From the intermediate result `lintegral_exp_mul_sq_norm_le_of_map_rotation_eq_self`,
 we can deduce bounds on all the moments of the measure `μ` as function of powers of
 the first moment.
-
 -/
 
 @[expose] public section
@@ -126,13 +126,7 @@ lemma measure_le_mul_measure_gt_le_of_map_rotation_eq_self [SFinite μ]
     -- We can rotate the bands since `μ.prod μ` is invariant under rotation
     rw [h]
   _ = (μ.prod μ) {p | ‖p.1 - p.2‖ / √2 ≤ a ∧ b < ‖p.1 + p.2‖ / √2} := by
-    rw [Measure.map_apply (by fun_prop)]
-    swap
-    · refine MeasurableSet.inter ?_ ?_
-      · change MeasurableSet {p : E × E | ‖p.1‖ ≤ a}
-        exact measurableSet_le (by fun_prop) (by fun_prop)
-      · change MeasurableSet {p : E × E | b < ‖p.2‖}
-        exact measurableSet_lt (by fun_prop) (by fun_prop)
+    rw [Measure.map_apply (by fun_prop) (by measurability)]
     congr 1
     simp only [Set.preimage_ofPred_eq, ContinuousLinearMap.rotation_apply, Real.cos_neg,
       Real.cos_pi_div_four, Real.sin_neg, Real.sin_pi_div_four, neg_smul, neg_neg]
@@ -270,14 +264,13 @@ noncomputable def logRatio (c : ℝ≥0∞) : ℝ :=
 
 lemma logRatio_pos {c : ℝ≥0∞} (hc_gt : (2 : ℝ≥0∞)⁻¹ < c) (hc_lt : c < 1) : 0 < logRatio c := by
   refine div_pos (Real.log_pos ?_) (by positivity)
-  rw [one_lt_div_iff]
-  refine Or.inl ⟨?_, ?_⟩
-  · simp only [ENNReal.toReal_pos_iff, tsub_pos_iff_lt, hc_lt, true_and]
-    finiteness
-  · refine (ENNReal.toReal_lt_toReal (by finiteness) (by finiteness)).mpr ?_
+  rw [one_lt_div]
+  · refine ENNReal.toReal_strict_mono (by finiteness) ?_
     refine ENNReal.sub_lt_of_lt_add hc_lt.le ?_
     rw [← two_mul]
     rwa [inv_eq_one_div, ENNReal.div_lt_iff (by simp) (by simp), mul_comm] at hc_gt
+  · simp only [ENNReal.toReal_pos_iff, tsub_pos_iff_lt, hc_lt, true_and]
+    finiteness
 
 lemma logRatio_nonneg {c : ℝ≥0∞} (hc_ge : (2 : ℝ≥0∞)⁻¹ ≤ c) (hc_le : c ≤ 1) : 0 ≤ logRatio c := by
   cases hc_ge.eq_or_lt'
@@ -292,7 +285,7 @@ lemma logRatio_mono {c d : ℝ≥0∞} (hc : (2 : ℝ≥0∞)⁻¹ < c) (hd : d 
   gcongr
   · refine div_pos ?_ ?_
     · rw [ENNReal.toReal_pos_iff]
-      exact ⟨lt_trans (by norm_num) hc, h.trans_lt (by finiteness)⟩
+      exact ⟨lt_trans (by simp) hc, h.trans_lt (by finiteness)⟩
     · simp only [ENNReal.toReal_pos_iff, tsub_pos_iff_lt]
       exact ⟨h.trans_lt hd, by finiteness⟩
   · simp only [ENNReal.toReal_pos_iff, tsub_pos_iff_lt, hd, true_and]
@@ -340,17 +333,12 @@ lemma lintegral_closedBall_sdiff_exp_logRatio_mul_sq_le [IsProbabilityMeasure μ
   let c := μ {x | ‖x‖ ≤ a}
   let C := logRatio c * a⁻¹ ^ 2
   calc ∫⁻ x in (closedBall 0 (t (n + 1)) \ closedBall 0 (t n)), .ofReal (rexp (C * ‖x‖ ^ 2)) ∂μ
+  _ ≤ .ofReal (rexp (C * t (n + 1) ^ 2)) * μ (closedBall 0 (t (n + 1)) \ closedBall 0 (t n)) := by
   -- We bound the function on the set by its maximal value, at the outer boundary of the annulus
-  _ ≤ ∫⁻ x in (closedBall 0 (t (n + 1)) \ closedBall 0 (t n)),
-      .ofReal (rexp (C * t (n + 1) ^ 2)) ∂μ := by
-    refine setLIntegral_mono (by fun_prop) fun x hx ↦ ?_
+    have := logRatio_pos ha_gt ha_lt
+    refine setLIntegral_le_mul fun x hx ↦ ?_
     gcongr
-    · exact mul_nonneg (logRatio_pos ha_gt ha_lt).le (by positivity)
-    · simp only [Set.mem_sdiff, mem_closedBall, dist_zero_right, not_le] at hx
-      exact hx.1
-  -- The integral of a constant is the constant times the measure of the set
-  _ = .ofReal (rexp (C * t (n + 1) ^ 2)) * μ (closedBall 0 (t (n + 1)) \ closedBall 0 (t n)) := by
-    simp only [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, Set.univ_inter, C, t]
+    simp_all
   _ ≤ .ofReal (rexp (C * t (n + 1) ^ 2)) * μ {x | t n < ‖x‖} := by
     gcongr
     intro x
@@ -364,7 +352,7 @@ lemma lintegral_closedBall_sdiff_exp_logRatio_mul_sq_le [IsProbabilityMeasure μ
   _ ≤ .ofReal (rexp (2⁻¹ * Real.log (c.toReal / (1 - c).toReal) * 2 ^ n))
       * c * .ofReal (rexp (-Real.log (c / (1 - c)).toReal * 2 ^ n)) := by
     gcongr ENNReal.ofReal (rexp ?_) * _ * _
-    convert! logRatio_mul_normThreshold_add_one_le ha_gt ha_lt n (a := a) using 1
+    convert logRatio_mul_normThreshold_add_one_le ha_gt ha_lt n (a := a) using 1
     ring
   _ = c * .ofReal (rexp (-2⁻¹ * Real.log (c / (1 - c)).toReal * 2 ^ n)) := by
     rw [mul_comm _ c, mul_assoc, ← ENNReal.ofReal_mul (by positivity), ← Real.exp_add]
@@ -377,7 +365,6 @@ lemma lintegral_closedBall_sdiff_exp_logRatio_mul_sq_le [IsProbabilityMeasure μ
 alias lintegral_closedBall_diff_exp_logRatio_mul_sq_le :=
   lintegral_closedBall_sdiff_exp_logRatio_mul_sq_le
 
-set_option backward.isDefEq.respectTransparency.types false in
 open Metric in
 lemma lintegral_exp_mul_sq_norm_le_mul [IsProbabilityMeasure μ]
     (h_rot : (μ.prod μ).map (ContinuousLinearMap.rotation (-(π / 4))) = μ.prod μ)
@@ -401,18 +388,14 @@ lemma lintegral_exp_mul_sq_norm_le_mul [IsProbabilityMeasure μ]
   have ht_int_zero : ∫⁻ x in closedBall 0 a, .ofReal (rexp (C * ‖x‖ ^ 2)) ∂μ
       ≤ μ {x | ‖x‖ ≤ a} * .ofReal (rexp (logRatio c')) := by
     calc ∫⁻ x in closedBall 0 a, .ofReal (rexp (C * ‖x‖ ^ 2)) ∂μ
-    _ ≤ ∫⁻ x in closedBall 0 a, .ofReal (rexp (C * a ^ 2)) ∂μ := by
-      refine setLIntegral_mono (by fun_prop) fun x hx ↦ ?_
+    _ ≤ .ofReal (rexp (C * a ^ 2)) * μ (closedBall 0 a) := by
+      refine setLIntegral_le_mul fun x hx ↦ ?_
+      have := logRatio_nonneg hc'_gt.le hc'_le
       gcongr
-      · exact mul_nonneg (logRatio_nonneg hc'_gt.le hc'_le) (by positivity)
-      · simpa using hx
+      simpa using hx
     _ = μ {x | ‖x‖ ≤ a} * .ofReal (rexp (logRatio c')) := by
-      simp only [lintegral_const, MeasurableSet.univ, Measure.restrict_apply, Set.univ_inter]
-      rw [mul_comm]
-      simp only [inv_pow, C]
-      field_simp
-      congr with x
-      simp
+      simp only [← mem_closedBall_zero_iff, Set.ofPred_mem_eq]
+      simp [C, ha_pos.ne', mul_comm (μ _)]
   -- We dispense with an edge case. If `μ {x | ‖x‖ ≤ a} = 1`, then the integral over
   -- the complement of the ball is zero and we are done.
   by_cases ha : μ {x | ‖x‖ ≤ a} = 1
@@ -421,7 +404,7 @@ lemma lintegral_exp_mul_sq_norm_le_mul [IsProbabilityMeasure μ]
     rw [← setLIntegral_univ]
     refine setLIntegral_congr ?_
     rw [← ae_iff_prob_eq_one ?_] at ha
-    · rw [eventuallyEq_comm, ae_eq_univ]
+    · refine (ae_eq_univ.2 ?_).symm
       change μ {x | ¬ x ∈ closedBall 0 a} = 0
       rw [← ae_iff]
       filter_upwards [ha] with x hx using by simp [hx]
@@ -470,7 +453,7 @@ lemma lintegral_exp_mul_sq_norm_le_mul [IsProbabilityMeasure μ]
   gcongr
   · refine div_pos ?_ ?_
     all_goals rw [ENNReal.toReal_pos_iff]
-    · exact ⟨lt_trans (by norm_num) hc'_gt, by finiteness⟩
+    · exact ⟨lt_trans (by simp) hc'_gt, by finiteness⟩
     · simp only [tsub_pos_iff_lt, hc'_lt, true_and]
       finiteness
   · simp only [ENNReal.toReal_pos_iff, tsub_pos_iff_lt]
@@ -608,7 +591,8 @@ theorem exists_integrable_exp_sq_of_map_rotation_eq_self [IsFiniteMeasure μ]
     calc (μ'.prod μ').map (ContinuousLinearMap.rotation (-(π / 4)))
     _ = ((μ Set.univ)⁻¹ * (μ Set.univ)⁻¹)
         • (μ.prod μ).map (ContinuousLinearMap.rotation (-(π / 4))) := by
-      simp [hμ'_eq, Measure.prod_smul_left, Measure.prod_smul_right, smul_smul]
+      simp [hμ'_eq, Measure.prod_smul_left, Measure.prod_smul_right, smul_smul,
+        (ContinuousLinearMap.rotation (-(π / 4))).continuous.aemeasurable]
     _ = ((μ Set.univ)⁻¹ * (μ Set.univ)⁻¹) • (μ.prod μ) := by rw [h_rot]
     _ = μ'.prod μ' := by
       simp [hμ'_eq, Measure.prod_smul_left, Measure.prod_smul_right, smul_smul]

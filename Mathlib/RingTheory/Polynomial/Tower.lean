@@ -5,7 +5,6 @@ Authors: Kenny Lau, Yuyang Zhao
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 /-!
@@ -20,7 +19,6 @@ When you update this file, you can also try to make a corresponding update in
 -/
 
 public section
-
 
 open Module
 

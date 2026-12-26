@@ -5,8 +5,8 @@ Authors: Jeremy Avigad, Leonardo de Moura
 -/
 module
 
-public import Aesop
 public import Mathlib.Data.Set.Disjoint
+public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Simproc.ExistsAndEq
 
 /-!
@@ -17,7 +17,6 @@ This file provides extra lemmas about `insert`, `singleton`, and `pair`.
 ## Tags
 
 insert, singleton
-
 -/
 
 @[expose] public section
@@ -51,8 +50,10 @@ theorem subset_insert (x : α) (s : Set α) : s ⊆ insert x s := fun _ => Or.in
 -- that Cslib is relying on.
 grind_pattern subset_insert => insert x s
 
-theorem mem_insert (x : α) (s : Set α) : x ∈ insert x s :=
+theorem mem_insert_self (x : α) (s : Set α) : x ∈ insert x s :=
   Or.inl rfl
+
+@[deprecated (since := "2026-12-23")] alias mem_insert := mem_insert_self
 
 theorem mem_insert_of_mem {x : α} {s : Set α} (y : α) : x ∈ s → x ∈ insert y s :=
   Or.inr
@@ -66,7 +67,7 @@ theorem mem_of_mem_insert_of_ne : b ∈ insert a s → b ≠ a → b ∈ s :=
 theorem eq_of_mem_insert_of_notMem : b ∈ insert a s → b ∉ s → b = a :=
   Or.resolve_right
 
-@[simp, grind =, push]
+@[simp, grind =, membership =, push]
 theorem mem_insert_iff {x a : α} {s : Set α} : x ∈ insert a s ↔ x = a ∨ x ∈ s :=
   Iff.rfl
 
@@ -113,7 +114,7 @@ theorem union_insert : s ∪ insert a t = insert a (s ∪ t) := by grind
 
 @[simp]
 theorem insert_nonempty (a : α) (s : Set α) : (insert a s).Nonempty :=
-  ⟨a, mem_insert a s⟩
+  ⟨a, mem_insert_self a s⟩
 
 instance (a : α) (s : Set α) : Nonempty (insert a s : Set α) :=
   (insert_nonempty a s).to_subtype
@@ -142,7 +143,7 @@ def subtypeInsertEquivOption
     [DecidableEq α] {t : Set α} {x : α} (h : x ∉ t) :
     { i // i ∈ insert x t } ≃ Option { i // i ∈ t } where
   toFun y := if h : ↑y = x then none else some ⟨y, by grind⟩
-  invFun y := (y.elim ⟨x, mem_insert _ _⟩) fun z => ⟨z, by grind⟩
+  invFun y := (y.elim ⟨x, mem_insert_self _ _⟩) fun z => ⟨z, by grind⟩
   left_inv y := by grind
   right_inv := by rintro (_ | y) <;> grind
 
@@ -156,7 +157,7 @@ instance : LawfulSingleton α (Set α) :=
 theorem singleton_def (a : α) : ({a} : Set α) = insert a ∅ :=
   (insert_empty_eq a).symm
 
-@[simp, grind =, push]
+@[simp, grind =, membership =, push]
 theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
   Iff.rfl
 
@@ -177,8 +178,10 @@ theorem ofPred_eq_eq_singleton' {a : α} : { x | a = x } = {a} :=
 
 -- TODO: again, annotation needed
 -- Not `@[simp]` since `mem_singleton_iff` proves it.
-theorem mem_singleton (a : α) : a ∈ ({a} : Set α) :=
+theorem mem_singleton_self (a : α) : a ∈ ({a} : Set α) :=
   @rfl _ _
+
+@[deprecated (since := "2026-12-24")] alias mem_singleton := mem_singleton_self
 
 theorem eq_of_mem_singleton {x y : α} (h : x ∈ ({y} : Set α)) : x = y :=
   h
@@ -200,13 +203,12 @@ theorem insert_eq (x : α) (s : Set α) : insert x s = ({x} : Set α) ∪ s :=
 theorem singleton_nonempty (a : α) : ({a} : Set α).Nonempty :=
   ⟨a, rfl⟩
 
-@[simp]
+@[deprecated singleton_nonempty +typeChanged (since := "2026-11-11")]
 theorem singleton_ne_empty (a : α) : ({a} : Set α) ≠ ∅ :=
   (singleton_nonempty _).ne_empty
 
-@[simp]
-theorem empty_ne_singleton (a : α) : ∅ ≠ ({a} : Set α) :=
-  (singleton_ne_empty a).symm
+@[deprecated singleton_nonempty +typeChanged (since := "2026-11-14")]
+theorem empty_ne_singleton (a : α) : ∅ ≠ ({a} : Set α) := by simp
 
 theorem empty_ssubset_singleton : (∅ : Set α) ⊂ {a} :=
   (singleton_nonempty _).empty_ssubset
@@ -218,6 +220,7 @@ theorem singleton_subset_iff {a : α} {s : Set α} : {a} ⊆ s ↔ a ∈ s :=
 @[gcongr]
 theorem singleton_subset_singleton : ({a} : Set α) ⊆ {b} ↔ a = b := by simp
 
+@[deprecated ofPred_eq_eq_singleton (since := "2026-11-16")]
 theorem set_compr_eq_eq_singleton {a : α} : { b | b = a } = {a} :=
   rfl
 
@@ -228,6 +231,12 @@ theorem singleton_union : {a} ∪ s = insert a s :=
 @[simp]
 theorem union_singleton : s ∪ {a} = insert a s :=
   union_comm _ _
+
+theorem exists_mem_singleton {P : α → Prop} {a : α} :
+    (∃ x ∈ ({a} : Set α), P x) ↔ P a := by grind
+
+theorem forall_mem_singleton {P : α → Prop} {a : α} :
+    (∀ x ∈ ({a} : Set α), P x) ↔ P a := by grind
 
 @[simp]
 theorem singleton_inter_nonempty : ({a} ∩ s).Nonempty ↔ a ∈ s := by
@@ -248,14 +257,14 @@ theorem inter_singleton_eq_empty : s ∩ {a} = ∅ ↔ a ∉ s := by
 @[simp] alias ⟨_, singleton_inter_of_notMem⟩ := singleton_inter_eq_empty
 @[simp] alias ⟨_, inter_singleton_of_notMem⟩ := inter_singleton_eq_empty
 
-@[simp] lemma singleton_inter_of_mem (ha : a ∈ s) : {a} ∩ s = {a} := by simpa
-@[simp] lemma inter_singleton_of_mem (ha : a ∈ s) : s ∩ {a} = {a} := by simpa
+lemma singleton_inter_of_mem (ha : a ∈ s) : {a} ∩ s = {a} := by simpa
+lemma inter_singleton_of_mem (ha : a ∈ s) : s ∩ {a} = {a} := by simpa
 
 theorem notMem_singleton_empty {s : Set α} : s ∉ ({∅} : Set (Set α)) ↔ s.Nonempty :=
-  nonempty_iff_ne_empty.symm
+  ne_empty_iff_nonempty
 
 instance uniqueSingleton (a : α) : Unique (↥({a} : Set α)) :=
-  ⟨⟨⟨a, mem_singleton a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
+  ⟨⟨⟨a, mem_singleton_self a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
 
 theorem eq_singleton_iff_unique_mem : s = {a} ↔ a ∈ s ∧ ∀ x ∈ s, x = a :=
   Subset.antisymm_iff.trans <| and_comm.trans <| and_congr_left' singleton_subset_iff
@@ -305,7 +314,7 @@ theorem Nonempty.subset_singleton_iff (h : s.Nonempty) : s ⊆ {a} ↔ s = {a} :
 theorem ssubset_singleton_iff {s : Set α} {x : α} : s ⊂ {x} ↔ s = ∅ := by
   rw [ssubset_iff_subset_ne, subset_singleton_iff_eq, or_and_right, and_not_self_iff, or_false,
     and_iff_left_iff_imp]
-  exact fun h => h ▸ empty_ne_singleton _
+  simp +contextual
 
 theorem eq_empty_of_ssubset_singleton {s : Set α} {x : α} (hs : s ⊂ {x}) : s = ∅ :=
   ssubset_singleton_iff.1 hs
@@ -345,7 +354,7 @@ theorem disjoint_insert_right : Disjoint s (insert a t) ↔ a ∉ s ∧ Disjoint
   rw [disjoint_comm, disjoint_insert_left, disjoint_comm]
 
 theorem insert_inj (ha : a ∉ s) : insert a s = insert b s ↔ a = b :=
-  ⟨fun h => eq_of_mem_insert_of_notMem (h ▸ mem_insert a s) ha,
+  ⟨fun h => eq_of_mem_insert_of_notMem (h ▸ mem_insert_self a s) ha,
     congr_arg (fun x => insert x s)⟩
 
 @[simp]
@@ -364,14 +373,14 @@ theorem insert_inter_of_notMem (h : a ∉ t) : insert a s ∩ t = s ∩ t := by 
 /-! ### Lemmas about pairs -/
 
 theorem pair_eq_singleton (a : α) : ({a, a} : Set α) = {a} :=
-  union_self _
+  union_self {a}
 
 theorem pair_comm (a b : α) : ({a, b} : Set α) = {b, a} :=
-  union_comm _ _
+  union_comm {a} {b}
 
 theorem pair_eq_pair_iff {x y z w : α} :
     ({x, y} : Set α) = {z, w} ↔ x = z ∧ y = w ∨ x = w ∧ y = z := by
-  simp [subset_antisymm_iff, insert_subset_iff]; aesop
+  simp [subset_antisymm_iff, insert_subset_iff]; grind
 
 theorem pair_subset_iff : {a, b} ⊆ s ↔ a ∈ s ∧ b ∈ s := by grind
 
@@ -413,7 +422,7 @@ end
 
 /-! ### Decidability instances for sets -/
 
-variable (s t : Set α) (a b : α)
+variable (a b : α)
 
 instance decidableSingleton [Decidable (a = b)] : Decidable (a ∈ ({b} : Set α)) :=
   inferInstanceAs (Decidable (a = b))

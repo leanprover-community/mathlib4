@@ -6,10 +6,8 @@ Authors: Nailin Guan, Jiedong Jiang
 module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
-public import Mathlib.Algebra.Algebra.Operations
-public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 /-!
 # The quotient map from `R ⧸ I ^ m` to `R ⧸ I ^ n` where `m ≥ n`
@@ -22,12 +20,11 @@ We also include results about the relation between quotients of submodules and q
 ideals here.
 
 ## Main definitions
-- `Submodule.factorPow`: the linear map from `M ⧸ I ^ m • ⊤` to `M ⧸ I ^ n • ⊤` induced by
-  the natural inclusion `I ^ n • ⊤ → I ^ m • ⊤`.
-- `Ideal.Quotient.factorPow`: the ring homomorphism from `R ⧸ I ^ m`
-  to `R ⧸ I ^ n` induced by the natural inclusion `I ^ n → I ^ m`.
 
-## Main results
+* `Submodule.factorPow`: the linear map from `M ⧸ I ^ m • ⊤` to `M ⧸ I ^ n • ⊤` induced by
+  the natural inclusion `I ^ n • ⊤ → I ^ m • ⊤`.
+* `Ideal.Quotient.factorPow`: the ring homomorphism from `R ⧸ I ^ m`
+  to `R ⧸ I ^ n` induced by the natural inclusion `I ^ n → I ^ m`.
 -/
 
 @[expose] public section
@@ -54,7 +51,6 @@ lemma Ideal.Quotient.factor_ker (H : I ≤ J) [I.IsTwoSided] [J.IsTwoSided] :
   · rcases mem_image_of_mem_map_of_surjective _ Ideal.Quotient.mk_surjective h with ⟨r, hr, eq⟩
     simpa [← eq, Ideal.Quotient.eq_zero_iff_mem] using hr
 
-set_option backward.isDefEq.respectTransparency false in
 lemma Submodule.eq_factor_of_eq_factor_succ {p : ℕ → Submodule R M}
     (hp : Antitone p) (x : (n : ℕ) → M ⧸ (p n)) (h : ∀ m, x m = factor (hp m.le_succ) (x (m + 1)))
     {m n : ℕ} (g : m ≤ n) : x m = factor (hp g) (x n) := by
@@ -165,7 +161,7 @@ lemma Ideal.map_mk_comap_factorPow {a b : ℕ} (apos : 0 < a) (le : a ≤ b) :
 variable {I} in
 lemma factorPowSucc.isUnit_of_isUnit_image {n : ℕ} (npos : n > 0) {a : R ⧸ I ^ (n + 1)}
     (h : IsUnit (factorPow I n.le_succ a)) : IsUnit a := by
-  rcases isUnit_iff_exists.mp h with ⟨b, hb, _⟩
+  rcases isUnit_iff_exists.mp h with ⟨b, hb, -⟩
   rcases factor_surjective (pow_le_pow_right n.le_succ) b with ⟨b', hb'⟩
   rw [← hb', ← map_one (factorPow I n.le_succ), ← map_mul] at hb
   apply (RingHom.sub_mem_ker_iff (factorPow I n.le_succ)).mpr at hb

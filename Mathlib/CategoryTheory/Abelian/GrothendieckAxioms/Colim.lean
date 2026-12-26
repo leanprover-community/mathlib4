@@ -5,10 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Filtered.Final
-public import Mathlib.CategoryTheory.Limits.Connected
-public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+
+import Mathlib.CategoryTheory.Filtered.Final
 
 /-!
 # Exactness of colimits
@@ -21,7 +22,6 @@ given by the colimit API. We also show that when an inductive system
 involves only monomorphisms, then the "inclusion" morphism
 into the colimit is also a monomorphism (assuming `J`
 is filtered and `C` satisfies AB5).
-
 -/
 
 @[expose] public section
@@ -34,13 +34,11 @@ variable {C : Type u} [Category.{v} C] {J : Type u'} [Category.{v'} J]
 
 namespace Limits
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Assume that `colim : (J ⥤ C) ⥤ C` preserves monomorphisms, and
 `φ : X₁ ⟶ X₂` is a monomorphism in `J ⥤ C`, then if `f : c₁.pt ⟶ c₂.pt` is a morphism
 between the points of colimit cocones for `X₁` and `X₂` in such a way that `f`
 identifies to `colim.map φ`, then `f` is a monomorphism. -/
-lemma colim.map_mono' [HasColimitsOfShape J C]
+lemma colim.map_mono [HasColimitsOfShape J C]
     [(colim : (J ⥤ C) ⥤ C).PreservesMonomorphisms]
     {X₁ X₂ : J ⥤ C} (φ : X₁ ⟶ X₂) [Mono φ]
     {c₁ : Cocone X₁} (hc₁ : IsColimit c₁) {c₂ : Cocone X₂} (hc₂ : IsColimit c₂)
@@ -56,22 +54,23 @@ lemma colim.map_mono' [HasColimitsOfShape J C]
         colimit.cocone_ι, ι_colimMap, reassoc_of% (hf j),
         IsColimit.comp_coconePointUniqueUpToIso_hom, colimit.cocone_ι]))
 
-set_option backward.isDefEq.respectTransparency false in
+@[deprecated (since := "2026-11-23")] alias colim.map_mono' := CategoryTheory.Limits.colim.map_mono
+
 /-- Assume that `φ : X₁ ⟶ X₂` is a natural transformation in `J ⥤ C` which
 consists of epimorphisms, then if `f : c₁.pt ⟶ c₂.pt` is a morphism
 between the points of cocones `c₁` and `c₂` for `X₁` and `X₂`, in such
 a way that `c₂` is colimit and `f` is compatible with `φ`, then `f` is an epimorphism. -/
-lemma colim.map_epi'
+lemma colim.map_epi
     {X₁ X₂ : J ⥤ C} (φ : X₁ ⟶ X₂) [∀ j, Epi (φ.app j)]
     (c₁ : Cocone X₁) {c₂ : Cocone X₂} (hc₂ : IsColimit c₂)
     (f : c₁.pt ⟶ c₂.pt) (hf : ∀ j, c₁.ι.app j ≫ f = φ.app j ≫ c₂.ι.app j) : Epi f where
   left_cancellation {Z} g₁ g₂ h := hc₂.hom_ext (fun j ↦ by
     rw [← cancel_epi (φ.app j), ← reassoc_of% hf, h, reassoc_of% hf])
 
+@[deprecated (since := "2026-11-23")] alias colim.map_epi' := CategoryTheory.Limits.colim.map_epi
+
 attribute [local instance] IsFiltered.isConnected
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Assume that a functor `X : J ⥤ C` maps any morphism to a monomorphism,
 that `J` is filtered. Then the "inclusion" map `c.ι.app j₀` of a colimit cocone for `X`
 is a monomorphism if `colim : (Under j₀ ⥤ C) ⥤ C` preserves monomorphisms
@@ -86,9 +85,9 @@ lemma IsColimit.mono_ι_app_of_isFiltered
     { app j := X.map j.hom
       naturality _ _ g := by
         dsimp
-        simp only [Category.id_comp, ← X.map_comp, Under.w] }
+        simp [← X.map_comp] }
   have := NatTrans.mono_of_mono_app f
-  exact colim.map_mono' f (isColimitConstCocone _ _)
+  exact colim.map_mono f (isColimitConstCocone _ _)
     ((Functor.Final.isColimitWhiskerEquiv _ _).symm hc) (c.ι.app j₀) (by cat_disch)
 
 section
@@ -101,8 +100,6 @@ variable [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] [HasZeroMorphism
   (hf : ∀ j, c₁.ι.app j ≫ f = S.f.app j ≫ c₂.ι.app j)
   (hg : ∀ j, c₂.ι.app j ≫ g = S.g.app j ≫ c₃.ι.app j)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given `S : ShortComplex (J ⥤ C)` and (colimit) cocones for `S.X₁`, `S.X₂`,
 `S.X₃` equipped with suitable data, this is the induced
 short complex `c₁.pt ⟶ c₂.pt ⟶ c₃.pt`. -/
@@ -115,7 +112,6 @@ def colim.mapShortComplex : ShortComplex C :=
 variable {S c₂ c₃}
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 include hc₂ hc₃ hS in
 /-- Assuming `HasExactColimitsOfShape J C`, this lemma rephrases the exactness
 of the functor `colim : (J ⥤ C) ⥤ C` by saying that if `S : ShortComplex (J ⥤ C)`
@@ -156,7 +152,7 @@ instance isStableUnderColimitsOfShape_monomorphisms
   condition X₁ X₂ c₁ c₂ hc₁ hc₂ f hf φ hφ := by
     have (j : J) : Mono (f.app j) := hf _
     have := NatTrans.mono_of_mono_app f
-    apply colim.map_mono' f hc₁ hc₂ φ (by simp [hφ])
+    apply colim.map_mono f hc₁ hc₂ φ (by simp [hφ])
 
 instance [HasCoproducts.{u'} C] [AB4OfSize.{u'} C] :
     IsStableUnderCoproducts.{u'} (monomorphisms C) where

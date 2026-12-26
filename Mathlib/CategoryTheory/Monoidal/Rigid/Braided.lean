@@ -5,8 +5,8 @@ Authors: Gareth Ma, Jack McKoen
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-!
 # Rigid pairings and rigidity in braided monoidal categories
@@ -20,7 +20,6 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] {X Y
 
 namespace CategoryTheory.BraidedCategory
 
-set_option backward.privateInPublic true in
 /-- `coevaluation_evaluation'` field of `ExactPairing Y X` in a braided category -/
 private theorem coevaluation_evaluation_braided' [inst : ExactPairing X Y] :
     X ◁ (η_ X Y ≫ (β_ Y X).inv) ≫ (α_ X Y X).inv ≫ ((β_ X Y).hom ≫ ε_ X Y) ▷ X
@@ -47,7 +46,6 @@ private theorem coevaluation_evaluation_braided' [inst : ExactPairing X Y] :
       rw [braiding_naturality_right, ← braiding_inv_naturality_right]
       simp [monoidalComp]
 
-set_option backward.privateInPublic true in
 /-- `evaluation_coevaluation'` field of `ExactPairing Y X` in a braided category -/
 private theorem evaluation_coevaluation_braided' [inst : ExactPairing X Y] :
     (η_ X Y ≫ (β_ Y X).inv) ▷ Y ≫ (α_ Y X Y).hom ≫ Y ◁ ((β_ X Y).hom ≫ ε_ X Y) =
@@ -73,23 +71,24 @@ private theorem evaluation_coevaluation_braided' [inst : ExactPairing X Y] :
       rw [braiding_naturality_left, ← braiding_inv_naturality_left]
       simp [monoidalComp]
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- If `X` and `Y` forms an exact pairing in a braided category, then so does `Y` and `X`
 by composing the coevaluation and evaluation morphisms with associators. -/
 @[instance_reducible]
-def exactPairing_swap (X Y : C) [ExactPairing X Y] : ExactPairing Y X where
+def exactPairingSwap (X Y : C) [ExactPairing X Y] : ExactPairing Y X where
   coevaluation' := η_ X Y ≫ (β_ Y X).inv
   evaluation' := (β_ X Y).hom ≫ ε_ X Y
-  coevaluation_evaluation' := coevaluation_evaluation_braided'
-  evaluation_coevaluation' := evaluation_coevaluation_braided'
+  coevaluation_evaluation' := private coevaluation_evaluation_braided'
+  evaluation_coevaluation' := private evaluation_coevaluation_braided'
+
+@[deprecated (since := "2026-12-21")]
+alias exactPairing_swap := exactPairingSwap
 
 lemma exactPairingSwap_coevaluation {X Y : C} (p : ExactPairing X Y) :
-    letI := exactPairing_swap X Y
+    letI := exactPairingSwap X Y
     η_ Y X = η_ X Y ≫ (β_ Y X).inv := rfl
 
 lemma exactPairingSwap_evaluation {X Y : C} (p : ExactPairing X Y) :
-    letI := exactPairing_swap X Y
+    letI := exactPairingSwap X Y
     ε_ Y X = (β_ X Y).hom ≫ ε_ X Y := rfl
 
 end CategoryTheory.BraidedCategory
@@ -99,8 +98,8 @@ namespace CategoryTheory.ExactPairing
 @[simp]
 lemma rightMate_swap_rightMate {X X' Y Y' : C}
     (pX : ExactPairing X X') (pY : ExactPairing Y Y') (f : X ⟶ Y) :
-    (exactPairing_swap Y Y').rightMate (exactPairing_swap X X') (pX.rightMate pY f) = f := by
-  apply (exactPairing_swap Y Y').rightHom_ext
+    (exactPairingSwap Y Y').rightMate (exactPairingSwap X X') (pX.rightMate pY f) = f := by
+  apply (exactPairingSwap Y Y').rightHom_ext
   rw [rightMate_comp_evaluation]
   simp only [exactPairingSwap_evaluation, braiding_naturality_right_assoc,
     rightMate_comp_evaluation, ← braiding_naturality_left_assoc]
@@ -113,13 +112,13 @@ namespace CategoryTheory.BraidedCategory
 @[instance_reducible]
 def hasLeftDualOfHasRightDual [HasRightDual X] : HasLeftDual X where
   leftDual := Xᘁ
-  exact := exactPairing_swap X Xᘁ
+  exact := exactPairingSwap X Xᘁ
 
 /-- If `X` has a left dual in a braided category, then it has a right dual. -/
 @[instance_reducible]
 def hasRightDualOfHasLeftDual [HasLeftDual X] : HasRightDual X where
   rightDual := ᘁX
-  exact := exactPairing_swap ᘁX X
+  exact := exactPairingSwap ᘁX X
 
 /-- If a braided category is right-rigid, then it is left-rigid.
 Not registered as an instance as this is not canonical enough. -/

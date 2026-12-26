@@ -2,7 +2,12 @@
 Manually ported from
 https://github.com/leanprover-community/mathlib/blob/fee91d74414e681a8b72cb7160e6b5ef0ec2cc0b/test/vec_notation.lean
 -/
-import Mathlib.Data.Fin.VecNotation
+module
+
+public meta import Mathlib.Data.Fin.VecNotation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 open Lean
 open Lean.Meta
@@ -45,7 +50,6 @@ run_elab do
 
 section
 variable {a b c d e f g h : α}
-
 
 example : ![a] 0 = a := by dsimp only [Matrix.cons_val]
 example : ![a] 1 = a := by dsimp only [Matrix.cons_val]

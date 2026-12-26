@@ -5,13 +5,10 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Finite.Defs
-public import Mathlib.Data.Finset.BooleanAlgebra
-public import Mathlib.Data.Finset.Image
-public import Mathlib.Data.Fintype.Defs
-public import Mathlib.Data.Fintype.OfMap
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.Data.List.FinRange
+
+import Mathlib.Data.List.OfFn
 
 /-!
 # Instances for finite types
@@ -29,7 +26,7 @@ open Nat
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 open Finset
 
@@ -102,7 +99,7 @@ theorem Fin.univ_succAbove (n : ℕ) (p : Fin (n + 1)) :
   simp [univ_image_def]
 
 @[simp] theorem Fin.univ_image_getElem' [DecidableEq β] (l : List α) (f : α → β) :
-    Finset.univ.image (fun i : Fin l.length => f <| l[(i : Nat)]) = (l.map f).toFinset := by
+    Finset.univ.image (fun i : Fin l.length => f l[(i : Nat)]) = (l.map f).toFinset := by
   simp only [univ_image_def, List.ofFn_getElem_eq_map]
 
 theorem Fin.univ_image_get' [DecidableEq β] (l : List α) (f : α → β) :
@@ -180,10 +177,9 @@ instance PSigma.fintypePropRight {α : Type*} {β : α → Prop} [∀ a, Decidab
   Fintype.ofEquiv { a // β a }
     ⟨fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨_, _⟩ => rfl, fun ⟨_, _⟩ => rfl⟩
 
-instance PSigma.fintypePropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
-    Fintype (Σ' a, β a) :=
-  if h : ∃ a, β a then ⟨{⟨h.fst, h.snd⟩}, fun ⟨_, _⟩ => by simp⟩ else ⟨∅, fun ⟨x, y⟩ =>
-    (h ⟨x, y⟩).elim⟩
+instance PSigma.decidablePropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
+    Decidable (Σ' a, β a) :=
+  decidable_of_iff (∃ a, β a) ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
 
 instance pfunFintype (p : Prop) [Decidable p] (α : p → Type*) [∀ hp, Fintype (α hp)] :
     Fintype (∀ hp : p, α hp) :=
@@ -260,15 +256,15 @@ theorem exists_seq_of_forall_finset_exists {α : Type*} (P : α → Prop) (r : �
     ∃ f : ℕ → α, (∀ n, P (f n)) ∧ ∀ m n, m < n → r (f m) (f n) := by
   classical
     have : Nonempty α := by
-      rcases h ∅ (by simp) with ⟨y, _⟩
+      rcases h ∅ (by simp) with ⟨y, -⟩
       exact ⟨y⟩
     choose! F hF using h
     have h' : ∀ s : Finset α, ∃ y, (∀ x ∈ s, P x) → P y ∧ ∀ x ∈ s, r x y := fun s => ⟨F s, hF s⟩
     set f := seqOfForallFinsetExistsAux P r h' with hf
     have A : ∀ n : ℕ, P (f n) := by
       intro n
-      induction n using Nat.strong_induction_on with | _ n IH
-      have IH' : ∀ x : Fin n, P (f x) := fun n => IH n.1 n.2
+      induction n using Nat.strong_induction_on with | ind n IH
+      have IH' : ∀ x : Fin n, P (f x) := fun n => IH n.val n.isLt
       rw [hf, seqOfForallFinsetExistsAux]
       exact
         (Classical.choose_spec

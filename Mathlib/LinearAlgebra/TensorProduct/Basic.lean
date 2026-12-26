@@ -5,14 +5,16 @@ Authors: Kenny Lau, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Defs
+public import Mathlib.Tactic.Abel
 
 /-!
 # Universal property of the tensor product
 
 Given any bilinear map `f : M →ₛₗ[σ₁₂] N →ₛₗ[σ₁₂] P₂`, there is a unique semilinear map
 `TensorProduct.lift f : TensorProduct R M N →ₛₗ[σ₁₂] P₂` whose composition with the canonical
-bilinear map `TensorProduct.mk` is the given bilinear map `f`.  Uniqueness is shown in the theorem
+bilinear map `TensorProduct.mk` is the given bilinear map `f`. Uniqueness is shown in the theorem
 `TensorProduct.lift.unique`.
 
 ## Tags
@@ -24,21 +26,18 @@ bilinear, tensor, tensor product
 
 section Semiring
 
-variable {R R₂ R₃ R' R'' : Type*}
-variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃] [Monoid R'] [Semiring R'']
+variable {R R₂ R₃ R' : Type*}
+variable [CommSemiring R] [CommSemiring R₂] [CommSemiring R₃] [Monoid R']
 variable {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃}
 variable {A M N P Q S : Type*}
-variable {M₂ M₃ N₂ N₃ P' P₂ P₃ Q' Q₂ Q₃ : Type*}
+variable {P₂ P₃ : Type*}
 variable [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [AddCommMonoid Q] [AddCommMonoid S]
-variable [AddCommMonoid P'] [AddCommMonoid Q']
-variable [AddCommMonoid M₂] [AddCommMonoid N₂] [AddCommMonoid P₂] [AddCommMonoid Q₂]
-variable [AddCommMonoid M₃] [AddCommMonoid N₃] [AddCommMonoid P₃] [AddCommMonoid Q₃]
+variable [AddCommMonoid P₂]
+variable [AddCommMonoid P₃]
 variable [DistribMulAction R' M]
-variable [Module R'' M]
 variable [Module R M] [Module R N] [Module R S]
-variable [Module R P'] [Module R Q']
-variable [Module R₂ M₂] [Module R₂ N₂] [Module R₂ P₂] [Module R₂ Q₂]
-variable [Module R₃ M₃] [Module R₃ N₃] [Module R₃ P₃] [Module R₃ Q₃]
+variable [Module R₂ P₂]
+variable [Module R₃ P₃]
 
 variable (M N)
 
@@ -63,12 +62,11 @@ def liftAddHom (f : M →+ N →+ P)
       match x, y, hxy with
       | _, _, .of_zero_left n =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero,
-          AddMonoidHom.zero_apply]
+          zero_apply]
       | _, _, .of_zero_right m =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_zero, FreeAddMonoid.lift_eval_of, map_zero]
       | _, _, .of_add_left m₁ m₂ n =>
-        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add,
-          AddMonoidHom.add_apply]
+        (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add, add_apply]
       | _, _, .of_add_right m n₁ n₂ =>
         (AddCon.ker_rel _).2 <| by simp_rw [map_add, FreeAddMonoid.lift_eval_of, map_add]
       | _, _, .of_smul s m n =>
@@ -97,7 +95,7 @@ set_option backward.defeqAttrib.useBackward true in
 with the property that its composition with the canonical bilinear map `M → N → M ⊗ N` is
 the given bilinear map `M → N → P`. -/
 def liftAux : M ⊗[R] N →+ P₂ :=
-  liftAddHom (LinearMap.toAddMonoidHom'.comp <| f'.toAddMonoidHom)
+  liftAddHom (LinearMap.toAddMonoidHom'.comp f'.toAddMonoidHom)
     fun r m n => by dsimp; rw [LinearMap.map_smulₛₗ₂, map_smulₛₗ]
 
 theorem liftAux_tmul (m n) : liftAux f' (m ⊗ₜ n) = f' m n :=
@@ -107,7 +105,7 @@ variable {f f'}
 
 @[simp]
 theorem liftAux.smulₛₗ (r : R) (x) : liftAux f' (r • x) = σ₁₂ r • liftAux f' x :=
-  TensorProduct.induction_on x (smul_zero _).symm
+  TensorProduct.inductionOn x
     (fun p q => by simp_rw [← tmul_smul, liftAux_tmul, (f' p).map_smulₛₗ])
     fun p q ih1 ih2 => by simp_rw [smul_add, (liftAux f').map_add, ih1, ih2, smul_add]
 
@@ -115,11 +113,13 @@ theorem liftAux.smul (r : R) (x) : liftAux f (r • x) = r • liftAux f x :=
   liftAux.smulₛₗ _ _
 
 variable (f') in
-/-- Constructing a linear map `M ⊗ N → P` given a bilinear map `M → N → P` with the property that
+/--
+Constructing a linear map `M ⊗ N → P` given a bilinear map `M → N → P` with the property that
 its composition with the canonical bilinear map `M → N → M ⊗ N` is
 the given bilinear map `M → N → P`.
 
-This works for semilinear maps. -/
+This works for semilinear maps.
+-/
 def lift : M ⊗[R] N →ₛₗ[σ₁₂] P₂ :=
   { liftAux f' with map_smul' := liftAux.smulₛₗ }
 
@@ -128,12 +128,12 @@ theorem lift.tmul (x y) : lift f' (x ⊗ₜ y) = f' x y :=
   rfl
 
 @[simp]
-theorem lift.tmul' (x y) : (lift f').1 (x ⊗ₜ y) = f' x y :=
+theorem lift.tmul' (x y) : (lift f').toAddHom (x ⊗ₜ y) = f' x y :=
   rfl
 
 theorem ext' {g h : M ⊗[R] N →ₛₗ[σ₁₂] P₂} (H : ∀ x y, g (x ⊗ₜ y) = h (x ⊗ₜ y)) : g = h :=
   LinearMap.ext fun z =>
-    TensorProduct.induction_on z (by simp_rw [map_zero]) H fun x y ihx ihy => by
+    TensorProduct.inductionOn z H fun x y ihx ihy => by
       rw [g.map_add, h.map_add, ihx, ihy]
 
 theorem lift.unique {g : M ⊗[R] N →ₛₗ[σ₁₂] P₂} (H : ∀ x y, g (x ⊗ₜ y) = f' x y) : g = lift f' :=
@@ -160,7 +160,7 @@ it in some cases, notably when one wants to show equality of two linear maps. Th
 attribute is now added locally where it is needed. Using this as the `@[ext]` lemma instead of
 `TensorProduct.ext'` allows `ext` to apply lemmas specific to `M →ₗ _` and `N →ₗ _`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 theorem ext {g h : M ⊗ N →ₛₗ[σ₁₂] P₂} (H : (mk R M N).compr₂ₛₗ g = (mk R M N).compr₂ₛₗ h) :
     g = h := by
   rw [← lift_mk_compr₂ₛₗ g, H, lift_mk_compr₂ₛₗ]
@@ -308,38 +308,47 @@ variable (R) (A S M N : Type*) [AddCommMonoid M] [AddCommMonoid N] [Module R M]
   [CommSemiring S] [Module S M] [SMulCommClass R S M] [SMulCommClass A S M]
   [CompatibleSMul R A M N]
 
-set_option backward.isDefEq.respectTransparency false in
+/-- The natural map `M ⊗[A] N → M ⊗[R] N` where `M` and `N` are both `R` and `A` -modules,
+satisfying both `SMulCommClass R A M` and `CompatibleSMul R A M N`, as an additive monoid hom.
+
+See also `TensorProduct.mapOfCompatibleSMul`. -/
+def mapOfCompatibleSMulAddMonoidHom : M ⊗[A] N →+ M ⊗[R] N where
+  __ :=
+    lift (σ₁₂ := RingHom.id A)
+    { toFun m :=
+      { __ := mk R M N m
+        map_smul' _ _ := (smul_tmul _ _ _).symm }
+      map_add' _ _ := by simp; rfl
+      map_smul' _ _ := rfl }
+  map_zero' := rfl
+
+@[simp] theorem mapOfCompatibleSMulAddMonoidHom_tmul (m n) :
+    mapOfCompatibleSMulAddMonoidHom R A M N (m ⊗ₜ n) = m ⊗ₜ n := rfl
+
 /-- If M and N are both R- and A-modules and their actions on them commute,
 and if the A-action on `M ⊗[R] N` can switch between the two factors, then there is a
 canonical S-linear map from `M ⊗[A] N` to `M ⊗[R] N`,
 where `S` is any other ring acting on `M` and whose action commutes with the `A` and `R`-actions. -/
 def mapOfCompatibleSMul : M ⊗[A] N →ₗ[S] M ⊗[R] N where
-  __ :=
-    lift (σ₁₂ := RingHom.id A)
-    { toFun := fun m ↦
-      { __ := mk R M N m
-        map_smul' := fun _ _ ↦ (smul_tmul _ _ _).symm }
-      map_add' := fun _ _ ↦ LinearMap.ext <| by simp
-      map_smul' := fun _ _ ↦ rfl }
-  map_smul' s x := by
+  __ := mapOfCompatibleSMulAddMonoidHom R A M N
+  map_smul' _ x := by
     induction x with
-    | zero => simp
-    | add x y _ _ => simp_all
-    | tmul x y => simp [smul_tmul']
+    | add _ _ _ _ => simp_all
+    | tmul _ _ => simp [smul_tmul']
 
 @[simp] theorem mapOfCompatibleSMul_tmul (m n) : mapOfCompatibleSMul R A S M N (m ⊗ₜ n) = m ⊗ₜ n :=
   rfl
 
-/- The map `mapOfCompatibleSMul` is surjective. Its kernel is characterized by the Lemma
-`TensorProduct.ker_mapOfCompatibleSMul`. -/
+@[simp] lemma toAddMonoidHom_mapOfCompatibleSMul :
+    mapOfCompatibleSMul R A S M N = mapOfCompatibleSMulAddMonoidHom R A M N := rfl
+
+/-- The map `mapOfCompatibleSMul` is surjective. Its kernel is characterized by the Lemma
+`TensorProduct.AlgebraTensorModule.ker_mapOfCompatibleSMul`. -/
 theorem mapOfCompatibleSMul_surjective : Function.Surjective (mapOfCompatibleSMul R A S M N) :=
-  fun x ↦ x.induction_on (⟨0, map_zero _⟩) (fun m n ↦ ⟨_, mapOfCompatibleSMul_tmul ..⟩)
+  fun x ↦ x.inductionOn (fun m n ↦ ⟨_, mapOfCompatibleSMul_tmul ..⟩)
     fun _ _ ⟨x, hx⟩ ⟨y, hy⟩ ↦ ⟨x + y, by simpa using congr($hx + $hy)⟩
 
 attribute [local instance] SMulCommClass.symm
-
-@[deprecated "with (S := R)" (since := "2026-02-21")]
-alias mapOfCompatibleSMul' := mapOfCompatibleSMul
 
 /-- If the R- and A-actions on M and N satisfy `CompatibleSMul` both ways,
 then `M ⊗[A] N` is canonically isomorphic to `M ⊗[R] N` as `S`-modules,
@@ -347,9 +356,9 @@ where `S` is any other ring acting on `M` and whose action commutes with the `A`
 def equivOfCompatibleSMul [CompatibleSMul A R M N] : M ⊗[A] N ≃ₗ[S] M ⊗[R] N where
   __ := mapOfCompatibleSMul R A S M N
   invFun := mapOfCompatibleSMul A R S M N
-  left_inv x := x.induction_on (map_zero _) (fun _ _ ↦ rfl)
+  left_inv x := x.inductionOn (fun _ _ ↦ rfl)
     fun _ _ h h' ↦ by simpa using congr($h + $h')
-  right_inv x := x.induction_on (map_zero _) (fun _ _ ↦ rfl)
+  right_inv x := x.inductionOn (fun _ _ ↦ rfl)
     fun _ _ h h' ↦ by simpa using congr($h + $h')
 
 end CompatibleSMul
@@ -361,9 +370,9 @@ end Semiring
 section Ring
 
 variable {R : Type*} [CommSemiring R]
-variable {M : Type*} {N : Type*} {P : Type*} {Q : Type*} {S : Type*}
-variable [AddCommGroup M] [AddCommMonoid N] [AddCommGroup P] [AddCommMonoid Q]
-variable [Module R M] [Module R N] [Module R P] [Module R Q]
+variable {M : Type*} {N : Type*} {P : Type*} {S : Type*}
+variable [AddCommGroup M] [AddCommMonoid N] [AddCommGroup P]
+variable [Module R M] [Module R N] [Module R P]
 
 namespace TensorProduct
 
@@ -380,8 +389,7 @@ instance neg : Neg (M ⊗[R] N) where
   neg := Neg.aux R
 
 protected theorem neg_add_cancel (x : M ⊗[R] N) : -x + x = 0 :=
-  x.induction_on
-    (by rw [add_zero]; apply (Neg.aux R).map_zero)
+  x.inductionOn
     (fun x y => by convert! (add_tmul (R := R) (-x) x y).symm; rw [neg_add_cancel, zero_tmul])
     fun x y hx hy => by
     suffices -x + x + (-y + y) = 0 by
@@ -414,7 +422,8 @@ theorem tmul_sub (m : M) (p₁ p₂ : P) : m ⊗ₜ (p₁ - p₂) = m ⊗ₜ[R] 
 theorem sub_tmul (m₁ m₂ : M) (n : N) : (m₁ - m₂) ⊗ₜ n = m₁ ⊗ₜ[R] n - m₂ ⊗ₜ[R] n :=
   (mk R M N).map_sub₂ _ _ _
 
-/-- While the tensor product will automatically inherit a ℤ-module structure from
+/--
+While the tensor product will automatically inherit a ℤ-module structure from
 `AddCommGroup.toIntModule`, that structure won't be compatible with lemmas like `tmul_smul` unless
 we use a `ℤ-Module` instance provided by `TensorProduct.left_module`.
 

@@ -204,8 +204,8 @@ the induced map `k.lift` for `l` is equal to the induced map `f.lift` for `l` -/
 theorem lift_comp_lift {T : Submonoid M} (hST : S ≤ T) {Q : Type*} [CommMonoid Q]
     (k : LocalizationMap T Q) {A : Type*} [CommMonoid A] {l : M →* A}
     (hl : ∀ w : T, IsUnit (l w)) :
-    (k.lift hl).comp (f.lift (map_units k ⟨_, hST ·.2⟩)) =
-    f.lift (hl ⟨_, hST ·.2⟩) := .symm <|
+    (k.lift hl).comp (f.lift (map_units k ⟨_, hST ·.property⟩)) =
+    f.lift (hl ⟨_, hST ·.property⟩) := .symm <|
   lift_unique _ _ fun x ↦ by rw [← toMonoidHom_apply, ← MonoidHom.comp_apply,
     MonoidHom.comp_assoc, lift_comp, lift_comp]
 
@@ -222,7 +222,7 @@ from `P` to `N` induced by `f` is left inverse to the hom from `N` to `P` induce
 from `P` to `N` induced by `f` is left inverse to the hom from `N` to `P` induced by `k`. -/]
 theorem lift_left_inverse {k : LocalizationMap S P} (z : N) :
     k.lift f.map_units (f.lift k.map_units z) = z :=
-  (DFunLike.congr_fun (lift_comp_lift_eq f k f.map_units) z).trans (lift_id f z)
+  congr($(lift_comp_lift_eq f k f.map_units) z).trans (lift_id f z)
 
 @[to_additive]
 theorem lift_surjective_iff :
@@ -250,8 +250,8 @@ theorem lift_injective_iff :
       rw [← f.lift_eq hg, ← f.lift_eq hg] at h
       exact H h
   · intro H z w h
-    obtain ⟨_, _⟩ := f.surj z
-    obtain ⟨_, _⟩ := f.surj w
+    obtain ⟨-, -⟩ := f.surj z
+    obtain ⟨-, -⟩ := f.surj w
     rw [← f.mk'_sec z, ← f.mk'_sec w]
     exact (mul_inv f.map_units).2 ((H _ _).2 <| (mul_inv hg).1 h)
 
@@ -282,7 +282,6 @@ theorem map_eq (x) : f.map hy k (f x) = k (g x) :=
 theorem map_comp : (f.map hy k).comp f.toMonoidHom = k.toMonoidHom.comp g :=
   f.lift_comp fun y ↦ k.map_units ⟨g y, hy y⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[to_additive (attr := simp)]
 theorem map_mk' (x) (y : S) : f.map hy k (f.mk' x y) = k.mk' (g x) ⟨g y, hy y⟩ := by
   rw [map, lift_mk', mul_inv_left]
@@ -327,10 +326,9 @@ theorem map_mul_left (z) : k (g (f.sec z).2) * f.map hy k z = k (g (f.sec z).1) 
   rw [mul_comm, f.map_mul_right]
 
 @[to_additive (attr := simp)]
-theorem map_id (z : N) : f.map (fun y ↦ show MonoidHom.id M y ∈ S from y.2) f z = z :=
+theorem map_id (z : N) : f.map (fun y ↦ show MonoidHom.id M y ∈ S from y.property) f z = z :=
   f.lift_id z
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `CommMonoid` homs `g : M →* P, l : P →* A` induce maps of localizations, the composition
 of the induced maps equals the map of localizations induced by `l ∘ g`. -/
 @[to_additive
@@ -358,7 +356,7 @@ theorem map_map {A : Type*} [CommMonoid A] {U : Submonoid A} {R} [CommMonoid R]
     k.map hl j (f.map hy k x) = f.map (fun x ↦ show l.comp g x ∈ U from hl ⟨g x, hy x⟩) j x := by
   -- Porting note: need to specify `k` explicitly
   rw [← f.map_comp_map (k := k) hy j hl]
-  simp only [MonoidHom.coe_comp, comp_apply]
+  simp
 
 @[to_additive] theorem map_injective_of_surjOn_or_injective
     (or : (S : Set M).SurjOn g T ∨ Injective k) (hg : Injective g) :
@@ -512,25 +510,25 @@ Localization map for `S` and `k : P ≃+ M` is an isomorphism of `AddCommMonoid`
 `k(T) = S`, `f ∘ k` is a Localization map for `T`. -/]
 def ofMulEquivOfDom {k : P ≃* M} (H : T.map k.toMonoidHom = S) : LocalizationMap T N :=
   have H' : S.comap k.toMonoidHom = T :=
-    H ▸ (SetLike.coe_injective <| T.1.1.preimage_image_eq k.toEquiv.injective)
+    H ▸ (SetLike.coe_injective <| T.toSubsemigroup.carrier.preimage_image_eq k.toEquiv.injective)
   (f.toMonoidHom.comp k.toMonoidHom).toLocalizationMap
     (fun y ↦
-      let ⟨z, hz⟩ := f.map_units ⟨k y, H ▸ Set.mem_image_of_mem k y.2⟩
+      let ⟨z, hz⟩ := f.map_units ⟨k y, H ▸ Set.mem_image_of_mem k y.property⟩
       ⟨z, hz⟩)
     (fun z ↦
       let ⟨x, hx⟩ := f.surj z
       let ⟨v, hv⟩ := k.surjective x.1
       let ⟨w, hw⟩ := k.surjective x.2
-      ⟨(v, ⟨w, H' ▸ show k w ∈ S from hw.symm ▸ x.2.2⟩), by
-        simp_rw [MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, hv, hw]
+      ⟨(v, ⟨w, H' ▸ show k w ∈ S from hw.symm ▸ x.2.property⟩), by
+        simp_rw [MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, hv, hw]
         dsimp
         rw [hx]⟩)
     fun x y ↦ by
       rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe,
-        MonoidHom.coe_coe, toMonoidHom_apply, toMonoidHom_apply, f.eq_iff_exists]
+        MonoidHom.coe_ofClass, toMonoidHom_apply, toMonoidHom_apply, f.eq_iff_exists]
       rintro ⟨c, hc⟩
       let ⟨d, hd⟩ := k.surjective c
-      refine ⟨⟨d, H' ▸ show k d ∈ S from hd.symm ▸ c.2⟩, ?_⟩
+      refine ⟨⟨d, H' ▸ show k d ∈ S from hd.symm ▸ c.property⟩, ?_⟩
       rw [← hd, ← map_mul k, ← map_mul k] at hc; exact k.injective hc
 
 @[to_additive (attr := simp)]
@@ -544,11 +542,11 @@ theorem ofMulEquivOfDom_eq {k : P ≃* M} (H : T.map k.toMonoidHom = S) :
 @[to_additive]
 theorem ofMulEquivOfDom_comp_symm {k : P ≃* M} (H : T.map k.toMonoidHom = S) (x) :
     f.ofMulEquivOfDom H (k.symm x) = f x :=
-  congr_arg f <| k.apply_symm_apply x
+  congr(f $(k.apply_symm_apply x))
 
 @[to_additive]
 theorem ofMulEquivOfDom_comp {k : M ≃* P} (H : T.map k.symm.toMonoidHom = S) (x) :
-    f.ofMulEquivOfDom H (k x) = f x := congr_arg f <| k.symm_apply_apply x
+    f.ofMulEquivOfDom H (k x) = f x := congr(f $(k.symm_apply_apply x))
 
 /-- A special case of `f ∘ id = f`, `f` a Localization map. -/
 @[to_additive (attr := simp) /-- A special case of `f ∘ id = f`, `f` a Localization map. -/]
@@ -571,25 +569,28 @@ noncomputable def mulEquivOfMulEquiv (k : LocalizationMap T Q) {j : M ≃* P}
 theorem mulEquivOfMulEquiv_eq_map_apply {k : LocalizationMap T Q} {j : M ≃* P}
     (H : S.map j.toMonoidHom = T) (x) :
     f.mulEquivOfMulEquiv k H x =
-      f.map (fun y : S ↦ show j.toMonoidHom y ∈ T from H ▸ Set.mem_image_of_mem j y.2) k x := rfl
+      f.map (fun y : S ↦ show j.toMonoidHom y ∈ T from H ▸ Set.mem_image_of_mem j y.property)
+        k x := rfl
 
 @[to_additive]
 theorem mulEquivOfMulEquiv_eq_map {k : LocalizationMap T Q} {j : M ≃* P}
     (H : S.map j.toMonoidHom = T) :
     (f.mulEquivOfMulEquiv k H).toMonoidHom =
-      f.map (fun y : S ↦ show j.toMonoidHom y ∈ T from H ▸ Set.mem_image_of_mem j y.2) k := rfl
+      f.map (fun y : S ↦ show j.toMonoidHom y ∈ T from H ▸ Set.mem_image_of_mem j y.property)
+        k := rfl
 
 @[to_additive]
 theorem mulEquivOfMulEquiv_eq {k : LocalizationMap T Q} {j : M ≃* P} (H : S.map j.toMonoidHom = T)
     (x) :
     f.mulEquivOfMulEquiv k H (f x) = k (j x) :=
-  f.map_eq (fun y : S ↦ H ▸ Set.mem_image_of_mem j y.2) _
+  f.map_eq (fun y : S ↦ H ▸ Set.mem_image_of_mem j y.property) _
 
 @[to_additive]
 theorem mulEquivOfMulEquiv_mk' {k : LocalizationMap T Q} {j : M ≃* P} (H : S.map j.toMonoidHom = T)
     (x y) :
-    f.mulEquivOfMulEquiv k H (f.mk' x y) = k.mk' (j x) ⟨j y, H ▸ Set.mem_image_of_mem j y.2⟩ :=
-  f.map_mk' (fun y : S ↦ H ▸ Set.mem_image_of_mem j y.2) _ _
+    f.mulEquivOfMulEquiv k H (f.mk' x y) =
+      k.mk' (j x) ⟨j y, H ▸ Set.mem_image_of_mem j y.property⟩ :=
+  f.map_mk' (fun y : S ↦ H ▸ Set.mem_image_of_mem j y.property) _ _
 
 @[to_additive]
 theorem of_mulEquivOfMulEquiv_apply {k : LocalizationMap T Q} {j : M ≃* P}

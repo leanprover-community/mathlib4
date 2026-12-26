@@ -5,7 +5,6 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Algebra.UniformRing
 
@@ -110,10 +109,7 @@ variable [CompletableTopField K]
 @[norm_cast]
 theorem coe_inv (x : K) : (x : hat K)⁻¹ = ((x⁻¹ : K) : hat K) := by
   by_cases h : x = 0
-  · rw [h, inv_zero]
-    dsimp [Inv.inv]
-    norm_cast
-    simp
+  · simp [h, inv_zero, Inv.inv]
   · conv_lhs => dsimp [Inv.inv]
     rw [ite_eq_right]
     · exact hatInv_extends h
@@ -137,7 +133,7 @@ theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
   have fxclo : f x ∈ closure (f '' c '' {0}ᶜ) := mem_closure_image cont clo
   have : f '' c '' {0}ᶜ ⊆ {1} := by
     rw [image_image]
-    rintro _ ⟨z, z_ne, rfl⟩
+    rintro - ⟨z, z_ne, rfl⟩
     rw [mem_singleton_iff]
     rw [mem_compl_singleton_iff] at z_ne
     dsimp [f]
@@ -147,8 +143,8 @@ theorem mul_hatInv_cancel {x : hat K} (x_ne : x ≠ 0) : x * hatInv x = 1 := by
   rwa [closure_singleton, mem_singleton_iff] at fxclo
 
 instance instField : Field (hat K) where
-  mul_inv_cancel := fun x x_ne => by simp only [Inv.inv, ite_eq_right x_ne, mul_hatInv_cancel x_ne]
-  inv_zero := by simp only [Inv.inv, ite_true]
+  mul_inv_cancel := fun x x_ne => by simp [Inv.inv, ite_eq_right x_ne, mul_hatInv_cancel x_ne]
+  inv_zero := by simp [Inv.inv]
   -- TODO: use a better defeq
   nnqsmul := _
   nnqsmul_def := fun _ _ => rfl
@@ -177,7 +173,7 @@ variable (L : Type*) [Field L] [UniformSpace L] [CompletableTopField L]
 instance Subfield.completableTopField (K : Subfield L) : CompletableTopField K where
   nice F F_cau inf_F := by
     let i : K →+* L := K.subtype
-    have hi : IsUniformInducing i := isUniformEmbedding_subtype_val.isUniformInducing
+    have hi : IsUniformInducing i := isUniformEmbedding_subtypeVal.isUniformInducing
     rw [← hi.cauchy_map_iff] at F_cau ⊢
     rw [map_comm (show (i ∘ fun x => x⁻¹) = (fun x => x⁻¹) ∘ i by ext; rfl)]
     apply CompletableTopField.nice _ F_cau
@@ -209,7 +205,7 @@ theorem IsUniformInducing.completableTopField
   refine CompletableTopField.mk (fun F F_cau inf_F => ?_)
   rw [← IsUniformInducing.cauchy_map_iff hf] at F_cau ⊢
   have h_comm : (f ∘ fun x => x⁻¹) = (fun x => x⁻¹) ∘ f := by
-    ext; simp only [Function.comp_apply, map_inv₀]
+    ext; simp
   rw [Filter.map_comm h_comm]
   apply CompletableTopField.nice _ F_cau
   rw [← Filter.push_pull', ← map_zero f, ← hf.isInducing.nhds_eq_comap, inf_F, Filter.map_bot]

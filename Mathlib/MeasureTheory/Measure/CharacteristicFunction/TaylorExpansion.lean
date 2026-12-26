@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.Probability.Notation
 
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Probability.Notation
 
 /-!
 # Taylor expansion of the characteristic function
@@ -29,9 +29,9 @@ characteristic function, Taylor expansion
 
 public section
 
+open Complex Set VectorFourier
 
-open ProbabilityTheory Complex Set VectorFourier
-open scoped Nat RealInnerProductSpace Topology
+open scoped ProbabilityTheory Nat RealInnerProductSpace Topology
 
 namespace MeasureTheory
 
@@ -49,7 +49,7 @@ theorem contDiff_charFun {n : ℕ} (hint : MemLp id n μ) :
   simp_rw [funext charFun_eq_fourierIntegral']
   refine (contDiff_fourierIntegral (L := innerSL ℝ) fun k hk ↦ ?_).comp (by fun_prop)
   simp only [Pi.one_apply, one_mem, CStarRing.norm_of_mem_unitary, mul_one]
-  refine MemLp.integrable_norm_pow' (hint.mono_exponent (by simp_all))
+  exact MemLp.integrable_norm_pow' (hint.mono_exponent (by simp_all))
 
 /-- The characteristic function of a measure with all moments is `C^∞`. See `contDiff_charFun`
 for the version proving only `C^n` by only assuming that the moment of order `n` exists. -/
@@ -59,7 +59,7 @@ theorem contDiff_charFun' {n : ℕ∞} (hint : ∀ (k : ℕ), MemLp id k μ) :
   simp_rw [funext charFun_eq_fourierIntegral']
   refine (contDiff_fourierIntegral (L := innerSL ℝ) fun k hk ↦ ?_).comp (by fun_prop)
   simp only [Pi.one_apply, one_mem, CStarRing.norm_of_mem_unitary, mul_one]
-  refine MemLp.integrable_norm_pow' ((hint k).mono_exponent (by simp_all))
+  exact MemLp.integrable_norm_pow' ((hint k).mono_exponent (by simp))
 
 @[fun_prop]
 lemma continuous_charFun : Continuous (charFun μ) := by
@@ -71,7 +71,7 @@ theorem iteratedFDeriv_charFun {n : ℕ} {t : E} (hint : MemLp id n μ) (x : Fin
   have h : innerₗ E = (innerSL ℝ).toLinearMap₁₂ := rfl
   have hint' (k : ℕ) (hk : k ≤ (n : ℕ∞)) : Integrable (fun x ↦ ‖x‖ ^ k * ‖(1 : E → ℂ) x‖) μ := by
     simp only [Pi.one_apply, one_mem, CStarRing.norm_of_mem_unitary, mul_one]
-    refine MemLp.integrable_norm_pow' (hint.mono_exponent (by simp_all))
+    exact MemLp.integrable_norm_pow' (hint.mono_exponent (by simp_all))
   simp_rw [funext charFun_eq_fourierIntegral']
   rw [iteratedFDeriv_comp_const_smul]
   swap
@@ -126,8 +126,7 @@ lemma taylorWithinEval_charFun_two_zero (hX : AEMeasurable X P)
     (hint : MemLp id 2 (P.map X)) (t : ℝ) :
     taylorWithinEval (charFun (P.map X)) 2 univ 0 t =
       1 + (P[X] : ℝ) * t * I - (P[X ^ 2] : ℝ) * t ^ 2 / 2 := by
-  have : IsProbabilityMeasure (P.map X) := Measure.isProbabilityMeasure_map hX
-  convert! taylorWithinEval_charFun_zero hint t with x
+  convert taylorWithinEval_charFun_zero hint t with x
   simp only [Pi.pow_apply, Nat.reduceAdd, Finset.sum_range_succ, Finset.range_one,
     Finset.sum_singleton, Nat.factorial_zero, Nat.cast_one, inv_one, pow_zero, mul_one,
     integral_const, probReal_univ, smul_eq_mul, ofReal_one, Nat.factorial_one, pow_one, one_mul,

@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Jeremy Avigad
 -/
 module
 
-public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.Filter.Map
 
 /-!
@@ -34,7 +33,7 @@ theorem tendsto_def {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
 
 theorem tendsto_iff_eventually {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
     Tendsto f l₁ l₂ ↔ ∀ ⦃p : β → Prop⦄, (∀ᶠ y in l₂, p y) → ∀ᶠ x in l₁, p (f x) :=
-  Iff.rfl
+  ⟨fun hf _p h => hf h, fun h s hs => h (p := (· ∈ s)) hs⟩
 
 theorem tendsto_iff_forall_eventually_mem {f : α → β} {l₁ : Filter α} {l₂ : Filter β} :
     Tendsto f l₁ l₂ ↔ ∀ s ∈ l₂, ∀ᶠ x in l₁, f x ∈ s :=
@@ -126,7 +125,7 @@ theorem Tendsto.comp {f : α → β} {g : β → γ} {x : Filter α} {y : Filter
 protected theorem Tendsto.iterate {f : α → α} {l : Filter α} (h : Tendsto f l l) :
     ∀ n, Tendsto (f^[n]) l l
   | 0 => tendsto_id
-  | (n + 1) => (h.iterate n).comp h
+  | (n + 1) => h.comp (h.iterate n)
 
 theorem Tendsto.mono_left {f : α → β} {x y : Filter α} {z : Filter β} (hx : Tendsto f x z)
     (h : y ≤ x) : Tendsto f y z :=

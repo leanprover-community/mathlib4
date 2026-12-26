@@ -85,7 +85,7 @@ theorem toPrefunctor_comp (f : α → β) (g : β → γ) :
 @[simp]
 theorem toPrefunctor_symm_comp (f : SingleObj α ⥤q SingleObj β) (g : SingleObj β ⥤q SingleObj γ) :
     toPrefunctor.symm (f ⋙q g) = toPrefunctor.symm g ∘ toPrefunctor.symm f := by
-  simp only [Equiv.symm_apply_eq, toPrefunctor_comp, Equiv.apply_symm_apply]
+  simp [Equiv.symm_apply_eq, toPrefunctor_comp]
 
 /-- Auxiliary definition for `quiver.SingleObj.pathEquivList`.
 Converts a path in the quiver `single_obj α` into a list of elements of type `a`.
@@ -102,7 +102,6 @@ def listToPath : List α → Path (star α) (star α)
   | [] => Path.nil
   | a :: l => (listToPath l).cons a
 
-set_option backward.isDefEq.respectTransparency false in
 theorem listToPath_pathToList {x : SingleObj α} (p : Path (star α) x) :
     listToPath (pathToList p) = p.cast rfl ext := by
   induction p with

@@ -5,9 +5,11 @@ Authors: David Wärn, Kim Morrison, Matteo Cipollina, Runtian Zhou
 -/
 module
 
-public import Mathlib.Combinatorics.Quiver.Prefunctor
-public import Mathlib.Logic.Lemmas
 public import Batteries.Data.List.Basic
+public import Mathlib.Basic.Logic.Lemmas
+public import Mathlib.Combinatorics.Quiver.Prefunctor
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Util.CompileInductive
 
 /-!
 # Paths in quivers
@@ -121,11 +123,11 @@ theorem comp_inj {p₁ p₂ : Path a b} {q₁ q₂ : Path b c} (hq : q₁.length
   refine ⟨fun h => ?_, by rintro ⟨rfl, rfl⟩; rfl⟩
   induction q₁ with
   | nil =>
-    rcases q₂ with _ | ⟨q₂, f₂⟩
+    rcases q₂ with - | ⟨q₂, f₂⟩
     · exact ⟨h, rfl⟩
     · cases hq
   | cons q₁ f₁ ih =>
-    rcases q₂ with _ | ⟨q₂, f₂⟩
+    rcases q₂ with - | ⟨q₂, f₂⟩
     · cases hq
     · simp only [comp_cons, cons.injEq] at h
       obtain rfl := h.1
@@ -171,7 +173,7 @@ lemma eq_toPath_comp_of_length_eq_succ (p : Path a b) {n : ℕ}
 
 section Decomposition
 
-variable {V R : Type*} [Quiver V] {a b : V} (p : Path a b)
+variable {V : Type*} [Quiver V] {a b : V} (p : Path a b)
 
 lemma length_ne_zero_iff_eq_comp (p : Path a b) :
     p.length ≠ 0 ↔ ∃ (c : V) (e : a ⟶ c) (p' : Path c b),
@@ -238,7 +240,6 @@ theorem toList_injective (a : V) : ∀ b, Injective (toList : Path a b → List 
 theorem toList_inj {p q : Path a b} : p.toList = q.toList ↔ p = q :=
   (toList_injective _ _).eq_iff
 
-
 section BoundedPath
 
 variable {V : Type*} [Quiver V]
@@ -284,7 +285,7 @@ def decidableEqBddPathsOfDecidableEq (n : ℕ) (h₁ : DecidableEq V)
               rw [h, show p' = q' from Subtype.mk.inj h'']
           else
             isFalse fun h =>
-              h'' <| Subtype.ext <| eq_of_heq <| (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
+              h'' <| Subtype.ext <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h).2.1
         else
           isFalse fun h' =>
             h <| eq_of_heq (Quiver.Path.cons.inj <| Subtype.mk.inj h').2.2

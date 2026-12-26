@@ -12,16 +12,16 @@ public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 
 This file provides the basic API for open covers of schemes.
 
-## Main definition
-- `AlgebraicGeometry.Scheme.OpenCover`: The type of open covers of a scheme `X`,
+## Main definitions
+
+* `AlgebraicGeometry.Scheme.OpenCover`: The type of open covers of a scheme `X`,
   consisting of a family of open immersions into `X`,
   and for each `x : X` an open immersion (indexed by `f x`) that covers `x`.
-- `AlgebraicGeometry.Scheme.affineCover`: `X.affineCover` is a choice of an affine cover of `X`.
-- `AlgebraicGeometry.Scheme.AffineOpenCover`: The type of affine open covers of a scheme `X`.
+* `AlgebraicGeometry.Scheme.affineCover`: `X.affineCover` is a choice of an affine cover of `X`.
+* `AlgebraicGeometry.Scheme.AffineOpenCover`: The type of affine open covers of a scheme `X`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -59,7 +59,7 @@ def affineCover (X : Scheme.{u}) : OpenCover X := by
     f x := ⟨(e x).inv ≫ X.toLocallyRingedSpace.ofRestrict _⟩
     mem₀ := by
       rw [presieve₀_mem_precoverage_iff]
-      refine ⟨fun x ↦ ⟨x, ⟨(e x).hom.base ⟨x, (U x).2⟩, ?_⟩⟩, inferInstance⟩
+      refine ⟨fun x ↦ ⟨x, ⟨(e x).hom.base ⟨x, (U x).property⟩, ?_⟩⟩, inferInstance⟩
       change ((((e x).hom ≫ (e x).inv).base ≫ (X.ofRestrict _).base)) ⟨x, _⟩ = x
       cat_disch }
 
@@ -92,8 +92,8 @@ def OpenCover.finiteSubcover {X : Scheme.{u}} (𝒰 : OpenCover.{v} X) [H : Comp
     exact ⟨⟨y, hy⟩, hy'⟩
   exact
     { I₀ := t
-      X := fun x => 𝒰.X (𝒰.idx x.1)
-      f := fun x => 𝒰.f (𝒰.idx x.1)
+      X := fun x => 𝒰.X (𝒰.idx x.val)
+      f := fun x => 𝒰.f (𝒰.idx x.val)
       mem₀ := by
         rw [presieve₀_mem_precoverage_iff]
         exact ⟨h, inferInstance⟩ }
@@ -166,8 +166,9 @@ def OpenCover.pullbackCoverAffineRefinementObjIso (f : X ⟶ Y) (𝒰 : Y.OpenCo
     (𝒰.affineRefinement.openCover.pullback₁ f).X i ≅
       ((𝒰.X i.1).affineCover.pullback₁ (𝒰.pullbackHom f i.1)).X i.2 :=
   pullbackSymmetry _ _ ≪≫ (pullbackRightPullbackFstIso _ _ _).symm ≪≫
-    pullbackSymmetry _ _ ≪≫ asIso (pullback.map _ _ _ _ (pullbackSymmetry _ _).hom (𝟙 _) (𝟙 _)
-      (by simp [Cover.pullbackHom]) (by simp))
+    pullbackSymmetry _ _ ≪≫ pullback.mapIso (pullbackSymmetry _ _)
+      (.refl ((𝒰.X i.1).affineCover.X i.2)) (.refl _) (by simp [Cover.pullbackHom])
+      ((Category.comp_id _).trans (Category.id_comp _).symm)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -177,15 +178,7 @@ lemma OpenCover.pullbackCoverAffineRefinementObjIso_inv_map (f : X ⟶ Y) (𝒰 
       (𝒰.affineRefinement.openCover.pullback₁ f).f i =
       ((𝒰.X i.1).affineCover.pullback₁ (𝒰.pullbackHom f i.1)).f i.2 ≫
         (𝒰.pullback₁ f).f i.1 := by
-  simp only [Precoverage.ZeroHypercover.pullback₁_toPreZeroHypercover,
-    PreZeroHypercover.pullback₁_X, AffineOpenCover.openCover_X, AffineOpenCover.openCover_f,
-    pullbackCoverAffineRefinementObjIso, Iso.trans_inv, asIso_inv, Iso.symm_inv, Category.assoc,
-    PreZeroHypercover.pullback₁_f, pullbackSymmetry_inv_comp_fst, IsIso.inv_comp_eq,
-    limit.lift_π_assoc, PullbackCone.mk_pt, cospan_left, PullbackCone.mk_π_app,
-    pullbackSymmetry_hom_comp_fst]
-  convert!
-    pullbackSymmetry_inv_comp_snd_assoc ((𝒰.X i.1).affineCover.f i.2) (pullback.fst _ _) _ using 2
-  exact pullbackRightPullbackFstIso_hom_snd _ _ _
+  simp [pullbackCoverAffineRefinementObjIso, OpenCover.affineRefinement, Cover.pullbackHom]
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
@@ -194,11 +187,10 @@ lemma OpenCover.pullbackCoverAffineRefinementObjIso_inv_pullbackHom
     (𝒰.pullbackCoverAffineRefinementObjIso f i).inv ≫
       𝒰.affineRefinement.openCover.pullbackHom f i =
       (𝒰.X i.1).affineCover.pullbackHom (𝒰.pullbackHom f i.1) i.2 := by
-  simp only [Cover.pullbackHom, pullbackCoverAffineRefinementObjIso, Iso.trans_inv, asIso_inv,
-    Iso.symm_inv, Category.assoc, pullbackSymmetry_inv_comp_snd, IsIso.inv_comp_eq, limit.lift_π,
-    PullbackCone.mk_π_app, Category.comp_id]
-  convert! pullbackSymmetry_inv_comp_fst ((𝒰.X i.1).affineCover.f i.2) (pullback.fst _ _)
-  exact pullbackRightPullbackFstIso_hom_fst _ _ _
+  have h : (pullbackRightPullbackFstIso (𝒰.f i.1) f ((𝒰.X i.1).affineCover.f i.2)).hom ≫
+      pullback.fst (𝒰.affineRefinement.openCover.f i) f = pullback.fst _ _ :=
+    pullbackRightPullbackFstIso_hom_fst _ _ _
+  simp [Cover.pullbackHom, pullbackCoverAffineRefinementObjIso, h]
 
 /-- A family of elements spanning the unit ideal of `R` gives an affine open cover of `Spec R`. -/
 @[simps]
@@ -206,11 +198,12 @@ noncomputable
 def affineOpenCoverOfSpanRangeEqTop {R : CommRingCat} {ι : Type*} (s : ι → R)
     (hs : Ideal.span (Set.range s) = ⊤) : (Spec R).AffineOpenCover where
   I₀ := ι
-  X i := .of (Localization.Away (s i))
+  X i := ↧(Localization.Away (s i))
   f i := Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (s i))))
   idx x := by
     have : ∃ i, s i ∉ x.asIdeal := by
-      by_contra! h; apply x.2.ne_top; rwa [← top_le_iff, ← hs, Ideal.span_le, Set.range_subset_iff]
+      by_contra! h; apply x.isPrime.ne_top; rwa [← top_le_iff, ← hs, Ideal.span_le,
+        Set.range_subset_iff]
     exact this.choose
   covers x := by
     generalize_proofs H
@@ -283,7 +276,7 @@ def affineBasisCover (X : Scheme.{u}) : OpenCover X :=
 
 /-- The coordinate ring of a component in the `affine_basis_cover`. -/
 def affineBasisCoverRing (X : Scheme.{u}) (i : X.affineBasisCover.I₀) : CommRingCat :=
-  CommRingCat.of <| @Localization.Away (X.local_affine i.1).choose_spec.choose _ i.2
+  ↧(@Localization.Away (X.local_affine i.1).choose_spec.choose _ i.2)
 
 theorem affineBasisCover_obj (X : Scheme.{u}) (i : X.affineBasisCover.I₀) :
     X.affineBasisCover.X i = Spec (X.affineBasisCoverRing i) :=
@@ -294,7 +287,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem affineBasisCover_map_range (X : Scheme.{u}) (x : X)
     (r : (X.local_affine x).choose_spec.choose) :
     Set.range (X.affineBasisCover.f ⟨x, r⟩) =
-      (X.affineCover.f x) '' (PrimeSpectrum.basicOpen r).1 := by
+      (X.affineCover.f x) '' (PrimeSpectrum.basicOpen r).carrier := by
   simp only [affineBasisCover, Precoverage.ZeroHypercover.bind_toPreZeroHypercover, Set.range_comp,
     PreZeroHypercover.bind_f, Hom.comp_base, TopCat.hom_comp, ContinuousMap.coe_comp]
   congr
@@ -306,7 +299,7 @@ theorem affineBasisCover_is_basis (X : Scheme.{u}) :
       {x : Set X |
         ∃ a : X.affineBasisCover.I₀, x = Set.range (X.affineBasisCover.f a)} := by
   apply TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds
-  · rintro _ ⟨a, rfl⟩
+  · rintro - ⟨a, rfl⟩
     exact IsOpenImmersion.isOpen_range (X.affineBasisCover.f a)
   · rintro a U haU hU
     rcases X.affineCover.covers a with ⟨x, e⟩

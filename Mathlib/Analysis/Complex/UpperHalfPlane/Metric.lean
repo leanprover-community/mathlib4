@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Geometry.Euclidean.Inversion.Basic
+
+import Mathlib.Geometry.Euclidean.Inversion.Basic
 
 /-!
 # Metric on the upper half-plane
@@ -21,11 +22,9 @@ definitionally equal to the induced topological space structure.
 
 We also prove that a metric ball/closed ball/sphere in Poincaré metric is a Euclidean ball/closed
 ball/sphere with another center and radius.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -87,7 +86,7 @@ theorem dist_le_iff_le_sinh :
 
 theorem dist_eq_iff_eq_sinh :
     dist z w = r ↔ dist (z : ℂ) w / (2 * √(z.im * w.im)) = sinh (r / 2) := by
-  rw [← div_left_inj' (two_ne_zero' ℝ), ← sinh_inj, sinh_half_dist]
+  rw [← div_left_inj₀ (two_ne_zero' ℝ), ← sinh_inj, sinh_half_dist]
 
 theorem dist_eq_iff_eq_sq_sinh (hr : 0 ≤ r) :
     dist z w = r ↔ dist (z : ℂ) w ^ 2 / (4 * z.im * w.im) = sinh (r / 2) ^ 2 := by
@@ -195,8 +194,8 @@ theorem dist_le_iff_dist_coe_center_le :
   le_iff_le_of_cmp_eq_cmp (cmp_dist_eq_cmp_dist_coe_center z w r)
 
 theorem le_dist_iff_le_dist_coe_center :
-    r < dist z w ↔ w.im * Real.sinh r < dist (z : ℂ) (w.center r) :=
-  lt_iff_lt_of_cmp_eq_cmp (cmp_eq_cmp_symm.1 <| cmp_dist_eq_cmp_dist_coe_center z w r)
+    r ≤ dist z w ↔ w.im * Real.sinh r ≤ dist (z : ℂ) (w.center r) :=
+  le_iff_le_of_cmp_eq_cmp (cmp_eq_cmp_symm.1 <| cmp_dist_eq_cmp_dist_coe_center z w r)
 
 /-- For two points on the same vertical line, the distance is equal to the distance between the
 logarithms of their imaginary parts. -/
@@ -278,7 +277,7 @@ theorem im_pos_of_dist_center_le {z : ℍ} {r : ℝ} {w : ℂ}
       (le_abs_self _).trans ((abs_im_le_norm <| z.center r - w).trans_eq (dist_eq_norm _ _).symm)
 
 theorem image_coe_closedBall (z : ℍ) (r : ℝ) :
-    ((↑) : ℍ → ℂ) '' closedBall (α := ℍ) z r = closedBall ↑(z.center r) (z.im * Real.sinh r) := by
+    ((↑) : ℍ → ℂ) '' closedBall (X := ℍ) z r = closedBall ↑(z.center r) (z.im * Real.sinh r) := by
   ext w; constructor
   · rintro ⟨w, hw, rfl⟩
     exact dist_le_iff_dist_coe_center_le.1 hw
@@ -287,7 +286,7 @@ theorem image_coe_closedBall (z : ℍ) (r : ℝ) :
     exact mem_image_of_mem _ (dist_le_iff_dist_coe_center_le.2 hw)
 
 theorem image_coe_ball (z : ℍ) (r : ℝ) :
-    ((↑) : ℍ → ℂ) '' ball (α := ℍ) z r = ball ↑(z.center r) (z.im * Real.sinh r) := by
+    ((↑) : ℍ → ℂ) '' ball (X := ℍ) z r = ball ↑(z.center r) (z.im * Real.sinh r) := by
   ext w; constructor
   · rintro ⟨w, hw, rfl⟩
     exact dist_lt_iff_dist_coe_center_lt.1 hw
@@ -296,7 +295,7 @@ theorem image_coe_ball (z : ℍ) (r : ℝ) :
     exact mem_image_of_mem _ (dist_lt_iff_dist_coe_center_lt.2 hw)
 
 theorem image_coe_sphere (z : ℍ) (r : ℝ) :
-    ((↑) : ℍ → ℂ) '' sphere (α := ℍ) z r = sphere ↑(z.center r) (z.im * Real.sinh r) := by
+    ((↑) : ℍ → ℂ) '' sphere (X := ℍ) z r = sphere ↑(z.center r) (z.im * Real.sinh r) := by
   ext w; constructor
   · rintro ⟨w, hw, rfl⟩
     exact dist_eq_iff_dist_coe_center_eq.1 hw
@@ -322,7 +321,7 @@ theorem isometry_pos_mul (a : { x : ℝ // 0 < x }) : Isometry (a • · : ℍ �
   simp only [dist_eq, coe_pos_real_smul, pos_real_im]; congr 2
   rw [dist_smul₀, mul_mul_mul_comm, Real.sqrt_mul (mul_self_nonneg _), Real.sqrt_mul_self_eq_abs,
     Real.norm_eq_abs, mul_left_comm]
-  exact mul_div_mul_left _ _ (mt _root_.abs_eq_zero.1 a.2.ne')
+  exact mul_div_mul_left _ _ (mt _root_.abs_eq_zero.1 a.property.ne')
 
 /-- `SL(2, ℝ)` acts on the upper half plane as an isometry. -/
 instance : IsIsometricSMul SL(2, ℝ) ℍ :=

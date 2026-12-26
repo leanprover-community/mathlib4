@@ -16,18 +16,18 @@ enveloping algebra of `L`, together with its universal property.
 
 ## Main definitions
 
-  * `UniversalEnvelopingAlgebra`: the universal enveloping algebra, endowed with an
-    `R`-algebra structure.
-  * `UniversalEnvelopingAlgebra.ι`: the Lie algebra morphism from `L` to its universal
-    enveloping algebra.
-  * `UniversalEnvelopingAlgebra.lift`: given an associative algebra `A`, together with a Lie
-    algebra morphism `f : L →ₗ⁅R⁆ A`, `lift R L f : UniversalEnvelopingAlgebra R L →ₐ[R] A` is the
-    unique morphism of algebras through which `f` factors.
-  * `UniversalEnvelopingAlgebra.ι_comp_lift`: states that the lift of a morphism is indeed part
-    of a factorisation.
-  * `UniversalEnvelopingAlgebra.lift_unique`: states that lifts of morphisms are indeed unique.
-  * `UniversalEnvelopingAlgebra.hom_ext`: a restatement of `lift_unique` as an extensionality
-    lemma.
+* `UniversalEnvelopingAlgebra`: the universal enveloping algebra, endowed with an
+  `R`-algebra structure.
+* `UniversalEnvelopingAlgebra.ι`: the Lie algebra morphism from `L` to its universal
+  enveloping algebra.
+* `UniversalEnvelopingAlgebra.lift`: given an associative algebra `A`, together with a Lie
+  algebra morphism `f : L →ₗ⁅R⁆ A`, `lift R L f : UniversalEnvelopingAlgebra R L →ₐ[R] A` is the
+  unique morphism of algebras through which `f` factors.
+* `UniversalEnvelopingAlgebra.ι_comp_lift`: states that the lift of a morphism is indeed part
+  of a factorisation.
+* `UniversalEnvelopingAlgebra.lift_unique`: states that lifts of morphisms are indeed unique.
+* `UniversalEnvelopingAlgebra.hom_ext`: a restatement of `lift_unique` as an extensionality
+  lemma.
 
 ## Tags
 
@@ -35,7 +35,6 @@ lie algebra, universal enveloping algebra, tensor algebra
 -/
 
 @[expose] public section
-
 
 universe u₁ u₂ u₃
 
@@ -75,7 +74,6 @@ def mkAlgHom : TensorAlgebra R L →ₐ[R] UniversalEnvelopingAlgebra R L :=
 variable {L}
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The natural Lie algebra morphism from a Lie algebra to its universal enveloping algebra. -/
 @[simps!]
 def ι : L →ₗ⁅R⁆ UniversalEnvelopingAlgebra R L :=
@@ -139,9 +137,9 @@ theorem lift_ι_apply' (x : L) :
 
 theorem lift_unique (g : UniversalEnvelopingAlgebra R L →ₐ[R] A) : g ∘ ι R = f ↔ g = lift R f := by
   refine Iff.trans ?_ (lift R).symm_apply_eq
-  constructor <;> · intro h; ext; simp [← h]
+  constructor <;> intro h <;> ext <;> simp [← h]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : UniversalEnvelopingAlgebra R L →ₐ[R] A}
     (h :

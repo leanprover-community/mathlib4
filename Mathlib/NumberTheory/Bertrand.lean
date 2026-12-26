@@ -5,11 +5,12 @@ Authors: Patrick Stevens, Bolton Bailey
 -/
 module
 
-public import Mathlib.Data.Nat.Choose.Factorization
-public import Mathlib.NumberTheory.Primorial
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
-public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Data.Nat.Choose.Factorization
+
+import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+import Mathlib.NumberTheory.Primorial
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Bertrand's Postulate
@@ -24,23 +25,26 @@ coefficient, and if the postulate does not hold, this upper bound conflicts with
 bound for large enough `n`. This proves the result holds for large enough `n`, and for smaller `n`
 an explicit list of primes is provided which covers the remaining cases.
 
-As in the [Metamath implementation](carneiro2015arithmetic), we rely on some optimizations from
-[Shigenori Tochiori](tochiori_bertrand). In particular we use the cleaner bound on the central
-binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
+As in the {cite "carneiro2015arithmetic"}[Metamath implementation], we rely on some optimizations
+from {cite "tochiori_bertrand"}[Shigenori Tochiori]. In particular we use the cleaner bound on the
+central binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References
 
-* [M. Aigner and G. M. Ziegler _Proofs from THE BOOK_][aigner1999proofs]
-* [S. Tochiori, _Considering the Proof of “There is a Prime between n and 2n”_][tochiori_bertrand]
-* [M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's Postulate_][carneiro2015arithmetic]
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
+* {cite "tochiori_bertrand"}[S. Tochiori, _Considering the Proof of “There is a Prime between n and
+  2n”_]
+* {cite "carneiro2015arithmetic"}[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's
+  Postulate_]
 
 ## Tags
 
 Bertrand, prime, binomial coefficients
 -/
 
-public section
+open scoped Finset
 
+public section
 
 section Real
 
@@ -128,11 +132,11 @@ theorem bertrand_main_inequality {n : ℕ} (n_large : 512 ≤ n) :
     n * (2 * n) ^ sqrt (2 * n) * 4 ^ (2 * n / 3) ≤ 4 ^ n := by
   rw [← @cast_le ℝ]
   simp only [cast_mul, cast_pow, ← Real.rpow_natCast, cast_ofNat]
-  refine _root_.trans ?_ (Bertrand.real_main_inequality (by exact_mod_cast n_large))
+  refine _root_.trans ?_ (Bertrand.real_main_inequality (mod_cast n_large))
   gcongr
   · have n2_pos : 0 < 2 * n := by positivity
     exact mod_cast n2_pos
-  · exact_mod_cast Real.nat_sqrt_le_real_sqrt
+  · exact mod_cast Real.nat_sqrt_le_real_sqrt
   · norm_num1
   · exact cast_div_le.trans (by norm_cast)
 
@@ -174,24 +178,24 @@ theorem centralBinom_le_of_no_bertrand_prime (n : ℕ) (n_large : 2 < n)
   rw [centralBinom_factorization_small n n_large no_prime, ← this, ←
     Finset.prod_filter_mul_prod_filter_not S (· ≤ sqrt (2 * n))]
   apply mul_le_mul'
-  · refine (Finset.prod_le_prod' fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
+  · refine (Finset.prod_le_prod fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
     · exact pow_factorization_choose_le (mul_pos two_pos n_pos)
-    have : (Finset.Icc 1 (sqrt (2 * n))).card = sqrt (2 * n) := by rw [card_Icc, Nat.add_sub_cancel]
+    have : #(Finset.Icc 1 (sqrt (2 * n))) = sqrt (2 * n) := by rw [card_Icc, Nat.add_sub_cancel]
     rw [Finset.prod_const]
     refine pow_right_mono₀ n2_pos ((Finset.card_le_card fun x hx => ?_).trans this.le)
     obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hx
     exact Finset.mem_Icc.mpr ⟨(Finset.mem_filter.1 h1).2.one_lt.le, h2⟩
   · refine le_trans ?_ (primorial_le_four_pow (2 * n / 3))
-    refine (Finset.prod_le_prod' fun p hp => (?_ : f p ≤ p)).trans ?_
+    refine (Finset.prod_le_prod fun p hp => (?_ : f p ≤ p)).trans ?_
     · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hp
       refine (pow_right_mono₀ (Finset.mem_filter.1 h1).2.one_lt.le ?_).trans (pow_one p).le
       exact Nat.factorization_choose_le_one (sqrt_lt'.mp <| not_le.1 h2)
-    refine Finset.prod_le_prod_of_subset_of_one_le' (Finset.filter_subset _ _) ?_
+    refine Finset.prod_le_prod_of_subset_of_one_le (Finset.filter_subset _ _) ?_
     exact fun p hp _ => (Finset.mem_filter.1 hp).2.one_lt.le
 
 namespace Nat
 
-/-- Proves that **Bertrand's postulate** holds for all sufficiently large `n`.
+/-- Proves that *Bertrand's postulate* holds for all sufficiently large `n`.
 -/
 theorem exists_prime_lt_and_le_two_mul_eventually (n : ℕ) (n_large : 512 ≤ n) :
     ∃ p : ℕ, p.Prime ∧ n < p ∧ p ≤ 2 * n := by
@@ -216,7 +220,7 @@ theorem exists_prime_lt_and_le_two_mul_succ {n} (q) {p : ℕ} (prime_p : Nat.Pri
   grind
 
 /--
-**Bertrand's Postulate**: For any positive natural number, there is a prime which is greater than
+*Bertrand's Postulate*: For any positive natural number, there is a prime which is greater than
 it, but no more than twice as large.
 -/
 theorem exists_prime_lt_and_le_two_mul (n : ℕ) (hn0 : n ≠ 0) :

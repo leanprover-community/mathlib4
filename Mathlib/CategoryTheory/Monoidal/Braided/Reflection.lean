@@ -6,12 +6,13 @@ Authors: Dagur Asgeirsson
 module
 
 public import Mathlib.CategoryTheory.Adjunction.Restrict
+public import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-public import Mathlib.CategoryTheory.Monad.Adjunction
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.Tactic.TFAE
-/-!
 
+import Mathlib.CategoryTheory.Monad.Adjunction
+
+/-!
 # Day's reflection theorem
 
 Let `D` be a symmetric monoidal closed category and let `C` be a reflective subcategory. Day's
@@ -24,8 +25,9 @@ apply Day's reflection theorem to prove that `C` is also closed monoidal.
 
 ## References
 
-- We follow the proof on nLab, see https://ncatlab.org/nlab/show/Day%27s+reflection+theorem.
-- The original paper is [day1972] *A reflection theorem for closed categories*, by Day, 1972.
+* We follow the proof on nLab, see {url}`https://ncatlab.org/nlab/show/Day%27s+reflection+theorem`.
+* The original paper is {cite "day1972"}[B. Day, _A reflection theorem for closed categories_],
+  1972.
 -/
 
 @[expose] public section
@@ -72,8 +74,6 @@ private lemma adjRetraction_is_retraction (c : C) (d : D)
 
 attribute [local simp] Adjunction.homEquiv_unit Adjunction.homEquiv_counit
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /--
 Day's reflection theorem.
 
@@ -117,7 +117,6 @@ theorem isIso_tfae : List.TFAE
     -- It is enough to show that the unit is a split monomorphism, and the retraction is given
     -- by `adjRetraction` above.
     let _ : Reflective R := { L := L, adj := adj }
-    have : IsIso adj.toMonad.μ := μ_iso_of_reflective (R := R)
     dsimp
     rw [← dsimp% [Adjunction.toMonad] adj.toMonad.isSplitMono_iff_isIso_unit]
     exact ⟨⟨adjRetraction adj _ _, adjRetraction_is_retraction adj _ _⟩⟩
@@ -211,12 +210,10 @@ instance (d d' : D) : IsIso (L.map ((adj.unit.app d) ⊗ₘ (adj.unit.app d'))) 
 
 instance (c : C) (d : D) : IsIso (adj.unit.app ((ihom d).obj (R.obj c))) := by
   revert c d
-  rw [((isIso_tfae adj).out 0 3 :)]
+  rw [((isIso_tfae adj).out 1 4 :)]
   intro d d'
   infer_instance
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `monoidalClosed`. -/
 @[instance_reducible]
 noncomputable def closed (c : C) : Closed c where

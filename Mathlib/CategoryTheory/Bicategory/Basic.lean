@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.NatIso
 In this file we define typeclass for bicategories.
 
 A bicategory `B` consists of
+
 * objects `a : B`,
 * 1-morphisms `f : a ⟶ b` between objects `a b : B`, and
 * 2-morphisms `η : f ⟶ g` between 1-morphisms `f g : a ⟶ b` between objects `a b : B`.
@@ -22,6 +23,7 @@ respectively.
 
 A typeclass for bicategories extends `CategoryTheory.CategoryStruct` typeclass. This means that
 we have
+
 * a composition `f ≫ g : a ⟶ c` for each 1-morphisms `f : a ⟶ b` and `g : b ⟶ c`, and
 * an identity `𝟙 a : a ⟶ a` for each object `a : B`.
 
@@ -49,7 +51,8 @@ open Category Iso
 
 -- intended to be used with explicit universe parameters
 set_option linter.checkUnivs false in
-/-- In a bicategory, we can compose the 1-morphisms `f : a ⟶ b` and `g : b ⟶ c` to obtain
+/--
+In a bicategory, we can compose the 1-morphisms `f : a ⟶ b` and `g : b ⟶ c` to obtain
 a 1-morphism `f ≫ g : a ⟶ c`. This composition does not need to be strictly associative,
 but there is a specified associator, `α_ f g h : (f ≫ g) ≫ h ≅ f ≫ (g ≫ h)`.
 There is an identity 1-morphism `𝟙 a : a ⟶ a`, with specified left and right unitor
@@ -137,7 +140,7 @@ namespace Bicategory
 @[inherit_doc] scoped notation "ρ_" => Bicategory.rightUnitor
 
 /-!
-### Simp-normal form for 2-morphisms
+## Simp-normal form for 2-morphisms
 
 Rewriting involving associators and unitors could be very complicated. We try to ease this
 complexity by putting carefully chosen simp lemmas that rewrite any 2-morphisms into simp-normal
@@ -172,7 +175,6 @@ the pentagon or the triangle identities, and more generally, (forthcoming) `cohe
 attribute [simp]
   whiskerLeft_id whiskerLeft_comp id_whiskerLeft comp_whiskerLeft id_whiskerRight comp_whiskerRight
   whiskerRight_id whiskerRight_comp whisker_assoc
-
 
 variable {B : Type u} [Bicategory.{w, v} B] {a b c d e : B}
 
@@ -235,7 +237,7 @@ instance whiskerLeft_isIso (f : a ⟶ b) {g h : b ⟶ c} (η : g ⟶ h) [IsIso �
 theorem inv_whiskerLeft (f : a ⟶ b) {g h : b ⟶ c} (η : g ⟶ h) [IsIso η] :
     inv (f ◁ η) = f ◁ inv η := by
   apply IsIso.inv_eq_of_hom_inv_id
-  simp only [← whiskerLeft_comp, whiskerLeft_id, IsIso.hom_inv_id]
+  simp [← whiskerLeft_comp]
 
 /-- The right whiskering of a 2-isomorphism is a 2-isomorphism. -/
 @[simps!]
@@ -250,7 +252,7 @@ instance whiskerRight_isIso {f g : a ⟶ b} (η : f ⟶ g) (h : b ⟶ c) [IsIso 
 theorem inv_whiskerRight {f g : a ⟶ b} (η : f ⟶ g) (h : b ⟶ c) [IsIso η] :
     inv (η ▷ h) = inv η ▷ h := by
   apply IsIso.inv_eq_of_hom_inv_id
-  simp only [← comp_whiskerRight, id_whiskerRight, IsIso.hom_inv_id]
+  simp [← comp_whiskerRight]
 
 @[inherit_doc whiskerLeftIso]
 scoped infixr:82 " ◁ᵢ " => whiskerLeftIso

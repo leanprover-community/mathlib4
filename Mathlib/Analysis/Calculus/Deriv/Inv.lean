@@ -5,8 +5,9 @@ Authors: Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Derivatives of `x ↦ x⁻¹` and `f x / g x`
@@ -17,13 +18,12 @@ In this file we prove `(x⁻¹)' = -1 / x ^ 2`, `((f x)⁻¹)' = -f' x / (f x) ^
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Analysis/Calculus/Deriv/Basic`.
 
-## Keywords
+## Tags
 
 derivative
 -/
 
 public section
-
 
 universe u
 
@@ -113,22 +113,14 @@ theorem HasDerivAt.inv (hc : HasDerivAt c c' x) (hx : c x ≠ 0) :
   rw [← hasDerivWithinAt_univ] at *
   exact hc.inv hx
 
-theorem derivWithin_fun_inv' (hc : DifferentiableWithinAt 𝕜 c s x) (hx : c x ≠ 0) :
-    derivWithin (fun x => (c x)⁻¹) s x = -derivWithin c s x / c x ^ 2 := by
+@[to_fun derivWithin_fun_inv']
+theorem derivWithin_inv' (hc : DifferentiableWithinAt 𝕜 c s x) (hx : c x ≠ 0) :
+    derivWithin (c⁻¹) s x = -derivWithin c s x / c x ^ 2 := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.inv hx).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_inv' (hc : DifferentiableWithinAt 𝕜 c s x) (hx : c x ≠ 0) :
-    derivWithin (c⁻¹) s x = -derivWithin c s x / c x ^ 2 :=
-  derivWithin_fun_inv' hc hx
-
-@[simp]
-theorem deriv_fun_inv'' (hc : DifferentiableAt 𝕜 c x) (hx : c x ≠ 0) :
-    deriv (fun x => (c x)⁻¹) x = -deriv c x / c x ^ 2 :=
-  (hc.hasDerivAt.inv hx).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_inv'']
 theorem deriv_inv'' (hc : DifferentiableAt 𝕜 c x) (hx : c x ≠ 0) :
     deriv (c⁻¹) x = -deriv c x / c x ^ 2 :=
   (hc.hasDerivAt.inv hx).deriv
@@ -145,7 +137,7 @@ theorem HasDerivWithinAt.fun_div (hc : HasDerivWithinAt c c' s x) (hd : HasDeriv
     (hx : d x ≠ 0) :
     HasDerivWithinAt (fun y => c y / d y) ((c' * d x - c x * d') / d x ^ 2) s x := by
   convert hc.fun_mul ((hasDerivAt_inv hx).comp_hasDerivWithinAt x hd)
-  · simp only [div_eq_mul_inv, (· ∘ ·)]
+  · simp [div_eq_mul_inv, (· ∘ ·)]
   · simp [field]
     ring
 
@@ -157,7 +149,7 @@ theorem HasDerivWithinAt.div (hc : HasDerivWithinAt c c' s x) (hd : HasDerivWith
 theorem HasStrictDerivAt.fun_div (hc : HasStrictDerivAt c c' x) (hd : HasStrictDerivAt d d' x)
     (hx : d x ≠ 0) : HasStrictDerivAt (fun y => c y / d y) ((c' * d x - c x * d') / d x ^ 2) x := by
   convert hc.fun_mul ((hasStrictDerivAt_inv hx).comp x hd)
-  · simp only [div_eq_mul_inv, (· ∘ ·)]
+  · simp [div_eq_mul_inv, (· ∘ ·)]
   · simp [field]
     ring
 
@@ -198,25 +190,15 @@ theorem DifferentiableOn.div (hc : DifferentiableOn 𝕜 c s) (hd : Differentiab
 theorem Differentiable.div (hc : Differentiable 𝕜 c) (hd : Differentiable 𝕜 d) (hx : ∀ x, d x ≠ 0) :
     Differentiable 𝕜 (c / d) := fun x => (hc x).div (hd x) (hx x)
 
-theorem derivWithin_fun_div
-    (hc : DifferentiableWithinAt 𝕜 c s x) (hd : DifferentiableWithinAt 𝕜 d s x) (hx : d x ≠ 0) :
-    derivWithin (fun x => c x / d x) s x =
-      (derivWithin c s x * d x - c x * derivWithin d s x) / d x ^ 2 := by
+@[to_fun derivWithin_fun_div]
+theorem derivWithin_div (hc : DifferentiableWithinAt 𝕜 c s x) (hd : DifferentiableWithinAt 𝕜 d s x)
+    (hx : d x ≠ 0) :
+    derivWithin (c / d) s x = (derivWithin c s x * d x - c x * derivWithin d s x) / d x ^ 2 :=  by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.div hd.hasDerivWithinAt hx).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_div (hc : DifferentiableWithinAt 𝕜 c s x) (hd : DifferentiableWithinAt 𝕜 d s x)
-    (hx : d x ≠ 0) :
-    derivWithin (c / d) s x = (derivWithin c s x * d x - c x * derivWithin d s x) / d x ^ 2 :=
-  derivWithin_fun_div hc hd hx
-
-@[simp]
-theorem deriv_fun_div (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) (hx : d x ≠ 0) :
-    deriv (fun x => c x / d x) x = (deriv c x * d x - c x * deriv d x) / d x ^ 2 :=
-  (hc.hasDerivAt.div hd.hasDerivAt hx).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_div]
 theorem deriv_div (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) (hx : d x ≠ 0) :
     deriv (c / d) x = (deriv c x * d x - c x * deriv d x) / d x ^ 2 :=
   (hc.hasDerivAt.div hd.hasDerivAt hx).deriv

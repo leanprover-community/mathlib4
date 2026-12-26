@@ -5,11 +5,12 @@ Authors: Vasilii Nesterov
 -/
 module
 
+public import Mathlib.Data.Seq.Defs
+public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.MetricSpace.UniformConvergence
-public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Data.Seq.Defs
-public import Mathlib.Tactic.ENatToNat
+
+import Mathlib.Tactic.ENatToNat
 
 /-!
 # Non-primitive corecursion for sequences
@@ -22,11 +23,13 @@ def foo (x : X) := hd x :: foo (tlArg x)
 
 It is not enough, however, to define multiplication and `powser` operation for multiseries.
 
-This file implements a more general form of corecursion in the spirit of [blanchette2015].
-This is a bare minimum that needed for the tactic, it justifies a weaker class of
-corecursive definitions than [blanchette2015] does, and only works for `Seq`.
+This file implements a more general form of corecursion in the spirit of
+{cite "blanchette2015"}[Blanchette–Popescu–Traytel 2015].
+This is a bare minimum that needed for the tactic, it justifies a weaker class of corecursive
+definitions than {cite "blanchette2015"}[Blanchette–Popescu–Traytel 2015] does, and only works for
+`Seq`.
 
-A function `f : Seq α → Seq α` is called *friendly* if for all `n : ℕ` the `n`-prefix of its result
+A function `f : Seq α → Seq α` is called _friendly_ if for all `n : ℕ` the `n`-prefix of its result
 `f s` depends only on the `n`-prefix of its input `s`.
 
 In this file we develop a theory that justifies corecursive definitions of the form
@@ -48,17 +51,24 @@ where f is friendly.
 * `FriendlyOperation.eq_of_bisim`: a generalisation of `Seq.eq_of_bisim'` that allows using a
   friendly operation in the tail of the sequences.
 
-## Implementation details
+## Implementation notes
 
 To prove that the definition of the form
+
 ```
 def foo (x : X) := hd x :: f (foo (tlArg x))
 ```
+
 is correct we prove that there exists a function satisfying this equation. For that we employ a
 Banach fixed point theorem. We treat `Seq α` as a metric space here with the metric
 `d(s, t) := 2 ^ (-n)` where `n` is the minimal index where `s` and `t` differ.
 
 Then `f` is friendly iff it is `1`-Lipschitz.
+
+## References
+
+* {cite "blanchette2015"}[J. C. Blanchette, A. Popescu, D. Traytel,
+  _Foundational extensible corecursion: a proof assistant perspective_]
 -/
 
 @[expose] public section
@@ -83,7 +93,6 @@ noncomputable local instance : MetricSpace (Seq α) :=
 local instance : CompleteSpace (Stream' α) :=
   @PiNat.completeSpace _ (fun _ ↦ ⊥) (fun _ ↦ discreteTopology_bot _)
 
-set_option backward.isDefEq.respectTransparency false in
 local instance : CompleteSpace (Seq α) := by
   suffices IsClosed (X := Stream' (Option α)) {x | ∀ {n : ℕ}, x n = none → x (n + 1) = none} by
     exact this.completeSpace_coe
@@ -119,7 +128,6 @@ theorem dist_eq_two_inv_pow {s t : Seq α} (h : s ≠ t) : ∃ n, dist s t = 2�
   simp
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward false in
 @[simp]
 theorem dist_cons_cons (x : α) (s t : Seq α) : dist (cons x s) (cons x t) = 2⁻¹ * dist s t := by
   by_cases! h : s = t
@@ -130,13 +138,13 @@ theorem dist_cons_cons (x : α) (s t : Seq α) : dist (cons x s) (cons x t) = 2�
     PiNat.dist_eq_of_ne (Subtype.coe_ne_coe.mpr h')]
   simp only [show (1 / 2 : ℝ) = 2⁻¹ by simp, ← pow_succ']
   congr
-  simp only [val_cons, PiNat.firstDiff, ne_eq, Classical.dite_not, Subtype.coe_ne_coe.mpr h,
+  simp only [val_cons, PiNat.firstDiff_def, ne_eq, Classical.dite_not, Subtype.coe_ne_coe.mpr h,
     not_false_eq_true, ↓reduceDIte, val_eq_get]
   split_ifs with h_if
   · contrapose! h'
     apply_fun Subtype.val using Subtype.val_injective
     simpa
-  · convert! Nat.find_comp_succ _ _ _
+  · convert Nat.find_comp_succ _ _ _
     simp [Stream'.cons]
 
 theorem dist_eq_half_of_head {s t : Seq α} (h : s.head = t.head) :
@@ -146,8 +154,8 @@ theorem dist_eq_half_of_head {s t : Seq α} (h : s.head = t.head) :
 set_option backward.isDefEq.respectTransparency false in
 theorem dist_eq_one_of_head {s t : Seq α} (h : s.head ≠ t.head) : dist s t = 1 := by
   rw [Subtype.dist_eq, PiNat.dist_eq_of_ne]
-  · convert! pow_zero _
-    simp only [PiNat.firstDiff, ne_eq, Classical.dite_not, dite_eq_left_iff,
+  · convert pow_zero _
+    simp only [PiNat.firstDiff_def, ne_eq, Classical.dite_not, dite_eq_left_iff,
       Nat.find_eq_zero]
     intro h'
     simpa [Stream'.cons]
@@ -198,7 +206,7 @@ theorem FriendlyOperation.comp {op op' : Seq α → Seq α}
     (h : FriendlyOperation op) (h' : FriendlyOperation op') :
     FriendlyOperation (op ∘ op') := by
   rw [FriendlyOperation] at h h' ⊢
-  convert! h.comp h'
+  convert h.comp h'
   simp
 
 theorem FriendlyOperation.const {s : Seq α} : FriendlyOperation (fun _ ↦ s) := by
@@ -466,7 +474,7 @@ theorem FriendlyOperation.coind_comp_friend_left {op : Seq α → Seq α}
     ∃ opf op', op = opf ∘ op' ∧ FriendlyOperation opf ∧ motive op'
   apply FriendlyOperation.coind motive'
   · exact ⟨_root_.id, op, rfl, FriendlyOperation.id, h_base⟩
-  rintro _ ⟨opf, op, rfl, h_opf, h_op⟩
+  rintro - ⟨opf, op, rfl, h_opf, h_op⟩
   obtain ⟨T, hT⟩ := h_step _ h_op
   use fun hd? ↦
     match (T hd?) with
@@ -512,7 +520,7 @@ theorem FriendlyOperation.coind_comp_friend_right {op : Seq α → Seq α}
   apply FriendlyOperation.coind motive'
   · exact ⟨_root_.id, op, rfl, FriendlyOperation.id, h_base⟩
   clear h_base op
-  rintro _ ⟨opf, op, rfl, h_opf, h_op⟩
+  rintro - ⟨opf, op, rfl, h_opf, h_op⟩
   obtain ⟨T, hT⟩ := h_step _ h_op
   use fun hd? ↦
     match (h_opf.unfold hd?) with

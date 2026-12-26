@@ -9,7 +9,6 @@ public import Mathlib.Data.Set.NAry
 public import Mathlib.Order.Bounds.Basic
 
 /-!
-
 # Images of upper/lower bounds under monotone functions
 
 In this file we prove various results about the behaviour of bounds under monotone/antitone maps.
@@ -42,7 +41,7 @@ theorem mem_upperBounds_image_self (Hf : MonotoneOn f t) :
 @[to_dual]
 theorem image_upperBounds_subset_upperBounds_image (Hf : MonotoneOn f t) (Hst : s ⊆ t) :
     f '' (upperBounds s ∩ t) ⊆ upperBounds (f '' s) := by
-  rintro _ ⟨a, ha, rfl⟩
+  rintro - ⟨a, ha, rfl⟩
   exact Hf.mem_upperBounds_image Hst ha.1 ha.2
 
 /-- The image under a monotone function on a set `t` of a subset which has an upper bound in `t`
@@ -108,7 +107,7 @@ theorem mem_upperBounds_image (Ha : a ∈ upperBounds s) : f a ∈ upperBounds (
 @[to_dual]
 theorem image_upperBounds_subset_upperBounds_image :
     f '' upperBounds s ⊆ upperBounds (f '' s) := by
-  rintro _ ⟨a, ha, rfl⟩
+  rintro - ⟨a, ha, rfl⟩
   exact Hf.mem_upperBounds_image ha
 
 /-- The image under a monotone function of a set which is bounded above is bounded above. See also
@@ -158,18 +157,13 @@ section StrictMono
 
 variable [LinearOrder α] [Preorder β] {f : α → β} {a : α} {s : Set α}
 
+@[to_dual]
 lemma StrictMono.mem_upperBounds_image (hf : StrictMono f) :
     f a ∈ upperBounds (f '' s) ↔ a ∈ upperBounds s := by simp [upperBounds, hf.le_iff_le]
 
-lemma StrictMono.mem_lowerBounds_image (hf : StrictMono f) :
-    f a ∈ lowerBounds (f '' s) ↔ a ∈ lowerBounds s := by simp [lowerBounds, hf.le_iff_le]
-
+@[to_dual]
 lemma StrictMono.map_isLeast (hf : StrictMono f) : IsLeast (f '' s) (f a) ↔ IsLeast s a := by
   simp [IsLeast, hf.injective.eq_iff, hf.mem_lowerBounds_image]
-
-lemma StrictMono.map_isGreatest (hf : StrictMono f) :
-    IsGreatest (f '' s) (f a) ↔ IsGreatest s a := by
-  simp [IsGreatest, hf.injective.eq_iff, hf.mem_upperBounds_image]
 
 end StrictMono
 
@@ -177,19 +171,14 @@ section StrictAnti
 
 variable [LinearOrder α] [Preorder β] {f : α → β} {a : α} {s : Set α}
 
+@[to_dual]
 lemma StrictAnti.mem_upperBounds_image (hf : StrictAnti f) :
     f a ∈ upperBounds (f '' s) ↔ a ∈ lowerBounds s := by
   simp [upperBounds, lowerBounds, hf.le_iff_ge]
 
-lemma StrictAnti.mem_lowerBounds_image (hf : StrictAnti f) :
-    f a ∈ lowerBounds (f '' s) ↔ a ∈ upperBounds s := by
-  simp [upperBounds, lowerBounds, hf.le_iff_ge]
-
+@[to_dual]
 lemma StrictAnti.map_isLeast (hf : StrictAnti f) : IsLeast (f '' s) (f a) ↔ IsGreatest s a := by
   simp [IsLeast, IsGreatest, hf.injective.eq_iff, hf.mem_lowerBounds_image]
-
-lemma StrictAnti.map_isGreatest (hf : StrictAnti f) : IsGreatest (f '' s) (f a) ↔ IsLeast s a := by
-  simp [IsLeast, IsGreatest, hf.injective.eq_iff, hf.mem_upperBounds_image]
 
 end StrictAnti
 
@@ -322,7 +311,7 @@ end AntitoneMonotone
 end Image2
 
 section IsCofinalFor
-variable {α β : Type*} [Preorder α] [Preorder β] {s t : Set α} {f : α → β}
+variable {α β : Type*} [Preorder α] [Preorder β] {s t : Set α} {f : α → β} {g : β → α}
 
 @[to_dual]
 lemma IsCofinalFor.image_of_monotone (hst : IsCofinalFor s t) (hf : Monotone f) :
@@ -339,6 +328,35 @@ lemma IsCofinalFor.image_of_antitone (hst : IsCofinalFor s t) (hf : Antitone f) 
   rintro a ha
   obtain ⟨b, hb, hab⟩ := hst ha
   exact ⟨b, hb, hf hab⟩
+
+@[to_dual]
+theorem IsCofinal.image_of_monotone (hs : IsCofinal s) (hf : Monotone f)
+    (hf' : IsCofinal (.range f)) : IsCofinal (f '' s) :=
+  ((hs.isCofinalFor .univ).image_of_monotone hf).isCofinal_right (by simpa)
+
+@[to_dual]
+theorem IsCofinal.image_of_antitone (hs : IsCofinal s) (hf : Antitone f)
+    (hf' : IsCoinitial (.range f)) : IsCoinitial (f '' s) :=
+  ((hs.isCofinalFor .univ).image_of_antitone hf).isCoinitial_right (by simpa)
+
+@[deprecated (since := "2026-12-21")] alias IsCofinal.image := IsCofinal.image_of_monotone
+
+/-- A cofinal subset of a cofinal subset is cofinal. -/
+@[to_dual
+/-- A coinitial subset of a coinitial subset is coinitial. -/]
+theorem IsCofinal.trans {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
+    IsCofinal (Subtype.val '' t) :=
+  ht.image_of_monotone (Subtype.val_monotone _) (by simpa)
+
+@[to_dual]
+theorem GaloisConnection.isCofinal_range (h : GaloisConnection g f) :
+    IsCofinal (range f) :=
+  fun a ↦ ⟨_, mem_range_self _, GaloisConnection.le_u_l h a⟩
+
+@[to_dual]
+theorem GaloisConnection.map_isCofinal (h : GaloisConnection g f) (hs : IsCofinal s) :
+    IsCofinal (f '' s) :=
+  hs.image_of_monotone h.monotone_u h.isCofinal_range
 
 end IsCofinalFor
 
@@ -376,6 +394,7 @@ theorem isLUB_prod {s : Set (α × β)} {p : α × β} :
       ⟨H.1.2 <| monotone_fst.mem_upperBounds_image hq,
         H.2.2 <| monotone_snd.mem_upperBounds_image hq⟩
 
+@[to_dual]
 lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {g : α × β → γ}
     (hg : Monotone g) {d : Set (α × β)} (hd : DirectedOn (· ≤ ·) d) :
     upperBounds (g '' d) = upperBounds (g '' (Prod.fst '' d) ×ˢ (Prod.snd '' d)) := le_antisymm
@@ -383,7 +402,6 @@ lemma Monotone.upperBounds_image_of_directedOn_prod {γ : Type*} [Preorder γ] {
   (upperBounds_mono_set (image_mono subset_fst_image_prod_snd_image))
 
 end Prod
-
 
 section Pi
 

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.SurjectiveOnStalks
 
 /-!
@@ -15,7 +14,6 @@ public import Mathlib.RingTheory.SurjectiveOnStalks
 
 We define `Ideal.ResidueField I` to be the residue field of the local ring `Localization.Prime I`,
 and provide an `IsFractionRing (R ⧸ I) I.ResidueField` instance.
-
 -/
 
 @[expose] public section
@@ -59,14 +57,14 @@ set_option backward.isDefEq.respectTransparency false in
 /-- If `I = f⁻¹(J)`, then there is a canonical embedding `κ(I) ↪ κ(J)`. -/
 noncomputable
 def Ideal.ResidueField.mapₐ (I : Ideal A) [I.IsPrime] (J : Ideal B) [J.IsPrime]
-    (f : A →ₐ[R] B) (hf : I = J.comap f.toRingHom) : I.ResidueField →ₐ[R] J.ResidueField where
+    (f : A →ₐ[R] B) (hf : I = J.comap f) : I.ResidueField →ₐ[R] J.ResidueField where
   __ := Ideal.ResidueField.map I J f hf
   commutes' r := by
     simp [IsScalarTower.algebraMap_apply R A I.ResidueField,
       IsScalarTower.algebraMap_apply R B J.ResidueField]
 
 @[simp] lemma Ideal.ResidueField.mapₐ_apply (I : Ideal A) [I.IsPrime] (J : Ideal B) [J.IsPrime]
-    (f : A →ₐ[R] B) (hf : I = J.comap f.toRingHom) (x) :
+    (f : A →ₐ[R] B) (hf : I = J.comap f) (x) :
     Ideal.ResidueField.mapₐ I J f hf x = Ideal.ResidueField.map I J _ hf x := rfl
 
 variable {I} in
@@ -85,7 +83,7 @@ lemma Ideal.ker_algebraMap_residueField :
 attribute [-instance] IsLocalRing.ResidueField.field in
 noncomputable instance : Algebra (R ⧸ I) I.ResidueField :=
   (Ideal.Quotient.liftₐ I (Algebra.ofId _ _)
-    fun _ ↦ Ideal.algebraMap_residueField_eq_zero.mpr).toRingHom.toAlgebra
+    fun _ ↦ Ideal.algebraMap_residueField_eq_zero.mpr).toAlgebra
 
 instance (I : Ideal A) [I.IsPrime] : IsScalarTower R (A ⧸ I) I.ResidueField :=
   .of_algebraMap_eq' rfl
@@ -107,7 +105,7 @@ lemma Ideal.injective_algebraMap_quotient_residueField :
 
 instance : IsFractionRing (R ⧸ I) I.ResidueField where
   map_units y := isUnit_iff_ne_zero.mpr
-    (map_ne_zero_of_mem_nonZeroDivisors _ I.injective_algebraMap_quotient_residueField y.2)
+    (map_ne_zero_of_mem_nonZeroDivisors _ I.injective_algebraMap_quotient_residueField y.property)
   surj x := by
     obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective x
     obtain ⟨x, ⟨s, hs⟩, rfl⟩ := IsLocalization.exists_mk'_eq I.primeCompl x
@@ -168,25 +166,27 @@ section
 open Localization AtPrime
 
 variable (J : Ideal A) (K : Ideal B) [J.IsPrime] [K.IsPrime]
-  [J.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime J)] [IsLiesOverAlgebra I J]
-  [K.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime K)] [IsLiesOverAlgebra I K]
+  [J.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime J)]
+  [K.LiesOver I] [Algebra (Localization.AtPrime I) (Localization.AtPrime K)]
+  [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime J)]
+  [IsScalarTower R (Localization.AtPrime I) (Localization.AtPrime K)]
 
 instance : IsLocalHom (algebraMap (Localization.AtPrime I) (Localization.AtPrime J)) := by
-  rw [IsLiesOverAlgebra.algebraMap_eq]
+  rw [algebraMap_eq]
   exact isLocalHom_localRingHom _ _ _ (J.over_def I)
 
 /-- An isomorphism of rings induces an isomorphism of residue fields. -/
-noncomputable def Ideal.residueFieldRingEquiv (f : A ≃+* B) (h : J = K.comap f) :
+noncomputable def Ideal.residueFieldRingEquiv (f : A ≃+* B) (h : J = K.comap f.toRingHom) :
     J.ResidueField ≃+* K.ResidueField :=
   IsLocalRing.ResidueField.mapEquiv (localRingEquiv J K f h)
 
 /-- An isomorphism of rings induces an isomorphism of residue fields. -/
-noncomputable abbrev Ideal.residueFieldAlgEquiv (f : A ≃ₐ[R] B) (h : J = K.comap f) :
+noncomputable abbrev Ideal.residueFieldAlgEquiv (f : A ≃ₐ[R] B) (h : J = K.comap f.toRingHom) :
     J.ResidueField ≃ₐ[R] K.ResidueField :=
   IsLocalRing.ResidueField.mapAlgEquiv (localAlgEquiv J K f h)
 
 /-- An isomorphism of rings induces an isomorphism of residue fields. -/
-noncomputable abbrev Ideal.residueFieldAlgEquiv' (f : A ≃ₐ[R] B) (h : J = K.comap f) :
+noncomputable abbrev Ideal.residueFieldAlgEquiv' (f : A ≃ₐ[R] B) (h : J = K.comap f.toRingHom) :
     J.ResidueField ≃ₐ[I.ResidueField] K.ResidueField :=
   IsLocalRing.ResidueField.mapAlgEquiv' (localAlgEquiv' I J K f h)
 
@@ -198,10 +198,10 @@ instance (p : Ideal R) [p.IsPrime] : Algebra.EssFiniteType R p.ResidueField :=
 instance [Algebra.EssFiniteType R A]
     (p : Ideal R) [p.IsPrime] (q : Ideal A) [q.IsPrime] [q.LiesOver p]
     [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-    [Localization.AtPrime.IsLiesOverAlgebra p q] :
+    [IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)] :
     Algebra.EssFiniteType p.ResidueField q.ResidueField := by
   have : Algebra.EssFiniteType R q.ResidueField := .comp _ A _
-  refine .of_comp R _ _
+  exact .of_comp R _ _
 
 /-- If `f` sends `I` to `0` and `Iᶜ` to units, then `f` lifts to `κ(I)`. -/
 noncomputable def Ideal.ResidueField.lift
@@ -220,19 +220,20 @@ set_option backward.isDefEq.respectTransparency false in
 
 /-- If `f` sends `I` to `0` and `Iᶜ` to units, then `f` lifts to `κ(I)`. -/
 noncomputable
-def Ideal.ResidueField.liftₐ (I : Ideal A) [I.IsPrime] (f : A →ₐ[R] B) (hf₁ : I ≤ RingHom.ker f)
-    (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f) : I.ResidueField →ₐ[R] B where
-  __ := Ideal.ResidueField.lift I f.toRingHom hf₁ hf₂
+def Ideal.ResidueField.liftₐ (I : Ideal A) [I.IsPrime] (f : A →ₐ[R] B) (hf₁ : I ≤ f.ker)
+    (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f.toRingHom) : I.ResidueField →ₐ[R] B where
+  __ := Ideal.ResidueField.lift I f hf₁ hf₂
   commutes' r := by simp [IsScalarTower.algebraMap_apply R A I.ResidueField]
 
 @[simp]
 lemma Ideal.ResidueField.liftₐ_algebraMap (I : Ideal A) [I.IsPrime] (f : A →ₐ[R] B)
-    (hf₁ : I ≤ RingHom.ker f) (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f) (r : A) :
+    (hf₁ : I ≤ f.ker) (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f.toRingHom)
+    (r : A) :
     liftₐ I f hf₁ hf₂ (algebraMap _ _ r) = f r :=
   lift_algebraMap _ _ _ hf₂ _
 
 @[simp] lemma Ideal.ResidueField.liftₐ_comp_toAlgHom (I : Ideal A) [I.IsPrime] (f : A →ₐ[R] B)
-    (hf₁ : I ≤ RingHom.ker f) (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f) :
+    (hf₁ : I ≤ f.ker) (hf₂ : I.primeCompl ≤ (IsUnit.submonoid B).comap f.toRingHom) :
     (liftₐ I f hf₁ hf₂).comp (IsScalarTower.toAlgHom _ A _) = f :=
   AlgHom.ext fun _ ↦ liftₐ_algebraMap _ _ _ hf₂ _
 
@@ -244,7 +245,7 @@ lemma Ideal.ResidueField.ringHom_ext {I : Ideal R} [I.IsPrime]
 @[ext high] -- higher than `AlgHom.ext`.
 lemma Ideal.ResidueField.algHom_ext {I : Ideal A} [I.IsPrime] {f g : I.ResidueField →ₐ[R] B}
     (H : f.comp (IsScalarTower.toAlgHom R A _) = g.comp (IsScalarTower.toAlgHom R A _)) : f = g :=
-  AlgHom.coe_ringHom_injective (ringHom_ext congr($H))
+  AlgHom.toRingHom_injective (ringHom_ext congr(AlgHom.toRingHom $H))
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp] lemma Ideal.ResidueField.mapₐ_id (I : Ideal A) [I.IsPrime] :

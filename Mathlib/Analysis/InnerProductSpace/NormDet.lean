@@ -5,7 +5,6 @@ Authors: Weiyi Wang
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.Geometry.Euclidean.Volume.Measure
@@ -16,16 +15,18 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 /-!
 # Norm determinant of a linear map
 
-Given a rectangular matrix $T$, it is common to talk about $\sqrt{det(T^{H}T)}$, where $T^{H}$ is
-the conjugate transpose of $T$, as a generalization to the determinant of a square matrix. It is the
-$m$-dimensional volume factor for linear maps $\mathbb{R}^m \to \mathbb{R}^n$. It is given various
+Given a rectangular matrix `T`, it is common to talk about $`\sqrt{det(T^{H}T)}`, where $`T^{H}` is
+the conjugate transpose of `T`, as a generalization to the determinant of a square matrix. It is the
+`m`-dimensional volume factor for linear maps $`\mathbb{R}^m \to \mathbb{R}^n`. It is given various
 names in the literature:
-* "Jacobian" (definition 3.4 of [lawrenceronald2025]), in the context of volume factor
-  for a non-linear map. However, we choose to reserve this name for the matrix consisting of
-  derivatives.
+
+* "Jacobian" (definition 3.4 of {cite "lawrenceronald2025"}[Evans–Gariepy 2025]), in the context
+  of volume factor for a non-linear map. However, we choose to reserve this name for the matrix
+  consisting of derivatives.
 * "Gram determinant", which is already used by `Matrix.gram`, and it is often referring to
-  $det(T^{H}T)$ without the square root.
-* "Nonnegative determinant" (definition 1 of [haruoyoshiohidetoki2006]).
+  $`det(T^{H}T)` without the square root.
+* "Nonnegative determinant" (definition 1 of
+  {cite "haruoyoshiohidetoki2006"}[Yanai–Takane–Ishii 2006]).
 
 Without a standardized name, we give a descriptive name `LinearMap.normDet` to reflect its
 definition and show that it is a generalization of `‖(f : LinearMap 𝕜 U U).det‖`
@@ -33,9 +34,11 @@ definition and show that it is a generalization of `‖(f : LinearMap 𝕜 U U).
 spaces instead of matrices, and allow the codomain to have infinite dimension.
 
 ## Main definition
+
 * `LinearMap.normDet` : the norm determinant of a linear map.
 
-## Main result
+## Main results
+
 * `ContinuousLinearMap.normDet_sq` and `LinearMap.normDet_sq`: The square of `f.normDet`
   equals to the determinant of `f.adjoint ∘ₗ f`.
 * `LinearMap.normDet_sq_eq_det_gram`: The square of `LinearMap.normDet` equals to the determinant of
@@ -45,6 +48,13 @@ spaces instead of matrices, and allow the codomain to have infinite dimension.
 * `LinearMap.hausdorffMeasure_image`: `LinearMap.normDet` is the volume factor for Hausdorff
   measure.
 
+## References
+
+* {cite "lawrenceronald2025"}[L. C. Evans, R. F. Gariepy,
+  _Measure theory and fine properties of functions_]
+* {cite "haruoyoshiohidetoki2006"}[H. Yanai, Y. Takane, H. Ishii,
+  _Nonnegative determinant of a rectangular matrix: Its definition and applications to multivariate
+  analysis_]
 -/
 
 public section
@@ -157,8 +167,8 @@ theorem normDet_ne_zero_tfae (f : U →ₗ[𝕜] V) :
 private noncomputable def orthonormalBasis_range {ι : Type*} [Fintype ι] {f : U →ₗ[𝕜] V}
     (hf : f.ker = ⊥) (b : OrthonormalBasis ι 𝕜 U) : OrthonormalBasis ι 𝕜 f.range :=
   let h : Nonempty (OrthonormalBasis (Fin (finrank 𝕜 U)) 𝕜 f.range) :=
-    (f.normDet_ne_zero_tfae.out 1 3).mp hf
-  h.some.reindex (Fintype.equivFinOfCardEq <| (Module.finrank_eq_card_basis b.toBasis).symm).symm
+    (f.normDet_ne_zero_tfae.out 2 4).mp hf
+  h.some.reindex (Fintype.equivFinOfCardEq (Module.finrank_eq_card_basis b.toBasis).symm).symm
 
 theorem normDet_eq_zero_tfae (f : U →ₗ[𝕜] V) :
     List.TFAE [f.normDet = 0,
@@ -171,7 +181,7 @@ theorem normDet_eq_zero_tfae (f : U →ₗ[𝕜] V) :
   tfae_have 1 ↔ 3 := f.normDet_eq_zero_iff_rank_range_ne
   tfae_have 3 ↔ 4 := by simpa using finrank_range_le f
   tfae_have 3 ↔ 5 := by
-    have h := (f.normDet_ne_zero_tfae.out 2 3).not
+    have h := (f.normDet_ne_zero_tfae.out 3 4).not
     simpa using h
   tfae_have 2 ↔ 6 := ker_eq_bot.not
   tfae_finish
@@ -212,7 +222,7 @@ theorem normDet_eq_norm_det (f : U →ₗ[𝕜] U) : f.normDet = ‖f.det‖ := 
 -/
 @[simp]
 theorem _root_.LinearIsometry.normDet_eq_one (f : U →ₗᵢ[𝕜] V) : f.toLinearMap.normDet = 1 := by
-  obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 4 3).mp f.injective
+  obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 5 4).mp f.injective
   rw [normDet_eq_norm_det_toMatrix_rangeRestrict _ (stdOrthonormalBasis 𝕜 U) b]
   apply CStarRing.norm_of_mem_unitary
   exact Matrix.det_of_mem_unitary <| (f.equivRange).toMatrix_mem_unitaryGroup _ _
@@ -245,7 +255,7 @@ theorem normDet_smul (f : U →ₗ[𝕜] V) (c : 𝕜) :
   · nontriviality U
     simp [hc, zero_pow finrank_pos.ne.symm]
   by_cases h : f.ker = ⊥
-  · obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 1 3).mp h
+  · obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp h
     let bu : OrthonormalBasis (Fin (finrank 𝕜 U)) 𝕜 U := stdOrthonormalBasis 𝕜 U
     let bv' : OrthonormalBasis (Fin (finrank 𝕜 U)) 𝕜 (c • f).range := bv.map
       (LinearIsometryEquiv.ofEq _ _ (LinearMap.range_smul _ _ hc).symm)
@@ -266,13 +276,12 @@ theorem normDet_neg (f : U →ₗ[𝕜] V) : (-f).normDet = f.normDet := by
 The square of `f.normDet` equals the determinant of `f.adjoint ∘L f`.
 -/
 theorem _root_.ContinuousLinearMap.normDet_sq [CompleteSpace V] (f : U →L[𝕜] V) :
-    haveI : CompleteSpace U := FiniteDimensional.complete 𝕜 U
+    haveI : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
     ↑(f.normDet ^ 2) = (f.adjoint ∘L f).det := by
-  have : CompleteSpace U := FiniteDimensional.complete 𝕜 U
-  have : CompleteSpace f.range := FiniteDimensional.complete 𝕜 f.range
+  have : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
   let bu := stdOrthonormalBasis 𝕜 U
   by_cases h : f.ker = ⊥
-  · obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 1 3).mp h
+  · obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp h
     have hf : f = f.range.subtypeₗᵢ.toContinuousLinearMap ∘L f.rangeRestrict := rfl
     conv_rhs => rw [hf]
     rw [ContinuousLinearMap.adjoint_comp, ← ContinuousLinearMap.comp_assoc,
@@ -283,7 +292,7 @@ theorem _root_.ContinuousLinearMap.normDet_sq [CompleteSpace V] (f : U →L[𝕜
       toMatrix_adjoint, f.toLinearMap.normDet_eq_norm_det_toMatrix_rangeRestrict bu b]
     simp [RCLike.conj_mul]
   · trans 0
-    · simp [show f.normDet = 0 from (f.normDet_eq_zero_tfae.out 1 0).mp h]
+    · simp [show f.normDet = 0 from (f.normDet_eq_zero_tfae.out 2 1).mp h]
     symm
     rw [det_eq_zero_iff_ker_ne_bot, ContinuousLinearMap.ker_adjoint_comp_self]
     exact h
@@ -294,7 +303,7 @@ dimensional.
 -/
 theorem normDet_sq [FiniteDimensional 𝕜 V] (f : U →ₗ[𝕜] V) :
     ↑(f.normDet ^ 2) = (f.adjoint ∘ₗ f).det := by
-  have : CompleteSpace V := FiniteDimensional.complete 𝕜 V
+  have : CompleteSpace V := FiniteDimensional.completeSpace 𝕜 V
   exact f.toContinuousLinearMap.normDet_sq
 
 /--
@@ -315,8 +324,8 @@ theorem normDet_sq_eq_det_gram {ι : Type*} [Fintype ι] [DecidableEq ι] (f : U
     ext i j
     simp [LinearMap.toMatrix_apply]
   · trans 0
-    · simp [show f.normDet = 0 from (f.normDet_eq_zero_tfae.out 1 0).mp h]
-    have hrank := (f.normDet_eq_zero_tfae.out 1 3).mp h
+    · simp [show f.normDet = 0 from (f.normDet_eq_zero_tfae.out 2 1).mp h]
+    have hrank := (f.normDet_eq_zero_tfae.out 2 4).mp h
     symm
     contrapose! hrank with h0
     rw [finrank_eq_card_basis b.toBasis]
@@ -326,9 +335,9 @@ theorem normDet_comp (f : U →ₗ[𝕜] V) (g : V →ₗ[𝕜] W) :
     (g ∘ₗ f).normDet = (g.domRestrict f.range).normDet * f.normDet := by
   by_cases hf : f.ker = ⊥
   · let bu : OrthonormalBasis (Fin (finrank 𝕜 U)) 𝕜 U := stdOrthonormalBasis 𝕜 U
-    obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 1 3).mp hf
+    obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp hf
     by_cases hgf : (g ∘ₗ f).ker = ⊥
-    · obtain ⟨bw⟩ := ((g ∘ₗ f).normDet_ne_zero_tfae.out 1 3).mp hgf
+    · obtain ⟨bw⟩ := ((g ∘ₗ f).normDet_ne_zero_tfae.out 2 4).mp hgf
       let bw' : OrthonormalBasis (Fin (finrank 𝕜 U)) 𝕜 (g.domRestrict f.range).range :=
         bw.map (LinearIsometryEquiv.ofEq _ _ (by simp [LinearMap.range_comp]))
       rw [(g ∘ₗ f).normDet_eq_norm_det_toMatrix_rangeRestrict bu bw,
@@ -354,7 +363,7 @@ theorem normDet_comp_of_finrank_eq [FiniteDimensional 𝕜 V] (f : U →ₗ[𝕜
     congrm ?_ * _
     suffices (g.domRestrict f.range).normDet * (id : V →ₗ[𝕜] V).normDet = g.normDet by simpa
     have : f.range = id.range := by simp [htop]
-    convert! (normDet_comp LinearMap.id g).symm
+    convert (normDet_comp LinearMap.id g).symm
   · have hker : f.ker ≠ ⊥ := by
       simpa [ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank h] using htop
     have hker' : (g ∘ₗ f).ker ≠ ⊥ := by
@@ -398,8 +407,8 @@ theorem hausdorffMeasure_image [MeasurableSpace U] [BorelSpace U] [MeasurableSpa
     (f : U →ₗ[ℝ] V) (s : Set U) :
     μH[finrank ℝ U] (f '' s) = ENNReal.ofReal f.normDet * μH[finrank ℝ U] s := by
   by_cases h : f.ker = ⊥
-  · have hrank : finrank ℝ ↥f.range = finrank ℝ U := (f.normDet_ne_zero_tfae.out 1 2).mp h
-    obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 1 3).mp h
+  · have hrank : finrank ℝ ↥f.range = finrank ℝ U := (f.normDet_ne_zero_tfae.out 2 3).mp h
+    obtain ⟨bv⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp h
     let g : U ≃ₗᵢ[ℝ] f.range := (stdOrthonormalBasis ℝ U).equiv bv (Equiv.refl _)
     suffices μH[finrank ℝ U] ((f.range.subtypeₗᵢ.comp g.toLinearIsometry) ''
         ((g.symm.toLinearIsometry.toLinearMap ∘ₗ f.rangeRestrict) '' s)) =
@@ -410,10 +419,10 @@ theorem hausdorffMeasure_image [MeasurableSpace U] [BorelSpace U] [MeasurableSpa
       normDet_comp_of_finrank_eq _ _ hrank.symm, g.symm.toLinearIsometry.normDet_eq_one]
     simp
   · suffices μH[finrank ℝ U] (f.range.subtypeₗᵢ '' (f.rangeRestrict '' s)) = 0 by
-      simpa [(f.normDet_eq_zero_tfae.out 1 0).mp h, Set.image_image]
+      simpa [(f.normDet_eq_zero_tfae.out 2 1).mp h, Set.image_image]
     rw [(LinearIsometry.isometry _).hausdorffMeasure_image (by simp)]
-    have h : (finrank ℝ f.range : ℝ) < finrank ℝ U := by
-      exact_mod_cast (f.normDet_eq_zero_tfae.out 1 3).mp h
+    have h : (finrank ℝ f.range : ℝ) < finrank ℝ U :=
+      mod_cast (f.normDet_eq_zero_tfae.out 2 4).mp h
     simp [Real.hausdorffMeasure_of_finrank_lt h]
 
 /--
@@ -423,7 +432,7 @@ Using Euclidean Hausdorff measure with the domain dimension, the volume of the i
 theorem euclideanHausdorffMeasure_image [MeasurableSpace U] [BorelSpace U] [MeasurableSpace V]
     [BorelSpace V] (f : U →ₗ[ℝ] V) (s : Set U) :
     μHE[finrank ℝ U] (f '' s) = ENNReal.ofReal f.normDet * μHE[finrank ℝ U] s := by
-  simp_rw [euclideanHausdorffMeasure_def, Measure.smul_apply, nnreal_smul_coe_apply,
+  simp_rw [euclideanHausdorffMeasure_def, smul_apply, nnreal_smul_coe_apply,
     hausdorffMeasure_image]
   exact mul_left_comm _ _ _
 
@@ -439,3 +448,32 @@ theorem euclideanHausdorffMeasure_image_eq_normDet_mul_volume [MeasurableSpace U
 end Real
 
 end LinearMap
+
+namespace AffineMap
+
+open MeasureTheory Measure
+
+variable {U V P Q : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor U P] [MetricSpace Q] [NormedAddTorsor V Q]
+  [MeasurableSpace P] [BorelSpace P] [MeasurableSpace Q] [BorelSpace Q]
+
+theorem hausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μH[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μH[finrank ℝ U] s := by
+  borelize U V
+  have : f = AffineIsometryEquiv.vaddConst ℝ (f (Classical.arbitrary P)) ∘ f.linear ∘
+      (AffineIsometryEquiv.vaddConst ℝ (Classical.arbitrary P)).symm := by
+    ext x
+    simp
+  rw [this, Set.image_comp, Set.image_comp,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp),
+    LinearMap.hausdorffMeasure_image,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp)]
+
+theorem euclideanHausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μHE[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μHE[finrank ℝ U] s := by
+  simp_rw [euclideanHausdorffMeasure_def, smul_apply, nnreal_smul_coe_apply,
+    hausdorffMeasure_image]
+  exact mul_left_comm _ _ _
+
+end AffineMap

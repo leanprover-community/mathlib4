@@ -5,7 +5,6 @@ Authors: Oliver Nash, Deepro Choudhury, Scott Carnahan
 -/
 module
 
-public import Mathlib.LinearAlgebra.RootSystem.Defs
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 
 /-!
@@ -15,17 +14,16 @@ This file contains basic results for root systems and root data.
 
 ## Main definitions / results:
 
-* `RootPairing.ext`: In characteristic zero if there is no torsion, the correspondence between
+* `RootPairing.ext`: In characteristic zero over an integral domain, the correspondence between
   roots and coroots is unique.
-* `RootSystem.ext`: In characteristic zero if there is no torsion, a root system is determined
+* `RootSystem.ext`: In characteristic zero over an integral domain, a root system is determined
   entirely by its roots.
-* `RootPairing.mk'`: In characteristic zero if there is no torsion, to check that two finite
+* `RootPairing.mk'`: In characteristic zero over an integral domain, to check that two finite
   families of roots and coroots form a root pairing, it is sufficient to check that they are
   stable under reflections.
-* `RootSystem.mk'`: In characteristic zero if there is no torsion, to check that a finite family of
+* `RootSystem.mk'`: In characteristic zero over an integral domain, to check that a finite family of
   roots form a root system, we do not need to check that the coroots are stable under reflections
   since this follows from the corresponding property for the roots.
-
 -/
 
 @[expose] public section
@@ -70,45 +68,59 @@ set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 /-- The bijection on the indexing set induced by reflection. -/
 @[simps]
-protected def equiv_of_mapsTo :
+protected def equivOfMapsTo :
     ι ≃ ι where
   toFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   invFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   left_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
   right_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
 
+@[deprecated (since := "2026-12-21")]
+protected alias equiv_of_mapsTo := RootPairing.equivOfMapsTo
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_apply := equivOfMapsTo_apply
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_symm_apply := equivOfMapsTo_symm_apply
+
 end reflectionPerm
 
 variable (P : RootPairing ι R M N) [Finite ι]
 
-/-- Even though the roots may not span, coroots are distinguished by their pairing with the
+/--
+Even though the roots may not span, coroots are distinguished by their pairing with the
 roots. The proof depends crucially on the fact that there are finitely-many roots.
 
-Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of SGA 3 XXI. -/
-lemma injOn_dualMap_subtype_span_root_coroot [IsAddTorsionFree M] :
+Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of SGA 3 XXI.
+-/
+lemma injOn_dualMap_subtype_span_root_coroot [HasUniqueDiv M] :
     InjOn ((span R (range P.root)).subtype.dualMap ∘ₗ P.toLinearMap.flip) (range P.coroot) := by
   have := injOn_dualMap_subtype_span_range_range (finite_range P.root)
     (c := P.toLinearMap.flip ∘ P.coroot) P.root_coroot_two P.mapsTo_reflection_root
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩ hij
   exact P.flip.toPerfPair.injective <| this (mem_range_self i) (mem_range_self j) hij
 
-/-- In characteristic zero if there is no torsion, the correspondence between roots and coroots is
+/--
+In characteristic zero over an integral domain, the correspondence between roots and coroots is
 unique.
 
-Formally, the point is that the hypothesis `hc` depends only on the range of the coroot mappings. -/
+Formally, the point is that the hypothesis `hc` depends only on the range of the coroot mappings.
+-/
 @[ext]
-protected lemma ext [CharZero R] [IsDomain R] [IsTorsionFree R M]
+protected lemma ext [CharZero R] [IsDomain R]
     {P₁ P₂ : RootPairing ι R M N}
     (he : P₁.toLinearMap = P₂.toLinearMap)
     (hr : P₁.root = P₂.root)
     (hc : range P₁.coroot = range P₂.coroot) :
     P₁ = P₂ := by
+  have : IsReflexive R M := .of_isPerfPair P₁.toLinearMap
   have hp (hc' : P₁.coroot = P₂.coroot) : P₁.reflectionPerm = P₂.reflectionPerm := by
     ext i j
     refine P₁.root.injective ?_
     conv_rhs => rw [hr]
     simp only [root_reflectionPerm, reflection_apply, coroot']
-    simp only [hr, he, hc']
+    simp [hr, he, hc']
   suffices P₁.coroot = P₂.coroot by
     obtain ⟨p₁⟩ := P₁; obtain ⟨p₂⟩ := P₂
     #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
@@ -116,7 +128,7 @@ protected lemma ext [CharZero R] [IsDomain R] [IsTorsionFree R M]
     It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
     canonicalizer; a minimization would help. The original proof was: `grind` -/
     simp_all
-  have : IsAddTorsionFree M := .of_isTorsionFree R M
+  have : HasUniqueDiv M := .of_isTorsionFree R M
   ext i
   apply P₁.injOn_dualMap_subtype_span_root_coroot (mem_range_self i) (hc ▸ mem_range_self i)
   simp only [LinearMap.coe_comp, comp_apply]
@@ -127,7 +139,7 @@ protected lemma ext [CharZero R] [IsDomain R] [IsTorsionFree R M]
   · exact hr ▸ he ▸ P₂.coroot_root_two i
   · exact hr ▸ he ▸ P₂.mapsTo_reflection_root i
 
-private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R] [IsTorsionFree R M]
+private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R]
     (p : M →ₗ[R] N →ₗ[R] R) [p.IsPerfPair]
     (root : ι ↪ M)
     (coroot : ι ↪ N)
@@ -136,6 +148,7 @@ private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R] [IsTo
     (hc : ∀ i, MapsTo (preReflection (coroot i) (p (root i))) (range coroot) (range coroot))
     {i j k : ι} (hk : root k = preReflection (root i) (p.flip (coroot i)) (root j)) :
     coroot k = preReflection (coroot i) (p (root i)) (coroot j) := by
+  have : IsReflexive R M := .of_isPerfPair p
   set α := root i
   set β := root j
   set α' := coroot i
@@ -157,7 +170,7 @@ private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R] [IsTo
     rw [mul_comm (p (root i) (coroot j))]
     abel
   suffices p.flip (coroot k) = p.flip (coroot l) from p.flip.toPerfPair.injective this
-  have : IsAddTorsionFree M := .of_isTorsionFree R M
+  have : HasUniqueDiv M := .of_isTorsionFree R M
   have := injOn_dualMap_subtype_span_range_range (finite_range root)
     (c := p.flip ∘ coroot) hp hr
   apply this (mem_range_self k) (mem_range_self l)
@@ -167,9 +180,9 @@ private lemma coroot_eq_coreflection_of_root_eq' [CharZero R] [IsDomain R] [IsTo
   exact (hr i).comp <| (hr j).comp (hr i)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- In characteristic zero if there is no torsion, to check that two finite families of roots and
+/-- In characteristic zero over an integral domain, to check that two finite families of roots and
 coroots form a root pairing, it is sufficient to check that they are stable under reflections. -/
-def mk' [CharZero R] [IsDomain R] [IsTorsionFree R M]
+def mk' [CharZero R] [IsDomain R]
     (p : M →ₗ[R] N →ₗ[R] R) [p.IsPerfPair]
     (root : ι ↪ M)
     (coroot : ι ↪ N)
@@ -181,22 +194,24 @@ def mk' [CharZero R] [IsDomain R] [IsTorsionFree R M]
   root := root
   coroot := coroot
   root_coroot_two := hp
-  reflectionPerm i := RootPairing.equiv_of_mapsTo p root coroot i hr hp
+  reflectionPerm i := RootPairing.equivOfMapsTo p root coroot i hr hp
   reflectionPerm_root i j := by
     simp [(exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec, preReflection_apply]
   reflectionPerm_coroot i j := by
+    have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
 
 variable [P.IsRootSystem]
 
-/-- In characteristic zero if there is no torsion, a finite root system is determined entirely by
+/-- In characteristic zero over an integral domain, a finite root system is determined entirely by
 its roots. -/
-protected lemma IsRootSystem.ext [CharZero R] [IsDomain R] [IsTorsionFree R M]
+protected lemma IsRootSystem.ext [CharZero R] [IsDomain R]
     {P₁ P₂ : RootPairing ι R M N} [P₁.IsRootSystem] [P₂.IsRootSystem]
     (he : P₁.toLinearMap = P₂.toLinearMap)
     (hr : P₁.root = P₂.root) :
     P₁ = P₂ := by
+  have : IsReflexive R M := .of_isPerfPair P₁.toLinearMap
   suffices ∀ (P₁ P₂ : RootPairing ι R M N) [P₁.IsRootSystem] [P₂.IsRootSystem],
       P₁.toLinearMap = P₂.toLinearMap → P₁.root = P₂.root → range P₁.coroot ⊆ range P₂.coroot by
     have h₁ := this P₁ P₂ he hr
@@ -215,7 +230,7 @@ protected lemma IsRootSystem.ext [CharZero R] [IsDomain R] [IsTorsionFree R M]
   · exact P₁.mapsTo_reflection_root i
 
 private lemma coroot_eq_coreflection_of_root_eq_of_span_eq_top [CharZero R] [IsDomain R]
-    [IsTorsionFree R M] (p : M →ₗ[R] N →ₗ[R] R) [p.IsPerfPair]
+    (p : M →ₗ[R] N →ₗ[R] R) [p.IsPerfPair]
     (root : ι ↪ M)
     (coroot : ι ↪ N)
     (hp : ∀ i, p (root i) (coroot i) = 2)
@@ -223,6 +238,7 @@ private lemma coroot_eq_coreflection_of_root_eq_of_span_eq_top [CharZero R] [IsD
     (hsp : span R (range root) = ⊤)
     {i j k : ι} (hk : root k = preReflection (root i) (p.flip (coroot i)) (root j)) :
     coroot k = preReflection (coroot i) (p (root i)) (coroot j) := by
+  have : IsReflexive R M := .of_isPerfPair p
   set α := root i
   set β := root j
   set α' := coroot i
@@ -261,9 +277,9 @@ def mk'' :
     RootPairing ι k M N :=
   .mk' p root coroot hp hs <| by
     rintro i - ⟨j, rfl⟩
-    use RootPairing.equiv_of_mapsTo p root coroot i hs hp j
+    use RootPairing.equivOfMapsTo p root coroot i hs hp j
     refine (coroot_eq_coreflection_of_root_eq_of_span_eq_top p root coroot hp hs hsp ?_)
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
 
 variable {p root coroot hp hs hsp} in
 lemma isRootSystem_mk'' (h_int : ∀ i j, ∃ z : ℤ, z = p (root i) (coroot j)) :

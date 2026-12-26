@@ -6,7 +6,6 @@ Authors: Yury Kudryashov, Frédéric Dupuis
 module
 
 public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Convex cones
@@ -32,11 +31,15 @@ a variant of the hyperplane separation theorem.
 
 While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex cone.
 
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+
 ## References
 
-* https://en.wikipedia.org/wiki/Convex_cone
-* [Stephen P. Boyd and Lieven Vandenberghe, *Convex Optimization*][boydVandenberghe2004]
-* [Emo Welzl and Bernd Gärtner, *Cone Programming*][welzl_garter]
+* {url}`https://en.wikipedia.org/wiki/Convex_cone`
+* {cite "boydVandenberghe2004"}[S. P. Boyd, L. Vandenberghe, _Convex Optimization_]
+* {cite "welzl_garter"}[E. Welzl, B. Gärtner, _Cone Programming_]
 -/
 
 @[expose] public section
@@ -54,11 +57,17 @@ section Definitions
 variable [Semiring R] [PartialOrder R]
 
 variable (R M) in
-/-- A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
-and `x, y ∈ s`. -/
+/--
+A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
+and `x, y ∈ s`.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+-/
 @[wikidata Q2256541]
 structure ConvexCone [AddCommMonoid M] [SMul R M] where
-  /-- The **carrier set** underlying this cone: the set of points contained in it -/
+  /-- The *carrier set* underlying this cone: the set of points contained in it -/
   carrier : Set M
   smul_mem' : ∀ ⦃c : R⦄, 0 < c → ∀ ⦃x : M⦄, x ∈ carrier → c • x ∈ carrier
   add_mem' : ∀ ⦃x⦄ (_ : x ∈ carrier) ⦃y⦄ (_ : y ∈ carrier), x + y ∈ carrier
@@ -79,7 +88,7 @@ instance : SetLike (ConvexCone R M) M where
   coe := carrier
   coe_injective C₁ C₂ h := by cases C₁; congr!
 
-instance : PartialOrder (ConvexCone R M) := .ofSetLike (ConvexCone R M) M
+instance : PartialOrder (ConvexCone R M) := .ofSetLike (ConvexCone R M)
 
 @[simp, norm_cast] lemma coe_mk (s : Set M) (h₁ h₂) : ↑(mk (R := R) s h₁ h₂) = s := rfl
 
@@ -90,7 +99,7 @@ instance : PartialOrder (ConvexCone R M) := .ofSetLike (ConvexCone R M) M
 theorem ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
 
 variable (C) in
-@[aesop 90% (rule_sets := [SetLike])]
+@[aesop 90% (rule_sets := [SetLike]), membership .]
 protected lemma smul_mem (hc : 0 < c) (hx : x ∈ C) : c • x ∈ C := C.smul_mem' hc hx
 
 variable (C) in
@@ -265,7 +274,6 @@ end LinearOrderedField
 
 /-! ### Convex cones with extra properties -/
 
-
 section OrderedSemiring
 
 variable [Semiring R] [PartialOrder R]
@@ -308,7 +316,7 @@ theorem Salient.anti (h : C₂ ≤ C₁) : C₁.Salient → C₂.Salient :=
 
 /-- A flat cone is always pointed (contains `0`). -/
 theorem Flat.pointed (hC : C.Flat) : C.Pointed := by
-  obtain ⟨x, hx, _, hxneg⟩ := hC
+  obtain ⟨x, hx, -, hxneg⟩ := hC
   rw [Pointed, ← add_neg_cancel x]
   exact add_mem hx hxneg
 
@@ -411,56 +419,6 @@ section Generating
 
 variable [AddCommMonoid M] [Module R M]
 
-/-- A convex cone `C` is generating if its linear span is the entire `R`-module `M`.
-
-`IsGenerating` is equivalent to `IsReproducing` modulo some conditions.
-See `IsReproducing.isGenerating` and `IsGenerating.isReproducing` for details. -/
-@[simp, deprecated "write out the definition" (since := "2026-03-30")]
-def IsGenerating (C : ConvexCone R M) : Prop :=
-  Submodule.span R (C : Set M) = ⊤
-
-/-- A sufficient criteria for a convex cone `C` to be generating is that top is less than or equal
-to the linear span of `C`. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem IsGenerating.of_top_le_span {C : ConvexCone R M} (h : ⊤ ≤ Submodule.span R (C : Set M)) :
-    C.IsGenerating :=
-  eq_top_iff.mpr h
-
-/-- The linear span of a generating convex cone equals top. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-lemma IsGenerating.span_eq_top {C : ConvexCone R M} (hC : C.IsGenerating) :
-    Submodule.span R (C : Set M) = ⊤ :=
-  hC
-
-/-- Top is less than or equal to the linear span of a generating convex cone. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-lemma IsGenerating.top_le_span {C : ConvexCone R M} (hC : C.IsGenerating) :
-    ⊤ ≤ Submodule.span R (C : Set M) :=
-  hC.span_eq_top.ge
-
-/-- The whole `R`-module `M` (viewed as the top convex cone) is generating. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem isGenerating_top : (⊤ : ConvexCone R M).IsGenerating := by
-  simp
-
-/-- The empty convex cone is generating iff the module is a subsingleton. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem isGenerating_bot_iff : (⊥ : ConvexCone R M).IsGenerating ↔ Subsingleton M := by
-  simpa only [IsGenerating, coe_bot, Submodule.span_empty, ← Submodule.subsingleton_iff R] using
-    subsingleton_iff_bot_eq_top
-
-/-- In a subsingleton module, the empty convex cone is generating. -/
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem isGenerating_bot [Subsingleton M] : (⊥ : ConvexCone R M).IsGenerating :=
-  isGenerating_bot_iff.mpr inferInstance
-
-/-- A convex cone containing a generating cone is also a generating cone. -/
-@[gcongr, deprecated "no replacement" (since := "2026-03-30")]
-theorem IsGenerating.mono {C₁ C₂ : ConvexCone R M} (h : C₁ ≤ C₂) (hgen : C₁.IsGenerating) :
-    C₂.IsGenerating := by
-  rw [IsGenerating, ← top_le_iff] at hgen ⊢
-  exact hgen.trans (Submodule.span_mono h)
-
 theorem IsReproducing.span_eq_top {R : Type*} {M : Type*} [Ring R] [PartialOrder R]
     [AddCommGroup M] [Module R M] {C : ConvexCone R M} (h : C.IsReproducing) :
     Submodule.span R (C : Set M) = ⊤ := by
@@ -470,8 +428,6 @@ theorem IsReproducing.span_eq_top {R : Type*} {M : Type*} [Ring R] [PartialOrder
   obtain ⟨y, hy, z, hz, rfl⟩ := Set.mem_sub.mp (h x)
   exact sub_mem (Submodule.subset_span hy) (Submodule.subset_span hz)
 
-@[deprecated (since := "2026-03-30")] alias IsReproducing.isGenerating := IsReproducing.span_eq_top
-
 theorem IsReproducing.of_span_eq_top {R : Type*} {M : Type*} [Ring R] [LinearOrder R]
     [AddLeftStrictMono R] [AddCommGroup M] [Nontrivial M] [Module R M] {C : ConvexCone R M}
     (h : Submodule.span R (C : Set M) = ⊤) :
@@ -479,18 +435,18 @@ theorem IsReproducing.of_span_eq_top {R : Type*} {M : Type*} [Ring R] [LinearOrd
   rw [IsReproducing, Set.eq_univ_iff_forall]
   intro x
   -- A generating cone in a nontrivial module must be nonempty
-  have hne : (C : Set M).Nonempty := Set.nonempty_iff_ne_empty.2 fun h' => by simp [h'] at h
+  have hne : (C : Set M).Nonempty := Set.ne_empty_iff_nonempty.1 fun h' => by simp [h'] at h
   -- Build the submodule S = C - C and show span C ⊆ S
   let S : Submodule R M := {
     carrier := (C : Set M) - (C : Set M)
     add_mem' := by
-      rintro _ _ ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
+      rintro - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
       exact ⟨y₁ + y₂, C.add_mem hy₁ hy₂, z₁ + z₂, C.add_mem hz₁ hz₂, add_sub_add_comm ..⟩
     zero_mem' := by
       obtain ⟨c, hc⟩ := hne
       exact ⟨c, hc, c, hc, sub_self c⟩
     smul_mem' := by
-      rintro r _ ⟨y, hy, z, hz, rfl⟩
+      rintro r - ⟨y, hy, z, hz, rfl⟩
       simp only [Set.mem_sub, SetLike.mem_coe]
       rcases lt_trichotomy r 0 with hr | rfl | hr
       · -- r < 0: use (-r) • z - (-r) • y = r • (y - z)
@@ -507,16 +463,10 @@ theorem IsReproducing.of_span_eq_top {R : Type*} {M : Type*} [Ring R] [LinearOrd
     let ⟨c, hc⟩ := hne; ⟨x + c, C.add_mem hx hc, c, hc, add_sub_cancel_right x c⟩
   exact (h ▸ Submodule.span_le.mpr hCS) trivial
 
-@[deprecated (since := "2026-03-30")]
-alias IsGenerating.isReproducing := IsReproducing.of_span_eq_top
-
 theorem span_eq_top_iff_isReproducing {R : Type*} {M : Type*} [Ring R] [LinearOrder R]
     [AddLeftStrictMono R] [AddCommGroup M] [Nontrivial M] [Module R M] {C : ConvexCone R M} :
     Submodule.span R (C : Set M) = ⊤ ↔ C.IsReproducing :=
   ⟨.of_span_eq_top, IsReproducing.span_eq_top⟩
-
-@[deprecated (since := "2026-03-30")]
-alias isGenerating_iff_isReproducing := IsReproducing.span_eq_top
 
 end Generating
 
@@ -553,7 +503,7 @@ lemma disjoint_hull_left_of_convex (hs : Convex 𝕜 s) : Disjoint (hull 𝕜 s)
   mp := by rw [← disjoint_coe]; exact .mono_left subset_hull
   mpr := by
     simp_rw [← disjoint_coe, disjoint_left, SetLike.mem_coe, mem_hull_of_convex hs]
-    rintro hsC _ ⟨r, hr, y, hy, rfl⟩
+    rintro hsC - ⟨r, hr, y, hy, rfl⟩
     exact (C.smul_mem_iff hr).not.mpr (hsC hy)
 
 lemma disjoint_hull_right_of_convex (hs : Convex 𝕜 s) : Disjoint C (hull 𝕜 s) ↔ Disjoint ↑C s := by
@@ -565,7 +515,6 @@ end ConvexCone
 namespace Submodule
 
 /-! ### Submodules are cones -/
-
 
 section OrderedSemiring
 
@@ -604,138 +553,95 @@ end OrderedSemiring
 
 end Submodule
 
-/-! ### Positive cone of an ordered module -/
+/-! ### Nonnegative and positive cones of an ordered module -/
 
 namespace ConvexCone
 
-section PositiveCone
+section Nonneg
 variable [Semiring R] [PartialOrder R] [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
   [Module R M] [PosSMulMono R M] {x : M}
 
 variable (R M) in
-/-- The positive cone is the convex cone formed by the set of nonnegative elements in an ordered
-module. -/
-def positive : ConvexCone R M where
+/-- The convex cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with `PointedCone.nonneg` and other
+cone types. -/
+def nonneg : ConvexCone R M where
   carrier := Set.Ici 0
   smul_mem' _ hc _ (hx : _ ≤ _) := smul_nonneg hc.le hx
   add_mem' _ (hx : _ ≤ _) _ (hy : _ ≤ _) := add_nonneg hx hy
 
-@[simp] lemma mem_positive : x ∈ positive R M ↔ 0 ≤ x := .rfl
+@[simp] lemma mem_nonneg : x ∈ nonneg R M ↔ 0 ≤ x := .rfl
 
 variable (R M) in
 @[simp]
-theorem coe_positive : ↑(positive R M) = Set.Ici (0 : M) :=
+theorem coe_nonneg : ↑(nonneg R M) = Set.Ici (0 : M) :=
   rfl
 
-/-- The positive cone of an ordered module is always salient. -/
-lemma salient_positive {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
-    [Module R G] [PosSMulMono R G] : Salient (positive R G) :=
+/-- The nonnegative cone of an ordered module is always salient. -/
+lemma salient_nonneg {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
+    [Module R G] [PosSMulMono R G] : Salient (nonneg R G) :=
   fun x hx_nonneg hx_ne_zero hx_nonpos ↦ lt_irrefl (0 : G) <| by
     simpa using add_pos_of_nonneg_of_pos hx_nonpos <| hx_nonneg.lt_of_ne' hx_ne_zero
 
-/-- The positive cone of an ordered module is always pointed. -/
-theorem pointed_positive : Pointed (positive R M) :=
+/-- The nonnegative cone of an ordered module is always pointed. -/
+theorem pointed_nonneg : Pointed (nonneg R M) :=
   le_refl 0
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias pointed_positive := pointed_nonneg
 
-section StrictlyPositiveCone
+end Nonneg
+
+section Positive
 variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrderedAddMonoid M]
   [Module R M] [PosSMulStrictMono R M] {x : M}
 
 variable (R M) in
-/-- The cone of strictly positive elements.
-
-Note that this naming diverges from the mathlib convention of `pos` and `nonneg` due to "positive
-cone" (`ConvexCone.positive`) being established terminology for the non-negative elements. -/
-def strictlyPositive : ConvexCone R M where
+/--
+The cone of strictly positive elements. This is also known as _strictly positive cone_ in the
+literature.
+-/
+def positive : ConvexCone R M where
   carrier := Set.Ioi 0
   smul_mem' _ hc _ (hx : _ < _) := smul_pos hc hx
   add_mem' _ hx _ hy := add_pos hx hy
 
+@[deprecated (since := "2026-12-08")]
+alias strictlyPositive := positive
+
 @[simp]
-lemma mem_strictlyPositive : x ∈ strictlyPositive R M ↔ 0 < x := .rfl
+lemma mem_positive : x ∈ positive R M ↔ 0 < x := .rfl
+
+@[deprecated (since := "2026-12-08")]
+alias mem_strictlyPositive := mem_positive
 
 variable (R M) in
 @[simp]
-theorem coe_strictlyPositive : ↑(strictlyPositive R M) = Set.Ioi (0 : M) :=
+theorem coe_positive : ↑(positive R M) = Set.Ioi (0 : M) :=
   rfl
 
-lemma strictlyPositive_le_positive : strictlyPositive R M ≤ positive R M := fun _ => le_of_lt
+@[deprecated (since := "2026-12-08")]
+alias coe_strictlyPositive := coe_positive
 
-/-- The strictly positive cone of an ordered module is always salient. -/
-theorem salient_strictlyPositive : Salient (strictlyPositive R M) :=
-  salient_positive.anti strictlyPositive_le_positive
+lemma positive_le_nonneg : positive R M ≤ nonneg R M := fun _ => le_of_lt
 
-/-- The strictly positive cone of an ordered module is always blunt. -/
-theorem blunt_strictlyPositive : Blunt (strictlyPositive R M) :=
+@[deprecated (since := "2026-12-08")]
+alias strictlyPositive_le_positive := positive_le_nonneg
+
+/-- The positive cone of an ordered module is always salient. -/
+theorem salient_positive : Salient (positive R M) :=
+  salient_nonneg.anti positive_le_nonneg
+
+@[deprecated (since := "2026-12-08")]
+alias salient_strictlyPositive := salient_positive
+
+/-- The positive cone of an ordered module is always blunt. -/
+theorem blunt_positive : Blunt (positive R M) :=
   lt_irrefl 0
 
-end StrictlyPositiveCone
+@[deprecated (since := "2026-12-08")]
+alias blunt_strictlyPositive := blunt_positive
+
+end Positive
 
 end ConvexCone
-
-/-! ### Cone over a convex set -/
-
-
-section ConeFromConvex
-
-variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup M] [Module 𝕜 M]
-
-namespace Convex
-
-/-- The set of vectors proportional to those in a convex set forms a convex cone. -/
-@[deprecated "Use `ConvexCone.hull` and `ConvexCone.coe_hull_of_convex`" (since := "2026-03-30")]
-def toCone (s : Set M) (hs : Convex 𝕜 s) : ConvexCone 𝕜 M := by
-  apply ConvexCone.mk (⋃ (c : 𝕜) (_ : 0 < c), c • s) <;> simp only [mem_iUnion, mem_smul_set]
-  · rintro c c_pos _ ⟨c', c'_pos, x, hx, rfl⟩
-    exact ⟨c * c', mul_pos c_pos c'_pos, x, hx, (smul_smul _ _ _).symm⟩
-  · rintro _ ⟨cx, cx_pos, x, hx, rfl⟩ _ ⟨cy, cy_pos, y, hy, rfl⟩
-    have : 0 < cx + cy := add_pos cx_pos cy_pos
-    refine ⟨_, this, _, convex_iff_div.1 hs hx hy cx_pos.le cy_pos.le this, ?_⟩
-    simp only [smul_add, smul_smul, mul_div_assoc', mul_div_cancel_left₀ _ this.ne']
-
-variable {s : Set M} (hs : Convex 𝕜 s) {x : M}
-
-@[deprecated ConvexCone.mem_hull_of_convex (since := "2026-03-30")]
-theorem mem_toCone : x ∈ hs.toCone s ↔ ∃ c : 𝕜, 0 < c ∧ ∃ y ∈ s, c • y = x := by
-  simp only [toCone, ConvexCone.mem_mk, mem_iUnion, mem_smul_set, eq_comm, exists_prop]
-
-@[deprecated ConvexCone.mem_hull_of_convex (since := "2026-03-30")]
-theorem mem_toCone' : x ∈ hs.toCone s ↔ ∃ c : 𝕜, 0 < c ∧ c • x ∈ s := by
-  refine hs.mem_toCone.trans ⟨?_, ?_⟩
-  · rintro ⟨c, hc, y, hy, rfl⟩
-    exact ⟨c⁻¹, inv_pos.2 hc, by rwa [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]⟩
-  · rintro ⟨c, hc, hcx⟩
-    exact ⟨c⁻¹, inv_pos.2 hc, _, hcx, by rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]⟩
-
-@[deprecated ConvexCone.subset_hull (since := "2026-03-30")]
-theorem subset_toCone : s ⊆ hs.toCone s := fun x hx =>
-  hs.mem_toCone'.2 ⟨1, zero_lt_one, by rwa [one_smul]⟩
-
-/-- `hs.toCone s` is the least cone that includes `s`. -/
-@[deprecated "`ConvexCone.gi.gc.isLeast_l`" (since := "2026-03-30")]
-theorem toCone_isLeast : IsLeast { t : ConvexCone 𝕜 M | s ⊆ t } (hs.toCone s) := by
-  refine ⟨hs.subset_toCone, fun t ht x hx => ?_⟩
-  rcases hs.mem_toCone.1 hx with ⟨c, hc, y, hy, rfl⟩
-  exact t.smul_mem hc (ht hy)
-
-@[deprecated "`ConvexCone.gi.gc.isLUB_u.sSup_eq`" (since := "2026-03-30")]
-theorem toCone_eq_sInf : hs.toCone s = sInf { t : ConvexCone 𝕜 M | s ⊆ t } :=
-  hs.toCone_isLeast.isGLB.sInf_eq.symm
-
-end Convex
-
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem convexHull_toCone_isLeast (s : Set M) :
-    IsLeast { t : ConvexCone 𝕜 M | s ⊆ t } ((convex_convexHull 𝕜 s).toCone _) := by
-  convert! (convex_convexHull 𝕜 s).toCone_isLeast using 1
-  ext t
-  exact ⟨fun h => convexHull_min h t.convex, (subset_convexHull 𝕜 s).trans⟩
-
-@[deprecated "no replacement" (since := "2026-03-30")]
-theorem convexHull_toCone_eq_sInf (s : Set M) :
-    (convex_convexHull 𝕜 s).toCone _ = sInf { t : ConvexCone 𝕜 M | s ⊆ t } :=
-  Eq.symm <| IsGLB.sInf_eq <| IsLeast.isGLB <| convexHull_toCone_isLeast s
-
-end ConeFromConvex

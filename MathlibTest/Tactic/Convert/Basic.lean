@@ -4,6 +4,9 @@ import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Set.Image
 import Mathlib.Algebra.Notation.Pi.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 set_option autoImplicit true
 

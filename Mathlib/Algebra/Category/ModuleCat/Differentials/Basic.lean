@@ -17,7 +17,6 @@ and `M : ModuleCat B`, we define the type `M.Derivation f` of
 derivations with values in `M` relative to `f`.
 We also construct the module of differentials
 `CommRingCat.KaehlerDifferential f : ModuleCat B` and the corresponding derivation.
-
 -/
 
 @[expose] public section
@@ -96,7 +95,7 @@ variable (f) in
 /-- The module of differentials of a morphism `f : A ⟶ B` in the category `CommRingCat`. -/
 noncomputable def KaehlerDifferential : ModuleCat.{u} B :=
   letI := f.hom.toAlgebra
-  ModuleCat.of B (_root_.KaehlerDifferential A B)
+  ↧(_root_.KaehlerDifferential A B)
 
 namespace KaehlerDifferential
 
@@ -121,7 +120,7 @@ lemma ext {M : ModuleCat B} {α β : KaehlerDifferential f ⟶ M}
   rw [← sub_eq_zero]
   have : ⊤ ≤ LinearMap.ker (α - β).hom := by
     rw [← KaehlerDifferential.span_range_derivation, Submodule.span_le]
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     rw [SetLike.mem_coe, LinearMap.mem_ker, ModuleCat.hom_sub, LinearMap.sub_apply, sub_eq_zero]
     apply h
   rw [top_le_iff, LinearMap.ker_eq_top] at this
@@ -164,7 +163,6 @@ namespace ModuleCat.Derivation
 variable {A B : CommRingCat.{u}} {f : A ⟶ B}
   {M : ModuleCat.{u} B} (D : M.Derivation f)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given `f : A ⟶ B` a morphism in the category `CommRingCat`, `M : ModuleCat B`,
 and `D : M.Derivation f`, this is the induced
 morphism `CommRingCat.KaehlerDifferential f ⟶ M`. -/
@@ -173,7 +171,6 @@ noncomputable def desc : CommRingCat.KaehlerDifferential f ⟶ M :=
   letI := Module.compHom M f.hom
   ofHom D.liftKaehlerDifferential
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma desc_d (b : B) : D.desc (CommRingCat.KaehlerDifferential.d b) = D.d b := by
   let := f.hom.toAlgebra

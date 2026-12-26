@@ -6,7 +6,6 @@ Authors: Kexing Ying, Rémy Degenne
 module
 
 public import Mathlib.Probability.Process.Filtration
-public import Mathlib.Topology.Instances.Discrete
 
 /-!
 # Adapted and progressively measurable processes
@@ -23,8 +22,10 @@ basic facts about them.
   to a filtration `f` if at each point in time `i`, `u` restricted to `Set.Iic i × Ω` is strongly
   measurable with respect to the product `MeasurableSpace` structure where the σ-algebra used for
   `Ω` is `f i`.
+
 We also provide the following variants, which use `MeasureTheory.StronglyMeasurable` instead
 of `Measurable`:
+
 * `MeasureTheory.StronglyAdapted`
 * `MeasureTheory.IsStronglyProgressive`
 
@@ -36,12 +37,11 @@ of `Measurable`:
 ## Tags
 
 adapted, progressively measurable
-
 -/
 
 @[expose] public section
 
-open Filter Order TopologicalSpace
+open Filter TopologicalSpace
 
 open scoped MeasureTheory NNReal ENNReal Topology
 
@@ -53,10 +53,12 @@ section Adapted
 
 variable {β : ι → Type*} [∀ i, MeasurableSpace (β i)] {u v : (i : ι) → Ω → β i}
 
-/-- A sequence of functions `u` is adapted to a filtration `f` if for all `i`,
+/--
+A sequence of functions `u` is adapted to a filtration `f` if for all `i`,
 `u i` is `f i`-measurable.
 
-The definition known as `Adapted` before 2026-01-13 is now `StronglyAdapted`. -/
+The definition known as `Adapted` before 2026-01-13 is now `StronglyAdapted`.
+-/
 def Adapted (f : Filtration ι m) (u : (i : ι) → Ω → β i) : Prop :=
   ∀ i : ι, Measurable[f i] (u i)
 
@@ -126,7 +128,7 @@ protected theorem smul [∀ i, SMul ℝ (β i)] [∀ i, ContinuousConstSMul ℝ 
     StronglyAdapted f (c • u) := fun i => (hu i).const_smul c
 
 /-- The norm of a strongly adapted process is strongly adapted. -/
-protected lemma norm {β : ι → Type*} {u : (i : ι) → Ω → β i} [∀ i, SeminormedAddCommGroup (β i)]
+protected lemma norm {E : ι → Type*} {u : (i : ι) → Ω → E i} [∀ i, SeminormedAddCommGroup (E i)]
     (hu : StronglyAdapted f u) :
     StronglyAdapted f (fun t ω ↦ ‖u t ω‖) := fun t ↦ (hu t).norm
 
@@ -156,7 +158,7 @@ theorem stronglyAdapted_const' (f : Filtration ι m) (x : (i : ι) → β i) :
     StronglyAdapted f fun i _ ↦ x i :=
   fun _ ↦ stronglyMeasurable_const
 
-theorem stronglyAdapted_const {β : Type*} [TopologicalSpace β] (f : Filtration ι m) (x : β) :
+theorem stronglyAdapted_const {X : Type*} [TopologicalSpace X] (f : Filtration ι m) (x : X) :
     StronglyAdapted f fun _ _ ↦ x :=
   stronglyAdapted_const' _ _
 
@@ -301,23 +303,11 @@ protected theorem finsetProd' {γ} [CommMonoid β] [ContinuousMul β] {U : γ �
   Finset.prod_induction U (IsStronglyProgressive f) (fun _ _ => .mul)
     (isStronglyProgressive_const _ 1) h
 
-@[deprecated (since := "2026-04-08")]
-protected alias finset_sum' := MeasureTheory.IsStronglyProgressive.finsetSum'
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-protected alias finset_prod' := MeasureTheory.IsStronglyProgressive.finsetProd'
-
 @[to_additive]
 protected theorem finsetProd {γ} [CommMonoid β] [ContinuousMul β] {U : γ → ι → Ω → β}
     {s : Finset γ} (h : ∀ c ∈ s, IsStronglyProgressive f (U c)) :
     IsStronglyProgressive f fun i a => ∏ c ∈ s, U c i a := by
-  convert! IsStronglyProgressive.finsetProd' h using 1; ext (i a); simp only [Finset.prod_apply]
-
-@[deprecated (since := "2026-04-08")]
-protected alias finset_sum := MeasureTheory.IsStronglyProgressive.finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-protected alias finset_prod := MeasureTheory.IsStronglyProgressive.finsetProd
+  convert IsStronglyProgressive.finsetProd' h using 1; ext (i a); simp
 
 @[to_additive]
 protected theorem inv [Group β] [ContinuousInv β] (hu : IsStronglyProgressive f u) :
@@ -329,7 +319,7 @@ protected theorem div' [Group β] [ContinuousDiv β] (hu : IsStronglyProgressive
   (hu i).div' (hv i)
 
 /-- The norm of a strongly progressive process is strongly progressive. -/
-protected lemma norm {β : Type*} {u : ι → Ω → β} [SeminormedAddCommGroup β]
+protected lemma norm {E : Type*} {u : ι → Ω → E} [SeminormedAddCommGroup E]
     (hu : IsStronglyProgressive f u) :
     IsStronglyProgressive f fun t ω ↦ ‖u t ω‖ := fun t ↦ (hu t).norm
 
@@ -377,58 +367,5 @@ theorem StronglyAdapted.isStronglyProgressive_of_discrete [TopologicalSpace ι] 
     [SecondCountableTopology ι] [MeasurableSpace ι] [OpensMeasurableSpace ι]
     [PseudoMetrizableSpace β] (h : StronglyAdapted f u) : IsStronglyProgressive f u :=
   h.isStronglyProgressive_of_continuous fun _ => continuous_of_discreteTopology
-
-@[deprecated (since := "2026-04-24")] alias ProgMeasurable := IsStronglyProgressive
-
-@[deprecated (since := "2026-04-24")] alias progMeasurable_const := isStronglyProgressive_const
-
-@[deprecated (since := "2026-04-24")]
-alias ProgMeasurable.stronglyAdapted := IsStronglyProgressive.stronglyAdapted
-
-@[deprecated (since := "2026-04-24")] alias ProgMeasurable.comp := IsStronglyProgressive.comp
-
-@[deprecated (since := "2026-04-24")] alias ProgMeasurable.add := IsStronglyProgressive.add
-
-@[to_additive existing, deprecated (since := "2026-04-24")]
-alias ProgMeasurable.mul := IsStronglyProgressive.mul
-
-@[deprecated (since := "2026-04-24")]
-alias ProgMeasurable.finset_sum' := IsStronglyProgressive.finsetSum'
-
-@[to_additive existing, deprecated (since := "2026-04-24")]
-alias ProgMeasurable.finset_prod' := IsStronglyProgressive.finsetProd'
-
-@[deprecated (since := "2026-04-24")]
-alias ProgMeasurable.finset_sum := IsStronglyProgressive.finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-24")]
-alias ProgMeasurable.finset_prod := IsStronglyProgressive.finsetProd
-
-@[deprecated (since := "2026-04-24")]
-alias ProgMeasurable.neg := IsStronglyProgressive.neg
-
-@[to_additive existing, deprecated (since := "2026-04-24")]
-alias ProgMeasurable.inv := IsStronglyProgressive.inv
-
-@[deprecated (since := "2026-04-24")] alias ProgMeasurable.sub := IsStronglyProgressive.sub
-
-@[to_additive existing ProgMeasurable.sub, deprecated (since := "2026-04-24")]
-alias ProgMeasurable.div' := IsStronglyProgressive.div'
-
-@[deprecated (since := "2026-04-24")] alias ProgMeasurable.norm := IsStronglyProgressive.norm
-
-@[deprecated (since := "2026-04-24")]
-alias progMeasurable_of_tendsto := isStronglyProgressive_of_tendsto
-
-@[deprecated (since := "2026-04-24")]
-alias progMeasurable_of_tendsto' := isStronglyProgressive_of_tendsto'
-
-@[deprecated (since := "2026-04-24")]
-alias StronglyAdapted.progMeasurable_of_continuous :=
-  StronglyAdapted.isStronglyProgressive_of_continuous
-
-@[deprecated (since := "2026-04-24")]
-alias StronglyAdapted.progMeasurable_of_discrete :=
-  StronglyAdapted.isStronglyProgressive_of_discrete
 
 end MeasureTheory

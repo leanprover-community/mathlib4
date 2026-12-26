@@ -5,10 +5,10 @@ Authors: Anne Baanen
 -/
 module
 
+public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.ZMod
-public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # `ZMod n` and quotient groups / rings
@@ -17,7 +17,7 @@ This file relates `ZMod n` to the quotient ring `ℤ ⧸ Ideal.span {(n : ℤ)}`
 
 ## Main definitions
 
-- `ZMod.quotient_span_nat_equiv_zmod` and `ZMod.quotientSpanEquivZMod `:
+* `ZMod.quotient_span_nat_equiv_zmod` and `ZMod.quotientSpanEquivZMod `:
   `ZMod n` is the ring quotient of `ℤ` by `n ℤ : Ideal.span {n}`
   (where `n : ℕ` and `n : ℤ` respectively)
 
@@ -28,9 +28,9 @@ zmod, quotient ring, ideal quotient
 
 @[expose] public section
 
-open QuotientAddGroup Set ZMod
+open Set ZMod
 
-variable (n : ℕ) {A R : Type*} [AddGroup A] [Ring R]
+variable (n : ℕ) {R : Type*} [Ring R]
 
 namespace Int
 
@@ -46,22 +46,22 @@ def quotientSpanEquivZMod (a : ℤ) : ℤ ⧸ Ideal.span ({a} : Set ℤ) ≃+* Z
 
 @[simp]
 theorem quotientSpanNatEquivZMod_comp_Quotient_mk (n : ℕ) :
-    (Int.quotientSpanNatEquivZMod n : _ →+* _).comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
+    (Int.quotientSpanNatEquivZMod n).toRingHom.comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
       Int.castRingHom (ZMod n) := rfl
 
 @[simp]
 theorem quotientSpanNatEquivZMod_comp_castRingHom (n : ℕ) :
-    ((Int.quotientSpanNatEquivZMod n).symm : _ →+* _).comp (Int.castRingHom (ZMod n)) =
+    (Int.quotientSpanNatEquivZMod n).symm.toRingHom.comp (Int.castRingHom (ZMod n)) =
       Ideal.Quotient.mk (Ideal.span {(n : ℤ)}) := by ext; simp
 
 @[simp]
 theorem quotientSpanEquivZMod_comp_Quotient_mk (n : ℤ) :
-    (Int.quotientSpanEquivZMod n : _ →+* _).comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
+    (Int.quotientSpanEquivZMod n).toRingHom.comp (Ideal.Quotient.mk (Ideal.span {(n : ℤ)})) =
       Int.castRingHom (ZMod n.natAbs) := rfl
 
 @[simp]
 theorem quotientSpanEquivZMod_comp_castRingHom (n : ℤ) :
-    ((Int.quotientSpanEquivZMod n).symm : _ →+* _).comp (Int.castRingHom (ZMod n.natAbs)) =
+    (Int.quotientSpanEquivZMod n).symm.toRingHom.comp (Int.castRingHom (ZMod n.natAbs)) =
       Ideal.Quotient.mk (Ideal.span {(n : ℤ)}) := by ext; simp
 
 instance {n : ℤ} [NeZero n] : Finite (ℤ ⧸ Ideal.span {n}) :=
@@ -89,8 +89,8 @@ open Finset Function in
 theorem ZMod.prodEquivPi_apply {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (coprime : Pairwise (Nat.Coprime on a)) (b : ZMod (∏ i, a i)) (i : ι) :
     prodEquivPi a coprime b i = castHom (dvd_prod_of_mem a (mem_univ i)) _ b :=
-  RingHom.congr_fun (Subsingleton.elim ((Pi.evalRingHom (fun _ ↦ ZMod _) i).comp
-    (prodEquivPi a coprime).toRingHom) _) b
+  congr($(Subsingleton.elim ((Pi.evalRingHom (fun _ ↦ ZMod _) i).comp
+    (prodEquivPi a coprime).toRingHom) _) b)
 
 /-- The **Chinese remainder theorem**, version for `ZMod n`. -/
 def ZMod.equivPi (hn : n ≠ 0) :

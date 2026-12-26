@@ -5,9 +5,11 @@ Authors: Rémi Bottinelli
 -/
 module
 
-public import Mathlib.Data.Set.Function
-public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Constant speed
@@ -42,12 +44,11 @@ arc-length, parameterization
 
 @[expose] public section
 
-
 open scoped NNReal ENNReal
 
 open Set
 
-variable {α : Type*} [LinearOrder α] {E : Type*} [PseudoEMetricSpace E]
+variable {α : Type*} [LinearOrder α] {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E]
 variable (f : ℝ → E) (s : Set ℝ) (l : ℝ≥0)
 
 /-- `f` has constant speed `l` on `s` if the variation of `f` on `s ∩ Icc x y` is equal to
@@ -75,7 +76,7 @@ theorem hasConstantSpeedOnWith_iff_ordered :
   rcases le_total x y with (xy | yx)
   · exact h xs ys xy
   · rw [eVariationOn.subsingleton, ENNReal.ofReal_of_nonpos]
-    · exact mul_nonpos_of_nonneg_of_nonpos l.prop (sub_nonpos_of_le yx)
+    · exact mul_nonpos_of_nonneg_of_nonpos l.val_nonneg (sub_nonpos_of_le yx)
     · rintro z ⟨zs, xz, zy⟩ w ⟨ws, xw, wy⟩
       cases le_antisymm (zy.trans yx) xz
       cases le_antisymm (wy.trans yx) xw
@@ -89,9 +90,9 @@ theorem hasConstantSpeedOnWith_iff_variationOnFromTo_eq :
     rw [hasConstantSpeedOnWith_iff_ordered] at h
     rcases le_total x y with (xy | yx)
     · rw [variationOnFromTo.eq_of_le f s xy, h xs ys xy]
-      exact ENNReal.toReal_ofReal (mul_nonneg l.prop (sub_nonneg.mpr xy))
+      exact ENNReal.toReal_ofReal (mul_nonneg l.val_nonneg (sub_nonneg.mpr xy))
     · rw [variationOnFromTo.eq_of_ge f s yx, h ys xs yx]
-      have := ENNReal.toReal_ofReal (mul_nonneg l.prop (sub_nonneg.mpr yx))
+      have := ENNReal.toReal_ofReal (mul_nonneg l.val_nonneg (sub_nonneg.mpr yx))
       simp_all only [NNReal.val_eq_coe]; ring
   · rw [hasConstantSpeedOnWith_iff_ordered]
     rintro h x xs y ys xy
@@ -115,9 +116,9 @@ theorem HasConstantSpeedOnWith.union {t : Set ℝ} (hfs : HasConstantSpeedOnWith
         exacts [Or.inl ⟨ws, zw, hs.2 ws⟩, Or.inr ⟨wt, ht.2 wt, wy⟩]
       · rintro (⟨ws, zw, wx⟩ | ⟨wt, xw, wy⟩)
         exacts [⟨Or.inl ws, zw, wx.trans (ht.2 yt)⟩, ⟨Or.inr wt, (hs.2 zs).trans xw, wy⟩]
-    rw [this, @eVariationOn.union _ _ _ _ f _ _ x, hfs zs hs.1 (hs.2 zs), hft ht.1 yt (ht.2 yt)]
-    · have q := ENNReal.ofReal_add (mul_nonneg l.prop (sub_nonneg.mpr (hs.2 zs)))
-        (mul_nonneg l.prop (sub_nonneg.mpr (ht.2 yt)))
+    rw [this, eVariationOn.union (f := f) (x := x), hfs zs hs.1 (hs.2 zs), hft ht.1 yt (ht.2 yt)]
+    · have q := ENNReal.ofReal_add (mul_nonneg l.val_nonneg (sub_nonneg.mpr (hs.2 zs)))
+        (mul_nonneg l.val_nonneg (sub_nonneg.mpr (ht.2 yt)))
       simp only [NNReal.val_eq_coe] at q
       rw [← q]
       ring_nf
@@ -150,7 +151,7 @@ theorem HasConstantSpeedOnWith.Icc_Icc {x y z : ℝ} (hfs : HasConstantSpeedOnWi
       inf_of_le_right vz]
 
 theorem hasConstantSpeedOnWith_zero_iff :
-    HasConstantSpeedOnWith f s 0 ↔ ∀ᵉ (x ∈ s) (y ∈ s), edist (f x) (f y) = 0 := by
+    HasConstantSpeedOnWith f s 0 ↔ ∀ x ∈ s, ∀ y ∈ s, edist (f x) (f y) = 0 := by
   dsimp [HasConstantSpeedOnWith]
   simp only [zero_mul, ENNReal.ofReal_zero, ← eVariationOn.eq_zero_iff]
   constructor
@@ -162,7 +163,7 @@ theorem hasConstantSpeedOnWith_zero_iff :
     · exact hxy (h xs ys x ⟨xs, le_rfl, xy⟩ y ⟨ys, xy, le_rfl⟩)
     · rw [edist_comm] at hxy
       exact hxy (h ys xs y ⟨ys, le_rfl, yx⟩ x ⟨xs, yx, le_rfl⟩)
-  · rintro h x _ y _
+  · rintro h x - y -
     simpa [h] using eVariationOn.mono (s := s) f inter_subset_left
 
 theorem HasConstantSpeedOnWith.ratio {l' : ℝ≥0} (hl' : l' ≠ 0) {φ : ℝ → ℝ} (φm : MonotoneOn φ s)
@@ -206,10 +207,14 @@ theorem unique_unit_speed {φ : ℝ → ℝ} (φm : MonotoneOn φ s) (hfφ : Has
 /-- If both `f` and `f ∘ φ` have unit speed (on `Icc 0 t` and `Icc 0 s` respectively)
 and `φ` monotonically maps `Icc 0 s` onto `Icc 0 t`, then `φ` is the identity on `Icc 0 s`
 -/
-theorem unique_unit_speed_on_Icc_zero {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) {φ : ℝ → ℝ}
+theorem unique_unit_speed_on_Icc_zero {s t : ℝ} (hs : 0 ≤ s) {φ : ℝ → ℝ}
     (φm : MonotoneOn φ <| Icc 0 s) (φst : φ '' Icc 0 s = Icc 0 t)
     (hfφ : HasUnitSpeedOn (f ∘ φ) (Icc 0 s)) (hf : HasUnitSpeedOn f (Icc 0 t)) :
     EqOn φ id (Icc 0 s) := by
+  have ht : 0 ≤ t := by
+    obtain ⟨y, hy⟩ := (nonempty_Icc.2 hs).image φ
+    rw [φst] at hy
+    exact hy.1.trans hy.2
   rw [← φst] at hf
   convert unique_unit_speed φm hfφ hf ⟨le_rfl, hs⟩
   have : φ 0 = 0 := by
@@ -243,7 +248,7 @@ theorem has_unit_speed_naturalParameterization (f : α → E) {s : Set α}
     HasUnitSpeedOn (naturalParameterization f s a) (variationOnFromTo f s a '' s) := by
   dsimp only [HasUnitSpeedOn]
   rw [hasConstantSpeedOnWith_iff_ordered]
-  rintro _ ⟨b, bs, rfl⟩ _ ⟨c, cs, rfl⟩ h
+  rintro - ⟨b, bs, rfl⟩ - ⟨c, cs, rfl⟩ h
   rcases le_total c b with (cb | bc)
   · rw [NNReal.coe_one, one_mul, le_antisymm h (variationOnFromTo.monotoneOn hf as cs bs cb),
       sub_self, ENNReal.ofReal_zero, Icc_self, eVariationOn.subsingleton]
@@ -253,7 +258,7 @@ theorem has_unit_speed_naturalParameterization (f : α → E) {s : Set α}
     rw [←
       eVariationOn.comp_inter_Icc_eq_of_monotoneOn (naturalParameterization f s a) _
         (variationOnFromTo.monotoneOn hf as) bs cs]
-    rw [@eVariationOn.eq_of_edist_zero_on _ _ _ _ _ f]
+    rw [eVariationOn.eq_of_edist_zero_on (f' := f)]
     · rw [variationOnFromTo.eq_of_le _ _ bc, ENNReal.ofReal_toReal (hf b c bs cs)]
-    · rintro x ⟨xs, _, _⟩
+    · rintro x ⟨xs, -, -⟩
       exact edist_naturalParameterization_eq_zero hf as xs

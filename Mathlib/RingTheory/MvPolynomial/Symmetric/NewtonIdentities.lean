@@ -5,10 +5,6 @@ Authors: Michael Lee
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Algebra.MvPolynomial.Rename
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 
 /-!
@@ -32,13 +28,12 @@ terms).
 
 * `MvPolynomial.mul_esymm_eq_sum`: a recurrence relation for the `k`th elementary
   symmetric polynomial in terms of lower-degree elementary symmetric polynomials and power sums.
-
 * `MvPolynomial.psum_eq_mul_esymm_sub_sum`: a recurrence relation for the degree-`k` power sum
   in terms of lower-degree elementary symmetric polynomials and power sums.
 
 ## References
 
-See [zeilberger1984] for the combinatorial proof of Newton's identities.
+* {cite "zeilberger1984"}[D. Zeilberger, _A combinatorial proof of Newton's identities_]
 -/
 
 public section
@@ -265,7 +260,7 @@ theorem psum_eq_mul_esymm_sub_sum (k : ℕ) (h : 0 < k) :
     ext a
     rw [mem_filter, mem_antidiagonal, mem_singleton]
     refine ⟨?_, by rintro rfl; lia⟩
-    rintro ⟨ha, ⟨_, ha0⟩⟩
+    rintro ⟨ha, ⟨-, ha0⟩⟩
     rw [← ha, Nat.eq_zero_of_not_pos ha0, zero_add, ← Nat.eq_zero_of_not_pos ha0]
   rw [this, sum_singleton] at sub_both_sides
   simp only [_root_.pow_zero, esymm_zero, mul_one, one_mul, filter_filter] at sub_both_sides

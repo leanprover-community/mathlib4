@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.Group.Units.Defs
-public import Mathlib.Data.Setoid.Basic
-public import Mathlib.Tactic.FastInstance
+public import Mathlib.Order.Setoid.Basic
+
 import Mathlib.Order.GaloisConnection.Basic
 
 /-!
@@ -51,7 +51,6 @@ quotient monoid, isomorphism theorems
 -/
 
 @[expose] public section
-
 
 variable (M : Type*) {N : Type*} {P : Type*}
 
@@ -121,7 +120,7 @@ instance : Inhabited (Con M) :=
   toSetoid_injective.eq_iff
 
 /-- A coercion from a congruence relation to its underlying binary relation. -/
-@[to_additive
+@[to_additive (attr := macro_inline)
 /-- A coercion from an additive congruence relation to its underlying binary relation. -/]
 instance : FunLike (Con M) M (M → Prop) where
   coe c := c.r
@@ -202,9 +201,7 @@ def toQuotient : M → c.Quotient :=
 
 variable (c)
 
-/-- Coercion from a type with a multiplication to its quotient by a congruence relation.
-
-See Note [use has_coe_t]. -/
+/-- Coercion from a type with a multiplication to its quotient by a congruence relation. -/
 @[to_additive /-- Coercion from a type with an addition to its quotient by an additive congruence
 relation -/]
 instance (priority := 10) : CoeTC M c.Quotient :=
@@ -260,14 +257,14 @@ congruence relation. -/
 @[to_additive (attr := elab_as_elim) /-- The inductive principle used to prove propositions about
 the elements of a quotient by an additive congruence relation. -/]
 protected theorem induction_on {C : c.Quotient → Prop} (q : c.Quotient) (H : ∀ x : M, C x) : C q :=
-  Quotient.inductionOn' q H
+  Quotient.inductionOn q H
 
 /-- A version of `Con.induction_on` for predicates which takes two arguments. -/
 @[to_additive (attr := elab_as_elim)
 /-- A version of `AddCon.induction_on` for predicates which takes two arguments. -/]
 protected theorem induction_on₂ {d : Con N} {C : c.Quotient → d.Quotient → Prop} (p : c.Quotient)
     (q : d.Quotient) (H : ∀ (x : M) (y : N), C x y) : C p q :=
-  Quotient.inductionOn₂' p q H
+  Quotient.inductionOn₂ p q H
 
 variable (c)
 
@@ -501,7 +498,6 @@ theorem sSup_eq_conGen (S : Set (Con M)) :
 
 variable (c)
 
-
 /-- Given types with multiplications `M, N` and a congruence relation `c` on `N`, a
 multiplication-preserving map `f : M → N` induces a congruence relation on `f`'s domain
 defined by '`x ≈ y` iff `f(x)` is related to `f(y)` by `c`.' -/
@@ -574,8 +570,8 @@ variable [MulOneClass M] (c : Con M)
 @[to_additive /-- The quotient of an `AddMonoid` by an additive congruence relation is
 an `AddMonoid`. -/]
 instance mulOneClass : MulOneClass c.Quotient where
-  mul_one x := Quotient.inductionOn' x fun _ => congr_arg ((↑) : M → c.Quotient) <| mul_one _
-  one_mul x := Quotient.inductionOn' x fun _ => congr_arg ((↑) : M → c.Quotient) <| one_mul _
+  mul_one x := Quotient.inductionOn x fun _ => congr_arg ((↑) : M → c.Quotient) <| mul_one _
+  one_mul x := Quotient.inductionOn x fun _ => congr_arg ((↑) : M → c.Quotient) <| one_mul _
 
 end MulOneClass
 
@@ -654,7 +650,7 @@ variable [Group M] (c : Con M)
 /-- Multiplicative congruence relations preserve inversion. -/
 @[to_additive /-- Additive congruence relations preserve negation. -/]
 protected theorem inv {x y} (h : c x y) : c x⁻¹ y⁻¹ :=
-  c.map_of_mul_left_rel_one Inv.inv (fun x => by simp only [inv_mul_cancel, c.refl 1]) h
+  c.map_of_mul_left_rel_one Inv.inv (fun x => by simp [c.refl 1]) h
 
 /-- Multiplicative congruence relations preserve division. -/
 @[to_additive /-- Additive congruence relations preserve subtraction. -/]
@@ -712,7 +708,11 @@ variable {α : Type*} [Monoid M] {c : Con M}
 where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
 that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
 of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/
-@[to_additive]
+@[to_additive
+/-- In order to define a function `(Con.Quotient c)ˣ → α` on the units of `Con.Quotient c`,
+where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
+that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
+of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/]
 def liftOnUnits (u : Units c.Quotient) (f : ∀ x y : M, c (x * y) 1 → c (y * x) 1 → α)
     (Hf : ∀ x y hxy hyx x' y' hxy' hyx',
       c x x' → c y y' → f x y hxy hyx = f x' y' hxy' hyx') : α := by
@@ -721,7 +721,7 @@ def liftOnUnits (u : Units c.Quotient) (f : ∀ x y : M, c (x * y) 1 → c (y * 
       (↑u⁻¹ : c.Quotient)
       (fun (x y : M) (hxy : (x * y : c.Quotient) = 1) (hyx : (y * x : c.Quotient) = 1) =>
         f x y (c.eq.1 hxy) (c.eq.1 hyx))
-      (fun x y x' y' hx hy => ?_) u.3 u.4
+      (fun x y x' y' hx hy => ?_) u.val_inv u.inv_val
   refine Function.hfunext ?_ ?_
   · rw [c.eq.2 hx, c.eq.2 hy]
   · rintro Hxy Hxy' -
@@ -729,12 +729,6 @@ def liftOnUnits (u : Units c.Quotient) (f : ∀ x y : M, c (x * y) 1 → c (y * 
     · rw [c.eq.2 hx, c.eq.2 hy]
     · rintro Hyx Hyx' -
       exact heq_of_eq (Hf _ _ _ _ _ _ _ _ hx hy)
-
-/-- In order to define a function `(Con.Quotient c)ˣ → α` on the units of `Con.Quotient c`,
-where `c : Con M` is a multiplicative congruence on a monoid, it suffices to define a function `f`
-that takes elements `x y : M` with proofs of `c (x * y) 1` and `c (y * x) 1`, and returns an element
-of `α` provided that `f x y _ _ = f x' y' _ _` whenever `c x x'` and `c y y'`. -/
-add_decl_doc AddCon.liftOnAddUnits
 
 @[to_additive (attr := simp)]
 theorem liftOnUnits_mk (f : ∀ x y : M, c (x * y) 1 → c (y * x) 1 → α)

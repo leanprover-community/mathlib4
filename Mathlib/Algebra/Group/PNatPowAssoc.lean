@@ -6,7 +6,6 @@ Authors: Scott Carnahan
 module
 
 public import Mathlib.Data.PNat.Basic
-public import Mathlib.Algebra.Notation.Prod
 
 /-!
 # Typeclasses for power-associative structures
@@ -17,23 +16,22 @@ powers are considered.
 
 ## Results
 
-- `ppow_add` a defining property: `x ^ (k + n) = x ^ k * x ^ n`
-- `ppow_one` a defining property: `x ^ 1 = x`
-- `ppow_assoc` strictly positive powers of an element have associative multiplication.
-- `ppow_comm` `x ^ m * x ^ n = x ^ n * x ^ m` for strictly positive `m` and `n`.
-- `ppow_mul` `x ^ (m * n) = (x ^ m) ^ n` for strictly positive `m` and `n`.
-- `ppow_eq_pow` monoid exponentiation coincides with semigroup exponentiation.
+* `ppow_add` a defining property: `x ^ (k + n) = x ^ k * x ^ n`
+* `ppow_one` a defining property: `x ^ 1 = x`
+* `ppow_assoc` strictly positive powers of an element have associative multiplication.
+* `ppow_comm` `x ^ m * x ^ n = x ^ n * x ^ m` for strictly positive `m` and `n`.
+* `ppow_mul` `x ^ (m * n) = (x ^ m) ^ n` for strictly positive `m` and `n`.
+* `ppow_eq_pow` monoid exponentiation coincides with semigroup exponentiation.
 
 ## Instances
 
-- PNatPowAssoc for products and Pi types
+* PNatPowAssoc for products and Pi types
 
 ## TODO
 
 * `NatPowAssoc` for `MulOneClass` - more or less the same flow
 * It seems unlikely that anyone will want `NatSMulAssoc` and `PNatSMulAssoc` as additive versions of
   power-associativity, but we have found that it is not hard to write.
-
 -/
 
 public section
@@ -63,10 +61,10 @@ theorem ppow_one (x : M) : x ^ (1 : ℕ+) = x :=
 
 theorem ppow_mul_assoc (k m n : ℕ+) (x : M) :
     (x ^ k * x ^ m) * x ^ n = x ^ k * (x ^ m * x ^ n) := by
-  simp only [← ppow_add, add_assoc]
+  simp [← ppow_add, add_assoc]
 
 theorem ppow_mul_comm (m n : ℕ+) (x : M) :
-    x ^ m * x ^ n = x ^ n * x ^ m := by simp only [← ppow_add, add_comm]
+    x ^ m * x ^ n = x ^ n * x ^ m := by simp [← ppow_add, add_comm]
 
 theorem ppow_mul (x : M) (m n : ℕ+) : x ^ (m * n) = (x ^ m) ^ n := by
   induction n with

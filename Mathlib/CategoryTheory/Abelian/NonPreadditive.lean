@@ -1,14 +1,12 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
-public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
-public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers
 public import Mathlib.CategoryTheory.Abelian.Images
+public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
 /-!
@@ -23,6 +21,7 @@ all of the other properties appearing in the definition of an abelian category a
 structure. This is the construction we carry out in this file.
 
 The proof proceeds in roughly five steps:
+
 1. Prove some results (for example that all equalizers exist) that would be trivial if we already
    had the preadditive structure but are a bit of work without it.
 2. Develop images and coimages to show that every monomorphism is the kernel of its cokernel.
@@ -45,12 +44,10 @@ reconstruct any natural preadditive structure the category may have.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
-
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -66,7 +63,8 @@ universe v u
 
 variable (C : Type u) [Category.{v} C]
 
-/-- We call a category `NonPreadditiveAbelian` if it has a zero object, kernels, cokernels, finite
+/--
+We call a category `NonPreadditiveAbelian` if it has a zero object, kernels, cokernels, finite
 products and coproducts, and every monomorphism and every epimorphism is normal.
 
 Notice that every such category is abelian (see `CategoryTheory.NonPreadditiveAbelian.preadditive`),
@@ -124,7 +122,7 @@ instance : Epi (Abelian.factorThruImage f) :=
     calc
       f ≫ h = (p ≫ i) ≫ h := (Abelian.image.fac f).symm ▸ rfl
       _ = ((t ≫ kernel.ι g) ≫ i) ≫ h := ht ▸ rfl
-      _ = t ≫ u ≫ h := by simp only [u, Category.assoc]
+      _ = t ≫ u ≫ h := by simp [u]
       _ = t ≫ 0 := hu.w ▸ rfl
       _ = 0 := HasZeroMorphisms.comp_zero _ _
   -- h factors through the cokernel of f via some l.
@@ -160,7 +158,7 @@ instance : Mono (Abelian.factorThruCoimage f) :=
       calc
         h ≫ f = h ≫ p ≫ i := (Abelian.coimage.fac f).symm ▸ rfl
         _ = h ≫ p ≫ cokernel.π g ≫ t := ht ▸ rfl
-        _ = h ≫ u ≫ t := by simp only [u, Category.assoc]
+        _ = h ≫ u ≫ t := by simp [u]
         _ = 0 ≫ t := by rw [← Category.assoc, hu.w]
         _ = 0 := zero_comp
     -- h factors through the kernel of f via some l.
@@ -186,7 +184,6 @@ section CokernelOfKernel
 
 variable {X Y : C} {f : X ⟶ Y}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In a `NonPreadditiveAbelian` category, an epi is the cokernel of its kernel. More precisely:
 If `f` is an epimorphism and `s` is some limit kernel cone on `f`, then `f` is a cokernel
 of `Fork.ι s`. -/
@@ -197,7 +194,6 @@ def epiIsCokernelOfKernel [Epi f] (s : Fork f 0) (h : IsLimit s) :
       (ConeMorphism.w (Limits.IsLimit.uniqueUpToIso (limit.isLimit _) h).hom _))
     (asIso <| Abelian.factorThruCoimage f) (Abelian.coimage.fac f)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In a `NonPreadditiveAbelian` category, a mono is the kernel of its cokernel. More precisely:
 If `f` is a monomorphism and `s` is some colimit cokernel cocone on `f`, then `f` is a kernel
 of `Cofork.π s`. -/
@@ -220,7 +216,6 @@ abbrev r (A : C) : A ⟶ cokernel (diag A) :=
 instance mono_Δ {A : C} : Mono (diag A) :=
   mono_of_mono_fac <| prod.lift_fst _ _
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance mono_r {A : C} : Mono (r A) := by
   let hl : IsLimit (KernelFork.ofι (diag A) (cokernel.condition (diag A))) :=
     monoIsKernelOfCokernel _ (colimit.isColimit _)
@@ -237,8 +232,6 @@ instance mono_r {A : C} : Mono (r A) := by
   apply (cancel_mono (prod.lift (𝟙 A) (0 : A ⟶ A))).1
   rw [← hy, hyy, zero_comp, zero_comp]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance epi_r {A : C} : Epi (r A) := by
   have hlp : prod.lift (𝟙 A) (0 : A ⟶ A) ≫ Limits.prod.snd = 0 := prod.lift_snd _ _
   let hp1 : IsLimit (KernelFork.ofι (prod.lift (𝟙 A) (0 : A ⟶ A)) hlp) := by
@@ -290,7 +283,6 @@ theorem lift_map {X Y : C} (f : X ⟶ Y) :
 def isColimitσ {X : C} : IsColimit (CokernelCofork.ofπ (σ : X ⨯ X ⟶ X) diag_σ) :=
   cokernel.cokernelIso _ σ (asIso (r X)).symm (by rw [Iso.symm_hom, asIso_inv])
 
-set_option backward.isDefEq.respectTransparency false in
 /-- This is the key identity satisfied by `σ`. -/
 theorem σ_comp {X Y : C} (f : X ⟶ Y) : σ ≫ f = Limits.prod.map f f ≫ σ := by
   obtain ⟨g, hg⟩ :=
@@ -338,8 +330,7 @@ theorem neg_def {X Y : C} (a : X ⟶ Y) : -a = 0 - a := rfl
 theorem sub_zero {X Y : C} (a : X ⟶ Y) : a - 0 = a := by
   rw [sub_def]
   conv_lhs =>
-    congr; congr; rw [← Category.comp_id a]
-    case a.g => rw [show 0 = a ≫ (0 : Y ⟶ Y) by simp]
+    rw [← Category.comp_id a, show 0 = a ≫ (0 : Y ⟶ Y) by simp]
   rw [← prod.comp_lift, Category.assoc, lift_σ, Category.comp_id]
 
 theorem sub_self {X Y : C} (a : X ⟶ Y) : a - a = 0 := by
@@ -361,7 +352,7 @@ theorem neg_sub {X Y : C} (a b : X ⟶ Y) : -a - b = -b - a := by
 theorem neg_neg {X Y : C} (a : X ⟶ Y) : - -a = a := by
   rw [neg_def, neg_def]
   conv_lhs =>
-    congr; rw [← sub_self a]
+    enter [1]; rw [← sub_self a]
   rw [sub_sub_sub, sub_zero, sub_self, sub_zero]
 
 theorem add_comm {X Y : C} (a b : X ⟶ Y) : a + b = b + a := by
@@ -369,9 +360,7 @@ theorem add_comm {X Y : C} (a b : X ⟶ Y) : a + b = b + a := by
   conv_lhs => rw [← neg_neg a]
   rw [neg_def, neg_def, neg_def, sub_sub_sub]
   conv_lhs =>
-    congr
-    next => skip
-    rw [← neg_def, neg_sub]
+    enter [2]; rw [← neg_def, neg_sub]
   rw [sub_sub_sub, add_def, ← neg_def, neg_neg b, neg_def]
 
 theorem add_neg {X Y : C} (a b : X ⟶ Y) : a + -b = a - b := by rw [add_def, neg_neg]
@@ -392,7 +381,7 @@ theorem sub_add {X Y : C} (a b c : X ⟶ Y) : a - b + c = a - (b - c) := by
 
 theorem add_assoc {X Y : C} (a b c : X ⟶ Y) : a + b + c = a + (b + c) := by
   conv_lhs =>
-    congr; rw [add_def]
+    enter [1]; rw [add_def]
   rw [sub_add, ← add_neg, neg_sub', neg_neg]
 
 theorem add_zero {X Y : C} (a : X ⟶ Y) : a + 0 = a := by rw [add_def, neg_def, sub_self, sub_zero]

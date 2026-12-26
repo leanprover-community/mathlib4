@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
-public import Mathlib.Analysis.Calculus.FDeriv.Add
-public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 /-!
 # Derivative of `f x * g x`
@@ -18,7 +18,7 @@ In this file we prove formulas for `(f x * g x)'` and `(f x • g x)'`.
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Mathlib/Analysis/Calculus/Deriv/Basic.lean`.
 
-## Keywords
+## Tags
 
 derivative, multiplication
 -/
@@ -27,11 +27,9 @@ public section
 
 universe u v w
 
-noncomputable section
-
 open scoped Topology Filter ENNReal
 
-open Filter Asymptotics Set
+open Filter Set
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 variable {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -63,11 +61,11 @@ theorem hasDerivAt_of_bilinear (hu : x ∈ tsupport v → HasDerivAt u u' x)
     · simpa using (B.hasFDerivAt_of_bilinear (hu hxv).hasFDerivAt (hv hxu).hasFDerivAt).hasDerivAt
     · have hx : x ∉ tsupport fun x ↦ B (u x) (v x) :=
         mt (closure_mono (fun x ↦ mt fun h ↦ by simp [h]) ·) hxv
-      convert! HasDerivAt.of_notMem_tsupport hx
+      convert HasDerivAt.of_notMem_tsupport hx
       simp [(hv hxu).unique <| .of_notMem_tsupport hxv, image_eq_zero_of_notMem_tsupport hxv]
   · have hx : x ∉ tsupport fun x ↦ B (u x) (v x) :=
       mt (closure_mono (fun x ↦ mt fun h ↦ by simp [h]) ·) hxu
-    convert! HasDerivAt.of_notMem_tsupport hx
+    convert HasDerivAt.of_notMem_tsupport hx
     by_cases hxv : x ∈ tsupport v
     · simp [image_eq_zero_of_notMem_tsupport hxu, (hu hxv).unique <| .of_notMem_tsupport hxu]
     · simp [image_eq_zero_of_notMem_tsupport hxu, image_eq_zero_of_notMem_tsupport hxv]
@@ -96,7 +94,6 @@ section SMul
 
 /-! ### Derivative of the multiplication of a scalar function and a vector function -/
 
-
 variable {𝕜' : Type*} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F]
   [IsScalarTower 𝕜 𝕜' F] {c : 𝕜 → 𝕜'} {c' : 𝕜'}
 
@@ -116,22 +113,15 @@ theorem HasStrictDerivAt.smul (hc : HasStrictDerivAt c c' x) (hf : HasStrictDeri
     HasStrictDerivAt (c • f) (c x • f' + c' • f x) x := by
   simpa using (HasStrictFDerivAt.smul hc hf).hasStrictDerivAt
 
-theorem derivWithin_fun_smul (hc : DifferentiableWithinAt 𝕜 c s x)
+@[to_fun derivWithin_fun_smul]
+theorem derivWithin_smul (hc : DifferentiableWithinAt 𝕜 c s x)
     (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (fun y => c y • f y) s x = c x • derivWithin f s x + derivWithin c s x • f x := by
+    derivWithin (c • f) s x = c x • derivWithin f s x + derivWithin c s x • f x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.smul hf.hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_smul (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (c • f) s x = c x • derivWithin f s x + derivWithin c s x • f x :=
-  derivWithin_fun_smul hc hf
-
-theorem deriv_fun_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
-    deriv (fun y => c y • f y) x = c x • deriv f x + deriv c x • f x :=
-  (hc.hasDerivAt.smul hf.hasDerivAt).deriv
-
+@[to_fun deriv_fun_smul]
 theorem deriv_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
     deriv (c • f) x = c x • deriv f x + deriv c x • f x :=
   (hc.hasDerivAt.smul hf.hasDerivAt).deriv
@@ -193,56 +183,39 @@ theorem HasDerivAt.const_smul (c : R) (hf : HasDerivAt f f' x) :
     HasDerivAt (c • f) (c • f') x :=
   HasDerivAtFilter.const_smul c hf
 
-theorem derivWithin_fun_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (fun y => c • f y) s x = c • derivWithin f s x := by
+@[to_fun derivWithin_fun_const_smul]
+theorem derivWithin_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
+    derivWithin (c • f) s x = c • derivWithin f s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hf.hasDerivWithinAt.const_smul c).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_const_smul (c : R) (hf : DifferentiableWithinAt 𝕜 f s x) :
-    derivWithin (c • f) s x = c • derivWithin f s x :=
-  derivWithin_fun_const_smul c hf
-
-/-- A variant of `derivWithin_fun_const_smul` without differentiability assumption when the scalar
-multiplication is by division ring elements. -/
-lemma derivWithin_fun_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    derivWithin (fun y ↦ c • f y) s x = c • derivWithin f s x := by
-  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
-  · simp [← fderivWithin_derivWithin, ← Pi.smul_def, fderivWithin_const_smul_field c hsx]
-  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
-
 /-- A variant of `derivWithin_const_smul` without differentiability assumption when the scalar
 multiplication is by division ring elements. -/
+@[to_fun derivWithin_fun_const_smul_field]
 lemma derivWithin_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    derivWithin (c • f) s x = c • derivWithin f s x :=
-  derivWithin_fun_const_smul_field c f
+    derivWithin (c • f) s x = c • derivWithin f s x := by
+  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
+  · simp [← fderivWithin_derivWithin, fderivWithin_const_smul_field c hsx]
+  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem deriv_fun_const_smul (c : R) (hf : DifferentiableAt 𝕜 f x) :
-    deriv (fun y => c • f y) x = c • deriv f x :=
-  (hf.hasDerivAt.const_smul c).deriv
-
+@[to_fun deriv_fun_const_smul]
 theorem deriv_const_smul (c : R) (hf : DifferentiableAt 𝕜 f x) :
     deriv (c • f) x = c • deriv f x :=
   (hf.hasDerivAt.const_smul c).deriv
 
-/-- A variant of `deriv_fun_const_smul` without differentiability assumption when the scalar
-multiplication is by division ring elements. -/
-lemma deriv_fun_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
-    deriv (fun y ↦ c • f y) x = c • deriv f x := by
-  simp only [← derivWithin_univ, derivWithin_fun_const_smul_field]
-
 /-- A variant of `deriv_const_smul` without differentiability assumption when the scalar
 multiplication is by division ring elements. -/
+@[to_fun deriv_fun_const_smul_field]
 lemma deriv_const_smul_field (c : 𝕝) (f : 𝕜 → F) :
     deriv (c • f) x = c • deriv f x := by
-  simp only [← derivWithin_univ, derivWithin_const_smul_field]
+  simp [← derivWithin_univ, derivWithin_const_smul_field]
 
 end ConstSMul
 
 section Mul
 
 /-! ### Derivative of the multiplication of two functions -/
-
 
 variable {𝕜' 𝔸 : Type*} [NormedDivisionRing 𝕜'] [NormedRing 𝔸] [NormedAlgebra 𝕜 𝕜']
   [NormedAlgebra 𝕜 𝔸] {c d : 𝕜 → 𝔸} {c' d' : 𝔸} {u v : 𝕜 → 𝕜'}
@@ -263,31 +236,22 @@ theorem HasStrictDerivAt.mul (hc : HasStrictDerivAt c c' x) (hd : HasStrictDeriv
     HasStrictDerivAt (c * d) (c' * d x + c x * d') x := by
   simpa [add_comm] using (HasStrictFDerivAt.mul' hc hd).hasStrictDerivAt
 
-theorem derivWithin_fun_mul (hc : DifferentiableWithinAt 𝕜 c s x)
+@[to_fun derivWithin_fun_mul]
+theorem derivWithin_mul (hc : DifferentiableWithinAt 𝕜 c s x)
     (hd : DifferentiableWithinAt 𝕜 d s x) :
-    derivWithin (fun y => c y * d y) s x = derivWithin c s x * d x + c x * derivWithin d s x := by
+    derivWithin (c * d) s x = derivWithin c s x * d x + c x * derivWithin d s x := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (hc.hasDerivWithinAt.mul hd.hasDerivWithinAt).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-theorem derivWithin_mul (hc : DifferentiableWithinAt 𝕜 c s x)
-    (hd : DifferentiableWithinAt 𝕜 d s x) :
-    derivWithin (c * d) s x = derivWithin c s x * d x + c x * derivWithin d s x :=
-  derivWithin_fun_mul hc hd
-
-@[simp]
-theorem deriv_fun_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
-    deriv (fun y => c y * d y) x = deriv c x * d x + c x * deriv d x :=
-  (hc.hasDerivAt.mul hd.hasDerivAt).deriv
-
-@[simp]
+@[to_fun (attr := simp) deriv_fun_mul]
 theorem deriv_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
     deriv (c * d) x = deriv c x * d x + c x * deriv d x :=
   (hc.hasDerivAt.mul hd.hasDerivAt).deriv
 
 theorem HasDerivWithinAt.mul_const (hc : HasDerivWithinAt c c' s x) (d : 𝔸) :
     HasDerivWithinAt (fun y => c y * d) (c' * d) s x := by
-  convert! hc.mul (hasDerivWithinAt_const x s d) using 1
+  convert hc.mul (hasDerivWithinAt_const x s d) using 1
   rw [mul_zero, add_zero]
 
 theorem HasDerivAt.mul_const (hc : HasDerivAt c c' x) (d : 𝔸) :
@@ -300,7 +264,7 @@ theorem hasDerivAt_mul_const (c : 𝕜) : HasDerivAt (fun x => x * c) c x := by
 
 theorem HasStrictDerivAt.mul_const (hc : HasStrictDerivAt c c' x) (d : 𝔸) :
     HasStrictDerivAt (fun y => c y * d) (c' * d) x := by
-  convert! hc.mul (hasStrictDerivAt_const x d) using 1
+  convert hc.mul (hasStrictDerivAt_const x d) using 1
   rw [mul_zero, add_zero]
 
 theorem derivWithin_mul_const (hc : DifferentiableWithinAt 𝕜 c s x) (d : 𝔸) :
@@ -329,7 +293,7 @@ theorem deriv_mul_const_field (v : 𝕜') : deriv (fun y => u y * v) x = deriv u
   · exact deriv_mul_const hu v
   · rw [deriv_zero_of_not_differentiableAt hu, zero_mul]
     rcases eq_or_ne v 0 with (rfl | hd)
-    · simp only [mul_zero, deriv_const]
+    · simp [deriv_const]
     · refine deriv_zero_of_not_differentiableAt (mt (fun H => ?_) hu)
       simpa only [mul_inv_cancel_right₀ hd] using H.mul_const v⁻¹
 
@@ -339,7 +303,7 @@ theorem deriv_mul_const_field' (v : 𝕜') : (deriv fun x => u x * v) = fun x =>
 
 theorem HasDerivWithinAt.const_mul (c : 𝔸) (hd : HasDerivWithinAt d d' s x) :
     HasDerivWithinAt (fun y => c * d y) (c * d') s x := by
-  convert! (hasDerivWithinAt_const x s c).mul hd using 1
+  convert (hasDerivWithinAt_const x s c).mul hd using 1
   rw [zero_mul, zero_add]
 
 theorem HasDerivAt.const_mul (c : 𝔸) (hd : HasDerivAt d d' x) :
@@ -352,7 +316,7 @@ theorem hasDerivAt_const_mul (c : 𝕜) : HasDerivAt (fun y => c * y) c x := by
 
 theorem HasStrictDerivAt.const_mul (c : 𝔸) (hd : HasStrictDerivAt d d' x) :
     HasStrictDerivAt (fun y => c * d y) (c * d') x := by
-  convert! (hasStrictDerivAt_const _ _).mul hd using 1
+  convert (hasStrictDerivAt_const _ _).mul hd using 1
   rw [zero_mul, zero_add]
 
 theorem derivWithin_const_mul (c : 𝔸) (hd : DifferentiableWithinAt 𝕜 d s x) :
@@ -380,12 +344,13 @@ theorem deriv_const_mul_field (u : 𝕜') : deriv (fun y => u * v y) x = u * der
 theorem deriv_const_mul_field' (u : 𝕜') : (deriv fun x => u * v x) = fun x => u * deriv v x :=
   funext fun _ => deriv_const_mul_field u
 
+-- TODO: this lemma should be renamed, to include `_fun` in its name
 theorem deriv_const_mul_id (c : 𝕜) : deriv (fun y => c * y) x = c := by
-  simp only [deriv_const_mul c differentiableAt_fun_id, deriv_id'', mul_one]
+  simp [deriv_const_mul c differentiableAt_fun_id]
 
 @[simp]
 theorem deriv_const_mul_id' (c : 𝕜) : deriv (fun x => c * x) = fun _ => c :=
-  funext fun _ => by simp only [deriv_const_mul_id]
+  funext fun _ => by simp [deriv_const_mul_id]
 
 end Mul
 
@@ -400,70 +365,38 @@ theorem HasDerivAt.fun_finsetProd (hf : ∀ i ∈ u, HasDerivAt (f i) (f' i) x) 
     HasDerivAt (∏ i ∈ u, f i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) x := by
   simpa using (HasFDerivAt.finsetProd (hf · · |> hasFDerivAt)).hasDerivAt
 
-@[deprecated (since := "2026-04-08")] alias HasDerivAt.fun_finset_prod := HasDerivAt.fun_finsetProd
-
 theorem HasDerivAt.finsetProd (hf : ∀ i ∈ u, HasDerivAt (f i) (f' i) x) :
     HasDerivAt (∏ i ∈ u, f i) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) x := by
   convert! HasDerivAt.fun_finsetProd hf; simp
-
-@[deprecated (since := "2026-04-08")] alias HasDerivAt.finset_prod := HasDerivAt.finsetProd
 
 theorem HasDerivWithinAt.fun_finsetProd (hf : ∀ i ∈ u, HasDerivWithinAt (f i) (f' i) s x) :
     HasDerivWithinAt (∏ i ∈ u, f i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) s x := by
   simpa using (HasFDerivWithinAt.finsetProd (hf · · |> hasFDerivWithinAt)).hasDerivWithinAt
 
-@[deprecated (since := "2026-04-08")]
-alias HasDerivWithinAt.fun_finset_prod := HasDerivWithinAt.fun_finsetProd
-
 theorem HasDerivWithinAt.finsetProd (hf : ∀ i ∈ u, HasDerivWithinAt (f i) (f' i) s x) :
     HasDerivWithinAt (∏ i ∈ u, f i) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) s x := by
   convert! HasDerivWithinAt.fun_finsetProd hf; simp
-
-@[deprecated (since := "2026-04-08")]
-alias HasDerivWithinAt.finset_prod := HasDerivWithinAt.finsetProd
 
 theorem HasStrictDerivAt.fun_finsetProd (hf : ∀ i ∈ u, HasStrictDerivAt (f i) (f' i) x) :
     HasStrictDerivAt (∏ i ∈ u, f i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) x := by
   simpa using (HasStrictFDerivAt.finsetProd (hf · · |> hasStrictFDerivAt)).hasStrictDerivAt
 
-@[deprecated (since := "2026-04-08")]
-alias HasStrictDerivAt.fun_finset_prod := HasStrictDerivAt.fun_finsetProd
-
 theorem HasStrictDerivAt.finsetProd (hf : ∀ i ∈ u, HasStrictDerivAt (f i) (f' i) x) :
     HasStrictDerivAt (∏ i ∈ u, f i) (∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • f' i) x := by
   convert! HasStrictDerivAt.fun_finsetProd hf; simp
 
-@[deprecated (since := "2026-04-08")]
-alias HasStrictDerivAt.finset_prod := HasStrictDerivAt.finsetProd
-
-theorem deriv_fun_finsetProd (hf : ∀ i ∈ u, DifferentiableAt 𝕜 (f i) x) :
-    deriv (∏ i ∈ u, f i ·) x = ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • deriv (f i) x :=
-  (HasDerivAt.fun_finsetProd fun i hi ↦ (hf i hi).hasDerivAt).deriv
-
-@[deprecated (since := "2026-04-08")] alias deriv_fun_finset_prod := deriv_fun_finsetProd
-
+@[to_fun deriv_fun_finsetProd]
 theorem deriv_finsetProd (hf : ∀ i ∈ u, DifferentiableAt 𝕜 (f i) x) :
     deriv (∏ i ∈ u, f i) x = ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • deriv (f i) x :=
   (HasDerivAt.finsetProd fun i hi ↦ (hf i hi).hasDerivAt).deriv
 
-@[deprecated (since := "2026-04-08")] alias deriv_finset_prod := deriv_finsetProd
-
-theorem derivWithin_fun_finsetProd (hf : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
-    derivWithin (∏ i ∈ u, f i ·) s x =
-      ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • derivWithin (f i) s x := by
-  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
-  · exact (HasDerivWithinAt.fun_finsetProd fun i hi ↦ (hf i hi).hasDerivWithinAt).derivWithin hsx
-  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
-
-@[deprecated (since := "2026-04-08")]
-alias derivWithin_fun_finset_prod := derivWithin_fun_finsetProd
-
+@[to_fun derivWithin_fun_finsetProd]
 theorem derivWithin_finsetProd (hf : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
     derivWithin (∏ i ∈ u, f i) s x =
       ∑ i ∈ u, (∏ j ∈ u.erase i, f j x) • derivWithin (f i) s x := by
-  convert! derivWithin_fun_finsetProd hf; simp
-
-@[deprecated (since := "2026-04-08")] alias derivWithin_finset_prod := derivWithin_finsetProd
+  by_cases hsx : UniqueDiffWithinAt 𝕜 s x
+  · exact (HasDerivWithinAt.finsetProd fun i hi ↦ (hf i hi).hasDerivWithinAt).derivWithin hsx
+  · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
 end HasDeriv
 
@@ -477,16 +410,10 @@ theorem DifferentiableAt.fun_finsetProd (hd : ∀ i ∈ u, DifferentiableAt 𝕜
   exact
     (HasDerivAt.fun_finsetProd (fun i hi ↦ DifferentiableAt.hasDerivAt (hd i hi))).differentiableAt
 
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableAt.fun_finset_prod := DifferentiableAt.fun_finsetProd
-
 @[fun_prop]
 theorem DifferentiableAt.finsetProd (hd : ∀ i ∈ u, DifferentiableAt 𝕜 (f i) x) :
     DifferentiableAt 𝕜 (∏ i ∈ u, f i) x := by
   convert! DifferentiableAt.fun_finsetProd hd; simp
-
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableAt.finset_prod := DifferentiableAt.finsetProd
 
 @[fun_prop]
 theorem DifferentiableWithinAt.fun_finsetProd (hd : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
@@ -495,47 +422,30 @@ theorem DifferentiableWithinAt.fun_finsetProd (hd : ∀ i ∈ u, DifferentiableW
   exact (HasDerivWithinAt.fun_finsetProd (fun i hi ↦
     DifferentiableWithinAt.hasDerivWithinAt (hd i hi))).differentiableWithinAt
 
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableWithinAt.fun_finset_prod := DifferentiableWithinAt.fun_finsetProd
-
 @[fun_prop]
 theorem DifferentiableWithinAt.finsetProd (hd : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (f i) s x) :
     DifferentiableWithinAt 𝕜 (∏ i ∈ u, f i) s x := by
   convert! DifferentiableWithinAt.fun_finsetProd hd; simp
-
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableWithinAt.finset_prod := DifferentiableWithinAt.finsetProd
 
 @[fun_prop]
 theorem DifferentiableOn.fun_finsetProd (hd : ∀ i ∈ u, DifferentiableOn 𝕜 (f i) s) :
     DifferentiableOn 𝕜 (∏ i ∈ u, f i ·) s :=
   fun x hx ↦ .fun_finsetProd (fun i hi ↦ hd i hi x hx)
 
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableOn.fun_finset_prod := DifferentiableOn.fun_finsetProd
-
 @[fun_prop]
 theorem DifferentiableOn.finsetProd (hd : ∀ i ∈ u, DifferentiableOn 𝕜 (f i) s) :
     DifferentiableOn 𝕜 (∏ i ∈ u, f i) s :=
   fun x hx ↦ .finsetProd (fun i hi ↦ hd i hi x hx)
-
-@[deprecated (since := "2026-04-08")]
-alias DifferentiableOn.finset_prod := DifferentiableOn.finsetProd
 
 @[fun_prop]
 theorem Differentiable.fun_finsetProd (hd : ∀ i ∈ u, Differentiable 𝕜 (f i)) :
     Differentiable 𝕜 (∏ i ∈ u, f i ·) :=
   fun x ↦ .fun_finsetProd (fun i hi ↦ hd i hi x)
 
-@[deprecated (since := "2026-04-08")]
-alias Differentiable.fun_finset_prod := Differentiable.fun_finsetProd
-
 @[fun_prop]
 theorem Differentiable.finsetProd (hd : ∀ i ∈ u, Differentiable 𝕜 (f i)) :
     Differentiable 𝕜 (∏ i ∈ u, f i) :=
   fun x ↦ .finsetProd (fun i hi ↦ hd i hi x)
-
-@[deprecated (since := "2026-04-08")] alias Differentiable.finset_prod := Differentiable.finsetProd
 
 end Prod
 
@@ -579,14 +489,13 @@ theorem derivWithin_div_const (c : 𝕜 → 𝕜') (d : 𝕜') :
 
 @[simp]
 theorem deriv_div_const (d : 𝕜') : deriv (fun x => c x / d) x = deriv c x / d := by
-  simp only [div_eq_mul_inv, deriv_mul_const_field]
+  simp [div_eq_mul_inv, deriv_mul_const_field]
 
 end Div
 
 section CLMCompApply
 
 /-! ### Derivative of the pointwise composition/application of continuous linear maps -/
-
 
 open ContinuousLinearMap
 

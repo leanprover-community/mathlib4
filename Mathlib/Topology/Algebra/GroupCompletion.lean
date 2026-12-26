@@ -16,7 +16,7 @@ on the completion of an abelian group endowed with a compatible uniform structur
 Then the instance `UniformSpace.Completion.isUniformAddGroup` proves this group structure is
 compatible with the completed uniform structure. The compatibility condition is `IsUniformAddGroup`.
 
-## Main declarations:
+## Main declarations
 
 Beyond the instances explained above (that don't have to be explicitly invoked),
 the main constructions deal with continuous group morphisms.
@@ -30,14 +30,13 @@ the main constructions deal with continuous group morphisms.
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {M R α β : Type*}
 
 section Group
 
-open UniformSpace CauchyFilter Filter Set
+open UniformSpace
 
 variable [UniformSpace α]
 
@@ -53,7 +52,7 @@ instance [Add α] : Add (Completion α) :=
 instance [Sub α] : Sub (Completion α) :=
   ⟨Completion.map₂ Sub.sub⟩
 
-@[norm_cast]
+@[simp, norm_cast]
 theorem UniformSpace.Completion.coe_zero [Zero α] : ((0 : α) : Completion α) = 0 :=
   rfl
 
@@ -124,7 +123,7 @@ instance : SubNegMonoid (Completion α) where
     Completion.induction_on₂ a b
       (isClosed_eq (continuous_map₂ continuous_fst continuous_snd)
         (continuous_map₂ continuous_fst (Completion.continuous_map.comp continuous_snd)))
-      fun a b ↦ mod_cast congr_arg ((↑) : α → Completion α) (sub_eq_add_neg a b)
+      fun a b ↦ mod_cast congr($(sub_eq_add_neg a b))
   zsmul_zero' a :=
     Completion.induction_on a (isClosed_eq continuous_map continuous_const) fun a ↦
       show (0 : ℤ) • (a : Completion α) = 0 by rw [← coe_smul, ← coe_zero, zero_smul]
@@ -159,7 +158,7 @@ instance {M} [Monoid M] [DistribMulAction M α] [UniformContinuousConstSMul M α
     induction_on₂ x y
       (isClosed_eq ((continuous_fst.fun_add continuous_snd).fun_const_smul _)
         ((continuous_fst.fun_const_smul _).fun_add (continuous_snd.fun_const_smul _)))
-      fun a b ↦ by simp only [← coe_add, ← coe_smul, smul_add]
+      fun a b ↦ by simp [← coe_add, ← coe_smul]
   smul_zero := fun r ↦ by rw [← coe_zero, ← coe_smul, smul_zero r]
 
 /-- The map from a group to its completion as a group hom. -/

@@ -21,15 +21,17 @@ public import Mathlib.RingTheory.Localization.Defs
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
+open scoped Finset
+
 @[expose] public section
 
-
 variable {R : Type*} [CommSemiring R] {M : Submonoid R} {S : Type*} [CommSemiring S]
-variable [Algebra R S] {P : Type*} [CommSemiring P]
+variable [Algebra R S]
 
 open Function
 
@@ -67,7 +69,8 @@ theorem isInteger_smul {a : R} {b : S} (hb : IsInteger R b) : IsInteger R (a •
 variable (M)
 variable [IsLocalization M S]
 
-/-- Each element `a : S` has an `M`-multiple which is an integer.
+/--
+Each element `a : S` has an `M`-multiple which is an integer.
 
 This version multiplies `a` on the right, matching the argument order in `LocalizationMap.surj`.
 -/
@@ -75,7 +78,8 @@ theorem exists_integer_multiple' (a : S) : ∃ b : M, IsInteger R (a * algebraMa
   let ⟨⟨Num, denom⟩, h⟩ := IsLocalization.surj _ a
   ⟨denom, Set.mem_range.mpr ⟨Num, h.symm⟩⟩
 
-/-- Each element `a : S` has an `M`-multiple which is an integer.
+/--
+Each element `a : S` has an `M`-multiple which is an integer.
 
 This version multiplies `a` on the left, matching the argument order in the `SMul` instance.
 -/
@@ -150,7 +154,7 @@ theorem finsetIntegerMultiple_image [DecidableEq R] (s : Finset S) :
   rw [Finset.coe_image]
   ext
   constructor
-  · rintro ⟨_, ⟨x, -, rfl⟩, rfl⟩
+  · rintro ⟨-, ⟨x, -, rfl⟩, rfl⟩
     rw [map_integerMultiple]
     exact Set.mem_image_of_mem _ x.prop
   · rintro ⟨x, hx, rfl⟩
@@ -158,7 +162,7 @@ theorem finsetIntegerMultiple_image [DecidableEq R] (s : Finset S) :
 
 @[simp]
 theorem card_finsetIntegerMultiple [DecidableEq R] (s : Finset S) :
-    (finsetIntegerMultiple M s).card = s.card :=
+    #(finsetIntegerMultiple M s) = #s :=
   (Finset.card_image_of_injective _ (integerMultiple_injective M s id injective_id)).trans
     Finset.card_attach
 

@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.ZMod.QuotientGroup
 
@@ -18,7 +17,7 @@ This file defines the minimum order of an element of a monoid.
 
 * `Monoid.minOrder`: The minimum order of an element of a given monoid.
 * `Monoid.minOrder_eq_top`: The minimum order is infinite iff the monoid is torsion-free.
-* `ZMod.minOrder`: The minimum order of $ℤ/nℤ$ is the smallest factor of `n`, unless `n = 0, 1`.
+* `ZMod.minOrder`: The minimum order of `ℤ/nℤ` is the smallest factor of `n`, unless `n = 0, 1`.
 -/
 
 @[expose] public section
@@ -75,7 +74,7 @@ lemma minOrder_eq_top [IsMulTorsionFree G] : minOrder G = ⊤ := by
 end Group
 
 section CommGroup
-variable [CommGroup G] {s : Subgroup G}
+variable [CommGroup G]
 
 @[to_additive (attr := simp)]
 lemma minOrder_eq_top_iff : minOrder G = ⊤ ↔ IsMulTorsionFree G := by

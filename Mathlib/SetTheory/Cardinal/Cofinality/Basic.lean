@@ -5,7 +5,6 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
@@ -17,13 +16,13 @@ cardinality of a cofinal subset.
 
 public noncomputable section
 
-open Function Cardinal Set Order
+open Cardinal Set Order
 
 universe u v w
 
 variable {α γ : Type u} {β : Type v}
 
-/-! ### Cofinality of orders -/
+/-! ## Cofinality of orders -/
 
 namespace Order
 section Preorder
@@ -46,15 +45,11 @@ theorem le_lift_cof_iff {c : Cardinal.{max u v}} :
 theorem le_cof_iff {c : Cardinal} : c ≤ cof α ↔ ∀ s : Set α, IsCofinal s → c ≤ #s := by
   simpa using @le_lift_cof_iff.{u, u} α _ c
 
-@[deprecated (since := "2026-02-18")] alias le_cof := le_cof_iff
-
 variable (α) in
 /-- Every well-order has a cofinal subset of cardinal `cof α`. -/
 theorem exists_cof_eq : ∃ s : Set α, IsCofinal s ∧ #s = cof α := by
   obtain ⟨s, hs⟩ := ciInf_mem fun s : {s : Set α // IsCofinal s} ↦ #s
-  exact ⟨s.1, s.2, hs⟩
-
-@[deprecated (since := "2026-05-25")] alias cof_eq := exists_cof_eq
+  exact ⟨s.val, s.property, hs⟩
 
 variable (α) in
 theorem cof_le_cardinalMk : cof α ≤ #α :=
@@ -124,19 +119,19 @@ theorem lift_cof_congr_of_strictMono {f : α → β} (hf : StrictMono f) (hf' : 
   · have H (x : s) : ∃ y : α, x ≤ f y := by simpa using hf' x
     choose g hg using H
     refine (lift_le.2 <| cof_le (s := range g) fun a ↦ ?_).trans mk_range_le_lift
-    obtain ⟨_, ⟨b, rfl⟩, hb⟩ := hf' (f a)
+    obtain ⟨-, ⟨b, rfl⟩, hb⟩ := hf' (f a)
     obtain ⟨c, hc, hc'⟩ := hs (f b)
     refine ⟨_, Set.mem_range_self ⟨c, hc⟩, ?_⟩
     rw [← hf.le_iff_le]
     exact hb.trans (hc'.trans (hg ⟨c, hc⟩))
-  · exact (lift_le.2 <| cof_le (hs.image hf.monotone hf')).trans mk_image_le_lift
+  · exact (lift_le.2 <| cof_le (hs.image_of_monotone hf.monotone hf')).trans mk_image_le_lift
 
 theorem cof_congr_of_strictMono {f : α → γ} (hf : StrictMono f) (hf' : IsCofinal (range f)) :
     cof α = cof γ := by
   simpa using lift_cof_congr_of_strictMono hf hf'
 
 theorem cof_eq_of_isCofinal {s : Set α} (hs : IsCofinal s) : cof s = cof α :=
-  cof_congr_of_strictMono (Subtype.strictMono_coe _) (by simpa)
+  cof_congr_of_strictMono (Subtype.val_strictMono _) (by simpa)
 
 @[simp]
 theorem cof_lt_aleph0_iff : cof α < ℵ₀ ↔ cof α ≤ 1 := by
@@ -181,15 +176,8 @@ theorem OrderIso.lift_cof_congr (f : α ≃o β) :
     Cardinal.lift.{v} (Order.cof α) = Cardinal.lift.{u} (Order.cof β) :=
   f.to_galoisConnection.cof_le_lift.antisymm (f.symm.to_galoisConnection.cof_le_lift)
 
-@[deprecated (since := "2026-03-20")] alias OrderIso.lift_cof_eq := OrderIso.lift_cof_congr
-
 theorem OrderIso.cof_congr (f : α ≃o γ) : Order.cof α = Order.cof γ := by
   simpa using f.lift_cof_congr
-
-@[deprecated (since := "2026-03-20")] alias OrderIso.cof_eq := OrderIso.cof_congr
-
-@[deprecated (since := "2026-02-18")] alias RelIso.cof_eq_lift := OrderIso.lift_cof_congr
-@[deprecated (since := "2026-02-18")] alias RelIso.cof_eq := OrderIso.cof_congr
 
 end Congr
 
@@ -200,7 +188,7 @@ theorem isCofinal_of_isCofinal_sUnion {α : Type*} [LinearOrder α] {s : Set (Se
   contrapose! h₂
   simp_rw [not_isCofinal_iff] at h₂
   choose f hf using h₂
-  refine (cof_le (s := range fun x ↦ f x.1 x.2) fun a ↦ ?_).trans mk_range_le
+  refine (cof_le (s := range fun x ↦ f x.val x.property) fun a ↦ ?_).trans mk_range_le
   obtain ⟨b, ⟨t, ht, hb⟩, hab⟩ := h₁ a
   simpa using ⟨t, ht, hab.trans (hf t ht b hb).le⟩
 
@@ -209,5 +197,5 @@ then `s` has a cofinal member. -/
 theorem isCofinal_of_isCofinal_iUnion {α : Type*} {ι} [LinearOrder α] {s : ι → Set α}
     (h₁ : IsCofinal (⋃ i, s i)) (h₂ : #ι < Order.cof α) : ∃ i, IsCofinal (s i) := by
   rw [← sUnion_range] at h₁
-  obtain ⟨_, ⟨i, rfl⟩, h⟩ := isCofinal_of_isCofinal_sUnion h₁ (mk_range_le.trans_lt h₂)
+  obtain ⟨-, ⟨i, rfl⟩, h⟩ := isCofinal_of_isCofinal_sUnion h₁ (mk_range_le.trans_lt h₂)
   exact ⟨i, h⟩

@@ -5,8 +5,8 @@ Authors: Antoine Chambert-Loir, Johan Commelin, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 /-!
@@ -17,15 +17,14 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
   if its coefficients are relatively prime.
 
 * For `c : n →₀ R`, `MvPolynomial.sumSMulX c` is the linear polynomial
-  $\sum_i c_i X_i$ of $R[X_1\dots,X_n]$.
-
+  $`\sum_i c_i X_i` of $`R[X_1\dots,X_n]`.
 * `MvPolynomial.irreducible_sumSMulX` : if the support of `c` is nontrivial,
   if `R` is a domain,
   and if the only common divisors to all `c i` are units,
   then `MvPolynomial.sumSMulX c` is irreducible.
 
 * For `c : n →₀ R`, `MvPolynomial.sumXSMulY c` is the quadratic polynomial
-  $\sum_i c_i X_i Y_i$ of $R[X_1\dots,X_n,Y_1,\dots,Y_n]$.
+  $`\sum_i c_i X_i Y_i` of $`R[X_1\dots,X_n,Y_1,\dots,Y_n]`.
   It is constructed as an object of `MvPolynomial (n ⊕ n) R`,
   the first component of `n ⊕ n` represents the `X` indeterminates,
   and the second component represents the `Y` indeterminates.
@@ -39,20 +38,17 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 ## TODO
 
 * Treat the case of diagonal quadratic polynomials,
-  $ \sum c_i X_i ^ 2$. For irreducibility, one will need that
+  $`\sum c_i X_i ^ 2`. For irreducibility, one will need that
   there are at least 3 nonzero values of `c`,
   and that the only common divisors to all `c i` are units.
 
 * Addition of quadratic polynomial of both kinds are relevant too.
-
 * Prove, over a field, that a polynomial of degree at most 2 whose quadratic
   part has rank at least 3 is irreducible.
-
 * Cases of ranks 1 and 2 can be treated as well, but the answer depends
   on the terms of degree 0 and 1.
-  Eg, $X^2-Y$ is irreducible, but $X^2$, $X^2-1$, $X^2-Y^2$ are not.
-  And $X^2+Y^2$ is irreducible over the reals but not over the complex numbers.
-
+  Eg, $`X^2-Y` is irreducible, but $`X^2`, $`X^2-1`, $`X^2-Y^2` are not.
+  And $`X^2+Y^2` is irreducible over the reals but not over the complex numbers.
 -/
 
 @[expose] public section
@@ -102,34 +98,32 @@ lemma irreducible_of_disjoint_support [IsDomain R]
   have hf : f = φ * X i + ψ := by grind only
   have hφ : φ * X i = monomial d (f.coeff d) := by
     nth_rw 1 [← Finsupp.erase_add_single i d]; simp [φ, monomial_add_single, hdi, d₀]
-  have hdψ (k) : ψ.coeff k = if d = k then 0 else f.coeff k := by
+  have hdψ (k) : ψ.coeff k = if k = d then 0 else f.coeff k := by
     simp +contextual [ψ, hφ, sub_eq_iff_eq_add, ite_add_ite]
   rw [hf]
   apply irreducible_mul_X_add
   · grind only [monomial_eq_zero]
   · simp [φ, hfd, d₀, hdi]
-  · suffices ∀ x, d ≠ x → x ∈ f.support → i ∉ x.support by
+  · suffices ∀ x, x ≠ d → x ∈ f.support → i ∉ x.support by
       simpa [mem_vars_iff_mem_support, hdψ] using this
     exact fun x hxd hx hix ↦
-      Finset.disjoint_iff_ne.mp (disjoint hd hx hxd) i (by simp [hdi]) _ hix rfl
+      Finset.disjoint_iff_ne.mp (disjoint hd hx hxd.symm) i (by simp [hdi]) _ hix rfl
   · rintro p hpφ ⟨q, hq⟩
     obtain ⟨m, b, hm, hb, rfl⟩ := (dvd_monomial_iff_exists hfd).mp hpφ
     obtain ⟨d₂, hd₂, H⟩ := nontrivial.exists_ne d
     obtain rfl : m = 0 := by
-      have aux : coeff d₂ ψ ≠ 0 := by simpa [hdψ, H.symm] using hd₂
+      have aux : ψ.coeff d₂ ≠ 0 := by simpa [hdψ, H] using hd₂
       simp only [hq, coeff_monomial_mul', ne_eq, ite_eq_right_iff, Classical.not_imp] at aux
       simpa using disjoint hd₂ hd H (Finsupp.support_mono aux.1)
         ((Finsupp.support_mono hm).trans (d.support.erase_subset i))
     have hb' : IsUnit b := isPrimitive _ fun k ↦
-      if hk : k = d then hk ▸ hb else hf ▸ by simp [hq, hφ, Ne.symm hk]
+      if hk : k = d then hk ▸ hb else hf ▸ by simp [hq, hφ, hk]
     simpa
 
 end
 
 section
-/-! ## The quadratic polynomial $$\sum_{i=1}^n X_i Y_i$$. -/
-
-open Polynomial
+/-! ## The quadratic polynomial $$`\sum_{i=1}^n X_i Y_i`. -/
 
 variable {n : Type*} {R : Type*} [CommRing R]
 
@@ -156,7 +150,7 @@ Named to avoid collision with `MvPolynomial.instModule` from `Mathlib.RingTheory
 noncomputable instance instModuleSelf : Module R (MvPolynomial n R) :=
   inferInstanceAs <| Module R (AddMonoidAlgebra R (n →₀ ℕ))
 
-/-- The linear polynomial $$\sum_i c_i X_i$$. -/
+/-- The linear polynomial $$`\sum_i c_i X_i`. -/
 noncomputable def sumSMulX :
     (n →₀ R) →ₗ[R] MvPolynomial n R :=
   Finsupp.linearCombination R X
@@ -168,9 +162,9 @@ theorem coeff_sumSMulX (i : n) :
   rw [Finset.sum_eq_single i _ (by simp)]
   · simp
   intro j hj hji
-  rw [coeff_smul, coeff_X, ite_eq_right]
+  rw [AddMonoidAlgebra.coeff_smul_apply, coeff_X, ite_eq_right]
   · simp
-  · rwa [Finsupp.single_left_inj Nat.one_ne_zero]
+  · rwa [Finsupp.single_left_inj Nat.one_ne_zero, eq_comm]
 
 theorem irreducible_sumSMulX [IsDomain R]
     (hc_nonempty : c.support.Nonempty)
@@ -189,13 +183,13 @@ theorem irreducible_sumSMulX [IsDomain R]
       simp only [Finsupp.mem_support_iff] at hi
       specialize h (Finsupp.single i 1) (by
         rwa [mem_support_iff, coeff_sumSMulX]) i
-      simp only [Finsupp.single_eq_same, one_ne_zero] at h
+      simp at h
   · intro r hr
     apply hc_gcd
     intro i
     simpa [coeff_sumSMulX] using hr (Finsupp.single i 1)
 
-/-- The quadratic polynomial $$\sum_i c_i X_i Y_i$$. -/
+/-- The quadratic polynomial $$`\sum_i c_i X_i Y_i`. -/
 noncomputable def sumSMulXSMulY :
     (n →₀ R) →ₗ[R] MvPolynomial (n ⊕ n) R :=
   Finsupp.linearCombination R (fun i ↦ X (.inl i) * X (.inr i))
@@ -213,11 +207,11 @@ theorem irreducible_sumSMulXSMulY [IsDomain R]
      fun i j ↦ by simp +contextual [Finsupp.ext_iff, Finsupp.single_apply, ite_eq_iff']⟩
   have aux : sumSMulXSMulY c = .ofCoeff (c.embDomain ι) := by
     rw [← Finsupp.sum_single (Finsupp.embDomain _ _)]
-    simp [Finsupp.sum_embDomain, sumSMulXSMulY, X, monomial_mul,
+    simp [Finsupp.sum_embDomain, sumSMulXSMulY, X, monomial_mul_monomial,
       Finsupp.linearCombination_apply, smul_monomial, ι]
     rfl
-  have hcoeff (i : n) : coeff (ι i) (sumSMulXSMulY c) = c i := by
-    simp [aux, coeff, Finsupp.embDomain_apply]
+  have hcoeff (i : n) : (sumSMulXSMulY c).coeff (ι i) = c i := by
+    simp [aux, Finsupp.embDomain_apply]
   have hsupp : (sumSMulXSMulY c).support = c.support.map ι := by
     simp [aux, support, Finsupp.support_embDomain]
   obtain ⟨a, ha⟩ := hc.nonempty

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.Lex
 public import Mathlib.Order.WellFounded
+public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 
 /-!
@@ -26,11 +27,12 @@ This file defines the lexicographic and colexicographic orders for Pi types.
 ## See also
 
 Related files are:
+
 * `Data.Finset.Colex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
-* `Data.Sigma.Order`: Lexicographic order on `Σₗ i, α i`.
-* `Data.PSigma.Order`: Lexicographic order on `Σₗ' i, α i`.
-* `Data.Prod.Lex`: Lexicographic order on `α × β`.
+* `Order.Sigma`: Lexicographic order on `Σₗ i, α i`.
+* `Order.PSigma`: Lexicographic order on `Σₗ' i, α i`.
+* `Order.Prod.Lex.Basic`: Lexicographic order on `α × β`.
 -/
 
 @[expose] public section
@@ -41,18 +43,22 @@ variable {ι : Type*} {β : ι → Type*} (r : ι → ι → Prop) (s : ∀ {i},
 
 namespace Pi
 
-/-- The lexicographic relation on `Π i : ι, β i`, where `ι` is ordered by `r`,
+/--
+The lexicographic relation on `Π i : ι, β i`, where `ι` is ordered by `r`,
 and each `β i` is ordered by `s`.
 
 The `<` relation on `Lex (∀ i, β i)` is `Pi.Lex (· < ·) (· < ·)`, while the `<` relation on
-`Colex (∀ i, β i)` is `Pi.Lex (· > ·) (· < ·)`. -/
+`Colex (∀ i, β i)` is `Pi.Lex (· > ·) (· < ·)`.
+-/
 protected def Lex (x y : ∀ i, β i) : Prop :=
   ∃ i, (∀ j, r j i → x j = y j) ∧ s (x i) (y i)
 
 /- This unfortunately results in a type that isn't delta-reduced, so we keep the notation out of the
 basic API, just in case -/
 /-- The notation `Πₗ i, α i` refers to a pi type equipped with the lexicographic order. -/
-notation3 (prettyPrint := false) "Πₗ " (...) ", " r:(scoped p => Lex (∀ i, p i)) => r
+-- The type ascription on `p` lets the delaborator generator elaborate the expansion.
+notation3 "Πₗ " (...) ", " r:(scoped p => Lex (∀ i, (p : (_ : (_ : Type _)) → Type _) i)) =>
+  r
 
 theorem lex_lt_of_lt_of_preorder [∀ i, Preorder (β i)] {r} (hwf : WellFounded r) {x y : ∀ i, β i}
     (hlt : x < y) : ∃ i, (∀ j, r j i → x j ≤ y j ∧ y j ≤ x j) ∧ x i < y i :=
@@ -69,7 +75,7 @@ theorem lex_iff_of_unique [Unique ι] [∀ i, LT (β i)] {r} [Std.Irrefl r] {x y
     Pi.Lex r (· < ·) x y ↔ x default < y default := by
   simp [Pi.Lex, Unique.forall_iff, Unique.exists_iff, irrefl]
 
-theorem trichotomous_lex [∀ i, Std.Trichotomous (α := β i) s] (wf : WellFounded r) :
+theorem trichotomous_lex [∀ i, Std.Trichotomous (α := β i) s] [wf : WellFounded r] :
     Std.Trichotomous (Pi.Lex r @s) :=
   { trichotomous a b hab hba := by
       by_contra! h
@@ -80,15 +86,20 @@ theorem trichotomous_lex [∀ i, Std.Trichotomous (α := β i) s] (wf : WellFoun
       exact hba ⟨i, (hri · · |>.symm), Not.imp_symm this <| wf.min_mem {i | a i ≠ b i} h⟩ }
 
 /-
-These instances are leaky, because they define the relation on `∀ i, β i` instead of
-`Lex (∀ i, β i)`/`Colex (∀ i, β i)`. So, we would like to mark them `@[semireducible]`.
-But the linter doesn't allow this, so we wrap them in `id` instead.
+These instances are leaky because `Lex (∀ i, β i)`/`Colex (∀ i, β i)` leaks through to  `∀ i, β i`.
+So, we mark them `@[semireducible]`.
 -/
+set_option allowUnsafeReducibility true in
+set_option warn.classDefReducibility false in
+@[semireducible]
 instance [LT ι] [∀ a, LT (β a)] : LT (Lex (∀ i, β i)) :=
-  id ⟨Pi.Lex (· < ·) (· < ·)⟩
+  ⟨Pi.Lex (· < ·) (· < ·)⟩
 
+set_option allowUnsafeReducibility true in
+set_option warn.classDefReducibility false in
+@[semireducible]
 instance [LT ι] [∀ a, LT (β a)] : LT (Colex (∀ i, β i)) :=
-  id ⟨Pi.Lex (· > ·) (· < ·)⟩
+  ⟨Pi.Lex (· > ·) (· < ·)⟩
 
 -- If `Lex` and `Colex` are ever made into one-field structures, we need a `CoeFun` instance.
 -- This will make `x i` syntactically equal to `ofLex x i` for `x : Πₗ i, α i`, thus making
@@ -133,7 +144,7 @@ instance [LinearOrder ι] [∀ a, PartialOrder (β a)] : PartialOrder (Colex (�
 noncomputable instance Lex.linearOrder [LinearOrder ι] [WellFoundedLT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Lex (∀ i, β i)) :=
   @linearOrderOfSTO (Πₗ i, β i) (· < ·)
-    { trichotomous := (trichotomous_lex _ _ IsWellFounded.wf).1 } (Classical.decRel _)
+    { trichotomous := (trichotomous_lex _ _).trichotomous } (Classical.decRel _)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `Colex (∀ i, α i)` is a linear order if the original order has well-founded `>`. -/
@@ -141,13 +152,11 @@ noncomputable instance Colex.linearOrder [LinearOrder ι] [WellFoundedGT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Colex (∀ i, β i)) :=
   Lex.linearOrder (ι := ιᵒᵈ)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem lex_le_iff_of_unique [Unique ι] [LinearOrder ι] [∀ i, PartialOrder (β i)]
     {x y : Lex (∀ i, β i)} : x ≤ y ↔ x default ≤ y default := by
   simp_rw [le_iff_lt_or_eq, Pi.Lex.lt_iff_of_unique, ← ofLex_inj, funext_iff, Unique.forall_iff,
     ofLex_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem colex_le_iff_of_unique [Unique ι] [LinearOrder ι] [∀ i, PartialOrder (β i)]
     {x y : Colex (∀ i, β i)} : x ≤ y ↔ x default ≤ y default := by
   simp_rw [le_iff_lt_or_eq, Pi.Colex.lt_iff_of_unique, ← ofColex_inj, funext_iff, Unique.forall_iff,
@@ -163,14 +172,14 @@ variable [WellFoundedLT ι]
 
 theorem toLex_monotone : Monotone (@toLex (∀ i, β i)) := fun a b h =>
   or_iff_not_imp_left.2 fun hne =>
-    let ⟨i, hi, hl⟩ := IsWellFounded.wf.has_min (r := (· < ·)) { i | a i ≠ b i }
+    let ⟨i, hi, hl⟩ := WellFounded.has_min inferInstance (r := (· < ·)) { i | a i ≠ b i }
       (Function.ne_iff.1 hne)
     ⟨i, fun j hj => by
       contrapose! hl
       exact ⟨j, hl, hj⟩, (h i).lt_of_ne hi⟩
 
 theorem toLex_strictMono : StrictMono (@toLex (∀ i, β i)) := fun a b h =>
-  let ⟨i, hi, hl⟩ := IsWellFounded.wf.has_min (r := (· < ·)) { i | a i ≠ b i }
+  let ⟨i, hi, hl⟩ := WellFounded.has_min inferInstance (r := (· < ·)) { i | a i ≠ b i }
     (Function.ne_iff.1 h.ne)
   ⟨i, fun j hj => by
     contrapose! hl
@@ -198,12 +207,10 @@ theorem toLex_update_lt_self_iff : toLex (update x i a) < toLex x ↔ a < x i :=
     exact h.false
   rwa [update_self] at h
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem le_toLex_update_self_iff : toLex x ≤ toLex (update x i a) ↔ x i ≤ a := by
   simp_rw [le_iff_lt_or_eq, lt_toLex_update_self_iff, toLex_inj, eq_update_self_iff]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toLex_update_le_self_iff : toLex (update x i a) ≤ toLex x ↔ a ≤ x i := by
   simp_rw [le_iff_lt_or_eq, toLex_update_lt_self_iff, toLex_inj, update_eq_self_iff]
@@ -246,7 +253,7 @@ end Colex
 end PartialOrder
 
 section LinearOrder
-variable [LinearOrder ι] {x y : ∀ i, β i} {i : ι} {a : β i} [∀ i, LinearOrder (β i)]
+variable [LinearOrder ι] {x y : ∀ i, β i} {i : ι} [∀ i, LinearOrder (β i)]
 
 section Lex
 
@@ -317,7 +324,7 @@ instance [Preorder ι] [∀ i, LT (β i)] [∀ i, DenselyOrdered (β i)] :
   inferInstanceAs (DenselyOrdered (Lex (∀ i : ιᵒᵈ, β (OrderDual.toDual i))))
 
 set_option backward.isDefEq.respectTransparency.types false in
-theorem Lex.noMaxOrder' [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
+theorem Lex.noMaxOrder [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
     NoMaxOrder (Lex (∀ i, β i)) :=
   ⟨fun a => by
     let ⟨b, hb⟩ := exists_gt (a i)
@@ -325,10 +332,14 @@ theorem Lex.noMaxOrder' [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (�
     exact ⟨Function.update a i b, i, fun j hj =>
       (Function.update_of_ne hj.ne b a).symm, by rwa [Function.update_self i b]⟩⟩
 
+@[deprecated (since := "2026-11-23")] alias Lex.noMaxOrder' := Pi.Lex.noMaxOrder
+
 set_option backward.isDefEq.respectTransparency.types false in
-theorem Colex.noMaxOrder' [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
+theorem Colex.noMaxOrder [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
     NoMaxOrder (Colex (∀ i, β i)) :=
-  Lex.noMaxOrder' (ι := ιᵒᵈ) i
+  Lex.noMaxOrder (ι := ιᵒᵈ) i
+
+@[deprecated (since := "2026-11-23")] alias Colex.noMaxOrder' := Pi.Colex.noMaxOrder
 
 instance [LinearOrder ι] [WellFoundedLT ι] [Nonempty ι] [∀ i, PartialOrder (β i)]
     [∀ i, NoMaxOrder (β i)] : NoMaxOrder (Lex (∀ i, β i)) :=
@@ -356,7 +367,7 @@ instance [LinearOrder ι] [WellFoundedGT ι] [Nonempty ι] [∀ i, PartialOrder 
 smaller than the original function. -/
 theorem lex_desc {α} [Preorder ι] [DecidableEq ι] [LT α] {f : ι → α} {i j : ι} (h₁ : i ≤ j)
     (h₂ : f j < f i) : toLex (f ∘ Equiv.swap i j) < toLex f :=
-  ⟨i, fun _ hik => congr_arg f (Equiv.swap_apply_of_ne_of_ne hik.ne (hik.trans_le h₁).ne), by
+  ⟨i, fun _ hik => congr(f $(Equiv.swap_apply_of_ne_of_ne hik.ne (hik.trans_le h₁).ne)), by
     simpa only [Pi.toLex_apply, Function.comp_apply, Equiv.swap_apply_left] using h₂⟩
 
 /-- If we swap two strictly increasing values in a function, then the result is colexicographically

@@ -8,6 +8,9 @@ import Mathlib.CategoryTheory.MarkovCategory.Basic
 import Mathlib.CategoryTheory.CopyDiscardCategory.Cartesian
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for Markov Categories
 
@@ -19,7 +22,6 @@ Tests for the Markov category and copy-discard category implementation.
 * Comonoid laws: comultiplication and counit axioms
 * Markov category laws: naturality of discard and terminal unit
 * Simp automation for comonoid and discard naturality
-
 -/
 
 universe u
@@ -28,10 +30,10 @@ open CategoryTheory MonoidalCategory CopyDiscardCategory ComonObj IsCommComonObj
 
 section BasicTests
 
-/-- CartesianMonoidalCategory instance exists for Type* -/
+/-- CartesianMonoidalCategory instance exists for `Type*` -/
 example : CartesianMonoidalCategory (Type u) := inferInstance
 
-/-- CopyDiscardCategory instance for Type* via cartesian structure -/
+/-- CopyDiscardCategory instance for `Type*` via cartesian structure -/
 example : CopyDiscardCategory (Type u) := CartesianCopyDiscard.ofCartesianMonoidalCategory
 
 end BasicTests

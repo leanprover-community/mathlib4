@@ -10,7 +10,8 @@ public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.RingTheory.RingHom.QuasiFinite
-public import Mathlib.RingTheory.ZariskisMainTheorem
+
+import Mathlib.RingTheory.ZariskisMainTheorem
 
 /-!
 # Quasi-finite morphisms
@@ -24,16 +25,17 @@ Note that this does not require `f` to be quasi-compact nor locally of finite ty
 We prove that this is stable under composition and base change, and is right cancellative.
 
 ## Main results
-- `AlgebraicGeometry.LocallyQuasiFinite` : The class of locally quasi-finite morphisms.
-- `AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton`:
+
+* `AlgebraicGeometry.LocallyQuasiFinite` : The class of locally quasi-finite morphisms.
+* `AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton`:
   Locally quasi-finite morphisms have discrete fibers.
-- `AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton`:
+* `AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton`:
   Quasi-finite, quasi-compact morphisms have finite fibers.
-- `AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber`: If `f` is quasi-compact,
+* `AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber`: If `f` is quasi-compact,
   then `f` is locally quasi-finite iff all the fibers `f⁻¹(x)` are `κ(x)`-finite.
-- `AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
+* `AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
   If `f` is locally of finite type, then `f` is locally quasi-finite iff `f` has discrete fibers.
-- `AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton`:
+* `AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton`:
   If `f` is of finite type, then `f` is locally quasi-finite iff `f` has finite fibers.
 -/
 
@@ -60,11 +62,11 @@ Being locally quasi-finite implies that `f` has discrete fibers
 (via `f.isDiscrete_preimage_singleton`).
 The converse holds under various scenarios:
 
-- `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
+* `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
   If `f` is quasi-compact, this is equivalent to `f ⁻¹ {x}` being `κ(x)`-finite for all `x`.
-- `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
+* `locallyQuasiFinite_iff_isDiscrete_preimage_singleton`:
   If `f` is locally of finite type, this is equivalent to `f` having discrete fibers.
-- `locallyQuasiFinite_iff_finite_preimage_singleton`:
+* `locallyQuasiFinite_iff_finite_preimage_singleton`:
   If `f` is of finite type, this is equivalent to `f` having finite fibers.
 -/
 @[mk_iff]
@@ -73,30 +75,38 @@ class LocallyQuasiFinite : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.QuasiFinite
 
-instance : HasRingHomProperty @LocallyQuasiFinite RingHom.QuasiFinite where
+/-- The morphism property `LocallyQuasiFinite`. -/
+abbrev locallyQuasiFinite : MorphismProperty Scheme.{u} := @LocallyQuasiFinite
+
+@[simp]
+lemma locallyQuasiFinite_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    locallyQuasiFinite f ↔ LocallyQuasiFinite f := Iff.rfl
+
+instance : HasRingHomProperty locallyQuasiFinite RingHom.QuasiFinite where
   isLocal_ringHomProperty := RingHom.QuasiFinite.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
     simp [locallyQuasiFinite_iff, affineLocally_iff_affineOpens_le, affineOpens]
 
-instance : MorphismProperty.IsStableUnderComposition @LocallyQuasiFinite :=
+instance : MorphismProperty.IsStableUnderComposition locallyQuasiFinite :=
   HasRingHomProperty.stableUnderComposition RingHom.QuasiFinite.stableUnderComposition
 
 instance {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [LocallyQuasiFinite f] [LocallyQuasiFinite g] : LocallyQuasiFinite (f ≫ g) :=
   MorphismProperty.comp_mem _ f g ‹_› ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := low) [IsFinite f] : LocallyQuasiFinite f := by
-  rw [HasAffineProperty.eq_targetAffineLocally @IsFinite] at ‹IsFinite f›
-  rw [HasRingHomProperty.eq_affineLocally @LocallyQuasiFinite]
+  rw [← isFinite_apply,
+    HasAffineProperty.eq_targetAffineLocally isFinite] at ‹IsFinite f›
+  rw [← locallyQuasiFinite_apply,
+    HasRingHomProperty.eq_affineLocally locallyQuasiFinite]
   refine ((targetAffineLocally_affineAnd_eq_affineLocally
     RingHom.QuasiFinite.propertyIsLocal).le f ?_).2
   exact targetAffineLocally_affineAnd_le (fun hf ↦ .of_finite hf) f ‹_›
 
 instance (priority := low) [IsImmersion f] : LocallyQuasiFinite f := by
   rw [← f.liftCoborder_ι]
-  have := HasRingHomProperty.of_isOpenImmersion (P := @LocallyQuasiFinite)
+  have := HasRingHomProperty.of_isOpenImmersion (P := locallyQuasiFinite)
     RingHom.QuasiFinite.holdsForLocalizationAway.containsIdentities (f := f.coborderRange.ι)
   infer_instance
 
@@ -109,31 +119,28 @@ theorem LocallyQuasiFinite.comp_iff {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     LocallyQuasiFinite (f ≫ g) ↔ LocallyQuasiFinite f :=
   ⟨fun _ ↦ .of_comp f g, fun _ ↦ inferInstance⟩
 
-instance : MorphismProperty.IsMultiplicative @LocallyQuasiFinite where
+instance : MorphismProperty.IsMultiplicative locallyQuasiFinite where
   id_mem _ := inferInstance
 
-instance : MorphismProperty.IsStableUnderBaseChange @LocallyQuasiFinite :=
+instance : MorphismProperty.IsStableUnderBaseChange locallyQuasiFinite :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.QuasiFinite.isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyQuasiFinite g] :
     LocallyQuasiFinite (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  locallyQuasiFinite.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance {X Y S : Scheme} (f : X ⟶ S) (g : Y ⟶ S) [LocallyQuasiFinite f] :
     LocallyQuasiFinite (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  locallyQuasiFinite.pullback_snd f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (V : Y.Opens) [LocallyQuasiFinite f] : LocallyQuasiFinite (f ∣_ V) :=
-  IsZariskiLocalAtTarget.restrict ‹_› V
+  IsZariskiLocalAtTarget.restrict (P := locallyQuasiFinite) ‹_› V
 
 instance (U : X.Opens) (V : Y.Opens) (e) [LocallyQuasiFinite f] :
     LocallyQuasiFinite (f.resLE V U e) := by
   delta Scheme.Hom.resLE; infer_instance
 
-instance : MorphismProperty.Respects @LocallyQuasiFinite @IsOpenImmersion :=
+instance : MorphismProperty.Respects locallyQuasiFinite @IsOpenImmersion :=
   HasRingHomProperty.respects_isOpenImmersion
   (RingHom.QuasiFinite.stableUnderComposition.stableUnderCompositionWithLocalizationAway
     RingHom.QuasiFinite.holdsForLocalizationAway).1
@@ -174,9 +181,6 @@ instance [LocallyQuasiFinite f] [QuasiCompact f] (y : Y) : IsArtinianScheme (f.f
 lemma Scheme.Hom.finite_preimage_singleton [LocallyQuasiFinite f] [QuasiCompact f] (y : Y) :
     (f ⁻¹' {y}).Finite := by
   simpa [Scheme.Hom.range_fiberι] using Set.finite_univ.image (f.fiberι y)
-
-@[deprecated (since := "2026-02-05")]
-alias IsFinite.finite_preimage_singleton := Scheme.Hom.finite_preimage_singleton
 
 lemma Scheme.Hom.finite_preimage [LocallyQuasiFinite f] [QuasiCompact f]
     {s : Set Y} (hs : s.Finite) : (f ⁻¹' s).Finite :=
@@ -220,13 +224,12 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
       this (f := pullback.snd _ _) (fun x ↦ ?_) ⟨_, rfl⟩
     have (x : Y) : IsLocallyArtinian (f.fiber x) :=
       .of_locallyQuasiFinite (f.fiberToSpecResidueField x)
-    refine (MorphismProperty.cancel_right_of_respectsIso @LocallyQuasiFinite _
+    refine (MorphismProperty.cancel_right_of_respectsIso locallyQuasiFinite _
       (Spec.map ((Y.affineCover.f i).residueFieldMap _))).mp ?_
     let g : (pullback.snd f (Y.affineCover.f i)).fiber x ⟶ f.fiber (Y.affineCover.f i x) :=
       pullback.map _ _ _ _ (pullback.fst _ _) (Spec.map ((Y.affineCover.f i).residueFieldMap _))
         (Y.affineCover.f i) (by simp [pullback.condition]) (by simp)
-    have : IsClosedImmersion g := .of_isPreimmersion _ (isClosed_discrete _)
-    convert! (inferInstance : LocallyQuasiFinite <| g ≫ f.fiberToSpecResidueField _) using 1
+    convert (inferInstance : LocallyQuasiFinite <| g ≫ f.fiberToSpecResidueField _) using 1
     simp [g, Hom.fiberToSpecResidueField]
   obtain ⟨R, rfl⟩ := hY
   wlog hX : ∃ S, X = Spec S
@@ -236,7 +239,6 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
       .of_locallyQuasiFinite (f.fiberToSpecResidueField x)
     let g : (X.affineCover.f i ≫ f).fiber x ⟶ f.fiber x :=
       pullback.map _ _ _ _ (X.affineCover.f i) (𝟙 _) (𝟙 _) (by simp) (by simp)
-    have : IsClosedImmersion g := .of_isPreimmersion _ (isClosed_discrete _)
     convert (inferInstance : LocallyQuasiFinite <| g ≫ f.fiberToSpecResidueField _)
     simp [g, Hom.fiberToSpecResidueField]
   obtain ⟨S, rfl⟩ := hX
@@ -246,21 +248,17 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
   refine ⟨fun P hP ↦ ?_⟩
   suffices LocallyQuasiFinite (Spec.map <|
       CommRingCat.ofHom <| algebraMap P.ResidueField (P.Fiber S)) by
-    simp only [HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite), CommRingCat.hom_ofHom,
+    simp only [HasRingHomProperty.Spec_iff (P := locallyQuasiFinite), CommRingCat.hom_ofHom,
       RingHom.quasiFinite_algebraMap] at this
     exact .of_quasiFinite
   obtain ⟨x, rfl⟩ : ∃ x : Spec R, P = x.asIdeal := ⟨⟨P, hP⟩, rfl⟩
   refine (MorphismProperty.arrow_mk_iso_iff _ (Arrow.isoMk ?_ ?_ ?_)).mp (hf x)
-  · refine asIso (pullback.map _ _ _ _ (𝟙 _) (Spec.map (Spec.residueFieldIso _ x).inv) (𝟙 _)
-      ?_ ?_) ≪≫ pullbackSymmetry _ _ ≪≫ pullbackSpecIso ..
+  · refine pullback.mapIso (.refl _) (Scheme.Spec.mapIso (Spec.residueFieldIso _ x).symm.op)
+      (.refl _) ?_ ?_ ≪≫ pullbackSymmetry _ _ ≪≫ pullbackSpecIso ..
     · simp; rfl
     · simp [← Spec.map_comp, fromSpecResidueField, Spec.fromSpecStalk_eq]
-  · exact asIso (Spec.map (Spec.residueFieldIso _ x).inv)
+  · exact Scheme.Spec.mapIso (Spec.residueFieldIso _ x).symm.op
   · simp [Hom.fiberToSpecResidueField]
-
-@[deprecated (since := "2026-02-15")]
-alias LocallyQuasiFinite.of_isFinite_fiberToSpecResidueField :=
-  LocallyQuasiFinite.of_fiberToSpecResidueField
 
 lemma locallyQuasiFinite_iff_isFinite_fiber {f : X ⟶ Y} [QuasiCompact f] :
     LocallyQuasiFinite f ↔ ∀ x, IsFinite (f.fiberToSpecResidueField x) :=
@@ -272,16 +270,16 @@ instance (priority := low) [IsPreimmersion f] : LocallyQuasiFinite f := by
     .of_isPreimmersion (pullback.snd _ _) (isClosed_discrete _)
   infer_instance
 
-set_option backward.isDefEq.respectTransparency.types false in
 nonrec lemma locallyQuasiFinite_iff_isDiscrete_preimage_singleton
     {f : X ⟶ Y} [LocallyOfFiniteType f] :
     LocallyQuasiFinite f ↔ ∀ x, IsDiscrete (f ⁻¹' {x}) := by
   refine ⟨fun _ ↦ f.isDiscrete_preimage_singleton, fun H ↦ ?_⟩
   change id _ -- avoid typeclass synthesis from getting stuck on the wlog hypothesis.
   wlog hY : ∃ R, Y = Spec R
-  · refine (IsZariskiLocalAtTarget.iff_of_openCover Y.affineCover).mpr fun i ↦
+  · refine (IsZariskiLocalAtTarget.iff_of_openCover
+        (P := locallyQuasiFinite) Y.affineCover).mpr fun i ↦
       this (f := pullback.snd _ _) (fun x ↦ ?_) ⟨_, rfl⟩
-    convert!
+    convert
       (H (Y.affineCover.f i x)).preimage ((pullback.fst f _).continuous.continuousOn)
         (pullback.fst f (Y.affineCover.f i)).isOpenEmbedding.injective
     ext
@@ -289,24 +287,27 @@ nonrec lemma locallyQuasiFinite_iff_isDiscrete_preimage_singleton
       -Hom.comp_base, pullback.condition]
   obtain ⟨R, rfl⟩ := hY
   wlog hX : ∃ S, X = Spec S
-  · exact (IsZariskiLocalAtSource.iff_of_openCover X.affineCover).mpr fun i ↦
+  · exact (IsZariskiLocalAtSource.iff_of_openCover
+      (P := locallyQuasiFinite) X.affineCover).mpr fun i ↦
       this _ (fun x ↦ (H x).preimage (X.affineCover.f _).continuous.continuousOn
       (X.affineCover.f _).isOpenEmbedding.injective) ⟨_, rfl⟩
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  simp only [HasRingHomProperty.Spec_iff, id_eq] at *
+  rename_i hft
+  replace hft := (HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)).mp hft
+  refine (HasRingHomProperty.Spec_iff (P := locallyQuasiFinite)).mpr ?_
   algebraize [φ.hom]
   exact (Algebra.QuasiFinite.iff_finite_comap_preimage_singleton).mpr fun x ↦
     ((Spec.map φ).isCompact_preimage_singleton _).finite (H _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 nonrec lemma LocallyQuasiFinite.of_finite_preimage_singleton
     [LocallyOfFiniteType f] (hf : ∀ x, (f ⁻¹' {x}).Finite) : LocallyQuasiFinite f := by
   change id _ -- avoid typeclass synthesis from getting stuck on the wlog hypothesis.
   wlog hY : ∃ R, Y = Spec R
-  · refine (IsZariskiLocalAtTarget.iff_of_openCover Y.affineCover).mpr fun i ↦
+  · refine (IsZariskiLocalAtTarget.iff_of_openCover
+        (P := locallyQuasiFinite) Y.affineCover).mpr fun i ↦
       this (f := pullback.snd _ _) (fun x ↦ ?_) ⟨_, rfl⟩
-    convert!
+    convert
       (hf (Y.affineCover.f i x)).preimage
         (pullback.fst f (Y.affineCover.f i)).isOpenEmbedding.injective.injOn
     ext
@@ -314,11 +315,14 @@ nonrec lemma LocallyQuasiFinite.of_finite_preimage_singleton
       -Hom.comp_base, pullback.condition]
   obtain ⟨R, rfl⟩ := hY
   wlog hX : ∃ S, X = Spec S
-  · exact (IsZariskiLocalAtSource.iff_of_openCover X.affineCover).mpr fun i ↦ this _ _
+  · exact (IsZariskiLocalAtSource.iff_of_openCover
+      (P := locallyQuasiFinite) X.affineCover).mpr fun i ↦ this _ _
       (fun x ↦ ((hf x).preimage (X.affineCover.f _).isOpenEmbedding.injective.injOn :)) ⟨_, rfl⟩
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  simp only [HasRingHomProperty.Spec_iff, id_eq] at *
+  rename_i hft
+  replace hft := (HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)).mp hft
+  refine (HasRingHomProperty.Spec_iff (P := locallyQuasiFinite)).mpr ?_
   algebraize [φ.hom]
   exact (Algebra.QuasiFinite.iff_finite_comap_preimage_singleton).mpr hf
 
@@ -342,7 +346,7 @@ variable {f} in
 set_option backward.isDefEq.respectTransparency.types false in
 lemma Scheme.Hom.QuasiFiniteAt.quasiFiniteAt
     {x : X} (hx : f.QuasiFiniteAt x) {V : X.Opens} (hV : IsAffineOpen V) {U : Y.Opens}
-    (hU : IsAffineOpen U) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V.1) :
+    (hU : IsAffineOpen U) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V.carrier) :
     (f.appLE U V hVU).hom.QuasiFiniteAt (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := by
   algebraize [(f.appLE U V hVU).hom]
   have H : (Y.presheaf.germ U _ (hVU hxV)).hom.QuasiFinite := by
@@ -354,9 +358,10 @@ lemma Scheme.Hom.QuasiFiniteAt.quasiFiniteAt
   algebraize [(X.presheaf.germ V x hxV).hom]
   have := hV.isLocalization_stalk ⟨x, hxV⟩
   let e := IsLocalization.algEquiv (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-    (X.presheaf.stalk (⟨x, hxV⟩ : V.1)) (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal)
+    (X.presheaf.stalk (⟨x, hxV⟩ : V.carrier))
+    (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal)
   rw [RingHom.QuasiFiniteAt, Algebra.QuasiFiniteAt, ← RingHom.quasiFinite_algebraMap]
-  convert! (RingHom.QuasiFinite.of_finite e.finite).comp (hx.comp H)
+  convert (RingHom.QuasiFinite.of_finite e.finite).comp (hx.comp H)
   rw [← CommRingCat.hom_comp, f.germ_stalkMap, ← X.presheaf.germ_res (homOfLE hVU) _ hxV,
     Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map_assoc, CommRingCat.hom_comp, ← RingHom.comp_assoc,
     IsScalarTower.algebraMap_eq Γ(Y, U) Γ(X, V), e.toAlgHom.comp_algebraMap.symm]
@@ -368,7 +373,7 @@ lemma Scheme.Hom.quasiFiniteAt [LocallyQuasiFinite f] (x : X) :
   introv hf
   algebraize [f]
   refine .of_comp (g := algebraMap R _) ?_
-  convert!
+  convert
     RingHom.quasiFinite_algebraMap.mpr
       (inferInstance : Algebra.QuasiFinite R (Localization.AtPrime J))
   ext; simp; rfl
@@ -389,7 +394,8 @@ lemma Scheme.Hom.quasiFiniteAt_comp_iff {Z : Scheme} {f : X ⟶ Y} {g : Y ⟶ Z}
 lemma Scheme.Hom.quasiFiniteAt_iff {f : X ⟶ Y} {x : X} :
     f.QuasiFiniteAt x ↔ LocallyQuasiFinite (X.fromSpecStalk x ≫ f) := by
   rw [← SpecMap_stalkMap_fromSpecStalk, LocallyQuasiFinite.comp_iff,
-    HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite), QuasiFiniteAt]
+    ← locallyQuasiFinite_apply,
+    HasRingHomProperty.Spec_iff (P := locallyQuasiFinite), QuasiFiniteAt]
 
 set_option backward.isDefEq.respectTransparency false in
 nonrec lemma Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber
@@ -401,7 +407,7 @@ nonrec lemma Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber
   · obtain ⟨i, y, hy⟩ := Y.affineCover.exists_eq (f x)
     obtain ⟨x, rfl, rfl⟩ := Scheme.Pullback.exists_preimage_pullback _ _ hy.symm
     let ι := Y.affineCover.f i
-    convert! this (f := pullback.snd f ι) (x := x) ⟨_, rfl⟩ using 1
+    convert this (f := pullback.snd f ι) (x := x) ⟨_, rfl⟩ using 1
     · exact (RingHom.QuasiFinite.respectsIso.arrow_mk_iso_iff
         (Scheme.stalkMapIsoOfIsPullback (.of_hasPullback f ι) x))
     have H : pullback.snd f ι ⁻¹' {pullback.snd f ι x} =
@@ -412,7 +418,7 @@ nonrec lemma Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber
     let f' : pullback.snd f ι ⁻¹' {pullback.snd f ι x} → f ⁻¹' {f (pullback.fst f ι x)} :=
       Set.MapsTo.restrict (pullback.fst f ι) _ _ fun a ha ↦ H.le ha
     have : Topology.IsOpenEmbedding f' := by
-      convert!
+      convert
         (f ⁻¹' {f (pullback.fst f ι x)}).restrictPreimage_isOpenEmbedding
           (pullback.fst f ι).isOpenEmbedding using 0
       dsimp [f', Set.restrictPreimage]
@@ -422,13 +428,15 @@ nonrec lemma Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber
   wlog hX : ∃ S, X = Spec S
   · obtain ⟨i, x, rfl⟩ := X.affineCover.exists_eq x
     let ι := X.affineCover.f i
-    convert! this (x := x) _ (f := ι ≫ f) ⟨_, rfl⟩ using 1
+    convert this (x := x) _ (f := ι ≫ f) ⟨_, rfl⟩ using 1
     · exact quasiFiniteAt_comp_iff_of_isOpenImmersion.symm
     rw [((f ⁻¹' {f (ι x)}).restrictPreimage_isOpenEmbedding
       ι.isOpenEmbedding).isOpen_iff_image_isOpen, Set.image_singleton]; rfl
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl⟩ := Spec.map_surjective f
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at ‹LocallyOfFiniteType (Spec.map φ)›
+  rw [← locallyOfFiniteType_apply,
+    HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)]
+    at ‹LocallyOfFiniteType (Spec.map φ)›
   algebraize [φ.hom]
   rw [← Algebra.quasiFiniteAt_iff_isOpen_singleton_fiber]
   let := Localization.AtPrime.algebraOfLiesOver (x.asIdeal.under R) x.asIdeal

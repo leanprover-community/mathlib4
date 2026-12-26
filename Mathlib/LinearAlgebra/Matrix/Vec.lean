@@ -7,7 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-! # Vectorization of matrices
 
@@ -17,7 +16,7 @@ formed by stacking the columns of A into a single large column vector.
 Since mathlib indices matrices by arbitrary types rather than `Fin n`,
 the result of `Matrix.vec` on `A : Matrix m n R` is indexed by `n × m`.
 The `Fin (n * m)` interpretation can be restored by composing with `finProdFinEquiv.symm`:
-```lean
+```code lean
 -- ![1, 2, 3, 4]
 #eval vec !![1, 3; 2, 4] ∘ finProdFinEquiv.symm
 ```
@@ -26,9 +25,9 @@ While it may seem more natural to index by `m × n`, keeping the indices in the 
 this would amount to stacking the rows into one long row, and goes against the literature.
 If you want this function, you can write `Matrix.vec Aᵀ` instead.
 
-### References
+## References
 
-* [Wikipedia](https://en.wikipedia.org/wiki/Vectorization_(mathematics))
+* [Wikipedia](https://en.wikipedia.org/wiki/Vectorization_\(mathematics\))
 -/
 
 @[expose] public section
@@ -131,16 +130,18 @@ theorem kronecker_mulVec_vec_of_commute (A : Matrix l m R) (X : Matrix m n R) (B
     (hB : ∀ x i j, Commute x (B i j)) :
     (B ⊗ₖ A) *ᵥ vec X = vec (A * X * Bᵀ) := by
   ext ⟨k, l⟩
-  simp_rw [vec, mulVec, mul_apply, dotProduct, kroneckerMap_apply, Finset.sum_mul, transpose_apply,
-    ← Finset.univ_product_univ, Finset.sum_product, (hB ..).right_comm, vec, (hB ..).eq]
+  simp_rw [vec, mulVec, Matrix.mul_apply, dotProduct, kroneckerMap_apply, Finset.sum_mul,
+    transpose_apply, ← Finset.univ_product_univ, Finset.sum_product, (hB ..).right_comm, vec,
+    (hB ..).eq]
 
 /-- Technical lemma shared with `vec_vecMul_kronecker` and `vec_mul_eq_vecMul`. -/
 theorem vec_vecMul_kronecker_of_commute (A : Matrix m l R) (X : Matrix m n R) (B : Matrix n p R)
     (hA : ∀ x i j, Commute (A i j) x) :
     vec X ᵥ* (B ⊗ₖ A) = vec (Aᵀ * X * B) := by
   ext ⟨k, l⟩
-  simp_rw [vec, vecMul, mul_apply, dotProduct, kroneckerMap_apply, Finset.sum_mul, transpose_apply,
-    ← Finset.univ_product_univ, Finset.sum_product, (hA ..).eq, (hA ..).right_comm, mul_assoc, vec]
+  simp_rw [vec, vecMul, Matrix.mul_apply, dotProduct, kroneckerMap_apply, Finset.sum_mul,
+    transpose_apply, ← Finset.univ_product_univ, Finset.sum_product, (hA ..).eq, (hA ..).right_comm,
+    mul_assoc, vec]
 
 end NonUnitalSemiring
 

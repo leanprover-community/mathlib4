@@ -1,13 +1,12 @@
 /-
 Copyright (c) 2019 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel
+Authors: Kim Morrison, Julia Himmel
 -/
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono
-public import Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 
 /-!
@@ -48,14 +47,13 @@ so that `m` factors through the `m'` in any other such factorisation.
 * When `C` has equalizers, the morphism `e` appearing in an image factorisation is an epimorphism.
 * When `C` has strong epi images, then these images admit image maps.
 
-## Future work
+## TODO
+
 * TODO: coimages, and abelian categories.
 * TODO: connect this with existing work in the group theory and ring theory libraries.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -88,6 +86,7 @@ attribute [instance] MonoFactorisation.m_mono
 namespace MonoFactorisation
 
 /-- The obvious factorisation of a monomorphism through itself. -/
+@[simps, implicit_reducible]
 def self [Mono f] : MonoFactorisation f where
   I := X
   m := f
@@ -112,7 +111,7 @@ theorem ext {F F' : MonoFactorisation f} (hI : F.I = F'.I)
   rw [Ffac, hm, Ffac']
 
 /-- Any mono factorisation of `f` gives a mono factorisation of `f ≫ g` when `g` is a mono. -/
-@[simps]
+@[simps, implicit_reducible]
 def compMono (F : MonoFactorisation f) {Y' : C} (g : Y ⟶ Y') [Mono g] :
     MonoFactorisation (f ≫ g) where
   I := F.I
@@ -122,7 +121,7 @@ def compMono (F : MonoFactorisation f) {Y' : C} (g : Y ⟶ Y') [Mono g] :
 
 /-- A mono factorisation of `f ≫ g`, where `g` is an isomorphism,
 gives a mono factorisation of `f`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofCompIso {Y' : C} {g : Y ⟶ Y'} [IsIso g] (F : MonoFactorisation (f ≫ g)) :
     MonoFactorisation f where
   I := F.I
@@ -131,7 +130,7 @@ def ofCompIso {Y' : C} {g : Y ⟶ Y'} [IsIso g] (F : MonoFactorisation (f ≫ g)
   e := F.e
 
 /-- Any mono factorisation of `f` gives a mono factorisation of `g ≫ f`. -/
-@[simps]
+@[simps, implicit_reducible]
 def isoComp (F : MonoFactorisation f) {X' : C} (g : X' ⟶ X) : MonoFactorisation (g ≫ f) where
   I := F.I
   m := F.m
@@ -139,7 +138,7 @@ def isoComp (F : MonoFactorisation f) {X' : C} (g : X' ⟶ X) : MonoFactorisatio
 
 /-- A mono factorisation of `g ≫ f`, where `g` is an isomorphism,
 gives a mono factorisation of `f`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofIsoComp {X' : C} (g : X' ⟶ X) [IsIso g] (F : MonoFactorisation (g ≫ f)) :
     MonoFactorisation f where
   I := F.I
@@ -148,7 +147,7 @@ def ofIsoComp {X' : C} (g : X' ⟶ X) [IsIso g] (F : MonoFactorisation (g ≫ f)
 
 /-- If `f` and `g` are isomorphic arrows, then a mono factorisation of `f`
 gives a mono factorisation of `g` -/
-@[simps]
+@[simps, implicit_reducible]
 def ofArrowIso {f g : Arrow C} (F : MonoFactorisation f.hom) (sq : f ⟶ g) [IsIso sq] :
     MonoFactorisation g.hom where
   I := F.I
@@ -161,7 +160,7 @@ def ofArrowIso {f g : Arrow C} (F : MonoFactorisation f.hom) (sq : f ⟶ g) [IsI
 Given a mono factorisation `X ⟶ I ⟶ Y` of an arrow `f`, an isomorphism `I ≅ I'` gives a new mono
 factorisation `X ⟶ I' ⟶ Y` of `f`.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def ofIsoI (F : MonoFactorisation f) {I'} (e : F.I ≅ I') :
     MonoFactorisation f where
   I := I'
@@ -172,7 +171,7 @@ def ofIsoI (F : MonoFactorisation f) {I'} (e : F.I ≅ I') :
 Copying a mono factorisation to another mono factorisation with propositionally equal
 `m` and `e` fields.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def copy (F : MonoFactorisation f) (m : F.I ⟶ Y) (e : X ⟶ F.I)
     (hm : m = F.m := by cat_disch) (he : e = F.e := by cat_disch) :
     MonoFactorisation f where
@@ -208,7 +207,6 @@ theorem fac_lift {F : MonoFactorisation f} (hF : IsImage F) (F' : MonoFactorisat
 
 variable (f)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The trivial factorisation of a monomorphism satisfies the universal property. -/
 @[simps]
 def self [Mono f] : IsImage (MonoFactorisation.self f) where lift F' := F'.e
@@ -239,7 +237,6 @@ theorem e_isoExt_hom : F.e ≫ (isoExt hF hF').hom = F'.e := by simp
 
 theorem e_isoExt_inv : F'.e ≫ (isoExt hF hF').inv = F.e := by simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `f` and `g` are isomorphic arrows, then a mono factorisation of `f` that is an image
 gives a mono factorisation of `g` that is an image -/
 @[simps]
@@ -250,7 +247,6 @@ def ofArrowIso {f g : Arrow C} {F : MonoFactorisation f.hom} (hF : IsImage F) (s
     simpa only [MonoFactorisation.ofArrowIso_m, Arrow.inv_right, ← Category.assoc,
       IsIso.comp_inv_eq] using hF.lift_fac (F'.ofArrowIso (inv sq))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /--
 Given a mono factorisation `X ⟶ I ⟶ Y` of an arrow `f` that is an image and an isomorphism `I ≅ I'`,
 the induced mono factorisation by the isomorphism is also an image.
@@ -260,7 +256,6 @@ def ofIsoI {F : MonoFactorisation f} (hF : IsImage F) {I' : C} (e : F.I ≅ I') 
     IsImage (F.ofIsoI e) where
   lift F' := e.inv ≫ hF.lift F'
 
-set_option backward.defeqAttrib.useBackward true in
 /--
 Copying a mono factorisation to another mono factorisation with propositionally equal fields
 preserves the property of being an image.
@@ -473,7 +468,6 @@ theorem imageMonoIsoSource_hom_self [Mono f] : (imageMonoIsoSource f).hom ≫ f 
   simp only [← imageMonoIsoSource_inv_ι f]
   rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 -- This is the proof that `factorThruImage f` is an epimorphism
 -- from https://en.wikipedia.org/wiki/Image_%28category_theory%29, which is in turn taken from:
 -- Mitchell, Barry (1965), Theory of categories, MR 0202787, p.12, Proposition 10.1
@@ -492,7 +486,7 @@ theorem image.ext [HasImage f] {W : C} {g h : image f ⟶ W} [HasLimit (parallel
   have t : v ≫ q = 𝟙 (image f) :=
     (cancel_mono_id (image.ι f)).1
       (by
-        convert! t₀ using 1
+        convert t₀ using 1
         rw [Category.assoc])
   -- The proof from wikipedia next proves `q ≫ v = 𝟙 _`,
   -- and concludes that `equalizer g h ≅ image f`,
@@ -608,8 +602,6 @@ instance image.preComp_epi_of_epi [HasImage g] [HasImage (f ≫ g)] [Epi f] :
   apply @epi_of_epi_fac _ _ _ _ _ _ _ _ ?_ (image.factorThruImage_preComp _ _)
   exact epi_comp _ _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance hasImage_iso_comp [IsIso f] [HasImage g] : HasImage (f ≫ g) :=
   HasImage.mk
     { F := (Image.monoFactorisation g).isoComp f
@@ -633,7 +625,6 @@ instance image.isIso_precomp_iso (f : X ⟶ Y) [IsIso f] [HasImage g] : IsIso (i
         ext
         simp [image.preComp]⟩⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 -- Note that in general we don't have the other comparison map you might expect
 -- `image f ⟶ image (f ≫ g)`.
 instance hasImage_comp_iso [HasImage f] [IsIso g] : HasImage (f ≫ g) :=
@@ -652,20 +643,17 @@ instance hasImage_comp_iso [HasImage f] [IsIso g] : HasImage (f ≫ g) :=
                 MonoFactorisation.ofCompIso_m]
           rw [this, image.lift_fac (MonoFactorisation.ofCompIso F'), image.as_ι] } }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Postcomposing by an isomorphism induces an isomorphism on the image. -/
 def image.compIso [HasImage f] [IsIso g] : image f ≅ image (f ≫ g) where
   hom := image.lift (Image.monoFactorisation (f ≫ g)).ofCompIso
   inv := image.lift ((Image.monoFactorisation f).compMono g)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem image.compIso_hom_comp_image_ι [HasImage f] [IsIso g] :
     (image.compIso f g).hom ≫ image.ι (f ≫ g) = image.ι f ≫ g := by
   ext
   simp [image.compIso]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem image.compIso_inv_comp_image_ι [HasImage f] [IsIso g] :
     (image.compIso f g).inv ≫ image.ι f = image.ι (f ≫ g) ≫ inv g := by
@@ -707,7 +695,6 @@ theorem ImageMap.factor_map {f g : Arrow C} [HasImage f.hom] [HasImage g.hom] (s
     (m : ImageMap sq) : factorThruImage f.hom ≫ m.map = sq.left ≫ factorThruImage g.hom :=
   (cancel_mono (image.ι g.hom)).1 <| by simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- To give an image map for a commutative square with `f` at the top and `g` at the bottom, it
 suffices to give a map between any mono factorisation of `f` and any image factorisation of `g`. -/
 def ImageMap.transport {f g : Arrow C} [HasImage f.hom] [HasImage g.hom] (sq : f ⟶ g)
@@ -772,9 +759,6 @@ theorem ImageMap.map_uniq {f g : Arrow C} [HasImage f.hom] [HasImage g.hom]
     {sq : f ⟶ g} (F G : ImageMap sq) : F.map = G.map := by
   apply ImageMap.map_uniq_aux _ F.map_ι _ G.map_ι
 
-@[deprecated (since := "2026-04-08")]
-alias ImageMap.mk.injEq' := ImageMap.mk.injEq
-
 instance : Subsingleton (ImageMap sq) :=
   Subsingleton.intro fun a b =>
     ImageMap.ext <| ImageMap.map_uniq a b
@@ -806,7 +790,7 @@ variable [HasImageMap sq']
 def imageMapComp : ImageMap (sq ≫ sq') where map := image.map sq ≫ image.map sq'
 
 @[simp]
-theorem image.map_comp [HasImageMap (sq ≫ sq')] :
+theorem image.map_comp :
     image.map (sq ≫ sq') = image.map sq ≫ image.map sq' :=
   show (HasImageMap.imageMap (sq ≫ sq')).map = (imageMapComp sq sq').map by
     congr; simp only [eq_iff_true_of_subsingleton]
@@ -822,7 +806,7 @@ morphism `𝟙 f` in the arrow category. -/
 def imageMapId : ImageMap (𝟙 f) where map := 𝟙 (image f.hom)
 
 @[simp]
-theorem image.map_id [HasImageMap (𝟙 f)] : image.map (𝟙 f) = 𝟙 (image f.hom) :=
+theorem image.map_id : image.map (𝟙 f) = 𝟙 (image f.hom) :=
   show (HasImageMap.imageMap (𝟙 f)).map = (imageMapId f).map by
     congr; simp only [eq_iff_true_of_subsingleton]
 
@@ -848,7 +832,7 @@ variable [HasImages C] [HasImageMaps C]
 
 /-- The functor from the arrow category of `C` to `C` itself that maps a morphism to its image
 and a commutative square to the induced morphism on images. -/
-@[simps]
+@[simps, implicit_reducible]
 def im : Arrow C ⥤ C where
   obj f := image f.hom
   map st := image.map st
@@ -957,7 +941,6 @@ instance (priority := 100) hasImageMapsOfHasStrongEpiImages [HasStrongEpiImages 
                   factorThruImage f.hom ≫ image.ι f.hom ≫ st.right
                 by simp)).lift }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If a category has images, equalizers and pullbacks, then images are automatically strong epi
 images. -/
 instance (priority := 100) hasStrongEpiImages_of_hasPullbacks_of_hasEqualizers [HasPullbacks C]
@@ -992,12 +975,10 @@ def image.isoStrongEpiMono {I' : C} (e : X ⟶ I') (m : I' ⟶ Y) (comm : e ≫ 
   let F : StrongEpiMonoFactorisation f := { I := I', m := m, e := e }
   IsImage.isoExt F.toMonoIsImage <| Image.isImage f
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem image.isoStrongEpiMono_hom_comp_ι {I' : C} (e : X ⟶ I') (m : I' ⟶ Y) (comm : e ≫ m = f)
     [StrongEpi e] [Mono m] : (image.isoStrongEpiMono e m comm).hom ≫ image.ι f = m := by
-  dsimp [isoStrongEpiMono]
-  apply IsImage.lift_fac
+  simp [isoStrongEpiMono]
 
 @[simp]
 theorem image.isoStrongEpiMono_inv_comp_mono {I' : C} (e : X ⟶ I') (m : I' ⟶ Y) (comm : e ≫ m = f)
@@ -1008,8 +989,8 @@ open MorphismProperty
 
 variable (C)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A category with strong epi mono factorisations admits functorial epi/mono factorizations. -/
+@[simps, implicit_reducible]
 noncomputable def functorialEpiMonoFactorizationData :
     FunctorialFactorizationData (epimorphisms C) (monomorphisms C) where
   Z := im
@@ -1026,7 +1007,6 @@ open CategoryTheory.Limits
 
 variable {C D : Type*} [Category* C] [Category* D]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hasStrongEpiMonoFactorisations_imp_of_isEquivalence (F : C ⥤ D) [IsEquivalence F]
     [h : HasStrongEpiMonoFactorisations C] : HasStrongEpiMonoFactorisations D :=
   ⟨fun {X} {Y} f => by

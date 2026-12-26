@@ -7,11 +7,10 @@ module
 
 public import Mathlib.Algebra.Order.SuccPred.PartialSups
 public import Mathlib.LinearAlgebra.Finsupp.Pi
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.RingTheory.Ideal.Prod
+public import Mathlib.RingTheory.Noetherian.Defs
 
 /-!
 # Noetherian rings and modules
@@ -20,8 +19,8 @@ The following are equivalent for a module M over a ring R:
 1. Every increasing chain of submodules M₁ ⊆ M₂ ⊆ M₃ ⊆ ⋯ eventually stabilises.
 2. Every submodule is finitely generated.
 
-A module satisfying these equivalent conditions is said to be a *Noetherian* R-module.
-A ring is a *Noetherian ring* if it is Noetherian as a module over itself.
+A module satisfying these equivalent conditions is said to be a _Noetherian_ R-module.
+A ring is a _Noetherian ring_ if it is Noetherian as a module over itself.
 
 (Note that we do not assume yet that our rings are commutative,
 so perhaps this should be called "left-Noetherian".
@@ -40,25 +39,25 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 * `isNoetherian_iff` is the theorem that an R-module M is Noetherian iff `>` is well-founded on
   `Submodule R M`.
 
-Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R[X],
+Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R\[X\],
 is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 
 ## Tags
 
 Noetherian, noetherian, Noetherian ring, Noetherian module, noetherian ring, noetherian module
-
 -/
 
 public section
 
 assert_not_exists Matrix
 
-open Set Pointwise
+open Set
 
 section
 
@@ -243,12 +242,12 @@ variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 /-- If `∀ I > J, P I` implies `P J`, then `P` holds for all submodules. -/
 theorem IsNoetherian.induction [IsNoetherian R M] {P : Submodule R M → Prop}
     (hgt : ∀ I, (∀ J > I, P J) → P I) (I : Submodule R M) : P I :=
-  IsWellFounded.induction _ I hgt
+  WellFounded.induction' _ I hgt
 
 theorem LinearMap.isNoetherian_iff_of_bijective {S P} [Semiring S] [AddCommMonoid P] [Module S P]
     {σ : R →+* S} [RingHomSurjective σ] (l : M →ₛₗ[σ] P) (hl : Function.Bijective l) :
     IsNoetherian R M ↔ IsNoetherian S P := by
-  simp_rw [isNoetherian_iff']
+  simp_rw [isNoetherian_iff]
   let e := Submodule.orderIsoMapComapOfBijective l hl
   exact ⟨fun _ ↦ e.symm.strictMono.wellFoundedGT, fun _ ↦ e.strictMono.wellFoundedGT⟩
 
@@ -271,7 +270,7 @@ theorem LinearIndependent.finite_of_isNoetherian [Nontrivial R] {ι} {v : ι →
 variable [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P] [Nontrivial P]
 
 /-- If `P × N` embeds into `N` for some nontrivial module `P`, then `N` cannot be a Noetherian
-module. Lemma 1.36 of Chapter 1 in [lam_1999]. -/
+module. Lemma 1.36 of Chapter 1 in {cite "lam1999"}[Lam 1999]. -/
 theorem IsNoetherian.subsingleton_of_injective {P : Type*} [AddCommMonoid P] [Module R P]
     {f : P × M →ₗ[R] M} (inj : Injective f) : Subsingleton P :=
   subsingleton_of_forall_eq 0 fun p ↦ by_contra fun _ ↦
@@ -294,7 +293,7 @@ theorem IsNoetherian.disjoint_partialSups_eventually_bot
   suffices t : ∃ n : ℕ, ∀ m, n ≤ m → f (m + 1) = ⊥ by
     obtain ⟨n, w⟩ := t
     use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p
@@ -313,13 +312,13 @@ instance (priority := 100) isNoetherian_of_subsingleton (R M) [Subsingleton R] [
 
 theorem isNoetherian_of_submodule_of_noetherian (R M) [Semiring R] [AddCommMonoid M] [Module R M]
     (N : Submodule R M) (h : IsNoetherian R M) : IsNoetherian R N :=
-  isNoetherian_mk ⟨OrderEmbedding.wellFounded (Submodule.MapSubtype.orderEmbedding N).dual h.wf⟩
+  isNoetherian_mk (OrderEmbedding.wellFounded (Submodule.MapSubtype.orderEmbedding N).dual h.wf)
 
 /-- If `M / S / R` is a scalar tower, and `M / R` is Noetherian, then `M / S` is
 also Noetherian. -/
 theorem isNoetherian_of_tower (R) {S M} [Semiring R] [Semiring S] [AddCommMonoid M] [SMul R S]
     [Module S M] [Module R M] [IsScalarTower R S M] (h : IsNoetherian R M) : IsNoetherian S M :=
-  isNoetherian_mk ⟨(Submodule.restrictScalarsEmbedding R S M).dual.wellFounded h.wf⟩
+  isNoetherian_mk ((Submodule.restrictScalarsEmbedding R S M).dual.wellFounded h.wf)
 
 instance isNoetherian_of_isNoetherianRing_of_finite (R M : Type*)
     [Ring R] [AddCommGroup M] [Module R M] [IsNoetherianRing R] [Module.Finite R M] :
@@ -343,7 +342,7 @@ theorem IsNoetherianRing.of_finite (R S) [Ring R] [Ring S] [Module R S] [IsScala
 
 theorem isNoetherianRing_of_surjective (R) [Semiring R] (S) [Semiring S] (f : R →+* S)
     (hf : Function.Surjective f) [H : IsNoetherianRing R] : IsNoetherianRing S :=
-  isNoetherian_mk ⟨OrderEmbedding.wellFounded (Ideal.orderEmbeddingOfSurjective f hf).dual H.wf⟩
+  isNoetherian_mk (OrderEmbedding.wellFounded (Ideal.orderEmbeddingOfSurjective f hf).dual H.wf)
 
 instance isNoetherianRing_rangeS {R} [Semiring R] {S} [Semiring S] (f : R →+* S)
     [IsNoetherianRing R] : IsNoetherianRing f.rangeS :=
@@ -359,7 +358,7 @@ theorem isNoetherianRing_of_ringEquiv (R) [Semiring R] {S} [Semiring S] (f : R �
 
 instance {R S} [Semiring R] [Semiring S] [IsNoetherianRing R] [IsNoetherianRing S] :
     IsNoetherianRing (R × S) := by
-  rw [IsNoetherianRing, isNoetherian_iff'] at *
+  rw [IsNoetherianRing, isNoetherian_iff] at *
   exact Ideal.idealProdEquiv.toOrderEmbedding.wellFoundedGT
 
 instance {ι} [Finite ι] : ∀ {R : ι → Type*} [Π i, Semiring (R i)] [∀ i, IsNoetherianRing (R i)],
@@ -399,6 +398,6 @@ theorem Module.exists_finite_presentation [Small.{v} R] (M : Type v) [AddCommGro
       (_ : Module.Finite R P) (f : P →ₗ[R] M), Function.Surjective f := by
   rcases Module.Finite.exists_fin' R M with ⟨m, f', hf'⟩
   let f := f'.comp ((Finsupp.mapRange.linearEquiv (Shrink.linearEquiv.{v} R R)).trans
-      (Finsupp.linearEquivFunOnFinite R R (Fin m))).1
+      (Finsupp.linearEquivFunOnFinite R R (Fin m))).toLinearMap
   use (Fin m →₀ Shrink.{v, u} R), inferInstance, inferInstance, inferInstance, inferInstance, f
   simpa [f] using hf'

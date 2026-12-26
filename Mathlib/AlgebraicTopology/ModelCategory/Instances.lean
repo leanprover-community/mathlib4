@@ -5,19 +5,17 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
+public import Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem
 
 /-!
 # Consequences of model category axioms
 
 In this file, we deduce basic properties of fibrations, cofibrations,
 and weak equivalences from the axioms of model categories.
-
 -/
 
 public section
-
 
 universe w v u
 
@@ -173,7 +171,6 @@ instance : (cofibrations C).IsMultiplicative := by
 instance : (trivialFibrations C).IsMultiplicative := by
   rw [← cofibrations_rlp]
   infer_instance
-
 
 variable (J : Type w)
 

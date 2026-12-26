@@ -8,7 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Mathlib.Probability.Kernel.RadonNikodym
 
-import Mathlib.Probability.Kernel.CompProdEqIff
+import Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous
+import Mathlib.Probability.Kernel.Composition.WithDensity
 
 /-!
 # Radon-Nikodym derivative of a composition product
@@ -30,9 +31,7 @@ If `α` is countable or `β` is countably generated, the kernels have a Radon-Ni
   product of `∂μ/∂ν` and `∂κ/∂η`.
 * `rnDeriv_measure_compProd_right`: the Radon-Nikodym derivative `∂(μ ⊗ₘ κ)/∂(μ ⊗ₘ η)`
   (with the same measure) equals `∂κ/∂η`.
-
 -/
-
 
 public section
 
@@ -41,7 +40,7 @@ open scoped ENNReal
 
 namespace ProbabilityTheory
 
-variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
+variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ ν : Measure α} {κ η : Kernel α β}
 
 /-- Auxiliary lemma for `rnDeriv_measure_compProd_left`. -/
@@ -61,7 +60,7 @@ private lemma rnDeriv_measure_compProd_left_of_ac (hμν : μ ≪ ν) (κ : Kern
       Measure.compProd_apply_prod ht₁ ht₂]
   refine MeasurableSpace.induction_on_inter generateFrom_prod.symm isPiSystem_prod ?_ ?_ ?_ ?_ s hs
   · simp
-  · rintro _ ⟨t₁, ht₁, t₂, ht₂, rfl⟩
+  · rintro - ⟨t₁, ht₁, t₂, ht₂, rfl⟩
     exact h_key t₁ t₂ ht₁ ht₂
   · intro t ht ht_eq
     rw [setLIntegral_compl ht, ht_eq, setLIntegral_compl ht]
@@ -105,12 +104,14 @@ lemma rnDeriv_measure_compProd_left (μ ν : Measure α) (κ : Kernel α β)
     Measure.ae_eq_compProd_of_ae_eq_fst _ (by fun_prop) (by fun_prop)
       (Measure.rnDeriv_withDensity ν (by fun_prop))
 
-/-- The Radon-Nikodym derivative `∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η)` equals the product of `∂μ/∂ν` and
+/--
+The Radon-Nikodym derivative `∂(μ ⊗ₘ κ)/∂(ν ⊗ₘ η)` equals the product of `∂μ/∂ν` and
 `∂(μ ⊗ₘ κ)/∂(μ ⊗ₘ η)`.
 
 See `rnDeriv_measure_compProd` for a version that replaces `∂(μ ⊗ₘ κ)/∂(μ ⊗ₘ η)` by `∂κ/∂η`
 and does not require the absolute continuity hypothesis, assuming that `α` is countable or `β` is
-countably generated. -/
+countably generated.
+-/
 lemma rnDeriv_compProd [IsFiniteMeasure μ] [IsFiniteKernel κ] [IsFiniteKernel η]
     (h_ac : μ ⊗ₘ κ ≪ μ ⊗ₘ η) (ν : Measure α) [IsFiniteMeasure ν] :
     (μ ⊗ₘ κ).rnDeriv (ν ⊗ₘ η) =ᵐ[ν ⊗ₘ η]

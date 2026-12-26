@@ -18,15 +18,13 @@ located here.
 
 public section
 
+open Real NNReal ENNReal Filter Set
 
-noncomputable section
-
-open Real Topology NNReal ENNReal Filter ComplexConjugate Finset Set
+open scoped Topology
 
 /-!
 ## Limits at `+∞`
 -/
-
 
 section Limits
 
@@ -153,26 +151,17 @@ nonrec theorem NNReal.tendsto_rpow_atTop {y : ℝ} (hy : 0 < y) :
   exact mod_cast hc a (Real.toNNReal_le_iff_le_coe.mp ha)
 
 theorem ENNReal.tendsto_rpow_at_top {y : ℝ} (hy : 0 < y) :
-    Tendsto (fun x : ℝ≥0∞ => x ^ y) (𝓝 ⊤) (𝓝 ⊤) := by
-  rw [ENNReal.tendsto_nhds_top_iff_nnreal]
-  intro x
-  obtain ⟨c, _, hc⟩ :=
-    (atTop_basis_Ioi.tendsto_iff atTop_basis_Ioi).mp (NNReal.tendsto_rpow_atTop hy) x trivial
-  have hc' : Set.Ioi ↑c ∈ 𝓝 (⊤ : ℝ≥0∞) := Ioi_mem_nhds ENNReal.coe_lt_top
-  filter_upwards [hc'] with a ha
-  by_cases ha' : a = ⊤
-  · simp [ha', hy]
-  lift a to ℝ≥0 using ha'
-  simp only [Set.mem_Ioi, coe_lt_coe] at ha hc
-  rw [← ENNReal.coe_rpow_of_nonneg _ hy.le]
-  exact mod_cast hc a ha
+    Tendsto (fun x : ℝ≥0∞ ↦ x ^ y) (𝓝 ∞) (𝓝 ∞) := by
+  rw [nhds_top_basis_Ici.tendsto_iff nhds_top_basis_Ici]
+  intro x hx
+  refine ⟨x ^ y⁻¹, (rpow_lt_top_of_nonneg (inv_nonneg.2 hy.le) hx.ne), ?_⟩
+  exact fun _ ↦ (rpow_inv_le_iff hy).1
 
 end Limits
 
 /-!
 ## Asymptotic results: `IsBigO`, `IsLittleO` and `IsTheta`
 -/
-
 
 namespace Complex
 
@@ -186,10 +175,10 @@ theorem isTheta_exp_arg_mul_im (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x
     (fun x => Real.exp (arg (f x) * im (g x))) =Θ[l] fun _ => (1 : ℝ) := by
   rcases hl with ⟨b, hb⟩
   refine Real.isTheta_exp_comp_one.2 ⟨π * b, ?_⟩
-  rw [eventually_map] at hb ⊢
-  refine hb.mono fun x hx => ?_
-  rw [abs_mul]
-  exact mul_le_mul (abs_arg_le_pi _) hx (abs_nonneg _) Real.pi_pos.le
+  simp only [eventually_map, abs_mul] at hb ⊢
+  filter_upwards [hb] with x hx
+  gcongr
+  apply abs_arg_le_pi
 
 theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|) :
     (fun x => f x ^ g x) =O[l] fun x => ‖f x‖ ^ (g x).re :=
@@ -200,7 +189,7 @@ theorem isBigO_cpow_rpow (hl : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|)
     _ =Θ[l] (show α → ℝ from fun x => ‖f x‖ ^ (g x).re / (1 : ℝ)) :=
       ((isTheta_refl _ _).div (isTheta_exp_arg_mul_im hl))
     _ =ᶠ[l] (show α → ℝ from fun x => ‖f x‖ ^ (g x).re) := by
-      simp only [div_one, EventuallyEq.rfl]
+      simp
 
 theorem isTheta_cpow_rpow (hl_im : IsBoundedUnder (· ≤ ·) l fun x => |(g x).im|)
     (hl : ∀ᶠ x in l, f x = 0 → re (g x) = 0 → g x = 0) :
@@ -212,7 +201,7 @@ theorem isTheta_cpow_rpow (hl_im : IsBoundedUnder (· ≤ ·) l fun x => |(g x).
     _ =Θ[l] fun x => ‖f x‖ ^ (g x).re / (1 : ℝ) :=
       (isTheta_refl _ _).div (isTheta_exp_arg_mul_im hl_im)
     _ =ᶠ[l] (fun x => ‖f x‖ ^ (g x).re) := by
-      simp only [div_one, EventuallyEq.rfl]
+      simp
 
 theorem isTheta_cpow_const_rpow {b : ℂ} (hl : b.re = 0 → b ≠ 0 → ∀ᶠ x in l, f x ≠ 0) :
     (fun x => f x ^ b) =Θ[l] fun x => ‖f x‖ ^ b.re :=
@@ -384,7 +373,7 @@ theorem isLittleO_log_rpow_rpow_atTop {s : ℝ} (r : ℝ) (hs : 0 < s) :
       ((isLittleO_log_rpow_atTop H).rpow hr <|
         (_root_.tendsto_rpow_atTop H).eventually <| eventually_ge_atTop 0)
     _ =ᶠ[atTop] fun x => x ^ s :=
-      (eventually_ge_atTop 0).mono fun x hx ↦ by simp only [← rpow_mul hx, div_mul_cancel₀ _ hr.ne']
+      (eventually_ge_atTop 0).mono fun x hx ↦ by simp [← rpow_mul hx, div_mul_cancel₀ _ hr.ne']
 
 theorem isLittleO_abs_log_rpow_rpow_nhdsGT_zero {s : ℝ} (r : ℝ) (hs : s < 0) :
     (fun x => |log x| ^ r) =o[𝓝[>] 0] fun x => x ^ s :=
@@ -415,10 +404,10 @@ lemma tendsto_log_mul_self_nhdsLT_zero : Filter.Tendsto (fun x ↦ log x * x) (�
   have h_eq : ∀ x ∈ Set.Iio 0, (-(fun x ↦ log x * x) ∘ (fun x ↦ |x|)) x = log x * x := by
     simp only [Set.mem_Iio, Pi.neg_apply, Function.comp_apply, log_abs]
     intro x hx
-    simp only [abs_of_nonpos hx.le, mul_neg, neg_neg]
+    simp [abs_of_nonpos hx.le]
   refine tendsto_nhdsWithin_congr h_eq ?_
   nth_rewrite 3 [← neg_zero]
   refine (h.comp (tendsto_abs_nhdsNE_zero.mono_left ?_)).neg
   refine nhdsWithin_mono 0 (fun x hx ↦ ?_)
   push _ ∈ _ at hx
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff, hx.ne, not_false_eq_true]
+  simp [hx.ne]

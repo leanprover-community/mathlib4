@@ -13,7 +13,6 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal

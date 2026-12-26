@@ -5,10 +5,10 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Module.Rat
-public import Mathlib.Data.Bracket
+public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Tactic.Abel
 
 /-!
@@ -19,18 +19,19 @@ modules, morphisms and equivalences, as well as various lemmas to make these def
 
 ## Main definitions
 
-  * `LieRing`
-  * `LieAlgebra`
-  * `LieRingModule`
-  * `LieModule`
-  * `LieHom`
-  * `LieEquiv`
-  * `LieModuleHom`
-  * `LieModuleEquiv`
+* `LieRing`
+* `LieAlgebra`
+* `LieRingModule`
+* `LieModule`
+* `LieHom`
+* `LieEquiv`
+* `LieModuleHom`
+* `LieModuleEquiv`
 
 ## Notation
 
 Working over a fixed commutative ring `R`, we introduce the notations:
+
 * `L →ₗ⁅R⁆ L'` for a morphism of Lie algebras,
 * `L ≃ₗ⁅R⁆ L'` for an equivalence of Lie algebras,
 * `M →ₗ⁅R,L⁆ N` for a morphism of Lie algebra modules `M`, `N` over a Lie algebra `L`,
@@ -42,7 +43,8 @@ Lie algebras are defined as modules with a compatible Lie ring structure and thu
 are partially unbundled.
 
 ## References
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*](bourbaki1975)
+
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
 
 ## Tags
 
@@ -50,7 +52,6 @@ lie bracket, jacobi identity, lie ring, lie algebra, lie module
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -79,7 +80,7 @@ identity. Forgetting the scalar multiplication, every Lie algebra is a Lie ring.
 
 /-- A Lie ring module is an additive group, together with an additive action of a
 Lie ring on this group, such that the Lie bracket acts as the commutator of endomorphisms.
-(For representations of Lie *algebras* see `LieModule`.) -/
+(For representations of Lie _algebras_ see `LieModule`.) -/
 class LieRingModule (L : Type v) (M : Type w) [LieRing L] [AddCommGroup M] extends Bracket L M where
   /-- A Lie ring module bracket is additive in its first component. -/
   protected add_lie : ∀ (x y : L) (m : M), ⁅x + y, m⁆ = ⁅x, m⁆ + ⁅y, m⁆
@@ -97,7 +98,8 @@ class LieModule (R : Type u) (L : Type v) (M : Type w) [CommRing R] [LieRing L] 
   /-- A Lie module bracket is compatible with scalar multiplication in its second argument. -/
   protected lie_smul : ∀ (t : R) (x : L) (m : M), ⁅x, t • m⁆ = t • ⁅x, m⁆
 
-/-- A tower of Lie bracket actions encapsulates the Leibniz rule for Lie bracket actions.
+/--
+A tower of Lie bracket actions encapsulates the Leibniz rule for Lie bracket actions.
 
 More precisely, it does so in a relative setting:
 Let `L₁` and `L₂` be two types with Lie bracket actions on a type `M` endowed with an addition,
@@ -106,7 +108,8 @@ Then the Leibniz rule asserts for all `x : L₁`, `y : L₂`, and `m : M` that
 `⁅x, ⁅y, m⁆⁆ = ⁅⁅x, y⁆, m⁆ + ⁅y, ⁅x, m⁆⁆` holds.
 
 Common examples include the case where `L₁` is a Lie subalgebra of `L₂`
-and the case where `L₂` is a Lie ideal of `L₁`. -/
+and the case where `L₂` is a Lie ideal of `L₁`.
+-/
 class IsLieTower (L₁ L₂ M : Type*) [Bracket L₁ L₂] [Bracket L₁ M] [Bracket L₂ M] [Add M] where
   protected leibniz_lie (x : L₁) (y : L₂) (m : M) : ⁅x, ⁅y, m⁆⁆ = ⁅⁅x, y⁆, m⁆ + ⁅y, ⁅x, m⁆⁆
 
@@ -121,7 +124,7 @@ lemma lie_swap_lie [Bracket L₂ L₁] [AddCommGroup M] [IsLieTower L₁ L₂ M]
     (x : L₁) (y : L₂) (m : M) : ⁅⁅x, y⁆, m⁆ = -⁅⁅y, x⁆, m⁆ := by
   have h1 := leibniz_lie x y m
   have h2 := leibniz_lie y x m
-  convert congr($h1.symm - $h2) <;> simp only [add_sub_cancel_right, sub_add_cancel_right]
+  convert congr($h1.symm - $h2) <;> simp
 
 end IsLieTower
 
@@ -231,9 +234,11 @@ theorem lie_jacobi : ⁅x, ⁅y, z⁆⁆ + ⁅y, ⁅z, x⁆⁆ + ⁅z, ⁅x, y�
   abel
 
 variable (L M) in
-/-- The Lie bracket as a biadditive map.
+/--
+The Lie bracket as a biadditive map.
 
-Usually one will have coefficients and `LieModule.toEnd` will be more useful. -/
+Usually one will have coefficients and `LieModule.toEnd` will be more useful.
+-/
 @[simps] def LieRingModule.toEnd : L →+ M →+ M where
   toFun x := ⟨⟨fun m ↦ ⁅x, m⁆, lie_zero x⟩, LieRingModule.lie_add x⟩
   map_zero' := by ext n; exact zero_lie n
@@ -245,7 +250,6 @@ instance : LieModule ℤ L M where
   smul_lie n x m := zsmul_lie x m n
   lie_smul n x m := lie_zsmul x m n
 
-set_option backward.isDefEq.respectTransparency false in
 instance LinearMap.instLieRingModule : LieRingModule L (M →ₗ[R] N) where
   bracket x f :=
     { toFun := fun m => ⁅x, f m⁆ - f ⁅x, m⁆
@@ -253,32 +257,31 @@ instance LinearMap.instLieRingModule : LieRingModule L (M →ₗ[R] N) where
         simp only [lie_add, map_add]
         abel
       map_smul' := fun t m => by
-        simp only [smul_sub, map_smul, lie_smul, RingHom.id_apply] }
+        simp [smul_sub] }
   add_lie x y f := by
     ext n
-    simp only [add_lie, coe_mk, AddHom.coe_mk, add_apply, map_add]
+    simp only [add_lie, coe_mk, AddHom.coe_mk, LinearMap.add_apply, map_add]
     abel
   lie_add x f g := by
     ext n
-    simp only [coe_mk, AddHom.coe_mk, lie_add, add_apply]
+    simp only [coe_mk, AddHom.coe_mk, lie_add, LinearMap.add_apply]
     abel
   leibniz_lie x y f := by
     ext n
-    simp only [lie_lie, coe_mk, AddHom.coe_mk, map_sub, add_apply, lie_sub]
+    simp only [lie_lie, coe_mk, AddHom.coe_mk, map_sub, LinearMap.add_apply, lie_sub]
     abel
 
 @[simp]
 theorem LieHom.lie_apply (f : M →ₗ[R] N) (x : L) (m : M) : ⁅x, f⁆ m = ⁅x, f m⁆ - f ⁅x, m⁆ :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 instance LinearMap.instLieModule : LieModule R L (M →ₗ[R] N) where
   smul_lie t x f := by
     ext n
-    simp only [smul_sub, smul_lie, smul_apply, LieHom.lie_apply, map_smul]
+    simp [smul_sub]
   lie_smul t x f := by
     ext n
-    simp only [smul_sub, smul_apply, LieHom.lie_apply, lie_smul]
+    simp [smul_sub]
 
 /-- We could avoid defining this by instead defining a `LieRingModule L R` instance with a zero
 bracket and relying on `LinearMap.instLieRingModule`. We do not do this because in the case that
@@ -345,6 +348,7 @@ attribute [coe] LieHom.toLinearMap
 instance : Coe (L₁ →ₗ⁅R⁆ L₂) (L₁ →ₗ[R] L₂) :=
   ⟨LieHom.toLinearMap⟩
 
+@[macro_inline]
 instance : FunLike (L₁ →ₗ⁅R⁆ L₂) L₁ L₂ where
   coe f := f.toFun
   coe_injective x y h := by
@@ -356,7 +360,6 @@ initialize_simps_projections LieHom (toFun → apply)
 theorem coe_toLinearMap (f : L₁ →ₗ⁅R⁆ L₂) : ⇑(f : L₁ →ₗ[R] L₂) = f :=
   rfl
 
-@[simp]
 theorem toFun_eq_coe (f : L₁ →ₗ⁅R⁆ L₂) : f.toFun = ⇑f :=
   rfl
 
@@ -383,23 +386,21 @@ theorem id_apply (x : L₁) : (id : L₁ →ₗ⁅R⁆ L₁) x = x :=
 instance : Zero (L₁ →ₗ⁅R⁆ L₂) :=
   ⟨{ (0 : L₁ →ₗ[R] L₂) with map_lie' := by simp }⟩
 
-@[norm_cast, simp]
-theorem coe_zero : ((0 : L₁ →ₗ⁅R⁆ L₂) : L₁ → L₂) = 0 :=
-  rfl
+instance : IsZeroApply (L₁ →ₗ⁅R⁆ L₂) where
 
-theorem zero_apply (x : L₁) : (0 : L₁ →ₗ⁅R⁆ L₂) x = 0 :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_zero := FunLike.coe_zero
+
+@[deprecated (since := "2026-07-27")] protected alias zero_apply := zero_apply
 
 /-- The identity map is a Lie algebra morphism. -/
 instance : One (L₁ →ₗ⁅R⁆ L₁) :=
   ⟨id⟩
 
-@[simp]
-theorem coe_one : ((1 : L₁ →ₗ⁅R⁆ L₁) : L₁ → L₁) = _root_.id :=
-  rfl
+instance : IsOneApplyEqSelf (L₁ →ₗ⁅R⁆ L₁) where
 
-theorem one_apply (x : L₁) : (1 : L₁ →ₗ⁅R⁆ L₁) x = x :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_one := FunLike.coe_one_eq_id
+
+@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
 
 instance : Inhabited (L₁ →ₗ⁅R⁆ L₂) :=
   ⟨0⟩
@@ -410,7 +411,7 @@ theorem coe_injective : @Function.Injective (L₁ →ₗ⁅R⁆ L₂) (L₁ → 
 
 @[ext]
 theorem ext {f g : L₁ →ₗ⁅R⁆ L₂} (h : ∀ x, f x = g x) : f = g :=
-  coe_injective <| funext h
+  DFunLike.ext f g h
 
 theorem congr_fun {f g : L₁ →ₗ⁅R⁆ L₂} (h : f = g) (x : L₁) : f x = g x :=
   h ▸ rfl
@@ -473,28 +474,27 @@ variable (f : L₁ →ₗ⁅R⁆ L₂)
 
 /-- A Lie ring module may be pulled back along a morphism of Lie algebras.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[instance_reducible]
 def LieRingModule.compLieHom : LieRingModule L₁ M where
   bracket x m := ⁅f x, m⁆
   lie_add x := lie_add (f x)
-  add_lie x y m := by simp only [map_add, add_lie]
-  leibniz_lie x y m := by simp only [lie_lie, sub_add_cancel, LieHom.map_lie]
+  add_lie x y m := by simp
+  leibniz_lie x y m := by simp
 
 theorem LieRingModule.compLieHom_apply (x : L₁) (m : M) :
     haveI := LieRingModule.compLieHom M f
     ⁅x, m⁆ = ⁅f x, m⁆ :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A Lie module may be pulled back along a morphism of Lie algebras. -/
 theorem LieModule.compLieHom [Module R M] [LieModule R L₂ M] :
     @LieModule R L₁ M _ _ _ _ _ (LieRingModule.compLieHom M f) :=
   { __ := LieRingModule.compLieHom M f
     smul_lie := fun t x m => by
-      simp only [LieRingModule.compLieHom_apply, smul_lie, map_smul]
+      simp [LieRingModule.compLieHom_apply]
     lie_smul := fun t x m => by
-      simp only [LieRingModule.compLieHom_apply, lie_smul] }
+      simp [LieRingModule.compLieHom_apply] }
 
 end ModulePullBack
 
@@ -532,6 +532,7 @@ instance hasCoeToLieHom : Coe (L₁ ≃ₗ⁅R⁆ L₂) (L₁ →ₗ⁅R⁆ L₂
 instance hasCoeToLinearEquiv : Coe (L₁ ≃ₗ⁅R⁆ L₂) (L₁ ≃ₗ[R] L₂) :=
   ⟨toLinearEquiv⟩
 
+@[macro_inline]
 instance : EquivLike (L₁ ≃ₗ⁅R⁆ L₂) L₁ L₂ where
   coe f := f.toFun
   inv f := f.invFun
@@ -577,9 +578,9 @@ theorem ext {f g : L₁ ≃ₗ⁅R⁆ L₂} (h : ∀ x, f x = g x) : f = g :=
 instance : One (L₁ ≃ₗ⁅R⁆ L₁) :=
   ⟨{ (1 : L₁ ≃ₗ[R] L₁) with map_lie' := rfl }⟩
 
-@[simp]
-theorem one_apply (x : L₁) : (1 : L₁ ≃ₗ⁅R⁆ L₁) x = x :=
-  rfl
+instance : IsOneApplyEqSelf (L₁ ≃ₗ⁅R⁆ L₁) where
+
+@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
 
 instance : Inhabited (L₁ ≃ₗ⁅R⁆ L₁) :=
   ⟨1⟩
@@ -657,12 +658,13 @@ protected theorem surjective (e : L₁ ≃ₗ⁅R⁆ L₂) :
   e.toLinearEquiv.surjective
 
 /-- A bijective morphism of Lie algebras yields an equivalence of Lie algebras. -/
-@[simps!]
-noncomputable def ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) : L₁ ≃ₗ⁅R⁆ L₂ :=
-  { LinearEquiv.ofBijective (f : L₁ →ₗ[R] L₂)
-      h with
-    toFun := f
-    map_lie' := by intro x y; exact f.map_lie x y }
+noncomputable def ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) : L₁ ≃ₗ⁅R⁆ L₂ where
+  toLieHom := f
+  __ := LinearEquiv.ofBijective (f : L₁ →ₗ[R] L₂) h
+
+@[simp]
+lemma toLinearEquiv_ofBijective (f : L₁ →ₗ⁅R⁆ L₂) (h : Function.Bijective f) :
+    (ofBijective f h).toLinearEquiv = .ofBijective (f : L₁ →ₗ[R] L₂) h := rfl
 
 end LieEquiv
 
@@ -693,6 +695,7 @@ attribute [coe] LieModuleHom.toLinearMap
 instance : CoeOut (M →ₗ⁅R,L⁆ N) (M →ₗ[R] N) :=
   ⟨LieModuleHom.toLinearMap⟩
 
+@[macro_inline]
 instance : FunLike (M →ₗ⁅R,L⁆ N) M N where
   coe f := f.toFun
   coe_injective x y h := by cases x; cases y; simp at h; simp [h]
@@ -713,7 +716,7 @@ theorem map_lie (f : M →ₗ⁅R,L⁆ N) (x : L) (m : M) : f ⁅x, m⁆ = ⁅x,
 
 variable [LieAlgebra R L] [LieModule R L N] [LieModule R L P] in
 theorem map_lie₂ (f : M →ₗ⁅R,L⁆ N →ₗ[R] P) (x : L) (m : M) (n : N) :
-    ⁅x, f m n⁆ = f ⁅x, m⁆ n + f m ⁅x, n⁆ := by simp only [sub_add_cancel, map_lie, LieHom.lie_apply]
+    ⁅x, f m n⁆ = f ⁅x, m⁆ n + f m ⁅x, n⁆ := by simp
 
 /-- The identity map is a morphism of Lie modules. -/
 def id : M →ₗ⁅R,L⁆ M :=
@@ -730,16 +733,17 @@ theorem id_apply (x : M) : (id : M →ₗ⁅R,L⁆ M) x = x :=
 instance : Zero (M →ₗ⁅R,L⁆ N) :=
   ⟨{ (0 : M →ₗ[R] N) with map_lie' := by simp }⟩
 
-@[norm_cast, simp]
-theorem coe_zero : ⇑(0 : M →ₗ⁅R,L⁆ N) = 0 :=
-  rfl
+instance : IsZeroApply (M →ₗ⁅R,L⁆ N) where
 
-theorem zero_apply (m : M) : (0 : M →ₗ⁅R,L⁆ N) m = 0 :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_zero := FunLike.coe_zero
+
+@[deprecated (since := "2026-07-27")] protected alias zero_apply := zero_apply
 
 /-- The identity map is a Lie module morphism. -/
 instance : One (M →ₗ⁅R,L⁆ M) :=
   ⟨id⟩
+
+instance : IsOneApplyEqSelf (M →ₗ⁅R,L⁆ M) where
 
 instance : Inhabited (M →ₗ⁅R,L⁆ N) :=
   ⟨0⟩
@@ -800,72 +804,61 @@ def inverse (f : M →ₗ⁅R,L⁆ N) (g : N → M) (h₁ : Function.LeftInverse
 instance : Add (M →ₗ⁅R,L⁆ N) where
   add f g := { (f : M →ₗ[R] N) + (g : M →ₗ[R] N) with map_lie' := by simp }
 
+instance : IsAddApply (M →ₗ⁅R,L⁆ N) where
+
 instance : Sub (M →ₗ⁅R,L⁆ N) where
   sub f g := { (f : M →ₗ[R] N) - (g : M →ₗ[R] N) with map_lie' := by simp }
 
+instance : IsSubApply (M →ₗ⁅R,L⁆ N) where
+
 instance : Neg (M →ₗ⁅R,L⁆ N) where neg f := { -(f : M →ₗ[R] N) with map_lie' := by simp }
 
-@[norm_cast, simp]
-theorem coe_add (f g : M →ₗ⁅R,L⁆ N) : ⇑(f + g) = f + g :=
-  rfl
+instance : IsNegApply (M →ₗ⁅R,L⁆ N) where
 
-theorem add_apply (f g : M →ₗ⁅R,L⁆ N) (m : M) : (f + g) m = f m + g m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_add := FunLike.coe_add
 
-@[norm_cast, simp]
-theorem coe_sub (f g : M →ₗ⁅R,L⁆ N) : ⇑(f - g) = f - g :=
-  rfl
+@[deprecated (since := "2026-07-27")] protected alias add_apply := add_apply
 
-theorem sub_apply (f g : M →ₗ⁅R,L⁆ N) (m : M) : (f - g) m = f m - g m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_sub := FunLike.coe_sub
 
-@[norm_cast, simp]
-theorem coe_neg (f : M →ₗ⁅R,L⁆ N) : ⇑(-f) = -f :=
-  rfl
+@[deprecated (since := "2026-07-27")] protected alias sub_apply := sub_apply
 
-theorem neg_apply (f : M →ₗ⁅R,L⁆ N) (m : M) : (-f) m = -f m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_neg := FunLike.coe_neg
+
+@[deprecated (since := "2026-07-27")] protected alias neg_apply := neg_apply
 
 instance hasNSMul : SMul ℕ (M →ₗ⁅R,L⁆ N) where
   smul n f := { n • (f : M →ₗ[R] N) with map_lie' := by simp }
 
-@[norm_cast, simp]
-theorem coe_nsmul (n : ℕ) (f : M →ₗ⁅R,L⁆ N) : ⇑(n • f) = n • (⇑f) :=
-  rfl
+instance : IsSMulApply ℕ (M →ₗ⁅R,L⁆ N) where
 
-theorem nsmul_apply (n : ℕ) (f : M →ₗ⁅R,L⁆ N) (m : M) : (n • f) m = n • f m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_nsmul := FunLike.coe_smul
+
+@[deprecated (since := "2026-07-27")] protected alias nsmul_apply := smul_apply
 
 instance hasZSMul : SMul ℤ (M →ₗ⁅R,L⁆ N) where
   smul z f := { z • (f : M →ₗ[R] N) with map_lie' := by simp }
 
-@[norm_cast, simp]
-theorem coe_zsmul (z : ℤ) (f : M →ₗ⁅R,L⁆ N) : ⇑(z • f) = z • (⇑f) :=
-  rfl
+instance : IsSMulApply ℤ (M →ₗ⁅R,L⁆ N) where
 
-theorem zsmul_apply (z : ℤ) (f : M →ₗ⁅R,L⁆ N) (m : M) : (z • f) m = z • f m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_zsmul := FunLike.coe_smul
 
-instance : AddCommGroup (M →ₗ⁅R,L⁆ N) :=
-  coe_injective.addCommGroup _ coe_zero coe_add coe_neg coe_sub (fun _ _ => coe_nsmul _ _)
-    (fun _ _ => coe_zsmul _ _)
+@[deprecated (since := "2026-07-27")] protected alias zsmul_apply := smul_apply
+
+instance : AddCommGroup (M →ₗ⁅R,L⁆ N) := fast_instance% FunLike.addCommGroup
 
 variable [LieAlgebra R L] [LieModule R L N]
 
 instance : SMul R (M →ₗ⁅R,L⁆ N) where
   smul t f := { t • (f : M →ₗ[R] N) with map_lie' := by simp }
 
-@[norm_cast, simp]
-theorem coe_smul (t : R) (f : M →ₗ⁅R,L⁆ N) : ⇑(t • f) = t • (⇑f) :=
-  rfl
+instance : IsSMulApply R (M →ₗ⁅R,L⁆ N) where
 
-theorem smul_apply (t : R) (f : M →ₗ⁅R,L⁆ N) (m : M) : (t • f) m = t • f m :=
-  rfl
+@[deprecated (since := "2026-07-27")] alias coe_smul := FunLike.coe_smul
 
-instance : Module R (M →ₗ⁅R,L⁆ N) :=
-  Function.Injective.module R
-    { toFun := fun f => f.toLinearMap.toFun, map_zero' := rfl, map_add' := coe_add }
-    coe_injective coe_smul
+@[deprecated (since := "2026-07-27")] protected alias smul_apply := smul_apply
+
+instance : Module R (M →ₗ⁅R,L⁆ N) := fast_instance% FunLike.module
 
 end LieModuleHom
 
@@ -907,6 +900,7 @@ instance hasCoeToLieModuleHom : Coe (M ≃ₗ⁅R,L⁆ N) (M →ₗ⁅R,L⁆ N) 
 instance hasCoeToLinearEquiv : CoeOut (M ≃ₗ⁅R,L⁆ N) (M ≃ₗ[R] N) :=
   ⟨toLinearEquiv⟩
 
+@[macro_inline]
 instance : EquivLike (M ≃ₗ⁅R,L⁆ N) M N where
   coe f := f.toFun
   inv f := f.invFun
@@ -956,9 +950,9 @@ instance : LinearEquivClass (M ≃ₗ⁅R,L⁆ N) R M N where
 instance : One (M ≃ₗ⁅R,L⁆ M) :=
   ⟨{ (1 : M ≃ₗ[R] M) with map_lie' := rfl }⟩
 
-@[simp]
-theorem one_apply (m : M) : (1 : M ≃ₗ⁅R,L⁆ M) m = m :=
-  rfl
+instance : IsOneApplyEqSelf (M ≃ₗ⁅R,L⁆ M) where
+
+@[deprecated (since := "2026-07-27")] protected alias one_apply := one_apply_eq_self
 
 instance : Inhabited (M ≃ₗ⁅R,L⁆ M) :=
   ⟨1⟩
@@ -992,7 +986,7 @@ theorem symm_apply_eq {m : M} {n : N} (e : M ≃ₗ⁅R,L⁆ N) : e.symm n = m �
 theorem eq_symm_apply {m : M} {n : N} (e : M ≃ₗ⁅R,L⁆ N) : m = e.symm n ↔ e m = n :=
   e.toEquiv.eq_symm_apply
 
-@[deprecated eq_symm_apply (since := "2026-07-26")]
+@[deprecated eq_symm_apply +typeChanged (since := "2026-07-26")]
 theorem apply_eq_iff_eq_symm_apply {m : M} {n : N} (e : M ≃ₗ⁅R,L⁆ N) :
     e m = n ↔ m = e.symm n :=
   e.eq_symm_apply.symm

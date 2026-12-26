@@ -6,7 +6,6 @@ Authors: Yourong Zang
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Add
-public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Normed.Operator.Conformal
 
 /-!
@@ -21,14 +20,17 @@ if it is real differentiable at that point and its differential is a conformal l
 * `Conformal`: maps that are conformal at every point
 
 ## Main results
+
 * The conformality of the composition of two conformal maps, the identity map
   and multiplications by nonzero constants
 * `conformalAt_iff_isConformalMap_fderiv`: an equivalent definition of the conformality of a map
 
 In `Analysis.Calculus.Conformal.InnerProduct`:
+
 * `conformalAt_iff`: an equivalent definition of the conformality of a map
 
 In `Geometry.Euclidean.Angle.Unoriented.Conformal`:
+
 * `ConformalAt.preserves_angle`: if a map is conformal at `x`, then its differential preserves
   all angles at `x`
 
@@ -44,7 +46,6 @@ Maps such as the complex conjugate are considered to be conformal.
 
 @[expose] public section
 
-
 noncomputable section
 
 variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAddCommGroup Z]
@@ -52,7 +53,7 @@ variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAd
 
 section LocConformality
 
-open LinearIsometry ContinuousLinearMap
+open ContinuousLinearMap
 
 /-- A map `f` is said to be conformal if it has a conformal differential `f'`. -/
 def ConformalAt (f : X → Y) (x : X) :=

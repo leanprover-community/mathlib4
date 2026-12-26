@@ -85,7 +85,7 @@ theorem log_ofReal_re (x : ℝ) : (log (x : ℂ)).re = Real.log x := by simp [lo
 theorem log_ofReal_mul {r : ℝ} (hr : 0 < r) {x : ℂ} (hx : x ≠ 0) :
     log (r * x) = Real.log r + log x := by
   replace hx := norm_ne_zero_iff.mpr hx
-  simp_rw [log, norm_mul, norm_real, arg_real_mul _ hr, Real.norm_of_nonneg hr.le,
+  simp_rw [log, norm_mul, norm_real, arg_ofReal_mul hr, Real.norm_of_nonneg hr.le,
     Real.log_mul hr.ne' hx, ofReal_add, add_assoc]
 
 theorem log_mul_ofReal (r : ℝ) (hr : 0 < r) (x : ℂ) (hx : x ≠ 0) :
@@ -104,6 +104,26 @@ theorem log_zero : log 0 = 0 := by simp [log]
 
 @[simp]
 theorem log_one : log 1 = 0 := by simp [log]
+
+lemma log_mul_eq_add_log_sub_two_pi_mul_I_iff {x y : ℂ} :
+    log (x * y) = log x + log y - 2 * π * I ↔ π < arg x + arg y := by
+  rw [← arg_mul_eq_add_arg_sub_two_pi_iff]
+  refine ⟨fun h ↦ by simpa [log_im] using congr(im $h), fun h ↦ ?_⟩
+  have hx : x ≠ 0 := by grind [arg_le_pi, Real.pi_pos]
+  have hy : y ≠ 0 := by grind [arg_le_pi, Real.pi_pos]
+  simp [Complex.ext_iff, log_re, Real.log_mul, hx, hy, log_im, h]
+
+alias ⟨_, log_mul_of_pi_lt⟩ := log_mul_eq_add_log_sub_two_pi_mul_I_iff
+
+lemma log_mul_eq_add_log_add_two_pi_mul_I_iff {x y : ℂ} :
+    log (x * y) = log x + log y + 2 * π * I ↔ arg x + arg y ≤ -π := by
+  rw [← arg_mul_eq_add_arg_add_two_pi_iff]
+  refine ⟨fun h ↦ by simpa [log_im] using congr(im $h), fun h ↦ ?_⟩
+  have hx : x ≠ 0 := by grind [neg_pi_lt_arg, Real.pi_pos]
+  have hy : y ≠ 0 := by grind [neg_pi_lt_arg, Real.pi_pos]
+  simp [Complex.ext_iff, log_re, Real.log_mul, hx, hy, log_im, h]
+
+alias ⟨_, log_mul_of_le_neg_pi⟩ := log_mul_eq_add_log_add_two_pi_mul_I_iff
 
 /-- This holds true for all `x : ℂ` because of the junk values `0 / 0 = 0` and `log 0 = 0`. -/
 @[simp] lemma log_div_self (x : ℂ) : log (x / x) = 0 := by simp [log]
@@ -129,7 +149,7 @@ theorem log_inv_eq_ite (x : ℂ) : log x⁻¹ = if x.arg = π then -conj (log x)
   rw [inv_def, log_mul_ofReal, Real.log_inv, ofReal_neg, ← sub_eq_neg_add, log_conj_eq_ite]
   · simp_rw [log, map_add, map_mul, conj_ofReal, conj_I, normSq_eq_norm_sq, Real.log_pow,
       Nat.cast_two, ofReal_mul, neg_add, mul_neg, neg_neg]
-    norm_num
+    simp
     grind
   · rwa [inv_pos, Complex.normSq_pos]
   · rwa [map_ne_zero]
@@ -242,9 +262,9 @@ section LogDeriv
 
 open Complex Filter
 
-open Topology
+open scoped Topology
 
-variable {α : Type*}
+variable {X : Type*}
 
 theorem continuousAt_clog {x : ℂ} (h : x ∈ slitPlane) : ContinuousAt log x := by
   refine ContinuousAt.add ?_ ?_
@@ -255,30 +275,30 @@ theorem continuousAt_clog {x : ℂ} (h : x ∈ slitPlane) : ContinuousAt log x :
     refine h_cont_mul.continuousAt.comp (continuous_ofReal.continuousAt.comp ?_)
     exact continuousAt_arg h
 
-theorem _root_.Filter.Tendsto.clog {l : Filter α} {f : α → ℂ} {x : ℂ} (h : Tendsto f l (𝓝 x))
+theorem _root_.Filter.Tendsto.clog {l : Filter X} {f : X → ℂ} {x : ℂ} (h : Tendsto f l (𝓝 x))
     (hx : x ∈ slitPlane) : Tendsto (fun t => log (f t)) l (𝓝 <| log x) :=
   (continuousAt_clog hx).tendsto.comp h
 
-variable [TopologicalSpace α]
+variable [TopologicalSpace X]
 
 nonrec
-theorem _root_.ContinuousAt.clog {f : α → ℂ} {x : α} (h₁ : ContinuousAt f x)
+theorem _root_.ContinuousAt.clog {f : X → ℂ} {x : X} (h₁ : ContinuousAt f x)
     (h₂ : f x ∈ slitPlane) : ContinuousAt (fun t => log (f t)) x :=
   h₁.clog h₂
 
 nonrec
-theorem _root_.ContinuousWithinAt.clog {f : α → ℂ} {s : Set α} {x : α}
+theorem _root_.ContinuousWithinAt.clog {f : X → ℂ} {s : Set X} {x : X}
     (h₁ : ContinuousWithinAt f s x) (h₂ : f x ∈ slitPlane) :
     ContinuousWithinAt (fun t => log (f t)) s x :=
   h₁.clog h₂
 
 nonrec
-theorem _root_.ContinuousOn.clog {f : α → ℂ} {s : Set α} (h₁ : ContinuousOn f s)
+theorem _root_.ContinuousOn.clog {f : X → ℂ} {s : Set X} (h₁ : ContinuousOn f s)
     (h₂ : ∀ x ∈ s, f x ∈ slitPlane) : ContinuousOn (fun t => log (f t)) s := fun x hx =>
   (h₁ x hx).clog (h₂ x hx)
 
 nonrec
-theorem _root_.Continuous.clog {f : α → ℂ} (h₁ : Continuous f)
+theorem _root_.Continuous.clog {f : X → ℂ} (h₁ : Continuous f)
     (h₂ : ∀ x, f x ∈ slitPlane) : Continuous fun t => log (f t) :=
   continuous_iff_continuousAt.2 fun x => h₁.continuousAt.clog (h₂ x)
 

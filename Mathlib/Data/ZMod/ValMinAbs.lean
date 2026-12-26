@@ -6,7 +6,8 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.Linarith
+
+import Mathlib.Tactic.Linarith
 
 /-!
 # Absolute value in `ZMod n`
@@ -102,8 +103,8 @@ theorem eq_neg_of_valMinAbs_eq_neg_valMinAbs (h : a.valMinAbs = -b.valMinAbs) : 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma valMinAbs_zero : ∀ n, (0 : ZMod n).valMinAbs = 0
-  | 0 => by simp only [valMinAbs_def_zero]
-  | n + 1 => by simp only [valMinAbs_def_pos, ite_true, Int.ofNat_zero, zero_le, val_zero]
+  | 0 => by simp
+  | n + 1 => by simp [valMinAbs_def_pos]
 
 @[simp]
 lemma valMinAbs_eq_zero (x : ZMod n) : x.valMinAbs = 0 ↔ x = 0 :=
@@ -157,7 +158,7 @@ lemma val_eq_ite_valMinAbs [NeZero n] (a : ZMod n) :
 lemma prime_ne_zero (p q : ℕ) [hp : Fact p.Prime] [hq : Fact q.Prime] (hpq : p ≠ q) :
     (q : ZMod p) ≠ 0 := by
   rwa [← Nat.cast_zero, Ne, natCast_eq_natCast_iff, Nat.modEq_zero_iff_dvd,
-    ← hp.1.coprime_iff_not_dvd, Nat.coprime_primes hp.1 hq.1]
+    ← hp.out.coprime_iff_not_dvd, Nat.coprime_primes hp.out hq.out]
 
 variable {n a : ℕ}
 

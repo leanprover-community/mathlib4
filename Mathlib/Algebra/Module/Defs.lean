@@ -39,11 +39,11 @@ public section
 
 assert_not_exists Field Invertible Pi.single_smul₀ RingHom Set.indicator Multiset Units
 
-open Function Set
+open Function
 
 universe u v
 
-variable {R S M M₂ : Type*}
+variable {R M M₂ : Type*}
 
 /-- A module is a generalization of vector spaces to a scalar semiring.
   It consists of a scalar semiring `R` and an additive monoid of "vectors" `M`,
@@ -81,15 +81,15 @@ variable (R)
 theorem two_smul : (2 : R) • x = x + x := by rw [← one_add_one_eq_two, add_smul, one_smul]
 
 /-- Pullback a `Module` structure along an injective additive monoid homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Injective.module [AddCommMonoid M₂] [SMul R M₂] (f : M₂ →+ M)
     (hf : Injective f) (smul : ∀ (c : R) (x), f (c • x) = c • f x) : Module R M₂ :=
   { hf.distribMulAction f smul with
-    add_smul := fun c₁ c₂ x => hf <| by simp only [smul, f.map_add, add_smul]
-    zero_smul := fun x => hf <| by simp only [smul, zero_smul, f.map_zero] }
+    add_smul := fun c₁ c₂ x => hf <| by simp [smul, f.map_add, add_smul]
+    zero_smul := fun x => hf <| by simp [smul, f.map_zero] }
 
 /-- Pushforward a `Module` structure along a surjective additive monoid homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Surjective.module [AddCommMonoid M₂] [SMul R M₂] (f : M →+ M₂)
     (hf : Surjective f) (smul : ∀ (c : R) (x), f (c • x) = c • f x) : Module R M₂ :=
   { toDistribMulAction := hf.distribMulAction f smul

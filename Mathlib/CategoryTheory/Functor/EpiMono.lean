@@ -1,12 +1,12 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
+public import Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
 
 /-!
 # Preservation and reflection of monomorphisms and epimorphisms
@@ -16,7 +16,6 @@ epimorphisms.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -145,7 +144,7 @@ theorem preservesEpimorphisms_of_adjunction {F : C ⥤ D} {G : D ⥤ C} (adj : F
     PreservesEpimorphisms F where
   preserves {X Y} f hf := ⟨by
     intro Z g h H
-    replace H := congr_arg (adj.homEquiv X Z) H
+    replace H := congr(adj.homEquiv X Z $H)
     rwa [adj.homEquiv_naturality_left, adj.homEquiv_naturality_left, cancel_epi,
       Equiv.apply_eq_iff_eq] at H⟩
 

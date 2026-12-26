@@ -11,15 +11,15 @@ public import Mathlib.Algebra.Order.Ring.Defs
 /-!
 # Partial sums of geometric series in an ordered field
 
-This file upper- and lower-bounds the values of the geometric series $\sum_{i=0}^{n-1} x^i$ and
-$\sum_{i=0}^{n-1} x^i y^{n-1-i}$ and variants thereof.
+This file upper- and lower-bounds the values of the geometric series $`\sum_{i=0}^{n-1} x^i` and
+$`\sum_{i=0}^{n-1} x^i y^{n-1-i}` and variants thereof.
 -/
 
 public section
 
 variable {K : Type*}
 
-open Finset MulOpposite
+open Finset
 
 section Semifield
 variable [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [CanonicallyOrderedAdd K]

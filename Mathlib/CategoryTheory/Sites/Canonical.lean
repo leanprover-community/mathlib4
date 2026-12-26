@@ -5,7 +5,6 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
 /-!
@@ -28,6 +27,7 @@ A Grothendieck topology is called `Subcanonical` if it is smaller than the canon
 equivalently it is subcanonical iff every representable presheaf is a sheaf.
 
 ## References
+
 * https://ncatlab.org/nlab/show/canonical+topology
 * https://ncatlab.org/nlab/show/subcanonical+coverage
 * https://stacks.math.columbia.edu/tag/00Z9
@@ -35,7 +35,6 @@ equivalently it is subcanonical iff every representable presheaf is a sheaf.
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -48,10 +47,6 @@ variable {C : Type u} [Category.{v} C]
 variable {P : Cᵒᵖ ⥤ Type w} {X : C} (J : GrothendieckTopology C)
 
 namespace Sheaf
-
-@[deprecated (since := "2026-02-06")] alias isSheafFor_bind := Presieve.isSheafFor_bind
-
-@[deprecated (since := "2026-02-06")] alias isSheafFor_trans := Presieve.isSheafFor_trans
 
 /-- Construct the finest (largest) Grothendieck topology for which the given presheaf is a sheaf. -/
 @[stacks 00Z9 "This is a special case of the Stacks entry, but following a different
@@ -90,7 +85,7 @@ theorem sheaf_for_finestTopology (Ps : Set (Cᵒᵖ ⥤ Type w)) (h : P ∈ Ps) 
 lemma mem_finestTopology_of_forall_isSheafFor {Ps : Set (Cᵒᵖ ⥤ Type w)} {X : C} {S : Sieve X}
     (H : ∀ P ∈ Ps, ∀ ⦃Y : C⦄ (f : Y ⟶ X), Presieve.IsSheafFor P (S.pullback f).arrows) :
     S ∈ finestTopology Ps X := by
-  rintro _ ⟨⟨_, _, ⟨P, hP, rfl⟩, rfl⟩, rfl⟩ Y f
+  rintro - ⟨⟨-, -, ⟨P, hP, rfl⟩, rfl⟩, rfl⟩ Y f
   exact H P hP _
 
 /--

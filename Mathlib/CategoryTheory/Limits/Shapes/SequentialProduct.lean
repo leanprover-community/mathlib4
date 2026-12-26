@@ -8,11 +8,12 @@ module
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
-public import Mathlib.CategoryTheory.Limits.Shapes.PiProd
-public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.CategoryTheory.EffectiveEpi.Basic
-/-!
 
+import Mathlib.CategoryTheory.EffectiveEpi.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.PiProd
+import Mathlib.Order.Interval.Finset.Nat
+
+/-!
 # ℕ-indexed products as sequential limits
 
 Given sequences `M N : ℕ → C` of objects with morphisms `f n : M n ⟶ N n` for all `n`, this file
@@ -42,18 +43,25 @@ variable [Category* C] (f : ∀ n, M n ⟶ N n) [HasCountableProducts C]
 
 variable (M N) in
 /-- The product of the `m` first objects of `M` and the rest of the rest of `N` -/
+@[implicit_reducible]
 noncomputable def functorObj : ℕ → C :=
   fun n ↦ ∏ᶜ (fun m ↦ if _ : m < n then M m else N m)
 
 /-- The projection map from `functorObj M N n` to `M m`, when `m < n` -/
-noncomputable def functorObjProj_pos (n m : ℕ) (h : m < n) :
+noncomputable def functorObjProjPos (n m : ℕ) (h : m < n) :
     functorObj M N n ⟶ M m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_pos (by lia))
 
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_pos := functorObjProjPos
+
 /-- The projection map from `functorObj M N n` to `N m`, when `m ≥ n` -/
-noncomputable def functorObjProj_neg (n m : ℕ) (h : ¬(m < n)) :
+noncomputable def functorObjProjNeg (n m : ℕ) (h : ¬(m < n)) :
     functorObj M N n ⟶ N m :=
   Pi.π (fun m ↦ if _ : m < n then M m else N m) m ≫ eqToHom (functorObj_eq_neg (by lia))
+
+@[deprecated (since := "2026-12-21")]
+alias functorObjProj_neg := functorObjProjNeg
 
 /-- The transition maps in the sequential limit of products -/
 noncomputable def functorMap : ∀ n,
@@ -61,9 +69,8 @@ noncomputable def functorMap : ∀ n,
   intro n
   refine Limits.Pi.map fun m ↦ if h : m < n then eqToHom ?_ else
     if h' : m < n + 1 then eqToHom ?_ ≫ f m ≫ eqToHom ?_ else eqToHom ?_
-  all_goals split_ifs; try rfl; try lia
+  all_goals lia -filterFacts
 
-set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_succ (n : ℕ) :
     (Functor.ofOpSequence (functorMap f)).map (homOfLE (by lia : n ≤ n + 1)).op ≫ Pi.π _ n ≫
       eqToHom (functorObj_eq_neg (by lia : ¬(n < n))) =
@@ -71,7 +78,6 @@ lemma functorMap_commSq_succ (n : ℕ) :
           eqToHom (functorObj_eq_pos (by lia)) ≫ f n := by
   simp [functorMap]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_aux {n m k : ℕ} (h : n ≤ m) (hh : ¬(k < m)) :
     (Functor.ofOpSequence (functorMap f)).map (homOfLE h).op ≫ Pi.π _ k ≫
       eqToHom (functorObj_eq_neg (by lia : ¬(k < n))) =
@@ -85,8 +91,7 @@ lemma functorMap_commSq_aux {n m k : ℕ} (h : n ≤ m) (hh : ¬(k < m)) :
         homOfLE (by lia : n ≤ m) ≫ homOfLE (by lia : m ≤ m + 1) := by simp
     rw [this, op_comp, Functor.map_comp]
     slice_lhs 2 4 => rw [ih]
-    simp only [homOfLE_leOfHom, Functor.ofOpSequence_map_homOfLE_succ,
-      functorMap, dite_eq_ite]
+    simp only [Functor.ofOpSequence_map_homOfLE_succ, functorMap, dite_eq_ite]
     split_ifs
     · omega
     simp [dite_eq_right (by lia : ¬(k < m)), dite_eq_right hh]
@@ -104,25 +109,24 @@ lemma functorMap_commSq {n m : ℕ} (h : ¬(m < n)) :
       simp [functorMap]
   | succ m =>
       rw [← functorMap_commSq_succ f (m + 1)]
-      simp only [homOfLE_leOfHom, dite_eq_ite,
-        Functor.ofOpSequence_map_homOfLE_succ]
+      simp only [dite_eq_ite, Functor.ofOpSequence_map_homOfLE_succ]
       have : homOfLE (by lia : n ≤ m + 1 + 1) =
           homOfLE (by lia : n ≤ m + 1) ≫ homOfLE (by lia : m + 1 ≤ m + 1 + 1) := by simp
       rw [this, op_comp, Functor.map_comp]
-      simp only [homOfLE_leOfHom, Functor.ofOpSequence_map_homOfLE_succ,
-        Category.assoc]
+      simp only [Functor.ofOpSequence_map_homOfLE_succ, Category.assoc]
       congr 1
       exact functorMap_commSq_aux f (by lia) (by lia)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M`. This is a limit cone, see `CategoryTheory.Limits.SequentialProduct.isLimit`.
 -/
+@[implicit_reducible]
 noncomputable def cone : Cone (Functor.ofOpSequence (functorMap f)) where
   pt := ∏ᶜ M
   π := by
@@ -131,9 +135,8 @@ noncomputable def cone : Cone (Functor.ofOpSequence (functorMap f)) where
         f m ≫ eqToHom (functorObj_eq_neg h).symm) (fun n ↦ ?_)
     apply Limits.Pi.hom_ext
     intro m
-    simp only [Functor.const_obj_obj, dite_eq_ite, Functor.ofOpSequence_obj, homOfLE_leOfHom,
-      Functor.const_obj_map, Category.id_comp, Pi.map_π, Functor.ofOpSequence_map_homOfLE_succ,
-      functorMap, Category.assoc, Pi.map_π_assoc]
+    simp only [Pi.map_π, Functor.ofOpSequence_map_homOfLE_succ, functorMap, Category.assoc,
+      Pi.map_π_assoc]
     split
     · simp [dite_eq_left (by lia : m < n + 1)]
     · split
@@ -143,27 +146,24 @@ lemma cone_π_app (n : ℕ) : (cone f).π.app ⟨n⟩ =
     Limits.Pi.map fun m ↦ if h : m < n then eqToHom (functorObj_eq_pos h).symm else
     f m ≫ eqToHom (functorObj_eq_neg h).symm := rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma cone_π_app_comp_Pi_π_pos (m n : ℕ) (h : n < m) : (cone f).π.app ⟨m⟩ ≫
     Pi.π (fun i ↦ if _ : i < m then M i else N i) n =
     Pi.π _ n ≫ eqToHom (functorObj_eq_pos h).symm := by
   simp [cone_π_app, dite_eq_left h]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma cone_π_app_comp_Pi_π_neg (m n : ℕ) (h : ¬(n < m)) : (cone f).π.app ⟨m⟩ ≫ Pi.π _ n =
     Pi.π _ n ≫ f n ≫ eqToHom (functorObj_eq_neg h).symm := by
   simp [cone_π_app, dite_eq_right h]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
+
 ```
 ⋯ → ∏_{n < m} M n × ∏_{n ≥ m} N n → ⋯ → ∏ N
 ```
+
 with cone point `∏ M` is indeed a limit cone.
 -/
 noncomputable def isLimit : IsLimit (cone f) where
@@ -180,15 +180,14 @@ noncomputable def isLimit : IsLimit (cone f) where
         Discrete.functor_obj_eq_as, Fan.mk_π_app, Category.assoc, eqToHom_trans]
       have hh : m + 1 ≤ n := by lia
       rw [← s.w (homOfLE hh).op]
-      simp only [homOfLE_leOfHom, Category.assoc]
+      simp only [Category.assoc]
       congr
       induction hh using Nat.leRec with
       | refl => simp
       | @le_succ_of_le n hh ih =>
         have : homOfLE (Nat.le_succ_of_le hh) = homOfLE hh ≫ homOfLE (Nat.le_succ n) := by simp
         rw [this, op_comp, Functor.map_comp]
-        simp only [Nat.succ_eq_add_one, homOfLE_leOfHom,
-          Functor.ofOpSequence_map_homOfLE_succ, Category.assoc]
+        simp only [Nat.succ_eq_add_one, Functor.ofOpSequence_map_homOfLE_succ, Category.assoc]
         have h₁ : (if _ : m < m + 1 then M m else N m) = if _ : m < n then M m else N m := by
           rw [dite_eq_left (by lia), dite_eq_left (by lia)]
         have h₂ : (if _ : m < n then M m else N m) = if _ : m < n + 1 then M m else N m := by
@@ -201,8 +200,8 @@ noncomputable def isLimit : IsLimit (cone f) where
         simp
     · simp only [Category.assoc]
       rw [cone_π_app_comp_Pi_π_neg f _ _ h]
-      simp only [dite_eq_ite, limit.lift_π_assoc,
-        Discrete.functor_obj_eq_as, Fan.mk_π_app, Category.assoc]
+      simp only [dite_eq_ite, limit.lift_π_assoc, Discrete.functor_obj_eq_as, Fan.mk_π_app,
+        Category.assoc]
       slice_lhs 2 4 => simp only [← dite_eq_ite, ← functorMap_commSq f h]
       simp
   uniq s m h := by
@@ -210,7 +209,7 @@ noncomputable def isLimit : IsLimit (cone f) where
     intro n
     simp only [dite_eq_ite, limit.lift_π,
       Fan.mk_π_app, ← h ⟨n + 1⟩, Category.assoc]
-    slice_rhs 2 3 => simp only [← dite_eq_ite, cone_π_app_comp_Pi_π_pos f (n + 1) n (by lia)]
+    slice_rhs 2 3 => simp [← dite_eq_ite, cone_π_app_comp_Pi_π_pos f (n + 1) n (by lia)]
     simp
 
 section
@@ -219,7 +218,6 @@ variable [HasZeroMorphisms C] [HasFiniteBiproducts C] [∀ n, Epi (f n)]
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma functorMap_epi (n : ℕ) : Epi (functorMap f n) := by
   rw [functorMap, Pi.map_eq_prod_map (P := fun m : ℕ ↦ m < n + 1)]
   apply +allowSynthFailures epi_comp

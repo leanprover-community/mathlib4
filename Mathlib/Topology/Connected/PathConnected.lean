@@ -57,7 +57,6 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y z : X} {ι
 
 /-! ### Being joined by a path -/
 
-
 /-- The relation "being joined by a path". This is an equivalence relation. -/
 def Joined (x y : X) : Prop :=
   Nonempty (Path x y)
@@ -77,6 +76,11 @@ theorem Joined.symm {x y : X} (h : Joined x y) : Joined y x :=
 @[trans]
 theorem Joined.trans {x y z : X} (hxy : Joined x y) (hyz : Joined y z) : Joined x z :=
   ⟨hxy.somePath.trans hyz.somePath⟩
+
+instance : IsEquiv X Joined where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
 
 theorem Joined.map {x y : X} {f : X → Y} (h : Joined x y) (hf : Continuous f) :
     Joined (f x) (f y) :=
@@ -164,7 +168,6 @@ variable {X}
 
 /-! ### Being joined by a path inside a set -/
 
-
 /-- The relation "being joined by a path in `F`". Not quite an equivalence relation since it's not
 reflexive for points that do not belong to `F`. -/
 def JoinedIn (F : Set X) (x y : X) : Prop :=
@@ -208,7 +211,7 @@ theorem JoinedIn.joined (h : JoinedIn F x y) : Joined x y :=
 
 theorem joinedIn_iff_joined (x_in : x ∈ F) (y_in : y ∈ F) :
     JoinedIn F x y ↔ Joined (⟨x, x_in⟩ : F) (⟨y, y_in⟩ : F) :=
-  ⟨fun h => h.joined_subtype, fun h => ⟨h.somePath.map continuous_subtype_val, by simp⟩⟩
+  ⟨fun h => h.joined_subtype, fun h => ⟨h.somePath.map continuous_subtypeVal, by simp⟩⟩
 
 @[simp]
 theorem joinedIn_univ : JoinedIn univ x y ↔ Joined x y := by
@@ -226,11 +229,17 @@ theorem JoinedIn.symm (h : JoinedIn F x y) : JoinedIn F y x := by
   simp_all only [joinedIn_iff_joined]
   exact h.symm
 
+instance : Std.Symm (JoinedIn F) where
+  symm _ _ := .symm
+
 theorem JoinedIn.trans (hxy : JoinedIn F x y) (hyz : JoinedIn F y z) : JoinedIn F x z := by
   obtain ⟨hx, hy⟩ := hxy.mem
   obtain ⟨hx, hy⟩ := hyz.mem
   simp_all only [joinedIn_iff_joined]
   exact hxy.trans hyz
+
+instance : IsTrans X (JoinedIn F) where
+  trans _ _ _ := .trans
 
 theorem Specializes.joinedIn (h : x ⤳ y) (hx : x ∈ F) (hy : y ∈ F) : JoinedIn F x y := by
   refine ⟨⟨⟨Set.piecewise {1} (const I y) (const I x), ?_⟩, by simp, by simp⟩, fun t ↦ ?_⟩
@@ -242,18 +251,17 @@ theorem Specializes.joinedIn (h : x ⤳ y) (hx : x ∈ F) (hy : y ∈ F) : Joine
 theorem Inseparable.joinedIn (h : Inseparable x y) (hx : x ∈ F) (hy : y ∈ F) : JoinedIn F x y :=
   h.specializes.joinedIn hx hy
 
-theorem JoinedIn.map_continuousOn (h : JoinedIn F x y) {f : X → Y} (hf : ContinuousOn f F) :
+theorem JoinedIn.map (h : JoinedIn F x y) {f : X → Y} (hf : ContinuousOn f F) :
     JoinedIn (f '' F) (f x) (f y) :=
   let ⟨γ, hγ⟩ := h
   ⟨γ.map' <| hf.mono (range_subset_iff.mpr hγ), fun t ↦ mem_image_of_mem _ (hγ t)⟩
 
-theorem JoinedIn.map (h : JoinedIn F x y) {f : X → Y} (hf : Continuous f) :
-    JoinedIn (f '' F) (f x) (f y) :=
-  h.map_continuousOn hf.continuousOn
+@[deprecated (since := "2026-08-08")]
+alias JoinedIn.map_continuousOn := JoinedIn.map
 
 theorem Topology.IsInducing.joinedIn_image {f : X → Y} (hf : IsInducing f) (hx : x ∈ F)
     (hy : y ∈ F) : JoinedIn (f '' F) (f x) (f y) ↔ JoinedIn F x y := by
-  refine ⟨?_, (.map · hf.continuous)⟩
+  refine ⟨?_, (.map · hf.continuous.continuousOn)⟩
   rintro ⟨γ, hγ⟩
   choose γ' hγ'F hγ' using hγ
   have h₀ : x ⤳ γ' 0 := by rw [← hf.specializes_iff, hγ', γ.source]
@@ -296,6 +304,14 @@ theorem mem_pathComponent_of_mem (h : x ∈ pathComponent y) : y ∈ pathCompone
 
 theorem pathComponent_symm : x ∈ pathComponent y ↔ y ∈ pathComponent x :=
   ⟨fun h => mem_pathComponent_of_mem h, fun h => mem_pathComponent_of_mem h⟩
+
+theorem Continuous.mapsTo_pathComponent {f : X → Y} (hf : Continuous f) (x : X) :
+    MapsTo f (pathComponent x) (pathComponent (f x)) :=
+  fun _ hy ↦ hy.map hf
+
+theorem Continuous.image_pathComponent_subset {f : X → Y} (hf : Continuous f) (x : X) :
+    f '' (pathComponent x) ⊆ pathComponent (f x) :=
+  hf.mapsTo_pathComponent x |>.image_subset
 
 theorem pathComponent_congr (h : x ∈ pathComponent y) : pathComponent x = pathComponent y := by
   ext z
@@ -382,13 +398,12 @@ def Subgroup.pathComponentOne (G : Type*) [Group G] [TopologicalSpace G] [IsTopo
   inv_mem' {g} hg := by simpa using! hg.inv
 
 /-- The path component of the identity in a topological group is normal. -/
-@[to_additive]
+@[to_additive /-- The path component of zero in an additive topological group is normal. -/]
 instance Subgroup.Normal.pathComponentOne (G : Type*) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] : (Subgroup.pathComponentOne G).Normal where
   conj_mem _ := fun ⟨γ⟩ g ↦ ⟨⟨⟨(g * γ · * g⁻¹), by fun_prop⟩, by simp, by simp⟩⟩
 
 /-! ### Path connected sets -/
-
 
 /-- A set `F` is path connected if it contains a point that can be joined to all other in `F`. -/
 def IsPathConnected (F : Set X) : Prop :=
@@ -402,12 +417,12 @@ theorem isPathConnected_iff_eq : IsPathConnected F ↔ ∃ x ∈ F, pathComponen
     rwa [← h] at y_in
 
 theorem IsPathConnected.joinedIn (h : IsPathConnected F) :
-    ∀ᵉ (x ∈ F) (y ∈ F), JoinedIn F x y := fun _x x_in _y y_in =>
+    ∀ x ∈ F, ∀ y ∈ F, JoinedIn F x y := fun _x x_in _y y_in =>
   let ⟨_b, _b_in, hb⟩ := h
   (hb x_in).symm.trans (hb y_in)
 
 theorem isPathConnected_iff :
-    IsPathConnected F ↔ F.Nonempty ∧ ∀ᵉ (x ∈ F) (y ∈ F), JoinedIn F x y :=
+    IsPathConnected F ↔ F.Nonempty ∧ ∀ x ∈ F, ∀ y ∈ F, JoinedIn F x y :=
   ⟨fun h =>
     ⟨let ⟨b, b_in, _hb⟩ := h; ⟨b, b_in⟩, h.joinedIn⟩,
     fun ⟨⟨b, b_in⟩, h⟩ => ⟨b, b_in, h _ b_in⟩⟩
@@ -420,7 +435,7 @@ theorem IsPathConnected.image' (hF : IsPathConnected F)
     {f : X → Y} (hf : ContinuousOn f F) : IsPathConnected (f '' F) := by
   rcases hF with ⟨x, x_in, hx⟩
   use f x, mem_image_of_mem f x_in
-  rintro _ ⟨y, y_in, rfl⟩
+  rintro - ⟨y, y_in, rfl⟩
   refine ⟨(hx y_in).somePath.map' ?_, fun t ↦ ⟨_, (hx y_in).somePath_mem t, rfl⟩⟩
   exact hf.mono (range_subset_iff.2 (hx y_in).somePath_mem)
 
@@ -441,7 +456,8 @@ theorem IsPathConnected.inv {G : Type*} [InvolutiveInv G] [TopologicalSpace G] [
     {s : Set G} (hs : IsPathConnected s) :
     IsPathConnected s⁻¹ :=
   let ⟨a, ha_mem, ha⟩ := hs
-  ⟨a⁻¹, inv_mem_inv.mpr ha_mem, fun x hx ↦ by simpa using ha (mem_inv.mp hx) |>.map continuous_inv⟩
+  ⟨a⁻¹, inv_mem_inv.mpr ha_mem,
+    fun x hx ↦ by simpa using ha (mem_inv.mp hx) |>.map continuous_inv.continuousOn⟩
 
 /-- If `f : X → Y` is an inducing map, `f(F)` is path-connected iff `F` is. -/
 nonrec theorem Topology.IsInducing.isPathConnected_iff {f : X → Y} (hf : IsInducing f) :
@@ -462,6 +478,17 @@ theorem Homeomorph.isPathConnected_preimage {s : Set Y} (h : X ≃ₜ Y) :
     IsPathConnected (h ⁻¹' s) ↔ IsPathConnected s := by
   rw [← Homeomorph.image_symm]; exact h.symm.isPathConnected_image
 
+/-- A homeomorphism maps path components onto path components. -/
+theorem Homeomorph.image_pathComponent (h : X ≃ₜ Y) (x : X) :
+    h '' pathComponent x = pathComponent (h x) := by
+  apply (h.continuous.image_pathComponent_subset x).antisymm
+  simpa [image_image] using
+    image_mono (f := h) <| h.symm.continuous.image_pathComponent_subset (h x)
+
+theorem Homeomorph.preimage_pathComponent (h : X ≃ₜ Y) (y : Y) :
+    h ⁻¹' pathComponent y = pathComponent (h.symm y) := by
+  rw [← h.symm.image_pathComponent, h.image_symm]
+
 theorem IsPathConnected.mem_pathComponent (h : IsPathConnected F) (x_in : x ∈ F) (y_in : y ∈ F) :
     y ∈ pathComponent x :=
   (h.joinedIn x x_in y y_in).joined
@@ -481,21 +508,32 @@ theorem isPathConnected_singleton (x : X) : IsPathConnected ({x} : Set X) := by
 theorem isPathConnected_pathComponentIn (h : x ∈ F) : IsPathConnected (pathComponentIn F x) :=
   ⟨x, mem_pathComponentIn_self h, fun _ ⟨γ, hγ⟩ ↦ by
     refine ⟨γ, fun t ↦
-      ⟨(γ.truncateOfLE t.2.1).cast (γ.extend_zero.symm) (γ.extend_extends' t).symm, fun t' ↦ ?_⟩⟩
+      ⟨(γ.truncateOfLE t.property.1).cast (γ.extend_zero.symm) (γ.extend_extends' t).symm,
+        fun t' ↦ ?_⟩⟩
     dsimp [Path.truncateOfLE, Path.truncate]
-    exact γ.extend_extends' ⟨min (max t'.1 0) t.1, by simp [t.2.1, t.2.2]⟩ ▸ hγ _⟩
+    exact γ.extend_extends' ⟨min (max t'.val 0) t.val, by simp [t.property.1, t.property.2]⟩ ▸ hγ _⟩
 
 theorem isPathConnected_pathComponent : IsPathConnected (pathComponent x) := by
   rw [← pathComponentIn_univ]
   exact isPathConnected_pathComponentIn (mem_univ x)
 
+lemma isPathConnected_sUnion {S : Set (Set X)} (hS : S.Nonempty)
+    (hS1 : ∀ s ∈ S, IsPathConnected s) (hS2 : (⋂₀ S).Nonempty) :
+    IsPathConnected (⋃₀ S) := by
+  obtain ⟨x, hx⟩ := hS2
+  refine ⟨x, sInf_le_sSup hS hx, fun y hy ↦ ?_⟩
+  obtain ⟨i, hi, hyi⟩ := mem_sUnion.mp hy
+  exact (hS1 i hi).joinedIn x (mem_sInter.mp hx i hi) y hyi |>.mono (subset_sUnion_of_mem hi)
+
+lemma isPathConnected_iUnion {ι : Sort*} [Nonempty ι] {f : ι → Set X}
+    (hf1 : ∀ i, IsPathConnected (f i)) (hf2 : (⋂ i, f i).Nonempty) :
+    IsPathConnected (⋃ i, f i) :=
+  isPathConnected_sUnion (range_nonempty f) (by simpa) (by simpa using hf2)
+
 theorem IsPathConnected.union {U V : Set X} (hU : IsPathConnected U) (hV : IsPathConnected V)
     (hUV : (U ∩ V).Nonempty) : IsPathConnected (U ∪ V) := by
-  rcases hUV with ⟨x, xU, xV⟩
-  use x, Or.inl xU
-  rintro y (yU | yV)
-  · exact (hU.joinedIn x xU y yU).mono subset_union_left
-  · exact (hV.joinedIn x xV y yV).mono subset_union_right
+  rw [← sUnion_pair]
+  exact isPathConnected_sUnion (insert_nonempty ..) (by simp_all) (by simpa)
 
 /-- If a set `W` is path-connected, then it is also path-connected when seen as a set in a smaller
 ambient type `U` (when `U` contains `W`). -/
@@ -540,7 +578,6 @@ theorem IsPathConnected.exists_path_through_family' {n : ℕ}
 
 /-! ### Path connected spaces -/
 
-
 /-- A topological space is path-connected if it is non-empty and every two points can be
 joined by a continuous path. -/
 @[mk_iff]
@@ -555,7 +592,7 @@ theorem pathConnectedSpace_iff_zerothHomotopy :
   let := pathSetoid X
   constructor
   · intro h
-    refine ⟨(nonempty_quotient_iff _).mpr h.1, ⟨?_⟩⟩
+    refine ⟨(nonempty_quotient_iff _).mpr h.nonempty, ⟨?_⟩⟩
     rintro ⟨x⟩ ⟨y⟩
     exact Quotient.sound (PathConnectedSpace.joined x y)
   · unfold ZerothHomotopy
@@ -594,6 +631,10 @@ theorem Function.Surjective.pathConnectedSpace [PathConnectedSpace X]
     {f : X → Y} (hf : Surjective f) (hf' : Continuous f) : PathConnectedSpace Y := by
   rw [pathConnectedSpace_iff_univ, ← hf.range_eq]
   exact isPathConnected_range hf'
+
+theorem Homeomorph.pathConnectedSpace [PathConnectedSpace X] (h : X ≃ₜ Y) :
+    PathConnectedSpace Y :=
+  h.surjective.pathConnectedSpace h.continuous
 
 instance Quotient.instPathConnectedSpace {s : Setoid X} [PathConnectedSpace X] :
     PathConnectedSpace (Quotient s) :=
@@ -692,10 +733,12 @@ instance (priority := 100) PathConnectedSpace.connectedSpace [PathConnectedSpace
   rw [← univ_subset_iff]
   exact (by simpa using hx : pathComponent x = univ) ▸ pathComponent_subset_component x
 
-/-- A path-connected set is connected.
+/--
+A path-connected set is connected.
 
 (See `Counterexamples.TopologistsSineCurve` for the standard counterexample showing that the
-converse is false.) -/
+converse is false.)
+-/
 theorem IsPathConnected.isConnected (hF : IsPathConnected F) : IsConnected F := by
   rw [isConnected_iff_connectedSpace]
   rw [isPathConnected_iff_pathConnectedSpace] at hF

@@ -5,9 +5,10 @@ Authors: Yury Kudryashov, Alex Kontorovich, Heather Macbeth
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Haar.Quotient
-public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+import Mathlib.Topology.Algebra.Order.Floor
 
 /-!
 # Integrals of periodic functions
@@ -35,9 +36,12 @@ open scoped MeasureTheory NNReal ENNReal
 -/
 
 @[fun_prop]
-protected theorem AddCircle.measurable_mk' {a : ℝ} :
+protected theorem AddCircle.measurable_mk {a : ℝ} :
     Measurable (β := AddCircle a) ((↑) : ℝ → AddCircle a) :=
   Continuous.measurable <| AddCircle.continuous_mk' a
+
+@[deprecated (since := "2026-11-23")]
+protected alias AddCircle.measurable_mk' := AddCircle.measurable_mk
 
 theorem isAddFundamentalDomain_Ioc {T : ℝ} (hT : 0 < T) (t : ℝ)
     (μ : Measure ℝ := by volume_tac) :
@@ -87,7 +91,7 @@ instance : AddQuotientMeasureEqMeasurePreimage volume (volume : Measure (AddCirc
 /-- The covering map from `ℝ` to the "additive circle" `ℝ ⧸ (ℤ ∙ T)` is measure-preserving,
 considered with respect to the standard measure (defined to be the Haar measure of total mass `T`)
 on the additive circle, and with respect to the restriction of Lebesgue measure on `ℝ` to an
-interval $(t, t + T]$. -/
+interval `(t, t + T]`. -/
 protected theorem measurePreserving_mk (t : ℝ) :
     MeasurePreserving (β := AddCircle T) ((↑) : ℝ → AddCircle T)
       (volume.restrict (Ioc t (t + T))) :=
@@ -133,7 +137,7 @@ noncomputable def measurableEquivIoc (a : ℝ) : AddCircle T ≃ᵐ Ioc a (a + T
   measurable_toFun := measurable_of_measurable_on_compl_singleton _
     (continuousOn_iff_continuous_domRestrict.mp <| continuousOn_of_forall_continuousAt fun _x hx =>
       continuousAt_equivIoc T a hx).measurable
-  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtype_coe
+  measurable_invFun := AddCircle.measurable_mk.comp measurable_subtypeVal
 
 /-- The isomorphism `AddCircle T ≃ Ico a (a + T)` whose inverse is the natural quotient map,
   as an equivalence of measurable spaces. -/
@@ -142,7 +146,7 @@ noncomputable def measurableEquivIco (a : ℝ) : AddCircle T ≃ᵐ Ico a (a + T
   measurable_toFun := measurable_of_measurable_on_compl_singleton _
     (continuousOn_iff_continuous_domRestrict.mp <| continuousOn_of_forall_continuousAt fun _x hx =>
       continuousAt_equivIco T a hx).measurable
-  measurable_invFun := AddCircle.measurable_mk'.comp measurable_subtype_coe
+  measurable_invFun := AddCircle.measurable_mk.comp measurable_subtypeVal
 
 /-- The equivalence `equivIoc` is measure preserving with respect to the natural volume measures. -/
 lemma measurePreserving_equivIoc {a : ℝ} :
@@ -160,10 +164,9 @@ lemma measurePreserving_equivIoc {a : ℝ} :
   congr! with hx
   rw [equivIoc_coe_eq hx]
 
-set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] Subtype.measureSpace in
 /-- The lower integral of a function over `AddCircle T` is equal to the lower integral over an
-interval $(t, t + T]$ in `ℝ` of its lift to `ℝ`. -/
+interval `(t, t + T]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem lintegral_preimage (t : ℝ) (f : AddCircle T → ℝ≥0∞) :
     (∫⁻ a in Ioc t (t + T), f a) = ∫⁻ b : AddCircle T, f b := by
   have m : MeasurableSet (Ioc t (t + T)) := measurableSet_Ioc
@@ -171,22 +174,21 @@ protected theorem lintegral_preimage (t : ℝ) (f : AddCircle T → ℝ≥0∞) 
   simp only [measurableEquivIoc, equivIoc, QuotientAddGroup.equivIocMod, MeasurableEquiv.symm_mk,
     MeasurableEquiv.coe_mk, Equiv.coe_fn_symm_mk] at this
   rw [← (AddCircle.measurePreserving_mk T t).map_eq]
-  convert! this.symm using 1
-  · rw [← map_comap_subtype_coe m _]
-    exact MeasurableEmbedding.lintegral_map (MeasurableEmbedding.subtype_coe m) _
+  convert this.symm using 1
+  · rw [← map_comap_subtypeVal m _]
+    exact MeasurableEmbedding.lintegral_map (MeasurableEmbedding.subtypeVal m) _
   · congr 1
     have : ((↑) : Ioc t (t + T) → AddCircle T) = ((↑) : ℝ → AddCircle T) ∘ ((↑) : _ → ℝ) := by
       ext1 x; rfl
     simp_rw [this]
-    rw [← map_map AddCircle.measurable_mk' measurable_subtype_coe, ← map_comap_subtype_coe m]
+    rw [← map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
     rfl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] Subtype.measureSpace in
 /-- The integral of an almost-everywhere strongly measurable function over `AddCircle T` is equal
-to the integral over an interval $(t, t + T]$ in `ℝ` of its lift to `ℝ`. -/
+to the integral over an interval `(t, t + T]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem integral_preimage (t : ℝ) (f : AddCircle T → E) :
     (∫ a in Ioc t (t + T), f a) = ∫ b : AddCircle T, f b := by
   have m : MeasurableSet (Ioc t (t + T)) := measurableSet_Ioc
@@ -197,11 +199,11 @@ protected theorem integral_preimage (t : ℝ) (f : AddCircle T → E) :
   have : ((↑) : Ioc t (t + T) → AddCircle T) = ((↑) : ℝ → AddCircle T) ∘ ((↑) : _ → ℝ) := by
     ext1 x; rfl
   simp_rw [this]
-  rw [← map_map AddCircle.measurable_mk' measurable_subtype_coe, ← map_comap_subtype_coe m]
+  rw [← map_map AddCircle.measurable_mk measurable_subtypeVal, ← map_comap_subtypeVal m]
   rfl
 
 /-- The integral of an almost-everywhere strongly measurable function over `AddCircle T` is equal
-to the integral over an interval $(t, t + T]$ in `ℝ` of its lift to `ℝ`. -/
+to the integral over an interval `(t, t + T]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem intervalIntegral_preimage (t : ℝ) (f : AddCircle T → E) :
     ∫ a in t..t + T, f a = ∫ b : AddCircle T, f b := by
   rw [integral_of_le, AddCircle.integral_preimage T t f]
@@ -226,7 +228,7 @@ lemma MeasureTheory.MemLp.memLp_liftIoc {T : ℝ} [hT : Fact (0 < T)] {t : ℝ} 
       MemLp (AddCircle.liftIoc T t f) p := by
   simp only [AddCircle.liftIoc, Set.domRestrict_def, Function.comp_def]
   apply hLp.comp_measurePreserving
-  refine .comp (measurePreserving_subtype_coe measurableSet_Ioc) ?_
+  refine .comp (measurePreserving_subtypeVal measurableSet_Ioc) ?_
   exact AddCircle.measurePreserving_equivIoc T
 
 namespace UnitAddCircle
@@ -236,14 +238,14 @@ protected theorem measure_univ : volume (Set.univ : Set UnitAddCircle) = 1 := by
 /-- The covering map from `ℝ` to the "unit additive circle" `ℝ ⧸ ℤ` is measure-preserving,
 considered with respect to the standard measure (defined to be the Haar measure of total mass 1)
 on the additive circle, and with respect to the restriction of Lebesgue measure on `ℝ` to an
-interval $(t, t + 1]$. -/
+interval `(t, t + 1]`. -/
 protected theorem measurePreserving_mk (t : ℝ) :
     MeasurePreserving (β := UnitAddCircle) ((↑) : ℝ → UnitAddCircle)
       (volume.restrict (Ioc t (t + 1))) :=
   AddCircle.measurePreserving_mk 1 t
 
 /-- The integral of a measurable function over `UnitAddCircle` is equal to the integral over an
-interval $(t, t + 1]$ in `ℝ` of its lift to `ℝ`. -/
+interval `(t, t + 1]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem lintegral_preimage (t : ℝ) (f : UnitAddCircle → ℝ≥0∞) :
     (∫⁻ a in Ioc t (t + 1), f a) = ∫⁻ b : UnitAddCircle, f b :=
   AddCircle.lintegral_preimage 1 t f
@@ -251,13 +253,13 @@ protected theorem lintegral_preimage (t : ℝ) (f : UnitAddCircle → ℝ≥0∞
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The integral of an almost-everywhere strongly measurable function over `UnitAddCircle` is
-equal to the integral over an interval $(t, t + 1]$ in `ℝ` of its lift to `ℝ`. -/
+equal to the integral over an interval `(t, t + 1]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem integral_preimage (t : ℝ) (f : UnitAddCircle → E) :
     (∫ a in Ioc t (t + 1), f a) = ∫ b : UnitAddCircle, f b :=
   AddCircle.integral_preimage 1 t f
 
 /-- The integral of an almost-everywhere strongly measurable function over `UnitAddCircle` is
-equal to the integral over an interval $(t, t + 1]$ in `ℝ` of its lift to `ℝ`. -/
+equal to the integral over an interval `(t, t + 1]` in `ℝ` of its lift to `ℝ`. -/
 protected theorem intervalIntegral_preimage (t : ℝ) (f : UnitAddCircle → E) :
     ∫ a in t..t + 1, f a = ∫ b : UnitAddCircle, f b :=
   AddCircle.intervalIntegral_preimage 1 t f
@@ -307,7 +309,7 @@ theorem intervalIntegrable {t : ℝ} (h₁f : Function.Periodic f T)
   apply IntervalIntegrable.trans_iterate
   -- Show integrability over a shifted period
   intro k hk
-  convert! (IntervalIntegrable.comp_sub_right h₂f ((k - n₁) * T) enorm_ne_top) using 1
+  convert (IntervalIntegrable.comp_sub_right h₂f ((k - n₁) * T) eNorm_ne_top) using 1
   · funext x
     simpa using (h₁f.sub_int_mul_eq (k - n₁)).symm
   · simp [a, Nat.cast_add]
@@ -461,8 +463,8 @@ theorem tendsto_atTop_intervalIntegral_of_pos'
 tends to `-∞` as `t` tends to `-∞`. -/
 theorem tendsto_atBot_intervalIntegral_of_pos'
     (h_int : IntervalIntegrable g MeasureSpace.volume 0 T) (h₀ : ∀ x, 0 < g x) (hT : 0 < T) :
-    Tendsto (fun t => ∫ x in 0..t, g x) atBot atBot := by
-  exact hg.tendsto_atBot_intervalIntegral_of_pos (intervalIntegral_pos_of_pos h_int h₀ hT) hT
+    Tendsto (fun t => ∫ x in 0..t, g x) atBot atBot :=
+  hg.tendsto_atBot_intervalIntegral_of_pos (intervalIntegral_pos_of_pos h_int h₀ hT) hT
 
 end RealValued
 

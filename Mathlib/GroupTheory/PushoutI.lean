@@ -5,13 +5,12 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.GroupTheory.CoprodI
-public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.Complement
+public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.GroupTheory.CoprodI
 
 /-!
-
-## Pushouts of Monoids and Groups
+# Pushouts of Monoids and Groups
 
 This file defines wide pushouts of monoids and groups and proves some properties
 of the amalgamated product of groups (i.e. the special case where all the maps
@@ -19,15 +18,15 @@ in the diagram are injective).
 
 ## Main definitions
 
-- `Monoid.PushoutI`: the pushout of a diagram of monoids indexed by a type `ι`
-- `Monoid.PushoutI.base`: the map from the amalgamating monoid to the pushout
-- `Monoid.PushoutI.of`: the map from each Monoid in the family to the pushout
-- `Monoid.PushoutI.lift`: the universal property used to define homomorphisms out of the pushout.
+* `Monoid.PushoutI`: the pushout of a diagram of monoids indexed by a type `ι`
+* `Monoid.PushoutI.base`: the map from the amalgamating monoid to the pushout
+* `Monoid.PushoutI.of`: the map from each Monoid in the family to the pushout
+* `Monoid.PushoutI.lift`: the universal property used to define homomorphisms out of the pushout.
 
-- `Monoid.PushoutI.NormalWord`: a normal form for words in the pushout
-- `Monoid.PushoutI.of_injective`: if all the maps in the diagram are injective in a pushout of
+* `Monoid.PushoutI.NormalWord`: a normal form for words in the pushout
+* `Monoid.PushoutI.of_injective`: if all the maps in the diagram are injective in a pushout of
   groups then so is `of`
-- `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`: For any word `w` in the coproduct,
+* `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`: For any word `w` in the coproduct,
   if `w` is reduced (i.e none its letters are in the image of the base monoid), and nonempty, then
   `w` itself is not in the image of the base monoid.
 
@@ -39,7 +38,6 @@ in the diagram are injective).
 ## Tags
 
 amalgamated product, pushout, group
-
 -/
 
 @[expose] public section
@@ -109,7 +107,6 @@ def lift (f : ∀ i, G i →* K) (k : H →* K)
     simp only [DFunLike.ext_iff, MonoidHom.coe_comp, comp_apply] at hf
     simp [hf]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem lift_of (f : ∀ i, G i →* K) (k : H →* K)
     (hf : ∀ i, (f i).comp (φ i) = k)
@@ -118,7 +115,6 @@ theorem lift_of (f : ∀ i, G i →* K) (k : H →* K)
   simp only [MonoidHom.coe_comp, Con.coe_mk', comp_apply, Con.lift_coe,
     lift_apply_inl, CoprodI.lift_of]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem lift_base (f : ∀ i, G i →* K) (k : H →* K)
     (hf : ∀ i, (f i).comp (φ i) = k)
@@ -154,7 +150,7 @@ def homEquiv :
     (PushoutI φ →* K) ≃ { f : (Π i, G i →* K) × (H →* K) // ∀ i, (f.1 i).comp (φ i) = f.2 } :=
   { toFun := fun f => ⟨(fun i => f.comp (of i), f.comp (base φ)),
       fun i => by rw [MonoidHom.comp_assoc, of_comp_eq_base]⟩
-    invFun := fun f => lift f.1.1 f.1.2 f.2,
+    invFun := fun f => lift f.val.1 f.val.2 f.property,
     left_inv := fun _ => hom_ext (by simp [DFunLike.ext_iff])
       (by simp [DFunLike.ext_iff])
     right_inv := fun ⟨⟨_, _⟩, _⟩ => by simp [DFunLike.ext_iff, funext_iff] }
@@ -343,7 +339,7 @@ theorem eq_one_of_smul_normalized (w : CoprodI.Word G) {i : ι} (h : H)
       (Word.equivPair i w).head := by
     rw [Word.equivPair_head]
     split_ifs with h
-    · rcases h with ⟨_, rfl⟩
+    · rcases h with ⟨-, rfl⟩
       exact hw _ _ (List.head_mem _)
     · rw [equiv_one (d.compl i) (one_mem _) (d.one_mem _)]
   by_contra hh1
@@ -368,7 +364,7 @@ theorem eq_one_of_smul_normalized (w : CoprodI.Word G) {i : ι} (h : H)
       split_ifs with hep
       · rcases hep with ⟨hnil, rfl⟩
         rw [head?_eq_some_head hnil]
-        simp_all
+        simp
       · push Not at hep
         by_cases hw : w.toList = []
         · simp [hw, Word.fstIdx]
@@ -404,7 +400,7 @@ noncomputable def rcons (i : ι) (p : Pair d i) : NormalWord d :=
         · simp }
 
 theorem rcons_injective {i : ι} : Function.Injective (rcons (d := d) i) := by
-  rintro ⟨⟨head₁, tail₁⟩, _⟩ ⟨⟨head₂, tail₂⟩, _⟩
+  rintro ⟨⟨head₁, tail₁⟩, -⟩ ⟨⟨head₂, tail₂⟩, -⟩
   simp only [rcons, NormalWord.mk.injEq, EmbeddingLike.apply_eq_iff_eq,
     Word.Pair.mk.injEq, Pair.mk.injEq, and_imp]
   rintro h₁ rfl h₃
@@ -503,7 +499,7 @@ noncomputable def consRecOn {motive : NormalWord d → Sort _} (w : NormalWord d
   · induction w using Word.consRecOn with
     | empty => exact empty
     | cons i g w h1 hg1 ih =>
-      convert!
+      convert
         cons i g ⟨w, 1, fun _ _ h => h3 _ _ (List.mem_cons_of_mem _ h)⟩ h1
           (h3 _ _ List.mem_cons_self) ?_ rfl (ih ?_)
       · simp only [Word.cons, NormalWord.cons, map_one, mul_one,
@@ -518,8 +514,6 @@ noncomputable def consRecOn {motive : NormalWord d → Sort _} (w : NormalWord d
           (equiv_snd_eq_self_iff_mem (d.compl i) (one_mem _)).2
           (h3 _ _ List.mem_cons_self)]
 
-
-set_option backward.isDefEq.respectTransparency false in
 theorem cons_eq_smul {i : ι} (g : G i)
     (w : NormalWord d) (hmw : w.fstIdx ≠ some i)
     (hgr : g ∉ (φ i).range) : cons g w hmw hgr = of (φ := φ) i g • w := by
@@ -569,7 +563,7 @@ theorem prod_injective {ι : Type*} {G : ι → Type*} [(i : ι) → Group (G i)
   exact equiv.symm.injective
 
 instance : FaithfulSMul (PushoutI φ) (NormalWord d) :=
-  ⟨fun h => by simpa using congr_arg prod (h empty)⟩
+  ⟨fun h => by simpa using congr(prod $(h empty))⟩
 
 instance (i : ι) : FaithfulSMul (G i) (NormalWord d) :=
   ⟨by simp [summand_smul_def']⟩
@@ -581,10 +575,12 @@ end NormalWord
 
 open NormalWord
 
-/-- All maps into the `PushoutI`, or amalgamated product of groups are injective,
+/--
+All maps into the `PushoutI`, or amalgamated product of groups are injective,
 provided all maps in the diagram are injective.
 
-See also `base_injective` -/
+See also `base_injective`
+-/
 theorem of_injective (hφ : ∀ i, Function.Injective (φ i)) (i : ι) :
     Function.Injective (of (φ := φ) i) := by
   rcases transversal_nonempty φ hφ with ⟨d⟩
@@ -682,10 +678,10 @@ theorem inf_of_range_eq_base_range
       simp [w, Word.empty] at this)
     (le_inf
       (by rw [← of_comp_eq_base i]
-          rintro _ ⟨h, rfl⟩
+          rintro - ⟨h, rfl⟩
           exact MonoidHom.mem_range.2 ⟨φ i h, rfl⟩)
       (by rw [← of_comp_eq_base j]
-          rintro _ ⟨h, rfl⟩
+          rintro - ⟨h, rfl⟩
           exact MonoidHom.mem_range.2 ⟨φ j h, rfl⟩))
 
 end PushoutI

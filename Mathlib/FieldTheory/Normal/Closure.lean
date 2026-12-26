@@ -73,7 +73,7 @@ lemma normalClosure_le_iSup_adjoin :
   iSup_le fun f _ ⟨x, hx⟩ ↦ le_iSup (α := IntermediateField F L) _ x <|
     IntermediateField.subset_adjoin F _ <| by
       rw [mem_rootSet_of_ne (minpoly.ne_zero (Algebra.IsIntegral.isIntegral x)), ← hx,
-        AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_algHom_apply, minpoly.aeval, map_zero]
+        AlgHom.coe_toRingHom, aeval_algHom_apply, minpoly.aeval, map_zero]
 
 variable (splits : ∀ x : K, ((minpoly F x).map (algebraMap F L)).Splits)
 
@@ -105,9 +105,9 @@ lemma isNormalClosure_normalClosure : IsNormalClosure F K (normalClosure F K L) 
       SetLike.coe_subset_coe.mpr <| by apply le_iSup _ x)
   simp_rw [normalClosure, ← top_le_iff]
   refine fun x _ ↦ ((⨆ f : K →ₐ[F] L, f.fieldRange).val).injective.mem_set_image |>.mp ?_
-  rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_val, ← IntermediateField.coe_val,
+  rw [AlgHom.coe_toRingHom, coe_val, ← IntermediateField.coe_val,
     ← IntermediateField.coe_map, IntermediateField.map_iSup]
-  refine (iSup_le fun f ↦ ?_ : normalClosure F K L ≤ _) x.2
+  refine (iSup_le fun f ↦ ?_ : normalClosure F K L ≤ _) x.property
   refine le_iSup_of_le (f.codRestrict _ fun x ↦ f.fieldRange_le_normalClosure ⟨x, rfl⟩) ?_
   rw [AlgHom.map_fieldRange, val, AlgHom.val_comp_codRestrict]
 
@@ -231,13 +231,14 @@ lemma le_normalClosure : K ≤ normalClosure F K L :=
   K.fieldRange_val.symm.trans_le K.val.fieldRange_le_normalClosure
 
 lemma normalClosure_of_normal [Normal F K] : normalClosure F K L = K := by
-  simp only [normalClosure_def, AlgHom.fieldRange_of_normal, iSup_const]
+  simp [normalClosure_def, AlgHom.fieldRange_of_normal]
 
 variable [Normal F L]
 
 lemma normalClosure_def' : normalClosure F K L = ⨆ f : L →ₐ[F] L, K.map f := by
   refine (normalClosure_def F K L).trans (le_antisymm (iSup_le (fun f ↦ ?_)) (iSup_le (fun f ↦ ?_)))
-  · exact le_iSup_of_le (f.liftNormal L) (fun b ⟨a, h⟩ ↦ ⟨a, a.2, h ▸ f.liftNormal_commutes L a⟩)
+  · exact le_iSup_of_le (f.liftNormal L)
+      (fun b ⟨a, h⟩ ↦ ⟨a, a.property, h ▸ f.liftNormal_commutes L a⟩)
   · exact le_iSup_of_le (f.comp K.val) (fun b ⟨a, h⟩ ↦ ⟨⟨a, h.1⟩, h.2⟩)
 
 lemma normalClosure_def'' : normalClosure F K L = ⨆ f : Gal(L/F), K.map f := by

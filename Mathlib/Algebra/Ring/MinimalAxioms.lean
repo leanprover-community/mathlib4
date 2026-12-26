@@ -5,9 +5,9 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.Algebra.Ring.Defs
 
 /-!
 # Minimal Axioms for a Ring
@@ -20,7 +20,6 @@ a minimum number of equalities.
 * `Ring.ofMinimalAxioms`: Define a `Ring` structure on a Type by proving a minimized set of axioms
 * `CommRing.ofMinimalAxioms`: Define a `CommRing` structure on a Type by proving a minimized set of
   axioms
-
 -/
 
 public section
@@ -29,7 +28,7 @@ universe u
 
 /-- Define a `Ring` structure on a Type by proving a minimized set of axioms.
 Note that this uses the default definitions for `npow`, `nsmul`, `zsmul` and `sub`
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Ring.ofMinimalAxioms {R : Type u}
     [Add R] [Mul R] [Neg R] [Zero R] [One R]
     (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))
@@ -45,10 +44,10 @@ abbrev Ring.ofMinimalAxioms {R : Type u}
     intro a b
     have h₁ : (1 + 1 : R) * (a + b) = a + (a + b) + b := by
       rw [left_distrib]
-      simp only [right_distrib, one_mul, add_assoc]
+      simp [right_distrib, one_mul, add_assoc]
     have h₂ : (1 + 1 : R) * (a + b) = a + (b + a) + b := by
       rw [right_distrib]
-      simp only [left_distrib, one_mul, add_assoc]
+      simp [left_distrib, one_mul, add_assoc]
     have := h₁.symm.trans h₂
     rwa [add_left_inj, add_right_inj] at this
   haveI zero_mul : ∀ a, (0 : R) * a = 0 := fun a => by
@@ -73,7 +72,7 @@ abbrev Ring.ofMinimalAxioms {R : Type u}
 
 /-- Define a `CommRing` structure on a Type by proving a minimized set of axioms.
 Note that this uses the default definitions for `npow`, `nsmul`, `zsmul` and `sub`
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev CommRing.ofMinimalAxioms {R : Type u}
     [Add R] [Mul R] [Neg R] [Zero R] [One R]
     (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))

@@ -5,10 +5,10 @@ Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
 -/
 module
 
-public import Mathlib.Data.Set.Prod
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.ModelTheory.LanguageMap
-public import Mathlib.Algebra.Order.Group.Nat
+
+import Mathlib.Algebra.Order.Group.Nat
 
 /-!
 # Basics on First-Order Syntax
@@ -18,31 +18,31 @@ This file defines first-order terms, formulas, sentences, and theories in a styl
 
 ## Main Definitions
 
-- A `FirstOrder.Language.Term` is defined so that `L.Term α` is the type of `L`-terms with free
+* A `FirstOrder.Language.Term` is defined so that `L.Term α` is the type of `L`-terms with free
   variables indexed by `α`.
-- A `FirstOrder.Language.Formula` is defined so that `L.Formula α` is the type of `L`-formulas with
+* A `FirstOrder.Language.Formula` is defined so that `L.Formula α` is the type of `L`-formulas with
   free variables indexed by `α`.
-- A `FirstOrder.Language.Sentence` is a formula with no free variables.
-- A `FirstOrder.Language.Theory` is a set of sentences.
-- The variables of terms and formulas can be relabelled with `FirstOrder.Language.Term.relabel`,
+* A `FirstOrder.Language.Sentence` is a formula with no free variables.
+* A `FirstOrder.Language.Theory` is a set of sentences.
+* The variables of terms and formulas can be relabelled with `FirstOrder.Language.Term.relabel`,
   `FirstOrder.Language.BoundedFormula.relabel`, and `FirstOrder.Language.Formula.relabel`.
-- Given an operation on terms and an operation on relations,
+* Given an operation on terms and an operation on relations,
   `FirstOrder.Language.BoundedFormula.mapTermRel` gives an operation on formulas.
-- `FirstOrder.Language.BoundedFormula.castLE` adds more bound variables.
-- `FirstOrder.Language.BoundedFormula.liftAt` raises the indexes of the bound variables above a
+* `FirstOrder.Language.BoundedFormula.castLE` adds more bound variables.
+* `FirstOrder.Language.BoundedFormula.liftAt` raises the indexes of the bound variables above a
   particular index.
-- `FirstOrder.Language.Term.subst` and `FirstOrder.Language.BoundedFormula.subst` substitute
+* `FirstOrder.Language.Term.subst` and `FirstOrder.Language.BoundedFormula.subst` substitute
   variables with given terms.
-- `FirstOrder.Language.Term.substFunc` instead substitutes function definitions with given terms.
-- Language maps can act on syntactic objects with functions such as
+* `FirstOrder.Language.Term.substFunc` instead substitutes function definitions with given terms.
+* Language maps can act on syntactic objects with functions such as
   `FirstOrder.Language.LHom.onFormula`.
-- `FirstOrder.Language.Term.constantsVarsEquiv` and
+* `FirstOrder.Language.Term.constantsVarsEquiv` and
   `FirstOrder.Language.BoundedFormula.constantsVarsEquiv` switch terms and formulas between having
   constants in the language and having extra free variables indexed by the same type.
 
-## Implementation Notes
+## Implementation notes
 
-- `BoundedFormula` uses a locally nameless representation with bound variables as well-scoped de
+* `BoundedFormula` uses a locally nameless representation with bound variables as well-scoped de
   Bruijn levels (the variable bounded by the outermost quantifier is indexed by `0`). Specifically,
   a `L.BoundedFormula α n` is a formula with free variables indexed by a type `α`, which cannot be
   quantified over, and bound variables indexed by `Fin n`, which can. For any
@@ -52,14 +52,14 @@ This file defines first-order terms, formulas, sentences, and theories in a styl
 ## References
 
 For the Flypitch project:
-- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
-  hypothesis*][flypitch_cpp]
-- [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
-  the continuum hypothesis*][flypitch_itp]
+
+* {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+  hypothesis_]
+* {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+  the continuum hypothesis_]
 -/
 
 @[expose] public section
-
 
 universe u v w u' v'
 
@@ -216,7 +216,7 @@ def constantsVarsEquiv : L[[γ]].Term α ≃ L.Term (γ ⊕ α) :=
     intro t
     induction t with
     | var x => cases x <;> rfl
-    | @func n f _ ih => cases n <;> · simp [varsToConstants, constantsToVars, ih]⟩
+    | @func n f _ ih => cases n <;> simp [varsToConstants, constantsToVars, ih]⟩
 
 /-- A bijection between terms with constants and terms with extra variables. -/
 def constantsVarsEquivLeft : L[[γ]].Term (α ⊕ β) ≃ L.Term ((γ ⊕ α) ⊕ β) :=
@@ -258,7 +258,7 @@ def substFunc : L.Term α → (∀ {n : ℕ}, L.Functions n → L'.Term (Fin n))
 theorem substFunc_term (t : L.Term α) : t.substFunc Functions.term = t := by
   induction t
   · rfl
-  · simp only [substFunc, Functions.term, subst, ‹∀ _, _›]
+  · simp [Functions.term, ‹∀ _, _›]
 
 end Term
 
@@ -439,7 +439,7 @@ theorem castLE_castLE {k m n} (km : k ≤ m) (mn : m ≤ n) (φ : L.BoundedFormu
     rw [← Function.comp_assoc, Term.relabel_comp_relabel]
     simp
   | imp _ _ ih1 ih2 => simp [ih1, ih2]
-  | all _ ih3 => intros; simp only [castLE, ih3]
+  | all _ ih3 => intros; simp [ih3]
 
 @[simp]
 theorem castLE_comp_castLE {k m n} (km : k ≤ m) (mn : m ≤ n) :
@@ -542,7 +542,7 @@ theorem sumElim_comp_relabelAux {m : ℕ} {g : α → β ⊕ (Fin n)} {v : β �
 theorem relabelAux_sumInl (k : ℕ) :
     relabelAux (Sum.inl : α → α ⊕ (Fin n)) k = Sum.map id (natAdd n) := by
   ext x
-  cases x <;> · simp [relabelAux]
+  cases x <;> simp [relabelAux]
 
 /-- Relabels a bounded formula's variables along a particular function. -/
 def relabel (g : α → β ⊕ (Fin n)) {k} (φ : L.BoundedFormula α k) : L.BoundedFormula β (n + k) :=
@@ -614,18 +614,22 @@ def toFormula : ∀ {n : ℕ}, L.BoundedFormula α n → L.Formula (α ⊕ (Fin 
     (φ.toFormula.relabel
         (Sum.elim (Sum.inl ∘ Sum.inl) (Sum.map Sum.inr id ∘ finSumFinEquiv.symm))).all
 
-/-- Take the disjunction of a finite set of formulas.
+/--
+Take the disjunction of a finite set of formulas.
 
 Note that this is an arbitrary formula defined using the axiom of choice. It is only well-defined up
-to equivalence of formulas. -/
+to equivalence of formulas.
+-/
 noncomputable def iSup [Finite β] (f : β → L.BoundedFormula α n) : L.BoundedFormula α n :=
   let _ := Fintype.ofFinite β
   ((Finset.univ : Finset β).toList.map f).foldr (· ⊔ ·) ⊥
 
-/-- Take the conjunction of a finite set of formulas.
+/--
+Take the conjunction of a finite set of formulas.
 
 Note that this is an arbitrary formula defined using the axiom of choice. It is only well-defined up
-to equivalence of formulas. -/
+to equivalence of formulas.
+-/
 noncomputable def iInf [Finite β] (f : β → L.BoundedFormula α n) : L.BoundedFormula α n :=
   let _ := Fintype.ofFinite β
   ((Finset.univ : Finset β).toList.map f).foldr (· ⊓ ·) ⊤
@@ -666,8 +670,8 @@ theorem comp_onBoundedFormula {L'' : Language} (φ : L' →ᴸ L'') (ψ : L →�
   | equal => simp [Term.bdEqual]
   | rel => simp only [onBoundedFormula, comp_onRelation, comp_onTerm, Function.comp_apply]; rfl
   | imp _ _ ih1 ih2 =>
-    simp only [onBoundedFormula, Function.comp_apply, ih1, ih2]
-  | all _ ih3 => simp only [ih3, onBoundedFormula, Function.comp_apply]
+    simp [ih1, ih2]
+  | all _ ih3 => simp [ih3]
 
 /-- Maps a formula's symbols along a language map. -/
 def onFormula (g : L →ᴸ L') : L.Formula α → L'.Formula α :=
@@ -795,17 +799,21 @@ noncomputable def exClosure (φ : L.Formula α) : L.Sentence :=
 protected nonrec abbrev iff (φ ψ : L.Formula α) : L.Formula α :=
   φ.iff ψ
 
-/-- Take the disjunction of finitely many formulas.
+/--
+Take the disjunction of finitely many formulas.
 
 Note that this is an arbitrary formula defined using the axiom of choice. It is only well-defined up
-to equivalence of formulas. -/
+to equivalence of formulas.
+-/
 noncomputable def iSup [Finite α] (f : α → L.Formula β) : L.Formula β :=
   BoundedFormula.iSup f
 
-/-- Take the conjunction of finitely many formulas.
+/--
+Take the conjunction of finitely many formulas.
 
 Note that this is an arbitrary formula defined using the axiom of choice. It is only well-defined up
-to equivalence of formulas. -/
+to equivalence of formulas.
+-/
 noncomputable def iInf [Finite α] (f : α → L.Formula β) : L.Formula β :=
   BoundedFormula.iInf f
 
@@ -898,14 +906,14 @@ theorem distinctConstantsTheory_eq_iUnion (s : Set α) :
   classical
     simp only [distinctConstantsTheory]
     rw [← image_iUnion, ← iUnion_inter]
-    refine congr(_ '' ($(?_) ∩ _))
+    congrm _ '' (?_ ∩ _)
     ext ⟨i, j⟩
     simp only [prodMk_mem_set_prod_eq, Finset.coe_map, Function.Embedding.coe_subtype, mem_iUnion,
       mem_image, Finset.mem_coe, Subtype.exists, exists_and_right, exists_eq_right]
     refine ⟨fun h => ⟨{⟨i, h.1⟩, ⟨j, h.2⟩}, ⟨h.1, ?_⟩, ⟨h.2, ?_⟩⟩, ?_⟩
     · simp
     · simp
-    · rintro ⟨t, ⟨is, _⟩, ⟨js, _⟩⟩
+    · rintro ⟨t, ⟨is, -⟩, ⟨js, -⟩⟩
       exact ⟨is, js⟩
 
 end Cardinality

@@ -6,7 +6,6 @@ Authors: Adam Topaz, Nikolas Kuhn
 module
 
 public import Mathlib.CategoryTheory.Sites.Coherent.CoherentSheaves
-public import Mathlib.Data.Finite.Sigma
 
 /-!
 # Description of the covering sieves of the coherent topology
@@ -17,7 +16,6 @@ This file characterises the covering sieves of the coherent topology.
 
 * `coherentTopology.mem_sieves_iff_hasEffectiveEpiFamily`: a sieve is a covering sieve for the
   coherent topology if and only if it contains a finite effective epimorphic family.
-
 -/
 
 public section
@@ -94,7 +92,7 @@ theorem coherentTopology.mem_sieves_iff_hasEffectiveEpiFamily (S : Sieve X) :
     | of Y T hS =>
       obtain ⟨a, h, Y', π, h', _⟩ := hS
       refine ⟨a, h, Y', π, inferInstance, fun a' ↦ ?_⟩
-      obtain ⟨rfl, _⟩ := h'
+      obtain ⟨rfl, -⟩ := h'
       exact ⟨Y' a', 𝟙 Y' a', π a', Presieve.ofArrows.mk a', by simp⟩
     | top Y =>
       exact ⟨Unit, inferInstance, fun _ => Y, fun _ => (𝟙 Y), inferInstance, by simp⟩

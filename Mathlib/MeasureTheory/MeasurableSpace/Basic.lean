@@ -6,7 +6,6 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Notation.Indicator
-public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.SupClosed
@@ -34,9 +33,9 @@ Galois connection induced by `f`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measurable_space>
-* <https://en.wikipedia.org/wiki/Sigma-algebra>
-* <https://en.wikipedia.org/wiki/Dynkin_system>
+* {url}`https://en.wikipedia.org/wiki/Measurable_space`
+* {url}`https://en.wikipedia.org/wiki/Sigma-algebra`
+* {url}`https://en.wikipedia.org/wiki/Dynkin_system`
 
 ## Tags
 
@@ -45,7 +44,9 @@ measurable space, σ-algebra, measurable function, dynkin system, π-λ theorem,
 
 @[expose] public section
 
-open Set MeasureTheory
+open Set
+
+open scoped MeasureTheory
 
 universe uι
 
@@ -163,13 +164,13 @@ end Functors
   eq_top_iff.2 <| fun s _ ↦ by rw [map_def]; by_cases h : b ∈ s <;> simp [h]
 
 @[simp] theorem comap_const {m} (b : β) : MeasurableSpace.comap (fun _a : α => b) m = ⊥ :=
-  eq_bot_iff.2 <| by rintro _ ⟨s, -, rfl⟩; by_cases b ∈ s <;> simp [*]
+  eq_bot_iff.2 <| by rintro - ⟨s, -, rfl⟩; by_cases b ∈ s <;> simp [*]
 
 theorem comap_generateFrom {f : α → β} {s : Set (Set β)} :
     (generateFrom s).comap f = generateFrom (preimage f '' s) :=
   le_antisymm
     (comap_le_iff_le_map.2 <|
-      generateFrom_le fun _t hts => GenerateMeasurable.basic _ <| mem_image_of_mem _ <| hts)
+      generateFrom_le fun _t hts => GenerateMeasurable.basic _ <| mem_image_of_mem _ hts)
     (generateFrom_le fun _t ⟨u, hu, Eq⟩ => Eq ▸ ⟨u, GenerateMeasurable.basic _ hu, rfl⟩)
 
 end MeasurableSpace
@@ -298,7 +299,7 @@ variable {m : MeasurableSpace α}
 @[fun_prop]
 theorem Measurable.iterate {f : α → α} (hf : Measurable f) : ∀ n, Measurable f^[n]
   | 0 => measurable_id
-  | n + 1 => (Measurable.iterate hf n).comp hf
+  | n + 1 => hf.comp (Measurable.iterate hf n)
 
 variable {mβ : MeasurableSpace β}
 
@@ -320,8 +321,10 @@ protected theorem Measurable.piecewise {_ : DecidablePred (· ∈ s)} (hs : Meas
 `Measurable (ite (x=0) 0 1)` by
 `exact Measurable.ite (measurableSet_singleton 0) measurable_const measurable_const`,
 but replacing `Measurable.ite` by `Measurable.piecewise` in that example proof does not work. -/
-theorem Measurable.ite {p : α → Prop} {_ : DecidablePred p} (hp : MeasurableSet { a : α | p a })
-    (hf : Measurable f) (hg : Measurable g) : Measurable fun x => ite (p x) (f x) (g x) :=
+@[fun_prop]
+protected lemma Measurable.ite {p : α → Prop} {_ : DecidablePred p}
+    (hp : MeasurableSet {a : α | p a}) (hf : Measurable f) (hg : Measurable g) :
+    Measurable fun x ↦ ite (p x) (f x) (g x) :=
   Measurable.piecewise hp hf hg
 
 @[fun_prop]
@@ -334,7 +337,7 @@ which takes a constant value `b ≠ 0` on a set `A` and `0` elsewhere. -/
 lemma measurable_indicator_const_iff [Zero β] [MeasurableSingletonClass β] (b : β) [NeZero b] :
     Measurable (s.indicator (fun (_ : α) ↦ b)) ↔ MeasurableSet s := by
   constructor <;> intro h
-  · convert! h (MeasurableSet.singleton (0 : β)).compl
+  · convert h (MeasurableSet.singleton (0 : β)).compl
     ext a
     simp [NeZero.ne b]
   · exact measurable_const.indicator h

@@ -30,12 +30,10 @@ provides ways to access, modify, and combine `AList`s.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Association_list>
-
+* {url}`https://en.wikipedia.org/wiki/Association_list`
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -69,7 +67,6 @@ instance [DecidableEq α] [∀ a, DecidableEq (β a)] : DecidableEq (AList β) :
 
 /-! ### keys -/
 
-
 /-- The list of keys of an association list. -/
 def keys (s : AList β) : List α :=
   s.entries.keys
@@ -82,7 +79,6 @@ theorem keys_mk (l : List (Sigma β)) (h) : (AList.mk l h).keys = l.keys :=
   rfl
 
 /-! ### mem -/
-
 
 /-- The predicate `a ∈ s` means that `s` has a value associated to the key `a`. -/
 instance : Membership α (AList β) :=
@@ -99,7 +95,6 @@ theorem mem_mk {l : List (Sigma β)} {h} {x : α} : x ∈ AList.mk l h ↔ x ∈
   .rfl
 
 /-! ### empty -/
-
 
 /-- The empty association list. -/
 instance : EmptyCollection (AList β) :=
@@ -122,7 +117,6 @@ theorem keys_empty : (∅ : AList β).keys = [] :=
 
 /-! ### singleton -/
 
-
 /-- The singleton association list. -/
 def singleton (a : α) (b : β a) : AList β :=
   ⟨[⟨a, b⟩], nodupKeys_singleton _⟩
@@ -136,7 +130,6 @@ theorem keys_singleton (a : α) (b : β a) : (singleton a b).keys = [a] :=
   rfl
 
 /-! ### lookup -/
-
 
 section
 
@@ -208,7 +201,6 @@ def foldl {δ : Type w} (f : δ → ∀ a, β a → δ) (d : δ) (m : AList β) 
 
 /-! ### erase -/
 
-
 section
 
 variable [DecidableEq α]
@@ -238,10 +230,9 @@ theorem lookup_erase_ne {a a'} {s : AList β} (h : a ≠ a') : lookup a (erase a
   dlookup_kerase_ne h
 
 theorem erase_erase (a a' : α) (s : AList β) : (s.erase a).erase a' = (s.erase a').erase a :=
-  ext <| kerase_kerase
+  ext kerase_kerase
 
 /-! ### insert -/
-
 
 /-- Insert a key-value pair into an association list and erase any existing pair
   with the same key. -/
@@ -257,7 +248,7 @@ theorem entries_insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
     (insert a b s).entries = ⟨a, b⟩ :: s.entries := by rw [entries_insert, kerase_of_notMem_keys h]
 
 theorem insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
-    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.2⟩⟩ :=
+    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.nodupKeys⟩⟩ :=
   ext <| entries_insert_of_notMem h
 
 @[simp]
@@ -278,7 +269,7 @@ theorem perm_insert {a} {b : β a} {s₁ s₂ : AList β} (p : s₁.entries ~ s�
 
 @[simp]
 theorem lookup_insert {a} {b : β a} (s : AList β) : lookup a (insert a b s) = some b := by
-  simp only [lookup, insert, dlookup_kinsert]
+  simp [lookup, insert]
 
 @[simp]
 theorem lookup_insert_ne {a a'} {b' : β a'} {s : AList β} (h : a ≠ a') :
@@ -298,7 +289,7 @@ theorem lookup_to_alist {a} (s : List (Sigma β)) : lookup a s.toAList = s.dlook
 @[simp]
 theorem insert_insert {a} {b b' : β a} (s : AList β) :
     (s.insert a b).insert a b' = s.insert a b' := by
-  ext : 1; simp only [AList.entries_insert, List.kerase_cons_eq]
+  ext : 1; simp
 
 theorem insert_insert_of_ne {a a'} {b : β a} {b' : β a'} (s : AList β) (h : a ≠ a') :
     ((s.insert a b).insert a' b').entries ~ ((s.insert a' b').insert a b).entries := by
@@ -308,7 +299,7 @@ theorem insert_insert_of_ne {a a'} {b : β a} {b' : β a'} (s : AList β) (h : a
 @[simp]
 theorem insert_singleton_eq {a : α} {b b' : β a} : insert a b (singleton a b') = singleton a b :=
   ext <| by
-    simp only [AList.entries_insert, List.kerase_cons_eq, AList.singleton_entries]
+    simp
 
 @[simp]
 theorem entries_toAList (xs : List (Sigma β)) : (List.toAList xs).entries = dedupKeys xs :=
@@ -364,7 +355,6 @@ theorem insertRec_insert_mk {C : AList β → Sort*} (H0 : C ∅)
 
 /-! ### extract -/
 
-
 /-- Erase a key from the map, and return the corresponding value, if found. -/
 def extract (a : α) (s : AList β) : Option (β a) × AList β :=
   have : (kextract a s.entries).2.NodupKeys := by
@@ -377,7 +367,6 @@ theorem extract_eq_lookup_erase (a : α) (s : AList β) : extract a s = (lookup 
   simp [extract]; constructor <;> rfl
 
 /-! ### union -/
-
 
 /-- `s₁ ∪ s₂` is the key-based union of two association lists. It is
 left-biased: if there exists an `a ∈ s₁`, `lookup a (s₁ ∪ s₂) = lookup a s₁`.
@@ -443,7 +432,6 @@ theorem union_assoc {s₁ s₂ s₃ : AList β} : (s₁ ∪ s₂ ∪ s₃).entri
 end
 
 /-! ### disjoint -/
-
 
 /-- Two associative lists are disjoint if they have no common keys. -/
 def Disjoint (s₁ s₂ : AList β) : Prop :=

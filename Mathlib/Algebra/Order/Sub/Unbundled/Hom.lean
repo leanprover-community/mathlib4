@@ -5,16 +5,17 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Order.Hom.Basic
+
+import Mathlib.Algebra.Group.Equiv.Defs
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
 
 public section
-
 
 variable {α β : Type*}
 
@@ -54,8 +55,7 @@ theorem OrderIso.map_tsub {M N : Type*} [Preorder M] [Add M] [Sub M] [OrderedSub
   suffices e (e.symm (e a) - e.symm (e b)) ≤ e (e.symm (e a - e b)) by simpa
   exact e.monotone (e_add.symm.toAddHom.le_map_tsub e.symm.monotone _ _)
 
-/-! ### Preorder -/
-
+/-! ## Preorder -/
 
 section Preorder
 

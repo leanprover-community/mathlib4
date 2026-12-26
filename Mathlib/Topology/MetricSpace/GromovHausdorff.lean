@@ -5,12 +5,12 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Logic.Encodable.Pi
-public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Topology.MetricSpace.Closeds
-public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.GromovHausdorffRealized
 public import Mathlib.Topology.MetricSpace.Kuratowski
+
+import Mathlib.Logic.Encodable.Pi
+import Mathlib.Topology.MetricSpace.Completion
 
 /-!
 # Gromov-Hausdorff distance
@@ -39,7 +39,6 @@ argument, essentially following from Arzela-Ascoli.
 
 We prove the most important properties of the Gromov-Hausdorff space: it is a polish space,
 i.e., it is complete and second countable. We also prove the Gromov compactness criterion.
-
 -/
 
 @[expose] public section
@@ -104,7 +103,7 @@ theorem eq_toGHSpace_iff {X : Type u} [MetricSpace X] [CompactSpace X] [Nonempty
   refine ⟨fun h => ?_, ?_⟩
   · rcases Setoid.symm h with ⟨e⟩
     have f := (kuratowskiEmbedding.isometry X).isometryEquivOnRange.trans e
-    use fun x => f x, isometry_subtype_coe.comp f.isometry
+    use fun x => f x, isometry_subtypeVal.comp f.isometry
     rw [range_comp', f.range_eq_univ, Set.image_univ, Subtype.range_coe]
   · rintro ⟨Ψ, ⟨isomΨ, rangeΨ⟩⟩
     have f :=
@@ -116,7 +115,7 @@ theorem eq_toGHSpace_iff {X : Type u} [MetricSpace X] [CompactSpace X] [Nonempty
     exact ⟨cast E f⟩
 
 theorem eq_toGHSpace {p : NonemptyCompacts ℓ_infty_ℝ} : ⟦p⟧ = toGHSpace p :=
-  eq_toGHSpace_iff.2 ⟨fun x => x, isometry_subtype_coe, Subtype.range_coe⟩
+  eq_toGHSpace_iff.2 ⟨fun x => x, isometry_subtypeVal, Subtype.range_coe⟩
 
 section
 
@@ -183,15 +182,14 @@ theorem dist_ghDist (p q : GHSpace) : dist p q = ghDist p.Rep q.Rep := by
 /-- The Gromov-Hausdorff distance between two spaces is bounded by the Hausdorff distance
 of isometric copies of the spaces, in any metric space. -/
 theorem ghDist_le_hausdorffDist {X : Type u} [MetricSpace X] [CompactSpace X] [Nonempty X]
-    {Y : Type v} [MetricSpace Y] [CompactSpace Y] [Nonempty Y] {γ : Type w} [MetricSpace γ]
-    {Φ : X → γ} {Ψ : Y → γ} (ha : Isometry Φ) (hb : Isometry Ψ) :
+    {Y : Type v} [MetricSpace Y] [CompactSpace Y] [Nonempty Y] {Z : Type w} [MetricSpace Z]
+    {Φ : X → Z} {Ψ : Y → Z} (ha : Isometry Φ) (hb : Isometry Ψ) :
     ghDist X Y ≤ hausdorffDist (range Φ) (range Ψ) := by
-  /- For the proof, we want to embed `γ` in `ℓ^∞(ℝ)`, to say that the Hausdorff distance is realized
-    in `ℓ^∞(ℝ)` and therefore bounded below by the Gromov-Hausdorff-distance. However, `γ` is not
-    separable in general. We restrict to the union of the images of `X` and `Y` in `γ`, which is
+  /- For the proof, we want to embed `Z` in `ℓ^∞(ℝ)`, to say that the Hausdorff distance is realized
+    in `ℓ^∞(ℝ)` and therefore bounded below by the Gromov-Hausdorff-distance. However, `Z` is not
+    separable in general. We restrict to the union of the images of `X` and `Y` in `Z`, which is
     separable and therefore embeddable in `ℓ^∞(ℝ)`. -/
-  rcases exists_mem_of_nonempty X with ⟨xX, _⟩
-  let s : Set γ := range Φ ∪ range Ψ
+  let s : Set Z := range Φ ∪ range Ψ
   let Φ' : X → s := fun y => ⟨Φ y, mem_union_left _ (mem_range_self _)⟩
   let Ψ' : Y → s := fun y => ⟨Ψ y, mem_union_right _ (mem_range_self _)⟩
   have IΦ' : Isometry Φ' := fun x y => ha x y
@@ -202,7 +200,7 @@ theorem ghDist_le_hausdorffDist {X : Type u} [MetricSpace X] [CompactSpace X] [N
   have ΨΨ' : Ψ = Subtype.val ∘ Ψ' := rfl
   have : hausdorffDist (range Φ) (range Ψ) = hausdorffDist (range Φ') (range Ψ') := by
     rw [ΦΦ', ΨΨ', range_comp, range_comp]
-    exact hausdorffDist_image isometry_subtype_coe
+    exact hausdorffDist_image isometry_subtypeVal
   rw [this]
   -- Embed `s` in `ℓ^∞(ℝ)` through its Kuratowski embedding
   let F := kuratowskiEmbedding s
@@ -259,7 +257,7 @@ theorem hausdorffDist_optimal {X : Type u} [MetricSpace X] [CompactSpace X] [Non
     rcases eq_toGHSpace_iff.1 hp with ⟨Φ, ⟨Φisom, Φrange⟩⟩
     rcases eq_toGHSpace_iff.1 hq with ⟨Ψ, ⟨Ψisom, Ψrange⟩⟩
     have I : diam (range Φ ∪ range Ψ) ≤ 2 * diam (univ : Set X) + 1 + 2 * diam (univ : Set Y) := by
-      rcases exists_mem_of_nonempty X with ⟨xX, _⟩
+      have xX : X := default
       have : ∃ y ∈ range Ψ, dist (Φ xX) y < diam (univ : Set X) + 1 + diam (univ : Set Y) := by
         rw [Ψrange]
         have : Φ xX ∈ (p : Set _) := Φrange ▸ (mem_range_self _)
@@ -438,20 +436,20 @@ instance : MetricSpace GHSpace where
     exact ⟨e⟩
   dist_triangle x y z := by
     /- To show the triangular inequality between `X`, `Y` and `Z`,
-        realize an optimal coupling between `X` and `Y` in a space `γ1`,
-        and an optimal coupling between `Y` and `Z` in a space `γ2`.
-        Then, glue these metric spaces along `Y`. We get a new space `γ`
+        realize an optimal coupling between `X` and `Y` in a space `Z1`,
+        and an optimal coupling between `Y` and `Z` in a space `Z2`.
+        Then, glue these metric spaces along `Y`. We get a new space `Z`
         in which `X` and `Y` are optimally coupled, as well as `Y` and `Z`.
-        Apply the triangle inequality for the Hausdorff distance in `γ`
+        Apply the triangle inequality for the Hausdorff distance in `Z`
         to conclude. -/
     let X := x.Rep
     let Y := y.Rep
     let Z := z.Rep
-    let γ1 := OptimalGHCoupling X Y
-    let γ2 := OptimalGHCoupling Y Z
-    let Φ : Y → γ1 := optimalGHInjr X Y
+    let Z1 := OptimalGHCoupling X Y
+    let Z2 := OptimalGHCoupling Y Z
+    let Φ : Y → Z1 := optimalGHInjr X Y
     have hΦ : Isometry Φ := isometry_optimalGHInjr X Y
-    let Ψ : Y → γ2 := optimalGHInjl Y Z
+    let Ψ : Y → Z2 := optimalGHInjl Y Z
     have hΨ : Isometry Ψ := isometry_optimalGHInjl Y Z
     have Comm : toGlueL hΦ hΨ ∘ optimalGHInjr X Y = toGlueR hΦ hΨ ∘ optimalGHInjl Y Z :=
       toGlue_commute hΦ hΨ
@@ -485,7 +483,6 @@ instance : MetricSpace GHSpace where
         rw [hausdorffDist_optimal, hausdorffDist_optimal, ghDist, ghDist]
       _ = dist x y + dist y z := by rw [x.toGHSpace_rep, y.toGHSpace_rep, z.toGHSpace_rep]
 
-
 end GHSpace --section
 
 end GromovHausdorff
@@ -505,8 +502,8 @@ variable {X : Type u} [MetricSpace X]
 
 theorem ghDist_le_nonemptyCompacts_dist (p q : NonemptyCompacts X) :
     dist p.toGHSpace q.toGHSpace ≤ dist p q := by
-  have ha : Isometry ((↑) : p → X) := isometry_subtype_coe
-  have hb : Isometry ((↑) : q → X) := isometry_subtype_coe
+  have ha : Isometry ((↑) : p → X) := isometry_subtypeVal
+  have hb : Isometry ((↑) : q → X) := isometry_subtypeVal
   have A : dist p q = hausdorffDist (p : Set X) q := rfl
   have I : ↑p = range ((↑) : p → X) := Subtype.range_coe_subtype.symm
   have J : ↑q = range ((↑) : q → X) := Subtype.range_coe_subtype.symm
@@ -540,7 +537,7 @@ theorem ghDist_le_of_approx_subsets {s : Set X} (Φ : s → Y) {ε₁ ε₂ ε�
     (hs : ∀ x : X, ∃ y ∈ s, dist x y ≤ ε₁) (hs' : ∀ x : Y, ∃ y : s, dist x (Φ y) ≤ ε₃)
     (H : ∀ x y : s, |dist x y - dist (Φ x) (Φ y)| ≤ ε₂) : ghDist X Y ≤ ε₁ + ε₂ / 2 + ε₃ := by
   refine le_of_forall_pos_le_add fun δ δ0 => ?_
-  rcases exists_mem_of_nonempty X with ⟨xX, _⟩
+  obtain ⟨xX⟩ := ‹Nonempty X›
   rcases hs xX with ⟨xs, hxs, Dxs⟩
   have sne : s.Nonempty := ⟨xs, hxs⟩
   let _ : Nonempty s := sne.to_subtype
@@ -583,7 +580,7 @@ theorem ghDist_le_of_approx_subsets {s : Set X} (Φ : s → Y) {ε₁ ε₂ ε�
   have : hausdorffDist (range Fl) (Fl '' s) ≤ ε₁ := by
     rw [← image_univ, hausdorffDist_image Il]
     have : 0 ≤ ε₁ := le_trans dist_nonneg Dxs
-    refine hausdorffDist_le_of_mem_dist this (fun x _ => hs x) fun x _ =>
+    exact hausdorffDist_le_of_mem_dist this (fun x _ => hs x) fun x _ =>
       ⟨x, mem_univ _, by simpa only [dist_self]⟩
   have : hausdorffDist (Fl '' s) (Fr '' range Φ) ≤ ε₂ / 2 + δ := by
     refine hausdorffDist_le_of_mem_dist (by linarith) ?_ ?_
@@ -595,12 +592,12 @@ theorem ghDist_le_of_approx_subsets {s : Set X} (Φ : s → Y) {ε₁ ε₂ ε�
     · intro x' hx'
       rcases (Set.mem_image _ _ _).1 hx' with ⟨y, ⟨y_in_s', yx'⟩⟩
       rcases mem_range.1 y_in_s' with ⟨x, xy⟩
-      use Fl x, mem_image_of_mem _ x.2
+      use Fl x, mem_image_of_mem _ x.property
       rw [← yx', ← xy, dist_comm]
       exact le_of_eq (glueDist_glued_points (Z := s) Subtype.val Φ (ε₂ / 2 + δ) x)
   have : hausdorffDist (Fr '' range Φ) (range Fr) ≤ ε₃ := by
     rw [← @image_univ _ _ Fr, hausdorffDist_image Ir]
-    rcases exists_mem_of_nonempty Y with ⟨xY, _⟩
+    obtain ⟨xY⟩ := ‹Nonempty Y›
     rcases hs' xY with ⟨xs', Dxs'⟩
     have : 0 ≤ ε₃ := le_trans dist_nonneg Dxs'
     refine hausdorffDist_le_of_mem_dist this
@@ -680,14 +677,14 @@ instance : SecondCountableTopology GHSpace := by
       intro x y
       -- introduce `i`, that codes both `x` and `Φ x` in `Fin (N p) = Fin (N q)`
       let i : ℕ := E p x
-      have hip : i < N p := ((E p) x).2
+      have hip : i < N p := ((E p) x).isLt
       have hiq : i < N q := by rwa [Npq] at hip
       have i' : i = (E q) (Ψ x) := by simp only [i, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
       -- introduce `j`, that codes both `y` and `Φ y` in `Fin (N p) = Fin (N q)`
       let j : ℕ := E p y
-      have hjp : j < N p := ((E p) y).2
+      have hjp : j < N p := ((E p) y).isLt
       have hjq : j < N q := by rwa [Npq] at hjp
-      have j' : j = ((E q) (Ψ y)).1 := by
+      have j' : j = ((E q) (Ψ y)).val := by
         simp only [j, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
       -- Express `dist x y` in terms of `F p`
       have : (F p).2 ((E p) x) ((E p) y) = ⌊ε⁻¹ * dist x y⌋ := by
@@ -800,7 +797,7 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
       have : x ∈ ⋃ y ∈ s q, ball y (u n) := (hs q qt) (mem_univ _)
       rcases mem_iUnion₂.1 this with ⟨y, ys, hy⟩
       let i : ℕ := E q ⟨y, ys⟩
-      let hi := ((E q) ⟨y, ys⟩).2
+      let hi := ((E q) ⟨y, ys⟩).isLt
       have ihi_eq : (⟨i, hi⟩ : Fin (N q)) = (E q) ⟨y, ys⟩ := by rw [Fin.ext_iff, Fin.val_mk]
       have hiq : i < N q := hi
       have hip : i < N p := by rwa [Npq.symm] at hiq
@@ -822,41 +819,43 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
       rw [this]
       -- introduce `i`, that codes both `x` and `Φ x` in `Fin (N p) = Fin (N q)`
       let i : ℕ := E p x
-      have hip : i < N p := ((E p) x).2
+      have hip : i < N p := ((E p) x).isLt
       have hiq : i < N q := by rwa [Npq] at hip
       have i' : i = (E q) (Ψ x) := by simp only [i, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
       -- introduce `j`, that codes both `y` and `Φ y` in `Fin (N p) = Fin (N q)`
       let j : ℕ := E p y
-      have hjp : j < N p := ((E p) y).2
+      have hjp : j < N p := ((E p) y).isLt
       have hjq : j < N q := by rwa [Npq] at hjp
       have j' : j = (E q) (Ψ y) := by simp only [j, Ψ, Equiv.apply_symm_apply, Fin.val_cast]
       -- Express `dist x y` in terms of `F p`
-      have Ap : ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).1 = ⌊ε⁻¹ * dist x y⌋₊ :=
+      have Ap : ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).val = ⌊ε⁻¹ * dist x y⌋₊ :=
         calc
-          ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).1 = ((F p).2 ((E p) x) ((E p) y)).1 := by
+          ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).val = ((F p).2 ((E p) x) ((E p) y)).val := by
             congr
           _ = min M ⌊ε⁻¹ * dist x y⌋₊ := by simp only [F, (E p).symm_apply_apply]
           _ = ⌊ε⁻¹ * dist x y⌋₊ := by
             refine min_eq_right (Nat.floor_mono ?_)
-            refine mul_le_mul_of_nonneg_left (le_trans ?_ (le_max_left _ _)) (inv_pos.2 εpos).le
+            gcongr
+            refine le_trans ?_ (le_max_left _ _)
             change dist (x : p.Rep) y ≤ C
             refine (dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans ?_
             exact hdiam p pt
       -- Express `dist (Φ x) (Φ y)` in terms of `F q`
-      have Aq : ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).1 = ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ :=
+      have Aq : ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).val = ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ :=
         calc
-          ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).1 = ((F q).2 ((E q) (Ψ x)) ((E q) (Ψ y))).1 := by
+          ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).val = ((F q).2 ((E q) (Ψ x)) ((E q) (Ψ y))).val := by
             congr!
           _ = min M ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ := by simp only [F, (E q).symm_apply_apply]
           _ = ⌊ε⁻¹ * dist (Ψ x) (Ψ y)⌋₊ := by
             refine min_eq_right (Nat.floor_mono ?_)
-            refine mul_le_mul_of_nonneg_left (le_trans ?_ (le_max_left _ _)) (inv_pos.2 εpos).le
+            gcongr
+            refine le_trans ?_ (le_max_left _ _)
             change dist (Ψ x : q.Rep) (Ψ y) ≤ C
             refine (dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans ?_
             exact hdiam q qt
       -- use the equality between `F p` and `F q` to deduce that the distances have equal
       -- integer parts
-      have : ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).1 = ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).1 := by
+      have : ((F p).2 ⟨i, hip⟩ ⟨j, hjp⟩).val = ((F q).2 ⟨i, hiq⟩ ⟨j, hjq⟩).val := by
         have hpq' : (F p).snd ≍ (F q).snd := (Sigma.mk.inj_iff.1 hpq).2
         rw [Fin.heq_fun₂_iff Npq Npq] at hpq'
         rw [← hpq']
@@ -881,7 +880,7 @@ theorem totallyBounded {t : Set GHSpace} {C : ℝ} {u : ℕ → ℝ} {K : ℕ �
           rw [mul_inv_cancel₀ (ne_of_gt εpos), one_mul]
         _ = ε * (|ε⁻¹| * |dist x y - dist (Ψ x) (Ψ y)|) := by
           rw [abs_of_nonneg (le_of_lt (inv_pos.2 εpos)), mul_assoc]
-        _ ≤ ε * 1 := mul_le_mul_of_nonneg_left I (le_of_lt εpos)
+        _ ≤ ε * 1 := by gcongr
         _ = ε := mul_one _
   calc
     dist p q = ghDist p.Rep q.Rep := dist_ghDist p q
@@ -1008,7 +1007,7 @@ instance : CompleteSpace GHSpace := by
     rw [Function.comp_apply, NonemptyCompacts.toGHSpace, ← (u n).toGHSpace_rep,
       toGHSpace_eq_toGHSpace_iff_isometryEquiv]
     constructor
-    convert! (isom n).isometryEquivOnRange.symm
+    exact (isom n).isometryEquivOnRange.symm
   -- the images of `X3 n` in the Gromov-Hausdorff space converge to the image of `L`
   -- so the images of `u n` converge to the image of `L` as well
   use L.toGHSpace

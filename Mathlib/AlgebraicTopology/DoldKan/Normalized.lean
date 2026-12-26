@@ -8,11 +8,10 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 
 /-!
-
 # Comparison with the normalized Moore complex functor
 
 In this file, we show that when the category `A` is abelian,
-there is an isomorphism `N₁_iso_normalizedMooreComplex_comp_toKaroubi` between
+there is an isomorphism `N₁IsoNormalizedMooreComplexCompToKaroubi` between
 the functor `N₁ : SimplicialObject A ⥤ Karoubi (ChainComplex A ℕ)`
 defined in `FunctorN.lean` and the composition of
 `normalizedMooreComplex A` with the inclusion
@@ -24,14 +23,14 @@ the Dold-Kan equivalence
 with a functor (definitionally) equal to `normalizedMooreComplex A`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
 
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Subobject CategoryTheory.Idempotents DoldKan
+  CategoryTheory.Subobject CategoryTheory.Idempotents
+
+open scoped DoldKan
 
 noncomputable section
 
@@ -43,7 +42,6 @@ universe v
 
 variable {A : Type*} [Category* A] [Abelian A] {X : SimplicialObject A}
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem HigherFacesVanish.inclusionOfMooreComplexMap (n : ℕ) :
     HigherFacesVanish (n + 1) ((inclusionOfMooreComplexMap X).f (n + 1)) := fun j _ => by
@@ -53,7 +51,7 @@ theorem HigherFacesVanish.inclusionOfMooreComplexMap (n : ℕ) :
 
 theorem factors_normalizedMooreComplex_PInfty (n : ℕ) :
     Subobject.Factors (NormalizedMooreComplex.objX X n) (PInfty.f n) := by
-  rcases n with _ | n
+  rcases n with - | n
   · apply top_factors
   · rw [PInfty_f, NormalizedMooreComplex.objX, finset_inf_factors]
     intro i _
@@ -88,7 +86,6 @@ theorem PInftyToNormalizedMooreComplex_naturality {X Y : SimplicialObject A} (f 
   cat_disch
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem PInfty_comp_PInftyToNormalizedMooreComplex (X : SimplicialObject A) :
     PInfty ≫ PInftyToNormalizedMooreComplex X = PInftyToNormalizedMooreComplex X := by cat_disch
@@ -107,7 +104,7 @@ instance : Mono (inclusionOfMooreComplexMap X) :=
     ext n
     dsimp
     ext
-    exact HomologicalComplex.congr_hom hf n⟩
+    congrm $(hf).f n⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `inclusionOfMooreComplexMap X` is a split mono. -/
@@ -121,13 +118,12 @@ def splitMonoInclusionOfMooreComplexMap (X : SimplicialObject A) :
 
 variable (A)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- When the category `A` is abelian,
 the functor `N₁ : SimplicialObject A ⥤ Karoubi (ChainComplex A ℕ)` defined
 using `PInfty` identifies to the composition of the normalized Moore complex functor
 and the inclusion in the Karoubi envelope. -/
-def N₁_iso_normalizedMooreComplex_comp_toKaroubi : N₁ ≅ normalizedMooreComplex A ⋙ toKaroubi _ where
+def N₁IsoNormalizedMooreComplexCompToKaroubi : N₁ ≅ normalizedMooreComplex A ⋙ toKaroubi _ where
   hom :=
     { app := fun X => { f := PInftyToNormalizedMooreComplex X } }
   inv :=
@@ -144,6 +140,9 @@ def N₁_iso_normalizedMooreComplex_comp_toKaroubi : N₁ ≅ normalizedMooreCom
       inclusionOfMooreComplexMap_comp_PInfty]
     dsimp only [Functor.comp_obj, toKaroubi]
     rw [id_comp]
+
+@[deprecated (since := "2026-12-21")]
+alias N₁_iso_normalizedMooreComplex_comp_toKaroubi := N₁IsoNormalizedMooreComplexCompToKaroubi
 
 end DoldKan
 

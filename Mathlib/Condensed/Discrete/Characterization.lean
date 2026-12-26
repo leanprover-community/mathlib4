@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Condensed.Discrete.Colimit
 public import Mathlib.Condensed.Discrete.Module
-/-!
 
+/-!
 # Characterizing discrete condensed sets and `R`-modules.
 
 This file proves a characterization of discrete condensed sets, discrete condensed `R`-modules over
@@ -42,7 +42,7 @@ namespace Condensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology CompHaus.{u}) C]
 
 /--
-A condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
+A condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant sheaf.
 -/
 abbrev IsDiscrete (X : Condensed.{u} C) := X.IsConstant (coherentTopology CompHaus)
 
@@ -88,11 +88,7 @@ theorem isDiscrete_tfae (X : CondensedSet.{u}) :
   tfae_have 1 ↔ 2 := Sheaf.isConstant_iff_isIso_counit_app _ _ _
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ CompHaus.isTerminalPUnit adjunction _
-  tfae_have 1 ↔ 5 :=
-    have : functor.Faithful := inferInstance
-    have : functor.Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
-    Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit adjunction _
+  tfae_have 1 ↔ 5 := Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit adjunction _
   tfae_have 1 ↔ 6 :=
     (Sheaf.isConstant_iff_of_equivalence (coherentTopology Profinite)
       (coherentTopology CompHaus) profiniteToCompHaus Profinite.isTerminalPUnit
@@ -136,9 +132,6 @@ theorem isDiscrete_tfae (M : CondensedMod.{u} R) :
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ CompHaus.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 5 :=
-    have : (functor R).Faithful := inferInstance
-    have : (functor R).Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ CompHaus.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 6 :=
     (Sheaf.isConstant_iff_of_equivalence (coherentTopology Profinite)
@@ -146,14 +139,14 @@ theorem isDiscrete_tfae (M : CondensedMod.{u} R) :
       CompHaus.isTerminalPUnit _).symm
   tfae_have 7 → 1 := by
     intro h
-    rw [isDiscrete_iff_isDiscrete_forget, ((CondensedSet.isDiscrete_tfae _).out 0 6 :)]
+    rw [isDiscrete_iff_isDiscrete_forget, ((CondensedSet.isDiscrete_tfae _).out 1 7 :)]
     intro S
     let : PreservesFilteredColimitsOfSize.{u, u} (forget (ModuleCat R)) :=
       preservesFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
     exact ⟨isColimitOfPreserves (forget (ModuleCat R)) (h S).some⟩
   tfae_have 1 → 7 := by
     intro h S
-    rw [isDiscrete_iff_isDiscrete_forget, ((CondensedSet.isDiscrete_tfae _).out 0 6 :)] at h
+    rw [isDiscrete_iff_isDiscrete_forget, ((CondensedSet.isDiscrete_tfae _).out 1 7 :)] at h
     let : ReflectsFilteredColimitsOfSize.{u, u} (forget (ModuleCat R)) :=
       reflectsFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
     exact ⟨isColimitOfReflects (forget (ModuleCat R)) (h S).some⟩
@@ -166,7 +159,7 @@ namespace LightCondensed
 variable {C : Type*} [Category* C] [HasWeakSheafify (coherentTopology LightProfinite.{u}) C]
 
 /--
-A light condensed object is *discrete* if it is constant as a sheaf, i.e. isomorphic to a constant
+A light condensed object is _discrete_ if it is constant as a sheaf, i.e. isomorphic to a constant
 sheaf.
 -/
 abbrev IsDiscrete (X : LightCondensed.{u} C) := X.IsConstant (coherentTopology LightProfinite)
@@ -206,9 +199,6 @@ theorem isDiscrete_tfae (X : LightCondSet.{u}) :
   tfae_have 1 ↔ 3 := ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _ LightProfinite.isTerminalPUnit adjunction X
   tfae_have 1 ↔ 5 :=
-    have : functor.Faithful := inferInstance
-    have : functor.Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ LightProfinite.isTerminalPUnit adjunction X
   tfae_have 6 → 4 := fun h ↦
     mem_locallyConstant_essImage_of_isColimit_mapCocone X (fun S ↦ (h S).some)
@@ -244,20 +234,17 @@ theorem isDiscrete_tfae (M : LightCondMod.{u} R) :
   tfae_have 1 ↔ 4 := Sheaf.isConstant_iff_mem_essImage _
     LightProfinite.isTerminalPUnit (adjunction R) _
   tfae_have 1 ↔ 5 :=
-    have : (functor R).Faithful := inferInstance
-    have : (functor R).Full := inferInstance
-    -- These `have` statements above shouldn't be needed, but they are.
     Sheaf.isConstant_iff_isIso_counit_app' _ LightProfinite.isTerminalPUnit (adjunction R) _
   tfae_have 6 → 1 := by
     intro h
-    rw [isDiscrete_iff_isDiscrete_forget, ((LightCondSet.isDiscrete_tfae _).out 0 5 :)]
+    rw [isDiscrete_iff_isDiscrete_forget, ((LightCondSet.isDiscrete_tfae _).out 1 6 :)]
     intro S
     let : PreservesFilteredColimitsOfSize.{0, 0} (forget (ModuleCat R)) :=
       preservesFilteredColimitsOfSize_shrink.{0, u, 0, u} _
     exact ⟨isColimitOfPreserves (forget (ModuleCat R)) (h S).some⟩
   tfae_have 1 → 6 := by
     intro h S
-    rw [isDiscrete_iff_isDiscrete_forget, ((LightCondSet.isDiscrete_tfae _).out 0 5 :)] at h
+    rw [isDiscrete_iff_isDiscrete_forget, ((LightCondSet.isDiscrete_tfae _).out 1 6 :)] at h
     let : ReflectsFilteredColimitsOfSize.{0, 0} (forget (ModuleCat R)) :=
       reflectsFilteredColimitsOfSize_shrink.{0, u, 0, u} _
     exact ⟨isColimitOfReflects (forget (ModuleCat R)) (h S).some⟩

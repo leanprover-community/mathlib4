@@ -5,8 +5,8 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 /-!
@@ -41,7 +41,7 @@ instance (priority := 100) RCLike.instContinuousMapUniqueHom [TopologicalSpace A
     ContinuousMap.UniqueHom 𝕜 A where
   eq_of_continuous_of_map_id s _ φ ψ hφ hψ h :=
     ContinuousMap.starAlgHom_ext_map_X hφ hψ <| by
-      convert! h using 1
+      convert h using 1
       all_goals exact congr_arg _ (by ext; simp)
 
 instance Real.instContinuousMapUniqueHom [TopologicalSpace A]
@@ -123,13 +123,13 @@ noncomputable def realContinuousMapOfNNReal (φ : C(X, ℝ≥0) →⋆ₐ[ℝ≥
     have := congr(φ $(f.toNNReal_mul_add_neg_mul_add_mul_neg_eq g))
     simp only [map_add, map_mul, sub_mul, mul_sub] at this ⊢
     rw [← sub_eq_zero] at this ⊢
-    convert! this using 1
+    convert this using 1
     abel
   map_add' f g := by
     have := congr(φ $(f.toNNReal_add_add_neg_add_neg_eq g))
     simp only [map_add] at this ⊢
     rw [← sub_eq_zero] at this ⊢
-    convert! this using 1
+    convert this using 1
     abel
   commutes' r := by
     obtain (hr | hr) := le_total 0 r
@@ -141,7 +141,7 @@ noncomputable def realContinuousMapOfNNReal (φ : C(X, ℝ≥0) →⋆ₐ[ℝ≥
       lift -r to ℝ≥0 using hr with r
       simpa only [map_neg, ContinuousMap.toNNReal_neg_algebraMap, map_zero,
         ContinuousMap.toNNReal_algebraMap, zero_sub, neg_inj] using! AlgHomClass.commutes φ r
-  map_star' f := by simp only [star_trivial, star_sub, ← map_star]
+  map_star' f := by simp [← map_star]
 
 @[fun_prop]
 lemma continuous_realContinuousMapOfNNReal (φ : C(X, ℝ≥0) →⋆ₐ[ℝ≥0] A)
@@ -167,7 +167,7 @@ lemma realContinuousMapOfNNReal_injective :
     Function.Injective (realContinuousMapOfNNReal (X := X) (A := A)) := by
   intro φ ψ h
   ext f
-  simpa using congr($(h) ((ContinuousMap.mk toReal continuous_coe).comp f))
+  simpa using congr($h ((ContinuousMap.mk toReal continuous_coe).comp f))
 
 end StarAlgHom
 
@@ -179,7 +179,8 @@ instance NNReal.instContinuousMap.UniqueHom [T2Space A] :
     let s' : Set ℝ := (↑) '' s
     let e : s ≃ₜ s' := NNReal.isEmbedding_coe.homeomorphImage s
     have (ξ : C(s, ℝ≥0) →⋆ₐ[ℝ≥0] A) (hξ : Continuous ξ) :
-        (let ξ' := ξ.realContinuousMapOfNNReal.comp <| ContinuousMap.compStarAlgHom' ℝ ℝ e
+        (let ξ' := ξ.realContinuousMapOfNNReal.comp <| ContinuousMap.compStarAlgHom' ℝ ℝ
+          e.toContinuousMap
         Continuous ξ' ∧ ξ' (.restrict s' <| .id ℝ) = ξ (.restrict s <| .id ℝ≥0)) := by
       intro ξ'
       refine ⟨ξ.continuous_realContinuousMapOfNNReal hξ |>.comp <|
@@ -190,9 +191,9 @@ instance NNReal.instContinuousMap.UniqueHom [T2Space A] :
     have hs' : CompactSpace s' := e.compactSpace
     have h' := ContinuousMap.UniqueHom.eq_of_continuous_of_map_id s' _ _ hφ' hψ'
       (hφ_id ▸ hψ_id ▸ h)
-    have h'' := congr($(h').comp <| ContinuousMap.compStarAlgHom' ℝ ℝ (e.symm : C(s', s)))
-    have : (ContinuousMap.compStarAlgHom' ℝ ℝ (e : C(s, s'))).comp
-        (ContinuousMap.compStarAlgHom' ℝ ℝ (e.symm : C(s', s))) = StarAlgHom.id _ _ := by
+    have h'' := congr($(h').comp <| ContinuousMap.compStarAlgHom' ℝ ℝ e.symm.toContinuousMap)
+    have : (ContinuousMap.compStarAlgHom' ℝ ℝ e.toContinuousMap).comp
+        (ContinuousMap.compStarAlgHom' ℝ ℝ e.symm.toContinuousMap) = StarAlgHom.id _ _ := by
       ext1; simp
     simp only [StarAlgHom.comp_assoc, this, StarAlgHom.comp_id] at h''
     exact StarAlgHom.realContinuousMapOfNNReal_injective h''
@@ -230,7 +231,8 @@ variable {X : Type*} [TopologicalSpace X] [Zero X]
 namespace ContinuousMapZero
 
 /-- This map sends `f : C(X, ℝ)` to `Real.toNNReal ∘ f`, bundled as a continuous map `C(X, ℝ≥0)`. -/
-noncomputable def toNNReal (f : C(X, ℝ)₀) : C(X, ℝ≥0)₀ := ⟨.realToNNReal |>.comp f, by simp⟩
+noncomputable def toNNReal (f : C(X, ℝ)₀) : C(X, ℝ≥0)₀ :=
+  ⟨.realToNNReal |>.comp f.toContinuousMap, by simp⟩
 
 @[simp]
 lemma toNNReal_apply (f : C(X, ℝ)₀) (x : X) : f.toNNReal x = Real.toNNReal (f x) := rfl
@@ -238,7 +240,7 @@ lemma toNNReal_apply (f : C(X, ℝ)₀) (x : X) : f.toNNReal x = Real.toNNReal (
 @[fun_prop]
 lemma continuous_toNNReal : Continuous (toNNReal (X := X)) := by
   rw [continuous_induced_rng]
-  convert_to! Continuous (ContinuousMap.toNNReal ∘ ((↑) : C(X, ℝ)₀ → C(X, ℝ))) using 1
+  convert_to! Continuous (ContinuousMap.toNNReal ∘ (toContinuousMap : C(X, ℝ)₀ → C(X, ℝ))) using 1
   exact ContinuousMap.continuous_postcomp _ |>.comp continuous_induced_dom
 
 lemma toContinuousMapHom_toNNReal (f : C(X, ℝ)₀) :
@@ -263,14 +265,14 @@ lemma toNNReal_mul_add_neg_mul_add_mul_neg_eq (f g : C(X, ℝ)₀) :
     ((-(f * g)).toNNReal + f.toNNReal * g.toNNReal + (-f).toNNReal * (-g).toNNReal) := by
   apply toContinuousMap_injective
   simpa only [map_add, map_mul, map_neg, toContinuousMapHom_toNNReal]
-    using! (f : C(X, ℝ)).toNNReal_mul_add_neg_mul_add_mul_neg_eq g
+    using! f.toContinuousMap.toNNReal_mul_add_neg_mul_add_mul_neg_eq g.toContinuousMap
 
 lemma toNNReal_add_add_neg_add_neg_eq (f g : C(X, ℝ)₀) :
     ((f + g).toNNReal + (-f).toNNReal + (-g).toNNReal) =
       ((-(f + g)).toNNReal + f.toNNReal + g.toNNReal) := by
   apply toContinuousMap_injective
   simpa only [map_add, map_mul, map_neg, toContinuousMapHom_toNNReal]
-    using! (f : C(X, ℝ)).toNNReal_add_add_neg_add_neg_eq g
+    using! f.toContinuousMap.toNNReal_add_add_neg_add_neg_eq g.toContinuousMap
 
 end ContinuousMapZero
 
@@ -284,7 +286,6 @@ section IsTopologicalRing
 
 variable [TopologicalSpace A] [IsSemitopologicalRing A]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a non-unital star `ℝ≥0`-algebra homomorphism `φ` from `C(X, ℝ≥0)₀` into a non-unital
 `ℝ`-algebra `A`, this is the unique extension of `φ` from `C(X, ℝ)₀` to `A` as a non-unital
 star `ℝ`-algebra homomorphism. -/
@@ -309,7 +310,7 @@ noncomputable def realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙ
     simp only [MonoidHom.id_apply]
     by_cases! hr : 0 ≤ r
     · lift r to ℝ≥0 using hr
-      simp only [← smul_def, toNNReal_smul, map_smul, toNNReal_neg_smul, smul_sub]
+      simp [← smul_def, smul_sub]
     · rw [← neg_pos] at hr
       rw [← neg_smul]
       nth_rw 1 [← neg_neg r]
@@ -318,9 +319,8 @@ noncomputable def realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙ
       simp only [neg_smul, ← smul_def, toNNReal_neg_smul, map_smul, toNNReal_smul, smul_sub,
         sub_neg_eq_add]
       rw [sub_eq_add_neg, add_comm]
-  map_star' f := by simp only [star_trivial, star_sub, ← map_star]
+  map_star' f := by simp [← map_star]
 
-set_option backward.isDefEq.respectTransparency false in
 @[fun_prop]
 lemma continuous_realContinuousMapZeroOfNNReal (φ : C(X, ℝ≥0)₀ →⋆ₙₐ[ℝ≥0] A)
     (hφ : Continuous φ) : Continuous φ.realContinuousMapZeroOfNNReal := by
@@ -347,13 +347,12 @@ lemma realContinuousMapZeroOfNNReal_injective :
     Function.Injective (realContinuousMapZeroOfNNReal (X := X) (A := A)) := by
   intro φ ψ h
   ext f
-  simpa using congr($(h) ((ContinuousMapZero.mk ⟨toReal, continuous_coe⟩ rfl).comp f))
+  simpa using congr($h ((ContinuousMapZero.mk ⟨toReal, continuous_coe⟩ rfl).comp f))
 
 end NonUnitalStarAlgHom
 
 open ContinuousMapZero
 
-set_option backward.isDefEq.respectTransparency false in
 instance NNReal.instContinuousMapZero.UniqueHom
     [TopologicalSpace A] [IsSemitopologicalRing A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
     [T2Space A] :
@@ -362,11 +361,11 @@ instance NNReal.instContinuousMapZero.UniqueHom
     let s' : Set ℝ := (↑) '' s
     let e : s ≃ₜ s' := NNReal.isEmbedding_coe.homeomorphImage s
     have : Fact (0 ∈ s') := ⟨0, Fact.out, coe_zero⟩
-    have e0 : e 0 = 0 := rfl
-    have e0' : e.symm 0 = 0 := e.symm_apply_eq.mpr e0
+    have e0 : e.toContinuousMap 0 = 0 := rfl
+    have e0' : e.symm.toContinuousMap 0 = 0 := e.symm_apply_eq.mpr e0
     have (ξ : C(s, ℝ≥0)₀ →⋆ₙₐ[ℝ≥0] A) (hξ : Continuous ξ) :
         (let ξ' := ξ.realContinuousMapZeroOfNNReal.comp <|
-          ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨e, e0⟩;
+          ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.toContinuousMap, e0⟩;
           Continuous ξ' ∧ ξ' (.id s') = ξ (.id s)) := by
       intro ξ'
       refine ⟨ξ.continuous_realContinuousMapZeroOfNNReal hξ |>.comp <| ?_, ?_⟩
@@ -380,9 +379,9 @@ instance NNReal.instContinuousMapZero.UniqueHom
     have h' := ContinuousMapZero.UniqueHom.eq_of_continuous_of_map_id
       s' _ _ hφ' hψ' (hφ_id ▸ hψ_id ▸ h)
     have h'' := congr($(h').comp <|
-      ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨(e.symm : C(s', s)), e0'⟩)
-    have : (ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨(e : C(s, s')), e0⟩).comp
-        (ContinuousMapZero.nonUnitalStarAlgHom_precomp ℝ ⟨(e.symm : C(s', s)), e0'⟩) =
+      ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.symm.toContinuousMap, e0'⟩)
+    have : (ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.toContinuousMap, e0⟩).comp
+        (ContinuousMapZero.nonUnitalStarAlgHomPrecomp ℝ ⟨e.symm.toContinuousMap, e0'⟩) =
         NonUnitalStarAlgHom.id _ _ := by
       ext; simp
     simp only [NonUnitalStarAlgHom.comp_assoc, this, NonUnitalStarAlgHom.comp_id] at h''
@@ -416,14 +415,14 @@ lemma NonUnitalStarAlgHomClass.map_cfcₙ (φ : F) (f : R → R) (a : A)
     (hf : ContinuousOn f (quasispectrum R a) := by cfc_cont_tac)
     (hf₀ : f 0 = 0 := by cfc_zero_tac) (hφ : Continuous φ := by fun_prop) (ha : p a := by cfc_tac)
     (hφa : q (φ a) := by cfc_tac) : φ (cfcₙ f a) = cfcₙ f (φ a) := by
-  let ψ : A →⋆ₙₐ[R] B := (φ : A →⋆ₙₐ[S] B).restrictScalars R
+  let ψ : A →⋆ₙₐ[R] B := (.ofClass φ : A →⋆ₙₐ[S] B).restrictScalars R
   have : Continuous ψ := hφ
   have h_spec := NonUnitalAlgHom.quasispectrum_apply_subset' (R := R) S φ a
   have hψa : q (ψ a) := hφa
   let ι : C(quasispectrum R (ψ a), quasispectrum R a)₀ :=
     ⟨⟨Set.inclusion h_spec, continuous_id.subtype_map h_spec⟩, rfl⟩
   suffices ψ.comp (cfcₙHom ha) =
-      (cfcₙHom hψa).comp (ContinuousMapZero.nonUnitalStarAlgHom_precomp R ι) by
+      (cfcₙHom hψa).comp (ContinuousMapZero.nonUnitalStarAlgHomPrecomp R ι) by
     have hf' : ContinuousOn f (quasispectrum R (ψ a)) := hf.mono h_spec
     rw [cfcₙ_apply .., cfcₙ_apply ..]
     exact DFunLike.congr_fun this _
@@ -433,7 +432,7 @@ lemma NonUnitalStarAlgHomClass.map_cfcₙ (φ : F) (f : R → R) (a : A)
     · simp [cfcₙHom_id]
     · congr
   all_goals
-    dsimp [ContinuousMapZero.nonUnitalStarAlgHom_precomp]
+    dsimp [ContinuousMapZero.nonUnitalStarAlgHomPrecomp]
     fun_prop
 
 /-- Non-unital star algebra homomorphisms commute with the non-unital continuous functional
@@ -466,7 +465,7 @@ lemma StarAlgHomClass.map_cfc (φ : F) (f : R → R) (a : A)
     (hf : ContinuousOn f (spectrum R a) := by cfc_cont_tac)
     (hφ : Continuous φ := by fun_prop) (ha : p a := by cfc_tac) (hφa : q (φ a) := by cfc_tac) :
     φ (cfc f a) = cfc f (φ a) := by
-  let ψ : A →⋆ₐ[R] B := (φ : A →⋆ₐ[S] B).restrictScalars R
+  let ψ : A →⋆ₐ[R] B := (.ofClass φ : A →⋆ₐ[S] B).restrictScalars R
   have : Continuous ψ := hφ
   have h_spec := AlgHom.spectrum_apply_subset ψ a
   have hψa : q (ψ a) := hφa

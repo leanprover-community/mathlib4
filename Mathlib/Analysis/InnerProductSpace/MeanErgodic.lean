@@ -51,11 +51,11 @@ theorem LinearMap.tendsto_birkhoffAverage_of_ker_subset_closure [NormedSpace �
     Tendsto (birkhoffAverage 𝕜 f _root_.id · x) atTop (𝓝 (g x)) := by
   /- Any point can be represented as a sum of `y ∈ LinearMap.ker g` and a fixed point `z`. -/
   obtain ⟨y, hy, z, hz, rfl⟩ : ∃ y, g y = 0 ∧ ∃ z, IsFixedPt f z ∧ x = y + z :=
-    ⟨x - g x, by simp [hg_proj], g x, (g x).2, by simp⟩
+    ⟨x - g x, by simp [hg_proj], g x, (g x).property, by simp⟩
   /- For a fixed point, the theorem is trivial,
   so it suffices to prove it for `y ∈ LinearMap.ker g`. -/
   suffices Tendsto (birkhoffAverage 𝕜 f _root_.id · y) atTop (𝓝 0) by
-    have hgz : g z = z := congr_arg Subtype.val (hg_proj ⟨z, hz⟩)
+    have hgz : g z = z := congr($(hg_proj ⟨z, hz⟩).val)
     simpa [hy, hgz, birkhoffAverage, birkhoffSum, Finset.sum_add_distrib, smul_add]
       using this.add (hz.tendsto_birkhoffAverage 𝕜 _root_.id)
   /- By continuity, it suffices to prove the theorem on a dense subset of `LinearMap.ker g`.
@@ -66,13 +66,13 @@ theorem LinearMap.tendsto_birkhoffAverage_of_ker_subset_closure [NormedSpace �
   refine closure_minimal (Set.forall_mem_range.2 fun x ↦ ?_) this (hg_ker hy)
   /- Finally, for `y = f x - x` the average is equal to the difference between averages
   along the orbits of `f x` and `x`, and most of the terms cancel. -/
-  have : IsBounded (Set.range (_root_.id <| f^[·] x)) :=
-    isBounded_iff_forall_norm_le.2 ⟨‖x‖, Set.forall_mem_range.2 fun n ↦ by
-      have H : f^[n] 0 = 0 := iterate_map_zero (f : E →+ E) n
-      simpa [H] using (hf.iterate n).dist_le_mul x 0⟩
+  have : IsBounded (Set.range (fun (p : ℕ × ℕ) ↦ _root_.id (f^[p.1] x))) :=
+    isBounded_iff_forall_norm_le.2 ⟨‖x‖, Set.forall_mem_range.2 fun p ↦ by
+      have H : f^[p.1] 0 = 0 := iterate_map_zero (f : E →+ E) p.1
+      simpa [H] using (hf.iterate p.1).dist_le_mul x 0⟩
   have H : ∀ n x y, f^[n] (x - y) = f^[n] x - f^[n] y := iterate_map_sub (f : E →+ E)
   simpa [birkhoffAverage, birkhoffSum, Finset.sum_sub_distrib, smul_sub, H]
-    using tendsto_birkhoffAverage_apply_sub_birkhoffAverage 𝕜 this
+    using tendsto_birkhoffAverage_apply_sub_birkhoffAverage 𝕜 _ (fun (n : ℕ) ↦ x) this tendsto_id
 
 variable [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
@@ -93,7 +93,7 @@ theorem ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection (f : E 
   /- Due to the previous theorem, it suffices to verify
   that the range of `f - 1` is dense in the orthogonal complement
   to the submodule of fixed points of `f`. -/
-  apply (f : E →ₗ[𝕜] E).tendsto_birkhoffAverage_of_ker_subset_closure (f.lipschitz.weaken hf)
+  apply (f : E →ₗ[𝕜] E).tendsto_birkhoffAverage_of_ker_subset_closure (f.lipschitzWith.weaken hf)
   · exact (f.eqLocus (1 : E →L[𝕜] E)).orthogonalProjectionOnto_mem_subspace_eq_self
   · clear x
     /- In other words, we need to verify that any vector that is orthogonal to the range of `f - 1`

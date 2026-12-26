@@ -10,10 +10,13 @@ public import Mathlib.Algebra.BigOperators.Balance
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Analysis.CStarAlgebra.Basic
+public import Mathlib.Analysis.Normed.Group.RadialFunction
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.LinearCombination
+
+import Batteries.Classes.Cast
 
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
@@ -37,18 +40,19 @@ The coercion from reals into an `RCLike` field is done by registering `RCLike.of
 a `CoeTC`. For this to work, we must proceed carefully to avoid problems involving circular
 coercions in the case `K=ℝ`; in particular, we cannot use the plain `Coe` and must set
 priorities carefully. This problem was already solved for `ℕ`, and we copy the solution detailed
-in `Mathlib/Data/Nat/Cast/Defs.lean`. See also Note [coercion into rings] for more details.
+in `Mathlib/Data/Nat/Cast/Defs.lean`. See also {library_note}`coercion into rings` for more details.
 
 In addition, several lemmas need to be set at priority 900 to make sure that they do not override
 their counterparts in `Mathlib/Analysis/Complex/Basic.lean` (which causes linter errors).
 
 A few lemmas requiring heavier imports are in `Mathlib/Analysis/RCLike/Lemmas.lean`.
 -/
+set_option linter.style.longFile 1700
 
 @[expose] public section
 
 open Fintype
-open scoped BigOperators ComplexConjugate
+open scoped BigOperators ComplexConjugate Topology
 
 section
 
@@ -97,7 +101,7 @@ namespace RCLike
 @[coe] abbrev ofReal : ℝ → K := Algebra.cast
 
 /-- The priority must be set at 900 to ensure that coercions are tried in the right order.
-See Note [coercion into rings], or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
+See {library_note}`coercion into rings`, or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
 noncomputable instance (priority := 900) algebraMapCoe : CoeTC ℝ K :=
   ⟨ofReal⟩
 
@@ -263,11 +267,14 @@ instance (priority := 100) charZero_rclike : CharZero K :=
 
 @[rclike_simps, norm_cast]
 lemma ofReal_expect {α : Type*} (s : Finset α) (f : α → ℝ) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : K) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
   map_expect (algebraMap ..) ..
 
 @[norm_cast]
 lemma ofReal_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) (i : ι) :
-    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i := map_balance (algebraMap ..) ..
+    ((balance f i : ℝ) : K) = balance ((↑) ∘ f) i :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* K)
+  map_balance (algebraMap ..) ..
 
 @[simp] lemma ofReal_comp_balance {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     ofReal ∘ balance f = balance (ofReal ∘ f : ι → K) := funext <| ofReal_balance _
@@ -315,7 +322,9 @@ theorem conj_ofReal (r : ℝ) : conj (r : K) = (r : K) := by
   rw [ext_iff]
   simp only [ofReal_im, conj_im, conj_re, and_self_iff, neg_zero]
 
-theorem conj_nat_cast (n : ℕ) : conj (n : K) = n := map_natCast _ _
+theorem conj_natCast (n : ℕ) : conj (n : K) = n := map_natCast _ _
+
+@[deprecated (since := "2026-10-13")] alias conj_nat_cast := conj_natCast
 
 theorem conj_ofNat (n : ℕ) [n.AtLeastTwo] : conj (ofNat(n) : K) = ofNat(n) :=
   map_ofNat _ _
@@ -324,7 +333,7 @@ theorem conj_ofNat (n : ℕ) [n.AtLeastTwo] : conj (ofNat(n) : K) = ofNat(n) :=
 theorem conj_neg_I : conj (-I) = (I : K) := by rw [map_neg, conj_I, neg_neg]
 
 theorem conj_eq_re_sub_im (z : K) : conj z = re z - im z * I :=
-  (congr_arg conj (re_add_im z).symm).trans <| by
+  congr(conj $((re_add_im z).symm)).trans <| by
     rw [map_add, map_mul, conj_I, conj_ofReal, conj_ofReal, mul_neg, sub_eq_add_neg]
 
 theorem sub_conj (z : K) : z - conj z = 2 * im z * I :=
@@ -351,7 +360,7 @@ theorem im_eq_conj_sub (z : K) : ↑(im z) = I * (conj z - z) / 2 := by
 
 open List in
 /-- There are several equivalent ways to say that a number `z` is in fact a real number. -/
-theorem is_real_TFAE (z : K) :
+theorem is_real_tfae (z : K) :
     TFAE [conj z = z, ∃ r : ℝ, (r : K) = z, ↑(re z) = z, im z = 0, IsSelfAdjoint z] := by
   tfae_have 1 → 4
   | h => by
@@ -366,24 +375,26 @@ theorem is_real_TFAE (z : K) :
   tfae_have 5 → 1 := fun hz => by rwa [isSelfAdjoint_iff] at hz
   tfae_finish
 
+@[deprecated (since := "2026-10-27")] alias is_real_TFAE := is_real_tfae
+
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 theorem conj_eq_iff_real {z : K} : conj z = z ↔ ∃ r : ℝ, z = (r : K) :=
   calc
-    _ ↔ ∃ r : ℝ, (r : K) = z := (is_real_TFAE z).out 0 1
+    _ ↔ ∃ r : ℝ, (r : K) = z := (is_real_tfae z).out 1 2
     _ ↔ _                    := by simp only [eq_comm]
 
 theorem conj_eq_iff_re {z : K} : conj z = z ↔ (re z : K) = z :=
-  (is_real_TFAE z).out 0 2
+  (is_real_tfae z).out 1 3
 
 theorem conj_eq_iff_im {z : K} : conj z = z ↔ im z = 0 :=
-  (is_real_TFAE z).out 0 3
+  (is_real_tfae z).out 1 4
 
 @[simp]
 theorem star_def : (Star.star : K → K) = conj :=
   rfl
 
 lemma im_eq_zero_iff_isSelfAdjoint {x : K} : im x = 0 ↔ IsSelfAdjoint x :=
-  is_real_TFAE x |>.out 3 4
+  is_real_tfae x |>.out 4 5
 
 lemma re_eq_ofReal_of_isSelfAdjoint {x : K} {y : ℝ} (hx : IsSelfAdjoint x) :
     re x = y ↔ x = y := by
@@ -417,8 +428,10 @@ theorem normSq_apply (z : K) : normSq z = re z * re z + im z * im z :=
 theorem norm_sq_eq_def {z : K} : ‖z‖ ^ 2 = re z * re z + im z * im z :=
   norm_sq_eq_def_ax z
 
-theorem normSq_eq_def' (z : K) : normSq z = ‖z‖ ^ 2 :=
+theorem normSq_eq_def (z : K) : normSq z = ‖z‖ ^ 2 :=
   norm_sq_eq_def.symm
+
+@[deprecated (since := "2026-11-23")] alias normSq_eq_def' := RCLike.normSq_eq_def
 
 @[rclike_simps]
 theorem normSq_zero : normSq (0 : K) = 0 :=
@@ -441,7 +454,7 @@ theorem normSq_pos {z : K} : 0 < normSq z ↔ z ≠ 0 := by
   rw [lt_iff_le_and_ne, Ne, eq_comm]; simp [normSq_nonneg]
 
 @[simp, rclike_simps]
-theorem normSq_neg (z : K) : normSq (-z) = normSq z := by simp only [normSq_eq_def', norm_neg]
+theorem normSq_neg (z : K) : normSq (-z) = normSq z := by simp only [normSq_eq_def, norm_neg]
 
 @[simp, rclike_simps]
 theorem normSq_conj (z : K) : normSq (conj z) = normSq z := by
@@ -474,7 +487,7 @@ theorem normSq_sub (z w : K) : normSq (z - w) = normSq z + normSq w - 2 * re (z 
   simp only [normSq_add, sub_eq_add_neg, map_neg, mul_neg, normSq_neg, map_neg]
 
 theorem sqrt_normSq_eq_norm {z : K} : √(normSq z) = ‖z‖ := by
-  rw [normSq_eq_def', Real.sqrt_sq (norm_nonneg _)]
+  rw [normSq_eq_def, Real.sqrt_sq (norm_nonneg _)]
 
 /-! ### Inversion -/
 
@@ -491,11 +504,11 @@ theorem inv_def (z : K) : z⁻¹ = conj z * ((‖z‖ ^ 2)⁻¹ : ℝ) := by
 
 @[simp, rclike_simps]
 theorem inv_re (z : K) : re z⁻¹ = re z / normSq z := by
-  rw [inv_def, normSq_eq_def', mul_comm, re_ofReal_mul, conj_re, div_eq_inv_mul]
+  rw [inv_def, normSq_eq_def, mul_comm, re_ofReal_mul, conj_re, div_eq_inv_mul]
 
 @[simp, rclike_simps]
 theorem inv_im (z : K) : im z⁻¹ = -im z / normSq z := by
-  rw [inv_def, normSq_eq_def', mul_comm, im_ofReal_mul, conj_im, div_eq_inv_mul]
+  rw [inv_def, normSq_eq_def, mul_comm, im_ofReal_mul, conj_im, div_eq_inv_mul]
 
 theorem div_re (z w : K) : re (z / w) = re z * re w / normSq w + im z * im w / normSq w := by
   simp only [div_eq_mul_inv, mul_assoc, sub_eq_add_neg, neg_mul, mul_neg, neg_neg,
@@ -534,15 +547,17 @@ theorem div_re_ofReal {z : K} {r : ℝ} : re (z / r) = re z / r := by
 theorem ofReal_zpow (r : ℝ) (n : ℤ) : ((r ^ n : ℝ) : K) = (r : K) ^ n :=
   map_zpow₀ (algebraMap ℝ K) r n
 
-theorem I_mul_I_of_nonzero : (I : K) ≠ 0 → (I : K) * I = -1 :=
+theorem I_mul_I_of_ne_zero : (I : K) ≠ 0 → (I : K) * I = -1 :=
   I_mul_I_ax.resolve_left
+
+@[deprecated (since := "2026-10-13")] alias I_mul_I_of_nonzero := I_mul_I_of_ne_zero
 
 @[simp, rclike_simps]
 theorem inv_I : (I : K)⁻¹ = -I := by
   by_cases h : (I : K) = 0
   · simp [h]
   · field_simp
-    linear_combination I_mul_I_of_nonzero h
+    linear_combination I_mul_I_of_ne_zero h
 
 @[simp, rclike_simps]
 theorem div_I (z : K) : z / I = -(z * I) := by rw [div_eq_mul_inv, inv_I, mul_neg]
@@ -560,12 +575,16 @@ theorem normSq_div (z w : K) : normSq (z / w) = normSq z / normSq w :=
 @[simp 1100, rclike_simps]
 theorem norm_conj (z : K) : ‖conj z‖ = ‖z‖ := by simp only [← sqrt_normSq_eq_norm, normSq_conj]
 
-@[simp 1100, rclike_simps] lemma nnnorm_conj (z : K) : ‖conj z‖₊ = ‖z‖₊ := by simp [nnnorm]
+@[simp 1100, rclike_simps] lemma nnNorm_conj (z : K) : ‖conj z‖₊ = ‖z‖₊ := by simp [nnNorm]
 
-@[simp 1100, rclike_simps] lemma enorm_conj (z : K) : ‖conj z‖ₑ = ‖z‖ₑ := by simp [enorm]
+@[deprecated (since := "2026-10-31")] alias nnnorm_conj := nnNorm_conj
+
+@[simp 1100, rclike_simps] lemma eNorm_conj (z : K) : ‖conj z‖ₑ = ‖z‖ₑ := by simp [eNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_conj := eNorm_conj
 
 instance (priority := 100) : CStarRing K where
-  norm_mul_self_le x := le_of_eq <| ((norm_mul _ _).trans <| congr_arg (· * ‖x‖) (norm_conj _)).symm
+  norm_mul_self_le x := le_of_eq ((norm_mul _ _).trans congr($(norm_conj _) * ‖x‖)).symm
 
 instance : StarModule ℝ K where
   star_smul r a := by
@@ -655,35 +674,45 @@ theorem norm_natCast (n : ℕ) : ‖(n : K)‖ = n := by
   rw [← ofReal_natCast]
   exact norm_of_nonneg (Nat.cast_nonneg n)
 
-@[simp, rclike_simps, norm_cast] lemma nnnorm_natCast (n : ℕ) : ‖(n : K)‖₊ = n := by simp [nnnorm]
+@[simp, rclike_simps, norm_cast] lemma nnNorm_natCast (n : ℕ) : ‖(n : K)‖₊ = n := by simp [nnNorm]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
 
 @[simp, rclike_simps]
 theorem norm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖ = ofNat(n) :=
   norm_natCast n
 
 @[simp, rclike_simps]
-lemma nnnorm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖₊ = ofNat(n) :=
-  nnnorm_natCast n
+lemma nnNorm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖₊ = ofNat(n) :=
+  nnNorm_natCast n
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_ofNat := nnNorm_ofNat
 
 lemma norm_two : ‖(2 : K)‖ = 2 := norm_ofNat 2
-lemma nnnorm_two : ‖(2 : K)‖₊ = 2 := nnnorm_ofNat 2
+lemma nnNorm_two : ‖(2 : K)‖₊ = 2 := nnNorm_ofNat 2
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_two := nnNorm_two
 
 @[simp, rclike_simps, norm_cast]
 lemma norm_nnratCast (q : ℚ≥0) : ‖(q : K)‖ = q := by
   rw [← ofReal_nnratCast]; exact norm_of_nonneg q.cast_nonneg
 
 @[simp, rclike_simps, norm_cast]
-lemma nnnorm_nnratCast (q : ℚ≥0) : ‖(q : K)‖₊ = q := by simp [nnnorm]; rfl
+lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : K)‖₊ = q := by simp [nnNorm]; rfl
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_nnratCast := nnNorm_nnRatCast
 
 variable (K) in
 lemma norm_nsmul [NormedAddCommGroup E] [NormedSpace K E] (n : ℕ) (x : E) : ‖n • x‖ = n • ‖x‖ := by
   simpa [Nat.cast_smul_eq_nsmul] using norm_smul (n : K) x
 
 variable (K) in
-lemma nnnorm_nsmul [NormedAddCommGroup E] [NormedSpace K E] (n : ℕ) (x : E) :
-    ‖n • x‖₊ = n • ‖x‖₊ := by simpa [Nat.cast_smul_eq_nsmul] using nnnorm_smul (n : K) x
+lemma nnNorm_nsmul [NormedAddCommGroup E] [NormedSpace K E] (n : ℕ) (x : E) :
+    ‖n • x‖₊ = n • ‖x‖₊ := by simpa [Nat.cast_smul_eq_nsmul] using nnNorm_smul (n : K) x
 
-theorem mul_self_norm (z : K) : ‖z‖ * ‖z‖ = normSq z := by rw [normSq_eq_def', sq]
+@[deprecated (since := "2026-10-31")] alias nnnorm_nsmul := nnNorm_nsmul
+
+theorem mul_self_norm (z : K) : ‖z‖ * ‖z‖ = normSq z := by rw [normSq_eq_def, sq]
 
 attribute [rclike_simps] norm_zero norm_one norm_eq_zero abs_norm norm_inv norm_div
 
@@ -709,12 +738,10 @@ theorem im_le_norm (z : K) : im z ≤ ‖z‖ :=
 
 theorem im_eq_zero_of_le {a : K} (h : ‖a‖ ≤ re a) : im a = 0 := by
   simpa only [mul_self_norm a, normSq_apply, left_eq_add, mul_self_eq_zero]
-    using congr_arg (fun z => z * z) ((re_le_norm a).antisymm h)
+    using congr((fun z => z * z) $((re_le_norm a).antisymm h))
 
 theorem re_eq_self_of_le {a : K} (h : ‖a‖ ≤ re a) : (re a : K) = a := by
   rw [← conj_eq_iff_re, conj_eq_iff_im, im_eq_zero_of_le h]
-
-open IsAbsoluteValue
 
 theorem abs_re_div_norm_le_one (z : K) : |re z / ‖z‖| ≤ 1 := by
   rw [abs_div, abs_norm]
@@ -726,7 +753,7 @@ theorem abs_im_div_norm_le_one (z : K) : |im z / ‖z‖| ≤ 1 := by
 
 theorem norm_I_of_ne_zero (hI : (I : K) ≠ 0) : ‖(I : K)‖ = 1 := by
   rw [← mul_self_inj_of_nonneg (norm_nonneg I) zero_le_one, one_mul, ← norm_mul,
-    I_mul_I_of_nonzero hI, norm_neg, norm_one]
+    I_mul_I_of_ne_zero hI, norm_neg, norm_one]
 
 theorem norm_I : ‖(I : K)‖ = if (I : K) = 0 then 0 else 1 := by
   grind [norm_I_of_ne_zero, norm_eq_zero]
@@ -795,14 +822,13 @@ noncomputable instance Real.instRCLike : RCLike ℝ where
     simp only [add_zero, mul_zero, Algebra.algebraMap_self, RingHom.id_apply, AddMonoidHom.id_apply]
   ofReal_re_ax _ := rfl
   ofReal_im_ax _ := rfl
-  mul_re_ax z w := by simp only [sub_zero, mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_ax z w := by simp only [add_zero, zero_mul, mul_zero, AddMonoidHom.zero_apply]
-  conj_re_ax z := by simp only [starRingEnd_apply, star_id_of_comm]
-  conj_im_ax _ := by simp only [neg_zero, AddMonoidHom.zero_apply]
-  conj_I_ax := by simp only [map_zero, neg_zero]
-  norm_sq_eq_def_ax z := by simp only [sq, Real.norm_eq_abs, ← abs_mul, abs_mul_self z, add_zero,
-    mul_zero, AddMonoidHom.zero_apply, AddMonoidHom.id_apply]
-  mul_im_I_ax _ := by simp only [mul_zero, AddMonoidHom.zero_apply]
+  mul_re_ax z w := by simp
+  mul_im_ax z w := by simp
+  conj_re_ax z := by simp
+  conj_im_ax _ := by simp
+  conj_I_ax := by simp
+  norm_sq_eq_def_ax z := by simp [sq]
+  mul_im_I_ax _ := by simp
   le_iff_re_im := (and_iff_left rfl).symm
 
 end Instances
@@ -818,8 +844,10 @@ lemma norm_nnqsmul (q : ℚ≥0) (x : E) : ‖q • x‖ = q • ‖x‖ := by
   simpa [NNRat.cast_smul_eq_nnqsmul] using! norm_smul (q : K) x
 
 variable (K) in
-lemma nnnorm_nnqsmul (q : ℚ≥0) (x : E) : ‖q • x‖₊ = q • ‖x‖₊ := by
-  simpa [NNRat.cast_smul_eq_nnqsmul] using! nnnorm_smul (q : K) x
+lemma nnNorm_nnqsMul (q : ℚ≥0) (x : E) : ‖q • x‖₊ = q • ‖x‖₊ := by
+  simpa [NNRat.cast_smul_eq_nnqsmul] using! nnNorm_smul (q : K) x
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_nnqsmul := nnNorm_nnqsMul
 
 @[bound]
 lemma norm_expect_le {ι : Type*} {s : Finset ι} {f : ι → E} : ‖𝔼 i ∈ s, f i‖ ≤ 𝔼 i ∈ s, ‖f i‖ :=
@@ -928,10 +956,12 @@ protected lemma inv_pos : 0 < z⁻¹ ↔ 0 < z := by
   rw [← inv_inv z]
   exact RCLike.inv_pos_of_pos h
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are star ordered rings.
 (That is, a star ring in which the nonnegative elements are those of the form `star z * z`.)
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toStarOrderedRing : StarOrderedRing K :=
   StarOrderedRing.of_nonneg_iff'
     (h_add := fun {x y} hxy z => by
@@ -955,9 +985,11 @@ lemma toIsOrderedAddMonoid : IsOrderedAddMonoid K where
 
 scoped[ComplexOrder] attribute [instance] RCLike.toIsOrderedAddMonoid
 
-/-- With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
+/--
+With `z ≤ w` iff `w - z` is real and nonnegative, `ℝ` and `ℂ` are strictly ordered rings.
 
-Note this is only an instance with `open scoped ComplexOrder`. -/
+Note this is only an instance with `open scoped ComplexOrder`.
+-/
 lemma toIsStrictOrderedRing : IsStrictOrderedRing K :=
   .of_mul_pos fun z w hz hw ↦ by
     rw [lt_iff_re_im, map_zero] at hz hw ⊢
@@ -970,7 +1002,7 @@ lemma toPosMulReflectLT : PosMulReflectLT K where
     rintro ⟨x, hx⟩ y z hyz
     dsimp at *
     rw [RCLike.le_iff_re_im, map_zero, map_zero, eq_comm] at hx
-    obtain ⟨r, rfl⟩ := ((is_real_TFAE x).out 3 1).1 hx.2
+    obtain ⟨r, rfl⟩ := ((is_real_tfae x).out 4 2).1 hx.2
     simp only [RCLike.lt_iff_re_im (K := K), mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
       mul_im, add_zero, mul_eq_mul_left_iff] at hyz ⊢
     refine ⟨lt_of_mul_lt_mul_of_nonneg_left hyz.1 <| by simpa using hx, hyz.2.resolve_right ?_⟩
@@ -1004,7 +1036,7 @@ theorem ofReal_mul_neg_iff (x : ℝ) (z : K) :
 
 lemma instPosMulReflectLE : PosMulReflectLE K where
   elim a b c h := by
-    obtain ⟨a', ha1, ha2⟩ := pos_iff_exists_ofReal.mp a.2
+    obtain ⟨a', ha1, ha2⟩ := pos_iff_exists_ofReal.mp a.property
     rw [← sub_nonneg]
     #adaptation_note /-- 2025-03-29 need beta reduce for https://github.com/leanprover/lean4/issues/7717 -/
     beta_reduce at h
@@ -1046,7 +1078,7 @@ theorem I_to_real : IR = 0 :=
   rfl
 
 @[simp, rclike_simps]
-theorem normSq_to_real {x : ℝ} : normSq x = x * x := by simp [RCLike.normSq]
+theorem normSq_to_real {x : ℝ} : normSq x = x * x := by simp [normSq]
 
 @[simp]
 theorem ofReal_real_eq_id : @ofReal ℝ _ = id :=
@@ -1055,6 +1087,11 @@ theorem ofReal_real_eq_id : @ofReal ℝ _ = id :=
 end CleanupLemmas
 
 section LinearMaps
+
+variable {X : Type*} {s : Set X} {l : Filter X} {x : X}
+variable {f : X → K} {a : K}
+
+section re
 
 /-- The real part in an `RCLike` field, as a linear map. -/
 noncomputable def reLm : K →ₗ[ℝ] ℝ :=
@@ -1082,6 +1119,42 @@ theorem reCLM_apply : ((reCLM : StrongDual ℝ K) : K → ℝ) = re :=
 theorem continuous_re : Continuous (re : K → ℝ) :=
   reCLM.continuous
 
+open Filter in
+theorem _root_.Filter.Tendsto.re (hf : Tendsto f l (𝓝 a)) :
+    Tendsto (fun x ↦ re (f x)) l (𝓝 (re a)) := (continuous_re.tendsto _).comp hf
+
+variable [TopologicalSpace X]
+
+theorem _root_.Continuous.re (hf : Continuous f) :
+    Continuous (fun x ↦ re (f x)) := continuous_re.comp hf
+
+theorem _root_.ContinuousWithinAt.re (hf : ContinuousWithinAt f s x) :
+    ContinuousWithinAt (fun x ↦ re (f x)) s x := Filter.Tendsto.re hf
+
+theorem _root_.ContinuousAt.re (hf : ContinuousAt f x) :
+    ContinuousAt (fun x ↦ re (f x)) x := Filter.Tendsto.re hf
+
+theorem _root_.ContinuousOn.re (hf : ContinuousOn f s) :
+    ContinuousOn (fun x ↦ re (f x)) s := fun x hx ↦ (hf x hx).re
+
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
+
+lemma lipschitzWith_one_re : LipschitzWith 1 (re (K := K)) := by
+  simpa using AddMonoidHomClass.lipschitz_of_bound reCLM 1 (by simpa using norm_re_le_norm)
+
+theorem _root_.LipschitzWith.re (hf : LipschitzWith Kf f) :
+    LipschitzWith Kf (fun x ↦ re (f x)) := by
+  simpa using! lipschitzWith_one_re.comp hf
+
+theorem _root_.LipschitzOnWith.re (hf : LipschitzOnWith Kf f s) :
+    LipschitzOnWith Kf (fun x ↦ re (f x)) s := by
+  simpa using! lipschitzWith_one_re.comp_lipschitzOnWith hf
+
+end re
+
+section im
+
 /-- The imaginary part in an `RCLike` field, as a linear map. -/
 noncomputable def imLm : K →ₗ[ℝ] ℝ :=
   { im with map_smul' := smul_im }
@@ -1108,13 +1181,49 @@ theorem imCLM_apply : ((imCLM : StrongDual ℝ K) : K → ℝ) = im :=
 theorem continuous_im : Continuous (im : K → ℝ) :=
   imCLM.continuous
 
+open Filter in
+theorem _root_.Filter.Tendsto.im (hf : Tendsto f l (𝓝 a)) :
+    Tendsto (fun x ↦ im (f x)) l (𝓝 (im a)) := (continuous_im.tendsto _).comp hf
+
+variable [TopologicalSpace X]
+
+theorem _root_.Continuous.im (hf : Continuous f) :
+    Continuous (fun x ↦ im (f x)) := continuous_im.comp hf
+
+theorem _root_.ContinuousWithinAt.im (hf : ContinuousWithinAt f s x) :
+    ContinuousWithinAt (fun x ↦ im (f x)) s x := Filter.Tendsto.im hf
+
+theorem _root_.ContinuousAt.im (hf : ContinuousAt f x) :
+    ContinuousAt (fun x ↦ im (f x)) x := Filter.Tendsto.im hf
+
+theorem _root_.ContinuousOn.im (hf : ContinuousOn f s) :
+    ContinuousOn (fun x ↦ im (f x)) s := fun x hx ↦ (hf x hx).im
+
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
+
+lemma lipschitzWith_one_im : LipschitzWith 1 (im (K := K)) := by
+  simpa using AddMonoidHomClass.lipschitz_of_bound imCLM 1 (by simpa using norm_im_le_norm)
+
+theorem _root_.LipschitzWith.im (hf : LipschitzWith Kf f) :
+    LipschitzWith Kf (fun x ↦ im (f x)) := by
+  simpa using! lipschitzWith_one_im.comp hf
+
+theorem _root_.LipschitzOnWith.im (hf : LipschitzOnWith Kf f s) :
+    LipschitzOnWith Kf (fun x ↦ im (f x)) s := by
+  simpa using! lipschitzWith_one_im.comp_lipschitzOnWith hf
+
+end im
+
+section star
+
 /-- Conjugate as an `ℝ`-algebra equivalence -/
 def conjAe : K ≃ₐ[ℝ] K :=
   { conj with
     invFun := conj
     left_inv := conj_conj
     right_inv := conj_conj
-    commutes' := conj_ofReal }
+    map_smul' := conj_smul }
 
 @[simp, rclike_simps]
 theorem conjAe_coe : (conjAe : K → K) = conj :=
@@ -1146,6 +1255,42 @@ instance (priority := 100) : ContinuousStar K :=
 @[continuity]
 theorem continuous_conj : Continuous (conj : K → K) :=
   continuous_star
+
+open Filter in
+theorem _root_.Filter.Tendsto.conj (hf : Tendsto f l (𝓝 a)) :
+    Tendsto (fun x ↦ conj (f x)) l (𝓝 (conj a)) := (continuous_conj.tendsto _).comp hf
+
+variable [TopologicalSpace X]
+
+theorem _root_.Continuous.conj (hf : Continuous f) :
+    Continuous (fun x ↦ conj (f x)) := continuous_conj.comp hf
+
+theorem _root_.ContinuousWithinAt.conj (hf : ContinuousWithinAt f s x) :
+    ContinuousWithinAt (fun x ↦ conj (f x)) s x := Filter.Tendsto.conj hf
+
+theorem _root_.ContinuousAt.conj (hf : ContinuousAt f x) :
+    ContinuousAt (fun x ↦ conj (f x)) x := Filter.Tendsto.conj hf
+
+theorem _root_.ContinuousOn.conj (hf : ContinuousOn f s) :
+    ContinuousOn (fun x ↦ conj (f x)) s := fun x hx ↦ (hf x hx).conj
+
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
+
+theorem lipschitzWith_one_conj : LipschitzWith 1 (conj : K → K) := by
+  simpa using AddMonoidHomClass.lipschitz_of_bound conj 1 (by simp)
+
+theorem _root_.LipschitzWith.conj (hf : LipschitzWith Kf f) :
+    LipschitzWith Kf (fun x ↦ conj (f x)) := by
+  simpa using! lipschitzWith_one_conj.comp hf
+
+theorem _root_.LipschitzOnWith.conj (hf : LipschitzOnWith Kf f s) :
+    LipschitzOnWith Kf (conj f) s := by
+  simpa using! lipschitzWith_one_conj.comp_lipschitzOnWith hf
+
+end star
+
+section ofReal
 
 /-- The `ℝ → K` coercion, as an algebra map. -/
 noncomputable def ofRealAm : ℝ →ₐ[ℝ] K :=
@@ -1187,26 +1332,70 @@ theorem ofRealCLM_apply : (ofRealCLM : ℝ → K) = ofReal :=
 theorem continuous_ofReal : Continuous (ofReal : ℝ → K) :=
   ofRealLI.continuous
 
+open Filter in
+theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : X → ℝ} (hf : Tendsto f l (𝓝 a)) :
+    Tendsto (fun x ↦ ((f x) : K)) l (𝓝 ((a : K))) := (continuous_ofReal.tendsto _).comp hf
+
+variable [TopologicalSpace X] {f : X → ℝ}
+
+theorem _root_.Continuous.ofReal (hf : Continuous f) :
+    Continuous (fun x ↦ (f x : K)) := continuous_ofReal.comp hf
+
+theorem _root_.ContinuousWithinAt.ofReal (hf : ContinuousWithinAt f s x) :
+  ContinuousWithinAt (fun x ↦ (f x : K)) s x := Filter.Tendsto.ofReal' hf
+
+theorem _root_.ContinuousAt.ofReal (hf : ContinuousAt f x) :
+    ContinuousAt (fun x ↦ (f x : K)) x := Filter.Tendsto.ofReal' hf
+
+theorem _root_.ContinuousOn.ofReal (hf : ContinuousOn f s) :
+    ContinuousOn (fun x ↦ (f x : K)) s := fun x hx ↦ (hf x hx).ofReal
+
+omit [TopologicalSpace X]
+variable [PseudoEMetricSpace X] {s : Set X} {Kf : NNReal}
+
+theorem lipschitzWith_one_ofReal : LipschitzWith 1 (ofReal : ℝ → K) :=
+  ofRealLI.lipschitzWith
+
+theorem _root_.LipschitzWith.ofReal (hf : LipschitzWith Kf f) :
+    LipschitzWith Kf (fun x ↦ (f x : K)) := by
+  simpa using! lipschitzWith_one_ofReal.comp hf
+
+theorem _root_.LipschitzOnWith.ofReal (hf : LipschitzOnWith Kf f s) :
+    LipschitzOnWith Kf (fun x ↦ (f x : K)) s := by
+  simpa using! lipschitzWith_one_ofReal.comp_lipschitzOnWith hf
+
+end ofReal
+
+section normSq
+
 @[continuity]
 theorem continuous_normSq : Continuous (normSq : K → ℝ) :=
   (continuous_re.mul continuous_re).add (continuous_im.mul continuous_im)
 
-theorem lipschitzWith_ofReal : LipschitzWith 1 (ofReal : ℝ → K) :=
-  ofRealLI.lipschitz
+open Filter in
+theorem _root_.Filter.Tendsto.normSq (hf : Tendsto f l (𝓝 a)) :
+    Tendsto (fun x ↦ normSq (f x)) l (𝓝 (normSq a)) :=
+  (continuous_normSq.tendsto _).comp hf
 
-lemma lipschitzWith_re : LipschitzWith 1 (re (K := K)) := by
-  intro x y
-  simp only [ENNReal.coe_one, one_mul, edist_eq_enorm_sub]
-  calc ‖re x - re y‖ₑ
-  _ = ‖re (x - y)‖ₑ := by rw [map_sub re x y]
-  _ ≤ ‖x - y‖ₑ := by rw [enorm_le_iff_norm_le]; exact norm_re_le_norm (x - y)
+variable [TopologicalSpace X]
 
-lemma lipschitzWith_im : LipschitzWith 1 (im (K := K)) := by
-  intro x y
-  simp only [ENNReal.coe_one, one_mul, edist_eq_enorm_sub]
-  calc ‖im x - im y‖ₑ
-  _ = ‖im (x - y)‖ₑ := by rw [map_sub im x y]
-  _ ≤ ‖x - y‖ₑ := by rw [enorm_le_iff_norm_le]; exact norm_im_le_norm (x - y)
+@[to_fun (attr := continuity, fun_prop)]
+theorem _root_.Continuous.normSq (hf : Continuous f) :
+    Continuous (normSq ∘ f) := continuous_normSq.comp hf
+
+@[to_fun (attr := fun_prop)]
+theorem _root_.ContinuousWithinAt.normSq (hf : ContinuousWithinAt f s x) :
+    ContinuousWithinAt (normSq ∘ f) s x := Filter.Tendsto.normSq hf
+
+@[to_fun (attr := fun_prop)]
+theorem _root_.ContinuousAt.normSq (hf : ContinuousAt f x) :
+    ContinuousAt (normSq ∘ f) x := Filter.Tendsto.normSq hf
+
+@[to_fun (attr := fun_prop)]
+theorem _root_.ContinuousOn.normSq (hf : ContinuousOn f s) :
+    ContinuousOn (normSq ∘ f) s := fun x hx ↦ (hf x hx).normSq
+
+end normSq
 
 /-- The canonical map between `RCLike` types. It maps `x : 𝕜` to `re x + im x * I`. -/
 @[simps] def map (𝕜 𝕜' : Type*) [RCLike 𝕜] [RCLike 𝕜'] : 𝕜 →L[ℝ] 𝕜' where
@@ -1269,8 +1458,8 @@ lemma norm_le_im_iff_eq_I_mul_norm {z : K} :
   · simp [h, im_eq_zero]
   · have : (I : K) ≠ 0 := fun _ ↦ by simp_all
     rw [← mul_right_inj' (neg_ne_zero.mpr this)]
-    convert! norm_le_re_iff_eq_norm (z := -I * z) using 2
-    all_goals simp [neg_mul, ← mul_assoc, I_mul_I_of_nonzero this, norm_I_of_ne_zero this]
+    convert norm_le_re_iff_eq_norm (z := -I * z) using 2
+    all_goals simp [neg_mul, ← mul_assoc, I_mul_I_of_ne_zero this, norm_I_of_ne_zero this]
 
 lemma im_le_neg_norm_iff_eq_neg_I_mul_norm {z : K} :
     im z ≤ -‖z‖ ↔ z = -(I * ‖z‖) := by
@@ -1293,7 +1482,7 @@ section
 
 /-- A mixin over a normed field, saying that the norm field structure is the same as `ℝ` or `ℂ`.
 To endow such a field with a compatible `RCLike` structure in a proof, use
-`letI := IsRCLikeNormedField.rclike 𝕜`. -/
+`let := IsRCLikeNormedField.rclike 𝕜`. -/
 class IsRCLikeNormedField (𝕜 : Type*) [hk : NormedField 𝕜] : Prop where
   out : ∃ h : RCLike 𝕜, hk = h.toNormedField
 
@@ -1302,7 +1491,7 @@ instance (priority := 100) (𝕜 : Type*) [h : RCLike 𝕜] : IsRCLikeNormedFiel
 /-- A copy of an `RCLike` field in which the `NormedField` field is adjusted to be become defeq
 to a propeq one. -/
 @[instance_reducible]
-noncomputable def RCLike.copy_of_normedField {𝕜 : Type*} (h : RCLike 𝕜) (hk : NormedField 𝕜)
+noncomputable def RCLike.copyOfNormedField {𝕜 : Type*} (h : RCLike 𝕜) (hk : NormedField 𝕜)
     (h'' : hk = h.toNormedField) : RCLike 𝕜 where
   __ := hk
   toPartialOrder := h.toPartialOrder
@@ -1343,13 +1532,16 @@ noncomputable def RCLike.copy_of_normedField {𝕜 : Type*} (h : RCLike 𝕜) (h
   mul_im_I_ax := by subst h''; exact h.mul_im_I_ax
   le_iff_re_im := by subst h''; exact h.le_iff_re_im
 
+@[deprecated (since := "2026-12-21")]
+alias RCLike.copy_of_normedField := RCLike.copyOfNormedField
+
 /-- Given a normed field `𝕜` satisfying `IsRCLikeNormedField 𝕜`, build an associated `RCLike 𝕜`
 structure on `𝕜` which is definitionally compatible with the given normed field structure. -/
 @[instance_reducible]
 noncomputable def IsRCLikeNormedField.rclike (𝕜 : Type*)
     [hk : NormedField 𝕜] [h : IsRCLikeNormedField 𝕜] : RCLike 𝕜 := by
   choose p hp using h.out
-  exact p.copy_of_normedField hk hp
+  exact p.copyOfNormedField hk hp
 
 end
 
@@ -1378,7 +1570,6 @@ theorem symm_smul_apply (e : V ≃ₗᵢ[𝕜] W) (α : unitary 𝕜) (x : W) :
 @[simp] theorem toContinuousLinearEquiv_smul (e : G ≃ₗᵢ[𝕜] W) (α : unitary 𝕜) :
     (α • e).toContinuousLinearEquiv = Unitary.toUnits α • e.toContinuousLinearEquiv := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem smul_trans (α : unitary 𝕜) (e : V ≃ₗᵢ[𝕜] G) (f : G ≃ₗᵢ[𝕜] W) :
     (α • e).trans f = α • (e.trans f) := by ext; simp
 
@@ -1386,3 +1577,11 @@ theorem trans_smul (α : unitary 𝕜) (e : V ≃ₗᵢ[𝕜] G) (f : G ≃ₗ�
     e.trans (α • f) = α • (e.trans f) := by ext; simp
 
 end LinearIsometryEquiv
+
+namespace Function
+
+@[fun_prop]
+lemma isRadial_normSq {𝕜 : Type*} [RCLike 𝕜] : IsRadial (RCLike.normSq (K := 𝕜)) := by
+  simp [isRadial_def, RCLike.normSq_eq_def]
+
+end Function

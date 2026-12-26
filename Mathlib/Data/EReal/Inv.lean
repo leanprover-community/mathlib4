@@ -5,10 +5,11 @@ Authors: Kevin Buzzard
 -/
 module
 
-public import Mathlib.Data.ENNReal.Inv
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Data.EReal.Operations
-public import Mathlib.Data.Sign.Basic
 public import Mathlib.Data.Nat.Cast.Order.Field
+
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # Absolute value, sign, inversion and division on extended real numbers
@@ -27,7 +28,7 @@ noncomputable section
 
 namespace EReal
 
-/-! ### Absolute value -/
+/-! ## Absolute value -/
 
 -- TODO: use `Real.nnabs` for the case `(x : ℝ)`
 /-- The absolute value from `EReal` to `ℝ≥0∞`, mapping `⊥` and `⊤` to `⊤` and
@@ -79,7 +80,7 @@ theorem abs_mul (x y : EReal) : (x * y).abs = x.abs * y.abs := by
     exact h.ne'
   | neg_left h => rwa [neg_mul, EReal.abs_neg, EReal.abs_neg]
 
-/-! ### Sign -/
+/-! ## Sign -/
 
 open SignType (sign)
 
@@ -87,10 +88,9 @@ theorem sign_top : sign (⊤ : EReal) = 1 := rfl
 
 theorem sign_bot : sign (⊥ : EReal) = -1 := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem sign_coe (x : ℝ) : sign (x : EReal) = sign x := by
-  simp only [sign, OrderHom.coe_mk, EReal.coe_pos, EReal.coe_neg']
+  simp [sign_apply]
 
 @[simp, norm_cast]
 theorem coe_coe_sign (x : SignType) : ((x : ℝ) : EReal) = x := by cases x <;> rfl
@@ -129,9 +129,9 @@ theorem sign_eq_and_abs_eq_iff_eq {x y : EReal} :
 
 theorem le_iff_sign {x y : EReal} :
     x ≤ y ↔ sign x < sign y ∨
-      sign x = SignType.neg ∧ sign y = SignType.neg ∧ y.abs ≤ x.abs ∨
-        sign x = SignType.zero ∧ sign y = SignType.zero ∨
-          sign x = SignType.pos ∧ sign y = SignType.pos ∧ x.abs ≤ y.abs := by
+      sign x = -1 ∧ sign y = -1 ∧ y.abs ≤ x.abs ∨
+        sign x = 0 ∧ sign y = 0 ∨
+          sign x = 1 ∧ sign y = 1 ∧ x.abs ≤ y.abs := by
   constructor
   · intro h
     refine (sign.monotone h).lt_or_eq.imp_right (fun hs => ?_)
@@ -186,7 +186,7 @@ lemma exists_nat_ge_mul {a : EReal} (ha : a ≠ ⊤) (n : ℕ) :
     use m
     rwa [← coe_coe_eq_natCast n, ← coe_coe_eq_natCast m, ← EReal.coe_mul, EReal.coe_le_coe_iff]
 
-/-! ### Min and Max -/
+/-! ## Min and Max -/
 
 lemma min_neg_neg (x y : EReal) : min (-x) (-y) = -max x y := by
   rcases le_total x y with (h | h) <;> simp_all
@@ -194,7 +194,7 @@ lemma min_neg_neg (x y : EReal) : min (-x) (-y) = -max x y := by
 lemma max_neg_neg (x y : EReal) : max (-x) (-y) = -min x y := by
   rcases le_total x y with (h | h) <;> simp_all
 
-/-! ### Inverse -/
+/-! ## Inverse -/
 
 /-- Multiplicative inverse of an `EReal`. We choose `0⁻¹ = 0` to guarantee several good properties,
 for instance `(a * b)⁻¹ = a⁻¹ * b⁻¹`. -/
@@ -243,7 +243,7 @@ lemma mul_inv (a b : EReal) : (a * b)⁻¹ = a⁻¹ * b⁻¹ := by
   | coe_coe x y => rw [← coe_mul, ← coe_inv, _root_.mul_inv, coe_mul, coe_inv, coe_inv]
   | neg_bot x x_neg => rw [mul_bot_of_neg (EReal.coe_neg'.2 x_neg), inv_top, inv_bot, mul_zero]
 
-/-! #### Inversion and Absolute Value -/
+/-! ### Inversion and Absolute Value -/
 
 lemma sign_mul_inv_abs (a : EReal) : (sign a) * (a.abs : EReal)⁻¹ = a⁻¹ := by
   induction a with
@@ -274,7 +274,7 @@ lemma sign_mul_inv_abs' (a : EReal) : (sign a) * ((a.abs⁻¹ : ℝ≥0∞) : ER
       congr
       exact abs_of_pos a_pos
 
-/-! #### Inversion and Positivity -/
+/-! ### Inversion and Positivity -/
 
 lemma bot_lt_inv (x : EReal) : ⊥ < x⁻¹ := by
   cases x with
@@ -318,7 +318,7 @@ lemma inv_strictAntiOn : StrictAntiOn (fun (x : EReal) => x⁻¹) (Ioi 0) := by
     exact _root_.inv_strictAntiOn (EReal.coe_pos.1 a_0) (EReal.coe_pos.1 b_0)
       (EReal.coe_lt_coe_iff.1 a_b)
 
-/-! ### Division -/
+/-! ## Division -/
 
 protected lemma div_eq_inv_mul (a b : EReal) : a / b = b⁻¹ * a := EReal.mul_comm a b⁻¹
 
@@ -344,6 +344,14 @@ lemma div_zero {a : EReal} : a / 0 = 0 := by
 @[simp]
 lemma zero_div {a : EReal} : 0 / a = 0 := zero_mul a⁻¹
 
+lemma div_eq_top_iff {a b : EReal} :
+    a / b = ⊤ ↔ (a = ⊥ ∧ b < 0 ∧ b ≠ ⊥) ∨ (a = ⊤ ∧ 0 < b ∧ b ≠ ⊤) := by
+  have hpos : 0 < b⁻¹ ↔ 0 < b ∧ b ≠ ⊤ := by
+    grind [inv_nonpos_of_nonpos, inv_top, inv_pos_of_pos_ne_top]
+  have hneg : b⁻¹ < 0 ↔ b < 0 ∧ b ≠ ⊥ := by
+    grind [inv_nonneg_of_nonneg, inv_bot, inv_neg_of_neg_ne_bot]
+  simp [div_eq_mul_inv, mul_eq_top, hpos, hneg, (bot_lt_inv b).ne', (inv_lt_top b).ne]
+
 lemma top_div_of_pos_ne_top {a : EReal} (h : 0 < a) (h' : a ≠ ⊤) : ⊤ / a = ⊤ :=
   top_mul_of_pos (inv_pos_of_pos_ne_top h h')
 
@@ -356,7 +364,7 @@ lemma bot_div_of_pos_ne_top {a : EReal} (h : 0 < a) (h' : a ≠ ⊤) : ⊥ / a =
 lemma bot_div_of_neg_ne_bot {a : EReal} (h : a < 0) (h' : a ≠ ⊥) : ⊥ / a = ⊤ :=
   bot_mul_of_neg (inv_neg_of_neg_ne_bot h h')
 
-/-! #### Division and Multiplication -/
+/-! ### Division and Multiplication -/
 
 lemma div_self {a : EReal} (h₁ : a ≠ ⊥) (h₂ : a ≠ ⊤) (h₃ : a ≠ 0) : a / a = 1 := by
   rw [← coe_toReal h₂ h₁] at h₃ ⊢
@@ -384,6 +392,10 @@ variable {a b c : EReal}
 lemma div_mul_cancel (h₁ : b ≠ ⊥) (h₂ : b ≠ ⊤) (h₃ : b ≠ 0) : a / b * b = a := by
   rw [mul_comm (a / b) b, ← mul_div_left_comm a b b, div_self h₁ h₂ h₃, mul_one]
 
+lemma div_mul_div_cancel (hbot : b ≠ ⊥) (htop : b ≠ ⊤) (hzero : b ≠ 0) :
+    a / b * (b / c) = a / c := by
+  rw [← mul_div_assoc, EReal.div_mul_cancel hbot htop hzero]
+
 lemma mul_div_cancel (h₁ : b ≠ ⊥) (h₂ : b ≠ ⊤) (h₃ : b ≠ 0) : b * (a / b) = a := by
   rw [mul_comm, div_mul_cancel h₁ h₂ h₃]
 
@@ -395,7 +407,7 @@ lemma div_eq_iff (hbot : b ≠ ⊥) (htop : b ≠ ⊤) (hzero : b ≠ 0) : c / b
   · rw [← @mul_div_cancel c b hbot htop hzero, h, mul_comm a b]
   · rw [h, mul_comm a b, ← mul_div b a b, @mul_div_cancel a b hbot htop hzero]
 
-/-! #### Division and Order -/
+/-! ### Division and Order -/
 
 lemma monotone_div_right_of_nonneg (h : 0 ≤ b) : Monotone fun a ↦ a / b :=
   fun _ _ h' ↦ mul_le_mul_of_nonneg_right h' (inv_nonneg_of_nonneg h)
@@ -505,7 +517,7 @@ private lemma exists_mul_left_lt (h₁ : a ≠ 0 ∨ b ≠ ⊤) (h₂ : a ≠ �
   · rcases lt_trichotomy a 0 with a0 | rfl | a0
     · obtain ⟨a', aa', a0'⟩ := exists_between a0
       rw [mul_top_of_neg a0] at hc
-      refine ⟨a', mem_Ioo.2 ⟨aa', lt_top_of_lt a0'⟩, mul_top_of_neg a0' ▸ hc⟩
+      exact ⟨a', mem_Ioo.2 ⟨aa', lt_top_of_lt a0'⟩, mul_top_of_neg a0' ▸ hc⟩
     · rw [ne_self_iff_false, ne_self_iff_false, false_or] at h₁; exact h₁.rec
     · rw [mul_top_of_pos a0] at hc; exact (not_top_lt hc).rec
   · obtain ⟨a', aa', hc'⟩ := exists_between ((lt_div_iff b0 b_top.ne).2 hc)
@@ -534,7 +546,7 @@ lemma mul_le_of_forall_lt_of_nonneg (ha : 0 ≤ a) (hc : 0 ≤ c)
   obtain ⟨b', bb', dab⟩ := exists_lt_mul_right_of_nonneg aa'.1.le d0 dab
   exact dab.le.trans (h a' aa' b' bb')
 
-/-! #### Division Distributivity -/
+/-! ### Division Distributivity -/
 
 lemma div_right_distrib_of_nonneg (h : 0 ≤ a) (h' : 0 ≤ b) :
     (a + b) / c = a / c + b / c :=
@@ -548,7 +560,7 @@ end EReal
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Qq
 
 /-- Extension for the `positivity` tactic: inverse of an `EReal`. -/
 @[positivity (_⁻¹ : EReal)]

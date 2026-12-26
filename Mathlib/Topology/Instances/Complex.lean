@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.FieldTheory.IntermediateField.Basic
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.Topology.Algebra.Field
-public import Mathlib.Topology.Algebra.UniformRing
+
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Topology.Algebra.UniformRing
 
 /-!
 # Some results about the topology of ℂ
@@ -18,12 +18,11 @@ public import Mathlib.Topology.Algebra.UniformRing
 
 public section
 
-
 section ComplexSubfield
 
 open Complex Set
 
-open ComplexConjugate
+open scoped ComplexConjugate
 
 /-- The only closed subfields of `ℂ` are `ℝ` and `ℂ`. -/
 theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set ℂ)) :
@@ -39,15 +38,14 @@ theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set
     refine subset_trans this ?_
     rw [← IsClosed.closure_eq hc]
     apply closure_mono
-    rintro _ ⟨_, rfl⟩
-    simp only [Function.comp_apply, ofReal_ratCast, SetLike.mem_coe, SubfieldClass.ratCast_mem]
+    rintro - ⟨-, rfl⟩
+    simp
   nth_rw 1 [range_comp]
   refine subset_trans ?_ (image_closure_subset_closure_image continuous_ofReal)
   rw [DenseRange.closure_range Rat.isDenseEmbedding_coe_real.dense]
   simp only [image_univ]
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Let `K` a subfield of `ℂ` and let `ψ : K →+* ℂ` a ring homomorphism. Assume that `ψ` is uniform
 continuous, then `ψ` is either the inclusion map or the composition of the inclusion map with the
 complex conjugation. -/
@@ -76,9 +74,9 @@ theorem Complex.uniformContinuous_ringHom_eq_id_or_conj (K : Subfield ℂ) {ψ :
         simpa only [RingHom.coe_comp] using! hψ.comp ((continuous_algebraMap ℝ ℂ).subtype_mk _)
       ext1 x
       rsuffices ⟨r, hr⟩ : ∃ r : ℝ, ofRealHom.rangeRestrictField r = j (ι x)
-      · have := RingHom.congr_fun (ringHom_eq_ofReal_of_continuous hψ₁) r
-        rw [RingHom.comp_apply, RingHom.comp_apply, hr, RingEquiv.toRingHom_eq_coe] at this
-        convert! this using 1
+      · have := congr($(ringHom_eq_ofReal_of_continuous hψ₁) r)
+        rw [RingHom.comp_apply, RingHom.comp_apply, hr] at this
+        convert this using 1
         · exact (IsDenseInducing.extend_eq di hc.continuous _).symm
         · rw [← ofRealHom.coe_rangeRestrictField, hr]
           rfl
@@ -96,16 +94,16 @@ theorem Complex.uniformContinuous_ringHom_eq_id_or_conj (K : Subfield ℂ) {ψ :
       rcases ringHom_eq_id_or_conj_of_continuous hψ₁ with h | h
       · left
         ext1 z
-        convert! RingHom.congr_fun h z using 1
+        convert! congr($h z) using 1
         exact (IsDenseInducing.extend_eq di hc.continuous z).symm
       · right
         ext1 z
-        convert! RingHom.congr_fun h z using 1
+        convert! congr($h z) using 1
         exact (IsDenseInducing.extend_eq di hc.continuous z).symm
   · let j : { x // x ∈ closure (id '' K) } → (K.topologicalClosure : Set ℂ) :=
       fun x =>
       ⟨x, by
-        convert! x.prop
+        convert x.prop
         simp only [id, Set.image_id']
         rfl ⟩
     convert!
@@ -114,7 +112,7 @@ theorem Complex.uniformContinuous_ringHom_eq_id_or_conj (K : Subfield ℂ) {ψ :
     rintro ⟨y, hy⟩
     use
       ⟨y, by
-        convert! hy
+        convert hy
         simp only [id, Set.image_id']
         rfl ⟩
 

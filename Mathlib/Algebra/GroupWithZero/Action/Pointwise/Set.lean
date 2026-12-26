@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Basic
-public import Mathlib.Algebra.GroupWithZero.Action.Units
-public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+
+import Mathlib.Algebra.GroupWithZero.Action.Units
+import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
 
 /-!
 # Pointwise operations of sets in a group with zero
@@ -25,7 +26,6 @@ pointwise subtraction
 
 assert_not_exists IsOrderedMonoid Ring
 
-open Function
 open scoped Pointwise
 
 variable {α β : Type*}
@@ -76,7 +76,7 @@ lemma Nonempty.zero_smul (ht : t.Nonempty) : (0 : Set α) • t = 0 :=
 
 /-- A nonempty set is scaled by zero to the singleton set containing 0. -/
 @[simp] lemma zero_smul_set {s : Set β} (h : s.Nonempty) : (0 : α) • s = (0 : Set β) := by
-  simp only [← image_smul, zero_smul, h.image_const, singleton_zero]
+  simp [← image_smul, h.image_const, singleton_zero]
 
 lemma zero_smul_set_subset (s : Set β) : (0 : α) • s ⊆ 0 :=
   image_subset_iff.2 fun x _ ↦ zero_smul α x

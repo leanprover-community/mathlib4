@@ -12,8 +12,8 @@ public import Mathlib.Algebra.Ring.GeomSum
 /-!
 # Partial sums of geometric series in an ordered ring
 
-This file upper- and lower-bounds the values of the geometric series $\sum_{i=0}^{n-1} x^i$ and
-$\sum_{i=0}^{n-1} x^i y^{n-1-i}$ and variants thereof. We also provide some bounds on the
+This file upper- and lower-bounds the values of the geometric series $`\sum_{i=0}^{n-1} x^i` and
+$`\sum_{i=0}^{n-1} x^i y^{n-1-i}` and variants thereof. We also provide some bounds on the
 "geometric" sum of `a/b^i` where `a b : ℕ`.
 -/
 
@@ -21,7 +21,7 @@ public section
 
 assert_not_exists Field
 
-open Finset MulOpposite
+open Finset
 
 variable {R : Type*}
 
@@ -70,7 +70,7 @@ lemma geom_sum_pos_and_lt_one (hx : x < 0) (hx' : 0 < x + 1) (hn : 1 < n) :
   intro n _ ihn
   rw [geom_sum_succ, add_lt_iff_neg_right, ← neg_lt_iff_pos_add', neg_mul_eq_neg_mul]
   exact
-    ⟨mul_lt_one_of_nonneg_of_lt_one_left (neg_nonneg.2 hx.le) (neg_lt_iff_pos_add'.2 hx') ihn.2.le,
+    ⟨by grw [ihn.2, mul_one, neg_le_iff_add_nonneg', hx']; exact neg_pos.2 hx,
       mul_neg_of_neg_of_pos hx ihn.1⟩
 
 lemma geom_sum_alternating_of_lt_neg_one (hx : x + 1 < 0) (hn : 1 < n) :
@@ -95,7 +95,7 @@ section LinearOrder
 variable [LinearOrder R] [IsStrictOrderedRing R] {n : ℕ} {x : R}
 
 lemma geom_sum_pos' (hx : 0 < x + 1) (hn : n ≠ 0) : 0 < ∑ i ∈ range n, x ^ i := by
-  obtain _ | _ | n := n
+  obtain - | - | n := n
   · cases hn rfl
   · simp only [zero_add, range_one, sum_singleton, pow_zero, zero_lt_one]
   obtain hx' | hx' := lt_or_ge x 0
@@ -103,7 +103,7 @@ lemma geom_sum_pos' (hx : 0 < x + 1) (hn : n ≠ 0) : 0 < ∑ i ∈ range n, x ^
   · exact geom_sum_pos hx' (by simp)
 
 lemma Odd.geom_sum_pos (h : Odd n) : 0 < ∑ i ∈ range n, x ^ i := by
-  rcases n with (_ | _ | k)
+  rcases n with (- | - | k)
   · exact (Nat.not_odd_zero h).elim
   · simp only [zero_add, range_one, sum_singleton, pow_zero, zero_lt_one]
   rw [← Nat.not_even_iff_odd] at h
@@ -124,7 +124,7 @@ lemma geom_sum_pos_iff (hn : n ≠ 0) : 0 < ∑ i ∈ range n, x ^ i ↔ Odd n �
     · exact geom_sum_pos' hx' hn
 
 lemma geom_sum_ne_zero (hx : x ≠ -1) (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i ≠ 0 := by
-  obtain _ | _ | n := n
+  obtain - | - | n := n
   · cases hn rfl
   · simp only [zero_add, range_one, sum_singleton, pow_zero, ne_eq, one_ne_zero, not_false_eq_true]
   rw [Ne, eq_neg_iff_add_eq_zero, ← Ne] at hx
@@ -136,13 +136,9 @@ lemma geom_sum_ne_zero (hx : x ≠ -1) (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i
   · exact (geom_sum_pos' h n.succ.succ_ne_zero).ne'
 
 lemma geom_sum_eq_zero_iff_neg_one (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i = 0 ↔ x = -1 ∧ Even n := by
-  refine ⟨fun h => ?_, @fun ⟨h, hn⟩ => by simp only [h, hn, neg_one_geom_sum, ite_true]⟩
-  contrapose! h
-  have hx := eq_or_ne x (-1)
-  rcases hx with hx | hx
-  · rw [hx, neg_one_geom_sum]
-    simp only [h hx, ite_false, ne_eq, one_ne_zero, not_false_eq_true]
-  · exact geom_sum_ne_zero hx hn
+  rcases eq_or_ne x (-1) with rfl | hx
+  · simp
+  · simp [geom_sum_ne_zero, hx, hn]
 
 lemma geom_sum_neg_iff (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i < 0 ↔ Even n ∧ x + 1 < 0 := by
   rw [← not_iff_not, not_lt, le_iff_lt_or_eq, eq_comm,
@@ -153,7 +149,7 @@ lemma geom_sum_neg_iff (hn : n ≠ 0) : ∑ i ∈ range n, x ^ i < 0 ↔ Even n 
 end LinearOrder
 end Ring
 
-/-! ### Geometric sum with `ℕ`-division -/
+/-! ## Geometric sum with `ℕ`-division -/
 
 lemma Nat.pred_mul_geom_sum_le (a b n : ℕ) :
     ((b - 1) * ∑ i ∈ range n.succ, a / b ^ i) ≤ a * b - a / b ^ n :=

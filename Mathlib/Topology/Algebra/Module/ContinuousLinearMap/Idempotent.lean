@@ -5,6 +5,7 @@ Authors: Monica Omar
 -/
 module
 
+public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-!
@@ -29,7 +30,7 @@ we show that idempotent elements of `M →L[R] M` are precisely the projections 
 topological complement submodules.
 -/
 
-@[expose] public section
+public section
 
 namespace ContinuousLinearMap
 
@@ -37,7 +38,7 @@ namespace ContinuousLinearMap
 theorem isIdempotentElem_toLinearMap_iff {R M : Type*} [Semiring R] [TopologicalSpace M]
     [AddCommMonoid M] [Module R M] {f : M →L[R] M} :
     IsIdempotentElem f.toLinearMap ↔ IsIdempotentElem f := by
-  simp only [IsIdempotentElem, Module.End.mul_eq_comp, ← toLinearMap_comp, mul_def, coe_inj]
+  simp [IsIdempotentElem, Module.End.mul_eq_comp, ← toLinearMap_comp, mul_def]
 
 alias ⟨_, IsIdempotentElem.toLinearMap⟩ := isIdempotentElem_toLinearMap_iff
 

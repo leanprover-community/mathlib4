@@ -5,14 +5,14 @@ Authors: Adam Topaz
 -/
 module
 
+public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.RingTheory.Bezout
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.Valuation.Integers
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Valuation Rings
@@ -27,6 +27,7 @@ there is a natural valuation `Valuation A K` on `K` with values in `value_group 
 the image of `A` under `algebraMap A K` agrees with `(Valuation A K).integer`.
 
 We also provide the equivalence of the following notions for a domain `R` in `ValuationRing.TFAE`.
+
 1. `R` is a valuation ring.
 2. For each `x : FractionRing K`, either `x` or `x⁻¹` is in `R`.
 3. "divides" is a total relation on the elements of `R`.
@@ -36,13 +37,12 @@ We also provide the equivalence of the following notions for a domain `R` in `Va
 We also show that, given a valuation `v` on a field `K`, the ring of valuation integers is a
 valuation ring and `K` is the fraction field of this ring.
 
-## Implementation details
+## Implementation notes
 
 The Mathlib definition of a valuation ring requires `IsDomain A` even though the condition
 does not mention zero divisors. Thus, there is a technical `PreValuationRing A` that
 is defined in further generality that can be used in places where the ring cannot be a domain.
 The `ValuationRing` class is kept to be in sync with the literature.
-
 -/
 
 @[expose] public section
@@ -123,7 +123,7 @@ instance : Nontrivial (ValueGroup A K) where
     obtain ⟨d, hd⟩ := Quotient.exact' c
     apply_fun fun t => d⁻¹ • t at hd
     dsimp at hd
-    simp only [inv_smul_smul, smul_zero, one_ne_zero] at hd⟩
+    simp at hd⟩
 
 variable [IsDomain A] [ValuationRing A] [IsFractionRing A K]
 
@@ -145,13 +145,12 @@ protected theorem le_total (a b : ValueGroup A K) : a ≤ b ∨ b ≤ a := by
     field_simp
     simp only [← map_mul]; congr 1; linear_combination h
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance linearOrder : LinearOrder (ValueGroup A K) where
   le_refl := by rintro ⟨⟩; use 1; rw [one_smul]
   le_trans := by rintro ⟨a⟩ ⟨b⟩ ⟨c⟩ ⟨e, rfl⟩ ⟨f, rfl⟩; use e * f; rw [mul_smul]
   le_antisymm := by
     rintro ⟨a⟩ ⟨b⟩ ⟨e, rfl⟩ ⟨f, hf⟩
-    by_cases hb : b = 0; · simp [hb]
+    by_cases hb : b = 0; · rw [hb, smul_zero]
     have : IsUnit e := by
       apply isUnit_of_dvd_one
       use f
@@ -258,6 +257,14 @@ theorem coe_equivInteger_apply (a : A) : (equivInteger A K a : K) = algebraMap A
 theorem range_algebraMap_eq : (valuation A K).integer = (algebraMap A K).range := by
   ext; exact mem_integer_iff _ _ _
 
+theorem isIntegers : (valuation A K).IsIntegers A where
+  hom_inj := IsFractionRing.injective A K
+  map_le_one a := (mem_integer_iff _ _ _).mpr ⟨a, rfl⟩
+  exists_of_le_one _ h := (mem_integer_iff _ _ _).mp h
+
+@[deprecated (since := "2026-12-17")]
+alias integers := isIntegers
+
 end
 
 section
@@ -316,8 +323,6 @@ theorem _root_.PreValuationRing.iff_ideal_total [CommRing R] :
   have := H.total (Ideal.span {a}) (Ideal.span {b})
   simp_rw [Ideal.span_singleton_le_span_singleton] at this
   exact this.symm
-
-variable (K)
 
 theorem dvd_total [Semigroup R] [h : PreValuationRing R] (x y : R) : x ∣ y ∨ y ∣ x :=
   (PreValuationRing.iff_dvd_total.mp h).total x y
@@ -397,14 +402,14 @@ instance (priority := 100) [IsLocalRing R] [IsBezout R] : ValuationRing R := by
   rcases eq_or_ne g 0 with h | h
   · simp [h]
   have : x * a + y * b = 1 := by
-    apply mul_left_injective₀ h; convert! e' using 1 <;> ring
+    apply mul_left_injective₀ h; convert e' using 1 <;> ring
   rcases IsLocalRing.isUnit_or_isUnit_of_add_one this with h' | h' <;> [left; right]
   all_goals exact mul_dvd_mul_right (isUnit_iff_forall_dvd.mp (isUnit_of_mul_isUnit_right h') _) _
 
 theorem iff_local_bezout_domain : ValuationRing R ↔ IsLocalRing R ∧ IsBezout R :=
   ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
 
-protected theorem TFAE (R : Type u) [CommRing R] [IsDomain R] :
+theorem tfae (R : Type u) [CommRing R] [IsDomain R] :
     List.TFAE
       [ValuationRing R,
         ∀ x : FractionRing R, IsLocalization.IsInteger R x ∨ IsLocalization.IsInteger R x⁻¹,
@@ -415,6 +420,8 @@ protected theorem TFAE (R : Type u) [CommRing R] [IsDomain R] :
   tfae_have 1 ↔ 5 := iff_local_bezout_domain
   tfae_finish
 
+@[deprecated (since := "2026-10-27")] protected alias TFAE := tfae
+
 end
 
 theorem _root_.Function.Surjective.preValuationRing {R S : Type*} [Mul R] [PreValuationRing R]
@@ -423,7 +430,7 @@ theorem _root_.Function.Surjective.preValuationRing {R S : Type*} [Mul R] [PreVa
   ⟨fun a b => by
     obtain ⟨⟨a, rfl⟩, ⟨b, rfl⟩⟩ := hf a, hf b
     obtain ⟨c, rfl | rfl⟩ := PreValuationRing.cond a b
-    exacts [⟨f c, Or.inl <| (map_mul _ _ _).symm⟩, ⟨f c, Or.inr <| (map_mul _ _ _).symm⟩]⟩
+    exacts [⟨f c, Or.inl (map_mul _ _ _).symm⟩, ⟨f c, Or.inr (map_mul _ _ _).symm⟩]⟩
 
 theorem _root_.Function.Surjective.valuationRing {R S : Type*} [NonAssocSemiring R]
     [PreValuationRing R] [CommRing S] [IsDomain S] (f : R →+* S) (hf : Function.Surjective f) :
@@ -440,7 +447,6 @@ lemma _root_.isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_inje
     (h : ∀ (x : K), ∃ a : 𝒪, x = algebraMap 𝒪 K a ∨ x⁻¹ = algebraMap 𝒪 K a)
     (hinj : Function.Injective (algebraMap 𝒪 K)) :
     IsFractionRing 𝒪 K := by
-  have : IsDomain 𝒪 := hinj.isDomain
   have := (faithfulSMul_iff_algebraMap_injective ..).2 hinj
   have := IsDomain.of_faithfulSMul 𝒪 K
   refine ⟨by simp, ?_, fun hab ↦ ⟨1, by simpa using hab⟩⟩
@@ -454,17 +460,22 @@ lemma _root_.isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_inje
     | inl ha => exact ⟨⟨a, 1⟩, by simpa⟩
     | inr ha => exact ⟨⟨1, ⟨a, mem_nonZeroDivisors_of_ne_zero h0⟩⟩, by simpa using ha⟩
 
-lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Integers 𝒪) :
+lemma _root_.Valuation.IsIntegers.isFractionRing {v : Valuation K Γ} (hv : v.IsIntegers 𝒪) :
     IsFractionRing 𝒪 K :=
   isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_injective
     hv.eq_algebraMap_or_inv_eq_algebraMap hv.hom_inj
 
-instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
-  (Valuation.integer.integers v).isFractionRing
+@[deprecated Valuation.IsIntegers.isFractionRing +typeChanged (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Integers 𝒪) :
+    IsFractionRing 𝒪 K :=
+  Valuation.IsIntegers.isFractionRing hv
 
-/-- If `𝒪` satisfies `v.integers 𝒪` where `v` is a valuation on a field, then `𝒪`
+instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
+  (Valuation.integer.isIntegers v).isFractionRing
+
+/-- If `𝒪` satisfies `v.IsIntegers 𝒪` where `v` is a valuation on a field, then `𝒪`
 is a valuation ring. -/
-theorem of_integers (v : Valuation K Γ) (hh : v.Integers 𝒪) :
+theorem of_isIntegers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
     haveI := hh.hom_inj.isDomain
     ValuationRing 𝒪 := by
   have := hh.hom_inj.isDomain
@@ -472,13 +483,16 @@ theorem of_integers (v : Valuation K Γ) (hh : v.Integers 𝒪) :
   constructor
   intro a b
   rcases le_total (v (algebraMap 𝒪 K a)) (v (algebraMap 𝒪 K b)) with h | h
-  · obtain ⟨c, hc⟩ := Valuation.Integers.dvd_of_le hh h
+  · obtain ⟨c, hc⟩ := Valuation.IsIntegers.dvd_of_le hh h
     use c; exact Or.inr hc.symm
-  · obtain ⟨c, hc⟩ := Valuation.Integers.dvd_of_le hh h
+  · obtain ⟨c, hc⟩ := Valuation.IsIntegers.dvd_of_le hh h
     use c; exact Or.inl hc.symm
 
+@[deprecated (since := "2026-12-17")]
+alias of_integers := of_isIntegers
+
 instance instValuationRingInteger (v : Valuation K Γ) : ValuationRing v.integer :=
-  of_integers (v := v) (Valuation.integer.integers v)
+  of_isIntegers (v := v) (Valuation.integer.isIntegers v)
 
 theorem isFractionRing_iff [IsDomain 𝒪] [ValuationRing 𝒪] :
     IsFractionRing 𝒪 K ↔

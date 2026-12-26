@@ -3,9 +3,11 @@ Copyright (c) 2021 Mantas Bakšys. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mantas Bakšys
 -/
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
 
 /-!
 # IMO 2021 Q1
@@ -20,15 +22,19 @@ We show there exists a triplet `a, b, c ∈ [n , 2n]` with `a < b < c` and each 
 `(b + c)`, `(a + c)` being a perfect square. Specifically, we consider the linear system of
 equations
 
-    a + b = (2 * l - 1) ^ 2
-    a + c = (2 * l) ^ 2
-    b + c = (2 * l + 1) ^ 2
+```
+a + b = (2 * l - 1) ^ 2
+a + c = (2 * l) ^ 2
+b + c = (2 * l + 1) ^ 2
+```
 
 which can be solved to give
 
-    a = 2 * l ^ 2 - 4 * l
-    b = 2 * l ^ 2 + 1
-    c = 2 * l ^ 2 + 4 * l
+```
+a = 2 * l ^ 2 - 4 * l
+b = 2 * l ^ 2 + 1
+c = 2 * l ^ 2 + 4 * l
+```
 
 Therefore, it is enough to show that there exists a natural number `l` such that
 `n ≤ 2 * l ^ 2 - 4 * l` and `2 * l ^ 2 + 4 * l ≤ 2 * n` for `n ≥ 100`.
@@ -36,6 +42,8 @@ Therefore, it is enough to show that there exists a natural number `l` such that
 Then, by the Pigeonhole principle, at least two numbers in the triplet must lie in the same pile,
 which finishes the proof.
 -/
+
+public section
 
 open Finset
 

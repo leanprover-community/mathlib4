@@ -17,17 +17,16 @@ public import Mathlib.RingTheory.Unramified.Locus
 
 Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
-- `Algebra.FormallyUnramified.bijective_of_isAlgClosed_of_isLocalRing`:
+* `Algebra.FormallyUnramified.bijective_of_isAlgClosed_of_isLocalRing`:
     If `A` is `K`-unramified and `K` is alg-closed, then `K = A`.
-- `Algebra.FormallyUnramified.isReduced_of_field`:
+* `Algebra.FormallyUnramified.isReduced_of_field`:
     If `A` is `K`-unramified then `A` is reduced.
-- `Algebra.FormallyUnramified.iff_isSeparable`:
+* `Algebra.FormallyUnramified.iff_isSeparable`:
     `L` is unramified over `K` iff `L` is separable over `K`.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
-
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -46,7 +45,7 @@ theorem of_isSeparable [Algebra.IsSeparable K L] : FormallyUnramified K L := by
   intro B _ _ I hI f₁ f₂ e
   ext x
   have : f₁ x - f₂ x ∈ I := by
-    simpa [Ideal.Quotient.mk_eq_mk_iff_sub_mem] using AlgHom.congr_fun e x
+    simpa [Ideal.Quotient.mk_eq_mk_iff_sub_mem] using congr($e x)
   have := Polynomial.eval_add_of_sq_eq_zero ((minpoly K x).map (algebraMap K B)) (f₂ x)
     (f₁ x - f₂ x) (show (f₁ x - f₂ x) ^ 2 ∈ ⊥ from hI ▸ Ideal.pow_mem_pow this 2)
   simp only [add_sub_cancel, eval_map_algebraMap, aeval_algHom_apply, minpoly.aeval, map_zero,
@@ -64,9 +63,8 @@ theorem bijective_of_isAlgClosed_of_isLocalRing
   have := finite_of_free (R := K) (S := A)
   have : IsArtinianRing A := isArtinian_of_tower K inferInstance
   have hA : IsNilpotent (IsLocalRing.maximalIdeal A) := by
-    rw [← IsLocalRing.jacobson_eq_maximalIdeal ⊥]
-    · exact IsArtinianRing.isNilpotent_jacobson_bot
-    · exact bot_ne_top
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson A
   let e : K ≃ₐ[K] A ⧸ IsLocalRing.maximalIdeal A := {
     __ := Algebra.ofId K (A ⧸ IsLocalRing.maximalIdeal A)
     __ := Equiv.ofBijective _ IsAlgClosed.algebraMap_bijective_of_isIntegral }
@@ -86,7 +84,7 @@ theorem bijective_of_isAlgClosed_of_isLocalRing
     simp [Algebra.smul_def, e, ofId, mul_comm]
   have hf₁ : f 1 • (1 : A ⧸ IsLocalRing.maximalIdeal A) = 1 := by
     rw [← algebraMap_eq_smul_one]
-    exact LinearMap.congr_fun hf 1
+    congrm $hf 1
   have hf₂ : 1 - f 1 ∈ IsLocalRing.maximalIdeal A := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, ← Ideal.Quotient.algebraMap_eq,
      algebraMap_eq_smul_one, hf₁, sub_self]
@@ -141,12 +139,6 @@ theorem isReduced_of_field :
   intro M hM
   have hy := (hx.map f).map (algebraMap _ (Localization.AtPrime M))
   generalize algebraMap _ (Localization.AtPrime M) (f x) = y at *
-  have := EssFiniteType.of_isLocalization (Localization.AtPrime M) M.primeCompl
-  have := of_isLocalization (Rₘ := Localization.AtPrime M) M.primeCompl
-  have := EssFiniteType.comp (AlgebraicClosure K) (AlgebraicClosure K ⊗[K] A)
-    (Localization.AtPrime M)
-  have := comp (AlgebraicClosure K) (AlgebraicClosure K ⊗[K] A)
-    (Localization.AtPrime M)
   let := (isField_of_isAlgClosed_of_isLocalRing (AlgebraicClosure K)
     (A := Localization.AtPrime M)).toField
   exact hy.eq_zero
@@ -168,8 +160,8 @@ theorem range_eq_top_of_isPurelyInseparable
   rw [← top_le_iff]
   intro x _
   obtain ⟨n, hn⟩ := IsPurelyInseparable.pow_mem K (ringExpChar K) x
-  have : ExpChar (L ⊗[K] L) (ringExpChar K) := by
-    refine expChar_of_injective_ringHom (algebraMap K _).injective (ringExpChar K)
+  have : ExpChar (L ⊗[K] L) (ringExpChar K) :=
+    expChar_of_injective_ringHom (algebraMap K _).injective (ringExpChar K)
   have : (1 ⊗ₜ x - x ⊗ₜ 1 : L ⊗[K] L) ^ (ringExpChar K) ^ n = 0 := by
     rw [sub_pow_expChar_pow, TensorProduct.tmul_pow, one_pow, TensorProduct.tmul_pow, one_pow]
     obtain ⟨r, hr⟩ := hn
@@ -185,10 +177,10 @@ theorem range_eq_top_of_isPurelyInseparable
     let b : S := ⟨x, h.subset_extend _ (by simp)⟩
     have hb : Basis.extend h b = x := by simp [b]
     by_cases e : a = b
-    · obtain rfl : 1 = x := congr_arg Subtype.val e
+    · obtain rfl : 1 = x := congr($(e).val)
       exact ⟨1, map_one _⟩
     have := DFunLike.congr_fun
-      (DFunLike.congr_arg ((Basis.extend h).tensorProduct (Basis.extend h)).repr H) (a, b)
+      congr(((Basis.extend h).tensorProduct (Basis.extend h)).repr $H) (a, b)
     simp only [Basis.tensorProduct_repr_tmul_apply, ← ha, ← hb, Basis.repr_self, smul_eq_mul,
       Finsupp.single_apply, e, Ne.symm e, ↓reduceIte, mul_one, mul_zero, one_ne_zero] at this
   · rw [LinearIndependent.pair_iff] at h'
@@ -208,7 +200,6 @@ theorem isSeparable : Algebra.IsSeparable K L := by
   have := finite_of_free (R := K) (S := L)
   rw [← separableClosure.eq_top_iff]
   have := of_restrictScalars K (separableClosure K L) L
-  have := EssFiniteType.of_comp K (separableClosure K L) L
   ext
   change _ ↔ _ ∈ (⊤ : Subring _)
   rw [← range_eq_top_of_isPurelyInseparable (separableClosure K L) L]
@@ -225,7 +216,7 @@ variable {K A} in
 only divides `p` once. -/
 theorem Algebra.IsUnramifiedAt.not_minpoly_sq_dvd
     (Q : Ideal A) [Q.IsPrime] [Algebra.IsUnramifiedAt K Q] (x : A) (p : K[X])
-    (hp₁ : Ideal.span {p} = RingHom.ker (aeval x).toRingHom)
+    (hp₁ : Ideal.span {p} = (aeval x).ker)
     (hp₂ : Function.Surjective (aeval (R := K) x)) :
     ¬ minpoly K (algebraMap A Q.ResidueField x) ^ 2 ∣ p := by
   have : Algebra.FiniteType K A := .of_surjective _ hp₂
@@ -241,8 +232,8 @@ theorem Algebra.IsUnramifiedAt.not_minpoly_sq_dvd
     rw [← IsScalarTower.algebraMap_apply, ← aeval_algebraMap_apply, minpoly.aeval, map_zero]
   obtain ⟨⟨m, hm⟩, hm'⟩ := (IsLocalization.map_eq_zero_iff Q.primeCompl _ _).mp this
   obtain ⟨m, rfl⟩ := hp₂ m
-  simp_rw [← map_mul, ← AlgHom.coe_toRingHom, ← AlgHom.toRingHom_eq_coe, ← RingHom.mem_ker,
-    ← hp₁, Ideal.mem_span_singleton] at hm'
+  simp_rw [← map_mul, ← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ← hp₁,
+    Ideal.mem_span_singleton] at hm'
   rw [pow_two]
   rintro H
   have := (mul_dvd_mul_iff_right (minpoly.ne_zero (Algebra.IsIntegral.isIntegral _))).mp

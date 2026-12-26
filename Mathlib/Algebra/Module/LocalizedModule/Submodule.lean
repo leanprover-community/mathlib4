@@ -5,9 +5,9 @@ Authors: Andrew Yang
 -/
 module
 
+public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Localization.Module
-public import Mathlib.Algebra.Algebra.Operations
 
 /-!
 # Localization of Submodules
@@ -15,22 +15,21 @@ public import Mathlib.Algebra.Algebra.Operations
 Results about localizations of submodules and quotient modules are provided in this file.
 
 ## Main results
-- `Submodule.localized`:
+
+* `Submodule.localized`:
   The localization of an `R`-submodule of `M` at `p` viewed as an `Rₚ`-submodule of `Mₚ`.
   A direct consequence of this is that `Rₚ` is flat over `R`; see `IsLocalization.flat`.
-- `Submodule.toLocalized`:
+* `Submodule.toLocalized`:
   The localization map of a submodule `M' →ₗ[R] M'.localized p`.
-- `Submodule.toLocalizedQuotient`:
+* `Submodule.toLocalizedQuotient`:
   The localization map of a quotient module `M ⧸ M' →ₗ[R] LocalizedModule p M ⧸ M'.localized p`.
 
 ## TODO
-- Statements regarding the exactness of localization.
 
+* Statements regarding the exactness of localization.
 -/
 
 @[expose] public section
-
-open nonZeroDivisors
 
 variable {R S M N : Type*}
 variable (S) [CommSemiring R] [CommSemiring S] [AddCommMonoid M] [AddCommMonoid N]
@@ -73,8 +72,8 @@ lemma restrictScalars_localized' :
   rfl
 
 theorem localized'_eq_span : localized' S p f M' = span S (f '' M') := by
-  refine le_antisymm ?_ (span_le.mpr <| by rintro _ ⟨m, hm, rfl⟩; exact ⟨m, hm, 1, by simp⟩)
-  rintro _ ⟨m, hm, s, rfl⟩
+  refine le_antisymm ?_ (span_le.mpr <| by rintro - ⟨m, hm, rfl⟩; exact ⟨m, hm, 1, by simp⟩)
+  rintro - ⟨m, hm, s, rfl⟩
   rw [← one_smul R m, ← mul_one s, ← IsLocalizedModule.mk'_smul_mk' S]
   exact smul_mem _ _ (subset_span ⟨m, hm, by simp⟩)
 
@@ -104,7 +103,7 @@ noncomputable abbrev localized : Submodule (Localization p) (LocalizedModule p M
 @[simp]
 lemma localized₀_bot : (⊥ : Submodule R M).localized₀ p f = ⊥ := by
   rw [← le_bot_iff]
-  rintro _ ⟨_, rfl, s, rfl⟩
+  rintro - ⟨-, rfl, s, rfl⟩
   simp only [IsLocalizedModule.mk'_zero, mem_bot]
 
 @[simp]
@@ -114,7 +113,7 @@ lemma localized'_bot : (⊥ : Submodule R M).localized' S p f = ⊥ :=
 @[simp]
 lemma localized₀_top : (⊤ : Submodule R M).localized₀ p f = ⊤ := by
   rw [← top_le_iff]
-  rintro x _
+  rintro x -
   obtain ⟨⟨x, s⟩, rfl⟩ := IsLocalizedModule.mk'_surjective p f x
   exact ⟨x, trivial, s, rfl⟩
 
@@ -140,14 +139,14 @@ theorem localized'_inf :
   SetLike.ext' (by apply SetLike.ext'_iff.mp <| Submodule.localized₀_inf p f M' M'')
 
 theorem localized'_iSup {ι : Type*} (g : ι → Submodule R M) :
-    (⨆ i, g i).localized' S p f = ⨆ i, (g i).localized' S p f := by
-  exact GaloisConnection.l_iSup (localized'gi S p f).gc
+    (⨆ i, g i).localized' S p f = ⨆ i, (g i).localized' S p f :=
+  GaloisConnection.l_iSup (localized'gi S p f).gc
 
 theorem localized₀_iSup {ι : Type*} (g : ι → Submodule R M) :
     (⨆ i, g i).localized₀ p f = ⨆ i, (g i).localized₀ p f := by
   let : Module (Localization p) N := IsLocalizedModule.module p f
   have : IsScalarTower R (Localization p) N := IsLocalizedModule.isScalarTower_module p f
-  simpa using! congr_arg (restrictScalars R) (localized'_iSup (Localization p) p f g)
+  simpa using! congr(restrictScalars R $(localized'_iSup (Localization p) p f g))
 
 /-- `localized₀` as a `FrameHom`. -/
 noncomputable def localized₀FrameHom : FrameHom (Submodule R M) (Submodule R N) where
@@ -180,14 +179,14 @@ lemma localized'_span (s : Set M) : (span R s).localized' S p f = span S (f '' s
 
 lemma localized₀_smul (I : Submodule R R) : (I • M').localized₀ p f = I • M'.localized₀ p f := by
   apply le_antisymm
-  · rintro _ ⟨a, ha, s, rfl⟩
+  · rintro - ⟨a, ha, s, rfl⟩
     refine Submodule.smul_induction_on ha ?_ ?_
     · intro r hr n hn
       rw [IsLocalizedModule.mk'_smul]
       exact Submodule.smul_mem_smul hr ⟨n, hn, s, rfl⟩
     · simp +contextual only [IsLocalizedModule.mk'_add, add_mem, implies_true]
   · refine Submodule.smul_le.mpr ?_
-    rintro r hr _ ⟨a, ha, s, rfl⟩
+    rintro r hr - ⟨a, ha, s, rfl⟩
     rw [← IsLocalizedModule.mk'_smul]
     exact ⟨_, Submodule.smul_mem_smul hr ha, s, rfl⟩
 
@@ -196,7 +195,7 @@ lemma restrictScalars_localized'_smul (I : Submodule R R) (N' : Submodule S N) :
       I • N'.restrictScalars R := by
   refine le_antisymm (fun x hx ↦ ?_) (Submodule.smul_le.mpr fun r hr n hn ↦ ?_)
   · refine smul_induction_on ((Submodule.restrictScalars_mem _ _ _).mp hx) ?_ fun _ _ ↦ add_mem
-    rintro _ ⟨r, hr, s, rfl⟩ n hn
+    rintro - ⟨r, hr, s, rfl⟩ n hn
     rw [← IsLocalization.mk'_eq_mk', IsLocalization.mk'_eq_mul_mk'_one, mul_smul, algebraMap_smul]
     exact smul_mem_smul hr ((Submodule.restrictScalars_mem _ _ _).mpr <| smul_mem _ _ hn)
   · rw [← algebraMap_smul S, Submodule.restrictScalars_mem]
@@ -224,7 +223,7 @@ instance : IsLocalizedModule p (M'.toLocalized₀ p f) where
     simp_rw [Module.End.isUnit_iff]
     constructor
     · exact fun _ _ e ↦ Subtype.ext
-        (IsLocalizedModule.smul_injective f x (congr_arg Subtype.val e))
+        (IsLocalizedModule.smul_injective f x congr($(e).val))
     · rintro ⟨_, m, hm, s, rfl⟩
       refine ⟨⟨IsLocalizedModule.mk' f m (s * x), ⟨_, hm, _, rfl⟩⟩, Subtype.ext ?_⟩
       rw [Module.algebraMap_end_apply, SetLike.val_smul_of_tower,
@@ -233,7 +232,7 @@ instance : IsLocalizedModule p (M'.toLocalized₀ p f) where
     rintro ⟨y, x, hx, s, rfl⟩
     exact ⟨⟨⟨x, hx⟩, s⟩, by ext; simp⟩
   exists_of_eq e := by simpa [Subtype.ext_iff] using
-      IsLocalizedModule.exists_of_eq (S := p) (f := f) (congr_arg Subtype.val e)
+      IsLocalizedModule.exists_of_eq (S := p) (f := f) congr($(e).val)
 
 instance isLocalizedModule : IsLocalizedModule p (M'.toLocalized' S p f) :=
   inferInstanceAs (IsLocalizedModule p (M'.toLocalized₀ p f))
@@ -331,7 +330,7 @@ lemma ker_localizedMap_eq_localized₀_ker (g : M →ₗ[R] P) :
   · obtain ⟨⟨a, b⟩, rfl⟩ := IsLocalizedModule.mk'_surjective p f x
     simp only [Function.uncurry_apply_pair, map_mk', mk'_eq_zero, eq_zero_iff p f'] at h
     obtain ⟨c, hc⟩ := h
-    refine ⟨c • a, by simpa, c * b, by simp⟩
+    exact ⟨c • a, by simpa, c * b, by simp⟩
   · rintro ⟨m, hm, a, ha, rfl⟩
     simp [IsLocalizedModule.map_mk', hm]
 
@@ -366,7 +365,7 @@ lemma toKerLocalized_isLocalizedModule (g : M →ₗ[R] P) :
 
 lemma range_localizedMap_eq_localized₀_range (g : M →ₗ[R] P) :
     range (map p f f' g) = (range g).localized₀ p f' := by
-  ext; simp [mem_localized₀, mem_range, (mk'_surjective p f).exists]
+  ext; simp [mem_localized₀, (mk'_surjective p f).exists]
 
 /-- Localization commutes with ranges. -/
 lemma localized'_range_eq_range_localizedMap (g : M →ₗ[R] P) :

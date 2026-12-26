@@ -3,6 +3,9 @@ import Mathlib.Tactic.TermCongr
 import Mathlib.Tactic.Basic
 import Batteries.Logic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 `congr(...)` tests needing no additional imports
 -/
@@ -174,7 +177,7 @@ end Overapplied
 namespace SubsingletonDependence
 /-!
 The congruence theorem generator had a bug that leaked fvars.
-Reported at https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/what.20the.20heq.2C.20PosSemidef/near/434202080
+Reported at {url}`https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/what.20the.20heq.2C.20PosSemidef/near/434202080`
 -/
 
 def f {α : Type} [DecidableEq α] (n : α) (_ : n = n) : α := n
@@ -186,7 +189,7 @@ lemma test (n n' : Nat) (h : n = n') (hn : n = n) (hn' : n' = n') :
   exact congr(f $h _) -- with expected type
 
 /-!
-Regression test for https://github.com/leanprover-community/mathlib4/issues/25851. Make sure hcongr doesn't force the final result to be an equality.
+Regression test for {url}`https://github.com/leanprover-community/mathlib4/issues/25851`. Make sure hcongr doesn't force the final result to be an equality.
 -/
 example (a a' : Nat) (h : a = a') (n : Fin a) (n' : Fin a') (hn : HEq n n') :
     HEq (f n rfl) (f n' rfl) :=

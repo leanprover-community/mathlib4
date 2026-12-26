@@ -7,12 +7,13 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
+
 /-!
 # Noetherian domains have unique factorization
 
 ## Main results
 
-- IsNoetherianRing.wfDvdMonoid
+* IsNoetherianRing.wfDvdMonoid
 -/
 
 public section

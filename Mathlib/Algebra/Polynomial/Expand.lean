@@ -18,11 +18,9 @@ public import Mathlib.RingTheory.Polynomial.Basic
 * `Polynomial.expand R p f`: expand the polynomial `f` with coefficients in a
   commutative semiring `R` by a factor of p, so `expand R p (∑ aₙ xⁿ)` is `∑ aₙ xⁿᵖ`.
 * `Polynomial.contract p f`: the opposite of `expand`, so it sends `∑ aₙ xⁿᵖ` to `∑ aₙ xⁿ`.
-
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -59,7 +57,6 @@ theorem expand_C (r : R) : expand R p (C r) = C r :=
 theorem expand_X : expand R p X = X ^ p :=
   eval₂_X _ _
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem expand_monomial (r : R) : expand R p (monomial q r) = monomial (q * p) r := by
   simp_rw [← smul_X_eq_monomial, map_smul, map_pow, expand_X, mul_comm, pow_mul]
@@ -92,21 +89,21 @@ theorem derivative_expand (f : R[X]) : Polynomial.derivative (expand R p f) =
 theorem coeff_expand {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
     (expand R p f).coeff n = if p ∣ n then f.coeff (n / p) else 0 := by
   simp only [expand_eq_sum]
-  simp_rw [coeff_sum, ← pow_mul, C_mul_X_pow_eq_monomial, coeff_monomial, sum]
+  simp_rw [coeff_sum, ← pow_mul, C_mul_X_pow_eq_monomial, coeff_monomial, Finsupp.single_apply, sum]
   split_ifs with h
   · rw [Finset.sum_eq_single (n / p), Nat.mul_div_cancel' h, ite_eq_left rfl]
     · intro b _ hb2
       rw [ite_eq_right]
       intro hb3
       apply hb2
-      rw [← hb3, Nat.mul_div_cancel_left b hp]
+      rw [hb3, Nat.mul_div_cancel_left b hp]
     · intro hn
       rw [notMem_support_iff.1 hn]
       split_ifs <;> rfl
   · rw [Finset.sum_eq_zero]
     intro k _
     rw [ite_eq_right]
-    exact fun hkn => h ⟨k, hkn.symm⟩
+    exact fun hkn => h ⟨k, hkn⟩
 
 @[simp]
 theorem coeff_expand_mul {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
@@ -118,8 +115,8 @@ theorem coeff_expand_mul' {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
     (expand R p f).coeff (p * n) = f.coeff n := by rw [mul_comm, coeff_expand_mul hp]
 
 /-- Expansion is injective. -/
-theorem expand_injective {n : ℕ} (hn : 0 < n) : Function.Injective (expand R n) := fun g g' H =>
-  ext fun k => by rw [← coeff_expand_mul hn, H, coeff_expand_mul hn]
+theorem expand_injective {n : ℕ} (hn : 0 < n) : Function.Injective (expand R n) := fun g g' H => by
+  ext; rw [← coeff_expand_mul hn, H, coeff_expand_mul hn]
 
 theorem expand_inj {p : ℕ} (hp : 0 < p) {f g : R[X]} : expand R p f = expand R p g ↔ f = g :=
   (expand_injective hp).eq_iff
@@ -158,7 +155,7 @@ theorem leadingCoeff_expand {p : ℕ} {f : R[X]} (hp : 0 < p) :
   simp_rw [leadingCoeff, natDegree_expand, coeff_expand_mul hp]
 
 theorem monic_expand_iff {p : ℕ} {f : R[X]} (hp : 0 < p) : (expand R p f).Monic ↔ f.Monic := by
-  simp only [Monic, leadingCoeff_expand hp]
+  simp [Monic, leadingCoeff_expand hp]
 
 alias ⟨_, Monic.expand⟩ := monic_expand_iff
 
@@ -168,7 +165,7 @@ theorem map_expand {p : ℕ} {f : R →+* S} {q : R[X]} :
   · simp [hp]
   ext
   rw [coeff_map, coeff_expand (Nat.pos_of_ne_zero hp), coeff_expand (Nat.pos_of_ne_zero hp)]
-  split_ifs <;> simp_all
+  split_ifs <;> simp
 
 @[simp]
 theorem expand_eval (p : ℕ) (P : R[X]) (r : R) : eval r (expand R p P) = eval (r ^ p) P := by
@@ -187,8 +184,8 @@ noncomputable def contract (p : ℕ) (f : R[X]) : R[X] :=
 
 theorem coeff_contract {p : ℕ} (hp : p ≠ 0) (f : R[X]) (n : ℕ) :
     (contract p f).coeff n = f.coeff (n * p) := by
-  simp only [contract, coeff_monomial, sum_ite_eq', finsetSum_coeff, mem_range, not_lt,
-    ite_eq_left_iff]
+  simp only [contract, coeff_monomial, Finsupp.single_apply, sum_ite_eq, finsetSum_coeff,
+    mem_range, not_lt, ite_eq_left_iff]
   intro hn
   apply (coeff_eq_zero_of_natDegree_lt _).symm
   calc
@@ -197,15 +194,15 @@ theorem coeff_contract {p : ℕ} (hp : p ≠ 0) (f : R[X]) (n : ℕ) :
     _ ≤ n * p := by gcongr; exact hp.bot_lt
 
 theorem map_contract {p : ℕ} (hp : p ≠ 0) {f : R →+* S} {q : R[X]} :
-    (q.contract p).map f = (q.map f).contract p := ext fun n ↦ by
-  simp only [coeff_map, coeff_contract hp]
+    (q.contract p).map f = (q.map f).contract p := by
+  ext; simp [coeff_contract hp]
 
 theorem contract_expand {f : R[X]} (hp : p ≠ 0) : contract p (expand R p f) = f := by
   ext
   simp [coeff_contract hp, coeff_expand hp.bot_lt, Nat.mul_div_cancel _ hp.bot_lt]
 
-theorem contract_one {f : R[X]} : contract 1 f = f :=
-  ext fun n ↦ by rw [coeff_contract one_ne_zero, mul_one]
+theorem contract_one {f : R[X]} : contract 1 f = f := by
+  ext; rw [coeff_contract one_ne_zero, mul_one]
 
 @[simp] theorem contract_C (r : R) : contract p (C r) = C r := by simp [contract]
 
@@ -220,7 +217,7 @@ theorem contract_mul_expand {p : ℕ} (hp : p ≠ 0) (f g : R[X]) :
     (s₁ := (antidiagonal n).image fun x ↦ (x.1 * p, x.2 * p)), sum_image]
   · simp_rw [coeff_expand_mul hp.bot_lt, coeff_contract hp]
   · intro x hx y hy eq; simpa only [Prod.ext_iff, Nat.mul_right_cancel_iff hp.bot_lt] using eq
-  · simp_rw [subset_iff, mem_image, mem_antidiagonal]; rintro _ ⟨x, rfl, rfl⟩; simp_rw [add_mul]
+  · simp_rw [subset_iff, mem_image, mem_antidiagonal]; rintro - ⟨x, rfl, rfl⟩; simp_rw [add_mul]
   simp_rw [mem_image, mem_antidiagonal]
   intro ⟨x, y⟩ eq nex
   by_cases h : p ∣ y
@@ -257,7 +254,7 @@ variable [ExpChar R p]
 
 theorem expand_contract' [NoZeroDivisors R] {f : R[X]} (hf : Polynomial.derivative f = 0) :
     expand R p (contract p f) = f := by
-  obtain _ | @⟨_, hprime, hchar⟩ := ‹ExpChar R p›
+  obtain - | @⟨_, hprime, hchar⟩ := ‹ExpChar R p›
   · rw [expand_one, contract_one]
   · have := Fact.mk hchar; exact expand_contract p hf hprime.ne_zero
 

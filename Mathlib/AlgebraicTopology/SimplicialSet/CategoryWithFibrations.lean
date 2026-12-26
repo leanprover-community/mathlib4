@@ -20,12 +20,13 @@ having the right lifting property with respect to horn inclusions.
 We have an instance `mono_of_cofibration` (but only a lemma `cofibration_of_mono`).
 Then, when stating lemmas about cofibrations of simplicial sets, it is advisable
 to use the assumption `[Mono f]` instead of `[Cofibration f]`.
-
 -/
 
 @[expose] public section
 
-open CategoryTheory HomotopicalAlgebra MorphismProperty Simplicial
+open CategoryTheory HomotopicalAlgebra MorphismProperty
+
+open scoped Simplicial
 
 universe u
 
@@ -48,13 +49,13 @@ def J : MorphismProperty SSet.{u} :=
 
 lemma horn_ι_mem_J (n : ℕ) [NeZero n] (i : Fin (n + 1)) :
     J (horn.{u} n i).ι := by
-  obtain _ | n := n
+  obtain - | n := n
   · exact (NeZero.ne 0 rfl).elim
   · simp only [J, iSup_iff]
     exact ⟨n, ⟨i⟩⟩
 
 lemma I_le_monomorphisms : I.{u} ≤ monomorphisms _ := by
-  rintro _ _ _ ⟨n⟩
+  rintro - - - ⟨n⟩
   exact monomorphisms.infer_property _
 
 lemma J_le_monomorphisms : J.{u} ≤ monomorphisms _ := by

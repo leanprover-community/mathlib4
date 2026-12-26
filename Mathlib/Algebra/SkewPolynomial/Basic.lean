@@ -5,31 +5,32 @@ Authors: Xavier Généreux, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.SkewMonoidAlgebra.Single
-public import Mathlib.Algebra.SkewMonoidAlgebra.Support
+
+import Mathlib.Algebra.SkewMonoidAlgebra.Support
+
 /-!
 # Univariate skew polynomials
 
 Given a ring `R` and an endomorphism `φ` on `R` the skew polynomials over `R`
 are polynomials
-$$\sum_{i= 0}^n a_iX^n, n\geq 0, a_i\in R$$
+$$`\sum_{i= 0}^n a_iX^n, n\geq 0, a_i\in R`
 where the addition is the usual addition of polynomials
-$$\sum_{i= 0}^n a_iX^n + \sum_{i= 0}^n b_iX^n= \sum_{i= 0}^n (a_i + b_i)X^n.$$
+$$`\sum_{i= 0}^n a_iX^n + \sum_{i= 0}^n b_iX^n= \sum_{i= 0}^n (a_i + b_i)X^n.`
 The multiplication, however, is determined by
-$$Xa = \varphi (a)X$$
+$$`Xa = \varphi (a)X`
 by extending it to all polynomials in the obvious way.
 
 Skew polynomials are represented as `SkewMonoidAlgebra R (Multiplicative ℕ)`,
 where `R` is usually at least a Semiring. In this file, we define `SkewPolynomial`
 and provide basic instances.
 
-**Note**: To register the endomorphism `φ` see notation below.
+*Note*: To register the endomorphism `φ` see notation below.
 
 ## Notation
 
 The endomorphism `φ` is implemented using some action of `Multiplicative ℕ` on `R`.
-From this action, `φ` is an `abbrev` denoting $(\text{ofAdd } 1) \cdot a := \varphi(a)$.
+From this action, `φ` is an `abbrev` denoting $`(\text{ofAdd } 1) \cdot a := \varphi(a)`.
 
 Users that want to work with a specific map `φ` should introduce an action of
 `Multiplicative ℕ` on `R`. Specifying that this action is a `MulSemiringAction` amounts
@@ -66,21 +67,23 @@ uses an acting `AddMonoid M` and so we need to use `Multiplicative ℕ` for the 
 
 For associativity to hold, there should be an instance of
 `MulSemiringAction (Multiplicative ℕ) R` present in the context.
-For example, in the context of $\mathbb{F}_q$-linear polynomials, this can be the
-$q$-th Frobenius endomorphism - so $\varphi(a) = a^q$.
+For example, in the context of $`\mathbb{F}_q`-linear polynomials, this can be the
+`q`-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
 
-## Reference
+## References
 
-The definition is inspired by Chapter 3 of [Papikian2023].
+The definition is inspired by Chapter 3 of {cite "Papikian2023"}[Papikian 2023].
+
+* {cite "Papikian2023"}[M. Papikian, _Drinfeld Modules_]
+* {cite "ore33"}[O. Ore, _Theory of Non-Commutative Polynomials_]
 
 ## Tags
 
 Skew Polynomials, Twisted Polynomials.
 
-Note that [ore33] proposes a more general definition of skew polynomial ring, where the
-multiplication is determined by  $Xa = \varphi (a)X + δ (a)$, where `φ` is as above and
-`δ` is a derivation.
-
+Note that {cite "ore33"}[Ore 1933] proposes a more general
+definition of skew polynomial ring, where the multiplication is determined by
+$`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and `δ` is a derivation.
 -/
 
 @[expose] public section
@@ -101,10 +104,9 @@ section Semiring
 
 variable [Semiring R] {p q : SkewPolynomial R}
 
-
 lemma zero_def : (0 : SkewPolynomial R) = (0 : SkewMonoidAlgebra R (Multiplicative ℕ)) := rfl
 
-variable {S S₁ S₂ : Type*}
+variable {S : Type*}
 
 /--
 The set of all `n` such that `X^n` has a non-zero coefficient.
@@ -112,11 +114,11 @@ The set of all `n` such that `X^n` has a non-zero coefficient.
 def support (p : SkewPolynomial R) : Finset ℕ :=
   Finset.map ⟨toAdd, toAdd.injective⟩ (SkewMonoidAlgebra.support p)
 
-/-- Though `SkewPolynomial.support` is not definiyionally equal to `SkewMonoidAlgebra.support` we
+/-- Though `SkewPolynomial.support` is not definitionally equal to `SkewMonoidAlgebra.support` we
   can relate them using the following lemma. -/
 lemma support_eq_skewMonoidAlgebra_support (p : SkewPolynomial R) :
     p.support = Finset.map (Multiplicative.toAdd (α := ℕ)) (SkewMonoidAlgebra.support p) := by
-  simp only [support]
+  simp [support]
 
 @[simp] lemma support_zero : (0 : SkewPolynomial R).support = ∅ := rfl
 
@@ -139,15 +141,15 @@ lemma notMem_support_iff : n ∉ p.support ↔ p.coeff n = 0 := by simp
 /-- `p.sum f` is `∑ n ∈ p.support, f n (p.coeff n)`, i.e., one sums the values of functions applied
   to coefficients of the polynomial `p`. -/
 def sum {S : Type*} [AddCommMonoid S] (p : SkewPolynomial R) (f : ℕ → R → S) : S :=
-  SkewMonoidAlgebra.sum p (fun n r ↦ f (toAdd n : ℕ) r)
+  (SkewMonoidAlgebra.coeff p).sum fun n r ↦ f (toAdd n : ℕ) r
 
-/-- For a skew polynomial `p`, `p.sum f` can be written in terms of `SkewMonoidAlgebra.sum p`. -/
+/-- For a skew polynomial `p`, `p.sum f` can be written in terms of `Finsupp.sum`. -/
 lemma sum_def' {S : Type*} [AddCommMonoid S] (p : SkewPolynomial R) (f : ℕ → R → S) :
-    p.sum f = SkewMonoidAlgebra.sum p (fun n r ↦ f (toAdd n : ℕ) r) := rfl
+    p.sum f = (SkewMonoidAlgebra.coeff p).sum fun n r ↦ f (toAdd n : ℕ) r := rfl
 
 lemma sum_def {S : Type*} [AddCommMonoid S] (p : SkewPolynomial R) (f : ℕ → R → S) :
     p.sum f = ∑ n ∈ p.support, f n (p.coeff n) := by
-  simp only [sum_def', SkewMonoidAlgebra.sum_def, Finsupp.sum]
+  simp only [sum_def', Finsupp.sum]
   apply Finset.sum_of_injOn (toAdd) (Injective.injOn fun ⦃a₁ a₂⦄ a ↦ a) (fun _ ↦ ?_) <;>
   simp +contextual [coeff]
 
@@ -156,13 +158,12 @@ lemma sum_sum_index {R' P : Type*} [AddCommMonoid P] [Semiring R']
     (h_zero : ∀ (a : ℕ), h a 0 = 0)
     (h_add : ∀ (a : ℕ) (b₁ b₂ : R'), h a (b₁ + b₂) = h a b₁ + h a b₂) :
     sum (sum f g) h = sum f fun (a : ℕ) (b : R) ↦ sum (g a b) h := by
-  simp only [sum_def', SkewMonoidAlgebra.sum_sum_index (fun a ↦ h_zero (toAdd a))
-    (fun a ↦ h_add (toAdd a))]
+  simp [sum_def', Finsupp.sum_sum_index, h_zero, h_add]
 
 @[simp]
 lemma sum_zero {N : Type*} [AddCommMonoid N] {f : SkewPolynomial R} :
     (f.sum fun (_ : ℕ) _ ↦ (0 : N)) = 0 :=
-  SkewMonoidAlgebra.sum_zero
+  Finsupp.sum_fun_zero _
 
 section Monomial
 
@@ -186,12 +187,11 @@ lemma smul_monomial {S} [Semiring S] [Module S R] (a : S) (b : R) :
 
 @[simp]
 lemma sum_monomial (f : SkewPolynomial R) : f.sum (fun (a : ℕ) ↦ monomial a) = f :=
-  SkewMonoidAlgebra.sum_single _
+  sum_coeff_single _
 
 @[simp]
 lemma sum_monomial_index {N} [AddCommMonoid N] {n : ℕ} {b : R} {h : ℕ → R → N}
-    (h_zero : h n 0 = 0) : (monomial n b).sum h = h n b :=
-  SkewMonoidAlgebra.sum_single_index h_zero
+    (h_zero : h n 0 = 0) : (monomial n b).sum h = h n b := by simp [sum, monomial, lsingle, *]
 
 lemma monomial_injective : Function.Injective (monomial n : R → SkewPolynomial R) :=
   single_injective (ofAdd n)
@@ -240,8 +240,8 @@ lemma monomial_mul_monomial [MulSemiringAction (Multiplicative ℕ) R] (n m : �
 lemma mul_def {f g : SkewPolynomial R} [MulSemiringAction (Multiplicative ℕ) R] : f * g =
     f.sum fun (a₁ : ℕ) b₁ ↦ g.sum fun (a₂ : ℕ) b₂ ↦ monomial (a₁ + a₂) (b₁ * φ^[a₁] b₂) := by
   ext
-  simp [φ_iterate_apply, sum_def', coeff_mul, monomial, lsingle_apply, SkewMonoidAlgebra.coeff_sum']
-  simp [SkewMonoidAlgebra.sum, Finsupp.single_apply]
+  simp [φ_iterate_apply, sum_def', coeff_mul, monomial, lsingle_apply, Finsupp.single_apply,
+    eq_comm]
 
 section Constant
 
@@ -259,8 +259,8 @@ lemma C_add : C (a + b) = C a + C b := C.map_add a b
 lemma C_1 : C (1 : R) = 1 := rfl
 
 @[simp]
-lemma sum_C_index {β} [AddCommMonoid β] {f : ℕ → R → β} (h : f 0 0 = 0) :
-  (C a).sum f = f 0 a := sum_single_index h
+lemma sum_C_index {β} [AddCommMonoid β] {f : ℕ → R → β} (h : f 0 0 = 0) : (C a).sum f = f 0 a := by
+  simp [C, sum, h]
 
 section RingHom
 
@@ -301,7 +301,7 @@ variable [MulSemiringAction (Multiplicative ℕ) R]
 
 lemma monomial_one_right_eq_X_pow (n : ℕ) : monomial n (1 : R) = X ^ n := by
   induction n with
-  | zero      => simp only [monomial_zero_left, ← CRingHom_eq_C, map_one, pow_zero]
+  | zero      => simp [← CRingHom_eq_C]
   | succ n ih =>
     rw [pow_succ', ← ih, ← monomial_one_one_eq_X, monomial_mul_monomial]
     simp [add_comm]
@@ -313,7 +313,7 @@ lemma X_mul : X * p = sum p (fun a b ↦ monomial a (φ b)) * X := by
 
 lemma X_pow_mul {n : ℕ} : X ^ n * p = sum p (fun (a : ℕ) b ↦ monomial a (φ^[n] b)) * X ^ n := by
   induction n generalizing p with
-  | zero      => simp only [pow_zero, one_mul, Function.iterate_zero, id_eq, sum_monomial, mul_one]
+  | zero      => simp
   | succ n ih =>
     conv_lhs => rw [pow_succ]
     rw [mul_assoc, X_mul, ← mul_assoc, ih, mul_assoc, ← pow_succ, sum_sum_index (by simp) (by simp)]
@@ -343,7 +343,7 @@ section Coefficient
 
 variable {a b : R}
 
-lemma coeff_monomial : coeff (monomial n a) m = if n = m then a else 0 :=
+lemma coeff_monomial : coeff (monomial n a) m = if m = n then a else 0 :=
   SkewMonoidAlgebra.coeff_single_apply
 
 @[simp] lemma coeff_zero (n : ℕ) : coeff (0 : SkewPolynomial R) n = 0 := rfl
@@ -351,7 +351,7 @@ lemma coeff_monomial : coeff (monomial n a) m = if n = m then a else 0 :=
 @[simp] lemma coeff_one_zero : coeff (1 : SkewPolynomial R) 0 = 1 := coeff_monomial
 
 lemma coeff_one [MulSemiringAction (Multiplicative ℕ) R] (n : ℕ) :
-    coeff (1 : SkewPolynomial R) n = if 0 = n then 1 else 0 := by
+    coeff (1 : SkewPolynomial R) n = if n = 0 then 1 else 0 := by
   have : (1 : SkewPolynomial R) = monomial 0 1 := by simp [← CRingHom_eq_C]
   rw [this, coeff_monomial]
 
@@ -361,13 +361,12 @@ lemma coeff_one [MulSemiringAction (Multiplicative ℕ) R] (n : ℕ) :
 
 @[simp] lemma coeff_monomial_succ : coeff (monomial (n + 1) a) 0 = 0 := by simp [coeff_monomial]
 
-lemma coeff_X : coeff (X : SkewPolynomial R) n = if 1 = n then 1 else 0 := coeff_monomial
+lemma coeff_X : coeff (X : SkewPolynomial R) n = if n = 1 then 1 else 0 := coeff_monomial
 
 lemma coeff_X_of_ne_one {n : ℕ} (hn : n ≠ 1) : coeff (X : SkewPolynomial R) n = 0 := by
-  rw [coeff_X, ite_eq_right hn.symm]
+  rw [coeff_X, ite_eq_right hn]
 
-lemma coeff_C : coeff (C a) n = ite (n = 0) a 0 := by
-  convert! coeff_monomial using 2; simp [eq_comm]
+lemma coeff_C : coeff (C a) n = ite (n = 0) a 0 := coeff_monomial
 
 @[simp] lemma coeff_C_zero : coeff (C a) 0 = a := coeff_monomial
 
@@ -499,7 +498,7 @@ variable {a b : R}
 lemma X_pow_eq_monomial (n) [MulSemiringAction (Multiplicative ℕ) R] :
     X ^ n = monomial n (1 : R) := by
   induction n with
-  | zero      => simp only [pow_zero, monomial_zero_left, ← CRingHom_eq_C, map_one]
+  | zero      => simp [← CRingHom_eq_C]
   | succ n hn =>
     rw [pow_succ', hn, X, monomial_mul_monomial]
     simp [add_comm]
@@ -507,7 +506,7 @@ lemma X_pow_eq_monomial (n) [MulSemiringAction (Multiplicative ℕ) R] :
 lemma smul_X_eq_monomial {n} [MulSemiringAction (Multiplicative ℕ) R] :
     a • X ^ n = monomial n (a : R) := by
   rw [eq_comm]
-  calc monomial n a = monomial n (a * 1) := by simp only [mul_one]
+  calc monomial n a = monomial n (a * 1) := by simp
     _ = monomial n (a • 1) := by simp [mul_one, smul_eq_mul]
     _ = a • monomial n 1 := (SkewMonoidAlgebra.smul_single _ _ _).symm
     _ = a • X ^ n  := by rw [X_pow_eq_monomial]
@@ -530,10 +529,12 @@ lemma monomial_left_inj {R : Type*} [Semiring R] {a : R} (ha : a ≠ 0) {i j : �
     (monomial i a) = (monomial j a) ↔ i = j :=
   SkewMonoidAlgebra.single_left_inj ha
 
-lemma nat_cast_mul {R : Type*} [Semiring R] (n : ℕ) (p : SkewPolynomial R)
+lemma natCast_mul {R : Type*} [Semiring R] (n : ℕ) (p : SkewPolynomial R)
     [MulSemiringAction (Multiplicative ℕ) R] : (n : SkewPolynomial R) * p = n • p :=
   (nsmul_eq_mul _ _).symm
 section Sum
+
+@[deprecated (since := "2026-10-13")] alias nat_cast_mul := natCast_mul
 
 variable {S : Type*} [AddCommMonoid S]
 
@@ -555,8 +556,8 @@ lemma sum_X_index {f : ℕ → R → S} (hf : f 1 0 = 0) : (X : SkewPolynomial R
 lemma sum_add_index (p q : SkewPolynomial R) (f : ℕ → R → S) (hf : ∀ i, f i 0 = 0)
     (h_add : ∀ a b₁ b₂, f a (b₁ + b₂) = f a b₁ + f a b₂) :
     (p + q).sum f = p.sum f + q.sum f := by
-  simp only [sum_def']
-  exact SkewMonoidAlgebra.sum_add_index (fun n _ ↦ hf (toAdd n)) (fun n _ ↦ h_add (toAdd n))
+  simp only [sum_def', coeff_add]
+  exact Finsupp.sum_add_index (fun n _ ↦ hf (toAdd n)) (fun n _ ↦ h_add (toAdd n))
 
 /-- See also `SkewPolynomial.sum_add`. -/
 @[simp]
@@ -601,7 +602,7 @@ variable [Ring R] {a b : R}
 
 @[simp] lemma sum_sub {S : Type*} [Ring S] (p : SkewPolynomial R) (f g : ℕ → R → S) :
     (p.sum fun n x ↦ f n x - g n x) = p.sum f - p.sum g := by
-  simp only [sub_eq_add_neg, sum_add, sum_neg]
+  simp [sub_eq_add_neg]
 
 instance instRing [MulSemiringAction (Multiplicative ℕ) R] : Ring (SkewPolynomial R) :=
   SkewMonoidAlgebra.instRing
@@ -663,8 +664,8 @@ lemma monomial_add_erase (p : SkewPolynomial R) (n : ℕ) :
 
 @[simp]
 lemma coeff_erase (p : SkewPolynomial R) (n i : ℕ) :
-    (p.erase n).coeff i = if i = n then 0 else p.coeff i := by
-  exact ite_congr rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
+    (p.erase n).coeff i = if i = n then 0 else p.coeff i :=
+  ite_congr rfl (fun _ ↦ rfl) (fun _ ↦ rfl)
 
 @[simp]
 lemma erase_zero (n : ℕ) : (0 : SkewPolynomial R).erase n = 0 := by
@@ -674,11 +675,11 @@ lemma erase_zero (n : ℕ) : (0 : SkewPolynomial R).erase n = 0 := by
 lemma erase_monomial {n : ℕ} {a : R} : erase n (monomial n a) = 0 := by
   simp [erase, monomial_def, zero_def]
 
-@[deprecated coeff_erase (since := "2026-07-06")]
+@[deprecated coeff_erase +typeChanged (since := "2026-07-06")]
 lemma erase_same (p : SkewPolynomial R) (n : ℕ) : coeff (p.erase n) n = 0 := by
     simp [coeff_erase]
 
-@[deprecated coeff_erase (since := "2026-07-06")]
+@[deprecated coeff_erase +typeChanged (since := "2026-07-06")]
 lemma erase_ne (p : SkewPolynomial R) {n i : ℕ} (h : i ≠ n) :
     coeff (p.erase n) i = coeff p i := by
   simp [coeff_erase, h]
@@ -703,16 +704,16 @@ lemma coeff_update (p : SkewPolynomial R) (n : ℕ) (a : R) :
     (p.update n a).coeff = Function.update p.coeff n a := by
   ext; simp [coeff, update]; rfl
 
-@[deprecated coeff_update (since := "2026-07-06")]
+@[deprecated coeff_update +typeChanged (since := "2026-07-06")]
 lemma coeff_update_apply (p : SkewPolynomial R) (n : ℕ) (a : R) (i : ℕ) :
     (p.update n a).coeff i = if i = n then a else p.coeff i :=
   SkewMonoidAlgebra.coeff_update_apply _ _ _ _
 
-@[deprecated coeff_update (since := "2026-07-06")]
+@[deprecated coeff_update +typeChanged (since := "2026-07-06")]
 lemma coeff_update_same (p : SkewPolynomial R) (n : ℕ) (a : R) : (p.update n a).coeff n = a := by
   rw [p.coeff_update_apply, ite_eq_left rfl]
 
-@[deprecated coeff_update (since := "2026-07-06")]
+@[deprecated coeff_update +typeChanged (since := "2026-07-06")]
 lemma coeff_update_ne (p : SkewPolynomial R) {n i : ℕ} (a : R) (h : i ≠ n) :
     (p.update n a).coeff i = p.coeff i := by rw [p.coeff_update_apply, ite_eq_right h]
 

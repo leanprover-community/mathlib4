@@ -5,8 +5,9 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.RingTheory.PowerSeries.GaussNorm
+
+import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
 /-!
 # Gauss norm for polynomials
@@ -24,7 +25,8 @@ In the file `Mathlib/RingTheory/PowerSeries/GaussNorm.lean`, the Gauss norm is d
 series. This is a generalization of the Gauss norm defined in this file in case `v` is a
 nonnegative function with `v 0 = 0` and `c ≥ 0`.
 
-## Main Definitions and Results
+## Main definitions and results
+
 * `Polynomial.gaussNorm` is the supremum of the set of all values of `v (p.coeff i) * c ^ i`
   for all `i` in the support of `p`, where `p` is a polynomial in `R[X]`, `v : R → ℝ` is a function
   and `c` is a real number.
@@ -170,10 +172,6 @@ Gauss norm is nonarchimedean. -/
 theorem isNonarchimedean_gaussNorm (hna : IsNonarchimedean v) {c : ℝ} (hc : 0 ≤ c) :
     IsNonarchimedean (gaussNorm v c) := by
   intro p q
-  rcases eq_or_ne p 0 with hp | _
-  · simp [hp]
-  rcases eq_or_ne q 0 with hq | _
-  · simp [hq]
   rcases eq_or_ne (p + q) 0 with hpq | hpq
   · simp [hpq, hc, gaussNorm_nonneg]
   simp only [gaussNorm, support_nonempty, ne_eq, hpq, not_false_eq_true, ↓reduceDIte,
@@ -203,7 +201,7 @@ theorem gaussNorm_mul_le [MulHomClass F R ℝ] (hna : IsNonarchimedean v) (p q :
   simp only [gaussNorm, support_nonempty, ne_eq, hpq, not_false_eq_true, ↓reduceDIte, h_supp_p,
     h_supp_q, sup'_le_iff, coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   intro i _
-  obtain ⟨j, _, _⟩ := IsNonarchimedean.finset_image_add_of_nonempty hna _ nonempty_range_add_one
+  obtain ⟨j, _, _⟩ := hna.finset_image_add_of_nonempty _ nonempty_range_add_one
   calc
   v (∑ j ∈ range (i + 1), p.coeff j * q.coeff (i - j)) * c ^ i
   _ ≤ v (p.coeff j * q.coeff (i - j)) * c ^ i := by gcongr
@@ -237,7 +235,7 @@ private theorem mul_gaussNorm_le_gaussNorm_mul (p q : R[X]) :
   apply le_of_eq_of_le _ <| (p * q).le_gaussNorm v hc0 (i + j)
   -- gaussNorm v c p * gaussNorm v c q is actually equal to v ((p * q).coeff (i + j)) * c ^ (i + j)
   rw [hi_p, hj_q, coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-    IsNonarchimedean.apply_sum_eq_of_lt hna (k := i) (by simp) (by simp)]
+    hna.apply_sum_eq_of_lt (k := i) _ (v.map_neg) (by simp)]
   /- IsNonarchimedean.apply_sum_eq_of_lt makes the goal almost trivial so we are left to prove
   the hmax hypothesis -/
   · grind

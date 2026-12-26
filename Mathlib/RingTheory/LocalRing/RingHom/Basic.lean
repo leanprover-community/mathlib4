@@ -5,17 +5,13 @@ Authors: Kenny Lau, Chris Hughes, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.Ideal.Maps
 
 /-!
-
 # Local rings homomorphisms
 
 We prove basic properties of local rings homomorphisms.
-
 -/
 
 public section
@@ -31,9 +27,20 @@ theorem isLocalHom_id (R : Type*) [Semiring R] : IsLocalHom (RingHom.id R) where
 
 -- see note [lower instance priority]
 @[instance 100]
-theorem isLocalHom_toRingHom {F : Type*} [FunLike F R S]
-    [RingHomClass F R S] (f : F) [IsLocalHom f] : IsLocalHom (f : R →+* S) :=
+theorem isLocalHom_ringHomOfClass {F : Type*} [FunLike F R S]
+    [RingHomClass F R S] (f : F) [IsLocalHom f] : IsLocalHom (RingHom.ofClass f) :=
   ⟨IsLocalHom.map_nonunit (f := f)⟩
+
+-- see note [lower instance priority]
+@[instance 100]
+theorem AlgHom.isLocalHom_toRingHom {R : Type*} [CommSemiring R] [Algebra R S] [Algebra R T]
+    (f : S →ₐ[R] T) [IsLocalHom f] : IsLocalHom f.toRingHom :=
+  isLocalHom_ringHomOfClass f
+
+-- see note [lower instance priority]
+@[instance 100]
+theorem RingEquiv.isLocalHom_toRingHom (f : R ≃+* S) [IsLocalHom f] : IsLocalHom f.toRingHom :=
+  isLocalHom_ringHomOfClass f
 
 @[instance]
 theorem RingHom.isLocalHom_comp (g : S →+* T) (f : R →+* S) [IsLocalHom g]
@@ -77,7 +84,7 @@ variable [CommSemiring R] [IsLocalRing R] [CommSemiring S] [IsLocalRing S]
 /-- A ring homomorphism between local rings is a local ring hom iff it reflects units,
 i.e. any preimage of a unit is still a unit. -/
 @[stacks 07BJ]
-theorem local_hom_TFAE (f : R →+* S) :
+theorem local_hom_tfae (f : R →+* S) :
     List.TFAE
       [IsLocalHom f, f '' maximalIdeal R ⊆ maximalIdeal S,
         (maximalIdeal R).map f ≤ maximalIdeal S, maximalIdeal R ≤ (maximalIdeal S).comap f,
@@ -92,8 +99,10 @@ theorem local_hom_TFAE (f : R →+* S) :
   tfae_have 5 → 4 := fun h ↦ le_of_eq h.symm
   tfae_finish
 
+@[deprecated (since := "2026-10-27")] alias local_hom_TFAE := local_hom_tfae
+
 lemma maximalIdeal_comap (f : R →+* S) [IsLocalHom f] : (maximalIdeal S).comap f = maximalIdeal R :=
-  ((local_hom_TFAE _).out 0 4).mp ‹_›
+  ((local_hom_tfae _).out 1 5).mp ‹_›
 
 theorem map_maximalIdeal_le (f : R →+* S) [IsLocalHom f] :
     (maximalIdeal R).map f ≤ maximalIdeal S := by
@@ -119,7 +128,7 @@ lemma _root_.IsLocalHom.of_surjective [CommRing R] [CommRing S] [Nontrivial S] [
     (f : R →+* S) (hf : Function.Surjective f) :
     IsLocalHom f := by
   have := IsLocalRing.of_surjective' f ‹_›
-  refine ((local_hom_TFAE f).out 3 0).mp ?_
+  refine ((local_hom_tfae f).out 4 1).mp ?_
   have := Ideal.comap_isMaximal_of_surjective f hf (K := maximalIdeal S)
   exact ((maximal_ideal_unique R).unique (inferInstanceAs (maximalIdeal R).IsMaximal) this).le
 
@@ -128,7 +137,7 @@ alias _root_.Function.Surjective.isLocalHom := _root_.IsLocalHom.of_surjective
 /-- If `f : R →+* S` is a surjective local ring hom, then the induced units map is surjective. -/
 theorem surjective_units_map_of_local_ringHom [Semiring R] [Semiring S] (f : R →+* S)
     (hf : Function.Surjective f) (h : IsLocalHom f) :
-    Function.Surjective (Units.map <| f.toMonoidHom) := by
+    Function.Surjective (Units.map f.toMonoidHom) := by
   intro a
   obtain ⟨b, hb⟩ := hf (a : S)
   use (isUnit_of_map_unit f b (by rw [hb]; exact Units.isUnit _)).unit
@@ -149,8 +158,8 @@ lemma map_maximalIdeal_of_surjective [CommRing R] [CommRing S] [IsLocalRing R] [
 
 @[simp]
 lemma map_ringEquiv_maximalIdeal [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
-    (e : R ≃+* S) : (maximalIdeal R).map e = maximalIdeal S :=
-  map_maximalIdeal_of_surjective (e : R →+* S) e.surjective
+    (e : R ≃+* S) : (maximalIdeal R).map e.toRingHom = maximalIdeal S :=
+  map_maximalIdeal_of_surjective e.toRingHom e.surjective
 
 end IsLocalRing
 
@@ -159,7 +168,7 @@ namespace RingEquiv
 protected theorem isLocalRing {A B : Type*} [Semiring A] [IsLocalRing A] [Semiring B]
     (e : A ≃+* B) : IsLocalRing B :=
   haveI := e.symm.toEquiv.nontrivial
-  IsLocalRing.of_surjective (e : A →+* B) e.surjective
+  IsLocalRing.of_surjective e.toRingHom e.surjective
 
 end RingEquiv
 

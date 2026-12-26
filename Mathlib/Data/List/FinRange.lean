@@ -5,9 +5,9 @@ Authors: Mario Carneiro, Kenny Lau, Kim Morrison, Alex Keizer
 -/
 module
 
-public import Mathlib.Data.List.OfFn
-public import Batteries.Data.List.Perm
-public import Mathlib.Data.List.Nodup
+public import Mathlib.Data.Fin.Tuple.Basic
+
+import Mathlib.Data.List.Nodup
 
 /-!
 # Lists of elements of `Fin n`
@@ -24,7 +24,6 @@ universe u
 namespace List
 
 variable {α : Type u}
-
 
 @[simp]
 lemma count_finRange {n : ℕ} (a : Fin n) : count a (finRange n) = 1 := by

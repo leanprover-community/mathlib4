@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Module.Submodule.Ker
 
 /-!
-
 # Iterate maps and comaps of submodules
 
 Some preliminary work for establishing the strong rank condition for Noetherian rings.
@@ -27,9 +26,8 @@ As a special case, if one can take `K` to be zero,
 then `f` is injective. This is the key result for establishing the strong rank condition
 for Noetherian rings.
 
-The construction here is adapted from the proof in Djoković's paper
-*Epimorphisms of modules which must be isomorphisms* [djokovic1973].
-
+The construction here is adapted from the proof in
+{cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_].
 -/
 
 @[expose] public section

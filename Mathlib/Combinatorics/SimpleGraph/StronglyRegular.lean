@@ -5,9 +5,10 @@ Authors: Alena Gusakov, Jeremy Tan
 -/
 module
 
-public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Diam
+
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
 # Strongly regular graphs
@@ -30,7 +31,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Diam
 -/
 
 public section
-
 
 open Finset
 
@@ -140,7 +140,7 @@ theorem IsSRGWith.card_commonNeighbors_eq_of_adj_compl (h : G.IsSRGWith n k ℓ 
   rw [card_sdiff_of_subset, ← insert_eq, card_insert_of_notMem, card_singleton,
     ← Finset.compl_union]
   · rw [card_compl, h.card_neighborFinset_union_of_not_adj hne ha.2, ← h.card]
-  · simp only [hne.symm, not_false_iff, mem_singleton]
+  · simp [hne.symm]
   · intro u
     simp only [mem_union, mem_compl, mem_neighborFinset, mem_inter, mem_singleton]
     rintro (rfl | rfl) <;> simpa [adj_comm] using ha.2
@@ -172,7 +172,7 @@ theorem IsSRGWith.param_eq
   let := Classical.decEq V
   rw [← h.card, Fintype.card_pos_iff] at hn
   obtain ⟨v⟩ := hn
-  convert! card_mul_eq_card_mul G.Adj (s := G.neighborFinset v) (t := Gᶜ.neighborFinset v) _ _
+  convert card_mul_eq_card_mul G.Adj (s := G.neighborFinset v) (t := Gᶜ.neighborFinset v) _ _
   · simp [h.regular v]
   · simp [h.compl.regular v]
   · intro w hw

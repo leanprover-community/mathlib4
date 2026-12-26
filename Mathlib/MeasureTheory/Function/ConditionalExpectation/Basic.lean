@@ -6,7 +6,6 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1
-public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 
@@ -19,6 +18,7 @@ function `μ[f | m]` which is integrable and verifies `∫ x in s, μ[f | m] x �
 for all `m`-measurable sets `s`. It is unique as an element of `L¹`.
 
 The construction is done in four steps:
+
 * Define the conditional expectation of an `L²` function, as an element of `L²`. This is the
   orthogonal projection on the subspace of almost everywhere `m`-measurable functions.
 * Show that the conditional expectation of the indicator of a measurable set with finite measure
@@ -63,17 +63,16 @@ For a measure `μ` defined on a measurable space structure `m₀`, another measu
 
 ## TODO
 
-See https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/217875-Is-there-code-for-X.3F/topic/Conditional.20expectation.20of.20product`
 for how to prove that we can pull `m`-measurable continuous linear maps out of the `m`-conditional
 expectation. This would generalise `MeasureTheory.condExp_mul_of_stronglyMeasurable_left`.
 
 ## Tags
 
 conditional expectation, conditional expected value
-
 -/
 
-@[expose] public section
+public section
 
 open TopologicalSpace MeasureTheory.Lp Filter
 open scoped ENNReal Topology MeasureTheory
@@ -95,11 +94,12 @@ variable (m) in
 /-- Conditional expectation of a function, with notation `μ[f | m]`.
 
 It is defined as 0 if any one of the following conditions is true:
-- `m` is not a sub-σ-algebra of `m₀`,
-- `μ` is not σ-finite with respect to `m`,
-- `f` is not integrable. -/
+
+* `m` is not a sub-σ-algebra of `m₀`,
+* `μ` is not σ-finite with respect to `m`,
+* `f` is not integrable. -/
 @[wikidata Q772232]
-noncomputable irreducible_def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
+noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then
     if h : SigmaFinite (μ.trim hm) ∧ Integrable f μ then
       if StronglyMeasurable[m] f then f
@@ -157,7 +157,7 @@ theorem condExp_ae_eq_condExpL1 [CompleteSpace E]
   · rw [ite_eq_left hfi]
     by_cases hfm : StronglyMeasurable[m] f
     · rw [ite_eq_left hfm]
-      exact (condExpL1_of_aestronglyMeasurable' hfm.aestronglyMeasurable hfi).symm
+      exact (condExpL1_of_aestronglyMeasurable hfm.aestronglyMeasurable hfi).symm
     · rw [ite_eq_right hfm]
       exact aestronglyMeasurable_condExpL1.ae_eq_mk.symm
   rw [ite_eq_right hfi, condExpL1_undef hfi]
@@ -213,11 +213,14 @@ lemma condExp_congr_ae_trim (hm : m ≤ m₀) (hfg : f =ᵐ[μ] g) :
   StronglyMeasurable.ae_eq_trim_of_stronglyMeasurable hm
     stronglyMeasurable_condExp stronglyMeasurable_condExp (condExp_congr_ae hfg)
 
-theorem condExp_of_aestronglyMeasurable' (hm : m ≤ m₀) [hμm : SigmaFinite (μ.trim hm)] {f : α → E}
+theorem condExp_of_aestronglyMeasurable (hm : m ≤ m₀) [hμm : SigmaFinite (μ.trim hm)] {f : α → E}
     (hf : AEStronglyMeasurable[m] f μ) (hfi : Integrable f μ) : μ[f | m] =ᵐ[μ] f := by
   refine ((condExp_congr_ae hf.ae_eq_mk).trans ?_).trans hf.ae_eq_mk.symm
   rw [condExp_of_stronglyMeasurable hm hf.stronglyMeasurable_mk
     ((integrable_congr hf.ae_eq_mk).mp hfi)]
+
+@[deprecated (since := "2026-11-23")]
+alias condExp_of_aestronglyMeasurable' := MeasureTheory.condExp_of_aestronglyMeasurable
 
 @[fun_prop]
 theorem integrable_condExp : Integrable (μ[f | m]) μ := by
@@ -240,7 +243,7 @@ theorem integral_condExp (hm : m ≤ m₀) [hμm : SigmaFinite (μ.trim hm)] :
   · suffices ∫ x in Set.univ, (μ[f | m]) x ∂μ = ∫ x in Set.univ, f x ∂μ by
       simp_rw [setIntegral_univ] at this; exact this
     exact setIntegral_condExp hm hf .univ
-  simp only [condExp_of_not_integrable hf, Pi.zero_apply, integral_zero, integral_undef hf]
+  simp [condExp_of_not_integrable hf, integral_undef hf]
 
 /-- **Law of total probability** using `condExp` as conditional probability. -/
 theorem integral_condExp_indicator [mβ : MeasurableSpace β] {Y : α → β} (hY : Measurable Y)
@@ -313,8 +316,6 @@ theorem condExp_finsetSum {ι : Type*} {s : Finset ι} {f : ι → α → E}
       (integrable_finsetSum' _ <| Finset.forall_of_forall_insert hf) _).trans
         ((EventuallyEq.refl _ _).add <| heq <| Finset.forall_of_forall_insert hf)
 
-@[deprecated (since := "2026-04-08")] alias condExp_finset_sum := condExp_finsetSum
-
 theorem condExp_smul [NormedSpace 𝕜 E] (c : 𝕜) (f : α → E) (m : MeasurableSpace α) :
     μ[c • f | m] =ᵐ[μ] c • μ[f | m] := by
   by_cases hm : m ≤ m₀
@@ -325,7 +326,7 @@ theorem condExp_smul [NormedSpace 𝕜 E] (c : 𝕜) (f : α → E) (m : Measura
   rw [condExpL1_smul c f]
   refine (condExp_ae_eq_condExpL1 hm f).mp ?_
   refine (coeFn_smul c (condExpL1 hm μ f)).mono fun x hx1 hx2 => ?_
-  simp only [hx1, hx2, Pi.smul_apply]
+  simp [hx1, hx2]
 
 theorem condExp_neg (f : α → E) (m : MeasurableSpace α) : μ[-f | m] =ᵐ[μ] -μ[f | m] := by
   calc
@@ -447,7 +448,7 @@ theorem condExp_tsum [CompleteSpace E]
   have B : ∑' (n : ι), ‖condExpL1 hm μ (f n)‖ₑ ≠ ∞ := by
     apply (lt_of_le_of_lt ?_ hf'.lt_top).ne
     gcongr with i
-    exact (enorm_setToFun_le _ (by simp)).trans_eq (by simp)
+    exact (eNorm_setToFun_le _ (by simp)).trans_eq (by simp)
   have C := coeFn_tsum (f := fun i ↦ condExpL1 hm μ (f i)) B
   filter_upwards [A, C] with a ha h'a
   simp_all [condExpL1, setToFun_tsum]

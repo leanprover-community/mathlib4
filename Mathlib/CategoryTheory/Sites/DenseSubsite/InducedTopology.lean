@@ -26,10 +26,9 @@ Given a fully faithful cover-dense functor `G : C ⥤ (D, K)` between small site
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.2.
-* https://ncatlab.org/nlab/show/dense+sub-site
-* https://ncatlab.org/nlab/show/comparison+lemma
-
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {url}`https://ncatlab.org/nlab/show/dense+sub-site`
+* {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
 
 @[expose] public section
@@ -77,32 +76,29 @@ theorem coverPreserving_restrictedTopology : CoverPreserving (G.restrictedTopolo
     | pullback X S _ Y f ih =>
       apply K.transitive (LocallyCoverDense.functorPushforward_functorPullback_mem
         ⟨_, K.pullback_stable (G.map f) ih⟩)
-      rintro Z _ ⟨U, iUY, iZU, ⟨W, iWX, iUW, hiWX, e₁⟩, rfl⟩
+      rintro Z - ⟨U, iUY, iZU, ⟨W, iWX, iUW, hiWX, e₁⟩, rfl⟩
       rw [Sieve.pullback_comp]
       apply K.pullback_stable
       clear iZU Z
       apply K.transitive (G.functorPushforward_imageSieve_mem _ iUW)
-      rintro Z _ ⟨U₁, iU₁U, iZU₁, ⟨iU₁W, e₂⟩, rfl⟩
+      rintro Z - ⟨U₁, iU₁U, iZU₁, ⟨iU₁W, e₂⟩, rfl⟩
       rw [Sieve.pullback_comp]
       apply K.pullback_stable
       clear iZU₁ Z
       apply K.superset_covering ?_ (G.functorPushforward_equalizer_mem _
         (iU₁U ≫ iUY ≫ f) (iU₁W ≫ iWX) (by simp [e₁, e₂]))
-      rintro Z _ ⟨U₂, iU₂U₁, iZU₂, e₃ : _ = _, rfl⟩
+      rintro Z - ⟨U₂, iU₂U₁, iZU₂, e₃ : _ = _, rfl⟩
       refine ⟨_, iU₂U₁ ≫ iU₁U ≫ iUY, iZU₂, ?_, by simp⟩
       simpa [e₃] using S.downward_closed hiWX (iU₂U₁ ≫ iU₁W)
     | transitive X S R _ _ hS H' =>
       apply K.transitive hS
-      rintro Y _ ⟨Z, g, i, hg, rfl⟩
+      rintro Y - ⟨Z, g, i, hg, rfl⟩
       rw [Sieve.pullback_comp]
       apply K.pullback_stable i
       refine K.superset_covering ?_ (H' hg)
-      rintro W _ ⟨Z', g', i', hg, rfl⟩
+      rintro W - ⟨Z', g', i', hg, rfl⟩
       refine ⟨Z', g' ≫ g, i', hg, ?_⟩
       simp
-
-@[deprecated (since := "2026-05-28")]
-alias inducedTopology_coverPreserving := coverPreserving_restrictedTopology
 
 variable {G K} in
 /-- If a functor `G : C ⥤ (D, K)` is locally fully faithful and locally dense, `S` is
@@ -112,9 +108,6 @@ lemma mem_restrictedTopology_iff {X : C} {S : Sieve X} :
     S ∈ G.restrictedTopology K X ↔ S.functorPushforward G ∈ K (G.obj X) :=
   ⟨fun hS ↦ (G.coverPreserving_restrictedTopology K).cover_preserve hS,
     G.mem_restrictedTopology_of_functorPushforward_mem⟩
-
-@[deprecated (since := "2026-05-28")]
-alias mem_inducedTopology_sieves_iff := mem_restrictedTopology_iff
 
 /-- `G` is cover-lifting w.r.t. the induced topology. -/
 instance : G.IsCocontinuous (G.restrictedTopology K) K where
@@ -134,6 +127,7 @@ instance (priority := 900) [G.IsCoverDense K] : G.IsDenseSubsite (G.inducedTopol
   rw [← restrictedTopology_eq_inducedTopology]
   infer_instance
 
+omit [G.LocallyCoverDense K] in
 @[simp]
 lemma mem_inducedTopology_iff_of_isCoverDense [G.IsCoverDense K] {X : C} (S : Sieve X) :
     S ∈ G.inducedTopology K X ↔ S.functorPushforward G ∈ K (G.obj X) := by
@@ -143,7 +137,7 @@ variable (J)
 
 instance over_forget_locallyCoverDense (X : C) : (Over.forget X).LocallyCoverDense J where
   functorPushforward_functorPullback_mem Y T := by
-    convert! T.property
+    convert T.property
     ext Z f
     constructor
     · rintro ⟨_, _, g', hg, rfl⟩
@@ -151,7 +145,8 @@ instance over_forget_locallyCoverDense (X : C) : (Over.forget X).LocallyCoverDen
     · intro hf
       exact ⟨Over.mk (f ≫ Y.hom), Over.homMk f, 𝟙 _, hf, (Category.id_comp _).symm⟩
 
-/-- Cover-dense functors induce an equivalence of categories of sheaves.
+/--
+Cover-dense functors induce an equivalence of categories of sheaves.
 
 This is known as the comparison lemma. It requires that the sites are small and the value category
 is complete.
@@ -200,12 +195,6 @@ lemma toGrothendieck_comap_eq_restrictedTopology [F.Faithful] [F.Full]
         (Sieve.functorPullback_monotone _ _ (Sieve.generate_mono hle))) ?_
       rw [Sieve.generate_sieve, Sieve.functorPullback_functorPushforward_eq]
     · exact Precoverage.generate_mem_toGrothendieck (H hR)
-
-@[deprecated (since := "2026-05-28")]
-alias toGrothendieck_comap_eq_inducedTopology := toGrothendieck_comap_eq_restrictedTopology
-
-@[deprecated (since := "2026-05-28")]
-alias toGrothendieck_comap_le_inducedTopology := toGrothendieck_comap_le_restrictedTopology
 
 end Precoverage
 

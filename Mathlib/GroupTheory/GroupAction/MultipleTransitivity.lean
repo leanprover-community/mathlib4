@@ -5,11 +5,10 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.Primitive
-public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
-public import Mathlib.SetTheory.Cardinal.Embedding
-public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+
+import Mathlib.SetTheory.Cardinal.Embedding
 
 /-! # Multiple transitivity
 
@@ -18,31 +17,25 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
   if the action of `G` on `Fin n ↪ α` is pretransitive.
 
 * `MulAction.is_zero_pretransitive` : any action is 0-pretransitive
-
 * `MulAction.is_one_pretransitive_iff` :
   An action is 1-pretransitive iff it is pretransitive
-
 * `MulAction.is_two_pretransitive_iff` :
   An action is 2-pretransitive if for any `a`, `b`, `c`, `d`, such that
   `a ≠ b` and `c ≠ d`, there exist `g : G` such that `g • a = b` and `g • c = d`.
 
 * `MulAction.isPreprimitive_of_is_two_pretransitive` :
   A 2-transitive action is preprimitive
-
 * `MulAction.isMultiplyPretransitive_of_le` :
   If an action is `n`-pretransitive, then it is `m`-pretransitive for all `m ≤ n`,
   provided `α` has at least `n` elements.
 
-## Results for `SubMulAction`.
+## Results for `SubMulAction`
 
 * `SubMulAction.ofStabilizer.isPretransitive_iff_conj` shows
   that for `a`, `b` and `g` such that `g • a = b`, the actions
   of `stabilizer G a` and of `stabilizer G b` are equivalently `n`-pretransitive for all `n : ℕ`.
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff_conj hg` shows the
   same result for `n`-transitivity.
-
-
 * `SubMulAction.ofStabilizer.isMultiplyPretransitive_iff` : if the action of `G` on `α`
   is pretransitive, then it is `n.succ` pretransitive if and only if
   the action of `stabilizer G a` on `ofStabilizer G a` is `n`-pretransitive.
@@ -51,7 +44,6 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 * The permutation group is pretransitive, is multiply pretransitive,
   and is preprimitive (for its natural action)
-
 * `Equiv.Perm.eq_top_if_isMultiplyPretransitive`:
   a subgroup of `Equiv.Perm α` which is `Nat.card α - 1` pretransitive is equal to `⊤`.
 
@@ -59,7 +51,6 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 These results are results about actions on types `n ↪ α` induced by an action
 on `α`, and some results are developed in this context.
-
 -/
 
 @[expose] public section
@@ -77,37 +68,50 @@ variable (ι) in
 an equivariant map on embedding types `(ι ↪ α) → (ι ↪ β)`. -/
 @[to_additive /-- An injective equivariant map `α →ₑ[σ] β` induces
 an equivariant map on embedding types `(ι ↪ α) → (ι ↪ β)`. -/]
-def Function.Injective.mulActionHom_embedding (hf : Function.Injective f) :
+def Function.Injective.mulActionHomEmbedding (hf : Function.Injective f) :
     (ι ↪ α) →ₑ[σ] (ι ↪ β) where
   toFun x := ⟨f.toFun ∘ x.toFun, hf.comp x.inj'⟩
   map_smul' m x := by ext; simp [f.map_smul']
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding := Function.Injective.mulActionHomEmbedding
+
 @[to_additive (attr := simp)]
-theorem Function.Injective.mulActionHom_embedding_apply
+theorem Function.Injective.mulActionHomEmbedding_apply
     (hf : Function.Injective f) {x : ι ↪ α} {i : ι} :
-    hf.mulActionHom_embedding ι x i = f (x i) := rfl
+    hf.mulActionHomEmbedding ι x i = f (x i) := rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding_apply :=
+  Function.Injective.mulActionHomEmbedding_apply
 
 @[to_additive]
-theorem Function.Injective.mulActionHom_embedding_isInjective
+theorem Function.Injective.mulActionHomEmbedding_isInjective
     (hf : Function.Injective f) :
-    Function.Injective (hf.mulActionHom_embedding ι) := by
+    Function.Injective (hf.mulActionHomEmbedding ι) := by
   intro _ _ hxy
   ext
   apply hf
-  simp only [← hf.mulActionHom_embedding_apply, hxy]
+  simp only [← hf.mulActionHomEmbedding_apply, hxy]
 
-variable (hf' : Function.Bijective f)
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding_isInjective :=
+  Function.Injective.mulActionHomEmbedding_isInjective
 
 @[to_additive]
-theorem Function.Bijective.mulActionHom_embedding_isBijective (hf : Function.Bijective f) :
-    Function.Bijective (hf.injective.mulActionHom_embedding ι) := by
-  refine ⟨hf.injective.mulActionHom_embedding_isInjective, ?_⟩
+theorem Function.Bijective.mulActionHomEmbedding_isBijective (hf : Function.Bijective f) :
+    Function.Bijective (hf.injective.mulActionHomEmbedding ι) := by
+  refine ⟨hf.injective.mulActionHomEmbedding_isInjective, ?_⟩
   intro y
-  obtain ⟨g, _, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
+  obtain ⟨g, -, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
   use ⟨g ∘ y, hfg.injective.comp (EmbeddingLike.injective y)⟩
   ext
-  simp only [hf.injective.mulActionHom_embedding_apply, coeFn_mk, comp_apply]
+  simp only [hf.injective.mulActionHomEmbedding_apply, coeFn_mk, comp_apply]
   exact hfg (y _)
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Bijective.mulActionHom_embedding_isBijective :=
+  Function.Bijective.mulActionHomEmbedding_isBijective
 
 end Functoriality
 
@@ -130,11 +134,13 @@ theorem isMultiplyPretransitive_iff {n : ℕ} :
 variable {H β : Type*} [Group H] [MulAction H β] {σ : G → H}
   {f : α →ₑ[σ] β} (hf : Function.Injective f)
 
-/-- If there exists a surjective equivariant map `α →ₑ[σ] β`
+/--
+If there exists a surjective equivariant map `α →ₑ[σ] β`
 then pretransitivity descends from `n ↪ α` to `n ↪ β`.
 
 The subtlety is that if it is not injective, this map does not induce
-an equivariant map from `n ↪ α` to `n ↪ β`. -/
+an equivariant map from `n ↪ α` to `n ↪ β`.
+-/
 @[to_additive]
 theorem IsPretransitive.of_embedding {n : Type*}
     (hf : Function.Surjective f) [IsPretransitive G (n ↪ α)] :
@@ -156,7 +162,7 @@ theorem IsPretransitive.of_embedding {n : Type*}
 theorem IsPretransitive.of_embedding_congr {n : Type*}
     (hσ : Function.Surjective σ) (hf : Function.Bijective f) :
     IsPretransitive G (n ↪ α) ↔ IsPretransitive H (n ↪ β) :=
-  isPretransitive_congr hσ hf.mulActionHom_embedding_isBijective
+  isPretransitive_congr hσ hf.mulActionHomEmbedding_isBijective
 
 section Zero
 
@@ -180,13 +186,13 @@ variable {one : Type*} [Unique one]
 @[to_additive /-- For `Unique one`, the equivariant map from `one ↪ α` to `α` -/]
 def _root_.MulActionHom.oneEmbeddingMap :
     (one ↪ α) →[G] α := {
-  oneEmbeddingEquiv with
+  Equiv.embeddingUnique with
   map_smul' _ _ := rfl }
 
 @[to_additive]
 theorem _root_.MulActionHom.oneEmbeddingMap_bijective :
     Function.Bijective (oneEmbeddingMap (one := one) (G := G) (α := α)) :=
-  oneEmbeddingEquiv.bijective
+  Equiv.embeddingUnique.bijective
 
 /-- An action is `1`-pretransitive iff it is pretransitive. -/
 @[to_additive /-- An additive action is `1`-pretransitive iff it is pretransitive. -/]
@@ -236,7 +242,7 @@ theorem isPretransitive_of_is_two_pretransitive
     by_cases h : a = b
     · exact ⟨1, by simp [h]⟩
     · rw [is_two_pretransitive_iff] at h2
-      obtain ⟨g, h, _⟩ := h2 h (Ne.symm h)
+      obtain ⟨g, h, -⟩ := h2 h (Ne.symm h)
       exact ⟨g, h⟩
 
 /-- A `2`-transitive action is primitive. -/
@@ -350,7 +356,7 @@ is equivalent to one less transitivity of stabilizer of a point
 (Wielandt, th. 9.1, 1st part) -/
 @[to_additive /-- Multiple transitivity of a pretransitive action
 is equivalent to one less transitivity of stabilizer of a point
-[Wielandt, th. 9.1, 1st part][Wielandt-1964]. -/]
+{cite "Wielandt-1964"}[Wielandt, th. 9.1, 1st part]. -/]
 theorem isMultiplyPretransitive [IsPretransitive G α] {n : ℕ} {a : α} :
     IsMultiplyPretransitive G α n.succ ↔
       IsMultiplyPretransitive (stabilizer G a) (SubMulAction.ofStabilizer G a) n := by
@@ -358,11 +364,11 @@ theorem isMultiplyPretransitive [IsPretransitive G α] {n : ℕ} {a : α} :
   · obtain ⟨g, hgxy⟩ := exists_smul_eq G (ofStabilizer.snoc x) (ofStabilizer.snoc y)
     have hg : g ∈ stabilizer G a := by
       rw [DFunLike.ext_iff] at hgxy
-      convert! hgxy (last n)
+      convert hgxy (last n)
       simp [ofStabilizer.snoc_last]
     use ⟨g, hg⟩
     ext i
-    simp only [smul_apply, SubMulAction.val_smul_of_tower, subgroup_smul_def]
+    simp only [smul_apply, SetLike.val_smul, subgroup_smul_def]
     rw [← ofStabilizer.snoc_castSucc x, ← smul_apply, hgxy, ofStabilizer.snoc_castSucc]
   · -- gx • x = x1 :: a
     obtain ⟨gx, x1, hgx⟩ := exists_smul_of_last_eq G a x
@@ -373,7 +379,7 @@ theorem isMultiplyPretransitive [IsPretransitive G α] {n : ℕ} {a : α} :
     use gy⁻¹ * g * gx
     ext i
     simp only [mul_smul, smul_apply, inv_smul_eq_iff]
-    simp only [← smul_apply _ _ i, hgy, hgx]
+    simp only [← smul_apply, hgy, hgx]
     simp only [smul_apply]
     rcases Fin.eq_castSucc_or_eq_last i with ⟨i, rfl⟩ | ⟨rfl⟩
     · simp [ofStabilizer.snoc_castSucc, ← hg, SetLike.val_smul, subgroup_smul_def]
@@ -471,25 +477,25 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
     rw [← hat'] at hfs
     rw [hfs, Subgroup.index_map,
       MonoidHom.ker_eq_bot (stabilizer G a).subtype
-        (by simp only [Subgroup.coe_subtype, Subtype.coe_injective])]
+        (by simp)]
     simp only [sup_bot_eq, Subgroup.range_subtype]
     have htcard : t.ncard = k := by
       rw [← Nat.succ_inj, Nat.succ_eq_add_one, Nat.succ_eq_add_one, ← hs, hat', eq_comm]
       suffices ¬ a ∈ (Subtype.val '' t) by
-        convert! Set.ncard_insert_of_notMem this ?_
+        convert Set.ncard_insert_of_notMem this ?_
         · rw [Set.ncard_image_of_injective _ Subtype.coe_injective]
         apply Set.toFinite
       intro h
-      obtain ⟨⟨b, hb⟩, _, hb'⟩ := h
+      obtain ⟨⟨b, hb⟩, -, hb'⟩ := h
       apply hb
-      simp only [← hb', Set.mem_singleton_iff]
+      simp [← hb']
     suffices (fixingSubgroup (stabilizer G a) t).index *
       (Nat.card α - 1 - k).factorial =
         (Nat.card α - 1).factorial by
       rw [add_comm k, Nat.mul_right_comm, ← Nat.sub_sub, this, mul_comm,
         index_stabilizer_of_transitive G a]
       exact Nat.mul_factorial_pred (card_ne_zero.mpr ⟨⟨a⟩, inferInstance⟩)
-    convert! hrec (ofStabilizer.isMultiplyPretransitive.mp Hk) htcard
+    convert hrec (ofStabilizer.isMultiplyPretransitive.mp Hk) htcard
     all_goals { rw [nat_card_ofStabilizer_eq G a] }
 
 /-- For a multiply pretransitive action,
@@ -517,7 +523,7 @@ other. This is the action-form of `Equiv.Perm.exists_extending_pair`. -/
 theorem exists_smul_eq_embedding {ι : Type*} [Finite ι] {β : Type*}
     (x y : ι ↪ β) : ∃ σ : Perm β, σ • x = y := by
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair x y x.injective y.injective
-  exact ⟨σ, Function.Embedding.ext fun i => by simp [Function.Embedding.smul_apply, hσ]⟩
+  exact ⟨σ, Function.Embedding.ext fun i => by simp [hσ]⟩
 
 variable (α) in
 /-- The permutation group `Equiv.Perm α` acts `n`-pretransitively on `α` for all `n`. -/
@@ -567,7 +573,7 @@ theorem eq_top_of_isMultiplyPretransitive [Finite α] {G : Subgroup (Equiv.Perm 
   ext a
   obtain ⟨i, rfl⟩ := (hx x) a
   specialize hgk i
-  simp only [Function.Embedding.smul_apply, Equiv.Perm.smul_def] at hgk
+  simp only [smul_apply, Perm.smul_def] at hgk
   simp [← hgk, Subgroup.smul_def, Perm.smul_def]
 
 end Equiv.Perm
@@ -591,8 +597,8 @@ theorem isMultiplyPretransitive :
   rcases Int.units_eq_one_or (Equiv.Perm.sign g) with h | h
   · exact ⟨⟨g, h⟩, hg⟩
   · have : (Finset.univ.image x)ᶜ.card = 2 := by
-      rw [Finset.card_compl, Finset.univ.card_image_of_injective (by exact x.2), Finset.card_univ,
-        ← Nat.card_eq_fintype_card, Fintype.card_fin, tsub_tsub_cancel_of_le h2]
+      rw [Finset.card_compl, Finset.univ.card_image_of_injective (by exact x.inj'),
+        Finset.card_univ, ← Nat.card_eq_fintype_card, Fintype.card_fin, tsub_tsub_cancel_of_le h2]
     obtain ⟨a, b, hab, hs⟩ := Finset.card_eq_two.mp this
     refine ⟨⟨g * Equiv.swap a b, by simp [h, hab]⟩, ?_⟩
     ext i
@@ -613,7 +619,7 @@ theorem _root_.IsMultiplyPretransitive.alternatingGroup_le
   -- 2 ≤ Nat.card α
   apply Equiv.Perm.alternatingGroup_le_of_index_le_two
   -- one picks up a set of cardinality (card α - 2)
-  obtain ⟨s, _, hs⟩ :=
+  obtain ⟨s, -, hs⟩ :=
     Set.exists_subset_card_eq (s := (Set.univ : Set α)) (n := Nat.card α - 2)
       (by rw [Set.ncard_univ]; exact sub_le (Nat.card α) 2)
   rw [← hs] at hmt
@@ -625,7 +631,7 @@ theorem _root_.IsMultiplyPretransitive.alternatingGroup_le
     Subgroup.card_mul_index, ← (fixingSubgroup G s).index_mul_card,
     mul_assoc, mul_comm _ 2, ← mul_assoc]
   rw [this, Nat.card_perm]
-  refine Nat.le_mul_of_pos_right (Nat.card α)! card_pos
+  exact Nat.le_mul_of_pos_right (Nat.card α)! card_pos
 
 /-- The alternating group on 3 letters or more acts transitively. -/
 theorem isPretransitive_of_three_le_card (h : 3 ≤ Nat.card α) :
@@ -633,12 +639,14 @@ theorem isPretransitive_of_three_le_card (h : 3 ≤ Nat.card α) :
   rw [← is_one_pretransitive_iff]
   let := isMultiplyPretransitive α
   apply isMultiplyPretransitive_of_le (n := Nat.card α - 2) _ (sub_le _ _)
-  rwa [← add_le_add_iff_right 2, Nat.sub_add_cancel (le_trans (by norm_num) h)]
+  rwa [← add_le_add_iff_right 2, Nat.sub_add_cancel (le_trans (by simp) h)]
 
-/-- The action of the alternating group has trivial blocks.
+/--
+The action of the alternating group has trivial blocks.
 
 This holds for any `α`, even when `Nat.card α ≤ 2` and the action
-is not preprimitive, because it is not pretransitive. -/
+is not preprimitive, because it is not pretransitive.
+-/
 theorem isTrivialBlock_of_isBlock {B : Set α} (hB : IsBlock (alternatingGroup α) B) :
     IsTrivialBlock B := by
   rcases le_or_gt (Nat.card α) 2 with h2 | h2

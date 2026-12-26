@@ -6,7 +6,6 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Algebra.MvPolynomial.Supported
-public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Algebraic.Basic
 
 /-!
@@ -26,7 +25,6 @@ namespace MvPolynomial
 
 variable {σ : Type*} (R : Type*) [CommRing R]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem transcendental_supported_polynomial_aeval_X {i : σ} {s : Set σ} (h : i ∉ s)
     {f : R[X]} (hf : Transcendental R f) :
     Transcendental (supported R s) (Polynomial.aeval (X i : MvPolynomial σ R) f) := by
@@ -42,17 +40,17 @@ theorem transcendental_supported_polynomial_aeval_X {i : σ} {s : Set σ} (h : i
     ((optionEquivLeft R s).symm.trans (optionEquivRight R s)).toAlgHom
   let v := ((Polynomial.aeval (R := supported R s)
     (Polynomial.aeval (X i : MvPolynomial σ R) f)).restrictScalars R).comp
-      (Polynomial.mapAlgEquiv (supportedEquivMvPolynomial s).symm).toAlgHom
+      (Polynomial.mapAlgEquiv (supportedEquivMvPolynomial (R := R) s).symm).toAlgHom
   replace hf : Function.Injective u := by
     simp only [AlgHom.coe_comp, Subalgebra.coe_val,
       AlgEquiv.coe_toAlgHom, AlgEquiv.coe_trans, Function.comp_assoc, u]
     apply Subtype.val_injective.comp
     simp only [EquivLike.comp_injective]
     apply hf.comp
-    simp only [EquivLike.comp_injective, EquivLike.injective]
+    simp [EquivLike.injective]
   have h1 : Polynomial.aeval (X i : MvPolynomial σ R) = ((Subalgebra.val _).comp
       (supportedEquivMvPolynomial _).symm.toAlgHom |>.comp
-      (Polynomial.aeval (X ⟨i, s.mem_insert i⟩ : MvPolynomial ↑(insert i s) R))) := by
+      (Polynomial.aeval (X ⟨i, s.mem_insert_self i⟩ : MvPolynomial ↑(insert i s) R))) := by
     ext1; simp
   have h2 : u = v := by
     simp only [u, v, g]
@@ -68,8 +66,9 @@ theorem transcendental_polynomial_aeval_X (i : σ) {f : R[X]} (hf : Transcendent
   have := transcendental_supported_polynomial_aeval_X R (Set.notMem_empty i) hf
   let g := (Algebra.botEquivOfInjective (MvPolynomial.C_injective σ R)).symm.trans
     (Subalgebra.equivOfEq _ _ supported_empty).symm
-  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g (RingHom.id (MvPolynomial σ R))
-    Function.injective_id (by ext1; rfl), RingHom.id_apply, ← Transcendental]
+  rwa [Transcendental, ← isAlgebraic_ringHom_iff_of_comp_eq g.toRingEquiv
+      (RingHom.id (MvPolynomial σ R)) Function.injective_id (by ext1; rfl), RingHom.id_apply,
+    ← Transcendental]
 
 theorem transcendental_polynomial_aeval_X_iff (i : σ) {f : R[X]} :
     Transcendental R (Polynomial.aeval (X i : MvPolynomial σ R) f) ↔ Transcendental R f := by
@@ -90,7 +89,7 @@ theorem transcendental_supported_polynomial_aeval_X_iff
   · rw [← transcendental_polynomial_aeval_X_iff R i]
     refine h.restrictScalars fun _ _ heq ↦ MvPolynomial.C_injective σ R ?_
     simp_rw [← MvPolynomial.algebraMap_eq]
-    exact congr($(heq).1)
+    congrm $(heq).val
 
 theorem transcendental_supported_X {i : σ} {s : Set σ} (h : i ∉ s) :
     Transcendental (supported R s) (X i : MvPolynomial σ R) := by

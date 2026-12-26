@@ -5,13 +5,12 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 public import Mathlib.AlgebraicTopology.DoldKan.Decomposition
+public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 public import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 public import Mathlib.CategoryTheory.Idempotents.KaroubiKaroubi
 
 /-!
-
 # N₁ and N₂ reflect isomorphisms
 
 In this file, it is shown that the functors
@@ -20,13 +19,13 @@ In this file, it is shown that the functors
 reflect isomorphisms for any preadditive category `C`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 public section
 
+open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents Opposite
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents Opposite Simplicial
+open scoped Simplicial
 
 namespace AlgebraicTopology
 
@@ -36,8 +35,6 @@ variable {C : Type*} [Category* C] [Preadditive C]
 
 open MorphComponents
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance : (N₁ : SimplicialObject C ⥤ Karoubi (ChainComplex C ℕ)).ReflectsIsomorphisms :=
   ⟨fun {X Y} f => by
     intro
@@ -83,7 +80,7 @@ theorem compatibility_N₂_N₁_karoubi :
       · rfl
       · dsimp
         simp only [karoubi_PInfty_f, comp_id, PInfty_f_naturality, id_comp]
-    · rintro _ n (rfl : n + 1 = _)
+    · rintro - n (rfl : n + 1 = _)
       ext
       have h := (AlternatingFaceMapComplex.map P.p).comm (n + 1) n
       dsimp [N₂, karoubiChainComplexEquivalence,

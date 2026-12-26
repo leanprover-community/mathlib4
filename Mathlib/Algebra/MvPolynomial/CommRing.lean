@@ -19,27 +19,25 @@ This file does not define any new operations, but proves some of these stronger 
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommRing R]` (the coefficients)
+* `R : Type*` `[CommRing R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
-
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
-open Set Function Finsupp
+open Function Finsupp AddMonoidAlgebra
 
 universe u v
 
@@ -47,7 +45,7 @@ variable {R : Type u} {S : Type v}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {a a' : R} {n m : σ}
 
 section CommRing
 
@@ -64,13 +62,13 @@ theorem C_sub : (C (a - a') : MvPolynomial σ R) = C a - C a' :=
 theorem C_neg : (C (-a) : MvPolynomial σ R) = -C a :=
   map_neg _ _
 
-@[simp]
-theorem coeff_neg (m : σ →₀ ℕ) (p : MvPolynomial σ R) : coeff m (-p) = -coeff m p :=
-  Finsupp.neg_apply _ _
+@[deprecated AddMonoidAlgebra.coeff_neg +typeChanged (since := "2026-10-06")]
+protected theorem coeff_neg (m : σ →₀ ℕ) (p : MvPolynomial σ R) : (-p).coeff m = -p.coeff m := by
+  simp
 
-@[simp, grind =]
-theorem coeff_sub (m : σ →₀ ℕ) (p q : MvPolynomial σ R) : coeff m (p - q) = coeff m p - coeff m q :=
-  Finsupp.sub_apply _ _ _
+@[deprecated AddMonoidAlgebra.coeff_sub +typeChanged (since := "2026-10-06")]
+protected theorem coeff_sub (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
+  (p - q).coeff m = p.coeff m - q.coeff m := by simp
 
 @[simp] lemma support_neg : (-p).support = p.support := by ext; simp
 
@@ -83,16 +81,15 @@ variable {σ} (p)
 /-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p` and `d ≠ d'`,
 removes `d` from the support. -/
 theorem notMem_support_sub_monomial_sub_monomial (d d' : σ →₀ ℕ) (c : R)
-    (hdd' : d ≠ d') (hc : coeff d p = c) :
+    (hdd' : d ≠ d') (hc : p.coeff d = c) :
     d ∉ (p - (monomial d c - monomial d' c)).support := by
   classical
-  rw [notMem_support_iff, coeff_sub, coeff_sub, coeff_monomial, coeff_monomial,
-    ite_eq_left rfl, ite_eq_right hdd'.symm, sub_zero, hc, sub_self]
+  simp [hdd', hc]
 
 /-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p` and `d ≠ d'`,
 leaves the support inside `p.support.erase d ∪ {d'}`. -/
 theorem support_sub_monomial_sub_monomial_subset [DecidableEq σ] (d d' : σ →₀ ℕ) (c : R)
-    (hdd' : d ≠ d') (hc : coeff d p = c) :
+    (hdd' : d ≠ d') (hc : p.coeff d = c) :
     (p - (monomial d c - monomial d' c)).support ⊆ p.support.erase d ∪ {d'} := by
   classical
   intro x hx
@@ -109,7 +106,7 @@ theorem support_sub_monomial_sub_monomial_subset [DecidableEq σ] (d d' : σ →
   rw [support_monomial] at h2
   split_ifs at h2
   · exact absurd h2 (Finset.notMem_empty _)
-  exact Finset.mem_union_right _ (by rwa [Finset.mem_singleton] at h2 ⊢)
+  exact Finset.mem_union_right _ (by rw [Finset.mem_singleton] at h2 ⊢; assumption)
 
 section Degrees
 
@@ -117,7 +114,6 @@ section Degrees
 theorem degrees_neg (p : MvPolynomial σ R) : (-p).degrees = p.degrees := by
   rw [degrees, support_neg]; rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem degrees_sub_le [DecidableEq σ] {p q : MvPolynomial σ R} :
     (p - q).degrees ≤ p.degrees ∪ q.degrees := by
   simpa [degrees_def] using! AddMonoidAlgebra.supDegree_sub_le
@@ -142,13 +138,13 @@ section Vars
 theorem vars_neg : (-p).vars = p.vars := by simp [vars, degrees_neg]
 
 theorem vars_sub_subset [DecidableEq σ] : (p - q).vars ⊆ p.vars ∪ q.vars := by
-  convert! vars_add_subset p (-q) using 2 <;> simp [sub_eq_add_neg]
+  convert vars_add_subset p (-q) using 2 <;> simp [sub_eq_add_neg]
 
 @[simp]
 theorem vars_sub_of_disjoint [DecidableEq σ] (hpq : Disjoint p.vars q.vars) :
     (p - q).vars = p.vars ∪ q.vars := by
   rw [← vars_neg q] at hpq
-  convert! vars_add_of_disjoint hpq using 2 <;> simp [sub_eq_add_neg]
+  convert vars_add_of_disjoint hpq using 2 <;> simp [sub_eq_add_neg]
 
 end Vars
 
@@ -196,18 +192,18 @@ def homEquiv : (MvPolynomial σ ℤ →+* S) ≃ (σ → S) where
   toFun f := f ∘ X
   invFun f := eval₂Hom (Int.castRingHom S) f
   left_inv _ := RingHom.ext <| eval₂Hom_X _ _
-  right_inv f := funext fun x => by simp only [coe_eval₂Hom, Function.comp_apply, eval₂_X]
+  right_inv f := funext fun x => by simp
 
 end Eval
 
 section DegreeOf
 
 theorem degreeOf_sub_lt {x : σ} {f g : MvPolynomial σ R} {k : ℕ} (h : 0 < k)
-    (hf : ∀ m : σ →₀ ℕ, m ∈ f.support → k ≤ m x → coeff m f = coeff m g)
-    (hg : ∀ m : σ →₀ ℕ, m ∈ g.support → k ≤ m x → coeff m f = coeff m g) :
+    (hf : ∀ m : σ →₀ ℕ, m ∈ f.support → k ≤ m x → f.coeff m = g.coeff m)
+    (hg : ∀ m : σ →₀ ℕ, m ∈ g.support → k ≤ m x → f.coeff m = g.coeff m) :
     degreeOf x (f - g) < k := by
   rw [degreeOf_lt_iff h]
-  grind [degreeOf_lt_iff]
+  grind [coeff_sub_apply]
 
 end DegreeOf
 
@@ -215,7 +211,7 @@ section TotalDegree
 
 @[simp]
 theorem totalDegree_neg (a : MvPolynomial σ R) : (-a).totalDegree = a.totalDegree := by
-  simp only [totalDegree, support_neg]
+  simp [totalDegree]
 
 theorem totalDegree_sub (a b : MvPolynomial σ R) :
     (a - b).totalDegree ≤ max a.totalDegree b.totalDegree :=
