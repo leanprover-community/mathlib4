@@ -332,6 +332,110 @@ info:
 
 end OEIS
 
+namespace Arxiv
+
+@[arxiv 2401.12345 "Theorem 3.2"]
+theorem test : 1 + 1 = 2 := by
+  rfl
+
+@[arxiv 0706.0001v2]
+theorem versioned : True := .intro
+
+@[arxiv math/0211159]
+theorem oldStyle : True := .intro
+
+set_option doc.verso true in
+@[arxiv hep-th/9901001 "A vacuous comment"]
+theorem versoOldStyle : True := .intro
+
+/--
+info: some ([arXiv 2401\.12345](https://arxiv.org/abs/2401.12345) (Theorem 3.2))
+-/
+#guard_msgs in
+run_cmd
+  Lean.logInfo m!"{← Lean.findDocString? (← Lean.getEnv) ``Arxiv.test}"
+
+/--
+info: some ([arXiv hep-th/9901001](https://arxiv.org/abs/hep-th/9901001) \(A vacuous comment\))
+-/
+#guard_msgs in
+run_cmd
+  Lean.logInfo m!"{← Lean.findDocString? (← Lean.getEnv) ``Arxiv.versoOldStyle}"
+
+/--
+info:
+[arXiv 0706.0001v2](https://arxiv.org/abs/0706.0001v2) corresponds to declaration `versioned`.
+[arXiv 2401.12345](https://arxiv.org/abs/2401.12345) corresponds to declaration `test`. (Theorem 3.2)
+[arXiv hep-th/9901001](https://arxiv.org/abs/hep-th/9901001) corresponds to declaration `versoOldStyle`. (A vacuous comment)
+[arXiv math/0211159](https://arxiv.org/abs/math/0211159) corresponds to declaration `oldStyle`.
+-/
+#guard_msgs in
+#arxiv_tags
+
+-- `arxiv` must remain usable as an identifier.
+example (arxiv : Nat) : Nat := arxiv
+
+/-- info: 1412.1234 -/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "1412.1234"
+
+/-- info: 1501.00001v12 -/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "1501.00001v12"
+
+/-- info: math-ph/0703001 -/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "math-ph/0703001"
+
+/--
+error: <input>:1:9: arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN (from January 2015), e.g. 2401.12345.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "1501.1234"
+
+/--
+error: <input>:1:10: arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN (from January 2015), e.g. 2401.12345.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "1412.12345"
+
+/--
+error: <input>:1:9: arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN (from January 2015), e.g. 2401.12345.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "0703.1234"
+
+/--
+error: <input>:1:10: arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN (from January 2015), e.g. 2401.12345.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "2413.12345"
+
+/--
+error: <input>:1:12: arXiv versions must be the letter v followed by a positive number, e.g. v2.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "2401.12345v0"
+
+/--
+error: <input>:1:11: arXiv ids must be YYMM.NNNN (April 2007 to December 2014) or YYMM.NNNNN (from January 2015), e.g. 2401.12345.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "2401.12345v"
+
+/--
+error: <input>:1:12: Old-style arXiv ids must be archive/YYMMNNN (until March 2007), e.g. math/0211159.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "math/0804001"
+
+/--
+error: <input>:1:11: Old-style arXiv ids must be archive/YYMMNNN (until March 2007), e.g. math/0211159.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "math/021115"
+
+/--
+error: <input>:1:15: Old-style arXiv ids are written without the subject class, e.g. math/0211159.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "math.AG/0211159"
+
+/--
+error: <input>:1:5: arXiv ids must look like 2401.12345 or math/0211159.
+-/
+#guard_msgs in #parse Mathlib.CrossRef.arxivIdFn => "arXiv:2401.12345"
+
+end Arxiv
+
 section errors
 
 open Lean Parser Mathlib.CrossRef
