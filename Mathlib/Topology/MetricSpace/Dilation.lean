@@ -12,7 +12,7 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 /-!
 # Dilations
 
-We define dilations, i.e., maps between emetric spaces that satisfy
+We define dilations, i.e., maps between types with an extended distance that satisfy
 `edist (f x) (f y) = r * edist x y` for some `r ∉ {0, ∞}`.
 
 The value `r = 0` is not allowed because we want dilations of (e)metric spaces to be automatically
@@ -34,9 +34,8 @@ infinite distance.
 The type of dilations defined in this file are also referred to as "similarities" or "similitudes"
 by other authors. The name `Dilation` was chosen to match the Wikipedia name.
 
-Since a lot of elementary properties don't require `eq_of_dist_eq_zero` we start setting up the
-theory for `PseudoEMetricSpace` and we specialize to `PseudoMetricSpace` and `MetricSpace` when
-needed.
+The definition only requires `EDist`. We add weak pseudoemetric, pseudoemetric, or metric space
+assumptions when they are needed.
 
 ## TODO
 
@@ -58,7 +57,7 @@ open scoped ENNReal NNReal
 
 section Defs
 
-variable (X : Type*) (Y : Type*) [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+variable (X' : Type*) (Y' : Type*) [EDist X'] [EDist Y']
 
 /-- A dilation is a map that uniformly scales the edistance between any two points. -/
 structure Dilation where
@@ -67,14 +66,14 @@ structure Dilation where
 
   Do NOT use directly. Use the coercion instead.
   -/
-  toFun : X → Y
-  edist_eq' : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X, edist (toFun x) (toFun y) = r * edist x y
+  toFun : X' → Y'
+  edist_eq' : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X', edist (toFun x) (toFun y) = r * edist x y
 
 @[inherit_doc] infixl:25 " →ᵈ " => Dilation
 
 /-- `DilationClass F α β r` states that `F` is a type of `r`-dilations.
 You should extend this typeclass when you extend `Dilation`. -/
-class DilationClass (F : Type*) (α β : outParam Type*) [PseudoEMetricSpace α] [PseudoEMetricSpace β]
+class DilationClass (F : Type*) (α β : outParam Type*) [EDist α] [EDist β]
     [FunLike F α β] : Prop where
   edist_eq' : ∀ f : F, ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : α, edist (f x) (f y) = r * edist x y
 
@@ -82,11 +81,13 @@ end Defs
 
 namespace Dilation
 
-variable {X : Type*} {Y : Type*} {Z : Type*} {F : Type*}
+variable {F G H I J : Type*} {X Y Z : Type*} {X' Y' Z' W' : Type*} {X'' Y'' Z'' : Type*}
 
 section Setup
 
-variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+variable [EDist X] [EDist Y]
+variable [TopologicalSpace X'] [WeakPseudoEMetricSpace X']
+variable [FunLike G X' Y]
 
 @[macro_inline]
 instance funLike : FunLike (X →ᵈ Y) X Y where
@@ -141,7 +142,7 @@ theorem ratio_of_trivial [DilationClass F X Y] (f : F)
   ite_eq_left h
 
 @[nontriviality]
-theorem ratio_of_subsingleton [Subsingleton X] [DilationClass F X Y] (f : F) : ratio f = 1 :=
+theorem ratio_of_subsingleton [Subsingleton X'] [DilationClass G X' Y] (f : G) : ratio f = 1 :=
   ite_eq_left fun x y ↦ by simp [Subsingleton.elim x y]
 
 theorem ratio_ne_zero [DilationClass F X Y] (f : F) : ratio f ≠ 0 := by
@@ -172,8 +173,8 @@ theorem nnDist_eq {X Y F : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [F
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
 @[simp]
-theorem dist_eq {X Y F : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [FunLike F X Y]
-    [DilationClass F X Y] (f : F) (x y : X) :
+theorem dist_eq {X' Y' F : Type*} [PseudoMetricSpace X'] [PseudoMetricSpace Y'] [FunLike F X' Y']
+    [DilationClass F X' Y'] (f : F) (x y : X') :
     dist (f x) (f y) = ratio f * dist x y := by
   simp only [dist_nnDist, nnDist_eq, NNReal.coe_mul]
 
@@ -196,8 +197,9 @@ alias ratio_unique_of_nndist_ne_zero := ratio_unique_of_nnDist_ne_zero
 
 /-- The `ratio` is equal to the distance ratio for any two points
 with nonzero finite distance; `dist` version -/
-theorem ratio_unique_of_dist_ne_zero {X Y} {F : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
-    [FunLike F X Y] [DilationClass F X Y] {f : F} {x y : X} {r : ℝ≥0} (hxy : dist x y ≠ 0)
+theorem ratio_unique_of_dist_ne_zero {X' Y'} {F : Type*} [PseudoMetricSpace X']
+    [PseudoMetricSpace Y']
+    [FunLike F X' Y'] [DilationClass F X' Y'] {f : F} {x y : X'} {r : ℝ≥0} (hxy : dist x y ≠ 0)
     (hr : dist (f x) (f y) = r * dist x y) : r = ratio f :=
   ratio_unique_of_nnDist_ne_zero (NNReal.coe_ne_zero.1 hxy) <|
     NNReal.eq <| by rw [coe_nnDist, hr, NNReal.coe_mul, coe_nnDist]
@@ -212,8 +214,8 @@ def mkOfNNDistEq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y)
     rw [eDist_nnDist, eDist_nnDist, ← ENNReal.coe_mul, h x y]
 
 @[simp]
-theorem coe_mkOfNNDistEq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y) (h) :
-    ⇑(mkOfNNDistEq f h : X →ᵈ Y) = f :=
+theorem coe_mkOfNNDistEq {X' Y'} [PseudoMetricSpace X'] [PseudoMetricSpace Y'] (f : X' → Y') (h) :
+    ⇑(mkOfNNDistEq f h : X' →ᵈ Y') = f :=
   rfl
 
 @[simp]
@@ -224,19 +226,19 @@ theorem mk_coe_of_nnDist_eq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f
 @[deprecated (since := "2026-11-07")] alias mk_coe_of_nndist_eq := mk_coe_of_nnDist_eq
 
 /-- Alternative `Dilation` constructor when the distance hypothesis is over `dist` -/
-def mkOfDistEq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y)
-    (h : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X, dist (f x) (f y) = r * dist x y) : X →ᵈ Y :=
+def mkOfDistEq {X' Y'} [PseudoMetricSpace X'] [PseudoMetricSpace Y'] (f : X' → Y')
+    (h : ∃ r : ℝ≥0, r ≠ 0 ∧ ∀ x y : X', dist (f x) (f y) = r * dist x y) : X' →ᵈ Y' :=
   mkOfNNDistEq f <|
     h.imp fun r hr =>
       ⟨hr.1, fun x y => NNReal.eq <| by rw [coe_nnDist, hr.2, NNReal.coe_mul, coe_nnDist]⟩
 
 @[simp]
-theorem coe_mkOfDistEq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y) (h) :
-    ⇑(mkOfDistEq f h : X →ᵈ Y) = f :=
+theorem coe_mkOfDistEq {X' Y'} [PseudoMetricSpace X'] [PseudoMetricSpace Y'] (f : X' → Y') (h) :
+    ⇑(mkOfDistEq f h : X' →ᵈ Y') = f :=
   rfl
 
 @[simp]
-theorem mk_coe_of_dist_eq {X Y} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X →ᵈ Y) (h) :
+theorem mk_coe_of_dist_eq {X' Y'} [PseudoMetricSpace X'] [PseudoMetricSpace Y'] (f : X' →ᵈ Y') (h) :
     Dilation.mkOfDistEq f h = f :=
   ext fun _ => rfl
 
@@ -244,8 +246,16 @@ end Setup
 
 section PseudoEMetricDilation
 
-variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
+variable [EDist X] [EDist Y] [EDist Z]
+variable [TopologicalSpace X'] [WeakPseudoEMetricSpace X']
+  [TopologicalSpace Y'] [WeakPseudoEMetricSpace Y']
+variable [TopologicalSpace W'] [WeakEMetricSpace W']
+variable [PseudoEMetricSpace X''] [PseudoEMetricSpace Y'']
 variable [FunLike F X Y] [DilationClass F X Y]
+variable [FunLike G X' Y'] [DilationClass G X' Y']
+variable [FunLike H W' Y'] [DilationClass H W' Y']
+variable [FunLike I X'' Y''] [DilationClass I X'' Y'']
+variable [FunLike J X'' Y'] [DilationClass J X'' Y']
 variable (f : F)
 
 /-- Every isometry is a dilation of ratio `1`. -/
@@ -255,7 +265,8 @@ def _root_.Isometry.toDilation (f : X → Y) (hf : Isometry f) : X →ᵈ Y wher
   edist_eq' := ⟨1, one_ne_zero, by simpa using! hf⟩
 
 @[simp]
-lemma _root_.Isometry.toDilation_ratio {f : X → Y} {hf : Isometry f} : ratio hf.toDilation = 1 := by
+lemma _root_.Isometry.toDilation_ratio {f : X → Y} {hf : Isometry f} :
+    ratio hf.toDilation = 1 := by
   by_cases! h : ∀ x y : X, edist x y = 0 ∨ edist x y = ⊤
   · exact ratio_of_trivial hf.toDilation h
   · obtain ⟨x, y, h₁, h₂⟩ := h
@@ -274,14 +285,15 @@ theorem antilipschitzWith : AntilipschitzWith (ratio f)⁻¹ (f : X → Y) := fu
 @[deprecated (since := "2026-09-11")]
 alias antilipschitz := antilipschitzWith
 
-/-- A dilation from an emetric space is injective -/
-protected theorem injective {X : Type*} [EMetricSpace X] [FunLike F X Y] [DilationClass F X Y]
-    (f : F) :
-    Injective f :=
-  (antilipschitzWith f).injective
+/-- A dilation from a weak emetric space is injective. -/
+protected theorem injective (f : H) : Injective f := fun x y hxy => by
+  apply eq_of_edist_eq_zero
+  have h := edist_eq f x y
+  rw [hxy, edist_self] at h
+  exact (mul_eq_zero.mp h.symm).resolve_left (ENNReal.coe_ne_zero.2 (ratio_ne_zero f))
 
 /-- The identity is a dilation -/
-protected def id (X) [PseudoEMetricSpace X] : X →ᵈ X where
+protected def id (X) [EDist X] : X →ᵈ X where
   toFun := id
   edist_eq' := ⟨1, one_ne_zero, fun x y => by simp [id]⟩
 
@@ -305,7 +317,7 @@ def comp (g : Y →ᵈ Z) (f : X →ᵈ Y) : X →ᵈ Z where
   edist_eq' := ⟨ratio g * ratio f, mul_ne_zero (ratio_ne_zero g) (ratio_ne_zero f),
     fun x y => by simp_rw [Function.comp, edist_eq, ENNReal.coe_mul, mul_assoc]⟩
 
-theorem comp_assoc {W : Type*} [PseudoEMetricSpace W] (f : X →ᵈ Y) (g : Y →ᵈ Z)
+theorem comp_assoc {W : Type*} [EDist W] (f : X →ᵈ Y) (g : Y →ᵈ Z)
     (h : Z →ᵈ W) : (h.comp g).comp f = h.comp (g.comp f) :=
   rfl
 
@@ -322,7 +334,8 @@ that there exist two points in `X` at extended distance neither `0` nor `∞` be
 version works for most general spaces, see also `Dilation.ratio_comp` for a version assuming that
 `X` is a nontrivial metric space. -/
 theorem ratio_comp' {g : Y →ᵈ Z} {f : X →ᵈ Y}
-    (hne : ∃ x y : X, edist x y ≠ 0 ∧ edist x y ≠ ⊤) : ratio (g.comp f) = ratio g * ratio f := by
+    (hne : ∃ x y : X, edist x y ≠ 0 ∧ edist x y ≠ ⊤) :
+    ratio (g.comp f) = ratio g * ratio f := by
   rcases hne with ⟨x, y, hα⟩
   have hgf := (edist_eq (g.comp f) x y).symm
   simp_rw [coe_comp, Function.comp, edist_eq, ← mul_assoc, ENNReal.mul_left_inj hα.1 hα.2]
@@ -389,65 +402,67 @@ theorem cancel_left {g : Y →ᵈ Z} {f₁ f₂ : X →ᵈ Y} (hg : Injective g)
   ⟨fun h => Dilation.ext fun x => hg <| by rw [← comp_apply, h, comp_apply], fun h => h ▸ rfl⟩
 
 /-- A dilation from a metric space is a uniform inducing map -/
-theorem isUniformInducing : IsUniformInducing (f : X → Y) :=
+theorem isUniformInducing (f : I) : IsUniformInducing (f : X'' → Y'') :=
   (antilipschitzWith f).isUniformInducing (lipschitzWith f).uniformContinuous
 
-theorem tendsto_nhds_iff {ι : Type*} {g : ι → X} {a : Filter ι} {b : X} :
-    Filter.Tendsto g a (𝓝 b) ↔ Filter.Tendsto ((f : X → Y) ∘ g) a (𝓝 (f b)) :=
+theorem tendsto_nhds_iff (f : I) {ι : Type*} {g : ι → X''} {a : Filter ι} {b : X''} :
+    Filter.Tendsto g a (𝓝 b) ↔ Filter.Tendsto ((f : X'' → Y'') ∘ g) a (𝓝 (f b)) :=
   (Dilation.isUniformInducing f).isInducing.tendsto_nhds_iff
 
 /-- A dilation is continuous. -/
-theorem toContinuous : Continuous (f : X → Y) :=
+theorem toContinuous (f : J) : Continuous (f : X'' → Y') :=
   (lipschitzWith f).continuous
 
 /-- Dilations scale the diameter by `ratio f` in pseudoemetric spaces. -/
-theorem ediam_image (s : Set X) : ediam ((f : X → Y) '' s) = ratio f * ediam s := by
+theorem ediam_image (f : G) (s : Set X') :
+    ediam ((f : X' → Y') '' s) = ratio f * ediam s := by
   refine ((lipschitzWith f).ediam_image_le s).antisymm ?_
   apply ENNReal.mul_le_of_le_div'
   rw [div_eq_mul_inv, mul_comm, ← ENNReal.coe_inv]
   exacts [(antilipschitzWith f).le_mul_ediam_image s, ratio_ne_zero f]
 
 /-- A dilation scales the diameter of the range by `ratio f`. -/
-theorem ediam_range : ediam (range (f : X → Y)) = ratio f * ediam (univ : Set X) := by
+theorem ediam_range (f : G) :
+    ediam (range (f : X' → Y')) = ratio f * ediam (univ : Set X') := by
   rw [← image_univ]; exact ediam_image f univ
 
 /-- A dilation maps balls to balls and scales the radius by `ratio f`. -/
-theorem mapsTo_eball (x : X) (r : ℝ≥0∞) :
-    MapsTo (f : X → Y) (Metric.eball x r) (Metric.eball (f x) (ratio f * r)) :=
+theorem mapsTo_eball (f : G) (x : X') (r : ℝ≥0∞) :
+    MapsTo (f : X' → Y') (Metric.eball x r) (Metric.eball (f x) (ratio f * r)) :=
   fun y (hy : _ < r) ↦ by rw [Metric.mem_eball, edist_eq f y x]; gcongr <;> simp [ratio_ne_zero, *]
 
 /-- A dilation maps closed balls to closed balls and scales the radius by `ratio f`. -/
-theorem mapsTo_closedEBall (x : X) (r' : ℝ≥0∞) :
-    MapsTo (f : X → Y) (Metric.closedEBall x r') (Metric.closedEBall (f x) (ratio f * r')) :=
+theorem mapsTo_closedEBall (f : G) (x : X') (r' : ℝ≥0∞) :
+    MapsTo (f : X' → Y') (Metric.closedEBall x r') (Metric.closedEBall (f x) (ratio f * r')) :=
   fun y hy => (edist_eq f y x).trans_le <| by gcongr; exact hy
 
-theorem comp_continuousOn_iff {Z} [TopologicalSpace Z] {g : Z → X} {s : Set Z} :
-    ContinuousOn ((f : X → Y) ∘ g) s ↔ ContinuousOn g s :=
+theorem comp_continuousOn_iff (f : I) {σ} [TopologicalSpace σ] {g : σ → X''} {s : Set σ} :
+    ContinuousOn ((f : X'' → Y'') ∘ g) s ↔ ContinuousOn g s :=
   (Dilation.isUniformInducing f).isInducing.continuousOn_iff.symm
 
-theorem comp_continuous_iff {Z} [TopologicalSpace Z] {g : Z → X} :
-    Continuous ((f : X → Y) ∘ g) ↔ Continuous g :=
+theorem comp_continuous_iff (f : I) {σ} [TopologicalSpace σ] {g : σ → X''} :
+    Continuous ((f : X'' → Y'') ∘ g) ↔ Continuous g :=
   (Dilation.isUniformInducing f).isInducing.continuous_iff.symm
 
 end PseudoEMetricDilation
 
 section EMetricDilation
 
-variable [EMetricSpace X]
-variable [FunLike F X Y]
+variable [EMetricSpace X'']
+variable [FunLike I X'' Y'']
 
 /-- A dilation from a metric space is a uniform embedding -/
-lemma isUniformEmbedding [PseudoEMetricSpace Y] [DilationClass F X Y] (f : F) :
+lemma isUniformEmbedding [PseudoEMetricSpace Y''] [DilationClass I X'' Y''] (f : I) :
     IsUniformEmbedding f :=
   (antilipschitzWith f).isUniformEmbedding (lipschitzWith f).uniformContinuous
 
 /-- A dilation from a metric space is an embedding -/
-theorem isEmbedding [PseudoEMetricSpace Y] [DilationClass F X Y] (f : F) :
-    IsEmbedding (f : X → Y) :=
+theorem isEmbedding [PseudoEMetricSpace Y''] [DilationClass I X'' Y''] (f : I) :
+    IsEmbedding (f : X'' → Y'') :=
   (Dilation.isUniformEmbedding f).isEmbedding
 
 /-- A dilation from a complete emetric space is a closed embedding -/
-lemma isClosedEmbedding [CompleteSpace X] [EMetricSpace Y] [DilationClass F X Y] (f : F) :
+lemma isClosedEmbedding [CompleteSpace X''] [EMetricSpace Y''] [DilationClass I X'' Y''] (f : I) :
     IsClosedEmbedding f :=
   (antilipschitzWith f).isClosedEmbedding (lipschitzWith f).uniformContinuous
 
@@ -455,48 +470,49 @@ end EMetricDilation
 
 /--
 Ratio of the composition `g.comp f` of two dilations is the product of their ratios. We assume
-that the domain `X` of `f` is a nontrivial metric space, otherwise
+that the domain `X''` of `f` is a nontrivial metric space, otherwise
 `Dilation.ratio f = Dilation.ratio (g.comp f) = 1` but `Dilation.ratio g` may have any value.
 
 See also `Dilation.ratio_comp'` for a version that works for more general spaces.
 -/
 @[simp]
-theorem ratio_comp [MetricSpace X] [Nontrivial X] [PseudoEMetricSpace Y]
-    [PseudoEMetricSpace Z] {g : Y →ᵈ Z} {f : X →ᵈ Y} : ratio (g.comp f) = ratio g * ratio f :=
+theorem ratio_comp [MetricSpace X''] [Nontrivial X''] [EDist Y] [EDist Z]
+    {g : Y →ᵈ Z} {f : X'' →ᵈ Y} : ratio (g.comp f) = ratio g * ratio f :=
   ratio_comp' <|
-    let ⟨x, y, hne⟩ := exists_pair_ne X; ⟨x, y, mt edist_eq_zero.1 hne, edist_ne_top _ _⟩
+    let ⟨x, y, hne⟩ := exists_pair_ne X''; ⟨x, y, mt edist_eq_zero.1 hne, edist_ne_top _ _⟩
 
 section PseudoMetricDilation
 
-variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [FunLike F X Y] [DilationClass F X Y] (f : F)
+variable [PseudoMetricSpace X'] [PseudoMetricSpace Y'] [FunLike F X' Y'] [DilationClass F X' Y']
+    (f : F)
 
 /-- A dilation scales the diameter by `ratio f` in pseudometric spaces. -/
-theorem diam_image (s : Set X) : diam ((f : X → Y) '' s) = ratio f * diam s := by
+theorem diam_image (s : Set X') : diam ((f : X' → Y') '' s) = ratio f * diam s := by
   simp [diam, ediam_image, ENNReal.toReal_mul]
 
-theorem diam_range : diam (range (f : X → Y)) = ratio f * diam (univ : Set X) := by
+theorem diam_range : diam (range (f : X' → Y')) = ratio f * diam (univ : Set X') := by
   rw [← image_univ, diam_image]
 
 /-- A dilation maps balls to balls and scales the radius by `ratio f`. -/
-theorem mapsTo_ball (x : X) (r' : ℝ) :
-    MapsTo (f : X → Y) (Metric.ball x r') (Metric.ball (f x) (ratio f * r')) :=
+theorem mapsTo_ball (x : X') (r' : ℝ) :
+    MapsTo (f : X' → Y') (Metric.ball x r') (Metric.ball (f x) (ratio f * r')) :=
   fun y hy => (dist_eq f y x).trans_lt <| by gcongr; exacts [ratio_pos _, hy]
 
 /-- A dilation maps spheres to spheres and scales the radius by `ratio f`. -/
-theorem mapsTo_sphere (x : X) (r' : ℝ) :
-    MapsTo (f : X → Y) (Metric.sphere x r') (Metric.sphere (f x) (ratio f * r')) :=
+theorem mapsTo_sphere (x : X') (r' : ℝ) :
+    MapsTo (f : X' → Y') (Metric.sphere x r') (Metric.sphere (f x) (ratio f * r')) :=
   fun y hy => Metric.mem_sphere.mp hy ▸ dist_eq f y x
 
 /-- A dilation maps closed balls to closed balls and scales the radius by `ratio f`. -/
-theorem mapsTo_closedBall (x : X) (r' : ℝ) :
-    MapsTo (f : X → Y) (Metric.closedBall x r') (Metric.closedBall (f x) (ratio f * r')) :=
+theorem mapsTo_closedBall (x : X') (r' : ℝ) :
+    MapsTo (f : X' → Y') (Metric.closedBall x r') (Metric.closedBall (f x) (ratio f * r')) :=
   fun y hy => (dist_eq f y x).trans_le <| mul_le_mul_of_nonneg_left hy (NNReal.coe_nonneg _)
 
-lemma tendsto_cobounded : Filter.Tendsto f (cobounded X) (cobounded Y) :=
+lemma tendsto_cobounded : Filter.Tendsto f (cobounded X') (cobounded Y') :=
   (Dilation.antilipschitzWith f).tendsto_cobounded
 
 @[simp]
-lemma comap_cobounded : Filter.comap f (cobounded Y) = cobounded X :=
+lemma comap_cobounded : Filter.comap f (cobounded Y') = cobounded X' :=
   le_antisymm (lipschitzWith f).comap_cobounded_le (tendsto_cobounded f).le_comap
 
 end PseudoMetricDilation
