@@ -169,3 +169,31 @@ theorem Module.FaithfullyFlat.isLocalRing [IsLocalRing B] : IsLocalRing A :=
   (algebraMap A B).domain_isLocalRing
 
 end IsLocalRing
+
+namespace PrimeSpectrum
+
+/-- The image of `Spec (S ⊗[R] T) ⟶ Spec S` is the preimage of the image of `Spec T ⟶ Spec R`. -/
+lemma range_comap_algebraMap_tensorProduct (R S T : Type*) [CommRing R]
+    [CommRing S] [CommRing T] [Algebra R S] [Algebra R T] :
+    Set.range (comap (algebraMap S (S ⊗[R] T))) =
+      comap (algebraMap R S) ⁻¹' Set.range (comap (algebraMap R T)) := by
+  ext p
+  let r := comap (algebraMap R S) p
+  rw [Set.mem_preimage, ← nontrivial_iff_mem_rangeComap, ← nontrivial_iff_mem_rangeComap]
+  let κ := p.asIdeal.ResidueField
+  let _ : Algebra r.asIdeal.ResidueField κ :=
+    (Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId R S) rfl).toRingHom.toAlgebra
+  have : IsScalarTower R r.asIdeal.ResidueField κ := .of_algebraMap_eq' <|
+    (Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId R S) rfl).comp_algebraMap.symm
+  let e₁ := AlgebraTensorModule.cancelBaseChange R S κ κ T
+  let e₂ := AlgebraTensorModule.cancelBaseChange R r.asIdeal.ResidueField κ κ T
+  rw [e₁.toEquiv.nontrivial_congr, ← e₂.toEquiv.nontrivial_congr]
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · by_contra h'
+    have : Subsingleton (r.asIdeal.ResidueField ⊗[R] T) := not_nontrivial_iff_subsingleton.mp h'
+    exact not_subsingleton (κ ⊗[r.asIdeal.ResidueField] (r.asIdeal.ResidueField ⊗[R] T))
+      inferInstance
+  · have : Nontrivial (r.asIdeal.ResidueField ⊗[R] T) := h
+    infer_instance
+
+end PrimeSpectrum

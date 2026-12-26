@@ -417,6 +417,14 @@ lemma away_of_isIdempotentElem {R S} [CommRing R] [CommRing S] [Algebra R S]
       LinearMap.mem_ker, LinearMap.toSpanSingleton_apply, sub_smul, sub_eq_zero]
     simp_rw [mul_comm e, smul_eq_mul]) H'
 
+/-- If the algebra map `(∀ i, S i) → S i` is evaluation at `i`, then `S i` is the localization
+of `∀ i, S i` away from `Pi.single i 1`. -/
+lemma away_single {ι : Type*} [DecidableEq ι] {S : ι → Type*} [∀ i, CommRing (S i)] (i : ι)
+    [Algebra (∀ i, S i) (S i)] (h : algebraMap (∀ i, S i) (S i) = Pi.evalRingHom S i) :
+    IsLocalization.Away (Pi.single i 1 : ∀ i, S i) (S i) :=
+  away_of_isIdempotentElem (by simp [IsIdempotentElem, ← Pi.single_mul_left])
+    (h ▸ RingHom.ker_evalRingHom _ _) (h ▸ (Pi.evalRingHom S i).surjective)
+
 instance away_fst {R S} [CommSemiring R] [CommSemiring S] :
     letI := (RingHom.fst R S).toAlgebra
     IsLocalization.Away (R := R × S) (1, 0) R :=
