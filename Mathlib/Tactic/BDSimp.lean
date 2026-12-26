@@ -14,6 +14,10 @@ import Mathlib.Init
 depended-on positions.
 -/
 
+deprecated_module "Support for `bdsimp` has been dropped: manually enable
+`set_option backward.defeqAttrib.useBackward true` if you need this functionality."
+(since := "2026-12-25")
+
 public meta section
 
 open Lean.Parser.Tactic
@@ -38,9 +42,13 @@ example (x : Fin two) : x * 0 = 0 := by
 
 This tactic supports all options supported by `dsimp`.
 -/
+@[deprecated "No replacement, use `set_option backward.defeqAttrib.useBackward true` instead"
+(since := "2026-12-25")]
 syntax (name := bdsimp) "bdsimp" optConfig (discharger)? (&" only")?
   (" [" withoutPosition((simpErase <|> simpLemma),*,?) "]")? (location)? : tactic
 
+@[deprecated "No replacement, use `set_option backward.defeqAttrib.useBackward true` instead"
+(since := "2026-12-25")]
 macro_rules
 | `(tactic|bdsimp $cfg $[$disch]? $[only%$only]? $[[$lemmas]]? $[$loc]?) =>
     `(tactic|set_option backward.defeqAttrib.useBackward true in

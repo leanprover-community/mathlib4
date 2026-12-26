@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Adjunction.Parametrized
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.Tactic.BDSimp
 
 /-!
 # Closed monoidal categories
@@ -284,13 +283,13 @@ theorem pre_comm_ihom_map {W X Y Z : C} [Closed W] [Closed X] (f : W ⟶ X) (g :
 end Pre
 
 /-- The internal hom functor given by the monoidal closed structure. -/
-@[simps]
+@[implicit_reducible, simps]
 def internalHom [MonoidalClosed C] : Cᵒᵖ ⥤ C ⥤ C where
   obj X := ihom X.unop
   map f := pre f.unop
 
 instance [MonoidalClosed C] (X : Cᵒᵖ) : (internalHom.obj X).IsRightAdjoint := by
-  bdsimp
+  dsimp
   infer_instance
 
 set_option backward.defeqAttrib.useBackward true in
