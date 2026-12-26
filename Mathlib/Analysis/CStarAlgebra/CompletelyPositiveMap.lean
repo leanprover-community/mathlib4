@@ -113,7 +113,7 @@ lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass
   rw [← mapₗ_reindexₐ] at hmain
   simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
 
-@[deprecated (since := "2026-12-26")] 
+@[deprecated (since := "2026-12-26")]
 alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg :=
   CompletelyPositiveMapClass.map_cstarMatrix_nonneg
 
