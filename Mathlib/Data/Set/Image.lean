@@ -809,6 +809,58 @@ theorem preimage_inr_image_inl (s : Set α) : Sum.inr ⁻¹' @Sum.inl α β '' s
   ext
   simp
 
+theorem preimage_inl_image_inl (s : Set α) : Sum.inl ⁻¹' @Sum.inl α β '' s = s := by
+  ext
+  simp
+
+theorem preimage_inr_image_inr (s : Set β) : Sum.inr ⁻¹' @Sum.inr α β '' s = s := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inl_inl_singleton (a : α) : Sum.inl ⁻¹' {@Sum.inl α β a} = {a} := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inl_inr_singleton (b : β) : Sum.inl ⁻¹' {@Sum.inr α β b} = ∅ := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inr_inl_singleton (a : α) : Sum.inr ⁻¹' {@Sum.inl α β a} = ∅ := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inr_inr_singleton (b : β) : Sum.inr ⁻¹' {@Sum.inr α β b} = {b} := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inl_insert_inl {a : α} {s : Set (α ⊕ β)} :
+    Sum.inl ⁻¹' insert (Sum.inl a) s = insert a (Sum.inl ⁻¹' s) := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inl_insert_inr {b : β} {s : Set (α ⊕ β)} :
+    Sum.inl ⁻¹' insert (Sum.inr b) s = Sum.inl ⁻¹' s := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inr_insert_inl {a : α} {s : Set (α ⊕ β)} :
+    Sum.inr ⁻¹' insert (Sum.inl a) s = Sum.inr ⁻¹' s := by
+  ext
+  simp
+
+@[simp]
+theorem preimage_inr_insert_inr {b : β} {s : Set (α ⊕ β)} :
+    Sum.inr ⁻¹' insert (Sum.inr b) s = insert b (Sum.inr ⁻¹' s) := by
+  ext
+  simp
+
 @[simp]
 theorem preimage_inl_range_inr : Sum.inl ⁻¹' range (Sum.inr : β → α ⊕ β) = ∅ := by
   rw [← image_univ, preimage_inl_image_inr]
