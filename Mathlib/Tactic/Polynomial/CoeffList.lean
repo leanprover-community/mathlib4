@@ -6,6 +6,8 @@ Authors: Paul Cadman, Rao Xiaojia
 module
 
 public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Polynomial.CoeffList
+public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.List.DropRight
 
@@ -19,6 +21,8 @@ A list may end in zeros, so `coeffLead p` is the leading coefficient only when i
 
 public section
 
+open Polynomial
+
 namespace Mathlib.Tactic.Polynomial
 
 variable {R : Type*}
@@ -29,19 +33,51 @@ the polynomial that `p` represents.
 `coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
 @[expose] def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
 
-/-- The coefficient list of `c • p + q`.
-
-`ofCoeffList (coeffAddSmul c p q) = c • ofCoeffList p + ofCoeffList q` -/
+/-- The coefficient list of `c • p + q`. -/
 @[expose] def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
   | [], q => q
   | x :: p, [] => c * x :: coeffAddSmul c p []
   | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
 
-/-- The coefficient list of `p * q`.
+theorem ofCoeffList_coeffAddSmul [Semiring R] (c : R) (p q : List R) :
+    ofCoeffList (coeffAddSmul c p q) = C c * ofCoeffList p + ofCoeffList q := by
+  induction p generalizing q with
+  | nil => rw [coeffAddSmul, ofCoeffList_nil, mul_zero, zero_add]
+  | cons x p ih =>
+    cases q <;>
+      simp [coeffAddSmul, ofCoeffList_cons, ih, mul_add, ← mul_assoc, X_mul_C, add_add_add_comm]
 
-`ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q` -/
+/-- The coefficient list of `p * q`. -/
 @[expose] def coeffMul [Semiring R] (p q : List R) : List R :=
   p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
+
+theorem ofCoeffList_coeffMul [Semiring R] (p q : List R) :
+    ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q := by
+  induction p with
+  | nil => rw [coeffMul, List.foldr_nil, ofCoeffList_nil, zero_mul]
+  | cons c p ih =>
+    calc ofCoeffList (coeffMul (c :: p) q)
+      _ = ofCoeffList (coeffAddSmul c q (0 :: coeffMul p q)) := rfl
+      _ = C c * ofCoeffList q + X * (ofCoeffList p * ofCoeffList q) := by
+        rw [ofCoeffList_coeffAddSmul, ofCoeffList_zero_cons, ih]
+      _ = ofCoeffList (c :: p) * ofCoeffList q := by rw [ofCoeffList_cons, add_mul, mul_assoc]
+
+/-- The derivative of the polynomial that `p` represents. -/
+@[expose] def coeffDerivative [Semiring R] (p : List R) : List R :=
+  (p.tail.zipIdx 1).map fun x => x.2 * x.1
+
+theorem ofCoeffList_coeffDerivative [Semiring R] (p : List R) :
+    ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p) := by
+  ext n
+  rw [coeff_derivative, coeff_ofCoeffList, coeff_ofCoeffList, coeffDerivative]
+  cases p with
+  | nil => simp
+  | cons c p =>
+    rw [List.tail_cons, List.getD_cons_succ, List.getD_eq_getElem?_getD, List.getElem?_map,
+      List.getElem?_zipIdx, List.getD_eq_getElem?_getD]
+    cases p[n]? with
+    | none => simp
+    | some a => simp [Nat.cast_comm, add_comm]
 
 /-- Compute the division of the polynomials that `p` and `q` represent. The coefficient arithmetic
 is `+` and `*` of `R` followed by `norm`, with `inv` for the inverse and `neg` for the negation
