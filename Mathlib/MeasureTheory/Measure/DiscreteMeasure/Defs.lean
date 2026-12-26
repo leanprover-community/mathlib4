@@ -33,10 +33,7 @@ their closure properties.
 
 `Measure.IsDiscrete` neither implies `SFinite μ` nor `MeasurableSingletonClass`. Results that need
 these properties assume them separately, typically as
-`[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`. The condition
-`MeasurableSingletonClass (NullMeasurableSpace α μ)` holds if `MeasurableSingletonClass α` does
-(`NullMeasurableSet.instMeasurableSingletonClass`). It means that every point of positive mass is a
-measurable set (`NullMeasurableSet.measurableSet_of_measure_singleton_ne_zero`).
+`[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
 
 ## Tags
 
