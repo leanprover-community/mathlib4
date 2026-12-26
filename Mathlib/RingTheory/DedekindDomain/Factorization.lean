@@ -36,13 +36,13 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
 * `Ideal.finprod_heightOneSpectrum_factorization` : The ideal `I` equals the finprod
   `∏_v v^(val_v(I))`, where `val_v(I)` denotes the multiplicity of `v` in the factorization of `I`
   and `v` runs over the maximal ideals of `R`.
-* `FractionalIdeal.finprod_heightOneSpectrum_factorization` : If `I` is a nonzero fractional ideal,
-  `a ∈ R`, and `J` is an ideal of `R` such that `I = a⁻¹J`, then `I` is equal to the product
-  `∏_v v^(val_v(J) - val_v(a))`.
+* `FractionalIdeal.finprod_heightOneSpectrum_zpow_multiplicity_sub` : If `I = J₀⁻¹ I₀` is a
+  nonzero fractional ideal, where `I₀` and `J₀` are ideals of `R`, then `I` is equal to the product
+  `∏_v v^(val_v(I₀) - val_v(J₀))`.
 * `FractionalIdeal.finprod_heightOneSpectrum_factorization'` : If `I` is a nonzero fractional
   ideal, then `I` is equal to the product `∏_v v^(val_v(I))`.
-* `FractionalIdeal.finprod_heightOneSpectrum_factorization_principal` : For a nonzero `k = r/s ∈ K`,
-  the fractional ideal `(k)` is equal to the product `∏_v v^(val_v(r) - val_v(s))`.
+* `FractionalIdeal.finprod_heightOneSpectrum_zpow_mk'` : For a nonzero `n ∈ R` and `d ∈ R⁰`,
+  the fractional ideal `(n / d)` is equal to the product `∏_v v^(val_v(n) - val_v(d))`.
 * `FractionalIdeal.finite_factors` : If `I ≠ 0`, then `val_v(I) = 0` for all but finitely many
   maximal ideals of `R`.
 * `IsDedekindDomain.exists_sup_span_eq`: For all ideals `0 < I ≤ J`,
@@ -352,8 +352,27 @@ namespace FractionalIdeal
 open Int IsLocalization
 
 open Ideal in
+/-- If `I = J₀⁻¹ I₀` is a nonzero fractional ideal, where `I₀` and `J₀` are ideals of `R`, then
+`I` is equal to the product `∏_v v ^ (multiplicity v I₀ - multiplicity v J₀)`. -/
+theorem finprod_heightOneSpectrum_zpow_multiplicity_sub {I : FractionalIdeal R⁰ K} (hI : I ≠ 0)
+    {I₀ J₀ : Ideal R} (h : I = (J₀ : FractionalIdeal R⁰ K)⁻¹ * I₀) :
+    ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
+      ((multiplicity v.asIdeal I₀ : ℤ) - multiplicity v.asIdeal J₀) = I := by
+  obtain rfl | hJ₀ := eq_or_ne J₀ 0
+  · simp [h] at hI
+  obtain rfl | hI₀ := eq_or_ne I₀ 0
+  · simp [h] at hI
+  have hv {v : HeightOneSpectrum R} : (v.asIdeal : FractionalIdeal R⁰ K) ≠ 0 := by
+    simpa using v.ne_bot
+  simp_rw [zpow_sub₀ hv]
+  rw [h, finprod_div_distrib (by fun_prop) (by fun_prop),
+    finprod_heightOneSpectrum_zpow_multiplicity _ hI₀,
+    finprod_heightOneSpectrum_zpow_multiplicity _ hJ₀, div_eq_inv_mul]
+
+open Ideal in
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `I` is equal to the product `∏_v v^(val_v(J) - val_v(a))`. -/
+@[deprecated finprod_heightOneSpectrum_zpow_multiplicity_sub +typeChanged (since := "2026-12-24")]
 theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
     {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
@@ -372,8 +391,20 @@ theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI
   intro v
   rw [← zpow_add₀ ((@coeIdeal_ne_zero R _ K _ _ _ _).mpr v.ne_bot), sub_eq_add_neg]
 
+/-- For a nonzero `n ∈ R` and `d ∈ R⁰`, the fractional ideal `(n / d)` is equal to the product
+`∏_v v ^ (multiplicity v (n) - multiplicity v (d))`. -/
+theorem finprod_heightOneSpectrum_zpow_mk' {n : R} (hn : n ≠ 0) (d : R⁰) :
+    ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
+      ((multiplicity v.asIdeal (Ideal.span {n}) : ℤ) -
+        multiplicity v.asIdeal (Ideal.span {(d : R)})) = spanSingleton R⁰ (mk' K n d) := by
+  refine finprod_heightOneSpectrum_zpow_multiplicity_sub
+    (by simp [IsFractionRing.mk'_eq_div, hn]) ?_
+  rw [coeIdeal_span_singleton, coeIdeal_span_singleton, spanSingleton_inv, ← map_mul,
+    IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
+
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
 `∏_v v^(val_v(r) - val_v(s))`. -/
+@[deprecated finprod_heightOneSpectrum_zpow_mk' +typeChanged (since := "2026-12-24")]
 theorem finprod_heightOneSpectrum_factorization_principal_fraction {n : R} (hn : n ≠ 0) (d : ↥R⁰) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
       ((Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {n} : Ideal R)).factors -
@@ -394,6 +425,7 @@ theorem finprod_heightOneSpectrum_factorization_principal_fraction {n : R} (hn :
 open Classical in
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
 `∏_v v^(val_v(r) - val_v(s))`. -/
+@[deprecated finprod_heightOneSpectrum_zpow_mk' +typeChanged (since := "2026-12-24")]
 theorem finprod_heightOneSpectrum_factorization_principal {I : FractionalIdeal R⁰ K} (hI : I ≠ 0)
     (k : K) (hk : I = spanSingleton R⁰ k) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
@@ -671,11 +703,9 @@ theorem count_mono {I J} (hI : I ≠ 0) (h : I ≤ J) : count K v J ≤ count K 
 theorem finprod_heightOneSpectrum_factorization' {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ (count K v I) = I := by
   have h := (Classical.choose_spec (Classical.choose_spec (exists_eq_spanSingleton_mul I))).2
-  conv_rhs => rw [← finprod_heightOneSpectrum_factorization hI h]
-  apply finprod_congr
-  intro w
-  apply congr_arg
-  rw [count_ne_zero K w hI]
+  simp_rw [count_ne_zero K _ hI, Ideal.count_associates_factors_eq_multiplicity]
+  exact finprod_heightOneSpectrum_zpow_multiplicity_sub hI
+    (by rwa [coeIdeal_span_singleton, spanSingleton_inv])
 
 variable {K}
 
