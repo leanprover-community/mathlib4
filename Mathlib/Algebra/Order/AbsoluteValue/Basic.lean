@@ -129,6 +129,12 @@ theorem map_one_of_isLeftRegular (h : IsLeftRegular (abv 1)) : abv 1 = 1 :=
 protected theorem map_zero : abv 0 = 0 :=
   abv.eq_zero.2 rfl
 
+protected theorem le_of_dvd [IsOrderedRing S] {x y : R} (h : ∀ x : R, x ≠ 0 → 1 ≤ abv x)
+    (hy : y ≠ 0) (hxy : x ∣ y) : abv x ≤ abv y := by
+  obtain ⟨z, rfl⟩ := hxy
+  rw [map_mul]
+  exact le_mul_of_one_le_right (abv.nonneg x) (by grind)
+
 end Semiring
 
 section Ring
@@ -253,7 +259,7 @@ instance [Nontrivial R] [IsDomain S] : MulRingNormClass (AbsoluteValue R S) R S 
 
 open Int in
 lemma apply_natAbs_eq (x : ℤ) : abv (natAbs x) = abv x := by
-  obtain ⟨_, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
+  obtain ⟨-, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
 
 open Int in
 /-- Values of an absolute value coincide on the image of `ℕ` in `R`

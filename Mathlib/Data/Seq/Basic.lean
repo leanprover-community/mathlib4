@@ -245,7 +245,7 @@ theorem append_nil (s : Seq α) : append s nil = s := by
 @[simp]
 theorem append_assoc (s t u : Seq α) : append (append s t) u = append s (append t u) := by
   apply eq_of_bisim fun s1 s2 => ∃ s t u, s1 = append (append s t) u ∧ s2 = append s (append t u)
-  · rintro _ _ ⟨s, t, u, rfl, rfl⟩
+  · rintro - - ⟨s, t, u, rfl, rfl⟩
     cases s with
     | nil =>
       cases t with
