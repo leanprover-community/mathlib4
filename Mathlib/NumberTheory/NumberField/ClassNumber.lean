@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 
+import Mathlib.RingTheory.DedekindDomain.Factorization
+
 /-!
 # Class numbers of number fields
 
@@ -118,29 +120,22 @@ theorem exists_ideal_in_class_of_norm_le (C : ClassGroup (𝓞 K)) :
 
 namespace RingOfIntegers
 
-theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le
-    (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, absNorm (I : Ideal (𝓞 K)) ≤ M K →
-      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) := by
-  rw [← classNumber_eq_one_iff, classNumber, Fintype.card_eq_one_iff]
-  refine ⟨1, fun C ↦ ?_⟩
-  obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
-  simpa [← ClassGroup.mk0_eq_one_iff] using h hI
-
 theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
     (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, (I : Ideal (𝓞 K)).IsPrime →
       absNorm (I : Ideal (𝓞 K)) ≤ M K → Submodule.IsPrincipal (I : Ideal (𝓞 K))) :
     IsPrincipalIdealRing (𝓞 K) := by
-  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le (fun I hI ↦ ?_)
-  rw [← mem_isPrincipalSubmonoid_iff,
-    ← Ideal.prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero I)]
-  refine Submonoid.multiset_prod_mem _ _ (fun J hJ ↦ mem_isPrincipalSubmonoid_iff.mp ?_)
-  by_cases hJ0 : J = 0
-  · simpa [hJ0] using! bot_isPrincipal
-  rw [← Subtype.coe_mk J (mem_nonZeroDivisors_of_ne_zero hJ0)]
-  refine h (((mem_normalizedFactors_iff (nonZeroDivisors.coe_ne_zero I)).mp hJ).1) ?_
-  exact (cast_le.mpr <| le_of_dvd (absNorm_pos_of_nonZeroDivisors I) <|
-    absNorm_dvd_absNorm_of_le <| le_of_dvd <|
-      UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hJ).trans hI
+  refine IsPrincipalIdealRing.of_isPrime_of_forall_exists (fun I ↦ absNorm I ≤ M K) ?_
+    exists_ideal_in_class_of_norm_le (fun 𝔭 h𝔭 h𝔭' ↦ h h𝔭 h𝔭')
+  intro I I' hI hd h
+  exact (cast_le.mpr (le_of_dvd (pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hI))
+    (map_dvd absNorm hd))).trans h
+
+@[deprecated isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime +typeChanged
+  (since := "2026-12-19")]
+theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le
+    (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, absNorm (I : Ideal (𝓞 K)) ≤ M K →
+      Submodule.IsPrincipal (I : Ideal (𝓞 K))) : IsPrincipalIdealRing (𝓞 K) :=
+  isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime fun _ _ hI ↦ h hI
 
 /-- Let `K` be a number field and let `M K` be the Minkowski bound of `K`.
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
@@ -209,7 +204,7 @@ theorem isPrincipalIdealRing_of_abs_discr_lt
   have : 0 < finrank ℚ K := finrank_pos -- Lean needs to know this for `positivity` to succeed
   rw [← Real.sqrt_lt (by positivity) (by positivity), mul_assoc, ← inv_mul_lt_iff₀' (by positivity),
     mul_inv, ← inv_pow, inv_div, inv_div, mul_assoc, Int.cast_abs] at h
-  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le (fun I hI ↦ ?_)
+  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime (fun I _ hI ↦ ?_)
   rw [absNorm_eq_one_iff.mp <| le_antisymm (Nat.lt_succ_iff.mp (cast_lt.mp
     (lt_of_le_of_lt hI h))) <| one_le_iff_ne_zero.mpr (absNorm_ne_zero_of_nonZeroDivisors I)]
   exact top_isPrincipal
@@ -228,7 +223,8 @@ theorem classNumber_eq : NumberField.classNumber ℚ = 1 :=
 
 end Rat
 
-@[deprecated (since := "2026-11-08")]
+@[deprecated NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  +typeChanged (since := "2026-11-08")]
 alias RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le :=
   NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le
 @[deprecated (since := "2026-11-08")]
