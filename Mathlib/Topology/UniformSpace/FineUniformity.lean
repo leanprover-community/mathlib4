@@ -56,6 +56,10 @@ theorem gc_fineUniformity :
     rw [← cauchy_iff_le]
     exact cauchy_nhds.mono h
 
+theorem le_fineUniformity [t : TopologicalSpace α] :
+    t ≤ (fineUniformity α).toTopologicalSpace :=
+  gc_fineUniformity.le_u_l t
+
 theorem fineUniformity_mono {t₁ t₂ : TopologicalSpace α} (h : t₁ ≤ t₂) :
     @fineUniformity α t₁ ≤ @fineUniformity α t₂ :=
   gc_fineUniformity.monotone_l h
@@ -66,52 +70,47 @@ theorem monotone_fineUniformity : Monotone (@fineUniformity α) :=
 theorem fineUniformity_le_iff {t : TopologicalSpace α} {u : UniformSpace α} :
     @fineUniformity α t ≤ u ↔ t ≤ u.toTopologicalSpace := gc_fineUniformity.le_iff_le
 
-theorem fineUniformity_sup {t₁ t₂ : TopologicalSpace α} :
+theorem fineUniformity_sup (t₁ t₂ : TopologicalSpace α) :
     @fineUniformity α (t₁ ⊔ t₂) = @fineUniformity α t₁ ⊔ @fineUniformity α t₂ :=
   gc_fineUniformity.l_sup
 
-theorem fineUniformity_iSup {t : ι → TopologicalSpace α} :
+theorem fineUniformity_iSup (t : ι → TopologicalSpace α) :
     @fineUniformity α (iSup t) = ⨆ i, @fineUniformity α (t i) :=
   gc_fineUniformity.l_iSup
 
-theorem fineUniformity_sSup {t : Set (TopologicalSpace α)} :
+theorem fineUniformity_sSup (t : Set (TopologicalSpace α)) :
     @fineUniformity α (sSup t) = ⨆ i ∈ t, @fineUniformity α i :=
   gc_fineUniformity.l_sSup
 
-theorem fineUniformity_iSup₂ {κ : ι → Sort*} {t : (i : ι) → κ i → TopologicalSpace α} :
+theorem fineUniformity_iSup₂ {κ : ι → Sort*} (t : (i : ι) → κ i → TopologicalSpace α) :
     @fineUniformity α (⨆ (i) (j), t i j) = ⨆ (i) (j), @fineUniformity α (t i j) :=
   gc_fineUniformity.l_iSup₂
 
+variable (α) in
+theorem fineUniformity_bot : @fineUniformity α ⊥ = ⊥ :=
+  gc_fineUniformity.l_bot
+
+variable (α) in
 theorem fineUniformity_discrete [TopologicalSpace α] [DiscreteTopology α] :
     fineUniformity α = ⊥ :=
-  ‹DiscreteTopology α›.eq_bot ▸ gc_fineUniformity.l_bot
+  ‹DiscreteTopology α›.eq_bot ▸ fineUniformity_bot α
 
+variable (α) in
 theorem toTopologicalSpace_fineUniformity_eq [TopologicalSpace α] [CompletelyRegularSpace α] :
     (fineUniformity α).toTopologicalSpace = ‹TopologicalSpace α› :=
   ((gc_fineUniformity.exists_eq_u _).mp
     (CompletelyRegularSpace.exists_uniformSpace.elim fun u hu => ⟨u, hu.symm⟩)).symm
 
-theorem fineUniformity_top : @fineUniformity α ⊤ = ⊤ := by
-  ext s
-  rw [top_uniformity, Filter.mem_top]
-  constructor
-  · rw [eq_univ_iff_forall]
-    intro h a
-    have top : ∃ (u : UniformSpace α), ⊤ = u.toTopologicalSpace :=
-      ⟨⊤, UniformSpace.toTopologicalSpace_top⟩
-    rw [gc_fineUniformity.exists_eq_u] at top
-    have comap : Prod.mk a.fst ⁻¹' s ∈
-        Filter.comap (Prod.mk a.fst) (@uniformity α (@fineUniformity α ⊤)) := by
-      rw [Filter.mem_comap_iff_compl]
-      filter_upwards [h] with x hxs ⟨u, hu, hxu⟩
-      subst hxu
-      exact hu hxs
-    rw [← @nhds_eq_comap_uniformity, ← top, nhds_top, Filter.mem_top] at comap
-    change a.snd ∈ Prod.mk a.fst ⁻¹' s
-    rw [comap]
-    exact mem_univ a.snd
-  · rintro rfl
-    exact Filter.univ_mem
+variable (α) in
+theorem fineUniformity_indiscrete [TopologicalSpace α] [IndiscreteTopology α] :
+    fineUniformity α = ⊤ :=
+  @IndiscreteTopology.eq_top_uniformSpace α (fineUniformity α)
+    (@indiscreteTopology_of_le α _ (fineUniformity α).toTopologicalSpace
+      le_fineUniformity inferInstance)
+
+variable (α) in
+theorem fineUniformity_top : @fineUniformity α ⊤ = ⊤ :=
+  let : TopologicalSpace α := ⊤; fineUniformity_indiscrete α
 
 theorem uniformContinuous_fineUniformity_iff {t : TopologicalSpace α} {u : UniformSpace β}
     {f : α → β} : UniformContinuous[@fineUniformity α t, u] f ↔
