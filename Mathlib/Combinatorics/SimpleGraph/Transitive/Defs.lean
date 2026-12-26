@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transitivity properties of graphs
 
@@ -234,5 +231,19 @@ theorem IsVertexTransitive.isEdgeTransitive_of_exists_iso_map (vt : G.IsVertexTr
   apply_fun (·.map f₂.symm) at ge₂
   simp_rw [Sym2.map_map, RelIso.symm_comp_self, Sym2.map_id, id_eq] at ge₂
   exact ge₂
+
+theorem IsVertexTransitive.isSymmetric_of_exists_iso_apply (vt : G.IsVertexTransitive)
+    (v₀ w₀ : V) (h : ∀ w, G.Adj v₀ w → ∃ f : G ≃g G, f v₀ = v₀ ∧ f w₀ = w) :
+    G.IsSymmetric := by
+  rintro ⟨⟨v₁, w₁⟩, d₁⟩ ⟨⟨v₂, w₂⟩, d₂⟩
+  obtain ⟨f₁, fv₁⟩ := vt v₁ v₀
+  obtain ⟨f₂, fv₂⟩ := vt v₂ v₀
+  obtain ⟨g₁, gv₁, gw₁⟩ := h _ (fv₁ ▸ f₁.map_adj_iff.mpr d₁)
+  obtain ⟨g₂, gv₂, gw₂⟩ := h _ (fv₂ ▸ f₂.map_adj_iff.mpr d₂)
+  refine ⟨f₁.trans g₁.symm |>.trans g₂ |>.trans f₂.symm, ?_⟩
+  simp_rw [Hom.mapDart_eq_iff, RelHom.coeFn_mk, RelIso.trans_toEquiv, Equiv.trans_apply,
+    RelIso.coe_fn_toEquiv]
+  rw [fv₁, ← gv₁, RelIso.symm_apply_apply, gv₂, ← fv₂, RelIso.symm_apply_apply]
+  simp [← gw₁, gw₂]
 
 end SimpleGraph
