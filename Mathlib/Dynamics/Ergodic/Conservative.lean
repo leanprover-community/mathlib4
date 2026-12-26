@@ -191,7 +191,7 @@ theorem preimage_limsup_preimage {α : Type*} {s : Set α} {f : α → α} {n : 
   simp only [limsup_eq_iInf_iSup_of_nat, iSup_eq_iUnion, iInf_eq_iInter, mem_preimage, mem_iInter,
     mem_iUnion, exists_prop]
   constructor <;> intro h m
-  · obtain ⟨k, _, _⟩ := h m
+  · obtain ⟨k, hkm, hkn⟩ := h m
     refine ⟨n + k, by linarith, ?_⟩
     rwa [add_comm, iterate_add_apply]
   · obtain ⟨k, hkm, hfk⟩ := h (m + n)
@@ -291,8 +291,8 @@ theorem _root_.MeasureTheory.conservative_congr {ν : Measure α} (h : ae μ = a
 
 theorem nullMeasurableSet_isRecurrent (hf : Conservative f μ) (hs : NullMeasurableSet s μ) :
     s.IsRecurrent f μ := by
-  obtain ⟨t, _, ht, s_t⟩ := hs.exists_measurable_subset_ae_eq
-  exact (isRecurrent_congr_set hf.toQuasiMeasurePreserving s_t).1 (hf.isRecurrent ht)
+  obtain ⟨t, -, ht, hst⟩ := hs.exists_measurable_subset_ae_eq
+  exact (isRecurrent_congr_set hf.toQuasiMeasurePreserving hst).1 (hf.isRecurrent ht)
 
 /-- If `f` is a conservative self-map and `s` is a null measurable set of nonzero measure,
 then there exists a point `x ∈ s` that returns to `s` under a non-zero iteration of `f`. -/
@@ -316,7 +316,7 @@ after `m` iterations of `f`. -/
 theorem exists_gt_measure_inter_ne_zero (hf : Conservative f μ) (hs : NullMeasurableSet s μ)
     (h0 : μ s ≠ 0) (N : ℕ) :
     ∃ m > N, μ (s ∩ f^[m] ⁻¹' s) ≠ 0 := by
-  obtain ⟨m, N_m, hm⟩ := (hf.frequently_measure_inter_ne_zero hs h0).forall_exists_of_atTop (N + 1)
+  obtain ⟨m, hNm, hm⟩ := (hf.frequently_measure_inter_ne_zero hs h0).forall_exists_of_atTop (N + 1)
   exact ⟨m, by linarith, hm⟩
 
 /-- Poincaré recurrence theorem: given a conservative map `f` and a measurable set `s`,
@@ -368,7 +368,7 @@ protected theorem iterate (hf : Conservative f μ) (n : ℕ) : Conservative f^[n
   · exact Conservative.id μ
   apply (conservative_iff_exists_mem_iterate_mem (hf.toQuasiMeasurePreserving.iterate (n + 1))).2
   intro s hs hs0
-  obtain ⟨x, _, hx⟩ :=
+  obtain ⟨x, -, hx⟩ :=
     (hf.frequently_ae_mem_and_frequently_image_mem hs.nullMeasurableSet hs0).exists
   /- We take a point `x ∈ s` such that `f^[k] x ∈ s` for infinitely many values of `k`,
     then we choose two of these values `k < l` such that `k ≡ l [MOD (n + 1)]`.
