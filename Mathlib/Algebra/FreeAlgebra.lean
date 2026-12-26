@@ -310,7 +310,6 @@ theorem quot_mk_eq_ι (m : X) : Quot.mk (FreeAlgebra.Rel R X) m = ι R m := (rfl
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-set_option backward.privateInPublic true in
 /-- Internal definition used to define `lift` -/
 private def liftAux (f : X → A) : FreeAlgebra R X →ₐ[R] A where
   toFun a :=
@@ -361,41 +360,36 @@ private def liftAux (f : X → A) : FreeAlgebra R X →ₐ[R] A where
     rfl
   commutes' := by tauto
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- Given a function `f : X → A` where `A` is an `R`-algebra, `lift R f` is the unique lift
 of `f` to a morphism of `R`-algebras `FreeAlgebra R X → A`. -/
 @[no_expose]
-def lift : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A) :=
-  { toFun := liftAux R
-    invFun := fun F ↦ F ∘ ι R
-    left_inv := fun f ↦ by rfl
-    right_inv := fun F ↦ by
-      ext t
-      rcases t with ⟨x⟩
-      induction x with
-      | of => rfl
-      | ofScalar x =>
-        change algebraMap _ _ x = F (algebraMap _ _ x)
-        rw [AlgHom.commutes F _]
-      | add a b ha hb =>
-        -- Porting note: it is necessary to declare fa and fb explicitly otherwise Lean refuses
-        -- to consider `Quot.mk (Rel R X) ·` as element of FreeAlgebra R X
-        let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
-        let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
-        change liftAux R (F ∘ ι R) (fa + fb) = F (fa + fb)
-        grind
-      | mul a b ha hb =>
-        let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
-        let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
-        change liftAux R (F ∘ ι R) (fa * fb) = F (fa * fb)
-        grind }
+def lift : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A) where
+  toFun := private liftAux R
+  invFun F := F ∘ ι R
+  left_inv _ := rfl
+  right_inv F := by
+    ext t
+    rcases t with ⟨x⟩
+    induction x with
+    | of => rfl
+    | ofScalar x =>
+      change algebraMap _ _ x = F (algebraMap _ _ x)
+      rw [AlgHom.commutes F _]
+    | add a b ha hb =>
+      -- Porting note: it is necessary to declare fa and fb explicitly otherwise Lean refuses
+      -- to consider `Quot.mk (Rel R X) ·` as element of FreeAlgebra R X
+      let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
+      let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
+      change liftAux R (F ∘ ι R) (fa + fb) = F (fa + fb)
+      grind
+    | mul a b ha hb =>
+      let fa : FreeAlgebra R X := Quot.mk (Rel R X) a
+      let fb : FreeAlgebra R X := Quot.mk (Rel R X) b
+      change liftAux R (F ∘ ι R) (fa * fb) = F (fa * fb)
+      grind
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
-@[simp]
-theorem liftAux_eq (f : X → A) : liftAux R f = lift R f := by
-  rw [lift]
+@[deprecated "`liftAux` is removed from public" (since := "2026-12-26")]
+theorem liftAux_eq (f : X → A) : lift R f = lift R f := by
   rfl
 
 @[simp]
