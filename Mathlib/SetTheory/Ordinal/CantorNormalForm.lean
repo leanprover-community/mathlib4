@@ -88,12 +88,12 @@ protected theorem opow_mul_add {b e x y : Ordinal} (hx : x ≠ 0) (hxb : x < b) 
   · grw [hb, Order.lt_one_iff] at hxb
     contradiction
   · have hb' := hb.ne_zero
-    rw [CNF.ne_zero b (by simp_all), log_opow_mul_add hb hx hy, log_eq_zero hxb, add_zero,
+    rw [CNF.ne_zero b (by simp_all), log_opow_mul_add hb hx hy, log_eq_zero_of_right hxb, add_zero,
       mul_add_div _ (opow_ne_zero _ hb'), Ordinal.div_eq_zero_of_lt hy, add_zero,
       mul_add_mod_self, mod_eq_of_lt hy]
 
 protected theorem of_le_one {b o : Ordinal} (hb : b ≤ 1) (ho : o ≠ 0) : CNF b o = [(0, o)] := by
-  simpa [log_of_left_le_one hb] using CNF.ne_zero b ho
+  simpa [log_eq_zero_of_left hb] using CNF.ne_zero b ho
 
 protected theorem zero_left {o : Ordinal} (ho : o ≠ 0) : CNF 0 o = [(0, o)] :=
   CNF.of_le_one zero_le_one ho
@@ -102,7 +102,7 @@ protected theorem one_left {o : Ordinal} (ho : o ≠ 0) : CNF 1 o = [(0, o)] :=
   CNF.of_le_one le_rfl ho
 
 protected theorem of_lt {b o : Ordinal} (ho : o ≠ 0) (hb : o < b) : CNF b o = [(0, o)] := by
-  rw [CNF.ne_zero b ho, log_eq_zero hb, opow_zero, div_one, mod_one, zero_right]
+  rw [CNF.ne_zero b ho, log_eq_zero_of_right hb, opow_zero, div_one, mod_one, zero_right]
 
 /-- Evaluating the Cantor normal form of an ordinal returns the ordinal. -/
 protected theorem foldr (b o : Ordinal) : (CNF b o).foldr (fun p r ↦ b ^ p.1 * p.2 + r) 0 = o := by
