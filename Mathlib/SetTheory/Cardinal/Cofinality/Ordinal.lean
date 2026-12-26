@@ -9,6 +9,7 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
 import Mathlib.Order.Bounds.Lattice
+import Mathlib.Order.Interval.Set.InitialSeg
 
 /-!
 # Cofinality of an ordinal
@@ -73,6 +74,11 @@ theorem _root_.Order.cof_Iio [LinearOrder α] [WellFoundedLT α] (x : α) :
 @[simp]
 theorem cof_Iio (o : Ordinal.{u}) : Order.cof (Iio o) = cof (lift.{u + 1} o) := by
   rw [Order.cof_Iio, typein_ordinal]
+
+@[simp]
+theorem cof_Iio_subtype {o : Ordinal.{u}} (x : Iio o) :
+    Order.cof (Iio x) = Cardinal.lift.{u + 1} x.val.cof := by
+  simp [← (principalSegIio o : _ ≤i Ordinal).cof_Iio x, cof_Iio, lift_cof]
 
 theorem cof_le_card (o : Ordinal) : cof o ≤ card o := by
   simpa using cof_le_cardinalMk o.ToType

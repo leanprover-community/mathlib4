@@ -6,6 +6,7 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
+public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 # Club sets and stationary sets
@@ -176,6 +177,11 @@ theorem iInter_of_countable {ι : Sort*} {f : ι → Set α} [Countable ι] (hα
   rw [← sInter_range]
   apply IsClub.sInter_of_countable hα (countable_range f)
   simpa
+
+protected theorem biInter {ι : Type u} {s : Set ι} {f : ι → Set α} (hα : cof α ≠ ℵ₀)
+    (hs : lift.{v} #s < lift.{u} (cof α)) (hf : ∀ i ∈ s, IsClub (f i)) : IsClub (⋂ i ∈ s, f i) := by
+  rw [Set.biInter_eq_iInter]
+  exact .iInter hα hs (by simpa)
 
 protected theorem inter (hα : cof α ≠ ℵ₀) (hs : IsClub s) (ht : IsClub t) : IsClub (s ∩ t) := by
   simpa [hs, ht] using IsClub.sInter_of_countable (s := {s, t}) hα
@@ -375,6 +381,12 @@ variable [WellFoundedLT α]
 theorem IsClub.isStationary [Nonempty α] (hα : cof α ≠ ℵ₀) (hs : IsClub s) : IsStationary s :=
   fun _ ht ↦ (hs.inter hα ht).nonempty
 
+theorem IsStationary.inter_isClub (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (ht : IsClub t) :
+    IsStationary (s ∩ t) := by
+  intro t' ht'
+  rw [inter_assoc]
+  exact hs (ht.inter hα ht')
+
 theorem isStationary_sUnion_iff {s : Set (Set α)} (hα : cof α ≠ ℵ₀) (hsα : #s < cof α) :
     IsStationary (⋃₀ s) ↔ ∃ x ∈ s, IsStationary x where
   mp h := by
@@ -425,5 +437,38 @@ theorem exists_isStationary_preimage_singleton [IsRegularCardinalOrder α] {f : 
   obtain ⟨a, hs, ha⟩ := hs <| .diag hα fun a ↦ (hg a).1
   apply (hg (f a)).2 a
   grind
+
+lemma exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof {f : α → Set α}
+    (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (hf : #(f '' s) < cof α) :
+    ∃ a, IsStationary (s ∩ f ⁻¹' {a}) := by
+  unfold IsStationary
+  by_contra!
+  choose g hg using this
+  apply (hs (.biInter hα (by simpa) fun i _ => (hg i).1)).ne_empty
+  simp_rw [eq_empty_iff_forall_notMem, mem_inter_iff, mem_iInter]
+  intro x hx
+  apply not_nonempty_iff_eq_empty.2 (hg (f x)).2
+  exists x
+  grind
+
+open Ordinal in
+/-- For a regular cardinal `c < cof α`, the set `{x | cof (Iio x) = c}` is stationary in `α`. -/
+theorem isStationary_setOfPred_cof_Iio_eq {c : Cardinal.{v}} (hc : c.IsRegular) (h : c < cof α) :
+    IsStationary {x : α | cof (Iio x) = c} := by
+  intro C hC
+  have h' : c.ord < typeLT C :=
+    (ord_lt_ord.2 (h.trans_le (cof_le hC.isCofinal))).trans_le (ord_le_type _)
+  obtain ⟨x, hx⟩ := typein_surj (· < ·) h'
+  have hx' : IsSuccLimit x := by simpa [← hx] using isSuccLimit_ord hc.aleph0_le
+  refine ⟨x.val, ?_, x.property⟩
+  rw [mem_ofPred_eq, hC.isNormal_subtypeVal.cof_Iio hx', Order.cof_Iio, hx, hc.cof_ord]
+
+/-- For regular cardinals `a < b`, the set `{o < b | cof o = a}` is stationary in `b`. -/
+lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {a b : Cardinal.{v}} (ha : a.IsRegular)
+    (hb : b.IsRegular) (h : a < b) : IsStationary {o : Iio b.ord | Ordinal.cof o = a} := by
+  have := isStationary_setOfPred_cof_Iio_eq (α := Iio b.ord) ha.lift.{v + 1}
+    (by simpa [hb.lift.cof_ord] using h)
+  convert! this with x
+  rw [Ordinal.cof_Iio_subtype, lift_inj]
 
 end WellFoundedLT
