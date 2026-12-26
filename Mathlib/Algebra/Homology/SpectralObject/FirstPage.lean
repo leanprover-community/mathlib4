@@ -75,7 +75,7 @@ noncomputable def spectralSequenceFirstPageXIso (pq : κ)
     (i₁ i₂ : ι) (hi₁ : i₁ = data.i₁ pq) (hi₂ : i₂ = data.i₂ pq)
     (n : ℤ) (hn : n = data.deg pq) :
     ((X.spectralSequence data).page r₀).X pq ≅
-      (X.H n).obj (mk₁ (homOfLE (data.le₁₂' pq hi₁ hi₂))) :=
+      (X.H n).obj (mk₁ (homOfLE (data.le₁₂_of_eq pq hi₁ hi₂))) :=
   X.spectralSequencePageXIso data _ (by rfl) _ _ _ _ _
     (by rw [hi₁, ← data.hi₀₁]) hi₁ hi₂ (by rw [hi₂, data.hi₂₃]) _ _ _ hn ≪≫
       X.EIsoH (homOfLE _) (n - 1) n (n + 1)

@@ -840,7 +840,7 @@ theorem isGreatest_Lp (f : ι → ℝ≥0) {p q : ℝ} (hpq : p.HolderConjugate 
         simp [h, hpq.ne_zero]
       simp only [Set.mem_ofPred_eq, div_rpow, ← sum_div, ← rpow_mul,
         div_mul_cancel₀ _ hpq.symm.ne_zero, rpow_one, div_le_iff₀ hf, one_mul, hpq.mul_eq_add, ←
-        rpow_sub' A, add_sub_cancel_right, le_refl, true_and, ← mul_div_assoc, B]
+        rpow_sub_of_sub_ne_zero A, add_sub_cancel_right, le_refl, true_and, ← mul_div_assoc, B]
       rw [div_eq_iff, ← rpow_add hf.ne', one_div, one_div, hpq.inv_add_inv_eq_one, rpow_one]
       simpa [hpq.symm.ne_zero] using hf.ne'
   · rintro _ ⟨g, hg, rfl⟩
@@ -1009,7 +1009,7 @@ lemma compact_inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1
     (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ f i) :
     𝔼 i ∈ s, w i * f i ≤ (𝔼 i ∈ s, w i) ^ (1 - p⁻¹) * (𝔼 i ∈ s, w i * f i ^ p) ^ p⁻¹ := by
   simp_rw [expect_eq_sum_div_card]
-  rw [div_rpow, div_rpow, div_mul_div_comm, ← rpow_add', sub_add_cancel, rpow_one]
+  rw [div_rpow, div_rpow, div_mul_div_comm, ← rpow_add_of_add_ne_zero, sub_add_cancel, rpow_one]
   · gcongr
     exact inner_le_weight_mul_Lp_of_nonneg s hp _ _ hw hf
   any_goals simp

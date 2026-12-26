@@ -31,6 +31,12 @@ variable [SeminormedGroup E] [SeminormedGroup F] {s : Set E} {a b : E} {r : ℝ}
 instance NormedGroup.to_isIsometricSMul : IsIsometricSMul E E :=
   ⟨fun a => Isometry.of_dist_eq fun b c => by simp [dist_eq_norm_inv_mul]⟩
 
+@[to_additive (attr := deprecated (since := "2026-12-26"))]
+alias smul_closedBall'' := Metric.smul_closedBall
+
+@[to_additive (attr := deprecated (since := "2026-12-26"))]
+alias smul_ball'' := Metric.smul_ball
+
 @[to_additive]
 theorem Isometry.norm_map_of_map_one {f : E → F} (hi : Isometry f) (h₁ : f 1 = 1) (x : E) :
     ‖f x‖ = ‖x‖ := by rw [← dist_one_right, ← h₁, hi.dist_eq, dist_one_right]

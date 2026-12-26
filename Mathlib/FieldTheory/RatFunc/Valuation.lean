@@ -93,10 +93,10 @@ theorem inftyValuation_of_ne_zero {x : RatFunc F} (hx : x ≠ 0) :
 /-- The valuation at infinity on `F(t)`. -/
 def inftyValuation : Valuation (RatFunc F) ℤᵐ⁰ where
   toFun := inftyValuationDef F
-  map_zero' := InftyValuation.map_zero' F
-  map_one' := InftyValuation.map_one' F
-  map_mul' := InftyValuation.map_mul' F
-  map_add_le_max' := InftyValuation.map_add_le_max' F
+  map_zero' := inftyValuationDef_zero F
+  map_one' := inftyValuationDef_one F
+  map_mul' := inftyValuationDef_mul F
+  map_add_le_max' := inftyValuationDef_add_le_max F
 
 theorem inftyValuation_apply {x : RatFunc F} : inftyValuation F x = inftyValuationDef F x :=
   rfl

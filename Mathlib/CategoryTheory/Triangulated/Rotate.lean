@@ -72,7 +72,7 @@ def Triangle.invRotate (T : Triangle C) : Triangle C :=
 
 end
 
-attribute [local simp] shift_shift_neg' shift_neg_shift'
+attribute [local simp] shift_shift_neg_map shift_neg_shift_map
   shift_shiftFunctorCompIsoId_add_neg_cancel_inv_app
   shift_shiftFunctorCompIsoId_add_neg_cancel_hom_app
 

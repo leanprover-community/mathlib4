@@ -130,7 +130,7 @@ private theorem Basis.mk_le_card_of_span_eq_top {ι : Type*} (b : Basis ι R M) 
   cases nonempty_fintype ι
   rw [Cardinal.mk_fintype ι]
   simp only [Nat.cast_le]
-  exact Basis.le_span'' b s
+  exact Basis.card_le_card_of_span_eq_top b s
 
 -- Note that if `R` satisfies the strong rank condition,
 -- this also follows from `linearIndependent_le_span` below.
@@ -141,7 +141,7 @@ theorem Module.Basis.le_span {J : Set M} (v : Basis ι R M) (hJ : span R J = ⊤
     #(range v) ≤ #J := by
   cases fintypeOrInfinite J
   · rw [← Cardinal.lift_le, Cardinal.mk_range_eq_of_injective v.injective, Cardinal.mk_fintype J]
-    convert Cardinal.lift_le.{v}.2 (basis_le_span' v hJ)
+    convert Cardinal.lift_le.{v}.2 (Basis.mk_le_card_of_span_eq_top v hJ)
     simp
   · let S : J → Set ι := fun j => ↑(v.repr j).support
     let S' : J → Set M := fun j => v '' S j
@@ -211,7 +211,7 @@ lemma LinearIndependent.finite_of_le_span_finite {ι : Type*} (v : ι → M) (i 
     let v' := fun x : (t : Set ι) => v x
     have i' : LinearIndependent R v' := i.comp _ Subtype.val_injective
     have s' : range v' ≤ span R w := (range_comp_subset_range _ _).trans s
-    simpa using linearIndependent_le_span_aux' v' i' w s'
+    simpa using linearIndependent_le_span_aux v' i' w s'
 
 /-- If `R` satisfies the strong rank condition,
 then for any linearly independent family `v : ι → M`
@@ -224,7 +224,7 @@ theorem linearIndependent_le_span' {ι : Type*} (v : ι → M) (i : LinearIndepe
   let := Fintype.ofFinite ι
   rw [Cardinal.mk_fintype]
   simp only [Nat.cast_le]
-  exact linearIndependent_le_span_aux' v i w s
+  exact linearIndependent_le_span_aux v i w s
 
 @[deprecated "Use `linearIndependent_le_span'` instead." (since := "2026-12-26")]
 theorem linearIndependent_le_span_aux' {ι : Type*} [Fintype ι] (v : ι → M)

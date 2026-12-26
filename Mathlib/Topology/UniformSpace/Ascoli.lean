@@ -28,9 +28,10 @@ a family of compact subsets of `X`, and `Y` is a uniform space.
   uniform convergence on `𝔖` and pointwise convergence on `⋃₀ 𝔖` coincide on equicontinuous
   subsets. Again, we prove multiple variations:
   * as an equality of `UniformSpace`s: `EquicontinuousOn.comap_uniformOnFun_eq`
-  * in terms of `IsUniformInducing`: `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'`
-  * in terms of `IsInducing`: `EquicontinuousOn.inducing_uniformOnFun_iff_pi'`
-  * in terms of convergence along a filter: `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'`
+  * in terms of `IsUniformInducing`:
+    `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict`
+  * in terms of `IsInducing`: `EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict`
+  * in terms of convergence along a filter: `EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict`
 * The **Arzela-Ascoli theorem** follows from the previous fact and Tykhonov's theorem.
   All of its variations can be found under the `ArzelaAscoli` namespace.
 
@@ -214,8 +215,8 @@ uniform structure on `ι`.
 In particular, pointwise convergence and compact convergence coincide on an equicontinuous
 subset of `X → Y`.
 
-Consider using `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'` and
-`EquicontinuousOn.inducing_uniformOnFun_iff_pi'` instead to avoid rewriting instances,
+Consider using `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict` and
+`EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict` instead to avoid rewriting instances,
 as well as their unprimed versions in case `𝔖` covers `X`.
 -/
 theorem EquicontinuousOn.comap_uniformOnFun_eq {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
@@ -280,7 +281,7 @@ and `F : ι → (X → Y)` a family which is equicontinuous on each `K ∈ 𝔖`
 structures of uniform convergence on `𝔖` and pointwise convergence induce the same
 uniform structure on `ι`.
 
-This is a specialization of `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi'` to
+This is a specialization of `EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict` to
 the case where `𝔖` covers `X`.
 -/
 lemma EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi [UniformSpace ι]
@@ -293,7 +294,7 @@ lemma EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi [UniformSpace ι]
   -- isomorphism of uniform spaces between `(⋃₀ 𝔖) → Y` and `X → Y`.
   let φ : ((⋃₀ 𝔖) → Y) ≃ᵤ (X → Y) := UniformEquiv.piCongrLeft (X := fun _ ↦ Y)
     (Equiv.subtypeUnivEquiv 𝔖_covers)
-  rw [EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi' 𝔖_compact F_eqcont,
+  rw [EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict 𝔖_compact F_eqcont,
       show domRestrict (⋃₀ 𝔖) ∘ F = φ.symm ∘ F by rfl]
   exact ⟨fun H ↦ φ.isUniformInducing.comp H, fun H ↦ φ.symm.isUniformInducing.comp H⟩
 
@@ -327,7 +328,7 @@ Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets, `Y`
 and `F : ι → (X → Y)` a family which is equicontinuous on each `K ∈ 𝔖`. Then, the topologies
 of uniform convergence on `𝔖` and pointwise convergence induce the same topology on `ι`.
 
-This is a specialization of `EquicontinuousOn.inducing_uniformOnFun_iff_pi'` to
+This is a specialization of `EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict` to
 the case where `𝔖` covers `X`.
 -/
 lemma EquicontinuousOn.isInducing_uniformOnFun_iff_pi [TopologicalSpace ι]
@@ -340,7 +341,7 @@ lemma EquicontinuousOn.isInducing_uniformOnFun_iff_pi [TopologicalSpace ι]
   -- homeomorphism between `(⋃₀ 𝔖) → Y` and `X → Y`.
   let φ : ((⋃₀ 𝔖) → Y) ≃ₜ (X → Y) := Homeomorph.piCongrLeft (Y := fun _ ↦ Y)
     (Equiv.subtypeUnivEquiv 𝔖_covers)
-  rw [EquicontinuousOn.inducing_uniformOnFun_iff_pi' 𝔖_compact F_eqcont,
+  rw [EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict 𝔖_compact F_eqcont,
       show domRestrict (⋃₀ 𝔖) ∘ F = φ.symm ∘ F by rfl]
   exact ⟨fun H ↦ φ.isInducing.comp H, fun H ↦ φ.symm.isInducing.comp H⟩
 
@@ -380,7 +381,7 @@ alias EquicontinuousOn.tendsto_uniformOnFun_iff_pi' :=
 on `ι`. Then, `F` tends to `f : X → Y` along `ℱ` _uniformly on each `K ∈ 𝔖`_ iff it tends to `f`
 _pointwise_ along `ℱ`.
 
-This is a specialization of `EquicontinuousOn.tendsto_uniformOnFun_iff_pi'` to the case
+This is a specialization of `EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict` to the case
 where `𝔖` covers `X`. -/
 theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K) (𝔖_covers : ⋃₀ 𝔖 = univ)
@@ -390,7 +391,7 @@ theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi
   rw [eq_univ_iff_forall] at 𝔖_covers
   let φ : ((⋃₀ 𝔖) → Y) ≃ₜ (X → Y) := Homeomorph.piCongrLeft (Y := fun _ ↦ Y)
     (Equiv.subtypeUnivEquiv 𝔖_covers)
-  rw [EquicontinuousOn.tendsto_uniformOnFun_iff_pi' 𝔖_compact F_eqcont,
+  rw [EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict 𝔖_compact F_eqcont,
       show domRestrict (⋃₀ 𝔖) ∘ F = φ.symm ∘ F by rfl,
       show domRestrict (⋃₀ 𝔖) f = φ.symm f by rfl,
       φ.symm.isInducing.tendsto_nhds_iff]
@@ -409,7 +410,7 @@ theorem EquicontinuousOn.isClosed_range_pi_of_uniformOnFun'
   -- This follows from the previous lemmas and the characterization of the closure using filters.
   simp_rw [isClosed_iff_clusterPt, ← Filter.map_top, ← mapClusterPt_def,
     mapClusterPt_iff_ultrafilter, range_comp, Subtype.coe_injective.surjective_comp_right.forall,
-    ← domRestrict_eq, ← EquicontinuousOn.tendsto_uniformOnFun_iff_pi' 𝔖_compact F_eqcont]
+    ← domRestrict_eq, ← EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict 𝔖_compact F_eqcont]
   exact fun f ⟨u, _, hu⟩ ↦ mem_image_of_mem _ <| H.mem_of_tendsto hu <|
     Eventually.of_forall mem_range_self
 
@@ -454,7 +455,7 @@ theorem ArzelaAscoli.compactSpace_of_closed_inducing [TopologicalSpace ι] {𝔖
   -- By equicontinuity, we know that the topology on `ι` is also the one induced by
   -- `domRestrict (⋃₀ 𝔖) ∘ F`.
   have : IsInducing (domRestrict (⋃₀ 𝔖) ∘ F) := by
-    rwa [EquicontinuousOn.inducing_uniformOnFun_iff_pi' 𝔖_compact F_eqcont] at F_ind
+    rwa [EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict 𝔖_compact F_eqcont] at F_ind
   -- Thus, we just have to check that the range of this map is compact.
   rw [← isCompact_univ_iff, this.isCompact_iff, image_univ]
   -- But then we are working in a product space, where compactness can easily be proven using

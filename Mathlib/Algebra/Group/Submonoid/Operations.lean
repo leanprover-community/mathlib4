@@ -875,7 +875,7 @@ alias prod_map_comap_prod' := MonoidHom.prod_map_comap_prod
 @[to_additive mker_prod_map]
 theorem mker_prod_map {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N'] (f : M →* N)
     (g : M' →* N') : mker (prodMap f g) = (mker f).prod (mker g) := by
-  rw [← comap_bot', ← comap_bot', ← comap_bot', ← prod_map_comap_prod', bot_prod_bot]
+  rw [← comap_bot', ← comap_bot', ← comap_bot', ← prod_map_comap_prod, bot_prod_bot]
 
 @[to_additive (attr := simp)]
 theorem mker_inl : mker (inl M N) = ⊥ := by

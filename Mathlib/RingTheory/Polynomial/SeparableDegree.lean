@@ -21,7 +21,8 @@ This file contains basics about the separable degree of a polynomial.
   separable contraction
 * `Irreducible.hasSeparableContraction`: any irreducible polynomial can be contracted
   to a separable polynomial
-* `HasSeparableContraction.dvd_degree'`: the degree of a separable contraction divides the degree,
+* `HasSeparableContraction.exists_degree_mul_pow_eq`:
+  the degree of a separable contraction divides the degree,
   in function of the exponential characteristic of the field
 * `HasSeparableContraction.dvd_degree` and `HasSeparableContraction.eq_degree` specialize the
   statement of `separable_degree_dvd_degree`
@@ -81,7 +82,7 @@ alias IsSeparableContraction.dvd_degree' :=
 
 theorem HasSeparableContraction.exists_degree_mul_pow_eq :
     ∃ m : ℕ, hf.degree * q ^ m = f.natDegree :=
-  (Classical.choose_spec hf).dvd_degree'
+  (Classical.choose_spec hf).exists_natDegree_mul_pow_eq
 
 @[deprecated (since := "2026-12-26")]
 alias HasSeparableContraction.dvd_degree' :=
@@ -89,13 +90,13 @@ alias HasSeparableContraction.dvd_degree' :=
 
 /-- The separable degree divides the degree. -/
 theorem HasSeparableContraction.dvd_degree : hf.degree ∣ f.natDegree :=
-  let ⟨a, ha⟩ := hf.dvd_degree'
+  let ⟨a, ha⟩ := hf.exists_degree_mul_pow_eq
   Dvd.intro (q ^ a) ha
 
 /-- In exponential characteristic one, the separable degree equals the degree. -/
 theorem HasSeparableContraction.eq_degree {f : F[X]} (hf : HasSeparableContraction 1 f) :
     hf.degree = f.natDegree := by
-  let ⟨a, ha⟩ := hf.dvd_degree'
+  let ⟨a, ha⟩ := hf.exists_degree_mul_pow_eq
   rw [← ha, one_pow a, mul_one]
 
 end CommSemiring

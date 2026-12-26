@@ -105,9 +105,9 @@ noncomputable def pageXIso (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     pageX X data r pq hr ≅ X.E
-      (homOfLE (data.le₀₁' r hr pq h₀ h₁))
-      (homOfLE (data.le₁₂' pq h₁ h₂))
-      (homOfLE (data.le₂₃' r hr pq h₂ h₃))
+      (homOfLE (data.le₀₁_of_eq r hr pq h₀ h₁))
+      (homOfLE (data.le₁₂_of_eq pq h₁ h₂))
+      (homOfLE (data.le₂₃_of_eq r hr pq h₂ h₃))
       n₀ n₁ n₂ hn₁ hn₂ :=
   eqToIso (by
     obtain rfl : n₀ = n₁ - 1 := by lia
@@ -121,7 +121,7 @@ noncomputable def pageD (r : ℤ) (pq pq' : κ) (hr : r₀ ≤ r := by lia) :
   if hpq : (c r).Rel pq pq'
     then
       X.d (homOfLE (data.le₀₁ r pq'))
-        (homOfLE (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)))
+        (homOfLE (data.le₁₂_of_eq pq' rfl (data.hc₀₂ r pq pq' hpq)))
         (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq)) (homOfLE (data.le₂₃ r pq))
         (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) (data.deg pq + 2) ≫
       (pageXIso _ _ _ _ _ _ _ _ _ rfl rfl
@@ -155,14 +155,14 @@ lemma pageD_pageD (r : ℤ) (hr : r₀ ≤ r) (pq pq' pq'' : κ) :
   by_cases hpq : (c r).Rel pq pq'
   · by_cases hpq' : (c r).Rel pq' pq''
     · rw [pageD_eq X data r hr pq pq' hpq (homOfLE (data.le₂₃ r pq''))
-          (homOfLE (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm
+          (homOfLE (data.le₁₂_of_eq pq' (data.hc₁₃ r pq' pq'' hpq').symm
           (data.hc₀₂ r pq pq' hpq))) (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq))
           (homOfLE (data.le₂₃ r pq))
           (data.hc₀₂ r pq' pq'' hpq').symm (data.hc₁₃ r pq' pq'' hpq').symm rfl rfl rfl rfl
           (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) (data.deg pq + 2) rfl,
         pageD_eq X data r hr pq' pq'' hpq' (homOfLE (data.le₀₁ r pq''))
           (homOfLE (data.le₁₂ pq'')) (homOfLE (data.le₂₃ r pq''))
-          (homOfLE (data.le₁₂' pq' (data.hc₁₃ r pq' pq'' hpq').symm (data.hc₀₂ r pq pq' hpq)))
+          (homOfLE (data.le₁₂_of_eq pq' (data.hc₁₃ r pq' pq'' hpq').symm (data.hc₀₂ r pq pq' hpq)))
           (homOfLE (data.le₀₁ r pq)) rfl rfl
           (data.hc₀₂ r pq' pq'' hpq').symm (data.hc₁₃ r pq' pq'' hpq').symm
           (data.hc₀₂ r pq pq' hpq) (data.hc₁₃ r pq pq' hpq)
@@ -229,8 +229,9 @@ variable (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r)
 namespace HomologyData
 
 lemma kf_w (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    (X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ (data.i₀_le' hrr' hr pq' hi₀' hi₀)
-      (data.le₀₁' r hr pq' hi₀ hi₁) (data.le₁₂' pq' hi₁ hi₂) (data.le₂₃' r hr pq' hi₂ hi₃)
+    (X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀)
+      (data.le₀₁_of_eq r hr pq' hi₀ hi₁) (data.le₁₂_of_eq pq' hi₁ hi₂)
+      (data.le₂₃_of_eq r hr pq' hi₂ hi₃)
         n₀ n₁ n₂ hn₁ hn₂ ≫
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁' _ _).inv) ≫
         (page X data r hr).d pq' pq'' = 0 := by
@@ -238,8 +239,8 @@ lemma kf_w (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by li
   · dsimp
     rw [pageD_eq X data r hr pq' pq'' h
       (homOfLE (by simpa only [hi₀', data.i₀_prev r r' _ _ h] using data.le₀₁ r pq''))
-      (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-      (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) rfl
+      (homOfLE (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁))
+      (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂)) (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃)) rfl
       (by rw [hi₀', data.i₀_prev r r' pq' pq'' h]) hi₀ hi₁ hi₂ hi₃ _ _ _ _ hn₁' hn₁ hn₂ rfl,
       Category.assoc, Iso.inv_hom_id_assoc, map_fourδ₁Toδ₀_d_assoc .., zero_comp]
   · rw [HomologicalComplex.shape _ _ _ h, comp_zero]
@@ -269,10 +270,11 @@ include hpq' hn₁' in
 lemma isIso_mapFourδ₁Toδ₀' (h : ¬ (c r).Rel pq' pq'')
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     IsIso (X.mapFourδ₁Toδ₀'
-      i₀' i₀ i₁ i₂ i₃ (data.i₀_le' hrr' hr pq' hi₀' hi₀) (data.le₀₁' r hr pq' hi₀ hi₁)
-        (data.le₁₂' pq' hi₁ hi₂) (data.le₂₃' r hr pq' hi₂ hi₃) n₀ n₁ n₂ hn₁ hn₂) := by
+      i₀' i₀ i₁ i₂ i₃ (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀) (data.le₀₁_of_eq r hr pq' hi₀ hi₁)
+        (data.le₁₂_of_eq pq' hi₁ hi₂) (data.le₂₃_of_eq r hr pq' hi₂ hi₃) n₀ n₁ n₂ hn₁ hn₂) := by
   apply X.isIso_map_fourδ₁Toδ₀_of_isZero ..
-  refine X.isZero_H_obj_mk₁_i₀_le' data r r' hrr' hr pq' (fun k hk ↦ ?_) _ (by lia) _ _ hi₀' hi₀
+  refine X.isZero_H_obj_mk₁_i₀_le_of_eq data r r' hrr' hr pq' (fun k hk ↦ ?_) _
+    (by lia) _ _ hi₀' hi₀
   obtain rfl := (c r).next_eq' hk
   subst hpq'
   exact h hk
@@ -287,8 +289,9 @@ lemma kfSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
       (X.dKernelSequence_exact
         (homOfLE (show data.i₀ r pq'' ≤ i₀' by
           simpa only [hi₀', data.i₀_prev r r' _ _ h] using data.le₀₁ r pq''))
-        (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-        (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) _ rfl
+        (homOfLE (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀))
+        (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁))
+        (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂)) (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃)) _ rfl
         n₀ n₁ n₂ (n₂ + 1) hn₁ hn₂ rfl)
     refine ShortComplex.isoMk (Iso.refl _)
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁')
@@ -298,9 +301,10 @@ lemma kfSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
     · simp
     · dsimp
       rw [pageD_eq X data r hr pq' pq'' h
-        (homOfLE (data.le₀₁' r hr pq'' rfl (by simpa [← data.i₀_prev r r' _ _ h])))
-        (homOfLE (data.i₀_le' hrr' hr pq' hi₀' hi₀)) (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-        (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
+        (homOfLE (data.le₀₁_of_eq r hr pq'' rfl (by simpa [← data.i₀_prev r r' _ _ h])))
+        (homOfLE (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀))
+        (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁))
+        (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂)) (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃))
         rfl (by rw [hi₀', data.i₀_prev r r' _ _ h]) hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ (n₂ + 1) hn₁',
         Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   · rw [ShortComplex.exact_iff_epi _ ((page X data r hr).shape _ _ h)]
@@ -321,12 +325,12 @@ lemma cc_w (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by li
     (page X data r hr).d pq pq' ≫
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁').hom ≫
       X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃' _ _ _
-        (data.le₃₃' hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ = 0 := by
+        (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ = 0 := by
   by_cases h : (c r).Rel pq pq'
   · dsimp
-    rw [pageD_eq X data r hr pq pq' h (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-      (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
-      (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
+    rw [pageD_eq X data r hr pq pq' h (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁))
+      (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂)) (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃))
+      (homOfLE (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃'))
       (homOfLE (by simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq))
       hi₀ hi₁ (by rw [hi₂, data.hc₀₂ r _ _ h])
       (by rw [hi₃, data.hc₁₃ r _ _ h]) (by rw [hi₃', data.i₃_next r r' _ _ h]) rfl
@@ -360,10 +364,11 @@ include hpq hn₁' in
 lemma isIso_mapFourδ₄Toδ₃' (h : ¬ (c r).Rel pq pq')
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     IsIso (X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃'
-      (data.le₀₁' r hr pq' hi₀ hi₁) (data.le₁₂' pq' hi₁ hi₂)
-      (data.le₂₃' r hr pq' hi₂ hi₃) (data.le₃₃' hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂) := by
+      (data.le₀₁_of_eq r hr pq' hi₀ hi₁) (data.le₁₂_of_eq pq' hi₁ hi₂)
+      (data.le₂₃_of_eq r hr pq' hi₂ hi₃) (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂) := by
   apply X.isIso_map_fourδ₄Toδ₃_of_isZero _ _ _ _ _ _ _ _ _ _
-  refine X.isZero_H_obj_mk₁_i₃_le' data r r' hrr' hr pq' (fun _ hk ↦ ?_) _ (by lia) _ _ hi₃ hi₃'
+  refine X.isZero_H_obj_mk₁_i₃_le_of_eq data r r' hrr' hr pq' (fun _ hk ↦ ?_) _
+    (by lia) _ _ hi₃ hi₃'
   obtain rfl := (c r).prev_eq' hk
   subst hpq
   exact h hk
@@ -376,9 +381,9 @@ lemma ccSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
   by_cases h : (c r).Rel pq pq'
   · refine ShortComplex.exact_of_iso (Iso.symm ?_)
       (X.dCokernelSequence_exact
-      (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁))
-      (homOfLE (data.le₁₂' pq' hi₁ hi₂)) (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃))
-      (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
+      (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁))
+      (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂)) (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃))
+      (homOfLE (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃'))
       (show i₃' ⟶ data.i₃ r pq from homOfLE (by
         simpa only [hi₃', data.i₃_next r r' _ _ h] using data.le₂₃ r pq)) _ rfl
       (n₀ - 1) n₀ n₁ n₂ (by simp) hn₁ hn₂)
@@ -389,9 +394,10 @@ lemma ccSc_exact (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ :=
       (pageXIso X data _ hr _ _ _ _ _ hi₀ hi₁ hi₂ hi₃ _ _ _ hn₁') (Iso.refl _) ?_ (by simp)
     dsimp
     rw [pageD_eq X data r hr pq pq' h
-          (homOfLE (data.le₀₁' r hr pq' hi₀ hi₁)) (homOfLE (data.le₁₂' pq' hi₁ hi₂))
-          (homOfLE (data.le₂₃' r hr pq' hi₂ hi₃)) (homOfLE (data.le₃₃' hrr' hr pq' hi₃ hi₃'))
-          (homOfLE (data.le₂₃' r hr pq (by rw [hi₃', data.i₃_next r r' pq pq' h]) rfl))
+          (homOfLE (data.le₀₁_of_eq r hr pq' hi₀ hi₁)) (homOfLE (data.le₁₂_of_eq pq' hi₁ hi₂))
+          (homOfLE (data.le₂₃_of_eq r hr pq' hi₂ hi₃))
+          (homOfLE (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃'))
+          (homOfLE (data.le₂₃_of_eq r hr pq (by rw [hi₃', data.i₃_next r r' pq pq' h]) rfl))
           hi₀ hi₁ (hi₂.trans (data.hc₀₂ r pq pq' h).symm)
           (hi₃.trans (data.hc₁₃ r pq pq' h).symm) (hi₃'.trans (data.i₃_next r r' pq pq' h)) rfl
           (n₀ - 1) n₀ n₁ n₂ (by have := data.hc r _ _ h; lia),
@@ -414,9 +420,9 @@ lemma fac (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia
       hi₀' hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁').ι ≫
     (cc X data r r' hrr' hr pq pq' i₀ i₁ i₂ i₃ i₃'
       hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁').π =
-  X.mapFourδ₄Toδ₃' i₀' i₁ i₂ i₃ i₃' _ _ _ (data.le₃₃' hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ ≫
+  X.mapFourδ₄Toδ₃' i₀' i₁ i₂ i₃ i₃' _ _ _ (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ ≫
     X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃'
-      (data.i₀_le' hrr' hr pq' hi₀' hi₀) _ _ _ n₀ n₁ n₂ := by
+      (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀) _ _ _ n₀ n₁ n₂ := by
   simp [← map_comp]
   rfl
 
@@ -481,8 +487,8 @@ noncomputable def spectralSequencePageXIso (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     ((X.spectralSequence data).page r).X pq ≅
-      X.E (homOfLE (data.le₀₁' r hr pq h₀ h₁)) (homOfLE (data.le₁₂' pq h₁ h₂))
-        (homOfLE (data.le₂₃' r hr pq h₂ h₃)) n₀ n₁ n₂ :=
+      X.E (homOfLE (data.le₀₁_of_eq r hr pq h₀ h₁)) (homOfLE (data.le₁₂_of_eq pq h₁ h₂))
+        (homOfLE (data.le₂₃_of_eq r hr pq h₂ h₃)) n₀ n₁ n₂ :=
   SpectralSequence.pageXIso X data _ hr _ _ _ _ _ h₀ h₁ h₂ h₃ _ _ _ h
 
 unseal spectralSequence in
@@ -509,9 +515,9 @@ lemma isZero_spectralSequence_page_X_iff (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq) (hn₁ : n₀ + 1 = n₁ := by lia)
     (hn₂ : n₁ + 1 = n₂ := by lia) :
     IsZero (((X.spectralSequence data).page r).X pq) ↔
-      IsZero (X.E (homOfLE (data.le₀₁' r hr pq h₀ h₁))
-        (homOfLE (data.le₁₂' pq h₁ h₂))
-        (homOfLE (data.le₂₃' r hr pq h₂ h₃)) n₀ n₁ n₂) :=
+      IsZero (X.E (homOfLE (data.le₀₁_of_eq r hr pq h₀ h₁))
+        (homOfLE (data.le₁₂_of_eq pq h₁ h₂))
+        (homOfLE (data.le₂₃_of_eq r hr pq h₂ h₃)) n₀ n₁ n₂) :=
   Iso.isZero_iff (X.spectralSequencePageXIso data r hr pq i₀ i₁ i₂ i₃
     h₀ h₁ h₂ h₃ n₀ n₁ n₂ h)
 
@@ -582,7 +588,7 @@ lemma spectralSequenceHomologyData_left_i
     (X.spectralSequenceHomologyData data r r' hrr' hr pq pq' pq'' hpq hpq'
       i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =
     X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃
-      (data.i₀_le' hrr' hr pq' hi₀' hi₀) _ _ _ n₀ n₁ n₂ ≫
+      (data.i₀_le_of_eq hrr' hr pq' hi₀' hi₀) _ _ _ n₀ n₁ n₂ ≫
         (X.spectralSequencePageXIso data r hr pq'
           i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁').inv :=
   rfl
@@ -596,7 +602,7 @@ lemma spectralSequenceHomologyData_right_p
     (X.spectralSequencePageXIso data r hr pq'
       i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁').hom ≫
         X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃' _ _ _
-          (data.le₃₃' hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ := rfl
+          (data.i₃_le_of_eq hrr' hr pq' hi₃ hi₃') n₀ n₁ n₂ := rfl
 
 lemma spectralSequenceHomologyData_right_homologyIso_eq_left_homologyIso
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :

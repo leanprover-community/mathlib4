@@ -250,7 +250,7 @@ theorem app_appIso_inv (U) :
       Y.presheaf.map (homOfLE (Set.image_preimage_subset f U.carrier)).op :=
   PresheafedSpace.IsOpenImmersion.app_invApp _ _
 
-/-- A variant of `app_invApp` that gives an `eqToHom` instead of `homOfLE`. -/
+/-- A variant of `app_appIso_inv` that gives an `eqToHom` instead of `homOfLE`. -/
 @[reassoc]
 theorem app_appIso_inv_of_le_opensRange (U) (hU : U ≤ f.opensRange) :
     f.app U ≫ (f.appIso (f ⁻¹ᵁ U)).inv =

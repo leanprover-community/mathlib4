@@ -409,7 +409,7 @@ lemma μ_pullback_left_fst [Algebra R T] :
   simp only [Over.tensorObj_left, Over.pullback_obj_left, Over.mk_left, Over.mk_hom,
     Over.pullback_obj_hom, Over.tensorObj_hom, OverClass.asOver_left, OverClass.asOver_hom,
     canonicallyOverPullback_over, Iso.trans_hom]
-  ext <;> simp only [Category.assoc, Over.μ_pullback_left_fst_fst', Over.mk_left, Over.mk_hom,
+  ext <;> simp only [Category.assoc, Over.μ_pullback_left_fst_fst_mk, Over.mk_left, Over.mk_hom,
     Over.pullback_obj_left, Over.pullback_obj_hom, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp,
       Algebra.TensorProduct.mapRingHom_comp_includeLeftRingHom]

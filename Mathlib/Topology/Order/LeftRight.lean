@@ -18,7 +18,7 @@ In this file we prove a few lemmas about left and right continuous functions:
   (with `(a, ∞)` and with `[a, ∞)`) are equivalent;
 * `continuousWithinAt_Iio_iff_Iic`: two definitions of left continuity
   (with `(-∞, a)` and with `(-∞, a]`) are equivalent;
-* `continuousAt_iff_continuous_left_right`, `continuousAt_iff_continuous_left'_right'` :
+* `continuousAt_iff_continuous_left_right`, `continuousAt_iff_continuous_Iio_Ioi` :
   a function is continuous at `a` if and only if it is left and right continuous at `a`.
 
 ## Tags

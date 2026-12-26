@@ -37,7 +37,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
 * `Complex.HadamardThreeLines.interpStrip` :
     The interpolation between the `sSupNormIm` on the edges of the vertical strip `re⁻¹ [0, 1]`.
 
-* `Complex.HadamardThreeLines.interpStrip` :
+* `Complex.HadamardThreeLines.interpStrip'` :
     The interpolation between the `sSupNormIm` on the edges of any vertical strip.
 
 * `Complex.HadamardThreeLines.invInterpStrip` :

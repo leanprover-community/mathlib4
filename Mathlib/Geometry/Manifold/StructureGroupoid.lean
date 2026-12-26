@@ -379,12 +379,12 @@ instance : CompleteLattice (StructureGroupoid H) :=
 /-- A groupoid is closed under restriction if it contains all restrictions of its element local
 homeomorphisms to open subsets of the source. -/
 class ClosedUnderRestriction (G : StructureGroupoid H) : Prop where
-  closedUnderRestriction :
+  restr_mem :
     ∀ {e : OpenPartialHomeomorph H H}, e ∈ G → ∀ s : Set H, IsOpen s → e.restr s ∈ G
 
 theorem StructureGroupoid.restr_mem {G : StructureGroupoid H} [ClosedUnderRestriction G]
     {e : OpenPartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s) : e.restr s ∈ G :=
-  ClosedUnderRestriction.closedUnderRestriction he s hs
+  ClosedUnderRestriction.restr_mem he s hs
 
 @[deprecated (since := "2026-12-26")] alias closedUnderRestriction' := StructureGroupoid.restr_mem
 
@@ -394,7 +394,7 @@ alias ClosedUnderRestriction.closedUnderRestriction := ClosedUnderRestriction.re
 lemma StructureGroupoid.restr_mem_of_eqOn {G : StructureGroupoid H} [ClosedUnderRestriction G]
     {e e' : OpenPartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s)
     (heq : EqOn e e' s) (hsub : e'.source ∩ s ⊆ e.source) : e'.restr s ∈ G :=
-  G.mem_of_eqOnSource (closedUnderRestriction' he (e'.open_source.inter hs))
+  G.mem_of_eqOnSource (StructureGroupoid.restr_mem he (e'.open_source.inter hs))
     (Setoid.symm (restr_eqOnSource_of_eqOn' hs heq hsub))
 
 /-- The trivial restriction-closed groupoid, containing only open partial homeomorphisms equivalent
@@ -447,7 +447,7 @@ theorem closedUnderRestriction_iff_id_le (G : StructureGroupoid H) :
     rw [StructureGroupoid.le_iff]
     rintro e ⟨s, hs, hes⟩
     refine G.mem_of_eqOnSource ?_ hes
-    convert closedUnderRestriction' G.id_mem hs
+    convert StructureGroupoid.restr_mem G.id_mem hs
     ext <;> simp [hs.interior_eq]
   · intro h
     constructor

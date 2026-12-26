@@ -175,7 +175,7 @@ in `n` variables. -/
 theorem iff_quotient_mvPolynomial_fin :
     FiniteType R S ↔ ∃ (n : ℕ) (f : MvPolynomial (Fin n) R →ₐ[R] S), Surjective f := by
   constructor
-  · rw [iff_quotient_mvPolynomial']
+  · rw [iff_quotient_mvPolynomial_fintype]
     rintro ⟨ι, hfintype, f, hsur⟩
     have equiv := MvPolynomial.renameEquiv R (Fintype.equivFin ι)
     exact ⟨Fintype.card ι, AlgHom.comp f equiv.symm.toAlgHom, by simpa using hsur⟩

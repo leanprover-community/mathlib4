@@ -107,7 +107,7 @@ alias slash_action_eqn' := SlashInvariantForm.apply_smul_eq_zpow_mul
 theorem apply_smul_eq_denom_zpow_mul {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ k]
     (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
     f (γ • z) = (denom γ z) ^ k * f z :=
-  SlashInvariantForm.slash_action_eqn' f hγ z
+  SlashInvariantForm.apply_smul_eq_zpow_mul f hγ z
 
 @[deprecated (since := "2026-12-26")]
 alias slash_action_eqn'' := SlashInvariantForm.apply_smul_eq_denom_zpow_mul
@@ -117,7 +117,7 @@ theorem apply_smul_eq_denom_zpow_mul_SL {k : ℤ} {Γ : Subgroup SL(2, ℤ)}
     [SlashInvariantFormClass F Γ k]
     (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
     f (γ • z) = (denom γ z) ^ k * f z :=
-  SlashInvariantForm.slash_action_eqn' f (by simpa using hγ) z
+  SlashInvariantForm.apply_smul_eq_zpow_mul f (by simpa using hγ) z
 
 @[deprecated (since := "2026-12-26")]
 alias slash_action_eqn_SL'' := SlashInvariantForm.apply_smul_eq_denom_zpow_mul_SL

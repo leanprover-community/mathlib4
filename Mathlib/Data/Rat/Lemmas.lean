@@ -226,11 +226,12 @@ theorem add_num_mul_den_mul_den (q r : ℚ) :
 
 theorem sub_num_mul_den_mul_den (q r : ℚ) :
     (q - r).num * q.den * r.den = (q.num * r.den - r.num * q.den) * (q - r).den := by
-  rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← neg_num, ← neg_den r, add_num_den' q (-r)]
+  rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← neg_num, ← neg_den r,
+    add_num_mul_den_mul_den q (-r)]
 
 @[deprecated (since := "2026-12-26")] alias sub_num_den' := Rat.sub_num_mul_den_mul_den
 
-@[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_den'
+@[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_mul_den_mul_den
 
 end Casts
 

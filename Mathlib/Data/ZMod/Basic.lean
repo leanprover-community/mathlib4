@@ -757,7 +757,7 @@ theorem mul_inv_eq_gcd {n : ℕ} (a : ZMod n) : a * a⁻¹ = Nat.gcd a.val n := 
 @[simp] protected lemma inv_one (n : ℕ) : (1⁻¹ : ZMod n) = 1 := by
   obtain rfl | hn := eq_or_ne n 1
   · exact Subsingleton.elim _ _
-  · simpa [ZMod.val_one'' hn] using mul_inv_eq_gcd (1 : ZMod n)
+  · simpa [ZMod.val_one_of_ne_one hn] using mul_inv_eq_gcd (1 : ZMod n)
 
 @[simp, grind =]
 theorem natCast_mod (a : ℕ) (n : ℕ) : ((a % n : ℕ) : ZMod n) = a :=

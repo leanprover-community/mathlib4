@@ -38,7 +38,7 @@ We give some equivalent definitions:
   See `connected_zigzag` and `zigzag_connected`.
 * A nonempty category for which for any two objects there is a sequence of
   morphisms (some reversed) from one to the other.
-  See `exists_zigzag'` and `connected_of_zigzag`.
+  See `exists_isChain_zag` and `connected_of_zigzag`.
 
 We also prove the result that the functor given by `(X × -)` preserves any
 connected limit. That is, any limit of shape `J` where `J` is a connected
@@ -453,7 +453,7 @@ theorem exists_isChain_zag [IsConnected J] (j₁ j₂ : J) :
 If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
 morphisms, then J is connected.
 
-The converse of `exists_zigzag'`.
+The converse of `exists_isChain_zag`.
 -/
 theorem isPreconnected_of_zigzag (h : ∀ j₁ j₂ : J, ∃ l,
     List.IsChain Zag (j₁ :: l) ∧ List.getLast (j₁ :: l) (List.cons_ne_nil _ _) = j₂) :
@@ -467,7 +467,7 @@ theorem isPreconnected_of_zigzag (h : ∀ j₁ j₂ : J, ∃ l,
 If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
 morphisms, then J is connected.
 
-The converse of `exists_zigzag'`.
+The converse of `exists_isChain_zag`.
 -/
 theorem isConnected_of_zigzag [Nonempty J] (h : ∀ j₁ j₂ : J, ∃ l,
     List.IsChain Zag (j₁ :: l) ∧ List.getLast (j₁ :: l) (List.cons_ne_nil _ _) = j₂) :

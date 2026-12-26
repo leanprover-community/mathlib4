@@ -150,7 +150,7 @@ lemma isConservativeFamilyOfPoints_pointSmallEtale_separableClosure (S : Scheme.
       ((SpecToEquivOfField (SeparableClosure (S.residueField s)) _).invFun
         ⟨s, CommRingCat.ofHom
           (algebraMap (S.residueField s) _)⟩))).IsConservativeFamilyOfPoints :=
-  isConservative_pointSmallEtale _ (by
+  isConservativeFamilyOfPoints_pointSmallEtale _ (by
     ext s
     simp only [Equiv.invFun_as_coe, Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨s, default, by simp [SpecToEquivOfField]⟩)
@@ -161,6 +161,6 @@ alias isConservativeFamilyOfPoints_pointSmallEtale' :=
 
 instance : GrothendieckTopology.HasEnoughPoints.{u} (smallEtaleTopology S) where
   exists_objectProperty :=
-    ⟨_, inferInstance, isConservativeFamilyOfPoints_pointSmallEtale' S⟩
+    ⟨_, inferInstance, isConservativeFamilyOfPoints_pointSmallEtale_separableClosure S⟩
 
 end AlgebraicGeometry.Scheme

@@ -829,7 +829,7 @@ lemma qExpansion_coeff_eq_zero_of_not_isRegularAtInfty [Γ.IsArithmetic] [Γ.Has
           (fun τ ↦ ((-1 : ℂ) ^ k • f) (Γ.widthInfty +ᵥ τ))).coeff n := by
       congr 2 with τ
       simp only [smul_apply, smul_eq_mul]
-      rw [← τ.upperRightHom_smul, ← τ.neg_smul, SlashInvariantForm.slash_action_eqn' _ ?h]
+      rw [← τ.upperRightHom_smul, ← τ.neg_smul, SlashInvariantForm.apply_smul_eq_zpow_mul _ ?h]
       case h => exact Γ.widthInfty_mem_periods.resolve_left (hirr ∘ Γ.isRegularAtInfty_iff.mpr)
       simp [← mul_assoc, ← mul_zpow]
     -- Compare coefficients using the formula for real translation.
