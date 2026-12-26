@@ -80,6 +80,12 @@ class DeMorganAlgebra (α : Type*) extends DistribLattice α, DMNot α, Top α, 
   dmnot_sup (x y : α) : ∼(x ⊔ y) = ∼x ⊓ ∼y
 
 attribute [to_dual existing] DeMorganAlgebra.toTop
+attribute [to_dual existing bot_le] DeMorganAlgebra.le_top
+
+open DeMorganAlgebra in
+to_dual_for DeMorganAlgebra.dmnot_sup := by
+  rw [← dmnot_dmnot (∼(x ⊓ y)), ← dmnot_dmnot x, ← dmnot_dmnot y]
+  simp_rw [← dmnot_sup, dmnot_dmnot]
 
 -- See note [reducible non-instances]
 /-- Prove `∼(x ⊔ y) = ∼x ⊓ ∼y` from `∼∼x = x` and `∼(x ⊓ y) = ∼x ⊔ ∼y`. -/
@@ -135,14 +141,9 @@ theorem eq_dmnot_comm : x = ∼y ↔ y = ∼x := by
   rw [eq_comm, ← dmnot_dmnot y, ← dmnot_dmnot (∼x), dmnot_inj_iff]
   simp
 
-@[simp]
+@[to_dual (attr := simp)]
 theorem dmnot_sup : ∼(x ⊔ y) = ∼x ⊓ ∼y :=
   DeMorganAlgebra.dmnot_sup x y
-
-@[to_dual existing (attr := simp)]
-theorem dmnot_inf : ∼(x ⊓ y) = ∼x ⊔ ∼y := by
-  rw [← dmnot_dmnot (∼(x ⊓ y)), ← dmnot_dmnot x, ← dmnot_dmnot y]
-  simp_rw [← dmnot_sup, dmnot_dmnot]
 
 @[to_dual]
 theorem dmnot_sup_dmnot_self : ∼(x ⊔ ∼x) = x ⊓ ∼x := by simp; ac_rfl
