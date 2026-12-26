@@ -19,11 +19,9 @@ The following meta-properties of predicates on ring homomorphisms are defined
 * `RingHom.StableUnderComposition`: `P` is stable under composition if `P f → P g → P (f ≫ g)`.
 * `RingHom.IsStableUnderBaseChange`: `P` is stable under base change if `P (S ⟶ Y)`
   implies `P (X ⟶ X ⊗[S] Y)`.
-
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -74,17 +72,17 @@ theorem RespectsIso.isLocalization_away_iff (hP : RingHom.RespectsIso @P) {R S :
   -- work out anymore. The issue seemed to be that it couldn't handle a term in which Ring
   -- homomorphisms were repeatedly casted to the bundled category and back. Here we resolve the
   -- problem by converting the goal to a more straightforward form.
-  let e := (e₂ : Localization.Away (f r) →+* S').comp
+  let e := e₂.toRingHom.comp
       (((IsLocalization.map (Localization.Away (f r)) f
             (by rintro x ⟨n, rfl⟩; use n; simp : Submonoid.powers r ≤ Submonoid.comap f
                 (Submonoid.powers (f r)))) : Localization.Away r →+* Localization.Away (f r)).comp
-                (e₁ : R' →+* Localization.Away r))
+                e₁.toRingHom)
   suffices e = IsLocalization.Away.map R' S' f r by
-    convert! this
+    exact this
   apply IsLocalization.ringHom_ext (Submonoid.powers r) _
   ext1 x
   dsimp [e, e₁, e₂, IsLocalization.Away.map]
-  simp only [IsLocalization.map_eq, id_apply, RingHomCompTriple.comp_apply]
+  simp
 
 lemma RespectsIso.and (hP : RespectsIso P) (hQ : RespectsIso Q) :
     RespectsIso (fun f ↦ P f ∧ Q f) := by
@@ -139,7 +137,7 @@ theorem IsStableUnderBaseChange.mk (h₁ : RespectsIso @P)
       P (algebraMap R T) → P (algebraMap S (S ⊗[R] T))) :
     IsStableUnderBaseChange @P := by
   introv R h H
-  let e := h.symm.1.equiv
+  let e := h.symm.out.equiv
   let f' := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom R R' S')
     (IsScalarTower.toAlgHom R S S')
   have hef (x : _) : e x = f' x := by
@@ -148,7 +146,7 @@ theorem IsStableUnderBaseChange.mk (h₁ : RespectsIso @P)
   have hemul (x y : _) : e (x * y) = e x * e y := by simp_rw [hef, map_mul]
   convert h₁.1 _ { e with map_mul' := hemul } (h₂ H)
   ext x
-  simp [e, h.symm.1.equiv_tmul, Algebra.smul_def]
+  simp [e, h.symm.out.equiv_tmul, Algebra.smul_def]
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -205,9 +203,9 @@ lemma isStableUnderCobaseChange_toMorphismProperty_iff :
   refine ⟨fun h R S R' S' _ _ _ _ _ _ _ _ _ _ _ hsq hRS ↦ ?_,
       fun h ↦ ⟨fun {R} S R' S' f g f' g' hsq hf ↦ ?_⟩⟩
   · rw [← CommRingCat.isPushout_iff_isPushout] at hsq
-    exact h.1 (f := CommRingCat.ofHom (algebraMap R S)) hsq.flip hRS
+    exact h.of_isPushout (f := CommRingCat.ofHom (algebraMap R S)) hsq.flip hRS
   · algebraize [f.hom, g.hom, f'.hom, g'.hom, f'.hom.comp g.hom]
-    have : IsScalarTower R S S' := .of_algebraMap_eq fun x ↦ congr($(hsq.1.1).hom x)
+    have : IsScalarTower R S S' := .of_algebraMap_eq fun x ↦ congr($(hsq.toCommSq.w).hom x)
     have : Algebra.IsPushout R S R' S' := (CommRingCat.isPushout_iff_isPushout.mp hsq).symm
     exact h (R := R) (S := S) _ _ hf
 
@@ -246,7 +244,7 @@ lemma CodescendsAlong.mk (h₁ : RespectsIso P)
     CodescendsAlong P Q := by
   introv R h hQ H
   let e := h.symm.equiv
-  have : (e.symm : _ →+* _).comp (algebraMap R' S') = algebraMap R' (R' ⊗[R] S) := by
+  have : e.symm.toRingHom.comp (algebraMap R' S') = algebraMap R' (R' ⊗[R] S) := by
     ext r
     simp [e]
   apply h₂ hQ

@@ -32,7 +32,7 @@ It just states that if `I` is a finite independent set and `J` is a larger finit
 independent set, then there exists `e ∈ J \ I` for which `insert e I` is independent.
 This is the axiom that appears in most of the definitions.
 
-## Implementation Details
+## Implementation notes
 
 To facilitate building a matroid from its independent sets, we define a structure `IndepMatroid`
 which has a ground set `E`, an independence predicate `Indep`, and some axioms as its fields.
@@ -54,37 +54,26 @@ for the inverse of `e`).
 
 ## Main definitions
 
-
 * `IndepMatroid α` is a matroid structure on `α` described in terms of its independent sets
   in full generality, using infinite versions of the axioms.
-
 * `IndepMatroid.matroid` turns `M' : IndepMatroid α` into `M : Matroid α` with `M'.Indep = M.Indep`.
-
 * `IndepMatroid.ofFinitary` constructs an `IndepMatroid` whose associated `Matroid` is `Finitary`
   in the special case where independence of a set is determined only by that of its
   finite subsets. This construction uses Zorn's lemma.
-
 * `IndepMatroid.ofFinitaryCardAugment` is a variant of `IndepMatroid.ofFinitary` where the
   augmentation axiom resembles the finite augmentation axiom.
-
 * `IndepMatroid.ofBdd` constructs an `IndepMatroid` in the case where there is some known
   absolute upper bound on the size of an independent set. This uses the infinite version of
   the augmentation axiom; the corresponding `Matroid` is `RankFinite`.
-
 * `IndepMatroid.ofBddAugment` is the same as the above, but with a finite augmentation axiom.
-
 * `IndepMatroid.ofFinite` constructs an `IndepMatroid` from a finite ground set in terms of
   its independent sets.
-
 * `IndepMatroid.ofFinset` constructs an `IndepMatroid α` whose corresponding matroid is `Finitary`
   from an independence predicate on `Finset α`.
-
 * `Matroid.ofExistsMatroid` constructs a 'copy' of a matroid that is known only
   existentially, but whose independence predicate is known explicitly.
-
 * `Matroid.ofExistsFiniteIsBase` constructs a matroid from its bases, if it is known that one
   of them is finite. This gives a `RankFinite` matroid.
-
 * `Matroid.ofIsBaseOfFinite` constructs a `Finite` matroid from its bases.
 -/
 
@@ -98,7 +87,8 @@ variable {α : Type*}
 
 section IndepMatroid
 
-/-- A matroid as defined by a ground set and an independence predicate.
+/--
+A matroid as defined by a ground set and an independence predicate.
 This definition is an implementation detail whose purpose is to organize the multiple
 different versions of the independence axioms;
 usually, terms of type `IndepMatroid` should either be directly piped into `IndepMatroid.matroid`,
@@ -122,7 +112,7 @@ or one of the several other available constructors for `IndepMatroid`,
 and the `_` represent the proofs that this constructor requires.
 
 After such a definition is made, the facts that `myMatroid.Indep = myIndep` and `myMatroid.E = E`
-are true by either `rfl` or `simp [myMatroid]`, and can be made directly into @[simp] lemmas.
+are true by either `rfl` or `simp [myMatroid]`, and can be made directly into `@[simp]` lemmas.
 -/
 structure IndepMatroid (α : Type*) where
   /-- The ground set -/
@@ -336,7 +326,7 @@ theorem _root_.Matroid.existsMaximalSubsetProperty_of_bdd {P : Set α → Prop}
 instance (E : Set α) (Indep : Set α → Prop) indep_empty indep_subset indep_aug subset_ground h_bdd :
     RankFinite (IndepMatroid.ofBdd
       E Indep indep_empty indep_subset indep_aug subset_ground h_bdd).matroid := by
-  obtain ⟨B, hB⟩ := (IndepMatroid.ofBdd E Indep _ _ _ _ _).matroid.exists_isBase
+  obtain ⟨B, hB⟩ := (IndepMatroid.ofBdd E Indep ..).matroid.exists_isBase
   refine hB.rankFinite_of_finite ?_
   obtain ⟨n, hn⟩ := h_bdd
   exact finite_of_encard_le_coe <| hn B (by simpa using hB.indep)
@@ -455,7 +445,7 @@ theorem ofFinset_indep' [DecidableEq α] (E : Set α) Indep indep_empty indep_su
     subset_ground {I : Set α} : (IndepMatroid.ofFinset
       E Indep indep_empty indep_subset indep_aug subset_ground).Indep I ↔
         ∀ (J : Finset α), (J : Set α) ⊆ I → Indep J := by
-  simp only [IndepMatroid.ofFinset, ofFinitaryCardAugment_indep]
+  simp [IndepMatroid.ofFinset]
 
 end IndepMatroid
 
@@ -471,7 +461,7 @@ namespace Matroid
     (hM : ∃ (M : Matroid α), E = M.E ∧ ∀ I, M.Indep I ↔ Indep I) : Matroid α :=
   IndepMatroid.matroid <|
   have hex : ∃ (M : Matroid α), E = M.E ∧ M.Indep = Indep := by
-    obtain ⟨M, rfl, h⟩ := hM; refine ⟨_, rfl, funext (by simp [h])⟩
+    obtain ⟨M, rfl, h⟩ := hM; exact ⟨_, rfl, funext (by simp [h])⟩
   IndepMatroid.mk (E := E) (Indep := Indep)
   (indep_empty := by obtain ⟨M, -, rfl⟩ := hex; exact M.empty_indep)
   (indep_subset := by obtain ⟨M, -, rfl⟩ := hex; exact fun I J hJ hIJ ↦ hJ.subset hIJ)

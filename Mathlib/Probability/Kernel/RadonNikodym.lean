@@ -15,6 +15,7 @@ Let `α` and `γ` be two measurable spaces, where either `α` is countable or `�
 countably generated. Let `κ, η : Kernel α γ` be finite kernels.
 Then there exists a function `Kernel.rnDeriv κ η : α → γ → ℝ≥0∞` jointly measurable on `α × γ`
 and a kernel `Kernel.singularPart κ η : Kernel α γ` such that
+
 * `κ = Kernel.withDensity η (Kernel.rnDeriv κ η) + Kernel.singularPart κ η`,
 * for all `a : α`, `Kernel.singularPart κ η a ⟂ₘ η a`,
 * for all `a : α`, `Kernel.singularPart κ η a = 0 ↔ κ a ≪ η a`,
@@ -66,8 +67,7 @@ Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` 
 
 ## References
 
-Theorem 1.28 in [O. Kallenberg, Random Measures, Theory and Applications][kallenberg2017].
-
+Theorem 1.28 in {cite "kallenberg2017"}[O. Kallenberg, Random Measures, Theory and Applications].
 -/
 
 @[expose] public section
@@ -82,11 +82,13 @@ variable {α γ : Type*} {mα : MeasurableSpace α} {mγ : MeasurableSpace γ} {
   [hαγ : MeasurableSpace.CountableOrCountablyGenerated α γ]
 
 open scoped Classical in
-/-- Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
+/--
+Auxiliary function used to define `ProbabilityTheory.Kernel.rnDeriv` and
 `ProbabilityTheory.Kernel.singularPart`.
 
 This has the properties we want for a Radon-Nikodym derivative only if `κ ≪ ν`. The definition of
-`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`. -/
+`rnDeriv κ η` will be built from `rnDerivAux κ (κ + η)`.
+-/
 noncomputable
 def rnDerivAux (κ η : Kernel α γ) (a : α) (x : γ) : ℝ :=
   if hα : Countable α then ((κ a).rnDeriv (η a) x).toReal
@@ -229,14 +231,16 @@ noncomputable
 def rnDeriv (κ η : Kernel α γ) (a : α) (x : γ) : ℝ≥0∞ :=
   ENNReal.ofReal (rnDerivAux κ (κ + η) a x) / ENNReal.ofReal (1 - rnDerivAux κ (κ + η) a x)
 
-lemma rnDeriv_def' (κ η : Kernel α γ) :
+lemma rnDeriv_def (κ η : Kernel α γ) :
     rnDeriv κ η = fun a x ↦ ENNReal.ofReal (rnDerivAux κ (κ + η) a x)
       / ENNReal.ofReal (1 - rnDerivAux κ (κ + η) a x) := (rfl)
 
+@[deprecated (since := "2026-11-23")] alias rnDeriv_def' := ProbabilityTheory.Kernel.rnDeriv_def
+
 @[fun_prop]
 lemma measurable_rnDeriv (κ η : Kernel α γ) :
-    Measurable (fun p : α × γ ↦ rnDeriv κ η p.1 p.2) := by
-  exact (measurable_rnDerivAux κ _).ennreal_ofReal.div
+    Measurable (fun p : α × γ ↦ rnDeriv κ η p.1 p.2) :=
+  (measurable_rnDerivAux κ _).ennreal_ofReal.div
     (measurable_const.sub (measurable_rnDerivAux κ _)).ennreal_ofReal
 
 @[fun_prop]
@@ -245,7 +249,7 @@ lemma measurable_rnDeriv_right (κ η : Kernel α γ) (a : α) :
 
 lemma rnDeriv_eq_top_iff (κ η : Kernel α γ) (a : α) (x : γ) :
     rnDeriv κ η a x = ∞ ↔ (a, x) ∈ mutuallySingularSet κ η := by
-  simp only [rnDeriv, ENNReal.div_eq_top, ne_eq, ENNReal.ofReal_eq_zero, not_le,
+  simp only [rnDeriv, ENNReal.div_eq_top_iff, ne_eq, ENNReal.ofReal_eq_zero, not_le,
     tsub_le_iff_right, zero_add, ENNReal.ofReal_ne_top, not_false_eq_true, and_true, or_false,
     mutuallySingularSet, mem_ofPred_eq, and_iff_right_iff_imp]
   exact fun h ↦ zero_lt_one.trans_le h
@@ -290,9 +294,9 @@ lemma singularPart_compl_mutuallySingularSetSlice (κ η : Kernel α γ) [IsSFin
   simp_rw [rnDeriv]
   rw [← ENNReal.ofReal_div_of_pos, div_eq_inv_mul, ← ENNReal.ofReal_mul, ← mul_assoc,
     mul_inv_cancel₀, one_mul, tsub_self, Pi.zero_apply]
-  · simp only [ne_eq, sub_eq_zero, hx.ne', not_false_eq_true]
-  · simp only [sub_nonneg, hx.le]
-  · simp only [sub_pos, hx]
+  · simp [sub_eq_zero, hx.ne']
+  · simp [hx.le]
+  · simp [hx]
 
 lemma singularPart_of_subset_compl_mutuallySingularSetSlice [IsSFiniteKernel κ]
     [IsFiniteKernel η] {a : α} {s : Set γ} (hs : s ⊆ (mutuallySingularSetSlice κ η a)ᶜ) :
@@ -341,7 +345,7 @@ lemma withDensity_rnDeriv_of_subset_compl_mutuallySingularSetSlice
   have : withDensity η (rnDeriv κ η)
       = withDensity (withDensity (κ + η)
         (fun a x ↦ Real.toNNReal (1 - rnDerivAux κ (κ + η) a x))) (rnDeriv κ η) := by
-    rw [rnDeriv_def']
+    rw [rnDeriv_def]
     congr
     exact (withDensity_one_sub_rnDerivAux κ η).symm
   rw [this, ← withDensity_mul, Kernel.withDensity_apply']

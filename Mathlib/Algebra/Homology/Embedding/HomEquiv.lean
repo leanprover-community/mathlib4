@@ -19,8 +19,8 @@ and the subtype of morphisms `φ : K.restriction e ⟶ L` which satisfy a certai
 condition `e.HasLift φ`.
 
 ## TODO
-* obtain dual results for morphisms `L.extend e ⟶ K`.
 
+* obtain dual results for morphisms `L.extend e ⟶ K`.
 -/
 
 @[expose] public section
@@ -152,7 +152,7 @@ lemma f_eq {i : ι} {i' : ι'} (h : e.f i = i') :
 lemma comm (i j : ι) :
     f ψ i ≫ L.d i j = K.d (e.f i) (e.f j) ≫ f ψ j := by
   dsimp [f]
-  simp only [assoc, ← ψ.comm_assoc, L.extend_d_eq e rfl rfl, Iso.inv_hom_id, comp_id]
+  simp [← ψ.comm_assoc, L.extend_d_eq e rfl rfl]
 
 end homRestrict
 
@@ -209,7 +209,7 @@ consisting of morphisms `φ` such that `e.HasLift φ`. -/
 noncomputable def homEquiv :
     (K ⟶ L.extend e) ≃ { φ : K.restriction e ⟶ L // e.HasLift φ } where
   toFun ψ := ⟨e.homRestrict ψ, e.homRestrict_hasLift ψ⟩
-  invFun φ := e.liftExtend φ.1 φ.2
+  invFun φ := e.liftExtend φ.val φ.property
   left_inv ψ := by simp
   right_inv φ := by simp
 

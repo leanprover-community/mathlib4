@@ -13,7 +13,6 @@ public import Mathlib.Topology.Perfect
 
 This file defines the derived set of a set, the set of all `AccPt`s of its principal filter,
 and proves some properties of it.
-
 -/
 
 @[expose] public section
@@ -22,8 +21,8 @@ open Filter
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem AccPt.map {β : Type*} [TopologicalSpace β] {F : Filter X} {x : X}
-    (h : AccPt x F) {f : X → β} (hf1 : ContinuousAt f x) (hf2 : Function.Injective f) :
+theorem AccPt.map {Y : Type*} [TopologicalSpace Y] {F : Filter X} {x : X}
+    (h : AccPt x F) {f : X → Y} (hf1 : ContinuousAt f x) (hf2 : Function.Injective f) :
     AccPt (f x) (map f F) := by
   apply map_neBot (m := f) (hf := h) |>.mono
   rw [Filter.map_inf hf2]
@@ -56,7 +55,7 @@ def relDerivedSet : Set X →o Set X where
 lemma relDerivedSet_subset {A : Set X} : relDerivedSet A ⊆ A :=
   Set.inter_subset_right
 
-theorem Continuous.image_derivedSet {β : Type*} [TopologicalSpace β] {A : Set X} {f : X → β}
+theorem Continuous.image_derivedSet {Y : Type*} [TopologicalSpace Y] {A : Set X} {f : X → Y}
     (hf1 : Continuous f) (hf2 : Function.Injective f) :
     f '' derivedSet A ⊆ derivedSet (f '' A) := by
   intro x hx
@@ -86,12 +85,14 @@ lemma closure_eq_self_union_derivedSet (A : Set X) : closure A = A ∪ derivedSe
   ext
   simp [closure_eq_cluster_pts, clusterPt_principal]
 
-/-- In a `T1Space`, the `derivedSet` of the closure of a set is equal to the derived set of the
+/--
+In a `T1Space`, the `derivedSet` of the closure of a set is equal to the derived set of the
 set itself.
 
 Note: this doesn't hold in a space with the indiscrete topology. For example, if `X` is a type with
 two elements, `x` and `y`, and `A := {x}`, then `closure A = Set.univ` and `derivedSet A = {y}`,
-but `derivedSet Set.univ = Set.univ`. -/
+but `derivedSet Set.univ = Set.univ`.
+-/
 lemma derivedSet_closure [T1Space X] (A : Set X) : derivedSet (closure A) = derivedSet A := by
   refine le_antisymm (fun x hx => ?_) (derivedSet_mono _ _ subset_closure)
   rw [mem_derivedSet, AccPt, (nhdsWithin_basis_open x {x}ᶜ).inf_principal_neBot_iff] at hx ⊢

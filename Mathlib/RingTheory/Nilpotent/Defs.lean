@@ -20,10 +20,9 @@ and `Mathlib/RingTheory/Nilpotent/Lemmas.lean`.
 
 ## Main definitions
 
-  * `Commute.isNilpotent_mul_left`
-  * `Commute.isNilpotent_mul_right`
-  * `nilpotencyClass`
-
+* `Commute.isNilpotent_mul_left`
+* `Commute.isNilpotent_mul_right`
+* `nilpotencyClass`
 -/
 
 @[expose] public section

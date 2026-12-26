@@ -20,13 +20,14 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## Main definitions
 
-- `Nat.Partrec f`: `f` is partial recursive, for functions `f : ℕ →. ℕ`
-- `Partrec f`: `f` is partial recursive, for partial functions between `Primcodable` types
-- `Computable f`: `f` is partial recursive, for total functions between `Primcodable` types
+* `Nat.Partrec f`: `f` is partial recursive, for functions `f : ℕ →. ℕ`
+* `Partrec f`: `f` is partial recursive, for partial functions between `Primcodable` types
+* `Computable f`: `f` is partial recursive, for total functions between `Primcodable` types
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 public section
@@ -85,13 +86,13 @@ end Rfind
 /-- Find the smallest `n` satisfying `p n`, where all `p k` for `k < n` are defined as false.
 Returns a `Part`. -/
 def rfind (p : ℕ →. Bool) : Part ℕ :=
-  ⟨_, fun h => (rfindX p h).1⟩
+  ⟨_, fun h => (rfindX p h).val⟩
 
 theorem rfind_spec {p : ℕ →. Bool} {n : ℕ} (h : n ∈ rfind p) : true ∈ p n :=
-  h.snd ▸ (rfindX p h.fst).2.1
+  h.snd ▸ (rfindX p h.fst).property.1
 
 theorem rfind_min {p : ℕ →. Bool} {n : ℕ} (h : n ∈ rfind p) : ∀ {m : ℕ}, m < n → false ∈ p m :=
-  @(h.snd ▸ @((rfindX p h.fst).2.2))
+  @(h.snd ▸ @((rfindX p h.fst).property.2))
 
 @[simp]
 theorem rfind_dom {p : ℕ →. Bool} :
@@ -186,7 +187,7 @@ theorem of_primrec {f : ℕ → ℕ} (hf : Nat.Primrec f) : Nat.Partrec f := by
     refine (pf.pair pg).of_eq_tot fun n => ?_
     simp [Seq.seq]
   | comp _ _ pf pg =>
-    refine (pf.comp pg).of_eq_tot fun n => (by simp)
+    exact (pf.comp pg).of_eq_tot fun n => (by simp)
   | prec _ _ pf pg =>
     refine (pf.prec pg).of_eq_tot fun n => ?_
     simp only [unpaired, PFun.coe_val, bind_eq_bind]

@@ -15,7 +15,6 @@ public import Mathlib.Analysis.Normed.Affine.Isometry
 
 This file proves results about betweenness for points in an affine space for a strictly convex
 space.
-
 -/
 
 @[expose] public section
@@ -143,9 +142,9 @@ noncomputable def affineIsometryOfStrictConvexSpace (hi : Isometry f) : PF →�
       (fun x y => by
         apply eq_midpoint_of_dist_eq_half
         · rw [hi.dist_eq, hi.dist_eq]
-          simp only [dist_left_midpoint, Real.norm_of_nonneg zero_le_two, div_eq_inv_mul]
+          simp [div_eq_inv_mul]
         · rw [hi.dist_eq, hi.dist_eq]
-          simp only [dist_midpoint_right, Real.norm_of_nonneg zero_le_two, div_eq_inv_mul])
+          simp [div_eq_inv_mul])
       hi.continuous with
     norm_map := fun x => by simp [AffineMap.ofMapMidpoint, ← dist_eq_norm_vsub E, hi.dist_eq] }
 

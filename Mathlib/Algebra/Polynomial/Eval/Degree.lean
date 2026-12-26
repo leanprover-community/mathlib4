@@ -5,7 +5,6 @@ Authors: Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
@@ -14,7 +13,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 # Evaluation of polynomials and degrees
 
 This file contains results on the interaction of `Polynomial.eval` and `Polynomial.degree`.
-
 -/
 
 @[expose] public section
@@ -69,7 +67,7 @@ theorem eval_eq_sum_range' {p : R[X]} {n : ℕ} (hn : p.natDegree < n) (x : R) :
   rw [eval_eq_sum, p.sum_over_range' _ _ hn]; simp
 
 /-- A reformulation of the expansion of (1 + y)^d:
-$$(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.$$
+$$`(d + 1) (1 + y)^d - (d + 1)y^d = \sum_{i = 0}^d {d + 1 \choose i} \cdot i \cdot y^{i - 1}.`
 -/
 theorem eval_monomial_one_add_sub [CommRing S] (d : ℕ) (y : S) :
     eval (1 + y) (monomial d (d + 1 : S)) - eval y (monomial d (d + 1 : S)) =
@@ -129,8 +127,7 @@ variable (f) in
 /-- If `R` and `S` are isomorphic, then so are their polynomial rings. -/
 @[simps!]
 def mapEquiv (e : R ≃+* S) : R[X] ≃+* S[X] :=
-  RingEquiv.ofRingHom (mapRingHom (e : R →+* S)) (mapRingHom (e.symm : S →+* R)) (by simp)
-    (by simp)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom) (by simp) (by simp)
 
 theorem map_monic_eq_zero_iff (hp : p.Monic) : p.map f = 0 ↔ ∀ x, f x = 0 :=
   ⟨fun hfp x =>

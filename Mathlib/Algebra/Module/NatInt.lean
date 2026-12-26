@@ -86,7 +86,7 @@ end AddCommGroup
 variable (R) in
 /-- An `AddCommMonoid` that is a `Module` over a `Ring` carries a natural `AddCommGroup`
 structure.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Module.addCommMonoidToAddCommGroup
     [Ring R] [AddCommMonoid M] [Module R M] : AddCommGroup M where
   neg := fun a => (-1 : R) • a
@@ -133,7 +133,7 @@ should normally have exactly one `ℕ`-module structure by design. -/
 @[instance_reducible]
 def AddCommMonoid.uniqueNatModule : Unique (Module ℕ M) where
   default := inferInstance
-  uniq P := (Module.ext' P _) fun n => by convert nat_smul_eq_nsmul P n
+  uniq P := (Module.ext' P _) fun n => nat_smul_eq_nsmul P n
 
 /-- All `ℕ`-module structures are equal. See also `AddCommMonoid.uniqueNatModule`. -/
 instance AddCommMonoid.subsingletonNatModule : Subsingleton (Module ℕ M) :=
@@ -185,7 +185,7 @@ should normally have exactly one `ℤ`-module structure by design. -/
 @[instance_reducible]
 def AddCommGroup.uniqueIntModule : Unique (Module ℤ M) where
   default := inferInstance
-  uniq P := (Module.ext' P _) fun n => by convert int_smul_eq_zsmul P n
+  uniq P := (Module.ext' P _) fun n => int_smul_eq_zsmul P n
 
 end AddCommGroup
 

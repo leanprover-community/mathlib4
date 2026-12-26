@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
-
 /-!
 # The category of monoids in a monoidal category.
 
@@ -30,8 +29,7 @@ Please read the documentation in `Mathlib/Tactic/Attr/Register.lean` for full de
 ## TODO
 
 * Check that `Mon MonCat ≌ CommMonCat`, via the Eckmann-Hilton argument.
-  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first,
-  available in https://github.com/leanprover-community/mathlib3/pull/3463)
+  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first.)
 * More generally, check that `Mon (Mon C) ≌ CommMon C` when `C` is braided.
 * Check that `Mon TopCat ≌ [bundled topological monoids]`.
 * Check that `Mon AddCommGrpCat ≌ RingCat`.
@@ -64,7 +62,8 @@ class AddMonObj (X : C) where
   -- The heuristic is that unitors and associators "don't have much weight".
   add_assoc (X) : (add ▷ X) ≫ add = (α_ X X X).hom ≫ (X ◁ add) ≫ add := by cat_disch
 
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -243,7 +242,8 @@ structure AddMon where
   [addMon : AddMonObj X]
 
 variable (C) in
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -330,7 +330,6 @@ but we need to prove that they are monoid morphisms, i.e., compatible with unit 
 These properties translate to the monoidality of the associator and unitors
 (with respect to the monoidal structures on the functors they relate),
 which have also been proved in `Mathlib/CategoryTheory/Monoidal/Braided/Basic.lean`.
-
 -/
 
 -- The proofs that associators and unitors preserve monoid units don't require braiding.
@@ -410,7 +409,7 @@ lemma mul_associator {M N P : C} [MonObj M] [MonObj N] [MonObj P] :
   slice_rhs 3 4 => rw [← Category.id_comp μ, ← tensorHom_comp_tensorHom]
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 1 3 => rw [associator_monoidal]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 lemma mul_leftUnitor {M : C} [MonObj M] :
@@ -420,7 +419,7 @@ lemma mul_leftUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [leftUnitor_naturality]
   slice_lhs 1 3 => rw [← leftUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 @[to_additive]
 lemma mul_rightUnitor {M : C} [MonObj M] :
@@ -430,7 +429,7 @@ lemma mul_rightUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [rightUnitor_naturality]
   slice_lhs 1 3 => rw [← rightUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 namespace tensorObj
 
@@ -459,7 +458,7 @@ instance {f : X ⟶ Y} {g : Z ⟶ W} [IsMonHom f] [IsMonHom g] : IsMonHom (f ⊗
     dsimp [tensorObj.mul_def]
     slice_rhs 1 2 => rw [tensorμ_natural]
     slice_lhs 2 3 => rw [tensorHom_comp_tensorHom, mul_hom, mul_hom, ← tensorHom_comp_tensorHom]
-    simp only [Category.assoc]
+    simp
 
 @[to_additive]
 instance : IsMonHom (𝟙 X) where
@@ -665,10 +664,10 @@ instance monMonoidalStruct : MonoidalCategoryStruct (Mon C) where
 @[to_additive (attr := simp)]
 lemma tensorUnit_X : (𝟙_ (Mon C)).X = 𝟙_ C := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_one : η[(𝟙_ (Mon C)).X] = 𝟙 (𝟙_ C) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_mul : μ[(𝟙_ (Mon C)).X] = (λ_ (𝟙_ C)).hom := rfl
 
 @[to_additive (attr := simp)]
@@ -702,10 +701,10 @@ lemma associator_hom_hom (X Y Z : Mon C) : (α_ X Y Z).hom.hom = (α_ X.X Y.X Z.
 @[to_additive (attr := simp)]
 lemma associator_inv_hom (X Y Z : Mon C) : (α_ X Y Z).inv.hom = (α_ X.X Y.X Z.X).inv := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_one (M N : Mon C) : η[(M ⊗ N).X] = (λ_ (𝟙_ C)).inv ≫ (η[M.X] ⊗ₘ η[N.X]) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_mul (M N : Mon C) : μ[(M ⊗ N).X] = tensorμ M.X N.X M.X N.X ≫ (μ[M.X] ⊗ₘ μ[N.X]) := rfl
 
 @[to_additive]
@@ -746,7 +745,7 @@ end Mon
 /-!
 We next show that if `C` is symmetric, then `Mon C` is braided, and indeed symmetric.
 
-Note that `Mon C` is *not* braided in general when `C` is only braided.
+Note that `Mon C` is _not_ braided in general when `C` is only braided.
 
 The more interesting construction is the 2-category of monoids in `C`,
 bimodules between the monoids, and intertwiners between the bimodules.
@@ -781,7 +780,7 @@ lemma mul_braiding (X Y : C) [MonObj X] [MonObj Y] :
     rw [← associator_naturality_right]
   slice_lhs 1 2 =>
     rw [← tensorHom_def]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 instance {X Y : C} [MonObj X] [MonObj Y] : IsMonHom (β_ X Y).hom :=
@@ -850,12 +849,14 @@ open MonObj
 
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
-/-- A lax monoidal functor takes monoid objects to monoid objects.
+/--
+A lax monoidal functor takes monoid objects to monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `Mon C ⥤ Mon D`.
 -/
 @[to_additive (attr := simps)
-/-- A lax monoidal functor takes additive monoid objects to additive monoid objects.
+/--
+A lax monoidal functor takes additive monoid objects to additive monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `AddMon C ⥤ AddMon D`.
 -/]
@@ -1091,7 +1092,7 @@ def laxMonoidalToMon : LaxMonoidalFunctor (Discrete PUnit.{w + 1}) C ⥤ Mon C w
   map α := ((Functor.mapMonFunctor (Discrete PUnit) C).map α).app _
 
 /-- Implementation of `Mon.equivLaxMonoidalFunctorPUnit`. -/
-@[to_additive (attr := simps!) addMonToLaxMonoidalObj
+@[to_additive (attr := simps! obj) addMonToLaxMonoidalObj
 /-- Implementation of `AddMon.equivLaxMonoidalFunctorPUnit`. -/]
 def monToLaxMonoidalObj (A : Mon C) :
     Discrete PUnit.{w + 1} ⥤ C := (Functor.const _).obj A.X
@@ -1179,19 +1180,30 @@ attribute [local simp] eqToIso_map
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
+
 /--
 Monoid objects in `C` are "just" lax monoidal functors from the trivial monoidal category to `C`.
 -/
 @[to_additive (attr := simps!)
-/--
-Additive monoid objects in `C` are "just" lax monoidal functors from
-the trivial monoidal category to `C`.
--/]
+  /--
+  Additive monoid objects in `C` are "just" lax monoidal functors from
+  the trivial monoidal category to `C`.
+  -/]
 def equivLaxMonoidalFunctorPUnit : LaxMonoidalFunctor (Discrete PUnit.{w + 1}) C ≌ Mon C where
   functor := laxMonoidalToMon C
   inverse := monToLaxMonoidal C
   unitIso := unitIso C
   counitIso := counitIso C
+
+#adaptation_note /-- Since nightly-2026-10-21, `Discrete.functor_map_id` applies to the left hand
+side of these lemmas. We could instruct `simps!` to generate only the other lemmas, but since there
+are about 15 different lemmas generated by `simps!`, this would be very fragile.
+These lemmas and `Discrete.functor_map_id` state almost the same thing, so it is not very risky
+to keep both of them.
+-/
+attribute [nolint simpNF]
+  equivLaxMonoidalFunctorPUnit_inverse_obj_map
+  AddMon.equivLaxMonoidalFunctorPUnit_inverse_obj_map
 
 end Mon
 

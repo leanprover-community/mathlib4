@@ -16,7 +16,7 @@ A flat (`IsFlat`) of a matroid `M` is a combinatorial analogue of a subspace of 
 and is defined to be a subset `F` of the ground set of `M` such that for each basis
 `I` for `F`, every set having `I` as a basis is contained in `F`.
 
-The *closure* of a set `X` in a matroid `M` is the intersection of all flats of `M` containing `X`.
+The _closure_ of a set `X` in a matroid `M` is the intersection of all flats of `M` containing `X`.
 This is a combinatorial analogue of the linear span of a set of vectors.
 
 For `M : Matroid α`, this file defines a predicate `M.IsFlat : Set α → Prop` and a function
@@ -36,7 +36,7 @@ We also define a predicate `Spanning`, to describe a set whose closure is the en
 * For `M : Matroid α` and `S ⊆ M.E`, `M.Spanning S` means that `S` has closure equal to `M.E`,
   or equivalently that `S` contains an isBase of `M`.
 
-## Implementation details
+## Implementation notes
 
 If `X : Set α` satisfies `X ⊆ M.E`, then it is clear how `M.closure X` should be defined.
 But `M.closure X` also needs to be defined for all `X : Set α`,
@@ -105,7 +105,7 @@ lemma IsFlat.iInter {ι : Type*} [Nonempty ι] {Fs : ι → Set α}
   refine ⟨fun I X hI hIX ↦ subset_iInter fun i ↦ ?_,
     (iInter_subset _ (Classical.arbitrary _)).trans (hFs _).subset_ground⟩
   obtain ⟨J, hIJ, hJ⟩ := hI.indep.subset_isBasis_of_subset (hI.subset.trans (iInter_subset _ i))
-  refine subset_union_right.trans ((hFs i).1 (X := Fs i ∪ X) hIJ ?_)
+  refine subset_union_right.trans ((hFs i).subset_of_isBasis_of_isBasis (X := Fs i ∪ X) hIJ ?_)
   convert hIJ.isBasis_union (hIX.isBasis_union_of_subset hIJ.indep hJ) using 1
   rw [← union_assoc, union_eq_self_of_subset_right hIJ.subset]
 
@@ -114,11 +114,11 @@ in which the `IsClosed` sets correspond to flats.
 (We can't define such an operator on all of `Set α`,
 since this would incorrectly force `univ` to always be a flat.) -/
 def subtypeClosure (M : Matroid α) : ClosureOperator (Iic M.E) :=
-  ClosureOperator.ofCompletePred (fun F ↦ M.IsFlat F.1) fun s hs ↦ by
+  ClosureOperator.ofCompletePred (fun F ↦ M.IsFlat F.val) fun s hs ↦ by
     obtain (rfl | hne) := s.eq_empty_or_nonempty
     · simp
     have _ := hne.coe_sort
-    convert IsFlat.iInter (M := M) (Fs := fun (F : s) ↦ F.1.1) (fun F ↦ hs F.1 F.2)
+    convert IsFlat.iInter (M := M) (Fs := fun (F : s) ↦ F.val.val) (fun F ↦ hs F.val F.property)
     ext
     aesop
 
@@ -182,7 +182,7 @@ lemma IsFlat.closure (hF : M.IsFlat F) : M.closure F = F :=
 
 variable (X) in
 @[simp] lemma isFlat_closure : M.IsFlat (M.closure X) := by
-  rw [closure, sInter_eq_iInter]; exact .iInter (·.2.1)
+  rw [closure, sInter_eq_iInter]; exact .iInter (·.property.1)
 
 lemma isFlat_iff_closure_eq : M.IsFlat F ↔ M.closure F = F := ⟨(·.closure), (· ▸ isFlat_closure F)⟩
 
@@ -329,8 +329,9 @@ lemma Indep.closure_eq_setOfPred_isBasis_insert (hI : M.Indep I) :
   rw [subset_antisymm_iff, closure_def, subset_sInter_iff, and_iff_right (sInter_subset_of_mem _)]
   · rintro F' ⟨hF', hIF'⟩ e (he : M.IsBasis I (insert e I))
     rw [inter_eq_left.mpr (hIF.subset.trans hIF.subset_ground)] at hIF'
-    obtain ⟨J, hJ, hIJ⟩ := hI.subset_isBasis_of_subset hIF' hF'.2
-    exact (hF'.1 hJ (he.isBasis_union_of_subset hJ.indep hIJ)) (Or.inr (mem_insert _ _))
+    obtain ⟨J, hJ, hIJ⟩ := hI.subset_isBasis_of_subset hIF' hF'.subset_ground
+    exact (hF'.subset_of_isBasis_of_isBasis hJ (he.isBasis_union_of_subset hJ.indep hIJ))
+      (Or.inr (mem_insert_self _ _))
   exact ⟨hF, inter_subset_left.trans hIF.subset⟩
 
 @[deprecated (since := "2026-07-09")]
@@ -397,7 +398,7 @@ lemma Indep.insert_indep_iff_of_notMem (hI : M.Indep I) (heI : e ∉ I) :
     M.Indep (insert e I) ↔ e ∈ M.E \ M.closure I := by
   rw [mem_sdiff, hI.mem_closure_iff_of_notMem heI, dep_iff, not_and, not_imp_not, insert_subset_iff,
     and_iff_left hI.subset_ground]
-  exact ⟨fun h ↦ ⟨h.subset_ground (mem_insert e I), fun _ ↦ h⟩, fun h ↦ h.2 h.1⟩
+  exact ⟨fun h ↦ ⟨h.subset_ground (mem_insert_self e I), fun _ ↦ h⟩, fun h ↦ h.2 h.1⟩
 
 lemma Indep.insert_indep_iff (hI : M.Indep I) :
     M.Indep (insert e I) ↔ e ∈ M.E \ M.closure I ∨ e ∈ I := by
@@ -485,12 +486,12 @@ lemma Indep.closure_sInter_eq_biInter_closure_of_forall_subset {Js : Set (Set α
   have hIb : M.IsBasis I (insert e I) := by
     rw [hI.insert_isBasis_iff_mem_closure]
     exact (M.closure_subset_closure (hIs _ hne.some_mem)) (he _ hne.some_mem)
-  obtain ⟨f, hfIJ, hfb⟩ := hJI.exchange hIb ⟨heJ (mem_insert e _), heEI.2⟩
+  obtain ⟨f, hfIJ, hfb⟩ := hJI.exchange hIb ⟨heJ (mem_insert_self e _), heEI.2⟩
   obtain rfl := hI.eq_of_isBasis (hfb.isBasis_subset (insert_subset hfIJ.1
     (by (rw [sdiff_subset_iff, singleton_union]; exact hJI.subset))) (subset_insert _ _))
   refine hfIJ.2 (heJ (mem_insert_of_mem _ fun X hX' ↦ by_contra fun hfX ↦ ?_))
   obtain (hd | heX) := ((hI.subset (hIs X hX')).mem_closure_iff).mp (he _ hX')
-  · refine (hJI.indep.subset (insert_subset (heJ (mem_insert _ _)) ?_)).not_dep hd
+  · refine (hJI.indep.subset (insert_subset (heJ (mem_insert_self _ _)) ?_)).not_dep hd
     specialize hIs _ hX'
     rw [← singleton_union, ← sdiff_subset_iff, sdiff_singleton_eq_self hfX] at hIs
     exact hIs.trans sdiff_subset
@@ -537,8 +538,9 @@ lemma Indep.inter_isBasis_iInter [Nonempty ι] {X : ι → Set α} (hI : M.Indep
     (h : ∀ i, M.IsBasis ((X i) ∩ I) (X i)) : M.IsBasis ((⋂ i, X i) ∩ I) (⋂ i, X i) := by
   convert
     hI.inter_isBasis_biInter (ι := PLift ι) univ_nonempty (X := fun i ↦ X i.down)
-      (by simpa using fun (i : PLift ι) ↦ h i.down) <;>
-  · simp only [mem_univ, iInter_true]
+      (by simpa using fun (i : PLift ι) ↦ h i.down)
+  all_goals
+    simp only [mem_univ, iInter_true]
     exact (iInter_plift_down X).symm
 
 lemma Indep.inter_isBasis_sInter {Xs : Set (Set α)} (hI : M.Indep I) (hXs : Xs.Nonempty)
@@ -765,7 +767,7 @@ lemma mem_closure_insert (he : e ∉ M.closure X) (hef : e ∈ M.closure (insert
   intro h
   rw [(h.subset (subset_insert _ _)).mem_closure_iff, or_iff_right (h.not_dep), mem_insert_iff,
     or_iff_left he.2] at hef
-  subst hef; apply mem_insert
+  subst hef; apply mem_insert_self
 
 lemma closure_exchange (he : e ∈ M.closure (insert f X) \ M.closure X) :
     f ∈ M.closure (insert e X) \ M.closure X :=
@@ -815,7 +817,6 @@ end insert
 lemma ext_closure {M₁ M₂ : Matroid α} (h : ∀ X, M₁.closure X = M₂.closure X) : M₁ = M₂ :=
   ext_indep (by simpa using h univ)
     (fun _ _ ↦ by simp_rw [indep_iff_forall_closure_sdiff_ne, h])
-
 
 section Spanning
 
@@ -947,7 +948,7 @@ lemma ext_spanning {M M' : Matroid α} (h : M.E = M'.E)
     (hsp : ∀ S, S ⊆ M.E → (M.Spanning S ↔ M'.Spanning S)) : M = M' := by
   have hsp' : M.Spanning = M'.Spanning := by
     ext S
-    refine (em (S ⊆ M.E)).elim (fun hSE ↦ by rw [hsp _ hSE])
+    exact (em (S ⊆ M.E)).elim (fun hSE ↦ by rw [hsp _ hSE])
       (fun hSE ↦ iff_of_false (fun h ↦ hSE h.subset_ground)
       (fun h' ↦ hSE (h'.subset_ground.trans h.symm.subset)))
   rw [← dual_inj, ext_iff_indep, dual_ground, dual_ground, and_iff_right h]
@@ -982,7 +983,7 @@ variable {R S : Set α}
   rw [← hI.closure_eq_closure, ← hI'.closure_eq_closure, hI.indep.mem_closure_iff', mem_union,
     mem_inter_iff, hI'.indep.mem_closure_iff', restrict_ground_eq, restrict_indep_iff, mem_sdiff]
   by_cases he : M.Indep (insert e I)
-  · simp [he, and_comm, insert_subset_iff, hIR, (he.subset_ground (mem_insert ..)),
+  · simp [he, and_comm, insert_subset_iff, hIR, (he.subset_ground (mem_insert_self ..)),
       imp_or_left_iff_true]
   tauto
 

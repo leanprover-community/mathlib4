@@ -13,7 +13,6 @@ public import Mathlib.MeasureTheory.Measure.Support
 
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Tactic.Positivity
 
 /-!
 # Resolvent Transform of a Measure
@@ -71,7 +70,7 @@ theorem measurable_resolvent {a : A} [OpensMeasurableSpace 𝕜] [NormedRing A] 
     rw [continuousOn_iff_continuous_domRestrict]
     convert continuous_const (y := (0 : A)) with x
     simp
-  have h3 : MeasurableSet (resolventSet 𝕜 a) := (isOpen_resolventSet a).measurableSet
+  have h3 : MeasurableSet (resolventSet 𝕜 a) := (isOpen_resolventSet 𝕜 a).measurableSet
   simpa using h1.measurable_piecewise h2 h3
 
 variable [CompleteSpace 𝕜] [NormedDivisionRing A] [NormedAlgebra 𝕜 A]
@@ -129,7 +128,7 @@ end Definition
 section Deriv
 
 variable [NontriviallyNormedField 𝕜] [HereditarilyLindelofSpace 𝕜] [CompleteSpace 𝕜]
-  [MeasurableSpace 𝕜] [BorelSpace 𝕜]
+  [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜]
 
 theorem hasDerivAt_resolventTransform [RCLike A] [NormedAlgebra 𝕜 A] {μ : Measure 𝕜}
     [IsFiniteMeasure μ] (a : A) (ha : a ∉ algebraMap 𝕜 A '' μ.support) :

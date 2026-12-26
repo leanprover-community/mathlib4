@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.FiniteType
 
-
 /-! # Smallness results on the category of `CommRing` -/
 
 public section
@@ -38,19 +37,19 @@ lemma essentiallySmall_of_localizationAway [ObjectProperty.EssentiallySmall.{u} 
     (hPQ : ∀ S, P S → ∃ s : Set S, Ideal.span s = ⊤ ∧ ∀ f ∈ s, Q ↧(Localization.Away f)) :
     ObjectProperty.EssentiallySmall.{u} P := by
   obtain ⟨Q', _, hQ'Q, hQQ'⟩ := ObjectProperty.EssentiallySmall.exists_small_le Q
-  let f (S : Σ (n : ℕ) (R : Fin n → Subtype Q'), Subring (Π i, (R i).1)) : CommRingCat := ↧S.2.2
+  let f (S : Σ (n : ℕ) (R : Fin n → Subtype Q'), Subring (Π i, (R i).val)) : CommRingCat := ↧S.2.2
   refine ⟨.ofObj f, inferInstance, fun S hS ↦ ?_⟩
   obtain ⟨s, hs, H⟩ := hPQ S hS
   wlog hs' : s.Finite generalizing s
   · obtain ⟨s', hs's, hs'⟩ := (Ideal.span_eq_top_iff_finite _).mp hs
     exact this s' hs' (fun f hf ↦ H f (hs's hf)) s'.finite_toSet
-  choose S' hS' e using fun (f : s) ↦ hQQ' _ (H _ f.2)
+  choose S' hS' e using fun (f : s) ↦ hQQ' _ (H _ f.property)
   let φ : S →+* Π i, S' (hs'.equivFin.symm i) :=
     ((RingEquiv.piCongrRight fun i ↦ (e i).some.commRingCatIsoToRingEquiv).trans
       (RingEquiv.piCongrLeft (S' ·) hs'.equivFin.symm).symm).toRingHom.comp (algebraMap _ _)
   have hφ : Function.Injective φ := by
     dsimp only [RingHom.coe_comp, φ]
-    refine (RingEquiv.injective _).comp (Localization.algebraMap_injective_of_span_eq_top _ hs)
+    exact (RingEquiv.injective _).comp (Localization.algebraMap_injective_of_span_eq_top _ hs)
   refine ⟨_, ⟨Nat.card s, (fun f ↦ ⟨S' f, hS' f⟩) ∘ hs'.equivFin.symm, φ.range⟩, ⟨?_⟩⟩
   exact (RingEquiv.ofBijective φ.rangeRestrict
     ⟨φ.injective_codRestrict.mpr hφ, φ.rangeRestrict_surjective⟩).toCommRingCatIso

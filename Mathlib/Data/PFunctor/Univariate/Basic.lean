@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.W.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomial Functors
 
@@ -107,15 +104,31 @@ protected theorem map_eq (f : α → β) (a : P.A) (g : P.B a → α) :
   rfl
 
 @[simp]
-protected theorem id_map (x : P α) : P.map id x = x := rfl
+protected theorem map_id_apply (x : P α) : P.map id x = x := rfl
+
+@[deprecated (since := "2026-12-22")]
+protected alias id_map := PFunctor.map_id_apply
+
+@[simp]
+protected theorem map_fun_id_apply (x : P α) : P.map (fun x => x) x = x := rfl
 
 @[simp]
 protected theorem map_map (f : α → β) (g : β → γ) (x : P α) :
     P.map g (P.map f x) = P.map (g ∘ f) x := rfl
 
+variable (α) in
+@[simp]
+theorem map_id : P.map (@id α) = id := rfl
+
+variable (α) in
+@[simp]
+theorem map_fun_id : P.map (fun x : α => x) = fun x => x := rfl
+
+theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
+
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
-  id_map x := P.id_map x
+  id_map x := P.map_id_apply x
   comp_map f g x := P.map_map f g x |>.symm
 
 /-- Re-export existing definition of W-types and adapt it to a packaged definition of polynomial
@@ -216,7 +229,7 @@ theorem liftp_iff {α : Type u} (p : α → Prop) (x : P α) :
   constructor
   · rintro ⟨y, rfl⟩
     cases y with | mk a f
-    refine ⟨a, fun i => (f i).val, rfl, fun i => (f i).property⟩
+    exact ⟨a, fun i => (f i).val, rfl, fun i => (f i).property⟩
   · rintro ⟨a, f, rfl, pf⟩
     exact ⟨.mk a fun i => ⟨f i, pf i⟩, rfl⟩
 
@@ -233,7 +246,7 @@ theorem liftr_iff {α : Type u} (r : α → α → Prop) (x y : P α) :
   constructor
   · rintro ⟨u, rfl, rfl⟩
     cases u with | mk a f
-    exact ⟨a, fun i => (f i).1.1, fun i => (f i).1.2, rfl, rfl, fun i => (f i).2⟩
+    exact ⟨a, fun i => (f i).val.1, fun i => (f i).val.2, rfl, rfl, fun i => (f i).property⟩
   · rintro ⟨a, f₀, f₁, rfl, rfl, h⟩
     exact ⟨.mk a fun i => ⟨(f₀ i, f₁ i), h i⟩, rfl, rfl⟩
 

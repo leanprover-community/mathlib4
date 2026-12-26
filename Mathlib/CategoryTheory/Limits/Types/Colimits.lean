@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Limits.Types.ColimitType
 # Colimits in the category of types
 
 We show that the category of types has all colimits, by providing the usual concrete models.
-
 -/
 
 @[expose] public section
@@ -87,7 +86,7 @@ namespace Limits.Types
 
 theorem isColimit_iff_coconeTypesIsColimit {F : J ⥤ Type u} (c : Cocone F) :
     Nonempty (IsColimit c) ↔ (F.coconeTypesEquiv.symm c).IsColimit := by
-  simp only [Functor.CoconeTypes.isColimit_iff, Equiv.apply_symm_apply]
+  simp [Functor.CoconeTypes.isColimit_iff]
 
 /-- (internal implementation) the colimit cocone of a functor,
 implemented as a quotient of a sigma type

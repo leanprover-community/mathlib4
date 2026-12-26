@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.IsTensorProduct
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change of polynomial algebras
 
@@ -86,10 +83,10 @@ theorem toFunLinear_mul_tmul_mul (a₁ a₂ : A) (p₁ p₂ : R[X]) :
   classical
     simp only [toFunLinear_tmul_apply, toFunBilinear_apply_eq_sum]
     ext k
-    simp_rw [coeff_sum, coeff_monomial, Finsupp.single_apply, sum_def, Finset.sum_ite_eq',
+    simp_rw [coeff_sum, coeff_monomial, Finsupp.single_apply, sum_def, Finset.sum_ite_eq,
       mem_support_iff, Ne]
     conv_rhs => rw [coeff_mul]
-    simp_rw [finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp_rw [finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       mem_support_iff, Ne, mul_ite, mul_zero,
       ite_mul, zero_mul]
     simp_rw [← ite_zero_mul (¬p₁.coeff _ = 0) (a₁ * (algebraMap R A) (p₁.coeff _))]
@@ -124,7 +121,7 @@ def invFun (p : A[X]) : A ⊗[R] R[X] :=
 
 @[simp]
 theorem invFun_add {p q} : invFun R A (p + q) = invFun R A p + invFun R A q := by
-  simp only [invFun, eval₂_add]
+  simp [invFun]
 
 theorem invFun_monomial (n : ℕ) (a : A) :
     invFun R A (monomial n a) = (a ⊗ₜ[R] 1) * 1 ⊗ₜ[R] X ^ n :=
@@ -142,12 +139,12 @@ theorem left_inv (x : A ⊗ R[X]) : invFun R A ((toFunAlgHom R A) x) = x := by
     simp only [Algebra.smul_def]
     rfl
   · intro p q hp hq
-    simp only [map_add, invFun_add, hp, hq]
+    simp [hp, hq]
 
 theorem right_inv (x : A[X]) : (toFunAlgHom R A) (invFun R A x) = x := by
   refine Polynomial.induction_on' x ?_ ?_
   · intro p q hp hq
-    simp only [invFun_add, map_add, hp, hq]
+    simp [hp, hq]
   · intro n a
     rw [invFun_monomial, Algebra.TensorProduct.tmul_pow,
         one_pow, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, toFunAlgHom_apply_tmul,
@@ -192,9 +189,8 @@ section
 variable (A : Type*) [CommSemiring A] [Algebra R A]
 
 /-- The `A`-algebra isomorphism `A[X] ≃ₐ[A] A ⊗[R] R[X]` (when `A` is commutative). -/
-def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] where
-  __ := polyEquivTensor R A
-  commutes' a := by simp
+def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] :=
+  .ofCommutes (polyEquivTensor R A) (by simp)
 
 /-- `polyEquivTensor' R A` is the same as `polyEquivTensor R A` as a function. -/
 @[simp] theorem coe_polyEquivTensor' : ⇑(polyEquivTensor' R A) = polyEquivTensor R A := rfl

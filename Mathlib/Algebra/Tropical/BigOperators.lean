@@ -12,7 +12,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 
 /-!
-
 # Tropicalization of finitary operations
 
 This file provides the "big-op" or notation-based finitary operations on tropicalized types.
@@ -31,7 +30,6 @@ No concrete (semi)ring is used here, only ones with inferable order/lattice stru
 
 Minima over `List α` are defined as producing a value in `WithTop α` so proofs about lists do not
 directly transfer to minima over multisets or finsets.
-
 -/
 
 public section
@@ -90,7 +88,7 @@ theorem List.trop_minimum [LinearOrder R] (l : List R) :
 theorem Multiset.trop_inf [LinearOrder R] [OrderTop R] (s : Multiset R) :
     trop s.inf = Multiset.sum (s.map trop) := by
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons s x IH => simp [← IH]
 
 @[to_dual]
@@ -116,7 +114,7 @@ theorem trop_iInf [ConditionallyCompleteLinearOrder R] [Fintype S] (f : S → Wi
 theorem Multiset.untrop_sum [LinearOrder R] [OrderTop R] (s : Multiset (MinTropical R)) :
     untrop s.sum = Multiset.inf (s.map untrop) := by
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons s x IH =>
     simp only [Multiset.sum_cons, untrop_add, Multiset.map_cons, Multiset.inf_cons, ← IH]
 

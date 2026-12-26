@@ -27,7 +27,6 @@ and they are also jointly faithful.
 We provide a constructor `ObjectProperty.IsConservativeFamilyOfPoints.mk'`
 which allows to verify that a family of points is conservative
 using a condition involving covering sieves (SGA 4 IV 6.5 (a)).
-
 -/
 
 public section
@@ -224,7 +223,7 @@ private lemma mk'.isLocallySurjective
     · rw [← Φ.obj.presheafFiber_map_shrinkYoneda_map_shrinkYonedaCompPresheafFiberIso_inv_app]
       exact Φ.obj.shrinkYonedaCompPresheafFiberIso.inv.naturality_apply t v
     · rw [← hx₁]
-      refine Eq.trans (congr_arg _ ht)
+      exact Eq.trans (congr_arg _ ht)
         (Φ.obj.toPresheafFiber_naturality_apply f _ v y).symm
 
 /- Let `P` be family of points of a site `(C, J)`, we show that `P` is a conservative

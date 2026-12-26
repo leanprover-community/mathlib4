@@ -21,9 +21,9 @@ with integral coefficients.
 * `Polynomial.Chebyshev.T`: the Chebyshev polynomials of the first kind.
 * `Polynomial.Chebyshev.U`: the Chebyshev polynomials of the second kind.
 * `Polynomial.Chebyshev.C`: the rescaled Chebyshev polynomials of the first kind (also known as the
-  Vieta–Lucas polynomials), given by $C_n(2x) = 2T_n(x)$.
+  Vieta–Lucas polynomials), given by $`C_n(2x) = 2T_n(x)`.
 * `Polynomial.Chebyshev.S`: the rescaled Chebyshev polynomials of the second kind (also known as the
-  Vieta–Fibonacci polynomials), given by $S_n(2x) = U_n(x)$.
+  Vieta–Fibonacci polynomials), given by $`S_n(2x) = U_n(x)`.
 
 ## Main statements
 
@@ -36,7 +36,7 @@ with integral coefficients.
   composition of the `m`-th and `n`-th Chebyshev polynomials of the first kind. There is a similar
   statement `Polynomial.Chebyshev.C_mul` for the `C` polynomials.
 
-## Implementation details
+## Implementation notes
 
 Since Chebyshev polynomials have interesting behaviour over the complex numbers and modulo `p`,
 we define them to have coefficients in an arbitrary commutative ring, even though
@@ -46,8 +46,8 @@ and do not have `map (Int.castRingHom R)` interfering all the time.
 
 ## References
 
-[Lionel Ponton, _Roots of the Chebyshev polynomials: A purely algebraic approach_]
-[ponton2020chebyshev]
+{cite "ponton2020chebyshev"}[Lionel Ponton, _Roots of the Chebyshev polynomials: A purely algebraic
+approach_]
 
 ## TODO
 
@@ -130,7 +130,6 @@ theorem T_neg_one : T R (-1) = X := by
   suffices 2 * X - X = X by simpa
   ring
 
-
 theorem T_two : T R 2 = 2 * X ^ 2 - 1 := by
   unfold T; simp [pow_two, mul_assoc]
 
@@ -138,7 +137,7 @@ theorem T_two : T R 2 = 2 * X ^ 2 - 1 := by
 theorem T_neg (n : ℤ) : T R (-n) = T R n := by
   induction n using Polynomial.Chebyshev.induct with
   | zero => rfl
-  | one => simp only [T_neg_one, T_one]
+  | one => simp [T_neg_one]
   | add_two n ih1 ih2 =>
     have h₁ := T_add_two R n
     have h₂ := T_sub_two R (-n)
@@ -514,7 +513,7 @@ theorem U_mem_span_T (n : ℕ) : U R n ∈ Submodule.span ℕ ((fun m : ℕ => T
     exact Submodule.smul_of_tower_mem _ 2 (Submodule.mem_span_of_mem ⟨n + 2, by simp⟩)
 
 /-- `C n` is the `n`th rescaled Chebyshev polynomial of the first kind (also known as a Vieta–Lucas
-polynomial), given by $C_n(2x) = 2T_n(x)$. See `Polynomial.Chebyshev.C_comp_two_mul_X`. -/
+polynomial), given by $`C_n(2x) = 2T_n(x)`. See `Polynomial.Chebyshev.C_comp_two_mul_X`. -/
 noncomputable def C : ℤ → R[X]
   | 0 => 2
   | 1 => X
@@ -558,7 +557,7 @@ theorem C_two : C R 2 = X ^ 2 - 2 := by
 theorem C_neg (n : ℤ) : C R (-n) = C R n := by
   induction n using Polynomial.Chebyshev.induct with
   | zero => rfl
-  | one => simp only [C_neg_one, C_one]
+  | one => simp [C_neg_one]
   | add_two n ih1 ih2 =>
     have h₁ := C_add_two R n
     have h₂ := C_sub_two R (-n)
@@ -623,7 +622,7 @@ theorem T_eq_half_mul_C_comp_two_mul_X [Invertible (2 : R)] (n : ℤ) :
     map_one, one_mul]
 
 /-- `S n` is the `n`th rescaled Chebyshev polynomial of the second kind (also known as a
-Vieta–Fibonacci polynomial), given by $S_n(2x) = U_n(x)$. See
+Vieta–Fibonacci polynomial), given by $`S_n(2x) = U_n(x)`. See
 `Polynomial.Chebyshev.S_comp_two_mul_X`. -/
 noncomputable def S : ℤ → R[X]
   | 0 => 1
@@ -889,7 +888,7 @@ theorem T_iterate_derivative_mem_span_T (n k : ℕ) :
       simp [Set.image]
     refine Submodule.span_le.mpr (fun x hx => ?_)
     obtain ⟨m, hm, rfl⟩ := hx
-    refine (Submodule.span_mono (by grind)) (T_derivative_mem_span_T (R := R) m)
+    exact (Submodule.span_mono (by grind)) (T_derivative_mem_span_T (R := R) m)
 
 theorem one_sub_X_sq_mul_derivative_T_eq_poly_in_T (n : ℤ) :
     (1 - X ^ 2) * derivative (T R (n + 1)) = (n + 1 : R[X]) * (T R n - X * T R (n + 1)) := by

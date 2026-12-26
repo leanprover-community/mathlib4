@@ -89,11 +89,8 @@ theorem prod_X_sub_X_eq_sum_esymm (s : Multiset R) :
       ∑ j ∈ Finset.range (Multiset.card s + 1),
         (-1) ^ j * (C (s.esymm j) * X ^ (Multiset.card s - j)) := by
   conv_lhs =>
-    congr
-    congr
-    ext x
-    rw [sub_eq_add_neg]
-    rw [← map_neg C x]
+    enter [1, 1, x]
+    rw [sub_eq_add_neg, ← map_neg C x]
   convert prod_X_add_C_eq_sum_esymm (map (fun t => -t) s) using 1
   · rw [map_map]; rfl
   · simp only [esymm_neg, card_map, mul_assoc, map_mul, map_pow, map_neg, map_one]
@@ -121,8 +118,8 @@ theorem _root_.Polynomial.coeff_eq_esymm_roots_of_card [IsDomain R] {p : R[X]}
   have : k ≤ card (roots p) := by rw [hroots]; exact h
   convert p.roots.prod_X_sub_C_coeff this using 3 <;> rw [hroots]
 
-/-- Vieta's formula for split polynomials over a field. -/
-theorem _root_.Polynomial.coeff_eq_esymm_roots_of_splits {F} [Field F] {p : F[X]}
+/-- Vieta's formula for split polynomials over a domain. -/
+theorem _root_.Polynomial.coeff_eq_esymm_roots_of_splits [IsDomain R] {p : R[X]}
     (hsplit : p.Splits) {k : ℕ} (h : k ≤ p.natDegree) :
     p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k) :=
   Polynomial.coeff_eq_esymm_roots_of_card (splits_iff_card_roots.1 hsplit) h

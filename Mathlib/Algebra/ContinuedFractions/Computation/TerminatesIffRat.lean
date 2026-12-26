@@ -13,16 +13,15 @@ import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
 /-!
 # Termination of Continued Fraction Computations (`GenContFract.of`)
 
-## Summary
 We show that the continued fraction for a value `v`, as defined in
 `Mathlib/Algebra/ContinuedFractions/Basic.lean`, terminates if and only if `v` corresponds to a
 rational number, that is `↑v = q` for some `q : ℚ`.
 
 ## Main Theorems
 
-- `GenContFract.coe_of_rat_eq` shows that
+* `GenContFract.coe_of_rat_eq` shows that
   `GenContFract.of v = GenContFract.of q` for `v : α` given that `↑v = q` and `q : ℚ`.
-- `GenContFract.terminates_iff_rat` shows that
+* `GenContFract.terminates_iff_rat` shows that
   `GenContFract.of v` terminates if and only if `↑v = q` for some `q : ℚ`.
 
 ## Tags
@@ -31,7 +30,6 @@ rational, continued fraction, termination
 -/
 
 public section
-
 
 namespace GenContFract
 
@@ -57,7 +55,6 @@ We first show that every finite convergent corresponds to a rational number `q` 
 finite correctness proof (`of_correctness_of_terminates`) of `GenContFract.of` to show that
 `v = ↑q`.
 -/
-
 
 variable (v : K) (n : ℕ)
 
@@ -85,7 +82,7 @@ nonrec theorem exists_gcf_pair_rat_eq_of_nth_contsAux :
         · use pred_conts
           have : g.contsAux (n + 2) = g.contsAux (n + 1) :=
             contsAux_stable_of_terminated (n + 1).le_succ s_ppred_nth_eq
-          simp only [g, this, pred_conts_eq]
+          simp [g, this, pred_conts_eq]
         -- option.some
         · -- invoke the IH a second time
           obtain ⟨ppred_conts, ppred_conts_eq⟩ :=
@@ -140,7 +137,7 @@ Before we can show that the continued fraction of a rational number terminates, 
 some technical translation lemmas. More precisely, in this section, we show that, given a rational
 number `q : ℚ` and value `v : K` with `v = ↑q`, the continued fraction of `q` and `v` coincide.
 In particular, we show that
-```lean
+```code lean
     (↑(GenContFract.of q : GenContFract ℚ) : GenContFract K) = GenContFract.of v
 ```
 in `GenContFract.coe_of_rat_eq`.
@@ -149,13 +146,11 @@ To do this, we proceed bottom-up, showing the correspondence between the basic f
 the Computation first and then lift the results step-by-step.
 -/
 
-
 -- The lifting works for arbitrary linear ordered fields with a floor function.
 variable [IsStrictOrderedRing K] {v : K} {q : ℚ}
 
 /-! First, we show the correspondence for the very basic functions in
 `GenContFract.IntFractPair`. -/
-
 
 namespace IntFractPair
 
@@ -189,7 +184,6 @@ theorem coe_stream'_rat_eq (v_eq_q : v = (↑q : K)) :
 end IntFractPair
 
 /-! Now we lift the coercion results to the continued fraction computation. -/
-
 
 theorem coe_of_h_rat_eq (v_eq_q : v = (↑q : K)) : (↑((of q).h : ℚ) : K) = (of v).h := by
   simp_all
@@ -234,7 +228,6 @@ the fractional part of a value `v` and `0 ≤ Int.fract v < 1`, we infer that th
 fractional part in the computation decreases by at least one in each step. As `0 ≤ Int.fract v`,
 this process must stop after finite number of steps, and the computation hence terminates.
 -/
-
 
 namespace IntFractPair
 
@@ -290,10 +283,6 @@ theorem exists_nth_stream_eq_none_of_rat (q : ℚ) : ∃ n : ℕ, IntFractPair.s
     -- value is nonnegative.
     have ifp_fr_num_le_q_fr_num_sub_n : ifp.fr.num ≤ fract_q_num - n :=
       stream_nth_fr_num_le_fr_num_sub_n_rat stream_nth_eq
-    have : fract_q_num - n = -1 := by
-      have : 0 ≤ fract_q_num := Rat.num_nonneg.mpr (Int.fract_nonneg q)
-      simp only [n, Nat.cast_add, Int.natAbs_of_nonneg this, Nat.cast_one,
-        sub_add_eq_sub_sub_swap, sub_right_comm, sub_self, zero_sub]
     have : 0 ≤ ifp.fr := (nth_stream_fr_nonneg_lt_one stream_nth_eq).left
     have : 0 ≤ ifp.fr.num := Rat.num_nonneg.mpr this
     lia

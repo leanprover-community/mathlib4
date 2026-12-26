@@ -27,6 +27,7 @@ there is a natural valuation `Valuation A K` on `K` with values in `value_group 
 the image of `A` under `algebraMap A K` agrees with `(Valuation A K).integer`.
 
 We also provide the equivalence of the following notions for a domain `R` in `ValuationRing.TFAE`.
+
 1. `R` is a valuation ring.
 2. For each `x : FractionRing K`, either `x` or `x⁻¹` is in `R`.
 3. "divides" is a total relation on the elements of `R`.
@@ -36,13 +37,12 @@ We also provide the equivalence of the following notions for a domain `R` in `Va
 We also show that, given a valuation `v` on a field `K`, the ring of valuation integers is a
 valuation ring and `K` is the fraction field of this ring.
 
-## Implementation details
+## Implementation notes
 
 The Mathlib definition of a valuation ring requires `IsDomain A` even though the condition
 does not mention zero divisors. Thus, there is a technical `PreValuationRing A` that
 is defined in further generality that can be used in places where the ring cannot be a domain.
 The `ValuationRing` class is kept to be in sync with the literature.
-
 -/
 
 @[expose] public section
@@ -123,7 +123,7 @@ instance : Nontrivial (ValueGroup A K) where
     obtain ⟨d, hd⟩ := Quotient.exact' c
     apply_fun fun t => d⁻¹ • t at hd
     dsimp at hd
-    simp only [inv_smul_smul, smul_zero, one_ne_zero] at hd⟩
+    simp at hd⟩
 
 variable [IsDomain A] [ValuationRing A] [IsFractionRing A K]
 
@@ -257,10 +257,13 @@ theorem coe_equivInteger_apply (a : A) : (equivInteger A K a : K) = algebraMap A
 theorem range_algebraMap_eq : (valuation A K).integer = (algebraMap A K).range := by
   ext; exact mem_integer_iff _ _ _
 
-theorem integers : (valuation A K).Integers A where
+theorem isIntegers : (valuation A K).IsIntegers A where
   hom_inj := IsFractionRing.injective A K
   map_le_one a := (mem_integer_iff _ _ _).mpr ⟨a, rfl⟩
   exists_of_le_one _ h := (mem_integer_iff _ _ _).mp h
+
+@[deprecated (since := "2026-12-17")]
+alias integers := isIntegers
 
 end
 
@@ -444,7 +447,6 @@ lemma _root_.isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_inje
     (h : ∀ (x : K), ∃ a : 𝒪, x = algebraMap 𝒪 K a ∨ x⁻¹ = algebraMap 𝒪 K a)
     (hinj : Function.Injective (algebraMap 𝒪 K)) :
     IsFractionRing 𝒪 K := by
-  have : IsDomain 𝒪 := hinj.isDomain
   have := (faithfulSMul_iff_algebraMap_injective ..).2 hinj
   have := IsDomain.of_faithfulSMul 𝒪 K
   refine ⟨by simp, ?_, fun hab ↦ ⟨1, by simpa using hab⟩⟩
@@ -458,17 +460,22 @@ lemma _root_.isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_inje
     | inl ha => exact ⟨⟨a, 1⟩, by simpa⟩
     | inr ha => exact ⟨⟨1, ⟨a, mem_nonZeroDivisors_of_ne_zero h0⟩⟩, by simpa using ha⟩
 
-lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Integers 𝒪) :
+lemma _root_.Valuation.IsIntegers.isFractionRing {v : Valuation K Γ} (hv : v.IsIntegers 𝒪) :
     IsFractionRing 𝒪 K :=
   isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_injective
     hv.eq_algebraMap_or_inv_eq_algebraMap hv.hom_inj
 
-instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
-  (Valuation.integer.integers v).isFractionRing
+@[deprecated Valuation.IsIntegers.isFractionRing +typeChanged (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Integers 𝒪) :
+    IsFractionRing 𝒪 K :=
+  Valuation.IsIntegers.isFractionRing hv
 
-/-- If `𝒪` satisfies `v.integers 𝒪` where `v` is a valuation on a field, then `𝒪`
+instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
+  (Valuation.integer.isIntegers v).isFractionRing
+
+/-- If `𝒪` satisfies `v.IsIntegers 𝒪` where `v` is a valuation on a field, then `𝒪`
 is a valuation ring. -/
-theorem of_integers (v : Valuation K Γ) (hh : v.Integers 𝒪) :
+theorem of_isIntegers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
     haveI := hh.hom_inj.isDomain
     ValuationRing 𝒪 := by
   have := hh.hom_inj.isDomain
@@ -476,13 +483,16 @@ theorem of_integers (v : Valuation K Γ) (hh : v.Integers 𝒪) :
   constructor
   intro a b
   rcases le_total (v (algebraMap 𝒪 K a)) (v (algebraMap 𝒪 K b)) with h | h
-  · obtain ⟨c, hc⟩ := Valuation.Integers.dvd_of_le hh h
+  · obtain ⟨c, hc⟩ := Valuation.IsIntegers.dvd_of_le hh h
     use c; exact Or.inr hc.symm
-  · obtain ⟨c, hc⟩ := Valuation.Integers.dvd_of_le hh h
+  · obtain ⟨c, hc⟩ := Valuation.IsIntegers.dvd_of_le hh h
     use c; exact Or.inl hc.symm
 
+@[deprecated (since := "2026-12-17")]
+alias of_integers := of_isIntegers
+
 instance instValuationRingInteger (v : Valuation K Γ) : ValuationRing v.integer :=
-  of_integers (v := v) (Valuation.integer.integers v)
+  of_isIntegers (v := v) (Valuation.integer.isIntegers v)
 
 theorem isFractionRing_iff [IsDomain 𝒪] [ValuationRing 𝒪] :
     IsFractionRing 𝒪 K ↔

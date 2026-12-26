@@ -17,8 +17,8 @@ of length `n`.
 
 The main statements pertain to lists generated using `List.ofFn`
 
-- `List.get?_ofFn`, which tells us the nth element of such a list
-- `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
+* `List.get?_ofFn`, which tells us the nth element of such a list
+* `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
   via `List.ofFn`.
 -/
 
@@ -38,9 +38,11 @@ theorem get_ofFn {n} (f : Fin n → α) (i) : get (ofFn f) i = f (Fin.cast (by s
   simp; congr
 
 /-- Useful if `rw [← map_ofFn]` complains that `g ∘ f` is not the same as `fun i => g (f i)`. -/
-theorem ofFn_comp' {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
+theorem ofFn_comp {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
     ofFn (fun i => g (f i)) = map g (ofFn f) :=
   map_ofFn.symm
+
+@[deprecated (since := "2026-11-23")] alias ofFn_comp' := List.ofFn_comp
 
 @[congr]
 theorem ofFn_congr {m n : ℕ} (h : m = n) (f : Fin m → α) :
@@ -154,9 +156,11 @@ def equivSigmaTuple : List α ≃ Σ n, Fin n → α where
   right_inv := fun ⟨_, f⟩ =>
     Fin.sigma_eq_of_eq_comp_cast length_ofFn <| funext fun i => get_ofFn f i
 
-/-- A recursor for lists that expands a list into a function mapping to its elements.
+/--
+A recursor for lists that expands a list into a function mapping to its elements.
 
-This can be used with `induction l using List.ofFnRec`. -/
+This can be used with `induction l using List.ofFnRec`.
+-/
 @[elab_as_elim]
 def ofFnRec {C : List α → Sort*} (h : ∀ (n) (f : Fin n → α), C (List.ofFn f)) (l : List α) : C l :=
   cast congr(C $l.ofFn_get) <|

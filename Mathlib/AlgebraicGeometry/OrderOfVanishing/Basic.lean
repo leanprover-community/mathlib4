@@ -182,7 +182,6 @@ lemma ord_le_smul {x : X} {U : X.Opens} [Nonempty U] (hxU : x ∈ U)
     RingHom.algebraMap_toAlgebra, map_ne_zero_iff]
   rw [ord_le_ord_iff hx hx hf this]
   algebraize [(X.presheaf.germ U x hxU).hom]
-  have : Ring.KrullDimLE 1 ↑(X.presheaf.stalk x) := krullDimLE_of_coheight_le hx.le
   have : IsScalarTower ↑Γ(X, U) ↑(X.presheaf.stalk x) ↑X.functionField :=
     functionField_isScalarTower X U ⟨x, hxU⟩
   simp [ordHom, Ring.ordFrac_le_smul, RingHom.algebraMap_toAlgebra, map_ne_zero_iff,
@@ -227,7 +226,7 @@ lemma ord_algebraMap_section_nonneg (w : U) {r : Γ(X, U)} (hr : r ≠ 0) :
 lemma ord_eq_zero_of_mem_basicOpen (w : U) {r : Γ(X, U)} (hmem : (w : X) ∈ X.basicOpen r) :
     ord (algebraMap Γ(X, U) X.functionField r) (w : X) = 0 := by
   rw [IsScalarTower.algebraMap_apply Γ(X, U) (X.presheaf.stalk (w : X)) X.functionField]
-  exact ord_algebraMap_eq_zero_of_isUnit ((X.mem_basicOpen r w w.2).mp hmem)
+  exact ord_algebraMap_eq_zero_of_isUnit ((X.mem_basicOpen r w w.property).mp hmem)
 
 end Chart
 

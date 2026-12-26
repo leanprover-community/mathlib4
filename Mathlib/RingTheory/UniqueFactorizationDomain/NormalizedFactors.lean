@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 # Unique factorization and normalization
 
 ## Main definitions
+
 * `UniqueFactorizationMonoid.normalizedFactors`: choose a multiset of prime factors that are unique
   by normalizing them.
 * `UniqueFactorizationMonoid.normalizationMonoid`: choose a way of normalizing the elements of a UFM
@@ -179,7 +180,7 @@ theorem _root_.Irreducible.normalizedFactors_pow {p : α} (hp : Irreducible p) (
 theorem normalizedFactors_prod_eq (s : Multiset α) (hs : ∀ a ∈ s, Irreducible a) :
     normalizedFactors s.prod = s.map normalize := by
   induction s using Multiset.induction with
-  | empty => rw [Multiset.prod_zero, normalizedFactors_one, Multiset.map_zero]
+  | zero => rw [Multiset.prod_zero, normalizedFactors_one, Multiset.map_zero]
   | cons a s ih =>
     have ia := hs a (Multiset.mem_cons_self a _)
     have ib := fun b h => hs b (Multiset.mem_cons_of_mem h)
@@ -330,7 +331,7 @@ theorem normalizedFactors_multiset_prod (s : Multiset α) (hs : 0 ∉ s) :
       convert hs
     simp
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ IH =>
     rw [Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons, normalizedFactors_mul, IH]
     · exact fun h ↦ hs (Multiset.mem_cons_of_mem h)
@@ -348,11 +349,8 @@ bijection between the `normalizedFactors` of `a` and of `f a`.
 def normalizedFactorsEquiv (he : ∀ x, normalize (f x) = f (normalize x)) (a : α) :
     {x // x ∈ normalizedFactors a} ≃ {y // y ∈ normalizedFactors (f a)} :=
   Equiv.subtypeEquiv f fun x ↦ by
-    rcases eq_or_ne a 0 with rfl | ha
-    · simp
-    · simp [mem_normalizedFactors_iff' ha,
-        mem_normalizedFactors_iff' (EmbeddingLike.map_ne_zero_iff.mpr ha), map_dvd_iff_dvd_symm,
-        MulEquiv.irreducible_iff, he]
+    obtain rfl | ha := eq_or_ne a 0 <;>
+      simp [mem_normalizedFactors_iff', MulEquiv.irreducible_iff, *]
 
 @[simp]
 theorem normalizedFactorsEquiv_apply (he : ∀ x, normalize (f x) = f (normalize x))

@@ -25,7 +25,8 @@ Many of the results in this file are expressed in the generality of: `R` is a De
 with field of fractions `K` such that `Ring.HasFiniteQuotients R`, as holds for `𝓞 K` when `K` is
 a number field. This is so that `ℤ` and `𝓞 ℚ` can be used interchangeably.
 
-## Main Definitions and Results
+## Main definitions and statements
+
 * `NumberField.adicAbv`: a `v`-adic absolute value on `K`.
 * `NumberField.FinitePlace`: the type of finite places of a number field `K`.
 * `NumberField.FinitePlace.embedding`: the canonical embedding of a number field `K` to the
@@ -40,6 +41,7 @@ a number field. This is so that `ℤ` and `𝓞 ℚ` can be used interchangeably
    discrete valuation rings.
 
 ## Tags
+
 number field, places, finite places
 -/
 
@@ -56,7 +58,7 @@ variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
-  rw [(Valuation.integer.integers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using (v.valuation K).toMonoidWithZeroHom.range_nontrivial
 
@@ -65,7 +67,7 @@ instance : IsDiscreteValuationRing (v.valuation K).integer :=
 
 instance : IsPrincipalIdealRing (v.adicCompletionIntegers K) := by
   unfold HeightOneSpectrum.adicCompletionIntegers
-  rw [(Valuation.valuationSubring.integers (Valued.v)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.valuationSubring.isIntegers Valued.v).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using Valued.v.range_nontrivial
 
@@ -92,7 +94,7 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] {R : Type*} [CommRing R
 /-- The embedding of a field inside its `adicCompletion` with respect to `v`. -/
 noncomputable def FinitePlace.embedding : K →+* adicCompletion K v :=
   (adicCompletion.equiv K v).symm.toRingHom.comp
-    (UniformSpace.Completion.coeRingHom.comp (WithVal.equiv (v.valuation K)).symm)
+    (UniformSpace.Completion.coeRingHom.comp (WithVal.equiv (v.valuation K)).symm.toRingHom)
 
 theorem FinitePlace.embedding_apply (x : K) : embedding v x = ↑x := rfl
 
@@ -113,18 +115,15 @@ variable [Ring.HasFiniteQuotients R]
 
 namespace HeightOneSpectrum
 
-/-- The norm of a maximal ideal is `> 1` -/
-lemma one_lt_absNorm : 1 < absNorm v.asIdeal := by
-  rw [Nat.one_lt_iff_ne_zero_and_ne_one, ne_eq, absNorm_eq_zero_iff, ne_eq, absNorm_eq_one_iff]
-  exact ⟨v.ne_bot, v.isPrime.ne_top⟩
-
 /-- The norm of a maximal ideal as an element of `ℝ≥0` is `> 1` -/
-lemma one_lt_absNorm_nnreal : 1 < (absNorm v.asIdeal : ℝ≥0) := mod_cast one_lt_absNorm v
+lemma one_lt_absNorm_nnreal : 1 < (absNorm v.asIdeal : ℝ≥0) :=
+  mod_cast one_lt_absNorm v.ne_bot v.isPrime.ne_top
 
-lemma two_le_absNorm_nnreal : 2 ≤ (absNorm v.asIdeal : ℝ≥0) := mod_cast one_lt_absNorm v
+lemma two_le_absNorm_nnreal : 2 ≤ (absNorm v.asIdeal : ℝ≥0) :=
+  mod_cast one_lt_absNorm v.ne_bot v.isPrime.ne_top
 
 /-- The norm of a maximal ideal as an element of `ℝ≥0` is `≠ 0` -/
-lemma absNorm_ne_zero : (absNorm v.asIdeal : ℝ≥0) ≠ 0 :=
+lemma absNorm_ne_zero_nnreal : (absNorm v.asIdeal : ℝ≥0) ≠ 0 :=
   ne_zero_of_lt (one_lt_absNorm_nnreal v)
 
 variable (K)
@@ -133,7 +132,8 @@ variable (K)
 valuation -/
 noncomputable def adicAbv : AbsoluteValue K ℝ := v.adicAbv <| one_lt_absNorm_nnreal v
 
-theorem adicAbv_def {x : K} : adicAbv K v x = toNNReal (absNorm_ne_zero v) (v.valuation K x) := rfl
+theorem adicAbv_def {x : K} :
+    adicAbv K v x = toNNReal (absNorm_ne_zero_nnreal v) (v.valuation K x) := rfl
 
 /-- The `v`-adic absolute value is nonarchimedean -/
 theorem isNonarchimedean_adicAbv : IsNonarchimedean (adicAbv K v) :=
@@ -149,15 +149,15 @@ noncomputable instance instRankOneAdicCompletion :
   rankOne (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰) (one_lt_absNorm_nnreal v)
 
 lemma rankOne_hom'_def :
-    (instRankOneAdicCompletion K v).hom' = (toNNReal (absNorm_ne_zero v)).comp
-      (valueGroup₀_equiv_withZeroMulInt Valued.v).toMonoidWithZeroHom := rfl
+    (instRankOneAdicCompletion K v).hom' = (toNNReal (absNorm_ne_zero_nnreal v)).comp
+      (valueGroup₀EquivWithZeroMulInt Valued.v).toMonoidWithZeroHom := rfl
 
 /-- The `v`-adic completion of `K` is a normed field. -/
 noncomputable instance instNormedFieldValuedAdicCompletion : NormedField (adicCompletion K v) :=
   Valued.toNormedField (adicCompletion K v) ℤᵐ⁰
 
 lemma toNNReal_valued_eq_adicAbv (x : WithVal (v.valuation K)) :
-    toNNReal (absNorm_ne_zero v) (Valued.v x) = adicAbv K v (WithVal.equiv _ x) := rfl
+    toNNReal (absNorm_ne_zero_nnreal v) (Valued.v x) = adicAbv K v (WithVal.equiv _ x) := rfl
 
 /-- The `v`-adic absolute value satisfies the ultrametric inequality. -/
 theorem adicAbv_add_le_max (x y : K) :
@@ -173,6 +173,12 @@ theorem adicAbv_intCast_le_one (n : ℤ) : adicAbv K v n ≤ 1 :=
   (isNonarchimedean_adicAbv K v).apply_intCast_le_one (map_zero_le (adicAbv K v) 1)
   (map_one (adicAbv K v)) (map_neg_eq_map (adicAbv K v))
 
+@[deprecated (since := "2026-12-11")]
+alias absNorm_ne_zero := absNorm_ne_zero_nnreal
+
+@[deprecated Ideal.one_lt_absNorm +typeChanged (since := "2026-12-11")]
+lemma one_lt_absNorm : 1 < absNorm v.asIdeal := Ideal.one_lt_absNorm v.ne_bot v.isPrime.ne_top
+
 end HeightOneSpectrum
 
 open HeightOneSpectrum Valuation.IsRankOneDiscrete
@@ -180,9 +186,9 @@ open HeightOneSpectrum Valuation.IsRankOneDiscrete
 /-- The norm of an element in the `v`-adic completion of `K`. See `FinitePlace.norm_embedding`
 for the equality involving `‖embedding v x‖` on the LHS. -/
 theorem FinitePlace.norm_def (x : v.adicCompletion K) :
-    ‖x‖ = toNNReal (absNorm_ne_zero v) (Valued.v x) := by
+    ‖x‖ = toNNReal (absNorm_ne_zero_nnreal v) (Valued.v x) := by
   simp [Valued.toNormedField.norm_def, Valuation.RankOne.hom, HeightOneSpectrum.rankOne_hom'_def,
-    valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
+    valueGroup₀EquivWithZeroMulInt_restrict_apply_of_surjective
       (valuedAdicCompletion_surjective K v)]
 
 /-- The norm of the image after the embedding associated to `v` is equal to the `v`-adic absolute
@@ -193,7 +199,7 @@ theorem FinitePlace.norm_embedding (x : K) : ‖embedding v x‖ = adicAbv K v x
 /-- The norm of the image after the embedding associated to `v` is equal to the norm of `v` raised
 to the power of the `v`-adic valuation. -/
 theorem FinitePlace.norm_embedding' (x : K) :
-    ‖embedding v x‖ = toNNReal (absNorm_ne_zero v) (v.valuation K x) := by
+    ‖embedding v x‖ = toNNReal (absNorm_ne_zero_nnreal v) (v.valuation K x) := by
   rw [norm_embedding, adicAbv_def]
 
 variable (K)
@@ -201,7 +207,7 @@ variable (K)
 /-- The norm of the image after the embedding associated to `v` is equal to the norm of `v` raised
 to the power of the `v`-adic valuation for integers. -/
 theorem FinitePlace.norm_embedding_int (x : R) :
-    ‖embedding v (algebraMap _ K x)‖ = toNNReal (absNorm_ne_zero v) (v.intValuation x) := by
+    ‖embedding v (algebraMap _ K x)‖ = toNNReal (absNorm_ne_zero_nnreal v) (v.intValuation x) := by
   simp [norm_embedding, adicAbv_def, valuation_of_algebraMap]
 
 open FinitePlace
@@ -225,7 +231,7 @@ theorem FinitePlace.norm_lt_one_iff_mem (x : R) :
 
 variable {v} in
 lemma FinitePlace.two_le_norm_of_one_lt_norm (x : v.adicCompletion K) (h : 1 < ‖x‖) : 2 ≤ ‖x‖ := by
-  rw [FinitePlace.norm_def, WithZeroMulInt.toNNReal_neg_apply (absNorm_ne_zero v) (by aesop)]
+  rw [FinitePlace.norm_def, WithZeroMulInt.toNNReal_neg_apply (absNorm_ne_zero_nnreal v) (by aesop)]
   apply (two_le_absNorm_nnreal v).trans
   conv_lhs => rw [← zpow_one (v.asIdeal.absNorm : NNReal)]
   apply zpow_le_zpow_right₀ (one_lt_absNorm_nnreal v).le
@@ -241,7 +247,7 @@ lemma HeightOneSpectrum.embedding_mul_absNorm {x : R} (h_x_nezero : x ≠ 0) :
   rw [← zpow_natCast, ← zpow_add₀ <| mod_cast (zero_lt_one.trans (one_lt_absNorm_nnreal v)).ne']
   norm_cast
   rw [zpow_eq_one_iff_right₀ (Nat.cast_nonneg' _) (mod_cast (one_lt_absNorm_nnreal v).ne')]
-  simp [valuation_of_algebraMap, intValuation_if_neg, h_x_nezero]
+  simp [valuation_of_algebraMap, intValuation_eq_exp_neg_multiplicity, h_x_nezero]
 
 end HasFiniteQuotients
 
@@ -275,16 +281,16 @@ variable [NumberField K] [NumberField L]
 
 @[macro_inline]
 instance : FunLike (FinitePlace K) K ℝ where
-  coe w x := w.1 x
+  coe w x := w.val x
   coe_injective _ _ h := Subtype.ext (AbsoluteValue.ext <| congr_fun h)
 
 instance : MonoidWithZeroHomClass (FinitePlace K) K ℝ where
-  map_mul w := w.1.map_mul
-  map_one w := w.1.map_one
-  map_zero w := w.1.map_zero
+  map_mul w := w.val.map_mul
+  map_one w := w.val.map_one
+  map_zero w := w.val.map_zero
 
 instance : NonnegHomClass (FinitePlace K) K ℝ where
-  apply_nonneg w := w.1.nonneg
+  apply_nonneg w := w.val.nonneg
 
 @[simp]
 theorem mk_apply (v : HeightOneSpectrum (𝓞 K)) (x : K) : mk v x = ‖embedding v x‖ := rfl
@@ -297,17 +303,18 @@ instance : MulRingNormClass (FinitePlace K) K ℝ where
   eq_zero_of_map_eq_zero v := by simp
 
 /-- For a finite place `w`, return a maximal ideal `v` such that `w = finite_place v` . -/
-noncomputable def maximalIdeal (w : FinitePlace K) : HeightOneSpectrum (𝓞 K) := w.2.choose
+noncomputable def maximalIdeal (w : FinitePlace K) : HeightOneSpectrum (𝓞 K) := w.property.choose
 
 @[simp]
-theorem mk_maximalIdeal (w : FinitePlace K) : mk (maximalIdeal w) = w := Subtype.ext w.2.choose_spec
+theorem mk_maximalIdeal (w : FinitePlace K) : mk (maximalIdeal w) = w :=
+  Subtype.ext w.property.choose_spec
 
 @[simp]
 theorem norm_embedding_eq (w : FinitePlace K) (x : K) :
     ‖embedding (maximalIdeal w) x‖ = w x := by
   conv_rhs => rw [← mk_maximalIdeal w, mk_apply]
 
-theorem pos_iff {w : FinitePlace K} {x : K} : 0 < w x ↔ x ≠ 0 := w.1.pos_iff
+theorem pos_iff {w : FinitePlace K} {x : K} : 0 < w x ↔ x ≠ 0 := w.val.pos_iff
 
 @[simp]
 theorem mk_eq_iff {v₁ v₂ : HeightOneSpectrum (𝓞 K)} : mk v₁ = mk v₂ ↔ v₁ = v₂ := by
@@ -366,12 +373,12 @@ theorem hasFiniteMulSupport {x : K} (h_x_nezero : x ≠ 0) :
   simp_rw [← RingOfIntegers.coe_eq_algebraMap]
   fun_prop
 
-lemma hasFiniteMulSupport_fun_pow_multiplicity {M : Type*} [CommMonoid M] {I : Ideal (𝓞 K)}
-    (hI : I ≠ ⊥) (f : Ideal (𝓞 K) → M) :
+lemma hasFiniteMulSupport_fun_pow_multiplicity {M : Type*} [CommMonoid M]
+    (I : Ideal (𝓞 K)) (f : Ideal (𝓞 K) → M) :
     (fun v : FinitePlace K ↦
       f v.maximalIdeal.asIdeal ^ multiplicity v.maximalIdeal.asIdeal I).HasFiniteMulSupport :=
   UniqueFactorizationMonoid.hasFiniteMulSupport_fun_pow_multiplicity _
-    (asIdeal_injective.comp maximalIdeal_injective) (fun v ↦ v.maximalIdeal.irreducible) hI
+    (asIdeal_injective.comp maximalIdeal_injective) (fun v ↦ v.maximalIdeal.irreducible)
 
 protected
 lemma add_le (v : FinitePlace K) (x y : K) :
@@ -392,10 +399,11 @@ lemma equivHeightOneSpectrum_symm_apply (v : HeightOneSpectrum (𝓞 K)) (x : K)
 -- domains `𝓞 K` and `𝓞 L` once we have a ramification theory for finite places set up.
 -- Note that this will mean `FinitePlace.equivHeightOneSpectrum` no longer appears in the statement.
 lemma equivHeightOneSpectrum_symm_apply_algebraMap
-    (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L)) [w.1.LiesOver v.1] (x : K) :
+    (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal]
+    (x : K) :
     FinitePlace.equivHeightOneSpectrum.symm w (algebraMap K L x) =
       FinitePlace.equivHeightOneSpectrum.symm v x ^
-        (w.1.ramificationIdx (𝓞 K) * w.1.inertiaDeg (𝓞 K)) := by
+        (w.asIdeal.ramificationIdx (𝓞 K) * w.asIdeal.inertiaDeg (𝓞 K)) := by
   by_cases hx : x = 0
   · rw [hx, map_zero, map_zero, map_zero, zero_pow]
     exact (mul_pos (w.asIdeal.ramificationIdx_pos (𝓞 K)) (w.asIdeal.inertiaDeg_pos (𝓞 K))).ne'
@@ -403,7 +411,7 @@ lemma equivHeightOneSpectrum_symm_apply_algebraMap
     FinitePlace.norm_embedding, HeightOneSpectrum.adicAbv_def]
   rw [← IsDedekindDomain.HeightOneSpectrum.valuation_liesOver L v, map_pow,
     WithZeroMulInt.toNNReal_neg_apply _ (by simpa), WithZeroMulInt.toNNReal_neg_apply _ (by simpa),
-    ← Ideal.absNorm_pow_inertiaDeg v.1 w.1]
+    ← Ideal.absNorm_pow_inertiaDeg v.asIdeal w.asIdeal]
   simp only [Nat.cast_pow, NNReal.coe_zpow, ← zpow_natCast, ← zpow_mul]
   grind
 
@@ -414,8 +422,7 @@ lemma finprod_finitePlace_pow_multiplicity {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
 
 lemma apply_mul_absNorm_pow_eq_one (v : FinitePlace K) {x : 𝓞 K} (hx : x ≠ 0) :
     v x * v.maximalIdeal.asIdeal.absNorm ^ multiplicity v.maximalIdeal.asIdeal (span {x}) = 1 := by
-  have hnz : span {x} ≠ ⊥ := mt Submodule.span_singleton_eq_bot.mp hx
-  rw [← norm_embedding_eq v x, ← Nat.cast_pow, ← map_pow, ← maxPowDividing_eq_pow_multiplicity hnz]
+  rw [← norm_embedding_eq v x, ← Nat.cast_pow, ← map_pow, ← maxPowDividing_eq_pow_multiplicity]
   exact HeightOneSpectrum.embedding_mul_absNorm K v.maximalIdeal hx
 
 end FinitePlace
@@ -442,7 +449,7 @@ instance : Module.Finite Kv Lw :=
     rintro _ ⟨l, rfl⟩
     exact ⟨1 ⊗ₜ l, by simp [Φ, Algebra.algHom]⟩
   .of_surjective Φ (by
-    rw [← Set.range_eq_univ, ← Φ.coe_range, ← Φ.range.closed_of_finiteDimensional.closure_eq]
+    rw [← Set.range_eq_univ, ← Φ.coe_range, ← Φ.range.isClosed_of_finiteDimensional.closure_eq]
     exact h_dense.closure_range)
 
 end HeightOneSpectrum

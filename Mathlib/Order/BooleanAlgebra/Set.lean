@@ -133,8 +133,8 @@ theorem compl_empty_iff {s : Set α} : sᶜ = ∅ ↔ s = univ :=
 theorem compl_univ_iff {s : Set α} : sᶜ = univ ↔ s = ∅ :=
   compl_eq_top
 
-theorem compl_ne_univ : sᶜ ≠ univ ↔ s.Nonempty :=
-  compl_univ_iff.not.trans nonempty_iff_ne_empty.symm
+theorem compl_ne_univ : sᶜ ≠ univ ↔ s.Nonempty := by
+  simp
 
 lemma inl_compl_union_inr_compl {s : Set α} {t : Set β} :
     Sum.inl '' sᶜ ∪ Sum.inr '' tᶜ = (Sum.inl '' s ∪ Sum.inr '' t)ᶜ := by
@@ -237,7 +237,7 @@ theorem sdiff_subset_compl (s t : Set α) : s \ t ⊆ tᶜ :=
 @[deprecated (since := "2026-06-03")] alias diff_subset_compl := sdiff_subset_compl
 
 theorem union_sdiff_cancel' {s t u : Set α} (h₁ : s ⊆ t) (h₂ : t ⊆ u) : t ∪ u \ s = u :=
-  sup_sdiff_cancel' h₁ h₂
+  sup_sdiff_cancel h₁ h₂
 
 @[deprecated (since := "2026-06-03")] alias union_diff_cancel' := union_sdiff_cancel'
 
@@ -465,9 +465,7 @@ lemma disjoint_sdiff_left : Disjoint (t \ s) s := disjoint_sdiff_self_left
 
 lemma disjoint_sdiff_right : Disjoint s (t \ s) := disjoint_sdiff_self_right
 
--- TODO: prove this in terms of a Boolean algebra lemma
-lemma disjoint_sdiff_inter : Disjoint (s \ t) (s ∩ t) :=
-  disjoint_of_subset_right inter_subset_right disjoint_sdiff_left
+lemma disjoint_sdiff_inter : Disjoint (s \ t) (s ∩ t) := disjoint_inf_sdiff.symm
 
 lemma subset_sdiff : s ⊆ t \ u ↔ s ⊆ t ∧ Disjoint s u := le_sdiff
 
@@ -602,8 +600,7 @@ lemma mem_sdiff_singleton : a ∈ s \ {b} ↔ a ∈ s ∧ a ≠ b := .rfl
 
 @[deprecated (since := "2026-06-03")] alias mem_diff_singleton := mem_sdiff_singleton
 
-lemma mem_sdiff_singleton_empty {t : Set (Set α)} : s ∈ t \ {∅} ↔ s ∈ t ∧ s.Nonempty :=
-  mem_sdiff_singleton.trans <| and_congr_right' nonempty_iff_ne_empty.symm
+lemma mem_sdiff_singleton_empty {t : Set (Set α)} : s ∈ t \ {∅} ↔ s ∈ t ∧ s.Nonempty := by simp
 
 @[deprecated (since := "2026-06-03")] alias mem_diff_singleton_empty := mem_sdiff_singleton_empty
 
@@ -611,7 +608,7 @@ lemma subset_insert_iff : s ⊆ insert a t ↔ s ⊆ t ∨ (a ∈ s ∧ s \ {a} 
   grind
 
 lemma pair_sdiff_left (hab : a ≠ b) : ({a, b} : Set α) \ {a} = {b} := by
-  rw [insert_sdiff_of_mem _ (mem_singleton a), sdiff_singleton_eq_self (by simpa)]
+  rw [insert_sdiff_of_mem _ (mem_singleton_self a), sdiff_singleton_eq_self (by simpa)]
 
 @[deprecated (since := "2026-06-03")] alias pair_diff_left := pair_sdiff_left
 

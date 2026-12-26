@@ -39,7 +39,6 @@ one point compactification, Alexandroff compactification, compactness
 
 @[expose] public section
 
-
 open Set Filter Topology
 
 /-!
@@ -48,7 +47,6 @@ open Set Filter Topology
 In this section we define `OnePoint X` to be the disjoint union of `X` and `∞`, implemented as
 `Option X`. Then we restate some lemmas about `Option X` for `OnePoint X`.
 -/
-
 
 variable {X Y : Type*}
 
@@ -194,7 +192,6 @@ Then we reformulate this definition in a few different ways, and prove that
 `(↑) : X → OnePoint X` is an open embedding. If `X` is not a compact space, then we also prove
 that `(↑)` has dense range, so it is a dense embedding.
 -/
-
 
 variable [TopologicalSpace X]
 
@@ -380,7 +377,7 @@ def continuousMapMk {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) (y : Y)
   toFun x := x.elim y f
   continuous_toFun := by
     rw [continuous_iff]
-    refine ⟨h, f.continuous⟩
+    exact ⟨h, f.continuous⟩
 
 lemma continuous_iff_from_discrete {Y : Type*} [TopologicalSpace Y]
     [DiscreteTopology X] (f : OnePoint X → Y) :
@@ -407,9 +404,10 @@ noncomputable def continuousMapDiscreteEquiv (Y : Type*) [DiscreteTopology X] [T
   toFun f := ⟨(f ·), ⟨f ∞, continuous_iff_from_discrete _ |>.mp (map_continuous f)⟩⟩
   invFun f :=
     { toFun := fun x => match x with
-        | ∞ => Classical.choose f.2
-        | some x => f.1 x
-      continuous_toFun := continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.2 }
+        | ∞ => Classical.choose f.property
+        | some x => f.val x
+      continuous_toFun :=
+        continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.property }
   left_inv f := by
     ext x
     refine OnePoint.rec ?_ ?_ x
@@ -438,7 +436,7 @@ bijectively to convergent sequences in `Y`.
 -/
 noncomputable def continuousMapNatEquiv (Y : Type*) [TopologicalSpace Y] [T2Space Y] :
     C(OnePoint ℕ, Y) ≃ { f : ℕ → Y // ∃ L, Tendsto (f ·) atTop (𝓝 L) } := by
-  refine (continuousMapDiscreteEquiv ℕ Y).trans {
+  exact (continuousMapDiscreteEquiv ℕ Y).trans {
     toFun := fun ⟨f, hf⟩ ↦ ⟨f, by rwa [← Nat.cofinite_eq_atTop]⟩
     invFun := fun ⟨f, hf⟩ ↦ ⟨f, by rwa [Nat.cofinite_eq_atTop]⟩ }
 
@@ -492,7 +490,7 @@ In this section we prove that `OnePoint X` is a compact space; it is a T₀ (res
 the original space satisfies the same separation axiom. If the original space is a locally compact
 Hausdorff space, then `OnePoint X` is a normal (hence, T₃ and Hausdorff) space.
 
-Finally, if the original space `X` is *not* compact and is a preconnected space, then
+Finally, if the original space `X` is _not_ compact and is a preconnected space, then
 `OnePoint X` is a connected space.
 -/
 
@@ -636,16 +634,17 @@ def onePointCongr (h : X ≃ₜ Y) : OnePoint X ≃ₜ OnePoint Y where
 
 end Homeomorph
 
-/-- A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
+/--
+A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
 cannot be generalized from `T2Space` to `T1Space`.
 
-Let `α = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `β` be the same space
-`OnePoint ℕ` with the cofinite topology.  Then `α` is compact, `β` is T1, and the identity map
-`id : α → β` is a continuous equivalence that is not a homeomorphism.
+Let `X = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `Y` be the same space
+`OnePoint ℕ` with the cofinite topology.  Then `X` is compact, `Y` is T1, and the identity map
+`id : X → Y` is a continuous equivalence that is not a homeomorphism.
 -/
 theorem Continuous.homeoOfEquivCompactToT2.t1_counterexample :
-    ∃ (α β : Type) (_ : TopologicalSpace α) (_ : TopologicalSpace β),
-      CompactSpace α ∧ T1Space β ∧ ∃ f : α ≃ β, Continuous f ∧ ¬Continuous f.symm :=
+    ∃ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
+      CompactSpace X ∧ T1Space Y ∧ ∃ f : X ≃ Y, Continuous f ∧ ¬Continuous f.symm :=
   ⟨OnePoint ℕ, CofiniteTopology (OnePoint ℕ), inferInstance, inferInstance, inferInstance,
     inferInstance, CofiniteTopology.of, CofiniteTopology.continuous_of,
     OnePoint.not_continuous_cofiniteTopology_of_symm⟩

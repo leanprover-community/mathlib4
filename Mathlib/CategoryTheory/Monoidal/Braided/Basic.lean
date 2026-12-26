@@ -15,25 +15,22 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 The basic definitions of braided monoidal categories, and symmetric monoidal categories,
 as well as braided functors.
 
-## Implementation note
+## Implementation notes
 
 We make `BraidedCategory` another typeclass, but then have `SymmetricCategory` extend this.
 The rationale is that we are not carrying any additional data, just requiring a property.
 
-## Future work
+## TODO
 
 * Construct the Drinfeld center of a monoidal category as a braided monoidal category.
 * Say something about pseudo-natural transformations.
 
 ## References
 
-* [Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, *Tensor categories*][egno15]
-
+* {cite "egno15"}[Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik, _Tensor categories_]
 -/
 
 @[expose] public section
-
-
 
 universe v v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -344,7 +341,7 @@ theorem leftUnitor_inv_braiding (X : C) : (λ_ X).inv ≫ (β_ (𝟙_ C) X).hom 
 @[reassoc]
 theorem rightUnitor_inv_braiding (X : C) : (ρ_ X).inv ≫ (β_ X (𝟙_ C)).hom = (λ_ X).inv := by
   apply (cancel_mono (λ_ X).hom).1
-  simp only [assoc, braiding_leftUnitor, Iso.inv_hom_id]
+  simp [braiding_leftUnitor]
 
 @[reassoc, simp]
 theorem braiding_tensorUnit_right (X : C) : (β_ X (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
@@ -396,7 +393,7 @@ instance (F : C ⥤ D) (G : D ⥤ E) [F.LaxBraided] [G.LaxBraided] :
     slice_lhs 2 3 =>
       rw [← CategoryTheory.Functor.map_comp, braided, CategoryTheory.Functor.map_comp]
     slice_lhs 1 2 => rw [braided]
-    simp only [Category.assoc]
+    simp
 
 /--
 Given two lax monoidal, monoidally isomorphic functors, if one is lax braided, so is the other.
@@ -410,10 +407,12 @@ def ofNatIso {F G : C ⥤ D} (i : F ≅ G) [F.LaxBraided] [G.LaxMonoidal]
     rw [this X Y, this Y X, ← braiding_naturality_assoc, ← Functor.LaxBraided.braided_assoc]
     simp
 
-/-- Copy of a lax braided structure on a functor `F` with new `ε` and `μ` fields equal to the old
+/--
+Copy of a lax braided structure on a functor `F` with new `ε` and `μ` fields equal to the old
 ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.LaxBraided) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y))
@@ -561,10 +560,12 @@ instance (F : C ⥤ D) (G : D ⥤ E) [F.Braided] [G.Braided] : (F ⋙ G).Braided
 lemma toMonoidal_injective (F : C ⥤ D) : Function.Injective
     (@Braided.toMonoidal _ _ _ _ _ _ _ _ _ : F.Braided → F.Monoidal) := by rintro ⟨⟩ ⟨⟩ rfl; rfl
 
-/-- Copy of a braided structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
+/--
+Copy of a braided structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
 old ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.Braided) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y)) (η' : F.obj (𝟙_ C) ⟶ 𝟙_ D)
@@ -645,7 +646,7 @@ theorem tensorμ_natural {X₁ X₂ Y₁ Y₂ U₁ U₂ V₁ V₂ : C} (f₁ : X
     rw [tensorHom_comp_tensorHom, comp_id f₁, ← id_comp f₁, associator_naturality,
       ← tensorHom_comp_tensorHom]
   slice_lhs 5 6 => rw [associator_inv_naturality]
-  simp only [assoc]
+  simp
 
 @[reassoc]
 theorem tensorμ_natural_left {X₁ X₂ Y₁ Y₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (Z₁ Z₂ : C) :
@@ -797,84 +798,6 @@ theorem SymmetricCategory.tensorμ_braid_swap
     tensorμ X X Y Y ≫ (β_ (X ⊗ Y) (X ⊗ Y)).hom =
       ((β_ X X).hom ⊗ₘ (β_ Y Y).hom) ≫ tensorμ X X Y Y := by
   simp [tensorμ, SymmetricCategory.braiding_swap_eq_inv_braiding Y X, tensorHom_def]
-
-instance : BraidedCategory Cᵒᵖ where
-  braiding X Y := (β_ Y.unop X.unop).op
-  braiding_naturality_right X {_ _} f := Quiver.Hom.unop_inj <| by simp
-  braiding_naturality_left {_ _} f Z := Quiver.Hom.unop_inj <| by simp
-
-section OppositeLemmas
-
-open Opposite
-
-@[simp] lemma op_braiding (X Y : C) : (β_ X Y).op = β_ (op Y) (op X) := rfl
-@[simp] lemma unop_braiding (X Y : Cᵒᵖ) : (β_ X Y).unop = β_ (unop Y) (unop X) := rfl
-
-@[simp] lemma op_hom_braiding (X Y : C) : (β_ X Y).hom.op = (β_ (op Y) (op X)).hom := rfl
-@[simp] lemma unop_hom_braiding (X Y : Cᵒᵖ) : (β_ X Y).hom.unop = (β_ (unop Y) (unop X)).hom := rfl
-
-@[simp] lemma op_inv_braiding (X Y : C) : (β_ X Y).inv.op = (β_ (op Y) (op X)).inv := rfl
-@[simp] lemma unop_inv_braiding (X Y : Cᵒᵖ) : (β_ X Y).inv.unop = (β_ (unop Y) (unop X)).inv := rfl
-
-end OppositeLemmas
-
-namespace MonoidalOpposite
-
-instance instBraiding : BraidedCategory Cᴹᵒᵖ where
-  braiding X Y := (β_ Y.unmop X.unmop).mop
-  braiding_naturality_right X {_ _} f := Quiver.Hom.unmop_inj <| by simp
-  braiding_naturality_left {_ _} f Z := Quiver.Hom.unmop_inj <| by simp
-
-section MonoidalOppositeLemmas
-
-@[simp] lemma mop_braiding (X Y : C) : (β_ X Y).mop = β_ (mop Y) (mop X) := rfl
-@[simp] lemma unmop_braiding (X Y : Cᴹᵒᵖ) : (β_ X Y).unmop = β_ (unmop Y) (unmop X) := rfl
-
-@[simp] lemma mop_hom_braiding (X Y : C) : (β_ X Y).hom.mop = (β_ (mop Y) (mop X)).hom := rfl
-@[simp]
-lemma unmop_hom_braiding (X Y : Cᴹᵒᵖ) : (β_ X Y).hom.unmop = (β_ (unmop Y) (unmop X)).hom := rfl
-
-@[simp] lemma mop_inv_braiding (X Y : C) : (β_ X Y).inv.mop = (β_ (mop Y) (mop X)).inv := rfl
-@[simp]
-lemma unmop_inv_braiding (X Y : Cᴹᵒᵖ) : (β_ X Y).inv.unmop = (β_ (unmop Y) (unmop X)).inv := rfl
-
-end MonoidalOppositeLemmas
-
-set_option backward.defeqAttrib.useBackward true in
-instance : (mopFunctor C).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun X Y ↦ β_ (mop X) (mop Y)
-      associativity := fun X Y Z ↦ by simp [← yang_baxter_assoc] }
-
-@[simp] lemma mopFunctor_ε : ε (mopFunctor C) = 𝟙 _ := rfl
-@[simp] lemma mopFunctor_η : η (mopFunctor C) = 𝟙 _ := rfl
-@[simp] lemma mopFunctor_μ (X Y : C) : μ (mopFunctor C) X Y = (β_ (mop X) (mop Y)).hom := rfl
-@[simp] lemma mopFunctor_δ (X Y : C) : δ (mopFunctor C) X Y = (β_ (mop X) (mop Y)).inv := rfl
-
-set_option backward.defeqAttrib.useBackward true in
-instance : (unmopFunctor C).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun X Y ↦ β_ (unmop X) (unmop Y)
-      associativity := fun X Y Z ↦ by simp [← yang_baxter_assoc] }
-
-@[simp] lemma unmopFunctor_ε : ε (unmopFunctor C) = 𝟙 _ := rfl
-@[simp] lemma unmopFunctor_η : η (unmopFunctor C) = 𝟙 _ := rfl
-@[simp] lemma unmopFunctor_μ (X Y : Cᴹᵒᵖ) :
-    μ (unmopFunctor C) X Y = (β_ (unmop X) (unmop Y)).hom := rfl
-@[simp] lemma unmopFunctor_δ (X Y : Cᴹᵒᵖ) :
-    δ (unmopFunctor C) X Y = (β_ (unmop X) (unmop Y)).inv := rfl
-
-/-- The identity functor on `C`, viewed as a functor from `C` to its
-monoidal opposite, upgraded to a braided functor. -/
-instance : (mopFunctor C).Braided where
-
-/-- The identity functor on `C`, viewed as a functor from the
-monoidal opposite of `C` to `C`, upgraded to a braided functor. -/
-instance : (unmopFunctor C).Braided where
-
-end MonoidalOpposite
 
 variable (C)
 

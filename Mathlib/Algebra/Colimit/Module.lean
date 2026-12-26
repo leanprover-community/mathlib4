@@ -25,7 +25,6 @@ so as to make the operations (addition etc.) "computable".
 
 * `Module.DirectLimit G f`
 * `AddCommGroup.DirectLimit G f`
-
 -/
 
 @[expose] public section
@@ -97,7 +96,7 @@ some component of the directed system. -/
 theorem exists_of [Nonempty ι] [IsDirectedOrder ι] (z : DirectLimit G f) :
     ∃ i x, of R ι G f i x = z :=
   Nonempty.elim (by infer_instance) fun ind : ι ↦
-    Quotient.inductionOn' z fun z ↦
+    Quotient.inductionOn z fun z ↦
       DirectSum.induction_on z ⟨ind, 0, map_zero _⟩ (fun i x ↦ ⟨i, x, rfl⟩)
         fun p q ⟨i, x, ihx⟩ ⟨j, y, ihy⟩ ↦
         let ⟨k, hik, hjk⟩ := exists_ge_ge i j
@@ -388,7 +387,7 @@ def map (g : (i : ι) → G i →+ G' i)
     (hg : ∀ i j h, (g j).comp (f i j h) = (f' i j h).comp (g i))
     {i : ι} (x : G i) :
     map g hg (of G f _ x) = of G' f' i (g i x) :=
-  lift_of _ _ _ _ _
+  lift_of ..
 
 @[simp] lemma map_id :
     map (fun _ ↦ AddMonoidHom.id _) (fun _ _ _ ↦ rfl) = AddMonoidHom.id (DirectLimit G f) := by
@@ -432,7 +431,7 @@ lemma congr_symm_apply_of (e : (i : ι) → G i ≃+ G' i)
     (he : ∀ i j h, (e j).toAddMonoidHom.comp (f i j h) = (f' i j h).comp (e i))
     {i : ι} (g : G' i) :
     (congr e he).symm (of G' f' i g) = of G f i ((e i).symm g) := by
-  simp only [congr, AddMonoidHom.toAddEquiv_symm_apply, map_apply_of, AddMonoidHom.coe_ofClass]
+  simp [congr]
 
 end functorial
 

@@ -127,9 +127,9 @@ def map {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B
       simp only [bracket_def, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
       refine x.inductionOn ?_ ?_
       · intro _ _
-        refine y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
+        exact y.inductionOn (fun _ _ ↦ by simp) (fun _ _ h1 h2 ↦ by simp [h1, h2])
       · intro _ _
-        refine y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
+        exact y.inductionOn (fun _ _ h ↦ by simp [h]) (by simp_all) }
 
 @[simp]
 lemma map_apply_tmul {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing B]
@@ -141,7 +141,6 @@ lemma map_apply_tmul {R A B L L' : Type*} [CommRing R] [CommRing A] [Algebra R A
 end ExtendScalars
 
 namespace RestrictScalars
-
 
 variable [h : LieRing L]
 
@@ -178,10 +177,12 @@ open LieModule
 
 set_option backward.isDefEq.respectTransparency false in
 variable {R L M} in
-/-- If `A` is an `R`-algebra, any Lie submodule of a Lie module `M` with coefficients in `R` may be
+/--
+If `A` is an `R`-algebra, any Lie submodule of a Lie module `M` with coefficients in `R` may be
 pushed forward to a Lie submodule of `A ⊗ M` with coefficients in `A`.
 
-This "base change" operation is also known as "extension of scalars". -/
+This "base change" operation is also known as "extension of scalars".
+-/
 def baseChange : LieSubmodule A (A ⊗[R] L) (A ⊗[R] M) :=
   { (N : Submodule R M).baseChange A with
     lie_mem := by
@@ -237,10 +238,18 @@ lemma lie_baseChange {I : LieIdeal R L} {N : LieSubmodule R L M} :
            1 ⊗ₜ m, tmul_mem_baseChange_of_mem 1 hm, by simp⟩
   · rintro - ⟨x, hx, m, hm, rfl⟩
     rw [mem_baseChange_iff] at hx hm
-    refine Submodule.span_induction₂ (p := fun x m _ _ ↦ ⁅x, m⁆ ∈ Submodule.span A s)
-      ?_ (by simp) (by simp) ?_ ?_ ?_ ?_ hx hm
-    · rintro - - ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩; exact Submodule.subset_span ⟨x, hx, y, hy, by simp⟩
-    all_goals { intros; simp [add_mem, Submodule.smul_mem, *] }
+    rw [SetLike.mem_coe]
+    induction hx, hm using Submodule.span_induction₂ with
+    | zero_left m hm
+    | zero_right x hx => simp
+    | add_left x y z hx hy hx ihx ihy
+    | add_right z x y hz hx hy ihx ihy => simp [ihx, ihy, add_mem]
+    | smul_left r x m hx hm ih
+    | smul_right r x m hx hm ih => simp [SMulMemClass.smul_mem, ih]
+    | mem x m hx hm =>
+      obtain ⟨x, hx, rfl⟩ := hx
+      obtain ⟨m, hm, rfl⟩ := hm
+      exact Submodule.subset_span ⟨x, hx, m, hm, by simp⟩
 
 end LieSubmodule
 

@@ -19,8 +19,8 @@ any time function) of a function between two types that have an encoding (as in 
 
 ## Main theorems
 
-- `idComputableInPolyTime` : a TM + a proof it computes the identity on a type in polytime.
-- `idComputable`           : a TM + a proof it computes the identity on a type.
+* `idComputableInPolyTime` : a TM + a proof it computes the identity on a type in polytime.
+* `idComputable`           : a TM + a proof it computes the identity on a type.
 
 ## Implementation notes
 
@@ -33,10 +33,7 @@ once, this execution time is up to multiplication by a constant the amount of fu
 
 @[expose] public section
 
-
-
 open Computability StateTransition
-
 
 namespace Turing
 
@@ -222,7 +219,7 @@ def idComputableInPolyTime {α αΓ : Type} [Fintype αΓ] (ea : α → List α�
   outputsFun _ :=
     { steps := 1
       evals_in_steps := rfl
-      steps_le_m := by simp only [Polynomial.eval_one, le_refl] }
+      steps_le_m := by simp }
 
 instance inhabitedTM2ComputableInPolyTime :
     Inhabited (TM2ComputableInPolyTime encodeBool encodeBool id) :=
