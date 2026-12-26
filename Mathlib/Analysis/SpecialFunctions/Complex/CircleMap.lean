@@ -299,7 +299,7 @@ theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
     simp [sub_ne_zero, circleMap_ne_mem_ball hw]
   fun_prop
 
-theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
+theorem tendsto_circleMap_codiscrete_codiscreteWithin {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
     Tendsto (circleMap c R) (codiscrete ℝ) (codiscreteWithin (sphere c |R|)) := by
   intro s hs
   refine mem_codiscreteWithin_iff_forall_mem_nhdsNE.2 fun θ _ ↦ ?_
