@@ -126,6 +126,19 @@ theorem map_fun_id : P.map (fun x : α => x) = fun x => x := rfl
 
 theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
 
+theorem map_injective {f : α → β} (hf : f.Injective) : (P.map f).Injective := by
+  intro x y h
+  cases x
+  cases y
+  cases congr(($h).fst)
+  cases hf.comp_left congr(($h).snd)
+  rfl
+
+theorem map_surjective {f : α → β} (hf : f.Surjective) : (P.map f).Surjective := by
+  intro x
+  refine ⟨P.map (Function.surjInv hf) x, ?_⟩
+  rw [P.map_map, Function.comp_surjInv, P.map_id_apply]
+
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
   id_map x := P.map_id_apply x
