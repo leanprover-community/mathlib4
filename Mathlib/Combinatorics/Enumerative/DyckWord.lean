@@ -76,7 +76,7 @@ instance : Coe DyckWord (List DyckStep) := ⟨DyckWord.toList⟩
 
 instance : Add DyckWord where
   add p q := ⟨p ++ q, by
-    simp only [count_append, p.count_U_eq_count_D, q.count_U_eq_count_D], by
+    simp [p.count_U_eq_count_D, q.count_U_eq_count_D], by
     simp only [take_append, count_append]
     exact fun _ ↦ add_le_add (p.count_D_le_count_U _) (q.count_D_le_count_U _)⟩
 
@@ -480,22 +480,26 @@ section BinaryTree
 
 open BinaryTree
 
-/-- Convert a Dyck word to a binary rooted tree.
+/--
+Convert a Dyck word to a binary rooted tree.
 
 `f(0) = nil`. For a nonzero word find the `D` that matches the initial `U`,
 which has index `p.firstReturn`, then let `x` be everything strictly between said `U` and `D`,
 and `y` be everything strictly after said `D`. `p = x.nest + y` with `x, y` (possibly empty)
 Dyck words. `f(p) = f(x) △ f(y)`, where △ (defined in `Mathlib/Data/Tree/Basic.lean`) joins two
-subtrees to a new root node. -/
+subtrees to a new root node.
+-/
 def toTree (p : DyckWord) : BinaryTree Unit :=
   if p = 0 then nil else p.insidePart.toTree △ p.outsidePart.toTree
 termination_by p.semilength
 decreasing_by exacts [semilength_insidePart_lt ‹_›, semilength_outsidePart_lt ‹_›]
 
-/-- Convert a binary rooted tree to a Dyck word.
+/--
+Convert a binary rooted tree to a Dyck word.
 
 `g(nil) = 0`. A nonempty tree with left subtree `l` and right subtree `r`
-is sent to `g(l).nest + g(r)`. -/
+is sent to `g(l).nest + g(r)`.
+-/
 def ofTree : BinaryTree Unit → DyckWord
   | BinaryTree.nil => 0
   | BinaryTree.node _ l r => (ofTree l).nest + ofTree r

@@ -8,8 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-import Mathlib.Topology.Order.LeftRightLim
-
 /-!
 # Stieltjes measures on the real line
 
@@ -35,6 +33,7 @@ We define Stieltjes functions over any conditionally complete dense linear order
 to cover the cases of `ℝ≥0` and `[0, T]` in addition to the classical case of `ℝ`. This creates
 a few issues, mostly with the management of bottom and top elements. To handle these, we need
 two technical definitions:
+
 * `Iotop a b` is the interval `Ioo a b` if `b` is not top, and `Ioc a b` if `b` is top.
 * `botSet` is the empty set if there is no bot element, and `{x}` if `x` is bot.
 
@@ -341,13 +340,15 @@ theorem outer_le_length (s : Set R) : f.outer s ≤ f.length s :=
 
 variable [OrderTopology R] [CompactIccSpace R]
 
-/-- If a compact interval `[a, b]` is covered by a union of open interval `(c i, d i)`, then
+/--
+If a compact interval `[a, b]` is covered by a union of open interval `(c i, d i)`, then
 `f b - f a ≤ ∑ f (d i) - f (c i)`. This is an auxiliary technical statement to prove the same
 statement for half-open intervals, the point of the current statement being that one can use
 compactness to reduce it to a finite sum, and argue by induction on the size of the covering set.
 
 To be able to handle also the top element if there is one, we use `Iotop` instead of `Ioo` in the
-statement. As these intervals are all open, this does not change the proof. -/
+statement. As these intervals are all open, this does not change the proof.
+-/
 theorem length_subadditive_Icc_Ioo {a b : R} {c d : ℕ → R} (ss : Icc a b ⊆ ⋃ i, Iotop (c i) (d i)) :
     ofReal (f b - f a) ≤ ∑' i, ofReal (f (d i) - f (c i)) := by
   suffices
@@ -482,7 +483,7 @@ theorem measurableSet_Ioi {c : R} : MeasurableSet[f.outer.caratheodory] (Ioi c) 
   · simp only [hac, hbc, Ioc_inter_Ioi, Ioc_sdiff_Ioi, f.length_Ioc, min_eq_right,
       le_refl, Ioc_eq_empty, add_zero, max_eq_left, f.length_empty, not_lt]
 
-theorem outer_trim [MeasurableSpace R] [BorelSpace R] [DenselyOrdered R] :
+theorem outer_trim [MeasurableSpace R] [OpensMeasurableSpace R] [DenselyOrdered R] :
     f.outer.trim = f.outer := by
   refine le_antisymm (fun s => ?_) (OuterMeasure.le_trim _)
   rw [OuterMeasure.trim_eq_iInf]
@@ -639,7 +640,6 @@ theorem measure_Iic {l : ℝ} (hf : Tendsto f atBot (𝓝 l)) (x : R) :
 
 lemma measure_Iio {l : ℝ} (hf : Tendsto f atBot (𝓝 l)) (x : R) :
     f.measure (Iio x) = ofReal (leftLim f x - l) := by
-  have : Nonempty R := ⟨x⟩
   rw [← Iic_sdiff_right, measure_sdiff _ (nullMeasurableSet_singleton x), measure_singleton,
     f.measure_Iic hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono le_rfl)]
     <;> simp
@@ -684,7 +684,6 @@ lemma measure_Iic_of_tendsto_atBot_atBot (hf : Tendsto f atBot atBot) (x : R) :
 
 lemma measure_Iio_of_tendsto_atBot_atBot (hf : Tendsto f atBot atBot) (x : R) :
     f.measure (Iio x) = ∞ := by
-  have : Nonempty R := ⟨x⟩
   cases botOrderOrNoBotOrder R
   · rw [atBot_eq_pure_of_isBot isBot_bot] at hf
     simpa using (tendsto_pure_left.1 hf) _ (Iio_mem_atBot (f ⊥))

@@ -109,7 +109,7 @@ theorem frequently_atTop' [NoMaxOrder α] : (∃ᶠ x in atTop, p x) ↔ ∀ a, 
 end IsDirected
 
 /-!
-### Sequences
+## Sequences
 -/
 
 theorem extraction_of_frequently_atTop {P : ℕ → Prop} (h : ∃ᶠ n in atTop, P n) :

@@ -6,7 +6,7 @@ Authors: Johan Commelin, Kenny Lau, Ralf Stephan
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
@@ -27,6 +27,7 @@ The file sets up the (semi)ring structure on univariate power series.
 We provide the natural inclusion from polynomials to formal power series.
 
 Additional results can be found in:
+
 * `Mathlib/RingTheory/PowerSeries/Trunc.lean`, truncation of power series;
 * `Mathlib/RingTheory/PowerSeries/Inverse.lean`, about inverses of power series,
   and the fact that power series over a local ring form a local ring;
@@ -523,6 +524,11 @@ theorem X_dvd_iff {φ : R⟦X⟧} : (X : R⟦X⟧) ∣ φ ↔ constantCoeff φ =
   · intro m hm
     rwa [Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ hm)]
 
+lemma ker_constantCoeff {R : Type*} [CommSemiring R] :
+    RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
+  ext
+  simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
+
 end Semiring
 
 section toSubring
@@ -611,14 +617,15 @@ theorem rescale_mul (a b : R) : rescale (a * b) = (rescale b).comp (rescale a) :
   simp [← rescale_rescale]
 
 theorem rescale_map {S : Type*} [CommSemiring S] (φ : R →+* S) (r : R) (f : R⟦X⟧) :
-    rescale (φ r) (f.map φ) = (rescale r f).map (φ : R →+* S) := by
+    rescale (φ r) (f.map φ) = (rescale r f).map φ := by
   ext n
   simp [coeff_rescale, coeff_map, map_mul, map_pow]
 
 theorem rescale_algebraMap_map {A S : Type*} [CommSemiring A] [Algebra A R] [CommSemiring S]
     [Algebra A S] (φ : R →ₐ[A] S) (a : A) (f : R⟦X⟧) :
-    rescale (algebraMap A S a) (f.map φ) = (rescale (algebraMap A R a) f).map φ := by
-  convert rescale_map (φ : R →+* S) _ _
+    rescale (algebraMap A S a) (f.map φ) =
+      (rescale (algebraMap A R a) f).map φ := by
+  convert rescale_map φ.toRingHom _ _
   simp
 
 end CommSemiring
@@ -935,7 +942,7 @@ open Polynomial
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : R⟦X⟧)
 
 instance algebraPolynomial : Algebra R[X] A⟦X⟧ :=
-  RingHom.toAlgebra (Polynomial.coeToPowerSeries.algHom A).toRingHom
+  (Polynomial.coeToPowerSeries.algHom A).toAlgebra
 
 instance algebraPowerSeries : Algebra R⟦X⟧ A⟦X⟧ :=
   (map (algebraMap R A)).toAlgebra

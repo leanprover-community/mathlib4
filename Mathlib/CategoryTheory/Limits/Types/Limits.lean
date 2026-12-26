@@ -45,8 +45,7 @@ theorem isLimit_iff (c : Cone F) :
     exact ⟨t.lift cs ⟨⟩, fun j ↦ congr_hom (t.fac cs j) ⟨⟩,
       fun x hx ↦ congr_hom (CC := fun X ↦ X)
         (t.uniq cs (↾fun _ ↦ x) fun j ↦ by ext; exact hx j) ⟨⟩⟩
-  · have := fun c y ↦ h _ (sectionOfCone c y).property
-    choose x hx using fun c y ↦ h _ (sectionOfCone c y).property
+  · choose x hx using fun c y ↦ h _ (sectionOfCone c y).property
     exact ⟨fun d ↦ ↾(x d), fun c j ↦ by ext y; exact (hx c y).1 j,
       fun c f hf ↦ by ext y; exact (hx c y).2 (f y) (fun j ↦ congr_hom (hf j) y)⟩
 
@@ -80,7 +79,8 @@ end limit_characterization
 
 variable {J : Type v} [Category.{w} J]
 
-/-! We now provide two distinct implementations in the category of types.
+/-!
+We now provide two distinct implementations in the category of types.
 
 The first, in the `CategoryTheory.Limits.Types.Small` namespace,
 assumes `Small.{u} J` and constructs `J`-indexed limits in `Type u`.
@@ -179,7 +179,8 @@ instance hasLimitsOfShape [Small.{u} J] : HasLimitsOfShape J (Type u) where
 /--
 The category of types has all limits.
 
-More specifically, when `UnivLE.{v, u}`, the category `Type u` has all `v`-small limits. -/
+More specifically, when `UnivLE.{v, u}`, the category `Type u` has all `v`-small limits.
+-/
 @[stacks 002U]
 instance (priority := 1300) hasLimitsOfSize [UnivLE.{v, u}] :
     HasLimitsOfSize.{w, v} (Type u) where

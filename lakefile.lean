@@ -1,12 +1,15 @@
 import Lake
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Lake DSL
 
 /-!
-## Mathlib dependencies on upstream projects
+# Mathlib dependencies on upstream projects
 -/
 
-require "leanprover-community" / "batteries" from git "https://github.com/chessing234/batteries" @ "5c0f058f1493be1d11323d9fe07b835134b1c256"
+require "leanprover-community" / "batteries" from git "https://github.com/chessing234/batteries" @ "3f075fbec2a2355d561cdc44edeecb1a2a6f7615"
 require "leanprover-community" / "Qq" @ git "master"
 
 require "leanprover-community" / "aesop" @ git "master"
@@ -20,7 +23,7 @@ require "leanprover-community" / "plausible" @ git "main"
 
 
 /-!
-## Options for building mathlib
+# Options for building mathlib
 -/
 
 /-- These options are used as `leanOptions`, prefixed by `` `weak``, so that
@@ -45,6 +48,8 @@ abbrev mathlibLeanOptions := #[
     ⟨`maxSynthPendingDepth, .ofNat 3⟩,
     ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
     ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
+    ⟨`doc.verso, true⟩, -- docs are written in Verso by default
+    ⟨`doc.verso.suggestions, false⟩,
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 
@@ -74,7 +79,7 @@ package mathlib where
   -- weakLeanArgs := #[]
 
 /-!
-## Mathlib libraries
+# Mathlib libraries
 -/
 
 @[default_target]
@@ -119,7 +124,7 @@ lean_lib docs where
   roots := #[`docs]
 
 /-!
-## Executables provided by Mathlib
+# Executables provided by Mathlib
 -/
 
 /--
@@ -135,6 +140,8 @@ lean_exe autolabel where
 /-- `lake exe cache get` retrieves precompiled `.olean` files from a central server. -/
 lean_exe cache where
   root := `Cache.Main
+  -- Service lookup loads the workspace, which can evaluate Lean lakefiles.
+  supportInterpreter := true
   -- As for `lean_lib Cache`: the root does not use the module system either, and the
   -- executable's configuration does not inherit the library's.
   allowNonModules := true
@@ -175,8 +182,14 @@ lean_exe mathlib_test_executable where
   root := `MathlibTest.MathlibTestExecutable
 
 /-!
-## Other configuration
+# Other configuration
 -/
+
+/-- Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache` resolves this
+service and names it in the mappings, so `lake build` uses the same artifact endpoint. -/
+cache_service «mathlib-lakecache» :=
+  CacheService.downloadService "https://lakecache.mathlib.org/artifacts"
+    "https://lakecache.mathlib.org/revisions"
 
 /--
 When a package depending on Mathlib updates its dependencies,

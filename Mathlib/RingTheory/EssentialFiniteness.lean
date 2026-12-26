@@ -14,9 +14,9 @@ public import Mathlib.RingTheory.TensorProduct.Quotient
 
 ## Main results
 
-- `Algebra.EssFiniteType`: The class of essentially of finite type algebras. An `R`-algebra is
+* `Algebra.EssFiniteType`: The class of essentially of finite type algebras. An `R`-algebra is
   essentially of finite type if it is the localization of an algebra of finite type.
-- `Algebra.EssFiniteType.algHom_ext`: The algebra homomorphisms out from an algebra essentially of
+* `Algebra.EssFiniteType.algHom_ext`: The algebra homomorphisms out from an algebra essentially of
   finite type is determined by its values on a finite set.
 -/
 
@@ -222,7 +222,6 @@ variable {R S T} in
 lemma EssFiniteType.of_surjective (f : S →ₐ[R] T) (hf : Function.Surjective f)
     [EssFiniteType R S] : EssFiniteType R T := by
   let := f.toAlgebra
-  have : IsScalarTower R S T := .of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.Finite S T := .of_surjective (Algebra.linearMap S T) hf
   exact .comp R S T
 

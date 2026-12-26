@@ -18,17 +18,22 @@ found in `Identities.lean`.
 
 The [proof sketch](https://math.stackexchange.com/questions/4117247/ring-of-witt-vectors-over-an-integral-domain/4118723#4118723)
 goes as follows:
-any nonzero $x$ is an iterated application of $V$
-to some vector $w_x$ whose 0th component is nonzero (`WittVector.verschiebung_nonzero`).
+any nonzero `x` is an iterated application of `V`
+to some vector $`w_x` whose 0th component is nonzero (`WittVector.verschiebung_nonzero`).
 Known identities (`WittVector.iterate_verschiebung_mul`) allow us to transform
-the product of two such $x$ and $y$
-to the form $V^{m+n}\left(F^n(w_x) \cdot F^m(w_y)\right)$,
+the product of two such `x` and `y`
+to the form $`V^{m+n}\left(F^n(w_x) \cdot F^m(w_y)\right)`,
 the 0th component of which must be nonzero.
 
 ## Main declarations
 
-* `WittVector.iterate_verschiebung_mul_coeff` : an identity from [Haze09]
+* `WittVector.iterate_verschiebung_mul_coeff` : an identity from
+  {cite "Haze09"}[Hazewinkel 2009]
 * `WittVector.instIsDomain`
+
+## References
+
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
 -/
 
 @[expose] public section
@@ -37,7 +42,7 @@ noncomputable section
 
 namespace WittVector
 
-variable {p : ℕ} {R : Type*}
+variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
@@ -56,8 +61,6 @@ def shift (x : 𝕎 R) (n : ℕ) : 𝕎 R :=
 theorem shift_coeff (x : 𝕎 R) (n k : ℕ) : (x.shift n).coeff k = x.coeff (n + k) :=
   rfl
 
-variable [hp : Fact p.Prime] [CommRing R]
-
 theorem verschiebung_shift (x : 𝕎 R) (k : ℕ) (h : ∀ i < k + 1, x.coeff i = 0) :
     verschiebung (x.shift k.succ) = x.shift k := by
   ext ⟨j⟩
@@ -72,7 +75,7 @@ theorem eq_iterate_verschiebung {x : 𝕎 R} {n : ℕ} (h : ∀ i < n, x.coeff i
   induction n with
   | zero => cases x; simp [shift]
   | succ k ih =>
-    dsimp; rw [verschiebung_shift]
+    rw [Function.iterate_succ_apply, verschiebung_shift]
     · exact ih fun i hi => h _ (hi.trans (Nat.lt_succ_self _))
     · exact h
 
@@ -83,7 +86,7 @@ theorem verschiebung_nonzero {x : 𝕎 R} (hx : x ≠ 0) :
     by_contra! hall
     apply hx
     ext i
-    simp only [hall, zero_coeff]
+    simp [hall]
   let n := Nat.find hex
   use n, x.shift n
   refine ⟨Nat.find_spec hex, eq_iterate_verschiebung fun i hi => not_not.mp ?_⟩
@@ -94,7 +97,7 @@ theorem verschiebung_nonzero {x : 𝕎 R} (hx : x ≠ 0) :
 
 If `R` is an integral domain, then so is `𝕎 R`.
 This argument is adapted from
-<https://math.stackexchange.com/questions/4117247/ring-of-witt-vectors-over-an-integral-domain/4118723#4118723>.
+{url}`https://math.stackexchange.com/questions/4117247/ring-of-witt-vectors-over-an-integral-domain/4118723#4118723`.
 -/
 
 instance [CharP R p] [NoZeroDivisors R] : NoZeroDivisors (𝕎 R) :=

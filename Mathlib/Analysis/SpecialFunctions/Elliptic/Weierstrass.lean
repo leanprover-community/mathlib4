@@ -21,26 +21,26 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 ## Main definitions and results
 
-- `PeriodPair.weierstrassP`: The Weierstrass `℘`-function associated to a pair of periods.
-- `PeriodPair.hasSumLocallyUniformly_weierstrassP`:
+* `PeriodPair.weierstrassP`: The Weierstrass `℘`-function associated to a pair of periods.
+* `PeriodPair.hasSumLocallyUniformly_weierstrassP`:
   The summands of `℘` sums to `℘` locally uniformly.
-- `PeriodPair.differentiableOn_weierstrassP`: `℘` is differentiable away from the lattice points.
-- `PeriodPair.weierstrassP_add_coe`: The Weierstrass `℘`-function is periodic.
-- `PeriodPair.weierstrassP_neg`: The Weierstrass `℘`-function is even.
+* `PeriodPair.differentiableOn_weierstrassP`: `℘` is differentiable away from the lattice points.
+* `PeriodPair.weierstrassP_add_coe`: The Weierstrass `℘`-function is periodic.
+* `PeriodPair.weierstrassP_neg`: The Weierstrass `℘`-function is even.
 
-- `PeriodPair.derivWeierstrassP`:
+* `PeriodPair.derivWeierstrassP`:
   The derivative of the Weierstrass `℘`-function associated to a pair of periods.
-- `PeriodPair.hasSumLocallyUniformly_derivWeierstrassP`:
+* `PeriodPair.hasSumLocallyUniformly_derivWeierstrassP`:
   The summands of `℘'` sums to `℘'` locally uniformly.
-- `PeriodPair.differentiableOn_derivWeierstrassP`:
+* `PeriodPair.differentiableOn_derivWeierstrassP`:
   `℘'` is differentiable away from the lattice points.
-- `PeriodPair.derivWeierstrassP_add_coe`: `℘'` is periodic.
-- `PeriodPair.weierstrassP_neg`: `℘'` is odd.
-- `PeriodPair.deriv_weierstrassP`: `deriv ℘ = ℘'`. This is true globally because of junk values.
-- `PeriodPair.analyticOnNhd_weierstrassP`: `℘` is analytic away from the lattice points.
-- `PeriodPair.meromorphic_weierstrassP`: `℘` is meromorphic on the whole plane.
-- `PeriodPair.order_weierstrassP`: `℘` has a pole of order 2 at each of the lattice points.
-- `PeriodPair.derivWeierstrassP_sq` : `℘'(z)² = 4 ℘(z)³ - g₂ ℘(z) - g₃`
+* `PeriodPair.derivWeierstrassP_add_coe`: `℘'` is periodic.
+* `PeriodPair.weierstrassP_neg`: `℘'` is odd.
+* `PeriodPair.deriv_weierstrassP`: `deriv ℘ = ℘'`. This is true globally because of junk values.
+* `PeriodPair.analyticOnNhd_weierstrassP`: `℘` is analytic away from the lattice points.
+* `PeriodPair.meromorphic_weierstrassP`: `℘` is meromorphic on the whole plane.
+* `PeriodPair.order_weierstrassP`: `℘` has a pole of order 2 at each of the lattice points.
+* `PeriodPair.derivWeierstrassP_sq` : `℘'(z)² = 4 ℘(z)³ - g₂ ℘(z) - g₃`
 
 ## tags
 
@@ -127,7 +127,7 @@ lemma isClosed_lattice : IsClosed (X := ℂ) L.lattice :=
 
 lemma isClosed_of_subset_lattice {s : Set ℂ} (hs : s ⊆ L.lattice) : IsClosed s := by
   convert
-    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (α := L.lattice) ((↑) ⁻¹' s))
+    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (X := L.lattice) ((↑) ⁻¹' s))
   convert Set.image_preimage_eq_inter_range.symm using 1
   simpa
 
@@ -911,7 +911,6 @@ lemma meromorphic_weierstrassP : Meromorphic ℘[L] := by
   intro x
   by_cases hx : x ∈ L.lattice
   · simp_rw [← funext <| L.weierstrassPExcept_add ⟨x, hx⟩]
-    have := (analyticOnNhd_weierstrassPExcept L x x (by simp)).meromorphicAt
     fun_prop
   · exact (L.analyticOnNhd_weierstrassP x hx).meromorphicAt
 

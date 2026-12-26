@@ -17,21 +17,18 @@ import Mathlib.Order.UpperLower.Fibration
 In this file we prove basic properties of the following notions defined elsewhere.
 
 * `Specializes` (notation: `x ⤳ y`) : a relation saying that `𝓝 x ≤ 𝓝 y`;
-
 * `Inseparable`: a relation saying that two points in a topological space have the same
   neighbourhoods; equivalently, they can't be separated by an open set;
-
 * `InseparableSetoid X`: same relation, as a `Setoid`;
-
 * `SeparationQuotient X`: the quotient of `X` by its `InseparableSetoid`.
 
 We also prove various basic properties of the relation `Inseparable`.
 
 ## Notation
 
-- `x ⤳ y`: notation for `Specializes x y`;
-- `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
-- `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
+* `x ⤳ y`: notation for `Specializes x y`;
+* `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
+* `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
 
 ## Tags
 
@@ -62,7 +59,7 @@ theorem specializes_tfae (x y : X) :
   tfae_have 1 → 2 := (pure_le_nhds _).trans
   tfae_have 2 → 3 := fun h s hso hy => h (hso.mem_nhds hy)
   tfae_have 3 → 4 := fun h s hsc hx => of_not_not fun hy => h sᶜ hsc.isOpen_compl hy hx
-  tfae_have 4 → 5 := fun h => h _ isClosed_closure (subset_closure <| mem_singleton _)
+  tfae_have 4 → 5 := fun h => h _ isClosed_closure (subset_closure <| mem_singleton_self _)
   tfae_have 6 ↔ 5 := isClosed_closure.closure_subset_iff.trans singleton_subset_iff
   tfae_have 5 ↔ 7 := by
     rw [mem_closure_iff_clusterPt, principal_singleton]

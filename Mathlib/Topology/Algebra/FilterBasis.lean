@@ -32,7 +32,7 @@ Given a group `G` and a ring `R`:
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section
@@ -131,7 +131,7 @@ def N (B : GroupFilterBasis G) : G → Filter G :=
 
 @[to_additive (attr := simp)]
 theorem N_one (B : GroupFilterBasis G) : B.N 1 = B.toFilterBasis.filter := by
-  simp only [N, one_mul, map_id']
+  simp [N]
 
 @[to_additive]
 protected theorem hasBasis (B : GroupFilterBasis G) (x : G) :
@@ -327,7 +327,7 @@ instance [DiscreteTopology R] : Inhabited (ModuleFilterBasis R M) :=
         rintro U (rfl : U ∈ {{(0 : M)}})
         use univ, univ_mem, {0}, rfl
         rintro a ⟨x, -, m, rfl, rfl⟩
-        simp only [smul_zero, mem_singleton_iff]
+        simp
       smul_left' := by
         rintro x₀ U (h : U ∈ {{(0 : M)}})
         rw [mem_singleton_iff] at h
@@ -359,7 +359,8 @@ section Ring
 variable {R M : Type*} [Ring R] [TopologicalSpace R] [AddCommGroup M] [Module R M]
   (B : ModuleFilterBasis R M)
 
-/-- A topological additive group with a basis of `𝓝 0` satisfying the axioms of `ModuleFilterBasis`
+/--
+A topological additive group with a basis of `𝓝 0` satisfying the axioms of `ModuleFilterBasis`
 is a topological module.
 
 This lemma is mathematically useless because one could obtain such a result by applying
@@ -367,7 +368,8 @@ This lemma is mathematically useless because one could obtain such a result by a
 by their neighborhoods of 0 to obtain the `ContinuousSMul` on the pre-existing topology.
 
 But it turns out it's just easier to get it as a byproduct of the proof, so this is just a free
-quality-of-life improvement. -/
+quality-of-life improvement.
+-/
 theorem _root_.ContinuousSMul.of_basis_zero {ι : Type*} [IsTopologicalRing R] [TopologicalSpace M]
     [IsTopologicalAddGroup M] {p : ι → Prop} {b : ι → Set M} (h : HasBasis (𝓝 0) p b)
     (hsmul : ∀ {i}, p i → ∃ V ∈ 𝓝 (0 : R), ∃ j, p j ∧ V • b j ⊆ b i)
