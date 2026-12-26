@@ -33,7 +33,7 @@ variable {B : Type u₁} [Category.{v₁} B] {C : Type u₂} [Category.{v₂} C]
 
 /-- The uncurrying functor, taking a functor `C ⥤ (D ⥤ E)` and producing a functor `(C × D) ⥤ E`.
 -/
-@[simps, implicit_reducible]
+@[cat_nfs, implicit_reducible]
 def uncurry : (C ⥤ D ⥤ E) ⥤ C × D ⥤ E where
   obj F :=
     { obj := fun X => (F.obj X.1).obj X.2
@@ -65,7 +65,7 @@ def curryObj (F : C × D ⥤ E) : C ⥤ D ⥤ E where
 
 /-- The currying functor, taking a functor `(C × D) ⥤ E` and producing a functor `C ⥤ (D ⥤ E)`.
 -/
-@[implicit_reducible, simps! obj_obj_obj obj_obj_map obj_map_app map_app_app]
+@[implicit_reducible, cat_nfs! obj_obj_obj obj_obj_map obj_map_app map_app_app]
 def curry : (C × D ⥤ E) ⥤ C ⥤ D ⥤ E where
   obj F := curryObj F
   map T :=
@@ -81,7 +81,7 @@ def curry : (C × D ⥤ E) ⥤ C ⥤ D ⥤ E where
 -- create projection simp lemmas even though this isn't a `{ .. }`.
 /-- The equivalence of functor categories given by currying/uncurrying.
 -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def currying : C ⥤ D ⥤ E ≌ C × D ⥤ E where
   functor := uncurry
   inverse := curry
@@ -94,7 +94,7 @@ def currying : C ⥤ D ⥤ E ≌ C × D ⥤ E where
       simp [← F.map_comp]))
 
 /-- The equivalence of functor categories given by flipping. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def flipping : C ⥤ D ⥤ E ≌ D ⥤ C ⥤ E where
   functor := flipFunctor _ _ _
   inverse := flipFunctor _ _ _
@@ -128,7 +128,7 @@ instance : (uncurry : (C ⥤ D ⥤ E) ⥤ C × D ⥤ E).Faithful :=
 /-- Given functors `F₁ : C ⥤ D`, `F₂ : C' ⥤ D'` and `G : D × D' ⥤ E`, this is the isomorphism
 between `curry.obj ((F₁.prod F₂).comp G)` and
 `F₁ ⋙ curry.obj G ⋙ (whiskeringLeft C' D' E).obj F₂` in the category `C ⥤ C' ⥤ E`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def curryObjProdComp {C' D' : Type*} [Category* C'] [Category* D']
     (F₁ : C ⥤ D) (F₂ : C' ⥤ D') (G : D × D' ⥤ E) :
     curry.obj ((F₁.prod F₂).comp G) ≅
@@ -136,13 +136,13 @@ def curryObjProdComp {C' D' : Type*} [Category* C'] [Category* D']
   NatIso.ofComponents (fun X₁ ↦ NatIso.ofComponents (fun X₂ ↦ Iso.refl _))
 
 /-- `F.flip` is isomorphic to uncurrying `F`, swapping the variables, and currying. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def flipIsoCurrySwapUncurry (F : C ⥤ D ⥤ E) : F.flip ≅ curry.obj (Prod.swap _ _ ⋙ uncurry.obj F) :=
   NatIso.ofComponents fun d => NatIso.ofComponents fun _ => Iso.refl _
 
 /-- The uncurrying of `F.flip` is isomorphic to
 swapping the factors followed by the uncurrying of `F`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def uncurryObjFlip (F : C ⥤ D ⥤ E) : uncurry.obj F.flip ≅ Prod.swap _ _ ⋙ uncurry.obj F :=
   NatIso.ofComponents fun _ => Iso.refl _
 
@@ -151,7 +151,7 @@ variable (B C D E)
 /-- A version of `CategoryTheory.whiskeringRight` for bifunctors, obtained by uncurrying,
 applying `whiskeringRight` and currying back
 -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def whiskeringRight₂ : (C ⥤ D ⥤ E) ⥤ (B ⥤ C) ⥤ (B ⥤ D) ⥤ B ⥤ E :=
   uncurry ⋙
     whiskeringRight _ _ _ ⋙ (whiskeringLeft _ _ _).obj (prodFunctorToFunctorProd _ _ _) ⋙ curry
@@ -193,7 +193,7 @@ lemma uncurry_obj_curry_obj_flip_flip' (F₁ : B ⥤ C) (F₂ : D ⥤ E) (G : C 
     simp [← G.map_comp])
 
 /-- Natural isomorphism witnessing `comp_flip_uncurry_eq`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def compFlipUncurryIso (F : B ⥤ D) (G : D ⥤ C ⥤ E) :
     uncurry.obj (F ⋙ G).flip ≅ (𝟭 C).prod F ⋙ uncurry.obj G.flip := .refl _
 
@@ -201,7 +201,7 @@ lemma comp_flip_uncurry_eq (F : B ⥤ D) (G : D ⥤ C ⥤ E) :
     uncurry.obj (F ⋙ G).flip = (𝟭 C).prod F ⋙ uncurry.obj G.flip := rfl
 
 /-- Natural isomorphism witnessing `comp_flip_curry_eq`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def curryObjCompIso (F : C × B ⥤ D) (G : D ⥤ E) :
     (curry.obj (F ⋙ G)).flip ≅ (curry.obj F).flip ⋙ (whiskeringRight _ _ _).obj G := .refl _
 
@@ -210,7 +210,7 @@ lemma curry_obj_comp_flip (F : C × B ⥤ D) (G : D ⥤ E) :
       (curry.obj F).flip ⋙ (whiskeringRight _ _ _).obj G := rfl
 
 /-- The equivalence of types of bifunctors giving by flipping the arguments. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def flippingEquiv : C ⥤ D ⥤ E ≃ D ⥤ C ⥤ E where
   toFun F := F.flip
   invFun F := F.flip
@@ -218,7 +218,7 @@ def flippingEquiv : C ⥤ D ⥤ E ≃ D ⥤ C ⥤ E where
   right_inv _ := rfl
 
 /-- The equivalence of types of bifunctors given by currying. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def curryingEquiv : C ⥤ D ⥤ E ≃ C × D ⥤ E where
   toFun F := uncurry.obj F
   invFun G := curry.obj G
@@ -226,7 +226,7 @@ def curryingEquiv : C ⥤ D ⥤ E ≃ C × D ⥤ E where
   right_inv := uncurry_obj_curry_obj
 
 /-- The flipped equivalence of types of bifunctors given by currying. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def curryingFlipEquiv : D ⥤ C ⥤ E ≃ C × D ⥤ E :=
   flippingEquiv.trans curryingEquiv
 
@@ -235,7 +235,7 @@ and `G : C₁ ⥤ C₂ ⥤ E` are bifunctors, this is the bijection between
 the natural transformations `(((whiskeringLeft₂ E).obj L₁).obj L₂).obj F ⟶ G` of
 bifunctors, and the natural transformations of functors
 `L₁.prod L₂ ⋙ uncurry.obj F ⟶ uncurry.obj G`. -/
-@[implicit_reducible, simps!]
+@[implicit_reducible, cat_nfs!]
 def whiskeringLeft₂HomEquiv {C₁ C₂ D₁ D₂ : Type*} [Category* C₁] [Category* C₂]
     [Category* D₁] [Category* D₂] {F : D₁ ⥤ D₂ ⥤ E} {G : C₁ ⥤ C₂ ⥤ E}
     {L₁ : C₁ ⥤ D₁} {L₂ : C₂ ⥤ D₂} :
@@ -244,8 +244,8 @@ def whiskeringLeft₂HomEquiv {C₁ C₂ D₁ D₂ : Type*} [Category* C₁] [Ca
   toFun α :=
     { app := fun ⟨X₁, X₂⟩ ↦ (α.app X₁).app X₂
       naturality X Y f := by
-        simp [dsimp% (α.app Y.1).naturality f.2,
-          reassoc_of% dsimp% congr($(α.naturality f.1).app X.2)] }
+        simp [cat_nf% (α.app Y.1).naturality f.2,
+          reassoc_of% cat_nf% congr($(α.naturality f.1).app X.2)] }
   invFun β :=
     { app X₁ :=
         { app X₂ := β.app (X₁, X₂)

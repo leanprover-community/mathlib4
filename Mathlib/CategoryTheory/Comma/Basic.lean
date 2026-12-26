@@ -139,7 +139,7 @@ end
 variable (L) (R)
 
 /-- The functor sending an object `X` in the comma category to `X.left`. -/
-@[to_dual (reorder := L R) (attr := implicit_reducible, simps)
+@[to_dual (reorder := L R) (attr := implicit_reducible, cat_nfs)
 /-- The functor sending an object `X` in the comma category to `X.right`. -/]
 def fst : Comma L R ⥤ A where
   obj X := X.left
@@ -149,7 +149,7 @@ def fst : Comma L R ⥤ A where
 natural transformation between the functors `fst ⋙ L` and `snd ⋙ R` from the comma category
 to `T`, where the components are given by the morphism that constitutes an object of the comma
 category. -/
-@[simps, to_dual self]
+@[cat_nfs, to_dual self]
 def natTrans : fst L R ⋙ L ⟶ snd L R ⋙ R where app X := X.hom
 
 @[simp]
@@ -172,7 +172,7 @@ variable {L R} {X Y : Comma L R} (e : X ⟶ Y)
 instance [IsIso e] : IsIso e.left :=
   (Comma.fst L R).map_isIso e
 
-@[to_dual (attr := simp, push ←)]
+@[to_dual (attr := cat_nf, push ←)]
 lemma inv_left [IsIso e] : (inv e).left = inv e.left := by
   apply IsIso.eq_inv_of_hom_inv_id
   rw [← Comma.comp_left, IsIso.hom_inv_id, id_left]
@@ -188,14 +188,14 @@ section
 variable {L₁ L₂ L₃ : A ⥤ T} {R₁ R₂ R₃ : B ⥤ T}
 
 /-- Extract the isomorphism between the left objects from an isomorphism in the comma category. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := cat_nfs!)
 /-- Extract the isomorphism between the right objects from an isomorphism in the comma category. -/]
 def leftIso {X Y : Comma L₁ R₁} (α : X ≅ Y) : X.left ≅ Y.left := (fst L₁ R₁).mapIso α
 
 /-- Construct an isomorphism in the comma category given isomorphisms of the objects whose forward
 directions give a commutative square.
 -/
-@[to_dual none, simps (attr := to_dual none)]
+@[to_dual none, cat_nfs (attr := to_dual none)]
 def isoMk {X Y : Comma L₁ R₁} (l : X.left ≅ Y.left) (r : X.right ≅ Y.right)
     (h : L₁.map l.hom ≫ Y.hom = X.hom ≫ R₁.map r.hom := by cat_disch) : X ≅ Y where
   hom :=
@@ -219,7 +219,7 @@ variable {L' : A' ⥤ T'} {R' : B' ⥤ T'}
 
 /-- The functor `Comma L R ⥤ Comma L' R'` induced by three functors `F₁`, `F₂`, `F`
 and two natural transformations `F₁ ⋙ L' ⟶ L ⋙ F` and `R ⋙ F ⟶ F₂ ⋙ R'`. -/
-@[simps, implicit_reducible,
+@[cat_nfs, implicit_reducible,
   to_dual self (reorder := A B, 2 4, A' B', 8 10, L R, L' R', F₁ F₂, α β)]
 def map : Comma L R ⥤ Comma L' R' where
   obj X :=
@@ -296,7 +296,7 @@ theorem map_fst : map α β ⋙ fst L' R' = fst L R ⋙ F₁ :=
 
 /-- The isomorphism between `map α β ⋙ fst L' R'` and `fst L R ⋙ F₁`,
 where `α : F₁ ⋙ L' ⟶ L ⋙ F`. -/
-@[to_dual (attr := simps!) (reorder := α β)
+@[to_dual (attr := cat_nfs!) (reorder := α β)
 /-- The isomorphism between `map α β ⋙ snd L' R'` and `snd L R ⋙ F₂`,
 where `β : R ⋙ F ⟶ F₂ ⋙ R'`. -/]
 def mapFst : map α β ⋙ fst L' R' ≅ fst L R ⋙ F₁ :=
@@ -305,7 +305,7 @@ def mapFst : map α β ⋙ fst L' R' ≅ fst L R ⋙ F₁ :=
 end
 
 /-- A natural transformation `L₁ ⟶ L₂` induces a functor `Comma L₂ R ⥤ Comma L₁ R`. -/
-@[to_dual (attr := simps, implicit_reducible)
+@[to_dual (attr := cat_nfs, implicit_reducible)
 /-- A natural transformation `R₁ ⟶ R₂` induces a functor `Comma L R₁ ⥤ Comma L R₂`. -/]
 def mapLeft (l : L₁ ⟶ L₂) : Comma L₂ R ⥤ Comma L₁ R where
   obj X :=
@@ -318,7 +318,7 @@ def mapLeft (l : L₁ ⟶ L₂) : Comma L₂ R ⥤ Comma L₁ R where
 
 /-- The functor `Comma L R ⥤ Comma L R` induced by the identity natural transformation on `L` is
 naturally isomorphic to the identity functor. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := cat_nfs!)
 /-- The functor `Comma L R ⥤ Comma L R` induced by the identity natural transformation on `R` is
 naturally isomorphic to the identity functor. -/]
 def mapLeftId : mapLeft R (𝟙 L) ≅ 𝟭 _ :=
@@ -327,7 +327,7 @@ def mapLeftId : mapLeft R (𝟙 L) ≅ 𝟭 _ :=
 /-- The functor `Comma L₁ R ⥤ Comma L₃ R` induced by the composition of two natural transformations
 `l : L₁ ⟶ L₂` and `l' : L₂ ⟶ L₃` is naturally isomorphic to the composition of the two functors
 induced by these natural transformations. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := cat_nfs!)
 /-- The functor `Comma L R₁ ⥤ Comma L R₃` induced by the composition of the natural transformations
 `r : R₁ ⟶ R₂` and `r' : R₂ ⟶ R₃` is naturally isomorphic to the composition of the functors
 induced by these natural transformations. -/]
@@ -337,7 +337,7 @@ def mapLeftComp (l : L₁ ⟶ L₂) (l' : L₂ ⟶ L₃) :
 
 /-- Two equal natural transformations `L₁ ⟶ L₂` yield naturally isomorphic functors
 `Comma L₁ R ⥤ Comma L₂ R`. -/
-@[to_dual (attr := simps!)
+@[to_dual (attr := cat_nfs!)
 /-- Two equal natural transformations `R₁ ⟶ R₂` yield naturally isomorphic functors
 `Comma L R₁ ⥤ Comma L R₂`. -/]
 def mapLeftEq (l l' : L₁ ⟶ L₂) (h : l = l') : mapLeft R l ≅ mapLeft R l' :=
@@ -345,7 +345,7 @@ def mapLeftEq (l l' : L₁ ⟶ L₂) (h : l = l') : mapLeft R l ≅ mapLeft R l'
 
 /-- A natural isomorphism `L₁ ≅ L₂` induces an equivalence of categories
 `Comma L₁ R ≌ Comma L₂ R`. -/
-@[to_dual (attr := simps!, implicit_reducible)
+@[to_dual (attr := cat_nfs!, implicit_reducible)
 /-- A natural isomorphism `R₁ ≅ R₂` induces an equivalence of categories
 `Comma L R₁ ≌ Comma L R₂`. -/]
 def mapLeftIso (i : L₁ ≅ L₂) : Comma L₁ R ≌ Comma L₂ R where
@@ -361,7 +361,7 @@ section
 variable {C : Type u₄} [Category.{v₄} C]
 
 /-- The functor `(F ⋙ L, R) ⥤ (L, R)` -/
-@[to_dual (attr := implicit_reducible, simps) (reorder := F L R)
+@[to_dual (attr := implicit_reducible, cat_nfs) (reorder := F L R)
 /-- The functor `(L, F ⋙ R) ⥤ (L, R)` -/]
 def preLeft (F : C ⥤ A) (L : A ⥤ T) (R : B ⥤ T) : Comma (F ⋙ L) R ⥤ Comma L R where
   obj X :=
@@ -400,7 +400,7 @@ instance isEquivalence_preLeft (F : C ⥤ A) (L : A ⥤ T) (R : B ⥤ T) [F.IsEq
     (preLeft F L R).IsEquivalence where
 
 /-- The functor `(L, R) ⥤ (L ⋙ F, R ⋙ F)` -/
-@[implicit_reducible, to_dual self, simps]
+@[implicit_reducible, to_dual self, cat_nfs]
 def post (L : A ⥤ T) (R : B ⥤ T) (F : T ⥤ C) : Comma L R ⥤ Comma (L ⋙ F) (R ⋙ F) where
   obj X :=
     { left := X.left
@@ -439,7 +439,7 @@ instance isEquivalence_post (L : A ⥤ T) (R : B ⥤ T) (F : T ⥤ C) [F.IsEquiv
 
 /-- The canonical functor from the product of two categories to the comma category of their
 respective functors into `Discrete PUnit`. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def fromProd (L : A ⥤ Discrete PUnit) (R : B ⥤ Discrete PUnit) :
     A × B ⥤ Comma L R where
   obj X :=
@@ -452,7 +452,7 @@ def fromProd (L : A ⥤ Discrete PUnit) (R : B ⥤ Discrete PUnit) :
 
 /-- Taking the comma category of two functors into `Discrete PUnit` results in something
 is equivalent to their product. -/
-@[simps!]
+@[cat_nfs!]
 def equivProd (L : A ⥤ Discrete PUnit) (R : B ⥤ Discrete PUnit) :
     Comma L R ≌ A × B where
   functor := (fst L R).prod' (snd L R)
@@ -491,41 +491,41 @@ section Opposite
 open Opposite
 
 /-- The canonical functor from `Comma L R` to `(Comma R.op L.op)ᵒᵖ`. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def opFunctor : Comma L R ⥤ (Comma R.op L.op)ᵒᵖ where
   obj X := ⟨op X.right, op X.left, op X.hom⟩
   map f := ⟨op f.right, op f.left, Quiver.Hom.unop_inj (by simp)⟩
 
 /-- Composing the `leftOp` of `opFunctor L R` with `fst L.op R.op` is naturally isomorphic
 to `snd L R`. -/
-@[simps!]
+@[cat_nfs!]
 def opFunctorCompFst : (opFunctor L R).leftOp ⋙ fst _ _ ≅ (snd _ _).op :=
   Iso.refl _
 
 /-- Composing the `leftOp` of `opFunctor L R` with `snd L.op R.op` is naturally isomorphic
 to `fst L R`. -/
-@[simps!]
+@[cat_nfs!]
 def opFunctorCompSnd : (opFunctor L R).leftOp ⋙ snd _ _ ≅ (fst _ _).op :=
   Iso.refl _
 
 /-- The canonical functor from `Comma L.op R.op` to `(Comma R L)ᵒᵖ`. -/
-@[implicit_reducible, simps]
+@[implicit_reducible, cat_nfs]
 def unopFunctor : Comma L.op R.op ⥤ (Comma R L)ᵒᵖ where
   obj X := ⟨X.right.unop, X.left.unop, X.hom.unop⟩
   map f := ⟨f.right.unop, f.left.unop, Quiver.Hom.op_inj (by simpa using! f.w.symm)⟩
 
 /-- Composing `unopFunctor L R` with `(fst L R).op` is isomorphic to `snd L.op R.op`. -/
-@[simps!]
+@[cat_nfs!]
 def unopFunctorCompFst : unopFunctor L R ⋙ (fst _ _).op ≅ snd _ _ :=
   Iso.refl _
 
 /-- Composing `unopFunctor L R` with `(snd L R).op` is isomorphic to `fst L.op R.op`. -/
-@[simps!]
+@[cat_nfs!]
 def unopFunctorCompSnd : unopFunctor L R ⋙ (snd _ _).op ≅ fst _ _ :=
   Iso.refl _
 
 /-- The canonical equivalence between `Comma L R` and `(Comma R.op L.op)ᵒᵖ`. -/
-@[simps]
+@[cat_nfs]
 def opEquiv : Comma L R ≌ (Comma R.op L.op)ᵒᵖ where
   functor := opFunctor L R
   inverse := (unopFunctor R L).leftOp

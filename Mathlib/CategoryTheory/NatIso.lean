@@ -49,7 +49,7 @@ namespace Iso
 
 /-- The application of a natural isomorphism to an object. We put this definition in a different
 namespace, so that we can use `α.app` -/
-@[implicit_reducible, simps (attr := grind =)]
+@[implicit_reducible, cat_nfs (attr := grind =)]
 def app {F G : C ⥤ D} (α : F ≅ G) (X : C) :
     F.obj X ≅ G.obj X where
   hom := α.hom.app X
@@ -164,17 +164,17 @@ theorem naturality_2' (α : F ⟶ G) (f : X ⟶ Y) {_ : IsIso (α.app Y)} :
 instance isIso_app_of_isIso (α : F ⟶ G) [IsIso α] (X) : IsIso (α.app X) :=
   ⟨⟨(inv α).app X, ⟨by grind, by grind⟩⟩⟩
 
-@[simp, push ←, to_dual self]
+@[simp, cat_nf, push ←, to_dual self]
 theorem isIso_inv_app (α : F ⟶ G) [IsIso α] (X) : (inv α).app X = inv (α.app X) := by cat_disch
 
-@[to_dual (attr := simp) inv_map_hom_app]
+@[to_dual (attr := simp, cat_nf) inv_map_hom_app]
 theorem inv_map_inv_app (F : C ⥤ D ⥤ E) {X Y : C} (e : X ≅ Y) (Z : D) :
     inv ((F.map e.inv).app Z) = (F.map e.hom).app Z := by cat_disch
 
 /-- Construct a natural isomorphism between functors by giving object level isomorphisms,
 and checking naturality only in the forward direction.
 -/
-@[implicit_reducible, to_dual (attr := simps (attr := grind =)) ofComponents'
+@[implicit_reducible, to_dual (attr := cat_nfs (attr := grind =)) ofComponents'
 /-- The dual of `ofComponents` -/]
 def ofComponents (app : ∀ X : C, F.obj X ≅ G.obj X)
     (naturality : ∀ {X Y : C} (f : X ⟶ Y),
@@ -183,10 +183,8 @@ def ofComponents (app : ∀ X : C, F.obj X ≅ G.obj X)
   hom := { app := fun X => (app X).hom }
   inv :=
     { app := fun X => (app X).inv,
-      naturality := fun X Y f => by
-        have h := congr((app X).inv ≫ $((naturality f).symm) ≫ (app Y).inv)
-        simp only [Iso.inv_hom_id_assoc, Iso.hom_inv_id, assoc, comp_id] at h
-        exact h }
+      naturality := fun X Y f =>
+        cat_nf% congr((app X).inv ≫ $((naturality f).symm) ≫ (app Y).inv) }
 
 @[to_dual (attr := simp)]
 theorem ofComponents.app (app' : ∀ X : C, F.obj X ≅ G.obj X) (naturality) (X) :
@@ -230,13 +228,13 @@ variable (F : C ⥤ D) (obj : C → D) (e : ∀ X, F.obj X ≅ obj X)
 /-- Constructor for a functor that is isomorphic to a given functor `F : C ⥤ D`,
 while being definitionally equal on objects to a given map `obj : C → D`
 such that for all `X : C`, we have an isomorphism `F.obj X ≅ obj X`. -/
-@[simps obj]
+@[cat_nfs obj]
 def copyObj : C ⥤ D where
   obj := obj
   map f := (e _).inv ≫ F.map f ≫ (e _).hom
 
 /-- The functor constructed with `copyObj` is isomorphic to the given functor. -/
-@[simps!]
+@[cat_nfs!]
 def isoCopyObj : F ≅ F.copyObj obj e :=
   NatIso.ofComponents e (by simp [Functor.copyObj])
 
